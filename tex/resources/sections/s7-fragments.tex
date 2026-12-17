@@ -4,6 +4,7 @@
 \providecommand{\frcode}[1]{\underline{#1}}    % the code of an address
 \providecommand{\frdown}{\mathord{\downarrow}} % a descending state
 \providecommand{\frup}{\mathord{\uparrow}}     % an ascending state
+\providecommand{\frsh}{\operatorname{sh}}      % the shift of a flow
 
 \section{Recognising decidable fragments}\label{sec:fragments}
 
@@ -707,7 +708,14 @@ $R$:
   each argument on $R$ is a variable, a ground term, or a pair of two terms
   that are each a variable or a ground term;
 \item within each index, all the places of each variable among the
-  arguments on $R$ have one depth; we call such a programme \emph{graded}.
+  arguments on $R$ have one depth; we call such a programme \emph{graded};
+\item as in row $13$, each index with a position on $R$ has exactly two,
+  the negative and the positive literal of one symbol $\sy b$, the same
+  for all indices; within each argument on $R$, all the places of each of
+  its variables have one depth; and each index $j$ has an integer
+  $\frsh_j$ such that every variable of both of its arguments sits in the
+  positive argument at its depth in the negative one plus $\frsh_j$; we
+  call such a programme \emph{shift-graded}.
 \end{enumerate}
 
 For row $10$, a \emph{step} is a pair $(r, r')$ of different positions on
@@ -747,13 +755,15 @@ partners.
 12 & dominant positions & $d_{12}(P)$ & decidable\\
 13 & shallow arguments & $h$ & polynomial time\\
 14 & graded & $h$ & decidable\\
+15 & shift-graded & $2^{h + c\nu + 2}$ & decidable\\
 \bottomrule
 \end{tabular}
 \caption{The decidable fragments of Theorem~\ref{thm:fragments}, with $h
 := \hgt(P)$. Row 1 counts operations once equal ground terms are
 identified. Row 2 is the case of row 4 in which every argument is ground
 or unary, and takes its bound. The bounds of rows 6 to 10 and 12 are
-explicit functions of $P$, and of $k$, given with their proofs.}
+explicit functions of $P$, and of $k$, given with their proofs; in row 15,
+$c$ and $\nu$ are the numbers of Theorem~\ref{frag:thm-shift-graded}.}
 \label{frag:tab-fragments}
 \end{table}
 
@@ -764,7 +774,7 @@ lies in one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$
 satisfies \textup{(H)} on $R$ exactly when it satisfies $\Hd{d}$ for the
 $d$ of its row, and whether it does is decided within the cost of its row,
 measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to
-$7$ and $9$ to $14$ is decidable, and so is whether it is stable after $k$
+$7$ and $9$ to $15$ is decidable, and so is whether it is stable after $k$
 rounds, for each given $k$.
 \end{theorem}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
@@ -819,11 +829,21 @@ principal unifiers of paths and cycles keep every argument a variable, a
 ground subterm of an argument of $P$, or a pair of two such terms.
 Row 14 rests on depths: unification relates only nodes of one depth, so
 each edge of a cell graph goes one level deeper, and a matching is solvable
-exactly when it has no clash, within height $h$.
+exactly when it has no clash, within height $h$. Row 15 rests on levels,
+depths less an offset that each instance carries, and on pumping: under
+(H), the left argument of the flow of a word of indices outgrows $h$ only
+as far as the shifts of its prefixes fall below $0$, and a word whose
+shifts fell to a new low more than $\nu$ times would repeat a state between
+two such lows, and repeating the part between them would make the heights
+grow without bound, which (H) forbids
+(Theorem~\ref{frag:thm-shift-graded}).
 
 The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
-$P$, and those of rows 6 to 10 and 12 are explicit; for deciding (H) in
-rows 6 to 12 and 14 we claim no complexity bound. In row 8,
+$P$, and those of rows 6 to 10, 12 and 15 are explicit. Deciding (H) in
+rows 14 and 15 is PSPACE-hard, and on the programmes of row 14 that have
+the shape of row 13 it takes space exponential in $h$ only
+(Theorem~\ref{frag:thm-graded-cost}); for deciding (H) in rows 6 to 12 we
+claim no complexity bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
 by translating it into monadic second-order logic on finite trees
 (Appendix~\ref{frag:app-rounds}). The procedures of this section were also
@@ -876,7 +896,7 @@ tree matching of one link between instances of its two clauses, the two
 copies of $y$, at the depth $n$, are related by $\equiv_n$ and not by
 $\equiv_{n-1}$; so this programme is not stable after $n - 1$ rounds.
 
-Rows 11, 12 and 14 contain $M$, and rows 11 to 14 go further. Row 11 puts no condition on the
+Rows 11, 12, 14 and 15 contain $M$, and rows 11 to 15 go further. Row 11 puts no condition on the
 shapes of the arguments, on the unifiers of partners or on the sets of
 variables; it asks only that the sharing of variables be one-sided. Marking
 all the negative positions in, or all the positive ones, gives its two
@@ -942,6 +962,45 @@ height at most $m - j$, where $m$ is the larger height of the two flows,
 and the product is graded again (Appendix~\ref{frag:app-graded}). So row 14 lowers the bound of row 8 to
 $h$ on graded programmes, and decides their membership by reading the
 arguments.
+
+What does deciding (H) cost there? On graded programmes only clashes can
+fail, and on those with the shape of row 13 they are found in a space that
+grows exponentially with the height alone.
+
+\begin{theorem}[Deciding (H) on graded clauses]\label{frag:thm-graded-cost}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is
+graded, and let $h := \hgt(P)$.
+\begin{enumerate}
+\item The programme $P$ satisfies \textup{(H)} on $R$ exactly when every
+  tree matching of $P$ is solvable.
+\item Let each index of $P$ with a position on $R$ have exactly two, the
+  negative and the positive literal of one symbol $\sy b$, the same for all
+  indices. Then whether $P$ satisfies \textup{(H)} on $R$ is decided in
+  space $2^{O(h)}$ times a polynomial in the size of $P$.
+\item Deciding \textup{(H)} on the programmes of \textup{(2)} is
+  PSPACE-hard, and on those of them with $h \le 1 + \log_2 \size{P}$ it is
+  PSPACE-complete.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part (1) holds because the cell graphs of graded programmes have no cycle,
+and a clash lifts to a tree matching
+(Proposition~\ref{frag:prop-low-rank}). In (2), a tree matching is a path
+of instances, read as a word of indices, and a search through the words
+keeps only the last index and the right argument of the flow of the word
+read so far (Section~\ref{frag:sec-two-positions}), of height at most $h$
+by Proposition~\ref{frag:prop-graded}(2). For (3), a graded programme of
+height $O(\log n)$ runs finitely many deterministic finite automata with
+$n$ states in all side by side, one entry of a balanced tree for each
+state and one marked entry for each automaton, and a last clause clashes
+exactly when all of them accept one nonempty word; whether finitely many
+such automata accept a common word is PSPACE-hard, by the reduction from
+machines that work in linear space given in Appendix~\ref{frag:app-graded}.
+So deciding (H) is PSPACE-hard in rows 14 and 15. Whether it lies in
+PSPACE on graded programmes of unbounded height is open
+(Section~\ref{rel:open}).
 
 % ---------------------------------------------------------------------------
 \subsection{Reductions}\label{frag:sec-reductions}
@@ -1301,11 +1360,112 @@ nonlinear and neither of their sets of variables contains the other.
 The flows that the last sentence leaves aside give programmes $f + S$ of
 row 11 or of row 12: when $t'$ is linear, all the positive arguments of $f
 + S$ are, and when the variables of $t$ are among those of $t'$, the
-positive positions can be dominant; and symmetrically for $t$. Rows 13 and
-14 settle more of them: when the arguments of $f$ are variables, ground
-terms or pairs of such terms, $f + S$ lies in row 13; and when $f$ is
+positive positions can be dominant; and symmetrically for $t$. Rows 13 to
+15 settle more of them: when the arguments of $f$ are variables, ground
+terms or pairs of such terms, $f + S$ lies in row 13; when $f$ is
 graded, so is $f + S$, and by Proposition~\ref{frag:prop-graded}(2) the
-flows of its words are finitely many whether or not it satisfies (H).
+flows of its words are finitely many whether or not it satisfies (H); and
+when $f$ is shift-graded, as defined below, $f + S$ lies in row 15, as the
+swap keeps the depths of its variables.
+
+The swap can be taken away too: the words of a flow and a rotation can be
+read on the variables that the two arguments of the flow share. Let $k
+\ge 2$, and let $g = [\sy b^-(t), \sy b^+(t')]$ be a flow whose arguments
+are $k$-tuples, $t = (t_1, \dots, t_k)$ and $t' = (t'_1, \dots, t'_k)$,
+with $m \ge 1$ common variables $x_1, \dots, x_m$; write $\bar x := (x_1,
+\dots, x_m)$, and $u[\bar a/\bar x]$ for a term $u$ with the terms of
+$\bar a = (a_1, \dots, a_m)$ in place of $x_1, \dots, x_m$. For $0 \le e <
+k$, let $t'_{(e)} := (t'_{1+e}, \dots, t'_{k+e})$, with the indices taken
+modulo $k$ in $\{1, \dots, k\}$, so that $g\, C_k^e = [\sy b^-(t), \sy
+b^+(t'_{(e)})]$; let $t^\circ$ be $t$ with its variables renamed apart,
+$\bar x^\circ$ the tuple of the copies of $x_1, \dots, x_m$ in it, and
+$\theta_e$ a principal unifier of $t'_{(e)} \eqd t^\circ$, when there is
+one. The \emph{shared-value flow}
+\begin{leftdisplay}
+K_e := [\sy b^-(\bar x[\theta_e]),\ \sy b^+(\bar x^\circ[\theta_e])]
+\end{leftdisplay}
+records what one instance of $g$ passes to the next across $e$ rotations,
+and is undefined when $\theta_e$ is.
+
+\begin{lemma}[Shared values]\label{frag:lem-shared-values}
+Let $k$, $g$, $\bar x$ and $K_0, \dots, K_{k-1}$ be as above, and $Q := g +
+C_k$, on $\{\sy b\}$.
+\begin{enumerate}
+\item For $n \ge 2$ and $0 \le e_1, \dots, e_{n-1} < k$, the flow of the
+  word $g\, C_k^{e_1}\, g \cdots C_k^{e_{n-1}}\, g$ of $Q$ is defined
+  exactly when $K_{e_1}, \dots, K_{e_{n-1}}$ and their principal product
+  $A = [\sy b^-(\bar a), \sy b^+(\bar a')]$ are. It is then $[\sy
+  b^-(t[\bar a/\bar x]), \sy b^+(t'[\bar a'/\bar x])]$, with fresh
+  variables in place of the other variables of $t$ and $t'$, and different
+  products $A$, up to renaming, give different flows.
+\item For $0 \le a, b < k$ and $e \equiv a + b$ modulo $k$, the flow
+  $C_k^a\, F\, C_k^b$, for the flow $F$ of a word of \textup{(1)} with the
+  product $A$, closes exactly when the principal product $A K_e$ is defined
+  and closes; and $C_k^a\, g\, C_k^b$ closes exactly when $K_e$ is defined
+  and closes.
+\item Let every negative position of $Q$ be a partner of every positive
+  one. Then $Q$ satisfies \textup{(H)} on $\{\sy b\}$ exactly when $K_0,
+  \dots, K_{k-1}$ are defined and $K := K_0 + \dots + K_{k-1}$ is a
+  programme on $\{\sy b\}$ in which every negative position is a partner of
+  every positive one and which satisfies \textup{(H)}. If they do, and the
+  flows of the words of $K$ are $N$ in number, up to renaming, those of $Q$
+  are at least $N$ and at most $k + k^2 (N + 1)$ in number.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-two-positions}) solves the equation of a
+link once, in general, by $\theta_e$, after which only the values of the
+common variables are left to unify; (2) holds as a rotation moves the
+slots of both arguments alike; and (3) follows by
+Proposition~\ref{frag:prop-route-flows}(3), as $C_k^k$ changes no flow
+whose arguments are $k$-tuples, so that the flows of the words of $Q$ are
+those of the words $C_k^a$ and the flows $C_k^a\, F\, C_k^b$. For $k = 2$
+and a flow $f$ between pairs, the question of Corollary~\ref{frag:cor-swap}
+for $f + S$ becomes one for the two flows $K_0$ and $K_1$ on the common
+variables of $f$: when they are shift-graded, $K_0 + K_1$ lies in row 15.
+
+Finiteness can also be read off the flows whose two arguments share a
+variable. We call a flow \emph{disjoint} when its two arguments have no
+common variable; for a set $A$ of flows on one symbol $\sy b$, a
+\emph{product over $A$} is a principal product, defined, of flows of $A$
+renamed apart.
+
+\begin{proposition}[Disjoint flows]\label{frag:prop-disjoint}
+Let $A$ be a finite set of flows on one symbol $\sy b$.
+\begin{enumerate}
+\item Let the principal product $F$ of flows $E_1, \dots, E_n$ be defined,
+  and let the principal product of $E_i, \dots, E_l$ be disjoint, for some
+  $1 \le i \le l \le n$. Then $F$ is disjoint, its left argument is, up to
+  renaming, that of the principal product of $E_1, \dots, E_l$, and its
+  right argument that of the principal product of $E_i, \dots, E_n$.
+\item If the products over $A$ that are not disjoint are $N$ in number, up
+  to renaming, the disjoint ones are at most $((N + 1) \lvert A \rvert)^2$
+  in number.
+\item Let $A = B \cup \{g\}$, where the products over $B$ are finitely
+  many, up to renaming, and let $N \ge 1$. If every principal product of
+  $g, G_1, g, G_2, \dots, G_{N-1}, g$, where each $G_i$ is a product over
+  $B$ or is left out, is undefined or disjoint, then the products over $A$
+  are finitely many, up to renaming.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Part (1) holds as a principal unifier of the equation between two flows
+only renames the variables of an argument that lies outside it (\compI,
+Lemma ``Variables outside the equations''); (2) and (3) follow by counting
+(Appendix~\ref{frag:app-two-positions}). By (2), the flows of the words of
+a programme in which every negative position is a partner of every
+positive one are finitely many as soon as those that are not disjoint are,
+and (3) certifies it in finitely many products. For $f + S$, with $f$ a
+flow between pairs, the products over $\{S\}$ are $S$ and $S S$, which
+changes no flow between pairs, so (3) asks only about the $2^{N-1}$ words
+$f\, S^{e_1}\, f \cdots S^{e_{N-1}}\, f$ with each $e_i \in \{0, 1\}$.
+Computer searches over small flows $f$, which are evidence and no part of
+a proof, have found no flow $f$ for which $f + S$ satisfies (H) and has
+infinitely many flows of words; the cases among them with finitely many
+flows of words that no other result of this section was found to cover
+were all certified by (3).
 
 Under (H), the question also needs only one side of the flows.
 
@@ -1346,6 +1506,114 @@ $t'$ and $(y, y')$ by the two maps $u \mapsto t'[\theta]$, for a principal
 unifier $\theta$ of $u \eqd t$ renamed apart, and the swap of the two sides
 of a pair, finitely many, up to renaming?
 
+The answer is yes when the variables of $f$ keep their depths, by
+Proposition~\ref{frag:prop-graded}(2), and also when they all move by one
+depth. A flow $E = [\sy a^-(t), \sy d^+(t')]$ is \emph{shift-graded} when
+all the places of each variable in $t$ have one depth, and likewise in $t'$, and
+there is an integer $\frsh(E)$, its \emph{shift}, such that each common
+variable of $t$ and $t'$ sits in $t'$ at its depth in $t$ plus
+$\frsh(E)$; a disjoint flow whose arguments are graded in this way is
+shift-graded, of shift $0$. The graded flows are the shift-graded flows of
+shift $0$, and a one-symbol programme is shift-graded, as in row 15,
+exactly when the flows $E_j$ of its indices are, with $\frsh_j =
+\frsh(E_j)$ whenever $E_j$ is not disjoint. Under principal products the
+shifts add up, and the arguments grow beyond the heights of the factors
+only as far as the shifts of the first factors fall below $0$, on the
+left, or those of the last factors rise above $0$, on the right.
+
+\begin{lemma}[Shift-graded products]\label{frag:lem-shift-graded}
+Let $E_1, \dots, E_n$ be shift-graded flows, $n \ge 1$, whose arguments
+have height at most $h$, and let their principal product $F = [\sy
+a^-(u), \sy d^+(u')]$ be defined. For $1 \le i \le n$, let $F_{\le i}$ and
+$F_{\ge i}$ be the principal products of $E_1, \dots, E_i$ and of $E_i,
+\dots, E_n$.
+\begin{enumerate}
+\item The flow $F$ is shift-graded. If it is not disjoint, then no $E_i$ is
+  disjoint, and $\frsh(F) = \frsh(E_1) + \dots + \frsh(E_n)$.
+\item $\hgt(u) \le h + \max\, (\{0\} \cup \{-\frsh(F_{\le i}) : 1 \le i
+  \le n,\ F_{\le i} \text{ not disjoint}\})$.
+\item $\hgt(u') \le h + \max\, (\{0\} \cup \{\frsh(F_{\ge i}) : 1 \le i
+  \le n,\ F_{\ge i} \text{ not disjoint}\})$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-graded}) gives each node of the matching
+of the product a \emph{level}: its depth, less the sum of the shifts of the
+flows before its instance, for a node of a left argument, and up to its
+instance, for a node of a right argument. Unification relates only nodes
+of one level, so each edge of a cell graph goes one level down. A leaf of
+$u$ has the level of a node of the leftmost argument that its cell meets,
+at a depth of at most $h$, and that argument is reached through a product
+of the first flows that is not disjoint, by
+Proposition~\ref{frag:prop-disjoint}(1); this gives (2), and (3) is (2)
+read backwards. With all shifts $0$, the lemma gives
+Proposition~\ref{frag:prop-graded}(2).
+
+\begin{theorem}[Shift-graded clauses]\label{frag:thm-shift-graded}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is
+shift-graded. Let $h := \hgt(P)$, let $c$ be the largest of the numbers
+$\lvert \frsh(E_j) \rvert$ over the indices $j$ whose flows $E_j$ are not
+disjoint, or $0$ if there is none, and let $\nu$ be the number of the
+triples $(u, Y, j)$ of a term $u$ of height at most $h$ whose symbols
+occur in the arguments on $R$, a set $Y$ of variables of $u$, and an index
+$j$ with a position on $R$, counted up to renamings of the variables.
+\begin{enumerate}
+\item If $P$ satisfies \textup{(H)} on $R$, the flow of every word of $P$
+  has arguments of height at most $h + c\nu$, and $P$ satisfies $\Hd{d}$
+  on $R$ for $d := 2^{h + c\nu + 2}$. So $P$ satisfies \textup{(H)} on $R$
+  exactly when it satisfies $\Hd{d}$, and whether it does is decidable.
+\item If every negative position of $P$ is a partner of every positive one,
+  and the flow of every word of $P$ that is defined closes, then the flows
+  of the words of $P$ that are defined are finitely many, up to renaming.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-graded}) follows the lows of the shifts.
+In a word whose flow is not disjoint, let $s_i$ be the shift of the flow of
+its first $i$ indices, with $s_0 := 0$, and call $i \ge 1$ a \emph{record
+low} when $s_i$ is less than $s_0, \dots, s_{i-1}$. At a record low,
+every final part of the first $i$ indices has a negative shift, so by
+Lemma~\ref{frag:lem-shift-graded}(3) the right argument of their flow has
+height at most $h$, and the first $i$ indices are in one of $\nu$
+\emph{states}: that right argument, the set of its variables that the left
+argument shares, and the last index; as in
+Proposition~\ref{frag:prop-one-orbit}(1), one more index takes a state to
+a state. Under (H), two record lows in one state would give a closed route
+whose powers have flows of unbounded height, against
+Proposition~\ref{frag:prop-route-flows}(2), whose proof repeats one
+context under one ground unifier, as for
+Proposition~\ref{frag:prop-repeat}. So a word has at most $\nu$
+record lows, each at most $c$ below the one before, and
+Lemma~\ref{frag:lem-shift-graded}(2) bounds the left arguments; the right
+ones follow on the programme with the signs of the two literals of each
+index exchanged, and $d$ from the sizes of the unifications that make up a
+matching. Part (2) is the same argument for the semigroup of the flows of
+the words, with a zero for the products that are not defined: when every
+element other than the zero closes, the semigroup is finite.
+
+The proofs use only three facts about depths: the arguments of a link have
+one level, each variable of an instance has one level, and the children of
+related pairs lie one level below them. These facts hold as well for
+\emph{weighted} depths, in which a left child lies $w_L$ and a right child
+$w_R$ levels below its parent, for fixed integers $w_L, w_R \ge 1$; so
+Lemma~\ref{frag:lem-shift-graded} and Theorem~\ref{frag:thm-shift-graded}
+hold, without the value of $d$, for the programmes that are shift-graded
+for weighted depths, with heights and shifts measured in these weights.
+They also reach other shapes. Let each index have at most two positions on
+$R$, and let the flow of each step be shift-graded. Then \textup{(H)}
+implies $\UH$ on $R$, and the search of
+Proposition~\ref{frag:prop-fixed-height}(3) decides \textup{(H)}. Indeed,
+the flows of routes are principal products of flows of steps, which are
+shift-graded by Lemma~\ref{frag:lem-shift-graded}(1); and the proof of
+Proposition~\ref{frag:prop-route-flows}(4) applies its hypothesis only to
+one-symbol programmes whose clauses are flows of routes of $P$ and which
+satisfy (H), to which Theorem~\ref{frag:thm-shift-graded} applies. No
+value of $d$ comes out of this argument.
+% status: by hand, proof in the paper
+
 How tall must the cycles be? For $h, v \ge 0$, let $\mathcal{C}(h, v)$ be
 the set of the one-symbol programmes $[\sy b^-(t_1), \sy b^+(t'_1)] + [\sy
 b^-(t_2), \sy b^+(t'_2)]$ on $\{\sy b\}$ whose arguments have height at
@@ -1364,6 +1632,11 @@ Let $h, v \ge 0$.
 \item $D(h, v)$ is finite for all $h$ and $v$ exactly when
   \textup{(H)} implies $\UH$ on $R$ for every finite programme $P$ and
   every set $R$ such that each index has at most two positions on $R$.
+\item Let $h \ge 1$. Then $D(h, 2^{h-1}) \ge 2^{h-1} + h - 2$, and $D(1,
+  v) = 1$. The least heights over which $D(h, v)$ is taken are at most
+  $2^{h+5} - 17$ on the programmes whose two negative arguments are linear,
+  or whose two positive arguments are, and at most $h$ on the graded ones,
+  where $h$ is reached.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -1374,9 +1647,41 @@ clause has at most $2^{h+1}$ leaves; so (1) follows from
 Propositions~\ref{frag:prop-fixed-height}(3),
 \ref{frag:prop-cycle-rank}(2) and~(3) and~\ref{frag:prop-route-flows}(1),
 run on one programme of each class, and (2) from (1) and
-Corollary~\ref{frag:cor-swap}. Rows 13 and 14 bound the
-matchings of their programmes by $h$; the next example shows that no such
-bound holds for all of $\mathcal{C}(h, h + 1)$.
+Corollary~\ref{frag:cor-swap}. For (3), the arguments of height at most
+$1$ are variables, symbols and pairs of such terms, so that row 13
+applies; two linear negative arguments, or two linear positive ones, put
+the programme in row 11, whose bound $4\size{P} - 1$ is at most $2^{h+5} -
+17$ here; and row 14 bounds the graded programmes by $h$. For $h \ge 2$,
+the lower bound comes from the clause
+\begin{leftdisplay}
+J_h := [\sy b^-(\operatorname{bal}(y_1, \dots, y_m)),\ \sy b^+(\operatorname{bal}((y_2, \sy c),
+  \dots, (y_m, \sy c), \sy c))], \qquad m := 2^{h-1},
+\end{leftdisplay}
+where $\operatorname{bal}(u_1, \dots, u_m)$ is the tree of pairs with
+$u_1, \dots, u_m$, in this order, at the depth $h - 1$:
+\begin{leftdisplay}
+\operatorname{bal}(u) := u, \qquad \operatorname{bal}(u_1, \dots, u_{2l})
+  := (\operatorname{bal}(u_1, \dots, u_l), \operatorname{bal}(u_{l+1},
+  \dots, u_{2l})).
+\end{leftdisplay}
+Beside $[\sy b^-(y), \sy b^+(y)]$ it satisfies (H), and
+its loop asks for $y_i \eqd (y_{i+1}, \sy c)$ and $y_m \eqd \sy c$, so
+that $y_1$ receives a term of height $m - 1$, at the depth $h - 1$. The
+two negative arguments of this programme are linear; so, on the programmes of $\mathcal{C}(h,
+2^{h-1})$ with two linear negative arguments, the least upper bound lies
+between $2^{h-1} + h - 2$ and $2^{h+5} - 17$, exponential in $h$ both
+ways.
+
+For $h = 2$, $3$ and $4$, a computation (Appendix~\ref{app:checks}) finds
+programmes of $\mathcal{C}(2, 4)$, $\mathcal{C}(3, 5)$ and
+$\mathcal{C}(4, 7)$ that satisfy (H) and have matchings of cycles of least
+heights $6$, $10$ and $14$; Appendix~\ref{frag:app-two-positions} lists
+them. As $2^{h-1} + h - 2 \ge 4h - 2$ for $h \ge 5$, this gives, with (3),
+$D(h, 2^h) \ge 4h - 2$ for every $h \ge 2$, while $D(1, v) = 1$. Whether
+$D(2, 8)$ is finite is open. Rows 13 and 14 bound the matchings of their
+programmes by $h$; the next example shows that no such bound holds for
+all of $\mathcal{C}(h, h + 1)$.
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_ring_witnesses.py
 
 \begin{example}[Heights above the programme]\label{frag:ex-tall-rings}
 Let $k \ge 0$ and $h := k + 2$. Let $Y := (y_1, (y_2, \dots, (y_k, w)))$,
@@ -1401,7 +1706,7 @@ height at least $2h - 1$, and $D(h, h + 1) \ge 2h - 1$.
 % status: by hand, proof in the paper
 
 In $f_h$ the variable $w$ sits at depth $1$ and at depth $h$, and pairs sit
-inside pairs, so $f_h + S$ lies in neither row 13 nor row 14; it lies in
+inside pairs, so $f_h + S$ lies in none of the rows 13 to 15; it lies in
 neither row 11 nor row 12 either, as both arguments of $f_h$ are nonlinear,
 with sets of variables of which neither contains the other. That it
 satisfies (H) is shown in Appendix~\ref{frag:app-two-positions}: the
@@ -1503,7 +1808,8 @@ Proposition~\ref{frag:prop-cycle-rank} makes the same cut with principal
 unifiers in place of gains. In each fragment of
 Theorem~\ref{thm:fragments}, these mechanisms, helped in rows 5 to 7 by
 the factorisation into right factors, or in rows 1, 3, 13 and 14 a direct
-look at the equations or at their depths, bound the height of the
+look at the equations or at their depths, or in row 15 the levels of the
+nodes with a pumping at the lows of the shifts, bound the height of the
 solutions by a number $d$ computed from the programme, and from $k$ in row
 8; there (H) becomes $\Hd{d}$.
 
@@ -1534,7 +1840,9 @@ index off one another handles indices whose arguments have the same
 variables (row 9), and indices in which one argument holds the variables
 of all the others (row 12). Address pumping handles any unifiers and any
 sets of variables when the sharing of variables is one-sided (row 11), and
-a direct look handles shallow and graded arguments (rows 13 and 14). Beyond
+a direct look handles shallow and graded arguments (rows 13 and 14), and
+the levels of the nodes, with a pumping, handle the shift-graded ones (row
+15). Beyond
 these proofs lie unifiers that bind a variable to a term with several
 variables, or to terms with one variable whose letters share a value, and
 indices whose arguments have different sets of variables, none of which

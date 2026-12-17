@@ -501,7 +501,12 @@ narrows.
 \item \emph{Deciding (H).} Is (H) decidable? Theorem~\ref{thm:fragments}
   decides it on fragments, each with a bound $d$ such that (H) holds
   exactly when $\Hd{d}$ does, and Section~\ref{sec:fragments} shows that
-  variants of (H) are undecidable. Condition (H) itself is open.
+  variants of (H) are undecidable. Condition (H) itself is open. Where it
+  is decidable, what does it cost? On graded programmes with the shape of
+  row 13, deciding (H) is PSPACE-hard and takes space exponential in the
+  height alone, so it lies in EXPSPACE, and it is PSPACE-complete when the
+  height is logarithmic in the size (Theorem~\ref{frag:thm-graded-cost}).
+  Is it in PSPACE at every height, or EXPSPACE-hard?
 \item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
   some $d$? Each $\Hd{d}$ is decidable, and a failure of (H) is a finite
   matching that is not solvable, so a search for a failure of (H), run
@@ -537,17 +542,33 @@ narrows.
   a monoid of square matrices over a field a product $AB$ equal to the unit
   has $BA$ equal to it too; so the flows on $\sy b$, with a zero for the
   products that are not defined, form no such monoid. The answer is yes when
-  $f + S$ lies in one of the rows $10$ to $14$ of
-  Table~\ref{frag:tab-fragments}; the flows left open have two nonlinear
-  arguments, neither of whose sets of variables contains the other, and are
-  neither shallow nor graded. On the two-clause programmes of height at most
-  $h$ with at most $v$ variables in each clause, the least heights of the
-  matchings whose graphs are cycles are bounded exactly when (H) implies
-  $\UH$ there, the bound is then computed, and these bounds are finite for
-  all $h$ and $v$ exactly when (H) implies $\UH$ whenever each index has at
-  most two positions on $R$ (Proposition~\ref{frag:prop-ring-heights}). In
-  rows $13$ and $14$ the bound is $h$; with $h + 1$ variables in each
-  clause it is at least $2h - 1$ (Example~\ref{frag:ex-tall-rings}).
+  $f + S$ lies in one of the rows $10$ to $15$ of
+  Table~\ref{frag:tab-fragments}, and when the two shared-value flows of
+  $f$ are shift-graded (Lemma~\ref{frag:lem-shared-values} and
+  Theorem~\ref{frag:thm-shift-graded}); and (H) implies $\UH$ whenever
+  each index has at most two positions on $R$ and the flows of the steps
+  are shift-graded (the remark after
+  Theorem~\ref{frag:thm-shift-graded}). The flows left open have two nonlinear arguments,
+  neither of whose sets of variables contains the other, and are neither
+  shallow nor shift-graded. The smallest open cases are flows whose
+  arguments each give every variable one depth while their common
+  variables move by different shifts, a shape that $[\sy b^-((y, (y',
+  y'))), \sy b^+((y', (y, (y'', y''))))]$ has, and flows with a variable at
+  two depths inside one argument. Is there a
+  bound $d$ polynomial in the height and the number of variables for
+  shift-graded programmes, and a computable one for the programmes with at
+  most two positions per index whose steps have shift-graded flows? On the
+  two-clause programmes of height at most $h$ with at most $v$ variables in
+  each clause, the least heights of the matchings whose graphs are cycles
+  are bounded exactly when (H) implies $\UH$ there, their least upper bound
+  $D(h, v)$ is then computed, and these bounds are finite for all $h$ and
+  $v$ exactly
+  when (H) implies $\UH$ whenever each index has at most two positions on
+  $R$ (Proposition~\ref{frag:prop-ring-heights}). In rows $13$ and $14$ the
+  bound is $h$. On all these programmes, $D(1, v) = 1$, while $D(h, h + 1)
+  \ge 2h - 1$ (Example~\ref{frag:ex-tall-rings}), $D(h, 2^{h-1}) \ge
+  2^{h-1} + h - 2$, and $D(h, 2^h) \ge 4h - 2$ for every $h \ge 2$, by a
+  computation for $h = 2$, $3$ and $4$. Is $D(2, 8)$ finite?
 \item \emph{Bindings beyond pure terms.} Row 7 of
   Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
   variable to a ground term or to a term with one variable, and that no two
@@ -563,19 +584,20 @@ narrows.
   the proof of row 7: for the letters $(y, \sy c)$ and $((y, \sy c), y)$,
   the ground term $((\sy c, \sy c), \sy c)$ is a word of two letters and a
   word of one letter on the same base $\sy c$. Whatever the unifiers, rows
-  $10$ to $14$ give such a $d$ under their own conditions: at most two
+  $10$ to $15$ give such a $d$ under their own conditions: at most two
   positions per index with cycles of steps apart, one-sided sharing,
-  dominant positions, shallow arguments, and graded clauses. Elsewhere the
+  dominant positions, shallow arguments, graded clauses, and shift-graded
+  ones. Elsewhere the
   question is open.
 \item \emph{Arguments with different sets of variables.} Row 9 asks that
   the arguments on $R$ of each index have the same set of variables, and
   leaves their shapes, multiplicities and constants free. When they have
   different sets of variables, is there still such a computable $d$? Rows
-  $11$ to $14$ give one when the sharing of variables is one-sided, when one
+  $11$ to $15$ give one when the sharing of variables is one-sided, when one
   argument of each index holds the variables of the others, when the
-  arguments are shallow, and when every variable of an index sits at one
-  depth; row 10 gives one whatever the variables, under its own
-  conditions. The programmes $f_h + S$ of Example~\ref{frag:ex-tall-rings}
+  arguments are shallow, when every variable of an index sits at one depth,
+  and when all the common variables of a clause move by one depth; row 10
+  gives one whatever the variables, under its own conditions. The programmes $f_h + S$ of Example~\ref{frag:ex-tall-rings}
   lie in none of these rows. Elsewhere the question is open; as above, it
   asks whether (H) implies $\UH$ on the class.
 \end{itemize}

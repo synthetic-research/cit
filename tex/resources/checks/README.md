@@ -11,7 +11,7 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 - `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
   complexities, the one-variable compiler, the rank problems).
-- `fragments/`: twenty scripts for Section 7 (condition (H) and its
+- `fragments/`: twenty-one scripts for Section 7 (condition (H) and its
   fragments).
 - `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
   the composition bound, the scanner, and the test of closing of the
@@ -44,7 +44,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 36 scripts end with status 0.
+agreed. All 37 scripts end with status 0.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -63,7 +63,7 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the thirteen scripts in `deciding/`, these are the outputs recorded
   when the scripts were first run. The runs for the paper reproduce every
   one of them byte for byte.
-- For the twenty scripts in `fragments/`, the outputs are those of the runs
+- For the twenty-one scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
 - For the two scripts in `composition/`, `check-output.txt` is the output
@@ -262,6 +262,17 @@ programmes.
   matchings, 4,695 components (4,006 solvable; 21 of the 689 others
   rejected early, by a conflict of constants while composing tables), and
   an explicit path and cycle of 20 instances. Supports `thm:fragments`. 0.6 s. `12a398248e86705f`.
+- `check_H_ring_witnesses.py`. Three programmes of two clauses on one
+  symbol, of heights 2, 3 and 4 (with 4, 5 and 7 variables in a clause):
+  the flows of their routes, with first and last indices, saturate at 110,
+  227 and 56 classes, all defined, and the closed routes close, so (H)
+  holds; the 1,022 paths and the cycles of at most 9 instances unify
+  directly; and the matchings of the cycles of the words 122, 1121212 and
+  112 have the least heights 6, 10 and 14, computed from the matchings and
+  from the flows of the rotations. Control: [b-((Y,Z)), b+(Y)] with the
+  swap is rejected. Supports the computation after
+  `frag:prop-ring-heights`. 0.8 s. `7541042253c2ccf2`. Its output is that
+  of its first run, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
 

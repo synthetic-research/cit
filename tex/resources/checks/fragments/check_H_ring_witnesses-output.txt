@@ -1,0 +1,5 @@
+height 2: h = 2, v = 4, partners 1111, 110 route states saturated, 1022 paths up to 9 instances solvable, cycle of 122: least height 6
+height 3: h = 3, v = 5, partners 1111, 227 route states saturated, 1022 paths up to 9 instances solvable, cycle of 1121212: least height 10
+height 4: h = 4, v = 7, partners 1111, 56 route states saturated, 1022 paths up to 9 instances solvable, cycle of 112: least height 14
+control: [b-((Y,Z)), b+(Y)] with the swap is rejected (a closed route does not close: (H) fails)
+all comparisons agree

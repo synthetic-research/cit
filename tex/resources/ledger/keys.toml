@@ -415,3 +415,18 @@ label = "frag:prop-ring-heights"
 
 [RES-137]
 label = "frag:cor-swap"
+
+[RES-138]
+label = "frag:lem-shift-graded"
+
+[RES-139]
+label = "frag:thm-shift-graded"
+
+[RES-140]
+label = "frag:thm-graded-cost"
+
+[RES-141]
+label = "frag:lem-shared-values"
+
+[RES-142]
+label = "frag:prop-disjoint"

@@ -680,7 +680,7 @@ step of the procedure is a unification of terms of polynomial size, and
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsubsection{Graded clauses: row 14}\label{frag:app-graded}
+\subsubsection{Graded and shift-graded clauses: rows 14 and 15}\label{frag:app-graded}
 % ---------------------------------------------------------------------------
 
 \begin{proof}[Proof of Theorem~\ref{thm:fragments}, row 14, and of
@@ -716,30 +716,350 @@ $\equiv_h = \equiv_{h+1}$ on every matching, and $P$ is stable after $h$
 rounds.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~\ref{frag:prop-graded}(2)]
-Take two graded flows on different variables, $E = [\sy c^-(t_1), \sy
-d^+(t'_1)]$ and $E' = [\sy d^-(t_2), \sy e^+(t'_2)]$; let $m$ be the larger
-of their heights, and let $\sigma$ be a principal unifier of $t'_1 \eqd
-t_2$, so that $E E' = [\sy c^-(t_1[\sigma]), \sy e^+(t'_2[\sigma])]$. Read
-the equation as a matching of one instance of each flow with one link, and
-take the nodes of the four arguments, with the places of one variable
-merged into one node; each has one depth, as $E$ and $E'$ are graded. As
-above, each cell has one depth, each edge of the cell graph goes one level
-down, and no node lies below depth $m$. By the proof of
+\begin{proof}[Proof of Lemma~\ref{frag:lem-shift-graded}]
+Read the product as the path of its flows: instances $\gamma_1, \dots,
+\gamma_n$ of $E_1, \dots, E_n$, renamed apart, with a link from the right
+argument $r_i$ of $\gamma_i$ to the left argument $l_{i+1}$ of
+$\gamma_{i+1}$ for $1 \le i < n$, whose equations are those of
+Definition~\ref{flows:product}. Take its nodes and cells as in
+Section~\ref{frag:sec-cells}, and order its arguments as $l_1, r_1, l_2,
+\dots, l_n, r_n$. Let $o_0 := 0$ and $o_i := \frsh(E_1) + \dots +
+\frsh(E_i)$; give $l_i$ the offset $o_{i-1}$ and $r_i$ the offset $o_i$,
+and call the depth of a node in its argument, less the offset of that
+argument, its \emph{level}. The node of a variable of $\gamma_i$ has one
+level: its places in $l_i$ have one depth, and so have those in $r_i$; and
+when it has places in both, $E_i$ is not disjoint, and the depth in $r_i$
+exceeds the depth in $l_i$ by $\frsh(E_i)$, as the offset of $r_i$ exceeds
+that of $l_i$. Having one level is an equivalence on the nodes. It relates
+the two arguments $r_i$ and $l_{i+1}$ of each link, both of level $-o_i$,
+and the left children, and the right children, of any two pairs that it
+relates, one level deeper than these pairs. So it contains $\sim$: each
+cell has one level, and each edge of the cell graph goes one level deeper.
+As the product is defined, the path is solvable; by the proof of
 Lemma~\ref{frag:lem-cells}, read with one variable for each cell of
 variables in place of $\nil$, a principal unifier gives each node the
-value of its cell, of height the length of the longest walk from that
-cell, at most $m - j$ for a cell at depth $j$. So a variable at depth $j$
-of $t_1$ or of $t'_2$ receives a term of height at most $m - j$, and $E E'$
-has height at most $m$. A variable $z$ of $E E'$ is the variable of a cell
-of variables at some depth $j'$, or a variable of $t_1$ or of $t'_2$ in no
-equation, which keeps its places; in the value of a cell at depth $j$, $z$
-sits at the depth $j' - j$, so each of its places in $t_1[\sigma]$ and
-$t'_2[\sigma]$ has depth $j'$. So $E E'$ is graded. By
+value of its cell, and $u$ and $u'$ are, up to renaming, the values of the
+cells of the roots of $l_1$ and of $r_n$.
+
+(1) A variable $z$ of $F$ is the value of a cell $c$ of variables. A place
+of $z$ in $u$ at an address of length $D$ ends a walk of $D$ edges from the
+cell of the root of $l_1$, of level $0$, so $c$ has the level $D$; a place
+of $z$ in $u'$ at an address of length $D'$ ends a walk of $D'$ edges from
+the cell of the root of $r_n$, of level $-o_n$, so $D'$ is the level of
+$c$ plus $o_n$. So the places of $z$ in $u$ have one depth, and so have
+those in $u'$, and when $z$ occurs in both, its depth in $u'$ is its depth
+in $u$ plus $o_n$: $F$ is shift-graded. If $F$ is not disjoint, no $E_i$
+is, by Proposition~\ref{frag:prop-disjoint}(1), so $\frsh(F) = o_n =
+\frsh(E_1) + \dots + \frsh(E_n)$.
+
+(2) Let $\alpha$ be the address of a leaf of $u$, of length $D$, and $c$
+the cell at the end of the walk along $\alpha$ from the cell of the root of
+$l_1$; it has the level $D$. Let $X$ be the first argument, in the order
+above, that holds a node of $c$, and let $j := i - 1$ if $X = l_i$ and $j
+:= i$ if $X = r_i$, so that $X$ has the offset $o_j$. That node has a
+depth of at most $h$, so $D \le h - o_j$. If $j = 0$, this is (2); if
+$F_{\le j}$ is not disjoint, then $o_j = \frsh(F_{\le j})$ by (1), applied
+to $E_1, \dots, E_j$, and this is (2) again. It remains to show that
+$F_{\le j}$ is not disjoint when $j \ge 1$.
+
+Suppose that it is, and let $k \le j$ be least such that $F_{\le k}$ is
+disjoint. By Proposition~\ref{frag:prop-disjoint}(1), $u$ is, up to
+renaming, the left argument of $F_{\le k}$, so that argument has a leaf at
+$\alpha$. In the path of $E_1, \dots, E_k$, the first $k$ instances with
+the links between them, the equivalence $\sim_k$ that defines the cells
+has fewer generators than $\sim$, so it is contained in it, and, by
+induction along $\alpha$, the walk along $\alpha$ from the class of the
+root of $l_1$ ends in a $\sim_k$-class $c_k \subseteq c$. We show that a
+node of $c_k$ has a place in one of $l_1, r_1, \dots, r_{k-1}, l_k$. These
+arguments all come before $X$, as $k \le j$; so that node lies in $c$ and
+comes before $X$, against the choice of $X$.
+
+First, each pair node of $r_k$ is alone in its $\sim_k$-class. Indeed, let
+$\approx$ relate two nodes when they are equal, or when neither is a pair
+node of $r_k$ and $\sim_k$ relates them. This is an equivalence. It
+relates the two arguments of each link of the path of $E_1, \dots, E_k$,
+which joins some $r_i$ to $l_{i+1}$ with $i < k$, as $r_k$ lies in no link
+there; and when it relates two pairs that are not equal, these lie outside
+$r_k$, and so do their children, which lie in the arguments of their
+parents, and $\sim_k$ relates these children. So $\approx$ contains
+$\sim_k$, as claimed.
+
+Next, suppose that every node of $c_k$ has all its places in $r_k$; this
+covers symbols and variables alike. If $\alpha$ is empty, $c_k$ holds the
+root of $l_1$, which is not in $r_k$. Otherwise the walk enters $c_k$ from
+a class $c'$ through a pair $p$ whose child lies in $c_k$; that child has
+its places in $r_k$, so $p$, the parent of one of them, is a pair node of
+$r_k$, and $c' = \{p\}$. If $c'$ is the first class of the walk, it holds
+the root of $l_1$, a contradiction. Otherwise the walk enters $c'$ through
+a pair whose child is $p$, that is, through the parent of $p$ in $r_k$,
+whose class is again a single pair node of $r_k$; going back along the
+walk, the first class, that of the root of $l_1$, would be a single pair
+node of $r_k$, which it is not. So some node of $c_k$ has a place outside
+$r_k$, in one of $l_1, r_1, \dots, r_{k-1}, l_k$; the node of a variable
+of $\gamma_k$ with places in $l_k$ and in $r_k$ is such a node. This
+proves (2).
+
+(3) For a flow $E = [\sy a^-(t), \sy d^+(t')]$, let $E^\vee := [\sy
+d^-(t'), \sy a^+(t)]$. The principal product of $E_n^\vee, \dots,
+E_1^\vee$ solves the same equations as that of $E_1, \dots, E_n$, and is
+$F^\vee$; these flows are shift-graded, with the shifts $-\frsh(E_i)$; and
+the principal products of their first factors are the flows
+$(F_{\ge i})^\vee$. So (3) is (2) for them.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-graded}(2)]
+A graded flow is shift-graded, of shift $0$. Let $E$ and $E'$ be graded
+flows whose principal product is defined, and let $m$ be the larger of
+their heights. By Lemma~\ref{frag:lem-shift-graded}, with all shifts $0$,
+the product is shift-graded, of shift $0$ when it is not disjoint, and its
+arguments have height at most $m$; a shift-graded flow of shift $0$ is
+graded, and so is a disjoint shift-graded flow. By
 Lemma~\ref{flows:stages} and induction, a principal product of flows from
 a finite set of graded flows is a graded flow of height at most the
 largest of their heights, whose symbols occur in them; and there are
 finitely many such flows, up to renaming.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-graded-cost}]
+(1) By the proof of row 14, the cell graph of every matching of $P$ has no
+cycle, so by Lemma~\ref{frag:lem-cells}(1) a matching is solvable exactly
+when it has no clash; and if some matching has a clash, some tree matching
+has one (Proposition~\ref{frag:prop-low-rank}).
+
+(2) Write $E_j = [\sy b^-(t_j), \sy b^+(t'_j)]$ for the flows of the
+indices with positions on $R$. A tree matching is a path of instances, as
+each instance has two occurrences on $R$ and each occurrence lies in at
+most one link; and as partners have opposite signs, each link joins the
+positive occurrence of an instance to the negative occurrence of the next,
+once the path is read from a suitable end. So it is the path of a word $w$
+(Section~\ref{frag:sec-two-positions}), and it is solvable exactly when the
+flow $F_w$ of $w$ is defined. For a word $w$ with $F_w$ defined, let $R_w$
+be its right argument; if $w j$ is a word, $F_{wj} = F_w E_j$ is defined
+exactly when $R_w$ and $t_j$, renamed apart, unify, and then $R_{wj} =
+t'_j[\theta]$ for a principal unifier $\theta$ of $R_w \eqd t_j$
+(Lemma~\ref{flows:stages}). By (1), $P$ violates (H) exactly when some word
+$w$ with $F_w$ defined and some index $j$ that may follow the last index of
+$w$ give an $R_w$ that does not unify with $t_j$. By
+Proposition~\ref{frag:prop-graded}(2), $R_w$ has height at most $h$. So
+let the \emph{states} be the pairs $(u, i)$ of a term $u$ of height at most
+$h$, up to renaming, and an index $i$, with an edge from $(u, i)$ to
+$(t'_j[\theta], j)$ when $j$ may follow $i$ and $\theta$ is a principal
+unifier of $u \eqd t_j$, renamed apart. Then $P$ violates (H) exactly when
+some state $(u, i)$ is reached from a state $(t'_{j_0}, j_0)$ and has an
+index $j$ that may follow $i$ with $u$ and $t_j$ not unifiable. A term of
+height at most $h$ has fewer than $2^{h+1}$ nodes, each a pair, a symbol
+of $P$ or one of at most $2^h$ variables, so a state is written in
+$2^{O(h)}$ times $O(\log n)$ bits, for $P$ of size $n$, and an edge is
+checked by unification in time polynomial in that length. Guessing a path
+of states one state at a time decides the violation of (H) in
+nondeterministic space $2^{O(h)}$ times a polynomial in $n$, and Savitch's
+theorem, which squares the space, turns this into a deterministic
+procedure in space of the same form, which also decides (H).
+
+(3) We reduce to (H) the following problem: given deterministic finite
+automata $A_1, \dots, A_k$ over one alphabet $\Sigma$, with sets of states
+$Q_i$, initial states $q^0_i$, transition functions $\delta_i$ and sets of
+final states $F_i$, is there a nonempty word that all of them accept? Let
+$N := \lvert Q_1 \rvert + \dots + \lvert Q_k \rvert$ and $m$ least with
+$2^m \ge N$. A \emph{tree} is a term whose leaves all lie at depth $m$,
+with $2^m$ leaves, the \emph{entries}; fix different entries for the pairs
+$(i, q)$ with $q \in Q_i$, and fill the other entries with fresh variables.
+On $\{\sy b\}$, with symbols $\sy s$, $\sy e$, $\sy c$ and $\sy d$, take
+the clauses
+\begin{itemize}
+\item \emph{start}, $[\sy b^-(\sy s), \sy b^+(T)]$, where $T$ has the entry
+  $(z_i, z_i)$ at $(i, q^0_i)$ for each $i$ and fresh variables at the
+  other entries;
+\item for each letter $a \in \Sigma$, $[\sy b^-(T_a), \sy b^+(T'_a)]$,
+  where $T_a$ has the entry $y_{i, \delta_i(q, a)}$ at $(i, q)$, and
+  $T'_a$ has the entry $y_{i, q'}$ at $(i, q')$ when $q' = \delta_i(q, a)$
+  for some $q$, and a fresh variable otherwise;
+\item \emph{test}, $[\sy b^-(U), \sy b^+(\sy e)]$, where $U$ has the entry
+  $(x_i, x_{i+1})$ at $(i, q)$ for each $q \in F_i$, with $x_1 := \sy c$,
+  $x_{k+1} := \sy d$ and variables $x_2, \dots, x_k$, and fresh variables
+  at the other entries.
+\end{itemize}
+Each variable has all its places at one depth, $m$ or $m + 1$, so the
+programme is graded; its height is $m + 1$, its size $O(\lvert \Sigma
+\rvert N)$, and it is computed in polynomial time. As $T$ alone has more
+than $2^m$ nodes, $h = m + 1 < 1 + \log_2 \size{P}$. No positive argument
+is $\sy s$ and no negative one is $\sy e$, so no index may precede start
+and none may follow test. The trees $T'_a$ have different variables at
+their entries and unify with every tree, and $T$ unifies with every $T_a$,
+whose entries are variables; so start may precede every letter, and every
+letter may precede every letter and test; and start may precede test
+exactly when the chain below does not form for the empty word.
+
+Following the flow of start $a_1 \cdots a_n$ by induction on $n$, its right
+argument is a tree whose entries are pairwise different variables except
+one entry $(z_i, z_i)$ for each $i$, at $(i, \delta_i(q^0_i, a_1 \cdots
+a_n))$, and no two entries share a variable: the product with the next
+letter $a$ unifies, for each $(i, q')$, the entries $(i, q)$ with
+$\delta_i(q, a) = q'$, which have no variable in common, and such a
+unification of variables and at most one pair $(z_i, z_i)$ never fails;
+it gives $y_{i, q'}$ the value $(z_i, z_i)$ exactly when the marked entry
+$(i, \delta_i(q^0_i, a_1 \cdots a_{n-1}))$ is among them. In the same way
+the flow of a word of letters, with or without start, is always defined,
+and without start its right argument is a tree of pairwise different
+variables, which unifies with $U$. A word that ends with test after start
+and $n \ge 1$ letters asks, at each final entry $(i, q)$, that the entry
+there unify with $(x_i, x_{i+1})$: a variable entry takes that value, and
+the marked entry, when $q$ is final, asks for $x_i \eqd z_i \eqd x_{i+1}$.
+So the equations join $\sy c = x_1$ to $x_{k+1} = \sy d$, a clash, exactly
+when every $A_i$ accepts $a_1 \cdots a_n$, and are solvable otherwise. By
+(1) and the proof of (2), the programme violates (H) exactly when all the
+automata accept a common nonempty word.
+
+That problem is PSPACE-hard. Take a deterministic machine $M$ that works in
+space $\ell$ on inputs of length $\ell$ and accepts a PSPACE-complete set,
+which exists by padding. A computation of $M$ on $x$ is a word $c_0 \# c_1
+\# \cdots \# c_t$ of configurations, each a word of length $\ell$ over the
+tape symbols with one of them marked by the state. Let $A_0$ check that
+the word has this form, that $c_0$ is the initial configuration on $x$ and
+that $c_t$ has an accepting state; and for $1 \le p \le \ell$, let $A_p$
+check that the symbol at the position $p$ of each block other than $c_0$
+is the one that the transition function of $M$ gives from the symbols at
+the positions $p - 1$, $p$ and $p + 1$ of the block before. Each needs a
+number of states polynomial in $\ell$, as it counts positions up to
+$\ell + 1$ and remembers three symbols, and the words that all of them
+accept, which are nonempty, are the accepting computations of $M$ on $x$.
+So $x$ is accepted exactly when $A_0, \dots, A_\ell$ accept a common
+nonempty word, that is, when the programme built from them violates (H).
+As the complement of a PSPACE-complete set is PSPACE-complete, the
+composite reduction makes (H) PSPACE-hard on the programmes of (2), already on those with $h \le 1 + \log_2 \size{P}$; on
+these, (2) gives space $2^{O(h)}$ times a polynomial in $\size{P}$, which
+is polynomial, so (H) is PSPACE-complete there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-shift-graded}, and of
+Theorem~\ref{thm:fragments}, row 15]
+Write $E_j = [\sy b^-(t_j), \sy b^+(t'_j)]$ for the flows of the indices
+with positions on $R$, and, for a word $w$ whose flow $F_w$ is defined,
+$L_w$ and $R_w$ for its left and right arguments, and $Y_w$ for the set of
+their common variables. The \emph{state} of $w$ is the triple $(R_w, Y_w,
+j)$, up to renaming, where $j$ is the last index of $w$.
+
+\emph{States.} Let $w j$ be a word. Then $F_{wj} = F_w E_j$
+(Lemma~\ref{flows:stages}) is defined exactly when $R_w$ and $t_j$,
+renamed apart, unify; let $\theta$ be a principal unifier. Then $R_{wj} =
+t'_j[\theta]$ and $L_{wj} = L_w[\theta]$, and a variable $x$ of $L_w$ that
+is not in $R_w$ lies outside the equation, so $\theta$ sends it to a
+variable that occurs in no other value of $\theta$ (\compI, Lemma
+``Variables outside the equations''), and not in $t'_j[\theta]$. So
+$Y_{wj}$ is the set of the variables of $t'_j[\theta]$ that occur in some
+$x[\theta]$ with $x \in Y_w$, and whether $F_{wj}$ is defined, and the
+state of $w j$, depend only on the state of $w$ and on $j$; whether $w j$
+is a word depends only on the last index of $w$ and on $j$.
+
+\emph{Record lows.} Let $w = j_1 \cdots j_n$ be a word whose flow is
+defined and not disjoint. By Proposition~\ref{frag:prop-disjoint}(1), the
+flows of the parts $j_{i+1} \cdots j_l$ of $w$ are not disjoint, so by
+Lemma~\ref{frag:lem-shift-graded}(1) the flow of such a part has the shift
+$s_l - s_i$, where $s_0 := 0$ and $s_i := \frsh(E_{j_1}) + \dots +
+\frsh(E_{j_i})$. Call $i \ge 1$ a \emph{record low} of $w$ when $s_i <
+s_{i'}$ for all $i' < i$. At a record low $i$, each part $j_{i'+1} \cdots
+j_i$ with $i' < i$ has a negative shift, so by
+Lemma~\ref{frag:lem-shift-graded}(3), applied to $j_1 \cdots j_i$, the
+right argument of the flow of $j_1 \cdots j_i$ has height at most $h$, and
+the state of $j_1 \cdots j_i$ is one of the $\nu$ triples of the
+statement. Each record low is at most $c$ below the least of the earlier
+values: $s_i = s_{i-1} + \frsh(E_{j_i}) \ge s_{i-1} - c$.
+
+(1) Let $P$ satisfy (H), so that the flow of every word is defined, as its
+path is a tree matching. Let $w$ be a word whose flow is not disjoint, and
+suppose that two record lows $i < i'$ of $w$ give $u := j_1 \cdots j_i$
+and $u v$, with $v := j_{i+1} \cdots j_{i'}$, one state. The two states
+have the last index $j_i = j_{i'}$, and $j_{i+1}$ may follow $j_i$; so $u
+v^n$ is a word for every $n \ge 1$, $v$ is a closed route, and, by
+induction on $n$ and the paragraph on states, $u v^n$ has the state of $u$,
+whose set $Y$ is not empty, as the flow of $u v$ is a part of that of $w$
+and so is not disjoint. So the flow of $u v^n$ is not disjoint, and by
+Proposition~\ref{frag:prop-disjoint}(1) and
+Lemma~\ref{frag:lem-shift-graded}(1), the flow of $v^n$ is not disjoint
+and has the shift $n (s_{i'} - s_i) \le -n$. A common variable of its two
+arguments sits in the right one at its depth $e$ in the left one plus that
+shift, so $e \ge n$, and the left argument of the flow of $v^n$ has height
+at least $n$, for every
+$n$; but as $v$ is a closed route, these flows are finitely many, up to
+renaming, by Proposition~\ref{frag:prop-route-flows}(2). So the record lows
+of $w$ have different states, and they are at most $\nu$ in number; as each
+lies at most $c$ below the earlier values, $s_i \ge -c\nu$ for all $i$.
+Now let $w$ be any word. Each prefix $j_1 \cdots j_i$ of $w$ whose flow is
+not disjoint is a word as above, and its shift, the last of its own
+numbers $s$, is at least $-c\nu$; so by
+Lemma~\ref{frag:lem-shift-graded}(2), $\hgt(L_w) \le h + c\nu$. The
+programme with the literals $\sy b^-(t'_j)$ and $\sy b^+(t_j)$ in each
+index $j$, the signs exchanged, has the same matchings with the same
+equations, so it satisfies (H); it is
+shift-graded, with the opposite shifts and the same $h$, $c$ and $\nu$;
+and its words are those of $P$ read backwards, with the arguments of their
+flows exchanged. So $\hgt(R_w) \le h + c\nu$ too.
+
+Let $\mu := 2^{h + c\nu + 1} - 1$, so that a term of height at most $h +
+c\nu$ has at most $\mu$ nodes. A connected matching of $P$ is a path or a
+cycle of instances, as each instance has two occurrences on $R$, and
+different connected matchings have no variable in common. A cycle has a
+ground unifier within height $2\mu - 1$ by
+Proposition~\ref{frag:prop-route-flows}(1). Read a path as a word $w = j_1
+\cdots j_n$, as in the proof of Theorem~\ref{frag:thm-graded-cost}(2).
+Under a principal unifier of its equations, the first and the last
+occurrence carry $L_w$ and $R_w$, and the two occurrences of the link
+after the $i$-th instance carry, up to renaming, $R_{w_1}[\sigma]$, where
+$w_1 := j_1 \cdots j_i$, $w_2 := j_{i+1} \cdots j_n$, and $\sigma$ is a
+principal unifier of $R_{w_1} \eqd L_{w_2}$, renamed apart, by staged
+unification (\compI, Fact ``Staged unification''). As in the proof of
+Proposition~\ref{frag:prop-route-flows}(1), a unification of two terms of
+at most $\mu$ nodes each gives values of height less than $2\mu$. Sending
+the remaining variables to $\nil$ changes no height. So
+every matching has a ground unifier under which every argument has height
+at most $2\mu - 1 < d$, and $P$ satisfies $\Hd{d}$. As $\Hd{d}$ implies
+(H), $P$ satisfies (H) exactly when it satisfies $\Hd{d}$, which is
+decidable by Proposition~\ref{frag:prop-fixed-height}(2). This is also
+row 15 of Theorem~\ref{thm:fragments}: whether $P$ is shift-graded is read
+off its arguments.
+
+(2) Now every sequence of indices is a word and a closed route. The
+argument of (1) goes through for the words whose flows are defined, with
+two changes. In it, the flow of $u v^n$ is defined because $u v^n$ has the
+state of $u$, as the states decide whether the flows are defined. And the
+flow of $v$ is defined, as a part of that of $u v$, so it closes by
+hypothesis; the matching of the closed route $v$ is then solvable, and a
+ground unifier of it, given to every copy of $v$, solves the path of $v^n$;
+the flow of $v^n$, whose arguments are those of this path under a
+principal unifier, has arguments of height at most the largest height of
+an argument under that ground unifier, for every $n$. So the flows of the
+words that are defined have arguments of height at most $h + c\nu$, and
+their symbols occur in $P$; there are finitely many of them, up to
+renaming.
+\end{proof}
+
+\begin{proof}[Proof of the two claims after Theorem~\ref{frag:thm-shift-graded}]
+\emph{Weighted depths.} Fix two integers $w_L \ge 1$ and $w_R \ge 1$, and
+let the weighted
+depth of a place be the sum of $w_L$ over the left steps and $w_R$ over the
+right steps of its address. In the proof of
+Lemma~\ref{frag:lem-shift-graded}, with weighted depths and shifts, the
+levels are again constant on each node and on the arguments of each link,
+and the left children, and the right children, of related pairs have
+equal levels, $w_L$ or $w_R$ below theirs; nothing else about depths is
+used. So the lemma holds with weighted heights and shifts, and so does the
+proof of Theorem~\ref{frag:thm-shift-graded}, with $\nu$ counting the terms
+of weighted height at most $h$, finitely many: there, a shift of at most
+$-n$ puts a common variable at a weighted depth of at least $n$, so at a
+depth of at least $n / \max(w_L, w_R)$, and the weighted bound $h + c\nu$
+bounds the heights by $(h + c\nu) / \min(w_L, w_R)$; a uniform height
+follows as in (1).
+
+\emph{Two positions per index.} Let each index have at most two positions
+on $R$, let the flow of each step be shift-graded, and let $P$ satisfy (H).
+The flow of a route is the principal product of the flows of its steps, so
+it is shift-graded by Lemma~\ref{frag:lem-shift-graded}(1). In the proof
+of Proposition~\ref{frag:prop-route-flows}(4), the hypothesis is applied
+only to the programmes $P_B$, whose clauses are flows of routes of $P$ and
+which satisfy (H); so they are shift-graded, and satisfy $\UH$ by
+Theorem~\ref{frag:thm-shift-graded}(1). The rest of that proof gives
+$\UH$ for $P$. So (H) implies $\UH$ on these programmes, and
+Proposition~\ref{frag:prop-fixed-height}(3) decides (H) on them.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -1284,7 +1604,7 @@ decided by Proposition~\ref{frag:prop-fixed-height}(2).
 \end{proof}
 
 \begin{proof}[Proof of the last sentence of Theorem~\ref{thm:fragments}]
-Rows 1, 2, 4, 5, 6, 9, 13 and 14 are conditions on the arguments and on
+Rows 1, 2, 4, 5, 6, 9 and 13 to 15 are conditions on the arguments and on
 the positions, checked by reading them. Rows 3 and 7 ask for a
 decomposition and for a principal unifier of each pair of partners, both
 computed by unification; in row 7, the letters are found among the
@@ -1832,6 +2152,97 @@ when $t$ is linear or holds the variables of $t'$. In each case (H) implies
 $\UH$ by Theorem~\ref{thm:fragments}.
 \end{proof}
 
+\begin{proof}[Proof of Lemma~\ref{frag:lem-shared-values}]
+(1) Write $F_n$ for the flow of the word with $n$ copies of $g$, $A_n$ for
+the principal product of $K_{e_1}, \dots, K_{e_{n-1}}$, and $A_1 := [\sy
+b^-(\bar x), \sy b^+(\bar x)]$, whose product with $K_e$ is $K_e$. We show
+by induction on $n \ge 1$ that $F_n$ is defined exactly when $A_n$ is, and
+is then $[\sy b^-(t[\bar a/\bar x]), \sy b^+(t'[\bar a'/\bar x])]$, with
+fresh variables in place of the other variables of $t$ and $t'$, for $A_n
+= [\sy b^-(\bar a), \sy b^+(\bar a')]$. For $n = 1$ this is $g$. Let it
+hold for $n$, and let $e := e_n$. As $C_k^e$ moves the slots, $F_n C_k^e =
+[\sy b^-(t[\bar a/\bar x]), \sy b^+(t'_{(e)}[\bar a'/\bar x])]$, and its
+product with $g$, renamed apart as $t^\circ$ and $t'^\circ$ with $\bar
+x^\circ$ for $\bar x$, solves $t'_{(e)}[\bar a'/\bar x] \eqd t^\circ$.
+This is the equation $t'_{(e)} \eqd t^\circ$ together with $\bar x \eqd
+\bar a'$. By staged unification (\compI, Fact ``Staged unification''),
+solving $t'_{(e)} \eqd t^\circ$ first, by $\theta_e$, leaves $\bar
+x[\theta_e] \eqd \bar a'$, the equation of the principal product of $A_n$
+and $K_e$; so $F_{n+1}$ is defined exactly when $K_e$ and $A_{n+1} = A_n
+K_e$ are (Lemma~\ref{flows:stages}). Let $\theta'$ be a principal unifier of
+$\bar a' \eqd \bar x[\theta_e]$, so that $A_{n+1} = [\sy b^-(\bar
+a[\theta']), \sy b^+(\bar x^\circ[\theta_e][\theta'])]$. The other variables of
+$t$ and of $t'^\circ$ lie outside the equations, so $F_{n+1} = [\sy
+b^-(t[\bar a[\theta']/\bar x]), \sy b^+(t'[\bar x^\circ[\theta_e][\theta']/\bar
+x])]$, with fresh variables in place of them. Each $x_i$ occurs in $t$ and
+in $t'$, so $\bar a$ is read off the left argument of $F_n$ at a place of
+each $x_i$, and $\bar a'$ off the right one; so a renaming between two such
+flows restricts to one between their products.
+
+(2) Moving the slots of both sides of an equation between $k$-tuples by
+the same number keeps its unifiers. So $C_k^a\, F\, C_k^b$ closes exactly
+when $t[\bar a/\bar x] \eqd t'_{(e)}[\bar a'/\bar x]$ has a unifier, with
+the variables shared as they are. This is the equation $t'_{(e)} \eqd
+t^\circ$ with $\bar x \eqd \bar a'$ and $\bar x^\circ \eqd \bar a$; solving
+the first by $\theta_e$ leaves $\bar x[\theta_e] \eqd \bar a'$ and $\bar
+x^\circ[\theta_e] \eqd \bar a$, which have a unifier exactly when $\theta'$
+exists and $\bar a[\theta'] \eqd \bar x^\circ[\theta_e][\theta']$ has one, that
+is, when $A K_e$ is defined and closes. For $F = g$, take $A = A_1$.
+
+(3) The flow $C_k^k = [\sy b^-((y_1, \dots, y_k)), \sy b^+((y_1, \dots,
+y_k))]$ changes no flow whose arguments are $k$-tuples, so the flow of a
+word of $Q$ is that of a word $C_k^a$, with $1 \le a \le k$, or $C_k^a\,
+F\, C_k^b$, with $0 \le a, b < k$ and $F$ the flow of $g$ or of a word of
+(1). The flows $C_k^a$ are defined and close, as one value for all the
+$y_i$ solves their equations. Every product of flows among $K_0, \dots,
+K_{k-1}$ is $A K_e$ for some $e$ and some $A$ that is $A_1$ or a shorter
+such product. So by (1) and (2), every word of $Q$ has a defined flow that
+closes exactly when every such product is defined and closes, and by
+Proposition~\ref{frag:prop-route-flows}(3) this is (H) for $Q$. When every
+such product is defined, $K_i K_j$ is for all $i$ and $j$, so every
+negative position of $K$ is a partner of every positive one, and the same
+proposition makes the condition (H) for $K$. By (1), different products of
+these flows give different flows of words of $Q$, so $N$ is at most their
+number; and the flows of the words of $Q$ are the $k$ flows $C_k^a$ and
+the flows $C_k^a\, F\, C_k^b$, with $k^2$ choices of $a$ and $b$ and at
+most $N + 1$ of $F$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-disjoint}]
+(1) Let $D = [\sy b^-(p), \sy b^+(q)]$ be disjoint and $E = [\sy b^-(t),
+\sy b^+(t')]$ a flow with its variables apart, and let $D E$ be defined,
+by a principal unifier $\theta$ of $q \eqd t$. The variables of $p$ lie
+outside this equation, so $\theta$ sends them injectively to variables
+that occur in no other value of $\theta$ (\compI, Lemma ``Variables
+outside the equations''): $p[\theta]$ is $p$ up to renaming, and it shares
+no variable with $t'[\theta]$. So $D E = [\sy b^-(p[\theta]), \sy
+b^+(t'[\theta])]$ is disjoint, with the left argument of $D$; in the same
+way, $E D$ is disjoint, when defined, with the right argument of $D$. By
+Lemma~\ref{flows:stages}, $F$ is the principal product of the products of
+$E_1, \dots, E_{i-1}$, of $E_i, \dots, E_l$ and of $E_{l+1}, \dots, E_n$,
+leaving out the empty ones; so the product of $E_1, \dots, E_l$ is
+disjoint, with the right argument of that of $E_i, \dots, E_l$, and $F$,
+its product with the last part, is disjoint with its left argument; and
+symmetrically for the right argument.
+
+(2) Let $F$ be a disjoint product over $A$, of $E_1, \dots, E_n$, and let
+$i$ be least such that the product of $E_1, \dots, E_i$ is disjoint. By
+(1), the left argument of $F$ is that of this product, which is the product
+of $E_i \in A$ with a product over $A$ that is not disjoint, or $E_i$
+alone when $i = 1$; so it is one of at most $(N + 1) \lvert A \rvert$
+terms, up to renaming. So is the right argument of $F$, and $F$, being
+disjoint, is fixed up to renaming by its two arguments.
+
+(3) A product over $A$ in which $g$ occurs at least $N$ times has a part
+$g\, G_1\, g \cdots G_{N-1}\, g$, with each $G_i$ a product over $B$ or
+left out, whose product is defined, as a part of a defined product
+(Lemma~\ref{flows:stages}), and so disjoint by hypothesis; by (1), the
+whole product is disjoint. So the products over $A$ that are not disjoint
+are products of $G_0, g, G_1, \dots, g, G_r$ with $r < N$, each $G_i$ a
+product over $B$ or left out: finitely many, up to renaming. By (2), the
+products over $A$ are finitely many.
+\end{proof}
+
 \begin{proof}[Proof of Proposition~\ref{frag:prop-one-orbit}]
 (1) For $s = (r, r')$, the flow of $\rho s$ is $E_\rho E_s$, whose right
 argument is $t_{r'}[\sigma]$ for a principal unifier $\sigma$ of the right
@@ -1917,7 +2328,77 @@ every $D(h, v)$ is finite, (H) implies $\UH$ on every programme $f +
 S$ of Corollary~\ref{frag:cor-swap}, which lies in $\mathcal{C}(h, v)$ for
 large enough $h$ and $v$, by (1); so the flows of its words are finitely
 many when it satisfies (H), and the corollary concludes.
+
+(3) Arguments of height at most $1$ are variables, symbols and pairs of
+such terms, so every programme of $\mathcal{C}(1, v)$ lies in row 13 and,
+under (H), satisfies $\Hd{1}$ (Theorem~\ref{thm:fragments}); so $D(1, v)
+\le 1$. The programme $[\sy b^-((\sy c, \sy c)), \sy b^+((\sy c, \sy
+c))] + [\sy b^-(\sy c), \sy b^+(\sy c)]$ has no variable, its matchings
+ask only for equations between equal ground terms, and the loop of its
+first clause has the least height $1$; so $D(1, v) = 1$.
+
+For $h = 1$ the lower bound is $0$. Let $h \ge 2$, $m := 2^{h-1}$ and $P
+:= J_h + [\sy b^-(y), \sy b^+(y)]$. The arguments of $J_h$ have the
+heights $h - 1$ and $h$, and $J_h$ has $m$ variables, so $P$ lies in
+$\mathcal{C}(h, m)$. The negative arguments of $P$ have different
+variables at all their leaves, and its positive arguments are a variable
+and a term with the shape of $\operatorname{bal}(y_1, \dots, y_m)$ down to the depth $h
+- 1$; so every positive argument unifies with every negative one, renamed
+apart, and every negative position is a partner of every positive one; by Proposition~\ref{frag:prop-route-flows}(3), $P$ satisfies (H) when
+the flow of every word is defined and closes. The flow $[\sy b^-(y), \sy
+b^+(y)]$ changes no flow under principal products, and it closes; so it
+remains to look at the flows $J_h^n$ of the words of $n \ge 1$ copies of
+$J_h$. By induction on $n$, $J_h^n = [\sy b^-(\operatorname{bal}(y_1, \dots, y_m)), \sy
+b^+(\operatorname{bal}(r^n_1, \dots, r^n_m))]$, where $r^n_i$ is $y_{i+n}$ inside $n$
+pairs $(\cdot, \sy c)$ when $i + n \le m$, and a ground term otherwise:
+the product with $J_h$ gives the variables of the linear left argument of
+a copy of $J_h$ the values $r^n_1, \dots, r^n_m$, and its right argument
+has $(r^n_{i+1}, \sy c)$ at the leaf $i < m$ and $\sy c$ at the leaf $m$.
+So $J_h^n$ is defined, and it closes: the equations $y_i \eqd r^n_i$ give
+each $y_i$ a term in which only $y_{i+n}$ occurs, or none, and, solved
+from $i = m$ down, they put no variable inside itself. So $P$ satisfies
+(H). The loop of $J_h$ asks for $y_i \eqd (y_{i+1}, \sy c)$, for $i < m$,
+and $y_m \eqd \sy c$; its only solution gives $y_1$ a term of height $m -
+1$, and the negative argument, with $y_1$ at the depth $h - 1$, the height
+$m + h - 2$. So $D(h, m) \ge 2^{h-1} + h - 2$.
+
+If the two negative arguments of a programme of $\mathcal{C}(h, v)$ are
+linear, marking its negative positions out and its positive ones in puts
+it in row 11, and if its two positive arguments are linear, the opposite
+marking does. Each of its four arguments has at most $2^{h+1} - 1$ nodes,
+so $\size{P} \le 4 (2^{h+1} - 1)$, and under (H) it satisfies $\Hd{d}$ for
+$d = 4\size{P} - 1 \le 2^{h+5} - 17$ (Theorem~\ref{thm:fragments}). A
+graded programme satisfies $\Hd{h}$ under (H), by row 14. For a ground
+term $g$ of height $h$, the programme $[\sy b^-(g), \sy b^+(g)] + [\sy
+b^-(\sy c), \sy b^+(\sy c)]$ is graded, satisfies (H), as its matchings ask
+only for equations between equal ground terms, and the loop of its first
+clause has the least height $h$.
 \end{proof}
+
+The programmes of the computation after
+Proposition~\ref{frag:prop-ring-heights} are, on $\{\sy b\}$ and with the
+swap $S$,
+\begin{leftdisplay}
+&P_2 := [\sy b^-((y_1, (y_2, y_3))),\ \sy b^+((y_2, (y_1, y_1)))]\\
+&\qquad + [\sy b^-(((y_1, y_2), y_2)),\ \sy b^+(((y_1, y_1), (y_3,
+  y_4)))],\\
+&P_3 := [\sy b^-((((y_1, y_2), y_2), (y_3, (y_4, y_4)))),\ \sy
+  b^+((((y_5, y_4), y_3), y_5))] + S,\\
+&P_4 := [\sy b^-(((y_1, (y_2, (y_3, y_3))), ((y_4, (y_1, y_4)), y_4))),\\
+&\qquad \sy b^+((((y_5, (y_2, y_6)), (y_2, (y_7, y_3))), y_7))] + S.
+\end{leftdisplay}
+In each, every negative position is a partner of every positive one.
+Writing $E_1$ and $E_2$ for the flows of the two clauses, the matchings of
+the words $E_1 E_2 E_2$ of $P_2$, $E_1 E_1 E_2 E_1 E_2 E_1 E_2$ of $P_3$,
+and $E_1 E_1 E_2$ of $P_4$ have the least heights $6$, $10$ and $14$. The
+check computes, for each programme, the flows of its words, up to
+renaming, with their first and last indices, closing them under products
+with $E_1$ and $E_2$ until no new one appears; each is defined and closes,
+which gives (H) by Proposition~\ref{frag:prop-route-flows}(3). It also
+unifies the
+paths and the cycles of at most nine instances directly, and computes each
+least height twice, from the matching and from the flows of the rotations
+of the word.
 
 \begin{proof}[Proof of the claims of Example~\ref{frag:ex-tall-rings}]
 The arguments of $f_h$ have heights $h$ and $2$, those of $S$ height $1$;

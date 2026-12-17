@@ -137,7 +137,8 @@
     "flows:stages",
     "flows:balanced",
     "prop:paths-cycles",
-    "thm:automaton"
+    "thm:automaton",
+    "frag:lem-shift-graded"
    ],
    "fingerprint": "b066c1057731c378",
    "proof_fingerprint": null,
@@ -227,8 +228,13 @@
    "cited_by": [
     "flows:balanced",
     "thm:composition-bound",
+    "thm:fragments",
     "frag:prop-graded",
-    "frag:prop-route-flows"
+    "frag:thm-graded-cost",
+    "frag:prop-route-flows",
+    "frag:lem-shared-values",
+    "frag:prop-disjoint",
+    "frag:thm-shift-graded"
    ],
    "fingerprint": "684d3c07d37e4089",
    "proof_fingerprint": "be7aad2d9b76e4e8",
@@ -2780,8 +2786,8 @@
    "title": "Clashes and cycles",
    "label": "frag:lem-cells",
    "file": "sections/s7-fragments.tex",
-   "line": 89,
-   "end_line": 101,
+   "line": 90,
+   "end_line": 102,
    "section": "7.1",
    "section_title": "Cells and heights",
    "status_class": "by hand",
@@ -2801,7 +2807,9 @@
     "frag:prop-fixed-height",
     "thm:fragments",
     "frag:prop-graded",
-    "frag:prop-route-flows"
+    "frag:thm-graded-cost",
+    "frag:prop-route-flows",
+    "frag:lem-shift-graded"
    ],
    "fingerprint": "7183fc36a1dd2ee5",
    "proof_fingerprint": "3f844b2b1f19adf7",
@@ -2816,8 +2824,8 @@
    "title": "Height bounds",
    "label": "def:height-bound",
    "file": "sections/s7-fragments.tex",
-   "line": 126,
-   "end_line": 132,
+   "line": 127,
+   "end_line": 133,
    "section": "7.1",
    "section_title": "Cells and heights",
    "status_class": "none",
@@ -2840,8 +2848,8 @@
    "title": "Growth that stops",
    "label": "frag:ex-growth",
    "file": "sections/s7-fragments.tex",
-   "line": 138,
-   "end_line": 152,
+   "line": 139,
+   "end_line": 153,
    "section": "7.1",
    "section_title": "Cells and heights",
    "status_class": "none",
@@ -2864,8 +2872,8 @@
    "title": "Low cycle rank",
    "label": "frag:prop-low-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 161,
-   "end_line": 169,
+   "line": 162,
+   "end_line": 170,
    "section": "7.2",
    "section_title": "Small witnesses",
    "status_class": "by hand",
@@ -2886,6 +2894,7 @@
    "cited_by": [
     "frag:prop-fixed-height",
     "thm:fragments",
+    "frag:thm-graded-cost",
     "frag:prop-route-flows",
     "frag:thm-limits"
    ],
@@ -2902,8 +2911,8 @@
    "title": "Fixed height",
    "label": "frag:prop-fixed-height",
    "file": "sections/s7-fragments.tex",
-   "line": 188,
-   "end_line": 202,
+   "line": 189,
+   "end_line": 203,
    "section": "7.2",
    "section_title": "Small witnesses",
    "status_class": "by hand",
@@ -2927,6 +2936,7 @@
     "frag:prop-graded",
     "frag:prop-contraction",
     "frag:prop-cycle-rank",
+    "frag:thm-shift-graded",
     "frag:prop-ring-heights"
    ],
    "fingerprint": "a3caba0a99f9d1d6",
@@ -2942,8 +2952,8 @@
    "title": "Address automaton",
    "label": "frag:def-automaton",
    "file": "sections/s7-fragments.tex",
-   "line": 244,
-   "end_line": 266,
+   "line": 245,
+   "end_line": 267,
    "section": "7.3",
    "section_title": "Address pumping",
    "status_class": "none",
@@ -2966,8 +2976,8 @@
    "title": "Address pumping",
    "label": "frag:lem-pumping",
    "file": "sections/s7-fragments.tex",
-   "line": 288,
-   "end_line": 304,
+   "line": 289,
+   "end_line": 305,
    "section": "7.3",
    "section_title": "Address pumping",
    "status_class": "by hand",
@@ -2976,8 +2986,8 @@
    "proofs": [
     {
      "file": "sections/s7-fragments.tex",
-     "line": 307,
-     "end_line": 353
+     "line": 308,
+     "end_line": 354
     }
    ],
    "cites": [],
@@ -2999,8 +3009,8 @@
    "title": "Folding",
    "label": "frag:lem-folding",
    "file": "sections/s7-fragments.tex",
-   "line": 419,
-   "end_line": 426,
+   "line": 420,
+   "end_line": 427,
    "section": "7.4",
    "section_title": "Folding",
    "status_class": "by hand",
@@ -3009,8 +3019,8 @@
    "proofs": [
     {
      "file": "sections/s7-fragments.tex",
-     "line": 429,
-     "end_line": 442
+     "line": 430,
+     "end_line": 443
     }
    ],
    "cites": [],
@@ -3032,8 +3042,8 @@
    "title": "Folding certificates",
    "label": "frag:prop-certificates",
    "file": "sections/s7-fragments.tex",
-   "line": 447,
-   "end_line": 461,
+   "line": 448,
+   "end_line": 462,
    "section": "7.4",
    "section_title": "Folding",
    "status_class": "by hand",
@@ -3069,8 +3079,8 @@
    "title": "Marked contexts",
    "label": "frag:lem-marked",
    "file": "sections/s7-fragments.tex",
-   "line": 512,
-   "end_line": 540,
+   "line": 513,
+   "end_line": 541,
    "section": "7.5",
    "section_title": "Marked contexts",
    "status_class": "by hand",
@@ -3101,8 +3111,8 @@
    "title": "Codings",
    "label": "frag:lem-codings",
    "file": "sections/s7-fragments.tex",
-   "line": 622,
-   "end_line": 647,
+   "line": 623,
+   "end_line": 648,
    "section": "7.6",
    "section_title": "Comparing words",
    "status_class": "by hand",
@@ -3133,8 +3143,8 @@
    "title": "Decidable fragments",
    "label": "thm:fragments",
    "file": "sections/s7-fragments.tex",
-   "line": 760,
-   "end_line": 769,
+   "line": 770,
+   "end_line": 779,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3173,43 +3183,48 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 826,
-     "end_line": 865
+     "line": 934,
+     "end_line": 1034
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 871,
-     "end_line": 948
+     "line": 1146,
+     "end_line": 1185
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 954,
-     "end_line": 1035
+     "line": 1191,
+     "end_line": 1268
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1080,
-     "end_line": 1128
+     "line": 1274,
+     "end_line": 1355
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1134,
-     "end_line": 1215
+     "line": 1400,
+     "end_line": 1448
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1243,
-     "end_line": 1284
+     "line": 1454,
+     "end_line": 1535
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1286,
-     "end_line": 1301
+     "line": 1563,
+     "end_line": 1604
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1633,
-     "end_line": 1671
+     "line": 1606,
+     "end_line": 1621
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1953,
+     "end_line": 1991
     }
    ],
    "cites": [
@@ -3222,6 +3237,10 @@
     "frag:lem-no-nesting",
     "frag:prop-route-flows",
     "frag:lem-cells",
+    "flows:stages",
+    "frag:prop-disjoint",
+    "frag:lem-shift-graded",
+    "frag:thm-graded-cost",
     "frag:lem-right-factors",
     "frag:lem-marked",
     "frag:lem-stack-rounds",
@@ -3232,11 +3251,13 @@
     "frag:app-factor"
    ],
    "cited_by": [
-    "frag:cor-swap"
+    "frag:cor-swap",
+    "frag:thm-shift-graded",
+    "frag:prop-ring-heights"
    ],
-   "fingerprint": "aa6869fbea0c039b",
-   "proof_fingerprint": "22f994abff72140c",
-   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to\n$7$ and $9$ to $14$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
+   "fingerprint": "d2abca7c24906587",
+   "proof_fingerprint": "3cbbeee2b739c428",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to\n$7$ and $9$ to $15$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
   {
@@ -3247,8 +3268,8 @@
    "title": "Graded clauses",
    "label": "frag:prop-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 918,
-   "end_line": 932,
+   "line": 938,
+   "end_line": 952,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3262,32 +3283,75 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 719,
-     "end_line": 743
+     "line": 810,
+     "end_line": 821
     }
    ],
    "cites": [
     "frag:lem-cells",
     "frag:prop-fixed-height",
+    "frag:lem-shift-graded",
     "flows:stages"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "frag:thm-graded-cost"
+   ],
    "fingerprint": "26521ba5d51e53f6",
-   "proof_fingerprint": "3abddc5fbf41a14f",
+   "proof_fingerprint": "55eae5b4463280b8",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\ngraded, and let $h := \\hgt(P)$.\n\\begin{enumerate}\n\\item In every matching of $P$, any two related nodes have one depth, and\n  $\\equiv_j$ and $\\sim$ agree on the nodes of depth at most $j$, for every\n  $j \\ge 0$. So $P$ is stable after $h$ rounds, and lies in row $8$ with $k\n  = h$.\n\\item The principal product of two graded flows, when it is defined, is a\n  graded flow whose height is at most the larger of their heights. So the\n  principal products of any number of flows taken from a finite set of\n  graded flows are finitely many, up to renaming.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-140",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.14",
+   "title": "Deciding (H) on graded clauses",
+   "label": "frag:thm-graded-cost",
+   "file": "sections/s7-fragments.tex",
+   "line": 970,
+   "end_line": 985,
+   "section": "7.7",
+   "section_title": "The decidable fragments",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 823,
+     "end_line": 932
+    }
+   ],
+   "cites": [
+    "frag:lem-cells",
+    "frag:prop-low-rank",
+    "flows:stages",
+    "frag:prop-graded"
+   ],
+   "cites_sections": [
+    "frag:sec-two-positions"
+   ],
+   "cited_by": [
+    "thm:fragments",
+    "frag:thm-shift-graded"
+   ],
+   "fingerprint": "b6a4bb1c3179108d",
+   "proof_fingerprint": "75906ec60b32e81f",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\ngraded, and let $h := \\hgt(P)$.\n\\begin{enumerate}\n\\item The programme $P$ satisfies \\textup{(H)} on $R$ exactly when every\n  tree matching of $P$ is solvable.\n\\item Let each index of $P$ with a position on $R$ have exactly two, the\n  negative and the positive literal of one symbol $\\sy b$, the same for all\n  indices. Then whether $P$ satisfies \\textup{(H)} on $R$ is decided in\n  space $2^{O(h)}$ times a polynomial in the size of $P$.\n\\item Deciding \\textup{(H)} on the programmes of \\textup{(2)} is\n  PSPACE-hard, and on those of them with $h \\le 1 + \\log_2 \\size{P}$ it is\n  PSPACE-complete.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-083",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.14",
+   "number": "7.15",
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 968,
-   "end_line": 989,
+   "line": 1027,
+   "end_line": 1048,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3296,8 +3360,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1307,
-     "end_line": 1374
+     "line": 1627,
+     "end_line": 1694
     }
    ],
    "cites": [
@@ -3316,12 +3380,12 @@
    "id": "RES-084",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.15",
+   "number": "7.16",
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 1003,
-   "end_line": 1010,
+   "line": 1062,
+   "end_line": 1069,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3330,8 +3394,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1376,
-     "end_line": 1391
+     "line": 1696,
+     "end_line": 1711
     }
    ],
    "cites": [
@@ -3348,12 +3412,12 @@
    "id": "RES-120",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.16",
+   "number": "7.17",
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 1032,
-   "end_line": 1050,
+   "line": 1091,
+   "end_line": 1109,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3362,8 +3426,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1462,
-     "end_line": 1562
+     "line": 1782,
+     "end_line": 1882
     }
    ],
    "cites": [
@@ -3386,12 +3450,12 @@
    "id": "RES-121",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.17",
+   "number": "7.18",
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 1084,
-   "end_line": 1091,
+   "line": 1143,
+   "end_line": 1150,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3400,8 +3464,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1564,
-     "end_line": 1631
+     "line": 1884,
+     "end_line": 1951
     }
    ],
    "cites": [],
@@ -3416,12 +3480,12 @@
    "id": "RES-130",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.18",
+   "number": "7.19",
    "title": "Route flows",
    "label": "frag:prop-route-flows",
    "file": "sections/s7-fragments.tex",
-   "line": 1163,
-   "end_line": 1185,
+   "line": 1222,
+   "end_line": 1244,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3430,8 +3494,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1681,
-     "end_line": 1762
+     "line": 2001,
+     "end_line": 2082
     }
    ],
    "cites": [
@@ -3445,7 +3509,9 @@
     "thm:fragments",
     "frag:thm-two-clauses",
     "frag:cor-swap",
+    "frag:lem-shared-values",
     "frag:prop-one-orbit",
+    "frag:thm-shift-graded",
     "frag:prop-ring-heights",
     "frag:ex-tall-rings"
    ],
@@ -3458,12 +3524,12 @@
    "id": "RES-131",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.19",
+   "number": "7.20",
    "title": "Two clauses suffice",
    "label": "frag:thm-two-clauses",
    "file": "sections/s7-fragments.tex",
-   "line": 1262,
-   "end_line": 1272,
+   "line": 1321,
+   "end_line": 1331,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3472,8 +3538,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1764,
-     "end_line": 1813
+     "line": 2084,
+     "end_line": 2133
     }
    ],
    "cites": [
@@ -3493,12 +3559,12 @@
    "id": "RES-137",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.20",
+   "number": "7.21",
    "title": "One flow and the swap",
    "label": "frag:cor-swap",
    "file": "sections/s7-fragments.tex",
-   "line": 1289,
-   "end_line": 1298,
+   "line": 1348,
+   "end_line": 1357,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3507,8 +3573,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1815,
-     "end_line": 1833
+     "line": 2135,
+     "end_line": 2153
     }
    ],
    "cites": [
@@ -3526,15 +3592,15 @@
    "checks": []
   },
   {
-   "id": "RES-132",
-   "kind": "proposition",
-   "name": "Proposition",
-   "number": "7.21",
-   "title": "One orbit",
-   "label": "frag:prop-one-orbit",
+   "id": "RES-141",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.22",
+   "title": "Shared values",
+   "label": "frag:lem-shared-values",
    "file": "sections/s7-fragments.tex",
-   "line": 1312,
-   "end_line": 1328,
+   "line": 1390,
+   "end_line": 1414,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3543,8 +3609,77 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1835,
-     "end_line": 1889
+     "line": 2155,
+     "end_line": 2209
+    }
+   ],
+   "cites": [
+    "flows:stages",
+    "frag:prop-route-flows"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "69633eaab3862a15",
+   "proof_fingerprint": "4565c263c588fd46",
+   "statement": "Let $k$, $g$, $\\bar x$ and $K_0, \\dots, K_{k-1}$ be as above, and $Q := g +\nC_k$, on $\\{\\sy b\\}$.\n\\begin{enumerate}\n\\item For $n \\ge 2$ and $0 \\le e_1, \\dots, e_{n-1} < k$, the flow of the\n  word $g\\, C_k^{e_1}\\, g \\cdots C_k^{e_{n-1}}\\, g$ of $Q$ is defined\n  exactly when $K_{e_1}, \\dots, K_{e_{n-1}}$ and their principal product\n  $A = [\\sy b^-(\\bar a), \\sy b^+(\\bar a')]$ are. It is then $[\\sy\n  b^-(t[\\bar a/\\bar x]), \\sy b^+(t'[\\bar a'/\\bar x])]$, with fresh\n  variables in place of the other variables of $t$ and $t'$, and different\n  products $A$, up to renaming, give different flows.\n\\item For $0 \\le a, b < k$ and $e \\equiv a + b$ modulo $k$, the flow\n  $C_k^a\\, F\\, C_k^b$, for the flow $F$ of a word of \\textup{(1)} with the\n  product $A$, closes exactly when the principal product $A K_e$ is defined\n  and closes; and $C_k^a\\, g\\, C_k^b$ closes exactly when $K_e$ is defined\n  and closes.\n\\item Let every negative position of $Q$ be a partner of every positive\n  one. Then $Q$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when $K_0,\n  \\dots, K_{k-1}$ are defined and $K := K_0 + \\dots + K_{k-1}$ is a\n  programme on $\\{\\sy b\\}$ in which every negative position is a partner of\n  every positive one and which satisfies \\textup{(H)}. If they do, and the\n  flows of the words of $K$ are $N$ in number, up to renaming, those of $Q$\n  are at least $N$ and at most $k + k^2 (N + 1)$ in number.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-142",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.23",
+   "title": "Disjoint flows",
+   "label": "frag:prop-disjoint",
+   "file": "sections/s7-fragments.tex",
+   "line": 1434,
+   "end_line": 1451,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2211,
+     "end_line": 2244
+    }
+   ],
+   "cites": [
+    "flows:stages"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:lem-shift-graded",
+    "frag:thm-shift-graded"
+   ],
+   "fingerprint": "d3161835b70846f5",
+   "proof_fingerprint": "9fcb170089d56b08",
+   "statement": "Let $A$ be a finite set of flows on one symbol $\\sy b$.\n\\begin{enumerate}\n\\item Let the principal product $F$ of flows $E_1, \\dots, E_n$ be defined,\n  and let the principal product of $E_i, \\dots, E_l$ be disjoint, for some\n  $1 \\le i \\le l \\le n$. Then $F$ is disjoint, its left argument is, up to\n  renaming, that of the principal product of $E_1, \\dots, E_l$, and its\n  right argument that of the principal product of $E_i, \\dots, E_n$.\n\\item If the products over $A$ that are not disjoint are $N$ in number, up\n  to renaming, the disjoint ones are at most $((N + 1) \\lvert A \\rvert)^2$\n  in number.\n\\item Let $A = B \\cup \\{g\\}$, where the products over $B$ are finitely\n  many, up to renaming, and let $N \\ge 1$. If every principal product of\n  $g, G_1, g, G_2, \\dots, G_{N-1}, g$, where each $G_i$ is a product over\n  $B$ or is left out, is undefined or disjoint, then the products over $A$\n  are finitely many, up to renaming.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-132",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.24",
+   "title": "One orbit",
+   "label": "frag:prop-one-orbit",
+   "file": "sections/s7-fragments.tex",
+   "line": 1472,
+   "end_line": 1488,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2246,
+     "end_line": 2300
     }
    ],
    "cites": [
@@ -3559,15 +3694,15 @@
    "checks": []
   },
   {
-   "id": "RES-136",
-   "kind": "proposition",
-   "name": "Proposition",
-   "number": "7.22",
-   "title": "Ring heights of two clauses",
-   "label": "frag:prop-ring-heights",
+   "id": "RES-138",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.25",
+   "title": "Shift-graded products",
+   "label": "frag:lem-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1358,
-   "end_line": 1368,
+   "line": 1524,
+   "end_line": 1538,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3576,33 +3711,117 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1891,
-     "end_line": 1920
+     "line": 719,
+     "end_line": 808
+    }
+   ],
+   "cites": [
+    "flows:product",
+    "frag:lem-cells",
+    "frag:prop-disjoint"
+   ],
+   "cites_sections": [
+    "frag:sec-cells"
+   ],
+   "cited_by": [
+    "thm:fragments",
+    "frag:prop-graded",
+    "frag:thm-shift-graded"
+   ],
+   "fingerprint": "e9edefeae35993c9",
+   "proof_fingerprint": "b6ffdd49167c249c",
+   "statement": "Let $E_1, \\dots, E_n$ be shift-graded flows, $n \\ge 1$, whose arguments\nhave height at most $h$, and let their principal product $F = [\\sy\na^-(u), \\sy d^+(u')]$ be defined. For $1 \\le i \\le n$, let $F_{\\le i}$ and\n$F_{\\ge i}$ be the principal products of $E_1, \\dots, E_i$ and of $E_i,\n\\dots, E_n$.\n\\begin{enumerate}\n\\item The flow $F$ is shift-graded. If it is not disjoint, then no $E_i$ is\n  disjoint, and $\\frsh(F) = \\frsh(E_1) + \\dots + \\frsh(E_n)$.\n\\item $\\hgt(u) \\le h + \\max\\, (\\{0\\} \\cup \\{-\\frsh(F_{\\le i}) : 1 \\le i\n  \\le n,\\ F_{\\le i} \\text{ not disjoint}\\})$.\n\\item $\\hgt(u') \\le h + \\max\\, (\\{0\\} \\cup \\{\\frsh(F_{\\ge i}) : 1 \\le i\n  \\le n,\\ F_{\\ge i} \\text{ not disjoint}\\})$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-139",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.26",
+   "title": "Shift-graded clauses",
+   "label": "frag:thm-shift-graded",
+   "file": "sections/s7-fragments.tex",
+   "line": 1553,
+   "end_line": 1571,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 934,
+     "end_line": 1034
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1036,
+     "end_line": 1063
+    }
+   ],
+   "cites": [
+    "flows:stages",
+    "frag:prop-disjoint",
+    "frag:lem-shift-graded",
+    "frag:prop-route-flows",
+    "frag:thm-graded-cost",
+    "frag:prop-fixed-height",
+    "thm:fragments"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "b3753d39a0e69300",
+   "proof_fingerprint": "ff0e33248083bd15",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\nshift-graded. Let $h := \\hgt(P)$, let $c$ be the largest of the numbers\n$\\lvert \\frsh(E_j) \\rvert$ over the indices $j$ whose flows $E_j$ are not\ndisjoint, or $0$ if there is none, and let $\\nu$ be the number of the\ntriples $(u, Y, j)$ of a term $u$ of height at most $h$ whose symbols\noccur in the arguments on $R$, a set $Y$ of variables of $u$, and an index\n$j$ with a position on $R$, counted up to renamings of the variables.\n\\begin{enumerate}\n\\item If $P$ satisfies \\textup{(H)} on $R$, the flow of every word of $P$\n  has arguments of height at most $h + c\\nu$, and $P$ satisfies $\\Hd{d}$\n  on $R$ for $d := 2^{h + c\\nu + 2}$. So $P$ satisfies \\textup{(H)} on $R$\n  exactly when it satisfies $\\Hd{d}$, and whether it does is decidable.\n\\item If every negative position of $P$ is a partner of every positive one,\n  and the flow of every word of $P$ that is defined closes, then the flows\n  of the words of $P$ that are defined are finitely many, up to renaming.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-136",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.27",
+   "title": "Ring heights of two clauses",
+   "label": "frag:prop-ring-heights",
+   "file": "sections/s7-fragments.tex",
+   "line": 1626,
+   "end_line": 1641,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2302,
+     "end_line": 2376
     }
    ],
    "cites": [
     "frag:prop-cycle-rank",
     "frag:prop-fixed-height",
     "frag:prop-route-flows",
-    "frag:cor-swap"
+    "frag:cor-swap",
+    "thm:fragments"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "2a4039db34a5f042",
-   "proof_fingerprint": "8225a245793e9052",
-   "statement": "Let $h, v \\ge 0$.\n\\begin{enumerate}\n\\item $D(h, v)$ is finite exactly when \\textup{(H)} implies $\\UH$ on\n  $\\{\\sy b\\}$ for every programme of $\\mathcal{C}(h, v)$, and one\n  procedure computes $D(h, v)$ from $h$ and $v$ whenever it is finite.\n\\item $D(h, v)$ is finite for all $h$ and $v$ exactly when\n  \\textup{(H)} implies $\\UH$ on $R$ for every finite programme $P$ and\n  every set $R$ such that each index has at most two positions on $R$.\n\\end{enumerate}",
+   "fingerprint": "0bf000d81ee1bd1a",
+   "proof_fingerprint": "8fe6ef514e0cfe10",
+   "statement": "Let $h, v \\ge 0$.\n\\begin{enumerate}\n\\item $D(h, v)$ is finite exactly when \\textup{(H)} implies $\\UH$ on\n  $\\{\\sy b\\}$ for every programme of $\\mathcal{C}(h, v)$, and one\n  procedure computes $D(h, v)$ from $h$ and $v$ whenever it is finite.\n\\item $D(h, v)$ is finite for all $h$ and $v$ exactly when\n  \\textup{(H)} implies $\\UH$ on $R$ for every finite programme $P$ and\n  every set $R$ such that each index has at most two positions on $R$.\n\\item Let $h \\ge 1$. Then $D(h, 2^{h-1}) \\ge 2^{h-1} + h - 2$, and $D(1,\n  v) = 1$. The least heights over which $D(h, v)$ is taken are at most\n  $2^{h+5} - 17$ on the programmes whose two negative arguments are linear,\n  or whose two positive arguments are, and at most $h$ on the graded ones,\n  where $h$ is reached.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-133",
    "kind": "example",
    "name": "Example",
-   "number": "7.23",
+   "number": "7.28",
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 1381,
-   "end_line": 1400,
+   "line": 1686,
+   "end_line": 1705,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3611,8 +3830,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1922,
-     "end_line": 1960
+     "line": 2403,
+     "end_line": 2441
     }
    ],
    "cites": [
@@ -3629,12 +3848,12 @@
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.24",
+   "number": "7.29",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 1437,
-   "end_line": 1464,
+   "line": 1742,
+   "end_line": 1769,
    "section": "7.10",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -3643,23 +3862,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1966,
-     "end_line": 2001
+     "line": 2447,
+     "end_line": 2482
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2003,
-     "end_line": 2022
+     "line": 2484,
+     "end_line": 2503
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2024,
-     "end_line": 2062
+     "line": 2505,
+     "end_line": 2543
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2064,
-     "end_line": 2092
+     "line": 2545,
+     "end_line": 2573
     }
    ],
    "cites": [
@@ -4983,8 +5202,8 @@
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 764,
-   "end_line": 772,
+   "line": 1084,
+   "end_line": 1092,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -4993,8 +5212,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 775,
-     "end_line": 802
+     "line": 1095,
+     "end_line": 1122
     }
    ],
    "cites": [],
@@ -5015,8 +5234,8 @@
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 1048,
-   "end_line": 1051,
+   "line": 1368,
+   "end_line": 1371,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -5025,8 +5244,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1054,
-     "end_line": 1070
+     "line": 1374,
+     "end_line": 1390
     }
    ],
    "cites": [],
@@ -5078,8 +5297,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1228,
-   "end_line": 1237,
+   "line": 1287,
+   "end_line": 1296,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -5087,6 +5306,30 @@
    "lean": [],
    "fingerprint": "086f746258f87be9",
    "statement": "Which two-clause programmes does row 10 leave? For $[\\sy b^-(t_1), \\sy\nb^+(t'_1)] + [\\sy b^-(t_2), \\sy b^+(t'_2)]$, the steps from a negative\nposition to a positive one form a graph with an edge from the step of $i$\nto that of $l$ exactly when $t'_i$ and $t_l$, renamed apart, unify; the\nother steps form its mirror image, and no edge joins the two. Two different\ncycles of it share a step exactly when the cycle through the two steps\nexists together with a loop. So the programme lies outside row 10 exactly\nwhen $t'_1$ unifies with $t_2$ and $t'_2$ with $t_1$, and $t'_i$ with $t_i$\nfor some $i$: when every negative position is a partner of every positive\none, or when exactly one of the two loops is missing."
+  },
+  {
+   "file": "sections/s7-fragments.tex",
+   "line": 1597,
+   "end_line": 1614,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "fingerprint": "e85357c4c5e9b8fc",
+   "statement": "The proofs use only three facts about depths: the arguments of a link have\none level, each variable of an instance has one level, and the children of\nrelated pairs lie one level below them. These facts hold as well for\n\\emph{weighted} depths, in which a left child lies $w_L$ and a right child\n$w_R$ levels below its parent, for fixed integers $w_L, w_R \\ge 1$; so\nLemma~\\ref{frag:lem-shift-graded} and Theorem~\\ref{frag:thm-shift-graded}\nhold, without the value of $d$, for the programmes that are shift-graded\nfor weighted depths, with heights and shifts measured in these weights.\nThey also reach other shapes. Let each index have at most two positions on\n$R$, and let the flow of each step be shift-graded. Then \\textup{(H)}\nimplies $\\UH$ on $R$, and the search of\nProposition~\\ref{frag:prop-fixed-height}(3) decides \\textup{(H)}. Indeed,\nthe flows of routes are principal products of flows of steps, which are\nshift-graded by Lemma~\\ref{frag:lem-shift-graded}(1); and the proof of\nProposition~\\ref{frag:prop-route-flows}(4) applies its hypothesis only to\none-symbol programmes whose clauses are flows of routes of $P$ and which\nsatisfy (H), to which Theorem~\\ref{frag:thm-shift-graded} applies. No\nvalue of $d$ comes out of this argument."
+  },
+  {
+   "file": "sections/s7-fragments.tex",
+   "line": 1675,
+   "end_line": 1683,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_ring_witnesses.py",
+   "lean": [],
+   "fingerprint": "90d4415dc80ffa7a",
+   "statement": "For $h = 2$, $3$ and $4$, a computation (Appendix~\\ref{app:checks}) finds\nprogrammes of $\\mathcal{C}(2, 4)$, $\\mathcal{C}(3, 5)$ and\n$\\mathcal{C}(4, 7)$ that satisfy (H) and have matchings of cycles of least\nheights $6$, $10$ and $14$; Appendix~\\ref{frag:app-two-positions} lists\nthem. As $2^{h-1} + h - 2 \\ge 4h - 2$ for $h \\ge 5$, this gives, with (3),\n$D(h, 2^h) \\ge 4h - 2$ for every $h \\ge 2$, while $D(1, v) = 1$. Whether\n$D(2, 8)$ is finite is open. Rows 13 and 14 bound the matchings of their\nprogrammes by $h$; the next example shows that no such bound holds for\nall of $\\mathcal{C}(h, h + 1)$."
   },
   {
    "file": "sections/s8-types.tex",
