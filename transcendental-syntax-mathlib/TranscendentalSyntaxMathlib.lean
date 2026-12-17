@@ -123,3 +123,6 @@ import TranscendentalSyntaxMathlib.Analysis.ForcedLogarithm
 import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
 import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
 import TranscendentalSyntaxMathlib.Width.ResidualCounts
+import TranscendentalSyntaxMathlib.Width.Potential
+import TranscendentalSyntaxMathlib.Width.PathReversal
+import TranscendentalSyntaxMathlib.Width.LargestResiduals
