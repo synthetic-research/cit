@@ -1382,9 +1382,13 @@ its parts on $S$ and on $Q$, and contraction can be staged (\compII, Fact
 Lemma~\ref{copying:lem-exp-formula} for $\sigma = f + g$, as $e^{f + g} =
 e^f \cdot e^g$. So composition in $\Prog$ is the logarithm of composition
 in $\Cfg$ on the exponentials, as execution is the logarithm of the
-expectation in Definition~\ref{def:execution}: on finite weights, where
-the exponential is injective by~(4), $(f + g)_S$ is the series whose
-exponential is $e^g \circ e^f$. The structure maps of $\Cfg$ satisfy the
+expectation in Definition~\ref{def:execution}: when $(f + g)_S$ has finite
+weights, which by the proof of~(4) holds exactly when $e^g \circ e^f$ has,
+it is the only series with finite weights whose exponential is $e^g \circ
+e^f$, as the exponential is injective on finite weights by~(4). Finite
+weights of $f$ and $g$ do not suffice: the dimension of $\{\sy a\}$ is
+composed of wires of weight $1$ and is $\infty \cdot \emptyconf$
+(Example~\ref{rem:dimension}). The structure maps of $\Cfg$ satisfy the
 coherence and zigzag equations because those of $\Prog$ do, and they
 relabel, as wires do. The exponential sends the weight $\infty$ at $[\sy a^+]$ to the weight
 $\infty$ at every $[\sy a^+]^n$ with $n \ge 1$, which absorbs the clause
@@ -1576,7 +1580,8 @@ carries a \compat\ type $(R, U, X)$ at $\foc$ to the \compat\ type $(R,
 e^U, e^X)$ at $\tilde\foc$, where $e^U$ is satisfied by the $e^u$ with
 $U(u)$, and the maps of the one to maps of the other. Every $\tilde\foc$
 but $\widetilde{\Ffin}$ rejects $\zs$, so there the additives of \tgt\ types
-differ (Proposition~\ref{copying:prop-additives}(2)); $\widetilde{\Ffin}$
+need not coincide: $A \with B \ne A \oplus B$ whenever $A$ has a point and
+$B$ a test (Proposition~\ref{copying:prop-additives}(2)); $\widetilde{\Ffin}$
 accepts $\zs$ and the sums of accepted scalars, and there $A \with B = A
 \oplus B$. The exponential does not keep tightness: at $\Fe$, $\mathrm{G}(R) =
 (R, \true, \false)$ is \tgt\ over $\Prog$ (Theorem~\ref{thm:adjoints}(1)),
@@ -1825,8 +1830,9 @@ configurations of two series whole, connected or not, gives a compact
 closed category $\Cfg$ on the same series, into which the exponential
 of series carries $\Prog$; there the empty series is a zero morphism.
 $\Cfg$ has no products of interfaces and is not a Lafont category, but
-its Karoubi envelope has finite biproducts, its \tgt\ types have distinct
-additives at every focus that rejects the empty series, and it is a
+its Karoubi envelope has finite biproducts, at every focus that rejects
+the empty series the additives of its \tgt\ types need not coincide, as
+$A \with B \ne A \oplus B$ whenever $A$ has a point and $B$ a test, and it is a
 Lafont category, in which the cofree commutative comonoid on an interface
 is the exponential of that of Theorem~\ref{thm:exponential}, with an
 averaged decoder. Infinite weights remain forced.
