@@ -718,3 +718,18 @@ label = "prop:basis-membership"
 
 [STR-238]
 label = "lem:separating"
+
+[STR-239]
+label = "one-partner:rank-weights"
+
+[STR-240]
+label = "one-partner:tag-splits"
+
+[STR-241]
+label = "one-partner:two-classes"
+
+[STR-242]
+label = "one-partner:exp-small"
+
+[STR-243]
+label = "one-partner:rigid"
