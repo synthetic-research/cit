@@ -77,9 +77,10 @@ structure IsMatching (P : ι → Clause Symbol) (R : Symbol → Prop)
   /-- No occurrence lies in two links, and no link joins an occurrence to itself. -/
   disjoint : Γ.endpoints.Nodup
 
-/-- **Partners**: two literals are complementary, the core's `Literal.Complementary`, exactly when
-they have one symbol and opposite signs and the equation of their arguments, with the variables of
-one renamed apart from those of the other (here by `slot 0` and `slot 1`), is solvable. -/
+/-- **Partners** (Paper IV (Resources) at main 1bc4e5e9, Section 7, opening): two literals are
+complementary, the core's `Literal.Complementary`, exactly when they have one symbol and opposite
+signs and the equation of their arguments, with the variables of one renamed apart from those of
+the other (here by `slot 0` and `slot 1`), is solvable. -/
 theorem complementary_iff_solvable (a b : Literal Symbol) :
     a.Complementary b ↔ a.sign ≠ b.sign ∧ a.symbol = b.symbol ∧
       ∃ ρ : Nat → Term Symbol, Solves [(a.arg.rename (slot 0), b.arg.rename (slot 1))] ρ := by
@@ -109,12 +110,14 @@ theorem complementary_iff_solvable (a b : Literal Symbol) :
     exact ⟨hs, hf, _, _, h⟩
 
 /-- A matching is **connected** when it has an instance and every instance is reached from the
-first along links, so that any two instances are joined by a path of links. -/
+first along links, so that any two instances are joined by a path of links (Paper III (Logic) at
+main 1bc4e5e9, Definition 2.2, LOG-002, whose interactions have at least one instance). -/
 def Connected (Γ : TranscendentalSyntax.Interaction ι) : Prop :=
   Γ.instances ≠ [] ∧ ∀ n < Γ.instances.length, Γ.Reaches 0 n
 
-/-- **A connected matching is an admissible interaction on `R`**, in the core's sense: the core's
-admissibility is the definition of a matching with an instance and connected. -/
+/-- **A connected matching is an admissible interaction on `R`**, in the core's sense (Paper IV
+(Resources) at main 1bc4e5e9, Section 7, opening): the core's admissibility is the definition of a
+matching with an instance and connected. -/
 theorem admissible_iff {P : ι → Clause Symbol} {R : Symbol → Prop}
     {Γ : TranscendentalSyntax.Interaction ι} :
     Γ.Admissible P R ↔ IsMatching P R Γ ∧ Connected Γ :=
@@ -153,7 +156,7 @@ def GradedProgramme (P : ι → Clause Symbol) (R : Symbol → Prop) : Prop :=
     ∀ x d e, GradedFlows.PlaceAt x d 0 a.arg → GradedFlows.PlaceAt x e 0 b.arg → d = e
 
 /-- A programme is graded exactly when each index has one depth map that serves all its arguments
-on `R`. -/
+on `R` (row 14 of Table 5 of Theorem 7.12, RES-082, of Paper IV at main 1bc4e5e9). -/
 theorem gradedProgramme_iff (P : ι → Clause Symbol) (R : Symbol → Prop) :
     GradedProgramme P R ↔
       ∀ i, ∃ δ : Nat → Nat, ∀ a, Item.literal a ∈ P i → R a.symbol → depthOK δ 0 a.arg := by
