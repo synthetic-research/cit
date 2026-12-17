@@ -586,6 +586,71 @@ Corollary ``Presentation invariance'', a clause with the group $G$ and the
 weight $w$ executes as the clause with the trivial group and the weight
 $w/|G|$, so the theorem applies to them too.
 
+When $\nu > 0$, the series $\mval(z)$ diverges at every $z > 0$. Can a
+finite value be assigned to it at $z = 1$ by dividing out the growth?
+Dividing $a_n$ by a factorial of order $\nu$ gives a convergent series,
+and with positive weights its first singular point lies on the positive
+half-line. For a real $x \ge 0$, write $x! := \int_0^\infty t^x e^{-t}
+\, dt$, which extends the factorial.
+
+\begin{corollary}[A singular point on the positive half-line]\label{decide:cor-borel}
+In the setting of Theorem~\ref{thm:growth}, let $\nu > 0$, and let some
+class $\Gamma$ have the excess $\rho(\Gamma) = \nu$, as some class does
+under \textup{(H)} by part~(4). Then the series
+\begin{leftdisplay}
+&\mathcal{B}\mval(\zeta) := \sum_{n \ge 1} \frac{a_n}{(\nu n)!} \,
+  \zeta^n
+\end{leftdisplay}
+has a radius of convergence $r \in (0, \infty)$, and $r$ is a singular
+point of it: no analytic function on a disc around $r$ agrees with
+$\mathcal{B}\mval$ on the part of that disc where $|\zeta| < r$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Stirling's formula, $x! = (x/e)^x \sqrt{2 \pi x} \, (1 + o(1))$ as $x
+\to \infty$, so
+\begin{leftdisplay}
+&\frac{(n!)^\nu}{(\nu n)!} = \nu^{-\nu n} \, e^{O(\log n)}.
+\end{leftdisplay}
+Write $b_n := a_n/(\nu n)!$. By part~(3) of Theorem~\ref{thm:growth},
+$a_n \le C^n (n!)^\nu$ for all $n$, so $b_n^{1/n} \le C \nu^{-\nu}
+e^{O(\log n)/n}$, and $r \ge \nu^\nu/C > 0$. Part~(3) also gives a $C'$
+with $a_N \ge C'^{-N} (N!)^\nu/N$ for the positive multiples $N$ of
+$|V_\Gamma|$, as $\rho(\Gamma) = \nu$; for these $N$, $b_N^{1/N} \ge
+\nu^{-\nu} e^{O(\log N)/N}/C'$, so $r \le C' \nu^\nu < \infty$.
+
+The weights are positive, so $b_n \ge 0$ for all $n$; the rest is
+Pringsheim's argument. Suppose that an analytic function $g$ on the disc
+$D$ of radius $3\delta$ around $r$, for some $\delta \in (0, r)$, agrees
+with $\mathcal{B}\mval$ where $|\zeta| < r$. The intersection of $D$ with
+the disc of convergence is convex, hence connected, so $\mathcal{B}\mval$
+and $g$ together define an analytic function $G$ on the union of the two
+discs. Let $\zeta_0 := r - \delta$. A point $\zeta$ with $|\zeta -
+\zeta_0| < 2\delta$ and $|\zeta| \ge r$ has $|\zeta - r| < 3\delta$, so
+the disc of radius $2\delta$ around $\zeta_0$ lies in the union, and the
+Taylor series of $G$ at $\zeta_0$ converges at $\zeta_1 := r +
+\delta/2$. As $\zeta_0$ lies in the disc of convergence, its
+coefficients are
+\begin{leftdisplay}
+&\frac{G^{(j)}(\zeta_0)}{j!} = \sum_{n \ge j} \binom{n}{j} b_n \,
+  \zeta_0^{n - j} \ge 0.
+\end{leftdisplay}
+So the double series $\sum_j \sum_{n \ge j} \binom{n}{j} b_n \zeta_0^{n -
+j} (\zeta_1 - \zeta_0)^j$ has nonnegative terms and a finite sum. Summing
+it over $j$ first gives $\sum_n b_n \zeta_1^n < \infty$, with $\zeta_1 >
+r$, which contradicts the radius $r$.
+\end{proof}
+
+The series $\mathcal{B}\mval$ is the Borel transform of order $k :=
+1/\nu$ of $\mval(z)$. Summation of order $k$ in the direction of the
+positive half-line, the direction of $z = 1$, continues the Borel
+transform analytically along the whole half-line $[0, \infty)$ and then
+integrates it against $e^{-(\zeta/z)^k}$; the singular point $r$ excludes
+the continuation. So, with positive weights, the summation suited to the
+growth gives no finite value at $z = 1$ either, where
+Theorem~\ref{thm:growth}(1) gives $\mval = \infty$.
+
 % ---------------------------------------------------------------------------
 \subsection{Deciding the tests}\label{decide:deciding}
 % ---------------------------------------------------------------------------

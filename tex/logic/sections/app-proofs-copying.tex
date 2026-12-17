@@ -1,7 +1,7 @@
-\subsection{Proofs for Sections~\ref{sec:copying} and~\ref{sec:limitations}}\label{app:proofs-copying}\label{copying:app-proofs}
+\subsection{Proofs for Section~\ref{sec:copying}}\label{app:proofs-copying}\label{copying:app-proofs}
 
-This subsection proves the results of Sections~\ref{sec:copying}
-and~\ref{sec:limitations} whose proofs are only sketched there.
+This subsection proves the results of Section~\ref{sec:copying} whose
+proofs are only sketched there.
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{lem:surviving}}\label{copying:app-surviving}
@@ -844,6 +844,94 @@ a right adjoint with the counit $\der$. And $\Kar(\Prog)$ is symmetric
 monoidal closed, as it is compact closed (Lemma~\ref{lem:karoubi}). \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of the claims of Remark~\ref{copying:rem-second-exponential}}\label{copying:app-second-exponential}
+% ---------------------------------------------------------------------------
+
+Write $1 := (I, \zs)$ for the terminal object of $\Kar(\Kc)$ and $\times$
+for its product (Lemma~\ref{lem:cartesian}(2)). As $J \dashv N$ is a
+symmetric monoidal adjunction (Proposition~\ref{copying:lnl}(2)), $N$ is
+lax symmetric monoidal, so it sends the commutative monoid $(I, \zs)$ of
+$\Kar(\Prog)$ to a commutative monoid $(M, \mu_M, e_M)$ of $\Kar(\Kc)$,
+and $J(e_M) = m_I = \zs$ is the monoidal unit of $!$
+(Theorem~\ref{thm:exponential}).
+
+\emph{The comonad.} In the cartesian closed category $\Kar(\Kc)$
+(Proposition~\ref{copying:lnl}(1)), $(-) \times M$ is a monad, with the
+unit and the multiplication given by $e_M$ and $\mu_M$, and its right
+adjoint $Q := (-)^M$ is a comonad: its counit $\mathrm{ev}_X \colon X^M
+\to X$ is evaluation at $e_M$, and its comultiplication $\delta_X \colon
+X^M \to (X^M)^M \iso X^{M \times M}$ is precomposition with $\mu_M$. As a right
+adjoint, $Q$ preserves finite products. Let $\mathbf{K}_Q$ be its
+co-Kleisli category, with the objects of $\Kar(\Kc)$, the morphisms
+$\mathbf{K}_Q(X, Y) := \Kar(\Kc)(QX, Y)$, and the composite $g \circ Qf
+\circ \delta$ of $f$ and $g$. It has finite products, those of
+$\Kar(\Kc)$, as $\mathbf{K}_Q(Z, X \times Y) \iso \mathbf{K}_Q(Z, X)
+\times \mathbf{K}_Q(Z, Y)$. The functor $L_Q \colon \mathbf{K}_Q \to
+\Kar(\Kc)$, $X \mapsto QX$, $f \mapsto Qf \circ \delta$, is left adjoint
+to $R_Q \colon Y \mapsto Y$, $g \mapsto g \circ \mathrm{ev}$, with $L_Q
+R_Q = Q$ and the counit $\mathrm{ev}$. It preserves finite products: it
+sends the projection $\pi \circ \mathrm{ev}$ of $X \times Y$ to $Q\pi
+\circ Q\mathrm{ev} \circ \delta = Q\pi$, and $Q(X \times Y)$, with these
+projections, is a product, as is $Q1 \iso 1$. So $L_Q$ is strong
+symmetric monoidal for the products, and so is $F := J L_Q$, from
+$(\mathbf{K}_Q, \times, 1)$ to $(\Kar(\Prog), \otimes, I)$, as $J$ is.
+Its right adjoint is $G := R_Q N$, and by doctrinal adjunction
+\cite{Kelly1974} $F \dashv G$ is a symmetric monoidal adjunction between
+a cartesian category and a symmetric monoidal closed category. As for
+Theorem~\ref{thm:exponential}(2), its comonad $FG = JQN = {!_M}$ is a
+linear exponential comonad \cite[pp.~140 and~163]{Mellies2009}. Its counit
+is $\der^M_\Psi = \der_\Psi \circ J(\mathrm{ev}_{N\Psi})$, and its
+comonoid on ${!_M \Psi}$ is the image under $F$ of the cartesian comonoid
+of $G\Psi$ in $\mathbf{K}_Q$: $F$ sends the diagonal $\Delta \circ
+\mathrm{ev}$ of $N\Psi$ to $J(Q\Delta \circ Q\mathrm{ev} \circ \delta) =
+J(Q\Delta)$, which is $J$ of the diagonal of $QN\Psi$, and the terminal
+morphism to $\zs$. So $({!_M \Psi}, \weak^M_\Psi, \dup^M_\Psi) = \bar
+J(QN\Psi)$, an object of $\mathbf{M}$. By the exponent formula after
+Proposition~\ref{copying:lnl}, with $Y := M$, $(N\Psi)^M \iso N((JM)^*
+\otimes \Psi)$, and $JM = JN(I, \zs) = {!I}$; so ${!_M \Psi} \iso
+{!(({!I})^* \otimes \Psi)}$. For $M = 1$, $Q$ is the identity and
+${!_M} = {!}$.
+
+\emph{Not isomorphic.} Let $\bar J(1)$ be the unit comonoid. By Proposition~\ref{prop:relative-cofree}(3), the map $\kappa
+\colon g \mapsto \der_I \circ g$, from the morphisms of comonoids
+$\bar J(1) \to ({!I}, \weak_I, \dup_I) = \bar J(NI)$ to
+$\Kar(\Prog)(I, I)$, is a bijection. Let $\kappa^M \colon g \mapsto
+\der^M_I \circ g$ on the morphisms of comonoids $\bar J(1) \to \bar
+J(QNI)$. By Proposition~\ref{prop:relative-cofree}(1), such a $g$ is $J(g')$
+for one $g' \colon 1 \to (NI)^M = M^M$; let $\hat g \colon M \iso 1
+\times M \to M$ be its transpose, so that $\mathrm{ev}_M \circ g' = \hat g
+\circ e_M$, and let $x := \der_I \circ J(\hat g) \colon {!I} \to I$, which
+determines $\hat g$ by the adjunction $J \dashv N$, as $NI = M$. Then
+\begin{leftdisplay}
+&\kappa^M(g) = \der_I \circ J(\mathrm{ev}_M \circ g') = \der_I \circ
+  J(\hat g) \circ J(e_M) = x \circ m_I = x \circ \zs,
+\end{leftdisplay}
+and $g \mapsto x$ is a bijection. By Lemma~\ref{lem:surviving}(2), $x
+\circ \zs$ is the sum of the clauses of $x$ without literals on $\sy b$;
+for $x = \weak_I = \zs$ and for $x = \der_I = \dec(I) = [\sy b^-(\nil)]$
+it is $\zs$. So $\kappa^M$ is not injective. An isomorphism of comonoids
+$\theta \colon ({!I}, \weak_I, \dup_I) \to ({!_M I}, \weak^M_I,
+\dup^M_I)$ with $\der^M_I \circ \theta = \der_I$ would give $\kappa^M(\theta
+\circ g) = \kappa(g)$ for every $g$, and as $g \mapsto \theta \circ g$ is
+a bijection, $\kappa^M$ would be one. So there is no such $\theta$, and no
+isomorphism between the two comonads that respects their counits and
+comonoids, as it would give one at $I$.
+
+\emph{A comonad on $\Prog$.} A linear exponential comonad $!'$ on $\Prog$
+extends to $\Kar(\Prog)$ by ${!'(R, \varphi)} := ({!'R}, {!'\varphi})$,
+with its structure maps composed with these idempotents. The equations
+hold as they hold in $\Prog$. A morphism of coalgebras $f$ between free
+coalgebras of $\Kar(\Prog)$ has $f = {!'\psi} \circ f \circ
+{!'\varphi}$, and as $\dig \circ {!'\varphi} = {!'!'\varphi} \circ \dig$,
+it is a morphism of coalgebras between the free coalgebras $({!'R},
+\dig_R)$ and $({!'S}, \dig_S)$ of $\Prog$, hence a morphism of
+comonoids. At $(I, \zs)$, the object $I$ of $\Prog$, the value $({!'I},
+\mathrm{id})$ is an object of $\Prog$, while ${!I} = (\{\sy b\},
+\symm(I))$ is isomorphic to none (Proposition~\ref{prop:unit-exponential}(2)).
+So the extension is not isomorphic to the comonad of
+Theorem~\ref{thm:exponential}. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{prop:no-cofree}}\label{copying:app-no-cofree}
 % ---------------------------------------------------------------------------
 
@@ -1081,6 +1169,65 @@ a product of tests of ${!B}$, so it is a test of ${!B}$. So $f \cdot g$ is
 a map. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{copying:lem-depth-two}}\label{copying:app-depth-two}
+% ---------------------------------------------------------------------------
+
+As in the first paragraph of Appendix~\ref{copying:app-no-lift}, a proof
+has the series of its cut-free forms, with or without the nullary mix
+rule. The subformulas of $\vdash {??\alpha^*}, \alpha$ are
+${??\alpha^*}$, ${?\alpha^*}$, $\alpha^*$ and $\alpha$, so the rules of a
+cut-free proof of it are the axiom $\vdash \alpha^*, \alpha$, the nullary
+mix rule, dereliction, weakening and contraction, all with at most one
+premise, and the proof is a single branch above one leaf. The atom
+$\alpha$ of the conclusion enters only through an axiom, so the leaf is
+the axiom, and the mix rule does not occur. Below the axiom, its
+$\alpha^*$ is derelicted into ${?\alpha^*}$ and then into
+${??\alpha^*}$, as the conclusion has neither $\alpha^*$ nor
+${?\alpha^*}$. Every other occurrence of ${?\alpha^*}$ or ${??\alpha^*}$
+is introduced by a weakening; every occurrence of ${?\alpha^*}$ is
+derelicted, after contractions with others, and the occurrences of
+${??\alpha^*}$ are joined by contractions.
+
+Let $A := \{\sy a\}$, and read the series as morphisms out of ${!!A}$:
+weakening adds $\weak$, contraction composes with $\dup$, and dereliction
+with $\der$. By naturality and the laws of the comonoids $({!\Psi},
+\weak, \dup)$, an occurrence that is weakened and then contracted with
+another adds nothing, and a contraction of weakened occurrences is a
+weakened occurrence. So the series is that of the proof in which the
+occurrence of ${??\alpha^*}$ that carries the $\alpha^*$ of the axiom is
+contracted with $k$ occurrences, each a dereliction of a weakened
+${?\alpha^*}$, where $k$ counts these derelictions:
+\begin{leftdisplay}
+&\bigl(\der^{(2)} \otimes (\weak_A \circ \der_{!A})^{\otimes k}\bigr)
+  \circ \dup^{(k + 1)}, \qquad \weak_A \circ \der_{!A} = [\sy b^-(c_1)].
+\end{leftdisplay}
+The second equation is Lemma~\ref{lem:surviving}(2): the decoder clause
+of the size list $(0)$ is the only clause of $\der_{!A}$ without a literal
+on its target. Every $k \in \mathbb{N}$ occurs.
+
+Let $(\{\sy b\}, \varphi_2) := {!!A}$. By
+Theorem~\ref{thm:exponential}, $\dup = \varphi_2' + \varphi_2''$, so by
+coassociativity $\dup^{(k + 1)}$ is the sum of the $\varphi_2^{(j)}$, $0
+\le j \le k$, with the target relabelled to the $j$-th of $k + 1$ copies
+of $\sy b$. Each of its clauses has exactly one literal on these copies,
+and the tensor product of the $k + 1$ series is their sum, the $j$-th on
+the $j$-th copy. By Lemma~\ref{lem:cappings-mult}, the composite is the
+sum over $j$ of the composites of the $j$-th series with $\dup^{(k + 1)}$,
+and in each of these only the clauses of $\varphi_2^{(j)}$ have partners;
+so it is the composite with $\varphi_2$, which fixes every morphism out of
+${!!A}$. So the series is $\der^{(2)} + k [\sy b^-(c_1)]$.
+
+Let $\sy b_1$ be the packed symbol of ${!A}$. As $\dec(\{\sy a\}) \circ
+\symm(\{\sy a\}) = \dec(\{\sy a\})$ (Lemma~\ref{lem:packing}(3)),
+$\der^{(2)} = \dec(\{\sy a\}) \circ \dec(\{\sy b_1\})$. A clause of it
+comes from one decoder clause of $\{\sy b_1\}$, of some size list $(n)$,
+and $n$ decoder clauses of $\{\sy a\}$; its one literal on $\sy b$ has
+the code $c_{(n)}(\dots)$, and for $n = 0$ the clause is $[\sy b^-(c_1)]$,
+with the weight $1$. Codes of different size lists differ, so $[\sy
+b^-(c_1)]$ has the weight $1 + k$ in $\der^{(2)} + k [\sy b^-(c_1)]$, and
+these series are pairwise distinct. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{thm:no-lift}}\label{copying:app-no-lift}
 % ---------------------------------------------------------------------------
 
@@ -1245,7 +1392,173 @@ ${!(\alpha \tp \beta)}$ are weakened, and contractions join copies. By
 naturality and the laws of the comonoids $({!\Psi}, \weak, \dup)$, the
 series is that of a dereliction followed by the identity of $\alpha \tp
 \beta$, that is $\der = \dec(R)$. With the first paragraph, every proof
-has this series. \qed
+has this series.
+
+(4) Let $\alpha$ be interpreted by a \compat\ type $A$ on $\{\sy a\}$,
+and let $(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$. By
+Proposition~\ref{prop:compatible-maps}(1), the points of the type of
+$\vdash {??\alpha^*}, \alpha$ are the maps ${!!A} \to A$, and those of
+$\vdash {??\alpha^*}, {!\alpha}$ the maps ${!!A} \to {!A}$. Let $g$ be
+one of $\der^{(2)}$, $\der_{!\{\sy a\}}$ and ${!\der_{\{\sy a\}}}$, the
+series of proofs, hence maps.
+
+\emph{The inaccessible code.} By point rigidity, applied to $A$ and to
+${!A}$, every point $p$ of ${!!A}$ is a packing $\pk(\pk(u))$ of a point
+$u$ of $A$. Each clause of $\pk(u)$ has exactly one literal, so each
+clause of $p$ has a code of the size list $(1)$, which does not unify
+with $c_{(2)}(c_1, c_1)$; so $h_2 \circ p = \zs$. The clauses of
+$\varphi_2$ whose output has the code $c_{(2)}(c_1, c_1)$ come from the
+decoder clause of the size list $(2)$ and two clauses of $\symm(\{\sy
+a\})$ of the size list $(0)$; the two orders of the outputs give the same
+wire $[\sy b^-(c_{(2)}(c_1, c_1)), \sy b'^{\,+}(c_{(2)}(c_1, c_1))]$,
+with the weights $\frac12$ and $\frac12$. So $h_2 \circ \varphi_2 = h_2$,
+and by Lemma~\ref{lem:cappings-mult}, $h_2^2 \circ \varphi_2 = h_2^2$ and
+$h_2^2 \circ p = (h_2 \circ p)^2 = \zs$.
+
+\emph{The maps.} By Lemma~\ref{lem:cappings-mult}, $(g + \lambda h_2^2)
+\circ \varphi_2 = g + \lambda h_2^2$, so $g + \lambda h_2^2$ is a
+morphism, and $(g + \lambda h_2^2) \circ p = g \circ p$, a point of the
+target. For a test $x$ of the target, the clause of $h_2^2$ has no
+literal on the target, so $x \circ (g + \lambda h_2^2) = x \circ g +
+\lambda h_2^2$. Here $x \circ g$ is a test of ${!!A}$, and by
+Proposition~\ref{copying:forced}(1), applied to the type ${!A}$ on the
+object ${!\{\sy a\}}$, with $h := h_2$ and $k := \lambda h_2$, so is $x
+\circ g + \lambda h_2^2$. So $g + \lambda h_2^2$ is a map in every
+interpretation, a uniform point. Each clause of $g$ has exactly one
+literal on $\sy b$, so the weight of $h_2^2$ in $\der^{(2)} + \lambda
+h_2^2$ is $\lambda$, and these series are pairwise distinct.
+
+\emph{The proofs.} By Lemma~\ref{copying:lem-depth-two}, every proof of
+${!!\alpha} \vdash \alpha$ in MELL, with or without the nullary mix rule,
+has a series in which each clause has exactly one literal on $\sy b$; so
+$\der^{(2)} + \lambda h_2^2$, for $\lambda > 0$, is not one. Suppose that
+$g + \lambda h_2^2$, with $g = \der_{!\{\sy a\}}$ or $g = {!\der_{\{\sy
+a\}}}$ and $\lambda > 0$, is the series of a proof of ${!!\alpha} \vdash
+{!\alpha}$ in MELL, with or without the nullary mix rule. A cut with the
+proof of ${!\alpha} \vdash \alpha$ by an axiom
+and a dereliction gives a proof of ${!!\alpha} \vdash \alpha$ with the
+series $\der_{\{\sy a\}} \circ (g + \lambda h_2^2)$. Each clause of
+$\der_{\{\sy a\}}$ has exactly one literal on the cut symbol, so by
+Lemma~\ref{lem:cappings-mult} this is $\der_{\{\sy a\}} \circ g + \lambda
+h_2^2$, as $h_2^2$ has no literal there. And $\der_{\{\sy a\}} \circ
+{!\der_{\{\sy a\}}} = \der_{\{\sy a\}} \circ \der_{!\{\sy a\}} =
+\der^{(2)}$, by naturality of $\der$. So the cut has the series
+$\der^{(2)} + \lambda h_2^2$, which is not the series of a proof. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{copying:prop-closed-lift}}\label{copying:app-closed-lift}
+% ---------------------------------------------------------------------------
+
+(1) Let $\Phi := \varphi + \hat\psi$, the idempotent of $X \ctp {!Y}$ on
+$R$, so that ${!(X \ctp {!Y})} = (\{\sy b\}, \hat\Phi)$, and let $E_e :=
+[\sy b^-(c_e(y)), \sy b_1^+(y)]$ be the clause of $\dec(R)$ of the size
+list $e$. As each clause of $\hat\psi$ has exactly one input,
+$\mathrm{ex} = \hat\psi \circ E_e$, with the target of $\hat\psi$
+relabelled to $\sy b_2$.
+
+\emph{A morphism.} As $\hat\psi$ is idempotent, $\hat\psi \circ
+\mathrm{ex} = \mathrm{ex}$. A clause of $\Phi \circ \dec(R)$ comes from a
+decoder clause of some size list $n$ whose outputs are linked to clauses
+of $\varphi$ and of $\hat\psi$. Each of these has exactly one output, on
+$R_X$ or on $\sy b_1$, so the outputs of the clause have a size list with
+the same total as $n$ on $R_X$ and the same entry on $\sy b_1$. So the
+clauses of $\hat\Phi = \pk_R(\Phi \circ \dec(R))$ whose output has a code
+of the size list $e$ come from $E_e$ and one clause of $\hat\psi$: they
+are the clauses of $\hat\psi$, with each input code $s$ replaced by
+$c_e(s)$ and each output code $t$ by $c_e(t)$. Hence $E_e \circ \hat\Phi
+= \hat\psi \circ E_e$, and $\mathrm{ex} \circ \hat\Phi = \hat\psi \circ
+\hat\psi \circ E_e = \mathrm{ex}$. Without the hypothesis on $\varphi$, a
+clause of $\varphi$ with no output or with two could add clauses to
+$E_e \circ \hat\Phi$; then $\mathrm{ex} \circ \hat\Phi$ is a morphism, and
+as $\hat\Phi \circ p = p$ for every point $p$, it acts on points, and
+hence on tests, as $\mathrm{ex}$ does below.
+
+\emph{Points.} By point rigidity, applied to $Y$ and to $X \ctp {!Y}$,
+whose points are the sums of points (Definition~\ref{def:tensors}), the
+points of ${!(X \ctp {!Y})}$ are the packings
+\begin{leftdisplay}
+&p = \pk_R(u + \pk(v)) = \pk_R(u) + \pk_R(\pk(v)),
+\end{leftdisplay}
+for points $u$ of $X$ and $v$ of $Y$. Each clause of $\mathrm{ex}$ has
+exactly one literal on $\sy b$, so by Lemma~\ref{lem:cappings-mult},
+composing with $\mathrm{ex}$ keeps this sum. The literals of
+$\pk_R(u)$ have codes of size lists with the entry $0$ on $\sy b_1$,
+which do not unify with the input codes $c_e(s)$ of $\mathrm{ex}$; so
+$\mathrm{ex} \circ \pk_R(u) = \zs$. Each clause of $\pk(v)$ has exactly
+one literal, on $\sy b_1$, so $\pk_R(\pk(v))$ is $\pk(v)$ with each code
+$\kappa$ replaced by $c_e(\kappa)$, and $E_e \circ \pk_R(\pk(v)) =
+\pk(v)$, as in Lemma~\ref{lem:packing}(1). So $\mathrm{ex} \circ p =
+\hat\psi \circ \pk(v) = \pk(v)$, a point of ${!Y}$.
+
+\emph{Tests.} Under this lift, the tests of ${!(X \ctp {!Y})}$ are all
+the tests that pass its points. For a test $y$ of ${!Y}$ and a point $p$
+as above, $(y \circ \mathrm{ex}) \circ p = y \circ \pk(v)$ is accepted,
+so $y \circ \mathrm{ex}$ is a test. So $\mathrm{ex}$ is a map.
+
+(2) \emph{No proof.} The subformulas of $\vdash {?(\alpha^* \tm
+{?\beta^*})}, {!\beta}$ are this formula, $\alpha^* \tm {?\beta^*}$,
+$\alpha^*$, ${?\beta^*}$, $\beta^*$, ${!\beta}$ and $\beta$. Take the axioms
+atomic. Atoms enter only through axioms, and as $\alpha$ is not a
+subformula, $\alpha^*$ occurs in no cut-free proof, nor does $\alpha^*
+\tm {?\beta^*}$; so ${?(\alpha^* \tm {?\beta^*})}$ is introduced only by
+weakenings. The formula ${!\beta}$ is introduced by a promotion of a
+sequent with $\beta$, which enters only through an axiom $\vdash \beta^*,
+\beta$. Its $\beta^*$ would have to become part of the formula $\alpha^*
+\tm {?\beta^*}$, which does not occur; so no cut-free proof exists, with
+or without the nullary mix rule, and by cut elimination no proof.
+
+\emph{A uniform point.} The object of an atom is an interface, whose
+identity has clauses with one input and one output. So, at every
+interpretation of $\alpha$ and $\beta$ by \compat\ types $A$ and $B$,
+$\mathrm{ex}$ is a map ${!(A \ctp {!B})} \to {!B}$ by~(1), that is, a
+point of the type of the sequent
+(Proposition~\ref{prop:compatible-maps}(1)). Each of its clauses has a
+literal on $\sy b$.
+
+(3) Let $\alpha$ be interpreted by a \compat\ type $A$ on $\{\sy a\}$,
+let $\sy b_1$ be the packed symbol of ${!A}$, and $g_\lambda := \lambda
+\der_{!\{\sy a\}} + (1 - \lambda) {!\der_{\{\sy a\}}}$.
+
+\emph{Uniform points.} Both summands are morphisms ${!!\{\sy a\}} \to
+{!\{\sy a\}}$, and composing with the idempotents of these objects keeps
+sums (Lemma~\ref{lem:cappings-mult}); so $g_\lambda$ is a morphism. By
+point rigidity, applied to $A$ and to ${!A}$, the points of ${!!A}$ are
+the $\pk(\pk(u))$, each of whose clauses has exactly one literal, so
+composing with them is linear (Lemma~\ref{lem:cappings-mult}), and by the
+generator identities after Theorem~\ref{thm:exponential-types},
+\begin{leftdisplay}
+&g_\lambda \circ \pk(\pk(u)) = \lambda \, \pk(u) + (1 - \lambda) \,
+  \pk(\der \circ \pk(u)) = \pk(u).
+\end{leftdisplay}
+Under this lift the tests of ${!!A}$ are all the tests that pass its
+points, so for a test $y$ of ${!A}$, $y \circ g_\lambda$ is a test, and
+$g_\lambda$ is a map in every interpretation: a uniform point of $\vdash
+{??\alpha^*}, {!\alpha}$ (Proposition~\ref{prop:compatible-maps}(1)). Its
+weight at $[\sy b^-(c_1)]$ is $\lambda$: the decoder clause of the size
+list $(0)$ gives $\der_{!\{\sy a\}}$ this clause with the weight $1$, and
+every clause of ${!\der_{\{\sy a\}}}$, a packing, has a literal on its
+target. So the $g_\lambda$ are pairwise distinct.
+
+\emph{Not proofs.} Let $\pi$ be the proof of $\vdash {?\alpha^*}, \beta^*,
+\beta$ by an axiom and a weakening; its series is the wire $w_\beta$ of
+$\beta$. Suppose that $g_\lambda$, with $0 < \lambda < 1$, is the series
+of a proof of $\vdash {??\alpha^*}, {!\alpha}$ in MELL, with or without
+the nullary mix rule. A cut on ${!\alpha}$ with $\pi$ gives a proof of
+$\vdash {??\alpha^*}, \beta^*, \beta$ whose series is computed along the
+symbol $\sy b_1$, on which $\pi$ has no literal. So the clauses of
+$g_\lambda$ with a literal on $\sy b_1$ are dropped, and the others stand
+alone: the series is $w_\beta + \lambda [\sy b^-(c_1)]$. The
+subformulas of $\vdash {??\alpha^*}, \beta^*, \beta$ include no tensor, so
+a cut-free proof of it is a single branch, and its leaf is the axiom
+$\vdash \beta^*, \beta$, as $\beta$ enters only through an axiom; the
+nullary mix rule does not occur. As $\alpha$ is not a subformula,
+$\alpha^*$ does not occur, every occurrence of ${?\alpha^*}$ is introduced
+by a weakening, and every occurrence of ${??\alpha^*}$ by a weakening or
+by a dereliction of one of ${?\alpha^*}$. As in the proof of
+Lemma~\ref{copying:lem-depth-two}, its series is $w_\beta + k [\sy
+b^-(c_1)]$, where $k \in \mathbb{N}$ counts the derelictions of weakened
+occurrences of ${?\alpha^*}$. As $\lambda \notin \mathbb{N}$, this
+contradicts cut elimination. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{thm:small-sequents}}\label{copying:app-small}
@@ -1262,7 +1575,17 @@ of~(i) and a promotion, as $\pk(\dec(\{\sy a\})) = \symm(\{\sy a\})$;
 $g$ bijective, of two proofs of~(i) and a tensor rule, and for $g$
 constant with the value $i$, of such a proof followed by a contraction
 of the two exponentials into the $i$-th and a weakening that adds the
-other, as $\dec \circ \symm = \dec$ and weakening adds $\zs$. By
+other, as $\dec \circ \symm = \dec$ and weakening adds $\zs$. In~(v),
+$\sy b$ is the packed symbol of ${?\alpha^*}$ and $\sy b'$ the outer
+packed symbol of ${!!\alpha}$; $\dig$ is the series of a proof of~(ii)
+followed by a promotion, as the promotion of the identity is $\dig$.
+In~(vi), $\sy b$ is the packed symbol of ${?\alpha^*}$, and $\sy c$ and
+$\sy c'$ are the symbols of $\beta^*$ and $\beta$; the wire is the series
+of an axiom and a weakening. In~(vii), $\sy b_1$ is the packed symbol of
+${?\alpha^*}$, and $\sy a_1$ and $\sy a_2$ are as in~(iv); $\dec_{11} +
+\dec_{12}$ is the series of a proof of~(iv) for $g$ bijective followed by
+a contraction, as $\dec \circ \symm = \dec$ and composing with $\dup$
+keeps sums (Lemma~\ref{lem:cappings-mult}). By
 Theorem~\ref{thm:mell-sound}, the series of every proof is a uniform
 point. It remains to show that a uniform point $f$ is one of the listed
 series.
@@ -1273,21 +1596,24 @@ every focus; by point rigidity, the only point of ${!A_u}$ is $\pk(u)$.
 By Proposition~\ref{prop:compatible-maps}(1), under the interpretation
 $\alpha \mapsto A_u$, $f$ is a map ${!A_u} \to A_u$ in~(i), ${!A_u} \to
 {!A_u}$ in~(ii), ${!A_u} \to {!A_u} \ctp {!A_u}$ in~(iii), and ${!A_u}
-\ctp {!A_u} \to A_u \ctp A_u$ in~(iv). Let $Q$ be $\{\sy b\}$ in
-(i)--(iii) and $\{\sy b_1, \sy b_2\}$ in~(iv), the packed symbols of the
-source. Call the literals of $f$ on $Q$ its \emph{inputs}, and for a
+\ctp {!A_u} \to A_u \ctp A_u$ in~(iv), and ${!A_u} \to {!!A_u}$ and ${!A_u}
+\to A_u \ctp A_u$ in~(v) and~(vii). Let $Q$ be $\{\sy b\}$ in (i)--(iii)
+and~(v), $\{\sy b_1, \sy b_2\}$ in~(iv), and $\{\sy b_1\}$ in~(vii), the
+packed symbols of the source. Call the literals of $f$ on $Q$ its \emph{inputs}, and for a
 clause $E$ of $f$ let $\mathrm{out}(E)$ be $E$ without its inputs. Let
-$\pi_u$ be $\pk(u)$ on $\sy b$ in (i)--(iii), and $\pk(u)$ on $\sy b_1$
-plus $\pk(u)$ on $\sy b_2$ in~(iv), the only point of the source. The
+$\pi_u$ be $\pk(u)$ on the symbol of $Q$ in (i)--(iii), (v) and~(vii),
+and $\pk(u)$ on $\sy b_1$ plus $\pk(u)$ on $\sy b_2$ in~(iv), the only
+point of the source. The
 point condition says
 \[
   f \circ \pi_u = \rho_u,
 \]
 where $\rho_u$, the only point of the target, is $u$ in~(i), $\pk(u)$ on
 $\sy b'$ in~(ii), $\pk(u)$ on $\sy b'$ plus $\pk(u)$ on $\sy b''$
-in~(iii), and $u$ on $\sy a_1$ plus $u$ on $\sy a_2$ in~(iv). Each clause
-of $\pi_u$ has exactly one literal, on $Q$, so
-Lemma~\ref{lem:stars}, with $Q$ for $A$, computes $f \circ \pi_u$.
+in~(iii), $\pk(\pk(u))$ on $\sy b'$ in~(v), and $u$ on $\sy a_1$ plus $u$
+on $\sy a_2$ in~(iv) and~(vii). Each clause of $\pi_u$ has exactly one
+literal, on $Q$, so Lemma~\ref{lem:stars}, with $Q$ for $A$, computes $f
+\circ \pi_u$. The sequent~(vi) is treated at the end.
 
 \emph{Step 0: inputs are codes.} The series $f$ is fixed by the
 symmetriser on each symbol of $Q$. Each clause of the symmetriser has two
@@ -1341,12 +1667,14 @@ is
 &[\sy a^+(z_1), \dots, \sy a^+(z_m)] &&\text{in~(i)},\\
 &[\sy e^+(c_{(m)}(z))], \text{ with } \sy e = \sy b' \text{ in~(ii) and
   } \sy e \in \{\sy b', \sy b''\} \text{ in~(iii)},\\
+&[\sy b'^{\,+}(c_{(1)}(c_{(m)}(z)))] &&\text{in~(v)},\\
 &[\sy a_j^+(z_1), \dots, \sy a_j^+(z_m)], \text{ with } j \in \{1, 2\},
   &&\text{in~(iv)};
 \end{leftdisplay}
-and $E = [\sy b^-(c_{(n)}(s)), \mathrm{out}(E)]$ in (i)--(iii), and $E =
-[\sy b_i^-(c_{(n)}(s)), \mathrm{out}(E)]$ in~(iv), for terms $s = (s_1,
-\dots, s_n)$.
+in~(vii) it is as in~(iv). The clause $E$ is $[\sy b^-(c_{(n)}(s)),
+\mathrm{out}(E)]$ in (i)--(iii) and~(v), and $[\sy b_i^-(c_{(n)}(s)),
+\mathrm{out}(E)]$ in~(iv) and~(vii), with $i = 1$ in~(vii), for terms $s
+= (s_1, \dots, s_n)$.
 
 \emph{Step 4: the input permutes the variables.} Let $\theta$ map every
 variable to $\nil$, let $\theta_s$ be its restriction to the variables of
@@ -1359,8 +1687,9 @@ the residual $\mathrm{out}(E)[\theta_s]$ has a positive weight in $f
 the ground series $\rho_u$. Hence every variable $z_j$ occurs in $s$, and
 $\mathrm{out}(E)[\theta_s]$ has the term $\nil$ in each of its $m$
 places. The configurations of $\rho_u$ have $n$ literals, with the terms
-$s_1[\theta], \dots, s_n[\theta]$ in~(i) and~(iv), and one literal, with
-the code of these terms in some order, in~(ii) and~(iii). So $m = n$, and
+$s_1[\theta], \dots, s_n[\theta]$ in~(i), (iv) and~(vii), and one literal,
+with the code of these terms in some order, in~(ii) and~(iii), and with
+this code inside $c_{(1)}$ in~(v). So $m = n$, and
 every $s_i[\theta]$ is $\nil$: each $s_i$ is a variable or $\nil$. The
 $n$ distinct variables $z_1, \dots, z_n$ all occur in $s$, so they fill
 its $n$ places, and $s$ lists them in some order. Renaming the variables,
@@ -1371,30 +1700,38 @@ one of the configurations
   &&\text{in~(i)},\\
 &W^n_{\sy e, \xi} := [\sy b^-(c_{(n)}(y)), \sy e^+(c_{(n)}(y\xi))]
   &&\text{in~(ii) and~(iii), with } \xi \in G_{(n)},\\
+&V^n_\xi := [\sy b^-(c_{(n)}(y)), \sy b'^{\,+}(c_{(1)}(c_{(n)}(y\xi)))]
+  &&\text{in~(v), with } \xi \in G_{(n)},\\
 &D^n_{ij} := [\sy b_i^-(c_{(n)}(y)), \sy a_j^+(y_1), \dots, \sy
-  a_j^+(y_n)] &&\text{in~(iv)},
+  a_j^+(y_n)] &&\text{in~(iv) and~(vii)},
 \end{leftdisplay}
 where $D^0_{i1} = D^0_{i2} = [\sy b_i^-(c_1)]$. These are the clauses of
-$\dec(\{\sy a\})$, of $\symm(\{\sy a\})$ with its target on $\sy e$, and
-of $\dec_{ij}$. The $W^n_{\sy e, \xi}$ with $\xi \in G_{(n)}$ are
-pairwise distinct: a renaming that keeps the input $c_{(n)}(y)$ fixes
-each $y_l$.
+$\dec(\{\sy a\})$, of $\symm(\{\sy a\})$ with its target on $\sy e$, of
+$\dig$, and of $\dec_{ij}$. The $W^n_{\sy e, \xi}$ with $\xi \in G_{(n)}$
+are pairwise distinct, and so are the $V^n_\xi$: a renaming that keeps
+the input $c_{(n)}(y)$ fixes each $y_l$.
 
 \emph{Step 5: the weights.} In~(i), Step~3 gives $f(D_n) = 1$ for every
 $n$, so $f = \dec(\{\sy a\})$. In~(ii) and~(iii), Step~3 gives
-$\sum_{\xi} f(W^n_{\sy e, \xi}) = 1$ for every $n$ and $\sy e$. The
+$\sum_{\xi} f(W^n_{\sy e, \xi}) = 1$ for every $n$ and $\sy e$, and
+in~(v) $\sum_\xi f(V^n_\xi) = 1$ for every $n$. The
 symmetriser caps the input of $W^n_{\sy e, \xi}$ with its clause of the
 permutation $\eta$, of weight $1/n!$, with the unifier $y_l \mapsto
 y'_{\eta(l)}$ and the residual $W^n_{\sy e, \eta \xi}$, renamed; for
 fixed $\zeta$, $\xi \mapsto \zeta \xi^{-1}$ is a bijection of
-$G_{(n)}$. So $f = f \circ \symm$ gives
+$G_{(n)}$; and likewise for $V^n_\xi$, with the residual $V^n_{\eta\xi}$.
+So $f = f \circ \symm$ gives
 \[
   f(W^n_{\sy e, \zeta}) = \textstyle\sum_{\eta \xi = \zeta} \frac{1}{n!}
   f(W^n_{\sy e, \xi}) = \frac{1}{n!} \sum_\xi f(W^n_{\sy e, \xi}) =
   \frac{1}{n!}
 \]
 for every $\zeta$, and $f$ is $\symm(\{\sy a\})$ in~(ii) and $\symm' +
-\symm'' = \dup$ in~(iii). In~(iv), write $w^n_{ij} := f(D^n_{ij})$ for $n
+\symm'' = \dup$ in~(iii); in the same way $f(V^n_\zeta) = 1/n!$, and $f =
+\dig$ in~(v). In~(vii), $\rho_u$ has the weight $1$ at $[\sy a_j^+(y_1),
+\dots, \sy a_j^+(y_n)]$ for $n \ge 1$, and the weight $2$ at
+$\emptyconf$, so Step~3 gives $f(D^n_{1j}) = 1$ for $n \ge 1$ and $f([\sy
+b_1^-(c_1)]) = 2$, and $f = \dec_{11} + \dec_{12}$. In~(iv), write $w^n_{ij} := f(D^n_{ij})$ for $n
 \ge 1$ and $w_i := f([\sy b_i^-(c_1)])$. As $\rho_u$ in Step~3 has the
 weight $1$ at $[\sy a_j^+(y_1), \dots, \sy a_j^+(y_n)]$ for $n \ge 1$, and
 the weight $2$ at $\emptyconf$,
@@ -1416,7 +1753,37 @@ $w^n_{1j} + 2 w^n_{2j} = \gamma_j$ for every $n \ge 1$, and $w_1 + 2 w_2
 1 \in \{0, 1\}$ for every $n \ge 1$, and $w_2 = \gamma_1 + \gamma_2 - 2$.
 Let $g(j) := \gamma_j$. Then $w^n_{g(j) j} = 1$ and the other weight is
 $0$, and $w_i$ is the number of $j$ with $g(j) = i$; so $f =
-\dec_{g(1) 1} + \dec_{g(2) 2}$. \qed
+\dec_{g(1) 1} + \dec_{g(2) 2}$.
+\emph{The sequent~(vi).} A uniform point $f$ is a map ${!A} \ctp B \to B$
+at every interpretation $\alpha \mapsto A$, $\beta \mapsto B$
+(Proposition~\ref{prop:compatible-maps}(1)). Call its literals on $\sy b$
+and on $\sy c$ its inputs; by Step~0, the inputs on $\sy b$ are codes.
+For points $u$ of $\{\sy a\}$ and $v$ of $\{\sy c\}$, take the
+interpretations $A_u$ and $B_v := (\{\sy c\}, \eqto{v}, \false)$, so that
+$f \circ (\pk(u) + v) = v$, with $v$ on $\sy c'$ on the right. First let
+$u$ be the point of Step~2, whose packing caps each input on $\sy b$ in
+exactly one way, with the weight $1$, and $v := \zs$. The clauses with an
+input on $\sy c$ drop out, and the others give $\sum_E f(E) \,
+\mathrm{out}(E) = \zs$; so every clause of $f$ has an input on $\sy c$.
+Next let $u := \zs$ and $v := \lambda [\sy c^+(y)]$, $\lambda \in (0,
+\infty)$. The clauses with an input on $\sy b$ drop out, and each input
+on $\sy c$ of the others is capped in exactly one way, with the weight
+$\lambda$. As in Step~2, each of these clauses has exactly one input on
+$\sy c$, and their residuals add up to $[\sy c'^{\,+}(y)]$; so each has
+the form $[\sy c^-(t), \sy c'^{\,+}(z)]$, for a term $t$ and a variable
+$z$. Then let $u$ be the point of Step~2 and $v := [\sy c^+(y)]$. Every
+clause of $f$ is capped in exactly one way, with the weight $1$, and
+$\sum_E f(E) \, \mathrm{out}(E) = [\sy c'^{\,+}(y)]$ over all clauses;
+compared with $u = \zs$, this shows that the clauses with an input on
+$\sy b$ have the weight $0$. So every clause of $f$ has the form $[\sy
+c^-(t), \sy c'^{\,+}(z)]$, and their weights add up to $1$. Last, as in
+Step~4, let $\theta$ map every variable to $\nil$. The ground point $v :=
+[\sy c^+(t[\theta])]$ caps such a clause with the restriction $\theta_t$
+of $\theta$ to the variables of $t$, and the residual $[\sy
+c'^{\,+}(z[\theta_t])]$ has a positive weight in the ground series $[\sy
+c'^{\,+}(t[\theta])]$; so $z$ occurs in $t$, and $t[\theta] = \nil$,
+which leaves $t = z$. So $f$ is the wire $[\sy c^-(z), \sy c'^{\,+}(z)]$
+of $\beta$, with the weight $1$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{copying:prop-fe}}\label{copying:app-fe}
@@ -1477,6 +1844,257 @@ is the tensor rule, with the premises $\vdash {?\alpha}$ and $\vdash
 {?\beta}$, and the series is $\emptyconf + \emptyconf = 2 \emptyconf$.
 By cut elimination, as in the proof of Theorem~\ref{thm:no-lift}, every
 proof has this series. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{scope:point-quotient}}\label{scope:app-point-quotient}
+% ---------------------------------------------------------------------------
+
+(1) Point equality is an equivalence relation on each set of maps. Let
+$f, f' \colon A \to B$ and $g, g' \colon B \to C$ be point-equal pairs,
+and $u$ a point of $A$. As $f$ is a map, $f \circ u = f' \circ u$ is a
+point of $B$, at which $g$ and $g'$ agree; by associativity,
+\begin{leftdisplay}
+(g \circ f) \circ u = g \circ (f \circ u) = g \circ (f' \circ u) = g'
+  \circ (f' \circ u) = (g' \circ f') \circ u.
+\end{leftdisplay}
+For the tensor, let $f, f' \colon A \to A'$ and $g, g' \colon B \to B'$
+be point-equal pairs. The points of $A \ctp B$ are the sums $u + v$ of a
+point $u$ of $A$ and a point $v$ of $B$ (Definition~\ref{def:tensors}),
+and the tensor of maps is their sum. The series $u + f$ and $v + g$ have
+no symbol in common, so independent parts~(X3) gives
+\begin{leftdisplay}
+(f + g) \circ (u + v) = (u + f)_{R} + (v + g)_{S} = f \circ u + g \circ
+  v,
+\end{leftdisplay}
+where $R$ and $S$ are the interfaces of $A$ and of $B$; this is $f' \circ
+u + g' \circ v = (f' + g') \circ (u + v)$. For the exponential, let $f, f'
+\colon A \to B$ be point-equal, with $A$ on $(R, \varphi)$ and $B$ on $(S,
+\psi)$. By point rigidity (Theorem~\ref{thm:point-rigidity}), the points of
+${!A}$ are the packings $\pk_R(u)$ of the points $u$ of $A$, and ${!f} =
+\pk_S(f \circ \dec(R))$. As $\pk_R(u)$ has one output, parts~(4) and~(1)
+of Lemma~\ref{lem:packing} give
+\begin{leftdisplay}
+{!f} \circ \pk_R(u) = \pk_S(f \circ \dec(R) \circ \pk_R(u)) = \pk_S(f
+  \circ u),
+\end{leftdisplay}
+and likewise for $f'$; as $f \circ u = f' \circ u$, ${!f}$ and ${!f'}$
+are point-equal. So composition, the tensor and the exponential are
+defined on the classes. The identities, the structure maps of the
+symmetric monoidal structure and those of the exponential, $\der$, $\dig$,
+$\weak$, $\dup$, $m_I$ and $m$, are maps; their classes satisfy every
+equation that the maps satisfy, and these include the equations of a
+symmetric monoidal category and of a linear exponential comonad.
+
+(2) By Theorem~\ref{thm:no-lift}(3) and
+Proposition~\ref{prop:compatible-maps}(1), $\dec(R) + \lambda h^2$ is a
+map ${!(A \ctp B)} \to A \ctp B$ for every $\lambda \in [0, \infty)$. A
+point of ${!(A \ctp B)}$ is a packing $w = \pk_R(u + v)$ of a point $u + v$
+of $A \ctp B$ (Theorem~\ref{thm:point-rigidity}). Each clause of $w$ has
+exactly one literal on $\sy b$, so composing with $w$ is linear
+(Lemma~\ref{lem:cappings-mult}), and
+\begin{leftdisplay}
+(\dec(R) + \lambda h^2) \circ w = \dec(R) \circ w + \lambda \, h^2 \circ
+  w.
+\end{leftdisplay}
+Each clause of $u + v$ has its literals on $\sy a_1$ only or on $\sy a_2$
+only, so the codes of the literals of $w$ have the size lists $(n, 0)$
+and $(0, n)$, while $c$ has the size list $(1, 1)$; codes with different
+size lists have no unifier (Section~\ref{copying:packing}). So the
+literals of $h^2 = [\sy b^-(c), \sy b^-(c)]$ have no partner in $w$, the
+literals of $w$, all on $\sy b$ with the sign $+$, have none but these,
+and no interaction of $w + h^2$ is complete on $\sy b$: $h^2 \circ w =
+\zs$. So the two maps are point-equal. Their names are the same series,
+read as points of the type of the sequent, that is, as maps from
+$\cunitp$ (Proposition~\ref{prop:compatible-maps}(1)). The only point of
+$\cunitp$ is $\zs$, the identity of $I$, so a map $\sigma$ from $\cunitp$
+has the single composite $\sigma \circ \zs = \sigma$ with a point, and two
+such maps are point-equal only when they are equal. The series differ, as
+$h^2$ has the clause $[\sy b^-(c), \sy b^-(c)]$, with two literals on $\sy
+b$, which no clause of $\dec(R)$ has. So currying, which sends a map ${!(A
+\ctp B)} \to A \ctp B$ to its name, sends two point-equal maps to two
+names that are not point-equal.
+
+(3) Write $\sy b_1$, $\sy b_2$ and $\sy b_3$ for the packed symbols of
+${!A}$, ${!B}$ and ${!C}$, with their copies $\sy b_i'$, and $c_{(n)}(s_1,
+\dots, s_n)$ for the code of size list $(n)$ on one symbol; $c_{(0)}()$ is
+the code of the empty list. The packings of the points of $A$, $B$ and $C$
+are $[\sy b_1^+(c_{(1)}(t_1))]$ and $[\sy b_1^+(c_{(1)}(t_2))]$;
+$\zs$ and $[\sy b_2^+(c_{(1)}(t_4))]$; and $\zs$ and $[\sy
+b_3^+(c_{(1)}(t_3))]$. So, for the smallest choices of $K_A$, $K_B$ and
+$K_C$, the sets of these codes,
+\begin{leftdisplay}
+p_A &= [\sy b_1^-(c_{(1)}(t_1)), \sy b_1'^{\,+}(c_{(1)}(t_1))] + [\sy
+  b_1^-(c_{(1)}(t_2)), \sy b_1'^{\,+}(c_{(1)}(t_2))],\\
+p_B &= [\sy b_2^-(c_{(1)}(t_4)), \sy b_2'^{\,+}(c_{(1)}(t_4))], \qquad
+  p_C = [\sy b_3^-(c_{(1)}(t_3)), \sy b_3'^{\,+}(c_{(1)}(t_3))].
+\end{leftdisplay}
+
+\emph{The maps.} The clause of $f$ has the literals $\sy a_1^-(t_1)$ and
+$\sy a_1^-(t_2)$, and a point of $A$ has one clause, with one literal, of
+argument $t_1$ or $t_2$; as $t_1 \ne t_2$ are ground, one of the two
+literals of $f$ has no partner, and an instance of the point alone is not
+complete. So $f \circ u = \zs$, a point of $B$, for both points $u$ of
+$A$. Likewise $g \circ \zs = \zs$ (Lemma~\ref{lem:surviving}(2)), and $g
+\circ [\sy a_2^+(t_4)] = \zs$ as $t_3 \ne t_4$. The types have no tests,
+so $f$ and $g$ are maps. An instance of $f$ and one of $g$, linked on $\sy
+a_2$, form the only accepted interactions of $f + g$ on $\{\sy a_2\}$, as
+each clause has one literal there; so $g \circ f = [\sy a_1^-(t_1), \sy
+a_1^-(t_2), \sy a_3^+(t_3)]$.
+
+\emph{$F(f) = \zs$.} In an accepted interaction of $\dec(\{\sy a_1\}) +
+f$ on $\{\sy a_1\}$, each instance of $f$ keeps its literal $\sy
+a_2^+(t_3)$, so a clause of $f \circ \dec(\{\sy a_1\})$ has the literals
+on $\sy a_2$ of the form $\sy a_2^+(t_3)$, say $m \ge 0$ of them. Its
+packing has the one literal $\sy b_2^+(c_{(m)}(t_3, \dots, t_3))$ on $\sy
+b_2$. So every clause of ${!f}$, and, by Lemma~\ref{lem:stars},
+every clause of ${!f} \circ p_A$, has exactly one literal on $\sy b_2$,
+with a code of the form $c_{(m)}(t_3, \dots, t_3)$. This code does not
+unify with $c_{(1)}(t_4)$: the size lists differ if $m \ne 1$, and $t_3
+\ne t_4$. So in $p_B \circ ({!f} \circ p_A)$ no literal on $\sy b_2$ has
+a partner, every clause of both series has one, and $F(f) = \zs$.
+
+\emph{$F(g) = \zs$.} In an accepted interaction of $\dec(\{\sy a_2\}) +
+g$ on $\{\sy a_2\}$, each instance of $g$ has one literal on $\sy a_2$,
+linked to one instance of the decoder; so the interaction has one instance
+of the decoder, of some size list $(n)$, with each of its $n$ literals $\sy
+a_2^+(y_j)$ linked to an instance of $g$, and $y_j \mapsto t_3$. Its
+residual has the one literal $\sy b_2^-(c_{(n)}(t_3, \dots, t_3))$ on $\sy
+b_2$, which packing keeps. This code does not unify with $c_{(1)}(t_4)$,
+so no clause of ${!g}$ can be linked to $p_B$, and ${!g} \circ p_B = \zs$.
+Hence $F(g) = p_C \circ \zs = \zs$ (Lemma~\ref{lem:surviving}(2)), and
+$F(g) \circ F(f) = \zs$.
+
+\emph{$F(g \circ f) \ne \zs$.} Let $\Gamma$ consist of one instance of $g
+\circ f$ and two instances of the clause $[\sy b_1^-(c_{(1)}(y)), \sy
+a_1^+(y)]$ of $\dec(\{\sy a_1\})$, of size list $(1)$, linked to $\sy
+a_1^-(t_1)$ and to $\sy a_1^-(t_2)$. It is connected and complete on $\{\sy
+a_1\}$, and solvable, with $y \mapsto t_1$ in the first instance and $y
+\mapsto t_2$ in the second; an automorphism fixes the one instance of $g
+\circ f$, hence the instances linked to each of its literals, so it is the
+identity. So $(g \circ f) \circ \dec(\{\sy a_1\})$ has the clause $[\sy
+b_1^-(c_{(1)}(t_1)), \sy b_1^-(c_{(1)}(t_2)), \sy a_3^+(t_3)]$ with a
+weight at least $1$, the weights being nonnegative, and its packing is
+\begin{leftdisplay}
+E := [\sy b_1^-(c_{(1)}(t_1)),\ \sy b_1^-(c_{(1)}(t_2)),\ \sy
+  b_3^+(c_{(1)}(t_3))],
+\end{leftdisplay}
+a clause of ${!(g \circ f)}$ with a weight at least $1$. Composing with
+$p_A$ caps its two literals on $\sy b_1$ with the two wires of $p_A$, and
+composing with $p_C$ caps the wire of $p_C$ with the resulting clause,
+each time with the same ground codes. These accepted interactions have
+trivial automorphisms, and they give $E$, with $\sy b_3$ relabelled $\sy
+b_3'$, with a weight at least $1$ (Lemma~\ref{lem:stars}). So
+$F(g \circ f) \ne \zs$.
+
+\emph{Every choice.} Let $K_A$, $K_B$ and $K_C$ be sets of ground codes
+that contain the codes of the packings of the points. The interactions
+that give $E$ remain, as $p_A$ and $p_C$ keep the wires on $c_{(1)}(t_1)$,
+$c_{(1)}(t_2)$ and $c_{(1)}(t_3)$, and as weights are nonnegative, $E$,
+relabelled, still has a weight at least $1$ in $F(g \circ f)$. As
+computed for $F(g)$, every clause of ${!g}$ has the one literal $\sy
+b_2^-(c_{(n)}(t_3, \dots, t_3))$ on $\sy b_2$ and the one literal $\sy
+b_3^+(c_{(n)}(t_3, \dots, t_3))$ on $\sy b_3$, for some $n$, and it keeps
+a partner in $p_B$ only if this ground input code lies in $K_B$. So if
+$c_{(1)}(t_3) \notin K_B$, no clause of $F(g)$ has the literal $\sy
+b_3'^{\,+}(c_{(1)}(t_3))$. In $F(g) \circ F(f)$, every literal on $\sy
+b_3'$ comes unchanged from a clause of $F(g)$, as these clauses are
+ground; so no clause of $F(g) \circ F(f)$ has this literal, while $E$
+has it, and $F(g \circ f) \ne F(g) \circ F(f)$. The only code of a
+packing of a point of $B$ is $c_{(1)}(t_4)$, which differs from
+$c_{(1)}(t_3)$ as $t_3 \ne t_4$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{copying:prop-not-complete}}\label{copying:app-not-complete}
+% ---------------------------------------------------------------------------
+
+(1) Let $C := {?(\alpha^* \tm \beta^*)} \tm (\alpha \tp \beta)$, and
+let $T$ be its type at an interpretation of $\alpha$ and $\beta$ by
+\compat\ types $A$ and $B$; its points are the maps ${!(A \ctp B)} \to A
+\ctp B$ (Proposition~\ref{prop:compatible-maps}(1)), among them $f_\lambda
+:= \dec(R) + \lambda h^2$, by Theorem~\ref{thm:no-lift}(3). By point
+rigidity, the points of ${!T}$ are the packings of the points of $T$, so
+$\pk(f_\lambda)$ is a point of ${!T}$ at every interpretation, a uniform
+point of $\vdash {!C}$. As $\dec \circ \pk(f) = f$
+(Lemma~\ref{lem:packing}(1)), packing is injective, and the
+$\pk(f_\lambda)$ are pairwise distinct. They are maps from $\cunitp$, so
+each is its own class in $\CatC_{\mathrm{pt}}$. In the intuitionistic
+sequent calculus, the sequent has an empty left side and the right
+formula ${!D}$, where $D$ is the linear implication from ${!(\alpha \tp
+\beta)}$ to $\alpha \tp \beta$. A cut-free proof of it ends with a
+promotion with the empty context, above the right rule for $D$, above a
+proof of ${!(\alpha \tp \beta)} \vdash \alpha \tp \beta$, whose series is
+$\dec(R)$ (Theorem~\ref{thm:no-lift}(3)). The right rule for $D$ is the
+par rule of the one-sided calculus, which keeps the series, and a
+promotion with the empty context packs it, as $\pk(s) = {!s} \circ m_I$;
+so every proof has the series $\pk(\dec(R))$. Likewise, a cut-free
+proof of $\vdash {!({??\alpha^*} \tm \alpha)}$ in MELL, with or without
+the nullary mix rule, ends with a promotion with the empty context, above
+the par rule, above a proof of $\vdash {??\alpha^*}, \alpha$, whose
+series are given by Lemma~\ref{copying:lem-depth-two}; and $\pk(\der^{(2)}
++ \lambda h_2^2)$ is a uniform point by Theorem~\ref{thm:no-lift}(4) and
+point rigidity, different from these packings for $\lambda > 0$, as
+packing is injective.
+
+(2) Let $A$ be the \compat\ type of the statement, and take the lift of
+Theorem~\ref{thm:exponential-types}. By
+Proposition~\ref{copying:prop-closed-lift}(1), with $X := A$ and $Y :=
+A$, $\mathrm{ex}$ is a map, and so is $\der_{\{\sy a\}} \circ \mathrm{ex}
+\colon {!(A \ctp {!A})} \to A$; the same holds at every interpretation of
+$\alpha$, so it is a uniform point of $\vdash {?(\alpha^* \tm
+{?\alpha^*})}, \alpha$. It sends the point $\pk(u + \pk(v))$ to $\der
+\circ \pk(v) = v$.
+
+Take the axioms atomic. The subformulas of this sequent include no
+tensor, so a cut-free proof of it in MELL, with or without the nullary mix
+rule, is a single branch, and its leaf is an axiom $\vdash \alpha^*, \alpha$, as the $\alpha$ of the
+conclusion enters only through an axiom; so there is exactly one axiom,
+and the mix rule does not occur. The $\alpha^*$ of the axiom reaches the
+conclusion only inside $\alpha^* \tm {?\alpha^*}$, made by the par rule
+from it and an occurrence of ${?\alpha^*}$; as there is no other
+$\alpha^*$, that occurrence is introduced by weakenings. A dereliction
+then makes ${?(\alpha^* \tm {?\alpha^*})}$, and every other occurrence of
+this formula is introduced by a weakening, as it would otherwise need
+another $\alpha^*$. By naturality and the laws of the comonoids, every
+proof has the series $(\mathrm{id} \otimes \weak) \circ \der$, up to the
+unitor, which sends $\pk(u + \pk(v))$ to $u + \weak \circ \pk(v) = u$.
+At the point $\pk(\zs + \pk(v))$, with $v := [\sy a^+(\nil)]$, the proofs
+give $\zs$ and $\der \circ \mathrm{ex}$ gives $v \ne \zs$; so $\der \circ
+\mathrm{ex}$ is point-equal to the series of no proof.
+
+In the separated presheaves of Remark~\ref{scope:separated}, the Yoneda
+embedding $y$ is full and faithful and strong monoidal, so the Day
+convolution of representables is representable, $y(A) \star y(B) \iso y(A
+\ctp B)$. As $y$ is full and faithful, the left Kan extension of $y \circ
+{!}$ along $y$ restricts to $y \circ {!}$ on representables, with the
+images under $y$ of the structure maps of $\CatC_{\mathrm{pt}}$. So the
+positive formulas, built from atoms by the tensor and the exponential, are
+interpreted by representables; the proofs of the sequent are interpreted
+by the images of their classes, and $y(\der \circ \mathrm{ex})$ differs
+from all of them, as $y$ is faithful.
+
+(3) The maps $\mathrm{forth}$ and $\mathrm{back}$ are composites and
+tensor products of structure maps, of ${!(\mathrm{id}_X \otimes
+\weak_Y)}$ and of $\mathrm{ex}$, so they are maps. By point rigidity, the
+points of ${!(X \ctp {!Y})}$ are the $\pk(u + \pk(v))$, and those of
+${!X} \ctp {!Y}$ the sums $\pk(u) + \pk(v)$, for points $u$ of $X$ and
+$v$ of $Y$. By the generator identities after
+Theorem~\ref{thm:exponential-types}, and as tensor products of maps act
+on sums of points factor by factor
+(Appendix~\ref{scope:app-point-quotient}),
+with $w := u + \pk(v)$,
+\begin{leftdisplay}
+&\mathrm{forth} \circ \pk(w) = \pk(u + \weak \circ \pk(v)) + \mathrm{ex}
+  \circ \pk(w) = \pk(u) + \pk(v),\\
+&\mathrm{back} \circ (\pk(u) + \pk(v)) = m \circ (\pk(u) + \pk(\pk(v)))
+  = \pk(w).
+\end{leftdisplay}
+So both composites agree with the identities on all points, and they are
+the identities in $\CatC_{\mathrm{pt}}$. If ${!(\alpha \tp {!\beta})}
+\vdash {!\alpha} \tp {!\beta}$ had a proof in MELL, with or without the
+nullary mix rule, a cut with the proof of ${!\alpha} \tp {!\beta} \vdash
+{!\beta}$ by a left tensor rule, a weakening of ${!\alpha}$ and an axiom
+would give one of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$, against
+Proposition~\ref{copying:prop-closed-lift}(2). \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-exp-formula}}\label{copying:app-exp-formula}
@@ -2222,143 +2840,3 @@ $C$. So $C$ and $D_R$ are isomorphic in $\Kar(\Cfg)$, and $\nu(C) =
 (Proposition~\ref{copying:prop-cfg-products}(1)), and $\nu$ of an
 interface is the same in $\Cfg$ and in $\Kar(\Cfg)$, which have the same
 unit. \qed
-
-% ---------------------------------------------------------------------------
-\subsubsection{Proof of Proposition~\ref{scope:point-quotient}}\label{scope:app-point-quotient}
-% ---------------------------------------------------------------------------
-
-(1) Point equality is an equivalence relation on each set of maps. Let
-$f, f' \colon A \to B$ and $g, g' \colon B \to C$ be point-equal pairs,
-and $u$ a point of $A$. As $f$ is a map, $f \circ u = f' \circ u$ is a
-point of $B$, at which $g$ and $g'$ agree; by associativity,
-\begin{leftdisplay}
-(g \circ f) \circ u = g \circ (f \circ u) = g \circ (f' \circ u) = g'
-  \circ (f' \circ u) = (g' \circ f') \circ u.
-\end{leftdisplay}
-For the tensor, let $f, f' \colon A \to A'$ and $g, g' \colon B \to B'$
-be point-equal pairs. The points of $A \ctp B$ are the sums $u + v$ of a
-point $u$ of $A$ and a point $v$ of $B$ (Definition~\ref{def:tensors}),
-and the tensor of maps is their sum. The series $u + f$ and $v + g$ have
-no symbol in common, so independent parts~(X3) gives
-\begin{leftdisplay}
-(f + g) \circ (u + v) = (u + f)_{R} + (v + g)_{S} = f \circ u + g \circ
-  v,
-\end{leftdisplay}
-where $R$ and $S$ are the interfaces of $A$ and of $B$; this is $f' \circ
-u + g' \circ v = (f' + g') \circ (u + v)$. For the exponential, let $f, f'
-\colon A \to B$ be point-equal, with $A$ on $(R, \varphi)$ and $B$ on $(S,
-\psi)$. By point rigidity (Theorem~\ref{thm:point-rigidity}), the points of
-${!A}$ are the packings $\pk_R(u)$ of the points $u$ of $A$, and ${!f} =
-\pk_S(f \circ \dec(R))$. As $\pk_R(u)$ has one output, parts~(4) and~(1)
-of Lemma~\ref{lem:packing} give
-\begin{leftdisplay}
-{!f} \circ \pk_R(u) = \pk_S(f \circ \dec(R) \circ \pk_R(u)) = \pk_S(f
-  \circ u),
-\end{leftdisplay}
-and likewise for $f'$; as $f \circ u = f' \circ u$, ${!f}$ and ${!f'}$
-are point-equal. So composition, the tensor and the exponential are
-defined on the classes. The identities, the structure maps of the
-symmetric monoidal structure and those of the exponential, $\der$, $\dig$,
-$\weak$, $\dup$, $m_I$ and $m$, are maps; their classes satisfy every
-equation that the maps satisfy, and these include the equations of a
-symmetric monoidal category and of a linear exponential comonad.
-
-(2) By Theorem~\ref{thm:no-lift}(3) and
-Proposition~\ref{prop:compatible-maps}(1), $\dec(R) + \lambda h^2$ is a
-map ${!(A \ctp B)} \to A \ctp B$ for every $\lambda \in [0, \infty)$. A
-point of ${!(A \ctp B)}$ is a packing $w = \pk_R(u + v)$ of a point $u + v$
-of $A \ctp B$ (Theorem~\ref{thm:point-rigidity}). Each clause of $w$ has
-exactly one literal on $\sy b$, so composing with $w$ is linear
-(Lemma~\ref{lem:cappings-mult}), and
-\begin{leftdisplay}
-(\dec(R) + \lambda h^2) \circ w = \dec(R) \circ w + \lambda \, h^2 \circ
-  w.
-\end{leftdisplay}
-Each clause of $u + v$ has its literals on $\sy a_1$ only or on $\sy a_2$
-only, so the codes of the literals of $w$ have the size lists $(n, 0)$
-and $(0, n)$, while $c$ has the size list $(1, 1)$; codes with different
-size lists have no unifier (Section~\ref{copying:packing}). So the
-literals of $h^2 = [\sy b^-(c), \sy b^-(c)]$ have no partner in $w$, the
-literals of $w$, all on $\sy b$ with the sign $+$, have none but these,
-and no interaction of $w + h^2$ is complete on $\sy b$: $h^2 \circ w =
-\zs$. So the two maps are point-equal. Their names are the same series,
-read as points of the type of the sequent, that is, as maps from
-$\cunitp$ (Proposition~\ref{prop:compatible-maps}(1)). The only point of
-$\cunitp$ is $\zs$, the identity of $I$, so a map $\sigma$ from $\cunitp$
-has the single composite $\sigma \circ \zs = \sigma$ with a point, and two
-such maps are point-equal only when they are equal. The series differ, as
-$h^2$ has the clause $[\sy b^-(c), \sy b^-(c)]$, with two literals on $\sy
-b$, which no clause of $\dec(R)$ has. So currying, which sends a map ${!(A
-\ctp B)} \to A \ctp B$ to its name, sends two point-equal maps to two
-names that are not point-equal.
-
-(3) Write $\sy b_1$, $\sy b_2$ and $\sy b_3$ for the packed symbols of
-${!A}$, ${!B}$ and ${!C}$, with their copies $\sy b_i'$, and $c_{(n)}(s_1,
-\dots, s_n)$ for the code of size list $(n)$ on one symbol; $c_{(0)}()$ is
-the code of the empty list. The packings of the points of $A$, $B$ and $C$
-are $[\sy b_1^+(c_{(1)}(t_1))]$ and $[\sy b_1^+(c_{(1)}(t_2))]$;
-$\zs$ and $[\sy b_2^+(c_{(1)}(t_4))]$; and $\zs$ and $[\sy
-b_3^+(c_{(1)}(t_3))]$. So
-\begin{leftdisplay}
-p_A &= [\sy b_1^-(c_{(1)}(t_1)), \sy b_1'^{\,+}(c_{(1)}(t_1))] + [\sy
-  b_1^-(c_{(1)}(t_2)), \sy b_1'^{\,+}(c_{(1)}(t_2))],\\
-p_B &= [\sy b_2^-(c_{(1)}(t_4)), \sy b_2'^{\,+}(c_{(1)}(t_4))], \qquad
-  p_C = [\sy b_3^-(c_{(1)}(t_3)), \sy b_3'^{\,+}(c_{(1)}(t_3))].
-\end{leftdisplay}
-
-\emph{The maps.} The clause of $f$ has the literals $\sy a_1^-(t_1)$ and
-$\sy a_1^-(t_2)$, and a point of $A$ has one clause, with one literal, of
-argument $t_1$ or $t_2$; as $t_1 \ne t_2$ are ground, one of the two
-literals of $f$ has no partner, and an instance of the point alone is not
-complete. So $f \circ u = \zs$, a point of $B$, for both points $u$ of
-$A$. Likewise $g \circ \zs = \zs$ (Lemma~\ref{lem:surviving}(2)), and $g
-\circ [\sy a_2^+(t_4)] = \zs$ as $t_3 \ne t_4$. The types have no tests,
-so $f$ and $g$ are maps. An instance of $f$ and one of $g$, linked on $\sy
-a_2$, form the only accepted interactions of $f + g$ on $\{\sy a_2\}$, as
-each clause has one literal there; so $g \circ f = [\sy a_1^-(t_1), \sy
-a_1^-(t_2), \sy a_3^+(t_3)]$.
-
-\emph{$F(f) = \zs$.} In an accepted interaction of $\dec(\{\sy a_1\}) +
-f$ on $\{\sy a_1\}$, each instance of $f$ keeps its literal $\sy
-a_2^+(t_3)$, so a clause of $f \circ \dec(\{\sy a_1\})$ has the literals
-on $\sy a_2$ of the form $\sy a_2^+(t_3)$, say $m \ge 0$ of them. Its
-packing has the one literal $\sy b_2^+(c_{(m)}(t_3, \dots, t_3))$ on $\sy
-b_2$. So every clause of ${!f}$, and, by Lemma~\ref{lem:stars},
-every clause of ${!f} \circ p_A$, has exactly one literal on $\sy b_2$,
-with a code of the form $c_{(m)}(t_3, \dots, t_3)$. This code does not
-unify with $c_{(1)}(t_4)$: the size lists differ if $m \ne 1$, and $t_3
-\ne t_4$. So in $p_B \circ ({!f} \circ p_A)$ no literal on $\sy b_2$ has
-a partner, every clause of both series has one, and $F(f) = \zs$.
-
-\emph{$F(g) = \zs$.} In an accepted interaction of $\dec(\{\sy a_2\}) +
-g$ on $\{\sy a_2\}$, each instance of $g$ has one literal on $\sy a_2$,
-linked to one instance of the decoder; so the interaction has one instance
-of the decoder, of some size list $(n)$, with each of its $n$ literals $\sy
-a_2^+(y_j)$ linked to an instance of $g$, and $y_j \mapsto t_3$. Its
-residual has the one literal $\sy b_2^-(c_{(n)}(t_3, \dots, t_3))$ on $\sy
-b_2$, which packing keeps. This code does not unify with $c_{(1)}(t_4)$,
-so no clause of ${!g}$ can be linked to $p_B$, and ${!g} \circ p_B = \zs$.
-Hence $F(g) = p_C \circ \zs = \zs$ (Lemma~\ref{lem:surviving}(2)), and
-$F(g) \circ F(f) = \zs$.
-
-\emph{$F(g \circ f) \ne \zs$.} Let $\Gamma$ consist of one instance of $g
-\circ f$ and two instances of the clause $[\sy b_1^-(c_{(1)}(y)), \sy
-a_1^+(y)]$ of $\dec(\{\sy a_1\})$, of size list $(1)$, linked to $\sy
-a_1^-(t_1)$ and to $\sy a_1^-(t_2)$. It is connected and complete on $\{\sy
-a_1\}$, and solvable, with $y \mapsto t_1$ in the first instance and $y
-\mapsto t_2$ in the second; an automorphism fixes the one instance of $g
-\circ f$, hence the instances linked to each of its literals, so it is the
-identity. So $(g \circ f) \circ \dec(\{\sy a_1\})$ has the clause $[\sy
-b_1^-(c_{(1)}(t_1)), \sy b_1^-(c_{(1)}(t_2)), \sy a_3^+(t_3)]$ with a
-weight at least $1$, the weights being nonnegative, and its packing is
-\begin{leftdisplay}
-E := [\sy b_1^-(c_{(1)}(t_1)),\ \sy b_1^-(c_{(1)}(t_2)),\ \sy
-  b_3^+(c_{(1)}(t_3))],
-\end{leftdisplay}
-a clause of ${!(g \circ f)}$ with a weight at least $1$. Composing with
-$p_A$ caps its two literals on $\sy b_1$ with the two wires of $p_A$, and
-composing with $p_C$ caps the wire of $p_C$ with the resulting clause,
-each time with the same ground codes. These accepted interactions have
-trivial automorphisms, and they give $E$, with $\sy b_3$ relabelled $\sy
-b_3'$, with a weight at least $1$ (Lemma~\ref{lem:stars}). So
-$F(g \circ f) \ne \zs$. \qed

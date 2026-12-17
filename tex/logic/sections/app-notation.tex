@@ -431,6 +431,9 @@ $n_0$; $c_\Gamma$; $h$; $N$; $C'$; $G$ & the instances of a class;
   $\prod_j m_j^{m_j}$; the copies of each instance; multiples of
   $|V_\Gamma|$; a constant; a group of symmetries & Lem.~\ref{lem:covers},
   Thm.~\ref{thm:growth} \\
+$x!$; $\mathcal{B}\mval$; $r$ & $\int_0^\infty t^x e^{-t} \, dt$; the
+  Borel transform of order $1/\nu$; its radius of convergence &
+  Cor.~\ref{decide:cor-borel} \\
 $M$; $q_0$, $q_h$; $\omega$; $\mathrm{Halt}(M)$ & a machine; its initial
   and its halting state; a word; the words on which $M$ halts &
   Sec.~\ref{sec:undecidable} \\
@@ -504,6 +507,8 @@ $!$; $\hat\varphi'$, $\hat\varphi''$ & $JN$, with ${!R} = (\{\sy b\},
   Thm.~\ref{thm:exponential} \\
 $\mathbf{C}$ & a symmetric monoidal category; $\Prog$ or $\Kar(\Prog)$ &
   Prop.~\ref{prop:unit-exponential}, Prop.~\ref{prop:not-cofree} \\
+$W$; ${!s}$ & the wire of $\sy b$; $W + s \cdot [\sy b'^{\,+}(\nil)]$, for
+  a scalar $s$ & Rem.~\ref{copying:rem-unit-prog} \\
 $\pk_R(U)$; ${!A}$ & the packings of the points that satisfy $U$; the
   exponential type & Sec.~\ref{copying:exponential},
   Thm.~\ref{thm:exponential-types} \\
@@ -516,6 +521,8 @@ $\bar J$; $\rst$; $\lift(h)$ & the comonoids $((R, \varphi), \zs,
   \varphi' + \varphi'')$; $[\sy a^-(y), \sy a'^{\,+}(\nil)]$; a lift of $h$
   to a morphism of comonoids & Prop.~\ref{prop:relative-cofree},
   Rem.~\ref{rem:natural-lifts} \\
+$M$; $e_M$; $Q$; ${!_M}$ & $N(I, \zs)$; its unit; $(-)^M$; $JQN$ &
+  Rem.~\ref{copying:rem-second-exponential} \\
 $P_A$, $T_A$; ${?A}$ & the points and the tests of ${!A}$ under a
   \emph{lift}; $({!(A^*)})^*$ & Def.~\ref{copying:def-lift} \\
 $\sigma \cdot \sigma'$; $\sigma^k$ & the product of series; its powers &
@@ -532,6 +539,21 @@ $A_u$; $\sy b_1$, $\sy b_2$; $\dec_{ij}$; $g$ & $(\{\sy a\}, \eqto{u},
   \false)$; packed symbols; $\dec(\{\sy a\})$ from $\sy b_i$ to $\sy
   a_j$; a map $\{1, 2\} \to \{1, 2\}$ & Sec.~\ref{copying:mell},
   Thm.~\ref{thm:small-sequents} \\
+$\der^{(2)}$; $h_2$ & $\der_A \circ \der_{!A}$; the test $[\sy
+  b^-(c_{(2)}(c_1, c_1))]$ & Lem.~\ref{copying:lem-depth-two},
+  Thm.~\ref{thm:no-lift} \\
+$\mathrm{ex}$; $e$ & the extraction; the size list $(0, \dots, 0, 1)$ &
+  Sec.~\ref{copying:mell} \\
+$p_X$; $K_X$; $\kappa$; $F(f)$ & the wires on the codes $\kappa \in
+  K_X$; a set of ground codes that contains those of the packings of the
+  points of $X$; $p_B \circ {!f} \circ p_A$ &
+  Sec.~\ref{copying:point-quotient} \\
+$\CatC_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
+  maps & Prop.~\ref{scope:point-quotient} \\
+$P(C)$; $P \star Q$; $[P, Q]$ & a separated presheaf at $C$; the Day
+  convolution; the internal hom & Rem.~\ref{scope:separated} \\
+$\mathrm{forth}$, $\mathrm{back}$ & inverse isomorphisms in
+  $\CatC_{\mathrm{pt}}$ & Prop.~\ref{copying:prop-not-complete} \\
 $\Cfg$; $\E_S[Z]$ & the category of series composed whole; the sum of the
   contractions along the complete solvable matchings on $S$ &
   Def.~\ref{copying:def-cfg}, Sec.~\ref{copying:configurations} \\
@@ -562,13 +584,6 @@ $K$ & the closed predicate $\cl\eqto{[\sy a^+]}$ & Sec.~\ref{sec:scope}
 $\pi$ & the proof net of Lemma~\ref{proofs:lem:shifted}; $D$ is
   \emph{nil-free} when no test meets a point in $[\nil]$ &
   Sec.~\ref{sec:open} \\
-$p_X$; $\kappa$; $F(f)$ & the wires on the codes $\kappa$ of the
-  packings of the points of $X$; $p_B \circ {!f} \circ p_A$ &
-  Sec.~\ref{sec:open} \\
-$\CatC_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
-  maps & Prop.~\ref{scope:point-quotient} \\
-$P(C)$; $P \star Q$; $[P, Q]$ & a separated presheaf at $C$; the Day
-  convolution; the internal hom & Rem.~\ref{scope:separated} \\
 \addlinespace[2pt]
 \multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
 \addlinespace[2pt]
@@ -638,14 +653,24 @@ $\mathbf{L}$; $\Phi \times \Phi'$; $\omega_\Phi$, $\Delta_\Phi$; $\nu_0$,
 $Z$; $e_i$; $r_0$; $s$, $r$ & $(R, \varphi)$; the size list with $1$ at
   $i$; a part of $\dec(R)$; $\eta_Z$ and $\varphi \circ r_0 \circ
   \hat\varphi$ & App.~\ref{copying:app-lnl} \\
+$\mu_M$; $\mathrm{ev}$, $\delta$; $\mathbf{K}_Q$; $L_Q$, $R_Q$; $F$,
+  $G$; $\kappa$, $\kappa^M$ & the multiplication of $M$; the counit and
+  the comultiplication of $Q$; its co-Kleisli category and adjunction;
+  $J L_Q$ and $R_Q N$; $g \mapsto \der \circ g$ and $g \mapsto \der^M
+  \circ g$ & App.~\ref{copying:app-second-exponential} \\
+$\varphi_2$ & the idempotent of ${!!\{\sy a\}}$, also used in
+  App.~\ref{copying:app-no-lift} & App.~\ref{copying:app-depth-two} \\
+$\Phi$; $E_e$; $g_\lambda$ & $\varphi + \hat\psi$; the decoder clause of
+  the size list $e$; $\lambda \der_{!\{\sy a\}} + (1 - \lambda)
+  {!\der_{\{\sy a\}}}$ & App.~\ref{copying:app-closed-lift} \\
 $K_k$; $f_\lambda$; $D$ & $k$ copies of $\sy b_1^-(c_1)$; $\dec(R) +
   \lambda h^2$; $A \ctp B$ & App.~\ref{copying:app-no-lift} \\
 $Q$; $\mathrm{out}(E)$; $\pi_u$, $\rho_u$ & the packed symbols of the
   source; $E$ without its inputs; the points of the source and of the
   target & App.~\ref{copying:app-small} \\
-$D_n$, $W^n_{\sy e, \xi}$, $D^n_{ij}$; $w^n_{ij}$, $w_i$ & the clauses of
-  $\dec$, of $\symm$ and of $\dec_{ij}$; their weights &
-  App.~\ref{copying:app-small} \\
+$D_n$, $W^n_{\sy e, \xi}$, $V^n_\xi$, $D^n_{ij}$; $w^n_{ij}$, $w_i$ &
+  the clauses of $\dec$, of $\symm$, of $\dig$ and of $\dec_{ij}$; their
+  weights & App.~\ref{copying:app-small} \\
 $F$; $Y$ & in $(F + \mathrm{id}_Y)_Y$, a morphism and an interface &
   App.~\ref{app:checks} \\
 \end{longtable}

@@ -406,3 +406,27 @@ label = "copying:prop-cfg-lafont"
 
 [LOG-134]
 label = "copying:prop-infinite"
+
+[LOG-200]
+label = "decide:cor-borel"
+
+[LOG-201]
+label = "copying:rem-unit-prog"
+
+[LOG-202]
+label = "copying:rem-second-exponential"
+
+[LOG-203]
+label = "copying:lem-depth-two"
+
+[LOG-204]
+label = "copying:prop-closed-lift"
+
+[LOG-205]
+label = "copying:thm-point-determined"
+
+[LOG-206]
+label = "copying:cor-point-quotient"
+
+[LOG-207]
+label = "copying:prop-not-complete"
