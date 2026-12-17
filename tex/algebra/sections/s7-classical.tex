@@ -1213,18 +1213,21 @@ $m(x) = \Lambda(-\log(1 - x))$ for $0 < x < 1$.
 
 The law says that $u \mapsto m(1 - u)$ turns products into sums, since
 $1 - (a + b - ab) = (1 - a)(1 - b)$, and $\Lambda(s) := m(1 - e^{-s})$
-for $s > 0$. It is a necessary condition, and the proof derives it from the
-test with any number of edges. The test on the two weights $a$ and
-$b(1 - a)$, whose sum is $a + b - ab$, has the circuit of the first edge
-alone, with the term $m(a)$, and every other circuit cuts into blocks made
-of one second edge and $j \ge 0$ first edges, of weight $b(1 - a) a^j$; the
-circuits that use only the blocks with $j \le J$ are those of the test on
-$J + 1$ edges with these weights, whose sum is $b(1 - a^{J + 1})$. So
-$m(b(1 - a^{J + 1}))$ tends to $m(a + b - ab) - m(a)$, and
-Theorem~\ref{thm:classical-general}, with the exponential decay, shows that
-it tends to $m(b)$ as well (Appendix~\ref{app:proofs-classical}). Through
-$\Lambda$, a bound on $m$ becomes a bound on an additive function, and an
-additive function bounded on one side on an interval is linear.
+for $s > 0$. It is a necessary condition, and the proof derives it from
+Theorem~\ref{thm:classical-general}, through the additive function
+$A := A_m$ (Appendix~\ref{app:proofs-classical}). Along a geometric
+sequence, $A(z a^p)$ decays geometrically, by the summability of $A$ for
+two weights; so $A$ adds up along geometric series, and
+$A(z (1 - a)^{-i}) = \sum_p \binom{i - 1 + p}{p} A(z a^p)$. With
+$c := b(1 - a)$, both sides of the law are then one double series,
+\begin{leftdisplay}
+\sum_{i, p} \binom{p + i}{i} \frac{A(c^i a^p)}{p + i},
+\end{leftdisplay}
+over the words in two letters of weights $a$ and $c$, with $p$ letters of
+weight $a$ and $i$ of weight $c$: summed by the length $p + i$, it is
+$m(a + c)$, by the binomial theorem; summed by $i$, it is $m(a) + m(b)$.
+Through $\Lambda$, a bound on $m$ becomes a bound on an additive function,
+and an additive function bounded on one side on an interval is linear.
 
 A set of reals is \emph{meagre} when it is a countable union of sets whose
 closures have no interior point, and it has the \emph{property of Baire}

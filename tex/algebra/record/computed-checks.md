@@ -1,10 +1,11 @@
 # Computed checks of Paper II
 
 This record belongs to *A Theory of Compositional Interaction II: Algebra*
-(Paper II). Its appendix "Computed checks" lists the checks in two tables;
+(Paper II). Its appendix "Computed checks" lists the checks in three tables;
 this record describes them: the two sides, the random programmes, the
-exact-conditions check, the checks of multiplicities and of counts, the
-controls, and what the checks can and cannot see. It is the former
+exact-conditions check, the checks of multiplicities, of counts and of
+property (F), the controls, and what the checks can and cannot see. It is
+the former
 Appendix A of the paper (commit `48fd5914`, folder
 `tex/algebra-of-execution`), moved out of the paper by the rewrite. Every
 check is evidence on finite examples, not a proof: each result it supports
@@ -204,6 +205,45 @@ Without the factor $l$ of the pairing the prediction fails in 104 of the
 cases, and with $\exp$ and $\log$ in the place of $\mathrm{Exp}$ and
 $\mathrm{Log}$ in 88.
 
+## Property (F)
+
+The check U1 tests Theorem "Decomposable theories" and Proposition
+"Idempotency and commutativity with a unit" for the two theories of the
+proposition: idempotency of a binary symbol $f$, and commutativity of $f$
+with the unit constant $e$, beside a free binary symbol $g$, a free unary
+symbol $h$ and the constants $a$ and $b$. Its script, `decomposable.py`,
+shares no code with the others. One side follows the proof of the theorem:
+for a system of equations and a list $V$ of variables, it drops an
+equation that holds, eliminates a variable that does not occur on the
+other side, or splits an equation into the finite sets of smaller
+equations of the proof of the proposition, by inclusion-exclusion over the
+sets of these sets, always on the first equation of the system in a fixed
+order; it returns an integer combination of solved unifiers on $V$. The
+other side normalises terms and compares them. For every ground
+substitution of $V$ with values in a universe $U$ of ground normal forms,
+$a$, $b$, $f(a, b)$, $g(a, b)$, $h(a)$, $f(f(a, b), a)$ and $g(a, a)$,
+with $e$ too modulo commutativity with a unit, so seven and eight terms,
+the check compares the count of the combination, the sum of the
+coefficients of the unifiers through which the substitution factors, with
+$1$ when the substitution solves the system and $0$ otherwise. The order
+check takes every system of at least two equations that the recursion
+reached, splits each of its equations first in turn, and compares the
+combinations.
+
+The random systems have two to four variables and one or two equations,
+most with $f$ at the top of a side and arguments that are variables,
+constants, or one more application of $f$ or $g$. With the seed 3, the two
+sides agree on all 467754 ground substitutions of 600 systems modulo
+idempotency, and on all 375808 of 300 systems modulo commutativity with a
+unit; 17 and 29 of the combinations are not a single unifier with the
+coefficient 1, 11 and 11 have a negative coefficient, and the largest have
+4 and 13 unifiers. The order check finds no difference, on 29918 and 33553
+systems. The runs also print the combinations of three equations, among
+them those of the paragraph after the proposition: $f(x, y) \doteq f(u, v)$
+modulo idempotency, with the coefficient $-2$ on the unifier that makes the
+four variables equal, and $f(x, y) \doteq a$ modulo commutativity with a
+unit, with two unifiers.
+
 ## Controls
 
 Some identities must fail without their hypotheses, and they do.
@@ -267,8 +307,13 @@ brute-force definitions only on lists of up to six expressions. The checks
 M1 to M4 have no algebra side: both of their sides list interactions, so
 they test Corollary "Staging counts free links", and Theorem "Staging adds
 multiplicities" only through Theorem "Correspondence"; and M2 counts
-stagings on a fixed set of instances, not up to isomorphism. The checks are
-evidence on examples, not proofs.
+stagings on a fixed set of instances, not up to isomorphism. U1 has no
+control, and its two sides share the normal forms; its universe is finite
+and not closed under $f$, so it samples the ground substitutions, its
+systems have at most four variables and two equations, and it tests
+property (F) and the order of splitting, not the axioms of contraction on
+lists, which the paper derives from them. The checks are evidence on
+examples, not proofs.
 
 ## Results of the section "Classical cases" that the rewrite proves
 

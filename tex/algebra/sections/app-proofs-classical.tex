@@ -412,55 +412,60 @@ linear.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:classical-logarithmic}]
-Let $a, b \in (0, 1)$, and put $c := b(1 - a)$, so that
-$a + c = a + b - ab < 1$.
+Let $A := A_m$, extended to an additive function on $\mathbb{R}$, so that
+$m = m_A$ and $A$ is summable, by Theorem~\ref{thm:classical-general}; as
+$A$ is additive, $A(qt) = q A(t)$ for rational $q$.
 
-\emph{The first letter removed.} The test on the two weights $a$ and $c$,
-the letters $1$ and $2$, gives $m(a + c) = \sum_\nu m(w_\nu)$, with
-absolute convergence. The circuit of the word $1$ gives the term $m(a)$.
-Every other circuit contains the letter $2$; read from a letter $2$, it
-cuts in exactly one way into blocks $\gamma_j := 2\,1^j$, for $j \ge 0$,
-of weight $c a^j$. This is a bijection onto the circuits in the infinite
-alphabet $\{\gamma_0, \gamma_1, \dots\}$, which keeps weights, and keeps
-primitivity: a word that starts with $2$ is $v^d$ exactly when its word of
-blocks is the $d$-th power of the word of blocks of $v$. For $J \ge 1$, the
-$J + 1$ weights $c, ca, \dots, ca^J$ have the sum
-$b_J := b(1 - a^{J + 1}) < 1$, and the test on them gives $m(b_J)$ as the
-sum over the circuits that use only $\gamma_0, \dots, \gamma_J$. These
-sets of circuits increase to all circuits in the blocks, so, by absolute
-convergence, $m(b_J) \to m(a + c) - m(a)$ as $J \to \infty$.
-
-\emph{The limit is $m(b)$.} Let $A := A_m$, so that $m = m_A$ by
-Theorem~\ref{thm:classical-general}. As $A$ is additive and odd,
+\emph{Decay along geometric sequences.} Let $z, a \in (0, 1)$. Choose a
+rational $\rho$ with $1 < \rho < 1/a$, and an integer $k \ge 1$ with
+$z/k < 1 - \rho a$. By Lemma~\ref{lem:classical-inversion}(2) for the two
+weights $z/k$ and $\rho a$, the sum of $\lvert A(w_u)\rvert$ over all
+words $u$ in these two letters is finite. The word of one letter of weight
+$z/k$ followed by $p$ letters of weight $\rho a$ has the weight
+$(\rho^p/k) \, z a^p$, and $A((\rho^p/k) \, z a^p) = (\rho^p/k) \,
+A(z a^p)$. So
 \begin{leftdisplay}
-m\bigl(b(1 - a^J)\bigr) - m(b) = \sum_{n \ge 1} \frac1n \sum_{i = 1}^n
-  \binom{n}{i} (-1)^i A\bigl(b^n a^{iJ}\bigr),
+\sum_{p \ge 0} \rho^p \, \lvert A(z a^p)\rvert < \infty.
 \end{leftdisplay}
-both series $m(b(1 - a^J))$ and $m(b)$ converging absolutely. Fix $p \ge 1$
-with $b + a^p + a^{p + 1} < 1$; by Lemma~\ref{lem:classical-inversion}(2)
-for the three weights $b$, $a^p$ and $a^{p + 1}$, the sum of
-$\lvert A(w_v)\rvert$ over all words $v$ in these three letters is finite.
-Let $J \ge p^2 + 1$. Every integer at least $p^2 - p$ is
-$p \alpha + (p + 1) \beta$ with integers $\alpha, \beta \ge 0$ (write it
-as $pq + r$ with $0 \le r < p$; then $q \ge r$, and take $\beta := r$ and
-$\alpha := q - r$); so for $1 \le i \le n$ we can fix such a pair with
-$iJ = p\alpha + (p + 1)\beta$, and then
-$\alpha + \beta \ge iJ/(p + 1) \ge i$. The words with $n$ letters $b$,
-$\alpha$ letters $a^p$ and $\beta$ letters $a^{p + 1}$ all have the weight
-$b^n a^{iJ}$, and there are
-\begin{leftdisplay}
-\frac{(n + \alpha + \beta)!}{n! \, \alpha! \, \beta!}
-  \ge \binom{n + \alpha + \beta}{n} \ge \binom{n + i}{n} \ge \binom{n}{i}
-\end{leftdisplay}
-of them. Choose $\binom ni$ of them. Different pairs $(n, i)$ give
-disjoint sets of words, since a word determines its number $n$ of letters
-$b$ and the exponent $iJ$ of its weight in $a$; and all these words have
-the length $n + \alpha + \beta \ge J/(p + 1)$. So
-$\lvert m(b(1 - a^J)) - m(b)\rvert$ is at most the sum of
-$\lvert A(w_v)\rvert$ over the words $v$ of length at least $J/(p + 1)$,
-which tends to $0$ as $J \to \infty$.
 
-So $m(a + b - ab) - m(a) = \lim_J m(b_J) = m(b)$. For $s, t > 0$, with
+\emph{Geometric and binomial series.} If moreover $z < 1 - a$, then
+$z/(1 - a) = \sum_{p \le P} z a^p + z' a^{P + 1}$, with
+$z' := z/(1 - a) < 1$, so that $A(z/(1 - a)) = \sum_{p \le P} A(z a^p) +
+A(z' a^{P + 1})$, and the last term tends to $0$ as $P \to \infty$, by the
+decay for $z'$ and $a$. So
+\begin{leftdisplay}
+A\Bigl(\frac{z}{1 - a}\Bigr) = \sum_{p \ge 0} A(z a^p).
+\end{leftdisplay}
+By induction on $n \ge 0$, for $0 < z < (1 - a)^{n + 1}$,
+\begin{leftdisplay}
+A\bigl(z (1 - a)^{-(n + 1)}\bigr) = \sum_{p \ge 0} \binom{n + p}{p}
+  A(z a^p),
+\end{leftdisplay}
+with absolute convergence, by the decay, as $\binom{n + p}{p}$ grows
+polynomially in $p$. For $n = 0$ this is the geometric series. For
+$n + 1$, apply the geometric series to $z (1 - a)^{-(n + 1)}$, which is
+less than $1 - a$, then the case $n$ to each $z a^q$, and collect the
+terms with $p + q = r$, as $\sum_{p = 0}^{r} \binom{n + p}{p} =
+\binom{n + 1 + r}{r}$; the double series converges absolutely, by the
+decay again.
+
+\emph{The law.} Let $a, b \in (0, 1)$, and put $c := b(1 - a)$, so that
+$a + c = a + b - ab < 1$. A word in two letters of weights $a$ and $c$,
+with $p$ letters of weight $a$ and $i$ of weight $c$, has the weight
+$c^i a^p$, and there are $\binom{p + i}{i}$ such words. So the summability
+of $A$ for the weights $a$ and $c$ says that the double series
+\begin{leftdisplay}
+S := \sum_{p + i \ge 1} \binom{p + i}{i} \frac{A(c^i a^p)}{p + i}
+\end{leftdisplay}
+converges absolutely. Summed by $N := p + i$, as $A$ is additive, it is
+$\sum_N A((a + c)^N)/N = m(a + c)$, by the binomial theorem. Summed by
+$i$, the terms with $i = 0$ give $\sum_{p \ge 1} A(a^p)/p = m(a)$; for
+$i \ge 1$, $\binom{p + i}{i}/(p + i) = \binom{i - 1 + p}{p}/i$, and the
+binomial series for $z := c^i$ and $n := i - 1$, which applies as
+$c^i (1 - a)^{-i} = b^i < 1$, gives the sum $A(b^i)/i$. These add up to
+$m(b)$, so $S = m(a) + m(b)$, and $m(a + b - ab) = m(a) + m(b)$.
+
+For $s, t > 0$, with
 $a := 1 - e^{-s}$ and $b := 1 - e^{-t}$, this reads
 $\Lambda(s + t) = \Lambda(s) + \Lambda(t)$ for
 $\Lambda(s) := m(1 - e^{-s})$; so $\Lambda$ is additive on

@@ -95,9 +95,10 @@ unifiers, while on term graphs that record which occurrences are
 identified, and by which permutation, it keeps it at the cost of
 unitarity. On lists, too, it keeps it at that cost once a contraction
 counts solutions, with the weight $-1$ on one unifier that is not most
-general; modulo associativity, alone or with commutativity, no
-substitution rule on lists that agrees with unification on simple pairs
-keeps it
+general for a commutative symbol; and with locality, a contraction of
+lists by unifiers must count solutions, even when its weights read the
+whole list. Modulo associativity, alone or with commutativity, no such
+contraction agrees with unification on simple pairs, whatever its weights
 (Section~\ref{contraction:separating}). Stochastic logic
 programs put probabilities on refutations \cite{Cussens2001}, and
 Mjolsness gives rule-based systems an operator semantics with
@@ -369,28 +370,47 @@ Several questions remain open.
 \item \emph{Theories beyond permutations.} Witnessed contraction is staged
   modulo every permutation theory
   (Proposition~\ref{prop:contraction-witnessed}), and staged unification
-  holds verbatim modulo every unitary theory
-  (Section~\ref{contraction:instances}). On lists, modulo a theory with
-  (A1)--(A4), a staged substitution rule that agrees with unification on
-  the pairs of (H1) and (H2) exists exactly when the theory has
-  property~(F), and it is then the indicator rule
-  (Theorem~\ref{thm:contraction-indicator}). Permutation theories have it
-  (Theorem~\ref{thm:contraction-permutation-lists}); associativity, alone
-  or with commutativity, with or without a unit, does not
+  holds verbatim modulo every unitary theory, for unifiers up to instance
+  (Section~\ref{contraction:instances}); a contraction of configurations
+  up to variants needs, besides, principal unifiers that are unique up to
+  renaming, which idempotency does not give. On lists, a contraction by
+  unifiers with locality, staging, (H1) and (H2) gives the theory
+  property~(F), even when its weights read the whole list, and under
+  (A1)--(A4) it is the indicator rule
+  (Theorem~\ref{thm:contraction-indicator}). Decomposable theories have
+  property~(F) (Theorem~\ref{thm:contraction-decomposable}): permutation
+  theories (Theorem~\ref{thm:contraction-permutation-lists}), and
+  idempotency and commutativity with a unit, whose indicator rules are
+  staged although (A4) fails
+  (Proposition~\ref{prop:contraction-idempotent}). Associativity, alone or
+  with commutativity, with or without a unit, does not, nor does
+  associativity with commutativity and idempotency, with or without a unit
   (Propositions~\ref{prop:contraction-associative}
-  and~\ref{prop:contraction-ac}). Open remain, for these theories,
-  contractions whose weights depend on the rest of the list, which
-  substitution rules exclude, and configurations that record more than
-  which occurrences are identified, such as the splitting of a variable
-  into a sum; which theories with (A1)--(A4) beyond the permutation
-  theories have property~(F); whether, modulo associativity, the formal
-  sums of Proposition~\ref{prop:contraction-associative}(2) carry the
+  and~\ref{prop:contraction-ac}), and the failures need variables as
+  summands or factors (Remark~\ref{rem:contraction-summands}). Modulo
+  associativity, the formal sums over the minimal complete sets carry the
   contraction operator and its exponential on the lists that separate
-  substitutions; and whether the weights $\alpha$ and $\beta$ on the two
-  minimal unifiers of $x \cdot \sy c \eqd \sy c \cdot y$, for which the two
-  orders of Proposition~\ref{prop:contraction-associative}(3) agree when
-  $w_0 = \alpha + \beta w_0$, extend to a staged contraction of the lists
-  in which every variable occurs twice.
+  substitutions, with finite coefficients, but not on every formal sum;
+  and on the lists in which every variable occurs twice, no staged rule
+  with (H1) gives equal ground terms a constant weight other than $0$,
+  whatever its weights on finitely many unifiers
+  (Proposition~\ref{prop:contraction-associative}). Open remain
+  contractions without locality; configurations that record more than
+  which occurrences are identified, such as the splitting of a variable
+  into a sum modulo associativity and commutativity, where the record
+  must reach the ground terms, since pins with plain ground sums already
+  force property~(F), by the argument of
+  Theorem~\ref{thm:contraction-indicator}, and where, on one linear
+  equation, the unifiers that
+  split each variable summand into parts count every ground solution,
+  together with a matching of the occurrences of its constants, exactly
+  once; whether property~(F) needs decomposability; whether the indicator
+  rules modulo idempotency and modulo commutativity with a unit are the
+  only contractions by unifiers with locality and staging; on the lists in
+  which every variable occurs twice, weights of equal ground terms that
+  depend on the terms, and weights that read the whole list; and proofs
+  of Proposition~\ref{prop:laws} and Theorem~\ref{thm:multiplicities},
+  coefficient by coefficient, for the formal sums modulo associativity.
 \item \emph{Literature.} The dictionary with perturbative quantum field
   theory (Table~\ref{classical:tab-physics}) is a theorem in its first
   rows and a reading in the others. We have not compared the algebra with

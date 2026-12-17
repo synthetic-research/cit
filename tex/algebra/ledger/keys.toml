@@ -457,3 +457,15 @@ label = "lem:contraction-compose"
 
 [ALG-199]
 label = "lem:contraction-pinning"
+
+[ALG-200]
+label = "thm:contraction-decomposable"
+
+[ALG-201]
+label = "prop:contraction-idempotent"
+
+[ALG-202]
+label = "rem:contraction-summands"
+
+[ALG-203]
+label = "lem:contraction-half-pins"
