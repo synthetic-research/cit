@@ -297,6 +297,31 @@ Searches by computer over hundreds of thousands of small ground programmes
 with finitely many clauses found no such pair; this is an observation, not
 a theorem.
 
+Question~\ref{q:closed-finite} asks only about weights. Count each class
+over $\emptyconf$ with a second variable $t$, raised to the number of its
+links minus the number of its instances. These \emph{weights refined by
+rank} decide the part over $\emptyconf$
+(Remark~\ref{one-partner:rank-weights}). At $t = c$, for an integer $c
+\geq 1$, they are the weights of the \emph{tag split} $X^{[c]}$, which tags
+each literal on $H$ with one of $c$ constants and has finitely many
+clauses when $X$ has (Corollary~\ref{one-partner:tag-splits}). So two
+programmes with finitely many clauses are such a pair exactly when their
+parts over $\emptyconf$ have the same weights and, for some $c \geq 2$,
+those of their tag splits with $c$ tags do not.
+
+The weights decide two classes of ground programmes with finitely many
+clauses (Proposition~\ref{one-partner:two-classes}). In the first, for one
+symbol $f \in H$ and one ground term $t$, each clause lists $f^+(t)$ and
+$f^-(t)$, each as many times as the other. In the second, each clause is
+empty, or has one positive and one negative literal on $H$, or lists
+$f^+(t)$, $f^-(t)$, $g^+(u)$ and $g^-(u)$, for two fixed literals
+$f^+(t)$ and $g^+(u)$ on $H$ with $(f, t) \neq (g, u)$; the programme $Y$
+of Example~\ref{one-partner:rings} is one of them. In both classes a
+programme can have minimal interactions of unbounded rank, and of two
+ranks with one number of instances, so that
+Proposition~\ref{prop:weights-decide}(3b)--(3d) does not apply; the
+proofs are analytic. Outside these classes the question is open.
+
 \paragraph{Plain contexts.}
 All the contexts used above to tell programmes apart are plain.
 

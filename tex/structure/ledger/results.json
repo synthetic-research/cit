@@ -6389,8 +6389,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1006,
-     "end_line": 1074
+     "line": 1619,
+     "end_line": 1687
     }
    ],
    "cites": [
@@ -6428,8 +6428,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1076,
-     "end_line": 1089
+     "line": 1689,
+     "end_line": 1702
     }
    ],
    "cites": [
@@ -6461,8 +6461,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1091,
-     "end_line": 1098
+     "line": 1704,
+     "end_line": 1711
     }
    ],
    "cites": [
@@ -6566,8 +6566,8 @@
    "title": null,
    "label": "q:groups-plain",
    "file": "sections/s9-conclusion.tex",
-   "line": 303,
-   "end_line": 309,
+   "line": 328,
+   "end_line": 334,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "open",
@@ -8144,8 +8144,10 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "one-partner:rank-weights",
     "prop:weights-decide",
-    "one-partner:rings"
+    "one-partner:rings",
+    "one-partner:two-classes"
    ],
    "fingerprint": "7a4b2d44e570dd4e",
    "proof_fingerprint": "971b0d4be16f85ea",
@@ -8153,15 +8155,82 @@
    "checks": []
   },
   {
+   "id": "STR-239",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "B.9",
+   "title": "Weights refined by rank",
+   "label": "one-partner:rank-weights",
+   "file": "sections/app-one-partner.tex",
+   "line": 772,
+   "end_line": 791,
+   "section": "B.3",
+   "section_title": "Closed classes",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 794,
+     "end_line": 817
+    }
+   ],
+   "cites": [
+    "prop:closed-classes"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:tag-splits",
+    "one-partner:two-classes"
+   ],
+   "fingerprint": "217f4e7a18cae3bf",
+   "proof_fingerprint": "5d1a042a159955a5",
+   "statement": "Let $H$ be a set of symbols, and $X$ a plain programme whose closed\nclasses have finitely many classes in each degree. Its \\emph{weights\nrefined by rank} are\n\\begin{leftdisplay}\n&\\Psi(z, t) := \\sum_{\\delta} \\frac{t^{E(\\delta) - V(\\delta)}}\n  {|\\Aut(\\delta)|}\\, z^{V(\\delta)},\n\\end{leftdisplay}\nsummed over the closed classes, a series in $z$ whose coefficients are\npolynomials in $t$ and $t^{-1}$; at $t = 1$ it gives the weights of the\nclosed classes. Then\n\\begin{leftdisplay}\n&\\Psi(z, t) = \\sum_M S_{r(M)}\\bigl(z^{V(M)}\\, t^{r(M) - 1}\\bigr),\n\\end{leftdisplay}\nsummed over the isomorphism classes of the minimal interactions $M$\naccepted on $H$, and $\\Psi$ determines every $n_{V,r}$. So two plain\nprogrammes whose closed classes have finitely many classes in each degree\nhave equivalent closed classes, as groupoids over $\\Rc$ with weights and\ndegrees, exactly when their weights refined by rank agree.",
+   "checks": []
+  },
+  {
+   "id": "STR-240",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "B.10",
+   "title": "Tag splits",
+   "label": "one-partner:tag-splits",
+   "file": "sections/app-one-partner.tex",
+   "line": 824,
+   "end_line": 839,
+   "section": "B.3",
+   "section_title": "Closed classes",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 842,
+     "end_line": 872
+    }
+   ],
+   "cites": [
+    "one-partner:rank-weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "9b81c99ea19f03c9",
+   "proof_fingerprint": "cf3cdfa293249972",
+   "statement": "Let $H$ be a set of symbols, $X$ a plain programme, $c \\geq 1$, and $\\sy\nd_1, \\ldots, \\sy d_c$ distinct constants. The \\emph{tag split} $X^{[c]}$\nis the plain programme indexed by the pairs $(i, \\kappa)$ of an index $i$\nof $X$ and a map $\\kappa$ from the positions of $X(i)$ that hold literals\non $H$ to $\\{1, \\ldots, c\\}$, whose clause at $(i, \\kappa)$ is $X(i)$ with\nthe literal $f^s(t)$ at each such position $p$ replaced by $f^s((t, \\sy\nd_{\\kappa(p)}))$. If the closed classes of $X$ have finitely many classes\nin each degree, then so do those of $X^{[c]}$, and they have the weights\n$\\Psi(cz, c)$. So two plain programmes $X$ and $Y$ whose closed classes\nhave finitely many classes in each degree have equivalent closed classes,\nas groupoids over $\\Rc$ with weights and degrees, exactly when, for every\n$c \\geq 1$, the closed classes of $X^{[c]}$ and of $Y^{[c]}$ have the same\nweights in each degree. When $X$ has finitely many clauses, so has\n$X^{[c]}$.",
+   "checks": []
+  },
+  {
    "id": "STR-219",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "B.9",
+   "number": "B.11",
    "title": "When weights decide",
    "label": "prop:weights-decide",
    "file": "sections/app-one-partner.tex",
-   "line": 790,
-   "end_line": 817,
+   "line": 897,
+   "end_line": 924,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8170,8 +8239,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 820,
-     "end_line": 905
+     "line": 927,
+     "end_line": 1012
     }
    ],
    "cites": [
@@ -8181,7 +8250,8 @@
    "cited_by": [
     "one-partner:rings",
     "one-partner:infinite-weights",
-    "one-partner:finite-programmes"
+    "one-partner:finite-programmes",
+    "one-partner:two-classes"
    ],
    "fingerprint": "febe98bc5a309f6c",
    "proof_fingerprint": "c2c61002b3a7ffb5",
@@ -8192,12 +8262,12 @@
    "id": "STR-220",
    "kind": "example",
    "name": "Example",
-   "number": "B.10",
+   "number": "B.12",
    "title": "Rings",
    "label": "one-partner:rings",
    "file": "sections/app-one-partner.tex",
-   "line": 907,
-   "end_line": 922,
+   "line": 1014,
+   "end_line": 1029,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8206,8 +8276,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 925,
-     "end_line": 948
+     "line": 1032,
+     "end_line": 1055
     }
    ],
    "cites": [
@@ -8227,12 +8297,12 @@
    "id": "STR-221",
    "kind": "example",
    "name": "Example",
-   "number": "B.11",
+   "number": "B.13",
    "title": "Infinite weights",
    "label": "one-partner:infinite-weights",
    "file": "sections/app-one-partner.tex",
-   "line": 950,
-   "end_line": 963,
+   "line": 1057,
+   "end_line": 1070,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8241,8 +8311,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 966,
-     "end_line": 978
+     "line": 1073,
+     "end_line": 1085
     }
    ],
    "cites": [
@@ -8259,12 +8329,12 @@
    "id": "STR-222",
    "kind": "remark",
    "name": "Remark",
-   "number": "B.12",
+   "number": "B.14",
    "title": "Finite programmes",
    "label": "one-partner:finite-programmes",
    "file": "sections/app-one-partner.tex",
-   "line": 980,
-   "end_line": 996,
+   "line": 1087,
+   "end_line": 1106,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8273,13 +8343,116 @@
    "proofs": [],
    "cites": [
     "prop:weights-decide",
-    "prop:covers"
+    "prop:covers",
+    "one-partner:two-classes"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "920582957c9f3530",
+   "fingerprint": "7b072f33a58e6ab3",
    "proof_fingerprint": null,
-   "statement": "A programme with finitely many clauses has finitely many closed classes in\neach degree, but it can have infinitely many minimal interactions, so that\nProposition~\\ref{prop:weights-decide}(3a) does not settle it. For $X :=\n[\\sy k^+(\\sy f(x)), \\sy k^-(x)] + [\\sy k^+(x), \\sy k^-(\\sy f(x))]$ and $H\n:= \\{\\sy k\\}$, call the two clauses $A$ and $B$, and link each instance's\n$\\sy k^+$ to the next instance's $\\sy k^-$ around a cycle that reads $A^n\nB^n$. A link from an $A$ to an $A$ adds one $\\sy f$ to the argument, one\nfrom a $B$ to a $B$ removes one, and the other links keep it, so the cycle\nis solvable; its word is not a proper power, so it covers no smaller\ncycle, and it is minimal, with $2n$ instances. For two copies of the\nground clause $[\\sy k^+(\\sy a), \\sy k^-(\\sy a)]$, every cyclic word in the\ntwo copies that is not a proper power gives a minimal interaction. A\nground programme with finitely many clauses that is one-partner on $H$ has\nfinitely many minimal interactions, one for each component of its partner\ngraph whose positions are all private (Proposition~\\ref{prop:covers}).",
+   "statement": "A programme with finitely many clauses has finitely many closed classes in\neach degree, but it can have infinitely many minimal interactions, so that\nProposition~\\ref{prop:weights-decide}(3a) does not settle it. For $X :=\n[\\sy k^+(\\sy f(x)), \\sy k^-(x)] + [\\sy k^+(x), \\sy k^-(\\sy f(x))]$ and $H\n:= \\{\\sy k\\}$, call the two clauses $A$ and $B$, and link each instance's\n$\\sy k^+$ to the next instance's $\\sy k^-$ around a cycle that reads $A^n\nB^n$. A link from an $A$ to an $A$ adds one $\\sy f$ to the argument, one\nfrom a $B$ to a $B$ removes one, and the other links keep it, so the cycle\nis solvable; its word is not a proper power, so it covers no smaller\ncycle, and it is minimal, with $2n$ instances. For two copies of the\nground clause $[\\sy k^+(\\sy a), \\sy k^-(\\sy a)]$, every cyclic word in the\ntwo copies that is not a proper power gives a minimal interaction. A\nground programme with finitely many clauses that is one-partner on $H$ has\nfinitely many minimal interactions, one for each component of its partner\ngraph whose positions are all private (Proposition~\\ref{prop:covers}).\nThe weights still decide two classes of programmes with finitely many\nclauses and infinitely many minimal interactions\n(Proposition~\\ref{one-partner:two-classes}).",
+   "checks": []
+  },
+  {
+   "id": "STR-241",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "B.15",
+   "title": "Two classes where the weights decide",
+   "label": "one-partner:two-classes",
+   "file": "sections/app-one-partner.tex",
+   "line": 1117,
+   "end_line": 1134,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1329,
+     "end_line": 1610
+    }
+   ],
+   "cites": [
+    "prop:closed-classes",
+    "one-partner:rank-weights",
+    "prop:weights-decide",
+    "one-partner:exp-small",
+    "one-partner:rigid"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:finite-programmes"
+   ],
+   "fingerprint": "400d2fde938e4e4b",
+   "proof_fingerprint": "bb7d7a4e753b69d9",
+   "statement": "Let $\\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground\nplain programmes with finitely many clauses, both in one of the following\nclasses.\n\\begin{enumerate}\n\\item For an atom $a$ on $H$, each clause of the programme lists $a^+$ and\n  $a^-$, each $j$ times for some $j \\geq 0$.\n\\item For two distinct atoms $a$ and $b$ on $H$, each clause of the\n  programme is empty, or lists two literals $u^-$ and $v^+$ of atoms $u$\n  and $v$ on $H$, or lists the four literals $a^+$, $a^-$, $b^+$ and\n  $b^-$.\n\\end{enumerate}\nIf the closed classes of $X^\\gamma_H$ and $Y^\\gamma_H$ have the same\nweights in each degree, they are equivalent as groupoids over $\\Rc$ with\nweights and degrees. In the first class, $X$ and $Y$ then have, for each\n$j$, the same number of clauses with $2j$ literals.",
+   "checks": []
+  },
+  {
+   "id": "STR-242",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "B.16",
+   "title": "Exponentially small functions",
+   "label": "one-partner:exp-small",
+   "file": "sections/app-one-partner.tex",
+   "line": 1157,
+   "end_line": 1162,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1165,
+     "end_line": 1187
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:two-classes"
+   ],
+   "fingerprint": "5cefe0227d6b18f7",
+   "proof_fingerprint": "efe43db440fc0626",
+   "statement": "Let $\\zeta_0$, $c$ and $C$ be positive reals, and $\\Phi$ an analytic\nfunction on an open set of complex numbers that contains the closed\nhalf-plane $\\operatorname{Re} \\zeta \\geq \\zeta_0$, with $|\\Phi(\\zeta)| \\leq\nC\\, e^{-c|\\zeta|}$ there. Then $\\Phi = 0$ on the half-plane.",
+   "checks": []
+  },
+  {
+   "id": "STR-243",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "B.17",
+   "title": "A rigid function",
+   "label": "one-partner:rigid",
+   "file": "sections/app-one-partner.tex",
+   "line": 1192,
+   "end_line": 1204,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1207,
+     "end_line": 1327
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:two-classes"
+   ],
+   "fingerprint": "ea905a1a03d84e1a",
+   "proof_fingerprint": "341a221b14e1b588",
+   "statement": "Let $f(w) := \\sum_{j \\geq 0} w^j/(j!)^2$, an entire function. Let $w_1$,\n$w_2$, $\\varphi$ and $\\rho \\neq 0$ be rational functions of one complex\nvariable such that $\\rho\\, e^{-\\varphi} f(w_1) = f(w_2)$ on an open\ninterval of real numbers where none of them has a pole.\n\\begin{enumerate}\n\\item $w_1$ is constant exactly when $w_2$ is.\n\\item If $w_1$ and $w_2$ are constant and $f(w_1) \\neq 0$, then $\\varphi$\n  and $\\rho$ are constant.\n\\item If $w_1$ and $w_2$ are not constant, then $w_1 = w_2$, $\\varphi$ is\n  constant and $\\rho = e^\\varphi$.\n\\end{enumerate}",
    "checks": []
   },
   {
