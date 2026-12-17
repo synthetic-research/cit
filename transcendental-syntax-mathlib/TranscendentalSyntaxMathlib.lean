@@ -136,3 +136,4 @@ import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.GradedUnifiers
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
+import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows

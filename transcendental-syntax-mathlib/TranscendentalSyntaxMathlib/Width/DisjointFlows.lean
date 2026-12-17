@@ -36,10 +36,10 @@ Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `all
 `freshScopes`, `allRules`, `realizes`, `realizes_of_solves`, `solves_of_realizes` and
 `endpoint_factor`; `ResourceOverlay.Disjoint`; `ResourceClosure.principal_exists`,
 `principal_mutual`, `subst_eq_on_occ`, `count_le_subst`, `absent_iff_count_zero`, `countVar`;
-`FiniteUnification.Principal`, `Solves`, `compose`, `Solves.compose`, `Solves.of_subset`;
-`GroundBasis.Instance`, `Variant`, `Instance.refl`, `Instance.trans`; `Term.subst_comp`,
-`Term.subst_congr_of_absent`, `Term.absent_subst_var`, `Term.Absent`; `ProtectedFork.height`,
-`ResourcePath.height_le_subst`.
+`FiniteUnification.Principal`, `principal_empty`, `Solves`, `compose`, `Solves.compose`,
+`Solves.of_subset`; `GroundBasis.Instance`, `Variant`, `Instance.refl`, `Instance.trans`;
+`Term.subst_comp`, `Term.subst_id`, `Term.subst_congr_of_absent`, `Term.absent_subst_var`,
+`Term.Absent`; `ProtectedFork.height`, `ResourcePath.height_le_subst`.
 -/
 
 namespace Contraction
