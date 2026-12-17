@@ -29,6 +29,9 @@ no product `1 ⋯ 1` is disjoint). With one more alternative it is an equivalenc
   the cover, so the longer one can be replaced by the shorter one (`classes_or_shortcut`). It
   gives more than (3′): every defined product of the shape is, up to renaming, a product with
   fewer than `N` flows outside `B`; the products over `B` need not be finitely many.
+* **Beside the placed (3).** The placed hypothesis is (3′) with the alternative "disjoint" alone
+  (`certificatePrime_of_disjoint`), and (3′) with the alternative "short" alone is an equivalence
+  too (`certificate_short_iff`).
 
 Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `freshScopes`,
 `allRules`, `realizes` and `realizes_of_solves`; `ResourceOverlay.Disjoint`;
@@ -710,6 +713,31 @@ theorem certificate_iff_paths (g : Term Symbol × Term Symbol)
     obtain ⟨L, hL⟩ := hB
     obtain ⟨M, -, hM⟩ := certificate_prime_cover g B L hL N hN h
     exact ⟨M, hM⟩
+
+/-- **The placed hypothesis of part (3) is (3′) with its alternative "disjoint" alone.** -/
+theorem certificatePrime_of_disjoint {g : Term Symbol × Term Symbol}
+    {B : List (Term Symbol × Term Symbol)} {gap : Path Symbol → Prop} {N : Nat}
+    (h : ∀ m : Path Symbol, GapShape g gap N m → m.freshScopes → ∀ μ : Nat → Term Symbol,
+      Principal m.equations μ → ResourceOverlay.Disjoint (m.first.subst μ) (m.last.subst μ)) :
+    CertificatePrime g B gap N :=
+  fun m hm hs μ hμ => .inl (h m hm hs μ hμ)
+
+/-- **(3′) without the alternative "disjoint" is an equivalence too** (RES-142, being placed in
+Paper IV Section 7.9): when the products over `B` are finitely many, up to renaming, the products
+over `g :: B` are finitely many exactly when, for some `N ≥ 1`, every principal product of
+`g, G_1, g, …, G_{N-1}, g`, each `G_i` a product over `B` or left out, is, up to renaming, a
+product over `g :: B` of a path with fewer than `N` flows outside `B`. -/
+theorem certificate_short_iff (g : Term Symbol × Term Symbol)
+    (B : List (Term Symbol × Term Symbol)) (hB : ∃ L : List (Term Symbol), CoversProducts B L) :
+    (∃ M : List (Term Symbol), CoversProducts (g :: B) M) ↔
+      ∃ N : Nat, 1 ≤ N ∧ ∀ m : Path Symbol, GapShape g (OneFlow (ProductOver B)) N m →
+        m.freshScopes → ∀ μ : Nat → Term Symbol, Principal m.equations μ →
+        ShortProduct g B N (m.first.subst μ) (m.last.subst μ) := by
+  constructor
+  · rintro ⟨M, hM⟩
+    exact ⟨M.length + 1, Nat.succ_le_succ (Nat.zero_le _), certificate_prime_of_cover g B M hM⟩
+  · rintro ⟨N, hN, h⟩
+    exact (certificate_iff g B hB).mpr ⟨N, hN, fun m hm hs μ hμ => .inr (h m hm hs μ hμ)⟩
 
 /-! ## The placed (3) is not necessary -/
 
