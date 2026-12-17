@@ -1785,10 +1785,11 @@ morphisms from $(I, \zs)$.
 and likewise for $\iota_2$ and $\pi_2$; so $\iota_1 \circ \varphi =
 \iota_1$ and $\varphi \circ \pi_1 = \pi_1$, and likewise with $\psi$. The
 only literals on $\sy t$ of a configuration of $\iota_k \cdot \pi_j$, with
-$\pi_j$ read on a relabelled copy, are $\sy t^+(c_k)$ and $\sy t^-(c_j)$,
-so a complete matching on $R \otimes S \otimes \{\sy t\}$ links them, with
-the equation $c_k \eqd c_j$. For $j \ne k$ it has no unifier, and $\pi_j
-\circ \iota_k = \zs$. For $j = k = 1$, the configurations of $\iota_1
+$\pi_j$ read on a relabelled copy, are $\sy t^+(c_{k - 1})$ and $\sy
+t^-(c_{j - 1})$, so a complete matching on $R \otimes S \otimes \{\sy t\}$
+links them, with the equation $c_{k - 1} \eqd c_{j - 1}$. For $j \ne k$ it
+has no unifier, as $c_0$ and $c_1$ do not unify, and $\pi_j \circ \iota_k
+= \zs$. For $j = k = 1$, the configurations of $\iota_1
 \cdot \pi_1$ have no literal on $S$, and by Fact ``What contraction
 does''(4) of \compII\ the complete solvable matchings are this pair,
 which leaves $\emptyconf$, together with a complete solvable matching on

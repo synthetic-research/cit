@@ -1259,8 +1259,8 @@ Both obstructions of this section come from one feature of execution. It
 keeps the connected interactions only, so a clause without literals on
 the executed interface survives every composition
 (Lemma~\ref{lem:surviving}): the empty series is the identity of $I$, not
-a zero morphism, and the proofs of Propositions~\ref{prop:no-products}
-and~\ref{prop:not-cofree} rest on this.
+a zero morphism, and the proofs of Propositions~\ref{prop:no-products},
+\ref{prop:not-cofree} and~\ref{prop:no-cofree} rest on this.
 Proposition~\ref{prop:no-quotient-products} rules out the quotients of
 $\Prog$. It says nothing about another composition of the same series,
 nor about new objects, and both are needed: composing the configurations
@@ -1478,9 +1478,9 @@ So $\Kar(\Cfg)$ has finite biproducts.
 % status: by hand, proof in the paper
 
 Only $\sy t$ distinguishes the two sides: a complete matching of $\iota_k
-\cdot \pi_j$ links $\sy t^+(c_k)$ to $\sy t^-(c_j)$, whose equation has a
-unifier only for $j = k$, and then what remains is $\varphi \circ \varphi
-= \varphi$ or $\psi \circ \psi = \psi$
+\cdot \pi_j$ links $\sy t^+(c_{k - 1})$ to $\sy t^-(c_{j - 1})$, whose
+equation has a unifier only for $j = k$, and then what remains is
+$\varphi \circ \varphi = \varphi$ or $\psi \circ \psi = \psi$
 (Appendix~\ref{copying:app-biproducts}). Both changes are needed:
 $\Kar(\Prog)$ has no products, as $\mathrm{id}_I = \zs$ is no zero
 morphism there (Proposition~\ref{prop:no-products}), and $\Cfg$ has none
@@ -1685,8 +1685,8 @@ $\chi_1 \circ f^\sharp = f$, and only the term $n = 0$ survives the
 counit, which gives the counit law. Merging $n$ copies and splitting again
 distributes the $n$ literals on $R$ among the two new copies in all $2^n$
 ways, which makes $f^\sharp$ respect the comultiplications, as
-$\sum_n \frac{1}{n!} \sum_j \binom{n}{j} = \sum_{j, k} \frac{1}{j! \,
-k!}$. For uniqueness, a morphism of comonoids
+$\binom{n}{j} / n! = 1 / \bigl(j! \, (n - j)!\bigr)$. For uniqueness, a
+morphism of comonoids
 $g$ satisfies $e^{\Delta_R^{(n)}} \circ g = g^{\otimes n} \circ
 \delta^{(n)}$, and merging the copies after keeping one literal on each
 gives $n!$ times the part of $g$ with $n$ literals on $R$. In~(2), a

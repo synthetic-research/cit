@@ -347,8 +347,9 @@ there; a dual atom alone need not (its Theorem ``Test bases at
 $\Fset$''(2)). Its Section~8 shows that this is exact for formulas
 without units: such a formula stands at $\Fset$ for the polar of finitely
 many tests under every interpretation of its atoms by such polars exactly
-when no atom occurs dualised in it. Formulas with units stay open; the
-smallest open case is $\alpha^* \tm \unitp$.
+when no atom occurs dualised in it. For formulas with units and a
+dualised atom the question stays open; the smallest open case is
+$\alpha^* \tm \unitp$.
 
 \paragraph{Deciding (H).}
 Whether the measurement is finite and whether it is $1$ are decidable
@@ -360,14 +361,17 @@ sufficient condition of Section~\ref{sec:values}, that no two literals on
 $R$ of one clause share a variable, is decidable. \compIV\ decides (H) on
 several fragments (its Theorem ``Decidable fragments''), and shows that
 some variants of it are undecidable. Its Section~7 narrows the question:
-a uniform bound on the heights of the ground unifiers of the matchings
-holds exactly when (H) holds and the least heights of the connected
-matchings of cycle rank $1$ are bounded; repeating one context, a piece of
-a tree matching between two partner occurrences, does not raise these
-heights; and (H) is decidable, and gives such a bound, on the
-cycle-simple programmes, whose clauses have at most two literals on $R$
-and whose graph of steps through clauses passes a graph test. Whether (H)
-itself is decidable stays open.
+one bound $d$ such that every matching has a ground unifier with all its
+arguments on $R$ of height at most $d$ exists exactly when (H) holds and
+the least such $d$ is bounded on the connected matchings of cycle rank
+$1$; chaining copies of one context, a tree matching with two free
+occurrences of partners, between fixed ends keeps the least such $d$
+bounded whenever linking its two free occurrences gives a solvable
+matching, as it does under (H); and on the cycle-simple programmes, whose
+clauses have at most two literals on $R$ and whose graph of steps through
+clauses has as strongly connected components only single vertices without
+loops and simple cycles, (H) is decidable and implies such a bound.
+Whether (H) itself is decidable stays open.
 
 \paragraph{The test $\perp^{\rts}$.}
 What do the three kinds of type become for the test $\perp^{\rts}$? No
@@ -508,17 +512,19 @@ compact closed category $\Cfg$, to which the exponential of series
 carries $\Prog$; the empty series is a zero morphism there, but no two
 interfaces have a product. Its Karoubi envelope has finite biproducts, and
 there the \tgt\ types have a product $A \with B$ and a coproduct $A
-\oplus B$, which differ at every focus that rejects the empty series
+\oplus B$; at every focus that rejects the empty series, $A \with B \ne A
+\oplus B$ whenever $A$ has a point and $B$ a test
 (Theorem~\ref{copying:thm-biproducts} and
-Proposition~\ref{copying:prop-additives}); neither change suffices alone.
+Proposition~\ref{copying:prop-additives}). Neither change suffices alone.
 Infinite weights stay (Proposition~\ref{copying:prop-infinite}). Three
 questions remain. Do the \tgt\ types over $\Kar(\Cfg)$, with these
 additives and an exponential lifted from Theorem~\ref{copying:thm-lafont},
 model classical linear logic, and at which foci do they characterise its
 proofs? How do the types over $\Prog$ of this paper relate to those over
-$\Kar(\Cfg)$? The exponential of series carries \compat\ types and their
-maps to \compat\ types and maps, but not \tgt\ types to \tgt\ types
-(Remark~\ref{copying:rem-foci}), and it is not faithful
+$\Kar(\Cfg)$? The exponential of series carries \compat\ types at a focus
+$\foc$, and their maps, to \compat\ types and maps at the focus
+$\tilde\foc$ of Remark~\ref{copying:rem-foci}, but not \tgt\ types to
+\tgt\ types, and it is not faithful
 (Theorem~\ref{copying:thm-cfg}(4)); which weights would make it faithful?
 And has the collapse theorem (Theorem~\ref{thm:collapse}), whose proof
 uses that scalars act on morphisms by addition
