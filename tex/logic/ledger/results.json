@@ -3459,8 +3459,7 @@
    "cites_sections": [],
    "cited_by": [
     "thm:closed-wire",
-    "proofs:thm:factorisation",
-    "proofs:cor:rec"
+    "proofs:thm:factorisation"
    ],
    "fingerprint": "36cf8b1bde38361a",
    "proof_fingerprint": "093445adb32940f6",
@@ -4081,7 +4080,7 @@
    "label": "proofs:cor:rec",
    "file": "sections/s5-proofs.tex",
    "line": 1807,
-   "end_line": 1819,
+   "end_line": 1817,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4090,21 +4089,20 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 1822,
-     "end_line": 1829
+     "line": 1820,
+     "end_line": 1827
     }
    ],
    "cites": [
-    "rem:slack-closed",
-    "thm:later",
     "thm:closed-wire",
+    "thm:later",
     "proofs:thm:rec-wire"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "48cddd4abf917caa",
+   "fingerprint": "21b99a0ee3dce7ea",
    "proof_fingerprint": "31f99aa36d8943d1",
-   "statement": "At $\\Frec$:\n\\begin{enumerate}\n\\item with \\compat\\ types and with \\intv\\ types, the uniform points of every\n  formula are exactly the series of its proof nets; for a formula with $k$\n  different atoms, the $8 + \\lceil \\log_2 k \\rceil$ interpretations of\n  Corollary~\\ref{rem:slack-closed} are by \\intv\\ types, and in them a\n  series is a point of the formula exactly when it is the series of a\n  proof net;\n\\item the series of a proof net is genuine and record-free, and it is its\n  own recorded series.\n\\end{enumerate}",
+   "statement": "At $\\Frec$:\n\\begin{enumerate}\n\\item with \\compat\\ types and with \\intv\\ types, the uniform points of every\n  formula are exactly the series of its proof nets, and the finitely many\n  interpretations by \\intv\\ types of Theorem~\\ref{thm:closed-wire} single\n  them out;\n\\item the series of a proof net is genuine and record-free, and it is its\n  own recorded series.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4115,8 +4113,8 @@
    "title": "Records count instances",
    "label": "proofs:lem:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 1891,
-   "end_line": 1918,
+   "line": 1889,
+   "end_line": 1916,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4150,8 +4148,8 @@
    "title": "A lossy atom at $\\Frec$",
    "label": "proofs:prop:rec-atom",
    "file": "sections/s5-proofs.tex",
-   "line": 1929,
-   "end_line": 1945,
+   "line": 1927,
+   "end_line": 1943,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4192,8 +4190,8 @@
    "title": "Recorded block tests",
    "label": "proofs:lem:rec-blocks",
    "file": "sections/s5-proofs.tex",
-   "line": 1992,
-   "end_line": 2001,
+   "line": 1990,
+   "end_line": 1999,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4236,8 +4234,8 @@
    "title": "\\Tgt\\ types at $\\Frec$",
    "label": "proofs:thm:rec-tight",
    "file": "sections/s5-proofs.tex",
-   "line": 2015,
-   "end_line": 2018,
+   "line": 2013,
+   "end_line": 2016,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4286,8 +4284,8 @@
    "title": "Six interpretations",
    "label": "proofs:cor:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 2045,
-   "end_line": 2052,
+   "line": 2043,
+   "end_line": 2050,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4296,8 +4294,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2055,
-     "end_line": 2062
+     "line": 2053,
+     "end_line": 2060
     }
    ],
    "cites": [
@@ -4323,8 +4321,8 @@
    "title": "Two formulas at $\\Frec$",
    "label": "proofs:thm:rec-d",
    "file": "sections/s5-proofs.tex",
-   "line": 2064,
-   "end_line": 2067,
+   "line": 2062,
+   "end_line": 2065,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4333,8 +4331,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2070,
-     "end_line": 2073
+     "line": 2068,
+     "end_line": 2071
     }
    ],
    "cites": [
@@ -4355,8 +4353,8 @@
    "title": "Why the counting atom",
    "label": "proofs:rem:gauge",
    "file": "sections/s5-proofs.tex",
-   "line": 2075,
-   "end_line": 2092,
+   "line": 2073,
+   "end_line": 2090,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4394,8 +4392,8 @@
    "title": "The constants at $\\Frec$",
    "label": "proofs:prop:rec-constants",
    "file": "sections/s5-proofs.tex",
-   "line": 2099,
-   "end_line": 2118,
+   "line": 2097,
+   "end_line": 2116,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4432,8 +4430,8 @@
    "title": "Unit laws at $\\Frec$",
    "label": "proofs:cor:rec-unit-laws",
    "file": "sections/s5-proofs.tex",
-   "line": 2121,
-   "end_line": 2128,
+   "line": 2119,
+   "end_line": 2126,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4466,8 +4464,8 @@
    "title": "Units, mix and exponentials at $\\Frec$",
    "label": "proofs:cor:rec-units",
    "file": "sections/s5-proofs.tex",
-   "line": 2131,
-   "end_line": 2146,
+   "line": 2129,
+   "end_line": 2144,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
@@ -4476,8 +4474,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2149,
-     "end_line": 2164
+     "line": 2147,
+     "end_line": 2162
     }
    ],
    "cites": [
@@ -4502,8 +4500,8 @@
    "title": "Other record foci",
    "label": "proofs:rem:record-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 2169,
-   "end_line": 2182,
+   "line": 2167,
+   "end_line": 2180,
    "section": "5.6",
    "section_title": "The focus $\\Frec$",
    "status_class": "by hand",
