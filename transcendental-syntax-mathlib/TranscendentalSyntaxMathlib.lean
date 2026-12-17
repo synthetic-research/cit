@@ -137,3 +137,5 @@ import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.GradedUnifiers
 import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.Rounds
+import TranscendentalSyntaxMathlib.Width.GradedRounds
+import TranscendentalSyntaxMathlib.Width.GradedMatchings
