@@ -2,14 +2,16 @@
 \section{Contraction}\label{sec:contraction}
 % ===========================================================================
 % Notation of this section, shared with [I]: the types and configurations of
-% a contraction system, their types, their groupoid, the averaged value, and
-% the family groupoid. Observations print computed results.
+% a contraction system, their types, their groupoid, the averaged value, the
+% family groupoid, and the average over orientations of Section 3.5.
+% Observations print computed results.
 \providecommand{\Types}{\mathbb{T}}
 \providecommand{\Confs}{\mathbb{K}}
 \providecommand{\typ}{\operatorname{typ}}
 \providecommand{\Rk}{\Rcat_{\Confs}}
 \providecommand{\val}{\operatorname{val}}
 \providecommand{\Fam}{\operatorname{Fam}}
+\providecommand{\Avg}{\operatorname{Avg}}
 \ifcsname observation\endcsname\else
   \theoremstyle{plain}\newtheorem{observation}[theorem]{Observation}%
   \theoremstyle{remark}
@@ -725,14 +727,50 @@ logarithm of a determinant comes with counts, not with sets.
 % ---------------------------------------------------------------------------
 
 Are the axioms independent where the results use them? Unification modulo
-commutativity, which is not unitary, keeps (C1)--(C3) and loses (C4). Let $\sy f$ be a binary symbol, \emph{commutative}:
-$\sy f(t, t') = \sy f(t', t)$ for all terms $t$ and $t'$. Unification modulo commutativity
-is finitary: every finite set of equations has a finite minimal complete
-set of unifiers, unique up to equivalence \cite{BaaderSnyder2001}. In
-\emph{commutative contraction}, configurations are as in
-Proposition~\ref{prop:contraction-stellar}(2), with terms taken modulo
-commutativity, and $\ctr{C}{N}$ is the sum, over a minimal complete set of
-unifiers of $E(N)$, of the contractions that they give. Axioms (C1) and
+commutativity, which is not unitary, keeps (C1)--(C3) and, on lists, loses
+(C4). On term graphs that record which occurrences a contraction
+identifies, it keeps (C4) and loses only unitarity, so that (C1)--(C4) and
+(R) do not give (U). Both statements are about terms in which each symbol
+has a fixed number of arguments. A \emph{ranked signature} gives each
+symbol $f$ an \emph{arity} $k_f \ge 0$, with $k_{\nil} = 0$. Its
+\emph{ranked terms} are the variables, the constants $f$ with $k_f = 0$,
+and the applications $f(t_1, \dots, t_k)$ of
+Section~\ref{configurations:configurations} with $k = k_f \ge 1$ and
+ranked terms $t_1, \dots, t_k$: the pair $(f, t_1)$ when $k = 1$, and the
+tuple $(f, (t_1, (\dots, (t_k, \nil))))$ when $k \ge 2$. A \emph{ranked
+list} is a list whose arguments and plain terms are ranked terms. A
+ranked term determines its symbol and its arguments, since the symbol in
+its first component fixes, through its arity, how the rest is read.
+Contraction keeps lists ranked, because unifying ranked terms binds
+variables only to ranked terms. Indeed, an equation between applications
+$f(\dots)$ and $g(\dots)$ has no solution unless $f = g$, and then pairs
+their arguments one by one, since both have $k_f$ of them; an equation
+between a constant and an application, or between two different
+constants, has none; and a variable stands only where a ranked term
+stands, never in place of a symbol or of a part
+$(t_i, (\dots, (t_k, \nil)))$ of the arguments of a tuple, so it is only
+ever equated with a ranked term, and substituting ranked terms for
+variables keeps terms ranked. So the principal unifiers of ranked terms
+in the calculus of pairs are those of syntactic unification over the
+signature: a solvable set of equations between ranked terms has a
+principal unifier that maps its variables to ranked terms, and a
+contraction of a ranked list is a ranked list. Lists that are not ranked,
+such as those with an argument $(u, v)$, are set aside
+(Remark~\ref{rem:contraction-ranked}).
+
+Let $\sy f$ be a binary symbol of a ranked signature, \emph{commutative}:
+$\sy f(t, t') = \sy f(t', t)$ for all ranked terms $t$ and $t'$. As the
+ranked terms are the terms over the signature, unification of ranked
+terms modulo commutativity is unification modulo a commutative symbol,
+which is finitary: every finite set of equations has a finite minimal
+complete set of unifiers, unique up to equivalence, and these map
+variables to ranked terms \cite{BaaderSnyder2001}. In \emph{commutative
+contraction}, the types are those of
+Proposition~\ref{prop:contraction-stellar}(2), the configurations on $S$
+are the ranked lists on $S$ up to variants fixing positions, with terms
+taken modulo commutativity, and $\ctr{C}{N}$ is the sum, over a minimal
+complete set of unifiers of $E(N)$, of the contractions that they give.
+Axioms (C1) and
 (C2) hold as for syntactic unification, and so does (C3). For a matching
 $N$ of $C$, the equations $E(N)$ have no variable of $C'$, so a minimal
 complete set of unifiers of $E(N)$ can be chosen to fix the variables of
@@ -742,7 +780,7 @@ gives $\ctr{(C C')}{N} = (\ctr{C}{N}) \, C'$.
 
 \begin{proposition}[Commutative unification fails staging]%
 \label{prop:contraction-commutative}
-In commutative contraction, with $\sy g$ not commutative, let
+In commutative contraction, with $\sy g$ binary and not commutative, let
 \begin{leftdisplay}
 C := [\sy a^+(\sy f(x, y)), \sy r^+(\sy g(x, y))] \,
   [\sy a^-(\sy f(u, v)), \sy b^+(u), \sy b^-(v)],
@@ -772,9 +810,290 @@ So staging, the residual form of the correspondence and the first law of
 contraction need (C4), while the correspondence with averaged values holds
 without it. \compI\ gives a system without terms that satisfies
 (C1)--(C3) and (R) and fails (C4): only matchings of at most one pair
-contract there (Proposition ``Each property is needed'' in \compI). The
-other separations are computed, by brute force against the operator on
-small configurations.
+contract there (Proposition ``Each property is needed'' in \compI).
+
+Is commutativity to blame, or lists? Lists: no contraction of ranked lists
+modulo commutativity is staged once it agrees with unification, up to
+weights, on three simple kinds of pair.
+
+\begin{remark}[No staged contraction on lists]\label{rem:contraction-lists}
+Take a linear contraction system with the types, configurations,
+transports and products of commutative contraction, and suppose that the
+configuration of a ranked list contracts along a pair of it, with the
+list $L$ of the other positions,
+\begin{description}
+\item[\textup{(H1)}] to $[L\{x \mapsto t\}]$ when the literals of the pair
+  have the arguments $x$ and $t$, a variable and a ranked term without
+  $x$;
+\item[\textup{(H2)}] to $[L]$ when both have the argument $x$;
+\item[\textup{(H3)}] to $\alpha \, [L\theta_1] + \beta \, [L\theta_2]$
+  when they have the arguments $\sy f(x, y)$ and $\sy f(u, v)$, with four
+  distinct variables, where $\theta_1 := \{x \mapsto u, y \mapsto v\}$,
+  $\theta_2 := \{x \mapsto v, y \mapsto u\}$, and $\alpha, \beta \in
+  \field$ are constants.
+\end{description}
+Then \textup{(C4)} fails. Commutative contraction satisfies (H1)--(H3)
+with $\alpha = \beta = 1$, and so does the mean over its unifiers, with
+$\alpha = \beta = \frac12$. For the proof, let
+\begin{leftdisplay}
+C_0 &:= [\sy a^+(\sy f(u, v)), \sy a^-(\sy f(u, v)),
+  \sy r^+(\sy g(u, v))],\\
+C_1 &:= [\sy e^+(x), \sy e^-(\sy f(u, v)), \sy a^+(x), \sy a^-(x),
+  \sy r^+(\sy g(u, v))],\\
+C_2 &:= [\sy a^+(\sy f(x, y)), \sy a^-(\sy f(u, v)), \sy b^+(x),
+  \sy b^-(u), \sy c^+(y), \sy c^-(v), \sy r^+(\sy g(u, v))],
+\end{leftdisplay}
+and suppose (C4). In $C_1$, contracting the pair on $\sy e$ gives $C_0$,
+by (H1); contracting the pair on $\sy a$ first gives
+$[\sy e^+(x), \sy e^-(\sy f(u, v)), \sy r^+(\sy g(u, v))]$, by (H2), and
+then $[\sy r^+(\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so
+$C_0$ contracts along its pair to $[\sy r^+(\sy g(u, v))]$. In $C_2$,
+contracting the pairs on $\sy b$ and $\sy c$ gives $C_0$, by (H1) twice,
+and then $[\sy r^+(\sy g(u, v))]$. Contracting the pair on $\sy a$ first
+gives $\alpha \, T_1 + \beta \, T_2$, by (H3), where
+\begin{leftdisplay}
+T_1 &:= [\sy b^+(u), \sy b^-(u), \sy c^+(v), \sy c^-(v),
+  \sy r^+(\sy g(u, v))],\\
+T_2 &:= [\sy b^+(v), \sy b^-(u), \sy c^+(u), \sy c^-(v),
+  \sy r^+(\sy g(u, v))];
+\end{leftdisplay}
+the pairs on $\sy b$ and $\sy c$ then contract $T_1$ to
+$[\sy r^+(\sy g(u, v))]$, by (H2) twice, and $T_2$ to
+$[\sy r^+(\sy g(u, u))]$, by (H1) and (H2), so this order gives
+$\alpha \, [\sy r^+(\sy g(u, v))] + \beta \, [\sy r^+(\sy g(u, u))]$. As
+these two configurations differ, (C4) forces $\alpha = 1$ and $\beta = 0$.
+But $C_2$ is also the configuration of the list with $\sy f(y, x)$ in
+place of $\sy f(x, y)$, for which (H3) exchanges $\theta_1$ and $\theta_2$
+and gives $\alpha \, T_2 + \beta \, T_1$. As $T_1 \ne T_2$, since the pair
+on $\sy b$ has one variable in $T_1$ and two in $T_2$, this forces
+$\alpha = \beta$, a contradiction.
+\end{remark}
+% status: by hand, proof in the remark
+
+What do lists forget? Suppose that each identification of two occurrences
+of $\sy f$ records the order in which it matches their arguments. Then
+$\sy f(u, v) \eqd \sy f(u, v)$ has two minimal solutions when its sides
+are two occurrences, the identity and $u \mapsto v$ with the arguments
+exchanged, and one when its sides are a single occurrence, which matches
+itself in the identity order only. Contracting the pair on $\sy e$ of
+$C_1$ substitutes one occurrence of $\sy f(u, v)$ for $x$ in both literals
+on $\sy a$, while contracting the pairs on $\sy b$ and $\sy c$ of $C_2$
+leaves two occurrences. A list cannot tell the two cases apart, since
+substitution copies terms; a term graph can, since it keeps the sharing
+that substitution creates.
+
+Fix a \emph{permutation theory}: a ranked signature with a group $G_f$ of
+permutations of $\{1, \dots, k_f\}$ for each symbol $f$. Its terms are the
+ranked terms, taken modulo the equations that permute the arguments of
+$f$ by the elements of $G_f$. Two terms are then equal exactly when they
+are the same variable, or have the same symbol $f$ and arguments that are
+equal in an order that $G_f$ allows: this relation follows from the
+equations, and it is a congruence that contains them, since $G_f$ is a
+group. Commutativity of a binary $\sy f$ is $G_{\sy f} = S_2$, and the
+\emph{free} theory, of syntactic unification, has trivial groups.
+
+A \emph{term graph} on a finite set $S$ of positions has finitely many
+\emph{nodes}, each a \emph{variable node} or an \emph{$f$-node} for a
+symbol $f$, with a list of $k_f$ \emph{children} $n_1, \dots, n_{k_f}$
+for an $f$-node $n$; and it gives each position $r$ a type $\typ(r)$, as
+in Proposition~\ref{prop:contraction-stellar}(2), and a \emph{root}
+$\operatorname{root}(r)$, the node of the argument of its literal or of
+its plain term. No node is its own descendant, and every node is a root
+or a descendant of one. An \emph{isomorphism} of term graphs on $S$ with
+the same types is a bijection $\phi$ of their nodes that keeps variable
+nodes, symbols and roots, such that each $f$-node $n$ has some
+$\delta_n \in G_f$ with $\phi(n_i) = \phi(n)_{\delta_n(i)}$ for every $i$.
+The term graphs on $S$ up to isomorphism are the \emph{term-graph
+configurations} on $S$; transport renames positions, and the product is
+the disjoint union. A ranked list is a term graph with a node for each
+variable and one for each occurrence of a constant or of an application
+$f(t_1, \dots, t_{k_f})$, whose children are the nodes of
+$t_1, \dots, t_{k_f}$. An isomorphism of two such term graphs renames the
+variables and permutes the arguments of each occurrence of each $f$ by an
+element of $G_f$, so two ranked lists are variants modulo the theory
+exactly when their term graphs are isomorphic; and, when
+$G_{\sy f} = S_2$ and the other groups are trivial, the configurations of
+commutative contraction are the term-graph configurations whose shared
+nodes are variable nodes. Lists that are not ranked have no term graph
+here (Remark~\ref{rem:contraction-ranked}).
+
+\begin{definition}[Witnessed contraction]\label{def:contraction-witnessed}
+Let $C$ be a term graph on $S$. An \emph{oriented congruence} $Y$ of $C$
+is an equivalence relation $\equiv_Y$ on its nodes with a \emph{witness}
+$\omega_{nn'} \in G_f$ for every two $f$-nodes $n \equiv_Y n'$, such that
+\begin{description}
+\item[\textup{(O1)}] the $f$-nodes of a class all have the same symbol
+  $f$;
+\item[\textup{(O2)}] $\omega_{nn}$ is the identity, and
+  $\omega_{nn''} = \omega_{n'n''} \, \omega_{nn'}$ when
+  $n \equiv_Y n' \equiv_Y n''$;
+\item[\textup{(O3)}] $n_i \equiv_Y n'_{\omega_{nn'}(i)}$ for every $i$,
+  when $n \equiv_Y n'$;
+\item[\textup{(O4)}] no class is its own descendant, where the
+  \emph{children} of a class are the classes of the children of its
+  $f$-nodes.
+\end{description}
+The \emph{quotient} $C_Y$ is the term graph on $S$ whose nodes are the
+classes $[n]$, with the roots $[\operatorname{root}(r)]$: a class with an
+$f$-node $n$, an \emph{$f$-class}, is an $f$-node with the children
+$[n_1], \dots, [n_{k_f}]$, and the other classes are variable nodes. Write
+$Y \le Y'$ when ${\equiv_Y} \subseteq {\equiv_{Y'}}$ with the same
+witnesses. For a matching $N$ of $C$, $Y$ \emph{solves} $N$ when
+$\operatorname{root}(r) \equiv_Y \operatorname{root}(r')$ for each pair
+$\{r, r'\}$ of $N$, and is \emph{minimal} for $N$ when it solves $N$ and
+no other oriented congruence $Y' \le Y$ does. Its \emph{residual}
+$\res_Y$ is the part of $C_Y$ on the positions $S \setminus \bigcup N$,
+with the classes that are reachable from their roots. For each symbol
+$f$, $Y$ \emph{merges} $m_f(Y)$, the number of $f$-nodes of $C$ less the
+number of $f$-classes, and \emph{discards} $d_f(Y)$, the number of
+$f$-classes outside $\res_Y$. For weights $\lambda_f, \nu_f \in \field$,
+one of each for each symbol $f$, \emph{witnessed contraction} is
+\begin{leftdisplay}
+\ctr{C}{N} := \sum_Y \prod_f \lambda_f^{m_f(Y)} \, \nu_f^{d_f(Y)} \,
+  \res_Y,
+\end{leftdisplay}
+summed over the oriented congruences $Y$ minimal for $N$, with
+$0^0 := 1$.
+\end{definition}
+
+An oriented congruence is a unifier together with a witness for each
+identification of two occurrences of a symbol, and (O4) is the occurs
+check. By (O3), another $f$-node of a class lists the same children in an
+order permuted by an element of $G_f$, so $C_Y$ is a term graph up to
+isomorphism; and the sum is finite, since $C$ has finitely many nodes. In
+the free theory the witnesses are identities. If $\sy f$ is commutative
+and the sides of $\sy f(u, v) \eqd \sy f(u, v)$ are two $\sy f$-nodes
+with the children $u$ and $v$, two oriented congruences are minimal: they
+identify the two nodes with the identity and with the exchange as
+witnesses, and the second also identifies $u$ with $v$. If the sides are
+one node, the identity relation is the only minimal one. So contracting
+the pair on $\sy e$ of $C_1$ leaves both literals on $\sy a$ with one
+root, and $C_1$ contracts to $\nu_{\sy f} \, [\sy r^+(\sy g(u, v))]$ in
+either order, while $C_2$ contracts to
+$\lambda_{\sy f} \nu_{\sy f} \bigl([\sy r^+(\sy g(u, v))] +
+[\sy r^+(\sy g(u, u))]\bigr)$ in every order.
+
+\begin{proposition}[Witnessed contraction is staged]%
+\label{prop:contraction-witnessed}
+For every permutation theory and all weights, term-graph configurations
+with witnessed contraction form a linear contraction system that
+satisfies \textup{(C1)}--\textup{(C4)} and \textup{(R)}. It satisfies
+\textup{(U)} only if $\lambda_f = 0$ for every symbol $f$ whose group
+$G_f$ is not trivial, and it does if, moreover, $\lambda_f = 1$ for the
+other symbols and $\nu_f = 1$ for all.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Three lemmas carry the proof (Appendix~\ref{app:proofs-contraction}). The
+oriented congruences below a given one that solve $N$ are closed under
+intersection, so exactly one of them is minimal for $N$; those above an
+oriented congruence $Y_1$ correspond to the oriented congruences of the
+quotient $C_{Y_1}$; and a minimal one identifies no node outside a set of
+nodes that holds the roots of the pairs and the children of its own
+nodes. So a minimal oriented congruence for $N_1 \cup N_2$ splits
+uniquely into one for $N_1$, followed by one for $N_2$ on its residual,
+and the merges and the discarded classes add up. When $G_f$ is not
+trivial, two $f$-nodes joined by a pair, one of them shared with a plain
+term, and plain terms on all their children give $\lvert G_f\rvert$
+different residuals, each with the coefficient $\lambda_f$; when
+$\lambda_f = 0$ for all such $f$, the remaining terms have identity
+witnesses only, and among those oriented congruences at most one is
+minimal.
+
+What does witnessed contraction compute? An \emph{orientation} $\gamma$ of
+a term graph $C$ chooses $\gamma_n \in G_f$ for each $f$-node $n$, and
+$C^\gamma$ is the term graph of the free theory with the nodes, types and
+roots of $C$ in which the children of $n$ are
+$n_{\gamma_n(1)}, \dots, n_{\gamma_n(k_f)}$. Let $\lvert G_C\rvert$ be the
+number of orientations of $C$, the product of the orders of the groups of
+its $f$-nodes, and let
+\begin{leftdisplay}
+\Avg(C) := \frac{1}{\lvert G_C\rvert} \sum_\gamma C^\gamma,
+\end{leftdisplay}
+the \emph{average} of $C$, a combination of term-graph configurations of
+the free theory, which depends only on the configuration of $C$. For a
+list, it is the mean of the lists that order the arguments of each
+occurrence of each symbol $f$ in all the ways that $G_f$ allows.
+
+\begin{proposition}[Witnessed contraction averages orientations]%
+\label{prop:contraction-averages}
+Take the weights $\lambda_f := 1/\lvert G_f\rvert$ and $\nu_f := 1$, and,
+in the free theory, the weights $1$.
+\begin{enumerate}
+\item $\Avg(\ctr{C}{N}) = \ctr{\Avg(C)}{N}$ for every term graph $C$ and
+  every matching $N$ of $C$, and $\Avg$ is an injective algebra
+  homomorphism of the configuration algebras that keeps positions and
+  types.
+\item In the free theory, witnessed contraction is unitary, and the
+  unfolding $U$, which spells out the root of each position as a ranked
+  term, is an algebra homomorphism from term-graph configurations to
+  $\Alg$ that keeps positions and types and carries witnessed contraction
+  to the contraction of Proposition~\ref{prop:contraction-stellar}(2):
+  $U(\ctr{C}{N}) = \ctr{U(C)}{N}$. It sends every term-graph
+  configuration to the configuration of a ranked list, and it is a
+  bijection from the term-graph configurations whose shared nodes are
+  variable nodes onto the configurations of ranked lists.
+\end{enumerate}
+So, for every series $S$ of term-graph configurations, every set of
+symbols $B$ and every set of types $R$, with
+$S_B := \log \cp_{B,R} \, e^{\D_B} e^S$ in each system,
+\begin{leftdisplay}
+U \Avg(S_B) = (U \Avg S)_B \in \series{\Alg}.
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper
+
+With these weights, then, execution modulo a permutation theory, averaged
+and unfolded, is the ordinary execution of the averaged programme, which
+replaces each ranked list by its average. The proof counts, for each
+minimal oriented congruence, the orientations whose free reading it solves
+(Appendix~\ref{app:proofs-contraction}). Read on term graphs,
+the configuration $C$ of Proposition~\ref{prop:contraction-commutative}
+contracts to $2 \lambda_{\sy f} \nu_{\sy f} \, [\sy r^+(\sy g(u, u))]$
+along $\{P, Q\}$ and in both orders: both identifications of
+$\sy f(x, y)$ with $\sy f(u, v)$ are minimal, and $u \equiv v$ joins all
+four variables. Counting witnesses, $\lambda_{\sy f} = \nu_{\sy f} = 1$,
+gives $2$, the value of Proposition~\ref{prop:contraction-commutative}
+when $P$ is contracted first; the average, $\lambda_{\sy f} = \frac12$
+and $\nu_{\sy f} = 1$, gives $1$, its value when $Q$ is contracted first
+and its global value; its averaged value $\frac32$ is neither.
+
+\begin{remark}[Ranked lists and pairs]\label{rem:contraction-ranked}
+Lists are compared with term graphs only when they are ranked. In the
+calculus of pairs, the list
+\begin{leftdisplay}
+[\sy a^+(\sy f(x, y)), \sy a^-((u, v)), \sy r^+(u)]
+\end{leftdisplay}
+contracts along its pair on $\sy a$ to $[\sy r^+(\sy f)]$, with the
+principal unifier $\{u \mapsto \sy f, v \mapsto (x, (y, \nil))\}$. It is
+ranked over no signature: its argument $(u, v)$ is a pair whose first
+component is a variable, while a ranked term that is a pair has a symbol
+there. Over a ranked signature in which $\sy f$ is binary, with pairs
+read as the nodes of one more binary symbol $\sy p$, the list becomes
+the ranked list $[\sy a^+(\sy f(x, y)), \sy a^-(\sy p(u, v)),
+\sy r^+(u)]$, whose term graph has an $\sy f$-node and a $\sy p$-node as
+the roots of the pair on $\sy a$. Since (O1) lets no oriented congruence
+identify them, the witnessed contraction of that term graph along the
+pair is $\zs$, and so is the contraction of the ranked list. The calculus
+of pairs is itself a free theory, over the signature with the symbols as
+constants and one more binary symbol for the pair: read with a node for
+each variable and one for each occurrence of a constant or of a pair, its
+lists are exactly the term graphs of that theory whose shared nodes are
+variable nodes, unification is the same on both sides, and the proof of
+Proposition~\ref{prop:contraction-averages}(2) applies to this reading
+too, with pair nodes unfolded to pairs. There, however, $\sy f(t, t')$
+is the tuple $(\sy f, (t, (t', \nil)))$, made of three pair nodes, and
+commutativity exchanges children of two different nodes instead of
+permuting the children of one: it is not a permutation theory over that
+signature. So Proposition~\ref{prop:contraction-commutative},
+Remark~\ref{rem:contraction-lists} and their comparison with witnessed
+contraction are statements about ranked lists.
+\end{remark}
+% status: by hand, proof in the remark
+
+The two remaining separations are computed, by brute force against the
+operator on small configurations; each failure has a simple reason, given
+after the observation.
 
 \begin{observation}[Further separating instances]%
 \label{obs:contraction-separating}
@@ -792,7 +1111,27 @@ small configurations.
 \end{enumerate}
 \end{observation}
 % status: computed, brute force against the operator on small
-% configurations; not among the checks of the checks appendix
+% configurations; not among the checks of the checks appendix; the
+% failures of (C4) in (1) and of (C3) in (2) by hand, in the text
+
+Under a depth bound, a configuration reached on the way still carries the
+literals of later pairs, and the bound can cut them off although the
+result is small. Let $\sy h$ be unary, take the bound to be the depth of
+$\sy h(x)$, and let $C := [\sy a^+(x), \sy a^-(\sy h(y)),
+\sy b^+(\sy h(x)), \sy b^-(u)]$. Contracting the pair on $\sy a$ first
+turns $\sy b^+(\sy h(x))$ into $\sy b^+(\sy h(\sy h(y)))$, beyond the
+bound, and this order gives $\zs$: at its first step if the bound applies
+to the terms of each result, and at its second, with the unifier
+$u \mapsto \sy h(\sy h(y))$, if it applies to those of each unifier.
+Contracting the pair on $\sy b$ first gives
+$[\sy a^+(x), \sy a^-(\sy h(y))]$ and then $\emptyconf$, under both
+readings. So (C4) fails, by Lemma~\ref{lem:contraction-pairs}. With rigid variables, a
+contraction that binds a variable binds it in every factor:
+$[\sy a^+(x), \sy a^-(\sy c)] \, [\sy r^+(x)] = [\sy a^+(x),
+\sy a^-(\sy c), \sy r^+(x)]$ contracts along its pair to
+$[\sy r^+(\sy c)]$, while $[\sy a^+(x), \sy a^-(\sy c)]$ contracts to
+$\emptyconf$, and $\emptyconf \, [\sy r^+(x)] = [\sy r^+(x)]$; so (C3)
+fails.
 
 The axioms have a precedent. Getzler and Kapranov present a modular operad
 by compositions, which join two operations along a leg of each, and
@@ -813,6 +1152,10 @@ So the formula needs (C1)--(C3), staging needs (C1) and (C4), and the
 necessity of the exact conditions needs realisation, and, for the module
 law, a realisation of products; stellar resolution has
 them all, and (C4) and (U) are what its staged unification contributes.
+Modulo commutativity, ranked lists lose (C4); term graphs with witnessed
+contraction keep (C1)--(C4) and (R) modulo every permutation theory, and
+lose (U) as soon as $\lambda_f \ne 0$ for some symbol $f$ with a
+nontrivial group.
 On programmes, where
 (C4) makes each coefficient a sum of residuals, the formula becomes the
 execution of the next section.
