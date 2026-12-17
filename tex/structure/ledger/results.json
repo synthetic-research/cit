@@ -395,7 +395,9 @@
     "thm:full-weights",
     "prop:inclusion",
     "context:lem-gluing",
-    "rem:B2prime"
+    "rem:B2prime",
+    "lem:passages",
+    "lem:generic-probes"
    ],
    "fingerprint": "f59393e81228f830",
    "proof_fingerprint": "c6c8c093379f55f1",
@@ -470,6 +472,8 @@
     "lem:probes",
     "thm:C1",
     "thm:C1star",
+    "lem:passages",
+    "lem:generic-probes",
     "thm:inclusion"
    ],
    "fingerprint": "6f6ba10fc68d1a73",
@@ -1279,7 +1283,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:C1"
+    "thm:C1",
+    "prop:stubs-transparent"
    ],
    "fingerprint": "c3dab3633749bf15",
    "proof_fingerprint": "230d0506129e8fc1",
@@ -1474,7 +1479,8 @@
     "thm:weights",
     "thm:B2",
     "ex:invisible-label",
-    "prop:plain-residuals"
+    "prop:plain-residuals",
+    "lem:uncut"
    ],
    "fingerprint": "dddbbfb59292e153",
    "proof_fingerprint": "251b045ffb46db93",
@@ -1519,7 +1525,8 @@
     "thm:algebra",
     "thm:B2",
     "rem:B2prime",
-    "prop:plain-residuals"
+    "prop:plain-residuals",
+    "lem:uncut"
    ],
    "fingerprint": "72e8e7478c0d94be",
    "proof_fingerprint": "b4487e7d73f39079",
@@ -3950,7 +3957,8 @@
     "rem:counting-obstruction",
     "cor:modules-counts",
     "cor:forgetting-laws",
-    "prop:plain-residuals"
+    "prop:plain-residuals",
+    "lem:uncut"
    ],
    "fingerprint": "f3c3332593f49e99",
    "proof_fingerprint": "0f2ead7f884ddd85",
@@ -4929,7 +4937,8 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "rem:coincidence"
+    "rem:coincidence",
+    "prop:twin"
    ],
    "fingerprint": "b9ea2c83f8e67b29",
    "proof_fingerprint": "ada7cd7116041104",
@@ -5022,7 +5031,8 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "rem:B2prime"
+    "rem:B2prime",
+    "lem:passages"
    ],
    "fingerprint": "63b784a5e5dd07fa",
    "proof_fingerprint": null,
@@ -5462,6 +5472,8 @@
     "prop:plain-residuals",
     "prop:gadget",
     "thm:C1",
+    "lem:generic-probes",
+    "prop:stubs-transparent",
     "prop:explicit-forms"
    ],
    "fingerprint": "8c174cfcf9136148",
@@ -5499,7 +5511,9 @@
     "fact:covers"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "lem:uncut"
+   ],
    "fingerprint": "e0852c0e031fb1b0",
    "proof_fingerprint": "e646b81e175afaa0",
    "statement": "Under structural maximality, let $P$ be a plain module with private\nsymbols $H$, and\n\\begin{leftdisplay}\n&P^{\\mathrm{lab}} := \\bigl((P_H)^\\flat\\bigr)^\\circ + \\Stub(P),\n\\end{leftdisplay}\nthe labelled residuals of the classes of $\\Int_H(P)$, with trivial groups\nand their labels as their only obligations, together with the stubs. For\nevery programme $T$ free of $H$ and of $g$, in particular every narrow\nplain context,\n\\begin{leftdisplay}\n&\\Res\\bigl((P^{\\mathrm{lab}} + T)_{\\Sym}\\bigr) =\n  \\Res\\bigl((P + T)_{\\Sym}\\bigr),\n\\end{leftdisplay}\nand the counts agree if every class of $\\Int_H(P)$ is a tree, in\nparticular when $\\Int_H(P)$ has finitely many classes. If $P$ is ground,\n$P^{\\mathrm{lab}}$ is, up to degrees, the plain programme\n$P^{\\mathrm{stub}} := r(P_H) + \\Stub(P)$.",
@@ -5523,7 +5537,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "rem:stubs-every-link"
+   ],
    "fingerprint": "9a034238d8e2441f",
    "proof_fingerprint": null,
    "statement": "Let $P$ be a plain module with private symbols $H$. A \\emph{link} of $P$ is\na pair $\\lambda = (\\ell, m)$ of complementary literals of $P$; it is\n\\emph{public} when its symbol $\\sym(\\lambda)$ is public. It is \\emph{live}\nwhen some class of $P_{\\Sym}$ links an occurrence of $\\ell$ to one of $m$,\nand \\emph{live under completeness} when some class of $P^{\\cp}_{H \\cup\n\\{\\sym(\\lambda)\\}}$ does. Let $\\Lambda$ be the smallest set of literals of\n$P$ that contains $\\ell$ and $m$ and, with each of its literals, every\npartner of it in $P$. Let $P^\\lambda$ be $P$ with the symbol of each\nliteral of $\\Lambda$ replaced by a fresh private symbol $h$, signs and\narguments kept, and\n\\begin{leftdisplay}\n&P^{\\lambda,\\mathrm{stub}} := r\\bigl((P^\\lambda)_{\\Sym}\\bigr) + \\Stub(P),\n\\end{leftdisplay}\nand let $P^{\\lambda,\\mathrm{lab}}$ be $(P^\\lambda)_{H \\cup \\{h\\}}$ with its\ngroups forgotten and with its labels and the public literals of $P$ as its\nobligations. For a completion $\\gamma$, a representation scheme $I$ is\n\\emph{compositional on sets}, \\emph{on counts} or \\emph{on weights} for\n$\\gamma$ when, for every plain module $P$ and every plain context $T$,\nexecuting $I(P)$ against $T$ under $\\gamma$ gives the plain residuals, the\nnumbers of classes over each plain residual, or the weights over each plain\nresidual, of $(P + T)^\\gamma_{\\Sym}$. It \\emph{executes} $\\lambda$ when\n$I(P) = I(P^\\lambda)$, \\emph{executes it with stubs} when $I(P) =\nI(P^{\\lambda,\\mathrm{stub}})$, and \\emph{executes it with labels and\nsupport} when, for every plain context $T$, executing $I(P)$ against $T$\ngives the plain residuals and the counts of $(P^{\\lambda,\\mathrm{lab}} +\nT)_{\\Sym}$.",
@@ -5595,8 +5611,8 @@
    "title": "Lower bounds for plain representations",
    "label": "prop:LB",
    "file": "sections/s7-plain.tex",
-   "line": 866,
-   "end_line": 885,
+   "line": 868,
+   "end_line": 887,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -5605,8 +5621,8 @@
    "proofs": [
     {
      "file": "sections/s7-plain.tex",
-     "line": 888,
-     "end_line": 902
+     "line": 890,
+     "end_line": 904
     }
    ],
    "cites": [],
@@ -5620,15 +5636,63 @@
    "checks": []
   },
   {
-   "id": "STR-155",
+   "id": "STR-312",
    "kind": "theorem",
    "name": "Theorem",
    "number": "7.21",
+   "title": "Private links are forced",
+   "label": "thm:private-links",
+   "file": "sections/s7-plain.tex",
+   "line": 939,
+   "end_line": 947,
+   "section": "7.5",
+   "section_title": "Limits of plain representations",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "d9e06b117d63bf02",
+   "proof_fingerprint": null,
+   "statement": "Under structural maximality, let $P$ be a plain module whose literals on\neach public symbol all have the same sign, as in $P^{\\mathrm{int}}$, and\n$R$ a plain programme that represents $P$ on sets. Then $R$ has no link on\na public symbol. So every class of $R_{\\Sym}$ with a plain residual\nwitnessed for $R$ has a link, and its links are on private symbols; and if\n$P_{\\Sym}$ has a plain residual witnessed for $R$, then $R$ fails the\nobservational normal form.",
+   "checks": []
+  },
+  {
+   "id": "STR-313",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.22",
+   "title": "How many links",
+   "label": "prop:how-many-links",
+   "file": "sections/s7-plain.tex",
+   "line": 954,
+   "end_line": 971,
+   "section": "7.5",
+   "section_title": "Limits of plain representations",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ec5ead33059fb26f",
+   "proof_fingerprint": null,
+   "statement": "Under structural maximality:\n\\begin{enumerate}\n\\item if two distinct plain residuals of $P_{\\Sym}$ with the same number\n  of entries are witnessed for $R$, and $R$ represents $P$ on sets, then\n  $R$ has at least two links;\n\\item for a private symbol $\\sy h$, a unary term constructor $\\sy s$ and\n  constants $\\sy 0$ and $\\sy 1$, the plain module\n  \\begin{leftdisplay}\n  &P^{\\mathrm{ch}} := [\\sy h^+(\\sy 0)] + [\\sy h^-(x), \\sy h^+(\\sy s(x))] +\n    [\\sy h^-(y), \\sy c^+(y)]\n  \\end{leftdisplay}\n  has four links, and $P^{\\mathrm{ch}}_{\\Sym}$ has one class for each $k\n  \\geq 0$, a path through $k$ instances of the middle clause, with the\n  plain residual $[\\sy c^+(\\sy s^k(\\sy 0))]$, instantiation-witnessed by\n  $[\\sy c^-(\\sy 1)]$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-155",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.23",
    "title": "Caps and marked caps",
    "label": "thm:caps",
    "file": "sections/s7-plain.tex",
-   "line": 977,
-   "end_line": 1007,
+   "line": 1043,
+   "end_line": 1073,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -5637,8 +5701,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1216,
-     "end_line": 1282
+     "line": 1714,
+     "end_line": 1780
     }
    ],
    "cites": [
@@ -5647,22 +5711,84 @@
     "thm:C1star"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "lem:generic-probes",
+    "prop:twin",
+    "q:public-links"
+   ],
    "fingerprint": "89a25583f1d1f1ba",
    "proof_fingerprint": "9a9f51e64999b638",
    "statement": "Under completeness, let $\\lambda = (\\ell, m)$ be a public link of $P$, $c\n:= \\sym(\\lambda)$, and $f$ a fresh constant.\n\\begin{enumerate}\n\\item \\emph{Sets.} Let $\\delta$ be an interaction over $P$, connected,\n  solvable and admissible on $\\Sym$, that links every occurrence of a\n  literal on $H \\cup \\{c\\}$ except one occurrence $o$ of $\\ell$, and whose\n  value $\\ell_\\delta$ at $o$ is complementary to $m$. Let $m'$ be a fresh\n  copy of an instance of $m$ complementary to $\\ell_\\delta$, and\n  \\begin{leftdisplay}\n  &T := [m', f] + \\mathrm{Cap}(\\delta),\n  \\end{leftdisplay}\n  with $o$ left uncapped. Then some plain residual of $(P +\n  T)^{\\cp}_{\\Sym}$ contains $f$, and none of $(P^\\lambda +\n  T)^{\\cp}_{\\Sym}$ or of $(P^{\\lambda,\\cp} + T)^{\\cp}_{\\Sym}$ does.\n\\item \\emph{Counts and weights.} Let $\\lambda$ be live under completeness,\n  in a class $\\kappa$ of $P^{\\cp}_{H \\cup \\{c\\}}$ with representative\n  $\\delta_\\kappa$, let $m'$ and $\\ell'$ be the probes of\n  Lemma~\\ref{lem:probes} for $\\delta_\\kappa$, and\n  \\begin{leftdisplay}\n  &T := [m', f] + [\\ell'] + \\mathrm{Cap}^f(\\delta_\\kappa).\n  \\end{leftdisplay}\n  Then exactly one class of $(P^\\lambda + T)^{\\cp}_{\\Sym}$, and exactly\n  one of $(P^{\\lambda,\\cp} + T)^{\\cp}_{\\Sym}$, contains $f$, with plain\n  residual $[f]$ and a trivial group, while at least two classes of $(P +\n  T)^{\\cp}_{\\Sym}$ contain $f$. So the numbers of classes and the weights\n  over some plain residual differ, and the sets of plain residuals differ\n  as well when $\\lambda$ lies on a cycle of $\\delta_\\kappa$ and\n  $\\delta_\\kappa$ has an unlinked occurrence.\n\\end{enumerate}",
    "checks": []
   },
   {
+   "id": "STR-314",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "7.24",
+   "title": "Transparent wires",
+   "label": "def:transparent-wires",
+   "file": "sections/s7-plain.tex",
+   "line": 1107,
+   "end_line": 1125,
+   "section": "7.5",
+   "section_title": "Limits of plain representations",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "cf0f6e9ab5d6b4ad",
+   "proof_fingerprint": null,
+   "statement": "A \\emph{transparent wire} on $c$ is a clause with exactly two entries,\n$c^-(x)$ and $c^+(x)$, for one variable $x$. The link $\\lambda$ is\n\\emph{transparent} for\n$\\gamma$ when every private class of $P$ for $\\gamma$ that has an\noccurrence of a literal of $\\Lambda$ has a transparent wire as its plain\nresidual. It is \\emph{executable on sets} when, for every plain context $T$\nin which $h$ does not occur,\n\\begin{leftdisplay}\n&\\rowlabel{structural maximality} && \\Res\\bigl(r((P + T)_{\\Sym})\\bigr) =\n  \\Res\\bigl(r((P^{\\lambda,\\mathrm{lab}} + T)_{\\Sym})\\bigr),\\\\\n&\\rowlabel{completeness} && \\Res\\bigl(r((P + T)^{\\cp}_{\\Sym})\\bigr) =\n  \\Res\\bigl(r((P^\\lambda + T)^{\\cp}_{\\Sym})\\bigr);\n\\end{leftdisplay}\nand, under structural maximality, \\emph{executable on sets with stubs} when\nthe first equality holds with $P^{\\lambda,\\mathrm{stub}}$ in place of\n$P^{\\lambda,\\mathrm{lab}}$, for every plain context $T$ in which neither\n$h$ nor $g$ occurs.",
+   "checks": []
+  },
+  {
+   "id": "STR-315",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.25",
+   "title": "Executing a live public link",
+   "label": "thm:transparent",
+   "file": "sections/s7-plain.tex",
+   "line": 1139,
+   "end_line": 1156,
+   "section": "7.5",
+   "section_title": "Limits of plain representations",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1208,
+     "end_line": 1227
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:equal-arguments",
+    "prop:stubs-transparent",
+    "thm:transparency-undecidable"
+   ],
+   "fingerprint": "d613839a873da603",
+   "proof_fingerprint": "986df8daa003c827",
+   "statement": "Let $\\lambda = (\\ell, m)$ be a public link of $P$ and $c := \\sym(\\lambda)$.\n\\begin{enumerate}\n\\item \\emph{Structural maximality.} If $\\lambda$ is live, it is executable\n  on sets exactly when it is transparent.\n\\item \\emph{Completeness.} If $\\lambda$ is live under completeness, it is\n  executable on sets exactly when it is transparent for completeness.\n\\item In both cases, if $\\lambda$ is executable on sets, then $\\ell$ and\n  $m$ have variables as arguments, every literal of $P$ on $c$ lies in\n  $\\Lambda$, and every class of $P^\\gamma_{\\Sym}$ with an occurrence of a\n  literal on $c$ is a cycle of interactions of private classes with\n  transparent wires as plain residuals, joined by links on $c$, and has\n  no unlinked occurrence.\n\\item For either completion, live or not, $\\lambda$ is executable on sets\n  if it is transparent, and, when every literal of $P$ on $c$ lies in\n  $\\Lambda$, only if it is.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "STR-156",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.22",
+   "number": "7.26",
    "title": "A symmetric boundary",
    "label": "prop:symmetric-boundary",
    "file": "sections/s7-plain.tex",
-   "line": 1047,
-   "end_line": 1070,
+   "line": 1196,
+   "end_line": 1219,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "partly Lean",
@@ -5677,8 +5803,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1316,
-     "end_line": 1357
+     "line": 1814,
+     "end_line": 1855
     }
    ],
    "cites": [
@@ -5696,12 +5822,12 @@
    "id": "STR-157",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.23",
+   "number": "7.27",
    "title": "Weights need cycles",
    "label": "prop:weights-need-cycles",
    "file": "sections/s7-plain.tex",
-   "line": 1090,
-   "end_line": 1101,
+   "line": 1239,
+   "end_line": 1250,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -5710,8 +5836,8 @@
    "proofs": [
     {
      "file": "sections/s7-plain.tex",
-     "line": 1104,
-     "end_line": 1117
+     "line": 1253,
+     "end_line": 1266
     }
    ],
    "cites": [
@@ -6389,8 +6515,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1625,
-     "end_line": 1693
+     "line": 2262,
+     "end_line": 2330
     }
    ],
    "cites": [
@@ -6428,8 +6554,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1695,
-     "end_line": 1708
+     "line": 2332,
+     "end_line": 2345
     }
    ],
    "cites": [
@@ -6461,8 +6587,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1710,
-     "end_line": 1717
+     "line": 2347,
+     "end_line": 2354
     }
    ],
    "cites": [
@@ -6566,8 +6692,8 @@
    "title": null,
    "label": "q:groups-plain",
    "file": "sections/s9-conclusion.tex",
-   "line": 332,
-   "end_line": 338,
+   "line": 348,
+   "end_line": 354,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "open",
@@ -7640,7 +7766,8 @@
     "thm:caps",
     "thm:C1",
     "thm:C1prime",
-    "thm:C1star"
+    "thm:C1star",
+    "ex:equal-arguments"
    ],
    "fingerprint": "e5650d94f6da5bdd",
    "proof_fingerprint": "c9f42eeb51148dca",
@@ -7716,7 +7843,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:C1star"
+    "thm:C1star",
+    "prop:stubs-transparent"
    ],
    "fingerprint": "79101820f7d9d510",
    "proof_fingerprint": "e1cded598102a746",
@@ -7753,7 +7881,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:caps"
+    "thm:caps",
+    "prop:stubs-transparent"
    ],
    "fingerprint": "d64de9673aa0dff6",
    "proof_fingerprint": "3033c3cfce2581d6",
@@ -7791,39 +7920,15 @@
    "checks": []
   },
   {
-   "id": "STR-208",
-   "kind": "question",
-   "name": "Question",
+   "id": "STR-316",
+   "kind": "lemma",
+   "name": "Lemma",
    "number": "A.31",
-   "title": null,
-   "label": "q:cycle",
+   "title": "Uncut interactions",
+   "label": "lem:uncut",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1207,
-   "end_line": 1213,
-   "section": "A.6",
-   "section_title": "Proofs for Section~\\ref{sec:plain}",
-   "status_class": "open",
-   "status": "open",
-   "lean": [],
-   "proofs": [],
-   "cites": [],
-   "cites_sections": [],
-   "cited_by": [],
-   "fingerprint": "1e10bb5aebaa2ade",
-   "proof_fingerprint": null,
-   "statement": "Let $\\lambda$ be a live public link such that every class with a link\nbetween occurrences of $\\ell$ and $m$ has no unlinked occurrence, and every\nsuch link lies on a cycle. When can a representation scheme that is\ncompositional on sets execute $\\lambda$, with stubs or with labels and\nsupport?",
-   "checks": []
-  },
-  {
-   "id": "STR-209",
-   "kind": "proposition",
-   "name": "Proposition",
-   "number": "A.32",
-   "title": null,
-   "label": "prop:variables",
-   "file": "sections/app-proofs-plain.tex",
-   "line": 1360,
-   "end_line": 1374,
+   "line": 1219,
+   "end_line": 1227,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -7832,8 +7937,313 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1377,
-     "end_line": 1390
+     "line": 1230,
+     "end_line": 1259
+    }
+   ],
+   "cites": [
+    "thm:B2",
+    "prop:private-execution",
+    "lem:pruning",
+    "thm:forgetting"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "lem:generic-probes",
+    "prop:twin"
+   ],
+   "fingerprint": "c85140e2fe4fa7ed",
+   "proof_fingerprint": "0da9dea38d56efa1",
+   "statement": "For every plain context $T$ in which $h$ does not occur, the plain\nresiduals of $(P^{\\lambda,\\mathrm{lab}} + T)_{\\Sym}$ under structural\nmaximality, and those of $(P^\\lambda + T)^{\\cp}_{\\Sym}$ under\ncompleteness, are the plain residuals of the uncut interactions in\n$U(T)$. So $\\lambda$ is executable on sets exactly when, for every such\n$T$, every plain residual of a cut interaction in $U(T)$ is one of an\nuncut interaction in $U(T)$.",
+   "checks": []
+  },
+  {
+   "id": "STR-317",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.32",
+   "title": "Passages",
+   "label": "lem:passages",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1266,
+   "end_line": 1278,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1281,
+     "end_line": 1305
+    }
+   ],
+   "cites": [
+    "def:blocks",
+    "fact:descent",
+    "fact:staged-unification"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "cd0f4745c1974685",
+   "proof_fingerprint": "3f2dc260b8e1534b",
+   "statement": "Let $\\lambda$ be transparent for $\\gamma$, $T$ a plain context in which\n$h$ does not occur, and $D$ a passage of an interaction $G \\in U(T)$.\nThen $D$ consists of blocks $\\beta_1, \\ldots, \\beta_k$ of $G$\n(Definition~\\ref{def:blocks}, with $A := H$), $k \\geq 1$, each an\ninteraction of a private class with a transparent wire as plain residual.\nThe occurrence of $\\beta_i$ on $c$ of sign $+$ that is unlinked in\n$\\beta_i$ is linked to that of $\\beta_{i+1}$ of sign $-$; the one of\n$\\beta_1$ of sign $-$ and the one of $\\beta_k$ of sign $+$ are linked to\noccurrences in $T$-instances; and no other link of $G$ leaves $D$. Under a\nprincipal unifier of the equations of $D$, the values at these last two\noccurrences are $c^-(x)$ and $c^+(x)$ for one variable $x$.",
+   "checks": []
+  },
+  {
+   "id": "STR-318",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.33",
+   "title": "Generic probes",
+   "label": "lem:generic-probes",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1339,
+   "end_line": 1350,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1353,
+     "end_line": 1422
+    }
+   ],
+   "cites": [
+    "thm:stubs",
+    "fact:staged-unification",
+    "lem:uncut",
+    "fact:descent",
+    "thm:caps"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:stubs-transparent",
+    "prop:twin"
+   ],
+   "fingerprint": "ab61a33cfe32ee63",
+   "proof_fingerprint": "97c6f895d9076c03",
+   "statement": "Let $\\lambda$ be executable on sets for $\\gamma$, or, under structural\nmaximality, executable on sets with stubs.\n\\begin{enumerate}\n\\item If a class of $P^\\gamma_{\\Sym}$ has no unlinked occurrence and has a\n  link between occurrences of literals of $\\Lambda$ that lies on a cycle,\n  the two literals of that link have variables as arguments, and every\n  literal of $P$ on $c$ lies in $\\Lambda$.\n\\item If every literal of $P$ on $c$ lies in $\\Lambda$, $\\lambda$ is\n  transparent for $\\gamma$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-319",
+   "kind": "example",
+   "name": "Example",
+   "number": "A.34",
+   "title": "Equal arguments are not enough",
+   "label": "ex:equal-arguments",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1451,
+   "end_line": 1472,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "thm:transparent",
+    "lem:probes"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "447cf376669bd715",
+   "proof_fingerprint": null,
+   "statement": "Let\n\\begin{leftdisplay}\n&P := [\\sy c^-(\\sy f(x)), \\sy b^+(x)] + [\\sy b^-(y), \\sy c^+(\\sy f(y))],\n\\end{leftdisplay}\nwith $\\sy b$ private, $\\sy c$ public and $\\sy f$ a unary term\nconstructor, and $\\lambda$ the link between its two literals on $\\sy c$.\nIts private class links the two clauses, with the plain residual $[\\sy\nc^-(\\sy f(x)), \\sy c^+(\\sy f(x))]$: equal arguments at the two ends, but\nnot a transparent wire. The classes of $P_{\\Sym}$ are the cycles of copies\nof it, with no unlinked occurrence, so $\\lambda$ is live, and by\nTheorem~\\ref{thm:transparent} it is not executable on sets. Against the\ngeneric probes, the union has the plain residual $[\\sy m(\\sy f(x)), \\sy\nn(\\sy f(x))]$, from one copy linked to both probes, while an uncut\ninteraction can only link the probes to each other, with the plain\nresidual $[\\sy m(z), \\sy n(z)]$. Probes that copy values of $P$, as in\nLemma~\\ref{lem:probes}, do not see the difference: against $[\\sy c^+(\\sy\nf(z)), \\sy m(z)] + [\\sy c^-(\\sy f(w)), \\sy n(w)]$, a chain of $k \\geq 0$\ncopies between the two probes gives $[\\sy m(z), \\sy n(z)]$ for every $k$,\nas the direct link does. The module acts as a direct link on every context\nwhose arguments on $\\sy c$ have the form $\\sy f(t)$.",
+   "checks": []
+  },
+  {
+   "id": "STR-320",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "A.35",
+   "title": "Stubs execute every public link",
+   "label": "rem:stubs-every-link",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1476,
+   "end_line": 1485,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "def:executed-links"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "q:public-links"
+   ],
+   "fingerprint": "799320dda9a0352c",
+   "proof_fingerprint": null,
+   "statement": "Under structural maximality, $P$ and $P^\\lambda$ have the same accepted\ninteractions on $\\Sym$, with the same values (the paragraph after\nDefinition~\\ref{def:executed-links}), and no plain residual of $P_{\\Sym}$\ncontains a literal of $\\Lambda$, which has a partner and is linked. So\n$r((P^\\lambda)_{\\Sym}) = r(P_{\\Sym})$, and $P^{\\lambda,\\mathrm{stub}} =\nr(P_{\\Sym}) + \\Stub(P)$ is the same for every public link $\\lambda$ of\n$P$: executing one public link with stubs executes all of them, and a\ncontext that separates one of them with stubs separates them all.",
+   "checks": []
+  },
+  {
+   "id": "STR-321",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.36",
+   "title": "Transparency with stubs",
+   "label": "prop:stubs-transparent",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1488,
+   "end_line": 1499,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1502,
+     "end_line": 1539
+    }
+   ],
+   "cites": [
+    "thm:C1prime",
+    "thm:C1star",
+    "thm:transparent",
+    "lem:generic-probes",
+    "thm:stubs",
+    "cor:exposed"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:transparency-undecidable"
+   ],
+   "fingerprint": "cb2ea637df8cb04a",
+   "proof_fingerprint": "6022711616d931b2",
+   "statement": "Under structural maximality, let $\\lambda$ be a live public link of $P$.\n\\begin{enumerate}\n\\item If $\\lambda$ is executable on sets with stubs, it is transparent.\n\\item If $\\lambda$ is transparent and every public literal of $P$ lies in\n  $\\Lambda$, it is executable on sets with stubs.\n\\item For $P := [\\sy c^-(x), \\sy c^+(x)] + [\\sy e^+, \\sy e^-]$, with $\\sy\n  c$ and $\\sy e$ public, and $\\lambda$ the link of its first clause,\n  $\\lambda$ is transparent and executable on sets, but not executable on\n  sets with stubs.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-322",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.37",
+   "title": "A dead link with a twin",
+   "label": "prop:twin",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1542,
+   "end_line": 1557,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1560,
+     "end_line": 1598
+    }
+   ],
+   "cites": [
+    "thm:caps",
+    "lem:generic-probes",
+    "lem:stuck",
+    "lem:uncut"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:transparency-undecidable",
+    "q:public-links"
+   ],
+   "fingerprint": "2b1376abbfafca52",
+   "proof_fingerprint": "f894712f06ab4eb3",
+   "statement": "Let $\\sy p$ and $\\sy k$ be private, $\\sy c$ public, $\\sy a$ and $\\sy b$\nconstants,\n\\begin{leftdisplay}\n&P^{\\mathrm{tw}} := [\\sy c^-(x), \\sy p^+(x)] + [\\sy p^-(\\sy b)] + [\\sy\n  c^+(\\sy a), \\sy k^-, \\sy k^+, \\sy k^+] + [\\sy c^-(\\sy b)],\n\\end{leftdisplay}\nand $\\lambda := (\\sy c^+(\\sy a), \\sy c^-(x))$. Then $\\lambda$ is neither\nlive nor live under completeness; for either completion it is not\ntransparent, but is executable on sets; under structural maximality it is\nexecutable on sets with stubs; and under completeness no interaction\n$\\delta$ as in Theorem~\\ref{thm:caps}(1) exists, whichever end is $\\ell$.\nSo the hypothesis on the class cannot be dropped from\nLemma~\\ref{lem:generic-probes}(1), nor the hypothesis on the literals on\n$\\sy c$ from Lemma~\\ref{lem:generic-probes}(2).",
+   "checks": []
+  },
+  {
+   "id": "STR-323",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "A.38",
+   "title": "Transparency is undecidable",
+   "label": "thm:transparency-undecidable",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1608,
+   "end_line": 1625,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; it uses the undecidability of the correspondence problem",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1629,
+     "end_line": 1696
+    }
+   ],
+   "cites": [
+    "prop:twin",
+    "thm:transparent",
+    "prop:stubs-transparent"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "35096498803831d6",
+   "proof_fingerprint": "5a655ea789971f54",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item No algorithm decides, for a finite plain module $P$ and a public link\n  $\\lambda$ of $P$ that is live, and live under completeness, whether\n  $\\lambda$ is executable on sets, for either completion, or executable on\n  sets with stubs. This remains so when every class of $P_{\\Sym}$, and of\n  $P^{\\cp}_{H \\cup \\{\\sym(\\lambda)\\}}$, that links an occurrence of $\\ell$\n  to one of $m$ has no unlinked occurrence, and every such link lies on a\n  cycle.\n\\item For either completion, the finite plain modules with a public link,\n  live for that completion, that is not executable on sets can be listed\n  by an algorithm.\n\\item When $P$ has no private literal, or each clause of $P$ has at most\n  one, transparency is decidable, and so, for live links, is\n  executability on sets.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-324",
+   "kind": "question",
+   "name": "Question",
+   "number": "A.39",
+   "title": null,
+   "label": "q:public-links",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1698,
+   "end_line": 1711,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "open",
+   "status": "open",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "rem:stubs-every-link",
+    "thm:caps",
+    "prop:twin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "6fad4fdc744bc70d",
+   "proof_fingerprint": null,
+   "statement": "\\begin{enumerate}\n\\item Under structural maximality, when is a live public link $\\lambda$\n  executable on sets with stubs, if some public literal of $P$ lies\n  outside $\\Lambda$? By Remark~\\ref{rem:stubs-every-link}, this asks when\n  $r(P_{\\Sym}) + \\Stub(P)$ keeps the plain residuals of $P$ against every\n  plain context in which $g$ does not occur.\n\\item For either completion, when is a public link $\\lambda$ that is not\n  live for it, and, under completeness, for which no interaction $\\delta$\n  as in Theorem~\\ref{thm:caps}(1) exists, executable on sets, if some\n  literal of $P$ on $\\sym(\\lambda)$ lies outside $\\Lambda$, as in\n  Proposition~\\ref{prop:twin}?\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-209",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.40",
+   "title": null,
+   "label": "prop:variables",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1858,
+   "end_line": 1872,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1875,
+     "end_line": 1888
     }
    ],
    "cites": [
@@ -7847,10 +8257,70 @@
    "checks": []
   },
   {
+   "id": "STR-325",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.41",
+   "title": "Signs",
+   "label": "lem:signs",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1906,
+   "end_line": 1909,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1912,
+     "end_line": 1924
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1ae37ec76ba48292",
+   "proof_fingerprint": "d11da16f3f4e1b98",
+   "statement": "Let $R$ represent $P$ on sets, and $e^s(t)$ be a literal of $R$ on a\npublic symbol $e$. Then $P$ has a literal on $e$ of sign $s$.",
+   "checks": []
+  },
+  {
+   "id": "STR-326",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.42",
+   "title": "One link",
+   "label": "lem:one-link",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1934,
+   "end_line": 1944,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1947,
+     "end_line": 1957
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1dc718764dc54373",
+   "proof_fingerprint": "f05c20fa47128633",
+   "statement": "Let $R$ be a plain programme with exactly one link, between position $r$\nof its clause $C$ and position $s$ of its clause $C'$, and let $C$ have\n$d$ positions. If $C$ and $C'$ are distinct, every accepted interaction\nover $R$ on $\\Sym$ with a link is a pair of an instance of $C$ linked at\n$r$ to one of $C'$ at $s$. If they are the same clause, it is a cycle of\n$k \\geq 1$ instances of $C$, each linked at $s$ to the next at $r$, and\nits plain residual has $k(d - 2)$ entries. So $R_{\\Sym}$ has at most\none class with a link if $C \\neq C'$, and, if $C = C'$ and $d \\neq 2$, at\nmost one with a link and $n$ entries in its plain residual, for each $n$.",
+   "checks": []
+  },
+  {
    "id": "STR-210",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.33",
+   "number": "A.43",
    "title": "Explicit forms",
    "label": "prop:explicit-forms",
    "file": "sections/app-proofs-sources.tex",
@@ -8037,7 +8507,9 @@
     "conclusion:p-subgroups",
     "conclusion:four-ports",
     "one-partner:quotient",
-    "prop:closed-classes"
+    "prop:closed-classes",
+    "one-partner:prescribes",
+    "one-partner:largest-rank"
    ],
    "fingerprint": "fe8b7c2b1b5562aa",
    "proof_fingerprint": "4134d7494e4dd019",
@@ -8074,7 +8546,8 @@
    "cited_by": [
     "conclusion:p-subgroups",
     "one-partner:cyclic",
-    "prop:closed-classes"
+    "prop:closed-classes",
+    "one-partner:prescribes"
    ],
    "fingerprint": "d52fb43e47d1a5aa",
    "proof_fingerprint": "983efcd5932c3a6a",
@@ -8144,10 +8617,12 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "one-partner:prescribes",
     "one-partner:rank-weights",
     "prop:weights-decide",
+    "one-partner:exponential",
     "one-partner:rings",
-    "one-partner:two-classes"
+    "one-partner:room"
    ],
    "fingerprint": "7a4b2d44e570dd4e",
    "proof_fingerprint": "971b0d4be16f85ea",
@@ -8155,15 +8630,15 @@
    "checks": []
   },
   {
-   "id": "STR-239",
+   "id": "STR-300",
    "kind": "remark",
    "name": "Remark",
    "number": "B.9",
-   "title": "Weights refined by rank",
-   "label": "one-partner:rank-weights",
+   "title": "What a programme prescribes",
+   "label": "one-partner:prescribes",
    "file": "sections/app-one-partner.tex",
-   "line": 772,
-   "end_line": 791,
+   "line": 770,
+   "end_line": 782,
    "section": "B.3",
    "section_title": "Closed classes",
    "status_class": "by hand",
@@ -8172,8 +8647,42 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 794,
-     "end_line": 817
+     "line": 785,
+     "end_line": 796
+    }
+   ],
+   "cites": [
+    "prop:closed-classes",
+    "one-partner:free",
+    "one-partner:quotient"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ddcb5a0d3c252231",
+   "proof_fingerprint": "4cd95a25e00826e6",
+   "statement": "Let $X$ be a plain programme and $H$ a set of symbols. The closed\nconnected interactions over $X$ accepted on $H$ are exactly the finite\nconnected closed interactions that cover a minimal interaction over $X$\naccepted on $H$, and they are closed under quotients: if $\\delta$ is one of\nthem and $S$ is a group of automorphisms of $\\delta$, then $\\delta/S$ is\none of them. So a programme cannot accept a closed interaction and refuse\nits quotients by its symmetries. For instance, if two instances of one\nclause, joined by links that the exchange of the two instances permutes,\nform an accepted closed interaction, then so does one instance of that\nclause with each of these links folded into a link between two of its own\noccurrences.",
+   "checks": []
+  },
+  {
+   "id": "STR-239",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "B.10",
+   "title": "Weights refined by rank",
+   "label": "one-partner:rank-weights",
+   "file": "sections/app-one-partner.tex",
+   "line": 803,
+   "end_line": 822,
+   "section": "B.3",
+   "section_title": "Closed classes",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 825,
+     "end_line": 848
     }
    ],
    "cites": [
@@ -8182,6 +8691,7 @@
    "cites_sections": [],
    "cited_by": [
     "one-partner:tag-splits",
+    "one-partner:spines",
     "one-partner:two-classes"
    ],
    "fingerprint": "217f4e7a18cae3bf",
@@ -8193,12 +8703,12 @@
    "id": "STR-240",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "B.10",
+   "number": "B.11",
    "title": "Tag splits",
    "label": "one-partner:tag-splits",
    "file": "sections/app-one-partner.tex",
-   "line": 824,
-   "end_line": 839,
+   "line": 855,
+   "end_line": 870,
    "section": "B.3",
    "section_title": "Closed classes",
    "status_class": "by hand",
@@ -8207,8 +8717,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 842,
-     "end_line": 872
+     "line": 873,
+     "end_line": 903
     }
    ],
    "cites": [
@@ -8222,15 +8732,50 @@
    "checks": []
   },
   {
+   "id": "STR-301",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "B.12",
+   "title": "Spines and splittings",
+   "label": "one-partner:spines",
+   "file": "sections/app-one-partner.tex",
+   "line": 924,
+   "end_line": 952,
+   "section": "B.3",
+   "section_title": "Closed classes",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 955,
+     "end_line": 993
+    }
+   ],
+   "cites": [
+    "one-partner:rank-weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:two-classes",
+    "one-partner:chains"
+   ],
+   "fingerprint": "e78d535b3c3977ca",
+   "proof_fingerprint": "e00bbc39e38c6a7f",
+   "statement": "Let $H$ be a set of symbols, and $X$ and $Y$ plain programmes whose closed\nclasses are finitely many in each degree.\n\\begin{enumerate}\n\\item \\emph{Spines.} Let $\\sy s \\in H$ be a symbol that occurs in neither\n  programme, and let $X^{\\mathrm{sp}}$ be $X$ with the two literals $\\sy\n  s^+$ and $\\sy s^-$ added to each clause, and likewise $Y^{\\mathrm{sp}}$.\n  Then $b_n^{\\mathrm{sp}}(t) = n!\\, t^n\\, b_n(t)$ for every $n$. So the\n  closed classes of $X^{\\mathrm{sp}}$ and $Y^{\\mathrm{sp}}$ have the same\n  weights in each degree, have the same weights refined by rank, or are\n  equivalent as groupoids over $\\Rc$ with weights and degrees, exactly when\n  those of $X$ and $Y$ do, or are; and $X^{\\mathrm{sp}}$ has finitely many\n  clauses when $X$ has. For instance, $[\\sy a^+, \\sy a^-]$ with a spine is\n  $[\\sy a^+, \\sy a^-, \\sy s^+, \\sy s^-]$.\n\\item \\emph{Splittings.} The \\emph{splitting} of a clause $C = [\\ell_1,\n  \\ldots, \\ell_d]$ of $X$ at $i$, for $1 \\leq i < d$, replaces $C$ by the\n  two clauses $[\\ell_1, \\ldots, \\ell_i, \\sy w^+(v)]$ and $[\\sy w^-(v),\n  \\ell_{i+1}, \\ldots, \\ell_d]$, where $\\sy w$ is a symbol that occurs\n  nowhere else, added to $H$, and $v := (x_1, (x_2, \\ldots (x_k, \\nil)\n  \\ldots))$ lists the variables $x_1, \\ldots, x_k$ of $C$. It gives a\n  bijection from the closed classes of $X$ onto those of the new programme\n  that keeps groups and adds one instance and one link for each instance\n  of $C$. If every clause $C$ of $X$ lists an even number $d_C \\geq 2$ of\n  literals on $H$, and each is split $j\\,(d_C/2 - 1)$ times, for an integer\n  $j \\geq 0$, through splittings of $C$ and of the clauses that replace it,\n  the new programme has the weights refined by rank $\\Psi(z, z^j t)$, and\n  so the weights $\\Psi(z, z^j)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "STR-219",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "B.11",
+   "number": "B.13",
    "title": "When weights decide",
    "label": "prop:weights-decide",
    "file": "sections/app-one-partner.tex",
-   "line": 897,
-   "end_line": 924,
+   "line": 1018,
+   "end_line": 1045,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8239,8 +8784,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 927,
-     "end_line": 1012
+     "line": 1048,
+     "end_line": 1133
     }
    ],
    "cites": [
@@ -8248,9 +8793,11 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "one-partner:exponential",
     "one-partner:rings",
     "one-partner:infinite-weights",
     "one-partner:finite-programmes",
+    "one-partner:room",
     "one-partner:two-classes"
    ],
    "fingerprint": "febe98bc5a309f6c",
@@ -8259,15 +8806,15 @@
    "checks": []
   },
   {
-   "id": "STR-220",
-   "kind": "example",
-   "name": "Example",
-   "number": "B.12",
-   "title": "Rings",
-   "label": "one-partner:rings",
+   "id": "STR-302",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "B.14",
+   "title": "Exponentially many minimal interactions",
+   "label": "one-partner:exponential",
    "file": "sections/app-one-partner.tex",
-   "line": 1014,
-   "end_line": 1029,
+   "line": 1139,
+   "end_line": 1165,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8276,8 +8823,43 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1032,
-     "end_line": 1055
+     "line": 1168,
+     "end_line": 1235
+    }
+   ],
+   "cites": [
+    "prop:weights-decide",
+    "prop:closed-classes"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:finite-programmes"
+   ],
+   "fingerprint": "062ae16663598fff",
+   "proof_fingerprint": "1f6dd0f157a0f846",
+   "statement": "Let $\\gamma$, $H$, $X$ and $Y$ be as in\nProposition~\\ref{prop:weights-decide}.\n\\begin{enumerate}\n\\item If $X$ has $s$ clauses, each with at most $d$ positions, then\n  \\begin{leftdisplay}\n  &n_{V,r} \\leq s\\, (1 + s d^2)^{2V}\\, (Vd)^{2r} \\qquad (V \\geq 1,\\ r\n    \\geq 0).\n  \\end{leftdisplay}\n  So if, moreover, the minimal interactions of $X$ accepted on $H$ have\n  rank at most $R$, then for constants $A$ and $B$, $X$ has at most $A B^V$\n  minimal interactions with $V$ instances accepted on $H$, for every $V$.\n\\item Suppose that the clauses of $X$ and of $Y$ have at most $d$ positions\n  each, and that, for constants $A$ and $B$, each of the two programmes has\n  at most $A B^V$ minimal interactions with $V$ instances accepted on $H$,\n  for every $V$. If their closed classes have the same weights in each\n  degree, they are equivalent as groupoids over $\\Rc$ with weights and\n  degrees.\n\\item If $X$ and $Y$ have finitely many clauses, and their closed classes\n  have the same weights in each degree and are not equivalent, then one of\n  them, say $X$, has, for all constants $A$ and $B$, more than $A B^V$\n  minimal interactions with $V$ instances accepted on $H$ for some $V$; and\n  the ranks of the minimal interactions of $X$ accepted on $H$ are\n  unbounded.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-220",
+   "kind": "example",
+   "name": "Example",
+   "number": "B.15",
+   "title": "Rings",
+   "label": "one-partner:rings",
+   "file": "sections/app-one-partner.tex",
+   "line": 1237,
+   "end_line": 1252,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1255,
+     "end_line": 1278
     }
    ],
    "cites": [
@@ -8294,15 +8876,15 @@
    "checks": []
   },
   {
-   "id": "STR-221",
-   "kind": "example",
-   "name": "Example",
-   "number": "B.13",
-   "title": "Infinite weights",
-   "label": "one-partner:infinite-weights",
+   "id": "STR-303",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "B.16",
+   "title": "Summed weights",
+   "label": "one-partner:summed",
    "file": "sections/app-one-partner.tex",
-   "line": 1057,
-   "end_line": 1070,
+   "line": 1285,
+   "end_line": 1300,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8311,8 +8893,38 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1073,
-     "end_line": 1085
+     "line": 1303,
+     "end_line": 1339
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "3518f07986aa8bbc",
+   "proof_fingerprint": "cd253f3c096e6d47",
+   "statement": "Write $S_2(z) = \\sum_{n \\geq 1} u_2(n)\\, z^n$, and let $\\hat S(\\zeta) :=\n\\sum_{n \\geq 1} u_2(n)\\, \\zeta^{n-1}/(n-1)!$ be its \\emph{Borel transform}.\nIt continues analytically along the negative real half-line, with\n$\\hat S(-s) \\geq 0$ for $s \\geq 0$, and for every $x > 0$\n\\begin{leftdisplay}\n&-\\int_0^\\infty e^{-s/x}\\, \\hat S(-s)\\, ds = \\log \\int_0^\\infty\n  \\frac{e^{-t}}{1 + xt}\\, dt.\n\\end{leftdisplay}\nThe left side is the \\emph{Borel sum} of $S_2$ at $-x$: for a single term\n$z^n$, with the transform $\\zeta^{n-1}/(n-1)!$, it gives $(-x)^n$. At $x\n= 1$ the sum is the logarithm of $\\int_0^\\infty e^{-t}/(1 + t)\\, dt$. As\n$X_H$ and $Y_H$ have the same weights, they have the same Borel sums, and\nso does every summation of the series: a number computed from the weights\nalone cannot separate the two programmes.",
+   "checks": []
+  },
+  {
+   "id": "STR-221",
+   "kind": "example",
+   "name": "Example",
+   "number": "B.17",
+   "title": "Infinite weights",
+   "label": "one-partner:infinite-weights",
+   "file": "sections/app-one-partner.tex",
+   "line": 1341,
+   "end_line": 1354,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1357,
+     "end_line": 1369
     }
    ],
    "cites": [
@@ -8329,12 +8941,12 @@
    "id": "STR-222",
    "kind": "remark",
    "name": "Remark",
-   "number": "B.14",
+   "number": "B.18",
    "title": "Finite programmes",
    "label": "one-partner:finite-programmes",
    "file": "sections/app-one-partner.tex",
-   "line": 1087,
-   "end_line": 1106,
+   "line": 1371,
+   "end_line": 1406,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8344,25 +8956,94 @@
    "cites": [
     "prop:weights-decide",
     "prop:covers",
-    "one-partner:two-classes"
+    "one-partner:two-classes",
+    "one-partner:exponential"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "9eb5d8edadab3f03",
+   "fingerprint": "28aa6b0a2cd28b25",
    "proof_fingerprint": null,
-   "statement": "A programme with finitely many clauses has finitely many closed classes in\neach degree, but it can have infinitely many minimal interactions, so that\nProposition~\\ref{prop:weights-decide}(3a) does not settle it. For $X :=\n[\\sy k^+(\\sy f(x)), \\sy k^-(x)] + [\\sy k^+(x), \\sy k^-(\\sy f(x))]$ and $H\n:= \\{\\sy k\\}$, call the two clauses $A$ and $B$, and link each instance's\n$\\sy k^+$ to the next instance's $\\sy k^-$ around a cycle that reads $A^n\nB^n$. A link from an $A$ to an $A$ adds one $\\sy f$ to the argument, one\nfrom a $B$ to a $B$ removes one, and the other links keep it, so the cycle\nis solvable; its word is not a proper power, so it covers no smaller\ncycle, and it is minimal, with $2n$ instances. For two copies of the\nground clause $[\\sy k^+(\\sy a), \\sy k^-(\\sy a)]$, every cyclic word in the\ntwo copies that is not a proper power gives a minimal interaction. A\nground programme with finitely many clauses that is one-partner on $H$ has\nfinitely many minimal interactions, one for each component of its partner\ngraph whose positions are all private (Proposition~\\ref{prop:covers}).\nThe weights still decide two classes of programmes with finitely many\nclauses, in which a programme can have infinitely many minimal\ninteractions (Proposition~\\ref{one-partner:two-classes}).",
+   "statement": "A programme with finitely many clauses has finitely many closed classes in\neach degree, but it can have infinitely many minimal interactions, so that\nProposition~\\ref{prop:weights-decide}(3a) does not settle it. For $X :=\n[\\sy k^+(\\sy f(x)), \\sy k^-(x)] + [\\sy k^+(x), \\sy k^-(\\sy f(x))]$ and $H\n:= \\{\\sy k\\}$, call the two clauses $A$ and $B$, and link each instance's\n$\\sy k^+$ to the next instance's $\\sy k^-$ around a cycle that reads $A^n\nB^n$. A link from an $A$ to an $A$ adds one $\\sy f$ to the argument, one\nfrom a $B$ to a $B$ removes one, and the other links keep it, so the cycle\nis solvable; its word is not a proper power, so it covers no smaller\ncycle, and it is minimal, with $2n$ instances. For two copies of the\nground clause $[\\sy k^+(\\sy a), \\sy k^-(\\sy a)]$, every cyclic word in the\ntwo copies that is not a proper power gives a minimal interaction. A\nground programme with finitely many clauses that is one-partner on $H$ has\nfinitely many minimal interactions, one for each component of its partner\ngraph whose positions are all private (Proposition~\\ref{prop:covers}).\nThe weights still decide two classes of programmes with finitely many\nclauses, in which a programme can have infinitely many minimal\ninteractions (Proposition~\\ref{one-partner:two-classes}), and every pair\nof programmes with finitely many clauses whose minimal interactions have\nbounded rank (Proposition~\\ref{one-partner:exponential}). For instance, let\n$\\sy a$, $\\sy b$ and $\\sy c$ be symbols that do not occur in $X$, added to\n$H$, and\n\\begin{leftdisplay}\n&X' := X + [\\sy a^+, \\sy a^-, \\sy b^+, \\sy b^-] + [\\sy c^+, \\sy c^-].\n\\end{leftdisplay}\nNo literal of one of the three parts is complementary to a literal of\nanother, so the minimal interactions of $X'$ are the cycles of $X$, of\nrank $1$, infinitely many, and two with one instance, of ranks $2$ and $1$.\nSo Proposition~\\ref{prop:weights-decide}(3b)--(3d) and\nProposition~\\ref{one-partner:two-classes} do not apply to $X'$, which is\nnot ground and has two ranks at one size, while\nProposition~\\ref{one-partner:exponential}(1) and~(2) decide it against\nevery programme with finitely many clauses whose minimal interactions have\nbounded rank.",
+   "checks": []
+  },
+  {
+   "id": "STR-304",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "B.19",
+   "title": "Minimal interactions of the largest rank",
+   "label": "one-partner:largest-rank",
+   "file": "sections/app-one-partner.tex",
+   "line": 1425,
+   "end_line": 1432,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1435,
+     "end_line": 1470
+    }
+   ],
+   "cites": [
+    "one-partner:free"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:room"
+   ],
+   "fingerprint": "4c19b985ae97fc1c",
+   "proof_fingerprint": "2ecb71f9d3ef5e13",
+   "statement": "For $V \\geq 2$, the minimal interactions over $Q + W$ accepted on $H$ with $V$ instances have rank at most $V$, and exactly\n$a_2(V - 1)$ of them have rank $V$, each with a trivial group. Over the\nprogramme $Q + W + W$, with two indices that carry $W$, exactly $2 a_2(V -\n1)$ have $V$ instances and rank $V$; with one instance, two have rank $1$\nand one has rank $2$.",
+   "checks": []
+  },
+  {
+   "id": "STR-305",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "B.20",
+   "title": "Room for cancellation",
+   "label": "one-partner:room",
+   "file": "sections/app-one-partner.tex",
+   "line": 1475,
+   "end_line": 1489,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1492,
+     "end_line": 1563
+    }
+   ],
+   "cites": [
+    "one-partner:largest-rank",
+    "prop:closed-classes",
+    "prop:weights-decide"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ed98618271e38e58",
+   "proof_fingerprint": "5bc4a0d2b2127ac0",
+   "statement": "Let $\\delta_{1,1} := -1$, $\\delta_{1,2} := 1$,\n\\begin{leftdisplay}\n&\\delta_{K,K} := -\\sum_{V \\mid K,\\ V < K}\\ \\sum_{r \\geq 2} \\delta_{V,r}\\,\n  \\beta_r(K/V) \\qquad (K \\geq 2),\n\\end{leftdisplay}\nand $\\delta_{V,r} := 0$ for every other pair of $V \\geq 1$ and $r \\geq 0$.\nThen\n\\begin{leftdisplay}\n&\\sum_{V \\mid K}\\ \\sum_{r \\geq 1} \\delta_{V,r}\\, \\beta_r(K/V) = 0 \\qquad\n  (K \\geq 1),\n\\end{leftdisplay}\nand $|\\delta_{V,r}| \\leq n_{V,r}$ for all $V$ and $r$, where $n_{V,r}$\ncounts the minimal interactions over $Q + W + W$ accepted on $H$.",
    "checks": []
   },
   {
    "id": "STR-241",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "B.15",
+   "number": "B.21",
    "title": "Two classes where the weights decide",
    "label": "one-partner:two-classes",
    "file": "sections/app-one-partner.tex",
-   "line": 1117,
-   "end_line": 1134,
+   "line": 1605,
+   "end_line": 1624,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8371,36 +9052,38 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1331,
-     "end_line": 1616
+     "line": 1902,
+     "end_line": 2253
     }
    ],
    "cites": [
-    "prop:closed-classes",
+    "one-partner:spines",
     "one-partner:rank-weights",
+    "one-partner:chains",
     "prop:weights-decide",
     "one-partner:exp-small",
     "one-partner:rigid"
    ],
    "cites_sections": [],
    "cited_by": [
-    "one-partner:finite-programmes"
+    "one-partner:finite-programmes",
+    "one-partner:chains"
    ],
-   "fingerprint": "400d2fde938e4e4b",
-   "proof_fingerprint": "0980d54be45038fe",
-   "statement": "Let $\\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground\nplain programmes with finitely many clauses, both in one of the following\nclasses.\n\\begin{enumerate}\n\\item For an atom $a$ on $H$, each clause of the programme lists $a^+$ and\n  $a^-$, each $j$ times for some $j \\geq 0$.\n\\item For two distinct atoms $a$ and $b$ on $H$, each clause of the\n  programme is empty, or lists two literals $u^-$ and $v^+$ of atoms $u$\n  and $v$ on $H$, or lists the four literals $a^+$, $a^-$, $b^+$ and\n  $b^-$.\n\\end{enumerate}\nIf the closed classes of $X^\\gamma_H$ and $Y^\\gamma_H$ have the same\nweights in each degree, they are equivalent as groupoids over $\\Rc$ with\nweights and degrees. In the first class, $X$ and $Y$ then have, for each\n$j$, the same number of clauses with $2j$ literals.",
+   "fingerprint": "513bf1c3500c9635",
+   "proof_fingerprint": "d1c2ca97a3429d64",
+   "statement": "Let $\\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground\nplain programmes with finitely many clauses, both in one of the following\nclasses.\n\\begin{enumerate}\n\\item For an atom $a$ on $H$, each clause of the programme lists $a^+$ and\n  $a^-$, each $j$ times for some $j \\geq 0$.\n\\item For atoms $u_1$, $u_2$, $v_1$ and $v_2$ on $H$, not necessarily\n  distinct, each clause of the programme is empty, or lists two literals\n  $u^-$ and $v^+$ of atoms $u$ and $v$ on $H$, or lists the four literals\n  $u_1^+$, $u_2^+$, $v_1^-$ and $v_2^-$; and the programme is not\n  near-diagonal.\n\\end{enumerate}\nIf the closed classes of $X^\\gamma_H$ and $Y^\\gamma_H$ have the same\nweights in each degree, they are equivalent as groupoids over $\\Rc$ with\nweights and degrees. In the first class, $X$ and $Y$ then have, for each\n$j$, the same number of clauses with $2j$ literals. In the second, the\nclauses with four literals of $X$ and of $Y$ may differ.",
    "checks": []
   },
   {
    "id": "STR-242",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "B.16",
+   "number": "B.22",
    "title": "Exponentially small functions",
    "label": "one-partner:exp-small",
    "file": "sections/app-one-partner.tex",
-   "line": 1157,
-   "end_line": 1162,
+   "line": 1659,
+   "end_line": 1664,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8409,8 +9092,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1165,
-     "end_line": 1187
+     "line": 1667,
+     "end_line": 1689
     }
    ],
    "cites": [],
@@ -8427,12 +9110,12 @@
    "id": "STR-243",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "B.17",
+   "number": "B.23",
    "title": "A rigid function",
    "label": "one-partner:rigid",
    "file": "sections/app-one-partner.tex",
-   "line": 1192,
-   "end_line": 1204,
+   "line": 1694,
+   "end_line": 1706,
    "section": "B.4",
    "section_title": "When weights decide",
    "status_class": "by hand",
@@ -8441,8 +9124,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1207,
-     "end_line": 1329
+     "line": 1709,
+     "end_line": 1831
     }
    ],
    "cites": [],
@@ -8453,6 +9136,41 @@
    "fingerprint": "ea905a1a03d84e1a",
    "proof_fingerprint": "e2999326d2888317",
    "statement": "Let $f(w) := \\sum_{j \\geq 0} w^j/(j!)^2$, an entire function. Let $w_1$,\n$w_2$, $\\varphi$ and $\\rho \\neq 0$ be rational functions of one complex\nvariable such that $\\rho\\, e^{-\\varphi} f(w_1) = f(w_2)$ on an open\ninterval of real numbers where none of them has a pole.\n\\begin{enumerate}\n\\item $w_1$ is constant exactly when $w_2$ is.\n\\item If $w_1$ and $w_2$ are constant and $f(w_1) \\neq 0$, then $\\varphi$\n  and $\\rho$ are constant.\n\\item If $w_1$ and $w_2$ are not constant, then $w_1 = w_2$, $\\varphi$ is\n  constant and $\\rho = e^\\varphi$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-306",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "B.24",
+   "title": "Chains",
+   "label": "one-partner:chains",
+   "file": "sections/app-one-partner.tex",
+   "line": 1836,
+   "end_line": 1854,
+   "section": "B.4",
+   "section_title": "When weights decide",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-one-partner.tex",
+     "line": 1857,
+     "end_line": 1900
+    }
+   ],
+   "cites": [
+    "one-partner:two-classes",
+    "one-partner:spines"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "one-partner:two-classes"
+   ],
+   "fingerprint": "d7bd04328bbca904",
+   "proof_fingerprint": "c0f1ae333efc0faa",
+   "statement": "Let $H$ be a set of symbols and $X$ a ground plain programme with finitely\nmany clauses, each empty, or listing two literals $u^-$ and $v^+$ of atoms\non $H$, or listing the four literals $u_1^+$, $u_2^+$, $v_1^-$ and $v_2^-$,\nfor fixed atoms $u_1$, $u_2$, $v_1$ and $v_2$ on $H$; let $k_0$ and $k$ be\nthe numbers of its clauses with no and with four literals, $\\Lambda$, $g$\nand $h$ as before Proposition~\\ref{one-partner:two-classes}, and\n\\begin{leftdisplay}\n&\\chi := \\det(I - z\\Lambda)^{-1}, \\qquad a := kzg, \\qquad b := kzh,\n  \\qquad P := a + b, \\qquad R := ab,\\\\\n&T_q := \\sum_{j = 0}^q \\binom{q}{j}^2 a^{q - j} b^j \\qquad (q \\geq 0).\n\\end{leftdisplay}\nThen $T_q = \\sum_{i} \\binom{q}{2i} \\binom{2i}{i} R^i P^{q - 2i}$, $P^q\n\\leq T_q \\leq 2^q P^q$ coefficient by coefficient, and\n\\begin{leftdisplay}\n&\\exp\\Psi(z, t) = e^{k_0 z/t}\\, \\chi \\sum_{q \\geq 0} q!\\, t^q\\, T_q.\n\\end{leftdisplay}\nSo $k_0$, $\\chi$, $P$ and $R$ determine $\\Psi$.",
    "checks": []
   },
   {
@@ -8497,8 +9215,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 430,
-     "end_line": 456
+     "line": 542,
+     "end_line": 568
     }
    ],
    "cites": [],
@@ -8556,8 +9274,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 458,
-     "end_line": 478
+     "line": 570,
+     "end_line": 590
     }
    ],
    "cites": [
@@ -8591,8 +9309,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 480,
-     "end_line": 518
+     "line": 592,
+     "end_line": 630
     }
    ],
    "cites": [
@@ -8627,15 +9345,16 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 520,
-     "end_line": 532
+     "line": 632,
+     "end_line": 644
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "prop:hull",
-    "ex:fresh-needed"
+    "ex:fresh-needed",
+    "prop:hull-cost"
    ],
    "fingerprint": "a0f1086c02d7af28",
    "proof_fingerprint": "275308d779c04875",
@@ -8684,8 +9403,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 534,
-     "end_line": 554
+     "line": 646,
+     "end_line": 666
     }
    ],
    "cites": [
@@ -8718,8 +9437,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 556,
-     "end_line": 588
+     "line": 668,
+     "end_line": 700
     }
    ],
    "cites": [
@@ -8732,6 +9451,7 @@
    "cited_by": [
     "prop:linear",
     "ex:infinite-basis",
+    "prop:whole-basis",
     "prop:basis-membership"
    ],
    "fingerprint": "0f6f499e8601b4f0",
@@ -8784,8 +9504,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 590,
-     "end_line": 623
+     "line": 702,
+     "end_line": 735
     }
    ],
    "cites": [
@@ -8794,6 +9514,7 @@
    "cites_sections": [],
    "cited_by": [
     "cor:deciding-equivalence",
+    "prop:hull-cost",
     "prop:linear",
     "prop:basis-membership"
    ],
@@ -8835,15 +9556,15 @@
    "checks": []
   },
   {
-   "id": "STR-235",
+   "id": "STR-307",
    "kind": "proposition",
    "name": "Proposition",
    "number": "C.13",
-   "title": "Linear arguments",
-   "label": "prop:linear",
+   "title": "The cost of the hull",
+   "label": "prop:hull-cost",
    "file": "sections/app-obligations.tex",
-   "line": 328,
-   "end_line": 334,
+   "line": 330,
+   "end_line": 341,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -8852,8 +9573,46 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 625,
-     "end_line": 649
+     "line": 871,
+     "end_line": 922
+    }
+   ],
+   "cites": [
+    "lem:separating",
+    "thm:deciding-hull",
+    "thm:ground-instances"
+   ],
+   "cites_sections": [
+    "sec:finite-symbols"
+   ],
+   "cited_by": [
+    "prop:basis-cost"
+   ],
+   "fingerprint": "c81e3b7e537e1ae0",
+   "proof_fingerprint": "f7173a44f1f5c7cf",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Deciding, for a finite set of terms $S$ and a term $t$, whether $t\n  \\in \\Hull(S)$ is $\\mathrm{coNP}$-complete, and $\\mathrm{coNP}$-hard\n  already when $\\Sym = \\{\\nil\\}$ and the terms of $S$ are linear.\n\\item Deciding, for finite sets of expressions $O$ and $O'$ and a set of\n  symbols $A$, whether $O$ and $O'$ are equivalent on $A$ is\n  $\\mathrm{coNP}$-complete, and $\\mathrm{coNP}$-hard already when $\\Sym =\n  \\{\\nil\\}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "STR-235",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "C.14",
+   "title": "Linear arguments",
+   "label": "prop:linear",
+   "file": "sections/app-obligations.tex",
+   "line": 348,
+   "end_line": 354,
+   "section": "C.2",
+   "section_title": "A finite set of symbols",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-obligations.tex",
+     "line": 737,
+     "end_line": 761
     }
    ],
    "cites": [
@@ -8862,7 +9621,9 @@
     "cor:basis"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "rem:small-bases"
+   ],
    "fingerprint": "e5fed02fdd7d6aa1",
    "proof_fingerprint": "63e17c72f33c8056",
    "statement": "Let $\\Sym$ be finite, and $S$ a finite nonempty set of linear terms whose\ngreatest depth is $d$. Every node of depth greater than $d$ of a most\ngeneral term of $\\Hull(S)$ holds a variable. So $\\Max(\\Hull(S))$ is finite\nand computable, and so is $\\Basis_A(O)$ for every finite set of expressions\n$O$ whose literals on $A$ have linear arguments.",
@@ -8872,12 +9633,12 @@
    "id": "STR-236",
    "kind": "example",
    "name": "Example",
-   "number": "C.14",
+   "number": "C.15",
    "title": "An infinite basis",
    "label": "ex:infinite-basis",
    "file": "sections/app-obligations.tex",
-   "line": 346,
-   "end_line": 368,
+   "line": 366,
+   "end_line": 388,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -8886,8 +9647,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 651,
-     "end_line": 720
+     "line": 763,
+     "end_line": 832
     }
    ],
    "cites": [
@@ -8902,15 +9663,15 @@
    "checks": []
   },
   {
-   "id": "STR-237",
+   "id": "STR-308",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "C.15",
-   "title": "Membership in the basis",
-   "label": "prop:basis-membership",
+   "number": "C.16",
+   "title": "A basis described in full",
+   "label": "prop:whole-basis",
    "file": "sections/app-obligations.tex",
-   "line": 383,
-   "end_line": 389,
+   "line": 409,
+   "end_line": 418,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -8919,8 +9680,109 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 722,
-     "end_line": 757
+     "line": 924,
+     "end_line": 1004
+    }
+   ],
+   "cites": [
+    "prop:basis-membership",
+    "lem:separating",
+    "cor:basis"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "rem:finite-descriptions"
+   ],
+   "fingerprint": "bab67262ef82b1c6",
+   "proof_fingerprint": "d001c8d4691e650d",
+   "statement": "Let $\\Sym = \\{\\nil\\}$. Up to variants, the most general terms of\n$\\Hull(W)$ are the two terms of $W$ and the terms $(x, (C\\langle 1\n\\rangle, C\\langle 2 \\rangle))$ for the lean overlays $C$. So, for $O :=\n\\{\\nil^+(t) : t \\in W\\}$ and $A := \\{\\nil\\}$, the basis $\\Basis_A(O)$ is\ninfinite: it contains $\\nil^+(m'_\\pi)$ for every word $\\pi$ over $\\{1,\n2\\}$, where $m'_\\pi := (x, (\\mathrm{at}_\\pi(x), \\mathrm{at}_\\pi(\\nil)))$,\nand $\\mathrm{at}_\\pi(x)$ and $\\mathrm{at}_\\pi(\\nil)$ have the same\nvariables off $\\pi$.",
+   "checks": []
+  },
+  {
+   "id": "STR-309",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "C.17",
+   "title": "Small sets have finite bases",
+   "label": "rem:small-bases",
+   "file": "sections/app-obligations.tex",
+   "line": 425,
+   "end_line": 433,
+   "section": "C.2",
+   "section_title": "A finite set of symbols",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-obligations.tex",
+     "line": 1006,
+     "end_line": 1043
+    }
+   ],
+   "cites": [
+    "prop:linear",
+    "lem:separating"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5c90768e9342a640",
+   "proof_fingerprint": "7c5896304768e778",
+   "statement": "Let $\\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest\ndepth $d$. If $S = \\{u\\}$, then $\\Max(\\Hull(S))$ is $\\{u\\}$ up to variants.\nIf $d \\leq 1$, every most general term of $\\Hull(S)$ has depth at most $2$,\nso $\\Max(\\Hull(S))$ is finite. If the terms of $S$ are linear,\n$\\Max(\\Hull(S))$ is finite, by Proposition~\\ref{prop:linear}. So a set of\nterms with an infinite basis has at least two terms, of depth at least\n$2$, not all linear, as $W$ has, over one symbol.",
+   "checks": []
+  },
+  {
+   "id": "STR-310",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "C.18",
+   "title": "Finite descriptions",
+   "label": "rem:finite-descriptions",
+   "file": "sections/app-obligations.tex",
+   "line": 439,
+   "end_line": 451,
+   "section": "C.2",
+   "section_title": "A finite set of symbols",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-obligations.tex",
+     "line": 454,
+     "end_line": 468
+    }
+   ],
+   "cites": [
+    "prop:whole-basis"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "d009dd50ab846339",
+   "proof_fingerprint": "1e4aa4f43c2acf53",
+   "statement": "For a term $t$ let $\\mathrm{Inst}(t)$ be the set of its instances, ground\nor not. No finite union of sets $\\mathrm{Inst}(t) \\setminus\n(\\mathrm{Inst}(t_1) \\cup \\cdots \\cup \\mathrm{Inst}(t_k))$ is, up to\nvariants, an infinite set of terms no two of which are instances of each\nother without being variants; and neither is a finite union of sets $\\{\nt[\\theta] : \\theta \\text{ solves } \\varphi \\}$, for a term $t$ and a finite\nconjunction $\\varphi$ of disequations $\\forall \\vec y\\ (s \\neq s')$, where\n$\\theta$ solves $\\forall \\vec y\\ (s \\neq s')$ when $s[\\theta][\\vec y :=\n\\vec r] \\neq s'[\\theta][\\vec y := \\vec r]$ for all terms $\\vec r$, the\nvariables $\\vec y$ renamed apart from $\\theta$. So neither describes the\nbasis of $W$, or any infinite basis.",
+   "checks": []
+  },
+  {
+   "id": "STR-237",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "C.19",
+   "title": "Membership in the basis",
+   "label": "prop:basis-membership",
+   "file": "sections/app-obligations.tex",
+   "line": 482,
+   "end_line": 488,
+   "section": "C.2",
+   "section_title": "A finite set of symbols",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-obligations.tex",
+     "line": 834,
+     "end_line": 869
     }
    ],
    "cites": [
@@ -8929,22 +9791,58 @@
     "cor:basis"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:whole-basis",
+    "prop:basis-cost"
+   ],
    "fingerprint": "7dd7495fa9fc0241",
    "proof_fingerprint": "9319d63c19260d6f",
    "statement": "Let $\\Sym$ be finite, and $S$ a finite set of terms. A term $m$ is most\ngeneral in $\\Hull(S)$ exactly when $m \\in \\Hull(S)$ and no immediate\ngeneralisation of $m$ lies in $\\Hull(S)$. So, for every finite set of\nexpressions $O$, it is decidable whether a literal lies in $\\Basis_A(O)$ up\nto variants.",
    "checks": []
   },
   {
+   "id": "STR-311",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "C.20",
+   "title": "The cost of the basis",
+   "label": "prop:basis-cost",
+   "file": "sections/app-obligations.tex",
+   "line": 494,
+   "end_line": 499,
+   "section": "C.2",
+   "section_title": "A finite set of symbols",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-obligations.tex",
+     "line": 1045,
+     "end_line": 1084
+    }
+   ],
+   "cites": [
+    "prop:basis-membership",
+    "prop:hull-cost"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5106be46ebbf6dec",
+   "proof_fingerprint": "a6622e3ee082ca0f",
+   "statement": "Deciding, for a finite set of terms $S$ and a term $m$, whether $m$ is most\ngeneral in $\\Hull(S)$ is $\\Pi_2^{\\mathrm{p}}$-complete, and\n$\\Pi_2^{\\mathrm{p}}$-hard already when $\\Sym = \\{\\nil\\}$ and $m$ and the\nterms of $S$ are linear.",
+   "checks": []
+  },
+  {
    "id": "STR-238",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "C.16",
+   "number": "C.21",
    "title": "Separating instances",
    "label": "lem:separating",
    "file": "sections/app-obligations.tex",
-   "line": 403,
-   "end_line": 409,
+   "line": 515,
+   "end_line": 521,
    "section": "C.3",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -8953,15 +9851,18 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 412,
-     "end_line": 428
+     "line": 524,
+     "end_line": 540
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "thm:deciding-hull",
-    "ex:infinite-basis"
+    "prop:hull-cost",
+    "ex:infinite-basis",
+    "prop:whole-basis",
+    "rem:small-bases"
    ],
    "fingerprint": "08aee1492d19a269",
    "proof_fingerprint": "cf57fd6f44d3bcaa",
@@ -9096,27 +9997,27 @@
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 904,
-   "end_line": 919,
+   "line": 906,
+   "end_line": 923,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "fingerprint": "c50a5cb5a7ed172a",
-   "statement": "The hypothesis of~(2) holds exactly when $\\ell$ has a partner in $P$: if\nit has none, $[\\ell]$ alone is a class of $(P + [\\ell])_{\\Sym}$; if it has\none, an unlinked occurrence whose value were a renaming of $\\ell$ would\nhave an expression complementary to that partner\n(Fact~\\ref{fact:descent}), and would be required. Both bounds cover plain\nprogrammes only. The residual programme $P_H$ needs no such link, because\nits labels carry the obligations that an instantiated plain list cannot\ncarry, and~(2) is met by its obligations, by stubs, or by lists that lie in\nno class. The bound~(1) holds class by class: one link of $R$ can serve\nmany classes. The gadget pays one private link for each labelled list with\ninstantiated values in each class that uses it; that is its cost, not a\nproved lower bound. Stubs alone do not help (Appendix~\\ref{app:limits}).\nThe root cause is that complementarity depends only on the two literals:\nafter instantiation, the obligation, fixed by the literal of the list, and\nthe value, fixed by the unifier, diverge, and a plain programme records\nonly values."
+   "fingerprint": "d86340d31b792fbf",
+   "statement": "The hypothesis of~(2) holds exactly when $\\ell$ has a partner in $P$: if\nit has none, $[\\ell]$ alone is a class of $(P + [\\ell])_{\\Sym}$; if it has\none, an unlinked occurrence whose value were a renaming of $\\ell$ would\nhave an expression complementary to that partner\n(Fact~\\ref{fact:descent}), and would be required. Both bounds cover plain\nprogrammes only. The residual programme $P_H$ needs no such link, because\nits labels carry the obligations that an instantiated plain list cannot\ncarry, and~(2) is met by its obligations, by stubs, or by lists that lie in\nno class. The bound~(1) holds class by class: one link of $R$ can serve\nmany classes. The gadget pays one private link for each labelled list with\ninstantiated values in each class that uses it. A private link is forced\nwhen the literals of the module on each public symbol have one sign\n(Theorem~\\ref{thm:private-links}), but not one for each such list\n(Proposition~\\ref{prop:how-many-links}). Stubs alone do not help\n(Appendix~\\ref{app:limits}). The root cause is that complementarity\ndepends only on the two literals: after instantiation, the obligation,\nfixed by the literal of the list, and the value, fixed by the unifier,\ndiverge, and a plain programme records only values."
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 1170,
-   "end_line": 1177,
+   "line": 1322,
+   "end_line": 1330,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "open",
    "status": "open",
    "lean": [],
-   "fingerprint": "7a74121ff9e85bbf",
-   "statement": "Each result shows that one kind of information is needed on some\nprogramme. None shows that the full representation, with privacy as a\ncondition and labels with obligations, groups and multiplicities as kept\ninformation, is minimal: that is open (Section~\\ref{sec:conclusion}), and\nso are Question~\\ref{q:cycle}, a bound on the number of distinct links in\nProposition~\\ref{prop:LB}(1), and the live links that\nTheorem~\\ref{thm:caps} does not cover. Section~\\ref{sec:sources} reads the\nsources' compositional statements in this light."
+   "fingerprint": "b05a51c9a532bf4d",
+   "statement": "Each result shows that one kind of information is needed on some\nprogramme. None shows that the full representation, with privacy as a\ncondition and labels with obligations, groups and multiplicities as kept\ninformation, is minimal: that is open (Section~\\ref{sec:conclusion}), and\nso are Question~\\ref{q:public-links}, on stubs and on links that are not\nlive, and the least number of links of a plain representation, which does\nnot grow with the number of instantiation-witnessed plain residuals\n(Proposition~\\ref{prop:how-many-links}). Section~\\ref{sec:sources} reads\nthe sources' compositional statements in this light."
   },
   {
    "file": "sections/s8-sources.tex",
@@ -9285,8 +10186,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1196,
-   "end_line": 1204,
+   "line": 1197,
+   "end_line": 1205,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9297,8 +10198,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1392,
-   "end_line": 1400,
+   "line": 1890,
+   "end_line": 1898,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",

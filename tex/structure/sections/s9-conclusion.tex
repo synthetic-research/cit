@@ -288,9 +288,20 @@ The classes over $\emptyconf$ of such programmes are finitely many in each
 degree. By Proposition~\ref{prop:weights-decide}, their minimal
 interactions would differ in infinitely many entries, their parts over
 $\emptyconf$ in infinitely many degrees, and both programmes would need a
-minimal interaction of rank at least $2$; a programme with finitely many
-clauses can have infinitely many minimal interactions
-(Remark~\ref{one-partner:finite-programmes}). By
+minimal interaction of rank at least $2$; by
+Proposition~\ref{one-partner:exponential}, one of them would need more
+than exponentially many minimal interactions, of unbounded ranks, and a
+programme with finitely many clauses can have infinitely many minimal
+interactions (Remark~\ref{one-partner:finite-programmes}). Growth alone
+cannot rule such a pair out: the equations that equal weights impose on
+the differences of the numbers of minimal interactions have a nonzero
+solution that stays, in every size and rank, within the numbers of one
+programme with finitely many clauses
+(Proposition~\ref{one-partner:room}), so a negative answer must say which
+arrays of numbers such programmes realise. Adding a spine to every clause
+keeps both the equal weights and the equivalence, in both directions
+(Remark~\ref{one-partner:spines}), so a pair may be sought among
+programmes whose clauses all carry a spine. By
 Theorem~\ref{thm:one-partner}, with finitely many clauses, they cannot both
 be ground and one-partner on $H$, given enough symbols outside $H$.
 Searches by computer over hundreds of thousands of small ground programmes
@@ -315,16 +326,21 @@ The weights decide two classes of ground programmes with finitely many
 clauses (Proposition~\ref{one-partner:two-classes}). In the first, for one
 symbol $f \in H$ and one ground term $t$, each clause lists $f^+(t)$ and
 $f^-(t)$, each as many times as the other. In the second, each clause is
-empty, or has one positive and one negative literal on $H$, or lists
-$f^+(t)$, $f^-(t)$, $g^+(u)$ and $g^-(u)$, for two fixed literals
-$f^+(t)$ and $g^+(u)$ on $H$ with $(f, t) \neq (g, u)$; the programme $Y$
-of Example~\ref{one-partner:rings} is one of them. In both classes a
+empty, or has one positive and one negative literal on $H$, or lists four
+literals $f_1^+(t_1)$, $f_2^+(t_2)$, $g_1^-(u_1)$ and $g_2^-(u_2)$ on $H$,
+the same four for every such clause, not necessarily distinct; the
+programme must not be \emph{near-diagonal}, a condition on the two-literal
+clauses (Appendix~\ref{one-partner:weights}), and two programmes of the
+class may differ in their clauses with four literals. The programme $Y$ of
+Example~\ref{one-partner:rings} is one of them. In both classes a
 programme can have minimal interactions of unbounded rank, and of two
 ranks with one number of instances, so that
-Proposition~\ref{prop:weights-decide}(3b)--(3d) does not apply; the
-proofs are analytic. In general, beyond these classes and the cases of
-Proposition~\ref{prop:weights-decide}(3) and
-Theorem~\ref{thm:one-partner}, the question is open.
+Proposition~\ref{prop:weights-decide}(3b)--(3d) and
+Proposition~\ref{one-partner:exponential} do not apply; the proofs are
+analytic. The near-diagonal programmes are open, and so, beyond these
+classes and the cases of Propositions~\ref{prop:weights-decide}(3)
+and~\ref{one-partner:exponential} and Theorem~\ref{thm:one-partner}, is
+the question in general.
 
 \paragraph{Plain contexts.}
 All the contexts used above to tell programmes apart are plain.
@@ -379,27 +395,41 @@ context exactly when they require the same literals on $A$
 (Proposition~\ref{prop:obligations-equivalent}).
 Appendix~\ref{app:obligations} describes the classes of this equivalence by
 their bases, decides it over a finite set of symbols, and computes the
-basis of a finite set whose arguments are linear. What remains open is a
-finite description of the basis of a finite set of obligations over a
-finite set of symbols when the arguments are not linear: it is a decidable
-set (Proposition~\ref{prop:basis-membership}), and it can be infinite
-(Example~\ref{ex:infinite-basis}).
+basis of a finite set whose arguments are linear. Deciding the equivalence
+is $\mathrm{coNP}$-complete, already over one constant
+(Proposition~\ref{prop:hull-cost}), and deciding whether a literal lies in
+the basis is $\Pi_2^{\mathrm{p}}$-complete, already for linear arguments
+(Proposition~\ref{prop:basis-cost}). The basis is a decidable set
+(Proposition~\ref{prop:basis-membership}), and it can be infinite
+(Example~\ref{ex:infinite-basis}): already for two terms over one
+constant, whose infinite basis is described in full
+(Proposition~\ref{prop:whole-basis}), while sets with one term, of depth
+at most $1$, or with linear terms, have finite bases
+(Remark~\ref{rem:small-bases}). Finitely many terms with finitely many
+exceptions, or with disequations, describe no infinite basis
+(Remark~\ref{rem:finite-descriptions}). What remains open is a finite
+description of the basis in general, whether its finiteness is decidable,
+and a criterion for it read off the obligations.
 
 \paragraph{Public links.}
-Question~\ref{q:cycle} asks when a representation scheme that is
-compositional on sets can execute a live public link that lies only on
-cycles, in classes with no unlinked occurrence. Both outcomes occur
-(Section~\ref{sec:limits}): the identity wire $[\sy c^+, \sy c^-]$ is
-executed invisibly against every plain context in which $\sy c$ occurs only
-in the literals $\sy c^+$ and $\sy c^-$, and a plain context separates the
-swap wire. A natural guess, which we have neither made precise nor tested,
-is that such a link can be executed exactly when every path through the
-module acts on the context's terms as a direct link does. Under
-completeness, Theorem~\ref{thm:caps} separates on counts and weights every
-public link that is live under completeness, and on sets those for which
-an interaction as in its part~(1) exists and those that lie on a cycle of a
-class with an unlinked occurrence; which of the other public links a
-scheme that is compositional on sets can execute is open.
+A live public link can be executed on sets with labels and support
+exactly when it is transparent: every private class that a context can
+enter at a literal of $\Lambda$ leaves the plain residual $[c^-(x),
+c^+(x)]$, with one variable $x$; and a link that is live under
+completeness can be executed on sets exactly when the same holds for the
+private classes under completeness (Theorem~\ref{thm:transparent}). So the
+transparent wire $[\sy c^-(x), \sy c^+(x)]$ can be executed against every
+plain context, while the identity wire $[\sy c^+, \sy c^-]$, executed
+invisibly against plain contexts in which $\sy c$ occurs only in the
+literals $\sy c^+$ and $\sy c^-$, and the swap wire cannot. Transparency is
+undecidable for finite modules, and the modules whose live links are not
+executable can be listed by an algorithm
+(Theorem~\ref{thm:transparency-undecidable}). Open are the side with
+stubs, which executes every public link at once, when some public literal
+lies outside $\Lambda$, and the links that are not live, for which
+transparency is enough but not always necessary
+(Question~\ref{q:public-links}); and whether transparency is decidable
+when the private literals of the module are ground.
 
 \paragraph{Plain representations.}
 Plain contexts that may use enough fresh symbols tell programmes apart as

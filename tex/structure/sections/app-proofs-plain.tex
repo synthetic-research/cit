@@ -1144,8 +1144,9 @@ public link $\lambda$ such that every class with a link between
 occurrences of $\ell$ and $m$ has no unlinked occurrence, and every such
 link lies on a cycle. Such a link forces $P_{\Sym}$ to have infinitely many
 classes, by Fact~\ref{fact:covers}, and Theorem~\ref{thm:C1star} separates
-it on counts. On plain residuals, a plain context separates some such
-links, while others are executed invisibly against restricted contexts.
+it on counts. On plain residuals, Theorem~\ref{thm:transparent} decides;
+the two wires below are not transparent, and show what a restriction on
+the contexts changes.
 
 \emph{The identity wire is executed invisibly on sets, with labels and
 support.} Let $P := [\sy c^+, \sy c^-]$, with $\sy c$ public, and $\lambda$
@@ -1204,12 +1205,509 @@ only. The two are not variants, so the swap wire cannot be executed on
 sets, with stubs or with labels and support.
 % status: by hand, proof in the paper
 
-\begin{question}\label{q:cycle}
-Let $\lambda$ be a live public link such that every class with a link
-between occurrences of $\ell$ and $m$ has no unlinked occurrence, and every
-such link lies on a cycle. When can a representation scheme that is
-compositional on sets execute $\lambda$, with stubs or with labels and
-support?
+\paragraph{Proof of Theorem~\ref{thm:transparent}.}
+Let $\lambda = (\ell, m)$ be a public link of $P$, $c := \sym(\lambda)$
+and $\gamma$ a completion. For a plain context $T$ in which $h$ does not
+occur, let $U(T)$ be the set of interactions over $P + T$ accepted on
+$\Sym$ for $\gamma$. A link of such an interaction is \emph{cut} when it
+joins an occurrence of a literal of $\Lambda$ in a $P$-instance to an
+occurrence in a $T$-instance; the interaction is \emph{cut} when it has a
+cut link, and \emph{uncut} otherwise. Among the literals of $P$, a literal
+of $\Lambda$ is complementary only to literals of $\Lambda$, so in an uncut
+interaction it is linked only to literals of $\Lambda$.
+
+\begin{lemma}[Uncut interactions]\label{lem:uncut}
+For every plain context $T$ in which $h$ does not occur, the plain
+residuals of $(P^{\lambda,\mathrm{lab}} + T)_{\Sym}$ under structural
+maximality, and those of $(P^\lambda + T)^{\cp}_{\Sym}$ under
+completeness, are the plain residuals of the uncut interactions in
+$U(T)$. So $\lambda$ is executable on sets exactly when, for every such
+$T$, every plain residual of a cut interaction in $U(T)$ is one of an
+uncut interaction in $U(T)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $X$ be the programme $P^\lambda$ with its expressions and the literals
+of $\Lambda$ as obligations. Giving the symbol $h$ to the occurrences of
+literals of $\Lambda$ maps the uncut interactions over $P + T$ one to one
+onto the interactions over $P^\lambda + T$, with the same instances,
+links, equations and values: in an uncut interaction a literal of
+$\Lambda$ is linked only to one of $\Lambda$, and over $P^\lambda + T$ a
+literal on $h$ only to one on $h$, as $h$ does not occur in $T$. The map
+keeps acceptance on $\Sym$. Under completeness every literal is required
+on both sides. Under structural maximality, an occurrence of a literal of
+$\Lambda$ is required in $P + T$, having a partner in $\Lambda$, and its
+image in $X + T$, having a partner on $h$; any other occurrence holds an
+expression without the symbol $h$, whose partners among the expressions of
+$P + T$ are its partners among the expressions and obligations of $X + T$,
+since the obligations put the literals of $\Lambda$ back. So the uncut
+interactions in $U(T)$ have the plain residuals of $(X + T)_{\Sym}$ under
+structural maximality, and of $(P^\lambda + T)^{\cp}_{\Sym}$ under
+completeness. It remains to see that $P^{\lambda,\mathrm{lab}} + T$ has
+the plain residuals of $X + T$. The obligations of $X$ that are not
+expressions of $P^\lambda$ have the symbol $c$, so they change no
+requirement on $H \cup \{h\}$, and the residual programme of $X$ on $H
+\cup \{h\}$ is that of $P^\lambda$ with more obligations. As in the proof
+of Theorem~\ref{thm:B2}, pruning its obligations to its labels, the public
+literals of $P^\lambda$ and the literals of $\Lambda$, that is, to its
+labels and the public literals of $P$, changes no interaction against $T$
+(Proposition~\ref{prop:private-execution} and Lemma~\ref{lem:pruning}),
+and forgetting its groups keeps the plain residuals
+(Theorem~\ref{thm:forgetting}(1)); the result is
+$P^{\lambda,\mathrm{lab}}$.
+\end{proof}
+
+In an interaction $G \in U(T)$, a \emph{passage} is a set of $P$-instances
+that is connected by the links on $H$ and the links between occurrences of
+literals of $\Lambda$, is maximal for this, and contains an end of a cut
+link.
+
+\begin{lemma}[Passages]\label{lem:passages}
+Let $\lambda$ be transparent for $\gamma$, $T$ a plain context in which
+$h$ does not occur, and $D$ a passage of an interaction $G \in U(T)$.
+Then $D$ consists of blocks $\beta_1, \ldots, \beta_k$ of $G$
+(Definition~\ref{def:blocks}, with $A := H$), $k \geq 1$, each an
+interaction of a private class with a transparent wire as plain residual.
+The occurrence of $\beta_i$ on $c$ of sign $+$ that is unlinked in
+$\beta_i$ is linked to that of $\beta_{i+1}$ of sign $-$; the one of
+$\beta_1$ of sign $-$ and the one of $\beta_k$ of sign $+$ are linked to
+occurrences in $T$-instances; and no other link of $G$ leaves $D$. Under a
+principal unifier of the equations of $D$, the values at these last two
+occurrences are $c^-(x)$ and $c^+(x)$ for one variable $x$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A block $\beta$ of $G$ is an interaction of a private class: it is
+connected, its equations are among those of $G$, and it is complete on
+$H$, since an occurrence of a literal on $H$ that is required in $P$ is
+required in $P + T$, hence linked in $G$, on $H$, and so to a $P$-instance,
+as $T$ has no literal on $H$, inside $\beta$. Each block of $D$ has an
+occurrence of a literal of $\Lambda$, since the blocks of $D$ are joined
+by links between such occurrences, and $D$ contains the end of a cut link.
+So its plain residual is a transparent wire: it has exactly two
+occurrences unlinked in it, with values $c^-(x)$ and $c^+(x)$. Both hold
+literals of $\Lambda$. One does, since a literal of $\Lambda$ has the
+public symbol $c$ and is unlinked in $\beta$; and the value at the other
+is complementary to the value at the first, so the two literals are
+complementary (Fact~\ref{fact:descent}). In $G$ both occurrences are
+required, having partners in $\Lambda$, hence linked, either to an
+occurrence of a literal of $\Lambda$ in a $P$-instance, which then lies in
+$D$, or to a $T$-instance. So each block of $D$ is joined to at most two
+others, and $D$, being connected, is a path or a cycle of blocks; it is a
+path, as it contains the end of a cut link, and its two free ends are
+linked to $T$-instances. A link joins literals of opposite signs, which
+orders the path as stated. Solving the equations of each block first
+(Fact~\ref{fact:staged-unification}) leaves the equations $x_i \eqd
+x_{i+1}$ of the links between consecutive blocks, so one variable remains
+at the two ends.
+\end{proof}
+
+\emph{Sufficiency.} Let $\lambda$ be transparent for $\gamma$, and $G \in
+U(T)$ cut, with passages $D_1, \ldots, D_n$. By
+Lemma~\ref{lem:passages}, the two free ends of $D_j$ are linked to
+occurrences $t^+_j$ and $t^-_j$ in $T$-instances, with expressions
+$c^+(u_j)$ and $c^-(v_j)$. Let $G'$ be $G$ without the instances of the
+passages and their links, and with a link between $t^+_j$ and $t^-_j$ for
+each $j$. Every cut link has an end in a passage, so $G'$ is uncut. The
+variables of the passages are distinct from each other and from those of
+the rest. With principal unifiers of the equations of the passages,
+applied first (Fact~\ref{fact:staged-unification}), the equations of $G$
+become those of the rest, $E_0$, together with $u_j \eqd x_j$ and $x_j
+\eqd v_j$, while those of $G'$ are $E_0$ together with $u_j \eqd v_j$; the
+variables $x_j$ are distinct and occur nowhere else. So $G$ is solvable
+exactly when $G'$ is, and if $\sigma$ is a principal unifier of the
+equations of $G'$, then $\sigma$ with $x_j \mapsto u_j\sigma$ added is one
+of the second system. The occurrences unlinked in $G$ are those unlinked
+in $G'$, since a passage has no unlinked occurrence, and they hold
+expressions without variables of the passages; so their values agree, and
+$G$ and $G'$ have the same plain residual. The new links are admissible,
+as $u_j\sigma = v_j\sigma$ makes $c^+(u_j)$ and $c^-(v_j)$ complementary
+(Fact~\ref{fact:descent}). $G'$ is connected, since a passage meets the
+rest of $G$ only at its two ends, so a path of $G$ through it can use the
+new link instead. And $G'$ is complete on $\Sym$: its occurrences are
+occurrences of $G$, with the same expressions in the same programme, and
+those that $G$ links to a passage, $t^+_j$ and $t^-_j$, are linked. By
+Lemma~\ref{lem:uncut}, $\lambda$ is executable on sets.
+
+\emph{Necessity.} The \emph{generic probes} on $c$ are the clauses
+$[c^+(z), \sy m(z)]$ and $[c^-(w), \sy n(w)]$, with fresh term
+constructors $\sy m$ and $\sy n$; a literal with a variable as argument is
+complementary to every literal on the same symbol with the opposite sign.
+
+\begin{lemma}[Generic probes]\label{lem:generic-probes}
+Let $\lambda$ be executable on sets for $\gamma$, or, under structural
+maximality, executable on sets with stubs.
+\begin{enumerate}
+\item If a class of $P^\gamma_{\Sym}$ has no unlinked occurrence and has a
+  link between occurrences of literals of $\Lambda$ that lies on a cycle,
+  the two literals of that link have variables as arguments, and every
+  literal of $P$ on $c$ lies in $\Lambda$.
+\item If every literal of $P$ on $c$ lies in $\Lambda$, $\lambda$ is
+  transparent for $\gamma$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+On the side with stubs, against a context $T$ in which $g$ does not occur,
+no accepted interaction contains a stub (Theorem~\ref{thm:stubs}), and the
+literals of the lists of $r((P^\lambda)_{\Sym})$ are values at unlinked
+occurrences whose expressions are literals of $P$ outside $\Lambda$
+without a partner in $P$.
+
+(1) Let $\delta$ represent the class, and let the link join occurrences
+$o^-$ and $o^+$ of literals $c^-(e^-)$ and $c^+(e^+)$ of $\Lambda$.
+Without that link, $\delta$ is still connected, and solvable; let
+$\theta'$ be a principal unifier of its equations, and $a := e^-\theta'$
+and $b := e^+\theta'$, read in the instances of $o^-$ and $o^+$. As
+$\delta$ is solvable, $a$ and $b$ unify
+(Fact~\ref{fact:staged-unification}). Let $T$ be the two generic probes,
+and $\delta^+$ be $\delta$ without that link, with an instance of $[c^+(z),
+\sy m(z)]$ linked at $o^-$ and one of $[c^-(w), \sy n(w)]$ at $o^+$. Its
+links are admissible; it is connected, solved by $\theta'$ with $z \mapsto
+a$ and $w \mapsto b$, and complete on $\Sym$, as every other occurrence
+that holds a literal is linked. So $\delta^+ \in U(T)$, with the plain
+residual $[\sy m(a), \sy n(b)]$, and some interaction $G$, uncut in $U(T)$
+(Lemma~\ref{lem:uncut}) or accepted over $P^{\lambda,\mathrm{stub}} + T$,
+has a renaming of it as plain residual. As $\sy m$ and $\sy n$ occur only
+in $T$, and terms are never linked, $G$ has exactly one instance of each
+probe, and its other occurrences are all linked. Suppose that $c^+(z)$ is
+linked to a literal $c^-(u)$ of a $P$-instance, or of a list of
+$r((P^\lambda)_{\Sym})$. With $\theta$ a principal unifier of the
+equations of $G$, $\rho$ a renaming with $\sy m(z\theta)\rho = \sy m(a)$
+and $\sy n(w\theta)\rho = \sy n(b)$, and $\sigma$ a unifier of $a$ and
+$b$, we get $u\theta\rho\sigma = a\sigma = b\sigma = e^+\theta'\sigma$, so
+$c^-(u)$ is complementary to $c^+(e^+)$. In the first case $c^-(u)$ lies
+in $\Lambda$ and $G$ is cut; in the second the expression behind the
+value $c^-(u)$ is complementary to $c^+(e^+)$ as well
+(Fact~\ref{fact:descent}), and has a partner in $P$. Both are excluded, so
+the two probes are linked to each other, and $G$, being connected, is
+that pair, with the plain residual $[\sy m(z), \sy n(z)]$. A renaming that
+maps it to $[\sy m(a), \sy n(b)]$ makes $a$ and $b$ one variable. As $a =
+e^-\theta'$, $e^-$ is a variable, and so is $e^+$. Then every literal of
+$P$ on $c$ is complementary to $c^-(e^-)$ or to $c^+(e^+)$, and lies in
+$\Lambda$.
+
+(2) Let $\beta$ represent a private class with an occurrence of a literal
+of $\Lambda$. Its occurrences unlinked in it hold literals on $c$, at least
+one, as $c$ is public, all in $\Lambda$; public literals on other symbols,
+at a set $O$ of occurrences; under structural maximality, private literals
+without a partner in $P$; and terms. Let $T$ have, for each occurrence $o$
+of $\beta$ unlinked in it with a literal on $c$ of sign $s$, the clause
+$[c^{-s}(z_o), \sy m_o(z_o)]$, and for each $o \in O$ the marked cap
+$[v'_o, f_o]$ of $o$, with distinct fresh term constructors $\sy m_o$ and
+constants $f_o$. Let $\beta^+$ be $\beta$ with an instance of each linked
+at its occurrence. As in the proof of Theorem~\ref{thm:caps}(1),
+$\beta^+$ is admissible and solvable; it is complete on $\Sym$, as its
+unlinked occurrences hold private literals without a partner in $P + T$,
+since $T$ has no literal on $H$, or terms. So $\beta^+ \in U(T)$; its
+plain residual lists one term $\sy m_o(\cdot)$ or $f_o$ for each clause of
+$T$, and the values at the other occurrences of $\beta$ unlinked in it.
+Some interaction $G$, uncut in $U(T)$ or accepted over
+$P^{\lambda,\mathrm{stub}} + T$, has a renaming of it as plain residual,
+so $G$ has exactly one instance of each clause of $T$. The literal
+$c^{-s}(z_o)$ is complementary to the literal of $\Lambda$ at $o$, which
+lies in $P$ and has a stub, so it is required, and linked in $G$: not to a
+$P$-instance, whose literals on $c$ lie in $\Lambda$, as $G$ is uncut; nor
+to a list of $r((P^\lambda)_{\Sym})$, which has no literal on $c$, as
+every literal on $c$ has a partner; nor to a cap, which is not on $c$. So
+it is linked to another such clause of $T$, and these two clauses, with
+one literal each, form $G$. Then $T$ has exactly two clauses, both of this
+kind, and the plain residual of $\beta^+$ is a renaming of $[\sy m_o(z),
+\sy m_{o'}(z)]$: $\beta$ has exactly two occurrences unlinked in it, $o$
+and $o'$, with literals on $c$ of opposite signs and the same variable as
+argument in its plain residual, which is a transparent wire.
+\end{proof}
+
+\emph{Proof of the theorem.} Part~(4) is the sufficiency above and
+Lemma~\ref{lem:generic-probes}(2). For~(1), let $\lambda$ be live and
+executable on sets, and $\kappa$ a class of $P_{\Sym}$ that links an
+occurrence of $\ell$ to one of $m$. If that link were a bridge of
+$\delta_\kappa$, Theorem~\ref{thm:C1prime}, with $P^{\lambda,\mathrm{lab}}$
+in place of $P^{\lambda,\mathrm{stub}}$ (Theorem~\ref{thm:C1star}), would
+separate the plain residuals; so it lies on a cycle, and then, by
+Theorem~\ref{thm:C1star}, $\delta_\kappa$ has no unlinked occurrence.
+Lemma~\ref{lem:generic-probes} gives transparency, and the claims of~(3)
+on $\ell$, $m$ and the literals on $c$. For~(2), let $\kappa$ be a class
+of $P^{\cp}_{H \cup \{c\}}$ that links an occurrence of $\ell$ to one of
+$m$. If that link were a bridge, the part $\delta_\ell$ would be an
+interaction as in Theorem~\ref{thm:caps}(1), which separates the plain
+residuals; if it lies on a cycle and $\delta_\kappa$ has an unlinked
+occurrence, Theorem~\ref{thm:caps}(2) separates them. So $\delta_\kappa$
+has no unlinked occurrence, $\kappa$ is a class of $P^{\cp}_{\Sym}$, and
+Lemma~\ref{lem:generic-probes} applies as before. For the rest of~(3), let
+$\kappa$ be a class of $P^\gamma_{\Sym}$ with an occurrence of a literal on
+$c$. Its blocks (Definition~\ref{def:blocks}, with $A := H$ and no
+$Q$-instance) are interactions of private classes, as in the proof of
+Lemma~\ref{lem:passages}, and those with a literal on $c$, which lies in
+$\Lambda$, have transparent wires as plain residuals. Their two unlinked
+occurrences hold literals of $\Lambda$, which are required, hence linked,
+to occurrences of the same kind; so these blocks form cycles, with nothing
+else attached, as they have no other unlinked occurrence. As $\kappa$ is
+connected, it is one such cycle, with no unlinked occurrence.
+
+\begin{example}[Equal arguments are not enough]\label{ex:equal-arguments}
+Let
+\begin{leftdisplay}
+&P := [\sy c^-(\sy f(x)), \sy b^+(x)] + [\sy b^-(y), \sy c^+(\sy f(y))],
+\end{leftdisplay}
+with $\sy b$ private, $\sy c$ public and $\sy f$ a unary term
+constructor, and $\lambda$ the link between its two literals on $\sy c$.
+Its private class links the two clauses, with the plain residual $[\sy
+c^-(\sy f(x)), \sy c^+(\sy f(x))]$: equal arguments at the two ends, but
+not a transparent wire. The classes of $P_{\Sym}$ are the cycles of copies
+of it, with no unlinked occurrence, so $\lambda$ is live, and by
+Theorem~\ref{thm:transparent} it is not executable on sets. Against the
+generic probes, the union has the plain residual $[\sy m(\sy f(x)), \sy
+n(\sy f(x))]$, from one copy linked to both probes, while an uncut
+interaction can only link the probes to each other, with the plain
+residual $[\sy m(z), \sy n(z)]$. Probes that copy values of $P$, as in
+Lemma~\ref{lem:probes}, do not see the difference: against $[\sy c^+(\sy
+f(z)), \sy m(z)] + [\sy c^-(\sy f(w)), \sy n(w)]$, a chain of $k \geq 0$
+copies between the two probes gives $[\sy m(z), \sy n(z)]$ for every $k$,
+as the direct link does. The module acts as a direct link on every context
+whose arguments on $\sy c$ have the form $\sy f(t)$.
+\end{example}
+% status: by hand, proof in the paper
+
+\paragraph{Stubs.}
+\begin{remark}[Stubs execute every public link]\label{rem:stubs-every-link}
+Under structural maximality, $P$ and $P^\lambda$ have the same accepted
+interactions on $\Sym$, with the same values (the paragraph after
+Definition~\ref{def:executed-links}), and no plain residual of $P_{\Sym}$
+contains a literal of $\Lambda$, which has a partner and is linked. So
+$r((P^\lambda)_{\Sym}) = r(P_{\Sym})$, and $P^{\lambda,\mathrm{stub}} =
+r(P_{\Sym}) + \Stub(P)$ is the same for every public link $\lambda$ of
+$P$: executing one public link with stubs executes all of them, and a
+context that separates one of them with stubs separates them all.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proposition}[Transparency with stubs]\label{prop:stubs-transparent}
+Under structural maximality, let $\lambda$ be a live public link of $P$.
+\begin{enumerate}
+\item If $\lambda$ is executable on sets with stubs, it is transparent.
+\item If $\lambda$ is transparent and every public literal of $P$ lies in
+  $\Lambda$, it is executable on sets with stubs.
+\item For $P := [\sy c^-(x), \sy c^+(x)] + [\sy e^+, \sy e^-]$, with $\sy
+  c$ and $\sy e$ public, and $\lambda$ the link of its first clause,
+  $\lambda$ is transparent and executable on sets, but not executable on
+  sets with stubs.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Theorems~\ref{thm:C1prime} and~\ref{thm:C1star} separate, with stubs,
+a live public link that is a bridge of a class, or lies on a cycle of a
+class with an unlinked occurrence; so, as in the proof of
+Theorem~\ref{thm:transparent}, Lemma~\ref{lem:generic-probes} applies.
+(2) Let $T$ be a plain context in which neither $h$ nor $g$ occurs. As
+every public literal of $P$ lies in $\Lambda$, a $P$-instance can be
+joined to a $T$-instance only by a cut link, so the uncut interactions in
+$U(T)$ are over $P$ alone or over $T$ alone. Those over $P$ alone are the
+representatives of the classes of $P_{\Sym}$: an occurrence that a context
+could make required holds a public literal, which lies in $\Lambda$ and is
+already required. In $P_{\Sym}$ every public literal is linked, so the
+lists of $r(P_{\Sym})$ hold private literals without a partner, and terms.
+On the side with stubs, no accepted interaction contains a stub
+(Theorem~\ref{thm:stubs}). The literals of these lists are private, so no
+literal of $T$ or of a stub is complementary to them, and none is
+complementary to another (Corollary~\ref{cor:exposed}); so none is
+required. A literal of $T$ has a partner among the literals of the stubs,
+which are the public literals of $P$, exactly when it has one in $P$. So
+the
+classes over $P^{\lambda,\mathrm{stub}} + T$ are the lists of
+$r(P_{\Sym})$ alone and the classes over $T$ alone that are accepted in
+$P + T$, and they have the plain residuals of the uncut interactions in
+$U(T)$, which, $\lambda$ being transparent, are all the plain residuals of
+$(P + T)_{\Sym}$, by the sufficiency above. (3) The private classes are
+the instances of the clauses alone, as $P$ has no private literal, and the
+one with a literal of $\Lambda$, the first, is a transparent wire; the
+first clause with its two literals linked to each other makes $\lambda$
+live. So $\lambda$ is executable on sets, by
+Theorem~\ref{thm:transparent}. The classes of $P_{\Sym}$ are the cycles of
+copies of either clause, so $P^{\lambda,\mathrm{stub}} = r(P_{\Sym}) +
+\Stub(P)$ has only empty lists besides the stubs. Against $T := [\sy
+e^+(x), \sy m(x)] + [\sy e^-(y), \sy n(y)]$, the union has the plain
+residual $[\sy m(\nil), \sy n(\nil)]$, from the second clause linked to
+both clauses of $T$, while on the side with stubs the literals of $T$,
+required, can only be linked to each other, with the plain residual $[\sy
+m(x), \sy n(x)]$.
+\end{proof}
+
+\paragraph{Links that are not live.}
+\begin{proposition}[A dead link with a twin]\label{prop:twin}
+Let $\sy p$ and $\sy k$ be private, $\sy c$ public, $\sy a$ and $\sy b$
+constants,
+\begin{leftdisplay}
+&P^{\mathrm{tw}} := [\sy c^-(x), \sy p^+(x)] + [\sy p^-(\sy b)] + [\sy
+  c^+(\sy a), \sy k^-, \sy k^+, \sy k^+] + [\sy c^-(\sy b)],
+\end{leftdisplay}
+and $\lambda := (\sy c^+(\sy a), \sy c^-(x))$. Then $\lambda$ is neither
+live nor live under completeness; for either completion it is not
+transparent, but is executable on sets; under structural maximality it is
+executable on sets with stubs; and under completeness no interaction
+$\delta$ as in Theorem~\ref{thm:caps}(1) exists, whichever end is $\ell$.
+So the hypothesis on the class cannot be dropped from
+Lemma~\ref{lem:generic-probes}(1), nor the hypothesis on the literals on
+$\sy c$ from Lemma~\ref{lem:generic-probes}(2).
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Here $\Lambda = \{\sy c^+(\sy a), \sy c^-(x)\}$, as $\sy c^-(\sy b)$ is
+not complementary to $\sy c^+(\sy a)$. In an interaction accepted on a set
+of symbols that contains $\sy k$, under either completion, the literals on
+$\sy k$ are required, as each has a partner, and $n$ instances of the
+third clause would link $2n$ occurrences of $\sy k^+$ to $n$ of $\sy k^-$,
+so $n = 0$, as in Lemma~\ref{lem:stuck}. So no class contains $\sy c^+(\sy
+a)$, and $\lambda$ is not live under either completion. The literal $\sy
+p^+(x)$ is required, and its only partner is $\sy p^-(\sy b)$, which is
+required too; so the first two clauses occur only in copies of the private
+class $\beta := [\sy c^-(x), \sy p^+(x)] \lk{\sy p} [\sy p^-(\sy b)]$,
+whose plain residual $[\sy c^-(\sy b)]$ is not a transparent wire. Let $T$
+be a plain context in which $h$ does not occur, and $G \in U(T)$ cut. In
+$G$ the literal $\sy c^-(x)$ of a copy of $\beta$ is required, and its
+only partner in $P$ is the dead $\sy c^+(\sy a)$, so it is linked by a cut
+link to an occurrence $t$ in a $T$-instance, with an expression $\sy
+c^+(u)$. Replace each copy of $\beta$ by an instance of $[\sy c^-(\sy b)]$
+linked to its $t$. The new link is admissible, as $u$ and $\sy b$ unify;
+the equations are those of $G$ with $x \eqd \sy b$ solved; the copy had
+no unlinked occurrence, and no link to the rest but the one at $t$; and
+the requirements are those of $P + T$. So the result is an uncut interaction in $U(T)$, with
+the plain residual of $G$, and $\lambda$ is executable on sets
+(Lemma~\ref{lem:uncut}). With stubs, $P_{\Sym}$ has one class, $[\sy
+c^-(\sy b)]$ alone, whose literal has no partner, as $\beta$ lies in no
+class; against $T$ the stubs are dead, so the classes over
+$P^{\lambda,\mathrm{stub}} + T$ are interactions over copies of $[\sy
+c^-(\sy b)]$ and $T$, with the requirements of $P + T$, as the stubs hold
+the public literals of $P$; these are the uncut interactions in $U(T)$,
+which contain no copy of $\beta$. Under completeness, an interaction
+$\delta$ as in Theorem~\ref{thm:caps}(1) cannot contain the third clause,
+so it cannot contain $[\sy c^-(\sy b)]$, whose literal on $\sy c$ would
+have to be linked to $\sy c^+(\sy a)$; with $\ell = \sy c^-(x)$ it is then
+a copy of $\beta$, whose value $\sy c^-(\sy b)$ is not complementary to $m
+= \sy c^+(\sy a)$, and with $\ell = \sy c^+(\sy a)$ it would contain the
+third clause. Last, $\lambda$ is executable on sets, while
+$P^{\mathrm{tw}}$ has no class as in Lemma~\ref{lem:generic-probes}(1),
+has the literal $\sy c^-(\sy b)$ on $\sy c$ outside $\Lambda$, and is not
+transparent.
+\end{proof}
+
+\paragraph{Deciding transparency.}
+For a word $w = w_1 \cdots w_j$ over the constants $\sy 0$ and $\sy 1$,
+and a term $t$, let $w \cdot t := (w_1, (w_2, \ldots (w_j, t)))$. The
+\emph{correspondence problem} asks, for pairs $(u_1, v_1), \ldots, (u_n,
+v_n)$ of nonempty words over $\sy 0$ and $\sy 1$, whether some nonempty
+sequence $i_1, \ldots, i_k$ has $u_{i_1} \cdots u_{i_k} = v_{i_1} \cdots
+v_{i_k}$. No algorithm decides it.
+
+\begin{theorem}[Transparency is undecidable]\label{thm:transparency-undecidable}
+\leavevmode
+\begin{enumerate}
+\item No algorithm decides, for a finite plain module $P$ and a public link
+  $\lambda$ of $P$ that is live, and live under completeness, whether
+  $\lambda$ is executable on sets, for either completion, or executable on
+  sets with stubs. This remains so when every class of $P_{\Sym}$, and of
+  $P^{\cp}_{H \cup \{\sym(\lambda)\}}$, that links an occurrence of $\ell$
+  to one of $m$ has no unlinked occurrence, and every such link lies on a
+  cycle.
+\item For either completion, the finite plain modules with a public link,
+  live for that completion, that is not executable on sets can be listed
+  by an algorithm.
+\item When $P$ has no private literal, or each clause of $P$ has at most
+  one, transparency is decidable, and so, for live links, is
+  executability on sets.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; it uses the undecidability of the
+% correspondence problem
+
+\begin{proof}
+(1) For pairs $(u_1, v_1), \ldots, (u_n, v_n)$ as above, let $\sy c$ be
+public, $\sy q$, $\sy r_0$, $\sy r$ and $\sy k$ private, $\sy a$ and $\sy
+e$ constants, and
+\begin{leftdisplay}
+W &:= [\sy c^-(x), \sy c^+(x)], &\qquad Q &:= [\sy c^-(x), \sy c^+(\sy a),
+  \sy q^+],\\
+S &:= [\sy q^-, \sy r_0^+(y, y)], &\qquad E &:= [\sy r^-(\sy e, \sy e)],\\
+F_i &:= [\sy r_0^-(u_i \cdot y, v_i \cdot z), \sy r^+(y, z)], &\qquad G_i
+  &:= [\sy r^-(u_i \cdot y, v_i \cdot z), \sy r^+(y, z)],\\
+K &:= [\sy r_0^-(y, z), \sy k^-, \sy k^+, \sy k^+],
+\end{leftdisplay}
+$P := W + Q + S + E + K + \sum_i (F_i + G_i)$, and $\lambda$ the link
+between the two literals of $W$. As in the proof of
+Proposition~\ref{prop:twin}, no interaction accepted on a set that
+contains $\sy k$ contains $K$, under either completion; but $K$ gives $\sy
+r_0^+(y, y)$ a partner, so this literal of $S$ is required, and linked to
+the literal $\sy r_0^-$ of some $F_i$. The literals on $\sy c$ all lie in
+$\Lambda$, as those of $W$ have variables as arguments.
+
+The private classes with a literal on $\sy c$, under either completion,
+are these. $W$ has no private literal, so it is one, with a transparent
+wire as plain residual. In one that contains $Q$, the literal $\sy q^+$ is
+linked to the $\sy q^-$ of an instance of $S$, whose literal $\sy r_0^+$ is
+linked to an instance of some $F_{i_1}$; every literal $\sy r^+$ is
+required, having the partner $\sy r^-(\sy e, \sy e)$, and so is every
+literal $\sy r^-$ of some $G_i$, having a partner $\sy r^+$; and each $F_i$
+and $G_i$ has one literal $\sy r^+$ and one negative literal on $\sy r_0$
+or $\sy r$, while $E$ has one literal $\sy r^-$. So the class is a path
+$Q, S, F_{i_1}, G_{i_2}, \ldots, G_{i_k}, E$, with $k \geq 1$, whose
+literals on $\sy c$ are unlinked. Its equations give $y = u_{i_1} \cdots
+u_{i_k} \cdot \sy e = v_{i_1} \cdots v_{i_k} \cdot \sy e$ for the variable
+$y$ of $S$, so it is solvable exactly when $i_1, \ldots, i_k$ solves the
+problem, and its plain residual $[\sy c^-(x), \sy c^+(\sy a)]$ is not a
+transparent wire. So $\lambda$ is transparent, for either completion,
+exactly when the problem has no solution.
+
+The class of one instance of $W$, with its two literals linked, makes
+$\lambda$ live, and live under completeness. In an interaction accepted on
+a set that contains $\sy c$ and the private symbols, every literal on $\sy
+c$ is required, having a partner; $W$ and $Q$ have one literal on $\sy c$
+of each sign, so the links on $\sy c$ form cycles, and the paths above,
+which have no unlinked occurrence, hang from the instances of $Q$. So every
+such class with a literal on $\sy c$ is one cycle with paths attached, has
+no unlinked occurrence, and has its links on $\sy c$ on its cycle. As $\sy
+c$ is the only public symbol and its literals lie in $\Lambda$,
+Theorem~\ref{thm:transparent} and
+Proposition~\ref{prop:stubs-transparent} make $\lambda$ executable on sets,
+for either completion, and with stubs, exactly when it is transparent,
+that is, when the problem has no solution.
+
+(2) For a finite plain module, whether a finite interaction is accepted on
+$H$, or on $\Sym$, is decidable, by unification and by comparing its
+literals with the finitely many literals of $P$; and transparency fails
+exactly when some finite interaction of a private class has an occurrence
+of a literal of $\Lambda$ and a plain residual that is not a transparent
+wire, while liveness is witnessed by a finite accepted interaction.
+Listing the finite interactions over each module therefore lists the
+modules with a live link that is not transparent, and these are, by
+Theorem~\ref{thm:transparent}, those with a live link that is not
+executable on sets.
+
+(3) Without private literals, the private classes are the instances of the
+clauses alone, and transparency asks that each clause with a literal of
+$\Lambda$ be a transparent wire. With at most one private literal in each
+clause, an interaction of a private class has at most two instances, and
+the candidates are finitely many.
+\end{proof}
+
+\begin{question}\label{q:public-links}
+\begin{enumerate}
+\item Under structural maximality, when is a live public link $\lambda$
+  executable on sets with stubs, if some public literal of $P$ lies
+  outside $\Lambda$? By Remark~\ref{rem:stubs-every-link}, this asks when
+  $r(P_{\Sym}) + \Stub(P)$ keeps the plain residuals of $P$ against every
+  plain context in which $g$ does not occur.
+\item For either completion, when is a public link $\lambda$ that is not
+  live for it, and, under completeness, for which no interaction $\delta$
+  as in Theorem~\ref{thm:caps}(1) exists, executable on sets, if some
+  literal of $P$ on $\sym(\lambda)$ lies outside $\Lambda$, as in
+  Proposition~\ref{prop:twin}?
+\end{enumerate}
 \end{question}
 % status: open
 
@@ -1399,3 +1897,103 @@ g^-]$ of the list's own literal $\sy c^+(y)$ does not make $\sy c^+(\sy 0)$
 required, and $[\sy c^+(\sy 0)]$ is still a class against $[\sy c^-(\sy
 1)]$.
 % status: by hand, proof in the paper
+
+\paragraph{Links of plain representations.}
+Representing on sets, links of plain programmes and plain residuals
+witnessed for $R$ are those of Section~\ref{plain:limits}, under
+structural maximality.
+
+\begin{lemma}[Signs]\label{lem:signs}
+Let $R$ represent $P$ on sets, and $e^s(t)$ be a literal of $R$ on a
+public symbol $e$. Then $P$ has a literal on $e$ of sign $s$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Suppose not, and let $T := [e^{-s}(z), f]$, with a fresh constant $f$. No
+literal of $P + T$ is complementary to $e^{-s}(z)$, so $T$ alone is a class
+of $(P + T)_{\Sym}$, with the plain residual $[e^{-s}(z), f]$. In $R + T$
+the literal $e^{-s}(z)$ is complementary to $e^s(t)$, hence required, and
+linked in every accepted interaction that contains an instance of $T$. A
+plain residual of $(R + T)_{\Sym}$ that is a renaming of $[e^{-s}(z), f]$
+comes from such an interaction, with one instance of $T$, as $f$ occurs
+only there, and has one more unlinked occurrence, whose value is
+$e^{-s}(z')$ for a variable $z'$. Its expression has that value as an
+instance, so it is $e^{-s}(z'')$ for a variable $z''$; it is complementary
+to $e^s(t)$, hence required, and cannot be unlinked.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:private-links}.} By
+Lemma~\ref{lem:signs}, the literals of $R$ on a public symbol all have the
+sign of those of $P$, so no two of them are complementary, and $R$ has no
+link on a public symbol. The rest is Proposition~\ref{prop:LB}(1), whose
+hypotheses hold for a plain residual witnessed for $R$, with the empty
+context for the first; a class of $R_{\Sym}$ is an accepted interaction
+over $R$ and the empty context.
+
+\begin{lemma}[One link]\label{lem:one-link}
+Let $R$ be a plain programme with exactly one link, between position $r$
+of its clause $C$ and position $s$ of its clause $C'$, and let $C$ have
+$d$ positions. If $C$ and $C'$ are distinct, every accepted interaction
+over $R$ on $\Sym$ with a link is a pair of an instance of $C$ linked at
+$r$ to one of $C'$ at $s$. If they are the same clause, it is a cycle of
+$k \geq 1$ instances of $C$, each linked at $s$ to the next at $r$, and
+its plain residual has $k(d - 2)$ entries. So $R_{\Sym}$ has at most
+one class with a link if $C \neq C'$, and, if $C = C'$ and $d \neq 2$, at
+most one with a link and $n$ entries in its plain residual, for each $n$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every link of an interaction over $R$ joins an occurrence at position $r$
+of an instance of $C$ to one at position $s$ of an instance of $C'$, and
+the literals at these positions are required, being complementary. A
+connected interaction with a link has only instances of $C$ and $C'$. If
+$C \neq C'$, each instance has one occurrence that can be linked, so the
+interaction is one link between two instances. If $C = C'$, the two
+occurrences of each instance at $r$ and $s$ are linked, so the interaction
+is a cycle, and each length $k$ gives one interaction up to isomorphism,
+with $k(d - 2)$ unlinked occurrences.
+\end{proof}
+
+\emph{Proof of Proposition~\ref{prop:how-many-links}.} (1) Let $C_1 \neq
+C_2$ be the two plain residuals. By Proposition~\ref{prop:LB}(1),
+$R_{\Sym}$ has classes with the plain residuals $C_1$ and $C_2$, and both
+have links, so $R$ has a link. If it had only one,
+Lemma~\ref{lem:one-link} would leave at most one class with a link for
+each number of entries, unless that link joins two positions of a clause
+with exactly two positions; but then every class with a link has the
+empty plain residual, and $C_1 = C_2 = \emptyconf$.
+
+(2) The links of $P^{\mathrm{ch}}$ join $\sy h^+(\sy 0)$ to $\sy h^-(x)$
+and to $\sy h^-(y)$, and $\sy h^+(\sy s(x))$ to $\sy h^-(x)$ and to $\sy
+h^-(y)$; the literal $\sy c^+(y)$ has no partner. Every literal on $\sy h$
+is required, and an instance has at most two of them, so an accepted
+interaction is a path or a cycle of instances. A cycle consists of
+instances of the middle clause and forces $x \eqd \sy s^k(x)$ for some $k
+\geq 1$, which has no solution; a path runs from an instance of $[\sy
+h^+(\sy 0)]$ through $k \geq 0$ instances of the middle clause to one of
+the last clause, and has the plain residual $[\sy c^+(\sy s^k(\sy 0))]$.
+Each path is a tree, and one class. Against $[\sy c^-(\sy 1)]$, the literal
+$\sy c^+(y)$ is required, and linked to $\sy c^-(\sy 1)$, which forces $y
+\eqd \sy 1$ against $y \eqd \sy s^k(\sy 0)$, and $\sy c^-(\sy 1)$ is
+required as well; so no class remains, and $\sy c^-(\sy 1)$ is
+complementary to no $\sy c^+(\sy s^k(\sy 0))$.
+
+\emph{The example after Proposition~\ref{prop:how-many-links}.} Let $P_2$
+be the sum of $[\sy a^+(x), \sy b^+(x)] + [\sy b^-(\sy 0)] + [\sy a^-(y),
+\sy c^+(y)]$ and $[\sy a'^+(x), \sy b'^+(x)] + [\sy b'^-(\sy 1)] + [\sy
+a'^-(y), \sy c^+(y)]$, with $\sy a$, $\sy b$, $\sy a'$ and $\sy b'$
+private, and $R_2 := [\sy h^-(y), \sy c^+(y)] + [\sy h^+(\sy 0)] + [\sy
+h^+(\sy 1)]$. As in the proof of Proposition~\ref{prop:variables}, each
+copy has one class on its private symbols, which links its three clauses,
+and each copy is left with no class against $[\sy c^-(\sy 2)]$; so the
+plain residuals $[\sy c^+(\sy 0)]$ and $[\sy c^+(\sy 1)]$ are both
+instantiation-witnessed by $[\sy c^-(\sy 2)]$. The residual programmes of
+$P_2$ on its private symbols and of $R_2$ on $\{\sy h\}$ both have two
+labelled lists, with the label $\sy c^+(y)$ and the values $\sy c^+(\sy 0)$
+and $\sy c^+(\sy 1)$, and trivial groups; their obligations differ only in
+private literals that are not labels, which may be pruned
+(Proposition~\ref{prop:private-execution}). By the compositionality of the
+residual programme (Appendix~\ref{app:representations}), $R_2$ represents
+$P_2$ on sets, with its two links.
