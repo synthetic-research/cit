@@ -206,6 +206,101 @@ $\Lam$, and their forms under completeness on $\Alg$ follow by this
 corollary; where a statement is proved in Lean, it is the form under
 completeness on $\Alg$.
 
+\paragraph{Numbers.} These are identities between formal series in $z$.
+Which numbers do they give? Let $\field \subseteq \mathbb{C}$. A
+\emph{character} of $\Lam$ is an algebra homomorphism
+$\chi \colon \Lam \to \mathbb{C}$: a function on the labelled
+configurations with $\chi(K K') = \chi(K) \chi(K')$ and
+$\chi(\emptyconf) = 1$, extended linearly. Applied coefficientwise, it is
+a homomorphism $\series{\Lam} \to \mathbb{C}[\![z]\!]$ that keeps the
+degree, so $\chi(e^F) = e^{\chi(F)}$ and $\chi(\log G) = \log \chi(G)$ for
+$F \in z\series{\Lam}$ and $G \in 1 + z\series{\Lam}$. The augmentation is
+a character, and so is the \emph{closed part} $\chi_0$, which keeps the
+coefficient of $\emptyconf$, since a product is empty exactly when its
+factors are. Only the closed part needs the logarithm of a number: writing
+$G = g_0 \, (\emptyconf + G_1)$ with $g_0 := \chi_0(G)$ and $G_1$ without
+the term $\emptyconf$, $\log G = \log g_0 + \sum_{n \ge 1} (-1)^{n-1}
+G_1^n / n$, and a configuration $K \ne \emptyconf$ is a product of $n$
+nonempty configurations in finitely many ways, and for no $n$ beyond its
+number of positions, so its coefficient in $\log G$ is a polynomial in the
+coefficients of $G_1$. The same holds on $\Alg$.
+
+\begin{proposition}[The disc of an execution]\label{prop:disc}
+Let $\field \subseteq \mathbb{C}$, $S \in z\series{\Lam}$, $B$ a set of
+symbols, $R$ a requirement set and $\chi$ a character of $\Lam$. Let
+$e := \chi(\E_{B,R}[e^S])$ and $s := \chi(\log \E_{B,R}[e^S]) = \log e$, with
+the radii of convergence $R_e$ and $R_s$, and let $\rho_0$ be the least
+modulus of a zero of $e$ in the disc $\lvert x \rvert < R_e$, or $R_e$ if
+there is none.
+\begin{enumerate}
+\item $R_e \ge R_s$, and $R_s = \rho_0$.
+\item For $\lvert x \rvert < R_s$, $e(x) = e^{s(x)}$, and $s(x)$ is the
+  logarithm of $e(x)$ continued along the segment from $0$ to $x$. If
+  the coefficients of $s$ are real, then $e(x) > 0$ and
+  $s(x) = \ln e(x)$ for real $x$ with $\lvert x \rvert < R_s$.
+\item At a point $x$ with $\lvert x \rvert = R_s$ at which both series
+  converge, $e(x) = e^{s(x)}$.
+\item If the coefficients of $s$ are nonnegative, then $R_e = R_s$ and $e$
+  has no zero in its disc.
+\end{enumerate}
+The same holds on $\Alg$, under completeness.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) On the disc $\lvert x \rvert < R_s$ the function $e^{s(x)}$ is
+analytic, and its Taylor series at $0$ is the formal series $e^s = e$; so
+$R_e \ge R_s$, and $e$ has no zero there, so $\rho_0 \ge R_s$. On the disc
+$\lvert x \rvert < \rho_0$, $e$ is analytic without zero, so it has an
+analytic logarithm $L$ with $L(0) = 0$. The Taylor series of $L$ at $0$
+has the exponential $e$, as a formal series, and the exponential is
+injective on $z\mathbb{C}[\![z]\!]$, with the logarithm as inverse; so
+that Taylor series is $s$, and $R_s \ge \rho_0$. (2) For
+$\lvert x \rvert < R_s$, $t \mapsto s(tx)$ is continuous on $[0, 1]$,
+vanishes at $0$, and $e^{s(tx)} = e(tx)$. Real coefficients give a real
+$s(x)$, and $e(x) = e^{s(x)} > 0$. (3) By Abel's theorem, a power series
+that converges at $x$ has at $x$ the limit of its values at $tx$ as
+$t \to 1$ from below; apply it to $s$ and $e$, and use the continuity of
+the exponential. (4) The coefficients of $e = \sum_m s^m / m!$ are at least
+those of $s$, the term $m = 1$, so $R_e \le R_s$, and by~(1)
+$\rho_0 = R_s = R_e$.
+\end{proof}
+
+So the number of an execution, read through a character, is a logarithm
+of the number of the expectation continued from $0$ along a segment, and
+it exists exactly up to the first zero of the expectation; with
+nonnegative coefficients there is none before the radius. A zero can come
+first.
+
+\begin{example}[A zero inside the disc]\label{ex:zero-in-disc}
+Under completeness on $\sy a$, execute
+\begin{leftdisplay}
+S := z \bigl([\sy a^-(y), \sy a^+(y)]
+  - \tfrac12 \, [\sy a^-(\nil), \sy a^+(\nil)]
+  - \tfrac12 \, [\sy a^-(\sy c), \sy a^+(\sy c)]\bigr).
+\end{leftdisplay}
+In $n$ copies, a complete matching on $\sy a$ links the $\sy a^+$ of each
+copy to the $\sy a^-$ of one copy: as in the example that opens this
+section, it is a permutation of the copies. Along a cycle of the
+permutation the equations identify all the arguments, so the matching is
+solvable exactly when no cycle passes both a copy of the second clause and
+one of the third, and the residual is $\emptyconf$. By the exponential
+formula, as in that example, the logarithm keeps the single cycles, each
+sequence of $k$ clauses with the weight $1/k$ times the product of its
+weights. The sequences of $k$ clauses that do not use both of the last two
+have, by inclusion and exclusion, the total weight
+$(1 - \frac12)^k + (1 - \frac12)^k - 1$. So $S_{\sy a} = s \, \emptyconf$
+and $\E_{\sy a}[e^S] = e \, \emptyconf$, with
+\begin{leftdisplay}
+s = \sum_{k \ge 1} \frac{2^{1-k} - 1}{k} \, z^k
+  = \log \frac{1 - z}{(1 - z/2)^2}, \qquad
+e = \frac{1 - z}{(1 - z/2)^2}.
+\end{leftdisplay}
+Here $R_e = 2$, while $e(1) = 0$ and $R_s = 1$. For real $x$ with
+$1 < x < 2$, $e(x) < 0$, and continuing $s$ along a path that passes the
+zero above or below gives $\ln\lvert e(x)\rvert \pm i\pi$.
+\end{example}
+
 % ---------------------------------------------------------------------------
 \subsection{Programmes and interactions}\label{execution:programmes}
 % ---------------------------------------------------------------------------
@@ -595,6 +690,202 @@ Section~\ref{sec:composition} also evaluates at $z = 1$, in $[0, \infty]$
 (Corollary~\ref{cor:at-one}).
 \end{remark}
 
+With weights of any sign, the classes of an execution can be summed at a
+number in many orders. Summed absolutely, they give numbers that obey the
+identities above.
+
+\begin{definition}[Absolute class sums and numbers]\label{def:numbers}
+Let $\field \subseteq \mathbb{C}$, and write $\ell^1(\Lam)$ for the complex
+combinations $a = \sum_K a_K K$ of labelled configurations with
+$\lVert a \rVert := \sum_K \lvert a_K \rvert < \infty$. For a programme $Y$
+and $r \ge 0$, the \emph{absolute class sum} of $Y$ at $r$ is
+\begin{leftdisplay}
+A(Y, r) := \sum_{[y]} \frac{\lvert w(y) \rvert}{\lvert \Aut y \rvert} \,
+  r^{n(y)} \;\in\; [0, \infty],
+\end{leftdisplay}
+summed over the classes of objects; when $A(Y, r) < \infty$ and
+$\lvert x \rvert \le r$, the \emph{number} of $Y$ at $x$ is
+\begin{leftdisplay}
+\mu_x(Y) := \sum_{[y]} \frac{w(y)}{\lvert \Aut y \rvert} \, x^{n(y)} \,
+  p(y) \;\in\; \ell^1(\Lam).
+\end{leftdisplay}
+For a programme $X$, a set of symbols $B$ and a set of expressions $O$,
+both are taken for the interaction groupoid $\Int_{B,O}(X)$, with the
+residuals, weights and degrees of Definition~\ref{def:interaction}: the
+\emph{number of the execution} at $x$ is $\mu_x(\Int_{B,O}(X))$.
+\end{definition}
+
+The sum $\mu_x(Y)$ converges absolutely, so it does not depend on the order
+or the grouping of the classes, and $\lVert \mu_x(Y) \rVert \le
+A(Y, \lvert x \rvert)$. By Proposition~\ref{prop:polynomial}, a labelled
+configuration is a product of two in finitely many ways, so the product of
+$\Lam$ extends to $\ell^1(\Lam)$, with the coefficient
+$\sum_{K_1 K_2 = K} a_{K_1} b_{K_2}$ at $K$, and $\lVert a b \rVert \le
+\lVert a \rVert \, \lVert b \rVert$: $\ell^1(\Lam)$ is a commutative Banach
+algebra. Since $\lvert w(\Gamma) \rvert = \prod_v \lvert w(x_v) \rvert$,
+the absolute class sum of an execution of $X$ is that of the same execution
+of $\lvert X \rvert$, the programme $X$ with the weights
+$\lvert w(x) \rvert$. When $X$ is finite in each degree, it is therefore
+the augmentation of a series that Theorem~\ref{thm:correspondence}
+computes, evaluated at $r$: $A(\Int_{B,O}(X), r) = \aug(\log
+\E_{B,O}[e^{\mu(\lvert X \rvert)}])(r)$.
+
+\begin{theorem}[Absolute convergence]\label{thm:absolute}
+Let $\field \subseteq \mathbb{C}$, $X$ a programme finite in each degree,
+$B$ a set of symbols, $O$ a set of expressions and $r > 0$ with
+$A := A(\Int_{B,O}(X), r) < \infty$. Write
+$\log \E_{B,O}[e^{\mu(X)}] = \sum_n S_n z^n$ and
+$\E_{B,O}[e^{\mu(X)}] = \sum_n E_n z^n$. Then for every $x$ with
+$\lvert x \rvert \le r$:
+\begin{enumerate}
+\item the series $S(x) := \sum_n S_n x^n$ converges absolutely in
+  $\ell^1(\Lam)$, its sum is the number $\mu_x(\Int_{B,O}(X))$, and
+  $\lVert S(x) \rVert \le A$;
+\item $E(x) := \sum_n E_n x^n$ converges absolutely in $\ell^1(\Lam)$, and
+  $E(x) = \exp S(x)$, the exponential of the Banach algebra
+  $\ell^1(\Lam)$, with $\lVert E(x) \rVert \le e^A$;
+\item for every character $\chi$ of $\Lam$ with $\lvert \chi(K) \rvert \le
+  1$ for all labelled configurations $K$, such as the augmentation and the
+  closed part, $\chi(E(x)) = e^{\chi(S(x))} \ne 0$, and $\chi(S(x))$ is
+  the logarithm of $\chi(E(x))$ continued along the segment from $0$ to
+  $x$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Theorem~\ref{thm:correspondence}, $S_n$ is the finite sum, over
+the classes of degree $n$, of their groupoid weights times their
+residuals, so $\sum_n \lVert S_n \rVert \, \lvert x \rvert^n
+\le A$, and grouping the absolutely summable family of the classes by
+degree gives $\mu_x(\Int_{B,O}(X)) = S(x)$. (2) Let $\ell^1_r$ be the
+series $F = \sum_n F_n z^n$ with $F_n \in \ell^1(\Lam)$ and
+$\lVert F \rVert_r := \sum_n \lVert F_n \rVert \, r^n < \infty$. With the
+product of series it is a commutative Banach algebra, since
+$\lVert F G \rVert_r \le \lVert F \rVert_r \lVert G \rVert_r$. The series
+$S := \sum_n S_n z^n$ lies in it, with $\lVert S \rVert_r \le A$, so
+$\sum_m S^m / m!$ converges in $\ell^1_r$, with norm at most $e^A$. The
+coefficient of $z^n$ is continuous on $\ell^1_r$, as
+$\lVert F_n \rVert \le r^{-n} \lVert F \rVert_r$, and
+$(S^m)_n = 0$ for $m > n$, since $S$ has no term of degree $0$; so the
+limit has the coefficients of the formal exponential, which are the $E_n$
+by Theorem~\ref{thm:correspondence}. Evaluation at $x$,
+$F \mapsto \sum_n F_n x^n$, is an algebra homomorphism
+$\ell^1_r \to \ell^1(\Lam)$ of norm at most $1$, so it commutes with the
+exponential: $E(x) = \exp S(x)$. (3) The character extends to
+$\ell^1(\Lam)$ by $\chi(a) := \sum_K a_K \chi(K)$, with
+$\lvert \chi(a) \rvert \le \lVert a \rVert$; it is multiplicative there,
+since the products are absolutely convergent double sums, and continuous,
+so it commutes with the exponential. On $[0, 1]$, $t \mapsto \chi(S(tx))$
+is continuous, since $\sum_n \lVert S_n \rVert \, r^n$ converges, it
+vanishes at $0$, and $e^{\chi(S(tx))} = \chi(E(tx))$.
+\end{proof}
+
+So inside the disc where the absolute class sum is finite, executions are
+numbers and obey the formula of Theorem~\ref{thm:correspondence} at $x$,
+for every character at once. For one character, the disc of
+Proposition~\ref{prop:disc} can be larger: in
+Example~\ref{ex:zero-in-disc} the absolute class sum is
+$\sum_k (2 (3r/2)^k - r^k) / k$, finite exactly for $r < 2/3$, while
+$R_s = 1$. With nonnegative weights, $A(\Int_B(X), r)$ is the total
+groupoid weight of the classes at $r$, and at $r = 1$ it is the sum over
+$K$ of the numbers $\mu_K(X_B)$ of Corollary~\ref{cor:at-one}. Within the
+disc, the numbers also do not depend on how clauses are listed, as in
+Corollary~\ref{cor:presentation}: merging clauses keeps the numbers at
+$1$, even when it merges infinitely many clauses of different degrees.
+
+\begin{proposition}[Merging clauses]\label{prop:merging-numbers}
+Let $\field \subseteq \mathbb{C}$, $B$ a set of symbols and $O$ a set of
+expressions. Let $X$ and $X'$ be programmes with trivial groups, presented
+by the labelled lists $L_j$, weights $w_j$ and degrees $n_j$ of their
+indices $j \in J$, and $L'_k$, $w'_k$ and $n'_k$ for $k \in J'$. Let
+$\phi \colon J \to J'$ be a map with morphisms
+$\beta_j \colon L'_{\phi(j)} \to L_j$ of $\Rcat$, such that
+$w'_k = \sum_{\phi(j) = k} w_j$ for each $k$, the sum converging
+absolutely. If $A(\Int_{B,O}(X), 1) < \infty$, then
+\begin{leftdisplay}
+A(\Int_{B,O}(X'), 1) \le A(\Int_{B,O}(X), 1), \qquad
+\mu_1(\Int_{B,O}(X')) = \mu_1(\Int_{B,O}(X)).
+\end{leftdisplay}
+If moreover $n_j = n'_{\phi(j)}$ for all $j$, the same holds at every $x$
+with $\lvert x \rvert \le r$, for $r$ with
+$A(\Int_{B,O}(X), r) < \infty$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+An interaction $\Gamma$ over $X$, with the index $j_v$ at each instance,
+gives the interaction $\Phi(\Gamma)$ over $X'$ with the same instances, the
+indices $\phi(j_v)$, and each link $\{(v, r), (v', r')\}$ carried to
+$\{(v, \beta_{j_v}^{-1}(r)), (v', \beta_{j_{v'}}^{-1}(r'))\}$. The values at
+corresponding occurrences are variants, with the same labels, so the
+equations are the same up to a renaming of variables: $\Gamma$ is accepted
+on $B$ relative to $O$ exactly when $\Phi(\Gamma)$ is, with the same
+residual configuration. For an accepted $\Gamma'$ over $X'$, with indices
+$k_v$, the \emph{lifts} $\Gamma$ with $\Phi(\Gamma) = \Gamma'$ are the
+choices $(j_v)_v \in Y := \prod_v \phi^{-1}(k_v)$. An isomorphism between
+two lifts is a bijection of instances with identities at the instances,
+and it carries links to links exactly when it is an automorphism of
+$\Gamma'$; and an interaction whose image is isomorphic to $\Gamma'$ is
+isomorphic to a lift. So the classes over $[\Gamma']$ are the orbits of
+$G := \Aut\Gamma'$ on $Y$, with the stabilisers as automorphism groups.
+For a function $f$ on $Y$, constant on orbits and absolutely summable,
+$\sum_{\text{orbits}} f / \lvert \mathrm{Stab} \rvert =
+\lvert G \rvert^{-1} \sum_{y \in Y} f(y)$; with $f(y) := w(y)$ this gives
+\begin{leftdisplay}
+\sum_{[\Gamma] \text{ over } [\Gamma']}
+  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert}
+  = \frac{1}{\lvert G \rvert} \prod_v \sum_{j \in \phi^{-1}(k_v)} w_j
+  = \frac{w'(\Gamma')}{\lvert\Aut\Gamma'\rvert},
+\end{leftdisplay}
+and with $f(y) := \lvert w(y) \rvert$ a sum at least
+$\lvert w'(\Gamma') \rvert / \lvert\Aut\Gamma'\rvert$. Every class over $X$
+lies over one class over $X'$; summing over the classes $[\Gamma']$, at
+$1$ or, when the degrees agree, at $x$, gives the inequality, and
+regrouping the absolutely convergent sum of the number gives the equality.
+\end{proof}
+
+The absolute class sum cannot be dropped: summed in two orders, the same
+classes give two numbers, and merging changes the number.
+
+\begin{example}[Numbers depend on the grouping]\label{ex:grouping}
+Under completeness on $\sy b$, let $X$ have, for each $n \ge 1$, the
+clause $[\sy b^+, \sy b^-]$ of degree $n$ with the weight
+$c_n := -(2\pi i)^n / n!$, so that $\mu(X) = c(z) \, [\sy b^+, \sy b^-]$ with
+$c(z) := \sum_n c_n z^n = 1 - e^{2\pi i z}$. As in
+Example~\ref{ex:zero-in-disc}, the classes are the cycles of $k$
+instances, with the residual $\emptyconf$, and the sequences of $k$
+clauses contribute $1/k$ times the products of their weights, so
+\begin{leftdisplay}
+\log \E_{\sy b}\bigl[e^{\mu(X)}\bigr] = \sum_{k \ge 1} \frac{c(z)^k}{k}
+  \, \emptyconf = -2\pi i z \, \emptyconf, \qquad
+\E_{\sy b}\bigl[e^{\mu(X)}\bigr] = e^{-2\pi i z} \, \emptyconf.
+\end{leftdisplay}
+\begin{enumerate}
+\item Summed by degree, the classes give $-2\pi i$ at $z = 1$: the logarithm
+  of $1$ continued along the segment, as in Proposition~\ref{prop:disc}, and
+  not its principal logarithm $0$.
+\item Summed by the number $k$ of instances, they give $0$: for each $k$
+  the sum converges absolutely, since $\sum_n \lvert c_n \rvert =
+  e^{2\pi} - 1$, and equals $c(1)^k / k = 0$.
+\item Merging all the clauses into one, $[\sy b^+, \sy b^-]$ with the
+  weight $\sum_n c_n = c(1) = 0$, gives the number $0$.
+\end{enumerate}
+The absolute class sum is $\sum_k (e^{2\pi r} - 1)^k / k = -\log(2 -
+e^{2\pi r})$ for $r < \log 2 / (2\pi) \approx 0.11$, and infinite beyond,
+so Theorem~\ref{thm:absolute} and Proposition~\ref{prop:merging-numbers}
+apply only below that radius. If instead the weights $c_n$ are real, the
+two groupings agree where both converge: at a real $x$ with
+$\lvert x \rvert < R_s$, $\sum_n \lvert c_n \rvert \, \lvert x \rvert^n <
+\infty$ and $\lvert c(x) \rvert < 1$, the identity $e(z) (1 - c(z)) = 1$
+of functions holds up to $z = x$, so by Proposition~\ref{prop:disc}(2) both
+are $-\ln(1 - c(x))$. And even where Theorem~\ref{thm:absolute} applies,
+the number is the continued logarithm, not the principal one: the clause
+$\emptyconf$ of degree $1$ with the weight $4i$ has the number $4i$ at
+$1$, since its only classes are single instances, while $e^{4i}$ has the
+principal logarithm $(4 - 2\pi) i$.
+\end{example}
+
 % ---------------------------------------------------------------------------
 \subsection{The flow that adds one link at a time}\label{execution:flow}
 % ---------------------------------------------------------------------------
@@ -697,11 +988,13 @@ of the heat equation $\partial_\tau U = \D_B U$, with $U = e^\Flow$, and
 $\frac12 \fus{F}{G}_B$ is the \emph{carr\'e du champ} of $\D_B$ in the
 sense of Bakry and \'Emery \cite{BakryEmery1985,BakryGentilLedoux2014},
 which ``measures how far $L$ is from a derivation'' \cite{Ledoux2000}, with
-$\D_B$ as $L$. With a Gaussian Laplacian in place of $\D_B$, the flow has
-the form of Polchinski's equation \cite{Polchinski1984},
-$\partial_t V = \frac12 \Delta V - \frac12 (\nabla V)^2$ for
-$V = -\Flow_t$ \cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024}, which
-Brydges and Kennedy relate to the Mayer expansions of statistical mechanics
+$\D_B$ as $L$. On ground configurations, where $\D_B$ is a Laplacian
+(Proposition~\ref{prop:goi-ground}), the flow is Polchinski's equation
+\cite{Polchinski1984}, $\partial_t V = \frac12 \Delta V - \frac12
+(\nabla V)^2$ for $V = -\Flow_t$
+\cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024}, with a diagonal
+covariance (Corollary~\ref{cor:wilson-polchinski}), which Brydges and
+Kennedy relate to the Mayer expansions of statistical mechanics
 \cite{BrydgesKennedy1987}: its linear term adds an edge inside one
 connected graph and its quadratic term joins two, as in
 Corollary~\ref{cor:recursion}. Neither the identity nor the equation is
@@ -709,6 +1002,74 @@ new: both follow from order two, that is, from locality. What unification
 contributes is that it satisfies locality: contracting a pair inside one
 factor of a product leaves the other factors alone, renamed (\compI, Lemma
 ``Locality'').
+
+Expectations can also be computed one required position at a time: a
+required position must be linked to one of its partners, and what remains
+is again an expectation.
+
+\begin{proposition}[One required position at a time]%
+\label{prop:required-position}
+Let $\Confs$ be a linear contraction system that satisfies \textup{(C1)}
+and \textup{(C4)}, $B$ a set of symbols, $R$ a set of types, and $C$ a
+configuration with a position $r$ whose type lies in $R \cap \Types_B$.
+\begin{enumerate}
+\item Summing over the positions $r'$ of $C$ such that $\{r, r'\}$ is a
+  pair on $B$,
+  \begin{leftdisplay}
+  \cp_{B,R} \, e^{\D_B} [C] = \sum_{r'} \cp_{B,R} \, e^{\D_B}
+    [\ctr{C}{\{r, r'\}}].
+  \end{leftdisplay}
+\item If $\Confs$ also satisfies \textup{(C3)}, then for every
+  $S \in z\series{\Lam(\Confs)}$
+  \begin{leftdisplay}
+  \cp_{B,R} \, e^{\D_B}\bigl([C] \, e^S\bigr) = \sum_{r'} \cp_{B,R} \,
+    e^{\D_B}\bigl([\ctr{C}{\{r, r'\}}] \, e^S\bigr) + \cp_{B,R} \,
+    e^{\D_B}\bigl(\fus{C}{S}_r \, e^S\bigr),
+  \end{leftdisplay}
+  with the \emph{fusion bracket at $r$},
+  $\fus{C}{[K]}_r := \sum_{r''} [\ctr{(C K)}{\{r, r''\}}]$ over the
+  positions $r''$ of $K$ such that $\{r, r''\}$ is a pair on $B$, extended
+  linearly and coefficientwise.
+\end{enumerate}
+In stellar resolution, $\cp_{B,R} \, e^{\D_B}$ is the expectation
+$\E_{B,R}$, and $r$ is an occurrence required on $B$ relative to $R$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Proposition~\ref{prop:matching} and (C4), $e^{\D_B} [C]$ is the
+sum of $[\ctr{C}{N}]$ over the matchings $N$ on $B$ of $C$. By (C1), the
+configurations of $\ctr{C}{N}$ have the types of $C$ outside $\bigcup N$,
+so $\cp_{B,R}$ kills $[\ctr{C}{N}]$ unless $r \in \bigcup N$. Such an $N$
+is $\{\{r, r'\}\} \cup N'$ for one pair $\{r, r'\}$ on $B$ and one
+matching $N'$ on $B$ of the other positions, which by (C1) is a matching
+on $B$ of every configuration of $\ctr{C}{\{r, r'\}}$; and by (C4),
+$\ctr{C}{N} = \ctr{(\ctr{C}{\{r, r'\}})}{N'}$. Summing over $N'$ gives
+$e^{\D_B} [\ctr{C}{\{r, r'\}}]$, by Proposition~\ref{prop:matching}
+again. (2) By linearity it suffices to replace $e^S$ by
+$[K_1] \cdots [K_m] / m!$ and to sum over $m$ and over the classes. The
+configuration $C K_1 \cdots K_m$ has the position $r$ of $C$, so~(1)
+applies. By (C3) and commutativity, a pair $\{r, r'\}$ with $r'$ in $C$
+contracts it to $(\ctr{C}{\{r, r'\}}) \, K_1 \cdots K_m$, and a pair
+with $r'$ in $K_i$ to $(\ctr{(C K_i)}{\{r, r'\}}) \prod_{l \ne i} K_l$.
+Summed over $i$, the second kind gives $m \, \fus{C}{S}_r S^{m-1}$ in
+place of $S^m$, and $m / m! = 1 / (m - 1)!$.
+\end{proof}
+
+On ground configurations under completeness on $A$
+(Section~\ref{sec:goi-wick}), the required position of $C = \phi_\lambda G$
+is an occurrence of $\lambda^+$, with $\lambda$ on $A$; its partners are the
+occurrences of $\lambda^-$, and contracting them is differentiating in
+$\bar\phi_\lambda$. Part~(2) then reads
+\begin{leftdisplay}
+\E_A\bigl[\phi_\lambda \, G \, e^S\bigr] = \E_A\Bigl[\Bigl(
+  \frac{\partial G}{\partial\bar\phi_\lambda} + G \,
+  \frac{\partial S}{\partial\bar\phi_\lambda}\Bigr) e^S\Bigr],
+\end{leftdisplay}
+Gaussian integration by parts, $\int \phi_\lambda F \, d\mathcal{N}_U =
+\int \partial F / \partial\bar\phi_\lambda \, d\mathcal{N}_U$ for
+$F = G e^S$ (Theorem~\ref{thm:goi-wick}). With variables, part~(1)
+computes moments of random matrices (Example~\ref{ex:matrix-moments}).
 
 \begin{example}[A cycle]\label{ex:cycle}
 Take the clause $K := [\sy b^+, \sy b^-, \sy e^+]$ of the cycle of

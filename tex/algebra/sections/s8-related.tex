@@ -126,15 +126,19 @@ an effective action at one scale to the effective action at the other, and
 it satisfies a semigroup law, a form of the exact renormalisation group
 equation \cite[\S1.3]{Costello2007}. Bauerschmidt, Brydges and Slade prove
 the same law for Gaussian convolutions
-\cite[Cor.~2.1.11]{BauerschmidtBrydgesSlade2019}. We read the tower
-property (Corollary~\ref{thm:tower}) as the semigroup law, with sets of
-symbols in place of scales; Section~\ref{execution:flow} compares the flow
-with Polchinski's equation. Blute and Panangaden interpret proof nets as
+\cite[Cor.~2.1.11]{BauerschmidtBrydgesSlade2019}. On ground
+configurations the staging law (Theorem~\ref{thm:multiplicities}), and the
+tower property (Corollary~\ref{thm:tower}) with it, is this law, with sets
+of symbols and parameters in place of scales: it is the convolution of
+Gaussian laws, and the contraction flow is Polchinski's equation for
+diagonal covariances (Corollary~\ref{cor:wilson-polchinski}). Blute and Panangaden interpret proof nets as
 operators in a calculus inspired by Feynman diagrams, whose only binder is
 a formal integral, and show that the equations of the
 multiplicative-exponential fragment of linear logic hold there
-\cite{BlutePanangaden2010}. The partial requirement, read on labels, has no
-counterpart in this literature.
+\cite{BlutePanangaden2010}. Requirement by whole symbols splits a field
+into a background and a fluctuation (Theorem~\ref{thm:background});
+requirement by obligations with variables, read on labels, has no
+counterpart in this literature that we know.
 
 \paragraph{Modular operads.}
 On cycle indices the execution formula has the shape of Getzler and
@@ -144,8 +148,19 @@ without unification and with a requirement projection inserted
 (Section~\ref{sec:coefficients}). Their coherence conditions for
 contractions, with the composition $a \circ_{pq} b := c_{pq}(a \cdot b)$,
 follow from the axioms (C1)--(C4) \cite[Thm~3.7]{GetzlerKapranov1998}.
-They do not give locality (C3), since a modular operad has no product of
-configurations that are not linked (Section~\ref{sec:contraction}). Their parameter $\hbar$ counts the genus
+Kaufmann and Ward's Feynman categories put both in one frame: linear
+contraction systems that satisfy (C1)--(C4) are the based ops over a
+Feynman category of typed graphs, ops whose values are spanned by
+configurations (Theorem~\ref{thm:feynman}), and, for one type
+complementary to itself, ungraded modular operads are the ops over
+connected ghost graphs \cite[\S2.3.2]{KaufmannWard2017}. Coherence there does not
+give locality (C3), even with a commutative and unital product beside it
+(Proposition~\ref{prop:coherence-not-locality}); and the stationary points
+of the contraction flow satisfy the form of the master equation of modular
+operads \cite[Table~3]{KaufmannWard2017} with no differential, with a
+symmetric bracket in place of an odd one
+(Remark~\ref{rem:master-equation}). Getzler and Kapranov's parameter
+$\hbar$ counts the genus
 of a graph, and restored here it counts the cycle rank of an interaction
 (Section~\ref{sec:goi-loops}). Their sums run over stable graphs, in which
 a vertex of genus zero has at least three legs, and stability makes each
@@ -320,18 +335,34 @@ B$, and Corollary~\ref{cor:privacy-sharp} is the weighted form.
 
 Several questions remain open.
 \begin{itemize}
-\item \emph{Numbers.} All identities are between formal series.
-  Corollary~\ref{cor:at-one} carries weighted staging to $z = 1$, with
-  weights in $[0, \infty]$. For the total weight of the classes, the
-  augmentation of an execution, \compIII\ settles convergence in $z$ in
-  its Theorem ``Growth'', for finite programmes with degrees $1$ and
-  positive weights: the radius of convergence is positive exactly when
-  every class has cycle rank at most $1$, and otherwise the coefficients
-  grow factorially, with an exact Gevrey order. At $z = 1$, \compIV\
-  decides when the determinant of clauses of two literals on one symbol,
-  with variables, is finite (its Theorems ``The bridge'' and
-  ``Finiteness''). Identities that apply the exponential or the logarithm
-  to numbers beyond these remain open.
+\item \emph{Numbers.} The identities are between formal series, and they
+  hold for numbers in part. Through a character, the execution is the
+  logarithm of the expectation, continued along a segment, up to the
+  first zero of the expectation (Proposition~\ref{prop:disc}). Where the
+  absolute class sum is finite, executions are numbers in a Banach
+  algebra and the formula holds there (Theorem~\ref{thm:absolute}), and
+  so do merging clauses (Proposition~\ref{prop:merging-numbers}) and
+  weighted staging with complex weights
+  (Corollary~\ref{cor:at-one-complex}); Corollary~\ref{cor:at-one}
+  carries weighted staging to $z = 1$ with weights in $[0, \infty]$, and
+  for edges both radii are spectral radii
+  (Corollary~\ref{cor:det-numbers}). Without absolute convergence the same
+  classes give different numbers in different groupings
+  (Example~\ref{ex:grouping}), and collapsing a stage to its numbers can
+  change the result (Example~\ref{ex:collapse-stage}). For the total
+  weight of the classes, the augmentation of an execution, \compIII\
+  settles convergence in $z$ in its Theorem ``Growth'', for finite
+  programmes with degrees $1$ and positive weights: the radius of
+  convergence is positive exactly when every class has cycle rank at most
+  $1$, and otherwise the coefficients grow factorially, with an exact
+  Gevrey order. At $z = 1$, \compIV\ decides when the determinant of
+  clauses of two literals on one symbol, with variables, is finite (its
+  Theorems ``The bridge'' and ``Finiteness''). Open are a summation of
+  divergent executions beyond the disc that commutes with the exponential
+  and the logarithm; whether real weights can give different numbers in
+  different groupings, which the programmes of
+  Example~\ref{ex:grouping} cannot; and what collapsing a stage gives when
+  the first stage is not absolutely summable.
 \item \emph{Signed measurements.} Among real functions of any sign,
   merging forces the logarithm under a power bound at $0$
   (Proposition~\ref{prop:classical-signed}), and not without any
@@ -358,11 +389,23 @@ Several questions remain open.
   has one that maps a variable to a sum. Whether these theories have a
   staged contraction, and on which configurations, is open.
 \item \emph{Literature.} The dictionary with perturbative quantum field
-  theory (Table~\ref{classical:tab-physics}) is a theorem in its first
-  rows and a reading in the others. We have not compared the algebra with
-  categorical frameworks for operations, such as Kaufmann and Ward's
-  Feynman categories, which unify operads and their relatives
-  \cite{KaufmannWard2017}, nor with the identification of indices in
-  matrix and tensor models, which may be a partial counterpart of
-  substitution (Section~\ref{sec:goi-wick}).
+  theory (Table~\ref{classical:tab-physics}) is a theorem in every row
+  that has a counterpart: for ground configurations, the effective action,
+  integrating out in stages and Polchinski's equation for diagonal
+  covariances (Theorem~\ref{thm:background},
+  Corollary~\ref{cor:wilson-polchinski}), with
+  Proposition~\ref{prop:required-position} as Gaussian integration by
+  parts; for flat programmes, the identification of indices, with hidden
+  parameters as summed indices (Theorem~\ref{thm:hidden-weights}), which
+  are faces in matrix models and cycles of two symbols in tensor models
+  (Theorem~\ref{thm:faces}, Proposition~\ref{prop:tensor-faces}). Among
+  categorical frameworks for operations, linear contraction systems are
+  the ops over a Feynman category in Kaufmann and Ward's sense
+  \cite{KaufmannWard2017} (Theorem~\ref{thm:feynman}). Open are whether the
+  staging laws are themselves compositions in a Feynman category; matrix
+  models with self-adjoint or real symmetric matrices, where a symbol
+  would be its own partner; a counterpart of requirement by obligations
+  with variables; bounds on the power of $N$ for interactions with a
+  nonempty residual; and an odd version, with a contraction operator of
+  square zero.
 \end{itemize}

@@ -147,6 +147,209 @@ linear contraction system satisfies (C2), which the operators need to be
 defined on classes; the statements name the other axioms they use.
 
 % ---------------------------------------------------------------------------
+\subsection{The axioms as a Feynman category}\label{contraction:feynman}
+% ---------------------------------------------------------------------------
+
+What kind of structure do the axioms describe? A product sets
+configurations side by side and a contraction pairs their positions: these
+are operations along graphs, whose vertices carry configurations, whose
+flags are the positions and whose edges are the pairs. Kaufmann and Ward's
+Feynman categories organise operations along graphs, and the functors out
+of them, their ops, include operads, cyclic operads and modular operads
+\cite{KaufmannWard2017}; we cite their paper by the numbering of its arXiv
+version~3. The axioms (C1)--(C4) say exactly that contraction is an op over
+a Feynman category of typed graphs, which need not be connected.
+
+\begin{definition}[Feynman categories and ops, after Kaufmann and Ward]%
+\label{def:feynman-category}
+Let $\mathcal V$ be a groupoid, $\mathcal F$ a symmetric monoidal category
+and $\imath \colon \mathcal V \to \mathcal F$ a functor, with its
+extension $\imath^\otimes \colon \mathcal V^\otimes \to \mathcal F$ to the
+free symmetric monoidal category on $\mathcal V$. The triple
+$(\mathcal V, \mathcal F, \imath)$ is a \emph{Feynman category}
+\cite[Def.~1.1]{KaufmannWard2017} when
+\begin{enumerate}
+\item $\imath^\otimes$ induces an equivalence of symmetric monoidal
+  categories between $\mathcal V^\otimes$ and the groupoid
+  $\operatorname{Iso}(\mathcal F)$ of the isomorphisms of $\mathcal F$;
+\item $\imath^\otimes$ induces an equivalence of symmetric monoidal
+  categories between $\operatorname{Iso}(\mathcal F \downarrow
+  \mathcal V)^\otimes$ and $\operatorname{Iso}(\mathcal F \downarrow
+  \mathcal F)$: up to isomorphism, a morphism into
+  $\imath(*_1) \otimes \cdots \otimes \imath(*_n)$ is a tensor product of
+  morphisms $X_j \to \imath(*_j)$, in one way up to unique isomorphism;
+\item for every object $*$ of $\mathcal V$, the comma category
+  $(\mathcal F \downarrow *)$ is equivalent to a small category.
+\end{enumerate}
+The morphisms $X \to \imath(*)$ are the \emph{one-comma generators}, and
+their source may be the monoidal unit
+\cite[Remark~1.4]{KaufmannWard2017}. For a symmetric monoidal category
+$\mathcal C$, an \emph{op} over $(\mathcal V, \mathcal F, \imath)$ in
+$\mathcal C$ is a strong symmetric monoidal functor
+$\mathcal F \to \mathcal C$ \cite[Def.~1.5]{KaufmannWard2017}.
+\end{definition}
+
+Fix the types $\Types$ with their complementarity $\dual$. A \emph{typed
+set} $(S, t)$ is a finite set $S$ with a map $t \colon S \to \Types$.
+
+\begin{definition}[Typed graphs]\label{def:typed-graphs}
+The category $\mathbf{G}_{\Types}$ has as objects the finite families
+$X = (S_v, t_v)_{v \in V_X}$ of typed sets, indexed by its
+\emph{vertices}; its \emph{flags} are the elements of
+$F_X := \bigsqcup_v S_v$, each with its type $t_X(f)$ and its vertex
+$\partial f$. A morphism $\phi \colon X \to Y$ is a triple
+$(\phi_V, \phi^F, N_\phi)$ of
+\begin{itemize}
+\item a map $\phi_V \colon V_X \to V_Y$ whose image contains every vertex
+  of $Y$ that has a flag;
+\item an injection $\phi^F \colon F_Y \to F_X$ that keeps types, with
+  $\phi_V(\partial\phi^F(f)) = \partial f$ for every flag $f$ of $Y$;
+\item a set $N_\phi$ of disjoint pairs of flags of complementary types, the
+  \emph{ghost edges}, that covers $F_X \setminus \phi^F(F_Y)$, the two
+  flags of each pair having the same image under $\phi_V \circ \partial$.
+\end{itemize}
+Morphisms compose by $(\psi\phi)_V := \psi_V\phi_V$,
+$(\psi\phi)^F := \phi^F\psi^F$ and
+$N_{\psi\phi} := N_\phi \cup \phi^F(N_\psi)$, with the identities
+$(\mathrm{id}, \mathrm{id}, \emptyset)$; disjoint union of families and of
+morphisms is the monoidal product, with the empty family as unit. The
+groupoid $\mathbf{V}_{\Types}$ has the typed sets as objects and the
+bijections that keep types as morphisms, and $\imath$ sends $(S, t)$ to
+the family $*_{(S,t)}$ of one vertex, and a bijection $s$ to the
+\emph{transport} $\mathsf{t}_s := (\mathrm{id}, s^{-1}, \emptyset)$. Two
+other kinds of morphism carry the operations:
+\begin{itemize}
+\item for a family $X$, the \emph{merger}
+  $\mathsf{m}_X \colon X \to *_{(F_X, t_X)}$, with $\phi^F$ the identity
+  and no ghost edge; for $X = \emptyset$ it is the \emph{unit}
+  $\mathsf{m}_\emptyset \colon \emptyset \to *_{(\emptyset, \emptyset)}$;
+\item for a typed set $(S, t)$ and a set $N$ of disjoint pairs of
+  elements of $S$ of complementary types, the \emph{loop contraction}
+  $\mathsf{c}_N \colon *_{(S,t)} \to *_{(S \setminus \bigcup N, t|)}$, with
+  $\phi^F$ the inclusion and the ghost edges $N$.
+\end{itemize}
+The \emph{ghost graph} of $\phi$ over a vertex $w$ of $Y$ has the vertices
+$\phi_V^{-1}(w)$ and the ghost edges whose flags lie at them, and
+$\mathbf{G}^{\mathrm{ctd}}_{\Types}$ is the subcategory of the morphisms all
+of whose ghost graphs are connected or empty.
+\end{definition}
+
+Without types, and without the unit, these are the morphisms between
+aggregates of corollas in Kaufmann and Ward's category of graphs
+\cite[Def.~A.5 and Def.~2.2]{KaufmannWard2017}: for one type complementary
+to itself, the morphisms of $\mathbf{G}_{\Types}$ with $\phi_V$ onto form
+their Feynman category of graphs \cite[Prop.~2.3]{KaufmannWard2017}, and
+those of $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ with $\phi_V$ onto its connected
+version, whose ops are their ungraded modular operads
+\cite[\S2.3.2]{KaufmannWard2017}. Their graphs need not be connected
+\cite[Remark~A.3]{KaufmannWard2017}, and allowing $\phi_V$ to miss the
+vertices with no flag adjoins the unit $\mathsf{m}_\emptyset$, a morphism
+from the monoidal unit, as they adjoin units and multiplications
+\cite[\S2.8]{KaufmannWard2017}.
+
+Configurations are basis elements and contractions are combinations of
+them, so the ops take their values in the category $\mathbf{Lin}_{\field}$
+whose objects are sets and whose morphisms $X \to Y$ are the maps from $X$
+to the finite formal combinations $\field Y$, composed linearly. Its
+monoidal product is the cartesian product, with
+$(f \otimes g)(x, y) := f(x) \otimes g(y)$, and a set of one element as
+unit; its subcategory $\mathbf{Par}$ has the maps whose values are $\zs$ or
+one element, the partial maps. We call an op $O$ over $\mathbf{G}_{\Types}$
+in $\mathbf{Lin}_{\field}$ \emph{based} when its structure maps
+$O(X) \times O(Y) \to O(X \sqcup Y)$ and $\{\ast\} \to O(\emptyset)$ are
+bijections and it sends every morphism with no ghost edge to a map of sets:
+its values are bases of the spaces they span, and transports and products
+act as maps of these bases. The name is ours; Kaufmann and Ward's choices
+of basis are decompositions of objects \cite[Remark~1.2]{KaufmannWard2017}.
+
+\begin{lemma}[Typed graphs form a Feynman category]\label{lem:typed-graphs}
+\leavevmode
+\begin{enumerate}
+\item $(\mathbf{V}_{\Types}, \mathbf{G}_{\Types}, \imath)$ is a Feynman
+  category. The subcategory $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ contains the
+  isomorphisms and is closed under composition and disjoint union.
+\item Every morphism is the disjoint union of its one-comma generators, one
+  over each vertex of its target, and a one-comma generator
+  $\phi \colon X \to *_{(S,t)}$ factors as
+  \begin{leftdisplay}
+  \phi = \mathsf{t}_\rho \circ \mathsf{c}_{N_\phi} \circ \mathsf{m}_X,
+  \end{leftdisplay}
+  where $\rho \colon \phi^F(S) \to S$ is the inverse of $\phi^F$.
+\item Whenever both sides are defined,
+  \begin{leftdisplay}
+  &\mathsf{c}_{sN} \circ \mathsf{t}_s = \mathsf{t}_{s|} \circ \mathsf{c}_N,
+  \qquad
+  \mathsf{c}_N \circ \mathsf{m} = \mathsf{m} \circ (\mathsf{c}_N \sqcup
+    \mathrm{id}),\\
+  &\mathsf{c}_{N'} \circ \mathsf{c}_N = \mathsf{c}_{N \cup N'}, \qquad
+  \mathsf{c}_\emptyset = \mathrm{id},
+  \end{leftdisplay}
+  where $\mathsf{m}$ is the merger of two vertices and, in the second
+  relation, $N$ pairs flags of the first.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{theorem}[Contraction systems are ops]\label{thm:feynman}
+Let $\Types$ be a set of types with a complementarity $\dual$.
+\begin{enumerate}
+\item A linear contraction system $\Confs$ with the types $\Types$ that
+  satisfies \textup{(C1)}--\textup{(C4)} defines a based op $O_{\Confs}$ over
+  $\mathbf{G}_{\Types}$ in $\mathbf{Lin}_{\field}$. Its value at $*_{(S,t)}$ is
+  the set $\Confs[S, t]$ of the configurations on $S$ with the types $t$;
+  it sends $\mathsf{t}_s$ to the transport $s_*$, the merger of two
+  vertices to the product, $\mathsf{m}_\emptyset$ to $\emptyconf$ and
+  $\mathsf{c}_N$ to the contraction $C \mapsto \ctr{C}{N}$.
+\item Conversely, a based op $O$ over $\mathbf{G}_{\Types}$ in
+  $\mathbf{Lin}_{\field}$ and a symbol map define a linear contraction
+  system $\Confs_{O}$, with the configurations
+  $\Confs_{O}[S] := \bigsqcup_t O(*_{(S,t)})$ and the contraction
+  $\ctr{C}{N} := O(\mathsf{c}_N)(C)$ along each matching $N$, that
+  satisfies \textup{(C1)}--\textup{(C4)}; and $O_{\Confs_{O}} \iso O$, and
+  $\Confs_{O_{\Confs}} = \Confs$ for the symbol map of $\Confs$. These
+  identities compare contractions along matchings only, and the values of
+  a morphism only at the configurations with the types of its source: no
+  others are defined.
+\item The system $\Confs$ satisfies \textup{(U)} exactly when $O_{\Confs}$
+  takes its values in $\mathbf{Par}$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proofs are in Appendix~\ref{app:proofs-contraction}. The op is built
+on the one-comma generators by Lemma~\ref{lem:typed-graphs}(2): multiply
+the configurations of the source, contract along the ghost edges, and
+transport to the flags of the target. Functoriality rests on one identity,
+the \emph{contraction of products},
+\begin{leftdisplay}
+\ctr{(C_1 C_2)}{(N_1 \cup N_2)} = (\ctr{C_1}{N_1}) \, (\ctr{C_2}{N_2}),
+\end{leftdisplay}
+for matchings $N_1$ of $C_1$ and $N_2$ of $C_2$. It needs only (C3) and
+the splitting half of (C4), not (C1): (C4) splits it into two
+contractions, and (C3) performs them one factor at a time. (C2) enters
+only to apply (C3) to the second factor, through the commutativity of the
+product, which holds up to the bijections that move the tags. The
+relations of Lemma~\ref{lem:typed-graphs}(3) are the
+axioms read in $\mathbf{G}_{\Types}$: (C1) is the target of $\mathsf{c}_N$,
+(C2) the first relation, (C3) the second and (C4) the last two. The second
+is the typed form of Kaufmann and Ward's relation~(5.4), which lets a loop
+contraction commute with a merger, and Getzler and Kapranov's composition
+$a \circ_{pq} b := c_{pq}(a \cdot b)$, a merger followed by the
+contraction of one pair, is their relation~(5.5): an edge contraction is a
+merger followed by a loop contraction \cite[\S5.1.2]{KaufmannWard2017}.
+Unitarity (U) is a property of the values of the op. Realisation (R) asks
+that some values be nonempty and some contractions nonzero, which no
+equation between morphisms expresses: the system with the empty
+configuration alone satisfies (C1)--(C4) and (U), gives any two parallel
+morphisms the same value, and is not realised once there is a type. The
+symbol map, which decides the
+sets $B$ that the operators $\D_B$ read, is extra data. In
+$\mathbf{G}^{\mathrm{ctd}}_{\Types}$ locality (C3) cannot even be stated,
+since a merger of two vertices with no ghost edge between them has a
+disconnected ghost graph; Proposition~\ref{prop:coherence-not-locality}
+below shows that it does not follow from functoriality there.
+
+% ---------------------------------------------------------------------------
 \subsection{Contraction and fusion}\label{contraction:operators}
 % ---------------------------------------------------------------------------
 
@@ -322,6 +525,24 @@ Grothendieck's sense, with $\D_B(1) = \zs$.
 The pairs of a product lie inside one factor or join two, and (C3)
 contracts inside a factor, which gives~(1); expanding the bracket with~(1)
 gives~(2) (Appendix~\ref{app:proofs-contraction}).
+
+\begin{remark}[Order two without square zero]\label{rem:master-equation}
+In stellar resolution the operator $\D_B$ does not square to zero. On
+$[\sy b^+, \sy b^-, \sy b^+, \sy b^-]$, each of the four pairs on $\sy b$ leaves
+$[\sy b^+, \sy b^-]$, whose one pair leaves $\emptyconf$, so
+\begin{leftdisplay}
+\D_{\sy b}^2 \, [\sy b^+, \sy b^-, \sy b^+, \sy b^-] = 4 \, \emptyconf.
+\end{leftdisplay}
+Under (C3), the stationary points of the contraction flow of
+Section~\ref{execution:flow}, the series $F \in z\series{\Lam(\Confs)}$
+with $\D_B F + \frac12 \fus{F}{F}_B = 0$, are by~\eqref{lem:exp-derivative}
+the $F$ with $\D_B(e^F) = 0$, since $e^F$ is invertible. Their equation
+has the form of the master equation that Kaufmann and Ward list for
+modular operads, $d(-) + \frac12 [-, -] + \Delta(-) = 0$, with $d = 0$
+\cite[Table~3]{KaufmannWard2017}; there the bracket is odd, and here the
+fusion bracket is symmetric.
+\end{remark}
+% status: by hand, proof in the remark
 
 Contraction keeps types, commutes with itself, and leaves alone what has
 nothing on the contracted symbols; each law uses its own axioms.
@@ -551,6 +772,60 @@ $\D_B$, while the law $\Flow_\tau \Flow_{\tau'} = \Flow_{\tau + \tau'}$ for
 parameter vectors, which mixes several symbols, uses
 Proposition~\ref{prop:laws}(1); for multiples of one set of symbols it
 needs nothing.
+
+Locality does not follow from the coherence of compositions. The next
+system is functorial along connected graphs, as a modular operad is, and
+has a commutative and unital product, but it fails (C3), and with it the
+correspondence.
+
+\begin{proposition}[Coherence does not give locality]%
+\label{prop:coherence-not-locality}
+Let $\Types := \{\sy a^+, \sy a^-, \sy e\}$, where $\sy a^+ \dual \sy a^-$
+is the only complementary pair, with the symbol $\sy a$. Let
+$\Confs_{\sy{e}}$ have one configuration on each typed set,
+$\Confs_{\sy{e}}[S] := \{t \colon S \to \Types\}$, written as the list of
+its types, with the transports and the types of typed sets and their union
+as product; for a matching $N$ of $t$, with $S' := S \setminus \bigcup N$,
+let
+\begin{leftdisplay}
+\ctr{t}{N} := \begin{cases}
+  \zs & \text{if } N \ne \emptyset,\ S' \ne \emptyset \text{ and }
+    t(S') = \{\sy e\},\\
+  t|_{S'} & \text{otherwise.}
+\end{cases}
+\end{leftdisplay}
+\begin{enumerate}
+\item $\Confs_{\sy{e}}$ satisfies \textup{(C1)}, \textup{(C2)},
+  \textup{(C4)}, \textup{(U)} and \textup{(R)}, but not \textup{(C3)}: for
+  the pair $N$ of $[\sy a^+, \sy a^-]$,
+  $\ctr{([\sy a^+, \sy a^-] \, [\sy e])}{N} = \zs$, while
+  $(\ctr{[\sy a^+, \sy a^-]}{N}) \, [\sy e] = [\sy e]$.
+\item The construction of Theorem~\ref{thm:feynman}(1), restricted to
+  $\mathbf{G}^{\mathrm{ctd}}_{\Types}$, is an op over
+  $\mathbf{G}^{\mathrm{ctd}}_{\Types}$.
+\item Theorem~\ref{thm:contraction-correspondence} fails for
+  $\Confs_{\sy{e}}$. For the groupoid $X$ of the two configurations
+  $[\sy a^+, \sy a^-]$ and $[\sy e]$, with weights and degrees $1$, so that
+  $\mu(X) = z[\sy a^+, \sy a^-] + z[\sy e]$, and for $x := [\sy e]$,
+  \begin{leftdisplay}
+  \cp_{\sy a, \Types} \, e^{\D_{\sy a}} e^{\mu(X)} = e^{zx}
+    + \frac{z}{1 - z},
+  \end{leftdisplay}
+  while the right side of the theorem is $zx - \log(1 - z)$, whose
+  exponential is $e^{zx}/(1 - z)$. In degree $2$ the logarithm of the left
+  side has the coefficient $\frac12 - x$, and the right side $\frac12$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Functoriality over $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ is the coherence of a
+modular operad, in the ungraded form of Kaufmann and Ward
+\cite[\S2.3.2]{KaufmannWard2017}. So this coherence, with a commutative and
+unital product beside it, does not give (C3), which is what the logarithm
+in Theorem~\ref{thm:contraction-correspondence} uses: in
+$\Confs_{\sy{e}}$, a matching that links copies of $[\sy a^+, \sy a^-]$
+annihilates the copies of $[\sy e]$ that stand beside them, unlinked. The
+proof is in Appendix~\ref{app:proofs-contraction}.
 
 \begin{table}[tbp]
 \centering

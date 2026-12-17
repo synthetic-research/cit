@@ -57,6 +57,230 @@ such label lies in $R$, $K$ has an occurrence required on $B$ exactly when
 $\Forget(K)$ has a literal on $B$.
 \end{proof}
 
+\begin{proof}[Proof of Lemma~\ref{lem:typed-graphs} (Typed graphs form a Feynman category)]
+(1) \emph{Composition.} Let $\phi \colon X \to Y$ and
+$\psi \colon Y \to Z$. A vertex $u$ of $Z$ with a flag $f$ is
+$\psi_V(\partial\psi^F(f))$, and $\partial\psi^F(f)$ is a vertex of $Y$
+with a flag, hence in the image of $\phi_V$; so $\psi_V\phi_V$ reaches
+$u$. The injection $\phi^F\psi^F$ keeps types, and
+$\psi_V\phi_V(\partial\phi^F\psi^F(f)) = \psi_V(\partial\psi^F(f)) =
+\partial f$. Since $\phi^F$ is injective, $F_X \setminus
+\phi^F\psi^F(F_Z)$ is the disjoint union of
+$F_X \setminus \phi^F(F_Y)$, covered by $N_\phi$, and of
+$\phi^F(F_Y \setminus \psi^F(F_Z))$, covered by $\phi^F(N_\psi)$; the
+pairs of $\phi^F(N_\psi)$ have complementary types, and the two flags of
+$\phi^F\{g, g'\}$ lie over $\psi_V(\partial g) = \psi_V(\partial g')$. So
+$\psi\phi$ is a morphism; composition is associative, since
+$N_\phi \cup \phi^F(N_\psi \cup \psi^F(N_\chi)) = N_{\psi\phi} \cup
+(\psi\phi)^F(N_\chi)$, and has the identities as units. Disjoint union,
+with the bijections of indices and flags that move the tags as
+associativity, unit and symmetry, makes $\mathbf{G}_{\Types}$ symmetric
+monoidal.
+
+\emph{Isomorphisms.} If $\psi\phi$ and $\phi\psi$ are identities, then
+$N_\phi \subseteq N_{\psi\phi} = \emptyset$, and $\phi_V$ and $\phi^F$
+are bijections with inverses $\psi_V$ and $\psi^F$. Conversely, if
+$\phi_V$ and $\phi^F$ are bijections and $N_\phi = \emptyset$, then
+$(\phi_V^{-1}, (\phi^F)^{-1}, \emptyset)$ is a morphism: for a flag $f'$
+of $X$ with $f' = \phi^F(f)$, $\phi_V(\partial f') = \partial f$. So an
+isomorphism is a bijection of the vertices with, at each vertex $v$, a
+bijection $S_{\phi_V(v)} \to S_v$ that keeps types, which is a morphism of
+$\mathbf{V}_{\Types}^\otimes$ between the families listed in some order; so
+$\imath^\otimes$ is fully faithful onto $\operatorname{Iso}(\mathbf
+G_{\Types})$, and essentially surjective since every family is isomorphic
+to one indexed by $\{1, \dots, n\}$. This is condition~(1) of
+Definition~\ref{def:feynman-category}.
+
+\emph{Fibres.} For $\phi \colon X \to Y$ and a vertex $w$ of $Y$, let
+$X_w$ be the family of the vertices of $\phi_V^{-1}(w)$, and $\phi_w$ the
+restriction of $\phi_V$, of $\phi^F$ to $S_w$, and of $N_\phi$ to the
+pairs at these vertices. Each $\phi_w$ is a morphism: if $S_w$ is
+nonempty, its flags lie at vertices of the fibre; a flag of $X_w$ outside
+$\phi^F(S_w)$ lies in a pair of $N_\phi$, whose two flags lie over the
+same vertex, $w$. So $\phi = \bigsqcup_w \phi_w$, up to the bijection
+$X \iso \bigsqcup_w X_w$; and an isomorphism between two such unions is a
+bijection of the target vertices with isomorphisms of the fibres over
+them, determined by its two components. This is condition~(2), and
+condition~(3) holds because a family is determined up to isomorphism by
+finite data and there are finitely many morphisms between two families.
+The isomorphisms have one vertex in each fibre and no ghost edge, so they
+lie in $\mathbf{G}^{\mathrm{ctd}}_{\Types}$, and so do disjoint unions of its
+morphisms. For a composite $\psi\phi$ of morphisms of
+$\mathbf{G}^{\mathrm{ctd}}_{\Types}$ and a vertex $u$ of $Z$, the fibre of
+$\psi\phi$ over $u$ is the union of the fibres of $\phi$ over the
+vertices of the fibre of $\psi$ over $u$; each of these is connected or
+empty, and each ghost edge $\{g, g'\}$ of $\psi$ gives the ghost edge
+$\phi^F\{g, g'\}$ between the fibres over $\partial g$ and $\partial g'$.
+A vertex of $Y$ with an empty fibre has no flag, hence no ghost edge of
+$\psi$, so the connected ghost graph of $\psi$ over $u$ either is that one
+vertex, and the fibre of $\psi\phi$ is empty, or has only vertices with
+nonempty fibres, which are then joined.
+
+(2) The decomposition into one-comma generators is the one above. For
+$\phi \colon X \to *_{(S,t)}$, the composite
+$\mathsf{t}_\rho \circ \mathsf{c}_{N_\phi} \circ \mathsf{m}_X$ sends every
+vertex to the one vertex of the target; its map of flags is
+$\mathrm{id} \circ \mathrm{incl} \circ \phi^F = \phi^F$, since
+$F_X \setminus \bigcup N_\phi = \phi^F(S)$; and its ghost edges are
+$\emptyset \cup N_\phi \cup \emptyset$. When $X$ is empty, $S$ is empty,
+and $\phi = \mathsf{m}_\emptyset$.
+
+(3) In each relation the two sides have the same map of vertices, the
+same map of flags (an inclusion composed with $s^{-1}$ in the first, the
+inclusion of $(S \setminus \bigcup N) \sqcup S'$ in $S \sqcup S'$ in the
+second, an inclusion in the third) and the same ghost edges ($N$ in the
+first two, $N \cup N'$ in the third).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:feynman} (Contraction systems are ops)]
+(1) For a family $C = (C_v)_{v \in V}$ of configurations, write
+$\prod_v C_v$ for their product taken in any order and bracketing,
+transported to the positions $\bigsqcup_v S_v$ along the bijection that
+keeps the origin of each position; the product is associative,
+commutative and unital up to the bijections that move the tags, which
+keep origins, so all orders and bracketings give the same configuration,
+with the types of the factors, and the empty family gives $\emptyconf$.
+Put $O(X) := \prod_{v \in V_X} \Confs[S_v, t_v]$, the families of
+configurations with the types of the vertices. For a one-comma generator
+$\phi \colon X \to *_{(S,t)}$ and $\rho := (\phi^F)^{-1}$, put
+\begin{leftdisplay}
+O(\phi)(C) := \rho_*\Bigl(\ctr{\Bigl(\prod_v C_v\Bigr)}{N_\phi}\Bigr);
+\end{leftdisplay}
+$N_\phi$ is a matching of $\prod_v C_v$, by (C1) every configuration of
+the contraction has the types $t_X$ on $\phi^F(S)$, and $\rho_*$ gives them
+the types $t_X \circ \phi^F = t$. For any morphism, $O(\phi)$ is the tensor
+product of the values at its one-comma generators, which are unique by
+Lemma~\ref{lem:typed-graphs}(2). Then $O$ is strictly monoidal, with
+$O(X \sqcup Y) = O(X) \times O(Y)$, and symmetric; by (C4),
+$\ctr{C}{\emptyset} = C$, so $O$ sends the morphisms with no ghost edge to
+maps of sets and the identities to identities, and its values at
+$\mathsf{t}_s$, at the merger of two vertices, at $\mathsf{m}_\emptyset$ and
+at $\mathsf{c}_N$ are those stated.
+
+It remains that $O(\psi\phi) = O(\psi) O(\phi)$. Both sides are tensor
+products over the vertices of the target, so let $\psi \colon Y \to
+*_{(S,t)}$ be a one-comma generator, and $\phi = \bigsqcup_w \phi_w$
+with $\phi_w \colon X_w \to *_{(S_w, t_w)}$, $\rho_w := (\phi_w^F)^{-1}$
+and $P_w := \prod_{v \in V_{X_w}} C_v$. First, the contraction of products
+holds, and its proof does not use (C1). Let $N_1$ and $N_2$ be matchings
+of $C_1$ and $C_2$. By (C3), $\ctr{(C_1 C_2)}{N_1} = (\ctr{C_1}{N_1}) \,
+C_2$, whose configurations are the $D C_2$ for the configurations $D$ of
+$\ctr{C_1}{N_1}$; the product keeps the types of $C_2$, so $N_2$ is a
+matching of each of them, and the splitting half of (C4) gives
+$\ctr{(C_1 C_2)}{(N_1 \cup N_2)} = \ctr{((\ctr{C_1}{N_1}) \, C_2)}{N_2}$.
+For each $D$, write $D C_2 = \tau_*(C_2 D)$ with $\tau$ the bijection that
+exchanges the tags; (C2) along $\tau$, then (C3) for the matching $N_2$
+of $C_2$, then commutativity again give
+$\ctr{(D C_2)}{N_2} = D \, (\ctr{C_2}{N_2})$. So (C2) enters only
+because the product commutes up to moving the tags. By
+induction on the number of factors,
+$\prod_w \ctr{P_w}{N_{\phi_w}} = \ctr{(\prod_v C_v)}{N_\phi}$. The
+product commutes with transports, by naturality, so
+\begin{leftdisplay}
+O(\psi) O(\phi)(C)
+  &= \rho_{\psi *}\Bigl(\ctr{\Bigl(\textstyle\prod_w \rho_{w*}
+    (\ctr{P_w}{N_{\phi_w}})\Bigr)}{N_\psi}\Bigr)\\
+  &= \rho_{\psi *}\Bigl(\ctr{\bigl(\textstyle(\bigsqcup_w \rho_w)_*
+    \ctr{(\prod_v C_v)}{N_\phi}\bigr)}{N_\psi}\Bigr)\\
+  &= \bigl(\rho_\psi \circ (\textstyle\bigsqcup_w \rho_w)|\bigr)_*
+    \Bigl(\ctr{\bigl(\ctr{(\textstyle\prod_v C_v)}{N_\phi}\bigr)}{%
+    \phi^F(N_\psi)}\Bigr)\\
+  &= O(\psi\phi)(C),
+\end{leftdisplay}
+by (C2), since $(\bigsqcup_w \rho_w)^{-1}(N_\psi) = \phi^F(N_\psi)$; then by
+(C4), since $N_\phi \cup \phi^F(N_\psi) = N_{\psi\phi}$; and since the
+composite of the transports is the inverse of
+$(\psi\phi)^F = \phi^F\psi^F$ on its image.
+
+(2) Put $s_* := O(\mathsf{t}_s)$, a bijection, since $\mathsf{t}_s$ is an
+isomorphism with no ghost edge; $C C' := O(\mathsf{m})(C, C')$ through the
+structure bijection, and $\emptyconf := O(\mathsf{m}_\emptyset)(\ast)$,
+which are maps of sets since mergers have no ghost edge; and
+$\ctr{C}{N} := O(\mathsf{c}_N)(C)$. The type of $C \in O(*_{(S,t)})$ is
+$t$. The product is natural, with the types of its factors, and
+associative, commutative and unital up to the bijections that move the
+tags, because the corresponding composites of mergers and transports are
+equal in $\mathbf{G}_{\Types}$: each is the merger of the same vertices with
+the same map of flags. Axiom (C1) holds by the target of $\mathsf{c}_N$,
+and (C2), (C3) and (C4) are the images under $O$ of the relations of
+Lemma~\ref{lem:typed-graphs}(3). By Lemma~\ref{lem:typed-graphs}(2), a
+one-comma generator is $\mathsf{t}_\rho \circ \mathsf{c}_{N_\phi} \circ
+\mathsf{m}_X$, and $\mathsf{m}_X$ is a composite of mergers of two vertices,
+transports and the unit; so $O(\phi)$ is computed from the operations of
+$\Confs_{O}$ by the formula of~(1). Hence $O_{\Confs_{O}}$ and $O$ agree on the
+one-comma generators, up to the structure bijections
+$O(X) \iso \prod_v O(*_v)$, and so on all morphisms, both being monoidal.
+That $\Confs_{O_{\Confs}} = \Confs$ is the list of values in~(1).
+
+(3) Transports and products are maps of sets, and a value of $O_{\Confs}$ is
+a tensor product of composites of these with contractions. Composites and
+tensor products of maps whose values are $\zs$ or one element have the same
+property, and $O_{\Confs}(\mathsf{c}_N)$ has it exactly when every
+contraction is $\zs$ or one configuration.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:coherence-not-locality} (Coherence does not give locality)]
+(1) Contraction keeps the types of the positions left, which is (C1); a
+bijection $s$ carries $N$, $S'$ and the condition of the first case to
+$sN$, $s(S')$ and the same condition for $s_* t$, which is (C2); and a
+contraction is $\zs$ or one configuration, which is (U). Every type is the
+type of a configuration on one position, and
+$\ctr{[\sy a^+, \sy a^-]}{N} = \emptyconf \ne \zs$ for its pair, which is
+(R). The union of typed sets is natural and associative, commutative and
+unital up to the bijections that move the tags. For (C4),
+$\ctr{t}{\emptyset} = t$ by the second case. Let $N \cup N'$ be a matching
+of $t$, with $N$ and $N'$ disjoint,
+$S'' := S \setminus \bigcup(N \cup N')$ and
+$S' := S \setminus \bigcup N = S'' \sqcup \bigcup N'$; the positions of
+$\bigcup N'$ have the types $\sy a^\pm$. If $N \cup N' \ne \emptyset$ and
+$S''$ is nonempty with only the type $\sy e$, then
+$\ctr{t}{(N \cup N')} = \zs$, and so is $\ctr{(\ctr{t}{N})}{N'}$: if
+$N' = \emptyset$, then $N \ne \emptyset$, $S' = S''$ and
+$\ctr{t}{N} = \zs$; if $N' \ne \emptyset$, then $S'$ has a position of
+type $\sy a^\pm$, so $\ctr{t}{N} = t|_{S'}$, and $\ctr{t|_{S'}}{N'} =
+\zs$. Otherwise $\ctr{t}{(N \cup N')} = t|_{S''}$, and $S'$ is not
+nonempty with only the type $\sy e$: if $S''$ has a position of type
+$\sy a^\pm$, so has $S'$, and if $S''$ is empty, $S' = \bigcup N'$. So
+$\ctr{t}{N} = t|_{S'}$, and $\ctr{t|_{S'}}{N'} = t|_{S''}$. The failure of
+(C3) is the computation in the statement.
+
+(2) The construction is monoidal and keeps identities, and the morphisms
+of $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ are disjoint unions of one-comma
+generators in $\mathbf{G}^{\mathrm{ctd}}_{\Types}$, so it suffices, as in the
+proof of Theorem~\ref{thm:feynman}(1), to compare $O(\psi) O(\phi)$ and
+$O(\psi\phi)$ for a one-comma generator $\psi \colon Y \to *_{(S,t)}$ and
+$\phi = \bigsqcup_w \phi_w$, all in $\mathbf{G}^{\mathrm{ctd}}_{\Types}$.
+Both sides are a coefficient $0$ or $1$ times the one configuration with
+the types $t$. The right side is $\zs$ exactly when
+$N_{\psi\phi} \ne \emptyset$ and the flags of $(\psi\phi)^F(S)$ are
+nonempty with only the type $\sy e$; the left side exactly when some
+$\phi_w$ has $N_{\phi_w} \ne \emptyset$ and $\phi_w^F(S_w)$ nonempty with
+only the type $\sy e$, or $N_\psi \ne \emptyset$ and $\psi^F(S)$ is so. If
+the right side is $\zs$ and $N_\psi = \emptyset$, the connected ghost graph
+of $\psi$ has no edge, so $Y$ has one vertex $w$, $\psi$ is a transport and
+$N_{\phi_w} = N_{\psi\phi} \ne \emptyset$: the left side is $\zs$.
+Conversely, if $N_\psi \ne \emptyset$ and $\psi^F(S)$ is nonempty with only
+the type $\sy e$, the right side is $\zs$. If some $\phi_w$ is as above,
+the vertex $w$ of $Y$ has only flags of type $\sy e$, which lie in no pair,
+so the connected ghost graph of $\psi$ is the vertex $w$ alone: $\psi$ is a
+transport, $(\psi\phi)^F(S)$ is $\phi_w^F(S_w)$, and
+$N_{\psi\phi} \supseteq N_{\phi_w}$, so the right side is $\zs$.
+
+(3) The axioms (C1) and (C4) hold, so by
+Proposition~\ref{prop:matching} $e^{\D_{\sy a}}$ sums the contractions
+along all matchings on $\sy a$, and $\cp_{\sy a, \Types}$ keeps those that
+cover every position of type $\sy a^\pm$. For
+$[\sy a^+, \sy a^-]^m [\sy e]^n$ there are $m!$ such matchings, and each
+leaves $[\sy e]^n$, or $\zs$ when $m$ and $n$ are both positive. So the
+left side is $\sum_n z^n x^n / n! + \sum_{m \ge 1} z^m$. The connected
+interactions complete on $\sy a$ are one copy of $[\sy e]$, with no pair,
+and the $k$-cycles of copies of $[\sy a^+, \sy a^-]$, with the value
+$\emptyconf$ and $k$ rotations; so the right side is
+$zx + \sum_k z^k / k$. In degree $2$, with $u := e^{zx} - 1 + z/(1 - z)$,
+the coefficient of $z^2$ in $\log(1 + u) = u - u^2/2 + \cdots$ is
+$1 + x^2/2 - (1 + x)^2/2 = \frac12 - x$.
+\end{proof}
+
 \begin{proof}[Proof of Proposition~\ref{prop:order-two} (Contraction is of order two)]
 (1) A pair inside $C_1$ contracts $C_1 C_2 C_3$ to
 $(\ctr{C_1}{P}) \, C_2 C_3$, and a pair with one end in $C_1$ and the other
