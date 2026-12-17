@@ -1037,6 +1037,163 @@ $0$ is finite everywhere. Nonnegativity is what replaces regularity: it
 makes $m$ superadditive, hence monotone, and these two properties give
 the derivative at $0$.
 
+\paragraph{Any sign.} A function $m \colon (0, 1) \to \mathbb{R}$ of any
+sign defines $\sm FG_m$ as well, when the sum over the circuits converges
+absolutely; the test must then ask for this, since the circuits come in no
+order. Without nonnegativity, superadditivity is lost, and with it the
+proof above. A bound at $0$ that decays as a power of $x$ takes its place.
+
+\begin{proposition}[Measurements of any sign]\label{prop:classical-signed}
+Let $m \colon (0, 1) \to \mathbb{R}$ be a function, and let $C \ge 0$,
+$\alpha > 0$ and $x_0 \in (0, 1)$ be such that
+\begin{leftdisplay}
+\lvert m(x) \rvert \le C x^\alpha \qquad (0 < x \le x_0).
+\end{leftdisplay}
+Suppose that, for the graphs $F$ and $G$ of
+Proposition~\ref{prop:goi-forced}, for every $k \ge 2$ and all weights in
+$(0, 1)$ with a sum less than $1$, the sum that defines $\sm FG_m$
+converges absolutely and merging does not change it. Then there is
+$c \in \mathbb{R}$ with
+\begin{leftdisplay}
+m(x) = -c \log(1 - x) \qquad (0 < x < 1).
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Since $x^\alpha \le x^{\min(\alpha, 1)}$ for $x \le 1$, we may assume
+$\alpha \le 1$. We fix $x_1 \in (0, \frac12]$ with $x_1 \le x_0$ and
+$x_1^\alpha \le \frac14$.
+
+\emph{The defect.} For $a, b > 0$ with $a + b < 1$, the hypothesis for two
+edges reads $m(a + b) = \sum_{i + j \ge 1} L(i, j) \, m(a^i b^j)$, as
+above. The words $a$ and $b$ give the terms $m(a)$ and $m(b)$, and no
+other word in one letter is primitive, so the \emph{defect} of $m$ is
+\begin{leftdisplay}
+\delta(a, b) := m(a + b) - m(a) - m(b)
+  = \sum_{i, j \ge 1} L(i, j) \, m\bigl(a^i b^j\bigr).
+\end{leftdisplay}
+A primitive word of length $n$ has $n$ distinct rotations, and
+$\binom{n}{i}$ words have $i$ letters $a$ and $n - i$ letters $b$, so
+$n \, L(i, n - i) \le \binom{n}{i}$; and
+$\binom{n}{i} \le n \binom{n - 2}{i - 1}$ for $1 \le i \le n - 1$, since
+$i(n - i) \ge n - 1$. Suppose now that $\lvert m(y) \rvert \le K y^\beta$
+for $0 < y \le x_1$, with $K \ge 0$ and $\alpha \le \beta \le 1$. When
+$a + b \le x_1$, every $a^i b^j$ with $i, j \ge 1$ is at most $x_1$, and
+$a^\beta + b^\beta \le 2 x_1^\alpha \le \frac12$, so
+\begin{leftdisplay}
+\lvert \delta(a, b) \rvert
+  \le K \sum_{i, j \ge 1} \binom{i + j - 2}{i - 1} a^{\beta i} b^{\beta j}
+  = \frac{K (ab)^\beta}{1 - a^\beta - b^\beta}
+  \le 2K (ab)^\beta.
+\end{leftdisplay}
+
+\emph{Raising the exponent.} Under the same assumption, let
+$x \in (0, x_1]$, and let $r \ge 0$ be the integer with
+$x_1/2 < 2^r x \le x_1$. Since $m(2y) = 2m(y) + \delta(y, y)$ when
+$2y \le x_1$,
+\begin{leftdisplay}
+m(x) = 2^{-r} m(2^r x) - \sum_{s = 0}^{r - 1} 2^{-s - 1}
+  \delta(2^s x, 2^s x).
+\end{leftdisplay}
+The first term is at most $2^{-r} K x_1^\beta \le 2K x_1^{\beta - 1} x$ in
+absolute value, as $2^{-r} < 2x/x_1$, and the sum is at most
+$K x^{2\beta} \sum_{s < r} 2^{(2\beta - 1)s}$. If $2\beta < 1$, the last
+sum is bounded, and $\lvert m(x) \rvert \le K' x^{2\beta}$ for
+$0 < x \le x_1$, with a constant $K'$. If $2\beta = 1$, it is
+$r \le \log_2(x_1/x)$, and $\lvert m(x) \rvert \le K' x^{3/4}$. If
+$2\beta > 1$, it is at most $2^{(2\beta - 1)r}/(2^{2\beta - 1} - 1)$, with
+$2^r \le x_1/x$, and $\lvert m(x) \rvert \le K' x$. Starting from
+$\beta = \alpha$ and $K = C$, finitely many steps give a constant $K$ with
+$\lvert m(x) \rvert \le K x$ for $0 < x \le x_1$.
+
+\emph{The derivative at $0$.} By the bound on the defect with $\beta = 1$,
+$\lvert \delta(a, b) \rvert \le 2K ab$ when $a + b \le x_1$. As in the
+proof of Proposition~\ref{prop:goi-forced}, we compare $m(y')$ with
+$m(y)$ through multiples of $y'$. For $0 < y' < y \le x_1$, let
+$n := \lfloor y/y' \rfloor$ and $r := y - n y'$, so that $0 \le r < y'$.
+Adding $y'$ to itself $n$ times, and then $r$, gives
+\begin{leftdisplay}
+m(y) = n \, m(y') + \sum_{1 \le j < n} \delta(j y', y')
+  + m(r) + \delta(n y', r),
+\end{leftdisplay}
+where the last two terms are read as $0$ when $r = 0$. Since
+$\lvert \delta(j y', y') \rvert \le 2K j y'^2$, $\lvert m(r) \rvert \le K y'$
+and $\lvert \delta(n y', r) \rvert \le 2K y y'$, this gives
+$\lvert m(y) - n \, m(y') \rvert \le K y^2 + K y' + 2K y y'$; and
+$\lvert n/y - 1/y' \rvert = r/(y y') < 1/y$, so
+\begin{leftdisplay}
+\Bigl\lvert \frac{m(y)}{y} - \frac{m(y')}{y'} \Bigr\rvert
+  \le \frac{\lvert m(y) - n \, m(y') \rvert}{y}
+  + \lvert m(y') \rvert \Bigl\lvert \frac{n}{y} - \frac{1}{y'} \Bigr\rvert
+  \le K y + 2K y' + \frac{2K y'}{y}.
+\end{leftdisplay}
+Given $\varepsilon > 0$, fix $y$ with $K y < \varepsilon$: then $m(y')/y'$
+lies within $2\varepsilon$ of $m(y)/y$ for all small enough $y'$. So
+$m(y)/y$ satisfies Cauchy's criterion as $y \to 0$, and tends to a limit
+$c$.
+
+\emph{The logarithm.} This is the last step of the proof of
+Proposition~\ref{prop:goi-forced}, with absolute values. For
+$x \in (0, 1)$ and $k \ge \max(2, x/x_1)$, the hypothesis on $k$ edges of
+weight $x/k$ reads $m(x) = \sum_{n \ge 1} M_k(n) \, m((x/k)^n)$. The term
+of $n$ is at most $K x^n/n$ in absolute value, as $(x/k)^n \le x_1$ and
+$n M_k(n) \le k^n$, and it tends to $c x^n/n$ as $k \to \infty$, as
+$n M_k(n) k^{-n} \to 1$ and $m(y)/y \to c$. Tannery's theorem gives
+$m(x) = \sum_{n \ge 1} c x^n/n = -c \log(1 - x)$.
+\end{proof}
+
+Conversely, the functions $-c \log(1 - x)$ pass the test, with absolute
+convergence, by Proposition~\ref{prop:goi-forced} applied to
+$\lvert c \rvert$. The proof uses only two edges of any weights and $k$
+edges of equal weights, and it holds as it stands for functions with
+values in a real Banach space, with the norm in place of the absolute
+value; the conclusion is then $m(x) = -\log(1 - x) \, v$ for a vector $v$.
+Some regularity is needed, under the axiom of choice.
+
+\begin{remark}[Derivations]\label{rem:classical-derivation}
+A \emph{derivation} of $\mathbb{R}$ is a function
+$D \colon \mathbb{R} \to \mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and
+$D(xy) = x D(y) + y D(x)$. It vanishes on $\mathbb{Q}$, since it is
+additive and $D(1) = D(1 \cdot 1) = 2 D(1)$. Nonzero derivations exist
+under the axiom of choice: for a transcendence basis $T$ of $\mathbb{R}$
+over $\mathbb{Q}$ and $t \in T$, the derivative in $t$ on $\mathbb{Q}(T)$
+extends to $\mathbb{R}$, which is algebraic over $\mathbb{Q}(T)$
+\cite[Ch.~14]{Kuczma2009}. For a nonzero derivation $D$, the function
+\begin{leftdisplay}
+m_D(x) := \frac{D(x)}{1 - x} \qquad (0 < x < 1)
+\end{leftdisplay}
+passes the test of Proposition~\ref{prop:classical-signed}, for every
+$k \ge 2$ and all weights, with absolute convergence. It is not of the
+form $-c \log(1 - x)$, which vanishes at $\frac12$ only for $c = 0$:
+$m_D$ vanishes at $\frac12$, but not on all of $(0, 1)$, as $D$ is
+additive and not zero.
+
+To see that $m_D$ passes the test, let the $k$ edges have the weights
+$w_1, \dots, w_k$, with $S := w_1 + \dots + w_k < 1$, and let $w_\nu$ be
+the weight of a word $\nu$ and $n_j(\nu)$ its number of letters $j$. The
+identity $-\log(1 - S) = \sum_\nu \bigl(-\log(1 - w_\nu)\bigr)$, over the primitive
+words up to rotation, is the converse in Proposition~\ref{prop:goi-forced}.
+Both sides are power series in $w_1, \dots, w_k$ with nonnegative
+coefficients, and the point lies inside their domain of convergence, so
+the derivative in $w_j$ can be taken term by term:
+\begin{leftdisplay}
+\frac{1}{1 - S} = \sum_\nu \frac{n_j(\nu) \, w_\nu / w_j}{1 - w_\nu}.
+\end{leftdisplay}
+Multiply by $D(w_j)$ and sum over $j$. The left side becomes
+$D(S)/(1 - S) = m_D(S)$, and, since
+$D(w_\nu) = \sum_j n_j(\nu) (w_\nu / w_j) D(w_j)$ by the product rule, the
+right side becomes $\sum_\nu m_D(w_\nu)$. The same computation with
+$\lvert D(w_j) \rvert$ bounds $\sum_\nu \lvert m_D(w_\nu) \rvert$ by
+$\sum_j \lvert D(w_j) \rvert / (1 - S)$.
+
+By Proposition~\ref{prop:classical-signed}, $m_D$ has no power bound at
+$0$; it is not even bounded near $0$, as an additive function bounded on
+an interval is linear, and a linear derivation is zero. We owe this
+example to an external review of an earlier version of this series.
+\end{remark}
+% status: by hand, proof in the remark
+
 \paragraph{Length.} The proposition concerns measurements that read a
 circuit through its weight alone. What if a measurement may also read the
 length of the circuit? An alternating circuit takes edges of $F$ and of
