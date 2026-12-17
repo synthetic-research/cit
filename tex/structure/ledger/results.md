@@ -234,9 +234,9 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-322](#str-322) | Proposition A.37 | A dead link with a twin | by hand |  | [sections/app-proofs-plain.tex:1542](../sections/app-proofs-plain.tex#L1542) |
 | [STR-323](#str-323) | Theorem A.38 | Transparency is undecidable | by hand |  | [sections/app-proofs-plain.tex:1608](../sections/app-proofs-plain.tex#L1608) |
 | [STR-324](#str-324) | Question A.39 |  | open |  | [sections/app-proofs-plain.tex:1698](../sections/app-proofs-plain.tex#L1698) |
-| [STR-209](#str-209) | Proposition A.40 |  | by hand |  | [sections/app-proofs-plain.tex:1858](../sections/app-proofs-plain.tex#L1858) |
-| [STR-325](#str-325) | Lemma A.41 | Signs | by hand |  | [sections/app-proofs-plain.tex:1906](../sections/app-proofs-plain.tex#L1906) |
-| [STR-326](#str-326) | Lemma A.42 | One link | by hand |  | [sections/app-proofs-plain.tex:1934](../sections/app-proofs-plain.tex#L1934) |
+| [STR-325](#str-325) | Lemma A.40 | Signs | by hand |  | [sections/app-proofs-plain.tex:1719](../sections/app-proofs-plain.tex#L1719) |
+| [STR-326](#str-326) | Lemma A.41 | One link | by hand |  | [sections/app-proofs-plain.tex:1747](../sections/app-proofs-plain.tex#L1747) |
+| [STR-209](#str-209) | Proposition A.42 |  | by hand |  | [sections/app-proofs-plain.tex:1958](../sections/app-proofs-plain.tex#L1958) |
 | [STR-210](#str-210) | Proposition A.43 | Explicit forms | by hand |  | [sections/app-proofs-sources.tex:180](../sections/app-proofs-sources.tex#L180) |
 | [STR-211](#str-211) | Definition B.1 | One partner |  |  | [sections/app-one-partner.tex:20](../sections/app-one-partner.tex#L20) |
 | [STR-212](#str-212) | Proposition B.2 | Covers | by hand |  | [sections/app-one-partner.tex:55](../sections/app-one-partner.tex#L55) |
@@ -4753,7 +4753,7 @@ structural maximality executes a public link.
 - Label `prop:LB`; [sections/s7-plain.tex:868–887](../sections/s7-plain.tex#L868); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/s7-plain.tex:890–904](../sections/s7-plain.tex#L890).
 - Status: by hand, proof in the paper
-- Cited by: [Proposition A.40](#str-209).
+- Cited by: [Proposition A.42](#str-209).
 - Fingerprint `6d76318fd579e883`, proofs `f8f87890315ed354`.
 
 ```latex
@@ -4827,7 +4827,7 @@ Under structural maximality:
 <a id="str-155"></a>
 
 - Label `thm:caps`; [sections/s7-plain.tex:1043–1073](../sections/s7-plain.tex#L1043); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/app-proofs-plain.tex:1714–1780](../sections/app-proofs-plain.tex#L1714).
+- Proofs: [sections/app-proofs-plain.tex:1814–1880](../sections/app-proofs-plain.tex#L1814).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.26](#str-203), [Fact 2.6](#str-010), [Theorem A.29](#str-206).
 - Cited by: [Lemma A.33](#str-318), [Proposition A.37](#str-322), [Question A.39](#str-324).
@@ -4926,7 +4926,7 @@ Let $\lambda = (\ell, m)$ be a public link of $P$ and $c := \sym(\lambda)$.
 <a id="str-156"></a>
 
 - Label `prop:symmetric-boundary`; [sections/s7-plain.tex:1196–1219](../sections/s7-plain.tex#L1196); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/app-proofs-plain.tex:1814–1855](../sections/app-proofs-plain.tex#L1814).
+- Proofs: [sections/app-proofs-plain.tex:1914–1955](../sections/app-proofs-plain.tex#L1914).
 - Status: partly Lean: (1) under structural maximality, Examples.WitnessSymmetry.direct_maximal (F15), at main 8438f77d; by hand: the rest, proof in the paper
 - Lean: [`Examples.WitnessSymmetry.direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean#L869).
 - Cites: [Definition 3.11](#str-028), [Lemma A.3](#str-180).
@@ -6451,12 +6451,47 @@ $\sy c$ from Lemma~\ref{lem:generic-probes}(2).
 \end{enumerate}
 ```
 
-### STR-209: Proposition A.40
+### STR-325: Lemma A.40 (Signs)
+
+<a id="str-325"></a>
+
+- Label `lem:signs`; [sections/app-proofs-plain.tex:1719–1722](../sections/app-proofs-plain.tex#L1719); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:1725–1737](../sections/app-proofs-plain.tex#L1725).
+- Status: by hand, proof in the paper
+- Fingerprint `1ae37ec76ba48292`, proofs `d11da16f3f4e1b98`.
+
+```latex
+Let $R$ represent $P$ on sets, and $e^s(t)$ be a literal of $R$ on a
+public symbol $e$. Then $P$ has a literal on $e$ of sign $s$.
+```
+
+### STR-326: Lemma A.41 (One link)
+
+<a id="str-326"></a>
+
+- Label `lem:one-link`; [sections/app-proofs-plain.tex:1747–1757](../sections/app-proofs-plain.tex#L1747); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:1760–1770](../sections/app-proofs-plain.tex#L1760).
+- Status: by hand, proof in the paper
+- Fingerprint `1dc718764dc54373`, proofs `f05c20fa47128633`.
+
+```latex
+Let $R$ be a plain programme with exactly one link, between position $r$
+of its clause $C$ and position $s$ of its clause $C'$, and let $C$ have
+$d$ positions. If $C$ and $C'$ are distinct, every accepted interaction
+over $R$ on $\Sym$ with a link is a pair of an instance of $C$ linked at
+$r$ to one of $C'$ at $s$. If they are the same clause, it is a cycle of
+$k \geq 1$ instances of $C$, each linked at $s$ to the next at $r$, and
+its plain residual has $k(d - 2)$ entries. So $R_{\Sym}$ has at most
+one class with a link if $C \neq C'$, and, if $C = C'$ and $d \neq 2$, at
+most one with a link and $n$ entries in its plain residual, for each $n$.
+```
+
+### STR-209: Proposition A.42
 
 <a id="str-209"></a>
 
-- Label `prop:variables`; [sections/app-proofs-plain.tex:1858–1872](../sections/app-proofs-plain.tex#L1858); Section A.6 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:1875–1888](../sections/app-proofs-plain.tex#L1875).
+- Label `prop:variables`; [sections/app-proofs-plain.tex:1958–1972](../sections/app-proofs-plain.tex#L1958); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:1975–1988](../sections/app-proofs-plain.tex#L1975).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.20](#str-154).
 - Fingerprint `ceb3687f8825a65b`, proofs `0983d42874e13128`.
@@ -6475,41 +6510,6 @@ plain programme over the symbols of $P^{\mathrm{int}}$ and fresh private
 symbols such that $R_{\Sym}$ has one class, with plain residual $[\sy
 c^+(\sy 0)]$, and $(R + [\sy c^-(\sy 1)])_{\Sym}$ has no class. Then the
 class of $R_{\Sym}$ has a link: it is not a clause of $R$ alone.
-```
-
-### STR-325: Lemma A.41 (Signs)
-
-<a id="str-325"></a>
-
-- Label `lem:signs`; [sections/app-proofs-plain.tex:1906–1909](../sections/app-proofs-plain.tex#L1906); Section A.6 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:1912–1924](../sections/app-proofs-plain.tex#L1912).
-- Status: by hand, proof in the paper
-- Fingerprint `1ae37ec76ba48292`, proofs `d11da16f3f4e1b98`.
-
-```latex
-Let $R$ represent $P$ on sets, and $e^s(t)$ be a literal of $R$ on a
-public symbol $e$. Then $P$ has a literal on $e$ of sign $s$.
-```
-
-### STR-326: Lemma A.42 (One link)
-
-<a id="str-326"></a>
-
-- Label `lem:one-link`; [sections/app-proofs-plain.tex:1934–1944](../sections/app-proofs-plain.tex#L1934); Section A.6 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:1947–1957](../sections/app-proofs-plain.tex#L1947).
-- Status: by hand, proof in the paper
-- Fingerprint `1dc718764dc54373`, proofs `f05c20fa47128633`.
-
-```latex
-Let $R$ be a plain programme with exactly one link, between position $r$
-of its clause $C$ and position $s$ of its clause $C'$, and let $C$ have
-$d$ positions. If $C$ and $C'$ are distinct, every accepted interaction
-over $R$ on $\Sym$ with a link is a pair of an instance of $C$ linked at
-$r$ to one of $C'$ at $s$. If they are the same clause, it is a cycle of
-$k \geq 1$ instances of $C$, each linked at $s$ to the next at $r$, and
-its plain residual has $k(d - 2)$ entries. So $R_{\Sym}$ has at most
-one class with a link if $C \neq C'$, and, if $C = C'$ and $d \neq 2$, at
-most one with a link and $n$ entries in its plain residual, for each $n$.
 ```
 
 ### STR-210: Proposition A.43 (Explicit forms)
@@ -7931,7 +7931,7 @@ diverge, and a plain programme records only values.
 
 - [sections/s7-plain.tex:1322–1330](../sections/s7-plain.tex#L1322); Section A (Proofs).
 - Status: open
-- Fingerprint `b05a51c9a532bf4d`.
+- Fingerprint `697ec273a9dbd493`.
 
 ```latex
 Each result shows that one kind of information is needed on some
@@ -7939,7 +7939,7 @@ programme. None shows that the full representation, with privacy as a
 condition and labels with obligations, groups and multiplicities as kept
 information, is minimal: that is open (Section~\ref{sec:conclusion}), and
 so are Question~\ref{q:public-links}, on stubs and on links that are not
-live, and the least number of links of a plain representation, which does
+live, and the least number of links of a plain representation, which need
 not grow with the number of instantiation-witnessed plain residuals
 (Proposition~\ref{prop:how-many-links}). Section~\ref{sec:sources} reads
 the sources' compositional statements in this light.
@@ -8070,9 +8070,9 @@ only. The two are not variants, so the swap wire cannot be executed on
 sets, with stubs or with labels and support.
 ```
 
-### sections/app-proofs-plain.tex:1890
+### sections/app-proofs-plain.tex:1990
 
-- [sections/app-proofs-plain.tex:1890–1898](../sections/app-proofs-plain.tex#L1890); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- [sections/app-proofs-plain.tex:1990–1998](../sections/app-proofs-plain.tex#L1990); Section A.6 (Proofs for Section~\ref{sec:plain}).
 - Status: by hand, proof in the paper
 - Fingerprint `49af2102099536e8`.
 

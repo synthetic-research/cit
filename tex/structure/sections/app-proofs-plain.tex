@@ -1711,6 +1711,106 @@ the candidates are finitely many.
 \end{question}
 % status: open
 
+\paragraph{Links of plain representations.}
+Representing on sets, links of plain programmes and plain residuals
+witnessed for $R$ are those of Section~\ref{plain:limits}, under
+structural maximality.
+
+\begin{lemma}[Signs]\label{lem:signs}
+Let $R$ represent $P$ on sets, and $e^s(t)$ be a literal of $R$ on a
+public symbol $e$. Then $P$ has a literal on $e$ of sign $s$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Suppose not, and let $T := [e^{-s}(z), f]$, with a fresh constant $f$. No
+literal of $P + T$ is complementary to $e^{-s}(z)$, so $T$ alone is a class
+of $(P + T)_{\Sym}$, with the plain residual $[e^{-s}(z), f]$. In $R + T$
+the literal $e^{-s}(z)$ is complementary to $e^s(t)$, hence required, and
+linked in every accepted interaction that contains an instance of $T$. A
+plain residual of $(R + T)_{\Sym}$ that is a renaming of $[e^{-s}(z), f]$
+comes from such an interaction, with one instance of $T$, as $f$ occurs
+only there, and has one more unlinked occurrence, whose value is
+$e^{-s}(z')$ for a variable $z'$. Its expression has that value as an
+instance, so it is $e^{-s}(z'')$ for a variable $z''$; it is complementary
+to $e^s(t)$, hence required, and cannot be unlinked.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{thm:private-links}.} By
+Lemma~\ref{lem:signs}, the literals of $R$ on a public symbol all have the
+sign of those of $P$, so no two of them are complementary, and $R$ has no
+link on a public symbol. The rest is Proposition~\ref{prop:LB}(1), whose
+hypotheses hold for a plain residual witnessed for $R$, with the empty
+context for the first; a class of $R_{\Sym}$ is an accepted interaction
+over $R$ and the empty context.
+
+\begin{lemma}[One link]\label{lem:one-link}
+Let $R$ be a plain programme with exactly one link, between position $r$
+of its clause $C$ and position $s$ of its clause $C'$, and let $C$ have
+$d$ positions. If $C$ and $C'$ are distinct, every accepted interaction
+over $R$ on $\Sym$ with a link is a pair of an instance of $C$ linked at
+$r$ to one of $C'$ at $s$. If they are the same clause, it is a cycle of
+$k \geq 1$ instances of $C$, each linked at $s$ to the next at $r$, and
+its plain residual has $k(d - 2)$ entries. So $R_{\Sym}$ has at most
+one class with a link if $C \neq C'$, and, if $C = C'$ and $d \neq 2$, at
+most one with a link and $n$ entries in its plain residual, for each $n$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every link of an interaction over $R$ joins an occurrence at position $r$
+of an instance of $C$ to one at position $s$ of an instance of $C'$, and
+the literals at these positions are required, being complementary. A
+connected interaction with a link has only instances of $C$ and $C'$. If
+$C \neq C'$, each instance has one occurrence that can be linked, so the
+interaction is one link between two instances. If $C = C'$, the two
+occurrences of each instance at $r$ and $s$ are linked, so the interaction
+is a cycle, and each length $k$ gives one interaction up to isomorphism,
+with $k(d - 2)$ unlinked occurrences.
+\end{proof}
+
+\emph{Proof of Proposition~\ref{prop:how-many-links}.} (1) Let $C_1 \neq
+C_2$ be the two plain residuals. By Proposition~\ref{prop:LB}(1),
+$R_{\Sym}$ has classes with the plain residuals $C_1$ and $C_2$, and both
+have links, so $R$ has a link. If it had only one,
+Lemma~\ref{lem:one-link} would leave at most one class with a link for
+each number of entries, unless that link joins two positions of a clause
+with exactly two positions; but then every class with a link has the
+empty plain residual, and $C_1 = C_2 = \emptyconf$.
+
+(2) The links of $P^{\mathrm{ch}}$ join $\sy h^+(\sy 0)$ to $\sy h^-(x)$
+and to $\sy h^-(y)$, and $\sy h^+(\sy s(x))$ to $\sy h^-(x)$ and to $\sy
+h^-(y)$; the literal $\sy c^+(y)$ has no partner. Every literal on $\sy h$
+is required, and an instance has at most two of them, so an accepted
+interaction is a path or a cycle of instances. A cycle consists of
+instances of the middle clause and forces $x \eqd \sy s^k(x)$ for some $k
+\geq 1$, which has no solution; a path runs from an instance of $[\sy
+h^+(\sy 0)]$ through $k \geq 0$ instances of the middle clause to one of
+the last clause, and has the plain residual $[\sy c^+(\sy s^k(\sy 0))]$.
+Each path is a tree, and one class. Against $[\sy c^-(\sy 1)]$, the literal
+$\sy c^+(y)$ is required, and linked to $\sy c^-(\sy 1)$, which forces $y
+\eqd \sy 1$ against $y \eqd \sy s^k(\sy 0)$, and $\sy c^-(\sy 1)$ is
+required as well; so no class remains, and $\sy c^-(\sy 1)$ is
+complementary to no $\sy c^+(\sy s^k(\sy 0))$.
+
+\emph{The example after Proposition~\ref{prop:how-many-links}.} Let $P_2$
+be the sum of $[\sy a^+(x), \sy b^+(x)] + [\sy b^-(\sy 0)] + [\sy a^-(y),
+\sy c^+(y)]$ and $[\sy a'^+(x), \sy b'^+(x)] + [\sy b'^-(\sy 1)] + [\sy
+a'^-(y), \sy c^+(y)]$, with $\sy a$, $\sy b$, $\sy a'$ and $\sy b'$
+private, and $R_2 := [\sy h^-(y), \sy c^+(y)] + [\sy h^+(\sy 0)] + [\sy
+h^+(\sy 1)]$. As in the proof of Proposition~\ref{prop:variables}, each
+copy has one class on its private symbols, which links its three clauses,
+and each copy is left with no class against $[\sy c^-(\sy 2)]$; so the
+plain residuals $[\sy c^+(\sy 0)]$ and $[\sy c^+(\sy 1)]$ are both
+instantiation-witnessed by $[\sy c^-(\sy 2)]$. The residual programmes of
+$P_2$ on its private symbols and of $R_2$ on $\{\sy h\}$ both have two
+labelled lists, with the label $\sy c^+(y)$ and the values $\sy c^+(\sy 0)$
+and $\sy c^+(\sy 1)$, and trivial groups; their obligations differ only in
+private literals that are not labels, which may be pruned
+(Proposition~\ref{prop:private-execution}). By the compositionality of the
+residual programme (Appendix~\ref{app:representations}), $R_2$ represents
+$P_2$ on sets, with its two links.
+
 \paragraph{Proof of Theorem~\ref{thm:caps}.}
 Let $c := \sym(\lambda)$. \emph{Partners of $m'$ on the executed sides.}
 In both parts $m'$ is, up to renaming, an instance of $m$, which is all
@@ -1897,103 +1997,3 @@ g^-]$ of the list's own literal $\sy c^+(y)$ does not make $\sy c^+(\sy 0)$
 required, and $[\sy c^+(\sy 0)]$ is still a class against $[\sy c^-(\sy
 1)]$.
 % status: by hand, proof in the paper
-
-\paragraph{Links of plain representations.}
-Representing on sets, links of plain programmes and plain residuals
-witnessed for $R$ are those of Section~\ref{plain:limits}, under
-structural maximality.
-
-\begin{lemma}[Signs]\label{lem:signs}
-Let $R$ represent $P$ on sets, and $e^s(t)$ be a literal of $R$ on a
-public symbol $e$. Then $P$ has a literal on $e$ of sign $s$.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-Suppose not, and let $T := [e^{-s}(z), f]$, with a fresh constant $f$. No
-literal of $P + T$ is complementary to $e^{-s}(z)$, so $T$ alone is a class
-of $(P + T)_{\Sym}$, with the plain residual $[e^{-s}(z), f]$. In $R + T$
-the literal $e^{-s}(z)$ is complementary to $e^s(t)$, hence required, and
-linked in every accepted interaction that contains an instance of $T$. A
-plain residual of $(R + T)_{\Sym}$ that is a renaming of $[e^{-s}(z), f]$
-comes from such an interaction, with one instance of $T$, as $f$ occurs
-only there, and has one more unlinked occurrence, whose value is
-$e^{-s}(z')$ for a variable $z'$. Its expression has that value as an
-instance, so it is $e^{-s}(z'')$ for a variable $z''$; it is complementary
-to $e^s(t)$, hence required, and cannot be unlinked.
-\end{proof}
-
-\emph{Proof of Theorem~\ref{thm:private-links}.} By
-Lemma~\ref{lem:signs}, the literals of $R$ on a public symbol all have the
-sign of those of $P$, so no two of them are complementary, and $R$ has no
-link on a public symbol. The rest is Proposition~\ref{prop:LB}(1), whose
-hypotheses hold for a plain residual witnessed for $R$, with the empty
-context for the first; a class of $R_{\Sym}$ is an accepted interaction
-over $R$ and the empty context.
-
-\begin{lemma}[One link]\label{lem:one-link}
-Let $R$ be a plain programme with exactly one link, between position $r$
-of its clause $C$ and position $s$ of its clause $C'$, and let $C$ have
-$d$ positions. If $C$ and $C'$ are distinct, every accepted interaction
-over $R$ on $\Sym$ with a link is a pair of an instance of $C$ linked at
-$r$ to one of $C'$ at $s$. If they are the same clause, it is a cycle of
-$k \geq 1$ instances of $C$, each linked at $s$ to the next at $r$, and
-its plain residual has $k(d - 2)$ entries. So $R_{\Sym}$ has at most
-one class with a link if $C \neq C'$, and, if $C = C'$ and $d \neq 2$, at
-most one with a link and $n$ entries in its plain residual, for each $n$.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-Every link of an interaction over $R$ joins an occurrence at position $r$
-of an instance of $C$ to one at position $s$ of an instance of $C'$, and
-the literals at these positions are required, being complementary. A
-connected interaction with a link has only instances of $C$ and $C'$. If
-$C \neq C'$, each instance has one occurrence that can be linked, so the
-interaction is one link between two instances. If $C = C'$, the two
-occurrences of each instance at $r$ and $s$ are linked, so the interaction
-is a cycle, and each length $k$ gives one interaction up to isomorphism,
-with $k(d - 2)$ unlinked occurrences.
-\end{proof}
-
-\emph{Proof of Proposition~\ref{prop:how-many-links}.} (1) Let $C_1 \neq
-C_2$ be the two plain residuals. By Proposition~\ref{prop:LB}(1),
-$R_{\Sym}$ has classes with the plain residuals $C_1$ and $C_2$, and both
-have links, so $R$ has a link. If it had only one,
-Lemma~\ref{lem:one-link} would leave at most one class with a link for
-each number of entries, unless that link joins two positions of a clause
-with exactly two positions; but then every class with a link has the
-empty plain residual, and $C_1 = C_2 = \emptyconf$.
-
-(2) The links of $P^{\mathrm{ch}}$ join $\sy h^+(\sy 0)$ to $\sy h^-(x)$
-and to $\sy h^-(y)$, and $\sy h^+(\sy s(x))$ to $\sy h^-(x)$ and to $\sy
-h^-(y)$; the literal $\sy c^+(y)$ has no partner. Every literal on $\sy h$
-is required, and an instance has at most two of them, so an accepted
-interaction is a path or a cycle of instances. A cycle consists of
-instances of the middle clause and forces $x \eqd \sy s^k(x)$ for some $k
-\geq 1$, which has no solution; a path runs from an instance of $[\sy
-h^+(\sy 0)]$ through $k \geq 0$ instances of the middle clause to one of
-the last clause, and has the plain residual $[\sy c^+(\sy s^k(\sy 0))]$.
-Each path is a tree, and one class. Against $[\sy c^-(\sy 1)]$, the literal
-$\sy c^+(y)$ is required, and linked to $\sy c^-(\sy 1)$, which forces $y
-\eqd \sy 1$ against $y \eqd \sy s^k(\sy 0)$, and $\sy c^-(\sy 1)$ is
-required as well; so no class remains, and $\sy c^-(\sy 1)$ is
-complementary to no $\sy c^+(\sy s^k(\sy 0))$.
-
-\emph{The example after Proposition~\ref{prop:how-many-links}.} Let $P_2$
-be the sum of $[\sy a^+(x), \sy b^+(x)] + [\sy b^-(\sy 0)] + [\sy a^-(y),
-\sy c^+(y)]$ and $[\sy a'^+(x), \sy b'^+(x)] + [\sy b'^-(\sy 1)] + [\sy
-a'^-(y), \sy c^+(y)]$, with $\sy a$, $\sy b$, $\sy a'$ and $\sy b'$
-private, and $R_2 := [\sy h^-(y), \sy c^+(y)] + [\sy h^+(\sy 0)] + [\sy
-h^+(\sy 1)]$. As in the proof of Proposition~\ref{prop:variables}, each
-copy has one class on its private symbols, which links its three clauses,
-and each copy is left with no class against $[\sy c^-(\sy 2)]$; so the
-plain residuals $[\sy c^+(\sy 0)]$ and $[\sy c^+(\sy 1)]$ are both
-instantiation-witnessed by $[\sy c^-(\sy 2)]$. The residual programmes of
-$P_2$ on its private symbols and of $R_2$ on $\{\sy h\}$ both have two
-labelled lists, with the label $\sy c^+(y)$ and the values $\sy c^+(\sy 0)$
-and $\sy c^+(\sy 1)$, and trivial groups; their obligations differ only in
-private literals that are not labels, which may be pruned
-(Proposition~\ref{prop:private-execution}). By the compositionality of the
-residual programme (Appendix~\ref{app:representations}), $R_2$ represents
-$P_2$ on sets, with its two links.

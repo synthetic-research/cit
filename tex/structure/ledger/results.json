@@ -5701,8 +5701,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1714,
-     "end_line": 1780
+     "line": 1814,
+     "end_line": 1880
     }
    ],
    "cites": [
@@ -5803,8 +5803,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1814,
-     "end_line": 1855
+     "line": 1914,
+     "end_line": 1955
     }
    ],
    "cites": [
@@ -8225,47 +8225,15 @@
    "checks": []
   },
   {
-   "id": "STR-209",
-   "kind": "proposition",
-   "name": "Proposition",
-   "number": "A.40",
-   "title": null,
-   "label": "prop:variables",
-   "file": "sections/app-proofs-plain.tex",
-   "line": 1858,
-   "end_line": 1872,
-   "section": "A.6",
-   "section_title": "Proofs for Section~\\ref{sec:plain}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
-   "proofs": [
-    {
-     "file": "sections/app-proofs-plain.tex",
-     "line": 1875,
-     "end_line": 1888
-    }
-   ],
-   "cites": [
-    "prop:LB"
-   ],
-   "cites_sections": [],
-   "cited_by": [],
-   "fingerprint": "ceb3687f8825a65b",
-   "proof_fingerprint": "0983d42874e13128",
-   "statement": "Let\n\\begin{leftdisplay}\n&P^{\\mathrm{int}} := [\\sy a^+(x), \\sy b^+(x)] + [\\sy b^-(\\sy 0)] + [\\sy\n  a^-(y), \\sy c^+(y)],\n\\end{leftdisplay}\nwith $\\sy a$ and $\\sy b$ private and $\\sy c$ public, where $\\sy 0$ and $\\sy\n1$ are constants. Under structural maximality, $(P^{\\mathrm{int}})_{\\Sym}$\nhas one class, with plain residual $[\\sy c^+(\\sy 0)]$, and\n$(P^{\\mathrm{int}} + [\\sy c^-(\\sy 1)])_{\\Sym}$ has no class. Let $R$ be a\nplain programme over the symbols of $P^{\\mathrm{int}}$ and fresh private\nsymbols such that $R_{\\Sym}$ has one class, with plain residual $[\\sy\nc^+(\\sy 0)]$, and $(R + [\\sy c^-(\\sy 1)])_{\\Sym}$ has no class. Then the\nclass of $R_{\\Sym}$ has a link: it is not a clause of $R$ alone.",
-   "checks": []
-  },
-  {
    "id": "STR-325",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.41",
+   "number": "A.40",
    "title": "Signs",
    "label": "lem:signs",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1906,
-   "end_line": 1909,
+   "line": 1719,
+   "end_line": 1722,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8274,8 +8242,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1912,
-     "end_line": 1924
+     "line": 1725,
+     "end_line": 1737
     }
    ],
    "cites": [],
@@ -8290,12 +8258,12 @@
    "id": "STR-326",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.42",
+   "number": "A.41",
    "title": "One link",
    "label": "lem:one-link",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1934,
-   "end_line": 1944,
+   "line": 1747,
+   "end_line": 1757,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -8304,8 +8272,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1947,
-     "end_line": 1957
+     "line": 1760,
+     "end_line": 1770
     }
    ],
    "cites": [],
@@ -8314,6 +8282,38 @@
    "fingerprint": "1dc718764dc54373",
    "proof_fingerprint": "f05c20fa47128633",
    "statement": "Let $R$ be a plain programme with exactly one link, between position $r$\nof its clause $C$ and position $s$ of its clause $C'$, and let $C$ have\n$d$ positions. If $C$ and $C'$ are distinct, every accepted interaction\nover $R$ on $\\Sym$ with a link is a pair of an instance of $C$ linked at\n$r$ to one of $C'$ at $s$. If they are the same clause, it is a cycle of\n$k \\geq 1$ instances of $C$, each linked at $s$ to the next at $r$, and\nits plain residual has $k(d - 2)$ entries. So $R_{\\Sym}$ has at most\none class with a link if $C \\neq C'$, and, if $C = C'$ and $d \\neq 2$, at\nmost one with a link and $n$ entries in its plain residual, for each $n$.",
+   "checks": []
+  },
+  {
+   "id": "STR-209",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.42",
+   "title": null,
+   "label": "prop:variables",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 1958,
+   "end_line": 1972,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1975,
+     "end_line": 1988
+    }
+   ],
+   "cites": [
+    "prop:LB"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ceb3687f8825a65b",
+   "proof_fingerprint": "0983d42874e13128",
+   "statement": "Let\n\\begin{leftdisplay}\n&P^{\\mathrm{int}} := [\\sy a^+(x), \\sy b^+(x)] + [\\sy b^-(\\sy 0)] + [\\sy\n  a^-(y), \\sy c^+(y)],\n\\end{leftdisplay}\nwith $\\sy a$ and $\\sy b$ private and $\\sy c$ public, where $\\sy 0$ and $\\sy\n1$ are constants. Under structural maximality, $(P^{\\mathrm{int}})_{\\Sym}$\nhas one class, with plain residual $[\\sy c^+(\\sy 0)]$, and\n$(P^{\\mathrm{int}} + [\\sy c^-(\\sy 1)])_{\\Sym}$ has no class. Let $R$ be a\nplain programme over the symbols of $P^{\\mathrm{int}}$ and fresh private\nsymbols such that $R_{\\Sym}$ has one class, with plain residual $[\\sy\nc^+(\\sy 0)]$, and $(R + [\\sy c^-(\\sy 1)])_{\\Sym}$ has no class. Then the\nclass of $R_{\\Sym}$ has a link: it is not a clause of $R$ alone.",
    "checks": []
   },
   {
@@ -10016,8 +10016,8 @@
    "status_class": "open",
    "status": "open",
    "lean": [],
-   "fingerprint": "b05a51c9a532bf4d",
-   "statement": "Each result shows that one kind of information is needed on some\nprogramme. None shows that the full representation, with privacy as a\ncondition and labels with obligations, groups and multiplicities as kept\ninformation, is minimal: that is open (Section~\\ref{sec:conclusion}), and\nso are Question~\\ref{q:public-links}, on stubs and on links that are not\nlive, and the least number of links of a plain representation, which does\nnot grow with the number of instantiation-witnessed plain residuals\n(Proposition~\\ref{prop:how-many-links}). Section~\\ref{sec:sources} reads\nthe sources' compositional statements in this light."
+   "fingerprint": "697ec273a9dbd493",
+   "statement": "Each result shows that one kind of information is needed on some\nprogramme. None shows that the full representation, with privacy as a\ncondition and labels with obligations, groups and multiplicities as kept\ninformation, is minimal: that is open (Section~\\ref{sec:conclusion}), and\nso are Question~\\ref{q:public-links}, on stubs and on links that are not\nlive, and the least number of links of a plain representation, which need\nnot grow with the number of instantiation-witnessed plain residuals\n(Proposition~\\ref{prop:how-many-links}). Section~\\ref{sec:sources} reads\nthe sources' compositional statements in this light."
   },
   {
    "file": "sections/s8-sources.tex",
@@ -10198,8 +10198,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1890,
-   "end_line": 1898,
+   "line": 1990,
+   "end_line": 1998,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
