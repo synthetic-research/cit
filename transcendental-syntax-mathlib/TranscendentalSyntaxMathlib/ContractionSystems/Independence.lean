@@ -180,7 +180,8 @@ theorem annihilatingSystem_contract_plusMinus {p q : Pos} :
     rw [pairSupport_singleton, Sym2.toFinset_mk_eq]
     intro x hx
     simpa [plusMinus, TypedSet.union, TypedSet.single] using hx
-  rw [annihilatingSystem_contract, annihilatingWeight, ite_eq_right (not_annihilates_of_subset hsub),
+  rw [annihilatingSystem_contract, annihilatingWeight,
+    ite_eq_right (not_annihilates_of_subset hsub),
     TypedSet.erase_eq_empty hsub]
 
 /-- `[a⁺, a⁻] [e]` contracts along the pair of `[a⁺, a⁻]` to `0`. -/
@@ -197,7 +198,8 @@ theorem annihilatingSystem_contract_plusMinus_mul {p q r : Pos} (hpr : p ≠ r) 
     simp [plusMinus, TypedSet.union, TypedSet.single, hpr.symm, hqr.symm]
 
 /-- The computation of **Coherence does not give locality** (1), being placed in Paper II
-Section 3: along the pair `N` of `[a⁺, a⁻]`, `([a⁺, a⁻] [e])/N = 0` while `([a⁺, a⁻]/N) [e] = [e]`. -/
+Section 3: along the pair `N` of `[a⁺, a⁻]`, `([a⁺, a⁻] [e])/N = 0` while
+`([a⁺, a⁻]/N) [e] = [e]`. -/
 theorem annihilatingSystem_contract_mul_ne {p q r : Pos} (hpr : p ≠ r) (hqr : q ≠ r) :
     (annihilatingSystem k Pos).contract
         ((annihilatingSystem k Pos).mul (plusMinus p q) (TypedSet.single r e)) {s(p, q)} = 0 ∧

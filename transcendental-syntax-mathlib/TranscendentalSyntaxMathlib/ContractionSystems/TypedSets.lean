@@ -236,7 +236,8 @@ theorem union_erase_of_disjoint {C C' : TypedSet Ty Pos} {T : Finset Pos}
     · simp [hp]
   · simp only [erase, union, mem_sdiff]
     by_cases hp : p ∈ T
-    · rw [ite_eq_left hp, ite_eq_right (fun h' => h'.2 hp), C'.typ_of_notMem p (disjoint_left.1 h hp)]
+    · rw [ite_eq_left hp, ite_eq_right (fun h' => h'.2 hp),
+        C'.typ_of_notMem p (disjoint_left.1 h hp)]
     · simp [hp]
 
 theorem erase_eq_empty {C : TypedSet Ty Pos} {T : Finset Pos} (h : C.positions ⊆ T) :

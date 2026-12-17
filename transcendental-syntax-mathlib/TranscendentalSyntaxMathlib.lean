@@ -124,3 +124,4 @@ import TranscendentalSyntaxMathlib.Analysis.ForcedDeterminant
 import TranscendentalSyntaxMathlib.Analysis.SignedMeasurements
 import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
 import TranscendentalSyntaxMathlib.ContractionSystems.Independence
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ContractionSquare
