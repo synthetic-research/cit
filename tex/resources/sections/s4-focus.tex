@@ -1146,8 +1146,8 @@ that can be read off the flows, the existence of a transport plan and the
 comparison of ground weights, and it is neither of them. In this
 subsection a pair $(t, t')$ in a point stands for the flow $[\sy a^-(t),
 \sy b^+(t')]$ with the weight $1$; $\sy c$, $\sy d$ and $\sy k$ are
-distinct constants, and $\sy f(t)$ and $\sy h(t)$ are the terms $(\sy f,
-t)$ and $(\sy h, t)$.
+distinct constants, and $\sy f(t)$, $\sy h(t)$ and $\sy k(t)$ are the
+terms $(\sy f, t)$, $(\sy h, t)$ and $(\sy k, t)$.
 
 Two finite flat points $u$ and $v$ can be compared in four more ways. A
 \emph{transport plan} from $u$ to $v$ moves the weight of each flow of
@@ -1204,8 +1204,8 @@ Let $u$ and $v$ be finite flat points of $R$, and consider the conditions:
 \item $\gw{u}(t, t') \le \gw{v}(t, t')$ for every ground pair $(t, t')$.
 \end{enumerate}
 Then (1) implies (2), (2) implies (3), (3) implies (4), and (4)
-implies (5). The converses of the first, the second and the fourth
-implication fail, by the witnesses of Table~\ref{focus:tab-witnesses}. The
+implies (5). The converses of all four implications fail, by the
+witnesses of Table~\ref{focus:tab-witnesses}. The
 flow order is not a function of the weighted instance order: in the
 witnesses (ii) and (iii), the flows of $N(u)$ and $N(v)$, ordered by
 $\preceq$, are isomorphic by a map that keeps the weights and sends the
@@ -1226,6 +1226,8 @@ fails for (iii).
 (iii) & $(\sy c, y) + (\sy d, y)$ & $(y, \sy h(y)) + (y, y')$ & (5) &
   (4)\\
 (iv) & $(\sy c, y) + (\sy d, y)$ & $(y, y) + (y, y')$ & (3) & (2)\\
+(v) & $((y, \sy c), (y, \sy c)) + ((y, \sy d), (y, \sy d))$ & $(y, y) +
+  ((y, y'), y')$ & (4) & (3)\\
 \bottomrule
 \end{tabular}
 \caption{Witnesses for Theorem~\ref{focus:flow-chain}, all with the weight
@@ -1247,7 +1249,9 @@ $u$ and $1$ in $v$. In (ii) the flows of $u$ are moved to $v$ slot by slot.
 In (iii), whose flows $(\sy c, y)$ and $(\sy d, y)$ have no common
 instance, while those of (ii) all share $(\sy c, \sy c)$, the rectangle
 probe $\frac34\, [\sy a^+(y), \sy b^-(\sy k)]$ has a finite outcome against
-$v$ and an infinite one against $u$.
+$v$ and an infinite one against $u$. Witness (v) is separated by a test
+with two clauses, which moves along a tape (Proposition~\ref{focus:tape},
+at the end of this subsection).
 
 Witness (iv) shows how much the flow order forgets.
 
@@ -1275,8 +1279,106 @@ skeleton with two independent cycles would make $\Phi_x(v)$ infinite
 (\compIII, Theorem ``Growth''); on the remaining skeletons, with at most
 one cycle, an equation can fail only around that cycle, and $v$ keeps at
 least half of the fillings that $u$ has. So the flow order sees how fast
-the number of fillings grows, and not the numbers themselves. Two special
-cases are explicit.
+the number of fillings grows, and not the numbers themselves.
+
+The same count gives a constant for many more pairs. A flow $(t, t')$ is
+\emph{rectangular} when $t$ and $t'$ have no common variable, that is,
+when $(t, t')$ is a rectangle: the flows $(\sy c, y)$ and $(y, y')$ are
+rectangular, and $(y, y)$ is not. On a skeleton with one cycle, a
+rectangular flow in a slot of the cycle cuts the cycle there: given the
+flows in the other slots, the flows that keep the equations solvable in
+another slot, if there are any, are those that have a common instance
+with a certain rectangle, and condition (4) compares the weights of $u$
+and $v$ on it. A flow that is not rectangular can cut the cycle in the
+same way through a rectangular flow above it. So, for finite
+flat points $u$ and $v$, call a flow of $N(u)$ of finite weight
+\emph{unanchored} when it is not rectangular and is an instance of no
+rectangular flow of $N(v)$. A transport plan from a set of flows of
+$N(u)$ into a set of flows of $N(v)$ is defined as above, with $F$ in the
+first set and $G$ in the second. And for $K \in [1, \infty)$, say that
+$v$ \emph{dominates $u$ with the constant $K$} when every test $x$ of $R$
+without plain terms with $\Phi_x(v) < \infty$ has
+\begin{leftdisplay}
+\Phi_x(u) - x(\emptyconf) \le K\, \bigl(\Phi_x(v) - x(\emptyconf)\bigr).
+\end{leftdisplay}
+Then $u \sqsubseteq v$, as $\Phi_x(u)$ is finite whenever $\Phi_x(v)$ is.
+In these words, Proposition~\ref{focus:constant-factor} says that the
+point $v$ of witness (iv) dominates its $u$ with the constant $2$.
+
+\begin{theorem}[Rectangular anchors]\label{focus:anchors}
+Let $u$ and $v$ be finite flat points of $R$ that satisfy condition (4)
+of Theorem~\ref{focus:flow-chain}, with the infinite set of symbols of
+\compIII. Let $V$ be the set of the flows of $N(v)$ that are not
+rectangular and lie above no rectangular flow of $N(u)$ of finite weight,
+and let
+\begin{leftdisplay}
+K := \max\Bigl(1, \frac{W_1}{w_1} + \frac{W_2}{w_2}\Bigr),
+\end{leftdisplay}
+where $W_1$ is the total weight of the rectangular flows of $N(u)$ of
+finite weight, $W_2$ that of its other flows of finite weight that are
+not unanchored, $w_1$ the least of $1$ and the weights of the flows of
+$N(v)$ outside $V$, and $w_2$ the least of $1$ and the weights of the
+rectangular flows of $N(v)$.
+\begin{enumerate}
+\item If the unanchored flows of $N(u)$ have a transport plan into $V$,
+  then $v$ dominates $u$ with the constant $K$, and $u \sqsubseteq v$.
+  \proofsitemlabel{focus:anchors-1}
+\item In particular, if no flow of $N(u)$ is unanchored, then $v$
+  dominates $u$ with the constant $K$, and $u \sqsubseteq v$.
+  \proofsitemlabel{focus:anchors-2}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, bounds the count of each
+skeleton on its own, as for Proposition~\ref{focus:constant-factor}. When
+$\Phi_x(v)$ is finite, only skeletons with at most one cycle, filled with
+flows of finite weight, count. On a skeleton without a cycle, every slot
+cuts it in two, and condition (4) moves the flows of $N(u)$ to those of
+$N(v)$ one slot at a time. On a skeleton with one cycle, the slots of the
+cycle are taken in turn up to the first one whose flow is not
+unanchored: the unanchored flows before it move by the plan, and the flow
+in it is rectangular, or is replaced by a rectangular flow of $N(v)$
+above it, at the cost of the constant; then it cuts the cycle. For
+witness (iv), both flows of $u$ are rectangular, $V$ consists of $(y,
+y)$, and $K = 2$: the theorem gives the bound of
+Proposition~\ref{focus:constant-factor}, whose test $x_\lambda$ has
+\begin{leftdisplay}
+\frac{\Phi_{x_\lambda}(u)}{\Phi_{x_\lambda}(v)} = \frac{\log(1 -
+  2\lambda)}{\log(1 - 2\lambda) - \log(1 - \lambda)} \to 2 \qquad
+  \text{as } \lambda \to 0,
+\end{leftdisplay}
+so that no smaller constant serves. As (3) implies (4), the theorem makes
+(3) and (4) equivalent for the pairs whose unanchored flows have a
+transport plan into $V$, and in particular in three cases.
+
+\begin{corollary}[Rectangular cases]\label{focus:rectangular-cases}
+Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
+symbols of \compIII. Conditions (3) and (4) of
+Theorem~\ref{focus:flow-chain} are equivalent when every flow of $N(u)$ is
+rectangular, when every flow of $N(v)$ is rectangular, and when $(y, y')$
+is a flow of $N(v)$, with any weight.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Condition (3) implies (4) by Theorem~\ref{focus:flow-chain}. Conversely,
+assume (4). By Theorem~\ref{focus:anchors}(2), it is enough that no flow
+of $N(u)$ is unanchored. An unanchored flow is not rectangular, so there
+is none when every flow of $N(u)$ is rectangular. Condition (4) implies
+(5), so every flow of $N(u)$ is an instance of a flow of $N(v)$, by
+Lemma~\ref{focus:finite-leaves}(1); this flow is rectangular in the second
+case, and in the third every flow is an instance of the rectangular flow
+$(y, y')$.
+\end{proof}
+
+Two more cases are explicit, and there the conditions even give a
+transport plan. The first lies in the second case of the corollary, as a
+ground flow is rectangular. The second can lie outside the class of
+Theorem~\ref{focus:anchors}: for $u := (\sy c, \sy c) + (\sy h(y), \sy
+h(y))$ and $v := 2\, (y, y)$, the flow $(\sy h(y), \sy h(y))$ is
+unanchored, and $V$ is empty, as $(y, y)$ lies above the rectangular flow
+$(\sy c, \sy c)$.
 
 \begin{proposition}[Special cases]\label{focus:flow-special}
 Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
@@ -1295,8 +1397,84 @@ symbols of \compIII.
 \end{proposition}
 % status: by hand, proof in the paper
 
-Whether condition (4) implies (3), that is, whether the flow order is the
-order of the rectangle weights, is not known.
+Condition (4) alone does not suffice: the hypothesis of
+Theorem~\ref{focus:anchors} cannot be dropped, and the flow order is not
+the order of the rectangle weights. A test with two clauses, which move
+along a tape, separates them.
+
+\begin{proposition}[A tape test]\label{focus:tape}
+Let
+\begin{leftdisplay}
+u := ((y, \sy c), (y, \sy c)) + ((y, \sy d), (y, \sy d)), \qquad v := (y,
+  y) + ((y, y'), y'),
+\end{leftdisplay}
+and, for $\lambda \in (0, \infty)$, let $x'_\lambda$ be the test
+\begin{leftdisplay}
+&\lambda\, [\sy a^+((((\sy k(y), y_0), y_1), y)),\ \sy b^-(((y_0, (\sy
+  k(y), y_1)), y'))]\\
+&\quad {}+ \lambda\, [\sy a^+(((y_0, (\sy k(y), y_1)), y)),\ \sy
+  b^-((((\sy k(y), y_0), y_1), y'))].
+\end{leftdisplay}
+Then $u$ and $v$ satisfy condition (4) of Theorem~\ref{focus:flow-chain},
+and
+\begin{leftdisplay}
+\Phi_{x'_\lambda}(v) &= \log \frac{2}{1 + \sqrt{1 - 4\lambda^2}} &&
+  \text{for } 0 < \lambda \le \tfrac12,\\
+\Phi_{x'_\lambda}(u) &= \infty && \text{for } \lambda >
+  \tfrac{\sqrt2}{3}.
+\end{leftdisplay}
+So for $\frac{\sqrt2}{3} < \lambda \le \frac12$, for instance for $\lambda
+= \frac12$, where $\Phi_{x'_\lambda}(v) = \log 2$, the test $x'_\lambda$
+shows that $u \not\sqsubseteq v$: condition (4) holds, and (3) fails.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Read a term $((t_0, t_1), t)$ as a state: a tape, made of a left stack
+$t_0$ and a right stack $t_1$ of cells $\sy k(t'')$, and a letter $t$; the
+stack $(\sy k(t''), t_0)$ has the cell $\sy k(t'')$ on top of $t_0$. Call
+the argument of the literal $\sy b^-$ of a clause of $x'_\lambda$ its
+input, and that of its literal $\sy a^+$ its output. The first clause
+moves the top cell of the right stack of its input to the top of the left
+stack, and shows the content $y$ of that cell as the letter of its
+output; the second moves a cell back, from the left stack to the right
+one, and shows its content too. Neither reads the letter $y'$ of its
+input. Against a finite flat point, the accepted interactions are cycles,
+as for the probes, in which each flow instance joins the output of one
+test instance to the input of the next. The flow $(y, y)$ passes the state
+on; each flow of $u$ passes it on and asks its letter to be $\sy c$, or
+$\sy d$; and $((y, y'), y')$ replaces the state by its letter.
+
+The proof, in Appendix~\ref{app:proofs-focus}, reads the clauses of a
+cycle as the steps of a walk on the integers, $+1$ for the first clause
+and $-1$ for the second. With flows that pass the state on, a cycle is
+solvable exactly when its walk is closed, and then all the crossings of
+one edge of the walk move the same cell, and show the same content. The
+flow $((y, y'), y')$ shrinks the tape, which no other flow enlarges, so no
+solvable cycle uses it. So, counting cycles with a first test instance,
+$v$ has one solvable cycle for each closed walk, and $u$ has $2^e$ for
+each closed walk that crosses $e$ edges, one letter for each edge: $6$
+against $20$ for the cycles with four test instances. The test re-reads
+its cells, so a filling by $u$ chooses one letter per cell, while a
+rectangle compares one slot at a time and cannot see choices that several
+slots share.
+
+Both flows of $u$ are unanchored, as they are not rectangular and $v$ has
+no rectangular flow, and the only flow of $v$ above them is $(y, y)$, of
+weight $1 < 2$: they are not
+instances of $((y, y'), y')$, which would make $\sy c$, or $\sy d$, equal
+to a pair. So they have no transport plan into $V$, and the hypothesis of
+Theorem~\ref{focus:anchors}(1) fails, as it must. Two flows on each side
+are the fewest possible. If $N(u)$ has no flow, (1) holds. If it has one
+flow $F$, condition (5) already gives (1): with new symbols outside the
+flows of $u$ and $v$, the ground weight of $u$ at the ground pair of
+$F^\sharp$ is $N(u)(F)$, and that of $v$ is the total weight of the flows
+of $N(v)$ above $F$, by Theorem~\ref{thm:normal-form}(1) and
+Lemma~\ref{focus:fresh}(1); so the weight of $F$ can be spread over these
+flows, all of it on one of weight $\infty$ if their total is $\infty$. If
+$N(v)$ has one flow, (4) gives (1) by
+Proposition~\ref{focus:flow-special}(2), and if it has none, (5) leaves
+$N(u)$ without flows. As (1) implies (3), a pair that satisfies (4) and
+not (3) has at least two flows in $N(u)$ and two in $N(v)$.
 
 % ---------------------------------------------------------------------------
 \subsection{Rank at a focus}\label{focus:rank}
@@ -1476,8 +1654,10 @@ it below one, and only the ground relation at one. Whether one point lies
 below another is read from ground relations and ground weights at $\Fset$,
 $\Fone$ and $\Fe$, and at $\Ffin$ and $\FGoI$ it needs the flow order,
 which lies strictly between the existence of a transport plan and the
-comparison of ground weights. The least rank at a focus is the rank of the
-normal form, or the largest rank of a maximal flow, or $0$ where no test
+comparison of the weights on rectangles, and agrees with the latter when
+all the flows of one of the two points are rectangular. The least rank at
+a focus is the rank of the normal form, or the largest rank of a maximal
+flow, or $0$ where no test
 passes; so it depends on the focus: for the composite of the scanner it is
 $2^D$ at four foci and $1$ at $\Fset$.
 
