@@ -78,7 +78,8 @@ The random generators have fixed seeds, so every run gives the same cases.
 | `multiplicities_mutants.py` | the check M4: staging commutes, the prediction holds, and two wrong predictions fail |
 | `multiplicities_forced.py` | the check M4 with an obligation on the shared symbol c, so that forced links on c are common |
 | `cycleindex.py` | the check Z1, self-contained: programmes with ground lists and groups; the cycle index of the accepted interactions, from their classes and automorphism groups, against Log, the pairing, the projection and Exp applied to the cycle index of the programme |
-| `decomposable.py` | the check U1, self-contained: terms modulo idempotency of a binary symbol `f`, or modulo commutativity of `f` with the unit `e`, beside a free binary and a free unary symbol; the recursion of the proof of the theorem "Decomposable theories", which turns a system of equations into an integer combination of solved unifiers; the count of every ground substitution with values in a finite universe through these unifiers, against the indicator of its solutions; and the order check, which splits the equations of a system in every order |
+| `decomposable.py` | the check U1, self-contained: terms modulo idempotency of a binary symbol `f`, or modulo commutativity of `f` with the unit `e`, beside a free binary and a free unary symbol; the recursion of the proof of the theorem "Decomposable theories", which turns a system of equations into an integer combination of solved unifiers; the count of every ground substitution with values in a finite universe through these unifiers, against the indicator of its solutions; and the order check, which splits the equations of a system in every order; it raises an exception on any mismatch and on any dependence on the order |
+| `decomposable-output.txt` | the recorded output of the two runs of the check U1 listed under "Runs" |
 
 `tsalg.py` and `interactions.py` do not import each other; each imports only
 `canonical`, `rename`, `substitute` and `unify` from `terms.py`. Likewise
@@ -408,14 +409,15 @@ mutants of the algebra side fails, as it should in some.
 
 ### U1
 
-`decomposable.py I 3 600` (26.5 s) and `decomposable.py CU 3 300` (4 min
-24 s). Each run prints the size of the universe U, then the combinations of
+`decomposable.py I 3 600` (29.2 s) and `decomposable.py CU 3 300` (4 min
+33 s). Each run prints the size of the universe U, then the combinations of
 three named equations, f(x, y) = f(u, v), x = f(x, y) and f(x, y) = a, each
 unifier given by its values on the variables. The next line counts the
 random systems and the ground substitutions compared, with the mismatches,
 the systems whose combination is not a single unifier with the coefficient
 1, those with a negative coefficient, and the largest number of unifiers in
-a combination; the last line is the order check.
+a combination; the last line is the order check. The file
+`decomposable-output.txt` holds the same two outputs.
 
 `decomposable.py I 3 600`:
 

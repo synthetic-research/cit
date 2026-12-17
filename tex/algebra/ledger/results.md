@@ -1283,7 +1283,7 @@ with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
 - Proofs: [sections/app-proofs-contraction.tex:919–1009](../sections/app-proofs-contraction.tex#L919).
 - Status: by hand, proof in the paper; computed, check U1 of the checks appendix
 - Cites: [Lemma A.4](#alg-197), [Theorem 3.22](#alg-200), [Theorem 3.21](#alg-192).
-- Fingerprint `84f83f7560ef659e`, proofs `537bebeb19740855`.
+- Fingerprint `84f83f7560ef659e`, proofs `c772d0f2600eb727`.
 
 ```latex
 Let the ranked signature have infinitely many constants and a binary

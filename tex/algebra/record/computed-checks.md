@@ -228,7 +228,9 @@ coefficients of the unifiers through which the substitution factors, with
 $1$ when the substitution solves the system and $0$ otherwise. The order
 check takes every system of at least two equations that the recursion
 reached, splits each of its equations first in turn, and compares the
-combinations.
+combinations. The script raises an exception on any mismatch and on any
+dependence on the order, and its output is recorded beside it, in
+`decomposable-output.txt`.
 
 The random systems have two to four variables and one or two equations,
 most with $f$ at the top of a side and arguments that are variables,

@@ -1145,7 +1145,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "84f83f7560ef659e",
-   "proof_fingerprint": "537bebeb19740855",
+   "proof_fingerprint": "c772d0f2600eb727",
    "statement": "Let the ranked signature have infinitely many constants and a binary\nsymbol $\\sy f$, and let $E$ be idempotency of $\\sy f$, or commutativity\nof $\\sy f$ with a unit $\\sy e$, the other symbols having no axiom. Then\n$E$ satisfies \\textup{(A1)}--\\textup{(A3)}, it is decomposable, and it\nfails \\textup{(A4)}. For each equation $s \\eqd t$ and each finite set $V$\nthat holds its variables, exactly one finite combination of solved\nunifiers of $s \\eqd t$ on $V$, up to renaming, has the indicator function\nof $\\Sol^V(s \\eqd t)$ as its count. Taking it for\n$R^V_{s,t}$ gives a staged substitution rule, which satisfies\n\\textup{(C1)}--\\textup{(C4)}, \\textup{(H1)}, \\textup{(H2)} and\n\\textup{(R)}, and fails \\textup{(U)}.",
    "checks": []
   },

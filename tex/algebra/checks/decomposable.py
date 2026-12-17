@@ -327,5 +327,7 @@ def main():
     print('systems', NSYS, 'ground substitutions', tot_eta, 'mismatches', bad,
           'non-unitary', nontriv, 'with negative coefficient', negs, 'max support', maxsupp)
     print('order check: systems with >= 2 equations reached', n_sys, 'order-dependent', n_bad)
+    if bad or n_bad:
+        raise AssertionError('check U1 failed: %d mismatches, %d order-dependent systems' % (bad, n_bad))
 
 main()
