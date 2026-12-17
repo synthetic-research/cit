@@ -92,7 +92,7 @@ PACKAGE_FOLDERS = {
     "ExecutionRules": ["core:Interactions/Sign"],
     "Types": [],
     "Connections": ["ExecutionRules", "Types"],
-    "Lists/ConfigurationAlgebra": ["Algebra", "core:Interactions"],
+    "Lists/ConfigurationAlgebra": ["ContractionSystems", "core:Interactions"],
     "Lists/Families": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted"],
     "Lists/Execution/Weighted": ["Analysis", "core:Staging/Labelled"],
     "Lists/Execution/Symmetric": ["Lists/Execution/Weighted"],
