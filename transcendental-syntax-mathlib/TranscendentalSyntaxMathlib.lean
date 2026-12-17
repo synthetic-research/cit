@@ -144,3 +144,7 @@ import TranscendentalSyntaxMathlib.Width.SharedValues
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
 import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
 import TranscendentalSyntaxMathlib.Width.ProgrammeWords
+import TranscendentalSyntaxMathlib.Width.Matchings
+import TranscendentalSyntaxMathlib.Width.Rounds
+import TranscendentalSyntaxMathlib.Width.GradedRounds
+import TranscendentalSyntaxMathlib.Width.GradedMatchings
