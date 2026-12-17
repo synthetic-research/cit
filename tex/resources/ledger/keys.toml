@@ -361,3 +361,9 @@ label = "types:lem-extension"
 
 [RES-119]
 label = "types:prop-dual-atoms"
+
+[RES-120]
+label = "frag:prop-cycle-rank"
+
+[RES-121]
+label = "frag:prop-repeat"

@@ -119,9 +119,9 @@ finite they are eventually constant. We say that $P$ is \emph{stable after
 $k$ rounds} on $R$ when $\equiv_{k+1}$ equals $\equiv_k$ on every tree
 matching.
 
-Under (H), each matching has a least $d$ for which
-Lemma~\ref{frag:lem-cells}(2) holds; (H) itself asks for no bound on these
-numbers.
+Each solvable matching has a least $d$ for which
+Lemma~\ref{frag:lem-cells}(2) holds, its \emph{least height}; (H) asks
+that every matching be solvable, and for no bound on these numbers.
 
 \begin{definition}[Height bounds]\label{def:height-bound}
 Let $d \ge 0$. The finite programme $P$ \emph{satisfies $\Hd{d}$} on $R$
@@ -686,8 +686,25 @@ $R$:
   differ by a renaming (\compI, Lemma ``Principal unifiers'');
 \item $P$ is stable after $k$ rounds, for a given $k$;
 \item within each index, the arguments on $R$ have the same set of
-  variables.
+  variables;
+\item each index has at most two positions on $R$, and two different
+  cycles of the step graph of $P$, defined below, share no step.
 \end{enumerate}
+
+For row $10$, a \emph{step} is a pair $(r, r')$ of different positions on
+$R$ of one index, read as an instance entered at $r$ and left at $r'$.
+The \emph{step graph} of $P$ has the steps as vertices, and an edge from
+$(r_1, r'_1)$ to $(r_2, r'_2)$ when $r'_1 \dual r_2$. A \emph{cycle} of it
+is a closed walk of positive length that visits no step twice, taken up to
+rotation; a loop is a cycle of one step. A matching whose graph is a cycle,
+read in one direction, gives a closed walk of steps: each instance is
+entered at the position of its link to the instance before, and left at
+the position of its link to the next. Conversely, a closed walk of $n \ge 1$
+steps is read in this way from its \emph{matching}: $n$ instances, one of
+the index of each step, with a link from each instance to the next, and
+from the last to the first, at the positions that the steps give. These
+links are disjoint, as the two positions of a step differ, and they join
+partners.
 
 \begin{table}[ht]
 \centering
@@ -706,12 +723,13 @@ $R$:
 7 & monadic unifiers & $d_7(P)$ & decidable\\
 8 & stable after $k$ rounds & $d_8(P, k)$ & decidable\\
 9 & same variables & $d_9(P)$ & decidable\\
+10 & disjoint cycles of steps & $d_{10}(P)$ & decidable\\
 \bottomrule
 \end{tabular}
 \caption{The decidable fragments of Theorem~\ref{thm:fragments}, with $h
 := \hgt(P)$. Row 1 counts operations once equal ground terms are
 identified. Row 2 is the case of row 4 in which every argument is ground
-or unary, and takes its bound. The bounds of rows 6 to 9 are explicit
+or unary, and takes its bound. The bounds of rows 6 to 10 are explicit
 functions of $P$, and of $k$, given with their proofs.}
 \label{frag:tab-fragments}
 \end{table}
@@ -723,8 +741,8 @@ lies in one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$
 satisfies \textup{(H)} on $R$ exactly when it satisfies $\Hd{d}$ for the
 $d$ of its row, and whether it does is decided within the cost of its row,
 measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to
-$7$ and $9$ is decidable, and so is whether it is stable after $k$ rounds,
-for each given $k$.
+$7$, $9$ and $10$ is decidable, and so is whether it is stable after $k$
+rounds, for each given $k$.
 \end{theorem}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
 
@@ -753,10 +771,15 @@ is marked in a tree and shortened. Row 9 rests on address pumping again:
 the arguments at one position of an index are read off those at another,
 and under (H) with addresses of bounded length, so that the equations of
 every matching fall into one finite set, which bounds their least
-solutions.
+solutions. Row 10 rests on Proposition~\ref{frag:prop-cycle-rank} below:
+there the closed walk of each matching whose graph is a cycle goes some
+number of times around one cycle of the step graph, and a solution of the
+matching of that cycle, repeated, solves it; so the finitely many cycles
+of the step graph bound the least heights of the connected matchings of
+cycle rank $1$, and these bound those of the tree matchings.
 
 The bounds of rows 1 to 5 are polynomial in the size of $P$; for rows 6
-to 9 the bounds are explicit, and we claim no complexity bound. In row 8,
+to 10 the bounds are explicit, and we claim no complexity bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
 by translating it into monadic second-order logic on finite trees
 (Appendix~\ref{frag:app-rounds}). The procedures of this section were also
@@ -769,6 +792,38 @@ multiplicity. There the turns between the positions of an index are
 elements of Thompson's group $V$, and a theorem of R\"over explains the
 finiteness that the proof of row 9 obtains directly
 (Appendix~\ref{frag:app-tables}).
+
+Row 10 asks nothing of the arguments, of the unifiers of partners, or of
+the variables of an index. It contains every programme in which one index
+has two positions on $R$, $r$ and $r'$, and every other index at most one:
+the steps $(r, r')$ and $(r', r)$ are not joined, as no position is its own
+partner, and each has a loop exactly when $r' \dual r$. So it contains the
+setting of one clause with two literals on $R$ recalled at the start of
+this section, with any clauses of one literal on $R$ beside it. On $\{\sy
+b\}$, the clause
+\begin{leftdisplay}
+M := [\sy b^-((y, y)), \sy b^+((y, (y', y'')))]
+\end{leftdisplay}
+is such a programme, and it lies in none of the rows $1$ to $7$ and $9$.
+Its arguments are neither variables nor ground terms, $(y, y)$ is not
+linear, and $(y, (y', y''))$ has three variables and is not pure. Renamed
+apart, the two arguments give the equation $(y, y) \eqd (y_1, (y'_1,
+y''_1))$, which decomposes into $y \eqd y_1$ and $y \eqd (y'_1, y''_1)$, an
+equation between a variable and a term that is not ground; its principal
+unifiers in solved form bind $y$ to a pair of two different variables,
+which is neither ground nor pure; and the two arguments have different sets
+of variables. The substitution that sends every copy of $y$ to $(\nil,
+\nil)$, and every copy of $y'$ and of $y''$ to $\nil$, turns both arguments
+of every instance into $((\nil, \nil), (\nil, \nil))$, so it solves every
+matching within height $2$; as $(y, (y', y''))$ has height $2$, $M$
+satisfies $\Hd{2}$ and not $\Hd{1}$. By Proposition~\ref{frag:prop-rounds},
+$M$ is then stable after $2$ rounds, and it lies in row $8$ with $k = 2$;
+but no single $k$ serves all of row $10$. Let $t_0 := y$ and $t_{n+1} :=
+(t_n, \sy c)$, and let $n \ge 1$. The programme $[\sy a^+(t_n)] + [\sy
+a^-(t_n)]$ on $\{\sy a\}$ has no step, so it lies in row $10$. In the
+tree matching of one link between instances of its two clauses, the two
+copies of $y$, at the depth $n$, are related by $\equiv_n$ and not by
+$\equiv_{n-1}$; so this programme is not stable after $n - 1$ rounds.
 
 % ---------------------------------------------------------------------------
 \subsection{Reductions}\label{frag:sec-reductions}
@@ -846,6 +901,89 @@ levels above its ends, and $k$ rounds relate them
 of Theorem~\ref{thm:fragments}, the second follows. So under (H), $\UH$
 asks whether the rounds are bounded, and whether (H) implies $\UH$ asks
 whether (H) bounds them.
+
+A fifth reduction takes $\UH$ to the matchings with one cycle. It cuts a
+tree matching where two instances look alike, as marked contexts do, with
+principal unifiers in place of gains. A \emph{context} is a tree matching
+with two different free occurrences, its \emph{top} and its \emph{bottom}
+occurrence, whose positions are partners; its \emph{closing} adds the link
+between them, and is a connected matching of cycle rank $1$. The closing
+$\Gamma^\circ$ of Lemma~\ref{frag:lem-marked} is that of a context, whose
+top occurrence lies in $\gamma$ and bottom occurrence in $\gamma_0$.
+
+\begin{proposition}[Cycle rank one]\label{frag:prop-cycle-rank}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols.
+\begin{enumerate}
+\item Let $P$ satisfy \textup{(H)} on $R$, and let $D \ge 0$ be such that
+  every connected matching of cycle rank $1$ has a ground unifier within
+  height $D$. Then $P$ satisfies $\Hd{d}$ on $R$ for a $d$ computed from
+  $P$ and $D$.
+\item So $P$ satisfies $\UH$ on $R$ exactly when it satisfies
+  \textup{(H)} on $R$ and the least heights of its connected matchings of
+  cycle rank $1$ are bounded.
+\item If each index has at most two positions on $R$, the connected
+  matchings of cycle rank $1$ are the matchings whose graphs are cycles.
+  In (1) and (2) it then suffices to consider the matchings of the closed
+  walks of steps that are not several copies of a shorter closed walk: a
+  solution of the matching of the shorter walk, repeated, solves that of
+  the longer one within the same height.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-cycle-rank}) roots a tree matching and
+calls the \emph{key} of an instance other than the root the position at
+which it is linked to its parent. Below an instance $\gamma$, take an
+instance $\gamma'$ with the key of $\gamma$ and none below it. The
+subtree of $\gamma$ without that of $\gamma'$ is a context, however large
+it is, and its closing has a ground unifier within height $D$; so, under a
+principal unifier of the context, all its arguments have height at most
+$D$. The subtree of $\gamma$ is then solved from the subtrees of the
+children of $\gamma'$, which have fewer keys, by two unifications of terms
+of bounded height. An induction on the number of
+keys, at most $\lvert\pos\rvert$, bounds the least heights of all tree
+matchings, and Proposition~\ref{frag:prop-fixed-height}(1) gives
+$\Hd{d}$. So whether (H) implies $\UH$ depends only on the connected
+matchings of cycle rank $1$, and so, by
+Proposition~\ref{frag:prop-fixed-height}(3), does whether testing $\Hd{0},
+\Hd{1}, \dots$ alongside a search for a matching that is not solvable
+decides (H).
+
+Can the heights grow along one context, repeated? Let $C$ be a context
+with the top occurrence $\tau$ and the bottom occurrence $\beta$, and let
+$A$ and $B$ be tree matchings with no common instance, each empty or with
+a free occurrence, $\alpha$ in $A$ and $\beta'$ in $B$, whose positions
+are partners of those of $\tau$ and of $\beta$. For $n \ge 1$, let $G_n$
+be the tree matching made of $A$, of $n$ copies $C_1, \dots, C_n$ of $C$
+with instances of their own, and of $B$, with links from $\alpha$ to
+$\tau$ in $C_1$, from $\beta$
+in $C_i$ to $\tau$ in $C_{i+1}$ for $i < n$, and from $\beta$ in $C_n$ to
+$\beta'$; a link to an empty $A$ or $B$ is left out.
+
+\begin{proposition}[Repeating one context]\label{frag:prop-repeat}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, $R$ a set of symbols, $C$ a context whose
+closing is solvable, and $A$, $B$ and $G_n$ as above. There are $n_0 \ge
+1$ and $p \ge 1$ such that, for $n \ge n_0$, $G_{n+p}$ is solvable exactly
+when $G_n$ is; and the least heights of the solvable $G_n$ are bounded.
+Such $n_0$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Giving every copy of $C$ the values of a ground unifier of the closing
+solves $C_1, \dots, C_n$ in a row, since each link between two copies asks
+what the link of the closing asks. So, under a principal unifier, the
+arguments of $n$ copies in a row have height at most the least height of
+the closing, and their symbols occur in $C$: the pair of the arguments at
+the two ends lies in a finite set, and passes from $n$ copies to $n + 1$
+by a fixed rule, so it is ultimately periodic. Whether $G_n$ is
+solvable, and the heights of its arguments under a principal unifier, are
+read off these pairs by unification (Appendix~\ref{frag:app-cycle-rank}).
+Under (H) every closing is solvable. So a programme that satisfies (H) and
+violates $\UH$ has connected matchings of cycle rank $1$ with unbounded
+least heights (Proposition~\ref{frag:prop-cycle-rank}), but no context,
+repeated between fixed ends, makes its heights grow.
 
 % ---------------------------------------------------------------------------
 \subsection{Limits}\label{frag:sec-limits}
@@ -933,25 +1071,34 @@ of instances in monadic second-order logic
 Recognition rests on three mechanisms and meets two obstacles. Address
 pumping turns the growth of solutions into the stack of an automaton;
 folding turns a run into a matching, or shows that none exists; marked
-contexts cut a tree of instances where two instances look alike. In each
-fragment of Theorem~\ref{thm:fragments}, these mechanisms, helped in rows
-5 and 6 by the factorisation into right factors, or in rows 1 and 3 a
-direct look at the equations, bound the height of the solutions by a
-number $d$ computed from the programme, and from $k$ in row 8; there (H)
-becomes $\Hd{d}$.
+contexts cut a tree of instances where two instances look alike, and
+Proposition~\ref{frag:prop-cycle-rank} makes the same cut with principal
+unifiers in place of gains. In each fragment of
+Theorem~\ref{thm:fragments}, these mechanisms, helped in rows 5 and 6 by
+the factorisation into right factors, or in rows 1 and 3 a direct look at
+the equations, bound the height of the solutions by a number $d$ computed
+from the programme, and from $k$ in row 8; there (H) becomes $\Hd{d}$.
 
 One obstacle is whether (H) implies $\UH$; by
 Proposition~\ref{frag:prop-fixed-height} a proof would decide (H) for
 every finite programme, and by Theorem~\ref{frag:thm-limits}(4) it would
 have to use that the matchings that are not trees are solvable, since the
 solvable tree matchings and the rational unifiers do not bound the rounds.
-The other is the reach of the mechanisms. Marked contexts handle partner
-unifiers that bind variables to ground terms or to terms with all their
-leaves on one variable (row 7), and reading the arguments of an index off
-one another handles indices whose arguments have the same variables (row
-9); unifiers that bind a variable to any other term, with one variable and
-symbols among its leaves or with several variables, and arguments of one
-index with different sets of variables, are beyond these proofs.
+Proposition~\ref{frag:prop-cycle-rank} narrows the question to the
+connected matchings of cycle rank $1$: under (H), $\UH$ holds exactly when
+their least heights are bounded, and when each index has at most two
+positions on $R$, they are the matchings whose graphs are cycles. By
+Proposition~\ref{frag:prop-repeat}, under (H) no context repeated between
+fixed ends makes the heights grow. The other obstacle is the reach of the
+mechanisms. Marked contexts handle partner unifiers that
+bind variables to ground terms or to terms with all their leaves on one
+variable (row 7), and reading the arguments of an index off one another
+handles indices whose arguments have the same variables (row 9); unifiers
+that bind a variable to any other term, with one variable and symbols
+among its leaves or with several variables, and arguments of one index
+with different sets of variables, are beyond these proofs, except in row
+10, which asks nothing of the arguments, but allows an index at most two
+positions on $R$ and keeps the cycles of steps apart.
 
 Sections~\ref{sec:deciding} and~\ref{sec:fragments} priced single verdicts
 and the hypothesis under which they are computed. A type is fixed by many
