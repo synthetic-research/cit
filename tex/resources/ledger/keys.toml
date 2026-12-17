@@ -358,3 +358,27 @@ label = "frag:lem-stack-rounds"
 
 [RES-118]
 label = "types:lem-extension"
+
+[RES-119]
+label = "focus:anchors"
+
+[RES-120]
+label = "focus:rectangular-cases"
+
+[RES-121]
+label = "focus:tape"
+
+[RES-122]
+label = "focus:cut"
+
+[RES-123]
+label = "focus:swap"
+
+[RES-124]
+label = "focus:trees"
+
+[RES-125]
+label = "focus:one-slot"
+
+[RES-126]
+label = "focus:finite-leaves"

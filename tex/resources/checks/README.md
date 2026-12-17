@@ -1,7 +1,7 @@
 # Computed checks of Paper IV
 
-These scripts test, on finitely many cases, constructions of Sections 2,
-3, 5, 6 and 7 of *A Theory of Compositional Interaction IV: Resources*. The
+These scripts test, on finitely many cases, constructions of Sections 2
+to 7 of *A Theory of Compositional Interaction IV: Resources*. The
 appendix "Checks and mechanisation" of the paper sums them up in one table,
 and the file `../record/computed-checks.md` describes each of them.
 
@@ -16,13 +16,16 @@ cases it tries; it cannot show that a statement holds for all cases.
 - `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
   the composition bound, the scanner, and the test of closing of the
   symbolic automaton).
+- `focus/`: one script for Section 4 (the tape test, which separates the
+  weights on rectangles from the flow order).
 
 ## Running them
 
 The scripts need Python 3 and its standard library only. They read and
 write no files. The runs reported below used Python 3.14.0; the times are
 wall-clock times of single runs. The two scripts of `composition/` were
-timed in a separate run, on 2026-12-16.
+timed in a separate run, on 2026-12-16, and the script of `focus/` in
+another, on 2026-12-17.
 
 Run a script by its path, from any directory, for example
 
@@ -41,7 +44,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 35 scripts end with status 0.
+agreed. All 36 scripts end with status 0.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -67,6 +70,9 @@ Next to each script, `NAME-output.txt` holds its standard output.
   recorded when `check.py` was first run, and the run of 2026-12-16
   reproduces it byte for byte. `audit_check-output.txt` is the output of
   that run; its counts equal those recorded when the script was first run.
+- For the script in `focus/`, `check_tape_test-output.txt` is the output
+  of its first complete run, and a second run reproduces it byte for
+  byte.
 
 The SHA-256 of each standard output is listed below. The SHA-256 of the
 source `deciding/ts660_s25.py` itself is
@@ -279,3 +285,21 @@ programmes.
   while closing it with its two sides renamed apart would succeed.
   Supports `flows:stages` (Section 2) and `thm:automaton`, parts (2) and
   (3) (Section 5). 0.9 s. `472b7693a25f8ec6`.
+
+## The script of `focus/` (Section 4)
+
+- `check_tape_test.py`. The tape test of Section 4. For each of the two
+  points, every word of length at most 8 over the four pairs of a clause
+  and a flow (87,380 words), decided by Robinson unification of the
+  equations of its cycle with the occurs check, is solvable exactly when
+  the proof says: for v, the flows are all (y, y) and the walk is closed;
+  for u, the walk is closed and the letters are constant on each edge.
+  The counts W_n(v) = C(n, n/2) and W_n(u), the sum of 2^(edges crossed)
+  over the closed walks, are 2, 6, 20, 70 and 4, 20, 100, 500 for n = 2,
+  4, 6, 8, and 0 for odd n. The probe [a+(y), b-(y)] for n at most 6: the
+  two constant words for u, one word for v. The number of closed walks
+  that reach a level, for n at most 12, and the lower bound on W_6t(u) for
+  t = 1, 2, 3, computed from the formula. Condition (4) of Theorem "The
+  flow order" on 10 explicit rectangles and on 40,000 random ones (seed
+  2026, terms of depth at most 4; 2,785 meet both flows of u). Supports
+  `focus:tape` (Section 4). 10.8 s. `c59f37f9ee711b87`.
