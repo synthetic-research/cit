@@ -13,16 +13,18 @@ this series: $52$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
-\texttt{checks} holds the $36$ scripts of the checks and their recorded
+\texttt{checks} holds the $39$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
 
 The scripts use Python~3 and its standard library only, and read and
 write no files. Each compares a construction with a direct computation
 that does not use it, such as the unification of the cyclic words or of
 the matchings that the construction concerns, and stops with an error
-when the two disagree. Some comparisons are made with one ingredient of a
+when the two disagree; two scripts of Section~\ref{sec:types} compute
+cover numbers and search constructions, and stop with an error when a
+bound they find contradicts another. Some comparisons are made with one ingredient of a
 construction removed, and must then fail. Run with Python~3.14.0, all
-$36$ scripts end with status~$0$; the four mutated compilers stop with an
+$39$ scripts end with status~$0$; the four mutated compilers stop with an
 error, pruning with three variables fails to commute with the steps, and
 closing a word with the two sides of its product renamed apart accepts a
 word that has no solution, as they must. The checks are bounded: they see
@@ -106,7 +108,11 @@ Lean & Computed & By hand\\
   & Every theorem of the section.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.
-  & None.
-  & Every result of the section.\\
+  & Feasible sets, cover numbers and $\mathrm{lb}(E)$ of the $35$ small
+  ground relations, and the least numbers of tests of the construction
+  of Proposition~\ref{types:prop-small-relations} ($2$ scripts); the
+  decomposition of Lemma~\ref{types:lem-rank-one}(1) up to the order~$7$,
+  in seven cases and one control ($1$ script).
+  & Every other result of the section, and the proofs of these two.\\
 \end{longtable}
 }

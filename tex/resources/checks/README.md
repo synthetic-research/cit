@@ -1,7 +1,7 @@
 # Computed checks of Paper IV
 
 These scripts test, on finitely many cases, constructions of Sections 2
-to 7 of *A Theory of Compositional Interaction IV: Resources*. The
+to 8 of *A Theory of Compositional Interaction IV: Resources*. The
 appendix "Checks and mechanisation" of the paper sums them up in one table,
 and the file `../record/computed-checks.md` describes each of them.
 
@@ -18,13 +18,17 @@ cases it tries; it cannot show that a statement holds for all cases.
   symbolic automaton).
 - `focus/`: one script for Section 4 (the tape test, which separates the
   weights on rectangles from the flow order).
+- `types/`: three scripts for Section 8 (feasible sets, cover numbers and
+  the bound lb(E) of small ground relations, the search of upper bounds
+  for their test numbers, and the decomposition of the corner series).
 
 ## Running them
 
 The scripts need Python 3 and its standard library only. They read and
 write no files. The runs reported below used Python 3.14.0; the times are
 wall-clock times of single runs. The two scripts of `composition/` were
-timed in a separate run, on 2026-12-16, and the script of `focus/` in
+timed in a separate run, on 2026-12-16, the three scripts of `types/` in
+another, on 2026-12-17, and the script of `focus/` in
 another, on 2026-12-17.
 
 Run a script by its path, from any directory, for example
@@ -44,7 +48,9 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 36 scripts end with status 0.
+agreed. All 39 scripts end with status 0. `types/upper_bound.py` reads
+`types/feasible_cov.py`, which must lie beside it, by its path; it needs
+no change of the module path.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -70,6 +76,8 @@ Next to each script, `NAME-output.txt` holds its standard output.
   recorded when `check.py` was first run, and the run of 2026-12-16
   reproduces it byte for byte. `audit_check-output.txt` is the output of
   that run; its counts equal those recorded when the script was first run.
+- For the three scripts in `types/`, the outputs are those of their first
+  runs, on 2026-12-17, and a second run reproduces each byte for byte.
 - For the script in `focus/`, `check_tape_test-output.txt` is the output
   of its first complete run, and a second run reproduces it byte for
   byte.
@@ -303,3 +311,24 @@ programmes.
   flow order" on 10 explicit rectangles and on 40,000 random ones (seed
   2026, terms of depth at most 4; 2,785 meet both flows of u). Supports
   `focus:tape` (Section 4). 10.8 s. `c59f37f9ee711b87`.
+
+## The scripts of `types/` (Section 8)
+
+- `feasible_cov.py`. Feasible sets, cover numbers and lb(E) of the 35
+  relations with at most three rows and three columns, every row and
+  column meeting the relation, up to permutations of the rows and of the
+  columns, and of named relations; for the 15 whose components are
+  complete, lb(E) equals 2 + max min(m_k, n_k). The identity of
+  `types:lem-all-pairs`, exactly, in five cases. Supports
+  `types:prop-lower-bound`, `types:prop-small-relations` and
+  `types:cor-feasible` (Section 8). 0.1 s. `72951dc1a3c41376`.
+- `upper_bound.py`. The least number of tests of the construction in the
+  proof of `types:prop-small-relations`, over the divisions of E into
+  cov(E) feasible sets and the placements of the lifts of the pairs inside
+  components that are not in E: lb(E) for 29 of the 35 relations, 5 for
+  the six others, 6 for the octagon; never below lb(E). Supports
+  `types:prop-small-relations` (Section 8). 3.1 s. `a07c7ce5cc2f298f`.
+- `species_check.py`. The decomposition of `types:lem-rank-one`(1), exact
+  up to the order 7 in u, in seven cases with classes of cycle rank at
+  most 1; a control with classes of cycle rank 2 differs, as it must.
+  Supports `types:lem-rank-one` (Section 8). 0.04 s. `cd545fadf0492922`.

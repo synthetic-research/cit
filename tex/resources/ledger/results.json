@@ -3879,15 +3879,43 @@
    "checks": []
   },
   {
+   "id": "RES-202",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.15",
+   "title": "The point $v_2$ at $\\Ffin$",
+   "label": "types:rem-v2-fin",
+   "file": "sections/s8-types.tex",
+   "line": 981,
+   "end_line": 1004,
+   "section": "8.6",
+   "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:lem-all-pairs"
+   ],
+   "cites_sections": [
+    "types:app-bases-fset"
+   ],
+   "cited_by": [],
+   "fingerprint": "7109ee7ce032aa56",
+   "proof_fingerprint": null,
+   "statement": "At $\\Ffin$ these vectors need one test only. Let $t_n := \\sy f^n(c)$ for\n$n \\ge 0$, $\\epsilon \\in (0, 1)$, and\n\\begin{leftdisplay}\nx_P &:= \\sum_{p, q \\ge 0} \\epsilon\\, 2^{-p-q-2}\\, [\\sy a^+(t_p), \\sy\n  b^-(t_q)].\n\\end{leftdisplay}\nEvery clause of $v_2$ and of $x_P$ with literals has two of them, so a\nclass of $v_2 + x_P$ with literals is a cycle. After a clause of $x_P$ at\n$(p, q)$ comes an instance of a flow of $v_2$ from $t_q$ or from\n$t_{q-1}$, and then a clause of $x_P$ at $(q, q')$ or $(q - 1, q')$. The\nmatrix $T$ of these steps, indexed by the pairs $(p, q)$, has row sums at\nmost $\\epsilon$, and the entries of its column at $(p, q)$ are at most\n$\\epsilon\\, 2^{-p-q-2}$; so $\\operatorname{tr}(T^n) \\le \\epsilon^n$, the\nclasses with $n$ clauses of $x_P$ weigh at most $\\operatorname{tr}(T^n)$\nin all, and $x_P$ passes $v_2$. Yet, by Lemma~\\ref{types:lem-all-pairs},\nwith $\\varphi$ the least weight of the clauses of $x_P$ at the\ncoordinates of the clause, $x_P$ fails every point with a ground clause\nof nonzero weight whose literals are $k \\ge 2$ literals of the forms $\\sy\na^-(t_p)$ and $k$ of the forms $\\sy b^+(t_q)$; among these are the\nclauses with the count vectors $\\gamma^{(i)}$ by which\nAppendix~\\ref{types:app-bases-fset} bounds $\\tn_{\\Fset}(\\cl\\eqto{v_2})$\nfrom below. Whether $\\cl_{\\Ffin}\\eqto{v_2}$ is finitely based is open.",
+   "checks": []
+  },
+  {
    "id": "RES-182",
    "kind": "definition",
    "name": "Definition",
-   "number": "8.15",
+   "number": "8.16",
    "title": "The graph of a point",
    "label": "types:def-graph",
    "file": "sections/s8-types.tex",
-   "line": 991,
-   "end_line": 1019,
+   "line": 1017,
+   "end_line": 1045,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "none",
@@ -3906,12 +3934,12 @@
    "id": "RES-183",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.16",
+   "number": "8.17",
    "title": "Finite bases with a weight at $\\emptyconf$",
    "label": "types:thm-weight-at-empty",
    "file": "sections/s8-types.tex",
-   "line": 1021,
-   "end_line": 1034,
+   "line": 1047,
+   "end_line": 1060,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3932,12 +3960,12 @@
    "id": "RES-184",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.17",
+   "number": "8.18",
    "title": "Reading condition~(F)",
    "label": "types:prop-condition-f",
    "file": "sections/s8-types.tex",
-   "line": 1052,
-   "end_line": 1074,
+   "line": 1078,
+   "end_line": 1100,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3956,12 +3984,12 @@
    "id": "RES-185",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.18",
+   "number": "8.19",
    "title": "Scalars and the weight $1$",
    "label": "types:prop-exact-foci",
    "file": "sections/s8-types.tex",
-   "line": 1118,
-   "end_line": 1139,
+   "line": 1144,
+   "end_line": 1165,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -3980,12 +4008,12 @@
    "id": "RES-186",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.19",
+   "number": "8.20",
    "title": "Pairing",
    "label": "types:lem-pairing",
    "file": "sections/s8-types.tex",
-   "line": 1167,
-   "end_line": 1176,
+   "line": 1193,
+   "end_line": 1202,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -3996,7 +4024,7 @@
    "cites_sections": [],
    "cited_by": [
     "types:lem-weights",
-    "types:lem-critical"
+    "types:lem-rank-one"
    ],
    "fingerprint": "fe18d3f69e27cabd",
    "proof_fingerprint": null,
@@ -4007,12 +4035,12 @@
    "id": "RES-187",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.20",
+   "number": "8.21",
    "title": "Test bases at $\\Ffin$ and $\\FGoI$",
    "label": "types:thm-bases-fin",
    "file": "sections/s8-types.tex",
-   "line": 1201,
-   "end_line": 1233,
+   "line": 1227,
+   "end_line": 1263,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4022,23 +4050,183 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "types:thm-joint-critical",
+    "types:prop-lower-bound",
+    "types:prop-small-relations",
+    "types:prop-finite-programmes",
     "types:thm-bases-one"
    ],
-   "fingerprint": "c438ed7750f9fa08",
+   "fingerprint": "dc78776b290cbba3",
    "proof_fingerprint": null,
-   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item If $v(\\emptyconf) < \\infty$ and some ground pair has a ground weight\n  in $(0, \\infty)$, then $\\tn_\\foc(\\cl\\eqto{v}) \\ge 3$ at $\\Ffin$ and at\n  $\\FGoI$.\n\\item Let $v = s \\emptyconf + w_0 F$, with one flow $F$, $s < \\infty$ and\n  $w_0 \\in (0, \\infty)$. At $\\Ffin$, $\\cl\\eqto{v}$ is the set of the\n  points $u$ with $\\aug(\\lfree(u)) < \\infty$ whose clauses with literals\n  and nonzero weights are, after erasure, flows that are instances of $F$,\n  with the total weight at most $w_0$; and $\\tn_{\\Ffin}(\\cl\\eqto{v}) =\n  3$. At $\\FGoI$, $\\tn_{\\FGoI}(\\cl\\eqto{v}) = 3$ when $s > 0$, and when $s\n  = 0$ and $F$ is ground; when $s = 0$ and $F$ is not ground,\n  $\\cl_{\\FGoI}\\eqto{v}$ is not finitely based, by~(4).\n\\item Let $c_1, \\dots, c_m$ be distinct ground terms, and so $d_1, \\dots,\n  d_n$, let $w_{ij} \\in (0, \\infty)$ and $s \\in [0, \\infty)$, and let $v\n  := s \\emptyconf + \\sum_{i, j} w_{ij} f_{c_i d_j}$. At $\\Ffin$,\n  $\\cl\\eqto{v}$ is the set of the points $u$ with $\\aug(\\lfree(u)) <\n  \\infty$ whose clauses with literals and nonzero weights are, after\n  erasure, flows $f_{c_i d_j}$ of the total weights at most $w_{ij}$; and\n  \\begin{leftdisplay}\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) &= \\min(m, n) + 2,\n  \\end{leftdisplay}\n  whatever the weights.\n\\item At $\\FGoI$, if $v(\\emptyconf) = 0$ and infinitely many ground pairs\n  have ground weights in $(0, \\infty)$, then $\\cl\\eqto{v}$ is not finitely\n  based.\n\\item If $v(\\emptyconf) = \\infty$, then $\\tn_\\foc(\\cl\\eqto{v}) = 0$ at\n  both foci. At $\\Ffin$, for a flow $F$ and $s < \\infty$, the point $s\n  \\emptyconf + \\infty\\, F$ has the test number $2$.\n\\end{enumerate}",
+   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item If $v(\\emptyconf) < \\infty$ and some ground pair has a ground weight\n  in $(0, \\infty)$, then $\\tn_\\foc(\\cl\\eqto{v}) \\ge 3$ at $\\Ffin$ and at\n  $\\FGoI$.\n\\item Let $v = s \\emptyconf + w_0 F$, with one flow $F$, $s < \\infty$ and\n  $w_0 \\in (0, \\infty)$. At $\\Ffin$, $\\cl\\eqto{v}$ is the set of the\n  points $u$ with $\\aug(\\lfree(u)) < \\infty$ whose clauses with literals\n  and nonzero weights are, after erasure, flows that are instances of $F$,\n  with the total weight at most $w_0$; and $\\tn_{\\Ffin}(\\cl\\eqto{v}) =\n  3$. At $\\FGoI$, $\\tn_{\\FGoI}(\\cl\\eqto{v}) = 3$ when $s > 0$, and when $s\n  = 0$ and $F$ is ground; when $s = 0$ and $F$ is not ground,\n  $\\cl_{\\FGoI}\\eqto{v}$ is not finitely based, by~(4).\n\\item Let $c_1, \\dots, c_m$ be distinct ground terms, and so $d_1, \\dots,\n  d_n$, let $E$ be a nonempty set of pairs $(i, j)$ with $i \\le m$ and $j\n  \\le n$, let $w_{ij} \\in (0, \\infty)$ for $(i, j) \\in E$ and $s \\in [0,\n  \\infty)$, and let $v := s \\emptyconf + \\sum_{(i, j) \\in E} w_{ij}\n  f_{c_i d_j}$. At $\\Ffin$, $\\cl\\eqto{v}$ is the set of the points $u$\n  with $\\aug(\\lfree(u)) < \\infty$ whose clauses with literals and nonzero\n  weights are, after erasure, flows $f_{c_i d_j}$ with $(i, j) \\in E$, of\n  the total weights at most $w_{ij}$. Read $E$ as a graph on the indices\n  $i$ and $j$; if each of its components $E_k$ holds every pair\n  of its $m_k$ indices $i$ and $n_k$ indices $j$, then\n  \\begin{leftdisplay}\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) &= 2 + \\max_k \\min(m_k, n_k),\n  \\end{leftdisplay}\n  whatever the weights; with all $mn$ pairs, $\\min(m, n) + 2$.\n\\item At $\\FGoI$, if $v(\\emptyconf) = 0$ and infinitely many ground pairs\n  have ground weights in $(0, \\infty)$, then $\\cl\\eqto{v}$ is not finitely\n  based.\n\\item If $v(\\emptyconf) = \\infty$, then $\\tn_\\foc(\\cl\\eqto{v}) = 0$ at\n  both foci. At $\\Ffin$, for a flow $F$ and $s < \\infty$, the point $s\n  \\emptyconf + \\infty\\, F$ has the test number $2$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-196",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.22",
+   "title": "Joint criticality",
+   "label": "types:thm-joint-critical",
+   "file": "sections/s8-types.tex",
+   "line": 1305,
+   "end_line": 1309,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "bb227099467bc603",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), and $S \\subseteq\nE$. Some test that passes $v$ at $\\Ffin$ is critical at $(c_i, d_j)$ for\nevery $(i, j) \\in S$ exactly when $S$ is feasible.",
+   "checks": []
+  },
+  {
+   "id": "RES-197",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "8.23",
+   "title": "Feasible sets",
+   "label": "types:cor-feasible",
+   "file": "sections/s8-types.tex",
+   "line": 1327,
+   "end_line": 1346,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "6ef8bafc99647fb3",
+   "proof_fingerprint": null,
+   "statement": "Let $E$ be a finite set of pairs.\n\\begin{enumerate}\n\\item Every subset of a feasible set is feasible. The minimal sets that\n  are not feasible are the pairs $\\{(i, j), (i', j')\\}$ with $i \\ne i'$, $j\n  \\ne j'$ and $(i, j'), (i', j) \\in E$, the opposite corners of a\n  rectangle of $E$, and the sets of three pairs, no two of them opposite\n  corners of a rectangle of $E$, one of which has a row-blocker and a\n  column-blocker among the other two. Among the latter are the sets $\\{(i,\n  j), (i', j), (i, j')\\}$ with $(i', j') \\notin E$, and the sets $\\{(i_1,\n  j_1), (i_2, j_2), (i_3, j_3)\\}$ in three rows and three columns with\n  $(i_2, j_1), (i_3, j_2) \\in E$, $(i_1, j_2), (i_2, j_3) \\notin E$, and\n  $(i_1, j_3)$ or $(i_3, j_1)$ outside $E$, such as three alternate pairs\n  of a \\emph{hexagon} $\\{(i_1, j_1), (i_2, j_1), (i_2, j_2), (i_3, j_2),\n  (i_3, j_3), (i_1, j_3)\\}$.\n\\item A feasible set inside a complete component of $E$ lies in one row\n  or in one column; so a complete component with $m'$ rows and $n'$\n  columns has the cover number $\\min(m', n')$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-198",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.24",
+   "title": "A lower bound",
+   "label": "types:prop-lower-bound",
+   "file": "sections/s8-types.tex",
+   "line": 1352,
+   "end_line": 1359,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "767a12258ea02a77",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), $(i, j) \\in E$,\nand $X$ a finite test basis of $\\cl\\eqto{v}$ at $\\Ffin$. Then $X$ holds a\nsource killer for $c_i$ and a sink killer for $d_j$, which differ and are\ncritical at no pair of $R_{ij}$, and at least $\\mathrm{cov}(R_{ij})$ other\ntests that are critical at pairs of $R_{ij}$. So $\\tn_{\\Ffin}(\\cl\\eqto{v})\n\\ge \\mathrm{lb}(E)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-199",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.25",
+   "title": "Small relations",
+   "label": "types:prop-small-relations",
+   "file": "sections/s8-types.tex",
+   "line": 1371,
+   "end_line": 1387,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: feasible_cov.py, upper_bound.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "bb078d8f6e13c546",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $m, n \\le 3$\nand every row and every column meeting $E$. Up to permutations of the\nrows and of the columns there are $35$ such relations $E$. For $29$ of\nthem, $\\tn_{\\Ffin}(\\cl\\eqto{v}) = \\mathrm{lb}(E)$. For the other six, $4\n= \\mathrm{lb}(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$: the hexagon, a path,\ntwo trees and two relations with a rectangle,\n\\begin{leftdisplay}\n&\\{(1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\},\\\\\n&\\{(1, 1), (1, 2), (1, 3), (2, 2), (3, 1)\\}, \\qquad \\{(1, 1), (1, 3), (2,\n  1), (2, 2), (3, 1)\\},\\\\\n&\\{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 1)\\},\\\\\n&\\{(1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2)\\}.\n\\end{leftdisplay}\nFor the octagon $\\{(1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4,\n4), (1, 4)\\}$, with $m = n = 4$, $4 \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 6$.",
+   "checks": []
+  },
+  {
+   "id": "RES-200",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.26",
+   "title": "Tests with bounded clauses",
+   "label": "types:prop-bounded-clauses",
+   "file": "sections/s8-types.tex",
+   "line": 1401,
+   "end_line": 1408,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-hub-side"
+   ],
+   "fingerprint": "39ca55c50643fcea",
+   "proof_fingerprint": null,
+   "statement": "Let $(c, d)$ be a ground pair, $w \\in (0, \\infty)$, and $x$ a test whose\nground instances on the coordinates $(\\sy a, c)$ and $(\\sy b, d)$ have\nboundedly many literals, as when $x$ has finitely many clauses. If $x$\npasses $w f_{cd}$ at $\\Ffin$, it passes $(w + \\epsilon) f_{cd}$ for some\n$\\epsilon > 0$; so $x$ is critical at no ground pair.",
+   "checks": []
+  },
+  {
+   "id": "RES-201",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.27",
+   "title": "Finite programmes",
+   "label": "types:prop-finite-programmes",
+   "file": "sections/s8-types.tex",
+   "line": 1411,
+   "end_line": 1420,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [
+    "types:sec-presentations"
+   ],
+   "cited_by": [],
+   "fingerprint": "7c2afbe26fb1d21e",
+   "proof_fingerprint": null,
+   "statement": "Let tests be finite programmes.\n\\begin{enumerate}\n\\item For $v$ as in Theorem~\\ref{types:thm-bases-fin}(3), no finite set of\n  finite programmes is a test basis of $\\cl\\eqto{v}$ at $\\Ffin$; when the\n  set of symbols is countable, a countable set of them is.\n\\item No set $T$ of finite programmes has $\\pol(T) = U_g$ at $\\Ffin$, for\n  the set $U_g$ of Section~\\ref{types:sec-presentations}.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-188",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.21",
+   "number": "8.28",
    "title": "Test bases at $\\Fone$ and $\\Fe$",
    "label": "types:thm-bases-one",
    "file": "sections/s8-types.tex",
-   "line": 1280,
-   "end_line": 1294,
+   "line": 1434,
+   "end_line": 1448,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4059,12 +4247,12 @@
    "id": "RES-189",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.22",
+   "number": "8.29",
    "title": "One variable",
    "label": "types:prop-one-variable",
    "file": "sections/s8-types.tex",
-   "line": 1312,
-   "end_line": 1321,
+   "line": 1466,
+   "end_line": 1475,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4073,8 +4261,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1324,
-     "end_line": 1362
+     "line": 1478,
+     "end_line": 1516
     }
    ],
    "cites": [],
@@ -4089,12 +4277,12 @@
    "id": "RES-190",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.23",
+   "number": "8.30",
    "title": "Infinitely many symbols",
    "label": "types:prop-constants",
    "file": "sections/s8-types.tex",
-   "line": 1388,
-   "end_line": 1392,
+   "line": 1542,
+   "end_line": 1546,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4113,12 +4301,12 @@
    "id": "RES-097",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.24",
+   "number": "8.31",
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 1414,
-   "end_line": 1443,
+   "line": 1568,
+   "end_line": 1597,
    "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -4127,8 +4315,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1446,
-     "end_line": 1470
+     "line": 1600,
+     "end_line": 1624
     }
    ],
    "cites": [
@@ -4149,12 +4337,12 @@
    "id": "RES-098",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.25",
+   "number": "8.32",
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1584,
-   "end_line": 1605,
+   "line": 1738,
+   "end_line": 1759,
    "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -4163,8 +4351,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2633,
-     "end_line": 2694
+     "line": 3040,
+     "end_line": 3101
     }
    ],
    "cites": [],
@@ -5168,7 +5356,7 @@
    "label": "types:lem-weights",
    "file": "sections/app-proofs-types.tex",
    "line": 1873,
-   "end_line": 1922,
+   "end_line": 1916,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5177,8 +5365,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1925,
-     "end_line": 2017
+     "line": 1919,
+     "end_line": 1994
     }
    ],
    "cites": [
@@ -5186,24 +5374,22 @@
     "flows:replace"
    ],
    "cites_sections": [],
-   "cited_by": [
-    "types:lem-critical"
-   ],
-   "fingerprint": "59a821d5c5be0416",
-   "proof_fingerprint": "22bc515c83a110ae",
-   "statement": "Let $x$ be a test of $R$.\n\\begin{enumerate}\n\\item \\emph{Monotonicity.} Let $u$ and $v$ be points without plain terms\n  whose clauses with literals are flows, and write $u = u(\\emptyconf)\\,\n  \\emptyconf + \\sum_{i=1}^k u_i E_i$ with flows $E_i$ that need not be\n  distinct. If each $E_i$ is an instance of a flow $F_i$ of $v$, and for\n  each flow $F$ of $v$ the weights $u_i$ with $F_i = F$ add up to at most\n  $v(F)$, then $L_x(u) \\le L_x(v)$ and $L^0_x(u) \\le L^0_x(v)$.\n\\end{enumerate}\nIn (2) and (3), $(c, d)$ is a ground pair, $\\alpha$ and $\\beta$ are the\nvariables of $(\\sy a, c)$ and $(\\sy b, d)$, $T := T_{\\{(\\sy a, c), (\\sy b,\nd)\\}}(\\er\\, x) = \\sum_{k, l} \\rho_{kl}\\, \\alpha^k \\beta^l$, and $w \\in (0,\n\\infty)$.\n\\begin{enumerate}\n\\setcounter{enumi}{1}\n\\item \\emph{Killers.} The test $x$ fails $t\\, [\\sy a^-(c)]$ at $\\Ffin$\n  exactly when $\\aug(\\lfree(x)) = \\infty$ or $\\sum_k \\rho_{k0}\\, t^k =\n  \\infty$. Let $x$ pass at $\\Ffin$ a point $\\sum_{q \\in Q} w_q f_q$, for a\n  finite set $Q$ of ground pairs and weights $w_q \\in (0, \\infty)$, and\n  fail $t\\, [\\sy a^-(c)]$ for every $t > 0$. Then no clause $E$ of $\\er\\,\n  x$ with $x(E) > 0$ has a ground instance whose count vector $\\gamma$ has\n  $j \\ge 1$ more literals of $\\sy b$ than of $\\sy a$ and makes $\\gamma + j\\,\n  e_{\\sy a, c}$ a sum of count vectors of pairs of $Q$.\n\\item \\emph{One ground pair.} If $x$ passes $w f_{cd}$ at $\\Ffin$ and\n  $\\rho_{kl} = 0$ whenever $l > k$, then $\\rho_{kk} = 0$ for $k \\ge 2$,\n  $r_x(N) = \\rho_{11}^N$, $\\rho_{11} w < 1$, and $x$ passes $w' f_{cd}$\n  for every $w' < 1/\\rho_{11}$. No test that passes $w f_{cd}$ at\n  $\\Ffin$ fails both $t\\, [\\sy a^-(c)]$ and $t\\, [\\sy b^+(d)]$ for every\n  $t > 0$.\n\\item \\emph{Many literals.} Let $P$ and $T'$ be power series as in\n  Lemma~\\ref{types:lem-pairing}, and $\\gamma$ the count vector of a ground\n  clause with $k \\ge 2$ literals of $\\sy a$ and $k$ of $\\sy b$ that is the\n  sum of the count vectors of $k$ ground pairs. If $P$ has a coefficient\n  $\\tau > 0$ at $m^\\gamma$, and $T'$ a coefficient at least $\\varphi > 0$\n  at the monomial of each of these pairs, then $Z(P, T') = Z(T', P) =\n  \\infty$.\n\\item \\emph{Supermultiplicativity.} For every $T'$ as in\n  Lemma~\\ref{types:lem-pairing} and all vectors $M$ and $M'$ of natural\n  numbers, $[m^{M + M'}]\\, e^{T'} \\ge 2^{-|M + M'|}\\, [m^M]\\, e^{T'}\\,\n  [m^{M'}]\\, e^{T'}$, where $|M|$ is the sum of the entries of $M$, and the\n  factor $2^{-|M + M'|}$ can be dropped when $M$ and $M'$ have disjoint\n  supports. So $r_x(N + N') \\ge 4^{-N - N'}\\, r_x(N)\\, r_x(N')$.\n\\end{enumerate}\nParts (2) and (3) also hold with the roles of $(\\sy a, c)$ and $(\\sy b,\nd)$ exchanged, and at $\\FGoI$ with $\\pf$ for $\\er$, $x(\\emptyconf)$ for\n$\\aug(\\lfree(x))$, and the points $\\emptyconf + t\\, [\\sy a^-(c)]$,\n$\\emptyconf + t\\, [\\sy b^+(d)]$, $\\emptyconf + \\sum_q w_q f_q$ and\n$\\emptyconf + w f_{cd}$, at which the weight at $\\emptyconf$ is positive.",
+   "cited_by": [],
+   "fingerprint": "1b63887a0b42c49e",
+   "proof_fingerprint": "c7bd2d701e55fba1",
+   "statement": "Let $x$ be a test of $R$.\n\\begin{enumerate}\n\\item \\emph{Monotonicity.} Let $u$ and $v$ be points without plain terms\n  whose clauses with literals are flows, and write $u = u(\\emptyconf)\\,\n  \\emptyconf + \\sum_{i=1}^k u_i E_i$ with flows $E_i$ that need not be\n  distinct. If each $E_i$ is an instance of a flow $F_i$ of $v$, and for\n  each flow $F$ of $v$ the weights $u_i$ with $F_i = F$ add up to at most\n  $v(F)$, then $L_x(u) \\le L_x(v)$ and $L^0_x(u) \\le L^0_x(v)$.\n\\end{enumerate}\nIn (2) and (3), $(c, d)$ is a ground pair, $\\alpha$ and $\\beta$ are the\nvariables of $(\\sy a, c)$ and $(\\sy b, d)$, $T := T_{\\{(\\sy a, c), (\\sy b,\nd)\\}}(\\er\\, x) = \\sum_{k, l} \\rho_{kl}\\, \\alpha^k \\beta^l$, and $w \\in (0,\n\\infty)$.\n\\begin{enumerate}\n\\setcounter{enumi}{1}\n\\item \\emph{Killers.} The test $x$ fails $t\\, [\\sy a^-(c)]$ at $\\Ffin$\n  exactly when $\\aug(\\lfree(x)) = \\infty$ or $\\sum_k \\rho_{k0}\\, t^k =\n  \\infty$. Let $x$ pass at $\\Ffin$ a point $\\sum_{q \\in Q} w_q f_q$, for a\n  finite set $Q$ of ground pairs and weights $w_q \\in (0, \\infty)$, and\n  fail $t\\, [\\sy a^-(c)]$ for every $t > 0$. Then no clause $E$ of $\\er\\,\n  x$ with $x(E) > 0$ has a ground instance whose count vector $\\gamma$ has\n  $j \\ge 1$ more literals of $\\sy b$ than of $\\sy a$ and makes $\\gamma + j\\,\n  e_{\\sy a, c}$ a sum of count vectors of pairs of $Q$.\n\\item \\emph{One ground pair.} If $x$ passes $w f_{cd}$ at $\\Ffin$ and\n  $\\rho_{kl} = 0$ whenever $l > k$, then $\\rho_{kk} = 0$ for $k \\ge 2$,\n  $r_x(N) = \\rho_{11}^N$, $\\rho_{11} w < 1$, and $x$ passes $w' f_{cd}$\n  for every $w' < 1/\\rho_{11}$. No test that passes $w f_{cd}$ at\n  $\\Ffin$ fails both $t\\, [\\sy a^-(c)]$ and $t\\, [\\sy b^+(d)]$ for every\n  $t > 0$.\n\\item \\emph{Many literals.} Let $P$ and $T'$ be power series as in\n  Lemma~\\ref{types:lem-pairing}, and $\\gamma$ the count vector of a ground\n  clause with $k \\ge 2$ literals of $\\sy a$ and $k$ of $\\sy b$ that is the\n  sum of the count vectors of $k$ ground pairs. If $P$ has a coefficient\n  $\\tau > 0$ at $m^\\gamma$, and $T'$ a coefficient at least $\\varphi > 0$\n  at the monomial of each of these pairs, then $Z(P, T') = Z(T', P) =\n  \\infty$.\n\\end{enumerate}\nParts (2) and (3) also hold with the roles of $(\\sy a, c)$ and $(\\sy b,\nd)$ exchanged, and at $\\FGoI$ with $\\pf$ for $\\er$, $x(\\emptyconf)$ for\n$\\aug(\\lfree(x))$, and the points $\\emptyconf + t\\, [\\sy a^-(c)]$,\n$\\emptyconf + t\\, [\\sy b^+(d)]$, $\\emptyconf + \\sum_q w_q f_q$ and\n$\\emptyconf + w f_{cd}$, at which the weight at $\\emptyconf$ is positive.",
    "checks": []
   },
   {
-   "id": "RES-195",
+   "id": "RES-203",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.30",
-   "title": "Critical tests",
-   "label": "types:lem-critical",
+   "title": "All pairs",
+   "label": "types:lem-all-pairs",
    "file": "sections/app-proofs-types.tex",
-   "line": 2022,
-   "end_line": 2037,
+   "line": 1998,
+   "end_line": 2015,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5212,19 +5398,118 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2040,
-     "end_line": 2104
+     "line": 2018,
+     "end_line": 2030
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:rem-v2-fin"
+   ],
+   "fingerprint": "4d60af216ad8999a",
+   "proof_fingerprint": "ee0ac10b4aeab945",
+   "statement": "For natural numbers $r_1, \\dots, r_a$ and $c_1, \\dots, c_b$ with the same\nsum $n$,\n\\begin{leftdisplay}\n\\sum_{\\nu} \\prod_{p, q} \\frac{1}{\\nu_{pq}!} &= \\frac{n!}{\\prod_p r_p!\\,\n  \\prod_q c_q!},\n\\end{leftdisplay}\nover the $a \\times b$ matrices $\\nu$ of natural numbers with the row sums\n$r_p$ and the column sums $c_q$. Let $\\alpha_1, \\dots, \\alpha_a$ and\n$\\beta_1, \\dots, \\beta_b$ be the variables of coordinates of $\\sy a$ and\nof $\\sy b$, $A := \\sum_p \\alpha_p$, $B := \\sum_q \\beta_q$ and $\\varphi >\n0$. Then $M!\\, [m^M]\\, e^{\\varphi A B} = \\varphi^n n!$ for the vector $M$\nwith the entries $r_p$ and $c_q$. If a power series $P$ has a coefficient\n$\\tau > 0$ at a monomial of these variables of degree $k \\ge 2$ in the\n$\\alpha_p$ and $k$ in the $\\beta_q$, then $Z(P, \\varphi A B) = \\infty$; and\n$Z(\\sum_{p, q} w_{pq}\\, \\alpha_p \\beta_q, \\varphi A B) = \\sum_{n \\ge 0}\n(\\varphi \\sum_{p, q} w_{pq})^n$ for $w_{pq} \\in [0, \\infty)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-204",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.31",
+   "title": "Rank one",
+   "label": "types:lem-rank-one",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2091,
+   "end_line": 2117,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: species_check.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2120,
+     "end_line": 2179
     }
    ],
    "cites": [
-    "types:lem-weights",
     "types:lem-pairing"
    ],
    "cites_sections": [],
+   "cited_by": [
+    "types:lem-hub-side"
+   ],
+   "fingerprint": "018b1e49882fa4e7",
+   "proof_fingerprint": "9b6d913ad8e4eebc",
+   "statement": "Let $H$ be a power series in $\\alpha$ and $\\beta$ with coefficients in\n$[0, \\infty)$, and $\\Psi$, $\\xi$, $\\eta$ and $J$ as above.\n\\begin{enumerate}\n\\item \\emph{Decomposition.} If every class has cycle rank at most $1$,\n  then, for every $u \\ge 0$,\n  \\begin{leftdisplay}\n  \\log \\Psi(u) &= C_0(u) + C_1(u), & C_0 &:= H(\\xi, \\eta) - \\frac{\\xi\n    \\eta}{u}, & C_1 &:= \\sum_{n \\ge 1} \\frac{\\operatorname{tr}(J^n)}{2n},\n  \\end{leftdisplay}\n  where $C_0$ and $C_1$, the total weights of the classes without cycles\n  and with one cycle, are power series in $u$ with nonnegative\n  coefficients.\n\\item \\emph{Blow-up.} Let $G$ be a map whose $d$ coordinates are power\n  series in $d$ variables with nonnegative coefficients, and $z(u)$ the\n  least solution of $z = u\\, G(z)$, finite for $u < r$. Let the set $I$ of\n  the $k$ with $z_k(u) \\to \\infty$ as $u$ rises to $r$ be nonempty, and,\n  for $k \\in I$, let the sum $G^0_k$ of the monomials of $G_k$ without the\n  variables of $I$ stay bounded along $z(u)$. Then $\\liminf_{u \\to r}\n  \\varrho(u\\, DG(z(u))) \\ge 1$. If $G = (\\partial_\\beta H, \\partial_\\alpha\n  H)$ and every class has cycle rank at most~$1$, then $\\Psi(r) = \\infty$.\n\\item \\emph{Continuation.} Let every class have cycle rank at most $1$,\n  $\\Psi(w) < \\infty$, $(\\xi(w), \\eta(w))$ finite, and $H$ convergent on a\n  neighbourhood of it. Then the radii of convergence of $\\xi$ and $\\eta$\n  exceed $w$, and $\\Psi(w') < \\infty$ for some $w' > w$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-205",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.32",
+   "title": "Surgery",
+   "label": "types:lem-surgery",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2199,
+   "end_line": 2209,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2212,
+     "end_line": 2243
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-hub-side"
+   ],
+   "fingerprint": "3d9b0b3927496438",
+   "proof_fingerprint": "7a229471c4455452",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$.\n\\begin{enumerate}\n\\item No type $(k, l)$ with $k \\ge 2$ and $l \\ge 2$ is productive at a\n  pair of $E$.\n\\item There are no pairs $(i_1, j_1)$ and $(i_2, j_2)$ of $E$, possibly\n  equal, with $(i_1, j_2) \\in E$, such that a type $(k, l)$ with $k \\ge 4$\n  and $l \\le 1$ is productive at $(i_1, j_1)$ and a type $(k', l')$ with\n  $k' \\le 1$ and $l' \\ge 4$ is productive at $(i_2, j_2)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-206",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.33",
+   "title": "Hub side",
+   "label": "types:lem-hub-side",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2245,
+   "end_line": 2270,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2273,
+     "end_line": 2333
+    }
+   ],
+   "cites": [
+    "types:prop-bounded-clauses",
+    "types:lem-rank-one",
+    "types:lem-surgery"
+   ],
+   "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "89ad31bbc7e346ac",
-   "proof_fingerprint": "95c6a481fdbe981d",
-   "statement": "Let $v$ be a ground finite flat point with $v(\\emptyconf) < \\infty$, and\n$x$ a test that passes $v$ at $\\Ffin$.\n\\begin{enumerate}\n\\item If $x$ is critical at $(c, d)$, with $w := \\gw{v}(c, d)$, the\n  numbers $N \\ge 1$ with $r_x(N) > 0$ form a set $S$, closed under sums,\n  that contains every large multiple of its greatest common divisor, and\n  $r_x(N)^{1/N} \\to 1/w$ as $N \\to \\infty$ in $S$.\n\\item $x$ is not critical at two ground pairs $(c, d)$ and $(c', d')$ with\n  $c \\ne c'$ and $d \\ne d'$ for which $(c, d')$ and $(c', d)$ lie in\n  $\\gr(v)$.\n\\item $x$ is not critical at three ground pairs $(c_1, d_1)$, $(c_2,\n  d_2)$ and $(c_3, d_3)$, with distinct $c_k$ and distinct $d_k$, for\n  which $(c_2, d_1)$, $(c_3, d_2)$ and $(c_1, d_3)$ lie in $\\gr(v)$.\n\\end{enumerate}",
+   "fingerprint": "2fb2d67227f80689",
+   "proof_fingerprint": "b18090e742fb9422",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$. For a row $i'$ let $S_{i'}$ be the total\nweight of the planted trees at $\\sy a^+(c_{i'})$ built from all the flows\nof $v$ and all the ground instances on $K$ of clauses of $\\er\\, x$, and\nfor a column $j'$ let $K_{j'}$ be the same at $\\sy b^-(d_{j'})$.\n\\begin{enumerate}\n\\item If a type $(k', l')$ with $k' \\le 1$ and $l' \\ge 4$ is productive at\n  $e' = (i', j') \\in E$, then $S_{e'}(w_{i'j'}) > 0$ and $S_{i'} > 0$. If\n  a type with $k' \\ge 4$ and $l' \\le 1$ is, then $K_{e'}(w_{i'j'}) > 0$\n  and $K_{j'} > 0$.\n\\item Let $x$ be critical at $e = (i, j) \\in E$. The productive types at\n  $e$ are unbounded in $l$ or in $k$, and not in both; the \\emph{hub\n  side} of $e$ is $\\sy b$ in the first case and $\\sy a$ in the second. If\n  it is $\\sy b$, the sum of the productive terms of $H_e$ is $B_0(\\beta) +\n  \\alpha B_1(\\beta) + P(\\alpha, \\beta)$, where every monomial of the\n  polynomial $P$ has the degree $2$ or $3$ in $\\alpha$ and at most $1$ in\n  $\\beta$; the least radius of convergence $R_e$ of $B_0$ and $B_1$ is\n  finite; and $\\eta_e(w_{ij}) = R_e$. If it is $\\sy a$, the same holds\n  with $\\sy a$ and $\\sy b$, $\\alpha$ and $\\beta$, and $\\xi_e$ and\n  $\\eta_e$ exchanged.\n\\item Let $x$ be critical at $e = (i, j)$. If the hub side of $e$ is $\\sy\n  b$, then $S_{i'} = 0$ for every row $i' \\ne i$ with $(i', j) \\in E$; if\n  it is $\\sy a$, then $K_{j'} = 0$ for every column $j' \\ne j$ with $(i,\n  j') \\in E$.\n\\end{enumerate}",
    "checks": []
   }
  ],

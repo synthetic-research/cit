@@ -109,7 +109,9 @@ section as follows.
   weight~$1$. The presentations of Theorem~\ref{thm:finite-presentations}
   are finite sets of series, and some of the series that its proofs use
   have infinitely many clauses or the weight $\infty$; the theorem says
-  nothing about presentations by finite programmes. At $\Fset$ the order
+  nothing about presentations by finite programmes, and its atom at
+  $\Ffin$ has none (Proposition~\ref{types:prop-finite-programmes}). At
+  $\Fset$ the order
   of principal predicates is read from count cones for all points
   (Theorem~\ref{types:order-fset}), while the test bases of
   Theorems~\ref{types:thm-bases-fset}
@@ -117,8 +119,10 @@ section as follows.
   Section~\ref{types:sec-bases-other} and the meets of
   Proposition~\ref{types:prop-operations}(4) concern principal predicates
   of finite flat points; Section~\ref{types:sec-bases-other} treats
-  scalars, the weight $1$ at $\emptyconf$, one flow and complete
-  bipartite ground relations. Proposition~\ref{types:prop-constants}
+  scalars, the weight $1$ at $\emptyconf$, one flow, and ground relations,
+  whose test numbers at $\Ffin$ it settles when their components are
+  complete and for $29$ of the $35$ relations with at most three rows
+  and three columns. Proposition~\ref{types:prop-constants}
   concerns one closed predicate, given by sixteen tests, at $\Fe$.
   Point equality is undecidable between two fixed compatible types, for
   maps given by finite programmes with weights~$1$
@@ -554,9 +558,12 @@ Theorems~\ref{types:thm-bases-fset} and~\ref{types:thm-weight-at-empty}
 give the test numbers at $\Fset$, where they count cones, and
 Section~\ref{types:sec-bases-other} gives them at the other foci for
 scalars and for the weight $1$ at $\emptyconf$, for one flow at $\Ffin$
-and $\FGoI$, for one ground pair at $\Fone$ and $\Fe$, and for complete
-bipartite ground relations at $\Ffin$, where the weights enter through
-critical tests and the count does not depend on their values.
+and $\FGoI$, for one ground pair at $\Fone$ and $\Fe$, and for ground
+relations at $\Ffin$ whose components are complete, where the weights
+enter through critical tests and the count does not depend on their
+values; for every ground relation $E$ it gives the lower bound
+$\mathrm{lb}(E)$, which $29$ of the $35$ relations with at most three
+rows and three columns reach.
 These problems remain.
 \begin{itemize}
 \item \emph{Which types are finitely based.}
@@ -569,27 +576,41 @@ These problems remain.
   (F) be decided? Proposition~\ref{types:prop-condition-f} decides it for
   one flow and for points none of whose flows has a variable in both
   arguments, and gives a sufficient condition for its failure.
-\item \emph{Test numbers at the other foci.} At $\Ffin$, what is the test
-  number of a ground point whose ground relation is not complete
-  bipartite? Every ground pair with a finite positive ground weight needs
-  a critical test, and the least number of classes without rectangle
-  conflicts that cover these pairs bounds the number of critical tests
-  from below; but the bound need not be reached, and whether the two
-  killers always come on top of the critical tests is open
-  (Section~\ref{types:sec-bases-other}). At $\Fone$ and $\Fe$ the test
+\item \emph{Test numbers at the other foci.} At $\Ffin$, is the test
+  number of every point $v$ of Theorem~\ref{types:thm-bases-fin}(3) the
+  bound $\mathrm{lb}(E)$ of Proposition~\ref{types:prop-lower-bound}? The
+  smallest open cases are the six relations of
+  Proposition~\ref{types:prop-small-relations}, among them the hexagon,
+  between $4$ and $5$, and then the octagon, between $4$ and $6$. Can the
+  test number be less than $2 + \mathrm{cov}(E)$? In the hexagon
+  $\mathrm{cov}(E) = 3$ and $\mathrm{lb}(E) = 4$, and a test basis of four
+  tests would need a killer that is critical at some pair of the hexagon.
+  Is the principal
+  predicate of a finite flat point with several flows that are not ground
+  finitely based at $\Ffin$, beginning with the point $v_2$ of
+  Theorem~\ref{types:thm-bases-fset}(3)
+  (Remark~\ref{types:rem-v2-fin}), and at $\FGoI$ when it has a positive
+  weight at $\emptyconf$? At $\Fone$ and $\Fe$ the test
   numbers of complete bipartite ground points are open, between $2$ and,
   at $\Fone$, $\min(m, n) + 2$ (Theorem~\ref{types:thm-bases-one}); so
   are those of one flow that is not ground, between $2$ and $3$ at
   $\Fone$ and at least $2$ at $\Fe$, those of points with several flows
   that are not ground, at all four foci, and those of ground points with
-  several flows at $\FGoI$. Can a
-  test with finitely many clauses be critical at a ground pair?
+  several flows at $\FGoI$.
 \item \emph{Presentations by finite programmes.} Some of the series in the
   proof of Theorem~\ref{thm:finite-presentations} have infinitely many
   clauses: the test that defines the first atom at $\Ffin$ and $\FGoI$,
   the lifts at $\Fset$, and one of the tests that define the first type
-  at $\Fone$ and $\Fe$. Does the theorem hold for presentations by finite
-  programmes? Tests with infinitely many clauses cannot always be
+  at $\Fone$ and $\Fe$. At $\Ffin$ the first cannot be avoided: no test
+  with finitely many clauses is critical at a ground pair
+  (Proposition~\ref{types:prop-bounded-clauses}), so the principal
+  predicate of a ground point with such a pair has no finite test basis of
+  finite programmes, though a countable one when the symbols are
+  countable, and the atom is the polar of no
+  set of finite programmes
+  (Proposition~\ref{types:prop-finite-programmes}). Does the theorem hold
+  for presentations by finite programmes, with other atoms? Tests with
+  infinitely many clauses cannot always be
   avoided: at $\Fe$, the closed predicate of
   Proposition~\ref{types:prop-constants}, given by sixteen tests of the
   shape of the tests of a par, has no finite test basis whose tests have

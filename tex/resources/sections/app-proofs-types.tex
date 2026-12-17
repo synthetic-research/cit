@@ -1868,7 +1868,7 @@ exponential formula. So $Z = e^{L_x(u)}$. With infinite weights all the
 terms lie in $[0, \infty]$, and both sides are increasing limits of the
 same identities for finite weights. \qed
 
-The test numbers rest on five properties of these weights.
+The test numbers rest on four properties of these weights.
 
 \begin{lemma}[Weights]\label{types:lem-weights}
 Let $x$ be a test of $R$.
@@ -1907,12 +1907,6 @@ d)\}}(\er\, x) = \sum_{k, l} \rho_{kl}\, \alpha^k \beta^l$, and $w \in (0,
   $\tau > 0$ at $m^\gamma$, and $T'$ a coefficient at least $\varphi > 0$
   at the monomial of each of these pairs, then $Z(P, T') = Z(T', P) =
   \infty$.
-\item \emph{Supermultiplicativity.} For every $T'$ as in
-  Lemma~\ref{types:lem-pairing} and all vectors $M$ and $M'$ of natural
-  numbers, $[m^{M + M'}]\, e^{T'} \ge 2^{-|M + M'|}\, [m^M]\, e^{T'}\,
-  [m^{M'}]\, e^{T'}$, where $|M|$ is the sum of the entries of $M$, and the
-  factor $2^{-|M + M'|}$ can be dropped when $M$ and $M'$ have disjoint
-  supports. So $r_x(N + N') \ge 4^{-N - N'}\, r_x(N)\, r_x(N')$.
 \end{enumerate}
 Parts (2) and (3) also hold with the roles of $(\sy a, c)$ and $(\sy b,
 d)$ exchanged, and at $\FGoI$ with $\pf$ for $\er$, $x(\emptyconf)$ for
@@ -1993,115 +1987,472 @@ $\frac{(kN)!}{N!}\, (\tau \varphi^k s^{-k})^N$. As $k \ge 2$, $(kN)!/N!
 \ge N!$, which grows faster than every exponential, so $Z(P, T') =
 \infty$; and $Z$ is symmetric in its two arguments.
 
-(5) Write $e^{T'} = \prod_\delta e^{\tau_\delta m^\delta}$, over the
-monomials $m^\delta$ of $T'$ with their coefficients $\tau_\delta$, so
-that $[m^M]\, e^{T'} = \sum_k \prod_\delta \tau_\delta^{k_\delta} /
-k_\delta!$, over the families $k$ of natural numbers with $\sum_\delta
-k_\delta \delta = M$. The product $[m^M]\, e^{T'}\, [m^{M'}]\, e^{T'}$ is
-the sum, over the families $k''$ with $\sum_\delta k''_\delta \delta = M
-+ M'$, of $\prod_\delta \tau_\delta^{k''_\delta}/k''_\delta!$ times the
-sum of $\prod_\delta \binom{k''_\delta}{k_\delta}$ over the ways to write
-$k'' = k + k'$ with $\sum_\delta k_\delta \delta = M$. That sum is at most
-$2^{\sum_\delta k''_\delta} \le 2^{|M + M'|}$, as every $\delta$ has an
-entry at least $1$; and when $M$ and $M'$ have disjoint supports, a
-$\delta$ with $k''_\delta > 0$ lies under one of them only, so there is at
-most one way, with binomials $1$. For the corner series, with $M := N
-(e_{\sy a, c} + e_{\sy b, d})$ and $M' := N' (e_{\sy a, c} + e_{\sy b,
-d})$, $r_x(N + N') \ge (N + N')!\, 4^{-N - N'}\, \frac{r_x(N)}{N!}\,
-\frac{r_x(N')}{N'!} \ge 4^{-N - N'}\, r_x(N)\, r_x(N')$.
-
 At $\FGoI$ the same computations apply to $L^0_x$, which is $\log Z$ with
 $\pf$ for $\er$; a test passes one of the points listed, all of which
 have a positive weight at $\emptyconf$, exactly when its weight at
 $\emptyconf$ and $L^0_x$ of the point are finite.
 \end{proof}
 
-Critical tests are rare: their corner series grow at an exact rate, and
-the transports of $v$ multiply these rates.
+Probes at all the pairs of a set of coordinates are counted exactly.
 
-\begin{lemma}[Critical tests]\label{types:lem-critical}
-Let $v$ be a ground finite flat point with $v(\emptyconf) < \infty$, and
-$x$ a test that passes $v$ at $\Ffin$.
+\begin{lemma}[All pairs]\label{types:lem-all-pairs}
+For natural numbers $r_1, \dots, r_a$ and $c_1, \dots, c_b$ with the same
+sum $n$,
+\begin{leftdisplay}
+\sum_{\nu} \prod_{p, q} \frac{1}{\nu_{pq}!} &= \frac{n!}{\prod_p r_p!\,
+  \prod_q c_q!},
+\end{leftdisplay}
+over the $a \times b$ matrices $\nu$ of natural numbers with the row sums
+$r_p$ and the column sums $c_q$. Let $\alpha_1, \dots, \alpha_a$ and
+$\beta_1, \dots, \beta_b$ be the variables of coordinates of $\sy a$ and
+of $\sy b$, $A := \sum_p \alpha_p$, $B := \sum_q \beta_q$ and $\varphi >
+0$. Then $M!\, [m^M]\, e^{\varphi A B} = \varphi^n n!$ for the vector $M$
+with the entries $r_p$ and $c_q$. If a power series $P$ has a coefficient
+$\tau > 0$ at a monomial of these variables of degree $k \ge 2$ in the
+$\alpha_p$ and $k$ in the $\beta_q$, then $Z(P, \varphi A B) = \infty$; and
+$Z(\sum_{p, q} w_{pq}\, \alpha_p \beta_q, \varphi A B) = \sum_{n \ge 0}
+(\varphi \sum_{p, q} w_{pq})^n$ for $w_{pq} \in [0, \infty)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Both sides of the identity are the coefficient of $\prod_p \alpha_p^{r_p}
+\prod_q \beta_q^{c_q}$ in $e^{AB}$: on the left in $\prod_{p, q}
+e^{\alpha_p \beta_q}$, on the right in $\sum_n (AB)^n/n!$, where it is
+$\frac{1}{n!} \frac{n!}{\prod_p r_p!} \frac{n!}{\prod_q c_q!}$. As $M! =
+\prod_p r_p! \prod_q c_q!$, this gives $M!\, [m^M]\, e^{\varphi AB} =
+\varphi^n n!$. For the monomial $m^\gamma$ and $N \ge 1$, $[m^{N\gamma}]\,
+e^P \ge \tau^N/N!$, so the term of $N\gamma$ in $Z(P, \varphi AB)$ is at
+least $(\tau \varphi^k)^N\, (kN)!/N!$, and $(kN)!/N! \ge N!$ grows faster
+than every exponential. Finally, the sum of $[m^M]\, e^{P'}$, for $P' :=
+\sum_{p, q} w_{pq}\, \alpha_p \beta_q$, over the vectors $M$ with $n$
+literals of each symbol is $(\sum_{p, q} w_{pq})^n/n!$.
+\end{proof}
+
+\paragraph{Critical tests.} In the rest of this appendix, $v := s
+\emptyconf + \sum_{(i, j) \in E} w_{ij} f_{ij}$, with $f_{ij} := f_{c_i
+d_j}$, is a point as in Theorem~\ref{types:thm-bases-fin}(3), $K$ is the
+set of the coordinates $(\sy a, c_i)$ and $(\sy b, d_j)$, and $\alpha_i$
+and $\beta_j$ are their variables. By Lemma~\ref{types:lem-pairing} and
+its proof, a test $x$ meets $v$ in $\aug(\lfree(x)) + s + \log Z$, with
+$Z := Z(P(\er\, v), T_K(\er\, x))$, and $\log Z$ is the total weight of
+the classes of $v + \er\, x$ with literals. Such a class is a connected
+graph: its vertices are ground instances on $K$ of clauses of $\er\, x$,
+its edges are instances of flows $f_{ij}$, each joining a literal $\sy
+a^+(c_i)$ of a vertex to a literal $\sy b^-(d_j)$ of a vertex, every
+literal lies on one edge, and the weight of the class is the product of
+the weights of its vertices and edges divided by the number of its
+automorphisms. Its cycle rank is its number of edges less its number of
+vertices, plus $1$. If $x$ passes $v$, every class whose vertices have
+nonzero weights has a finite weight and, by Theorem ``Growth''(1) of
+\compIII, cycle rank at most~$1$.
+
+For $e = (i, j) \in E$ let
+\begin{leftdisplay}
+H_e(\alpha, \beta) &:= T_{\{(\sy a, c_i), (\sy b, d_j)\}}(\er\, x) =
+  \sum_{k, l} \rho_{kl}\, \alpha^k \beta^l,\\
+\Psi_e(u) &:= Z(u\, \alpha \beta, H_e) = \sum_N r_x(N)\, u^N,
+\end{leftdisplay}
+with the corner series $r_x$ at $(c_i, d_j)$, so that $x$ meets $u f_{ij}$
+in $\aug(\lfree(x)) + \log \Psi_e(u)$. The classes of $u f_{ij} + \er\, x$
+are the classes above whose vertices have their literals at $(\sy a,
+c_i)$ and $(\sy b, d_j)$ and whose edges are instances of $f_{ij}$; they do
+not depend on $u > 0$, which weighs each edge. A vertex with $k$ literals
+$\sy a^+(c_i)$ and $l$ literals $\sy b^-(d_j)$ has the \emph{type} $(k,
+l)$, and a type is \emph{productive} at $e$ when it is the type of a
+vertex of a class of $w_{ij} f_{ij} + \er\, x$ whose vertices have nonzero
+weights. Leaving out of $H_e$ the types that are not productive changes no
+$\Psi_e(u)$ with $u > 0$; when $x$ passes $v$, the productive
+$\rho_{kl}$ are finite.
+
+A \emph{planted tree} at $\sy a^+(c_i)$ is a graph like a class without
+cycles, at $e$, in which every literal lies on an edge except one literal
+$\sy a^+(c_i)$, its root; likewise at $\sy b^-(d_j)$. Let $S_e(u)$ and
+$K_e(u)$ be the total weights of the planted trees at $\sy a^+(c_i)$ and
+at $\sy b^-(d_j)$, with the weight $u$ on each edge, and $\xi := u K_e$
+and $\eta := u S_e$: the weights of what hangs from a literal $\sy
+a^+(c_i)$, an edge and a planted tree at $\sy b^-(d_j)$, and from a
+literal $\sy b^-(d_j)$. Taking the vertex of the root apart, $S_e =
+\partial_\alpha H_e(\xi, \eta)$ and $K_e = \partial_\beta H_e(\xi, \eta)$;
+so $(\xi, \eta)$, whose coordinates are power series in $u$ with
+nonnegative coefficients, is the least solution in $[0, \infty]^2$ of
+$\xi = u\, \partial_\beta H_e(\xi, \eta)$ and $\eta = u\, \partial_\alpha
+H_e(\xi, \eta)$. Let
+\begin{leftdisplay}
+J_e &:= u \begin{pmatrix} \partial_\alpha \partial_\beta H_e &
+  \partial_\alpha^2 H_e \\ \partial_\beta^2 H_e & \partial_\alpha
+  \partial_\beta H_e \end{pmatrix}\, (\xi, \eta),
+\end{leftdisplay}
+and $\varrho(J)$ the spectral radius of a matrix $J$ with nonnegative
+entries. The same definitions apply to every power series $H$ in $\alpha$
+and $\beta$ with coefficients in $[0, \infty)$, read as the weights of the
+types of the vertices; the index $e$ is then dropped.
+
+\begin{lemma}[Rank one]\label{types:lem-rank-one}
+Let $H$ be a power series in $\alpha$ and $\beta$ with coefficients in
+$[0, \infty)$, and $\Psi$, $\xi$, $\eta$ and $J$ as above.
 \begin{enumerate}
-\item If $x$ is critical at $(c, d)$, with $w := \gw{v}(c, d)$, the
-  numbers $N \ge 1$ with $r_x(N) > 0$ form a set $S$, closed under sums,
-  that contains every large multiple of its greatest common divisor, and
-  $r_x(N)^{1/N} \to 1/w$ as $N \to \infty$ in $S$.
-\item $x$ is not critical at two ground pairs $(c, d)$ and $(c', d')$ with
-  $c \ne c'$ and $d \ne d'$ for which $(c, d')$ and $(c', d)$ lie in
-  $\gr(v)$.
-\item $x$ is not critical at three ground pairs $(c_1, d_1)$, $(c_2,
-  d_2)$ and $(c_3, d_3)$, with distinct $c_k$ and distinct $d_k$, for
-  which $(c_2, d_1)$, $(c_3, d_2)$ and $(c_1, d_3)$ lie in $\gr(v)$.
+\item \emph{Decomposition.} If every class has cycle rank at most $1$,
+  then, for every $u \ge 0$,
+  \begin{leftdisplay}
+  \log \Psi(u) &= C_0(u) + C_1(u), & C_0 &:= H(\xi, \eta) - \frac{\xi
+    \eta}{u}, & C_1 &:= \sum_{n \ge 1} \frac{\operatorname{tr}(J^n)}{2n},
+  \end{leftdisplay}
+  where $C_0$ and $C_1$, the total weights of the classes without cycles
+  and with one cycle, are power series in $u$ with nonnegative
+  coefficients.
+\item \emph{Blow-up.} Let $G$ be a map whose $d$ coordinates are power
+  series in $d$ variables with nonnegative coefficients, and $z(u)$ the
+  least solution of $z = u\, G(z)$, finite for $u < r$. Let the set $I$ of
+  the $k$ with $z_k(u) \to \infty$ as $u$ rises to $r$ be nonempty, and,
+  for $k \in I$, let the sum $G^0_k$ of the monomials of $G_k$ without the
+  variables of $I$ stay bounded along $z(u)$. Then $\liminf_{u \to r}
+  \varrho(u\, DG(z(u))) \ge 1$. If $G = (\partial_\beta H, \partial_\alpha
+  H)$ and every class has cycle rank at most~$1$, then $\Psi(r) = \infty$.
+\item \emph{Continuation.} Let every class have cycle rank at most $1$,
+  $\Psi(w) < \infty$, $(\xi(w), \eta(w))$ finite, and $H$ convergent on a
+  neighbourhood of it. Then the radii of convergence of $\xi$ and $\eta$
+  exceed $w$, and $\Psi(w') < \infty$ for some $w' > w$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: species_check.py
+
+\begin{proof}
+(1) By the proof of Lemma~\ref{types:lem-pairing}, $\log \Psi(u)$ is the
+total weight of the classes, the positions of the literals in the
+vertices being labelled; they are trees or have one cycle. A tree has one
+vertex more than edges, so the total weight of the trees is that of the
+trees with a marked vertex less that of the trees with a marked edge. At a
+marked vertex of the type $(k, l)$, every literal $\sy a^+$ carries an
+edge and a planted tree at $\sy b^-$, of the weight $\xi$ in all, and
+every literal $\sy b^-$ an edge and a planted tree at $\sy a^+$, of the
+weight $\eta$; this gives $H(\xi, \eta)$. A marked edge joins a planted
+tree at $\sy a^+$ to one at $\sy b^-$, which gives $u S K = \xi\eta/u$. In
+a class with $n$ vertices on its cycle, start at one of them and go round
+the cycle in one of the two directions: there are $2n$ ways, all
+distinct, as the positions are labelled. Each vertex of the cycle is
+entered through a literal and left through another, its other literals
+carrying planted trees, and the edge that follows, of the weight $u$,
+enters the next vertex through a literal $\sy b^-$ if the vertex was left
+through a literal $\sy a^+$, and through a literal $\sy a^+$ otherwise.
+With the states ``entered through $\sy a^+$'' and ``entered through $\sy
+b^-$'', a step from the first state to the first leaves through a literal
+$\sy b^-$ and weighs $u\, \partial_\alpha \partial_\beta H$, to the second
+leaves through another literal $\sy a^+$ and weighs $u\, \partial_\alpha^2
+H$, and so on: the steps are weighted by $J$, and the classes with $n$
+vertices on their cycle weigh $\operatorname{tr}(J^n)/(2n)$ in all. These
+are identities between power series in $u$ with nonnegative coefficients,
+so they hold between their values in $[0, \infty]$.
+
+(2) For a monomial $m$ of degree $\delta \ge 1$ in the variables of $I$,
+$\sum_{k \in I} z_k\, \partial_k m = \delta m \ge m$. So, with $J := u\,
+DG(z(u))$ and its block $J_I$ on $I$, $(J_I z_I)_k \ge z_k - u\,
+G^0_k(z)$ for $k \in I$. By the Collatz--Wielandt bound, $\varrho(J) \ge
+\varrho(J_I) \ge \min_{k \in I} (J_I z_I)_k / z_k$, which tends to $1$.
+For the second statement, $u\, DG$ is the matrix $J$ of~(1) transposed.
+For a matrix $J$ with nonnegative entries, $\sum_n t^n
+\operatorname{tr}(J^n)/n = -\log \det(1 - tJ)$ for $t\, \varrho(J) < 1$,
+which tends to $\infty$ as $t$ rises to $1/\varrho(J)$, as $\varrho(J)$ is
+an eigenvalue of $J$; so $C_1 = \infty$ if $\varrho(J) \ge 1$, the terms
+being nonnegative. If $\varrho(J) < 1$, the other eigenvalue $\lambda$ of
+the $2 \times 2$ matrix $J$ is real with $|\lambda| \le \varrho(J)$, and
+\begin{leftdisplay}
+C_1 &= -\tfrac12 \log\bigl((1 - \varrho(J))(1 - \lambda)\bigr) \ge
+  -\tfrac12 \log\bigl(2 (1 - \varrho(J))\bigr).
+\end{leftdisplay}
+Either way $C_1(u) \to \infty$ as $u \to r$, and $\Psi(r) \ge \Psi(u) \ge
+e^{C_1(u)}$ for $u < r$, by~(1).
+
+(3) As $C_1(w) \le \log \Psi(w) < \infty$, $\varrho(J(w)) < 1$, as in~(2).
+Let $z := (\xi, \eta)$ and $G := (\partial_\beta H, \partial_\alpha H)$.
+The map $(z, u) \mapsto z - u\, G(z)$ is analytic near $(z(w), w)$, and its
+derivative in $z$, $1 - u\, DG(z)$, is invertible at that point. By the
+implicit function theorem, near it the solutions of $z = u\, G(z)$ form
+the graph of an analytic map $\zeta$. As $z(u)$ tends to $z(w)$ when $u$
+rises to $w$, $z(u) = \zeta(u)$ for $u < w$ close to $w$; so the power
+series $z$, whose coefficients are nonnegative, continues analytically to
+a neighbourhood of $w$, and, by Pringsheim's theorem, its radius of
+convergence exceeds $w$. For $w' > w$ close to $w$, $z(w')$ is finite and
+close to $z(w)$, $H$ converges there, and $\varrho(J(w')) < 1$; so
+$C_0(w')$ and $C_1(w') = -\frac12 \log \det(1 - J(w'))$ are finite, and
+$\Psi(w') < \infty$ by~(1).
+\end{proof}
+
+\emph{Proof of Proposition~\ref{types:prop-bounded-clauses}.} Let $(c, d)$
+play the part of $(c_i, d_j)$ above, with the edges $f_{cd}$. As $x$
+passes $w f_{cd}$, its classes against it have cycle rank at most $1$, by
+Theorem ``Growth''(1) of \compIII, and we may leave out the types that
+are not productive, whose number of literals is bounded; so $H$ is a
+polynomial with finite coefficients. Let $R$ be the least radius of
+convergence of $\xi$ and $\eta$, and suppose $R \le w$. If $\xi$ or $\eta$
+is unbounded below $R$, Lemma~\ref{types:lem-rank-one}(2) applies, as the
+monomials without the variables of $I$ form polynomials in bounded
+variables, or constants; so $\Psi(R) = \infty$. Otherwise $\xi(R)$ and
+$\eta(R)$ are finite, and Lemma~\ref{types:lem-rank-one}(3) puts the
+radii beyond $R$. Both are absurd, as $\Psi(R) \le \Psi(w) < \infty$. So
+$R > w$, and Lemma~\ref{types:lem-rank-one}(3) at $w$ gives $\Psi(w') <
+\infty$ for some $w' > w$: $x$ passes $w' f_{cd}$. A clause of a test with
+finitely many clauses has at most one ground instance on the two
+coordinates, as its arguments must become $c$ or $d$; so the instances
+have at most as many literals as its longest clause. \qed
+
+\begin{lemma}[Surgery]\label{types:lem-surgery}
+Let $x$ pass $v$ at $\Ffin$.
+\begin{enumerate}
+\item No type $(k, l)$ with $k \ge 2$ and $l \ge 2$ is productive at a
+  pair of $E$.
+\item There are no pairs $(i_1, j_1)$ and $(i_2, j_2)$ of $E$, possibly
+  equal, with $(i_1, j_2) \in E$, such that a type $(k, l)$ with $k \ge 4$
+  and $l \le 1$ is productive at $(i_1, j_1)$ and a type $(k', l')$ with
+  $k' \le 1$ and $l' \ge 4$ is productive at $(i_2, j_2)$.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) By Lemma~\ref{types:lem-weights}(5), $S$ is closed under sums, and it
-is not empty, as $x$ fails $(w + \epsilon) f_{cd}$. A set of positive
-integers closed under sums contains every large multiple of its greatest
-common divisor $g$, as finitely many of its elements already have the
-greatest common divisor $g$, and every large multiple of $g$ is a sum of
-them; say every $jg$ with $j \ge j_0$. The values $r_x(N)$ are
-finite, as $x$ passes $w f_{cd}$, so $a(N) := \log r_x(N) - N \log 4$ is
-finite on $S$, with $a(N + N') \ge a(N) + a(N')$. Fix $n \in S$. Every
-$N \in S$ with $N \ge j_0 g + n$ is $qn + r'$ with $q \ge 1$ and $r'$
-among the $n/g$ numbers $j_0 g, \dots, j_0 g + n - g$ of $S$; so $a(N) \ge
-q\, a(n) + a(r')$, and $\liminf a(N)/N \ge a(n)/n$ in $S$. So $a(N)/N$
-converges in $S$ to $\sup_{n \in S} a(n)/n$, which is Fekete's lemma, and
-so does $r_x(N)^{1/N} = 4\, e^{a(N)/N}$. As $\sum_N r_x(N)\, w^N$ is
-finite, $r_x(N)\, w^N \to 0$, and the limit is at most $1/w$; as $\sum_N
-r_x(N)\, (w + \epsilon)^N$ is infinite for every $\epsilon > 0$, and
-$r_x$ vanishes outside $S$, the limit is at least $1/(w + \epsilon)$.
+By Theorem ``Growth''(1) of \compIII, it suffices to build a class of $v
++ \er\, x$ whose vertices have nonzero weights and whose cycle rank is at
+least $2$. Let $t$ be a vertex of a class $\Gamma$ of cycle rank at most
+$1$. Taking $t$ out of $\Gamma$ leaves parts joined to $t$ by one edge
+each, except that, when $t$ lies on the cycle of $\Gamma$, one part is
+joined to $t$ by two edges, or one edge joins two literals of $t$; the two
+literals of $t$ on these edges are its \emph{cycle literals}. Cutting the
+edges at some literals of $t$, with the parts beyond them, leaves a
+connected graph in which the other literals of $t$ keep their edges,
+provided that the literals cut include both cycle literals of $t$ or
+neither.
 
-(2) Let $w_1$ and $w_2$ be the ground weights of $v$ at $(c, d)$ and
-$(c', d')$, and $b_1$ and $b_2$ the minima of $1$ and those at $(c, d')$
-and $(c', d)$. As $v$ is ground, its flows are its ground pairs with
-their ground weights, so the point $v' := w_1 f_{cd} + w_2 f_{c'd'} + b_1
-f_{cd'} + b_2 f_{c'd}$ has $L_x(v') \le L_x(v) < \infty$, by
-Lemma~\ref{types:lem-weights}(1). Let $K'$ be its four coordinates, $N
-\ge 1$, and $M := N (e_{\sy a, c} + e_{\sy a, c'} + e_{\sy b, d} + e_{\sy
-b, d'})$. The families of instances of the four flows with the count
-vector $M$ have $p$ instances of each of the first two flows and $N - p$
-of each of the others, for $0 \le p \le N$, so
-\begin{leftdisplay}
-M!\, [m^M]\, e^{P(v')} &= (N!)^4 \sum_p \frac{a^p\, b^{N - p}}{(p!\, (N -
-  p)!)^2} = (N!)^2 \sum_p \binom{N}{p}^2 a^p\, b^{N - p},
-\end{leftdisplay}
-with $a := w_1 w_2$ and $b := b_1 b_2 > 0$. By
-Lemma~\ref{types:lem-weights}(5) for disjoint supports, $[m^M]\,
-e^{T_{K'}(\er\, x)} \ge r_1(N)\, r_2(N)/(N!)^2$, with the corner series
-$r_1$ and $r_2$ of $x$ at $(c, d)$ and $(c', d')$. So, by
-Lemma~\ref{types:lem-pairing},
-\begin{leftdisplay}
-L_x(v') &\ge \log \sum_N r_1(N)\, w_1^N\, r_2(N)\, w_2^N \sum_p
-  \binom{N}{p}^2 \Bigl(\frac{b}{a}\Bigr)^{N - p}.
-\end{leftdisplay}
-If $x$ were critical at both pairs, then by~(1) the product $r_1(N)\,
-w_1^N\, r_2(N)\, w_2^N$ would be $e^{o(N)}$ along the large common
-multiples of the two divisors; and by the Cauchy--Schwarz inequality the
-inner sum is at least
-\begin{leftdisplay}
-\frac{1}{N + 1} \Bigl(\sum_p \binom{N}{p} (b/a)^{(N - p)/2}\Bigr)^2 &=
-  \frac{(1 + \sqrt{b/a})^{2N}}{N + 1},
-\end{leftdisplay}
-which grows exponentially.
-So $L_x(v') = \infty$, a contradiction.
+(1) Let $t$ have the type $(k, l)$ at $(i, j)$, with $k, l \ge 2$. Cut $t$
+at two of its literals $\sy a^+(c_i)$ and two of its literals $\sy
+b^-(d_j)$, among them its cycle literals if it has any, and join these
+four literals in two pairs by two new instances of $f_{ij}$. The result
+is $t$ with two edges from $t$ to itself and trees hanging from $t$ by one
+edge each: a class of cycle rank $2$.
 
-(3) In the same way, with the six coordinates of the six pairs, the
-weights $w_k$ of $v$ at $(c_k, d_k)$, the minima of $1$ and the weights at
-the other three pairs, $a := w_1 w_2 w_3$, $b$ the product of those
-minima, and $M := N \sum_k (e_{\sy a, c_k} + e_{\sy b, d_k})$: the
-families of instances with the count vector $M$ have $p$ instances of
-each $f_{c_k d_k}$ and $N - p$ of each of the other three flows, and
-\begin{leftdisplay}
-L_x(v') &\ge \log \sum_N \prod_{k=1}^3 r_k(N)\, w_k^N \sum_p
-  \binom{N}{p}^3 \Bigl(\frac{b}{a}\Bigr)^{N - p}.
-\end{leftdisplay}
-By H\"older's inequality the inner sum is at least $(1 +
-(b/a)^{1/3})^{3N}/(N + 1)^2$, which again grows exponentially.
+(2) Let $t_1$ have the type $(k, l)$ in a class $\Gamma_1$ at $(i_1,
+j_1)$, and $t_2$ the type $(k', l')$ in a class $\Gamma_2$ at $(i_2, j_2)$,
+in two copies if $\Gamma_1 = \Gamma_2$. Choose three literals $\sy
+a^+(c_{i_1})$ of $t_1$: its cycle literals and one more if both are of
+$\sy a$; three that are not cycle literals if one cycle literal is its
+literal $\sy b^-$, which is possible as $k - 1 \ge 3$; any three
+otherwise. Choose three literals $\sy b^-(d_{j_2})$ of $t_2$ in the same
+way. Cut $t_1$ and $t_2$ there, and join the three literals of $t_1$ to
+those of $t_2$ by three instances of $f_{i_1 j_2}$, a flow of $v$. Two
+connected graphs joined by three edges form one of cycle rank at least
+$2$.
 \end{proof}
+
+\begin{lemma}[Hub side]\label{types:lem-hub-side}
+Let $x$ pass $v$ at $\Ffin$. For a row $i'$ let $S_{i'}$ be the total
+weight of the planted trees at $\sy a^+(c_{i'})$ built from all the flows
+of $v$ and all the ground instances on $K$ of clauses of $\er\, x$, and
+for a column $j'$ let $K_{j'}$ be the same at $\sy b^-(d_{j'})$.
+\begin{enumerate}
+\item If a type $(k', l')$ with $k' \le 1$ and $l' \ge 4$ is productive at
+  $e' = (i', j') \in E$, then $S_{e'}(w_{i'j'}) > 0$ and $S_{i'} > 0$. If
+  a type with $k' \ge 4$ and $l' \le 1$ is, then $K_{e'}(w_{i'j'}) > 0$
+  and $K_{j'} > 0$.
+\item Let $x$ be critical at $e = (i, j) \in E$. The productive types at
+  $e$ are unbounded in $l$ or in $k$, and not in both; the \emph{hub
+  side} of $e$ is $\sy b$ in the first case and $\sy a$ in the second. If
+  it is $\sy b$, the sum of the productive terms of $H_e$ is $B_0(\beta) +
+  \alpha B_1(\beta) + P(\alpha, \beta)$, where every monomial of the
+  polynomial $P$ has the degree $2$ or $3$ in $\alpha$ and at most $1$ in
+  $\beta$; the least radius of convergence $R_e$ of $B_0$ and $B_1$ is
+  finite; and $\eta_e(w_{ij}) = R_e$. If it is $\sy a$, the same holds
+  with $\sy a$ and $\sy b$, $\alpha$ and $\beta$, and $\xi_e$ and
+  $\eta_e$ exchanged.
+\item Let $x$ be critical at $e = (i, j)$. If the hub side of $e$ is $\sy
+  b$, then $S_{i'} = 0$ for every row $i' \ne i$ with $(i', j) \in E$; if
+  it is $\sy a$, then $K_{j'} = 0$ for every column $j' \ne j$ with $(i,
+  j') \in E$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $t$ have such a type in a class $\Gamma$ at $e'$. At most two
+literals of $t$ are cycle literals, so some literal $\sy b^-(d_{j'})$ of
+$t$ is not, and the part of $\Gamma$ beyond its edge is a planted tree at
+$\sy a^+(c_{i'})$ of nonzero weight. The other case is the same with $\sy
+a$ and $\sy b$ exchanged.
+
+(2) Leave out the types that are not productive. If the productive types
+were bounded, $H_e$ would be a polynomial, and the proof of
+Proposition~\ref{types:prop-bounded-clauses}, which uses
+Lemma~\ref{types:lem-rank-one} only, would give $\Psi_e(w') < \infty$ for
+some $w' > w_{ij}$, against criticality. By
+Lemma~\ref{types:lem-surgery}(1), the productive types have $k \le 1$ or
+$l \le 1$; so they are unbounded in $l$ with $k \le 1$, or in $k$ with $l
+\le 1$; not both, by Lemma~\ref{types:lem-surgery}(2) with $(i_1, j_1) =
+(i_2, j_2) = e$, which also excludes the types with $k \ge 4$ and $l \le
+1$ when they are unbounded in $l$. This gives the form of $H_e$. Let the
+hub side be $\sy b$; write $\Psi$, $\xi$ and $\eta$ for $\Psi_e$, $\xi_e$
+and $\eta_e$, and $w := w_{ij}$.
+
+(i) If $\eta(u) > R_e$, then $\Psi(u) = \infty$. Let $\eta_n$ be the
+weight of what hangs from a literal $\sy b^-(d_j)$ when the planted trees
+have at most $n$ literals; then $\eta_n > R_e$ for some $n$. If $R_e$ is
+the radius of $B_0 = \sum_l \rho_{0l}\, \beta^l$, consider the classes
+made of one vertex of a type $(0, l)$ with $l > n$, each literal of which
+carries an edge and a planted tree with at most $n$ literals. That vertex
+is their only one with more than $n$ literals, so they weigh $\sum_{l >
+n} \rho_{0l}\, \eta_n^l = \infty$ in all. If $R_e$ is the radius of $B_1$,
+take instead one vertex of a type $(1, l)$ with $l > n$ whose literal $\sy
+a^+(c_i)$ is joined by an edge to one of its own literals $\sy b^-(d_j)$,
+the $l - 1$ others carrying edges and planted trees with at most $n$
+literals: they weigh $u \sum_{l > n} l\, \rho_{1l}\, \eta_n^{l - 1} =
+\infty$.
+
+(ii) Some productive type has $k \le 1$ and $l \ge 4$, so $S_e > 0$ by the
+proof of~(1), and $\eta = u S_e$ increases strictly; by~(i), $R_e > 0$, as
+$\eta(w) > 0$ and $\Psi(w) < \infty$. Let $r$ be the supremum of the $u
+\le w$ with $\xi(u)$ and $\eta(u)$ finite and $\eta(u) < R_e$, and take
+the limits $\xi(r)$ and $\eta(r)$ as $u$ rises to $r$. If both are finite
+and $\eta(r) < R_e$, then $H_e$ converges near $(\xi(r), \eta(r))$, and
+Lemma~\ref{types:lem-rank-one}(3) contradicts the choice of $r$ if $r <
+w$, and criticality if $r = w$. If $\xi(r) = \infty$ and $\eta(r) < R_e$,
+Lemma~\ref{types:lem-rank-one}(2) applies with $I = \{\xi\}$, as the sum
+of the monomials of $\partial_\beta H_e$ without $\alpha$ is
+$B'_0(\beta)$, bounded along $\eta(u) \le \eta(r)$; so $\Psi(r) = \infty$.
+If $\eta(r) = \infty$, then $R_e = \infty$, and
+Lemma~\ref{types:lem-rank-one}(2) applies, as the monomials without the
+variables of $I$ form polynomials in a bounded $\xi$, or constants; so
+$\Psi(r) = \infty$. Otherwise $\eta(r) = R_e < \infty$, and if $r < w$,
+then $\eta(w) > R_e$ and $\Psi(w) = \infty$, by~(i). As $\Psi(w) <
+\infty$, $r = w$ and $\eta(w) = R_e$.
+
+(3) Let the hub side be $\sy b$, $i' \ne i$ and $(i', j) \in E$. What
+hangs from a literal $\sy b^-(d_j)$ in $v + \er\, x$, an edge $f_{i''j}$
+and a planted tree at $\sy a^+(c_{i''})$, weighs $\sum_{i''} w_{i''j}
+S_{i''} \ge w_{ij} S_e(w_{ij}) + w_{i'j} S_{i'} = R_e + w_{i'j} S_{i'}$,
+by~(2), as the planted trees at $e$ are among those of $v + \er\, x$. If
+$S_{i'} > 0$, the classes of~(2)(i), with these trees, are classes of $v
++ \er\, x$ of infinite total weight, and $x$ fails $v$. The hub side $\sy
+a$ is the same with $\sy a$ and $\sy b$ exchanged.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{types:thm-joint-critical}.} Let $S$ be
+feasible. Call a row a \emph{hub} when it holds a pair of $S$ that has a
+row-blocker in $S$, and a column a hub when it holds a pair of $S$ that
+has none. A hub row $i$ holds one pair $(i, j(i))$ of $S$ only, and its
+column is not a hub: $(i, j(i))$ has a row-blocker, so no column-blocker,
+and another pair $(i, j')$ of $S$ would be one; and a pair $(i', j(i))$ of
+$S$ without a row-blocker would have $i' = i$, as $(i, j(i))$ would
+otherwise be one. Likewise a hub column $j$ holds one pair $(i(j), j)$ of
+$S$ only, as another pair $(i', j)$ of $S$ would be a row-blocker of it,
+and its row is not a hub, as the one pair of $S$ in a hub row has a
+row-blocker. So each pair of $S$ has exactly one hub among its row and its
+column. Let
+\begin{leftdisplay}
+x_S &:= \sum_i [\sy a^+(c_i)] + \sum_{i'} \sum_{l \ge 1} \frac{1}{l^2\,
+  w_{i' j(i')}^l}\, [\sy a^+(c_{i'})^l]\\
+&\phantom{:=}\ + \sum_j [\sy b^-(d_j)] + \sum_{j'} \sum_{l \ge 1}
+  \frac{1}{l^2\, w_{i(j') j'}^l}\, [\sy b^-(d_{j'})^l],
+\end{leftdisplay}
+over the rows $i$ of $S$ that are not hubs and the hub rows $i'$, and the
+same for the columns. A flow $f_{i'j'}$ lies in a class of $v + x_S$ only
+if $i'$ is a row and $j'$ a column of $S$. No such flow joins a hub row
+$i'$ to a hub column $j'$: as $(i(j'), j')$ has no row-blocker, $i' =
+i(j')$, whose row is not a hub. In the same way only the flow $f_{i(j)j}$
+reaches a hub column $j$, and only $f_{i j(i)}$ a hub row $i$, as $(i,
+j(i))$ has no column-blocker. So every class with literals is a
+\emph{fan}, one clause $[\sy a^+(c_i)^l]$ of a hub row with $l$ flows $f_{i
+j(i)}$ and $l$ clauses $[\sy b^-(d_{j(i)})]$, or the same at a hub column,
+or one flow between two clauses of one literal. By
+Lemma~\ref{types:lem-pairing}, as each clause of $x_S$ has its literals at
+one coordinate, $M!\, [m^M]\, e^{T_K(x_S)}$ is the product over the
+coordinates of $1$ at the rows and columns of $S$ that are not hubs, of $0$ at the other coordinates without a hub if $M$ is nonzero there, and of $n!\, [\zeta^n]\,
+\exp(\sum_l l^{-2} w^{-l} \zeta^l)$ at a hub with $n$ literals and its
+weight $w$; at a hub only one flow arrives, so
+\begin{leftdisplay}
+L_{x_S}(v) &= \sum w_{i'j'} + h\, \frac{\pi^2}{6} < \infty,
+\end{leftdisplay}
+over the flows between rows and columns of $S$ that are not hubs, with $h$
+the number of hubs. At $(i, j) \in S$ with a hub row, $\Psi_{(i, j)}(u) =
+\exp(\sum_l l^{-2} (u/w_{ij})^l)$, which is finite at $u = w_{ij}$ and
+infinite beyond; likewise with a hub column. So $x_S$ passes $v$ and is
+critical at every pair of $S$.
+
+Conversely, let $x$ pass $v$ and be critical at every pair of $S$, and let
+$e = (i, j) \in S$ have a row-blocker $e' = (i', j')$ and a column-blocker
+$e'' = (i'', j'')$ in $S$. By Lemma~\ref{types:lem-hub-side}(2), $e$ has a
+hub side. Let it be $\sy b$. Then $S_{i'} = 0$, by
+Lemma~\ref{types:lem-hub-side}(3), as $(i', j) \in E$ and $i' \ne i$. If
+$e'$ has the hub side $\sy b$, a type $(k, l)$ with $l \ge 4$ is productive
+at $e'$, with $k \le 1$ by Lemma~\ref{types:lem-surgery}(1), and $S_{i'} >
+0$ by Lemma~\ref{types:lem-hub-side}(1). If $e'$ has the hub side $\sy a$,
+a type with $k \ge 4$ and $l \le 1$ is productive at $e'$, and one with $k
+\le 1$ and $l \ge 4$ at $e$, against Lemma~\ref{types:lem-surgery}(2) with
+$(i_1, j_1) := e'$ and $(i_2, j_2) := e$, as $(i', j) \in E$. The hub side
+$\sy a$ is excluded in the same way, with $e''$ and the planted trees at
+$\sy b^-$. \qed
+
+\emph{Proof of Corollary~\ref{types:cor-feasible}.} (1) A blocker in a
+subset is one in the set, so the subsets of a feasible set are feasible.
+If $S$ is not feasible, some $e \in S$ has a row-blocker $e'$ and a
+column-blocker $e''$ in $S$, and $\{e, e', e''\}$ is not feasible; so a
+minimal set that is not feasible has this form. Two pairs in one row or
+one column form a feasible set, and two pairs $(i, j)$ and $(i', j')$ with
+$i \ne i'$ and $j \ne j'$ form one that is not feasible exactly when $(i,
+j')$ and $(i', j)$ lie in $E$, each being then a row-blocker and a
+column-blocker of the other. This gives the description. In $\{(i, j),
+(i', j), (i, j')\}$, the pair $(i, j)$ has the row-blocker $(i', j)$ and
+the column-blocker $(i, j')$, and only $(i', j)$ and $(i, j')$ could be
+opposite corners, of a rectangle with the corner $(i', j')$. In $\{(i_1,
+j_1), (i_2, j_2), (i_3, j_3)\}$, the pair $(i_2, j_2)$ has the row-blocker
+$(i_3, j_3)$, as $(i_3, j_2) \in E$, and the column-blocker $(i_1, j_1)$,
+as $(i_2, j_1) \in E$, and the conditions outside $E$ exclude the three
+rectangles.
+
+(2) In a complete component, two pairs in different rows and different
+columns are opposite corners of a rectangle of $E$, so by~(1) a feasible
+set in it has no two such pairs. If two of its pairs share a row, a third
+shares a row or a column with each of them, and so their row; so the set
+lies in one row or in one column. A complete component with $m'$ rows and
+$n'$ columns is covered by its $\min(m', n')$ rows or columns, and by no
+fewer feasible sets, as fewer rows and columns leave out a row $i$ and a
+column $j$, and so the pair $(i, j)$ of the component. \qed
+
+\emph{Proof of Proposition~\ref{types:prop-lower-bound}.} As in the proof
+of Theorem~\ref{types:thm-bases-fin}(1) below, $X$ holds a source killer
+$x_s$ for $c_i$ and a sink killer $x_t$ for $d_j$, and $x_s \ne x_t$, by
+Lemma~\ref{types:lem-weights}(3), as both pass $w_{ij} f_{ij}$. Each pair
+$(i', j') \in E$ needs a test of $X$ that is critical there: the test
+$x_{\{(i', j')\}}$ of the proof of Theorem~\ref{types:thm-joint-critical}
+passes $v$ and fails $(w_{i'j'} + \epsilon) f_{i'j'}$ for every $\epsilon
+> 0$, so for each $\epsilon$ a test of $X$ fails that point; the $\epsilon$
+at which a test fails form an up-set, by
+Lemma~\ref{types:lem-weights}(1), so one test of $X$ fails these points
+for every $\epsilon > 0$, and it passes $w_{i'j'} f_{i'j'}$, by the same
+lemma. By Theorem~\ref{types:thm-joint-critical}, the pairs at which one
+test is critical form a feasible set; so $X$ has at least
+$\mathrm{cov}(R_{ij})$ tests critical at pairs of $R_{ij}$. It remains to
+show that $x_s$ is critical at no pair $e' = (i', j') \in E$ with $(i, j')
+\in E$; then, in the same way, $x_t$ is critical at no pair $(i', j') \in
+E$ with $(i', j) \in E$, and $|X| \ge 2 + \mathrm{cov}(R_{ij})$.
+
+Let $\rho_k$ be the total weight of the ground instances of clauses of
+$\er\, x_s$ with $k$ literals $\sy a^+(c_i)$ and no other literal. By
+Lemma~\ref{types:lem-weights}(2), as $\aug(\lfree(x_s)) < \infty$,
+$\sum_k \rho_k\, t^k = \infty$ for every $t > 0$: some $\rho_k$ is
+infinite, or $\rho_k > 0$ for infinitely many $k$ and $\rho_k^{1/k}$ is
+unbounded. Let $x_s$ be critical at $e'$. If the hub side of $e'$ is $\sy
+a$, a type with $k' \ge 4$ and $l' \le 1$ is productive at $e'$, so
+$K_{e'}(w_{i'j'}) > 0$ by Lemma~\ref{types:lem-hub-side}(1), and the
+planted trees at $\sy b^-(d_{j'})$ with at most $n$ literals weigh some
+$K_n > 0$. The classes made of one instance with $k > n$ literals $\sy
+a^+(c_i)$, each of which carries an instance of $f_{ij'}$ and such a
+tree, weigh $\sum_{k > n} \rho_k (w_{ij'} K_n)^k$ in all, as that instance is their only vertex with more than $n$ literals; this is
+infinite when every $\rho_k$ is finite; otherwise an instance of infinite weight, with such trees on its literals, gives a class of infinite weight. If the hub
+side of $e'$ is $\sy b$, let $k \ge 3$ with $\rho_k > 0$, or $k$ with
+$\rho_k = \infty$, and let $t$ be a vertex of a productive type $(k', l')$
+with $l' \ge k + 2$ in a class $\Gamma$ at $e'$. Cut $t$ at $k$ literals
+$\sy b^-(d_{j'})$ other than its cycle literals, and join them by $k$
+instances of $f_{ij'}$ to the $k$ literals of an instance counted in
+$\rho_k$. The result has cycle rank at least $k - 1 \ge 2$, or infinite
+weight. In each case $x_s$ fails $v$, directly or by Theorem ``Growth''(1) of \compIII,
+a contradiction. \qed
 
 \emph{Proof of Theorem~\ref{types:thm-bases-fin}.} (1) We argue at
 $\Ffin$; at $\FGoI$ the argument is the same, with the changes listed in
@@ -2219,81 +2570,76 @@ with~(1), the test number is $3$. When $s = 0$ and $F$ is not ground, its
 ground instances, all of the ground weight $w_0$, are infinitely many,
 and~(4) applies.
 
-(3) Let $K$ be the set of the coordinates $(\sy a, c_i)$ and $(\sy b,
-d_j)$. As every pair $(c_i, d_j)$ is a flow of $v$, $C(v)$ is the set of
-the nonnegative rational vectors on $K$ with the same sum at the
-coordinates of $\sy a$ and of $\sy b$, as such an integral vector is a sum
-of count vectors of pairs, matching its literals one by one. This is the
-cone $K'$ of the halves for the map $L$ that records the entries outside
-$K$ and the difference of the two sums. Let $\varphi > 0$ with $\varphi
-\sum_{i, j} w_{ij} < 1$, assume $m \le n$, the other case being the same
-with columns for rows, and let
+(3) Let $Y$ be the set of the points described in~(3). Every point of $Y$
+is in $\cl\eqto{v}$, by Lemma~\ref{types:lem-weights}(1). Three kinds of
+tests pass $v$. First, the lifts $\infty\, [\gamma]$, for the integral
+vectors $\gamma \ne 0$ that are not sums of count vectors of pairs of
+$E$: a class of $v + \infty\, [\gamma]$ with $n$ instances of $[\gamma]$
+would make $n \gamma$ such a sum, and then $\gamma$ too, as the
+nonnegative real matrices on $E$ with given row and column sums form a
+polytope with integral vertices; so $v$ meets $\infty\, [\gamma]$ in the
+augmentation $s$. Second, the probe test $x_E := \varphi \sum_{(i, j) \in
+E} [\sy a^+(c_i), \sy b^-(d_j)]$, with $\varphi \sum_{(i, j) \in E}
+w_{ij} < 1$: by Lemmas~\ref{types:lem-pairing} and~\ref{types:lem-all-pairs},
+with $A := \sum_i \alpha_i$ and $B := \sum_j \beta_j$,
 \begin{leftdisplay}
-x_\pm &:= \sum_{\gamma \in \Lambda_\pm} \infty\, [\gamma] + \varphi
-  \sum_{i, j} [\sy a^+(c_i), \sy b^-(d_j)], \\
-y_i &:= [\sy a^+(c_i)] + \sum_j \sum_{l \ge 1} l^{-2} w_{ij}^{-l}\, [\sy
-  b^-(d_j)^l] \qquad (i \le m),
+L_{x_E}(v) &\le \log Z\bigl(P(v), \varphi AB\bigr) = -\log\Bigl(1 -
+  \varphi \sum_{(i, j) \in E} w_{ij}\Bigr).
 \end{leftdisplay}
-where $[\sy b^-(d)^l]$ has $l$ literals $\sy b^-(d)$. By the halves, the
-clauses of the weight $\infty$ do not enter the classes of $v + x_\pm$,
-as the probes have their count vectors in $C(v)$. By
-Lemma~\ref{types:lem-pairing}, $L_{x_\pm}(v) = \log Z(P, \varphi A B)$,
-where $P := \sum_{i, j} w_{ij}\, \alpha_i \beta_j$, $A := \sum_i \alpha_i$
-and $B := \sum_j \beta_j$, for the variables $\alpha_i$ and $\beta_j$ of
-the coordinates. For $M$ with $n'$ literals of each symbol, $M!\, [m^M]\,
-e^{\varphi A B} = \varphi^{n'} n'!$, and the sum of $[m^M]\, e^P$ over
-these $M$ is $(\sum_{i, j} w_{ij})^{n'}/n'!$; so $Z(P, \varphi AB) =
-\sum_{n'} (\varphi \sum_{i, j} w_{ij})^{n'}$, which is finite. Against a
-point $u'$ without plain terms whose clauses with literals are flows
-$f_{c_i d_j}$ of the weights $w'_{ij}$, the classes with literals of $u' +
-y_i$ are fans, as for $x_{\mathrm{mass}}$, with one clause $[\sy
-b^-(d_j)^l]$ and $l$ flows from $c_i$, the only flows whose literal $\sy
-a^-$ finds a partner; so
-\begin{leftdisplay}
-L_{y_i}(u') &= \sum_j \sum_{l \ge 1} l^{-2} \Bigl(\frac{w'_{ij}}{w_{ij}}
-  \Bigr)^l,
-\end{leftdisplay}
-which is finite exactly when $w'_{ij} \le w_{ij}$ for every $j$, and is
-$n \pi^2/6$ at $v$. So the $m + 2$ tests pass $v$. Every point of the set
-$Y$ of the theorem is in $\cl\eqto{v}$, by
-Lemma~\ref{types:lem-weights}(1), as in~(2). Conversely, let $u$ pass the
-$m + 2$ tests. Then $\aug(\lfree(u)) < \infty$, and, by the halves, every
-ground instance of a clause $E$ of $\er\, u$ with literals and a nonzero
-weight has its count vector in $C(v)$, and so its coordinates in the
-finite set $K$; so $E$ is ground, as a variable in a literal would give
-infinitely many ground instances, and $E$ has $k$ literals $\sy a^-(c_i)$
-and $k$ literals $\sy b^+(d_j)$. Its count vector is a sum of $k$ count
-vectors of pairs, so for $k \ge 2$ Lemma~\ref{types:lem-weights}(4), with
-the probes of $x_+$, gives $L_{x_+}(u) = \infty$. So the clauses with
-literals of $\er\, u$ are flows $f_{c_i d_j}$, and the tests $y_i$ bound
-their weights by $w_{ij}$: $u \in Y$. So the $\min(m, n) + 2$ tests form
-a test basis, and $\cl\eqto{v} = Y$.
+Third, for $(i, j) \in E$, the test $x_{\{(i, j)\}}$ of the proof of
+Theorem~\ref{types:thm-joint-critical}, which passes $v$ and fails $w
+f_{ij}$ for every $w > w_{ij}$. Let $u$ pass all these tests. Then
+$\aug(\lfree(u)) < \infty$. A clause $E'$ of $\er\, u$ with literals and a
+nonzero weight has all its ground instances on $K$, with count vectors
+that are sums of count vectors of pairs of $E$, as a lift of the count
+vector of another instance would meet it in a class of infinite weight;
+so $E'$ is ground, as a variable in a literal would give ground instances
+off $K$. By Lemma~\ref{types:lem-weights}(4), with the probes of $x_E$,
+$E'$ has one literal of each symbol: it is a flow $f_{ij}$ with $(i, j)
+\in E$. The tests $x_{\{(i, j)\}}$ bound the total weights of these flows
+by the $w_{ij}$, by Lemma~\ref{types:lem-weights}(1). So $u \in Y$, and
+$\cl\eqto{v} = Y$.
 
-For the lower bound, let $X$ be a finite test basis. As in~(1), some $S
-\in X$ fails $t\, [\sy a^-(c_1)]$ for every $t > 0$, some $S' \in X$ fails
-$t\, [\sy b^+(d_1)]$ for every $t > 0$, and $S \ne S'$. If a clause of
-$\er\, S$ with a nonzero weight had a ground instance on $K$ with $j \ge
-1$ more literals of $\sy b$ than of $\sy a$, with the count vector
-$\gamma$, then $\gamma + j\, e_{\sy a, c_1}$ would be a nonnegative vector
-on $K$ with equal sums, so a sum of count vectors of pairs, against
-Lemma~\ref{types:lem-weights}(2), with $Q$ the set of the $mn$ pairs. So,
-by Lemma~\ref{types:lem-weights}(3) at each pair $(c_i, d_j)$, $S$ passes
-$(w_{ij} + \epsilon) f_{c_i d_j}$ for some $\epsilon > 0$, and it is
-critical nowhere; and likewise $S'$. For each pair, the reverse probe
-$\lambda\, [\sy a^+(c_i), \sy b^-(d_j)]$ with $\lambda w_{ij} < 1 \le
-\lambda (w_{ij} + \epsilon)$ passes $v$ and fails $(w_{ij} + \epsilon)
-f_{c_i d_j}$, so some test of $X$ fails this point. The $\epsilon$ at
-which a test fails form an up-set, by Lemma~\ref{types:lem-weights}(1),
-so some test $x_{ij} \in X$ fails it for every $\epsilon > 0$; as $x_{ij}$
-passes $w_{ij} f_{c_i d_j}$, by the same lemma, it is critical at $(c_i,
-d_j)$, and $x_{ij} \notin \{S, S'\}$. By
-Lemma~\ref{types:lem-critical}(2), as all the pairs lie in $\gr(v)$, no
-two pairs at which one test is critical lie in different rows and
-different columns; so these pairs lie in one row or in one column, since
-if two of them share a row, a third shares a row or a column with each of
-them, and so the row. Fewer than $\min(m, n)$ rows and columns leave out
-some row $i$ and some column $j$, and then no test is critical at $(c_i,
-d_j)$. So $|X| \ge \min(m, n) + 2$.
+Let now every component of $E$ be complete, the $k$-th with the set $E_k$
+of pairs, the rows $I_k$, the columns $J_k$, $m_k := |I_k|$ and $n_k :=
+|J_k|$. A vector on $K$ is a sum of count vectors of pairs of $E$ exactly
+when, for every $k$, its entries at the coordinates of $\sy a$ of the rows
+of $I_k$ and at those of $\sy b$ of the columns of $J_k$ have the same
+sum, matching its literals one by one within each component. These
+vectors form the cone $K'$ of the halves for the map $L$ that records the
+entries outside $K$ and, for each $k$, the difference of these two sums.
+Let
+\begin{leftdisplay}
+x_\pm &:= \sum_{\gamma \in \Lambda_\pm} \infty\, [\gamma] + \varphi \sum_k
+  \sum_{i \in I_k,\, j \in J_k} [\sy a^+(c_i), \sy b^-(d_j)],
+\end{leftdisplay}
+and, for $1 \le r \le \max_k \min(m_k, n_k)$, let $y_r := x_S$, the test
+of the proof of Theorem~\ref{types:thm-joint-critical}, for the set $S$ of
+the pairs of the $r$-th row of each $E_k$ with $r \le m_k \le n_k$ and of
+the $r$-th column of each $E_k$ with $r \le n_k < m_k$. This $S$ is
+feasible, as a row or a column is, and a pair of $S$ has no blocker in
+another component. By the halves, the clauses of the weight $\infty$ do
+not enter the classes of $v + x_\pm$, as the probes have their count
+vectors in $K'$; and by Lemma~\ref{types:lem-all-pairs}, as the components
+have disjoint coordinates, $L_{x_\pm}(v) = -\sum_k \log(1 - \varphi
+\sum_{(i, j) \in E_k} w_{ij}) < \infty$. So these $2 + \max_k \min(m_k,
+n_k)$ tests pass $v$. Let $u$ pass them. Then $\aug(\lfree(u)) < \infty$,
+and, by the halves, every ground instance of a clause of $\er\, u$ with
+literals and a nonzero weight has its count vector in $K'$, and so its
+coordinates in the finite set $K$; so the clause is ground. If it has two
+literals of $\sy a$ or more, its count vector is the sum of at least two
+count vectors of pairs inside components, and
+Lemma~\ref{types:lem-weights}(4), with the probes of $x_+$, gives
+$L_{x_+}(u) = \infty$. So the clauses with literals of $\er\, u$ are flows
+$f_{ij}$ with $(i, j) \in E$, and the tests $y_r$, each critical at the
+pairs of its set $S$, bound their weights by the $w_{ij}$, by
+Lemma~\ref{types:lem-weights}(1): $u \in Y$. So $\tn_{\Ffin}(\cl\eqto{v})
+\le 2 + \max_k \min(m_k, n_k)$. For the lower bound, let $(i, j)$ lie in
+a component $E_k$ with the greatest $\min(m_k, n_k)$. Then $R_{ij} = E_k$,
+whose cover number is $\min(m_k, n_k)$ by
+Corollary~\ref{types:cor-feasible}(2), and
+Proposition~\ref{types:prop-lower-bound} gives $\tn_{\Ffin}(\cl\eqto{v})
+\ge 2 + \min(m_k, n_k)$.
 
 (4) Let $X$ be a finite test basis, and $w_{\min}$ the least weight of a
 flow of $v$. For each $x \in X$ with $x(\emptyconf) = 0$, $L^0_x(v) > 0$,
@@ -2335,27 +2681,88 @@ would have ground instances with the count vectors $k\, e_{\sy a, c}$
 and $l\, e_{\sy b, d}$, and then $kl\, (e_{\sy a, c} + e_{\sy b, d})$
 would be a nonzero vector of $C(x) \cap C(F)$. \qed
 
-\emph{The paragraph ``Conflicts''.} Let $v$ be ground with
-$v(\emptyconf) < \infty$, and $X$ a finite test basis. As in the lower
-bound of~(3), each pair $(c, d)$ with $\gw{v}(c, d) \in (0, \infty)$ has a
-test of $X$ that is critical there, and by Lemma~\ref{types:lem-critical}
-no test is critical at the two pairs of a rectangle conflict, nor at the
-three pairs $(c_k, d_k)$ of the cycle. If $\gr(v)$ is the cycle, the pairs
-$(c_1, d_2)$, $(c_2, d_3)$ and $(c_3, d_1)$ are not in it, so no two of
-the three pairs form a rectangle conflict; with finite weights at all six
-pairs, $\gr(v)$ has no rectangle conflict at all, while two critical tests
-are needed. If the four pairs $(c, d)$, $(c', d')$, $(c, d')$ and $(c',
-d)$ of a rectangle conflict have ground weights in $(0, \infty)$, let $S$
-and $S'$ be tests of $X$ that fail $t\, [\sy a^-(c)]$ and $t\, [\sy
-b^+(d)]$ for every $t > 0$, as in~(1). A ground instance, on the two
-coordinates of one of the four pairs $(c'', d'')$, with $k$ literals of
-$\sy a$ and $k + j$ of $\sy b$, $j \ge 1$, has a count vector $\gamma$ for
-which $\gamma + j\, e_{\sy a, c}$ is the sum of $k$ count vectors of
-$(c'', d'')$ and $j$ of $(c, d'')$, two pairs of the rectangle; so, by
-Lemma~\ref{types:lem-weights}(2) with $Q$ the four pairs, and~(3), $S$ is
-critical at none of the four pairs, and likewise $S'$. With the two
-distinct tests that are critical at $(c, d)$ and at $(c', d')$, $X$ has at
-least four tests. \qed
+\emph{Proof of Proposition~\ref{types:prop-small-relations}.} The lower
+bounds are Proposition~\ref{types:prop-lower-bound}, with the values of
+$\mathrm{lb}(E)$ that the script \texttt{feasible\_cov.py} computes from
+the definitions; it finds $35$ relations, and $\mathrm{lb}(E) = 4$ for the
+seven named. For the upper bounds, let the components of $E$ have the
+sets $E_k$ of pairs, the rows $I_k$ and the columns $J_k$, and call a pair
+$(i, j) \notin E$ with $i \in I_k$ and $j \in J_k$ for some $k$ a
+\emph{gap}. Let $\Lambda_\pm$ be the halves for the map that records the
+entries outside $K$ and, for each $k$, the difference of the sums at the
+coordinates of $\sy a$ of $I_k$ and of $\sy b$ of $J_k$, and let
+\begin{leftdisplay}
+x_+ &:= \sum_{\gamma \in \Lambda_+} \infty\, [\gamma], & x_- &:=
+  \sum_{\gamma \in \Lambda_-} \infty\, [\gamma] + \varphi \sum_k \sum_{i
+  \in I_k,\, j \in J_k} [\sy a^+(c_i), \sy b^-(d_j)],
+\end{leftdisplay}
+with $\varphi \sum_{(i, j) \in E} w_{ij} < 1$, so that $x_-$ probes the
+gaps too. Let $E$ be divided into feasible sets $B_1, \dots, B_p$, and add
+the \emph{lift} $\infty\, [\sy a^+(c_i), \sy b^-(d_j)]$ of each gap $(i,
+j)$ to one of the tests $x_{B_1}, \dots, x_{B_p}$ of the proof of
+Theorem~\ref{types:thm-joint-critical}, to $x_+$, or to one of $q$ further
+tests made of such lifts only. A \emph{chain} is a sequence of flows
+$f_{i_1 j_1}, \dots, f_{i_n j_n}$ of $v$, $n \ge 2$, and lifts of the gaps
+$(i_2, j_1), \dots, (i_n, j_{n-1})$; it \emph{closes up} when the lift of
+$(i_1, j_n)$ is there too. A test $x_B$ with the lifts of a set $D$ of
+gaps passes $v$ exactly when no chain of lifts of $D$ runs from a row of
+$B$ to a column of $B$, $i_1$ being a row and $j_n$ a column of $B$, and
+none closes up; $x_+$ with lifts, or a test of lifts only, passes $v$
+exactly when no chain of its lifts closes up.
+Indeed, in a class of $v + x_B$ with lifts, follow from a lift its literal
+$\sy b^-$ to a flow, and the literal $\sy a^-$ of that flow to a literal
+$\sy a^+$, of a lift, which continues the chain backwards, or of a clause
+of $x_B$, at a row of $B$; and forwards from its literal $\sy a^+$ in the
+same way. As each lift has one literal of each symbol, the chain either
+closes up or runs from a row of $B$ to a column of $B$. Conversely,
+instances of the flows and lifts of a chain that closes up form a class,
+and so do those of a chain from a row of $B$ to a column of $B$ with the
+clauses of one literal of $x_B$ at its two ends (at a hub, its clause with
+$l = 1$); either has the weight $\infty$.
+Without lifts, the classes are those of $v + x_B$, and $x_B$ passes $v$.
+For $x_+$ with lifts, the clauses of $\Lambda_+$ enter no class, by the
+halves, as the lifts of the gaps have their count vectors in the cone of
+the halves; and $x_-$ passes $v$, as in the proof of
+Theorem~\ref{types:thm-bases-fin}(3). A point $u$ that passes all these
+tests has, by the halves and the probes of $x_-$, as in that proof, only
+flows $f_{ij}$ inside components as clauses with literals; the lifts
+remove those of the gaps, and the tests $x_{B_t}$ bound the weights of the
+others. So these $2 + p + q$ tests form a test basis of $\cl\eqto{v}$. The
+script \texttt{upper\_bound.py} searches, for each relation, the divisions
+of $E$ into $\mathrm{cov}(E)$ feasible sets and the ways to give the gaps
+to the tests, for the least $q$, with the criterion above read as paths
+and cycles of a directed graph. The least $2 + \mathrm{cov}(E) + q$ is
+$\mathrm{lb}(E)$ for $29$ of the $35$ relations, $5$ for the six others,
+and $6$ for the octagon. \qed
+
+\emph{Proof of Proposition~\ref{types:prop-finite-programmes}.} (1) For
+each $(i, j) \in E$ and $\epsilon > 0$, the point $(w_{ij} + \epsilon)
+f_{ij}$ is not in $\cl\eqto{v}$, by Theorem~\ref{types:thm-bases-fin}(3).
+As in the proof of Proposition~\ref{types:prop-lower-bound}, a finite test
+basis has a test that is critical at $(c_i, d_j)$, and no finite programme
+is, by Proposition~\ref{types:prop-bounded-clauses}. The lifts of the
+proof of Theorem~\ref{types:thm-bases-fin}(3), the test $x_E$, and, for
+$(i, j) \in E$ and $n \ge 1$, the probes $(w_{ij} + 1/n)^{-1}\, [\sy
+a^+(c_i), \sy b^-(d_j)]$ are finite programmes, countably many when the
+set of symbols is countable. A probe passes $v$: only the flow $f_{ij}$
+reaches it, and it meets $w f_{ij}$ in $-\log(1 - w/(w_{ij} + 1/n))$, as
+in Proposition~\ref{focus:reverse-probe}. A point that passes them all
+has, as in the proof of Theorem~\ref{types:thm-bases-fin}(3), only flows
+$f_{ij}$ with $(i, j) \in E$ as clauses with literals, of total weights
+less than $w_{ij} + 1/n$ for every $n$; so it lies in $\cl\eqto{v}$.
+
+(2) Let $x$ be a finite programme, and $W > 0$. A class of $W g + x$ with
+literals has one instance of a clause of $x$, with $k \ge 1$ literals $\sy
+a^-(t)$ whose arguments unify with $c$, and $k$ instances of $g$, as each
+instance of $g$ has one literal. A clause has at most one ground instance
+of this kind, so the reading of $x$ at $W g$ is $\sum_k \rho_k W^k$, plus
+the weight of the clauses of $x$ without literals, where $\rho_k \in [0,
+\infty]$ is the total weight of these instances with $k$ literals, and
+only finitely many $\rho_k$ are nonzero. If $U_g = \pol(T)$, then $g$
+passes every $x \in T$, so all its $\rho_k$ are finite and $2 g$ passes
+$x$ too; but $2 g \notin U_g$, as its clauses $[\sy a^+(c)]$ have the
+total weight $2 > 1$ (Appendix~\ref{types:app-presentations}, Step~1).
+\qed
 
 \emph{Proof of Theorem~\ref{types:thm-bases-one}.} (1) Let $x$ be a test
 that passes $v$, and for $\rho \in (0, 1]$ let $L(\rho)$ be the total

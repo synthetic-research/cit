@@ -978,6 +978,32 @@ chain of the terms $\sy f^k(c)$, the cone becomes a transport along a
 path, and for every $m$ the lemma applies to $m$ vectors that each break
 the transport at one place while any two of them together do not.
 
+\begin{remark}[The point $v_2$ at $\Ffin$]\label{types:rem-v2-fin}
+At $\Ffin$ these vectors need one test only. Let $t_n := \sy f^n(c)$ for
+$n \ge 0$, $\epsilon \in (0, 1)$, and
+\begin{leftdisplay}
+x_P &:= \sum_{p, q \ge 0} \epsilon\, 2^{-p-q-2}\, [\sy a^+(t_p), \sy
+  b^-(t_q)].
+\end{leftdisplay}
+Every clause of $v_2$ and of $x_P$ with literals has two of them, so a
+class of $v_2 + x_P$ with literals is a cycle. After a clause of $x_P$ at
+$(p, q)$ comes an instance of a flow of $v_2$ from $t_q$ or from
+$t_{q-1}$, and then a clause of $x_P$ at $(q, q')$ or $(q - 1, q')$. The
+matrix $T$ of these steps, indexed by the pairs $(p, q)$, has row sums at
+most $\epsilon$, and the entries of its column at $(p, q)$ are at most
+$\epsilon\, 2^{-p-q-2}$; so $\operatorname{tr}(T^n) \le \epsilon^n$, the
+classes with $n$ clauses of $x_P$ weigh at most $\operatorname{tr}(T^n)$
+in all, and $x_P$ passes $v_2$. Yet, by Lemma~\ref{types:lem-all-pairs},
+with $\varphi$ the least weight of the clauses of $x_P$ at the
+coordinates of the clause, $x_P$ fails every point with a ground clause
+of nonzero weight whose literals are $k \ge 2$ literals of the forms $\sy
+a^-(t_p)$ and $k$ of the forms $\sy b^+(t_q)$; among these are the
+clauses with the count vectors $\gamma^{(i)}$ by which
+Appendix~\ref{types:app-bases-fset} bounds $\tn_{\Fset}(\cl\eqto{v_2})$
+from below. Whether $\cl_{\Ffin}\eqto{v_2}$ is finitely based is open.
+\end{remark}
+% status: by hand, proof in the paper
+
 \paragraph{The graph of a point.} With a weight at $\emptyconf$ the answer
 depends on the cone alone. For $v(\emptyconf) > 0$,
 Theorem~\ref{types:order-fset} gives
@@ -1214,15 +1240,19 @@ Let $v$ be a finite flat point of $R$.
   = 0$ and $F$ is ground; when $s = 0$ and $F$ is not ground,
   $\cl_{\FGoI}\eqto{v}$ is not finitely based, by~(4).
 \item Let $c_1, \dots, c_m$ be distinct ground terms, and so $d_1, \dots,
-  d_n$, let $w_{ij} \in (0, \infty)$ and $s \in [0, \infty)$, and let $v
-  := s \emptyconf + \sum_{i, j} w_{ij} f_{c_i d_j}$. At $\Ffin$,
-  $\cl\eqto{v}$ is the set of the points $u$ with $\aug(\lfree(u)) <
-  \infty$ whose clauses with literals and nonzero weights are, after
-  erasure, flows $f_{c_i d_j}$ of the total weights at most $w_{ij}$; and
+  d_n$, let $E$ be a nonempty set of pairs $(i, j)$ with $i \le m$ and $j
+  \le n$, let $w_{ij} \in (0, \infty)$ for $(i, j) \in E$ and $s \in [0,
+  \infty)$, and let $v := s \emptyconf + \sum_{(i, j) \in E} w_{ij}
+  f_{c_i d_j}$. At $\Ffin$, $\cl\eqto{v}$ is the set of the points $u$
+  with $\aug(\lfree(u)) < \infty$ whose clauses with literals and nonzero
+  weights are, after erasure, flows $f_{c_i d_j}$ with $(i, j) \in E$, of
+  the total weights at most $w_{ij}$. Read $E$ as a graph on the indices
+  $i$ and $j$; if each of its components $E_k$ holds every pair
+  of its $m_k$ indices $i$ and $n_k$ indices $j$, then
   \begin{leftdisplay}
-  \tn_{\Ffin}(\cl\eqto{v}) &= \min(m, n) + 2,
+  \tn_{\Ffin}(\cl\eqto{v}) &= 2 + \max_k \min(m_k, n_k),
   \end{leftdisplay}
-  whatever the weights.
+  whatever the weights; with all $mn$ pairs, $\min(m, n) + 2$.
 \item At $\FGoI$, if $v(\emptyconf) = 0$ and infinitely many ground pairs
   have ground weights in $(0, \infty)$, then $\cl\eqto{v}$ is not finitely
   based.
@@ -1240,42 +1270,166 @@ tests do not suffice for~(1): one would be a killer for $c$ and the other
 a killer for $d$, as no test that passes $v$ is both; a killer for $c$ has
 no clause on the two coordinates with more literals $\sy b^-(d)$ than
 $\sy a^+(c)$, and a killer for $d$ none with fewer; and then each passes
-$w' f_{cd}$ for some $w' > w$. For~(3), the upper bound takes
-the two halves of the complement of the cone, and one test for each row;
-the lower bound counts critical tests. Each cell $(c_i, d_j)$ needs a test
-that is critical there, as $(w_{ij} + \epsilon) f_{c_i d_j}$ is not in
-$\cl\eqto{v}$; the killers are critical nowhere; and no test is critical
-at two cells in different rows and different columns. For this
-\emph{rectangle conflict}, the corner series of a critical test grows like
-$w^{-N}$, and the transports of $v$ across the rectangle add a factor
-$\sum_p \binom{N}{p}^2 (b/a)^{N - p}$, with $a$ and $b$ the products of the
-weights on the two diagonals, which grows exponentially; so the test would
-fail $v$. The cells of one critical test then lie in one row or one
-column, and fewer than $\min(m, n)$ such sets leave a cell uncovered. So
-at $\Ffin$ the weights enter through criticality: the count depends on
-which ground pairs have finite positive weights, not on the values of
-these weights.
+$w' f_{cd}$ for some $w' > w$. For~(3), lifts of the weight $\infty$
+remove the points with clauses that are not sums of flows of $E$, probes
+at the pairs of $E$ remove those with four literals or more, and one test
+for each pair bounds its weight. When the components are complete, the
+two halves of the complement of the vectors balanced on every component
+replace the lifts, and one test for each row, or each column, of every
+component, the components side by side, bounds the weights. The lower
+bound counts critical tests, below. So at $\Ffin$ the weights enter
+through criticality: the count depends on which ground pairs have finite
+positive weights, not on the values of these weights.
 
-\paragraph{Conflicts.} For a ground $v$ with $v(\emptyconf) < \infty$
-whose ground relation is not complete bipartite, the same steps give part
-of the answer. Each ground pair with a ground weight in $(0, \infty)$
-needs a test of the basis that is critical there, and no test that
-passes $v$ is critical at two such pairs $(c, d)$ and $(c', d')$, with $c
-\ne c'$ and $d \ne d'$, whose cross pairs $(c, d')$ and $(c', d)$ lie in
-$\gr(v)$. If the four pairs of such a rectangle have finite ground
-weights, the killers for $c$ and for $d$ are critical at none of them,
-and $\tn_{\Ffin}(\cl\eqto{v}) \ge 4$. Rectangles are not the only
-conflicts. Let $\gr(v)$ contain the six pairs $(c_1, d_1)$, $(c_2, d_1)$,
-$(c_2, d_2)$, $(c_3, d_2)$, $(c_3, d_3)$ and $(c_1, d_3)$, a cycle, with
-finite ground weights at the pairs $(c_k, d_k)$. Then no test that passes
-$v$ is critical at these three pairs, by the same argument with the
-transports around the cycle, which add the factor $\sum_p \binom{N}{p}^3
-(b/a)^{N - p}$; yet if $\gr(v)$ is this cycle, no two of the three pairs
-form a rectangle conflict. So the least number of classes without
-rectangle conflicts that cover the pairs with finite positive ground
-weights bounds the number of critical tests from below, and the bound
-need not be reached; whether the two killers always come on top of the
-critical tests, as they do for a rectangle, is open.
+\paragraph{Feasible sets.} Each pair $(i, j)$ of $E$ needs a test of a
+finite test basis that is critical at $(c_i, d_j)$, as $(w_{ij} +
+\epsilon) f_{c_i d_j}$ is not in $\cl\eqto{v}$ for any $\epsilon > 0$.
+Which pairs can share one? In the
+rest of this subsection $v$ is as in
+Theorem~\ref{types:thm-bases-fin}(3), the indices $i$ are its rows and the
+indices $j$ its columns, $N(c_i)$ is the set of the columns $j$ with $(i,
+j) \in E$, and $N(d_j)$ the set of the rows $i$ with $(i, j) \in E$. Let
+$S \subseteq E$ and $(i, j) \in S$. A \emph{row-blocker} of $(i, j)$ in
+$S$ is a pair $(i', j') \in S$ with $i' \ne i$ and $(i', j) \in E$; a
+\emph{column-blocker} is a pair $(i', j') \in S$ with $j' \ne j$ and $(i,
+j') \in E$. The set $S$ is \emph{feasible} when none of its pairs has
+both a row-blocker and a column-blocker in $S$. For $A \subseteq E$, let
+$\mathrm{cov}(A)$ be the least number of feasible sets whose union
+contains $A$, and let
+\begin{leftdisplay}
+R_{ij} &:= E \cap \bigl(N(d_j) \times N(c_i)\bigr), & \mathrm{lb}(E) &:=
+  2 + \max_{(i, j) \in E} \mathrm{cov}(R_{ij}).
+\end{leftdisplay}
+As $(i, j) \in R_{ij}$, $\mathrm{lb}(E) \ge 3$.
+
+\begin{theorem}[Joint criticality]\label{types:thm-joint-critical}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), and $S \subseteq
+E$. Some test that passes $v$ at $\Ffin$ is critical at $(c_i, d_j)$ for
+every $(i, j) \in S$ exactly when $S$ is feasible.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{types:app-bases-other}. For a feasible $S$
+the test is explicit: at one end of each pair of $S$, its row if the pair
+has a row-blocker and its column otherwise, a \emph{fan} $\sum_{l \ge 1}
+l^{-2} w_{ij}^{-l}\, [\sy a^+(c_i)^l]$, or the same with $\sy b^-(d_j)$,
+and clauses $[\sy a^+(c_{i'})]$ and $[\sy b^-(d_{j'})]$ of one literal at
+the other rows and columns of $S$. The converse rests on Theorem
+``Growth''(1) of \compIII: every class of a test that passes $v$ has cycle
+rank at most $1$. The corner series of a critical test then splits into
+the weights of the trees and of the classes with one cycle; at each of
+its critical pairs the test has clauses with unboundedly many literals at
+one end only, its \emph{hub side}; and the trees that hang from the pair
+reach the radius of convergence of these clauses exactly. A row-blocker
+and a column-blocker would let more trees, or a second cycle, into a
+class.
+
+\begin{corollary}[Feasible sets]\label{types:cor-feasible}
+Let $E$ be a finite set of pairs.
+\begin{enumerate}
+\item Every subset of a feasible set is feasible. The minimal sets that
+  are not feasible are the pairs $\{(i, j), (i', j')\}$ with $i \ne i'$, $j
+  \ne j'$ and $(i, j'), (i', j) \in E$, the opposite corners of a
+  rectangle of $E$, and the sets of three pairs, no two of them opposite
+  corners of a rectangle of $E$, one of which has a row-blocker and a
+  column-blocker among the other two. Among the latter are the sets $\{(i,
+  j), (i', j), (i, j')\}$ with $(i', j') \notin E$, and the sets $\{(i_1,
+  j_1), (i_2, j_2), (i_3, j_3)\}$ in three rows and three columns with
+  $(i_2, j_1), (i_3, j_2) \in E$, $(i_1, j_2), (i_2, j_3) \notin E$, and
+  $(i_1, j_3)$ or $(i_3, j_1)$ outside $E$, such as three alternate pairs
+  of a \emph{hexagon} $\{(i_1, j_1), (i_2, j_1), (i_2, j_2), (i_3, j_2),
+  (i_3, j_3), (i_1, j_3)\}$.
+\item A feasible set inside a complete component of $E$ lies in one row
+  or in one column; so a complete component with $m'$ rows and $n'$
+  columns has the cover number $\min(m', n')$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+So no test that passes $v$ is critical at two opposite corners of a
+rectangle of $E$, nor at three alternate pairs of a hexagon in $E$.
+
+\begin{proposition}[A lower bound]\label{types:prop-lower-bound}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), $(i, j) \in E$,
+and $X$ a finite test basis of $\cl\eqto{v}$ at $\Ffin$. Then $X$ holds a
+source killer for $c_i$ and a sink killer for $d_j$, which differ and are
+critical at no pair of $R_{ij}$, and at least $\mathrm{cov}(R_{ij})$ other
+tests that are critical at pairs of $R_{ij}$. So $\tn_{\Ffin}(\cl\eqto{v})
+\ge \mathrm{lb}(E)$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The killer for $c_i$ has clauses $[\sy a^+(c_i)^k]$ whose weights grow
+faster than every exponential in $k$. At a pair $(i', j') \in E$ with
+$(i, j') \in E$ they would meet, through the flows $f_{c_i d_{j'}}$, the
+trees of a hub side $\sy a$, in a class of infinite weight, or the fans
+of a hub side $\sy b$, in a class of cycle rank~$2$. For complete
+components the bound is reached, as $R_{ij}$ is then the component of
+$(i, j)$ (Theorem~\ref{types:thm-bases-fin}(3)). For the small relations
+a search settles most cases.
+
+\begin{proposition}[Small relations]\label{types:prop-small-relations}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with $m, n \le 3$
+and every row and every column meeting $E$. Up to permutations of the
+rows and of the columns there are $35$ such relations $E$. For $29$ of
+them, $\tn_{\Ffin}(\cl\eqto{v}) = \mathrm{lb}(E)$. For the other six, $4
+= \mathrm{lb}(E) \le \tn_{\Ffin}(\cl\eqto{v}) \le 5$: the hexagon, a path,
+two trees and two relations with a rectangle,
+\begin{leftdisplay}
+&\{(1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\},\\
+&\{(1, 1), (1, 2), (1, 3), (2, 2), (3, 1)\}, \qquad \{(1, 1), (1, 3), (2,
+  1), (2, 2), (3, 1)\},\\
+&\{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 1)\},\\
+&\{(1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2)\}.
+\end{leftdisplay}
+For the octagon $\{(1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4,
+4), (1, 4)\}$, with $m = n = 4$, $4 \le \tn_{\Ffin}(\cl\eqto{v}) \le 6$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: feasible_cov.py, upper_bound.py
+
+The proof is in Appendix~\ref{types:app-bases-other}: the lower bounds
+are Proposition~\ref{types:prop-lower-bound}, and the upper bounds come
+from one test of Theorem~\ref{types:thm-joint-critical} for each set of a
+division of $E$ into $\mathrm{cov}(E)$ feasible sets, the two halves, and
+lifts of the pairs inside components that are not in $E$, placed so that
+no chain of flows and lifts closes up or joins two ends of a test; a
+program searches the placements, and the six relations and the octagon
+are where it finds none at $\mathrm{lb}(E)$. The search covers these
+relations only, and only these constructions. In the hexagon,
+$\mathrm{cov}(E) = 3$ while $\mathrm{lb}(E) = 4$.
+
+\begin{proposition}[Tests with bounded clauses]%
+\label{types:prop-bounded-clauses}
+Let $(c, d)$ be a ground pair, $w \in (0, \infty)$, and $x$ a test whose
+ground instances on the coordinates $(\sy a, c)$ and $(\sy b, d)$ have
+boundedly many literals, as when $x$ has finitely many clauses. If $x$
+passes $w f_{cd}$ at $\Ffin$, it passes $(w + \epsilon) f_{cd}$ for some
+$\epsilon > 0$; so $x$ is critical at no ground pair.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proposition}[Finite programmes]\label{types:prop-finite-programmes}
+Let tests be finite programmes.
+\begin{enumerate}
+\item For $v$ as in Theorem~\ref{types:thm-bases-fin}(3), no finite set of
+  finite programmes is a test basis of $\cl\eqto{v}$ at $\Ffin$; when the
+  set of symbols is countable, a countable set of them is.
+\item No set $T$ of finite programmes has $\pol(T) = U_g$ at $\Ffin$, for
+  the set $U_g$ of Section~\ref{types:sec-presentations}.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proofs are in Appendix~\ref{types:app-bases-other}. A test with
+bounded clauses has a polynomial at each pair; Growth keeps its classes to
+trees and single cycles, and at the weight $w$ the implicit function
+theorem continues its corner series beyond $w$. So the critical tests
+that the lower bounds count all have infinitely many clauses; with finite
+programmes, the probes $(w_{ij} + 1/n)^{-1}\, [\sy a^+(c_i), \sy
+b^-(d_j)]$, $n \ge 1$, take their place. And a finite programme meets
+$W g$ in a polynomial in $W$, finite at $W = 2$ when it is at $W = 1$: the
+proof of Theorem~\ref{thm:finite-presentations}(2) at $\Ffin$ needs a test
+with infinitely many clauses.
 
 \begin{theorem}[Test bases at $\Fone$ and $\Fe$]\label{types:thm-bases-one}
 Let $v$ be a finite flat point of $R$ with $s := v(\emptyconf) < 1$.
@@ -1641,10 +1795,13 @@ complete are finitely many, each with finitely many classes of twins, if
 it has one; the number of tests then counts facets of cones. At the other
 foci the count changes with the focus, for the same point. At $\Ffin$ and
 $\FGoI$ every ground pair with a finite positive weight needs a test that
-is critical at that weight, and in a complete bipartite relation no test
-is critical at two pairs in different rows and different columns, so the
-relation takes as many tests as its shorter side, and two more, whatever
-the weights; at $\Fone$ and $\Fe$ one such pair takes two tests. And
+is critical at that weight. At $\Ffin$ only tests with infinitely many
+clauses are critical, and the sets of pairs at which one test is critical
+are exactly the feasible sets; in a complete bipartite relation these lie
+in one row or one column, so the relation takes as many tests as its
+shorter side, and two more, whatever the weights; at $\Fone$ and $\Fe$
+one such pair takes
+two tests. And
 some closed predicates with finite test bases need a test with infinitely
 many clauses in each of them. Where the wire is closed,
 the tests that single out the proofs factor through it, even at $\Fe$,
