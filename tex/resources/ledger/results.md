@@ -99,25 +99,25 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-080](#res-080) | Lemma 7.10 | Marked contexts | by hand |  | [sections/s7-fragments.tex:512](../sections/s7-fragments.tex#L512) |
 | [RES-081](#res-081) | Lemma 7.11 | Codings | by hand |  | [sections/s7-fragments.tex:622](../sections/s7-fragments.tex#L622) |
 | [RES-082](#res-082) | Theorem 7.12 | Decidable fragments | by hand |  | [sections/s7-fragments.tex:737](../sections/s7-fragments.tex#L737) |
-| [RES-083](#res-083) | Proposition 7.13 | Contraction | by hand |  | [sections/s7-fragments.tex:850](../sections/s7-fragments.tex#L850) |
-| [RES-084](#res-084) | Proposition 7.14 | Rounds | by hand |  | [sections/s7-fragments.tex:885](../sections/s7-fragments.tex#L885) |
-| [RES-120](#res-120) | Proposition 7.15 | Cycle rank one | by hand |  | [sections/s7-fragments.tex:914](../sections/s7-fragments.tex#L914) |
-| [RES-121](#res-121) | Proposition 7.16 | Repeating one context | by hand |  | [sections/s7-fragments.tex:964](../sections/s7-fragments.tex#L964) |
-| [RES-085](#res-085) | Theorem 7.17 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1010](../sections/s7-fragments.tex#L1010) |
+| [RES-083](#res-083) | Proposition 7.13 | Contraction | by hand |  | [sections/s7-fragments.tex:856](../sections/s7-fragments.tex#L856) |
+| [RES-084](#res-084) | Proposition 7.14 | Rounds | by hand |  | [sections/s7-fragments.tex:891](../sections/s7-fragments.tex#L891) |
+| [RES-120](#res-120) | Proposition 7.15 | Cycle rank one | by hand |  | [sections/s7-fragments.tex:920](../sections/s7-fragments.tex#L920) |
+| [RES-121](#res-121) | Proposition 7.16 | Repeating one context | by hand |  | [sections/s7-fragments.tex:972](../sections/s7-fragments.tex#L972) |
+| [RES-085](#res-085) | Theorem 7.17 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:1022](../sections/s7-fragments.tex#L1022) |
 | [RES-086](#res-086) | Definition 8.1 | Test bases |  |  | [sections/s8-types.tex:58](../sections/s8-types.tex#L58) |
 | [RES-087](#res-087) | Lemma 8.2 |  | by hand |  | [sections/s8-types.tex:100](../sections/s8-types.tex#L100) |
 | [RES-088](#res-088) | Lemma 8.3 |  | by hand |  | [sections/s8-types.tex:135](../sections/s8-types.tex#L135) |
 | [RES-089](#res-089) | Theorem 8.4 | Infinite test bases | by hand |  | [sections/s8-types.tex:182](../sections/s8-types.tex#L182) |
 | [RES-090](#res-090) | Proposition 8.5 | Tensors | by hand |  | [sections/s8-types.tex:278](../sections/s8-types.tex#L278) |
 | [RES-091](#res-091) | Theorem 8.6 | Finite presentations under tensor | by hand |  | [sections/s8-types.tex:421](../sections/s8-types.tex#L421) |
-| [RES-092](#res-092) | Lemma 8.7 | Balancing | by hand |  | [sections/s8-types.tex:471](../sections/s8-types.tex#L471) |
-| [RES-093](#res-093) | Lemma 8.8 |  | by hand |  | [sections/s8-types.tex:515](../sections/s8-types.tex#L515) |
-| [RES-119](#res-119) | Proposition 8.9 | Dual atoms | by hand |  | [sections/s8-types.tex:671](../sections/s8-types.tex#L671) |
-| [RES-094](#res-094) | Theorem 8.10 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:748](../sections/s8-types.tex#L748) |
-| [RES-095](#res-095) | Lemma 8.11 |  | by hand |  | [sections/s8-types.tex:804](../sections/s8-types.tex#L804) |
-| [RES-096](#res-096) | Theorem 8.12 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:825](../sections/s8-types.tex#L825) |
-| [RES-097](#res-097) | Proposition 8.13 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:889](../sections/s8-types.tex#L889) |
-| [RES-098](#res-098) | Theorem 8.14 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1059](../sections/s8-types.tex#L1059) |
+| [RES-092](#res-092) | Lemma 8.7 | Balancing | by hand |  | [sections/s8-types.tex:472](../sections/s8-types.tex#L472) |
+| [RES-093](#res-093) | Lemma 8.8 |  | by hand |  | [sections/s8-types.tex:516](../sections/s8-types.tex#L516) |
+| [RES-119](#res-119) | Proposition 8.9 | Dual atoms | by hand |  | [sections/s8-types.tex:673](../sections/s8-types.tex#L673) |
+| [RES-094](#res-094) | Theorem 8.10 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:750](../sections/s8-types.tex#L750) |
+| [RES-095](#res-095) | Lemma 8.11 |  | by hand |  | [sections/s8-types.tex:806](../sections/s8-types.tex#L806) |
+| [RES-096](#res-096) | Theorem 8.12 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:827](../sections/s8-types.tex#L827) |
+| [RES-097](#res-097) | Proposition 8.13 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:891](../sections/s8-types.tex#L891) |
+| [RES-098](#res-098) | Theorem 8.14 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1061](../sections/s8-types.tex#L1061) |
 | [RES-125](#res-125) | Lemma A.1 | Cut | by hand |  | [sections/app-proofs-focus.tex:461](../sections/app-proofs-focus.tex#L461) |
 | [RES-126](#res-126) | Lemma A.2 | Swap | by hand |  | [sections/app-proofs-focus.tex:508](../sections/app-proofs-focus.tex#L508) |
 | [RES-127](#res-127) | Lemma A.3 | Trees | by hand |  | [sections/app-proofs-focus.tex:528](../sections/app-proofs-focus.tex#L528) |
@@ -2591,11 +2591,11 @@ the fresh variables of the contexts.
 <a id="res-082"></a>
 
 - Label `thm:fragments`; [sections/s7-fragments.tex:737–746](../sections/s7-fragments.tex#L737); Section 7.7 (The decidable fragments).
-- Proofs: [sections/app-proofs-fragments.tex:433–469](../sections/app-proofs-fragments.tex#L433), [sections/app-proofs-fragments.tex:478–502](../sections/app-proofs-fragments.tex#L478), [sections/app-proofs-fragments.tex:504–531](../sections/app-proofs-fragments.tex#L504), [sections/app-proofs-fragments.tex:614–653](../sections/app-proofs-fragments.tex#L614), [sections/app-proofs-fragments.tex:659–736](../sections/app-proofs-fragments.tex#L659), [sections/app-proofs-fragments.tex:742–800](../sections/app-proofs-fragments.tex#L742), [sections/app-proofs-fragments.tex:845–893](../sections/app-proofs-fragments.tex#L845), [sections/app-proofs-fragments.tex:899–980](../sections/app-proofs-fragments.tex#L899), [sections/app-proofs-fragments.tex:1005–1013](../sections/app-proofs-fragments.tex#L1005), [sections/app-proofs-fragments.tex:1345–1382](../sections/app-proofs-fragments.tex#L1345).
+- Proofs: [sections/app-proofs-fragments.tex:433–469](../sections/app-proofs-fragments.tex#L433), [sections/app-proofs-fragments.tex:478–502](../sections/app-proofs-fragments.tex#L478), [sections/app-proofs-fragments.tex:504–531](../sections/app-proofs-fragments.tex#L504), [sections/app-proofs-fragments.tex:614–653](../sections/app-proofs-fragments.tex#L614), [sections/app-proofs-fragments.tex:659–736](../sections/app-proofs-fragments.tex#L659), [sections/app-proofs-fragments.tex:742–800](../sections/app-proofs-fragments.tex#L742), [sections/app-proofs-fragments.tex:845–893](../sections/app-proofs-fragments.tex#L845), [sections/app-proofs-fragments.tex:899–980](../sections/app-proofs-fragments.tex#L899), [sections/app-proofs-fragments.tex:1005–1013](../sections/app-proofs-fragments.tex#L1005), [sections/app-proofs-fragments.tex:1345–1383](../sections/app-proofs-fragments.tex#L1345).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
 - Cites: [Lemma A.22](#res-115), [Lemma 7.7](#res-077), [Lemma A.21](#res-114), [Proposition 7.9](#res-079), [Proposition 7.4](#res-074), [Proposition 7.5](#res-075), [Lemma A.23](#res-116), [Lemma 7.10](#res-080), [Lemma 7.1](#res-071), [Lemma A.24](#res-117), [Proposition 7.15](#res-120).
 - Cites sections: `frag:app-factor`.
-- Fingerprint `3bb54bb13377f06d`, proofs `b9040d239bfb512a`.
+- Fingerprint `3bb54bb13377f06d`, proofs `fd641f9e4cb56395`.
 
 ```latex
 Let $P$ be a finite programme over the infinite set of symbols of
@@ -2612,7 +2612,7 @@ rounds, for each given $k$.
 
 <a id="res-083"></a>
 
-- Label `frag:prop-contraction`; [sections/s7-fragments.tex:850–871](../sections/s7-fragments.tex#L850); Section 7.8 (Reductions).
+- Label `frag:prop-contraction`; [sections/s7-fragments.tex:856–877](../sections/s7-fragments.tex#L856); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1019–1086](../sections/app-proofs-fragments.tex#L1019).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_gadgets.py, check_H_marked.py
 - Cites: [Proposition 7.5](#res-075), [Lemma A.21](#res-114), [Lemma A.22](#res-115).
@@ -2645,7 +2645,7 @@ an inner partner set.
 
 <a id="res-084"></a>
 
-- Label `frag:prop-rounds`; [sections/s7-fragments.tex:885–892](../sections/s7-fragments.tex#L885); Section 7.8 (Reductions).
+- Label `frag:prop-rounds`; [sections/s7-fragments.tex:891–898](../sections/s7-fragments.tex#L891); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1088–1103](../sections/app-proofs-fragments.tex#L1088).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.24](#res-117).
@@ -2664,7 +2664,7 @@ some number of rounds.
 
 <a id="res-120"></a>
 
-- Label `frag:prop-cycle-rank`; [sections/s7-fragments.tex:914–932](../sections/s7-fragments.tex#L914); Section 7.8 (Reductions).
+- Label `frag:prop-cycle-rank`; [sections/s7-fragments.tex:920–938](../sections/s7-fragments.tex#L920); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1174–1274](../sections/app-proofs-fragments.tex#L1174).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.5](#res-075).
@@ -2696,7 +2696,7 @@ Let $P$ be a finite programme over the infinite set of symbols of
 
 <a id="res-121"></a>
 
-- Label `frag:prop-repeat`; [sections/s7-fragments.tex:964–971](../sections/s7-fragments.tex#L964); Section 7.8 (Reductions).
+- Label `frag:prop-repeat`; [sections/s7-fragments.tex:972–979](../sections/s7-fragments.tex#L972); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:1276–1343](../sections/app-proofs-fragments.tex#L1276).
 - Status: by hand, proof in the paper
 - Fingerprint `dfba399d0a3a0458`, proofs `32caa3263b969ec6`.
@@ -2714,8 +2714,8 @@ Such $n_0$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.
 
 <a id="res-085"></a>
 
-- Label `frag:thm-limits`; [sections/s7-fragments.tex:1010–1037](../sections/s7-fragments.tex#L1010); Section 7.9 (Limits).
-- Proofs: [sections/app-proofs-fragments.tex:1388–1423](../sections/app-proofs-fragments.tex#L1388), [sections/app-proofs-fragments.tex:1425–1444](../sections/app-proofs-fragments.tex#L1425), [sections/app-proofs-fragments.tex:1446–1484](../sections/app-proofs-fragments.tex#L1446), [sections/app-proofs-fragments.tex:1486–1514](../sections/app-proofs-fragments.tex#L1486).
+- Label `frag:thm-limits`; [sections/s7-fragments.tex:1022–1049](../sections/s7-fragments.tex#L1022); Section 7.9 (Limits).
+- Proofs: [sections/app-proofs-fragments.tex:1389–1424](../sections/app-proofs-fragments.tex#L1389), [sections/app-proofs-fragments.tex:1426–1445](../sections/app-proofs-fragments.tex#L1426), [sections/app-proofs-fragments.tex:1447–1485](../sections/app-proofs-fragments.tex#L1447), [sections/app-proofs-fragments.tex:1487–1515](../sections/app-proofs-fragments.tex#L1487).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py
 - Cites: [Lemma 7.11](#res-081), [Lemma 7.8](#res-078), [Proposition 7.4](#res-074).
 - Fingerprint `af4c9a6a870e0ea6`, proofs `3a6980f9a69b6e36`.
@@ -2869,10 +2869,10 @@ a$ and $\sy b$ at its two leaves, stand for the \tgt\ type $\ival{W}{W}$.
 
 <a id="res-091"></a>
 
-- Label `thm:finite-presentations`; [sections/s8-types.tex:421–443](../sections/s8-types.tex#L421); Section 8.4 (Finite presentations under tensor).
+- Label `thm:finite-presentations`; [sections/s8-types.tex:421–444](../sections/s8-types.tex#L421); Section 8.4 (Finite presentations under tensor).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.4](#res-089).
-- Fingerprint `d46cc3e89f050a77`.
+- Fingerprint `bd37b528751ac0d0`.
 
 ```latex
 Work as in Theorem~\ref{thm:infinite-bases}, and let $R$ and $S$ be
@@ -2883,7 +2883,8 @@ disjoint interfaces.
   \begin{leftdisplay}
   \tn_{\Fset}(U \tp V) &\le mn + m + n,
   \end{leftdisplay}
-  and for all $m, n \ge 1$ some such $U$ and $V$ have $\tn_{\Fset}(U \tp
+  and for all $m, n \ge 1$, with $R = \{\sy a\}$ and $S = \{\sy b\}$,
+  both with the sign $+$, some such $U$ and $V$ have $\tn_{\Fset}(U \tp
   V) = mn + m + n$. So the finitely presented \tgt\ types form a full
   subcategory of $\Tight$ that contains the units and is closed under the
   tensor, the dual and the par; it is $*$-autonomous, with the structure
@@ -2901,8 +2902,8 @@ disjoint interfaces.
 
 <a id="res-092"></a>
 
-- Label `types:lem-balancing`; [sections/s8-types.tex:471–479](../sections/s8-types.tex#L471); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/s8-types.tex:482–509](../sections/s8-types.tex#L482).
+- Label `types:lem-balancing`; [sections/s8-types.tex:472–480](../sections/s8-types.tex#L472); Section 8.4 (Finite presentations under tensor).
+- Proofs: [sections/s8-types.tex:483–510](../sections/s8-types.tex#L483).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 8.8](#res-093), [Theorem 8.12](#res-096).
 - Fingerprint `fcaeda0be77265c9`, proofs `29e757c8748a8dca`.
@@ -2921,8 +2922,8 @@ Let $p$ be a point and $x$ a test of $R$, with weights in $[0, \infty]$.
 
 <a id="res-093"></a>
 
-- Label `types:lem-verdict`; [sections/s8-types.tex:515–520](../sections/s8-types.tex#L515); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/s8-types.tex:523–533](../sections/s8-types.tex#L523).
+- Label `types:lem-verdict`; [sections/s8-types.tex:516–521](../sections/s8-types.tex#L516); Section 8.4 (Finite presentations under tensor).
+- Proofs: [sections/s8-types.tex:524–534](../sections/s8-types.tex#L524).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.7](#res-092).
 - Cited by: [Lemma 8.11](#res-095), [Theorem 8.12](#res-096), [Proposition 8.13](#res-097), [Lemma A.25](#res-118).
@@ -2939,7 +2940,7 @@ $p(\emptyconf) > 0$, or $x(\emptyconf) > 0$, or $C(p) \cap C(x) \ne
 
 <a id="res-119"></a>
 
-- Label `types:prop-dual-atoms`; [sections/s8-types.tex:671–679](../sections/s8-types.tex#L671); Section 8.4 (Finite presentations under tensor).
+- Label `types:prop-dual-atoms`; [sections/s8-types.tex:673–681](../sections/s8-types.tex#L673); Section 8.4 (Finite presentations under tensor).
 - Status: by hand, proof in the paper
 - Fingerprint `8f7e547ce8ee6c97`.
 
@@ -2957,7 +2958,7 @@ exactly when no atom occurs dualised in it.
 
 <a id="res-094"></a>
 
-- Label `types:order-fset`; [sections/s8-types.tex:748–767](../sections/s8-types.tex#L748); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
+- Label `types:order-fset`; [sections/s8-types.tex:750–769](../sections/s8-types.tex#L750); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
 - Status: by hand, proof in the paper
 - Cites sections: `sec:focus`.
 - Cited by: [Lemma 8.11](#res-095), [Theorem 8.12](#res-096), [Proposition 8.13](#res-097).
@@ -2988,8 +2989,8 @@ C(u) &\subseteq C(v), \qquad D(u) \subseteq D(v), \qquad \text{and either
 
 <a id="res-095"></a>
 
-- Label `types:lem-pairwise`; [sections/s8-types.tex:804–809](../sections/s8-types.tex#L804); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:812–823](../sections/s8-types.tex#L812).
+- Label `types:lem-pairwise`; [sections/s8-types.tex:806–811](../sections/s8-types.tex#L806); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:814–825](../sections/s8-types.tex#L814).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.10](#res-094), [Lemma 8.8](#res-093).
 - Fingerprint `a0d28349501503ad`, proofs `a0731f69cebd7bc8`.
@@ -3005,8 +3006,8 @@ $\tn_{\Fset}(\cl\eqto{v}) \ge m$.
 
 <a id="res-096"></a>
 
-- Label `types:thm-bases-fset`; [sections/s8-types.tex:825–844](../sections/s8-types.tex#L825); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:847–865](../sections/s8-types.tex#L847).
+- Label `types:thm-bases-fset`; [sections/s8-types.tex:827–846](../sections/s8-types.tex#L827); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:849–867](../sections/s8-types.tex#L849).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.8](#res-093), [Lemma 8.7](#res-092), [Theorem 8.10](#res-094).
 - Cites sections: `sec:focus`.
@@ -3037,8 +3038,8 @@ Section~\ref{sec:focus}.
 
 <a id="res-097"></a>
 
-- Label `types:prop-operations`; [sections/s8-types.tex:889–918](../sections/s8-types.tex#L889); Section 8.7 (Operations on principal predicates).
-- Proofs: [sections/s8-types.tex:921–945](../sections/s8-types.tex#L921).
+- Label `types:prop-operations`; [sections/s8-types.tex:891–920](../sections/s8-types.tex#L891); Section 8.7 (Operations on principal predicates).
+- Proofs: [sections/s8-types.tex:923–947](../sections/s8-types.tex#L923).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.10](#res-094), [Lemma 8.8](#res-093).
 - Cites sections: `sec:focus`, `types:app-operations`.
@@ -3078,7 +3079,7 @@ Fix one of the five foci.
 
 <a id="res-098"></a>
 
-- Label `types:undecidable-equality`; [sections/s8-types.tex:1059–1080](../sections/s8-types.tex#L1059); Section 8.9 (Undecidable point equality).
+- Label `types:undecidable-equality`; [sections/s8-types.tex:1061–1082](../sections/s8-types.tex#L1061); Section 8.9 (Undecidable point equality).
 - Status: by hand, proof in the paper
 - Fingerprint `97d9d280f6dac78a`.
 

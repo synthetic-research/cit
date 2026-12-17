@@ -793,9 +793,15 @@ elements of Thompson's group $V$, and a theorem of R\"over explains the
 finiteness that the proof of row 9 obtains directly
 (Appendix~\ref{frag:app-tables}).
 
-Row 10 asks nothing of the arguments, of the unifiers of partners, or of
-the variables of an index. It contains every programme in which one index
-has two positions on $R$, $r$ and $r'$, and every other index at most one:
+Row 10 puts no condition on the shapes of the arguments, on the unifiers
+of partners or on the variables of an index; the arguments enter only
+through the partner relation, which gives the edges of the step graph.
+The indices $[\sy a^-(y), \sy a^+(y)]$ and $[\sy a^-(y), \sy a^+(y')]$
+give loops and a cycle of two steps through two of them, so a programme
+with both lies outside row 10, while the steps of $[\sy a^-(\sy c), \sy
+a^+(\sy c)]$ and $[\sy a^-(\sy d), \sy a^+(\sy d)]$ have only loops. Row
+10 contains every programme in which one index has two positions on $R$,
+$r$ and $r'$, and every other index at most one:
 the steps $(r, r')$ and $(r', r)$ are not joined, as no position is its own
 partner, and each has a loop exactly when $r' \dual r$. So it contains the
 setting of one clause with two literals on $R$ recalled at the start of
@@ -934,14 +940,16 @@ Let $P$ be a finite programme over the infinite set of symbols of
 
 The proof (Appendix~\ref{frag:app-cycle-rank}) roots a tree matching and
 calls the \emph{key} of an instance other than the root the position at
-which it is linked to its parent. Below an instance $\gamma$, take an
-instance $\gamma'$ with the key of $\gamma$ and none below it. The
+which it is linked to its parent. In the subtree of an instance
+$\gamma$, take an instance $\gamma'$ with the key of $\gamma$ and none
+strictly below it. The subtrees of the children of $\gamma'$ have fewer
+keys. If $\gamma'$ is $\gamma$, the subtree of $\gamma$ is solved from
+them by one unification of terms of bounded height. Otherwise, the
 subtree of $\gamma$ without that of $\gamma'$ is a context, however large
 it is, and its closing has a ground unifier within height $D$; so, under a
 principal unifier of the context, all its arguments have height at most
-$D$. The subtree of $\gamma$ is then solved from the subtrees of the
-children of $\gamma'$, which have fewer keys, by two unifications of terms
-of bounded height. An induction on the number of
+$D$, and the subtree of $\gamma$ is solved from the subtrees of the
+children of $\gamma'$ by two unifications of terms of bounded height. An induction on the number of
 keys, at most $\lvert\pos\rvert$, bounds the least heights of all tree
 matchings, and Proposition~\ref{frag:prop-fixed-height}(1) gives
 $\Hd{d}$. So whether (H) implies $\UH$ depends only on the connected
@@ -978,8 +986,12 @@ arguments of $n$ copies in a row have height at most the least height of
 the closing, and their symbols occur in $C$: the pair of the arguments at
 the two ends lies in a finite set, and passes from $n$ copies to $n + 1$
 by a fixed rule, so it is ultimately periodic. Whether $G_n$ is
-solvable, and the heights of its arguments under a principal unifier, are
-read off these pairs by unification (Appendix~\ref{frag:app-cycle-rank}).
+solvable is read off the pair of $n$ copies by unification with $A$ and
+$B$. The heights of its arguments under a principal unifier are not read
+off that pair alone: they come from the pairs of the copies before and
+after each cut between two copies, which lie in finite sets too, and from
+unifications with the copy between them
+(Appendix~\ref{frag:app-cycle-rank}).
 Under (H) every closing is solvable. So a programme that satisfies (H) and
 violates $\UH$ has connected matchings of cycle rank $1$ with unbounded
 least heights (Proposition~\ref{frag:prop-cycle-rank}), but no context,
@@ -1097,8 +1109,8 @@ handles indices whose arguments have the same variables (row 9); unifiers
 that bind a variable to any other term, with one variable and symbols
 among its leaves or with several variables, and arguments of one index
 with different sets of variables, are beyond these proofs, except in row
-10, which asks nothing of the arguments, but allows an index at most two
-positions on $R$ and keeps the cycles of steps apart.
+10, which puts no condition on the shapes of the arguments, but allows an
+index at most two positions on $R$ and keeps the cycles of steps apart.
 
 Sections~\ref{sec:deciding} and~\ref{sec:fragments} priced single verdicts
 and the hypothesis under which they are computed. A type is fixed by many

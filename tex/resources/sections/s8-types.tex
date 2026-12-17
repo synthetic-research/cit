@@ -428,7 +428,8 @@ disjoint interfaces.
   \begin{leftdisplay}
   \tn_{\Fset}(U \tp V) &\le mn + m + n,
   \end{leftdisplay}
-  and for all $m, n \ge 1$ some such $U$ and $V$ have $\tn_{\Fset}(U \tp
+  and for all $m, n \ge 1$, with $R = \{\sy a\}$ and $S = \{\sy b\}$,
+  both with the sign $+$, some such $U$ and $V$ have $\tn_{\Fset}(U \tp
   V) = mn + m + n$. So the finitely presented \tgt\ types form a full
   subcategory of $\Tight$ that contains the units and is closed under the
   tensor, the dual and the par; it is $*$-autonomous, with the structure
@@ -605,9 +606,10 @@ and $(\sy b, d_j)$, and $K_{ij}$ for the cone of the vectors $\lambda e_i
 the tensor has an empty cone $D$: a vector of it would make the test fail
 a sum of a point of $U$ and a point of $V$, each made of $\emptyconf$ and
 at most one clause without plain terms. Its cone $C$ lies in the union of
-the cones $K_{ij}$: a vector $\zeta$ of $C$ outside them would make the
-test fail the point made of $\emptyconf$ and one marked clause with the
-count vector $\zeta$, which passes every $x_i$, $y_j$ and $M_{ij}$. So
+the cones $K_{ij}$: a vector $\zeta$ of $C$ outside them, which a
+positive integral multiple makes integral, still in $C$ and outside the
+cones $K_{ij}$, would make the test fail the point made of $\emptyconf$
+and one marked clause with the count vector $\zeta$, which passes every $x_i$, $y_j$ and $M_{ij}$. So
 $C$ lies in one cone $K_{ij}$, as a sum of two vectors with nonzero
 entries at two different coordinates $(\sy a, c_i)$, or at two different
 coordinates $(\sy b, d_j)$, lies in none of them. The points $\emptyconf

@@ -3086,7 +3086,7 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 1345,
-     "end_line": 1382
+     "end_line": 1383
     }
    ],
    "cites": [
@@ -3107,7 +3107,7 @@
    ],
    "cited_by": [],
    "fingerprint": "3bb54bb13377f06d",
-   "proof_fingerprint": "b9040d239bfb512a",
+   "proof_fingerprint": "fd641f9e4cb56395",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to\n$7$, $9$ and $10$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
@@ -3119,8 +3119,8 @@
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 850,
-   "end_line": 871,
+   "line": 856,
+   "end_line": 877,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3153,8 +3153,8 @@
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 885,
-   "end_line": 892,
+   "line": 891,
+   "end_line": 898,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3185,8 +3185,8 @@
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 914,
-   "end_line": 932,
+   "line": 920,
+   "end_line": 938,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3221,8 +3221,8 @@
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 964,
-   "end_line": 971,
+   "line": 972,
+   "end_line": 979,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3251,8 +3251,8 @@
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 1010,
-   "end_line": 1037,
+   "line": 1022,
+   "end_line": 1049,
    "section": "7.9",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -3261,23 +3261,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1388,
-     "end_line": 1423
+     "line": 1389,
+     "end_line": 1424
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1425,
-     "end_line": 1444
+     "line": 1426,
+     "end_line": 1445
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1446,
-     "end_line": 1484
+     "line": 1447,
+     "end_line": 1485
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1486,
-     "end_line": 1514
+     "line": 1487,
+     "end_line": 1515
     }
    ],
    "cites": [
@@ -3441,7 +3441,7 @@
    "label": "thm:finite-presentations",
    "file": "sections/s8-types.tex",
    "line": 421,
-   "end_line": 443,
+   "end_line": 444,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3453,9 +3453,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "d46cc3e89f050a77",
+   "fingerprint": "bd37b528751ac0d0",
    "proof_fingerprint": null,
-   "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$ some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At $\\Ffin$ and $\\FGoI$, the points of\n  both types have literals; at $\\Fone$ and $\\Fe$, those of the second\n  have none.\n\\end{enumerate}",
+   "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$, with $R = \\{\\sy a\\}$ and $S = \\{\\sy b\\}$,\n  both with the sign $+$, some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At $\\Ffin$ and $\\FGoI$, the points of\n  both types have literals; at $\\Fone$ and $\\Fe$, those of the second\n  have none.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3466,8 +3466,8 @@
    "title": "Balancing",
    "label": "types:lem-balancing",
    "file": "sections/s8-types.tex",
-   "line": 471,
-   "end_line": 479,
+   "line": 472,
+   "end_line": 480,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3476,8 +3476,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 482,
-     "end_line": 509
+     "line": 483,
+     "end_line": 510
     }
    ],
    "cites": [],
@@ -3499,8 +3499,8 @@
    "title": null,
    "label": "types:lem-verdict",
    "file": "sections/s8-types.tex",
-   "line": 515,
-   "end_line": 520,
+   "line": 516,
+   "end_line": 521,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3509,8 +3509,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 523,
-     "end_line": 533
+     "line": 524,
+     "end_line": 534
     }
    ],
    "cites": [
@@ -3536,8 +3536,8 @@
    "title": "Dual atoms",
    "label": "types:prop-dual-atoms",
    "file": "sections/s8-types.tex",
-   "line": 671,
-   "end_line": 679,
+   "line": 673,
+   "end_line": 681,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3560,8 +3560,8 @@
    "title": "The order at $\\Fset$",
    "label": "types:order-fset",
    "file": "sections/s8-types.tex",
-   "line": 748,
-   "end_line": 767,
+   "line": 750,
+   "end_line": 769,
    "section": "8.5",
    "section_title": "The order at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3590,8 +3590,8 @@
    "title": null,
    "label": "types:lem-pairwise",
    "file": "sections/s8-types.tex",
-   "line": 804,
-   "end_line": 809,
+   "line": 806,
+   "end_line": 811,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3600,8 +3600,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 812,
-     "end_line": 823
+     "line": 814,
+     "end_line": 825
     }
    ],
    "cites": [
@@ -3623,8 +3623,8 @@
    "title": "Test bases at $\\Fset$",
    "label": "types:thm-bases-fset",
    "file": "sections/s8-types.tex",
-   "line": 825,
-   "end_line": 844,
+   "line": 827,
+   "end_line": 846,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3633,8 +3633,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 847,
-     "end_line": 865
+     "line": 849,
+     "end_line": 867
     }
    ],
    "cites": [
@@ -3659,8 +3659,8 @@
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 889,
-   "end_line": 918,
+   "line": 891,
+   "end_line": 920,
    "section": "8.7",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -3669,8 +3669,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 921,
-     "end_line": 945
+     "line": 923,
+     "end_line": 947
     }
    ],
    "cites": [
@@ -3695,8 +3695,8 @@
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1059,
-   "end_line": 1080,
+   "line": 1061,
+   "end_line": 1082,
    "section": "8.9",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
