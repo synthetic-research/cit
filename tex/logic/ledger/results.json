@@ -4920,8 +4920,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 1644,
-   "end_line": 1678,
+   "line": 1647,
+   "end_line": 1681,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -4946,8 +4946,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 1717,
-   "end_line": 1721,
+   "line": 1720,
+   "end_line": 1724,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -4970,8 +4970,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 1751,
-   "end_line": 1766,
+   "line": 1754,
+   "end_line": 1769,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -4980,8 +4980,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1769,
-     "end_line": 1791
+     "line": 1772,
+     "end_line": 1794
     }
    ],
    "cites": [

@@ -134,9 +134,9 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-129](#log-129) | Theorem 7.32 | Biproducts after splitting | by hand |  | [sections/s7-copying.tex:1455](../sections/s7-copying.tex#L1455) |
 | [LOG-130](#log-130) | Proposition 7.33 | Distinct additives | by hand |  | [sections/s7-copying.tex:1509](../sections/s7-copying.tex#L1509) |
 | [LOG-131](#log-131) | Remark 7.34 | The foci along the exponential | by hand |  | [sections/s7-copying.tex:1561](../sections/s7-copying.tex#L1561) |
-| [LOG-132](#log-132) | Theorem 7.35 | A Lafont category | by hand |  | [sections/s7-copying.tex:1644](../sections/s7-copying.tex#L1644) |
-| [LOG-133](#log-133) | Proposition 7.36 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:1717](../sections/s7-copying.tex#L1717) |
-| [LOG-134](#log-134) | Proposition 7.37 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:1751](../sections/s7-copying.tex#L1751) |
+| [LOG-132](#log-132) | Theorem 7.35 | A Lafont category | by hand |  | [sections/s7-copying.tex:1647](../sections/s7-copying.tex#L1647) |
+| [LOG-133](#log-133) | Proposition 7.36 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:1720](../sections/s7-copying.tex#L1720) |
+| [LOG-134](#log-134) | Proposition 7.37 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:1754](../sections/s7-copying.tex#L1754) |
 | [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:426](../sections/s8-scope.tex#L426) |
 | [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:469](../sections/s8-scope.tex#L469) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:112](../sections/app-proofs-interfaces.tex#L112) |
@@ -3498,7 +3498,7 @@ in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 
 <a id="log-132"></a>
 
-- Label `copying:thm-lafont`; [sections/s7-copying.tex:1644–1678](../sections/s7-copying.tex#L1644); Section 7.8 (Products and cofree comonoids after exponentiation).
+- Label `copying:thm-lafont`; [sections/s7-copying.tex:1647–1681](../sections/s7-copying.tex#L1647); Section 7.8 (Products and cofree comonoids after exponentiation).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097).
 - Fingerprint `7f95a353899d2364`.
@@ -3543,7 +3543,7 @@ in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 
 <a id="log-133"></a>
 
-- Label `copying:prop-cfg-lafont`; [sections/s7-copying.tex:1717–1721](../sections/s7-copying.tex#L1717); Section 7.8 (Products and cofree comonoids after exponentiation).
+- Label `copying:prop-cfg-lafont`; [sections/s7-copying.tex:1720–1724](../sections/s7-copying.tex#L1720); Section 7.8 (Products and cofree comonoids after exponentiation).
 - Status: by hand, proof in the paper
 - Fingerprint `ac16f4df1cca240e`.
 
@@ -3557,8 +3557,8 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-134"></a>
 
-- Label `copying:prop-infinite`; [sections/s7-copying.tex:1751–1766](../sections/s7-copying.tex#L1751); Section 7.8 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/s7-copying.tex:1769–1791](../sections/s7-copying.tex#L1769).
+- Label `copying:prop-infinite`; [sections/s7-copying.tex:1754–1769](../sections/s7-copying.tex#L1754); Section 7.8 (Products and cofree comonoids after exponentiation).
+- Proofs: [sections/s7-copying.tex:1772–1794](../sections/s7-copying.tex#L1772).
 - Status: by hand, proof in the paper
 - Cites: [Example 2.9](#log-009), [Theorem 7.30](#log-127), [Lemma 2.13](#log-013), [Lemma 7.29](#log-126).
 - Fingerprint `5417cbda24ff7a88`, proofs `c500512090802191`.
