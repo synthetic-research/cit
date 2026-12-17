@@ -10,7 +10,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 The last step of the proofs of Paper II (Algebra) at main 02a3ca34, Proposition 7.16 (ALG-111),
 *The determinant is forced*, and of Paper II (Algebra), Proposition 7.17 (ALG-122), *Measurements
-of any sign*, in PR #696 at 085ecefe: on `k` edges of weight `x / k`, merging gives
+of any sign*, at 3944f494: on `k` edges of weight `x / k`, merging gives
 `m(x) = ∑_{n ≥ 1} M_k(n) m((x / k) ^ n)`, and Tannery's theorem passes the limit `k → ∞` under
 the sum (`Words.eq_neg_log_smul`). The limit of the term of `n` uses `n M_k(n) / k ^ n → 1`
 (`Words.tendsto_cycleCount_ratio`), from the bounds `k ^ n - n k ^ (n / 2) ≤ n M_k(n) ≤ k ^ n`
@@ -121,8 +121,8 @@ theorem hasSum_pow_div_nat {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
   simpa [Nat.cast_add_one] using h
 
 /-- The logarithm, the last step of the proofs of Paper II (Algebra) at main 02a3ca34,
-Proposition 7.16 (ALG-111), and of Paper II (Algebra), Proposition 7.17 (ALG-122), in PR #696
-at 085ecefe: Tannery's theorem passes the limit `k → ∞` under the sum of the identity of `k`
+Proposition 7.16 (ALG-111), and of Paper II (Algebra), Proposition 7.17 (ALG-122),
+at 3944f494: Tannery's theorem passes the limit `k → ∞` under the sum of the identity of `k`
 edges of weight `x / k`. Here `m` has values in a real Banach space, the identity is assumed
 only for infinitely many `k`, and the bound and the derivative at `0` only near `0`. -/
 theorem eq_neg_log_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]

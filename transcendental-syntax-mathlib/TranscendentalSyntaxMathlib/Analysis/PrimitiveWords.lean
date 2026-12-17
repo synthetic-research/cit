@@ -32,7 +32,7 @@ measurements merging keeps*:
   letters `a` and `j` letters `b` up to rotation (`Words.binaryCycleCount`), with
   `(i + j) L(i, j) ≤ C(i + j, i)`, the binomial bound `C(n, i) ≤ n C(n - 2, i - 1)`, and the
   values on words of one letter, used for the defect in Paper II (Algebra), Proposition 7.17
-  (ALG-122), in PR #696 at 085ecefe.
+  (ALG-122), at 3944f494.
 
 As a check of the definition, Möbius inversion of `k ^ n = ∑_{d ∣ n} d M_k(d)` gives Moreau's
 formula `n M_k(n) = ∑_{d e = n} μ(d) k ^ e` (`Words.mul_cycleCount_eq_sum_moebius`), so

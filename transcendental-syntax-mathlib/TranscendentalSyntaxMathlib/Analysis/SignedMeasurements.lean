@@ -4,8 +4,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Measurements of any sign
 
-Paper II (Algebra), Proposition 7.17 (ALG-122), *Measurements of any sign*, in PR #696 at
-085ecefe: a measurement `m` with values of any sign, with a power bound `|m(x)| ≤ C x ^ α` near
+Paper II (Algebra), Proposition 7.17 (ALG-122), *Measurements of any sign*, at
+3944f494: a measurement `m` with values of any sign, with a power bound `|m(x)| ≤ C x ^ α` near
 `0`, that merging of parallel edges keeps with absolute convergence, is `-c log(1 - x)` on
 `(0, 1)` (`Words.measurements_any_sign_real`). As the paper remarks after the proof, the proof
 holds for values in a real Banach space, with the conclusion `m(x) = -log(1 - x) v`
@@ -421,7 +421,7 @@ theorem exists_tendsto_quotient [CompleteSpace E] (m : ℝ → E) {x₁ K K₂ :
 
 
 /-- **Measurements of any sign**, the core of Paper II (Algebra), Proposition 7.17 (ALG-122),
-in PR #696 at 085ecefe, with values in a real Banach space and with weaker hypotheses: the
+at 3944f494, with values in a real Banach space and with weaker hypotheses: the
 identity of two edges is assumed only near `0`, the identity of `k` edges of equal weight only
 for infinitely many `k` at each point, and both only with unconditional convergence. With the
 power bound `‖m(y)‖ ≤ C y ^ α` near `0`, `m(x) = -log(1 - x) v` on `(0, 1)`. -/
@@ -508,8 +508,8 @@ theorem eq_neg_log_smul_of_merging [CompleteSpace E] (m : ℝ → E) {C α x₀ 
   exact ⟨v, fun x hx0 hx1 => eq_neg_log_smul m hx₁0 hlin hv hx0 hx1 (hk x hx0 hx1)⟩
 
 
-/-- **Measurements of any sign**, Paper II (Algebra), Proposition 7.17 (ALG-122), in PR #696 at
-085ecefe, for values in a real Banach space, as the paper remarks after its proof. Let
+/-- **Measurements of any sign**, Paper II (Algebra), Proposition 7.17 (ALG-122), at
+3944f494, for values in a real Banach space, as the paper remarks after its proof. Let
 `m : (0, 1) → E` satisfy `‖m(y)‖ ≤ C y ^ α` for `0 < y ≤ x₀`, and keep the measurement when `k`
 parallel edges of weights `w₁, …, w_k` in `(0, 1)` with a sum less than `1` are merged, for every
 `k ≥ 2`: the sum of `m` over the primitive words up to rotation, at their weights, converges
@@ -555,8 +555,8 @@ theorem measurements_any_sign [CompleteSpace E] (m : ℝ → E) {C α x₀ : ℝ
 
 end Banach
 
-/-- **Measurements of any sign**, Paper II (Algebra), Proposition 7.17 (ALG-122), in PR #696 at
-085ecefe, as stated there. Let `m : (0, 1) → ℝ` satisfy `|m(x)| ≤ C x ^ α` for `0 < x ≤ x₀`.
+/-- **Measurements of any sign**, Paper II (Algebra), Proposition 7.17 (ALG-122), at
+3944f494, as stated there. Let `m : (0, 1) → ℝ` satisfy `|m(x)| ≤ C x ^ α` for `0 < x ≤ x₀`.
 Suppose that, for every `k ≥ 2` and all weights `w₁, …, w_k` in `(0, 1)` with a sum less than
 `1`, the sum of `m` over the primitive words up to rotation, at their weights, converges
 absolutely and equals `m(w₁ + ⋯ + w_k)`. Then `m(x) = -c log(1 - x)` on `(0, 1)` for some real
