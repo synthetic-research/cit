@@ -376,3 +376,33 @@ label = "lem:determinism"
 
 [LOG-124]
 label = "lem:bijective-matrices"
+
+[LOG-125]
+label = "copying:def-cfg"
+
+[LOG-126]
+label = "copying:lem-exp-formula"
+
+[LOG-127]
+label = "copying:thm-cfg"
+
+[LOG-128]
+label = "copying:prop-cfg-products"
+
+[LOG-129]
+label = "copying:thm-biproducts"
+
+[LOG-130]
+label = "copying:prop-additives"
+
+[LOG-131]
+label = "copying:rem-foci"
+
+[LOG-132]
+label = "copying:thm-lafont"
+
+[LOG-133]
+label = "copying:prop-cfg-lafont"
+
+[LOG-134]
+label = "copying:prop-infinite"

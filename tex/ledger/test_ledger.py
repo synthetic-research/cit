@@ -110,6 +110,44 @@ They hold by Lemma~\ref{lem:items}.
 \end{proof}
 """
 
+# a subsubsection titled Proof is a proof that runs to the next subsubsection
+MAIN_S = r"""\documentclass{article}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\section{Three}
+\begin{lemma}\label{lem:base}
+A base lemma.
+\end{lemma}
+% status: by hand, proof in the paper
+\begin{theorem}\label{thm:main}
+The main theorem.
+\end{theorem}
+% status: by hand, proof in the paper
+\begin{theorem}\label{thm:other}
+Another theorem.
+\end{theorem}
+% status: by hand, proof in the paper
+\appendix
+\section{Proofs}
+\subsubsection{Proof of Theorem~\ref{thm:main}}\label{app:main}
+\paragraph{First step.} By Lemma~\ref{lem:base}.
+\begin{lemma}\label{lem:inner}
+An inner lemma.
+\end{lemma}
+% status: by hand, proof in the paper
+\begin{proof}
+Short.
+\end{proof}
+\paragraph{Second step.} By Lemma~\ref{lem:inner}.
+\subsubsection{Proofs by hand}
+Words.
+\paragraph{Proof of Theorem~\ref{thm:other}.} By Theorem~\ref{thm:main}.
+\subsubsection{Remarks}
+A remark that cites Lemma~\ref{lem:inner}.
+\end{document}
+"""
+
 LEAN = """namespace TranscendentalSyntax
 namespace Foo
 theorem bar : True := trivial
@@ -235,6 +273,28 @@ def main():
             write('tex/q/app.tex', APP_Q + '\\begin{proof}\nNo title.\n\\end{proof}\n')
             code, out = run('build', 'tex/q')
             expect(code == 1 and 'app.tex:4: proof of nothing' in out, f'untitled proof: {out}')
+
+            # a subsubsection titled Proof is a proof up to the next subsubsection,
+            # with its paragraphs, lemmas and proof environments; it ends a
+            # paragraph proof before it; a heading that only starts with Proof
+            # is not a proof
+            write('tex/s/main.tex', MAIN_S)
+            write('tex/s/ledger/keys.toml', 'prefix = "S"\n')
+            code, out = run('build', 'tex/s')
+            expect(code == 0, f'build with subsubsection proofs fails: {out}')
+            data = json.load(open('tex/s/ledger/results.json', encoding='utf-8'))
+            res = {x['label']: x for x in data['results']}
+            expect([(q['line'], q['end_line']) for q in res['thm:main']['proofs']] ==
+                   [(20, 29)], 'subsubsection proof')
+            expect(sorted(res['thm:main']['cites']) == ['lem:base', 'lem:inner'],
+                   'cites from a subsubsection proof')
+            expect([(q['line'], q['end_line']) for q in res['lem:inner']['proofs']] ==
+                   [(26, 28)], 'proof environment inside a subsubsection proof')
+            expect([(q['line'], q['end_line']) for q in res['thm:other']['proofs']] ==
+                   [(32, 32)], 'a subsubsection ends a paragraph proof')
+            expect(res['thm:other']['cites'] == ['thm:main'],
+                   'no cites from after the paragraph proof')
+            expect(not data['proofs_in_prose'], 'a heading that starts with Proofs')
 
             # a result without a status comment fails
             write('tex/p/main.tex', MAIN)

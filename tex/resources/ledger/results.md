@@ -8,7 +8,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 1 Lean, 82 by hand, 1 cited, 26 partly Lean.
 
-Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.2](#res-045), [Theorem 5.3](#res-046), [Lemma 5.4](#res-047), [Proposition 5.7](#res-050), [Lemma 5.8](#res-051), [Theorem 5.9](#res-052), [Theorem 5.10](#res-053), [Proposition 5.11](#res-054), [Lemma 5.12](#res-055), [Theorem 5.13](#res-056), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088), [Proposition 8.5](#res-090), [Theorem 8.6](#res-091), [Proposition 8.9](#res-119), [Theorem 8.10](#res-094), [Theorem 8.14](#res-098).
+Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.7](#res-050), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088).
 
 ## Index
 
@@ -295,7 +295,7 @@ Let $y$ be a variable, $\sy c$ a symbol, and $t$ and $t'$ terms.
 <a id="res-005"></a>
 
 - Label `flows:product`; [sections/s2-flows.tex:237–250](../sections/s2-flows.tex#L237); Section 2.3 (Composing flows).
-- Cited by: [Lemma 2.6](#res-007), [Lemma 2.7](#res-008), [Proposition 2.8](#res-009).
+- Cited by: [Lemma 2.6](#res-007), [Lemma 2.7](#res-008), [Proposition 2.8](#res-009), [Theorem 5.3](#res-046).
 - Fingerprint `b066c1057731c378`.
 
 ```latex
@@ -376,7 +376,7 @@ of $F$ and $E_n$ is defined, and then the two products are equal.
 - Status: partly Lean: ResourceClosure.principal_flow_profile (two flows), ResourceClosure.path_profile (depths of the variables along a path, for every unifier), ResourcePath.Path.principal_height (the height), and ResourceClosure.principal_path_cap (balance, for flows of rank at most 2), at main 603d9447; by hand: balance at every rank and the rank for n = 2, proof in the paper
 - Lean: [`ResourceClosure.principal_flow_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L258), [`ResourceClosure.path_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L272), [`ResourcePath.Path.principal_height`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Height.lean#L112), [`ResourceClosure.principal_path_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean#L140).
 - Cites: [Definition 2.4](#res-005), [Lemma 2.5](#res-006), [Lemma 2.6](#res-007).
-- Cited by: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011), [Theorem 3.8](#res-018), [Theorem 6.14](#res-070), [Lemma A.19](#res-112).
+- Cited by: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011), [Theorem 3.8](#res-018), [Theorem 5.3](#res-046), [Theorem 6.14](#res-070), [Lemma A.19](#res-112).
 - Fingerprint `85b867b36fc3241f`, proofs `358281c713eab5f5`.
 
 ```latex
@@ -399,7 +399,7 @@ $t'_1$ and $t_2$.
 - Status: partly Lean: ResourceInteraction.order_exists (paths and cycles), ResourceInteraction.cycle_resolventWith and ResourceInteraction.open_resolventWith_perm (the residuals), ResourceClosure.principal_path_cap, ResourceClosure.path_profile and ResourceClosure.principal_flow_profile (balance, for rank at most 2), at main 603d9447; by hand: balance and height at every rank, from Lemma flows:balanced, proof in the paper
 - Lean: [`ResourceInteraction.order_exists`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Interaction.lean#L118), [`ResourceInteraction.cycle_resolventWith`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Residual.lean#L168), [`ResourceInteraction.open_resolventWith_perm`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L97), [`ResourceClosure.principal_path_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/PathClosure.lean#L140), [`ResourceClosure.path_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L272), [`ResourceClosure.principal_flow_profile`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean#L258).
 - Cites: [Definition 2.4](#res-005), [Lemma 2.7](#res-008).
-- Cited by: [Theorem 3.1](#res-011), [Theorem 3.2](#res-012), [Theorem 3.3](#res-013), [Corollary 4.27](#res-042), [Theorem 6.14](#res-070), [Lemma A.19](#res-112).
+- Cited by: [Theorem 3.1](#res-011), [Theorem 3.2](#res-012), [Theorem 3.3](#res-013), [Corollary 4.27](#res-042), [Proposition 5.2](#res-045), [Theorem 5.9](#res-052), [Theorem 6.14](#res-070), [Lemma A.19](#res-112).
 - Fingerprint `68009db73fd7ddfe`, proofs `6474899f370ed29b`.
 
 ```latex
@@ -717,6 +717,7 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 - Proofs: [sections/s4-focus.tex:101–122](../sections/s4-focus.tex#L101).
 - Status: by hand, proof in the paper
 - Cites sections: `app:proofs-focus`.
+- Cited by: [Theorem 8.6](#res-091).
 - Fingerprint `e7ce7024cbaff044`, proofs `2841923012361766`.
 
 ```latex
@@ -1505,10 +1506,12 @@ Fix a symbol $\sy a$.
 <a id="res-045"></a>
 
 - Label `auto:prop:words`; [sections/s5-automaton.tex:95–113](../sections/s5-automaton.tex#L95); Section 5.1 (Rules and words).
+- Proofs: [sections/app-proofs-automaton.tex:13–64](../sections/app-proofs-automaton.tex#L13).
 - Status: partly Lean: (1), (3), and (2) with walks through terms that need not be ground, for finitely many indices of degree 1 and any set of symbols, TranscendentalSyntax.CyclicWord.solvable_iff_local, TranscendentalSyntax.CyclicWord.accepted_iff_local, TranscendentalSyntax.CyclicWord.classified_local, TranscendentalSyntax.CyclicWord.isomorphic_iff_rotation, TranscendentalSyntax.CyclicWord.automorphism_rotation, Contraction.CyclicWord.card_rootedOrbit_mul_autCard, Contraction.CyclicWord.coeff_augmented_wordSum, Contraction.CyclicWord.valueAtOne_hide_wordSum, at main 603d9447; by hand: the ground walks of (2), by sending the remaining variables to nil
 - Lean: [`CyclicWord.solvable_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L115), [`CyclicWord.accepted_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L227), [`CyclicWord.classified_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L442), [`CyclicWord.isomorphic_iff_rotation`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L552), [`CyclicWord.automorphism_rotation`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L569), [`Contraction.CyclicWord.card_rootedOrbit_mul_autCard`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Words.lean#L223), [`Contraction.CyclicWord.coeff_augmented_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L298), [`Contraction.CyclicWord.valueAtOne_hide_wordSum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Execution.lean#L328).
-- Cited by: [Theorem 5.5](#res-048), [Definition 6.2](#res-058), [Lemma 6.3](#res-059), [Remark 6.7](#res-063), [Lemma 6.8](#res-064), [Proposition 6.12](#res-068), [Lemma 6.13](#res-069), [Fact A.7](#res-100), [Fact A.8](#res-101), [Lemma A.16](#res-109).
-- Fingerprint `5d27c202883604c9`.
+- Cites: [Proposition 2.8](#res-009).
+- Cited by: [Theorem 5.3](#res-046), [Lemma 5.4](#res-047), [Theorem 5.5](#res-048), [Lemma 5.8](#res-051), [Theorem 5.9](#res-052), [Theorem 5.10](#res-053), [Proposition 5.11](#res-054), [Definition 6.2](#res-058), [Lemma 6.3](#res-059), [Remark 6.7](#res-063), [Lemma 6.8](#res-064), [Proposition 6.12](#res-068), [Lemma 6.13](#res-069), [Fact A.7](#res-100), [Fact A.8](#res-101), [Lemma A.16](#res-109).
+- Fingerprint `5d27c202883604c9`, proofs `f1b97334b49572e0`.
 
 ```latex
 Let $P$ be a programme of rules, balanced or not, over the symbols of
@@ -1535,8 +1538,11 @@ Let $P$ be a programme of rules, balanced or not, over the symbols of
 <a id="res-046"></a>
 
 - Label `thm:automaton`; [sections/s5-automaton.tex:157–188](../sections/s5-automaton.tex#L157); Section 5.2 (The symbolic automaton).
+- Proofs: [sections/app-proofs-automaton.tex:67–149](../sections/app-proofs-automaton.tex#L67).
 - Status: by hand, proof in the paper checked by computation: checks/composition/audit_check.py (Appendix app:checks)
-- Fingerprint `02f41c3683777346`.
+- Cites: [Definition 2.4](#res-005), [Lemma 2.7](#res-008), [Proposition 5.2](#res-045).
+- Cited by: [Theorem 5.9](#res-052), [Theorem 5.10](#res-053).
+- Fingerprint `02f41c3683777346`, proofs `cdb6edf699c192f2`.
 
 ```latex
 Let $P$ be a programme of balanced rules, over the symbols of \compIII,
@@ -1576,10 +1582,12 @@ $\mathbb{Q}(w)$ generated by the weights.
 <a id="res-047"></a>
 
 - Label `lem:truncation`; [sections/s5-automaton.tex:220–233](../sections/s5-automaton.tex#L220); Section 5.3 (A finite set of ground terms).
+- Proofs: [sections/app-proofs-automaton.tex:152–207](../sections/app-proofs-automaton.tex#L152).
 - Status: partly Lean: (2), and the partial functions of (1), for rules whose variables each occur at one depth and whose outputs have no new variable, over any set of symbols, with K the ground terms of bounded height over an allowed set of symbols that contains a fallback symbol, the other symbols being folded into it, TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded, TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_closedPath, TranscendentalSyntax.CyclicWord.Truncation.step_functional, TranscendentalSyntax.CyclicWord.solvable_iff_local, TranscendentalSyntax.CyclicWord.accepted_iff_local, TranscendentalSyntax.CyclicWord.classified_local, at main 603d9447; by hand: that the steps from K stay in K
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`CyclicWord.Truncation.localSolves_iff_closedPath`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/States.lean#L133), [`CyclicWord.Truncation.step_functional`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/States.lean#L197), [`CyclicWord.solvable_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L115), [`CyclicWord.accepted_iff_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L227), [`CyclicWord.classified_local`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Words.lean#L442).
+- Cites: [Proposition 5.2](#res-045).
 - Cited by: [Theorem 5.5](#res-048), [Theorem 5.9](#res-052), [Theorem 6.6](#res-062), [Lemma 6.8](#res-064), [Lemma 6.13](#res-069), [Fact A.7](#res-100).
-- Fingerprint `4965fa85e45d6fdb`.
+- Fingerprint `4965fa85e45d6fdb`, proofs `872c62a86645955b`.
 
 ```latex
 Let $P$ be a programme of balanced rules, over the symbols of \compIII,
@@ -1630,7 +1638,7 @@ n \, a_n \le \trace(\Omega^n) \le |K| \, n \, a_n.
 - Status: partly Lean: the equivalence, for rules whose variables each occur at one depth and whose outputs have no new variable, with degree 1 and finitely many indices, over any set of symbols, with K as in the bridge, Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace, at main 603d9447; by hand: an arbitrary finite K, the bounds and the test
 - Lean: [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L264), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_trace`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L224).
 - Cites: [Theorem 5.5](#res-048).
-- Cited by: [Proposition A.9](#res-102).
+- Cited by: [Theorem 5.10](#res-053), [Proposition A.9](#res-102).
 - Fingerprint `cc71032169147959`, proofs `3192cbcaad247e06`.
 
 ```latex
@@ -1666,8 +1674,11 @@ $\mval = -\log\det(1 - \Omega)$ when $\specrad(\Omega) < 1$, and $\mval =
 <a id="res-051"></a>
 
 - Label `auto:lem:powers`; [sections/s5-automaton.tex:497–501](../sections/s5-automaton.tex#L497); Section 5.5 (The values).
+- Proofs: [sections/app-proofs-automaton.tex:210–249](../sections/app-proofs-automaton.tex#L210).
 - Status: by hand, proof in the paper
-- Fingerprint `49eb60d74c450088`.
+- Cites: [Proposition 5.2](#res-045).
+- Cited by: [Theorem 5.9](#res-052).
+- Fingerprint `49eb60d74c450088`, proofs `253c9aabd0e4579a`.
 
 ```latex
 Let $P$ be a programme of rules, balanced or not, over the symbols of
@@ -1680,10 +1691,11 @@ and every $d \ge 1$, $\omega$ is solvable exactly when $\omega^d$ is.
 <a id="res-052"></a>
 
 - Label `thm:rational`; [sections/s5-automaton.tex:520–559](../sections/s5-automaton.tex#L520); Section 5.5 (The values).
+- Proofs: [sections/app-proofs-automaton.tex:252–387](../sections/app-proofs-automaton.tex#L252).
 - Status: by hand, proof in the paper
-- Cites: [Lemma 5.4](#res-047).
+- Cites: [Lemma 5.4](#res-047), [Lemma 5.8](#res-051), [Proposition 5.2](#res-045), [Lemma A.6](#res-099), [Proposition 2.8](#res-009), [Theorem 5.3](#res-046).
 - Cited by: [Theorem 5.10](#res-053).
-- Fingerprint `ec4188b08c3f4060`.
+- Fingerprint `ec4188b08c3f4060`, proofs `377a070f296dd155`.
 
 ```latex
 Let $P$ be a programme of balanced rules, over the symbols of \compIII,
@@ -1731,9 +1743,10 @@ $1 \le k \le |K|$.
 <a id="res-053"></a>
 
 - Label `thm:compare-one`; [sections/s5-automaton.tex:586–603](../sections/s5-automaton.tex#L586); Section 5.5 (The values).
+- Proofs: [sections/app-proofs-automaton.tex:390–492](../sections/app-proofs-automaton.tex#L390).
 - Status: by hand, proof in the paper
-- Cites: [Theorem 5.9](#res-052).
-- Fingerprint `e28d704536201ab5`.
+- Cites: [Theorem 5.9](#res-052), [Proposition 5.2](#res-045), [Theorem 5.6](#res-049), [Lemma A.6](#res-099), [Theorem 5.3](#res-046).
+- Fingerprint `e28d704536201ab5`, proofs `fbb6aefbfd0e3c6e`.
 
 ```latex
 \begin{enumerate}
@@ -1759,8 +1772,10 @@ No bound on the complexity of these procedures is claimed.
 <a id="res-054"></a>
 
 - Label `auto:prop:one-stack`; [sections/s5-automaton.tex:645–658](../sections/s5-automaton.tex#L645); Section 5.6 (Beyond balance).
+- Proofs: [sections/app-proofs-automaton.tex:495–609](../sections/app-proofs-automaton.tex#L495).
 - Status: by hand, proof in the paper
-- Fingerprint `1e26c9d641caa3c8`.
+- Cites: [Proposition 5.2](#res-045).
+- Fingerprint `1e26c9d641caa3c8`, proofs `2f1d9cbc0ba5d315`.
 
 ```latex
 For a programme of such rules, over the symbols of \compIII, with
@@ -1782,9 +1797,10 @@ convergence $1$.
 <a id="res-055"></a>
 
 - Label `auto:lem:reset`; [sections/s5-automaton.tex:677–687](../sections/s5-automaton.tex#L677); Section 5.6 (Beyond balance).
+- Proofs: [sections/app-proofs-automaton.tex:612–644](../sections/app-proofs-automaton.tex#L612).
 - Status: by hand, proof in the paper
-- Cited by: [Example 6.1](#res-057), [Proposition A.9](#res-102), [Lemma A.13](#res-106), [Proposition A.14](#res-107), [Proposition A.15](#res-108).
-- Fingerprint `c552bd67c03f0283`.
+- Cited by: [Theorem 5.13](#res-056), [Example 6.1](#res-057), [Proposition A.9](#res-102), [Lemma A.13](#res-106), [Proposition A.14](#res-107), [Proposition A.15](#res-108).
+- Fingerprint `c552bd67c03f0283`, proofs `9a9c7229b8bfc024`.
 
 ```latex
 Let $P$ be a programme of rules, over the symbols of \compIII, with
@@ -1803,8 +1819,10 @@ $\Xi(1) \ge 1$.
 <a id="res-056"></a>
 
 - Label `auto:thm:outside`; [sections/s5-automaton.tex:709–744](../sections/s5-automaton.tex#L709); Section 5.6 (Beyond balance).
+- Proofs: [sections/app-proofs-automaton.tex:647–845](../sections/app-proofs-automaton.tex#L647).
 - Status: by hand, proof in the paper
-- Fingerprint `96be72ee0a56bf63`.
+- Cites: [Lemma 5.12](#res-055).
+- Fingerprint `96be72ee0a56bf63`, proofs `b9159f6b043edcf3`.
 
 ```latex
 The following hold for finite programmes of rules, not necessarily
@@ -2845,9 +2863,10 @@ type on $R$, and
 <a id="res-090"></a>
 
 - Label `types:prop-tensor`; [sections/s8-types.tex:278–292](../sections/s8-types.tex#L278); Section 8.3 (Tensors).
+- Proofs: [sections/app-proofs-types.tex:160–238](../sections/app-proofs-types.tex#L160).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.4](#res-089).
-- Fingerprint `f330166212204e71`.
+- Fingerprint `f330166212204e71`, proofs `f327d8865db2389c`.
 
 ```latex
 Fix one of the five foci, and work as in Theorem~\ref{thm:infinite-bases}.
@@ -2870,9 +2889,12 @@ a$ and $\sy b$ at its two leaves, stand for the \tgt\ type $\ival{W}{W}$.
 <a id="res-091"></a>
 
 - Label `thm:finite-presentations`; [sections/s8-types.tex:421–444](../sections/s8-types.tex#L421); Section 8.4 (Finite presentations under tensor).
+- Proofs: [sections/app-proofs-types.tex:240–928](../sections/app-proofs-types.tex#L240).
 - Status: by hand, proof in the paper
-- Cites: [Theorem 8.4](#res-089).
-- Fingerprint `bd37b528751ac0d0`.
+- Cites: [Theorem 8.4](#res-089), [Lemma 4.1](#res-019), [Lemma 8.8](#res-093), [Lemma 8.7](#res-092), [Lemma A.25](#res-118).
+- Cites sections: `types:app-tensor`, `types:sec-presentations`, `sec:types`.
+- Cited by: [Proposition 8.9](#res-119).
+- Fingerprint `bd37b528751ac0d0`, proofs `25eb412c629cf557`.
 
 ```latex
 Work as in Theorem~\ref{thm:infinite-bases}, and let $R$ and $S$ be
@@ -2905,7 +2927,7 @@ disjoint interfaces.
 - Label `types:lem-balancing`; [sections/s8-types.tex:472–480](../sections/s8-types.tex#L472); Section 8.4 (Finite presentations under tensor).
 - Proofs: [sections/s8-types.tex:483–510](../sections/s8-types.tex#L483).
 - Status: by hand, proof in the paper
-- Cited by: [Lemma 8.8](#res-093), [Theorem 8.12](#res-096).
+- Cited by: [Theorem 8.6](#res-091), [Lemma 8.8](#res-093), [Theorem 8.12](#res-096).
 - Fingerprint `fcaeda0be77265c9`, proofs `29e757c8748a8dca`.
 
 ```latex
@@ -2926,7 +2948,7 @@ Let $p$ be a point and $x$ a test of $R$, with weights in $[0, \infty]$.
 - Proofs: [sections/s8-types.tex:524–534](../sections/s8-types.tex#L524).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.7](#res-092).
-- Cited by: [Lemma 8.11](#res-095), [Theorem 8.12](#res-096), [Proposition 8.13](#res-097), [Lemma A.25](#res-118).
+- Cited by: [Theorem 8.6](#res-091), [Proposition 8.9](#res-119), [Theorem 8.10](#res-094), [Lemma 8.11](#res-095), [Theorem 8.12](#res-096), [Proposition 8.13](#res-097), [Lemma A.25](#res-118).
 - Fingerprint `e216f848e936615c`, proofs `ef9622e66adf0f13`.
 
 ```latex
@@ -2941,8 +2963,11 @@ $p(\emptyconf) > 0$, or $x(\emptyconf) > 0$, or $C(p) \cap C(x) \ne
 <a id="res-119"></a>
 
 - Label `types:prop-dual-atoms`; [sections/s8-types.tex:675–683](../sections/s8-types.tex#L675); Section 8.4 (Finite presentations under tensor).
+- Proofs: [sections/app-proofs-types.tex:930–1058](../sections/app-proofs-types.tex#L930).
 - Status: by hand, proof in the paper
-- Fingerprint `8f7e547ce8ee6c97`.
+- Cites: [Lemma 8.8](#res-093), [Theorem 8.6](#res-091).
+- Cites sections: `types:app-tensor`, `types:sec-bases`, `types:sec-tensors`.
+- Fingerprint `8f7e547ce8ee6c97`, proofs `89e867f2dfc68063`.
 
 ```latex
 At $\Fset$, let $t := [\sy a^-(y)]$, a test of $\{\sy a\}$ with the sign
@@ -2959,10 +2984,12 @@ exactly when no atom occurs dualised in it.
 <a id="res-094"></a>
 
 - Label `types:order-fset`; [sections/s8-types.tex:752–771](../sections/s8-types.tex#L752); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/app-proofs-types.tex:1060–1101](../sections/app-proofs-types.tex#L1060).
 - Status: by hand, proof in the paper
+- Cites: [Lemma 8.8](#res-093).
 - Cites sections: `sec:focus`.
 - Cited by: [Lemma 8.11](#res-095), [Theorem 8.12](#res-096), [Proposition 8.13](#res-097).
-- Fingerprint `daf004f8de11abcd`.
+- Fingerprint `daf004f8de11abcd`, proofs `2fdddf2284938c0e`.
 
 ```latex
 At $\Fset$, let $u$ and $v$ be points of an interface $R$, with any
@@ -2993,6 +3020,7 @@ C(u) &\subseteq C(v), \qquad D(u) \subseteq D(v), \qquad \text{and either
 - Proofs: [sections/s8-types.tex:816–827](../sections/s8-types.tex#L816).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.10](#res-094), [Lemma 8.8](#res-093).
+- Cited by: [Theorem 8.12](#res-096).
 - Fingerprint `a0d28349501503ad`, proofs `a0731f69cebd7bc8`.
 
 ```latex
@@ -3007,11 +3035,11 @@ $\tn_{\Fset}(\cl\eqto{v}) \ge m$.
 <a id="res-096"></a>
 
 - Label `types:thm-bases-fset`; [sections/s8-types.tex:829–848](../sections/s8-types.tex#L829); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:851–869](../sections/s8-types.tex#L851).
+- Proofs: [sections/s8-types.tex:851–869](../sections/s8-types.tex#L851), [sections/app-proofs-types.tex:1103–1185](../sections/app-proofs-types.tex#L1103).
 - Status: by hand, proof in the paper
-- Cites: [Lemma 8.8](#res-093), [Lemma 8.7](#res-092), [Theorem 8.10](#res-094).
-- Cites sections: `sec:focus`.
-- Fingerprint `7bfa82cc71590528`, proofs `3ab86c86b65475d7`.
+- Cites: [Lemma 8.8](#res-093), [Lemma 8.7](#res-092), [Theorem 8.10](#res-094), [Lemma 8.11](#res-095).
+- Cites sections: `sec:focus`, `types:sec-bases-fset`.
+- Fingerprint `7bfa82cc71590528`, proofs `9ef1ffb2c9218aa9`.
 
 ```latex
 At $\Fset$, let $v$ be a finite flat point of the interface $R$ of
@@ -3080,8 +3108,9 @@ Fix one of the five foci.
 <a id="res-098"></a>
 
 - Label `types:undecidable-equality`; [sections/s8-types.tex:1063–1084](../sections/s8-types.tex#L1063); Section 8.9 (Undecidable point equality).
+- Proofs: [sections/app-proofs-types.tex:1232–1293](../sections/app-proofs-types.tex#L1232).
 - Status: by hand, proof in the paper
-- Fingerprint `97d9d280f6dac78a`.
+- Fingerprint `97d9d280f6dac78a`, proofs `840560a068f82a67`.
 
 ```latex
 At every focus, for every deterministic two-counter machine $M$, $f_M$
@@ -3210,6 +3239,7 @@ set of symbols of \compIII.
 - Label `auto:lem:value-at-one`; [sections/app-proofs-automaton.tex:258–264](../sections/app-proofs-automaton.tex#L258); Section A.4 (Proofs for Section~\ref{sec:automaton}).
 - Proofs: [sections/app-proofs-automaton.tex:267–274](../sections/app-proofs-automaton.tex#L267).
 - Status: by hand, proof in the paper
+- Cited by: [Theorem 5.9](#res-052), [Theorem 5.10](#res-053).
 - Fingerprint `19745ec34aa5c05a`, proofs `51d29ad5c79a4f70`.
 
 ```latex
@@ -3597,6 +3627,7 @@ $(\xi', \frempty)$ are joined in the $k$-graph.
 - Proofs: [sections/app-proofs-types.tex:519–531](../sections/app-proofs-types.tex#L519).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.8](#res-093).
+- Cited by: [Theorem 8.6](#res-091).
 - Fingerprint `1848f143b629b255`, proofs `ff29d842d06d0dc8`.
 
 ```latex

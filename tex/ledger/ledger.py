@@ -135,6 +135,7 @@ def event_re(macros=()):
     (?P<input>input|include)(?![A-Za-z])\s*\{(?P<inarg>[^}]*)\}
   | (?P<sec>section|subsection)(?![A-Za-z])(?P<star>\*?)
   | (?P<para>paragraph)(?![A-Za-z])\*?
+  | (?P<subsub>subsubsection)(?![A-Za-z])\*?
   | (?P<appendix>appendix)(?![A-Za-z])
   | (?P<begin>begin)\s*\{(?P<benv>[^}]*)\}
   | (?P<end>end)\s*\{(?P<eenv>[^}]*)\}
@@ -267,6 +268,7 @@ class Paper:
 
         st = self.state
         st['para_proof'] = None
+        st['sub_proof'] = None
         if not st['in_document']:
             for m in NEWTHEOREM_RE.finditer(text):
                 star, env, shared, name, within = m.groups()
@@ -282,6 +284,7 @@ class Paper:
         for m in self.event_re.finditer(text):
             pos = m.start()
             if m.group('input'):
+                self._close_sub_proof(text, pos, line_of)
                 self._file(self._tex_path(m.group('inarg').strip()))
                 continue
             if m.group('begin') and m.group('benv') == 'document':
@@ -293,9 +296,24 @@ class Paper:
                 st['appendix'] = True
                 st['section'] = 0
                 continue
-            if m.group('sec') or m.group('para') or \
+            if m.group('sec') or m.group('subsub'):
+                self._close_sub_proof(text, pos, line_of)
+            if m.group('sec') or m.group('para') or m.group('subsub') or \
                     (m.group('begin') and m.group('benv').strip() == 'proof'):
                 self._close_para_proof(text, pos, line_of, bool(m.group('begin')))
+            if m.group('subsub'):
+                # a subsubsection titled "Proof ..." is a proof that runs to the
+                # next subsubsection or section; its paragraphs, lemmas and proof
+                # environments are part of it
+                _, k = optional_arg(text, m.end())
+                title, after = mandatory_arg(text, k)
+                if title and PROOF_TITLE_RE.match(title.strip()):
+                    st['sub_proof'] = {'kind': 'proof', 'title': title, 'file': path,
+                                       'line': line_of(pos), 'body_start': after,
+                                       'text': text, 'target': None, 'labels': [],
+                                       'heading': 'proof', 'by_title': None}
+                    self.proofs.append(st['sub_proof'])
+                continue
             if m.group('para'):
                 title, after = mandatory_arg(text, m.end())
                 heading, by_title = self._proof_heading(title)
@@ -318,6 +336,7 @@ class Paper:
             if m.group('label'):
                 self._label(m.group('larg').strip(), path, line_of(pos))
         self._close_para_proof(text, len(text.rstrip()), line_of)
+        self._close_sub_proof(text, len(text.rstrip()), line_of)
 
     def _proof_heading(self, title):
         # Whether a \paragraph heading starts a proof, and the result it names by
@@ -338,6 +357,15 @@ class Paper:
             if len(same) == 1:
                 return 'title', same[0]
         return None, None
+
+    def _close_sub_proof(self, text, pos, line_of):
+        p = self.state.get('sub_proof')
+        if p is None:
+            return
+        p['body'] = text[p['body_start']:pos]
+        p['end_line'] = line_of(len(text[:pos].rstrip()))
+        del p['text']
+        self.state['sub_proof'] = None
 
     def _close_para_proof(self, text, pos, line_of, by_proof=False):
         p = self.state['para_proof']

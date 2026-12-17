@@ -136,7 +136,8 @@
    "cited_by": [
     "flows:stages",
     "flows:balanced",
-    "prop:paths-cycles"
+    "prop:paths-cycles",
+    "thm:automaton"
    ],
    "fingerprint": "b066c1057731c378",
    "proof_fingerprint": null,
@@ -285,6 +286,7 @@
     "prop:paths-cycles",
     "thm:composition-bound",
     "thm:polynomial-residuals",
+    "thm:automaton",
     "thm:rank-complexity",
     "dec:rank-points"
    ],
@@ -356,6 +358,8 @@
     "thm:caps",
     "thm:scanner",
     "focus:rank-two",
+    "auto:prop:words",
+    "thm:rational",
     "thm:rank-complexity",
     "dec:rank-points"
    ],
@@ -714,7 +718,9 @@
    "cites_sections": [
     "app:proofs-focus"
    ],
-   "cited_by": [],
+   "cited_by": [
+    "thm:finite-presentations"
+   ],
    "fingerprint": "e7ce7024cbaff044",
    "proof_fingerprint": "2841923012361766",
    "statement": "Let the weights lie in $[0, \\infty]$.\n\\begin{enumerate}\n\\item For every series $\\sigma$ and every set $S$ of symbols,\n  $\\er(\\sigma_S) = (\\er\\, \\sigma)_S$ and $\\pf(\\sigma_S) = (\\pf\\,\n  \\sigma)_S$.\n\n\\item $\\er$ and $\\pf$, acting as the identity on interfaces, are strict\n  monoidal functors from $\\Prog$ onto $\\Prog_0$ that restrict to the\n  identity on $\\Prog_0$, and $\\er \\circ \\pf = \\pf$ and $\\pf \\circ \\er =\n  \\er$.\n\n\\item For every point $u$ and every test $x$ of an interface $Q$,\n  \\begin{leftdisplay}\n  \\aug(x \\circ u) &= \\bigl((\\er\\, u + \\er\\, x)_Q\\bigr)(\\emptyconf),\\\\\n  (x \\circ u)(\\emptyconf) &= \\bigl((\\pf\\, u + \\pf\\, x)_Q\\bigr)(\\emptyconf).\n  \\end{leftdisplay}\n  So the verdicts of $\\Ffin$ and $\\Fone$ depend only on $\\er\\, u$ and\n  $\\er\\, x$, and that of $\\FGoI$ only on $\\pf\\, u$ and $\\pf\\, x$.\n\n\\item The verdict of $\\Fset$ is not a function of the images of the outcome\n  under $\\er$ and $\\pf$: the scalars $\\infty\\, \\emptyconf$ and $\\infty\\,\n  \\emptyconf + [\\sy c]$ have the same images under $\\er$ and under $\\pf$,\n  and $\\Fset$ accepts the first only.\n\n\\end{enumerate}",
@@ -1719,11 +1725,25 @@
      "line": 328
     }
    ],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 13,
+     "end_line": 64
+    }
+   ],
+   "cites": [
+    "prop:paths-cycles"
+   ],
    "cites_sections": [],
    "cited_by": [
+    "thm:automaton",
+    "lem:truncation",
     "thm:bridge",
+    "auto:lem:powers",
+    "thm:rational",
+    "thm:compare-one",
+    "auto:prop:one-stack",
     "def:problems",
     "dec:transfer",
     "dec:rem-order",
@@ -1735,7 +1755,7 @@
     "dec:clocked"
    ],
    "fingerprint": "5d27c202883604c9",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "f1b97334b49572e0",
    "statement": "Let $P$ be a programme of rules, balanced or not, over the symbols of\n\\compIII, with weights in $[0, \\infty)$.\n\\begin{enumerate}\n\\item Every connected accepted interaction is isomorphic to the cycle of a\n  solvable word. The cycles of $\\omega$ and $\\omega'$ are isomorphic\n  exactly when $\\omega'$ is a rotation of $\\omega$, and $|\\Aut\n  \\Gamma_\\omega|$ is the number of rotations that leave $\\omega$\n  unchanged.\n\\item A word is solvable exactly when it has a closed walk. So the\n  rotations of a solvable word are solvable.\n\\item For every $n \\ge 1$, $n \\, a_n$ is the total weight of the solvable\n  words of length $n$:\n  \\begin{leftdisplay}\n  n \\, a_n = \\sum_{|\\omega| = n} w(\\omega) \\qquad \\text{(over the\n    solvable words).}\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },
@@ -1754,12 +1774,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper checked by computation: checks/composition/audit_check.py (Appendix app:checks)",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 67,
+     "end_line": 149
+    }
+   ],
+   "cites": [
+    "flows:product",
+    "flows:balanced",
+    "auto:prop:words"
+   ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:rational",
+    "thm:compare-one"
+   ],
    "fingerprint": "02f41c3683777346",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "cdb6edf699c192f2",
    "statement": "Let $P$ be a programme of balanced rules, over the symbols of \\compIII,\nwith weights in $[0, \\infty)$, and $h$ the largest height of an argument\nof its rules, or $0$ if it has none.\n\\begin{enumerate}\n\\item Every product $E_\\omega$ is a balanced flow on $\\sy a$ whose\n  arguments have height at most $h$ and whose symbols occur in the rules of\n  $P$; up to variants there are finitely many.\n\\item The path of $\\omega i$ is solvable exactly when the path of $\\omega$\n  is solvable and the output of $E_\\omega$ and the input of $E_i$, with\n  their variables renamed apart, unify. Then $E_{\\omega i}$ is a variant of\n  the principal product of $E_\\omega$ and $E_i$.\n\\item A word $\\omega$ is solvable exactly when its path is solvable and the\n  two arguments of $E_\\omega$ unify, without renaming apart.\n\\end{enumerate}\nSo the products are the states of a deterministic finite automaton, the\n\\emph{symbolic automaton} of $P$: from a new initial state $\\iota$, the\nletter $i$ leads to $[E_i]$, and from $[E_\\omega]$ to $[E_{\\omega i}]$\nwhen the path of $\\omega i$ is solvable; a state $[E_\\omega]$ is\n\\emph{accepting} when the two arguments of $E_\\omega$ unify. Let $\\Phi$ be\nthe matrix, indexed by the states, whose entry at two states is the sum of\nthe weights $w_i$ of the letters $i$ that lead from the first to the\nsecond, and let $\\ini$ and $\\acc$ be the indicator vectors of $\\iota$ and\nof the accepting states. Then\n\\begin{leftdisplay}\nn \\, a_n = \\ini^{\\top} \\Phi^n \\acc \\quad (n \\ge 1), \\qquad\n\\sum_{n \\ge 1} n \\, a_n z^n = \\ini^{\\top} z \\Phi (1 - z\\Phi)^{-1}\n  \\acc,\n\\end{leftdisplay}\na rational function of $z$ whose coefficients lie in the field\n$\\mathbb{Q}(w)$ generated by the weights.",
    "checks": []
   },
@@ -1809,8 +1842,16 @@
      "line": 442
     }
    ],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 152,
+     "end_line": 207
+    }
+   ],
+   "cites": [
+    "auto:prop:words"
+   ],
    "cites_sections": [],
    "cited_by": [
     "thm:bridge",
@@ -1821,7 +1862,7 @@
     "dec:nilpotent"
    ],
    "fingerprint": "4965fa85e45d6fdb",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "872c62a86645955b",
    "statement": "Let $P$ be a programme of balanced rules, over the symbols of \\compIII,\nwith any weights, $h$ the largest height of an\nargument of its rules, or $0$ if it has none, $\\Sym_P$ the set of the\nsymbols that occur in these arguments, and $K$ the set of the ground terms\nof height at most $h$ whose\nsymbols lie in $\\Sym_P \\cup \\{\\nil\\}$.\n\\begin{enumerate}\n\\item Each rule acts on ground terms as a partial function: from each\n  ground term $g$ it has at most one step $(g, g')$. If $g \\in K$, then $g'\n  \\in K$.\n\\item A word is solvable exactly when it has a closed walk in $K$.\n\\end{enumerate}",
    "checks": []
   },
@@ -1929,6 +1970,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "thm:compare-one",
     "dec:rank-zero"
    ],
    "fingerprint": "cc71032169147959",
@@ -1977,12 +2019,22 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 210,
+     "end_line": 249
+    }
+   ],
+   "cites": [
+    "auto:prop:words"
+   ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:rational"
+   ],
    "fingerprint": "49eb60d74c450088",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "253c9aabd0e4579a",
    "statement": "Let $P$ be a programme of rules, balanced or not, over the symbols of\n\\compIII, with any weights. For every word $\\omega$\nand every $d \\ge 1$, $\\omega$ is solvable exactly when $\\omega^d$ is.",
    "checks": []
   },
@@ -2001,16 +2053,27 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 252,
+     "end_line": 387
+    }
+   ],
    "cites": [
-    "lem:truncation"
+    "lem:truncation",
+    "auto:lem:powers",
+    "auto:prop:words",
+    "auto:lem:value-at-one",
+    "prop:paths-cycles",
+    "thm:automaton"
    ],
    "cites_sections": [],
    "cited_by": [
     "thm:compare-one"
    ],
    "fingerprint": "ec4188b08c3f4060",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "377a070f296dd155",
    "statement": "Let $P$ be a programme of balanced rules, over the symbols of \\compIII,\nwith weights in $[0, \\infty)$, $K$ as in\nLemma~\\ref{lem:truncation}, and $\\Omega_k := \\sum_i w_i \\ext{k} T_i$ for\n$1 \\le k \\le |K|$.\n\\begin{enumerate}\n\\item For every word $\\omega$,\n  \\begin{leftdisplay}\n  1 - \\det(1 - T_\\omega) = \\sum_{k = 1}^{|K|} (-1)^{k + 1}\n    \\trace(\\ext{k} T_\\omega)\n  \\end{leftdisplay}\n  is $1$ if $\\omega$ is solvable and $0$ otherwise. Hence $n \\, a_n =\n  \\sum_k (-1)^{k + 1} \\trace(\\Omega_k^n)$ for $n \\ge 1$, and\n  \\begin{leftdisplay}\n  \\zeta(z) = \\prod_{k = 1}^{|K|} \\det(1 - z\\Omega_k)^{(-1)^k} =\n    \\prod_{\\nu} \\frac{1}{1 - w(\\nu) z^{|\\nu|}},\n  \\end{leftdisplay}\n  the second product over the solvable cyclic words $\\nu$ that are not\n  powers. So $\\zeta(z)$ is a rational function with coefficients in\n  $\\mathbb{Q}(w)$.\n\\item \\emph{Closed values.} Let the weights be rational, and give $P$ the\n  empty configuration as one more clause, of degree $1$ and with a\n  rational weight $u(\\emptyconf) \\ge 0$; the scalar becomes\n  $u(\\emptyconf) + \\mval$. If\n  $\\mval < \\infty$, then $\\zeta(1)$ is a rational number at least $1$,\n  and\n  \\begin{leftdisplay}\n  u(\\emptyconf) + \\mval = u(\\emptyconf) + \\log\\zeta(1) = u(\\emptyconf) +\n    \\int_0^1 \\frac{\\zeta'(\\xi)}{\\zeta(\\xi)} \\, d\\xi,\n  \\end{leftdisplay}\n  where $\\zeta'/\\zeta$ is a rational function with rational coefficients\n  and no pole in $[0, 1]$.\n\\item \\emph{Open values.} Let the weights be rational, and let $P$ also\n  have clauses that are balanced flows $[\\sy b^-(t), \\sy a^+(t')]$ and\n  $[\\sy a^-(t), \\sy b'^+(t')]$, with symbols $\\sy b, \\sy b' \\ne \\sy a$.\n  Executed on $\\{\\sy a\\}$, it has, up to variants, finitely many residuals\n  other than $\\emptyconf$, and the coefficient of each at $z = 1$ is\n  rational or $\\infty$.\n\\end{enumerate}",
    "checks": []
   },
@@ -2029,14 +2092,24 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 390,
+     "end_line": 492
+    }
+   ],
    "cites": [
-    "thm:rational"
+    "thm:rational",
+    "auto:prop:words",
+    "thm:spectral",
+    "auto:lem:value-at-one",
+    "thm:automaton"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "e28d704536201ab5",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "fbb6aefbfd0e3c6e",
    "statement": "\\begin{enumerate}\n\\item Let $P$ be a programme of balanced rules, over the symbols of\n  \\compIII, with rational weights, and with one more clause\n  $\\emptyconf$ of degree $1$ and rational weight $u(\\emptyconf) \\ge 0$,\n  as in Theorem~\\ref{thm:rational}(2). For every real algebraic number $c'$,\n  $u(\\emptyconf) + \\mval = c'$ exactly when $\\mval = 0$ and\n  $u(\\emptyconf) = c'$. In particular $\\mval \\ne 1$, and $u(\\emptyconf) +\n  \\mval = 1$ exactly when $u(\\emptyconf) = 1$ and no solvable word has a\n  positive weight. These conditions are decidable, and so is the order of\n  $u(\\emptyconf) + \\mval$ and $c'$.\n\\item Let $c$ be a real algebraic number and $F$ a rational function with\n  real algebraic coefficients and no pole in $[0, 1]$. Whether $c +\n  \\int_0^1 F(\\xi) \\, d\\xi$ equals a given real algebraic number $c'$ is\n  decidable, and so is their order.\n\\end{enumerate}\nNo bound on the complexity of these procedures is claimed.",
    "checks": []
   },
@@ -2055,12 +2128,20 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 495,
+     "end_line": 609
+    }
+   ],
+   "cites": [
+    "auto:prop:words"
+   ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "1e26c9d641caa3c8",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "2f1d9cbc0ba5d315",
    "statement": "For a programme of such rules, over the symbols of \\compIII, with\nweights in $[0, \\infty)$, $\\zeta(z) = 1/\\det(1 - \\Xi(z))$, where\n$\\Xi(z)$ is the only matrix of power series with $\\Xi(0) = 0$ and\n\\begin{leftdisplay}\n\\Xi = z \\, \\Omega^\\circ + z^2 \\sum_{\\sy c} \\Omega^+_{\\sy c} (1 - \\Xi)^{-1}\n  \\Omega^-_{\\sy c};\n\\end{leftdisplay}\nso $\\zeta(z)$ is algebraic over $\\mathbb{Q}(w)(z)$. It need not be\nrational: with one control symbol, one push of weight $w_+$ and one pop of\nweight $w_-$, $\\zeta(z) = 2/(1 + \\sqrt{1 - 4 w_+ w_- z^2})$, and for $w_+\nw_- = \\frac14$, $\\mval = \\log 2$ is finite while $\\mval(z)$ has radius of\nconvergence $1$.",
    "checks": []
   },
@@ -2079,10 +2160,17 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 612,
+     "end_line": 644
+    }
+   ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "auto:thm:outside",
     "dec:ex-doubling",
     "dec:rank-zero",
     "dec:gates",
@@ -2090,7 +2178,7 @@
     "dec:posslp-hard"
    ],
    "fingerprint": "c552bd67c03f0283",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "9a9c7229b8bfc024",
    "statement": "Let $P$ be a programme of rules, over the symbols of \\compIII, with\nweights in $[0, \\infty)$ and a reset $i_0$ such that every solvable\nword contains the letter $i_0$, and let $\\Xi(z) := \\sum_\\omega w(\\omega)\nz^{|\\omega|}$ over the excursions $\\omega$. Then\n\\begin{leftdisplay}\n\\mval(z) = -\\log(1 - \\Xi(z)), \\qquad \\zeta(z) = \\frac{1}{1 - \\Xi(z)},\n\\end{leftdisplay}\nas power series, and $\\mval = -\\log(1 - \\Xi(1))$, read as $\\infty$ when\n$\\Xi(1) \\ge 1$.",
    "checks": []
   },
@@ -2109,12 +2197,20 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-automaton.tex",
+     "line": 647,
+     "end_line": 845
+    }
+   ],
+   "cites": [
+    "auto:lem:reset"
+   ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "96be72ee0a56bf63",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "b9159f6b043edcf3",
    "statement": "The following hold for finite programmes of rules, not necessarily\nbalanced, over the symbols of \\compIII, with nonnegative rational\nweights.\n\\begin{enumerate}\n\\item \\emph{Two stacks.} For the four linear rules\n  \\begin{leftdisplay}\n  &[\\sy a^-((y, y')), \\sy a^+(((\\sy c, y), y'))], &&\n  [\\sy a^-(((\\sy c, y), y')), \\sy a^+((y, y'))],\\\\\n  &[\\sy a^-((y, y')), \\sy a^+((y, (\\sy c, y')))], &&\n  [\\sy a^-((y, (\\sy c, y'))), \\sy a^+((y, y'))],\n  \\end{leftdisplay}\n  each of weight $w$, $2n \\, a_{2n} = \\binom{2n}{n}^2 w^{2n}$ and $a_n =\n  0$ for odd $n$, so $\\mval < \\infty$ exactly when $w \\le \\frac14$. With\n  $\\Psi(z) := \\sum_{n \\ge 0} \\binom{2n}{n}^2 z^n$, the series\n  $z\\zeta'(z)/\\zeta(z) = \\Psi(w^2 z^2) - 1$, $z$ times the logarithmic\n  derivative of $\\zeta$, satisfies a linear\n  differential equation with polynomial coefficients, while $\\zeta(z)$ is\n  not algebraic over $\\mathbb{C}(z)$ when $w > 0$.\n\\item \\emph{A natural boundary.} For the nine linear rules of\n  Table~\\ref{auto:tab:counter}, $\\mval = \\log 2$, and none of $\\mval(z)$,\n  $\\zeta(z)$ and $z\\mval'(z)$ continues analytically across any point of\n  the unit circle; so none of them satisfies a linear differential\n  equation with polynomial coefficients.\n\\item \\emph{All values.} The scalars are exactly the left-c.e. numbers in\n  $[0, \\infty]$. From a computable nondecreasing sequence of nonnegative\n  rational numbers, one computes a programme whose scalar is its limit,\n  and whose rules are linear except one reset, with weights $\\frac12$ and\n  $1$. In particular a programme of rules with rational weights can have a\n  finite scalar that is not computable.\n\\item \\emph{Tests.} Whether $\\mval < \\infty$, and whether $0 < \\mval <\n  \\infty$, are $\\Sigma^0_2$-complete, and whether $\\mval = 1$ is\n  $\\Pi^0_2$-complete; the hardness holds already for the programmes\n  of~(3).\n\\end{enumerate}",
    "checks": []
   },
@@ -3421,14 +3517,20 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 160,
+     "end_line": 238
+    }
+   ],
    "cites": [
     "thm:infinite-bases"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "f330166212204e71",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "f327d8865db2389c",
    "statement": "Fix one of the five foci, and work as in Theorem~\\ref{thm:infinite-bases}.\nLet $S := \\{\\sy b\\}$, with the sign $+$, where $\\sy b \\ne \\sy a$; let $U$\nbe a closed predicate on the points of $R$, let $V := \\cl\\eqto{\\zs}$ on\nthe points of $S$, and let\n\\begin{leftdisplay}\nW &:= U \\tp V,\n\\end{leftdisplay}\na closed predicate on the points of $R \\otimes S$. Then $\\tn_\\foc(U) \\le\n\\tn_\\foc(W)$. So $W$ is not finitely based when $U$ is not, as for $U :=\nU_\\foc$. For two atoms $\\alpha$ and $\\beta$, an interpretation by \\tgt\\\ntypes that interprets $\\alpha$ by $\\ival{U}{U}$ and $\\beta$ by\n$\\ival{V}{V}$ makes the formula $\\alpha \\tp \\beta$, with the symbols $\\sy\na$ and $\\sy b$ at its two leaves, stand for the \\tgt\\ type $\\ival{W}{W}$.",
    "checks": []
   },
@@ -3447,14 +3549,30 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [
-    "thm:infinite-bases"
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 240,
+     "end_line": 928
+    }
    ],
-   "cites_sections": [],
-   "cited_by": [],
+   "cites": [
+    "thm:infinite-bases",
+    "lem:erasure",
+    "types:lem-verdict",
+    "types:lem-balancing",
+    "types:lem-extension"
+   ],
+   "cites_sections": [
+    "types:app-tensor",
+    "types:sec-presentations",
+    "sec:types"
+   ],
+   "cited_by": [
+    "types:prop-dual-atoms"
+   ],
    "fingerprint": "bd37b528751ac0d0",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "25eb412c629cf557",
    "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$, with $R = \\{\\sy a\\}$ and $S = \\{\\sy b\\}$,\n  both with the sign $+$, some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At $\\Ffin$ and $\\FGoI$, the points of\n  both types have literals; at $\\Fone$ and $\\Fe$, those of the second\n  have none.\n\\end{enumerate}",
    "checks": []
   },
@@ -3483,6 +3601,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "thm:finite-presentations",
     "types:lem-verdict",
     "types:thm-bases-fset"
    ],
@@ -3518,6 +3637,9 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "thm:finite-presentations",
+    "types:prop-dual-atoms",
+    "types:order-fset",
     "types:lem-pairwise",
     "types:thm-bases-fset",
     "types:prop-operations",
@@ -3543,12 +3665,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
-   "cites_sections": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 930,
+     "end_line": 1058
+    }
+   ],
+   "cites": [
+    "types:lem-verdict",
+    "thm:finite-presentations"
+   ],
+   "cites_sections": [
+    "types:app-tensor",
+    "types:sec-bases",
+    "types:sec-tensors"
+   ],
    "cited_by": [],
    "fingerprint": "8f7e547ce8ee6c97",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "89e867f2dfc68063",
    "statement": "At $\\Fset$, let $t := [\\sy a^-(y)]$, a test of $\\{\\sy a\\}$ with the sign\n$+$, and interpret every atom by the \\tgt\\ type $A :=\n\\ival{\\pol\\eqto{t}}{\\pol\\eqto{t}}$, which has the test basis $\\{t\\}$.\nThen a formula stands for a finitely based type exactly when no atom\noccurs dualised in it. So a formula stands for a finitely based type\nunder every interpretation of its atoms by finitely based \\tgt\\ types\nexactly when no atom occurs dualised in it.",
    "checks": []
   },
@@ -3567,8 +3702,16 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1060,
+     "end_line": 1101
+    }
+   ],
+   "cites": [
+    "types:lem-verdict"
+   ],
    "cites_sections": [
     "sec:focus"
    ],
@@ -3578,7 +3721,7 @@
     "types:prop-operations"
    ],
    "fingerprint": "daf004f8de11abcd",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "2fdddf2284938c0e",
    "statement": "At $\\Fset$, let $u$ and $v$ be points of an interface $R$, with any\nclauses and weights. Then $u \\le v$ exactly when $v$ is impossible, or\n$u$ is not impossible and\n\\begin{leftdisplay}\nC(u) &\\subseteq C(v), \\qquad D(u) \\subseteq D(v), \\qquad \\text{and either\n  } u(\\emptyconf) > 0, \\\\\n&\\text{or } v(\\emptyconf) = 0 \\text{ and } C(v) \\setminus D(v) \\subseteq\n  C(u).\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item So $\\cl\\eqto{u} = \\cl\\eqto{v}$ exactly when $u$ and $v$ are both\n  impossible, or neither is and they have the same cones and both or\n  neither have a positive weight at $\\emptyconf$.\n\\item For finite flat points of the interface of\n  Section~\\ref{sec:focus}, $u \\le v$ exactly when $\\gr(u) \\subseteq\n  \\gr(v)$ and either $u(\\emptyconf) > 0$, or $v(\\emptyconf) = 0$ and\n  $\\gr(u) = \\gr(v)$.\n\\end{enumerate}",
    "checks": []
   },
@@ -3609,7 +3752,9 @@
     "types:lem-verdict"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "types:thm-bases-fset"
+   ],
    "fingerprint": "a0d28349501503ad",
    "proof_fingerprint": "a0731f69cebd7bc8",
    "statement": "At $\\Fset$, let $v$ be a point of $R$ that is not impossible, and let\n$\\gamma_1, \\dots, \\gamma_m$ be integral vectors outside $C(v)$ with\n$\\gamma_i + \\gamma_j \\in C(v)$ for all $i \\ne j$. Then\n$\\tn_{\\Fset}(\\cl\\eqto{v}) \\ge m$.",
@@ -3635,19 +3780,26 @@
      "file": "sections/s8-types.tex",
      "line": 851,
      "end_line": 869
+    },
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1103,
+     "end_line": 1185
     }
    ],
    "cites": [
     "types:lem-verdict",
     "types:lem-balancing",
-    "types:order-fset"
+    "types:order-fset",
+    "types:lem-pairwise"
    ],
    "cites_sections": [
-    "sec:focus"
+    "sec:focus",
+    "types:sec-bases-fset"
    ],
    "cited_by": [],
    "fingerprint": "7bfa82cc71590528",
-   "proof_fingerprint": "3ab86c86b65475d7",
+   "proof_fingerprint": "9ef1ffb2c9218aa9",
    "statement": "At $\\Fset$, let $v$ be a finite flat point of the interface $R$ of\nSection~\\ref{sec:focus}.\n\\begin{enumerate}\n\\item If $v$ is ground, $\\cl\\eqto{v}$ is finitely based.\n\\item If $v(\\emptyconf) = 0$ and $v$ is not ground, $\\cl\\eqto{v}$ is not\n  finitely based. So for $v(\\emptyconf) = 0$, $\\cl\\eqto{v}$ is finitely\n  based exactly when it is the closed predicate of a ground finite flat\n  point, that is, when its rank at $\\Fset$ is $0$.\n\\item If $v(\\emptyconf) > 0$, the rank does not decide. Let $\\sy f$ be a\n  symbol, and\n  \\begin{leftdisplay}\n  v_1 &:= \\emptyconf + [\\sy a^-(y), \\sy b^+(y)], & v_2 &:= v_1 + [\\sy\n    a^-(y), \\sy b^+(\\sy f(y))],\n  \\end{leftdisplay}\n  both of rank $1$. Then $2 \\le \\tn_{\\Fset}(\\cl\\eqto{v_1}) \\le 4$, while\n  $\\cl\\eqto{v_2}$ is not finitely based; its test number is $\\aleph_0$\n  when the set of symbols is countable.\n\\end{enumerate}",
    "checks": []
   },
@@ -3702,12 +3854,18 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1232,
+     "end_line": 1293
+    }
+   ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "97d9d280f6dac78a",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "840560a068f82a67",
    "statement": "At every focus, for every deterministic two-counter machine $M$, $f_M$\nis a map $A \\to B$, and\n\\begin{leftdisplay}\nf_M \\circ u &= \\begin{cases} e & \\text{if } M \\text{ halts},\\\\\n  \\zs & \\text{otherwise.} \\end{cases}\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item So $f_M$ and the map $\\zs$ are point-equal exactly when $M$ does\n  not halt. Point equality of maps $A \\to B$ given by finite programmes\n  with weights $1$ is co-r.e.-hard, so undecidable, and no recursively\n  enumerable proof system is sound and complete for it.\n\\item The same holds with the tests $\\pol\\eqto{u}$ on $A$ and\n  $\\eqto{\\emptyconf}$ on $B$, at every focus that accepts $\\emptyconf$.\n\\item Each degree can be computed: for a finite programme with rational\n  weights and positive integer degrees, the classes of each degree of its\n  graded execution are finitely many and can be listed. With the degree\n  $1$ on every clause, a halting run of $M$ with $k$ steps appears in the\n  degree $2k + 3$.\n\\end{enumerate}",
    "checks": []
   },
@@ -3911,7 +4069,10 @@
    ],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:rational",
+    "thm:compare-one"
+   ],
    "fingerprint": "19745ec34aa5c05a",
    "proof_fingerprint": "51d29ad5c79a4f70",
    "statement": "Let $\\sigma(z) = \\sum_{n \\ge 0} \\sigma_n z^n$ be a power series with real\ncoefficients $\\sigma_n \\ge 0$ and $\\sum_n \\sigma_n < \\infty$, and let\n$\\sigma = F/G$ for coprime polynomials $F$ and $G$ with real coefficients.\nThen $G$ has no root in the closed unit disc, and $\\sum_n \\sigma_n =\nF(1)/G(1)$.",
@@ -4587,7 +4748,9 @@
     "types:lem-verdict"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:finite-presentations"
+   ],
    "fingerprint": "1848f143b629b255",
    "proof_fingerprint": "ff29d842d06d0dc8",
    "statement": "Let $\\gamma \\ne 0$ be an integral vector on $R$.\n\\begin{enumerate}\n\\item If $u_0 + P_\\gamma$ does not satisfy $U$, then $\\gamma + \\kappa \\in\n  D(x_i)$ for some $i$ and some $\\kappa \\in C(u_0)$.\n\\item If $u_0 + P_\\gamma$ satisfies $U$ and $u_0 + P^{\\nil}_\\gamma$ does\n  not, then $\\gamma + \\kappa \\in C(x_i)$ for some $i$ and some $\\kappa \\in\n  C(u_0)$.\n\\end{enumerate}\nThe same holds on $S$, with $v_0$, $P'_\\eta$, $P'^{\\nil}_\\eta$ and the\ntests $y_j$.",
