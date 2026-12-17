@@ -142,3 +142,4 @@ import TranscendentalSyntaxMathlib.Width.RenamingApart
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.SharedValues
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
+import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
