@@ -54,8 +54,16 @@ normal form is taken as the definition here; the three-party test is
   host decides the three-party test by associativity (`RootsData.canonical_focus_comp_comp_iff`,
   the record's transfer for `Prog^rt`).
 
-Theorem D(2), that every host satisfying (E1) to (E3) decides three-party tests as `Prog^rt` does,
-is not formalised here.
+**Theorem D(2)**, that every host satisfying (E1) to (E3) decides three-party tests as `Prog^rt`
+does, is formalised in two steps. The test `y` of `S` folds into a point of a dual `S'`
+(`foldTest`), so that `u` and `y` give one point of `S' ⊗ R` (`foldPoint`), and `f` folds into a
+test of `S' ⊗ R` (`foldMap`); in any monoidal category the folded pair meets in `y ∘ f ∘ u`, by the
+zigzag identity (`foldTest_tensor_comp`, `foldPoint_comp_foldMap`). So when roots multiply along
+the folding, the three-party test is the test of the folded pair (`RootsData.orth_fold_iff`), and
+an encoding that commutes with folding decides it at its focus by (E3)
+(`RootsData.focus_comp_comp_iff_of_fold`). That (E1) and (E2) make the encoding commute with
+folding is `foldPoint_comp_foldMap` in the host; it needs the encoding to be strict on objects,
+`ι(R ⊗ S) = ι(R) ⊗ ι(S)`, which (E1) presupposes, and it is not formalised here.
 
 It uses `OneObject`, `OneObject.toElem`, `OneObject.ofElem` and the product monoidal structure
 (`TranscendentalSyntaxMathlib/Connections/RecordedProg.lean`), and no declaration of the core.
@@ -125,6 +133,54 @@ theorem Realisation.map_comp_ne {R : P} {u : I ⟶ R} {x : R ⟶ I} (hu : Genuin
   h₂ ((ι.orth_iff_of_map_comp hu hx hux hid h).2 h₁)
 
 end Realisation
+
+/-! ### Folding a three-party test into a point and a test -/
+
+section Folding
+
+variable {C : Type u₂} [Category.{v₂} C] [MonoidalCategory C]
+
+/-- The test `y` of `S` folded into a point of a dual `S'` of `S`. -/
+def foldTest {S : C} (S' : C) [ExactPairing S S'] (y : S ⟶ 𝟙_ C) : 𝟙_ C ⟶ S' :=
+  η_ S S' ≫ y ▷ S' ≫ (λ_ S').hom
+
+/-- A point `u` of `R` and a test `y` of `S` folded into one point of `S' ⊗ R`. -/
+def foldPoint {R S : C} (S' : C) [ExactPairing S S'] (u : 𝟙_ C ⟶ R) (y : S ⟶ 𝟙_ C) :
+    𝟙_ C ⟶ S' ⊗ R :=
+  (λ_ (𝟙_ C)).inv ≫ (foldTest S' y ⊗ₘ u)
+
+/-- A morphism `f : R ⟶ S` folded into a test of `S' ⊗ R`. -/
+def foldMap {R S : C} (S' : C) [ExactPairing S S'] (f : R ⟶ S) : S' ⊗ R ⟶ 𝟙_ C :=
+  S' ◁ f ≫ ε_ S S'
+
+/-- The folded test of `y` against a point `v` of `S` is `y ∘ v`: the zigzag identity. -/
+theorem foldTest_tensor_comp {S S' : C} [ExactPairing S S'] (v : 𝟙_ C ⟶ S) (y : S ⟶ 𝟙_ C) :
+    (λ_ (𝟙_ C)).inv ≫ (foldTest S' y ⊗ₘ v) ≫ ε_ S S' = v ≫ y := by
+  have h : (y ▷ S') ▷ S ≫ (λ_ S').hom ▷ S ≫ ε_ S S' =
+      (α_ S S' S).hom ≫ S ◁ ε_ S S' ≫ (ρ_ S).hom ≫ y := by
+    calc (y ▷ S') ▷ S ≫ (λ_ S').hom ▷ S ≫ ε_ S S'
+        = (α_ S S' S).hom ≫ y ▷ (S' ⊗ S) ≫ (λ_ (S' ⊗ S)).hom ≫ ε_ S S' := by monoidal
+      _ = (α_ S S' S).hom ≫ y ▷ (S' ⊗ S) ≫ 𝟙_ C ◁ ε_ S S' ≫ (λ_ (𝟙_ C)).hom := by
+          rw [leftUnitor_naturality]
+      _ = (α_ S S' S).hom ≫ S ◁ ε_ S S' ≫ y ▷ 𝟙_ C ≫ (λ_ (𝟙_ C)).hom := by
+          rw [whisker_exchange_assoc]
+      _ = (α_ S S' S).hom ≫ S ◁ ε_ S S' ≫ (ρ_ S).hom ≫ y := by monoidal
+  suffices h' : (λ_ S).inv ≫ foldTest S' y ▷ S ≫ ε_ S S' = y by
+    rw [tensorHom_def', Category.assoc, ← leftUnitor_inv_naturality_assoc, h']
+  rw [foldTest, comp_whiskerRight, comp_whiskerRight]
+  simp only [Category.assoc]
+  rw [h, ExactPairing.evaluation_coevaluation_assoc]
+  simp
+
+/-- **Folding** (Theorem D(2), being placed in Paper III (Logic) Section 3.3, first step): the
+folded point of `u` and `y` meets the folded test of `f` in the outcome `y ∘ f ∘ u` of the
+three-party test. -/
+theorem foldPoint_comp_foldMap {R S S' : C} [ExactPairing S S'] (u : 𝟙_ C ⟶ R) (f : R ⟶ S)
+    (y : S ⟶ 𝟙_ C) : foldPoint S' u y ≫ foldMap S' f = u ≫ f ≫ y := by
+  rw [foldPoint, foldMap, Category.assoc, tensorHom_comp_whiskerLeft_assoc,
+    foldTest_tensor_comp, Category.assoc]
+
+end Folding
 
 /-! ### The test `⊥^rts` -/
 
@@ -280,6 +336,30 @@ theorem canonical_focus_comp_comp_iff {R S : P} (u : 𝟙_ P ⟶ R) (f : R ⟶ S
   show u ≫ f ≫ y = r.delta (r.roots y * r.roots f * r.roots u) ↔
     u ≫ f ≫ y = r.delta (r.roots u * r.roots f * r.roots y)
   rw [mul_comm (r.roots y * r.roots f), mul_comm (r.roots y), ← mul_assoc]
+
+/-- **The three-party test is the test of the folded point and test**: when the roots of the
+folded point and the folded test multiply to those of `u`, `f` and `y`, the folded pair passes
+`⊥^rts` exactly when `⊥^rts_3(u, f, y)` holds. -/
+theorem orth_fold_iff {R S S' : P} [ExactPairing S S'] (u : 𝟙_ P ⟶ R) (f : R ⟶ S)
+    (y : S ⟶ 𝟙_ P)
+    (hroots : r.roots (foldPoint S' u y) * r.roots (foldMap S' f) =
+      r.roots u * r.roots f * r.roots y) :
+    r.Orth (foldPoint S' u y) (foldMap S' f) ↔ r.Orth3 u f y := by
+  rw [Orth, Orth3, foldPoint_comp_foldMap, hroots]
+
+/-- **Theorem D(2)** (being placed in Paper III (Logic) Section 3.3), for an encoding that
+commutes with folding: such a host decides three-party tests exactly as `Prog^rt` does, from (E3)
+alone. That an encoding with (E1) and (E2) commutes with folding is `foldPoint_comp_foldMap` in
+the host when the encoding is strict on objects; that step is not formalised here. -/
+theorem focus_comp_comp_iff_of_fold {C : Type u₂} [Category.{v₂} C]
+    (ι : Realisation (𝟙_ P) r.Genuine r.Orth C) {R S S' : P} [ExactPairing S S']
+    (u : 𝟙_ P ⟶ R) (f : R ⟶ S) (y : S ⟶ 𝟙_ P) (hp : r.Genuine (foldPoint S' u y))
+    (hq : r.Genuine (foldMap S' f))
+    (hroots : r.roots (foldPoint S' u y) * r.roots (foldMap S' f) =
+      r.roots u * r.roots f * r.roots y)
+    (hfold : ι.map (foldPoint S' u y) ≫ ι.map (foldMap S' f) = ι.map u ≫ ι.map f ≫ ι.map y) :
+    ι.focus (ι.map u ≫ ι.map f ≫ ι.map y) ↔ r.Orth3 u f y := by
+  rw [← hfold, ι.realises _ _ hp hq, r.orth_fold_iff u f y hroots]
 
 end RootsData
 

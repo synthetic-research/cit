@@ -287,7 +287,8 @@ theorem recording_map_injective_scalar
   have h' := congrArg (fun f => φ (Hom.series f)) h
   simp only [series_recording_map] at h'
   obtain ⟨h1, h2⟩ := ρ.add_record_inj hz hz' h'
-  exact Prod.hom_ext (hom_ext (φ.injective h1)) (OneObject.hom_ext (congrArg Multiplicative.ofAdd h2))
+  exact Prod.hom_ext (hom_ext (φ.injective h1))
+    (OneObject.hom_ext (congrArg Multiplicative.ofAdd h2))
 
 /-- **Theorem C(4) on scalars** (being placed in Paper III (Logic) Section 3.3): for a scalar
 `(s, K)` of `Prog^rt` whose series has no record clause, `F_rec` accepts `E(s, K) = s + rec(K)`
