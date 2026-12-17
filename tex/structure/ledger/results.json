@@ -6389,8 +6389,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1619,
-     "end_line": 1687
+     "line": 1623,
+     "end_line": 1691
     }
    ],
    "cites": [
@@ -6428,8 +6428,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1689,
-     "end_line": 1702
+     "line": 1693,
+     "end_line": 1706
     }
    ],
    "cites": [
@@ -6461,8 +6461,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1704,
-     "end_line": 1711
+     "line": 1708,
+     "end_line": 1715
     }
    ],
    "cites": [
@@ -6566,8 +6566,8 @@
    "title": null,
    "label": "q:groups-plain",
    "file": "sections/s9-conclusion.tex",
-   "line": 328,
-   "end_line": 334,
+   "line": 330,
+   "end_line": 336,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "open",
@@ -8348,9 +8348,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "7b072f33a58e6ab3",
+   "fingerprint": "9eb5d8edadab3f03",
    "proof_fingerprint": null,
-   "statement": "A programme with finitely many clauses has finitely many closed classes in\neach degree, but it can have infinitely many minimal interactions, so that\nProposition~\\ref{prop:weights-decide}(3a) does not settle it. For $X :=\n[\\sy k^+(\\sy f(x)), \\sy k^-(x)] + [\\sy k^+(x), \\sy k^-(\\sy f(x))]$ and $H\n:= \\{\\sy k\\}$, call the two clauses $A$ and $B$, and link each instance's\n$\\sy k^+$ to the next instance's $\\sy k^-$ around a cycle that reads $A^n\nB^n$. A link from an $A$ to an $A$ adds one $\\sy f$ to the argument, one\nfrom a $B$ to a $B$ removes one, and the other links keep it, so the cycle\nis solvable; its word is not a proper power, so it covers no smaller\ncycle, and it is minimal, with $2n$ instances. For two copies of the\nground clause $[\\sy k^+(\\sy a), \\sy k^-(\\sy a)]$, every cyclic word in the\ntwo copies that is not a proper power gives a minimal interaction. A\nground programme with finitely many clauses that is one-partner on $H$ has\nfinitely many minimal interactions, one for each component of its partner\ngraph whose positions are all private (Proposition~\\ref{prop:covers}).\nThe weights still decide two classes of programmes with finitely many\nclauses and infinitely many minimal interactions\n(Proposition~\\ref{one-partner:two-classes}).",
+   "statement": "A programme with finitely many clauses has finitely many closed classes in\neach degree, but it can have infinitely many minimal interactions, so that\nProposition~\\ref{prop:weights-decide}(3a) does not settle it. For $X :=\n[\\sy k^+(\\sy f(x)), \\sy k^-(x)] + [\\sy k^+(x), \\sy k^-(\\sy f(x))]$ and $H\n:= \\{\\sy k\\}$, call the two clauses $A$ and $B$, and link each instance's\n$\\sy k^+$ to the next instance's $\\sy k^-$ around a cycle that reads $A^n\nB^n$. A link from an $A$ to an $A$ adds one $\\sy f$ to the argument, one\nfrom a $B$ to a $B$ removes one, and the other links keep it, so the cycle\nis solvable; its word is not a proper power, so it covers no smaller\ncycle, and it is minimal, with $2n$ instances. For two copies of the\nground clause $[\\sy k^+(\\sy a), \\sy k^-(\\sy a)]$, every cyclic word in the\ntwo copies that is not a proper power gives a minimal interaction. A\nground programme with finitely many clauses that is one-partner on $H$ has\nfinitely many minimal interactions, one for each component of its partner\ngraph whose positions are all private (Proposition~\\ref{prop:covers}).\nThe weights still decide two classes of programmes with finitely many\nclauses, in which a programme can have infinitely many minimal\ninteractions (Proposition~\\ref{one-partner:two-classes}).",
    "checks": []
   },
   {
@@ -8371,8 +8371,8 @@
    "proofs": [
     {
      "file": "sections/app-one-partner.tex",
-     "line": 1329,
-     "end_line": 1610
+     "line": 1331,
+     "end_line": 1614
     }
    ],
    "cites": [
@@ -8387,7 +8387,7 @@
     "one-partner:finite-programmes"
    ],
    "fingerprint": "400d2fde938e4e4b",
-   "proof_fingerprint": "bb7d7a4e753b69d9",
+   "proof_fingerprint": "1f9b26cdfb08bb6e",
    "statement": "Let $\\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground\nplain programmes with finitely many clauses, both in one of the following\nclasses.\n\\begin{enumerate}\n\\item For an atom $a$ on $H$, each clause of the programme lists $a^+$ and\n  $a^-$, each $j$ times for some $j \\geq 0$.\n\\item For two distinct atoms $a$ and $b$ on $H$, each clause of the\n  programme is empty, or lists two literals $u^-$ and $v^+$ of atoms $u$\n  and $v$ on $H$, or lists the four literals $a^+$, $a^-$, $b^+$ and\n  $b^-$.\n\\end{enumerate}\nIf the closed classes of $X^\\gamma_H$ and $Y^\\gamma_H$ have the same\nweights in each degree, they are equivalent as groupoids over $\\Rc$ with\nweights and degrees. In the first class, $X$ and $Y$ then have, for each\n$j$, the same number of clauses with $2j$ literals.",
    "checks": []
   },
@@ -8419,7 +8419,7 @@
     "one-partner:two-classes"
    ],
    "fingerprint": "5cefe0227d6b18f7",
-   "proof_fingerprint": "efe43db440fc0626",
+   "proof_fingerprint": "f5df6caf1ba50000",
    "statement": "Let $\\zeta_0$, $c$ and $C$ be positive reals, and $\\Phi$ an analytic\nfunction on an open set of complex numbers that contains the closed\nhalf-plane $\\operatorname{Re} \\zeta \\geq \\zeta_0$, with $|\\Phi(\\zeta)| \\leq\nC\\, e^{-c|\\zeta|}$ there. Then $\\Phi = 0$ on the half-plane.",
    "checks": []
   },
@@ -8442,7 +8442,7 @@
     {
      "file": "sections/app-one-partner.tex",
      "line": 1207,
-     "end_line": 1327
+     "end_line": 1329
     }
    ],
    "cites": [],
@@ -8451,7 +8451,7 @@
     "one-partner:two-classes"
    ],
    "fingerprint": "ea905a1a03d84e1a",
-   "proof_fingerprint": "341a221b14e1b588",
+   "proof_fingerprint": "e2999326d2888317",
    "statement": "Let $f(w) := \\sum_{j \\geq 0} w^j/(j!)^2$, an entire function. Let $w_1$,\n$w_2$, $\\varphi$ and $\\rho \\neq 0$ be rational functions of one complex\nvariable such that $\\rho\\, e^{-\\varphi} f(w_1) = f(w_2)$ on an open\ninterval of real numbers where none of them has a pole.\n\\begin{enumerate}\n\\item $w_1$ is constant exactly when $w_2$ is.\n\\item If $w_1$ and $w_2$ are constant and $f(w_1) \\neq 0$, then $\\varphi$\n  and $\\rho$ are constant.\n\\item If $w_1$ and $w_2$ are not constant, then $w_1 = w_2$, $\\varphi$ is\n  constant and $\\rho = e^\\varphi$.\n\\end{enumerate}",
    "checks": []
   },

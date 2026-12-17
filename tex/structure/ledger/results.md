@@ -190,7 +190,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-174](#str-174) | Question 9.4 |  | other |  | [sections/s9-conclusion.tex:242](../sections/s9-conclusion.tex#L242) |
 | [STR-175](#str-175) | Proposition 9.5 | Rings | by hand |  | [sections/s9-conclusion.tex:255](../sections/s9-conclusion.tex#L255) |
 | [STR-176](#str-176) | Question 9.6 |  | open |  | [sections/s9-conclusion.tex:282](../sections/s9-conclusion.tex#L282) |
-| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:328](../sections/s9-conclusion.tex#L328) |
+| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:330](../sections/s9-conclusion.tex#L330) |
 | [STR-178](#str-178) | Lemma A.1 | Variables outside the equations | partly Lean | 2 | [sections/app-proofs-calculus.tex:110](../sections/app-proofs-calculus.tex#L110) |
 | [STR-179](#str-179) | Lemma A.2 | The support after execution | by hand |  | [sections/app-proofs-remember.tex:156](../sections/app-proofs-remember.tex#L156) |
 | [STR-180](#str-180) | Lemma A.3 |  | partly Lean | 2 | [sections/app-proofs-context.tex:93](../sections/app-proofs-context.tex#L93) |
@@ -5171,7 +5171,7 @@ occurrences, then
 <a id="str-171"></a>
 
 - Label `conclusion:p-subgroups`; [sections/s9-conclusion.tex:167–178](../sections/s9-conclusion.tex#L167); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/app-one-partner.tex:1619–1687](../sections/app-one-partner.tex#L1619).
+- Proofs: [sections/app-one-partner.tex:1623–1691](../sections/app-one-partner.tex#L1623).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.3](#str-180), [Lemma B.7](#str-217), [Lemma B.6](#str-216), [Lemma B.5](#str-215), [Lemma 2.3](#str-007).
 - Cited by: [Corollary 9.2](#str-172), [Corollary 9.3](#str-173).
@@ -5194,7 +5194,7 @@ of degree $n$.
 <a id="str-172"></a>
 
 - Label `conclusion:four-ports`; [sections/s9-conclusion.tex:194–202](../sections/s9-conclusion.tex#L194); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/app-one-partner.tex:1689–1702](../sections/app-one-partner.tex#L1689).
+- Proofs: [sections/app-one-partner.tex:1693–1706](../sections/app-one-partner.tex#L1693).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171), [Lemma B.5](#str-215).
 - Fingerprint `5b9fe204d29219f7`, proofs `c26fd5433a4103ab`.
@@ -5214,7 +5214,7 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree.
 <a id="str-173"></a>
 
 - Label `conclusion:finitely-many-degrees`; [sections/s9-conclusion.tex:215–224](../sections/s9-conclusion.tex#L215); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/app-one-partner.tex:1704–1711](../sections/app-one-partner.tex#L1704).
+- Proofs: [sections/app-one-partner.tex:1708–1715](../sections/app-one-partner.tex#L1708).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171).
 - Fingerprint `b95da2f9e52d5024`, proofs `4c879ed357d5d2c1`.
@@ -5279,7 +5279,7 @@ Are there such programmes with finitely many clauses?
 
 <a id="str-177"></a>
 
-- Label `q:groups-plain`; [sections/s9-conclusion.tex:328–334](../sections/s9-conclusion.tex#L328); Section 9.2 (Minimality and full abstraction).
+- Label `q:groups-plain`; [sections/s9-conclusion.tex:330–336](../sections/s9-conclusion.tex#L330); Section 9.2 (Minimality and full abstraction).
 - Status: open
 - Fingerprint `0b8f1f56b3f1cec2`.
 
@@ -6589,7 +6589,7 @@ a rank that is one function of their size on both sides.
 - Label `one-partner:finite-programmes`; [sections/app-one-partner.tex:1087–1106](../sections/app-one-partner.tex#L1087); Section B.4 (When weights decide).
 - Status: by hand, proof in the paper
 - Cites: [Proposition B.11](#str-219), [Proposition B.2](#str-212), [Proposition B.15](#str-241).
-- Fingerprint `7b072f33a58e6ab3`.
+- Fingerprint `9eb5d8edadab3f03`.
 
 ```latex
 A programme with finitely many clauses has finitely many closed classes in
@@ -6608,8 +6608,8 @@ ground programme with finitely many clauses that is one-partner on $H$ has
 finitely many minimal interactions, one for each component of its partner
 graph whose positions are all private (Proposition~\ref{prop:covers}).
 The weights still decide two classes of programmes with finitely many
-clauses and infinitely many minimal interactions
-(Proposition~\ref{one-partner:two-classes}).
+clauses, in which a programme can have infinitely many minimal
+interactions (Proposition~\ref{one-partner:two-classes}).
 ```
 
 ### STR-241: Proposition B.15 (Two classes where the weights decide)
@@ -6617,11 +6617,11 @@ clauses and infinitely many minimal interactions
 <a id="str-241"></a>
 
 - Label `one-partner:two-classes`; [sections/app-one-partner.tex:1117–1134](../sections/app-one-partner.tex#L1117); Section B.4 (When weights decide).
-- Proofs: [sections/app-one-partner.tex:1329–1610](../sections/app-one-partner.tex#L1329).
+- Proofs: [sections/app-one-partner.tex:1331–1614](../sections/app-one-partner.tex#L1331).
 - Status: by hand, proof in the paper
 - Cites: [Proposition B.8](#str-218), [Remark B.9](#str-239), [Proposition B.11](#str-219), [Lemma B.16](#str-242), [Lemma B.17](#str-243).
 - Cited by: [Remark B.14](#str-222).
-- Fingerprint `400d2fde938e4e4b`, proofs `bb7d7a4e753b69d9`.
+- Fingerprint `400d2fde938e4e4b`, proofs `1f9b26cdfb08bb6e`.
 
 ```latex
 Let $\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground
@@ -6649,7 +6649,7 @@ $j$, the same number of clauses with $2j$ literals.
 - Proofs: [sections/app-one-partner.tex:1165–1187](../sections/app-one-partner.tex#L1165).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition B.15](#str-241).
-- Fingerprint `5cefe0227d6b18f7`, proofs `efe43db440fc0626`.
+- Fingerprint `5cefe0227d6b18f7`, proofs `f5df6caf1ba50000`.
 
 ```latex
 Let $\zeta_0$, $c$ and $C$ be positive reals, and $\Phi$ an analytic
@@ -6663,10 +6663,10 @@ C\, e^{-c|\zeta|}$ there. Then $\Phi = 0$ on the half-plane.
 <a id="str-243"></a>
 
 - Label `one-partner:rigid`; [sections/app-one-partner.tex:1192–1204](../sections/app-one-partner.tex#L1192); Section B.4 (When weights decide).
-- Proofs: [sections/app-one-partner.tex:1207–1327](../sections/app-one-partner.tex#L1207).
+- Proofs: [sections/app-one-partner.tex:1207–1329](../sections/app-one-partner.tex#L1207).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition B.15](#str-241).
-- Fingerprint `ea905a1a03d84e1a`, proofs `341a221b14e1b588`.
+- Fingerprint `ea905a1a03d84e1a`, proofs `e2999326d2888317`.
 
 ```latex
 Let $f(w) := \sum_{j \geq 0} w^j/(j!)^2$, an entire function. Let $w_1$,

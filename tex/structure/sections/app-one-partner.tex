@@ -1101,8 +1101,8 @@ ground programme with finitely many clauses that is one-partner on $H$ has
 finitely many minimal interactions, one for each component of its partner
 graph whose positions are all private (Proposition~\ref{prop:covers}).
 The weights still decide two classes of programmes with finitely many
-clauses and infinitely many minimal interactions
-(Proposition~\ref{one-partner:two-classes}).
+clauses, in which a programme can have infinitely many minimal
+interactions (Proposition~\ref{one-partner:two-classes}).
 \end{remark}
 % status: by hand, proof in the paper
 
@@ -1134,9 +1134,8 @@ $j$, the same number of clauses with $2j$ literals.
 \end{proposition}
 % status: by hand, proof in the paper
 
-Proposition~\ref{prop:weights-decide}(3b)--(3d) does not settle these
-classes. A connected closed interaction in which some clause has exactly
-one instance is minimal: a covering map from it to a connected closed
+A connected closed interaction in which some clause has exactly one
+instance is minimal: a covering map from it to a connected closed
 interaction keeps clauses and has fibres of one size, as in the proof of
 Proposition~\ref{prop:closed-classes}(2), so it is bijective on instances,
 hence an isomorphism. Let $C$ be the clause $[a^+, a^+, a^-, a^-]$ in the
@@ -1147,7 +1146,8 @@ each instance, around a cycle through all the instances: this gives a
 closed connected interaction accepted on $H$, which, with $q$ instances of
 $C$ among its $V$ instances, has $V + q$ links and the rank $q + 1$. With
 one instance of $C$, or with one of $C'$, it is minimal; so $C + C'$ has,
-in each size $V \geq 3$, minimal interactions of rank $2$ and of rank $V$.
+in each size $V \geq 3$, minimal interactions of rank $2$ and of rank $V$,
+and Proposition~\ref{prop:weights-decide}(3b)--(3d) does not settle it.
 The second class also contains the programme $Y$ of
 Example~\ref{one-partner:rings}.
 
@@ -1171,16 +1171,16 @@ half-plane,
 \end{leftdisplay}
 which is at most $C$ where $|\arg\zeta| \geq \theta_0$, and at most $C
 e^{(b - c)|\zeta|}$ everywhere; and $|\Phi_b| = |\Phi| \leq C$ on the line
-$\operatorname{Re}\zeta = \zeta_0$. Let $U$ be the set of the points of the
+$\operatorname{Re}\zeta = \zeta_0$. Let $W$ be the set of the points of the
 half-plane with $|\arg\zeta| \leq \theta_0$, so that $|\Phi_b| \leq C$ on
 its boundary. Fix $\beta$ with $1 < \beta < \pi/(2\theta_0)$ and $\eta >
-0$. On $U$, $|\exp(-\eta\zeta^\beta)| = \exp(-\eta|\zeta|^\beta
+0$. On $W$, $|\exp(-\eta\zeta^\beta)| = \exp(-\eta|\zeta|^\beta
 \cos(\beta\arg\zeta))$ is at most $1$, and at most $\exp(-\eta|\zeta|^\beta
 \cos(\beta\theta_0))$, with $\cos(\beta\theta_0) > 0$. So
 $\Phi_b(\zeta)\exp(-\eta\zeta^\beta)$ is at most $C$ in modulus on the
-boundary of $U$ and tends to $0$ as $|\zeta| \to \infty$ in $U$; by the
-maximum modulus principle on the bounded parts of $U$, it is at most $C$ on
-$U$. Letting $\eta \to 0$, $|\Phi_b| \leq C$ on $U$, hence on the whole
+boundary of $W$ and tends to $0$ as $|\zeta| \to \infty$ in $W$; by the
+maximum modulus principle on the bounded parts of $W$, it is at most $C$ on
+$W$. Letting $\eta \to 0$, $|\Phi_b| \leq C$ on $W$, hence on the whole
 half-plane. So $|\Phi(\zeta)| \leq C e^{-b(\operatorname{Re}\zeta -
 \zeta_0)}$ for every $b > c$, and $\Phi(\zeta) = 0$ when
 $\operatorname{Re}\zeta > \zeta_0$, hence on the half-plane.
@@ -1222,8 +1222,8 @@ $G$ had no zero on some $(x_0, \infty)$, say $G_1 > 0$ there, then $G_1''
 < 0$ there; $G_1'$ would be nonnegative, or $G_1$ would tend to $-\infty$;
 so $G_1 \geq G_1(x_0 + 1) > 0$ on $[x_0 + 1, \infty)$, then $G_1'' \leq
 -G_1(x_0 + 1)$ there, and $G_1'$ would tend to $-\infty$, a contradiction.
-Finally, the series $\hat f(w) := -2\sum_{j \geq 1} (1 + \frac12 + \cdots
-+ \frac1j)\, w^j/(j!)^2$ is entire, and $\tilde f := f \log w + \hat f$,
+Finally, the series $\hat f(w) := -2\sum_{j \geq 1} (1 + 1/2 + \cdots +
+1/j)\, w^j/(j!)^2$ is entire, and $\tilde f := f \log w + \hat f$,
 for any branch of $\log w$, also satisfies $w \tilde f'' + \tilde f' =
 \tilde f$: the terms in $\log w$ cancel, and the others give $2f' + w \hat
 f'' + \hat f' - \hat f = 0$, as the coefficients $\hat f_j$ of $\hat f$
@@ -1258,15 +1258,17 @@ not, then $f(c_1) \neq 0$, as $F_2$ is not $0$, and $F_2 = f(c_1)\, \sigma$
 vanishes only at the zeros of $\rho$, finitely many, against the above. If
 $w_2$ is a constant $c_2$ and $w_1$ is not, then likewise $f(c_2) \neq 0$,
 and $\sigma F_1 = f(c_2)$ shows that $F_1$ has no zero outside the poles of
-the four functions, finitely many, against the above. This proves~(1). In~(2), $f(c_2) = \sigma f(c_1) \neq 0$, so
-$e^{-\varphi} = f(c_2)/(f(c_1)\rho)$ is rational, $\varphi$ is constant,
-and then so is $\rho$.
+the four functions, finitely many, against the above. This proves~(1).
+In~(2), $f(c_2) = \sigma f(c_1) \neq 0$, so $e^{-\varphi} =
+f(c_2)/(f(c_1)\rho)$ is rational, $\varphi$ is constant, and then so is
+$\rho$.
 
 \emph{(3).} Replacing the variable $z$ by $1/z$ if needed, which keeps the
 relation $F_2 = \sigma F_1$, off finitely many points, and the conclusions,
 we may assume that $w_1$ has a pole in $\mathbb{C}$. Now $\tau :=
-\sigma'/\sigma = \rho'/\rho - \varphi'$ is rational, and $F_2$ satisfies the equation of $w_2$ and, multiplying the
-equation of $w_1$ for $F_1 = F_2/\sigma$ by $\sigma$,
+\sigma'/\sigma = \rho'/\rho - \varphi'$ is rational, and $F_2$ satisfies
+the equation of $w_2$ and, multiplying the equation of $w_1$ for $F_1 =
+F_2/\sigma$ by $\sigma$,
 \begin{leftdisplay}
 &F_2'' + (a_{w_1} - 2\tau)\, F_2' + (b_{w_1} - a_{w_1}\tau - \tau' +
   \tau^2)\, F_2 = 0.
@@ -1345,10 +1347,10 @@ the $b_n(t)$ determine $\Psi$. Primes mark the quantities of $Y$.
 
 \emph{The first class: counting.} Let $a$ be the atom of the clauses of
 $X$, $k_j$ the number of its clauses with $j$ literals $a^+$, and $P(x) :=
-\sum_j k_j x^j$. An interaction counted by $b_n(t)$ is a choice of a clause at each
-instance and a bijection from its occurrences of $a^+$ to its occurrences
-of $a^-$; with $L$ of each, it has $L$ links. As $L! = \int_0^\infty x^L
-e^{-x}\, dx$,
+\sum_j k_j x^j$. An interaction counted by $b_n(t)$ is a choice of a
+clause at each instance and a bijection from its occurrences of $a^+$ to
+its occurrences of $a^-$; with $L$ of each, it has $L$ links. As $L! =
+\int_0^\infty x^L e^{-x}\, dx$,
 \begin{leftdisplay}
 &b_n(t) = \sum_{j_1, \ldots, j_n} k_{j_1} \cdots k_{j_n}\, L!\, t^{L - n}
   = \int_0^\infty \bigl(P(tx)/t\bigr)^n e^{-x}\, dx, \qquad L := j_1 +
@@ -1396,7 +1398,7 @@ P^n \rangle_{Dn}$; if $D = 0$, $\vartheta_n = 1$.
 With $F(u) := e^{p_1/u}$, these give $\vartheta_n \to e^{p_1/D}$.
 
 \emph{The first class: comparison.} If $D > D'$, then $(Dn)!/(D'n)! \geq
-n!$, and $b_n(1)/b'_n(1) \geq n!\, \vartheta_n/(k'^n_{D'}\, \vartheta'_n)$
+n!$, and $b_n(1)/b'_n(1) \geq n!\, \vartheta_n/((k'_{D'})^n\, \vartheta'_n)$
 tends to infinity, as $\vartheta_n$ and $\vartheta'_n$ tend to positive
 limits; so $D = D'$. Then $(k_D/k'_D)^n = \vartheta'_n/\vartheta_n$ has a
 positive limit, so $k_D = k'_D$ and $\vartheta_n = \vartheta'_n$ for every
@@ -1473,8 +1475,10 @@ are rational functions of $z$, analytic at $0$, with $\Delta(0) = U(0) =
 the constant term in $\omega$ of $(\alpha + \beta\omega)^q (\alpha +
 \beta/\omega)^q = (\alpha^2 + \beta^2 + \alpha\beta(\omega + 1/\omega))^q$
 shows that $\Theta_q(\alpha^2, \beta^2) = \sum_i \binom{q}{2i}
-\binom{2i}{i} (\alpha\beta)^{2i} (\alpha^2 + \beta^2)^{q - 2i}$; so, by
-the binomial series $\sum_m \binom{2i + m}{m} x^m = (1 - x)^{-2i-1}$ and
+\binom{2i}{i} (\alpha\beta)^{2i} (\alpha^2 + \beta^2)^{q - 2i}$; so
+$\Theta_q(g, h) = \sum_i \binom{q}{2i} \binom{2i}{i} (gh)^i (g + h)^{q -
+2i}$, an identity of polynomials in $g$ and $h$, and, by the binomial
+series $\sum_m \binom{2i + m}{m} x^m = (1 - x)^{-2i-1}$ and
 $\sum_i \binom{2i}{i} x^i = (1 - 4x)^{-1/2}$,
 \begin{leftdisplay}
 \sum_{q \geq 0} \Theta_q(g, h)\, y^q
