@@ -539,8 +539,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 288,
-   "end_line": 306,
+   "line": 291,
+   "end_line": 309,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -567,8 +567,8 @@
    "title": "Ground codes",
    "label": "comp:codes",
    "file": "sections/s3-composition.tex",
-   "line": 323,
-   "end_line": 359,
+   "line": 326,
+   "end_line": 362,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -602,8 +602,8 @@
    "title": "Branching depths",
    "label": "comp:branching",
    "file": "sections/s3-composition.tex",
-   "line": 395,
-   "end_line": 416,
+   "line": 398,
+   "end_line": 419,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -637,8 +637,8 @@
    "title": "How fast the rank grows",
    "label": "comp:growth",
    "file": "sections/s3-composition.tex",
-   "line": 427,
-   "end_line": 434,
+   "line": 430,
+   "end_line": 437,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -671,8 +671,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 462,
-   "end_line": 473,
+   "line": 465,
+   "end_line": 476,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "partly Lean",
@@ -681,8 +681,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 481,
-     "end_line": 500
+     "line": 484,
+     "end_line": 503
     }
    ],
    "cites": [
@@ -706,8 +706,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 539,
-   "end_line": 562,
+   "line": 542,
+   "end_line": 565,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -739,8 +739,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 603,
-   "end_line": 615,
+   "line": 606,
+   "end_line": 618,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -749,8 +749,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 618,
-     "end_line": 631
+     "line": 621,
+     "end_line": 634
     }
    ],
    "cites": [],
@@ -771,8 +771,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 637,
-   "end_line": 646,
+   "line": 640,
+   "end_line": 649,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -781,8 +781,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 652,
-     "end_line": 666
+     "line": 655,
+     "end_line": 669
     }
    ],
    "cites": [
@@ -809,8 +809,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 681,
-   "end_line": 693,
+   "line": 684,
+   "end_line": 696,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -845,8 +845,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 738,
-   "end_line": 745,
+   "line": 741,
+   "end_line": 748,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -875,8 +875,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 759,
-   "end_line": 771,
+   "line": 762,
+   "end_line": 774,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
