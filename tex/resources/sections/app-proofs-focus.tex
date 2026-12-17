@@ -423,10 +423,12 @@ are distinct, so $\#_v(S) \ge 2^k - 2^{k-1} = \#_u(S)/2$.
 \end{leftdisplay}
 
 \paragraph{Slot by slot.}
-Five lemmas prepare the proof of Theorem~\ref{focus:anchors}. In this
-paragraph and the next, $u$ and $v$ are finite flat points of $R$, $x$ is
-a test of $R$ without plain terms, and $S$ is a skeleton of $x$ with $n$
-slots. As in the proof of Proposition~\ref{focus:constant-factor}, $H(S)$
+Five lemmas prepare the proofs of Theorems~\ref{focus:patterns},
+\ref{focus:anchors} and~\ref{focus:least-constant}. In this paragraph and
+in the proofs that use these lemmas, $u$ and $v$ are finite flat points of
+$R$, $x$ is a test of $R$ without plain terms, and $S$ is a skeleton of
+$x$ with $n$ slots. As in the proof of
+Proposition~\ref{focus:constant-factor}, $H(S)$
 is the multigraph whose vertices are the test instances of $S$ and whose
 edges are its slots, each joining the instance that it meets at $\sy a^+$
 to the one that it meets at $\sy b^-$; it is connected, and its cycle
@@ -460,69 +462,87 @@ times $\#_S$ with $q$ there, the other parts being the same.
 
 \begin{lemma}[Cut]\label{focus:cut}
 Let $k$ be a slot of $S$, and let flows be given in the other slots.
-Assume that $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the
-cycle of $H(S)$, and another slot of the cycle holds a rectangular flow.
-Then no flow works at $k$, or there is a rectangle $Q$ such that a flow
-works at $k$ exactly when it has a common instance with $Q$.
+\begin{enumerate}
+\item No flow works at $k$, or there is a pattern $Q$ such that a flow
+  works at $k$ exactly when it has a common instance with $Q$.
+  \proofsitemlabel{focus:cut-1}
+\item If $k$ is a bridge, or if $S$ has cycle rank $1$, $k$ is on the
+  cycle of $H(S)$, and another slot of the cycle holds a rectangular flow,
+  then $Q$ can be taken to be a rectangle.
+  \proofsitemlabel{focus:cut-2}
+\end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Let $X$ be the test instance that the slot $k$ meets at $\sy a^+$, and $Y$
-the one that it meets at $\sy b^-$. If $k$ is a bridge, removing it leaves
-two components, one containing $X$ and the other $Y$. Otherwise, let $c$
-be the other slot of the cycle, with the rectangular flow; removing $k$
-leaves a tree, in which the path from $X$ to $Y$ is the rest of the cycle
-and passes through $c$, so removing $c$ as well leaves two components, one
-containing $X$ and the other $Y$. Call them $C_1$ and $C_2$, with $X$ in
-$C_1$. Let $E$ be the equations of the slots other than $k$, each slot
-holding a new instance of its flow. Put into $E_1$ the equations of the
-slots with both ends in $C_1$, and into $E_2$ those of the slots with both
-ends in $C_2$. In the second case, the slot $c$ holds an instance $(r,
-r')$ of its flow, and has one end in each component; put its equation
-with the argument of its end in $C_1$ into $E_1$, and the other into
-$E_2$. The variables of a test instance of $C_1$ occur only in $E_1$ and
-in the equations of the slot $k$, and likewise for $C_2$ and $E_2$; those
-of a flow instance occur only in the equations of its slot; and $r$ and
-$r'$ have no variable in common. So,
-calling the variables of $E_1$ and of $X$ those of the first side, and the
-variables of $E_2$ and of $Y$ those of the second, the two sides share no
-variable.
-
-If $E_1$ or $E_2$ has no solution, no flow works at $k$. Otherwise let
-$\theta_1$ and $\theta_2$ be idempotent most general unifiers of $E_1$ and
-of $E_2$, each moving and introducing only variables of its own equations.
-Then $\theta := \theta_1 \cup \theta_2$ is a most general unifier of $E$,
-and the solutions of $E$ are the substitutions $\theta$ followed by any
+(1) Let $X$ be the test instance that the slot $k$ meets at $\sy a^+$,
+with the argument $s_k$, and $Y$ the one that it meets at $\sy b^-$, with
+the argument $s'_k$. Let $E$ be the equations of the slots other than $k$,
+each slot holding a new instance of its flow. If $E$ has no solution, no
+flow works at $k$. Otherwise let $\theta$ be an idempotent principal
+unifier of $E$ that moves and introduces only variables of $E$; the
+solutions of $E$ are the substitutions $\theta$ followed by any
 substitution. Let $F$ be a flow, and $(t, t')$ a new instance of it. With
 $F$ in the slot $k$, the equations are those of $E$ and $t \eqd s_k$, $t'
-\eqd s'_k$, where $s_k$ is an argument of $X$ and $s'_k$ one of $Y$. As
-$\theta$ moves no variable of $t$ and $t'$, they are solvable exactly when
-$t \eqd s_k \theta_1$ and $t' \eqd s'_k \theta_2$ are. The terms $s_k
-\theta_1$ and $s'_k \theta_2$ have their variables on the first and on the
-second side, so $Q := (s_k \theta_1, s'_k \theta_2)$ is a rectangle, and
-these two equations are solvable exactly when $F$ and $Q$ have a common
-instance.
+\eqd s'_k$. As $\theta$ moves no variable of $t$ and $t'$, they are
+solvable exactly when $t \eqd s_k[\theta]$ and $t' \eqd s'_k[\theta]$ are,
+that is, when $F$ has a common instance with the pattern $Q :=
+(s_k[\theta], s'_k[\theta])$.
+
+(2) If $k$ is a bridge, removing it leaves two components, one containing
+$X$ and the other $Y$. Otherwise, let $c$ be the other slot of the cycle,
+with the rectangular flow; removing $k$ leaves a tree, in which the path
+from $X$ to $Y$ is the rest of the cycle and passes through $c$, so
+removing $c$ as well leaves two components, one containing $X$ and the
+other $Y$. Call them $C_1$ and $C_2$, with $X$ in $C_1$. Put into $E_1$
+the equations of the slots with both ends in $C_1$, and into $E_2$ those
+of the slots with both ends in $C_2$. In the second case, the slot $c$
+holds an instance $(r, r')$ of its flow, and has one end in each
+component; put its equation with the argument of its end in $C_1$ into
+$E_1$, and the other into $E_2$. So $E$ is the union of $E_1$ and $E_2$.
+The variables of a test instance of $C_1$ occur only in $E_1$ and in the
+equations of the slot $k$, and likewise for $C_2$ and $E_2$; those of a
+flow instance occur only in the equations of its slot; and $r$ and $r'$
+have no variable in common. So, calling the variables of $E_1$ and of $X$
+those of the first side, and the variables of $E_2$ and of $Y$ those of
+the second, the two sides share no variable. If $E$ has a solution, let
+$\theta_1$ and $\theta_2$ be idempotent principal unifiers of $E_1$ and of
+$E_2$, each moving and introducing only variables of its own equations.
+Then $\theta := \theta_1 \cup \theta_2$ is an idempotent principal unifier
+of $E$ that moves and introduces only variables of $E$, and the terms
+$s_k[\theta] = s_k[\theta_1]$ and $s'_k[\theta] = s'_k[\theta_2]$ of the
+pattern $Q$ of (1) have their variables on the first and on the second
+side; so $Q$ is a rectangle.
 \end{proof}
 
 \begin{lemma}[Swap]\label{focus:swap}
-Assume condition (4) of Theorem~\ref{focus:flow-chain}, and let parts of
-$N(u)$ or of $N(v)$ be given in the slots other than a slot $k$. Assume
-that $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the cycle
-of $H(S)$, and another slot of the cycle has a part whose flows are all
-rectangular. Then every part of $N(u)$ can be replaced by $N(v)$ in the
-slot $k$ at the factor $1$.
+Let parts of $N(u)$ or of $N(v)$ be given in the slots other than a slot
+$k$.
+\begin{enumerate}
+\item If $\kappa \in [0, \infty)$ and $\gw{u}(Q) \le \kappa\, \gw{v}(Q)$
+  for every pattern $Q$, then every part of $N(u)$ can be replaced by
+  $N(v)$ in the slot $k$ at the factor $\kappa$.
+  \proofsitemlabel{focus:swap-1}
+\item Assume condition (4) of Theorem~\ref{focus:flow-chain}, and that $k$
+  is a bridge, or that $S$ has cycle rank $1$, $k$ is on the cycle of
+  $H(S)$, and another slot of the cycle has a part whose flows are all
+  rectangular. Then every part of $N(u)$ can be replaced by $N(v)$ in the
+  slot $k$ at the factor $1$.
+  \proofsitemlabel{focus:swap-2}
+\end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
 Choose a flow of its part in each other slot. If no flow works at $k$,
-both sides are $0$. Otherwise, let $Q$ be the rectangle of
-Lemma~\ref{focus:cut}. The left side is at most the total weight of the
+both sides are $0$. Otherwise, let $Q$ be the pattern of
+Lemma~\ref{focus:cut}(1), a rectangle under the assumptions of (2), by
+Lemma~\ref{focus:cut}(2). The left side is at most the total weight of the
 flows of $N(u)$ that have a common instance with $Q$, which is
-$\gw{N(u)}(Q) = \gw{u}(Q)$, and the right side is $\gw{N(v)}(Q) =
-\gw{v}(Q)$, by the remark before Proposition~\ref{focus:rectangle-probe}.
-Condition (4) compares them.
+$\gw{N(u)}(Q) = \gw{u}(Q)$, and the sum on the right side is
+$\gw{N(v)}(Q) = \gw{v}(Q)$, by the remark before
+Proposition~\ref{focus:rectangle-probe}. The assumption of (1), or
+condition (4), compares them.
 \end{proof}
 
 \begin{lemma}[Trees]\label{focus:trees}
@@ -533,7 +553,7 @@ $p_1, \dots, p_n$ of $N(u)$; in particular, $\#_u(S) \le \#_v(S)$.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Every slot is a bridge. So, by Lemma~\ref{focus:swap}, $p_1$ can be
+Every slot is a bridge. So, by Lemma~\ref{focus:swap}(2), $p_1$ can be
 replaced by $N(v)$ in the slot $1$ at the factor $1$; then $p_2$ in the
 slot $2$, the slot $1$ now holding $N(v)$; and so on up to the slot $n$,
 which gives $\#_S(N(v), \dots, N(v)) = \#_v(S)$.
@@ -594,6 +614,26 @@ infinite, as in Step 1 of the proof of
 Proposition~\ref{focus:constant-factor}.
 \end{proof}
 
+\paragraph{Patterns.}
+We prove Theorem~\ref{focus:patterns}. (1) By Lemma~\ref{focus:swap}(1)
+with $\kappa = 1$, $N(u)$ can be replaced by $N(v)$ in the slot $1$ at the
+factor $1$; then in the slot $2$, the slot $1$ now holding $N(v)$; and so
+on up to the slot $n$. This gives $\#_u(S) \le \#_v(S)$, and the count
+gives $\Phi_x(u) \le \Phi_x(v)$.
+
+(2) By (1), it remains to show that condition (2) gives the comparison on
+patterns. Let $(t, t')$ be a pattern, let $W$ be the total weight of the
+flows of $N(v)$, which is finite, and, for $\lambda > 0$ with $\lambda W <
+1$, let $x_\lambda := \lambda\, [\sy a^+(t), \sy b^-(t')]$. By
+Proposition~\ref{focus:pattern-probe} and condition (2),
+\begin{leftdisplay}
+\lambda\, \gw{u}(t, t') \le \Phi_{x_\lambda}(u) \le \Phi_{x_\lambda}(v)
+  \le \lambda\, \gw{v}(t, t') - \log(1 - \lambda W) - \lambda W.
+\end{leftdisplay}
+Dividing by $\lambda$ and letting $\lambda$ tend to $0$ gives $\gw{u}(t,
+t') \le \gw{v}(t, t')$, as $(-\log(1 - \lambda W) - \lambda W)/\lambda$
+tends to $0$.
+
 \paragraph{Rectangular anchors.}
 We prove Theorem~\ref{focus:anchors}. Part (2) is the case of (1) without
 unanchored flows, with the empty plan. For (1), let $\pi$ be a transport
@@ -643,10 +683,10 @@ Lemma~\ref{focus:one-slot}. Now:
 \begin{itemize}
 \item $P_0 \le Q_0$: replace $u_0$ by $v_V$ in the slots of the cycle by
   the plan, one after the other, and then $u_{<\infty}$ by $N(v)$ in the
-  bridges by Lemma~\ref{focus:swap}.
+  bridges by Lemma~\ref{focus:swap}(2).
 \item $P_j^1 \le (W_1/w_1)\, Q_j$: replace $u_0$ by $v_V$ in the slots
   $c_1, \dots, c_{j-1}$ by the plan. As the flows of $u_1$, in the slot
-  $c_j$, are rectangular, Lemma~\ref{focus:swap} then replaces
+  $c_j$, are rectangular, Lemma~\ref{focus:swap}(2) then replaces
   $u_{<\infty}$ by $N(v)$ in all the other slots. Last,
   Lemma~\ref{focus:one-slot} replaces $u_1$ by $v_{\bar V}$ in the slot
   $c_j$ at the factor $W_1/w_1$: by
@@ -656,16 +696,145 @@ Lemma~\ref{focus:one-slot}. Now:
 \item $P_j^2 \le (W_2/w_2)\, Q_j$: replace $u_0$ by $v_V$ in the slots
   $c_1, \dots, c_{j-1}$ by the plan, and then $u_2$ by $v_1$ in the slot
   $c_j$ at the factor $W_2/w_2$, by Lemma~\ref{focus:one-slot}. As the
-  flows of $v_1$ are rectangular, Lemma~\ref{focus:swap} then replaces
+  flows of $v_1$ are rectangular, Lemma~\ref{focus:swap}(2) then replaces
   $u_{<\infty}$ by $N(v)$ in all the other slots; and $v_1$ is a part of
   $v_{\bar V}$.
 \end{itemize}
 Adding up, $\#_u(S) \le Q_0 + (W_1/w_1 + W_2/w_2) \sum_j Q_j \le K\,
 \#_v(S)$.
 
+\paragraph{Two flows above.}
+We prove Proposition~\ref{focus:two-flows}. Condition (4) implies (5), so,
+by Lemma~\ref{focus:finite-leaves}(1), every flow of $N(u)$ is an instance
+of $G_1$ or of $G_2$, and has a finite weight. Let $U_{12}$ be the set of
+the flows of $N(u)$ that are instances of both. A transport plan sends the
+flows of $U_A$ to $G_A$ only, so there is none if $N(u)(U_A) > w_A$ for
+some $A$. Otherwise, let $r_A := w_A - N(u)(U_A) \ge 0$. The rectangle
+$(y, y')$ has a common instance with every flow, so (4) there gives
+$N(u)(U_1) + N(u)(U_2) + N(u)(U_{12}) \le w_1 + w_2$, that is,
+$N(u)(U_{12}) \le r_1 + r_2$. If $N(u)(U_{12}) = 0$, send each flow of
+$U_A$ to $G_A$. Otherwise let $\kappa := \min(1, r_1/N(u)(U_{12}))$, and
+\begin{leftdisplay}
+\pi(F, G_A) &:= N(u)(F) && \text{for } F \in U_A,\\
+\pi(F, G_1) &:= \kappa\, N(u)(F), \quad \pi(F, G_2) := (1 - \kappa)\,
+  N(u)(F) && \text{for } F \in U_{12}.
+\end{leftdisplay}
+The row sums are the weights of $N(u)$. The column of $G_1$ adds up to
+$N(u)(U_1) + \min(N(u)(U_{12}), r_1) \le w_1$, and that of $G_2$ to
+$N(u)(U_2) + \max(0, N(u)(U_{12}) - r_1) \le N(u)(U_2) + r_2 = w_2$. So
+$\pi$ is a transport plan.
+
+\paragraph{The least constant.}
+We prove Theorem~\ref{focus:least-constant}. (1) Let $(t, t')$ be a
+pattern with $\gw{v}(t, t') > 0$, and let $W$ and $x_\lambda$ be as in the
+proof of Theorem~\ref{focus:patterns}. Then $\Phi_{x_\lambda}(v) < \infty$
+and $x_\lambda(\emptyconf) = 0$, so the domination and
+Proposition~\ref{focus:pattern-probe} give
+\begin{leftdisplay}
+\lambda\, \gw{u}(t, t') \le \Phi_{x_\lambda}(u) \le K\,
+  \Phi_{x_\lambda}(v) \le K\, \bigl(\lambda\, \gw{v}(t, t') - \log(1 -
+  \lambda W) - \lambda W\bigr),
+\end{leftdisplay}
+and, as $\lambda$ tends to $0$, $\gw{u}(t, t') \le K\, \gw{v}(t, t')$. So
+$K \ge \rho$.
+
+(2) Condition (4) implies (5), so, by Lemma~\ref{focus:finite-leaves}(1),
+every flow $F$ of $N(u)$ is an instance of a flow $G$ of $N(v)$, and
+$N(u)(F)$ is finite, as the weights of $N(v)$ are. If $N(v)$ has no flow,
+neither has $N(u)$, and all the counts are $0$. Otherwise, a common
+instance of $F$ and a pattern is one of $G$ and the pattern, so a pattern
+$Q$ with
+$\gw{u}(Q) > 0$ has $\gw{v}(Q) \ge w$, the least weight of a flow of
+$N(v)$, while $\gw{u}(Q) \le W_u$, the total weight of $N(u)$. Hence $\rho
+\le W_u/w < \infty$, and $\gw{u}(Q) \le \rho\, \gw{v}(Q)$ for every
+pattern $Q$.
+
+Let $\Phi_x(v) < \infty$, so that $x(\emptyconf) < \infty$. By the count,
+it is enough to show that $\#_u(S) \le \rho\, \#_v(S)$ for every skeleton
+$S$ of $x$ with $c(S) > 0$ and $\#_u(S) > 0$; by
+Lemma~\ref{focus:finite-leaves}(2), $S$ has cycle rank at most $1$.
+Replace $N(u)$ by $N(v)$ in the slots one at a time: in one slot $k_0$ at
+the factor $\rho$, by Lemma~\ref{focus:swap}(1), and in the others at the
+factor $1$, by Lemma~\ref{focus:swap}(2), in an order that lets this
+lemma apply. If $S$ has cycle rank $0$, let $k_0$ be any slot; the others
+are bridges. If $S$ has cycle rank $1$, let $c_1, \dots, c_m$ be the slots
+of its cycle. If every flow of $N(u)$ is rectangular, replace first the
+bridges and $c_1, \dots, c_{m-1}$, the slot $c_m$ still holding $N(u)$,
+and last $k_0 := c_m$. If every flow of $N(v)$ is rectangular, replace
+first $k_0 := c_1$, and then the other slots, $c_1$ now holding $N(v)$.
+This gives $\#_u(S) \le \rho\, \#_v(S)$, and the bound. As domination asks
+for a constant of at least $1$, $v$ dominates $u$ with the constant
+$\max(1, \rho)$, and, by (1), with no smaller one.
+
+\paragraph{Scaled tests.}
+We prove Proposition~\ref{focus:scaled}. A skeleton $S$ of $x$ with $N_S
+:= \sum_X m_X$ test instances is a skeleton of $\lambda x$, with the
+coefficient $\lambda^{N_S}\, c(S)$, where $c(S)$ is its coefficient for
+$x$. So, by the count, for $w \in \{u, v\}$,
+\begin{leftdisplay}
+f_w(\lambda) = \sum_{N \ge 1} a_N(w)\, \lambda^N, \qquad a_N(w) :=
+  \sum_{N_S = N} c(S)\, \#_w(S) \in [0, \infty],
+\end{leftdisplay}
+a power series with nonnegative coefficients. If $f_v(\lambda_1) < \infty$
+for some $\lambda_1 > 0$, then $\Phi_{\lambda_1 x}(v) < \infty$, so
+$\Phi_{\lambda_1 x}(u) < \infty$, as $u \sqsubseteq v$, and
+$f_u(\lambda_1) < \infty$. Then the coefficients $a_N(u)$ and $a_N(v)$ are
+finite, and both series converge uniformly on $[0, \lambda_1]$, by
+comparison with their values at $\lambda_1$.
+
+If $a_N(u) > 0$, some skeleton $S$ with $N_S = N$ and $c(S) > 0$ has a
+filling $\alpha$ by $N(u)$, of positive weight, with $S_\alpha$ solvable.
+Condition (3) implies (5), so, by Lemma~\ref{focus:finite-leaves}(1), each
+$\alpha(i)$ is an instance of a flow $\beta(i)$ of $N(v)$; then $S_\beta$
+is solvable, as in the proof of Lemma~\ref{focus:one-slot}, and has a
+positive weight, so $a_N(v) > 0$. If every $a_N(v)$ is $0$, so is every
+$a_N(u)$, and any $K$ serves. Otherwise let $N_0$ be the least $N$ with
+$a_N(v) > 0$, so that $a_N(u) = 0$ for $N < N_0$, and let
+\begin{leftdisplay}
+g_w(\lambda) := \sum_{N \ge N_0} a_N(w)\, \lambda^{N - N_0}, \qquad
+  \text{so that } f_w(\lambda) = \lambda^{N_0} g_w(\lambda) \text{ for }
+  \lambda > 0.
+\end{leftdisplay}
+Let $\Lambda \in (0, \lambda_v)$, and $\lambda_1 \in (\Lambda,
+\lambda_v)$. Then $f_v(\lambda_1) < \infty$, as $f_v$ does not decrease,
+so $g_u$ and $g_v$ converge uniformly on $[0, \lambda_1]$, by the above;
+they are continuous there, and $g_v \ge a_{N_0}(v) > 0$. So $g_u/g_v$ is
+continuous on $[0, \Lambda]$, hence bounded by some $K$, and $f_u \le K
+f_v$ on $(0, \Lambda]$. If $0 < \lambda_v < \infty$ and $f_v(\lambda_v) <
+\infty$, the same holds with $\lambda_1 = \Lambda = \lambda_v$.
+
+\paragraph{Rational tests.}
+We prove Proposition~\ref{focus:rational-tests}. When a weight of a test
+grows, its outcome does not decrease, by the count: $x(\emptyconf)$ and
+every coefficient $c(S)$ grow, and the counts $\#_w(S)$ do not depend on
+$x$. (1) Let $\lambda > 1$ with $\Phi_{\lambda x}(v) < \infty$. Let $x'$
+have, at each clause $X$, the weight $x(X)$ if it is a rational number or
+$\infty$, and otherwise a rational number in the interval $(x(X), \lambda
+x(X))$. Then $x'$ is a rational test of $R$ without plain terms, and $x
+\le x' \le \lambda x$ clause by clause, so $\Phi_{x'}(v) \le \Phi_{\lambda
+x}(v) < \infty$; hence $\Phi_{x'}(u) < \infty$, as $u
+\sqsubseteq_{\mathbb{Q}} v$, and $\Phi_x(u) \le \Phi_{x'}(u) < \infty$,
+against the assumption. (2) If every weight of $x$ is a rational number or
+$\infty$, then $u \sqsubseteq_{\mathbb{Q}} v$ gives $\Phi_x(u) < \infty$. (3)
+Let $x_n$, for $n \ge 1$, have the weight $x(X)$ at each clause $X$ where
+it is a rational number or $\infty$, and otherwise rational numbers that
+increase to $x(X)$ as $n$ grows. These are rational tests of $R$ without
+plain terms, with $x_n \le x$, so $\Phi_{x_n}(v) \le \Phi_x(v) < \infty$,
+and $x_n(\emptyconf) \le x(\emptyconf) \le \Phi_x(v)$. Each coefficient
+$c(S)$ is a product of powers of finitely many weights, divided by a
+number that does not depend on them; so the coefficients for $x_n$
+increase to those for $x$, and, by monotone convergence,
+\begin{leftdisplay}
+\Phi_{x_n}(u) - x_n(\emptyconf) &= \sum_S c_{x_n}(S)\, \#_u(S)\\
+  &\to \sum_S c_x(S)\, \#_u(S) = \Phi_x(u) - x(\emptyconf) = \infty,
+\end{leftdisplay}
+while $K\, (\Phi_{x_n}(v) - x_n(\emptyconf)) \le K\, \Phi_x(v)$. So some
+$x_n$ serves as $x'$.
+
 \paragraph{Special cases.}
-We prove Proposition~\ref{focus:flow-special}. In both parts (1) implies
-(2), (3) and (4) by Theorem~\ref{focus:flow-chain}, and (4) implies (5).
+We prove Proposition~\ref{focus:flow-special}. In parts (1) and (2), (1)
+implies (2), (3) and (4) by Theorem~\ref{focus:flow-chain}, and (4) implies
+(5).
 
 (1) Assume (5). Distinct ground flows are not instances of one another, so
 by Theorem~\ref{thm:normal-form}(1) the ground weight $\gw{v} = \gw{N(v)}$
@@ -683,6 +852,29 @@ flow has a common instance with the rectangle $(y, y')$, so its weights are
 the total weights of the flows of $N(u)$ and of $N(v)$, which (4) compares.
 Conversely, if every flow of $N(u)$ is an instance of $G$, with a total
 weight of at most $w$, the plan that sends all of $N(u)$ to $G$ gives (1).
+
+(3) Let every flow of $u$ and of $v$ be an instance of $G_0 = (r, r')$,
+and assume first that every variable of $r'$ occurs in $r$. Let $(t, t')$
+be a pattern. If $G_0$ has no common instance with it, nor has any flow of
+$u$ or of $v$, and both weights on the pattern are $0$. Otherwise, rename
+the variables of $G_0$ apart from those of the pattern, let $\mu$ be a
+principal unifier of $r \eqd t$ and $r' \eqd t'$, and let $z$ be a
+variable that occurs neither in $r[\mu]$ nor in the flows. We show that a
+flow $F = (r[\theta], r'[\theta])$, written with new variables, has a
+common instance with $(t, t')$ exactly when it has one with the rectangle
+$(r[\mu], z)$. A common instance of $F$ and $(t, t')$ is one of $G_0$ and
+$(t, t')$, so an instance of $(r[\mu], r'[\mu])$, and then also one of
+$(r[\mu], z)$. Conversely, a common instance of $F$ and $(r[\mu], z)$ has
+the first term $r[\theta][\sigma] = r[\mu][\sigma]$ for a substitution
+$\sigma$, as $F$ and the rectangle have no common variable. Then the
+substitutions $\theta\sigma$ and $\mu\sigma$ agree on every variable of
+$r$, so on every variable of $r'$, and $F[\sigma] = (r[\mu],
+r'[\mu])[\sigma]$ is a common instance of $F$ and of $(t, t')$. So each of
+$u$ and $v$ weighs on $(t, t')$ what it weighs on the rectangle $(r[\mu],
+z)$, and condition (4) gives $\gw{u}(t, t') \le \gw{v}(t, t')$ for every
+pattern; this gives (2) by Theorem~\ref{focus:patterns}(1), and (2)
+implies (3) and (4). If every variable of $r$ occurs in $r'$, exchange the
+roles of the two arguments, with the rectangle $(z, r'[\mu])$.
 
 \paragraph{A tape test.}
 We prove Proposition~\ref{focus:tape}. Write $X^+$ and $X^-$ for the first
@@ -852,3 +1044,471 @@ $y_j$. Hence, for $0 < \lambda < 1$, the outcomes are $-2 \log(1 - \lambda)$
 against $u$ and $-\log(1 - \lambda)$ against $v$: this test shows that (2)
 fails, by a factor $2$, but its outcomes are finite for the same
 $\lambda$.
+
+\paragraph{Bulk tests.}
+We prove Theorem~\ref{focus:bulk}. Write $A_\ell := ((y, \ell), (y,
+\ell))$ for $\ell$ one of $\sy c$ and $\sy d$.
+
+(1) By the paragraph \emph{Condition (4)} of the proof of
+Proposition~\ref{focus:tape}, if $A_{\sy c}$ or $A_{\sy d}$ has a common
+instance with a rectangle, so has $(y, y)$, and if both have, so has $((y,
+y'), y')$. So, on a rectangle, $u$ weighs at most $\max(a, b)$ where $v$
+weighs at least $g$, or $a + b$ where $v$ weighs $g + e$, or $0$; this
+gives (4) under the two conditions. Conversely, the rectangle $((y_1, \sy
+c), (y_2, \sy c))$ has a common instance with $A_{\sy c}$ and $(y, y)$, and
+none with $A_{\sy d}$ or $((y, y'), y')$, which would make $\sy c$ equal
+to $\sy d$, or to the pair $(y_2, \sy c)$; so (4) asks $a \le g$, and in
+the same way $b \le g$. The rectangle $(y_1, y_2)$ has a common instance
+with every flow, and asks $a + b \le g + e$.
+
+(2) Let $a + b \le g$. Sending $A_{\sy c}$ and $A_{\sy d}$ to $(y, y)$ with
+their weights is a transport plan, which gives (1). A filling by $u$ with
+solvable equations remains solvable when every slot holds $(y, y)$
+instead, as in the proof of Lemma~\ref{focus:one-slot}, and the $2^n$
+fillings by $u$ of a skeleton $S$ with $n$ slots weigh $(a + b)^n$ in all;
+so $\#_u(S) \le (a + b)^n \le g^n \le \#_v(S)$ if some of them is
+solvable, and $\#_u(S) = 0$ otherwise. By the count, this gives (2) and the
+domination with the constant $1$, and then (3) and $u
+\sqsubseteq_{\mathbb{Q}} v$. Conversely, (1) implies (2), which implies (3),
+which implies $u \sqsubseteq_{\mathbb{Q}} v$, and the domination with a
+constant implies (3); and if $a + b > g$, part (4) gives rational tests
+that show $u \not\sqsubseteq_{\mathbb{Q}} v$.
+
+(3) \emph{Words.} As in the proof of Proposition~\ref{focus:tape}, an
+accepted interaction of $w_{\fl}$ and $x$, for $w$ one of $u$ and $v$, is
+a cycle $X_1 F_1 \cdots X_n F_n$ of instances $X_j$ of $X^+$ and of $B_k$
+and of flow instances $F_j$, and, as $x(\emptyconf) = 0$, by the
+orbit-stabiliser theorem,
+\begin{leftdisplay}
+\Phi_x(w) = \sum_{n \ge 1} \frac1n \sum_\omega p(\omega),
+\end{leftdisplay}
+where $\omega$ runs over the words $(X_1, F_1) \cdots (X_n, F_n)$ whose
+cycle has solvable equations, and $p(\omega)$ is the product of the weights
+of the clauses $X_j$ in $x$ and of the flows $F_j$ in $w$. With
+$\mathrm{in}_j$ and $\mathrm{out}_j$ as there, the slots ask what they ask
+there, an instance of $X^+$ showing the content of the cell that it moves,
+and an instance of $B_k$ the symbol $\sy c$.
+
+\emph{Walks.} Read $X^+$ as the step $+1$ and $B_k$ as the step $-k$, so
+that the walk of a word is closed exactly when the word has $k$ times as
+many instances of $X^+$ as of $B_k$; a step crosses the edges between its
+two ends. Statements (a) and (b) of that proof hold, with these changes.
+In (a), the $j$-th step shows $\ell_j$, which is $z_{h_j}$ if it goes up
+and $\sy c$ if it goes down, and $\mathrm{in}_j := ((P_{h_{j-1}},
+Q_{h_{j-1}}), \ell_{j-1})$ and $\mathrm{out}_j := ((P_{h_j}, Q_{h_j}),
+\ell_j)$; a step from $h$ down to $h - k$ is the instance of $B_k$ with
+$z_{h-i+1}$ for $z_i$, $1 \le i \le k$, $P_{h-k}$ for $p$, $Q_h$ for $q$
+and $\ell_{j-1}$ for $y'$, as $L_k$ then becomes $P_h$ and $R_k$ becomes
+$Q_{h-k}$. In (b), an instance of $B_k$ takes $k$ cells off the left stack
+and puts $k$ cells on the right stack, so a step from $h_j$ to $h_{j+1} =
+h_j - k \ge 1$ takes off $k$ of the $h_j$ cells on top of $A_0$. Statement
+(c) becomes: in a solution, the instances of $X^+$ that cross one edge
+show the same term. Indeed, an instance of $X^+$ from $h - 1$ to $h$ takes
+a cell $\sy k(z)$ off the right stack, puts it on top of the left stack
+$A$, and shows $z$. Until the walk next crosses the edge $\{h - 1, h\}$,
+it stays at $h$ or above, and, as in (b), the left stack is $(\sy k(z),
+A)$ with as many cells on top as the position minus $h$. So that crossing
+is a step $B_k$ from some $g' \ge h$ to $g' - k \le h - 1$; it takes off
+the top $k$ cells of the left stack, of which $\sy k(z)$ is the
+$(g' - h + 1)$-th, and puts them on the right stack, with $(h - 1) - (g' -
+k)$ of them above $\sy k(z)$. Until the walk next crosses the edge, it
+stays at $h - 1$ or below, and the right stack is $\sy k(z)$ on top of a
+fixed stack, with as many cells above it as $h - 1$ minus the position: a
+step $X^+$ takes one of them off, and a step $B_k$ puts $k$ more on. So
+the next crossing, a step $X^+$ from $h - 1$ to $h$, takes off $\sy k(z)$
+and shows $z$.
+
+\emph{The point $v$.} By (a) and (b), a word whose flows are all $(y, y)$
+is solvable exactly when its walk is closed. A word that uses $((y, y'),
+y')$ is not solvable. Indeed, let $T_j$ be the tape of $\mathrm{in}_j$ in a
+solution. As $X^+$ and $B_k$ only move cells, $T_{j+1}$ has the size of
+$T_j$ at a slot with $(y, y)$. At a slot with $((y, y'), y')$,
+$\mathrm{in}_{j+1}$ is the letter that $X_j$ shows: if $X_j$ is an
+instance of $X^+$, this is the content of a cell of $T_j$, so $T_{j+1}$ is
+smaller than $T_j$; if it is an instance of $B_k$, this is the symbol $\sy
+c$, while $\mathrm{in}_{j+1}$ is a pair. Going round the cycle, $T_1$ would
+be smaller than itself. So the solvable words with $(k + 1)N$ letters are
+the $\binom{(k+1)N}{N}$ closed words with the flow $(y, y)$ in every slot,
+each with $p(\omega) = \lambda^{kN} \mu^N g^{(k+1)N} = (t g^{k+1})^N$, and
+there are none of other lengths. This gives the series. As
+$\binom{(k+1)N}{N} \beta_k^N = \binom{(k+1)N}{N} (k + 1)^{-N} (k/(k +
+1))^{kN}$ is a term of the binomial expansion of $(\frac1{k+1} +
+\frac{k}{k+1})^{(k+1)N} = 1$, we have $\binom{(k+1)N}{N} \le
+\beta_k^{-N}$, and the bound follows for $t g^{k+1} < \beta_k$.
+
+\emph{The point $u$.} A word with flows of $u$ has the equations
+$\mathrm{out}_j \eqd \mathrm{in}_{j+1}$, and asks $X_j$ to show $\ell_j$,
+where $F_j$ is $A_{\ell_j}$. If it is solvable, its walk is closed, by
+(b), $\ell_j = \sy c$ when $X_j$ is an instance of $B_k$, and $\ell_j$ is
+the same for the instances of $X^+$ that cross one edge, by (c).
+Conversely, if so, putting for each $z_h$ in the solution of (a) the
+letter of the instances of $X^+$ that cross the edge $\{h - 1, h\}$ gives a
+solution. The word $(X^+)^{kN} B_k^N$ has a single block of instances of
+$X^+$, so its $(k + 1)N$ rotations are distinct words. Each of them crosses
+$kN$ edges, each once by an instance of $X^+$, so its solvable fillings
+weigh $a^N (a + b)^{kN}$ in all. Hence
+\begin{leftdisplay}
+\Phi_x(u) \ge \sum_{N \ge 1} \frac{(k + 1)N}{(k + 1)N}\, \lambda^{kN}
+  \mu^N a^N (a + b)^{kN} = \sum_{N \ge 1} \bigl(t a (a + b)^k\bigr)^N,
+\end{leftdisplay}
+which is infinite for $t a (a + b)^k \ge 1$.
+
+(4) As $(1 + 1/k)^k \le \mathrm{e}$, $\beta_k = (k/(k + 1))^k/(k + 1) \ge
+1/(\mathrm{e}(k + 1))$, so
+\begin{leftdisplay}
+\frac{(a + b)^k a \beta_k}{g^{k+1}} \ge \Bigl(\frac{a + b}{g}\Bigr)^k
+  \frac{a}{g\, \mathrm{e}\, (k + 1)},
+\end{leftdisplay}
+which tends to $\infty$ with $k$, as $a + b > g$ and $a > 0$. For such a
+$k$, the interval $[1/((a + b)^k a), \beta_k/g^{k+1})$ is not empty, and
+contains rational numbers. For $\mu$ in it, the test $X^+ + \mu B_k$ has
+$\lambda = 1$ and $t = \mu$, so $t g^{k+1} < \beta_k$ and $t a (a + b)^k
+\ge 1$, and (3) gives a finite outcome against $v$ and an infinite one
+against $u$. For $b > a$, the clause $B_k$ with $\sy d$ in the place of
+$\sy c$ asks the slot after it to hold $A_{\sy d}$, and the same argument
+applies with $a$ and $b$ exchanged.
+
+\paragraph{One clause.}
+We prove Proposition~\ref{focus:one-clause}. Let $w$ be $u$ or $v$, and
+$x := \lambda\, [\sy a^+(y), \sy b^-(y)]$. As in the proof of
+Proposition~\ref{focus:pattern-probe}, an accepted interaction of
+$w_{\fl}$ and $x$ is a cycle of $n \ge 1$ probe instances, with the
+variables $y_1, \dots, y_n$, and of $n$ flow instances, the $j$-th of which,
+$(s, s')$, asks $y_j \eqd s$ and $y_{j+1} \eqd s'$, indices modulo $n$; and
+$\Phi_x(w) = \sum_{n \ge 1} \frac{\lambda^n}{n} W_n(w)$, where $W_n(w)$ is
+the number of the words $F_1 \cdots F_n$ of flows of $w$ whose cycle is
+solvable, as all the flows have the weight $1$. So the flow $F_j$ takes
+the tape $y_j$ to the tape $y_{j+1}$. Read $R_e$ as the step $+1$ and $L_e$
+as the step $-1$. Statements (a), (b) and (c) of the proof of
+Proposition~\ref{focus:tape} hold for the words of such flows, with $y_j$
+in the place of the tape of $\mathrm{in}_j$ and with the same proofs, as
+$R_e$ moves the top cell of the right stack to the left stack and $L_e$
+moves it back: in (a), $y_j := (P_{h_{j-1}}, Q_{h_{j-1}})$, a step $R_z$
+from $h - 1$ to $h$, or $L_z$ from $h$ to $h - 1$, taking $P_{h-1}$, $z_h$
+and $Q_h$ for $p$, $z$ and $q$; and in (c), the steps that cross one edge
+move cells with the same content.
+
+\emph{The point $v$.} The flows $R_z$ and $L_z$ keep the size of the tape,
+while $E_R$ and $E_L$ replace it by the content of one of its cells, a
+proper subterm. So no solvable cycle uses $E_R$ or $E_L$, and the words of
+$R_z$ and $L_z$ are solvable exactly when their walks are closed: $W_n(v)$
+is the number of the closed walks of $n$ steps, as for $x'_\lambda$ and
+the point $v$ of Proposition~\ref{focus:tape}, and $\Phi_x(v)$ is the
+same series.
+
+\emph{The point $u$.} A word of flows $R_\ell$ and $L_\ell$, with $\ell$
+one of $\sy c$ and $\sy d$, is solvable exactly when its walk is closed
+and the steps that cross one edge have the same $\ell$: by (b) and (c),
+and conversely by putting that $\ell$ for $z_h$ in the solution of (a). So
+$W_n(u)$ is the sum of $2^{e(\omega)}$ over the closed walks $\omega$ of
+$n$ steps, as for $x'_\lambda$ and the point $u$ of
+Proposition~\ref{focus:tape}, and the estimate there gives $\Phi_x(u) =
+\infty$ for $\lambda > \frac{\sqrt2}{3}$.
+
+\emph{Condition (4).} Let $(t, t')$ be a rectangle. Each $R_\ell$ is an
+instance of $R_z$, and each $L_\ell$ of $L_z$. Let both $R_{\sy c}$ and
+$R_{\sy d}$ have a common instance with the rectangle. In the first term
+$(p, (\sy k(\ell), q))$ of $R_\ell$, the content $\ell$ is at the address
+$212$ and the symbol $\sy k$ at $211$, below pairs at the empty address,
+at $2$ and at $21$. If $t$ had a symbol or a pair at $212$, or a symbol at
+one of these three addresses, it would have no common instance with one
+of the first terms of $R_{\sy c}$ and $R_{\sy d}$; so $t$ has a variable
+$y''$ at a prefix $\pi$ of $212$, with $212 = \pi\varpi$. Let $\sigma_{\sy
+c}$, on the variables of the rectangle, give a common instance with
+$R_{\sy c}$, so that $t[\sigma_{\sy c}]$ has pairs at the empty address,
+at $2$ and at $21$, $\sy k$ at $211$ and $\sy c$ at $212$; then
+$y''[\sigma_{\sy c}]$ has $\sy c$ at $\varpi$. Let $\sigma$ agree with
+$\sigma_{\sy c}$ except at $y''$, where $y''[\sigma]$ is $y''[\sigma_{\sy
+c}]$ with $t'[\sigma_{\sy c}]$ put at $\varpi$. The other occurrences of
+$y''$ in $t$ lie at addresses $\pi'$ that are not comparable with $\pi$,
+so $\pi'\varpi$ is not comparable with $212$; and $\pi'\varpi$ is neither
+$211$, where $t[\sigma_{\sy c}]$ has $\sy k$ and not $\sy c$, nor below
+it. So $t[\sigma]$ still has pairs at the empty address, at $2$ and at
+$21$ and $\sy k$ at $211$, and has $t'[\sigma_{\sy c}]$ at $212$, while
+$t'[\sigma] = t'[\sigma_{\sy c}]$, as $y''$ does not occur in $t'$. So
+$(t[\sigma], t'[\sigma])$ is an instance of $E_R = ((p, (\sy k(z), q)),
+z)$, and $E_R$ has a common instance with the rectangle. In the same way,
+with the addresses $112$ and $111$, $E_L$ has one when $L_{\sy c}$ and
+$L_{\sy d}$ have. So, of $R_z$ and $E_R$, at least as many have a common
+instance with a rectangle as of $R_{\sy c}$ and $R_{\sy d}$, and likewise
+for $L_z$ and $E_L$ against $L_{\sy c}$ and $L_{\sy d}$; as all the flows
+have the weight $1$, the weight of $v$ on every rectangle is at least that
+of $u$.
+
+\paragraph{Meeting a linear term.}
+Two terms \emph{clash} at an address of both when one of them has a
+symbol there and the other a different symbol or a pair.
+
+\begin{lemma}[Meeting a linear term]\label{focus:linear-meet}
+Let $s$ be a linear term and $\tau$ a term. Then $\tau$ and $s$ have a
+common instance exactly when they clash at no address, and, for every
+variable $y$ of $\tau$, no two of the subterms $s|_\pi$, for the addresses
+$\pi$ of $y$ in $\tau$ that are addresses of $s$, clash at any address.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+If $\tau[\sigma] = s[\sigma']$, this term has, at an address of $\tau$ and
+$s$ where both have a symbol or a pair, the symbol or the pair of each, so
+they do not clash; and for two addresses $\pi_1 \ne \pi_2$ of a variable
+$y$ in $\tau$ that are addresses of $s$, $s|_{\pi_1}[\sigma'] = y[\sigma]
+= s|_{\pi_2}[\sigma']$, so $s|_{\pi_1}$ and $s|_{\pi_2}$ have a common
+instance and do not clash.
+
+Conversely, assume the two conditions. For a variable $y$ of $\tau$, the
+subterms $s|_\pi$ of the condition sit at addresses that are not
+comparable, as variables sit at leaves, so they are linear and no two of
+them have a variable in common. Such a finite family of linear terms, no
+two of which clash, has a common instance $U$, together with
+substitutions $\rho_\pi$ that take $s|_\pi$ to $U$ and move only the
+variables of $s|_\pi$. By induction on the largest height in the family:
+$U$ is a new variable if every member is a variable; it is the symbol of a
+member that is a symbol, which every member that is not a variable then
+is; and otherwise it is the pair of the common instances of the families
+of the first and of the second components of the members that are pairs,
+each of these members with the union of the substitutions for its two
+components, which act on disjoint variables as the members are linear. In
+each case, a member that is a variable is sent to $U$. Let $U_y$ be this
+term, and $U_y := y$ if the
+family is empty. Let $\sigma$ send each variable $y$ of $\tau$ to $U_y$,
+and $\sigma'$ send each variable $\xi$ of $s$, at its address $b$ in $s$,
+to $\xi[\rho_\pi]$ if an address $\pi$ of a variable of $\tau$ is a prefix
+of $b$, which is then unique. Otherwise $b$ is an address of $\tau$, as
+$\tau$ has, at the proper prefixes of $b$, where $s$ has pairs, neither a
+variable nor, by the first condition, a symbol; and $\sigma'$ sends $\xi$
+to $\tau|_b[\sigma]$. We show that $\tau|_\beta[\sigma] = s|_\beta[\sigma']$
+for every address $\beta$ of $\tau$ and of $s$, by induction on the height
+of $s|_\beta$. If $\tau|_\beta$ is a variable $y$, both sides are $U_y$, as
+every variable of $s|_\beta$ falls under the first case, with $\pi =
+\beta$. If $s|_\beta$ is a variable and $\tau|_\beta$ is not, no prefix of
+$\beta$ is the address of a variable of $\tau$, so the second case
+applies, and both sides are $\tau|_\beta[\sigma]$. Otherwise both have a
+symbol or a pair at $\beta$ and do not clash, so they have the same symbol,
+or two pairs, and the induction applies to the components. At the empty
+address this gives $\tau[\sigma] = s[\sigma']$.
+\end{proof}
+
+\paragraph{Separation problems.}
+We prove Proposition~\ref{focus:separation}. (1) If $\tau$ solves the term
+separation problem, let $z$ be a variable that does not occur in $\tau$.
+Then $(\tau, z)$ is a rectangle; a common instance of $t_i$ and $\tau$
+gives one of $(t_i, y)$ and $(\tau, z)$, as $y$ does not occur in $t_i$,
+and a common instance of $(r_j, y)$ and $(\tau, z)$ would give one of $r_j$
+and $\tau$. Conversely, if a rectangle $(s, s')$ solves the rectangle
+separation problem, then $s$ solves the term separation problem: a common
+instance of $(t_i, y)$ and $(s, s')$ gives one of $t_i$ and $s$; and if
+$r_j[\sigma'] = s[\sigma]$, with $\sigma'$ on the variables of $r_j$, then
+putting $s'[\sigma]$ for $y$ in $(r_j[\sigma'], y)$ gives $(s,
+s')[\sigma]$, a common instance of $(r_j, y)$ and $(s, s')$.
+
+(2) If $F_1$ is an instance of some $G_j$, every common instance of $F_1$
+and a rectangle is an instance of $G_j$, so no rectangle separates.
+Otherwise, let the symbols of $F_1^\sharp$ occur in no $F_1$ and no $G_j$.
+Its ground pair is a rectangle and an instance of $F_1$, and, by
+Lemma~\ref{focus:fresh}(1), an instance of no $G_j$; as it is ground, it
+has a common instance with no $G_j$, and it separates. For terms, (1)
+applies, as $t_1$ is an instance of $r_j$ exactly when $(t_1, y)$ is an
+instance of $(r_j, y)$.
+
+(3) Let $(s, s')$ be a solution, and $G_j = (g_j, g'_j)$. As $G_j$ is
+linear, $g_j$ and $g'_j$ have no variable in common, and neither have $s$
+and $s'$; so $(s, s')$ has a common instance with $G_j$ exactly when $s$
+has one with $g_j$ and $s'$ one with $g'_j$, as the substitutions on the
+two sides combine. Let $\bar s$ be the term obtained from $s$ by putting
+distinct new variables for its occurrences at the depth $D + 1$, and
+$\bar s'$ likewise from $s'$, with other new variables. The addresses of
+$g_j$ have depths at most $D$, where $\bar s$ and $s$ have the same
+symbols, pairs and variables; the new variables, and the occurrences of
+the variables of $s$ below the depth $D$, sit at no address of $g_j$. So
+the conditions of Lemma~\ref{focus:linear-meet} are the same for $\bar s$
+and for $s$, and $\bar s$ has a common instance with $g_j$ exactly when
+$s$ has; and likewise for $\bar s'$ and $g'_j$. Hence $(\bar s, \bar s')$
+has a common instance with no $G_j$, and it has one with every $F_i$, as
+$(s, s')$ is an instance of it; its terms have heights at most $D + 1$.
+Last, let $\sy e$ be a symbol that occurs in no $F_i$ and no $G_j$, and
+put $\sy e$ for every symbol of $(\bar s, \bar s')$ that occurs in no
+$F_i$ and no $G_j$. This map on terms commutes with substitutions and
+fixes the $F_i$, so a common instance with $F_i$ remains one. It keeps
+every clash with $g_j$ and with $g'_j$, whose symbols it fixes, and it
+changes no variable; so, by Lemma~\ref{focus:linear-meet}, no common
+instance with a $G_j$ appears. For the decision, it remains to try the
+finitely many rectangles of height at most $D + 1$ over these symbols, up
+to renaming of variables, and unification decides whether two terms have
+a common instance. When $k = 1$, (2) reduces both problems to finitely
+many instance checks. With (1), the term separation problem is decidable
+when every $r_j$ is linear, as $(r_j, y)$ is then linear.
+
+\paragraph{Deciding the flow order.}
+We prove Theorem~\ref{focus:deciding}. (1) If (4) fails at a rectangle
+$Q$, let $U$ and $V$ be the sets of the flows of $N(u)$ and of $N(v)$ that
+have a common instance with $Q$. Then $N(u)(U) = \gw{u}(Q) > \gw{v}(Q) =
+N(v)(V)$, so $U$ is not empty, and $Q$ solves the rectangle separation
+problem for the flows of $U$ and the flows of $N(v)$ outside $V$.
+Conversely, a solution $Q$ of that problem has $\gw{u}(Q) \ge N(u)(U) >
+N(v)(V) \ge \gw{v}(Q)$. The same argument holds for patterns and terms. A
+solution of the term separation problem has a common instance with the
+pairs $(t, t')$ of the flows of $U$, so it is a pair, which is a pattern,
+or a variable; a variable has a common instance with every term, so $N(v)$
+then has no flow outside $V$, and the pattern $(y, y')$ serves.
+
+(2) The flow $(y, y')$ has a common instance with every pattern. So, on a
+rectangle $Q$, $v$ weighs $k - \frac12$ plus $k$ times the number of the
+$G_j$ that have a common instance with $Q$, and $u$ the number of the $F_i$
+that have one, at most $k$. If some $G_j$ has one, $v$ weighs at least $2k
+- \frac12 \ge k$; otherwise $u$ weighs at most what $v$ weighs exactly when
+some $F_i$ has none. So (4) holds exactly when no rectangle has a common
+instance with every $F_i$ and with no $G_j$. As $(y, y')$ is a flow of
+$N(v)$, (3) and (4) are equivalent, by
+Corollary~\ref{focus:rectangular-cases}. For the terms, a pattern $(s,
+s')$ has a common instance with $(t_i, y)$ exactly when $s$ has one with
+$t_i$, as $y$ does not occur in $t_i$, and likewise for $(r_j, y)$; so both
+points weigh on $(s, s')$ what they weigh on the rectangle $(s, z)$, for a
+new variable $z$, and the count above shows that the comparison on
+patterns, and (4), hold exactly when the term separation problem has no
+solution. By Theorem~\ref{focus:patterns}(2), the comparison on patterns
+is (2), as the weights of $N(v)$ are finite; and (2) implies (3), which
+implies (4).
+
+(3) The normal forms $N(u)$ and $N(v)$ are computed by deciding instances.
+By (1), (4) fails exactly when one of the finitely many pairs of sets $U$
+and $V$ with $N(u)(U) > N(v)(V)$ gives a rectangle separation problem that
+has a solution, and these weights are rational numbers or $\infty$; so (4)
+is decidable when the rectangle separation problem is. Conversely, the
+pairs of (2) have rational weights, and (4), or (3), holds for them exactly
+when the rectangle separation problem for $F_1, \dots, F_k$ and $G_1,
+\dots, G_l$ has no solution. The same argument, with the second half of
+(1) and of (2) and with Theorem~\ref{focus:patterns}(2), gives the
+statement on (2).
+
+(4) A linear flow is rectangular, so (3) and (4) are equivalent by
+Corollary~\ref{focus:rectangular-cases}. The rectangle separation problems
+of (1) then avoid linear flows, and are decidable by
+Proposition~\ref{focus:separation}(3), so (4) is decidable by (3). The
+terms $(t, t')$ of linear flows are linear, so the term separation
+problems of (1) avoid linear terms, and are decidable by
+Proposition~\ref{focus:separation}; with Theorem~\ref{focus:patterns}(2),
+so is (2) when the weights of $N(v)$ are finite.
+
+(5) Enumerate the rectangles up to renaming of variables, and compute the
+weights of $u$ and of $v$ on each of them by unification: (4) fails
+exactly when one of them has $\gw{u} > \gw{v}$. When the weights of $N(v)$
+are finite, the same holds for (2) with the patterns, by
+Theorem~\ref{focus:patterns}(2).
+
+\paragraph{Linear terms to meet.}
+We prove Theorem~\ref{focus:linear-positives}, and first the remark before
+it. Write $B_j$ also for the tuple of its terms. If $(U, (z_1, \dots,
+z_q))[\sigma] = (A_j, B_j)[\sigma']$, where $\sigma'$ acts on the variables
+of $A_j$ and $B_j$ and $\sigma$ on those of $U$, the substitution that
+acts as $\sigma'$ on the variables of $A_j$ and $B_j$ and as $\sigma$ on the
+other variables of $U$ solves $U[z_1 := B_{j1}, \dots, z_q := B_{jq}]
+\eqd A_j$; conversely, a solution $\rho$ of this equation gives the common
+instance $(A_j, B_j)[\rho]$, with $B_{ji}[\rho]$ for $z_i$ and $\rho$ on
+the other variables of $U$.
+
+(1) The addresses of $t_i$ have depths at most $D$, where $\tau$ and $T$
+have the same symbols, pairs and variables, and the other occurrences of
+variables sit at no address of $t_i$; so, by
+Lemma~\ref{focus:linear-meet}, $\tau$ has a common instance with $t_i$
+exactly when $T$ has, as in the proof of
+Proposition~\ref{focus:separation}(3). As $\tau = T[s_1 := u_1, \dots,
+s_M := u_M]$, and $s_1, \dots, s_M$ occur neither in $\tau$ nor in $r_j$,
+the equation $\tau \eqd r_j$ has a solution exactly when the equations $T
+\eqd r_j$ and $s_m \eqd u_m$, $1 \le m \le M$, have one. If $T \eqd
+r_j$ has none, neither has $\tau \eqd r_j$. Otherwise its solutions are
+$\theta_j$ followed by any substitution, and $\theta_j$ moves and
+introduces only variables of $T$ and $r_j$, so the equations have a
+solution exactly when the equations $s_m[\theta_j] \eqd u_m[\theta_j]$
+have one. The variables of $u_m$ that occur in $T$ are among $z_1, \dots,
+z_q$, and the others occur neither in $T$ nor in $r_j$; so $u_m[\theta_j]
+= u_m[z_1 := B_{j1}, \dots, z_q := B_{jq}]$, and these equations form the
+equation of the statement, in which the variables of the $u_m$ other than
+the $z_i$ occur in no $A_j$ and no $B_j$. For the consequence, a solution
+$\tau$ gives its top $T$, which has a common instance with every $t_i$; if
+$M = 0$, $\tau = T$ has none with any $r_j$, and otherwise $(u_1, \dots,
+u_M)$ solves the separation problem with the pairs of the $r_j$ with which
+$T$ has a common instance. Conversely, if $T$ has a common instance
+with no $r_j$, it solves the term separation problem; otherwise, given a
+solution $U$, whose variables other than the $z_i$ we rename apart from
+$T$ and the $r_j$ as well, the term $T[s_1 := U_1, \dots, s_M := U_M]$ has
+the top $T$ and solves it, by the first part. The terms $T$ have heights at
+most $D + 1$, so at most $2^{D+1}$ leaves, and they are finitely many up to
+the renamings of the statement.
+
+(2) Write $Z := (z_1, \dots, z_q)$. If $U$ solves the separation problem,
+the term $(U, Z)$ has a common instance with $(Y, \Gamma)$, with the
+symbols of $\Gamma$ for $z_1, \dots, z_q$ and the components of $U[z_1 :=
+\Gamma_1, \dots, z_q := \Gamma_q]$ for those of $Y$, and likewise with
+$(Y', \Gamma')$; and it has none with any $(A_j, B_j)$, by the remark. Let
+$\tau$ solve the term separation problem. If $p = 0$, every tuple $U$ is a
+solution. Otherwise $\tau$ is not a variable, which has a common instance
+with $(A_1, B_1)$, nor a symbol, which has none with $(Y, \Gamma)$; so
+$\tau = (\tau_1, \tau_2)$, where $\tau_2$ has a common instance with
+$\Gamma$ and with $\Gamma'$. Then $\tau_2$ has no symbol, as $\Gamma$ and
+$\Gamma'$ have different symbols at each address of a symbol; it has pairs
+only at addresses of pairs of $\Gamma$; and no variable occurs in it twice,
+as distinct addresses of $\Gamma$ hold distinct subterms. Rename $\tau$ so
+that neither $z_1, \dots, z_q$ nor the variables of the $A_j$ and $B_j$
+occur in it, and let $\sigma$ send each
+variable of $\tau_2$, at the address $\pi$, to the term obtained from
+$\Gamma|_\pi$ by putting for its symbols the variables $z_i$ of the same
+positions; then $\tau_2[\sigma] = Z$. The common instance of $\tau$ and
+$(Y, \Gamma)$ sends a variable of $\tau_1$ at the address $\nu$ of a pair
+of $Y$ to an instance of $Y|_\nu$; if the variable also occurs in $\tau_2$,
+at $\pi$, it sends it to $\Gamma|_\pi$, so $\Gamma|_\pi$ and its image by
+$\sigma$ have pairs at the addresses of the pairs of $Y|_\nu$. A variable
+of $\tau_1$ sits at most at one address of a pair of $Y$, as these
+addresses are comparable; let $\sigma'$ send each variable of $\tau_1$ that
+sits at such an address $\nu$ and does not occur in $\tau_2$ to the term
+obtained from $Y|_\nu$ by putting new variables for its variables. As
+$\tau_1$ has no symbol at an address of a pair of $Y$, $\tau[\sigma\sigma']
+= (U, Z)$ for a tuple $U$ of $M$ terms, whose variables other than the
+$z_i$ are variables of $\tau$ or new. As an instance of $\tau$, it has no
+common instance with any $(A_j, B_j)$, so $U$ solves the separation
+problem, by the remark.
+
+(3) If a component $A_m$ is not a variable, let $U_m$ be a symbol that is
+not $A_m$, and the other components new variables; the equation then asks
+$A_m$ to equal $U_m$. If $A_m$ and $A_{m'}$ are the same variable, for $m
+\ne m'$, let $U_m$ and $U_{m'}$ be two different symbols. If a variable
+$A_m$ occurs in $B_i$, let $U_m := (z_i, \sy e)$ for a symbol $\sy e$; the
+equation then asks $A_m$ to equal $(B_i, \sy e)$, which contains it
+properly. In each case there is no solution. Otherwise the components of
+$A$ are distinct variables that occur in no $B_i$; for every tuple $U$,
+sending each $A_m$ to $U_m[z_1 := B_1, \dots, z_q := B_q]$, whose variables
+are variables of $B$ or occur outside $A$ and $B$, solves the equation, so
+no tuple is a solution.
+
+(4) Let $\tau$ be a solution, and $T$ its top. If $T$ has no common
+instance with $r_1$, it is a solution, of height at most $D + 1$, by (1).
+Otherwise $M \ge 1$, by (1), and the tuple of the $u_m$ solves the
+separation problem with one pair; by (3), so does a tuple $U$ whose
+components have height at most $1$, and $T[s_1 := U_1, \dots, s_M :=
+U_M]$ is a solution of height at most $D + 2$, by (1). A term of height at
+most $D + 2$ has at most $2^{D+2}$ leaves, and a bijection of the symbols
+that fixes those of the $t_i$ and $r_1$ keeps solutions; so it is enough to
+try the finitely many terms of height at most $D + 2$ over these symbols
+and $2^{D+2}$ others, up to renaming of variables.
+
+\paragraph{Avoiding together.}
+We prove Proposition~\ref{focus:avoid-together}. The term $(y, (y, \sy
+e))$ has the common instances $(\sy c, (\sy c, \sy e))$ with $t_1$ and
+$(\sy d, (\sy d, \sy e))$ with $t_2$, and $(y, (\sy e, \sy e))$ has $(\sy
+c, (\sy e, \sy e))$ and $(\sy d, (\sy e, \sy e))$. Let $\tau$ have common
+instances with $t_1$ and $t_2$ and none with $r_1$. A variable has one
+with $r_1$, and a symbol none with $t_1$, so $\tau = (\tau_a, \tau_b)$,
+and $\tau_a$ has common instances with $\sy c$ and with $\sy d$, so it is
+a variable $y$. The term $\tau_b$ is not a symbol, which has no common
+instance with
+$(y_1, y_2)$; nor $y$, as $(y, y)$ has none with $t_1$; nor another
+variable $y''$, as $(y, y'')$ has one with $r_1$. So $\tau = (y, (\beta,
+\gamma))$. The term $r_2$ is linear and has no symbol, and its pairs are at
+the empty address, at $2$ and at $21$, where $\tau$ has pairs, except that
+it has $\beta$ at $21$; so, by Lemma~\ref{focus:linear-meet}, $\tau$ has a
+common instance with $r_2$ exactly when $\beta$ is not a symbol. With $r_1$
+renamed apart, $\tau \eqd r_1$ asks $y \eqd (y_3, \sy c)$, $\beta \eqd y_3$
+and $\gamma \eqd y_4$, that is, $y \eqd (\beta, \sy c)$ with $y_3 :=
+\beta$ and $y_4 := \gamma$, which has a solution exactly when $y$ does not
+occur in $\beta$. So $\tau$ has no common instance with $r_1$ exactly when
+$y$ occurs in $\beta$, and none with $r_2$ exactly when $\beta$ is a
+symbol, which contains no variable.

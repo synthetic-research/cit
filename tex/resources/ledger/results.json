@@ -779,6 +779,7 @@
    "cited_by": [
     "focus:ground",
     "focus:flow-special",
+    "focus:separation",
     "focus:finite-leaves"
    ],
    "fingerprint": "6a1981c4c27ea25d",
@@ -988,6 +989,7 @@
    "cited_by": [
     "thm:transport",
     "thm:order",
+    "focus:pattern-probe",
     "focus:flow-chain"
    ],
    "fingerprint": "b9ccf8ec54c8a0e3",
@@ -1267,8 +1269,8 @@
    "title": "Rectangle probes",
    "label": "focus:rectangle-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1169,
-   "end_line": 1179,
+   "line": 1173,
+   "end_line": 1183,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1277,8 +1279,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1182,
-     "end_line": 1194
+     "line": 1186,
+     "end_line": 1198
     }
    ],
    "cites": [
@@ -1286,6 +1288,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "focus:pattern-probe",
     "focus:flow-chain",
     "focus:swap"
    ],
@@ -1295,15 +1298,53 @@
    "checks": []
   },
   {
+   "id": "RES-160",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.19",
+   "title": "Pattern probes",
+   "label": "focus:pattern-probe",
+   "file": "sections/s4-focus.tex",
+   "line": 1200,
+   "end_line": 1208,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-focus.tex",
+     "line": 1211,
+     "end_line": 1228
+    }
+   ],
+   "cites": [
+    "focus:rectangle-probe",
+    "focus:rerouting"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:patterns",
+    "focus:least-constant",
+    "focus:few-slots",
+    "focus:one-clause"
+   ],
+   "fingerprint": "933e44d9d595fbaf",
+   "proof_fingerprint": "d163aced62a5f125",
+   "statement": "Let $w$ be a finite flat point, $(t, t')$ a pattern, $\\lambda \\in (0,\n\\infty)$, and $x := \\lambda\\, [\\sy a^+(t), \\sy b^-(t')]$. Then $\\Phi_x(w)\n\\ge \\lambda\\, \\gw{w}(t, t')$. If the flows of $N(w)$ have finite weights,\nwith the sum $W$, and $\\lambda W < 1$, then\n\\begin{leftdisplay}\n\\Phi_x(w) \\le \\lambda\\, \\gw{w}(t, t') - \\log(1 - \\lambda W) - \\lambda W.\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
    "id": "RES-037",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.19",
+   "number": "4.20",
    "title": "The flow order",
    "label": "focus:flow-chain",
    "file": "sections/s4-focus.tex",
-   "line": 1196,
-   "end_line": 1214,
+   "line": 1230,
+   "end_line": 1248,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1324,10 +1365,17 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "focus:patterns",
     "focus:anchors",
     "focus:rectangular-cases",
+    "focus:two-flows",
+    "focus:least-constant",
     "focus:flow-special",
     "focus:tape",
+    "focus:bulk",
+    "focus:few-slots",
+    "focus:one-clause",
+    "focus:deciding",
     "focus:swap",
     "focus:trees",
     "focus:finite-leaves"
@@ -1338,15 +1386,54 @@
    "checks": []
   },
   {
+   "id": "RES-161",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.21",
+   "title": "Patterns",
+   "label": "focus:patterns",
+   "file": "sections/s4-focus.tex",
+   "line": 1295,
+   "end_line": 1308,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 617,
+     "end_line": 635
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:swap",
+    "focus:pattern-probe"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:least-constant",
+    "focus:flow-special",
+    "focus:few-slots",
+    "focus:deciding"
+   ],
+   "fingerprint": "89bd569e2a24e145",
+   "proof_fingerprint": "426b7fcc34628060",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$.\n\\begin{enumerate}\n\\item If $\\gw{u}(t, t') \\le \\gw{v}(t, t')$ for every pattern $(t, t')$,\n  then $\\#_u(S) \\le \\#_v(S)$ for every skeleton $S$ of every test of $R$\n  without plain terms, and condition (2) of\n  Theorem~\\ref{focus:flow-chain} holds.\n\n\\item If the flows of $N(v)$ have finite weights, condition (2) holds\n  exactly when $\\gw{u}(t, t') \\le \\gw{v}(t, t')$ for every pattern $(t,\n  t')$.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "RES-038",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.20",
+   "number": "4.22",
    "title": "A constant factor",
    "label": "focus:constant-factor",
    "file": "sections/s4-focus.tex",
-   "line": 1258,
-   "end_line": 1270,
+   "line": 1331,
+   "end_line": 1343,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1365,6 +1452,7 @@
    "cites_sections": [],
    "cited_by": [
     "focus:flow-chain",
+    "focus:few-slots",
     "focus:finite-leaves"
    ],
    "fingerprint": "d9540e7003800791",
@@ -1376,12 +1464,12 @@
    "id": "RES-122",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.21",
+   "number": "4.23",
    "title": "Rectangular anchors",
    "label": "focus:anchors",
    "file": "sections/s4-focus.tex",
-   "line": 1308,
-   "end_line": 1330,
+   "line": 1383,
+   "end_line": 1405,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1390,8 +1478,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 597,
-     "end_line": 664
+     "line": 637,
+     "end_line": 704
     }
    ],
    "cites": [
@@ -1406,7 +1494,7 @@
     "focus:rectangular-cases"
    ],
    "fingerprint": "1c57360398e05eca",
-   "proof_fingerprint": "69b1d167b5694aca",
+   "proof_fingerprint": "57d1ae499aefad72",
    "statement": "Let $u$ and $v$ be finite flat points of $R$ that satisfy condition (4)\nof Theorem~\\ref{focus:flow-chain}, with the infinite set of symbols of\n\\compIII. Let $V$ be the set of the flows of $N(v)$ that are not\nrectangular and lie above no rectangular flow of $N(u)$ of finite weight,\nand let\n\\begin{leftdisplay}\nK := \\max\\Bigl(1, \\frac{W_1}{w_1} + \\frac{W_2}{w_2}\\Bigr),\n\\end{leftdisplay}\nwhere $W_1$ is the total weight of the rectangular flows of $N(u)$ of\nfinite weight, $W_2$ that of its other flows of finite weight that are\nnot unanchored, $w_1$ the least of $1$ and the weights of the flows of\n$N(v)$ outside $V$, and $w_2$ the least of $1$ and the weights of the\nrectangular flows of $N(v)$.\n\\begin{enumerate}\n\\item If the unanchored flows of $N(u)$ have a transport plan into $V$,\n  then $v$ dominates $u$ with the constant $K$, and $u \\sqsubseteq v$.\n\n\\item In particular, if no flow of $N(u)$ is unanchored, then $v$\n  dominates $u$ with the constant $K$, and $u \\sqsubseteq v$.\n\n\\end{enumerate}",
    "checks": []
   },
@@ -1414,12 +1502,12 @@
    "id": "RES-123",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.22",
+   "number": "4.24",
    "title": "Rectangular cases",
    "label": "focus:rectangular-cases",
    "file": "sections/s4-focus.tex",
-   "line": 1355,
-   "end_line": 1361,
+   "line": 1430,
+   "end_line": 1436,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1428,8 +1516,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1364,
-     "end_line": 1373
+     "line": 1439,
+     "end_line": 1448
     }
    ],
    "cites": [
@@ -1438,22 +1526,25 @@
     "focus:finite-leaves"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "focus:few-slots",
+    "focus:deciding"
+   ],
    "fingerprint": "4cca7144d20b3e88",
    "proof_fingerprint": "97987d73d23ef539",
    "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII. Conditions (3) and (4) of\nTheorem~\\ref{focus:flow-chain} are equivalent when every flow of $N(u)$ is\nrectangular, when every flow of $N(v)$ is rectangular, and when $(y, y')$\nis a flow of $N(v)$, with any weight.",
    "checks": []
   },
   {
-   "id": "RES-039",
+   "id": "RES-170",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.23",
-   "title": "Special cases",
-   "label": "focus:flow-special",
+   "number": "4.25",
+   "title": "Two flows above",
+   "label": "focus:two-flows",
    "file": "sections/s4-focus.tex",
-   "line": 1383,
-   "end_line": 1397,
+   "line": 1454,
+   "end_line": 1463,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1462,32 +1553,165 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 666,
-     "end_line": 685
+     "line": 706,
+     "end_line": 725
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:finite-leaves"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "d78784ac7aba115d",
+   "proof_fingerprint": "24fcf9c1478a7a87",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$ that satisfy condition (4) of\nTheorem~\\ref{focus:flow-chain}, with the infinite set of symbols of\n\\compIII, and let $N(v) = w_1\\, G_1 + w_2\\, G_2$ for two flows $G_1$ and\n$G_2$ and weights $w_1, w_2 \\in (0, \\infty)$. For $A \\in \\{1, 2\\}$, let\n$U_A$ be the set of the flows of $N(u)$ that are instances of $G_A$ and\nnot of the other flow, and $N(u)(U_A)$ their total weight. Then there is a\ntransport plan from $u$ to $v$ exactly when $N(u)(U_1) \\le w_1$ and\n$N(u)(U_2) \\le w_2$.",
+   "checks": []
+  },
+  {
+   "id": "RES-162",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.26",
+   "title": "The least constant",
+   "label": "focus:least-constant",
+   "file": "sections/s4-focus.tex",
+   "line": 1496,
+   "end_line": 1514,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 727,
+     "end_line": 767
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:patterns",
+    "focus:pattern-probe",
+    "focus:finite-leaves",
+    "focus:swap"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "38bc8b5098119ea1",
+   "proof_fingerprint": "c36ee892dfc5172d",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII, such that the flows of $N(v)$ have finite weights,\nand let $\\rho$ be their pattern ratio.\n\\begin{enumerate}\n\\item If $v$ dominates $u$ with a constant $K$, then $K \\ge \\rho$.\n\n\\item Let $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}, and let every flow of $N(u)$ be\n  rectangular, or every flow of $N(v)$. Then $\\rho < \\infty$, and every\n  test $x$ of $R$ without plain terms with $\\Phi_x(v) < \\infty$ has\n  \\begin{leftdisplay}\n  \\Phi_x(u) - x(\\emptyconf) \\le \\rho\\, \\bigl(\\Phi_x(v) -\n    x(\\emptyconf)\\bigr).\n  \\end{leftdisplay}\n  So the least constant with which $v$ dominates $u$ is $\\max(1, \\rho)$.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-163",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.27",
+   "title": "Scaled tests",
+   "label": "focus:scaled",
+   "file": "sections/s4-focus.tex",
+   "line": 1543,
+   "end_line": 1557,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 769,
+     "end_line": 804
+    }
+   ],
+   "cites": [
+    "focus:finite-leaves",
+    "focus:one-slot"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5b2a556c187672de",
+   "proof_fingerprint": "be0a52a43fa6b80f",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$ with $u \\sqsubseteq v$, with\nthe infinite set of symbols of \\compIII, and let $x$ be a test of $R$\nwithout plain terms with $x(\\emptyconf) < \\infty$. For $w \\in \\{u, v\\}$\nand $\\lambda \\in (0, \\infty)$ let\n\\begin{leftdisplay}\nf_w(\\lambda) := \\Phi_{\\lambda x}(w) - \\lambda\\, x(\\emptyconf),\n\\end{leftdisplay}\nand let $\\lambda_v$ be the supremum of the $\\lambda$ with $f_v(\\lambda) <\n\\infty$, or $0$ if there is none. Then for every $\\Lambda \\in (0,\n\\lambda_v)$ there is a $K \\in [0, \\infty)$ with $f_u(\\lambda) \\le K\\,\nf_v(\\lambda)$ for all $\\lambda \\in (0, \\Lambda]$. If $0 < \\lambda_v <\n\\infty$ and $f_v(\\lambda_v) < \\infty$, there is one for all $\\lambda \\in\n(0, \\lambda_v]$.",
+   "checks": []
+  },
+  {
+   "id": "RES-171",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.28",
+   "title": "Rational tests",
+   "label": "focus:rational-tests",
+   "file": "sections/s4-focus.tex",
+   "line": 1579,
+   "end_line": 1593,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 806,
+     "end_line": 832
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "74a8d753815907e8",
+   "proof_fingerprint": "276ba992f5f792dc",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$ with $u\n\\sqsubseteq_{\\mathbb{Q}} v$, and let $x$ be a test of $R$ without plain\nterms with $\\Phi_x(v) < \\infty$ and $\\Phi_x(u) = \\infty$. Then\n\\begin{enumerate}\n\\item $\\Phi_{\\lambda x}(v) = \\infty$ for every $\\lambda > 1$;\n\n\\item some weight of $x$ is neither a rational number nor $\\infty$;\n\n\\item for every $K \\in [1, \\infty)$ some rational test $x'$ of $R$\n  without plain terms has $\\Phi_{x'}(v) < \\infty$ and $\\Phi_{x'}(u) -\n  x'(\\emptyconf) > K\\, (\\Phi_{x'}(v) - x'(\\emptyconf))$.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-039",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.29",
+   "title": "Special cases",
+   "label": "focus:flow-special",
+   "file": "sections/s4-focus.tex",
+   "line": 1616,
+   "end_line": 1636,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 834,
+     "end_line": 877
     }
    ],
    "cites": [
     "focus:flow-chain",
     "thm:normal-form",
-    "focus:fresh"
+    "focus:fresh",
+    "focus:patterns"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "0880554e5bf5de2e",
-   "proof_fingerprint": "6c998852f6aea1fa",
-   "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII.\n\\begin{enumerate}\n\\item If every flow of $N(v)$ is ground, then the five conditions of\n  Theorem~\\ref{focus:flow-chain} are equivalent.\n\n\\item If $N(v) = w\\, G$ for a flow $G$ and a weight $w \\in (0, \\infty]$,\n  then conditions (1) to (4) of Theorem~\\ref{focus:flow-chain} are\n  equivalent, and they hold exactly when every flow of $N(u)$ is an\n  instance of $G$ and the weights of the flows of $N(u)$ add up to at most\n  $w$.\n\n\\end{enumerate}",
+   "fingerprint": "4fd19378ff552bcf",
+   "proof_fingerprint": "4b35791759b8a71b",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII.\n\\begin{enumerate}\n\\item If every flow of $N(v)$ is ground, then the five conditions of\n  Theorem~\\ref{focus:flow-chain} are equivalent.\n\n\\item If $N(v) = w\\, G$ for a flow $G$ and a weight $w \\in (0, \\infty]$,\n  then conditions (1) to (4) of Theorem~\\ref{focus:flow-chain} are\n  equivalent, and they hold exactly when every flow of $N(u)$ is an\n  instance of $G$ and the weights of the flows of $N(u)$ add up to at most\n  $w$.\n\n\\item If every flow of $u$ and of $v$ is an instance of one flow $(r,\n  r')$, and every variable of $r'$ occurs in $r$, or every variable of $r$\n  occurs in $r'$, then conditions (2), (3) and (4) of\n  Theorem~\\ref{focus:flow-chain} are equivalent, and they hold exactly\n  when $\\gw{u}(t, t') \\le \\gw{v}(t, t')$ for every pattern $(t, t')$.\n\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-124",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.24",
+   "number": "4.30",
    "title": "A tape test",
    "label": "focus:tape",
    "file": "sections/s4-focus.tex",
-   "line": 1405,
-   "end_line": 1429,
+   "line": 1665,
+   "end_line": 1689,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1496,8 +1720,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 687,
-     "end_line": 854
+     "line": 879,
+     "end_line": 1046
     }
    ],
    "cites": [
@@ -1506,7 +1730,9 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:flow-chain"
+    "focus:flow-chain",
+    "focus:bulk",
+    "focus:one-clause"
    ],
    "fingerprint": "75d25b8051dcbea0",
    "proof_fingerprint": "794fb55c2be121e2",
@@ -1514,16 +1740,260 @@
    "checks": []
   },
   {
+   "id": "RES-164",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.31",
+   "title": "Bulk tests",
+   "label": "focus:bulk",
+   "file": "sections/s4-focus.tex",
+   "line": 1756,
+   "end_line": 1792,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1048,
+     "end_line": 1169
+    }
+   ],
+   "cites": [
+    "focus:tape",
+    "focus:flow-chain",
+    "focus:one-slot"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:few-slots"
+   ],
+   "fingerprint": "93c2963e581f2a2f",
+   "proof_fingerprint": "b2f04210a2966707",
+   "statement": "For $a, b \\in [0, \\infty)$ with $a + b > 0$ and $g, e \\in (0, \\infty)$\nlet\n\\begin{leftdisplay}\nu := a\\, ((y, \\sy c), (y, \\sy c)) + b\\, ((y, \\sy d), (y, \\sy d)), \\qquad\n  v := g\\, (y, y) + e\\, ((y, y'), y'),\n\\end{leftdisplay}\nso that $a = b = g = e = 1$ gives the points of\nProposition~\\ref{focus:tape}.\n\\begin{enumerate}\n\\item Condition (4) of Theorem~\\ref{focus:flow-chain} holds exactly when\n  $\\max(a, b) \\le g$ and $a + b \\le g + e$.\n\n\\item Conditions (1), (2) and (3) of Theorem~\\ref{focus:flow-chain}, $u\n  \\sqsubseteq_{\\mathbb{Q}} v$, and the domination of $u$ by $v$ with some\n  constant are each equivalent to $a + b \\le g$; and then $\\#_u(S) \\le\n  \\#_v(S)$ for every skeleton $S$ of every test of $R$ without plain\n  terms.\n\n\\item Let $k \\ge 1$ and $\\lambda, \\mu \\in (0, \\infty)$, and let $x :=\n  \\lambda X^+ + \\mu B_k$, $t := \\lambda^k \\mu$ and $\\beta_k :=\n  k^k/(k + 1)^{k+1}$. Then\n  \\begin{leftdisplay}\n  \\Phi_x(v) = \\sum_{N \\ge 1} \\binom{(k + 1)N}{N} \\frac{(t\n    g^{k+1})^N}{(k + 1)N},\n  \\end{leftdisplay}\n  which is at most $-\\log(1 - t g^{k+1}/\\beta_k)/(k + 1)$ for $t g^{k+1}\n  < \\beta_k$, and $\\Phi_x(u) = \\infty$ for $t a (a + b)^k \\ge 1$.\n\n\\item Let $a \\ge b$ and $a + b > g$. Then $(a + b)^k a \\beta_k >\n  g^{k+1}$ for all large $k$, and then every test $X^+ + \\mu B_k$ with\n  $1/((a + b)^k a) \\le \\mu < \\beta_k/g^{k+1}$, rational ones among them,\n  shows that $u \\not\\sqsubseteq v$. For $b > a$ the same holds with $\\sy d$\n  in the place of $\\sy c$ in $B_k$, and $a$ and $b$ exchanged.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-165",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "4.32",
+   "title": "Few slots",
+   "label": "focus:few-slots",
+   "file": "sections/s4-focus.tex",
+   "line": 1824,
+   "end_line": 1848,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-focus.tex",
+     "line": 1851,
+     "end_line": 1887
+    }
+   ],
+   "cites": [
+    "focus:bulk",
+    "focus:constant-factor",
+    "focus:flow-chain",
+    "focus:one-slot",
+    "focus:pattern-probe",
+    "focus:patterns",
+    "focus:rectangular-cases"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e7488f05e0024756",
+   "proof_fingerprint": "759535f58ea29dd3",
+   "statement": "Let $m \\ge 1$ and $K \\in [1, \\infty)$.\n\\begin{enumerate}\n\\item If $K > 1$ and $\\frac12 < \\alpha \\le K^{1/m}/2$, the points\n  $u_\\alpha$ and $v$ of Theorem~\\ref{focus:bulk}, with $g = e = 1$, have\n  $u_\\alpha \\not\\sqsubseteq v$, and $v$ bounds $u_\\alpha$ on $m$ slots with\n  the factor $K$.\n\n\\item If $K < 2$, the points $u$ and $v$ of\n  Proposition~\\ref{focus:constant-factor} have $u \\sqsubseteq v$, and $v$\n  does not bound $u$ on one slot with the factor $K$.\n\n\\item If $v$ bounds $u$ on one slot with the factor $1$, and the flows of\n  $N(v)$ have finite weights, then $u \\sqsubseteq v$.\n\n\\item The points $u := (\\sy c, \\sy c) + (\\sy d, \\sy d)$ and $v := (y, y) +\n  (y, \\sy f(y))$ satisfy condition (4) of Theorem~\\ref{focus:flow-chain},\n  and $u \\sqsubseteq v$; no flow of $N(v)$ is rectangular, and $\\gw{u}(y,\n  y) = 2 > 1 = \\gw{v}(y, y)$.\n\n\\end{enumerate}\nSo for no $m$ and $K$ is the bound on $m$ slots with the factor $K$\nequivalent to the flow order, even for points whose flows have finite\nweights.",
+   "checks": []
+  },
+  {
+   "id": "RES-166",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.33",
+   "title": "One clause",
+   "label": "focus:one-clause",
+   "file": "sections/s4-focus.tex",
+   "line": 1919,
+   "end_line": 1935,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1171,
+     "end_line": 1236
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:pattern-probe",
+    "focus:tape"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1823dcf76aad4b32",
+   "proof_fingerprint": "0d2721c970cb781e",
+   "statement": "Let\n\\begin{leftdisplay}\nu := R_{\\sy c} + R_{\\sy d} + L_{\\sy c} + L_{\\sy d}, \\qquad v := R_z + L_z\n  + E_R + E_L.\n\\end{leftdisplay}\nThen $u$ and $v$ satisfy condition (4) of Theorem~\\ref{focus:flow-chain},\nand\n\\begin{leftdisplay}\n\\Phi_{\\lambda [\\sy a^+(y), \\sy b^-(y)]}(v) &= \\log \\frac{2}{1 + \\sqrt{1 -\n  4\\lambda^2}} && \\text{for } 0 < \\lambda \\le \\tfrac12,\\\\\n\\Phi_{\\lambda [\\sy a^+(y), \\sy b^-(y)]}(u) &= \\infty && \\text{for }\n  \\lambda > \\tfrac{\\sqrt2}{3}.\n\\end{leftdisplay}\nSo the test $\\frac12\\, [\\sy a^+(y), \\sy b^-(y)]$, which has one clause,\nshows that $u \\not\\sqsubseteq v$.",
+   "checks": []
+  },
+  {
+   "id": "RES-167",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.34",
+   "title": "Separation problems",
+   "label": "focus:separation",
+   "file": "sections/s4-focus.tex",
+   "line": 1968,
+   "end_line": 1989,
+   "section": "4.9",
+   "section_title": "Deciding the flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1291,
+     "end_line": 1339
+    }
+   ],
+   "cites": [
+    "focus:fresh",
+    "focus:linear-meet"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:deciding",
+    "focus:linear-positives"
+   ],
+   "fingerprint": "aefe8997c4521495",
+   "proof_fingerprint": "32641ab55e0a7c4d",
+   "statement": "Let $k \\ge 1$, with the infinite set of symbols of \\compIII.\n\\begin{enumerate}\n\\item The term separation problem for $t_1, \\dots, t_k$ and $r_1, \\dots,\n  r_l$ has a solution exactly when the rectangle separation problem for\n  the flows $(t_i, y)$ and $(r_j, y)$ has one, with a variable $y$ that\n  occurs in no $t_i$ and no $r_j$.\n\n\\item If $k = 1$, the rectangle separation problem has a solution exactly\n  when $F_1$ is an instance of no $G_j$, and the term separation problem\n  exactly when $t_1$ is an instance of no $r_j$.\n\n\\item If every flow $G_j$ is linear, and the rectangle separation problem\n  has a solution, then it has one whose terms have heights at most $D +\n  1$, where $D$ is the largest height of an argument of a $G_j$, and whose\n  symbols are those of the flows $F_i$ and $G_j$ and one more.\n\n\\end{enumerate}\nSo the rectangle separation problem is decidable when $k = 1$ or when every\n$G_j$ is linear, and the term separation problem when $k = 1$ or when every\n$r_j$ is linear.",
+   "checks": []
+  },
+  {
+   "id": "RES-168",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.35",
+   "title": "Deciding the flow order",
+   "label": "focus:deciding",
+   "file": "sections/s4-focus.tex",
+   "line": 1992,
+   "end_line": 2031,
+   "section": "4.9",
+   "section_title": "Deciding the flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1341,
+     "end_line": 1396
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:rectangular-cases",
+    "focus:patterns",
+    "focus:separation"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ebbf74722e2a77ec",
+   "proof_fingerprint": "ca394b085139e19c",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII. In (3) to (5), decidability and recursive\nenumerability refer to the points whose weights are rational numbers or\n$\\infty$.\n\\begin{enumerate}\n\\item Condition (4) of Theorem~\\ref{focus:flow-chain} fails exactly when\n  there are a set $U$ of flows of $N(u)$ and a set $V$ of flows of $N(v)$\n  with $N(u)(U) > N(v)(V)$, for the total weights, such that the rectangle\n  separation problem for the flows of $U$ and the flows of $N(v)$ outside\n  $V$ has a solution. The comparison of the weights on patterns fails\n  exactly when the same holds with the term separation problem for the\n  terms $(t, t')$ of the flows $[\\sy a^-(t), \\sy b^+(t')]$.\n\n\\item Let $F_1, \\dots, F_k$ and $G_1, \\dots, G_l$ be flows, with $k \\ge\n  1$, and let $u := F_1 + \\dots + F_k$ and $v := (k - \\frac12)\\, (y, y') +\n  k\\, G_1 + \\dots + k\\, G_l$. Then conditions (3) and (4) hold exactly\n  when the rectangle separation problem for the $F_i$ and the $G_j$ has no\n  solution. For terms $t_1, \\dots, t_k$ and $r_1, \\dots, r_l$, and a\n  variable $y$ that occurs in none of them, the points $\\sum_i (t_i, y)$\n  and $(k - \\frac12)\\, (y, y') + \\sum_j k\\, (r_j, y)$ satisfy conditions\n  (2), (3) and (4) exactly when the term separation problem for the $t_i$\n  and the $r_j$ has no solution.\n\n\\item So condition (4) is decidable exactly when the rectangle separation\n  problem is; if condition (3) is decidable, so is the rectangle separation\n  problem; and condition (2), on the pairs for which the flows of $N(v)$\n  have finite weights, is decidable exactly when the term separation\n  problem is.\n\n\\item If every flow of $N(v)$ is linear, conditions (3) and (4) are\n  equivalent and decidable, and so is condition (2) when the flows of\n  $N(v)$ have finite weights.\n\n\\item The pairs that fail condition (4) form a recursively enumerable set,\n  and so do the pairs that fail condition (2) and whose flows of $N(v)$\n  have finite weights.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-172",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.36",
+   "title": "Linear terms to meet",
+   "label": "focus:linear-positives",
+   "file": "sections/s4-focus.tex",
+   "line": 2064,
+   "end_line": 2108,
+   "section": "4.9",
+   "section_title": "Deciding the flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1398,
+     "end_line": 1491
+    }
+   ],
+   "cites": [
+    "focus:linear-meet",
+    "focus:separation"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "94ad84bf3bbef542",
+   "proof_fingerprint": "3039ccbd6de331fd",
+   "statement": "Let $t_1, \\dots, t_k$ be linear terms of height at most $D$, with $k \\ge\n1$, and $r_1, \\dots, r_l$ terms, with the infinite set of symbols of\n\\compIII.\n\\begin{enumerate}\n\\item Let $\\tau$ be a term, $T$ its top at the depth $D$, with the new\n  variables $s_1, \\dots, s_M$, so that $\\tau = T[s_1 := u_1, \\dots, s_M :=\n  u_M]$, and let $z_1, \\dots, z_q$ be the other variables of $T$. Then\n  $\\tau$ has a common instance with $t_i$ exactly when $T$ has. If $M \\ge\n  1$, $\\tau$ has a common instance with $r_j$ exactly when $T$ has one and\n  the equation $(u_1, \\dots, u_M)[z_1 := B_{j1}, \\dots, z_q := B_{jq}]\n  \\eqd A_j$ has a solution, where $A_j := (s_1[\\theta_j], \\dots,\n  s_M[\\theta_j])$, $B_{ji} := z_i[\\theta_j]$, and $\\theta_j$ is an\n  idempotent principal unifier of $T \\eqd r_j$, with the variables of\n  $r_j$ renamed apart from those of $\\tau$. So the term separation problem\n  for the $t_i$ and the $r_j$ has a solution exactly when some term $T$,\n  whose occurrences at the depth $D + 1$ are $M$ distinct variables that\n  occur nowhere else in $T$, has a common instance with every $t_i$, and\n  either has none with any $r_j$, or has $M \\ge 1$, and the separation problem\n  with the other variables of $T$ fixed and with the pairs $(A_j, B_j)$ of\n  the $r_j$ with which $T$ has a common instance has a solution. Up to\n  renamings of variables and of the symbols that occur in no $t_i$ and no\n  $r_j$, there are finitely many such terms $T$.\n\n\\item Conversely, let $q \\ge 1$, let $Y$ and $Y'$ be tuples of $M$ distinct\n  variables, with none in common, and let $\\Gamma$ and $\\Gamma'$ be tuples\n  of $q$ symbols, all $2q$ of them distinct and outside the $A_j$ and\n  $B_j$. The separation problem with the fixed variables $z_1, \\dots, z_q$\n  and the pairs $(A_j, B_j)$ has a solution exactly when the term\n  separation problem for the linear terms $(Y, \\Gamma)$ and $(Y',\n  \\Gamma')$ and the terms $(A_j, (B_{j1}, \\dots, B_{jq}))$ has one.\n\n\\item The separation problem with fixed variables and one pair $(A, B)$\n  has a solution exactly when a component of $A$ is not a variable, or two\n  components of $A$ are the same variable, or a component of $A$ is a\n  variable that occurs in a term of $B$; and then it has one whose\n  components have height at most $1$.\n\n\\item If $l = 1$ and the term separation problem for the $t_i$ and $r_1$\n  has a solution, then it has one of height at most $D + 2$; so the term\n  separation problem with linear terms to meet and one term to avoid is\n  decidable.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-173",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.37",
+   "title": "Avoiding together",
+   "label": "focus:avoid-together",
+   "file": "sections/s4-focus.tex",
+   "line": 2117,
+   "end_line": 2127,
+   "section": "4.9",
+   "section_title": "Deciding the flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1493,
+     "end_line": 1514
+    }
+   ],
+   "cites": [
+    "focus:linear-meet"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "cac52f47ae2400a9",
+   "proof_fingerprint": "149d52351a9b8f4d",
+   "statement": "Let\n\\begin{leftdisplay}\n&t_1 := (\\sy c, (y_1, y_2)), && t_2 := (\\sy d, (y_1, y_2)),\\\\\n&r_1 := ((y_3, \\sy c), (y_3, y_4)), && r_2 := (y_5, ((y_6, y_7), y_8)).\n\\end{leftdisplay}\nThe term $(y, (y, \\sy e))$ has a common instance with $t_1$ and $t_2$ and\nnone with $r_1$, and $(y, (\\sy e, \\sy e))$ has one with $t_1$ and $t_2$\nand none with $r_2$; but no term has a common instance with $t_1$ and\n$t_2$ and none with $r_1$ and $r_2$.",
+   "checks": []
+  },
+  {
    "id": "RES-040",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.25",
+   "number": "4.38",
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 1487,
-   "end_line": 1496,
-   "section": "4.9",
+   "line": 2146,
+   "end_line": 2155,
+   "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
    "status": null,
@@ -1541,13 +2011,13 @@
    "id": "RES-041",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.26",
+   "number": "4.39",
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 1503,
-   "end_line": 1525,
-   "section": "4.9",
+   "line": 2162,
+   "end_line": 2184,
+   "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
    "status": "partly Lean: normalRank_minimal, normalRank_attained, focusRank_minimal, focusRank_attained, supportRank_minimal and supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; by hand: the transport to F_[ ] and F_set, the measures of sets of flows in (4), and the proof in the paper",
@@ -1555,8 +2025,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1534,
-     "end_line": 1547
+     "line": 2193,
+     "end_line": 2206
     }
    ],
    "cites": [
@@ -1578,13 +2048,13 @@
    "id": "RES-042",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.27",
+   "number": "4.40",
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 1551,
-   "end_line": 1559,
-   "section": "4.9",
+   "line": 2210,
+   "end_line": 2218,
+   "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
    "status": "partly Lean: finite_capped_support (a finite list of residuals with the same ground instances as all the residuals, at rank at most 2 with bounds on size and height), at main 603d9447; by hand: proof in the paper",
@@ -1592,8 +2062,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1565,
-     "end_line": 1578
+     "line": 2224,
+     "end_line": 2237
     }
    ],
    "cites": [
@@ -1612,13 +2082,13 @@
    "id": "RES-043",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.28",
+   "number": "4.41",
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 1591,
-   "end_line": 1613,
-   "section": "4.9",
+   "line": 2250,
+   "end_line": 2272,
+   "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
    "status": "partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_enriched_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables",
@@ -1626,8 +2096,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1623,
-     "end_line": 1634
+     "line": 2282,
+     "end_line": 2293
     }
    ],
    "cites": [
@@ -3877,8 +4347,8 @@
    "title": "Cut",
    "label": "focus:cut",
    "file": "sections/app-proofs-focus.tex",
-   "line": 461,
-   "end_line": 467,
+   "line": 463,
+   "end_line": 474,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -3887,8 +4357,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 470,
-     "end_line": 506
+     "line": 477,
+     "end_line": 516
     }
    ],
    "cites": [],
@@ -3896,9 +4366,9 @@
    "cited_by": [
     "focus:swap"
    ],
-   "fingerprint": "a7c3e5b2dbbbac98",
-   "proof_fingerprint": "c10699b137718d6d",
-   "statement": "Let $k$ be a slot of $S$, and let flows be given in the other slots.\nAssume that $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the\ncycle of $H(S)$, and another slot of the cycle holds a rectangular flow.\nThen no flow works at $k$, or there is a rectangle $Q$ such that a flow\nworks at $k$ exactly when it has a common instance with $Q$.",
+   "fingerprint": "1f2466e153d9f443",
+   "proof_fingerprint": "32a04379d3650b64",
+   "statement": "Let $k$ be a slot of $S$, and let flows be given in the other slots.\n\\begin{enumerate}\n\\item No flow works at $k$, or there is a pattern $Q$ such that a flow\n  works at $k$ exactly when it has a common instance with $Q$.\n\n\\item If $k$ is a bridge, or if $S$ has cycle rank $1$, $k$ is on the\n  cycle of $H(S)$, and another slot of the cycle holds a rectangular flow,\n  then $Q$ can be taken to be a rectangle.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3909,8 +4379,8 @@
    "title": "Swap",
    "label": "focus:swap",
    "file": "sections/app-proofs-focus.tex",
-   "line": 508,
-   "end_line": 515,
+   "line": 518,
+   "end_line": 533,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -3919,8 +4389,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 518,
-     "end_line": 526
+     "line": 536,
+     "end_line": 546
     }
    ],
    "cites": [
@@ -3930,12 +4400,14 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "focus:patterns",
     "focus:anchors",
+    "focus:least-constant",
     "focus:trees"
    ],
-   "fingerprint": "58c36e26505bac33",
-   "proof_fingerprint": "04811a4e92f971a0",
-   "statement": "Assume condition (4) of Theorem~\\ref{focus:flow-chain}, and let parts of\n$N(u)$ or of $N(v)$ be given in the slots other than a slot $k$. Assume\nthat $k$ is a bridge, or that $S$ has cycle rank $1$, $k$ is on the cycle\nof $H(S)$, and another slot of the cycle has a part whose flows are all\nrectangular. Then every part of $N(u)$ can be replaced by $N(v)$ in the\nslot $k$ at the factor $1$.",
+   "fingerprint": "22846945afb9bf03",
+   "proof_fingerprint": "6bee76fcb352e44a",
+   "statement": "Let parts of $N(u)$ or of $N(v)$ be given in the slots other than a slot\n$k$.\n\\begin{enumerate}\n\\item If $\\kappa \\in [0, \\infty)$ and $\\gw{u}(Q) \\le \\kappa\\, \\gw{v}(Q)$\n  for every pattern $Q$, then every part of $N(u)$ can be replaced by\n  $N(v)$ in the slot $k$ at the factor $\\kappa$.\n\n\\item Assume condition (4) of Theorem~\\ref{focus:flow-chain}, and that $k$\n  is a bridge, or that $S$ has cycle rank $1$, $k$ is on the cycle of\n  $H(S)$, and another slot of the cycle has a part whose flows are all\n  rectangular. Then every part of $N(u)$ can be replaced by $N(v)$ in the\n  slot $k$ at the factor $1$.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3946,8 +4418,8 @@
    "title": "Trees",
    "label": "focus:trees",
    "file": "sections/app-proofs-focus.tex",
-   "line": 528,
-   "end_line": 532,
+   "line": 548,
+   "end_line": 552,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -3956,8 +4428,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 535,
-     "end_line": 540
+     "line": 555,
+     "end_line": 560
     }
    ],
    "cites": [
@@ -3969,7 +4441,7 @@
     "focus:anchors"
    ],
    "fingerprint": "e6fe47a314b61f87",
-   "proof_fingerprint": "650579a1bd45442b",
+   "proof_fingerprint": "0efa42d914f5210b",
    "statement": "Assume condition (4) of Theorem~\\ref{focus:flow-chain}, and let $S$ have\ncycle rank $0$. Then $\\#_S(p_1, \\dots, p_n) \\le \\#_v(S)$ for all parts\n$p_1, \\dots, p_n$ of $N(u)$; in particular, $\\#_u(S) \\le \\#_v(S)$.",
    "checks": []
   },
@@ -3981,8 +4453,8 @@
    "title": "One slot",
    "label": "focus:one-slot",
    "file": "sections/app-proofs-focus.tex",
-   "line": 542,
-   "end_line": 548,
+   "line": 562,
+   "end_line": 568,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -3991,14 +4463,17 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 551,
-     "end_line": 558
+     "line": 571,
+     "end_line": 578
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "focus:anchors",
+    "focus:scaled",
+    "focus:bulk",
+    "focus:few-slots",
     "focus:finite-leaves"
    ],
    "fingerprint": "15e871e458bc53fd",
@@ -4014,8 +4489,8 @@
    "title": "What a finite $\\Phi_x(v)$ leaves",
    "label": "focus:finite-leaves",
    "file": "sections/app-proofs-focus.tex",
-   "line": 560,
-   "end_line": 572,
+   "line": 580,
+   "end_line": 592,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -4024,8 +4499,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 575,
-     "end_line": 595
+     "line": 595,
+     "end_line": 615
     }
    ],
    "cites": [
@@ -4038,7 +4513,10 @@
    "cites_sections": [],
    "cited_by": [
     "focus:anchors",
-    "focus:rectangular-cases"
+    "focus:rectangular-cases",
+    "focus:two-flows",
+    "focus:least-constant",
+    "focus:scaled"
    ],
    "fingerprint": "618a771ec24f5893",
    "proof_fingerprint": "c035795d26265149",
@@ -4046,10 +4524,44 @@
    "checks": []
   },
   {
-   "id": "RES-099",
+   "id": "RES-169",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.6",
+   "title": "Meeting a linear term",
+   "label": "focus:linear-meet",
+   "file": "sections/app-proofs-focus.tex",
+   "line": 1242,
+   "end_line": 1247,
+   "section": "A.3",
+   "section_title": "Proofs for Section~\\ref{sec:focus}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1250,
+     "end_line": 1289
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:separation",
+    "focus:linear-positives",
+    "focus:avoid-together"
+   ],
+   "fingerprint": "413ef5492efb3f56",
+   "proof_fingerprint": "6a9103aadf88b766",
+   "statement": "Let $s$ be a linear term and $\\tau$ a term. Then $\\tau$ and $s$ have a\ncommon instance exactly when they clash at no address, and, for every\nvariable $y$ of $\\tau$, no two of the subterms $s|_\\pi$, for the addresses\n$\\pi$ of $y$ in $\\tau$ that are addresses of $s$, clash at any address.",
+   "checks": []
+  },
+  {
+   "id": "RES-099",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.7",
    "title": null,
    "label": "auto:lem:value-at-one",
    "file": "sections/app-proofs-automaton.tex",
@@ -4082,7 +4594,7 @@
    "id": "RES-100",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.7",
+   "number": "A.8",
    "title": null,
    "label": "dec:nilpotent",
    "file": "sections/app-proofs-deciding.tex",
@@ -4117,7 +4629,7 @@
    "id": "RES-101",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.8",
+   "number": "A.9",
    "title": null,
    "label": "dec:reductions",
    "file": "sections/app-proofs-deciding.tex",
@@ -4156,7 +4668,7 @@
    "id": "RES-102",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.9",
+   "number": "A.10",
    "title": null,
    "label": "dec:rank-zero",
    "file": "sections/app-proofs-deciding.tex",
@@ -4195,7 +4707,7 @@
    "id": "RES-103",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.10",
+   "number": "A.11",
    "title": null,
    "label": "dec:rotation",
    "file": "sections/app-proofs-deciding.tex",
@@ -4227,7 +4739,7 @@
    "id": "RES-104",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.11",
+   "number": "A.12",
    "title": null,
    "label": "dec:micro",
    "file": "sections/app-proofs-deciding.tex",
@@ -4264,7 +4776,7 @@
    "id": "RES-105",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.12",
+   "number": "A.13",
    "title": null,
    "label": "dec:exist-one",
    "file": "sections/app-proofs-deciding.tex",
@@ -4299,7 +4811,7 @@
    "id": "RES-106",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.13",
+   "number": "A.14",
    "title": null,
    "label": "dec:gates",
    "file": "sections/app-proofs-deciding.tex",
@@ -4336,7 +4848,7 @@
    "id": "RES-107",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.14",
+   "number": "A.15",
    "title": null,
    "label": "dec:p-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -4373,7 +4885,7 @@
    "id": "RES-108",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.15",
+   "number": "A.16",
    "title": null,
    "label": "dec:posslp-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -4411,7 +4923,7 @@
    "id": "RES-109",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.16",
+   "number": "A.17",
    "title": "Clocked simulation",
    "label": "dec:clocked",
    "file": "sections/app-proofs-deciding.tex",
@@ -4446,7 +4958,7 @@
    "id": "RES-110",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.17",
+   "number": "A.18",
    "title": null,
    "label": "dec:two-stack",
    "file": "sections/app-proofs-deciding.tex",
@@ -4482,7 +4994,7 @@
    "id": "RES-111",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.18",
+   "number": "A.19",
    "title": null,
    "label": "dec:zipper",
    "file": "sections/app-proofs-deciding.tex",
@@ -4521,7 +5033,7 @@
    "id": "RES-112",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.19",
+   "number": "A.20",
    "title": null,
    "label": "dec:rank-points",
    "file": "sections/app-proofs-deciding.tex",
@@ -4560,7 +5072,7 @@
    "id": "RES-113",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.20",
+   "number": "A.21",
    "title": "Copies along walks",
    "label": "frag:lem-walks",
    "file": "sections/app-proofs-fragments.tex",
@@ -4593,7 +5105,7 @@
    "id": "RES-114",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.21",
+   "number": "A.22",
    "title": "Forced labels",
    "label": "frag:lem-forced",
    "file": "sections/app-proofs-fragments.tex",
@@ -4627,7 +5139,7 @@
    "id": "RES-115",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.22",
+   "number": "A.23",
    "title": "Paths and runs",
    "label": "frag:lem-paths",
    "file": "sections/app-proofs-fragments.tex",
@@ -4661,7 +5173,7 @@
    "id": "RES-116",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.23",
+   "number": "A.24",
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
@@ -4693,7 +5205,7 @@
    "id": "RES-117",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.24",
+   "number": "A.25",
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
@@ -4726,7 +5238,7 @@
    "id": "RES-118",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.25",
+   "number": "A.26",
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",

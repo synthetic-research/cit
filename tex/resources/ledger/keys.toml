@@ -391,3 +391,45 @@ label = "focus:one-slot"
 
 [RES-129]
 label = "focus:finite-leaves"
+
+[RES-160]
+label = "focus:pattern-probe"
+
+[RES-161]
+label = "focus:patterns"
+
+[RES-162]
+label = "focus:least-constant"
+
+[RES-163]
+label = "focus:scaled"
+
+[RES-164]
+label = "focus:bulk"
+
+[RES-165]
+label = "focus:few-slots"
+
+[RES-166]
+label = "focus:one-clause"
+
+[RES-167]
+label = "focus:separation"
+
+[RES-168]
+label = "focus:deciding"
+
+[RES-169]
+label = "focus:linear-meet"
+
+[RES-170]
+label = "focus:two-flows"
+
+[RES-171]
+label = "focus:rational-tests"
+
+[RES-172]
+label = "focus:linear-positives"
+
+[RES-173]
+label = "focus:avoid-together"

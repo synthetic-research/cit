@@ -57,7 +57,7 @@ section as follows.
   (Theorems~\ref{thm:transport} and~\ref{thm:order}). At $\Fset$ the order
   extends to all points (Theorem~\ref{types:order-fset}); at $\Ffin$ and
   $\FGoI$ it rests on the flow order, which the paper places in a chain of
-  orders without deciding it.
+  orders and decides only on classes of pairs.
 \item \emph{Execution as an automaton} (Section~\ref{sec:automaton}).
   Finite programmes of rules, the flows $[\sy a^-(t), \sy a^+(t')]$ on one
   symbol, executed on $\{\sy a\}$, with finite nonnegative weights; the
@@ -457,25 +457,73 @@ what an observation of \compIII\ sees.
 \item \emph{Which order is the flow order?} At $\Ffin$ and $\FGoI$ the
   order of Theorem~\ref{thm:order} reads the flow order $\sqsubseteq$ of
   Section~\ref{sec:focus}. That section places $\sqsubseteq$ in a chain of
-  implications, from transport dominance down to pointwise ground weights,
-  and its witnesses show every implication of the chain strict; in
-  particular, the weights on rectangles do not decide $\sqsubseteq$
-  (Proposition~\ref{focus:tape}). If $v$ dominates $u$ with a constant,
-  then $u \sqsubseteq v$, and Theorem~\ref{focus:anchors} gives such a
-  constant on a class of pairs. Does the converse hold: if $u \sqsubseteq
-  v$, does $v$ dominate $u$ with some constant $K$? A positive answer
-  would characterise $\sqsubseteq$. The question is open also for the
-  stronger domination that the proofs of Section~\ref{sec:focus} give, in
-  which the count of Appendix~\ref{app:proofs-focus} is bounded skeleton
-  by skeleton: $\#_u(S) \le K\, \#_v(S)$ for every skeleton $S$ of every
-  test $x$ without plain terms with $\Phi_x(v) < \infty$.
+  implications, from transport dominance through the comparison of the
+  weights on patterns down to pointwise ground weights, and its witnesses
+  show every implication of the chain strict; neither the weights on
+  rectangles (Proposition~\ref{focus:tape}) nor the counts of the
+  skeletons with few slots (Corollary~\ref{focus:few-slots}) decide
+  $\sqsubseteq$. If $v$ dominates $u$ with a constant, then $u \sqsubseteq
+  v$; Theorem~\ref{focus:anchors} gives a constant on a class of pairs,
+  Theorem~\ref{focus:least-constant} the least one in the first two cases
+  of Corollary~\ref{focus:rectangular-cases}, and on
+  the family of Theorem~\ref{focus:bulk} the flow order is the comparison
+  on patterns, with the constant $1$ skeleton by skeleton. Does the
+  converse hold: if $u \sqsubseteq v$, does $v$ dominate $u$ with some
+  constant $K$? A positive answer would characterise $\sqsubseteq$. The
+  question is open also for the stronger domination in which the count of
+  Appendix~\ref{app:proofs-focus} is bounded skeleton by skeleton. Two
+  reductions narrow it: when $\Phi_x(v)$ is finite, only the skeletons
+  with at most one cycle count (Lemma~\ref{focus:finite-leaves}(2)); and a
+  pair with $u \sqsubseteq v$ and no constant has ratios of outcomes that
+  grow without bound along infinitely many tests that are not multiples of
+  one another, or along the multiples of one test up to the edge of the
+  domain of $v$ (Proposition~\ref{focus:scaled}). The smallest open case
+  has two flows on each side, in the last shape described after
+  Proposition~\ref{focus:two-flows}: there, if condition (2) fails, does
+  condition (3) fail too, as it does for witness (v) and for the pairs of
+  Theorem~\ref{focus:bulk}?
+\item \emph{Rational tests.} Do $\sqsubseteq$ and $\sqsubseteq_{\mathbb{Q}}$
+  agree? By Proposition~\ref{focus:rational-tests}, a pair with $u
+  \sqsubseteq_{\mathbb{Q}} v$ and $u \not\sqsubseteq v$ is dominated with no
+  constant, already among the rational tests, and every test that
+  separates it lies on the edge of the domain of $v$ and has a weight that
+  is not rational.
+\item \emph{Conditions on few slots.} Is $\sqsubseteq$ a condition on
+  skeletons or patterns with boundedly many slots? Such a condition must
+  agree with condition (4) on the pairs of
+  Corollary~\ref{focus:rectangular-cases}, and with the comparison on
+  patterns on the pairs of Theorem~\ref{focus:bulk}; by
+  Corollary~\ref{focus:few-slots}, it is neither a bound on the counts of
+  the skeletons with at most $m$ slots, nor condition (4) together with
+  the comparison on the patterns that no rectangular flow of $N(v)$ meets.
+\item \emph{One clause.} Does a test with one clause separate the pair of
+  Proposition~\ref{focus:tape}? The probe $\lambda\, [\sy a^+(y), \sy
+  b^-(y)]$ does not, and Proposition~\ref{focus:one-clause} needs the tape
+  moved into the flows.
 \item \emph{Deciding the flow order.} Is $\sqsubseteq$ decidable? At
   $\Fset$, $\Fone$ and $\Fe$ the order of Theorem~\ref{thm:order} is read
   from the ground relations, the normal forms and the weights at
   $\emptyconf$, and needs only matching (Section~\ref{sec:deciding}). At
   $\Ffin$ and $\FGoI$ it rests on $\sqsubseteq$, which is not a function
   of the weighted instance order of the flows: it depends on unification
-  (Section~\ref{sec:focus}).
+  (Section~\ref{sec:focus}). Theorem~\ref{focus:deciding} reduces
+  conditions (2) and (4) to the term and the rectangle separation
+  problems, and back; the failures of (4), and of (2) when the flows of
+  $N(v)$ have finite weights, are recursively enumerable. The problems are
+  decidable with one term or flow to meet, with linear ones to avoid
+  (Proposition~\ref{focus:separation}), and with linear terms to meet and
+  one to avoid (Theorem~\ref{focus:linear-positives}). Is the rectangle
+  separation problem decidable in general? With linear terms to meet, the
+  term separation problem and the separation problem with fixed variables
+  reduce to each other (Theorem~\ref{focus:linear-positives}), and the
+  terms to avoid cannot be taken one at a time
+  (Proposition~\ref{focus:avoid-together}): is there a bound on the
+  heights of a solution of the separation problem with fixed variables in
+  terms of the heights of the $A_j$ and $B_j$? Is the term separation
+  problem decidable with terms to meet that are not linear, already with
+  the single term $(y, y)$ to avoid? And is condition (3) decidable, or are
+  the pairs that satisfy it, or those that fail it, recursively
+  enumerable?
 \end{itemize}
 
 \paragraph{The cost of deciding.} \emph{The complexity of
