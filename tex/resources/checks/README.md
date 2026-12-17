@@ -11,7 +11,7 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 - `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
   complexities, the one-variable compiler, the rank problems).
-- `fragments/`: twenty-one scripts for Section 7 (condition (H) and its
+- `fragments/`: twenty-two scripts for Section 7 (condition (H) and its
   fragments).
 - `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
   the composition bound, the scanner, and the test of closing of the
@@ -44,7 +44,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 37 scripts end with status 0.
+agreed. All 38 scripts end with status 0.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -63,7 +63,7 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the thirteen scripts in `deciding/`, these are the outputs recorded
   when the scripts were first run. The runs for the paper reproduce every
   one of them byte for byte.
-- For the twenty-one scripts in `fragments/`, the outputs are those of the runs
+- For the twenty-two scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
 - For the two scripts in `composition/`, `check-output.txt` is the output
@@ -273,6 +273,20 @@ programmes.
   swap is rejected. Supports the computation after
   `frag:prop-ring-heights`. 0.8 s. `7541042253c2ccf2`. Its output is that
   of its first run, reproduced byte for byte.
+- `check_H_swap_example.py`. The flow f = [b-((((y, y), y'), (y'', x))),
+  b+(((y'', x), (z, (y, z))))] with the swap S: the flows of the words of
+  f + S saturate at 17 classes, all defined, and they close, so (H) holds;
+  the sets of the defined products f S^e1 f ... f that are not disjoint
+  repeat (the third equals the fourth), so Proposition "Disjoint
+  flows"(3) holds at no N; and neither f + S nor, for any of the 6 orders
+  of the common variables of f, the sum of the two shared-value flows lies
+  in the rows 1 to 7 and 9 to 15, nor in row 15 with weighted depths.
+  Controls: for [b-((((y, y), y'), (y'', x))), b+((((y', y'), z), (y'',
+  x)))], the two shared-value flows in the order y'', y', x lie in rows 14
+  and 15; and [b-((y, (y', y'))), b+((y', (y, (y'', y''))))] with the swap
+  is rejected. Supports the example of Section 9.3, item "(H) and a uniform
+  height". 0.03 s. `e54b82abad5ffa77`. Its output is that of its first
+  run, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
 

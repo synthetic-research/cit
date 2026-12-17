@@ -1,0 +1,6 @@
+f = [b-((((V0,V0),V1),(V2,V3))), b+(((V2,V3),(V4,(V0,V4))))]: f + S satisfies (H), with 17 flows of words
+certificate: the sets L_n of the defined products f S^e1 f ... f with n letters f that are not disjoint repeat, L_3 = L_4, so none is empty and (3) holds at no N
+rows: f + S, and for each of the 6 orders of the 3 common variables the programme of the two shared-value flows, lie in none of the rows 1 to 7 and 9 to 15, nor in row 15 with weights
+control: for [b-((((V0,V0),V1),(V2,V3))), b+((((V1,V1),V4),(V2,V3)))], with the common variables in the order V2, V1, V3, the two shared-value flows lie in rows 14, 15, 15w, 7
+control: [b-((V0,(V1,V1))), b+((V1,(V0,(V2,V2))))] with the swap is rejected (a flow that does not close: (H) fails)
+all checks agree

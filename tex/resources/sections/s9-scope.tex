@@ -502,8 +502,9 @@ narrows.
   decides it on fragments, each with a bound $d$ such that (H) holds
   exactly when $\Hd{d}$ does, and Section~\ref{sec:fragments} shows that
   variants of (H) are undecidable. Condition (H) itself is open. Where it
-  is decidable, what does it cost? On graded programmes with the shape of
-  row 13, deciding (H) is PSPACE-hard and takes space exponential in the
+  is decidable, what does it cost? On graded programmes in which every
+  index with a position on $R$ has exactly two, the negative and the
+  positive literal of one symbol $\sy b$, deciding (H) is PSPACE-hard and takes space exponential in the
   height alone, so it lies in EXPSPACE, and it is PSPACE-complete when the
   height is logarithmic in the size (Theorem~\ref{frag:thm-graded-cost}).
   Is it in PSPACE at every height, or EXPSPACE-hard?
@@ -550,11 +551,15 @@ narrows.
   are shift-graded (the remark after
   Theorem~\ref{frag:thm-shift-graded}). The flows left open have two nonlinear arguments,
   neither of whose sets of variables contains the other, and are neither
-  shallow nor shift-graded. The smallest open cases are flows whose
-  arguments each give every variable one depth while their common
-  variables move by different shifts, a shape that $[\sy b^-((y, (y',
-  y'))), \sy b^+((y', (y, (y'', y''))))]$ has, and flows with a variable at
-  two depths inside one argument. Is there a
+  shallow nor shift-graded. Among them are flows with a variable at two depths
+  inside one argument: for $f := [\sy b^-((((y, y), y'), (y'', x))),
+  \sy b^+(((y'', x), (z, (y, z))))]$, a computation shows that $f + S$
+  satisfies (H) and has $17$ flows of words, that neither $f + S$ nor,
+  for any order of the common variables of $f$, the sum of its two
+  shared-value flows lies in one of the rows 1 to 7 and 9 to 15, even with
+  weighted depths, and that Proposition~\ref{frag:prop-disjoint}(3) holds
+  at no $N$; so the results of this section do not show that these flows
+  are finitely many. Is there a
   bound $d$ polynomial in the height and the number of variables for
   shift-graded programmes, and a computable one for the programmes with at
   most two positions per index whose steps have shift-graded flows? On the
@@ -596,7 +601,8 @@ narrows.
   $11$ to $15$ give one when the sharing of variables is one-sided, when one
   argument of each index holds the variables of the others, when the
   arguments are shallow, when every variable of an index sits at one depth,
-  and when all the common variables of a clause move by one depth; row 10
+  and when all the common variables of a clause move by one common
+  shift; row 10
   gives one whatever the variables, under its own conditions. The programmes $f_h + S$ of Example~\ref{frag:ex-tall-rings}
   lie in none of these rows. Elsewhere the question is open; as above, it
   asks whether (H) implies $\UH$ on the class.
