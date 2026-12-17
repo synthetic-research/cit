@@ -14,8 +14,8 @@ Proposition 3.9 (ALG-021), in Lean `contraction_pow_ofFamily`,
   and every term `t`. The remark writes the literals without arguments; here they share the
   argument `t`.
 * `contraction_sq_ne_zero`: so `D_b² ≠ 0` when `2 ≠ 0` in the field, as in characteristic `0`,
-  where Paper II works. An operator that does not square to zero is not the operator of a
-  Batalin–Vilkovisky algebra.
+  where Paper II works. By Proposition 3.7 (ALG-019), `D_B` is a differential operator of order at
+  most two; one that does not square to zero is not the operator of a Batalin–Vilkovisky algebra.
 * `contraction_sq_eq_zero_of_two_eq_zero`: in characteristic `2`, on the contrary, `D_A² = 0` for
   every set of symbols `A`, as `D_A² = 2 ∑ C/M` over the solvable matchings with two pairs.
 * `matchings_alternatingFamily`: the solvable matchings on `b` with two pairs are `{(0, 1), (2, 3)}`
