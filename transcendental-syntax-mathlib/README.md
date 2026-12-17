@@ -51,13 +51,16 @@ TranscendentalSyntaxMathlib/
       ReverseProbes/          the reverse-probe series, by cyclic words and their rotation orbits
       Counters/               counter programmes
     Translation/              the bridge between the two types of interactions
+  Width/                      the largest residuals of paths of flows of rank two, on the core's terms
 ```
 
 A module may import Mathlib, and modules of its own folder and of the folders its folder reaches
 by the permitted edges, which `PACKAGE_FOLDERS` in `.github/scripts/check_import_boundary.py`
 lists and CI checks. An edge may lead to a folder of the core, with what that folder reaches
-there. So the folders outside `Lists/` do not depend on the list model: of the core, only
-`ExecutionRules/` imports anything, its module of signs, which imports nothing. The graph also
+there. So the folders outside `Lists/` and `Width/` do not depend on the list model: of the
+core, only `ExecutionRules/` imports anything, its module of signs, which imports nothing.
+`Width/` extends the core's `Width/Chains/`: it reaches that folder, with the unification and the
+terms it reaches, and no other folder of this package. The graph also
 lists `Connections/`, for modules that relate two of the theories above and import exactly those
 two; its modules make `Prog`, over any model of the rules, with a focus on its scalars, an
 instance of the types of `Types/`. Inside `Lists/`, `Families/` reaches `Execution/Weighted/` (an edge the
