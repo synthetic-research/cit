@@ -5,13 +5,14 @@ import TranscendentalSyntaxMathlib.Width.ProgrammeWords
 # Words and their matchings
 
 Being placed in Paper IV (Resources) Section 7.9 ("Two positions per index"), before Proposition
-"Route flows": the *path* of a route is the matching of its instances with a link from each to the
-next, and "the path is solvable exactly when `E_ρ` is defined"; the *matching* of a closed route
-adds the link from the last instance to the first, and "it is solvable exactly when `E_ρ` is
-defined and closes". This module proves both sentences for the words of the core's two-literal
-programmes `programme F`, whose clauses are `[b⁻(left), b⁺(right)]` at the positions `0` and `1`,
-and links the core's reading of matchings (`ResourceInteraction.Order`, `readPath`) to the words of
-`Width/ProgrammeWords.lean` (`pathOfWord`, `IsRoute`, `IsClosedRoute`, `FlowCloses`).
+"Route flows" (RES-130): the *path* of a route is the matching of its instances with a link from
+each to the next, and "the path is solvable exactly when `E_ρ` is defined"; the *matching* of a
+closed route adds the link from the last instance to the first, and "it is solvable exactly when
+`E_ρ` is defined and closes". This module proves both sentences for the words of the core's
+two-literal programmes `programme F`, whose clauses are `[b⁻(left), b⁺(right)]` at the positions
+`0` and `1`, and links the core's reading of matchings (`ResourceInteraction.Order`, `readPath`) to
+the words of `Width/ProgrammeWords.lean` (`pathOfWord`, `IsRoute`, `IsClosedRoute`,
+`FlowCloses`).
 
 * **(a) Reading a cycle** (`read_solves_iff_cycle`): for a connected matching with a closing edge,
   its equations have exactly the solutions of the path read off its order together with the

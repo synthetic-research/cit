@@ -9,11 +9,11 @@ import TranscendentalSyntaxMathlib.Width.Matchings
 
 Section 7 of Paper IV (Resources) at main 1bc4e5e9 opens with the matchings of a programme `P` on
 a set of symbols `R`: a matching "need be neither connected nor complete", and hypothesis (H) says
-that every matching is solvable. Proposition "Low cycle rank" (being placed in Paper IV Section 7,
-*Small witnesses*) and the proof of Proposition "Route flows"(3) (being placed in Paper IV Section
-7.9, *Two positions per index*) read (H) on connected matchings only. This module proves that this
-is no loss: a matching splits into its connected components, and it is solvable exactly when each
-of them is.
+that every matching is solvable. Proposition 7.4 "Low cycle rank" (RES-074) at main 1bc4e5e9 and
+the proof of Proposition "Route flows"(3) (RES-130, being placed in Paper IV Section 7.9, *Two
+positions per index*) read (H) on connected matchings only. This module proves the first step of
+both, that this is no loss: a matching splits into its connected components, and it is solvable
+exactly when each of them is.
 
 * **Solving the links of a set of instances** (`SolvesOn`): a substitution solves the equation of
   each link whose first end lies at an instance of a set `S`.
@@ -362,8 +362,9 @@ theorem solvable_iff_components {P : ι → Clause Symbol} {Γ : TranscendentalS
       (restrict_solvable_iff hΓ (fun l hl => (reaches_link_iff n hl).1)).1 (h n hn)
 
 /-- **(H) needs only the connected matchings** (hypothesis (H) of Paper IV (Resources) at main
-1bc4e5e9, Section 7, opening): every matching is solvable exactly when every connected matching
-is, as a matching is solvable exactly when its connected components are. -/
+1bc4e5e9, Section 7, opening; the first step of Proposition 7.4 "Low cycle rank", RES-074): every
+matching is solvable exactly when every connected matching is, as a matching is solvable exactly
+when its connected components are. -/
 theorem satisfiesH_iff_connected {P : ι → Clause Symbol} {R : Symbol → Prop} :
     SatisfiesH P R ↔
       ∀ Γ : TranscendentalSyntax.Interaction ι, IsMatching P R Γ → Connected Γ → Γ.Solvable P := by
