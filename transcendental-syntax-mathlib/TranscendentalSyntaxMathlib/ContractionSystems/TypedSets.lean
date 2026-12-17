@@ -11,7 +11,8 @@ being placed in Paper II Section 3, and in Paper I (Structure) at main 1bc4e5e9,
 * `TypedSet Ty Pos`: a *typed set*, a finite set of positions in `Pos` with a type at each, with its
   transport along the permutations of `Pos` (a `MulAction`), its `union` with another, the typed
   set `erase C T` left when the positions of `T` are removed, and the typed set `single p a` on one
-  position.
+  position. A typed set is the union of its restriction to `T` and of what is left
+  (`erase_sdiff_union_erase`).
 * `WitnessType`: the types `a⁺`, `a⁻` and `e`, with `a⁺` and `a⁻` the only complementary pair, of
   one symbol, and `e` complementary to no type; `plusMinus p q` is the typed set `[a⁺, a⁻]` on the
   positions `p` and `q`.
@@ -249,6 +250,19 @@ theorem erase_eq_empty {C : TypedSet Ty Pos} {T : Finset Pos} (h : C.positions �
     split_ifs with hp
     · rfl
     · exact C.typ_of_notMem p fun hp' => hp (h hp')
+
+/-- A typed set is the union of its restriction to `T` and of what is left outside `T`. -/
+theorem erase_sdiff_union_erase (C : TypedSet Ty Pos) (T : Finset Pos) :
+    (C.erase (C.positions \ T)).union (C.erase T) = C := by
+  ext p
+  · simp only [union, erase, mem_union, mem_sdiff]
+    tauto
+  · simp only [union, erase, mem_sdiff]
+    by_cases hC : p ∈ C.positions <;> by_cases hT : p ∈ T
+    · simp [hC, hT]
+    · simp [hC, hT]
+    · simp [hC, hT, C.typ_of_notMem p hC]
+    · simp [hC, hT]
 
 end TypedSet
 

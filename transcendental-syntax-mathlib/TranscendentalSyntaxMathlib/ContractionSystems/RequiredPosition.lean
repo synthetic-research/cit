@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.ExactConditions
+import TranscendentalSyntaxMathlib.ContractionSystems.ModuleLaw
 
 /-!
 # One required position at a time
@@ -34,11 +35,19 @@ commute, by the argument of Lemma 5.5(1) (ALG-046), so `e^{D_B} = e^{D_{B,∖r}}
   `locallyNilpotent_pairWeighted`.
 * `contractionAt`, `contractionAway`: the operators `D_{B,r}` and `D_{B,∖r}`.
 
-Part (2) of the proposition, under (C3) and with the fusion bracket at `r`, is not formalised.
+* `project_locExp_contraction_mul_single`: part (2) for one factor, under (C1), (C3) and (C4):
+  for a configuration `G` on positions other than those of `C`,
+  `cp_{B,R} e^{D_B} [C G] = ∑_{r'} cp_{B,R} e^{D_B} ([C/{r, r'}] G) + cp_{B,R} e^{D_B} ⟨C, G⟩_r`,
+  with the fusion bracket at `r`, `⟨C, G⟩_r = ∑_{r''} (C G)/{r, r''}` over the partners `r''` of
+  `r` in `G` (`fusionAt`). This is the coefficient of `z` in part (2) for `S = z [G]`: part (1)
+  for `C G`, with (C3) for the pairs inside `C`. Part (2) itself, for a series `S` and its
+  exponential `e^S`, is not formalised: the package has no product on the classes of
+  configurations of a linear contraction system, nor their series.
 
 The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural`, `Staged`,
 `IsPair`, `IsMatching`, `isMatching_singleton` and `linearMap_apply_eq_sum`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`, `mem_pairs`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`), with `Local`,
+`positions_mul` and `typ_mul_left` for part (2); `pairs`, `mem_pairs`,
 `edge`, `edgeSymbol_edge`, `EdgeOn`, `typesOn`, `pairs_of_mem_support`, `edge_of_mem_support`,
 `positions_of_mem_support`, `card_positions_of_mem_support`, `linearMap_ext_single`,
 `weighted_single`, `selected`, `contraction`, `project`, `project_single_of_not_kept`, `Required`,
@@ -47,7 +56,8 @@ The package declarations used are `LinearContractionSystem` with `TypesKept`, `N
 `descend_toOrbits` and `classExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `expectation_equivariant`,
 `classExpectation_single_mk` and `expectation_indicator`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`);
+(`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `mulRight` and
+`isPair_mul_iff` (`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean`);
 `MultiplicityOperators.expectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `LocallyNilpotent`,
 `locExp`, `locExp_apply`, `locExp_apply_of_apply_eq_zero`, `locExp_add_of_commute`, `expSum` and
@@ -403,6 +413,50 @@ theorem multiplicityOperators_expectation (h1 : K.TypesKept) (h4 : K.Staged) (R 
     (τ : Sym → k) (B : Set Sym) :
     (K.multiplicityOperators h1 h4 R).expectation τ B = K.expectation R τ B :=
   rfl
+
+/-! ## Part (2) for one factor -/
+
+open Classical in
+/-- The fusion bracket at `r` of `C` with a configuration `G`: `⟨C, G⟩_r = ∑_{r''} (C G)/{r, r''}`
+over the positions `r''` of `G` that form a pair with `r` (the Proposition "One required position
+at a time", being placed in Paper II Section 4, part (2)). -/
+noncomputable def fusionAt (C G : Conf) (r : Pos) : Conf →₀ k :=
+  ∑ r'' ∈ (K.positions G).filter (fun r'' => K.IsPair (K.mul C G) s(r, r'')),
+    K.contract (K.mul C G) {s(r, r'')}
+
+open Classical in
+/-- **One required position at a time**, part (2), for one factor, the Proposition being placed in
+Paper II Section 4: in a linear contraction system that satisfies (C1), (C3) and (C4), for a
+configuration `C` with a position `r` required on `B` relative to `R`, and a configuration `G` on
+other positions,
+`cp_{B,R} e^{D_B} [C G] = ∑_{r'} cp_{B,R} e^{D_B} ([C/{r, r'}] G) + cp_{B,R} e^{D_B} ⟨C, G⟩_r`,
+summing over the positions `r'` of `C` such that `{r, r'}` is a pair. This is the coefficient of `z`
+in part (2) for `S = z [G]`. -/
+theorem project_locExp_contraction_mul_single [CharZero k] (h1 : K.TypesKept) (h3 : K.Local)
+    (h4 : K.Staged) {R : Set Ty} {B : Set Sym} {C G : Conf} {r : Pos}
+    (hdisj : Disjoint (K.positions C) (K.positions G)) (hr : r ∈ K.positions C)
+    (hreq : K.Required R B C r) :
+    K.project R B (locExp (K.contraction B) (Finsupp.single (K.mul C G) 1)) =
+      ∑ r' ∈ (K.positions C).filter (fun r' => K.IsPair C s(r, r')),
+        K.project R B (locExp (K.contraction B) (K.mulRight G (K.contract C {s(r, r')}))) +
+      K.project R B (locExp (K.contraction B) (K.fusionAt C G r)) := by
+  have hrCG : r ∈ K.positions (K.mul C G) := by
+    rw [K.positions_mul hdisj]
+    exact mem_union_left _ hr
+  have hreqCG : K.Required R B (K.mul C G) r := by
+    rw [Required, K.typ_mul_left hdisj hr]
+    exact hreq
+  rw [K.project_locExp_contraction_single h1 h4 hrCG hreqCG, K.positions_mul hdisj, filter_union,
+    sum_union (disjoint_filter_filter hdisj), fusionAt, map_sum, map_sum]
+  congr 1
+  refine sum_congr (filter_congr fun r' hr' => K.isPair_mul_iff hdisj fun p hp => ?_)
+    fun r' hr' => ?_
+  · rcases Sym2.mem_iff.1 hp with rfl | rfl
+    · exact hr
+    · exact hr'
+  · have hP : K.IsPair C s(r, r') := (mem_filter.1 hr').2
+    rw [h3 hdisj (K.isMatching_singleton hP)]
+    rfl
 
 end LinearContractionSystem
 
