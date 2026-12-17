@@ -43,10 +43,9 @@ Consequences, each a corollary of Theorem R:
   `Words.MergingKeeps.eq_neg_log_of_continuousAt`, `Words.MergingKeeps.eq_neg_log_of_monotoneOn`,
   `Words.MergingKeeps.eq_neg_log_of_measurable_restrict`).
 
-Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`, `Words.MergingKeeps`,
-`Words.wordWeight_pos`, `Words.wordWeight_lt_one` and `Words.weight_eq_wordWeight` of
-`MeasurementWords`, and `Words.PrimitiveCycle`, `Words.weight`, `Words.exists_coe` and
-`Words.isPrimitiveCycle_coe` of `PrimitiveWords`; from Mathlib, Steinhaus's theorem
+Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`, `Words.MergingKeeps` and
+`Words.weight_mem_Ioo` of `MeasurementWords`, and `Words.PrimitiveCycle` and `Words.weight` of
+`PrimitiveWords`; from Mathlib, Steinhaus's theorem
 `MeasureTheory.Measure.sub_mem_nhds_zero_of_addHaar_pos_ne_top`. No declaration of the core is
 used.
 -/
@@ -500,16 +499,6 @@ theorem MergingKeeps.measurements_any_sign_of_regularity (hm : MergingKeeps m) {
     _ ≤ |C| * x ^ α := by gcongr; exact le_abs_self C
     _ ≤ |C| * 1 := by gcongr
     _ = |C| := mul_one _
-
-/-- The weight of a primitive word up to rotation lies in `(0, 1)`. -/
-theorem weight_mem_Ioo {ι : Type*} {w : ι → ℝ} (hw : ∀ i, 0 < w i ∧ w i < 1)
-    (c : PrimitiveCycle ι) : 0 < weight w c.1 ∧ weight w c.1 < 1 := by
-  obtain ⟨c, hc⟩ := c
-  obtain ⟨l, rfl⟩ := exists_coe c
-  have hl : l ≠ [] := ((isPrimitiveCycle_coe l).mp hc).ne_nil
-  rw [weight_eq_wordWeight]
-  exact ⟨wordWeight_pos (fun i => (hw i).1) l,
-    wordWeight_lt_one (fun i => (hw i).1) (fun i => (hw i).2) hl⟩
 
 /-- Paper II (Algebra) at main 1bc4e5e9, Proposition 7.16 (ALG-111), *The determinant is
 forced*, the finite-valued case, as a corollary of Theorem R: a measurement

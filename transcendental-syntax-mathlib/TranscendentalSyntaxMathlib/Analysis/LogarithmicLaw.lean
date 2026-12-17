@@ -47,38 +47,18 @@ variable {m : ℝ → ℝ}
 sum less than `1`. -/
 theorem MergingKeeps.generator_finset_sum (hm : MergingKeeps m) {α : Type*} (s : Finset α)
     (hs : s.Nonempty) (f : α → ℝ) (hf : ∀ j ∈ s, 0 < f j) (h1 : ∑ j ∈ s, f j < 1) :
-    generator m (∑ j ∈ s, f j) = ∑ j ∈ s, generator m (f j) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact absurd hs Finset.not_nonempty_empty
-  | insert j t hj ih =>
-    rw [Finset.sum_insert hj] at h1 ⊢
-    rw [Finset.sum_insert hj]
-    have hfj : 0 < f j := hf j (Finset.mem_insert_self j t)
-    have hpos : ∀ x ∈ t, 0 < f x := fun x hx => hf x (Finset.mem_insert_of_mem hx)
-    rcases t.eq_empty_or_nonempty with rfl | ht
-    · simp
-    have ht0 : 0 < ∑ x ∈ t, f x := Finset.sum_pos hpos ht
-    rw [hm.generator_add hfj ht0 h1, ih ht hpos (by linarith)]
+    generator m (∑ j ∈ s, f j) = ∑ j ∈ s, generator m (f j) :=
+  hm.additiveBelowOne.finset_sum s hs f hf h1
 
 theorem MergingKeeps.generator_nat_mul (hm : MergingKeeps m) {k : ℕ} (hk : 0 < k) {t : ℝ}
-    (ht : 0 < t) (hkt : k * t < 1) : generator m (k * t) = k * generator m t := by
-  have h := hm.generator_finset_sum (Finset.range k) (Finset.nonempty_range_iff.mpr hk.ne')
-    (fun _ => t) (fun _ _ => ht) (by simpa using hkt)
-  simpa using h
+    (ht : 0 < t) (hkt : k * t < 1) : generator m (k * t) = k * generator m t :=
+  hm.additiveBelowOne.nat_mul hk ht hkt
 
 /-- Rational homogeneity of the generator. -/
 theorem MergingKeeps.generator_div_mul (hm : MergingKeeps m) {r s : ℕ} (hr : 0 < r) (hs : 0 < s)
     {t : ℝ} (ht : 0 < t) (ht1 : t < 1) (hrt : r / s * t < 1) :
-    generator m (r / s * t) = r / s * generator m t := by
-  have hs' : (0 : ℝ) < s := by exact_mod_cast hs
-  have e : (r : ℝ) / s * t = r * (t / s) := by ring
-  have h1 := hm.generator_nat_mul hr (t := t / s) (by positivity) (by rwa [← e])
-  have h2 := hm.generator_nat_mul hs (t := t / s) (by positivity)
-    (by rwa [mul_div_cancel₀ t hs'.ne'])
-  rw [mul_div_cancel₀ t hs'.ne'] at h2
-  rw [e, h1, h2]
-  field_simp
+    generator m (r / s * t) = r / s * generator m t :=
+  hm.additiveBelowOne.div_mul hr hs ht ht1 hrt
 
 /-! ## Geometric decay along geometric sequences -/
 

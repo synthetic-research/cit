@@ -30,8 +30,11 @@ The doubling lemma as stated with Theorem G counts all lifts of a word, at least
 counting only the primitive labellings avoids the lifts that are not primitive. The weight `|u|`
 replaces the exponential weight of the block lemma, which Theorem G does not need.
 
-Uses `Words.IsPrimitive`, `Words.power`, `Words.length_power`, `Words.exists_primitive_root`,
-`Words.eq_of_power_eq_power`, `Words.PrimitiveCycle`, `Words.isPrimitiveCycle_coe`,
+The weight of a primitive word up to rotation lies in `(0, 1)` (`Words.weight_mem_Ioo`).
+
+Uses `Words.IsPrimitive`, `Words.IsPrimitive.ne_nil`, `Words.power`, `Words.length_power`,
+`Words.exists_primitive_root`, `Words.eq_of_power_eq_power`, `Words.PrimitiveCycle`,
+`Words.isPrimitiveCycle_coe`,
 `Words.isPrimitiveCycle_iff_out`, `Words.exists_coe`, `Words.coe_out_rotate`, `Words.length_out`,
 `Words.weight`, `Words.cycleCount`, `Words.cycleCount_zero`, `Words.card_primitive_length` and
 `Words.pow_le_mul_cycleCount_add` of `PrimitiveWords`, `Words.tsum_const_of_finite` of
@@ -187,6 +190,16 @@ theorem wordWeight_lt_one {w : ι → ℝ} (hw : ∀ i, 0 < w i) (hw1 : ∀ i, w
         mul_lt_mul_of_lt_of_le_of_nonneg_of_pos (hw1 a)
           (wordWeight_le_one hw (fun i => (hw1 i).le) v) (hw a).le one_pos
     _ = 1 := one_mul 1
+
+/-- The weight of a primitive word up to rotation lies in `(0, 1)`. -/
+theorem weight_mem_Ioo {ι : Type*} {w : ι → ℝ} (hw : ∀ i, 0 < w i ∧ w i < 1)
+    (c : PrimitiveCycle ι) : 0 < weight w c.1 ∧ weight w c.1 < 1 := by
+  obtain ⟨c, hc⟩ := c
+  obtain ⟨l, rfl⟩ := exists_coe c
+  have hl : l ≠ [] := ((isPrimitiveCycle_coe l).mp hc).ne_nil
+  rw [weight_eq_wordWeight]
+  exact ⟨wordWeight_pos (fun i => (hw i).1) l,
+    wordWeight_lt_one (fun i => (hw i).1) (fun i => (hw i).2) hl⟩
 
 /-! ## Primitive words, by rotation and by powers -/
 

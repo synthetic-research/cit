@@ -26,6 +26,10 @@ The steps are those of Theorem G:
 - applied to the family of the words of length `d`, `∑_n Ψ(n d) / n = 0` for every `d ≥ 1`,
   and Möbius inversion gives `Ψ(1) = 0`, that is, additivity.
 
+Additivity below one (`Words.AdditiveBelowOne`) gives finite additivity with multiplicities and
+homogeneity for positive rationals (`Words.AdditiveBelowOne.finset_sum`,
+`Words.AdditiveBelowOne.nat_mul`, `Words.AdditiveBelowOne.div_mul`).
+
 Uses `Words.MergingKeeps`, `Words.MergingKeeps.summable_hasSum`,
 `Words.MergingKeeps.summable_length_mul`, `Words.MergingKeeps.summable_pow`, `Words.wordWeight`,
 `Words.hasSum_cycles_of_hasSum_words` and `Words.lt_one_of_sum_lt_one` of `MeasurementWords`,
@@ -463,6 +467,58 @@ theorem MergingKeeps.generator_add {m : ℝ → ℝ} (hm : MergingKeeps m) {a b 
   have h := hm.generator_sum (ι := Fin 2) (by simp) ![a, b]
     (fun i => by fin_cases i <;> simp [ha, hb]) (by simpa [Fin.sum_univ_two] using hab)
   simpa [Fin.sum_univ_two] using h
+
+/-! ## Additivity below one -/
+
+/-- Additivity on positive weights with a sum less than `1`, the additivity of Theorem G. -/
+def AdditiveBelowOne (A : ℝ → ℝ) : Prop :=
+  ∀ a b : ℝ, 0 < a → 0 < b → a + b < 1 → A (a + b) = A a + A b
+
+/-- **Theorem G(a)**: the generator of a measurement that merging keeps is additive below one. -/
+theorem MergingKeeps.additiveBelowOne {m : ℝ → ℝ} (hm : MergingKeeps m) :
+    AdditiveBelowOne (generator m) :=
+  fun _ _ ha hb hab => hm.generator_add ha hb hab
+
+namespace AdditiveBelowOne
+
+variable {A : ℝ → ℝ}
+
+/-- Finite additivity over a nonempty finite family of positive weights with a sum less than
+`1`. -/
+theorem finset_sum (hA : AdditiveBelowOne A) {α : Type*} (s : Finset α) (hs : s.Nonempty)
+    (f : α → ℝ) (hf : ∀ j ∈ s, 0 < f j) (h1 : ∑ j ∈ s, f j < 1) :
+    A (∑ j ∈ s, f j) = ∑ j ∈ s, A (f j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact absurd hs Finset.not_nonempty_empty
+  | insert j t hj ih =>
+    rw [Finset.sum_insert hj] at h1 ⊢
+    rw [Finset.sum_insert hj]
+    have hfj : 0 < f j := hf j (Finset.mem_insert_self j t)
+    have hpos : ∀ x ∈ t, 0 < f x := fun x hx => hf x (Finset.mem_insert_of_mem hx)
+    rcases t.eq_empty_or_nonempty with rfl | ht
+    · simp
+    have ht0 : 0 < ∑ x ∈ t, f x := Finset.sum_pos hpos ht
+    rw [hA _ _ hfj ht0 h1, ih ht hpos (by linarith)]
+
+theorem nat_mul (hA : AdditiveBelowOne A) {k : ℕ} (hk : 0 < k) {t : ℝ} (ht : 0 < t)
+    (hkt : k * t < 1) : A (k * t) = k * A t := by
+  have h := hA.finset_sum (Finset.range k) (Finset.nonempty_range_iff.mpr hk.ne') (fun _ => t)
+    (fun _ _ => ht) (by simpa using hkt)
+  simpa using h
+
+/-- Homogeneity for positive rationals. -/
+theorem div_mul (hA : AdditiveBelowOne A) {r s : ℕ} (hr : 0 < r) (hs : 0 < s) {t : ℝ}
+    (ht : 0 < t) (ht1 : t < 1) (hrt : r / s * t < 1) : A (r / s * t) = r / s * A t := by
+  have hs' : (0 : ℝ) < s := by exact_mod_cast hs
+  have e : (r : ℝ) / s * t = r * (t / s) := by ring
+  have h1 := hA.nat_mul hr (t := t / s) (by positivity) (by rwa [← e])
+  have h2 := hA.nat_mul hs (t := t / s) (by positivity) (by rwa [mul_div_cancel₀ t hs'.ne'])
+  rw [mul_div_cancel₀ t hs'.ne'] at h2
+  rw [e, h1, h2]
+  field_simp
+
+end AdditiveBelowOne
 
 end Words
 end Contraction
