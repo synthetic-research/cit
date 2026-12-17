@@ -130,3 +130,4 @@ import TranscendentalSyntaxMathlib.Width.ResidualWitness
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.Regions
 import TranscendentalSyntaxMathlib.Width.GradedFlows
+import TranscendentalSyntaxMathlib.Width.GradedFiniteness
