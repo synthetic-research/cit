@@ -38,7 +38,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "thm:later"
+    "thm:later",
+    "lem:cappings-mult",
+    "copying:lem-exp-formula"
    ],
    "fingerprint": "c57fcf77091bd7eb",
    "proof_fingerprint": "89bab5213a1148ad",
@@ -63,7 +65,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:lem-exp-formula"
+   ],
    "fingerprint": "467a928e761529a3",
    "proof_fingerprint": null,
    "statement": "A \\emph{programme} $P$ gives each of its \\emph{indices} $i$ a configuration\n$E_i$, with a fixed list of it, a \\emph{degree} $n_i \\ge 1$ and a\n\\emph{weight} $w_i \\in [0, \\infty]$; its set of indices may be any set. Let\n$R$ be a set of symbols.\n\\begin{enumerate}\n\\item An \\emph{interaction} $\\Gamma$ of $P$ has a finite nonempty set\n  $V_\\Gamma$ of \\emph{instances} $\\gamma$, each with an index $i_\\gamma$,\n  and a set $M_\\Gamma$ of \\emph{links}. An \\emph{occurrence} $(\\gamma, j)$\n  is a position $j$ of the list of $E_{i_\\gamma}$; it holds the expression\n  at $j$ with each variable $y$ renamed $y_\\gamma$, so that different\n  instances share no variable. A link is a set of two occurrences of\n  literals with one symbol and opposite signs, and distinct links are\n  disjoint. A set of pairwise disjoint links is a \\emph{matching}, on\n  $R$ when the symbols of its links lie in $R$; so $M_\\Gamma$ is a\n  matching. A link between $\\sy a^+(t)$ and $\\sy a^-(t')$ gives the\n  \\emph{equation} $t \\eqd t'$.\n\\item $\\Gamma$ is \\emph{on} $R$ when the symbols of its links lie in $R$;\n  \\emph{connected} when any two of its instances are joined by a path of\n  links; \\emph{solvable} when its equations have a unifier; \\emph{complete\n  on $R$} when every occurrence of a literal on $R$ is linked; and\n  \\emph{accepted on $R$} when it is all four.\n\\item A solvable $\\Gamma$ has the \\emph{residual} $\\res(\\Gamma)$, the\n  configuration of its unlinked occurrences with a principal unifier\n  $\\theta_\\Gamma$ of its equations applied. Every $\\Gamma$ has a\n  \\emph{weight} and a \\emph{degree}, with $0 \\cdot \\infty = 0$:\n  \\begin{leftdisplay}\n  w(\\Gamma) &:= \\prod_{\\gamma \\in V_\\Gamma} w_{i_\\gamma}, &\n  \\deg\\Gamma &:= \\sum_{\\gamma \\in V_\\Gamma} n_{i_\\gamma}.\n  \\end{leftdisplay}\n\\item An \\emph{isomorphism} $\\Gamma \\to \\Gamma'$ is a bijection from\n  $V_\\Gamma$ to $V_{\\Gamma'}$ that keeps the index of each instance and\n  carries the links of $\\Gamma$ onto those of $\\Gamma'$, positions\n  included. A \\emph{class} is an isomorphism class $[\\Gamma]$, and\n  $\\Aut\\Gamma$ is the group of the automorphisms of $\\Gamma$.\n\\item The \\emph{execution} of $P$ on $R$ is the programme $P_R$ with one\n  index for each class $[\\Gamma]$ of accepted interactions on $R$, with the\n  configuration $\\res(\\Gamma)$, the degree $\\deg\\Gamma$ and the weight\n  $w(\\Gamma)/|\\Aut\\Gamma|$, the \\emph{weight of the class}.\n\\end{enumerate}\nThe \\emph{sum} $P + T$ of two programmes has the indices of $P$ and those\nof $T$, kept apart.",
@@ -106,7 +110,11 @@
     "lem:stars",
     "proofs:lem:cut-out",
     "prop:finite-tests",
-    "copying:ex-clause"
+    "copying:ex-clause",
+    "thm:no-adjoint",
+    "lem:packing",
+    "prop:not-cofree",
+    "prop:no-cofree"
    ],
    "fingerprint": "97816b75e94231fd",
    "proof_fingerprint": null,
@@ -156,7 +164,8 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "thm:prog"
+    "thm:prog",
+    "copying:lem-exp-formula"
    ],
    "fingerprint": "30b35aa660394409",
    "proof_fingerprint": null,
@@ -396,7 +405,12 @@
     "prop:trace",
     "interfaces:lem-scalars",
     "proofs:thm:factorisation",
+    "lem:karoubi",
+    "lem:cartesian",
+    "lem:packing",
     "prop:unit-exponential",
+    "prop:not-cofree",
+    "copying:thm-cfg",
     "prop:choice-identities"
    ],
    "fingerprint": "7f6ff0fb22b5e0a3",
@@ -629,7 +643,6 @@
     "observation:units",
     "prop:closed-scalars",
     "thm:collapse",
-    "cor:compare",
     "proofs:prop:lowering",
     "proofs:prop:wire",
     "proofs:prop:q-plus",
@@ -719,6 +732,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "prop:partitions",
     "cor:decide",
     "prop:undecidable"
    ],
@@ -834,9 +848,12 @@
     "prop:congruence",
     "prop:closed-scalars",
     "thm:adjoints",
+    "thm:no-closing",
+    "thm:interval-formulas",
     "cor:adjoints-tensor",
     "prop:uniform",
-    "lem:karoubi"
+    "lem:karoubi",
+    "copying:prop-additives"
    ],
    "fingerprint": "f028c2c114a0f952",
    "proof_fingerprint": "d94a95ae1075f8ba",
@@ -905,9 +922,12 @@
     "thm:adjoints",
     "thm:intervals",
     "prop:closing",
+    "thm:interval-formulas",
     "proofs:lem:shifted",
     "lem:closed-block-tests",
-    "lem:karoubi"
+    "lem:karoubi",
+    "thm:exponential-types",
+    "copying:prop-additives"
    ],
    "fingerprint": "b580c4711c6d4844",
    "proof_fingerprint": "538675f8f4e6b2c7",
@@ -1008,10 +1028,13 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "thm:interval-formulas",
+    "prop:ends-tensor",
     "thm:later",
     "proofs:lem:shifted",
     "lem:closed-block-tests",
-    "lem:karoubi"
+    "lem:karoubi",
+    "thm:exponential-types"
    ],
    "fingerprint": "b818eb1d406c593f",
    "proof_fingerprint": "96d13fd66a435353",
@@ -1255,6 +1278,8 @@
    "cites_sections": [],
    "cited_by": [
     "prop:closed-scalars",
+    "prop:units",
+    "prop:not-compact",
     "cor:compare"
    ],
    "fingerprint": "ee5c70318a5f3896",
@@ -1394,6 +1419,7 @@
     "thm:adjoints",
     "ex:interval",
     "thm:no-closing",
+    "prop:units",
     "proofs:prop:empty-focus",
     "thm:collapse"
    ],
@@ -1420,7 +1446,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:no-products"
+   ],
    "fingerprint": "d895b171a0c4f9b7",
    "proof_fingerprint": null,
    "statement": "Fix a focus.\n\\begin{enumerate}\n\\item A \\emph{\\compat\\ type} $A = (R, U, X)$ is an interface $R$ with a\n  predicate $U$ on its points and a predicate $X$ on its tests such that\n  every point satisfying $U$ passes every test satisfying $X$: $U \\le\n  \\pol(X)$, or equivalently $X \\le \\pol(U)$.\n\\item It is an \\emph{\\intv\\ type} when $U$ and $X$ are closed, and a\n  \\emph{\\tgt\\ type} when $U = \\pol(X)$ and $X = \\pol(U)$.\n\\item A \\emph{map} $A \\to B = (S, V, Y)$ is a morphism $f \\colon R \\to S$\n  with $f \\circ U \\le V$ and $Y \\circ f \\le X$.\n\\item The \\emph{dual} of $A$ is $A^* := (R^*, X, U)$.\n\\end{enumerate}\nWe write $\\CatC$, $\\CatI$ and $\\CatT$ for the categories of \\compat,\n\\intv\\ and \\tgt\\ types with these maps, and $\\CatC(A, B)$ for the\npredicate on the morphisms $R \\to S$ that says that $f$ is a map.",
@@ -1614,6 +1642,8 @@
     "proofs:prop:empty-focus",
     "cor:compare",
     "lem:karoubi",
+    "prop:no-products",
+    "prop:no-cofree",
     "copying:rem-foci"
    ],
    "fingerprint": "8a136e8e7ef5d506",
@@ -1702,11 +1732,15 @@
     "thm:adjoints",
     "prop:arrows",
     "thm:ends",
+    "thm:interval-formulas",
     "cor:adjoints-tensor",
+    "prop:ends-tensor",
+    "prop:units",
     "thm:collapse",
     "proofs:lem:shifted",
     "cor:compare",
-    "lem:karoubi"
+    "lem:karoubi",
+    "prop:no-products"
    ],
    "fingerprint": "4f8582e8d15a3e00",
    "proof_fingerprint": "e57b9e88ad4c6d3f",
@@ -1905,16 +1939,23 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 4,
+     "end_line": 119
+    }
+   ],
    "cites": [
     "prop:closed-scalars",
     "def:absorbed",
-    "prop:classes"
+    "prop:classes",
+    "lem:polars"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "07ff38fbdbb9c525",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "36ba2bef6cb9127b",
    "statement": "Fix a focus that rejects $s_\\infty$, so that $\\false$ is closed on the\npoints and on the tests of every interface\n(Proposition~\\ref{prop:closed-scalars}(1)).\n\\begin{enumerate}\n\\item If a \\compat\\ type $(R, \\false, Y)$ has a reflection into $\\CatI$,\n  then there is a largest closed predicate below $Y$.\n\\item If the inclusion $\\CatI \\to \\CatC$ has a left or a right adjoint,\n  then, on every interface, ``$Y_i$ for some $i$'' is closed for every\n  family of closed predicates $Y_i$ on the tests, and likewise on the\n  points.\n\\item At each of the five foci, and at every focus that rejects $\\zs$ and\n  is not absorbing (Definition~\\ref{def:absorbed}), some interface $R$ has\n  closed predicates $Y_0$ and $Y_1$ on its tests such that $Y :=$ ``$Y_0\n  \\orp Y_1$'' is not closed. So the \\compat\\ type $(R, \\false, Y)$ has no\n  reflection into $\\CatI$, $(R^*, Y, \\false)$ has no coreflection, and the\n  inclusion $\\CatI \\to \\CatC$ has neither a left nor a right adjoint. With\n  $E^k_n$ the configuration of $n$ literals $\\sy a^+(c_k)$, for $c_0 =\n  \\nil$ and $c_1 = (\\nil, \\nil)$, one can take:\n  \\begin{enumerate}\n  \\item[(a)] at every focus that rejects $\\zs$ and is not absorbing, as\n    $\\Fe$, $\\Fone$ and $\\foc_+$ are (Proposition~\\ref{prop:classes}), $R\n    = I$, $Y_0 = \\eqto{\\zs}$ and $Y_1 = \\foc$;\n  \\item[(b)] at $\\Ffin$ and at $\\FGoI$, $R = \\{\\sy a\\}$, with the sign\n    $+$, and $Y_k = \\pol(\\eqto{u_k})$ for $k = 0, 1$, where $u_k :=\n    \\sum_{n \\ge 1} 2^{-n} \\, E^k_n$;\n  \\item[(c)] at $\\Fset$, $R = \\{\\sy a\\}$, $Y_0 = \\pol(\\eqto{u})$ and $Y_1\n    = \\pol(\\eqto{\\zs})$, where $u := [\\sy a^+(c_0)] + [\\sy a^+(c_1),\n    \\nil]$, whose second clause has the plain term $\\nil$.\n  \\end{enumerate}\n\\end{enumerate}",
    "checks": []
   },
@@ -2008,7 +2049,10 @@
     "lem:block-tests",
     "lem:closed-block-tests",
     "thm:closed-wire",
-    "copying:prop-additives"
+    "copying:forced",
+    "thm:no-lift",
+    "copying:prop-additives",
+    "scope:point-quotient"
    ],
    "fingerprint": "e22e73555b7d3541",
    "proof_fingerprint": null,
@@ -2076,6 +2120,16 @@
      "file": "sections/s4-types.tex",
      "line": 619,
      "end_line": 635
+    },
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 121,
+     "end_line": 152
+    },
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 154,
+     "end_line": 216
     }
    ],
    "cites": [
@@ -2083,7 +2137,8 @@
    ],
    "cites_sections": [
     "app:currying",
-    "app:compatible-star"
+    "app:compatible-star",
+    "sec:compatible"
    ],
    "cited_by": [
     "cor:adjoints-tensor",
@@ -2091,10 +2146,12 @@
     "thm:later",
     "proofs:prop:empty-focus",
     "lem:karoubi",
+    "thm:no-lift",
+    "thm:small-sequents",
     "scope:point-quotient"
    ],
    "fingerprint": "24fb197823c57672",
-   "proof_fingerprint": "34cf5694d6e9076f",
+   "proof_fingerprint": "3548934398dfdfeb",
    "statement": "Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \\compat\\\ntypes.\n\\begin{enumerate}\n\\item $A \\ctp B$ is a \\compat\\ type, and $A^* \\ctm B = (R^* \\otimes S,\\\n  \\CatC(A, B),\\ U + Y)$: its points are the maps $A \\to B$.\n\\item \\emph{Currying.} $\\CatC(A \\ctp B, C) = \\CatC(A, B^* \\ctm C)$, as\n  predicates on the series on $R^* \\otimes S^* \\otimes Q$: a series $f$\n  satisfies them exactly when\n  \\begin{leftdisplay}\n  &\\text{(i)} && W\\bigl((u + v + f)_{R \\cup S}\\bigr) \\text{ whenever }\n    U(u) \\text{ and } V(v),\\\\\n  &\\text{(ii)} && Y\\bigl((u + f + z)_{R \\cup Q}\\bigr) \\text{ whenever }\n    U(u) \\text{ and } Z(z),\\\\\n  &\\text{(iii)} && X\\bigl((v + f + z)_{S \\cup Q}\\bigr) \\text{ whenever }\n    V(v) \\text{ and } Z(z),\n  \\end{leftdisplay}\n  for points $u$ of $R$ and $v$ of $S$ and tests $z$ of $Q$, each\n  condition with its own quantifiers.\n\\item \\emph{Unit.} $A \\ctp \\cunitp = A$.\n\\item \\emph{Structure.} $\\CatC$ is $*$-autonomous, with the tensor $\\ctp$,\n  the dual $A \\mapsto A^*$ and the unit $\\cunitp$. On maps $f \\colon A \\to\n  A'$ and $g \\colon B \\to B'$ the tensor and the par act as $f + g$, and\n  the forgetful functor to $\\Prog$ preserves the structure. The internal\n  hom from $A$ to $\\cunitm$ is $A^* \\ctm \\cunitm = A^*$.\n\\end{enumerate}",
    "checks": []
   },
@@ -2189,14 +2246,29 @@
      "line": 537
     }
    ],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 218,
+     "end_line": 296
+    }
+   ],
+   "cites": [
+    "lem:polars",
+    "thm:intervals",
+    "prop:lattice",
+    "lem:transfer",
+    "prop:ends-tensor"
+   ],
    "cites_sections": [],
    "cited_by": [
     "def:tensors",
     "cor:adjoints-tensor",
+    "prop:ends-tensor",
     "ex:no-descent",
+    "prop:not-compact",
     "prop:uniform",
+    "lem:nets-uniform",
     "thm:later",
     "proofs:prop:empty-focus",
     "thm:collapse",
@@ -2205,10 +2277,12 @@
     "thm:closed-wire",
     "proofs:thm:plain-free",
     "proofs:prop:q-plus",
-    "lem:karoubi"
+    "lem:karoubi",
+    "thm:exponential-types",
+    "prop:no-cofree"
    ],
    "fingerprint": "562a07e74ac49d46",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "83a27eb5099da2ee",
    "statement": "Let $A = \\ival{U}{U'}$ on $R$ and $B = \\ival{V}{V'}$ on $S$ be \\intv\\\ntypes.\n\\begin{enumerate}\n\\item The tests of $A \\ctp B$ are $\\pol(U + V') \\wedge \\pol(U' + V)$, a\n  closed predicate, and\n  \\begin{leftdisplay}\n  &A \\tp B = \\bigl\\langle U \\tp V,\\ (U \\tp V') \\vee (U' \\tp V)\n    \\bigr\\rangle,\\\\\n  &A \\tm B = \\bigl\\langle (U \\tm V') \\wedge (U' \\tm V),\\ U' \\tm V'\n    \\bigr\\rangle,\\\\\n  &\\unitp = \\ival{\\pol(\\foc)}{\\pol(\\foc)}, \\qquad \\unitm =\n    \\ival{\\foc}{\\foc}.\n  \\end{leftdisplay}\n\\item For closed $K$ and $W$ on the points of $R$ and $S$, the points of\n  $\\pol(K) \\tm W$ are the morphisms $f$ with $f \\circ K \\le W$, the maps\n  $\\ival{K}{K} \\to \\ival{W}{W}$. So a map $A \\to B$ is a morphism that\n  is a map at both ends, $\\lowf A \\to \\lowf B$ and $\\upf A \\to \\upf B$,\n  and the maps $A \\to B$ are the guaranteed points of $A^* \\tm B$:\n  \\begin{leftdisplay}\n  &\\CatI(A, B) = \\bigl(\\pol(U) \\tm V\\bigr) \\wedge \\bigl(\\pol(U') \\tm\n    V'\\bigr).\n  \\end{leftdisplay}\n\\item $\\CatI$ and $\\CatT$ are $*$-autonomous, with these tensors, duals\n  and units, and $\\iota$ and the forgetful functors to $\\Prog$ preserve the\n  structure. The maps $\\unitp \\to A$ are the points satisfying $U$.\n\\end{enumerate}",
    "checks": []
   },
@@ -2281,6 +2355,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "prop:not-compact",
     "cor:compare"
    ],
    "fingerprint": "284101a512c1adc5",
@@ -2344,12 +2419,24 @@
      "line": 239
     }
    ],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 298,
+     "end_line": 319
+    }
+   ],
+   "cites": [
+    "thm:interval-formulas",
+    "prop:lattice",
+    "thm:intervals"
+   ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:interval-formulas"
+   ],
    "fingerprint": "675015abae2d7742",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "77d59eb8ae44e013",
    "statement": "Let $A = \\ival{U}{U'}$, $B = \\ival{V}{V'}$ and $A_k = \\ival{U_k}{U'_k}$,\nfor $1 \\le k \\le n$, be \\intv\\ types.\n\\begin{enumerate}\n\\item $\\lowf(A \\tp B) = \\lowf A \\tp \\lowf B$ and $\\upf(A \\tm B) = \\upf A\n  \\tm \\upf B$, and $\\lowf$ and $\\upf$ fix the units. The identity is a map\n  $\\upf(A \\tp B) \\to \\upf A \\tp \\upf B$ and a map $\\lowf A \\tm \\lowf B \\to\n  \\lowf(A \\tm B)$. So $\\lowf$ is strict for $\\tp$ and lax for $\\tm$, and\n  $\\upf$ is strict for $\\tm$ and oplax for $\\tp$.\n\\item For every $n \\ge 0$ and every bracketing, $A_1 \\tp \\dots \\tp A_n$\n  has the lower end $U_1 \\tp \\dots \\tp U_n$ and the upper end\n  \\begin{leftdisplay}\n  &\\bigvee_{i_1 + \\dots + i_n \\le 1} F_{i_1}(A_1) \\tp \\dots \\tp\n    F_{i_n}(A_n),\n  \\end{leftdisplay}\n  where $F_0(A_k) := U_k$ and $F_1(A_k) := U'_k$, and the empty tensor, for $n = 0$, is $\\unitp$ and $\\pol(\\foc)$. For\n  $n \\ge 1$, the term with every $i_k = 0$ lies below the others, and the\n  upper end is the join of the $n$ tensors with one factor at its upper\n  end. For $n = 0$ that join would be empty, and the upper end is\n  $\\pol(\\foc)$.\n\\end{enumerate}",
    "checks": []
   },
@@ -2439,12 +2526,24 @@
      "line": 697
     }
    ],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 321,
+     "end_line": 365
+    }
+   ],
+   "cites": [
+    "prop:closed-scalars",
+    "observation:units",
+    "thm:intervals"
+   ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:not-compact"
+   ],
    "fingerprint": "039d3d5a992974b8",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "98c4db1df6045d99",
    "statement": "At every focus $\\foc$, the units of \\intv\\ and \\tgt\\ types are\n\\begin{leftdisplay}\n&\\unitp = \\ival{\\operatorname{Stab}(\\foc)}{\\operatorname{Stab}(\\foc)},\n  \\qquad \\unitm = \\ival{\\foc}{\\foc}.\n\\end{leftdisplay}\nAt $\\Ffin$, $\\Fone$, $\\FGoI$, $\\Fset$ and $\\Fe$, the predicate\n$\\operatorname{Stab}(\\foc)$ is $\\Ffin$, $\\eqto{\\zs}$, $\\Gg$, $\\Mm$ and\n$\\eqto{\\zs}$. So, among the five foci, $\\unitp$ is the \\compat\\ unit\n$\\cunitp = (I, \\eqto{\\zs}, \\foc)$ exactly at $\\Fone$ and $\\Fe$. Moreover:\n\\begin{enumerate}\n\\item at $\\Ffin$, $\\unitp = \\unitm$, so the identity is a map $\\unitm \\to\n  \\unitp$, as the mix rule asks;\n\\item at $\\Fone$ and at $\\Fe$, there is no map $\\unitm \\to \\unitp$;\n\\item at $\\FGoI$ and at $\\Fset$, $\\unitp \\ne \\unitm$, and $\\mathrm{id}_I =\n  \\zs$ is a map $\\unitm \\to \\unitp$.\n\\end{enumerate}",
    "checks": []
   },
@@ -2463,12 +2562,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
-   "cites_sections": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 367,
+     "end_line": 461
+    }
+   ],
+   "cites": [
+    "thm:interval-formulas",
+    "cor:adjoints-tensor",
+    "observation:units",
+    "prop:units"
+   ],
+   "cites_sections": [
+    "sec:interfaces"
+   ],
    "cited_by": [],
    "fingerprint": "0f06a30ec54889c4",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "68846f98eca101c8",
    "statement": "Fix a focus $\\foc$.\n\\begin{enumerate}\n\\item If $\\foc$ rejects $\\infty \\cdot \\emptyconf$, then for every \\tgt\\\n  type $A$ on a nonempty interface $R$, the wires $\\mathrm{cup}_R$ are a\n  point of $A^* \\tm A$ but not of $A^* \\tp A$.\n\\item If $\\foc$ does not absorb $\\infty \\cdot \\emptyconf$, that is, if\n  some scalar $s$ that $\\foc$ accepts has $s + \\infty \\cdot \\emptyconf$\n  rejected, then neither $\\CatI$ nor $\\CatT$ is compact closed.\n\\item If $\\unitm \\tp \\unitm = \\unitm$, and $\\unitm$ is not isomorphic to\n  $\\unitp$, then neither $\\CatI$ nor $\\CatT$ is compact closed.\n\\item The hypotheses of~(1) and~(2) hold at $\\Ffin$, $\\Fone$, $\\FGoI$ and\n  $\\Fe$, and those of~(3) at $\\FGoI$ and $\\Fset$. So at each of the five\n  foci, neither the \\intv\\ types nor the \\tgt\\ types form a compact closed\n  category.\n\\end{enumerate}",
    "checks": []
   },
@@ -2487,14 +2599,22 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 463,
+     "end_line": 480
+    }
+   ],
+   "cites": [
+    "prop:tests"
+   ],
    "cites_sections": [],
    "cited_by": [
     "lem:switching-tests"
    ],
    "fingerprint": "bd4ee92f2afb4935",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "36003d3740664dc3",
    "statement": "Let $R = \\{\\sy a_1, \\dots, \\sy a_n\\}$, with all signs $+$. For a partition\n$p$ of $\\{1, \\dots, n\\}$, let\n\\begin{leftdisplay}\n&u_p := \\sum_{b \\in p} [\\, \\sy a_i^+ : i \\in b \\,], \\qquad\n  x_p := \\sum_{b \\in p} [\\, \\sy a_i^- : i \\in b \\,],\n\\end{leftdisplay}\na point and a test of $R$. For partitions $p$ and $p'$, let $G(p, p')$ be\nthe multigraph whose vertices are the blocks of $p$ and of $p'$, with an\nedge, for each $i$, between the two blocks that contain $i$. Then\n\\begin{leftdisplay}\n&x_{p'} \\circ u_p = c \\, \\emptyconf,\n\\end{leftdisplay}\nwhere $c$ is the number of components of $G(p, p')$ if $G(p, p')$ is a\nforest, and $c = \\infty$ otherwise. So $u_p \\perp x_{p'}$ at $\\Fone$\nexactly when $G(p, p')$ is a tree, a forest with one component, and at\n$\\Ffin$ exactly when it is a forest.",
    "checks": []
   },
@@ -2550,6 +2670,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "lem:nets-uniform",
     "prop:absorbed-act",
     "thm:plain-terms",
     "prop:beyond-linkings",
@@ -2582,11 +2703,18 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
+     "line": 6,
+     "end_line": 51
+    },
+    {
+     "file": "sections/app-proofs-proofs.tex",
      "line": 354,
      "end_line": 373
     }
    ],
    "cites": [
+    "thm:interval-formulas",
+    "prop:uniform",
     "prop:compatible-maps",
     "def:tensors"
    ],
@@ -2603,7 +2731,7 @@
     "proofs:prop:q-plus"
    ],
    "fingerprint": "71478ef80cf1ab6d",
-   "proof_fingerprint": "106eb1ed5825add4",
+   "proof_fingerprint": "77ae0d41b8ea338b",
    "statement": "At every focus, the series of a proof net of a formula is a uniform point\nfor \\intv\\ types, hence for \\tgt\\ types. If $\\foc$ accepts sums,\naccepting $s + s'$ whenever it accepts $s$ and $s'$, as $\\Ffin$, $\\FGoI$\nand $\\Fset$ do, so is the series of a mix net.",
    "checks": []
   },
@@ -2710,9 +2838,7 @@
     "prop:uniform"
    ],
    "cites_sections": [],
-   "cited_by": [
-    "cor:compare"
-   ],
+   "cited_by": [],
    "fingerprint": "b9ee769d0f08b677",
    "proof_fingerprint": "53650a180c099fba",
    "statement": "With \\intv\\ types and with \\tgt\\ types, at $\\Ffin$, $\\FGoI$ and $\\Fset$,\n$u + \\emptyconf$ is a uniform point of a formula whenever $u$ is one, for\ninstance $w + \\emptyconf$ of $\\alpha^* \\tm \\alpha$. Other uniform points\nof $\\alpha^* \\tm \\alpha$ are $\\zs$ and $\\lambda w$, for $0 < \\lambda <\n1$, at $\\Ffin$, and $2w$ and $w$ plus an instance of it at $\\Fset$. None\nof these series is the series of a linking.",
@@ -2772,7 +2898,6 @@
     "lem:free-action",
     "prop:compatible-maps",
     "thm:interval-formulas",
-    "cor:compare",
     "lem:block-tests",
     "proofs:prop:wire",
     "thm:closed-wire",
@@ -2782,7 +2907,9 @@
     "fact:tidy",
     "cor:exact-focus"
    ],
-   "cites_sections": [],
+   "cites_sections": [
+    "proofs:app-compatible"
+   ],
    "cited_by": [
     "cor:compare",
     "rem:slack-closed",
@@ -2934,7 +3061,7 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 149,
-     "end_line": 352
+     "end_line": 202
     }
    ],
    "cites": [
@@ -2947,24 +3074,14 @@
     "thm:interval-formulas",
     "thm:collapse",
     "cor:adjoints-tensor",
-    "thm:adjoints",
-    "interfaces:lem-scalars",
-    "lem:stars",
-    "prop:beyond-linkings"
+    "thm:adjoints"
    ],
-   "cites_sections": [
-    "sec:linkings",
-    "sec:slack-proofs"
-   ],
+   "cites_sections": [],
    "cited_by": [
-    "thm:later",
-    "lem:closed-block-tests",
-    "thm:closed-wire",
-    "proofs:cor:erasure",
-    "proofs:thm:factorisation"
+    "proofs:cor:erasure"
    ],
    "fingerprint": "fa938f6b879664a3",
-   "proof_fingerprint": "6e919bff4af3d90d",
+   "proof_fingerprint": "c6498cbc7250e391",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item At $\\Ffin$, $\\FGoI$ and $\\Fset$, with \\intv\\ types, the series of a\n  linking is a uniform point exactly when the linking is a mix net.\n\\item At $\\Fe$, the inclusion of Proposition~\\ref{prop:uniform}(2) is\n  strict: $\\zs$ is a uniform point of $D^* \\tm D$ for \\tgt\\ types, and not\n  for \\intv\\ types.\n\\item At $\\Fe$, with \\tgt\\ types, the uniform points of $\\alpha^* \\tm\n  \\alpha$ are exactly $w$, and $\\alpha^* \\tm \\beta$ has none. So at $\\Fe$\n  \\tgt\\ types characterise the proofs of $\\alpha^* \\tm \\alpha$, though not\n  those of $D^* \\tm D$.\n\\item Let $\\foc$ be bounded and accept a scalar other than $\\zs$, as\n  $\\Fone$ and $\\Fe$ do. In every interpretation by \\intv\\ types in which\n  $\\zs$ is not a point of $D^* \\tm D$, some atom stands for a type that\n  is not \\tgt\\ and has a lossy half map. So every family of\n  interpretations by \\intv\\ types whose common points of $D^* \\tm D$ are\n  exactly the series of its proof nets has an interpretation with such an\n  atom.\n\\end{enumerate}",
    "checks": []
   },
@@ -2997,14 +3114,17 @@
    "cites_sections": [],
    "cited_by": [
     "thm:later",
-    "cor:compare",
     "lem:block-tests",
     "proofs:prop:wire",
     "proofs:lem:star-probes",
     "proofs:lem:cut-out",
     "proofs:prop:q-plus",
     "lem:caps",
-    "cor:exact-focus"
+    "cor:exact-focus",
+    "lem:cappings-mult",
+    "copying:forced",
+    "thm:small-sequents",
+    "scope:point-quotient"
    ],
    "fingerprint": "4c202cf4414f592b",
    "proof_fingerprint": "80e914115a20381f",
@@ -3295,12 +3415,13 @@
     "thm:later",
     "lem:block-tests",
     "def:tensors",
-    "cor:compare",
     "lem:transfer",
     "prop:lattice",
     "proofs:lem:cut-out"
    ],
-   "cites_sections": [],
+   "cites_sections": [
+    "proofs:app-compatible"
+   ],
    "cited_by": [
     "thm:closed-wire",
     "proofs:thm:plain-free"
@@ -3343,13 +3464,14 @@
     "proofs:lem:cut-out",
     "lem:nets-uniform",
     "thm:later",
-    "cor:compare",
     "lem:block-tests",
     "lem:closed-block-tests",
     "def:tensors",
     "thm:interval-formulas"
    ],
-   "cites_sections": [],
+   "cites_sections": [
+    "proofs:app-compatible"
+   ],
    "cited_by": [
     "thm:later",
     "rem:slack",
@@ -3455,7 +3577,7 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 873,
-     "end_line": 946
+     "end_line": 944
     }
    ],
    "cites": [
@@ -3465,12 +3587,10 @@
     "lem:nets-uniform",
     "thm:closed-wire"
    ],
-   "cites_sections": [
-    "sec:finite-tests"
-   ],
+   "cites_sections": [],
    "cited_by": [],
    "fingerprint": "fde087bebd6c8cab",
-   "proof_fingerprint": "4fd9f44b4ec509e7",
+   "proof_fingerprint": "f9599ebd0a915a65",
    "statement": "At $\\foc_+$, with \\tgt\\ types, the uniform points of $\\alpha^* \\tm \\alpha$\nare exactly $w$. So the wire is closed at $\\foc_+$, and with \\intv\\ types\nthe uniform points of every formula at $\\foc_+$ are exactly the series of\nits proof nets.",
    "checks": []
   },
@@ -3500,10 +3620,11 @@
     "thm:prog",
     "thm:later",
     "lem:block-tests",
-    "rem:slack-closed",
-    "cor:compare"
+    "rem:slack-closed"
    ],
-   "cites_sections": [],
+   "cites_sections": [
+    "proofs:app-compatible"
+   ],
    "cited_by": [],
    "fingerprint": "f023a13b42807b71",
    "proof_fingerprint": "c9daa07424578585",
@@ -3716,14 +3837,22 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 5,
+     "end_line": 37
+    }
+   ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "thm:growth"
+    "prop:values",
+    "thm:growth",
+    "cor:decide"
    ],
    "fingerprint": "c7db2c064d3e0e91",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "73750304eb247eb7",
    "statement": "Assume \\textup{(H)}. For real vectors $m = (m_j)_{j \\in J}$ and $k =\n(k_{rr'})$, indexed by the partners $r \\dual r'$ with $r$ positive, let\n\\begin{leftdisplay}\n&\\chi(m, k) := \\sum_j m_j - \\sum_{r, r'} k_{rr'},\n\\end{leftdisplay}\nand let $\\mathcal{N}$ be the set of the $(m, k) \\ge 0$ with $\\sum_j m_j =\n1$ and\n\\begin{leftdisplay}\n&\\sum_{r' \\dual r} k_{rr'} = m_{j(r)} \\quad (r \\text{ positive}), \\qquad\n  \\sum_{r' \\dual r} k_{r'r} = m_{j(r)} \\quad (r \\text{ negative}).\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item There are no classes exactly when $\\mathcal{N}$ is empty. Otherwise\n  $\\chi$ has a minimum $\\chi_*$ on $\\mathcal{N}$, which is rational and\n  computed from the partner relation.\n\\item When $\\mathcal{N}$ is not empty, a class has a cycle exactly when\n  $\\chi_* \\le 0$, and a class has cycle rank at least $2$ exactly when\n  $\\chi_* < 0$.\n\\item If $\\chi_* > 0$, every class is a tree with at most $1/\\chi_*$\n  instances.\n\\end{enumerate}",
    "checks": []
   },
@@ -3742,12 +3871,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
-   "cites_sections": [],
-   "cited_by": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 314,
+     "end_line": 343
+    }
+   ],
+   "cites": [
+    "lem:balance",
+    "lem:below-one"
+   ],
+   "cites_sections": [
+    "sec:values"
+   ],
+   "cited_by": [
+    "cor:decide"
+   ],
    "fingerprint": "767b0666fe72e6b2",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "256dbe3e7b8dad60",
    "statement": "Let $P$ and $T$ be finite programmes with degrees $1$ and positive real\nweights, executed together on $R$, and assume that $P + T$ satisfies\n\\textup{(H)} on $R$.\n\\begin{enumerate}\n\\item If every class is a tree, the classes are finitely many; so $\\mval$\n  is finite, and rational when the weights are.\n\\item If every class has cycle rank at most $1$, then\n  \\begin{leftdisplay}\n  &\\mval(\\xi) = \\mval^{(0)}(\\xi) + \\mval^{(1)}(\\xi) \\qquad (0 \\le \\xi \\le\n    1),\n  \\end{leftdisplay}\n  where the series $\\mval^{(b)}(z)$ sums $w(\\Gamma) z^{|V_\\Gamma|} /\n  |\\Aut\\Gamma|$ over the classes of cycle rank $b$. If moreover the weights\n  are rational, a class has cycle rank $1$, and $\\mval < \\infty$, then\n  \\begin{leftdisplay}\n  &\\mval = a - \\tfrac12 \\log d\n  \\end{leftdisplay}\n  with real algebraic numbers $a \\ge 0$ and $0 < d < 1$, and $\\mval$ is\n  transcendental.\n\\end{enumerate}",
    "checks": []
   },
@@ -3802,7 +3944,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "decide:ex-two-loops"
+    "decide:ex-two-loops",
+    "lem:upper-bound",
+    "lem:covers"
    ],
    "fingerprint": "e605899cfaf1eb23",
    "proof_fingerprint": "571453c31d39d512",
@@ -3824,14 +3968,22 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 344,
+     "end_line": 360
+    }
+   ],
+   "cites": [
+    "lem:numbered"
+   ],
    "cites_sections": [],
    "cited_by": [
     "thm:growth"
    ],
    "fingerprint": "62b96edecb1813bb",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "f64873ed2243edd2",
    "statement": "If a class has $n$ instances, then\n\\begin{leftdisplay}\n&a_n \\le (n + 1)^{|J|} \\, \\bigl(|J| \\, \\bar w\\bigr)^n \\,\n  \\frac{\\lfloor n (1 + \\rho^*) \\rfloor!}{n!}.\n\\end{leftdisplay}",
    "checks": []
   },
@@ -3850,14 +4002,22 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 362,
+     "end_line": 401
+    }
+   ],
+   "cites": [
+    "lem:numbered"
+   ],
    "cites_sections": [],
    "cited_by": [
     "thm:growth"
    ],
    "fingerprint": "2776c24ca7f3b893",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "119511e22f2a77c3",
    "statement": "Let $\\Gamma$ be a class with cycle rank $b \\ge 2$ and $n_0$ instances,\n$m_j$ of each index $j$, and let $c_\\Gamma := \\prod_j m_j^{m_j}$, with $0^0\n:= 1$. For every $h \\ge 1$,\n\\begin{leftdisplay}\n&a_{h n_0} \\ge w(\\Gamma)^h \\, \\frac{(h!)^{b - 2} \\, (h - 1)!}{c_\\Gamma^h}.\n\\end{leftdisplay}",
    "checks": []
   },
@@ -3881,6 +4041,11 @@
      "file": "sections/s6-decide.tex",
      "line": 557,
      "end_line": 578
+    },
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 403,
+     "end_line": 449
     }
    ],
    "cites": [
@@ -3892,10 +4057,11 @@
     "decide:app-growth"
    ],
    "cited_by": [
+    "cor:decide",
     "prop:undecidable"
    ],
    "fingerprint": "99b307b4b80b6dcb",
-   "proof_fingerprint": "232393222361f555",
+   "proof_fingerprint": "339b16b453111e40",
    "statement": "Let $P$ and $T$ be finite programmes with degrees $1$ and positive real\nweights, executed together on $R$.\n\\begin{enumerate}\n\\item The series $\\mval(z)$ has a positive radius of convergence exactly\n  when every class has cycle rank at most $1$. Otherwise $\\mval(\\xi) =\n  \\infty$ for every $\\xi > 0$; in particular $\\mval = \\infty$.\n\\item Its growth order is $\\nu = \\max(0, \\rho^*)$.\n\\item If $\\nu = 0$, then $a_n \\le C^n$ for some $C$ and all $n$. If $\\nu >\n  0$, then $a_n \\le C^n (n!)^\\nu$ for some $C$ and all $n$, and for each\n  class $\\Gamma$ with $b(\\Gamma) \\ge 2$ there is a $C'$ with\n  \\begin{leftdisplay}\n  &a_N \\ge C'^{-N} (N!)^{\\rho(\\Gamma)}/N\n  \\end{leftdisplay}\n  for every positive multiple $N$ of $|V_\\Gamma|$. So the series is\n  Gevrey of order $\\nu$ and of no smaller order, and no growth order lies\n  strictly between the exponential and the factorial of a positive order.\n\\item Assume \\textup{(H)}. If $\\mathcal{N}$ is empty, there are no classes\n  and $\\nu = 0$. Otherwise $\\rho^* = -\\chi_*$, some class has the excess\n  $-\\chi_*$, and $\\nu = \\max(0, -\\chi_*)$, which is rational and computed\n  from the partner relation.\n\\item If each index has at most two positions on $R$, then every class has\n  cycle rank at most $1$, the radius of convergence is at least $1/(|J| \\,\n  \\bar w)$, and $\\nu = 0$.\n\\end{enumerate}",
    "checks": []
   },
@@ -3914,14 +4080,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 451,
+     "end_line": 490
+    }
+   ],
    "cites": [
-    "prop:tests"
+    "prop:tests",
+    "lem:balance",
+    "thm:growth",
+    "prop:values",
+    "lem:below-one",
+    "lem:nonnegative-matrices"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "e7ddeff329385934",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "a6dc3ece70f28147",
    "statement": "Let $P$ and $T$ be finite programmes with degrees $1$ and positive\nrational weights, executed together on $R$, and let $P + T$ satisfy\n\\textup{(H)} on $R$.\nThen whether $\\mval < \\infty$ and whether $\\mval = 1$ are decidable, and\n$\\mval \\ne 1$ as soon as a class has a cycle. With weights $1$, $\\mval <\n\\infty$ exactly when $\\mathcal{N}$ is empty or $\\chi_* > 0$; so the tests\n$\\perp^{\\mathrm{fin}}$ and $\\perp^1$ of Proposition~\\ref{prop:tests} are\ndecided by computing $\\chi_*$ and listing the classes.",
    "checks": []
   },
@@ -3940,14 +4117,22 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 580,
+     "end_line": 635
+    }
+   ],
+   "cites": [
+    "lem:determinism"
+   ],
    "cites_sections": [],
    "cited_by": [
     "prop:undecidable"
    ],
    "fingerprint": "61a37039442b7cc3",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "4cbb59e4777ccc85",
    "statement": "Let $P$ and $T$ be programmes whose sum $P + T$ is clocked, executed\ntogether on $\\{\\sy a\\}$.\n\\begin{enumerate}\n\\item Every connected interaction is a path or a cycle, and no cycle is\n  solvable.\n\\item Every accepted interaction is a path from an instance of a start,\n  through instances of transitions, to an instance of a stop, and its\n  sequence of indices is a derivation. This gives a bijection from the\n  classes onto the derivations. The class of a derivation with $k$\n  transitions has no automorphism but the identity and has $k + 2$\n  instances, so the measurement is $\\sum z^{k + 2}$, over the derivations.\n\\item If $M$ halts on $\\omega$ after $k$ steps, then the measurement of\n  $[\\sy a^+(g_\\omega, \\nil)] + \\Delta(M) + [\\sy a^-((q_h, y_1, y_2), y)]$\n  is $z^{k + 2}$, and that of this programme with the wait clause added is\n  $z^{k + 2}/(1 - z)$. If $M$ does not halt on $\\omega$, both are $0$.\n\\end{enumerate}",
    "checks": []
   },
@@ -3971,19 +4156,25 @@
      "file": "sections/s6-decide.tex",
      "line": 772,
      "end_line": 798
+    },
+    {
+     "file": "sections/app-proofs-decide.tex",
+     "line": 637,
+     "end_line": 721
     }
    ],
    "cites": [
     "thm:growth",
     "prop:tests",
-    "prop:runs"
+    "prop:runs",
+    "lem:determinism"
    ],
    "cites_sections": [
     "decide:app-undecidable"
    ],
    "cited_by": [],
    "fingerprint": "fcae5252e8c001f4",
-   "proof_fingerprint": "ae122291f2201b7b",
+   "proof_fingerprint": "56be562f5c352d23",
    "statement": "Consider finite programmes $P$ and $T$ with degrees and weights $1$,\nexecuted together on the set $R$ of the symbols of their literals, and let\n$\\mval$ be the value at $1$ of the measurement of $P + T$.\n\\begin{enumerate}\n\\item Whether the execution has a class is $\\Sigma^0_1$-complete.\n\\item Whether $\\mval = 1$, that is, whether $T \\perp^1 P$, is complete for\n  the differences of r.e.\\ sets.\n\\item Whether $\\mval < \\infty$, that is, whether $T \\perp^{\\mathrm{fin}}\n  P$, is $\\Sigma^0_2$-complete.\n\\item Whether the measurement has a positive radius of convergence is\n  $\\Pi^0_1$-complete.\n\\end{enumerate}\nParts~\\textup{(1)} to~\\textup{(3)} hold already when $P + T$ is clocked, so\nthat its clauses have at most two literals, all on one symbol, and\npart~\\textup{(4)} when its clauses have at most three literals; for clauses\nof at most two literals the radius is always positive\n(Theorem~\\ref{thm:growth}(5)). So none of these questions is decidable, and\nno computable function of $P + T$ bounds the number of instances of a\nsmallest class, when there is a class.",
    "checks": []
   },
@@ -4029,14 +4220,29 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 7,
+     "end_line": 25
+    }
+   ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "prop:not-cofree"
+    "prop:no-products",
+    "prop:no-quotient-products",
+    "thm:no-adjoint",
+    "thm:exponential",
+    "thm:exponential-types",
+    "prop:not-cofree",
+    "prop:relative-cofree",
+    "prop:no-cofree",
+    "thm:small-sequents",
+    "scope:point-quotient"
    ],
    "fingerprint": "6b5856b7848dbfff",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "ef372ab4ff25a86b",
    "statement": "Let $f \\colon R \\to S$ and $g \\colon S \\to Q$ be morphisms of $\\Prog$.\n\\begin{enumerate}\n\\item If $E$ is a clause of $f$ without literals on $S$, then $(g \\circ\n  f)(E) \\ge f(E)$; likewise for a clause of $g$.\n\\item For the empty series $\\zs \\colon S \\to Q$, $\\zs \\circ f$ is the sum\n  of the $f(E) \\, E$ over the clauses $E$ of $f$ without literals on $S$;\n  likewise $g \\circ \\zs$, for $\\zs \\colon R \\to S$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4055,7 +4261,13 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 28,
+     "end_line": 151
+    }
+   ],
    "cites": [
     "lem:polars",
     "lem:transfer",
@@ -4064,18 +4276,28 @@
     "prop:compatible-maps",
     "thm:intervals",
     "thm:interval-formulas",
-    "thm:adjoints"
+    "thm:adjoints",
+    "thm:prog"
    ],
    "cites_sections": [
     "sec:observation",
-    "sec:types"
+    "sec:types",
+    "copying:app-no-products"
    ],
    "cited_by": [
+    "prop:no-products",
+    "lem:cartesian",
+    "copying:lnl",
     "prop:unit-exponential",
-    "thm:mell-sound"
+    "thm:exponential-types",
+    "prop:not-cofree",
+    "prop:relative-cofree",
+    "prop:no-cofree",
+    "thm:mell-sound",
+    "copying:prop-fe"
    ],
    "fingerprint": "326445f4c90e5bac",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "2156d52ca0d1a609",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Kar(\\Prog)$ is compact closed, with the tensor product $(R,\n  \\varphi) \\otimes (S, \\psi) := (R \\otimes S, \\varphi + \\psi)$, the unit\n  $(I, \\zs)$ and the dual $(R, \\varphi)^* := (R^*, \\varphi)$, where\n  $\\varphi$, a series on $R^* \\otimes R$, is read as a morphism $R^* \\to\n  R^*$. Its scalars are those of $\\Prog$, and on the full subcategory\n  $\\Prog$ its structure is that of $\\Prog$.\n\\item At every focus, the definitions of Sections~\\ref{sec:observation}\n  and~\\ref{sec:types} apply to the objects of $\\Kar(\\Prog)$, with these\n  points and tests, and Lemmas~\\ref{lem:polars} and~\\ref{lem:transfer},\n  Propositions~\\ref{prop:lattice}, \\ref{prop:closing}\n  and~\\ref{prop:compatible-maps}, and Theorems~\\ref{thm:intervals}\n  and~\\ref{thm:interval-formulas} hold for them. So the \\compat, \\intv\\\n  and \\tgt\\ types on the objects of $\\Kar(\\Prog)$ form $*$-autonomous\n  categories $\\CatC(\\Kar(\\Prog))$, $\\CatI(\\Kar(\\Prog))$ and\n  $\\CatT(\\Kar(\\Prog))$; the types on interfaces form full subcategories,\n  on which their structure is that of $\\CatC$, $\\CatI$ and $\\CatT$.\n\\item At every focus, the forgetful functor $\\mathrm{U}$ from the types of each\n  kind has a left and a right adjoint, as in Theorem~\\ref{thm:adjoints}.\n  For objects $\\Psi$ of $\\Kar(\\Prog)$, let\n  \\begin{leftdisplay}\n  &\\mathrm{L}(\\Psi) := (\\Psi, \\false, \\true), &&\\mathrm{G}(\\Psi) := (\\Psi, \\true,\n    \\false),\\\\\n  &\\mathrm{L}'(\\Psi) := (\\Psi, \\cl(\\false), \\true), &&\\mathrm{G}'(\\Psi) := (\\Psi, \\true,\n    \\cl(\\false)).\n  \\end{leftdisplay}\n  On \\compat\\ types the adjoints are $\\mathrm{L} \\dashv \\mathrm{U} \\dashv \\mathrm{G}$, and on \\intv\\\n  and \\tgt\\ types they are $\\mathrm{L}' \\dashv \\mathrm{U} \\dashv \\mathrm{G}'$\n  (Theorem~\\ref{thm:adjoints}(4)). These are $\\mathrm{L}$ and $\\mathrm{G}$ exactly when the\n  focus rejects $s_\\infty$; at a focus that accepts $s_\\infty$, neither\n  $\\mathrm{L}(\\Psi)$ nor $\\mathrm{G}(\\Psi)$ is an \\intv\\ type, for any object $\\Psi$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4094,14 +4316,27 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 154,
+     "end_line": 226
+    }
+   ],
+   "cites": [
+    "lem:surviving",
+    "lem:karoubi",
+    "thm:adjoints",
+    "def:types",
+    "thm:intervals"
+   ],
    "cites_sections": [],
    "cited_by": [
-    "rem:slack"
+    "rem:slack",
+    "prop:no-quotient-products"
    ],
    "fingerprint": "43ba88e0c295c66d",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "c3be2daabada3501",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Prog$ has no terminal object, and no two interfaces have a\n  product. $\\Kar(\\Prog)$ has no terminal object, and its unit $(I, \\zs)$\n  has no product with itself.\n\\item Take the \\compat, the \\intv\\ or the \\tgt\\ types, at any focus,\n  over $\\Prog$ or over $\\Kar(\\Prog)$. Their category has no terminal\n  object. Over $\\Prog$ no two types have a product in it, and over\n  $\\Kar(\\Prog)$ no two types on the unit have a product in it.\n\\end{enumerate}\nDually, none of these categories has an initial object, and the\ncorresponding coproducts do not exist.",
    "checks": []
   },
@@ -4120,14 +4355,23 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 229,
+     "end_line": 285
+    }
+   ],
+   "cites": [
+    "prop:no-products",
+    "lem:surviving"
+   ],
    "cites_sections": [],
    "cited_by": [
     "copying:prop-cfg-products"
    ],
    "fingerprint": "46f139f5634ec9c4",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "44310c71af0a3678",
    "statement": "Let $\\sim$ be a congruence on $\\Prog$ such that, for all scalars $s \\sim\ns'$, $\\Fe(s)$ holds exactly when $\\Fe(s')$ does, and $\\FGoI(s)$ exactly\nwhen $\\FGoI(s')$ does. Then $\\Prog/{\\sim}$ has no terminal object, and\nno two interfaces have a product in it. Dually, it has no initial\nobject, and no two interfaces have a coproduct in it.",
    "checks": []
   },
@@ -4170,14 +4414,28 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 288,
+     "end_line": 313
+    }
+   ],
+   "cites": [
+    "thm:prog",
+    "lem:karoubi"
+   ],
    "cites_sections": [],
    "cited_by": [
-    "prop:relative-cofree"
+    "lem:packing",
+    "thm:exponential",
+    "copying:lnl",
+    "thm:exponential-types",
+    "prop:relative-cofree",
+    "copying:thm-lafont"
    ],
    "fingerprint": "c67a6c26baeb0e2e",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "a757be10141d499a",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Kc$ is a subcategory of $\\Prog$ that contains the wires and the\n  sum $f + f'$ of any two of its morphisms, their tensor product. It is\n  cartesian: $I$ is terminal, and $R \\otimes S$ is a product of $R$ and\n  $S$, with the wires of $R$ and of $S$ as projections and $f + g$ as the\n  pairing of $f \\colon Q \\to R$ and $g \\colon Q \\to S$. Its cartesian\n  structure is the symmetric monoidal structure of $\\Prog$, restricted to\n  $\\Kc$.\n\\item $\\Kar(\\Kc)$ is cartesian, with the terminal object $(I, \\zs)$ and\n  the products $(R \\otimes S, \\varphi + \\psi)$ of $(R, \\varphi)$ and $(S,\n  \\psi)$, and its cartesian structure is the symmetric monoidal structure\n  of $\\Kar(\\Prog)$, restricted. So the inclusion $J \\colon \\Kar(\\Kc) \\to\n  \\Kar(\\Prog)$ is strict symmetric monoidal.\n\\end{enumerate}",
    "checks": []
   },
@@ -4196,12 +4454,22 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 316,
+     "end_line": 407
+    }
+   ],
+   "cites": [
+    "lem:surviving",
+    "lem:free-action",
+    "lem:bijective-matrices"
+   ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "37d5b55e2cb7de08",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "ba9df5ba7a38285d",
    "statement": "The inclusion of $\\Kc$ in $\\Prog$ has no right adjoint.",
    "checks": []
   },
@@ -4223,7 +4491,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:lnl"
+   ],
    "fingerprint": "38ddbceae646a84a",
    "proof_fingerprint": null,
    "statement": "A \\emph{size list} is a list $n = (n_1, \\dots, n_k)$ of natural numbers,\nand $G_n$ is the group of the families $\\xi = (\\xi_1, \\dots, \\xi_k)$ of\npermutations $\\xi_i$ of $\\{1, \\dots, n_i\\}$, of order $|G_n| = n_1!\n\\cdots n_k!$. A list of terms is encoded by a term, with $\\lst() := \\nil$\nand $\\lst(t_1, \\dots, t_m) := (t_1, \\lst(t_2, \\dots, t_m))$. For terms $t\n= (t_{ij})$, $1 \\le i \\le k$, $1 \\le j \\le n_i$, the \\emph{code} of size\nlist $n$ is\n\\[\n  c_n(t) := \\lst\\bigl(\\lst(t_{11}, \\dots, t_{1 n_1}), \\dots, \\lst(t_{k1},\n  \\dots, t_{k n_k})\\bigr),\n\\]\nand $t\\xi := (t_{i \\xi_i(j)})$. With distinct variables $y = (y_{ij})$,\nthe \\emph{decoder} and the \\emph{symmetriser} of $R$ are\n\\begin{leftdisplay}\n&\\dec(R) := \\textstyle\\sum_n \\bigl[\\sy b^-(c_n(y)),\\ \\sy\n  a_i^{\\pm_i}(y_{ij}) : i \\le k,\\ j \\le n_i\\bigr] \\colon \\{\\sy b\\} \\to\n  R,\\\\\n&\\symm(R) := \\textstyle\\sum_n \\frac{1}{|G_n|} \\sum_{\\xi \\in G_n}\n  \\bigl[\\sy b^-(c_n(y)),\\ \\sy b'^{\\,+}(c_n(y\\xi))\\bigr] \\colon \\{\\sy b\\}\n  \\to \\{\\sy b\\},\n\\end{leftdisplay}\nsummed over all size lists. A clause $E$ of a morphism into $R$ has the\nsize list $n$ when it has $n_i$ literals on $\\sy a_i$ for each $i$; we\nwrite it $[L, \\sy a_i^{\\pm_i}(t_{ij}) : i \\le k, j \\le n_i]$, with $L$\nthe list of its other expressions. The \\emph{packing} of $E$, and that of\na morphism $f \\colon S \\to R$, are\n\\begin{leftdisplay}\n&\\pk_R(E) := \\textstyle\\frac{1}{|G_n|} \\sum_{\\xi \\in G_n} \\bigl[L,\\ \\sy\n  b^+(c_n(t\\xi))\\bigr],\\\\\n&\\pk_R(f) := \\textstyle\\sum_E f(E) \\, \\pk_R(E) \\in \\Kc(S, \\{\\sy b\\}).\n\\end{leftdisplay}",
@@ -4244,14 +4514,30 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 410,
+     "end_line": 454
+    }
+   ],
+   "cites": [
+    "lem:free-action",
+    "lem:cartesian",
+    "thm:prog"
+   ],
    "cites_sections": [],
    "cited_by": [
-    "thm:point-rigidity"
+    "thm:exponential",
+    "copying:lnl",
+    "thm:exponential-types",
+    "thm:point-rigidity",
+    "thm:no-lift",
+    "copying:thm-lafont",
+    "scope:point-quotient"
    ],
    "fingerprint": "5258bfa2091b0b61",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "fbf0da6cc12b7869",
    "statement": "Let $f \\in \\Prog(S, R)$, $h \\in \\Kc(S, \\{\\sy b\\})$ and $g \\in \\Kc(Q,\nS)$.\n\\begin{enumerate}\n\\item $\\dec(R) \\circ \\pk_R(f) = f$.\n\\item $\\pk_R(\\dec(R) \\circ h) = \\symm(R) \\circ h$.\n\\item $\\symm(R) \\circ \\symm(R) = \\symm(R)$ and $\\dec(R) \\circ \\symm(R) =\n  \\dec(R)$, and $h \\mapsto \\dec(R) \\circ h$ is a bijection from the $h \\in\n  \\Kc(S, \\{\\sy b\\})$ with $\\symm(R) \\circ h = h$ onto $\\Prog(S, R)$, with\n  the inverse $\\pk_R$.\n\\item $\\pk_R(f \\circ g) = \\pk_R(f) \\circ g$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4270,18 +4556,31 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 457,
+     "end_line": 573
+    }
+   ],
+   "cites": [
+    "lem:packing",
+    "lem:cartesian",
+    "lem:surviving"
+   ],
    "cites_sections": [],
    "cited_by": [
+    "copying:lnl",
     "prop:unit-exponential",
     "thm:exponential-types",
+    "prop:relative-cofree",
     "copying:def-lift",
     "thm:point-rigidity",
+    "copying:prop-fe",
     "copying:thm-lafont"
    ],
    "fingerprint": "0e7002f9ebe069af",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "388280cfb31eb1e5",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item The inclusion $J \\colon \\Kar(\\Kc) \\to \\Kar(\\Prog)$ has a right\n  adjoint $N$, with the counit $\\der$ and the unit $\\eta$ given by\n  \\begin{leftdisplay}\n  &N(R, \\varphi) := (\\{\\sy b\\}, \\hat\\varphi), \\qquad N(g) := \\pk_S(g\n    \\circ \\dec(R)),\\\\\n  &\\hat\\varphi := \\pk_R(\\varphi \\circ \\dec(R)), \\qquad \\der_{(R,\n    \\varphi)} := \\varphi \\circ \\dec(R),\\\\\n  &\\eta_{(R, \\varphi)} := \\pk_R(\\varphi),\n  \\end{leftdisplay}\n  for $g \\colon (R, \\varphi) \\to (S, \\psi)$, and for $(R, \\varphi)$ in\n  $\\Kar(\\Kc)$ in the last formula. The adjunction sends $f \\colon J(R,\n  \\varphi) \\to (S, \\psi)$ to $\\pk_S(f)$.\n\\item $! := JN$ is a linear exponential comonad on $\\Kar(\\Prog)$, with\n  the counit $\\der$ and\n  \\begin{leftdisplay}\n  &\\dig_{(R, \\varphi)} = \\pk_{\\{\\sy b\\}}(\\hat\\varphi), \\qquad \\weak_{(R,\n    \\varphi)} = \\zs, \\qquad \\dup_{(R, \\varphi)} = \\hat\\varphi' +\n    \\hat\\varphi'',\\\\\n  &m_I = \\zs, \\qquad m_{(R, \\varphi), (S, \\psi)} = \\pk_{R \\otimes\n    S}(\\varphi \\circ \\dec(R) + \\psi \\circ \\dec(S)),\n  \\end{leftdisplay}\n  where $\\hat\\varphi'$ and $\\hat\\varphi''$ are $\\hat\\varphi$ with its\n  target relabelled to $\\sy b'$ and to $\\sy b''$, and $\\dec(S)$ is read on\n  a relabelled copy of $\\sy b$. For a point $u$ of $(R, \\varphi)$, ${!u}\n  \\circ m_I = \\pk_R(u)$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4300,12 +4599,24 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 576,
+     "end_line": 642
+    }
+   ],
+   "cites": [
+    "lem:cartesian",
+    "lem:karoubi",
+    "def:bundles",
+    "lem:packing",
+    "thm:exponential"
+   ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "d68b8d2008bc01cc",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "4618627dc15e186d",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Kar(\\Kc)$ is cartesian closed.\n\\item The adjunction $J \\dashv N$ is a symmetric monoidal adjunction\n  between a cartesian closed category and a symmetric monoidal closed\n  category: a linear--non-linear adjunction in Benton's sense\n  \\cite{Benton1994}, \\cite[p.~140]{Mellies2009}.\n\\item $\\Kar(\\Kc)$ is equivalent to the Karoubi envelope of the co-Kleisli\n  category of $!$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4329,6 +4640,11 @@
      "file": "sections/s7-copying.tex",
      "line": 590,
      "end_line": 614
+    },
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 645,
+     "end_line": 664
     }
    ],
    "cites": [
@@ -4341,7 +4657,7 @@
    ],
    "cited_by": [],
    "fingerprint": "348f94bb1918e81b",
-   "proof_fingerprint": "ec6dd248a74f9454",
+   "proof_fingerprint": "a655df5d1978488a",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Let $\\mathbf{C}$ be a symmetric monoidal category. If $\\mathbf{C}$\n  has a scalar other than $\\mathrm{id}_I$, it has no linear exponential\n  comonad $!$ with ${!I} \\iso I$. So neither $\\Prog$ nor $\\Kar(\\Prog)$\n  has one.\n\\item The idempotent $\\symm(I)$ does not split in $\\Prog$. So\n  $(\\{\\sy b\\}, \\symm(I))$ is isomorphic to no object of $\\Prog$,\n  and the comonad of Theorem~\\ref{thm:exponential} does not restrict to\n  $\\Prog$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4360,16 +4676,29 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 667,
+     "end_line": 737
+    }
+   ],
    "cites": [
-    "thm:exponential"
+    "thm:exponential",
+    "lem:packing",
+    "lem:transfer",
+    "thm:interval-formulas",
+    "prop:lattice",
+    "lem:surviving",
+    "lem:cartesian",
+    "lem:karoubi"
    ],
    "cites_sections": [],
    "cited_by": [
     "thm:no-lift"
    ],
    "fingerprint": "8f56751105cee09b",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "2e74a4579b392ccc",
    "statement": "Fix a focus. For a type $A$ on an object $(R, \\varphi)$ of\n$\\Kar(\\Prog)$, let ${!A}$ be the type on ${!(R, \\varphi)}$\n\\begin{leftdisplay}\n&{!A} := \\bigl\\langle \\cl(\\pk_R(U)), \\cl(\\pk_R(U)) \\bigr\\rangle &&\\text{if\n  } A = \\ival{U}{U'} \\text{ is \\intv\\ or \\tgt},\\\\\n&{!A} := \\bigl({!(R, \\varphi)}, \\pk_R(U), \\pol(\\pk_R(U))\\bigr) &&\\text{if\n  } A = ((R, \\varphi), U, X) \\text{ is \\compat}.\n\\end{leftdisplay}\nWith the structure maps of Theorem~\\ref{thm:exponential}, $!$ is a\nlinear exponential comonad on $\\CatC(\\Kar(\\Prog))$, on\n$\\CatI(\\Kar(\\Prog))$ and on $\\CatT(\\Kar(\\Prog))$, and the forgetful\nfunctors to $\\Kar(\\Prog)$ preserve it. So each of these categories is a\n$*$-autonomous category with a linear exponential comonad.",
    "checks": []
   },
@@ -4393,10 +4722,18 @@
      "file": "sections/s7-copying.tex",
      "line": 722,
      "end_line": 739
+    },
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 740,
+     "end_line": 760
     }
    ],
    "cites": [
-    "lem:surviving"
+    "lem:surviving",
+    "lem:free-action",
+    "thm:prog",
+    "lem:karoubi"
    ],
    "cites_sections": [
     "copying:app-not-cofree"
@@ -4405,7 +4742,7 @@
     "prop:no-cofree"
    ],
    "fingerprint": "eeba580560bf95fd",
-   "proof_fingerprint": "c357366c327410b6",
+   "proof_fingerprint": "11321b1741f2295d",
    "statement": "Let $\\mathbf{C}$ be $\\Prog$ or $\\Kar(\\Prog)$. Let $\\sy a$ be a symbol\nwith the sign $+$, $\\sy a'$ and $\\sy a''$ relabelled copies of it, and\n\\begin{leftdisplay}\n&\\cpy := [\\sy a^-(y),\\ \\sy a'^{\\,+}(y),\\ \\sy a''^{\\,+}(y)] \\colon \\{\\sy\n  a\\} \\to \\{\\sy a'\\} \\otimes \\{\\sy a''\\},\\\\\n&\\drp := [\\sy a^-(y)] \\colon \\{\\sy a\\} \\to I.\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item $\\mathbb{A} := (\\{\\sy a\\}, \\drp, \\cpy)$ is a commutative comonoid\n  of $\\mathbf{C}$.\n\\item Let $(\\Phi, \\zs, \\delta)$ be a commutative comonoid of $\\mathbf{C}$\n  whose counit is $\\zs$, let $f \\colon \\Phi \\to \\Psi$ be a morphism, and\n  let $h \\colon \\{\\sy a\\} \\to \\Psi$ be a morphism without the clause\n  $[\\sy a^-(y)]$. Then no morphism of comonoids $g \\colon \\mathbb{A} \\to\n  (\\Phi, \\zs, \\delta)$ has $f \\circ g = h$. Every object $\\Psi$ has such\n  a morphism $h$, so no commutative comonoid of $\\mathbf{C}$ whose counit\n  is $\\zs$ is cofree.\n\\end{enumerate}",
    "checks": []
   },
@@ -4424,16 +4761,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 763,
+     "end_line": 844
+    }
+   ],
    "cites": [
-    "lem:cartesian"
+    "lem:cartesian",
+    "lem:surviving",
+    "thm:exponential",
+    "lem:karoubi"
    ],
    "cites_sections": [],
    "cited_by": [
     "thm:point-rigidity"
    ],
    "fingerprint": "43392660a566ea3e",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "7c23ad05279cd646",
    "statement": "For an object $(R, \\varphi)$ of $\\Kar(\\Kc)$, let $\\bar J(R, \\varphi) :=\n((R, \\varphi), \\zs, \\varphi' + \\varphi'')$, where $\\varphi' + \\varphi''$\nis its diagonal in $\\Kar(\\Kc)$ (Lemma~\\ref{lem:cartesian}), $\\varphi'$\nand $\\varphi''$ being $\\varphi$ with its target relabelled to two copies\nof $R$; and let $\\bar J(g) := g$ for morphisms $g$.\n\\begin{enumerate}\n\\item $\\bar J$ is a full and faithful functor from $\\Kar(\\Kc)$ to the\n  commutative comonoids of $\\Kar(\\Prog)$ and their morphisms: every\n  morphism of comonoids $\\bar J(R, \\varphi) \\to \\bar J(S, \\psi)$ has one\n  output.\n\\item The comonoids $\\bar J(R, \\varphi)$ form a full subcategory\n  $\\mathbf{M}$ of the commutative comonoids of $\\Kar(\\Prog)$, isomorphic\n  to $\\Kar(\\Kc)$ by $\\bar J$. It contains the unit comonoid $((I, \\zs),\n  \\zs, \\zs)$ and the tensor products of its objects.\n\\item The forgetful functor from $\\mathbf{M}$ to $\\Kar(\\Prog)$ has a right\n  adjoint, which sends $\\Psi$ to $\\bar J(N\\Psi) = ({!\\Psi}, \\weak_\\Psi,\n  \\dup_\\Psi)$, with the counit $\\der$. So $\\Kar(\\Prog)$ is a new-Lafont\n  category for $\\mathbf{M}$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4452,14 +4798,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 847,
+     "end_line": 945
+    }
+   ],
    "cites": [
-    "prop:not-cofree"
+    "prop:not-cofree",
+    "lem:free-action",
+    "lem:surviving",
+    "lem:karoubi",
+    "thm:adjoints",
+    "thm:interval-formulas"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "fef9ec87587fadec",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "058bc1cf3c0b685d",
    "statement": "Let $\\sy a$, $\\drp$, $\\cpy$ and $\\mathbb{A}$ be as in\nProposition~\\ref{prop:not-cofree}.\n\\begin{enumerate}\n\\item For every object $\\Psi$ of $\\Prog$ or of $\\Kar(\\Prog)$, no\n  commutative comonoid with a morphism to $\\Psi$ is cofree on $\\Psi$: the\n  universal property already fails for the unit comonoid $((I, \\zs), \\zs,\n  \\zs)$ and for $\\mathbb{A}$. So neither $\\Prog$ nor $\\Kar(\\Prog)$ is a\n  Lafont category.\n\\item Take the \\compat, the \\intv\\ or the \\tgt\\ types, at any focus, over\n  $\\Prog$ or over $\\Kar(\\Prog)$. For every type $\\Psi$, no commutative\n  comonoid with a map to $\\Psi$ is cofree on $\\Psi$: the universal\n  property already fails for the comonoids $(\\mathrm{L}(I), \\zs, \\zs)$ and\n  $(\\mathrm{L}(\\{\\sy a\\}), \\drp, \\cpy)$, with $\\mathrm{L}'$ in place of $\\mathrm{L}$ for \\intv\\ and\n  \\tgt\\ types. So none of these categories is a Lafont category.\n\\end{enumerate}",
    "checks": []
   },
@@ -4528,12 +4885,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 948,
+     "end_line": 988
+    }
+   ],
+   "cites": [
+    "lem:stars",
+    "fact:tidy"
+   ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:forced",
+    "thm:no-lift",
+    "scope:point-quotient"
+   ],
    "fingerprint": "292be0bd2b47cb2a",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "e7d2b7705ff1c305",
    "statement": "Let $Q$ be a set of symbols, and $\\sigma$, $\\sigma'$ and $\\tau$ series\nsuch that each clause of $\\tau$ has exactly one literal on $Q$, and, for\neach symbol of $Q$, the literals of $\\sigma$ and of $\\sigma'$ with this\nsymbol have one sign and those of $\\tau$ the other. Then $(\\sigma +\n\\tau)_Q$ is linear in $\\sigma$: it keeps sums, also infinite ones, and\nmultiplication by weights in $[0, \\infty]$. And it is multiplicative:\n\\[\n  (\\sigma \\cdot \\sigma' + \\tau)_Q = (\\sigma + \\tau)_Q \\cdot (\\sigma' +\n  \\tau)_Q, \\qquad (\\emptyconf + \\tau)_Q = \\emptyconf.\n\\]",
    "checks": []
   },
@@ -4565,7 +4935,9 @@
     "lem:packing"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "scope:point-quotient"
+   ],
    "fingerprint": "1544d893d9563817",
    "proof_fingerprint": "7ee9a7f4c0a1380b",
    "statement": "Fix a focus and a lift to \\compat\\ types. For every \\compat\\ type $A$ on\n$(R, \\varphi)$, with the points $U$, the points of ${!A}$ are exactly the\npackings of the points of $A$: $P_A = \\pk_R(U)$.",
@@ -4586,14 +4958,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 991,
+     "end_line": 1081
+    }
+   ],
+   "cites": [
+    "def:tensors",
+    "lem:stars",
+    "lem:cappings-mult"
+   ],
    "cites_sections": [],
    "cited_by": [
-    "copying:ex-generated"
+    "copying:ex-generated",
+    "thm:no-lift"
    ],
    "fingerprint": "985d09868b75e4a9",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "c3fb1121c34eb597",
    "statement": "Fix a lift to \\compat\\ types, and a \\compat\\ type $A$ on an object\n$\\Psi$.\n\\begin{enumerate}\n\\item \\emph{Forced additions,} at every focus. Every accepted scalar\n  satisfies $T_A$. If $T_A(t)$, and $h$ and $k$ are tests of ${!\\Psi}$\n  such that $h \\circ p = \\zs = k \\circ p$ for every point $p$ of ${!A}$,\n  then $T_A(t + h \\cdot k)$. If $A$ has no point, every test of ${!\\Psi}$\n  satisfies $T_A$.\n\\item \\emph{Products,} at $\\Fe$. $T_A(\\emptyconf)$, and $T_A(x \\cdot y)$\n  whenever $T_A(x)$ and $T_A(y)$. For \\compat\\ types $B$ and $C$, the\n  maps ${!B} \\to {?C}$ are closed under the product.\n\\end{enumerate}",
    "checks": []
   },
@@ -4649,7 +5032,10 @@
     "lem:karoubi"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:no-lift",
+    "thm:small-sequents"
+   ],
    "fingerprint": "8ef88989b2a9b148",
    "proof_fingerprint": "7020c245c6d52d5b",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Fix a kind, a focus and a lift. The series of every proof of a\n  sequent of MELL is a uniform point of the sequent. The series depends\n  neither on the kind, nor on the focus, nor on the lift.\n\\item Read the nullary mix rule, which proves the empty sequent, as a\n  fixed scalar $m_0$. In each kind, at a focus that accepts $m_0$,\n  and for every lift, the series of every proof of MELL with this rule is\n  a uniform point of its sequent.\n\\end{enumerate}",
@@ -4670,14 +5056,29 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1084,
+     "end_line": 1248
+    }
+   ],
    "cites": [
-    "thm:exponential-types"
+    "thm:exponential-types",
+    "thm:mell-sound",
+    "def:tensors",
+    "prop:compatible-maps",
+    "lem:packing",
+    "lem:cappings-mult",
+    "copying:forced"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:prop-fe",
+    "scope:point-quotient"
+   ],
    "fingerprint": "bb7d1e675a6d671f",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "6306f2b30c7af6d2",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Fix a kind, a lift, and a focus that accepts some scalar. Every\n  accepted scalar is a uniform point of $\\vdash {?\\alpha}$, which has no\n  proof in MELL. With the nullary mix rule read as $m_0$, every proof of\n  $\\vdash {?\\alpha}$ has the series $m_0$. So, in each kind, MELL with\n  this rule is characterised only if $m_0$ is the only accepted scalar.\n\\item In \\compat\\ types, let $d$ be the series of the proof of $\\vdash\n  {?\\alpha}, {?\\alpha^*}$ by an axiom and two derelictions, and $d^k$ its\n  powers for the product of series. At $\\Fe$ for every lift, and at every\n  focus closed under the product for the lift of\n  Theorem~\\ref{thm:exponential-types}, the series $d^k$, for $k \\ge 1$,\n  are pairwise distinct uniform points of $\\vdash {?\\alpha},\n  {?\\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and\n  with the nullary mix rule the series $d$ or $m_0$. So at $\\Fe$ no lift\n  to \\compat\\ types characterises MELL, with or without this rule, and\n  with~(1), at none of the five foci does a lift to \\compat\\ types\n  characterise MELL with the nullary mix rule.\n\\item In \\compat\\ types, at every focus, for every lift, the sequent\n  ${!(\\alpha \\tp \\beta)} \\vdash \\alpha \\tp \\beta$ of intuitionistic MELL,\n  that is $\\vdash {?(\\alpha^* \\tm \\beta^*)}, \\alpha \\tp \\beta$, has the\n  pairwise distinct uniform points\n  \\[\n    \\dec(\\{\\sy a_1, \\sy a_2\\}) + \\lambda \\, h^2, \\qquad \\lambda \\in [0,\n    \\infty),\n  \\]\n  where $\\sy a_1$ and $\\sy a_2$ are the symbols of $\\alpha$ and $\\beta$,\n  $\\sy b$ is the packed symbol, $c := c_{(1, 1)}(\\nil, \\nil)$ is the\n  ground code of the size list $(1, 1)$, and $h := [\\sy b^-(c)]$. Every\n  proof of the sequent in intuitionistic MELL has the series $\\dec(\\{\\sy\n  a_1, \\sy a_2\\})$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4696,12 +5097,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1251,
+     "end_line": 1419
+    }
+   ],
+   "cites": [
+    "thm:mell-sound",
+    "prop:compatible-maps",
+    "lem:stars",
+    "lem:surviving"
+   ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:prop-fe"
+   ],
    "fingerprint": "6a1128bb34edd778",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "42f1e08a0393eff9",
    "statement": "Fix a focus, which may accept no scalar, and a lift to \\compat\\ types.\nFor each of the sequents\n\\begin{leftdisplay}\n&\\text{(i)} \\ \\vdash {?\\alpha^*}, \\alpha, &&\\text{(ii)} \\ \\vdash\n  {?\\alpha^*}, {!\\alpha},\\\\\n&\\text{(iii)} \\ \\vdash {?\\alpha^*}, {!\\alpha} \\tp {!\\alpha}, &&\\text{(iv)}\n  \\ \\vdash {?\\alpha^*}, {?\\alpha^*}, \\alpha \\tp \\alpha,\n\\end{leftdisplay}\nthe uniform points are exactly the series of its proofs: $\\dec(\\{\\sy\na\\})$ for~(i), $\\symm(\\{\\sy a\\})$ for~(ii), $\\dup = \\symm' + \\symm''$\nfor~(iii), and for~(iv) the four series $\\dec_{g(1) 1} + \\dec_{g(2) 2}$,\none for each map $g \\colon \\{1, 2\\} \\to \\{1, 2\\}$, which takes the $j$-th\natom from the $g(j)$-th exponential.",
    "checks": []
   },
@@ -4720,12 +5134,23 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1422,
+     "end_line": 1479
+    }
+   ],
+   "cites": [
+    "thm:exponential",
+    "thm:no-lift",
+    "lem:karoubi",
+    "thm:small-sequents"
+   ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "5cf5f8eb671ea59c",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "e3be1e3d6637f881",
    "statement": "Take the focus $\\Fe$, and any lift.\n\\begin{enumerate}\n\\item In each kind, the only uniform point of $\\vdash {?\\alpha}$ is\n  $\\emptyconf$.\n\\item In each kind, ${?A} \\tp {?B}$ has no test, for all types $A$ and\n  $B$. In \\compat\\ types, the only uniform point of $\\vdash {?\\alpha} \\tp\n  {?\\beta}$ is $2 \\emptyconf$; in \\intv\\ and \\tgt\\ types, every point of\n  its object is one.\n\\end{enumerate}\nWith the nullary mix rule read as $m_0 = \\emptyconf$, every proof of\n$\\vdash {?\\alpha}$ has the series $\\emptyconf$, and every proof of $\\vdash\n{?\\alpha} \\tp {?\\beta}$ the series $2 \\emptyconf$.",
    "checks": []
   },
@@ -4768,14 +5193,25 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1482,
+     "end_line": 1557
+    }
+   ],
+   "cites": [
+    "def:interaction",
+    "fact:tidy",
+    "def:at-one"
+   ],
    "cites_sections": [],
    "cited_by": [
+    "copying:thm-cfg",
     "copying:prop-infinite"
    ],
    "fingerprint": "7e67f7d3bf1fb474",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "d81b7278e76c9b9c",
    "statement": "For every series $\\sigma$ and every set of symbols $S$,\n\\begin{leftdisplay}\n\\E_S\\bigl[e^{\\sigma}\\bigr] = e^{\\sigma_S}.\n\\end{leftdisplay}",
    "checks": []
   },
@@ -4794,15 +5230,27 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1560,
+     "end_line": 1700
+    }
+   ],
+   "cites": [
+    "copying:lem-exp-formula",
+    "thm:prog"
+   ],
    "cites_sections": [],
    "cited_by": [
+    "copying:prop-cfg-products",
+    "copying:thm-biproducts",
     "copying:rem-foci",
+    "copying:thm-lafont",
     "copying:prop-infinite"
    ],
    "fingerprint": "b9fa1c1556a111e0",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "665cda05d509a27a",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Cfg$ is a compact closed category, with the tensor product $R\n  \\otimes S$ on objects, the unit $I$ and the duals $R^*$, and with the\n  exponentials of the structure maps of $\\Prog$ as its structure maps.\n\\item Its hom-sets are closed under all sums, also infinite ones, and\n  under multiplication by numbers in $[0, \\infty]$, and composition and\n  the tensor product preserve them in each argument. So $\\zs$ is a zero\n  morphism, $Z \\circ \\zs = \\zs = \\zs \\circ Z$. The scalars of $\\Cfg$ are\n  those of $\\Prog$, and they compose by the product: $s' \\circ s = s \\cdot\n  s'$, with $\\mathrm{id}_I = \\emptyconf$.\n\\item The exponential is a strict symmetric monoidal functor from $\\Prog$\n  to $\\Cfg$, the identity on objects: for morphisms $f \\colon R \\to S$, $g\n  \\colon S \\to Q$ and $h$ of $\\Prog$,\n  \\begin{leftdisplay}\n  e^{(f + g)_S} = e^g \\circ e^f, \\qquad e^{w_R} = \\mathrm{id}_R, \\qquad\n    e^{f + h} = e^f \\otimes e^h.\n  \\end{leftdisplay}\n\\item The exponential is injective on the morphisms with finite weights,\n  and on the morphisms with one output. It is not faithful: for the points\n  $f := \\infty \\, [\\sy a^+]$ and $f' := f + [\\sy a^+, \\sy a^+]$ of $\\{\\sy\n  a\\}$, with the sign $+$, $e^f = e^{f'}$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4814,21 +5262,30 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 1414,
-   "end_line": 1425,
+   "line": 1418,
+   "end_line": 1429,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1703,
+     "end_line": 1769
+    }
+   ],
    "cites": [
-    "prop:no-quotient-products"
+    "prop:no-quotient-products",
+    "copying:thm-cfg"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:prop-cfg-lafont"
+   ],
    "fingerprint": "16bc846652111cb4",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "beb19b66fca950b0",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\nu(R) = 1$ for every interface $R$. So $\\Cfg$ has no terminal and\n  no initial object, and no two interfaces have a product or a coproduct\n  in $\\Cfg$.\n\\item The exponentials form a subcategory of $\\Cfg$, isomorphic to the\n  quotient of $\\Prog$ by the congruence $f \\sim f'$ when $e^f = e^{f'}$.\n  This congruence keeps the verdicts of $\\Fe$ and $\\FGoI$ on scalars, so\n  Proposition~\\ref{prop:no-quotient-products} applies to it.\n\\end{enumerate}",
    "checks": []
   },
@@ -4840,19 +5297,29 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 1455,
-   "end_line": 1477,
+   "line": 1459,
+   "end_line": 1481,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1772,
+     "end_line": 1817
+    }
+   ],
+   "cites": [
+    "copying:thm-cfg"
+   ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "copying:prop-additives"
+   ],
    "fingerprint": "56a158219fc90b6e",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "596687b9191833eb",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $(I, \\zs)$ is a zero object of $\\Kar(\\Cfg)$: every object has\n  exactly one morphism to it and one from it, $\\zs$.\n\\item For objects $\\Psi = (R, \\varphi)$ and $\\Phi = (S, \\psi)$, let\n  \\begin{leftdisplay}\n  &\\iota_1 := \\varphi \\cdot [\\sy t^+(c_0)], \\qquad \\iota_2 := \\psi \\cdot\n    [\\sy t^+(c_1)],\\\\\n  &\\pi_1 := \\varphi \\cdot [\\sy t^-(c_0)], \\qquad \\pi_2 := \\psi \\cdot [\\sy\n    t^-(c_1)],\\\\\n  &\\Psi \\oplus \\Phi := \\bigl(R \\otimes S \\otimes \\{\\sy t\\},\\ \\iota_1\n    \\circ \\pi_1 + \\iota_2 \\circ \\pi_2\\bigr),\n  \\end{leftdisplay}\n  where $\\iota_1 \\colon \\Psi \\to \\Psi \\oplus \\Phi$ and $\\pi_1 \\colon \\Psi\n  \\oplus \\Phi \\to \\Psi$ pass through the copy of $R$ in $R \\otimes S\n  \\otimes \\{\\sy t\\}$, and likewise $\\iota_2$ and $\\pi_2$. Then $\\pi_j \\circ\n  \\iota_k$ is the identity for $j = k$ and $\\zs$ for $j \\ne k$, and $\\Psi\n  \\oplus \\Phi$, with these injections and projections, is a biproduct of\n  $\\Psi$ and $\\Phi$.\n\\end{enumerate}\nSo $\\Kar(\\Cfg)$ has finite biproducts.",
    "checks": []
   },
@@ -4864,23 +5331,32 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 1509,
-   "end_line": 1540,
+   "line": 1513,
+   "end_line": 1544,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1820,
+     "end_line": 1928
+    }
+   ],
    "cites": [
-    "def:tensors"
+    "def:tensors",
+    "copying:thm-biproducts",
+    "lem:polars",
+    "lem:transfer"
    ],
    "cites_sections": [],
    "cited_by": [
     "copying:rem-foci"
    ],
    "fingerprint": "65841d78f7ea2296",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "d3f867d73888327e",
    "statement": "Fix a focus $\\foc$ on the scalars of $\\Cfg$. For types $A = (\\Psi, U, X)$\nand $B = (\\Phi, V, Y)$ on objects of $\\Kar(\\Cfg)$, let\n\\begin{leftdisplay}\n&A \\with B := \\bigl(\\Psi \\oplus \\Phi,\\ U \\times V,\\ (X \\circ \\pi_1) \\orp\n  (Y \\circ \\pi_2)\\bigr),\\\\\n&A \\oplus B := \\bigl(\\Psi \\oplus \\Phi,\\ (\\iota_1 \\circ U) \\orp (\\iota_2\n  \\circ V),\\ X \\times Y\\bigr)\n\\end{leftdisplay}\nfor \\compat\\ types, and replace the predicate built with ``or'' by its\nclosure for \\intv\\ and \\tgt\\ types.\n\\begin{enumerate}\n\\item In each of the three kinds, $A \\with B$ is a product of $A$ and $B$,\n  with the projections $\\pi_1$ and $\\pi_2$, and $A \\oplus B$ is a\n  coproduct, with the injections $\\iota_1$ and $\\iota_2$.\n\\item For \\tgt\\ types, the points of $A \\oplus B$ are the points $w$ of\n  $\\Psi \\oplus \\Phi$ with $\\foc(x \\circ \\pi_1 \\circ w + y \\circ \\pi_2\n  \\circ w)$ for every test $x$ of $A$ and $y$ of $B$. So $A \\with B = A\n  \\oplus B$ for all \\tgt\\ types $A$ and $B$ exactly when $\\foc$ accepts\n  $\\zs$, and accepts $s + s'$ whenever it accepts $s$ and $s'$. If $\\foc$\n  rejects $\\zs$, then $A \\with B \\ne A \\oplus B$ whenever $A$ has a point\n  and $B$ a test.\n\\item At the focus $\\eqto{\\emptyconf}$, the type $\\unitp := ((I,\n  \\emptyconf), \\pol(\\foc), \\foc)$, read as in\n  Definition~\\ref{def:tensors}, is $((I, \\emptyconf), \\eqto{\\emptyconf},\n  \\eqto{\\emptyconf})$, and it is \\tgt.\n  The only point of $\\unitp \\with \\unitp$ is $[\\sy t^+(c_0)] + [\\sy\n  t^+(c_1)]$, and the points of $\\unitp \\oplus \\unitp$ are the series\n  $\\lambda \\, [\\sy t^+(c_0)] + (1 - \\lambda) \\, [\\sy t^+(c_1)]$ with\n  $\\lambda \\in [0, 1]$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4892,8 +5368,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 1561,
-   "end_line": 1586,
+   "line": 1565,
+   "end_line": 1591,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -4907,9 +5383,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "3e2a413f43ca242f",
+   "fingerprint": "9e4dab4862b80b9c",
    "proof_fingerprint": null,
-   "statement": "For each of the seven foci $\\foc$ of Table~\\ref{observation:table}, the\nfocus $\\tilde\\foc$ of Table~\\ref{copying:table-foci} accepts $e^s$ exactly\nwhen $\\foc$ accepts $s$. The augmentation is multiplicative,\n$\\aug(\\sigma \\cdot \\sigma') = \\aug(\\sigma) \\, \\aug(\\sigma')$, so\n$\\aug(e^s) = e^{\\aug(s)}$; the weight of $\\emptyconf$ in $s^k$ is\n$s(\\emptyconf)^k$, so $e^s(\\emptyconf) = e^{s(\\emptyconf)}$; and $e^s(E)\n\\ge s(E)$ for every configuration $E$, so $e^s$ is a multiple of\n$\\emptyconf$ only if $s$ is. These facts give the rows of $\\Fone$,\n$\\Ffin$, $\\FGoI$ and $\\Fset$, and the other rows follow from\nTheorem~\\ref{copying:thm-cfg}(4), as an exponential with finite weights\ndetermines its exponent. So, for a point $u$ and a test $x$ of an\ninterface $R$, $\\foc((u + x)_R)$ holds exactly when $\\tilde\\foc(e^x \\circ\ne^u)$ does, as $e^x \\circ e^u = e^{(u + x)_R}$; and the exponential\ncarries a \\compat\\ type $(R, U, X)$ at $\\foc$ to the \\compat\\ type $(R,\ne^U, e^X)$ at $\\tilde\\foc$, where $e^U$ is satisfied by the $e^u$ with\n$U(u)$, and the maps of the one to maps of the other. Every $\\tilde\\foc$\nbut $\\widetilde{\\Ffin}$ rejects $\\zs$, so there the additives of \\tgt\\ types\ndiffer (Proposition~\\ref{copying:prop-additives}(2)); $\\widetilde{\\Ffin}$\naccepts $\\zs$ and the sums of accepted scalars, and there $A \\with B = A\n\\oplus B$. The exponential does not keep tightness: at $\\Fe$, $\\mathrm{G}(R) =\n(R, \\true, \\false)$ is \\tgt\\ over $\\Prog$ (Theorem~\\ref{thm:adjoints}(1)),\nwhile its image, with the points $e^u$ and no test, is not \\tgt\\ at\n$\\widetilde{\\Fe}$, as the polar of its tests is satisfied by every point of $R$\nin $\\Cfg$, $\\zs$ included, and $\\zs$ is no exponential.",
+   "statement": "For each of the seven foci $\\foc$ of Table~\\ref{observation:table}, the\nfocus $\\tilde\\foc$ of Table~\\ref{copying:table-foci} accepts $e^s$ exactly\nwhen $\\foc$ accepts $s$. The augmentation is multiplicative,\n$\\aug(\\sigma \\cdot \\sigma') = \\aug(\\sigma) \\, \\aug(\\sigma')$, so\n$\\aug(e^s) = e^{\\aug(s)}$; the weight of $\\emptyconf$ in $s^k$ is\n$s(\\emptyconf)^k$, so $e^s(\\emptyconf) = e^{s(\\emptyconf)}$; and $e^s(E)\n\\ge s(E)$ for every configuration $E$, so $e^s$ is a multiple of\n$\\emptyconf$ only if $s$ is. These facts give the rows of $\\Fone$,\n$\\Ffin$, $\\FGoI$ and $\\Fset$, and the other rows follow from\nTheorem~\\ref{copying:thm-cfg}(4), as an exponential with finite weights\ndetermines its exponent. So, for a point $u$ and a test $x$ of an\ninterface $R$, $\\foc((u + x)_R)$ holds exactly when $\\tilde\\foc(e^x \\circ\ne^u)$ does, as $e^x \\circ e^u = e^{(u + x)_R}$; and the exponential\ncarries a \\compat\\ type $(R, U, X)$ at $\\foc$ to the \\compat\\ type $(R,\ne^U, e^X)$ at $\\tilde\\foc$, where $e^U$ is satisfied by the $e^u$ with\n$U(u)$, and the maps of the one to maps of the other. Every $\\tilde\\foc$\nbut $\\widetilde{\\Ffin}$ rejects $\\zs$, so there the additives of \\tgt\\ types\nneed not coincide: $A \\with B \\ne A \\oplus B$ whenever $A$ has a point and\n$B$ a test (Proposition~\\ref{copying:prop-additives}(2)); $\\widetilde{\\Ffin}$\naccepts $\\zs$ and the sums of accepted scalars, and there $A \\with B = A\n\\oplus B$. The exponential does not keep tightness: at $\\Fe$, $\\mathrm{G}(R) =\n(R, \\true, \\false)$ is \\tgt\\ over $\\Prog$ (Theorem~\\ref{thm:adjoints}(1)),\nwhile its image, with the points $e^u$ and no test, is not \\tgt\\ at\n$\\widetilde{\\Fe}$, as the polar of its tests is satisfied by every point of $R$\nin $\\Cfg$, $\\zs$ included, and $\\zs$ is no exponential.",
    "checks": []
   },
   {
@@ -4920,21 +5396,34 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 1647,
-   "end_line": 1681,
+   "line": 1652,
+   "end_line": 1686,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [
-    "thm:exponential"
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 1931,
+     "end_line": 2154
+    }
    ],
-   "cites_sections": [],
-   "cited_by": [],
+   "cites": [
+    "thm:exponential",
+    "copying:thm-cfg",
+    "lem:cartesian",
+    "lem:packing"
+   ],
+   "cites_sections": [
+    "copying:packing"
+   ],
+   "cited_by": [
+    "copying:prop-cfg-lafont"
+   ],
    "fingerprint": "7f95a353899d2364",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "ffdae3a75b8a5b5d",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item For every interface $R$, the comonoid $(R, \\emptyconf,\n  e^{\\Delta_R})$, with the morphism $\\chi_1 \\colon R \\to (R, \\chi_1)$, is\n  a cofree commutative comonoid on $(R, \\chi_1)$ in $\\Kar(\\Cfg)$: for\n  every commutative comonoid $(\\Phi, \\omega, \\delta)$ of $\\Kar(\\Cfg)$ and\n  every morphism $f \\colon \\Phi \\to (R, \\chi_1)$, the only morphism of\n  comonoids $g \\colon (\\Phi, \\omega, \\delta) \\to (R, \\emptyconf,\n  e^{\\Delta_R})$ with $\\chi_1 \\circ g = f$ is\n  \\begin{leftdisplay}\n  f^\\sharp := \\textstyle\\sum_{n \\ge 0} \\frac{1}{n!} \\, \\mu_R^{(n)} \\circ\n    f^{\\otimes n} \\circ \\delta^{(n)}.\n  \\end{leftdisplay}\n  For $(\\Phi, \\omega, \\delta) = (Q, \\emptyconf, e^{\\Delta_Q})$,\n  $f^\\sharp = e^f$; so the morphisms of comonoids from $(Q, \\emptyconf,\n  e^{\\Delta_Q})$ to $(R, \\emptyconf, e^{\\Delta_R})$ are the exponentials\n  of the morphisms $Q \\to R$ of $\\Prog$ with one output.\n\\item For every interface $R$, $\\adec(R) \\circ \\enc(R) = \\mathrm{id}_R$\n  and $\\enc(R) \\circ \\adec(R) = \\symm(R)$. So every object $(R, \\varphi)$\n  of $\\Kar(\\Cfg)$ is a retract of $(\\{\\sy b\\}, \\chi_1)$.\n\\item In a symmetric monoidal category in which idempotents split, a\n  retract of an object with a cofree commutative comonoid has one. So\n  every object of $\\Kar(\\Cfg)$ has a cofree commutative comonoid, and\n  $\\Kar(\\Cfg)$ is a Lafont category.\n\\item The cofree commutative comonoid on an interface $R$, with the\n  morphism $\\adec(R)$ to $R$, is\n  \\begin{leftdisplay}\n  \\bigl((\\{\\sy b\\}, e^{\\symm(R)}),\\ \\emptyconf,\\ e^{\\dup}\\bigr),\n  \\end{leftdisplay}\n  the image under the exponential of the comonoid $({!R}, \\weak, \\dup)$\n  of Theorem~\\ref{thm:exponential}, with $\\adec(R)$ in place of $\\der =\n  \\dec(R)$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4946,19 +5435,28 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 1720,
-   "end_line": 1724,
+   "line": 1725,
+   "end_line": 1729,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 2157,
+     "end_line": 2224
+    }
+   ],
+   "cites": [
+    "copying:thm-lafont",
+    "copying:prop-cfg-products"
+   ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "ac16f4df1cca240e",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "f6ca672d21523da3",
    "statement": "Let $R$ be an interface. Then $\\nu$ is infinite on the object $(\\{\\sy\nb\\}, e^{\\symm(R)})$ of $\\Kar(\\Cfg)$. So no interface has a cofree\ncommutative comonoid in $\\Cfg$, and $\\Cfg$ is not a Lafont category.",
    "checks": []
   },
@@ -4970,8 +5468,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 1754,
-   "end_line": 1769,
+   "line": 1759,
+   "end_line": 1774,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -4980,8 +5478,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1772,
-     "end_line": 1794
+     "line": 1777,
+     "end_line": 1799
     }
    ],
    "cites": [
@@ -5012,14 +5510,29 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [],
-   "cites": [
-    "prop:compatible-maps"
+   "proofs": [
+    {
+     "file": "sections/app-proofs-copying.tex",
+     "line": 2227,
+     "end_line": 2364
+    }
    ],
-   "cites_sections": [],
+   "cites": [
+    "prop:compatible-maps",
+    "def:tensors",
+    "thm:point-rigidity",
+    "lem:packing",
+    "thm:no-lift",
+    "lem:cappings-mult",
+    "lem:surviving",
+    "lem:stars"
+   ],
+   "cites_sections": [
+    "copying:packing"
+   ],
    "cited_by": [],
    "fingerprint": "f6feab612b3dcecb",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "362ba91b9aece2d9",
    "statement": "Fix a focus and a lift to \\compat\\ types.\n\\begin{enumerate}\n\\item Point equality is a congruence for composition, for the \\compat\\\n  tensor and for the exponential. So the \\compat\\ types and the classes of\n  point-equal maps form a symmetric monoidal category $\\CatC_{\\mathrm{pt}}$,\n  \\emph{the point quotient}, to which the exponential and its structure\n  maps descend, with their equations.\n\\item Currying does not descend. For every $\\lambda \\in (0, \\infty)$ and\n  every interpretation of $\\alpha$ and $\\beta$ by \\compat\\ types $A$ and\n  $B$, the maps $\\dec(R)$ and $\\dec(R) + \\lambda h^2$ from ${!(A \\ctp\n  B)}$ to $A \\ctp B$ are point-equal, while their names, the same series\n  read as maps from $\\cunitp$ to the type of $\\vdash {?(\\alpha^* \\tm\n  \\beta^*)}, \\alpha \\tp \\beta$ (Proposition~\\ref{prop:compatible-maps}(1)),\n  are not.\n\\item Restricting to the codes of points is not functorial. For distinct\n  ground terms $t_1, \\dots, t_4$, let $A$, $B$ and $C$ be the \\compat\\\n  types without tests on $\\{\\sy a_1\\}$, $\\{\\sy a_2\\}$ and $\\{\\sy a_3\\}$,\n  with the signs $+$, whose points are $[\\sy a_1^+(t_1)]$ and $[\\sy\n  a_1^+(t_2)]$; $\\zs$ and $[\\sy a_2^+(t_4)]$; and $\\zs$ and $[\\sy\n  a_3^+(t_3)]$. Then\n  \\begin{leftdisplay}\n  &f := [\\sy a_1^-(t_1), \\sy a_1^-(t_2), \\sy a_2^+(t_3)] \\colon A \\to\n    B,\\\\\n  &g := [\\sy a_2^-(t_3), \\sy a_3^+(t_3)] \\colon B \\to C\n  \\end{leftdisplay}\n  are maps, and $F(g) \\circ F(f) = \\zs \\ne F(g \\circ f)$.\n\\end{enumerate}",
    "checks": []
   },
@@ -5202,6 +5715,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "cor:decide",
     "lem:below-one"
    ],
    "fingerprint": "51b51815bd99bf5c",
@@ -5236,7 +5750,10 @@
     "lem:nonnegative-matrices"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:values",
+    "cor:decide"
+   ],
    "fingerprint": "f3523df225321bfb",
    "proof_fingerprint": "927a893953db7319",
    "statement": "Assume \\textup{(H)}, and let $0 < \\xi < 1$.\n\\begin{enumerate}\n\\item If $\\mathrm{LS}(\\xi, \\eta)$, then $\\eta = (\\varphi(r, \\xi))_{r \\in\n  \\mathcal{Q}}$ and $\\mval^{(0)}(\\xi) = \\Theta(\\xi, \\eta)$. If moreover\n  $\\Omega^\\circ(\\xi, \\eta) \\psi < \\psi$ for some vector $\\psi$ with positive\n  entries, then $\\mval^{(1)}(\\xi) = -\\frac12 \\log\\det(1 - \\Omega^\\circ(\\xi,\n  \\eta))$; otherwise $\\mval^{(1)}(\\xi) = \\infty$.\n\\item If $\\mval < \\infty$, then $\\varphi(r, \\xi) < \\infty$ for every $r \\in\n  \\mathcal{Q}$, and $\\mathrm{LS}(\\xi, (\\varphi(r, \\xi))_{r \\in\n  \\mathcal{Q}})$.\n\\end{enumerate}",
@@ -5290,7 +5807,10 @@
    ],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:runs",
+    "prop:undecidable"
+   ],
    "fingerprint": "29eba9c0b185aea0",
    "proof_fingerprint": "dfde39f17ed6ac60",
    "statement": "Let $g$ be a snapshot of $M$ with the state $q$.\n\\begin{enumerate}\n\\item If $q \\ne q_h$, exactly one transition clause has an input $\\sy\n  a^-(t, y)$ with $t[\\theta] = g$ for a substitution $\\theta$. Its output\n  $\\sy a^+(t', \\sy s(y))$ then has $t'[\\theta]$ ground, and $t'[\\theta]$\n  is the next snapshot.\n\\item If $q = q_h$, no transition clause has such an input. The stop and\n  the wait clause have one, and $t'[\\theta] = g$ for the wait clause.\n\\end{enumerate}",
@@ -5320,7 +5840,9 @@
    ],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:no-adjoint"
+   ],
    "fingerprint": "ce7dd8005fc423f6",
    "proof_fingerprint": "fac7a937a2f28028",
    "statement": "Let $\\mathcal{X}$ and $\\mathcal{Y}$ be sets, $H \\colon \\mathcal{X} \\times\n\\mathcal{Y} \\to [0, \\infty]$, and $\\Theta(g)(K) := \\sum_{E \\in\n\\mathcal{X}} g(E) \\, H(E, K)$ for $g \\colon \\mathcal{X} \\to [0, \\infty]$\nand $K \\in \\mathcal{Y}$, with $0 \\cdot \\infty = 0$. If $\\Theta$ is a\nbijection onto the functions $\\mathcal{Y} \\to [0, \\infty]$, then for each\n$K \\in \\mathcal{Y}$ exactly one $E \\in \\mathcal{X}$ has $H(E, K) \\ne 0$.",
