@@ -109,6 +109,7 @@
     "thm:later",
     "lem:stars",
     "proofs:lem:cut-out",
+    "proofs:prop:free-bases",
     "prop:finite-tests",
     "copying:ex-clause",
     "thm:no-adjoint",
@@ -645,6 +646,8 @@
     "thm:collapse",
     "proofs:prop:lowering",
     "proofs:prop:wire",
+    "proofs:thm:weight-foci",
+    "proofs:prop:one-symbol",
     "proofs:prop:q-plus",
     "copying:prop-infinite"
    ],
@@ -852,6 +855,7 @@
     "thm:interval-formulas",
     "cor:adjoints-tensor",
     "prop:uniform",
+    "proofs:prop:nil-free",
     "lem:karoubi",
     "copying:prop-additives"
    ],
@@ -924,6 +928,7 @@
     "prop:closing",
     "thm:interval-formulas",
     "proofs:lem:shifted",
+    "proofs:prop:products",
     "lem:closed-block-tests",
     "lem:karoubi",
     "thm:exponential-types",
@@ -1345,7 +1350,9 @@
    "cited_by": [
     "thm:no-closing",
     "cor:compare",
-    "rem:slack"
+    "rem:slack",
+    "proofs:prop:open-wire",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "cea577fe160a96f0",
    "proof_fingerprint": "923e2ad4e53d7434",
@@ -1421,7 +1428,8 @@
     "thm:no-closing",
     "prop:units",
     "proofs:prop:empty-focus",
-    "thm:collapse"
+    "thm:collapse",
+    "proofs:prop:products"
    ],
    "fingerprint": "459c282aa6100d94",
    "proof_fingerprint": "8a427098dbcdc0b5",
@@ -1738,6 +1746,7 @@
     "prop:units",
     "thm:collapse",
     "proofs:lem:shifted",
+    "proofs:prop:products",
     "cor:compare",
     "lem:karoubi",
     "prop:no-products"
@@ -2049,6 +2058,7 @@
     "lem:block-tests",
     "lem:closed-block-tests",
     "thm:closed-wire",
+    "proofs:prop:free-bases",
     "copying:forced",
     "thm:no-lift",
     "copying:prop-additives",
@@ -2273,6 +2283,8 @@
     "proofs:prop:empty-focus",
     "thm:collapse",
     "proofs:lem:shifted",
+    "proofs:prop:scaled",
+    "proofs:prop:products",
     "cor:compare",
     "thm:closed-wire",
     "proofs:thm:plain-free",
@@ -2708,8 +2720,8 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 354,
-     "end_line": 373
+     "line": 602,
+     "end_line": 621
     }
    ],
    "cites": [
@@ -2725,6 +2737,7 @@
     "thm:plain-terms",
     "prop:beyond-linkings",
     "thm:later",
+    "proofs:prop:scaled",
     "cor:compare",
     "thm:closed-wire",
     "proofs:thm:plain-free",
@@ -2764,7 +2777,8 @@
    "cited_by": [
     "prop:beyond-linkings",
     "rem:slack",
-    "proofs:prop:wire"
+    "proofs:prop:wire",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "51697645faa61aa7",
    "proof_fingerprint": "6ea62c1641d1d6dd",
@@ -2803,7 +2817,8 @@
    ],
    "cited_by": [
     "rem:slack",
-    "proofs:prop:wire"
+    "proofs:prop:wire",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "065e9305d4bf0f9d",
    "proof_fingerprint": "341c2558c06c830e",
@@ -2867,28 +2882,28 @@
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 667,
-     "end_line": 687
+     "line": 803,
+     "end_line": 823
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 888,
-     "end_line": 941
+     "line": 1024,
+     "end_line": 1077
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 1277,
-     "end_line": 1281
+     "line": 1518,
+     "end_line": 1522
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1089,
-     "end_line": 1225
+     "line": 1865,
+     "end_line": 2001
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1251,
-     "end_line": 1269
+     "line": 2027,
+     "end_line": 2045
     }
    ],
    "cites": [
@@ -2916,6 +2931,7 @@
     "rem:slack",
     "lem:closed-block-tests",
     "thm:closed-wire",
+    "proofs:prop:free-bases",
     "proofs:thm:plain-free",
     "proofs:cor:erasure",
     "proofs:thm:factorisation"
@@ -2956,7 +2972,8 @@
    "cites_sections": [],
    "cited_by": [
     "thm:later",
-    "rem:slack"
+    "rem:slack",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "857a472b4fee0750",
    "proof_fingerprint": "b12b3c17e772f8cf",
@@ -2994,8 +3011,10 @@
    "cites_sections": [],
    "cited_by": [
     "thm:later",
+    "proofs:prop:products",
     "cor:compare",
-    "rem:slack"
+    "rem:slack",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "f8225ea0c0fc691f",
    "proof_fingerprint": "0c8775658e23037c",
@@ -3010,8 +3029,8 @@
    "title": "Shifted identities",
    "label": "proofs:lem:shifted",
    "file": "sections/s5-proofs.tex",
-   "line": 398,
-   "end_line": 408,
+   "line": 423,
+   "end_line": 433,
    "section": "5",
    "section_title": "Proofs as uniform points",
    "status_class": "by hand",
@@ -3020,8 +3039,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 411,
-     "end_line": 421
+     "line": 436,
+     "end_line": 446
     }
    ],
    "cites": [
@@ -3031,22 +3050,137 @@
     "lem:transfer"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:prop:nil-free",
+    "proofs:prop:products"
+   ],
    "fingerprint": "a95f4a6b0fc29ce8",
    "proof_fingerprint": "4da9a51d53d07524",
    "statement": "Fix a focus and an interpretation of $\\alpha$ and $\\beta$ by \\tgt\\ types\n$A$ and $B$, and let $\\pi$ be the series of the proof net of $D^* \\tm D$\nthat pairs each leaf of $D^*$ with the leaf of $D$ that it dualises. For\na scalar $c$, the series $\\pi + c$ is a point of $D^* \\tm D$ exactly when\n\\begin{leftdisplay}\n&\\foc\\bigl(z \\circ (u + x + v + y) + c\\bigr)\n\\end{leftdisplay}\nfor every test $z$ of $D$, all points $u$ of $A$ and $v$ of $B$, and all\ntests $x$ of $A$ and $y$ of $B$, relabelled to the leaves of $D$.",
    "checks": []
   },
   {
+   "id": "LOG-170",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.11",
+   "title": "Nil-free interpretations",
+   "label": "proofs:prop:nil-free",
+   "file": "sections/s5-proofs.tex",
+   "line": 460,
+   "end_line": 475,
+   "section": "5",
+   "section_title": "Proofs as uniform points",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 149,
+     "end_line": 206
+    }
+   ],
+   "cites": [
+    "proofs:lem:shifted",
+    "lem:polars"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:scaled"
+   ],
+   "fingerprint": "6f5df14c104019c0",
+   "proof_fingerprint": "18f7b27429cfaab3",
+   "statement": "At $\\foc_+$, interpret $\\alpha$ and $\\beta$ by the \\tgt\\ types $A =\n\\ival{U}{U}$ and $B = \\ival{V}{V}$.\n\\begin{enumerate}\n\\item A test of $D$ meets some point of $D$ in $[\\nil]$ exactly when it\n  meets some sum $u + x + v + y$ in $[\\nil]$, for points $u$ of $A$ and\n  $v$ of $B$ and tests $x$ of $A$ and $y$ of $B$. So, for each integer $n\n  \\ge 1$, $\\pi + n \\emptyconf$ is a uniform point of $D^* \\tm D$ exactly\n  when $D$ is nil-free in every \\tgt\\ interpretation.\n\\item If two of the four predicates $U$, $\\pol(U)$, $V$ and $\\pol(V)$ are\n  twinned, then $D$ is nil-free. If no point of $A$ has a clause with a\n  plain term, then $\\pol(U)$ is twinned, and if no test of $A$ has one,\n  then $U$ is; likewise for $B$. So $D$ is nil-free when, for each atom,\n  its points or its tests have no clause with a plain term.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-171",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.12",
+   "title": "Scaled identities at $\\foc_+$",
+   "label": "proofs:prop:scaled",
+   "file": "sections/s5-proofs.tex",
+   "line": 494,
+   "end_line": 504,
+   "section": "5",
+   "section_title": "Proofs as uniform points",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 208,
+     "end_line": 297
+    }
+   ],
+   "cites": [
+    "lem:nets-uniform",
+    "proofs:prop:nil-free",
+    "lem:stars",
+    "thm:interval-formulas"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:products"
+   ],
+   "fingerprint": "60f4f2aa03212957",
+   "proof_fingerprint": "ed1ba30ff08f4c67",
+   "statement": "At $\\foc_+$, with \\tgt\\ types, let $\\lambda_1, \\dots, \\lambda_4 \\in [0,\n\\infty]$ and let $c$ be a scalar. If\n\\begin{leftdisplay}\n&\\lambda_1 w_1 + \\lambda_2 w_2 + \\lambda_3 w_3 + \\lambda_4 w_4 + c\n\\end{leftdisplay}\nis a uniform point of $D^* \\tm D$, then $\\lambda_1 = \\lambda_2 =\n\\lambda_3 = \\lambda_4 = 1$ and $c = n \\emptyconf$ for an integer $n \\ge\n0$. Conversely, $\\pi$ is a uniform point, and for $n \\ge 1$ so is $\\pi +\nn \\emptyconf$ exactly when $D$ is nil-free in every \\tgt\\ interpretation.",
+   "checks": []
+  },
+  {
+   "id": "LOG-172",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.13",
+   "title": "Atoms that carry products",
+   "label": "proofs:prop:products",
+   "file": "sections/s5-proofs.tex",
+   "line": 531,
+   "end_line": 548,
+   "section": "5",
+   "section_title": "Proofs as uniform points",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 299,
+     "end_line": 395
+    }
+   ],
+   "cites": [
+    "prop:closed-scalars",
+    "proofs:lem:shifted",
+    "thm:intervals",
+    "thm:interval-formulas",
+    "lem:transfer",
+    "thm:collapse",
+    "proofs:prop:scaled"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:third-class"
+   ],
+   "fingerprint": "f77c8083eb6a1050",
+   "proof_fingerprint": "6ac339a3be1f02f6",
+   "statement": "Let $\\foc$ reject $s_\\infty$, consider \\tgt\\ types, and write $D(A, B)$\nfor the type of $D$ when $\\alpha$ and $\\beta$ stand for $A$ and $B$.\n\\begin{enumerate}\n\\item The following are equivalent.\n  \\begin{enumerate}\n  \\item[(i)] $D(A, B)$ is not degenerate for some $A$ and $B$.\n  \\item[(ii)] $D(A, A)$ is not degenerate for some $A$.\n  \\item[(iii)] Some \\tgt\\ type $A$ that is not degenerate has maps $m\n    \\colon A \\tp A \\to A$ and $n \\colon A^* \\tp A^* \\to A^*$.\n  \\end{enumerate}\n\\item If they fail, every series on the interface of $D^* \\tm D$ is a\n  uniform point. So \\tgt\\ types single out the proofs of $D^* \\tm D$ only\n  if they hold.\n\\item They hold at $\\foc_+$. At $\\Fpow$, no \\tgt\\ type that is not\n  degenerate has maps $m$ and $n$ as in~(iii) that are both scalars.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "LOG-056",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.11",
+   "number": "5.14",
    "title": "Comparing the kinds",
    "label": "cor:compare",
    "file": "sections/s5-proofs.tex",
-   "line": 437,
-   "end_line": 457,
+   "line": 573,
+   "end_line": 593,
    "section": "5",
    "section_title": "Proofs as uniform points",
    "status_class": "by hand",
@@ -3055,13 +3189,13 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 460,
-     "end_line": 470
+     "line": 596,
+     "end_line": 606
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 149,
-     "end_line": 202
+     "line": 397,
+     "end_line": 450
     }
    ],
    "cites": [
@@ -3089,12 +3223,12 @@
    "id": "LOG-057",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.12",
+   "number": "5.15",
    "title": "Cappings",
    "label": "lem:stars",
    "file": "sections/s5-proofs.tex",
-   "line": 546,
-   "end_line": 565,
+   "line": 682,
+   "end_line": 701,
    "section": "5.1",
    "section_title": "Linkings",
    "status_class": "by hand",
@@ -3103,8 +3237,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 568,
-     "end_line": 586
+     "line": 704,
+     "end_line": 722
     }
    ],
    "cites": [
@@ -3114,10 +3248,14 @@
    "cites_sections": [],
    "cited_by": [
     "thm:later",
+    "proofs:prop:scaled",
     "lem:block-tests",
     "proofs:prop:wire",
+    "proofs:thm:weight-foci",
+    "proofs:prop:open-wire",
     "proofs:lem:star-probes",
     "proofs:lem:cut-out",
+    "proofs:prop:one-symbol",
     "proofs:prop:q-plus",
     "lem:caps",
     "cor:exact-focus",
@@ -3135,12 +3273,12 @@
    "id": "LOG-058",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.13",
+   "number": "5.16",
    "title": "Lowering",
    "label": "proofs:prop:lowering",
    "file": "sections/s5-proofs.tex",
-   "line": 775,
-   "end_line": 780,
+   "line": 911,
+   "end_line": 916,
    "section": "5.2",
    "section_title": "Beyond linkings",
    "status_class": "by hand",
@@ -3149,8 +3287,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 783,
-     "end_line": 791
+     "line": 919,
+     "end_line": 927
     }
    ],
    "cites": [
@@ -3159,7 +3297,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "rem:slack"
+    "rem:slack",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "43946a39e2b65741",
    "proof_fingerprint": "32b23f5345c0b2b3",
@@ -3170,12 +3309,12 @@
    "id": "LOG-059",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.14",
+   "number": "5.17",
    "title": "Block tests",
    "label": "lem:block-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 863,
-   "end_line": 873,
+   "line": 999,
+   "end_line": 1009,
    "section": "5.3",
    "section_title": "Compatible types",
    "status_class": "by hand",
@@ -3184,8 +3323,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 375,
-     "end_line": 410
+     "line": 623,
+     "end_line": 658
     }
    ],
    "cites": [
@@ -3198,6 +3337,7 @@
     "rem:slack",
     "lem:closed-block-tests",
     "thm:closed-wire",
+    "proofs:prop:free-bases",
     "proofs:thm:plain-free",
     "proofs:thm:factorisation"
    ],
@@ -3210,12 +3350,12 @@
    "id": "LOG-060",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.15",
+   "number": "5.18",
    "title": "Finitely many interpretations",
    "label": "rem:slack-closed",
    "file": "sections/s5-proofs.tex",
-   "line": 947,
-   "end_line": 953,
+   "line": 1083,
+   "end_line": 1089,
    "section": "5.3",
    "section_title": "Compatible types",
    "status_class": "by hand",
@@ -3224,8 +3364,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 956,
-     "end_line": 963
+     "line": 1092,
+     "end_line": 1099
     }
    ],
    "cites": [
@@ -3245,12 +3385,12 @@
    "id": "LOG-061",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.16",
+   "number": "5.19",
    "title": "Kinds and foci",
    "label": "rem:slack",
    "file": "sections/s5-proofs.tex",
-   "line": 968,
-   "end_line": 1043,
+   "line": 1104,
+   "end_line": 1184,
    "section": "5.3",
    "section_title": "Compatible types",
    "status_class": "cited",
@@ -3264,6 +3404,7 @@
     "proofs:prop:empty-focus",
     "prop:classes",
     "thm:collapse",
+    "proofs:cor:third-class",
     "thm:later",
     "prop:no-products",
     "lem:switching-tests",
@@ -3273,22 +3414,24 @@
    "cites_sections": [
     "sec:closed-proofs"
    ],
-   "cited_by": [],
-   "fingerprint": "7a27240c481dfa12",
+   "cited_by": [
+    "proofs:cor:third-class"
+   ],
+   "fingerprint": "faee6e319df0b9ec",
    "proof_fingerprint": null,
-   "statement": "\\Compat\\ types are chosen: a point of an atom is whatever the\ninterpretation says it is, and nothing is generated by tests. So they are\nnot the behaviours of Girard and of Eng and Seiller, which are closed\npredicates. The focus hardly matters for them: it may accept every scalar,\nwhich gives the double glueing of Hyland and Tan \\cite{Tan1997}. For\n\\intv\\ and \\tgt\\ types the focus decides, and the results so far exclude:\n\\begin{itemize}\n\\item every absorbing focus, by $u + c$\n  (Proposition~\\ref{prop:absorbed-act});\n\\item every focus that lowering coefficients keeps, such as $\\eqto{\\zs}$,\n  by $\\zs$ (Proposition~\\ref{proofs:prop:lowering});\n\\item every focus determined by the augmentation, by plain terms\n  (Theorem~\\ref{thm:plain-terms});\n\\item for \\tgt\\ types, every bounded focus: the empty focus collapses $D^*\n  \\tm D$ (Proposition~\\ref{proofs:prop:empty-focus}), $\\eqto{\\zs}$ is kept\n  by lowering, and a bounded focus that accepts a scalar other than $\\zs$\n  absorbs only $\\zs$ (Proposition~\\ref{prop:classes}), so that $D^* \\tm D$\n  collapses again (Theorem~\\ref{thm:collapse}).\n\\end{itemize}\nSo \\tgt\\ types can characterise the proofs only at a focus of the third\nclass, neither bounded nor absorbing, such as $\\foc_+$ and $\\Fpow$. \\Intv\\ types escape the collapse: they characterise the proofs at\nthe bounded focus $\\Fe$ (Theorem~\\ref{thm:later}(4)), and\nSection~\\ref{sec:closed-proofs} finds exactly where. At $\\Fone$, \\tgt\\\ntypes characterise the proofs of one class of sequents among the series\nwithout plain terms (Theorem~\\ref{thm:later}(5)), and for each such sequent\nseven interpretations suffice, by \\tgt\\ types whose points are the\nclosure of one or two points.\n\nFull completeness by double glueing is known for other categories. Tan\nproves it over relations \\cite[Thm.~2.2.14]{Tan1997}. Schalk and Steele\nprove it, without the mix rule, over compact closed categories with finite\nbiproducts that satisfy a weak completeness hypothesis, feeble full\ncompleteness \\cite[Def.~2.7 and Thm.~4.24]{SchalkSteele2015}; their theorem\ndoes not apply to $\\Prog$, which has no finite products\n(Proposition~\\ref{prop:no-products}). With the mix rule, Haghverdi proves\nit over categories obtained by $\\mathrm{Int}$ from partially additive ones\n\\cite[abstract, p.~iv, and Thm.~10.6.11, pp.~199--200]{Haghverdi2000}, and\nSchalk and Steele over those of their categories that are zero-sum-free,\nfor the focus that accepts only the canonical map from the unit of the\ntensor to that of the par \\cite[Fact~2.12 and Thm.~5.11]{SchalkSteele2015}.\nHere the mix rule fails: a linking with two components in a switching\nmeets its block tests in $2 \\emptyconf$ (Lemma~\\ref{lem:switching-tests}), whereas\nLemma~\\ref{lem:block-tests}(3) asks $\\emptyconf$ of a point. This comes\nfrom the chosen points and tests and their tensor and par, not from the\nfocus: it holds even when the focus accepts $2 \\emptyconf$. Other models\nthat characterise the proofs by uniformity are Loader's totality spaces,\nfor multiplicative linear logic with the mix rule\n\\cite[Thm.~10]{Loader1994}, and Chu spaces, for multiplicative linear logic\nwithout it, in part. Devarajan, Hughes, Plotkin and Pratt prove that the\nlogical elements of a formula are its proof nets up to what coherence\nspaces observe of them, and exactly when the formula is a par of tensors of\nliterals; whether this holds at every formula is open, and the argument of\ntheir conference version \\cite{DevarajanHughesPrattPlotkin1999} does not\nestablish it \\cite[Sec.~1, Thms~9.25 and~10.8, Open\nProblem~10.10]{DevarajanHughesPlotkinPratt2026}. A logical element there is\na family of points, one for each interpretation of the atoms. A uniform\npoint here is one series, which the proof of Theorem~\\ref{thm:later}(3)\nreads clause by clause; what tests cannot tell apart enters only through\nthe closure of \\intv\\ types, and it adds nothing beyond the proof nets\nexactly when the wire is closed (Theorem~\\ref{thm:closed-wire}). Girard\nclaims the case of the identity \\cite[annex~A.1]{Girard2022TS4}. For realisability over\nnets, Ragot, Seiller and Tortora de Falco state it for every sequent and\nthe cut-free nets made of the syntactic forest of the sequent and of daimon\nlinks with two outputs at its leaves \\cite[Thm.~88 and\nRem.~68]{RagotSeillerTortoraDeFalco2025}; these nets pair the leaves, but\nnot necessarily $\\alpha$ with $\\alpha^*$. In the case of a tensor, their\nproof assumes that the two subproofs have no propositional variable in\ncommon, without giving a reason\n\\cite[App.~G.6]{RagotSeillerTortoraDeFalco2025}. Read literally, the\nhypothesis of their theorem is never met: their interpretation bases\n\\cite[Def.~57]{RagotSeillerTortoraDeFalco2025} include the one that\ninterprets every atom by the empty set of nets, which is a type in their\nsense, and in it no net realises a sequent; so the bases have to be\nrestricted.",
+   "statement": "\\Compat\\ types are chosen: a point of an atom is whatever the\ninterpretation says it is, and nothing is generated by tests. So they are\nnot the behaviours of Girard and of Eng and Seiller, which are closed\npredicates. The focus hardly matters for them: it may accept every scalar,\nwhich gives the double glueing of Hyland and Tan \\cite{Tan1997}. For\n\\intv\\ and \\tgt\\ types the focus decides, and the results so far exclude:\n\\begin{itemize}\n\\item every absorbing focus, by $u + c$\n  (Proposition~\\ref{prop:absorbed-act});\n\\item every focus that lowering coefficients keeps, such as $\\eqto{\\zs}$,\n  by $\\zs$ (Proposition~\\ref{proofs:prop:lowering});\n\\item every focus determined by the augmentation, by plain terms\n  (Theorem~\\ref{thm:plain-terms});\n\\item for \\tgt\\ types, every bounded focus: the empty focus collapses $D^*\n  \\tm D$ (Proposition~\\ref{proofs:prop:empty-focus}), $\\eqto{\\zs}$ is kept\n  by lowering, and a bounded focus that accepts a scalar other than $\\zs$\n  absorbs only $\\zs$ (Proposition~\\ref{prop:classes}), so that $D^* \\tm D$\n  collapses again (Theorem~\\ref{thm:collapse}).\n\\end{itemize}\nSo \\tgt\\ types can characterise the proofs only at a focus of the third\nclass, neither bounded nor absorbing, such as $\\foc_+$ and $\\Fpow$.\nWithin this class they need more: the wire must be closed and the atoms\nmust carry products, and at some foci of the class the wire is open\n(Corollary~\\ref{proofs:cor:third-class}).\n\n\\Intv\\ types escape the collapse: they characterise the proofs at\nthe bounded focus $\\Fe$ (Theorem~\\ref{thm:later}(4)), and\nSection~\\ref{sec:closed-proofs} finds exactly where. At $\\Fone$, \\tgt\\\ntypes characterise the proofs of one class of sequents among the series\nwithout plain terms (Theorem~\\ref{thm:later}(5)), and for each such sequent\nseven interpretations suffice, by \\tgt\\ types whose points are the\nclosure of one or two points.\n\nFull completeness by double glueing is known for other categories. Tan\nproves it over relations \\cite[Thm.~2.2.14]{Tan1997}. Schalk and Steele\nprove it, without the mix rule, over compact closed categories with finite\nbiproducts that satisfy a weak completeness hypothesis, feeble full\ncompleteness \\cite[Def.~2.7 and Thm.~4.24]{SchalkSteele2015}; their theorem\ndoes not apply to $\\Prog$, which has no finite products\n(Proposition~\\ref{prop:no-products}). With the mix rule, Haghverdi proves\nit over categories obtained by $\\mathrm{Int}$ from partially additive ones\n\\cite[abstract, p.~iv, and Thm.~10.6.11, pp.~199--200]{Haghverdi2000}, and\nSchalk and Steele over those of their categories that are zero-sum-free,\nfor the focus that accepts only the canonical map from the unit of the\ntensor to that of the par \\cite[Fact~2.12 and Thm.~5.11]{SchalkSteele2015}.\nHere the mix rule fails: a linking with two components in a switching\nmeets its block tests in $2 \\emptyconf$ (Lemma~\\ref{lem:switching-tests}), whereas\nLemma~\\ref{lem:block-tests}(3) asks $\\emptyconf$ of a point. This comes\nfrom the chosen points and tests and their tensor and par, not from the\nfocus: it holds even when the focus accepts $2 \\emptyconf$. Other models\nthat characterise the proofs by uniformity are Loader's totality spaces,\nfor multiplicative linear logic with the mix rule\n\\cite[Thm.~10]{Loader1994}, and Chu spaces, for multiplicative linear logic\nwithout it, in part. Devarajan, Hughes, Plotkin and Pratt prove that the\nlogical elements of a formula are its proof nets up to what coherence\nspaces observe of them, and exactly when the formula is a par of tensors of\nliterals; whether this holds at every formula is open, and the argument of\ntheir conference version \\cite{DevarajanHughesPrattPlotkin1999} does not\nestablish it \\cite[Sec.~1, Thms~9.25 and~10.8, Open\nProblem~10.10]{DevarajanHughesPlotkinPratt2026}. A logical element there is\na family of points, one for each interpretation of the atoms. A uniform\npoint here is one series, which the proof of Theorem~\\ref{thm:later}(3)\nreads clause by clause; what tests cannot tell apart enters only through\nthe closure of \\intv\\ types, and it adds nothing beyond the proof nets\nexactly when the wire is closed (Theorem~\\ref{thm:closed-wire}). Girard\nclaims the case of the identity \\cite[annex~A.1]{Girard2022TS4}. For realisability over\nnets, Ragot, Seiller and Tortora de Falco state it for every sequent and\nthe cut-free nets made of the syntactic forest of the sequent and of daimon\nlinks with two outputs at its leaves \\cite[Thm.~88 and\nRem.~68]{RagotSeillerTortoraDeFalco2025}; these nets pair the leaves, but\nnot necessarily $\\alpha$ with $\\alpha^*$. In the case of a tensor, their\nproof assumes that the two subproofs have no propositional variable in\ncommon, without giving a reason\n\\cite[App.~G.6]{RagotSeillerTortoraDeFalco2025}. Read literally, the\nhypothesis of their theorem is never met: their interpretation bases\n\\cite[Def.~57]{RagotSeillerTortoraDeFalco2025} include the one that\ninterprets every atom by the empty set of nets, which is a type in their\nsense, and in it no net realises a sequent; so the bases have to be\nrestricted.",
    "checks": []
   },
   {
    "id": "LOG-062",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.17",
+   "number": "5.20",
    "title": "The wire at the foci",
    "label": "proofs:prop:wire",
    "file": "sections/s5-proofs.tex",
-   "line": 1064,
-   "end_line": 1087,
+   "line": 1205,
+   "end_line": 1228,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3297,8 +3440,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 556,
-     "end_line": 609
+     "line": 804,
+     "end_line": 857
     }
    ],
    "cites": [
@@ -3310,7 +3453,10 @@
    "cites_sections": [],
    "cited_by": [
     "thm:later",
-    "proofs:thm:plain-free"
+    "proofs:thm:weight-foci",
+    "proofs:prop:free-bases",
+    "proofs:thm:plain-free",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "069e7fa52282ac72",
    "proof_fingerprint": "464d008008f4d7cd",
@@ -3318,15 +3464,85 @@
    "checks": []
   },
   {
+   "id": "LOG-173",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.21",
+   "title": "Foci determined by a weight",
+   "label": "proofs:thm:weight-foci",
+   "file": "sections/s5-proofs.tex",
+   "line": 1270,
+   "end_line": 1283,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 859,
+     "end_line": 981
+    }
+   ],
+   "cites": [
+    "interfaces:lem-scalars",
+    "proofs:prop:wire",
+    "lem:stars"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "d044205b5e4774a5",
+   "proof_fingerprint": "4a170e8e05ec7b5f",
+   "statement": "Let $\\foc$ be determined by a weight $\\omega$, with the set $J$. The wire\nis closed at $\\foc$ exactly when the following three hold.\n\\begin{enumerate}\n\\item $\\foc$ absorbs no scalar other than $\\zs$; equivalently, no $g \\in\n  (0, \\infty]$ has $J + g \\subseteq J$.\n\\item No scalar other than $\\emptyconf$ preserves $\\omega$.\n\\item Some maximal interval contained in $J$ has a positive infimum.\n\\end{enumerate}\nIf~(1) fails, $w + c$ lies in $\\cl\\eqto{w}$ for an absorbed scalar $c\n\\ne \\zs$; if~(2) fails, $w \\rho$ does for a scalar $\\rho \\ne \\emptyconf$\nthat preserves $\\omega$; and if~(3) fails, $\\theta w$ does for every\n$\\theta \\in (0, 1)$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-174",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.22",
+   "title": "An open wire without absorbed scalars",
+   "label": "proofs:prop:open-wire",
+   "file": "sections/s5-proofs.tex",
+   "line": 1311,
+   "end_line": 1327,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 983,
+     "end_line": 1047
+    }
+   ],
+   "cites": [
+    "prop:classes",
+    "lem:stars",
+    "thm:closed-wire"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:third-class"
+   ],
+   "fingerprint": "67dafeafadbab799",
+   "proof_fingerprint": "6a3e0ae7a88f30e2",
+   "statement": "Let $\\foc_{\\mathrm b}$ accept a scalar $s$ exactly when $s = \\lambda\n\\emptyconf$ with $1 \\le \\lambda \\le \\infty$, or $s = [\\nil]$, or\n$s(\\emptyconf) = 0$, $s([\\nil]) \\ge 1$ and $s([\\nil, \\nil]) > 0$. Then\n$\\foc_{\\mathrm b}$ accepts $\\emptyconf$, absorbs no scalar other than\n$\\zs$ and is not bounded, so it lies in the third class of\nProposition~\\ref{prop:classes}; and no product $w \\rho$ with a scalar\n$\\rho \\ne \\emptyconf$ lies in $\\cl\\eqto{w}$. Yet for $0 < \\mu < \\infty$\nthe point\n\\begin{leftdisplay}\n&w + \\mu w^2, \\qquad w^2 := [\\sy a_1^-(y), \\sy a_2^+(y), \\sy a_1^-(y'),\n  \\sy a_2^+(y')],\n\\end{leftdisplay}\nlies in $\\cl\\eqto{w}$. So the wire is not closed at $\\foc_{\\mathrm b}$,\nand neither \\intv\\ nor \\tgt\\ types characterise the proofs of $\\alpha^*\n\\tm \\alpha$ there.",
+   "checks": []
+  },
+  {
    "id": "LOG-063",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.18",
+   "number": "5.23",
    "title": "Star probes",
    "label": "proofs:lem:star-probes",
    "file": "sections/s5-proofs.tex",
-   "line": 1126,
-   "end_line": 1140,
+   "line": 1367,
+   "end_line": 1381,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3335,8 +3551,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 1143,
-     "end_line": 1154
+     "line": 1384,
+     "end_line": 1395
     }
    ],
    "cites": [
@@ -3355,12 +3571,12 @@
    "id": "LOG-064",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.19",
+   "number": "5.24",
    "title": "Predicates cut out by probes",
    "label": "proofs:lem:cut-out",
    "file": "sections/s5-proofs.tex",
-   "line": 1156,
-   "end_line": 1171,
+   "line": 1397,
+   "end_line": 1412,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3369,8 +3585,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 611,
-     "end_line": 724
+     "line": 1049,
+     "end_line": 1162
     }
    ],
    "cites": [
@@ -3382,6 +3598,7 @@
    "cited_by": [
     "lem:closed-block-tests",
     "thm:closed-wire",
+    "proofs:prop:one-symbol",
     "proofs:thm:plain-free"
    ],
    "fingerprint": "1b986b0e2b6e2177",
@@ -3393,12 +3610,12 @@
    "id": "LOG-065",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.20",
+   "number": "5.25",
    "title": "Block tests with closures",
    "label": "lem:closed-block-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 1198,
-   "end_line": 1217,
+   "line": 1439,
+   "end_line": 1458,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3407,8 +3624,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 726,
-     "end_line": 788
+     "line": 1164,
+     "end_line": 1226
     }
    ],
    "cites": [
@@ -3424,6 +3641,7 @@
    ],
    "cited_by": [
     "thm:closed-wire",
+    "proofs:prop:free-bases",
     "proofs:thm:plain-free"
    ],
    "fingerprint": "a49548322703181c",
@@ -3435,12 +3653,12 @@
    "id": "LOG-066",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.21",
+   "number": "5.26",
    "title": "The closed wire",
    "label": "thm:closed-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 1233,
-   "end_line": 1252,
+   "line": 1474,
+   "end_line": 1493,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3449,13 +3667,13 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 1255,
-     "end_line": 1262
+     "line": 1496,
+     "end_line": 1503
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 790,
-     "end_line": 815
+     "line": 1228,
+     "end_line": 1253
     }
    ],
    "cites": [
@@ -3475,7 +3693,9 @@
    "cited_by": [
     "thm:later",
     "rem:slack",
-    "proofs:prop:q-plus"
+    "proofs:prop:open-wire",
+    "proofs:prop:q-plus",
+    "proofs:cor:third-class"
    ],
    "fingerprint": "e6cf8e0b1ba7ebaf",
    "proof_fingerprint": "deb30d3f5810a51b",
@@ -3483,15 +3703,15 @@
    "checks": []
   },
   {
-   "id": "LOG-067",
-   "kind": "theorem",
-   "name": "Theorem",
-   "number": "5.22",
-   "title": "Series without plain terms",
-   "label": "proofs:thm:plain-free",
+   "id": "LOG-175",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.27",
+   "title": "Finite tests on one symbol",
+   "label": "proofs:prop:one-symbol",
    "file": "sections/s5-proofs.tex",
-   "line": 1301,
-   "end_line": 1309,
+   "line": 1545,
+   "end_line": 1571,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3500,8 +3720,113 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 817,
-     "end_line": 871
+     "line": 1255,
+     "end_line": 1361
+    }
+   ],
+   "cites": [
+    "proofs:lem:cut-out",
+    "lem:stars",
+    "interfaces:lem-scalars",
+    "thm:growth"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:free-bases"
+   ],
+   "fingerprint": "e8c7948391e94502",
+   "proof_fingerprint": "b0a4cbd3e8ff53bf",
+   "statement": "At $\\Fe$, on the points of $\\{\\sy a\\}$ with the sign $+$:\n\\begin{enumerate}\n\\item For $0 < p < \\frac13$, the two tests\n  \\begin{leftdisplay}\n  &x_1 := (1 - p) \\emptyconf + p \\, [\\sy a^-(y_1), \\sy a^-(y_2), \\sy\n    a^-(y_3)],\\\\\n  &x_2 := \\tfrac12 [\\sy a^-(c_0)] + \\tfrac12 [\\sy a^-(c_1)]\n  \\end{leftdisplay}\n  have the polar $\\eqto{[\\sy a^+(y)]}$, and no single test has it. So the\n  test number of $\\eqto{[\\sy a^+(y)]}$ is $2$.\n\\item Let $E_3 := \\{(c_1, c_0), (c_0, c_1), (c_1, c_1)\\}$, and for\n  $\\theta, \\mu_0, \\mu_1, \\kappa \\ge 0$ with $(\\theta + \\mu_0)(\\theta +\n  \\mu_1) \\le 1$ let\n  \\begin{leftdisplay}\n  T(\\theta, \\mu_0, \\mu_1, \\kappa) := {}&\\bigl(1 - (\\theta + \\mu_0)(\\theta\n    + \\mu_1)\\bigr) \\emptyconf + \\theta [\\sy a^-(y)]\\\\\n  &+ \\mu_0 [\\sy a^-(c_0)] + \\mu_1 [\\sy a^-(c_1)] + \\kappa\n    \\textstyle\\sum_{e \\in E_3} [\\sy a^-(e)].\n  \\end{leftdisplay}\n  The seven tests $T(\\theta, \\mu_0, \\mu_1, \\kappa)$ at the points $(1, 0,\n  0, 0)$, $(\\frac12, 0, 0, 0)$, $(\\frac14, 0, 0, 0)$, $(0, 1, 1, 0)$, $(0,\n  1, 0, 0)$, $(0, 0, 1, 0)$ and $(1, 0, 0, 1)$ have at most four clauses\n  each, and their polar is the sixth predicate $\\eqto{[\\sy a^+(c_0), \\sy a^+(c_1)]}$ of\n  Lemma~\\ref{proofs:lem:cut-out}.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-176",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.28",
+   "title": "Finite bases in the free interpretation",
+   "label": "proofs:prop:free-bases",
+   "file": "sections/s5-proofs.tex",
+   "line": 1615,
+   "end_line": 1639,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1363,
+     "end_line": 1591
+    }
+   ],
+   "cites": [
+    "proofs:prop:one-symbol",
+    "lem:free-action",
+    "proofs:prop:wire",
+    "thm:later",
+    "lem:closed-block-tests",
+    "lem:block-tests",
+    "def:tensors"
+   ],
+   "cites_sections": [
+    "proofs:app-compatible"
+   ],
+   "cited_by": [
+    "proofs:rem:pow-bases"
+   ],
+   "fingerprint": "b480e0ab8762d909",
+   "proof_fingerprint": "b7b87002008b5c5b",
+   "statement": "At $\\Fe$, interpret each atom $\\alpha$ by the \\intv\\ type $(\\{\\sy a\\},\n\\eqto{[\\sy a^+(y)]}, \\eqto{[\\sy a^-(y)]})$, and let a formula $F$ stand\nfor the type $(R_F, U_F, X_F)$.\n\\begin{enumerate}\n\\item $U_F$ is satisfied exactly by the mixtures over the net partitions\n  of $F$.\n\\item $U_F = \\cl(P_F)$, where $P_F$ is the finite set of the points\n  $p^=_\\pi$ and $p^{\\ne}_\\pi$ for the net partitions $\\pi$ of $F$. And $U_F\n  = \\pol(T_F)$ for the finite sets of tests given by $T_\\alpha :=\n  \\{x_1, x_2\\}$ of Proposition~\\ref{proofs:prop:one-symbol}, relabelled\n  (with the signs exchanged at a leaf $\\alpha^*$), and\n  \\begin{leftdisplay}\n  &T_{A \\tp C} := T_A \\cup T_C \\cup \\{y_S\\}, \\qquad T_{A \\tm C} := (T_A +\n    P_{C^*}) \\cup (P_{A^*} + T_C),\n  \\end{leftdisplay}\n  where $y_S$ is the sum of the block tests of one switching $S$ of $A\n  \\tp C$ in the free interpretation, the points of $A^*$ and of $C^*$ are\n  read as tests of $A$ and of $C$, and $T + P$ is the set of the sums $t +\n  p$.\n\\item Read as points of $F^*$, the tests that satisfy $X_F$ are those\n  that satisfy $U_{F^*}$. So $U_F$, $X_F$, $\\pol(X_F)$ and $\\pol(U_F)$\n  are finitely based and finitely generated.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-177",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.29",
+   "title": "Finite bases at $\\Fpow$",
+   "label": "proofs:rem:pow-bases",
+   "file": "sections/s5-proofs.tex",
+   "line": 1659,
+   "end_line": 1678,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "proofs:prop:free-bases"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "24d42947aec0a5d8",
+   "proof_fingerprint": null,
+   "statement": "Let $\\foc$ accept $\\emptyconf$, and let $W$ be a finite set of scalars\nsuch that $o + s$ is accepted for every $s$ in $W$ exactly when $o =\n\\emptyconf$; at $\\Fpow$, $W = \\{\\zs, \\emptyconf\\}$, as $2^n + 1$ is a power\nof $2$ only for $n = 0$. Then in the free interpretation every formula has\nthe same predicates at $\\foc$ as at $\\Fe$, and the sums $x + s$ of the\ntests $x$ of a basis at $\\Fe$ and the scalars $s$ in $W$ form a basis at\n$\\foc$. Indeed, as $(x + s) \\circ u = x \\circ u + s$, $\\pol_\\foc(X + W) =\n\\pol_{\\Fe}(X)$ for every set $X$ of tests. By induction on the formula,\nthe predicate $\\eqto{[\\sy a^+(y)]} = \\pol_{\\Fe}(T_\\alpha) =\n\\pol_\\foc(T_\\alpha + W)$ is closed at $\\foc$; the points of a par and the\ntests of a tensor are the morphisms that send the tests, or the points,\nof one part into the points, or the tests, of the other, which agree by\ninduction; and the sums of points of the parts of a tensor are, by the\nproof of Proposition~\\ref{proofs:prop:free-bases}, $\\pol_{\\Fe}(T) =\n\\pol_\\foc(T + W)$ for a finite set $T$, hence closed at $\\foc$, and\nlikewise the sums of tests of the parts of a par. At $\\foc_+$ no such $W$\nexists, as $\\foc_+$ accepts $2 \\emptyconf + s$ whenever it accepts\n$\\emptyconf + s$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-067",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.30",
+   "title": "Series without plain terms",
+   "label": "proofs:thm:plain-free",
+   "file": "sections/s5-proofs.tex",
+   "line": 1691,
+   "end_line": 1699,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1593,
+     "end_line": 1647
     }
    ],
    "cites": [
@@ -3527,12 +3852,12 @@
    "id": "LOG-068",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.23",
+   "number": "5.31",
    "title": "Uniform points up to erasure",
    "label": "proofs:cor:erasure",
    "file": "sections/s5-proofs.tex",
-   "line": 1328,
-   "end_line": 1334,
+   "line": 1718,
+   "end_line": 1724,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3541,8 +3866,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 1337,
-     "end_line": 1344
+     "line": 1727,
+     "end_line": 1734
     }
    ],
    "cites": [
@@ -3562,12 +3887,12 @@
    "id": "LOG-069",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.24",
+   "number": "5.32",
    "title": "The wire at $\\foc_+$",
    "label": "proofs:prop:q-plus",
    "file": "sections/s5-proofs.tex",
-   "line": 1360,
-   "end_line": 1365,
+   "line": 1750,
+   "end_line": 1755,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -3576,8 +3901,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 873,
-     "end_line": 944
+     "line": 1649,
+     "end_line": 1720
     }
    ],
    "cites": [
@@ -3588,22 +3913,69 @@
     "thm:closed-wire"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:cor:third-class"
+   ],
    "fingerprint": "fde087bebd6c8cab",
    "proof_fingerprint": "f9599ebd0a915a65",
    "statement": "At $\\foc_+$, with \\tgt\\ types, the uniform points of $\\alpha^* \\tm \\alpha$\nare exactly $w$. So the wire is closed at $\\foc_+$, and with \\intv\\ types\nthe uniform points of every formula at $\\foc_+$ are exactly the series of\nits proof nets.",
    "checks": []
   },
   {
+   "id": "LOG-178",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.33",
+   "title": "Tight types in the third class",
+   "label": "proofs:cor:third-class",
+   "file": "sections/s5-proofs.tex",
+   "line": 1775,
+   "end_line": 1791,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s5-proofs.tex",
+     "line": 1794,
+     "end_line": 1825
+    }
+   ],
+   "cites": [
+    "prop:classes",
+    "proofs:prop:products",
+    "thm:closed-wire",
+    "rem:slack",
+    "prop:absorbed-act",
+    "proofs:prop:empty-focus",
+    "proofs:prop:lowering",
+    "thm:collapse",
+    "thm:plain-terms",
+    "proofs:prop:open-wire",
+    "proofs:prop:q-plus",
+    "proofs:prop:wire"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "rem:slack"
+   ],
+   "fingerprint": "98e4b5974ed60181",
+   "proof_fingerprint": "c8fca28e21cf2e33",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item If \\tgt\\ types characterise the proofs of every formula at a focus\n  $\\foc$, then \\textup{(N1)} the wire is closed at $\\foc$; \\textup{(N2)}\n  $\\foc$ lies in the third class of Proposition~\\ref{prop:classes},\n  neither bounded nor absorbing; and \\textup{(N3)} the equivalent\n  conditions of Proposition~\\ref{proofs:prop:products}(1) hold.\n\\item Let $\\Fpow^\\aug$ accept a scalar $s$ exactly when $\\aug(s) = 2^n$\n  for an integer $n \\ge 0$. Both $\\Fpow^\\aug$ and $\\foc_{\\mathrm b}$ lie in\n  the third class, and at both the wire is not closed, so \\textup{(N1)}\n  fails, and \\tgt\\ types do not characterise the proofs of $\\alpha^* \\tm\n  \\alpha$.\n\\item At $\\foc_+$, \\textup{(N1)}, \\textup{(N2)} and \\textup{(N3)} hold.\n  At $\\Fpow$, \\textup{(N1)} and \\textup{(N2)} hold.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "LOG-070",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.25",
+   "number": "5.34",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 1492,
-   "end_line": 1502,
+   "line": 1946,
+   "end_line": 1956,
    "section": "5.5",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -3612,8 +3984,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 948,
-     "end_line": 990
+     "line": 1724,
+     "end_line": 1766
     }
    ],
    "cites": [
@@ -3635,12 +4007,12 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.26",
+   "number": "5.35",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 1537,
-   "end_line": 1551,
+   "line": 1991,
+   "end_line": 2005,
    "section": "5.5",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -3649,8 +4021,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 992,
-     "end_line": 1013
+     "line": 1768,
+     "end_line": 1789
     }
    ],
    "cites": [
@@ -3670,12 +4042,12 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.27",
+   "number": "5.36",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 1572,
-   "end_line": 1579,
+   "line": 2026,
+   "end_line": 2033,
    "section": "5.5",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -3684,8 +4056,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1015,
-     "end_line": 1033
+     "line": 1791,
+     "end_line": 1809
     }
    ],
    "cites": [
@@ -3707,12 +4079,12 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.28",
+   "number": "5.37",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 1587,
-   "end_line": 1594,
+   "line": 2041,
+   "end_line": 2048,
    "section": "5.5",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -3721,8 +4093,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1035,
-     "end_line": 1087
+     "line": 1811,
+     "end_line": 1863
     }
    ],
    "cites": [
@@ -3743,12 +4115,12 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.29",
+   "number": "5.38",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 1681,
-   "end_line": 1693,
+   "line": 2135,
+   "end_line": 2147,
    "section": "5.5",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -3757,8 +4129,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1227,
-     "end_line": 1249
+     "line": 2003,
+     "end_line": 2025
     }
    ],
    "cites": [
@@ -4057,6 +4429,7 @@
     "decide:app-growth"
    ],
    "cited_by": [
+    "proofs:prop:one-symbol",
     "cor:decide",
     "prop:undecidable"
    ],
@@ -5503,8 +5876,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 426,
-   "end_line": 454,
+   "line": 449,
+   "end_line": 477,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -5544,8 +5917,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 469,
-   "end_line": 491,
+   "line": 492,
+   "end_line": 514,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",

@@ -390,10 +390,35 @@ $[\nil]$; it is neither bounded nor absorbing
 \emptyconf$. So the lossy series $w + \emptyconf$, relabelled, sends $u$
 to the point $u + \emptyconf$ of $A$, and, by transfer
 (Lemma~\ref{lem:transfer}), it sends $\cl\eqto{u}$ into $\cl\eqto{u +
-\emptyconf} \le \cl\eqto{u}$: it is a map $A \to A$. The interpretations
-that Theorem~\ref{thm:collapse} leaves open are those in which both atoms
-are lossy and not degenerate, and in them the scalars still decide one
-family of series.
+\emptyconf} \le \cl\eqto{u}$: it is a map $A \to A$.
+
+At $\Fpow$, which also lies in the third class
+(Proposition~\ref{prop:classes}), a nondegenerate atom can be lossy too,
+now through its tests. Choose distinct ground terms $t_0, t_1, \dots$, let
+$K(i) := 2^{i + 1} - i$, which is positive, and consider the tests
+\begin{leftdisplay}
+&Q_j := j \emptyconf + \sum_{k \ge 0} K(j + k) \, [\sy a^-(t_k)] \qquad
+  (j \ge 0)
+\end{leftdisplay}
+and the \tgt\ type $A_{\mathrm{pow}}$ whose points are $\pol\{Q_j : j \ge
+0\}$. The point $[\sy a^+(t_0)]$ meets $Q_j$ in $(j + K(j)) \emptyconf =
+2^{j + 1} \emptyconf$, from one capping at $t_0$, as two different ground
+terms do not unify; so $A_{\mathrm{pow}}$ has a point and the tests $Q_j$.
+The morphism
+\begin{leftdisplay}
+&f := \emptyconf + \sum_{k \ge 0} [\sy a_1^-(t_k), \sy a_2^+(t_{k + 1})]
+\end{leftdisplay}
+satisfies $Q_j \circ f = Q_{j + 1}$, with $Q_j$ relabelled to $\sy a_2$
+and $Q_{j + 1}$ to $\sy a_1$: the clause $[\sy a_2^-(t_{k + 1})]$ of $Q_j$
+meets the clause of $f$ at $t_k$ and leaves $[\sy a_1^-(t_k)]$, with the
+weight $K(j + 1 + k)$; the clause $[\sy a_2^-(t_0)]$ meets nothing; and
+the clauses without literals add up to $(j + 1) \emptyconf$. So for a
+point $u$ of $A_{\mathrm{pow}}$ the test $Q_j$ meets $f \circ u$ in $Q_{j
++ 1} \circ u$, which $\Fpow$ accepts (Lemma~\ref{lem:transfer}): $f$ is a
+map $A_{\mathrm{pow}} \to A_{\mathrm{pow}}$, and it is lossy. The
+interpretations that Theorem~\ref{thm:collapse} leaves open are those in
+which both atoms are lossy and not degenerate, and in them the scalars
+still decide one family of series.
 
 \begin{lemma}[Shifted identities]\label{proofs:lem:shifted}
 Fix a focus and an interpretation of $\alpha$ and $\beta$ by \tgt\ types
@@ -424,7 +449,118 @@ At $\foc_+$, with $c = n \emptyconf$ for an integer $n \ge 1$, the scalar
 $s + c$ lies in $\foc_+$ for every $s$ in $\foc_+$ other than $[\nil]$.
 So in a \tgt\ interpretation $\pi + n \emptyconf$ is a point of $D^* \tm
 D$ exactly when no test of $D$ meets a sum $u + x + v + y$ in $[\nil]$;
-the condition is the same for every $n \ge 1$.
+the condition is the same for every $n \ge 1$. We call $D$
+\emph{nil-free} in an interpretation when no test of $D$ meets a point of
+$D$ in $[\nil]$. The two conditions agree, and a nil can be traced to the
+one clause that carries it. For a series $e$, let $e^\circ$ be $e$
+without its clauses that have a plain term, and call a closed predicate
+$K$ \emph{twinned} when $e^\circ + \emptyconf$ satisfies $K$ whenever $e$
+does.
+
+\begin{proposition}[Nil-free interpretations]\label{proofs:prop:nil-free}
+At $\foc_+$, interpret $\alpha$ and $\beta$ by the \tgt\ types $A =
+\ival{U}{U}$ and $B = \ival{V}{V}$.
+\begin{enumerate}
+\item A test of $D$ meets some point of $D$ in $[\nil]$ exactly when it
+  meets some sum $u + x + v + y$ in $[\nil]$, for points $u$ of $A$ and
+  $v$ of $B$ and tests $x$ of $A$ and $y$ of $B$. So, for each integer $n
+  \ge 1$, $\pi + n \emptyconf$ is a uniform point of $D^* \tm D$ exactly
+  when $D$ is nil-free in every \tgt\ interpretation.
+\item If two of the four predicates $U$, $\pol(U)$, $V$ and $\pol(V)$ are
+  twinned, then $D$ is nil-free. If no point of $A$ has a clause with a
+  plain term, then $\pol(U)$ is twinned, and if no test of $A$ has one,
+  then $U$ is; likewise for $B$. So $D$ is nil-free when, for each atom,
+  its points or its tests have no clause with a plain term.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{proofs:app-opening}. For~(1), if a test
+$z$ met no sum in $[\nil]$, then $z + \emptyconf$ would be a test, and it
+would meet a point that $z$ meets in $[\nil]$ in $[\nil] + \emptyconf$,
+which $\foc_+$ rejects. For~(2), in a class of interactions with the
+residual $[\nil]$, exactly one instance carries a plain term. Replacing a
+point or a test $e$ of the sum by $e^\circ$ removes exactly the classes
+that $e$ carries, so the total weight that $e$ carries is $1$ if $e^\circ
++ \emptyconf$ satisfies the predicate of $e$; and the four total weights
+add up to at most $1$.
+
+Which series of the family of $\pi$ are uniform points at $\foc_+$? Write
+$\pi = w_1 + w_2 + w_3 + w_4$, where $w_j$ is the wire of $\pi$ that ends
+at the $j$-th leaf of $D$, in the order $\alpha$, $\alpha^*$, $\beta$,
+$\beta^*$, and let $\sy a_1, \dots, \sy a_4$ be the symbols of these
+leaves. One interpretation excludes every other weight on the wires.
+
+\begin{proposition}[Scaled identities at $\foc_+$]\label{proofs:prop:scaled}
+At $\foc_+$, with \tgt\ types, let $\lambda_1, \dots, \lambda_4 \in [0,
+\infty]$ and let $c$ be a scalar. If
+\begin{leftdisplay}
+&\lambda_1 w_1 + \lambda_2 w_2 + \lambda_3 w_3 + \lambda_4 w_4 + c
+\end{leftdisplay}
+is a uniform point of $D^* \tm D$, then $\lambda_1 = \lambda_2 =
+\lambda_3 = \lambda_4 = 1$ and $c = n \emptyconf$ for an integer $n \ge
+0$. Conversely, $\pi$ is a uniform point, and for $n \ge 1$ so is $\pi +
+n \emptyconf$ exactly when $D$ is nil-free in every \tgt\ interpretation.
+\end{proposition}
+% status: by hand, proof in the paper
+
+In particular $\lambda \pi$ is a uniform point only for $\lambda = 1$. The
+proof (Appendix~\ref{proofs:app-opening}) interprets both atoms by the
+\tgt\ type $A_+ := \ival{\cl(G)}{\cl(G)}$, where $G$ is the set of the
+points $[\sy a^+(t)] + n \emptyconf$, for a ground term $t$ and the
+integers $n \ge 0$. A test of $A_+$ meets
+$[\sy a^+(t)]$ in $m \emptyconf$ for an integer $m \ge 1$, as it meets
+$[\sy a^+(t)] + \emptyconf$ as well, and the series
+\begin{leftdisplay}
+&x_k := (1 - \tfrac1k) \emptyconf + \tfrac1k [\sy a^-(t)] \qquad (k \ge
+  1)
+\end{leftdisplay}
+are tests of $A_+$. The two wires $[\sy a_1^-(y), \sy a_2^+(y)] + [\sy
+a_3^-(y), \sy a_4^+(y)]$ form a test of $D$, as they meet $u + x + v + y$
+in $x \circ u + y \circ v$, and so does $[\sy a_2^+(t)] + [\sy
+a_4^+(t)]$. On a
+point of $D$ with $x_k$ at one of its leaves, these two tests see each
+weight $\lambda_j$ in a term $(\lambda - 1)/k$, which must be an integer
+for every $k$.
+
+The interpretations that Theorem~\ref{thm:collapse} leaves open must make
+the type of $D$ itself nondegenerate, and some interpretation does so
+exactly when some atom carries a product on its points and one on its
+tests.
+
+\begin{proposition}[Atoms that carry products]\label{proofs:prop:products}
+Let $\foc$ reject $s_\infty$, consider \tgt\ types, and write $D(A, B)$
+for the type of $D$ when $\alpha$ and $\beta$ stand for $A$ and $B$.
+\begin{enumerate}
+\item The following are equivalent.
+  \begin{enumerate}
+  \item[(i)] $D(A, B)$ is not degenerate for some $A$ and $B$.
+  \item[(ii)] $D(A, A)$ is not degenerate for some $A$.
+  \item[(iii)] Some \tgt\ type $A$ that is not degenerate has maps $m
+    \colon A \tp A \to A$ and $n \colon A^* \tp A^* \to A^*$.
+  \end{enumerate}
+\item If they fail, every series on the interface of $D^* \tm D$ is a
+  uniform point. So \tgt\ types single out the proofs of $D^* \tm D$ only
+  if they hold.
+\item They hold at $\foc_+$. At $\Fpow$, no \tgt\ type that is not
+  degenerate has maps $m$ and $n$ as in~(iii) that are both scalars.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Every focus that is not absorbing rejects $s_\infty$
+(Proposition~\ref{prop:classes}(1)). The words ``not degenerate'' in~(iii)
+are needed: if $A$ has no point, then $A \tp A$ has no point and every
+series is a point of $A^*$, so all morphisms $m$ and $n$ are maps, and
+likewise if $A$ has no test. The proof
+(Appendix~\ref{proofs:app-opening}) passes from a test $z$ of $D(A, A)$ to
+$m$ and $n$ by executing a fixed test of $A$, or a fixed point, at one
+leaf of $z$; conversely, letting the output of $m$ meet that of $n$ gives
+a test of $D(A, A)$, which meets $u + x + u' + x'$ in the outcome of the
+test $n \circ (x + x')$ on the point $m \circ (u + u')$. At $\Fpow$, maps that are scalars would give scalar
+points $p_k$ and tests $q_j$ with $p_{k + 1} = m + 2 p_k$ and $q_{j + 1}
+= n + 2 q_j$, and every sum $p_k + q_j$ would be a power of $2$ times
+$\emptyconf$.
 
 \paragraph{Comparing the kinds.}
 Interval types escape the collapse at $\Fe$ (Theorem~\ref{thm:later}(4)).
@@ -986,7 +1122,12 @@ which gives the double glueing of Hyland and Tan \cite{Tan1997}. For
   collapses again (Theorem~\ref{thm:collapse}).
 \end{itemize}
 So \tgt\ types can characterise the proofs only at a focus of the third
-class, neither bounded nor absorbing, such as $\foc_+$ and $\Fpow$. \Intv\ types escape the collapse: they characterise the proofs at
+class, neither bounded nor absorbing, such as $\foc_+$ and $\Fpow$.
+Within this class they need more: the wire must be closed and the atoms
+must carry products, and at some foci of the class the wire is open
+(Corollary~\ref{proofs:cor:third-class}).
+
+\Intv\ types escape the collapse: they characterise the proofs at
 the bounded focus $\Fe$ (Theorem~\ref{thm:later}(4)), and
 Section~\ref{sec:closed-proofs} finds exactly where. At $\Fone$, \tgt\
 types characterise the proofs of one class of sequents among the series
@@ -1099,6 +1240,106 @@ $2 \emptyconf$, which $\Fpow$ accepts; a point of the closure at $\Fpow$
 meets the two tests in $2^n \emptyconf$ and $2^{n'} \emptyconf$, and $2^n
 + 1 = 2^{n'}$ forces $n = 0$. Part~(3) reads~(1) through the augmentation, which does not see plain
 terms, and (4) is the proof of Proposition~\ref{prop:absorbed-act}.
+
+\paragraph{Which foci close the wire?} Besides an absorbed scalar, a
+scalar $\rho$ can enter $\cl\eqto{w}$ as a product with the wire,
+\begin{leftdisplay}
+&w \rho := \sum_P \rho(P) \, [\sy a_1^-(y), \sy a_2^+(y), P],
+\end{leftdisplay}
+the wire with the plain terms of the configurations $P$ of $\rho$, whose
+variables are renamed apart from $y$; at $\Fone$ the series $w [\nil]$
+lies in $\cl\eqto{w}$ (Proposition~\ref{proofs:prop:wire}(3)). A test
+meets $w \rho$ in $\sum_n A_n \rho^n$, where $A_n$ is the part of its
+outcome on $w$ that comes from the classes with $n$ instances of the wire,
+and scalars are multiplied as in the configuration algebra (the proof of
+the theorem below). At the foci that read one weighted sum of the coefficients of a
+scalar, these products, the absorbed scalars and the multiples $\theta w$
+decide whether the wire is closed. Let $\omega$ give each configuration
+$E$ without literals a weight $\omega(E)$ in $(0, \infty)$, and let
+$\omega(s) := \sum_E s(E) \, \omega(E)$ for a scalar $s$. A focus is
+\emph{determined by $\omega$} when it accepts $s$ exactly when $\omega(s)
+\in J$, for a set $J \subseteq [0, \infty]$; the foci determined by the
+augmentation are those determined by $\omega = 1$. A scalar $\rho$
+\emph{preserves} $\omega$ when
+\begin{leftdisplay}
+&\textstyle\sum_P \rho(P) \, \omega(Q P) = \omega(Q)
+\end{leftdisplay}
+for every configuration $Q$ without literals, where $QP$ is the product of
+the two configurations; $\emptyconf$ does.
+
+\begin{theorem}[Foci determined by a weight]\label{proofs:thm:weight-foci}
+Let $\foc$ be determined by a weight $\omega$, with the set $J$. The wire
+is closed at $\foc$ exactly when the following three hold.
+\begin{enumerate}
+\item $\foc$ absorbs no scalar other than $\zs$; equivalently, no $g \in
+  (0, \infty]$ has $J + g \subseteq J$.
+\item No scalar other than $\emptyconf$ preserves $\omega$.
+\item Some maximal interval contained in $J$ has a positive infimum.
+\end{enumerate}
+If~(1) fails, $w + c$ lies in $\cl\eqto{w}$ for an absorbed scalar $c
+\ne \zs$; if~(2) fails, $w \rho$ does for a scalar $\rho \ne \emptyconf$
+that preserves $\omega$; and if~(3) fails, $\theta w$ does for every
+$\theta \in (0, 1)$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) shows the three failures
+directly. For the converse it follows the proof of
+Proposition~\ref{proofs:prop:wire}(1), with the tests scaled so that the
+wire meets them in scalars of one value $\lambda$ in a maximal interval
+$J_0$ of $J$ with $\inf J_0 > 0$. Along a connected family of such tests,
+the outcomes on a point of $\cl\eqto{w}$ vary continuously in $J$, so
+they stay in $J_0$, and letting $\lambda$ run through $J_0$ squeezes them
+to $\lambda$; the identities that result force the point to be $w$, and
+the identity on plain terms says that a scalar preserves $\omega$.
+
+For instance, let $|E|$ be the length of a configuration $E$ without
+literals, and take $\omega(E) := 1 + |E|$ and $J := \{1\}$. If $\rho$
+preserves $\omega$, then $\sum_P \rho(P) (1 + |Q| + |P|) = 1 + |Q|$ for
+$|Q| = 0$ and $|Q| = 1$, so $\sum_P \rho(P) = 1$ and $\sum_P \rho(P)
+\, |P| = 0$, and $\rho = \emptyconf$; (1) and~(3) are clear. So this
+focus closes the wire. It is bounded, as it accepts $s$ only if $s(E) \le
+1/(1 + |E|)$, and it is not determined by the augmentation, as it accepts
+$\emptyconf$ and rejects $[\nil]$. At $\Fone$, determined by $\omega = 1$
+with $J = \{1\}$, the scalar $[\nil]$ preserves $\omega$, and $w [\nil]$
+is the wire with a plain term of Proposition~\ref{proofs:prop:wire}(3).
+
+Beyond the foci determined by a weight, the absorbed scalars and the
+products $w \rho$ no longer decide. The witness is a focus of the third
+class.
+
+\begin{proposition}[An open wire without absorbed scalars]\label{proofs:prop:open-wire}
+Let $\foc_{\mathrm b}$ accept a scalar $s$ exactly when $s = \lambda
+\emptyconf$ with $1 \le \lambda \le \infty$, or $s = [\nil]$, or
+$s(\emptyconf) = 0$, $s([\nil]) \ge 1$ and $s([\nil, \nil]) > 0$. Then
+$\foc_{\mathrm b}$ accepts $\emptyconf$, absorbs no scalar other than
+$\zs$ and is not bounded, so it lies in the third class of
+Proposition~\ref{prop:classes}; and no product $w \rho$ with a scalar
+$\rho \ne \emptyconf$ lies in $\cl\eqto{w}$. Yet for $0 < \mu < \infty$
+the point
+\begin{leftdisplay}
+&w + \mu w^2, \qquad w^2 := [\sy a_1^-(y), \sy a_2^+(y), \sy a_1^-(y'),
+  \sy a_2^+(y')],
+\end{leftdisplay}
+lies in $\cl\eqto{w}$. So the wire is not closed at $\foc_{\mathrm b}$,
+and neither \intv\ nor \tgt\ types characterise the proofs of $\alpha^*
+\tm \alpha$ there.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) unbundles. Splitting
+each instance of $w^2$ in an interaction of a test $x$ with $w + \mu w^2$
+into two instances of $w$ turns an accepted interaction into accepted
+interactions of $x$ with $w$, and the residual into the product of their
+residuals; and two copies of an accepted interaction of $x$ with $w$,
+joined at one instance of the wire, give one of $x$ with $w + \mu w^2$
+whose residual is the square of the old one. So each of the three
+conditions of $\foc_{\mathrm b}$ passes from $x \circ w$ to $x \circ (w +
+\mu w^2)$. The tests $\sum_P s(P) [\sy a_1^+(y), P] + [\sy a_2^-(y)]$
+meet $w$ in $s$ and $w \rho$ in $s \rho$, and with $s = \emptyconf$ and
+$s = [\nil]$ they reject every $w \rho$ with $\rho \ne \emptyconf$. A
+criterion for every focus must therefore see bundles of wires such as
+$w^2$.
 
 \paragraph{Probes.} Why should the smallest formula decide every formula?
 The proof of Theorem~\ref{thm:later}(3) asks of each atom that its points
@@ -1286,7 +1527,156 @@ proofs as well. At $\Ffin$, $\FGoI$, $\Fset$ and $\Fone$ the wire is not
 closed (Proposition~\ref{proofs:prop:wire}(3) and~(4)): the uniform points
 $w + \emptyconf$ of Proposition~\ref{prop:beyond-linkings} and the wire
 with a plain term of Theorem~\ref{thm:plain-terms} lie in its closure. At
-$\Fone$ the plain terms are the only obstruction.
+$\Fone$ the plain terms are the only obstruction. \Intv\ types
+characterise the proofs at the bounded focus determined by the weight $1 +
+|E|$ with $J = \{1\}$ (Theorem~\ref{proofs:thm:weight-foci}), and not at
+$\foc_{\mathrm b}$ (Proposition~\ref{proofs:prop:open-wire}).
+
+\paragraph{Finite bases.} Where the wire is closed, how many tests do the
+\intv\ types of these interpretations need? A closed predicate $U$ on the
+points of an interface is \emph{finitely based} when $U = \pol(X)$ for a
+finite set $X$ of tests, and \emph{finitely generated} when $U = \cl(G)$
+for a finite set $G$ of points; the least number of tests in such an $X$
+is the \emph{test number} of $U$ (\compIV, Definition ``Test bases'').
+Tests are not probes: the probes of Lemma~\ref{proofs:lem:cut-out} for
+its sixth predicate have infinitely many clauses, while seven tests with
+at most four clauses each have it as their polar.
+
+\begin{proposition}[Finite tests on one symbol]\label{proofs:prop:one-symbol}
+At $\Fe$, on the points of $\{\sy a\}$ with the sign $+$:
+\begin{enumerate}
+\item For $0 < p < \frac13$, the two tests
+  \begin{leftdisplay}
+  &x_1 := (1 - p) \emptyconf + p \, [\sy a^-(y_1), \sy a^-(y_2), \sy
+    a^-(y_3)],\\
+  &x_2 := \tfrac12 [\sy a^-(c_0)] + \tfrac12 [\sy a^-(c_1)]
+  \end{leftdisplay}
+  have the polar $\eqto{[\sy a^+(y)]}$, and no single test has it. So the
+  test number of $\eqto{[\sy a^+(y)]}$ is $2$.
+\item Let $E_3 := \{(c_1, c_0), (c_0, c_1), (c_1, c_1)\}$, and for
+  $\theta, \mu_0, \mu_1, \kappa \ge 0$ with $(\theta + \mu_0)(\theta +
+  \mu_1) \le 1$ let
+  \begin{leftdisplay}
+  T(\theta, \mu_0, \mu_1, \kappa) := {}&\bigl(1 - (\theta + \mu_0)(\theta
+    + \mu_1)\bigr) \emptyconf + \theta [\sy a^-(y)]\\
+  &+ \mu_0 [\sy a^-(c_0)] + \mu_1 [\sy a^-(c_1)] + \kappa
+    \textstyle\sum_{e \in E_3} [\sy a^-(e)].
+  \end{leftdisplay}
+  The seven tests $T(\theta, \mu_0, \mu_1, \kappa)$ at the points $(1, 0,
+  0, 0)$, $(\frac12, 0, 0, 0)$, $(\frac14, 0, 0, 0)$, $(0, 1, 1, 0)$, $(0,
+  1, 0, 0)$, $(0, 0, 1, 0)$ and $(1, 0, 0, 1)$ have at most four clauses
+  each, and their polar is the sixth predicate $\eqto{[\sy a^+(c_0), \sy a^+(c_1)]}$ of
+  Lemma~\ref{proofs:lem:cut-out}.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+In the proof (Appendix~\ref{proofs:app-closed-wire}), three copies of a
+clause with $l \ge 2$ literals of a point $r$ that passes $x_1$ form, with
+$l$ copies of the clause of three literals of $x_1$, a complete bipartite
+interaction of cycle rank $2l - 2 \ge 2$, so the outcome would be infinite
+(Theorem~\ref{thm:growth}(1)). So $r = \delta \emptyconf + \sum_s \rho_s
+[\sy a^+(s)]$, and the two outcomes read $\delta + p S^3 = p$ and $\delta
++ A = 1$, where $S$ is the total weight of the literals and $A \le S$
+counts each literal with the share of $c_0$ and $c_1$ that unify with its
+argument, so that $A = S$ only when all arguments are variables; then $1 - S \le \delta \le 3 p (1 - S)$ forces
+$S = 1$ and $r = [\sy a^+(y)]$. A single test $x$ that $[\sy a^+(y)]$
+passes meets $\lambda [\sy a^+(y)]$ in $f(\lambda) \emptyconf$ for a power
+series $f$ with $f(1) = 1$, so it passes $\lambda [\sy a^+(y)] + (1 -
+f(\lambda)) \emptyconf$ for $\lambda < 1$. In~(2), the tests with $\mu_0 =
+\mu_1 = \kappa = 0$ leave clauses of two literals without plain terms,
+and the outcome of $T$ on such a clause is a quadratic form in the four
+parameters, of which the other four tests determine the coefficients
+needed to single out $[\sy a^+(c_0), \sy a^+(c_1)]$.
+
+In the free interpretation every formula has finitely based types, and
+its points can be described exactly. Let $F$ be a formula. For a
+partition $\pi$ of its leaves and a switching $S$, let $B(S, \pi)$ be the
+graph with a vertex for each block of $S$ and each block of $\pi$, and an
+edge for each leaf, which joins the two blocks that contain it. We call
+$\pi$ a \emph{net partition} of $F$ when $B(S, \pi)$ is a tree for every
+switching $S$. A linking, read as a partition into pairs, is a net
+partition exactly when it is a proof net: $B(S, \pi)$ arises from a
+switching graph by contracting each component of the switched syntax
+tree, itself a tree, to one vertex and by putting a vertex on each pair,
+and neither step changes whether a graph is a tree. But the blocks of a
+net partition may have any size and may join leaves of different atoms.
+For a block $J$ of $\pi$ and a partition $P$ of $J$, let $E_{J, P}$ be the
+clause with one literal at each leaf $i$ of $J$, with the symbol $\sy a_i$
+and the sign of the leaf, whose arguments are variables, equal exactly for
+the leaves in one class of $P$. A \emph{mixture} over $\pi$ is a sum
+\begin{leftdisplay}
+&\textstyle\sum_J \sum_P \mu_J(P) \, E_{J, P}, \qquad \mu_J(P) \ge 0,
+  \quad \sum_P \mu_J(P) = 1 \text{ for each block } J,
+\end{leftdisplay}
+and $p^=_\pi$ and $p^{\ne}_\pi$ are the mixtures that give every block the
+partition with one class, and the partition into single leaves.
+
+\begin{proposition}[Finite bases in the free interpretation]\label{proofs:prop:free-bases}
+At $\Fe$, interpret each atom $\alpha$ by the \intv\ type $(\{\sy a\},
+\eqto{[\sy a^+(y)]}, \eqto{[\sy a^-(y)]})$, and let a formula $F$ stand
+for the type $(R_F, U_F, X_F)$.
+\begin{enumerate}
+\item $U_F$ is satisfied exactly by the mixtures over the net partitions
+  of $F$.
+\item $U_F = \cl(P_F)$, where $P_F$ is the finite set of the points
+  $p^=_\pi$ and $p^{\ne}_\pi$ for the net partitions $\pi$ of $F$. And $U_F
+  = \pol(T_F)$ for the finite sets of tests given by $T_\alpha :=
+  \{x_1, x_2\}$ of Proposition~\ref{proofs:prop:one-symbol}, relabelled
+  (with the signs exchanged at a leaf $\alpha^*$), and
+  \begin{leftdisplay}
+  &T_{A \tp C} := T_A \cup T_C \cup \{y_S\}, \qquad T_{A \tm C} := (T_A +
+    P_{C^*}) \cup (P_{A^*} + T_C),
+  \end{leftdisplay}
+  where $y_S$ is the sum of the block tests of one switching $S$ of $A
+  \tp C$ in the free interpretation, the points of $A^*$ and of $C^*$ are
+  read as tests of $A$ and of $C$, and $T + P$ is the set of the sums $t +
+  p$.
+\item Read as points of $F^*$, the tests that satisfy $X_F$ are those
+  that satisfy $U_{F^*}$. So $U_F$, $X_F$, $\pol(X_F)$ and $\pol(U_F)$
+  are finitely based and finitely generated.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+For $(\alpha \tp \beta) \tm \gamma$, the points are the polar of $9$
+tests and the tests the polar of $7$ points; in general $|T_{A \tp C}| =
+|T_A| + |T_C| + 1$ and $|T_{A \tm C}| = |T_A| \, |P_{C^*}| + |P_{A^*}| \,
+|T_C|$, with $|T_\alpha| = 2$ and $|P_\alpha| = 1$. The proof
+(Appendix~\ref{proofs:app-closed-wire}) is an induction on $F$. A test
+that passes $p^=_\pi$ and $p^{\ne}_\pi$ passes every mixture over $\pi$,
+as the patterns of variables that keep an interaction solvable are closed
+under splitting a class. At a tensor, $y_S$ meets a sum of mixtures
+through interactions that cover the tree $B(S, \pi)$, and a connected
+cover of a finite tree is a copy of it; so the sums are closed. At a par,
+cutting a net partition of $A \tm C$ against one of $A^*$ along the leaves
+of $A$ gives a net partition of $C$, which describes the outcomes; and
+Lemma~\ref{lem:closed-block-tests} with the steps (a) to~(c) of the proof
+of Theorem~\ref{thm:later}(3) gives the converse. So the points of a
+formula in the free interpretation are far more than the series of its
+proof nets, which is why the steps (d) and~(e) need other interpretations.
+
+\begin{remark}[Finite bases at $\Fpow$]\label{proofs:rem:pow-bases}
+Let $\foc$ accept $\emptyconf$, and let $W$ be a finite set of scalars
+such that $o + s$ is accepted for every $s$ in $W$ exactly when $o =
+\emptyconf$; at $\Fpow$, $W = \{\zs, \emptyconf\}$, as $2^n + 1$ is a power
+of $2$ only for $n = 0$. Then in the free interpretation every formula has
+the same predicates at $\foc$ as at $\Fe$, and the sums $x + s$ of the
+tests $x$ of a basis at $\Fe$ and the scalars $s$ in $W$ form a basis at
+$\foc$. Indeed, as $(x + s) \circ u = x \circ u + s$, $\pol_\foc(X + W) =
+\pol_{\Fe}(X)$ for every set $X$ of tests. By induction on the formula,
+the predicate $\eqto{[\sy a^+(y)]} = \pol_{\Fe}(T_\alpha) =
+\pol_\foc(T_\alpha + W)$ is closed at $\foc$; the points of a par and the
+tests of a tensor are the morphisms that send the tests, or the points,
+of one part into the points, or the tests, of the other, which agree by
+induction; and the sums of points of the parts of a tensor are, by the
+proof of Proposition~\ref{proofs:prop:free-bases}, $\pol_{\Fe}(T) =
+\pol_\foc(T + W)$ for a finite set $T$, hence closed at $\foc$, and
+likewise the sums of tests of the parts of a par. At $\foc_+$ no such $W$
+exists, as $\foc_+$ accepts $2 \emptyconf + s$ whenever it accepts
+$\emptyconf + s$.
+\end{remark}
+% status: by hand, proof in the paper
 
 \paragraph{Series without plain terms.} The \emph{erasure} $\er(\sigma)$
 of a series $\sigma$ removes the plain terms of each clause and adds the
@@ -1376,9 +1766,73 @@ a_2^+(t)]$. The type generated by $\frac12 [\sy a^+(t)] + \frac12
 \emptyconf$, with the test $[\sy a^-(t)]$, then forces each clause of $f$
 that fits $t$ to have one literal on $\sy a_1$, as $\foc_+$ accepts $\lambda \emptyconf$
 only for the integers $\lambda \ge 1$; and the type generated by $[\sy
-a^+(y)]$, with the test $[\sy a^-(y), \nil]$, forces the weights of $f$ to add up to $1$. Whether
-\tgt\ types characterise the proofs of every formula at $\Fpow$ or at
-$\foc_+$ is open (Section~\ref{sec:open}).
+a^+(y)]$, with the test $[\sy a^-(y), \nil]$, forces the weights of $f$ to add up to $1$.
+
+Together with Proposition~\ref{proofs:prop:products}, this paragraph has
+met three conditions that \tgt\ types need, and the third class does not
+ensure them.
+
+\begin{corollary}[Tight types in the third class]\label{proofs:cor:third-class}
+\leavevmode
+\begin{enumerate}
+\item If \tgt\ types characterise the proofs of every formula at a focus
+  $\foc$, then \textup{(N1)} the wire is closed at $\foc$; \textup{(N2)}
+  $\foc$ lies in the third class of Proposition~\ref{prop:classes},
+  neither bounded nor absorbing; and \textup{(N3)} the equivalent
+  conditions of Proposition~\ref{proofs:prop:products}(1) hold.
+\item Let $\Fpow^\aug$ accept a scalar $s$ exactly when $\aug(s) = 2^n$
+  for an integer $n \ge 0$. Both $\Fpow^\aug$ and $\foc_{\mathrm b}$ lie in
+  the third class, and at both the wire is not closed, so \textup{(N1)}
+  fails, and \tgt\ types do not characterise the proofs of $\alpha^* \tm
+  \alpha$.
+\item At $\foc_+$, \textup{(N1)}, \textup{(N2)} and \textup{(N3)} hold.
+  At $\Fpow$, \textup{(N1)} and \textup{(N2)} hold.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Theorem~\ref{thm:closed-wire}, (v) $\Rightarrow$ (iii), holds at
+every focus, and gives~(N1). The foci outside the third class are
+excluded by the results that Remark~\ref{rem:slack} lists: an absorbing
+focus by Proposition~\ref{prop:absorbed-act}, the empty focus by
+Proposition~\ref{proofs:prop:empty-focus}, the focus $\eqto{\zs}$ by
+Proposition~\ref{proofs:prop:lowering}, and a bounded focus that accepts a
+scalar other than $\zs$, which absorbs only $\zs$, by
+Theorem~\ref{thm:collapse}(2); this gives~(N2). A focus that is not
+absorbing rejects $s_\infty$ (Proposition~\ref{prop:classes}(1)), so
+Proposition~\ref{proofs:prop:products}(2) gives~(N3).
+
+(2) $\Fpow^\aug$ accepts $2^n \emptyconf$ for every $n$, so it is not
+bounded. If it absorbed a scalar $c \ne \zs$, then $2^n + \aug(c)$ would be
+a power of $2$ for every $n$; this fails for $\aug(c) = \infty$, and for
+$0 < \aug(c) < \infty$ at an $n$ with $2^n > \aug(c)$, as $2^n + \aug(c)$
+then lies strictly between $2^n$ and $2^{n + 1}$. So $\Fpow^\aug$ lies in
+the third class. It is determined by the augmentation, so the proof of
+Theorem~\ref{thm:plain-terms} shows that the wire with a plain term passes
+every test that $w$ passes: it lies in $\cl\eqto{w}$, and it is not $w$.
+By that theorem it is a uniform point of $\alpha^* \tm \alpha$ for \tgt\
+types. At $\foc_{\mathrm b}$,
+Proposition~\ref{proofs:prop:open-wire} gives the class and the open
+wire, and Theorem~\ref{thm:closed-wire}, (v) $\Rightarrow$ (iii), shows
+that \tgt\ types fail on $\alpha^* \tm \alpha$.
+
+(3) At $\foc_+$, (N1) is Proposition~\ref{proofs:prop:q-plus}, (N2) is
+Proposition~\ref{prop:classes}(3), and (N3) is
+Proposition~\ref{proofs:prop:products}(3). At $\Fpow$, (N1) is
+Proposition~\ref{proofs:prop:wire}(2), and (N2) is
+Proposition~\ref{prop:classes}(3).
+\end{proof}
+
+At $\foc_+$ the question for $D^* \tm D$ is then the one that
+Propositions~\ref{proofs:prop:nil-free} and~\ref{proofs:prop:scaled}
+leave: among the series $\lambda_1 w_1 + \dots + \lambda_4 w_4 + c$ only
+$\pi$ and $\pi + n \emptyconf$ remain, the latter exactly when $D$ is
+nil-free in every interpretation. At $\Fpow$ it is whether some atom
+carries products on its points and on its tests. Whether \tgt\ types
+characterise the proofs of every formula at $\Fpow$ or at $\foc_+$, and
+whether (N1) to~(N3) suffice for this at every focus, is open
+(Section~\ref{sec:open}).
 
 \paragraph{What each kind recovers.}\label{sec:recovers}
 Table~\ref{tab:recovers} reads the results of this section at the five

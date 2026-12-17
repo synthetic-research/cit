@@ -406,3 +406,30 @@ label = "copying:prop-cfg-lafont"
 
 [LOG-134]
 label = "copying:prop-infinite"
+
+[LOG-170]
+label = "proofs:prop:nil-free"
+
+[LOG-171]
+label = "proofs:prop:scaled"
+
+[LOG-172]
+label = "proofs:prop:products"
+
+[LOG-173]
+label = "proofs:thm:weight-foci"
+
+[LOG-174]
+label = "proofs:prop:open-wire"
+
+[LOG-175]
+label = "proofs:prop:one-symbol"
+
+[LOG-176]
+label = "proofs:prop:free-bases"
+
+[LOG-177]
+label = "proofs:rem:pow-bases"
+
+[LOG-178]
+label = "proofs:cor:third-class"

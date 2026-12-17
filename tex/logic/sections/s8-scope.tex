@@ -292,38 +292,61 @@ Each problem is a question, followed by what is known about it.
 
 \paragraph{Tight types in the third class.}
 At which foci do \tgt\ types characterise the proofs of unit-free
-multiplicative linear logic? Only at a focus of the third class, neither
-bounded nor absorbing (Remark~\ref{rem:slack}), at which the wire is
-closed (Theorem~\ref{thm:closed-wire}, (v) $\Rightarrow$ (iii)); $\Fpow$
-and $\foc_+$ are such foci (Propositions~\ref{proofs:prop:wire}(2)
-and~\ref{proofs:prop:q-plus}). At such a focus, if it accepts a scalar
-other than $\zs$, as these two do, an interpretation that excludes some
-series from the type of $D^* \tm D$ has both atoms lossy and not
-degenerate (Theorem~\ref{thm:collapse}(1)). At $\foc_+$ the question is
-open for $D^* \tm D$. Let $\pi$ be the series of the proof net of $D^*
-\tm D$ that pairs each leaf of $D^*$ with the leaf of $D$ that it
-dualises, and call $D$ \emph{nil-free} in an interpretation when no test
-of $D$ meets a point of $D$ in $[\nil]$. For each integer $n \ge 1$, the
-series $\pi + n \emptyconf$ is a uniform point exactly when $D$ is
-nil-free in every \tgt\ interpretation (Lemma~\ref{proofs:lem:shifted}
-and the remark after it). Is it? This decides the family $\pi + n
-\emptyconf$ only: whether $\lambda \pi$ is a uniform point for some
-$\lambda \ne 1$ is a separate open question.
+multiplicative linear logic? Only at foci of the third class at which the
+wire is closed and some atom carries products, (N1) to~(N3) of
+Corollary~\ref{proofs:cor:third-class}; and at such a focus an
+interpretation that excludes some series from the type of $D^* \tm D$ has
+both atoms lossy and not degenerate (Theorem~\ref{thm:collapse}(1)). Not
+every focus of the class will do: at $\foc_{\mathrm b}$ and at
+$\Fpow^\aug$ the wire is open. $\foc_+$ meets the three conditions, and
+$\Fpow$ meets (N1) and~(N2). What remains open is the following.
+\begin{itemize}
+\item At $\foc_+$, which series are uniform points of $D^* \tm D$? Among
+  the series $\lambda_1 w_1 + \dots + \lambda_4 w_4 + c$ only $\pi$ and
+  the series $\pi + n \emptyconf$ can be, and $\pi + n \emptyconf$ is one
+  exactly when $D$ is nil-free in every \tgt\ interpretation
+  (Propositions~\ref{proofs:prop:nil-free} and~\ref{proofs:prop:scaled}).
+  $D$ is nil-free when two of the four predicates $U$, $\pol(U)$, $V$ and
+  $\pol(V)$ are twinned. Is it nil-free also when three of them are not?
+\item At $\Fpow$, does some \tgt\ type that is not degenerate have maps $m$
+  and $n$ as in Proposition~\ref{proofs:prop:products}(1)(iii), which
+  cannot both be scalars?
+\item Do \tgt\ types characterise the proofs of every formula at $\foc_+$,
+  or at $\Fpow$? Do (N1) to~(N3) suffice at every focus?
+\item Do they characterise the proofs at the record foci over sets of
+  weights other than $\{1\}$?
+\end{itemize}
 
 \paragraph{The closed wire.}
-Which foci close the wire? Among the five foci only $\Fe$
-(Proposition~\ref{proofs:prop:wire}); also $\Fpow$ and $\foc_+$; and at
-$\Fone$ it is closed among the series without plain terms. The next test
-cases are other bounded foci that, like $\Fe$, are not determined by the
-augmentation. Is
-every predicate that is closed at $\Fe$ cut out by probes? The predicates
-of Lemma~\ref{proofs:lem:cut-out} are; a test case is the closure of the
-predicate satisfied by the single point $[\sy a^+(y), \sy a^+(y)]$, whose
-two literals share their variable. Where the wire is closed, are the
-\intv\ types of the interpretations of Theorem~\ref{thm:closed-wire}
-finitely based, that is, are their ends the polars of finitely many
-tests? Five of the six predicates of Lemma~\ref{proofs:lem:cut-out} are
-cut out by finitely many probes with finitely many clauses.
+Which foci close the wire? Among the five foci only $\Fe$, and also
+$\Fpow$ and $\foc_+$ (Propositions~\ref{proofs:prop:wire}
+and~\ref{proofs:prop:q-plus}); at $\Fone$ it is closed among the series
+without plain terms. At the foci determined by a weight, three
+obstructions decide: the absorbed scalars, the products $w \rho$ and the
+multiples $\theta w$ (Theorem~\ref{proofs:thm:weight-foci}); so the
+bounded focus determined by the weight $1 + |E|$ with $J = \{1\}$ closes
+the wire. At other foci they do not decide: at $\foc_{\mathrm b}$ the
+bundle $w + \mu w^2$ lies in the closure of the wire, and no absorbed
+scalar or product does (Proposition~\ref{proofs:prop:open-wire}). Which
+criterion decides at every focus? It must see bundles of wires.
+
+Is every predicate that is closed at $\Fe$ cut out by probes? The
+predicates of Lemma~\ref{proofs:lem:cut-out} are; a test case is the
+closure of the predicate satisfied by the single point $[\sy a^+(y), \sy
+a^+(y)]$, whose two literals share their variable. Finite bases are known
+in part. In the free interpretation the \intv\ types of every formula are
+finitely based and finitely generated, at $\Fe$ and at $\Fpow$
+(Proposition~\ref{proofs:prop:free-bases} and
+Remark~\ref{proofs:rem:pow-bases}). The first predicate of
+Lemma~\ref{proofs:lem:cut-out} has the test number $2$, and the sixth,
+which the probes cut out only with infinitely many clauses, is the polar
+of seven tests with at most four clauses each
+(Proposition~\ref{proofs:prop:one-symbol}). Open are finite bases at
+$\foc_+$, where no finite set of scalars reduces the question to $\Fe$,
+and in the other interpretations of Theorem~\ref{thm:closed-wire}; the
+test numbers of the other predicates of Lemma~\ref{proofs:lem:cut-out};
+and whether the bases of Proposition~\ref{proofs:prop:free-bases} are the
+smallest.
 
 \paragraph{Finite tests for \tgt\ types.}
 When are the points $U$ of a \tgt\ type $\ival{U}{U}$ the polar $\pol(X)$

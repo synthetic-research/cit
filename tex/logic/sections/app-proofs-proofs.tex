@@ -50,9 +50,9 @@ that of a mix net if $\foc$ accepts sums, is a uniform point for \intv\
 types, and hence, by Proposition~\ref{prop:uniform}(2), for \tgt\ types.
 \qed
 
-\subsubsection{The collapse theorem and the half maps}\label{proofs:app-opening}
+\subsubsection{The collapse theorem, what it leaves open, and the half maps}\label{proofs:app-opening}
 
-Both proofs use the scalar facts of Lemma~\ref{interfaces:lem-scalars}: for
+The proofs of this part use the scalar facts of Lemma~\ref{interfaces:lem-scalars}: for
 a morphism $f$, a point $u$, a test $x$ and a scalar $s$,
 \begin{leftdisplay}
 &f \circ (u + s) = f \circ u + s, \qquad x \circ (u + s) = x \circ u + s,
@@ -145,6 +145,254 @@ least $n \, c(E)$, and at most $M_E < \infty$, for every $n$; so $c(E) =
 0$, and $c = \zs$. So every \tgt\ type with a point and a test is
 lossless, and in every interpretation by \tgt\ types both atoms are
 degenerate or lossless; (1) applies to each. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:nil-free}.}
+As in the proof of Lemma~\ref{proofs:lem:shifted}, the points of $D$ are
+the closure of the sums $g = u + x + v + y$, and its tests are their
+polar, as $D$ is \tgt; so a series is a test of $D$ exactly when it meets
+every sum in a scalar that $\foc_+$ accepts (Lemma~\ref{lem:polars}(2)).
+
+(1) The sums are points of $D$, so one direction is clear. Let a test $z$
+meet no sum in $[\nil]$. Then it meets each sum $g$ in $n_g \emptyconf$
+for an integer $n_g \ge 1$, and $z + \emptyconf$ meets $g$ in $(n_g + 1)
+\emptyconf$, which $\foc_+$ accepts; so $z + \emptyconf$ is a test of
+$D$. For every point $p$ of $D$, $\foc_+$ then accepts $(z + \emptyconf)
+\circ p = z \circ p + \emptyconf$, so $z \circ p \ne [\nil]$. By
+Lemma~\ref{proofs:lem:shifted} and the remark after it, $\pi + n
+\emptyconf$ is a point of $D^* \tm D$ in a \tgt\ interpretation exactly
+when no test of $D$ meets a sum in $[\nil]$, that is, by what we have
+shown, when $D$ is nil-free.
+
+(2) Let $z$ be a test of $D$ and $g = u + x + v + y$ a sum with $z \circ g
+= [\nil]$, and compute $z \circ g$ with the programme of the clauses of
+$z$, $u$, $x$, $v$ and $y$, kept apart (rule~(X1)). Every class of
+accepted interactions has the residual $[\nil]$, as the weights are
+positive and add up to the one clause $[\nil]$ of weight $1$. The
+interactions are complete, and every literal of the five series lies on
+the interface of $D$, so the residual of an interaction consists of the
+plain terms of its instances, under a unifier. So in each class exactly
+one instance has a plain term, and it has exactly one; the class is
+\emph{carried} by the one of $z$, $u$, $x$, $v$ and $y$ of which this
+instance is a clause. Let $N_e$ be the total weight of the classes carried
+by $e$; then $N_u + N_x + N_v + N_y \le 1$.
+
+Let $U$ be twinned. Then $u^\circ + \emptyconf$ is a point of $A$, and
+$z$ meets the sum $u^\circ + \emptyconf + x + v + y$ in $z \circ (u^\circ
++ x + v + y) + \emptyconf$. The programme of $z + u^\circ + x + v + y$ is
+the one above without the clauses of $u$ that have a plain term, and its
+interactions, classes and automorphisms are those of the old programme
+that use none of these clauses. A class carried by $u$ uses such a clause
+at its carrier, and a class not carried by $u$ uses none, as only its
+carrier has a plain term. So $z \circ (u^\circ + x + v + y) = (1 - N_u)
+[\nil]$, and $\foc_+$ accepts $(1 - N_u) [\nil] + \emptyconf$ only if $N_u
+= 1$. In the same way $N_x = 1$ if $\pol(U)$ is twinned, $N_v = 1$ if $V$
+is, and $N_y = 1$ if $\pol(V)$ is. As the four weights add up to at most
+$1$, at most one of the four predicates is twinned when some test meets
+some sum in $[\nil]$. So if two are twinned, no test meets a sum in
+$[\nil]$, and $D$ is nil-free by~(1).
+
+Let no point of $A$ have a clause with a plain term, and let $x$ satisfy
+$\pol(U)$ and $u$ satisfy $U$. The classes of $x + u$ that use no clause
+of $x$ with a plain term are those of $x^\circ + u$, and their residuals
+have no plain term; so $x^\circ \circ u = \mu \emptyconf$ for some $\mu
+\in [0, \infty]$, while every other class of $x + u$ has a plain term in
+its residual. As $\foc_+$ accepts $x \circ u$, either $x \circ u = n
+\emptyconf$ for an integer $n \ge 1$, and then there is no other class and
+$\mu = n$; or $x \circ u = [\nil]$, and then $\mu = 0$. Either way $(x^\circ
++ \emptyconf) \circ u = (\mu + 1) \emptyconf$ is accepted, so $x^\circ +
+\emptyconf$ satisfies $\pol(U)$, and $\pol(U)$ is twinned. If no test of
+$A$ has a clause with a plain term, the same argument, with the roles of
+$u$ and $x$ exchanged, shows that $u^\circ + \emptyconf$ passes every test
+of $A$; so it satisfies $\pol(\pol(U)) = U$, and $U$ is twinned. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:scaled}.}
+The series $\pi$ is the series of the proof net of $D^* \tm D$, so it is a
+uniform point (Lemma~\ref{lem:nets-uniform}); the claim on $\pi + n
+\emptyconf$ is Proposition~\ref{proofs:prop:nil-free}(1). Now let $\sigma
+:= \lambda_1 w_1 + \dots + \lambda_4 w_4 + c$ be a uniform point. Fix a
+ground term $t$, let $G$ be the set of the points $[\sy a^+(t)] + n
+\emptyconf$ of $\{\sy a\}$, for the integers $n \ge 0$, and interpret both
+atoms by $A_+ = \ival{\cl(G)}{\cl(G)}$, whose tests are those that satisfy
+$\pol(G)$, relabelled to the leaves of $D$.
+
+\emph{Step 1 (the atom).} A test $x$ of $A_+$ meets $[\sy a^+(t)] + n
+\emptyconf$ in $x \circ [\sy a^+(t)] + n \emptyconf$, which $\foc_+$
+accepts for $n = 0$ and for $n = 1$; so $x \circ [\sy a^+(t)] = m
+\emptyconf$ for an integer $m \ge 1$. Then $x + \emptyconf$ meets the
+points in $G$ in accepted scalars, so it is a test, and for every point
+$u$ of $A_+$ both $x \circ u$ and $x \circ u + \emptyconf$ are accepted;
+so $x \circ u = m' \emptyconf$ for an integer $m' \ge 1$. The scalar
+$\emptyconf$, read as a test, meets $[\sy a^+(t)] + n \emptyconf$ in $(n +
+1) \emptyconf$, so it is a test; it meets a point $u$ in $\lfree(u) +
+\emptyconf$, which is accepted and contains $\emptyconf$, so $\lfree(u) =
+\ell \emptyconf$ for an integer $\ell \ge 0$. Finally $x_k$ meets $[\sy
+a^+(t)] + n \emptyconf$ in $(1 - \frac1k) \emptyconf + \frac1k \emptyconf
++ n \emptyconf$, from one capping (Lemma~\ref{lem:stars}), so $x_k$ is a
+test for each $k \ge 1$, and $x_1 = [\sy a^-(t)]$.
+
+\emph{Step 2 (two tests of $D$).} Let
+\begin{leftdisplay}
+&z_1 := [\sy a_1^-(y), \sy a_2^+(y)] + [\sy a_3^-(y), \sy a_4^+(y)],
+  \qquad z_2 := [\sy a_2^+(t)] + [\sy a_4^+(t)],
+\end{leftdisplay}
+and let $u'$, $x'$, $v'$ and $y'$ be series on the leaves $1$ to $4$ of
+$D$, with the signs of the points of $D$ there, and $s$ a scalar. By
+independent parts (rule~(X3)), as each wire of $z_1$ is the identity of
+$\{\sy a\}$, relabelled, and as the clauses of $u'$ and $v'$ with literals
+have no partner in $z_2$,
+\begin{leftdisplay}
+z_1 \circ (u' + x' + v' + y' + s) &= x' \circ u' + y' \circ v' + s,\\
+z_2 \circ (u' + x' + v' + y' + s) &= \lfree(u') + \lfree(v') + x' \circ
+  [\sy a^+(t)] + y' \circ [\sy a^+(t)] + s,
+\end{leftdisplay}
+where $x' \circ u'$ and the others are computed after relabelling to $\{\sy
+a\}$. For a sum $u + x + v + y$ of points and tests of $A_+$, Step~1 makes
+both values positive integers times $\emptyconf$, which $\foc_+$ accepts;
+so $z_1$ and $z_2$ are tests of $D$.
+
+\emph{Step 3 (two points of $D$ and their images).} For $k \ge 1$, the
+sums
+\begin{leftdisplay}
+P_k &:= [\sy a_1^+(t)] + x_k + [\sy a_3^+(t)] + [\sy a_4^-(t)],\\
+P'_k &:= [\sy a_1^+(t)] + [\sy a_2^-(t)] + [\sy a_3^+(t)] + x_k,
+\end{leftdisplay}
+with $x_k$ relabelled to the leaf $2$ and to the leaf $4$, are points of
+$D$. As $\sigma$ is a map $D \to D$ (Theorem~\ref{thm:interval-formulas}(2)),
+$\sigma \circ P_k$ and $\sigma \circ P'_k$ are points of $D$. By
+Lemma~\ref{lem:stars} and independent parts, $\lambda_j w_j$ caps the one
+literal of a clause at the leaf $j$ and moves it to the other side, with
+the factor $\lambda_j$, and the clauses without literals stay; so, read on
+the leaves of $D$,
+\begin{leftdisplay}
+\sigma \circ P_k &= \lambda_1 [\sy a_1^+(t)] + \tfrac{\lambda_2}k [\sy
+  a_2^-(t)] + \lambda_3 [\sy a_3^+(t)] + \lambda_4 [\sy a_4^-(t)] + (1 -
+  \tfrac1k) \emptyconf + c,
+\end{leftdisplay}
+and $\sigma \circ P'_k$ is the same with $\lambda_2$ and $\frac{\lambda_4}k$
+in place of $\frac{\lambda_2}k$ and $\lambda_4$. By Step~2, $\foc_+$
+accepts, for every $k \ge 1$, the four scalars
+\begin{leftdisplay}
+z_2 \circ \sigma \circ P_k &= \bigl(1 - \tfrac1k + \tfrac{\lambda_2}k +
+  \lambda_4\bigr) \emptyconf + c,\\
+z_2 \circ \sigma \circ P'_k &= \bigl(1 - \tfrac1k + \lambda_2 +
+  \tfrac{\lambda_4}k\bigr) \emptyconf + c,\\
+z_1 \circ \sigma \circ P_k &= \bigl(1 - \tfrac1k + \tfrac{\lambda_1
+  \lambda_2}k + \lambda_3 \lambda_4\bigr) \emptyconf + c,\\
+z_1 \circ \sigma \circ P'_k &= \bigl(1 - \tfrac1k + \lambda_1 \lambda_2 +
+  \tfrac{\lambda_3 \lambda_4}k\bigr) \emptyconf + c.
+\end{leftdisplay}
+
+\emph{Step 4 (the weights).} For $k \ge 2$ the coefficient of $\emptyconf$
+in each of the four scalars is at least $\frac12$, so none of them is
+$[\nil]$, and each is $n \emptyconf$ for an integer $n \ge 1$. So $c =
+\gamma \emptyconf$ for some $\gamma \in [0, \infty)$, and the four
+coefficients are finite integers for every $k \ge 2$; the first two make
+$\lambda_2$ and $\lambda_4$ finite. The first is $1 + \lambda_4 + \gamma +
+(\lambda_2 - 1)/k$; its values at $k$ and $2k$ differ by $(\lambda_2 -
+1)/(2k)$, an integer that tends to $0$, so $\lambda_2 = 1$. In the same way
+the second gives $\lambda_4 = 1$, and then the first is $2 + \gamma$, so
+$\gamma$ is an integer $n \ge 0$. With $\lambda_2 = \lambda_4 = 1$, the
+last two coefficients are $1 + \lambda_3 + \gamma + (\lambda_1 - 1)/k$ and
+$1 + \lambda_1 + \gamma + (\lambda_3 - 1)/k$, which give $\lambda_1 =
+\lambda_3 = 1$ in the same way. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:products}.}
+As $\foc$ rejects $s_\infty$, $\cl(\false) = \false$ on every interface
+(Proposition~\ref{prop:closed-scalars}(1)). As in the proof of
+Lemma~\ref{proofs:lem:shifted}, the points of $D(A, B)$ are the closure of
+the sums $u + x + v + y$ of points and tests of the two atoms, and its
+tests are their polar; so $D(A, B)$ has a point exactly when both atoms
+have a point and a test, and then it is not degenerate exactly when it has
+a test. A map between \tgt\ types is a morphism that sends their points to
+points (Theorem~\ref{thm:intervals}(2) and~(4)), and the points of $A \tp
+A$ are the closure of the sums $u + u'$ of points of $A$
+(Theorem~\ref{thm:interval-formulas}(1)); by transfer
+(Lemma~\ref{lem:transfer}), a morphism that sends these sums to points of
+$A$ is a map $A \tp A \to A$, and likewise for $A^* \tp A^*$. We write
+$L_1, \dots, L_4$ for the leaves of $D$ and their interfaces, and compute
+with staging and independent parts (rules (X2) and~(X3)), which let a
+test of $D$ meet a sum one leaf at a time.
+
+(1) (ii) gives (i), with $B := A$. Conversely, let $D(A, B)$ have a point
+and a test $z$, so that $A$ has a point $u_0$ and a test $x_0$, and $B$ a
+point $v_0$ and a test $y_0$. Let
+\begin{leftdisplay}
+&h := (z + x_0 + v_0)_{L_2 \cup L_3}, \qquad k := (z + u_0 + y_0)_{L_1
+  \cup L_4},
+\end{leftdisplay}
+a morphism from $L_1$ to $L_4$ and one from $L_2$ to $L_3$. By staging, a
+test $y$ of $B$ meets $h \circ u = (h + u)_{L_1}$, for a point $u$ of $A$,
+in $z \circ (u + x_0 + v_0 + y)$, which $\foc$ accepts; so $h \circ u$,
+relabelled from $L_4$ to the interface of $B$, is a point of $B$, and $h$
+is a map $A \to B$. In the same way $k \circ x$ is a test of $B$ for each
+test $x$ of $A$. Let $h'$ be $h$ with $L_1$ relabelled to a new leaf $L'_3$
+and $L_4$ to $L_3$, let $k'$ be $k$ with $L_2$ relabelled to a new leaf
+$L'_4$ and $L_3$ to $L_4$, and let $z' := (z + h' + k')_{L_3 \cup L_4}$,
+on the leaves $L_1$, $L_2$, $L'_3$ and $L'_4$, which we read as those of
+$D(A, A)$. By staging and independent parts, $z'$ meets a sum $u + x + u'
++ x'$ of points and tests of $A$ in $z \circ (u + x + h \circ u' + k \circ
+x')$, relabelled, which $\foc$ accepts. So $z'$ is a test of $D(A, A)$,
+which has the point $u_0 + x_0 + u_0 + x_0$.
+
+(ii) gives (iii). Let $D(A, A)$ have a point and a test $z$, so that $A$
+has a point $\bar u$ and a test $\bar x$ and is not degenerate. Let $m :=
+(z + \bar x)_{L_4}$, a morphism from $L_1 \cup L_3$ to $L_2$, and $n := (z
++ \bar u)_{L_3}$, a morphism from $L_2 \cup L_4$ to $L_1$. By staging, a
+test $x$ of $A$ meets $m \circ (u + u')$, for points $u$ and $u'$ of $A$,
+in $z \circ (u + x + u' + \bar x)$, which $\foc$ accepts; so $m \circ (u +
+u')$, relabelled to the interface of $A$, is a point of $A$, and $m$ is a
+map $A \tp A \to A$. In the same way a point $u$ meets $n \circ (x + x')$
+in $z \circ (u + x + \bar u + x')$, so $n$ is a map $A^* \tp A^* \to A^*$.
+
+(iii) gives (ii). Let $m$ have the inputs $L_1$ and $L_3$ and its output on
+a new leaf $L_o$, and let $n$ have the inputs $L_2$ and $L_4$ and its
+output relabelled to $L_o$ as well, where its literals have the signs of
+the tests of $A$, opposite to those of $m$. Let $z := (m + n)_{L_o}$. By
+staging and independent parts, $z$ meets $u + x + u' + x'$ in the scalar
+in which the test $n \circ (x + x')$ of $A$ meets the point $m \circ (u +
+u')$, which $\foc$ accepts; so $z$ is a test of $D(A, A)$, and $D(A, A)$
+has the point $u + x + u + x$ for a point $u$ and a test $x$ of $A$.
+
+(2) If (i) fails, $D$ has no point or no test in every interpretation by
+\tgt\ types, and Step~5 of the proof of Theorem~\ref{thm:collapse} shows
+that every series on the interface of $D^* \tm D$ is then a point of its
+type. So every such series is a uniform point, $\zs$ among them, and $\zs$
+is not the series of a linking.
+
+(3) At $\foc_+$, the type $A_+$ of the proof of
+Proposition~\ref{proofs:prop:scaled} has a point and a test, and $z_1$ is
+a test of $D(A_+, A_+)$ (Step~2 there); so (ii) holds.
+
+At $\Fpow$, let $A$ have a point $u$ and a test $x$, and let $m$ and $n$
+be maps as in~(iii) that are scalars. No literal of a sum $u' + u''$ of
+points of $A$ can be linked in $m + u' + u''$, so $m \circ (u' + u'') = m
++ \lfree(u') + \lfree(u'')$, and likewise for $n$. So the scalars
+\begin{leftdisplay}
+&p_0 := m \circ (u + u), \qquad p_{i + 1} := m \circ (p_i + p_i) = m + 2
+  p_i,\\
+&q_0 := n \circ (x + x), \qquad q_{j + 1} := n \circ (q_j + q_j) = n + 2
+  q_j
+\end{leftdisplay}
+are points and tests of $A$, and $q_j$ meets $p_i$ in $p_i + q_j$, which
+$\Fpow$ accepts. As the weights are nonnegative, $p_i = a_i \emptyconf$,
+$q_j = b_j \emptyconf$, $m = \mu \emptyconf$ and $n = \nu \emptyconf$ for
+finite $a_i$, $b_j$, $\mu$ and $\nu$, with $a_{i + 1} = \mu + 2 a_i$ and
+$b_{j + 1} = \nu + 2 b_j$, and each $a_i + b_j$ is a power of $2$. On the
+diagonal, $d_i := a_i + b_i = 2^{e_i}$ satisfies $d_{i + 1} = 2 d_i + \mu +
+\nu$, so $\mu + \nu = 2^{e_{i + 1}} - 2^{e_i + 1}$ for every $i$; if $\mu
++ \nu > 0$, then $e_{i + 1} \ge e_i + 2$ and $\mu + \nu \ge 2^{e_i + 1}$
+for every $i$, which fails for large $i$. So $\mu = \nu = 0$, $a_i = 2^i
+a_0$ and $b_j = 2^j b_0$. If $a_0$ and $b_0$ were both positive, then
+$a_i + b_0 = 2^{f_i}$ would give $2^{f_{i + 1}} = 2^{f_i + 1} - b_0$, so
+$f_{i + 1} \le f_i$ for every $i$, while $a_i + b_0$ grows without bound.
+So $a_0 = 0$ or $b_0 = 0$. If $a_0 = 0$, the empty series $p_0$ is a point
+of $A$, which a test $x'$ meets in $\lfree(x')$, so $\lfree(x') = 2^{r(x')}
+\emptyconf$ for an integer $r(x') \ge 0$; as $n = \zs$, the test $x'' :=
+n \circ (x + x) = 2^{r(x) + 1} \emptyconf$ gives the test $n \circ (x +
+x'') = 3 \cdot 2^{r(x)} \emptyconf$, which meets the point $\zs$ in a
+scalar that $\Fpow$ rejects. If $b_0 = 0$, the same argument, with points
+and tests exchanged and $m = \zs$, gives a point that meets the test $\zs$
+in a rejected scalar. \qed
 
 \paragraph{Proof of Corollary~\ref{cor:compare}(4).}
 Let $\foc$ be bounded and accept a scalar other than $\zs$. It absorbs no
@@ -608,6 +856,196 @@ every test that $w$ passes. (4) The proof of
 Proposition~\ref{prop:absorbed-act}, with $U := \cl\eqto{w}$, shows that $w
 + s$ satisfies $\cl\eqto{w}$, and $w + s \ne w$. \qed
 
+\paragraph{Proof of Theorem~\ref{proofs:thm:weight-foci}.}
+\emph{Step 1 (products with the wire).} Let $x$ be a test of $R_w$, and
+write $x \circ w = \sum_n A_n$, where $A_n$ is the sum of the terms
+$(w(\Gamma)/|\Aut\Gamma|) \res(\Gamma)$ over the classes of accepted
+interactions $\Gamma$ of $x + w$ on $R_w$ with $n$ instances of the wire
+(rule~(X1)). For a
+scalar $\rho$, compute $x \circ (w \rho)$ with the programme that has the
+clauses of $x$ and, for each configuration $P$ of $\rho$, an index with the
+configuration $[\sy a_1^-(y), \sy a_2^+(y), P]$ and the weight $\rho(P)$
+(rule~(X1)). Forgetting the configurations $P$ sends an interaction
+$\Gamma'$ of this programme to an interaction $\Gamma$ of $x + w$ with the
+same links and equations, as the plain terms of $P$ occur in no equation.
+So $\Gamma'$ is accepted exactly when $\Gamma$ is; its weight is $w(\Gamma)
+\prod_\gamma \rho(P_\gamma)$ and its residual is $\res(\Gamma)$ times the
+product of the $P_\gamma$, over the instances $\gamma$ of the wire, labelled
+by their configurations $P_\gamma$; and $\Aut\Gamma'$ is the subgroup of
+$\Aut\Gamma$ that keeps the labelling. Conversely each labelling of the
+instances of the wire in $\Gamma$ by configurations of $\rho$ gives such a
+$\Gamma'$. By the orbit-stabiliser theorem, the classes over the class of
+$\Gamma$ add up to $(w(\Gamma)/|\Aut\Gamma|) \res(\Gamma)$ times the sum
+over all labellings, which is $\rho^n$. So
+\begin{leftdisplay}
+&x \circ (w \rho) = \textstyle\sum_n A_n \rho^n, \qquad x \circ (\theta w)
+  = \sum_n \theta^n A_n \quad (\theta \ge 0),
+\end{leftdisplay}
+the second for $\rho = \theta \emptyconf$. If $\rho$ preserves $\omega$,
+then for every scalar $A$
+\begin{leftdisplay}
+&\omega(A \rho) = \textstyle\sum_Q A(Q) \sum_P \rho(P) \, \omega(QP) =
+  \omega(A),
+\end{leftdisplay}
+and by induction $\omega(A_n \rho^n) = \omega(A_n)$.
+
+\emph{Step 2 (the three conditions are needed).} As $\omega(\lambda
+\emptyconf) = \lambda \, \omega(\emptyconf)$ takes every value in $[0,
+\infty]$, $\foc$ absorbs a scalar $c$ exactly when $J + \omega(c) \subseteq
+J$. As $\omega$ is positive, $\omega(c) > 0$ when $c \ne \zs$; and every $g
+\in (0, \infty]$ is $\omega(c)$ for $c := (g / \omega(\emptyconf))
+\emptyconf \ne \zs$. This is the equivalence in~(1). If
+(1) fails, $\foc$ absorbs some $c \ne \zs$, and $x \circ (w + c) = x \circ
+w + c$ (Lemma~\ref{interfaces:lem-scalars}), so $w + c$ passes every test
+that $w$ passes. If (2) fails, let $\rho \ne \emptyconf$ preserve $\omega$;
+by Step~1, $\omega(x \circ (w \rho)) = \sum_n \omega(A_n) = \omega(x \circ
+w)$ for every test $x$, so $w \rho$ passes every test that $w$ passes, and
+$w \rho \ne w$. If (3) fails, $J$ is empty, or it is one interval with the
+infimum $0$, as the union of two intervals with the infimum $0$ is an
+interval.
+Let $0 < \theta < 1$, and let $w$ pass $x$, with $k := \omega(x \circ w)
+\in J$. By Step~1, $k' := \omega(x \circ (\theta w)) = \sum_n \theta^n
+\omega(A_n)$ satisfies $k' \le k$, and $k' > 0$ if $k > 0$; so $k' \in J$,
+and $\theta w$ passes every test that $w$ passes. In each case the wire is
+not closed.
+
+\emph{Step 3 (a squeeze).} Now let (1) to~(3) hold, let $J_0$ be a maximal
+interval in $J$ with $a := \inf J_0 > 0$, and let $r$ pass every test that
+$w$ passes. By~(1), $\infty \notin J$, as $J + \infty = \{\infty\}$, and
+$b := \sup J_0 < \infty$: otherwise $J_0 \supseteq (a, \infty)$, and $g :=
+a + 1$ would give $J + g \subseteq (a, \infty) \subseteq J$. Let $(z_t)_{t
+\in T}$ be tests of $R_w$, indexed by a connected set $T$ of real vectors
+that contains $0$, with $z_0 = \zs$ and $\ell(t) := \omega(z_t \circ w)
+\le a$ for every $t$. For $\lambda \in J_0$ the series $x_{t,
+\lambda} := z_t + \bigl((\lambda - \ell(t)) / \omega(\emptyconf)\bigr)
+\emptyconf$ is a test that $w$ passes, as $\omega(x_{t, \lambda} \circ w) =
+\lambda$, so $\lambda + \delta(t) \in J$, where $\delta(t) := \omega(z_t
+\circ r) - \ell(t)$ is finite. We claim that if $\lfree(r) = \zs$ and
+$\delta$ is continuous on $T$, then
+\begin{leftdisplay}
+&\text{(K)} \qquad \omega(z_t \circ r) = \omega(z_t \circ w) \qquad
+  \text{for every } t \in T.
+\end{leftdisplay}
+Indeed $\delta(0) = \omega(\lfree(r)) = 0$, so for each $\lambda \in J_0$
+the values $\lambda + \delta(t)$ form a connected subset of $J$ that
+contains $\lambda$, hence lie in $J_0$, by maximality. So $J_0 + \delta(t)
+\subseteq J_0$, and as $a$ and $b$ are finite, the infimum and the supremum
+give $\delta(t) = 0$.
+
+\emph{Step 4 (the point is $w$).} The scalar $\lambda \emptyconf$, read as a
+test, meets $w$ in $\lambda \emptyconf$ and $r$ in $\lfree(r) + \lambda
+\emptyconf$ (Lemma~\ref{interfaces:lem-scalars}). Taking every $\lambda$
+with $\lambda \, \omega(\emptyconf) \in J$ gives $J + \omega(\lfree(r))
+\subseteq J$, so $\omega(\lfree(r)) = 0$ by~(1), and $\lfree(r) = \zs$, as
+$\omega$ is positive. Fix $\varepsilon \in (0, 1]$ with $\varepsilon^2 \,
+\omega(\emptyconf) \le a$. The family $z_{l,m} := l\,[\sy a_1^+(y)] +
+m\,[\sy a_2^-(y)]$, for $(l, m) \in [0, \varepsilon]^2$, has $\ell = lm \,
+\omega(\emptyconf)$, and as in the proof of
+Proposition~\ref{proofs:prop:wire}(1),
+\begin{leftdisplay}
+&\omega(z_{l,m} \circ r) = \textstyle\sum_{i, j \ge 0} D_{ij} \, l^i m^j,
+  \qquad D_{ij} := \sum_E r(E) \, \omega([P_E]),
+\end{leftdisplay}
+the inner sum over the clauses $E$ of $r$ with $i$ literals on $\sy a_1$
+and $j$ on $\sy a_2$, whose plain terms form $[P_E]$. This power series has
+nonnegative coefficients and is finite at $(\varepsilon, \varepsilon)$, so
+it is continuous on $[0, \varepsilon]^2$, and (K) makes it equal to $lm
+\, \omega(\emptyconf)$ there. As in the proof of
+Proposition~\ref{proofs:prop:wire}(1), $D_{11} = \omega(\emptyconf)$ and
+$D_{ij} = 0$ otherwise; as $\omega$ is positive, every clause of $r$ is
+$[\sy a_1^-(s_E), \sy a_2^+(t_E), P_E]$. Next let $Q$ be a configuration
+without literals, written without the variable $y$, and let $z_t := t\,[\sy
+a_1^+(y), Q] + t\,[\sy a_2^-(y)]$, for $t \in [0, \varepsilon_Q]$, where
+$\varepsilon_Q > 0$ and $\varepsilon_Q^2 \, \omega(Q) \le a$. By
+Lemma~\ref{lem:stars}, each
+clause of $r$ has one solvable capping, whose residual is $QP_E$, so
+\begin{leftdisplay}
+&\omega(z_t \circ r) = t^2 \textstyle\sum_E r(E) \, \omega(Q P_E),
+  \qquad \omega(z_t \circ w) = t^2 \, \omega(Q).
+\end{leftdisplay}
+By (K), $\rho := \sum_E r(E) \, [P_E]$ satisfies $\sum_P \rho(P) \,
+\omega(QP) = \omega(Q)$ for every $Q$: it preserves $\omega$, so $\rho =
+\emptyconf$ by~(2). So no clause of $r$ has a plain term, and the weights
+of $r$ add up to $1$. For a ground term $c$, the family $z_t := t\,[\sy
+a_1^+(c)] + t\,[\sy a_2^-(c)]$, for $t \in [0, \varepsilon]$, has $\ell(t)
+= t^2 \, \omega(\emptyconf)$
+and $\omega(z_t \circ r) = t^2 \, \omega(\emptyconf) \sum r(E)$, over the
+clauses whose two arguments unify with $c$ at once; by (K) these are all
+the clauses. With $c = c_0$ and $c = c_1$, every $s_E$ and every $t_E$ is a
+variable. Finally $z_t := t\,([\sy a_1^+(c_0)] + [\sy a_1^+(c_1)] + [\sy
+a_2^-(c_0)] + [\sy a_2^-(c_1)])$, for $t \in [0, \varepsilon/2]$, has
+$\ell(t) = 2 t^2 \,
+\omega(\emptyconf)$, from two solvable cappings of $w$, and $\omega(z_t
+\circ r) = t^2 \, \omega(\emptyconf) \sum_E r(E) \, n_E$, where $n_E = 2$
+if $s_E = t_E$ and $n_E = 4$ otherwise. By (K), $n_E = 2$ for every $E$,
+so $r = w$, and the wire is closed. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:open-wire}.}
+Write (Q1), (Q2) and (Q3) for the three cases of $\foc_{\mathrm b}$.
+
+\emph{The class.} $\foc_{\mathrm b}$ accepts $\lambda \emptyconf$ for every
+$\lambda \ge 1$, so it is not bounded. Let it absorb $c$. As it accepts
+$\emptyconf$, it accepts $\emptyconf + c$, which can only be~(Q1); so $c =
+\mu \emptyconf$. As it accepts $[\nil]$, it accepts $[\nil] + \mu
+\emptyconf$, which is none of the three cases unless $\mu = 0$. So $c =
+\zs$, and $\foc_{\mathrm b}$ lies in the third class.
+
+\emph{Products.} For a scalar $s$, written without the variable $y$, let
+$x_s := \sum_P s(P) \, [\sy a_1^+(y), P] + [\sy a_2^-(y)]$. By
+Lemma~\ref{lem:stars}, a clause $[\sy a_1^-(y), \sy a_2^+(y), P']$ of $w
+\rho$ has, for each configuration $P$ of $s$, one capping that uses $[\sy
+a_1^+(y), P]$, with the weight $s(P) \, \rho(P')$ and the residual $PP'$;
+so $x_s \circ (w \rho) = s \rho$, and $x_s \circ w = s$. The wire passes
+$x_{\emptyconf}$ and $x_{[\nil]}$, by (Q1) and~(Q2). Let $w \rho$ pass
+both, so that $\foc_{\mathrm b}$ accepts $\rho$ and $[\nil] \rho$. Then
+$\rho \ne \zs$, and $[\nil] \rho$ has the coefficient $0$ at $\emptyconf$,
+$\rho(\emptyconf)$ at $[\nil]$ and $\rho([\nil])$ at $[\nil, \nil]$. It is
+not~(Q1); it is~(Q2) only if $\rho = \emptyconf$; and it is~(Q3) only if
+$\rho(\emptyconf) \ge 1$ and $\rho([\nil]) > 0$, but then $\rho$ is none of
+the three cases. So $\rho = \emptyconf$.
+
+\emph{Unbundling.} Let $w$ pass a test $x$, let $r := w + \mu w^2$ with $0 <
+\mu < \infty$, and compute $x \circ r$ with the programme of the clauses
+of $x$ and of the wire and $w^2$, with the weights $1$ and $\mu$
+(rule~(X1)). Below, the classes are those of accepted interactions on
+$R_w$ of positive weight.
+\begin{enumerate}
+\item[(a)] The classes of $x + w$ are classes of $x + r$, with the same
+  weights, so $x \circ r$ has at each configuration at least the
+  coefficient of $x \circ w$.
+\item[(b)] Let $\Gamma$ be an accepted interaction of $x + r$ of positive
+  weight with instances of $w^2$. Replace each of them by two instances of
+  the wire, one with its literals at $y$ and one with those at $y'$,
+  keeping all links. The components of the result are complete and
+  solvable, with the links and equations of $\Gamma$, so they are accepted
+  interactions of $x + w$ of positive weight; each contains one of the new
+  instances, as $\Gamma$ is connected; and as they share no variable, the
+  residual of $\Gamma$ is the product of their residuals.
+\item[(c)] Conversely, take two copies of an accepted interaction of $x +
+  w$ of positive weight with an instance of the wire and the residual $G$,
+  and replace one instance of the wire in each by one instance of $w^2$
+  that carries both. The result is an accepted interaction of $x + r$ of
+  positive weight with the residual $G^2$.
+\end{enumerate}
+If $x \circ w = \lambda \emptyconf$ (Q1), every class of $x + w$ has the
+residual $\emptyconf$, so by~(b) every class of $x + r$ has it, and
+by~(a) $x \circ r = \lambda' \emptyconf$ with $\lambda' \ge \lambda \ge
+1$. If $x \circ w$ is~(Q3), no class of $x + w$ has the residual
+$\emptyconf$, so by~(b) no class of $x + r$ has it, as a product of
+configurations is $\emptyconf$ only if each factor is; and by~(a), $x
+\circ r$ has the coefficients at $[\nil]$ and $[\nil, \nil]$ that (Q3)
+asks. If $x \circ w = [\nil]$ (Q2), every class of $x + r$ has a residual
+$[\nil, \dots, \nil]$ with at least one $\nil$, by~(b); so $x \circ r$ has
+the coefficient $0$ at $\emptyconf$ and at least $1$ at $[\nil]$, by~(a).
+If some class of $x + w$ has an instance of the wire, its residual is
+$[\nil]$, and~(c) gives $x \circ r$ a positive coefficient at $[\nil,
+\nil]$: it is~(Q3). Otherwise, by~(b), no class of $x + r$ has an instance
+of $w^2$, and $x \circ r = x \circ w$. So $r$ passes every test that
+$w$ passes, $r \ne w$, and the wire is not closed. As (ii) and~(v) of
+Theorem~\ref{thm:closed-wire} each imply~(iii), neither \intv\ nor \tgt\
+types characterise the proofs of $\alpha^* \tm \alpha$ at $\foc_{\mathrm
+b}$. \qed
+
 \paragraph{Proof of Lemma~\ref{proofs:lem:cut-out}.} Call the probes
 \begin{leftdisplay}
 &[\sy a^\mp(y)] \, w, \qquad [\sy a^\mp(c)] \, w, \qquad [\sy a^\mp(e)]
@@ -813,6 +1251,344 @@ $f$ and $g$ at the leaves gives a point of $F'$ in the free interpretation,
 to which step~(b) applies. Hence $u$ is the series of a proof net. The
 interpretations used are those counted in Corollary~\ref{rem:slack-closed}.
 \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:one-symbol}.} The focus
+is $\Fe$, so a point passes a test when they meet in $\emptyconf$.
+
+(1) Write $w_a := [\sy a^+(y)]$ and $K := [\sy a^-(y_1), \sy a^-(y_2),
+\sy a^-(y_3)]$. By Lemma~\ref{lem:stars}, $K$ has one capping by three
+instances of $w_a$, and $w_a$ has two cappings by the clauses of $x_2$, all
+solvable with the residual $\emptyconf$; with the clause $(1 - p)
+\emptyconf$ of $x_1$ (Lemma~\ref{interfaces:lem-scalars}), $w_a$ meets
+$x_1$ in $(1 - p + p) \emptyconf$ and $x_2$ in $(\frac12 + \frac12)
+\emptyconf$.
+
+Let $r$ pass $x_1$ and $x_2$, and let a clause $E$ of $r$ have $l \ge 2$
+literals. Three instances of $E$ and $l$ instances of $K$, each instance of
+$E$ linked once to each instance of $K$, form an accepted interaction of
+$x_1 + r$: it is connected and complete, as $E$ has $l$ literals and $K$
+three; and it is solvable, as each equation binds a variable of an instance
+of $K$ that occurs in no other equation. Its cycle rank is $3l - (3 + l)
++ 1 = 2l - 2 \ge 2$. If $r(E) = \infty$, its weight is $\infty$. Otherwise,
+by Theorem~\ref{thm:growth}(1), the classes of accepted interactions of
+the programme of $E$, with the weight $r(E)$, and $K$, with the weight $p$,
+have the total weight $\infty$; they are classes of $x_1 + r$. Either way
+$x_1 \circ r \ne \emptyconf$. So each clause of $r$ has at most one
+literal. By Lemma~\ref{lem:stars}, each choice of three clauses of $r$
+with one literal caps $K$ solvably, with the product of their plain terms
+as the residual; as $p > 0$, these clauses have no plain terms. The
+clauses without literals add themselves to $x_1 \circ r$
+(Lemma~\ref{interfaces:lem-scalars}), so they form a multiple $\delta
+\emptyconf$, and
+\begin{leftdisplay}
+&r = \delta \emptyconf + \textstyle\sum_s \rho_s \, [\sy a^+(s)], \qquad
+  S := \sum_s \rho_s,
+\end{leftdisplay}
+over terms $s$, and by Lemma~\ref{lem:stars}
+\begin{leftdisplay}
+&x_1 \circ r = (1 - p + \delta + p S^3) \emptyconf, \qquad x_2 \circ r =
+  (\delta + A) \emptyconf, \qquad A := \textstyle\sum_s \rho_s u_s,
+\end{leftdisplay}
+where $u_s$ is half the number of the terms $c_0$ and $c_1$ that unify
+with $s$. As only variables unify with both, $u_s = 1$ exactly when $s$ is
+a variable, and $A \le S$. The outcomes are $\emptyconf$, so $\delta + p S^3
+= p$ and $\delta + A = 1$. Then $S \le 1$, and
+\begin{leftdisplay}
+&1 - S \le 1 - A = \delta = p (1 - S^3) = p (1 - S)(1 + S + S^2) \le 3p (1
+  - S).
+\end{leftdisplay}
+As $3p < 1$, $S = 1$. So $\delta = 0$ and $A = S$: every $s$ with $\rho_s >
+0$ is a variable, and $r = w_a$.
+
+Let $x$ be any test that $w_a$ passes, and $0 \le \lambda < 1$. Computing
+$x \circ (\lambda w_a)$ with one index for the clause $w_a$, of the weight
+$\lambda$, multiplies the weight of each class with $n$ instances of $w_a$
+by $\lambda^n$ and changes nothing else; so if $A_n$ is the part of $x
+\circ w_a = \emptyconf$ from the classes with $n$ instances, then $A_n = a_n
+\emptyconf$ with $\sum_n a_n = 1$, and $x \circ (\lambda w_a) = f(\lambda)
+\emptyconf$ with $f(\lambda) := \sum_n a_n \lambda^n \le 1$. So $x$ meets
+$\lambda w_a + (1 - f(\lambda)) \emptyconf$ in $\emptyconf$
+(Lemma~\ref{interfaces:lem-scalars}), and this point is not $w_a$. No set
+of at most one test has the polar $\eqto{w_a}$, and the test number is
+$2$.
+
+(2) Each clause of $T := T(\theta, \mu_0, \mu_1, \kappa)$ other than
+$\emptyconf$ has one literal. Let $r$ pass the seven tests. At $(1, 0, 0,
+0)$, $T = [\sy a^-(y)]$, whose literal caps every literal solvably; by
+Lemma~\ref{lem:stars} it meets $r$ in $\sum_E r(E) \, [P_E]$, where $[P_E]$
+is the configuration of the plain terms of $E$. So no clause of $r$ has a
+plain term, and $\sum_E r(E) = 1$. Let $l_E$ be the number of literals of
+$E$. The tests at $(\frac12, 0, 0, 0)$ and $(\frac14, 0, 0, 0)$ give
+$\sum_E r(E) \, 2^{-l_E} = \frac14$ and $\sum_E r(E) \, 4^{-l_E} =
+\frac1{16}$, so
+\begin{leftdisplay}
+&\textstyle\sum_E r(E) \, \bigl(2^{-l_E} - \frac14\bigr)^2 = \frac1{16} -
+  \frac12 \cdot \frac14 + \frac1{16} = 0,
+\end{leftdisplay}
+and every clause of $r$ is $[\sy a^+(s_E), \sy a^+(t_E)]$. By
+Lemma~\ref{lem:stars}, $T$ meets $r$ in $\bigl(1 - (\theta + \mu_0)(\theta
++ \mu_1) + Q\bigr) \emptyconf$, where $Q := \sum_E r(E) \, q_E$ and $q_E$
+is the sum, over the choices of caps for the two literals of $E$ whose
+capping is solvable, of the product of the weights of the two caps. So
+$Q$ is a quadratic form in $\theta$, $\mu_0$, $\mu_1$ and $\kappa$ with
+nonnegative coefficients, and $r$ passes $T$ exactly when $Q = (\theta +
+\mu_0)(\theta + \mu_1)$ at the point of $T$. Write $Q_{\theta\kappa}$, and
+so on, for its coefficients. A cap $[\sy a^-(y)]$ is solvable with any
+other cap, so $Q_{\theta\theta} = \sum_E r(E) = 1$, and $Q_{\theta\kappa}$
+counts, with the weights $r(E)$, the pairs of an argument of a clause and a
+term of $E_3$ that unify.
+\begin{itemize}
+\item At $(1, 0, 0, 1)$, $Q_{\theta\theta} + Q_{\theta\kappa} +
+  Q_{\kappa\kappa} = 1$, so $Q_{\theta\kappa} = 0$: no argument of $r$
+  unifies with a term of $E_3$, and none is a variable.
+\item At $(0, 1, 0, 0)$, $(0, 0, 1, 0)$ and $(0, 1, 1, 0)$, $Q_{\mu_0\mu_0}
+  = Q_{\mu_1\mu_1} = 0$ and $Q_{\mu_0\mu_0} + Q_{\mu_0\mu_1} +
+  Q_{\mu_1\mu_1} = 1$. So $Q_{\mu_0\mu_1} = \sum_E r(E) \, b_E = 1$, where
+  $b_E$ is the number of the two ways of capping the two literals of $E$ by
+  $[\sy a^-(c_0)]$ and $[\sy a^-(c_1)]$, one each, solvably.
+\end{itemize}
+An argument that is not a variable unifies with at most one of $c_0$ and
+$c_1$, so $b_E \le 1$, and as $\sum_E r(E) = 1$, $b_E = 1$ for every
+clause: one argument unifies with $c_0$, and the other with $c_1$. The
+terms other than variables that unify with $c_0 = \nil$ are $\nil$ alone,
+and each term other than $c_1$ and the variables that unifies with $c_1$
+unifies with a term of $E_3$ (proof of Lemma~\ref{proofs:lem:cut-out}(3)).
+So every clause of $r$ is $[\sy a^+(c_0), \sy a^+(c_1)]$, and $r = [\sy
+a^+(c_0), \sy a^+(c_1)]$. Conversely, no term of $E_3$ unifies with $c_0$
+or with $c_1$, so for this point $Q = (\theta + \mu_0)(\theta + \mu_1)$, and
+it passes every $T$. Of the seven tests, the one at $(1, 0, 0, 1)$ has the
+four clauses $[\sy a^-(y)]$ and $[\sy a^-(e)]$, $e \in E_3$, and the
+others at most two. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:free-bases}.} The focus is
+$\Fe$. Write $\pi(i)$ for the block of a partition $\pi$ that contains a
+leaf $i$. The type of $F^*$ is the dual of that of $F$, by induction on
+$F$, as $A \tm C = (A^* \tp C^*)^*$, $A^{**} = A$, and a leaf $\alpha^*$
+has the dual of the type of $\alpha$; this is the first claim of~(3). We
+first prove five facts.
+
+\emph{(T) Copies of trees.} Let a connected interaction $\Gamma$ map its
+instances to the vertices of a finite tree and its links to the edges,
+bijectively from the links at each instance onto the edges at its image.
+Then $\Gamma$ is a copy of the tree. Indeed, from an instance over a vertex
+$t_0$, the path of the tree from $t_0$ to each vertex $t$ lifts to one path
+of links, ending at an instance $\gamma_t$ over $t$. A link at $\gamma_t$
+lies over an edge from $t$ to some $t'$, and the path to $t'$ is that to
+$t$ with this edge added or removed, so the link ends at $\gamma_{t'}$. So
+the $\gamma_t$ are closed under links, hence are all of $\Gamma$, and they
+lie over distinct vertices.
+
+\emph{(N) Net partitions of a tensor.} The net partitions of $A \tp C$ are
+the unions $\pi_A \cup \pi_C$ of net partitions of $A$ and of $C$. Let
+$\pi$ be a net partition of $A \tp C$, and let a block $J$ contain a leaf
+$i$ of $A$ and a leaf $j$ of $C$. Take a switching that keeps, at each par
+on the paths from the root to $i$ and to $j$, the premise on the path. Its
+root block contains $i$ and $j$, and the edges $i$ and $j$ of $B(S, \pi)$
+both join it to $J$: a cycle. So each block lies in $A$ or in $C$, and $\pi
+= \pi_A \cup \pi_C$. For a switching $S$, made of switchings $S_A$ of $A$
+and $S_C$ of $C$, the graph $B(S, \pi)$ is $B(S_A, \pi_A)$ and $B(S_C,
+\pi_C)$ with their root blocks identified, and two graphs glued at one
+vertex form a tree exactly when both are trees.
+
+\emph{(C) Cuts.} Let $\pi$ be a net partition of $A \tm C$ and $\sigma$
+one of $A^*$, whose leaves we identify with those of $A$. Let $H$ be the
+graph with a vertex for each block of $\pi$ and of $\sigma$ and an edge
+for each leaf $i$ of $A$, which joins $\pi(i)$ and $\sigma(i)$. Then $H$
+is a forest, each of its components has a block with a leaf of $C$, and
+the sets of leaves of $C$ in the blocks of the components form a net
+partition $\rho$ of $C$.
+
+For the proof, a \emph{structure} is a formula $C$, pairs $(D_k, D_k^*)$ of
+formulas for $k = 1, \dots, m$, and a partition $\theta$ of all their
+leaves. A switching $S$ keeps one premise of each par in these formulas;
+its blocks are the sets of leaves of the components of their syntax trees
+with the other premises removed and the roots of $D_k$ and $D_k^*$ joined
+for each $k$; and $\Gamma(S)$ is the graph with a vertex for each block of
+$S$ and of $\theta$ and an edge for each leaf, which joins the two blocks
+that contain it. The structure is \emph{correct} when $\Gamma(S)$ is a tree
+for every $S$; for $m = 0$, when $\theta$ is a net partition of $C$. The
+structure $C$, $(A, A^*)$, $\pi \cup \sigma$ is correct: $\Gamma(S)$ is
+$B(S', \pi)$ and $B(S'', \sigma)$ glued at the root blocks of $A$ and
+$A^*$, where $S''$ is the switching of $A^*$ that $S$ induces and $S'$ is
+a switching of $A \tm C$ that agrees with $S$ on $A$ and $C$, as the par
+at the root of $A \tm C$ merges no blocks, whichever premise it keeps. Two
+steps keep a structure correct.
+\begin{itemize}
+\item \emph{Atomic.} Let $D_k$ be a leaf $i$, so that $D_k^*$ is a leaf
+  $i^*$. The block $\{i, i^*\}$ of a switching has the two edges $i$ and
+  $i^*$, to $\theta(i)$ and $\theta(i^*)$, which differ, as $\Gamma(S)$ is a
+  tree. Drop the pair, and merge $\theta(i)$ and $\theta(i^*)$ into
+  $(\theta(i) \cup \theta(i^*)) \setminus \{i, i^*\}$. The new graph of a
+  switching is the old one with the path $\theta(i)$, $\{i, i^*\}$,
+  $\theta(i^*)$ contracted to one vertex, a tree; and the merged block is
+  not empty, as otherwise this path would be all of $\Gamma(S)$, which also
+  has a block of $C$.
+\item \emph{Compound.} Let $D_k = D' \tp D''$, so that $D_k^* = D'^* \tm
+  D''^*$; the case with $D_k$ and $D_k^*$ exchanged is the same. Replace
+  the pair by $(D', D'^*)$ and $(D'', D''^*)$. A switching $S$ of the new
+  structure extends to two switchings of the old one, $S_1$ and $S_2$,
+  which keep $D'^*$ and $D''^*$ at the par. Let $\Delta$ be the graph
+  defined as $\Gamma(S)$ but with the roots of $D'$, $D''$, $D'^*$ and
+  $D''^*$ joined to nothing, so that their root blocks $b'$, $b''$, $b'^*$
+  and $b''^*$ are four vertices. The graphs of $S_1$, $S_2$ and $S$ arise
+  from $\Delta$ by identifying $\{b', b'', b'^*\}$, $\{b', b'', b''^*\}$,
+  and both $\{b', b'^*\}$ and $\{b'', b''^*\}$. Identifying a set $X$ of
+  vertices of a graph gives a tree exactly when the graph is a forest each
+  of whose components contains exactly one vertex of $X$: a path between
+  two vertices of $X$, or a cycle, would leave a cycle, and a component
+  without one would stay apart. So $\Delta$ has three
+  components, containing $b'$, $b''$ and $b'^*$, and by $S_2$, $b''^*$ lies
+  in the third. Hence the graph of $S$ is a tree.
+\end{itemize}
+The compound steps lower the number of connectives in the pairs, and the
+atomic steps the number of pairs; as $A$ and $A^*$ have the same shape, the
+atomic steps are those of the pairs $(i, i^*)$ for the leaves $i$ of $A$.
+So the steps lead to a correct structure $C$, $\theta$ without pairs. The
+compound steps keep the partition, and the atomic step of $(i, i^*)$ merges
+the blocks with $i$ and $i^*$, which differ; so the edges of $H$, taken in
+the order of these steps, never join two vertices already joined, and $H$
+is a forest. The blocks of $\theta$ are the sets of leaves of $C$ in the
+blocks of the components of $H$, and they are not empty: a component
+without edges is a block of $\pi$ inside $C$, and the last merge in a
+component leaves a block that is not empty. So $\rho = \theta$ is a net
+partition of $C$.
+
+\emph{(M) Mixtures.} Let $\pi$ be a partition of the leaves of $F$, and $x$
+a test that passes $p^=_\pi$ and $p^{\ne}_\pi$. Then $x$ passes every
+mixture $m$ over $\pi$. Present $m$ with one index for each clause $E_{J,
+P}$, of the weight $\mu_J(P)$, with its literals listed in a fixed order of
+the leaves of $J$. An interaction $\Gamma$ of $x + m$ gives an interaction
+$\Gamma^\circ$ of $x + p^{\ne}_\pi$, its \emph{skeleton}, by replacing each
+instance of $E_{J, P}$ by one of $E_{J, \{\{i\} : i \in J\}}$ and keeping
+the links; conversely a skeleton and a \emph{labelling}, which gives each
+of its instances of a clause $E_{J,\cdot}$ a partition of $J$, give an
+interaction of $x + m$. The equations of $\Gamma$ are those of
+$\Gamma^\circ$ with the variables of each instance identified as its label
+says, and splitting a class keeps a unifier. So $\Gamma$ is solvable only
+if $\Gamma^\circ$ is, and if $\Gamma^\circ$ is solvable with the labels
+with one class, the interactions of $x + p^=_\pi$, it is solvable with
+every labelling. The accepted skeletons have the residual $\emptyconf$ and
+the total weight $1$, as $x$ passes $p^{\ne}_\pi$; those solvable with the
+labels with one class have the total weight $1$ as well, with the same
+weights and automorphisms, as $x$ passes $p^=_\pi$. As the weights are
+positive, every accepted skeleton is solvable with every labelling. Its
+residual $\emptyconf$ says that it has no unlinked occurrence, so neither
+has any labelling of it. The labellings of an accepted skeleton
+$\Gamma^\circ$ fall into orbits of $\Aut\Gamma^\circ$, one for each class
+over $[\Gamma^\circ]$, and $\Aut\Gamma$ is the stabiliser of the
+labelling; so these classes add up to
+\begin{leftdisplay}
+&\frac{w(\Gamma^\circ)}{|\Aut\Gamma^\circ|} \sum_L \prod_\gamma
+  \mu_{J_\gamma}(L(\gamma)) \, \emptyconf = \frac{w(\Gamma^\circ)}{|\Aut
+  \Gamma^\circ|} \prod_\gamma \sum_P \mu_{J_\gamma}(P) \, \emptyconf =
+  \frac{w(\Gamma^\circ)}{|\Aut\Gamma^\circ|} \, \emptyconf,
+\end{leftdisplay}
+over the labellings $L$ and the instances $\gamma$ of clauses of $m$, with
+their blocks $J_\gamma$. Summing over the accepted skeletons gives $x \circ
+m = \emptyconf$.
+
+\emph{(Y) Block tests.} Let $S$ be a switching of $F$, and $\pi$ a
+partition of its leaves with $B(S, \pi)$ a tree. Then the sum $y_S$ of the
+block tests of $S$ in the free interpretation meets every mixture $m$ over
+$\pi$ in $\emptyconf$. The links of an interaction of $y_S + m$ join
+instances of block tests to instances of clauses of $m$, as the signs at a
+leaf are opposite; sending each instance to its block maps a complete
+interaction to $B(S, \pi)$, bijectively on the links at each instance, as
+each clause has one literal at each leaf of its block. By~(T), an accepted
+interaction is a copy of $B(S, \pi)$: one instance of each block test and
+a choice of one clause of $m$ for each block of $\pi$. Every choice is
+accepted, as each equation binds a variable of a block test that occurs in
+one literal; its residual is $\emptyconf$, and its only automorphism is the
+identity (Lemma~\ref{lem:free-action}). So $y_S \circ m = \prod_J \sum_P
+\mu_J(P) \, \emptyconf = \emptyconf$.
+
+\emph{Points are mixtures.} Let $u$ be a point of a formula $F$. The wire
+is closed at $\Fe$ (Proposition~\ref{proofs:prop:wire}(1)), and the free
+interpretation is one of those of the proof of Theorem~\ref{thm:later}(3);
+so by Lemma~\ref{lem:closed-block-tests}, Lemma~\ref{lem:block-tests}
+holds for $u$ in the free interpretation, with the connectives of \intv\
+types, and the point of a leaf $i$ in its part~(2) is $[\sy a_i^\pm(y)]$.
+Steps (a) and~(b) of the proof of Theorem~\ref{thm:later}(3), and the part
+of step~(c) on the free interpretation
+(Appendix~\ref{proofs:app-compatible}), use of $u$ only this lemma in the
+free interpretation, so they hold for $u$. By~(b), the sets of leaves of
+the clauses of $u$ form a partition $\pi$, and each clause has one literal
+at each of its leaves and no plain term; by~(c), the clauses with a set of
+leaves $J$ have the total weight $1$, and for each switching $S$ every
+choice of one clause for each $J$, with the block tests, is accepted. The
+graph of a choice is $B(S, \pi)$, a tree by~(a), so $\pi$ is a net
+partition. In~(c), a side choice at a leaf $i$ is an accepted interaction
+of the execution of Lemma~\ref{lem:block-tests}(2), whose residual is the
+literal at $i$ of the clause chosen for $\pi(i)$, unchanged, as each
+equation binds a variable of a block test; so this literal is $[\sy
+a_i^\pm(y)]$. Every clause with the set of leaves $\pi(i)$ lies in a side
+choice at $i$, so all arguments of $u$ are variables, and $u$ is a mixture
+over $\pi$.
+
+\emph{The induction.} We prove~(1) and $U_F = \pol(T_F)$ by induction on
+the number of connectives of $F$. For a leaf they are
+Proposition~\ref{proofs:prop:one-symbol}(1), relabelled, as the one
+partition of a leaf is a net partition, with the one mixture $[\sy
+a^\pm(y)]$. For each formula $G$ with fewer connectives than $F$, (1)
+and~(M) then give $U_G = \cl(P_G)$: each point is a mixture over a net
+partition $\pi$, and a test that passes every point of $P_G$ passes
+$p^=_\pi$ and $p^{\ne}_\pi$, hence the point; and $P_G \le U_G$, which is
+closed.
+
+\emph{The tensor.} Let $F = A \tp C$; its points are $\cl(U_A + U_C)$. A
+test $x$ of $A$, read as a test of $F$, meets $u_A + u_C$ in $x \circ u_A$,
+as no clause of $u_C$, which has literals on the leaves of $C$, lies in a
+complete interaction with $x$ and $u_A$; so the sums pass $T_A$, likewise
+$T_C$, and $y_S$, by~(Y) and~(N). Conversely, let $r$ pass $T_F$. As
+above, a test $x$ of $A$ meets $r$ in $x \circ (r_A + \lfree(r))$, where
+$r_A$ is the sum of the clauses of $r$ that have literals, all on leaves of
+$A$; so $r_A + \lfree(r)$ satisfies $\pol(T_A) = U_A$, and by~(1)
+for $A$ it is a mixture, hence $\lfree(r) = \zs$ and $r_A$ satisfies $U_A$.
+Likewise $r_C$ satisfies $U_C$, and $r = r_A + r_C + r_X$, where $r_X$ is
+the sum of the clauses with literals on the leaves of both. By~(1) and~(N),
+$r_A + r_C$ is a mixture over a net partition $\pi$ of $F$, and $y_S$
+meets it in $\emptyconf$, by~(Y). The classes of $y_S + r$ with an instance
+of a clause of $r_X$ add to this, so they have the weight $0$. But each
+clause $E$ of $r$ with a literal lies in an accepted interaction of
+positive weight: for each literal of $E$, at a leaf $i$, link an instance
+of the block test of the block $b$ of $S$ that contains $i$, and continue
+along the part of the tree $B(S, \pi)$ on the side of $b$ of the edge $i$,
+with an instance of a clause of $r_A + r_C$ for each block of $\pi$ and of
+a block test for each block of $S$; each equation binds a variable of a
+block test that occurs in one literal. So $r_X = \zs$, and $r$ is a sum.
+Hence $U_A + U_C = \pol(T_F)$ is closed, $U_F = U_A + U_C = \pol(T_F)$,
+and by~(1) for $A$ and $C$ and~(N), $U_F$ is satisfied exactly by the
+mixtures over the net partitions of $F$.
+
+\emph{The par.} Let $F = A \tm C = (A^* \tp C^*)^*$. Its points are the
+tests of $A^* \tp C^*$, the maps $A^* \to C$ (Definition~\ref{def:tensors}):
+the series $f$ such that $f \circ x$ satisfies $U_C$ whenever $x$
+satisfies $X_A = U_{A^*}$, and $v \circ f$ satisfies $U_A$ whenever $v$
+satisfies $X_C = U_{C^*}$. Let $f$ be a mixture over a net partition $\pi$
+of $F$, and $x$ a point of $A^*$, by~(1) for $A^*$ a mixture over a net
+partition $\sigma$ of $A^*$. The links of an interaction of $f + x$ on the
+leaves of $A$ join instances of clauses of $f$ to instances of clauses of
+$x$, and sending instances to their blocks maps a complete one to the graph
+$H$ of~(C), bijectively on the links at each instance. By~(C) and~(T), an
+accepted interaction is a copy of a component of $H$, a choice of one
+clause for each of its blocks; every choice is accepted, as all arguments
+are variables, with the identity as its only automorphism; and its
+residual is the clause of the leaves of $C$ in the component with
+variables as arguments. So the part of $f \circ x$ from a component has the
+total weight $1$, and $f \circ x$ is a mixture over the net partition
+$\rho$ of $C$ of~(C), which satisfies $U_C$ by~(1) for $C$. With $A$ and
+$C$ exchanged, $v \circ f$ satisfies $U_A$. So $f$ is a point of $F$, and
+with the paragraph on points as mixtures, (1) holds for $F$. Finally, by staging, $t
+\circ (f \circ x) = (x + t) \circ f = x \circ (t \circ f)$ for tests $t$ of
+$C$, so $f \circ x$ satisfies $U_C = \pol(T_C)$ for all $x$ in $X_A$
+exactly when $t \circ f$ satisfies $\pol(X_A) = \pol(\cl(P_{A^*})) =
+\pol(P_{A^*})$ for all $t$ in $T_C$, that is, when $f$ passes $P_{A^*} +
+T_C$. With the other half, $U_F = \pol(T_F)$.
+
+\emph{Conclusion.} This proves~(1) and $U_F = \pol(T_F)$, and (1)
+with~(M) gives $U_F = \cl(P_F)$, as above. For~(3), $X_F = U_{F^*} = \pol(T_{F^*}) = \cl(P_{F^*})$, and as
+$\pol(\cl(G)) = \pol(G)$, $\pol(U_F) = \pol(P_F) = \cl(T_F)$ and
+$\pol(X_F) = \pol(P_{F^*}) = \cl(T_{F^*})$. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:plain-free}.} Let $\foc$ be
 determined by the augmentation and accept $\emptyconf$, and let $w$ be the
