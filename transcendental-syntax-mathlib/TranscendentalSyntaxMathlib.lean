@@ -190,6 +190,10 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cappings
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Components
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
+import TranscendentalSyntaxMathlib.Lists.AtOne.InertItems
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafFacts
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShapeTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.InstanceCounts
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.DerivationExamples
 import TranscendentalSyntaxMathlib.Analysis.PolynomialGenerators
