@@ -153,3 +153,5 @@ import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.RouteFlows
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
+import TranscendentalSyntaxMathlib.Width.UnifierHeight
+import TranscendentalSyntaxMathlib.Width.RoutePowers
