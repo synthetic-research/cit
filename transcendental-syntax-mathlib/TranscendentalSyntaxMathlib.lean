@@ -185,3 +185,5 @@ import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.RouteFlows
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CommutativeConfiguration
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.NoStagedContraction
