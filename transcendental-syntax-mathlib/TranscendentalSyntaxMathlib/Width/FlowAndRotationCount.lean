@@ -9,7 +9,8 @@ positions per index"), its count. Let `Q = g + C_k` with `g = [b⁻(t), b⁺(t')
 tuple `x̄`), and let `K = K_0 + ⋯ + K_(k-1)` be a programme of the shared-value flows. If the flows
 of the words of `K` are `N` in number, up to renaming, then those of `Q` are at least `N` and at
 most `k + k²(N + 1)` (`shared_values_count`). The number of the flows of the words, up to
-renaming, is the least length of a list that covers them up to renaming (`WordFlowsNumber`).
+renaming, is the least length of a list that covers them up to renaming (`WordFlowsNumber`). The
+lemma states the count when (H) holds; neither (H) nor the partner property is used.
 
 * **Counting flows by relations** (`coversWords_of_relations`): when every word whose flow is
   defined realizes one of `n` relations, `n` terms cover the flows of the words.
@@ -463,7 +464,8 @@ Section 7.9, "Two positions per index"). Let `g = [b⁻(t), b⁺(t')]` with `t` 
 `k ≥ 1`, let the variables of `X` be the common variables of `t` and `t'`, and let `κ i` be the
 shared-value flow `K_i` for each `i < k`. If the flows of the words of `K = K_0 + ⋯ + K_(k-1)`
 are `N` in number, up to renaming, then those of `Q = g + C_k` are `n` in number, with
-`N ≤ n ≤ k + k²(N + 1)`. -/
+`N ≤ n ≤ k + k²(N + 1)`. The lemma states the count when (H) holds; it needs only that
+`K_0, …, K_(k-1)` are defined. -/
 theorem shared_values_count
     (hX : ∀ v, ¬ Term.Absent v t → ¬ Term.Absent v (tuple nil l') → ¬ Term.Absent v X)
     (hsub : ∀ v, ¬ Term.Absent v X → ¬ Term.Absent v t ∧ ¬ Term.Absent v (tuple nil l'))
