@@ -23,7 +23,14 @@ Proposition 3.9 (ALG-021), in Lean `contraction_pow_ofFamily`,
   cover every position is `[ ]`.
 
 The rest of the remark, on the stationary points of the contraction flow and the master equation,
-uses the fusion bracket (Definition 3.5, ALG-017), which is not formalised.
+uses the fusion bracket (Definition 3.5, ALG-017). The bracket is formalised for any linear
+operator as `fusionBracket` (`TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean`),
+where `OrderAtMostTwo.stationary_iff` gives the stationary points, `D F + ½ {F, F} = 0` exactly when
+`D(e^F) = 0`, for an operator of order at most two; `classContraction_stationary_iff`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`) states them for `D_B`
+in a linear contraction system with (C2) and (C3), and the operator `D_B` of the list model is of
+order at most two by `orderAtMostTwo_contraction_of_listSystem`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean`).
 
 The package declarations used are `contraction`, `contraction_pow_ofFamily`, `End_ext_ofFamily`,
 `matchingSum`, `solvableMatchings` and `mem_solvableMatchings`
