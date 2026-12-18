@@ -268,23 +268,23 @@ theorem optRealizes_iff_rotated_right {k : Nat} (b : Nat) {v y : Term Symbol}
 
 /-- The pairs realized by the middle of a word of `Q` with a `g`: those of `g` alone, or those of
 `π = [t, X]`, a flow `G` of a word of `K`, and `π' = [X, t']`. -/
-def middleRel (t t' X : Term Symbol) : Option (Term Symbol) → Term Symbol → Term Symbol → Prop
+def MiddleRealizes (t t' X : Term Symbol) : Option (Term Symbol) → Term Symbol → Term Symbol → Prop
   | none, u, v => Instance (.pair u v) (.pair t t')
   | some G, u, v => ∃ w z, Instance (.pair u w) (.pair t X) ∧ Instance (.pair w z) G ∧
       Instance (.pair z v) (.pair X t')
 
 /-- The pairs realized by a word of `Q` with a `g`: a rotation by `r₁`, the middle `m`, and a
 rotation by `r₂`. -/
-def wordRel (nil : Symbol) (k : Nat) (t t' X : Term Symbol) (r₁ : Nat) (m : Option (Term Symbol))
-    (r₂ : Nat) (x y : Term Symbol) : Prop :=
-  ∃ u v, Rotated nil k r₁ x u ∧ middleRel t t' X m u v ∧ Rotated nil k r₂ v y
+def RotatedMiddle (nil : Symbol) (k : Nat) (t t' X : Term Symbol) (r₁ : Nat)
+    (m : Option (Term Symbol)) (r₂ : Nat) (x y : Term Symbol) : Prop :=
+  ∃ u v, Rotated nil k r₁ x u ∧ MiddleRealizes t t' X m u v ∧ Rotated nil k r₂ v y
 
 /-- The `k + k · k · (N + 1)` relations of the words of `Q`, for a list `M` of `N` terms. -/
 def gcRelations (nil : Symbol) (k : Nat) (t t' X : Term Symbol) (M : List (Term Symbol)) :
     List (Term Symbol → Term Symbol → Prop) :=
   (List.range k).map (Rotated nil k) ++
     (List.range k).flatMap fun r₁ => (List.range k).flatMap fun r₂ =>
-      (none :: M.map some).map fun m => wordRel nil k t t' X r₁ m r₂
+      (none :: M.map some).map fun m => RotatedMiddle nil k t t' X r₁ m r₂
 
 theorem length_flatMap_of_const {α β : Type*} {f : α → List β} {c : Nat}
     (hf : ∀ x, (f x).length = c) : ∀ l : List α, (l.flatMap f).length = l.length * c
@@ -342,7 +342,7 @@ theorem coversWords_gcFlows
   have hmemRot : ∀ r < k, Rotated nil k r ∈ gcRelations nil k t (tuple nil l') X M :=
     fun r hr => List.mem_append_left _ (List.mem_map.mpr ⟨r, List.mem_range.mpr hr, rfl⟩)
   have hmemWord : ∀ r₁ < k, ∀ r₂ < k, ∀ m ∈ (none :: M.map some),
-      wordRel nil k t (tuple nil l') X r₁ m r₂ ∈ gcRelations nil k t (tuple nil l') X M :=
+      RotatedMiddle nil k t (tuple nil l') X r₁ m r₂ ∈ gcRelations nil k t (tuple nil l') X M :=
     fun r₁ h₁ r₂ h₂ m hm => List.mem_append_right _ (List.mem_flatMap.mpr
       ⟨r₁, List.mem_range.mpr h₁, List.mem_flatMap.mpr
         ⟨r₂, List.mem_range.mpr h₂, List.mem_map.mpr ⟨m, hm, rfl⟩⟩⟩)
@@ -385,7 +385,7 @@ theorem coversWords_gcFlows
           (optRealizes_iff_rotated_right b hv).mpr hvy⟩
     cases es with
     | nil =>
-      refine ⟨wordRel nil k (tuple nil lt) (tuple nil l') X (a % k) none (b % k),
+      refine ⟨RotatedMiddle nil k (tuple nil lt) (tuple nil l') X (a % k) none (b % k),
         hmemWord _ (Nat.mod_lt _ hk) _ (Nat.mod_lt _ hk) _ List.mem_cons_self, fun x y => ?_⟩
       rw [hrel]
       simp only [rotationWord, List.map_nil, flowWord, realizes_one_iff]
@@ -408,14 +408,14 @@ theorem coversWords_gcFlows
       obtain ⟨w₀, z₀, -, hwz₀, -⟩ := (hmid u₀ v₀).mp huv₀
       obtain ⟨c, c', hc⟩ := exists_flowOf_of_realizes hwz₀
       obtain ⟨G, hG, hcG⟩ := hM _ _ c c' hc
-      refine ⟨wordRel nil k (tuple nil lt) (tuple nil l') X (a % k) (some G) (b % k),
+      refine ⟨RotatedMiddle nil k (tuple nil lt) (tuple nil l') X (a % k) (some G) (b % k),
         hmemWord _ (Nat.mod_lt _ hk) _ (Nat.mod_lt _ hk) _
           (List.mem_cons_of_mem _ (List.mem_map_of_mem hG)), fun x y => ?_⟩
       rw [hrel]
       have hKG : ∀ w z, (pathOfWord κ (fin e) (es.map fin)).realizes w z ↔
           Instance (.pair w z) G :=
         fun w z => (hc w z).symm.trans (instance_iff_of_variant hcG)
-      simp only [wordRel, middleRel, hmid, hKG]
+      simp only [RotatedMiddle, MiddleRealizes, hmid, hKG]
 
 /-! ## At least `N` -/
 
