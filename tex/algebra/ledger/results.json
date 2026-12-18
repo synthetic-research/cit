@@ -833,9 +833,20 @@
    "end_line": 807,
    "section": "3.5",
    "section_title": "Separating instances",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: under the specified contraction rules, Contraction.ListObstruction.contract_C₃_orders and Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers; the concrete system satisfying those rules and the series values are by hand.",
+   "lean": [
+    {
+     "name": "Contraction.ListObstruction.contract_C₃_orders",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean",
+     "line": 1078
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean",
+     "line": 1180
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
@@ -862,25 +873,46 @@
    "kind": "remark",
    "name": "Remark",
    "number": "3.15",
-   "title": "No staged contraction on lists",
+   "title": "No staged contraction on lists under the two-unifier rule (H1--H3)",
    "label": "rem:contraction-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 826,
-   "end_line": 877,
+   "line": 829,
+   "end_line": 882,
    "section": "3.5",
    "section_title": "Separating instances",
-   "status_class": "by hand",
-   "status": "by hand, proof in the remark",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the H1--H3 conditional obstruction for a commutative binary symbol and at least seven positions, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged; also for configuration-dependent weights, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes. The concrete commutative contraction and mean satisfying H1--H3 are not proved in Lean; the conditional instances are Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers and Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean.",
+   "lean": [
+    {
+     "name": "Contraction.LinearContractionSystem.OnCommutativeLists.not_staged",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean",
+     "line": 1153
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean",
+     "line": 1142
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean",
+     "line": 1161
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean",
+     "line": 1169
+    }
+   ],
    "proofs": [],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "rem:contraction-ranked"
    ],
-   "fingerprint": "f0c13230454a6bc7",
+   "fingerprint": "c0d1b4ae2a85f99a",
    "proof_fingerprint": null,
-   "statement": "Take a linear contraction system with the types, configurations,\ntransports and products of commutative contraction, and suppose that the\nconfiguration of a ranked list contracts along a pair of it, with the\nlist $L$ of the other positions,\n\\begin{description}\n\\item[\\textup{(H1)}] to $[L\\{x \\mapsto t\\}]$ when the literals of the pair\n  have the arguments $x$ and $t$, a variable and a ranked term without\n  $x$;\n\\item[\\textup{(H2)}] to $[L]$ when both have the argument $x$;\n\\item[\\textup{(H3)}] to $\\alpha \\, [L\\theta_1] + \\beta \\, [L\\theta_2]$\n  when they have the arguments $\\sy f(x, y)$ and $\\sy f(u, v)$, with four\n  distinct variables, where $\\theta_1 := \\{x \\mapsto u, y \\mapsto v\\}$,\n  $\\theta_2 := \\{x \\mapsto v, y \\mapsto u\\}$, and $\\alpha, \\beta \\in\n  \\field$ are constants.\n\\end{description}\nThen \\textup{(C4)} fails. Commutative contraction satisfies (H1)--(H3)\nwith $\\alpha = \\beta = 1$, and so does the mean over its unifiers, with\n$\\alpha = \\beta = \\frac12$. For the proof, let\n\\begin{leftdisplay}\nC_0 &:= [\\sy a^+(\\sy f(u, v)), \\sy a^-(\\sy f(u, v)),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_1 &:= [\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy a^+(x), \\sy a^-(x),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_2 &:= [\\sy a^+(\\sy f(x, y)), \\sy a^-(\\sy f(u, v)), \\sy b^+(x),\n  \\sy b^-(u), \\sy c^+(y), \\sy c^-(v), \\sy r^+(\\sy g(u, v))],\n\\end{leftdisplay}\nand suppose (C4). In $C_1$, contracting the pair on $\\sy e$ gives $C_0$,\nby (H1); contracting the pair on $\\sy a$ first gives\n$[\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy r^+(\\sy g(u, v))]$, by (H2), and\nthen $[\\sy r^+(\\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so\n$C_0$ contracts along its pair to $[\\sy r^+(\\sy g(u, v))]$. In $C_2$,\ncontracting the pairs on $\\sy b$ and $\\sy c$ gives $C_0$, by (H1) twice,\nand then $[\\sy r^+(\\sy g(u, v))]$. Contracting the pair on $\\sy a$ first\ngives $\\alpha \\, T_1 + \\beta \\, T_2$, by (H3), where\n\\begin{leftdisplay}\nT_1 &:= [\\sy b^+(u), \\sy b^-(u), \\sy c^+(v), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))],\\\\\nT_2 &:= [\\sy b^+(v), \\sy b^-(u), \\sy c^+(u), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))];\n\\end{leftdisplay}\nthe pairs on $\\sy b$ and $\\sy c$ then contract $T_1$ to\n$[\\sy r^+(\\sy g(u, v))]$, by (H2) twice, and $T_2$ to\n$[\\sy r^+(\\sy g(u, u))]$, by (H1) and (H2), so this order gives\n$\\alpha \\, [\\sy r^+(\\sy g(u, v))] + \\beta \\, [\\sy r^+(\\sy g(u, u))]$. As\nthese two configurations differ, (C4) forces $\\alpha = 1$ and $\\beta = 0$.\nBut $C_2$ is also the configuration of the list with $\\sy f(y, x)$ in\nplace of $\\sy f(x, y)$, for which (H3) exchanges $\\theta_1$ and $\\theta_2$\nand gives $\\alpha \\, T_2 + \\beta \\, T_1$. As $T_1 \\ne T_2$, since the pair\non $\\sy b$ has one variable in $T_1$ and two in $T_2$, this forces\n$\\alpha = \\beta$, a contradiction.",
+   "statement": "Take a linear contraction system with the types, configurations,\ntransports and products of commutative contraction, and suppose that the\nconfiguration of a ranked list contracts along a pair of it, with the\nlist $L$ of the other positions,\n\\begin{description}\n\\item[\\textup{(H1)}] to $[L\\{x \\mapsto t\\}]$ when the literals of the pair\n  have the arguments $x$ and $t$, a variable and a ranked term without\n  $x$;\n\\item[\\textup{(H2)}] to $[L]$ when both have the argument $x$;\n\\item[\\textup{(H3)}] to $\\alpha \\, [L\\theta_1] + \\beta \\, [L\\theta_2]$\n  when they have the arguments $\\sy f(x, y)$ and $\\sy f(u, v)$, with four\n  distinct variables, where $\\theta_1 := \\{x \\mapsto u, y \\mapsto v\\}$,\n  $\\theta_2 := \\{x \\mapsto v, y \\mapsto u\\}$, and $\\alpha, \\beta \\in\n  \\field$ are constants.\n\\end{description}\nThen \\textup{(C4)} fails. This obstruction requires (H3) to contain only\nthe two minimal-unifier outcomes; it does not rule out a rule with an\nadditional intersection term. Commutative contraction satisfies (H1)--(H3)\nwith $\\alpha = \\beta = 1$, and so does the mean over its unifiers, with\n$\\alpha = \\beta = \\frac12$. For the proof, let\n\\begin{leftdisplay}\nC_0 &:= [\\sy a^+(\\sy f(u, v)), \\sy a^-(\\sy f(u, v)),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_1 &:= [\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy a^+(x), \\sy a^-(x),\n  \\sy r^+(\\sy g(u, v))],\\\\\nC_2 &:= [\\sy a^+(\\sy f(x, y)), \\sy a^-(\\sy f(u, v)), \\sy b^+(x),\n  \\sy b^-(u), \\sy c^+(y), \\sy c^-(v), \\sy r^+(\\sy g(u, v))],\n\\end{leftdisplay}\nand suppose (C4). In $C_1$, contracting the pair on $\\sy e$ gives $C_0$,\nby (H1); contracting the pair on $\\sy a$ first gives\n$[\\sy e^+(x), \\sy e^-(\\sy f(u, v)), \\sy r^+(\\sy g(u, v))]$, by (H2), and\nthen $[\\sy r^+(\\sy g(u, v))]$, by (H1). By (C4) the two orders agree, so\n$C_0$ contracts along its pair to $[\\sy r^+(\\sy g(u, v))]$. In $C_2$,\ncontracting the pairs on $\\sy b$ and $\\sy c$ gives $C_0$, by (H1) twice,\nand then $[\\sy r^+(\\sy g(u, v))]$. Contracting the pair on $\\sy a$ first\ngives $\\alpha \\, T_1 + \\beta \\, T_2$, by (H3), where\n\\begin{leftdisplay}\nT_1 &:= [\\sy b^+(u), \\sy b^-(u), \\sy c^+(v), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))],\\\\\nT_2 &:= [\\sy b^+(v), \\sy b^-(u), \\sy c^+(u), \\sy c^-(v),\n  \\sy r^+(\\sy g(u, v))];\n\\end{leftdisplay}\nthe pairs on $\\sy b$ and $\\sy c$ then contract $T_1$ to\n$[\\sy r^+(\\sy g(u, v))]$, by (H2) twice, and $T_2$ to\n$[\\sy r^+(\\sy g(u, u))]$, by (H1) and (H2), so this order gives\n$\\alpha \\, [\\sy r^+(\\sy g(u, v))] + \\beta \\, [\\sy r^+(\\sy g(u, u))]$. As\nthese two configurations differ, (C4) forces $\\alpha = 1$ and $\\beta = 0$.\nBut $C_2$ is also the configuration of the list with $\\sy f(y, x)$ in\nplace of $\\sy f(x, y)$, for which (H3) exchanges $\\theta_1$ and $\\theta_2$\nand gives $\\alpha \\, T_2 + \\beta \\, T_1$. As $T_1 \\ne T_2$, since the pair\non $\\sy b$ has one variable in $T_1$ and two in $T_2$, this forces\n$\\alpha = \\beta$, a contradiction.",
    "checks": []
   },
   {
@@ -891,8 +923,8 @@
    "title": "Witnessed contraction",
    "label": "def:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 927,
-   "end_line": 964,
+   "line": 938,
+   "end_line": 975,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -915,8 +947,8 @@
    "title": "Witnessed contraction is staged",
    "label": "prop:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 983,
-   "end_line": 991,
+   "line": 994,
+   "end_line": 1002,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -951,8 +983,8 @@
    "title": "Witnessed contraction averages orientations",
    "label": "prop:contraction-averages",
    "file": "sections/s3-contraction.tex",
-   "line": 1025,
-   "end_line": 1050,
+   "line": 1036,
+   "end_line": 1061,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -988,8 +1020,8 @@
    "title": "Ranked lists and pairs",
    "label": "rem:contraction-ranked",
    "file": "sections/s3-contraction.tex",
-   "line": 1068,
-   "end_line": 1098,
+   "line": 1079,
+   "end_line": 1109,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -4664,8 +4696,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 1120,
-   "end_line": 1119,
+   "line": 1131,
+   "end_line": 1130,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",

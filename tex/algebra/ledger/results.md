@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 131 numbered environments: 25 Corollary, 26 Definition, 14 Example, 1 Fact, 18 Lemma, 28 Proposition, 7 Remark, 12 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 5 Lean, 58 by hand, 1 cited, 20 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 5 Lean, 57 by hand, 1 cited, 21 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.4](#alg-005).
 
@@ -39,12 +39,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-023](#alg-023) | Proposition 3.11 | Stellar resolution | by hand |  | [sections/s3-contraction.tex:602](../sections/s3-contraction.tex#L602) |
 | [ALG-024](#alg-024) | Proposition 3.12 | Forgetting the labels | by hand |  | [sections/s3-contraction.tex:632](../sections/s3-contraction.tex#L632) |
 | [ALG-025](#alg-025) | Example 3.13 | Relational contraction |  |  | [sections/s3-contraction.tex:673](../sections/s3-contraction.tex#L673) |
-| [ALG-026](#alg-026) | Proposition 3.14 | Commutative unification fails staging | by hand |  | [sections/s3-contraction.tex:788](../sections/s3-contraction.tex#L788) |
-| [ALG-124](#alg-124) | Remark 3.15 | No staged contraction on lists | by hand |  | [sections/s3-contraction.tex:826](../sections/s3-contraction.tex#L826) |
-| [ALG-125](#alg-125) | Definition 3.16 | Witnessed contraction |  |  | [sections/s3-contraction.tex:927](../sections/s3-contraction.tex#L927) |
-| [ALG-126](#alg-126) | Proposition 3.17 | Witnessed contraction is staged | by hand |  | [sections/s3-contraction.tex:983](../sections/s3-contraction.tex#L983) |
-| [ALG-127](#alg-127) | Proposition 3.18 | Witnessed contraction averages orientations | by hand |  | [sections/s3-contraction.tex:1025](../sections/s3-contraction.tex#L1025) |
-| [ALG-131](#alg-131) | Remark 3.19 | Ranked lists and pairs | by hand |  | [sections/s3-contraction.tex:1068](../sections/s3-contraction.tex#L1068) |
+| [ALG-026](#alg-026) | Proposition 3.14 | Commutative unification fails staging | partly Lean | 2 | [sections/s3-contraction.tex:788](../sections/s3-contraction.tex#L788) |
+| [ALG-124](#alg-124) | Remark 3.15 | No staged contraction on lists under the two-unifier rule (H1--H3) | partly Lean | 4 | [sections/s3-contraction.tex:829](../sections/s3-contraction.tex#L829) |
+| [ALG-125](#alg-125) | Definition 3.16 | Witnessed contraction |  |  | [sections/s3-contraction.tex:938](../sections/s3-contraction.tex#L938) |
+| [ALG-126](#alg-126) | Proposition 3.17 | Witnessed contraction is staged | by hand |  | [sections/s3-contraction.tex:994](../sections/s3-contraction.tex#L994) |
+| [ALG-127](#alg-127) | Proposition 3.18 | Witnessed contraction averages orientations | by hand |  | [sections/s3-contraction.tex:1036](../sections/s3-contraction.tex#L1036) |
+| [ALG-131](#alg-131) | Remark 3.19 | Ranked lists and pairs | by hand |  | [sections/s3-contraction.tex:1079](../sections/s3-contraction.tex#L1079) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
 | [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:139](../sections/s4-execution.tex#L139) |
 | [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | by hand |  | [sections/s4-execution.tex:181](../sections/s4-execution.tex#L181) |
@@ -880,7 +880,8 @@ logarithm of a determinant comes with counts, not with sets.
 
 - Label `prop:contraction-commutative`; [sections/s3-contraction.tex:788–807](../sections/s3-contraction.tex#L788); Section 3.5 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:121–168](../sections/app-proofs-contraction.tex#L121).
-- Status: by hand, proof in the paper
+- Status: partly Lean: under the specified contraction rules, Contraction.ListObstruction.contract_C₃_orders and Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers; the concrete system satisfying those rules and the series values are by hand.
+- Lean: [`Contraction.ListObstruction.contract_C₃_orders`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1078), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1180).
 - Cites: [Lemma 3.2](#alg-014), [Proposition 3.9](#alg-021), [Theorem 3.10](#alg-022).
 - Cited by: [Remark 3.19](#alg-131).
 - Fingerprint `f3d5a560acf1b8a4`, proofs `7c6bcab426db85ec`.
@@ -905,14 +906,15 @@ in $(S_{\sy a})_{\sy b}$, in $(S_{\sy b})_{\sy a}$ and in
 $S_{\{\sy a, \sy b\}}$ are $2$, $1$ and $\frac32$.
 ```
 
-### ALG-124: Remark 3.15 (No staged contraction on lists)
+### ALG-124: Remark 3.15 (No staged contraction on lists under the two-unifier rule (H1--H3))
 
 <a id="alg-124"></a>
 
-- Label `rem:contraction-lists`; [sections/s3-contraction.tex:826–877](../sections/s3-contraction.tex#L826); Section 3.5 (Separating instances).
-- Status: by hand, proof in the remark
+- Label `rem:contraction-lists`; [sections/s3-contraction.tex:829–882](../sections/s3-contraction.tex#L829); Section 3.5 (Separating instances).
+- Status: partly Lean: the H1--H3 conditional obstruction for a commutative binary symbol and at least seven positions, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged; also for configuration-dependent weights, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes. The concrete commutative contraction and mean satisfying H1--H3 are not proved in Lean; the conditional instances are Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers and Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean.
+- Lean: [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1153), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1142), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1161), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1169).
 - Cited by: [Remark 3.19](#alg-131).
-- Fingerprint `f0c13230454a6bc7`.
+- Fingerprint `c0d1b4ae2a85f99a`.
 
 ```latex
 Take a linear contraction system with the types, configurations,
@@ -930,7 +932,9 @@ list $L$ of the other positions,
   $\theta_2 := \{x \mapsto v, y \mapsto u\}$, and $\alpha, \beta \in
   \field$ are constants.
 \end{description}
-Then \textup{(C4)} fails. Commutative contraction satisfies (H1)--(H3)
+Then \textup{(C4)} fails. This obstruction requires (H3) to contain only
+the two minimal-unifier outcomes; it does not rule out a rule with an
+additional intersection term. Commutative contraction satisfies (H1)--(H3)
 with $\alpha = \beta = 1$, and so does the mean over its unifiers, with
 $\alpha = \beta = \frac12$. For the proof, let
 \begin{leftdisplay}
@@ -971,7 +975,7 @@ $\alpha = \beta$, a contradiction.
 
 <a id="alg-125"></a>
 
-- Label `def:contraction-witnessed`; [sections/s3-contraction.tex:927–964](../sections/s3-contraction.tex#L927); Section 3.5 (Separating instances).
+- Label `def:contraction-witnessed`; [sections/s3-contraction.tex:938–975](../sections/s3-contraction.tex#L938); Section 3.5 (Separating instances).
 - Fingerprint `924dc65ec4f2f441`.
 
 ```latex
@@ -1017,7 +1021,7 @@ $0^0 := 1$.
 
 <a id="alg-126"></a>
 
-- Label `prop:contraction-witnessed`; [sections/s3-contraction.tex:983–991](../sections/s3-contraction.tex#L983); Section 3.5 (Separating instances).
+- Label `prop:contraction-witnessed`; [sections/s3-contraction.tex:994–1002](../sections/s3-contraction.tex#L994); Section 3.5 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:302–439](../sections/app-proofs-contraction.tex#L302).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.2](#alg-129), [Lemma A.1](#alg-128), [Lemma A.3](#alg-130).
@@ -1037,7 +1041,7 @@ other symbols and $\nu_f = 1$ for all.
 
 <a id="alg-127"></a>
 
-- Label `prop:contraction-averages`; [sections/s3-contraction.tex:1025–1050](../sections/s3-contraction.tex#L1025); Section 3.5 (Separating instances).
+- Label `prop:contraction-averages`; [sections/s3-contraction.tex:1036–1061](../sections/s3-contraction.tex#L1036); Section 3.5 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:441–540](../sections/app-proofs-contraction.tex#L441).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.11](#alg-023), [Proposition 3.17](#alg-126).
@@ -1075,7 +1079,7 @@ U \Avg(S_B) = (U \Avg S)_B \in \series{\Alg}.
 
 <a id="alg-131"></a>
 
-- Label `rem:contraction-ranked`; [sections/s3-contraction.tex:1068–1098](../sections/s3-contraction.tex#L1068); Section 3.5 (Separating instances).
+- Label `rem:contraction-ranked`; [sections/s3-contraction.tex:1079–1109](../sections/s3-contraction.tex#L1079); Section 3.5 (Separating instances).
 - Status: by hand, proof in the remark
 - Cites: [Proposition 3.18](#alg-127), [Proposition 3.14](#alg-026), [Remark 3.15](#alg-124).
 - Fingerprint `e8e20762ce80a8f6`.
@@ -3989,9 +3993,9 @@ $\enc H$ is the same in both encodings.
 
 Paragraphs that carry a status comment but are not numbered. They have no id; their place is the paragraph above the comment.
 
-### sections/s3-contraction.tex:1120
+### sections/s3-contraction.tex:1131
 
-- [sections/s3-contraction.tex:1120–1119](../sections/s3-contraction.tex#L1120); Section A (Proofs).
+- [sections/s3-contraction.tex:1131–1130](../sections/s3-contraction.tex#L1131); Section A (Proofs).
 - Status: computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text
 - Fingerprint `e3b0c44298fc1c14`.
 
