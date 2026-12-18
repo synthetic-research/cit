@@ -17,7 +17,7 @@ For a claim about a primary source, provide the precise edition, page or stateme
 - Run the relevant Lean, ledger and PDF builds; for computational work, describe the scope of the computation and provide reproducible commands.
 - Disclose material AI assistance and identify sources and contributions accurately.
 
-The repository does not yet declare a licence. Please discuss substantial code or manuscript contributions with the maintainer before submitting them so that rights and intended use are clear.
+The repository's licensing direction is described in the [licensing guide](docs/licensing.md); the grant is pending rights review. Please discuss substantial code or manuscript contributions with the maintainer before submitting them so that rights and intended use are clear.
 
 ## Build
 

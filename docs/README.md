@@ -8,7 +8,7 @@ The design of the library, the map of where its results are proved, and readings
 - [Essential vocabulary](essential-vocabulary.md): current naming baseline.
 - [Placement plan](placement-plan.md): the Lean library's mathematical and software organization.
 - [Papers and ledgers](../tex/README.md): the four current manuscripts and companion notes.
-- [Citation guide](citation.md) and [research-release policy](research-release.md).
+- [Citation guide](citation.md), [licensing guide](licensing.md) and [research-release policy](research-release.md).
 
 ## The library
 

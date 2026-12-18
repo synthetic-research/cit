@@ -3,8 +3,7 @@ message: "If you use this research software, cite the exact release or commit. F
 title: "Transcendental Syntax"
 type: software
 authors:
-  - family-names: Arakaki
-    given-names: Rin
+  - name: Synthetic Research
 repository-code: "https://github.com/synthetic-research/transcendental-syntax"
 url: "https://github.com/synthetic-research/transcendental-syntax"
 abstract: "Research software and formalisation for the ongoing study of compositional interaction, execution, observation, logic, and resources."

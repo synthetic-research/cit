@@ -27,7 +27,7 @@ Before issuing a research release or announcing its results broadly:
 
 ## Rights and attribution
 
-No licence is declared for the repository at the time this policy is introduced. Before adopting one, confirm copyright holders, third-party extracts and code provenance, intended reuse rights, and any journal or archival requirements. Distinguish original code, original exposition, and material quoted or adapted from other sources. Licensing is a separate owner decision. A possible direction is a software licence for Lean and computation code and a suitable content licence for original mathematical exposition, with third-party material excluded where required.
+The selected licensing direction and the rights review are recorded in the [licensing guide](licensing.md). The decision is Apache-2.0 for original research code and CC BY 4.0 for original papers and exposition. Applying these licences to a release requires confirming copyright holders, code provenance, third-party material and relevant publication terms. The institutional citation author is Synthetic Research; this does not change individual paper authorship.
 
 Verify human authorship and acknowledgements for each manuscript; describe AI assistance accurately (including mathematical exploration, drafting and verification where applicable). Do not imply that AI-generated proofs have been independently verified or that a tool is a responsible human author. Disclose material remaining uncertainty and record reviewer contributions with consent.
 
