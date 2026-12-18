@@ -129,3 +129,6 @@ import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.ResidualWitness
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.Regions
+import TranscendentalSyntaxMathlib.Connections.RecordedProg
+import TranscendentalSyntaxMathlib.Connections.RootsTest
+import TranscendentalSyntaxMathlib.Connections.RecordingFocus
