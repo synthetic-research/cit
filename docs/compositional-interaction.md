@@ -56,7 +56,7 @@ $$
 
 **Expansion** replaces each intermediate clause by the interaction that produced it. **Collapse** cuts a direct interaction into its first-stage components. These operations undo each other up to renaming. They preserve residuals up to isomorphism, weights and degrees. In particular, corresponding interactions have isomorphic automorphism groups.
 
-A different experiment fixes the requirement independently of the programme. In the usual programme setting each label is among the obligations, so complementary labels require each other. With an independent requirement, a link can be optional at both ends. A link with neither endpoint required is *free*. On a symbol selected twice, a free link can be formed in either stage. With $r$ such links the total symmetry-weighted contribution of the underlying run is multiplied by $2^r$. Symmetries can identify some choices, so counting isomorphism classes alone can give a different answer.
+In a programme each label is among the obligations, so complementary labels require each other. Now fix the requirement independently of the programme. A link with neither endpoint required is *free*. On a symbol selected twice, a free link can be formed in either stage. With $r$ such links the total symmetry-weighted contribution of the underlying run is multiplied by $2^r$. Symmetries can identify some choices, so counting isomorphism classes alone can give a different answer.
 
 Keeping the choices as marks gives a law without a condition on the overlap. For fixed obligations $O$, let $m$ count the available stages for each symbol. Execution is represented by a polynomial functor over groupoids, with
 
@@ -67,6 +67,20 @@ $$
 The shapes are interactions and the input places are their clause instances. Substitution fills each place with another interaction. The draft identifies expansion with this substitution, using [Gambino and Kock’s calculus of polynomials](https://arxiv.org/pdf/0906.4931) and [Kock’s treatment of symmetries](https://arxiv.org/pdf/1210.0828).
 
 [I, Theorems 4.18](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L844-L889), [4.23](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1093-L1155) and [4.33](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1796-L1842) · [Counting and exactness](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1910-L2002) · [I, Theorems 5.11](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s5-polynomial.tex#L458-L483) and [5.15](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s5-polynomial.tex#L621-L660) · [Lean equivalence on classes for the restricted presentation](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L114-L144) and [its scope](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1221-L1234)
+
+### When repetition matters
+
+The [four contraction axioms](#contraction-and-typed-matchings) give a staging law that makes no reference to terms. A selection specifies the allowed pairs, the marks available to each pair and the positions that must be linked. In two stages a mark records which stage made a link. Expansion and collapse give an equivalence of interaction groupoids between the two stages and one stage with the composite selection. The unmarked programme law above is a special case.
+
+When can we forget the difference between selecting a symbol once and selecting it twice? Fix a set of allowed types and a requirement. For the linear expectation operators over a field of characteristic zero, assume C1, C2 and C4 and **realisation**. This last condition provides a one-position witness for each type and a two-position witness with nonzero contraction for each complementary pair. Then there are exactly three cases.
+
+- If some complementary pair on the symbol has neither endpoint required, every multiplicity gives a different operator. The two-position witness can contract at any stage that selects the symbol.
+- If every such pair has a required endpoint and some type on the symbol is required, all positive multiplicities act alike. A required position cannot survive the first selection.
+- If the symbol has neither a complementary pair nor a required type, its operator is the identity.
+
+These distinctions concern equality of operators on **all** series over the chosen types. A particular programme can hide the differences. The resulting operators commute, and the three cases give all identities among their finite composites.
+
+[I, Theorem 4.18](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L844-L871) · [II, Corollary 5.8 and witnesses](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/algebra/sections/s5-composition.tex#L422-L485)
 
 ### Structural maximality
 
@@ -90,6 +104,26 @@ With the underlying data fixed, the [Lean construction](https://github.com/synth
 **Which category?** In [Kaufmann and Ward’s terminology](https://arxiv.org/pdf/1312.1269#page=25), an operation over a Feynman category is a strong symmetric monoidal functor. The [typed matching model](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/FeynmanCategories/TypedGraphs.lean#L7-L31) flattens a family of vertices to the union of its positions. It forgets which vertex each position came from. The full comparison on families would also have to account for that incidence data. A related construction is [Raynor’s description of nonunital circuit algebras](https://arxiv.org/pdf/2412.20260) using downward Brauer diagrams. Raynor’s colours carry an involution. Here complementarity can be a general symmetric relation.
 
 [I, Definition 4.2](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L58-L102) · [II, Definition 3.1](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/algebra/sections/s3-contraction.tex#L41-L96) · [Locality and modular operads](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/algebra/sections/s3-contraction.tex#L1154-L1166)
+
+### Relations and tensors
+
+Consider a table with a finite set of possible values for each column. Pair two columns of the same kind, keep only rows where their entries agree, and project away the pair. On Boolean tables this asks whether a matching row exists. On tables of counts it sums the counts of matching rows. Over a field the same operation contracts tensor indices. The staging axiom holds because finite sums can be taken in either order.
+
+Here is a case where the distinction matters. On the set $\{0,1\}$, take the two relations *identity* and *swap*, both of weight one. Closing a chain into a cycle requires a fixed point of the composite relation. Exactly $2^{k-1}$ of the $2^k$ words of length $k$ contain an even number of swaps. Each of those words has two fixed points, and the others have none.
+
+Weight cycles by their rotational symmetries as in the opening example. Recording the existence of a fixed point gives the first series below. Counting fixed points and taking total mass gives the second.
+
+$$
+\sum_{k\ge1}\frac{2^{k-1}z^k}{k}=-\tfrac12\log(1-2z),
+\qquad
+\sum_{k\ge1}\frac{2^kz^k}{k}=-\log(1-2z).
+$$
+
+The second series equals $-\log\det(I-zM)$ for the sum $M$ of the two permutation matrices. The first has no such representation by a finite constant matrix. Its determinant would have to equal $\sqrt{1-2z}$, whereas a finite matrix gives a polynomial.
+
+This example uses the same rules for forming interactions as stellar resolution. It replaces unification by summation over matching indices. The proof-net results below use further properties of the stellar model.
+
+[II, Example 3.13](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/algebra/sections/s3-contraction.tex#L673-L730) · [II, §7, sets and counts](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/algebra/sections/s7-classical.tex#L431-L456) · [Spivak on wiring diagrams and relational queries](https://arxiv.org/abs/1305.0297)
 
 ## Counting connected interactions
 
@@ -193,6 +227,10 @@ A point is **uniform** for a formula when it belongs to the formula’s type in 
 1. For interval types, the uniform points of every unit-free MLL formula are exactly the series of its proof nets.
 2. The identity wire $w=[a_1^-(y),a_2^+(y)]$ satisfies $\{w\}^{\perp\perp}=\{w\}$.
 
+**Return to the opening example.** Up to the names of its ports, the programme $u$ is exactly the identity wire $w$. At the support focus, $v\ne u$ passes every test that $u$ passes. So $v\in\{u\}^{\perp\perp}$, the wire is not closed, and interval types already admit an extra candidate for the axiom.
+
+The finiteness test distinguishes $u$ from $v$. Isolating $u$ requires more. At the finiteness focus, adding an independent empty list of weight one to $u$ leaves every finite outcome finite. Thus $u+[\,]$ still passes every test that $u$ passes. At the exact focus, [Proposition 5.17](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L1064-L1101) shows that the only point passing all the wire’s tests is the wire itself. Theorem 5.21 then gives the characterisation for every unit-free MLL formula.
+
 Why can one wire decide so much? The axiom formula has just one proof net, and its uniform points form a closed collection containing the wire. This proves necessity. For sufficiency the proof builds maps that take parts of a switching to the two ends of a wire. If every test passed by the wire accepts the image, closure forces the image to be the wire itself. These constraints recover how the leaves are paired and how the pairs connect the switching.
 
 For compatible types, acceptance of $[\,]$ suffices. For tight types the characterisation fails at each of the five foci in the opening table. Even at the exact focus, where the wire is isolated, a larger formula admits **every series** as a uniform point.
@@ -270,4 +308,4 @@ Fix the private symbols $H$ with infinitely many symbols outside $H$. Suppose tw
 
 [I, plain programmes](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s3-remember.tex#L234-L244) · [I, Question 9.7 and special cases](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s9-conclusion.tex#L329-L353)
 
-[Manuscripts](../README.md#a-theory-of-compositional-interaction) · [Citation](../README.md#citation) · [Readings of the sources](README.md#readings-of-the-sources) · [Formalisation and reproducibility](../README.md#formalisation-and-reproducibility)
+[Manuscripts](../README.md#manuscripts-and-sources) · [Citation](../README.md#citation) · [Readings of the sources](README.md#readings-of-the-sources) · [Formalisation and reproducibility](../README.md#formalisation-and-reproducibility)
