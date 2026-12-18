@@ -154,6 +154,9 @@ import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.GradedUnifiers
+import TranscendentalSyntaxMathlib.Width.DisjointFlows
+import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
+import TranscendentalSyntaxMathlib.Width.DisjointProducts
 import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.Rounds
 import TranscendentalSyntaxMathlib.Width.GradedRounds
