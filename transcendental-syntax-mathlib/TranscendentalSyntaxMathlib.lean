@@ -159,3 +159,4 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
 import TranscendentalSyntaxMathlib.Width.RenamingApart
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
+import TranscendentalSyntaxMathlib.Width.SharedValues
