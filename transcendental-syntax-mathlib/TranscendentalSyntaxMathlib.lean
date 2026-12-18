@@ -156,3 +156,4 @@ import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.GradedUnifiers
 import TranscendentalSyntaxMathlib.ContractionSystems.OrderTwoOperators
 import TranscendentalSyntaxMathlib.ContractionSystems.ContractionOrderTwo
+import TranscendentalSyntaxMathlib.ContractionSystems.NaturalityWitness
