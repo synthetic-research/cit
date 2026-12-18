@@ -18,6 +18,9 @@ Paper II (Algebra) at main 1bc4e5e9, Definition 3.1 (ALG-013), but not the axiom
   With the positions in one fixed type, (C3) says nothing about a product of two configurations
   unless the type has room for both: Paper II takes the configurations on every finite set.
 
+Part (3), the failure of the contraction correspondence for `C_e`, is in
+`AnnihilatingCorrespondence.lean`.
+
 The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem_pairSupport`,
 `IsPairOf`, `IsMatchingOf`, `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary` and `Realised`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`), and `TypedSet`,
