@@ -308,6 +308,9 @@ class PackageTest(unittest.TestCase):
                          {"Width", "Unification", "core:Width/Chains", "core:Width/Patterns",
                           "core:Width/BinaryClauses", "core:Ground", "core:Execution",
                           "core:Interactions", "core:Terms/Unification", "core:Terms"})
+        # The typed graphs and their based ops reach only the abstract contraction systems.
+        self.assertEqual(package_reach("FeynmanCategories"),
+                         {"FeynmanCategories", "ContractionSystems", "Algebra"})
         # An edge to a core folder brings what that folder reaches in the core.
         self.assertLessEqual({"core:Ground", "core:Execution", "core:Interactions",
                               "core:Terms/Unification", "core:Terms"},

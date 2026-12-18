@@ -154,6 +154,7 @@ flowchart BT
     Algebra
     Analysis
     ContractionSystems --> Algebra
+    FeynmanCategories --> ContractionSystems
     ExecutionRules
     Types
     Connections
@@ -222,6 +223,7 @@ This is a graph, not an order of folders. An order would let every folder import
 | Algebra/Matrix/Boundary | Algebra/Matrix |
 | Analysis | Mathlib |
 | ContractionSystems | Algebra |
+| FeynmanCategories | ContractionSystems |
 | ExecutionRules | the core module `Interactions/Sign`, and nothing else of the core |
 | Types | Mathlib |
 | Connections | ExecutionRules, Types (for I3) |
@@ -241,11 +243,14 @@ This is a graph, not an order of folders. An order would let every folder import
 
 The connection I1 added the edge Lists/ConfigurationAlgebra → ContractionSystems, through which the folder also reaches Algebra, so its row no longer lists Algebra. The connection I2 added the folder Lists/AtOne/Prog, with the edges Lists/AtOne/Prog → Lists/AtOne and Lists/AtOne/Prog → ExecutionRules, in place of the planned edge Lists/AtOne → ExecutionRules: the instance and its Prog need more than two modules, and Lists/AtOne itself keeps not reaching the abstract rules.
 
+The folder FeynmanCategories was added after the move, for the restricted flattened typed-matching correspondence towards T5 of Paper II Section 3; the full Feynman-category comparison on families of corollas is not formalised, with the one edge FeynmanCategories → ContractionSystems, through which it also reaches Algebra.
+
 The edge Lists/Families → Lists/Execution/Weighted was not computed from the imports: the owner decided it on 2026-12-16, for step 4's one type of interactions (Section 9). The theory of families is restated on the core's type of interactions, whose isomorphisms on the instances (`InstanceIso`) live in Lists/Execution/Weighted. That folder reaches only Analysis and the core, so the edge makes no cycle.
 
 What the graph guarantees, checked on the computed graph:
 - **The abstract folders never import the list model or the core's term language.**
   - ContractionSystems reaches only Algebra.
+  - FeynmanCategories reaches only ContractionSystems and Algebra.
   - ExecutionRules reaches only the module holding `Sign`.
   - Types, Algebra, Algebra/Matrix and Analysis reach nothing but Mathlib.
   - So the abstract theory of contraction systems does not depend on unification.

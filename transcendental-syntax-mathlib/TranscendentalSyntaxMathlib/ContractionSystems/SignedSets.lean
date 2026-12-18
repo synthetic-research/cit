@@ -84,12 +84,12 @@ section Matchings
 variable {Ty Pos : Type*} [DecidableEq Pos] {Compl : Ty → Ty → Prop} {S : Finset Pos}
   {t : Pos → Ty}
 
-/-- The positions of the pairs of a matching are positions of the configuration. -/
-theorem IsMatchingOf.pairSupport_subset {N : Finset (Sym2 Pos)} (hN : IsMatchingOf Compl S t N) :
-    pairSupport N ⊆ S := by
-  intro p hp
-  obtain ⟨P, hP, hpP⟩ := mem_pairSupport.1 hp
-  exact (hN.1 P hP).2.1 p hpP
+/- The generic support inclusion is defined in TypedSets.lean. -/
+
+
+
+
+
 
 /-- Two matchings whose pairs are disjoint form one matching. -/
 theorem IsMatchingOf.union {N N' : Finset (Sym2 Pos)} (h : IsMatchingOf Compl S t N)
