@@ -33,7 +33,7 @@ satisfies (H) on `{b}` (`shared_values_three`).
 
 The hypotheses `k ≥ 2` and that `t` is a `k`-tuple are not used; `k ≥ 1` is. The count of the
 lemma (the flows of the words of `Q` are at least `N` and at most `k + k²(N + 1)` in number, for
-`N` those of `K`) is not formalised here.
+`N` those of `K`) is in `Width/FlowAndRotationCount.lean`.
 
 Uses, from the core: `ResourcePath.Path` with `realizes`; `GroundBasis.Instance`;
 `ResourceInteraction.programme`. From Lean's library: `List.replicate`, `List.flatMap`,

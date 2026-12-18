@@ -152,3 +152,4 @@ import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.RouteFlows
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
+import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
