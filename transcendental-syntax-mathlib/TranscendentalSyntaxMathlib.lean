@@ -201,5 +201,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.InterfacePolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Interpretations
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProofNets
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformRecords
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CommutativeConfiguration
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.NoStagedContraction
