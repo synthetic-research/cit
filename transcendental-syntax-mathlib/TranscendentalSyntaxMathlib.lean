@@ -143,3 +143,4 @@ import TranscendentalSyntaxMathlib.ContractionSystems.SignedSets
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Flow
 import TranscendentalSyntaxMathlib.ContractionSystems.MergingSets
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
+import TranscendentalSyntaxMathlib.ContractionSystems.BlockingSets
