@@ -14,6 +14,10 @@ derivation in each argument.
   bracket being symmetric.
 * `orderAtMostTwo_iff_exists_derivation`: `T` is of order at most two exactly when each `{x, ·}` is
   a derivation of `A`.
+* `fusionBracket_map` and `OrderAtMostTwo.of_surjective`: a ring homomorphism that intertwines two
+  operators carries the bracket of the one to that of the other, and, when it is surjective, order
+  at most two of the one to the other. The list model uses it
+  (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean`).
 * `LinearContractionSystem.fusionDerivation`: under (C2) and (C3), on the configuration algebra
   `Λ(𝕂)` (the paragraph after Lemma 3.2, ALG-014) of a linear contraction system (Definition 3.1,
   ALG-013), the bracket `{x, ·}_B` of the contraction operator `D_B` (Definition 3.3, ALG-015) is
@@ -86,6 +90,29 @@ theorem orderAtMostTwo_iff_exists_derivation :
   ring
 
 end Operators
+
+section Transfer
+
+variable {A A' : Type*} [CommRing A] [CommRing A'] {T : A → A} {T' : A' → A'}
+
+/-- A ring homomorphism that intertwines two operators carries the fusion bracket of the one to
+that of the other. -/
+theorem fusionBracket_map (φ : A →+* A') (hT : ∀ x, φ (T x) = T' (φ x)) (x y : A) :
+    fusionBracket T' (φ x) (φ y) = φ (fusionBracket T x y) := by
+  simp only [fusionBracket, map_sub, map_mul, hT]
+
+/-- Order at most two passes along a surjective ring homomorphism that intertwines two
+operators. -/
+theorem OrderAtMostTwo.of_surjective (h : OrderAtMostTwo T) (φ : A →+* A')
+    (hφ : Function.Surjective φ) (hT : ∀ x, φ (T x) = T' (φ x)) : OrderAtMostTwo T' := by
+  intro x' y' z'
+  obtain ⟨x, rfl⟩ := hφ x'
+  obtain ⟨y, rfl⟩ := hφ y'
+  obtain ⟨z, rfl⟩ := hφ z'
+  rw [← map_mul, fusionBracket_map φ hT, fusionBracket_map φ hT, fusionBracket_map φ hT, h,
+    map_add, map_mul, map_mul]
+
+end Transfer
 
 namespace LinearContractionSystem
 
