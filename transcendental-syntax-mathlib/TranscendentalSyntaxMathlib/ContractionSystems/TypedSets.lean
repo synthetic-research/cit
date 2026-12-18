@@ -70,6 +70,13 @@ theorem pairSupport_nonempty_iff {N : Finset (Sym2 Pos)} :
   · rintro ⟨P, hP⟩
     exact ⟨_, mem_pairSupport.2 ⟨P, hP, Sym2.out_fst_mem P⟩⟩
 
+/-- The positions of the pairs of a matching are positions of the configuration. -/
+theorem IsMatchingOf.pairSupport_subset {Ty : Type*} {Compl : Ty → Ty → Prop} {S : Finset Pos}
+    {t : Pos → Ty} {N : Finset (Sym2 Pos)} (hN : IsMatchingOf Compl S t N) : pairSupport N ⊆ S := by
+  intro p hp
+  obtain ⟨P, hP, hpP⟩ := mem_pairSupport.1 hp
+  exact (hN.1 P hP).2.1 p hpP
+
 end PairSupport
 
 /-! ## Typed sets -/
