@@ -141,3 +141,4 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.OrderTwo
 import TranscendentalSyntaxMathlib.ContractionSystems.FlowCommutation
 import TranscendentalSyntaxMathlib.ContractionSystems.SignedSets
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Flow
+import TranscendentalSyntaxMathlib.ContractionSystems.MergingSets
