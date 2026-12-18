@@ -34,6 +34,9 @@ is the flow of the index `i`. The proof is direct, without Proposition 7.4 "Low 
   route. And the flow of every word is defined and closes exactly when `P` satisfies (H) on `R`
   *and* every negative position is a partner of every positive one
   (`OneSymbol.satisfiesH_and_partners_iff`).
+* **The core's two-literal programmes** are one-symbol programmes on any set of symbols that holds
+  their symbol (`oneSymbol_flowsOn`), every index having a position, so both equivalences read on
+  all words (`satisfiesH_flowsOn_iff_words`, `satisfiesH_and_partners_flowsOn_iff`).
 
 Uses, from the core: `Interaction` with `literal`, `item`, `argument`, `equations`, `Solvable`,
 `endpoints`, `Adjacent`, `Reaches`, `Reaches.symm`, `Reaches.trans`, `literal_eq_some`,
@@ -522,6 +525,59 @@ theorem OneSymbol.satisfiesH_and_partners_iff (hP : OneSymbol P R b E negAt posA
     exact ⟨(hP.satisfiesH_iff_words hpart).2 h, hpart⟩
 
 end OneSymbol
+
+/-! ## The core's two-literal programmes -/
+
+section TwoLiterals
+
+variable {R : Symbol → Prop} {b : Symbol}
+
+/-- Every index of the two-literal programme of the flows `E` has a position on any set of symbols
+that holds `b`. -/
+theorem hasPosition_flowsOn (hR : R b) (E : ι → Term Symbol × Term Symbol) (i : ι) :
+    HasPosition (programme (flowsOn b E)) R i :=
+  ⟨0, _, literalAt_flowsOn_zero b E i, hR⟩
+
+/-- **The core's two-literal programme of the flows `E` is a one-symbol programme** on any set of
+symbols that holds `b`, with its negative positions at `0` and its positive ones at `1`. -/
+theorem oneSymbol_flowsOn (hR : R b) (E : ι → Term Symbol × Term Symbol) :
+    OneSymbol (programme (flowsOn b E)) R b E (fun _ => 0) (fun _ => 1) where
+  mem := hR
+  neg i _ := literalAt_flowsOn_zero b E i
+  pos i _ := literalAt_flowsOn_one b E i
+  only i k h := by
+    obtain ⟨a, ha, -⟩ := h
+    rcases literalAt_flowsOn_eq_some ha with ⟨rfl, -⟩ | ⟨rfl, -⟩
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+
+/-- **Proposition "Route flows"(3) for the core's two-literal programmes** (RES-130, being placed
+in Paper IV Section 7.9): when every negative position is a partner of every positive one, the
+two-literal programme of the flows `E` satisfies (H) on `R` exactly when the flow of every word is
+defined and closes. -/
+theorem satisfiesH_flowsOn_iff_words (hR : R b) {E : ι → Term Symbol × Term Symbol}
+    (hpart : ∀ i i', Partners E i i') :
+    SatisfiesH (programme (flowsOn b E)) R ↔ ∀ j js, FlowCloses (pathOfWord E j js) := by
+  rw [(oneSymbol_flowsOn hR E).satisfiesH_iff_words fun i i' _ _ => hpart i i']
+  exact forall_congr' fun j => forall_congr' fun js =>
+    ⟨fun h => h (hasPosition_flowsOn hR E j) fun j' _ => hasPosition_flowsOn hR E j',
+      fun h _ _ => h⟩
+
+/-- **The flow of every word of a two-literal programme is defined and closes exactly when (H)
+holds and every negative position is a partner of every positive one.** -/
+theorem satisfiesH_and_partners_flowsOn_iff (hR : R b) {E : ι → Term Symbol × Term Symbol} :
+    (SatisfiesH (programme (flowsOn b E)) R ∧ ∀ i i', Partners E i i') ↔
+      ∀ j js, FlowCloses (pathOfWord E j js) := by
+  have h := (oneSymbol_flowsOn hR E).satisfiesH_and_partners_iff
+  have hp := hasPosition_flowsOn hR E
+  constructor
+  · rintro ⟨hH, hpart⟩ j js
+    exact h.1 ⟨hH, fun i i' _ _ => hpart i i'⟩ j js (hp j) fun j' _ => hp j'
+  · intro hw
+    obtain ⟨hH, hpart⟩ := h.2 fun j js _ _ => hw j js
+    exact ⟨hH, fun i i' => hpart i i' (hp i) (hp i')⟩
+
+end TwoLiterals
 
 end Matchings
 end Contraction
