@@ -319,6 +319,12 @@ class PackageTest(unittest.TestCase):
         # Lists/AtOne/Prog/, which reaches both; Lists/AtOne/ itself does not reach the rules.
         self.assertLessEqual({"Lists/AtOne", "ExecutionRules"}, package_reach("Lists/AtOne/Prog"))
         self.assertNotIn("ExecutionRules", package_reach("Lists/AtOne"))
+        # Paper III's logic on the series at 1, in Lists/AtOne/Logic/, reaches their Prog and the
+        # connections of Prog with types; neither reaches it back.
+        self.assertLessEqual({"Lists/AtOne/Prog", "Connections", "Types"},
+                             package_reach("Lists/AtOne/Logic"))
+        self.assertNotIn("Lists/AtOne/Logic", package_reach("Lists/AtOne/Prog"))
+        self.assertNotIn("Lists/AtOne/Logic", package_reach("Connections"))
 
 
 class LeanImportsTest(unittest.TestCase):

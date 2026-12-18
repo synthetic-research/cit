@@ -185,6 +185,11 @@ import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.RouteFlows
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cappings
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Components
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
+import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.DerivationExamples
 import TranscendentalSyntaxMathlib.Analysis.PolynomialGenerators
