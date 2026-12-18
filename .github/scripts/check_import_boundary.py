@@ -89,6 +89,7 @@ PACKAGE_FOLDERS = {
     "Algebra/Matrix/Boundary": ["Algebra/Matrix"],
     "Analysis": [],
     "ContractionSystems": ["Algebra"],
+    "FeynmanCategories": ["ContractionSystems"],
     "ExecutionRules": ["core:Interactions/Sign"],
     "Types": [],
     "Connections": ["ExecutionRules", "Types"],
