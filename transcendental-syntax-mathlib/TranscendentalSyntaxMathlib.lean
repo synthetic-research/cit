@@ -197,5 +197,9 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.InstanceCounts
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LabelledClasses
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
 import TranscendentalSyntaxMathlib.Lists.AtOne.ProgrammeSums
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.InterfacePolars
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CommutativeConfiguration
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.NoStagedContraction
