@@ -240,24 +240,26 @@ theorem eq_of_power_eq_power_same {u v : List ι} {k : ℕ} (hk : 0 < k)
   rw [one_mul, power_one] at h1 h2
   rw [← h1, ← h2, h, hlen]
 
-/-- **Lemma 3′** of the record, with weight `1`: for every family of positive weights with a sum
-less than `1`, `∑_u |A_m(w_u)| < ∞`. -/
-theorem MergingKeeps.summable_generator_words {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
+/-- **Lemma 3′** of the record, with weight `1`, for the bound of the generator: for every family
+of positive weights with a sum less than `1`, `∑_{u ≠ []} ∑_{d ≥ 1} |g(w_u ^ d)| / d < ∞`. -/
+theorem CycleSummable.summable_tsum_words {g : ℝ → ℝ} (hg : CycleSummable g) [Fintype ι]
     [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
-    Summable fun u : List ι => |generator m (wordWeight w u)| := by
+    Summable fun u : (({[]} : Set (List ι))ᶜ : Set (List ι)) =>
+      ∑' d : ℕ, |g (wordWeight w u.1 ^ (d + 1))| / (d + 1) := by
   classical
   have hw1 : ∀ i, w i < 1 := lt_one_of_sum_lt_one hw hS
-  have hL := hm.summable_length_mul w hw hS
+  have hL := hg.summable_length_mul w hw hS
   -- weights on the divisors of the length
   set F : List ι × ℕ → ℝ := fun q =>
-    if q.2 ∈ q.1.length.divisors then |m (wordWeight w q.1)| else 0 with hFdef
+    if q.2 ∈ q.1.length.divisors then |g (wordWeight w q.1)| else 0 with hFdef
   have hF0 : 0 ≤ F := fun q => by simp only [hFdef]; split_ifs <;> positivity
   have hF : Summable F := by
     rw [summable_prod_of_nonneg hF0]
     refine ⟨fun u => summable_of_ne_finset_zero (s := u.length.divisors) (fun d hd => ?_), ?_⟩
     · simp only [hFdef]; rw [ite_eq_right hd]
     · refine Summable.of_nonneg_of_le (fun u => tsum_nonneg fun d => hF0 _) (fun u => ?_) hL
-      rw [tsum_eq_sum (s := u.length.divisors) (fun d hd => by simp only [hFdef]; rw [ite_eq_right hd])]
+      rw [tsum_eq_sum (s := u.length.divisors)
+        (fun d hd => by simp only [hFdef]; rw [ite_eq_right hd])]
       rw [Finset.sum_congr rfl (fun d hd => by simp only [hFdef]; rw [ite_eq_left hd]),
         Finset.sum_const, nsmul_eq_mul]
       gcongr
@@ -265,17 +267,17 @@ theorem MergingKeeps.summable_generator_words {m : ℝ → ℝ} (hm : MergingKee
   -- the series of the generators, term by term
   set s : Set (List ι) := {[]} with hs
   set H : (sᶜ : Set (List ι)) × ℕ → ℝ := fun q =>
-    |m (wordWeight w q.1.1 ^ (q.2 + 1))| / (q.2 + 1) with hHdef
+    |g (wordWeight w q.1.1 ^ (q.2 + 1))| / (q.2 + 1) with hHdef
   have hH0 : 0 ≤ H := fun q => by simp only [hHdef]; positivity
   have hne : ∀ u : (sᶜ : Set (List ι)), u.1 ≠ [] := fun u => Set.mem_compl_singleton_iff.mp u.2
-  set g : (sᶜ : Set (List ι)) × ℕ → List ι × ℕ := fun q => (power q.1.1 (q.2 + 1), q.2 + 1)
-  have hg : Function.Injective g := by
+  set j : (sᶜ : Set (List ι)) × ℕ → List ι × ℕ := fun q => (power q.1.1 (q.2 + 1), q.2 + 1)
+  have hj : Function.Injective j := by
     rintro ⟨u, d⟩ ⟨v, e⟩ h
-    simp only [g, Prod.mk.injEq] at h
+    simp only [j, Prod.mk.injEq] at h
     have hde : d = e := by omega
     subst hde
     exact Prod.ext (Subtype.ext (eq_of_power_eq_power_same (Nat.succ_pos d) h.1)) rfl
-  have hHF : ∀ q, H q ≤ F (g q) := by
+  have hHF : ∀ q, H q ≤ F (j q) := by
     rintro ⟨u, d⟩
     have hu : u.1 ≠ [] := hne u
     have hmem : d + 1 ∈ (power u.1 (d + 1)).length.divisors := by
@@ -283,17 +285,27 @@ theorem MergingKeeps.summable_generator_words {m : ℝ → ℝ} (hm : MergingKee
       refine ⟨dvd_mul_right _ _, ?_⟩
       have : 0 < u.1.length := List.length_pos_iff.mpr hu
       positivity
-    simp only [hHdef, hFdef, g]
+    simp only [hHdef, hFdef, j]
     rw [ite_eq_left hmem, wordWeight_power]
     exact div_le_self (abs_nonneg _) (by linarith [(Nat.cast_nonneg d : (0 : ℝ) ≤ d)])
-  have hHs : Summable H := Summable.of_nonneg_of_le hH0 hHF (hF.comp_injective hg)
+  have hHs : Summable H := Summable.of_nonneg_of_le hH0 hHF (hF.comp_injective hj)
   have hHu := ((summable_prod_of_nonneg hH0).mp hHs).2
+  exact hHu
+
+/-- **Lemma 3′** of the record, with weight `1`: for every family of positive weights with a sum
+less than `1`, `∑_u |A_m(w_u)| < ∞`. -/
+theorem MergingKeeps.summable_generator_words {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
+    [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
+    Summable fun u : List ι => |generator m (wordWeight w u)| := by
+  classical
+  have hw1 : ∀ i, w i < 1 := lt_one_of_sum_lt_one hw hS
+  have hHu := hm.cycleSummable.summable_tsum_words w hw hS
   rw [← (Set.finite_singleton ([] : List ι)).summable_compl_iff]
   refine Summable.of_nonneg_of_le (fun u => abs_nonneg _) (fun u => ?_) hHu
-  have hu := hne u
+  have hu : u.1 ≠ [] := Set.mem_compl_singleton_iff.mp u.2
   have hy0 := wordWeight_pos hw u.1
   have hy1 := wordWeight_lt_one hw hw1 hu
-  simp only [Function.comp_apply, hHdef]
+  simp only [Function.comp_apply]
   exact_mod_cast hm.abs_generator_le hy0 hy1
 
 /-! ## The defect of the generator, and Theorem G(a) -/

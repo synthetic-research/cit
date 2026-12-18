@@ -89,6 +89,7 @@ PACKAGE_FOLDERS = {
     "Algebra/Matrix/Boundary": ["Algebra/Matrix"],
     "Analysis": [],
     "ContractionSystems": ["Algebra"],
+    "FeynmanCategories": ["ContractionSystems"],
     "ExecutionRules": ["core:Interactions/Sign"],
     "Types": [],
     "Connections": ["ExecutionRules", "Types"],
@@ -104,7 +105,8 @@ PACKAGE_FOLDERS = {
     "Lists/Cycles/ReverseProbes": ["Lists/Execution/Weighted", "core:Cycles/ReverseProbes"],
     "Lists/Cycles/Counters": ["Lists/Cycles", "Algebra/Matrix/Boundary", "core:Cycles/Counters"],
     "Lists/Translation": ["Lists/Execution/Weighted", "Lists/Families"],
-    "Width": ["core:Width/Chains", "core:Width/Patterns"],
+    "Unification": ["core:Terms/Unification"],
+    "Width": ["core:Width/Chains", "core:Width/Patterns", "Unification"],
 }
 
 
