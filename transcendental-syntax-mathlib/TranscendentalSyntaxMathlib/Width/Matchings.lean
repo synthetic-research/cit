@@ -38,8 +38,10 @@ This module states these definitions on the core's interactions, which have exac
   (`admissible_iff`), and a tree matching (`IsTreeMatching`) one whose links are all bridges, the
   core's `Interaction.IsTree` (`isTreeMatching_iff`); the cycle rank is `cycleRank`;
 * graded programmes (`GradedProgramme`), with one depth map for each index
-  (`gradedProgramme_iff`); the height `hgt(P)` of a finite programme (`hgt`), the least bound of
-  its arguments on `R` (`height_le_hgt`, `hgt_le`);
+  (`gradedProgramme_iff`), and exactly those whose arguments on `R` in one index form graded
+  flows, the flows of the paper's sentence "We call a flow graded" (`gradedProgramme_iff_graded`);
+  the height `hgt(P)` of a finite programme (`hgt`), the least bound of its arguments on `R`
+  (`height_le_hgt`, `hgt_le`);
 * (H) (`SatisfiesH`), `H_d` and `UH` (`SatisfiesHeight`, `UniformHeight`), with the remarks after
   Definition 7.2: `H_d` implies (H) and `H_{d+1}` (`SatisfiesHeight.satisfiesH`,
   `SatisfiesHeight.mono`).
@@ -50,7 +52,7 @@ Uses, from the core: `Interaction` with `literal`, `endpoints`, `links`, `instan
 `Admissible`, `equations`, `Solvable` and `IsTree`; `Literal.Complementary`; `slot`, `unslot`,
 `unslot_slot`; `Term.rename`, `Term.subst_rename`; `FiniteUnification.Solves`;
 `ProtectedFork.height`; `ResourcePath.depthOK`. From this package: `Width/GradedFlows.lean`
-(`PlaceAt`, `depthOK_iff`).
+(`PlaceAt`, `Graded`, `depthOK_iff`).
 -/
 
 namespace Contraction
@@ -172,6 +174,24 @@ theorem gradedProgramme_iff (P : ι → Clause Symbol) (R : Symbol → Prop) :
     have h1 := (GradedFlows.depthOK_iff δ 0 a.arg).mp (hδ a ha hRa) x d hd
     have h2 := (GradedFlows.depthOK_iff δ 0 b.arg).mp (hδ b hb hRb) x e he
     exact h1.symm.trans h2
+
+/-- **Graded programmes are those of graded flows**: a programme is graded exactly when any two
+arguments on `R` of one index form a graded flow (`GradedFlows.Graded`; Proposition "Graded
+clauses", being placed in Paper IV Section 7). In particular, a programme each of whose indices
+has exactly two positions on `R` is graded exactly when the flow of each index is graded. -/
+theorem gradedProgramme_iff_graded (P : ι → Clause Symbol) (R : Symbol → Prop) :
+    GradedProgramme P R ↔
+      ∀ (i : ι) (a b : Literal Symbol), Item.literal a ∈ P i → R a.symbol →
+        Item.literal b ∈ P i → R b.symbol → GradedFlows.Graded a.arg b.arg := by
+  constructor
+  · intro h i a b ha hRa hb hRb x d e hd he
+    rcases hd with hd | hd <;> rcases he with he | he
+    · exact h i a a ha hRa ha hRa x d e hd he
+    · exact h i a b ha hRa hb hRb x d e hd he
+    · exact h i b a hb hRb ha hRa x d e hd he
+    · exact h i b b hb hRb hb hRb x d e hd he
+  · intro h i a b ha hRa hb hRb x d e hd he
+    exact h i a b ha hRa hb hRb x d e (Or.inl hd) (Or.inr he)
 
 /-- Every argument on `R` of `P` has height at most `H`. -/
 def HeightsAtMost (P : ι → Clause Symbol) (R : Symbol → Prop) (H : Nat) : Prop :=
