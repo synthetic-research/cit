@@ -572,17 +572,17 @@
     {
      "name": "Contraction.contraction_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 363
+     "line": 371
     },
     {
      "name": "Contraction.closure_comp_contraction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 394
+     "line": 402
     },
     {
      "name": "Contraction.contraction_mul_of_mem_free",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 468
+     "line": 476
     }
    ],
    "proofs": [
@@ -620,12 +620,12 @@
     {
      "name": "Contraction.contraction_pow_ofFamily",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 533
+     "line": 541
     },
     {
      "name": "Contraction.locExp_contraction_ofFamily",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 567
+     "line": 575
     }
    ],
    "proofs": [

@@ -676,7 +676,7 @@ Grothendieck's sense, with $\D_B(1) = \zs$.
 - Label `prop:laws`; [sections/s3-contraction.tex:329–343](../sections/s3-contraction.tex#L329); Section 3.2 (Contraction and fusion).
 - Proofs: [sections/app-proofs-contraction.tex:90–104](../sections/app-proofs-contraction.tex#L90).
 - Status: partly Lean: stellar resolution without labels, Contraction.contraction_comm (1), Contraction.closure_comp_contraction (2, completeness) and Contraction.contraction_mul_of_mem_free (3, the first identity), at main 5614c167; by hand: the rest, proof in the paper; computed, check C5 of the checks appendix, without labels
-- Lean: [`Contraction.contraction_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L363), [`Contraction.closure_comp_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L394), [`Contraction.contraction_mul_of_mem_free`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L468).
+- Lean: [`Contraction.contraction_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L371), [`Contraction.closure_comp_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L402), [`Contraction.contraction_mul_of_mem_free`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L476).
 - Cited by: [Theorem 4.12](#alg-038).
 - Fingerprint `f66bc42df4371a93`, proofs `e4bb2b53a6062665`.
 
@@ -703,7 +703,7 @@ completeness projection, and~(3) for $G \in \series{\Free{B}}$.
 - Label `prop:matching`; [sections/s3-contraction.tex:367–381](../sections/s3-contraction.tex#L367); Section 3.2 (Contraction and fusion).
 - Proofs: [sections/s3-contraction.tex:388–397](../sections/s3-contraction.tex#L388).
 - Status: partly Lean: stellar resolution without labels, Contraction.contraction_pow_ofFamily and Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: the rest, proof in the paper; computed indirectly, through checks C1 to C3 and L1 of the checks appendix
-- Lean: [`Contraction.contraction_pow_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L533), [`Contraction.locExp_contraction_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L567).
+- Lean: [`Contraction.contraction_pow_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L541), [`Contraction.locExp_contraction_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L575).
 - Cites: [Lemma 3.2](#alg-014).
 - Cited by: [Theorem 3.10](#alg-022), [Proposition 3.14](#alg-026), [Proposition 4.2](#alg-028), [Proposition 4.15](#alg-041).
 - Fingerprint `75d3839925771032`, proofs `8b487d476db8c288`.
