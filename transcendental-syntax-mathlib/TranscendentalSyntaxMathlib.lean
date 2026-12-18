@@ -154,3 +154,4 @@ import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.GradedUnifiers
+import TranscendentalSyntaxMathlib.Width.DisjointFlows
