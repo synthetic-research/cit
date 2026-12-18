@@ -29,13 +29,13 @@ Replace the placeholders with the actual snapshot values. Verify authorship from
 
 ## The formalisation and tools
 
-Cite the repository as research software under its institutional author, **Synthetic Research**, using the exact release tag or full commit SHA. The author of a particular paper remains the human author or authors named in that paper. If a DOI is assigned to a later release, prefer its version-specific DOI. Include the paper citation separately when relying on its mathematics. For a Lean theorem, include the fully qualified declaration name at that version and the paper result ID when known.
+Cite the repository as research software under **Rin Arakaki**, with the repository hosted by Synthetic Research, using the exact release tag or full commit SHA. The author of a particular paper remains the human author or authors named in that paper. If a DOI is assigned to a later release, prefer its version-specific DOI. Include the paper citation separately when relying on its mathematics. For a Lean theorem, include the fully qualified declaration name at that version and the paper result ID when known.
 
 To obtain a commit permalink on GitHub, navigate to the source at the desired commit rather than linking to the moving `main` branch.
 
 ```bibtex
 @software{transcendental-syntax,
-  author = {{Synthetic Research}},
+  author = {Arakaki, Rin},
   title = {Transcendental Syntax},
   version = {<release tag or full SHA>},
   year = {<year of snapshot>},

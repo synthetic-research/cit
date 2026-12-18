@@ -15,6 +15,6 @@ Original content in generated PDFs and results ledgers retains the applicable li
 
 The full software licence is also available from the [Apache Software Foundation](https://www.apache.org/licenses/LICENSE-2.0), and the content licence's [official legal code](https://creativecommons.org/licenses/by/4.0/legalcode) is available from Creative Commons.
 
-Cite the specific research software or paper used, as described in the [citation guide](docs/citation.md). The institutional citation author is Synthetic Research; individual manuscripts retain their named human authors.
+Cite the specific research software or paper used, as described in the [citation guide](docs/citation.md). The repository citation author is Rin Arakaki and the repository is hosted by Synthetic Research; individual manuscripts retain their named human authors.
 
 This notice applies to the original material in the repository snapshot bearing it. It does not purport to relicense all historical versions or any rights held by others. See the [licensing guide](docs/licensing.md) for the scope, known third-party review areas and release procedure.

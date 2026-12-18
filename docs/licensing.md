@@ -14,7 +14,7 @@
 | Quoted or adapted third-party material | Not relicensed by the project; its own terms and applicable rights or exceptions apply |
 | Third-party software dependencies and any contributed or copied code | Retain their own applicable terms; confirm compatibility and attribution before redistribution |
 
-Treat citations independently of copyright: cite the paper or software actually used. The repository citation names Synthetic Research as institutional author; individual research manuscripts retain their verified human authorship. Institutional authorship is not a statement about legal copyright ownership.
+Treat citations independently of copyright: cite the paper or software actually used. The repository citation names Rin Arakaki as author, with the repository hosted by Synthetic Research; individual research manuscripts retain their verified human authorship. Citation attribution is not a statement about legal copyright ownership.
 
 ## Initial provenance inventory
 

@@ -1,10 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this research software, cite the exact release or commit. For mathematical results, cite the relevant manuscript separately; see docs/citation.md. Original software is Apache-2.0; see LICENSE.md for the separate content licence and exclusions."
+message: "This repository is hosted by Synthetic Research. If you use the research software, cite the exact release or commit. For mathematical results, cite the relevant manuscript separately; see docs/citation.md. Original software is Apache-2.0; see LICENSE.md for the separate content licence and exclusions."
 title: "Transcendental Syntax"
 type: software
 license: Apache-2.0
 authors:
-  - name: Synthetic Research
+  - family-names: Arakaki
+    given-names: Rin
 repository-code: "https://github.com/synthetic-research/transcendental-syntax"
 url: "https://github.com/synthetic-research/transcendental-syntax"
 abstract: "Research software and formalisation for the ongoing study of compositional interaction, execution, observation, logic, and resources."
