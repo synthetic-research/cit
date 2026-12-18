@@ -32,6 +32,11 @@ type of positions is infinite:
   under (C2) alone, for every `σ`, `1_B` among them (`paramFlow_smul_indicator`).
   **Theorem 4.12(3)**: `seriesLog_algebraExpectation_seriesExp`,
   `log E_{B,R}[e^S] = cp_{B,R} Φ_{1_B}(S)`, under (C2).
+* `locExp_paramContraction_mul_locExp`: the operator identity `e^{D_{τ'}} e^{D_τ} = e^{D_{τ+τ'}}`
+  behind part (1) is the case `R = ∅`, `B = B' = ∅` of Theorem 5.6 (ALG-047), *Staging adds
+  multiplicities*: with no requirement and no symbol nothing is forced or projected away, and
+  `E_{(τ,∅),∅} = e^{D_τ}` (`expectation_empty`, `forcedWeight_empty`, `freeWeight_empty`), so that
+  `D_τ` is `D^free_τ` of Definition 5.4(2) (ALG-045) for the empty requirement set.
 * **Corollary 4.13** (ALG-039), with `Φ^(j)` the coefficient of `τʲ` (`paramCoeff`) of the flow
   `Φ_τ(S) = log(e^{τ D_B} e^S)` with a formal parameter `τ` (`flow`): `paramCoeff_zero_classFlow`,
   `Φ^(0) = S`, with no axiom; `paramCoeff_succ_classFlow`, the recursion
@@ -54,7 +59,8 @@ The package declarations used are `LinearContractionSystem` with its fields `pos
 `weighted_single`, `weighted_add`, `weighted_zero`, `linearMap_ext_single`, `selected`,
 `contraction`, `pairs`, `mem_pairs`, `edge`, `edgeSymbol`, `edgeSymbol_edge`, `EdgeOn`,
 `locallyNilpotent_weighted`, `weighted_comm`, `Kept`, `kept_union_iff`, `project`,
-`project_single_of_kept` and `project_single_of_not_kept`
+`project_single_of_kept`, `project_single_of_not_kept`, `project_empty`, `IsFree`, `forcedWeight`,
+`freeWeight`, `forced`, `free`, `expectation` and `expectation_mul_expectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`, `toOrbits`,
 `toOrbits_surjective`, `descend`, `descend_toOrbits`, `descend_add`, `descend_zero`,
 `descend_locExp`, `commute_descend`, `locallyNilpotent_descend`, `equivariant_locExp`,
@@ -325,6 +331,45 @@ theorem commute_paramContraction (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Sta
 theorem locallyNilpotent_classContraction (h2 : K.Natural) (B : Set Sym) :
     LocallyNilpotent (K.classContraction B) :=
   K.locallyNilpotent_classWeighted h2 _
+
+/-! ## Theorem 4.12(1) as a case of Theorem 5.6 -/
+
+/-- With no symbol, no edge is forced. -/
+theorem forcedWeight_empty (R : Set Ty) : K.forcedWeight R ∅ = 0 := by
+  funext e
+  rw [forcedWeight, Set.indicator_of_notMem, Pi.zero_apply]
+  rintro ⟨-, f, hf, -⟩
+  exact hf
+
+/-- With the empty requirement set every edge is free, and `D^free_τ` is `D_τ`. -/
+theorem freeWeight_empty (τ : Sym → k) : K.freeWeight ∅ τ = K.paramWeight τ := by
+  funext e
+  rw [freeWeight, ite_eq_left (show IsFree ∅ e from fun a _ => Set.notMem_empty a)]
+  rfl
+
+/-- `E_{(τ,∅),∅} = e^{D_τ}` on formal combinations of configurations: with no requirement and no
+symbol, nothing is forced and nothing is projected away. -/
+theorem expectation_empty (τ : Sym → k) :
+    K.expectation ∅ τ ∅ = locExp (K.weighted (K.paramWeight τ)) := by
+  rw [expectation, project_empty, one_mul, forced, forcedWeight_empty, weighted_zero, zero_add,
+    free, freeWeight_empty]
+
+/-- **Theorem 4.12(1) from Theorem 5.6** (Paper II (Algebra) at main 1bc4e5e9, ALG-038 and
+ALG-047): under (C1), (C2) and (C4), `e^{D_{τ'}} e^{D_τ} = e^{D_{τ+τ'}}` on `Λ(𝕂)`, the operator
+identity behind part (1), is the case `R = ∅`, `B = B' = ∅` of *Staging adds multiplicities*,
+`E_{(τ',∅),∅} E_{(τ,∅),∅} = E_{(τ+τ',∅),∅}`, since `E_{(τ,∅),∅} = e^{D_τ}`. -/
+theorem locExp_paramContraction_mul_locExp [CharZero k] (h1 : K.TypesKept) (h2 : K.Natural)
+    (h4 : K.Staged) (τ τ' : Sym → k) :
+    locExp (K.paramContraction τ') * locExp (K.paramContraction τ) =
+      locExp (K.paramContraction (τ + τ')) := by
+  have h := K.expectation_mul_expectation h1 h4 ∅ τ τ' ∅ ∅
+  rw [Set.union_self, expectation_empty, expectation_empty, expectation_empty] at h
+  refine LinearMap.ext fun x => ?_
+  obtain ⟨w, rfl⟩ := K.toClassAlgebra_surjective x
+  simp only [paramContraction]
+  rw [mul_apply_eq_comp, K.locExp_classWeighted_toClassAlgebra h2,
+    K.locExp_classWeighted_toClassAlgebra h2, K.locExp_classWeighted_toClassAlgebra h2,
+    ← LinearMap.congr_fun h w, mul_apply_eq_comp]
 
 /-- The class of a transport keeps no position required on `B` exactly when the configuration
 keeps none. -/
