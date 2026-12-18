@@ -31,8 +31,8 @@ programme, with no hypothesis on unification: Proposition 7.14 (RES-084) gives `
 matching from `H_k`.
 
 Uses, from the core: `Interaction.literal_eq_some`, `Interaction.item_eq_some`, `slot`,
-`unslot_slot`, `Term.rename`; `ResourcePath.depthOK`; `ProtectedFork.height`. From this package:
-`Width/Matchings.lean` (`GradedProgramme`, `gradedProgramme_iff`, `HeightsAtMost`, `hgt`,
+`unslot`, `unslot_slot`, `Term.rename`; `ResourcePath.depthOK`; `ProtectedFork.height`. From this
+package: `Width/Matchings.lean` (`GradedProgramme`, `gradedProgramme_iff`, `HeightsAtMost`, `hgt`,
 `height_le_hgt`, `IsMatching`) and `Width/Rounds.lean` (`subtermAt`, `Place`, `TermAt`, `Round`,
 `Related`, `StableAfter` and their lemmas). From Mathlib: `Relation.EqvGen`.
 -/
