@@ -1,0 +1,44 @@
+name: Papers
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: papers-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install TeX Live and the paper fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-luatex texlive-latex-extra texlive-pictures texlive-fonts-recommended tex-gyre fonts-texgyre fonts-texgyre-math lmodern
+      - name: Build manuscripts
+        run: bash tex/build-papers.sh "$RUNNER_TEMP/papers"
+      - name: Record installed TeX and font packages
+        if: success()
+        run: dpkg-query -W 'texlive*' 'tex-gyre' 'fonts-texgyre*' 'lmodern' > "$RUNNER_TEMP/papers/pdf/TEX-ENVIRONMENT.txt"
+      - name: Upload PDFs and build record
+        uses: actions/upload-artifact@v4
+        with:
+          name: papers-${{ github.sha }}
+          path: ${{ runner.temp }}/papers/pdf/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-build-logs-${{ github.sha }}
+          path: ${{ runner.temp }}/papers/logs/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -2,6 +2,14 @@
 
 The design of the library, the map of where its results are proved, and readings of its sources. The other documents that were here describe the old library: its ledgers, plans, study notes and phase reports. They are kept at the archive tag [`pre-reconstruction`](https://github.com/synthetic-research/transcendental-syntax/tree/pre-reconstruction/docs), with the code they describe.
 
+## Current research
+
+- [Theory map](theory-map.md): mathematical dependencies, result families and open questions.
+- [Essential vocabulary](essential-vocabulary.md): current naming baseline.
+- [Placement plan](placement-plan.md): the Lean library's mathematical and software organization.
+- [Papers and ledgers](../tex/README.md): the four current manuscripts and companion notes.
+- [Citation guide](citation.md) and [research-release policy](research-release.md).
+
 ## The library
 
 | Document | Contents |
