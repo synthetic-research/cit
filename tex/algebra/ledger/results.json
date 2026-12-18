@@ -502,14 +502,20 @@
    "end_line": 277,
    "section": "3.2",
    "section_title": "Contraction and fusion",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the cross-factor pair sum, under (C2), (C3) and infinitely many positions, Contraction.LinearContractionSystem.fusionBracket_classContraction_single; the comparison with unlabelled stellar binary resolution is by hand.",
+   "lean": [
+    {
+     "name": "Contraction.LinearContractionSystem.fusionBracket_classContraction_single",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean",
+     "line": 246
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 280,
-     "end_line": 288
+     "line": 282,
+     "end_line": 290
     }
    ],
    "cites": [],
@@ -530,13 +536,44 @@
    "title": "Contraction is of order two",
    "label": "prop:order-two",
    "file": "sections/s3-contraction.tex",
-   "line": 297,
-   "end_line": 318,
+   "line": 299,
+   "end_line": 320,
    "section": "3.2",
    "section_title": "Contraction and fusion",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, check C5 of the checks appendix, for stellar configurations without labels",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: under (C2), (C3) and infinitely many positions, Contraction.LinearContractionSystem.classContraction_mul_mul, Contraction.LinearContractionSystem.orderAtMostTwo_classContraction, Contraction.LinearContractionSystem.orderAtMostTwo_coefficientwise_classContraction, Contraction.fusionBracket_comm and Contraction.LinearContractionSystem.classContraction_one; for the list model, Contraction.orderAtMostTwo_contraction_of_listSystem. Computed, check C5 of the checks appendix, for stellar configurations without labels.",
+   "lean": [
+    {
+     "name": "Contraction.LinearContractionSystem.classContraction_mul_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean",
+     "line": 310
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.orderAtMostTwo_classContraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean",
+     "line": 282
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.orderAtMostTwo_coefficientwise_classContraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean",
+     "line": 321
+    },
+    {
+     "name": "Contraction.fusionBracket_comm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean",
+     "line": 60
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.classContraction_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean",
+     "line": 304
+    },
+    {
+     "name": "Contraction.orderAtMostTwo_contraction_of_listSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean",
+     "line": 135
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
@@ -562,8 +599,8 @@
    "title": "Laws of contraction",
    "label": "prop:laws",
    "file": "sections/s3-contraction.tex",
-   "line": 329,
-   "end_line": 343,
+   "line": 336,
+   "end_line": 350,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "partly Lean",
@@ -572,17 +609,17 @@
     {
      "name": "Contraction.contraction_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 363
+     "line": 371
     },
     {
      "name": "Contraction.closure_comp_contraction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 394
+     "line": 402
     },
     {
      "name": "Contraction.contraction_mul_of_mem_free",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 468
+     "line": 476
     }
    ],
    "proofs": [
@@ -610,8 +647,8 @@
    "title": "Matching identity",
    "label": "prop:matching",
    "file": "sections/s3-contraction.tex",
-   "line": 367,
-   "end_line": 381,
+   "line": 374,
+   "end_line": 388,
    "section": "3.2",
    "section_title": "Contraction and fusion",
    "status_class": "partly Lean",
@@ -620,19 +657,19 @@
     {
      "name": "Contraction.contraction_pow_ofFamily",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 533
+     "line": 541
     },
     {
      "name": "Contraction.locExp_contraction_ofFamily",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean",
-     "line": 567
+     "line": 575
     }
    ],
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 388,
-     "end_line": 397
+     "line": 395,
+     "end_line": 404
     }
    ],
    "cites": [
@@ -658,8 +695,8 @@
    "title": "Contraction correspondence",
    "label": "thm:contraction-correspondence",
    "file": "sections/s3-contraction.tex",
-   "line": 439,
-   "end_line": 456,
+   "line": 446,
+   "end_line": 463,
    "section": "3.3",
    "section_title": "The correspondence and the axioms",
    "status_class": "by hand",
@@ -668,8 +705,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 459,
-     "end_line": 539
+     "line": 466,
+     "end_line": 546
     }
    ],
    "cites": [
@@ -694,8 +731,8 @@
    "title": "Stellar resolution",
    "label": "prop:contraction-stellar",
    "file": "sections/s3-contraction.tex",
-   "line": 595,
-   "end_line": 614,
+   "line": 602,
+   "end_line": 621,
    "section": "3.4",
    "section_title": "Instances",
    "status_class": "by hand",
@@ -730,8 +767,8 @@
    "title": "Forgetting the labels",
    "label": "prop:forget",
    "file": "sections/s3-contraction.tex",
-   "line": 625,
-   "end_line": 632,
+   "line": 632,
+   "end_line": 639,
    "section": "3.4",
    "section_title": "Instances",
    "status_class": "by hand",
@@ -740,8 +777,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 636,
-     "end_line": 642
+     "line": 643,
+     "end_line": 649
     }
    ],
    "cites": [
@@ -766,8 +803,8 @@
    "title": "Relational contraction",
    "label": "ex:contraction-relational",
    "file": "sections/s3-contraction.tex",
-   "line": 666,
-   "end_line": 723,
+   "line": 673,
+   "end_line": 730,
    "section": "3.4",
    "section_title": "Instances",
    "status_class": "none",
@@ -792,8 +829,8 @@
    "title": "Commutative unification fails staging",
    "label": "prop:contraction-commutative",
    "file": "sections/s3-contraction.tex",
-   "line": 781,
-   "end_line": 800,
+   "line": 788,
+   "end_line": 807,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -828,8 +865,8 @@
    "title": "No staged contraction on lists",
    "label": "rem:contraction-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 819,
-   "end_line": 870,
+   "line": 826,
+   "end_line": 877,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -854,8 +891,8 @@
    "title": "Witnessed contraction",
    "label": "def:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 920,
-   "end_line": 957,
+   "line": 927,
+   "end_line": 964,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -878,8 +915,8 @@
    "title": "Witnessed contraction is staged",
    "label": "prop:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 976,
-   "end_line": 984,
+   "line": 983,
+   "end_line": 991,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -914,8 +951,8 @@
    "title": "Witnessed contraction averages orientations",
    "label": "prop:contraction-averages",
    "file": "sections/s3-contraction.tex",
-   "line": 1018,
-   "end_line": 1043,
+   "line": 1025,
+   "end_line": 1050,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -951,8 +988,8 @@
    "title": "Ranked lists and pairs",
    "label": "rem:contraction-ranked",
    "file": "sections/s3-contraction.tex",
-   "line": 1061,
-   "end_line": 1091,
+   "line": 1068,
+   "end_line": 1098,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1159,14 +1196,20 @@
    "end_line": 436,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the formal multiplicity/factorial power-series identity underlying (1), Contraction.seriesExp_classSeries; the identification of family groupoid classes and their automorphisms, finiteness of the groupoids, and (2)--(5) are by hand.",
+   "lean": [
+    {
+     "name": "Contraction.seriesExp_classSeries",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/ClassSeries.lean",
+     "line": 168
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 450,
-     "end_line": 463
+     "line": 452,
+     "end_line": 465
     },
     {
      "file": "sections/app-proofs-execution.tex",
@@ -1214,8 +1257,8 @@
    "title": "Correspondence",
    "label": "thm:correspondence",
    "file": "sections/s4-execution.tex",
-   "line": 488,
-   "end_line": 507,
+   "line": 490,
+   "end_line": 509,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -1230,8 +1273,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 515,
-     "end_line": 526
+     "line": 517,
+     "end_line": 528
     }
    ],
    "cites": [
@@ -1265,8 +1308,8 @@
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 536,
-   "end_line": 544,
+   "line": 538,
+   "end_line": 546,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -1281,8 +1324,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 549,
-     "end_line": 553
+     "line": 551,
+     "end_line": 555
     }
    ],
    "cites": [
@@ -1306,8 +1349,8 @@
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 563,
-   "end_line": 573,
+   "line": 565,
+   "end_line": 575,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -1332,8 +1375,8 @@
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 575,
-   "end_line": 585,
+   "line": 577,
+   "end_line": 587,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -1356,8 +1399,8 @@
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 587,
-   "end_line": 596,
+   "line": 589,
+   "end_line": 598,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -1384,13 +1427,54 @@
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 617,
-   "end_line": 637,
+   "line": 619,
+   "end_line": 639,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: on the class algebra with infinitely many positions over a characteristic-zero field: (1) Contraction.LinearContractionSystem.paramFlow_zero and Contraction.LinearContractionSystem.paramFlow_paramFlow under (C1), (C2), (C4); the commutation equivalence under (C2), Contraction.LinearContractionSystem.paramFlow_paramFlow_iff. (2) Contraction.LinearContractionSystem.classContraction_flow_equation under (C2), (C3); (3) Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp under (C2) for arbitrary requirement sets. The list-model transport gives (1) and (3) under completeness: Contraction.paramFlow_zero, Contraction.paramFlow_paramFlow and Contraction.seriesLog_expectation_seriesExp; the list-model versions of (2) and other requirement sets are not separately formalised. Computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra.",
+   "lean": [
+    {
+     "name": "Contraction.LinearContractionSystem.paramFlow_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
+     "line": 506
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.paramFlow_paramFlow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
+     "line": 514
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.paramFlow_paramFlow_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean",
+     "line": 504
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.classContraction_flow_equation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean",
+     "line": 364
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
+     "line": 539
+    },
+    {
+     "name": "Contraction.paramFlow_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean",
+     "line": 130
+    },
+    {
+     "name": "Contraction.paramFlow_paramFlow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean",
+     "line": 137
+    },
+    {
+     "name": "Contraction.seriesLog_expectation_seriesExp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean",
+     "line": 147
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-execution.tex",
@@ -1420,18 +1504,59 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 672,
-   "end_line": 681,
+   "line": 683,
+   "end_line": 692,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: on the class algebra with infinitely many positions over a characteristic-zero field: Contraction.LinearContractionSystem.paramCoeff_zero_classFlow, Contraction.LinearContractionSystem.paramCoeff_succ_classFlow (C2), (C3), Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow and Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum (C2); in the list model under completeness, Contraction.paramCoeff_zero_flow_contraction, Contraction.paramCoeff_succ_flow_contraction, Contraction.finite_support_coeff_paramCoeff_flow_contraction and Contraction.seriesLog_expectation_eq_finsum. Computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra.",
+   "lean": [
+    {
+     "name": "Contraction.LinearContractionSystem.paramCoeff_zero_classFlow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
+     "line": 551
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.paramCoeff_succ_classFlow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
+     "line": 557
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
+     "line": 569
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
+     "line": 589
+    },
+    {
+     "name": "Contraction.paramCoeff_zero_flow_contraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean",
+     "line": 160
+    },
+    {
+     "name": "Contraction.paramCoeff_succ_flow_contraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean",
+     "line": 167
+    },
+    {
+     "name": "Contraction.finite_support_coeff_paramCoeff_flow_contraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean",
+     "line": 179
+    },
+    {
+     "name": "Contraction.seriesLog_expectation_eq_finsum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean",
+     "line": 197
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 685,
-     "end_line": 691
+     "line": 703,
+     "end_line": 709
     }
    ],
    "cites": [
@@ -1454,8 +1579,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 713,
-   "end_line": 739,
+   "line": 731,
+   "end_line": 757,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -1480,8 +1605,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 746,
-   "end_line": 759,
+   "line": 764,
+   "end_line": 777,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -4539,8 +4664,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 1113,
-   "end_line": 1112,
+   "line": 1120,
+   "end_line": 1119,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",

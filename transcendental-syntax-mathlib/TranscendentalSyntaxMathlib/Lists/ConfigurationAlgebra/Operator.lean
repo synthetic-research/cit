@@ -26,8 +26,16 @@ identity).
   (`contraction_apply_eq_of_mem_free`, `contraction_mem_free`), as the proof of Theorem 5.3(3)
   uses.
 
-The fusion bracket (Definition 4.3) and Propositions 4.4 and 4.5 are not formalised: the expectation
-and its tower law (Theorem 5.3) do not use them.
+The fusion bracket (Definition 4.3) and Propositions 4.4 and 4.5 are not formalised in this module:
+the expectation and its tower law (Theorem 5.3) do not use them. In Paper II (Algebra) at main
+1bc4e5e9 the bracket is Definition 3.5 (ALG-017), formalised for any linear operator as
+`fusionBracket` (`TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean`).
+Proposition 3.6 there (ALG-018), *Fusion is binary resolution*, and Proposition 3.7 (ALG-019),
+*Contraction is of order two*, are formalised for linear contraction systems with (C2) and (C3) as
+`fusionBracket_classContraction_single` and `orderAtMostTwo_classContraction`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`), and Proposition 3.7
+for this operator as `orderAtMostTwo_contraction_of_listSystem`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean`).
 -/
 
 namespace Contraction
