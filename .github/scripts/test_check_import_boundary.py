@@ -300,10 +300,12 @@ class PackageTest(unittest.TestCase):
                                      {"core:Interactions/Sign"})
         self.assertEqual(package_reach("ExecutionRules"),
                          {"ExecutionRules", "core:Interactions/Sign"})
-        # Width/ extends the core's Width/Chains/: it reaches that folder, with the unification
-        # and the terms it reaches, and no other folder of the second package.
+        # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
+        # with what they reach in the core, and no other folder of the second package.
         self.assertEqual(package_reach("Width"),
-                         {"Width", "core:Width/Chains", "core:Terms/Unification", "core:Terms"})
+                         {"Width", "core:Width/Chains", "core:Width/Patterns",
+                          "core:Width/BinaryClauses", "core:Ground", "core:Execution",
+                          "core:Interactions", "core:Terms/Unification", "core:Terms"})
         # An edge to a core folder brings what that folder reaches in the core.
         self.assertLessEqual({"core:Ground", "core:Execution", "core:Interactions",
                               "core:Terms/Unification", "core:Terms"},
