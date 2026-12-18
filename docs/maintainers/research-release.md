@@ -27,13 +27,13 @@ Before issuing a research release or announcing its results broadly:
 
 ## Rights and attribution
 
-The owner confirmed that Synthetic合同会社 holds rights to the project's original material and authorised Apache-2.0 for original research code and CC BY 4.0 for original papers and exposition, excluding third-party material. The [repository licence](../LICENSE.md) defines the scope; the [licensing guide](licensing.md) records the decision and remaining provenance review. Before a release, confirm which third-party materials may be distributed, relevant publication terms, and any additional contributors or provenance changes. The repository citation author is Rin Arakaki, with the repository hosted by Synthetic Research; this does not change individual paper authorship.
+The owner confirmed that Synthetic LLC holds rights to the project's original material and authorised Apache-2.0 for original research code and CC BY 4.0 for original papers and exposition, excluding third-party material. The [repository licence](../../LICENSE.md) defines the scope; the [licensing guide](licensing.md) records the decision and remaining provenance review. Before a release, confirm which third-party materials may be distributed, relevant publication terms, and any additional contributors or provenance changes. The repository citation author is Rin Arakaki, with the repository hosted by Synthetic Research; this does not change individual paper authorship.
 
 Verify human authorship and acknowledgements for each manuscript; describe AI assistance accurately (including mathematical exploration, drafting and verification where applicable). Do not imply that AI-generated proofs have been independently verified or that a tool is a responsible human author. Disclose material remaining uncertainty and record reviewer contributions with consent.
 
 ## Repository architecture
 
-Keep the Lean packages separated by software dependencies and organize mathematical namespaces and modules by mathematical meaning and dependencies. The [placement plan](placement-plan.md) describes the current architecture. The papers expose the theory; they do not determine where the Lean mathematics belongs.
+Keep the Lean packages separated by software dependencies and organize mathematical namespaces and modules by mathematical meaning and dependencies. The [placement plan](../placement-plan.md) describes the current architecture. The papers expose the theory; they do not determine where the Lean mathematics belongs.
 
 A release does not require solving all open architectural questions. It does require identifying representational boundaries, correspondence theorems, and claims whose proof is not fully mechanised. Make later mathematical restructuring a separately reviewed change.
 

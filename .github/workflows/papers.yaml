@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -23,8 +23,8 @@ jobs:
         run: bash tex/test-build-papers.sh
       - name: Install TeX Live and the paper fonts
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-luatex texlive-latex-extra texlive-pictures texlive-fonts-recommended tex-gyre fonts-texgyre fonts-texgyre-math lmodern
+          sudo apt update
+          sudo apt install -y --no-install-recommends texlive-luatex texlive-latex-extra texlive-pictures texlive-fonts-recommended tex-gyre fonts-texgyre fonts-texgyre-math lmodern
       - name: Build manuscripts
         run: bash tex/build-papers.sh "$RUNNER_TEMP/papers"
       - name: Record installed TeX and font packages

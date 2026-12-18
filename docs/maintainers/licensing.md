@@ -2,7 +2,7 @@
 
 **Owner decision (18 December 2026):** license original research code under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) and original papers and exposition under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-**Rights-holder confirmation (18 December 2026):** the owner confirmed that Synthetic合同会社 holds the rights to the project's original code and exposition and authorised the licences for those materials only, explicitly excluding third-party material. The [repository licence notice](../LICENSE.md) defines the effective scope. The separate review of third-party excerpts remains a research-release gate.
+**Rights-holder confirmation (18 December 2026):** the owner confirmed that Synthetic LLC holds the rights to the project's original code and exposition and authorised the licences for those materials only, explicitly excluding third-party material. The [repository licence notice](../../LICENSE.md) defines the effective scope. The separate review of third-party excerpts remains a research-release gate.
 
 ## Licence scope
 

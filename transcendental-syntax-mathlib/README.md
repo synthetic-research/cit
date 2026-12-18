@@ -1,8 +1,8 @@
-# TranscendentalSyntaxMathlib
+# Mathlib-dependent Lean library
 
-A Lean package that formalises the paper *Execution in Transcendental Syntax as an Algebra of
-Contraction* (the contraction paper). Its Lean comments cite the paper at commit `a38b294d` of the
-branch `paper/contraction`, by statement number.
+The Lake package `transcendental-syntax-mathlib` provides the `TranscendentalSyntaxMathlib` library, building on the [core library](../transcendental-syntax/README.md) and Mathlib. It formalises mathematical structures and results about contraction systems, weighted execution, observation, types and resources. See the [research overview](../README.md) for the current manuscript series.
+
+The module index and proof coverage below retain the paper versions and statement references used when the respective modules were developed. These are technical cross-references, not claims that every current manuscript result has been formalised.
 
 ## Design
 

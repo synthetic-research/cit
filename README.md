@@ -1,64 +1,69 @@
 # Transcendental Syntax
 
-A research programme on compositional interaction, execution, observation, logic and resources, developed in the tradition of Jean-Yves Girard's transcendental syntax and stellar resolution (Eng and Seiller).
+A research programme by Rin Arakaki, hosted by Synthetic Research, on the structure, algebra, logic and resources of compositional interaction. It develops the tradition of Jean-Yves Girard's transcendental syntax and the stellar resolution calculus of Eng and Seiller.
 
-**Research in progress.** This repository contains working manuscripts, Lean formalisation, computational checks and a record of the development of the theory. A passing build or a result in a draft is not a claim of independent peer review. The publication units and headline results are still being assessed.
+## The mathematical question
 
-## The question
+What must execution retain in order to compose, and what can a context observe about the result?
 
-What must execution retain in order to compose, and what can a context observe about its result?
+In stellar resolution, a programme is a family of clauses. Interactions link complementary literals and solve the equations of these links. Execution collects the accepted interactions. Executing a programme in stages and retaining only its residual clauses can lose information about obligations, eligibility and symmetries.
 
-A programme consists of clauses. Interactions link complementary literals and unify their arguments; execution collects the outcomes of accepted interactions. When execution is performed in stages, retaining only the residual clauses can lose information about obligations, eligibility and symmetries. The research develops structural and algebraic descriptions of that information, then studies how it affects logical types, proofs and the resources needed to observe them.
-
-Stellar resolution is a reference calculus, not the boundary of the proposed theory. The [source readings](docs/README.md#readings-of-the-sources) record the relationship to the existing literature.
+Our approach is to identify the information that makes execution compositional, derive its weighted algebra, and use contextual observation to study logical types, proofs and the cost of testing. Stellar resolution is the running example of a more general framework of contraction systems.
 
 ## A Theory of Compositional Interaction
 
-The four current manuscripts explore the following questions. Their sources and results ledgers are available here; the manuscripts are drafts, not publication notices.
+The four manuscripts develop the theory from execution to logic and resources:
 
-| Paper | Subject | Sources | Results |
-| --- | --- | --- | --- |
-| I. Structure | What execution must remember; staging, symmetry, and contextual observation | [TeX](tex/structure/) | [Ledger](tex/structure/ledger/results.md) |
-| II. Algebra | Contraction systems, weighted execution, its algebraic formula and exact conditions | [TeX](tex/algebra/) | [Ledger](tex/algebra/ledger/results.md) |
-| III. Logic | Types, tests, uniform points and the interpretation of proofs | [TeX](tex/logic/) | [Ledger](tex/logic/ledger/results.md) |
-| IV. Resources | Observational rank, complexity and the number of tests needed | [TeX](tex/resources/) | [Ledger](tex/resources/ledger/results.md) |
+| Paper | Mathematical content |
+| --- | --- |
+| [I. Structure](tex/structure/) | Information loss under plain staging; structural conditions for enriched staging; what contexts can distinguish through residuals, weights and counts. |
+| [II. Algebra](tex/algebra/) | A weighted execution formula using an exponential of a contraction operator, projection and logarithm; its axiom-dependent composition laws and relation to Wick's theorem and geometry of interaction. |
+| [III. Logic](tex/logic/) | Types defined by points and tests; conditions under which uniform points correspond to multiplicative linear logic proof nets; exponential structure and its limitations. |
+| [IV. Resources](tex/resources/) | Observational rank, decision complexity of restricted balanced programmes, and the number of tests needed to define types. |
 
-Companion manuscripts: [Composition under Structural Maximality](tex/maximality-supplement/) and [Where the Sources' Statements Fail](tex/sources-note/).
+Companion manuscripts address [composition under structural maximality](tex/maximality-supplement/) and [the scope of particular statements in the stellar resolution literature](tex/sources-note/).
 
-**Read the PDFs:** the [Papers workflow](https://github.com/synthetic-research/transcendental-syntax/actions/workflows/papers.yaml) builds the drafts on main and pull requests and stores the PDFs as Actions artifacts (GitHub sign-in may be needed; these artifacts expire). See [build instructions](tex/README.md) to reproduce them locally. Public, permanent release assets will be linked from [Releases](https://github.com/synthetic-research/transcendental-syntax/releases) after approval of a versioned research release.
+**Status:** these are working manuscripts, not announced research releases or independently refereed publications. The subjects above describe the results studied in the drafts; their precise statements, hypotheses and proof status are in the papers.
 
-## Explore the mathematics
-
-- [Theory map](docs/theory-map.md): the mathematical dependency graph, relationships, result families and foundational questions.
-- [Vocabulary](docs/essential-vocabulary.md): the current terminology.
-- [Reconstruction](docs/reconstruction.md): the core calculus, rationale and earlier formalisation.
-- [Source readings and audits](docs/README.md): comparisons with the primary literature and their recorded scope.
-- [Research tracker](https://github.com/synthetic-research/transcendental-syntax/issues/675): remaining mathematical questions, verification and publication decisions.
+A versioned research release is not yet available. Approved editions will be made available as PDFs in [Releases](https://github.com/synthetic-research/transcendental-syntax/releases). For the current working manuscripts, see the [TeX sources and build instructions](tex/README.md).
 
 ## Formalisation and reproducibility
 
-| Component | Purpose |
+The mathematical library is written in Lean 4. Its two Lake packages are separated by software dependencies; the modules are organised by mathematical objects and dependencies.
+
+| Library | Scope |
 | --- | --- |
-| [Core Lean library](transcendental-syntax/README.md) | Terms, interactions, execution, staging, their concrete models and source correspondence; no external mathematical package |
-| [Mathlib-dependent Lean library](transcendental-syntax-mathlib/README.md) | Abstract contraction systems, execution rules, types, algebra and concrete models |
-| [Results ledgers](tex/ledger/README.md) | Stable result IDs, statements, proof locations, references to formal declarations and recorded checking status |
-| [Computational checks](tex/README.md) | Paper-specific experiments and their scope |
+| [Core Lean library](transcendental-syntax/README.md) | Terms, interactions and unification, execution and staging, concrete models and source correspondence; no external mathematical package. |
+| [Mathlib-dependent library](transcendental-syntax-mathlib/README.md) | Contraction systems, weighted execution, observation, types, algebra and concrete models. |
 
-The Lean workflows build both packages using their pinned toolchains, enforce import boundaries, check for unused imports and audit the axioms of declarations. The ledger workflow checks the structure and consistency of the results ledgers, not the mathematical validity of every informal proof.
+The package READMEs describe what is formalised, the scope of the formal statements and how to reproduce the builds using the specified Lean toolchains. See also the [paper-specific computational checks](tex/README.md#computational-checks).
 
-```sh
-(cd transcendental-syntax && lake build --wfail)
-(cd transcendental-syntax-mathlib && lake build --wfail)
-bash tex/build-papers.sh
+A Lean theorem establishes its own formal statement under its stated assumptions; correspondence with an informal theorem in a paper must be checked. Computational experiments provide separate, scoped evidence. Not every result in the manuscripts is formalised.
+
+## Contributing and licensing
+
+Mathematical critiques, corrections, counterexamples and related literature are welcome. See [Contributing](CONTRIBUTING.md).
+
+Original research software is licensed under Apache-2.0 and original papers and exposition under CC BY 4.0. Copyright © 2026 Synthetic LLC. Third-party material is excluded; see the [licence notice](LICENSE.md) for the exact scope and terms.
+
+[Maintainer documentation](docs/maintainers/README.md).
+
+## Citation
+
+**Mathematical results.** Cite the relevant paper under the authors and full title given in that manuscript. Prefer its published article or versioned preprint, if available. To cite a working draft, identify the exact version (commit SHA or release tag), year, and permalink to the manuscript. Refer to a theorem, section or page in that version when relevant.
+
+For example, a working-draft citation template:
+
+```bibtex
+@unpublished{arakaki-compositional-interaction-i,
+  author = {Arakaki, Rin},
+  title = {A Theory of Compositional Interaction I: Structure},
+  note = {Working draft, commit <full SHA>},
+  year = {<year of snapshot>},
+  url = {<permalink to the exact manuscript>}
+}
 ```
 
-See the package and paper READMEs for dependencies and detailed instructions.
+**Research software.** Cite *Transcendental Syntax*, Rin Arakaki, hosted by Synthetic Research, with the exact version or commit SHA and a permalink (or version-specific DOI once assigned). See [CITATION.cff](CITATION.cff) for citation metadata. When citing a formal result, include its fully qualified Lean declaration name at that version and cite the paper separately if relying on its mathematics.
 
-## Cite, contribute, and release
-
-- [Citation guide](docs/citation.md): cite a specific paper, library snapshot or stable result ID, not an unversioned claim.
-- [Research-release policy](docs/research-release.md): what distinguishes a working draft from a citable, reviewed release.
-- [Contribution guide](CONTRIBUTING.md): how to report errors, compare statements, and propose changes.
-- [Repository releases](https://github.com/synthetic-research/transcendental-syntax/releases).
-
-Original research software is licensed under Apache-2.0 and original papers and exposition under CC BY 4.0, within the scope of the [repository licence](LICENSE.md). Third-party material is excluded. See the [licensing guide](docs/licensing.md) for rights, attribution and the remaining provenance review.
+Credit the antecedent literature for results and ideas originating there. No release identifier or DOI is asserted until it has actually been assigned.

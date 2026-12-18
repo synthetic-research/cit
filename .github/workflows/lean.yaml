@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - name: Check that every module is in a listed folder, imports only along the permitted edges and is reachable from the root
@@ -81,7 +81,7 @@ jobs:
   # namespace `Contraction`, which depends on Mathlib and on the core package `transcendental-syntax/`
   # by path. Its build also builds the core, in the core's `.lake`.
   transcendental-syntax-mathlib:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
