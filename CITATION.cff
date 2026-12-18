@@ -1,7 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this research software, cite the exact release or commit. For mathematical results, cite the relevant manuscript separately; see docs/citation.md."
+message: "If you use this research software, cite the exact release or commit. For mathematical results, cite the relevant manuscript separately; see docs/citation.md. Original software is Apache-2.0; see LICENSE.md for the separate content licence and exclusions."
 title: "Transcendental Syntax"
 type: software
+license: Apache-2.0
 authors:
   - name: Synthetic Research
 repository-code: "https://github.com/synthetic-research/transcendental-syntax"

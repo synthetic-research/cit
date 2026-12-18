@@ -61,4 +61,4 @@ See the package and paper READMEs for dependencies and detailed instructions.
 - [Contribution guide](CONTRIBUTING.md): how to report errors, compare statements, and propose changes.
 - [Repository releases](https://github.com/synthetic-research/transcendental-syntax/releases).
 
-The selected licensing direction is Apache-2.0 for original research code and CC BY 4.0 for original papers and exposition. The licence grant is pending rights and provenance review; public accessibility alone does not grant these permissions. See the [licensing guide](docs/licensing.md).
+Original research software is licensed under Apache-2.0 and original papers and exposition under CC BY 4.0, within the scope of the [repository licence](LICENSE.md). Third-party material is excluded. See the [licensing guide](docs/licensing.md) for rights, attribution and the remaining provenance review.

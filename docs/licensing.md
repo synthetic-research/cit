@@ -2,9 +2,9 @@
 
 **Owner decision (18 December 2026):** license original research code under [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) and original papers and exposition under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
-**Status:** this records the chosen direction; it does not itself grant those licences. The effective licence notices and their legal scope require rights-holder confirmation and review of material not owned by the project.
+**Rights-holder confirmation (18 December 2026):** the owner confirmed that Synthetic合同会社 holds the rights to the project's original code and exposition and authorised the licences for those materials only, explicitly excluding third-party material. The [repository licence notice](../LICENSE.md) defines the effective scope. The separate review of third-party excerpts remains a research-release gate.
 
-## Intended scope
+## Licence scope
 
 | Artifact | Intended licence |
 | --- | --- |
@@ -30,12 +30,12 @@ Known areas requiring particular attention include:
 
 An initial repository tree and indexed-text search found these areas, not an exhaustive clearance of every quotation or source file. Do not take the absence of copyright headers as proof of ownership.
 
-## Before enabling the licences
+## Before the first scholarly release
 
-1. Confirm the legal copyright holder(s) for each category of original material and authority to grant the selected licences, including earlier contributions.
+1. Record the confirmed legal copyright holder and scope of the original material. Reassess any contributions or work whose ownership is unclear rather than assuming they are covered.
 2. Identify third-party excerpts, figures, code and other material in the release snapshot. Preserve attribution, notices and applicable licences; obtain permission where needed, or omit/rewrite material not cleared for the intended distribution.
-3. Decide the exact scope of the licence notices and explicitly exclude third-party material outside that scope. Include the complete Apache licence text, and point to the official CC BY legal code; use clear SPDX identifiers and per-artifact notices where needed.
-4. Add effective licence notices and author attribution to the selected release, including its manuscript PDFs. Check journal and archive requirements before submission.
+3. Preserve the exact scope in the repository licence notice, include the licence texts, and explicitly exclude third-party material outside that scope. Use clear SPDX identifiers and artifact-specific notices where needed.
+4. Verify the licence notices and author attribution in the selected release, including its manuscript PDFs. Check journal and archive requirements before submission.
 5. Record the approved scope and review evidence at the released commit in the [research-release record](research-release.md).
 
-The public working tree and Git history do not become retrospectively licensed merely because this document records a planned direction.
+The licence notice applies to the original material in the snapshot bearing it. It does not retrospectively relicense all Git history or confer rights to material owned by others.
