@@ -21,7 +21,7 @@ The four manuscripts develop the theory from execution to logic and resources:
 | [III. Logic](tex/logic/) | Types defined by points and tests; conditions under which uniform points correspond to multiplicative linear logic proof nets; exponential structure and its limitations. |
 | [IV. Resources](tex/resources/) | Observational rank, decision complexity of restricted balanced programmes, and the number of tests needed to define types. |
 
-Companion manuscripts address [composition under structural maximality](tex/maximality-supplement/) and [the scope of particular statements in the stellar resolution literature](tex/sources-note/).
+Companion manuscripts address [composition under structural maximality](tex/maximality-supplement/) and [the scope of particular statements in the stellar resolution literature](tex/sources-note/). See also [readings of the primary sources](docs/README.md#readings-of-the-sources).
 
 **Status:** these are working manuscripts, not announced research releases or independently refereed publications. The subjects above describe the results studied in the drafts; their precise statements, hypotheses and proof status are in the papers.
 
