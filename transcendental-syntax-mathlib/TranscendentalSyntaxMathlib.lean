@@ -194,6 +194,9 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.InertItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafFacts
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShapeTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.InstanceCounts
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LabelledClasses
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
+import TranscendentalSyntaxMathlib.Lists.AtOne.ProgrammeSums
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.DerivationExamples
 import TranscendentalSyntaxMathlib.Analysis.PolynomialGenerators
