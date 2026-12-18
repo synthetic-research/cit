@@ -10,12 +10,20 @@ scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 
 papers=(structure algebra logic resources maximality-supplement sources-note)
-for command in lualatex bibtex sha256sum; do
+for command in lualatex bibtex; do
     command -v "$command" >/dev/null || {
         echo "Missing required command: $command" >&2
         exit 1
     }
 done
+if command -v sha256sum >/dev/null; then
+    checksum=(sha256sum)
+elif command -v shasum >/dev/null; then
+    checksum=(shasum -a 256)
+else
+    echo "Missing SHA-256 tool (sha256sum or shasum)" >&2
+    exit 1
+fi
 
 # A successful artifact must not contain a PDF left over from an earlier run.
 for paper in "${papers[@]}"; do
@@ -29,14 +37,20 @@ build_one() (
     tex=(lualatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error)
     "${tex[@]}" main.tex || exit 1
     bibtex main || exit 1
-    "${tex[@]}" main.tex || exit 1
-    "${tex[@]}" main.tex || exit 1
-    # The last pass must not leave missing references/citations.
-    if grep -Ei 'undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed|Rerun to get cross-references right' main.log; then
-        echo "Unresolved references or citations in $paper" >&2
-        exit 1
-    fi
-    test -s main.pdf || exit 1
+    # Long manuscripts can shift page numbers after the table of contents
+    # changes. Give cross-references time to converge, but keep a hard bound.
+    unresolved='undefined references|undefined citations|Citation .* undefined|Reference .* undefined|Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right'
+    for pass in {1..8}; do
+        "${tex[@]}" main.tex || exit 1
+        test -s main.log || exit 1
+        if (( pass >= 2 )) && ! grep -Eiq "$unresolved" main.log; then
+            test -s main.pdf || exit 1
+            exit 0
+        fi
+    done
+    grep -Ei "$unresolved" main.log || true
+    echo "References or citations did not converge in $paper after 8 post-BibTeX passes" >&2
+    exit 1
 )
 
 status=0
@@ -73,7 +87,7 @@ fi
 (
     cd -- "$out/pdf"
     for paper in "${papers[@]}"; do
-        sha256sum "$paper.pdf"
+        "${checksum[@]}" "$paper.pdf"
     done > SHA256SUMS
 )
 echo "PDFs and build record: $out/pdf"

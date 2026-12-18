@@ -18,7 +18,7 @@ Before issuing a research release or announcing its results broadly:
 
 ## Artifact distribution
 
-- The [Papers workflow](https://github.com/synthetic-research/transcendental-syntax/actions/workflows/papers.yaml) builds drafts on pushes and pull requests and uploads expiring artifacts.
+- The [Papers workflow](https://github.com/synthetic-research/transcendental-syntax/actions/workflows/papers.yaml) builds drafts on pushes to main and pull requests and uploads expiring artifacts.
 - For the first research release, choose a versioned tag on the reviewed commit. Build all included artifacts from exactly that commit. Attach PDFs, their checksums, sources (or the exact commit archive), relevant verification evidence, and the manifest to a GitHub release.
 - A release remains a draft until the owner approves publishing. No workflow publishes releases automatically.
 - Use stable public release links for readers; avoid expiring Actions artifacts as scholarly citations.

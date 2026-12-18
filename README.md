@@ -25,7 +25,7 @@ The four current manuscripts explore the following questions. Their sources and 
 
 Companion manuscripts: [Composition under Structural Maximality](tex/maximality-supplement/) and [Where the Sources' Statements Fail](tex/sources-note/).
 
-**Read the PDFs:** the [Papers workflow](https://github.com/synthetic-research/transcendental-syntax/actions/workflows/papers.yaml) builds the drafts and stores the PDFs as Actions artifacts (GitHub sign-in may be needed; these artifacts expire). See [build instructions](tex/README.md) to reproduce them locally. Public, permanent release assets will be linked from [Releases](https://github.com/synthetic-research/transcendental-syntax/releases) after approval of a versioned research release.
+**Read the PDFs:** the [Papers workflow](https://github.com/synthetic-research/transcendental-syntax/actions/workflows/papers.yaml) builds the drafts on main and pull requests and stores the PDFs as Actions artifacts (GitHub sign-in may be needed; these artifacts expire). See [build instructions](tex/README.md) to reproduce them locally. Public, permanent release assets will be linked from [Releases](https://github.com/synthetic-research/transcendental-syntax/releases) after approval of a versioned research release.
 
 ## Explore the mathematics
 

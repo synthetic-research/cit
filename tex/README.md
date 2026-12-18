@@ -31,7 +31,7 @@ lualatex main
 lualatex main
 ```
 
-Building one document needs no other folder. The continuous build fails on compilation errors and unresolved references or citations. It does not check the mathematical correctness of the papers.
+Building one document needs no other folder. The continuous build repeats LuaLaTeX until references and citations stabilize, up to eight passes after BibTeX; it fails on compilation errors or unresolved references or citations. It does not check the mathematical correctness of the papers.
 
 ## Computational checks
 
