@@ -32,16 +32,17 @@ renaming, is the least length of a list that covers them up to renaming (`WordFl
 Uses, from the core: `ResourcePath.Path` with `first`, `last` and `realizes`;
 `GroundBasis.Instance` and `GroundBasis.Variant`. From Lean's library: `List.replicate`,
 `List.flatMap`, `List.range`, `List.rotate_mod`, `Classical.epsilon`, `Nat.find`. From this
-package: `Width/SharedValues.lean` (`FlowOf`, `pathOf`, `tuple`, `flowWord`, `sharedWord`,
-`rotationPath`, `rotationPower`, `realizes_rotationPath`, `realizes_flowWord`, `realizes_stages`,
-`SharedValueFlow`, `sharedValueFlow_iff`, `rotationWord`, `shared_values_defined`,
-`shared_values_injective`, `instance_first`, `instance_last`, `exists_flowOf_of_realizes`),
-`Width/DisjointFlows.lean` (`appendPath`, `appendPath_assoc`, `withFront`, `withBack`,
-`realizes_appendPath`, `variant_trans`, `variant_symm`), `Width/DisjointCertificate.lean`
-(`optRealizes`, `realizes_withBack`), `Width/DisjointProducts.lean` (`variant_of_instances`,
-`instance_iff_of_variant`, `realizes_one_iff`), `Width/ClosingRotation.lean` (`tuple_of_instance`,
-`last_flowWord`), `Width/ProgrammeWords.lean` (`pathOfWord`, `pathOfWord_append`, `CoversWords`)
-and `Width/FlowAndRotation.lean` (`gcFlows`, `pathOf_replicate_rotation`).
+package: `Width/SharedValues.lean` (`FlowOf`, `pathOf`, `tuple`, `flowWord`, `sharedPart`,
+`sharedWord`, `rotationPath`, `rotationPower`, `realizes_rotationPath`, `realizes_flowWord`,
+`realizes_stages`, `SharedValueFlow`, `sharedValueFlow_iff`, `rotationWord`,
+`shared_values_defined`, `shared_values_injective`, `instance_first`, `instance_last`,
+`realizes_of_flowOf`, `exists_flowOf_of_realizes`), `Width/DisjointFlows.lean` (`appendPath`,
+`appendPath_assoc`, `withBack`, `realizes_appendPath`, `variant_trans`, `variant_symm`),
+`Width/DisjointCertificate.lean` (`optRealizes`, `realizes_withBack`),
+`Width/DisjointProducts.lean` (`variant_of_instances`, `instance_iff_of_variant`,
+`realizes_one_iff`), `Width/ClosingRotation.lean` (`tuple_of_instance`, `last_flowWord`),
+`Width/ProgrammeWords.lean` (`pathOfWord`, `pathOfWord_append`, `CoversWords`) and
+`Width/FlowAndRotation.lean` (`gcFlows`, `pathOf_replicate_rotation`, `sharedValueFlow_mod`).
 -/
 
 namespace Contraction
