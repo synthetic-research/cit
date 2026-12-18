@@ -236,6 +236,7 @@ This is a graph, not an order of folders. An order would let every folder import
 | Lists/Cycles/ReverseProbes | Lists/Execution/Weighted; core Cycles/ReverseProbes |
 | Lists/Cycles/Counters | Lists/Cycles, Algebra/Matrix/Boundary; core Cycles/Counters |
 | Lists/Translation | Lists/Execution/Weighted, Lists/Families |
+| Width | core Width/Chains |
 
 The connection I1 added the edge Lists/ConfigurationAlgebra → ContractionSystems, through which the folder also reaches Algebra, so its row no longer lists Algebra. The connection I2 added the folder Lists/AtOne/Prog, with the edges Lists/AtOne/Prog → Lists/AtOne and Lists/AtOne/Prog → ExecutionRules, in place of the planned edge Lists/AtOne → ExecutionRules: the instance and its Prog need more than two modules, and Lists/AtOne itself keeps not reaching the abstract rules.
 
@@ -251,6 +252,7 @@ What the graph guarantees, checked on the computed graph:
 - **No theory imports Examples or Audit.** No folder outside them reaches them.
 - **The theory of cycles does not depend on width.** `Cycles/` reaches only Execution, Interactions and Terms.
 - **Inside Lists/,** Paper III's model (`Lists/AtOne/`) does not reach Paper IV's observation.
+- **`Width/` extends the core's `Width/Chains/`.** It reaches that folder, with `Terms/Unification` and `Terms`, and no other folder of the second package. Like `Lists/`, it works on the core's terms, so the first guarantee above is about the folders outside both.
 
 ## 6. Small code moves before the relocation
 

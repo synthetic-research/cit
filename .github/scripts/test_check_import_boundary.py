@@ -288,10 +288,10 @@ class PackageTest(unittest.TestCase):
                         self.assertNotIn(folder, package_reach(target))
 
     def test_what_the_graph_guarantees(self):
-        # Outside Lists/, no folder reaches the list model, and the only core module reached is
-        # the one of signs, from ExecutionRules/.
+        # Outside Lists/ and Width/, no folder reaches the list model, and the only core module
+        # reached is the one of signs, from ExecutionRules/.
         for folder in PACKAGE_FOLDERS:
-            if folder.startswith("Lists/"):
+            if folder.startswith("Lists/") or folder == "Width":
                 continue
             with self.subTest(folder=folder):
                 reached = package_reach(folder)
@@ -300,6 +300,10 @@ class PackageTest(unittest.TestCase):
                                      {"core:Interactions/Sign"})
         self.assertEqual(package_reach("ExecutionRules"),
                          {"ExecutionRules", "core:Interactions/Sign"})
+        # Width/ extends the core's Width/Chains/: it reaches that folder, with the unification
+        # and the terms it reaches, and no other folder of the second package.
+        self.assertEqual(package_reach("Width"),
+                         {"Width", "core:Width/Chains", "core:Terms/Unification", "core:Terms"})
         # An edge to a core folder brings what that folder reaches in the core.
         self.assertLessEqual({"core:Ground", "core:Execution", "core:Interactions",
                               "core:Terms/Unification", "core:Terms"},
