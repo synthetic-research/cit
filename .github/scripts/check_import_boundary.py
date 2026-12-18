@@ -104,7 +104,8 @@ PACKAGE_FOLDERS = {
     "Lists/Cycles/ReverseProbes": ["Lists/Execution/Weighted", "core:Cycles/ReverseProbes"],
     "Lists/Cycles/Counters": ["Lists/Cycles", "Algebra/Matrix/Boundary", "core:Cycles/Counters"],
     "Lists/Translation": ["Lists/Execution/Weighted", "Lists/Families"],
-    "Width": ["core:Width/Chains", "core:Width/Patterns"],
+    "Unification": ["core:Terms/Unification"],
+    "Width": ["core:Width/Chains", "core:Width/Patterns", "Unification"],
 }
 
 
