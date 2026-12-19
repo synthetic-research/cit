@@ -1,42 +1,47 @@
-# A Theory of Compositional Interaction
+# Compositional Interaction Theory
 
 **Rin Arakaki · Synthetic Research**
 
-Can we recognise a proof by the way it interacts with tests? This repository contains four working manuscripts and a Lean 4 library devoted to that question.
+**How can logic arise from interaction?** Following [Girard’s transcendental syntax](https://girard.perso.math.cnrs.fr/trsy1.pdf#page=4), we study how to recognise proofs by running programmes against tests. The goal is to find tests that accept every proof of a given formula and reject every other programme.
 
-The starting point is [Girard’s transcendental syntax](https://girard.perso.math.cnrs.fr/trsy1.pdf#page=4) and [Eng and Seiller’s stellar resolution](https://arxiv.org/abs/2207.08465). The first two papers ask which laws of execution follow from four axioms for *contraction*, the operation of joining complementary positions. Those laws also apply to [relations and tensors](docs/compositional-interaction.md#relations-and-tensors). The last two papers study how tests recognise proofs in the stellar model and what those tests cost.
+Consider a wire that carries a value unchanged. In [Eng and Seiller’s stellar resolution](https://arxiv.org/abs/2207.08465), the two ends share a variable. In a [Boolean relation](docs/compositional-interaction.md#relations-and-tensors), the wire is a table of all pairs $(x,x)$. Joining two wires means solving an equation between terms in the first model, or matching equal entries and discarding the joined columns in the second.
 
-[Mathematical guide](docs/compositional-interaction.md) · [Manuscripts](#manuscripts-and-sources) · [Lean](#formalisation-and-reproducibility) · [Citation](#citation)
+Both operations are instances of *contraction*. The same four axioms explain why execution can proceed in stages in both models. The manuscripts and Lean 4 library in this repository study these laws, the weights and symmetries of interactions, and the cost of recognising proofs.
 
-## A test for the identity wire
-
-A wire copies any input to its output. Add a second clause that copies just the constant $c$. Give each clause weight one. Both programmes realise the identity relation, but the second has two ways to copy $c$. Can a test tell them apart?
-
-In a [feedback test](docs/compositional-interaction.md#one-relation-two-verdicts), send $c$ from the output back to the input with weight $3/4$ each time. The total weight is $\log 4$ for the wire and infinite for the modified programme. Asking whether the total is finite separates the two.
-
-The wire also represents the identity axiom of linear logic. Can we rule out **every** alternative, each by some test that the wire passes? Finiteness alone falls short. Adding an independent empty result of weight one leaves every finite total finite. The [closed-wire theorem](docs/compositional-interaction.md#one-wire-and-all-formulas) explains when solving this one problem suffices to recognise proofs throughout unit-free multiplicative linear logic.
+[Mathematical guide](docs/compositional-interaction.md) · [Open problems](docs/compositional-interaction.md#open-problems) · [Manuscripts](#manuscripts-and-sources) · [Lean](#formalisation-and-reproducibility) · [Citation](#citation)
 
 ## Principal results
 
-Each result links to the [mathematical guide](docs/compositional-interaction.md) for its hypotheses, proof references and relationship to earlier work.
+Each result links to its hypotheses, proof references and related work. The results on proof recognition and computational resources concern the stellar model.
 
-| Result | Statement | Why it matters |
+| Result | What it says | Why it matters |
 | --- | --- | --- |
-| [Contraction](docs/compositional-interaction.md#contraction-and-typed-matchings) | Under the four axioms, the action on typed matchings determines contraction on a fixed family of configurations. | The flattened matching model gives a first comparison with [Kaufmann and Ward’s Feynman categories](https://arxiv.org/abs/1312.1269). |
-| [Staging](docs/compositional-interaction.md#execution-in-stages) | Two stages of execution and one stage with marked links give equivalent groupoids. | This preserves symmetries. With fixed obligations, staging is polynomial substitution. |
+| [Contraction](docs/compositional-interaction.md#contraction-and-typed-matchings) | On a fixed family of configurations, contraction and the action of typed matchings determine each other. | This gives a first comparison with [Kaufmann and Ward’s Feynman categories](https://arxiv.org/abs/1312.1269) at the level of positions. |
+| [Execution in stages](docs/compositional-interaction.md#execution-in-stages) | Two stages and a single stage with links marked by their stage of origin give equivalent groupoids. | This preserves symmetries. With fixed obligations, staging is substitution of polynomial functors. |
 | [Repeated execution](docs/compositional-interaction.md#when-repetition-matters) | With fixed requirements and realisation, repeating a stage changes its operator exactly when some allowed pair has two optional ends. | The same criterion applies to unification and tensor contraction. |
-| [Weighted execution](docs/compositional-interaction.md#counting-connected-interactions) | The weighted execution formula sums connected interactions, dividing each weight by the number of symmetries. | For clauses without variables, pairing all selected positions gives Wick’s Gaussian moments. |
+| [Weighted execution](docs/compositional-interaction.md#counting-connected-interactions) | The execution formula counts connected interactions, dividing each weight by the number of symmetries. | For clauses without variables, complete pairing gives the Gaussian moments of [Wick’s theorem](docs/compositional-interaction.md#wicks-theorem-and-modular-operads). |
 | [Geometry of interaction](docs/compositional-interaction.md#paths-cycles-and-the-determinant) | Merging parallel edges preserves [Seiller’s logarithmic circuit measurement](https://arxiv.org/abs/1205.6558). | Among finite-valued nonnegative functions of circuit weight, this invariance forces the logarithm up to scale. |
 | [Contextual equivalence](docs/compositional-interaction.md#what-contexts-can-distinguish) | Two programmes with nonisomorphic symmetry groups can agree in every context on residuals, counts and weights. | Execution can preserve more information than these observations recover. |
-| [The closed wire](docs/compositional-interaction.md#one-wire-and-all-formulas) | Suppose the empty list of weight one passes. For interval types, proof-net completeness is then equivalent to isolating the wire. | This reduces a question about all formulas to a test of the identity axiom. |
-| [Proof tests](docs/compositional-interaction.md#how-many-tests) | When only the empty list of weight one passes, finitely many tests recognise proof nets for any sequent with equally many atomic and dual leaves. | Some types on a single symbol still need infinitely many tests. |
+| [The closed wire](docs/compositional-interaction.md#one-wire-and-all-formulas) | Suppose the empty list of weight one passes. Interval types recognise exactly the proof nets of unit-free multiplicative linear logic if and only if tests can isolate the identity wire. | A question about every formula reduces to the identity axiom. |
+| [Proof tests](docs/compositional-interaction.md#how-many-tests) | When only the empty list of weight one passes, finitely many tests recognise proof nets for each unit-free multiplicative sequent with equally many atomic and dual leaves. | Some types on a single symbol still need infinitely many tests. |
 | [Exponentials](docs/compositional-interaction.md#copying-and-its-limits) | The model interprets copying soundly. If at least one scalar passes, the unprovable sequent $\vdash\,?\alpha$ has a uniform point. | Passing in every interpretation no longer guarantees a proof. |
-| [Variable bounds](docs/compositional-interaction.md#the-variable-bound) | Composition preserves a bound of two variables per balanced binary clause. Three permit unbounded growth. | For finite programmes of balanced rules on one symbol, existence jumps from PSPACE-complete to EXPSPACE-complete at three variables. |
+| [Variable bounds](docs/compositional-interaction.md#the-variable-bound) | Composition preserves a bound of two variables per balanced binary clause. Three permit unbounded growth. | For each $D\ge 1$, a programme of $4D+3$ clauses can produce a clause with $2^D$ variables. |
+| [Computational complexity](docs/compositional-interaction.md#the-variable-bound) | For finite programmes of balanced rules on one symbol, existence of an accepted interaction is PSPACE-complete at two variables per rule and EXPSPACE-complete at three. | The same jump occurs when deciding whether the total weight is finite. |
 | [Equality on points](docs/compositional-interaction.md#equality-on-points) | It is undecidable whether two finite programmes agree on every input point, even between two fixed compatible types. | A single input point and two possible outputs suffice for undecidability. |
 
-The guide closes with [open problems](docs/compositional-interaction.md#open-problems) about which tests characterise proofs and how much symmetry a context needs.
+## What can a test see?
+
+Start with the stellar wire. Add a second clause that copies just the constant $c$. Give each clause weight one. Both programmes realise the identity relation, but the second has two ways to copy $c$.
+
+In a [feedback test](docs/compositional-interaction.md#one-relation-two-verdicts), send $c$ from the output back to the input with weight $3/4$ each time. The total weight is $\log 4$ for the wire and infinite for the modified programme. Asking whether the total is finite separates the two.
+
+Tests **isolate the wire** if every alternative fails some test that the wire passes. Finiteness alone falls short. Adding an independent empty result of weight one leaves every finite total finite. In the stellar model, accepting only the empty list of weight one does isolate the wire.
+
+The wire represents the identity axiom. For interval types, [Paper III](docs/compositional-interaction.md#one-wire-and-all-formulas) shows how this one case determines proof recognition for every formula of unit-free multiplicative linear logic. [Does the same criterion work for tables?](docs/compositional-interaction.md#proof-recognition-beyond-stellar-resolution)
 
 ## Manuscripts and sources
+
+*A Theory of Compositional Interaction* is a series of four working manuscripts by Rin Arakaki.
 
 1. **[I. Structure](tex/structure/)** develops contraction systems, groupoid-valued execution and contextual equivalence.
 2. **[II. Algebra](tex/algebra/)** derives the weighted execution formula and relates it to Gaussian moments, modular operads and determinants.

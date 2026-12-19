@@ -2,7 +2,7 @@
 
 Two programmes can have exactly the same input–output relation and disagree on a test. Two programmes can also have different symmetry groups and agree on every test of a given kind. What determines the difference?
 
-This guide follows the question from the weight of one loop to the recognition of proofs. The numbered references are to the four working drafts of [*A Theory of Compositional Interaction*](../README.md#a-theory-of-compositional-interaction) by Rin Arakaki. Links to individual results identify the exact source revision. Links to Lean identify particular formal statements.
+This guide follows the question from the weight of one loop to the recognition of proofs. The numbered references are to the four working drafts of [*A Theory of Compositional Interaction*](../README.md#manuscripts-and-sources) by Rin Arakaki. Links to individual results identify the exact source revision. Links to Lean identify particular formal statements.
 
 ## One relation, two verdicts
 
@@ -295,6 +295,16 @@ For two fixed compatible types, one with a single input point and the other with
 [IV, fixed types and Theorem 8.14](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/resources/sections/s8-types.tex#L1007-L1085) · [Proof](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/resources/sections/app-proofs-types.tex#L1232-L1272)
 
 ## Open problems
+
+### Proof recognition beyond stellar resolution
+
+In [relational contraction](#relations-and-tensors) over a shared finite set, the identity wire is the diagonal relation. Each clause is a nonempty table. Within a table we ask whether a matching row exists. Across connected interactions we add weights.
+
+Compare **one table** of all rows $(a,a,b,b)$, where $a$ and $b$ are bits, with **two separate wires** joining the first pair of ports and the second pair. Give each clause weight one. Both descriptions impose the same equalities.
+
+Test each port with a separate clause requiring the value zero. Give the four tests weights $1/2,1,1/2,1$ in order and require every port to be linked. The table gives one connected interaction of weight $1/4$. The wires give two connected interactions, each of weight $1/2$. Accepting only the empty result of weight one therefore accepts the two wires and rejects the table.
+
+This calculation separates one pair of candidates. Under what assumptions on contraction and observation does [the closed-wire criterion](#one-wire-and-all-formulas) extend to arbitrary weighted series of relations? The staging theorem applies to both models. The proof in Paper III also uses properties of terms and unification.
 
 ### Tight types
 
