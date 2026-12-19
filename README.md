@@ -1,14 +1,12 @@
 # Compositional Interaction Theory
 
-**Rin Arakaki · Synthetic Research**
-
 **How can logic arise from interaction?** Following [Girard’s transcendental syntax](https://girard.perso.math.cnrs.fr/trsy1.pdf#page=4), we ask when the programmes that pass a formula’s tests are exactly its proofs.
 
 A wire carries a value unchanged. In [Eng and Seiller’s stellar resolution](https://arxiv.org/abs/2207.08465), its ends share a variable. In a [Boolean relation](docs/compositional-interaction.md#relations-and-tensors), the wire is the table of all pairs $(x,x)$. Joining two wires means solving a term equation in one model and matching table entries in the other.
 
 Both operations satisfy the same four laws of *contraction*. These laws explain why execution can proceed in stages. The four manuscripts and Lean 4 library in this repository explore what else survives a change of model, how to count interactions and what it costs to recognise proofs.
 
-[Introduction to the theory](docs/compositional-interaction.md) · [Open problems](docs/compositional-interaction.md#open-problems) · [Manuscripts](#manuscripts-and-sources) · [Lean](#formalisation-and-reproducibility) · [Citation](#citation)
+[Introduction to the theory](docs/compositional-interaction.md) · [Open problems](docs/compositional-interaction.md#open-problems)
 
 ## Principal results
 
