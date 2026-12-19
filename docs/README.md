@@ -2,8 +2,8 @@
 
 ## Mathematics and formalisation
 
-- [Research overview and citation](../README.md): the mathematical questions, manuscripts and how to cite them.
-- [A guide to compositional interaction](compositional-interaction.md) follows a worked example through the main results, with links to theorems, primary sources and Lean declarations.
+- [Compositional Interaction Theory](../README.md) lists the principal results, manuscripts and citation details.
+- [An Introduction to Compositional Interaction Theory](compositional-interaction.md) develops contraction, execution and observation through examples with terms, relations and tensors. It links the results to manuscript proofs, primary sources and Lean declarations.
 - [Papers](../tex/README.md): the working manuscripts, compilation and computational evidence.
 - [Core Lean library](../transcendental-syntax/README.md) and [Mathlib-dependent library](../transcendental-syntax-mathlib/README.md): mathematical scope, formal results and build instructions.
 - [Licensing](../LICENSE.md): permissions and exclusions.
