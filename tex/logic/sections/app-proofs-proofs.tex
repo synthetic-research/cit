@@ -1756,9 +1756,14 @@ we say otherwise; and the shifts are $\emptyconf$. If the leaves of a
 clause $E$ of $u$ with literals are all leaves $\alpha$, an instance of
 $E$ with an instance of $\aux^i$ at each of its literals is complete,
 connected and solvable, as the arguments of $E$ are variables, by~(d): an
-accepted interaction without a main clause, whose residual, the plain
-terms of $E$ with $c_0$ put for its variables, is record-free, by~(c).
-This contradicts~(a). Suppose that $J$ has two leaves $\alpha^*$, $j$ and
+accepted interaction without a main clause. The auxiliary clause that caps
+a literal of $E$ gives the equation $z \eqd c_0$ for its argument $z$, and
+a principal unifier of these equations binds no other variable: the
+residual is the plain terms of $E$ with $c_0$ put for the arguments of its
+literals, and a variable that occurs only in plain terms stays a variable.
+So each term of the residual is built from $c_0$, the symbols of the plain
+terms of $E$ and variables, and the residual is record-free, by~(c). This
+contradicts~(a). Suppose that $J$ has two leaves $\alpha^*$, $j$ and
 $j'$, and put a shape with two literals at $j$ and one with one literal at
 $j'$. An accepted interaction with a main clause exists, by~(a), and it
 has one instance of each main clause. The two literals of the shape at $j$

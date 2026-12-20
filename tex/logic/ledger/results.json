@@ -4337,7 +4337,7 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 1683,
-     "end_line": 1885
+     "end_line": 1890
     }
    ],
    "cites": [
@@ -4362,7 +4362,7 @@
     "proofs:rem:record-foci"
    ],
    "fingerprint": "524198d75cb77fcd",
-   "proof_fingerprint": "5341f97b62906197",
+   "proof_fingerprint": "09c84f3c7407b828",
    "statement": "At $\\Frec$, with \\tgt\\ types, the uniform points of every formula, and so\nof every sequent, are exactly the series of its proof nets.",
    "checks": []
   },
@@ -4454,8 +4454,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1887,
-     "end_line": 1907
+     "line": 1892,
+     "end_line": 1912
     }
    ],
    "cites": [
@@ -4493,8 +4493,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1909,
-     "end_line": 1938
+     "line": 1914,
+     "end_line": 1943
     }
    ],
    "cites": [
@@ -4531,8 +4531,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1940,
-     "end_line": 1970
+     "line": 1945,
+     "end_line": 1975
     }
    ],
    "cites": [
@@ -4567,8 +4567,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1972,
-     "end_line": 2046
+     "line": 1977,
+     "end_line": 2051
     }
    ],
    "cites": [
@@ -4605,8 +4605,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2048,
-     "end_line": 2156
+     "line": 2053,
+     "end_line": 2161
     }
    ],
    "cites": [
@@ -4642,8 +4642,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2158,
-     "end_line": 2200
+     "line": 2163,
+     "end_line": 2205
     }
    ],
    "cites": [
@@ -4678,8 +4678,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2202,
-     "end_line": 2346
+     "line": 2207,
+     "end_line": 2351
     }
    ],
    "cites": [
@@ -4717,8 +4717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2348,
-     "end_line": 2428
+     "line": 2353,
+     "end_line": 2433
     }
    ],
    "cites": [
@@ -4756,8 +4756,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2430,
-     "end_line": 2465
+     "line": 2435,
+     "end_line": 2470
     }
    ],
    "cites": [
@@ -4795,8 +4795,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2467,
-     "end_line": 2482
+     "line": 2472,
+     "end_line": 2487
     }
    ],
    "cites": [
@@ -4829,8 +4829,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2484,
-     "end_line": 2545
+     "line": 2489,
+     "end_line": 2550
     }
    ],
    "cites": [
@@ -4899,8 +4899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2547,
-     "end_line": 2564
+     "line": 2552,
+     "end_line": 2569
     }
    ],
    "cites": [
@@ -4936,8 +4936,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2566,
-     "end_line": 2679
+     "line": 2571,
+     "end_line": 2684
     }
    ],
    "cites": [
