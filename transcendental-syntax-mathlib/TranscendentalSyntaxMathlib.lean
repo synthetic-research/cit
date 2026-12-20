@@ -236,3 +236,4 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
 import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.WordStates
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
