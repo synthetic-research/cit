@@ -39,30 +39,30 @@ needs only that half, and a bound on the sum.
   marks `d`: `partWeights_tight`.
 * **Counting** (`Configuration.count_out_mk`, `Configuration.count_out_prod`,
   `card_filter_getElem?_eq`, `card_slot_symbol_le_countKind`, `card_slot_le_countKind`,
-  `count_le_card_slot`, `le_count_mainBlock`): an item without variables occurs in a
-  configuration as often in every representative, and these counts add up in products; the main
-  clause of the block of `j` has the literal `j⁺(c_0)` at least `k j` times, so as many slots, and
-  the slots at a leaf number at most its count plus one.
+  `count_le_card_slot`, `le_count_mainBlock`): an item that every renaming fixes, one without
+  variables, occurs as often in every list of a configuration, and these counts add up in
+  products; the main clause of the block of `j` has the literal `j⁺(c_0)` at least `k j` times,
+  so as many slots, and the slots at a leaf number at most its count plus one.
 
 Core declarations used: `Term.subst_of_vars_eq_nil` (from `Interactions.LinkEnds`),
-`Item.rename`, `Term.subst`, `Sign.flip`. Package declarations used: `Slot`, `Slot.literal`,
-`Slot.getElem?_literal`, `Slot.sign_literal`, `Slot.literal_eq`, `IsSlot`, `PosLeaf`,
-`slotTarget`, `slotTarget_of_eq`, `slotTarget_of_hit`, `Matches`, `SlotClause`, `slotWeight`,
-`mainBlock_literal`, `one_le_tsum_slotWeight_countPoint` (from `Slots`); `countKind`,
-`countKind_of_neg`, `literalCount_mainBlock`, `literalCount_kindMain_polarCount`,
-`negativeLeaf_uniform` (from `NegativeLeaves`); `Parts`, `partWeight` (from `Choices`);
-`choices_freePoint` (from `UniformChoices`); `Configuration.leafSet`, `leafPartition_freePoint`
-(from `LeafPartition`); `countAt`, `literalAt`, `countAt_pos_of_getElem?`,
-`Configuration.literalCount_eq_countAt_out`, `Switching.exists_mem_blocks`,
-`Switching.leftmost` (from `LeafLinks`); `kindMain` (from `RecordedBlockTests`); `signedShape`
-(from `ShapeTests`); `markShape` (from `LeafFacts`); `Switching.wellFormed` (from `Switchings`);
-`shapeInterpretation`, `shapeInterpretation_mem` (from `UniformRecords`); `uniformPoints`,
-`tightInterpretations`, `leafGenerators` (from `Interpretations`); `RecAccepts` (from
-`AtomTests`); `Formula.points` (from `BlockTests`); `signedOn` (from `InterfacePolars`);
-`Series.LiesOn` (from `AtOne.Series`); `Configuration.out`, `Configuration.mk`,
-`Configuration.mk_out`, `Configuration.mk_eq_mk`, `Configuration.mk_mul_mk`,
-`Configuration.mulRep`, `Configuration.one_def`, `Variant`, `Item.rename_perm_symm` (from
-`ConfigurationAlgebra.Configuration`).
+`Item.rename` (from `Interactions.Literals`), `Sign.flip` (from `Interactions.Sign`). Package
+declarations used: `Slot`, `Slot.literal`, `Slot.getElem?_literal`, `Slot.sign_literal`,
+`Slot.literal_eq`, `PosLeaf`, `slotTarget`, `slotTarget_of_eq`, `slotTarget_of_hit`, `Matches`,
+`SlotClause`, `slotWeight`, `mainBlock_literal`, `one_le_tsum_slotWeight_countPoint` (from
+`Slots`); `countKind`, `countKind_of_neg`, `literalCount_mainBlock`,
+`literalCount_kindMain_polarCount`, `negativeLeaf_uniform` (from `NegativeLeaves`); `Parts`,
+`partWeight` (from `Choices`); `choices_freePoint` (from `UniformChoices`);
+`Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`); `countAt`,
+`countAt_pos_of_getElem?`, `Configuration.literalCount_eq_countAt_out`,
+`Switching.exists_mem_blocks`, `Switching.leftmost` (from `LeafLinks`); `kindMain` (from
+`RecordedBlockTests`); `signedShape` (from `ShapeTests`); `markShape` (from `LeafFacts`);
+`Switching.wellFormed` (from `Switchings`); `shapeInterpretation`, `shapeInterpretation_mem`
+(from `UniformRecords`); `uniformPoints`, `tightInterpretations`, `leafGenerators` (from
+`Interpretations`); `RecAccepts` (from `AtomTests`); `Formula.points` (from `BlockTests`);
+`signedOn` (from `InterfacePolars`); `Series.LiesOn`, `Configuration.out`,
+`Configuration.mk_out` (from `AtOne.Series`); `Configuration.mk`, `Configuration.mk_eq_mk`,
+`Configuration.mk_mul_mk`, `Configuration.mulRep`, `Configuration.one_def`, `Variant`,
+`Item.rename_perm_symm` (from `ConfigurationAlgebra.Configuration`).
 -/
 
 namespace Contraction
