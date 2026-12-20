@@ -215,6 +215,7 @@ import TranscendentalSyntaxMathlib.Width.PathValues
 import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.ProgrammeWords
+import TranscendentalSyntaxMathlib.Width.RecordLows
 import TranscendentalSyntaxMathlib.Width.Regions
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.RenamingApart
@@ -226,5 +227,8 @@ import TranscendentalSyntaxMathlib.Width.RouteHeights
 import TranscendentalSyntaxMathlib.Width.RoutePowers
 import TranscendentalSyntaxMathlib.Width.RouteRelations
 import TranscendentalSyntaxMathlib.Width.SharedValues
+import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
 import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
+import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.WordMatchings
+import TranscendentalSyntaxMathlib.Width.WordStates
