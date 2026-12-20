@@ -1702,6 +1702,15 @@ symbols of \compIII.
   are an overloaded pair in its second case, and their skeleton constant
   is $1 + n f_1/w_A$.
   \proofsitemlabel{focus:overloaded-5}
+\item Let $u$ and $v$ be an overloaded pair in its second case with $F_1$
+  and $G_B$ rectangular and $f_1 < w_A$, let $q_S$ and $\lambda_S$ be the
+  numbers of the distinct subterms and of the leaves of the values, under
+  the substitution that takes $G_A$ to $F_1$, of the variables that occur
+  in both terms of $G_A$, and let $r := f_1/w_A$ and $\omega := (6
+  \lambda_S + 3)\, q_S^{\lambda_S}$. Then $v$ dominates $u$ skeleton by
+  skeleton with the constant $1 + \omega r + 4 \omega r/(1 - r)$, and $u
+  \sqsubseteq v$.
+  \proofsitemlabel{focus:overloaded-6}
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -1728,12 +1737,17 @@ shows that the skeleton constant is not bounded by $(f_1 + f_2)/w_A$,
 which is $1 + f_1/w_A$ there, nor by any number independent of the pair.
 When $F_1$ is rectangular and not ground, a set of slots of a cycle each
 of which can hold $F_1$, with $G_A$ in the others, and no two of which can
-hold it together, is still small: its size is bounded in terms of the part
-of the profile of $F_1$ over $G_A$ at the variables that the two terms of
-$G_A$ share, which is ground (Appendix~\ref{app:proofs-focus}). But the
-sets of slots that can hold $F_1$ need no longer be matched as above, and
-whether (3) holds in the second case when $F_1$ is not ground is open
-(Section~\ref{sec:scope}).
+hold it together, is still small: it has at most $(6\lambda_S + 3)\,
+q_S^{\lambda_S}$ slots, in the notation of (6), as the part of the
+profile of $F_1$ over $G_A$ at the variables that the two terms of $G_A$
+share is ground; and a family of cycles has $2\lambda_S + 3$ such slots
+with $q_S = 1$, so that the factor $6\lambda_S + 3$ cannot be dropped
+(Appendix~\ref{app:proofs-focus}). But the sets of slots that can hold
+$F_1$ need no longer be matched as above. In (6), $G_B$ cuts the cycle
+too, and each arc between two slots of a set that can hold $G_B$ contains
+few of the slots that this set leaves out; whether (3) holds in the second
+case when $F_1$ is not ground is open for $f_1 = w_A$ and for $G_B$ not
+rectangular (Section~\ref{sec:scope}).
 For the pairs of (2) in the first case, the constant $\max(1, f_1/(w_A -
 f_2))$ of Corollary~\ref{focus:one-unanchored} is never the smaller, as
 $(f_1 + f_2)(w_A - f_2) - f_1 w_A = f_2 (w_A - f_1 - f_2) < 0$ when $f_1 +
@@ -2203,8 +2217,8 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
   $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the
   constant $\max(1 + 2\mathrm N(M')\, \xi, 1 + \sqrt{\mathrm N(M')})$,
   where $M' := \sum_{i, j \in \{1, 2\}} M(P_i, P_j)$, and $u \sqsubseteq
-  v$. If also $G_A = (y, y)$ and $a = b = g$, the constant $2\mathrm
-  N(M(P_1, P_2)) - 1$ serves as well.
+  v$. If also $G_A = (y, y)$ and $a = b = g$, the constant $2^{M(P_1,
+  P_2) + 2} - 3$ serves as well.
   \proofsitemlabel{focus:diagonal-2}
 \item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,
   let $s_1 := C[h_1 := \sy c]$ and $s_2 := C[h_2 := \sy d]$ for distinct
@@ -2257,6 +2271,23 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
   \end{leftdisplay}
   So $u \sqsubseteq v$ unless $a = b = g$.
   \proofsitemlabel{focus:diagonal-7}
+\item Let $u$ and $v$ be as in (1), with $G_A = (y, y)$, and let the
+  terms $q$ and $q'$ of $G_B$ be linear. Then, at $a = b = g$, $v$
+  dominates $u$ skeleton by skeleton with the constant $2^{M(q', q) + 2} -
+  3$, where $q'$ and $q$ stand for the lists with one term, and with the
+  constant $5$ if, whenever $q'|_\kappa$ and $q|_{\kappa'}$ have no common
+  instance, $\kappa$ is an address of $q$, $\kappa'$ one of $q'$, and
+  $q'|_{\kappa'}$ and $q|_\kappa$ have none either. So $u \sqsubseteq v$
+  at every weight tuple.
+  \proofsitemlabel{focus:diagonal-8}
+\item Let $F_i = (s_i, s_i)$ with $s_1 := ((y, y), w)$ and $s_2 := (w',
+  (y', y'))$, $G_A = (y, y)$ and $G_B := ((w_1, (y_2, y_2)), ((y_3, y_3),
+  w_4))$, and let $\max(a, b) = g > \min(a, b) = t g$. Then $u$ and $v$ are
+  an overloaded pair in its third case that satisfies the hypotheses of
+  (1), and its skeleton constant is at least $(1 + t)/(1 - t)$; so, for $t
+  \ge (\sqrt5 - 1)/2$, it is $(1 + t)/(1 - t)$, and the constant of (7) is
+  the least that serves for all the pairs of (1).
+  \proofsitemlabel{focus:diagonal-9}
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -2277,15 +2308,19 @@ only the free slots that $G_B$ cannot hold alone, which block themselves,
 and the constant comes from the largest numbers of them that block one
 another, at most $\mathrm N(M')$ when the profiles are linear; at $a = b
 = g$, and for $G_A = (y, y)$, each of the two directions in which a cycle
-can pass its slots contributes at most $(\mathrm N(M(P_1, P_2)) - 1)/2$
-of them. In (7), no such number enters: when $\max(a, b) < g$, keeping
+can pass its slots contributes at most $2^{M(P_1, P_2)} - 1$ of them, by
+a bound on the rank of a triangular matrix, and in (8) at most $2^{M(q',
+q)} - 1$. In (7), no such number enters: when $\max(a, b) < g$, keeping
 each element of a set of free slots at random, with a fixed probability,
 turns the count of $u$ into that of $v$ at a bounded loss, and when
 $\max(a, b) = g$, an induction that removes the classes of the free
 slots that reach one another, one class at a time, does it. In (3),
 when one of these slots blocks another, the other blocks it back, and a
 term $C$ without other variables makes all of them block one another. In
-(4) to (6), the counts are made by hand.
+(4) to (6), the counts are made by hand, and in (9) on cycles that pass
+their first half of slots in one direction and the other half in the
+other, so that the weights of the fillings of $u$ that work fall off on
+both sides of the heaviest one.
 
 For $C = (h_2, h_1)$, (3) gives the pair $u = a\, ((y, \sy c), (y, \sy
 c)) + b\, ((\sy d, y), (\sy d, y))$ and $v = g\, (y, y) + e\, ((\sy d,
@@ -2351,13 +2386,31 @@ next, and that a free slot is \emph{stuck} when $G_B$ cannot hold it
 alone, with $G_A$ in the other slots. The \emph{clique number} of a
 cycle, with given flows in its bridges, is the largest number of stuck
 free slots, no two of which reach one another in both orders, that
-pairwise block one another, in one order or the other. Let $u$ and $v$ be
-as in (1), with $a = b = g$. If the clique number is at most $w$ on every
-cycle of every skeleton, whatever the flows in its bridges, then $v$
-dominates $u$ skeleton by skeleton with the constant $1 + 2w$
-(Appendix~\ref{app:proofs-focus}). For $G_A = (y, y)$, linear profiles
-give $w \le \mathrm N(M(P_1, P_2)) - 1$, which is the last claim of (2);
-but linearity is not needed. Let $s_1 := (y, y)$ and $s_2 := (\sy d,
+pairwise block one another, in one order or the other. Two such slots
+\emph{exclude} one another when $G_B$ cannot hold both, with $G_A$ in
+the other slots, and the \emph{exclusion number} is the largest number of
+stuck free slots, no two of which reach one another in both orders, that
+pairwise exclude one another; it is at most the clique number, as slots
+that exclude one another block one another. The free slots that reach one
+another make up a \emph{class}; a class is \emph{realised} when some
+filling by $N(u)$ that works holds the named flows exactly in the free
+slots that the class reaches, and the \emph{realised exclusion number}
+counts only slots of realised classes. Let $u$ and $v$ be as in (1), with
+$a = b = g$, and let $W \in [0, \infty]$ be the supremum of the realised
+exclusion numbers of the cycles of the skeletons of the tests of $R$
+without plain terms, with flows of $N(v)$ in their bridges. Then the skeleton constant of
+the pair lies between $W$ and $1 + 2W$; so $v$ dominates $u$ skeleton by
+skeleton exactly when $W$ is finite, and, if the exclusion numbers, or the
+clique numbers, are at most $w$ on all these cycles, it does with the
+constant $1 + 2w$ (Appendix~\ref{app:proofs-focus}). The upper bound
+counts the closed sets of free slots. For the lower bound, each arc
+between consecutive slots of a set counted by $W$ is replaced by one
+clause, its two end literals under a principal unifier of the arc, and
+the cycle of these clauses has the ratio at least $W$. For $G_A = (y,
+y)$, linear profiles give clique numbers at most $2^{M(P_1, P_2) + 1} -
+2$, which is the last claim of (2), and linear terms of $G_B$ give
+exclusion numbers at most $2^{M(q', q) + 1} - 2$, which is (8); but
+neither kind of linearity is needed. Let $s_1 := (y, y)$ and $s_2 := (\sy d,
 y')$, for a symbol $\sy d$, and let $F_i := (s_i, s_i)$, $G_A := (y, y)$
 and $G_B := ((\sy d, z'), (z, z))$. These points satisfy the hypotheses of
 (1) and are an overloaded pair in its third case, the profile $(y, y)$ of
@@ -2368,6 +2421,57 @@ every weight tuple (Appendix~\ref{app:proofs-focus}). With the flows of (5), who
 $(y, y)$ is not linear either, (3) fails at $a = b = g$ and holds at every
 other weight tuple. So, among the pairs of (1), linear profiles are
 sufficient for (3) and not necessary.
+
+Nor is a bounded clique number necessary. Let $s_1 := (\sy c, (y, y))$
+and $s_2 := (\sy d, y')$, for distinct symbols $\sy c$ and $\sy d$, and
+let $F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := ((\sy d, z), (\sy c,
+z'))$. These points are an overloaded pair in its third case that
+satisfies the hypotheses of (8), with the constant $5$, so that $u
+\sqsubseteq v$ at every weight tuple. But, for $r \ge 1$, a symbol $\sy e
+\notin \{\sy c, \sy d\}$ and variables $z_0, \dots, z_{r-1}$, let $T :=
+(z_0, \dots, z_{r-1}, \sy e)$, and, for $j < r$, let $L_j := (z_{j+1},
+\dots, z_{r-1}, T)$, $C_j$ the tuple of $r - 1 - j$ symbols $\sy c$ and
+then $T$, and $m_j := (z_j, (L_j, C_j))$. On the cycle of the clauses
+$[\sy b^-(m_{j-1}), \sy a^+(m_j)]$, for $j$ modulo $r$, all $r$ slots are
+free and stuck, and the slot $j$ blocks the slot $l$ exactly when $j \le
+l$, so that the clique number is $r$ (Appendix~\ref{app:proofs-focus}).
+So, at $a = b = g$, a bounded clique number is sufficient for (3) and not
+necessary.
+
+For $G_A = (y, y)$, the number $W$ is read on finitely many terms at a
+time. Let $F_i = (s_i, s_i)$, and let the left term $q$ of $G_B$ lie above
+$s_2$ and its right term $q'$ above $s_1$, as in (1); in the other case
+of (1), exchange $s_1$ and $s_2$ below. A \emph{forward chain} of length
+$n$ is a list of terms $m_1, \dots, m_n$ such that, for each $a \le n$,
+the equations $m_k \eqd s_1[\rho_k]$, for $k \ge a$, and $m_k \eqd
+s_2[\rho_k]$, for $k < a$, with new renamings $\rho_k$, have a common
+solution, and, for all $a \le b$, the equations $m_a \eqd q'[\rho]$ and
+$m_b \eqd q[\rho']$ have none; a \emph{backward chain} is the same with
+$s_1$ and $s_2$ exchanged and $q$ and $q'$ exchanged. The pair has a
+\emph{channel} when $s_i = (s'_i, y_i)$, for $i = 1, 2$, with a variable
+$y_i$ that does not occur in $s'_i$. If all the chains have length at
+most $L$, then $W \le 2L$, and $v$ dominates $u$ skeleton by skeleton at
+$a = b = g$ with the constant $4L + 1$. If the pair has a channel and its
+chains are unbounded, then $u \not\sqsubseteq v$ at $a = b = g$: the
+channel carries a tape of all the variables and a new symbol for each
+term, and the tests of the proof of (5) carry over
+(Appendix~\ref{app:proofs-focus}). So, for the pairs of (1) with $G_A =
+(y, y)$ and a channel, at $a = b = g$, (3) holds exactly when $W$ is
+finite, and exactly when the chains are bounded: a condition on terms and
+unification alone. If, for all terms $A$ and $B$, the equations $A \eqd
+q'[\rho]$ and $B \eqd q[\rho']$ have no common solution only when $B \eqd
+q'[\rho]$ and $A \eqd q[\rho']$ have none, the chains have length at most
+$1$, and the constant $5$ serves.
+
+In (9), for $t \ge (\sqrt5 - 1)/2$, the constant of (7) is the supremum
+of the ratios of the cycles of the proof, none of which reaches it; for
+smaller $t$, the bounds $(1 + t)/(1 - t)$ of (9) and $(1 + t)/t + t/(1 -
+t)$ of (7) still differ. With the flows of (5) at $a = b = xg$, for $\frac12 < x < 1$, the
+cycles $S_r$ of its proof have the counts $(r + 1)\, (xg)^r$ and $g^r$, so
+that no constant less than $\sup_{r \ge 2}\, (r + 1)\, x^r$ serves for all
+the pairs of (1); as $x$ tends to $1$, the product of this
+supremum with $1 - x$ tends to $1/\exp(1)$, and that of the constant
+$x/(1 - x)$ of (7) tends to $1$.
 
 % ---------------------------------------------------------------------------
 \subsection{Deciding the flow order}\label{focus:deciding-flow}

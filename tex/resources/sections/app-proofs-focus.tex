@@ -955,7 +955,7 @@ pattern ratio is $(f_1 + f_2)/w_A$, and
 Theorem~\ref{focus:least-constant}(1) gives the bound.
 
 \paragraph{Theorem~\ref{focus:overloaded}: one cycle.}
-Parts (2) to (5), and Theorem~\ref{focus:diagonal} below, bound the count
+Parts (2) to (6), and Theorem~\ref{focus:diagonal} below, bound the count
 of each skeleton through one cycle. Let $u$ and $v$ satisfy condition (4)
 of Theorem~\ref{focus:flow-chain}, with the flows of $N(u)$ of finite
 weights, let $x$ be a test of $R$ without plain terms with $\Phi_x(v) <
@@ -1022,7 +1022,10 @@ over the clauses of $x$, the skeletons add up to at most
   x(X)\Bigr)^n,
 \end{leftdisplay}
 the inner sum running over the numbers $m_X$ with $\sum_X m_X = n$, which
-is finite for $\lambda\, W \sum_X x(X) < 1$. So every skeleton of such a
+is finite for $\lambda\, W \sum_X x(X) < 1$. The same holds when each
+clause has two literals, each $\sy a^+$ or $\sy b^-$: a skeleton with $n$
+slots still has $n$ literals $\sy a^+$ and $n$ literals $\sy b^-$ in its
+instances, and so $n$ instances. So every skeleton of such a
 test, with a filling by $N(u)$ that works, bounds the skeleton constant
 from below by $\#_u(S)/\#_v(S)$.
 
@@ -1336,8 +1339,8 @@ $G_A$ that occur in both of its terms \emph{shared}, and let $g_S$ be the
 list of their values under the substitution that takes $G_A$ to $F_1$.
 It is ground, as a variable in it would occur in both terms of $F_1$. Let
 $q_S$ and $\lambda_S$ be the numbers of the distinct subterms and of the
-leaves of the terms of $g_S$. Then at most $2\, (q_S + 3)^{3 \lambda_S} +
-1$ slots are pairwise in conflict.
+leaves of the terms of $g_S$. Then at most $(6 \lambda_S + 3)\,
+q_S^{\lambda_S}$ slots are pairwise in conflict.
 
 Number the instances of the cycle by $0, \dots, m - 1$, modulo $m$, the
 slot $k$ joining the instances $k$ and $k + 1$, and write $[i, j]$ for $i,
@@ -1414,41 +1417,67 @@ $\theta_j$ without the variables common to $m_i$ and $m_j$. These have
 ground values, the same under $\theta_i$ and $\theta_j$, so that $\theta_i
 \cup \theta'_j$ is a substitution, which solves both sets of equations.
 
-\emph{Events.} Let $k_0, \dots, k_{N-1}$ be slots that are pairwise in
-conflict, in the order of the cycle, indices modulo $N$, and, for $k =
-k_c$, let $k^+ := k_{c+1}$ and $k^- := k_{c-1}$. Let $B_k$ be the set of
-the variables of $m_k$ that are not alive at $k$ and are alive at $k^+$
-or at $k^-$; there are at most $2 \lambda_S$ of them, and each occurs in
-$O_k$ or in $I_k$. Mark such a variable \emph{start} if it occurs in
-$I_k$ only, \emph{end} if it occurs in $O_k$ only, and \emph{both}
-otherwise. Give each variable a value among the $q_S$ subterms of $g_S$
-and the three marks, independently and uniformly, and let $E_k$ be the
-event that the variables alive at $k$ get their values $\mathrm{val}_k$
-and those of $B_k$ their marks. As at most $3 \lambda_S$ variables are
-concerned, $E_k$ has the probability at least $(q_S + 3)^{-3
-\lambda_S}$.
+\emph{Splitting.} Let $K$ be a set of slots that are pairwise in
+conflict, and, for $k \in K$, let $k^+$ be the next slot of $K$ after $k$
+on the cycle. For $k \ne k'$ in $K$, combining gives a variable $Z$ of
+$m_k$ and $m_{k'}$ that is not alive at both with the same value: either
+(a) it is alive at both, with $\mathrm{val}_k(Z) \ne
+\mathrm{val}_{k'}(Z)$, or (b) it is alive at exactly one of them, or (c)
+at neither. Join $k$ and $k'$ when such a $Z$ of the kind (b) or (c)
+exists, and direct the join by one of them: in (b), from the slot at
+which $Z$ is alive; in (c), $Z$ occurs in only one of $O_k$ and $I_k$,
+and in only one of $O_{k'}$ and $I_{k'}$, by (i), and either in $I_k$ and
+$O_{k'}$ or in $O_k$ and $I_{k'}$, by (ii), and the join goes from the
+slot whose $I$ contains it. At most $3 \lambda_S + 1$ joins go from each
+slot $k$. In (b), with $Z$ alive at $k$ and not at $k'$: if $Z$ occurs in
+$O_{k'}$, it is alive on $[k, k' - 1]$, by (iii), so that $k'$ is the
+first slot after $k$ at which $Z$ is not alive; if it occurs in $I_{k'}$,
+it is alive on $[k' + 1, k]$, and $k'$ is the last slot before $k$ at
+which it is not alive; so each of the at most $\lambda_S$ variables alive
+at $k$ gives at most two slots $k'$. In (c), with $Z$ in $I_k$ and in
+$O_{k'}$: if $k' \ne k^+$, then $k^+$ lies in $[k + 1, k' - 1]$, so that
+$k + 1 \ne k'$, and $Z$ is alive on $[k + 1, k' - 1]$, by (iv), at $k^+$
+in particular, and $k'$ is the first slot after $k^+$ at which $Z$ is not
+alive; so these slots $k'$ are $k^+$ and at most one for each of the at
+most $\lambda_S$ variables alive at $k^+$.
 
-If each of the two arcs of slots strictly between $k$ and $k'$ contains
-some $k_c$, then $E_k$ and $E_{k'}$ are disjoint. Indeed, as $k$ and $k'$
-are in conflict, combining gives a variable $Z$ of $m_k$ and $m_{k'}$
-that is not alive at both with the same value. If $Z$ is alive at both,
-$\mathrm{val}_k(Z) \ne \mathrm{val}_{k'}(Z)$. If it is alive at $k$ only,
-it occurs in $O_{k'}$, and is then alive on $[k, k' - 1]$, by (iii), which
-contains $k'^-$, or in $I_{k'}$, and is then alive on $[k' + 1, k]$, which
-contains $k'^+$; so $Z \in B_{k'}$, and $E_{k'}$ gives it a mark, while
-$E_k$ gives it a subterm. Likewise if it is alive at $k'$ only. If it is
-alive at neither, by (i) it occurs in only one of $O_k$ and $I_k$, and
-in only one of $O_{k'}$ and $I_{k'}$, and, by (ii), either in $I_k$ and
-$O_{k'}$, and then, by (iv), it is alive on $[k + 1, k' - 1]$, which
-contains $k^+$ and $k'^-$, so that $E_k$ marks it start and $E_{k'}$
-marks it end, or in $O_k$ and $I_{k'}$, which is symmetric.
+So $p$ slots of $K$ have at most $(3 \lambda_S + 1)\, p$ joins between
+them, and one of them has at most $6 \lambda_S + 2$ joins to the others.
+Taking such a slot first and repeating with the others, the slots of $K$
+come in an order in which each is joined to at most $6 \lambda_S + 2$
+slots after it; placing them, from the last to the first, each in one of
+$6 \lambda_S + 3$ parts that holds no slot joined to it, splits $K$ into
+$6 \lambda_S + 3$ parts without joins inside a part. Two slots of one part
+are in conflict through a variable of the kind (a). Give each variable a
+value among the $q_S$ subterms of $g_S$, independently and uniformly, and
+let $E_k$ be the event that the variables alive at $k$ get their values
+$\mathrm{val}_k$; it has the probability at least $q_S^{-\lambda_S}$, and
+the events of two slots of one part are disjoint. So a part has at most
+$q_S^{\lambda_S}$ slots, and $|K| \le (6 \lambda_S + 3)\,
+q_S^{\lambda_S}$. By (e), the same bound holds for the number of hubs.
 
-The slots $k_0, k_2, \dots, k_{2 \lfloor N/2 \rfloor - 2}$ pairwise meet
-this condition, as $k_{2a + 1}$ lies between $k_{2a}$ and $k_{2b}$, for $a
-< b$, and $k_{2b + 1}$ on the other side, with $2b + 1 \le N - 1$. So
-$\lfloor N/2 \rfloor$ of the events are pairwise disjoint, and $N \le 2\,
-(q_S + 3)^{3 \lambda_S} + 1$. By (e), the same bound holds for the
-number of hubs.
+\emph{A family.} The factor $6 \lambda_S + 3$ cannot be replaced by a
+constant. Let $L \ge 1$, $N := 2L + 3$, $\sy c$, $\sy d$ and $\sy e$
+distinct symbols, $D$ the tuple of $L$ symbols $\sy d$, $S := (y_1, \dots,
+y_L)$, $G_A := ((S, w), (S, z))$ and $F_1 := ((D, \sy c), (D, \sy e))$;
+so $g_S = D$, $q_S = 1$ and $\lambda_S = L$. In the variables $v_0, \dots,
+v_{N-1}$, indices modulo $N$, let the instance $x$ of a cycle be the
+clause $[\sy b^-((v_{x-L}, \dots, v_{x-1}), v_x), \sy a^+((v_{x-L+1},
+\dots, v_x), v_{x-L})]$, and the slot $x$ join its literal $\sy a^+$ to
+the literal $\sy b^-$ of the instance $x + 1$. The instance $x$ has the
+variables $v_s$ for $s \in [x - L, x]$, and $G_A$ in the slot $x$
+identifies the copies of $v_{x-L+1}, \dots, v_x$ in the instances $x$ and
+$x + 1$, and binds its variables $w$ and $z$ to $v_{x-L}$ and $v_{x+1}$;
+so the cycle works with $G_A$ everywhere, with one copy of each $v_s$.
+Then $F_1$ in the slot $x$ sets $v_{x-L+1}, \dots, v_x$ to $\sy d$,
+$v_{x-L}$ to $\sy c$ and $v_{x+1}$ to $\sy e$, distinct variables, so that
+every slot can hold $F_1$; and $F_1$ in the slots $x$ and $y \ne x$ gives
+a variable two values exactly when $v_{y-L}$ or $v_{y+1}$ is one of
+$v_{x-L+1}, \dots, v_x$, or $v_{x-L}$ or $v_{x+1}$ one of $v_{y-L+1},
+\dots, v_y$, or $v_{y+1} = v_{x-L}$, or $v_{y-L} = v_{x+1}$, that is,
+when $y$ lies in $[x - L - 1, x - 1]$ or in $[x + 1, x + L + 1]$. As $N
+= 2L + 3$, this holds for all $y \ne x$: all $2\lambda_S + 3$ slots are
+pairwise in conflict.
 
 \paragraph{The second case with a rectangular $F_1$.}
 Let $u$ and $v$ be an overloaded pair in its second case, with $F_1$
@@ -1518,6 +1547,75 @@ C_{a'}$; and, exchanging $a$ and $a'$, $C_a = C_{a'}$. So at most $\omega$
 sets $C_a$ occur among these pairs; the slots $a$ with $C_a = C$ lie in
 $C$, and their pairs add at most $|C|\, r^{|C|}/|C| \le r$. With
 $[\emptyset \in \mathcal J] \le 1$, this gives the bound.
+
+\paragraph{Theorem~\ref{focus:overloaded}(6).}
+Let $u$ and $v$ be as in (6), and let the cycle, $\mathcal J$, $\mathcal
+V$, $U'$, $V'$, $r$, $s$, $\omega$, $C_a$, $\mathrm{Out}(T)$ and $E$ be as
+in the last paragraph, which applies as $F_1$ is rectangular; here $G_B$
+is rectangular and $r = f_1/w_A < 1$. First, let $J \in \mathcal
+J$, $a \in J$, and $p \notin J$ a slot in a member of $\mathcal J$, such
+that $a$ and $p$ are not in conflict. Then the cycle works with $F_1$ at
+$a$, $G_B$ at $p$ and $G_A$ elsewhere. Indeed, it works with $F_1$ at $a$
+and $F_2$ at $p$, by the filling of $J$ with its other flows replaced by
+$G_A$, and with $F_1$ at both, as $a$ and $p$ can each hold $F_1$ and are
+not in conflict; so the insertion (a) of the proof of (3) and (4)
+applies to the filling with $F_1$ at $a$ and $G_A$ outside $\{a, p\}$.
+
+For slots $l \ne l'$, each holding $F_1$ or $G_B$, the \emph{stretch} from
+$l$ to $l'$ is the system of the equations of the instances $l + 1, \dots,
+l'$, of the slots between them, with $G_A$, of the bridges that hang from
+these instances, with $\beta$, and of the terms of the flows in $l$ and
+$l'$ that meet these instances; write $\beta(l, l')$, $\mu(l, l')$ and
+$\nu(l, l')$ for it when $G_B$ is at both ends, when $G_B$ is at $l$ and
+$F_1$ at $l'$, and when $F_1$ is at $l$ and $G_B$ at $l'$. As $F_1$ and
+$G_B$ are rectangular, a filling with these flows in a set of at least
+two slots and $G_A$ elsewhere works exactly when the stretches between
+the consecutive slots of the set are solvable, as they have no variable in
+common; and if the stretches from $l$ to $l''$ and from $l''$ to $l'$,
+with $F_1$ at $l''$, are solvable, so is the stretch from $l$ to $l'$ with
+$G_A$ at $l''$, of which $F_1$ is an instance.
+
+Fix a nonempty $T \in \mathcal V$. Its \emph{arcs} are the sets of the
+slots strictly between two slots $t$ and $t'$ of $T$ that follow one
+another on the cycle, $t' = t$ when $T = \{t\}$. Let $a \in
+\mathrm{Out}(T)$ lie in the arc from $t$ to $t'$. As $T \in \mathcal
+V_{C_a}$, the cycle works with $F_1$ at $a$, $G_B$ on $T$ and $G_A$
+elsewhere, so that $\mu(t, a)$ and $\nu(a, t')$ are solvable; as $T \in
+\mathcal V$ and $T \cup \{a\} \notin \mathcal V$, $\beta(t, a)$ or
+$\beta(a, t')$ is not: call $a$ \emph{left} when $\beta(t, a)$ is not
+solvable, and \emph{right} otherwise, when $\beta(a, t')$ is not. Let $x$ and $x'$ be slots of $\mathrm{Out}(T)$
+in this arc, $x$ before $x'$. If $x'$ is left and $x' \notin C_x$, then
+$x$ and $x'$ are in conflict: otherwise, as some $J \in \mathcal J$
+contains $x$ and not $x'$, the first point makes $\nu(x, x')$ solvable,
+and with $\mu(t, x)$ it makes $\beta(t, x')$ solvable. Likewise, if $x$ is
+right and $x \notin C_{x'}$, they are in conflict, as the first point, with
+$x'$ at $F_1$ and $x$ at $G_B$, makes $\mu(x, x')$ solvable, and with
+$\nu(x', t')$ it gives $\beta(x, t')$.
+
+For $c \ge 1$, let $L_c$ be the set of the left slots $a$ of
+$\mathrm{Out}(T)$ in the arc with $|C_a| \le c$, and join $x \in L_c$ to
+the slots of $L_c \cap C_x$ after it, at most $c - 1$ of them. As in the
+paragraph ``conflicts when $F_1$ is rectangular'', $L_c$ splits into $2c -
+1$ parts without joins inside a part; two slots of one part are in conflict, so a part has at most
+$\omega$ slots, and $|L_c| \le (2c - 1)\, \omega$. Likewise, joining a
+right slot $x'$ to the right slots of $C_{x'}$ before it, at most $(2c -
+1)\, \omega$ right slots $a$ of $\mathrm{Out}(T)$ in the arc have $|C_a|
+\le c$. So, with $n_c$ the number of the slots $a$ of $\mathrm{Out}(T)$ in
+the arc with $|C_a| = c$, $n_1 + \dots + n_c \le (4c - 2)\, \omega$.
+Let $h(c) := r^{c + |T|}/(c + |T|)$, which decreases in $c$ and tends to
+$0$. Summing by parts,
+\begin{leftdisplay}
+\sum_{c \ge 1} n_c\, h(c) &\le \omega \sum_{c \ge 1} (4c - 2)\, \bigl(h(c)
+  - h(c + 1)\bigr)\\
+  &= \omega\, \Bigl(2h(1) + 4 \sum_{c \ge 2} h(c)\Bigr) \le \frac{4
+  \omega\, r^{|T| + 1}}{(1 + |T|)\, (1 - r)},
+\end{leftdisplay}
+as $h(c) \le r^{c + |T|}/(1 + |T|)$. Adding up over the $|T|$ arcs, the
+inner sum of $E$ at $T$ is at most $4 \omega r\, r^{|T|}/(1 - r) \le (4
+\omega r/(1 - r))\, s^{|T|}$, so that $E \le (4 \omega r/(1 - r))\, V'$
+and $U' \le (1 + \omega r + 4 \omega r/(1 - r))\, V'$. With the bound on
+$\omega$ of the paragraph ``conflicts when $F_1$ is rectangular'' and the
+paragraph ``one cycle'', this proves (6).
 
 \paragraph{Theorem~\ref{focus:overloaded}(5).}
 Let $t := (\sy d, z)$, $F_1 := (\gamma_n, \gamma_n)$, $F_2 := (t, t)$,
@@ -2306,7 +2404,8 @@ N(|\mathfrak F| - 1)) = \mathrm N(|\mathfrak F|)$. With all the families,
 $\omega \le \mathrm N(M')$. If the cycle passes all its slots in one
 direction, $\tau$ is constant, and only the $M(P_1, P_2)$ families with
 $(i, j) = (\tau, 3 - \tau)$ can link two slots; so $\omega \le \mathrm
-N(M(P_1, P_2))$, as $M(P_2, P_1) = M(P_1, P_2)$.
+N(M(P_1, P_2))$, as $M(P_2, P_1) = M(P_1, P_2)$. The last claim of (2)
+is proved in the paragraph ``the clique number'' below.
 
 \paragraph{Theorem~\ref{focus:diagonal}(3).}
 Write $C[t_1, t_2]$ for $C[h_1 := t_1, h_2 := t_2]$. As $s_2$ is an
@@ -2546,6 +2645,19 @@ work, and each such sequence comes from at most $n$ rotations of a word of
 length $n$; so these words add at most $\sum_{m \ge 1} R^m < 1$. Hence
 $\Phi_x(v) < \infty = \Phi_x(u)$, and $u \not\sqsubseteq v$.
 
+Step 3 also shows that no filling by $N(v)$ with $G_B$ works on the cycle
+$S_r$ alone. With one slot of $G_B$, its run begins with $X^r_k$ and ends
+with $X^r_{k-1}$, for some $k \ge 2$, or begins with $X^r_1$ and ends with
+$X^r_r$. With more, at most one run passes from $X^r_r$ to $X^r_1$, and
+then none begins with $X^r_1$, and otherwise at most one begins with
+$X^r_1$; so some run does neither, and it begins with $X^r_k$, for some
+$k \ge 2$, and ends with $X^r_{k'}$, for some $k' \ge k$. Step 3 excludes
+all these runs. So, with the flows of (5) at $a = b = x g$, for $\frac12 < x < 1$ and $e \ge (2x -
+1)\, g$, which satisfy the hypotheses of (1), the cycle $S_r$ has the
+counts $(r + 1)\, (x g)^r$ and $g^r$, and, by the remark in the paragraph
+``one cycle'', the skeleton constant of these points is at least
+$\sup_{r \ge 2}\, (r + 1)\, x^r$.
+
 Last, replace every flow $(t, t')$ by $((t, w), (t', w'))$, and every
 argument $\alpha$ of a literal of $x$ by $(\alpha, w_\alpha)$, with a new
 variable $w_\alpha$ for each literal. A link then asks $\alpha \eqd t$ and
@@ -2737,68 +2849,143 @@ Last, $S(|A|) \le t/(1 - t) \le (t/(1 - t))\, \tilde R(P)$, so that $L_A(P)
 \le K\, \tilde R(P)$, and $U_N \le K\, V_N$.
 
 \paragraph{Theorem~\ref{focus:diagonal}: the clique number.}
-Let $u$ and $v$ be as in (1), with $a = b = g$, so that $e \ge g$, and
-let the clique number of the cycle, with $\beta$ in its bridges, be at
-most $w$.
-In the notation of the proof of (1), $U_N = g^n\, |\mathcal U_N|$, and
-$V_N \ge g^n\, |\mathcal A|$, as $e \ge g$. A closed set is determined by
-the antichain of the least classes in it, so $|\mathcal U_N| = |\mathcal
-A_N|$; and the sets of $\mathcal A_N$ outside $\mathcal A$ are the $r$
-singletons of the elements of $Q$, so $|\mathcal U_N| \le |\mathcal A| +
-r$. If $r \le 2w$, then $r \le 2w\, |\mathcal A|$, as $\emptyset \in
-\mathcal A$. Otherwise $r \ge 1$. The elements of $Q$ lie in $L$, so they
-are stuck free slots, in distinct classes; so $w \ge 1$, and no $w + 1$
-of them pairwise block one another, and, by Tur\'an's theorem, at most $(1 - 1/w)\, r^2/2$ pairs of
-them block one another, in one order or the other. So at least $r (r -
-w)/(2w)$ pairs do not, each of which is a set of $\mathcal A$, and $2w\,
-|\mathcal A| \ge r (r - w) \ge r$. In both cases $|\mathcal U_N| \le (1
-+ 2w)\, |\mathcal A|$, so that $U_N \le (1 + 2w)\, V_N$; with (i), (ii)
-and the paragraph ``one cycle'', this proves the claim on the clique
-number after Theorem~\ref{focus:diagonal}.
+Let $u$ and $v$ be as in (1), with $a = b = g$, so that $e \ge g$, and fix
+a cycle, with $\beta$ in its bridges. In the notation of the proof of
+(1), let $\mathcal V_N$ be the family of the sets $T \subseteq N$ such
+that the cycle works with $G_B$ on $T$ and $G_A$ elsewhere; it contains
+$\mathcal A$, by (ii), and $V(\beta) \ge g^m\, |\mathcal V_N|$, as $e \ge
+g$. Two stuck free slots in distinct classes that exclude one another
+block one another, in one order or the other, as otherwise they make up a
+set of $\mathcal A$; so the exclusion number is at most the clique number.
+A filling by $N(u)$ that works weighs $g^m$ and is determined by its
+closed set $J$, by (i); a closed set is the set of the slots that the
+least classes in it reach, so it is determined by the set of their
+representatives, which lies in $\mathcal A_N$; the sets of $\mathcal A_N$
+other than the $r$ singletons of the elements of $Q$ lie in $\mathcal A$,
+as in (c); and a closed set whose least classes are one stuck class $X$ is
+the set of the slots that $X$ reaches, so that $X$ is realised when this
+set comes from a filling that works. So, with $Q_u \subseteq Q$ the set of
+the representatives of the realised stuck classes and $r_u := |Q_u|$,
+\begin{leftdisplay}
+U(\beta) \le g^m\, \bigl(|\mathcal V_N| + r_u\bigr) \le g^m\,
+  \bigl(|\mathcal V_N| + r\bigr).
+\end{leftdisplay}
+Let $w$ be at least the largest number of elements of $Q_u$ that pairwise
+exclude one another, and $w \ge 1$. If $r_u \le 2w$, then $r_u \le 2w\,
+|\mathcal V_N|$, as $\emptyset \in \mathcal V_N$. Otherwise, by Tur\'an's
+theorem, at most $(1 - 1/w)\, r_u^2/2$ pairs of elements of $Q_u$ exclude
+one another, so at least $r_u (r_u - w)/(2w)$ pairs do not, each of which
+is a set of $\mathcal V_N$, and $2w\, |\mathcal V_N| \ge r_u (r_u - w) \ge
+r_u$. In both cases $U(\beta) \le (1 + 2w)\, V(\beta)$; and likewise with
+$Q$ and $r$ in the place of $Q_u$ and $r_u$. So $U(\beta) \le (1 + 2w)\,
+V(\beta)$ when $w \ge 1$ is at least the realised exclusion number, or
+the exclusion number, or the clique number; and $U(\beta) \le V(\beta)$
+when the realised exclusion number is $0$. With the paragraph ``one
+cycle'', this proves the upper bound $1 + 2W$ and the claims on the
+exclusion and clique numbers after Theorem~\ref{focus:diagonal}.
 
-\emph{Linear profiles.} Let moreover $G_A = (y, y)$, so that the profiles
-are $P_i = s_i$, with $F_i = (s_i, s_i)$, and let them be linear. We show
-that $w \le \mathrm N(M) - 1$, where $M := M(P_1, P_2) = M(P_2, P_1)$,
-which gives the last claim of (2). For a set $\mathfrak F$ of families
-with one pair $(i, j)$, call free slots $q_1, \dots, q_h$ an
-\emph{$\mathfrak F$-chain} when, for $c < c'$, a family of $\mathfrak F$
-links $q_c$ to $q_{c'}$ and none links $q_{c'}$ to $q_c$, and a family of
-$\mathfrak F$ links each $q_c$ to itself. Let $\ell(0) := 0$ and $\ell(j)
-:= j\, (1 + \ell(j - 1))$. An $\mathfrak F$-chain has at most
-$\ell(|\mathfrak F|)$ elements, by induction on $|\mathfrak F|$; with no
-family, it is empty. Otherwise, if $h \ge 1$, let $f_0 \in \mathfrak F$
-link $q_1$ to itself, choose for each $c \ge 2$ a family $f_c \in
-\mathfrak F$ that links $q_1$ to $q_c$, and let $C_f$ be the set of the
-$c$ with $f_c = f$. Let $f = (i, \kappa, j, \kappa')$ with $C_f$ not
-empty. Then $m_{q_1}|_\kappa$ is a variable $z_f$, which is
-$m_{q_c}|_{\kappa'}$ for every $c \in C_f$. Let $c_0$ be the least
-element of $C_f$. If $c \in C_f$, $c > c_0$, had $m_{q_c}|_\kappa = z_f$,
-then $f$ would link $q_c$ to $q_{c_0}$, which comes before it. So no
-element of $C_f \setminus \{c_0\}$ has $z_f$ at $\kappa$; as $f$ links
-$q_c$ to $q_{c'}$ only when $m_{q_c}|_\kappa = m_{q_{c'}}|_{\kappa'}$, it
-links no two elements of $C_f \setminus \{c_0\}$, nor any of them to
-itself, and these form an $(\mathfrak F \setminus \{f\})$-chain: $|C_f|
-\le 1 + \ell(|\mathfrak F| - 1)$. Let $f_0 = (i, \kappa, j, \kappa')$.
-As $f_0$ links $q_1$ to itself, $m_{q_1}|_\kappa = m_{q_1}|_{\kappa'}$
-is a variable $z$, and $m_{q_c}|_{\kappa'} = z$ for $c \in C_{f_0}$; so
-an element $c$ of $C_{f_0}$ with $m_{q_c}|_\kappa = z$ would be linked by
-$f_0$ to $q_1$. So no element of $C_{f_0}$ has $z$ at $\kappa$, and, as
-above, all of $C_{f_0}$ forms an $(\mathfrak F \setminus
-\{f_0\})$-chain: $|C_{f_0}| \le \ell(|\mathfrak F| - 1)$. Adding up, $h
-\le 1 + \ell(|\mathfrak F| - 1) + (|\mathfrak F| - 1)(1 +
-\ell(|\mathfrak F| - 1)) = \ell(|\mathfrak F|)$.
+\emph{Slots that exclude one another.} Let $k_1, \dots, k_h$ be stuck
+free slots in distinct classes that pairwise exclude one another. They
+block one another, each pair in one order, and themselves, by (iii); as
+reaching is transitive and no two of them reach one another in both
+orders, they can be numbered so that $k_c$ blocks $k_{c'}$ exactly when $c
+\le c'$. By the argument of (ii), for free slots $s \ne s'$ such that $s$
+does not block $s'$, the \emph{arc} from $s$ to $s'$, made of the
+instances $s + 1, \dots, s'$, the slots between them, with $G_A$, the
+bridges that hang from them, with $\beta$, and the terms of $G_B$ in $s$
+and $s'$ that meet them, has solvable equations. For $c < c'$, the cycle
+does not work with $G_B$ at $k_c$ and at $k_{c'}$ and $G_A$ elsewhere, and
+its equations then fall into those of the arcs from $k_c$ to $k_{c'}$ and
+from $k_{c'}$ to $k_c$; the second is solvable, as $k_{c'}$ does not
+block $k_c$; so the first is not. Moreover, $G_B$ can hold no set $S$ of
+at least two of these slots, with $G_A$ elsewhere. Otherwise, let $s_1,
+\dots, s_j$ be the slots of $S$ in the order of the cycle, indices modulo
+$j$; the arc from $s_i$ to $s_{i+1}$ is solvable, as the filling of $S$
+works. If $j = 2$, the filling of $S$ is that of the pair, which does not
+work. If $j \ge 3$, the arc from $s_{i+1}$ around to $s_i$, with $G_A$ in
+the other slots of $S$, is not solvable, as the pair $\{s_i, s_{i+1}\}$
+cannot be held, so that $s_{i+1}$ blocks $s_i$, for every $i$; then $s_1$
+and $s_2$ reach one another, against their classes being distinct.
 
-Now let $K$ be a set of stuck free slots, no two of which reach one
-another in both orders, that pairwise block one another. As in the proof
-of (2), they block themselves, by (iii), and can be numbered so that each
-blocks exactly itself and those after it; and $k$ blocks $l$ exactly when
-a family $(\tau(k), \kappa, 3 - \tau(l), \kappa')$ links $k$ to $l$. So
-the slots of $K$ with $\tau = 1$, in this order, form an $\mathfrak
-F$-chain for the set $\mathfrak F$ of the $M$ families $(1, \kappa, 2,
-\kappa')$, and those with $\tau = 2$ form one for the set of the $M$
-families $(2, \kappa, 1, \kappa')$. Hence $|K| \le 2\ell(M) = \mathrm
-N(M) - 1$, as $\mathrm N(j) = 2\ell(j) + 1$ by induction: $1 + j\, (1 +
-2\ell(j - 1) + 1) = 1 + 2\ell(j)$. So $w \le \mathrm N(M) - 1$.
+\emph{The lower bound.} Let moreover $k_1, \dots, k_h$, with $h \ge 1$,
+lie in realised classes. For two of them, $k$ and $k'$, that follow one
+another in the order of the cycle, $k' = k$ when $h = 1$, the arc from
+$k$ to $k'$ without the terms of $G_B$ has solvable equations, which
+$\sigma$ solves; let $\theta_k$ be an idempotent principal unifier of
+them that moves and introduces only variables of the arc, and $X_k$ the
+clause with the two literals at which the slots $k$ and $k'$ meet the arc,
+with their arguments under $\theta_k$. Let $x$ be the test with these $h$
+clauses, of the weight $\lambda$ each, and $S'$ its skeleton with one
+instance of each, the slot $k'$ joining the literal of $X_k$ to that of
+$X_{k'}$, as on the cycle. As the arcs have no variable in common and the
+$\theta_k$ are principal, the equations of $S'$ with flows $F'_k$ in its
+slots $k$ have a solution exactly when the cycle works with $F'_k$ in the
+slots $k$ and $G_A$ elsewhere. So $G_B$ can hold no nonempty set of slots
+of $S'$, by the last point and as the slots are stuck, and only the
+filling with $G_A$ everywhere, of the weight $g^h$, counts for $v$. For $a
+\le h$, the class of $k_a$ is realised by a filling by $N(u)$ that works
+and holds the named flows exactly in the slots that $k_a$ reaches, among
+which are $k_c$ for $c \ge a$, and not $k_c$ for $c < a$, as $k_c$ blocks
+$k_a$ and their classes are distinct; with $G_A$ in the place of its
+flows outside $k_1, \dots, k_h$, of which they are instances, the cycle
+still works, so that $S'$ works with the named flows at $k_c$ for $c \ge
+a$ and the other flows at $k_c$ for $c < a$. These $h$ fillings weigh
+$g^h$ each, so that $\#_u(S') \ge h\, \#_v(S')$. As the clauses of $x$
+have two literals each, $\sy a^+$ or $\sy b^-$, the remark in the
+paragraph ``one cycle'' gives $\Phi_x(v) < \infty$ for small $\lambda$,
+and the skeleton constant is at least $h$. So it is at least the
+realised exclusion number of every cycle, and at least $W$.
+
+\emph{Skew agreement.} Lists $U$ and $V$ indexed by a set $\mathfrak F$,
+whose entries are variables or $\bot$, \emph{agree} when $U(f) = V(f)
+\ne \bot$ for some $f \in \mathfrak F$. Let $U_1, \dots, U_n$ and $V_1,
+\dots, V_n$ be such lists, with $|\mathfrak F| = M$, such that $U_c$ and
+$V_c$ do not agree and $U_c$ and $V_{c'}$ agree whenever $c < c'$. Then
+$n \le 2^M$. Indeed, for $f \in \mathfrak F$, let $t_f$ send the
+variables that occur at $f$ in these lists, and two more values $\bot_U$
+and $\bot_V$, injectively to rational numbers, with $\bot$ read as
+$\bot_U$ in the lists $U_c$ and as $\bot_V$ in the lists $V_c$; let
+$x_f(s) := (1, t_f(s))$ and $y_f(s) := (t_f(s), -1)$ in $\mathbb Q^2$, so
+that the scalar product $\langle x_f(s), y_f(s') \rangle = t_f(s') -
+t_f(s)$ is $0$ exactly when $s = s'$ is a variable. Let $X_c$ and $Y_c$
+be the tensor products, over $f \in \mathfrak F$, of the vectors
+$x_f(U_c(f))$ and of the $y_f(V_c(f))$, in a space of dimension $2^M$.
+Then $\langle X_c, Y_{c'} \rangle = \prod_f \langle x_f(U_c(f)),
+y_f(V_{c'}(f)) \rangle$ is $0$ exactly when $U_c$ and $V_{c'}$ agree. So
+the $n \times n$ matrix of these numbers has zeros above its diagonal and
+none on it, and its rank is $n$; it is the product of an $n \times 2^M$
+and a $2^M \times n$ matrix, so that $n \le 2^M$.
+
+\emph{A chain count.} Let $G_A = (y, y)$, so that the messages are terms,
+and let $\mathfrak F$ be a set of $M$ pairs $(\kappa, \kappa')$ of
+addresses. Say that a slot $k$ is \emph{tied} to a slot $l$ at $(\kappa,
+\kappa')$ when $m_k|_\kappa$ and $m_l|_{\kappa'}$ are one variable. If
+slots $k_1, \dots, k_h$ are such that $k_c$ is tied to $k_{c'}$ at some
+pair of $\mathfrak F$ when $c \le c'$, and at none when $c > c'$, then $h
+\le 2^M - 1$. Indeed, for $f = (\kappa, \kappa') \in \mathfrak F$, let
+$u_c(f)$ be the variable of $m_{k_c}$ at $\kappa$ if it has one there,
+and $\bot$ otherwise, and $v_c(f)$ the same at $\kappa'$; so $k_c$ is
+tied to $k_{c'}$ at $f$ exactly when $u_c(f) = v_{c'}(f) \ne \bot$. Let $U_c :=
+u_c$ for $c \le h$, $U_{h+1}$ and $V_1$ the lists of $\bot$, and $V_c :=
+v_{c-1}$ for $2 \le c \le h + 1$. Then $U_c$ and $V_c$ do not agree, as
+$k_c$ is not tied to $k_{c-1}$, and $U_c$ and $V_{c'}$ agree for $c <
+c'$, as $k_c$ is tied to $k_{c'-1}$, with $c \le c' - 1$. So $h + 1 \le
+2^M$.
+
+\emph{Linear profiles.} Let moreover $G_A = (y, y)$, so that $F_i = (s_i,
+s_i)$ and the profiles are the terms $s_i$, and let them be linear; let
+$M := M(P_1, P_2) = M(P_2, P_1)$. Let $K$ be a set of stuck free slots,
+no two of which reach one another in both orders, that pairwise block one
+another. As in the proof of (2), they block themselves, by (iii), can be
+numbered so that each blocks exactly itself and those after it, and $k$
+blocks $l$ exactly when a family $(\tau(k), \kappa, 3 - \tau(l),
+\kappa')$ links $k$ to $l$, that is, when $k$ is tied to $l$ at
+$(\kappa, \kappa')$. So the slots of $K$ with $\tau = 1$, in this order, satisfy
+the chain count with the $M$ pairs $(\kappa, \kappa')$ of the families
+$(1, \kappa, 2, \kappa')$, and those with $\tau = 2$ with the $M$ pairs of
+the families $(2, \kappa, 1, \kappa')$. Hence $|K| \le 2\, (2^M - 1)$, the
+clique number is at most $2^{M+1} - 2$, and the constant $1 + 2w$ of the
+first point is $2^{M+2} - 3$, which is the last claim of (2).
 
 \emph{A profile that is not linear.} Let $s_1 = (y, y)$, $s_2 = (\sy d,
 y')$, $F_i = (s_i, s_i)$, $G_A = (y, y)$ and $G_B = ((\sy d, z'), (z,
@@ -2834,6 +3021,246 @@ common solution, that is, when $z_k = z_l$. So two stuck free slots with
 the same $\tau$ that block one another, in one order, do so in both, and
 a set counted by the clique number has at most one slot with $\tau = 1$
 and one with $\tau = 2$: $w \le 2$, and the constant is $5$.
+
+\paragraph{Theorem~\ref{focus:diagonal}(8).}
+Let $u$ and $v$ be as in (1), with $G_A = (y, y)$ and $a = b = g$, and fix
+a cycle, with $\beta$ in its bridges, as in the proof of (1); let $G_B =
+(q, q')$, with $s_2$ an instance of $q$ and $s_1$ one of $q'$, the other
+case being symmetric. For a free slot $k$, let $B^+_k$ and $B^-_k$ be the
+terms of $G_B$ that meet, at the slot $k$, the instance $k + 1$ and the
+instance $k$: $B^+_k = q'$ and $B^-_k = q$ when $\tau(k) = 1$, and $B^+_k
+= q$ and $B^-_k = q'$ when $\tau(k) = 2$; so $s_{\tau(k)}$ is an instance
+of $B^+_k$, and $s_{3 - \tau(k)}$ one of $B^-_k$. Say that a free slot $k$
+\emph{blocks} a free slot $l$, possibly equal, \emph{for $G_B$} when the
+equations $m_k \eqd B^+_k[\rho]$ and $m_l \eqd B^-_l[\rho']$, for new
+renamings $\rho$ and $\rho'$, have no common solution. The first two of
+the following points do not use the linearity of $q$ and $q'$.
+
+(a) If $k$ blocks $l$ for $G_B$, then $k$ blocks $l$: a common solution
+of $m_k \eqd s_{\tau(k)}[\rho]$ and $m_l \eqd s_{3 - \tau(l)}[\rho']$
+would give one of the two equations above, as $s_{\tau(k)}$ and $s_{3 -
+\tau(l)}$ are instances of $B^+_k$ and $B^-_l$.
+
+(b) If the arc from $k$ to $l$, as in the paragraph ``the clique
+number'', with the terms of $G_B$ at its ends, has no solvable equations,
+or if $k = l$ and the cycle does not work with $G_B$ at $k$ and $G_A$
+elsewhere, then $k$ blocks $l$ for $G_B$. Indeed, $\sigma$ solves the
+equations of the instances, slots and bridges of the arc, or of the
+cycle, and sends the arguments that the slots $k$ and $l$ meet there to
+$m_k$ and $m_l$; so $\sigma$ followed by a common solution of the two
+equations above would solve all the equations.
+
+(c) Let $q$ and $q'$ be linear. As in the proof of (2), with $B^+_k$ and
+$B^-_l$ in the place of $P_{\tau(k)}$ and $P_{3 - \tau(l)}$, and as $m_k
+\eqd B^+_k[\rho]$ and $m_l \eqd B^-_l[\rho']$ each have a solution, since
+$F_{\tau(k)}$ can hold $k$ and $F_{3 - \tau(l)}$ can hold $l$, the slot
+$k$ blocks $l$ for $G_B$ exactly when it is tied to $l$, as in the chain
+count above, at a pair $(\kappa, \kappa')$ of addresses of $B^+_k$ and
+$B^-_l$ at which these terms have no common instance.
+
+Now let $k_1, \dots, k_h$ be stuck free slots in distinct classes that
+pairwise exclude one another, numbered as in the paragraph ``the clique
+number'', so that $k_c$ blocks $k_{c'}$ exactly when $c \le c'$. For $c <
+c'$, the arc from $k_c$ to $k_{c'}$ has no solvable equations, by that
+paragraph, and the cycle does not work with $G_B$ at $k_c$ alone, as
+$k_c$ is stuck; so $k_c$ blocks $k_{c'}$ for $G_B$ when $c \le c'$, by
+(b), and not when $c > c'$, by (a). By (c), the slots $k_c$ with
+$\tau(k_c) = 1$, in this order, satisfy the chain count with the $M(q',
+q)$ pairs of addresses of $q'$ and $q$ at which these terms have no
+common instance; so there are at most $2^{M(q', q)} - 1$ of them, and
+likewise at most $2^{M(q, q')} - 1 = 2^{M(q', q)} - 1$ slots $k_c$ have
+$\tau(k_c) = 2$. So the exclusion number is at most $2^{M(q', q) + 1} -
+2$, and the paragraph ``the clique number'' gives the constant $2^{M(q',
+q) + 2} - 3$.
+
+Under the last condition of (8), let $k$ and $l$ be free slots with
+$\tau(k) = \tau(l)$ such that $k$ blocks $l$ for $G_B$. By (c), $k$ is
+tied to $l$ at a pair $(\kappa, \kappa')$ of addresses of $B^+_k$ and
+$B^-_k$ at which these terms have no common instance. The condition, applied to
+$(\kappa, \kappa')$ when $\tau(k) = 1$ and to $(\kappa', \kappa)$ when
+$\tau(k) = 2$, shows that $\kappa'$ is an address of $B^+_k$ and $\kappa$
+one of $B^-_k$ at which these terms have no common instance; so $l$ is
+tied to $k$ at $(\kappa', \kappa)$, and blocks $k$ for $G_B$, by (c). By
+(a), $k$ and $l$ then block one another, and reach one another. So, among
+$k_1, \dots, k_h$, at most one slot has $\tau = 1$ and at most one has
+$\tau = 2$, the exclusion number is at most $2$, and the constant is $5$.
+As domination gives $u \sqsubseteq v$, and by (7) at the other weight
+tuples, $u \sqsubseteq v$ at every weight tuple.
+
+\paragraph{Unbounded clique numbers.}
+Let $s_1 = (\sy c, (y, y))$ and $s_2 = (\sy d, y')$, for distinct symbols
+$\sy c$ and $\sy d$, $F_i = (s_i, s_i)$, $G_A = (y, y)$ and $G_B = (q,
+q')$ with $q := (\sy d, z)$ and $q' := (\sy c, z')$. The terms $q$ and
+$q'$ are linear and have no variable in common, $s_2$ is an instance of
+$q$ and $s_1$ one of $q'$, so (1) applies, and gives (4). Neither $F_i$ is
+an instance of $G_B$, as $s_1$ is not one of $q$, nor $s_2$ one of $q'$;
+and $F_1$, $F_2$ and $G_A$ are not rectangular. Condition (2) fails, by
+Theorem~\ref{focus:patterns}(2): the pattern $(y, y)$ has a common
+instance with $F_1$, $F_2$ and $G_A$, and none with $G_B$, as $q$ and
+$q'$ clash at their first terms. So the points are an overloaded pair in
+its third case. The subterms of $q'$ and $q$ that have no common instance
+are $q'$ or $\sy c$ against $q$ or $\sy d$, at the root or at the first
+term of each; so the last condition of (8) holds, and (8) gives the
+constant $5$ at $a = b = g$, and $u \sqsubseteq v$ at every weight tuple.
+
+For $r \ge 1$, let $T$, $L_j$, $C_j$ and $m_j$, for $0 \le j < r$, be as
+after Theorem~\ref{focus:diagonal}, with indices modulo $r$, and let the
+slot $j$ of the cycle of the clauses $[\sy b^-(m_{j-1}), \sy a^+(m_j)]$
+join the literal $\sy a^+(m_j)$ of one to the literal $\sy b^-(m_j)$ of
+the next. As every $m_j$ contains $T$, $G_A$ in all the slots identifies
+the copies of the variables in the instances, the messages are the
+$m_j$, and $\tau(j) = 1$ for every slot. $F_1$ at the slot $j$ asks $z_j$
+to be $\sy c$ and $L_j$ to be $C_j$, that is, sets $z_j, \dots, z_{r-1}$
+to $\sy c$, and $F_2$ sets $z_j$ to $\sy d$; so every slot is free. $G_B$
+at the slot $j$ alone, with $G_A$ in the others, which still identify all
+the copies, asks $m_j$ to have common instances with $q'$ and with $q$,
+which is impossible, as $z_j$ would be $\sy c$ and $\sy d$: every slot is
+stuck. And the slot $j$ blocks the slot $l$ exactly when $l \in \{j,
+\dots, r - 1\}$, that is, when $j \le l$. So no two slots reach one
+another in both orders, all $r$ of them pairwise block one another, and
+the clique number is $r$.
+
+\paragraph{Chains.}
+Let $u$ and $v$ be as in (1), with $G_A = (y, y)$, $F_i = (s_i, s_i)$ and
+$G_B = (q, q')$, with $s_2$ an instance of $q$ and $s_1$ one of $q'$, at
+$a = b = g$, and let the chains be as after Theorem~\ref{focus:diagonal}.
+
+\emph{Bounded chains.} Fix a cycle with $\beta$ in its bridges, and let
+$k_1, \dots, k_h$ be stuck free slots in distinct realised classes that
+pairwise exclude one another, numbered as in the paragraph ``the clique
+number''. Let $k'_1, \dots, k'_p$ be those with $\tau = 1$, in this
+order. For $a \le p$, the filling that realises the class of $k'_a$ holds
+the named flow $F_1$ at $k'_c$ for $c \ge a$ and $F_2$ at $k'_c$ for $c <
+a$, as in the proof of the lower bound in that paragraph, and it works;
+so the equations $m_{k'_c} \eqd s_1[\rho_c]$, for $c \ge a$, and
+$m_{k'_c} \eqd s_2[\rho_c]$, for $c < a$, have a common solution, by the
+paragraph ``one cycle''. For $a \le b$, $k'_a$ blocks $k'_b$ for $G_B$,
+as in the proof of (8), whose points (a) and (b) do not use linearity;
+that is, $m_{k'_a} \eqd q'[\rho]$ and $m_{k'_b} \eqd q[\rho']$ have no
+common solution. So $m_{k'_1}, \dots, m_{k'_p}$ is a forward chain.
+Likewise, the messages of the slots $k_c$ with $\tau = 2$, in this order,
+make up a backward chain, as $F_2$ is the named flow there, $B^+ = q$ and
+$B^- = q'$. So, if all the chains have length at most $L$, then $h \le
+2L$, $W \le 2L$, and the paragraph ``the clique number'' gives the
+constant $4L + 1$; and if $W$ is infinite, the chains are unbounded.
+
+\emph{Symmetric failures.} Under the last hypothesis on $q$ and $q'$
+after Theorem~\ref{focus:diagonal}, let $m_1, m_2$ be a forward chain.
+Its threshold with $F_1$ at $m_2$ and $F_2$ at $m_1$ gives a common
+solution of $m_2 \eqd s_1[\rho]$ and $m_1 \eqd s_2[\rho']$, and so of $m_2
+\eqd q'[\rho]$ and $m_1 \eqd q[\rho']$; but $m_1 \eqd q'[\rho]$ and $m_2
+\eqd q[\rho']$ have none, and the hypothesis, with $A := m_1$ and $B :=
+m_2$, says that the former have none either. Likewise for backward
+chains, with $A := m_2$ and $B := m_1$. So the chains have length at most
+$1$, and the constant is $5$.
+
+\emph{A channel.} Let now $s_i = (s'_i, y_i)$, with $y_i$ not in $s'_i$,
+and let the chains be unbounded, say the forward ones; the backward case
+is the same with the literals $\sy a^+$ and $\sy b^-$ exchanged in the
+clauses below, so that every slot has $\tau = 2$. A
+prefix of a chain is a chain, so for every $n \ge 2$ there is a forward
+chain $m_1, \dots, m_n$; give the chains for distinct $n$ distinct
+variables. If some $m_k$ is a variable, every solution of the equations
+of the thresholds sends it to an instance of $s_1$ or $s_2$, a pair; so
+replacing this variable everywhere by a pair of new variables keeps a
+chain, as these solutions carry over, and the other equations only get
+instances. No $m_k$ is a symbol, which would have no common instance with
+$s_1$ or $s_2$; so let $m_k = (A_k, D_k)$ for every $k$. The terms $q$ and
+$q'$ are variables or pairs whose second term is a variable that does not
+occur in their first, as $s_2$ and $s_1$ are instances of them. Let $\sy
+e_{n, k}$ be new symbols, distinct for distinct $(n, k)$, $v_1, \dots,
+v_p$ the variables of $m_1, \dots, m_n$, and
+\begin{leftdisplay}
+m'_k := (A_k, (D_k, v_1, \dots, v_p, \sy e_{n, k})).
+\end{leftdisplay}
+In each equation $m'_k \eqd s_i[\rho]$, $m'_k \eqd q[\rho]$ or $m'_k
+\eqd q'[\rho]$, with new renamings, the second term of $m'_k$, or the
+whole of it, meets a variable that occurs nowhere else; so a set of such
+equations has a common solution exactly when the same equations with
+$m_k$ in the place of $m'_k$ have one. Let $X^n_k := [\sy b^-(m'_{k-1}),
+\sy a^+(m'_k)]$, for $1 \le k \le n$, with $m'_0 := m'_n$, and let $S_n$
+be the cycle of $X^n_1, \dots, X^n_n$. Then the four steps of the proof of
+(5) hold for these clauses, with $n$ in the place of $r$ and at least $n$
+thresholds in Step 2. In Step 1, a slot with $G_A$, $F_1$ or $F_2$ that
+joins $\sy a^+(m'_k)$ of an instance of $X^n_k$ to $\sy b^-(m'_{l-1})$ of
+an instance of $X^{n'}_l$ asks the second terms of $m'_k$ and $m'_{l-1}$
+to be equal, as both meet $y$ or the second term $y_i[\rho]$ of
+$s_i[\rho]$; these are tuples, and their last entries, the symbols $\sy
+e_{n, k}$ and $\sy e_{n', l-1}$, meet one another, unless the tuples have
+different lengths and one of these symbols meets a pair; so $n' = n$, $l
+= k + 1$, modulo $n$, and the slot identifies the variables of the two
+instances. In Step 2, the cycle $S_n$, with one copy of the variables,
+works with $F_1$ at the slots $k \ge a$ and $F_2$ at the slots $k < a$,
+for $1 \le a \le n$, by the thresholds of the chain. In Step 3, a run that
+begins with an instance of $X^n_k$ and ends with one of $X^n_{k'}$ has one
+copy of the variables, and the terms $q'$ and $q$ of $G_B$ before and after
+it meet $\sy b^-(m'_{k-1})$ and $\sy a^+(m'_{k'})$; so it works only if
+$m_{k-1} \eqd q'[\rho]$ and $m_{k'} \eqd q[\rho']$, with $m_0 := m_n$,
+have a common solution, which the chain forbids when the index of
+$m_{k-1}$, which is $n$ for $k = 1$, is at most $k'$; so only if $k = 1$
+and $k' < n$, or $k \ge 3$ and $k' \le k - 2$. Step 4
+follows as there. So the test $x$ of the proof of (5), with these clauses
+and $t_n := 1/n^2$, has $\Phi_x(u) \ge \sum_n n\, t_n = \infty$ and
+$\Phi_x(v) < \infty$, and $u \not\sqsubseteq v$. With the bounded case,
+for the pairs with a channel, (3) holds at $a = b = g$ exactly when $W$
+is finite, and exactly when the chains are bounded.
+
+\paragraph{Theorem~\ref{focus:diagonal}(9).}
+The terms $q := (w_1, (y_2, y_2))$ and $q' := ((y_3, y_3), w_4)$ of $G_B$
+have no variable in common, $s_2$ is an instance of $q$ and $s_1$ one of
+$q'$, so (1) applies. Neither $F_i$ is an instance of $G_B$, as the
+second term of $s_1$ is a variable and that of $q$ is not, and likewise
+for the first terms of $s_2$ and $q'$; and $F_1$, $F_2$ and $G_A$ are not
+rectangular. Condition (2) fails, by Theorem~\ref{focus:patterns}(2): for
+distinct symbols $\sy c$ and $\sy d$ and $p := ((\sy c, x), (x, \sy d))$,
+the pattern $(p, p)$ has a common instance with $F_1$, $F_2$ and $G_A$,
+and none with $G_B$, which would ask $x$ to be $\sy d$, through $q$, and
+$\sy c$, through $q'$. So the points are an overloaded pair in its third
+case.
+
+Let $h \ge 1$, $n := 2h$, $\sy e$ a symbol, $T := (x_1, \dots, x_n, \sy
+e)$, and, for $1 \le p \le n$, let $L_p := (x_p, \dots, x_n, T)$ and $C_p$
+the tuple of $n - p + 1$ symbols $\sy c$ and then $T$. Let $\tau(p) := 2$
+for $p \le h$ and $\tau(p) := 1$ for $p > h$ when $a \ge b$, and the other
+way round when $a < b$; so the named flow $F_{\tau(p)}$ weighs $t g$ for
+$p \le h$ and $g$ for $p > h$. Let $m_p := ((L_p, C_p), (x_p, \sy d))$
+when $\tau(p) = 1$ and $m_p := ((x_p, \sy d), (L_p, C_p))$ when $\tau(p)
+= 2$, with $m_0 := m_n$ and $\tau(0) := \tau(n)$. Let the instance $p$ of
+a cycle $S$, for $1 \le p \le n$, be the clause with the literal $\sy
+b^-(m_{p-1})$ if $\tau(p - 1) = 1$ and $\sy a^+(m_{p-1})$ otherwise, and
+the literal $\sy a^+(m_p)$ if $\tau(p) = 1$ and $\sy b^-(m_p)$ otherwise,
+and let the slot $p$ join its literal of $m_p$ to the literal of $m_p$ of
+the instance $p + 1$, modulo $n$; so the slot $p$ meets the instance $p +
+1$ at $\sy b^-$ when $\tau(p) = 1$ and at $\sy a^+$ when $\tau(p) = 2$.
+As every $m_p$ contains $T$, $G_A$ in all the slots identifies the copies
+of the variables, and the messages are the $m_p$. The named flow at $p$
+makes the half $(L_p, C_p)$ of $m_p$ an instance of $(y, y)$, that is,
+sets $x_p, \dots, x_n$ to $\sy c$, and the other flow sets $x_p$ to $\sy
+d$. So every slot is free, and the fillings by $N(u)$ that work are the
+$n + 1$ fillings with the named flows exactly at the slots $p \ge i$, for
+$1 \le i \le n + 1$. The filling $i$ has the weight $g^n t^{|h + 1 -
+i|}$, as $|h + 1 - i|$ of its slots hold the flow of the weight $t g$;
+so
+\begin{leftdisplay}
+U = g^n\, \bigl(1 + 2\, (t + t^2 + \dots + t^h)\bigr).
+\end{leftdisplay}
+At the slot $p$, the term of $G_B$ that meets the instance $p + 1$ is $q'$
+when $\tau(p) = 1$ and $q$ when $\tau(p) = 2$, so it sets $x_p, \dots,
+x_n$ to $\sy c$, like the named flow, and the other term sets $x_p$ to
+$\sy d$. With $G_B$ on a nonempty set of slots and $G_A$ elsewhere, each
+arc between two slots $p$ and $p'$ of the set that follow one another on
+the cycle, $p' = p$ when the set has one slot, has one copy of the
+variables, and asks $x_p, \dots, x_n$ to be $\sy c$ and $x_{p'}$ to be
+$\sy d$, which fails when $p \le p'$; and some arc has $p \le p'$, the one
+that begins at the first slot of the set when it has several. So only
+$G_A$ everywhere works, and $V = g^n$. The ratio $U/V$ tends to $1 +
+2t/(1 - t) = (1 + t)/(1 - t)$ as $h$ grows; for $h = 4$ and $t = \frac12$,
+$\frac23$ and $\frac34$ it is $\frac{23}8$, $\frac{341}{81}$ and
+$\frac{653}{128}$, against the limits $3$, $5$ and $7$. By the remark in
+the paragraph ``one cycle'', these cycles bound the skeleton constant from
+below by $(1 + t)/(1 - t)$. For $t \ge (\sqrt5 - 1)/2$, that is, $t^2 + t
+\ge 1$, we have $(1 + t)/t \le 1/(1 - t)$, and the constant of (7) is
+$1/(1 - t) + t/(1 - t) = (1 + t)/(1 - t)$.
 
 \paragraph{Meeting a linear term.}
 Two terms \emph{clash} at an address of both when one of them has a
