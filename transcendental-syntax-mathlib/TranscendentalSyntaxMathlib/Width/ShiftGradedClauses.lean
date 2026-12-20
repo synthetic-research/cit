@@ -22,7 +22,7 @@ indices (`Fintype`). The numbers of the theorem are `h = hgt(P)`, `c = shiftBoun
   (`OneSymbol.satisfiesH_iff_routes`), so the bound holds; the programme satisfies `H_d` for
   `d = 2^(h + c ν + 2)` (Definition 7.2, RES-072, of Paper IV at main 1bc4e5e9), and so (H) holds
   exactly when `H_d` does. `OneSymbol.shiftGraded_satisfiesHeight_max` gives the smaller
-  `d = max h (2^(h + c ν + 1) - 2)`, through TWT's `OneSymbol.satisfiesHeight_of_route_heights`.
+  `d = max h (2^(h + c ν + 1) - 2)`, through `OneSymbol.satisfiesHeight_of_route_heights`.
   That whether `H_d` holds is decidable is Proposition 7.5(2) (RES-075, of Paper IV at main
   1bc4e5e9), not formalised here.
 * **Part (2)** (`OneSymbol.shiftGraded_word_flows_cover`): when the flow of every word that is
@@ -249,7 +249,7 @@ theorem OneSymbol.shiftGraded_word_heights [Fintype ι] (hP : OneSymbol P R b E 
 
 /-- **Theorem "Shift-graded clauses"(1), `H_d` with the smaller `d`** (RES-139, being placed in
 Paper IV Section 7.9): a shift-graded one-symbol programme with finitely many indices that
-satisfies (H) on `R` satisfies `H_d` for `d = max h (2^(h + c ν + 1) - 2)`, by TWT's
+satisfies (H) on `R` satisfies `H_d` for `d = max h (2^(h + c ν + 1) - 2)`, by
 `OneSymbol.satisfiesHeight_of_route_heights`. -/
 theorem OneSymbol.shiftGraded_satisfiesHeight_max [Fintype ι]
     (hP : OneSymbol P R b E negAt posAt) (hsg : ShiftGradedOn P R E) (hH : SatisfiesH P R) :
