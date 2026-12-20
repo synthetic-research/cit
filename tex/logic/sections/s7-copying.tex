@@ -579,10 +579,17 @@ At the unit, ${!(I, \zs)} = (\{\sy b\}, \symm(I))$, with $\symm(I) =
   has a scalar other than $\mathrm{id}_I$, it has no linear exponential
   comonad $!$ with ${!I} \iso I$. So neither $\Prog$ nor $\Kar(\Prog)$
   has one.
-\item The idempotent $\symm(I)$ does not split in $\Prog$. So
-  $(\{\sy b\}, \symm(I))$ is isomorphic to no object of $\Prog$,
-  and the comonad of Theorem~\ref{thm:exponential} does not restrict to
-  $\Prog$.
+\item For every object $\Phi = (T, \varphi)$ of $\Kar(\Prog)$ and every
+  $n \ge 1$, the object $(B, \hat\varphi_1 + \dots + \hat\varphi_n)$, with
+  $B := \{\sy b_1, \dots, \sy b_n\}$, of $n$ copies of $JN\Phi = (\{\sy b\},
+  \hat\varphi)$, relabelled to $\sy b_1, \dots, \sy b_n$, is isomorphic
+  to no object of $\Prog$. In particular the idempotent $\symm(I)$ does
+  not split in $\Prog$, so $(\{\sy b\}, \symm(I))$ is isomorphic to no
+  object of $\Prog$, and the comonad of Theorem~\ref{thm:exponential}
+  does not restrict to $\Prog$.
+\item An idempotent of $\Prog$ whose literals all have ground arguments,
+  and which has a clause with literals on both its source and its target,
+  splits through no object of $\Prog$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -602,15 +609,22 @@ $\Prog$ and in $\Kar(\Prog)$, scalars compose by addition, and $\emptyconf
 \ne \zs = \mathrm{id}_I$ (Theorem~\ref{thm:prog} and
 Lemma~\ref{lem:karoubi}).
 
-(2) A splitting would be a pair $f \colon \{\sy b\} \to S$, $g \colon S
-\to \{\sy b\}$ with $g \circ f = \symm(I)$ and $f \circ g =
-\mathrm{id}_S$. If $S$ is empty, no clause of $g \circ f = f + g$ has
-literals on both copies of $\sy b$, as the clause of $\symm(I)$
-has. Otherwise $g = \symm(I) \circ g$ and $f = f \circ
-\symm(I)$ have only the argument $\nil$ on $\sy b$, so the links
-of $f \circ g$ bind no variable, and none of its clauses has a variable
-on both copies of $S$, as the wires of $\mathrm{id}_S$ have
-(Appendix~\ref{copying:app-unit-exponential}).
+(2) An isomorphism with an interface $S$ is a pair $f$, $g$ with $g \circ
+f$ the idempotent and $f \circ g = \mathrm{id}_S$. The clause $[\sy
+b^-(\bar c)]$ of $\dec(T)$, with $\bar c$ the ground code of the size list $(0,
+\dots, 0)$, has no literal on $T$; so $\hat\varphi_1$ has the clause $E_0
+:= [\sy b_1^-(\bar c), \sy b_1'^{\,+}(\bar c)]$, and no other clause of the
+idempotent has the literal $\sy b_1^-(\bar c)$. If $S$ is empty, $g \circ f
+= f + g$ has no clause with literals on both sides. Otherwise a wire of
+$\mathrm{id}_S$ makes $g$ have a clause with one literal on $S$, whose
+variable also occurs in a literal on $B$ with the code of a nonzero size
+list; joining copies of it to the literals on $S$ of the clause of $f$
+that produces $E_0$ gives a second clause of the idempotent with the
+literal $\sy b_1^-(\bar c)$ (Appendix~\ref{copying:app-unit-exponential}).
+At the unit, $J N(I, \zs) = (\{\sy b\}, \symm(I))$. (3) If $S$ is
+empty, the same holds. Otherwise the links of $f \circ g$ equate ground
+terms and bind no variable, so none of its clauses has a variable on both
+copies of $S$, as the wires of $\mathrm{id}_S$ have.
 \end{proof}
 
 The proof of~(1) uses neither $\dig$ nor $\dup$, nor the conditions on
@@ -892,8 +906,12 @@ comonoids with $\der \circ \theta' = \der^L$, so $\theta' = \theta$.
   products, $JQN$ is a linear exponential comonad in
   $\mathbf{LEC}_{\mathbf{M}}$, whose comonoids are the $\bar J(QN\Psi)$.
 \item Every $L$ in $\mathbf{LEC}_{\mathbf{M}}$ is isomorphic, as a comonad,
-  to $JQN$ for some comonad $Q$ on $\Kar(\Kc)$.
+  to $JQN$ for some comonad $Q$ on $\Kar(\Kc)$ that preserves finite
+  products, by an isomorphism whose components are isomorphisms of
+  comonoids $(L\Psi, \weak^L_\Psi, \dup^L_\Psi) \iso \bar J(QN\Psi)$.
 \end{enumerate}
+So $\mathbf{LEC}_{\mathbf{M}}$ consists, up to these isomorphisms, of
+the comonads $JQN$ with $Q$ preserving finite products.
 \end{theorem}
 % status: by hand, proof in the paper; (1) uses the passage from a
 % linear--non-linear adjunction to a linear exponential comonad (cited:
@@ -911,13 +929,16 @@ it maps to $\Kar(\Kc)$, and this functor has a right adjoint, as every
 object of $\Kar(\Kc)$ is a retract of one of the form $N\Psi$. Composed
 with $J \dashv N$, it gives an adjunction with the same left adjoint as
 the cofree coalgebras of $L$, and $Q$ is its comonad on $\Kar(\Kc)$
-(Appendix~\ref{copying:app-jqn}). We do not claim that $Q$ can be chosen
-to preserve finite products, which would follow if the tensor product of
-coalgebras of $L$ were their product, nor that the isomorphism is
-monoidal.
+(Appendix~\ref{copying:app-jqn}). The tensor product of coalgebras of a
+linear exponential comonad is their product among coalgebras, with the
+unit $(I, m_I)$ terminal; so this category has finite products, which
+its functor to $\Kar(\Kc)$ preserves, and so does $Q$. We do not claim
+that the isomorphism is monoidal.
 
-\begin{proposition}[A retract of every exponential by a monoid]\label{copying:prop-retract}
-Let $(M, \mu_M, e_M)$ be a monoid of $\Kar(\Kc)$ for its product. Let $Q_M
+\begin{proposition}[Exponentials from monoids]\label{copying:prop-retract}
+\leavevmode
+\begin{enumerate}
+\item Let $(M, \mu_M, e_M)$ be a monoid of $\Kar(\Kc)$ for its product. Let $Q_M
 := (-)^M$, with the counit $\mathrm{ev}$, evaluation at $e_M$, and the
 comultiplication given by precomposition with $\mu_M$, and ${!_M} :=
 JQ_MN$. Then ${!_M}$ is in $\mathbf{LEC}_{\mathbf{M}}$; with
@@ -930,11 +951,23 @@ are morphisms of linear exponential comonads with $J\,\mathrm{ev}\,N \circ
 J\,\mathrm{const}\,N = \mathrm{id}$; and $J\,\mathrm{ev}\,N$ is the
 morphism $\theta$ of Theorem~\ref{copying:thm-terminal}. For the terminal
 monoid $(I, \zs)$, ${!_M} \iso {!}$.
+\item Let $H$ be a finite monoid of sets with $n \ge 2$ elements, and
+  $\Pi_H X$ the product of $n$ copies of $X$ in $\Kar(\Kc)$, indexed by
+  $H$, with the projection at the unit as counit and the comultiplication
+  whose component at $(h, h')$ is the projection at $h h'$. Then $\Pi_H$
+  is a comonad on $\Kar(\Kc)$ that preserves finite products, so
+  $J\Pi_HN$ is in $\mathbf{LEC}_{\mathbf{M}}$; and $\Pi_H$ is isomorphic
+  to no $(-)^{M'}$, for any object $M'$, as $\Kar(\Kc)$ has no coproduct
+  of $n$ copies of $(I, \zs)$.
+\item The comonads ${!_M}$ of~(1) and $J\Pi_HN$ of~(2) send every object of
+  $\Prog$ to an object isomorphic to no object of $\Prog$; so none of
+  them restricts to $\Prog$.
+\end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
 \begin{proof}
-As $(-) \times M$ is a monad, with the unit and the multiplication given
+(1) As $(-) \times M$ is a monad, with the unit and the multiplication given
 by $e_M$ and $\mu_M$, its right adjoint $Q_M$ is a comonad, and it
 preserves finite products; so ${!_M}$ is in $\mathbf{LEC}_{\mathbf{M}}$ by
 Theorem~\ref{copying:thm-jqn}(1). The constant maps and $\mathrm{ev}$ are
@@ -956,6 +989,34 @@ images under $J$ of morphisms of $\Kar(\Kc)$, so morphisms of comonoids
 between objects of $\mathbf{M}$. The last claims are the uniqueness in
 Theorem~\ref{copying:thm-terminal}, and $Q_M \iso \mathrm{Id}$ for the
 terminal monoid.
+
+(2) The comonad laws are equations between morphisms into products, which
+hold on each component by the unit and associativity laws of $H$; and
+$\Pi_H$ commutes with finite products. Theorem~\ref{copying:thm-jqn}(1)
+applies. If $\Pi_H \iso (-)^{M'}$, then $\Kar(\Kc)(M', X) \iso
+\Kar(\Kc)((I, \zs), \Pi_H X)$, the product of $n$ copies of
+$\Kar(\Kc)((I, \zs), X)$, naturally in $X$; so $M'$ would be a coproduct
+of $n$ copies of $(I, \zs)$. Suppose that $(C, i_1, \dots, i_n)$ is one,
+with $C = (T, \varphi_C)$, and take $X := \{\sy a\}$, with the sign $+$.
+Then $f \mapsto (f \circ i_k)_k$ is a bijection from the morphisms $C \to
+\{\sy a\}$ of $\Kar(\Kc)$ onto the $n$-tuples of morphisms $(I, \zs) \to
+\{\sy a\}$. It is additive: for $h$ with one output, $(f + f') \circ h =
+f \circ h + f' \circ h$, as each instance of $h$ has one literal on the
+executed symbols, so a connected complete interaction has exactly one
+instance of $f$ or of $f'$; and sums of morphisms of $\Kar(\Kc)$ are
+morphisms. Let $v_0 := [\sy a^+(\nil)]$, and let $f$ and $f'$ have the
+images $(v_0, \zs, \dots, \zs)$ and $(\zs, v_0, \dots, v_0)$. The
+series $v_0$, read as a morphism $v_C \colon C \to \{\sy a\}$, has no
+literal on $T$, so $v_C \circ \varphi_C = v_C$ and $v_C \circ i_k = v_0$
+for every $k$. So $f + f' = v_C$, and $f = \alpha v_0$ for some
+$\alpha \in [0, 1]$; then $f \circ i_2 = \alpha v_0 = \zs$ gives $\alpha =
+0$, against $f \circ i_1 = v_0$.
+
+(3) At an object $R$ of $\Prog$, ${!_M R} \iso JN((JM)^* \otimes R)$, by
+the exponent formula after Proposition~\ref{copying:lnl}, and $J\Pi_HNR$
+is $n$ relabelled copies of $JNR$; by
+Proposition~\ref{prop:unit-exponential}(2), neither is isomorphic to an
+object of $\Prog$.
 \end{proof}
 
 So $!$ is a retract of each ${!_M}$, by the unique morphism into it. It is
@@ -1308,10 +1369,86 @@ has none, every test of ${!\Psi}$ satisfies $T_A$
 both cases $T_A = \pol(\pk_R(U))$.
 \end{proof}
 
+Between the two bounds lie lifts whose tests are bounded to first order.
+Fix a symbol $\sy d$ of the sign $+$ outside every interface in play. For
+a series $D$ on an interface $R$, let $D^{\sy d}$ add the ground literal
+$\sy d^-(\nil)$ to each clause of $D$, so that $P + D^{\sy d}$ is a
+morphism $\{\sy d\} \to R$ for series $P$ and $D$ on $R$. For a test $t$
+of $R$, let $\partial_k(t; P, D)$ be the part of $t \circ (P + D^{\sy d})$
+whose clauses have exactly $k$ literals on $\sy d$, with these literals
+removed, and let $\partial(t; P, D) := \partial_1(t; P, D)$ be the
+\emph{first-order part}; likewise $\partial(g; P, D)$ for a morphism $g$
+out of $R$. As $\sy d$ is never executed, $\partial_k(t; P, D)$ collects
+the accepted interactions with exactly $k$ instances of clauses of $D$,
+and composing with $\epsilon [\sy d^+(\nil)]$ gives
+\[
+  t \circ (P + \epsilon D) = \textstyle\sum_k \epsilon^k \,
+  \partial_k(t; P, D), \qquad \epsilon \in [0, \infty].
+\]
+Packing acts clause by clause, so $\pk_R(u + \epsilon \delta) = \pk_R(u)
++ \epsilon \pk_R(\delta)$, and $\partial(t; \pk_R(u), \pk_R(\delta))$ is
+the coefficient of $\epsilon$ in $t \circ \pk_R(u + \epsilon \delta)$: how
+$t$ moves, to first order, when the point $u$ moves in the direction
+$\delta$.
+
+For a \compat\ type $C = (\Psi, U, X)$ on $\Psi = (R, \varphi)$ and a point
+$u$ of $C$, the \emph{cone} at $u$ consists of the maps $\delta \mapsto
+\sum_i \lambda_i \, \partial(x_i; u, \delta)$, on all series $\delta$ on
+$R$, for families of tests $x_i$ of $C$ and weights $\lambda_i \in [0,
+\infty]$. Let $T^{\mathrm{cone}}_C$ hold of the tests $t$ of ${!\Psi}$
+such that, for every point $u$ of $C$, $t \circ \pk_R(u)$ is accepted and
+$\delta \mapsto \partial(t; \pk_R(u), \pk_R(\delta))$ lies in the cone at
+$u$; and let $T^{\mathbb{N}}_C$ be defined in the same way with the
+weights $\lambda_i$ in $\mathbb{N} \cup \{\infty\}$.
+
+\begin{theorem}[The cone lift]\label{copying:thm-cone-lift}
+Fix a focus.
+\begin{enumerate}
+\item $T^{\mathrm{cone}}$ and $T^{\mathbb{N}}$ are lifts to \compat\
+  types. So the least lift has $T_C \le T^{\mathbb{N}}_C \le
+  T^{\mathrm{cone}}_C$ for every \compat\ type $C$.
+\item Let $A_0 := (\{\sy a\}, \eqto{\zs}, \false)$. The least lift,
+  $T^{\mathbb{N}}$ and $T^{\mathrm{cone}}$ give ${!A_0}$ the tests $t$ of
+  ${!\{\sy a\}}$ with $\foc(\lfree(t))$ that have no clause with exactly
+  one literal; the greatest lift gives it all the tests $t$ with
+  $\foc(\lfree(t))$. So at every focus that accepts some scalar, the
+  least lift is not the greatest.
+\item Let $A_1 := (\{\sy a\}, \eqto{u}, \eqto{x})$, with $u := [\sy
+  a^+(\nil)]$ and $x := [\sy a^-(\nil)]$. The test $\frac12 (x \circ
+  \der)$ at $\Ffin$, $\FGoI$ and $\Fset$, and $\frac12 (x \circ \der) +
+  \frac12 \emptyconf$ at $\Fone$ and $\Fe$, satisfies
+  $T^{\mathrm{cone}}_{A_1}$ and the greatest lift, but not
+  $T^{\mathbb{N}}_{A_1}$. So at each of the five foci the least lift is
+  not $T^{\mathrm{cone}}$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The six conditions of a lift are closure rules on the tests, and each
+carries cone elements to cone elements. First-order parts obey a chain
+rule, $\partial(t \circ g; P, D) = \partial(t; g \circ P, \partial(g; P,
+D))$, and Lemma~\ref{lem:packing} gives the equations of the structure
+maps on the packings of morphisms out of $\{\sy d\}$, as on those of
+points. As $\partial(y; u, \partial(\varphi; u, \delta)) = \partial(y; u,
+\delta)$ for every test $y$ of $\Psi$, dereliction gives the coefficient
+$1$, weakening the empty sum, duplication the sum of two cone elements,
+digging the products $\lambda_i \mu_{ij}$ of a cone of cones, and
+functoriality and $m$ keep the coefficients; only $0$, $1$, sums and
+products occur, so $\mathbb{N} \cup \{\infty\}$ is kept
+(Appendix~\ref{copying:app-cone-lift}). In~(2), $A_0$ has no test, so
+the cone at its only point $\zs$ is $\{0\}$, and $\partial(t; \zs,
+\pk(\delta))$ collects the clauses of $t$ with one literal; conversely,
+duplication forces every test without such clauses, by splitting each of
+its clauses between the two copies, as in
+Example~\ref{copying:ex-generated}. In~(3), the cone at the point $u$ of
+$A_1$, whose only test is $x$, holds the multiples of $\delta \mapsto
+\partial(x; u, \delta)$, which is not $0$, and the test has the
+coefficient $\frac12$.
+
 At the empty focus, then, extraction is a map for every lift, the least
-one included. Elsewhere we do not know whether the least lift is that of
-Theorem~\ref{thm:exponential-types}; Section~\ref{copying:positive} reduces
-the question to one sequent.
+one included. At a focus that accepts $\emptyconf$, no lift below the
+cone lift has extraction maps, and every positive sequent is
+characterised under it (Theorem~\ref{copying:thm-positive-below-cone}).
 
 % ---------------------------------------------------------------------------
 \subsection{Proofs of MELL}\label{copying:mell}
@@ -1443,7 +1580,11 @@ theorem names one lift, each of its parts holds for every lift.
   with the nullary mix rule the series $d$ or $m_0$. So at $\Fe$ no lift
   to \compat\ types characterises MELL, with or without this rule, and
   with~(1), at none of the five foci does a lift to \compat\ types
-  characterise MELL with the nullary mix rule.
+  characterise MELL with the nullary mix rule. For $k \ge 2$, no $d^k$ is
+  even point-equal, in every interpretation, to a series $k' d + m$ with
+  $k' \in \mathbb{N}$ and $m$ a scalar; nor is $\frac12 (d + d^2)$, a
+  uniform point for the lift of Theorem~\ref{thm:exponential-types} at
+  the five foci.
 \item In \compat\ types, at every focus, for every lift, the sequent
   ${!(\alpha \tp \beta)} \vdash \alpha \tp \beta$ of intuitionistic MELL,
   that is $\vdash {?(\alpha^* \tm \beta^*)}, \alpha \tp \beta$, has the
@@ -1468,6 +1609,18 @@ theorem names one lift, each of its parts holds for every lift.
   h_2^2$ and ${!\der_{\{\sy a\}}} + \lambda h_2^2$ are uniform points of
   ${!!\alpha} \vdash {!\alpha}$. For $\lambda > 0$, none of these series
   is the series of a proof in MELL, with or without the nullary mix rule.
+\item In \compat\ types, at $\Ffin$, $\Fone$ and $\Fe$, for every lift,
+  let $y_i := [\sy b_i^-(c_{(3)}(\nil, \nil, \nil))]$ for $i = 1, 2$, with
+  $\sy b_1$ and $\sy b_2$ the packed symbols of ${?\alpha}$ and
+  ${?\alpha^*}$. The series $d + \lambda y_1^2 y_2^2$, $\lambda \in (0,
+  \infty)$, are uniform points
+  of $\vdash {?\alpha}, {?\alpha^*}$, pairwise distinct on points, and none
+  of them is point-equal, in every interpretation, to a series $k d + m$
+  with $k \in \mathbb{N}$ and $m$ a scalar. The cut-free proofs of this
+  sequent with the binary and the nullary mix rules, the binary rule read
+  as the sum of series, have the series $k d + l m_0$, $k, l \in
+  \mathbb{N}$. So at these foci no lift characterises $\vdash {?\alpha},
+  {?\alpha^*}$ in the point quotient, with or without the mix rules.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -1513,6 +1666,20 @@ literals on $\sy b$, by Lemma~\ref{copying:lem-depth-two}. For ${!!\alpha}
 dereliction composes with $\der_{\{\sy a\}}$, and both series then give
 $\der^{(2)} + \lambda h_2^2$, as $\der_{\{\sy a\}} \circ {!\der_{\{\sy
 a\}}} = \der_{\{\sy a\}} \circ \der_{!\{\sy a\}}$ by naturality.
+
+In~(5), the clause $y_1^2 y_2^2$ joins two copies of a code of three
+slots on each side. A point and a test of one type cannot both have a clause of three
+literals with the argument $\nil$ or variables: $N$ copies of each form
+accepted interactions whose classes have the total weight $(N - 1)!$
+times the $N$-th power of the product of the weights of the two clauses,
+so their outcome would have an infinite augmentation, which $\Ffin$,
+$\Fone$ and $\Fe$ reject. So in every interpretation one of
+$y_1$ and $y_2$ meets every packed point on its side in $\zs$, and forced
+additions (Proposition~\ref{copying:forced}(1)) keep the tests; while
+interpreting $\alpha$ by a type with no point and a single test that has
+such a clause tells $d + \lambda y_1^2 y_2^2$ from $d$.
+Part~(2) gives the powers $d^k$ for every lift at $\Fe$; part~(5) works
+at $\Ffin$ and $\Fone$ too, for every lift, the least one included.
 
 For the lift of Theorem~\ref{thm:exponential-types}, the failure goes
 further: a sequent without proofs has a uniform point, at every focus,
@@ -1583,6 +1750,59 @@ excluding the clauses without literals from the uniform points could
 restore completeness: $\mathrm{ex}$ has none, at every focus.
 Section~\ref{copying:point-quotient} shows that extraction survives the
 identification of the maps that agree on points.
+
+For \intv\ and \tgt\ types, the exponential of
+Theorem~\ref{thm:exponential-types} takes closures of packings, and
+closures can add scalars.
+
+\begin{proposition}[Extraction in the closure kinds]\label{copying:prop-extraction-closure}
+At $\FGoI$ and at $\Fset$, take \intv\ types, or \tgt\ types, with the
+exponential of Theorem~\ref{thm:exponential-types}. Let $B :=
+\ival{\cl\eqto{u}}{\cl\eqto{u}}$ on $\{\sy a_2\}$, with $u := [\sy
+a_2^+(\nil)]$.
+\begin{enumerate}
+\item For every $\epsilon \in (0, \infty)$, the scalar $\epsilon
+  \emptyconf$ is a point of ${!B}$, and $\zs$ is not.
+\item For every type $A$ of the kind on $\{\sy a_1\}$ with a guaranteed
+  point $v$, $\mathrm{ex}$ sends the point $\pk_R(v + \epsilon
+  \emptyconf)$ of ${!(A \tp {!B})}$ to $\zs$. So it is not a map ${!(A
+  \tp {!B})} \to {!B}$, and not a uniform point of ${!(\alpha \tp
+  {!\beta})} \vdash {!\beta}$ in these kinds.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) A scalar $s$, read as the point $\zs + s$, is a point of the object
+of ${!B}$, as no clause of $\symm(\{\sy a_2\})$ is free of literals
+(Lemma~\ref{interfaces:lem-scalars}(3) and~(4)). Let $t$ be a test of
+${!B}$. The clauses of $\lfree(t)$ are accepted interactions of $t \circ
+\pk(u)$ by themselves, so $\lfree(t)$ is at most $t \circ \pk(u)$,
+clause by clause. At $\FGoI$, $\lfree(t)(\emptyconf) < \infty$; at
+$\Fset$, $\lfree(t)$ is a multiple of $\emptyconf$. In both cases $t \circ
+(\zs + \epsilon \emptyconf) = \lfree(t) + \epsilon \emptyconf$ is
+accepted (Lemma~\ref{interfaces:lem-scalars}(4)). So $\epsilon
+\emptyconf$ passes every test of ${!B}$, and it is a point, as the points
+of ${!B}$ form a closed predicate. With $x := [\sy a_2^-(\nil)]$, $x \circ
+u = \emptyconf$, so $x$ passes every point $w$ of $B$, and $(x \circ \der)
+\circ \pk(w) = x \circ w$ is accepted: $x \circ \der$ is a test of ${!B}$.
+But $(x \circ \der) \circ \zs = \lfree(x \circ \der) = \zs$, which neither
+focus accepts.
+
+(2) The guaranteed points of $A \tp {!B}$ form $\cl(U_A + \cl(\pk(\cl\eqto{u})))$,
+by Theorem~\ref{thm:interval-formulas}(1), and $v + \epsilon \emptyconf$
+satisfies it by~(1); so $\pk_R(v + \epsilon \emptyconf)$ is a point of
+${!(A \tp {!B})}$. Each of its clauses packs a clause of $v$ or the clause
+$\emptyconf$, none of which has a literal on $\sy b_1$; so none has the
+code of the size list $e$, and no input of $\mathrm{ex}$ unifies with it.
+Neither series has a clause free of literals, so $\mathrm{ex} \circ
+\pk_R(v + \epsilon \emptyconf) = \zs$, which is not a point of ${!B}$
+by~(1). A map sends guaranteed points to guaranteed points
+(Theorem~\ref{thm:intervals}(2)).
+\end{proof}
+
+At $\FGoI$ and $\Fset$, then, the closure exponential has points with a
+part free of literals, and extraction loses them.
 
 In \compat\ types, small sequents are characterised, at every focus. The single-point
 interpretations $A_u := (\{\sy a\}, \eqto{u}, \false)$, by point
@@ -2214,8 +2434,52 @@ Take a lift with extraction maps.
 \end{example}
 
 So the series of proofs fill exactly the classes with access, and
-extraction fills the others. Extraction also decides whether the quotient
-splits the exponential of a tensor.
+extraction fills the others. Below the cone lift, no class lacks access.
+
+\begin{theorem}[Positive sequents below the cone lift]\label{copying:thm-positive-below-cone}
+Fix a focus that accepts $\emptyconf$, and a lift with $T_C \le
+T^{\mathrm{cone}}_C$ for every \compat\ type $C$, such as the least lift
+(Theorem~\ref{copying:thm-cone-lift}). Then the selection of every uniform
+map of a positive sequent has access. So sending a uniform map to its
+selection gives a bijection from its classes, up to point equality in
+every interpretation, onto the axiom selections of the cut-free proofs of
+the sequent in MELL; the point quotient characterises every positive
+sequent; and the lift has no extraction maps.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Interpret every atom by the type $A_1$ of
+Theorem~\ref{copying:thm-cone-lift}(3), in which each positive formula
+has one point, each of whose clauses has one literal. If the selection
+$\chi$ of a uniform map $f$ of $\Gamma \vdash C$ lacks access at a leaf
+$j$, with $\chi(j)$ in the boxes $K_1 \supsetneq \dots \supsetneq K_r$ of
+$\Gamma$ and the block of some $K_q$, $q < r$, nonempty, a test $y_C$ of
+$C$ is built from $x$ at the leaves, products at the tensors, $y_D \circ
+\der$ at the boxes that contain $j$ and the scalar $\emptyconf$ at the
+other boxes. The first-order part of $y_C \circ f$ at the point of
+$\Gamma$, in the direction of $u$ at a leaf $o$, then counts the leaves
+$j'$ with $\mathrm{level}(j') \le \mathrm{level}(j)$ and $\chi(j') = o$:
+at least $1$ at $o = \chi(j)$, and $0$ on the block of $K_q$. Unfolding
+the cone condition along $K_1, \dots, K_r$ writes the first-order part on
+the block of each $K_m$ as one total weight, and the weights inside $K_q$
+are products with those at $K_q$; so the count at $\chi(j)$ vanishes, a
+contradiction (Appendix~\ref{copying:app-positive-below-cone}). The rest
+is Proposition~\ref{copying:prop-access}(3),
+Lemma~\ref{copying:lem-proof-selection} and the proof of
+Theorem~\ref{copying:thm-positive-classes}(1). A lift with extraction maps
+would make $\mathrm{ex}$ a uniform map of ${!(\alpha \tp {!\beta})} \vdash
+{!\beta}$, whose selection lacks access (Example~\ref{copying:ex-positive}(2)).
+
+So at a focus that accepts $\emptyconf$, as the five foci of
+Section~\ref{sec:observation} do, the lifts below the cone lift and the
+lifts with extraction maps are apart. For the first, the uniform classes
+of a positive sequent are those of its proofs; for the second, every
+balanced selection has one (Theorem~\ref{copying:thm-positive-classes}).
+In particular, under the least lift, ${!(\alpha \tp {!\beta})} \vdash
+{!\beta}$ has no uniform map.
+
+Extraction also decides whether the quotient splits the exponential of a
+tensor.
 
 \begin{proposition}[The point quotient is not complete]\label{copying:prop-not-complete}
 Fix a focus and a lift to \compat\ types.

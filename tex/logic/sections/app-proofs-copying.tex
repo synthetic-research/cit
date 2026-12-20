@@ -642,26 +642,74 @@ envelope of its full subcategory on these objects, and so to that of
 the co-Kleisli category. \qed
 
 % ---------------------------------------------------------------------------
-\subsubsection{Proof of Proposition~\ref{prop:unit-exponential}(2)}\label{copying:app-unit-exponential}
+\subsubsection{Proof of Proposition~\ref{prop:unit-exponential}(2) and~(3)}\label{copying:app-unit-exponential}
 % ---------------------------------------------------------------------------
 
-Suppose that $f \colon \{\sy b\} \to S$ and $g \colon S \to \{\sy b\}$
-in $\Prog$ have $g \circ f = \symm(I)$ and $f \circ g =
-\mathrm{id}_S$. If $S$ is empty, nothing is executed and $g \circ f = f +
+(2) Write $e := \hat\varphi_1 + \dots + \hat\varphi_n$ and $B := \{\sy b_1,
+\dots, \sy b_n\}$. Each $\hat\varphi_i$ is $\pk_T(\varphi \circ \dec(T))$,
+relabelled. Let $\bar c$ be the code of the size list $(0, \dots, 0)$, a
+ground term ($\bar c = \nil$ when $T$ is empty). The decoder $\dec(T)$ has
+the clause $[\sy b^-(\bar c)]$, with no literal on $T$, which is an accepted
+interaction of $\varphi \circ \dec(T)$ by itself. Every other accepted
+interaction is connected through links on $T$, so each of its decoder
+instances has literals on $T$, and an input with the code of a nonzero
+size list, which no unifier sends to $\bar c$ (Definition~\ref{def:bundles}).
+So $[\sy b^-(\bar c)]$ is the only clause of $\varphi \circ \dec(T)$ with the
+literal $\sy b^-(\bar c)$; packing it gives the clause $E_0 := [\sy
+b_1^-(\bar c), \sy b_1'^{\,+}(\bar c)]$ of $e$, the only clause of $e$ with the
+literal $\sy b_1^-(\bar c)$. Every literal of $e$ on its target has the form
+$\sy b_i'^{\,+}(c_m(t))$, for a size list $m$.
+
+Suppose that $f \colon B \to S$ and $g \colon S \to B$ in $\Prog$ have $g
+\circ f = e$ and $f \circ g = \mathrm{id}_S$; then $f = f \circ e$ and $g
+= e \circ g$. If $S$ is empty, nothing is executed and $g \circ f = f +
 g$, whose clauses have literals on the source of $f$ only or on the
-target of $g$ only, unlike the clause of $\symm(I)$. Otherwise
-$\symm(I) \circ g = g \circ f \circ g = g$ and $f \circ \symm(I) = f$.
-The literals of $\symm(I) \circ g$ on its target are those of instances
-of $\symm(I)$, so every literal of $g$ on its target has the argument
-$\nil$; likewise every literal of $f$ on its source has the argument
-$\nil$. So the links of $f \circ g$ equate $\nil$ with $\nil$ and bind no
-variable. Its literals on $S$ come from instances of $g$, and those on
-the copy $S'$ of its target from instances of $f$, which share no
-variable; so none of its clauses has a variable on both $S$ and $S'$, but
-the wires of $\mathrm{id}_S$ have one. An isomorphism between $(\{\sy
-b\}, \symm(I))$ and $S$ in $\Kar(\Prog)$ would be such a pair. And $(I,
-\zs)$ is an object of $\Prog$ with ${!(I, \zs)} = (\{\sy b\},
-\symm(I))$. \qed
+target of $g$ only, unlike $E_0$. Otherwise fix $\sy s \in S$. Its wire in
+$\mathrm{id}_S$ has one literal on $S$ and one on the copy $S'$, with the
+same variable. It is the residual of an accepted interaction of $f \circ
+g$ on $B$, so exactly one instance in it has a literal on $S$, an instance
+of a clause $G_{\sy s}$ of $g$ with exactly one literal on $S$, at $\sy
+s$; as the residual has a variable there, so does $G_{\sy s}$, say $y_0$.
+The variable $y_0$ occurs in a literal of $G_{\sy s}$ on $B$: otherwise
+it occurs in no equation, and a tidy principal unifier fixes it and
+brings it into no other literal (Fact~\ref{fact:tidy}), while the literal
+on $S'$ comes from an instance of $f$, which shares no variable with that
+of $G_{\sy s}$. As $g = e \circ g$, the literals of $g$ on $B$ are
+instances of literals of $e$ on its target, so this literal is $\sy
+b_i^+(c_m(t))$ with $y_0$ in $t$, and $m$ is not the zero size list, whose
+code is ground.
+
+As $E_0$ is a clause of $g \circ f$, it is the residual of an accepted
+interaction of $g \circ f$ on $S$, of positive weight. Its literal $\sy
+b_1^-(\bar c)$ is that of an instance of a clause $F_0$ of $f$, which has no
+other literal on $B$, as $E_0$ has one literal on the source. The
+interaction also has an instance of $g$, which holds the literal of $E_0$
+on the target, and it is connected; so $F_0$ has literals on $S$, at
+symbols $\sy s_1, \dots, \sy s_k$ ($k \ge 1$, with repetitions allowed)
+and with arguments $\tau_1, \dots, \tau_k$. The literals of $f$ on $S$
+have the signs of $S$, and those of $g$ the opposite signs. So the
+interaction of one instance of $F_0$ and, for each $l \le k$, a fresh
+instance of $G_{\sy s_l}$, its literal on $S$ linked to the $l$-th literal
+of $F_0$ on $S$, is connected and complete on $S$, and solvable, as each
+of its equations is $y_0^{(l)} \eqd \tau_l$ with a variable $y_0^{(l)}$ of
+its own. Its weight is positive. Its residual has the literal $\sy
+b_1^-(\bar c)$ and a literal $\sy b_i'^{\,+}(c_m(\dots))$ with $m$ not the
+zero size list; so it gives $g \circ f = e$, whose weights add without
+cancelling, a clause with the literal $\sy b_1^-(\bar c)$ other than $E_0$, a
+contradiction. An isomorphism in $\Kar(\Prog)$ between $(B, e)$ and an
+object $(S, \mathrm{id}_S)$ of $\Prog$ would be such a pair. And $(I, \zs)$
+is an object of $\Prog$ with $JN(I, \zs) = (\{\sy b\}, \symm(I))$.
+
+(3) Let $e$ be such an idempotent, and $f$, $g$ as above. If $S$ is
+empty, $g \circ f = f + g$ has no clause with literals on both sides,
+unlike $e$. Otherwise $e \circ g = g$ and $f \circ e = f$. The literals of
+$e \circ g$ on its target are those of instances of $e$, so every literal
+of $g$ on its target has a ground argument; likewise every literal of $f$
+on its source. So the links of $f \circ g$ equate ground terms and bind no
+variable. Its literals on $S$ come from instances of $g$, and those on the
+copy $S'$ of its target from instances of $f$, which share no variable;
+so none of its clauses has a variable on both $S$ and $S'$, but the wires
+of $\mathrm{id}_S$ have one. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{thm:exponential-types}}\label{copying:app-exponential-types}
@@ -943,7 +991,77 @@ and contains the cofree coalgebras. Right adjoints are unique up to an
 isomorphism compatible with the counits, so $F^L \iso \Xi N$, and
 the comonads $U^L F^L = L$ and $J\Theta\Xi N$ of these two
 adjunctions are isomorphic as comonads. With $Q := \Theta\Xi$, the comonad
-of $\Theta \dashv \Xi$, the second is $JQN$. \qed
+of $\Theta \dashv \Xi$, the second is $JQN$.
+
+\emph{Coalgebras form a cartesian category.} For a coalgebra $(\Phi,
+\rho)$ of $L$, with its induced pair $(\omega_\rho, \delta_\rho)$:
+\begin{enumerate}
+\item[(i)] $\dup^L_\Phi \circ \rho = (\rho \otimes \rho) \circ \delta_\rho$.
+  Indeed $\dig^L_\Phi$ is a morphism of coalgebras between free
+  coalgebras, hence of comonoids, so $\dup^L_{L\Phi} \circ \dig^L_\Phi =
+  (\dig^L_\Phi \otimes \dig^L_\Phi) \circ \dup^L_\Phi$, and with the counit
+  law $\dup^L_\Phi = (\der^L_{L\Phi} \otimes \der^L_{L\Phi}) \circ
+  \dup^L_{L\Phi} \circ \dig^L_\Phi$. Composing with $\rho$, and using
+  $\dig^L \circ \rho = L\rho \circ \rho$ and the naturality of $\dup^L$
+  and of $\der^L$, gives $(\rho \circ \der^L_\Phi \otimes \rho \circ
+  \der^L_\Phi) \circ \dup^L_\Phi \circ \rho$.
+\item[(ii)] $(\Phi, \omega_\rho, \delta_\rho)$ is a commutative comonoid, as $\rho$ is
+  a split monomorphism, $\der^L \circ \rho = \mathrm{id}$, and by~(i) the
+  laws of $(L\Phi, \weak^L, \dup^L)$ carry over; for instance $(\omega_\rho
+  \otimes \mathrm{id}) \circ \delta_\rho = (\weak^L \otimes \der^L) \circ
+  \dup^L \circ \rho = \der^L \circ \rho = \mathrm{id}$, up to the unitor.
+\item[(iii)] $\omega_\rho \colon (\Phi, \rho) \to (I, m_I)$ and $\delta_\rho \colon
+  (\Phi, \rho) \to (\Phi \otimes \Phi, m \circ (\rho \otimes \rho))$ are
+  morphisms of coalgebras: $L(\omega_\rho) \circ \rho = L\weak^L \circ \dig^L
+  \circ \rho = m_I \circ \weak^L \circ \rho$, as $\weak^L$ is a morphism of
+  coalgebras, and likewise $L(\delta_\rho) \circ \rho = L(\der^L \otimes
+  \der^L) \circ m \circ (\dig^L \otimes \dig^L) \circ \dup^L \circ \rho = m
+  \circ \dup^L \circ \rho$, which is $m \circ (\rho \otimes \rho) \circ
+  \delta_\rho$ by~(i).
+\item[(iv)] Every morphism of coalgebras $f \colon (\Phi, \rho) \to (\Phi',
+  \rho')$ preserves the induced pairs, as shown above.
+\item[(v)] The induced pair of a tensor product of coalgebras is the tensor
+  product of the induced pairs, with the middle symmetry, as $\der^L$,
+  $\weak^L$ and $\dup^L$ are monoidal; that of $(I, m_I)$ is $(\mathrm{id}_I,
+  \lambda_I^{-1})$.
+\item[(vi)] So the tensor product of $(\Phi, \rho)$ and $(\Phi', \rho')$,
+  with the projections $p_1 := \mathrm{id} \otimes \omega_{\rho'}$ and $p_2 :=
+  \omega_\rho \otimes \mathrm{id}$, up to the unitors, is their product among
+  coalgebras, and $(I, m_I)$ is terminal. The pair of $f \colon C \to
+  (\Phi, \rho)$ and $f' \colon C \to (\Phi', \rho')$ is $(f \otimes f') \circ
+  \delta_C$, a morphism of coalgebras by~(iii), and its projections are $f$ and
+  $f'$ by~(iv) and the counit law; it is the only one, as every morphism
+  of coalgebras $h$ into the tensor product is $(p_1 h \otimes p_2 h) \circ
+  \delta_C$, by~(iv) and $(p_1 \otimes p_2) \circ d = \mathrm{id}$, which
+  follows from~(v). A morphism of coalgebras into $(I, m_I)$ is $\omega_I \circ
+  f = \omega_C$, by~(iv), as $\omega_I = \weak^L_I \circ m_I = \mathrm{id}_I$.
+\end{enumerate}
+
+\emph{Finite products of $Q$.} The coalgebra $(I, m_I)$ is a retract of
+$(LI, \dig^L_I)$ by the morphisms of coalgebras $m_I$ and $\weak^L_I$, and
+its induced pair is the unit comonoid, which lies in $\mathbf{M}$; so it
+is in $\mathbf{D}_L$. The tensor product $F^L\Psi \otimes F^L\Psi'$ is a
+retract of the cofree coalgebra on $L\Psi \otimes L\Psi'$: its structure
+map $s$ is a morphism of coalgebras into it, and so is the morphism $r$
+back whose projections correspond, under the cofree property, to $(\der^L
+\otimes \weak^L) \circ \der^L$ and $(\weak^L \otimes \der^L) \circ
+\der^L$, up to the unitors. The projections of $r \circ s$ and of the
+identity correspond to $\der^L \otimes \weak^L$ and $\weak^L \otimes
+\der^L$, as $\der^L$ is monoidal, $\der^L \circ \dig^L = \mathrm{id}$ and
+$\weak^L \circ \dig^L = \weak^L$; so $r \circ s = \mathrm{id}$, by~(vi). So tensor products of objects of
+$\mathbf{D}_L$ are retracts of cofree coalgebras, and their induced pairs,
+tensor products of comonoids of $\mathbf{M}$ by~(v), lie in $\mathbf{M}$
+(Proposition~\ref{prop:relative-cofree}(2)). By~(vi), $\mathbf{D}_L$ has
+the finite products $\otimes$ and $(I, m_I)$, and $\Theta$ sends them to
+the products of $\Kar(\Kc)$ (Lemma~\ref{lem:cartesian}(2)), as it sends
+$\omega_\rho$ to the only morphism with one output into $(I, \zs)$. As $\Xi$
+is a right adjoint, $Q = \Theta\Xi$ preserves finite products.
+
+\emph{Comonoids.} The isomorphism $F^L \iso \Xi N$ is one of coalgebras,
+so by~(iv) its components carry the induced pair of $F^L\Psi$, which is
+$(L\Psi, \weak^L_\Psi, \dup^L_\Psi)$, as $\dig^L$ is a morphism of
+comonoids and $\der^L \circ \dig^L = \mathrm{id}$, to that of $\Xi N\Psi$,
+which is $\bar J(QN\Psi)$ by the definition of $\Theta$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of the claims of Remark~\ref{copying:rem-second-exponential}}\label{copying:app-second-exponential}
@@ -1243,6 +1361,159 @@ a product of tests of ${!B}$, so it is a test of ${!B}$. So $f \cdot g$ is
 a map. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-cone-lift}}\label{copying:app-cone-lift}
+% ---------------------------------------------------------------------------
+
+\emph{Lifts as closure rules.} Let $C = (\Psi, U, X)$ on $\Psi = (R,
+\varphi)$. By Theorem~\ref{thm:point-rigidity}, a lift gives ${!C}$ the
+points $\pk_R(U)$, so it is a family of predicates $T_C$ on the tests of
+${!\Psi}$ with $T_C \le \pol(\pk_R(U))$. The point conditions of
+Definition~\ref{copying:def-lift} hold by the equations on generators
+after Theorem~\ref{thm:exponential-types}, and the test condition of
+$m_I$ holds as $m_I = \zs = \pk_I(\zs)$. The other test conditions say:
+(der) $x \circ \der$ satisfies $T_C$ for every test $x$ of $C$; (weak)
+every accepted scalar does; (dup) so does $z \circ \dup$ for every test
+$z$ of ${!C} \ctp {!C}$, that is, every $z$ with $z \circ \pk_R(u)'$ and
+$z \circ \pk_R(u)''$ in $T_C$ for all points $u$ of $C$; (dig) so does $t
+\circ \dig$ for $t$ in $T_{!C}$; (fun) so does $t \circ {!g}$ for every
+map $g \colon C \to C'$ and $t$ in $T_{C'}$; and (m) for $t$ in $T_{D
+\ctp C}$ and points $v$ of $D$ and $u$ of $C$, $(t \circ m) \circ
+\pk(v)'$ satisfies $T_C$ and $(t \circ m) \circ \pk(u)''$ satisfies $T_D$.
+
+\emph{First-order parts.} Let $P$ and $D$ be series on $R$, $t$ a test of
+$R$ and $g$ a morphism out of $R$.
+\begin{enumerate}
+\item[(a)] $\partial(t; P, D)$ is additive in $D$, also for infinite sums,
+  and $\partial(t; P, \lambda D) = \lambda \, \partial(t; P, D)$, as each
+  interaction it counts has exactly one instance of a clause of $D$.
+\item[(b)] $\partial(t \circ g; P, D) = \partial(t; g \circ P, \partial(g;
+  P, D))$. Indeed $(t \circ g) \circ (P + D^{\sy d}) = t \circ (g \circ (P
+  + D^{\sy d}))$, and $g \circ (P + D^{\sy d}) = g \circ P + \partial(g;
+  P, D)^{\sy d} + G$, where the clauses of $G$ have at least two literals
+  on $\sy d$; as the literals on $\sy d$ of a residual are those of its
+  instances, only the first two terms contribute to the part with one
+  such literal.
+\item[(c)] Packing keeps the literals off $R$, so $\pk_R(P + D^{\sy d}) =
+  \pk_R(P) + \pk_R(D)^{\sy d}$; and Lemma~\ref{lem:packing}(1) and~(4)
+  hold for morphisms out of $\{\sy d\}$. So the equations on generators
+  hold for every morphism $w \colon \{\sy d\} \to R$ in place of a point,
+  with $\varphi \circ w$ in place of $u$: $\der \circ \pk_R(w) = \varphi
+  \circ w$, $\dig \circ \pk_R(w) = \pk_{\{\sy b\}}(\pk_R(\varphi \circ w))$,
+  ${!g} \circ \pk_R(w) = \pk_{R'}(g \circ w)$ for $g \colon \Psi \to (R',
+  \varphi')$, $\dup \circ \pk_R(w) = \pk_R(\varphi \circ w)' +
+  \pk_R(\varphi \circ w)''$, as each clause of $\pk_R(w)$ has one literal
+  on $\sy b$ (Lemma~\ref{lem:cappings-mult}), and $m \circ (\pk_S(v)' +
+  \pk_R(w)'') = \pk_{S \otimes R}(\psi \circ v + \varphi \circ w)$ for a
+  point $v$ of $(S, \psi)$.
+\item[(d)] For a test $t$ of $S \otimes R$ and a point $q$ of $S$, $t
+  \circ (q' + P'' + D''^{\,\sy d}) = (t \circ q') \circ (P + D^{\sy d})$, by
+  associativity and the functoriality of $\otimes$; so $\partial(t; q' +
+  P'', D'') = \partial(t \circ q'; P, D)$.
+\end{enumerate}
+
+\emph{Invariance.} Let $u$ be a point of $C$, $\delta$ a series on $R$,
+and $\delta_1 := \partial(\varphi; u, \delta)$. Then $\varphi \circ (u +
+\delta^{\sy d}) = u + \delta_1^{\sy d} + G$, with $G$ as in~(b). For a
+test $y$ of $\Psi$, (b), $\varphi \circ u = u$ and $y \circ \varphi = y$
+give $\partial(y; u, \delta_1) = \partial(y \circ \varphi; u, \delta) =
+\partial(y; u, \delta)$. So every element of the cone at $u$ takes the
+same value at $\delta_1$ as at $\delta$.
+
+\emph{The rules.} Let $T := T^{\mathrm{cone}}$, $u$ a point of $C$ and
+$\delta$ a series on $R$; by~(c), $\pk_R(\varphi \circ (u + \delta^{\sy
+d})) = \pk_R(u) + \pk_R(\delta_1)^{\sy d} + \pk_R(G)$. (der) For a test $x$
+of $C$, $(x \circ \der) \circ \pk_R(u + \delta^{\sy d}) = x \circ (u +
+\delta^{\sy d})$, so $(x \circ \der) \circ \pk_R(u) = x \circ u$ is
+accepted, and the first-order part is $\partial(x; u, \delta)$, with the
+coefficient $1$. (weak) An accepted scalar $s$ meets $\pk_R(u +
+\delta^{\sy d})$ in $s$, as no packed clause is completed; its
+first-order part is $0$, the empty sum. (dup) Let $z$ be a test of ${!C}
+\ctp {!C}$. By~(c), $z \circ \dup \circ \pk_R(u) = (z \circ \pk_R(u)'')
+\circ \pk_R(u)$, which is accepted. In the part with one literal on $\sy
+d$, the instance that carries it lies on one copy, and the other copy
+contributes $\pk_R(u)$ only; so, by~(d),
+\begin{leftdisplay}
+&\partial(z \circ \dup; \pk_R(u), \pk_R(\delta))\\
+&\qquad = \partial(z \circ \pk_R(u)''; \pk_R(u), \pk_R(\delta_1)) +
+  \partial(z \circ \pk_R(u)'; \pk_R(u), \pk_R(\delta_1)),
+\end{leftdisplay}
+a sum of two cone elements at $\delta_1$, hence, by invariance, a cone
+element at $\delta$. (dig) Let $t$ satisfy $T_{!C}$, the tests of ${!!\Psi}$
+for the type ${!C} = ({!\Psi}, \pk_R(U), T_C)$. By~(c), $t \circ \dig$
+meets $\pk_R(u)$ in $t \circ \pk_{\{\sy b\}}(\pk_R(u))$, which is
+accepted, and its first-order part is $\partial(t; \pk(\pk_R(u)),
+\pk(\pk_R(\delta_1))) = \sum_i \lambda_i \, \partial(x_i; \pk_R(u),
+\pk_R(\delta_1))$, with tests $x_i$ in $T_C$, the cone of $t$ at the point
+$\pk_R(u)$ of ${!C}$; and each term is $\sum_j \mu_{ij} \, \partial(y_{ij};
+u, \delta_1)$, with tests $y_{ij}$ of $C$. With invariance, the whole is
+$\sum_{i, j} \lambda_i \mu_{ij} \, \partial(y_{ij}; u, \delta)$. (fun) For
+a map $g \colon C \to C'$ and $t$ in $T_{C'}$, ${!g} \circ \pk_R(u +
+\delta^{\sy d}) = \pk(g \circ u) + \pk(\partial(g; u, \delta))^{\sy d} +
+\dots$, so $t \circ {!g}$ meets $\pk_R(u)$ in $t \circ \pk(g \circ u)$,
+accepted as $g \circ u$ is a point of $C'$, and by~(b) its first-order part
+is $\sum_i \lambda_i \, \partial(y_i; g \circ u, \partial(g; u, \delta)) =
+\sum_i \lambda_i \, \partial(y_i \circ g; u, \delta)$, where $y_i \circ g$
+is a test of $C$, as $g$ is a map. (m) Let $t$ satisfy $T_{D \ctp C}$,
+with $D$ on $(S, \psi)$, and let $v$ be a point of $D$. By~(c), $(t \circ
+m) \circ (\pk(v)' + \pk_R(u + \delta^{\sy d})'') = t \circ \pk(v + u) + t
+\circ (\dots)$, whose part of degree $0$ is accepted, as $v + u$ is a
+point of $D \ctp C$, and whose part of degree $1$ is, by~(d) and
+invariance,
+\[
+  \partial(t; \pk(v + u), \pk(\delta_1)) = \textstyle\sum_i \lambda_i \,
+  \partial(x_i; v + u, \delta_1) = \sum_i \lambda_i \, \partial(x_i \circ
+  v; u, \delta),
+\]
+where $x_i \circ v$ is a test of $C$, as the tests of $D \ctp C$ are maps
+$D \to C^*$ (Definition~\ref{def:tensors}). The other side is symmetric.
+Each rule produces the coefficients $1$, the empty sum, sums and products
+of the given ones; so the same computation shows that $T^{\mathbb{N}}$ is
+a lift. Both lie below $\pol(\pk_R(U))$ by definition, and the least lift
+is their meet with all other lifts (Theorem~\ref{copying:thm-lift-bounds}(2)).
+
+(2) The only point of $A_0$ is $\zs$, with $\pk(\zs) = \zs$, and $A_0$ has
+no test, so the cone at $\zs$ is $\{0\}$. For a test $t$ of ${!\{\sy
+a\}}$, $t \circ \zs = \lfree(t)$ (Lemma~\ref{interfaces:lem-scalars}(4)).
+An accepted interaction with one instance of a packed clause has one
+instance of $t$, as the literals of $t$ have one sign, and that clause of
+$t$ has exactly one literal; so $\partial(t; \zs, \pk(\delta))$ comes from
+the clauses of $t$ with one literal. If $t$ has such a clause $[\sy
+b^-(s)]$, then, as $t$ is fixed by $\symm(\{\sy a\})$, $s$ is an instance
+of a code $c_{(k)}(t_1, \dots, t_k)$, and $\delta := [\sy a^+(t_1), \dots,
+\sy a^+(t_k)]$ gives $\partial(t; \zs, \pk(\delta)) \ne \zs$. So
+$T^{\mathrm{cone}}_{A_0}$ and $T^{\mathbb{N}}_{A_0}$ consist of the tests
+$t$ with $\foc(\lfree(t))$ and no clause with one literal. Conversely, let
+$t$ be such a test and $T$ a lift. For each clause $E$ of $t$ with at
+least two literals, choose one of them, $l_E$, and let
+\[
+  z := \lfree(t) + \textstyle\sum_E t(E) \, [l_E', (E \setminus
+  l_E)''], \qquad \bar z := z \circ (\symm' + \symm''),
+\]
+with $l_E$ on the first copy and the rest of $E$ on the second, and
+$\symm := \symm(\{\sy a\})$. Every clause of $\bar z$ other than those of
+$\lfree(t)$ has literals on both copies, so $\bar z$ meets the point $\zs$
+of either copy in $\lfree(t)$, an accepted scalar, which satisfies $T$ by
+weakening: $\bar z$ is a test of ${!A_0} \ctp {!A_0}$. As $\dup$ is fixed
+by $\symm' + \symm''$ and each literal of $z$ meets its own instance of
+$\dup$, $\bar z \circ \dup = z \circ \dup = t \circ \symm = t$; so $t$
+satisfies $T_{A_0}$, by duplication. The greatest lift has $T_{A_0} =
+\pol(\eqto{\zs})$, the tests with $\foc(\lfree(t))$; at a focus that
+accepts a scalar $s$, it has $s + [\sy b^-(c_1)]$, which has a clause with
+one literal (Example~\ref{copying:ex-generated}).
+
+(3) $x \circ u = \emptyconf$ is accepted at the five foci, so $A_1$ is a
+\compat\ type, and as $x$ is its only test, the cone at $u$ consists of
+the maps $\delta \mapsto \lambda \, \partial(x; u, \delta)$, with $\lambda$
+in $[0, \infty]$, or in $\mathbb{N} \cup \{\infty\}$ for $T^{\mathbb{N}}$;
+and $\partial(x; u, u) = \emptyconf$. The test $t$ meets $\pk(u)$ in
+$\frac12 \emptyconf$, or in $\emptyconf$, which the focus accepts, so it
+satisfies the greatest lift; its first-order part is $\frac12 \,
+\partial(x; u, \delta)$, by~(der) and~(weak). So it satisfies
+$T^{\mathrm{cone}}_{A_1}$, and not $T^{\mathbb{N}}_{A_1}$, as $\frac12
+\emptyconf$ is no $n \emptyconf$ with $n \in \mathbb{N} \cup \{\infty\}$.
+The least lift lies below $T^{\mathbb{N}}$. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-depth-two}}\label{copying:app-depth-two}
 % ---------------------------------------------------------------------------
 
@@ -1415,6 +1686,31 @@ series $d$, or $m_0$ with the mix rule; so no $d^k$ with $k \ge 2$ is the
 series of a proof. At the other four foci, which accept scalars other
 than $\emptyconf$, such as $2\emptyconf$ or $[\nil]$, (1) applies.
 
+\emph{On points.} Let $p = \pk(x)$ be a point of ${!(A^*)}$, in an
+interpretation in which $A$ has a test $x$. Each clause of $p$ has
+exactly one literal on $\sy b_1$, so composition with $p$ is linear and
+multiplicative, and each clause of $\sigma \circ p$ is a capping of one
+clause of $\sigma$ (Lemma~\ref{lem:cappings-mult}). The clause $[\sy
+b_2^-(c_1)]$ of $d$ has no literal on $\sy b_1$, so it is its own
+capping, and $d \circ p$ has it with the weight $1$. It is the only
+clause of $d$ with a literal on $\sy b_2$ with the argument $c_1$, and a
+substitution keeps the list structure of a code; so every clause of $d
+\circ p$ with a literal $\sy b_2^-(c_1)$ is $[\sy b_2^-(c_1)]$. For $k \ge
+2$, the clause $[\sy b_2^-(c_1)]^k$, of $k$ copies of this literal, is
+then not a clause of $d \circ p$, nor of the scalar $m$, so it has the
+weight $0$ in $(k' d + m) \circ p = k' (d \circ p) + m$. In $d^k \circ p =
+(d \circ p)^k$ it has the weight $1$, as it is a product of $k$ clauses of
+$d \circ p$ only when each of them is $[\sy b_2^-(c_1)]$. So for $k \ge
+2$, $d^k$ is point-equal to no $k' d + m$, and nor is $\frac12 (d + d^2)$,
+which gives $[\sy b_2^-(c_1)]^2$ the weight $\frac12$. For the lift of
+Theorem~\ref{thm:exponential-types}, $\frac12 (d + d^2)$ is fixed by the
+idempotents of its source and target, as $d$ and $d^2$ are, and it is a
+map, as the scalar $s := x \circ u$ is accepted and so is $\frac12 (s +
+s^2)$: its augmentation is $\frac12 (\aug(s) + \aug(s)^2)$, its weight at
+$\emptyconf$ is $\frac12 (s(\emptyconf) + s(\emptyconf)^2)$, it is
+$\emptyconf$ when $s$ is, and at $\Fset$, where $s = \mu \emptyconf$ with
+$\mu \in (0, \infty]$, it is $\frac12 (\mu + \mu^2) \emptyconf$.
+
 (3) Let $\alpha$ and $\beta$ be interpreted by \compat\ types $A$ and $B$
 on $\{\sy a_1\}$ and $\{\sy a_2\}$, with the points $U$ and $V$, and let
 $D := A \ctp B$, on $R := \{\sy a_1, \sy a_2\}$, whose points are the sums
@@ -1518,7 +1814,79 @@ Lemma~\ref{lem:cappings-mult} this is $\der_{\{\sy a\}} \circ g + \lambda
 h_2^2$, as $h_2^2$ has no literal there. And $\der_{\{\sy a\}} \circ
 {!\der_{\{\sy a\}}} = \der_{\{\sy a\}} \circ \der_{!\{\sy a\}} =
 \der^{(2)}$, by naturality of $\der$. So the cut has the series
-$\der^{(2)} + \lambda h_2^2$, which is not the series of a proof. \qed
+$\der^{(2)} + \lambda h_2^2$, which is not the series of a proof.
+
+(5) \emph{Divergence.} Call a clause \emph{nil-cappable} when it has
+exactly three literals, each with the argument $\nil$ or a variable. If a
+point $u$ of $A$ and a test $x$ of $A$ have nil-cappable clauses $E$ and
+$E'$ of positive weights, then $\aug(x \circ u) = \infty$. Take $N$
+instances of each, and permutations $\pi_1, \pi_2, \pi_3$ of $\{1, \dots,
+N\}$, and link the $i$-th literal of the $k$-th instance of $E$ to the
+$i$-th literal of the $\pi_i(k)$-th instance of $E'$. Every equation
+equates $\nil$ or a variable with $\nil$ or a variable, so sending all
+variables to $\nil$ solves them; the interaction is complete, and it is
+connected when $\pi_1^{-1}\pi_2$ is a cycle of length $N$, as the links
+at the first two positions then form one cycle through all instances.
+There are $N! \, (N - 1)! \, N!$ such triples; relabelling the instances
+of $E$ and of $E'$, a group of order $(N!)^2$, permutes them, two triples
+give isomorphic interactions exactly when they lie in one orbit, and the
+stabiliser of a triple is the automorphism group of its interaction. So
+the classes of these interactions have the total weight $(N - 1)! \,
+(u(E) \, x(E'))^N$, as $\sum 1/|\Aut \Gamma|$ over the orbits is the
+number of triples divided by the order of the group, and the sum over $N$
+diverges. At $\Ffin$, $\Fone$ and $\Fe$, which reject the scalars of
+infinite augmentation, no \compat\ type has such a pair.
+
+\emph{The extra clause.} The test $y_i$ is fixed by
+$\symm(\{\sy a\})$, whose clauses of size $3$ send it to itself with the
+total weight $1$; so $y_1^2 y_2^2$ is fixed on both sides, by
+Lemma~\ref{lem:cappings-mult}, and so is $d + \lambda y_1^2 y_2^2$. The packing of a
+clause $E$ of $u$ is the average over the permutations $\xi$ of its slots
+of $[P_E, \sy b^+(c_{(n)}(t \xi))]$, with $P_E$ the plain terms of $E$
+and $t$ the list of the arguments of its $n$ literals; its literal unifies
+with that of $y_2$ exactly when $E$ is nil-cappable, as codes of different size lists
+do not unify. So $\sigma_u := y_2 \circ \pk(u)$ is the sum
+of $u(E) [P_E \theta]$ over the nil-cappable clauses $E$ of $u$, with
+$\theta$ sending the variables of its literals to $\nil$, and $\sigma_u =
+\zs$ unless $u$ has such a clause; likewise $\tau_x := y_1 \circ \pk(x)$
+on the other side.
+
+\emph{Uniform points.} Let $A$ interpret $\alpha$. By
+Lemma~\ref{lem:cappings-mult}, $(d + \lambda y_1^2 y_2^2) \circ \pk(x) = d
+\circ \pk(x) + \lambda \tau_x^2 y_2^2$, and $d \circ \pk(x)$ satisfies $T_A$, as $d$
+is a uniform point (Theorem~\ref{thm:mell-sound}). If $\tau_x \ne \zs$,
+then by divergence $\sigma_u = \zs$ for every point $u$ of $A$; so the tests
+$\lambda \tau_x^2 y_2$ and $y_2$ of ${!\{\sy a\}}$ meet every point $\pk(u)$
+of ${!A}$ in $\zs$, and $d \circ \pk(x) + \lambda \tau_x^2 y_2^2$ satisfies
+$T_A$ by
+Proposition~\ref{copying:forced}(1). The test condition is symmetric, with
+$\pk(u) \circ (d + \lambda y_1^2 y_2^2) = \pk(u) \circ d + \lambda
+\sigma_u^2 y_1^2$.
+
+\emph{Not on points.} Let $A := (\{\sy a\}, \false, \eqto{x})$, a
+\compat\ type at every focus, so that ${!(A^*)}$ has the one point
+$\pk(x)$. For $x := [\sy a^-(\nil)]$, $\tau_x = \zs$, and $(d + \lambda y_1^2
+y_2^2) \circ \pk(x) = d \circ \pk(x) = (\der_A)^* \circ x$ is the sum of
+the clauses $[\sy b_2^-(c_{(n)}(\nil, \dots, \nil))]$, $n \ge 0$, each
+with the weight $1$, as each of its interactions has one decoder clause,
+of some size $n$, and $n$ instances of $x$; so $(k d + m) \circ
+\pk(x)$ is equal to it only if $k = 1$ and $m = \zs$. For $x := [\sy
+a^-(\nil), \sy a^-(\nil), \sy a^-(\nil)]$, $\tau_x = \emptyconf$, and $(d
++ \lambda y_1^2 y_2^2) \circ \pk(x)$ adds $\lambda$ to the weight of
+$y_2^2$ in $d \circ \pk(x)$, which is finite, as
+its interactions have two decoder clauses of size $3$ and two instances of
+$x$. So $d + \lambda y_1^2 y_2^2$ is point-equal to no $k d + m$, and these
+series differ on points.
+
+\emph{The proofs with mix.} A cut-free proof with the mix rules is built
+from axioms and nullary mix rules by the binary mix rule, derelictions,
+weakenings and contractions, as the subformulas are ${?\alpha}$,
+${?\alpha^*}$, $\alpha$ and $\alpha^*$. Each atom of an axiom is
+derelicted once, and contractions merge the copies of ${?\alpha}$ and of
+${?\alpha^*}$; composing with the dual of $\dup$ is linear, as each of its
+clauses has one literal on the merged copies
+(Lemma~\ref{lem:cappings-mult}), so each axiom contributes $d$, and each
+nullary mix rule $m_0$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{copying:prop-closed-lift}}\label{copying:app-closed-lift}
@@ -2286,6 +2654,104 @@ Each dereliction in (a) is possible, as $K$ is open at $\ell$: it is a top
 box, or $n(\mathrm{box}(K), \ell') > 0$ for some $\ell' \le \ell$, and
 $\mathrm{box}(K)$ was derelicted at $\ell'$ before. The proof uses neither
 cut nor mix, and its axiom selection is $\chi$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-positive-below-cone}}\label{copying:app-positive-below-cone}
+% ---------------------------------------------------------------------------
+
+Let $f$ be a uniform map of $\Gamma \vdash C$ with the selection $\chi$
+(Lemma~\ref{copying:lem-selection}), and suppose that $\chi$ lacks access:
+there are a leaf $j$ of $C$, the boxes $K_1 \supsetneq \dots \supsetneq
+K_r$ of $\Gamma$ that contain $o := \chi(j)$, and some $q < r$ such that
+the block of $K_q$ is nonempty and no leaf $j'$ with $\mathrm{level}(j')
+\le \mathrm{level}(j)$ has $\chi(j')$ in it. Interpret every atom by
+$A_1 = (\{\sy a\}, \eqto{u}, \eqto{x})$, a \compat\ type as $\foc(x \circ
+u)$. By Lemma~\ref{copying:lem-positive-points}(1), each positive formula
+$D$ has the one point $D[u]$, for the family with $u$ at every leaf, and
+each clause of $D[u]$ has one literal, as packing keeps one literal per
+clause.
+
+\emph{The test.} Call the boxes of $C$ that contain $j$ the \emph{path},
+and the leaves $j'$ with $\mathrm{level}(j') \le \mathrm{level}(j)$, those
+outside every box off the path, the \emph{path leaves}. Define $y_D$ for
+the subformulas $D$ of $C$: $x$ at a leaf, $y_{D_1} \cdot y_{D_2}$ at $D_1
+\tp D_2$, $y_D \circ \der$ at a box ${!D}$ of the path, and $\emptyconf$
+at the other boxes. By induction, $y_D$ is a test of $D$ with $y_D \circ
+D[u] = \emptyconf$: $x \circ u = \emptyconf$; $\emptyconf$ is an accepted
+scalar, so a test by weakening, and $\emptyconf \circ \pk(D[u]) =
+\emptyconf$; $y_D \circ \der$ is a test by dereliction, and $\der \circ
+\pk(D[u]) = D[u]$; and, as composing with a series each of whose clauses
+has one literal on the executed symbols respects the product
+(Lemma~\ref{lem:cappings-mult}), $(y_{D_1} \cdot y_{D_2}) \circ D_1[u] =
+\emptyconf \cdot y_{D_2} = y_{D_2}$, a test of $D_2$, and symmetrically, so
+$y_{D_1} \cdot y_{D_2}$ is a test of $D_1 \ctp D_2$
+(Definition~\ref{def:tensors}). In the same way, for a family $v$ with
+$v_{j'} = \lambda_{j'} u$, $\lambda_{j'} \in [0, \infty)$,
+\[
+  y_C \circ C[v] = \textstyle\prod_{j' \text{ path leaf}} \lambda_{j'}
+  \cdot \emptyconf.
+\]
+
+\emph{Counting.} Let $t := y_C \circ f$, a test of $\Gamma$, as $f$ is a
+map. For a leaf $o'$ of $\Gamma$, let $\delta_{o'}$ be the family with $u$
+at $o'$ and $\zs$ elsewhere, and $N_{o'}$ the number of path leaves $j'$
+with $\chi(j') = o'$. As $\Gamma[\cdot]$ is linear, Lemma~\ref{copying:lem-selection}
+gives, for $\epsilon \in [0, \infty)$,
+\[
+  t \circ (\Gamma[u] + \epsilon \, \Gamma[\delta_{o'}]) = y_C \circ C[(u
+  + \epsilon \delta_{o'}) \circ \chi] = (1 + \epsilon)^{N_{o'}}
+  \emptyconf.
+\]
+The left side is $\sum_k \epsilon^k \partial_k(t; \Gamma[u],
+\Gamma[\delta_{o'}])$, a sum of scalars with nonnegative weights; at
+$\epsilon = 1$ it is finite, so each part is a finite multiple of
+$\emptyconf$, and comparing coefficients gives $\partial(t; \Gamma[u],
+\Gamma[\delta_{o'}]) = N_{o'} \emptyconf$. Here $N_o \ge 1$, as $j$ is a
+path leaf, and $N_{o'} = 0$ for the leaves $o'$ of the block of $K_q$.
+
+\emph{Nested cones.} Write $K_m = {!D_m}$, and $c_m := D_m[u]$, so that
+the point of $K_m$ is $\pk(c_m)$; $K_{m + 1}$ is a factor of $D_m$, which
+lies in no other box of $D_m$. For a series $\delta$ on the object of
+$D_m$, let $\delta^{\uparrow}$ be $\delta$ packed through $K_m, \dots, K_1$,
+and $\Delta_m(\delta) := \partial(t; \Gamma[u], \delta^{\uparrow})$. For a
+leaf $o'$ of the block of $K_m$, $\Gamma[\delta_{o'}]$ is $u$ at $o'$
+packed through $K_m, \dots, K_1$, as the packings of $\zs$ are $\zs$.
+
+\emph{Unfolding the cones.} There are tests $x^m_\iota$ of ${!D_m}$ and weights
+$\Lambda^m_\iota$ with $\Delta_m(\delta) = \sum_\iota \Lambda^m_\iota \,
+\partial(x^m_\iota; \pk(c_m), \pk(\delta))$ for all $\delta$. For $m = 1$,
+curry $t$ with the points of the other factors of $\Gamma$, which gives a
+test of ${!D_1}$ (Definition~\ref{def:tensors}), with the weight $1$, by
+part~(d) of Appendix~\ref{copying:app-cone-lift}. From $m$ to $m + 1$: as
+$x^m_\iota$ satisfies $T_{D_m} \le T^{\mathrm{cone}}_{D_m}$, $\partial(x^m_\iota;
+\pk(c_m), \pk(\delta')) = \sum_k \mu^m_{\iota k} \, \partial(y^m_{\iota k};
+c_m, \delta')$ with tests $y^m_{\iota k}$ of $D_m$; for $\delta' :=
+\pk(\delta)$ on the factor $K_{m + 1}$, currying $y^m_{\iota k}$ with the
+points of the other factors of $D_m$ gives tests of ${!D_{m + 1}}$, with
+the weights $\Lambda^{m + 1}_{(\iota, k)} := \Lambda^m_\iota
+\mu^m_{\iota k}$.
+
+\emph{On the blocks.} For a leaf $o'$ of the block of $K_m$, $\Delta_m(u \text{
+at } o') = W_m \emptyconf$ with $W_m := \sum_{\iota, k} \Lambda^m_\iota
+\mu^m_{\iota k}$. Indeed $o'$ is a factor of $D_m$, and currying
+$y^m_{\iota k}$ with the points of the other factors gives a test of $A_1$,
+which is $x$, and $\partial(x; u, u) = \emptyconf$.
+
+So $W_m = N_{o'}$ for every leaf $o'$ of the block of $K_m$. At $m = q$,
+$W_q = 0$, so every $\Lambda^{q + 1}_{(\iota, k)}$ vanishes, and with
+them every weight $\Lambda^m$, $m > q$, which are products with them. So
+$\Delta_r = 0$, while $\Delta_r(u \text{ at } o) = N_o \emptyconf \ne
+\zs$, as $o$ lies in the block of $K_r$. Hence $\chi$ has access.
+
+By Propositions~\ref{copying:prop-balanced}
+and~\ref{copying:prop-access}(3), $\chi = \chi_\pi$ for a cut-free proof
+$\pi$ in MELL, and by Lemma~\ref{copying:lem-proof-selection} and
+Lemma~\ref{copying:lem-positive-points}(1), $f$ and $\mathrm{ser}(\pi)$
+are point-equal in every interpretation. Distinct selections give
+distinct classes, as in the proof of
+Theorem~\ref{copying:thm-positive-classes}(1), and the series of every
+cut-free proof is a uniform map (Theorem~\ref{thm:mell-sound}(1)) with its
+axiom selection. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{copying:prop-not-complete}}\label{copying:app-not-complete}

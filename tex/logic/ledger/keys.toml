@@ -475,3 +475,12 @@ label = "copying:thm-other-packings"
 
 [LOG-222]
 label = "copying:cor-other-packings"
+
+[LOG-223]
+label = "copying:prop-extraction-closure"
+
+[LOG-224]
+label = "copying:thm-cone-lift"
+
+[LOG-225]
+label = "copying:thm-positive-below-cone"

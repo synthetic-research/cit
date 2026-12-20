@@ -447,22 +447,30 @@ ${!X} \ctp {!Y}$ exactly when some map acts on points as the extraction
 (Proposition~\ref{copying:prop-not-complete}(2)), a splitting that MELL
 does not prove; a repair must break it. The lifts lie between a least one
 and that of Theorem~\ref{thm:exponential-types}, the greatest, and at the
-empty focus they coincide (Theorem~\ref{copying:thm-lift-bounds}). Under
-the least lift, at a focus that accepts some scalar, does ${!(\alpha \tp
-{!\beta})} \vdash {!\beta}$, which has no proof, have a uniform map, that
-is, does some series act on points as the extraction and lie among the
-maps of every interpretation? And is the least lift that of
-Theorem~\ref{thm:exponential-types} there? Every uniform map of a
-positive sequent still has a balanced selection, and the sequents without
-mixed boxes are characterised (Theorem~\ref{copying:thm-unmixed}); if the
-least lift has extraction maps, Theorem~\ref{copying:thm-positive-classes}
-applies to it. For the lifts other than the greatest, it is also open
-whether the convex combinations of
+empty focus they coincide (Theorem~\ref{copying:thm-lift-bounds}). At
+every focus that accepts some scalar the least lift is not the greatest,
+and at the five foci it is not the cone lift either
+(Theorem~\ref{copying:thm-cone-lift}). At a focus that accepts
+$\emptyconf$, as the five foci do, every lift below the cone lift, the
+least one included, characterises every positive sequent in the point
+quotient, and ${!(\alpha \tp {!\beta})} \vdash {!\beta}$ has no uniform
+map under it (Theorem~\ref{copying:thm-positive-below-cone}); so on
+positive sequents, failure needs a lift that is not below the cone lift,
+such as one with extraction maps.
+At a focus that accepts scalars but not $\emptyconf$, the question stays
+open. Outside the positive fragment, the point quotient still fails for
+every lift: at $\Ffin$, $\Fone$ and $\Fe$, no lift characterises the
+classical sequent $\vdash {?\alpha}, {?\alpha^*}$, with or
+without the mix rules (Theorem~\ref{thm:no-lift}(5)). That
+construction needs a ${?}$ on both sides, so the question for
+intuitionistic MELL stays open. For the lifts other than the greatest, it
+is also open whether the convex combinations of
 Proposition~\ref{copying:prop-closed-lift}(3) are maps. Open as well are
-the sequents that are not positive, in the point quotient, and extraction
-for \intv\ and \tgt\ types, whose exponentials take closures of
-packings; for these types, whether a lift characterises intuitionistic
-MELL is open.
+the sequents that are not positive, in the point quotient, and, for
+\intv\ and \tgt\ types, whose exponentials take closures of packings,
+whether a lift characterises intuitionistic MELL; there, at $\FGoI$ and
+$\Fset$, extraction is not a map
+(Proposition~\ref{copying:prop-extraction-closure}).
 
 Does $\Prog$ itself have a linear exponential comonad? None has ${!I}
 \iso I$, and the comonad of Theorem~\ref{thm:exponential} does not
@@ -472,18 +480,23 @@ $\Prog$ has the data of one with ${!I}$ an interface of one symbol
 (Proposition~\ref{prop:no-cofree}), nor isomorphic to that of
 Theorem~\ref{thm:exponential}. If its comonoids were those of
 $\mathbf{M}$, it would be, as a comonad, $JQN$ for a comonad $Q$ on
-$\Kar(\Kc)$, with a unique morphism to the exponential of
-Theorem~\ref{thm:exponential} (Theorems~\ref{copying:thm-jqn}
-and~\ref{copying:thm-terminal}), and each $JQN(R, \mathrm{id}_R)$
-would be isomorphic to an interface. As the
+$\Kar(\Kc)$ that preserves finite products, with a unique morphism to
+the exponential of Theorem~\ref{thm:exponential}
+(Theorems~\ref{copying:thm-jqn} and~\ref{copying:thm-terminal}), and
+each $JQN(R, \mathrm{id}_R)$ would be isomorphic to an interface. No
+$JN\Phi$ is, nor is a tensor power of one
+(Proposition~\ref{prop:unit-exponential}(2)); so $Q$ is isomorphic
+neither to a functor $(-)^M$ nor to a finite power $\Pi_H$, and the
+comonads that
+Proposition~\ref{copying:prop-retract} builds do not restrict to
+$\Prog$. As the
 linear exponential comonads on $\Kar(\Prog)$ are not unique up to
 isomorphism, the exponential of Theorem~\ref{thm:exponential} being a
 retract of one for each monoid of $\Kar(\Kc)$
 (Proposition~\ref{copying:prop-retract} and
 Remark~\ref{copying:rem-second-exponential}), uniqueness cannot decide
-the question. Which comonads $Q$ occur, and whether $Q$ can be chosen to
-preserve finite products with a monoidal isomorphism, which would follow
-if the tensor product of coalgebras were their product, are open. Lifts chosen naturally, in place of
+the question. Which comonads $Q$ occur, and whether the isomorphism of
+Theorem~\ref{copying:thm-jqn}(2) can be chosen monoidal, are open. Lifts chosen naturally, in place of
 unique ones, fail in the same way (Remark~\ref{rem:natural-lifts}).
 Girard's exponential by addresses \cite[\S\S1.1 and~4.1]{Girard2016TS2}
 is not one either, read in series with exact equality. With $t \cdot t'$
