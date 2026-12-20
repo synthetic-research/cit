@@ -1746,7 +1746,7 @@
    "label": "focus:overloaded",
    "file": "sections/s4-focus.tex",
    "line": 1666,
-   "end_line": 1708,
+   "end_line": 1706,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1771,12 +1771,12 @@
     {
      "file": "sections/app-proofs-focus.tex",
      "line": 1100,
-     "end_line": 1284
+     "end_line": 1329
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1286,
-     "end_line": 1343
+     "line": 1522,
+     "end_line": 1565
     }
    ],
    "cites": [
@@ -1797,9 +1797,9 @@
     "focus:half-ground",
     "focus:diagonal"
    ],
-   "fingerprint": "7c757253b8909924",
-   "proof_fingerprint": "47c947d98b0dd58c",
-   "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII.\n\\begin{enumerate}\n\\item If $u$ and $v$ are an overloaded pair, their pattern ratio is $(f_1\n  + f_2)/w_A$, and $v$ dominates $u$ with no constant less than $(f_1 +\n  f_2)/w_A$.\n\n\\item Let $N(u) = f_1\\, (\\sy c, \\sy c) + f_2\\, (t, t)$, with a symbol $\\sy\n  c$, a linear term $t$ that is neither a variable nor ground, and $f_1,\n  f_2 \\in (0, \\infty)$, and let $(y, y)$ be a flow of $N(v)$ of a weight\n  $w \\in [\\max(f_1, f_2), \\infty)$. If $u$ and $v$ satisfy condition (4)\n  of Theorem~\\ref{focus:flow-chain}, then $v$ dominates $u$ skeleton by\n  skeleton with the constant $\\max(1, (f_1 + f_2)/w)$; if they are an\n  overloaded pair, this is the least constant with which $v$ dominates\n  $u$.\n\n\\item Let $u$ and $v$ be an overloaded pair in its second case with $F_1$\n  ground, and let $q$ and $\\lambda$ be the numbers of the distinct\n  subterms and of the leaves of the profile of $F_1$ over $G_A$. Then $v$\n  dominates $u$ skeleton by skeleton with the constant $1 + q^\\lambda\n  f_1/w_A$, and $u \\sqsubseteq v$. This applies to every overloaded pair\n  in its second case with $G_A = (y, y)$.\n\n\\item If moreover $G_A = (y, y)$, $F_1 = (\\gamma, \\gamma)$ and $F_2 = (t,\n  t)$ with $t$ linear, the constant $1 + \\lambda\\, |D_t|\\, f_1/w_A$ serves\n  as well, where $\\lambda$ is the number of the leaves of $\\gamma$ and\n  $D_t$ the set of the addresses $p$ of both $\\gamma$ and $t$ such that\n  $\\gamma|_p$ is not an instance of $t|_p$.\n\n\\item Let $n \\ge 2$, let $\\sy c$, $\\sy d$ and $\\sy e$ be distinct\n  symbols, let $D_2 := \\sy d$ and $D_{k+1} := (\\sy d, D_k)$, and let\n  $\\gamma_n := (\\sy c, D_n)$ and $\\gamma'_n := (\\sy e, D_n)$. For $w_A, w_B\n  \\in (0, \\infty)$ and $f_1 \\in (0, \\min(w_A, w_B)]$, the points\n  \\begin{leftdisplay}\n  u := f_1\\, (\\gamma_n, \\gamma_n) + w_A\\, ((\\sy d, z), (\\sy d, z)), \\qquad\n    v := w_A\\, (y, y) + w_B\\, (\\gamma_n, \\gamma'_n)\n  \\end{leftdisplay}\n  are an overloaded pair in its second case, and their skeleton constant\n  is $1 + n f_1/w_A$.\n\n\\end{enumerate}",
+   "fingerprint": "b5033b2a55b66a89",
+   "proof_fingerprint": "4788393721828205",
+   "statement": "Let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII.\n\\begin{enumerate}\n\\item If $u$ and $v$ are an overloaded pair, their pattern ratio is $(f_1\n  + f_2)/w_A$, and $v$ dominates $u$ with no constant less than $(f_1 +\n  f_2)/w_A$.\n\n\\item Let $N(u) = f_1\\, (\\sy c, \\sy c) + f_2\\, (t, t)$, with a symbol $\\sy\n  c$, a linear term $t$ that is neither a variable nor ground, and $f_1,\n  f_2 \\in (0, \\infty)$, and let $(y, y)$ be a flow of $N(v)$ of a weight\n  $w \\in [\\max(f_1, f_2), \\infty)$. If $u$ and $v$ satisfy condition (4)\n  of Theorem~\\ref{focus:flow-chain}, then $v$ dominates $u$ skeleton by\n  skeleton with the constant $\\max(1, (f_1 + f_2)/w)$; if they are an\n  overloaded pair, this is the least constant with which $v$ dominates\n  $u$.\n\n\\item Let $u$ and $v$ be an overloaded pair in its second case with $F_1$\n  ground, and let $q$ and $\\lambda$ be the numbers of the distinct\n  subterms and of the leaves of the profile of $F_1$ over $G_A$. Then $v$\n  dominates $u$ skeleton by skeleton with the constant $1 + q^\\lambda\n  f_1/w_A$, and $u \\sqsubseteq v$. This applies to every overloaded pair\n  in its second case with $G_A = (y, y)$.\n\n\\item If moreover $G_A = (y, y)$, $F_1 = (\\gamma, \\gamma)$ and $F_2 = (t,\n  t)$ with $t$ linear, the constant $1 + \\lambda f_1/w_A$ serves as well,\n  where $\\lambda$ is the number of the leaves of $\\gamma$.\n\n\\item Let $n \\ge 2$, let $\\sy c$, $\\sy d$ and $\\sy e$ be distinct\n  symbols, let $D_2 := \\sy d$ and $D_{k+1} := (\\sy d, D_k)$, and let\n  $\\gamma_n := (\\sy c, D_n)$ and $\\gamma'_n := (\\sy e, D_n)$. For $w_A, w_B\n  \\in (0, \\infty)$ and $f_1 \\in (0, \\min(w_A, w_B)]$, the points\n  \\begin{leftdisplay}\n  u := f_1\\, (\\gamma_n, \\gamma_n) + w_A\\, ((\\sy d, z), (\\sy d, z)), \\qquad\n    v := w_A\\, (y, y) + w_B\\, (\\gamma_n, \\gamma'_n)\n  \\end{leftdisplay}\n  are an overloaded pair in its second case, and their skeleton constant\n  is $1 + n f_1/w_A$.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -1810,8 +1810,8 @@
    "title": "Scaled tests",
    "label": "focus:scaled",
    "file": "sections/s4-focus.tex",
-   "line": 1739,
-   "end_line": 1753,
+   "line": 1747,
+   "end_line": 1761,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1820,8 +1820,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1345,
-     "end_line": 1380
+     "line": 1567,
+     "end_line": 1602
     }
    ],
    "cites": [
@@ -1845,8 +1845,8 @@
    "title": "Rational tests",
    "label": "focus:rational-tests",
    "file": "sections/s4-focus.tex",
-   "line": 1775,
-   "end_line": 1789,
+   "line": 1783,
+   "end_line": 1797,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1855,8 +1855,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1382,
-     "end_line": 1408
+     "line": 1604,
+     "end_line": 1630
     }
    ],
    "cites": [],
@@ -1875,8 +1875,8 @@
    "title": "Special cases",
    "label": "focus:flow-special",
    "file": "sections/s4-focus.tex",
-   "line": 1814,
-   "end_line": 1834,
+   "line": 1822,
+   "end_line": 1842,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1885,8 +1885,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1410,
-     "end_line": 1453
+     "line": 1632,
+     "end_line": 1675
     }
    ],
    "cites": [
@@ -1912,8 +1912,8 @@
    "title": "A tape test",
    "label": "focus:tape",
    "file": "sections/s4-focus.tex",
-   "line": 1863,
-   "end_line": 1887,
+   "line": 1871,
+   "end_line": 1895,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1922,8 +1922,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1455,
-     "end_line": 1622
+     "line": 1677,
+     "end_line": 1844
     }
    ],
    "cites": [
@@ -1950,8 +1950,8 @@
    "title": "Bulk tests",
    "label": "focus:bulk",
    "file": "sections/s4-focus.tex",
-   "line": 1967,
-   "end_line": 2003,
+   "line": 1975,
+   "end_line": 2011,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1960,8 +1960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1624,
-     "end_line": 1745
+     "line": 1846,
+     "end_line": 1967
     }
    ],
    "cites": [
@@ -1986,8 +1986,8 @@
    "title": "Few slots",
    "label": "focus:few-slots",
    "file": "sections/s4-focus.tex",
-   "line": 2035,
-   "end_line": 2059,
+   "line": 2043,
+   "end_line": 2067,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1996,8 +1996,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2062,
-     "end_line": 2098
+     "line": 2070,
+     "end_line": 2106
     }
    ],
    "cites": [
@@ -2024,8 +2024,8 @@
    "title": "One clause",
    "label": "focus:one-clause",
    "file": "sections/s4-focus.tex",
-   "line": 2130,
-   "end_line": 2146,
+   "line": 2138,
+   "end_line": 2154,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2034,8 +2034,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1747,
-     "end_line": 1812
+     "line": 1969,
+     "end_line": 2034
     }
    ],
    "cites": [
@@ -2058,8 +2058,8 @@
    "title": "Two diagonal flows",
    "label": "focus:diagonal",
    "file": "sections/s4-focus.tex",
-   "line": 2173,
-   "end_line": 2240,
+   "line": 2181,
+   "end_line": 2261,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2068,43 +2068,53 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1814,
-     "end_line": 1907
+     "line": 2036,
+     "end_line": 2129
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1909,
-     "end_line": 2037
+     "line": 2131,
+     "end_line": 2259
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2039,
-     "end_line": 2087
+     "line": 2261,
+     "end_line": 2309
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2089,
-     "end_line": 2185
+     "line": 2311,
+     "end_line": 2407
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2187,
-     "end_line": 2241
+     "line": 2409,
+     "end_line": 2463
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2243,
-     "end_line": 2257
+     "line": 2465,
+     "end_line": 2479
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2259,
-     "end_line": 2333
+     "line": 2481,
+     "end_line": 2555
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2335,
-     "end_line": 2397
+     "line": 2557,
+     "end_line": 2619
+    },
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 2621,
+     "end_line": 2737
+    },
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 2739,
+     "end_line": 2836
     }
    ],
    "cites": [
@@ -2120,9 +2130,9 @@
    "cited_by": [
     "focus:overloaded"
    ],
-   "fingerprint": "036ac8cf2382a3d6",
-   "proof_fingerprint": "4646643b51fae8da",
-   "statement": "Let $a, b, g, e \\in (0, \\infty)$ with $a, b \\le g < a + b \\le g + e$, let\n$\\xi := (a + b - g)/g$ and\n\\begin{leftdisplay}\nK_{\\mathrm{loop}} := \\max_{r \\ge 1} \\frac{(a + b)^r}{(g + e)^r - r\\, e\\,\n  g^{r-1}},\n\\end{leftdisplay}\nand let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII, with $N(u) = a\\, F_1 + b\\, F_2$ and $N(v) = g\\, G_A +\ne\\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.\n\\begin{enumerate}\n\\item Let $G_B = (q, q')$ be rectangular, and let the left term of $F_2$\n  be an instance of $q$ and the right term of $F_1$ one of $q'$, or the\n  left term of $F_1$ one of $q$ and the right term of $F_2$ one of $q'$.\n  Then $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}; every skeleton $S$ with $m$ slots of\n  every test $x$ of $R$ without plain terms with $\\Phi_x(v) < \\infty$ has\n  $\\#_u(S) \\le (1 + m\\xi)\\, \\#_v(S)$; and every test $x$ of $R$ without\n  plain terms with $\\Phi_{\\lambda x}(v) < \\infty$ for some $\\lambda > 1$\n  has $\\Phi_x(u) < \\infty$.\n\n\\item If moreover the profiles $P_1$ and $P_2$ of $F_1$ and $F_2$ over\n  $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the\n  constant $\\max(1 + 2\\mathrm N(M')\\, \\xi, 1 + \\sqrt{\\mathrm N(M')})$,\n  where $M' := \\sum_{i, j \\in \\{1, 2\\}} M(P_i, P_j)$, and $u \\sqsubseteq\n  v$.\n\n\\item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,\n  let $s_1 := C[h_1 := \\sy c]$ and $s_2 := C[h_2 := \\sy d]$ for distinct\n  symbols $\\sy c$ and $\\sy d$, and let $F_i = (s_i, s_i)$, $G_A = (y, y)$\n  and $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$\n  apart. Then $u$ and $v$ are an overloaded pair in its third case. If\n  $C$ has no variable besides $h_1$ and $h_2$, $(a + b)/g$ is both the\n  skeleton constant and the least constant with which $v$ dominates $u$.\n  Otherwise the skeleton constant is $K_{\\mathrm{loop}}$, and the least\n  constant lies in $[(a + b)/g, K_{\\mathrm{loop}}]$.\n\n\\item Let $C$ be a linear term with a variable $h$ and at least one other\n  variable, $C'$ the term $C$ with its variables renamed apart, $h'$ the\n  new name of $h$, and $\\sy c_1$, $\\sy c_2$, $\\sy g_1$ and $\\sy g_2$\n  distinct symbols, and let $F_i = (C[h := \\sy c_i], C[h := \\sy c_i])$,\n  $G_A = (y, y)$ and $G_B = (C[h := \\sy g_1], C'[h' := \\sy g_2])$. Then\n  $u$ and $v$ are an overloaded pair in its third case, $F_1$ and $F_2$\n  have no common instance, $v$ dominates $u$ skeleton by skeleton with the\n  constant $2$, and the least constant with which $v$ dominates $u$ lies in\n  $[(a + b)/g, 2]$.\n\n\\item Let $a = b = g$, let $F_i = (s_i, s_i)$ with $s_1 := (y, y)$ and\n  $s_2 := (((\\sy d, y_1), y_2), y_3)$, $G_A = (y, y)$ and $G_B := ((((\\sy\n  d, w_1), w_2), w_3), (z, z))$. Then $u$ and $v$ are an overloaded pair\n  in its third case that satisfies the hypotheses of (1), and $u\n  \\not\\sqsubseteq v$. Replacing every flow $(t, t')$ of $u$ and $v$ by\n  $((t, w), (t', w'))$, with new variables $w$ and $w'$, keeps $u\n  \\not\\sqsubseteq v$.\n\n\\item Let $a = b = g = e = 1$, let $F_i = (s_i, s_i)$, $G_A = (y, y)$ and\n  $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$ apart,\n  where either $s_1 = ((\\sy c, \\sy c), y_1)$, $s_2 = ((\\sy d, y_0), (\\sy\n  d, y_2))$ and $n := 3$, or, for some $B \\ge 1$ and $n := 2^B$, $s_1$ and\n  $s_2$ are the tuples $(\\sy c, (\\sy c, y_0), \\dots, (\\sy c, y_{B-1}), y)$\n  and $(\\sy d, (y_0, \\sy d), \\dots, (y_{B-1}, \\sy d), y)$, where a tuple\n  $(t_1, \\dots, t_k)$ is the term $(t_1, (t_2, \\dots (t_{k-1}, t_k)\n  \\dots))$. Then $u$ and $v$ are an overloaded pair in its third case\n  that satisfies the hypotheses of (2), and $v$ dominates $u$ with no\n  constant less than $n + 1$.\n\n\\end{enumerate}",
+   "fingerprint": "ee92900ae393ec3a",
+   "proof_fingerprint": "b857f3ea2f956dc0",
+   "statement": "Let $a, b, g, e \\in (0, \\infty)$ with $a, b \\le g < a + b \\le g + e$, let\n$\\xi := (a + b - g)/g$ and\n\\begin{leftdisplay}\nK_{\\mathrm{loop}} := \\max_{r \\ge 1} \\frac{(a + b)^r}{(g + e)^r - r\\, e\\,\n  g^{r-1}},\n\\end{leftdisplay}\nand let $u$ and $v$ be finite flat points of $R$, with the infinite set of\nsymbols of \\compIII, with $N(u) = a\\, F_1 + b\\, F_2$ and $N(v) = g\\, G_A +\ne\\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.\n\\begin{enumerate}\n\\item Let $G_B = (q, q')$ be rectangular, and let the left term of $F_2$\n  be an instance of $q$ and the right term of $F_1$ one of $q'$, or the\n  left term of $F_1$ one of $q$ and the right term of $F_2$ one of $q'$.\n  Then $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}; every skeleton $S$ with $m$ slots of\n  every test $x$ of $R$ without plain terms with $\\Phi_x(v) < \\infty$ has\n  $\\#_u(S) \\le (1 + m\\xi)\\, \\#_v(S)$; and every test $x$ of $R$ without\n  plain terms with $\\Phi_{\\lambda x}(v) < \\infty$ for some $\\lambda > 1$\n  has $\\Phi_x(u) < \\infty$.\n\n\\item If moreover the profiles $P_1$ and $P_2$ of $F_1$ and $F_2$ over\n  $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the\n  constant $\\max(1 + 2\\mathrm N(M')\\, \\xi, 1 + \\sqrt{\\mathrm N(M')})$,\n  where $M' := \\sum_{i, j \\in \\{1, 2\\}} M(P_i, P_j)$, and $u \\sqsubseteq\n  v$. If also $G_A = (y, y)$ and $a = b = g$, the constant $2\\mathrm\n  N(M(P_1, P_2)) - 1$ serves as well.\n\n\\item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,\n  let $s_1 := C[h_1 := \\sy c]$ and $s_2 := C[h_2 := \\sy d]$ for distinct\n  symbols $\\sy c$ and $\\sy d$, and let $F_i = (s_i, s_i)$, $G_A = (y, y)$\n  and $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$\n  apart. Then $u$ and $v$ are an overloaded pair in its third case. If\n  $C$ has no variable besides $h_1$ and $h_2$, $(a + b)/g$ is both the\n  skeleton constant and the least constant with which $v$ dominates $u$.\n  Otherwise the skeleton constant is $K_{\\mathrm{loop}}$, and the least\n  constant lies in $[(a + b)/g, K_{\\mathrm{loop}}]$.\n\n\\item Let $C$ be a linear term with a variable $h$ and at least one other\n  variable, $C'$ the term $C$ with its variables renamed apart, $h'$ the\n  new name of $h$, and $\\sy c_1$, $\\sy c_2$, $\\sy g_1$ and $\\sy g_2$\n  distinct symbols, and let $F_i = (C[h := \\sy c_i], C[h := \\sy c_i])$,\n  $G_A = (y, y)$ and $G_B = (C[h := \\sy g_1], C'[h' := \\sy g_2])$. Then\n  $u$ and $v$ are an overloaded pair in its third case, $F_1$ and $F_2$\n  have no common instance, $v$ dominates $u$ skeleton by skeleton with the\n  constant $2$, and the least constant with which $v$ dominates $u$ lies in\n  $[(a + b)/g, 2]$.\n\n\\item Let $a = b = g$, let $F_i = (s_i, s_i)$ with $s_1 := (y, y)$ and\n  $s_2 := (((\\sy d, y_1), y_2), y_3)$, $G_A = (y, y)$ and $G_B := ((((\\sy\n  d, w_1), w_2), w_3), (z, z))$. Then $u$ and $v$ are an overloaded pair\n  in its third case that satisfies the hypotheses of (1), and $u\n  \\not\\sqsubseteq v$. Replacing every flow $(t, t')$ of $u$ and $v$ by\n  $((t, w), (t', w'))$, with new variables $w$ and $w'$, keeps $u\n  \\not\\sqsubseteq v$.\n\n\\item Let $a = b = g = e = 1$, let $F_i = (s_i, s_i)$, $G_A = (y, y)$ and\n  $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$ apart,\n  where either $s_1 = ((\\sy c, \\sy c), y_1)$, $s_2 = ((\\sy d, y_0), (\\sy\n  d, y_2))$ and $n := 3$, or, for some $B \\ge 1$ and $n := 2^B$, $s_1$ and\n  $s_2$ are the tuples $(\\sy c, (\\sy c, y_0), \\dots, (\\sy c, y_{B-1}), y)$\n  and $(\\sy d, (y_0, \\sy d), \\dots, (y_{B-1}, \\sy d), y)$, where a tuple\n  $(t_1, \\dots, t_k)$ is the term $(t_1, (t_2, \\dots (t_{k-1}, t_k)\n  \\dots))$. Then $u$ and $v$ are an overloaded pair in its third case\n  that satisfies the hypotheses of (2), and $v$ dominates $u$ with no\n  constant less than $n + 1$.\n\n\\item Let $u$ and $v$ be as in (1). If $\\max(a, b) < g$, then $v$\n  dominates $u$ skeleton by skeleton with the constant\n  \\begin{leftdisplay}\n  \\max\\Bigl(2, \\frac{\\min(a, b)}{g - \\max(a, b)}\\Bigr),\n  \\end{leftdisplay}\n  and if $\\max(a, b) = g > \\min(a, b)$, with the constant\n  \\begin{leftdisplay}\n  \\max\\Bigl(\\frac{1 + t}{t}, \\frac{1}{1 - t}\\Bigr) + \\frac{t}{1 - t},\n    \\qquad t := \\frac{\\min(a, b)}{g}.\n  \\end{leftdisplay}\n  So $u \\sqsubseteq v$ unless $a = b = g$.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -2133,8 +2143,8 @@
    "title": "Separation problems",
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
-   "line": 2336,
-   "end_line": 2358,
+   "line": 2390,
+   "end_line": 2412,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2143,8 +2153,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2451,
-     "end_line": 2499
+     "line": 2890,
+     "end_line": 2938
     }
    ],
    "cites": [
@@ -2169,8 +2179,8 @@
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 2361,
-   "end_line": 2400,
+   "line": 2415,
+   "end_line": 2454,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2179,8 +2189,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2501,
-     "end_line": 2556
+     "line": 2940,
+     "end_line": 2995
     }
    ],
    "cites": [
@@ -2204,8 +2214,8 @@
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 2433,
-   "end_line": 2484,
+   "line": 2487,
+   "end_line": 2538,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2214,8 +2224,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2558,
-     "end_line": 2743
+     "line": 2997,
+     "end_line": 3182
     }
    ],
    "cites": [
@@ -2239,8 +2249,8 @@
    "title": "Heights with fixed variables",
    "label": "focus:sep-heights",
    "file": "sections/s4-focus.tex",
-   "line": 2511,
-   "end_line": 2533,
+   "line": 2565,
+   "end_line": 2587,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2249,8 +2259,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2776,
-     "end_line": 2852
+     "line": 3215,
+     "end_line": 3291
     }
    ],
    "cites": [
@@ -2272,8 +2282,8 @@
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 2572,
-   "end_line": 2582,
+   "line": 2626,
+   "end_line": 2636,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2282,8 +2292,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2854,
-     "end_line": 2875
+     "line": 3293,
+     "end_line": 3314
     }
    ],
    "cites": [
@@ -2304,8 +2314,8 @@
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 2601,
-   "end_line": 2610,
+   "line": 2655,
+   "end_line": 2664,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -2328,8 +2338,8 @@
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 2617,
-   "end_line": 2639,
+   "line": 2671,
+   "end_line": 2693,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2338,8 +2348,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2648,
-     "end_line": 2661
+     "line": 2702,
+     "end_line": 2715
     }
    ],
    "cites": [
@@ -2365,8 +2375,8 @@
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 2665,
-   "end_line": 2673,
+   "line": 2719,
+   "end_line": 2727,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2375,8 +2385,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2679,
-     "end_line": 2692
+     "line": 2733,
+     "end_line": 2746
     }
    ],
    "cites": [
@@ -2399,8 +2409,8 @@
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 2705,
-   "end_line": 2727,
+   "line": 2759,
+   "end_line": 2781,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2409,8 +2419,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2737,
-     "end_line": 2748
+     "line": 2791,
+     "end_line": 2802
     }
    ],
    "cites": [
@@ -4853,8 +4863,8 @@
    "title": "Meeting a linear term",
    "label": "focus:linear-meet",
    "file": "sections/app-proofs-focus.tex",
-   "line": 2403,
-   "end_line": 2408,
+   "line": 2842,
+   "end_line": 2847,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -4863,8 +4873,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2411,
-     "end_line": 2449
+     "line": 2850,
+     "end_line": 2888
     }
    ],
    "cites": [],

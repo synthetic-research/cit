@@ -1688,10 +1688,8 @@ symbols of \compIII.
   in its second case with $G_A = (y, y)$.
   \proofsitemlabel{focus:overloaded-3}
 \item If moreover $G_A = (y, y)$, $F_1 = (\gamma, \gamma)$ and $F_2 = (t,
-  t)$ with $t$ linear, the constant $1 + \lambda\, |D_t|\, f_1/w_A$ serves
-  as well, where $\lambda$ is the number of the leaves of $\gamma$ and
-  $D_t$ the set of the addresses $p$ of both $\gamma$ and $t$ such that
-  $\gamma|_p$ is not an instance of $t|_p$.
+  t)$ with $t$ linear, the constant $1 + \lambda f_1/w_A$ serves as well,
+  where $\lambda$ is the number of the leaves of $\gamma$.
   \proofsitemlabel{focus:overloaded-4}
 \item Let $n \ge 2$, let $\sy c$, $\sy d$ and $\sy e$ be distinct
   symbols, let $D_2 := \sy d$ and $D_{k+1} := (\sy d, D_k)$, and let
@@ -1723,9 +1721,19 @@ between two of its instances share, so that each set is matched through a
 least set of slots that generates it, except for at most $q^\lambda$ sets
 whose generating slot cannot hold $G_B$, each of which costs at most the
 factor $f_1/w_A$. So in the second case, where $F_2$ has no
-$\kappa$-plan for $\kappa < 1$, (3) holds when $F_1$ is ground. Part (5)
+$\kappa$-plan for $\kappa < 1$, (3) holds when $F_1$ is ground. In (4),
+at most $\lambda$ such sets occur on a cycle; and in (5), $\gamma_n$ has
+$n$ leaves, so that the constant of (4) cannot be lowered. Part (5)
 shows that the skeleton constant is not bounded by $(f_1 + f_2)/w_A$,
 which is $1 + f_1/w_A$ there, nor by any number independent of the pair.
+When $F_1$ is rectangular and not ground, a set of slots of a cycle each
+of which can hold $F_1$, with $G_A$ in the others, and no two of which can
+hold it together, is still small: its size is bounded in terms of the part
+of the profile of $F_1$ over $G_A$ at the variables that the two terms of
+$G_A$ share, which is ground (Appendix~\ref{app:proofs-focus}). But the
+sets of slots that can hold $F_1$ need no longer be matched as above, and
+whether (3) holds in the second case when $F_1$ is not ground is open
+(Section~\ref{sec:scope}).
 For the pairs of (2) in the first case, the constant $\max(1, f_1/(w_A -
 f_2))$ of Corollary~\ref{focus:one-unanchored} is never the smaller, as
 $(f_1 + f_2)(w_A - f_2) - f_1 w_A = f_2 (w_A - f_1 - f_2) < 0$ when $f_1 +
@@ -2195,7 +2203,8 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
   $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the
   constant $\max(1 + 2\mathrm N(M')\, \xi, 1 + \sqrt{\mathrm N(M')})$,
   where $M' := \sum_{i, j \in \{1, 2\}} M(P_i, P_j)$, and $u \sqsubseteq
-  v$.
+  v$. If also $G_A = (y, y)$ and $a = b = g$, the constant $2\mathrm
+  N(M(P_1, P_2)) - 1$ serves as well.
   \proofsitemlabel{focus:diagonal-2}
 \item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,
   let $s_1 := C[h_1 := \sy c]$ and $s_2 := C[h_2 := \sy d]$ for distinct
@@ -2236,6 +2245,18 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
   that satisfies the hypotheses of (2), and $v$ dominates $u$ with no
   constant less than $n + 1$.
   \proofsitemlabel{focus:diagonal-6}
+\item Let $u$ and $v$ be as in (1). If $\max(a, b) < g$, then $v$
+  dominates $u$ skeleton by skeleton with the constant
+  \begin{leftdisplay}
+  \max\Bigl(2, \frac{\min(a, b)}{g - \max(a, b)}\Bigr),
+  \end{leftdisplay}
+  and if $\max(a, b) = g > \min(a, b)$, with the constant
+  \begin{leftdisplay}
+  \max\Bigl(\frac{1 + t}{t}, \frac{1}{1 - t}\Bigr) + \frac{t}{1 - t},
+    \qquad t := \frac{\min(a, b)}{g}.
+  \end{leftdisplay}
+  So $u \sqsubseteq v$ unless $a = b = g$.
+  \proofsitemlabel{focus:diagonal-7}
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -2254,7 +2275,14 @@ and $G_B$ can hold every set of at least two free slots no two of which
 block one another. A coupling of the two counts, slot by slot, leaves
 only the free slots that $G_B$ cannot hold alone, which block themselves,
 and the constant comes from the largest numbers of them that block one
-another, at most $\mathrm N(M')$ when the profiles are linear. In (3),
+another, at most $\mathrm N(M')$ when the profiles are linear; at $a = b
+= g$, and for $G_A = (y, y)$, each of the two directions in which a cycle
+can pass its slots contributes at most $(\mathrm N(M(P_1, P_2)) - 1)/2$
+of them. In (7), no such number enters: when $\max(a, b) < g$, keeping
+each element of a set of free slots at random, with a fixed probability,
+turns the count of $u$ into that of $v$ at a bounded loss, and when
+$\max(a, b) = g$, an induction that removes the classes of the free
+slots that reach one another, one class at a time, does it. In (3),
 when one of these slots blocks another, the other blocks it back, and a
 term $C$ without other variables makes all of them block one another. In
 (4) to (6), the counts are made by hand.
@@ -2306,14 +2334,40 @@ which a test may have, as a series, with the infinite set of symbols of
 \compIII; its outcome against $v$ is finite, and becomes infinite for
 every multiple $\lambda x$ with $\lambda > 1$, as (1) requires. In (6),
 the terms $s_1$ and $s_2$ of the second family have $3B + 2$ addresses
-each at which they do not have a variable, so that $M' \le 4\, (3B +
-2)^2$, while the least
-constant is at least $2^B + 1$: a constant for (2) must grow at least like
-$2^{\gamma \sqrt{M'}}$, for some $\gamma > 0$. When the clauses of a test
-have one literal $\sy a^+$ and one literal $\sy b^-$ each, its cycles
-pass all their slots in one direction, and on their skeletons the proof of
-(2) gives the constant with $\mathrm N(M(P_1, P_2))$ in the place of
-$\mathrm N(M')$.
+each at which they do not have a variable, so that $M(P_1, P_2) \le (3B
++ 2)^2$ and $M' \le 4\, (3B + 2)^2$, while the least constant is at least
+$2^B + 1$: a constant for (2) must grow at least like $2^{\gamma
+\sqrt{M(P_1, P_2)}}$, for some $\gamma > 0$, already at the weights $1$.
+When the clauses of a test have one literal $\sy a^+$ and one literal $\sy
+b^-$ each, its cycles pass all their slots in one direction, and on their
+skeletons the proof of (2) gives the constant with $\mathrm N(M(P_1,
+P_2))$ in the place of $\mathrm N(M')$.
+
+By (7), the pairs of (1) can fail (3) only at $a = b = g$, and there (3)
+depends on the terms of the flows, through the following number. Say that
+a free slot $k$ \emph{reaches} a free slot $l$ when there are free slots
+$k = k_0, k_1, \dots, k_j = l$, with $j \ge 0$, each of which blocks the
+next, and that a free slot is \emph{stuck} when $G_B$ cannot hold it
+alone, with $G_A$ in the other slots. The \emph{clique number} of a
+cycle, with given flows in its bridges, is the largest number of stuck
+free slots, no two of which reach one another in both orders, that
+pairwise block one another, in one order or the other. Let $u$ and $v$ be
+as in (1), with $a = b = g$. If the clique number is at most $w$ on every
+cycle of every skeleton, whatever the flows in its bridges, then $v$
+dominates $u$ skeleton by skeleton with the constant $1 + 2w$
+(Appendix~\ref{app:proofs-focus}). For $G_A = (y, y)$, linear profiles
+give $w \le \mathrm N(M(P_1, P_2)) - 1$, which is the last claim of (2);
+but linearity is not needed. Let $s_1 := (y, y)$ and $s_2 := (\sy d,
+y')$, for a symbol $\sy d$, and let $F_i := (s_i, s_i)$, $G_A := (y, y)$
+and $G_B := ((\sy d, z'), (z, z))$. These points satisfy the hypotheses of
+(1) and are an overloaded pair in its third case, the profile $(y, y)$ of
+$F_1$ is not linear, and their clique numbers are at most $2$; so $v$
+dominates $u$ skeleton by skeleton, with the constant $5$ at $a = b = g$
+and with that of (7) at the other weight tuples, and $u \sqsubseteq v$ at
+every weight tuple (Appendix~\ref{app:proofs-focus}). With the flows of (5), whose profile
+$(y, y)$ is not linear either, (3) fails at $a = b = g$ and holds at every
+other weight tuple. So, among the pairs of (1), linear profiles are
+sufficient for (3) and not necessary.
 
 % ---------------------------------------------------------------------------
 \subsection{Deciding the flow order}\label{focus:deciding-flow}

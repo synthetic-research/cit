@@ -489,24 +489,37 @@ what an observation of \compIII\ sees.
   $u$ on a skeleton with $m$ slots is at most $1 + m\, N(u)(F_1)/w_A$ times
   that of $v$ (Proposition~\ref{focus:linear-bound}), so (3) can fail only
   at a test on the edge of the domain of $v$. In their third case both
-  answers occur, also with a rectangular $G_B$: when $G_B$ is
-  rectangular and lies above the left term of one of $F_1$ and $F_2$ and
-  the right term of the other, $v$ dominates $u$ skeleton by skeleton if
-  the profiles of $F_1$ and $F_2$ over $G_A$ are linear, and on the
-  families of Theorem~\ref{focus:diagonal}(3) and (4), the second with
-  two flows without a common instance, while (3) fails for the pair of
-  Theorem~\ref{focus:diagonal}(5), whose profile $(y, y)$ is not linear;
-  and (3) fails for witness (v) and for the pairs of
-  Theorem~\ref{focus:bulk} in this case, whose $G_B$ is not rectangular.
-  Does (3) hold in the second case when $F_1$ is not ground? Which pairs
-  of the third case satisfy (3)? For linear profiles, the constant of
+  answers occur, also with a rectangular $G_B$. When $G_B$ is rectangular
+  and lies above the left term of one of $F_1$ and $F_2$ and the right
+  term of the other, $v$ dominates $u$ skeleton by skeleton at every
+  weight tuple except $a = b = g$, in the notation of
+  Theorem~\ref{focus:diagonal}, by its part (7); at $a = b = g$ it does
+  when the profiles of $F_1$ and $F_2$ over $G_A$ are linear, and for some
+  profiles that are not (after Theorem~\ref{focus:diagonal}), while (3)
+  fails there for the pair of Theorem~\ref{focus:diagonal}(5), whose
+  profile $(y, y)$ is not linear. The families of
+  Theorem~\ref{focus:diagonal}(3) and (4), the second with two flows
+  without a common instance, satisfy (3) at every weight tuple; and (3)
+  fails for witness (v) and for the pairs of Theorem~\ref{focus:bulk} in
+  this case, whose $G_B$ is not rectangular. Does (3) hold in the second
+  case when $F_1$ is not ground? There, the slots of a cycle that are
+  pairwise in conflict, in the sense of the proof of
+  Theorem~\ref{focus:overloaded}(3), are still boundedly many, by the
+  profile of $F_1$ at the variables that the two terms of $G_A$ share,
+  and (3) would follow from a bound, the same on every cycle, on the
+  slots that the sets of slots able to hold $G_B$ leave out, counted with
+  weights that decrease with the sizes of the sets involved
+  (Appendix~\ref{app:proofs-focus}). Which pairs of the third case
+  satisfy (3)? On the pairs of Theorem~\ref{focus:diagonal}(1) at $a = b
+  = g$, a bounded clique number, as defined after that theorem, gives (3):
+  does (3) imply that the clique number is bounded? For linear profiles,
+  the constant of
   Theorem~\ref{focus:diagonal}(2) grows with $M'$ like $\mathrm N(M')$,
-  and a constant must grow at least like $2^{\gamma \sqrt{M'}}$ for some
-  $\gamma > 0$, by Theorem~\ref{focus:diagonal}(6): what is the growth
-  of the least one between these bounds, and does $\mathrm N(M(P_1,
-  P_2))$ serve also when the cycles pass slots in both directions? Does (3) fail for the pair of
-  Theorem~\ref{focus:diagonal}(5) at other weights, with $a \ne b$ or
-  $\max(a, b) < g$? Is the least constant of the family of
+  and at $a = b = g$, for $G_A = (y, y)$, like $2\mathrm N(M(P_1, P_2))$,
+  while a constant must grow at least like $2^{\gamma \sqrt{M(P_1,
+  P_2)}}$ for some $\gamma > 0$, by Theorem~\ref{focus:diagonal}(6): what
+  is the growth of the least one between these bounds? Is the least
+  constant of the family of
   Theorem~\ref{focus:diagonal}(3) with other variables in $C$ the pattern
   ratio $(a + b)/g$, the skeleton constant $K_{\mathrm{loop}}$, or a number
   in between, already for $C = ((h_2, h_1), y)$?
@@ -539,7 +552,8 @@ what an observation of \compIII\ sees.
   side and finite weights in $N(v)$ that are not overloaded. It is not
   necessary for (3): in the third case of an overloaded pair both flows
   are unanchored, so that it is (2), which fails, while (3) holds for the
-  pairs of Theorem~\ref{focus:diagonal}(2) to (4). Is it sufficient? Under
+  pairs of Theorem~\ref{focus:diagonal}(2) to (4) and (7). Is it
+  sufficient? Under
   it, the count of $u$ on a skeleton with $m$ slots is at most $1 + m C$
   times that of $v$ (Proposition~\ref{focus:linear-bound}(3)), so only a
   test on the edge of the domain of $v$ can separate such a pair, where $C$
@@ -584,7 +598,9 @@ what an observation of \compIII\ sees.
   term separation problem decidable with terms to meet that are not
   linear, already with the single term $(y, y)$ to avoid? And is condition
   (3) decidable, or are the pairs that satisfy it, or those that fail it,
-  recursively enumerable? Restricted to the rational tests with finitely
+  recursively enumerable? On the pairs of Theorem~\ref{focus:diagonal}(1)
+  at $a = b = g$, is it decidable whether the clique number defined after
+  that theorem is bounded? Restricted to the rational tests with finitely
   many clauses, (3) is a $\Pi^0_3$ property of the pairs with rational
   weights, as an outcome is then the sum of a computable series of
   rational numbers and $\infty$.
