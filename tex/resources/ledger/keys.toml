@@ -445,3 +445,9 @@ label = "focus:linear-bound"
 
 [RES-177]
 label = "focus:sep-heights"
+
+[RES-178]
+label = "focus:overloaded"
+
+[RES-179]
+label = "focus:diagonal"

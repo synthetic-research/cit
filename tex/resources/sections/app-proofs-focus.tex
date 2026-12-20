@@ -830,6 +830,16 @@ ground, $v$ has two flows, and a flow $(r, r')$ of which $(y, y)$ and $(y,
 instance of both, and distinct ones, as $y$ and $\sy f(y)$ differ; so
 neither of $r$ and $r'$ holds the variable of the other.
 
+So $u$ and $v$ are an overloaded pair, with $f_1 = f_2 = \frac34$, in its
+first case. With the weight $1$ in the place of the second weight
+$\frac34$, the flows are the same; the argument for (4) above gives the
+bounds $1 \le 1$ and $\frac74 \le 2$, and $u$ weighs $\frac74 > 1$ on
+$(y, y)$, so that (2) fails, and the points are an overloaded pair in its
+second case. In both, Theorem~\ref{focus:overloaded}(2) applies, with the
+symbol $\sy c$, the linear term $t = (y, \sy d)$, which is neither a
+variable nor ground, and $w = 1$, which is at least both weights of $u$;
+it gives the least constants $\frac32$ and $\frac74$.
+
 \paragraph{A linear bound.}
 We prove Proposition~\ref{focus:linear-bound}. (1) As in the proof of
 Corollary~\ref{focus:one-unanchored}, $u_0$ consists of $F_2$ and $u_1$ of
@@ -868,6 +878,25 @@ By the count, adding up,
   - \lambda\, x(\emptyconf)\bigr),
 \end{leftdisplay}
 which is finite.
+
+(3) Let $\Phi_x(v) < \infty$, and let $S$ be a skeleton of $x$ with
+$\#_u(S) > 0$. As in (1), $S$ has cycle rank at most $1$, and for cycle
+rank $0$, Lemma~\ref{focus:trees} gives $\#_u(S) \le \#_v(S)$. For cycle
+rank $1$, we run the proof of Theorem~\ref{focus:anchors} with $\kappa =
+1$, so that $v^\kappa = N(v)$, and with the following step in the place
+of the plan: whatever the flows in the other slots, $u_0$ is replaced by
+$N(v)$ in a slot at the factor $1$. Indeed, by Lemma~\ref{focus:cut}(1),
+no flow works in the slot, or the flows that work there are those that
+have a common instance with a pattern $Q$, and then
+\begin{leftdisplay}
+\sum_F N(u)(F)\, [F \text{ works}] = \gw{u_0}(Q) \le \gw{v}(Q) = \sum_G
+  N(v)(G)\, [G \text{ works}],
+\end{leftdisplay}
+over the flows $F$ of $u_0$ and $G$ of $N(v)$, as $\gw{v} = \gw{N(v)}$.
+The other steps of that proof do not use the plan, and its end, for
+$\kappa \le 1$, gives $\#_u(S) \le (1 + C m')\, \#_v(S)$, where $m' \le
+m$ is the number of the slots of the cycle. Part (2) then follows as
+above, with $C$ in the place of $f_1/w_A$.
 
 \paragraph{The least constant.}
 We prove Theorem~\ref{focus:least-constant}. (1) Let $(t, t')$ be a
@@ -909,6 +938,409 @@ first $k_0 := c_1$, and then the other slots, $c_1$ now holding $N(v)$.
 This gives $\#_u(S) \le \rho\, \#_v(S)$, and the bound. As domination asks
 for a constant of at least $1$, $v$ dominates $u$ with the constant
 $\max(1, \rho)$, and, by (1), with no smaller one.
+
+\paragraph{Overloaded pairs.}
+We prove Theorem~\ref{focus:overloaded}. (1) Let $u$ and $v$ be an
+overloaded pair. A flow of $N(u)$ that has a common instance with a
+pattern $Q$ makes $G_A$, of which it is an instance, have one; so
+$\gw{v}(Q) \ge w_A$ when $\gw{u}(Q) > 0$, and $\gw{u}(Q)/\gw{v}(Q) \le
+(f_1 + f_2)/w_A$ whenever $\gw{v}(Q) > 0$. As (2) fails and the flows of
+$N(v)$ have finite weights, Theorem~\ref{focus:patterns}(2) gives a
+pattern $Q$ with $\gw{u}(Q) > \gw{v}(Q)$. Then $\gw{v}(Q) \ge w_A \ge
+\max(f_1, f_2)$, so both $F_1$ and $F_2$ have common instances with $Q$,
+and $\gw{u}(Q) = f_1 + f_2 \le w_A + w_B$, by (4) at the rectangle $(y,
+y')$, with which every flow has a common instance. As $\gw{v}(Q) < f_1 +
+f_2$, the flow $G_B$ has none with $Q$, and $\gw{v}(Q) = w_A$. So the
+pattern ratio is $(f_1 + f_2)/w_A$, and
+Theorem~\ref{focus:least-constant}(1) gives the bound.
+
+\paragraph{Theorem~\ref{focus:overloaded}: one cycle.}
+Parts (2) to (5), and Theorem~\ref{focus:diagonal} below, bound the count
+of each skeleton through one cycle. Let $u$ and $v$ satisfy condition (4)
+of Theorem~\ref{focus:flow-chain}, with the flows of $N(u)$ of finite
+weights, let $x$ be a test of $R$ without plain terms with $\Phi_x(v) <
+\infty$, and let $S$ be a skeleton of $x$ with $\#_u(S) > 0$; then $c(S)
+> 0$, as the clauses of $x$ have nonzero weights. As (4) implies (5),
+$S$ has cycle rank at most $1$, by Lemma~\ref{focus:finite-leaves}(2), and
+if it has cycle rank $0$, Lemma~\ref{focus:trees} gives $\#_u(S) \le
+\#_v(S)$. Let $S$ have cycle rank $1$. By Lemma~\ref{focus:swap}(2),
+$N(u)$ can be replaced by $N(v)$ in each bridge in turn, at the factor
+$1$. Grouping the fillings by the flows $\beta$ that they put into the
+bridges,
+\begin{leftdisplay}
+\#_u(S) \le \sum_\beta w(\beta)\, U(\beta), \qquad \#_v(S) =
+  \sum_\beta w(\beta)\, V(\beta),
+\end{leftdisplay}
+where $w(\beta)$ is the product of the weights in $N(v)$ of the flows of
+$\beta$, and $U(\beta)$ and $V(\beta)$ are the sums of the products of
+the weights of the flows in the slots of the cycle, over the fillings of
+these slots by $N(u)$ and by $N(v)$ with which, and with $\beta$ in the
+bridges, the equations of $S$ are solvable. If $w(\beta) = \infty$ and
+$U(\beta) > 0$, then $V(\beta) > 0$, as every flow of $N(u)$ is an
+instance of a flow of $N(v)$, by Lemma~\ref{focus:finite-leaves}(1), and
+a filling still works when a flow in it is replaced by a flow of which it
+is an instance, as in the proof of Lemma~\ref{focus:one-slot}; then
+$\#_v(S) = \infty$, against $\Phi_x(v) < \infty$. So, with $0 \cdot
+\infty = 0$, the bound $\#_u(S) \le K\, \#_v(S)$, for $K \ge 1$, follows
+from $U(\beta) \le K\, V(\beta)$ for every $\beta$ with $w(\beta) <
+\infty$. For such $\beta$, $w(\beta)\, U(\beta)$ and $w(\beta)\,
+V(\beta)$ are the values of $\#_S$ with the parts of $N(v)$ made of the
+flows of $\beta$ in the bridges, and $N(u)$ or $N(v)$ in the slots of the
+cycle, to which Lemmas~\ref{focus:swap} and~\ref{focus:one-slot} apply.
+
+So fix $\beta$. Number the slots of the cycle $0, \dots, m - 1$, and its
+test instances so that the slot $k$ joins the instance $k$ to the
+instance $k + 1$, modulo $m$; it meets an argument in each. For flows $F$
+and $G$ and a set $J$ of slots, the cycle \emph{works} with $F$ on $J$
+and $G$ elsewhere when the equations of $S$ with these flows in the slots
+of the cycle, each slot holding a new instance of its flow, and $\beta$
+in the bridges, are solvable. Let $G$ be a flow with the variables $y_1,
+\dots, y_p$, such that the cycle works with $G$ everywhere, and let
+$\sigma$ be an idempotent principal unifier of these equations. If
+$G[\rho_k]$ is the instance of $G$ in the slot $k$, the \emph{message} of
+$k$ is the list $m_k := (y_1[\rho_k], \dots, y_p[\rho_k])[\sigma]$; for
+$G = (y, y)$, it is the common value under $\sigma$ of the two arguments
+that the slot meets. An instance of $F = G[\theta]$, with the profile
+$P$, is $G[\rho_k]$ followed by $y_j[\rho_k] := y_j[\theta][\rho]$ for a
+new renaming $\rho$. So, as in the proof of Lemma~\ref{focus:cut}, the
+cycle works with flows $F_k = G[\theta_k]$, of the profiles $P_k$, in the
+slots $k$ of a set $A$, and $G$ elsewhere, exactly when the equations
+$m_k \eqd P_k[\rho_k']$, for $k \in A$ and new renamings $\rho_k'$, have
+a common solution.
+
+A test $x$ whose finitely many clauses each have one literal $\sy a^+$ and
+one literal $\sy b^-$ and finite weights has $\Phi_{\lambda x}(v) <
+\infty$ for small $\lambda > 0$ when the flows of $N(v)$ have finite
+weights. Indeed, a skeleton with $n$ slots then has $n$ test instances,
+and its links join the literals $\sy a^-$ of the slots one to one to the
+$n$ literals $\sy a^+$ of the instances, and likewise for $\sy b$, in at
+most $(n!)^2$ ways. With $W$ the total weight of $N(v)$ and $X$ ranging
+over the clauses of $x$, the skeletons add up to at most
+\begin{leftdisplay}
+\sum_{n \ge 1} W^n \sum_{(m_X)} \frac{(n!)^2 \prod_X (\lambda
+  x(X))^{m_X}}{n!\, \prod_X m_X!} = \sum_{n \ge 1} \Bigl(W \lambda \sum_X
+  x(X)\Bigr)^n,
+\end{leftdisplay}
+the inner sum running over the numbers $m_X$ with $\sum_X m_X = n$, which
+is finite for $\lambda\, W \sum_X x(X) < 1$. So every skeleton of such a
+test, with a filling by $N(u)$ that works, bounds the skeleton constant
+from below by $\#_u(S)/\#_v(S)$.
+
+\paragraph{Theorem~\ref{focus:overloaded}(2).}
+Let $F_1 := (\sy c, \sy c)$, $F_2 := (t, t)$ and $G := (y, y)$, and fix a
+cycle with its bridges as above. Let $\mathcal J$ be the family of the
+sets $J$ of slots such that the cycle works with $F_1$ on $J$ and $F_2$
+elsewhere; then $U(\beta) = \sum_{J \in \mathcal J} f_1^{|J|} f_2^{m -
+|J|}$. We show $U(\beta) \le \max(1, (f_1 + f_2)/w)\, V(\beta)$.
+
+\emph{A sharp form of one slot.} Let $A$ be a nonempty set of slots, and
+$U_A$ the sum of $f_1^{|J|} f_2^{m - |J|}$ over the $J \in \mathcal J$
+with $A \subseteq J$. Then $U_A \le (f_1/w)^{|A|}\, V(\beta)$. Indeed,
+$U_A$ is $\#_S$ with the part of $N(u)$ made of $F_1$ in the slots of
+$A$, $N(u)$ in the other slots of the cycle, and $\beta$ in the bridges.
+As $F_1$ is rectangular and $A$ is not empty, Lemma~\ref{focus:swap}(2)
+replaces $N(u)$ by $N(v)$ in each slot of the cycle outside $A$ in turn,
+at the factor $1$. Then, in each slot of $A$ in turn, $F_1$ can be
+replaced by the part of $N(v)$ made of $G$ at the factor $f_1/w$, as
+$f_1\, [F_1 \text{ works}] \le (f_1/w)\, w\, [G \text{ works}]$, $G$
+working where its instance $F_1$ does. The result is at most
+$(f_1/w)^{|A|}$ times $\#_S$ with $G$ on $A$ and $N(v)$ in the other
+slots of the cycle, which is at most $V(\beta)$.
+
+\emph{The family $\mathcal J$.} If the cycle does not work with $G$
+everywhere, $\mathcal J$ is empty, as $F_1$ and $F_2$ are instances of
+$G$. Otherwise, with the messages $m_k$ for $G$, $J \in \mathcal J$
+exactly when the equations $m_k \eqd \sy c$ for $k \in J$ and $m_k \eqd
+t[\rho_k]$ for $k \notin J$ have a common solution. As $t$ is neither a
+variable nor ground, it is a pair. A slot whose message is a symbol other
+than $\sy c$ makes $\mathcal J$ empty; one whose message is $\sy c$ lies
+in every $J \in \mathcal J$, and one whose message is a pair in none. The
+equations ask the list of the messages and the list of the terms $\sy c$,
+for $k \in J$, and $t[\rho_k]$, for $k \notin J$, to have a common
+instance, and the second list is linear. By
+Lemma~\ref{focus:linear-meet}, this holds exactly when the lists clash at
+no address, which does not depend on $J$ once the slots whose messages
+are $\sy c$ are in $J$ and those whose messages are pairs are not, and
+when, for each variable $z$ of the messages, no two of the \emph{demands}
+on $z$ clash: these are the subterms of the second list at the addresses
+of $z$ in the first that are addresses of the second. A slot $k$ whose
+message is $z$ demands $\sy c$ of $z$ if $k \in J$, and $t[\rho_k]$ if
+not; the other demands come from the slots whose messages are pairs, and
+do not depend on $J$. Let $C_z$ be the set of the slots whose message is
+the variable $z$. The demand $\sy c$ clashes with the pair $t[\rho_k]$, so
+each $J \in \mathcal J$ contains $C_z$ or is disjoint from it, and whether
+it may contain it, or be disjoint from it, does not depend on the other
+variables. Hence $\mathcal J$ is empty or consists of
+the sets $J_0 \cup \bigcup_{z \in L} C_z$ for the sets $L$ with $Z_0
+\subseteq L \subseteq Z_1$, for a set $J_0$ of slots and sets $Z_0
+\subseteq Z_1$ of variables; in particular, it is closed under unions and
+intersections.
+
+\emph{The count.} If $\mathcal J$ is empty, $U(\beta) = 0$. Otherwise the
+cycle works with $G$ everywhere, so $V(\beta) \ge w^m$. If the
+intersection $A$ of the members of $\mathcal J$ is not empty, $U(\beta) =
+U_A \le V(\beta)$, as $f_1 \le w$. Otherwise $\emptyset \in \mathcal J$.
+If $\mathcal J = \{\emptyset\}$, then $U(\beta) = f_2^m \le w^m \le
+V(\beta)$. Otherwise let $A$ be a minimal nonempty member of $\mathcal J$,
+with $n$ elements. For $J \in \mathcal J$, $J \cap A$ is in $\mathcal J$,
+so it is $\emptyset$ or $A$. The map $J \mapsto J \cup A$ sends the $J$
+with $J \cap A = \emptyset$ one to one to members that contain $A$, and
+multiplies $f_1^{|J|} f_2^{m - |J|}$ by $(f_1/f_2)^n$. So
+\begin{leftdisplay}
+U(\beta) \le \Bigl(1 + \frac{f_2^n}{f_1^n}\Bigr)\, U_A \le
+  \frac{f_1^n + f_2^n}{w^n}\, V(\beta) \le \frac{f_1 + f_2}{w}\,
+  V(\beta),
+\end{leftdisplay}
+as $a^n + b^n \le a + b$ for $a, b \in [0, 1]$. In every case $U(\beta)
+\le \max(1, (f_1 + f_2)/w)\, V(\beta)$, which proves the bound. If $u$
+and $v$ are an overloaded pair, $(y, y)$ is a flow of $N(v)$ above $F_1$,
+so it is $G_A$, and $w = w_A$; then (1) shows that no smaller constant
+serves.
+
+\paragraph{Theorem~\ref{focus:overloaded}(3) and (4).}
+Let $u$ and $v$ be an overloaded pair in its second case, and fix a cycle
+with its bridges. Let $\mathcal J$ be as above, for $F_1$ and $F_2$, and
+$\mathcal V$ the family of the sets $T$ of slots such that the cycle
+works with $G_B$ on $T$ and $G_A$ elsewhere. With $r := f_1/w_A$ and $s
+:= w_B/w_A$, and as $f_2 = w_A$,
+\begin{leftdisplay}
+U(\beta) = w_A^m \sum_{J \in \mathcal J} r^{|J|}, \qquad V(\beta) =
+  w_A^m \sum_{T \in \mathcal V} s^{|T|}.
+\end{leftdisplay}
+Write $U'$ and $V'$ for the two sums. We have $r \le 1$, and $r \le s$,
+by (4) at the rectangle $(y, y')$, which gives $f_1 + w_A \le w_A + w_B$.
+
+\emph{(a) Insertion.} Let a filling of the cycle by flows of $N(u)$ and
+$N(v)$ have $F_1$ in a slot $a$, and let it work with $F_1$ and with
+$F_2$ in a slot $j \ne a$. Then it works with $G_B$ in $j$. Indeed, by
+Lemma~\ref{focus:cut}, as $F_1$ is rectangular, there is a rectangle $Q$
+such that a flow works at $j$ exactly when it has a common instance with
+$Q$. Both $F_1$ and $F_2$ have one, so (4) at $Q$ gives $\gw{v}(Q) \ge
+f_1 + f_2 > w_A$, and $G_B$ has one.
+
+\emph{(b) Cubes.} Let $a$ be a slot and $T$ a set of slots without $a$,
+such that, for every $T' \subseteq T$, the cycle works with $F_1$ at $a$,
+$F_2$ on $T'$, $F_1$ on $T \setminus T'$ and $G_A$ elsewhere. Then it
+works with $G_B$ on $T$ and $G_A$ elsewhere. Indeed, by induction on
+$|T_B|$, it works with $F_1$ at $a$, $G_B$ on $T_B$, $F_2$ on $T'$, $F_1$
+on $T \setminus (T_B \cup T')$ and $G_A$ elsewhere, for all disjoint
+$T_B, T' \subseteq T$: for $T_B = T_0 \cup \{j\}$, the fillings with $F_1$
+and with $F_2$ at $j$ and $G_B$ on $T_0$ work, and (a) applies. With $T_B
+= T$, replace $F_1$ at $a$ by $G_A$, of which it is an instance.
+
+\emph{(c) Bases.} For a set $B$ of slots contained in a member of
+$\mathcal J$, let $\mathrm{Cl}(B)$ be the intersection of the members of
+$\mathcal J$ that contain $B$. It contains $B$, grows with $B$, and
+$\mathrm{Cl}(\mathrm{Cl}(B)) = \mathrm{Cl}(B)$, as the members that contain
+$B$ are those that contain $\mathrm{Cl}(B)$; and $\mathrm{Cl}(J) = J$ for
+$J \in \mathcal J$. A \emph{base} of $J \in \mathcal J$ is a minimal $B
+\subseteq J$ with $\mathrm{Cl}(B) = J$; removing elements from $J$ one at a
+time while the closure stays $J$ gives one. For a base $B$ of $J$: (i)
+$J = \mathrm{Cl}(B)$, so distinct members have distinct bases; (ii) the
+cycle works with $F_1$ on $B$ and $G_A$ elsewhere, by the filling of $J$
+with the flows outside $B$ replaced by $G_A$; (iii) for $p \in B$, it
+works with $F_1$ on $B \setminus \{p\}$, $F_2$ at $p$ and $G_A$
+elsewhere. For (iii): if $p \in \mathrm{Cl}(B \setminus \{p\})$, then $B
+\subseteq \mathrm{Cl}(B \setminus \{p\})$, and $J = \mathrm{Cl}(B)
+\subseteq \mathrm{Cl}(B \setminus \{p\})$, against the minimality of $B$;
+so some member of $\mathcal J$ contains $B \setminus \{p\}$ and not $p$,
+and its filling, with $G_A$ outside $B$, works.
+
+\emph{(d) Links fixed by a ground $F_1$.} Let $F_1$ be ground, and let $T$
+be a set of $n \ge 2$ slots such that the cycle works with $F_1$ on $T$
+and $G_A$ elsewhere, and, for each $p \in T$, with $F_1$ on $T \setminus
+\{p\}$, $F_2$ at $p$ and $G_A$ elsewhere. Then it works with $G_B$ on $T$
+and $G_A$ elsewhere. Indeed, let $p_1, \dots, p_n$ be the slots of $T$ in
+the order of the cycle, indices modulo $n$. Removing them leaves $n$
+segments: the segment $i$ consists of the test instances from the end of
+$p_{i-1}$ to the start of $p_i$, the slots between them, with $G_A$, and
+the bridges that hang on them, with $\beta$. Distinct segments share no
+variable. Let $\theta_i$ be an idempotent principal unifier of the
+equations of the segment $i$, which are solvable as the first filling
+works, and let $I_i$ and $O_i$ be the arguments that $p_{i-1}$ and $p_i$
+meet in it, under $\theta_i$; the \emph{links} of the segment are the
+variables of both. In the first filling, $F_1$ in $p_{i-1}$ sets $I_i$ to
+a ground term, which gives each link $z$ a ground value $z^\circ$, and
+$O_i$ is set to a ground term consistently with these values. Let $O_i^\circ$
+and $I_i^\circ$ be $O_i$ and $I_i$ with each link $z$ replaced by
+$z^\circ$, and let $Q_i$ be the pattern made of $O_i^\circ$ and
+$I_{i+1}^\circ$, in the order of the arguments of $p_i$. As $n \ge 2$, the
+segments $i$ and $i + 1$ are distinct, so $Q_i$ is a rectangle. The
+flow $F_1$ has a common instance with $Q_i$, by the first filling. So has
+$F_2$, by the filling with $F_2$ at $p_i$: there $F_1$ in $p_{i-1}$ and in
+$p_{i+1}$, which differ from $p_i$, gives the links of the segments $i$
+and $i + 1$ the same values. By (4) at $Q_i$, as $f_1 + f_2 > w_A$, the
+flow $G_B$ has a common instance with $Q_i$, by a substitution $\nu_i$
+on the variables of $Q_i$ and of an instance of $G_B$. These act on
+disjoint sets of variables for distinct $i$, and together with the
+values $z^\circ$ of the links and the $\theta_i$ they solve the equations
+of the cycle with $G_B$ on $T$ and $G_A$ elsewhere.
+
+\emph{(e) Hubs.} Call $J \in \mathcal J$ a \emph{hub} when it has a base
+$\{c\}$ such that the cycle does not work with $G_B$ at $c$ and $G_A$
+elsewhere, and call two slots $c \ne c'$ \emph{in conflict} when the cycle
+works with $F_1$ at $c$ and with $F_1$ at $c'$, and not with $F_1$ at both,
+$G_A$ elsewhere. Distinct hubs, with the bases $\{c\}$ and $\{c'\}$,
+have $c$ and $c'$ in conflict. Indeed, by (b), with $a = c'$ and $T =
+\{c\}$, the cycle does not work with $F_1$ at $c'$ and at $c$, or not
+with $F_1$ at $c'$ and $F_2$ at $c$, $G_A$ elsewhere. In the second case,
+every member of $\mathcal J$ that contains $c'$ contains $c$, as its
+filling with $G_A$ outside $\{c, c'\}$ would work, so $c \in
+\mathrm{Cl}(\{c'\})$. Exchanging $c$ and $c'$, if $c$ and $c'$ are not in
+conflict, $\mathrm{Cl}(\{c\}) = \mathrm{Cl}(\{c'\})$, and the hubs are
+equal.
+
+\emph{(f) The count.} If $\mathcal J$ is empty, $U' = 0$. Otherwise the
+cycle works with $G_A$ everywhere, so $\emptyset \in \mathcal V$ and $V'
+\ge 1$. Fix a base $B(J)$ of each $J \in \mathcal J$. If $|B(J)| \ge 2$,
+then $B(J) \in \mathcal V$, by (d), (c)(ii) and (c)(iii), when $F_1$ is
+ground; if $B(J) = \{c\}$ and the cycle works with $G_B$ at $c$ and $G_A$
+elsewhere, then $\{c\} \in \mathcal V$; and if $B(J) = \emptyset$, then
+$\emptyset \in \mathcal V$. In the remaining case $J$ is a hub. By (c)(i),
+these members of $\mathcal V$ are distinct, and $r^{|J|} \le r^{|B(J)|}
+\le s^{|B(J)|}$, while each hub has $r^{|J|} \le r$. So, with $H$ hubs,
+\begin{leftdisplay}
+U' \le V' + H r \le (1 + H r)\, V'.
+\end{leftdisplay}
+
+\emph{(g) Counting hubs with the profile.} Let $F_1$ be ground, with the
+profile $P$ over $G_A$, and let $m_k$ be the messages for $G_A$. The
+cycle works with $F_1$ at $k$ and $G_A$ elsewhere exactly when $m_k
+\eqd P$ has a solution, that is, when $m_k$ has the instance $P$, by a
+substitution $\zeta_k$ that is unique on the variables of $m_k$; these
+occur at incomparable addresses of the terms of $P$, so there are at
+most $\lambda$ of them, and $\zeta_k$ sends them to subterms of $P$. Give
+each variable of the messages a value among the $q$ subterms of $P$,
+independently and uniformly. The event that the values agree with
+$\zeta_k$ has the probability at least $q^{-\lambda}$, and, for slots in
+conflict, the two events are disjoint, as values that agree with both
+solve the equations with $F_1$ at both slots. So at most $q^\lambda$
+slots are pairwise in conflict, and $H \le q^\lambda$, by (e). With (f),
+$U(\beta) \le (1 + q^\lambda r)\, V(\beta)$, which proves (3), as
+domination gives $u \sqsubseteq v$. If $G_A = (y, y)$, a rectangular
+$F_1 = (\gamma, \gamma)$ has $\gamma$ ground.
+
+\emph{(h) Counting hubs with $D_t$.} Let now $G_A = (y, y)$, $F_1 =
+(\gamma, \gamma)$ and $F_2 = (t, t)$ with $t$ linear; the messages are
+terms. First, $D_t$ is not empty: otherwise $\gamma$ is an instance of
+$t$, and (4) at the ground pair of $F_1^\sharp$, with new symbols, gives
+$f_1 + f_2 \le w_A$, by Lemma~\ref{focus:fresh}(1), as $G_A$ is the only
+flow of $N(v)$ above $F_1$. Second, if $m$ and $t$ have a common
+instance, $m[\psi] = \gamma$, and $m[\psi_Z]$ and $t$ have none, where
+$\psi_Z$ is $\psi$ on a set $Z$ of variables of $m$, then some $z \in Z$
+occurs in $m$ at an address $p \in D_t$. Indeed, by
+Lemma~\ref{focus:linear-meet}, $m$ and $t$ clash nowhere, and the other
+variables of $m[\psi_Z]$ have the same addresses as in $m$; so
+$m[\psi_Z]$ and $t$ clash at an address inside some $z[\psi] =
+\gamma|_p$, with $z \in Z$ at the address $p$ of $m$, which is then an
+address of $t$, and the ground $\gamma|_p$ and the linear $t|_p$ clash, so
+that $\gamma|_p$ is not an instance of $t|_p$, by the same lemma.
+
+Third, each hub has a \emph{link at $D_t$}. Let $\{c\}$ be the base of a
+hub $J$. Then $c \in J$, and some member of $\mathcal J$ omits $c$, as
+otherwise $c \in \mathrm{Cl}(\emptyset)$ and $\{c\}$ would not be a
+minimal base; so the cycle works with $F_1$ at $c$ and with $F_2$ at $c$,
+$G_A$ elsewhere. Let $\sigma_0$ be an idempotent principal unifier of the
+equations of the cycle without the slot $c$, and $O$ and $I$ the two
+arguments that $c$ meets, under $\sigma_0$; their links are the
+variables of both. With $G_A$ at $c$ as well, $m_c = O[\mu] = I[\mu]$ for
+an idempotent principal unifier $\mu$ of $O \eqd I$. As $F_1$ at $c$
+works, $m_c[\psi] = \gamma$ for some $\psi$. Let $Q$ be $(O, I)$, in the
+order of the arguments of $c$, with each link $z$ replaced by the ground
+term $z[\mu][\psi]$: a rectangle with which $F_1$ has a common instance.
+If $F_2$ had one, then, as in (a), $G_B$ would have one, by a substitution
+that, with the links set as above, would make the cycle work with $G_B$
+at $c$ and $G_A$ elsewhere. So $F_2$ has none. As $O \eqd t[\rho]$ and $I
+\eqd t[\rho]$ imply $O \eqd I$, this says that $m_c$ and $t$, which have a
+common instance as $F_2$ at $c$ works, have none once each variable of
+the terms $z[\mu]$, for the links $z$, is set by $\psi$, these terms being
+set to the ground terms $z[\mu][\psi]$. The variables of the $z[\mu]$
+occur in $m_c$, so, by the second point, one of them, $z_c$, occurs in
+$m_c$ at an address $p_c \in D_t$.
+
+Fourth, the variable $z_c$ occurs in every message. Let $k \ne c$.
+Removing the slot $k$ from the cycle without $c$ leaves two parts without
+common variables, one meeting $I$ and the other $O$, with idempotent
+principal unifiers $\lambda_1$ and $\lambda_2$; we may take $\sigma_0$ to
+be $\lambda_1 \cup \lambda_2$ followed by an idempotent principal unifier
+$\mu_k$ of the equation of the slot $k$, which moves and introduces only
+variables of that equation. A link $z$ occurs in $v[\mu_k]$ and in
+$v'[\mu_k]$ for a variable $v$ of the first part and a variable $v'$ of
+the second; as $v \ne v'$, $\mu_k$ moves one of them, which then occurs
+in the equation of $k$, and $z$ occurs in the common value of the two
+arguments of $k$ under $\sigma_0$. Applying $\mu$, the variables of
+$z[\mu]$, and so $z_c$, occur in $m_k$.
+
+Last, let $c_1, \dots, c_H$, with $H \ge 2$, be the bases of the hubs
+$J_1, \dots, J_H$. By (e) they are pairwise in conflict, so $J_i$ holds
+$F_1$ at $c_i$ and $F_2$ at every $c_j$ with $j \ne i$. If $(z_{c_i},
+p_{c_i}) = (z_{c_j}, p_{c_j}) = (z, p)$ for some $i \ne j$, then in the
+filling of $J_i$, $F_1$ at $c_i$ sets $z$ to $\gamma|_p$, and $F_2$ at
+$c_j$ asks it to be an instance of $t|_p$, against $p \in D_t$. So $i
+\mapsto (z_{c_i}, p_{c_i})$ is one to one into the pairs of a variable of
+$m_{c_1}$ and an element of $D_t$. As $m_{c_1}$ has the instance
+$\gamma$, its variables occur at incomparable addresses of $\gamma$, so
+there are at most $\lambda$ of them, and $H \le \lambda\, |D_t|$, which
+also holds for $H \le 1$. With (f), this proves (4).
+
+\paragraph{Theorem~\ref{focus:overloaded}(5).}
+Let $t := (\sy d, z)$, $F_1 := (\gamma_n, \gamma_n)$, $F_2 := (t, t)$,
+$G_A := (y, y)$ and $G_B := (\gamma_n, \gamma'_n)$. These flows are
+distinct and have finite weights, so $N(u) = u$ and $N(v) = v$. The flows
+$F_1$ and $F_2$ are instances of $G_A$; $F_1$ is not an instance of the
+ground $G_B$, as $\sy c \ne \sy e$, nor is $F_2$, which is not ground;
+$F_1$ is ground, so rectangular, and $F_2$ and $G_A$ are not. Condition
+(4): let $(t_1, t_2)$ be a rectangle. If one of $F_1$ and $F_2$ has a
+common instance with it, so has $G_A$, and $f_1, w_A \le w_A$. If both
+have, then $t_1$ and $t_2$ unify with $\gamma_n$ and with $t$, so each is
+a variable or a pair whose first term is a variable, and whose second
+term unifies with $D_n$; then $t_2$ unifies with $\gamma'_n$, and $G_B$,
+ground, has a common instance with the rectangle; so $v$ weighs $w_A +
+w_B \ge w_A + f_1$ on it. Condition (2) fails, by
+Theorem~\ref{focus:patterns}(2): the pattern $(z, z)$ has a common
+instance with $F_1$, $F_2$ and $G_A$, and none with $G_B$, as $\gamma_n
+\ne \gamma'_n$; so $u$ weighs $f_1 + w_A$ on it and $v$ weighs $w_A$. So
+$u$ and $v$ are an overloaded pair in its second case.
+
+Upper bound. Here $D_t = \{\varepsilon, 1\}$: $\gamma_n$ and $t$ differ at
+the address $1$, and $D_n$ is an instance of $z$. By (h), each hub has a
+link $z_c$ at $p_c \in \{\varepsilon, 1\}$. If some $p_{c_i} =
+\varepsilon$ and $H \ge 2$, then $m_{c_i} = z_{c_i}$, and every $z_{c_j}$
+occurs in it, so equals $z_{c_i}$, at the address $p_{c_j} \in
+\{\varepsilon, 1\}$ of $m_{c_j}$; in the filling of $J_i$, $F_1$ at $c_i$
+sets $z_{c_i}$ to $\gamma_n$, and $F_2$ at $c_j$ asks the term at the
+address $\varepsilon$ or $1$ of $m_{c_j}$ to unify with $t$ or with $\sy
+d$, which fails. Otherwise every $p_{c_i}$ is $1$, and the $z_{c_i}$ are
+distinct. Fix $j$, and $i \ne j$. In the filling of $J_i$, $F_1$ at $c_i$
+sets $z_{c_i}$ to $\sy c$, so $F_2$ at $c_j$ excludes it from the
+addresses $\varepsilon$ and $1$ of $m_{c_j}$; in the filling of $J_j$,
+$F_2$ at $c_i$ sets $z_{c_i}$ to $\sy d$, and $F_1$ at $c_j$ sets it to
+the subterm of $\gamma_n$ at its address in $m_{c_j}$. So $z_{c_i}$
+occurs in $m_{c_j}$ at an address of a copy of $\sy d$ in $D_n$, and
+distinct $i$ give distinct addresses. As $D_n$ has $n - 1$ copies of $\sy
+d$, $H \le n$, and (f), with $r \le s$, gives $U(\beta) \le (1 + n r)\,
+V(\beta)$.
+
+Lower bound. For $k \in \{0, \dots, n - 1\}$ let $M_k := (z_k, (z_{k_1},
+(z_{k_2}, \dots, z_{k_{n-1}})))$, where $k_1 < \dots < k_{n-1}$ are the
+other indices, and let $x$ be the sum, with the weight $\lambda$, of the
+clauses $X_k := [\sy b^-(M_{k-1}), \sy a^+(M_k)]$, indices modulo $n$,
+whose two literals share the variables $z_0, \dots, z_{n-1}$. Let $S$ be
+the skeleton with one instance of each $X_k$ and the slot $k$ joining
+$\sy a^+(M_k)$ in $X_k$ to $\sy b^-(M_k)$ in $X_{k+1}$. By the remark
+above, $\Phi_x(v) < \infty$ for small $\lambda$. With $G_A$ everywhere,
+all the copies of the variables are identified, and the message of $k$
+is $M_k$. So $F_1$ at $k$ sets $z_k$ to $\sy c$ and the other variables
+to $\sy d$, and $F_2$ at $k$ sets $z_k$ to $\sy d$: $\mathcal J$ consists
+of $\emptyset$ and the singletons. With $G_B$ at $k$, the copy of $z_k$ in
+$X_k$ is $\sy c$ and that in $X_{k+1}$ is $\sy e$, while the other
+variables of both copies are $\sy d$. If $G_B$ is in one slot only, the
+other slots identify the two copies, and $\sy c \ne \sy e$; if it is in
+several, and $k'$ is the next slot after $k$ with $G_B$, the slots
+between them identify the copies of the variables in $X_{k+1}$ and in
+$X_{k'}$, and $G_B$ at $k'$ sets $z_k$ to $\sy d$ in $X_{k'}$, against
+$\sy e$. So
+$\mathcal V = \{\emptyset\}$, and $\#_u(S)/\#_v(S) = U'/V' = 1 + n r$.
 
 \paragraph{Scaled tests.}
 We prove Proposition~\ref{focus:scaled}. A skeleton $S$ of $x$ with $N_S
@@ -1379,6 +1811,591 @@ for $L_z$ and $E_L$ against $L_{\sy c}$ and $L_{\sy d}$; as all the flows
 have the weight $1$, the weight of $v$ on every rectangle is at least that
 of $u$.
 
+\paragraph{Theorem~\ref{focus:diagonal}(1): free slots and their sides.}
+Let $u$ and $v$ be as in (1). Condition (4): let $(t, t')$ be a
+rectangle. If $F_i$ has a common instance with it, so has $G_A$, of which
+$F_i$ is an instance. Let both have one, and say that the left term of
+$F_2$ is an instance of $q$ and the right term of $F_1$ one of $q'$; the
+other case is symmetric. Then $t'$ has a common instance with the right
+term of $F_1$, and so with $q'$, and $t$ has one with $q$; as $q$ and
+$q'$ have no variable in common, nor have $t$ and $t'$, the two solutions
+combine, and $G_B$ has a common instance with $(t, t')$. So $\gw{u}(t,
+t')$ is $0$, $a$, $b$ or $a + b$, and $\gw{v}(t, t')$ is at least $0$,
+$g$, $g$ or $g + e$, in the same cases; and $a, b \le g$ and $a + b \le
+g + e$.
+
+For the counts, fix a skeleton $S$ of cycle rank $1$ of a test $x$ of $R$
+without plain terms with $\Phi_x(v) < \infty$, and flows $\beta$ in its
+bridges with $w(\beta) < \infty$, as in the paragraph ``one cycle''
+above, with $G := G_A$, the principal unifier $\sigma$ and the messages
+$m_k$ of the slots $k = 0, \dots, m - 1$ of the cycle; let $P_1$ and $P_2$
+be the profiles of $F_1$ and $F_2$ over $G_A$. We may assume $U(\beta) >
+0$; then the cycle works with $G_A$ everywhere, as $F_1$ and $F_2$ are
+instances of $G_A$, so that $\sigma$ exists. A slot $k$ is \emph{free}
+when the cycle works with $F_1$ at $k$ and $G_A$ elsewhere, and also with
+$F_2$ at $k$ and $G_A$ elsewhere. Let $N$ be the set of the free slots,
+and $n := |N|$. A filling by $N(u)$ that works still works with $G_A$ in
+all its slots but one; so a slot that is not free holds the same flow of
+$N(u)$, of weight at most $g$, in all the fillings by $N(u)$ that work.
+
+The slot $k$ meets the instance $k + 1$ either at $\sy b^-$, with the
+right term of its flow, or at $\sy a^+$, with the left term. Let $\tau(k)
+:= 1$ in the first case and $\tau(k) := 2$ in the second. So the term of
+$F_{\tau(k)}$ on the side of the instance $k + 1$ is an instance of the
+term of $G_B$ on that side, and the term of $F_{3 - \tau(k)}$ on the other
+side, which meets the instance $k$, is an instance of the term of $G_B$
+on that side. Let $w_k :=
+N(u)(F_{\tau(k)})$ and $\bar w_k := N(u)(F_{3 - \tau(k)})$, so that
+$\{w_k, \bar w_k\} = \{a, b\}$. For $k, l \in N$, possibly equal, say
+that $k$ \emph{blocks} $l$ when the equations $m_k \eqd
+P_{\tau(k)}[\rho]$ and $m_l \eqd P_{3 - \tau(l)}[\rho']$, for new
+renamings $\rho$ and $\rho'$, have no common solution; equations between
+lists are taken term by term.
+
+(i) In a filling by $N(u)$ that works, with $F_{i_k}$ in each slot $k$,
+the set $J := \{k \in N : i_k = \tau(k)\}$ is \emph{closed}: if $k \in J$
+blocks $l \in N$, then $l \in J$. Otherwise $l \ne k$, $i_l = 3 -
+\tau(l)$, and the filling solves $m_k \eqd P_{\tau(k)}[\rho_k]$ and $m_l
+\eqd P_{3 - \tau(l)}[\rho_l]$, by the paragraph ``one cycle''. As $J$
+determines the filling,
+\begin{leftdisplay}
+U(\beta) \le g^{m - n}\, U_N, \qquad U_N := \sum_{J \text{ closed}}
+  \prod_{k \in J} w_k \prod_{k \in N \setminus J} \bar w_k.
+\end{leftdisplay}
+
+(ii) Let $L$ be the set of the slots $s \in N$ such that the cycle does
+not work with $G_B$ at $s$ and $G_A$ elsewhere, and let $\mathcal A$ be
+the family of the sets $T \subseteq N$ that are empty, or a singleton
+$\{s\}$ with $s \notin L$, or have at least two elements, no two of which
+block one another. We show that the cycle works with $G_B$ on each $T \in
+\mathcal A$ and $G_A$ elsewhere, so that
+\begin{leftdisplay}
+V(\beta) \ge g^{m - n}\, V_N, \qquad V_N := \sum_{T \in \mathcal A}
+  e^{|T|}\, g^{n - |T|}.
+\end{leftdisplay}
+For $T = \emptyset$ this holds as $\sigma$ exists, and for a singleton
+by the definition of $L$. Let $|T| \ge 2$. Without the
+slots of $T$, the cycle falls into \emph{arcs}: for two slots $s \ne s'$
+of $T$ that follow one another on the cycle, the instances $s + 1, \dots,
+s'$, the slots of the cycle between them, and the parts of $S$ that hang
+from these instances. Two arcs have no variable in common, nor have the
+two terms of an instance of $G_B$, as $G_B$ is rectangular. So, with $G_B$
+on $T$, the equations fall into one system for each arc: its own
+equations, with $G_A$ in its slots of the cycle and $\beta$ in its
+bridges, the equation between the argument of the instance $s + 1$ that
+the slot $s$ meets and the term of $G_B$ on that side, and the equation
+between the argument of the instance $s'$ that the slot $s'$ meets and
+the term of $G_B$ on that side. As $s$ does not block $s'$, and as
+$\sigma$ is principal, some solution $\theta$ of the equations of the
+cycle with $G_A$ everywhere sends the list of the variables of the
+instance of $G_A$ in the slot $s$ to an instance of $P_{\tau(s)}$, and
+that in the slot $s'$ to an instance of $P_{3 - \tau(s')}$; so it sends
+the instance of $G_A$ in the slot $s$ to an instance of $F_{\tau(s)}$, and
+that in the slot $s'$ to an instance of $F_{3 - \tau(s')}$. It solves the
+equations of the arc. It makes the argument of the instance $s + 1$ that
+the slot $s$ meets equal to the term on that side of the instance of
+$G_A$ in the slot $s$, and so an instance of the term of $F_{\tau(s)}$
+on that side, and of the term of $G_B$ there; likewise, the argument of
+the instance $s'$ that the slot $s'$ meets becomes an instance of the term
+of $F_{3 - \tau(s')}$ on that side, and of the term of $G_B$ there. The
+instances of $G_B$ have new variables, so $\theta$ extends to a solution
+of the system of the arc; and the solutions of the systems of the arcs
+combine.
+
+(iii) Every slot of $L$ blocks itself: otherwise, the argument of (ii),
+with the one arc of the instances $s + 1, \dots, s$, shows that the cycle
+works with $G_B$ at $s$.
+
+\paragraph{Theorem~\ref{focus:diagonal}: closed sets.}
+It remains to compare $U_N$ and $V_N$, which depend only on the relation
+``blocks'' on $N$, on $L$, whose elements block themselves, and on the
+weights. Say that $k$ \emph{reaches} $l$ when there are $k = k_0, k_1,
+\dots, k_j = l$, with $j \ge 0$, each of which blocks the next. The
+\emph{classes} are those of the slots that reach one another; a class is
+\emph{stuck} when it lies inside $L$. Choose a representative in each
+class, outside $L$ when the class is not stuck; let $r$ be the number of
+the stuck classes and $Q$ the set of their representatives, and let
+\begin{leftdisplay}
+I(x) := \sum_T x^{|T|}\, g^{r - |T|},
+\end{leftdisplay}
+over the sets $T \subseteq Q$ no two elements of which block one another.
+With $x_0 := a + b - g = g\xi$, we show that
+\begin{leftdisplay}
+U_N \le \max(1, \Gamma)\, V_N, \qquad \Gamma := \frac{I(x_0)}{I(e) - r\,
+  e\, g^{r-1}}.
+\end{leftdisplay}
+
+For a family $\mathcal G$ of subsets of a finite set $N'$ and numbers $p =
+(p_k)_{k \in N'}$ in $[0, 1]$, let $\mathrm P_p(\mathcal G) := \sum_{J \in
+\mathcal G} \prod_{k \in J} p_k \prod_{k \in N' \setminus J} (1 - p_k)$,
+and write $\mathrm P_\beta$ when all the $p_k$ are $\beta$. Let
+$\mathcal U_{N'}$ be the family of the closed subsets of $N'$, for the
+relation restricted to $N'$, and $\mathcal A_{N'}$ the family of the sets
+of the representatives of classes inside $N'$ no two of which reach one
+another.
+
+(a) Let $\beta' \in (0, \frac12]$ and $p_k \in [\beta', 1 - \beta']$ for
+all $k$. Then $\mathrm P_p(\mathcal U_N) \le \mathrm P_{\beta'}(\mathcal
+A_N)$. By induction on the number of classes; with none, both sides are
+$1$. Otherwise let $X$ be a class that reaches no other class, $x :=
+|X|$, and $D$ the set of the slots that reach $X$. In $N \setminus X$
+and in $N \setminus D$, a slot reaches another exactly when it does in
+$N$, as a chain that enters $X$ stays in $X$, and a chain that enters $D$
+starts in $D$; so the classes there are classes of $N$.
+A closed set contains every slot that its elements reach. So a closed set
+$J$ either contains $X$, and then $J \setminus X$ is closed
+in $N \setminus X$, or misses $X$, and then it misses $D$ and is closed in
+$N \setminus D$; and conversely, as the slots of $X$ block only slots of
+$X$, and a slot outside $D$ blocks no slot of $D$. Likewise a set of
+$\mathcal A_N$ either contains the representative of $X$, and then the
+rest is in $\mathcal A_{N \setminus D}$, or does not, and then it is in
+$\mathcal A_{N \setminus X}$; and conversely, as no slot outside $D$
+reaches $X$, and $X$ reaches no slot outside $X$. So, with $A := \mathrm P_p(\mathcal U_{N
+\setminus X})$, $B := \prod_{k \in D \setminus X} (1 - p_k)\, \mathrm
+P_p(\mathcal U_{N \setminus D})$, $A_2 := \mathrm P_{\beta'}(\mathcal
+A_{N \setminus X})$ and $B_2 := (1 - \beta')^{|D| - x}\, \mathrm
+P_{\beta'}(\mathcal A_{N \setminus D})$,
+\begin{leftdisplay}
+\mathrm P_p(\mathcal U_N) &= \Pi_1\, A + \Pi_0\, B, \qquad \Pi_1 :=
+  \prod_{k \in X} p_k, \quad \Pi_0 := \prod_{k \in X} (1 - p_k),\\
+\mathrm P_{\beta'}(\mathcal A_N) &= (1 - \beta')^x A_2 + \delta\, B_2,
+  \qquad \delta := \beta' (1 - \beta')^{x-1}.
+\end{leftdisplay}
+By induction, $A \le A_2$ and $B \le B_2$, as $1 - p_k \le 1 - \beta'$;
+and $B \le A$, as $B$ is the part of $A$ from the closed sets that miss
+$D \setminus X$. Hence $\Pi_1 A + \Pi_0 B \le \Pi_1 A + \delta B + \max(0,
+\Pi_0 - \delta)\, A$, which is at most the right-hand side if $\Pi_1 +
+\max(0, \Pi_0 - \delta) \le (1 - \beta')^x$. As $\Pi_1 \le (1 -
+\beta')^x$, it remains that $\Pi_1 + \Pi_0 \le (1 - \beta')^x + \delta =
+(1 - \beta')^{x-1}$. For $x = 1$ this is an equality. For $x \ge 2$, the
+left-hand side is affine in each $p_k$, so it is largest when each $p_k$
+is $\beta'$ or $1 - \beta'$; with $i$ of them equal to $1 - \beta'$ and
+$\varrho := (1 - \beta')/\beta' \ge 1$, it is $\beta'^x (\varrho^i +
+\varrho^{x-i}) \le \beta'^x (1 + \varrho^x)$, as $(\varrho^i - 1)
+(\varrho^{x-i} - 1) \ge 0$, and $\beta'^x + (1 - \beta')^x \le (1 -
+\beta')^{x-1}$ amounts to $\beta'^{x-1} \le (1 - \beta')^{x-1}$.
+
+(b) If a family $\mathcal D$ of subsets of $N$ contains the subsets of
+its sets, and $0 < \beta \le \beta'$, then $\mathrm P_{\beta'}(\mathcal D)
+\le \mathrm P_\beta(\mathcal D)$: keeping each element of a set $T$ with
+the probability $\beta/\beta'$,
+\begin{leftdisplay}
+\mathrm P_\beta(\mathcal D) = \sum_{T \subseteq N} \mathrm
+  P_{\beta'}(\{T\}) \sum_{J \subseteq T,\, J \in \mathcal D}
+  \Bigl(\frac{\beta}{\beta'}\Bigr)^{|J|} \Bigl(1 -
+  \frac{\beta}{\beta'}\Bigr)^{|T| - |J|},
+\end{leftdisplay}
+and the inner sum is $1$ for $T \in \mathcal D$, and at least $0$
+otherwise.
+
+(c) Let $p_k := w_k/(a + b)$, $\beta' := \min(a, b)/(a + b)$ and $\beta
+:= x_0/(a + b)$, so that $\beta \le \beta'$, as $\max(a, b) \le g$. Then
+$U_N = (a + b)^n\, \mathrm P_p(\mathcal U_N)$, and $(a + b)^n\, \mathrm
+P_\beta(\{T\}) = x_0^{|T|}\, g^{n - |T|}$. Let $\mathcal D$ consist of the
+subsets of the sets of $\mathcal A_N$ and of the subsets of $Q$ no two
+elements of which block one another; no two elements of a set of
+$\mathcal D$ block one another, as two classes that do not reach one
+another do not block one another. With $\mathrm N_{\mathcal G}(x) :=
+\sum_{T \in \mathcal G} x^{|T|} g^{n - |T|}$, (a) and (b) give $U_N \le
+\mathrm N_{\mathcal D}(x_0)$. The sets of $\mathcal D$ outside $\mathcal
+A$ are the singletons $\{s\}$ with $s \in L$, which are those of the
+elements of $Q$, as a representative lies in $L$ only if its class is
+stuck; so $V_N \ge \mathrm N_{\mathcal D}(e) - r\, e\, g^{n-1}$. The
+subsets of $Q$ in $\mathcal D$ are the sets counted by $I$; with
+$\mathcal D'$ the other sets of $\mathcal D$, $\mathrm N_{\mathcal D}(x) =
+g^{n-r} I(x) + \mathrm N_{\mathcal D'}(x)$. As $x_0 \le e$,
+\begin{leftdisplay}
+U_N \le g^{n-r} I(x_0) + \mathrm N_{\mathcal D'}(x_0), \qquad V_N \ge
+  g^{n-r} \bigl(I(e) - r\, e\, g^{r-1}\bigr) + \mathrm N_{\mathcal
+  D'}(x_0),
+\end{leftdisplay}
+and $I(e) - r\, e\, g^{r-1} \ge g^r > 0$, as it is the sum over the sets
+$T$ with $|T| \ne 1$. So $U_N \le \max(1, \Gamma)\, V_N$.
+
+(d) Bounds on $\Gamma$. Let $\tilde I := I(x_0)/g^r = \sum_T
+\xi^{|T|}$. As $I(x) - r\, x\, g^{r-1}$ is the sum over the sets $T$ with
+$|T| \ne 1$, it does not decrease in $x$, and $\Gamma \le I(x_0)/(I(x_0)
+- r x_0 g^{r-1}) = 1/(1 - r\xi/\tilde I)$. As $\tilde I \ge 1 + r\xi$,
+from the empty set and the singletons, $\Gamma \le 1 + r\xi$. Let
+$\omega$ be the largest number of elements of $Q$ that pairwise block one
+another, in one order or the other, and let $r > 2\omega$. By Tur\'an's
+theorem, at most $(1 - 1/\omega)\, r^2/2$ pairs of elements of $Q$ block
+one another, so at least $r^2/(2\omega) - r/2 \ge r^2/(4\omega)$ pairs do
+not, and $\tilde I \ge 1 + t + t^2/(4\omega)$ with $t := r\xi$. As $1/t +
+t/(4\omega) \ge 1/\sqrt\omega$, $r\xi/\tilde I \le \sqrt\omega/(1 +
+\sqrt\omega)$, and $\Gamma \le 1 + \sqrt\omega$. With $\Gamma \le 1 +
+r\xi$ for $r \le 2\omega$, $\Gamma \le \max(1 + 2\omega\xi, 1 +
+\sqrt\omega)$, and $\Gamma = 1$ when $r = 0$. If no two elements of $Q$
+block one another, $I(x) = (g + x)^r$, and $\Gamma = (a + b)^r/((g +
+e)^r - r\, e\, g^{r-1})$.
+
+(e) Part (1). If $S$ has $m_S$ slots, then $r \le n \le m \le m_S$, so
+(i), (ii), (c) and (d) give $U(\beta) \le (1 + m_S \xi)\, V(\beta)$ for
+every $\beta$, and the paragraph ``one cycle'' gives $\#_u(S) \le (1 +
+m_S \xi)\, \#_v(S)$, for every skeleton $S$ of cycle rank at most $1$. The last claim of (1) follows as in the proof of
+Proposition~\ref{focus:linear-bound}(2), with $\xi$ in the place of
+$f_1/w_A$.
+
+\paragraph{Theorem~\ref{focus:diagonal}(2).}
+By the last paragraph it is enough to show that $\omega \le \mathrm
+N(M')$, as domination gives $u \sqsubseteq v$. Call a \emph{family} a quadruple $f = (i, \kappa, j, \kappa')$ of
+$i, j \in \{1, 2\}$, an address $\kappa$ of $P_i$ and an address
+$\kappa'$ of $P_j$ (of one of their terms) such that $P_i|_\kappa$ and
+$P_j|_{\kappa'}$, renamed apart, have no common instance; there are $M'$
+families. Say that $f$ \emph{links} $k$ to $l$, for $k, l \in N$, when $(i,
+j) = (\tau(k), 3 - \tau(l))$ and $m_k|_\kappa$ and $m_l|_{\kappa'}$ are one
+variable $z$. Then $k$ blocks $l$ exactly when some family links $k$ to
+$l$. If $f$ does, a common solution of $m_k \eqd P_{\tau(k)}[\rho]$ and
+$m_l \eqd P_{3 - \tau(l)}[\rho']$ would send $z$ to a common instance of
+$P_i|_\kappa[\rho]$ and $P_j|_{\kappa'}[\rho']$. Conversely, read the
+lists $(m_k, m_l)$ and $(P_{\tau(k)}[\rho], P_{3 - \tau(l)}[\rho'])$ as
+tuples; the second is linear, and they have no common instance. As $k$ and
+$l$ are free, $m_k$ and $P_{\tau(k)}[\rho]$ have one, and so have $m_l$
+and $P_{3 - \tau(l)}[\rho']$. So, by Lemma~\ref{focus:linear-meet}, the
+two tuples clash nowhere, and two addresses of a variable $z$ in $m_k$,
+or two in $m_l$, never carry clashing subterms of the second tuple; as
+the tuples have no common instance, the same lemma gives a variable $z$
+at an address $\kappa$ in $m_k$ and an address $\kappa'$ in $m_l$, of
+$P_{\tau(k)}$ and of $P_{3 - \tau(l)}$, at which these subterms clash, so
+that they have no common instance, and $(\tau(k), \kappa, 3 - \tau(l),
+\kappa')$ is a family that links $k$ to $l$.
+
+Let $K \subseteq Q$ be a set of elements that pairwise block one another.
+They lie in distinct classes, so no two of them reach one another in both
+orders; as reaching is transitive, they can be numbered $k_1, \dots, k_t$
+so that $k_i$ blocks $k_{i'}$ exactly when $i \le i'$. For a set $\mathfrak
+F$ of families, call $K$ an \emph{$\mathfrak F$-clique} when each pair
+$k_i, k_{i'}$ with $i < i'$ is linked, from $k_i$ to $k_{i'}$, by a family
+of $\mathfrak F$. We show that an $\mathfrak F$-clique has at most $\mathrm
+N(|\mathfrak F|)$ elements, by induction on $|\mathfrak F|$; for $\mathfrak
+F = \emptyset$ it has at most one. Otherwise, choose for each $i \ge 2$ a
+family $f_i \in \mathfrak F$ that links $k_1$ to $k_i$, and let $C_f$ be
+the set of the $k_i$ with $f_i = f$. Fix $f = (i_0, \kappa, j_0, \kappa')$
+with $C_f$ not empty, let $b_0$ be the first element of $C_f$ and $z :=
+m_{k_1}|_\kappa$; every $b \in C_f$ has $\tau(b) = 3 - j_0$ and
+$m_b|_{\kappa'} = z$. If $f$ linked two elements $b$ and $b'$ of $C_f
+\setminus \{b_0\}$, from $b$ to $b'$, then $\tau(b) = i_0$ and
+$m_b|_\kappa = m_{b'}|_{\kappa'} = z = m_{b_0}|_{\kappa'}$, so $f$ would
+link $b$ to $b_0$, and $b$ would block $b_0$, which comes before it: $b$
+and $b_0$ would reach one another. So $C_f \setminus \{b_0\}$ is an
+$(\mathfrak F \setminus \{f\})$-clique, $|C_f| \le 1 + \mathrm
+N(|\mathfrak F| - 1)$, and $|K| \le 1 + |\mathfrak F|\, (1 + \mathrm
+N(|\mathfrak F| - 1)) = \mathrm N(|\mathfrak F|)$. With all the families,
+$\omega \le \mathrm N(M')$. If the cycle passes all its slots in one
+direction, $\tau$ is constant, and only the $M(P_1, P_2)$ families with
+$(i, j) = (\tau, 3 - \tau)$ can link two slots; so $\omega \le \mathrm
+N(M(P_1, P_2))$, as $M(P_2, P_1) = M(P_1, P_2)$.
+
+\paragraph{Theorem~\ref{focus:diagonal}(3).}
+Write $C[t_1, t_2]$ for $C[h_1 := t_1, h_2 := t_2]$. As $s_2$ is an
+instance of $s_2[\rho]$ and $s_1$ of $s_1[\rho']$, part (1) applies, and
+gives (4). Condition (2) fails, by Theorem~\ref{focus:patterns}(2): with a
+new variable $z$, the pattern $(C[z, z], C[z, z])$ has a common instance
+with $F_1$, $F_2$ and $G_A$, and none with $G_B$, which would ask $z$ to
+be $\sy d$ and $\sy c$; so $u$ weighs $a + b$ on it and $v$ weighs $g$.
+Neither $F_i$ is an instance of $G_B$, as $s_1$ has a variable where
+$s_2$ has $\sy d$, and $s_2$ one where $s_1$ has $\sy c$; and $F_1$,
+$F_2$ and $G_A$ are not rectangular. So the points are an overloaded pair
+in its third case, and Theorem~\ref{focus:overloaded}(1) bounds the least
+constant from below by $(a + b)/g$. The least constant is at most the
+skeleton constant.
+
+\emph{Shapes.} Fix a cycle and $\beta$ as in the paragraph ``one cycle''.
+The \emph{shape equations} of a slot say that the two arguments that it
+meets are instances of $C$, with new variables. They hold whenever the
+slot holds $F_1$, $F_2$ or $G_B$, whose terms are instances of $C$; so
+adding those of all the slots of the cycle keeps $U(\beta)$, and can only
+lower $V(\beta)$, to a value $V^\flat(\beta)$, and it is enough to bound
+$U(\beta)$ by a multiple of $V^\flat(\beta)$. From here on, the shape
+equations are part of the equations of the cycle, in particular in the
+definitions of the free slots, of $L$ and of $\mathcal A$. Let
+$\sigma^\flat$ be a principal unifier of the equations of the cycle with
+$G_A$ everywhere; the message of the slot $k$ is then $C[L_k, L'_k]$, with
+other terms at the other variables of $C$, and we call $L_k$ and $L'_k$
+its \emph{letters}. As $C$ is linear and $s_i[\rho]$ has new variables,
+$F_1$ at $k$ adds exactly the equation $L_k \eqd \sy c$, and $F_2$ at $k$
+adds exactly $L'_k \eqd \sy d$; at a free slot, $L_k$ is $\sy c$ or a
+variable, and $L'_k$ is $\sy d$ or a variable. Here say that $k$ blocks
+$l$ when $L_k$ and $L'_l$ are one variable, and let $\tau(k) := 1$. A
+filling by $N(u)$ that works then puts $F_1$ into a closed set of free
+slots, as in (i). The cycle, with the shape equations, works with $G_B$ on
+each $T \in \mathcal A$, defined as in (ii) with these equations: let $|T|
+\ge 2$, and $\theta$ be a principal unifier of the equations of the cycle
+without the slots of $T$, with $\beta$ and the shape equations. The
+instance of $G_B$ at $s \in T$ asks, of the arguments that $s$ meets,
+that the letter at $h_1$ of the one met by $s_1[\rho']$ be $\sy c$, and
+the letter at $h_2$ of the one met by $s_2[\rho]$ be $\sy d$. So the
+system of an arc asks one letter of its first argument and one of its
+last to be $\sy c$ or $\sy d$. These letters are, under $\theta$,
+variables or the symbol asked, as $\sigma^\flat$ is an instance of
+$\theta$ and sends them to letters of free slots. So the system fails only
+if the two asked symbols differ and the two letters are one variable
+under $\theta$, hence under $\sigma^\flat$: either $L_s = L'_{s'}$ or
+$L'_s = L_{s'}$, where $s$ and $s'$ are the slots at the two ends of the
+arc, and then $s$ blocks $s'$ or $s'$ blocks $s$, which $T$ excludes for $s
+\ne s'$. With the one arc of $T = \{s\}$, this shows also that the slots
+of $L$ block themselves. So the last paragraph applies, with $w_k = a$ and
+$\bar w_k = b$.
+
+\emph{Loops.} For $s \in Q$, $L_s = L'_s =: z_s$, as $s$ blocks itself.
+If $s \ne s'$ in $Q$ and $s$ blocks $s'$, then $z_s = z_{s'}$, and $s'$
+blocks $s$ too, so that $s$ and $s'$ reach one another, which they do
+not. So no two elements of $Q$ block one another, and, by (d), the
+skeleton constant is at most $\max(1, \Lambda_r)$, where $\Lambda_r :=
+(a + b)^r/((g + e)^r - r\, e\, g^{r-1})$ and $\Lambda_0 := 1$. As
+$\Lambda_1 = (a + b)/g > 1$, and $\Lambda_r$ tends to $0$ if $a + b < g
++ e$ and to $1$ if $a + b = g + e$, the maximum $K_{\mathrm{loop}}$ of
+the $\Lambda_r$ exists, and the skeleton constant is at most
+$K_{\mathrm{loop}}$.
+
+\emph{Without other variables.} Let $C$ have no variable besides $h_1$ and
+$h_2$; we show that $r \le 1$, so that the skeleton constant is at most
+$\Lambda_1 = (a + b)/g$, and then both constants are $(a + b)/g$. Let $s \in L$ and $l \in
+N$, $l \ne s$. Without the slots $s$ and $l$, the cycle falls into two
+arcs, from $s + 1$ to $l$ and from $l + 1$ to $s$; let $\theta'$ be a
+principal unifier of their equations, with $\beta$ and the shape
+equations. The two arguments that $l$ meets are, under $\theta'$,
+$C[x_1, y_1]$, in the first arc, and $C[x_2, y_2]$, in the second, as
+$C$ has no other variable; so $G_A$ at $l$ adds exactly $x_1 \eqd x_2$
+and $y_1 \eqd y_2$. As $\sigma^\flat$ is an instance of $\theta'$ and sends $x_1$ and $x_2$ to
+$L_l$, and $y_1$ and $y_2$ to $L'_l$, these four are variables or
+symbols. As $G_B$ fails at $s$ alone, the letter asked of the first
+argument of the first arc, a variable of that arc under $\theta'$,
+becomes, through these two equations, the letter asked of the last
+argument of the second arc, and so it is $x_1$ or $y_1$. Applying
+$\sigma^\flat$, $z_s$ is $L_l$ or $L'_l$. For $l \in L$, this gives $z_s
+= z_l$; so all the slots of $L$ block one another, and lie in one class.
+
+\emph{The other variables.} Let $C$ have a variable $y_0$ besides $h_1$
+and $h_2$. For $n \ge 1$ and $i$ modulo $n$, let $X_i := [\sy b^-(m_{i-1}),
+\sy a^+(m_i)]$, where $m_i$ is $C[p_i, p_i]$ with the tuple $(p_0, \dots,
+p_{n-1})$ at $y_0$, or $p_0$ if $n = 1$. On the cycle of $X_0, \dots,
+X_{n-1}$, each slot $i$ joins the instance of $X_i$ to that of $X_{i+1}$.
+$G_A$ at $i$ identifies the variables of the two instances; so do $F_1$
+and $F_2$, through the variable $y_0$ of $s_i$, and they ask $p_i$ to be
+$\sy c$, or $\sy d$. So all the $2^n$ fillings by $N(u)$ work, and $U =
+(a + b)^n$. $G_B$ at $i$ asks $p_i$ to be $\sy d$ in the instance of
+$X_i$ and $\sy c$ in that of $X_{i+1}$, and does not identify them. With
+$G_B$ in one slot only, the other slots identify all the instances, and
+the cycle fails; with $G_B$ on a set $T$ of at least two slots, the arc
+from $s + 1$ to $s'$ asks $p_s$ to be $\sy c$ and $p_{s'}$ to be $\sy d$,
+with $s \ne s'$, and works. So $V = (g + e)^n - n\, e\, g^{n-1}$, and the
+ratio is $\Lambda_n$. The test has finitely many clauses, each with one
+literal $\sy a^+$ and one literal $\sy b^-$, so, by the paragraph ``one
+cycle'', the skeleton constant is at least $\Lambda_n$, for every $n$.
+
+\paragraph{Theorem~\ref{focus:diagonal}(4).}
+Write $C[t]$ for $C[h := t]$, and $C'[t]$ for $C'[h' := t]$. The flows
+$F_1$ and $F_2$ clash at the address of $h$, and neither is an instance
+of $G_B$, which has $\sy g_1$ and $\sy g_2$ there; they are not
+rectangular, as a variable of $C$ other than $h$ occurs in both their
+terms; and $G_A$ is not rectangular either. Condition (2) fails, by
+Theorem~\ref{focus:patterns}(2): with a new variable $w$, the pattern
+$(C[w], C'[w])$ has a common instance with $F_1$, $F_2$ and $G_A$, and
+none with $G_B$. Condition (4): let a rectangle $(t, t')$ have a common
+instance with $F_1$ and with $F_2$, and let $\mu$ be a principal unifier
+of $t$ and $C$, which exists, as $C[\sy c_1]$ is an instance of $C$. Then
+$t$ has a common instance with $C[\sy c_i]$ exactly when $h[\mu]$ unifies
+with $\sy c_i$; as it does for $i = 1$ and $i = 2$, $h[\mu]$ is a
+variable, and $t$ has a common instance with $C[\sy g_1]$. Likewise $t'$
+has one with $C'[\sy g_2]$, and, as $G_B$ and the rectangle are
+rectangular, $G_B$ has one with $(t, t')$. The other cases of (4) are as
+in (1). So the points are an overloaded pair in its third case, and the
+least constant is at least $(a + b)/g$.
+
+For the counts, add the shape equations, now for $C$ with the one
+variable $h$, which hold whenever a slot holds $F_1$, $F_2$ or $G_B$, and
+call $\ell_k$ the term at the address of $h$ in the message of $k$; then
+$F_i$ at $k$ adds exactly $\ell_k \eqd \sy c_i$. If some $\ell_k$ is
+neither $\sy c_1$, nor $\sy c_2$, nor a variable, then $U(\beta) = 0$.
+Otherwise let $n_1$ and $n_2$ be the numbers of the slots with $\ell_k =
+\sy c_1$ and $\sy c_2$, and $n_z$ that of the slots with $\ell_k = z$, for
+each of the $\bar N$ variables $z$ that occur. A filling by $N(u)$ works
+exactly when it puts $F_i$ where $\ell_k = \sy c_i$, and one flow at all
+the slots of each variable $z$. So, with $\varrho := (a + b)/g \in (1,
+2]$, and as $a^j + b^j \le (a + b)\, g^{j-1}$,
+\begin{leftdisplay}
+U(\beta) = a^{n_1} b^{n_2} \prod_z \bigl(a^{n_z} + b^{n_z}\bigr) \le
+  g^m \varrho^{\bar N}.
+\end{leftdisplay}
+Let $T$ be a set of slots with variable letters, at most one for each
+variable. With $G_B$ on $T$, an arc asks the letter of its first argument
+to be one of $\sy g_1$ and $\sy g_2$, and that of its last argument to be
+one of them; under a principal unifier of the equations without the slots
+of $T$, these letters are variables, and the arc fails only if they are
+one variable, and then its two ends have the same letter, so that they
+are one slot, and $|T| = 1$. Adding over these sets, and taking off all
+the singletons, with $\varepsilon := e/g \ge \varrho - 1$,
+\begin{leftdisplay}
+V(\beta) &\ge g^m \Bigl(\prod_z (1 + n_z \varepsilon) - \varepsilon
+  \sum_z n_z\Bigr) \ge g^m \bigl((1 + \varepsilon)^{\bar N} - \bar N
+  \varepsilon\bigr)\\
+&\ge g^m \bigl(\varrho^{\bar N} - \bar N (\varrho - 1)\bigr),
+\end{leftdisplay}
+as the first expression does not decrease in each $n_z \ge 1$, and $(1
++ \varepsilon)^{\bar N} - \bar N \varepsilon$ does not decrease in
+$\varepsilon$. Last, $(1 + y)^{\bar N} \ge 2 \bar N y$ for $y \in [0,
+1]$: for $\bar N \le 2$ directly, and for $\bar N \ge 3$ because $1 +
+\bar N y + \binom{\bar N}{2} y^2 - 2\bar N y$ has the negative
+discriminant $\bar N (2 - \bar N)$. With $y := \varrho - 1$, $V(\beta)
+\ge g^m \varrho^{\bar N}/2 \ge U(\beta)/2$.
+
+\paragraph{Theorem~\ref{focus:diagonal}(5) and (6): words.}
+In (5) and (6), every clause of the tests below has one literal $\sy
+a^+$ and one literal $\sy b^-$, and they have no plain terms and no empty
+clause. By Lemma~\ref{focus:rerouting}, $\Phi_x(w) = \Phi_x(N(w))$ for a
+finite flat point $w$; and, as in the proof of
+Proposition~\ref{focus:tape}, the accepted interactions are cycles, and
+$\Phi_x(w)$ is the sum, over the words $(X_1, F_1) \cdots (X_n, F_n)$ of clauses of $x$
+and flows of $N(w)$ whose cycle has solvable equations, of the product of
+the weights $x(X_j)$ and $N(w)(F_j)$, divided by $n$. A \emph{run} of such
+a word is a maximal sequence of its instances joined by slots that hold
+$G_A$; when the word has a slot with $G_B$, its runs, each followed by
+its slot with $G_B$, make up the word, and, as $G_B$ is rectangular, two
+runs share no variable, so that the cycle works exactly when each run
+does, with the term of $G_B$ that meets its first instance and the term
+that meets its last.
+
+\paragraph{Theorem~\ref{focus:diagonal}(5).}
+The terms $q := (((\sy d, w_1), w_2), w_3)$ and $q' := (z, z)$ of $G_B$
+have no variable in common, $s_2$ is an instance of $q$, and $s_1$ one of
+$q'$; so (1) applies, and gives (4). Neither $F_i$ is an instance of
+$G_B$, as $(y, y)$ is not an instance of $q$, and $s_2$ not one of $(z,
+z)$; and $F_1$, $F_2$ and $G_A$ are not rectangular. Condition (2) fails,
+by Theorem~\ref{focus:patterns}(2): for a symbol $\sy c$ and $p := (w,
+(\sy c, w'))$, the pattern $(p, p)$ has a common instance with $F_1$,
+$F_2$ and $G_A$, and none with $G_B$, which would ask $w$ to be $((\sy d,
+w_1), w_2)$ and, through $(z, z)$, $(\sy c, w')$. So the points
+are an overloaded pair in its third case.
+
+For $r \ge 2$, let $\sy e_r$ be a new symbol, distinct for distinct $r$,
+and $\sy c \ne \sy d$ a symbol; in the variables $x_1, \dots, x_r$, let $Z
+:= (x_1, \dots, x_r)$ and, for $1 \le k \le r$, $A_k := (x_k, \dots, x_r,
+\sy e_r)$, $B_k$ the tuple of $r - k + 1$ symbols $\sy c$ and then $\sy
+e_r$, and $m_k := ((A_k, Z), (B_k, Z))$; let $m_0 := m_r$, and $X^r_k :=
+[\sy b^-(m_{k-1}), \sy a^+(m_k)]$ for $1 \le k \le r$.
+
+\emph{Step 1.} A slot that holds $G_A$, $F_1$ or $F_2$ and joins $\sy a^+(m_k)$ of
+an instance of $X^r_k$ to $\sy b^-(m_{l-1})$ of an instance of
+$X^{r'}_l$ asks $m_k$ and $m_{l-1}$ to be equal, as they both meet one
+term, $y$ or $s_i[\rho]$; as $B_k$ and $B_{l-1}$ are ground, $r' = r$ and
+$l = k + 1$, modulo $r$. Such a slot also identifies the variables of the
+two instances, through $Z$.
+
+\emph{Step 2.} $F_1$ at a slot that carries $m_k$ asks $A_k = B_k$, that is, $x_k =
+\dots = x_r = \sy c$, and $F_2$ asks $x_k = \sy d$. So, on the cycle $S_r$
+of $X^r_1, \dots, X^r_r$, the fillings by $N(u)$ that work are the $r +
+1$ thresholds, with $F_2$ at the slots that carry $m_1, \dots, m_i$ and
+$F_1$ at the others, for $0 \le i \le r$.
+
+\emph{Step 3.} By Step 1, a run lies in one family, and its instances follow one
+another. If it begins with an instance of $X^r_k$ and ends with one of
+$X^r_{k'}$, the term $(z, z)$ of $G_B$ before it asks $A_{k-1} =
+B_{k-1}$, that is, $x_{k-1} = \dots = x_r = \sy c$ for $k \ge 2$, and
+$x_r = \sy c$ for $k = 1$, and the term $q$ after it asks $x_{k'} = \sy
+d$. So the run works exactly when $k = 1$ and $k' \ne r$, or $k \ge 3$
+and $k' \le k - 2$.
+
+\emph{Step 4.} A run that works has length at most $j r - 1$, where $j$ is the
+number of its instances of $X^r_1$, which is at least $1$: beginning with
+$X^r_1$, its length is $(j - 1) r + k' \le jr - 1$; beginning with
+$X^r_k$ for $k \ge 3$, it ends before $X^r_{k-1}$, so it passes through
+$X^r_1$, and its length is $(r - k + 1) + (j - 1) r + k' \le jr - 1$.
+
+Let $t_r := 1/r^2$, $\nu_r := \max(1/g, 4 e r^4/g^2)$ and $\mu_r :=
+t_r/(\nu_r^{r-1} g^r)$, and let $x$ be the test with the clauses $X^r_1$
+of the weights $\mu_r$ and $X^r_k$, for $k \ge 2$, of the weights
+$\nu_r$, for all $r \ge 2$. The $r$ rotations of $S_r$, with the weight
+$\mu_r \nu_r^{r-1}$, and their $r + 1$ fillings of the weight
+$g^r$ give $\Phi_x(u) \ge \sum_r (r + 1)\, t_r = \infty$. By Step 1, the
+words of $v$ with $G_A$ alone are the rotations of the cycles of $X^r_1,
+\dots, X^r_r$ repeated $p$ times, which work, and they add
+$\sum_r \sum_p t_r^p/p = \sum_r -\log(1 - t_r) < \infty$. A run that works,
+with $j$ instances of $X^r_1$ and length $n \le jr - 1$, and with its slot
+of $G_B$, weighs $\mu_r^j \nu_r^{n - j} g^{n-1} e = t_r^j (g\nu_r)^{n -
+rj} e/g \le t_r^j\, e/(g^2 \nu_r)$, as $g\nu_r \ge 1$, and for each $j$ there are at
+most $r^2$ of them; so their total weight is
+\begin{leftdisplay}
+R \le \sum_{r \ge 2} \frac{r^2 e\, t_r}{g^2 \nu_r (1 - t_r)} \le
+  \sum_{r \ge 2} \frac{1}{4r^2} \cdot \frac{4}{3r^2} < \frac12.
+\end{leftdisplay}
+A word with $G_B$, rotated to begin with a run, is a sequence of runs that
+work, and each such sequence comes from at most $n$ rotations of a word of
+length $n$; so these words add at most $\sum_{m \ge 1} R^m < 1$. Hence
+$\Phi_x(v) < \infty = \Phi_x(u)$, and $u \not\sqsubseteq v$.
+
+Last, replace every flow $(t, t')$ by $((t, w), (t', w'))$, and every
+argument $\alpha$ of a literal of $x$ by $(\alpha, w_\alpha)$, with a new
+variable $w_\alpha$ for each literal. A link then asks $\alpha \eqd t$ and
+$w_\alpha \eqd w$, where $w_\alpha$ and $w$ occur nowhere else; so the
+interactions of the new test with the new points have solvable equations
+exactly when the old ones have, with the same weights and automorphisms,
+and the outcomes do not change.
+
+\paragraph{Theorem~\ref{focus:diagonal}(6).}
+In both families $s_1$ and $s_2$ are linear and clash at their first
+symbol, so $G_B$ has no common instance with the pattern $(y, y)$, which
+$F_1$, $F_2$ and $G_A$ have, and (2) fails, by
+Theorem~\ref{focus:patterns}(2); neither $F_i$ is an instance of $G_B$,
+and $F_1$, $F_2$ and $G_A$ are not rectangular; $G_B$ is rectangular,
+$s_2$ is an instance of $s_2[\rho]$ and $s_1$ one of $s_1[\rho']$, and the
+profiles $s_1$ and $s_2$ are linear. So the hypotheses of (2) hold, (1)
+gives (4), and the points are an overloaded pair in its third case.
+
+Let $\sy e_0, \dots, \sy e_{n-1}$ be distinct new symbols. We define
+terms $m_i$, for $i < n$, in variables that make up a tuple $Z$, and let
+$X_i := [\sy b^-(m_{i-1}), \sy a^+(m_i)]$, for $i$ modulo $n$; the last
+component of the tuple $m_i$ will be $(Z, \sy e_i)$. A slot that holds
+$G_A$, $F_1$ or $F_2$ makes the two arguments that it meets equal, as
+these flows have the form $(s, s)$; so, if it joins $\sy a^+(m_k)$ to
+$\sy b^-(m_{l-1})$, it asks $\sy e_k = \sy e_{l-1}$, so that $l = k + 1$,
+and it identifies the variables of the two instances, through $Z$.
+
+For the first family, in the variables $z_0, z_1, z_2$ and $\alpha$, let
+$Z := (z_0, z_1, z_2, \alpha)$ and, for $i \in \{0, 1, 2\}$, $m_i :=
+((z_i, h_i), (t_i, (Z, \sy e_i)))$, with $h_0 = h_1 := \alpha$ and $t_1 =
+t_2 := \alpha$, and with $h_2$ and $t_0$ new variables that occur once.
+Then $F_1$ at a slot that carries $m_k$ asks $z_k = h_k = \sy c$, and
+$F_2$ at a slot that carries $m_l$ asks $z_l = t_l = \sy d$. With one
+$Z$, the two demands are incompatible exactly when $k = l$ or $h_k = t_l
+= \alpha$, that is, when $k \le l$. For the second family, write $i_0,
+\dots, i_{B-1}$ for the binary digits of $i < n$, so that $i = \sum_b i_b
+2^b$; in the variables $z_i$, for $i < n$, and $\alpha_{b, j}$, for $b < B$
+and $j < 2^{B-b-1}$, let $Z$ be the tuple of all of them, and
+\begin{leftdisplay}
+m_i := (z_i, (h_{i,0}, t_{i,0}), \dots, (h_{i,B-1}, t_{i,B-1}), (Z, \sy
+  e_i)),
+\end{leftdisplay}
+where, with $j := \lfloor i/2^{b+1} \rfloor$, $h_{i,b} := \alpha_{b,j}$ and
+$t_{i,b}$ is a new variable that occurs once if $i_b = 0$, and the other
+way round if $i_b = 1$. Then $F_1$ at $m_k$ asks $z_k = \sy c$ and
+$h_{k,b} = \sy c$ for all $b$, and $F_2$ at $m_l$ asks $z_l = \sy d$ and
+$t_{l,b} = \sy d$ for all $b$. With one $Z$, they are incompatible
+exactly when $k = l$, or $h_{k,b} = t_{l,b}$ for some $b$, that is, $k_b =
+0$, $l_b = 1$ and $k$ and $l$ have the same digits above $b$: exactly when
+$k \le l$ again.
+
+So, on the cycle of $X_0, \dots, X_{n-1}$ repeated $p$ times, which has
+one $Z$, a filling by $N(u)$ works exactly when the slots with $F_1$ are
+those that carry $m_i, \dots, m_{n-1}$, for some $i \le n$: there are $n
++ 1$ of them. A run of a word of $v$, from an instance of $X_{k+1}$ to one
+of $X_l$, is asked by the term $s_1[\rho']$ of $G_B$ before it what $F_1$
+at $m_k$ asks, and by the term $s_2[\rho]$ after it what $F_2$ at $m_l$
+asks; so it works exactly when $l < k$. Then it passes through $X_0$, and
+with $j \ge 1$ instances of $X_0$ its length is $jn + l - k \le jn - 1$.
+
+Let $x := \mu\, X_0 + \nu \sum_{i=1}^{n-1} X_i$, with $\nu \ge 1$ and $t
+:= \mu \nu^{n-1} < 1$. The rotations of the cycles above give
+$\Phi_x(u) \ge \sum_p (n + 1)\, t^p/p = -(n + 1) \log(1 - t)$. The words of
+$v$ with $G_A$ alone add $-\log(1 - t)$, and, as above, those with $G_B$
+add at most $R/(1 - R)$, where the runs that work weigh $R \le n^2
+\sum_{j \ge 1} t^j/\nu$, as a run with $j$ instances of $X_0$ and the
+length at most $jn - 1$ weighs at most $\mu^j \nu^{jn - 1 - j} = t^j/\nu$,
+and there are at most $n^2$ of them for each $j$; and $R$ tends to $0$
+as $\nu$ grows, with $t$ fixed. So $\Phi_x(v) < \infty$ for large $\nu$, and $\Phi_x(u)/
+\Phi_x(v)$ tends to at least $n + 1$: for every $K < n + 1$ some such test
+has $\Phi_x(u) > K\, \Phi_x(v)$, while $x(\emptyconf) = 0$.
+
 \paragraph{Meeting a linear term.}
 Two terms \emph{clash} at an address of both when one of them has a
 symbol there and the other a different symbol or a pair.
@@ -1633,6 +2650,129 @@ that fixes those of the $t_i$ and $r_1$ keeps solutions; so it is enough to
 try the finitely many terms of height at most $D + 2$ over these symbols
 and $2^{D+2}$ others, up to renaming of variables.
 
+(5) Let $\tau$ be a solution, $Z_\tau$ the set of its variables at depths
+at most $D$, and $q$ the number of its elements; $q \le 2^D$, as the
+addresses of the leaves of depth at most $D$ are pairwise not comparable.
+Let $\zeta$ be a term of height $\lceil \log_2 q \rceil$ whose leaves are
+the variables of $Z_\tau$, each once, if $q \ge 1$, and a new symbol if $q
+= 0$. Let $h := D + 1$, and, for each address $\rho$ of $\tau$ of length
+$D + 1$, let $\sy e_\rho$ be a new symbol, distinct for distinct $\rho$,
+and let the \emph{block} $K_\rho$ be the term with pairs at the addresses
+$1^i$, for $0 \le i < h$, the term $\zeta$ at the addresses $1^i 2$, and
+$\sy e_\rho$ at $1^h$. Let $\tau'$ be $\tau$ with $K_\rho$ in the place of
+$\tau|_\rho$, for every such $\rho$. Its height is at most $D + 1 + h +
+\lceil \log_2 q \rceil \le 3D + 2$, and its top at the depth $D$ is that
+of $\tau$, so it has a common instance with every $t_i$, by (1). Let $r$
+be one of the $r_j$, renamed apart, and let $\sigma$ unify $\tau'$ and
+$r$; we show that $\tau$ and $r$ then have a common instance, which is
+impossible, so that $\tau'$ is a solution.
+
+(i) Every $\rho$ has a prefix $\pi$ that is the address of a leaf of $r$,
+as $r$ has height at most $D$, and $|\pi| \le D$; as $\tau'$ has a pair
+at $\pi$, this leaf is a variable, which we call \emph{absorbing}.
+
+(ii) An absorbing variable $x$, at $\pi$, occurs nowhere else in $r$. Let
+it occur at $\pi' \ne \pi$ as well, so that $\pi$ and $\pi'$, addresses
+of leaves of $r$, are not comparable, and let $\rho = \pi \delta$ be the
+address of a block below $\pi$; then $\sigma$ sends $x$ to $\tau'|_\pi[\sigma]$,
+which has $\sy e_\rho$ at $\delta 1^h$. If $\tau'$ has a variable $z$ at a
+prefix of $\pi'$, then $z \in Z_\tau$, as $|\pi'| \le D$, and $z[\sigma]$
+contains $x[\sigma] = \tau'|_\pi[\sigma]$, which contains $z[\sigma]$ at an
+address of positive length, as $\tau'|_\pi$ contains $K_\rho$, which
+contains $\zeta$, which contains $z$. A symbol of $\tau'$ at a proper
+prefix of $\pi'$ would clash with a pair of $r$. Otherwise
+$\tau'|_{\pi'}[\sigma] = x[\sigma] = \tau'|_\pi[\sigma]$. Follow $\delta 1^h$ in $\tau'|_{\pi'}$ to
+its first prefix $\gamma$ at which $\tau'|_{\pi'}$ has a leaf or the root
+of a block. As the blocks sit at the depth $D + 1$, $|\gamma| \le D + 1 -
+|\pi'| < |\delta 1^h|$, so $\tau'|_\pi$ has a pair at $\gamma$.
+\begin{itemize}
+\item A symbol at $\gamma$ clashes with this pair.
+\item A variable $z$ at $\gamma$ has a depth at most $D$, so $z \in
+  Z_\tau$; the node of $\tau'|_\pi$ at $\gamma$ contains $K_\rho$, or is
+  a node of $K_\rho$ on the way to $\sy e_\rho$, and in both cases it
+  contains $\zeta$, and so $z$, at an address of positive length, so
+  that $z[\sigma]$ would contain itself at such an address.
+\item Let $\pi' \gamma$ be the address $\rho'$ of a block, $\rho' \ne
+  \rho$. If $|\pi| = |\pi'|$, then $\gamma = \delta$, and $\sigma$ would
+  make $\sy e_\rho$ and $\sy e_{\rho'}$ equal, at $\delta 1^h$. If $|\pi| >
+  |\pi'|$, then $\gamma = \delta 1^a$ with $1 \le a \le D < h$, and at
+  $\delta 1^h$, $\tau'|_\pi$ has $\sy e_\rho$ where $K_{\rho'}$ has a pair,
+  at $1^{h-a}$. If $|\pi| < |\pi'|$, then $\delta = \gamma \delta'$ with $1
+  \le |\delta'| \le D < h$, and the node $P$ of $\tau'|_\pi$ at $\gamma$
+  contains $K_\rho$ at $\delta'$. If $\delta' = 1^j$, then $K_{\rho'}$ has
+  $\sy e_{\rho'}$ at $1^h$, where $P$ has a pair, a node of $K_\rho$ at
+  $1^{h-j}$. Otherwise $\delta'$ begins with $1^i 2$, $i < h$, and
+  $K_{\rho'}$ has $\zeta$ at $1^i 2$, where $P$ has a node that contains
+  $K_\rho$, and so $\zeta$ at an address of positive length: $\zeta[\sigma]$
+  would contain itself at such an address, or, if $q = 0$, the symbol
+  $\zeta$ would meet a pair.
+\end{itemize}
+So $\sigma$ cannot exist, and $x$ occurs once in $r$.
+
+(iii) Let $T$ be the top of $\tau$ at the depth $D$, with a new variable
+$s_\rho$ at each address $\rho$ of length $D + 1$, so that $\tau =
+T[s_\rho := \tau|_\rho]$ and $\tau' = T[s_\rho := K_\rho]$, and let
+$\hat r$ be $r$ with $T|_\pi$ in the place of each absorbing variable at
+$\pi$. By (i) and (ii), $T$ and $\hat r$ both have pairs at the proper
+prefixes of each $\rho$, and $s_\rho$ at $\rho$, and $s_\rho$ occurs in
+neither of them elsewhere. Decomposing along their common pairs, the
+equation $T[s_\rho := w_\rho] \eqd \hat r[s_\rho := w_\rho]$, for any
+terms $w_\rho$, amounts to the equations $w_\rho \eqd w_\rho$ and a set
+$E$ of equations between terms in which no $s_\rho$ occurs, the same for
+all choices of the $w_\rho$. For $w_\rho := K_\rho$, $\sigma$ solves it, as
+it sends each absorbing variable $x$ at $\pi$ to $\tau'|_\pi[\sigma]$; so
+$E$ has a solution $\theta$, which moves no variable of the $\tau|_\rho$
+that is not in $T$, and $\theta$ solves the equation for $w_\rho :=
+\tau|_\rho$, which reads $\tau \eqd r[x := \tau|_\pi]$, over the absorbing
+variables $x$. Then $\theta$ followed by $x := \tau|_\pi[\theta]$ unifies
+$\tau$ and $r$.
+
+So a solution of height at most $3D + 2$ exists if any does, and the
+problem is decided as in (4). By (2), the separation problem with $q \ge
+1$ fixed variables is a term separation problem with linear terms to
+meet. Last, a rectangle $(p, p')$ has a common instance with a linear flow
+$(f, f')$ exactly when $p$ has one with $f$ and $p'$ with $f'$, as the
+two solutions combine, the four terms having pairwise no common variable;
+and it has none with a rectangular flow $(g, g')$ exactly when $p$ has
+none with $g$ or $p'$ none with $g'$. So the rectangle separation problem
+with linear flows to meet and rectangular flows to avoid has a solution
+exactly when, for some set $J$ of the flows to avoid, the term separation
+problems for the left terms of the flows to meet and those of the flows of
+$J$, and for the right terms of the flows to meet and those of the other
+flows to avoid, both have solutions, which, renamed apart, form a
+solution.
+
+\paragraph{Rectangles with a linear side.}
+Let $F_i = (f_i, f'_i)$, $1 \le i \le k$, be linear flows, with $k \ge 1$,
+and $G_j = (g_j, g'_j)$, $1 \le j \le l$, flows, all their terms of height
+at most $D$. Then it is decidable whether the rectangle separation problem
+for the $F_i$ and the $G_j$ has a solution $(p, p')$ with $p'$ linear.
+(a) A rectangle $(p, p')$ and a flow $(g, g')$, renamed apart, have a
+common instance exactly when $p'$ and $g'$ have one, with an idempotent
+principal unifier $\mu'$ that moves only variables of $p'$ and $g'$, and
+$p$ and $g[\mu']$ have one: a unifier of the two is $\mu'$ followed by a
+substitution, and $p[\mu'] = p$. (b) Let $(p, p')$ be such a solution, and
+let $\hat p'$ be $p'$ with distinct new symbols $\sy e_\rho$ in the places
+of its subterms $T_\rho$ at the depth $D + 1$. The top of $\hat p'$ at the
+depth $D$ is that of $p'$, so $(p, \hat p')$ has a common instance with
+every $F_i$, by Theorem~\ref{focus:linear-positives}(1), as a rectangle
+has one with a linear flow exactly when each of its terms has one with
+the term of the flow on its side. If $\sigma$ unified $(p, \hat p')$ and some $G_j$, renamed
+apart, moving only variables of these terms, let $h$ replace each $\sy
+e_\rho$ by $T_\rho$. The variables of the $T_\rho$ occur in none of these
+terms, as $p'$ is linear and $(p, p')$ a rectangle, so $h(t[\sigma]) =
+h(t)[\sigma_h]$ for every term $t$, where $\sigma_h$ sends each variable
+$y$ to $h(y[\sigma])$; applying $h$, $\sigma_h$ unifies $(p, p')$ and
+$G_j$, which is impossible. So $(p, \hat p')$ is a solution, and $\hat p'$
+is linear, of height at most $D + 1$. (c) Up to renamings of the variables
+and of the new symbols, there are finitely many such terms $\hat p'$. For
+each, $(p, \hat p')$ is a solution exactly when $\hat p'$ has a common
+instance with every $f'_i$, and $p$ solves the term separation problem for
+the $f_i$ and the terms $g_j[\mu'_j]$, for the $j$ such that $\hat p'$ and
+$g'_j$ have a common instance, with the unifier $\mu'_j$ of (a); and
+this is decidable, by Theorem~\ref{focus:linear-positives}(5), applied
+with the largest height of these terms.
+
 \paragraph{Heights with fixed variables.}
 We prove Proposition~\ref{focus:sep-heights}. For $1 \le i \le q$, let
 $\sigma_i := [z_1 := B_{i1}, \dots, z_q := B_{iq}]$, so that $z_i[\sigma_i]
@@ -1684,6 +2824,32 @@ terms of the $B_i$ by $\max(1, \lceil \log_2 q \rceil)$, and, for $L = q
 - 1$, the largest height of the terms $(A_{l, p}, (B_{i1}, \dots,
 B_{iq}))$, which is $q$, by $\max(1, \lceil \log_2 q \rceil) - 1$; both
 grow without bound with $q$.
+
+For the remark after the proposition, let $\tau$ have a common instance
+with $(Y, \Gamma)$ and $(Y', \Gamma')$, and none with the terms to avoid.
+It is not a symbol, nor a variable, which has one with $(y, b_p)$ for the
+root $p$ of $Z$, a pair as $q \ge 2$; so $\tau = (\tau_1, \tau_2)$, and
+the ground terms $\Gamma$ and $\Gamma'$ are instances of $\tau_2$. As in
+the proof of Theorem~\ref{focus:linear-positives}(2), $\tau_2$ has no
+symbol, pairs only at addresses of pairs of $Z$, and no variable twice. If
+it had a variable at a prefix of the address $p$ of a pair of $Z$, it
+would have a common instance with $b_p$, by Lemma~\ref{focus:linear-meet},
+as both are linear and do not clash, and $\tau$ one with $(y, b_p)$. So
+$\tau_2$ has a pair at the address of every pair of $Z$, and distinct
+variables at those of its leaves: it is $Z$, up to a renaming of the
+$z_i$. As in the remark at the start of the proof of
+Theorem~\ref{focus:linear-positives}, with $Z$ in the place of the tuple
+$(z_1, \dots, z_q)$, $(\tau_1, Z)$ has a common instance with $(A_{l, p},
+Z_i)$ exactly when $\tau_1[\sigma_i] \eqd A_{l, p}$ has a solution; so
+$\tau_1$ solves the problem of the proposition. Conversely, for such a
+solution $U$, the term $(U, Z)$ has a common instance with $(Y, \Gamma)$
+and $(Y', \Gamma')$, none with $(y, b_p)$, as it has a pair at $p$, where
+$b_p$ has $\sy c$, and none with the $(A_{l, p}, Z_i)$. The terms $(Y,
+\Gamma)$ and $(Y', \Gamma')$ have the height $1 + \lambda$, the terms $(y,
+b_p)$ heights at most $\lambda$, as the pairs of $Z$ have depths less
+than $\lambda$, and the terms $(A_{l, p}, Z_i)$ heights at most $1 +
+\max(L, \lambda)$; and, by (2), the least height of $(U, Z)$ is $1 +
+\max(L + \max(1, \lambda), \lambda) = 1 + L + \max(1, \lambda)$.
 
 \paragraph{Avoiding together.}
 We prove Proposition~\ref{focus:avoid-together}. The term $(y, (y, \sy
