@@ -89,7 +89,10 @@ The contraction systems of \compI\ are the unitary ones, with $\zs$ for
 same with $\zs$ in place of an undefined value. A combination is the new
 case: a contraction can have several outcomes, or one outcome with a
 coefficient. In (C4) the right-hand side contracts each configuration of
-$\ctr{C}{N}$ along $N'$, which is a matching of it by (C1). Given (C1),
+$\ctr{C}{N}$ along $N'$, which is a matching of it by (C1); without (C1),
+a configuration of which $N'$ is not a matching contributes $\zs$, where
+\compI\ reads the contraction as undefined (Proposition ``Each property is
+needed''(1)). Given (C1),
 pairs can be contracted one at a time: for an ordering
 $\sigma = (P_1, \dots, P_k)$ of a matching $N$ of $C$, the \emph{iterated
 contraction}
@@ -494,10 +497,10 @@ unifier of $t \eqd u$ to the rest \cite{Robinson1965}.
 \end{proof}
 
 How far is $\D_B$ from a derivation? Its bracket measures the failure, and
-the bracket is itself a derivation in each argument. A linear operator $\D$
-with $\D(1) = 0$ whose bracket is a derivation in each argument is what
-Grothendieck calls a differential operator of order at most two
-\cite[\S16.8]{EGAIV4}, like the Laplacian; a derivation is one of order at
+the bracket is itself a derivation in each argument. The linear operators
+whose bracket is a derivation in each argument are what Grothendieck calls
+the differential operators of order at most two \cite[\S16.8]{EGAIV4}
+that send $1$ to $0$, like the Laplacian; a derivation is one of order at
 most one.
 
 \begin{proposition}[Contraction is of order two]\label{prop:order-two}
@@ -520,7 +523,7 @@ Let $\Confs$ satisfy \textup{(C3)}.
   \end{leftdisplay}
 \end{enumerate}
 So $\D_B$ is a differential operator of order at most two in
-Grothendieck's sense, with $\D_B(1) = \zs$.
+Grothendieck's sense.
 \end{proposition}
 % status: by hand, proof in the paper; computed, check C5 of the checks
 % appendix, for stellar configurations without labels

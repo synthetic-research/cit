@@ -448,18 +448,20 @@ results. In~\compI\ each step is a groupoid, defined for every contraction
 system, and the series reads off each of them.
 
 Let $\Confs$ be a contraction system (\compI, Definition ``Contraction
-systems''), which may satisfy the axioms \textup{(C1)} \emph{types are
-kept}, \textup{(C2)} \emph{naturality}, \textup{(C3)} \emph{locality} and
-\textup{(C4)} \emph{staging}, and $\Rk$ its groupoid of configurations and
-bijections of positions. The classes of configurations span an algebra
+systems''), that is, a unitary linear contraction system, read with $\zs$
+for ``undefined'' (Section~\ref{contraction:systems}), which may satisfy
+the axioms \textup{(C1)} \emph{types are kept}, \textup{(C2)}
+\emph{naturality}, \textup{(C3)} \emph{locality} and \textup{(C4)}
+\emph{staging}, and $\Rk$ its groupoid of configurations and bijections
+of positions. The classes of configurations span an algebra
 $\Lam(\Confs)$ over $\field$, with the product of configurations; it is
 commutative, with the empty configuration as unit, and we write a
 configuration also for its class. For stellar resolution, $\Rk$ is $\Rcat$
 and $\Lam(\Confs)$ is $\Lam$ (\compI, Lemma ``Stellar resolution is a
-contraction system''). A \emph{groupoid over} $\Rk$, as in~\compI, has a
-functor $p$ to $\Rk$, with $p(y) = (S_y, C_y)$, and here a weight
-$w(y) \in \field$ and a degree $n(y) \in \mathbb{N}$ for each object, equal
-on isomorphic objects. It is \emph{finite in each degree} when it has
+contraction system''). A \emph{groupoid over} $\Rk$, as in~\compI, is a
+groupoid $Y$ with finite hom-sets and a functor $p \colon Y \to \Rk$, with
+$p(y) = (S_y, C_y)$, and here a weight $w(y) \in \field$ and a degree
+$n(y) \in \mathbb{N}$ for each object, equal on isomorphic objects. It is \emph{finite in each degree} when it has
 finitely many classes of each degree, and its \emph{series} is then
 \begin{leftdisplay}
 \mu(Y) := \sum_{[y]} \frac{w(y)}{\lvert\Aut y\rvert} \, z^{n(y)} \, C_y
@@ -531,8 +533,10 @@ degrees at least $1$, finite in each degree.
 \end{lemma}
 % status: by hand, proof in the paper
 
-Items (1), (2) and (5) are orbit counts, instances of~\compI's Lemma
-``Fibred cardinality''. In (1), a family with $m_\kappa$ members in each
+Items (1) and (4) use no axiom of contraction; (C2), which makes the
+residual a functor and $\E_\sel$ well defined on classes, serves (2), (3)
+and (5). Items (1), (2) and (5) are orbit counts, instances of~\compI's
+Lemma ``Fibred cardinality''. In (1), a family with $m_\kappa$ members in each
 class $\kappa$ of $X$ has as automorphisms the permutations of the members
 of each class with an automorphism at each member: the group
 $\prod_\kappa \Aut(x_\kappa) \wr \mathfrak{S}_{m_\kappa}$, whose orders
@@ -903,7 +907,12 @@ parameters. It defines the operator
 a finite sum on each configuration, since only finitely many symbols occur
 in it. The vector $1_B$ has $\tau_f = 1$ for $f \in B$ and $\tau_f = 0$
 otherwise, so that $\D_{1_B} = \D_B$; a scalar $\tau$ stands for the
-vector $\tau \, 1_B$ when $B$ is fixed.
+vector $\tau \, 1_B$ when $B$ is fixed. Since $\D_\tau$ is locally
+nilpotent, for formal parameters each coefficient of $e^{\D_\tau} e^S$,
+for $S \in z\series{\Lam}$, and hence of its logarithm, is a polynomial
+in the $\tau_f$ with coefficients in $\Lam$, whose value at a vector with
+values in $\field$ is the coefficient there; so the flow below can be read
+both ways, and the two readings agree.
 
 \begin{theorem}[Contraction flow]\label{thm:flow}
 For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
@@ -943,16 +952,30 @@ which holds because the fusion bracket is a derivation in each argument
 $\cp_{B,R}$ is a homomorphism (Proposition~\ref{prop:closure}(1)), so it
 commutes with the logarithm.
 
-Which properties of contraction does the flow use? Part~(2) uses only that
-$\D_B$ is locally nilpotent, sends $1$ to $0$ and is of order two, which
-locality (C3) gives (Proposition~\ref{prop:order-two}). So part~(2), and
-Corollary~\ref{cor:recursion} below, hold in every linear contraction
-system (Definition~\ref{def:contraction-system-linear}) that satisfies
-(C3), with its contraction operator in place of $\D_B$. Part~(1) uses in
-addition that the operators $\D_{\{f\}}$ commute
-(Proposition~\ref{prop:laws}(1)), which rests on (C1) and (C4); along one
-vector, for $\tau$ and $\tau'$ multiples of $1_B$, it uses nothing more.
-Part~(3) uses that the requirement projection is a homomorphism.
+Which properties of contraction does the flow use? In a linear
+contraction system (Definition~\ref{def:contraction-system-linear}), with
+its own contraction operators, every part of the theorem and of
+Corollary~\ref{cor:recursion} below needs (C2), which defines the
+operators on classes; beyond it, the needs are these. Part~(2) and the
+recursion of the corollary use only that $\D_B$ is of order two, which
+locality (C3) gives (Proposition~\ref{prop:order-two}): read with formal
+power series in $\tau$ they need nothing else, and local nilpotence only
+makes the coefficients polynomials. Part~(3) and the last identity of the
+corollary need nothing more, since the requirement projection is a
+homomorphism with no axiom (Section~\ref{contraction:operators}).
+Part~(1) uses neither (C3) nor order two, only that the operators
+$\D_\tau$ are locally nilpotent, send $1$ to $0$ and commute with each
+other. The $\D_{\{f\}}$ commute under (C1) and (C4)
+(Proposition~\ref{prop:laws}(1)), so part~(1) holds under (C1), (C2) and
+(C4); along one vector, for $\tau$ and $\tau'$ multiples of a single
+vector, they commute trivially. Conversely, part~(1) for all vectors makes
+the $\D_{\{f\}}$ commute: for $S := z x$ with $x \in \Lam$, the
+coefficients of $z$ in the exponentials of its two sides give
+$e^{\D_\tau} e^{\D_{\tau'}} x = e^{\D_{\tau + \tau'}} x$; for
+$\tau := s 1_{\{f\}}$ and $\tau' := t 1_{\{g\}}$ both sides are
+polynomials in $s$ and $t$, equal at every point of $\field^2$, and their
+coefficients of $s t$ give $\D_{\{f\}} \D_{\{g\}} x = \frac12
+(\D_{\{f\}} \D_{\{g\}} + \D_{\{g\}} \D_{\{f\}}) \, x$.
 
 The contraction flow composes by adding parameters, one for each symbol.
 Execution with a requirement composes by uniting the executed symbols, and
@@ -975,10 +998,10 @@ where in each degree in $z$ only finitely many $\Flow^{(k)}$ are nonzero.
 
 \begin{proof}
 Compare the coefficients of $\tau^k$ in Theorem~\ref{thm:flow}(2). In
-degree $n$, the coefficient of $e^{\tau \D_B} e^S$ is a combination of
-finitely many configurations, on which $\D_B$ is nilpotent, so it is a
-polynomial in $\tau$, and so is the coefficient of its logarithm; at
-$\tau = 1$, Theorem~\ref{thm:flow}(3) applies.
+each degree in $z$ the coefficient of $\Flow_\tau(S)$ is a polynomial in
+$\tau$, as noted before the theorem, so only finitely many
+$\Flow^{(k)}$ are nonzero there, and its value at $\tau = 1$ is that of
+$\Flow_{1_B}(S)$; then Theorem~\ref{thm:flow}(3) applies.
 \end{proof}
 
 Each step adds one pair, which either lies inside one connected piece
@@ -1009,9 +1032,10 @@ is again an expectation.
 
 \begin{proposition}[One required position at a time]%
 \label{prop:required-position}
-Let $\Confs$ be a linear contraction system that satisfies \textup{(C1)}
-and \textup{(C4)}, $B$ a set of symbols, $R$ a set of types, and $C$ a
-configuration with a position $r$ whose type lies in $R \cap \Types_B$.
+Let $\Confs$ be a linear contraction system that satisfies \textup{(C1)},
+\textup{(C2)} and \textup{(C4)}, $B$ a set of symbols, $R$ a set of
+types, and $C$ a configuration with a position $r$ whose type lies in
+$R \cap \Types_B$.
 \begin{enumerate}
 \item Summing over the positions $r'$ of $C$ such that $\{r, r'\}$ is a
   pair on $B$,
@@ -1020,16 +1044,18 @@ configuration with a position $r$ whose type lies in $R \cap \Types_B$.
     [\ctr{C}{\{r, r'\}}].
   \end{leftdisplay}
 \item If $\Confs$ also satisfies \textup{(C3)}, then for every
-  $S \in z\series{\Lam(\Confs)}$
+  $x \in \Lam(\Confs)$
   \begin{leftdisplay}
-  \cp_{B,R} \, e^{\D_B}\bigl([C] \, e^S\bigr) = \sum_{r'} \cp_{B,R} \,
-    e^{\D_B}\bigl([\ctr{C}{\{r, r'\}}] \, e^S\bigr) + \cp_{B,R} \,
-    e^{\D_B}\bigl(\fus{C}{S}_r \, e^S\bigr),
+  \cp_{B,R} \, e^{\D_B}\bigl([C] \, x\bigr) = \sum_{r'} \cp_{B,R} \,
+    e^{\D_B}\bigl([\ctr{C}{\{r, r'\}}] \, x\bigr) + \cp_{B,R} \,
+    e^{\D_B} \fus{C}{x}_r,
   \end{leftdisplay}
   with the \emph{fusion bracket at $r$},
   $\fus{C}{[K]}_r := \sum_{r''} [\ctr{(C K)}{\{r, r''\}}]$ over the
   positions $r''$ of $K$ such that $\{r, r''\}$ is a pair on $B$, extended
-  linearly and coefficientwise.
+  linearly. It is a derivation, so for $S \in z\series{\Lam(\Confs)}$ the
+  same holds coefficientwise with $x := e^S$ and
+  $\fus{C}{e^S}_r = \fus{C}{S}_r \, e^S$.
 \end{enumerate}
 In stellar resolution, $\cp_{B,R} \, e^{\D_B}$ is the expectation
 $\E_{B,R}$, and $r$ is an occurrence required on $B$ relative to $R$.
@@ -1046,29 +1072,34 @@ matching $N'$ on $B$ of the other positions, which by (C1) is a matching
 on $B$ of every configuration of $\ctr{C}{\{r, r'\}}$; and by (C4),
 $\ctr{C}{N} = \ctr{(\ctr{C}{\{r, r'\}})}{N'}$. Summing over $N'$ gives
 $e^{\D_B} [\ctr{C}{\{r, r'\}}]$, by Proposition~\ref{prop:matching}
-again. (2) By linearity it suffices to replace $e^S$ by
-$[K_1] \cdots [K_m] / m!$ and to sum over $m$ and over the classes. The
-configuration $C K_1 \cdots K_m$ has the position $r$ of $C$, so~(1)
-applies. By (C3) and commutativity, a pair $\{r, r'\}$ with $r'$ in $C$
-contracts it to $(\ctr{C}{\{r, r'\}}) \, K_1 \cdots K_m$, and a pair
-with $r'$ in $K_i$ to $(\ctr{(C K_i)}{\{r, r'\}}) \prod_{l \ne i} K_l$.
-Summed over $i$, the second kind gives $m \, \fus{C}{S}_r S^{m-1}$ in
-place of $S^m$, and $m / m! = 1 / (m - 1)!$.
+again. (2) By linearity it suffices to take $x = [K]$ for a configuration
+$K$. The configuration $C K$ has the position $r$ of $C$, so~(1) applies
+to it: by (C3), a pair $\{r, r'\}$ with $r'$ in $C$ contracts $C K$ to
+$(\ctr{C}{\{r, r'\}}) \, K$, and the pairs $\{r, r''\}$ with $r''$ in $K$
+give the terms of $\fus{C}{[K]}_r$. The bracket at $r$ is a derivation:
+the positions of a product $K K'$ lie in $K$ or in $K'$, and (C3), with
+commutativity, gives $\fus{C}{[K][K']}_r = \fus{C}{[K]}_r \, [K'] + [K]
+\, \fus{C}{[K']}_r$. So $\fus{C}{S^m}_r = m \, S^{m-1} \fus{C}{S}_r$, and
+$\fus{C}{e^S}_r = \fus{C}{S}_r \, e^S$ coefficientwise. Throughout, (C2)
+makes $\D_B$ and the bracket at $r$ well defined on classes, as in
+Section~\ref{contraction:operators}; read configuration by configuration,
+part~(1) uses (C1) and (C4) alone.
 \end{proof}
 
 On ground configurations under completeness on $A$
 (Section~\ref{sec:goi-wick}), the required position of $C = \phi_\lambda G$
 is an occurrence of $\lambda^+$, with $\lambda$ on $A$; its partners are the
 occurrences of $\lambda^-$, and contracting them is differentiating in
-$\bar\phi_\lambda$. Part~(2) then reads
+$\bar\phi_\lambda$. Part~(2) then reads, for $F := G x$,
 \begin{leftdisplay}
-\E_A\bigl[\phi_\lambda \, G \, e^S\bigr] = \E_A\Bigl[\Bigl(
-  \frac{\partial G}{\partial\bar\phi_\lambda} + G \,
-  \frac{\partial S}{\partial\bar\phi_\lambda}\Bigr) e^S\Bigr],
+\E_A\bigl[\phi_\lambda \, F\bigr] = \E_A\Bigl[
+  \frac{\partial F}{\partial\bar\phi_\lambda}\Bigr],
 \end{leftdisplay}
 Gaussian integration by parts, $\int \phi_\lambda F \, d\mathcal{N}_U =
-\int \partial F / \partial\bar\phi_\lambda \, d\mathcal{N}_U$ for
-$F = G e^S$ (Theorem~\ref{thm:goi-wick}). With variables, part~(1)
+\int \partial F / \partial\bar\phi_\lambda \, d\mathcal{N}_U$
+(Theorem~\ref{thm:goi-wick}); for $x = e^S$, the derivative is
+$(\partial G / \partial\bar\phi_\lambda + G \, \partial S /
+\partial\bar\phi_\lambda) \, e^S$. With variables, part~(1)
 computes moments of random matrices (Example~\ref{ex:matrix-moments}).
 
 \begin{example}[A cycle]\label{ex:cycle}
