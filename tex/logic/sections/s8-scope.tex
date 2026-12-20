@@ -316,11 +316,15 @@ a configuration $E_0 \ne \emptyconf$ and stack on a shift set along it,
 such as $\foc_+^{\mathrm{sw}}$, which has no shift set along $\emptyconf$
 and adds with no gain (Lemma~\ref{proofs:lem:shape}(3) and
 Corollary~\ref{proofs:cor:every-formula}(4)); and at the foci that
-isolate a configuration whose accepted multiples are the terms of an
-arithmetic progression, such as $\foc^\theta$ for every $\theta > 0$,
-which has no shift set when $\theta$ is not an integer
-(Lemma~\ref{proofs:lem:registers}(2) and
-Corollary~\ref{proofs:cor:every-formula}(5)). The integral foci, $\foc_+$
+isolate a configuration, add along it with a gain from some level and
+accept multiples of it that take no interval of values, such as
+$\foc^\theta$ for every $\theta > 0$, which has no shift set when $\theta$
+is not an integer, and the focus that accepts exactly $[\nil]$ and the
+scalars $\lambda \emptyconf$ for $\lambda = \frac12 + n$ and $\lambda = 5
++ n$, with the integers $n \ge 0$, whose accepted multiples of
+$\emptyconf$ do not form an arithmetic progression
+(Lemma~\ref{proofs:lem:shape}(2) and
+Corollary~\ref{proofs:cor:every-formula}(5) and~(6)). The integral foci, $\foc_+$
 among them, $\foc_{1/2}$ and $\foc_{\mathrm{dy}}$ stack on such a shift
 set (Corollary~\ref{proofs:cor:every-formula} and
 Remark~\ref{proofs:rem:tame-foci}); so at $\foc_+$ \tgt\ types
@@ -332,14 +336,18 @@ does no harm, as $\foc_+$ absorbs only $\zs$, so that $\unitp \tp A$ and
 $\unitm \tm A$ have the points and the tests of $A$. Next to an atom a unit
 does harm: $\unitm \tp (\alpha^* \tm \alpha)$ has the uniform points $s +
 \mu w$, for the accepted scalars $s$ and $\mu \in [0, \infty]$, and at
-$\foc_+$ not $w$ (Proposition~\ref{prop:units}(4) and~(5)).
+$\foc_+$ not $w$ (Proposition~\ref{prop:units}(4) and~(6)); and next to
+any unit-free formula $\Phi$, $\unitp \tm \Phi$ has no uniform point
+(Proposition~\ref{prop:units}(5)).
 
-For $D^* \tm D$ less is needed: a gain from some level, without any
-shift set or arithmetic progression, is enough
-(Theorem~\ref{proofs:thm:gain}). One design then reaches every
-accepted scalar (Proposition~\ref{proofs:prop:register-design}), and when
-the accepted multiples of $\emptyconf$ take no interval of values, $\pi$
-is the only uniform point exactly in the third class. The literal-free
+For $D^* \tm D$ one design reaches every accepted scalar at the foci that
+isolate a configuration and add along it with a gain from some level
+(Proposition~\ref{proofs:prop:register-design}), and when the accepted
+multiples of that configuration take no interval of values, $\pi$ is the
+only uniform point exactly in the third class
+(Theorem~\ref{proofs:thm:gain}(1)). When they take an interval, a gain
+still decides $D^* \tm D$ at the foci that isolate $\emptyconf$
+(Theorem~\ref{proofs:thm:gain}(2) and~(3)). The literal-free
 sums of $D$ decide which scalars are uniform points
 (Theorem~\ref{proofs:thm:scalar-points}), and at the foci of
 Theorem~\ref{proofs:thm:gain}(2), (N4) alone decides $D^* \tm D$. At $\foc_+$, $D$ is still not nil-free in an interpretation
@@ -360,11 +368,9 @@ open is the following.
   series $\theta w_1 + w_2 + w_3 + w_4$ with $0 < \theta \le \frac12$ are
   uniform points, because every interaction with the residual $[\sy e]$
   passes through the leaf of $\theta w_1$. The third class alone
-  decides at the foci that stack on a gapped shift set, at those of
-  Lemma~\ref{proofs:lem:shape}(3) and of
-  Lemma~\ref{proofs:lem:registers}(2), and at those of
-  Theorem~\ref{proofs:thm:gain}(1), whose accepted multiples of
-  $\emptyconf$ take no interval of values.
+  decides at the foci that stack on a gapped shift set and at those of
+  Lemma~\ref{proofs:lem:shape}(2) and~(3), among them those of
+  Theorem~\ref{proofs:thm:gain}(1).
 \item At the focus that accepts exactly the scalars $\lambda \emptyconf$
   and $\lambda [\nil]$ for $\lambda \ge 1$, do \tgt\ types characterise
   the proofs of every unit-free formula? It isolates $\emptyconf$ and
@@ -377,13 +383,15 @@ open is the following.
 \item At a focus of the third class that accepts only scalars with finite
   weights, isolates $\emptyconf$ and accepts multiples of $\emptyconf$
   that take no interval of values, do \tgt\ types characterise the proofs
-  of every unit-free formula when these multiples do not form an
-  arithmetic progression and the focus stacks on no shift set? The shape
-  lemma needs a gain from some level, and the register lemma a shift set
-  or an arithmetic progression. The focus that accepts exactly the scalars
-  $\lambda \emptyconf$ for the numbers $\lambda = \frac12 + n$ and $\lambda
-  = \frac13 + n$, for the integers $n \ge 0$, and $[\nil]$ has none of
-  them.
+  of every unit-free formula, or of $D^* \tm D$, when the focus stacks on
+  no shift set and adds with no gain from any level? The shape lemma, the
+  register lemma, Lemma~\ref{proofs:lem:reach} and
+  Proposition~\ref{proofs:prop:register-design} each need one or the
+  other. The focus that accepts exactly $[\nil]$ and the scalars $\lambda
+  \emptyconf$ for $\lambda = \frac12 + n$ and $\lambda = \frac13 + n$,
+  with the integers $n \ge 0$, is one: twice such a number is not one of
+  them, and a gain $\kappa$ would need $1 + \kappa$ and $\frac23 + \kappa$
+  to have the fractional parts $\frac12$ or $\frac13$.
 \item Which series are uniform points at $\foc_\ge$? The scalars $r
   \emptyconf$ with $r \ge 1$ are uniform points of $D^* \tm D$
   (Proposition~\ref{proofs:prop:ge-sw}), so the shape lemma fails there.
@@ -391,14 +399,11 @@ open is the following.
   absorbing, so among the series $r + \lambda$, for a scalar $r$ and a mix
   net $\lambda$, only the series of the proof nets are uniform points
   (Theorem~\ref{proofs:thm:every-formula}(1) and~(2)).
-\item At a focus of the third class with no shift set and no gain, such
-  as the focus that accepts exactly the scalars $\lambda \emptyconf$ for
-  $\lambda = \frac12$ and the prime numbers $\lambda$, is $D$ not
-  degenerate in some interpretation, and is $\pi$ the only uniform point
-  of $D^* \tm D$? Lemma~\ref{proofs:lem:reach} needs a shift set and
-  Proposition~\ref{proofs:prop:register-design} a gain from some level, and
-  these numbers
-  $\lambda$ hold no infinite arithmetic progression.
+\item At such a focus, is $D$ at least not degenerate in some
+  interpretation? At the focus that accepts exactly the scalars $\lambda
+  \emptyconf$ for $\lambda = \frac12$ and the prime numbers $\lambda$, the
+  numbers $\lambda$ hold no infinite arithmetic progression, which a shift
+  set and a gain from some level would each give.
 \item At $\Fpow$, does some \tgt\ type that is not degenerate have maps
   $m$ and $n$ as in Proposition~\ref{proofs:prop:products}(1)(iii)? The
   atoms $A_1$ and $A_2$ of Theorem~\ref{proofs:thm:heavy-loops}(3) each

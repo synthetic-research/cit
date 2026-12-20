@@ -675,9 +675,11 @@ applies Proposition~\ref{proofs:prop:orbit-design} to the points $\sum_E
 s(E) \, [\sy a^+(t), E]$, which the test $[\sy a^-(t)]$ meets in $s$, and
 $j \emptyconf$ for $j$ in the shift set. Stacking is what the hypothesis
 of the design asks for, as the literal-free parts of the tests lie in
-$L_\Theta$. Without a shift set, a design with more states reaches the accepted
-scalars at other foci, those that isolate $\emptyconf$ and add with a
-gain from some level (Proposition~\ref{proofs:prop:register-design}).
+$L_\Theta$. Without a shift set, a design with more states reaches the
+accepted scalars at the foci that isolate $\emptyconf$ and add with a gain
+from some level, and the registers of Section~\ref{sec:every-formula}
+reach them along other configurations
+(Proposition~\ref{proofs:prop:register-design}).
 
 Which series of the family of $\pi$ are uniform points at $\foc_+$? Write
 $\pi = w_1 + w_2 + w_3 + w_4$, where $w_j$ is the wire of $\pi$ that ends
@@ -1436,7 +1438,10 @@ class, neither bounded nor absorbing, such as $\foc_+$ and $\Fpow$.
 Within this class they need more: the wire must be closed and the atoms
 must carry products, and at some foci of the class the wire is open
 (Corollary~\ref{proofs:cor:third-class}). At the foci that stack on a
-gapped shift set the third class is enough for every unit-free formula
+gapped shift set, and at those of Lemma~\ref{proofs:lem:shape}(2), which
+add with a gain from some level and accept multiples of one configuration
+that take no interval of values, the third class is enough for every
+unit-free formula
 (Theorem~\ref{proofs:thm:every-formula}), and for $D^* \tm D$ alone at a
 wider family (Theorem~\ref{proofs:thm:gain}).
 
@@ -2453,7 +2458,9 @@ $\frac12 + 10 + \kappa$ does not lie there.
 Let $\foc$ isolate $\emptyconf$ and add with a gain from some level. With
 \tgt\ types, every scalar that $\foc$ accepts is an outcome of $D$. So
 $\pi + r$ is a uniform point of $D^* \tm D$ exactly when $\foc$ absorbs
-$r$.
+$r$. The same holds when $\foc$ accepts only scalars with finite weights,
+isolates a configuration $E_0$ without literals and adds along $E_0$ with
+a gain from some level (Section~\ref{sec:every-formula}).
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -2478,23 +2485,30 @@ point that carries $s^*$ and a test $x$ of the first atom, in the outcome
 of $x$ on that point: in $s^*$ for $x = [\sy a^-(t)]$, and, when $s^* =
 \zs$, in $l \emptyconf$ for $x = l \emptyconf + w [\sy a^-(t)]$, where $l
 \in S_\foc$ and $w \ge 0$ brings $s_0 + \kappa + l + w s_0$ into
-$S_\foc$.
+$S_\foc$. Along a configuration $E_0$, the register lemma of
+Section~\ref{sec:every-formula}, for $D^* \tm D$ and a proof without the
+mix rule, gives for every accepted scalar $f$ a test of $D^* \tm D$ that
+meets $\pi$ in $f$; it is a test $z$ of $D$ plus a test of each leaf of
+$D^*$, so that $f$ is the outcome of $z$ on a sum $u + x + v + y$.
 
 \begin{theorem}[Foci with a gain]\label{proofs:thm:gain}
-Let $\foc$ accept only scalars with finite weights, isolate $\emptyconf$
-and add with a gain from some level, and consider \tgt\ types.
+Let $\foc$ accept only scalars with finite weights, isolate a
+configuration $E_0$ without literals and add along $E_0$ with a gain from
+some level (Section~\ref{sec:every-formula}; for $E_0 = \emptyconf$, as
+above), and consider \tgt\ types.
 \begin{enumerate}
-\item If $S_\foc$ includes no interval of positive length, the uniform
-  points of $D^* \tm D$ are the series $\pi + c \emptyconf$ for the
-  numbers $c \ge 0$ such that $\foc$ absorbs $c \emptyconf$; so $\pi$ is
-  the only one exactly when $\foc$ lies in the third class.
-\item If $\foc$ adds with a gain, and $N_\foc$ is finite and holds a
-  scalar other than $\zs$, the following are equivalent: $\pi$ is the
-  only uniform point of $D^* \tm D$; $S_\foc$ includes no interval of
-  positive length; $S_\foc$ includes no half-line; and \textup{(N4)}.
-\item If $\foc$ adds with a gain and $N_\foc \subseteq \{\zs\}$, then
-  $\pi$ is the only uniform point of $D^* \tm D$ exactly when $\foc$
-  lies in the third class.
+\item If $S_\foc(E_0)$ includes no interval of positive length, the
+  uniform points of $D^* \tm D$ are the series $\pi + c E_0$ for the
+  numbers $c \ge 0$ such that $\foc$ absorbs $c E_0$; so $\pi$ is the only
+  one exactly when $\foc$ lies in the third class.
+\item If $E_0 = \emptyconf$, $\foc$ adds with a gain, and $N_\foc$ is
+  finite and holds a scalar other than $\zs$, the following are
+  equivalent: $\pi$ is the only uniform point of $D^* \tm D$; $S_\foc$
+  includes no interval of positive length; $S_\foc$ includes no
+  half-line; and \textup{(N4)}.
+\item If $E_0 = \emptyconf$, $\foc$ adds with a gain and $N_\foc
+  \subseteq \{\zs\}$, then $\pi$ is the only uniform point of $D^* \tm D$
+  exactly when $\foc$ lies in the third class.
 \end{enumerate}
 For $\theta > 0$, let $\foc^\theta$ accept exactly the scalars $(\theta +
 n) \emptyconf$ for the integers $n \ge 0$, and $[\nil]$, and let
@@ -2508,7 +2522,7 @@ integer. It is the only one at $\foc_{\mathrm{ex}}$ as well.
 % status: by hand, proof in the paper
 
 Part~(1) joins Lemma~\ref{proofs:lem:shape}(2) of
-Section~\ref{sec:every-formula}, which leaves $\pi + c \emptyconf$, as
+Section~\ref{sec:every-formula}, which leaves $\pi + c E_0$, as
 $\pi$ is the only mix net of $D^* \tm D$, to
 Proposition~\ref{proofs:prop:register-design}
 (Appendix~\ref{proofs:app-closed-wire}). For~(3), a focus that isolates
@@ -2654,12 +2668,15 @@ Section~\ref{sec:finite-tests}.
 % ===========================================================================
 
 Theorem~\ref{proofs:thm:d-uniform} settles $D^* \tm D$ at the foci that
-stack on a gapped shift set. At these foci the same holds for every
-unit-free formula, and $\alpha^* \tm \alpha$ alone decides; so it does at
-the foci that stack on a shift set along a configuration other than
-$\emptyconf$, such as $[\nil]$, and at the foci whose accepted multiples
-of one configuration are the terms of an arithmetic progression, such as
-$\foc^\theta$, which has no shift set when $\theta$ is not an integer. Two
+stack on a gapped shift set, and Theorem~\ref{proofs:thm:gain}(1) at the
+foci that isolate $\emptyconf$, add with a gain from some level and accept
+multiples of $\emptyconf$ that take no interval of values. At these foci
+the same holds for
+every unit-free formula, and $\alpha^* \tm \alpha$ alone decides; and so it
+does with a configuration other than $\emptyconf$, such as $[\nil]$, in
+place of $\emptyconf$. Among these foci are $\foc^\theta$ for every
+$\theta > 0$, which has no shift set when $\theta$ is not an integer, and
+$\foc_+$ with $\emptyconf$ and $[\nil]$ exchanged. Two
 lemmas carry the proof. The shape lemma reduces a uniform point to a scalar plus
 the series of a mix net, and the register lemma turns every accepted scalar
 into an outcome of a proof.
@@ -2730,8 +2747,16 @@ The last point stores the scalar $p(1)$: the test $[\sy a^-(t_1)]$ reads
 each of its clauses with $k$ literals $\sy a^+(t_1)$ through $k$ instances
 and leaves the scalar of that clause.
 
-\paragraph{Keys.} When $S_\foc(E_0)$ is arithmetic, a register carries a
-second list, a key, and the shift set is not needed. Fix a fourth ground
+\paragraph{Keys.} When $\foc$ adds along $E_0$ with a gain from some
+level, a register carries a second list, a key, and the shift set is not
+needed. Let $\foc$ add along $E_0$ with the gain $\kappa$ from the level
+$\sigma_0$, let $S'$ be the set of the numbers of $S_\foc(E_0)$ that are
+at least $\sigma_0$, which has no bound, as it holds $2 s + \kappa$ with
+each of its numbers $s$, and fix a positive number $\theta_1$ of $S'$. The
+\emph{excesses} are the
+numbers $t - \theta_1$ for the numbers $t \ge \theta_1$ of $S_\foc(E_0)$,
+and for an integer $b \ge 1$, $Y_b$ is the set of the sums of at most $b$
+excesses, $0$ among them. Fix a fourth ground
 term $t_3$. A \emph{keyed profile} $p$ is a formal sum $\sum_{k, i \ge 0}
 \sum_E p_{k, i}(E) \, s^k s'^{\,i} E$, over configurations $E$ without
 literals, with weights in $[0, \infty]$. Its \emph{value} $p(1, 0) :=
@@ -2739,16 +2764,20 @@ literals, with weights in $[0, \infty]$. Its \emph{value} $p(1, 0) :=
 \emph{lock value} $p(0, 1) := \sum_{i, E} p_{0, i}(E) \, E$ the terms
 without $s$; for lists $\ell$ and $\ell'$ of ground literals, $p^{\ell,
 \ell'} := \sum_{k, i} \sum_E p_{k, i}(E) \, [E, \ell^k, \ell'^{\,i}]$. The
-profile is \emph{admissible} when $\foc$ accepts $p(1, 0)$ and $p(0, 1) =
-n \theta_0 E_0$ for an integer $n \ge 0$, and the \emph{key type} is the
-\tgt\ type generated by the points
+profile is \emph{admissible with the budget} $b$ when $\foc$ accepts $p(1,
+0)$ and $p(0, 1) = y E_0$ for some $y \in Y_b$, and the \emph{key type
+with the budget} $b$ is the \tgt\ type generated by the points
 \begin{leftdisplay}
 &[\sy a^+(t_0)], \qquad [\sy a^+(t_2)] + p^{\sy a^+(t_1), \sy a^+(t_3)} \ \
-  (p \text{ admissible}).
+  (p \text{ admissible with the budget } b).
 \end{leftdisplay}
 The test $[\sy a^-(t_1)]$ reads the value $p(1, 0)$ as before, and the
 clause $[\sy a^-(t_3)]$, the \emph{lock}, opens the clauses that carry the
-literal $\sy a^+(t_3)$ of the key and no $\sy a^+(t_1)$, and leaves the lock value.
+literal $\sy a^+(t_3)$ of the key and no $\sy a^+(t_1)$, and leaves the
+lock value. When $S_\foc(E_0)$ is arithmetic and both the level and
+$\theta_1$ are its least positive number, the excesses are the numbers $n
+\theta_0$ for the integers $n \ge 0$, every $Y_b$ is the set of these
+numbers, and the key type does not depend on the budget.
 
 \begin{lemma}[Registers]\label{proofs:lem:registers}
 Let $G$ be a unit-free formula, and $\lambda$ the series of the linking of
@@ -2760,8 +2789,9 @@ a proof of $G$ that uses the mix rule $m$ times.
   that $\foc$ accepts and every $j \in \Theta'$, some test of $G$ meets
   $\lambda$ in $f + m j E_0$.
 \item Let $\foc$ accept only scalars with finite weights, isolate a
-  configuration $E_0$ without literals, and let $S_\foc(E_0)$ be
-  arithmetic; interpret every atom by the key type. Then for all scalars
+  configuration $E_0$ without literals, and add along $E_0$ with a gain
+  from some level; interpret every atom by the key type with the budget $n
+  + 1$, where $n$ is the number of tensors of $G$. Then for all scalars
   $f_0, \dots, f_m$ that $\foc$ accepts, some test of $G$ meets $\lambda$
   in $f_0 + f_1 + \dots + f_m$.
 \end{enumerate}
@@ -2788,15 +2818,19 @@ meets every point in a tolerated scalar.
 In case~(2) no scalar need be tolerated. A test $x$ of the first premise
 with the literal-free part $\theta_1 E_0$ meets every point in a multiple
 $t E_0$ with $t \ge \theta_1$ in $S_\foc(E_0)$, as $\foc$ isolates $E_0$;
-so it meets every point in $\theta_1 E_0$ plus a multiple of $\theta_0
-E_0$ by an integer. At a tensor the register of the conclusion carries,
-for each key of the second register, a copy of $x$ without its
-literal-free part, tagged with that key. The lock value of the profile
-that the second register reads is then the old lock value plus the
-outcome of $x$ beyond $\theta_1 E_0$, again a multiple of $\theta_0 E_0$
-by an integer, which the lock accepts; and no reading point holds a lock,
-so the keys never change a reading. A mix rule adds an arbitrary accepted
-scalar, read by the register of a formula of the other premise.
+so it meets every point in $\theta_1 E_0$ plus an excess times $E_0$. At a
+tensor the register of the conclusion carries, for each key of the second
+register, a copy of $x$ without its literal-free part, tagged with that
+key. The lock value of the profile that the second register reads is then
+the old lock value plus one more excess times $E_0$. A key gains an excess
+only at the tensors whose second premise holds its leaf, at most $n$ of
+them, so a lock value stays a sum of at most $n + 1$ excesses times $E_0$;
+and the gain makes $\foc$ accept $\rho E_0$ plus any $2n + 2$ excesses
+times $E_0$, for $\rho := (2n + 3) \theta_1 + (2n + 2) \kappa$, which is
+what the atom needs to read a lock. No reading point holds a lock, so the
+keys never change a reading. A mix rule adds an arbitrary accepted
+scalar, read by the register of a formula of the other premise. In the
+arithmetic case the budget plays no part.
 
 \begin{lemma}[Shapes]\label{proofs:lem:shape}
 Consider \tgt\ types, and let $\foc$
@@ -2859,15 +2893,14 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 \item If $\lambda + r$ is a uniform point, for the series $\lambda$ of a
   mix net of $G$ that is not a proof net and a scalar $r$, then $\foc$ is
   absorbing.
-\item If $\foc$ stacks on a gapped shift set, or meets case~(3) of
-  Lemma~\ref{proofs:lem:shape} or case~(2) of
-  Lemma~\ref{proofs:lem:registers}, every uniform point of $G$ is $r +
-  \lambda$ for a scalar $r$ and the series $\lambda$ of a mix net; so if
-  moreover $\foc$ lies in the third class, the uniform points of $G$ are
-  exactly the series of its proof nets.
-\item At a focus that stacks on a gapped shift set, or meets case~(3) of
-  Lemma~\ref{proofs:lem:shape} or case~(2) of
-  Lemma~\ref{proofs:lem:registers}, the following are equivalent: \tgt\ types
+\item If $\foc$ stacks on a gapped shift set, or meets case~(2) or
+  case~(3) of Lemma~\ref{proofs:lem:shape}, every uniform point of $G$ is
+  $r + \lambda$ for a scalar $r$ and the series $\lambda$ of a mix net; so
+  if moreover $\foc$ lies in the third class, the uniform points of $G$
+  are exactly the series of its proof nets.
+\item At a focus that stacks on a gapped shift set, or meets case~(2) or
+  case~(3) of Lemma~\ref{proofs:lem:shape}, the following are equivalent:
+  \tgt\ types
   characterise the proofs of every unit-free formula; they characterise
   those of $D^* \tm D$; they characterise those of $\alpha^* \tm \alpha$;
   the focus lies in the third class.
@@ -2879,8 +2912,10 @@ Part~(1) uses the register lemma with $m = 0$: every accepted $f$ is $x
 \circ \lambda$ for a test $x$, so $\foc$ accepts $f + r$. Part~(2) uses it
 with $m \ge 1$, so that $\foc$ accepts $f + r + m j E_0$, or $f + r + f_1
 + \dots + f_m$, for every accepted $f$. The rest follows with the shape
-lemma (Appendix~\ref{proofs:app-every-formula}), whose case~(2) covers the
-foci of case~(2) of the register lemma.
+lemma (Appendix~\ref{proofs:app-every-formula}), at whose foci the
+register lemma applies: a focus of its case~(2) meets case~(2) of the
+register lemma, and the shift sets of its cases~(1) and~(3) hold a
+positive number.
 
 \begin{corollary}[Integral foci and other examples]\label{proofs:cor:every-formula}
 Consider \tgt\ types.
@@ -2898,14 +2933,20 @@ Consider \tgt\ types.
   formula are exactly the series of its proof nets, although
   $\foc_+^{\mathrm{sw}}$ has no shift set along $\emptyconf$ and adds with
   no gain from any level.
-\item Let $\foc$ meet case~(2) of Lemma~\ref{proofs:lem:registers}, along
-  $E_0$, and reject $\zs$. Then \tgt\ types characterise the proofs of
-  every unit-free formula exactly when $\foc$ accepts a scalar with the
-  weight $0$ on $E_0$. So they do at $\foc^\theta$ for every $\theta > 0$
-  (Theorem~\ref{proofs:thm:gain}), and at the focus that accepts exactly
-  $\emptyconf$ and the scalars $(\theta + n) [\nil]$ for the integers $n
-  \ge 0$; at $\foc^\theta_0$ they do exactly when $\theta$ is not an
-  integer.
+\item Let $\foc$ accept only scalars with finite weights, isolate a
+  configuration $E_0$ without literals, have an arithmetic
+  $S_\foc(E_0)$, and reject $\zs$. Then \tgt\ types characterise the
+  proofs of every unit-free formula exactly when $\foc$ accepts a scalar
+  with the weight $0$ on $E_0$. So they do at $\foc^\theta$ for every
+  $\theta > 0$ (Theorem~\ref{proofs:thm:gain}), and at the focus that
+  accepts exactly $\emptyconf$ and the scalars $(\theta + n) [\nil]$ for
+  the integers $n \ge 0$; at $\foc^\theta_0$ they do exactly when $\theta$
+  is not an integer.
+\item At the focus that accepts exactly the scalars $\lambda \emptyconf$,
+  for the numbers $\lambda = \frac12 + n$ and $\lambda = 5 + n$ with the
+  integers $n \ge 0$, and $[\nil]$, \tgt\ types characterise the proofs of
+  every unit-free formula. This focus adds with the gain $4$, and it
+  stacks on the gapped shift set $\{5, 6, \dots\}$.
 \end{enumerate}
 \end{corollary}
 % status: by hand, proof in the paper
@@ -2914,7 +2955,8 @@ So Corollary~\ref{proofs:cor:identity-alone}(2), and the first part
 of~(1), are the case $D^* \tm D$ of~(1) to~(3), and at $\foc_+$ \tgt\ types characterise the proofs
 of unit-free multiplicative linear logic. For $D^* \tm D$, whose only mix
 net is $\pi$, parts~(1) and~(3) of Theorem~\ref{proofs:thm:every-formula}
-give Theorem~\ref{proofs:thm:d-uniform}(1).
+give Theorem~\ref{proofs:thm:d-uniform}(1) and
+Theorem~\ref{proofs:thm:gain}(1).
 
 Part~(5) carries Theorem~\ref{proofs:thm:gain} at $\foc^\theta$ from $D^*
 \tm D$ to every unit-free formula. There the register lemma needs its
@@ -2926,7 +2968,11 @@ locks, and they never reach a reading point; so the series of a proof net
 meets some test in $[\nil]$, which excludes the proof nets plus $\rho
 \emptyconf$ with $\rho > 0$, and the series of a mix net with $k \ge 1$
 mix rules meets some test in $(k + 1) [\nil]$, which $\foc^\theta$
-rejects.
+rejects. At the focus of~(6), $S_\foc$ is not arithmetic, and the
+excesses beyond $\theta_1 = \frac12$ are the integers $n \ge 0$ and the
+numbers $\frac92 + n$; the budgets of the key type bound how many
+excesses a lock adds up, and the gain lets the atom accept every such
+sum.
 
 \begin{remark}[Foci that stack on a gapped shift set]\label{proofs:rem:tame-foci}
 \leavevmode

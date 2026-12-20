@@ -2813,26 +2813,47 @@ $\emptyconf$, the accepted scalars are the $l \emptyconf$ with $l \in
 S_\foc$ and the scalars of $N_\foc$; so every accepted scalar is an
 outcome of $D$, and, by Lemma~\ref{proofs:lem:shifted}, $\pi + r$ is a
 uniform point exactly when $\foc$ absorbs $r$, as in the proof of
-Lemma~\ref{proofs:lem:reach}. \qed
+Lemma~\ref{proofs:lem:reach}.
+
+\emph{Along $E_0$.} Let $\foc$ accept only scalars with finite weights,
+isolate a configuration $E_0$ without literals and add along $E_0$ with a
+gain from some level, and let $f$ be an accepted scalar. Take the proof of
+$D^* \tm D$ that applies the four axioms, then the three tensors of $D$,
+then the three pars of $D^*$, and last the par of $D^* \tm D$; it uses no
+mix rule. Lemma~\ref{proofs:lem:registers}(2), with $m = 0$, gives a test
+$r(p_f)$ of $D^* \tm D$ that meets $\pi$ in $f$, in the interpretation by
+the key type with the budget $4$. By its proof
+(Appendix~\ref{proofs:app-every-formula}, Step~5$'$), a par keeps the
+register of its first premise and adds the test of its second premise
+from the reading; so, in the sequent $D^*, D$, the register series of
+$D^*$ are a register series of one leaf of $D^*$ plus a test of each other
+leaf of $D^*$, and $r(p_f)$ is such a series plus the test $z$ of $D$ of
+that reading. A test of a leaf of $D^*$ is a point or a test of an atom,
+and $\pi$ relabels it to the leaf of $D$ that this leaf dualises; so
+$r(p_f) \circ \pi = z \circ (u + x + v + y)$ for points $u$ and $v$ and
+tests $x$ and $y$ of the atoms, relabelled to the leaves of $D$. So $f$ is
+an outcome of $D$, and $\pi + r$ is a uniform point exactly when $\foc$
+absorbs $r$, as above. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:gain}.}
-Let $\foc$ add with the gain $\kappa$ from the level $\sigma_0$. For $s
-\ge \sigma_0$ in $S_\foc$, the numbers $k s + (k - 1) \kappa$, for $k \ge
-1$, lie in $S_\foc$, by induction; so $\foc$ accepts $\lambda \emptyconf$
-for arbitrarily large $\lambda$, it is not bounded, and it lies in the
-third class exactly when it absorbs only $\zs$. If it absorbs $r$, then
-$\lambda \emptyconf + r$ is accepted for $\lambda \in S_\foc$, so $r = c
-\emptyconf$ for a number $c \ge 0$, as $\foc$ isolates $\emptyconf$.
+Let $\foc$ add along $E_0$ with the gain $\kappa$ from the level
+$\sigma_0$. For $s \ge \sigma_0$ in $S_\foc(E_0)$, the numbers $k s + (k -
+1) \kappa$, for $k \ge 1$, lie in $S_\foc(E_0)$, by induction; so $\foc$
+accepts $\lambda E_0$ for arbitrarily large $\lambda$, it is not bounded,
+and it lies in the third class exactly when it absorbs only $\zs$. If it
+absorbs $r$, then $\lambda E_0 + r$ is accepted for a positive $\lambda
+\in S_\foc(E_0)$, so $r = c E_0$ for a number $c \ge 0$, as $\foc$
+isolates $E_0$.
 
 (1) By Lemma~\ref{proofs:lem:shape}(2), a uniform point of $D^* \tm D$ is
-$c \emptyconf + \lambda$ for a number $c \ge 0$ and a mix net $\lambda$,
-and $\pi$ is the only mix net of $D^* \tm D$ (the proof of
+$c E_0 + \lambda$ for a number $c \ge 0$ and a mix net $\lambda$, and
+$\pi$ is the only mix net of $D^* \tm D$ (the proof of
 Theorem~\ref{proofs:thm:d-uniform}). By
-Proposition~\ref{proofs:prop:register-design}, $\pi + c \emptyconf$ is a
-uniform point exactly when $\foc$ absorbs $c \emptyconf$. So $\pi$ is the
-only one exactly when $\foc$ absorbs only $\zs$.
+Proposition~\ref{proofs:prop:register-design}, $\pi + c E_0$ is a uniform
+point exactly when $\foc$ absorbs $c E_0$. So $\pi$ is the only one
+exactly when $\foc$ absorbs only $\zs$.
 
-(2) Let $s^* \ne \zs$ lie in $N_\foc$. If $\foc$ absorbs $c \emptyconf$,
+(2) Here $E_0 = \emptyconf$. Let $s^* \ne \zs$ lie in $N_\foc$. If $\foc$ absorbs $c \emptyconf$,
 it accepts $s^* + c \emptyconf$, which for $c > 0$ has a positive weight
 on $\emptyconf$ without being a multiple of $\emptyconf$; so $\foc$
 absorbs only $\zs$, and it lies in the third class. If $\pi$ is the only
@@ -2850,7 +2871,8 @@ Theorem~\ref{proofs:thm:scalar-points}(3), (b) $\Rightarrow$ (c). And if
 it includes no interval, (1) applies, and $\pi$ is the only uniform
 point, as $\foc$ lies in the third class.
 
-(3) Let $N_\foc \subseteq \{\zs\}$. If $S_\foc$ includes a half-line $[h,
+(3) Here $E_0 = \emptyconf$. Let $N_\foc \subseteq \{\zs\}$. If $S_\foc$
+includes a half-line $[h,
 \infty)$, with $h > 0$, then $\foc$ absorbs $h \emptyconf$: it accepts
 $(\lambda + h) \emptyconf$ for $\lambda \in S_\foc$, and $\zs + h
 \emptyconf$ if it accepts $\zs$. So in the third class $S_\foc$ includes
@@ -3202,12 +3224,31 @@ alone, and its reading point is $\lambda$. For an accepted scalar $f$, the
 profile $p := \sum_E f(E) \, s E$ is admissible, and the test $r(p)$
 meets $\lambda$ in $f + m j E_0$.
 
-\emph{Case~(2).} Let $T$ be the set of the positive numbers of
-$S_\foc(E_0)$, the numbers $\theta_1 + n \theta_0$ for the integers $n
-\ge 0$, and $L_0$ the set of the scalars $n \theta_0 E_0$ for the integers
-$n \ge 0$. So $\theta_1$ is the least number of $T$, $T + n \theta_0
-\subseteq T$ for the integers $n \ge 0$, and $T$ has no bound. Fix $\rho$
-and $j_0$ in $T$.
+\emph{Case~(2).} Let $\foc$ add along $E_0$ with the gain $\kappa$ from the
+level $\sigma_0$, with $S'$, $\theta_1$, the excesses and the sets $Y_b$ of
+Section~\ref{sec:every-formula}, and let $N := n + 1$ for the number $n$ of
+tensors of $G$. Then:
+\begin{enumerate}
+\item[(Y1)] every number $t \ge \theta_1$ of $S_\foc(E_0)$ lies in $S'$, as
+  $\theta_1 \ge \sigma_0$; and $\theta_1 + \kappa$ is an excess, as $2
+  \theta_1 + \kappa \in S'$ by the gain;
+\item[(Y2)] $M \theta_1 + (M - 1) \kappa \in S'$ for every integer $M \ge
+  1$, by induction, as $(M + 1) \theta_1 + M \kappa = \bigl(M \theta_1 +
+  (M - 1) \kappa\bigr) + \theta_1 + \kappa$;
+\item[(Y3)] for $\rho := (2N + 1) \theta_1 + 2N \kappa$, the number $\rho
+  + y$ lies in $S'$ for every $y \in Y_{2N}$. Indeed $\rho \in S'$
+  by~(Y2), and for numbers $t_1, \dots, t_k$ of $S'$ with $1 \le k \le 2N$,
+  \begin{leftdisplay}
+  \rho + \textstyle\sum_{i \le k} (t_i - \theta_1) &= \bigl(\textstyle
+    \sum_{i \le k} t_i + (k - 1) \kappa\bigr)\\
+  &\quad + \bigl((2N + 1 - k) \theta_1 + (2N - k) \kappa\bigr) + \kappa,
+  \end{leftdisplay}
+  where the first bracket lies in $S'$ by the gain and the second
+  by~(Y2); and every excess is some $t - \theta_1$ with $t \in S'$,
+  by~(Y1).
+\end{enumerate}
+And $S'$ has no bound, as it holds $2 s + \kappa$ with each of its numbers
+$s$. Fix $j_0 \in S'$.
 
 \emph{Step~1$'$ (keys).} For a finite set $I$ of \emph{keys}, a profile
 over $I$ is a formal sum $p$ of monomials $p(\mu) \, \mu$, with $\mu = s^k
@@ -3218,27 +3259,33 @@ configuration $E$ without literals, its \emph{payload}, and $p(\mu) \in
 \emph{lock value} $p_d$ at a key $d$ is the scalar obtained by putting $s =
 0$, $s_d = 1$ and the other keys $0$, which keeps the monomials without
 $s$ whose only key, if any, is $d$. A monomial with $s$ and a key, or with
-two different keys, enters no value. The profile is \emph{admissible} when
-$\foc$ accepts $p_v$ and $p_d \in L_0$ for every $d \in I$; for one key
-$d$, with $s' := s_d$, these are the admissible keyed profiles of
-Section~\ref{sec:every-formula}. For lists $\ell$ and $\ell_d$, $d \in I$,
-of ground literals, $p^{\ell, (\ell_d)}$ is the series of the clauses $[E,
-\ell^k, \prod_d \ell_d^{i_d}]$ with the weights $p(\mu)$. A
-\emph{register} of a formula $K$ over $I$ is a series $c$ on the leaves of
-$K$ with $\lfree(c) = \zs$ and nonempty lists $\ell$ and $\ell_d$, $d \in
-I$, of ground literals at the leaves of $K$, such that $r(p) := c +
-p^{\ell, (\ell_d)}$ is a test of $K$ for every admissible profile $p$ over
-$I$. As in Step~2, $(\Gamma, \lambda)$ \emph{reads} a scalar $\sigma$
-with finite weights at $K$ when there are tests $\gamma_J$ of the other
-formulas $J$ of $\Gamma$, with $\lfree(\gamma_J) = \zs$, and a register of
-$K$ over some set of keys, with $r(p) \circ \eta = p_v + \sigma$ for every
-admissible $p$; no test need split.
+two different keys, enters no value. A \emph{budget} $b$ on $I$ is an
+integer $b(d) \ge 1$ for each key $d \in I$, and the profile is
+\emph{admissible with the budget} $b$ when $\foc$ accepts $p_v$ and $p_d
+\in Y_{b(d)} E_0$ for every $d \in I$; for one key $d$, with $s' := s_d$,
+these are the keyed profiles admissible with the budget $b(d)$ of
+Section~\ref{sec:every-formula}. The profiles whose lock values are all
+$\zs$ are admissible with every budget when $\foc$ accepts their value. For
+lists $\ell$ and $\ell_d$, $d \in I$, of ground literals, $p^{\ell,
+(\ell_d)}$ is the series of the clauses $[E, \ell^k, \prod_d
+\ell_d^{i_d}]$ with the weights $p(\mu)$. A \emph{register} of a formula
+$K$ over $I$, with the budget $b$, is a series $c$ on the leaves of $K$
+with $\lfree(c) = \zs$ and nonempty lists $\ell$ and $\ell_d$, $d \in I$,
+of ground literals at the leaves of $K$, such that $r(p) := c + p^{\ell,
+(\ell_d)}$ is a test of $K$ for every profile $p$ over $I$ admissible with
+the budget $b$. As in Step~2, $(\Gamma, \lambda)$ \emph{reads} a scalar
+$\sigma$ with finite weights at $K$ when there are tests $\gamma_J$ of the
+other formulas $J$ of $\Gamma$, with $\lfree(\gamma_J) = \zs$, and a
+register of $K$ over some set of keys, with some budget $b$, with $r(p)
+\circ \eta = p_v + \sigma$ for every $p$ admissible with the budget $b$; no
+test need split.
 
 \emph{Step~2$'$ (one atom).} At a leaf $\alpha$ take $c := \rho [\sy
 a^-(t_2), E_0] + [\sy a^-(t_3)]$ and $\ell := (\sy a^-(t_0))$, with one
-key $d$ and $\ell_d := (\sy a^-(t_2))$; at a leaf $\alpha^*$ take $c :=
-[\sy a^+(t_2)]$, $\ell := (\sy a^+(t_1))$ and $\ell_d := (\sy a^+(t_3))$,
-whose series $r(p)$ are the generators of the key type. By
+key $d$, $\ell_d := (\sy a^-(t_2))$ and the budget $N$; at a leaf
+$\alpha^*$ take $c := [\sy a^+(t_2)]$, $\ell := (\sy a^+(t_1))$, $\ell_d
+:= (\sy a^+(t_3))$ and the budget $N$, whose series $r(p)$ are the
+generators of the key type with the budget $N$. By
 Lemma~\ref{lem:stars}, as each literal is capped by its own instance of a
 clause with one literal, the series $r(p)$ of a leaf $\alpha$ meets $[\sy
 a^+(t_0)]$ in $p_v$, as only its clauses without keys find partners. It
@@ -3247,9 +3294,9 @@ in $\rho E_0 + p_d + p'(0, 1)$: the clause $[\sy a^+(t_2)]$ caps $\rho [\sy
 a^-(t_2), E_0]$ and the clauses of $r(p)$ with keys and without $\sy
 a^-(t_0)$, the lock $[\sy a^-(t_3)]$ caps the clauses of the generator
 with keys and without $\sy a^+(t_1)$, and the literals $\sy a^-(t_0)$ and
-$\sy a^+(t_1)$ find no partner. For admissible $p$ and $p'$ these scalars
-are accepted, the second as it is $(\rho + n \theta_0) E_0$ for an integer
-$n \ge 0$. So both are registers. The series $y := j_0 [\sy a^-(t_0), E_0]
+$\sy a^+(t_1)$ find no partner. For $p$ and $p'$ admissible with the
+budget $N$ these scalars are accepted, the second as it is $(\rho + y)
+E_0$ for some $y \in Y_{2N}$, by~(Y3). So both are registers. The series $y := j_0 [\sy a^-(t_0), E_0]
 + [\sy a^-(t_1)]$ meets $[\sy a^+(t_0)]$ in $j_0 E_0$ and the second
 generator in $p'(1, 0)$, so it is a test; and the series $r(p)$ of a leaf
 $\alpha^*$ meets $y$ in $p_v$. So the axioms read $\zs$ at both formulas,
@@ -3258,17 +3305,19 @@ as in Step~5, with the tests $[\sy a_i^+(t_0)]$ and $y$.
 \emph{Step~3$'$ (outcomes beyond $\theta_1 E_0$).} Let $x$ be a test of a
 formula with $\lfree(x) = \theta_1 E_0$, and $g$ a point. Then $x \circ g$
 is accepted, and its weight on $E_0$ is at least $\theta_1 > 0$, as the
-clauses of $\lfree(x)$ stand alone; so $x \circ g = t E_0$ with $t \in T$
-and $t \ge \theta_1$, and $x \circ g - \theta_1 E_0 \in L_0$. Every formula
-with a register over $I$ has such a test: for the least integer $k$ with
-$k \theta_0 \ge \theta_1$, the profile $\theta_1 E_0 + \sum_{d \in I} (k
-\theta_0 - \theta_1) s_d E_0$ has the value $\theta_1 E_0$ and the lock
-values $k \theta_0 E_0$, so it is admissible, and the test $r$ of it has
-the literal-free part $\theta_1 E_0$.
+clauses of $\lfree(x)$ stand alone; so $x \circ g = t E_0$ for a number $t
+\ge \theta_1$ of $S_\foc(E_0)$, as $\foc$ isolates $E_0$, and $x \circ g
+- \theta_1 E_0$ is an excess times $E_0$. Every formula with a register
+over $I$, with a budget $b$, has such a test: the profile $\theta_1 E_0 +
+\sum_{d \in I} \kappa s_d E_0$ has the value $\theta_1 E_0$ and the lock
+values $(\theta_1 + \kappa) E_0$, with $\theta_1 + \kappa \in Y_1
+\subseteq Y_{b(d)}$ by~(Y1), so it is admissible with the budget $b$, and
+the test $r$ of it has the literal-free part $\theta_1 E_0$.
 
-\emph{Step~4$'$ (any profile).} Let a register of $K$ over $I$ have $r(p)
-\circ \eta = p_v + \sigma$ for every admissible $p$, with $\sigma$ of
-finite weights. Then the execution of $r(q) + \eta$ on the leaves of $K$
+\emph{Step~4$'$ (any profile).} Let a register of $K$ over $I$, with a
+budget $b$, have $r(p) \circ \eta = p_v + \sigma$ for every $p$ admissible
+with the budget $b$, with $\sigma$ of finite weights. Then the execution
+of $r(q) + \eta$ on the leaves of $K$
 is $q_v + \sigma$ for every profile $q$ over $I$ whose payloads have no
 literals at the leaves of $K$. As the literals of $\ell$ and of the
 $\ell_d$ are ground, a payload changes no link, equation or automorphism
@@ -3278,29 +3327,31 @@ its payload clauses, their \emph{shapes}; and its residual is the one with
 the payloads $\emptyconf$, with the payloads of its instances added. A
 payload clause of shape $(0, 0)$ has no literals and stands alone.
 \begin{itemize}
-\item[(i)] For a shape $(k, 0)$ with $k \ge 1$ and $\varphi \in T$, the
-  profile $\varphi s^k E_0$ is admissible, with the value $\varphi E_0$ and
-  the lock values $\zs$. As in Step~4, $c \circ \eta + \sum_{b \ge 1}
-  \varphi^b \Delta_b E_0^b = \varphi E_0 + \sigma$ for every $\varphi \in
-  T$, where $\Delta_b$ collects the classes with $b$ instances of the
-  payload clause; as $T$ has no bound and the left side is a power series
-  in $\varphi$ with nonnegative coefficients, $\Delta_b = \zs$ for $b \ge
-  2$, $\Delta_1 = \emptyconf$ and $c \circ \eta = \sigma$.
+\item[(i)] For a shape $(k, 0)$ with $k \ge 1$ and $\varphi \in S'$, the
+  profile $\varphi s^k E_0$ is admissible with the budget $b$, with the
+  value $\varphi E_0$ and the lock values $\zs$. As in Step~4, $c \circ
+  \eta + \sum_{b' \ge 1} \varphi^{b'} \Delta_{b'} E_0^{b'} = \varphi E_0 +
+  \sigma$ for every $\varphi \in S'$, where $\Delta_{b'}$ collects the
+  classes with $b'$ instances of the payload clause; as $S'$ has no bound
+  and the left side is a power series in $\varphi$ with nonnegative
+  coefficients, $\Delta_{b'} = \zs$ for $b' \ge 2$, $\Delta_1 =
+  \emptyconf$ and $c \circ \eta = \sigma$.
 \item[(ii)] Let a class have an instance of a payload clause with a key,
   or at least two payload instances. Give its shapes the payload $E_0$;
-  give one of its shapes $(k, 0)$ with $k \ge 1$ the weight $\varphi \in
-  T$ and the others $\theta_0$, adding the shape $(1, 0)$ with the weight
-  $\varphi$ if it has none; give its shapes with the single key $d$ the
-  weight $n \theta_0$, for an integer $n \ge 1$, and its other shapes with
-  keys the weight $t \ge 0$. This profile is admissible: its value is
-  $(\varphi + a \theta_0) E_0$ for an integer $a \ge 0$, and its lock
-  values lie in $L_0$. Its execution is its value plus $\sigma$, which
-  depends on neither $n$ nor $t$ and is affine in $\varphi$, while the
-  class adds a monomial in these numbers with a positive coefficient to a
-  power series with nonnegative coefficients. So the class has no instance
-  with a key and at most one instance of the shape with the weight
-  $\varphi$, and then no other payload instance, as the classes with that
-  instance alone already give the coefficient $E_0$ of $\varphi$, by~(i).
+  give its shapes $(k, 0)$ with $k \ge 1$ the weights $\varphi \pi_\mu$,
+  for $\varphi \in S'$ and positive numbers $\pi_\mu$ that add up to $1$,
+  adding the shape $(1, 0)$ with the weight $\varphi$ if it has none; give
+  its shapes without $s$ whose single key is $d$ the weights $y_d
+  \pi'_\mu$, for $y_d \in \{0, \theta_1 + \kappa\}$ and positive numbers
+  $\pi'_\mu$ that add up to $1$; and give its other shapes with keys the
+  weight $t \ge 0$. This profile is admissible with the budget $b$: its
+  value is $\varphi E_0$, and its lock values $y_d E_0$ lie in $Y_1 E_0
+  \subseteq Y_{b(d)} E_0$, by~(Y1). Its execution is its value plus
+  $\sigma$, which is affine in $\varphi$ and depends on neither the $y_d$
+  nor $t$, while the class adds a monomial in these numbers with a
+  positive coefficient to a power series with nonnegative coefficients. So
+  the class has no instance with a key, as $y_d$ and $t$ may be $0$ or
+  not, and at most one payload instance, as $S'$ has no bound.
 \end{itemize}
 So every class with a payload instance has exactly one, of a shape $(k,
 0)$ with $k \ge 1$, and by~(i) these classes turn each payload clause
@@ -3311,23 +3362,31 @@ execution is $q_v + \sigma$.
 \emph{Step~5$'$ (the rules).} We show, by induction on a proof of a
 sequent $\Gamma$ with $m$ mix rules, with $\lambda$ the sum of its axiom
 wires, that for all accepted $f_1, \dots, f_m$, one for each mix rule,
-$(\Gamma, \lambda)$ reads $f_1 + \dots + f_m$ at each of its formulas.
-Keys are names, so the registers of the two premises of a rule may be
-taken over disjoint sets of keys. The axioms are Step~2$'$. \emph{Par}: as
-in Step~5, without splitting; at $G \tm H$ the register $(c + \gamma_H,
-\ell, (\ell_d))$ is over the keys of the register at $G$.
+$(\Gamma, \lambda)$ reads $f_1 + \dots + f_m$ at each of its formulas $K$,
+with a register whose keys belong to leaves of $K$ and whose budget is
+$b_K$: for a key $d$, $b_K(d)$ is $N$ minus the number of the tensors $G'
+\tp H'$ of $K$ with the leaf of $d$ in $H'$. The formulas of the proof are
+subformulas of $G$, with at most $n$ tensors, so $b_K(d) \ge 1$. Keys are
+names, so the registers of the two premises of a rule may be taken over
+disjoint sets of keys. The axioms are Step~2$'$, with the key of each leaf
+and the budget $N$. \emph{Par}: as in Step~5, without splitting; at $G
+\tm H$ the register $(c + \gamma_H, \ell, (\ell_d))$ is over the keys of
+the register at $G$, with the same budget, which is $b_{G \tm H}$ on these
+keys.
 
 \emph{Tensor} (a), at $G \tp H$. Let $(c_1, \ell_1, (\ell_d)_{d \in
 I_1})$ and $(c_2, \ell_2, (\ell_d)_{d \in I_2})$ be the registers at $G$
 and $H$, with $I_1 \cap I_2 = \emptyset$ and the reading points $g_0$ and
-$h_0$, and $x$ the test of $G$ of Step~3$'$. Take the register over $I_1
-\cup I_2$ with
+$h_0$, the budgets $b_1 = b_G$ and $b_2 = b_H$, and $x$ the test of $G$ of
+Step~3$'$. Take the register over $I_1 \cup I_2$ with
 \begin{leftdisplay}
 &c := c_2 + \ell_2 \cdot c_1 + \textstyle\sum_{d \in I_2} \ell_d \cdot (x
   - \theta_1 E_0),
 \end{leftdisplay}
 the list $\ell_1 \ell_2^{|\ell_1|}$, the lists $\ell_d \ell_2^{|\ell_d|}$
-for $d \in I_1$ and the lists $\ell_d$ for $d \in I_2$. So the clause of a
+for $d \in I_1$ and the lists $\ell_d$ for $d \in I_2$, and the budget $b
+:= b_{G \tp H}$, which is $b_1$ on $I_1$ and $b_2 - 1$ on $I_2$. Let $p$ be
+admissible with the budget $b$. So the clause of a
 monomial $s^k \prod_d s_d^{i_d} E$ of $p$ is $\ell_2 \cdot [E, \ell_1^k,
 \prod_{d \in I_1} \ell_d^{i_d}]$ with the literals $\prod_{d \in I_2}
 \ell_d^{i_d}$ added, and $\lfree(c) = \zs$. Let $g$ and $h$ be points of
@@ -3342,8 +3401,9 @@ $\Psi_g$ keeps the classes without keys of $I_2$; they contain no clause
 of the copies of $x - \theta_1 E_0$, so they are the classes of $r_1(p^G)
 + g$, with copies of $\ell_2$, where $p^G$ keeps the monomials of $p$
 without keys of $I_2$. This profile over $I_1$ has the value $p_v$ and the
-lock values of $p$ at the keys of $I_1$, so it is admissible, and the
-value of $\Psi_g$ is $r_1(p^G) \circ g$, which is accepted. The lock value
+lock values of $p$ at the keys of $I_1$, so it is admissible with the
+budget $b_1$, and the value of $\Psi_g$ is $r_1(p^G) \circ g$, which is
+accepted. The lock value
 of $\Psi_g$ at $d \in I_2$ keeps the classes without copies of $\ell_2$
 and without keys of $I_2$ other than $d$. Every clause of $c_1$ has a
 literal, and so has every clause of $p^{\ell_1, (\ell_d)}$ with $k \ge 1$
@@ -3351,8 +3411,9 @@ or a key of $I_1$; so these classes are the clauses of $p$ without $s$
 whose only key, if any, is $d$, which stand alone, and the classes of $g$
 and of the copy of $x - \theta_1 E_0$ tagged with $\ell_d$, which give $x
 \circ g - \theta_1 E_0$. So the lock value is $p_d + x \circ g - \theta_1
-E_0 \in L_0 + L_0 \subseteq L_0$, by Step~3$'$. Thus $\Psi_g$ is
-admissible, $r(p)$ meets $g + h$ in $r_2(\Psi_g) \circ h$, which is
+E_0$, which lies in $(Y_{b(d)} + Y_1) E_0 \subseteq Y_{b_2(d)} E_0$, by
+Step~3$'$. Thus $\Psi_g$ is admissible with the budget $b_2$, $r(p)$ meets
+$g + h$ in $r_2(\Psi_g) \circ h$, which is
 accepted, and $r(p)$ is a test of $G \tp H$. The reading point is $g_0 +
 h_0$, and by Step~4$'$ at $H$ and the reading at $G$, $r(p)$ meets it in
 $r_1(p^G) \circ g_0 + \sigma_2 = p_v + \sigma_1 + \sigma_2$.
@@ -3368,7 +3429,8 @@ $G \tp H$ by
 \end{leftdisplay}
 As in~(a), executing $q + g$ on the leaves of $G$ gives a series $r_2(\Psi)$
 for a profile $\Psi$ with the value $\gamma_G \circ g$, which is accepted,
-and the lock values $x \circ g - \theta_1 E_0 \in L_0$; so $q$ is a test,
+and the lock values $x \circ g - \theta_1 E_0$, which lie in $Y_1 E_0$ by
+Step~3$'$; so $\Psi$ is admissible with the budget $b_H$, $q$ is a test,
 and $\lfree(q) = \zs$. And $q = r_2(p_G)$ for the profile
 $p_G := \sum_C \gamma_G(C) \, s^{k_C} C + \sum_{d \in I_2} \sum_C x'(C) \,
 s_d^{k_C} C$, where $x' := x - \theta_1 E_0$ and $k_C$ counts the
@@ -3383,8 +3445,9 @@ the accepted scalar $f$ of this rule. At a formula of $\Gamma_1$, keep its
 reading, choose a formula $K'$ of $\Gamma_2$ with the register $(c', \ell',
 (\ell'_d))$ and the reading point $\eta'$, take the tests of the reading
 at $K'$, and test $K'$ by $r'(p_f) = c' + \sum_E f(E) \, [E, \ell']$ for
-the profile $p_f := \sum_E f(E) \, s E$, which is admissible, with the
-value $f$ and the lock values $\zs$; its literal-free part is $\zs$. The
+the profile $p_f := \sum_E f(E) \, s E$, which is admissible with every
+budget, with the value $f$ and the lock values $\zs$; its literal-free
+part is $\zs$. The
 leaves of $\Gamma_2$ execute to $f + \sigma_2$, so the new reading point is
 the old one plus $f + \sigma_2$. At a formula of $\Gamma_2$ the same
 holds, with the premises exchanged.
@@ -3694,7 +3757,8 @@ For~(1) and~(2), let $\foc$ stack on a shift set $\Theta'$ along a
 configuration $E_0$ without literals that holds a positive number; the
 register lemma applies in the interpretation by $A_{\Theta'}$, and we fix
 $j > 0$ in $\Theta'$. Or let $\foc$ meet case~(2) of the register lemma,
-along $E_0$, in the interpretation by the key type.
+along $E_0$, in the interpretation by the key type with the budget $n +
+1$, for the number $n$ of tensors of $G$.
 
 (1) A proof net is the linking of a proof without the mix rule
 (Appendix~\ref{app:nets-uniform}), so for every accepted $f$ some test
@@ -3712,12 +3776,13 @@ $f_1 := \theta_1 E_0$ and $f_2, \dots, f_m$ accepted: $\foc$ accepts $f +
 f_1 + \dots + f_m + r$ for every accepted $f$, so it absorbs $f_1 + \dots
 + f_m + r \ne \zs$.
 
-(3) By Lemma~\ref{proofs:lem:shape}(1), (3) or~(2), the last for the foci
-of case~(2) of the register lemma, as the proof of case~(2) of the shape
-lemma shows, a uniform point is $r + \lambda$ with $r := \lfree(u)$ and
-$\lambda$ a mix net. In the third class $\foc$
-absorbs only $\zs$, so $\lambda$ is a proof net by~(2), and $r = \zs$
-by~(1). Conversely the series of proof nets are uniform points.
+(3) By Lemma~\ref{proofs:lem:shape}(1), (2) or~(3), a uniform point $u$
+is $r + \lambda$ with $r := \lfree(u)$ and $\lambda$ a mix net. Parts~(1)
+and~(2) hold at these foci: a gapped shift set holds a positive number,
+and so does the shift set of case~(3) of the shape lemma, and a focus of
+its case~(2) meets case~(2) of the register lemma. In the third class
+$\foc$ absorbs only $\zs$, so $\lambda$ is a proof net by~(2), and $r =
+\zs$ by~(1). Conversely the series of proof nets are uniform points.
 
 (4) A focus that stacks on a shift set $\Theta$ along a configuration
 $E$, with a positive number in $\Theta$, accepts $j E$ for arbitrarily
@@ -3725,9 +3790,9 @@ large $j$, as $\Theta + \Theta \subseteq \Theta$, so it is not bounded; it
 accepts a scalar, so it lies in the third class unless it absorbs some $r
 \ne \zs$. A gapped shift set holds a positive number, and so does the
 shift set of case~(3) of Lemma~\ref{proofs:lem:shape}; a focus of case~(2)
-of the register lemma accepts $t E_0$ for the positive numbers $t$ of
-$S_\foc(E_0)$, which have no bound, so it is not bounded either. In
-the third class, (3) gives every unit-free formula. If $\foc$ absorbs $r \ne \zs$, then
+of the shape lemma accepts $t E_0$ for the numbers $t$ of the set $S'$ of
+Section~\ref{sec:every-formula}, which has no bound, so it is not bounded
+either. In the third class, (3) gives every unit-free formula. If $\foc$ absorbs $r \ne \zs$, then
 $w + r$ and $\pi + r$ are uniform points
 (Proposition~\ref{prop:absorbed-act}) that are not series of proof nets.
 \qed
@@ -3765,9 +3830,11 @@ applies. As $S_{\foc_+^{\mathrm{sw}}} = \{1\}$, the focus has no shift
 set along $\emptyconf$, which would hold some $j$ and $2j$, and it adds
 with no gain from any level, as $1 + 1 + \kappa \ne 1$ for $\kappa > 0$.
 
-(5) Let $T$ be the set of the positive numbers of $S_\foc(E_0)$; as $\foc$
-rejects $\zs$, the multiples of $E_0$ that it accepts are the $t E_0$ for
-$t \in T$. An absorbed scalar $r$ is a multiple of $E_0$, as $\foc$
+(5) The focus meets case~(2) of Lemma~\ref{proofs:lem:shape}, by the
+paragraph after the proof of that case. Let $T$ be the set of the
+positive numbers of $S_\foc(E_0)$, the numbers $\theta_1 + n \theta_0$; as
+$\foc$ rejects $\zs$, the multiples of $E_0$ that it accepts are the $t
+E_0$ for $t \in T$. An absorbed scalar $r$ is a multiple of $E_0$, as $\foc$
 accepts $\theta_1 E_0 + r$, which has a positive weight on $E_0$. Let
 $\foc$ accept a scalar $f$ with the weight $0$ on $E_0$, so that $f \ne
 \zs$. If $\foc$ absorbed $c E_0$ with $c > 0$, it would accept $f + c
@@ -3783,15 +3850,38 @@ claim. The focus $\foc^\theta$ accepts only scalars with finite weights,
 isolates $\emptyconf$, rejects $\zs$, has the arithmetic
 $S_{\foc^\theta}$ of the numbers $\theta + n$ and accepts $[\nil]$; the
 second focus does the same along $[\nil]$, with $\emptyconf$ in place of
-$[\nil]$. The focus $\foc^\theta_0$ meets case~(2) of
-Lemma~\ref{proofs:lem:registers} along $\emptyconf$, as the positive
-numbers of $S_{\foc^\theta_0}$ are the $\theta + n$, and it is not
+$[\nil]$. The focus $\foc^\theta_0$ accepts only scalars with finite
+weights, isolates $\emptyconf$, and the positive numbers of
+$S_{\foc^\theta_0}$ are the $\theta + n$; so it meets case~(2) of
+Lemma~\ref{proofs:lem:shape} along $\emptyconf$, and it is not
 bounded. A scalar $r \ne \zs$ that it absorbs is accepted, as $\zs$ is, so
 $r = (\theta + n') \emptyconf$ for an integer $n' \ge 0$, and $\theta +
 \theta + n' \in \theta + \mathbb{Z}$; so $\theta$ is an integer.
 Conversely, for an integer $\theta \ge 1$ it absorbs $\theta \emptyconf$.
 So it lies in the third class exactly when $\theta$ is not an integer, and
-Theorem~\ref{proofs:thm:every-formula}(4) applies. \qed
+Theorem~\ref{proofs:thm:every-formula}(4) applies.
+
+(6) Let $\foc$ be this focus, so that $S_\foc$ is the set of the numbers
+$\frac12 + n$ and $5 + n$ for the integers $n \ge 0$. It accepts only
+scalars with finite weights, and it isolates $\emptyconf$, as $[\nil]$ has
+the weight $0$ on $\emptyconf$. It adds with the gain $4$ from the level
+$0$: for the integers $n, n' \ge 0$, $(\frac12 + n) + (\frac12 + n') + 4 =
+5 + n + n'$, $(\frac12 + n) + (5 + n') + 4 = \frac12 + (9 + n + n')$ and
+$(5 + n) + (5 + n') + 4 = 5 + (9 + n + n')$. And $S_\foc$ includes no
+interval of positive length. So $\foc$ meets case~(2) of
+Lemma~\ref{proofs:lem:shape} along $\emptyconf$, and it is not bounded. If
+it absorbs $r$, it accepts $\frac12 \emptyconf + r$, which has a positive
+weight on $\emptyconf$, so $r = c \emptyconf$ for a number $c \ge 0$; and
+it accepts $[\nil] + c \emptyconf$, which would be a multiple of
+$\emptyconf$ if $c > 0$, as $\foc$ isolates $\emptyconf$; so $c = 0$. So $\foc$ lies in the third class, and
+Theorem~\ref{proofs:thm:every-formula}(4) applies. The set $\Theta := \{5,
+6, \dots\}$ is a shift set along $\emptyconf$. A tolerated scalar $l$
+makes $l + 5 \emptyconf$ accepted, with a positive weight on $\emptyconf$,
+so $l = c \emptyconf$ with $c + j \in S_\foc$ for every $j \in \Theta$,
+which holds exactly when $2c$ is an integer $\ge 0$. So $L_\Theta$ is the
+set of the scalars $\frac k2 \emptyconf$ for the integers $k \ge 0$, which
+is closed under sums, with finite weights that include no interval; so
+$\Theta$ is gapped, and $\foc$ stacks on it. \qed
 
 \paragraph{Proof of Remark~\ref{proofs:rem:tame-foci}.}
 In each item $\foc$ isolates $\emptyconf$, so a tolerated scalar, which
