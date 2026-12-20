@@ -19,8 +19,9 @@ So the computable bound `decisionHeight` of `Width/ShiftGradedDecision.lean` rea
 the recurrence, with the same value (`wordHeightBound_eq_length`, `decisionHeight_eq_length`).
 
 Uses, from the core: `ResourceAlphabet.leaves`, `ResourceAlphabet.enumerate`. From Lean's library
-and Mathlib: `List.length_flatMap`, `List.length_append`, `List.length_map`, `List.length_range`,
-`List.length_sublists`. From this package: `Width/WordStates.lean` (`stateList`).
+and Mathlib: `List.flatMap_cons`, `List.length_cons`, `List.length_append`, `List.length_map`,
+`List.length_range`, `List.length_sublists`. From this package: `Width/WordStates.lean`
+(`stateList`).
 -/
 
 namespace Contraction

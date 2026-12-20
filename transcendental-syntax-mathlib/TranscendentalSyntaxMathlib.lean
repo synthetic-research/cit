@@ -240,3 +240,4 @@ import TranscendentalSyntaxMathlib.Width.WordStates
 import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
+import TranscendentalSyntaxMathlib.Width.RouteHeightCheck
