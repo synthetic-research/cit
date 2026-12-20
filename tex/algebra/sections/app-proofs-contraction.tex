@@ -1008,6 +1008,133 @@ configurations, and the contraction modulo commutativity with a unit of
 the pair with the arguments $\sy f(x, y)$ and $\sy a$ has two.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-collapsing} (Idempotency and units)]
+(1) In the proof of Theorem~\ref{thm:contraction-indicator}(3), (A1) and
+(A4) serve only through Lemma~\ref{lem:contraction-cones}, whose
+conclusion is count-faithfulness, and (A2) and (A3) through
+Lemma~\ref{lem:contraction-compose} and parts (1) and (2).
+
+(2) For idempotency and for commutativity with a unit, the proof of
+Proposition~\ref{prop:contraction-idempotent} gives (A1)--(A3),
+decomposability and the failure of (A4). The same arguments apply to
+commutativity with idempotency, whose normal forms replace each subterm
+$\sy f(u, u')$, with $u$ and $u'$ equal up to the order of the arguments
+of $\sy f$, by $u$, and whose splittings are those of idempotency with
+$\{s_1 \eqd t_2, s_2 \eqd t_1\}$ added; and to a left unit, whose normal
+forms replace each subterm $\sy f(\sy e, u)$ by $u$, with the subterm
+property unless $y\sigma =_E \sy e$. Modulo a left unit, a substitution
+$\sigma$ unifies $\sy f(s_1, s_2) \eqd \sy f(t_1, t_2)$ exactly when it
+unifies one of $\{s_1 \eqd t_1, s_2 \eqd t_2\}$,
+$\{s_1 \eqd \sy e, s_2 \eqd \sy f(t_1, t_2)\}$ and
+$\{t_1 \eqd \sy e, t_2 \eqd \sy f(s_1, s_2)\}$, as no first argument
+collapses, or one does; it unifies $\sy f(s_1, s_2) \eqd u$, for a
+constant $u$ or a term $u$ with another symbol, exactly when it unifies
+$\{s_1 \eqd \sy e, s_2 \eqd u\}$; and it unifies $x \eqd \sy f(t_1, t_2)$,
+for a variable $x$ of $t_1$ or $t_2$, exactly when it unifies
+$\{t_1 \eqd \sy e, x \eqd t_2\}$, as otherwise the normal form of
+$x\sigma$ would be $\sy f$ applied to those of $t_1\sigma$ and
+$t_2\sigma$, so not $\sy e$, and a proper subterm of itself, by the
+subterm property. (A4) fails, as $\{x \mapsto y\}$ and
+$\{x \mapsto \sy f(z, y)\}$ on $\{x\}$ are instances of each other,
+through $\{y \mapsto \sy f(z, y)\}$ and through $\{z \mapsto \sy e\}$.
+
+For count-faithfulness, write $\equiv$ for equality of terms up to the
+order of the arguments of the occurrences of $\sy f$ when $\sy f$ is
+commutative, and for syntactic equality otherwise; two terms are equal
+modulo $E$ exactly when their normal forms are $\equiv$-equal. Take
+substitutions with normal values. For such a $\theta$ on $V$ and a ground
+$\eta$ on $V$, let $N_\theta(\eta)$ be the number of ground substitutions
+$\gamma$ of the new variables of $\theta$, with normal values, none of
+them $\sy e$ when there is a unit, such that each term $x\theta\gamma$,
+for $x \in V$, substituted without normalising, is normal and
+$\equiv$-equal to the normal form of $x\eta$: the factorisations in which
+nothing collapses.
+
+\emph{The counts $N_\theta$ are independent}: if
+$\sum_i b_i N_{\theta_i} = 0$ over pairwise different classes, every $b_i$
+is $0$. Call $\theta'$ a \emph{plain instance} of $\theta$ when
+$\theta' \equiv \theta\zeta$ on $V$ for a substitution $\zeta$, without
+normalising. As $\equiv$ keeps sizes and the leaves of terms, two
+substitutions that are plain instances of each other are renamings of
+each other: $\zeta$ must send the new variables to variables, injectively.
+Let $\theta_i$ be a plain instance of no other $\theta_j$, choose distinct
+constants $\sy k_z$ for its new variables $z$, in no axiom and in no term
+$x\theta_j$, and let $\kappa := \{z \mapsto \sy k_z\}$ and
+$\eta := \theta_i\kappa$. Then $\theta_i\kappa$ is normal, since replacing
+each $\sy k_z$ by $z$ would turn a collapse of it into one of $\theta_i$;
+so $N_{\theta_i}(\eta) \ge 1$. If $N_{\theta_j}(\eta) \ge 1$, through
+$\gamma$, then replacing each $\sy k_z$ by $z$ in
+$\theta_j\gamma \equiv \theta_i\kappa$ makes $\theta_i$ a plain instance of
+$\theta_j$, so $j = i$. Hence $b_i = 0$, and induction on the number of
+terms ends the argument.
+
+\emph{Units.} Sort the factorisations $\gamma$ of $\eta$ through $\theta$ by
+the set $Z$ of the new variables that $\gamma$ sends to $\sy e$, and let
+$\theta_Z$ be $\theta\{z \mapsto \sy e : z \in Z\}$ with normal values.
+Normalising deletes occurrences of $\sy e$ only, so the new variables of
+$\theta_Z$ are those of $\theta$ outside $Z$; and $\gamma$ off $Z$, whose
+values are not $\sy e$, makes $\theta_Z\gamma$ normal. So
+$\chi_\theta = \sum_Z N_{\theta_Z}$. If
+$\sum_\theta a_\theta \chi_\theta = 0$ over pairwise different classes,
+the class $\theta_0$ with the most new variables has the coefficient
+$a_{\theta_0}$ on $N_{\theta_0}$, as each $\theta_Z$ with $Z \ne \emptyset$
+has fewer; so $a_{\theta_0} = 0$, by independence, and so on.
+
+\emph{Idempotency}, with or without commutativity. Let $\operatorname{Sub}(\theta)$ be the
+set of the $\equiv$-classes of the subterms of the terms $x\theta$, for
+$x \in V$, variables included, $\Psi(\theta)$ its number of elements, and
+$F(\theta)$ the set of its elements with the symbol $\sy f$. A
+factorisation $\gamma$ makes $\theta\gamma$ normal exactly when no
+$n = \sy f(n_1, n_2)$ in $F(\theta)$ has $n_1\gamma =_E n_2\gamma$, by
+induction on the subterms of $\theta$. So, by inclusion--exclusion over
+the nonempty sets $J \subseteq F(\theta)$ of such collapses,
+\begin{leftdisplay}
+\chi_\theta = N_\theta + \sum_{\emptyset \ne J \subseteq F(\theta)}
+  (-1)^{\lvert J\rvert + 1} S_J,
+\end{leftdisplay}
+where $S_J(\eta)$ counts the factorisations of $\eta$ through $\theta$
+that unify the set $E_J$ of the equations $n_1 \eqd n_2$ for $n \in J$.
+By Theorem~\ref{thm:contraction-decomposable}, the indicator function of
+the ground unifiers of $E_J$ on the new variables of $\theta$ is
+$\chi_{R_J}$, for an integer combination $R_J$ of solved unifiers $\rho$
+that its proof builds, and $S_J = \sum_\rho R_J(\rho) \, \chi_{\theta\rho}$,
+by Lemma~\ref{lem:contraction-compose}. We show that
+$\Psi(\theta\rho) < \Psi(\theta)$, with $\theta\rho$ taken with normal
+values. Then, by induction on $\Psi$, $\chi_\theta$ is $N_\theta$ plus an
+integer combination of counts $N_q$ with $\Psi(q) < \Psi(\theta)$, and,
+in $\sum_\theta a_\theta \chi_\theta = 0$, the class $\theta_0$ with the
+largest $\Psi$ has the coefficient $a_{\theta_0}$ on $N_{\theta_0}$; so
+$a_{\theta_0} = 0$, by independence, and so on.
+
+Call a set $T$ of normal terms \emph{closed} when it holds, up to $\equiv$,
+the subterms of its members, and let $T\sigma$ be the set of the normal
+forms of the terms $t\sigma$, for $t \in T$. Run on equations whose
+terms are kept normal, the proof of
+Theorem~\ref{thm:contraction-decomposable} builds $\rho$ by splittings,
+which replace an equation by equations between subterms of its sides, or
+between a side and a subterm of the other, and by eliminations
+$\{x \mapsto u\}$, with $u$ a side of an equation and $x$ not in $u$,
+composed in turn. If $T$ is closed and holds $u$, then
+$T\{x \mapsto u\}$ is closed: the normal form of
+$\sy f(t_1, t_2)\{x \mapsto u\}$ is that of one $t_i\{x \mapsto u\}$, or
+$\sy f$ applied to both, and $u$ has its subterms in $T$, where
+$\{x \mapsto u\}$ fixes them. Starting from $\operatorname{Sub}(\theta)$,
+which is closed and holds the terms of $E_J$, after each step the terms of
+the equations lie in the closed set $\operatorname{Sub}(\theta)\rho'$,
+for the composite $\rho'$ of the eliminations made so far. So
+$\operatorname{Sub}(\theta)\rho$ is closed; it holds the normal forms of
+the terms $x\theta\rho$, so it holds $\operatorname{Sub}(\theta\rho)$. As
+$\rho$ unifies
+$n_1 \eqd n_2$ for some $n \in J$, the elements $n$ and $n_1$ of
+$\operatorname{Sub}(\theta)$ have $\equiv$-equal images, so $\operatorname{Sub}(\theta)\rho$ has fewer
+elements than $\operatorname{Sub}(\theta)$, and $\Psi(\theta\rho) < \Psi(\theta)$.
+
+Finally, by Theorem~\ref{thm:contraction-decomposable}, each theory of~(2)
+has property~(F), with integer coefficients on solved unifiers; by
+count-faithfulness this combination is the only one with the indicator
+count, so it is the indicator rule, and~(1) gives the rest.
+\end{proof}
+
 \begin{proof}[Proof of Proposition~\ref{prop:contraction-associative} (Associativity)]
 Terms are words, and equality modulo associativity is equality of words.
 
@@ -1167,6 +1294,71 @@ equal ground terms the coefficient $1$, where $d = 0$. By the case
 $\lambda = 1$, it does not exist, and nor does the given rule.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-associative-list} (Associativity, with weights that read the list)]
+The proof of Lemma~\ref{lem:contraction-pinning} uses (C4), (H1) and
+(H2) alone, so the lemma applies, as a unifier of the equation of a pair
+on the variables of the pair, extended by the identity, is one on the
+variables of the list. Write $\theta_n := \{x \mapsto \sy c^n\}$ and
+$\rho_k := \{y \mapsto \sy c^k\}$, the unifiers of the pairs on $\sy a$
+and on $\sy b$ on their variables, by
+Proposition~\ref{prop:contraction-associative}(1); write
+$w_{M,P}(\theta)$ for the coefficient of $[M'\theta]$ in the contraction
+of a list $M$ along a pair $P$ of it, $M'$ being the list of the other
+positions (on the lists below, different unifiers give different
+configurations $[M'\theta]$), and $P$, $Q$ and $G$ for the pairs of
+$K_m$ on $\sy a$, $\sy b$ and $\sy g$.
+
+(i) $w_{K_m,P}(\theta_m) = 1$. Contracting $G$ first substitutes
+$\sy c^m$ for $x$, by (H1), and $P$ becomes a pair of two ground terms
+equal to $\sy c^{m+1}$, which leaves
+$X := [\sy b^+(y \cdot \sy c), \sy b^-(\sy c \cdot y),
+\sy e^+(\sy c^m), \sy e^-(y), \sy h^+(y), \sy h^-(\sy c^{m+1})]$, by
+Lemma~\ref{lem:contraction-pinning}. Contracting $P$ first gives
+$\sum_n w_{K_m,P}(\theta_n) \, [M_n]$, with
+\begin{leftdisplay}
+M_n := [\sy b^+(y \cdot \sy c), \sy b^-(\sy c \cdot y),
+  \sy e^+(\sy c^n), \sy e^-(y), \sy g^+(\sy c^n), \sy g^-(\sy c^m),
+  \sy h^+(y), \sy h^-(\sy c^{n+1})],
+\end{leftdisplay}
+in which $G$ is a pair of ground terms, which leaves $X$ if $n = m$ and
+gives $\zs$ otherwise. By (C4) the two orders agree.
+
+(ii) In $M_n$, the pair $Q$ gives $\rho_n$ and $\rho_{n+1}$ the
+coefficient $1$. Contracting the pair on $\sy e$ first substitutes
+$\sy c^n$ for $y$, by (H1), and $Q$ becomes a pair of ground terms equal
+to $\sy c^{n+1}$, which leaves
+$Y_n := [\sy g^+(\sy c^n), \sy g^-(\sy c^m), \sy h^+(\sy c^n),
+\sy h^-(\sy c^{n+1})]$. Contracting $Q$ first gives
+$\sum_k w_{M_n,Q}(\rho_k) \, [Z_{n,k}]$, with
+\begin{leftdisplay}
+Z_{n,k} := [\sy e^+(\sy c^n), \sy e^-(\sy c^k), \sy g^+(\sy c^n),
+  \sy g^-(\sy c^m), \sy h^+(\sy c^k), \sy h^-(\sy c^{n+1})],
+\end{leftdisplay}
+and the pair on $\sy e$, now of ground terms, keeps the term of $k = n$
+only, as $Y_n$; so $w_{M_n,Q}(\rho_n) = 1$. The pair on $\sy h$ in place
+of the pair on $\sy e$, which substitutes $\sy c^{n+1}$ for $y$, gives
+$w_{M_n,Q}(\rho_{n+1}) = 1$ in the same way.
+
+(iii) Contracting $Q$ first in $K_m$ gives
+$\sum_k w_{K_m,Q}(\rho_k) \, [N_k]$, with
+$N_k := [\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x), \sy e^+(x),
+\sy e^-(\sy c^k), \sy g^+(x), \sy g^-(\sy c^m), \sy h^+(\sy c^k),
+\sy h^-(x \cdot \sy c)]$, and in $N_k$ the pair on $\sy e$ gives
+$w_{N_k,P}(\theta_k) = 1$, as in~(ii).
+
+(iv) Contracting $P$ and then $Q$, or $Q$ and then $P$, gives in both
+orders a combination of the configurations $Z_{n,k}$, which differ for
+different $(n, k)$. With $W(n) := w_{K_m,P}(\theta_n)$ and
+$W'(k) := w_{K_m,Q}(\rho_k)$, (C4) gives
+$W(n) \, w_{M_n,Q}(\rho_k) = W'(k) \, w_{N_k,P}(\theta_n)$ for all $n$
+and $k$. At $(n + 1, n + 1)$, (ii) and (iii) give $W(n + 1) = W'(n + 1)$;
+at $(n, n + 1)$, (ii) gives $W(n) = W'(n + 1) \,
+w_{N_{n+1},P}(\theta_n) = W(n + 1) \, w_{N_{n+1},P}(\theta_n)$. So
+$W(n) \ne 0$ implies $W(n + 1) \ne 0$, and $W(m) = 1$, by~(i). With the
+unit, the unifiers are $\theta_n$ and $\rho_k$ for $n, k \ge 0$, and the
+proof is the same.
+\end{proof}
+
 \begin{proof}[Proof of Proposition~\ref{prop:contraction-ac} (Associativity and commutativity)]
 Let $K$ be the set of the constants other than the unit, and first let
 $+$ not be idempotent. Modulo either
@@ -1287,6 +1479,135 @@ the four values $\sy k$ factors through it with the values $\sy o$ or
 $\sy k$ of the four parts such that each of these unions is $\sy k$, in
 seven ways out of sixteen.
 
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-single-sum} (Single and sum variables)]
+(1) Let $D$ be a term graph whose roots are $+_k$-nodes with variable
+nodes and constant nodes as children, possibly shared between positions,
+and $U(D)$ the list that it spells out, with one node for each occurrence
+of a constant; a list without sum variables is $U(D)$ for its own term
+graph. An oriented congruence that solves a pair identifies its two roots,
+which are then $+_k$-nodes with the same $k$, by (O1), with a witness
+$\omega \in S_k$, and it contains the relation $Y_\omega$ generated by the
+roots and the children $i$ and $\omega(i)$ of the two roots; $Y_\omega$,
+with $\omega$ and identity witnesses between constant nodes, is an
+oriented congruence exactly when no class holds two different constants,
+by (O1), as (O2) and (O3) hold by construction and (O4) holds as no node
+has grandchildren. Oriented congruences with different witnesses are not
+comparable, so the minimal ones are the valid $Y_\omega$; and likewise for
+a matching, with a family of witnesses, one for each pair. So
+Definition~\ref{def:contraction-witnessed} on $D$ and single contraction
+on $U(D)$ sum over the same families $\omega$, with the weights $1$.
+
+Fix $\omega$, and let $G_D$ be the graph on the leaves of $D$, its
+variable and constant nodes, with an edge between the children $i$ and
+$\omega(i)$ of the two roots of each pair; the classes of $Y_\omega$ on
+the leaves are its connected components. The graph $G_{U(D)}$ is $G_D$
+with each constant node split into its occurrences, so each class of
+$U(D)$ lies in a class of $D$. If a class of $D$ holds two different
+constants, a path in $G_D$ between them has two consecutive constant
+nodes with different constants, and the part of the path between them,
+whose inner nodes are variables, is a path in $G_{U(D)}$: so $\omega$ is
+valid for both or for neither. A variable lies in a class of $D$ with a
+constant $\sy c$ exactly when it lies in a class of $U(D)$ with
+$\sy c$, as a shortest path from it to a constant node has variables
+inside; and a class of $D$ without a constant is a class of $U(D)$. So the
+residual of $D$, read as a list, is the residual of $U(D)$:
+\begin{leftdisplay}
+U(\ctr{D}{N}) = \ctr{U(D)}{N},
+\end{leftdisplay}
+where on the right single contraction is meant, and the residual of $D$
+again has roots whose children are leaves. For a list $C$ without sum
+variables and disjoint matchings $N_1$ and $N_2$, applying this twice and
+then (C4) of Proposition~\ref{prop:contraction-witnessed} gives
+$\ctr{\ctr{C}{N_1}}{N_2} = U(\ctr{\ctr{C}{N_1}}{N_2}) =
+U(\ctr{C}{N_1 \cup N_2}) = \ctr{C}{N_1 \cup N_2}$, with witnessed
+contraction inside $U$. This is (C4); (C1)--(C3) and (R) hold as they do
+there. For a pair of ground arguments the classes are pairs of occurrences
+of constants, so the valid witnesses are the bijections that keep the
+constants, and $\sy c + \sy c$ against itself has two.
+
+(2) Fix $N$ and a configuration $D$. A contribution to $D$ is a vector $n$
+of sizes $n_x \ge n_0$, for the sum variables $x$ of the pairs of $N$,
+with a valid family of witnesses for
+$C_n := C\{x \mapsto x_1 + \dots + x_{n_x}\}$ whose residual is $D$, and
+its weight is $\prod_x 1/n_x!$. A sum variable $x$ of the pairs that is
+not in $U_N$ occurs at a position outside $N$, which keeps $n_x$ summands
+for each occurrence of $x$, so $n_x$ is at most the number of summands of
+$D$. With these $n_x$ fixed, each pair of $N$ has as many summands in its
+two arguments, which gives one linear equation for the $n_x$, $x \in U_N$,
+with the coefficients $\ell_P(x) - r_P(x)$. Its real solutions with
+$n_x \ge n_0$ form a polyhedron, which is bounded when its recession cone,
+the set of the real $\delta \ge 0$ that solve the equations with $0$ on
+the right, is $\{0\}$; this cone is spanned by rational points, so it is
+$\{0\}$ when $K_N = \{0\}$. And each $n$ has finitely many families of
+witnesses. Conversely, let
+$0 \ne \delta \in K_N$ and let $(n, \omega)$ contribute to $D$. For each
+$j \ge 1$, add $j\delta_x$ new single variables to the expansion of each
+$x \in U_N$: in each pair, as many new summands appear in both arguments,
+and a witness that matches them among themselves gives classes without
+constants, of variables that occur nowhere else. So the family stays
+valid, the residual stays $D$, and $D$ receives infinitely many
+contributions, of positive weights.
+
+A configuration of the lazy rule along $N$ has, as its sum variables, those
+of $C$ outside the pairs of $N$, at the same positions and as often; so
+for a matching $N'$ of it, $U_{N'}$ and the counts $\ell$ and $r$ are those
+of $N'$ in $C$, and lazy-finite lists are closed under contraction. Let
+$N_1$ and $N_2$ be disjoint matchings of a lazy-finite list $C$, with
+$N := N_1 \cup N_2$. Expanding a sum variable that is not in the pairs of
+$N_1$ commutes with single contraction along $N_1$, which only replaces
+single variables. So contracting along $N_1$ and then along $N_2$ by the
+lazy rule gives the sum over $n$, for the sum variables of the pairs of
+$N$, of $\prod_x 1/n_x!$ times the single contraction of $C_n$ along
+$N_1$ and then $N_2$, which is that along $N$, by~(1): the lazy rule
+along $N$. The coefficients are nonnegative, so the sums may be
+rearranged, and they are finite, by the first part, as $K_N = \{0\}$. By
+induction on the number of pairs, every order of the pairs of $N$ gives
+the lazy rule along $N$.
+
+(3) As $x$ occurs in $L$, $U_N$ is empty for the pair. The expansion of
+$x$ into $n$ summands has the weight $1/n!$, and its witnesses are the $n!$
+permutations of the summands, all valid; the classes of a permutation are
+its cycles, and the residual replaces $x$ by the sum, over the cycles, of
+the length of the cycle times a new single variable. The permutations
+whose cycle lengths are the parts of $\mu$ number $n!/z_\mu$.
+
+(4) Contracting the pair on $\sy e$ first expands $z$ into $k$ summands,
+with the weight $1/k!$ and $k!$ valid witnesses, and gives
+$[\sy a^+(\sy c^k), \sy a^-(\sy c^k)]$ the coefficient $1$; this
+contracts to $k! \, \emptyconf$, by~(1). Contracting the pair on
+$\sy a$ first gives $\sum_i r_i \, [\sy e^+(z\theta_i), \sy e^-(\sy c^k)]$.
+If $z\theta_i$ has a constant other than $\sy c$, its term contracts to
+$\zs$. Otherwise let it have $u_i$ summands that are single variables or
+$\sy c$, and the sum variables $s_j$, with the multiplicities $m_{ij}$. An
+expansion of the $s_j$ into $n_j \ge n_0$ summands with
+$u_i + \sum_j m_{ij} n_j = k$ has $k!$ witnesses, all valid, and the
+weight $\prod_j 1/n_j!$, and no other expansion has a witness; so the term
+contracts to $k! \, [x^k] F_i(x) \, \emptyconf$, where
+\begin{leftdisplay}
+F_i(x) := x^{u_i} \prod_j \bigl(e^{x^{m_{ij}}} - 1\bigr)
+\end{leftdisplay}
+without a unit, with $e^{x^{m_{ij}}}$ in place of $e^{x^{m_{ij}}} - 1$
+with one, and $F_i := 0$ in the first case. By (C4),
+$\sum_i r_i \, [x^k] F_i(x) = 1$ for every $k \ge 1$. But
+$\sum_i r_i F_i$ is an entire function, while a power series with the
+coefficient $1$ at every $k \ge 1$ has the radius of convergence $1$.
+
+On $K'$, along the pair on $\sy a$, a contribution expands $x$, $y$, $u$
+and $v$ into $n_x$, $n_y$, $n_u$ and $n_v$ single variables, with
+$n_x + n_y = n_u + n_v$, and matches their occurrences. All witnesses are
+valid, and each class is a matched pair of summands. With $r$, $s$, $t$
+and $q$ pairs between summands of $x$ and $u$, $x$ and $v$, $y$ and $u$,
+and $y$ and $v$, the residual is the list given in the text, and
+$n_x! \, n_y! \, n_u! \, n_v! / (r! \, s! \, t! \, q!)$ witnesses give it,
+each with the weight $1/(n_x! \, n_y! \, n_u! \, n_v!)$. The sum over the
+$q \ge 0$ with $s + q \ge 1$ and $t + q \ge 1$ gives the two coefficients.
+Along both pairs, $n := n_x = n_u$ and $m := n_y = n_v$, and the
+$(n + m)!$ witnesses of the pair on $\sy a$ and the $n!$ of the pair on
+$\sy b$ give $\emptyconf$ the coefficient
+$\sum_{n, m \ge 1} (n + m)!/(n! \, m!^2)$, which is infinite, as its terms
+with $m = 1$ are $n + 1$.
+\end{proof}
+
 \begin{proof}[Proof of Corollary~\ref{cor:contraction-property-f} (Property (F) and the kinds of unification)]
 (1) Let $R$ be the indicator rule of $s \eqd t$ on $V$, and $\theta'$ a
 unifier of $s \eqd t$ on $V$. With distinct constants $\sy k_z$ for the
@@ -1309,4 +1630,205 @@ at every variable of $x\theta$. So the indicator rule contracts each pair
 along a principal unifier of its equation, and, staged, a matching along a
 principal unifier of its equations, as the contraction of
 Proposition~\ref{prop:contraction-stellar}(2) does on ranked lists.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-distributive} (Left distributivity)]
+\emph{Normal forms.} Rewrite $x \cdot (y + z)$ to $x \cdot y + x \cdot z$.
+Rewriting stops, as interpreting $+$ by $(a, b) \mapsto a + b + 1$ and
+$\cdot$ by $(a, b) \mapsto ab$, on the integers from $2$ on, makes each
+step decrease; and the only subterm of $x \cdot (y + z)$ with a symbol,
+other than itself, is $y + z$, which no left side matches, so normal forms
+are unique, and two terms are equal modulo $D_L$ exactly when their normal
+forms are equal. A normal term is a variable, a constant, a sum of normal
+terms, or a \emph{product} $m_1 \cdot (m_2 \cdot (\cdots (m_k \cdot e)))$,
+$k \ge 1$, with normal \emph{factors} $m_i$ and an \emph{end} $e$ that is
+a variable or a constant. A normal term is a binary tree of sums, its
+\emph{shape}, whose leaves are not sums. For a ground $\gamma$ with normal
+values, the normal form of $(m_1 \cdot (\cdots (m_k \cdot e)))\gamma$ is
+the shape of the normal form of $e\gamma$, each leaf $l$ replaced by
+$M_1 \cdot (\cdots (M_k \cdot l))$, where $M_i$ is the normal form of
+$m_i\gamma$: the axiom distributes the factors over the sums of $e\gamma$.
+So it is a sum exactly when $e\gamma$ is, and its size, the number of
+symbols, variables and constants, exceeds those of $e\gamma$ and of each
+$M_i$; by induction, for a variable $y$ of a term $t$ other than $t$
+itself, the normal form of $y\gamma$ is smaller than that of $t\gamma$,
+and its constants occur in it, as rewriting deletes nothing.
+
+\emph{(A1)--(A4).} The constants occur in no axiom, the axiom is regular,
+and the last remark gives (A3). For (A4), the normal form of $t\zeta$, for
+a normal $t$, is at least as large as $t$, and as large only when $\zeta$
+sends the variables of $t$ to variables or constants, and then $t\zeta$ is
+normal. If $\theta' =_{D_L} \theta\zeta$ and $\theta =_{D_L} \theta'\zeta'$
+on $V$, with normal values, the sizes of $x\theta$ and $x\theta'$ are
+equal for every $x \in V$, so $x\theta' = x\theta\zeta$ and
+$x\theta = x\theta\zeta\zeta'$ as terms, which makes $\zeta$ send the new
+variables of $\theta$ to variables, injectively.
+
+\emph{The procedure} works on a finite set of equations between normal
+terms and a substitution, initially the identity on $V$, and stops when
+no equation is left, or with \emph{failure}. A step takes an equation
+$s \eqd t$, up to its orientation, and
+\begin{enumerate}
+\item drops it if $s = t$;
+\item if $s$ is a variable that does not occur in $t$, removes it and
+  composes the substitution and the other equations with
+  $\{s \mapsto t\}$, normalising; if $s$ is a variable that occurs in
+  $t \ne s$, fails;
+\item if $s = s_1 + s_2$ and $t = t_1 + t_2$, replaces it by $s_1 \eqd t_1$
+  and $s_2 \eqd t_2$;
+\item if $s$ is a sum and $t$ a product with the end $e$, fails if $e$ is
+  a constant, and otherwise composes everything with
+  $\{e \mapsto e_1 + e_2\}$, for new variables $e_1$ and $e_2$,
+  normalising, which makes $t$ a sum;
+\item if $s$ and $t$ are products, with factors $m_1, \dots, m_k$ and
+  $m'_1, \dots, m'_l$, $k \le l$, and ends $e$ and $e'$, replaces it by
+  the equations $m_i \eqd m'_i$, for $i \le k$, and
+  $e \eqd m'_{k+1} \cdot (\cdots (m'_l \cdot e'))$, read as $e \eqd e'$
+  if $k = l$, when $e$ is a variable; when $e$ is a constant, does the
+  same if $k = l$ and $e'$ is $e$ or a variable, and fails otherwise;
+\item fails on a constant against a different constant, a sum or a
+  product.
+\end{enumerate}
+Each step keeps the ground unifiers in bijection, the new ones extending
+to the old ones through the substitution: in~(3), as the sums of normal
+terms are free; in~(4), as a ground unifier sends $e$ to a sum, by the
+shape of products, and to a unique one; in~(5), as both normal forms
+must have the same shape and leaves, and every leaf begins with the
+factors $M_1, \dots, M_k$ on the left and $M'_1, \dots, M'_k$ on the right,
+while what remains of the leaves on the left is the normal form of
+$e\gamma$, and on the right that of
+$(m'_{k+1} \cdot (\cdots (m'_l \cdot e')))\gamma$; when $e$ is a constant,
+the left side is a single leaf with $k$ factors and the end $e$. Each
+failure is sound, by the shape of products and the sizes above. Follow
+one ground unifier $\gamma$ through these bijections. The sum of the sizes
+of the normal forms of the values of the variables of the equations
+decreases at each elimination, and by $1$ at each split~(4), as the value
+$E_1 + E_2$ of $e$ is replaced by $E_1$ and $E_2$; the other steps do not
+increase it, and they lower the size of the equations. So this pair of
+numbers decreases lexicographically, and every run stops, with no equation
+left, as a ground unifier remains; the substitution $\sigma$ is then a
+unifier, and the bijections show that every ground unifier on $V$ is
+$\sigma\delta$ for exactly one ground $\delta$ of the new variables of
+$\sigma$. Hence $\chi_\sigma$ is the indicator function, and $[\sigma]$ is
+the indicator rule, by Lemma~\ref{lem:contraction-cones}.
+
+\emph{Not decomposable.} On $x \cdot y \eqd u + v$ the procedure splits
+$y$, compares the sums, and eliminates $u$ and $v$, which gives the
+unifier of the theorem, with three new variables, $x$, $y_1$ and $y_2$.
+By Lemma~\ref{lem:contraction-cones}, it is the only combination with the
+indicator count, up to renaming. No renaming of it is solved, as it fixes
+no variable of $V$ other than $x$, while it has three new variables. If
+$D_L$ were decomposable,
+Theorem~\ref{thm:contraction-decomposable} would give a combination of
+solved unifiers with the indicator count.
+
+\emph{The remarks after the theorem.} If $s$ is a sum and $e$ occurs in
+$s$ at a position reached from its root through arguments of $+$ and right
+factors only, then for a ground unifier $\gamma$ the shape of the normal
+form of $s\gamma$ contains that of $e\gamma$ strictly, while it equals the
+shape of the normal form of $(m \cdot e)\gamma$, which is that of
+$e\gamma$: so the positional check is sound. On $x \cdot w \eqd w + u$,
+splitting $w$ and comparing the sums leaves $x \cdot w_1 \eqd w_1 + w_2$
+and $x \cdot w_2 \eqd u$. At every later stage the equations are one
+equation $x \cdot \alpha \eqd \alpha + \beta$, with a variable $\alpha$
+that occurs in no other equation, and equations $p \eqd \beta'$, with $p$
+a product $x \cdot (\cdots (x \cdot \beta''))$ and $\beta'$ a variable
+that occurs neither in $p$ nor in the first equation: each is an
+elimination of its right side, which the occurs check lets through and
+which leaves the others of this form; the only other step splits
+$\alpha$, which gives the same form again. So no order of the steps
+stops.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-denominators} (Denominators)]
+(1) Let $\theta_1, \dots, \theta_n$ be the support of $R$, and choose the
+constants of each $\kappa_{\theta_j}$ outside all the terms $x\theta_i$. As
+in the proof of Lemma~\ref{lem:contraction-cones}, $\chi_{\theta_i}(\theta_j
+\kappa_{\theta_j}) \ne 0$ makes $\theta_j$ an instance of $\theta_i$, and,
+by (A4), being an instance is a partial order on the support. The
+ground substitution $\theta_j\kappa_{\theta_j}$ solves the equation, so
+\begin{leftdisplay}
+R(\theta_j) \, d_{\theta_j} = 1 - \sum_i R(\theta_i) \,
+  \chi_{\theta_i}(\theta_j\kappa_{\theta_j}),
+\end{leftdisplay}
+over the $\theta_i \ne \theta_j$ of which $\theta_j$ is an instance. The
+counts are integers, which gives $R(\theta_j) = 1/d_{\theta_j}$ when the
+sum is empty, and the rest by induction along the order, from its
+maximal elements down.
+
+(2) Let $\gamma$ be a factorisation of $\eta := \theta\kappa_\theta$
+through $\theta$. Sizes are kept by the axioms, so each new variable,
+which occurs in some $x\theta$, has a value of size $1$, a constant.
+The constants of $\kappa_\theta$ occur in $\theta\gamma$ as often as in
+$\eta$, by the occurrence counts, and only through $\gamma$; as there are
+as many of them as new variables, $\gamma = \pi\kappa_\theta$ for a
+permutation $\pi$ of the new variables, first $\pi$ and then
+$\kappa_\theta$, and replacing each constant of $\kappa_\theta$ by its
+variable shows that $\theta\pi\kappa_\theta =_E \theta\kappa_\theta$
+exactly when $\theta\pi =_E \theta$. So $d_\theta =
+\lvert\Aut_E(\theta)\rvert$. Under the second hypothesis, $\theta\pi =_E
+\theta$ means that, for each $x \in V$, the normal form of $x\theta$ and
+its renaming by $\pi$ are equal up to the groups. Let $A$ be the group of
+the bijections of the nodes of the trees of these normal forms that fix
+each root, keep the symbols, send variable leaves to variable leaves, and
+permute the children of each node with a symbol $f$ by an element of
+$G_f$. For a tree with the root $f$ and the subtrees $t_1, \dots, t_k$,
+these bijections number $\lvert H\rvert \prod_i \lvert A(t_i)\rvert$, where
+$H$ is the subgroup of the elements $g$ of $G_f$ such that each $t_i$ is
+isomorphic to $t_{g(i)}$; so every prime factor of $\lvert A\rvert$
+divides the order of some $G_f$, by induction. The elements of $A$ that
+send leaves with a common variable to leaves with a common variable form
+a subgroup, which maps onto $\Aut_E(\theta)$; and the order of a
+homomorphic image of a subgroup divides that of the group.
+
+(3) Write $\equiv$ for equality up to rotations of the arguments of each
+$\sy f_p$. Normalise by replacing $\sy k_p(t)$ with $\sy l_p(t)$ when $t$
+has the symbol $\sy f_p$; the normal form of $\sy k_p(t)$ is
+$\sy l_p$ or $\sy k_p$ applied to that of $t$, as the normal form of $t$
+has the symbol $\sy f_p$ or not, and $\equiv$ on normal forms is a
+congruence that holds the axioms, so two terms are equal modulo $T_P$
+exactly when their normal forms are $\equiv$-equal. The axioms have no
+constant, which gives (A1), and both sides of each have the same size and
+the same occurrences of each variable, which gives (A2), and (A3), as a
+value of a variable of $t_i$ in a ground solution is then no larger than
+$g_i$, and its constants, and the primes of its symbols, occur in $g_i$;
+and the proof of (A4) for permutation theories, which compares sizes and
+the occurrences of variables, applies. In particular, $\sy k_p(s) \eqd
+\sy l_p(t)$ holds for $\gamma$ exactly when $s \eqd t$ does and the normal
+form of $s\gamma$ has the symbol $\sy f_p$, a \emph{constraint} on $s$.
+
+For (F), we show by the induction of the proof of
+Theorem~\ref{thm:contraction-decomposable} that, for a finite set $S$ of
+equations and a finite set $C$ of constraints on variables, all in $V$,
+the indicator function of the ground unifiers of $S$ on $V$ that meet $C$
+is an integer combination of the functions $\chi_{\rho, C'}$, for solved
+unifiers $\rho$ of $S$ on $V$ and sets $C'$ of constraints on the
+variables that $\rho$ fixes, where $\chi_{\rho, C'}(\eta)$ is $1$ if
+$\eta$ factors through $\rho$, necessarily in one way, and the
+factorisation meets $C'$, and $0$ otherwise. An elimination
+$\{x \mapsto t\}$ moves a constraint on $x$ to $t$: it is dropped if $t$
+has the symbol $\sy f_p$, kept on $t$ if $t$ is a variable, and makes the
+set unsolvable otherwise, as normalising keeps the root symbols of
+$\sy f_q$, of the constants and of $\sy l_q$, and turns $\sy k_q$ into
+$\sy k_q$ or $\sy l_q$. An equation $\sy f_p(s_1, \dots, s_p) \eqd
+\sy f_p(t_1, \dots, t_p)$ splits into the $p$ sets
+$\{s_i \eqd t_{i+r} : i \le p\}$, indices modulo $p$;
+$\sy k_p(s) \eqd \sy k_p(t)$ and $\sy l_p(s) \eqd \sy l_p(t)$ into
+$\{s \eqd t\}$; $\sy k_p(s) \eqd \sy l_p(t)$ into $\{s \eqd t\}$ if $s$ has
+the symbol $\sy f_p$, into $\{s \eqd t\}$ with the constraint on $s$ if $s$
+is a variable, and into nothing otherwise; equations between terms with
+different symbols, other than these, into nothing, and so do a variable
+with two constraints of different primes, and $x \eqd u$ with $x$ in
+$u \ne x$, by sizes. Then, for $\rho$ and $C'$ as above, the factorisation
+of $\eta$ through $\rho$ meets a constraint on $y$, of the prime $p$,
+exactly when it factors through $\{y \mapsto \sy f_p(z_1, \dots, z_p)\}$ in
+$p$ ways or through $\{y \mapsto \sy f_p(z, \dots, z)\}$, and then also
+through the first, in one way, as in the text after the proposition. So
+$\chi_{\rho, C'}$ is $\chi_\tau$ for the combination $\tau$ of the
+composites of $\rho$ with the products, over the constraints of $C'$, of
+$\frac1p$ times the first unifier and $1 - \frac1p$ times the second, by
+Lemma~\ref{lem:contraction-compose}. For $\sy k_p(x) \eqd \sy l_p(x)$, the
+first step gives $\{x \eqd x\}$ with the constraint on $x$, and so the
+combination of the proposition, which is the indicator rule, by
+Lemma~\ref{lem:contraction-cones}.
 \end{proof}

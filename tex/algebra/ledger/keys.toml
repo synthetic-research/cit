@@ -469,3 +469,21 @@ label = "rem:contraction-summands"
 
 [ALG-203]
 label = "lem:contraction-half-pins"
+
+[ALG-204]
+label = "thm:contraction-collapsing"
+
+[ALG-205]
+label = "thm:contraction-associative-list"
+
+[ALG-206]
+label = "prop:contraction-single-sum"
+
+[ALG-207]
+label = "thm:contraction-distributive"
+
+[ALG-208]
+label = "prop:contraction-denominators"
+
+[ALG-209]
+label = "rem:contraction-other-theories"

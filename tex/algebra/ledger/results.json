@@ -869,7 +869,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:contraction-single-sum"
+   ],
    "fingerprint": "924dc65ec4f2f441",
    "proof_fingerprint": null,
    "statement": "Let $C$ be a term graph on $S$. An \\emph{oriented congruence} $Y$ of $C$\nis an equivalence relation $\\equiv_Y$ on its nodes with a \\emph{witness}\n$\\omega_{nn'} \\in G_f$ for every two $f$-nodes $n \\equiv_Y n'$, such that\n\\begin{description}\n\\item[\\textup{(O1)}] the $f$-nodes of a class all have the same symbol\n  $f$;\n\\item[\\textup{(O2)}] $\\omega_{nn}$ is the identity, and\n  $\\omega_{nn''} = \\omega_{n'n''} \\, \\omega_{nn'}$ when\n  $n \\equiv_Y n' \\equiv_Y n''$;\n\\item[\\textup{(O3)}] $n_i \\equiv_Y n'_{\\omega_{nn'}(i)}$ for every $i$,\n  when $n \\equiv_Y n'$;\n\\item[\\textup{(O4)}] no class is its own descendant, where the\n  \\emph{children} of a class are the classes of the children of its\n  $f$-nodes.\n\\end{description}\nThe \\emph{quotient} $C_Y$ is the term graph on $S$ whose nodes are the\nclasses $[n]$, with the roots $[\\operatorname{root}(r)]$: a class with an\n$f$-node $n$, an \\emph{$f$-class}, is an $f$-node with the children\n$[n_1], \\dots, [n_{k_f}]$, and the other classes are variable nodes. Write\n$Y \\le Y'$ when ${\\equiv_Y} \\subseteq {\\equiv_{Y'}}$ with the same\nwitnesses. For a matching $N$ of $C$, $Y$ \\emph{solves} $N$ when\n$\\operatorname{root}(r) \\equiv_Y \\operatorname{root}(r')$ for each pair\n$\\{r, r'\\}$ of $N$, and is \\emph{minimal} for $N$ when it solves $N$ and\nno other oriented congruence $Y' \\le Y$ does. Its \\emph{residual}\n$\\res_Y$ is the part of $C_Y$ on the positions $S \\setminus \\bigcup N$,\nwith the classes that are reachable from their roots. For each symbol\n$f$, $Y$ \\emph{merges} $m_f(Y)$, the number of $f$-nodes of $C$ less the\nnumber of $f$-classes, and \\emph{discards} $d_f(Y)$, the number of\n$f$-classes outside $\\res_Y$. For weights $\\lambda_f, \\nu_f \\in \\field$,\none of each for each symbol $f$, \\emph{witnessed contraction} is\n\\begin{leftdisplay}\n\\ctr{C}{N} := \\sum_Y \\prod_f \\lambda_f^{m_f(Y)} \\, \\nu_f^{d_f(Y)} \\,\n  \\res_Y,\n\\end{leftdisplay}\nsummed over the oriented congruences $Y$ minimal for $N$, with\n$0^0 := 1$.",
@@ -905,7 +907,8 @@
    "cites_sections": [],
    "cited_by": [
     "prop:contraction-averages",
-    "rem:contraction-summands"
+    "rem:contraction-summands",
+    "prop:contraction-single-sum"
    ],
    "fingerprint": "fee421d206900189",
    "proof_fingerprint": "bfe2e6083f82e55c",
@@ -1037,6 +1040,7 @@
    "cited_by": [
     "thm:contraction-permutation-lists",
     "prop:contraction-idempotent",
+    "thm:contraction-collapsing",
     "prop:contraction-associative",
     "prop:contraction-ac"
    ],
@@ -1053,8 +1057,8 @@
    "title": "Decomposable theories",
    "label": "thm:contraction-decomposable",
    "file": "sections/s3-contraction.tex",
-   "line": 1301,
-   "end_line": 1307,
+   "line": 1308,
+   "end_line": 1314,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1072,7 +1076,10 @@
    "cited_by": [
     "thm:contraction-permutation-lists",
     "prop:contraction-idempotent",
-    "rem:contraction-summands"
+    "thm:contraction-collapsing",
+    "rem:contraction-summands",
+    "thm:contraction-distributive",
+    "prop:contraction-denominators"
    ],
    "fingerprint": "e144b5bb079fbbf4",
    "proof_fingerprint": "90d5c3a4f15a1214",
@@ -1087,8 +1094,8 @@
    "title": "Lists modulo a permutation theory",
    "label": "thm:contraction-permutation-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 1320,
-   "end_line": 1339,
+   "line": 1327,
+   "end_line": 1346,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1123,8 +1130,8 @@
    "title": "Idempotency and commutativity with a unit",
    "label": "prop:contraction-idempotent",
    "file": "sections/s3-contraction.tex",
-   "line": 1390,
-   "end_line": 1403,
+   "line": 1397,
+   "end_line": 1410,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1143,22 +1150,24 @@
     "thm:contraction-indicator"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:contraction-collapsing"
+   ],
    "fingerprint": "84f83f7560ef659e",
    "proof_fingerprint": "c772d0f2600eb727",
    "statement": "Let the ranked signature have infinitely many constants and a binary\nsymbol $\\sy f$, and let $E$ be idempotency of $\\sy f$, or commutativity\nof $\\sy f$ with a unit $\\sy e$, the other symbols having no axiom. Then\n$E$ satisfies \\textup{(A1)}--\\textup{(A3)}, it is decomposable, and it\nfails \\textup{(A4)}. For each equation $s \\eqd t$ and each finite set $V$\nthat holds its variables, exactly one finite combination of solved\nunifiers of $s \\eqd t$ on $V$, up to renaming, has the indicator function\nof $\\Sol^V(s \\eqd t)$ as its count. Taking it for\n$R^V_{s,t}$ gives a staged substitution rule, which satisfies\n\\textup{(C1)}--\\textup{(C4)}, \\textup{(H1)}, \\textup{(H2)} and\n\\textup{(R)}, and fails \\textup{(U)}.",
    "checks": []
   },
   {
-   "id": "ALG-194",
-   "kind": "proposition",
-   "name": "Proposition",
+   "id": "ALG-204",
+   "kind": "theorem",
+   "name": "Theorem",
    "number": "3.25",
-   "title": "Associativity",
-   "label": "prop:contraction-associative",
+   "title": "Idempotency and units",
+   "label": "thm:contraction-collapsing",
    "file": "sections/s3-contraction.tex",
-   "line": 1440,
-   "end_line": 1480,
+   "line": 1453,
+   "end_line": 1471,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1168,31 +1177,33 @@
     {
      "file": "sections/app-proofs-contraction.tex",
      "line": 1011,
-     "end_line": 1168
+     "end_line": 1136
     }
    ],
    "cites": [
     "thm:contraction-indicator",
-    "lem:contraction-pinning",
-    "lem:contraction-cones"
+    "lem:contraction-cones",
+    "lem:contraction-compose",
+    "prop:contraction-idempotent",
+    "thm:contraction-decomposable"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "335c2c2306b0ee86",
-   "proof_fingerprint": "16e9055bd9c363f1",
-   "statement": "Let the ranked signature have an associative binary symbol $\\cdot$ and\notherwise only constants, infinitely many, so that terms modulo\nassociativity are the nonempty words over variables and constants.\n\\begin{enumerate}\n\\item For a constant $\\sy c$, the unifiers of $x \\cdot \\sy c \\eqd \\sy c\n  \\cdot x$ on $\\{x\\}$ are the ground substitutions\n  $\\{x \\mapsto \\sy c^n\\}$ for $n \\ge 1$, and also for $n = 0$, with\n  $\\sy c^0 := \\sy 1$, when $\\cdot$ has a unit $\\sy 1$, with\n  $x \\cdot \\sy 1 = \\sy 1 \\cdot x = x$. So neither theory has\n  property~\\textup{(F)}, and modulo neither does a contraction by unifiers\n  satisfy \\textup{(C3)}, \\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}:\n  on the lists $D_m := [\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x),\n  \\sy b^+(x), \\sy b^-(\\sy c^m)]$, they would give the residual of\n  $\\{x \\mapsto \\sy c^m\\}$ the coefficient $1$ in the contraction of\n  $[\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x), \\sy b^+(x)]$ along\n  its pair, for every $m$.\n\\item Every finite set of equations has a complete set of unifiers,\n  possibly infinite, through which every unifier factors in exactly one\n  way: through exactly one of its elements, with exactly one substitution.\n  This set is minimal, and unique up to renaming. So, on the ranked lists\n  that \\emph{separate} substitutions, those on which two substitutions of\n  the variables that give all plain terms equal values are equal,\n  contracting the pairs of a matching $N$ one at a time, each to the sum\n  over this set for its equation, gives in every order the sum over this\n  set for $E(N)$, in which every configuration has the coefficient $0$\n  or~$1$. On such a list $C$, the contraction operator, extended term by\n  term to these sums, has powers with finite coefficients:\n  $\\D_B^k [C] = k! \\sum_N [\\ctr{C}{N}]$, over the matchings $N$ on $B$ of\n  $C$ with $k$ pairs, where $\\ctr{C}{N}$ is the sum over this set for\n  $E(N)$, and $e^{\\D_B} [C] = \\sum_N [\\ctr{C}{N}]$, over all of them.\n\\item Take rules on the ranked lists in which every variable occurs\n  exactly twice that contract each pair to a combination of the\n  configurations $[L\\theta]$, for finitely many unifiers $\\theta$ of its\n  equation that keep the list in this class, with coefficients that\n  depend only on the two arguments of the pair and on its symbol. None of\n  them is staged, satisfies \\textup{(H1)}, and contracts each pair of two\n  equal ground terms to $\\lambda$ times the configuration of the other\n  positions, for one constant $\\lambda \\ne 0$.\n\\end{enumerate}",
+   "fingerprint": "540c5b2f6f0f8723",
+   "proof_fingerprint": "4ba581eaf0c40e22",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Theorem~\\ref{thm:contraction-indicator}(3) holds for every theory\n  $E$ that satisfies \\textup{(A2)} and \\textup{(A3)} and is\n  count-faithful.\n\\item Let the ranked signature have infinitely many constants and a\n  binary symbol $\\sy f$, and let $E$ be idempotency of $\\sy f$,\n  commutativity of $\\sy f$ with idempotency, commutativity of $\\sy f$\n  with a unit $\\sy e$, or a left unit $\\sy e$ of $\\sy f$, the other\n  symbols having no axiom. Then $E$ satisfies \\textup{(A1)}--\\textup{(A3)},\n  it is decomposable and count-faithful, and it fails \\textup{(A4)}.\n\\end{enumerate}\nSo, modulo each theory of~\\textup{(2)}, ranked lists have exactly one\ncontraction by unifiers with \\textup{(C3)}, \\textup{(C4)}, \\textup{(H1)}\nand \\textup{(H2)}: the indicator rule, whose coefficients are integers,\non solved unifiers, and which satisfies \\textup{(C1)}--\\textup{(C4)} and\n\\textup{(R)}.",
    "checks": []
   },
   {
-   "id": "ALG-195",
+   "id": "ALG-194",
    "kind": "proposition",
    "name": "Proposition",
    "number": "3.26",
-   "title": "Associativity and commutativity",
-   "label": "prop:contraction-ac",
+   "title": "Associativity",
+   "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 1521,
-   "end_line": 1532,
+   "line": 1490,
+   "end_line": 1530,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1201,8 +1212,77 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1170,
-     "end_line": 1264
+     "line": 1138,
+     "end_line": 1295
+    }
+   ],
+   "cites": [
+    "thm:contraction-indicator",
+    "lem:contraction-pinning",
+    "lem:contraction-cones"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-associative-list"
+   ],
+   "fingerprint": "335c2c2306b0ee86",
+   "proof_fingerprint": "16e9055bd9c363f1",
+   "statement": "Let the ranked signature have an associative binary symbol $\\cdot$ and\notherwise only constants, infinitely many, so that terms modulo\nassociativity are the nonempty words over variables and constants.\n\\begin{enumerate}\n\\item For a constant $\\sy c$, the unifiers of $x \\cdot \\sy c \\eqd \\sy c\n  \\cdot x$ on $\\{x\\}$ are the ground substitutions\n  $\\{x \\mapsto \\sy c^n\\}$ for $n \\ge 1$, and also for $n = 0$, with\n  $\\sy c^0 := \\sy 1$, when $\\cdot$ has a unit $\\sy 1$, with\n  $x \\cdot \\sy 1 = \\sy 1 \\cdot x = x$. So neither theory has\n  property~\\textup{(F)}, and modulo neither does a contraction by unifiers\n  satisfy \\textup{(C3)}, \\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}:\n  on the lists $D_m := [\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x),\n  \\sy b^+(x), \\sy b^-(\\sy c^m)]$, they would give the residual of\n  $\\{x \\mapsto \\sy c^m\\}$ the coefficient $1$ in the contraction of\n  $[\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x), \\sy b^+(x)]$ along\n  its pair, for every $m$.\n\\item Every finite set of equations has a complete set of unifiers,\n  possibly infinite, through which every unifier factors in exactly one\n  way: through exactly one of its elements, with exactly one substitution.\n  This set is minimal, and unique up to renaming. So, on the ranked lists\n  that \\emph{separate} substitutions, those on which two substitutions of\n  the variables that give all plain terms equal values are equal,\n  contracting the pairs of a matching $N$ one at a time, each to the sum\n  over this set for its equation, gives in every order the sum over this\n  set for $E(N)$, in which every configuration has the coefficient $0$\n  or~$1$. On such a list $C$, the contraction operator, extended term by\n  term to these sums, has powers with finite coefficients:\n  $\\D_B^k [C] = k! \\sum_N [\\ctr{C}{N}]$, over the matchings $N$ on $B$ of\n  $C$ with $k$ pairs, where $\\ctr{C}{N}$ is the sum over this set for\n  $E(N)$, and $e^{\\D_B} [C] = \\sum_N [\\ctr{C}{N}]$, over all of them.\n\\item Take rules on the ranked lists in which every variable occurs\n  exactly twice that contract each pair to a combination of the\n  configurations $[L\\theta]$, for finitely many unifiers $\\theta$ of its\n  equation that keep the list in this class, with coefficients that\n  depend only on the two arguments of the pair and on its symbol. None of\n  them is staged, satisfies \\textup{(H1)}, and contracts each pair of two\n  equal ground terms to $\\lambda$ times the configuration of the other\n  positions, for one constant $\\lambda \\ne 0$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-205",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.27",
+   "title": "Associativity, with weights that read the list",
+   "label": "thm:contraction-associative-list",
+   "file": "sections/s3-contraction.tex",
+   "line": 1575,
+   "end_line": 1596,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1297,
+     "end_line": 1360
+    }
+   ],
+   "cites": [
+    "prop:contraction-associative",
+    "lem:contraction-pinning"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "23a04fa6793ffba8",
+   "proof_fingerprint": "12ee4ea7512fa24b",
+   "statement": "Let the ranked signature be that of\nProposition~\\ref{prop:contraction-associative}, with or without the unit\n$\\sy 1$, and take a linear contraction system with the types,\nconfigurations, transports and products of ranked lists modulo the theory\nthat contracts the configuration of each ranked list along each pair, with\nthe list $L$ of the other positions, to a finite combination of the\nconfigurations $[L\\theta]$, for unifiers $\\theta$ of the equation of the\npair on the variables of its two literals, extended by the identity, with\ncoefficients that may depend on the whole list. Then it does not satisfy\n\\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}: for $m \\ge 1$ and the list\n\\begin{leftdisplay}\nK_m := [&\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x),\n  \\sy b^+(y \\cdot \\sy c), \\sy b^-(\\sy c \\cdot y), \\sy e^+(x),\n  \\sy e^-(y),\\\\\n  &\\sy g^+(x), \\sy g^-(\\sy c^m), \\sy h^+(y), \\sy h^-(x \\cdot \\sy c)],\n\\end{leftdisplay}\nthese three would give the residual of $\\{x \\mapsto \\sy c^n\\}$ a nonzero\ncoefficient in the contraction of $K_m$ along its pair on $\\sy a$, for\nevery $n \\ge m$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-195",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.28",
+   "title": "Associativity and commutativity",
+   "label": "prop:contraction-ac",
+   "file": "sections/s3-contraction.tex",
+   "line": 1613,
+   "end_line": 1624,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1362,
+     "end_line": 1456
     }
    ],
    "cites": [
@@ -1221,12 +1301,12 @@
    "id": "ALG-202",
    "kind": "remark",
    "name": "Remark",
-   "number": "3.27",
+   "number": "3.29",
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 1564,
-   "end_line": 1587,
+   "line": 1656,
+   "end_line": 1679,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1247,15 +1327,15 @@
    "checks": []
   },
   {
-   "id": "ALG-196",
-   "kind": "corollary",
-   "name": "Corollary",
-   "number": "3.28",
-   "title": "Property (F) and the kinds of unification",
-   "label": "cor:contraction-property-f",
+   "id": "ALG-206",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.30",
+   "title": "Single and sum variables",
+   "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 1590,
-   "end_line": 1603,
+   "line": 1719,
+   "end_line": 1759,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1264,8 +1344,41 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1290,
-     "end_line": 1312
+     "line": 1482,
+     "end_line": 1609
+    }
+   ],
+   "cites": [
+    "def:contraction-witnessed",
+    "prop:contraction-witnessed"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1c7855e1b7c6bb83",
+   "proof_fingerprint": "fc728675bc9f73a3",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Write each argument and plain term with $k$ summands as\n  $+_k(s_1, \\dots, s_k)$, with a symbol $+_k$ of arity $k$ and the group\n  $S_k$, for $k \\ge 1$, and $k \\ge 0$ with a unit. Single contraction is\n  then witnessed contraction for this permutation theory with constants,\n  with the weights $\\lambda_f = \\nu_f = 1$, once each residual is read as\n  a list: the residual of Definition~\\ref{def:contraction-witnessed} has\n  one node for each class with a constant, shared by the occurrences of\n  the class, the list one node for each occurrence, and the contractions\n  that follow do not see the difference. So, on the lists without sum\n  variables, single contraction satisfies \\textup{(C1)}--\\textup{(C4)}\n  and \\textup{(R)}; it contracts a pair of ground arguments to the number\n  of bijections between their summands that keep the constants, and so\n  fails \\textup{(U)}: $[\\sy a^+(\\sy c + \\sy c), \\sy a^-(\\sy c + \\sy c)]$\n  contracts to $2 \\, \\emptyconf$.\n\\item The lazy rule along $N$ is locally finite exactly when\n  $K_N = \\{0\\}$ or it is $\\zs$. Lazy-finite lists are closed under\n  contraction, and on them every order of the pairs of every matching $N$\n  gives the lazy rule along $N$, coefficient by coefficient.\n\\item For a sum variable $x$ that occurs in a list $L$, the lazy rule\n  contracts $[\\sy a^+(x), \\sy a^-(x)]$ followed by $L$ to\n  \\begin{leftdisplay}\n  \\sum_{n \\ge n_0} \\sum_{\\mu \\vdash n} \\frac{1}{z_\\mu} \\,\n    \\Bigl[L\\Bigl\\{x \\mapsto \\sum_k k \\, (w_{k,1} + \\dots +\n    w_{k,m_k})\\Bigr\\}\\Bigr],\n  \\end{leftdisplay}\n  over the partitions $\\mu$ of $n$, with $m_k$ parts equal to $k$, new\n  single variables $w_{k,j}$, and $z_\\mu := \\prod_k k^{m_k} m_k!$.\n\\item No linear contraction system on these lists that contracts each\n  pair with a ground argument as the lazy rule does, and the pair of\n  $[\\sy a^+(z), \\sy a^-(z)]$ followed by any list $L$, for a sum variable\n  $z$, to a finite combination $\\sum_i r_i \\, [L\\theta_i]$ of\n  substitutions $\\theta_i$ that does not depend on $L$, satisfies\n  \\textup{(C4)} on the lists $[\\sy a^+(z), \\sy a^-(z), \\sy e^+(z),\n  \\sy e^-(\\sy c^k)]$ for all $k \\ge 1$, where $\\sy c^k$ is the sum of $k$\n  copies of a constant $\\sy c$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-196",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "3.31",
+   "title": "Property (F) and the kinds of unification",
+   "label": "cor:contraction-property-f",
+   "file": "sections/s3-contraction.tex",
+   "line": 1780,
+   "end_line": 1793,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1611,
+     "end_line": 1633
     }
    ],
    "cites": [
@@ -1277,6 +1390,97 @@
    "fingerprint": "68b5ae752e08e1b9",
    "proof_fingerprint": "d06550ce71285470",
    "statement": "Let $E$ satisfy \\textup{(A1)}--\\textup{(A4)}.\n\\begin{enumerate}\n\\item If $E$ has property~\\textup{(F)}, every equation has a finite\n  complete set of unifiers: those with a nonzero weight in its indicator\n  rule.\n\\item If every equation has a finite complete set of unifiers through\n  which every unifier factors in exactly one way, $E$ has\n  property~\\textup{(F)}, and its indicator rule is the sum over that set.\n  In the free theory, the set of one principal unifier gives, on ranked\n  lists, the contraction of Proposition~\\ref{prop:contraction-stellar}(2).\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-207",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.32",
+   "title": "Left distributivity",
+   "label": "thm:contraction-distributive",
+   "file": "sections/s3-contraction.tex",
+   "line": 1824,
+   "end_line": 1839,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1635,
+     "end_line": 1741
+    }
+   ],
+   "cites": [
+    "lem:contraction-cones",
+    "thm:contraction-decomposable"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "acc61a3d46c1e35c",
+   "proof_fingerprint": "5310f818a8e7218d",
+   "statement": "$D_L$ satisfies \\textup{(A1)}--\\textup{(A4)}. Every finite set of\nequations with a ground unifier on $V$ has a unifier $\\sigma$ on $V$\nthrough which every ground unifier on $V$ factors in exactly one way, so\nthat $\\chi_\\sigma$ is the indicator function of these ground unifiers.\nSo $D_L$ has property~\\textup{(F)}, and its indicator rule contracts a\npair whose equation has a ground unifier, with the list $L$ of the other\npositions, to $[L\\sigma]$. $D_L$ is not decomposable: the only\ncombination of unifiers of $x \\cdot y \\eqd u + v$ on $\\{x, y, u, v\\}$ with\nthe indicator count is the single unifier\n\\begin{leftdisplay}\n\\{y \\mapsto y_1 + y_2, \\; u \\mapsto x \\cdot y_1, \\;\n  v \\mapsto x \\cdot y_2\\},\n\\end{leftdisplay}\nand no renaming of it is solved.",
+   "checks": []
+  },
+  {
+   "id": "ALG-208",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.33",
+   "title": "Denominators",
+   "label": "prop:contraction-denominators",
+   "file": "sections/s3-contraction.tex",
+   "line": 1874,
+   "end_line": 1898,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1743,
+     "end_line": 1834
+    }
+   ],
+   "cites": [
+    "lem:contraction-cones",
+    "thm:contraction-decomposable",
+    "lem:contraction-compose"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "94fcbc8863921ff6",
+   "proof_fingerprint": "5de20837db6b0201",
+   "statement": "Let $E$ satisfy \\textup{(A1)}--\\textup{(A4)}, and let $R$ be the\nindicator rule of an equation on $V$.\n\\begin{enumerate}\n\\item An element $\\theta$ of the support of $R$ that is an instance of no\n  other element has $R(\\theta) = 1/d_\\theta$, and every coefficient of $R$\n  lies in $\\mathbb Z[1/D]$, where $D$ is the product of the self-counts\n  of the elements of the support. In particular it is rational.\n\\item If the two sides of each axiom have the same size, and each\n  variable and each constant occurs on both sides equally often, then\n  $d_\\theta = \\lvert\\Aut_E(\\theta)\\rvert$. If, moreover, each term has a\n  normal form, which commutes with renaming the variables, such that two\n  terms are equal modulo $E$ exactly when their normal forms are equal up\n  to permutations of the arguments of each occurrence of each symbol $f$\n  by the elements of a group $G_f$, then every prime factor of $d_\\theta$\n  divides the order of some $G_f$.\n\\item $T_P$ satisfies \\textup{(A1)}--\\textup{(A4)} and has\n  property~\\textup{(F)}, and the indicator rule of\n  $\\sy k_p(x) \\eqd \\sy l_p(x)$ on $\\{x\\}$ is\n  \\begin{leftdisplay}\n  \\frac1p \\, [\\{x \\mapsto \\sy f_p(z_1, \\dots, z_p)\\}] +\n    \\Bigl(1 - \\frac1p\\Bigr) \\, [\\{x \\mapsto \\sy f_p(z, \\dots, z)\\}].\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-209",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "3.34",
+   "title": "Undecidable unification, left commutativity",
+   "label": "rem:contraction-other-theories",
+   "file": "sections/s3-contraction.tex",
+   "line": 1912,
+   "end_line": 1945,
+   "section": "3.5",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "02bd9339b4c96165",
+   "proof_fingerprint": null,
+   "statement": "Property~(F) does not make unification decidable. Take constants\n$\\sy c_n$, for $n \\ge 0$, a constant $\\sy d$, infinitely many other\nconstants and any other symbols, a set $K$ of natural numbers that is\nrecursively enumerable and not recursive, and the axioms\n$\\sy c_n = \\sy d$ for $n \\in K$. Two terms are equal exactly when they are\nequal after each $\\sy c_n$ with $n \\in K$ is replaced by $\\sy d$, so\nunification is syntactic unification after this replacement: a solvable\nequation has a principal unifier, through which every ground unifier\nfactors in exactly one way, and the theory satisfies (A1)--(A4) and has\nproperty~(F), with the weight $1$ on that unifier. Yet\n$\\sy c_n \\eqd \\sy d$ is solvable, and $\\sy c_n = \\sy d$ holds, exactly\nwhen $n \\in K$. Nor do head tests help beyond permutations. Modulo\n\\emph{left commutativity} $x \\cdot (y \\cdot z) = y \\cdot (x \\cdot z)$,\nwith unary symbols $\\sy k$ and $\\sy l$, the head test\n$\\sy k(x \\cdot y) = \\sy l(x \\cdot y)$ and infinitely many constants, no\nfinite combination $R$ of unifiers of $\\sy k(x) \\eqd \\sy l(x)$ on $\\{x\\}$\nhas the indicator count. A ground value\n$\\sy a_1 \\cdot (\\cdots (\\sy a_n \\cdot \\sy b))$ of $x$, with distinct\nconstants that occur in no term $x\\theta$ for $\\theta$ in the support of\n$R$, factors through an element $\\theta$ of the support only if the\nfactors of the product $x\\theta$ take distinct values $\\sy a_i$, so that\nthey are distinct variables, and its end takes the product of the other\n$\\sy a_i$ with the end $\\sy b$, so that it is another variable: only if\n$\\theta$ is $\\theta_d := \\{x \\mapsto y_1 \\cdot (\\cdots (y_d \\cdot w))\\}$\nfor some $d \\ge 1$. It factors through $\\theta_d$ in\n$(n)_d := n (n - 1) \\cdots (n - d + 1)$ ways, as the factors of a product\ncan be permuted. So the polynomial\n$\\sum_d R(\\theta_d) \\, (n)_d$ in $n$ would be $1$ at every $n \\ge 1$, and\nso at $n = 0$, where it vanishes. The weights $(-1)^{d + 1}/d!$ on all the\n$\\theta_d$ give these counts, as $\\sum_{d \\ge 1} (-1)^{d + 1}\n\\binom{n}{d} = 1$.",
    "checks": []
   },
   {
@@ -5033,8 +5237,11 @@
    "cited_by": [
     "thm:contraction-indicator",
     "prop:contraction-idempotent",
+    "thm:contraction-collapsing",
     "prop:contraction-associative",
-    "cor:contraction-property-f"
+    "cor:contraction-property-f",
+    "thm:contraction-distributive",
+    "prop:contraction-denominators"
    ],
    "fingerprint": "69fdecb21ee4d80b",
    "proof_fingerprint": "ab3009adf0572632",
@@ -5066,7 +5273,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "thm:contraction-indicator"
+    "thm:contraction-indicator",
+    "thm:contraction-collapsing",
+    "prop:contraction-denominators"
    ],
    "fingerprint": "848110d3b0fa670c",
    "proof_fingerprint": "898d6aa9f8776d27",
@@ -5100,6 +5309,7 @@
    "cited_by": [
     "thm:contraction-indicator",
     "prop:contraction-associative",
+    "thm:contraction-associative-list",
     "lem:contraction-half-pins"
    ],
    "fingerprint": "d0ac6cb9343ac326",
@@ -5351,8 +5561,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 1649,
-   "end_line": 1648,
+   "line": 1967,
+   "end_line": 1966,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",

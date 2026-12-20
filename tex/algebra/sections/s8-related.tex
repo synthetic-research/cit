@@ -98,7 +98,9 @@ counts solutions, with the weight $-1$ on one unifier that is not most
 general for a commutative symbol; and with locality, a contraction of
 lists by unifiers must count solutions, even when its weights read the
 whole list. Modulo associativity, alone or with commutativity, no such
-contraction agrees with unification on simple pairs, whatever its weights
+contraction agrees with unification on simple pairs, whatever its weights,
+and modulo associativity none does without locality either, as long as
+the unifiers of a pair substitute for its own variables only
 (Section~\ref{contraction:separating}). Stochastic logic
 programs put probabilities on refutations \cite{Cussens2001}, and
 Mjolsness gives rule-based systems an operator semantics with
@@ -375,19 +377,42 @@ Several questions remain open.
   up to variants needs, besides, principal unifiers that are unique up to
   renaming, which idempotency does not give. On lists, a contraction by
   unifiers with locality, staging, (H1) and (H2) gives the theory
-  property~(F), even when its weights read the whole list, and under
-  (A1)--(A4) it is the indicator rule
-  (Theorem~\ref{thm:contraction-indicator}). Decomposable theories have
+  property~(F), even when its weights read the whole list, and locality
+  is needed only for products with ground literals and with one new
+  literal; when the counts of substitutions are independent, as under
+  (A1)--(A4), it is the indicator rule
+  (Theorems~\ref{thm:contraction-indicator}
+  and~\ref{thm:contraction-collapsing}). Decomposable theories have
   property~(F) (Theorem~\ref{thm:contraction-decomposable}): permutation
   theories (Theorem~\ref{thm:contraction-permutation-lists}), and
-  idempotency and commutativity with a unit, whose indicator rules are
-  staged although (A4) fails
-  (Proposition~\ref{prop:contraction-idempotent}). Associativity, alone or
-  with commutativity, with or without a unit, does not, nor does
-  associativity with commutativity and idempotency, with or without a unit
+  idempotency, with or without commutativity, commutativity with a unit
+  and a left unit, whose indicator rules, with integer weights, are the
+  only contractions by unifiers with locality and staging, although (A4)
+  fails (Proposition~\ref{prop:contraction-idempotent} and
+  Theorem~\ref{thm:contraction-collapsing}). Left distributivity has
+  property~(F) without being decomposable, with one unifier for each
+  solvable set of equations (Theorem~\ref{thm:contraction-distributive}).
+  Under (A1)--(A4) the weights of indicator rules are rational; their
+  denominators divide powers of products of self-counts, whose primes,
+  for permutation theories with head tests, divide the orders of the
+  groups, so that infinitely many primes need infinitely many symbols
+  (Proposition~\ref{prop:contraction-denominators}). Property~(F) does
+  not make unification decidable, and left commutativity with a head
+  test does not have it (Remark~\ref{rem:contraction-other-theories}).
+  Associativity, alone or with commutativity, with or without a unit,
+  does not have property~(F), nor does associativity with commutativity
+  and idempotency, with or without a unit
   (Propositions~\ref{prop:contraction-associative}
-  and~\ref{prop:contraction-ac}), and the failures need variables as
-  summands or factors (Remark~\ref{rem:contraction-summands}). Modulo
+  and~\ref{prop:contraction-ac}); modulo associativity, no contraction by
+  unifiers of the pair with staging, (H1) and (H2) exists, even with
+  weights that read the list
+  (Theorem~\ref{thm:contraction-associative-list}); and the failures need
+  variables as summands or factors
+  (Remark~\ref{rem:contraction-summands}). With single and sum variables,
+  witnesses contract sums, and the lazy rule is staged on lazy-finite
+  lists, coefficient by coefficient, but no finite combination of
+  unifiers that does not read the list replaces it for a sum variable
+  (Proposition~\ref{prop:contraction-single-sum}). Modulo
   associativity, the formal sums over the minimal complete sets carry the
   contraction operator and its exponential on the lists that separate
   substitutions, with finite coefficients, but not on every formal sum;
@@ -395,18 +420,23 @@ Several questions remain open.
   with (H1) gives equal ground terms a constant weight other than $0$,
   whatever its weights on finitely many unifiers
   (Proposition~\ref{prop:contraction-associative}). Open remain
-  contractions without locality; configurations that record more than
-  which occurrences are identified, such as the splitting of a variable
-  into a sum modulo associativity and commutativity, where the record
+  contractions without locality whose unifiers also substitute for other
+  variables of the list, or that are infinite combinations; rules for sum
+  variables with finite coefficients beyond lazy-finite lists, or with
+  weights that read the list; configurations that record more than
+  which occurrences are identified, where the record
   must reach the ground terms, since pins with plain ground sums already
   force property~(F), by the argument of
   Theorem~\ref{thm:contraction-indicator}, and where, on one linear
   equation, the unifiers that
   split each variable summand into parts count every ground solution,
   together with a matching of the occurrences of its constants, exactly
-  once; whether property~(F) needs decomposability; whether the indicator
-  rules modulo idempotency and modulo commutativity with a unit are the
-  only contractions by unifiers with locality and staging; on the lists in
+  once; whether the procedure for left distributivity, with the positional
+  occurs check, stops on every set of equations; whether every theory
+  with finitely many symbols and property~(F) has finitely many primes in
+  the denominators of its indicator rules; a finitely
+  axiomatised theory with property~(F) and decidable equality whose
+  unification is undecidable; on the lists in
   which every variable occurs twice, weights of equal ground terms that
   depend on the terms, and weights that read the whole list; and proofs
   of Proposition~\ref{prop:laws} and Theorem~\ref{thm:multiplicities},
