@@ -31,8 +31,8 @@ state is read on the relation of the word, with no unification:
   `exists_stateCover`): the triples `(u, Y, j)` of the theorem, a term `u` of height at most `h`
   over `S`, a set `Y` of its variables and an index `j` with a position; a list covers them when
   every triple is, up to renaming, one of its entries, and a finite list does when the indices
-  with a position are finitely many. The least length of a cover is the number `ν` of the
-  theorem.
+  with a position are finitely many: the explicit, computable `stateList`
+  (`stateCover_stateList`). The least length of a cover is the number `ν` of the theorem.
 
 Uses, from the core: `ResourcePath.Path`, `realizes`, `allRules`, `Path.allRules_mono`;
 `GroundBasis.Instance`, `symbols`; `ResourceAlphabet.Over`, `enumerate`, `enumerate_complete`,
@@ -319,14 +319,19 @@ def StateCover (h : Nat) (S : List Symbol) (Pos : ι → Prop)
     (L : List (Term Symbol × List Nat × ι)) : Prop :=
   ∀ u Y j, IsStateTriple h S Pos u Y j → ∃ T ∈ L, T.2.2 = j ∧ StateRenaming u Y T.1 T.2.1
 
-/-- **The states have a finite cover** when the indices with a position are in a finite list:
-the renamings of the terms over `S` of height at most `h` whose variables are less than
-`2^(h+1)`, with the lists of such variables, and the indices. -/
-theorem exists_stateCover (h : Nat) (S : List Symbol) (Pos : ι → Prop) (idx : List ι)
-    (hidx : ∀ j, Pos j → j ∈ idx) : ∃ L, StateCover h S Pos L := by
+/-- **The explicit cover of the states**: the terms over `S` of height at most `h` whose
+variables are less than `2^(h+1)`, with the lists of such variables, and the indices of `idx`.
+It is computable, and so is its length, which bounds the number `ν` of the theorem, the least
+length of a cover. -/
+def stateList (h : Nat) (S : List Symbol) (idx : List ι) : List (Term Symbol × List Nat × ι) :=
+  (enumerate S (2 ^ (h + 1)) h).flatMap fun u₀ =>
+    (List.range (2 ^ (h + 1))).sublists.flatMap fun Y₀ => idx.map fun j => (u₀, Y₀, j)
+
+/-- **The explicit list covers the states** when the indices with a position are in `idx`: every
+state triple is, up to renaming, an entry of `stateList`. -/
+theorem stateCover_stateList (h : Nat) (S : List Symbol) (Pos : ι → Prop) (idx : List ι)
+    (hidx : ∀ j, Pos j → j ∈ idx) : StateCover h S Pos (stateList h S idx) := by
   classical
-  refine ⟨(enumerate S (2 ^ (h + 1)) h).flatMap fun u₀ =>
-    (List.range (2 ^ (h + 1))).sublists.flatMap fun Y₀ => idx.map fun j => (u₀, Y₀, j), ?_⟩
   rintro u Y j ⟨hh, hS, -, hj⟩
   let L := ResourceOverlay.occurrences u
   let u₀ := u.rename (code L)
@@ -369,6 +374,13 @@ theorem exists_stateCover (h : Nat) (S : List Symbol) (Pos : ι → Prop) (idx :
   · intro x hx
     simp only [Y₀, List.mem_filter, List.mem_range, decide_eq_true_eq]
     exact ⟨fun hY => ⟨hlt x hx, hx, hY⟩, fun h' => h'.2.2⟩
+
+/-- **The states have a finite cover** when the indices with a position are in a finite list:
+the renamings of the terms over `S` of height at most `h` whose variables are less than
+`2^(h+1)`, with the lists of such variables, and the indices (`stateList`). -/
+theorem exists_stateCover (h : Nat) (S : List Symbol) (Pos : ι → Prop) (idx : List ι)
+    (hidx : ∀ j, Pos j → j ∈ idx) : ∃ L, StateCover h S Pos L :=
+  ⟨stateList h S idx, stateCover_stateList h S Pos idx hidx⟩
 
 end GradedFlows
 end Contraction
