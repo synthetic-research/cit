@@ -14,10 +14,12 @@ its leaves, for each `J' ≠ J`, and `n` instances of clauses with the set of le
 each literal of `q_n^{d_{m'}}`; at each leaf `α` of `J` one of these `n` is linked to `μ^i`, and
 the others to instances of `aux^i`." With the converse, it concludes that
 `∏_{J' ≠ J} A_{J'} · T(n) = 1`. This module proves the half `1 ≤ ∏_{J' ≠ J} A_{J'} · T(n)`, in
-the form `1 ≤ Σ_hit ∏_r W(hit⁻¹(r); e_r)`: each class of accepted interactions with a main clause
-is fixed by its data, and weighs the product of the weights of the clauses of its data. The
-converse, which builds an accepted interaction from data, is not formalised here, nor are the
-regrouping and the case analysis that follow it in the paper.
+the form `1 ≤ Σ_hit ∏_r W(hit⁻¹(r); e_r)`, whose right side is `∏_{J' ≠ J} A_{J'} · T(n)` when
+the sets of leaves of the clauses with literals form the partition of step (b): each class of
+accepted interactions with a main clause is fixed by its data, and weighs the product of the
+weights of the clauses of its data. The converse, which builds an accepted interaction from data,
+is not formalised here, nor are the regrouping and the case analysis that follow it in the
+paper.
 
 The statement holds for every choice of shapes at the leaves with the sign `-`, not only at `j`.
 A *slot* is a position of the main clause of a block that holds a literal at a leaf with the sign
