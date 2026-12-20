@@ -2929,13 +2929,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3497,
-     "end_line": 3633
+     "line": 3603,
+     "end_line": 3739
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3659,
-     "end_line": 3677
+     "line": 3765,
+     "end_line": 3783
     }
    ],
    "cites": [
@@ -3565,6 +3565,7 @@
     "proofs:prop:register-design",
     "proofs:lem:registers",
     "proofs:lem:shape",
+    "proofs:cor:every-formula",
     "lem:caps",
     "cor:exact-focus",
     "lem:cappings-mult",
@@ -4607,7 +4608,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "rem:slack"
+    "rem:slack",
+    "proofs:cor:every-formula"
    ],
    "fingerprint": "723b69f8e90d7bef",
    "proof_fingerprint": "8f7496af667cfb94",
@@ -4622,8 +4624,8 @@
    "title": "Registers",
    "label": "proofs:lem:registers",
    "file": "sections/s5-proofs.tex",
-   "line": 2620,
-   "end_line": 2627,
+   "line": 2643,
+   "end_line": 2650,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4633,7 +4635,7 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 2866,
-     "end_line": 3028
+     "end_line": 3034
     }
    ],
    "cites": [
@@ -4641,9 +4643,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "b75f7392b948b929",
-   "proof_fingerprint": "70fb1beebf614a27",
-   "statement": "Let $\\foc$ stack on a shift set $\\Theta'$ that holds a positive number,\ninterpret every atom by the register type $A_{\\Theta'}$, and let $G$ be a\nunit-free formula. Let $\\lambda$ be the series of the linking of a proof\nof $G$ that uses the mix rule $m$ times. Then for every scalar $f$ that\n$\\foc$ accepts and every $j \\in \\Theta'$, some test of $G$ meets $\\lambda$\nin $f + m j \\emptyconf$.",
+   "fingerprint": "82b2f4e7393a1bb9",
+   "proof_fingerprint": "b17b97be4ad3d3f8",
+   "statement": "Let $\\foc$ stack on a shift set $\\Theta'$ along a configuration $E_0$\nwithout literals, with a positive number in $\\Theta'$, interpret every atom by the register type $A_{\\Theta'}$, and let $G$ be a\nunit-free formula. Let $\\lambda$ be the series of the linking of a proof\nof $G$ that uses the mix rule $m$ times. Then for every scalar $f$ that\n$\\foc$ accepts and every $j \\in \\Theta'$, some test of $G$ meets $\\lambda$\nin $f + m j E_0$.",
    "checks": []
   },
   {
@@ -4654,8 +4656,8 @@
    "title": "Shapes",
    "label": "proofs:lem:shape",
    "file": "sections/s5-proofs.tex",
-   "line": 2647,
-   "end_line": 2658,
+   "line": 2670,
+   "end_line": 2686,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4664,8 +4666,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3030,
-     "end_line": 3269
+     "line": 3036,
+     "end_line": 3321
     }
    ],
    "cites": [
@@ -4680,11 +4682,12 @@
    "cited_by": [
     "proofs:thm:d-uniform",
     "proofs:thm:gain",
-    "proofs:thm:every-formula"
+    "proofs:thm:every-formula",
+    "proofs:cor:every-formula"
    ],
-   "fingerprint": "eaa0ea838dadf3c3",
-   "proof_fingerprint": "a30fd60701e9dd7a",
-   "statement": "Consider \\tgt\\ types, and let $\\foc$\n\\begin{enumerate}\n\\item stack on a gapped shift set, or\n\\item accept only scalars with finite weights, isolate $\\emptyconf$, add\n  with a gain from some level (Section~\\ref{sec:closed-proofs}), and let $S_\\foc$ include\n  no interval of positive length.\n\\end{enumerate}\nThen every uniform point $u$ of a unit-free formula is $\\lfree(u) +\n\\lambda$ for the series $\\lambda$ of a mix net of the formula; in\ncase~(2), $\\lfree(u)$ is a multiple of $\\emptyconf$.",
+   "fingerprint": "d9eff23def79a45a",
+   "proof_fingerprint": "48212fe1be2252fd",
+   "statement": "Consider \\tgt\\ types, and let $\\foc$\n\\begin{enumerate}\n\\item stack on a gapped shift set, or\n\\item accept only scalars with finite weights, isolate $\\emptyconf$, add\n  with a gain from some level (Section~\\ref{sec:closed-proofs}), and let $S_\\foc$ include\n  no interval of positive length, or\n\\item accept only scalars with finite weights, and, for a configuration\n  $E_0 \\ne \\emptyconf$ without literals, isolate $E_0$, stack on a shift\n  set along $E_0$ that holds a positive number, and let $S_\\foc(E_0)$\n  include no interval of positive length.\n\\end{enumerate}\nThen every uniform point $u$ of a unit-free formula is $\\lfree(u) +\n\\lambda$ for the series $\\lambda$ of a mix net of the formula; in\ncase~(2), $\\lfree(u)$ is a multiple of $\\emptyconf$, and in case~(3) of\n$E_0$.",
    "checks": []
   },
   {
@@ -4695,8 +4698,8 @@
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 2686,
-   "end_line": 2706,
+   "line": 2718,
+   "end_line": 2738,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4705,14 +4708,14 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3271,
-     "end_line": 3301
+     "line": 3323,
+     "end_line": 3355
     }
    ],
    "cites": [
+    "proofs:lem:shape",
     "lem:nets-uniform",
-    "prop:absorbed-act",
-    "proofs:lem:shape"
+    "prop:absorbed-act"
    ],
    "cites_sections": [
     "app:nets-uniform",
@@ -4723,9 +4726,9 @@
     "proofs:cor:every-formula",
     "proofs:rem:tame-foci"
    ],
-   "fingerprint": "4c6069a662f2148d",
-   "proof_fingerprint": "3e5feaaf7ce0f77e",
-   "statement": "Consider \\tgt\\ types, and let $G$ be a unit-free formula. Parts~(1)\nand~(2) hold at every focus that stacks on a shift set that holds a\npositive number.\n\\begin{enumerate}\n\\item For the series $\\lambda$ of a proof net of $G$ and a scalar $r$,\n  $\\lambda + r$ is a uniform point exactly when $\\foc$ absorbs $r$.\n\\item If $\\lambda + r$ is a uniform point, for the series $\\lambda$ of a\n  mix net of $G$ that is not a proof net and a scalar $r$, then $\\foc$ is\n  absorbing.\n\\item If $\\foc$ stacks on a gapped shift set, every uniform point of\n  $G$ is $r + \\lambda$ for a scalar $r$ and the series $\\lambda$ of a mix\n  net; so if moreover $\\foc$ lies in the third class, the uniform points\n  of $G$ are exactly the series of its proof nets.\n\\item At a focus that stacks on a gapped shift set, the following are\n  equivalent: \\tgt\\ types\n  characterise the proofs of every unit-free formula; they characterise\n  those of $D^* \\tm D$; they characterise those of $\\alpha^* \\tm \\alpha$;\n  the focus lies in the third class.\n\\end{enumerate}",
+   "fingerprint": "b8845da8a5a0546d",
+   "proof_fingerprint": "9e8434edcfb07ae7",
+   "statement": "Consider \\tgt\\ types, and let $G$ be a unit-free formula. Parts~(1)\nand~(2) hold at every focus that stacks on a shift set, along some\nconfiguration without literals, that holds a positive number.\n\\begin{enumerate}\n\\item For the series $\\lambda$ of a proof net of $G$ and a scalar $r$,\n  $\\lambda + r$ is a uniform point exactly when $\\foc$ absorbs $r$.\n\\item If $\\lambda + r$ is a uniform point, for the series $\\lambda$ of a\n  mix net of $G$ that is not a proof net and a scalar $r$, then $\\foc$ is\n  absorbing.\n\\item If $\\foc$ stacks on a gapped shift set, or meets case~(3) of\n  Lemma~\\ref{proofs:lem:shape}, every uniform point of $G$ is $r + \\lambda$ for a scalar $r$ and the series $\\lambda$ of a mix\n  net; so if moreover $\\foc$ lies in the third class, the uniform points\n  of $G$ are exactly the series of its proof nets.\n\\item At a focus that stacks on a gapped shift set, or meets case~(3)\n  of Lemma~\\ref{proofs:lem:shape}, the following are equivalent: \\tgt\\ types\n  characterise the proofs of every unit-free formula; they characterise\n  those of $D^* \\tm D$; they characterise those of $\\alpha^* \\tm \\alpha$;\n  the focus lies in the third class.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4733,11 +4736,11 @@
    "kind": "corollary",
    "name": "Corollary",
    "number": "5.53",
-   "title": "Integral foci and $\\foc_+$",
+   "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 2715,
-   "end_line": 2728,
+   "line": 2747,
+   "end_line": 2772,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4746,21 +4749,26 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3303,
-     "end_line": 3318
+     "line": 3357,
+     "end_line": 3424
     }
    ],
    "cites": [
+    "proofs:thm:gain",
     "proofs:thm:d-uniform",
     "proofs:thm:every-formula",
     "prop:absorbed-act",
-    "proofs:cor:identity-alone"
+    "proofs:cor:identity-alone",
+    "proofs:lem:shape",
+    "lem:stars"
    ],
-   "cites_sections": [],
+   "cites_sections": [
+    "sec:every-formula"
+   ],
    "cited_by": [],
-   "fingerprint": "811547b4b360ff93",
-   "proof_fingerprint": "008ce969446b13e3",
-   "statement": "Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item At an integral focus $\\foc$, \\tgt\\ types characterise the proofs of\n  every unit-free formula when $N_\\foc$ is not empty; otherwise $\\pi +\n  \\emptyconf$ and $w + \\emptyconf$ are uniform points of $D^* \\tm D$ and\n  of $\\alpha^* \\tm \\alpha$.\n\\item At $\\foc_+$, the uniform points of every unit-free formula are\n  exactly the series of its proof nets, and a formula with $n$ leaves and\n  $m$ tensors has none if $n \\ne 2m + 2$.\n\\item At $\\foc_{1/2}$, too, \\tgt\\ types characterise the proofs of every\n  unit-free formula.\n\\end{enumerate}",
+   "fingerprint": "395397fd53f18c94",
+   "proof_fingerprint": "2bc472ed6f133bb2",
+   "statement": "Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item At an integral focus $\\foc$, \\tgt\\ types characterise the proofs of\n  every unit-free formula when $N_\\foc$ is not empty; otherwise $\\pi +\n  \\emptyconf$ and $w + \\emptyconf$ are uniform points of $D^* \\tm D$ and\n  of $\\alpha^* \\tm \\alpha$.\n\\item At $\\foc_+$, the uniform points of every unit-free formula are\n  exactly the series of its proof nets, and a formula with $n$ leaves and\n  $m$ tensors has none if $n \\ne 2m + 2$.\n\\item At $\\foc_{1/2}$, too, \\tgt\\ types characterise the proofs of every\n  unit-free formula.\n\\item At $\\foc_+^{\\mathrm{sw}}$, the uniform points of every unit-free\n  formula are exactly the series of its proof nets, although\n  $\\foc_+^{\\mathrm{sw}}$ has no shift set along $\\emptyconf$ and adds with\n  no gain from any level.\n\\item At $\\foc^\\theta$, for $\\theta > 0$ (Theorem~\\ref{proofs:thm:gain}),\n  every uniform point of a unit-free formula is $\\rho \\emptyconf +\n  \\lambda$, for the series $\\lambda$ of the linking of a proof that uses\n  the mix rule $k$ times and a number $\\rho \\ge 0$ such that $\\rho + k\n  \\theta$ is an integer. So the series of a proof net carries only a whole\n  number $\\rho$, and when $\\theta$ is irrational, the series of a mix net\n  that is not a proof net carries only a number $\\rho > 0$ that is not\n  whole.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4771,8 +4779,8 @@
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 2737,
-   "end_line": 2757,
+   "line": 2789,
+   "end_line": 2809,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4781,8 +4789,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3320,
-     "end_line": 3352
+     "line": 3426,
+     "end_line": 3458
     }
    ],
    "cites": [
@@ -4803,8 +4811,8 @@
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 2826,
-   "end_line": 2836,
+   "line": 2878,
+   "end_line": 2888,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4813,8 +4821,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3356,
-     "end_line": 3398
+     "line": 3462,
+     "end_line": 3504
     }
    ],
    "cites": [
@@ -4840,8 +4848,8 @@
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 2871,
-   "end_line": 2885,
+   "line": 2923,
+   "end_line": 2937,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4850,8 +4858,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3400,
-     "end_line": 3421
+     "line": 3506,
+     "end_line": 3527
     }
    ],
    "cites": [
@@ -4875,8 +4883,8 @@
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 2906,
-   "end_line": 2913,
+   "line": 2958,
+   "end_line": 2965,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4885,8 +4893,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3423,
-     "end_line": 3441
+     "line": 3529,
+     "end_line": 3547
     }
    ],
    "cites": [
@@ -4912,8 +4920,8 @@
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 2921,
-   "end_line": 2928,
+   "line": 2973,
+   "end_line": 2980,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4922,8 +4930,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3443,
-     "end_line": 3495
+     "line": 3549,
+     "end_line": 3601
     }
    ],
    "cites": [
@@ -4948,8 +4956,8 @@
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 3015,
-   "end_line": 3027,
+   "line": 3067,
+   "end_line": 3079,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4958,8 +4966,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3635,
-     "end_line": 3657
+     "line": 3741,
+     "end_line": 3763
     }
    ],
    "cites": [
@@ -6705,8 +6713,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 510,
-   "end_line": 538,
+   "line": 519,
+   "end_line": 547,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -6746,8 +6754,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 553,
-   "end_line": 575,
+   "line": 562,
+   "end_line": 584,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",
