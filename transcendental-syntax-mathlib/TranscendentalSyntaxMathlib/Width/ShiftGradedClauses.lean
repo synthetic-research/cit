@@ -25,6 +25,13 @@ indices (`Fintype`). The numbers of the theorem are `h = hgt(P)`, `c = shiftBoun
   `d = max h (2^(h + c ν + 1) - 2)`, through `OneSymbol.satisfiesHeight_of_route_heights`.
   That whether `H_d` holds is decidable is Proposition 7.5(2) (RES-075, of Paper IV at main
   1bc4e5e9), not formalised here.
+* **Which heights are bounded.** Write `B = h + c ν`. The arguments of the flows of the words
+  have height at most `B` (`OneSymbol.shiftGraded_word_heights`). `H_d` asks more: one ground
+  unifier of a whole matching, with all its arguments within height `d`. For it the proof gives
+  `d = max h (2^(B + 1) - 2)` (`OneSymbol.shiftGraded_satisfiesHeight_max`); the statement as
+  first placed has `d = 2^(B + 2)` (`OneSymbol.shiftGraded_satisfiesHeight`). The statement as
+  revised since has `H_B`, which is sharper: it does not follow from these declarations by
+  monotonicity, and it is not formalised here.
 * **Part (2)** (`OneSymbol.shiftGraded_word_flows_cover`): when the flow of every word that is
   defined closes, the flows of the words that are defined are finitely many, up to renaming,
   without the hypothesis of the theorem that every negative position be a partner of every
