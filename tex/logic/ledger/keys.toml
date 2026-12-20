@@ -499,3 +499,12 @@ label = "proofs:cor:pow-closure"
 
 [LOG-200]
 label = "proofs:prop:five-conditions"
+
+[LOG-260]
+label = "proofs:lem:degree-two"
+
+[LOG-261]
+label = "proofs:lem:lower-bound"
+
+[LOG-262]
+label = "proofs:prop:zero-criterion"

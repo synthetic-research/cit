@@ -865,6 +865,166 @@ determines both, so $b$ would be constant, though it is unbounded. In~(3),
 the points in $G_1$ meet the tests in $F_1$ in powers of $2$, and the
 maps and the loops are written out in the proof.
 
+\paragraph{Outcomes of degree 2.}
+Theorem~\ref{proofs:thm:heavy-loops} excludes the atoms whose points, or
+tests, carry loops of unbounded weight together with unbounded
+literal-free parts. Among the atoms that it leaves are those whose points
+and tests meet only through clauses with at most two literals, at
+finitely many ground terms. Their outcomes have a closed form, and a lower
+bound on it bounds the literal-free parts of the points. Fix a finite set
+$\tau$ of ground terms. Vectors $p, \pi \in \mathbb{R}^\tau$ have the
+product $p \cdot \pi := \sum_{t \in \tau} p_t \pi_t$; square matrices are
+indexed by $\tau$ and act on vectors, and $1$ is the unit matrix. For a
+number $\kappa \ge 0$, a vector $p$ and a symmetric matrix $S$ with
+nonnegative entries, and likewise $\lambda$, $\pi$ and $Q$, consider the
+point and the test
+\begin{leftdisplay}
+&u(\kappa, p, S) := \kappa \emptyconf + \textstyle\sum_t p_t [\sy a^+(t)]
+  + \sum_t \frac12 S_{tt} [\sy a^+(t)^2]\\
+&\qquad {} + \textstyle\sum_{\{t, t'\}} S_{t t'} [\sy a^+(t), \sy
+  a^+(t')],\\
+&x(\lambda, \pi, Q) := \lambda \emptyconf + \textstyle\sum_t \pi_t [\sy
+  a^-(t)] + \sum_t \frac12 Q_{tt} [\sy a^-(t)^2]\\
+&\qquad {} + \textstyle\sum_{\{t, t'\}} Q_{t t'} [\sy a^-(t), \sy
+  a^-(t')],
+\end{leftdisplay}
+where $t$ runs over $\tau$, $\{t, t'\}$ over the sets of two terms of
+$\tau$, and $[\sy a^\pm(t)^2]$ is the clause with two literals $\sy
+a^\pm(t)$. When every eigenvalue of the matrix $SQ$ has modulus less than
+$1$, let
+\begin{leftdisplay}
+&\mathfrak{B}(p, S; \pi, Q) := p \cdot \pi + \tfrac12 \, p \cdot Qp +
+  \tfrac12 \, (\pi + Qp) \cdot N (\pi + Qp)\\
+&\qquad {} - \tfrac12 \log\det(1 - SQ), \qquad \text{where } N := (1 -
+  SQ)^{-1} S,
+\end{leftdisplay}
+for all vectors $p, \pi \in \mathbb{R}^\tau$; otherwise let
+$\mathfrak{B}(p, S; \pi, Q) := \infty$, for $p$ and $\pi$ with
+nonnegative entries.
+
+\begin{lemma}[Outcomes of degree 2]\label{proofs:lem:degree-two}
+Let $\kappa, \lambda \ge 0$, and let the vectors $p$ and $\pi$ and the
+symmetric matrices $S$ and $Q$ have nonnegative entries. Then
+\begin{leftdisplay}
+&x(\lambda, \pi, Q) \circ u(\kappa, p, S) = \bigl(\kappa + \lambda +
+  \mathfrak{B}(p, S; \pi, Q)\bigr) \emptyconf.
+\end{leftdisplay}
+When every eigenvalue of $SQ$ has modulus less than $1$, the matrix $N$
+is symmetric with nonnegative entries, and $0 < \det(1 - SQ) \le 1$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Every clause of the point and of the test has at most two literals, and
+every link joins an instance of a clause of the point to one of a clause
+of the test. So an accepted interaction is a clause without literals
+alone, a path or a cycle. The paths from an end in the point to an end in
+the test add up to $\sum_{k \ge 0} p \cdot (QS)^k \pi$. Those with two
+ends in the point, or two in the test, have two ends to mark, and add up
+to $\frac12 \sum_{k \ge 0} p \cdot Q(SQ)^k p$ and $\frac12 \sum_{k \ge 0}
+\pi \cdot S(QS)^k \pi$. The cycles through $k$ instances of clauses of the
+point add up to $\trace((SQ)^k)/2k$, as the cycles of
+Section~\ref{sec:values} do. A clause $[\sy a^\pm(t)^2]$ can be entered at
+either of its two positions, which makes up for the factor $\frac12$ in
+its weight. Lemma~\ref{lem:nonnegative-matrices} sums the cycles to
+$-\frac12 \log\det(1 - SQ)$, or to $\infty$ when an eigenvalue of $SQ$ has
+modulus at least $1$ (Appendix~\ref{proofs:app-opening}).
+
+Let $A$ be a \tgt\ type at $\Fpow$ with a point and a test, on the
+interface of an atom with the symbol $\sy a$. A test $x$ meets a point $u$
+in a scalar that $\Fpow$ accepts, and that is at least $\lfree(u) +
+\lfree(x)$, as each clause without literals is an accepted interaction by
+itself. So $\lfree(u) = \kappa_u \emptyconf$ and $\lfree(x) = \lambda_x
+\emptyconf$ for numbers $\kappa_u, \lambda_x \ge 0$. We say that $A$ has
+\emph{outcomes of degree~$2$ at $\tau$} when each point $u$ has a vector
+$p_u$ and a symmetric matrix $S_u$, and each test $x$ a vector $\pi_x$ and
+a symmetric matrix $Q_x$, all with nonnegative entries, such that every
+test meets every point as $x(\lambda_x, \pi_x, Q_x)$ meets $u(\kappa_u,
+p_u, S_u)$:
+\begin{leftdisplay}
+&x \circ u = \bigl(\kappa_u + \lambda_x + \mathfrak{B}(p_u, S_u; \pi_x,
+  Q_x)\bigr) \emptyconf.
+\end{leftdisplay}
+Its outcomes have \emph{rank one} when, moreover, $x \circ u = g_u h_x
+\emptyconf$ for positive numbers $g_u$, one for each point, and $h_x$, one
+for each test. The \emph{slice} of a symmetric matrix $\bar Q$ is the set
+of the tests $x$ with $Q_x = \bar Q$, and $\bar Q$ has a \emph{positive
+diagonal} when $\bar Q_{tt} > 0$ for every $t \in \tau$. The
+\emph{Zariski closure} of a set of vectors in $\mathbb{R}^\tau$ is the set
+of the common zeros of the real polynomials that vanish on it.
+
+\begin{lemma}[A lower bound]\label{proofs:lem:lower-bound}
+Let $S$ and $Q$ be symmetric matrices with nonnegative entries, such that
+$Q$ has a positive diagonal and every eigenvalue of $SQ$ has modulus less
+than $1$. Let $p$ be a vector with nonnegative entries, and $\pi \in
+\mathbb{R}^\tau$ any vector. Then
+\begin{leftdisplay}
+&\mathfrak{B}(p, S; \pi, Q) \ge m_Q(\pi) - \tfrac12 \log\det(1 - SQ) \ge
+  m_Q(\pi),\\
+&m_Q(\pi) \ge - \sum_{t \in \tau} \frac{\max(-\pi_t, 0)^2}{2 Q_{tt}},
+\end{leftdisplay}
+where $m_Q(\pi)$ is the least value of $p' \cdot \pi + \frac12 \, p'
+\cdot Qp'$ over the vectors $p'$ with nonnegative entries.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The second inequality is $\det(1 - SQ) \le 1$
+(Lemma~\ref{proofs:lem:degree-two}), and the third drops the terms $Q_{t
+t'} p'_t p'_{t'} \ge 0$ with $t \ne t'$. For the first, the proof
+(Appendix~\ref{proofs:app-opening}) replaces $S$ by $sS$, for $0 \le s
+\le 1$. The least value over $p$ of $\mathfrak{B}(p, sS; \pi, Q) + \frac12
+\log\det(1 - sSQ)$ is $m_Q(\pi)$ at $s = 0$, and it does not decrease
+with $s$: at a minimising vector $p$, its derivative in $s$ is $\frac12 \,
+g \cdot Sg$, where $g$ is its gradient in $p$, and $g$ has nonnegative
+entries there, as $p$ minimises over the vectors with nonnegative entries.
+
+\begin{proposition}[The zero criterion]\label{proofs:prop:zero-criterion}
+At $\Fpow$, let $A$ be a \tgt\ type with a point, on the interface of an
+atom, with outcomes of degree~$2$ at $\tau$ and of rank one. Let $\bar Q$
+be a matrix with a positive diagonal whose slice holds a test, let $Z$ be
+the Zariski closure of the vectors $\pi_x$ of the tests $x$ of the slice,
+and let $\psi_u(\pi) := \kappa_u + \mathfrak{B}(p_u, S_u; \pi, \bar Q)$
+for each point $u$ and each $\pi \in \mathbb{R}^\tau$.
+\begin{enumerate}
+\item If the numbers $g_u$ are not all equal, there are real polynomials
+  $\hat h$ and $\hat\lambda$ of degree at most $2$ with $\hat h(\pi_x) =
+  h_x$ and $\hat\lambda(\pi_x) = \lambda_x$ for the tests $x$ of the
+  slice. Any two such polynomials agree on $Z$, and for every point $u$
+  and every $\pi \in Z$,
+  \begin{leftdisplay}
+  &\psi_u(\pi) = g_u \hat h(\pi) - \hat\lambda(\pi),\\
+  &\kappa_u \le g_u \hat h(\pi) - \hat\lambda(\pi) - m_{\bar Q}(\pi) +
+    \tfrac12 \log\det(1 - S_u \bar Q).
+  \end{leftdisplay}
+  So if $\hat h(\pi^*) \le 0$ for some $\pi^* \in Z$, then $\kappa_u \le
+  -\hat\lambda(\pi^*) - m_{\bar Q}(\pi^*)$ for every point $u$.
+\item If no polynomial of degree at most $2$ other than $0$ vanishes at
+  all the vectors $\pi_x$ of the slice, then~(1) holds with
+  $\mathbb{R}^\tau$ in place of $Z$.
+\item If the literal-free parts of the points of $A$ are bounded, as they
+  are when the numbers $g_u$ are all equal and in the last case of~(1),
+  then $A$ is lossless, and $D(A, B)$ and $D(B, A)$ are degenerate for
+  every \tgt\ type $B$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+A test $x$ of the slice meets a point $u$ in a finite scalar, so every
+eigenvalue of $S_u \bar Q$ has modulus less than $1$, and $\psi_u$ is a
+polynomial of degree at most $2$ with $\psi_u(\pi_x) = g_u h_x -
+\lambda_x$. Two points with $g_{u_1} \ne g_{u_2}$ give $\hat h :=
+(\psi_{u_1} - \psi_{u_2})/(g_{u_1} - g_{u_2})$ and $\hat\lambda := g_{u_1}
+\hat h - \psi_{u_1}$. For every point $u$, the polynomial $\psi_u - g_u
+\hat h + \hat\lambda$ vanishes at the vectors $\pi_x$, hence on $Z$, and
+under the hypothesis of~(2) it is $0$. Lemma~\ref{proofs:lem:lower-bound}
+then bounds $\kappa_u = \psi_u(\pi) - \mathfrak{B}(p_u, S_u; \pi, \bar
+Q)$. In~(3), a lossy map would add its literal-free part to those of the
+points at each step, as in the proof of
+Proposition~\ref{proofs:prop:pow-atoms}, and
+Theorem~\ref{thm:collapse}(1) applies
+(Appendix~\ref{proofs:app-opening}). The criterion uses no map of $A$:
+one slice of tests bounds the literal-free parts of all the points as
+soon as $\hat h$ takes a value at most $0$ on its Zariski closure.
+
 \paragraph{Comparing the kinds.}
 Interval types escape the collapse at $\Fe$ (Theorem~\ref{thm:later}(4)).
 What they need for it shows in the morphisms that carry the lower end of

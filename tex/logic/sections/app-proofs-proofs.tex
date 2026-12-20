@@ -948,6 +948,206 @@ Proposition~\ref{proofs:prop:products}(1)(iii). As $A_1$ is not
 degenerate and has the map $m$, it has no map $A_1^* \tp A_1^* \to
 A_1^*$; likewise $A_2$ has no map $A_2 \tp A_2 \to A_2$. \qed
 
+\paragraph{Proof of Lemma~\ref{proofs:lem:degree-two}.}
+Write $u := u(\kappa, p, S)$ and $x := x(\lambda, \pi, Q)$, and compute $x
+\circ u = (u + x)_{\{\sy a\}}$ with the programme of the clauses of $u +
+x$ (Lemma~\ref{interfaces:rules}, (X1)). Every literal is ground, so a
+link is solvable exactly when its two literals have one argument; and a
+link joins a literal $\sy a^+$, of an instance of a clause of $u$, to a
+literal $\sy a^-$, of an instance of a clause of $x$. Let $\Gamma$ be an
+accepted interaction; its residual is $\emptyconf$, as every occurrence
+is linked. An instance without literals is on no link, so it is all of
+$\Gamma$, and these classes give $\kappa + \lambda$. Otherwise every
+instance has one or two literals, each on one link, and $\Gamma$ is
+connected. So its instances and links form a path, whose two ends have
+one literal and whose other instances have two, or a cycle, whose
+instances all have two; along both, instances of clauses of $u$ and of $x$
+alternate. A \emph{step} enters an instance with two literals at one of
+its occurrences and leaves it at the other. The steps through instances of
+clauses of $u$ that enter at the argument $t$ and leave at $t'$ have the
+weight $S_{t t'}$ in all: for $t \ne t'$ the clause is $[\sy a^+(t), \sy
+a^+(t')]$, entered at the position of $\sy a^+(t)$, and for $t = t'$ it
+is $[\sy a^+(t)^2]$, of weight $\frac12 S_{tt}$, entered at either of its
+two positions. Likewise for $x$, with $Q_{t t'}$. Isomorphisms keep
+positions, so interactions that differ only in the position at which a
+step enters are not isomorphic.
+
+\emph{Paths with an end in $u$ and an end in $x$.} An automorphism maps
+the ends to the ends and keeps their indices, so it fixes them, and it is
+the identity (Lemma~\ref{lem:free-action}). Read from its end in $u$,
+the class of $\Gamma$ corresponds to its data: the argument of the first
+end, the steps, with their clauses and the positions at which they enter,
+and the argument of the last end. An isomorphism keeps the data, and
+every datum arises, from new instances joined in a row. With $k$ steps
+through instances of each kind, the weights add up to $p \cdot (QS)^k
+\pi$, for $k \ge 0$.
+
+\emph{Paths with two ends in $u$, or two in $x$.} Mark one of the two
+ends. $\Aut\Gamma$ acts freely on the two ends
+(Lemma~\ref{lem:free-action}), so the class of $\Gamma$ carries
+$2/|\Aut\Gamma|$ classes of marked paths, and its weight
+$w(\Gamma)/|\Aut\Gamma|$ is half the sum of $w(\Gamma)$ over these. Read
+from the mark, the classes of marked paths correspond to their data as
+before, and their weights add up to $p \cdot Q(SQ)^k p$ when $k + 1$ steps
+pass through instances of clauses of $x$ and $k$ through those of $u$, and
+to $\pi \cdot S(QS)^k \pi$ in the other case, for $k \ge 0$.
+
+\emph{Cycles.} Let the cycle pass through $k \ge 1$ instances of clauses
+of $u$. Mark one of them and one of its two occurrences. Automorphisms map
+these $2k$ markings to one another, and $\Aut\Gamma$ acts freely on them,
+as an automorphism that fixes an instance is the identity; so the class of
+$\Gamma$ carries $2k/|\Aut\Gamma|$ classes of marked cycles, as in the
+proof of Lemma~\ref{lem:trees-cycles}(3). Read from the marked occurrence,
+the classes of marked cycles correspond to their steps, which alternate
+between clauses of $u$ and of $x$ and return to the marked occurrence;
+their weights add up to $\trace((SQ)^k)$. So the cycles through $k$
+instances of clauses of $u$ give $\trace((SQ)^k)/2k$.
+
+Altogether, with all the terms in $[0, \infty]$,
+\begin{leftdisplay}
+&x \circ u = \Bigl(\kappa + \lambda + \sum_{k \ge 0} \bigl(p \cdot (QS)^k
+  \pi + \tfrac12 \, p \cdot Q(SQ)^k p\\
+&\qquad {} + \tfrac12 \, \pi \cdot S(QS)^k \pi\bigr) + \tfrac12 \,
+  c(SQ)\Bigr) \emptyconf,
+\end{leftdisplay}
+where $c(SQ) := \sum_{k \ge 1} \trace((SQ)^k)/k$, as in
+Lemma~\ref{lem:nonnegative-matrices}. The matrix $SQ$ has nonnegative
+entries, and $QS$ has the same eigenvalues. If one of them has modulus at
+least $1$, then $c(SQ) = \infty$ by Lemma~\ref{lem:nonnegative-matrices},
+and $x \circ u = \infty \emptyconf$. Otherwise the lemma gives $c(SQ) =
+-\log\det(1 - SQ) \in [0, \infty)$, so that $0 < \det(1 - SQ) \le 1$, and
+the series $\sum_k (SQ)^k$ and $\sum_k (QS)^k$ converge to $(1 -
+SQ)^{-1}$ and $(1 - QS)^{-1}$. Then $N = \sum_{k \ge 0} (SQ)^k S =
+\sum_{k \ge 0} S(QS)^k = S(1 - QS)^{-1}$ has nonnegative entries, and it is
+symmetric, as the transpose of $(SQ)^k S$ is $S(QS)^k$. From $(1 -
+QS)^{-1} = 1 + QN$ and $(1 - SQ)^{-1} = 1 + NQ$,
+\begin{leftdisplay}
+&p \cdot (1 - QS)^{-1} \pi = p \cdot \pi + p \cdot QN\pi,\\
+&p \cdot Q(1 - SQ)^{-1} p = p \cdot Qp + p \cdot QNQp,\\
+&\pi \cdot S(1 - QS)^{-1} \pi = \pi \cdot N\pi,
+\end{leftdisplay}
+and these add up, with the halves, to $p \cdot \pi + \frac12 \, p \cdot Qp
++ \frac12 \, (\pi + Qp) \cdot N(\pi + Qp)$, as $N$ and $Q$ are symmetric.
+\qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:lower-bound}.}
+The second inequality is $\det(1 - SQ) \le 1$
+(Lemma~\ref{proofs:lem:degree-two}). For the third, $p' \cdot \pi +
+\frac12 \, p' \cdot Qp' \ge \sum_t (p'_t \pi_t + \frac12 Q_{tt}
+{p'_t}^2)$ for every vector $p'$ with nonnegative entries, and the least
+value of $y \pi_t + \frac12 Q_{tt} y^2$ over the numbers $y \ge 0$ is
+$-\max(-\pi_t, 0)^2/2Q_{tt}$. The same bound shows that the least value
+$m_Q(\pi)$ is reached.
+
+For the first inequality, let $0 \le s \le 1$. Every eigenvalue of $sSQ$
+has modulus less than $1$, so $R_s := (1 - sSQ)^{-1}$ and its transpose
+$L_s := (1 - sQS)^{-1}$ exist and depend continuously on $s$. The matrix
+$A_s := QR_s = L_s Q$ is symmetric, and $N_s := sR_sS = sSL_s$ is the
+matrix $N$ of $sS$ and $Q$. As in the proof of
+Lemma~\ref{proofs:lem:degree-two}, $R_s = 1 + N_sQ$ and $L_s = 1 + QN_s$,
+so expanding $\mathfrak{B}$ gives
+\begin{leftdisplay}
+&G(p, s) := \mathfrak{B}(p, sS; \pi, Q) + \tfrac12 \log\det(1 - sSQ)\\
+&\phantom{G(p, s)} = \tfrac12 \, p \cdot A_s p + p \cdot L_s \pi +
+  \tfrac12 \, \pi \cdot N_s \pi.
+\end{leftdisplay}
+Its gradient in $p$ is $g_s(p) := A_s p + L_s \pi$. The derivatives in
+$s$ of $R_s$ and $L_s$ are $R_s SQ R_s$ and $L_s QS L_s$, so those of
+$A_s$, $L_s \pi$ and $N_s$ are $A_s S A_s$, $A_s S L_s \pi$ and $R_s S
+L_s$, the last as $N_s = sR_sS$ and $1 + sQR_sS = L_s$. Hence
+\begin{leftdisplay}
+&\tfrac{\partial}{\partial s} G(p, s) = \tfrac12 \, A_s p \cdot S A_s p +
+  A_s p \cdot S L_s \pi + \tfrac12 \, L_s \pi \cdot S L_s \pi = \tfrac12
+  \, g_s(p) \cdot S g_s(p).
+\end{leftdisplay}
+Let $W(s)$ be the least value of $G(p, s)$ over the vectors $p$ with
+nonnegative entries. For such vectors $p \cdot A_s p \ge p \cdot Qp \ge q
+\, p \cdot p$, where $q > 0$ is the least diagonal entry of $Q$, as $A_s =
+Q \sum_k (sSQ)^k$ has entries at least those of $Q$; and $L_s$ and $N_s$
+are bounded for $0 \le s \le 1$. So for every $s$ the least value is
+reached, and only at vectors of one compact set $K$; so $W(s)$ is the
+least value of $G(\cdot, s)$ on $K$, and $W$ is continuous. At a
+minimising vector $p$, each entry of $g_s(p)$ is $0$ where $p_t > 0$ and
+at least $0$ where $p_t = 0$, as moving $p_t$ alone does not lower $G$;
+so $g_s(p)$ has nonnegative entries, and $\frac{\partial}{\partial s}
+G(p, s) \ge 0$, as $S$ has nonnegative entries.
+
+Let $0 \le s < 1$, let the numbers $h_n > 0$ tend to $0$ so that the
+quotients $(W(s + h_n) - W(s))/h_n$ tend to their lower limit as $h \to
+0^+$, in $[-\infty, \infty]$, and let $p_n$ minimise $G(\cdot, s + h_n)$.
+Then
+\begin{leftdisplay}
+&W(s + h_n) - W(s) \ge G(p_n, s + h_n) - G(p_n, s) = h_n \,
+  \tfrac{\partial}{\partial s} G(p_n, s + \theta_n h_n)
+\end{leftdisplay}
+for some $0 < \theta_n < 1$. Along a subsequence $p_n$ tends to a vector
+$p$, which minimises $G(\cdot, s)$, as $G$ and $W$ are continuous; so the
+lower limit is at least $\frac{\partial}{\partial s} G(p, s) \ge 0$. For
+$\varepsilon > 0$, the continuous function $W_\varepsilon(s) := W(s) +
+\varepsilon s$ therefore does not decrease: if $W_\varepsilon(s_1) <
+W_\varepsilon(s_0)$ for some $s_0 < s_1$, then at the largest $s$ in
+$[s_0, s_1]$ with $W_\varepsilon(s) \ge W_\varepsilon(s_0)$, which is
+less than $s_1$, the quotients $(W_\varepsilon(s + h) -
+W_\varepsilon(s))/h$ are negative for $0 < h \le s_1 - s$, though their
+lower limit is at least $\varepsilon$. Letting $\varepsilon$ tend to $0$,
+$W$ does not decrease, and $W(1) \ge W(0) = m_Q(\pi)$, as
+$\mathfrak{B}(p, 0; \pi, Q) = p \cdot \pi + \frac12 \, p \cdot Qp$.
+Finally $\mathfrak{B}(p, S; \pi, Q) = G(p, 1) - \frac12 \log\det(1 - SQ)
+\ge W(1) - \frac12 \log\det(1 - SQ)$. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:zero-criterion}.}
+Let $u$ be a point. A test $x$ of the slice meets $u$ in the finite
+scalar $g_u h_x \emptyconf$, so $\mathfrak{B}(p_u, S_u; \pi_x, \bar Q) <
+\infty$; every eigenvalue of $S_u \bar Q$ then has modulus less than $1$,
+and $\psi_u$ is defined on $\mathbb{R}^\tau$. With $N_u := (1 - S_u \bar
+Q)^{-1} S_u$,
+\begin{leftdisplay}
+&\psi_u(\pi) = \kappa_u + p_u \cdot \pi + \tfrac12 \, p_u \cdot \bar Q p_u
+  + \tfrac12 \, (\pi + \bar Q p_u) \cdot N_u (\pi + \bar Q p_u)\\
+&\qquad {} - \tfrac12 \log\det(1 - S_u \bar Q)
+\end{leftdisplay}
+is a polynomial of degree at most $2$ in $\pi$, and $\psi_u(\pi_x) = g_u
+h_x - \lambda_x$ for every test $x$ of the slice.
+
+(1) Let $g_{u_1} \ne g_{u_2}$, and put $\hat h := (\psi_{u_1} -
+\psi_{u_2})/(g_{u_1} - g_{u_2})$ and $\hat\lambda := g_{u_1} \hat h -
+\psi_{u_1}$. At a test $x$ of the slice, $\hat h(\pi_x) = h_x$, as
+$\lambda_x$ cancels, and then $\hat\lambda(\pi_x) = g_{u_1} h_x -
+(g_{u_1} h_x - \lambda_x) = \lambda_x$. Two polynomials that agree at the
+vectors $\pi_x$ differ by one that vanishes there, hence on $Z$. For a
+point $u$, the polynomial $\psi_u - g_u \hat h + \hat\lambda$ vanishes at
+each $\pi_x$, where it takes the value $(g_u h_x - \lambda_x) - g_u h_x +
+\lambda_x$; so it vanishes on $Z$. At $\pi \in Z$,
+Lemma~\ref{proofs:lem:lower-bound}, for the matrices $S_u$ and $\bar Q$
+and the vectors $p_u$ and $\pi$, gives
+\begin{leftdisplay}
+&\kappa_u = \psi_u(\pi) - \mathfrak{B}(p_u, S_u; \pi, \bar Q)\\
+&\phantom{\kappa_u} \le g_u \hat h(\pi) - \hat\lambda(\pi) - m_{\bar
+  Q}(\pi) + \tfrac12 \log\det(1 - S_u \bar Q).
+\end{leftdisplay}
+If $\hat h(\pi^*) \le 0$, then $g_u \hat h(\pi^*) \le 0$, as $g_u > 0$,
+and $\log\det(1 - S_u \bar Q) \le 0$ (Lemma~\ref{proofs:lem:degree-two}),
+which gives the last bound.
+
+(2) A polynomial of degree at most $2$ that vanishes at every $\pi_x$ is
+then $0$. So the polynomials of~(1) are unique, $\psi_u - g_u \hat h +
+\hat\lambda = 0$, and the bound of~(1) holds at every $\pi \in
+\mathbb{R}^\tau$.
+
+(3) If all the numbers $g_u$ equal $g$, fix a test $x$; it meets each
+point $u$ in a scalar at least $\lfree(u)$, so $\kappa_u \le g h_x$. Now
+let the literal-free parts of the points be bounded, let $f \colon A \to
+A$ be a map, and fix a point $u$ and a test $x$. As in the proof of
+Proposition~\ref{proofs:prop:pow-atoms}(1), $x$ meets $f \circ u$ in a
+scalar that $\Fpow$ accepts and that is at least $\lfree(f)$, so
+$\lfree(f) = \mu \emptyconf$ for a number $\mu \ge 0$; and $\lfree(f \circ
+w) \ge \lfree(f) + \lfree(w)$ for every point $w$, so the points $f^n
+\circ u$ have literal-free parts at least $n \mu \emptyconf$. So $\mu =
+0$, and $A$ is lossless. $\Fpow$ absorbs no scalar other than $\zs$ and
+accepts $\emptyconf$ (Proposition~\ref{prop:classes}), so by
+Theorem~\ref{thm:collapse}(1), $D$ has no point or no test whenever
+$\alpha$ or $\beta$ stands for $A$. \qed
+
 \paragraph{Proof of Corollary~\ref{cor:compare}(4).}
 Let $\foc$ be bounded and accept a scalar other than $\zs$. It absorbs no
 scalar other than $\zs$ (Proposition~\ref{prop:classes}), so, as in Step~1
