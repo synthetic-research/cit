@@ -4119,11 +4119,11 @@
    "kind": "proposition",
    "name": "Proposition",
    "number": "8.24",
-   "title": "A lower bound",
+   "title": "Lower bounds",
    "label": "types:prop-lower-bound",
    "file": "sections/s8-types.tex",
    "line": 1352,
-   "end_line": 1361,
+   "end_line": 1367,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4135,9 +4135,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "419e9e6db9a2905d",
+   "fingerprint": "e772d34671e60a52",
    "proof_fingerprint": null,
-   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), $(i, j) \\in E$,\nand $X$ a finite test basis of $\\cl\\eqto{v}$ at $\\Ffin$. Then $X$ holds a\nsource killer for $c_i$ and a sink killer for $d_j$, which differ and are\ncritical at no pair of $R_{ij}$, and at least $\\mathrm{cov}(R_{ij})$ other\ntests that are critical at pairs of $R_{ij}$. So $\\tn_{\\Ffin}(\\cl\\eqto{v})\n\\ge \\mathrm{lb}(E)$. If $E$ is not feasible, $\\mathrm{lb}(E) \\ge 4$; so\n$\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge 2 + \\mathrm{cov}(E)$ when $\\mathrm{cov}(E)\n\\le 2$.",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $(i, j) \\in E$, and $X$ a finite test basis of $\\cl\\eqto{v}$ at\n  $\\Ffin$. Then $X$ holds a source killer for $c_i$ and a sink killer for\n  $d_j$, which differ and are critical at no pair of $R_{ij}$, and at\n  least $\\mathrm{cov}(R_{ij})$ other tests that are critical at pairs of\n  $R_{ij}$. So $\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge \\mathrm{lb}(E)$. Always\n  $\\mathrm{lb}(E) \\le 2 + \\mathrm{cov}(E)$. If $E$ is not feasible,\n  $\\mathrm{lb}(E) \\ge 4$; so $\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge 2 +\n  \\mathrm{cov}(E)$ when $\\mathrm{cov}(E) \\le 2$.\n\\item \\emph{Deleting pairs.} Let $E' \\subseteq E$ be nonempty, and $v' :=\n  s \\emptyconf + \\sum_{(i, j) \\in E'} w_{ij} f_{c_i d_j}$. Then\n  $\\tn_{\\Ffin}(\\cl\\eqto{v'}) \\le \\tn_{\\Ffin}(\\cl\\eqto{v})$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4148,8 +4148,8 @@
    "title": "Small relations",
    "label": "types:prop-small-relations",
    "file": "sections/s8-types.tex",
-   "line": 1373,
-   "end_line": 1389,
+   "line": 1394,
+   "end_line": 1410,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4174,8 +4174,8 @@
    "title": "The spider",
    "label": "types:thm-spider",
    "file": "sections/s8-types.tex",
-   "line": 1403,
-   "end_line": 1412,
+   "line": 1424,
+   "end_line": 1433,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4200,8 +4200,8 @@
    "title": "Tests with bounded clauses",
    "label": "types:prop-bounded-clauses",
    "file": "sections/s8-types.tex",
-   "line": 1462,
-   "end_line": 1469,
+   "line": 1483,
+   "end_line": 1490,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4226,8 +4226,8 @@
    "title": "Finite programmes",
    "label": "types:prop-finite-programmes",
    "file": "sections/s8-types.tex",
-   "line": 1472,
-   "end_line": 1481,
+   "line": 1493,
+   "end_line": 1502,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4254,8 +4254,8 @@
    "title": "Test bases at $\\Fone$ and $\\Fe$",
    "label": "types:thm-bases-one",
    "file": "sections/s8-types.tex",
-   "line": 1495,
-   "end_line": 1509,
+   "line": 1516,
+   "end_line": 1530,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4280,8 +4280,8 @@
    "title": "One variable",
    "label": "types:prop-one-variable",
    "file": "sections/s8-types.tex",
-   "line": 1527,
-   "end_line": 1536,
+   "line": 1548,
+   "end_line": 1557,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4290,8 +4290,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1539,
-     "end_line": 1577
+     "line": 1560,
+     "end_line": 1598
     }
    ],
    "cites": [],
@@ -4310,8 +4310,8 @@
    "title": "Infinitely many symbols",
    "label": "types:prop-constants",
    "file": "sections/s8-types.tex",
-   "line": 1603,
-   "end_line": 1607,
+   "line": 1624,
+   "end_line": 1628,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4334,8 +4334,8 @@
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 1629,
-   "end_line": 1658,
+   "line": 1650,
+   "end_line": 1679,
    "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -4344,8 +4344,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1661,
-     "end_line": 1685
+     "line": 1682,
+     "end_line": 1706
     }
    ],
    "cites": [
@@ -4370,8 +4370,8 @@
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1799,
-   "end_line": 1820,
+   "line": 1820,
+   "end_line": 1841,
    "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -4380,8 +4380,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3526,
-     "end_line": 3587
+     "line": 3592,
+     "end_line": 3653
     }
    ],
    "cites": [],
@@ -5529,7 +5529,7 @@
     {
      "file": "sections/app-proofs-types.tex",
      "line": 2273,
-     "end_line": 2333
+     "end_line": 2335
     }
    ],
    "cites": [
@@ -5542,7 +5542,7 @@
     "types:lem-survival"
    ],
    "fingerprint": "2fb2d67227f80689",
-   "proof_fingerprint": "b18090e742fb9422",
+   "proof_fingerprint": "8b6e66a0c0aedf74",
    "statement": "Let $x$ pass $v$ at $\\Ffin$. For a row $i'$ let $S_{i'}$ be the total\nweight of the planted trees at $\\sy a^+(c_{i'})$ built from all the flows\nof $v$ and all the ground instances on $K$ of clauses of $\\er\\, x$, and\nfor a column $j'$ let $K_{j'}$ be the same at $\\sy b^-(d_{j'})$.\n\\begin{enumerate}\n\\item If a type $(k', l')$ with $k' \\le 1$ and $l' \\ge 4$ is productive at\n  $e' = (i', j') \\in E$, then $S_{e'}(w_{i'j'}) > 0$ and $S_{i'} > 0$. If\n  a type with $k' \\ge 4$ and $l' \\le 1$ is, then $K_{e'}(w_{i'j'}) > 0$\n  and $K_{j'} > 0$.\n\\item Let $x$ be critical at $e = (i, j) \\in E$. The productive types at\n  $e$ are unbounded in $l$ or in $k$, and not in both; the \\emph{hub\n  side} of $e$ is $\\sy b$ in the first case and $\\sy a$ in the second. If\n  it is $\\sy b$, the sum of the productive terms of $H_e$ is $B_0(\\beta) +\n  \\alpha B_1(\\beta) + P(\\alpha, \\beta)$, where every monomial of the\n  polynomial $P$ has the degree $2$ or $3$ in $\\alpha$ and at most $1$ in\n  $\\beta$; the least radius of convergence $R_e$ of $B_0$ and $B_1$ is\n  finite; and $\\eta_e(w_{ij}) = R_e$. If it is $\\sy a$, the same holds\n  with $\\sy a$ and $\\sy b$, $\\alpha$ and $\\beta$, and $\\xi_e$ and\n  $\\eta_e$ exchanged.\n\\item Let $x$ be critical at $e = (i, j)$. If the hub side of $e$ is $\\sy\n  b$, then $S_{i'} = 0$ for every row $i' \\ne i$ with $(i', j) \\in E$; if\n  it is $\\sy a$, then $K_{j'} = 0$ for every column $j' \\ne j$ with $(i,\n  j') \\in E$.\n\\end{enumerate}",
    "checks": []
   },
@@ -5554,8 +5554,8 @@
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
-   "line": 2792,
-   "end_line": 2827,
+   "line": 2858,
+   "end_line": 2893,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5564,8 +5564,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2830,
-     "end_line": 2958
+     "line": 2896,
+     "end_line": 3024
     }
    ],
    "cites": [
@@ -5591,8 +5591,8 @@
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
-   "line": 2960,
-   "end_line": 2983,
+   "line": 3026,
+   "end_line": 3049,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5601,8 +5601,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2986,
-     "end_line": 3027
+     "line": 3052,
+     "end_line": 3093
     }
    ],
    "cites": [
@@ -5631,15 +5631,15 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1434,
-   "end_line": 1457,
+   "line": 1455,
+   "end_line": 1478,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
    "status": "computed, Appendix \\ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program",
    "lean": [],
-   "fingerprint": "6ba1d7da2dce3a9b",
-   "statement": "A program applies these rules to every placement on a given number of\ntests (Appendix~\\ref{app:checks}); on this tree it finds the same eight\nplacements on four tests and excludes each of them. On other relations\nits verdicts are computed values, which rest on the program as well as on\nthe lemmas. Up to permutations of the rows and of the columns and\ntransposition, which amounts to exchanging the symbols $\\sy a$ and $\\sy\nb$ and the signs and so keeps the test number, there are $68$ connected\nrelations with at most seven pairs. On each of them the construction of\nProposition~\\ref{types:prop-small-relations} has at most $\\mathrm{lb}(E)\n+ 1$ tests, so the test number is $\\mathrm{lb}(E)$ or $\\mathrm{lb}(E) +\n1$, and it has $\\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other\n$32$ the program excludes every placement on $\\mathrm{lb}(E) = 4$ tests,\nso the test number is $5$: on the hexagon, the paths of six and of seven\npairs, this tree, and six other relations of seven pairs. On the\nremaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}, the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound} where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$ or $6$."
+   "fingerprint": "1a749ceb23e55efc",
+   "statement": "A program applies these rules to every placement on a given number of\ntests (Appendix~\\ref{app:checks}); on this tree it finds the same eight\nplacements on four tests and excludes each of them. On other relations\nits verdicts are computed values, which rest on the program as well as on\nthe lemmas. Up to permutations of the rows and of the columns and\ntransposition, which amounts to exchanging the symbols $\\sy a$ and $\\sy\nb$ and the signs and so keeps the test number, there are $68$ connected\nrelations with at most seven pairs. On each of them the construction of\nProposition~\\ref{types:prop-small-relations} has at most $\\mathrm{lb}(E)\n+ 1$ tests, so the test number is $\\mathrm{lb}(E)$ or $\\mathrm{lb}(E) +\n1$, and it has $\\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other\n$32$ the program excludes every placement on $\\mathrm{lb}(E) = 4$ tests,\nso the test number is $5$: on the hexagon, the paths of six and of seven\npairs, this tree, and six other relations of seven pairs. On the\nremaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}, the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound}(1) where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$ or $6$."
   }
  ],
  "proofs_in_prose": []

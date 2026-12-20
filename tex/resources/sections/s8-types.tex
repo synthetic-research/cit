@@ -1349,15 +1349,21 @@ Let $E$ be a finite set of pairs.
 So no test that passes $v$ is critical at two opposite corners of a
 rectangle of $E$, nor at three alternate pairs of a hexagon in $E$.
 
-\begin{proposition}[A lower bound]\label{types:prop-lower-bound}
-Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), $(i, j) \in E$,
-and $X$ a finite test basis of $\cl\eqto{v}$ at $\Ffin$. Then $X$ holds a
-source killer for $c_i$ and a sink killer for $d_j$, which differ and are
-critical at no pair of $R_{ij}$, and at least $\mathrm{cov}(R_{ij})$ other
-tests that are critical at pairs of $R_{ij}$. So $\tn_{\Ffin}(\cl\eqto{v})
-\ge \mathrm{lb}(E)$. If $E$ is not feasible, $\mathrm{lb}(E) \ge 4$; so
-$\tn_{\Ffin}(\cl\eqto{v}) \ge 2 + \mathrm{cov}(E)$ when $\mathrm{cov}(E)
-\le 2$.
+\begin{proposition}[Lower bounds]\label{types:prop-lower-bound}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
+\begin{enumerate}
+\item Let $(i, j) \in E$, and $X$ a finite test basis of $\cl\eqto{v}$ at
+  $\Ffin$. Then $X$ holds a source killer for $c_i$ and a sink killer for
+  $d_j$, which differ and are critical at no pair of $R_{ij}$, and at
+  least $\mathrm{cov}(R_{ij})$ other tests that are critical at pairs of
+  $R_{ij}$. So $\tn_{\Ffin}(\cl\eqto{v}) \ge \mathrm{lb}(E)$. Always
+  $\mathrm{lb}(E) \le 2 + \mathrm{cov}(E)$. If $E$ is not feasible,
+  $\mathrm{lb}(E) \ge 4$; so $\tn_{\Ffin}(\cl\eqto{v}) \ge 2 +
+  \mathrm{cov}(E)$ when $\mathrm{cov}(E) \le 2$.
+\item \emph{Deleting pairs.} Let $E' \subseteq E$ be nonempty, and $v' :=
+  s \emptyconf + \sum_{(i, j) \in E'} w_{ij} f_{c_i d_j}$. Then
+  $\tn_{\Ffin}(\cl\eqto{v'}) \le \tn_{\Ffin}(\cl\eqto{v})$.
+\end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -1367,8 +1373,23 @@ $(i, j') \in E$ they would meet, through the flows $f_{c_i d_{j'}}$, the
 trees of a hub side $\sy a$, in a class of infinite weight, or the fans
 of a hub side $\sy b$, in a class of cycle rank~$2$. For complete
 components the bound is reached, as $R_{ij}$ is then the component of
-$(i, j)$ (Theorem~\ref{types:thm-bases-fin}(3)). For the small relations
-a search settles most cases.
+$(i, j)$ (Theorem~\ref{types:thm-bases-fin}(3)).
+
+For~(2) it suffices to delete one pair $(p, q)$. A finite test basis of
+$\cl\eqto{v}$ has a test $x$ that is critical at $(p, q)$; let its hub
+side there be $\sy b$, so that $x$ has clauses with unboundedly many
+literals $\sy b^-(d_q)$. Against $v'$, no class holds an instance of such
+a clause with three literals $\sy b^-(d_q)$ or more. By Growth, all but
+two literals of each vertex of a class carry trees; a tree on a literal
+$\sy b^-(d_q)$ would enter through a flow $f_{c_i d_q}$ with $i \ne p$, as
+$v'$ has no flow $f_{c_p d_q}$; and the hub side $\sy b$ at $(p, q)$
+leaves no trees at the other rows of the column $q$. So one such clause
+can be added to $x$ with the weight $\infty$: the test still passes $v'$,
+now fails every multiple of $f_{c_p d_q}$, and the basis with it in place
+of $x$ is a test basis of $\cl\eqto{v'}$. Every lower bound thus passes
+from a relation to the relations that contain it, up to the order of the
+rows and of the columns. For the small relations a search settles most
+cases.
 
 \begin{proposition}[Small relations]\label{types:prop-small-relations}
 Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with $m, n \le 3$
@@ -1390,7 +1411,7 @@ For the octagon $\{(1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4,
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: feasible_cov.py, upper_bound.py
 
 The proof is in Appendix~\ref{types:app-bases-other}: the lower bounds
-are Proposition~\ref{types:prop-lower-bound}, and the upper bounds come
+are Proposition~\ref{types:prop-lower-bound}(1), and the upper bounds come
 from one test of Theorem~\ref{types:thm-joint-critical} for each set of a
 division of $E$ into $\mathrm{cov}(E)$ feasible sets, the two halves, and
 lifts of the pairs inside components that are not in $E$, placed so that
@@ -1416,7 +1437,7 @@ So the test number is in general neither $\mathrm{lb}(E)$ nor $2 +
 \mathrm{cov}(E)$. The proof is in Appendix~\ref{types:app-bases-other}.
 Five tests come from the construction of
 Proposition~\ref{types:prop-small-relations}. For four, the rules of
-Proposition~\ref{types:prop-lower-bound} leave eight ways to place the
+Proposition~\ref{types:prop-lower-bound}(1) leave eight ways to place the
 killers and the critical pairs, and in each some clause that is not a flow
 of $v$ survives all four tests. A test \emph{kills} a clause when it fails
 all its positive multiples, and two lemmas decide which clauses a test can
@@ -1451,7 +1472,7 @@ leaves a placement open, and the test number is $4$ or $5$. So the path
 of six pairs already needs more than $\mathrm{lb}(E) = 2 +
 \mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +
 \mathrm{cov}(E)$ on all $68$ relations, by
-Proposition~\ref{types:prop-lower-bound} where $\mathrm{cov}(E) \le 2$,
+Proposition~\ref{types:prop-lower-bound}(1) where $\mathrm{cov}(E) \le 2$,
 and where $\mathrm{cov}(E) = 3$ as $\mathrm{lb}(E) \ge 5$ or the program
 excludes four tests. For the octagon it excludes every placement on four
 tests, so the test number of the octagon is $5$ or $6$.

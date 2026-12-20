@@ -127,16 +127,16 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-187](#res-187) | Theorem 8.21 | `Test bases at $\Ffin$ and $\FGoI$` | by hand |  | [sections/s8-types.tex:1227](../sections/s8-types.tex#L1227) |
 | [RES-196](#res-196) | Theorem 8.22 | Joint criticality | by hand |  | [sections/s8-types.tex:1305](../sections/s8-types.tex#L1305) |
 | [RES-197](#res-197) | Corollary 8.23 | Feasible sets | by hand |  | [sections/s8-types.tex:1327](../sections/s8-types.tex#L1327) |
-| [RES-198](#res-198) | Proposition 8.24 | A lower bound | by hand |  | [sections/s8-types.tex:1352](../sections/s8-types.tex#L1352) |
-| [RES-199](#res-199) | Proposition 8.25 | Small relations | by hand |  | [sections/s8-types.tex:1373](../sections/s8-types.tex#L1373) |
-| [RES-207](#res-207) | Theorem 8.26 | The spider | by hand |  | [sections/s8-types.tex:1403](../sections/s8-types.tex#L1403) |
-| [RES-200](#res-200) | Proposition 8.27 | Tests with bounded clauses | by hand |  | [sections/s8-types.tex:1462](../sections/s8-types.tex#L1462) |
-| [RES-201](#res-201) | Proposition 8.28 | Finite programmes | by hand |  | [sections/s8-types.tex:1472](../sections/s8-types.tex#L1472) |
-| [RES-188](#res-188) | Theorem 8.29 | `Test bases at $\Fone$ and $\Fe$` | by hand |  | [sections/s8-types.tex:1495](../sections/s8-types.tex#L1495) |
-| [RES-189](#res-189) | Proposition 8.30 | One variable | by hand |  | [sections/s8-types.tex:1527](../sections/s8-types.tex#L1527) |
-| [RES-190](#res-190) | Proposition 8.31 | Infinitely many symbols | by hand |  | [sections/s8-types.tex:1603](../sections/s8-types.tex#L1603) |
-| [RES-097](#res-097) | Proposition 8.32 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:1629](../sections/s8-types.tex#L1629) |
-| [RES-098](#res-098) | Theorem 8.33 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1799](../sections/s8-types.tex#L1799) |
+| [RES-198](#res-198) | Proposition 8.24 | Lower bounds | by hand |  | [sections/s8-types.tex:1352](../sections/s8-types.tex#L1352) |
+| [RES-199](#res-199) | Proposition 8.25 | Small relations | by hand |  | [sections/s8-types.tex:1394](../sections/s8-types.tex#L1394) |
+| [RES-207](#res-207) | Theorem 8.26 | The spider | by hand |  | [sections/s8-types.tex:1424](../sections/s8-types.tex#L1424) |
+| [RES-200](#res-200) | Proposition 8.27 | Tests with bounded clauses | by hand |  | [sections/s8-types.tex:1483](../sections/s8-types.tex#L1483) |
+| [RES-201](#res-201) | Proposition 8.28 | Finite programmes | by hand |  | [sections/s8-types.tex:1493](../sections/s8-types.tex#L1493) |
+| [RES-188](#res-188) | Theorem 8.29 | `Test bases at $\Fone$ and $\Fe$` | by hand |  | [sections/s8-types.tex:1516](../sections/s8-types.tex#L1516) |
+| [RES-189](#res-189) | Proposition 8.30 | One variable | by hand |  | [sections/s8-types.tex:1548](../sections/s8-types.tex#L1548) |
+| [RES-190](#res-190) | Proposition 8.31 | Infinitely many symbols | by hand |  | [sections/s8-types.tex:1624](../sections/s8-types.tex#L1624) |
+| [RES-097](#res-097) | Proposition 8.32 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:1650](../sections/s8-types.tex#L1650) |
+| [RES-098](#res-098) | Theorem 8.33 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1820](../sections/s8-types.tex#L1820) |
 | [RES-125](#res-125) | Lemma A.1 | Cut | by hand |  | [sections/app-proofs-focus.tex:461](../sections/app-proofs-focus.tex#L461) |
 | [RES-126](#res-126) | Lemma A.2 | Swap | by hand |  | [sections/app-proofs-focus.tex:508](../sections/app-proofs-focus.tex#L508) |
 | [RES-127](#res-127) | Lemma A.3 | Trees | by hand |  | [sections/app-proofs-focus.tex:528](../sections/app-proofs-focus.tex#L528) |
@@ -170,8 +170,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-204](#res-204) | Lemma A.31 | Rank one | by hand |  | [sections/app-proofs-types.tex:2091](../sections/app-proofs-types.tex#L2091) |
 | [RES-205](#res-205) | Lemma A.32 | Surgery | by hand |  | [sections/app-proofs-types.tex:2199](../sections/app-proofs-types.tex#L2199) |
 | [RES-206](#res-206) | Lemma A.33 | Hub side | by hand |  | [sections/app-proofs-types.tex:2245](../sections/app-proofs-types.tex#L2245) |
-| [RES-208](#res-208) | Lemma A.34 | Survival | by hand |  | [sections/app-proofs-types.tex:2792](../sections/app-proofs-types.tex#L2792) |
-| [RES-209](#res-209) | Lemma A.35 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:2960](../sections/app-proofs-types.tex#L2960) |
+| [RES-208](#res-208) | Lemma A.34 | Survival | by hand |  | [sections/app-proofs-types.tex:2858](../sections/app-proofs-types.tex#L2858) |
+| [RES-209](#res-209) | Lemma A.35 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:3026](../sections/app-proofs-types.tex#L3026) |
 
 ## Entries
 
@@ -3407,31 +3407,37 @@ Let $E$ be a finite set of pairs.
 \end{enumerate}
 ```
 
-### RES-198: Proposition 8.24 (A lower bound)
+### RES-198: Proposition 8.24 (Lower bounds)
 
 <a id="res-198"></a>
 
-- Label `types:prop-lower-bound`; [sections/s8-types.tex:1352–1361](../sections/s8-types.tex#L1352); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-lower-bound`; [sections/s8-types.tex:1352–1367](../sections/s8-types.tex#L1352); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.21](#res-187).
-- Fingerprint `419e9e6db9a2905d`.
+- Fingerprint `e772d34671e60a52`.
 
 ```latex
-Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), $(i, j) \in E$,
-and $X$ a finite test basis of $\cl\eqto{v}$ at $\Ffin$. Then $X$ holds a
-source killer for $c_i$ and a sink killer for $d_j$, which differ and are
-critical at no pair of $R_{ij}$, and at least $\mathrm{cov}(R_{ij})$ other
-tests that are critical at pairs of $R_{ij}$. So $\tn_{\Ffin}(\cl\eqto{v})
-\ge \mathrm{lb}(E)$. If $E$ is not feasible, $\mathrm{lb}(E) \ge 4$; so
-$\tn_{\Ffin}(\cl\eqto{v}) \ge 2 + \mathrm{cov}(E)$ when $\mathrm{cov}(E)
-\le 2$.
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
+\begin{enumerate}
+\item Let $(i, j) \in E$, and $X$ a finite test basis of $\cl\eqto{v}$ at
+  $\Ffin$. Then $X$ holds a source killer for $c_i$ and a sink killer for
+  $d_j$, which differ and are critical at no pair of $R_{ij}$, and at
+  least $\mathrm{cov}(R_{ij})$ other tests that are critical at pairs of
+  $R_{ij}$. So $\tn_{\Ffin}(\cl\eqto{v}) \ge \mathrm{lb}(E)$. Always
+  $\mathrm{lb}(E) \le 2 + \mathrm{cov}(E)$. If $E$ is not feasible,
+  $\mathrm{lb}(E) \ge 4$; so $\tn_{\Ffin}(\cl\eqto{v}) \ge 2 +
+  \mathrm{cov}(E)$ when $\mathrm{cov}(E) \le 2$.
+\item \emph{Deleting pairs.} Let $E' \subseteq E$ be nonempty, and $v' :=
+  s \emptyconf + \sum_{(i, j) \in E'} w_{ij} f_{c_i d_j}$. Then
+  $\tn_{\Ffin}(\cl\eqto{v'}) \le \tn_{\Ffin}(\cl\eqto{v})$.
+\end{enumerate}
 ```
 
 ### RES-199: Proposition 8.25 (Small relations)
 
 <a id="res-199"></a>
 
-- Label `types:prop-small-relations`; [sections/s8-types.tex:1373–1389](../sections/s8-types.tex#L1373); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-small-relations`; [sections/s8-types.tex:1394–1410](../sections/s8-types.tex#L1394); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: feasible_cov.py, upper_bound.py
 - Cites: [Theorem 8.21](#res-187).
 - Fingerprint `bb078d8f6e13c546`.
@@ -3458,7 +3464,7 @@ For the octagon $\{(1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4,
 
 <a id="res-207"></a>
 
-- Label `types:thm-spider`; [sections/s8-types.tex:1403–1412](../sections/s8-types.tex#L1403); Section 8.7 (Test bases at the other foci).
+- Label `types:thm-spider`; [sections/s8-types.tex:1424–1433](../sections/s8-types.tex#L1424); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: exclusion.py
 - Cites: [Theorem 8.21](#res-187).
 - Fingerprint `7391c994b46643c9`.
@@ -3478,7 +3484,7 @@ $\mathrm{lb}(E) = 2 + \mathrm{cov}(E) = 4$, and $\tn_{\Ffin}(\cl\eqto{v})
 
 <a id="res-200"></a>
 
-- Label `types:prop-bounded-clauses`; [sections/s8-types.tex:1462–1469](../sections/s8-types.tex#L1462); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-bounded-clauses`; [sections/s8-types.tex:1483–1490](../sections/s8-types.tex#L1483); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma A.33](#res-206).
 - Fingerprint `39ca55c50643fcea`.
@@ -3495,7 +3501,7 @@ $\epsilon > 0$; so $x$ is critical at no ground pair.
 
 <a id="res-201"></a>
 
-- Label `types:prop-finite-programmes`; [sections/s8-types.tex:1472–1481](../sections/s8-types.tex#L1472); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-finite-programmes`; [sections/s8-types.tex:1493–1502](../sections/s8-types.tex#L1493); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.21](#res-187).
 - Cites sections: `types:sec-presentations`.
@@ -3516,7 +3522,7 @@ Let tests be finite programmes.
 
 <a id="res-188"></a>
 
-- Label `types:thm-bases-one`; [sections/s8-types.tex:1495–1509](../sections/s8-types.tex#L1495); Section 8.7 (Test bases at the other foci).
+- Label `types:thm-bases-one`; [sections/s8-types.tex:1516–1530](../sections/s8-types.tex#L1516); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.21](#res-187).
 - Fingerprint `97595fa1c7cd4580`.
@@ -3541,8 +3547,8 @@ Let $v$ be a finite flat point of $R$ with $s := v(\emptyconf) < 1$.
 
 <a id="res-189"></a>
 
-- Label `types:prop-one-variable`; [sections/s8-types.tex:1527–1536](../sections/s8-types.tex#L1527); Section 8.7 (Test bases at the other foci).
-- Proofs: [sections/s8-types.tex:1539–1577](../sections/s8-types.tex#L1539).
+- Label `types:prop-one-variable`; [sections/s8-types.tex:1548–1557](../sections/s8-types.tex#L1548); Section 8.7 (Test bases at the other foci).
+- Proofs: [sections/s8-types.tex:1560–1598](../sections/s8-types.tex#L1560).
 - Status: by hand, proof in the paper
 - Fingerprint `183f5d89d41e5625`, proofs `37b92f25958af88b`.
 
@@ -3561,7 +3567,7 @@ define it, and no single test does.
 
 <a id="res-190"></a>
 
-- Label `types:prop-constants`; [sections/s8-types.tex:1603–1607](../sections/s8-types.tex#L1603); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-constants`; [sections/s8-types.tex:1624–1628](../sections/s8-types.tex#L1624); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Fingerprint `e2d261b0aa9b1ddd`.
 
@@ -3574,8 +3580,8 @@ infinitely many symbols occur, so a test with infinitely many clauses.
 
 <a id="res-097"></a>
 
-- Label `types:prop-operations`; [sections/s8-types.tex:1629–1658](../sections/s8-types.tex#L1629); Section 8.8 (Operations on principal predicates).
-- Proofs: [sections/s8-types.tex:1661–1685](../sections/s8-types.tex#L1661).
+- Label `types:prop-operations`; [sections/s8-types.tex:1650–1679](../sections/s8-types.tex#L1650); Section 8.8 (Operations on principal predicates).
+- Proofs: [sections/s8-types.tex:1682–1706](../sections/s8-types.tex#L1682).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.12](#res-094), [Lemma 8.8](#res-093).
 - Cites sections: `sec:focus`, `types:app-operations`.
@@ -3615,8 +3621,8 @@ Fix one of the five foci.
 
 <a id="res-098"></a>
 
-- Label `types:undecidable-equality`; [sections/s8-types.tex:1799–1820](../sections/s8-types.tex#L1799); Section 8.10 (Undecidable point equality).
-- Proofs: [sections/app-proofs-types.tex:3526–3587](../sections/app-proofs-types.tex#L3526).
+- Label `types:undecidable-equality`; [sections/s8-types.tex:1820–1841](../sections/s8-types.tex#L1820); Section 8.10 (Undecidable point equality).
+- Proofs: [sections/app-proofs-types.tex:3592–3653](../sections/app-proofs-types.tex#L3592).
 - Status: by hand, proof in the paper
 - Fingerprint `97d9d280f6dac78a`, proofs `840560a068f82a67`.
 
@@ -4385,11 +4391,11 @@ Let $x$ pass $v$ at $\Ffin$.
 <a id="res-206"></a>
 
 - Label `types:lem-hub-side`; [sections/app-proofs-types.tex:2245–2270](../sections/app-proofs-types.tex#L2245); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2273–2333](../sections/app-proofs-types.tex#L2273).
+- Proofs: [sections/app-proofs-types.tex:2273–2335](../sections/app-proofs-types.tex#L2273).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.27](#res-200), [Lemma A.31](#res-204), [Lemma A.32](#res-205).
 - Cited by: [Lemma A.34](#res-208).
-- Fingerprint `2fb2d67227f80689`, proofs `b18090e742fb9422`.
+- Fingerprint `2fb2d67227f80689`, proofs `8b6e66a0c0aedf74`.
 
 ```latex
 Let $x$ pass $v$ at $\Ffin$. For a row $i'$ let $S_{i'}$ be the total
@@ -4422,8 +4428,8 @@ for a column $j'$ let $K_{j'}$ be the same at $\sy b^-(d_{j'})$.
 
 <a id="res-208"></a>
 
-- Label `types:lem-survival`; [sections/app-proofs-types.tex:2792–2827](../sections/app-proofs-types.tex#L2792); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2830–2958](../sections/app-proofs-types.tex#L2830).
+- Label `types:lem-survival`; [sections/app-proofs-types.tex:2858–2893](../sections/app-proofs-types.tex#L2858); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2896–3024](../sections/app-proofs-types.tex#L2896).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.29](#res-194), [Lemma A.31](#res-204), [Theorem 8.22](#res-196), [Lemma A.33](#res-206).
 - Cited by: [Lemma A.35](#res-209).
@@ -4470,8 +4476,8 @@ columns, and $S$ and $K$ exchanged.
 
 <a id="res-209"></a>
 
-- Label `types:lem-sealed`; [sections/app-proofs-types.tex:2960–2983](../sections/app-proofs-types.tex#L2960); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2986–3027](../sections/app-proofs-types.tex#L2986).
+- Label `types:lem-sealed`; [sections/app-proofs-types.tex:3026–3049](../sections/app-proofs-types.tex#L3026); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3052–3093](../sections/app-proofs-types.tex#L3052).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.34](#res-208).
 - Fingerprint `df0ccb983ed27c75`, proofs `57f6b6e389db6af6`.
@@ -4515,11 +4521,11 @@ Paragraphs that carry a status comment but are not numbered. They have no id; th
 
 ```
 
-### sections/s8-types.tex:1434
+### sections/s8-types.tex:1455
 
-- [sections/s8-types.tex:1434–1457](../sections/s8-types.tex#L1434); Section A (Proofs).
+- [sections/s8-types.tex:1455–1478](../sections/s8-types.tex#L1455); Section A (Proofs).
 - Status: computed, Appendix \ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program
-- Fingerprint `6ba1d7da2dce3a9b`.
+- Fingerprint `1a749ceb23e55efc`.
 
 ```latex
 A program applies these rules to every placement on a given number of
@@ -4542,7 +4548,7 @@ leaves a placement open, and the test number is $4$ or $5$. So the path
 of six pairs already needs more than $\mathrm{lb}(E) = 2 +
 \mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +
 \mathrm{cov}(E)$ on all $68$ relations, by
-Proposition~\ref{types:prop-lower-bound} where $\mathrm{cov}(E) \le 2$,
+Proposition~\ref{types:prop-lower-bound}(1) where $\mathrm{cov}(E) \le 2$,
 and where $\mathrm{cov}(E) = 3$ as $\mathrm{lb}(E) \ge 5$ or the program
 excludes four tests. For the octagon it excludes every placement on four
 tests, so the test number of the octagon is $5$ or $6$.

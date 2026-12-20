@@ -2272,9 +2272,11 @@ for a column $j'$ let $K_{j'}$ be the same at $\sy b^-(d_{j'})$.
 
 \begin{proof}
 (1) Let $t$ have such a type in a class $\Gamma$ at $e'$. At most two
-literals of $t$ are cycle literals, so some literal $\sy b^-(d_{j'})$ of
-$t$ is not, and the part of $\Gamma$ beyond its edge is a planted tree at
-$\sy a^+(c_{i'})$ of nonzero weight. The other case is the same with $\sy
+literals of $t$ are cycle literals, and, when $t$ is not on the cycle of
+$\Gamma$, at most one lies on the edge to the part that holds the cycle;
+so some
+literal $\sy b^-(d_{j'})$ of $t$ is neither, and the part of $\Gamma$
+beyond its edge is a planted tree at $\sy a^+(c_{i'})$ of nonzero weight. The other case is the same with $\sy
 a$ and $\sy b$ exchanged.
 
 (2) Leave out the types that are not productive. If the productive types
@@ -2414,7 +2416,7 @@ $n'$ columns is covered by its $\min(m', n')$ rows or columns, and by no
 fewer feasible sets, as fewer rows and columns leave out a row $i$ and a
 column $j$, and so the pair $(i, j)$ of the component. \qed
 
-\emph{Proof of Proposition~\ref{types:prop-lower-bound}.} As in the proof
+\emph{Proof of Proposition~\ref{types:prop-lower-bound}.} (1) As in the proof
 of Theorem~\ref{types:thm-bases-fin}(1) below, $X$ holds a source killer
 $x_s$ for $c_i$ and a sink killer $x_t$ for $d_j$, and $x_s \ne x_t$, by
 Lemma~\ref{types:lem-weights}(3), as both pass $w_{ij} f_{ij}$. Each pair
@@ -2461,7 +2463,71 @@ feasible, as $(i, j)$ has a row-blocker and a column-blocker in it; so
 $\mathrm{cov}(R_{ij}) \ge 2$, by Corollary~\ref{types:cor-feasible}(1),
 and $\mathrm{lb}(E) \ge 4$. As $\mathrm{lb}(E) \ge 3$ always, and $E$ is
 feasible when $\mathrm{cov}(E) = 1$, $\mathrm{lb}(E) \ge 2 +
-\mathrm{cov}(E)$ when $\mathrm{cov}(E) \le 2$. \qed
+\mathrm{cov}(E)$ when $\mathrm{cov}(E) \le 2$. Conversely, as $R_{ij}
+\subseteq E$, the sets of a division of $E$ into $\mathrm{cov}(E)$
+feasible sets meet $R_{ij}$ in feasible sets, by
+Corollary~\ref{types:cor-feasible}(1); so $\mathrm{cov}(R_{ij}) \le
+\mathrm{cov}(E)$ for every $(i, j) \in E$, and $\mathrm{lb}(E) \le 2 +
+\mathrm{cov}(E)$.
+
+(2) Deleting the pairs of $E \setminus E'$ one at a time, through
+nonempty relations, it suffices to delete one pair $e = (p, q)$, so that
+$E' = E \setminus \{e\}$. By Theorem~\ref{types:thm-bases-fin}(3),
+$\cl\eqto{v}$ has a finite test basis; let $X$ be one with
+$\tn_{\Ffin}(\cl\eqto{v})$ tests. As in the proof of~(1), $X$ holds a test
+$x$ that is critical at $e$. By Lemma~\ref{types:lem-hub-side}(2), $e$
+has a hub side for $x$; let it be $\sy b$, the side $\sy a$ being the same
+with $\sy a$ and $\sy b$, the rows and the columns, and $S$ and $K$
+exchanged. By Lemma~\ref{types:lem-hub-side}(3), $S_i = 0$ for every row
+$i \ne p$ with $(i, q) \in E$.
+
+First, no class of $v' + \er\, x$ whose vertices have nonzero weights has
+a vertex $t$ with three literals $\sy b^-(d_q)$ or more. Such a class
+$\Gamma$ is a class of $v + \er\, x$, so its cycle rank is at most $1$,
+by Theorem ``Growth''(1) of \compIII. Taking $t$ out of $\Gamma$ leaves
+parts, each joined to $t$ by one edge or more, and maybe edges from $t$ to
+itself; counting edges and vertices, the cycle rank of $\Gamma$ is the sum
+of the cycle ranks of the parts, of the numbers of their edges to $t$ less
+one, and of the number of edges from $t$ to itself. As it is at most $1$,
+all the literals of $t$ but at most two lie on edges to parts that are
+trees, each joined to $t$ by that edge alone. So some literal $\sy
+b^-(d_q)$ of $t$ lies on such an edge, an instance of a flow $f_{iq}$ of
+$v'$, so that $i \ne p$, and the part beyond it is a planted tree at $\sy
+a^+(c_i)$ of nonzero weight, made of flows of $v$ and ground instances
+on $K$ of clauses of $\er\, x$. So $S_i > 0$, a contradiction.
+
+By Lemma~\ref{types:lem-hub-side}(2), the productive types at $e$ are
+unbounded in $l$, and those with $l \ge 2$ have $k \le 1$; so a type $(0,
+l)$ or $(1, l)$ with $l \ge 3$ is productive, and some ground instance on
+$K$ of a clause of $\er\, x$, of nonzero weight, has exactly its
+literals. Let $\theta := [\sy b^-(d_q)^l]$ in the first case and $\theta
+:= [\sy a^+(c_p), \sy b^-(d_q)^l]$ in the second, and $x' := x + \infty\,
+\theta$. No class of $v' + \er\, x'$ whose vertices have nonzero weights
+has an instance of $\theta$: replacing each such instance by that ground
+instance of a clause of $\er\, x$ would give a class of $v' + \er\, x$
+with a vertex with $l \ge 3$ literals $\sy b^-(d_q)$. So $x'$ meets $v'$
+as $x$ does, and passes it, as $v' \in \cl\eqto{v}$ by
+Theorem~\ref{types:thm-bases-fin}(3). But $x'$ fails $t f_{pq}$ for every
+$t > 0$. Indeed $S_e(t) > 0$, by the proof of
+Lemma~\ref{types:lem-hub-side}(2). In the first case, the class made of
+the instance $\theta$ whose $l$ literals carry instances of $f_{pq}$ and
+planted trees at $\sy a^+(c_p)$ weighs $\infty$; in the second, join the
+literal $\sy a^+(c_p)$ of $\theta$ to one of its literals $\sy b^-(d_q)$
+by an instance of $f_{pq}$, and let the other $l - 1$ carry instances of
+$f_{pq}$ and planted trees.
+
+Let $X' := (X \setminus \{x\}) \cup \{x'\}$. The tests of $X \setminus
+\{x\}$ pass $v'$, as $v' \in \cl\eqto{v}$, and so does $x'$. Let a point
+$u$ pass the tests of $X'$. As $x'$ is $x$ with a clause with literals
+added, $\lfree(x') = \lfree(x)$, and every class of $\er\, u + \er\, x$
+is a class of $\er\, u + \er\, x'$ with the same weight; so $L_x(u) \le
+L_{x'}(u)$, and $u$ passes $x$. So $u \in \pol(X) = \cl\eqto{v}$, which
+Theorem~\ref{types:thm-bases-fin}(3) describes. If the flows $f_{pq}$ of
+$\er\, u$ had a total weight $t > 0$, $x'$ would fail $u$, by
+Lemma~\ref{types:lem-weights}(1), as it fails $t f_{pq}$. So $u$ is in
+$\cl\eqto{v'}$, by Theorem~\ref{types:thm-bases-fin}(3) for $v'$, and $X'$
+is a test basis of $\cl\eqto{v'}$ with at most $\tn_{\Ffin}(\cl\eqto{v})$
+tests. \qed
 
 \emph{Proof of Theorem~\ref{types:thm-bases-fin}.} (1) We argue at
 $\Ffin$; at $\FGoI$ the argument is the same, with the changes listed in
@@ -2647,7 +2713,7 @@ Lemma~\ref{types:lem-weights}(1): $u \in Y$. So $\tn_{\Ffin}(\cl\eqto{v})
 a component $E_k$ with the greatest $\min(m_k, n_k)$. Then $R_{ij} = E_k$,
 whose cover number is $\min(m_k, n_k)$ by
 Corollary~\ref{types:cor-feasible}(2), and
-Proposition~\ref{types:prop-lower-bound} gives $\tn_{\Ffin}(\cl\eqto{v})
+Proposition~\ref{types:prop-lower-bound}(1) gives $\tn_{\Ffin}(\cl\eqto{v})
 \ge 2 + \min(m_k, n_k)$.
 
 (4) Let $X$ be a finite test basis, and $w_{\min}$ the least weight of a
@@ -2691,7 +2757,7 @@ and $l\, e_{\sy b, d}$, and then $kl\, (e_{\sy a, c} + e_{\sy b, d})$
 would be a nonzero vector of $C(x) \cap C(F)$. \qed
 
 \emph{Proof of Proposition~\ref{types:prop-small-relations}.} The lower
-bounds are Proposition~\ref{types:prop-lower-bound}, with the values of
+bounds are Proposition~\ref{types:prop-lower-bound}(1), with the values of
 $\mathrm{lb}(E)$ that the script \texttt{feasible\_cov.py} computes from
 the definitions; it finds $35$ relations, and $\mathrm{lb}(E) = 4$ for the
 seven named. For the upper bounds, let the components of $E$ have the
@@ -3064,7 +3130,7 @@ and these five tests form a test basis.
 \emph{Four tests.} Let $X$ be a test basis with four tests. Choose in $X$,
 for each row $i$, a source killer $A_i$ for $c_i$, for each column $j$ a
 sink killer $B_j$ for $d_j$, and for each pair of $E$ a test critical
-there; by the proof of Proposition~\ref{types:prop-lower-bound}, $A_i \ne
+there; by the proof of Proposition~\ref{types:prop-lower-bound}(1), $A_i \ne
 B_j$ when $ij \in E$, $A_i$ is critical at no pair in a column of
 $N(c_i)$, and $B_j$ at no pair in a row of $N(d_j)$, and by
 Theorem~\ref{types:thm-joint-critical} the pairs at which one test is
@@ -3224,7 +3290,7 @@ basis has four tests. \qed
 \emph{Proof of Proposition~\ref{types:prop-finite-programmes}.} (1) For
 each $(i, j) \in E$ and $\epsilon > 0$, the point $(w_{ij} + \epsilon)
 f_{ij}$ is not in $\cl\eqto{v}$, by Theorem~\ref{types:thm-bases-fin}(3).
-As in the proof of Proposition~\ref{types:prop-lower-bound}, a finite test
+As in the proof of Proposition~\ref{types:prop-lower-bound}(1), a finite test
 basis has a test that is critical at $(c_i, d_j)$, and no finite programme
 is, by Proposition~\ref{types:prop-bounded-clauses}. The lifts of the
 proof of Theorem~\ref{types:thm-bases-fin}(3), the test $x_E$, and, for
