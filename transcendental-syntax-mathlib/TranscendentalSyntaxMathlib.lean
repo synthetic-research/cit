@@ -206,3 +206,4 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProofNets
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformRecords
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CommutativeConfiguration
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.NoStagedContraction
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
