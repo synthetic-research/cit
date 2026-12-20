@@ -101,22 +101,22 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-069](#log-069) | Proposition 5.40 | `The wire at $\foc_+$` | by hand |  | [sections/s5-proofs.tex:2087](../sections/s5-proofs.tex#L2087) |
 | [LOG-178](#log-178) | Corollary 5.41 | Tight types in the third class | by hand |  | [sections/s5-proofs.tex:2112](../sections/s5-proofs.tex#L2112) |
 | [LOG-185](#log-185) | Theorem 5.42 | `The uniform points of $D^* \tm D$` | by hand |  | [sections/s5-proofs.tex:2193](../sections/s5-proofs.tex#L2193) |
-| [LOG-180](#log-180) | Corollary 5.43 | The identity alone | by hand |  | [sections/s5-proofs.tex:2223](../sections/s5-proofs.tex#L2223) |
-| [LOG-186](#log-186) | Remark 5.44 | Foci of the family | by hand |  | [sections/s5-proofs.tex:2273](../sections/s5-proofs.tex#L2273) |
-| [LOG-190](#log-190) | Theorem 5.45 | Uniform scalars | by hand |  | [sections/s5-proofs.tex:2319](../sections/s5-proofs.tex#L2319) |
-| [LOG-191](#log-191) | Proposition 5.46 | Uniform scalars at two foci | by hand |  | [sections/s5-proofs.tex:2366](../sections/s5-proofs.tex#L2366) |
-| [LOG-192](#log-192) | Proposition 5.47 | A register design | by hand |  | [sections/s5-proofs.tex:2413](../sections/s5-proofs.tex#L2413) |
-| [LOG-193](#log-193) | Theorem 5.48 | Foci with a gain | by hand |  | [sections/s5-proofs.tex:2438](../sections/s5-proofs.tex#L2438) |
-| [LOG-197](#log-197) | Lemma 5.49 | Registers | by hand |  | [sections/s5-proofs.tex:2582](../sections/s5-proofs.tex#L2582) |
-| [LOG-196](#log-196) | Lemma 5.50 | Shapes | by hand |  | [sections/s5-proofs.tex:2608](../sections/s5-proofs.tex#L2608) |
-| [LOG-194](#log-194) | Theorem 5.51 | Every formula | by hand |  | [sections/s5-proofs.tex:2647](../sections/s5-proofs.tex#L2647) |
-| [LOG-195](#log-195) | Corollary 5.52 | `Integral foci and $\foc_+$` | by hand |  | [sections/s5-proofs.tex:2675](../sections/s5-proofs.tex#L2675) |
-| [LOG-198](#log-198) | Remark 5.53 | Tame foci and beyond | by hand |  | [sections/s5-proofs.tex:2699](../sections/s5-proofs.tex#L2699) |
-| [LOG-070](#log-070) | Theorem 5.54 | Factorisation of proof tests | by hand |  | [sections/s5-proofs.tex:2791](../sections/s5-proofs.tex#L2791) |
-| [LOG-071](#log-071) | Lemma 5.55 |  | by hand |  | [sections/s5-proofs.tex:2836](../sections/s5-proofs.tex#L2836) |
-| [LOG-072](#log-072) | Lemma 5.56 |  | by hand |  | [sections/s5-proofs.tex:2871](../sections/s5-proofs.tex#L2871) |
-| [LOG-073](#log-073) | Proposition 5.57 | Finite tests for proof nets | by hand |  | [sections/s5-proofs.tex:2886](../sections/s5-proofs.tex#L2886) |
-| [LOG-074](#log-074) | Corollary 5.58 | `Finite tests at $\Fe$` | by hand |  | [sections/s5-proofs.tex:2980](../sections/s5-proofs.tex#L2980) |
+| [LOG-180](#log-180) | Corollary 5.43 | The identity alone | by hand |  | [sections/s5-proofs.tex:2220](../sections/s5-proofs.tex#L2220) |
+| [LOG-186](#log-186) | Remark 5.44 | Foci of the family | by hand |  | [sections/s5-proofs.tex:2270](../sections/s5-proofs.tex#L2270) |
+| [LOG-190](#log-190) | Theorem 5.45 | Uniform scalars | by hand |  | [sections/s5-proofs.tex:2316](../sections/s5-proofs.tex#L2316) |
+| [LOG-191](#log-191) | Proposition 5.46 | Uniform scalars at two foci | by hand |  | [sections/s5-proofs.tex:2363](../sections/s5-proofs.tex#L2363) |
+| [LOG-192](#log-192) | Proposition 5.47 | A register design | by hand |  | [sections/s5-proofs.tex:2408](../sections/s5-proofs.tex#L2408) |
+| [LOG-193](#log-193) | Theorem 5.48 | Foci with a gain | by hand |  | [sections/s5-proofs.tex:2439](../sections/s5-proofs.tex#L2439) |
+| [LOG-197](#log-197) | Lemma 5.49 | Registers | by hand |  | [sections/s5-proofs.tex:2590](../sections/s5-proofs.tex#L2590) |
+| [LOG-196](#log-196) | Lemma 5.50 | Shapes | by hand |  | [sections/s5-proofs.tex:2617](../sections/s5-proofs.tex#L2617) |
+| [LOG-194](#log-194) | Theorem 5.51 | Every formula | by hand |  | [sections/s5-proofs.tex:2656](../sections/s5-proofs.tex#L2656) |
+| [LOG-195](#log-195) | Corollary 5.52 | `Integral foci and $\foc_+$` | by hand |  | [sections/s5-proofs.tex:2685](../sections/s5-proofs.tex#L2685) |
+| [LOG-198](#log-198) | Remark 5.53 | Foci that stack on a gapped shift set | by hand |  | [sections/s5-proofs.tex:2707](../sections/s5-proofs.tex#L2707) |
+| [LOG-070](#log-070) | Theorem 5.54 | Factorisation of proof tests | by hand |  | [sections/s5-proofs.tex:2796](../sections/s5-proofs.tex#L2796) |
+| [LOG-071](#log-071) | Lemma 5.55 |  | by hand |  | [sections/s5-proofs.tex:2841](../sections/s5-proofs.tex#L2841) |
+| [LOG-072](#log-072) | Lemma 5.56 |  | by hand |  | [sections/s5-proofs.tex:2876](../sections/s5-proofs.tex#L2876) |
+| [LOG-073](#log-073) | Proposition 5.57 | Finite tests for proof nets | by hand |  | [sections/s5-proofs.tex:2891](../sections/s5-proofs.tex#L2891) |
+| [LOG-074](#log-074) | Corollary 5.58 | `Finite tests at $\Fe$` | by hand |  | [sections/s5-proofs.tex:2985](../sections/s5-proofs.tex#L2985) |
 | [LOG-075](#log-075) | Example 6.1 | One clause |  |  | [sections/s6-decide.tex:20](../sections/s6-decide.tex#L20) |
 | [LOG-076](#log-076) | Example 6.2 | A counter |  |  | [sections/s6-decide.tex:121](../sections/s6-decide.tex#L121) |
 | [LOG-077](#log-077) | Lemma 6.3 | Balance | by hand |  | [sections/s6-decide.tex:215](../sections/s6-decide.tex#L215) |
@@ -166,8 +166,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-132](#log-132) | Theorem 7.35 | A Lafont category | by hand |  | [sections/s7-copying.tex:1652](../sections/s7-copying.tex#L1652) |
 | [LOG-133](#log-133) | Proposition 7.36 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:1725](../sections/s7-copying.tex#L1725) |
 | [LOG-134](#log-134) | Proposition 7.37 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:1759](../sections/s7-copying.tex#L1759) |
-| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:503](../sections/s8-scope.tex#L503) |
-| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:546](../sections/s8-scope.tex#L546) |
+| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:507](../sections/s8-scope.tex#L507) |
+| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:550](../sections/s8-scope.tex#L550) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:112](../sections/app-proofs-interfaces.tex#L112) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:150](../sections/app-proofs-interfaces.tex#L150) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:230](../sections/app-proofs-interfaces.tex#L230) |
@@ -1596,7 +1596,7 @@ Fix a focus.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 5.2](#log-047), [Proposition 4.10](#log-037), [Definition 4.9](#log-036).
 - Cites sections: `app:nets-uniform`.
-- Cited by: [Theorem 5.5](#log-050), [Proposition 5.6](#log-051), [Theorem 5.7](#log-052), [Corollary 5.21](#log-056), [Theorem 5.29](#log-189), [Theorem 5.34](#log-066), [Theorem 5.38](#log-067), [Proposition 5.40](#log-069), [Corollary 5.43](#log-180), [Theorem 5.48](#log-193), [Theorem 5.51](#log-194).
+- Cited by: [Theorem 5.5](#log-050), [Proposition 5.6](#log-051), [Theorem 5.7](#log-052), [Corollary 5.21](#log-056), [Theorem 5.29](#log-189), [Theorem 5.34](#log-066), [Theorem 5.38](#log-067), [Proposition 5.40](#log-069), [Corollary 5.43](#log-180), [Theorem 5.51](#log-194).
 - Fingerprint `71478ef80cf1ab6d`, proofs `77ae0d41b8ea338b`.
 
 ```latex
@@ -1667,7 +1667,7 @@ of these series is the series of a linking.
 <a id="log-052"></a>
 
 - Label `thm:later`; [sections/s5-proofs.tex:264–286](../sections/s5-proofs.tex#L264); Section 5 (Proofs as uniform points).
-- Proofs: [sections/s5-proofs.tex:375–380](../sections/s5-proofs.tex#L375), [sections/s5-proofs.tex:1102–1122](../sections/s5-proofs.tex#L1102), [sections/s5-proofs.tex:1323–1376](../sections/s5-proofs.tex#L1323), [sections/s5-proofs.tex:1855–1859](../sections/s5-proofs.tex#L1855), [sections/app-proofs-proofs.tex:3398–3534](../sections/app-proofs-proofs.tex#L3398), [sections/app-proofs-proofs.tex:3560–3578](../sections/app-proofs-proofs.tex#L3560).
+- Proofs: [sections/s5-proofs.tex:375–380](../sections/s5-proofs.tex#L375), [sections/s5-proofs.tex:1102–1122](../sections/s5-proofs.tex#L1102), [sections/s5-proofs.tex:1323–1376](../sections/s5-proofs.tex#L1323), [sections/s5-proofs.tex:1855–1859](../sections/s5-proofs.tex#L1855), [sections/app-proofs-proofs.tex:3445–3581](../sections/app-proofs-proofs.tex#L3445), [sections/app-proofs-proofs.tex:3607–3625](../sections/app-proofs-proofs.tex#L3607).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.8](#log-053), [Theorem 5.9](#log-054), [Lemma 5.3](#log-048), [Lemma 2.3](#log-003), [Proposition 4.10](#log-037), [Theorem 4.11](#log-038), [Lemma 5.24](#log-059), [Proposition 5.27](#log-062), [Theorem 5.34](#log-066), [Proposition 3.6](#log-019), [Lemma 5.22](#log-057), [Lemma 5.55](#log-071), [Fact 2.1](#log-001), [Corollary 5.58](#log-074).
 - Cites sections: `proofs:app-compatible`.
@@ -1770,7 +1770,7 @@ weights.
 - Proofs: [sections/s5-proofs.tex:461–471](../sections/s5-proofs.tex#L461).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Theorem 4.3](#log-030), [Proposition 3.6](#log-019), [Lemma 3.5](#log-018).
-- Cited by: [Proposition 5.12](#log-170), [Lemma 5.16](#log-183), [Proposition 5.18](#log-172), [Theorem 5.45](#log-190), [Proposition 5.47](#log-192), [Theorem 5.48](#log-193).
+- Cited by: [Proposition 5.12](#log-170), [Lemma 5.16](#log-183), [Proposition 5.18](#log-172), [Theorem 5.45](#log-190), [Proposition 5.47](#log-192).
 - Fingerprint `a95f4a6b0fc29ce8`, proofs `4da9a51d53d07524`.
 
 ```latex
@@ -2182,10 +2182,10 @@ it is the series of a proof net of $F$. With binary codes, $8 + \lceil
 
 - Label `rem:slack`; [sections/s5-proofs.tex:1403–1486](../sections/s5-proofs.tex#L1403); Section 5.3 (Compatible types).
 - Status: cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Devarajan, Hughes, Plotkin and Pratt Thms 9.25 and 10.8; Ragot, Seiller and Tortora de Falco Thm 88
-- Cites: [Proposition 5.4](#log-049), [Proposition 5.23](#log-058), [Theorem 5.5](#log-050), [Proposition 5.8](#log-053), [Proposition 3.12](#log-025), [Theorem 5.9](#log-054), [Corollary 5.41](#log-178), [Theorem 5.51](#log-194), [Theorem 5.42](#log-185), [Theorem 5.48](#log-193), [Theorem 5.7](#log-052), [Proposition 7.4](#log-090), [Lemma 5.56](#log-072), [Lemma 5.24](#log-059), [Theorem 5.34](#log-066).
+- Cites: [Proposition 5.4](#log-049), [Proposition 5.23](#log-058), [Theorem 5.5](#log-050), [Proposition 5.8](#log-053), [Proposition 3.12](#log-025), [Theorem 5.9](#log-054), [Corollary 5.41](#log-178), [Theorem 5.51](#log-194), [Theorem 5.48](#log-193), [Theorem 5.7](#log-052), [Proposition 7.4](#log-090), [Lemma 5.56](#log-072), [Lemma 5.24](#log-059), [Theorem 5.34](#log-066).
 - Cites sections: `sec:closed-proofs`.
 - Cited by: [Corollary 5.41](#log-178).
-- Fingerprint `f79a6d5ebaef3d6c`.
+- Fingerprint `11bd3bc79682c71e`.
 
 ```latex
 \Compat\ types are chosen: a point of an atom is whatever the
@@ -2211,10 +2211,10 @@ So \tgt\ types can characterise the proofs only at a focus of the third
 class, neither bounded nor absorbing, such as $\foc_+$ and $\Fpow$.
 Within this class they need more: the wire must be closed and the atoms
 must carry products, and at some foci of the class the wire is open
-(Corollary~\ref{proofs:cor:third-class}). At the tame foci the third class is
-enough for every unit-free formula (Theorem~\ref{proofs:thm:every-formula}),
-and for $D^* \tm D$ alone at a wider family
-(Theorems~\ref{proofs:thm:d-uniform} and~\ref{proofs:thm:gain}).
+(Corollary~\ref{proofs:cor:third-class}). At the foci that stack on a
+gapped shift set the third class is enough for every unit-free formula
+(Theorem~\ref{proofs:thm:every-formula}), and for $D^* \tm D$ alone at a
+wider family (Theorem~\ref{proofs:thm:gain}).
 
 \Intv\ types escape the collapse: they characterise the proofs at
 the bounded focus $\Fe$ (Theorem~\ref{thm:later}(4)), and
@@ -2706,7 +2706,7 @@ its proof nets.
 - Proofs: [sections/app-proofs-proofs.tex:2392–2415](../sections/app-proofs-proofs.tex#L2392).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.12](#log-025), [Lemma 5.50](#log-196), [Lemma 5.16](#log-183).
-- Cited by: [Remark 5.26](#log-061), [Corollary 5.43](#log-180), [Remark 5.44](#log-186), [Theorem 5.48](#log-193), [Corollary 5.52](#log-195).
+- Cited by: [Corollary 5.43](#log-180), [Remark 5.44](#log-186), [Theorem 5.48](#log-193), [Corollary 5.52](#log-195).
 - Fingerprint `44eb0ad6c7417c27`, proofs `323414907cef8923`.
 
 ```latex
@@ -2728,8 +2728,8 @@ Let $\foc$ stack on a gapped shift set, and consider \tgt\ types.
 
 <a id="log-180"></a>
 
-- Label `proofs:cor:identity-alone`; [sections/s5-proofs.tex:2223–2237](../sections/s5-proofs.tex#L2223); Section 5.4 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:2240–2266](../sections/s5-proofs.tex#L2240).
+- Label `proofs:cor:identity-alone`; [sections/s5-proofs.tex:2220–2234](../sections/s5-proofs.tex#L2220); Section 5.4 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:2237–2263](../sections/s5-proofs.tex#L2237).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.42](#log-185), [Lemma 5.3](#log-048).
 - Cited by: [Corollary 5.52](#log-195).
@@ -2755,7 +2755,7 @@ Consider \tgt\ types.
 
 <a id="log-186"></a>
 
-- Label `proofs:rem:family-foci`; [sections/s5-proofs.tex:2273–2301](../sections/s5-proofs.tex#L2273); Section 5.4 (The closed wire).
+- Label `proofs:rem:family-foci`; [sections/s5-proofs.tex:2270–2298](../sections/s5-proofs.tex#L2270); Section 5.4 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:2417–2471](../sections/app-proofs-proofs.tex#L2417).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.42](#log-185).
@@ -2795,7 +2795,7 @@ Let $\foc$ isolate $\emptyconf$, unless stated otherwise.
 
 <a id="log-190"></a>
 
-- Label `proofs:thm:scalar-points`; [sections/s5-proofs.tex:2319–2346](../sections/s5-proofs.tex#L2319); Section 5.4 (The closed wire).
+- Label `proofs:thm:scalar-points`; [sections/s5-proofs.tex:2316–2343](../sections/s5-proofs.tex#L2316); Section 5.4 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:2473–2550](../sections/app-proofs-proofs.tex#L2473).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.11](#log-055), [Lemma 2.13](#log-013), [Remark 5.10](#log-187), [Proposition 3.6](#log-019), [Lemma 3.4](#log-017), [Proposition 5.13](#log-182), [Lemma 5.22](#log-057).
@@ -2835,7 +2835,7 @@ Consider \tgt\ types.
 
 <a id="log-191"></a>
 
-- Label `proofs:prop:ge-sw`; [sections/s5-proofs.tex:2366–2380](../sections/s5-proofs.tex#L2366); Section 5.4 (The closed wire).
+- Label `proofs:prop:ge-sw`; [sections/s5-proofs.tex:2363–2377](../sections/s5-proofs.tex#L2363); Section 5.4 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:2552–2603](../sections/app-proofs-proofs.tex#L2552).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.41](#log-178), [Remark 5.10](#log-187), [Theorem 5.45](#log-190), [Proposition 5.40](#log-069), [Theorem 5.29](#log-189), [Proposition 5.18](#log-172).
@@ -2861,66 +2861,71 @@ Consider \tgt\ types.
 
 <a id="log-192"></a>
 
-- Label `proofs:prop:register-design`; [sections/s5-proofs.tex:2413–2420](../sections/s5-proofs.tex#L2413); Section 5.4 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2605–2736](../sections/app-proofs-proofs.tex#L2605).
+- Label `proofs:prop:register-design`; [sections/s5-proofs.tex:2408–2413](../sections/s5-proofs.tex#L2408); Section 5.4 (The closed wire).
+- Proofs: [sections/app-proofs-proofs.tex:2605–2742](../sections/app-proofs-proofs.tex#L2605).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.22](#log-057), [Lemma 2.13](#log-013), [Proposition 3.6](#log-019), [Lemma 3.4](#log-017), [Proposition 5.13](#log-182), [Lemma 5.11](#log-055), [Lemma 5.16](#log-183).
 - Cited by: [Theorem 5.48](#log-193).
-- Fingerprint `1e92c9ba9ba43f54`, proofs `5bb899ab527e6b47`.
+- Fingerprint `73efe10b058a32b5`, proofs `c13b31a197e90e65`.
 
 ```latex
-Let $\foc$ accept only scalars with finite weights, isolate $\emptyconf$
-and add with a gain, and let $s^* \ne \zs$ be a scalar of $N_\foc$ that
-stands alone. With \tgt\ types, $s^*$ is an outcome of $D$, and so is
-$\lambda \emptyconf$ for every $\lambda \in S_\foc$. So if $N_\foc =
-\{s^*\}$, every accepted scalar is an outcome of $D$, and $\pi + r$ is a
-uniform point of $D^* \tm D$ exactly when $\foc$ absorbs $r$.
+Let $\foc$ isolate $\emptyconf$ and add with a gain from some level. With
+\tgt\ types, every scalar that $\foc$ accepts is an outcome of $D$. So
+$\pi + r$ is a uniform point of $D^* \tm D$ exactly when $\foc$ absorbs
+$r$.
 ```
 
 ### LOG-193: Theorem 5.48 (Foci with a gain)
 
 <a id="log-193"></a>
 
-- Label `proofs:thm:gain`; [sections/s5-proofs.tex:2438–2454](../sections/s5-proofs.tex#L2438); Section 5.4 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2738–2774](../sections/app-proofs-proofs.tex#L2738).
+- Label `proofs:thm:gain`; [sections/s5-proofs.tex:2439–2463](../sections/s5-proofs.tex#L2439); Section 5.4 (The closed wire).
+- Proofs: [sections/app-proofs-proofs.tex:2744–2800](../sections/app-proofs-proofs.tex#L2744).
 - Status: by hand, proof in the paper
-- Cites: [Lemma 5.50](#log-196), [Theorem 5.42](#log-185), [Proposition 5.47](#log-192), [Lemma 5.11](#log-055), [Lemma 5.3](#log-048), [Remark 5.10](#log-187), [Theorem 5.45](#log-190).
+- Cites: [Lemma 5.50](#log-196), [Theorem 5.42](#log-185), [Proposition 5.47](#log-192), [Remark 5.10](#log-187), [Theorem 5.45](#log-190).
 - Cited by: [Remark 5.26](#log-061).
-- Fingerprint `e97a6208bd338e74`, proofs `0ba3d851d448e9f8`.
+- Fingerprint `723b69f8e90d7bef`, proofs `8f7496af667cfb94`.
 
 ```latex
 Let $\foc$ accept only scalars with finite weights, isolate $\emptyconf$
-and add with a gain, and let $N_\foc$ hold a scalar $s^* \ne \zs$ that
-stands alone. Then $\foc$ lies in the third class, and, with \tgt\ types:
+and add with a gain from some level, and consider \tgt\ types.
 \begin{enumerate}
-\item if $S_\foc$ includes no interval of positive length, $\pi$ is the
-  only uniform point of $D^* \tm D$;
-\item if $N_\foc$ is finite, the following are equivalent: $\pi$ is the
+\item If $S_\foc$ includes no interval of positive length, the uniform
+  points of $D^* \tm D$ are the series $\pi + c \emptyconf$ for the
+  numbers $c \ge 0$ such that $\foc$ absorbs $c \emptyconf$; so $\pi$ is
+  the only one exactly when $\foc$ lies in the third class.
+\item If $\foc$ adds with a gain, and $N_\foc$ is finite and holds a
+  scalar other than $\zs$, the following are equivalent: $\pi$ is the
   only uniform point of $D^* \tm D$; $S_\foc$ includes no interval of
   positive length; $S_\foc$ includes no half-line; and \textup{(N4)}.
+\item If $\foc$ adds with a gain and $N_\foc \subseteq \{\zs\}$, then
+  $\pi$ is the only uniform point of $D^* \tm D$ exactly when $\foc$
+  lies in the third class.
 \end{enumerate}
 For $\theta > 0$, let $\foc^\theta$ accept exactly the scalars $(\theta +
-n) \emptyconf$ for the integers $n \ge 0$, and $[\nil]$. It meets these
-hypotheses, with the gain $\lceil \theta \rceil - \theta$, or $1$ if
-$\theta$ is an integer; so $\pi$ is the only uniform point of $D^* \tm D$
-at $\foc^\theta$, for every rational or irrational $\theta > 0$.
+n) \emptyconf$ for the integers $n \ge 0$, and $[\nil]$, and let
+$\foc^\theta_0$ accept exactly these multiples of $\emptyconf$ and $\zs$.
+Both meet these hypotheses, with the gain $\lceil \theta \rceil -
+\theta$, or $1$ if $\theta$ is an integer. So $\pi$ is the only uniform
+point of $D^* \tm D$ at $\foc^\theta$, for every rational or irrational
+$\theta > 0$, and at $\foc^\theta_0$ exactly when $\theta$ is not an
+integer. It is the only one at $\foc_{\mathrm{ex}}$ as well.
 ```
 
 ### LOG-197: Lemma 5.49 (Registers)
 
 <a id="log-197"></a>
 
-- Label `proofs:lem:registers`; [sections/s5-proofs.tex:2582–2590](../sections/s5-proofs.tex#L2582); Section 5.5 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:2788–2928](../sections/app-proofs-proofs.tex#L2788).
+- Label `proofs:lem:registers`; [sections/s5-proofs.tex:2590–2597](../sections/s5-proofs.tex#L2590); Section 5.5 (Every formula in the third class).
+- Proofs: [sections/app-proofs-proofs.tex:2814–2976](../sections/app-proofs-proofs.tex#L2814).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.22](#log-057).
-- Fingerprint `32a1fd15a6cfc50c`, proofs `7b15dc2ef8df5e04`.
+- Fingerprint `b75f7392b948b929`, proofs `70fb1beebf614a27`.
 
 ```latex
 Let $\foc$ stack on a shift set $\Theta'$ that holds a positive number,
 interpret every atom by the register type $A_{\Theta'}$, and let $G$ be a
-unit-free formula; suppose that $\Theta'$ is firm or that no premise of a
-tensor of $G$ contains a par. Let $\lambda$ be the series of the linking of a proof
+unit-free formula. Let $\lambda$ be the series of the linking of a proof
 of $G$ that uses the mix rule $m$ times. Then for every scalar $f$ that
 $\foc$ accepts and every $j \in \Theta'$, some test of $G$ meets $\lambda$
 in $f + m j \emptyconf$.
@@ -2930,20 +2935,20 @@ in $f + m j \emptyconf$.
 
 <a id="log-196"></a>
 
-- Label `proofs:lem:shape`; [sections/s5-proofs.tex:2608–2619](../sections/s5-proofs.tex#L2608); Section 5.5 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:2930–3166](../sections/app-proofs-proofs.tex#L2930).
+- Label `proofs:lem:shape`; [sections/s5-proofs.tex:2617–2628](../sections/s5-proofs.tex#L2617); Section 5.5 (Every formula in the third class).
+- Proofs: [sections/app-proofs-proofs.tex:2978–3217](../sections/app-proofs-proofs.tex#L2978).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.22](#log-057), [Theorem 5.7](#log-052).
 - Cites sections: `sec:closed-proofs`, `sec:linkings`, `proofs:app-linkings`.
 - Cited by: [Theorem 5.42](#log-185), [Theorem 5.48](#log-193), [Theorem 5.51](#log-194).
-- Fingerprint `98d8119f88fb0e7e`, proofs `094ccc61ed2199fd`.
+- Fingerprint `eaa0ea838dadf3c3`, proofs `a30fd60701e9dd7a`.
 
 ```latex
 Consider \tgt\ types, and let $\foc$
 \begin{enumerate}
 \item stack on a gapped shift set, or
 \item accept only scalars with finite weights, isolate $\emptyconf$, add
-  with a gain (Section~\ref{sec:closed-proofs}), and let $S_\foc$ include
+  with a gain from some level (Section~\ref{sec:closed-proofs}), and let $S_\foc$ include
   no interval of positive length.
 \end{enumerate}
 Then every uniform point $u$ of a unit-free formula is $\lfree(u) +
@@ -2955,29 +2960,30 @@ case~(2), $\lfree(u)$ is a multiple of $\emptyconf$.
 
 <a id="log-194"></a>
 
-- Label `proofs:thm:every-formula`; [sections/s5-proofs.tex:2647–2666](../sections/s5-proofs.tex#L2647); Section 5.5 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:3168–3196](../sections/app-proofs-proofs.tex#L3168).
+- Label `proofs:thm:every-formula`; [sections/s5-proofs.tex:2656–2676](../sections/s5-proofs.tex#L2656); Section 5.5 (Every formula in the third class).
+- Proofs: [sections/app-proofs-proofs.tex:3219–3249](../sections/app-proofs-proofs.tex#L3219).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.3](#log-048), [Proposition 5.4](#log-049), [Lemma 5.50](#log-196).
 - Cites sections: `app:nets-uniform`, `sec:every-formula`.
 - Cited by: [Remark 5.26](#log-061), [Corollary 5.52](#log-195), [Remark 5.53](#log-198).
-- Fingerprint `74e5fa361514b388`, proofs `707fb028dcb157d5`.
+- Fingerprint `4c6069a662f2148d`, proofs `3e5feaaf7ce0f77e`.
 
 ```latex
-Let $\foc$ stack on a shift set $\Theta'$ that holds a positive number,
-consider \tgt\ types, and let $G$ be a unit-free formula; suppose that
-$\Theta'$ is firm or that no premise of a tensor of $G$ contains a par.
+Consider \tgt\ types, and let $G$ be a unit-free formula. Parts~(1)
+and~(2) hold at every focus that stacks on a shift set that holds a
+positive number.
 \begin{enumerate}
 \item For the series $\lambda$ of a proof net of $G$ and a scalar $r$,
   $\lambda + r$ is a uniform point exactly when $\foc$ absorbs $r$.
 \item If $\lambda + r$ is a uniform point, for the series $\lambda$ of a
   mix net of $G$ that is not a proof net and a scalar $r$, then $\foc$ is
   absorbing.
-\item If $\foc$ also stacks on a gapped shift set, every uniform point of
+\item If $\foc$ stacks on a gapped shift set, every uniform point of
   $G$ is $r + \lambda$ for a scalar $r$ and the series $\lambda$ of a mix
   net; so if moreover $\foc$ lies in the third class, the uniform points
   of $G$ are exactly the series of its proof nets.
-\item At a tame focus the following are equivalent: \tgt\ types
+\item At a focus that stacks on a gapped shift set, the following are
+  equivalent: \tgt\ types
   characterise the proofs of every unit-free formula; they characterise
   those of $D^* \tm D$; they characterise those of $\alpha^* \tm \alpha$;
   the focus lies in the third class.
@@ -2988,12 +2994,11 @@ $\Theta'$ is firm or that no premise of a tensor of $G$ contains a par.
 
 <a id="log-195"></a>
 
-- Label `proofs:cor:every-formula`; [sections/s5-proofs.tex:2675–2688](../sections/s5-proofs.tex#L2675); Section 5.5 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:3198–3212](../sections/app-proofs-proofs.tex#L3198).
+- Label `proofs:cor:every-formula`; [sections/s5-proofs.tex:2685–2698](../sections/s5-proofs.tex#L2685); Section 5.5 (Every formula in the third class).
+- Proofs: [sections/app-proofs-proofs.tex:3251–3266](../sections/app-proofs-proofs.tex#L3251).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.42](#log-185), [Theorem 5.51](#log-194), [Proposition 5.4](#log-049), [Corollary 5.43](#log-180).
-- Cites sections: `sec:every-formula`.
-- Fingerprint `811547b4b360ff93`, proofs `39a206bff5b53a79`.
+- Fingerprint `811547b4b360ff93`, proofs `008ce969446b13e3`.
 
 ```latex
 Consider \tgt\ types.
@@ -3010,26 +3015,26 @@ Consider \tgt\ types.
 \end{enumerate}
 ```
 
-### LOG-198: Remark 5.53 (Tame foci and beyond)
+### LOG-198: Remark 5.53 (Foci that stack on a gapped shift set)
 
 <a id="log-198"></a>
 
-- Label `proofs:rem:tame-foci`; [sections/s5-proofs.tex:2699–2722](../sections/s5-proofs.tex#L2699); Section 5.5 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:3214–3253](../sections/app-proofs-proofs.tex#L3214).
+- Label `proofs:rem:tame-foci`; [sections/s5-proofs.tex:2707–2727](../sections/s5-proofs.tex#L2707); Section 5.5 (Every formula in the third class).
+- Proofs: [sections/app-proofs-proofs.tex:3268–3300](../sections/app-proofs-proofs.tex#L3268).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.51](#log-194).
-- Fingerprint `205e450fdfc486c8`, proofs `6d6170064abd6887`.
+- Fingerprint `7f3dadf95592fd10`, proofs `51969d27f1c5e9dd`.
 
 ```latex
 \leavevmode
 \begin{enumerate}
 \item The focus that accepts exactly the scalars $\lambda \emptyconf$, for
-  the rational numbers $\lambda > 0$, and $[\nil]$ is tame, with the shift
-  set of the rational numbers $\lambda \ge 1$ in both roles, and lies in
-  the third class, although its numbers $\lambda$ are dense.
+  the rational numbers $\lambda > 0$, and $[\nil]$ stacks on the gapped
+  shift set of the rational numbers $\lambda \ge 1$, and lies in the third
+  class, although its numbers $\lambda$ are dense.
 \item Let $\foc$ accept exactly the scalars $\lambda \emptyconf$ for
   $\lambda$ in the union of the intervals $[n, n + 2^{-n}]$, for the
-  integers $n \ge 1$. It is tame, with $\{1, 2, \dots\}$ in both roles,
+  integers $n \ge 1$. It stacks on the gapped shift set $\{1, 2, \dots\}$,
   and it lies in the third class, although it is gapped above no number
   and $N_\foc$ is empty.
 \item Let $S_{\mathrm{dy}}$ be the set of the integers $n \ge 1$ and of
@@ -3037,11 +3042,8 @@ Consider \tgt\ types.
   with $0 < i < 2^k$, and let $\foc_{\mathrm{dy}}$ accept exactly the
   scalars $\lambda \emptyconf$ for $\lambda \in S_{\mathrm{dy}}$, and
   $[\nil]$. It lies in the third class and stacks on the gapped shift set
-  $\{1, 2, \dots\}$, but no shift set of $\foc_{\mathrm{dy}}$ is firm. By
-  Theorem~\ref{proofs:thm:every-formula}(3), with $\Theta' = \{1, 2,
-  \dots\}$, the uniform points of every unit-free formula in which no
-  premise of a tensor contains a par, such as $D^* \tm D$, are exactly the series of its
-  proof nets there.
+  $\{1, 2, \dots\}$, so the uniform points of every unit-free formula are
+  exactly the series of its proof nets there.
 \end{enumerate}
 ```
 
@@ -3049,8 +3051,8 @@ Consider \tgt\ types.
 
 <a id="log-070"></a>
 
-- Label `proofs:thm:factorisation`; [sections/s5-proofs.tex:2791–2801](../sections/s5-proofs.tex#L2791); Section 5.6 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:3257–3299](../sections/app-proofs-proofs.tex#L3257).
+- Label `proofs:thm:factorisation`; [sections/s5-proofs.tex:2796–2806](../sections/s5-proofs.tex#L2796); Section 5.6 (Finitely many tests).
+- Proofs: [sections/app-proofs-proofs.tex:3304–3346](../sections/app-proofs-proofs.tex#L3304).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008), [Theorem 5.7](#log-052), [Lemma 5.24](#log-059), [Corollary 5.25](#log-060).
 - Cites sections: `proofs:app-compatible`.
@@ -3072,8 +3074,8 @@ Let $F$ be a formula.
 
 <a id="log-071"></a>
 
-- Label `lem:caps`; [sections/s5-proofs.tex:2836–2850](../sections/s5-proofs.tex#L2836); Section 5.6 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:3301–3322](../sections/app-proofs-proofs.tex#L3301).
+- Label `lem:caps`; [sections/s5-proofs.tex:2841–2855](../sections/s5-proofs.tex#L2841); Section 5.6 (Finitely many tests).
+- Proofs: [sections/app-proofs-proofs.tex:3348–3369](../sections/app-proofs-proofs.tex#L3348).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.22](#log-057).
 - Cited by: [Theorem 5.7](#log-052), [Proposition 5.57](#log-073).
@@ -3099,8 +3101,8 @@ Let $u$ be a point of $R$, and $s$ a scalar.
 
 <a id="log-072"></a>
 
-- Label `lem:switching-tests`; [sections/s5-proofs.tex:2871–2878](../sections/s5-proofs.tex#L2871); Section 5.6 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:3324–3342](../sections/app-proofs-proofs.tex#L3324).
+- Label `lem:switching-tests`; [sections/s5-proofs.tex:2876–2883](../sections/s5-proofs.tex#L2876); Section 5.6 (Finitely many tests).
+- Proofs: [sections/app-proofs-proofs.tex:3371–3389](../sections/app-proofs-proofs.tex#L3371).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.18](#log-045).
 - Cites sections: `sec:linkings`.
@@ -3120,8 +3122,8 @@ when the linking is a proof net.
 
 <a id="log-073"></a>
 
-- Label `prop:finite-tests`; [sections/s5-proofs.tex:2886–2893](../sections/s5-proofs.tex#L2886); Section 5.6 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:3344–3396](../sections/app-proofs-proofs.tex#L3344).
+- Label `prop:finite-tests`; [sections/s5-proofs.tex:2891–2898](../sections/s5-proofs.tex#L2891); Section 5.6 (Finitely many tests).
+- Proofs: [sections/app-proofs-proofs.tex:3391–3443](../sections/app-proofs-proofs.tex#L3391).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.55](#log-071), [Lemma 5.56](#log-072), [Lemma 2.3](#log-003).
 - Cited by: [Corollary 5.58](#log-074).
@@ -3140,8 +3142,8 @@ $\Gamma$ exactly when $u$ is the series of a proof net of $\Gamma$.
 
 <a id="log-074"></a>
 
-- Label `cor:exact-focus`; [sections/s5-proofs.tex:2980–2992](../sections/s5-proofs.tex#L2980); Section 5.6 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:3536–3558](../sections/app-proofs-proofs.tex#L3536).
+- Label `cor:exact-focus`; [sections/s5-proofs.tex:2985–2997](../sections/s5-proofs.tex#L2985); Section 5.6 (Finitely many tests).
+- Proofs: [sections/app-proofs-proofs.tex:3583–3605](../sections/app-proofs-proofs.tex#L3583).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.57](#log-073), [Lemma 5.22](#log-057).
 - Cited by: [Theorem 5.7](#log-052).
@@ -4552,7 +4554,7 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-114"></a>
 
-- Label `scope:point-quotient`; [sections/s8-scope.tex:503–531](../sections/s8-scope.tex#L503); Section 8.3 (Open problems).
+- Label `scope:point-quotient`; [sections/s8-scope.tex:507–535](../sections/s8-scope.tex#L507); Section 8.3 (Open problems).
 - Proofs: [sections/app-proofs-copying.tex:2227–2364](../sections/app-proofs-copying.tex#L2227).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Theorem 7.21](#log-107), [Lemma 7.10](#log-096), [Theorem 7.25](#log-111), [Lemma 7.20](#log-106), [Lemma 7.2](#log-088), [Lemma 5.22](#log-057).
@@ -4593,7 +4595,7 @@ Fix a focus and a lift to \compat\ types.
 
 <a id="log-115"></a>
 
-- Label `scope:separated`; [sections/s8-scope.tex:546–568](../sections/s8-scope.tex#L546); Section 8.3 (Open problems).
+- Label `scope:separated`; [sections/s8-scope.tex:550–572](../sections/s8-scope.tex#L550); Section 8.3 (Open problems).
 - Status: cited, Day's reflection theorem (Day 1972); the two facts on points by hand above; coherence of the extended exponential not claimed
 - Fingerprint `0928a5f880b836e1`.
 
