@@ -24,10 +24,13 @@ indexed by `Fin m` instead of finite sets.
 * `ValuedGroupoid.families`: `Fam(X)`, with weights multiplied, degrees added and values
   multiplied. `families_term`: the term of a family is `∏_κ c_κ^{m_κ}/m_κ!`, with `c_κ` the term
   of the class `κ`.
-* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.6(1)): with degrees at least `1`,
-  `Fam(X)` is finite in each degree and `e^{μ(X)} = μ(Fam(X))`. The classes of `Fam(X)` of degree
-  `d` correspond to the multiplicities of total degree `d` (`bijOn_classMultiplicities`), and
-  `seriesExp_classSeries` sums them into the exponential.
+* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.6(1)): if `X` has degrees at
+  least `1` and is finite in each degree, then `Fam(X)` is finite in each degree; if moreover `X`
+  has finite hom-sets and the field has characteristic `0`, then `e^{μ(X)} = μ(Fam(X))`. The
+  finiteness of `Fam(X)` needs that of `X`: a discrete groupoid with infinitely many objects of
+  degree `1` has infinitely many classes of one-member families of degree `1`. The classes of
+  `Fam(X)` of degree `d` correspond to the multiplicities of total degree `d`
+  (`bijOn_classMultiplicities`), and `seriesExp_classSeries` sums them into the exponential.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `nonempty_hom_out`, `natCard_hom_self_eq`, `natCard_hom_of_hom`, and `ValuedGroupoid` with

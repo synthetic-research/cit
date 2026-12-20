@@ -25,8 +25,10 @@ Definition 5.2 (STR-086).
   that keeps weights and degrees keeps the series. `series_eq_of_fullyFaithful` and
   `finiteInEachDegree_iff` ask less: a fully faithful, essentially surjective functor that keeps
   weights and degrees, with `C_y` isomorphic to `C'_{G y}` for each `y` and no naturality.
-* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.6(1)): with degrees at least `1`,
-  `Fam(X)` is finite in each degree and `μ(Fam(X)) = e^{μ(X)}`. `Fam(X)` is the valued groupoid
+* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.6(1)): if `X` has degrees at
+  least `1` and is finite in each degree, then `Fam(X)` is finite in each degree; if moreover `X`
+  has finite hom-sets and the field has characteristic `0`, then `μ(Fam(X)) = e^{μ(X)}`, for `Pos`
+  infinite. `Fam(X)` is the valued groupoid
   of families of `Algebra/FamilySeries.lean`, with the product of the classes `[C_{x_i}]` of the
   members as value: the class of the product of copies of the `C_{x_i}` on disjoint positions
   (`classOf_mul_classOf`). Its functor to `R_k` is not constructed; the series reads it only
