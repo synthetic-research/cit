@@ -29,6 +29,12 @@ the bound `m - 1` in place of `2m - 1`:
   their ground unifiers glue (as in `solvable_of_components`, `Width/MatchingComponents.lean`).
 * **The proposition** (`OneSymbol.uniformHeight_iff`): with the finiteness of the flows of all
   the routes from that of the closed ones (`route_flows_cover`, `Width/RouteRelations.lean`).
+* **An explicit `d`** (`OneSymbol.satisfiesHeight_of_route_heights`): when the flows of the
+  routes have arguments of height at most `H`, the programme satisfies `H_d` for
+  `d = max hgt(P) (2^(H+1) - 2)`. This is the last step of the proof of Theorem "Shift-graded
+  clauses"(1) (RES-139, being placed in Paper IV Section 7.9), "`d` from the sizes of the
+  unifications that make up a matching"; with `H = h + cν` it gives at most `2^(h+cν+1)`, half
+  the placed `2^(h+cν+2)`.
 
 Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_exists`, `leftArg`,
 `rightArg`, `leftArg_eq`, `rightArg_eq`, `neg_item`, `pos_item`, `readPath`, `read_first`,
@@ -45,7 +51,7 @@ Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_ex
 (`wordMatching`), `Width/GradedFiniteness.lean` (`nodes_pair_le`), `Width/PathValues.lean`
 (`over_of_flowOf`), `Width/OrderValues.lean`, `Width/RouteRelations.lean` and
 `Unification/UnifierHeight.lean` (`pairNodes`, `nodes_eq_pairs`, `height_le_pairs`,
-`height_subst_symbol`, `absent_subst_symbol`).
+`height_subst_symbol`, `absent_subst_symbol`) and `Width/Potential.lean` (`nodes_add_one_le_pow`).
 -/
 
 namespace Contraction
@@ -359,21 +365,21 @@ theorem OneSymbol.cycle_height_le (hP : OneSymbol P R b E negAt posAt) (hH : Sat
 /-- **The connected matchings** (the converse of Proposition "Route flows"(1), RES-130, being
 placed in Paper IV Section 7.9). Let a one-symbol programme with finitely many indices satisfy
 (H) on `R`; let the flows of its closed routes have at most `K` pairs in their two arguments
-together, and those of its routes at most `K'`. Then every connected matching has a ground
-unifier under which every argument on `R` of every instance has height at most
-`max hgt(P) (max K (2K'))`. -/
+together, and those of its routes at most `A` pairs in each argument. Then every connected
+matching has a ground unifier under which every argument on `R` of every instance has height at
+most `max hgt(P) (max K (2A))`. -/
 theorem OneSymbol.connected_height_le [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
-    (hH : SatisfiesH P R) {K K' : Nat}
+    (hH : SatisfiesH P R) {K A : Nat}
     (hK : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsClosedRoute E j js →
       ∀ u u', FlowOf (pathOfWord E j js) u u' →
         (Unifiers.pairNodes u).length + (Unifiers.pairNodes u').length ≤ K)
-    (hK' : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsRoute E j js →
+    (hA : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsRoute E j js →
       ∀ u u', FlowOf (pathOfWord E j js) u u' →
-        (Unifiers.pairNodes u).length + (Unifiers.pairNodes u').length ≤ K')
+        (Unifiers.pairNodes u).length ≤ A ∧ (Unifiers.pairNodes u').length ≤ A)
     {Γ : TranscendentalSyntax.Interaction ι} (hΓ : IsMatching P R Γ) (hc : Connected Γ) :
     ∃ σ : Nat → Term Symbol, Solves (Γ.equations P) σ ∧ (∀ z y, Term.Absent y (σ z)) ∧
       ∀ o a, Γ.literal P o = some a → R a.symbol →
-        height ((a.arg.rename (slot o.inst)).subst σ) ≤ max (hgt P R) (max K (2 * K')) := by
+        height ((a.arg.rename (slot o.inst)).subst σ) ≤ max (hgt P R) (max K (2 * A)) := by
   cases hlinks : Γ.links with
   | nil =>
     refine ⟨fun _ => .symbol b, fun e he => ?_, fun _ _ => trivial, fun o a ha hR => ?_⟩
@@ -394,7 +400,7 @@ theorem OneSymbol.connected_height_le [Fintype ι] (hP : OneSymbol P R b E negAt
         (programme (flowsOn b E))) θ :=
       ResourceClosure.principal_exists ⟨σ₀, by rw [hP.equations_toTwo hΓ]; exact hσ₀⟩
     have hθ' : Solves (Γ.equations P) θ := by rw [← hP.equations_toTwo hΓ]; exact hθ.1
-    have hle : ∀ {n : Nat}, n ≤ max K (2 * K') → n ≤ max (hgt P R) (max K (2 * K')) :=
+    have hle : ∀ {n : Nat}, n ≤ max K (2 * A) → n ≤ max (hgt P R) (max K (2 * A)) :=
       fun h => h.trans (Nat.le_max_right _ _)
     by_cases hcl : Edge (Γ.movePositions (toTwo negAt)) (x d) (x 0)
     · have hv := cycle_values_le hx ha hcl hθ (K := K) fun x' hx' hc' u u' hf => by
@@ -403,11 +409,11 @@ theorem OneSymbol.connected_height_le [Fintype ι] (hP : OneSymbol P R b E negAt
       exact hP.ground_of_values hx hθ' fun k hk =>
         ⟨hle ((hv k hk).1.trans (Nat.le_max_left _ _)),
           hle ((hv k hk).2.trans (Nat.le_max_left _ _))⟩
-    · have hv := path_values_le hx ha hcl hθ (K := 2 * K')
+    · have hv := path_values_le hx ha hcl hθ (K := 2 * A)
         (fun u u' hf => by
           obtain ⟨j, js, hj, hjs, hr, hf'⟩ := route_of_read hpos' ha hx (s := 0) (e := d)
             (by omega) hf
-          have h₁ := hK' j js hj hjs hr u u' hf'
+          have h₁ := hA j js hj hjs hr u u' hf'
           have h₂ := Unifiers.height_le_pairs u
           have h₃ := Unifiers.height_le_pairs u'
           omega)
@@ -416,8 +422,8 @@ theorem OneSymbol.connected_height_le [Fintype ι] (hP : OneSymbol P R b E negAt
             (by omega) hab
           obtain ⟨j₂, js₂, hj₂, hjs₂, hr₂, hf₂⟩ := route_of_read hpos' ha hx (s := k + 1)
             (e := d - k - 1) (by omega) hcc
-          have h₁ := hK' j js hj hjs hr a a' hf'
-          have h₂ := hK' j₂ js₂ hj₂ hjs₂ hr₂ c c' hf₂
+          have h₁ := hA j js hj hjs hr a a' hf'
+          have h₂ := hA j₂ js₂ hj₂ hjs₂ hr₂ c c' hf₂
           omega)
       exact hP.ground_of_values hx hθ' fun k hk =>
         ⟨hle ((hv k hk).1.trans (Nat.le_max_right _ _)),
@@ -447,7 +453,48 @@ theorem OneSymbol.uniformHeight_iff [Fintype ι] (hP : OneSymbol P R b E negAt p
     · obtain ⟨G, hG, hv⟩ := hM j js hj hjs hr u u' hf
       exact pairs_le_of_variant hv (hK G hG)
     · obtain ⟨G, hG, hv⟩ := hM' j js hj hjs hr u u' hf
-      exact pairs_le_of_variant hv (hK' G hG)
+      have h₁ := pairs_le_of_variant hv (hK' G hG)
+      omega
+
+/-- A term of height `H` has fewer than `2^H` pairs. -/
+theorem length_pairNodes_lt_pow (t : Term Symbol) :
+    (Unifiers.pairNodes t).length + 1 ≤ 2 ^ height t := by
+  have h₁ := Residuals.nodes_add_one_le_pow t
+  rw [Unifiers.nodes_eq_pairs, Nat.pow_succ] at h₁
+  omega
+
+/-- **`H_d` from the heights of the flows of the routes** (for the last step of the proof of
+Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9: "`d` from the
+sizes of the unifications that make up a matching"). Let a one-symbol programme with finitely
+many indices satisfy (H) on `R`, and let the flows of its routes have arguments of height at most
+`H`. Then it satisfies `H_d` for `d = max hgt(P) (2^(H+1) - 2)`. With `H = h + cν`, this is at
+most `2^(h+cν+1)`, half the placed `2^(h+cν+2)`. -/
+theorem OneSymbol.satisfiesHeight_of_route_heights [Fintype ι]
+    (hP : OneSymbol P R b E negAt posAt) (hH : SatisfiesH P R) {H : Nat}
+    (hroutes : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsRoute E j js →
+      ∀ u u', FlowOf (pathOfWord E j js) u u' → height u ≤ H ∧ height u' ≤ H) :
+    SatisfiesHeight P R (max (hgt P R) (2 ^ (H + 1) - 2)) := by
+  have hA : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsRoute E j js →
+      ∀ u u', FlowOf (pathOfWord E j js) u u' →
+        (Unifiers.pairNodes u).length ≤ 2 ^ H - 1 ∧ (Unifiers.pairNodes u').length ≤ 2 ^ H - 1 := by
+    intro j js hj hjs hr u u' hf
+    obtain ⟨h₁, h₂⟩ := hroutes j js hj hjs hr u u' hf
+    have e₁ := length_pairNodes_lt_pow u
+    have e₂ := length_pairNodes_lt_pow u'
+    have p₁ : 2 ^ height u ≤ 2 ^ H := Nat.pow_le_pow_right (by omega) h₁
+    have p₂ : 2 ^ height u' ≤ 2 ^ H := Nat.pow_le_pow_right (by omega) h₂
+    omega
+  have hd : max (hgt P R) (max (2 * (2 ^ H - 1)) (2 * (2 ^ H - 1))) =
+      max (hgt P R) (2 ^ (H + 1) - 2) := by
+    have hp : 1 ≤ 2 ^ H := Nat.one_le_two_pow
+    rw [Nat.max_self, Nat.pow_succ]
+    congr 1
+    omega
+  rw [← hd]
+  exact satisfiesHeight_of_connected b fun Γ hΓ hc =>
+    hP.connected_height_le hH (fun j js hj hjs hr u u' hf => by
+      obtain ⟨h₁, h₂⟩ := hA j js hj hjs hr.1 u u' hf
+      omega) hA hΓ hc
 
 end OneSymbol
 
