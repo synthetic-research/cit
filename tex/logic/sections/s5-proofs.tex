@@ -1386,7 +1386,8 @@ Let $F$ be a formula with $k$ different atoms, and let the focus accept
 $\emptyconf$. With \compat\ types, a series is a point of $F$ in the $8 +
 k$ interpretations of the proof of Theorem~\ref{thm:later}(3) exactly when
 it is the series of a proof net of $F$. With binary codes, $8 + \lceil
-\log_2 k \rceil$ interpretations suffice.
+\log_2 k \rceil$ interpretations suffice, and with different ground terms
+for different atoms, eight.
 \end{corollary}
 % status: by hand, proof in the paper
 
@@ -1397,6 +1398,14 @@ part of~(d), and one in~(e). For the binary codes, number the atoms from
 $0$ to $k - 1$, and for each binary digit give $c_1$ to the atoms whose
 number has the digit $1$ there, and $c_0$ to the others. Two different
 atoms differ at some digit, which is all that the second part of~(d) uses.
+For eight, give the atom with the number $i$ the point $[\sy a^+(t_i)]$
+and the test $[\sy a^-(t_i)]$, where $t_i := (\nil, n_i)$ for different
+ground terms $n_i$; this is a unary interpretation. With the one that
+gives $c_0 = \nil$ to every atom, it does the first two parts of~(d):
+only a variable unifies with $\nil$ and with a pair, and a variable at
+leaves of two different atoms would have to unify $t_i$ with $t_j$ for
+some $i \ne j$. So (d) needs six interpretations, and the count is $1 + 6
++ 1 = 8$.
 \end{proof}
 
 How much does the kind of type matter, and how much the focus? The classes
