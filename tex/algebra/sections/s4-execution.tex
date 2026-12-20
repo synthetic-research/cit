@@ -434,7 +434,9 @@ degrees at least $1$, finite in each degree.
   matching of $\Gamma$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: the formal multiplicity/factorial power-series identity underlying (1),
+% Contraction.seriesExp_classSeries; the identification of family groupoid classes
+% and their automorphisms, finiteness of the groupoids, and (2)--(5) are by hand.
 
 Items (1), (2) and (5) are orbit counts, instances of~\compI's Lemma
 ``Fibred cardinality''. In (1), a family with $m_\kappa$ members in each
@@ -635,8 +637,17 @@ For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
   \cp_{B,R} \, \Flow_{1_B}(S)$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper; computed, check C6 of Appendix
-% app:checks under completeness on the unlabelled algebra
+% status: Lean: on the class algebra with infinitely many positions over a characteristic-zero field:
+% (1) Contraction.LinearContractionSystem.paramFlow_zero and
+% Contraction.LinearContractionSystem.paramFlow_paramFlow under (C1), (C2), (C4);
+% the commutation equivalence under (C2), Contraction.LinearContractionSystem.paramFlow_paramFlow_iff.
+% (2) Contraction.LinearContractionSystem.classContraction_flow_equation under (C2), (C3);
+% (3) Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp under (C2)
+% for arbitrary requirement sets. The list-model transport gives (1) and (3) under completeness:
+% Contraction.paramFlow_zero, Contraction.paramFlow_paramFlow and
+% Contraction.seriesLog_expectation_seriesExp; the list-model versions of (2) and other
+% requirement sets are not separately formalised. Computed, check C6 of Appendix app:checks
+% under completeness on the unlabelled algebra.
 
 The proof is in Appendix~\ref{app:proofs-execution}. Part~(1) holds
 because the operators $\D_{\{f\}}$ commute with each other
@@ -679,8 +690,15 @@ For a fixed $B$, write $\Flow_\tau(S) = \sum_{k \geq 0} \tau^k
 \end{leftdisplay}
 where in each degree in $z$ only finitely many $\Flow^{(k)}$ are nonzero.
 \end{corollary}
-% status: by hand, proof in the paper; computed, check C6 of Appendix
-% app:checks under completeness on the unlabelled algebra
+% status: Lean: on the class algebra with infinitely many positions over a characteristic-zero field:
+% Contraction.LinearContractionSystem.paramCoeff_zero_classFlow,
+% Contraction.LinearContractionSystem.paramCoeff_succ_classFlow (C2), (C3),
+% Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow and
+% Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum (C2);
+% in the list model under completeness, Contraction.paramCoeff_zero_flow_contraction,
+% Contraction.paramCoeff_succ_flow_contraction, Contraction.finite_support_coeff_paramCoeff_flow_contraction
+% and Contraction.seriesLog_expectation_eq_finsum. Computed, check C6 of Appendix app:checks
+% under completeness on the unlabelled algebra.
 
 \begin{proof}
 Compare the coefficients of $\tau^k$ in Theorem~\ref{thm:flow}(2). In

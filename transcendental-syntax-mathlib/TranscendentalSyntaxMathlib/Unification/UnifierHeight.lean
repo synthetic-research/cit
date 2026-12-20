@@ -1,7 +1,6 @@
 import Mathlib.Data.List.Perm.Subperm
 import TranscendentalSyntax.Terms.Size
 import TranscendentalSyntax.Terms.Unification.FiniteUnification
-import TranscendentalSyntax.Width.Chains.ProtectedSize
 
 /-!
 # The height of a principal unifier

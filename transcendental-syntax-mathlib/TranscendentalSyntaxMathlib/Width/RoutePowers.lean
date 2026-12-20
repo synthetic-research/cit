@@ -1,7 +1,7 @@
 import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntaxMathlib.Width.GradedFiniteness
 import TranscendentalSyntaxMathlib.Width.RouteFlows
-import TranscendentalSyntaxMathlib.Width.UnifierHeight
+import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 
 /-!
 # The powers of a closed route

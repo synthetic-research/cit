@@ -90,10 +90,10 @@ theorem prune_no_incomparable (M : Nat) (c : Symbol) (e : Bool) (t : Term Symbol
           rw [Bool.or_true]
           exact prune_true_no_fork M c a
 
-/-- Height in edges; leaves have height zero. -/
-def height : Term Symbol → Nat
-  | .pair a b => 1 + max (height a) (height b)
-  | _ => 0
+/- The generic term height is defined in Terms/Size.lean,
+   in the same namespace. It does not depend on pruning.
+   Subsequent bounds on the height belong here.
+-/
 
 /-- Number of nodes in the prefix-closed skeleton of large subtrees. -/
 def largeCount (M : Nat) (t : Term Symbol) : Nat :=
