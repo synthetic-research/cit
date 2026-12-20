@@ -877,3 +877,9 @@ label = "context:lem-cover-contexts"
 
 [STR-297]
 label = "context:lem-unit-sums"
+
+[STR-298]
+label = "context:ex-split-between"
+
+[STR-299]
+label = "context:thm-split-plain"

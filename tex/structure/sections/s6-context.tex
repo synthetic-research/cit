@@ -1865,11 +1865,16 @@ literals, plain contexts see everything that contexts see of the counts, as
 soon as one public symbol occurs in no residual. Neither groundness nor
 semiregularity is needed for modules with no private symbol, the same
 obligations and finitely many classes, all over one list, labelled by
-itself, whose values are
-literals with one sign for each symbol and which has one variable
-component with an abelian group: there too plain contexts see the whole
+itself, whose values are literals with one sign for each symbol and which
+has one variable component: there too plain contexts see the whole
 character (Theorem~\ref{context:thm-support-twists}, with modules read as
-after Theorem~\ref{context:thm-groups-see-more}).
+after Theorem~\ref{context:thm-groups-see-more}). On lists split into two
+parts, with infinitely many objects over a part, the probes below read the
+character part by part, without semiregularity: sums of two probes, one on
+each part, read the average of the character of the objects over the
+whole list over the generators of the cyclic subgroups that its two
+components generate, which is all that contexts see there
+(Theorem~\ref{context:thm-split-lists}).
 
 The proof (Appendix~\ref{context:app-full-counts}) follows one plan for
 the three parts. Under completeness the labels at literal positions decide
@@ -2031,7 +2036,7 @@ module do not suffice without the eleventh, which meets two
 (Theorem~\ref{plain:thm-twists-generate} and
 Example~\ref{plain:ex-one-instance}). The first claim holds in every
 degree, and, with support twists in place of twists, on every list whose
-variable components are not variants of each other and have abelian groups
+variable components are not variants of each other
 (Theorem~\ref{context:thm-support-twists}).
 
 Whatever the framed images, plain contexts still see the character at the
@@ -2104,22 +2109,22 @@ residual records (Corollary~\ref{plain:cor-semiregular-contexts}). The
 group $C$ of the probe of Theorem~\ref{context:thm-groups-see-more} is
 not semiregular.
 
-\paragraph{Lists with abelian components.}
+\paragraph{Lists with distinct components.}
 On a large class of lists we can say exactly what contexts with trivial
-groups see: twists by units, in a form that does not ask the groups to act
-freely. Let $K$ be a list, labelled by itself, whose values are literals,
-each symbol of $K$ occurring with one sign only. Its \emph{variable
-components} are its sublists $K_1, \ldots, K_n$ on the classes of the
-smallest equivalence on its positions under which two positions whose
-values share a variable are equivalent; a ground position is a component
-of its own. Suppose that no two components are variants of each other, and
-that their groups $A_i := \Aut_{\Rc}(K_i)$ are abelian. An automorphism of
+groups see: twists by units, in a form that asks the groups neither to act
+freely nor to be abelian. Let $K$ be a list, labelled by itself, whose
+values are literals, each symbol of $K$ occurring with one sign only. Its
+\emph{variable components} are its sublists $K_1, \ldots, K_n$ on the
+classes of the smallest equivalence on its positions under which two
+positions whose values share a variable are equivalent; a ground position
+is a component of its own. Suppose that no two components are variants of
+each other, and let $A_i := \Aut_{\Rc}(K_i)$. An automorphism of
 $K$ maps each component onto a component, as its renaming keeps the sharing
 of variables, and onto a variant of it, hence onto itself; and
 automorphisms of the components, whose renamings act on disjoint sets of
 variables, combine. So $G := \Aut_{\Rc}(K)$ is
-$A_1 \times \cdots \times A_n$, abelian, and we write $h = (h_i)_i$ for
-its elements. For $h \in A_i$ and $o \ge 1$, let $P_o(h)$ be the set of the
+$A_1 \times \cdots \times A_n$, and we write $h = (h_i)_i$ for its
+elements. For $h \in A_i$ and $o \ge 1$, let $P_o(h)$ be the set of the
 positions of $K_i$ whose orbits under $\langle h \rangle$ have $o$
 elements, and $O(h)$ the set of the $o$ for which $P_o(h)$ is not empty. A
 unit family $\kappa$ is \emph{admissible} at $(l, h)$, for $l \ge 1$, when
@@ -2142,11 +2147,14 @@ blocks.
 
 For a programme $X$ with finitely many classes, all over $K$, let
 $\chi_X(h; z) := \sum_n \chi_X(n, K; h)\, z^n$; by Lemma~\ref{lem:cosets},
-as $G$ is abelian, a class of degree $n$ whose framed image is $S$ adds
+a class of degree $n$ whose framed image is $S$ adds at $h$ the number of
+the cosets of $S$ that $h$ fixes, times $z^n$, which is not $0$ exactly
+when $h$ is conjugate to an element of $S$; when $G$ is abelian it adds
 $\frac{|G|}{|S|} z^n$ at the elements of $S$ and nothing elsewhere. The
 \emph{support} $S_X$ of $X$ is the set of the $h$ with
-$\chi_X(h; z) \ne 0$, the union of these framed images, and $B_i(X)$ is
-the set of the components $h_i$ of its elements. Two such programmes $X$
+$\chi_X(h; z) \ne 0$, the union of the conjugates of these framed images,
+and $B_i(X)$ is the set of the components $h_i$ of its elements; both are
+unions of conjugacy classes, and closed under powers. Two such programmes $X$
 and $Y$ are \emph{related by a support twist} when some unit family
 $\kappa$, admissible at $(l, h)$ for every $l \ge 1$, every $i$ and every
 $h \in B_i(X)$, has $\tau^\kappa_l(S_X) = S_Y$ and
@@ -2237,11 +2245,15 @@ $(\ast)$ only by a relabelling of the copies, as in the proof of
 Proposition~\ref{context:prop-twists}, which needs admissibility only at
 the holonomies whose terms are not zero.
 
-So Proposition~\ref{context:prop-twists} holds with admissibility on the
-support in place of semiregularity, and its converse holds on these lists:
-where the blocks of Proposition~\ref{context:prop-twists} are the variable
-components of the list, contexts with trivial groups see exactly the twists
-by units. Admissibility at every element would be too strong
+So, for abelian groups, Proposition~\ref{context:prop-twists} holds with
+admissibility on the support in place of semiregularity, and its converse
+holds on these lists: where the blocks of
+Proposition~\ref{context:prop-twists} are the variable components of the
+list, contexts with trivial groups see exactly the twists by units. The
+groups need not be abelian: a support twist then moves conjugacy classes,
+as $\tau^\kappa_l(x h x^{-1}) = x\, \tau^\kappa_l(h)\, x^{-1}$, and the
+character is the sum of the permutation characters on the cosets of the
+framed images. Admissibility at every element would be too strong
 (Example~\ref{context:ex-support-twist}), and rings are not needed, by
 (3). With one variable component no twist survives, and plain contexts see
 what all contexts see without the groundness and the semiregularity of
@@ -2299,28 +2311,115 @@ obligations. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
   target (Appendix~\ref{context:app-groups}), all of degree $14$, form
   $300404592$ classes for $X'$ and $300403944$ for $Y'$, so that the
   counts differ (Appendix~\ref{context:app-abelian-lists}).
+\item \emph{Orbits of two lengths remove a twist.} Let $L_1$ and $L_2$ be
+  the directed $9$-cycles $\sy d^+(x_i, x_{i+1})$ and
+  $\sy v^+(z_i, z_{i+1})$, $i \in \mathbb{Z}/9$, with the group
+  $\mathbb{Z}/9 \times \mathbb{Z}/9$ of the pairs of rotations, acting
+  semiregularly, and let $X_9$ and $Y_9$ have one class each over
+  $L_1 + L_2$, of degree $1$, with the framed images
+  $\langle (1, 3) \rangle$ and $\langle (1, 6) \rangle$, and the same
+  obligations. The twist $\tau^\kappa_l$ maps $(t, 3t)$, $t$ prime to $3$,
+  to $(t k_{9l}, 3t k_{3l})$, which lies in $\langle (1, 6) \rangle$ when
+  $k_{3l} \equiv -k_{9l} \pmod 3$, and maps the other elements $(3u, 0)$
+  to $(3u k_{3l}, 0)$, in both groups; so a unit family with
+  $k_n \equiv (-1)^v \pmod 3$ whenever $3^v$, $v \ge 1$, is the power of $3$
+  in $n$ relates $X_9$ and $Y_9$, which have the same counts beside every
+  context with trivial groups. Now let $L'_1$ add to $L_1$ the literals
+  $\sy n^+(x_i, y_{i \bmod 3})$, $i \in \mathbb{Z}/9$, and the directed
+  triangle $\sy t^+(y_j, y_{j+1})$, $j \in \mathbb{Z}/3$. An automorphism of
+  $L'_1$ rotates the $x_i$ by some $\alpha$ and the $y_j$ by some
+  $\beta \equiv \alpha \pmod 3$, so the group is again
+  $\mathbb{Z}/9 \times \mathbb{Z}/9$; but $1 \in A_1$ has orbits of $9$
+  positions on the literals on $\sy d$ and $\sy n$, and of $3$ on the
+  triangle. Let $X'_9$ and $Y'_9$ be $X_9$ and $Y_9$ moved to
+  $L'_1 + L_2$. Admissibility at $(1, 1)$ asks for a rotation that acts as
+  $1^{k_9 - r}$ on the first orbits and as $1^{k_3 - r}$ on the triangle,
+  so $k_9 \equiv k_3 \pmod 3$; and $\tau^\kappa_1(1, 3) = (k_9, 3k_3)$ lies
+  in $\langle (1, 6) \rangle$ only when $k_3 \equiv -k_9 \pmod 3$. Together
+  these give $k_9 \equiv 0 \pmod 3$, which is impossible: $X'_9$ and
+  $Y'_9$ are not related by a support twist. The ring-cover context
+  $W^\circ(y)$ with one copy, $y := (1, 3)$, separates them: it reads $9$
+  for $X'_9$ and $3$ for $Y'_9$
+  (Appendix~\ref{context:app-abelian-lists}).
 \end{enumerate}
 \end{example}
 % status: by hand, proof in the paper
 
-How many levels must be compared? When the groups act semiregularly, the
-condition of Theorem~\ref{context:thm-support-twists}(4) at the level $l$
-depends on the integers $k_{l d}$ modulo $d$, for the orders $d$ of the
-elements; for a $p$-group finitely many levels suffice, with a bound in the
-size of the group.
+How many levels must be compared? We call the integer $l$ in
+Theorem~\ref{context:thm-support-twists}(4) the \emph{level}; the
+condition at the level $l$ reads the integers $k_{lo}$ modulo $lo$, for
+the orbit lengths $o$ of the elements of the sets $B_i(X)$. Let the groups
+$A_i$ be abelian, and let
+$E = p_1^{a_1} \cdots p_r^{a_r}$ be the exponent of $G$, with distinct
+primes $p_j$ and $a_j \ge 1$; for $b \in \mathbb{N}^r$ we write
+$p^b := p_1^{b_1} \cdots p_r^{b_r}$. A unit family \emph{meets the
+conditions at the level $l$} when it is admissible at $(l, h)$ for every
+$i$ and every $h \in B_i(X)$, and $\tau^\kappa_l$ maps $S_X$ onto $S_Y$
+with $\chi_Y(\tau^\kappa_l(h); z) = \chi_X(h; z)$ for $h \in S_X$; a
+support twist meets them at every level. We call the prime $p_j$
+\emph{coherent} when some element of some $B_i(X)$ has two orbits on the
+positions of $K_i$ whose lengths have different powers of $p_j$, and write
+$J$ for the set of the $j$ with $p_j$ coherent and $J'$ for the set of
+the others.
 
-\begin{proposition}[Finitely many levels]\label{context:prop-levels}
+\begin{theorem}[Finitely many levels]\label{context:prop-levels}
 Let $K$, $X$ and $Y$ be as in Theorem~\ref{context:thm-support-twists},
-with the groups $A_i$ acting semiregularly and $G$ a $p$-group, for a prime
-$p$, of exponent $p^a$. Let $U := \prod_{c=1}^{a} (\mathbb{Z}/p^c)^\times$
-and $N := \lfloor \log_2 |U| \rfloor + 2$. If a unit family $\kappa$ has
-$\chi_Y(\tau^\kappa_l(h); z) = \chi_X(h; z)$ for every $h \in G$ at the
-levels $l = 1, p, \ldots, p^{N-1}$, then some unit family has it at every
-level. So, in (2) of Theorem~\ref{context:thm-support-twists}, the
-ring-cover contexts $W^\circ(y)$ whose element $y$ has cycles of copies of
-these lengths only suffice.
-\end{proposition}
+with abelian groups $A_i$, and $E$, $J$ and $J'$ as above.
+\begin{enumerate}
+\item A unit family that meets the conditions at the levels $p^b$,
+  $b \in \mathbb{N}^r$, can be changed at the integers with a prime factor
+  that does not divide $E$ so that it meets them at every level.
+\item If every $p_j$ is coherent, then $X$ and $Y$ are related by a
+  support twist if and only if $\chi_X = \chi_Y$, and if and only if some
+  unit family meets the conditions at the levels that divide $E$.
+\item If no $p_j$ is coherent, every element of each $B_i(X)$ has orbits
+  of one length on the positions of $K_i$, every unit family is admissible
+  at $(l, h)$ for $h \in B_i(X)$, and
+  $\tau^\kappa_l(h) = h^{k_{l \cdot \mathrm{ord}(h)}}$ there.
+\item If $J' = \{q\}$, let $P := \prod_{j \in J} p_j^{a_j}$ and
+  $N := \lfloor \log_2 \prod_{u = 0}^{a_q} \varphi(P p_q^u) \rfloor + 2$,
+  $\varphi$ being Euler's function. If some unit family meets the
+  conditions at the levels $p^b$ with $b_j \le a_j$ for $j \in J$ and
+  $b_q < N + a_q$, then $X$ and $Y$ are related by a support twist; when
+  $J$ is empty, the levels $1, p_q, \ldots, p_q^{N-1}$ suffice.
+\item In general, there is an integer $N_E \ge 1$ that depends only on
+  $E$, namely $1 + d(E)$ for a degree $d(E)$ defined in the proof, such
+  that if some unit family meets the conditions at the levels $p^b$ with
+  $b_j \le a_j$ for $j \in J$ and $b_j < N_E + a_j$ for $j \in J'$, or,
+  when $J$ is empty, with $b_j < N_E$ for every $j$, then $X$ and $Y$ are
+  related by a support twist.
+\end{enumerate}
+So, in Theorem~\ref{context:thm-support-twists}(2), the ring-cover
+contexts $W^\circ(y)$ whose element $y$ has cycles of copies whose lengths
+are levels named in (2), (4) or (5) suffice.
+\end{theorem}
 % status: by hand, proof in the paper
+
+For a $p$-group whose elements have, on each component, orbits of one
+length, as when the groups act semiregularly, (3) and (4) say that the
+levels $1, p, \ldots, p^{N-1}$ decide, with
+$N = \lfloor \log_2 \prod_{c=1}^{a} \varphi(p^c) \rfloor + 2$ for the
+exponent $p^a$. The proof (Appendix~\ref{context:app-abelian-lists})
+removes the coherent primes: admissibility at an element with orbits of
+$1$ and $p_j$ positions asks $k_{l p_j} \equiv k_l \pmod l$ at every level
+$l$, which ties the levels along the coherent primes together, so that the
+conditions become a system on the levels along the primes of $J'$ only,
+invariant under translation. With one incoherent prime the system is
+decided by a chain of cosets, each at most half the size of the one
+before. With several, a duality turns the system into a module of
+syzygies over the polynomial ring $(\mathbb{Z}/e)[u_j : j \in J']$, for an
+exponent $e$ of the group of units modulo $E$, and $d(E)$ is a degree in
+which these finitely many modules are generated. Generators of such
+modules can be computed, with Gröbner bases over $\mathbb{Z}/e$, so that
+$d(E)$ can be computed from $E$; we know no closed form for it. In (2)
+the level $1$ alone does not suffice. On the list of one variable
+component made of a triangle and a hexagon above, let $X$ and $Y$ be the
+programmes $Z_1$ and $Z_2$ of Theorem~\ref{context:thm-groups-see-more}
+moved to that list, each with one more class of degree $1$ whose framed
+image is $\langle (0, 2) \rangle$. Both primes $2$ and $3$ are coherent,
+and $\chi_X \ne \chi_Y$; a unit family meets the conditions at the
+level $1$, but none meets them at the levels $1$ and $3$
+(Appendix~\ref{context:app-abelian-lists}).
 
 On three directed cycles of the lengths $3$, $9$ and $27$, with distinct
 symbols, the programme with two classes of degree $1$ whose framed images
@@ -2551,8 +2650,18 @@ Appendix~\ref{context:app-infinite-totals} makes this exact in three
 cases. When the list $K$ is the sum of two parts with abelian groups and
 the other objects have infinite fibres over a part, counts see the objects
 over $K$ only through an average of their character over the generators of
-cyclic subgroups, taken on each part separately
-(Theorem~\ref{context:thm-split-lists}); on two triangles, where this
+cyclic subgroups, taken on each part separately; when, moreover, the
+values are literals, no two of them complementary, the parts have no
+common symbol and only finitely many other objects have symbols of both
+parts, they see exactly this average, through sums of two probes, one on
+each part (Theorem~\ref{context:thm-split-lists}). With infinite fibres
+over both parts, contexts with trivial groups see less: equal averages
+give equal counts beside them, equal counts beside them give equal sums of
+the character over unit powers taken orbit length by orbit length on each
+part, and neither converse holds; when one part is a single literal, their
+counts agree exactly when a support twist on the other part relates the
+objects over $K$ (Theorem~\ref{context:thm-split-plain} and
+Example~\ref{context:ex-split-between}). On two triangles, where this
 average is the whole information, plain contexts decide
 (Theorem~\ref{context:thm-two-triangles}). And a clause
 $[\sy f^+(x), \sy f^-(x)]$, a \emph{relay}, makes infinite every term with
