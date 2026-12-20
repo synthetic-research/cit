@@ -394,26 +394,34 @@ compatible (Section~\ref{observation:recording}); so the question asks
 first for a tensor of such types.
 
 \paragraph{Records and \tgt\ types.}
-How few \tgt\ interpretations characterise the proofs of a formula at
-$\Frec$? Six suffice for every formula, and five for a formula with one
-atom (Corollary~\ref{proofs:cor:rec-count}); whether fewer suffice, even
-one, is open. The units do not survive at $\Frec$: the constant formulas
-take four values, with the tables of
-Proposition~\ref{proofs:prop:rec-constants}, and the uniform points of
-$\unitm$, of $\unitm \tp \unitm$ and of the provable formula $(\unitm \tp
-\unitm) \tm (\unitp \tm \unitp)$ are not the series of their proofs, while
-the unit laws keep the characterisation
-(Corollary~\ref{proofs:cor:rec-unit-laws}). Is there a sequent calculus
-with constants for the four values whose proofs the uniform points
-characterise? The proofs run at other record foci
-(Remark~\ref{proofs:rem:record-foci}), but they use the weight $1$. At a
-focus that accepts the scalars $\lambda K + \rec(K)$, for the record-free
-$K$ and the $\lambda$ in a set $\Lambda \ne \{1\}$ of positive weights
-closed under products, do \tgt\ types characterise the proofs of every
-formula? The condition on $\Lambda$ is needed: for $\Lambda = \{1, 2\}$,
-the series $2 [\sy a^-(y)]$ is a test of $A_y$, and a recorded block test
-meets two such series, at two leaves $\alpha^*$ of one block, in a scalar
-of the weight $4$.
+At $\Frec$, two \tgt\ interpretations characterise the proofs of every
+formula, and no single one does (Corollary~\ref{proofs:cor:rec-count}).
+One interpretation needs rigid types, which exist, and no one
+interpretation characterises the provable formula $(\alpha^* \tm
+\alpha)^* \tm (\alpha^* \tm \alpha)$
+(Propositions~\ref{proofs:prop:rec-one} and~\ref{proofs:prop:rec-rigid});
+the paired atom characterises $(\alpha^{\tp n})^* \tm \alpha^{\tp m}$ for
+$n \ge m$, and every rigid type the block formulas
+(Proposition~\ref{proofs:prop:rec-tensors}). Which formulas does one
+interpretation characterise? At $\Fconv$ and at every $\Frec^\Lambda$, the
+same types settle these formulas and those with one atom and at most two
+leaves, and at $\Fconv$ they exclude the convex combinations of the proof
+nets of $(\alpha^{\tp n})^* \tm \alpha^{\tp n}$
+(Proposition~\ref{proofs:prop:rec-foci}); sums of wires are closed at all
+three foci (Corollary~\ref{proofs:cor:rec-wires}). Do \tgt\ types
+characterise the proofs of every formula at $\Fconv$? At $\Frec^{\{1,
+2\}}$, where the recorded block tests fail? At $\Frec^{(0, \infty)}$,
+where no rigid type excludes the series $2 w_{J_1} + \frac12 w_{J_2}$ of
+Remark~\ref{proofs:rem:record-foci}, is that series a uniform point? The
+units do not survive at $\Frec$: the constant formulas take four values
+(Proposition~\ref{proofs:prop:rec-constants}), and their uniform points are
+not the series of their proofs, although the unit laws keep the
+characterisation (Corollary~\ref{proofs:cor:rec-unit-laws}), and the
+sequents of constants with uniform points are those provable with the
+nullary mix rule and contraction
+(Proposition~\ref{proofs:prop:rec-unit-sequents}). Contraction is unsound
+with atoms; is there a calculus with constants and atoms whose proofs the
+uniform points characterise?
 
 \paragraph{Exponentials.}
 Does some kind of type with an exponential characterise the proofs of

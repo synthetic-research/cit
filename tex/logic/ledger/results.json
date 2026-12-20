@@ -1119,8 +1119,10 @@
     "proofs:lem:shifted",
     "lem:closed-block-tests",
     "proofs:lem:rec-blocks",
-    "proofs:thm:rec-tight",
     "proofs:rem:gauge",
+    "proofs:prop:rec-one",
+    "proofs:lem:rec-maps",
+    "proofs:prop:rec-tensors",
     "lem:karoubi",
     "thm:exponential-types",
     "copying:prop-additives"
@@ -1229,9 +1231,11 @@
     "thm:later",
     "proofs:lem:shifted",
     "lem:closed-block-tests",
+    "proofs:cor:rec-wires",
     "proofs:prop:rec-atom",
     "proofs:lem:rec-blocks",
     "proofs:rem:gauge",
+    "proofs:prop:rec-tensors",
     "lem:karoubi",
     "thm:exponential-types"
    ],
@@ -1942,8 +1946,9 @@
     "proofs:lem:shifted",
     "cor:compare",
     "proofs:prop:rec-atom",
-    "proofs:thm:rec-tight",
     "proofs:rem:gauge",
+    "proofs:prop:rec-one",
+    "proofs:lem:rec-maps",
     "lem:karoubi",
     "prop:no-products"
    ],
@@ -2484,8 +2489,8 @@
     "proofs:thm:plain-free",
     "proofs:prop:q-plus",
     "proofs:prop:rec-atom",
-    "proofs:thm:rec-tight",
     "proofs:rem:gauge",
+    "proofs:prop:rec-one",
     "lem:karoubi",
     "thm:exponential-types",
     "prop:no-cofree"
@@ -2890,7 +2895,9 @@
     "proofs:prop:lowering",
     "thm:closed-wire",
     "proofs:thm:plain-free",
-    "proofs:cor:erasure"
+    "proofs:cor:erasure",
+    "proofs:prop:rec-unit-sequents",
+    "proofs:prop:rec-foci"
    ],
    "fingerprint": "2777a98265702dba",
    "proof_fingerprint": "8836705366b9c938",
@@ -2942,7 +2949,8 @@
     "proofs:thm:plain-free",
     "proofs:prop:q-plus",
     "proofs:thm:rec-tight",
-    "proofs:cor:rec-count"
+    "proofs:cor:rec-count",
+    "proofs:prop:rec-foci"
    ],
    "fingerprint": "71478ef80cf1ab6d",
    "proof_fingerprint": "77ae0d41b8ea338b",
@@ -3344,7 +3352,6 @@
     "proofs:prop:genuine-wire",
     "proofs:prop:rec-atom",
     "proofs:lem:rec-blocks",
-    "proofs:thm:rec-tight",
     "proofs:rem:gauge",
     "lem:cappings-mult",
     "copying:forced",
@@ -4010,18 +4017,18 @@
    "title": "The wire at $\\Frec$",
    "label": "proofs:thm:rec-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 1748,
-   "end_line": 1751,
+   "line": 1756,
+   "end_line": 1759,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1288,
-     "end_line": 1308
+     "line": 1296,
+     "end_line": 1316
     }
    ],
    "cites": [
@@ -4038,25 +4045,59 @@
    "checks": []
   },
   {
-   "id": "LOG-146",
-   "kind": "proposition",
-   "name": "Proposition",
+   "id": "LOG-159",
+   "kind": "corollary",
+   "name": "Corollary",
    "number": "5.31",
-   "title": "The wire among genuine series",
-   "label": "proofs:prop:genuine-wire",
+   "title": "Several wires",
+   "label": "proofs:cor:rec-wires",
    "file": "sections/s5-proofs.tex",
-   "line": 1773,
-   "end_line": 1787,
+   "line": 1775,
+   "end_line": 1779,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1310,
-     "end_line": 1355
+     "line": 1318,
+     "end_line": 1327
+    }
+   ],
+   "cites": [
+    "proofs:prop:rec-rigid",
+    "prop:lattice",
+    "proofs:prop:rec-tensors"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "034874dbd1126feb",
+   "proof_fingerprint": "08bf324daedbc23c",
+   "statement": "At $\\Frec$, at $\\Fconv$ and at every $\\Frec^\\Lambda$, let $w_1, \\dots,\nw_k$ be wires on disjoint pairs of symbols. Then the sum $w_1 + \\dots +\nw_k$ is closed: its closure is $\\eqto{w_1 + \\dots + w_k}$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-146",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.32",
+   "title": "The wire among genuine series",
+   "label": "proofs:prop:genuine-wire",
+   "file": "sections/s5-proofs.tex",
+   "line": 1795,
+   "end_line": 1809,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1329,
+     "end_line": 1374
     }
    ],
    "cites": [
@@ -4075,22 +4116,22 @@
    "id": "LOG-147",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.32",
+   "number": "5.33",
    "title": "Proofs at $\\Frec$",
    "label": "proofs:cor:rec",
    "file": "sections/s5-proofs.tex",
-   "line": 1807,
-   "end_line": 1817,
+   "line": 1829,
+   "end_line": 1839,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 1820,
-     "end_line": 1827
+     "line": 1842,
+     "end_line": 1849
     }
    ],
    "cites": [
@@ -4109,22 +4150,22 @@
    "id": "LOG-152",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.33",
+   "number": "5.34",
    "title": "Records count instances",
    "label": "proofs:lem:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 1889,
-   "end_line": 1916,
+   "line": 1921,
+   "end_line": 1948,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1434,
-     "end_line": 1487
+     "line": 1453,
+     "end_line": 1506
     }
    ],
    "cites": [],
@@ -4133,6 +4174,7 @@
     "proofs:lem:rec-blocks",
     "proofs:thm:rec-tight",
     "proofs:rem:gauge",
+    "proofs:cor:rec-not-rigid",
     "proofs:rem:record-foci"
    ],
    "fingerprint": "5dc776ca2e5f1a53",
@@ -4144,22 +4186,22 @@
    "id": "LOG-148",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.34",
+   "number": "5.35",
    "title": "A lossy atom at $\\Frec$",
    "label": "proofs:prop:rec-atom",
    "file": "sections/s5-proofs.tex",
-   "line": 1927,
-   "end_line": 1943,
+   "line": 1959,
+   "end_line": 1975,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1357,
-     "end_line": 1432
+     "line": 1376,
+     "end_line": 1451
     }
    ],
    "cites": [
@@ -4175,7 +4217,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "proofs:rem:gauge"
+    "proofs:rem:gauge",
+    "proofs:cor:rec-not-rigid"
    ],
    "fingerprint": "5b4c7d9750bfe895",
    "proof_fingerprint": "6de9e26c3f68b6d9",
@@ -4186,22 +4229,22 @@
    "id": "LOG-153",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.35",
+   "number": "5.36",
    "title": "Recorded block tests",
    "label": "proofs:lem:rec-blocks",
    "file": "sections/s5-proofs.tex",
-   "line": 1990,
-   "end_line": 1999,
+   "line": 2025,
+   "end_line": 2034,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1489,
-     "end_line": 1578
+     "line": 1508,
+     "end_line": 1614
     }
    ],
    "cites": [
@@ -4222,7 +4265,7 @@
     "proofs:rem:record-foci"
    ],
    "fingerprint": "eb4941f8c1ffea1c",
-   "proof_fingerprint": "934471778df38847",
+   "proof_fingerprint": "023d49c00413bbf9",
    "statement": "In such an interpretation, fix a switching of $F$, a leaf part at each\nleaf, and a shift for each block, and let $T_b$ be the \\tgt\\ tensor of the\ntypes of the leaves of a block $b$.\n\\begin{enumerate}\n\\item $\\sum_b \\theta^b$ is a test of $F$.\n\\item For each block $b$ and each point $u$ of $F$, executing the leaves\n  outside $b$ in $u + \\sum_{b' \\ne b} \\theta^{b'}$ gives a point of $T_b$.\n\\end{enumerate}",
    "checks": []
   },
@@ -4230,34 +4273,31 @@
    "id": "LOG-154",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.36",
+   "number": "5.37",
    "title": "\\Tgt\\ types at $\\Frec$",
    "label": "proofs:thm:rec-tight",
    "file": "sections/s5-proofs.tex",
-   "line": 2013,
-   "end_line": 2016,
+   "line": 2050,
+   "end_line": 2053,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1580,
-     "end_line": 1735
+     "line": 1616,
+     "end_line": 1818
     }
    ],
    "cites": [
     "lem:nets-uniform",
     "thm:later",
+    "proofs:cor:rec-count",
     "proofs:lem:rec-blocks",
     "proofs:lem:rec-count",
-    "lem:free-action",
-    "lem:stars",
-    "lem:transfer",
-    "thm:intervals",
-    "thm:interval-formulas"
+    "lem:free-action"
    ],
    "cites_sections": [
     "proofs:app-compatible",
@@ -4269,10 +4309,11 @@
     "proofs:thm:rec-d",
     "proofs:rem:gauge",
     "proofs:cor:rec-unit-laws",
+    "proofs:prop:rec-unit-sequents",
     "proofs:rem:record-foci"
    ],
    "fingerprint": "524198d75cb77fcd",
-   "proof_fingerprint": "5125112dff88a264",
+   "proof_fingerprint": "5341f97b62906197",
    "statement": "At $\\Frec$, with \\tgt\\ types, the uniform points of every formula, and so\nof every sequent, are exactly the series of its proof nets.",
    "checks": []
   },
@@ -4280,22 +4321,22 @@
    "id": "LOG-155",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.37",
-   "title": "Six interpretations",
+   "number": "5.38",
+   "title": "Two interpretations",
    "label": "proofs:cor:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 2043,
-   "end_line": 2050,
+   "line": 2086,
+   "end_line": 2094,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2053,
-     "end_line": 2060
+     "line": 2097,
+     "end_line": 2104
     }
    ],
    "cites": [
@@ -4306,33 +4347,34 @@
     "proofs:app-rec"
    ],
    "cited_by": [
+    "proofs:thm:rec-tight",
     "proofs:rem:record-foci"
    ],
-   "fingerprint": "8004b8e905160580",
-   "proof_fingerprint": "c8662e4328f87b36",
-   "statement": "Let $F$ be a formula, and give its different atoms different ground terms\nwithout $\\ksym$. At $\\Frec$, a series is the series of a proof net of $F$\nexactly when it is a point of $F$ in the following six interpretations by\n\\tgt\\ types: every atom by $A_y$; by $A^y$; by $A_{01}$; by $A_\\#$; by\n$A^\\#$; and each atom by $A_t$, for its term $t$. If $F$ has one atom, the\nfirst five suffice.",
+   "fingerprint": "f7c261b0a27d1eab",
+   "proof_fingerprint": "6f0b51b6f7f03a4a",
+   "statement": "Let $F$ be a formula with the atoms $\\alpha_1, \\dots, \\alpha_k$, and let\n$d_m := (c_0, t_m)$ for different ground terms $t_m$ without $\\ksym$. At\n$\\Frec$, a series is the series of a proof net of $F$ exactly when it is a\npoint of $F$ in the two interpretations by \\tgt\\ types that give every\natom $A_y$, and each $\\alpha_m$ the marked counting atom $A_\\#^{d_m}$. No\nsingle interpretation by \\tgt\\ types does this for every formula: in each,\n$\\alpha$ or $\\alpha^*$ has a point, and neither has a proof net.",
    "checks": []
   },
   {
    "id": "LOG-149",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.38",
+   "number": "5.39",
    "title": "Two formulas at $\\Frec$",
    "label": "proofs:thm:rec-d",
    "file": "sections/s5-proofs.tex",
-   "line": 2062,
-   "end_line": 2065,
+   "line": 2106,
+   "end_line": 2109,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2068,
-     "end_line": 2071
+     "line": 2112,
+     "end_line": 2115
     }
    ],
    "cites": [
@@ -4349,22 +4391,22 @@
    "id": "LOG-150",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.39",
+   "number": "5.40",
    "title": "Why the counting atom",
    "label": "proofs:rem:gauge",
    "file": "sections/s5-proofs.tex",
-   "line": 2073,
-   "end_line": 2090,
+   "line": 2117,
+   "end_line": 2134,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1737,
-     "end_line": 1757
+     "line": 1820,
+     "end_line": 1840
     }
    ],
    "cites": [
@@ -4379,31 +4421,212 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "9dc4fe387a3d45b0",
+   "fingerprint": "6238cbf6820cf5a0",
    "proof_fingerprint": "5afdc8b939268091",
-   "statement": "For $\\lambda \\in (0, \\infty)$, the series\n\\begin{leftdisplay}\n\\pi_\\lambda := \\lambda [\\sy i_1^-(y), \\sy o_1^+(y)] + \\lambda^{-1} [\\sy\n  i_2^+(y), \\sy o_2^-(y)] + [\\sy i_3^-(y), \\sy o_3^+(y)] + [\\sy i_4^+(y),\n  \\sy o_4^-(y)]\n\\end{leftdisplay}\nis a point of $D^* \\tm D$ when $\\alpha$ and $\\beta$ both stand for $A$. So\nthe interpretation of Proposition~\\ref{proofs:prop:rec-atom}(3), which\nexcludes $\\pi + c$ and $\\lambda \\pi$, does not exclude $\\pi_\\lambda$: in it,\nevery accepted interaction of a test of $D$ and a sum of points and tests\nof $A$ has one instance from each of the four, with one literal, so\n$\\pi_\\lambda$ changes its weight by the factor $\\lambda \\lambda^{-1} = 1$.\nThe counting atom $A_\\#$ excludes $\\pi_\\lambda$, as in the proof of\nTheorem~\\ref{proofs:thm:rec-tight}: with the shape $q_2$ at the leaf\n$\\alpha^*$ of $D^*$, the outcome has the weight $\\lambda^2 \\lambda^{-1} =\n\\lambda$ at its record-free configuration.",
+   "statement": "For $\\lambda \\in (0, \\infty)$, the series\n\\begin{leftdisplay}\n\\pi_\\lambda := \\lambda [\\sy i_1^-(y), \\sy o_1^+(y)] + \\lambda^{-1} [\\sy\n  i_2^+(y), \\sy o_2^-(y)] + [\\sy i_3^-(y), \\sy o_3^+(y)] + [\\sy i_4^+(y),\n  \\sy o_4^-(y)]\n\\end{leftdisplay}\nis a point of $D^* \\tm D$ when $\\alpha$ and $\\beta$ both stand for $A$. So\nthe interpretation of Proposition~\\ref{proofs:prop:rec-atom}(3), which\nexcludes $\\pi + c$ and $\\lambda \\pi$, does not exclude $\\pi_\\lambda$: in it,\nevery accepted interaction of a test of $D$ and a sum of points and tests\nof $A$ has one instance from each of the four, with one literal, so\n$\\pi_\\lambda$ changes its weight by the factor $\\lambda \\lambda^{-1} = 1$.\nA marked counting atom excludes $\\pi_\\lambda$, as in the proof of\nTheorem~\\ref{proofs:thm:rec-tight}: with the shape $q_2^d$ at the leaf\n$\\alpha^*$ of $D^*$, the outcome has the weight $\\lambda^2 \\lambda^{-1} =\n\\lambda$ at its record-free configuration.",
    "checks": []
   },
   {
-   "id": "LOG-156",
+   "id": "LOG-160",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.40",
-   "title": "The constants at $\\Frec$",
-   "label": "proofs:prop:rec-constants",
+   "number": "5.41",
+   "title": "One interpretation",
+   "label": "proofs:prop:rec-one",
    "file": "sections/s5-proofs.tex",
-   "line": 2097,
-   "end_line": 2116,
+   "line": 2160,
+   "end_line": 2172,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1759,
-     "end_line": 1794
+     "line": 1842,
+     "end_line": 1877
+    }
+   ],
+   "cites": [
+    "thm:interval-formulas",
+    "thm:intervals",
+    "lem:transfer"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:rec-rigid"
+   ],
+   "fingerprint": "fd5b7156beb3836e",
+   "proof_fingerprint": "fcfcbdf8e9d933c8",
+   "statement": "Interpret the atoms by \\tgt\\ types.\n\\begin{enumerate}\n\\item At every focus, if one interpretation characterises the proofs of a\n  formula that has a proof net, it gives each atom of the formula a rigid\n  type; and $\\alpha \\mapsto A$ characterises the proofs of $\\alpha^* \\tm\n  \\alpha$ exactly when $A$ is rigid.\n\\item At $\\Frec$, at $\\Fconv$ and at every $\\Frec^\\Lambda$, no single\n  interpretation characterises the proofs of $(\\alpha^{\\tp n})^* \\tm\n  \\alpha^{\\tp m}$, for $1 \\le n < m$, nor those of the provable formula\n  $(\\alpha^* \\tm \\alpha)^* \\tm (\\alpha^* \\tm \\alpha)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-161",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.42",
+   "title": "Maps other than the wire",
+   "label": "proofs:lem:rec-maps",
+   "file": "sections/s5-proofs.tex",
+   "line": 2179,
+   "end_line": 2204,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1879,
+     "end_line": 1909
+    }
+   ],
+   "cites": [
+    "lem:transfer",
+    "thm:intervals"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:rec-not-rigid"
+   ],
+   "fingerprint": "c00bf7595d04e5ca",
+   "proof_fingerprint": "d88a5ee7cd7a44d3",
+   "statement": "Fix a focus. With \\tgt\\ types, the uniform points of $\\alpha^* \\tm \\alpha$\nare the series $f$ that pass $u + x$, with $x$ read on $\\sy a'$, whenever\na series $u$ on $\\{\\sy a\\}$ passes a series $x$ on its dual. Let $A =\n(\\{\\sy a\\}, U, X)$ be a \\tgt\\ type, and $G$ a predicate whose closure is\n$U$. Each of the following conditions gives the map $A \\to A$ that\nfollows it, other than $w$.\n\\begin{enumerate}\n\\item \\emph{Padding.} A term $\\tau$ unifies with the argument of no\n  literal of a series that satisfies $G$: $w + [\\sy a^-(\\tau), \\sy\n  a'^+(\\tau)]$; or of no literal of a test: $w + [\\sy a'^+(\\tau)]$.\n\\item \\emph{Patterns.} The arguments of the literals of the series that\n  satisfy $G$ are not variables: $\\sum_s [\\sy a^-(s), \\sy a'^+(s)]$, over\n  the symbols $s$ and one pair $s = (y, y')$.\n\\item \\emph{A constant.} The series that satisfy $G$ have the same\n  literal-free part $s$: $u_1 - s$, read on $\\sy a'$, for one of them\n  $u_1$.\n\\item \\emph{A co-constant.} All tests have the same literal-free part $s$:\n  $x_0 - s$, for a test $x_0$.\n\\item \\emph{A lossy shift.} The focus is $\\Frec$, $\\Fconv$ or some\n  $\\Frec^\\Lambda$, and in the outcome of every series that satisfies $G$\n  and every test, the accepted interactions with a record-free residual\n  have the same number $\\ell$ of links, and the others have none: $w \\, P\n  + \\ell \\rec(P)$, for a record-free $P \\ne \\emptyconf$ in $\\Lz$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-162",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.43",
+   "title": "Atoms that are not rigid",
+   "label": "proofs:cor:rec-not-rigid",
+   "file": "sections/s5-proofs.tex",
+   "line": 2207,
+   "end_line": 2217,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1911,
+     "end_line": 1972
+    }
+   ],
+   "cites": [
+    "proofs:prop:rec-atom",
+    "proofs:lem:rec-maps",
+    "proofs:lem:rec-count"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:rec-tensors"
+   ],
+   "fingerprint": "45a25a0437ab4e95",
+   "proof_fingerprint": "6db6e48f2fce7307",
+   "statement": "At $\\Frec$, none of these \\tgt\\ types is rigid: $A_t$ and $A^t$, for a\nvariable or ground $t$ without $\\ksym$; $A_\\#$, $A^\\#$ and the $A_\\#^d$;\n$A[\\mathcal Q]$ and $A^{[\\mathcal Q]}$ when the shapes in $\\mathcal Q$\nall have the same number of literals, or their arguments are all ground,\nor all variables; and $A[\\{[\\sy a^+(y)], [\\sy a^+(y), \\sy a^+(c_0)]\\}]$,\nwhich none of these cases covers. The \\tgt\\ type generated by the one\npoint $[\\sy a^+(y), y]$, which repeats its argument as a plain term, has\nit as its only point, and its maps to itself are the series $\\lambda w +\n(1 - \\lambda) [\\sy a'^+(y), y]$, for $\\lambda \\in [0, 1]$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-163",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.44",
+   "title": "A rigid atom",
+   "label": "proofs:prop:rec-rigid",
+   "file": "sections/s5-proofs.tex",
+   "line": 2243,
+   "end_line": 2249,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 1974,
+     "end_line": 2016
+    }
+   ],
+   "cites": [
+    "proofs:prop:rec-one"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:rec-wires",
+    "proofs:prop:rec-tensors",
+    "proofs:prop:rec-foci"
+   ],
+   "fingerprint": "b0137831dd9dfabd",
+   "proof_fingerprint": "53ad55a4578babff",
+   "statement": "The labelled atom is rigid at $\\Frec$, at $\\Fconv$, and at every\n$\\Frec^\\Lambda$ with $\\lambda_0 M_g$ in place of $M_g$ in its points, for\na fixed $\\lambda_0$ in $\\Lambda$. So at these foci $\\alpha \\mapsto \\Alab$\ncharacterises the proofs of $\\alpha^* \\tm \\alpha$. At $\\Frec$ and at\n$\\Fconv$, the tensor $\\Alab \\tp \\Alab$ has no test.",
+   "checks": []
+  },
+  {
+   "id": "LOG-164",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.45",
+   "title": "Rigid atoms and tensors",
+   "label": "proofs:prop:rec-tensors",
+   "file": "sections/s5-proofs.tex",
+   "line": 2267,
+   "end_line": 2284,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2018,
+     "end_line": 2162
+    }
+   ],
+   "cites": [
+    "proofs:prop:rec-rigid",
+    "proofs:cor:rec-not-rigid",
+    "lem:transfer",
+    "prop:lattice"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:rec-wires",
+    "proofs:prop:rec-foci"
+   ],
+   "fingerprint": "6effe52566881d35",
+   "proof_fingerprint": "cec9a3bc6b51a9d1",
+   "statement": "At $\\Frec$, at $\\Fconv$, and at every $\\Frec^\\Lambda$ with $\\lambda_0 M_g$\nand $\\lambda_0 N_g$ in place of $M_g$ and $N_g$ in the generating tests:\n\\begin{enumerate}\n\\item $\\Aflip$ is rigid, and its tensors $(\\Aflip)^{\\tp n}$ have tests;\n  but for every $n \\ge 1$ and every doubly stochastic matrix $W$, the wire\n  sum $f_W$ is a map $(\\Aflip)^{\\tp n} \\to (\\Aflip)^{\\tp n}$;\n\\item for every $n \\ge 1$, the maps $(\\Apair)^{\\tp n} \\to (\\Apair)^{\\tp\n  n}$ are the $f_\\sigma$; so $\\alpha \\mapsto \\Apair$ characterises the\n  proofs of $(\\alpha^{\\tp n})^* \\tm \\alpha^{\\tp m}$ for all $n \\ge m \\ge\n  1$;\n\\item every interpretation of $\\alpha$ by a rigid type characterises the\n  proofs of every block formula: the provable ones are the tensors of $k$\n  copies of $\\alpha^* \\tm \\alpha$, whose only proof net has the series\n  $w_1 + \\dots + w_k$, which is their only point; the others have no\n  point.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-156",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.46",
+   "title": "The constants at $\\Frec$",
+   "label": "proofs:prop:rec-constants",
+   "file": "sections/s5-proofs.tex",
+   "line": 2295,
+   "end_line": 2314,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2164,
+     "end_line": 2199
     }
    ],
    "cites": [
@@ -4415,6 +4638,7 @@
    "cites_sections": [],
    "cited_by": [
     "proofs:cor:rec-unit-laws",
+    "proofs:prop:rec-unit-sequents",
     "proofs:cor:rec-units"
    ],
    "fingerprint": "bca4f913ee93df8c",
@@ -4426,22 +4650,22 @@
    "id": "LOG-157",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.41",
+   "number": "5.47",
    "title": "Unit laws at $\\Frec$",
    "label": "proofs:cor:rec-unit-laws",
    "file": "sections/s5-proofs.tex",
-   "line": 2119,
-   "end_line": 2126,
+   "line": 2317,
+   "end_line": 2324,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1796,
-     "end_line": 1811
+     "line": 2201,
+     "end_line": 2216
     }
    ],
    "cites": [
@@ -4457,25 +4681,59 @@
    "checks": []
   },
   {
+   "id": "LOG-165",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.48",
+   "title": "Sequents of constants at $\\Frec$",
+   "label": "proofs:prop:rec-unit-sequents",
+   "file": "sections/s5-proofs.tex",
+   "line": 2330,
+   "end_line": 2340,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2218,
+     "end_line": 2279
+    }
+   ],
+   "cites": [
+    "proofs:prop:rec-constants",
+    "proofs:thm:rec-tight",
+    "prop:uniform"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1a49b5002743fedd",
+   "proof_fingerprint": "dcdc7d4a586b5f8c",
+   "statement": "At $\\Frec$, with \\intv\\ and with \\tgt\\ types, order the four types of\nProposition~\\ref{proofs:prop:rec-constants} as $0' < \\unitp < \\unitm <\n\\top'$. A sequent of formulas built from $\\unitp$ and $\\unitm$ by $\\tp$\nand $\\tm$ has a uniform point exactly when its type is not $0'$, and\nexactly when it is provable in multiplicative linear logic with units, the\nnullary mix rule and contraction. Neither rule can be left out: $\\vdash\n\\unitm$ needs the first, and $\\vdash \\unitm \\tp \\unitm, \\unitp, \\unitp,\n\\unitp$ the second. With atoms, contraction is unsound: $\\vdash \\alpha^*,\n\\alpha \\tp \\alpha$ has no uniform point.",
+   "checks": []
+  },
+  {
    "id": "LOG-151",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.42",
+   "number": "5.49",
    "title": "Units, mix and exponentials at $\\Frec$",
    "label": "proofs:cor:rec-units",
    "file": "sections/s5-proofs.tex",
-   "line": 2129,
-   "end_line": 2144,
+   "line": 2343,
+   "end_line": 2362,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2147,
-     "end_line": 2162
+     "line": 2365,
+     "end_line": 2386
     }
    ],
    "cites": [
@@ -4487,44 +4745,82 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "5830ccda8a69a4d8",
-   "proof_fingerprint": "fd3de3600cfb61b5",
-   "statement": "At $\\Frec$:\n\\begin{enumerate}\n\\item with \\intv\\ and with \\tgt\\ types, $\\emptyconf$ is a map $\\unitp \\to\n  \\unitm$, so the nullary mix rule, read as $\\emptyconf$, is sound; but\n  there is no map $\\unitm \\to \\unitp$, and $\\unitp \\tm \\unitp$ has no\n  point, so the mix rule, which proves $\\vdash \\unitp, \\unitp$, is not;\n\\item neither the \\intv\\ types nor the \\tgt\\ types form a compact closed\n  category;\n\\item in each kind and for every lift, the series of every proof of MELL,\n  and of MELL with the nullary mix rule read as $\\emptyconf$, is a uniform\n  point of its sequent; but no kind characterises either, as each of the\n  infinitely many accepted scalars $a_K$ is a uniform point of $\\vdash\n  {?\\alpha}$.\n\\end{enumerate}",
+   "fingerprint": "e1aed88d23ed3653",
+   "proof_fingerprint": "f57e3cbd6a7516f9",
+   "statement": "At $\\Frec$:\n\\begin{enumerate}\n\\item with \\intv\\ and with \\tgt\\ types, $\\emptyconf$ is a map $\\unitp \\to\n  \\unitm$, so the nullary mix rule, read as $\\emptyconf$, is sound; but\n  there is no map $\\unitm \\to \\unitp$, and $\\unitp \\tm \\unitp$ has no\n  point, so the mix rule, which proves $\\vdash \\unitp, \\unitp$, is not;\n  nor is it without constants, as the series $w_\\alpha + w_\\beta$ of the\n  wires of $\\vdash \\alpha^*, \\alpha, \\beta^*, \\beta$ that the mix rule\n  gives meets a sum of tests of its leaves in a scalar such as $2\n  \\emptyconf$;\n\\item neither the \\intv\\ types nor the \\tgt\\ types form a compact closed\n  category;\n\\item in each kind and for every lift, the series of every proof of MELL,\n  and of MELL with the nullary mix rule read as $\\emptyconf$, is a uniform\n  point of its sequent; but no kind characterises either, as each of the\n  infinitely many accepted scalars $a_K$ is a uniform point of $\\vdash\n  {?\\alpha}$.\n\\end{enumerate}",
    "checks": []
   },
   {
-   "id": "LOG-158",
-   "kind": "remark",
-   "name": "Remark",
-   "number": "5.43",
-   "title": "Other record foci",
-   "label": "proofs:rem:record-foci",
+   "id": "LOG-166",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.50",
+   "title": "Some formulas at $\\Fconv$ and $\\Frec^\\Lambda$",
+   "label": "proofs:prop:rec-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 2167,
-   "end_line": 2180,
+   "line": 2390,
+   "end_line": 2403,
    "section": "5.6",
-   "section_title": "The focus $\\Frec$",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 1813,
-     "end_line": 1824
+     "line": 2281,
+     "end_line": 2298
+    }
+   ],
+   "cites": [
+    "lem:nets-uniform",
+    "proofs:prop:rec-rigid",
+    "prop:uniform",
+    "proofs:prop:rec-tensors"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:rem:record-foci"
+   ],
+   "fingerprint": "f037c74f369568e3",
+   "proof_fingerprint": "d5537a733884b0b9",
+   "statement": "At $\\Fconv$ and at every $\\Frec^\\Lambda$, with \\tgt\\ types, the uniform\npoints of each of these formulas are exactly the series of its proof\nnets:\n\\begin{enumerate}\n\\item $\\alpha^* \\tm \\alpha$, whose only uniform point is $w$, with\n  \\intv\\ types too;\n\\item $(\\alpha^{\\tp n})^* \\tm \\alpha^{\\tp n}$, for $n \\ge 1$, whose\n  uniform points are the $f_\\sigma$; so at $\\Fconv$ no convex combination\n  of two or more of them is a uniform point;\n\\item every formula with one atom and at most two leaves;\n\\item every block formula.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-158",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.51",
+   "title": "Other record foci",
+   "label": "proofs:rem:record-foci",
+   "file": "sections/s5-proofs.tex",
+   "line": 2410,
+   "end_line": 2458,
+   "section": "5.6",
+   "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2300,
+     "end_line": 2347
     }
    ],
    "cites": [
     "proofs:thm:rec-tight",
     "proofs:cor:rec-count",
     "proofs:lem:rec-count",
+    "proofs:prop:rec-foci",
     "proofs:lem:rec-blocks"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "26b5853f6c49b37a",
-   "proof_fingerprint": "f58d2458e3b4ae44",
-   "statement": "The proofs of Theorem~\\ref{proofs:thm:rec-tight} and\nCorollary~\\ref{proofs:cor:rec-count} use only that $\\Frec$ accepts exactly\nthe scalars $K + \\rec(K)$, for the record-free $K$; that $\\rec$ is an\ninjective monoid map; and that the configurations of its values are\nnonempty and have only terms of the form $\\ksym(t)$, so that a\nconfiguration with such a term and the term $\\nil$ has the weight $0$ in\nevery accepted scalar. So they hold at every focus that accepts exactly\nthe scalars $K + r(K)$, for the record-free $K$ in $\\Lz$, where $r$ is an\ninjective monoid map from the record-free configurations in $\\Lz$, under\nthe product, into the scalars whose configurations are nonempty and have\nonly terms of the form $\\ksym(t)$, under the sum, with the atoms generated\nby the series $Q M + r(M)$.",
+   "fingerprint": "682363abbbb508cb",
+   "proof_fingerprint": "c303698cebd0d046",
+   "statement": "The proofs of Theorem~\\ref{proofs:thm:rec-tight} and\nCorollary~\\ref{proofs:cor:rec-count} use only that $\\Frec$ accepts exactly\nthe scalars $K + \\rec(K)$, for the record-free $K$; that $\\rec$ is an\ninjective monoid map; and that the configurations of its values are\nnonempty and have only terms of the form $\\ksym(t)$, so that a\nconfiguration with such a term and the term $\\nil$ has the weight $0$ in\nevery accepted scalar. So they hold at every focus that accepts exactly\nthe scalars $K + r(K)$, for the record-free $K$ in $\\Lz$, where $r$ is an\ninjective monoid map from the record-free configurations in $\\Lz$, under\nthe product, into the scalars whose configurations are nonempty and have\nonly terms of the form $\\ksym(t)$, under the sum, with the atoms generated\nby the series $Q M + r(M)$.\n\nAt $\\Frec^\\Lambda$, Lemma~\\ref{proofs:lem:rec-count} holds with weights\nthat add up to some $\\lambda$ in $\\Lambda$, the same for all shifts; in~(3)\n$(x + Q E)_{\\{\\sy a\\}} = \\lambda_{x, Q} \\, E \\, L_x + \\rec(L_x)$, where\nthe factor $\\lambda_{x, Q}$ in $\\Lambda$ depends on the shape $Q$ as well\nas on $x$: if $\\Lambda$ contains $2$ and $4$, the test $2 [\\sy a^-(y)]$ of\n$A[\\{[\\sy a^+(y)], [\\sy a^+(y), \\sy a^+(c_0)]\\}]$ gives $2 M + \\rec(M)$\nwith the first shape and $4 M + \\rec(M)$ with the second. The recorded\nblock tests can fail there: for $\\Lambda = \\{1, 2\\}$, $2 [\\sy a^-(y)]$ is\na test of $A_y$, and the recorded block test of a block with two leaves\n$\\alpha^*$ meets two such tests in a scalar of the weight $4$. This\ndefeats the recorded block tests, not the characterisation of\nProposition~\\ref{proofs:prop:rec-foci}.\n\nAt $\\Fconv$, a test whose records agree with those of a mixture on\naverage does not exclude it. Let $c_1 \\ne c_2$ be ground and record-free.\nThe point $[\\sy a_1^+(y), y, c_1] + [\\ksym(c_1)] + [\\sy a_2^+(y), y, c_2] +\n[\\ksym(c_2)]$ and the test $[\\sy a'^-_1(y), \\sy a'^-_2(y')] + 2\n[\\ksym(y)]$ meet $f_\\sigma$ in an accepted scalar for both permutations\n$\\sigma$ of $\\{1, 2\\}$, and also the mixture $\\frac12 f_{\\mathrm{id}} +\n\\frac12 f_{(1 2)}$: its four classes have the weight $\\frac14$, and their\nrecords add up to $2 [\\ksym(y)] + [\\ksym(c_1)] + [\\ksym(c_2)]$. The pair\nclause of $\\Apair$ meets two instances of a map at once, so its outcome is\na quadratic function of the weights of the map, and it excludes the\nmixtures (Proposition~\\ref{proofs:prop:rec-foci}(2)).\n\nAt $\\Frec^{(0, \\infty)}$, rigid types do not see every weight. Let $\\pi =\nw_{J_1} + w_{J_2}$ be the series of the only proof net of $\\alpha^* \\tm\n((\\alpha^* \\tm \\alpha)^* \\tm \\alpha)$, with $J_1$ the pair of the first\n$\\alpha^*$ and the argument of the function, and $J_2$ that of its result\nand the last $\\alpha$. At every focus and for every rigid $A$, the series\n$\\omega_1 w_{J_1} + \\omega_2 w_{J_2}$ is a point under $\\alpha \\mapsto A$\nwhenever $\\omega_1 \\omega_2 = 1$. So to exclude $2 w_{J_1} + \\frac12\nw_{J_2}$ at $\\Frec^{(0, \\infty)}$, if it is not a uniform point, needs an\natom that is not rigid.",
    "checks": []
   },
   {
@@ -6259,8 +6555,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 460,
-   "end_line": 488,
+   "line": 468,
+   "end_line": 496,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -6300,8 +6596,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 503,
-   "end_line": 525,
+   "line": 511,
+   "end_line": 533,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",
