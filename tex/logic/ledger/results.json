@@ -4718,7 +4718,7 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 2348,
-     "end_line": 2427
+     "end_line": 2428
     }
    ],
    "cites": [
@@ -4734,7 +4734,7 @@
     "proofs:rem:record-foci"
    ],
    "fingerprint": "325c87672e8133a4",
-   "proof_fingerprint": "50ee268bbf78e5b3",
+   "proof_fingerprint": "35333181e12c04ed",
    "statement": "At $\\Frec$, at $\\Fconv$ and at every $\\Frec^\\Lambda$, with the paired\natoms of Proposition~\\ref{proofs:prop:rec-tensors}:\n\\begin{enumerate}\n\\item let $F := (\\beta_1 \\tp \\dots \\tp \\beta_n)^* \\tm (\\gamma_1 \\tp \\dots\n  \\tp \\gamma_m)$, for atoms $\\beta_j$ and $\\gamma_i$, not necessarily\n  different, with each atom interpreted by its own paired atom; if no atom\n  occurs more often among the $\\gamma_i$ than among the $\\beta_j$, this\n  interpretation characterises the proofs of $F$: if each atom occurs as\n  often among both, the points of $F$ are the $f_\\sigma$ for the\n  bijections $\\sigma$ with $\\gamma_{\\sigma(j)} = \\beta_j$, and otherwise\n  there are none;\n\\item up to associativity and commutativity, the formulas with one atom,\n  a proof net, at most four leaves and no mixed tensor cluster are\n  $\\alpha^* \\tm \\alpha$ and $(\\alpha^* \\tm \\alpha) \\tp (\\alpha^* \\tm\n  \\alpha)$, whose proofs every rigid type characterises; $(\\alpha \\tp\n  \\alpha)^* \\tm (\\alpha \\tp \\alpha)$ and $\\alpha^* \\tm (\\alpha \\tp\n  (\\alpha^* \\tm \\alpha))$, whose proofs $\\alpha \\mapsto \\Apair$\n  characterises; and $(\\alpha \\tm \\alpha)^* \\tm (\\alpha \\tm \\alpha)$ and\n  $((\\alpha^* \\tm \\alpha) \\tp \\alpha^*) \\tm \\alpha$, whose proofs $\\alpha\n  \\mapsto (\\Apair)^\\flat$ characterises.\n\\end{enumerate}",
    "checks": []
   },
@@ -4756,8 +4756,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2429,
-     "end_line": 2464
+     "line": 2430,
+     "end_line": 2465
     }
    ],
    "cites": [
@@ -4795,8 +4795,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2466,
-     "end_line": 2481
+     "line": 2467,
+     "end_line": 2482
     }
    ],
    "cites": [
@@ -4829,8 +4829,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2483,
-     "end_line": 2544
+     "line": 2484,
+     "end_line": 2545
     }
    ],
    "cites": [
@@ -4899,8 +4899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2546,
-     "end_line": 2563
+     "line": 2547,
+     "end_line": 2564
     }
    ],
    "cites": [
@@ -4936,8 +4936,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2565,
-     "end_line": 2678
+     "line": 2566,
+     "end_line": 2679
     }
    ],
    "cites": [

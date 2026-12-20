@@ -2897,11 +2897,11 @@ and $\lambda_0 N_g$ in place of $M_g$ and $N_g$ in the generating tests:
 <a id="log-169"></a>
 
 - Label `proofs:prop:rec-small`; [sections/s5-proofs.tex:2404–2426](../sections/s5-proofs.tex#L2404); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:2348–2427](../sections/app-proofs-proofs.tex#L2348).
+- Proofs: [sections/app-proofs-proofs.tex:2348–2428](../sections/app-proofs-proofs.tex#L2348).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.47](#log-164), [Theorem 4.11](#log-038), [Proposition 5.42](#log-160), [Lemma 5.37](#log-153), [Theorem 5.45](#log-168), [Corollary 5.44](#log-162).
 - Cited by: [Remark 5.54](#log-158).
-- Fingerprint `325c87672e8133a4`, proofs `50ee268bbf78e5b3`.
+- Fingerprint `325c87672e8133a4`, proofs `35333181e12c04ed`.
 
 ```latex
 At $\Frec$, at $\Fconv$ and at every $\Frec^\Lambda$, with the paired
@@ -2932,7 +2932,7 @@ atoms of Proposition~\ref{proofs:prop:rec-tensors}:
 <a id="log-156"></a>
 
 - Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:2443–2462](../sections/s5-proofs.tex#L2443); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:2429–2464](../sections/app-proofs-proofs.tex#L2429).
+- Proofs: [sections/app-proofs-proofs.tex:2430–2465](../sections/app-proofs-proofs.tex#L2430).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Proposition 4.16](#log-043), [Proposition 3.15](#log-023), [Lemma 5.37](#log-153).
 - Cited by: [Corollary 5.50](#log-157), [Proposition 5.51](#log-165), [Corollary 5.52](#log-151).
@@ -2964,7 +2964,7 @@ At $\Frec$, with \intv\ and with \tgt\ types:
 <a id="log-157"></a>
 
 - Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:2465–2472](../sections/s5-proofs.tex#L2465); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:2466–2481](../sections/app-proofs-proofs.tex#L2466).
+- Proofs: [sections/app-proofs-proofs.tex:2467–2482](../sections/app-proofs-proofs.tex#L2467).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.49](#log-156), [Theorem 5.38](#log-154), [Theorem 7.24](#log-110).
 - Fingerprint `20836837b57654e0`, proofs `596fe195c7e6aa8b`.
@@ -2983,7 +2983,7 @@ units.
 <a id="log-165"></a>
 
 - Label `proofs:prop:rec-unit-sequents`; [sections/s5-proofs.tex:2478–2488](../sections/s5-proofs.tex#L2478); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:2483–2544](../sections/app-proofs-proofs.tex#L2483).
+- Proofs: [sections/app-proofs-proofs.tex:2484–2545](../sections/app-proofs-proofs.tex#L2484).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.49](#log-156), [Theorem 5.38](#log-154), [Proposition 5.2](#log-047).
 - Fingerprint `1a49b5002743fedd`, proofs `dcdc7d4a586b5f8c`.
@@ -3036,7 +3036,7 @@ At $\Frec$:
 <a id="log-166"></a>
 
 - Label `proofs:prop:rec-foci`; [sections/s5-proofs.tex:2538–2551](../sections/s5-proofs.tex#L2538); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:2546–2563](../sections/app-proofs-proofs.tex#L2546).
+- Proofs: [sections/app-proofs-proofs.tex:2547–2564](../sections/app-proofs-proofs.tex#L2547).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.3](#log-048), [Proposition 5.46](#log-163), [Proposition 5.2](#log-047), [Proposition 5.47](#log-164).
 - Cited by: [Remark 5.54](#log-158).
@@ -3062,7 +3062,7 @@ nets:
 <a id="log-158"></a>
 
 - Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:2558–2639](../sections/s5-proofs.tex#L2558); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:2565–2678](../sections/app-proofs-proofs.tex#L2565).
+- Proofs: [sections/app-proofs-proofs.tex:2566–2679](../sections/app-proofs-proofs.tex#L2566).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.38](#log-154), [Corollary 5.39](#log-155), [Lemma 5.35](#log-152), [Proposition 5.53](#log-166), [Lemma 5.37](#log-153), [Theorem 5.45](#log-168), [Lemma 5.32](#log-167), [Proposition 5.48](#log-169).
 - Fingerprint `4b439440803f9369`, proofs `a073421a334f638c`.
