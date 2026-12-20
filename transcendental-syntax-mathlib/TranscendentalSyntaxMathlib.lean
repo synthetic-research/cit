@@ -167,6 +167,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Slots
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformChoices
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformRecords
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
