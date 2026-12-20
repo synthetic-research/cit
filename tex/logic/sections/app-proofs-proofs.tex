@@ -999,6 +999,59 @@ of $D^* \tm D$ are exactly the series of its proof nets has an
 interpretation in which $\zs$ is not a point, as $\zs$ is not the series
 of a linking; Step~4 applies to it. \qed
 
+\paragraph{Proof of Remark~\ref{proofs:rem:bounded-configurations}.}
+Let $Z := (z + u + x)_{\{\sy a_1, \sy a_2\}}$, a series on the leaves
+$3$ and~$4$. For a point $v'$ and a test $y'$ of $B$, staging
+(rule~(X2)) gives $Z \circ (v' + y') = z \circ (u + x + v' + y')$, which
+$\foc$ accepts. So $Z$ is a test of $B \tp B^*$, that is, a map $B \to
+B$ (Step~2 of the proof of Theorem~\ref{thm:collapse}). The clauses
+without literals of $z$, $u$ and $x$ stand alone in the execution, so $c
+:= \lfree(Z)$ is at least $k := \lfree(z) + \lfree(u) + \lfree(x)$. As in
+Step~6 of that proof, $Z^n = g_n + n c$ for a morphism $g_n$, and $Z^n$
+is a map; so $\foc$ accepts $y \circ Z^n \circ v = y \circ (g_n \circ v) +
+n c$, whose weight at $E$ is at least $n \, k(E)$, for every $n$. If $M_E
+< \infty$, then $k(E) = 0$. Exchanging the atoms, with $(z + v + y)_{\{\sy
+a_3, \sy a_4\}}$, gives $(\lfree(z) + \lfree(v) + \lfree(y))(E) = 0$.
+Finally, $z \circ (u + x + v + y)$ is accepted, and its weights are at
+least those of the literal-free sum, so these are finite when $\foc$
+accepts only scalars with finite weights. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:nil-carrying}.}
+Recall that $\foc_+$ accepts the scalars $n \emptyconf$, for the integers
+$n \ge 1$, and $[\nil]$. Let $z$ be a test and $p_D$ a point of $D$ with
+$z \circ p_D = [\nil]$.
+
+(1) Suppose that no test of $A$ meets a point of $A$ in $[\nil]$. Then
+every test $x$ of $A$ meets every point in some $n \emptyconf$, so $x +
+\emptyconf$ is a test (Lemma~\ref{interfaces:lem-scalars}). So $z +
+\emptyconf$ meets every sum $u + x + v + y$ in $z \circ (u + (x +
+\emptyconf) + v + y)$, which $\foc_+$ accepts; so, by stability
+(Proposition~\ref{prop:lattice}(1)) and Lemma~\ref{lem:polars}, it is a
+test of $D$. But it meets $p_D$ in $[\nil] + \emptyconf$, which $\foc_+$
+rejects. The same holds for $B$.
+
+(2) By~(1) both atoms have points and tests, and $M_{[\nil]} = 1$. So by
+Remark~\ref{proofs:rem:bounded-configurations} the literal-free sum of $z$
+and of any points and tests of the atoms has the weight $0$ at $[\nil]$,
+and every point and every test of an atom enters such a sum. The scalar
+$[\nil]$ has the literal-free part $[\nil]$, so it is a test of neither
+atom.
+
+(3) If every $g \in G$ had $\lfree(g) = \zs$, then $[\nil]$ would meet
+each of them in $[\nil]$ (Lemma~\ref{interfaces:lem-scalars}), and it
+would be a test, as the tests are $\pol(G)$, against~(2). So some $g \in
+G$ has $\lfree(g) \ne \zs$. A test $x$ meets $g$ in an accepted scalar at
+least $\lfree(g)$, as the clauses without literals stand alone; it is not
+$[\nil]$, as $\lfree(g)$ has no weight on $[\nil]$, so it is some $n
+\emptyconf$, and $\lfree(g) = c \emptyconf$ with $0 < c \le n$. If no test
+met a point of $G$ in $[\nil]$, then $x + \emptyconf$ would meet every
+point of $G$ in an accepted scalar and be a test, for every test $x$, and
+no test would meet a point of the atom in $[\nil]$, against~(1). So some
+test meets some $g' \in G$ in $[\nil]$; then $\lfree(g') \le [\nil]$, and
+$\lfree(g') = \zs$ by~(2). The points $g$ and $g'$ differ. For tests,
+exchange the atom with its dual: $D$ with $\alpha$ and $\alpha^*$
+exchanged is $D$ with two leaves renamed. \qed
+
 \subsubsection{The claims of Section~\ref{sec:linkings}}\label{proofs:app-linkings}
 
 Fix the interpretation by the predicates $H_\alpha$. The type of each leaf
@@ -2196,6 +2249,73 @@ closed predicate that contains $w$ (Proposition~\ref{prop:uniform}(1),
 Lemma~\ref{lem:nets-uniform}), so they contain every point of
 $\cl\eqto{w}$. \qed
 
+\paragraph{Proof of Theorem~\ref{proofs:thm:wire-gapped}.}
+Let $\varepsilon := \min(1, (s_0(\emptyconf) - T)/2)$, and let $y$ and $z$
+be variables. For $0 < t \le \varepsilon$ and a term $s$, let $g_t(s) :=
+s_0 - t \emptyconf + t [\sy a^+(s)]$, where $s_0 - t \emptyconf$ is $s_0$
+with $t$ taken from its weight on $\emptyconf$; let $A_s$ be the \tgt\
+type whose points are the closure of the series $g_t(s)$, and $A'_s$ the
+one whose tests are the closure of their mirror images $s_0 - t \emptyconf
++ t [\sy a^-(s)]$. The test $x_0 := [\sy a^-(z)]$ of $A_s$ meets $g_t(s)$
+in $s_0$, and so does the point $[\sy a^+(z)]$ of $A'_s$. Let $f$ be a
+uniform point of $\alpha^* \tm \alpha$, with inputs and outputs as in the
+proof of Proposition~\ref{proofs:prop:q-plus}. In each interpretation $f$
+is a map from the type of $\alpha$ to itself, so a test $x$ meets $f
+\circ g$, the execution of $g + f + x$ on $\sy a_1$ and $\sy a_2$, in an
+accepted scalar, for every point $g$. Against points and tests whose
+clauses with literals have one literal each, an accepted interaction is a
+clause without literals, alone, or a clause $E$ of $f$ with a cap at each
+input and at each output (Lemma~\ref{lem:stars}).
+
+\emph{Step 1.} With $A_y$ and $x_0$, every capping is solvable, so
+\begin{leftdisplay}
+&x_0 \circ (f \circ g_t(y)) = s_0 - t \emptyconf + \lfree(f) +
+  \textstyle\sum_E f(E) \, t^{k_E} \, \bar E,
+\end{leftdisplay}
+over the clauses $E$ of $f$ with literals, where $k_E$ counts the inputs
+of $E$ and $\bar E$ is the configuration of its plain terms. This scalar
+is accepted, and its weight on $\emptyconf$ exceeds $s_0(\emptyconf) -
+\varepsilon > T$; so, for each configuration $E'$ without literals, its
+weight at $E'$ is finite and lies in a set that includes no interval of
+positive length. As a power series in $t$ with nonnegative coefficients,
+apart from $-t$ on $\emptyconf$, finite on $(0, \varepsilon]$, this weight
+is continuous in $t$, hence constant, and its coefficients of the
+positive powers of $t$ vanish. So the clauses with an input have no plain
+term, one input each, and the total weight $1$. With $A'_y$ and the point $[\sy a^+(z)]$, the same holds for the
+outputs.
+
+\emph{Step 2.} With $A_c$ and $x_0$, for a ground term $c$, the capping
+of a clause is solvable exactly when its input, if any, unifies with $c$,
+and the coefficient of $t$ on $\emptyconf$, the weight of the clauses
+whose input unifies with $c$, must be $1$. As this holds for every ground
+term $c$, every input argument is a variable, and with $A'_c$ every output
+argument too.
+
+\emph{Step 3.} So the clauses of $f$ with literals are $[\sy a_1^-(y)]$,
+$[\sy a_2^+(y)]$, $[\sy a_1^-(y), \sy a_2^+(y)]$ and $[\sy a_1^-(y), \sy
+a_2^+(y')]$ with $y \ne y'$, up to the names of the variables, with
+weights $a$, $b$, $\omega$ and $\omega'$. For a ground term $d \ne c$ and
+$M \ge 0$, $x_M := [\sy a^-(z)] + M [\sy a^-(d)]$ is a test of $A_c$, as
+its second clause meets nothing. The weight of $\emptyconf$ in $x_M \circ
+(f \circ g_t(c))$ is
+\begin{leftdisplay}
+&s_0(\emptyconf) - t + \lfree(f)(\emptyconf) + a t + b (1 + M) + \omega t
+  + \omega' t (1 + M),
+\end{leftdisplay}
+as a clause with one variable carries $c$ to its output, which $[\sy
+a^-(d)]$ cannot cap. It is affine in $M$ and exceeds $T$, so its slope
+$b + \omega' t$ is $0$, and $b = \omega' = 0$; the mirror image gives $a
+= 0$. So $\omega = 1$, and $f = w + r$ with $r := \lfree(f)$.
+
+\emph{The scalar.} For an accepted scalar $p$, let $Q_p := \sum_E p(E) \,
+[\sy a^+(c), E]$. In the type whose points are the closure of $Q_p$, $[\sy
+a^-(c)]$ is a test, as it meets $Q_p$ in $p$, and $w + r$ sends $Q_p$ to
+$Q_p + r$, which it meets in $p + r$. So $\foc$ absorbs $r$. Conversely
+$w$ is a uniform point (Lemma~\ref{lem:nets-uniform}), and so is $w + r$
+for an absorbed $r$ (Proposition~\ref{prop:absorbed-act}). If $\foc$ is
+not absorbing, only $w$ remains, and Theorem~\ref{thm:closed-wire}, (v)
+$\Rightarrow$ (iii), closes the wire. \qed
+
 \paragraph{Proof of Proposition~\ref{proofs:prop:q-plus}.} Recall that
 $\foc_+$ accepts the scalars $n \emptyconf$, for the integers $n \ge 1$, and
 $[\nil]$. Let $f$ be a uniform point of $\alpha^* \tm \alpha$ for \tgt\
@@ -2270,228 +2390,22 @@ $\Rightarrow$ (iii), and as $\foc_+$ accepts $\emptyconf$, (iii)
 $\Rightarrow$ (i) gives the rest. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:d-uniform}.}
-Let $\sigma$ be a uniform point of $D^* \tm D$, and let the leaves of
-$D^*$ have the symbols $\sy a'_1, \dots, \sy a'_4$, so that the clauses
-of $\sigma$ have literals $\sy a'^-_1$, $\sy a'^+_2$, $\sy a'^-_3$, $\sy
-a'^+_4$, $\sy a_1^+$, $\sy a_2^-$, $\sy a_3^+$ and $\sy a_4^-$, and
-$w_i$ joins $\sy a'_i$ to $\sy a_i$. We call these eight symbols the
-leaves. The \emph{cap} and the \emph{cup} of $\alpha$ are the clauses
-$[\sy a'^-_1(y), \sy a'^+_2(y)]$ and $[\sy a_1^+(y), \sy a_2^-(y)]$; those
-of $\beta$ are the same on the leaves $3$ and~$4$. In each \tgt\
-interpretation $\sigma$ is a map $D \to D$
-(Theorem~\ref{thm:interval-formulas}(2)), so it sends the points of $D$
-to points of $D$ (Theorem~\ref{thm:intervals}(4)). So a test $Z$ of $D$
-meets $\sigma \circ P$ in an accepted scalar for every sum $P = u + x +
-v + y$ of points $u$, $v$ and tests $x$, $y$ of the atoms, relabelled to
-the leaves $\sy a'_i$, and by staging $Z \circ (\sigma \circ P)$ is the
-execution of $P + \sigma + Z$ on all eight leaves. The clauses of
-$\sigma$ are never linked to each other, as each leaf gives its literals
-in $\sigma$ one sign. Conversely, by stability
-(Proposition~\ref{prop:lattice}) and transfer
-(Lemma~\ref{lem:transfer}), a series is a test of $D$ as soon as it
-meets these sums in accepted scalars when $u$, $x$, $v$ and $y$ are taken
-among the series that generate the points or the tests of the atoms, if
-the atoms are given by such series.
+(1) By Lemma~\ref{proofs:lem:shape}(1), every uniform point of $D^* \tm D$
+is a scalar plus the series of a mix net. For each atom, a linking of
+$D^* \tm D$ pairs its leaves in $D$ with each other and its leaves in
+$D^*$ with each other, or each of its leaves in $D$ with the leaf of $D^*$
+that dualises it. In $D$ the leaves $\alpha$ and $\alpha^*$ are the
+premises of a tensor, which keeps both premise edges in every switching,
+so a pair between them closes a cycle, and likewise for $\beta$. So $\pi$ is the
+only mix net, and by Lemma~\ref{proofs:lem:reach} $\pi + r$ is a uniform
+point exactly when $\foc$ absorbs $r$. For $j$ in the shift set, $j
+\emptyconf$ is tolerated, so $\foc$ accepts $(n + 1) j \emptyconf$ for
+every $n$, and it is not bounded; as it accepts a scalar, it lies in the
+third class exactly when it absorbs no scalar other than $\zs$. If it
+isolates $\emptyconf$, an absorbed $r$ gives the accepted scalar $j
+\emptyconf + r$, so $r$ is a multiple of $\emptyconf$.
 
-\emph{The fractional types.} For $j \in \Theta$, $0 < \tau \le 1$ and a
-term $s$, let $\varphi_{j, \tau}(s) := (j - \tau) \emptyconf + \tau [\sy
-a^+(s)]$ and $\varphi'_{j, \tau}(s) := (j - \tau) \emptyconf + \tau [\sy
-a^-(s)]$. Let $\Phi_s$ be the \tgt\ type whose points are the closure of
-the series $\varphi_{j, \tau}(s)$, and $\Phi^s$ the one whose tests are
-the closure of the series $\varphi'_{j, \tau}(s)$. We use them for a
-variable $s = y$ and for a ground term $s = c$.
-
-\emph{Claim A.} The tests of $\Phi_y$ are the series $l + V$, where $l
-\in L_\Theta$ and $V$ is a sum of clauses with one literal and no plain
-term, with weights that add up to $1$. The tests of $\Phi_c$ are the
-series $l + V + I$, where $l$ and $V$ are as before, the arguments in $V$
-unify with $c$, and $I$ is a sum of clauses with literals whose arguments
-no one substitution turns into $c$. The points of $\Phi^y$ and $\Phi^c$
-are the mirror images, with positive literals. Indeed, let $x$ have
-negative literals on $\sy a$. An accepted interaction of $x +
-\varphi_{j, \tau}(y)$ is a clause without literals, alone, or the
-capping of a clause $C$ of $x$ with $k_C \ge 1$ literals, each linked to
-its own instance of $[\sy a^+(y)]$. By Lemma~\ref{lem:stars}, it is
-solvable, and its residual is the configuration $\bar C$ of the plain
-terms of $C$. So
-\begin{leftdisplay}
-&x \circ \varphi_{j, \tau}(y) = (j - \tau) \emptyconf + \lfree(x) +
-  \textstyle\sum_C x(C) \, \tau^{k_C} \, \bar C.
-\end{leftdisplay}
-For $0 < \tau < 1$ its weight on $\emptyconf$ exceeds $j - 1 \ge T$. So,
-if $x$ is a test, each weight of this scalar is finite, and, as a power
-series in $\tau$ with nonnegative coefficients, apart from the term
-$-\tau$ on $\emptyconf$, it is continuous on $(0, 1)$; as it takes no
-interval of values of positive length, it is constant. On the configurations other than
-$\emptyconf$ this gives the weight $0$ to the clauses with literals and
-plain terms; on $\emptyconf$ it gives $\sum_C x(C) \, \tau^{k_C} = \tau$,
-so the clauses with literals have one literal each and the total weight
-$1$. Then $x$ meets $\varphi_{j, \tau}(y)$ in $j \emptyconf + \lfree(x)$
-for every $\tau$, which $\foc$ accepts for all $j \in \Theta$ exactly when
-$\lfree(x) \in L_\Theta$. Conversely, such series are tests. With $c$ in
-place of $y$, the capping of $C$ is solvable only when one substitution
-turns the arguments of $C$ into $c$, and its residual is then $\bar C$
-under that substitution; the same argument applies to these clauses, and
-the others never take part.
-
-\emph{Claim B.} Let $m, m' \in \Theta$ and $0 < \tau, \tau' \le 1$. When
-$\alpha$ stands for $\Phi_y$, let $Z_\alpha := [\sy a_1^-(y)] + (m -
-\tau) \emptyconf + \tau [\sy a_2^+(y)]$, and when it stands for $\Phi^y$,
-let $Z_\alpha := (m - \tau) \emptyconf + \tau [\sy a_1^-(y)] + [\sy
-a_2^+(y)]$; let $Z_\beta$ be the same on the leaves $3$ and~$4$, with $m'$
-and $\tau'$. Then $Z := Z_\alpha + Z_\beta$ is a test of $D$ in each of
-the four interpretations by $\Phi_y$ and $\Phi^y$. With $\Phi_c$, the
-same holds with $[\sy a_2^+(c)]$ and $[\sy a_4^+(c)]$ in place of $[\sy
-a_2^+(y)]$ and $[\sy a_4^+(y)]$, and with $\Phi^c$, with $[\sy a_1^-(c)]$
-and $[\sy a_3^-(c)]$ in place of $[\sy a_1^-(y)]$ and $[\sy a_3^-(y)]$.
-Indeed, for $\Phi_y$, $Z_\alpha$ meets a generator $\varphi_{j, \nu}(y)$
-at the leaf~$1$ and a test $l + V$ at the leaf~$2$ in $(j - \nu + \nu + m
-- \tau + \tau) \emptyconf + l = (j + m) \emptyconf + l$, and likewise for
-$\Phi^y$; by independent parts (rule~(X3)), $Z$ meets the sum in $(j + m
-+ j' + m') \emptyconf + l + l'$, which $\foc$ accepts, as it stacks pairs
-on $\Theta$ and $\Theta + \Theta \subseteq \Theta$. With $\Phi_c$, the
-clause $[\sy a_2^+(c)]$ meets the clauses of $V$ and none of $I$, and
-$[\sy a_1^-(y)]$ meets only $[\sy a_1^+(c)]$.
-
-\emph{Step 1 (the shapes).} Interpret $\alpha$ and $\beta$ by $\Phi_y$ or
-$\Phi^y$, in the four ways. At the leaves $\sy a'_i$ put, for an atom
-$\Phi_y$, the generator $\varphi_{j_i, \tau_i}(y)$ where its points go
-and the test $[\sy a^-(y)]$ where its tests go, and, for an atom
-$\Phi^y$, the generator $\varphi'_{j_i, \tau_i}(y)$ and the point $[\sy
-a^+(y)]$; and let $Z$ be the test of Claim~B. Each clause of $P$ and $Z$
-with literals has one literal, with a fresh variable, and its own leaf.
-So, by Lemma~\ref{lem:stars}, an accepted interaction of $P + \sigma +
-Z$ is a clause without literals, alone, or the capping of a clause $C$ of
-$\sigma$ with literals, each linked to the one clause at its leaf; it is
-solvable, and its residual is $\bar C$. Let $\Lambda$ be the set of the four leaves whose clause
-carries a fraction:
-\begin{leftdisplay}
-&\Lambda_1 := \{\sy a'_1, \sy a'_3, \sy a_2, \sy a_4\} \text{ for } (\Phi_y,
-  \Phi_y), && \Lambda_2 := \{\sy a'_2, \sy a'_4, \sy a_1, \sy a_3\} \text{ for }
-  (\Phi^y, \Phi^y),\\
-&\Lambda_3 := \{\sy a'_1, \sy a_2, \sy a'_4, \sy a_3\} \text{ for } (\Phi_y,
-  \Phi^y), && \Lambda_4 := \{\sy a'_2, \sy a_1, \sy a'_3, \sy a_4\} \text{ for }
-  (\Phi^y, \Phi_y).
-\end{leftdisplay}
-With $k_L(C)$ the number of literals of $C$ at the leaf $L$, the weight
-of a configuration $E$ without literals in $Z \circ (\sigma \circ P)$ is
-a constant, minus $\sum_{L \in \Lambda} \tau_L$ if $E = \emptyconf$, plus
-$\sum_C \sigma(C) \prod_{L \in \Lambda} \tau_L^{k_L(C)}$ over the clauses $C$
-of $\sigma$ with literals and $\bar C = E$. For $0 < \tau_L < 1$
-the weight of $\emptyconf$ exceeds $T$, as each fraction has $j - \tau >
-T$; so, as in Claim~A, each of these weights is constant on $(0, 1)^4$,
-and its power series reduces to its constant term, plus $\sum_{L \in \Lambda}
-\tau_L$ on $\emptyconf$. Hence a clause of $\sigma$ with literals and
-plain terms has the weight $0$ if one of its literals lies in $\Lambda$, and
-$\Lambda_1 \cup \Lambda_2$ holds all eight leaves; a clause with two literals in $\Lambda$,
-at one leaf or at two, has the weight $0$; and for $L \in \Lambda$ the clauses
-whose only literal in $\Lambda$ lies at $L$ have the total weight $1$. The pairs
-of leaves that lie together in no $\Lambda_i$ are the eight pairs $\{\sy a'_1,
-\sy a'_2\}$, $\{\sy a_1, \sy a_2\}$, $\{\sy a'_1, \sy a_1\}$, $\{\sy
-a'_2, \sy a_2\}$ and their copies on the leaves $3$ and~$4$, and no three
-leaves are pairwise among them. So the clauses of $\sigma$ with literals
-have no plain term, and each has one literal or two, the two on one of
-these pairs: a cap, a cup or a wire, up to its arguments. And for every
-leaf $L$, the clauses with a literal at $L$ have the total weight $1$.
-
-\emph{Step 2 (variables).} Interpret both atoms by $\Phi_c$, for a ground
-term $c$; put $\varphi_{j_1, \tau_1}(c)$ and $\varphi_{j_3, \tau_3}(c)$
-at $\sy a'_1$ and $\sy a'_3$, and $[\sy a^-(y)]$ at $\sy a'_2$ and $\sy
-a'_4$, and take the test $Z$ of Claim~B for $\Phi_c$, with the fractions
-at $\sy a_2$ and $\sy a_4$. The accepted interactions are as in Step~1,
-with $\Lambda = \Lambda_1$, except that the capping of a clause of $\sigma$ is
-solvable only when one substitution turns its arguments at the leaves of
-$\Lambda_1$ into $c$; by Step~1 its residual is $\emptyconf$. The
-coefficient of $\tau_1$ in the weight of $\emptyconf$ is the total weight of the clauses with a literal at $\sy a'_1$ whose
-argument there unifies with $c$, as their other literal lies outside
-$\Lambda_1$; it must be $1$, the total weight of all clauses with a literal at
-$\sy a'_1$. As this holds for every ground term $c$, each of these
-arguments unifies with every ground term, so it is a variable. The same
-holds at $\sy a'_3$, $\sy a_2$ and $\sy a_4$, and, with $\Phi^c$, at the
-other four leaves.
-
-\emph{Step 3 (free weights).} In the interpretation of Step~2, let $d \ne
-c$ be a ground term and $M \ge 0$. Add $M [\sy a^-(d)]$ to the test at
-$\sy a'_2$, which keeps it a test of $\Phi_c$ (Claim~A), and $M [\sy
-a_1^-(d)]$ to $Z$, which keeps it a test of $D$, as the points of
-$\Phi_c$ at the leaf~$1$ are taken among generators, whose literals have
-the argument $c$. No clause of $\sigma$ has literals at both $\sy a'_2$
-and $\sy a_1$, so each accepted interaction uses at most one of the two
-new clauses, and the weight of $\emptyconf$ is affine in $M$. As this
-weight exceeds $T$, it is finite and takes no interval of values of
-positive length, so its slope is $0$. The slope is a sum, with positive
-factors, of the weights of the clauses of $\sigma$ with one literal at
-$\sy a'_2$ or at $\sy a_1$, and of those with two literals at $\sy a'_1$
-and $\sy a'_2$, at $\sy a_1$ and $\sy a_2$, at $\sy a'_1$ and $\sy a_1$,
-or at $\sy a'_2$ and $\sy a_2$, whose two arguments are different
-variables, as one of them can then take $d$ and the other $c$. So these
-clauses have the weight $0$. The same holds at $\sy a'_4$ and $\sy a_3$, and, with
-$\Phi^c$, at $\sy a'_1$, $\sy a_2$, $\sy a'_3$ and $\sy a_4$. So $\sigma
-= r + \sigma_\alpha + \sigma_\beta$, where $r := \lfree(\sigma)$ and
-$\sigma_\alpha$ gives the cap, its cup and the wires $w_1$ and $w_2$,
-each with one variable, weights with the leaf totals $1$ of Step~1. These
-force $\sigma_\alpha = \omega (w_1 + w_2) + \mu (\mathrm{cap} +
-\mathrm{cup})$ with $\mu = 1 - \omega$, and likewise $\sigma_\beta =
-\omega' (w_3 + w_4) + \mu' (\mathrm{cap} + \mathrm{cup})$ on the leaves
-$3$ and~$4$.
-
-\emph{Step 4 (cycles).} In the interpretation of Step~2, for $w \ge 0$,
-let
-\begin{leftdisplay}
-&z_w := [\sy a_1^-(y), \sy a_2^+(y)] + w [\sy a_1^-(d), \sy a_2^+(d)] +
-  [\sy a_3^-(y), \sy a_4^+(y)].
-\end{leftdisplay}
-It is a test of $D$. Indeed, let it meet $\varphi_{j, \tau}(c) + (l + V
-+ I) + \varphi_{j', \tau'}(c) + (l' + V' + I')$. The literal $\sy
-a_1^-$ of an instance of a clause of $z_w$ is linked to an instance of
-$[\sy a_1^+(c)]$, the one clause there with a literal; so the second
-clause of $z_w$ takes no part, the first one carries $c$, and the
-literals at the leaf $2$ that it meets carry $c$ as well, so no clause of
-$I$ takes part. An accepted interaction at the leaves $1$ and~$2$ is thus
-an instance of $[\sy a_1^+(c)]$, of the first clause of $z_w$ and of a
-clause of $V$, in a chain, of the weight $\tau$ times the weight of that
-clause; these add up to $\tau \emptyconf$, and the outcome is $(j + j')
-\emptyconf + l + l'$, which $\foc$ accepts.
-
-Let $P$ have $\varphi_{j, 1}(c)$ at $\sy a'_1$ and $\sy a'_3$ and $[\sy
-a^-(c)]$ at $\sy a'_2$ and $\sy a'_4$. Besides the clauses
-without literals, the accepted interactions of $P + \sigma + z_w$ are of
-three kinds. A path from the clause at $\sy a'_1$ to the clause at $\sy
-a'_2$ through the cap has the weight $\mu$; one through $w_1$, then $k
-\ge 0$ cups between $k + 1$ first clauses of $z_w$, then $w_2$, has the
-weight $\omega^2 \mu^k$, and the second clause of $z_w$ lies on no path,
-as a path carries $c$. These weights add up to $1$, and so do those on
-the leaves $3$ and~$4$. A cycle of $d \ge 1$ cups of $\alpha$ and $d$
-clauses of $z_w$, each of the first or of the second kind, has the weight
-$\mu^d w^k$, where $k$ counts the second kind, and its automorphisms are
-rotations, as they keep positions; counting orbits of rotations, these
-cycles have the total weight $(\mu (1 + w))^d / d$. So the weight of
-$\emptyconf$ in $z_w \circ (\sigma \circ P)$ is
-\begin{leftdisplay}
-&2 j + r(\emptyconf) + \textstyle\sum_{d \ge 1} (\mu (1 + w))^d / d +
-  \sum_{d \ge 1} \mu'^d / d,
-\end{leftdisplay}
-which exceeds $T$, so it is finite for every $w$; at $w = 0$ this gives
-$\mu < 1$ and $\mu' < 1$. If $0 < \mu < 1$, the weight is continuous and
-strictly increasing in $w$ on $[0, 1/\mu - 1)$, so it takes an interval
-of values of positive length, which is excluded. So $\mu = 0$, and
-likewise $\mu' = 0$, with the second clause of $z_w$ on the leaves $3$
-and~$4$. So $\sigma = \pi + r$.
-
-\emph{Step 5 (an isolated $\emptyconf$).} In Step~4, now with $\mu =
-\mu' = 0$, the test $z_0$ meets $\sigma \circ P$ in $2 j \emptyconf + r$,
-which $\foc$ accepts. If $\foc$ isolates $\emptyconf$, this scalar is a
-multiple of $\emptyconf$, and so is $r$. This proves~(1).
-
-(2) If $\foc$ stacks on $\Theta$, it stacks pairs, so by~(1) every
-uniform point is $\pi + r$, and by Lemma~\ref{proofs:lem:reach} $\pi + r$
-is one exactly when $\foc$ absorbs $r$. For $j_0 \in \Theta$, $j_0
-\emptyconf$ lies in $L_\Theta$, so $\foc$ accepts $(n + 1) j_0
-\emptyconf$ for every $n$, and it is not bounded; as it accepts a scalar,
-it lies in the third class exactly when it absorbs no scalar other than
-$\zs$.
-
-(3) Let $c > 0$. If $\foc$ absorbs $c \emptyconf$, then it accepts $s + c
+(2) Let $c > 0$. If $\foc$ absorbs $c \emptyconf$, then it accepts $s + c
 \emptyconf$ for each accepted $s$: for $s = \lambda \emptyconf$ this
 gives $S_\foc + c \subseteq S_\foc$; for $s \in N_\foc$, $s + c
 \emptyconf$ has a positive weight on $\emptyconf$, so it is a multiple of
@@ -2521,8 +2435,8 @@ above $2$; $\lambda + 3 \in S_\foc$ with $\lambda \ge 0$ makes $\lambda$
 an integer, so $\foc$ stacks on $\{3, 4, \dots\}$. If $S_\foc + c
 \subseteq S_\foc$ with $c > 0$, then $(2, 2 + c]$ meets $[1 + c, 2 + c]$
 in an interval of positive length that would lie in $\{3, 4, \dots\}$. In
-both cases Theorem~\ref{proofs:thm:d-uniform}(2) and~(3) leave only
-$\pi$.
+both cases the shift set lies in $[T + 1, \infty)$, so it is gapped, and
+Theorem~\ref{proofs:thm:d-uniform}(1) and~(2) leave only $\pi$.
 
 (2) The numbers $n \lambda_0$ lie in $S_\foc$, so $\Theta$ is not empty,
 and $\Theta + \Theta \subseteq \Theta$. By induction on $r$, $\foc$
@@ -2530,7 +2444,8 @@ accepts $j \emptyconf + l_1 + \dots + l_r$ for $j \in \Theta$ and $l_i
 \in L_\Theta$: the scalar $j \emptyconf + l_1 + \dots + l_{r - 1}$ is
 accepted and has a weight at least $j$ on $\emptyconf$, so it is $j'
 \emptyconf$ with $j' \in \Theta$, and $\foc$ accepts $j' \emptyconf +
-l_r$. So Theorem~\ref{proofs:thm:d-uniform}(2) and~(3) apply. Every $c \in
+l_r$. As $\Theta \subseteq [T + 1, \infty)$, it is gapped, so
+Theorem~\ref{proofs:thm:d-uniform}(1) and~(2) apply. Every $c \in
 S_\foc$ has $S_\foc + c \subseteq S_\foc$; so if $N_\foc \subseteq
 \{\zs\}$, $\foc$ absorbs $c \emptyconf$ for the $c > 0$ in $S_\foc$, and
 otherwise it absorbs only $\zs$. For the positive rational numbers,
@@ -2551,8 +2466,791 @@ with a weight at least $2$ on $\emptyconf$, so $l + 2 \emptyconf = n
 \emptyconf$ with $n \ge 2$; so $\foc$ stacks on $\{1, 2, \dots\}$. An
 absorbed $r$ gives the accepted scalar $\emptyconf + [\nil] + r$, with a
 weight at least $1$ on $[\nil]$, which is therefore $\emptyconf +
-[\nil]$; so $r = \zs$, and Theorem~\ref{proofs:thm:d-uniform}(2) leaves
-only $\pi$. \qed
+[\nil]$; so $r = \zs$, and Theorem~\ref{proofs:thm:d-uniform}(1), with the
+gapped shift set $\{1, 2, \dots\} \subseteq [1, \infty)$, leaves only
+$\pi$. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:scalar-points}.}
+(1) Fix a \tgt\ interpretation. As in the proof of
+Lemma~\ref{proofs:lem:shifted}, a scalar $c$ is a point of $D^* \tm D$
+exactly when it sends each sum $g = u + x + v + y$ to a point of $D$. The
+clauses of $g$ with literals find no partner in $c$, and the clauses
+without literals stand alone, so $c \circ g = c + \lfree(g)$; and a test
+$z$ of $D$ meets $c + \lfree(g)$ in $\lfree(z) + c + \lfree(g)$
+(Lemma~\ref{interfaces:lem-scalars}). So $c$ is a point of $D^* \tm D$
+exactly when $\foc$ accepts $c + \ell$ for every literal-free sum $\ell$
+of $D$ in this interpretation.
+
+(2) By Remark~\ref{proofs:rem:bounded-configurations}, every literal-free
+sum $\ell$ has finite weights and vanishes at every configuration $E$ with
+$M_E < \infty$. So $\foc$ accepts $c + \ell$, and~(1) applies.
+
+(3) Let $\kappa$ be a gain of $\foc$. We first find literal-free sums that
+fill an interval. Fix $s_1 \in S_\foc$ and a ground term $e$, let $0 < t_0
+\le \min(s_1, \kappa)/2$, and interpret $\alpha$ and $\beta$ by the \tgt\
+type $H$ whose points are the closure of the series $h_t := (s_1 - t)
+\emptyconf + t [\sy a^+(e)]$ for $0 < t \le t_0$. The series $[\sy
+a^-(e)]$ meets each $h_t$ in $s_1 \emptyconf$, so it is a test of $H$. A
+test $x$ of $H$ meets $h_t$ in a scalar with a positive weight on
+$\emptyconf$, hence in $\mu_x(t) \emptyconf$ with $\mu_x(t) \in S_\foc$.
+For $0 < \tau, \tau' \le t_0$, let
+\begin{leftdisplay}
+z &:= [\sy a_1^-(e)] + (\kappa/2 - \tau) \emptyconf + \tau [\sy
+  a_2^+(e)]\\
+&\qquad {} + [\sy a_3^-(e)] + (\kappa/2 - \tau') \emptyconf + \tau' [\sy
+  a_4^+(e)].
+\end{leftdisplay}
+By stability (Proposition~\ref{prop:lattice}(1)) and
+Lemma~\ref{lem:polars}, as in the proof of
+Proposition~\ref{proofs:prop:orbit-design}, $z$ is a test of $D$ as soon
+as it meets the sums $h_t + x + h_{t'} + y$ in accepted scalars, for
+tests $x$ and $y$ of $H$. By independent parts, it meets such a sum in the
+sum of its outcomes on the leaves $1$ and~$2$ and on the leaves $3$
+and~$4$. On the leaves $1$ and~$2$, the clause $[\sy a_1^-(e)]$ meets the
+clause $t [\sy a_1^+(e)]$ of $h_t$ in $t \emptyconf$, and the clauses of
+$x$ meet the clause $\tau [\sy a_2^+(e)]$ as they meet the clause $\tau [\sy
+a^+(e)]$ of $h_\tau$ (Lemma~\ref{lem:stars}), that is, in $\mu_x(\tau)
+\emptyconf - (s_1 - \tau) \emptyconf$. With the clauses without literals,
+the outcome on these leaves is $(\kappa/2 + \mu_x(\tau)) \emptyconf$, and
+on the other two it is $(\kappa/2 + \mu_y(\tau')) \emptyconf$. Their sum
+lies in $(S_\foc + S_\foc + \kappa) \emptyconf \subseteq S_\foc
+\emptyconf$, so $z$ is a test of $D$. With $x = y = [\sy a^-(e)]$, the
+literal-free sum of $z$ and $h_t + x + h_{t'} + y$ is $(\kappa + 2 s_1 -
+\theta) \emptyconf$, where $\theta := \tau + \tau' + t + t'$ takes every
+value in $(0, 4 t_0]$.
+
+(a) $\Rightarrow$ (b). Let $c \ne \zs$ be a uniform point. By~(1),
+$\foc$ accepts $c + (\kappa + 2 s_1 - \theta) \emptyconf$ for $0 < \theta
+\le 4 t_0$. This scalar has a positive weight on $\emptyconf$, so it is a
+multiple of $\emptyconf$; so $c = c_0 \emptyconf$ with $c_0 > 0$, and
+$c_0 + \kappa + 2 s_1 - \theta \in S_\foc$ for all these $\theta$. For
+every literal-free sum $\ell$, in every interpretation, $\foc$ accepts $c_0
+\emptyconf + \ell$, which has a positive weight on $\emptyconf$; so it is
+a multiple of $\emptyconf$, and so is $\ell$.
+
+(b) $\Rightarrow$ (c). Let $[a, a + \varepsilon] \subseteq S_\foc$ with
+$\varepsilon > 0$. By induction on $k \ge 1$, using $S_\foc + S_\foc +
+\kappa \subseteq S_\foc$, the interval $I_k := [k a + (k - 1) \kappa, k a
++ (k - 1) \kappa + k \varepsilon]$ lies in $S_\foc$, as $I_{k + 1} = I_k
++ [a, a + \varepsilon] + \kappa$. The interval $I_{k + 1}$ starts at most
+where $I_k$ ends once $k \varepsilon \ge a + \kappa$; so for an integer
+$k_0 \ge 2$ with $k_0 \varepsilon \ge a + \kappa$, the union of the $I_k$
+with $k \ge k_0$ is $[h, \infty)$, where $h := k_0 a + (k_0 - 1) \kappa >
+0$.
+
+(c) $\Rightarrow$ (a). Every literal-free sum is $\ell = \ell_0
+\emptyconf$, with $\ell_0 < \infty$ by
+Remark~\ref{proofs:rem:bounded-configurations}, and $\foc$ accepts $h
+\emptyconf + \ell = (h + \ell_0) \emptyconf$. By~(1), $h \emptyconf \ne
+\zs$ is a uniform point.
+
+Finally, a uniform point $c \ne \zs$ is a multiple $c_0 \emptyconf$ with
+$c_0 > 0$, as in (a) $\Rightarrow$ (b), and by~(1) a number $c_0 > 0$
+gives one exactly when $c_0 + \ell(\emptyconf) \in S_\foc$ for every
+literal-free sum $\ell$, as these are multiples of $\emptyconf$. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:ge-sw}.}
+(1) By Remark~\ref{proofs:rem:bounded-configurations}, every
+literal-free sum is $\ell = \ell_0 \emptyconf$ with $0 \le \ell_0 <
+\infty$, and $\foc$ accepts $r \emptyconf + \ell = (r + \ell_0)
+\emptyconf$. Theorem~\ref{proofs:thm:scalar-points}(1) applies.
+
+(2) The focus $\foc_\ge$ accepts only scalars with finite weights, and
+$M_{[\nil]} = 1$ and $M_E = 0$ for the other configurations $E \ne
+\emptyconf$; so~(1) gives the uniform points $r \emptyconf$ with $r \ge
+1$. Let $r < 1$, and interpret both atoms by the \tgt\ type $H_1$ whose
+points are the closure of the series $(1 - t) \emptyconf + t [\sy
+a^+(y)]$ for $0 < t \le 1$. The series $[\sy a^-(z)]$ meets each of them
+in $\emptyconf$, so it is a test. A test $x$ of $H_1$ meets the series
+with $t < 1$ in a scalar with a positive weight on $\emptyconf$, hence in
+a multiple of $\emptyconf$, so $\lfree(x)$ is a multiple of $\emptyconf$.
+The series $z_1 := [\sy a_1^-(z)] + [\sy a_3^-(z)]$ meets a sum of two
+generators and two tests $x$ and $y$, relabelled to the leaves of $D$, in
+$2 \emptyconf + \lfree(x) + \lfree(y)$, as its clauses cap the clauses $t
+[\sy a^+(y)]$ of the generators and the clauses of $x$ and $y$ with
+literals find no partner; $\foc_\ge$ accepts this scalar, so $z_1$ is a
+test of $D$. With the generators at $t = 1$ and $x = y = [\sy a^-(z)]$,
+the literal-free sum is $\zs$, and $\foc_\ge$ rejects $r \emptyconf +
+\zs$; so $r \emptyconf$ is not a uniform point. At $\foc_{\mathrm{sw}}$,
+$M_\emptyconf = 1$ and $M_E = 0$ for $E \notin \{\emptyconf, [\nil]\}$,
+so by Remark~\ref{proofs:rem:bounded-configurations} every literal-free
+sum is $\ell_1 [\nil]$ with $0 \le \ell_1 < \infty$, and $\foc_{\mathrm{sw}}$
+accepts $r [\nil] + \ell_1 [\nil]$ for $r \ge 1$.
+
+(3) Both foci accept a scalar and are not bounded, as $M_\emptyconf =
+\infty$ at $\foc_\ge$ and $M_{[\nil]} = \infty$ at $\foc_{\mathrm{sw}}$.
+An absorbed scalar $c$ makes $[\nil] + c$ accepted at $\foc_\ge$, and
+$\emptyconf + c$ at $\foc_{\mathrm{sw}}$, which forces $c = \zs$; so both
+lie in the third class, which is~(N2). For~(N1) at $\foc_\ge$, the proof
+of Proposition~\ref{proofs:prop:q-plus} applies word for word: it uses
+only that the focus accepts $[\nil]$ but no scalar $[\nil] + s$ with $s
+\ne \zs$, and no other scalar each of whose configurations has a $\nil$,
+and that among the $\lambda \emptyconf$ with $\frac12 < \lambda \le 1$ it
+accepts only $\emptyconf$; $\foc_\ge$ has these properties. At
+$\foc_{\mathrm{sw}}$, Theorem~\ref{proofs:thm:wire-gapped} applies with $T
+= 0$ and $s_0 = \emptyconf$, as $\emptyconf$ is the only accepted scalar
+with a positive weight on $\emptyconf$, and $\foc_{\mathrm{sw}}$ is not
+absorbing. For~(N3), both foci reject $s_\infty$, and by
+Proposition~\ref{proofs:prop:products}(1) it suffices that $D(A, A)$ is
+not degenerate for some $A$. At $\foc_\ge$, take $A = H_1$, with the test
+$z_1$ of~(2). At $\foc_{\mathrm{sw}}$, let $H'$ be the \tgt\ type whose
+points are the closure of the series $(1 - t) [\nil] + t [\sy a^+(y),
+\nil]$ for $0 < t \le 1$, which $[\sy a^-(z)]$ meets in $[\nil]$. A test
+of $H'$ meets those with $t < 1$ in a scalar with a positive weight on
+$[\nil]$, hence in a multiple of $[\nil]$, so its literal-free part is a
+multiple of $[\nil]$; and $z_1$ meets a sum of two generators and two
+tests $x$ and $y$ in $2 [\nil] + \lfree(x) + \lfree(y)$, which
+$\foc_{\mathrm{sw}}$ accepts. So $D(H', H')$ has a point and a test. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:register-design}.}
+As $s^*$ stands alone, $\foc$ rejects $\zs$, the sum with all $X_k = 0$.
+Fix $s_0 \in S_\foc$, so that $s_0 > 0$, let $\mu := s_0 + \kappa$, and
+fix a ground term $t$ and five distinct ground terms $t_0, \dots, t_4$,
+the states. Let
+\begin{leftdisplay}
+&Q := \textstyle\sum_E s^*(E) \, [\sy a^+(t), E], \qquad u_1 := \mu
+  \emptyconf + s_0 [\sy a^+(t)],
+\end{leftdisplay}
+and $A := \ival{\cl(G)}{\cl(G)}$ with $G := \{Q, u_1\}$. Call a clause
+with literals \emph{visible} when one substitution turns the arguments of
+all its literals into $t$.
+
+\emph{Step 1 (the tests of $A$).} Let $x$ have negative literals on $\sy
+a$. By Lemmas~\ref{lem:stars} and~\ref{interfaces:lem-scalars},
+\begin{leftdisplay}
+x \circ u_1 &= \mu \emptyconf + \lfree(x) + \textstyle\sum_E x(E) \,
+  s_0^{k_E} \, [p_E],\\
+x \circ Q &= \lfree(x) + \textstyle\sum_E x(E) \, [p_E] \, (s^*)^{k_E},
+\end{leftdisplay}
+over the visible clauses $E$ of $x$, where $k_E$ is the number of
+literals of $E$, $[p_E]$ the configuration of its plain terms under the
+substitution, and $(s^*)^k$ the product of $k$ copies of $s^*$, as each
+literal of $E$ is capped by its own instance of a clause $[\sy a^+(t),
+E']$. Let $x$ be a test. As $x \circ u_1$ has a weight at least $\mu > 0$
+on $\emptyconf$, it is a multiple of $\emptyconf$: $\lfree(x) = l
+\emptyconf$ for a number $l \ge 0$, and $[p_E] = \emptyconf$ for each
+visible $E$ with $x(E) > 0$. So $x \circ Q = l \emptyconf + \sum_{k \ge 1}
+X_k (s^*)^k$, where $X_k$ is the total weight of the visible clauses with
+$k$ literals, a finite number. The configurations of $s^*$ are not empty,
+so each $(s^*)^k$ is a scalar other than $\zs$ with the weight $0$ on
+$\emptyconf$. If $l > 0$, $x \circ Q$ is a multiple of $\emptyconf$, so
+every $X_k$ is $0$. If $l = 0$, $X_1 = 1$ and $X_k = 0$ for $k \ge 2$, as
+$s^*$ stands alone. So every test of $A$ is of one of two kinds:
+\begin{itemize}
+\item[(S)] $\lfree(x) = \zs$, and the visible clauses of $x$ with a
+  positive weight have one literal and no plain term, and their weights
+  add up to $1$;
+\item[(N)] $\lfree(x) = l \emptyconf$ with $l > 0$, and no visible clause
+  of $x$ has a positive weight.
+\end{itemize}
+A series of kind~(S) meets $Q$ and $u_1$ in $s^*$ and $(2 s_0 + \kappa)
+\emptyconf$, and one of kind~(N) in $l \emptyconf$ and $(l + \mu)
+\emptyconf$; so the tests are the series of kind~(S) and those of
+kind~(N) with $l, l + \mu \in S_\foc$. For $\lambda \in S_\foc$, the
+scalar $\lambda \emptyconf$ is a test of kind~(N), as $\lambda + s_0 +
+\kappa \in S_\foc$.
+
+\emph{Step 2 (the leaves $1$ and~$2$).} Let $z := K + s_0 K' + s_0 K'' +
+J$, where
+\begin{leftdisplay}
+K &:= [\sy a_1^-(t), \sy a_2^+(t), \sy a_3^-(t_0), \sy a_4^+(t_1)],\\
+K' &:= [\sy a_2^+(t), \sy a_3^-(t_0), \sy a_4^+(t_4)], \qquad K'' :=
+  [\sy a_2^+(t), \sy a_3^-(t_2), \sy a_4^+(t_3)],\\
+J &:= [\sy a_3^-(t_0), \sy a_4^+(t_2)] + [\sy a_3^-(t_2), \sy
+  a_4^+(t_2)] + \kappa [\sy a_3^-(t_2), \sy a_4^+(t_3)]\\
+&\qquad {} + [\sy a_3^-(t_3), \sy a_4^+(t_3)] + [\sy a_3^-(t_4), \sy
+  a_4^+(t_3)].
+\end{leftdisplay}
+For $g \in G$ and a test $x$ of $A$, relabelled to the leaves $1$
+and~$2$, let $z_{g, x} := (z + g + x)_{\{\sy a_1, \sy a_2\}}$. In an
+accepted interaction, each literal of an instance of a clause of $x$ is
+linked to an instance of $K$, $K'$ or $K''$, whose literal there has the
+argument $t$; so the clause is visible, and by Step~1 it has one literal
+and no plain term. So, with $[\sy a_3^-(t_0), \sy a_4^+(t_1)] \, s^*$
+standing for $\sum_E s^*(E) \, [\sy a_3^-(t_0), \sy a_4^+(t_1), E]$, for
+$x$ of kind~(S)
+\begin{leftdisplay}
+z_{Q, x} &= J + [\sy a_3^-(t_0), \sy a_4^+(t_1)] \, s^* + s_0 [\sy
+  a_3^-(t_0), \sy a_4^+(t_4)] + s_0 [\sy a_3^-(t_2), \sy a_4^+(t_3)],\\
+z_{u_1, x} &= J + \mu \emptyconf + s_0 [\sy a_3^-(t_0), \sy a_4^+(t_1)] +
+  s_0 [\sy a_3^-(t_0), \sy a_4^+(t_4)]\\
+&\qquad {} + s_0 [\sy a_3^-(t_2), \sy a_4^+(t_3)],
+\end{leftdisplay}
+and for $x$ of kind~(N), whose visible clauses take no part, $z_{g, x} = J
++ \lfree(g) + l \emptyconf$, with $\lfree(Q) = \zs$ and $\lfree(u_1) = \mu
+\emptyconf$.
+
+\emph{Step 3 (the orbit).} Let $O$ be the least set of points of $\{\sy
+a\}$ that contains $v := [\sy a^+(t_0)]$ and, with each point $e$, the
+points $z_{g, x} \circ e$ for $g \in G$ and the tests $x$ of $A$, with the
+leaves $3$ and~$4$ relabelled to $\sy a$; let $B :=
+\ival{\cl(O)}{\cl(O)}$. Each clause of $z_{g, x}$ with literals has one
+literal at each of the two leaves, with a ground argument, so against a
+point whose clauses with literals have one literal each it is capped by
+the clauses with the same argument (Lemma~\ref{lem:stars}). So
+\begin{leftdisplay}
+z_{Q, x} \circ v &= N := [\sy a^+(t_2)] + [\sy a^+(t_1)] \, s^* + s_0 [\sy
+  a^+(t_4)],\\
+z_{u_1, x} \circ v &= M := [\sy a^+(t_2)] + s_0 [\sy a^+(t_1)] + s_0 [\sy
+  a^+(t_4)] + \mu \emptyconf,
+\end{leftdisplay}
+for $x$ of kind~(S), and $z_{g, x} \circ v = C_m := [\sy a^+(t_2)] + m
+\emptyconf$ with $m \in \{l, l + \mu\} \subseteq S_\foc$ for $x$ of
+kind~(N). Let $e$ be $[\sy a^+(t_2)] + \rho_4 [\sy a^+(t_4)] + \rho_3 [\sy
+a^+(t_3)] + L \emptyconf$ plus clauses whose only literal is $\sy
+a^+(t_1)$, as $N$, $M$ and $C_m$ are, and let $\Phi(e) := \rho_3 + \rho_4
++ L$. Only the clauses of $z_{g, x}$ with $\sy a_3^-(t_2)$, $\sy
+a_3^-(t_3)$ and $\sy a_3^-(t_4)$ find partners, and
+\begin{leftdisplay}
+&z_{g, x} \circ e = [\sy a^+(t_2)] + \rho_3' [\sy a^+(t_3)] + L'
+  \emptyconf, \qquad \rho_3' + L' = \Phi(e) + \kappa + \iota,
+\end{leftdisplay}
+where $\iota$ is $s_0$ for $z_{Q, x}$ and $s_0 + \mu$ for $z_{u_1, x}$
+with $x$ of kind~(S), and $m$ for $x$ of kind~(N). In each case $\iota \in
+S_\foc$, so $\Phi(e) \in S_\foc$ gives $\rho_3' + L' \in S_\foc$. As
+$\Phi(N) = s_0$, $\Phi(M) = s_0 + \mu$ and $\Phi(C_m) = m$ lie in
+$S_\foc$, the set $O$ consists of $v$, $N$, $M$, the $C_m$, and points
+$[\sy a^+(t_2)] + \rho_3 [\sy a^+(t_3)] + L \emptyconf$ with $\rho_3 + L
+\in S_\foc$.
+
+\emph{Step 4 (a test of $B$).} The series $y := s_0 [\sy a^-(t_0)] + [\sy
+a^-(t_1)] + [\sy a^-(t_3)]$ has clauses with one literal each, and the
+clauses $[\sy a^+(t_2)]$ and those with $\sy a^+(t_4)$ find no partner in
+it. So it meets $v$, $N$, $M$, $C_m$ and the last points in $s_0
+\emptyconf$, $s^*$, $(2 s_0 + \kappa) \emptyconf$, $m \emptyconf$ and
+$(\rho_3 + L) \emptyconf$, which $\foc$ accepts; so $y$ is a test of $B$.
+
+\emph{Step 5 (the outcomes).} By stability
+(Proposition~\ref{prop:lattice}(1)) and Lemma~\ref{lem:polars}, as in the
+proof of Proposition~\ref{proofs:prop:orbit-design}, the tests of $D$ are the
+series that meet the sums $g + x + e + y'$ in accepted scalars, for $g \in
+G$, tests $x$ of $A$, $e \in O$ and tests $y'$ of $B$; and staging gives
+$z \circ (g + x + e + y') = y' \circ (z_{g, x} \circ e)$, which $\foc$
+accepts, as $z_{g, x} \circ e$ lies in $O$. So $z$ is a test of $D$. It
+meets $Q + [\sy a^-(t)] + v + y$ in $y \circ N = s^*$, as $[\sy a^-(t)]$
+is a test of kind~(S), and $Q + \lambda \emptyconf + v + y$, for $\lambda
+\in S_\foc$, in $y \circ C_\lambda = \lambda \emptyconf$. If $N_\foc =
+\{s^*\}$, the accepted scalars are these, as $\foc$ isolates
+$\emptyconf$, and every outcome of $D$ is accepted; so, by
+Lemma~\ref{proofs:lem:shifted}, $\pi + r$ is a uniform point exactly when
+$\foc$ absorbs $r$, as in the proof of Lemma~\ref{proofs:lem:reach}. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:gain}.}
+As $S_\foc$ is not empty and $S_\foc + S_\foc + \kappa \subseteq
+S_\foc$, $\foc$ accepts $\lambda \emptyconf$ for arbitrarily large
+$\lambda$, so it is not bounded. If it absorbs $r$, then $\lambda
+\emptyconf + r$ is accepted for $\lambda \in S_\foc$, so $r = c
+\emptyconf$ for a number $c \ge 0$, as $\foc$ isolates $\emptyconf$; and
+$s^* + c \emptyconf$ is accepted, which for $c > 0$ has a positive weight
+on $\emptyconf$ without being a multiple of $\emptyconf$. So $c = 0$, and
+$\foc$ lies in the third class.
+
+(1) By Lemma~\ref{proofs:lem:shape}(2), a uniform point of $D^* \tm D$ is
+$c \emptyconf + \lambda$ for a number $c \ge 0$ and a mix net $\lambda$,
+and $\pi$ is the only mix net of $D^* \tm D$ (the proof of
+Theorem~\ref{proofs:thm:d-uniform}). By
+Proposition~\ref{proofs:prop:register-design}, $s^*$ is an outcome of $D$,
+so by Lemma~\ref{proofs:lem:shifted} $\foc$ accepts $s^* + c \emptyconf$,
+and $c = 0$ as above. And $\pi$ is a uniform point
+(Lemma~\ref{lem:nets-uniform}).
+
+(2) If $\pi$ is the only uniform point, no scalar is one, which
+gives~(N4). If $S_\foc$ includes a half-line $[h, \infty)$, with $h > 0$,
+then $M_E < \infty$ for every configuration $E \ne \emptyconf$ without
+literals, as the accepted scalars with a positive weight on $\emptyconf$
+are multiples of $\emptyconf$ and the others form the finite set $N_\foc$
+of scalars with finite weights. By
+Remark~\ref{proofs:rem:bounded-configurations} every literal-free sum is
+then a multiple of $\emptyconf$, and by
+Theorem~\ref{proofs:thm:scalar-points}(3) the scalar $h \emptyconf \ne
+\zs$ is a uniform point, against~(N4). If $S_\foc$ includes an interval
+of positive length, it includes a half-line, by the proof of
+Theorem~\ref{proofs:thm:scalar-points}(3), (b) $\Rightarrow$ (c). And if
+it includes no interval, (1) applies.
+
+For $\foc^\theta$, $S_{\foc^\theta} = \theta + \{0, 1, 2, \dots\}$, and
+$S + S + \kappa \subseteq S$ holds exactly when $\theta + \kappa$ is an
+integer; $N_{\foc^\theta} = \{[\nil]\}$, so $[\nil]$ stands alone, and
+$S_{\foc^\theta}$ includes no interval. \qed
+
+\subsubsection{The proofs of Section~\ref{sec:every-formula}}\label{proofs:app-every-formula}
+
+Fix a unit-free formula $G$ and an interpretation by \tgt\ types. As in
+Appendix~\ref{proofs:app-linkings}, a \emph{test of a leaf} $\ell$ of $G$
+is a test of the type of its atom $\alpha$ if $\ell$ is a leaf $\alpha$,
+and a point of that type if $\ell$ is a leaf $\alpha^*$, relabelled to $\sy
+a_\ell$; the tests of $H_1 \tp H_2$ are the series that meet every sum of a
+point of $H_1$ and a point of $H_2$ in an accepted scalar, and the sum of a
+test of $H_1$ and a test of $H_2$ is a test of $H_1 \tm H_2$
+(Theorem~\ref{thm:interval-formulas}(1)). A test $x$ meets a scalar $s$,
+read as a point, in $s + \lfree(x)$.
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:registers}.} Write $L' :=
+L_{\Theta'}$, and fix numbers $j_0 > 0$ and $\rho$ in $\Theta'$. As $\foc$
+stacks on $\Theta'$, $L' + L' \subseteq L'$, and $L'$ holds $\zs$ and the
+$j \emptyconf$ for $j \in \Theta'$. The generators of $A_{\Theta'}$ are
+$[\sy a^+(t_0)]$, the $j \emptyconf$ and the $[\sy a^+(t_2)] + p'^{\, \sy
+a^+(t_1)}$, for $j \in \Theta'$ and admissible profiles $p'$.
+
+\emph{Step 1 (the tests $j \emptyconf$).} Let $\Theta'$ be firm, or let a
+subformula $H$ contain no par. Then $j \emptyconf$ is a test of $H$ for
+every $j \in \Theta'$, so that $\lfree(g) \in L'$ for every point $g$ of
+$H$, as $j \emptyconf$ meets $g$ in $\lfree(g) + j \emptyconf$. For a
+leaf, $j \emptyconf$ is a point of $A_{\Theta'}$, and it meets the
+generators in $j \emptyconf$, $(j + j') \emptyconf$ and $p'(0) + j
+\emptyconf$, so it is a test as well. For $H = H_1 \tp H_2$, it meets the
+sum of points $g_1$ and $g_2$ of $H_1$ and $H_2$ in $\lfree(g_1) +
+\lfree(g_2) + j \emptyconf$, which is accepted, as $\lfree(g_i) \in L'$.
+For $H = H_1 \tm H_2$, the sums $(j_1 + j_2) \emptyconf$ of tests $j_1
+\emptyconf$ and $j_2 \emptyconf$ of the premises are tests, so a point
+$g$ of $H$ has $\lfree(g) \in L_{\Theta' + \Theta'} = L'$, as $\Theta'$
+is firm; then $j \emptyconf$ meets $g$ in an accepted scalar.
+
+\emph{Step 2 (readings).} A \emph{register} of a formula $K$ is a pair
+$(c, \ell)$ of a series $c$ on the leaves of $K$ with $\lfree(c) = \zs$
+and a nonempty list $\ell$ of ground literals at the leaves of $K$, such
+that $r(p) := c + p^\ell$ is a test of $K$ for every admissible profile
+$p$. Let $\Gamma$ be a sequent, $\lambda$ a series on its leaves, $K$ a
+formula of $\Gamma$ and $\sigma$ a scalar with finite weights. We say that
+$(\Gamma, \lambda)$ \emph{reads} $\sigma$ at $K$ when there are tests
+$\gamma_J$ of the other formulas $J$ of $\Gamma$, with $\lfree(\gamma_J) =
+\zs$, and a register $(c, \ell)$ of $K$ with $r(p) \circ \eta = p(1) +
+\sigma$ for every admissible $p$, where the \emph{reading point} $\eta$ is
+the execution of $\lambda + \sum_J \gamma_J$ on the leaves of $\Gamma$
+outside $K$.
+
+\emph{Step 3 (one atom).} The series $y := j_0 [\sy a^-(t_0)] + [\sy
+a^-(t_1)]$ meets the generators in $j_0 \emptyconf$, $j \emptyconf$ and
+$p'(1)$, by Lemma~\ref{lem:stars}, as each literal $\sy a^+(t_1)$ is
+capped by its own instance of $[\sy a^-(t_1)]$; so it is a test. The
+series $r(p) := \rho [\sy a^-(t_2)] + p^{\sy a^-(t_0)}$ meets them in
+$p(1)$, in $p(0) + j \emptyconf$ and in $\rho \emptyconf + p(0) + p'(0)$,
+as the clauses with $\sy a^-(t_0)$ or $\sy a^+(t_1)$ find no partner in
+the last one; these scalars are accepted, the last because $p(0) + p'(0)
+\in L'$. So $(\rho [\sy a^-(t_2)], (\sy a^-(t_0)))$ is a register of a
+leaf $\alpha$, and $([\sy a^+(t_2)], (\sy a^+(t_1)))$ is a register of a
+leaf $\alpha^*$, as its series $r(p)$ are generators; the first meets the
+point $[\sy a^+(t_0)]$, and the second the test $y$, in $p(1)$.
+
+\emph{Step 4 (any profile).} Let $(c, \ell)$ be a register of $K$, and
+let $r(p) \circ \eta = p(1) + \sigma$ for every admissible $p$, with
+$\sigma$ of finite weights. Then the execution of $c + p^\ell + \eta$ on
+the leaves of $K$ is $p(1) + \sigma$ for every profile $p$ whose payloads
+$E$ are configurations without literals at the leaves of $K$, where $p(1)
+:= \sum_{k, E} p_k(E) \, E$; the payloads may have literals elsewhere.
+Indeed, the profile $j_0 \emptyconf$, with $k = 0$, is admissible, and
+gives $c \circ \eta + j_0 \emptyconf = j_0 \emptyconf + \sigma$, so $c
+\circ \eta = \sigma$, as $\sigma$ has finite weights. For $k \ge 1$ and
+$\varphi \in \{j_0, 2 j_0\}$, the profile $\varphi s^k \emptyconf$ is
+admissible, and $r(p) \circ \eta = \sigma + \sum_{d \ge 1} \varphi^d
+\Delta_d$, where $\varphi^d \Delta_d$ collects the classes with $d$
+instances of the clause $\varphi [\ell^k]$; so $\sum_{d \ge 1} \varphi^{d
+- 1} \Delta_d = \emptyconf$ for both values, whence $\Delta_d = \zs$ for
+$d \ge 2$ and $\Delta_1 = \emptyconf$. For a finite set $\Lambda$ of
+exponents $k \ge 1$, the profile $\sum_{k \in \Lambda} j_0 s^k \emptyconf$
+is admissible, with the value $|\Lambda| j_0 \emptyconf$; so no class has
+instances of two of these clauses. A payload changes no link, equation or
+automorphism on the leaves of $K$, as the literals of $\ell$ are ground;
+so no class has two payload instances, the classes with one instance of
+$p_k(E) [E, \ell^k]$ add up to $p_k(E) \, E$, the clauses with $k = 0$
+stand alone, and the execution is $\sigma + p(1)$.
+
+\emph{Step 5 (the rules).} Fix $j \in \Theta'$. We show, by induction on a
+proof of a sequent $\Gamma$ with $m$ mix rules, with $\lambda$ the sum of
+its axiom wires, that $(\Gamma, \lambda)$ reads $m j \emptyconf$ at each
+of its formulas.
+
+\emph{Axiom} $\alpha^*_i, \alpha_{i'}$, with $\lambda = [\sy
+a_{i'}^+(y), \sy a_i^-(y)]$. At $\alpha_{i'}$, test $\alpha^*_i$ by $[\sy
+a_i^+(t_0)]$: the reading point is $[\sy a_{i'}^+(t_0)]$, and Step~3
+applies. At $\alpha^*_i$, test $\alpha_{i'}$ by the series $y$ of Step~3
+at the leaf $i'$: the reading point is $y$ at the leaf $i$.
+
+\emph{Par}, from $\Gamma, G, H$ to $\Gamma, G \tm H$. At a formula of
+$\Gamma$, test $G \tm H$ by $\gamma_G + \gamma_H$; the reading point does
+not change. At $G \tm H$, take the register $(c + \gamma_H, \ell)$, with
+$\gamma_H$ from the reading at $G$: $r(p) + \gamma_H$ is a test of $G \tm
+H$, and by staging it meets the new reading point as $r(p)$ meets the old
+one.
+
+\emph{Tensor}, from $\Gamma_1, G$ and $\Gamma_2, H$, which read
+$\sigma_1$ and $\sigma_2$, to $\Gamma_1, \Gamma_2, G \tp H$, with $\lambda
+= \lambda_1 + \lambda_2$. Here $G$ and $H$ contain no par if $\Theta'$ is
+not firm, so Step~1 applies to them. For a series $e$ and a list
+$\ell_2$, let $\ell_2 \cdot e$ add to each clause of $e$ one copy of
+$\ell_2$ for each of its literals; for series $e$ and $g$, let the
+\emph{link profile} of $e \circ g$ be $\sum_\Gamma \frac{w(\Gamma)}{|\Aut
+\Gamma|} s^{k_\Gamma} \res(\Gamma)$, over the classes $\Gamma$ of $e + g$,
+with $k_\Gamma$ links.
+\begin{itemize}
+\item[(a)] At $G \tp H$. Let $(c_1, \ell_1)$ and $(c_2, \ell_2)$ be the
+  registers at $G$ and $H$, with the reading points $g_0$ and $h_0$, and
+  take the register $(c_2 + \ell_2 \cdot c_1, \ell_1 \ell_2^{|\ell_1|})$,
+  where $\ell_1 \ell_2^{|\ell_1|}$ is $\ell_1$ followed by $|\ell_1|$
+  copies of $\ell_2$; then $r(p) = c_2 + \ell_2 \cdot r_1(p)$. Let $g$
+  and $h$ be points of $G$ and $H$. Executing $r(p) + g$ on the leaves of
+  $G$ first, the ground copies of $\ell_2$ ride along, and each class
+  carries one copy for each of its links, so this execution is
+  $r_2(\Psi)$, where $\Psi$ is the link profile of $r_1(p) \circ g$. Its
+  values are $\Psi(1) = r_1(p) \circ g$, which is accepted, and $\Psi(0) =
+  p(0) + \lfree(g) \in L'$; so $\Psi$ is admissible, and $r(p)$ meets $g
+  + h$ in $r_2(\Psi) \circ h$, an accepted scalar: $r(p)$ is a test of $G
+  \tp H$. The reading point is $g_0 + h_0$, and by Step~4 $r(p)$ meets it
+  in $\Psi_0(1) + \sigma_2 = p(1) + \sigma_1 + \sigma_2$, where $\Psi_0$
+  is the link profile of $r_1(p) \circ g_0$.
+\item[(b)] At a formula $K$ of $\Gamma_1$. Keep the register and the tests
+  of the reading at $K$, take the tests of the reading at $H$ for the
+  formulas of $\Gamma_2$, and test $G \tp H$ by $\gamma := c_2 + \ell_2
+  \cdot \gamma_G$. As in~(a), $\gamma$ meets $g + h$ in $r_2(\Psi_g) \circ
+  h$, where $\Psi_g$ is the link profile of $\gamma_G \circ g$, which is
+  admissible; so $\gamma$ is a test. Now $\ell_2 \cdot \gamma_G =
+  p_G^{\ell_2}$ for the profile $p_G := \sum_E \gamma_G(E) \, s^{k_E} E$,
+  whose payloads are the clauses $E$ of $\gamma_G$, with $k_E$ literals,
+  all at the leaves of $G$. So, by Step~4, executing on the leaves of
+  $\Gamma_2$ and $H$ first gives $\gamma_G + \sigma_2$, and the new
+  reading point is the old one plus $\sigma_2$. At a formula of $\Gamma_2$
+  the same holds, with the two premises exchanged.
+\end{itemize}
+
+\emph{Mix}, from $\Gamma_1$ and $\Gamma_2$, which read $\sigma_1$ and
+$\sigma_2$, to $\Gamma_1, \Gamma_2$. At a formula of $\Gamma_1$, keep its
+reading, choose a formula $K'$ of $\Gamma_2$ with the register $(c',
+\ell')$ and the reading point $\eta'$, take the tests of the reading at
+$K'$, and test $K'$ by $r'(j s \emptyconf) = c' + j [\ell']$, whose
+literal-free part is $\zs$; the profile $j s \emptyconf$ is admissible.
+The leaves of $\Gamma_2$ execute to $r'(j s \emptyconf) \circ \eta' = j
+\emptyconf + \sigma_2$, a scalar, so the new reading point is the old one
+plus $j \emptyconf + \sigma_2$.
+
+So, by induction, $\sigma = m j \emptyconf$. At the end the sequent is $G$
+alone, and its reading point is $\lambda$. For an accepted scalar $f$, the
+profile $p := \sum_E f(E) \, s E$ is admissible, and the test $r(p)$
+meets $\lambda$ in $f + m j \emptyconf$. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:shape}.}
+We prove case~(1) and then list the changes for case~(2). Let $\Theta$ be
+a gapped shift set on which $\foc$ stacks, $L := L_\Theta$, and $K_\Theta$
+the set of the scalars $s$ with $\foc(s + l)$ for every $l \in L$. Then
+$K_\Theta \subseteq L$, as $L$ holds the $j \emptyconf$ for $j \in
+\Theta$, and $K_\Theta + K_\Theta \subseteq K_\Theta$, as $L + L
+\subseteq L$. Call a test $x$ of a \tgt\ type \emph{shiftable} when $x +
+l$ is a test for every $l \in L$, that is, when $x$ meets every point in a
+scalar of $K_\Theta$. If the type is generated by a set of points, it
+suffices to check this against them. Fix $j_0 \in \Theta$; it is at least
+$1$. Let $u$ be a uniform point.
+
+\emph{Step 0 (sums of tests of the leaves).} If $x_\ell$ is a shiftable
+test of each leaf $\ell$, then $\sum_\ell x_\ell$ is a shiftable test of
+$G$. By induction on subformulas: at a par, $(x_1 + l) + x_2$ is a sum of
+tests of the premises; at a tensor, $x_1 + x_2$ meets a sum $g_1 + g_2$
+of points in $x_1 \circ g_1 + x_2 \circ g_2 \in K_\Theta + K_\Theta
+\subseteq K_\Theta$, by independent parts. So such a sum meets $u$ in a
+scalar of $K_\Theta \subseteq L$, whose weights, at each configuration
+without literals, are finite and take no interval of values of positive
+length, as $\Theta$ is gapped.
+
+\emph{Fractional types.} For $j \in \Theta$, $0 < \tau \le 1$ and a term
+$s$, let $\varphi_{j, \tau}(s) := (j - \tau) \emptyconf + \tau [\sy
+a^+(s)]$ and $\varphi'_{j, \tau}(s) := (j - \tau) \emptyconf + \tau [\sy
+a^-(s)]$; let $\Phi_s$ be the \tgt\ type whose points are the closure of
+the $\varphi_{j, \tau}(s)$, and $\Phi^s$ the one whose tests are the
+closure of the $\varphi'_{j, \tau}(s)$. The tests of $\Phi_y$, for a
+variable $y$, are the series $l + V$, where $l \in L$ and $V$ is a sum of
+clauses with one literal and no plain term, with weights that add up to
+$1$; the tests of $\Phi_c$, for a ground term $c$, are the series $l + V
++ I$, where the arguments in $V$ unify with $c$ and $I$ is a sum of
+clauses with literals whose arguments no one substitution turns into $c$.
+Indeed, a test $x$ meets $\varphi_{j, \tau}(y)$ in $(j - \tau) \emptyconf
++ \lfree(x) + \sum_C x(C) \, \tau^{k_C} \bar C$, over its clauses $C$
+with $k_C \ge 1$ literals, $\bar C$ the configuration of their plain terms
+(Lemma~\ref{lem:stars}); this scalar plus $j' \emptyconf$, for $j' \in
+\Theta$, is the outcome on $\varphi_{j + j', \tau}(y)$, so it lies in
+$L$. As a power series in $\tau$, with nonnegative coefficients apart
+from $-\tau$ on $\emptyconf$, finite at $\tau = 1$, each of its weights is
+continuous, hence constant; this leaves the clauses with one literal, no
+plain term and the total weight $1$, and then $\lfree(x) \in L$. With $c$,
+only the clauses whose capping by $[\sy a^+(c)]$ is solvable take part,
+and the coefficient of $\tau$ on $\emptyconf$, which must be $1$, is the
+weight of those of $V$. Conversely these series meet $\varphi_{j,
+\tau}(s)$ in $j \emptyconf + l$. So the tests are shiftable, and so are
+the points $\varphi_{j, \tau}(s)$, which meet every test in some $j
+\emptyconf + l \in K_\Theta$. The points of $\Phi^y$ and $\Phi^c$ are the
+mirror images, with the same properties.
+
+\emph{Step 1 (shapes).} Interpret each atom $\alpha$ by $\Phi_y$ or by
+$\Phi^y$. For $\Phi_y$, put $\varphi_{j_0, \tau_\ell}(y)$ at each leaf
+$\alpha^*$ and $[\sy a^-(y)]$ at each leaf $\alpha$; for $\Phi^y$, put
+$\varphi'_{j_0, \tau_\ell}(y)$ at each leaf $\alpha$ and $[\sy a^+(y)]$ at
+each leaf $\alpha^*$. Let $\Lambda$ be the set of the leaves with a
+fraction. By Step~0 the sum $x$ of these tests meets $u$ in a scalar of
+$L$, and by Lemma~\ref{lem:stars}, as each clause of $x$ with a literal
+has one literal, with a variable, at its own leaf,
+\begin{leftdisplay}
+&x \circ u = \lfree(u) + \textstyle\sum_{\ell \in \Lambda} (j_0 -
+  \tau_\ell) \emptyconf + \sum_C u(C) \prod_{\ell \in \Lambda}
+  \tau_\ell^{k_\ell(C)} \, \bar C,
+\end{leftdisplay}
+over the clauses $C$ of $u$ with literals, where $k_\ell(C)$ counts the
+literals of $C$ at $\ell$. Each weight is a power series in the
+$\tau_\ell$, finite at $\tau_\ell = 1$, so continuous on $(0, 1]^\Lambda$,
+hence constant. So a clause with plain terms and a literal in $\Lambda$
+has the weight $0$; a clause with two literals in $\Lambda$, at one leaf or
+at two, has the weight $0$; and for $\ell \in \Lambda$ the clauses whose
+only literal in $\Lambda$ lies at $\ell$ have the total weight $1$. Every
+leaf lies in some $\Lambda$, and two leaves lie in a common $\Lambda$
+unless one is a leaf $\alpha$ and the other a leaf $\alpha^*$ of one atom
+$\alpha$. So the clauses of $u$ with literals have no plain term, and each
+has one literal or two, the two at a leaf $\alpha$ and a leaf $\alpha^*$
+of one atom; and at each leaf, the clauses with a literal there have the
+total weight $1$.
+
+\emph{Step 2 (variables).} Interpret every atom by $\Phi_c$, for a ground
+term $c$, with $\varphi_{j_0, \tau_\ell}(c)$ at the leaves $\alpha^*$ and
+$[\sy a^-(y)]$ at the leaves $\alpha$. A clause of $u$ then has a solvable
+capping exactly when its argument at a leaf $\alpha^*$, if it has one,
+unifies with $c$; the coefficient of $\tau_\ell$ on $\emptyconf$ is the
+weight of the clauses whose argument at $\ell$ unifies with $c$, and it
+is $1$, the weight of all clauses with a literal at $\ell$. As this holds
+for every ground term $c$, the arguments at the leaves $\alpha^*$ are
+variables; with $\Phi^c$, so are those at the leaves $\alpha$.
+
+\emph{Step 3 (free weights).} In the interpretation of Step~2, let $d \ne
+c$ be a ground term, $W \ge 0$, and $\ell_0$ a leaf $\alpha$, and put $[\sy
+a^-(y)] + W [\sy a^-(d)]$ at $\ell_0$, a test of $\Phi_c$. A single
+literal at $\ell_0$ meets the new clause, and so does a pair with two
+different variables, whose literal at its leaf $\alpha^*$ takes $c$; a
+pair with one variable does not, as that variable takes $c$. So the
+weight of $\emptyconf$ in $x \circ u$ is affine in $W$, with the slope
+$\sum u(C)$ over the single literals at $\ell_0$ plus $\sum u(C)
+\tau_{\ell'}$ over the pairs with two variables at $\ell_0$ and a leaf
+$\ell'$; the slope is $0$, so these clauses have the weight $0$. With
+$\Phi^c$ and $[\sy a^+(y)] + W [\sy a^+(d)]$ at a leaf $\alpha^*$, the
+single literals there have the weight $0$ as well. So
+\begin{leftdisplay}
+&u = \lfree(u) + \textstyle\sum_\alpha \sum_{i, j} \omega^\alpha_{ij} \,
+  [\sy a_i^+(y), \sy a_j^-(y)],
+\end{leftdisplay}
+over the leaves $i$ of $\alpha$ and $j$ of $\alpha^*$, where each matrix
+$\omega^\alpha$ has nonnegative entries and all its row and column sums
+equal to $1$.
+
+\emph{Step 4 (cycles).} For each atom $\alpha$ choose ground terms
+$c_\alpha$ and $e_{ij}$, for its leaves $i$ and $j$ as above, all
+distinct, and let
+\begin{leftdisplay}
+&\Delta_i := \textstyle\sum_{j < j'} [\sy a^-(e_{ij}), \sy
+  a^-(e_{ij'})], \qquad \Delta'_j := \sum_{i < i'} [\sy a^+(e_{ij}), \sy
+  a^+(e_{i'j})].
+\end{leftdisplay}
+Let $C_\alpha$ be the \tgt\ type whose points are the closure of the
+series $j_0 [\sy a^+(c_\alpha)] + l + w \Delta'_j$, for the leaves $j$,
+$w \ge 0$ and $l \in L$. These generators plus a scalar of $L$ are
+generators, so they are shiftable. The series $X_i := [\sy a^-(c_\alpha)]
++ w \Delta_i$ meets each generator in $j_0 \emptyconf + l$: the two
+literals of a clause of $\Delta'_j$ have the arguments $e_{ij}$ and
+$e_{i'j}$ with $i \ne i'$, and only the clauses of $\Delta_i$, all in the
+row $i$, could cap them; so no clause of $\Delta_i$ or $\Delta'_j$ lies
+in a complete interaction. So $X_i$ is a shiftable test. Interpret each
+atom $\alpha$ by $C_\alpha$, with $X_i$ at its leaves $i$ and $P_j := j_0
+[\sy a^+(c_\alpha)] + w \Delta'_j$ at its leaves $j$, and let $x$ be the
+sum. A wire $[\sy a_i^+(y), \sy a_j^-(y)]$ is capped by $[\sy
+a^-(c_\alpha)]$ and $j_0 [\sy a^+(c_\alpha)]$, with the weight $j_0
+\omega_{ij}$, or its literal at $i$ is linked to a clause of $\Delta_i$,
+which gives $y$ an argument $e_{ij'}$, and then its literal at $j$ must be
+linked to a clause of $\Delta'_j$ with the same argument, so $y = e_{ij}$.
+So the other complete, solvable interactions follow closed walks in the
+graph whose
+edges are the pairs $(i, j)$ with $\omega_{ij} > 0$, in which consecutive
+edges share a row, through a clause of $\Delta_i$, or a column, through a
+clause of $\Delta'_j$, and in which two consecutive edges differ, the
+last and the first included. A forest has no such walk. If the graph has a
+cycle, the interaction around it has the residual $\emptyconf$ and a
+positive weight $w^{2r} \prod \omega_{ij}$, with $2r$ its length, divided
+by its automorphisms; then the weight of $\emptyconf$ in $x \circ u$, a
+power series in $w$ with nonnegative coefficients, finite for every $w$,
+is continuous and not constant, which is excluded. So the graph is a
+forest. A matrix with nonnegative entries, row and column sums $1$ and a
+forest as its graph is a permutation matrix: a leaf of the forest, say a
+row $i$ with one entry $\omega_{ij} > 0$, has $\omega_{ij} = 1$, so the
+other entries of the column $j$ vanish; remove both, and repeat. So $u =
+\lfree(u) + \lambda$ for the series $\lambda$ of a linking.
+
+\emph{Step 5 (switchings).} Suppose that $\lambda$ is not a mix net, and
+take the cycle, the leaves $\iota_i$ and $o_i$, the tensors $n_i$, the
+trap terms $t_1, \dots, t_k$ and the clauses $\delta^i$ of
+Section~\ref{sec:linkings}, with the weight $1$ and no plain term. For
+each atom $\alpha$, let $E_\alpha$ be the set of the trap terms of its
+leaves $\alpha^*$, choose a ground term $c_\alpha$ outside the $t_i$, and
+let $T_\alpha$ be the \tgt\ type whose points are the closure of the
+series $j_0 [\sy a^+(c_\alpha)] + l + \sum_{e \in E_\alpha} W_e [\sy
+a^+(e)]$, for $l \in L$ and numbers $W_e \ge 0$. As in Step~4, the
+generators are shiftable, and the series $[\sy a^-(c_\alpha)] + W [\sy
+a^-(t)]$, for $W \ge 0$ and a trap term $t$ of a leaf $\alpha$, which
+lies outside $E_\alpha$, meets each generator in $j_0 \emptyconf + l$; so
+it is a shiftable test. Interpret each atom $\alpha$ by $T_\alpha$, let
+$y_\ell := [\sy a^-(c_\alpha)]$ at the leaves $\alpha$ and $y_\ell := j_0
+[\sy a^+(c_\alpha)]$ at the leaves $\alpha^*$, and for a subformula $H$
+let $x^H$ be the sum of the $y_\ell$ at its leaves and of the $\delta^i$
+with $n_i$ in $H$. By induction on $H$, with the facts~(i) to~(iii) of
+Appendix~\ref{proofs:app-linkings}:
+\begin{enumerate}
+\item[(N)] if no $\delta^i$ straddles $H$, then $x^H$ is a shiftable test
+  of $H$;
+\item[(O)] if $\delta^i$ straddles $H$, with its leaf $r$ in $H$, then
+  $x^H - y_r + y$ is a shiftable test of $H$ for every shiftable test $y$
+  of $r$.
+\end{enumerate}
+At a leaf $\ell$, $x^\ell = y_\ell$ gives~(N), and $x^\ell - y_\ell + y =
+y$ gives~(O). At a par and at a tensor other than the $n_i$, the proof of
+Appendix~\ref{proofs:app-linkings} applies, with Step~0 in place of the
+sums that the focus accepts. At $n_i = H_1 \tp H_2$, with $\iota := \iota_i$ in $H_1$
+and $o := o_i$ in $H_2$, let $u_1$ and $u_2$ be points of $H_1$ and $H_2$,
+and let $v$ and $v'$ execute $u_1 + x^{H_1} - y_\iota$ and $u_2 + x^{H_2}
+- y_o$ on the leaves of $H_1$ other than $\iota$ and of $H_2$ other than
+$o$; no $\delta^j$ other than $\delta^i$ has a literal at $\iota$ or $o$,
+as each leaf lies in one pair. Staging and independent parts give
+\begin{leftdisplay}
+&x^{n_i} \circ (u_1 + u_2) = (v + v' + y_\iota + y_o + \delta^i)_{\{\sy
+  a_\iota, \sy a_o\}},
+\end{leftdisplay}
+and by~(O) for $H_1$ every shiftable test $y$ of $\iota$ meets $v$ in $(x^{H_1}
+- y_\iota + y) \circ u_1 \in K_\Theta$, and likewise at $o$. The argument
+$t := t_{i - 1}$ of $\delta^i$ at $\iota$ is a trap term of $\iota$, so
+$y_\iota$ plus $W$ times the clause with the literal of $\delta^i$ at
+$\iota$ is a shiftable test of $\iota$, a test of $T_\alpha$ at a leaf
+$\alpha$ and a generator at a leaf $\alpha^*$. It meets $v$ in a scalar of
+$K_\Theta$, which by Lemma~\ref{lem:stars} is $\lfree(v)$ plus the
+cappings of the clauses of $v$, each with a power of $W$; the weights take
+no interval of values, so this scalar is constant in $W$, and no capping
+of a clause of $v$ that uses a cap with the argument $t$ is solvable. A complete,
+solvable interaction with $\delta^i$ would link its literal at $\iota$ to
+a clause $E$ of $v$ whose literals at $\iota$ are linked to $y_\iota$, with
+the argument $c_\alpha$, or to instances of $\delta^i$, with the argument
+$t$; its equations would make such a capping of $E$ solvable. So
+$\delta^i$ lies in no complete, solvable interaction, and $x^{n_i}$ meets $u_1
++ u_2$ in $y_\iota \circ v + y_o \circ v' \in K_\Theta + K_\Theta
+\subseteq K_\Theta$, which gives~(N) for $n_i$.
+
+By~(N) for $G$, $x := x^G$ is a shiftable test, so $x \circ u$ has finite
+weights. But for each $m \ge 1$, $m$ copies of $\delta^1$, the first wire
+of the cycle, $\delta^2$, \dots, $\delta^k$, the $k$th wire, linked around
+a cycle, form a connected, complete and solvable interaction of $u + x$
+with the weight $1$, at
+most $m$ automorphisms and the residual $\emptyconf$, as in the proof of
+Theorem~\ref{thm:later}(1); so the weight of $\emptyconf$ in $x \circ u$
+is at least $\sum_{m \ge 1} 1/m = \infty$. So $\lambda$ is a mix net.
+
+\emph{Case~(2).} Fix $s_0 > 0$ in $S_\foc$, which exists as $S_\foc$ is
+not empty and $S_\foc + S_\foc + \kappa \subseteq S_\foc$, and $t_1 \in T
+:= S_\foc + \kappa$,
+and let $M'$ be the set of the numbers $m \ge 0$ with $m + T \subseteq
+S_\foc$. Then $S_\foc \subseteq M'$ and $M' + M' + \kappa \subseteq M'$,
+and $M'$ includes no interval of positive length, as $M' + t_1 \subseteq
+S_\foc$. Call a test $x$ \emph{good} when $x + t \emptyconf$ is a test
+for every $t \in T$; as $\foc$ isolates $\emptyconf$, $x$ then meets every
+point in some $m \emptyconf$ with $m \in M'$. Step~0 holds for good tests
+once $\kappa \emptyconf$ is added for each tensor and $t_1 \emptyconf$
+for each par: at a par, $(x_1 + t_1 \emptyconf) + (x_2 + t \emptyconf)$ is
+a sum of tests, and at a tensor the outcome $(m_1 + m_2 + \kappa)
+\emptyconf$ lies in $M' \emptyconf$. The fractional types use the
+generators $(s_0 - \tau) \emptyconf + \tau [\sy a^\pm(s)]$ for $0 < \tau
+\le s_0/2$, whose tests are the $l \emptyconf + V (+ I)$ with $s_0 + l \in
+S_\foc$, and the types of Steps~4 and~5 use $s_0 [\sy a^+(c_\alpha)] + l
+\emptyconf$, with $s_0 + l \in S_\foc$, in place of $j_0 [\sy
+a^+(c_\alpha)] + l$; all these tests and generators are good, as $S_\foc +
+T \subseteq S_\foc$. Every outcome $x \circ u$ is then a multiple $m
+\emptyconf$ with $m \in M'$; so its weights at the configurations other
+than $\emptyconf$ vanish, which makes $\lfree(u)$ a multiple of
+$\emptyconf$, and $m$ takes no interval of values. With these changes the
+steps above apply, the outcome at $n_i$ gaining the term $\kappa
+\emptyconf$ of that tensor. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:every-formula}.}
+The register lemma applies, with the given hypotheses, in the
+interpretation by $A_{\Theta'}$; fix $j > 0$ in $\Theta'$.
+
+(1) A proof net is the linking of a proof without the mix rule
+(Appendix~\ref{app:nets-uniform}), so for every accepted $f$ some test
+meets $\lambda$ in $f$, and $\lambda + r$ in $f + r$. So if $\lambda + r$
+is a uniform point, $\foc$ absorbs $r$. Conversely, $\lambda$ is a
+uniform point (Lemma~\ref{lem:nets-uniform}), and so is $\lambda + r$ for
+an absorbed $r$ (Proposition~\ref{prop:absorbed-act}).
+
+(2) A mix net that is not a proof net is the linking of a proof with the
+mix rule, which uses it $m \ge 1$ times, by the count of
+Section~\ref{sec:every-formula}. If $\lambda + r$ is a uniform point,
+then $\foc$ accepts $f + m j \emptyconf + r$ for every accepted $f$, so it
+absorbs $m j \emptyconf + r \ne \zs$.
+
+(3) By Lemma~\ref{proofs:lem:shape}(1), a uniform point is $r + \lambda$
+with $r := \lfree(u)$ and $\lambda$ a mix net. In the third class $\foc$
+absorbs only $\zs$, so $\lambda$ is a proof net by~(2), and $r = \zs$
+by~(1). Conversely the series of proof nets are uniform points.
+
+(4) A tame focus accepts $j \emptyconf$ for arbitrarily large $j$, so it is
+not bounded; it accepts a scalar, so it lies in the third class unless it
+absorbs some $r \ne \zs$. In the third class, (3), with the firm shift
+set, gives every unit-free formula. If $\foc$ absorbs $r \ne \zs$, then
+$w + r$ and $\pi + r$ are uniform points
+(Proposition~\ref{prop:absorbed-act}) that are not series of proof nets.
+\qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:every-formula}.}
+(1) An integral focus is tame, with $\{1, 2, \dots\}$ in both roles
+(Section~\ref{sec:every-formula}), and it does not accept $\zs$. If
+$N_\foc$ is not empty, it absorbs only $\zs$
+(Theorem~\ref{proofs:thm:d-uniform}(2)), and
+Theorem~\ref{proofs:thm:every-formula}(4) applies. Otherwise it absorbs
+$\emptyconf$, by the same part, and $\pi + \emptyconf$ and $w +
+\emptyconf$ are uniform points (Proposition~\ref{prop:absorbed-act}).
+(2) $\foc_+$ is integral, with $N_{\foc_+} = \{[\nil]\}$; a formula with
+$n \ne 2 m + 2$ has no proof net. (3) $\foc_{1/2}$ isolates $\emptyconf$
+and is gapped above $0$, and $\{1, 2, \dots\}$ and $\{2, 3, \dots\}$ both
+tolerate exactly the $n \emptyconf$ for the integers $n \ge 0$, as $\frac32
+\emptyconf$ and $\frac52 \emptyconf$ are rejected; so it is tame, and it
+lies in the third class (Corollary~\ref{proofs:cor:identity-alone}(2)).
+\qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:tame-foci}.}
+In each item $\foc$ isolates $\emptyconf$, so a tolerated scalar, which
+gives accepted scalars with a positive weight on $\emptyconf$, is a
+multiple $\lambda \emptyconf$, and an absorbed one is too.
+
+(1) The rational numbers $\lambda \ge 1$ form a shift set, and it and its
+sums both tolerate exactly the $\lambda \emptyconf$ for the rational
+$\lambda \ge 0$; these weights are countable, so the shift set is gapped,
+and $\foc$ stacks on it. An absorbed scalar keeps $[\nil]$ accepted, so it
+is $\zs$; and $\foc$ is not bounded.
+
+(2) Write $S := \bigcup_{n \ge 1} [n, n + 2^{-n}]$. A number $\lambda =
+k + \delta$, with $k$ an integer and $0 \le \delta < 1$, has $\lambda + j
+\in S$ for all integers $j \ge 1$, or all $j \ge 2$, only if $\delta \le
+2^{-(k + j)}$ for these $j$, that is, $\delta = 0$; so $\{1, 2, \dots\}$
+and $\{2, 3, \dots\}$ tolerate exactly the $n \emptyconf$ with $n \ge 0$,
+and $\{1, 2, \dots\}$ is gapped and firm, and $\foc$ stacks on it. If
+$\foc$ absorbed $c \emptyconf$ with $c > 0$, then $S + c \subseteq S$; for
+$c$ not an integer this fails at $n + c$ for large $n$, as above, and for
+an integer $c \ge 1$ the interval $[1, \frac32] + c$ is longer than
+$[1 + c, 1 + c + 2^{-1 - c}]$. So $\foc$ is not bounded and absorbs only
+$\zs$. Above every number $T$ it accepts the multiples of $\emptyconf$ by
+an interval $[n, n + 2^{-n}]$ with $n > T$, and $N_\foc$ is empty.
+
+(3) The set $S_{\mathrm{dy}}$ is countable, so $\foc_{\mathrm{dy}}$ is
+gapped above $0$, and $\{1, 2, \dots\}$ is a gapped shift set. It
+tolerates the $\lambda \emptyconf$ for the integers $\lambda \ge 0$ and
+for the $\lambda = n + i/2^k$ with $n \ge k - 1$; the sum of two of these
+has the denominator $2^{k''}$ with $k'' \le \max(k, k')$, and an integer
+part at least $n + n' \ge k'' - 1$, so $\foc_{\mathrm{dy}}$ stacks on
+$\{1, 2, \dots\}$. An absorbed scalar keeps $[\nil]$ accepted, so it is
+$\zs$. Let $\Theta$ be any shift set, $f_0$ the least integer part of its
+numbers, and $x := 2^{-f_0 - 1} \emptyconf$. For $j \in \Theta$ with the
+integer part $f_0$, $j + 2^{-f_0 - 1}$ has the denominator $2^{f_0 + 1}$
+and the integer part $f_0$, so it lies outside $S_{\mathrm{dy}}$, and $x$
+is not tolerated by $\Theta$. Every number of $\Theta + \Theta$ has an
+integer part $n \ge 2 f_0 \ge f_0 + 1$, at least the exponent of its
+denominator, so adding $2^{-f_0 - 1}$ gives a number of
+$S_{\mathrm{dy}}$; so $\Theta + \Theta$ tolerates $x$, and $\Theta$ is not
+firm. The last sentence is Theorem~\ref{proofs:thm:every-formula}(3). \qed
 
 \subsubsection{The proofs of Section~\ref{sec:finite-tests}}\label{proofs:app-finite}
 
