@@ -33,6 +33,13 @@ configurations, whose monoid algebra is the configuration algebra `Λ(𝕂)`.
 * `series_eq_of_fullyFaithful` (Lemma 4.6(4), abstract form): a fully faithful, essentially
   surjective functor that keeps weights, degrees and values keeps the series;
   `finiteInEachDegree_iff`: one that keeps degrees keeps finiteness in each degree, both ways.
+* **Outside the paper's finite setting** two conventions of Mathlib decide the values, and the
+  statements hold with them; they are not convergence results. `Nat.card` of an infinite type is
+  `0`, and division by `0` gives `0`, so an object with infinitely many automorphisms has the
+  term `0`. A `finsum` over an infinite support is `0`, so infinitely many classes of one degree
+  with nonzero terms give the coefficient `0` there: a discrete groupoid with infinitely many
+  objects of degree `1`, each of weight `1` at the unit value, has the coefficient `0` in degree
+  `1`. Without finiteness, `series_eq_of_fullyFaithful` equates two such expressions.
 * `natCard_iso_mul_natCard_aut`: the count behind Paper I's Lemma 5.16 (STR-100) for a category
   of elements `∫S` of a functor `S` from a groupoid to finite sets (Mathlib's `Functor.Elements`):
   for an element `e` over an object isomorphic to `y`, the number of `s` with `(y, s)` isomorphic to
@@ -126,7 +133,8 @@ section Series
 
 variable [Field k] (X : ValuedGroupoid k M Y)
 
-/-- The term of an object: its groupoid weight `w(y)/|Aut y|` at its value. -/
+/-- The term of an object: its groupoid weight `w(y)/|Aut y|` at its value. When `y ⟶ y` is
+infinite, `Nat.card` gives `0` and the term is `0`. -/
 noncomputable def term (y : Y) : MonoidAlgebra k M :=
   MonoidAlgebra.single (X.value y) (X.weight y / Nat.card (y ⟶ y))
 
@@ -136,7 +144,9 @@ theorem term_out (y : Y) : X.term (isoClass y).out = X.term y := by
 variable [CommMonoid M]
 
 /-- **The series** `μ(Y) = ∑_{[y]} w(y)/|Aut y| z^{n(y)} v(y)`: in degree `d`, the sum of the
-terms of the classes of degree `d`. -/
+terms of the classes of degree `d`. The sum is a `finsum`, which is `0` when infinitely many classes
+of degree `d` have nonzero terms; it is the paper's sum when the groupoid is finite in each
+degree. -/
 noncomputable def series : PowerSeries (MonoidAlgebra k M) :=
   PowerSeries.mk fun d => ∑ᶠ (κ : IsoClasses Y) (_ : κ ∈ {κ : IsoClasses Y | X.degree κ.out = d}),
     X.term κ.out
@@ -215,7 +225,10 @@ theorem term_map (h : Keeps X X' G) (hG : G.FullyFaithful) (y : Y) :
 
 /-- **Lemma 4.6(4)**, *Equivalences*, abstract form (Paper II (Algebra) at main 1bc4e5e9, ALG-032):
 a fully faithful, essentially surjective functor that keeps weights, degrees and values keeps the
-series. Neither groupoid needs to be finite in each degree. -/
+series. Neither groupoid needs to be finite in each degree; without that, the two series are read
+with Mathlib's conventions (a `finsum` over an infinite support is `0`, and `Nat.card` of an
+infinite automorphism group is `0`), so the equality is of those expressions and gives no
+convergence. -/
 theorem series_eq_of_fullyFaithful [CommMonoid M] (h : Keeps X X' G) (hG : G.FullyFaithful)
     [G.EssSurj] : X'.series = X.series := by
   refine PowerSeries.ext fun d => ?_

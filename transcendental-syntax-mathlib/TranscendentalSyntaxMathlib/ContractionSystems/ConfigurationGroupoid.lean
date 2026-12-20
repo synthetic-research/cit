@@ -272,7 +272,9 @@ theorem series_eq_of_fullyFaithful (G : Y ⥤ Y') (hG : G.FullyFaithful) [G.EssS
 
 /-- **Lemma 4.6(4)**, *Equivalences* (Paper II (Algebra) at main 1bc4e5e9, ALG-032): two groupoids
 over `R_k` that are equivalent over `R_k` by an equivalence that keeps weights and degrees have the
-same series. Neither needs to be finite in each degree (`finiteInEachDegree_iff`). -/
+same series. Neither needs to be finite in each degree (`finiteInEachDegree_iff`); without that,
+the series are read with Mathlib's conventions (a `finsum` over an infinite support is `0`, and
+`Nat.card` of an infinite automorphism group is `0`), so the equality gives no convergence. -/
 theorem series_eq_of_equivalence (F : MapOver K X X') [F.functor.IsEquivalence] (h : F.Keeps) :
     X'.series = X.series :=
   series_eq_of_fullyFaithful F.functor (Functor.FullyFaithful.ofFullyFaithful F.functor) h.weight
