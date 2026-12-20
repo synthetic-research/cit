@@ -454,3 +454,21 @@ label = "frag:ex-halving"
 
 [RES-150]
 label = "frag:prop-halving"
+
+[RES-151]
+label = "frag:prop-pumping-zero"
+
+[RES-152]
+label = "frag:thm-check-double-cost"
+
+[RES-153]
+label = "frag:ex-check-double-sums"
+
+[RES-154]
+label = "frag:lem-gated-laps"
+
+[RES-155]
+label = "frag:lem-greedy-records"
+
+[RES-156]
+label = "frag:lem-monotone-runs"

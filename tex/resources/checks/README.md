@@ -11,7 +11,7 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 - `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
   complexities, the one-variable compiler, the rank problems).
-- `fragments/`: twenty-one scripts for Section 7 (condition (H) and its
+- `fragments/`: twenty-two scripts for Section 7 (condition (H) and its
   fragments).
 - `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
   the composition bound, the scanner, and the test of closing of the
@@ -44,7 +44,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 37 scripts end with status 0.
+agreed. All 38 scripts end with status 0.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -63,7 +63,7 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the thirteen scripts in `deciding/`, these are the outputs recorded
   when the scripts were first run. The runs for the paper reproduce every
   one of them byte for byte.
-- For the twenty-one scripts in `fragments/`, the outputs are those of the runs
+- For the twenty-two scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
 - For the two scripts in `composition/`, `check-output.txt` is the output
@@ -273,6 +273,26 @@ programmes.
   swap is rejected. Supports the computation after
   `frag:prop-ring-heights`. 0.8 s. `7541042253c2ccf2`. Its output is that
   of its first run, reproduced byte for byte.
+- `check_H_check_double.py`. Check-and-double flows: on seven machines, the
+  vectors T_w(0) found by a breadth-first search with the map of the checks
+  agree, on every vector and every flow, with the level map of
+  `frag:lem-levels` computed from the pieces of the terms; the token graph
+  G(P), built from the terms, has no cycle through an edge of weight 1 and
+  gives the same largest level L; the two conditions for the height
+  r + L + 1 (a level L at a checked slot, and a_k(u) = L for a variable u
+  of a pair slot) agree; and the path of a word w f that meets them unifies
+  directly, with the least height r + L + 1. The machines: the conveyors
+  K_2 and K_3 (L = 3 and 5, heights 6 and 9), the example after
+  `frag:cor-check-double` (L = 1, height 4), the three flows of
+  `frag:ex-check-double-sums` (L = 4, height 7, its word followed step by
+  step), and its three machines at depth 3 (L = 6, 9 and 15, heights 10, 13
+  and 19). Control: the machine of `frag:thm-check-double-cost`(1) on two
+  pairs of injective automata; with a common word the levels grow by 2 per
+  round, G(P) has a cycle through an edge of weight 1, and the cycle of the
+  word does not unify; without one the levels are bounded, with L = 3.
+  Supports `frag:cor-check-double`, `frag:thm-check-double-cost` and
+  `frag:ex-check-double-sums`. 0.3 s. `1084196ecbdf7ec4`. Its output is
+  that of its first run, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
 

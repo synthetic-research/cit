@@ -784,7 +784,10 @@ $c$ and $\nu$ are the numbers of Theorem~\ref{frag:thm-shift-graded}; in
 rows 16 and 17, $m$ is the largest size of an argument of the flow of a
 word, computed from $P$ (Theorem~\ref{frag:thm-slots}); and in rows 18 and
 19, $r$ is the depth of the slots, $n := 2^r$, and $q$ is the number of the
-slots at which some flow has a double (Section~\ref{frag:sec-doubling}).}
+slots at which some flow has a double (Section~\ref{frag:sec-doubling});
+under (H), the least such $d$ there is $r + L + 1$ or $r + L$, for the
+largest level $L$ (Theorem~\ref{frag:thm-doubling}(2) and
+Corollary~\ref{frag:cor-check-double}).}
 \label{frag:tab-fragments}
 \end{table}
 
@@ -865,8 +868,10 @@ often they are doubled, which a finite graph follows.
 
 The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
 $P$, and those of rows 6 to 10, 12, 15, 18 and 19 are explicit. Deciding (H)
-in rows 14, 15 and 19 is PSPACE-hard, in rows 18 and 19 it takes
-polynomial space (Theorem~\ref{frag:thm-doubling}), and on the graded programmes in which every index with a position on
+in rows 14, 15, 18 and 19 is PSPACE-hard, in rows 18 and 19 it takes
+polynomial space (Theorems~\ref{frag:thm-doubling}
+and~\ref{frag:thm-check-double-cost}), in row 18 each fixed $\Hd{r + c}$
+is decided in nondeterministic logarithmic space, and on the graded programmes in which every index with a position on
 $R$ has exactly two, the negative and the positive literal of one symbol
 $\sy b$, the same for all indices, it takes space exponential in $h$
 only
@@ -2006,7 +2011,8 @@ nowhere else; every other slot of $t$ holds a variable with one place in
 $t$, which occurs in $t'$ at most once, as a slot; and every other slot of
 $t'$ holds a variable that occurs nowhere else. The flow \emph{checks} $y_i$
 at $c_i$ against $e_i$, \emph{doubles} the other half into $o_i$, and moves
-or drops the other slots. It has no halving slot, and $T_f(k)_{o_i} =
+or drops the other slots; each triple $(c_i, e_i, o_i)$ is a \emph{check}
+of the flow, and $e_i$ is its \emph{checked slot}. It has no halving slot, and $T_f(k)_{o_i} =
 \max(k_{c_i}, k_{e_i} + 1)$ when $k_{c_i} \ge 1$, and $1$ when $k_{c_i} =
 0$.
 
@@ -2015,8 +2021,10 @@ Let $P$ be a doubling machine of depth $r$ whose flows other than $S$ are
 check-and-double flows, and let $q$ be the number of the slots at which
 one of these has a double. Then
 $P$ satisfies \textup{(H)} on $\{\sy b\}$ exactly when its levels are
-bounded, and then $L \le 1 + q 2^{n-1}$, and $P$ satisfies $\Hd{r + q
-2^{n-1} + 2}$. In particular, $P$ satisfies \textup{(H)} on $\{\sy b\}$
+bounded. Then $L \le 1 + q 2^{n-1}$, and the least $d$ such that $P$
+satisfies $\Hd{d}$ on $\{\sy b\}$ is $r + L + 1$ if some vector $T_w(0)$
+has the level $L$ at the checked slot of a check of a flow of $P$, and $r +
+L$ otherwise; so $P$ satisfies $\Hd{r + q 2^{n-1} + 2}$. In particular, $P$ satisfies \textup{(H)} on $\{\sy b\}$
 when its levels are at most $1$.
 \end{corollary}
 % status: by hand, proof in the paper
@@ -2024,7 +2032,12 @@ when its levels are at most $1$.
 An edge of weight $1$ of $G(P)$ ends at a vertex $(\Omega', o_i)$ with $o_i
 \in \Omega'$, and under (e) a walk enters each such vertex through such an
 edge at most once, as a second entry would close a cycle with an edge of
-weight $1$; this gives the bound. For instance, with the slots numbered
+weight $1$; this gives the bound. The least $d$ is that of
+Theorem~\ref{frag:thm-doubling}(2): at a vector $k$, the variables
+$y_i$ and $y'_i$ of the pair slot $c_i$ of a check have $a_k(y_i) =
+a_k(y'_i) = \max(k_{c_i} - 1, k_{e_i})$ when $k_{c_i} \ge 1$, and
+$a_k(y_i) = k_{e_i}$ and $a_k(y'_i) = 0$ when $k_{c_i} = 0$, while
+$k_{c_i} \le L$ and $L \ge 1$. For instance, with the slots numbered
 $0$ to $3$, the flow
 \begin{leftdisplay}
 [\sy b^-((((y, y'), u), (x, y))),\ \sy b^+(((u, (y', y')), (w, x)))]
@@ -2037,9 +2050,80 @@ the new variable $w$ at slot $2$. Its map is $T_f(k) = (k_1, g(k_0, k_3),
 two maps reach exactly the five vectors $(0, 1, 0, 0)$, $(1, 1, 0, 0)$,
 $(0, 0, 0, 1)$, $(0, 0, 1, 1)$ and $(0, 1, 0, 1)$. So its levels are at
 most $1$, and $f + S$ satisfies (H) and $\UH$, and its words have finitely
-many flows. Its largest level is $L = 1$, and $a_{(0, 0, 0, 1)}(y) = 1$
-for the word $f S$, as $y$ also sits at slot $3$; so its least uniform
-height is $2 + 1 + 1 = 4$.
+many flows. Its largest level is $L = 1$, and the vector $(0, 0, 0, 1)$
+of the word $f S$ has the level $1$ at the slot $3$, the checked slot of
+$f$; so its least uniform height is $2 + 1 + 1 = 4$.
+
+In these machines a check puts a token at its output whatever its other
+slots hold, and so a failure of (H) shows in the powers of a single word.
+
+\begin{proposition}[Pumping from $0$]\label{frag:prop-pumping-zero}
+Let $P$ be as in Corollary~\ref{frag:cor-check-double}. Then $P$ violates
+\textup{(H)} on $\{\sy b\}$ exactly when, for some word $y$, the levels of
+the words $y^i$, $i \ge 1$, are unbounded.
+\end{proposition}
+% status: by hand, proof in the paper
+
+One direction is Corollary~\ref{frag:cor-check-double}. For the other,
+Theorem~\ref{frag:thm-doubling}(1) gives a cycle of $G(P)$ with an edge of
+weight $1$; let $y$ be its word. Each edge of weight $1$ needs a token at
+the pair slot of its check. That token is made in the same lap of $y$, or
+comes along the moves from an earlier lap; as the moves are one to one, and
+the token is used up in its lap, it goes back fewer than $n$ laps to a
+token made in a lap from no token at all, and every lap of the powers of
+$y$ makes those (Appendix~\ref{frag:app-doubling}). So from the lap $n + 1$
+on, each lap raises a level by at least $1$.
+
+Deciding (H) on these machines is as hard as on all doubling machines
+without halving slots, while each fixed height is easy to decide. An
+automaton is \emph{injective} when it is deterministic, each letter acts
+on its states as a partial one-to-one map, and it has exactly one final
+state; whether finitely many injective automata over a fixed alphabet of
+at least two letters accept a common word is PSPACE-complete
+\cite[Proposition~5.1]{BirgetMargolisMeakinWeil2000}.
+
+\begin{theorem}[Deciding (H) with checks]\label{frag:thm-check-double-cost}
+Let $P$ be as in Corollary~\ref{frag:cor-check-double}, of depth $r$.
+\begin{enumerate}
+\item Deciding whether $P$ satisfies \textup{(H)} on $\{\sy b\}$ is
+  PSPACE-complete.
+\item Let $c \ge 0$ be fixed. Then $P$ satisfies $\Hd{r + c}$ on $\{\sy
+  b\}$ exactly when no vector $T_w(0)$ has a level of at least $c + 1$, nor
+  a level of at least $c$ at the checked slot of a check of a flow of $P$;
+  and whether it does is decided in nondeterministic logarithmic space,
+  measured in the size of $P$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_check_double.py
+
+Membership in (1) is Theorem~\ref{frag:thm-doubling}(3). For hardness
+(Appendix~\ref{frag:app-doubling}), injective automata $A_1, \dots, A_k$
+give a machine with a slot for each state of each automaton and slots
+$a_i$ and $t_{i-1}$ for each $A_i$: a flow \emph{start} puts a token at the
+initial state of each automaton, a flow for each letter moves the tokens
+along its transitions, one to one, a flow \emph{collapse} moves the token
+at the final state of $A_i$ to $a_i$, and flows \emph{test}$_i$ check $a_i$
+against $t_{i-1}$ into $t_i$, with $t_k := t_0$; the checks of the first
+three kinds of flows have their pair slots at slots that never hold a
+token. A common word raises the level at $t_0$ by $k$ at each round.
+Conversely, counting the letters $S$ modulo $2$ shows that a cycle of $G(P)$
+with an edge of weight $1$ takes the edges of weight $1$ of all $k$ tests
+after a collapse and before the next flow of the first three kinds, and
+that the tokens collapsed there have followed one word from the initial
+states. In (2), the criterion is Corollary~\ref{frag:cor-check-double}. A
+level of at least $c$ comes from a chain of checks, each using up the token
+that the one before made, $c - 1$ of them at their checked slot while their
+pair slot holds a token; a procedure guesses a word letter by letter and
+keeps only the slot of the token of the chain, the number of these steps so
+far, and the slots of at most $c - 1$ tokens bound for such pair slots;
+and nondeterministic logarithmic space is closed under complement. So
+deciding $\Hd{r + c}$ for a fixed $c$ is not PSPACE-hard under logspace
+reductions, nor under polynomial-time reductions unless $\cc{P} =
+\cc{PSPACE}$: by Savitch's theorem, $\cc{NL}$ lies in deterministic space
+$O(\log^2 N)$ on inputs of size $N$, a class strictly smaller than
+$\cc{PSPACE}$ by the space hierarchy theorem, and $\cc{NL} \subseteq \cc{P}$ \cite{AroraBarak2009}. On
+doubling machines without halving slots in general, $\Hd{r + 2}$ is
+PSPACE-hard (Theorem~\ref{frag:thm-doubling}(3)).
 
 One check can already raise the levels exponentially with the depth. For
 $r \ge 2$ and $m := 2^{r-1}$, the \emph{conveyor} $K_r$ is the
@@ -2066,6 +2150,44 @@ moves $\delta$ by $m$ positions. A run of consecutive tokens has at
 most $m + 1$ of them, and a token's level, less $1$, plus the number of
 tokens just ahead of it never exceeds $m$; the word above builds a run of
 $m + 1$ tokens and then passes the check along it.
+
+The conveyor is a single flow with a single check. Sums of such flows, and
+flows with more checks, raise the levels further.
+
+\begin{example}[Sums of check-and-double flows]\label{frag:ex-check-double-sums}
+At depth $2$, the flows
+\begin{leftdisplay}
+f_1 &:= [\sy b^-((((y, y'), y), (u, x))),\ \sy b^+((((y', y'), w), (u,
+  x)))],\\
+f_2 &:= [\sy b^-((((y, y'), y), (u, x))),\ \sy b^+(((w, (y', y')), (u,
+  x)))],\\
+f_3 &:= [\sy b^-(((v, (y, y')), (y, x))),\ \sy b^+(((v, (y', y')), (w,
+  x)))]
+\end{leftdisplay}
+have one check each, $(0, 1, 0)$, $(0, 1, 1)$ and $(1, 2, 1)$, and drop no
+slot. With $g$ as above, their maps are
+\begin{leftdisplay}
+T_{f_1}(k) &= (g(k_0, k_1), 0, k_2, k_3), \qquad T_{f_2}(k) = (0, g(k_0,
+  k_1), k_2, k_3),\\
+T_{f_3}(k) &= (k_0, g(k_1, k_2), 0, k_3),
+\end{leftdisplay}
+and from $0$ the word $f_1 f_3 S f_1 S f_3 f_1 S f_2 f_3$ passes through
+the vectors
+\begin{leftdisplay}
+&(1, 0, 0, 0),\ (1, 1, 0, 0),\ (0, 0, 1, 1),\ (1, 0, 1, 1),\ (1, 1, 1,
+  0),\\
+&(1, 2, 0, 0),\ (3, 0, 0, 0),\ (0, 0, 3, 0),\ (0, 1, 3, 0),\ (0, 4, 0, 0).
+\end{leftdisplay}
+A computation of the vectors $T_w(0)$, which are finitely many, gives $L =
+4$ for $f_1 + f_2 + f_3 + S$ (Appendix~\ref{app:checks}), above the largest
+level $3$ of the conveyor $K_2$; as the level $4$ above sits at the checked
+slot $1$ of $f_1$, the least uniform height is $2 + 4 + 1 = 7$. At depth
+$3$, where $K_3$ has $L = 5$, the same computation finds $L = 6$ for one
+flow with two checks, $L = 9$ for a sum of two flows with one check each,
+and $L = 15$ for a sum of three, with the least uniform heights $10$, $13$
+and $19$; Appendix~\ref{frag:app-doubling} gives their maps.
+\end{example}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_check_double.py
 
 Halving slots change the picture: the levels no longer decide (H).
 
@@ -2139,7 +2261,66 @@ $\varphi = 0$ will do, and (2) gives (a) $\Rightarrow$ (d) of
 Theorem~\ref{frag:thm-doubling} again. By (3), part (2) of that theorem
 fails with halving slots: no bound $r + L + c$ with a constant $c$ holds
 for all doubling machines that satisfy (H), and a bound $r + L + g(r)$
-would need $g(r) \ge 2^{r-1}$.
+would need $g(r) \ge 2^{r-1}$. Such a bound does hold, with some function
+$g$, on the machines that satisfy (H) and have bounded levels. At each depth there are
+finitely many machine flows, up to renaming, as each has at most $3n$
+variables, and so finitely many doubling machines once flows equal up to
+renaming are identified, which changes no matching up to renaming; and a
+machine that satisfies (H) with bounded levels satisfies $\UH$, by
+Proposition~\ref{frag:prop-one-orbit}(2) and Lemma~\ref{frag:lem-levels}.
+So $g(r)$ can be the largest difference between the least uniform height
+of such a machine of depth $r$ and $r + L$. We know no explicit or
+computable such $g$.
+
+Part (1) of Proposition~\ref{frag:prop-halving} has a form at every
+depth, through the stable vectors of words. Let $y$ be a word with a letter other
+than $S$ whose matching closed into a cycle is solvable, as under (H)
+(Proposition~\ref{frag:prop-route-flows}(3)). The vectors $T_{y^i}(0)$ then
+rise with $i$ and stop at a vector $k^*(y)$, the \emph{stable vector} of
+$y$ (Lemma~\ref{frag:lem-gated-laps} below). An arrow $s \to j$ of a flow
+$f$ is \emph{open} at $k \in \mathbb{N}^n$ when some path from $s$ to
+$v_j$, in the graph that joins each slot of $t$ to its variables, passes
+through no pair slot $\gamma \ne s$ with $k_\gamma = 0$; the pair slots other than
+$s$ on such paths are its \emph{gates}, and an arrow without gates, whose
+$v_j$ lies in the slot $s$ itself, is open at every $k$, as are the edges
+of $S$. A walk $s_0 \to s_1 \to \dots \to s_\ell$ of $\Delta(P)$
+\emph{follows} the word $y_1 \cdots y_\ell$ when each step $s_{i-1} \to s_i$
+is an arrow of $y_i$, or the edge of $S$ when $y_i = S$, and it is
+\emph{closed} when $s_\ell = s_0$; the \emph{run} of $y$ from $k$ is the
+sequence of the vectors $k^0 := k$ and $k^i := T_{y_i}(k^{i-1})$.
+
+\begin{lemma}[Gated laps]\label{frag:lem-gated-laps}
+Let $P$ be a doubling machine of depth $r$, and $y = y_1 \cdots y_\ell$ a
+word with a letter other than $S$ whose matching closed into a cycle has a
+solution $\rho$.
+\begin{enumerate}
+\item The vectors $T_{y^i}(0)$ rise with $i$ and are constant from some $i$
+  on; their last value $k^* := k^*(y)$ satisfies $T_y(k^*) = k^*$.
+\item Let $k^0, \dots, k^\ell$ be the run of $y$ from $k^*$. Then the value
+  under $\rho$ of the arguments that link the instances of $y_i$ and
+  $y_{i+1}$, with $y_{\ell + 1} := y_1$, is an instance of $u(k^i)$.
+\item A closed walk of $\Delta(P)$ that follows $y$, and whose step at each
+  letter $y_i$ is open at $k^{i-1}$, has weight $0$.
+\item For every $i \ge 0$, a closed walk of nonzero weight that follows $y$
+  has a step, at some letter $y_j$, that is not open at $T_{y_1 \cdots
+  y_{j-1}}(T_{y^i}(0))$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+By (2), a gate that holds a token in the run from $k^*(y)$ holds a pair of
+two equal terms under $\rho$, so its two variables are equal; along a walk
+whose gates all hold tokens, a term then equals a repeated double of one of
+its own subterms, or such a subterm of itself, unless the weight is $0$
+(Appendix~\ref{frag:app-doubling}). A walk that goes round $p$ times
+follows $y^p$, which has the same stable vector. Under (H), the matching of
+every word closed into a cycle is solvable; so every closed walk of
+$\Delta(P)$ whose arrows have no gates has weight $0$, and (1) of
+Proposition~\ref{frag:prop-halving} is the case of one arrow of weight $-1$
+at depth $1$, with $j = s$ or $j = \bar s$. A cycle of negative weight of $\Delta(P)$, which a machine
+that satisfies (H) with unbounded levels needs by (2) of that proposition,
+must therefore pass through an arrow with a gate that holds no token, at
+that letter, in the run of the word of the cycle from its stable vector.
 
 % ---------------------------------------------------------------------------
 \subsection{Limits}\label{frag:sec-limits}

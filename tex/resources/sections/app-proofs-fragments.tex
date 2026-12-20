@@ -2883,8 +2883,246 @@ to $(\Omega', o_i)$, with $o_i \in \Omega'$. Under (e), a walk takes at
 most one edge of weight $1$ into each vertex: after such an edge into $X$,
 a second one into $X$ would close a cycle through it. There are at most
 $q 2^{n-1}$ vertices $(\Omega', o)$ with $o \in \Omega'$ and $o$ among the
-$q$ slots, so every walk has weight at most $q 2^{n-1}$, and $L \le 1 + q
-2^{n-1}$ by the theorem. Levels at most $1$ are bounded.
+$q$ slots, so every walk has weight at most $q 2^{n-1}$, and $L \le 1 + q 2^{n-1}$ by the theorem. Levels at most $1$ are
+bounded.
+
+For the least $d$, let $k := T_w(0)$ for a word $w$, possibly empty. The
+variables of the pair slots of a flow $f$ of $P$ are the $y_i$ and $y'_i$
+of its checks. When $k_{c_i} \ge 1$, the piece of both at $k$ is $\{c_i,
+e_i\}$, so $a_k(y_i) = a_k(y'_i) = \max(k_{c_i} - 1, k_{e_i})$; when
+$k_{c_i} = 0$, the pair slot $c_i$ is taken out, the piece of $y_i$ is
+$\{e_i\}$ and that of $y'_i$ is empty, so $a_k(y_i) = k_{e_i}$ and
+$a_k(y'_i) = 0$. If $P$ has a flow other than $S$, a check gives its output
+the level $1$ after that flow alone, so $L \ge 1$; and $k_{c_i} \le L$. So
+$a_k(u) = L$ for a variable $u$ of a pair slot of $f$ exactly when
+$k_{e_i} = L$ for a check of $f$, and Theorem~\ref{frag:thm-doubling}(2)
+gives the least $d$ stated; without a flow other than $S$ there is neither
+a pair slot nor a check, and both give $r + L$. As $L \le 1 + q 2^{n-1}$,
+$P$ satisfies $\Hd{r + q 2^{n-1} + 2}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-pumping-zero}]
+If the levels of the words $y^i$ are unbounded, $P$ violates (H) by
+Corollary~\ref{frag:cor-check-double}. Conversely, let $P$ violate (H). By
+Theorem~\ref{frag:thm-doubling}(1), $G(P)$ has a cycle with an edge of
+weight $1$; let it pass through the vertices $(\Omega_t, s_t)$, $0 \le t
+\le \ell$, with $(\Omega_\ell, s_\ell) = (\Omega_0, s_0)$, along the
+letters of a word $y = y_1 \cdots y_\ell$, so that $\Omega_t = \Phi_{y_1
+\cdots y_t}(\Omega_0)$.
+
+For a flow $f$ of $P$, $\Phi_f(X) = O_f \cup \pi_f(X)$, where $O_f$ is the
+set of the doubles of $f$ and $\pi_f$ the partial map that sends each move
+slot to its target, one to one; and $\Phi_S(X) = \pi_S(X)$ for $\pi_S(s) :=
+\bar s$. So $\Phi_x(Y \cup Z) = \Phi_x(Y) \cup \pi_x(Z)$ for each letter
+$x$, and by induction on $t$, $\Phi_{y_1 \cdots y_t}(X) = \Phi_{y_1 \cdots
+y_t}(\emptyset) \cup \pi_t(X)$ for the composite $\pi_t$ of the maps of $y_1,
+\dots, y_t$, again one to one. Let $C := \Phi_y(\emptyset)$ and $\pi :=
+\pi_\ell$.
+
+For $k \in \mathbb{N}^n$, a move from $s$ to $j$ gives $T_f(k)_j = k_s$, the
+letter $S$ gives $T_S(k)_{\bar s} = k_s$, and a check $(c, e, o)$ gives
+$T_f(k)_o = g(k_c, k_e)$, which is at least $k_c$, and at least $k_e + 1$
+when $k_c \ge 1$. The edges of $G(P)$ of weight $0$ are of these three
+kinds, the third from $c$ to $o$, and those of weight $1$ go from $(\Omega,
+e)$ to $(\Phi_f(\Omega), o)$ for a check $(c, e, o)$ with $c \in \Omega$
+(proof of Corollary~\ref{frag:cor-check-double}). So an edge from $(\Omega,
+s)$ to $(\Omega', j)$ of weight $w$, along a letter $x$, gives $T_x(k)_j \ge
+k_s + w$ for every $k$, provided, when $w = 1$, that $k_c \ge 1$ for the
+pair slot $c$ of its check.
+
+Let an edge of weight $1$ of the cycle leave $(\Omega_{t-1}, s_{t-1})$ with
+the check $(c, e, o)$ of $y_t$, so that $c \in \Omega_{t-1} = \Phi_{y_1
+\cdots y_{t-1}}(\emptyset) \cup \pi_{t-1}(\Omega_0)$. In the second case, $c
+= \pi_{t-1}(p)$ for a slot $p \in \Omega_0$ outside the domain of $\pi$, as
+$c$ is not a move slot of $y_t$. As $\Omega_0 = \Phi_y(\Omega_0) = C \cup
+\pi(\Omega_0)$, let $p_0 := p$, and, while $p_l \notin C$, let $p_{l+1} \in
+\Omega_0$ with $\pi(p_{l+1}) = p_l$. These slots are all different: if $p_l
+= p_{l'}$ with $l < l'$, then $p_0 = \pi^{l'}(p_{l'}) = \pi^{l' -
+l}(\pi^l(p_l)) = \pi^{l' - l}(p_0)$, and $p_0$ would lie in the domain of
+$\pi$. So $p = \pi^l(p_l)$ for some $p_l \in C$ and $l \le n - 1$.
+
+Let $\Theta_i := \Phi_{y^i}(\emptyset)$, the set of the slots with a level
+of at least $1$ after $y^i$. Then $\Theta_{i+1} = C \cup \pi(\Theta_i)$, so
+$\Theta_i \supseteq \pi^l(C)$ for all $l < i$, and for $i \ge n$ every slot
+$p$ above lies in $\Theta_i$. So in the lap $i + 1$ of the run of the
+powers of $y$ from $0$, after $y_1 \cdots y_{t-1}$, the slots with a level of
+at least $1$, which form $\Phi_{y_1 \cdots y_{t-1}}(\emptyset) \cup
+\pi_{t-1}(\Theta_i)$, hold the pair slot of the check of every edge of
+weight $1$ of the cycle. Following the cycle along that lap, from
+$T_{y^i}(0)$, gives $T_{y^{i+1}}(0)_{s_0} \ge T_{y^i}(0)_{s_0} + N$, where
+$N \ge 1$ is the number of edges of weight $1$ of the cycle. So the levels
+of the words $y^i$ are unbounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-check-double-cost}]
+(1) \emph{Membership.} Check-and-double flows have no halving slot, so
+Theorem~\ref{frag:thm-doubling}(3) applies.
+
+\emph{Hardness.} Let $A_1, \dots, A_k$ be injective automata over a fixed
+alphabet $\Sigma$, $A_i$ with the states $Q_i$, the initial state $q^0_i$,
+the partial transition function $\delta_i$ and the final state $\hat q_i$.
+Let $N := \lvert Q_1 \rvert + \dots + \lvert Q_k \rvert$, and $r$ least with
+$m := 2^{r-1} \ge N + 3k + 1$; fix different slots below $m$: the slots
+$(i, q)$ for $q \in Q_i$, the slots $a_i$, $t_{i-1}$ and $\zeta_i$ for $1
+\le i \le k$, and a slot $\eta$; let $t_k := t_0$. We give check-and-double
+flows of depth $r$ by their checks and moves; in each, every other slot of
+the left argument holds a variable with one place that the right argument
+does not have, and every other slot of the right argument a new variable.
+\begin{itemize}
+\item \emph{Start} has the checks $(\zeta_i, \bar\zeta_i, (i, q^0_i))$ for
+  $1 \le i \le k$, and the move from $t_0$ to $t_0$.
+\item For $b \in \Sigma$, \emph{read}$_b$ has the check $(\zeta_1,
+  \bar\zeta_1, \eta)$, the moves from $(i, q)$ to $(i, \delta_i(q, b))$
+  wherever $\delta_i(q, b)$ is defined, and the move from $t_0$ to $t_0$.
+\item \emph{Collapse} has the check $(\zeta_1, \bar\zeta_1, \eta)$, the
+  moves from $(i, \hat q_i)$ to $a_i$ for $1 \le i \le k$, and the move from
+  $t_0$ to $t_0$.
+\item For $1 \le i \le k$, \emph{test}$_i$ has the check $(a_i, t_{i-1},
+  t_i)$, and the move from $s$ to $s$ for every slot $s$ other than $a_i$,
+  $t_{i-1}$ and $t_i$.
+\end{itemize}
+In each, the pair slots and the checked slots are all different, and so are
+the outputs; the moves are one to one, as each letter acts on $Q_i$ one to
+one, their sources are neither pair slots nor checked slots, and their
+targets are not outputs. So these are check-and-double flows, and with $S$
+they form a machine $P$ of depth $r$, with $n = 2^r < 4(N + 3k + 1)$,
+computed in time polynomial in the size of the automata. We call start, the
+flows read$_b$ and collapse the \emph{resets}.
+
+\emph{Tokens.} No reset has a slot $\zeta_i$ or $\bar\zeta_i$ among its
+outputs or the targets of its moves, the tests move these slots to
+themselves, and $S$ exchanges them; so, by induction on $w$, no set
+$\Phi_w(\emptyset)$ holds one, and $G(P)$ has no vertex at them. So the
+checks of the resets give their outputs the level $1$ and $G(P)$ no edge,
+and the edges of weight $1$ of $G(P)$ are those of the tests, from $(\Omega,
+t_{i-1})$ with $a_i \in \Omega$ to $(\Phi_{\mathrm{test}_i}(\Omega), t_i)$.
+Every reset drops the slots from $m$ on.
+
+\emph{A common word.} Let all $A_i$ accept $b_1 \cdots b_p$, $p \ge 0$, and
+let $y := \mathrm{start}\, \mathrm{read}_{b_1} \cdots \mathrm{read}_{b_p}\,
+\mathrm{collapse}\, \mathrm{test}_1 \cdots \mathrm{test}_k$. From any
+vector, start keeps the level at $t_0$ and gives the level $1$ to each $(i,
+q^0_i)$; each read$_b$ keeps the level at $t_0$ and moves that at $(i, q)$
+to $(i, \delta_i(q, b))$; so after the reads each $(i, \hat q_i)$ has the
+level $1$, and collapse moves these levels to $a_1, \dots, a_k$. As
+test$_l$ moves $a_i$ to itself for $l \ne i$, test$_i$ finds the level $1$
+at $a_i$ and gives $t_i$ the level at $t_{i-1}$ plus $1$. So $y$ raises the
+level at $t_0$ by $k$, the levels of the words $y^i$ are unbounded, and $P$
+violates (H) by Corollary~\ref{frag:cor-check-double}.
+
+\emph{No common word.} Let $P$ violate (H). By
+Theorem~\ref{frag:thm-doubling}(1), $G(P)$ has a cycle $Z$ with an edge of
+weight $1$; let $y$ be its word, read cyclically, and $\Omega_0$ the set of
+its first vertex, so that $\Phi_y(\Omega_0) = \Omega_0$. From a slot $t_l$
+or $\bar t_l$, a reset gives an edge only from $t_0$, to $t_0$; test$_i$
+gives the edge of weight $1$ from $t_{i-1}$, when $a_i$ holds a token, no
+edge from $t_i$ when $k \ge 2$, and an edge to the same slot from every
+other $t_l$ and $\bar t_l$; and $S$ exchanges $t_l$ and $\bar t_l$. So the
+vertices of $Z$ sit at these slots, and at $t_0$ before each reset. The
+word $y$ has a reset: otherwise its letters would make no token at the
+slots $a_l$ and $\bar a_l$, and would move the tokens there one to one,
+except that test$_l$ uses up the token at $a_l$; as the edge of weight $1$
+of $Z$ uses up such a token, $\Phi_y(\Omega_0)$ would hold fewer of them
+than $\Omega_0$.
+
+Cut $y$, read cyclically, at its resets into \emph{phases}, the factors
+between two resets, which hold only tests and letters $S$. At a position in
+a phase, let its parity be the number of the letters $S$ of the phase
+before it, modulo $2$, and say that a token or the walk at a slot $s$ sits
+\emph{virtually} at $s$ for an even parity and at $\bar s$ for an odd one.
+Then $S$ changes no virtual slot; test$_i$ at an even parity uses up the
+token virtually at $a_i$ and makes one virtually at $t_i$, and at an odd
+parity does the same virtually at $\bar a_i$ and $\bar t_i$; and every
+other token virtually at a slot $a_l$ or $\bar a_l$ stays. As a reset puts
+no token at a slot $\bar a_l$, no token in a phase sits virtually at a slot
+$\bar a_l$, and the tokens virtually at the slots $a_l$ are those that the
+reset before the phase left, less those used up since. An edge of weight
+$1$ at an odd parity would need a token at $a_i$, virtually at $\bar a_i$;
+so the edges of weight $1$ of $Z$ come at even parities, where they take the
+walk from virtually $t_{i-1}$ to virtually $t_i$ and use up the token
+virtually at $a_i$, while the other edges of a phase keep the virtual slot
+of the walk. The walk is at $t_0$ at both ends of a phase, virtually at
+$t_0$ at its start, and always virtually at one of $t_0, \dots, t_{k-1}$;
+so it ends the phase at an even parity, virtually at $t_0$, and it has
+taken the edges of weight $1$ of no test, or those of test$_1, \dots,
+\mathrm{test}_k$ once each, as going round twice would need a second token
+virtually at $a_1$.
+
+As $Z$ has an edge of weight $1$, some phase takes those of all the tests;
+at its start a token sits at each $a_i$, so the reset before it is a
+collapse, and before that collapse a token sits at each $(i, \hat q_i)$.
+Tokens at the slots $(i, q)$ and at their partners are made only by start,
+at the slots $(i, q^0_i)$; read$_b$ moves them from $(i, q)$ to $(i,
+\delta_i(q, b))$, the tests to themselves and $S$ to the other half; the
+other resets drop them, and every reset drops the slots from $m$ on. So,
+going back along $y$ from this collapse, the token at $(i, \hat q_i)$ comes
+from the last start before it, with no collapse between, which made it at
+$(i, q^0_i)$; and at each read$_b$ between them it sat at a slot $(i, q)$
+and moved to $(i, \delta_i(q, b))$. So for the letters $b_1, \dots, b_p$ of
+these reads, $\delta_i(q^0_i, b_1 \cdots b_p) = \hat q_i$ for every $i$,
+and the automata accept a common word.
+
+So $P$ violates (H) exactly when $A_1, \dots, A_k$ accept a common word, a
+PSPACE-hard question \cite[Proposition~5.1]{BirgetMargolisMeakinWeil2000},
+as $\cc{PSPACE}$ is closed under complement; and deciding (H) on these
+machines is PSPACE-hard.
+
+(2) \emph{The criterion.} If $P$ satisfies $\Hd{r + c}$, it satisfies (H),
+so its levels are bounded, and by Corollary~\ref{frag:cor-check-double} its
+least $d$, $r + L$ or $r + L + 1$, is at most $r + c$: so $L \le c$, and
+when $L = c$ no vector $T_w(0)$ has the level $L$ at a checked slot. That
+is the condition stated. Conversely, under that condition the levels are at
+most $c$, so $P$ satisfies (H) by the corollary, and its least $d$ is at
+most $r + L + 1 \le r + c$ when $L < c$, and $r + L = r + c$ when $L = c$,
+as no checked slot then has the level $L$.
+
+\emph{Chains.} Fix a word with the letters $w_1, w_2, \dots$ and the
+vectors $k(t) := T_{w_1 \cdots w_t}(0)$. A check of $w_t$ gives its output
+a level of at least $1$ at the time $t$, a \emph{token}, which the later
+letters move by their moves and by $S$, keeping its level, until one uses
+it up at a pair slot or a checked slot of one of its checks, or drops it;
+the slots with a level of at least $1$ hold exactly the tokens. A
+\emph{chain} is a sequence of tokens in which each but the first is made by
+a check that uses up the one before, at its pair slot, a \emph{C-link}, or
+at its checked slot while its pair slot holds a token, an \emph{E-link}.
+Let $c' \ge 1$. Then $k(t)_s \ge c'$ exactly when a chain with at least
+$c' - 1$ E-links has its last token at $s$ at the time $t$. Indeed, along a
+chain, the level of each token is at least $1$ plus the number of E-links
+up to it, as $g(a, b) \ge a$, and $g(a, b) \ge b + 1$ when $a \ge 1$.
+Conversely, a level $k(t)_s \ge 1$ is that of a token, made at some time
+$t' \le t$ at the output $o$ of a check $(c, e, o)$; if $k(t' - 1)_c = 0$
+it is $1$, and the chain is that token alone; otherwise it is $\max(k(t' -
+1)_c, k(t' - 1)_e + 1)$, which is the level of the token at $c$, continued
+by a C-link, or, when $k(t' - 1)_e \ge k(t' - 1)_c \ge 1$, the level plus
+$1$ of the token at $e$, continued by an E-link. By induction on $t$, every
+level is $1$ plus the number of E-links of a chain found in this way.
+
+\emph{The procedure.} Let $c' \ge 1$ and $X$ be a set of slots. A
+nondeterministic procedure decides whether some $k(t)$ has a level of at
+least $c'$ at a slot of $X$. It guesses the letters of the word one at a
+time, keeping none of them. It guesses the token that starts the part of a
+chain that holds its last $c' - 1$ E-links, and keeps the slot of the
+current token of that part as the letters move it; and for each of these
+E-links it guesses the time at which the token that the E-link will find at
+its pair slot is made, and keeps the slot of that token from then on. At
+each letter it checks that the current token is moved, or used up by a check
+that makes the next one, by a C-link or by an E-link whose pair slot holds
+one of the kept tokens, which is then used up and forgotten. It accepts when
+the current token sits at a slot of $X$ after $c' - 1$ E-links. Each kept
+token waits for an E-link after it, so the procedure keeps at most $c' - 1$
+of them besides the current one, and needs $O(c' \log n + \log \lvert P
+\rvert)$ bits, logarithmic in the size of $P$ as $c'$ is fixed. It accepts
+exactly when such chains exist: the tokens it keeps are tokens of the run,
+so each E-link that it counts raises the level by at least $1$; and a chain
+with at least $c' - 1$ E-links, with the tokens at the pair slots of its
+E-links, gives it a way to accept.
+
+So whether $P$ violates $\Hd{r + c}$, that is, whether some level of at
+least $c + 1$ is reached, or one of at least $c$ at a checked slot, is
+decided in nondeterministic logarithmic space; for $c = 0$ the second holds
+as soon as $P$ has a flow other than $S$. By the theorem of Immerman and
+Szelepcs\'enyi \cite{AroraBarak2009}, nondeterministic logarithmic space is
+closed under complement, which gives (2).
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{frag:prop-conveyor}]
@@ -2941,6 +3179,38 @@ $a_k(y) \ge k_1 = L$ at the vector $k$ of this word, for the variable $y$
 of the pair slot $0$, which also sits at the slot $1$; by
 Theorem~\ref{frag:thm-doubling}(2) the least uniform height is $r + L + 1
 = r + m + 2$.
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-check-double-sums}]
+By Lemma~\ref{frag:lem-levels}, the map of a check-and-double flow gives the
+output $o$ of each check $(c, e, o)$ the value $g(k_c, k_e)$, as for the
+example after Corollary~\ref{frag:cor-check-double}, the target $j$ of each
+move from $s$ the value $k_s$, and every other slot the value $0$. This
+gives the maps of $f_1$, $f_2$ and $f_3$, and the ten vectors follow one
+letter at a time, with $g(0, 0) = 1$, $g(1, 1) = 2$, $g(1, 2) = 3$ and
+$g(1, 3) = 4$. The last of them has the level $4$ at the slot $1$, the
+checked slot of $f_1$; so, with $L = 4$,
+Corollary~\ref{frag:cor-check-double} gives the least uniform height $r + L
++ 1 = 7$. The value $L = 4$, and the values at depth $3$, are computed
+(Appendix~\ref{app:checks}). At depth $3$, each map below is that of a
+single check-and-double flow, up to renaming, with $(y_i, y'_i)$ at each
+pair slot, read off as above, and the largest level is reached at a checked
+slot, which gives the heights $r + L + 1$. With the slots $0$ to $7$, the
+flow with two checks has the map
+\begin{leftdisplay}
+T(k) = (k_0, 0, k_4, g(k_3, k_1), k_7, k_2, g(k_5, k_6), 0),
+\end{leftdisplay}
+the sum of two flows with one check each has the maps
+\begin{leftdisplay}
+T_1(k) &= (k_3, k_0, k_5, k_4, 0, k_6, g(k_1, k_2), k_7),\\
+T_2(k) &= (0, 0, 0, g(k_0, k_4), k_3, k_7, 0, 0),
+\end{leftdisplay}
+and the sum of three has the maps
+\begin{leftdisplay}
+T_1(k) &= (k_4, k_1, g(k_6, k_5), k_3, k_7, 0, 0, k_2),\\
+T_2(k) &= (g(k_0, k_4), k_5, 0, k_3, k_6, k_1, 0, k_7),\\
+T_3(k) &= (0, 0, 0, 0, 0, g(k_1, k_0), 0, 0).
+\end{leftdisplay}
 \end{proof}
 
 \begin{proof}[Proof of the claims on halving slots]
@@ -3016,6 +3286,135 @@ $C_r + S$ satisfies (H) and $\Hd{r + m}$. In the matching of one instance
 of $C_r$ linked to itself, $x_0 = (a_1, (a_2, \dots, (a_{m-1}, x_{m-1})
 \dots))$, so the slot $0$ of the left argument holds a term of height $m$,
 and the least uniform height is $r + m$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{frag:lem-gated-laps}]
+(1) Each map $T_f$ is monotone: if $k \le k'$ entry by entry, the pair
+slots $s$ with $k'_s = 0$ are among those with $k_s = 0$, so the piece of a
+variable at $k$ lies in its piece at $k'$, and $a_k(v) \le a_{k'}(v)$; and
+so is $T_S$. So $T_{y^{i+1}}(0) = T_{y^i}(T_y(0)) \ge T_{y^i}(0)$. For $i
+\ge 1$, the path of $y^i$ is solved by $\rho$ given to each copy of each
+instance, as each of its links is a link of the cycle; so this solution is
+an instance of a principal unifier of the path, and the value under $\rho$
+of the right argument of $y_\ell$ is an instance of the right argument of
+the flow of $y^i$, which is $u(T_{y^i}(0))$ up to renaming, by
+Lemma~\ref{frag:lem-levels}. Its term at a slot $s$ is then an instance of
+$z^{[T_{y^i}(0)_s]}$, and its height bounds $T_{y^i}(0)_s$ for every $i$.
+So the vectors $T_{y^i}(0)$ are bounded, and, as they rise, constant from
+some $i_0 \ge 1$ on; and $T_y(k^*) = T_{y^{i_0 + 1}}(0) = k^*$.
+
+(2) In the same way, for $1 \le j \le \ell$, the path of $y^{i_0} y_1 \cdots
+y_j$ is solved by $\rho$ given to each copy, and the value under $\rho$ of
+the right argument of $y_j$ is an instance of $u(T_{y^{i_0} y_1 \cdots
+y_j}(0)) = u(T_{y_1 \cdots y_j}(k^*)) = u(k^j)$; and $k^\ell = k^* = k^0$.
+
+(3) Let the walk be $s_0 \to s_1 \to \dots \to s_\ell = s_0$. Write $R_j$
+for the value under $\rho$ of the arguments that link $y_j$ and $y_{j+1}$,
+with $R_0 := R_\ell$, and $R_j(s)$ for its term at the slot $s$; write
+$X|\pi$ for the subterm of a term $X$ at the address $\pi$, and $X^{[0]} :=
+X$ and $X^{[a + 1]} := (X^{[a]}, X^{[a]})$. Let $y_j = f = [\sy b^-(t), \sy
+b^+(t')]$, and let its step $s \to s'$ be open at $k^{j-1}$, along a path
+of the graph of $f$ from $s$ to $v_{s'}$ whose gates $\gamma$ all have
+$k^{j-1}_\gamma \ge 1$. The variables on the path follow one another
+through its gates, as a whole slot holds one variable. Under $\rho$, $t$
+takes the value $R_{j-1}$, and by (2) $R_{j-1}(\gamma)$ is an instance of
+$z^{[k^{j-1}_\gamma]}$, a pair of two equal terms; so the two variables of
+each gate take equal values, and $v_{s'}$ takes the value of the variable
+of $s$ on the path, which is $R_{j-1}(s)|\pi$ for an address $\pi$, empty when $s$ is a
+whole slot and of length $1$ when it is a pair slot. So $R_j(s') =
+(R_{j-1}(s)|\pi)^{[\mathrm{dbl}_{s'}]}$, and the weight of the step is
+$\mathrm{dbl}_{s'} - |\pi|$; a step of $S$ gives $R_j(\bar s) = R_{j-1}(s)$
+and has the weight $0$.
+
+Let $T := R_0(s_0)$. By induction on $j$, $R_j(s_j) = (T|\sigma_j)^{[a_j]}$
+for an address $\sigma_j$ and a number $a_j \ge 0$ such that $a_j -
+\lvert\sigma_j\rvert$ is the weight of the first $j$ steps: a step with
+$|\pi| = 0$ adds $\mathrm{dbl}$ to $a_{j-1}$; one with $|\pi| = 1$ takes
+$1$ from $a_{j-1}$ when $a_{j-1} \ge 1$, as $(X^{[a]})|\pi = X^{[a - 1]}$
+for $a \ge 1$, and otherwise extends $\sigma_{j-1}$ by $\pi$, before
+$\mathrm{dbl}$ is added. At the end, $T = (T|\sigma)^{[a]}$ with $a -
+\lvert\sigma\rvert = W$, the weight of the walk. If $W > 0$, then $X :=
+T|\sigma$ is $(X^{[a]})|\sigma = X^{[W]}$, which has $X$ as a proper
+subterm. If $W < 0$, let $\sigma'$ be the prefix of $\sigma$ of length $a$;
+then $T|\sigma' = ((T|\sigma)^{[a]})|\sigma' = T|\sigma$, a proper subterm
+of $T|\sigma'$. Both are impossible, so $W = 0$.
+
+(4) For $i \ge 0$, $T_{y^i}(0) \le k^*$ by (1); so, as the maps are
+monotone, the run of $y$ from $T_{y^i}(0)$ lies below the run from $k^*$,
+entry by entry, and an arrow open at a vector is open at every larger one.
+So a closed walk whose steps are open in the run from $T_{y^i}(0)$ has
+them open in the run from $k^*$, and the weight $0$ by (3).
+\end{proof}
+
+The next two lemmas bear on the question whether (H) bounds the levels when
+$\Delta(P)$ has a cycle of negative weight (Section~\ref{rel:open}). Let
+$P$ be a doubling machine of depth $r$, and fix a word with the letters
+$x_1, x_2, \dots$ and the vectors $k(t) := T_{x_1 \cdots x_t}(0)$. A
+\emph{step} from $(t - 1, s)$ to $(t, j)$ is an arrow $s \to j$ of $x_t$
+such that $s$ lies in the piece of $v_j$ at $k(t - 1)$, or the edge of $S$
+when $x_t = S$. By Lemma~\ref{frag:lem-levels}, it gives $k(t)_j \ge k(t -
+1)_s$ plus its weight, and it stays a step, with this inequality, in the
+run of $x_t$ from any vector above $k(t - 1)$; it is \emph{greedy} when the
+equality holds. A \emph{walk} is a sequence of steps, each from where the
+one before ends, and its weight is the sum of theirs. Every level $k(t)_j
+\ge 2$ ends a greedy walk that starts from a level $1$: going back from
+$(t, j)$ while the level is at least $2$, $S$ gives a greedy step from $(t
+- 1, \bar j)$, and a flow a greedy step from $(t - 1, s)$ for a slot $s$ of
+the piece of $v_j$ at which $k(t - 1)_s - \mathrm{pr}_s$ is the largest, as
+this value, $k(t)_j - \mathrm{dbl}_j$, is then at least $1$; the level found
+at $s$ is at least $1$, and $k(0) = 0$. Along a greedy walk, the level at
+its slot is the level where it starts plus its weight so far.
+
+\begin{lemma}[Greedy records]\label{frag:lem-greedy-records}
+Let $P$ satisfy \textup{(H)} on $\{\sy b\}$, and let a greedy walk in the
+run of a word from $0$ start from the level $1$ and reach the weight $N$. At
+its \emph{records}, the first times at which its weight so far is $1, 2,
+\dots, N$, let every level other than the one at the slot of the walk be at
+most $B$. Then $N \le n (B + 1)^{n-1}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+At its records the walk has the levels $2, 3, \dots, N + 1$ at its own
+slot. If $N > n (B + 1)^{n-1}$, more than $(B + 1)^{n-1}$ records lie at one
+slot $\sigma$, and two of them, at the times $t_a < t_b$, have the same
+levels at the other slots, which are at most $B$; then $k(t_a) \le k(t_b)$,
+with $k(t_a)_\sigma < k(t_b)_\sigma$. Let $u := x_1 \cdots x_{t_a}$ and $y
+:= x_{t_a + 1} \cdots x_{t_b}$, which has a letter other than $S$, as the
+part of the walk between $t_a$ and $t_b$ has the weight $W :=
+k(t_b)_\sigma - k(t_a)_\sigma > 0$. As $T_y(k(t_a)) = k(t_b) \ge k(t_a)$
+and $T_y$ is monotone, $T_{u y^i}(0) \ge k(t_a)$ for all $i$, by induction;
+so that part of the walk stays a walk of steps in the run of $y$ from
+$T_{u y^i}(0)$, and $T_{u y^{i+1}}(0)_\sigma \ge T_{u y^i}(0)_\sigma + W$.
+So the levels of the words $u y^i$ are unbounded, which (H) forbids, as in
+the proof of Proposition~\ref{frag:prop-halving}(2).
+\end{proof}
+
+\begin{lemma}[Monotone runs]\label{frag:lem-monotone-runs}
+Let $P$ satisfy \textup{(H)} on $\{\sy b\}$, and let the vectors $k(t)$ of
+the run of a word from $0$ satisfy $k(t - 1) \le k(t)$ for all $t > t_0$.
+Then every level of every $k(t)$ with $t \ge t_0$ is at most $\max(M, 1) + n
+- 1$, where $M$ is the largest level of $k(t_0)$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $t \ge t_0$ and $k(t)_j \ge 2$, and take a greedy walk from a level $1$
+that ends at $(t, j)$; if it starts before $t_0$, keep its part from $t_0$
+on, which starts from a level of at most $M$. Its part between two times
+$t_a < t_b$, both at least $t_0$, at which it sits at one slot $\sigma$, has
+a weight of at most $0$: otherwise, as $k(t_a) \le k(t_b)$, the argument of
+Lemma~\ref{frag:lem-greedy-records} makes the levels of the words $u y^i$
+unbounded, for $u := x_1 \cdots x_{t_a}$ and $y := x_{t_a + 1} \cdots
+x_{t_b}$. Let $\tau_0$ be the first time of the walk, $\sigma_0$ its slot
+there, and $\tau'_0$ the last time at which it sits at $\sigma_0$; then, if
+$\tau'_0 < t$, let $\tau_1 := \tau'_0 + 1$, with its slot $\sigma_1$ there,
+and so on. A slot $\sigma_l$ is not visited after $\tau'_l$, while
+$\sigma_{l'}$, for $l' > l$, is visited at $\tau_{l'} > \tau'_l$; so the
+slots $\sigma_l$ are all different, at most $n$ of them. The walk is made
+of its parts from $\tau_l$ to $\tau'_l$, of weight at most $0$, and of at
+most $n - 1$ single steps from $\tau'_l$ to $\tau_{l+1}$, of weight at most
+$1$; so $k(t)_j \le \max(M, 1) + n - 1$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 19]

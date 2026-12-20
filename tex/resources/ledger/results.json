@@ -3147,8 +3147,8 @@
    "title": "Decidable fragments",
    "label": "thm:fragments",
    "file": "sections/s7-fragments.tex",
-   "line": 791,
-   "end_line": 800,
+   "line": 794,
+   "end_line": 803,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3232,8 +3232,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3021,
-     "end_line": 3039
+     "line": 3420,
+     "end_line": 3438
     }
    ],
    "cites": [
@@ -3281,8 +3281,8 @@
    "title": "Graded clauses",
    "label": "frag:prop-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 969,
-   "end_line": 983,
+   "line": 974,
+   "end_line": 988,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3323,8 +3323,8 @@
    "title": "Deciding (H) on graded clauses",
    "label": "frag:thm-graded-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 1002,
-   "end_line": 1017,
+   "line": 1007,
+   "end_line": 1022,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3364,8 +3364,8 @@
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 1059,
-   "end_line": 1080,
+   "line": 1064,
+   "end_line": 1085,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3398,8 +3398,8 @@
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 1094,
-   "end_line": 1101,
+   "line": 1099,
+   "end_line": 1106,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3430,8 +3430,8 @@
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 1123,
-   "end_line": 1141,
+   "line": 1128,
+   "end_line": 1146,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3469,8 +3469,8 @@
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 1177,
-   "end_line": 1184,
+   "line": 1182,
+   "end_line": 1189,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3499,8 +3499,8 @@
    "title": "Route flows",
    "label": "frag:prop-route-flows",
    "file": "sections/s7-fragments.tex",
-   "line": 1260,
-   "end_line": 1283,
+   "line": 1265,
+   "end_line": 1288,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3546,8 +3546,8 @@
    "title": "Two clauses suffice",
    "label": "frag:thm-two-clauses",
    "file": "sections/s7-fragments.tex",
-   "line": 1361,
-   "end_line": 1371,
+   "line": 1366,
+   "end_line": 1376,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3581,8 +3581,8 @@
    "title": "One flow and the swap",
    "label": "frag:cor-swap",
    "file": "sections/s7-fragments.tex",
-   "line": 1388,
-   "end_line": 1397,
+   "line": 1393,
+   "end_line": 1402,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3617,8 +3617,8 @@
    "title": "Shared values",
    "label": "frag:lem-shared-values",
    "file": "sections/s7-fragments.tex",
-   "line": 1430,
-   "end_line": 1454,
+   "line": 1435,
+   "end_line": 1459,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3652,8 +3652,8 @@
    "title": "Disjoint flows",
    "label": "frag:prop-disjoint",
    "file": "sections/s7-fragments.tex",
-   "line": 1475,
-   "end_line": 1492,
+   "line": 1480,
+   "end_line": 1497,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3688,8 +3688,8 @@
    "title": "One orbit",
    "label": "frag:prop-one-orbit",
    "file": "sections/s7-fragments.tex",
-   "line": 1515,
-   "end_line": 1531,
+   "line": 1520,
+   "end_line": 1536,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3724,8 +3724,8 @@
    "title": "Shift-graded products",
    "label": "frag:lem-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1567,
-   "end_line": 1581,
+   "line": 1572,
+   "end_line": 1586,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3764,8 +3764,8 @@
    "title": "Shift-graded clauses",
    "label": "frag:thm-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1596,
-   "end_line": 1616,
+   "line": 1601,
+   "end_line": 1621,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3809,8 +3809,8 @@
    "title": "Chains",
    "label": "frag:ex-chains",
    "file": "sections/s7-fragments.tex",
-   "line": 1672,
-   "end_line": 1687,
+   "line": 1677,
+   "end_line": 1692,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3835,8 +3835,8 @@
    "title": "Ring heights of two clauses",
    "label": "frag:prop-ring-heights",
    "file": "sections/s7-fragments.tex",
-   "line": 1700,
-   "end_line": 1715,
+   "line": 1705,
+   "end_line": 1720,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3871,8 +3871,8 @@
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 1760,
-   "end_line": 1779,
+   "line": 1765,
+   "end_line": 1784,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3903,8 +3903,8 @@
    "title": "Slots",
    "label": "frag:thm-slots",
    "file": "sections/s7-fragments.tex",
-   "line": 1838,
-   "end_line": 1858,
+   "line": 1843,
+   "end_line": 1863,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -3939,8 +3939,8 @@
    "title": "Levels",
    "label": "frag:lem-levels",
    "file": "sections/s7-fragments.tex",
-   "line": 1920,
-   "end_line": 1927,
+   "line": 1925,
+   "end_line": 1932,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -3964,6 +3964,8 @@
    "cites_sections": [],
    "cited_by": [
     "frag:thm-doubling",
+    "frag:ex-check-double-sums",
+    "frag:lem-gated-laps",
     "frag:lem-stack-rounds"
    ],
    "fingerprint": "e5f8fe3ad5ece104",
@@ -3979,8 +3981,8 @@
    "title": "Doubling machines",
    "label": "frag:thm-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 1959,
-   "end_line": 1977,
+   "line": 1964,
+   "end_line": 1982,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4005,6 +4007,8 @@
    "cited_by": [
     "thm:fragments",
     "frag:cor-check-double",
+    "frag:prop-pumping-zero",
+    "frag:thm-check-double-cost",
     "frag:prop-conveyor",
     "frag:lem-stack-rounds"
    ],
@@ -4021,8 +4025,8 @@
    "title": "Check-and-double flows",
    "label": "frag:cor-check-double",
    "file": "sections/s7-fragments.tex",
-   "line": 2013,
-   "end_line": 2021,
+   "line": 2019,
+   "end_line": 2029,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4032,7 +4036,7 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 2875,
-     "end_line": 2888
+     "end_line": 2902
     }
    ],
    "cites": [
@@ -4040,23 +4044,26 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:fragments"
+    "thm:fragments",
+    "frag:prop-pumping-zero",
+    "frag:thm-check-double-cost",
+    "frag:ex-check-double-sums"
    ],
-   "fingerprint": "c8cf3686340b826b",
-   "proof_fingerprint": "e2f79cb345bf0711",
-   "statement": "Let $P$ be a doubling machine of depth $r$ whose flows other than $S$ are\ncheck-and-double flows, and let $q$ be the number of the slots at which\none of these has a double. Then\n$P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when its levels are\nbounded, and then $L \\le 1 + q 2^{n-1}$, and $P$ satisfies $\\Hd{r + q\n2^{n-1} + 2}$. In particular, $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$\nwhen its levels are at most $1$.",
+   "fingerprint": "a08305307f217a7d",
+   "proof_fingerprint": "aedf7228834a23df",
+   "statement": "Let $P$ be a doubling machine of depth $r$ whose flows other than $S$ are\ncheck-and-double flows, and let $q$ be the number of the slots at which\none of these has a double. Then\n$P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when its levels are\nbounded. Then $L \\le 1 + q 2^{n-1}$, and the least $d$ such that $P$\nsatisfies $\\Hd{d}$ on $\\{\\sy b\\}$ is $r + L + 1$ if some vector $T_w(0)$\nhas the level $L$ at the checked slot of a check of a flow of $P$, and $r +\nL$ otherwise; so $P$ satisfies $\\Hd{r + q 2^{n-1} + 2}$. In particular, $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$\nwhen its levels are at most $1$.",
    "checks": []
   },
   {
-   "id": "RES-148",
+   "id": "RES-151",
    "kind": "proposition",
    "name": "Proposition",
    "number": "7.34",
-   "title": "The conveyor",
-   "label": "frag:prop-conveyor",
+   "title": "Pumping from $0$",
+   "label": "frag:prop-pumping-zero",
    "file": "sections/s7-fragments.tex",
-   "line": 2051,
-   "end_line": 2056,
+   "line": 2060,
+   "end_line": 2064,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4065,8 +4072,74 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2890,
-     "end_line": 2944
+     "line": 2904,
+     "end_line": 2955
+    }
+   ],
+   "cites": [
+    "frag:cor-check-double",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "0ae41c12b756f473",
+   "proof_fingerprint": "f3520a33a7bbacf6",
+   "statement": "Let $P$ be as in Corollary~\\ref{frag:cor-check-double}. Then $P$ violates\n\\textup{(H)} on $\\{\\sy b\\}$ exactly when, for some word $y$, the levels of\nthe words $y^i$, $i \\ge 1$, are unbounded.",
+   "checks": []
+  },
+  {
+   "id": "RES-152",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.35",
+   "title": "Deciding (H) with checks",
+   "label": "frag:thm-check-double-cost",
+   "file": "sections/s7-fragments.tex",
+   "line": 2085,
+   "end_line": 2096,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_check_double.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2957,
+     "end_line": 3126
+    }
+   ],
+   "cites": [
+    "frag:cor-check-double",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "dcc6b2b92c08e2e3",
+   "proof_fingerprint": "ed488502f501c59e",
+   "statement": "Let $P$ be as in Corollary~\\ref{frag:cor-check-double}, of depth $r$.\n\\begin{enumerate}\n\\item Deciding whether $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ is\n  PSPACE-complete.\n\\item Let $c \\ge 0$ be fixed. Then $P$ satisfies $\\Hd{r + c}$ on $\\{\\sy\n  b\\}$ exactly when no vector $T_w(0)$ has a level of at least $c + 1$, nor\n  a level of at least $c$ at the checked slot of a check of a flow of $P$;\n  and whether it does is decided in nondeterministic logarithmic space,\n  measured in the size of $P$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-148",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.36",
+   "title": "The conveyor",
+   "label": "frag:prop-conveyor",
+   "file": "sections/s7-fragments.tex",
+   "line": 2135,
+   "end_line": 2140,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3128,
+     "end_line": 3182
     }
    ],
    "cites": [
@@ -4080,15 +4153,51 @@
    "checks": []
   },
   {
+   "id": "RES-153",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.37",
+   "title": "Sums of check-and-double flows",
+   "label": "frag:ex-check-double-sums",
+   "file": "sections/s7-fragments.tex",
+   "line": 2157,
+   "end_line": 2189,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_check_double.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3184,
+     "end_line": 3214
+    }
+   ],
+   "cites": [
+    "frag:lem-levels",
+    "frag:cor-check-double"
+   ],
+   "cites_sections": [
+    "app:checks",
+    "frag:app-doubling"
+   ],
+   "cited_by": [],
+   "fingerprint": "fb186d78817b4cf8",
+   "proof_fingerprint": "37d02d83710a8ebd",
+   "statement": "At depth $2$, the flows\n\\begin{leftdisplay}\nf_1 &:= [\\sy b^-((((y, y'), y), (u, x))),\\ \\sy b^+((((y', y'), w), (u,\n  x)))],\\\\\nf_2 &:= [\\sy b^-((((y, y'), y), (u, x))),\\ \\sy b^+(((w, (y', y')), (u,\n  x)))],\\\\\nf_3 &:= [\\sy b^-(((v, (y, y')), (y, x))),\\ \\sy b^+(((v, (y', y')), (w,\n  x)))]\n\\end{leftdisplay}\nhave one check each, $(0, 1, 0)$, $(0, 1, 1)$ and $(1, 2, 1)$, and drop no\nslot. With $g$ as above, their maps are\n\\begin{leftdisplay}\nT_{f_1}(k) &= (g(k_0, k_1), 0, k_2, k_3), \\qquad T_{f_2}(k) = (0, g(k_0,\n  k_1), k_2, k_3),\\\\\nT_{f_3}(k) &= (k_0, g(k_1, k_2), 0, k_3),\n\\end{leftdisplay}\nand from $0$ the word $f_1 f_3 S f_1 S f_3 f_1 S f_2 f_3$ passes through\nthe vectors\n\\begin{leftdisplay}\n&(1, 0, 0, 0),\\ (1, 1, 0, 0),\\ (0, 0, 1, 1),\\ (1, 0, 1, 1),\\ (1, 1, 1,\n  0),\\\\\n&(1, 2, 0, 0),\\ (3, 0, 0, 0),\\ (0, 0, 3, 0),\\ (0, 1, 3, 0),\\ (0, 4, 0, 0).\n\\end{leftdisplay}\nA computation of the vectors $T_w(0)$, which are finitely many, gives $L =\n4$ for $f_1 + f_2 + f_3 + S$ (Appendix~\\ref{app:checks}), above the largest\nlevel $3$ of the conveyor $K_2$; as the level $4$ above sits at the checked\nslot $1$ of $f_1$, the least uniform height is $2 + 4 + 1 = 7$. At depth\n$3$, where $K_3$ has $L = 5$, the same computation finds $L = 6$ for one\nflow with two checks, $L = 9$ for a sum of two flows with one check each,\nand $L = 15$ for a sum of three, with the least uniform heights $10$, $13$\nand $19$; Appendix~\\ref{frag:app-doubling} gives their maps.",
+   "checks": []
+  },
+  {
    "id": "RES-149",
    "kind": "example",
    "name": "Example",
-   "number": "7.35",
+   "number": "7.38",
    "title": "Halving",
    "label": "frag:ex-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2072,
-   "end_line": 2077,
+   "line": 2194,
+   "end_line": 2199,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4109,12 +4218,12 @@
    "id": "RES-150",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.36",
+   "number": "7.39",
    "title": "Halving slots",
    "label": "frag:prop-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2106,
-   "end_line": 2125,
+   "line": 2228,
+   "end_line": 2247,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4123,22 +4232,56 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "frag:lem-greedy-records"
+   ],
    "fingerprint": "c405d271c72e746d",
    "proof_fingerprint": null,
    "statement": "Let $P$ be a doubling machine of depth $r$.\n\\begin{enumerate}\n\\item If $r = 1$ and $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$, $P$ has no\n  halving slot.\n\\item Let $\\Delta(P)$ have no cycle of negative weight. Then the levels of\n  $P$ are bounded exactly when no cycle of $\\tilde G(P)$ has an edge of\n  positive weight. If they are unbounded, there are words $u$ and $y$ such\n  that the levels of the words $u y^i$, $i \\ge 1$, are unbounded. If $P$\n  satisfies \\textup{(H)} on $\\{\\sy b\\}$, its levels are bounded and it\n  satisfies $\\UH$ on $\\{\\sy b\\}$.\n\\item For $r \\ge 2$ and $m := 2^{r-1}$, let $C_r$ be the machine flow of\n  depth $r$ whose left argument has the pair $(a_s, x_s)$ at each slot $s <\n  m$ and a variable with one place at each other slot, and whose right\n  argument has $x_{j-1}$ at each slot $1 \\le j \\le m - 1$ and a new\n  variable at each other slot. Then $C_r + S$ satisfies \\textup{(H)} on\n  $\\{\\sy b\\}$, its levels are all $0$, and its least uniform height is $r +\n  m$.\n\\end{enumerate}",
    "checks": []
   },
   {
+   "id": "RES-154",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.40",
+   "title": "Gated laps",
+   "label": "frag:lem-gated-laps",
+   "file": "sections/s7-fragments.tex",
+   "line": 2292,
+   "end_line": 2308,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3291,
+     "end_line": 3347
+    }
+   ],
+   "cites": [
+    "frag:lem-levels"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4d72789ed1c0ef10",
+   "proof_fingerprint": "a8354894182a8fac",
+   "statement": "Let $P$ be a doubling machine of depth $r$, and $y = y_1 \\cdots y_\\ell$ a\nword with a letter other than $S$ whose matching closed into a cycle has a\nsolution $\\rho$.\n\\begin{enumerate}\n\\item The vectors $T_{y^i}(0)$ rise with $i$ and are constant from some $i$\n  on; their last value $k^* := k^*(y)$ satisfies $T_y(k^*) = k^*$.\n\\item Let $k^0, \\dots, k^\\ell$ be the run of $y$ from $k^*$. Then the value\n  under $\\rho$ of the arguments that link the instances of $y_i$ and\n  $y_{i+1}$, with $y_{\\ell + 1} := y_1$, is an instance of $u(k^i)$.\n\\item A closed walk of $\\Delta(P)$ that follows $y$, and whose step at each\n  letter $y_i$ is open at $k^{i-1}$, has weight $0$.\n\\item For every $i \\ge 0$, a closed walk of nonzero weight that follows $y$\n  has a step, at some letter $y_j$, that is not open at $T_{y_1 \\cdots\n  y_{j-1}}(T_{y^i}(0))$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.37",
+   "number": "7.41",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 2166,
-   "end_line": 2193,
+   "line": 2347,
+   "end_line": 2374,
    "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -4147,23 +4290,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3045,
-     "end_line": 3080
+     "line": 3444,
+     "end_line": 3479
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3082,
-     "end_line": 3101
+     "line": 3481,
+     "end_line": 3500
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3103,
-     "end_line": 3141
+     "line": 3502,
+     "end_line": 3540
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3143,
-     "end_line": 3171
+     "line": 3542,
+     "end_line": 3570
     }
    ],
    "cites": [
@@ -5534,8 +5677,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2946,
-     "end_line": 3019
+     "line": 3216,
+     "end_line": 3289
     }
    ],
    "cites": [
@@ -5557,10 +5700,76 @@
    "checks": []
   },
   {
-   "id": "RES-118",
+   "id": "RES-155",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.26",
+   "title": "Greedy records",
+   "label": "frag:lem-greedy-records",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 3368,
+   "end_line": 3374,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3377,
+     "end_line": 3391
+    }
+   ],
+   "cites": [
+    "frag:prop-halving"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:lem-monotone-runs"
+   ],
+   "fingerprint": "6fbc9e2f8e561d27",
+   "proof_fingerprint": "ed86496c7a92640c",
+   "statement": "Let $P$ satisfy \\textup{(H)} on $\\{\\sy b\\}$, and let a greedy walk in the\nrun of a word from $0$ start from the level $1$ and reach the weight $N$. At\nits \\emph{records}, the first times at which its weight so far is $1, 2,\n\\dots, N$, let every level other than the one at the slot of the walk be at\nmost $B$. Then $N \\le n (B + 1)^{n-1}$.",
+   "checks": []
+  },
+  {
+   "id": "RES-156",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.27",
+   "title": "Monotone runs",
+   "label": "frag:lem-monotone-runs",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 3393,
+   "end_line": 3398,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3401,
+     "end_line": 3418
+    }
+   ],
+   "cites": [
+    "frag:lem-greedy-records"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "33a08f28e57b703d",
+   "proof_fingerprint": "e9a697836920848d",
+   "statement": "Let $P$ satisfy \\textup{(H)} on $\\{\\sy b\\}$, and let the vectors $k(t)$ of\nthe run of a word from $0$ satisfy $k(t - 1) \\le k(t)$ for all $t > t_0$.\nThen every level of every $k(t)$ with $t \\ge t_0$ is at most $\\max(M, 1) + n\n- 1$, where $M$ is the largest level of $k(t_0)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-118",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.28",
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",
@@ -5594,8 +5803,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1327,
-   "end_line": 1336,
+   "line": 1332,
+   "end_line": 1341,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -5606,8 +5815,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1644,
-   "end_line": 1661,
+   "line": 1649,
+   "end_line": 1666,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -5618,8 +5827,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1749,
-   "end_line": 1757,
+   "line": 1754,
+   "end_line": 1762,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
