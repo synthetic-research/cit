@@ -312,7 +312,12 @@ and $\alpha^* \tm \alpha$ alone decides
 a configuration $E_0 \ne \emptyconf$ and stack on a shift set along it,
 such as $\foc_+^{\mathrm{sw}}$, which has no shift set along $\emptyconf$
 and adds with no gain (Lemma~\ref{proofs:lem:shape}(3) and
-Corollary~\ref{proofs:cor:every-formula}(4)). The integral foci, $\foc_+$
+Corollary~\ref{proofs:cor:every-formula}(4)); and at the foci that
+isolate a configuration whose accepted multiples are the terms of an
+arithmetic progression, such as $\foc^\theta$ for every $\theta > 0$,
+which has no shift set when $\theta$ is not an integer
+(Lemma~\ref{proofs:lem:registers}(2) and
+Corollary~\ref{proofs:cor:every-formula}(5)). The integral foci, $\foc_+$
 among them, $\foc_{1/2}$ and $\foc_{\mathrm{dy}}$ stack on such a shift
 set (Corollary~\ref{proofs:cor:every-formula} and
 Remark~\ref{proofs:rem:tame-foci}); so at $\foc_+$ \tgt\ types
@@ -327,8 +332,8 @@ does harm: $\unitm \tp (\alpha^* \tm \alpha)$ has the uniform points $s +
 $\foc_+$ not $w$ (Proposition~\ref{prop:units}(4) and~(5)).
 
 For $D^* \tm D$ less is needed: a gain from some level, without any
-shift set, is enough (Theorem~\ref{proofs:thm:gain}), as at the foci
-$\foc^\theta$ for every $\theta > 0$. One design then reaches every
+shift set or arithmetic progression, is enough
+(Theorem~\ref{proofs:thm:gain}). One design then reaches every
 accepted scalar (Proposition~\ref{proofs:prop:register-design}), and when
 the accepted multiples of $\emptyconf$ take no interval of values, $\pi$
 is the only uniform point exactly in the third class. The literal-free
@@ -350,17 +355,29 @@ open is the following.
   $\pi$ is the only uniform point of $D^* \tm D$? Besides (N1) to~(N4),
   it is necessary that $\zs$ is not a uniform point. The third class alone
   decides at the foci that stack on a gapped shift set, at those of
-  Lemma~\ref{proofs:lem:shape}(3), and at those of
+  Lemma~\ref{proofs:lem:shape}(3) and of
+  Lemma~\ref{proofs:lem:registers}(2), and at those of
   Theorem~\ref{proofs:thm:gain}(1), whose accepted multiples of
   $\emptyconf$ take no interval of values.
-\item At the foci $\foc^\theta$ with $\theta$ not an integer, do \tgt\
-  types characterise the proofs of every unit-free formula?
-  Theorem~\ref{proofs:thm:gain} answers for $D^* \tm D$, and these foci
-  have no shift set. Corollary~\ref{proofs:cor:every-formula}(5) leaves
-  the proof nets with a whole number $\rho \ge 1$ of copies of
-  $\emptyconf$, and the mix nets of proofs with $k \ge 1$ mix rules and
-  $\rho + k \theta$ an integer; a test that meets the series of a proof
-  net in $[\nil]$ would exclude the former.
+\item At the focus that accepts exactly the scalars $\lambda \emptyconf$
+  and $\lambda [\nil]$ for $\lambda \ge 1$, do \tgt\ types characterise
+  the proofs of every unit-free formula? It isolates $\emptyconf$ and
+  $[\nil]$, stacks on the shift set $[1, \infty)$ along both, and absorbs
+  only $\zs$; so among the series $r + \lambda$, for a scalar $r$ and a
+  mix net $\lambda$, only the series of the proof nets are uniform points
+  (Theorem~\ref{proofs:thm:every-formula}(1) and~(2)). But its accepted
+  multiples of $\emptyconf$ and of $[\nil]$ take intervals of values, so
+  the shape lemma does not apply.
+\item At a focus of the third class that accepts only scalars with finite
+  weights, isolates $\emptyconf$ and accepts multiples of $\emptyconf$
+  that take no interval of values, do \tgt\ types characterise the proofs
+  of every unit-free formula when these multiples do not form an
+  arithmetic progression and the focus stacks on no shift set? The shape
+  lemma needs a gain from some level, and the register lemma a shift set
+  or an arithmetic progression. The focus that accepts exactly the scalars
+  $\lambda \emptyconf$ for the numbers $\lambda = \frac12 + n$ and $\lambda
+  = \frac13 + n$, for the integers $n \ge 0$, and $[\nil]$ has none of
+  them.
 \item Which series are uniform points at $\foc_\ge$? The scalars $r
   \emptyconf$ with $r \ge 1$ are uniform points of $D^* \tm D$
   (Proposition~\ref{proofs:prop:ge-sw}), so the shape lemma fails there.
