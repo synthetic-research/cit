@@ -1440,7 +1440,8 @@ must carry products, and at some foci of the class the wire is open
 (Corollary~\ref{proofs:cor:third-class}). At the foci that stack on a
 gapped shift set, and at those of Lemma~\ref{proofs:lem:shape}(2), which
 add with a gain from some level and accept multiples of one configuration
-that take no interval of values, the third class is enough for every
+that take no interval of values above some level, the third class is
+enough for every
 unit-free formula
 (Theorem~\ref{proofs:thm:every-formula}), and for $D^* \tm D$ alone at a
 wider family (Theorem~\ref{proofs:thm:gain}).
@@ -2491,14 +2492,59 @@ mix rule, gives for every accepted scalar $f$ a test of $D^* \tm D$ that
 meets $\pi$ in $f$; it is a test $z$ of $D$ plus a test of each leaf of
 $D^*$, so that $f$ is the outcome of $z$ on a sum $u + x + v + y$.
 
+\paragraph{Half-lines and scale factors.} Let $\foc$ add along $E_0$ with
+the gain $\kappa$ from the level $\sigma_0$. If $S_\foc(E_0)$ includes an
+interval $[a, a + \varepsilon]$ with $a \ge \sigma_0$ and $\varepsilon >
+0$, it includes the intervals $I_k := [k a + (k - 1) \kappa, k a + (k -
+1) \kappa + k \varepsilon]$ for the integers $k \ge 1$, by induction, as
+$I_{k + 1} = I_k + I_1 + \kappa$; and $I_k$ meets $I_{k + 1}$ once $k
+\varepsilon \ge a + \kappa$. So either $S_\foc(E_0) \cap [\sigma_0,
+\infty)$ includes no interval of positive length, or $S_\foc(E_0)$
+includes a half-line $[h, \infty)$ with $h > 0$.
+Theorem~\ref{proofs:thm:gain} below treats the first case in~(1); in the
+second, its parts~(2) and~(3) treat foci with $E_0 = \emptyconf$, and
+part~(4) foci with $E_0 \ne \emptyconf$.
+
+For a term $s$ and a leaf $j$ of $D$, let $w_j(s)$ be the wire $w_j$ of
+$\pi$ with the argument $s$ at both ends, so that $w_j = w_j(y)$ for a
+variable $y$. For a series $\sigma$ on the interface of $D^* \tm D$ and a
+ground term $c$, let $\lambda_j(c)$ be the total weight in $\sigma$ of the
+clauses $w_j(s)$ whose term $s$ unifies with $c$, and $\lambda_j$ the
+total weight of all the clauses $w_j(s)$. A configuration $E \ne
+\emptyconf$ without literals is a \emph{register direction} of $\foc$ when
+$\foc$ isolates $E$ and adds along $E$ with a gain from some level. A
+number $0 < \theta < 1$ is a \emph{scale factor} of $\foc$ when, for every
+register direction $E$ and all scalars $s_1, \dots, s_K$ with the weight
+$0$ on $E$, $\foc$ accepts $\sum_k \theta^k s_k$ whenever it accepts
+$\sum_k s_k$. If $\theta$ is a scale factor, $E$ a register direction,
+and $\foc$ accepts $t s$ for a number $t > 0$ and a scalar $s$ with the
+weight $0$ on $E$, then $\foc$ accepts $t' s$ for $0 < t' \le \theta t$:
+with $s_1 := (1 - \varphi) t s$, $s_K := \varphi t s$ and $s_k := \zs$
+for $1 < k < K$, it accepts $(\theta (1 - \varphi) + \theta^K \varphi) t
+s$, and this factor runs over $(0, \theta]$ as $\varphi$ runs over $[0,
+1]$ and $K$ over the integers $K \ge 2$. So $\foc$ has no scale factor
+when, for some register direction $E$ and some scalar $s$ with the weight
+$0$ on $E$, the numbers $t$ with $\foc(t s)$ form a nonempty set that
+includes no interval $(0, \varepsilon)$ with $\varepsilon > 0$.
+
+Fix two symbols $\sy e$ and $\sy e'$, different from each other and from
+$\nil$. For sets $S$ and $T$ of positive numbers, let $\foc_S$ accept
+exactly the scalars $\lambda \emptyconf$ and $\lambda [\nil]$ for
+$\lambda \in S$; let $\foc^T_{\sy e}$ accept exactly these scalars for
+$\lambda > 0$, and the scalars $\lambda [\sy e]$ for $\lambda \in T$; and
+let $\foc^T_{\sy e\sy e'}$ accept exactly the same multiples of
+$\emptyconf$ and of $[\nil]$, and the scalars $\lambda ([\sy e] + [\sy
+e'])$ for $\lambda \in T$.
+
 \begin{theorem}[Foci with a gain]\label{proofs:thm:gain}
 Let $\foc$ accept only scalars with finite weights, isolate a
 configuration $E_0$ without literals and add along $E_0$ with a gain from
 some level (Section~\ref{sec:every-formula}; for $E_0 = \emptyconf$, as
 above), and consider \tgt\ types.
 \begin{enumerate}
-\item If $S_\foc(E_0)$ includes no interval of positive length, the
-  uniform points of $D^* \tm D$ are the series $\pi + c E_0$ for the
+\item If $S_\foc(E_0) \cap [\sigma, \infty)$ includes no interval of
+  positive length for some number $\sigma$, the uniform points of $D^*
+  \tm D$ are the series $\pi + c E_0$ for the
   numbers $c \ge 0$ such that $\foc$ absorbs $c E_0$; so $\pi$ is the only
   one exactly when $\foc$ lies in the third class.
 \item If $E_0 = \emptyconf$, $\foc$ adds with a gain, and $N_\foc$ is
@@ -2509,6 +2555,16 @@ above), and consider \tgt\ types.
 \item If $E_0 = \emptyconf$, $\foc$ adds with a gain and $N_\foc
   \subseteq \{\zs\}$, then $\pi$ is the only uniform point of $D^* \tm D$
   exactly when $\foc$ lies in the third class.
+\item Let $E_0 \ne \emptyconf$, let $S_\foc(E_0)$ include a half-line
+  $[h, \infty)$ with $h > 0$, and let $\foc$ lie in the third class.
+  Every uniform point $\sigma$ of $D^* \tm D$ is $\rho E_0 + \sum_{j, s}
+  \sigma(w_j(s)) \, w_j(s)$, over the leaves $j$ of $D$ and the terms
+  $s$, for a number $\rho \ge 0$, with $\lambda_j \le 1$ at every leaf;
+  under~\textup{(N4)}, $\rho = 0$. Under~\textup{(N4)}, $\pi$ is the only
+  uniform point if moreover (a)~$\foc$ isolates a configuration $E'$
+  without literals, possibly $\emptyconf$, such that $S_\foc(E')$
+  includes a half-line but not $(0, \infty)$, or (b)~$\foc$ rejects $\zs$
+  and has no scale factor.
 \end{enumerate}
 For $\theta > 0$, let $\foc^\theta$ accept exactly the scalars $(\theta +
 n) \emptyconf$ for the integers $n \ge 0$, and $[\nil]$, and let
@@ -2517,7 +2573,10 @@ Both meet these hypotheses, with the gain $\lceil \theta \rceil -
 \theta$, or $1$ if $\theta$ is an integer. So $\pi$ is the only uniform
 point of $D^* \tm D$ at $\foc^\theta$, for every rational or irrational
 $\theta > 0$, and at $\foc^\theta_0$ exactly when $\theta$ is not an
-integer. It is the only one at $\foc_{\mathrm{ex}}$ as well.
+integer. It is the only one at $\foc_{\mathrm{ex}}$ as well, and,
+by~(4), at $\foc_{[1, \infty)}$, at $\foc^T_{\sy e}$ for $T = (\frac12,
+1]$ and for $T = T_2 := \{2^{-n} : n \ge 0\}$, and at $\foc^{(0,
+1]}_{\sy e\sy e'}$.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -2540,6 +2599,21 @@ $\foc_{\mathrm{ex}}$ also stacks on the gapped shift set $\{10, 11,
 shows only that a gain from some level is a weaker hypothesis than a
 gain.
 
+Part~(4) (Appendix~\ref{proofs:app-closed-wire}) takes Step~1 of the
+shape lemma at the level $h$, where the weights at a leaf need not add up
+to $1$: a uniform point is a multiple of $E_0$ plus clauses with two
+literals on one atom. A test of $D$ that joins the leaves $1$ and~$2$
+closes a cycle with each pair within $D$; a point that carries $s^*$ on
+the arguments of a pair within $D^*$ makes the pair leave $s^*$ beside
+$E_0$; and a ground probe catches the wires that change their term. Divergent sums $\sum_k (r \lambda_j(c))^k$
+give $\lambda_j \le 1$. A gap at $h_0$ in $S_\foc(E')$ gives $\lambda_j(c)
+\ge 1$, as the outcomes of one test fill an interval around $h_0$. Without
+a gap, the design of Proposition~\ref{proofs:prop:register-design}, along
+a register direction and with a clause of $k$ literals for the scalar $s_k$
+of a family, turns the outcome $\sum_k s_k$ into $\sum_k P^k s_k$, where
+$P$ is a product of four of the weights $\lambda_j(c)$; so $P$ is $1$ or a
+scale factor.
+
 \paragraph{A fifth condition.} The scalar $\zs$ is a series on the
 interface of $D^* \tm D$ other than $\pi$, so \tgt\ types also need
 \begin{enumerate}
@@ -2556,15 +2630,16 @@ $N_\foc$: in the design of Proposition~\ref{proofs:prop:register-design},
 with $s^* \in N_\foc$, the test of $D$, the point $\sum_E s^*(E) \, [\sy
 a^+(t), E]$, the test $[\sy a^-(t)]$, the point $[\sy a^+(t_0)]$ and the
 test $s_0 [\sy a^-(t_0)] + [\sy a^-(t_1)] + [\sy a^-(t_3)]$ have no clause
-without literals, so their literal-free sum is $\zs$. Fix two symbols $\sy
-e$ and $\sy e'$, different from each other and from $\nil$. Let
+without literals, so their literal-free sum is $\zs$. With the symbols
+$\sy e$ and $\sy e'$ fixed before Theorem~\ref{proofs:thm:gain}, let
 $\foc_{\sy e}$ accept exactly the scalars $\lambda \emptyconf$ and
 $\lambda [\nil]$ for $\lambda \ge 0$, and $[\sy e]$; let $\foc_{\sy e\sy
 e'}$ accept exactly the scalars $\lambda \emptyconf$ and $\lambda [\nil]$
 for $\lambda > 0$, $\zs$, and $[\sy e] + [\sy e']$; and let $\foc_{\sy
 e/2}$ accept exactly the scalars $\lambda \emptyconf$ and $\lambda
 [\nil]$ for $\lambda > 0$, and $\lambda [\sy e]$ for $0 < \lambda \le
-\frac12$ and for $\lambda = 1$.
+\frac12$ and for $\lambda = 1$, so that $\foc_{\sy e/2} = \foc^T_{\sy
+e}$ for $T = (0, \frac12] \cup \{1\}$.
 
 \begin{proposition}[Five conditions]\label{proofs:prop:five-conditions}
 Consider \tgt\ types.
@@ -2574,6 +2649,16 @@ Consider \tgt\ types.
 \item At $\foc_{\sy e/2}$, \textup{(N1)} to~\textup{(N5)} hold, and
   $\theta w_1 + w_2 + w_3 + w_4$ is a uniform point of $D^* \tm D$ for $0
   < \theta \le \frac12$.
+\item For each configuration $E$ without literals, let $T_E$ be a set of
+  positive numbers, with $T_E = (0, \infty)$ for at least two
+  configurations $E$, every other $T_E$ bounded, and some $T_E$ bounded
+  and not empty; let $\foc$ accept exactly the scalars $\lambda E$ with
+  $\lambda \in T_E$. For each bounded nonempty $T_E$, let $\tau_E := \sup
+  T_E$, and let $\varepsilon_E$ be the supremum of the numbers
+  $\varepsilon \ge 0$ with $(0, \varepsilon) \subseteq T_E$. Then $\pi$ is
+  the only uniform point of $D^* \tm D$ exactly when the numbers
+  $\varepsilon_E / \tau_E$ have the infimum $0$; otherwise $\theta w_1 +
+  w_2 + w_3 + w_4$ is a uniform point for every $\theta > 0$ below it.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -2600,7 +2685,13 @@ $A$: otherwise a lossy map applied to this point would keep the
 interaction and add a literal-free part beside $[\sy e]$. The wire
 $\theta w_1$ multiplies the weight of such an interaction by at most
 $\theta$, so an outcome $[\sy e]$ becomes $\lambda [\sy e]$ with $0 <
-\lambda \le \frac12$.
+\lambda \le \frac12$. Part~(3) reads the scalars on the configurations
+with bounded weights: at $\foc_{\sy e/2}$ the infimum is $\frac12$, and
+at $\foc^T_{\sy e}$ with a bounded nonempty $T$, $\pi$ is the only
+uniform point exactly when $T$ includes no interval $(0, \varepsilon)$
+with $\varepsilon > 0$. One direction is
+Theorem~\ref{proofs:thm:gain}(4)(b), and the other runs the argument
+of~(2) with $\theta$ below the infimum.
 
 So at $\foc_+$ \tgt\ types characterise the proofs of $\alpha^* \tm
 \alpha$ (Proposition~\ref{proofs:prop:q-plus}) and those of $D^* \tm D$,
@@ -2670,7 +2761,8 @@ Section~\ref{sec:finite-tests}.
 Theorem~\ref{proofs:thm:d-uniform} settles $D^* \tm D$ at the foci that
 stack on a gapped shift set, and Theorem~\ref{proofs:thm:gain}(1) at the
 foci that isolate $\emptyconf$, add with a gain from some level and accept
-multiples of $\emptyconf$ that take no interval of values. At these foci
+multiples of $\emptyconf$ that take no interval of values above some
+level. At these foci
 the same holds for
 every unit-free formula, and $\alpha^* \tm \alpha$ alone decides; and so it
 does with a configuration other than $\emptyconf$, such as $[\nil]$, in
@@ -2838,8 +2930,8 @@ Consider \tgt\ types, and let $\foc$
 \item stack on a gapped shift set, or
 \item accept only scalars with finite weights, and, for a configuration
   $E_0$ without literals, isolate $E_0$, add along $E_0$ with a gain from
-  some level, and let $S_\foc(E_0)$ include no interval of positive
-  length, or
+  some level, and let $S_\foc(E_0) \cap [\sigma, \infty)$ include no
+  interval of positive length for some number $\sigma$, or
 \item accept only scalars with finite weights, and, for a configuration
   $E_0 \ne \emptyconf$ without literals, isolate $E_0$, stack on a shift
   set along $E_0$ that holds a positive number, and let $S_\foc(E_0)$
@@ -2874,7 +2966,7 @@ $\lambda$ is a linking. Finally the trap test of
 Section~\ref{sec:linkings} runs with a free weight in place of an infinite
 one: if $\lambda$ has a cycle in some switching, the trap test meets $u$
 in a scalar of infinite weight. In case~(2) the gain plays the part of the
-shift set. In case~(3), and in case~(2) when $E_0 \ne \emptyconf$, the
+shift set, and only the weights above a level enter. In case~(3), and in case~(2) when $E_0 \ne \emptyconf$, the
 generators carry $E_0$ in place of $\emptyconf$, and every outcome is a
 multiple of $E_0$; so a clause with literals must leave exactly $E_0$,
 which removes the single literals at once, and the cycles of the last two
