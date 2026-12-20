@@ -23,8 +23,16 @@ at main 1bc4e5e9).
 * **The check and the decision** (`shiftGradedCheck`, `OneSymbol.shiftGradedCheck_iff`,
   `OneSymbol.decideSatisfiesH`): (H) holds exactly when `heightCheck` passes at `decisionHeight`;
   the decision of (H) is `decidable_of_iff` of the check, with no classical instance. The number
-  `decisionHeight` is very large (`2^483` for one index whose flow has height `1`), so the check
-  decides in principle; it runs on small heights.
+  `decisionHeight` is very large, so the check decides in principle; it runs on small heights.
+  It depends on the symbols of the flows as well as on their heights. For `idx = [j]` and the one
+  flow `(x, x) → (x, x)`, of height `1` and with no symbol, `stateList` has `30 · 16 = 480`
+  entries (`5` leaves, `30` terms of height at most `1`, `16` lists of variables), and
+  `decisionHeight = 2^483`. For the identity flow `(x, a) → (x, a)`, also of height `1`,
+  `flowSymbols` is `[b, a, a]`, as it keeps repeated occurrences: `7` leaves, `56` terms,
+  `896` entries, and `decisionHeight = 2^899`.
+* **Not the sharper bound.** `decisionHeight` is a computable overestimate of a `d` with
+  (H) ⟺ `H_d`. It does not give `H_(h + c ν)` of the statement of the theorem as revised since
+  it was first placed, which is not formalised (`Width/ShiftGradedClauses.lean`).
 
 The number `ν = stateCount` itself, the least length of a cover, is not computed here.
 
