@@ -192,6 +192,7 @@ import TranscendentalSyntaxMathlib.Width.GradedMatchings
 import TranscendentalSyntaxMathlib.Width.GradedRounds
 import TranscendentalSyntaxMathlib.Width.GradedUnifiers
 import TranscendentalSyntaxMathlib.Width.GroundRoutes
+import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.Matchings
@@ -214,6 +215,7 @@ import TranscendentalSyntaxMathlib.Width.RoutePowers
 import TranscendentalSyntaxMathlib.Width.RouteRelations
 import TranscendentalSyntaxMathlib.Width.SharedValues
 import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
+import TranscendentalSyntaxMathlib.Width.ShiftGradedDecision
 import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
 import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.WordMatchings

@@ -23,8 +23,9 @@ indices (`Fintype`). The numbers of the theorem are `h = hgt(P)`, `c = shiftBoun
   `d = 2^(h + c ν + 2)` (Definition 7.2, RES-072, of Paper IV at main 1bc4e5e9), and so (H) holds
   exactly when `H_d` does. `OneSymbol.shiftGraded_satisfiesHeight_max` gives the smaller
   `d = max h (2^(h + c ν + 1) - 2)`, through `OneSymbol.satisfiesHeight_of_route_heights`.
-  That whether `H_d` holds is decidable is Proposition 7.5(2) (RES-075, of Paper IV at main
-  1bc4e5e9), not formalised here.
+  The clause "(H) is decidable" is `OneSymbol.decideSatisfiesH` (`Width/ShiftGradedDecision.lean`),
+  which checks `H_d` by Proposition 7.5(2) (RES-075, of Paper IV at main 1bc4e5e9) for this class
+  (`Width/HeightDecision.lean`) at a `d` computed from the programme.
 * **Part (2)** (`OneSymbol.shiftGraded_word_flows_cover`): when the flow of every word that is
   defined closes, the flows of the words that are defined are finitely many, up to renaming,
   without the hypothesis of the theorem that every negative position be a partner of every
@@ -272,9 +273,9 @@ theorem OneSymbol.shiftGraded_satisfiesHeight [Fintype ι] (hP : OneSymbol P R b
 
 /-- **Theorem "Shift-graded clauses"(1), the decision of (H)** (RES-139, being placed in Paper IV
 Section 7.9): a shift-graded one-symbol programme with finitely many indices satisfies (H) on `R`
-exactly when it satisfies `H_d` for `d = 2^(h + c ν + 2)`. Whether it satisfies `H_d` is
-decidable by Proposition 7.5(2) (RES-075, Paper IV at main 1bc4e5e9), which is not formalised
-here. -/
+exactly when it satisfies `H_d` for `d = 2^(h + c ν + 2)`. The decision of (H), with a `d`
+computed from the programme, is `OneSymbol.decideSatisfiesH` (`Width/ShiftGradedDecision.lean`).
+-/
 theorem OneSymbol.shiftGraded_satisfiesH_iff [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
     (hsg : ShiftGradedOn P R E) :
     SatisfiesH P R ↔ SatisfiesHeight P R (2 ^ (shiftGradedBound P R E + 2)) :=

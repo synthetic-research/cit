@@ -16,9 +16,10 @@ its instances, one step of a flow at each instance and each value passed on alon
 * **`H_d` on the routes** (`OneSymbol.satisfiesHeight_iff_valuePairs`): a one-symbol programme
   satisfies `H_d` on `R` exactly when every route has ground values of height at most `d` along
   it, and every closed route has such values that end where they begin. From `H_d`, the values
-  are those of a ground unifier of the matching of the route (`OneSymbol.values_of_satisfiesHeight`);
-  conversely, a connected matching is the path of a route or the matching of a closed route, and
-  the values along it give a unifier, made ground (`OneSymbol.satisfiesHeight_of_valuePairs`).
+  are those of a ground unifier of the matching of the route
+  (`OneSymbol.values_of_satisfiesHeight`); conversely, a connected matching is the path of a
+  route or the matching of a closed route, and the values along it give a unifier, made ground
+  (`OneSymbol.satisfiesHeight_of_valuePairs`).
 
 The closed routes are needed here only because the proof does not unroll a cycle: by
 Proposition 7.5(1) (RES-075, Paper IV at main 1bc4e5e9), whose proof lifts a matching into its
@@ -64,8 +65,8 @@ theorem absent_subst_of_ground {σ : Nat → Term Symbol} (hσ : ∀ x y, Term.A
   | .symbol _ => trivial
   | .pair a b => ⟨absent_subst_of_ground hσ y a, absent_subst_of_ground hσ y b⟩
 
-/-- **One step of values**: `g` and `g'` have the property `V` and are the two arguments of one
-instance of the flow `E j`. -/
+/-- **One step of values**: `g` and `g'` have the property `V`, and they are the two arguments
+of one instance of the flow `E j`. -/
 def ValueStep (E : ι → Term Symbol × Term Symbol) (V : Term Symbol → Prop) (j : ι)
     (g g' : Term Symbol) : Prop :=
   V g ∧ V g' ∧ ∃ τ : Nat → Term Symbol, (E j).1.subst τ = g ∧ (E j).2.subst τ = g'
