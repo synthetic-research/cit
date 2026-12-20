@@ -1507,15 +1507,24 @@ can be chosen so that also
   + \dots + \operatorname{supp}(x_k \circ \gamma)
 \]
 for every marked series $\gamma$ with $\varphi \circ \gamma = \gamma$ and
-$\gamma(1) = p$.
+$\gamma(1) = p$. Call a test $y$ \emph{inert} at a marked series $\gamma$
+when $\operatorname{supp}(y \circ \gamma) \subseteq \{0\}$. Let
+$T^{\mathrm{U}}_C$, for \emph{marked pinning}, hold of the tests $t$ of
+$T^{\mathbb{N}, \mathrm{fin}}_C$ for which the list $x_1, \dots, x_k$ at
+each point $p$ can be chosen so that, for every marked series $\gamma$
+with the one marker $\sy d_1$, $\varphi \circ \gamma = \gamma$ and
+$\gamma(1) = p$: if every $x_i$ is inert at $\gamma$, then $t$ is inert
+at $\pk_R(\gamma)$; and if $x_{i_0}$ is not, for exactly one index $i_0$,
+then $t \circ \pk_R(\gamma) = x_{i_0} \circ \gamma$.
 
-\begin{theorem}[Domination, finite cones and supports]\label{copying:thm-domination}
+\begin{theorem}[Domination, finite cones, supports and marked pinning]\label{copying:thm-domination}
 Fix a focus.
 \begin{enumerate}
 \item $T^{\mathrm{D}}$, $T^{\mathrm{D}\pm}$, $T^{\mathbb{N},
-  \mathrm{fin}}$ and $T^{\mathrm{Mk}}$ are lifts to \compat\ types, with
-  $T^{\mathrm{D}\pm} \le T^{\mathrm{D}}$ and $T^{\mathrm{Mk}} \le
-  T^{\mathbb{N}, \mathrm{fin}} \le T^{\mathbb{N}}$.
+  \mathrm{fin}}$, $T^{\mathrm{Mk}}$ and $T^{\mathrm{U}}$ are lifts to
+  \compat\ types, with $T^{\mathrm{D}\pm} \le T^{\mathrm{D}}$ and
+  $T^{\mathrm{Mk}}, T^{\mathrm{U}} \le T^{\mathbb{N}, \mathrm{fin}} \le
+  T^{\mathbb{N}}$.
 \item Let $t$ be a test of ${!C}$ under the least lift, and $p$ a point of
   $C$. Then $\delta \mapsto \partial(t; \pk_R(p), \pk_R(\delta))$ is a
   finite sum of maps $\delta \mapsto \partial(x; p, \delta)$, with tests
@@ -1545,6 +1554,14 @@ Fix a focus.
   satisfies $T^{\mathrm{D}\pm}_B$ and $T^{\mathbb{N}}_B$, but not
   $T^{\mathbb{N}, \mathrm{fin}}_B$. None of the three satisfies the least
   lift.
+\item At $\Fset$, let $A_3 := (\{\sy a\}, \eqto{u_3}, \eqto{x_3})$,
+  with the point $u_3 := [\sy a^+(\nil)]^3$ and the test $x_3 := [\sy
+  a^-(\nil)]^3$, a \compat\ type as $x_3 \circ u_3 = \infty \emptyconf$,
+  and let $h_3$ be as in~(3), on the packed symbol of ${!A_3}$. The clause $h_3$ has the
+  weight $6$ in $x_3 \circ \der$, and $t_- := x_3 \circ \der - 6 h_3$
+  satisfies $T^{\mathrm{D}\pm}_{A_3}$, $T^{\mathbb{N}, \mathrm{fin}}_{A_3}$
+  and $T^{\mathrm{Mk}}_{A_3}$, but not $T^{\mathrm{U}}_{A_3}$, nor the
+  least lift.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -1566,6 +1583,18 @@ follow from $T^{\mathrm{D}\pm}$ and $T^{\mathbb{N}}$: the first pins the
 outcome at the point, the second bounds the marked degrees of $t$ by
 sums of those of the tests in a list, and the third keeps the lists
 finite.
+
+Marked pinning pins the marked outcomes: when exactly one test of the
+list of $t$ moves with the marker, $t$ reads the marked point as that
+test does. In~(4), $t_-$ removes the part of $x_3 \circ \der$ that
+reads one packed copy of $u_3$ alone. This changes neither the
+outcomes, which are $\infty \emptyconf$, nor the first-order parts, at
+which the parts that read several copies already give the weight
+$\infty$; but at the marked point $u_3 [\sy d_1^-(\nil)]$, the parts of
+degree $1$ are $0$ for $t_-$ and $6$ for $x_3$. So at $A_3$, unlike at
+the type $B$ of~(3) (Theorem~\ref{copying:thm-least-single}), the least
+lift is not the meet of $T^{\mathrm{D}\pm}$, $T^{\mathbb{N},
+\mathrm{fin}}$ and $T^{\mathrm{Mk}}$.
 
 At the type $B$ of~(3), the three lifts together give the least lift,
 and its tests can be listed.

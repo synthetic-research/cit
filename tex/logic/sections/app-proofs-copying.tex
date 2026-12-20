@@ -1640,6 +1640,41 @@ $\operatorname{supp}(s \circ \pk_R(\gamma)) = \operatorname{supp}(t \circ
 + \gamma)) = \operatorname{supp}((w_i \circ v) \circ \gamma)$.
 So $T^{\mathrm{Mk}}$ is a lift.
 
+\emph{Marked pinning.} Let $m = 1$, let $\gamma$ be marked with $\varphi
+\circ \gamma = \gamma$ and $\gamma(1) = p$, and give each rule the list
+above; call the two conditions of $T^{\mathrm{U}}$ at $\gamma$ (U0) and
+(U1). By~(f):
+(der) $t \circ \pk_R(\gamma) = x \circ \gamma$, for the list $(x)$.
+(weak) $s \circ \pk_R(\gamma) = s$ is inert, and (U1) asks nothing of
+the empty list.
+(dup) With $G$ as above, the $e'$ at which $G$ has a nonzero part form
+$\operatorname{supp}(y \circ \pk_R(\gamma))$, and the $e''$ form
+$\operatorname{supp}(\tilde y \circ \pk_R(\gamma))$. If every test of the
+concatenated list is inert at $\gamma$, then by (U0) for $y$ and $\tilde
+y$ only $e' = e'' = 0$ occur, and $t$ is inert at $\pk_R(\gamma)$. If
+exactly one is not, $x_0$, say in the list of $y$, then by (U0) for
+$\tilde y$ only $e'' = 0$ occurs, so $G$ has no literal on $\sy d_1''$;
+then $t \circ \pk_R(\gamma)$ and $y \circ \pk_R(\gamma)$ are both $G$ with
+$\sy d_1'$ renamed $\sy d_1$, and $y \circ \pk_R(\gamma) = x_0 \circ
+\gamma$ by (U1) for $y$. For $\tilde y$, exchange the copies.
+(dig) $\pk_R(\gamma)$ is marked and fixed by $\hat\varphi$, with
+$\pk_R(\gamma)(1) = \pk_R(p)$, and $t \circ \pk_R(\gamma) = s \circ
+\pk(\pk_R(\gamma))$. If every test of the concatenated list is inert at
+$\gamma$, then every $y_i$ is inert at $\pk_R(\gamma)$ by (U0), and so is
+$t$, by (U0) for $s$. If exactly one is not, $x_0$, it lies in the list
+of $y_{i_0}$ for exactly one position $i_0$ of the list of $s$; then $y_i$
+is inert at $\pk_R(\gamma)$ for $i \ne i_0$, by (U0), and $y_{i_0} \circ
+\pk_R(\gamma) = x_0 \circ \gamma$, by (U1), which is not inert; so by (U1)
+for $s$, $t \circ \pk_R(\gamma) = y_{i_0} \circ \pk_R(\gamma) = x_0 \circ
+\gamma$.
+(fun) $t \circ \pk_R(\gamma) = s \circ \pk(g \circ \gamma)$, where $g \circ
+\gamma$ is marked and fixed by $\varphi'$, with $(g \circ \gamma)(1) = g
+\circ p$, and $x'_i \circ g$ is inert at $\gamma$ exactly when $x'_i$ is
+inert at $g \circ \gamma$; so (U0) and (U1) pass from $s$ to $t$.
+(m) Likewise, with $s \circ \pk_R(\gamma) = t \circ \pk(v + \gamma)$ and
+$(w_i \circ v) \circ \gamma = w_i \circ (v + \gamma)$.
+So $T^{\mathrm{U}}$ is a lift.
+
 (2) The least lift is the meet of all lifts
 (Theorem~\ref{copying:thm-lift-bounds}(2)), so it lies below
 $T^{\mathbb{N}, \mathrm{fin}}$ and $T^{\mathrm{D}\pm}$. If $t$ responds at
@@ -1700,7 +1735,74 @@ $T^{\mathbb{N}}$; no finite list serves, as $k \, \partial(u^\lambda; x, x)
 = k \emptyconf$ while $t$ gives $\infty \emptyconf$. The three outcomes
 $t \circ \pk(x)$ are $\emptyconf$ and $(1 + \lambda) \emptyconf$, which
 the three foci accept. By~(1), the least lift lies below these lifts, so
-none of the three tests satisfies it. \qed
+none of the three tests satisfies it.
+
+(4) Let $\kappa := c_{(3)}(\nil, \nil, \nil)$, so that $h_3 = [\sy
+b^-(\kappa)]$ and $\pk(u_3) = [\sy b^+(\kappa)]$. For $e \in
+\mathbb{N}^m$, let $E_e$ be the configuration with $e_j$ literals $\sy
+d_j^-(\nil)$ for each $j$. A marked series $\gamma$ with $\gamma(1) =
+u_3$ is $\sum_e w_e \, u_3 E_e$ with $\sum_e w_e = 1$; let $P := \sum_e
+w_e E_e$, also for other weights, as for $\theta u_3$, with $P = \theta
+\emptyconf$. An accepted
+interaction of instances of $x_3$ and of clauses of $\gamma$ has $N \ge 1$
+instances of each kind, as each has three literals on $\sy a$, all
+linked, and its residual is the product of the $E_e$ of its instances.
+Numbering the instances of each clause, the classes are the orbits of the
+permutations of the numbers on the matchings, with $|\Aut\Gamma|$ the order
+of the stabiliser; so, counting orbits,
+\[
+  x_3 \circ \gamma = \textstyle\sum_{N \ge 1} a_N P^N, \qquad a_N :=
+  M_N / (N!)^2,
+\]
+where $M_N$ is the number of the connected matchings between $N$
+numbered triples of literals of $x_3$ and $N$ of $u_3$. So $a_1 = 3! =
+6$. For $N \ge 2$, the matchings in which the pairs of a bijection
+between the triples are arranged in a cycle, each triple of $x_3$
+sending two literals to its partner and one to the partner of the next
+pair, are connected and pairwise distinct, and there are $N! \, (N - 1)!
+\, 18^N$ of them; so $a_N \ge 18^N / N$, and $\sum_N a_N = \infty$. With
+$P = \emptyconf$, $x_3 \circ u_3 = \infty \emptyconf$, which $\Fset$
+accepts. By~(f), $x_3 \circ \der \circ \pk(\gamma) = x_3 \circ \gamma$,
+where $\pk(\gamma) = \sum_e w_e [\sy b^+(\kappa)] E_e$. The clauses of
+$x_3 \circ \der$ that link completely to these are the $[\sy
+b^-(\kappa)]^N$, as a clause of the decoder of size $n$ leaves the code
+$c_{(n)}(\nil, \dots, \nil)$; and $[\sy b^-(\kappa)]^N$ meets them in
+classes of total weight $P^N$. Comparing the parts of degree $N$ at $P =
+[\sy d_1^-(\nil)]$, $[\sy b^-(\kappa)]^N$ has the weight $a_N$ in $x_3
+\circ \der$; in particular $h_3$ has the weight $6$, and $t_-$ has
+nonnegative weights; it is fixed by $\symm(\{\sy a\})$, as $x_3 \circ
+\der$ and $h_3$ are, by Lemma~\ref{lem:cappings-mult}. So
+\[
+  t_- \circ \pk(\gamma) = \textstyle\sum_{N \ge 2} a_N P^N .
+\]
+The series below $u_3$ are the $\theta u_3$, $\theta \in [0, 1]$, and
+$t_- \circ \pk(\theta u_3) = \sum_{N \ge 2} a_N \theta^N \emptyconf$,
+which is at most $x_3 \circ \theta u_3$, with equality $\infty
+\emptyconf$ at $\theta = 1$.
+The tests $t_-$ and $x_3 \circ \der$ differ only at $h_3$, which meets
+the packing of a series $\delta$ on $\{\sy a\}$ only at the clauses $E$ of
+$\delta$ with three literals, each with the argument $\nil$ or a
+variable, with the weight $\delta(E)$ and the residual $\emptyconf$; at
+such an $E$ with $\delta(E) > 0$, the clauses $[\sy b^-(\kappa)]^N$, $N
+\ge 2$, of both tests, with one literal on the packing of $E$ and the
+others on $\pk(u_3)$, already give the part $\sum_{N \ge 2} N a_N \,
+\delta(E) \, \emptyconf = \infty \emptyconf$. So $\partial(t_-;
+\pk(u_3), \pk(\delta)) = \partial(x_3 \circ \der; \pk(u_3), \pk(\delta))
+= \partial(x_3; u_3, \delta)$, by~(der), and the list $(x_3)$ serves for
+$T^{\mathrm{D}\pm}$ and $T^{\mathbb{N}, \mathrm{fin}}$. For
+$T^{\mathrm{Mk}}$, as the weights are nonnegative, $\operatorname{supp}(P^N)$
+is the sum of $N$ copies of $S := \operatorname{supp}(\gamma)$, and as
+every $a_N$ is positive, $\operatorname{supp}(t_- \circ \pk(\gamma))$ is
+the union of these sums over $N \ge 2$, which lies in the union over $N
+\ge 1$, $\operatorname{supp}(x_3 \circ \gamma)$. But
+$\partial(x_3; u_3, \emptyconf) = \emptyconf$, as the marked copy of the
+clause $\emptyconf$ is an accepted interaction by itself, so a list of $k$
+copies of $x_3$ gives $k \emptyconf$ there, and only the list $(x_3)$
+serves. At $\gamma_1 := u_3 [\sy d_1^-(\nil)]$, with $P = [\sy
+d_1^-(\nil)]$, $x_3$ is not inert, so $T^{\mathrm{U}}$ asks $t_- \circ
+\pk(\gamma_1) = x_3 \circ \gamma_1$; but their parts of degree $1$ are $0$
+and $a_1 = 6$. By~(1), the least lift lies below $T^{\mathrm{U}}$, so
+$t_-$ does not satisfy it. \qed
 
 \subsubsection{Proof of Theorem~\ref{copying:thm-least-single}}\label{copying:app-least-single}
 
