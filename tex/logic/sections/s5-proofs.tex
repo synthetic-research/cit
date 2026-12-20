@@ -681,6 +681,127 @@ from some level, and the registers of Section~\ref{sec:every-formula}
 reach them along other configurations
 (Proposition~\ref{proofs:prop:register-design}).
 
+\paragraph{Classes of an outcome.} In an interpretation by \tgt\ types,
+let $z$ be a test of $D$, $u$ and $v$ points of $A$ and $B$, and $x$ and
+$y$ tests of $A$ and $B$, relabelled to the leaves of $D$. By rule~(X1),
+with one index for each clause of $z$, $u$, $x$, $v$ and $y$, the outcome
+$z \circ (u + x + v + y)$ is the sum of $\frac{w(\Gamma)}{|\Aut\Gamma|}
+\res(\Gamma)$ over the classes $[\Gamma]$ of accepted interactions, the
+\emph{classes of the outcome}; an instance of a clause of $u$ is a
+\emph{$u$-instance}, and so on. An interpretation is \emph{open} when both
+atoms are lossy and not degenerate; Theorem~\ref{thm:collapse}(1) leaves
+only these. For ground terms $c$ and $d$, a class $\Gamma$ is
+\emph{$(c, d)$-diagonal} when its equations, together with the equations
+$t \eqd c$ for the arguments $t$ of its literals on $\sy a_1$ and $\sy
+a_2$ and $t \eqd d$ for those on $\sy a_3$ and $\sy a_4$, have a unifier
+$\vartheta_\Gamma$. A clause is \emph{$c$-visible} when it has a literal
+and some substitution sends the arguments of all its literals to $c$.
+
+The map $Z = (z + u + x)_{\{\sy a_1, \sy a_2\}} \colon B \to B$ has its
+literals on $\sy a_3$ and $\sy a_4$; for a map $B \to B$ written in this
+way, the \emph{inputs} of a clause are its literals on $\sy a_3$, and its
+\emph{outputs} those on $\sy a_4$. Likewise $W := (z + v + y)_{\{\sy a_3,
+\sy a_4\}}$ is a map $A \to A$, with inputs on $\sy a_1$ and outputs on
+$\sy a_2$. A \emph{$\beta$-channel} of a class $\Gamma$ is a component of
+the part of $\Gamma$ spanned by its $z$-, $u$- and $x$-instances and the
+links between them; it is an accepted interaction of $z + u + x$ on $\{\sy
+a_1, \sy a_2\}$, and so gives a clause of $Z$, whose inputs and outputs
+are those of its $z$-instances. An \emph{$\alpha$-channel} is the same
+with $v$, $y$ and $W$.
+
+\begin{lemma}[Maps with plain-free partners]\label{proofs:lem:plain-free-maps}
+In an interpretation by \tgt\ types, let $d$ be a ground term, and let $v$
+be a point and $y$ a test of $B$ with $d$-visible clauses $V$ and $Y$ of
+positive weight and without plain terms, with $a \ge 1$ and $b \ge 1$
+literals. Let $f \colon B \to B$ be a map with a $d$-visible clause $S$ of
+positive weight, with $i$ inputs and $o$ outputs.
+\begin{enumerate}
+\item If $i, o \ge 1$ and $S$ has a plain term, then $y \circ (f \circ (f
+  \circ v))$ has a positive weight on a configuration with at least two
+  plain terms.
+\item If $i, o \ge 2$ and $S$ has no plain term, then $y \circ (f \circ (f
+  \circ (f \circ v)))$ has the weight $\infty$ on $\emptyconf$.
+\item Let $S$ have no plain term. If $i \ge 1$ and $o = 0$, then
+  $\lfree(f \circ v)$ has a positive weight on $\emptyconf$; if $i = 0$
+  and $o \ge 1$, then $y \circ (f \circ v')$ has a positive weight on
+  $\emptyconf$ for every point $v'$ of $B$.
+\end{enumerate}
+The same holds for the maps $A \to A$, with a point and a test of $A$ and
+a ground term $c$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-opening}) glues instances of $V$, of
+$S$ in each copy of $f$, and of $Y$ along bijections between the literals
+that must meet; each instance is solved by its own substitution that sends
+its arguments to $d$. In~(1) a component that holds an instance of $S$ in
+the first copy of $f$ holds one in the second. In~(2), $L i^3 b$
+instances of $V$, $L i^2 ab$, $L i o ab$ and $L o^2 ab$ of $S$ in the three
+copies, and $L o^3 a$ of $Y$ meet along $L ab\, i^3$, $L ab\, i^2 o$, $L
+ab\, i o^2$ and $L ab\, o^3$ links, for every integer $L \ge 1$. The
+labelled interactions with the residual $\emptyconf$ are bounded by the
+exponential of the weight on $\emptyconf$, and the links outgrow the
+instances: the exponent of $L \log L$ is
+\begin{leftdisplay}
+&E := b (a - 1) i^3 + a (b - 1) o^3 + ab \bigl((o - 1) i^2 + (o - 1) i o -
+  o^2\bigr) \ge ab \, i o > 0.
+\end{leftdisplay}
+In~(3) the instances of $S$ and of $V$, or of $Y$, are glued as a complete
+bipartite graph.
+
+\begin{lemma}[Glue]\label{proofs:lem:glue}
+In an interpretation by \tgt\ types, let $\Gamma$ be a $(c, d)$-diagonal
+class of positive weight of an outcome $z \circ (u + x + v + y)$, with a
+$v$-instance and a $y$-instance, and $\kappa$ a $\beta$-channel of
+$\Gamma$. Let $P$ be the part of $\Gamma$ made of its $v$-instances and
+$\beta$-channels that are joined to $\kappa$ through links on $\sy a_3$,
+and $Q$ the same with the $y$-instances and links on $\sy a_4$. Then
+$\Gamma$ links $o_P \ge 1$ outputs of $P$ outside $P$ and $i_Q \ge 1$
+inputs of $Q$ outside $Q$, and:
+\begin{enumerate}
+\item $y \circ (Z \circ (Z \circ v))$ has a class of positive weight that
+  holds a copy of $P$ in the first map $Z$ and a copy of $Q$ in the
+  second, and so two copies of $\kappa$;
+\item for a map $f \colon B \to B$ with a $d$-visible clause $S$ of
+  positive weight, with $i' \ge 1$ inputs and $o' \ge 1$ outputs, $i'
+  i_Q$ copies of $P$, $o_P i_Q$ instances of $S$ and $o_P o'$ copies of
+  $Q$ glue into interactions of $y \circ (Z \circ (f \circ (Z \circ v)))$,
+  one of which is a class of positive weight that holds copies of $P$, of
+  $S$ and of $Q$.
+\end{enumerate}
+The same holds for the $\alpha$-channels, with the $u$- and
+$x$-instances, the map $W$ and $x \circ (W \circ (W \circ u))$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The literals of $P$ that $\Gamma$ links outside $P$ are outputs, and if
+there were none, $P$ would be all of the connected $\Gamma$, which has a
+$y$-instance. The copies are solved by $\vartheta_\Gamma$, renamed, which
+sends the arguments of both ends of each new link to $d$
+(Appendix~\ref{proofs:app-opening}).
+
+The scalars that a lossy map carries can make a literal-free part
+impossible.
+
+\begin{lemma}[Literal-free parts and accompanied directions]\label{proofs:lem:fake}
+Let $E_0$ be a configuration without literals and $s_0 \ne \zs$ a scalar
+that vanishes at every configuration $E$ with $M_E = \infty$. Let $\foc$
+accept $t E_0 + s_0$ for every $t > 0$, and let each scalar $s$ that it
+accepts with $s(E_0) > 0$ be $s(E_0) E_0$ plus a scalar that vanishes at
+every $E$ with $M_E = \infty$; we say that $s_0$ \emph{accompanies}
+$E_0$. In every interpretation by \tgt\ types in
+which the atoms are not degenerate and $D$ has a test, no point and no
+test of an atom, and no test of $D$, has a positive weight on $E_0$ in its
+literal-free part.
+\end{lemma}
+% status: by hand, proof in the paper
+
+If a point $w$ had $\lfree(w)(E_0) = l > 0$, then $\lfree(w) = l E_0$ and
+the literal-free part of each test would be a multiple of $E_0$, by
+Remark~\ref{proofs:rem:bounded-configurations}; and the scalar $l E_0 +
+s_0$, read as a point, would meet every test in an accepted scalar, though
+its literal-free part carries $s_0$ (Appendix~\ref{proofs:app-opening}).
+
 Which series of the family of $\pi$ are uniform points at $\foc_+$? Write
 $\pi = w_1 + w_2 + w_3 + w_4$, where $w_j$ is the wire of $\pi$ that ends
 at the leaf of $D$ with the symbol $\sy a_j$. One interpretation excludes
@@ -2692,6 +2813,140 @@ uniform point exactly when $T$ includes no interval $(0, \varepsilon)$
 with $\varepsilon > 0$. One direction is
 Theorem~\ref{proofs:thm:gain}(4)(b), and the other runs the argument
 of~(2) with $\theta$ below the infimum.
+
+\paragraph{Foci with one plain term.} At $\foc_{\mathrm{sw}}$,
+Theorem~\ref{proofs:thm:gain}(4) leaves the series $\rho [\nil] + \sum_{j,
+s} \sigma(w_j(s)) \, w_j(s)$ with $\lambda_j \le 1$ at every leaf, and
+(N4) fails. The classes of the outcomes decide which of them are uniform
+points. Let $E_1 := [q_1]$ be the configuration whose only element is a
+plain term, a ground term $q_1$, and let $h > 0$. A focus $\foc$ is a
+\emph{one-term focus} along $E_1$ when
+\begin{enumerate}
+\item[(a)] it accepts only scalars with finite weights;
+\item[(b)] it isolates $E_1$;
+\item[(c)] it accepts $\lambda E_1$ for every $\lambda \ge h$;
+\item[(d)] $M_E < \infty$ for every configuration $E \ne E_1$ without
+  literals;
+\item[(e)] each scalar that it accepts vanishes off the ground
+  configurations with at most one plain term.
+\end{enumerate}
+Let $N$ be a set of scalars other than $\zs$, each with the weight $0$ on
+$[\nil]$ and vanishing off the ground configurations with at most one
+plain term, such that $\sup_{s \in N} s(E) < \infty$ for every
+configuration $E$; and let $\foc_{N, h}$ accept exactly the scalars of
+$N$ and the $\lambda [\nil]$ with $\lambda \ge h$. It is a one-term focus
+along $[\nil]$. An \emph{anchor} of $N$ is a scalar $s^* \in N$ such
+that the set $T(s^*)$ of the numbers $t > 0$ with $t s^* \in N$ has a
+positive infimum. Thus $\foc_{\mathrm{sw}} = \foc_{\{\emptyconf\}, 1}$,
+with the anchor $\emptyconf$; and for a bounded set $T$ of positive
+numbers with a positive infimum, $\foc_{T, h} := \foc_{N, h}$ with $N :=
+\{t \emptyconf : t \in T\}$ has the anchor $t \emptyconf$ for each $t \in
+T$. For ground terms $c$ and $d$, possibly equal, and $\lambda = (\lambda_1,
+\dots, \lambda_4)$, let
+\begin{leftdisplay}
+&\pi_{c, d}(\lambda) := \lambda_1 w_1(c) + \lambda_2 w_2(c) + \lambda_3
+  w_3(d) + \lambda_4 w_4(d).
+\end{leftdisplay}
+
+\begin{theorem}[Diagonal classes]\label{proofs:thm:diagonal-classes}
+Let $\foc$ be a one-term focus along $E_1 = [q_1]$, consider \tgt\ types,
+and let $c$ and $d$ be ground terms. In an open interpretation, no class
+of positive weight of an outcome $z \circ (u + x + v + y)$ whose residual
+is not $E_1$ is $(c, d)$-diagonal.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) takes such a class
+$\Gamma$. The literal-free parts are multiples of $E_1$, and the scalar
+series $\lfree(w) + h E_1$ are points or tests with every point or test
+$w$; replacing a missing role by one of them would put $E_1$ beside the
+residual, so $\Gamma$ has instances of $u$, $x$, $v$ and $y$. A plain term
+in $\Gamma$ would be doubled, through Lemma~\ref{proofs:lem:glue}, into a
+scalar that (e) rejects; so $\res(\Gamma) = \emptyconf$. A $\beta$-channel
+with an input and an output then forces, through
+Lemma~\ref{proofs:lem:plain-free-maps} applied to the maps $(z + g +
+x)_{\{\sy a_1, \sy a_2\}}$, every $c$-visible clause of the points of $A$,
+or of its tests, to have one literal and no plain term, so that $h E_1 +
+[\sy a^-(c), q_1]$ is a test of $A$, or $h E_1 + [\sy a^+(c), q_1]$ a
+point; likewise on $B$, with $d$. Replacing the instances of $\Gamma$ of
+these two roles by instances of the clauses $[\sy a^\mp(c), q_1]$ and
+$[\sy a^\mp(d), q_1]$ gives interactions whose components must have the
+residual $E_1$, so each holds one new instance, and $\Gamma$ falls apart.
+
+\begin{lemma}[Wires on an outcome]\label{proofs:lem:wires}
+Let $\sigma := r + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$, for a scalar
+$r$, over the leaves $j$ of $D$ and the terms $s$. In an interpretation by
+\tgt\ types, let $z$ be a test of $D$ and $g := u + x + v + y$. For a
+class $\Gamma$ of $z \circ g$ with links, and an \emph{assignment} $a$ of
+a clause $w_j(s)$ of $\sigma$ to each link of $\Gamma$ at a leaf $j$, let
+$\Gamma_a$ be $\Gamma$ with an instance of $a(e)$ inserted in each link
+$e$. Then
+\begin{leftdisplay}
+&z \circ (\sigma \circ g) = r + \lfree(z) + \lfree(g) + \sum_{[\Gamma]}
+  \frac{w(\Gamma)}{|\Aut\Gamma|} \sum_a \prod_e \sigma\bigl(a(e)\bigr) \,
+  \res(\Gamma_a),
+\end{leftdisplay}
+over the classes of $z \circ g$ with links and the assignments $a$ for
+which $\Gamma_a$ is solvable, and $\res(\Gamma_a) = \res(\Gamma)$ when
+$\res(\Gamma)$ is ground. The number $\Lambda(\Gamma) := \sum_a \prod_e
+\sigma(a(e))$ is at most $\prod_j \lambda_j^{k_j}$, where $k_j$ counts the
+links of $\Gamma$ at the leaf $j$; it is $0$ if $\Gamma$ has a link at a
+leaf $j$ where $\sigma$ has no clause $w_j(s)$; and for $\sigma = r +
+\pi_{c, d}(\lambda)$ it is $\prod_j \lambda_j^{k_j}$ if $\Gamma$ is $(c,
+d)$-diagonal, and $0$ otherwise.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{corollary}[The uniform points at $\foc_{N, h}$]\label{proofs:cor:one-term}
+Let $N$ have an anchor, and consider \tgt\ types. The uniform points of
+$D^* \tm D$ at $\foc_{N, h}$ are exactly
+\begin{enumerate}
+\item $\pi$;
+\item the series $\rho [\nil] + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$
+  with $\rho \ge h$, $\lambda_j \le 1$ at every leaf $j$, and $\lambda_j =
+  0$ at some leaf;
+\item the series $\rho [\nil] + \pi_{c, d}(\lambda)$ with $\rho \ge h$,
+  ground terms $c$ and $d$, possibly equal, and $0 < \lambda_j \le 1$ for
+  $j = 1, \dots, 4$.
+\end{enumerate}
+In particular these are the uniform points at $\foc_{\mathrm{sw}}$, with
+$h = 1$, and at $\foc_{T, h}$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+So at $\foc_{\mathrm{sw}}$ the uniform points of $D^* \tm D$ are known
+exactly; besides $\pi$ they include $r [\nil] + \lambda_1 w_1(c)$, with
+$r \ge 1$ and $0 < \lambda_1 \le 1$, and $r [\nil] + \pi_{c, d}(\lambda)$.
+The proof (Appendix~\ref{proofs:app-closed-wire}) takes the shape from
+Theorem~\ref{proofs:thm:gain}(4) and reads $\rho$ and the weights
+$\lambda_j(c)$ with a \emph{twisted register}: the atom of $\alpha$ is
+generated by the points $\sum_E s^*(E) \, [\sy a^+(s), E]$ and $h [\nil] +
+[\sy a^+(s), \nil]$ for $s = c, d$, and a test of $D$ joins the leaf $1$
+at $c$ to the leaf $2$ at $d$. Its outcome $t_0 s^*$, for $t_0 \in
+T(s^*)$, becomes $\rho [\nil] + P t_0 s^*$ under $\sigma$, with $P :=
+\lambda_1(c) \lambda_2(d) \lambda_3(q_0) \lambda_4(q_1)$. For $\rho = 0$
+the anchor forces $P = 1$, so $\sigma = \pi$; for $\rho > 0$, $P = 0$ in
+both orientations, which leaves a leaf without wires or a single ground
+term on each atom. Conversely, by Lemma~\ref{proofs:lem:wires}, an outcome
+on $[\nil]$ keeps a weight between $\rho$ and $\rho$ plus its own, and the
+other outcomes keep only $\rho [\nil]$, as their classes meet all four
+leaves and are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}).
+
+\begin{remark}[One-term foci]\label{proofs:rem:one-term-foci}
+\begin{enumerate}
+\item At the focus $\foc_Z$ that accepts exactly $\zs$, the scalars
+  $\lambda [\nil]$ with $\lambda > 0$, the $2^{-n} [\sy e]$ with $n \ge 0$
+  and the $t \emptyconf + [\sy e']$ with $t > 0$, both (N4) and (N5) fail:
+  $\zs$ and every $\gamma [\nil]$ with $\gamma > 0$ are uniform points of
+  $D^* \tm D$.
+\end{enumerate}
+\end{remark}
+% status: by hand, proof in the paper
+
+At $\foc_Z$, Lemma~\ref{proofs:lem:fake}, with $E_0 = \emptyconf$ and
+$s_0 = [\sy e']$, and Remark~\ref{proofs:rem:bounded-configurations} make
+every literal-free sum of $D$ a multiple of $[\nil]$
+(Appendix~\ref{proofs:app-closed-wire}).
 
 So at $\foc_+$ \tgt\ types characterise the proofs of $\alpha^* \tm
 \alpha$ (Proposition~\ref{proofs:prop:q-plus}) and those of $D^* \tm D$,

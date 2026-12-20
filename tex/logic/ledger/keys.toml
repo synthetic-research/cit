@@ -499,3 +499,24 @@ label = "proofs:cor:pow-closure"
 
 [LOG-200]
 label = "proofs:prop:five-conditions"
+
+[LOG-230]
+label = "proofs:lem:plain-free-maps"
+
+[LOG-231]
+label = "proofs:lem:glue"
+
+[LOG-232]
+label = "proofs:lem:fake"
+
+[LOG-233]
+label = "proofs:thm:diagonal-classes"
+
+[LOG-234]
+label = "proofs:lem:wires"
+
+[LOG-235]
+label = "proofs:cor:one-term"
+
+[LOG-236]
+label = "proofs:rem:one-term-foci"

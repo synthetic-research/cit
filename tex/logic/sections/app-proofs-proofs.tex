@@ -466,6 +466,160 @@ $D$ is accepted. So, by Lemma~\ref{proofs:lem:shifted}, $\pi + r$ is a
 uniform point exactly when $\foc$ accepts $s + r$ for every accepted $s$,
 that is, when it absorbs $r$. \qed
 
+\paragraph{Proof of Lemma~\ref{proofs:lem:plain-free-maps}.}
+Write $f$ on the symbols $\sy a_3$ and $\sy a_4$, as $Z$. By staging and
+rule~(X1), $y \circ (f \circ (f \circ v))$ is the execution on all its
+symbols of the programme of the clauses of $v$, of two copies of $f$ and
+of $y$, relabelled so that the outputs of each copy of $f$ meet the inputs
+of the next; likewise with three copies. In each part we take instances of
+$V$, of $S$ in the copies of $f$, and of $Y$, with their variables renamed
+apart, and link by any bijections the literals that must meet: those of
+the instances of $V$ to the inputs of the first copy of $f$, the outputs
+of each copy to the inputs of the next, and the outputs of the last copy
+to the literals of the instances of $Y$. Every literal is then linked.
+Each instance is solved by its own substitution that sends the arguments
+of its literals to $d$, which exists as $V$, $S$ and $Y$ are $d$-visible;
+then each link joins two arguments that become $d$, so each component of
+the result is an accepted interaction, of positive weight, and its
+residual is the configuration of the plain terms of its instances.
+
+(1) Take $b i^2$ instances of $V$, $a b i$ of $S$ in the first copy of
+$f$, $a b o$ in the second, and $a o^2$ of $Y$. The literals to be linked
+number $b i^2 \cdot a = abi \cdot i$, $abi \cdot o = abo \cdot i$ and $abo
+\cdot o = a o^2 \cdot b$ on the two sides of the three interfaces, so
+bijections exist. As $o \ge 1$, the component of an instance of $S$ in the
+first copy holds an instance of $S$ in the second, and its residual has at
+least two plain terms.
+
+(2) For an integer $L \ge 1$, take $p := L i^3 b$ instances of $V$, $m_1
+:= L i^2 ab$, $m_2 := L i o ab$ and $m_3 := L o^2 ab$ instances of $S$ in
+the three copies of $f$, and $q := L o^3 a$ instances of $Y$. The four
+interfaces have $N_1 := L ab\, i^3$, $N_2 := L ab\, i^2 o$, $N_3 := L
+ab\, i o^2$ and $N_4 := L ab\, o^3$ literals on each side, so the
+bijections can be chosen in $N_1! \, N_2! \, N_3! \, N_4!$ ways, which give
+different sets of links. As $V$, $S$ and $Y$ have no plain term, each
+component of each of these sets of links is an accepted interaction with
+the residual $\emptyconf$.
+
+Let $s := y \circ (f \circ (f \circ (f \circ v)))$, and fix finitely many
+instances of indices of its programme, $n_i$ of each index $i$, whose
+weight is $w_i$. Call a set of links on them \emph{good} when each of its
+components is an accepted interaction with the residual $\emptyconf$, and
+group the good sets by the classes of their components, a class
+$[\Gamma_k]$ with the multiplicity $m_k$ for $k = 1, \dots, r$. The
+permutations of the instances of each index form a group of order $\prod_i
+n_i!$, which acts on the good sets; two good sets with the same classes and
+multiplicities lie in one orbit, as isomorphisms of their components
+combine, and the stabiliser of a good set is the automorphism group of the
+whole, of order $\prod_k |\Aut\Gamma_k|^{m_k} m_k!$, as an automorphism
+permutes the components of each class among themselves and maps each by an
+isomorphism. So there are $\prod_i n_i! / \prod_k |\Aut\Gamma_k|^{m_k}
+m_k!$ good sets with these classes and multiplicities, each with the weight
+$\prod_i w_i^{n_i} = \prod_k w(\Gamma_k)^{m_k}$. Summing over the classes
+and multiplicities,
+\begin{leftdisplay}
+&\frac{\#\{\text{good sets}\} \prod_i w_i^{n_i}}{\prod_i n_i!} \le
+  \prod_{[\Gamma]} \sum_{m \ge 0} \frac{1}{m!} \Bigl(\frac{w(\Gamma)}{|\Aut
+  \Gamma|}\Bigr)^m = \exp s(\emptyconf),
+\end{leftdisplay}
+over the classes of accepted interactions with the residual $\emptyconf$,
+whose weights add up to $s(\emptyconf)$ by rule~(X1). With the weights
+$w_V$, $w_S$ and $w_Y$ of $V$, $S$ and $Y$, the instances above give
+\begin{leftdisplay}
+&N_1! \, N_2! \, N_3! \, N_4! \; w_V^p \, w_S^{m_1 + m_2 + m_3} \, w_Y^q
+  \le p! \, m_1! \, m_2! \, m_3! \, q! \, \exp s(\emptyconf).
+\end{leftdisplay}
+Suppose that $s(\emptyconf) < \infty$; then $w_V$, $w_S$ and $w_Y$ are
+finite. By $(n / e)^n \le n! \le n^n$ for $n \ge 1$, the logarithm of the
+left side is at least $\sum_k N_k (\log N_k - 1) + L C_1$, and that of the
+right side at most $p \log p + \sum_k m_k \log m_k + q \log q +
+s(\emptyconf)$, for a number $C_1$ that does not depend on $L$. Each $N_k$
+and each number of instances is $L$ times a number that does not depend on
+$L$, so, dividing by $L$, $E \log L \le C_2$ for every $L \ge 1$ and a
+number $C_2$, where $E$ is the number of links per $L$ minus the number of
+instances per $L$:
+\begin{leftdisplay}
+E &= ab (i^3 + i^2 o + i o^2 + o^3) - (b i^3 + ab i^2 + ab i o + ab o^2 +
+  a o^3)\\
+&= b (a - 1) i^3 + a (b - 1) o^3 + ab \bigl((o - 1) i^2 + (o - 2) i o -
+  o^2 + i o\bigr).
+\end{leftdisplay}
+For $o \ge 2$, $(o - 1) i^2 + (o - 2) i o - o^2$ increases with $i \ge 0$
+and is $o^2 - 4 \ge 0$ at $i = 2$; so, as $i, o \ge 2$, the last bracket is
+at least $i o \ge 4$, and $E \ge 4 ab > 0$. Then $E \log L \le C_2$ fails
+for large $L$, so $s(\emptyconf) = \infty$.
+
+(3) If $i \ge 1$ and $o = 0$, take $a$ instances of $S$ and $i$ of $V$, and
+link the $k$th input of the $m$th instance of $S$ to the $m$th literal of
+the $k$th instance of $V$. Every literal is linked, and every instance of
+$S$ is linked to every instance of $V$, so the result is connected; it is
+an accepted interaction of the clauses of $f$ and $v$ on the symbol of the
+inputs, with neither literals nor plain terms left, and it gives the
+clause $\emptyconf$ of $f \circ v$ a positive weight. If $i = 0$ and $o
+\ge 1$, $b$ instances of $S$ and $o$ of $Y$, linked in the same way, form
+an accepted interaction with the residual $\emptyconf$, which by staging
+is a class of $y \circ (f \circ v')$ for every point $v'$ of $B$.
+
+The maps $A \to A$ are the same, with the symbols $\sy a_1$ and $\sy
+a_2$. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:glue}.}
+Inside $P$, every literal on $\sy a_1$ or $\sy a_2$ is linked within its
+$\beta$-channel, every input of a $\beta$-channel is linked to a
+$v$-instance, and every literal of a $v$-instance to an input; all these
+lie in $P$. So the literals of $P$ that $\Gamma$ links outside $P$ are
+outputs. If there were none, no link of $\Gamma$ would leave $P$, and $P$
+would be $\Gamma$, as $\Gamma$ is connected; but $P$ has no
+$y$-instance. So $o_P \ge 1$, and in the same way $i_Q \ge 1$. A
+\emph{copy} of $P$ has an instance of the clause of each instance of $P$,
+with its variables renamed apart, and the links of $P$.
+
+By staging, $y \circ (Z \circ (Z \circ v))$ is the execution on all its
+symbols of the programme of the clauses of $v$, of $z$, $u$ and $x$ twice,
+once for each map $Z$, and of $y$, relabelled; likewise with $f$ between
+the two maps $Z$. (1) Take $i_Q$ copies of $P$, with the clauses of $z$,
+$u$ and $x$ of the first map $Z$, and $o_P$ copies of $Q$, with those of
+the second, and link the $o_P i_Q$ outputs of the copies of $P$ that
+$\Gamma$ links outside $P$ to the $i_Q o_P$ inputs of the copies of $Q$
+that it links outside $Q$, by any bijection. Every literal is linked. Each
+copy is solved by $\vartheta_\Gamma$, renamed, which solves the equations
+of its links and sends to $d$ the arguments of the literals that $\Gamma$
+links on $\sy a_3$ or $\sy a_4$, among them both ends of each new link. So
+each component is an accepted interaction of positive weight, and the
+component of a copy of $P$ holds a copy of $Q$, as $o_P \ge 1$; so it
+holds two copies of $\kappa$. (2) Take $i' i_Q$ copies of $P$, $o_P i_Q$
+instances of $S$, solved by a substitution that sends the arguments of
+their literals to $d$, and $o_P o'$ copies of $Q$, and link the outputs of
+the copies of $P$ to the inputs of the instances of $S$, and the outputs
+of these to the inputs of the copies of $Q$; there are $i' i_Q o_P$ and
+$o_P i_Q o'$ literals on the two sides of these interfaces. The component
+of a copy of $P$ holds an instance of $S$, as $o_P \ge 1$, and so a copy
+of $Q$, as $o' \ge 1$. The $\alpha$-channels are the same, with the atoms
+exchanged. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:fake}.}
+Let $w$ be a point or a test of an atom, or a test of $D$, and call its
+\emph{partners} the tests or the points of that atom, or the sums $p = u +
+x + v + y$ of points and tests of the atoms, relabelled to the leaves of
+$D$; a series that meets every partner of $w$ in an accepted scalar is a
+point or a test of the same kind as $w$, by Lemma~\ref{lem:polars} and
+Proposition~\ref{prop:lattice}. Some test of $D$ and some points and tests
+of the atoms exist, so by Remark~\ref{proofs:rem:bounded-configurations}
+the literal-free parts of $w$ and of its partners vanish at every
+configuration $E$ with $M_E < \infty$. Suppose that $\lfree(w)(E_0) = l >
+0$. For a partner $p$, the accepted scalar $w \circ p$, or $p \circ w$,
+lies above $\lfree(w) + \lfree(p)$, as the clauses without literals form
+interactions alone, so it has a positive weight on $E_0$, and it is a
+multiple of $E_0$ plus a scalar that vanishes at every $E$ with $M_E =
+\infty$. So $\lfree(w) = l E_0$ and $\lfree(p) = \lambda_p E_0$ for a
+number $\lambda_p \ge 0$. The scalar $w_0 := l E_0 + s_0$, read as a series
+of the same kind as $w$, meets each partner $p$ in $\lfree(p) + w_0 =
+(\lambda_p + l) E_0 + s_0$ (Lemma~\ref{interfaces:lem-scalars}(4)), which
+$\foc$ accepts; so $w_0$ is a point or a test of the same kind as $w$. But
+its literal-free part $w_0$ has a positive weight at a configuration $E$
+with $M_E < \infty$, as $s_0 \ne \zs$; this contradicts the first step.
+\qed
+
 \paragraph{Proof of Proposition~\ref{proofs:prop:scaled}.}
 Let $\sigma
 := \lambda_1 w_1 + \dots + \lambda_4 w_4 + c$ be a uniform point. Fix a
@@ -3356,6 +3510,412 @@ that $\foc$ accepts is a multiple of one configuration and $M_E = \tau_E <
 \le \theta \tau_E < \varepsilon_E$, and $\lambda' \in T_E$. So
 $\sigma_\theta$ sends each sum $g$ to a point of $D$, and, by transfer as
 in~(2), it is a uniform point other than $\pi$. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:diagonal-classes}.}
+Fix an open interpretation, by \tgt\ types $A$ and $B$, and write the
+outcomes and their classes as before Lemma~\ref{proofs:lem:plain-free-maps}.
+
+\emph{Step~1 (literal-free parts).} Let $f \colon B \to B$ be a lossy map,
+$v'$ a point and $y'$ a test of $B$. The accepted scalars $y' \circ (f^n
+\circ v')$ lie above $n \, \lfree(f)$, coefficient by coefficient, as in
+the proof of Theorem~\ref{thm:collapse}(2); so, by~(d) and~(a),
+$\lfree(f) = t E_1$ for a number $0 < t < \infty$. The accepted scalar $y'
+\circ (f \circ v')$ lies above $\lfree(y') + \lfree(f) + \lfree(v')$, so
+it has a positive weight on $E_1$, and by~(b) it is a multiple of $E_1$;
+so $\lfree(v')$ and $\lfree(y')$ are multiples of $E_1$, with finite
+weights. The same holds on $A$, which has a lossy map too. The series $h
+E_1$, read as a morphism $B \to B$, sends a point $v'$ to $\lfree(v') + h
+E_1$ (Lemma~\ref{interfaces:lem-scalars}), which a test $y'$ meets in
+$\lfree(y') + \lfree(v') + h E_1$, a multiple $\lambda E_1$ with $h \le
+\lambda < \infty$, accepted by~(c); so $h E_1$ is a map $B \to B$. In the
+same way, for a point or a test $w$ of an atom, the scalar $\bar w :=
+\lfree(w) + h E_1$, read as a point or a test, is again one. For a test
+$z$ of $D$, the accepted outcome $z \circ (u + x + \bar v + y)$ lies
+above $\lfree(z) + h E_1$, so $\lfree(z)$ is a multiple of $E_1$.
+
+\emph{Step~2 (all four).} Let $\Gamma$ be a class of positive weight of an
+outcome $o := z \circ (u + x + v + y)$ whose residual $E_0$ is not $E_1$.
+By Step~1, $\Gamma$ is not one instance of a clause without literals; as
+it is connected, each of its instances is an instance of a clause with
+literals. If $\Gamma$ had no $y$-instance, it would also be a class of $z
+\circ (u + x + v + \bar y)$, with the same weight, and this outcome, which
+$\foc$ accepts, would have positive weights on $E_0$ and, from the clause
+$h E_1$ of $\bar y$, on $E_1$, against~(b). So $\Gamma$ has a $y$-instance,
+and in the same way $u$-, $x$- and $v$-instances.
+
+From now on, let $\Gamma$ be a $(c, d)$-diagonal class of positive weight
+of $o$ whose residual is not $E_1$, with the unifier $\vartheta_\Gamma$;
+its weight is finite, as $o$ has finite weights.
+
+\emph{Step~3 (no plain term).} Let an instance $\iota$ of $\Gamma$ have a
+plain term. If $\iota$ is a $z$-, $u$- or $x$-instance, it lies in a
+$\beta$-channel $\kappa$, and by Lemma~\ref{proofs:lem:glue}(1), which
+applies by Step~2, $y \circ (Z \circ (Z \circ v))$ has a class of positive
+weight with two copies of $\kappa$, whose residual has at least two plain
+terms; as $Z \circ (Z \circ v)$ is a point of $B$, $\foc$ accepts this
+scalar, against~(e). If $\iota$ is a $v$- or a $y$-instance, the
+$\alpha$-channels and $x \circ (W \circ (W \circ u))$ give the same. So
+$\Gamma$ has no plain term, and $\res(\Gamma) = \emptyconf$, as every
+literal is linked. Let $U$, $X$, $V$ and $Y$ be the clauses of a $u$-, an
+$x$-, a $v$- and a $y$-instance of $\Gamma$, with $a_U$, $a_X$, $a \ge 1$
+and $b \ge 1$ literals; they have positive weights and no plain term, and
+by $\vartheta_\Gamma$ the first two are $c$-visible and the others
+$d$-visible.
+
+\emph{Step~4 (each $z$-instance meets both atoms).} Let a $z$-instance
+$\zeta$ of $\Gamma$ have no literal on $\sy a_1$ or $\sy a_2$, and $i$
+literals on $\sy a_3$ and $o$ on $\sy a_4$, so that $i + o \ge 1$. Take
+$ab$ instances of its clause, $ib$ of $V$ and $oa$ of $Y$, and link the
+$abi$ literals on $\sy a_3$ of the first to the $iba$ literals of the
+instances of $V$, and the $abo$ literals on $\sy a_4$ to the $oab$
+literals of the instances of $Y$, by any bijections. Each instance is
+solved by $\vartheta_\Gamma$, renamed, which sends all these arguments to
+$d$; so each component is a class of $o$ of positive weight, with the
+residual $\emptyconf \ne E_1$ and without $u$-instances, against Step~2.
+With $U$ and $X$ in place of $V$ and $Y$, the same holds if $\zeta$ has no
+literal on $\sy a_3$ or $\sy a_4$.
+
+\emph{Step~5 (channels with an input and an output).} The $v$- and
+$y$-instances have literals only on $\sy a_3$ and $\sy a_4$, linked to
+$z$-instances, which lie in $\beta$-channels. In the graph with a vertex
+for each $\beta$-channel and for each $v$- and $y$-instance of $\Gamma$,
+and an edge for each link on $\sy a_3$ or $\sy a_4$, which is connected as
+$\Gamma$ is, take a path from a $v$-instance to a $y$-instance and the
+first $y$-instance on it. No edge joins two $\beta$-channels, or two
+instances of $v$ or $y$; so the vertex before it is a $\beta$-channel, and
+the vertex before that a $v$-instance, and this $\beta$-channel has an
+input and an output. In the same way $\Gamma$ has an $\alpha$-channel with
+an input and an output. By Step~4, each $z$-instance is linked on $\sy a_1$
+or $\sy a_2$ to a $u$- or an $x$-instance of its $\beta$-channel, so each
+$\beta$-channel holds a $u$- or an $x$-instance; likewise each
+$\alpha$-channel holds a $v$- or a $y$-instance.
+
+\emph{Step~6 (one literal on the visible clauses).} Let $\kappa$ be a
+$\beta$-channel with an input and an output. (i) Let $\kappa$ hold a
+$u$-instance. Removing its $u$-instances leaves \emph{pieces}, the
+components of the rest; as $\kappa$ is connected, each piece $Y_j$ has
+$r_j \ge 1$ literals on $\sy a_1$ that $\kappa$ links to $u$-instances,
+and it has $\mathrm{in}_j$ inputs and $\mathrm{out}_j$ outputs. Suppose
+first that $\mathrm{in}_j, \mathrm{out}_j \ge 1$ for some $j$. Let $g$ be a
+point of $A$ and $C$ a $c$-visible clause of $g$ of positive weight, with
+$k \ge 1$ literals. Take $k$ copies of $Y_j$ and $r_j$ instances of $C$,
+and link the $l$th of those $r_j$ literals of the $m$th copy to the $m$th
+literal of the $l$th instance of $C$. Every literal on $\sy a_1$ and $\sy
+a_2$ is linked; the copies are solved by $\vartheta_\Gamma$, renamed, and
+the instances of $C$ by a substitution that sends the arguments of their
+literals to $c$, so each link joins two arguments that become $c$; and
+each copy is linked to each instance of $C$. So this is an accepted
+interaction of $z + g + x$ on $\{\sy a_1, \sy a_2\}$, and gives a clause
+$S_C$ of positive weight of the map $Z_g := (z + g + x)_{\{\sy a_1, \sy
+a_2\}} \colon B \to B$; $S_C$ is $d$-visible, by $\vartheta_\Gamma$, has at
+least $k$ inputs and $k$ outputs, and has the plain terms of $r_j$
+instances of $C$. By Lemma~\ref{proofs:lem:plain-free-maps}(1), with $V$
+and $Y$, and~(e), $C$ has no plain term; then by part~(2) of that lemma
+and~(a), $k = 1$. Suppose now that no piece has both inputs and outputs.
+As $\kappa$ has an input, some piece $Y_1$ has inputs and no output; let
+$U'$ be the clause of a $u$-instance that $\kappa$ links to $Y_1$, with
+$k'$ literals. Then $k'$ copies of $Y_1$ and $r_1$ instances of $U'$,
+linked in the same way, give a $d$-visible clause of $Z$ without plain
+terms, with inputs and no output; by
+Lemma~\ref{proofs:lem:plain-free-maps}(3), $\lfree(Z \circ v)$ has a
+positive weight on $\emptyconf \ne E_1$, against Step~1. So every
+$c$-visible clause of positive weight of every point of $A$ has one
+literal and no plain term. (ii) If $\kappa$ holds an $x$-instance, the
+pieces left by removing the $x$-instances, with their literals on $\sy a_2$,
+the maps $(z + u + g')_{\{\sy a_1, \sy a_2\}}$ for the tests $g'$ of $A$,
+and the clause of an $x$-instance, show in the same way that every
+$c$-visible clause of positive weight of every test of $A$ has one literal
+and no plain term. (iii) In the same way, with the $\alpha$-channel of
+Step~5, the maps $(z + g + y)_{\{\sy a_3, \sy a_4\}}$ and $(z + v +
+g')_{\{\sy a_3, \sy a_4\}}$, $U$ and $X$, and
+Lemma~\ref{proofs:lem:plain-free-maps} for the maps $A \to A$: every
+$d$-visible clause of positive weight of every point of $B$, if that
+channel holds a $v$-instance, or of every test of $B$, if it holds a
+$y$-instance, has one literal and no plain term.
+
+\emph{Step~7 (one-literal tests and points).} Let
+\begin{leftdisplay}
+&\hat x := h E_1 + [\sy a^-(c), q_1], \qquad \hat u := h E_1 + [\sy
+  a^+(c), q_1],
+\end{leftdisplay}
+where $[\sy a^-(c), q_1]$ is the clause with the literal $\sy a^-(c)$ and
+the plain term $q_1$, and let $\hat y$ and $\hat v$ be the same with $d$.
+If every $c$-visible clause of every point of $A$ has one literal and no
+plain term, then $\hat x$ is a test of $A$. Indeed, let $g$ be a point of
+$A$. By Lemma~\ref{interfaces:lem-scalars} and Lemma~\ref{lem:stars}, $\hat
+x \circ g$ is $h E_1 + \lfree(g)$ plus, for each $c$-visible clause $G$ of
+$g$, the weight $g(G)$ times the configuration of the plain terms of $G$
+with one $q_1$ for each literal of $G$; so $\hat x \circ g = (h + \lambda_g
++ w_c(g)) E_1$, where $\lfree(g) = \lambda_g E_1$ (Step~1) and $w_c(g)$ is
+the total weight of the $c$-visible clauses of $g$. This lies in $[h,
+\infty) E_1$ once $w_c(g) < \infty$. The clauses of the $u$-instances of
+$\Gamma$ are $c$-visible, so each of these $\mu \ge 1$ instances has one
+literal. Let $\Gamma_-$ be $\Gamma$ without them, and $w(\Gamma_-) > 0$ the
+product of the weights of its instances. For $c$-visible clauses $G_1,
+\dots, G_\mu$ of $g$, replacing the $u$-instances by instances of $G_1,
+\dots, G_\mu$, linked as they were, gives an accepted interaction $\Delta$
+of the clauses of $z$, $g$, $x$, $v$ and $y$, solved by $\vartheta_\Gamma$
+and by substitutions that send the argument of each $G_l$ to $c$, with the
+residual $\emptyconf$ and the weight $w(\Gamma_-) \prod_l g(G_l)$. An
+isomorphism between two such interactions maps the instances of
+$\Gamma_-$ among themselves, as it keeps indices, and so the tuple of the
+second is determined by the first and a permutation of these instances; so
+each class arises from at most $n!$ tuples, where $n$ is the number of
+instances of $\Gamma$, and $|\Aut\Delta| \le n$
+(Lemma~\ref{lem:free-action}). So
+\begin{leftdisplay}
+&w(\Gamma_-) \, w_c(g)^\mu = \sum_{G_1, \dots, G_\mu} w(\Delta) \le n! \,
+  n \, \bigl(z \circ (g + x + v + y)\bigr)(\emptyconf) < \infty,
+\end{leftdisplay}
+by~(a), and $w_c(g) < \infty$. In the same way, if every $c$-visible
+clause of every test of $A$ has one literal and no plain term, then $\hat
+u$ is a point of $A$, with the $x$-instances of $\Gamma$ in place of its
+$u$-instances; and likewise $\hat y$ and $\hat v$ on $B$, with $d$.
+
+\emph{Step~8 (the cut).} By Steps~5 to~7, $\hat x$ is a test or $\hat u$ a
+point of $A$, and $\hat y$ a test or $\hat v$ a point of $B$; say $\hat x$
+and $\hat y$, the other cases being the same. Replace each $x$-instance
+$\xi$ of $\Gamma$, with $k_\xi$ literals, by $k_\xi$ instances of the
+clause $[\sy a_2^-(c), q_1]$ of $\hat x$, the $j$th of them linked where
+the $j$th literal of $\xi$ was, and each $y$-instance in the same way by
+instances of $[\sy a_4^-(d), q_1]$. Each new instance has one literal,
+linked to a literal of a $z$-instance whose argument $\vartheta_\Gamma$
+sends to $c$ or to $d$; so each component of the result $\Gamma'$ is
+solved by $\vartheta_\Gamma$ on the other instances, and is an accepted
+interaction of positive weight of the clauses of $z$, $u$, $\hat x$, $v$
+and $\hat y$. As $\Gamma$ has no plain term, its residual is $[q_1, \dots,
+q_1]$, with one $q_1$ for each new instance in it. The outcome $z \circ (u
++ \hat x + v + \hat y)$, which $\foc$ accepts, has the weight at least $2h$
+on $E_1$, from the clauses $h E_1$ of $\hat x$ and $\hat y$, so by~(b) it
+is a multiple of $E_1$; so each component of $\Gamma'$ holds exactly one
+new instance. No link of $\Gamma$ joins two replaced instances, as $x$-
+and $y$-instances are linked only to $z$-instances. For each replaced
+instance $\xi$, let its \emph{part} be $\xi$ with the other instances of
+the components of $\Gamma'$ whose new instance comes from $\xi$. Each
+instance of $\Gamma$ lies in one part, and a link of $\Gamma$ joins two
+instances of one part: a link between instances that are not replaced is
+a link of $\Gamma'$, and a link at the $j$th literal of $\xi$ is a link of
+$\Gamma'$ at the $j$th new instance of $\xi$. So $\Gamma$ is not
+connected, as it has at least two replaced instances, by Step~2. This
+contradiction proves the theorem. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:wires}.}
+Write $g'$ for $g$ relabelled to the leaves of $D^*$. By staging, $z \circ
+(\sigma \circ g)$ is the execution on the symbols of $D^* \tm D$ of the
+programme of the clauses of $z$, $\sigma$ and $g'$. An accepted interaction
+$\Gamma'$ of it that has an instance of a clause without literals is that
+instance alone; these give $r$, $\lfree(z)$ and $\lfree(g)$. Otherwise
+each instance of $\Gamma'$ has a literal. The clauses of $z$ have literals
+only at the leaves of $D$, those of $g'$ only at the leaves of $D^*$, and
+a clause $w_j(s)$ has one literal at the leaf $j$ of $D$ and one at the
+leaf of $D^*$ that dualises it, with the signs opposite to those of $z$
+and $g'$ there; so each link of $\Gamma'$ joins an instance of a clause
+$w_j(s)$ to a $z$-instance or to a $g'$-instance, and, as $\Gamma'$ is
+complete, each instance of $w_j(s)$ is linked to one of each. Removing
+these instances, and joining for each of them the two literals that it was
+linked to, gives a complete, connected interaction $\Gamma$ of the clauses
+of $z$ and $g$, whose links $e$ correspond to the removed instances; let
+$a(e)$ be the clause of the instance at $e$. The two literals of $w_j(s)$
+carry the same term $s$, renamed in each instance, so a unifier of
+$\Gamma'$ unifies the equations of $\Gamma$: $\Gamma$ is accepted, and
+$\Gamma' = \Gamma_a$. Conversely, for an accepted $\Gamma$ with links and
+an assignment $a$, $\Gamma_a$ is complete and connected, and accepted
+exactly when it is solvable. An isomorphism $\Gamma_a \to \Gamma''_b$
+restricts to an isomorphism $\Gamma \to \Gamma''$ that carries $a$ to $b$,
+and every such isomorphism extends, uniquely, as the instance in a link is
+determined by the link. So the classes $[\Gamma']$ with links correspond to
+the pairs of a class $[\Gamma]$ and an orbit of $\Aut\Gamma$ on the
+assignments $a$ with $\Gamma_a$ solvable, and $\Aut\Gamma_a$ is the
+stabiliser of $a$. As $w(\Gamma_a) = w(\Gamma) \prod_e \sigma(a(e))$, the
+classes over $[\Gamma]$ add up to
+\begin{leftdisplay}
+&\sum_{[a]} \frac{w(\Gamma_a)}{|\mathrm{Stab}(a)|} \, \res(\Gamma_a) =
+  \frac{w(\Gamma)}{|\Aut\Gamma|} \sum_a \prod_e \sigma\bigl(a(e)\bigr) \,
+  \res(\Gamma_a),
+\end{leftdisplay}
+by the orbit--stabiliser theorem, as the assignments of one orbit give
+isomorphic interactions. A principal unifier of $\Gamma_a$ unifies the
+equations of $\Gamma$, so $\res(\Gamma_a)$ is an instance of $\res(\Gamma)$,
+and equal to it if $\res(\Gamma)$ is ground. Summing over all assignments,
+solvable or not, $\Lambda(\Gamma) \le \prod_e \sum_s \sigma(w_{j_e}(s)) =
+\prod_j \lambda_j^{k_j}$, where $j_e$ is the leaf of $e$; and there is no
+assignment if $\Gamma$ has a link at a leaf $j$ without clauses $w_j(s)$.
+For $\sigma = r + \pi_{c, d}(\lambda)$ there is one assignment, with
+$w_j(c)$ at the leaves $1$ and $2$ and $w_j(d)$ at $3$ and~$4$; the
+equations of $\Gamma_a$ say that both ends of each link have the argument
+$c$, or $d$, so $\Gamma_a$ is solvable exactly when $\Gamma$ is $(c,
+d)$-diagonal. \qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:one-term}.}
+Write $\foc := \foc_{N, h}$, and let $s^*$ be an anchor. The focus is a
+one-term focus along $[\nil]$: it accepts only scalars with finite weights,
+as every configuration is bounded over $N$, and it isolates $[\nil]$, as
+the scalars of $N$ have the weight $0$ on $[\nil]$. It rejects $\zs$. If it
+absorbs $r$, it accepts $h [\nil] + r$, so $r$ is a multiple of $[\nil]$,
+and $s^* + r$, which is a multiple of $[\nil]$ if $r \ne \zs$; as $s^* \ne
+\zs$ has the weight $0$ on $[\nil]$, $r = \zs$. So $\foc$ lies in the third
+class, and Theorem~\ref{proofs:thm:gain}(4) applies, with $E_0 = [\nil]$:
+a uniform point $\sigma$ is $\rho [\nil] + \sum_{j, s} \sigma(w_j(s)) \,
+w_j(s)$, with $\rho \ge 0$ and $\lambda_j \le 1$ at every leaf.
+
+\emph{The twisted register.} Let $c$ and $d$ be ground terms, possibly
+equal, $q_0$, $q_1$, $p$ and $q_3$ distinct ground terms, and $t_0 \in
+T(s^*)$. For $s \in \{c, d\}$, let
+\begin{leftdisplay}
+&g_s := \textstyle\sum_E s^*(E) \, [\sy a^+(s), E], \qquad u_s := h [\nil]
+  + [\sy a^+(s), \nil],
+\end{leftdisplay}
+and let $A$ be the \tgt\ type whose points are the closure of these
+series. Let $x$ be a test of $A$. The scalar $x \circ u_s$ has a positive
+weight on $[\nil]$ (Lemma~\ref{interfaces:lem-scalars}), so it is a
+multiple of $[\nil]$; by Lemma~\ref{lem:stars} it is $h [\nil] +
+\lfree(x)$ plus, for each $s$-visible clause $C$ of $x$, the weight $x(C)$
+times the configuration of the plain terms of $C$ with one $\nil$ for each
+literal of $C$. So $\lfree(x) = l [\nil]$ for a number $l \ge 0$, and the
+$s$-visible clauses of $x$ of positive weight have one literal and no plain
+term; let $W_s$ be their total weight. Then $x \circ u_s = (h + l + W_s)
+[\nil]$, and $x \circ g_s = l [\nil] + W_s s^*$, by Lemma~\ref{lem:stars},
+as the configurations of $s^*$ are ground. As $s^*$ has the weight $0$ on
+$[\nil]$, $\foc$ accepts both scalars exactly when $l = 0$ and $W_s \in
+T(s^*)$, or $l \ge h$ and $W_s = 0$. Let
+\begin{leftdisplay}
+&K_{s t} := [\sy a_1^-(s), \sy a_2^+(t), \sy a_3^-(q_0), \sy
+  a_4^+(q_1)],\\
+&J := [\sy a_3^-(q_0), \sy a_4^+(p)] + [\sy a_3^-(p), \sy a_4^+(p)]\\
+&\qquad + h [\sy a_3^-(p), \sy a_4^+(q_3), \nil] + [\sy a_3^-(q_3), \sy
+  a_4^+(q_3)],
+\end{leftdisplay}
+and $z := K_{c d} + K_{d c} + J$ if $c \ne d$, and $z := K_{c c} + J$ if
+$c = d$. Let $u$ be a generator of $A$, say $g_c$ or $u_c$, and $x$ a test
+of $A$. In an accepted interaction of $z + u + x$ on $\{\sy a_1, \sy
+a_2\}$, the clauses of $J$ stand alone, and an instance of a clause $K_{s
+t}$ is linked at $\sy a_1$ to a clause of $u$, whose literals have the
+argument $c$, so $s = c$, and at $\sy a_2$ to a clause of $x$ all of whose
+literals are linked to literals $\sy a_2^+(d)$, which is therefore
+$d$-visible and has one literal. So the interaction is one instance each
+of $K_{c d}$, of a clause of $u$ and of a $d$-visible clause of $x$, and
+\begin{leftdisplay}
+&Z_{g_c, x} = \lfree(x) + J + W_d \textstyle\sum_E s^*(E) \, [\sy
+  a_3^-(q_0), \sy a_4^+(q_1), E],\\
+&Z_{u_c, x} = h [\nil] + \lfree(x) + J + W_d \, [\sy a_3^-(q_0), \sy
+  a_4^+(q_1), \nil],
+\end{leftdisplay}
+for the maps $Z_{u, x} := (z + u + x)_{\{\sy a_1, \sy a_2\}}$; for $g_d$
+and $u_d$, exchange $c$ and $d$. Let $v_0 := [\sy a^+(q_0)]$, let $O$ be
+the set of the series $v_n := Z_n \circ \dots \circ Z_1 \circ v_0$, for $n
+\ge 0$ and maps $Z_k = Z_{u_k, x_k}$ with generators $u_k$ and tests $x_k$
+of $A$, and let $B$ be the \tgt\ type whose points are the closure of $O$.
+Then $z \circ (u + x + v + y) = y \circ (Z_{u, x} \circ v)$ with $Z_{u, x}
+\circ v \in O$ for the generators $u$ of $A$ and $v \in O$, so $z$ is a
+test of $D$, as in Step~5 of the proof of
+Proposition~\ref{proofs:prop:register-design}.
+
+Each clause of $Z_{u, x}$ with a literal on $\sy a_3$ has one, so the
+points $v_n$ follow from Lemma~\ref{lem:stars}. If $u_1 = g_c$, then $v_1
+= \lfree(x_1) + [\sy a^+(p)] + W_d(x_1) \sum_E s^*(E) \, [\sy a^+(q_1),
+E]$, and if $u_1 = u_c$, then $v_1 = h [\nil] + \lfree(x_1) + [\sy a^+(p)]
++ W_d(x_1) [\sy a^+(q_1), \nil]$; likewise for $g_d$ and $u_d$. No clause
+of $z$ has a literal $\sy a_3^-(q_1)$, and only $v_0$ has a literal with
+$q_0$, so by induction, for $n \ge 2$,
+\begin{leftdisplay}
+&v_n = \lfree(Z_1) + \dots + \lfree(Z_n) + [\sy a^+(p)] + (n - 1) h [\sy
+  a^+(q_3), \nil]:
+\end{leftdisplay}
+$[\sy a^+(p)]$ gives itself and $h [\sy a^+(q_3), \nil]$, and each $h
+[\sy a^+(q_3), \nil]$ gives itself. The series $y_0 := h [\sy a^-(q_0),
+\nil] + [\sy a^-(q_1)] + [\sy a^-(q_3)]$ meets $v_0$ in $h [\nil]$; it
+meets $v_1$ in $x_1 \circ g_d$ if $u_1 = g_c$, and in $x_1 \circ u_d$ if
+$u_1 = u_c$, and likewise for $g_d$ and $u_d$; and it meets $v_n$, for $n
+\ge 2$, in a multiple of $[\nil]$ with a finite weight at least $(n - 1)
+h$, as each $\lfree(Z_k)$ is $\lfree(x_k)$, or $h [\nil] + \lfree(x_k)$.
+The focus accepts all of these, so $y_0$ is a test of $B$.
+
+Let $x_* := t_0 [\sy a^-(c)] + t_0 [\sy a^-(d)]$ if $c \ne d$, and $x_*
+:= t_0 [\sy a^-(c)]$ if $c = d$; it has $l = 0$ and $W_c = W_d = t_0 \in
+T(s^*)$, so it is a test of $A$. Let $g := g_c + x_* + v_0 + y_0$,
+relabelled to the leaves of $D$. The clauses of $J$ and $K_{d c}$ find no
+partner for some literal, and each clause of $g$ has one literal; so an
+accepted interaction of $z + g$ is an instance of $K_{c d}$, or $K_{c c}$,
+linked to instances of $[\sy a^+(c), E]$, of $t_0 [\sy a^-(d)]$, of $v_0$
+and of $[\sy a^-(q_1)]$; it has the weight $t_0 s^*(E)$, the residual $E$
+and no automorphism but the identity, and $z \circ g = t_0 s^*$. All the
+arguments in $g$ are ground, and each clause of $g$ has one literal; so,
+as in Step~8 of the proof of Theorem~\ref{proofs:thm:gain}, $\sigma \circ g$
+is $\rho [\nil]$ plus $g$, relabelled, with the weight of each clause
+multiplied by $\lambda_j(e)$ for its literal at the leaf $j$ with the
+argument $e$, and
+\begin{leftdisplay}
+&z \circ (\sigma \circ g) = \rho [\nil] + P t_0 s^*, \qquad P :=
+  \lambda_1(c) \, \lambda_2(d) \, \lambda_3(q_0) \, \lambda_4(q_1) \le 1,
+\end{leftdisplay}
+which $\foc$ accepts. The same design with the atoms exchanged, the leaves
+$1$ and $2$ with $3$ and~$4$, gives the same with $\lambda_3(c) \,
+\lambda_4(d) \, \lambda_1(q_0) \, \lambda_2(q_1)$ in place of $P$.
+
+\emph{The uniform points.} Let $\rho = 0$. Then $P > 0$, as $\foc$ rejects
+$\zs$, and $P t_0 \in T(s^*)$ for every $t_0 \in T(s^*)$. If $P < 1$, some
+$t_0 \in T(s^*)$ lies below $\inf T(s^*) / P$, as $\inf T(s^*) > 0$, and
+then $P t_0 \notin T(s^*)$. So $P = 1$ for all ground $c$ and $d$ and all
+distinct ground $q_0$ and $q_1$; as each factor is at most $1$,
+$\lambda_j(e) = 1$ for every leaf $j$ and every ground term $e$, and
+$\sigma = \pi$, as at the end of the proof of
+Theorem~\ref{proofs:thm:gain}. Let $\rho > 0$. As $s^*$ has a positive
+weight off $[\nil]$, the accepted scalar $\rho [\nil] + P t_0 s^*$ is a
+multiple of $[\nil]$, so $P = 0$, and $\rho \ge h$; likewise in the other
+orientation. Let $G_j$ be the set of the ground terms $e$ with
+$\lambda_j(e) > 0$. If none of $G_1, \dots, G_4$ is empty, then for $c \in
+G_1$ and $d \in G_2$, $P = 0$ forces $q_0 = q_1$ whenever $q_0 \in G_3$ and
+$q_1 \in G_4$, so $G_3 = G_4 = \{e\}$ for a ground term $e$; and the other
+orientation gives $G_1 = G_2 = \{e'\}$. A clause $w_j(s)$ of positive weight
+has all the ground instances of $s$ in $G_j$, so $s$ is ground, $e'$ at the
+leaves $1$ and $2$ and $e$ at $3$ and~$4$, and $\sigma = \rho [\nil] +
+\pi_{e', e}(\lambda)$ with $0 < \lambda_j \le 1$. Otherwise some $G_j$ is
+empty, and as every term has a ground instance, $\sigma$ has no clause
+$w_j(s)$ of positive weight: it is a series of~(2).
+
+\emph{The converse.} The series $\pi$ is a uniform point, as the series of
+a proof net (Lemma~\ref{lem:nets-uniform}). Let $\sigma$ be a series
+of~(2) or~(3). As $\foc$ absorbs only $\zs$ and accepts a scalar,
+Theorem~\ref{thm:collapse}(1) makes $\sigma$ a point of $D^* \tm D$ in
+every interpretation that is not open. In an open one, let $z$ be a test
+of $D$ and $g := u + x + v + y$, and let $o := z \circ g$, which $\foc$
+accepts. If $o$ has a positive weight on $[\nil]$, it is a multiple of
+$[\nil]$, and the residual of every class of positive weight is
+$[\nil]$; by Lemma~\ref{proofs:lem:wires}, with $\Lambda(\Gamma) \le 1$,
+$z \circ (\sigma \circ g)$ is a multiple of $[\nil]$ with a weight between
+$\rho \ge h$ and $\rho + o([\nil]) < \infty$, which $\foc$ accepts. If
+$o([\nil]) = 0$, then $\lfree(z) + \lfree(g)$, a multiple of $[\nil]$
+below $o$ (Step~1 of the proof of
+Theorem~\ref{proofs:thm:diagonal-classes}), is $\zs$, and every class of
+$o$ with links has a residual other than $[\nil]$. By Step~2 of that proof
+such a class has links at the four leaves, and by
+Theorem~\ref{proofs:thm:diagonal-classes} it is not $(c, d)$-diagonal; so
+$\Lambda(\Gamma) = 0$ for $\sigma$ of~(2) and of~(3), and $z \circ (\sigma
+\circ g) = \rho [\nil]$, which $\foc$ accepts. So $\sigma$ sends each sum
+$g$ to a point of $D$, and by transfer, as in the proof of
+Lemma~\ref{proofs:lem:shifted}, it is a point of $D^* \tm D$.
+
+At $\foc_{\mathrm{sw}} = \foc_{\{\emptyconf\}, 1}$, $T(\emptyconf) =
+\{1\}$; for a bounded set $T$ with $\inf T > 0$ and $t \in T$, the set
+$N := \{t' \emptyconf : t' \in T\}$ meets the conditions on $N$, and
+$T(t \emptyconf) = \{t'/t : t' \in T\}$ has the positive infimum $\inf T /
+t$. \qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:one-term-foci}.}
+(1) The configurations $\emptyconf$ and $[\nil]$ are the only ones with
+$M_E = \infty$ at $\foc_Z$, and $M_{[\sy e]} = M_{[\sy e']} = 1$. Each
+scalar that $\foc_Z$ accepts with a positive weight on $\emptyconf$ is $t
+\emptyconf + [\sy e']$, and $\foc_Z$ accepts it for every $t > 0$; so
+Lemma~\ref{proofs:lem:fake} applies with $E_0 = \emptyconf$ and $s_0 = [\sy
+e']$. In an interpretation in which the atoms are not degenerate and $D$
+has a test, the literal-free parts of the points and tests of the atoms
+and of the tests of $D$ have the weight $0$ on $\emptyconf$.
+By Remark~\ref{proofs:rem:bounded-configurations} every
+literal-free sum of $D$ vanishes on $[\sy e]$ and $[\sy e']$, so it is
+$\gamma [\nil]$ with $0 \le \gamma < \infty$. The focus accepts $\zs$ and
+every $\gamma [\nil]$ with $\gamma > 0$, so by
+Theorem~\ref{proofs:thm:scalar-points}(1), $\zs$ and the scalars $\gamma
+[\nil]$ with $\gamma > 0$ are uniform points of $D^* \tm D$. \qed
 
 \subsubsection{The proofs of Section~\ref{sec:every-formula}}\label{proofs:app-every-formula}
 
