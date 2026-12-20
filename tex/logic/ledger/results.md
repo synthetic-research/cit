@@ -57,8 +57,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-041](#log-041) | Example 4.14 | The comparisons need not be invertible |  |  | [sections/s4-types.tex:877](../sections/s4-types.tex#L877) |
 | [LOG-042](#log-042) | Example 4.15 | The compatible tensor does not descend |  |  | [sections/s4-types.tex:909](../sections/s4-types.tex#L909) |
 | [LOG-043](#log-043) | Proposition 4.16 | Units | partly Lean | 4 | [sections/s4-types.tex:947](../sections/s4-types.tex#L947) |
-| [LOG-044](#log-044) | Proposition 4.17 | Not compact closed | by hand |  | [sections/s4-types.tex:983](../sections/s4-types.tex#L983) |
-| [LOG-045](#log-045) | Proposition 4.18 | Partitions | by hand |  | [sections/s4-types.tex:1026](../sections/s4-types.tex#L1026) |
+| [LOG-044](#log-044) | Proposition 4.17 | Not compact closed | by hand |  | [sections/s4-types.tex:1008](../sections/s4-types.tex#L1008) |
+| [LOG-045](#log-045) | Proposition 4.18 | Partitions | by hand |  | [sections/s4-types.tex:1051](../sections/s4-types.tex#L1051) |
 | [LOG-046](#log-046) | Definition 5.1 | Uniform points |  |  | [sections/s5-proofs.tex:105](../sections/s5-proofs.tex#L105) |
 | [LOG-047](#log-047) | Proposition 5.2 | Uniform points of intervals | by hand |  | [sections/s5-proofs.tex:116](../sections/s5-proofs.tex#L116) |
 | [LOG-048](#log-048) | Lemma 5.3 | Proof nets are uniform | by hand |  | [sections/s5-proofs.tex:147](../sections/s5-proofs.tex#L147) |
@@ -167,8 +167,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-132](#log-132) | Theorem 7.35 | A Lafont category | by hand |  | [sections/s7-copying.tex:1652](../sections/s7-copying.tex#L1652) |
 | [LOG-133](#log-133) | Proposition 7.36 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:1725](../sections/s7-copying.tex#L1725) |
 | [LOG-134](#log-134) | Proposition 7.37 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:1759](../sections/s7-copying.tex#L1759) |
-| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:519](../sections/s8-scope.tex#L519) |
-| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:562](../sections/s8-scope.tex#L562) |
+| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:522](../sections/s8-scope.tex#L522) |
+| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:565](../sections/s8-scope.tex#L565) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:112](../sections/app-proofs-interfaces.tex#L112) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:150](../sections/app-proofs-interfaces.tex#L150) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:230](../sections/app-proofs-interfaces.tex#L230) |
@@ -570,7 +570,7 @@ number of classes under structural maximality.
 - Status: partly Lean: at 1, (1) Contraction.AtOne.Series.isScalar_zero, Contraction.AtOne.Series.IsScalar.add, Contraction.AtOne.Series.add_eq_zero_iff and Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2) Contraction.AtOne.Series.add_infinity, (3) Contraction.AtOne.Series.execution_add_scalar, Contraction.AtOne.Series.compose_add_scalar_left and Contraction.AtOne.Series.compose_add_scalar_right, and (4) Contraction.AtOne.Series.execution_eq_literalFree and Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3) Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5), Contraction.Logic.Prog.dim_unit_series, at main d26d58cd; by hand: the value of dim R for R other than I in (5), proof in the paper
 - Lean: [`Contraction.AtOne.Series.isScalar_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L175), [`Contraction.AtOne.Series.IsScalar.add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L178), [`Contraction.AtOne.Series.add_eq_zero_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L184), [`Contraction.AtOne.Series.emptyConfiguration_ne_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L202), [`Contraction.AtOne.Series.add_infinity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L215), [`Contraction.AtOne.Series.execution_add_scalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L229), [`Contraction.AtOne.Series.compose_add_scalar_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L235), [`Contraction.AtOne.Series.compose_add_scalar_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L241), [`Contraction.AtOne.Series.execution_eq_literalFree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L249), [`Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L312), [`Contraction.Logic.ExecutionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean#L81), [`Contraction.Logic.Prog.scalarsMulEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L122), [`Contraction.Logic.Prog.Hom.addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L143), [`Contraction.Logic.Prog.addScalar_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L170), [`Contraction.Logic.Prog.comp_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L189), [`Contraction.Logic.Prog.dim_unit_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L225).
 - Cites: [Theorem 2.8](#log-008), [Example 2.9](#log-009).
-- Cited by: [Proposition 3.6](#log-019), [Proposition 3.9](#log-022), [Proposition 3.10](#log-023), [Proposition 3.14](#log-027), [Theorem 5.9](#log-054), [Proposition 5.14](#log-179), [Proposition 5.15](#log-188), [Lemma 5.16](#log-183), [Proposition 5.19](#log-181), [Proposition 5.23](#log-058), [Proposition 5.27](#log-062), [Theorem 5.29](#log-173), [Proposition 5.36](#log-175), [Proposition 5.41](#log-069), [Theorem 5.46](#log-190), [Proposition 5.48](#log-192), [Proposition 7.37](#log-134).
+- Cited by: [Proposition 3.6](#log-019), [Proposition 3.9](#log-022), [Proposition 3.10](#log-023), [Proposition 3.14](#log-027), [Proposition 4.16](#log-043), [Theorem 5.9](#log-054), [Proposition 5.14](#log-179), [Proposition 5.15](#log-188), [Lemma 5.16](#log-183), [Proposition 5.19](#log-181), [Proposition 5.23](#log-058), [Proposition 5.27](#log-062), [Theorem 5.29](#log-173), [Proposition 5.36](#log-175), [Proposition 5.41](#log-069), [Theorem 5.46](#log-190), [Proposition 5.48](#log-192), [Proposition 7.37](#log-134).
 - Fingerprint `5a00b7683c758b5e`, proofs `196f891003bfac62`.
 
 ```latex
@@ -1461,13 +1461,13 @@ satisfies $\true$ and not $\Fone$.
 
 <a id="log-043"></a>
 
-- Label `prop:units`; [sections/s4-types.tex:947–964](../sections/s4-types.tex#L947); Section 4.5 (Units, mix and partitions).
-- Proofs: [sections/app-proofs-types.tex:321–365](../sections/app-proofs-types.tex#L321).
+- Label `prop:units`; [sections/s4-types.tex:947–983](../sections/s4-types.tex#L947); Section 4.5 (Units, mix and partitions).
+- Proofs: [sections/app-proofs-types.tex:321–411](../sections/app-proofs-types.tex#L321).
 - Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, the first sentence, Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed, Contraction.Logic.CompatibleType.isTight_intervalUnit, Contraction.Logic.CompatibleType.parUnit_eq_ival and Contraction.Logic.CompatibleType.isTight_parUnit, at main d26d58cd; by hand: the rest, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
 - Lean: [`Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L687), [`Contraction.Logic.CompatibleType.isTight_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L531), [`Contraction.Logic.CompatibleType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.CompatibleType.isTight_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L697).
-- Cites: [Proposition 3.14](#log-027), [Proposition 3.10](#log-023), [Theorem 4.3](#log-030).
+- Cites: [Proposition 3.14](#log-027), [Proposition 3.10](#log-023), [Theorem 4.3](#log-030), [Lemma 2.13](#log-013), [Lemma 5.3](#log-048).
 - Cited by: [Proposition 4.17](#log-044).
-- Fingerprint `039d3d5a992974b8`, proofs `98c4db1df6045d99`.
+- Fingerprint `fd7a5c2af6efe098`, proofs `7c833735910d297f`.
 
 ```latex
 At every focus $\foc$, the units of \intv\ and \tgt\ types are
@@ -1484,7 +1484,26 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
   \unitp$, as the mix rule asks;
 \item at $\Fone$ and at $\Fe$, there is no map $\unitm \to \unitp$;
 \item at $\FGoI$ and at $\Fset$, $\unitp \ne \unitm$, and $\mathrm{id}_I =
-  \zs$ is a map $\unitm \to \unitp$.
+  \zs$ is a map $\unitm \to \unitp$;
+\item if $\foc$ accepts a scalar other than $\zs$ and absorbs only $\zs$,
+  then $\unitm = (I, \foc, \eqto{\zs})$, and for \tgt\ types $A$ and $B$:
+  the tests of $\unitm \tp B$ are the series $x$ with $x \circ v = \zs$
+  for every point $v$ of $B$; $\unitm \tp \unitm$ has no test, so every
+  scalar is a point of it, and $\unitp \tm \unitp$ has no point. Let $A$
+  be on the interface $\{\sy a\}$, and let $w := [\sy a_1^-(y), \sy
+  a_2^+(y)]$ be the wire on the interface of $A^* \tm A$, whose copies of
+  $\sy a$ are $\sy a_1$ and $\sy a_2$. If $x \circ w = \zs$, then $x \circ q
+  = \zs$ for every series $q$ of \emph{bundles} $[\sy a_1^-(t_1), \sy
+  a_2^+(t_1), \dots, \sy a_1^-(t_k), \sy a_2^+(t_k), E]$, with $k \ge 1$,
+  terms $t_i$ and a configuration $E$ without literals. So $s + q$ is a
+  point of $\unitm \tp (A^* \tm A)$ for every scalar $s$ that $\foc$
+  accepts and every such series $q$; for instance $s + \mu w$, for every
+  $\mu \in [0, \infty]$;
+\item at $\foc_+$, the series that are points of $\unitm \tp (A^* \tm A)$
+  for every \tgt\ type $A$ on $\{\sy a\}$ are exactly the series $s + q$,
+  for the scalars $s$ that $\foc_+$ accepts and the series $q$ whose
+  clauses all have literals and that meet in $\zs$ every test of $\unitm
+  \tp (A^* \tm A)$, for every such $A$. So $w$ is not one of them.
 \end{enumerate}
 ```
 
@@ -1492,8 +1511,8 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 
 <a id="log-044"></a>
 
-- Label `prop:not-compact`; [sections/s4-types.tex:983–999](../sections/s4-types.tex#L983); Section 4.5 (Units, mix and partitions).
-- Proofs: [sections/app-proofs-types.tex:367–461](../sections/app-proofs-types.tex#L367).
+- Label `prop:not-compact`; [sections/s4-types.tex:1008–1024](../sections/s4-types.tex#L1008); Section 4.5 (Units, mix and partitions).
+- Proofs: [sections/app-proofs-types.tex:413–507](../sections/app-proofs-types.tex#L413).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Corollary 4.12](#log-039), [Proposition 3.10](#log-023), [Proposition 4.16](#log-043).
 - Cites sections: `sec:interfaces`.
@@ -1521,8 +1540,8 @@ Fix a focus $\foc$.
 
 <a id="log-045"></a>
 
-- Label `prop:partitions`; [sections/s4-types.tex:1026–1043](../sections/s4-types.tex#L1026); Section 4.5 (Units, mix and partitions).
-- Proofs: [sections/app-proofs-types.tex:463–480](../sections/app-proofs-types.tex#L463).
+- Label `prop:partitions`; [sections/s4-types.tex:1051–1068](../sections/s4-types.tex#L1051); Section 4.5 (Units, mix and partitions).
+- Proofs: [sections/app-proofs-types.tex:509–526](../sections/app-proofs-types.tex#L509).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.3](#log-016).
 - Cited by: [Lemma 5.57](#log-072).
@@ -1597,7 +1616,7 @@ Fix a focus.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 5.2](#log-047), [Proposition 4.10](#log-037), [Definition 4.9](#log-036).
 - Cites sections: `app:nets-uniform`.
-- Cited by: [Theorem 5.5](#log-050), [Proposition 5.6](#log-051), [Theorem 5.7](#log-052), [Corollary 5.21](#log-056), [Theorem 5.30](#log-189), [Theorem 5.35](#log-066), [Theorem 5.39](#log-067), [Proposition 5.41](#log-069), [Corollary 5.44](#log-180), [Theorem 5.52](#log-194).
+- Cited by: [Proposition 4.16](#log-043), [Theorem 5.5](#log-050), [Proposition 5.6](#log-051), [Theorem 5.7](#log-052), [Corollary 5.21](#log-056), [Theorem 5.30](#log-189), [Theorem 5.35](#log-066), [Theorem 5.39](#log-067), [Proposition 5.41](#log-069), [Corollary 5.44](#log-180), [Theorem 5.52](#log-194).
 - Fingerprint `71478ef80cf1ab6d`, proofs `77ae0d41b8ea338b`.
 
 ```latex
@@ -4592,7 +4611,7 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-114"></a>
 
-- Label `scope:point-quotient`; [sections/s8-scope.tex:519–547](../sections/s8-scope.tex#L519); Section 8.3 (Open problems).
+- Label `scope:point-quotient`; [sections/s8-scope.tex:522–550](../sections/s8-scope.tex#L522); Section 8.3 (Open problems).
 - Proofs: [sections/app-proofs-copying.tex:2227–2364](../sections/app-proofs-copying.tex#L2227).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Theorem 7.21](#log-107), [Lemma 7.10](#log-096), [Theorem 7.25](#log-111), [Lemma 7.20](#log-106), [Lemma 7.2](#log-088), [Lemma 5.22](#log-057).
@@ -4633,7 +4652,7 @@ Fix a focus and a lift to \compat\ types.
 
 <a id="log-115"></a>
 
-- Label `scope:separated`; [sections/s8-scope.tex:562–584](../sections/s8-scope.tex#L562); Section 8.3 (Open problems).
+- Label `scope:separated`; [sections/s8-scope.tex:565–587](../sections/s8-scope.tex#L565); Section 8.3 (Open problems).
 - Status: cited, Day's reflection theorem (Day 1972); the two facts on points by hand above; coherence of the extended exponential not claimed
 - Fingerprint `0928a5f880b836e1`.
 

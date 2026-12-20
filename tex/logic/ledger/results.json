@@ -646,6 +646,7 @@
     "prop:fatal",
     "observation:units",
     "prop:closed-scalars",
+    "prop:units",
     "thm:collapse",
     "proofs:prop:not-nil-free",
     "proofs:prop:nil-carrying",
@@ -2538,7 +2539,7 @@
    "label": "prop:units",
    "file": "sections/s4-types.tex",
    "line": 947,
-   "end_line": 964,
+   "end_line": 983,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "partly Lean",
@@ -2569,21 +2570,23 @@
     {
      "file": "sections/app-proofs-types.tex",
      "line": 321,
-     "end_line": 365
+     "end_line": 411
     }
    ],
    "cites": [
     "prop:closed-scalars",
     "observation:units",
-    "thm:intervals"
+    "thm:intervals",
+    "interfaces:lem-scalars",
+    "lem:nets-uniform"
    ],
    "cites_sections": [],
    "cited_by": [
     "prop:not-compact"
    ],
-   "fingerprint": "039d3d5a992974b8",
-   "proof_fingerprint": "98c4db1df6045d99",
-   "statement": "At every focus $\\foc$, the units of \\intv\\ and \\tgt\\ types are\n\\begin{leftdisplay}\n&\\unitp = \\ival{\\operatorname{Stab}(\\foc)}{\\operatorname{Stab}(\\foc)},\n  \\qquad \\unitm = \\ival{\\foc}{\\foc}.\n\\end{leftdisplay}\nAt $\\Ffin$, $\\Fone$, $\\FGoI$, $\\Fset$ and $\\Fe$, the predicate\n$\\operatorname{Stab}(\\foc)$ is $\\Ffin$, $\\eqto{\\zs}$, $\\Gg$, $\\Mm$ and\n$\\eqto{\\zs}$. So, among the five foci, $\\unitp$ is the \\compat\\ unit\n$\\cunitp = (I, \\eqto{\\zs}, \\foc)$ exactly at $\\Fone$ and $\\Fe$. Moreover:\n\\begin{enumerate}\n\\item at $\\Ffin$, $\\unitp = \\unitm$, so the identity is a map $\\unitm \\to\n  \\unitp$, as the mix rule asks;\n\\item at $\\Fone$ and at $\\Fe$, there is no map $\\unitm \\to \\unitp$;\n\\item at $\\FGoI$ and at $\\Fset$, $\\unitp \\ne \\unitm$, and $\\mathrm{id}_I =\n  \\zs$ is a map $\\unitm \\to \\unitp$.\n\\end{enumerate}",
+   "fingerprint": "fd7a5c2af6efe098",
+   "proof_fingerprint": "7c833735910d297f",
+   "statement": "At every focus $\\foc$, the units of \\intv\\ and \\tgt\\ types are\n\\begin{leftdisplay}\n&\\unitp = \\ival{\\operatorname{Stab}(\\foc)}{\\operatorname{Stab}(\\foc)},\n  \\qquad \\unitm = \\ival{\\foc}{\\foc}.\n\\end{leftdisplay}\nAt $\\Ffin$, $\\Fone$, $\\FGoI$, $\\Fset$ and $\\Fe$, the predicate\n$\\operatorname{Stab}(\\foc)$ is $\\Ffin$, $\\eqto{\\zs}$, $\\Gg$, $\\Mm$ and\n$\\eqto{\\zs}$. So, among the five foci, $\\unitp$ is the \\compat\\ unit\n$\\cunitp = (I, \\eqto{\\zs}, \\foc)$ exactly at $\\Fone$ and $\\Fe$. Moreover:\n\\begin{enumerate}\n\\item at $\\Ffin$, $\\unitp = \\unitm$, so the identity is a map $\\unitm \\to\n  \\unitp$, as the mix rule asks;\n\\item at $\\Fone$ and at $\\Fe$, there is no map $\\unitm \\to \\unitp$;\n\\item at $\\FGoI$ and at $\\Fset$, $\\unitp \\ne \\unitm$, and $\\mathrm{id}_I =\n  \\zs$ is a map $\\unitm \\to \\unitp$;\n\\item if $\\foc$ accepts a scalar other than $\\zs$ and absorbs only $\\zs$,\n  then $\\unitm = (I, \\foc, \\eqto{\\zs})$, and for \\tgt\\ types $A$ and $B$:\n  the tests of $\\unitm \\tp B$ are the series $x$ with $x \\circ v = \\zs$\n  for every point $v$ of $B$; $\\unitm \\tp \\unitm$ has no test, so every\n  scalar is a point of it, and $\\unitp \\tm \\unitp$ has no point. Let $A$\n  be on the interface $\\{\\sy a\\}$, and let $w := [\\sy a_1^-(y), \\sy\n  a_2^+(y)]$ be the wire on the interface of $A^* \\tm A$, whose copies of\n  $\\sy a$ are $\\sy a_1$ and $\\sy a_2$. If $x \\circ w = \\zs$, then $x \\circ q\n  = \\zs$ for every series $q$ of \\emph{bundles} $[\\sy a_1^-(t_1), \\sy\n  a_2^+(t_1), \\dots, \\sy a_1^-(t_k), \\sy a_2^+(t_k), E]$, with $k \\ge 1$,\n  terms $t_i$ and a configuration $E$ without literals. So $s + q$ is a\n  point of $\\unitm \\tp (A^* \\tm A)$ for every scalar $s$ that $\\foc$\n  accepts and every such series $q$; for instance $s + \\mu w$, for every\n  $\\mu \\in [0, \\infty]$;\n\\item at $\\foc_+$, the series that are points of $\\unitm \\tp (A^* \\tm A)$\n  for every \\tgt\\ type $A$ on $\\{\\sy a\\}$ are exactly the series $s + q$,\n  for the scalars $s$ that $\\foc_+$ accepts and the series $q$ whose\n  clauses all have literals and that meet in $\\zs$ every test of $\\unitm\n  \\tp (A^* \\tm A)$, for every such $A$. So $w$ is not one of them.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -2594,8 +2597,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 983,
-   "end_line": 999,
+   "line": 1008,
+   "end_line": 1024,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -2604,8 +2607,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 367,
-     "end_line": 461
+     "line": 413,
+     "end_line": 507
     }
    ],
    "cites": [
@@ -2631,8 +2634,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 1026,
-   "end_line": 1043,
+   "line": 1051,
+   "end_line": 1068,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -2641,8 +2644,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 463,
-     "end_line": 480
+     "line": 509,
+     "end_line": 526
     }
    ],
    "cites": [
@@ -2761,6 +2764,7 @@
     "app:nets-uniform"
    ],
    "cited_by": [
+    "prop:units",
     "thm:plain-terms",
     "prop:beyond-linkings",
     "thm:later",
@@ -6713,8 +6717,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 519,
-   "end_line": 547,
+   "line": 522,
+   "end_line": 550,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -6754,8 +6758,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 562,
-   "end_line": 584,
+   "line": 565,
+   "end_line": 587,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",
