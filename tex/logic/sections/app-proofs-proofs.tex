@@ -750,15 +750,17 @@ Theorem~\ref{proofs:thm:heavy-loops}(1) and~(2) it is degenerate, so it
 has no test. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:heavy-loops}.}
-(1) Let $S$ be the set of the hypothesis. We take it to be a set of tests
+(1) Let $S$ be the set of the hypothesis, and $R$ the set of the series
+$x$ with $x_0 + x \in S$, which has heavy loops and unbounded
+literal-free parts. We take $S$ to be a set of tests
 of $A$; for a set of points the argument is the same, with points and
 tests exchanged and the leaves $1$ and~$3$ in place of $2$ and~$4$.
 Suppose that $D(A, B)$ or $D(B, A)$ is not degenerate, for some \tgt\
 type $B$. Then neither is $D(A, A)$
 (Proposition~\ref{proofs:prop:products}(1)); let $z$ be a test of it, and
-fix two points $u$ and $u'$ of $A$. For $x$ and $x'$ in $S$, the sum
+fix two points $u$ and $u'$ of $A$. For $x$ and $x'$ in $R$, the sum
 \begin{leftdisplay}
-&p(x, x') := u + x + u' + x',
+&p(x, x') := u + (x_0 + x) + u' + (x_0 + x'),
 \end{leftdisplay}
 relabelled to the leaves $1$ to~$4$, is a point of $D(A, A)$, so $\Fpow$
 accepts $z \circ p(x, x')$. As the weights of clauses are positive and
@@ -768,21 +770,22 @@ finite weight and the residual $\emptyconf$; so its instances have no
 plain term.
 
 In such a class $\Gamma$, call an instance \emph{rich} when it is an
-instance of a clause of $x$ or of $x'$. The literals of rich instances
-have the sign $-$, so no link joins two of them. Removing the rich
+instance of a clause of $x$ or of $x'$; the instances of the clauses of
+the two copies of $x_0$ are not rich. The literals of rich instances,
+and those of $x_0$, have the sign $-$, so no link joins two of them. Removing the rich
 instances from $\Gamma$ leaves connected pieces, the \emph{parts} of
 $\Gamma$; the \emph{ports} of a part are its occurrences of literals that
 are linked in $\Gamma$ to rich instances. A port lies on the leaf $2$
 or~$4$, and so belongs to an instance of a clause of $z$, as $u$ and $u'$
-lie on the leaves $1$ and~$3$.
+lie on the leaves $1$ and~$3$, and the literals of $x_0$ have the sign $-$.
 
 \emph{Step 1 (no part has two ports).} Let a class $\Gamma$ have a part
 $P$ with ports $o_1, \dots, o_m$, where $m \ge 2$, and fix a ground
 unifier $\theta$ of the equations of $\Gamma$. As $o_i$ is linked to a
-literal of a series in $S$, $\theta$ turns its argument into a ground
-term $t_i$ that $S$ sees. Let $w(P) > 0$ be the product of the weights of
+literal of a series in $R$, $\theta$ turns its argument into a ground
+term $t_i$ that $R$ sees. Let $w(P) > 0$ be the product of the weights of
 the instances of $P$, and choose $M$ with $w(P) M^{m/2} \ge 1$. By
-hypothesis, some $x^*$ in $S$ has the clauses $[\sy a^-(t_i)^2]$, for $i
+hypothesis, some $x^*$ in $R$ has the clauses $[\sy a^-(t_i)^2]$, for $i
 = 1, \dots, m$, with weights at least $M$. For an even $d \ge 2$, let
 $\Gamma_d$ be the following interaction of $z + p(x^*, x^*)$. Take $d$
 copies $P_1, \dots, P_d$ of $P$, with their links, and let $P_{d + 1} :=
@@ -807,7 +810,8 @@ instances, a shortest path of links between two of them would have inner
 instances, none of them rich, so all in one part; the path would enter
 and leave that part at two different occurrences, both ports, against
 Step~1. So each class has at most one rich instance. The classes without
-one are the classes of accepted interactions of $z + u + u'$, and the
+one are the classes of accepted interactions of $z + u + x_0 + u' + x_0$,
+relabelled as in $p$, and the
 others have their rich instance from $x$ or from $x'$. So
 \begin{leftdisplay}
 &z \circ p(x, x') = \bigl(c + a(x) + b(x')\bigr) \emptyconf,
@@ -817,13 +821,13 @@ and $b(x')$ on $x'$ alone. A clause of $x$ without literals is a class by
 itself, so $a(x) \ge \lambda$ when $\lfree(x) \ge \lambda \emptyconf$, and
 likewise for $b$.
 
-\emph{Step 3 (the contradiction).} As $S$ has unbounded literal-free
-parts, $a$ is unbounded on $S$, so $a(x_1) < a(x_2)$ for some $x_1$ and
-$x_2$ in $S$. For every $x'$ in $S$, the numbers $c + a(x_1) + b(x')$ and
+\emph{Step 3 (the contradiction).} As $R$ has unbounded literal-free
+parts, $a$ is unbounded on $R$, so $a(x_1) < a(x_2)$ for some $x_1$ and
+$x_2$ in $R$. For every $x'$ in $R$, the numbers $c + a(x_1) + b(x')$ and
 $c + a(x_2) + b(x')$ are powers of $2$ whose difference $a(x_2) - a(x_1)
 > 0$ does not depend on $x'$, and it determines both (the second fact at
 the start of the proof of Proposition~\ref{proofs:prop:pow-atoms}). So
-$b$ is constant on $S$, though it is unbounded there, as $a$ is. This
+$b$ is constant on $R$, though it is unbounded there, as $a$ is. This
 contradiction shows that $D(A, B)$ and $D(B, A)$ are degenerate. If $A$
 were not degenerate and had maps $m$ and $n$ as in
 Proposition~\ref{proofs:prop:products}(1)(iii), then $D(A, A)$ would not
@@ -1458,6 +1462,54 @@ series and $w$ in scalars of the same augmentation; so the series passes
 every test that $w$ passes. (4) The proof of
 Proposition~\ref{prop:absorbed-act}, with $U := \cl\eqto{w}$, shows that $w
 + s$ satisfies $\cl\eqto{w}$, and $w + s \ne w$. \qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:pow-closure}.}
+Let $\sigma_1 = \sum_{i \in I} w_i$, with $w_i$ the wire on the pair
+$P_i$, and let $\sigma$ satisfy $\cl\eqto{\sigma_1}$. For a set $J
+\subseteq I$, numbers $c_i \ge 1$ for $i \in J$, and $0 < \varepsilon \le
+1$, let $\tau_J$ be the sum over $i \in J$ of the tests $x^{\varepsilon,
+\varepsilon} + (c_i - 1) \emptyconf$ of
+Proposition~\ref{proofs:prop:wire}, relabelled to $P_i$. A series on an
+interface has one sign for each symbol, so in $\tau_J + \sigma$ no two
+clauses of $\sigma$ are linked, nor two of $\tau_J$, and each clause of
+$\tau_J$ has at most one literal. So a complete, solvable interaction is
+a clause without literals, or a clause $C$ of $\sigma$ whose literals all
+lie on the pairs of $J$, each capped by its own instance of a clause of
+$\tau_J$, and by Lemma~\ref{lem:stars}
+\begin{leftdisplay}
+\tau_J \circ \sigma &= \textstyle\sum_{i \in J} (c_i - \varepsilon^2)
+  \emptyconf + \lfree(\sigma) + \sum_C \sigma(C) \, \varepsilon^{|C|} \,
+  \bar C,
+\end{leftdisplay}
+over these clauses $C$, where $|C|$ is the number of literals of $C$ and
+$\bar C$ the configuration of its plain terms. In particular $\tau_J
+\circ \sigma_1 = \sum_{i \in J} c_i \emptyconf$; so $\tau_J$ is a test
+of $\eqto{\sigma_1}$ when $\sum_{i \in J} c_i$ is a power of $2$, and
+then $\Fpow$ accepts $\tau_J \circ \sigma$.
+
+A test $x$ of $\eqto{w_i}$, relabelled to $P_i$, meets $\sigma_1$ in $x
+\circ w_i$, as the other wires find no partner, so it is a test of
+$\eqto{\sigma_1}$. It meets $\sigma$ in $x \circ \sigma_i$, where
+$\sigma_i$ is $\lfree(\sigma)$ plus the clauses of $\sigma$ whose
+literals all lie on $P_i$. So $\sigma_i$ satisfies $\cl\eqto{w_i}$, and
+$\sigma_i = w_i$ by Proposition~\ref{proofs:prop:wire}(2): $\lfree(\sigma)
+= \zs$, and the clauses of $\sigma$ on $P_i$ alone are those of $w_i$.
+
+Let $C_0$ be a clause of $\sigma$ with $\sigma(C_0) > 0$ whose literals
+lie on the pairs of a set $J$ with at least two elements, and let $c_i :=
+2^m / |J|$ for $i \in J$, with $2^m \ge |J|$, so that $c_i \ge 1$ and
+$\sum_{i \in J} c_i = 2^m$. By the two paragraphs above, $\tau_J \circ
+\sigma = 2^m \emptyconf + R(\varepsilon)$, where $R(\varepsilon)$ is the
+sum of the $\sigma(C) \, \varepsilon^{|C|} \, \bar C$ over the clauses $C$
+of $\sigma$ whose literals lie on at least two pairs, all in $J$; $C_0$
+is one of them. $\Fpow$ accepts this scalar for every $\varepsilon \in (0,
+1]$, so each such $\bar C$ with $\sigma(C) > 0$ is $\emptyconf$ and
+$R(\varepsilon)$ is a finite number. As a power series in $\varepsilon$
+with nonnegative coefficients and no constant term, $R(\varepsilon) \le
+\varepsilon R(1)$, and $R(\varepsilon) \ge \sigma(C_0)
+\varepsilon^{|C_0|} > 0$; so $2^m < 2^m + R(\varepsilon) < 2^{m + 1}$ for
+small $\varepsilon$, which $\Fpow$ rejects. So $\sigma$ has no such
+clause, and $\sigma = \sigma_1$. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:weight-foci}.}
 \emph{Step 1 (products with the wire).} Let $x$ be a test of $R_w$, and

@@ -493,3 +493,6 @@ label = "proofs:lem:registers"
 
 [LOG-198]
 label = "proofs:rem:tame-foci"
+
+[LOG-199]
+label = "proofs:cor:pow-closure"

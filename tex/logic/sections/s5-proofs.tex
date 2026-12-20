@@ -814,13 +814,15 @@ $M$, some series in $S$ has, for each $t$ in $T$, the clause $[\sy
 a^\pm(t)^2]$ with two literals $\sy a^\pm(t)$ and a weight at least $M$,
 where $\pm$ is the sign of the literals of $S$; and that $S$ has
 \emph{unbounded literal-free parts} when, for every $n$, some series $e$
-in $S$ has $\lfree(e) \ge n \emptyconf$.
+in $S$ has $\lfree(e) \ge n \emptyconf$. These words apply as well to
+every set of series whose literals have one sign.
 
 \begin{theorem}[Heavy loops at $\Fpow$]\label{proofs:thm:heavy-loops}
 At $\Fpow$, consider \tgt\ types.
 \begin{enumerate}
-\item Let some set of points of $A$, or of tests, have heavy loops and
-  unbounded literal-free parts. Then $D(A, B)$ and $D(B, A)$ are
+\item Let some set of points of $A$, or of tests, consist of the series
+  $x_0 + x$, for a fixed series $x_0$ and the series $x$ of a set that
+  has heavy loops and unbounded literal-free parts. Then $D(A, B)$ and $D(B, A)$ are
   degenerate for every \tgt\ type $B$. So $A$ is not a type as in
   Proposition~\ref{proofs:prop:products}(1)(iii).
 \item The tests of $A_{\mathrm{bin}}$ satisfy the hypothesis of~(1).
@@ -847,14 +849,14 @@ At $\Fpow$, consider \tgt\ types.
 The proof (Appendix~\ref{proofs:app-opening}) works in $D(A, A)$, which
 is not degenerate when $D(A, B)$ or $D(B, A)$ is
 (Proposition~\ref{proofs:prop:products}(1)). Let the set be one of tests,
-fix two points $u$ and $u'$ of $A$, and let $x$ and $x'$ run over the set
-at the leaves $2$ and~$4$. Call an instance of a clause of $x$ or of $x'$
-\emph{rich}. Two rich instances are never linked, as their literals have
+fix two points $u$ and $u'$ of $A$, and let $x_0 + x$ and $x_0 + x'$ run
+over the set at the leaves $2$ and~$4$. Call an instance of a clause of
+$x$ or of $x'$ \emph{rich}, but not one of a clause of $x_0$. Two rich instances are never linked, as their literals have
 one sign, and removing them cuts an accepted interaction into parts. A
 part linked to rich instances at two of its literals gives, with the heavy
 loops, cycles of $d$ copies of the part for every even $d$, whose weights
 add up to $\infty$. So each class has at most one rich instance, and a
-test of $D(A, A)$ meets $u + x + u' + x'$ in $(c + a(x) + b(x'))
+test of $D(A, A)$ meets $u + x_0 + x + u' + x_0 + x'$ in $(c + a(x) + b(x'))
 \emptyconf$, where $a(x)$ is at least the weight of $\emptyconf$ in $x$,
 and $b(x')$ likewise. A positive difference of two powers of $2$
 determines both, so $b$ would be constant, though it is unbounded. In~(3),
@@ -1542,6 +1544,25 @@ $2 \emptyconf$, which $\Fpow$ accepts; a point of the closure at $\Fpow$
 meets the two tests in $2^n \emptyconf$ and $2^{n'} \emptyconf$, and $2^n
 + 1 = 2^{n'}$ forces $n = 0$. Part~(3) reads~(1) through the augmentation, which does not see plain
 terms, and (4) is the proof of Proposition~\ref{prop:absorbed-act}.
+
+The same tests settle the closure of a sum of wires at $\Fpow$.
+
+\begin{corollary}[Sums of wires at $\Fpow$]\label{proofs:cor:pow-closure}
+At $\Fpow$, let $\sigma_1$ be a sum of wires, one on each pair of a set of
+disjoint pairs of symbols of an interface. Then $\eqto{\sigma_1}$ is
+closed. In particular $\cl\eqto{\pi} = \eqto{\pi}$ for the series $\pi$
+of the proof net of $D^* \tm D$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) applies the tests of
+Proposition~\ref{proofs:prop:wire} on each pair, which leave $\sigma_1$
+on each pair alone, and their sums over several pairs, with the weight
+$\varepsilon$ on each literal. Such a sum meets a clause across several
+pairs in a small positive weight, which no power of $2$ absorbs. So the
+uniform points of $D^* \tm D$ at $\Fpow$, which form a closed predicate
+that contains $\pi$, contain no other point of $\cl\eqto{\pi}$; whether
+$\pi$ is the only one is a question of Section~\ref{sec:open}.
 
 \paragraph{Which foci close the wire?} Besides an absorbed scalar, a
 scalar $\rho$ can enter $\cl\eqto{w}$ as a product with the wire,
