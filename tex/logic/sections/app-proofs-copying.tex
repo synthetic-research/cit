@@ -1645,7 +1645,179 @@ So $T^{\mathrm{Mk}}$ is a lift.
 $T^{\mathbb{N}, \mathrm{fin}}$ and $T^{\mathrm{D}\pm}$. If $t$ responds at
 $p$ along $\delta$, its test $x$ for $T^{\mathrm{D}\pm}$ responds at $p$
 along $\delta$, and as $p$ is below itself, $t \circ \pk_R(p) \le x \circ
-p \le t \circ \pk_R(p)$. \qed
+p \le t \circ \pk_R(p)$.
+
+(3) The only point of $B$ is $x$, with $\pk(x) = [\sy b^+(c_{(1)}(\nil))]$,
+and its only test is $u^\lambda$; the series below $x$ are the $\theta x$
+with $\theta \in [0, 1]$. Each $h_m$ is fixed by $\symm(\{\sy a\})$, whose
+clauses of the size list $(m)$ send it to itself with the total weight
+$1$, and so are their products, by Lemma~\ref{lem:cappings-mult}. For a
+series $\delta$ on the interface of $B$,
+\[
+  \partial(u \circ \der; \pk(x), \pk(\delta)) = \partial(u^\lambda; x,
+  \delta) = \textstyle\sum_{m \ge 0} h_m \circ \pk(\delta):
+\]
+the first equality holds by~(der), and as the clause $\emptyconf$ of
+$u^\lambda$ is an accepted interaction by itself, without a literal on
+$\sy d$; and a clause $E$ of $\delta$ with $m$
+literals meets $m$ instances of $u$ in an accepted interaction exactly
+when each of its literals has the argument $\nil$ or a variable, with the
+weight $\delta(E)$, as does its packing with $h_m$, with the same
+residual. In particular $\partial(u^\lambda; x, x) = \emptyconf$, so a list
+of $k$ copies of $u^\lambda$ gives the first-order part $k \, \partial(u^\lambda;
+x, \cdot)$, and it is the only kind of list.
+For $t := u \circ \der$, $t \circ \pk(\theta x) = \theta \emptyconf \le
+u^\lambda \circ \theta x = (\theta + \lambda) \emptyconf$, and the list
+$(u^\lambda)$ serves for $T^{\mathrm{D}}$ and $T^{\mathbb{N},
+\mathrm{fin}}$; for a marked $\gamma$ with $\gamma(1) = x$, $t \circ
+\pk(\gamma) = u \circ \gamma$, by Lemma~\ref{lem:packing}(1), whose
+support lies in that of $u^\lambda
+\circ \gamma = u \circ \gamma + \lambda \emptyconf$. But $t$ responds at
+$x$ along $x$, and $t \circ \pk(x) = \emptyconf$ is less than $u^\lambda
+\circ x = (1 + \lambda) \emptyconf$.
+For the second series $t$, $h_1 \circ \pk(\theta x + \epsilon \delta) =
+\theta \emptyconf + \epsilon \, h_1 \circ \pk(\delta)$, and $h_m \circ
+\pk(\theta x) = \zs$ for $m \ne 1$; so, by Lemma~\ref{lem:cappings-mult},
+$t \circ \pk(\theta x) = (\lambda + \frac12 \theta + \frac12 \theta^3)
+\emptyconf$, which is at most $(\lambda + \theta) \emptyconf$ for $\theta
+\le 1$, with equality at $\theta = 1$, and the first-order part at $x$ is
+$\frac12 h_1 \circ \pk(\delta) + \frac32 h_1 \circ \pk(\delta) + 2 \sum_{m
+\ne 1} h_m \circ \pk(\delta) = 2 \, \partial(u^\lambda; x, \delta)$. So
+$u^\lambda$ serves for $T^{\mathrm{D}\pm}$, and the list $(u^\lambda,
+u^\lambda)$, the only one, for $T^{\mathbb{N}, \mathrm{fin}}$. With one
+marker and $\gamma := [\sy a^-(\nil), \sy d_1^-(\nil)]$, $u^\lambda \circ
+\gamma = [\sy d_1^-(\nil)] + \lambda \emptyconf$ has the support $\{0,
+1\}$, so the sum for the list is $\{0, 1, 2\}$, while $t \circ
+\pk(\gamma)$ has the part $\frac12 \emptyconf$ of degree $3$, from
+$h_1^3$.
+For the third series $t$, with $c_j := 6 / (\pi^2 j^2)$, $\sum_j c_j = 1$
+and $\sum_j j c_j = \infty$. So $t \circ \pk(\theta x) = (\lambda + \sum_j
+c_j \theta^j) \emptyconf \le (\lambda + \theta) \emptyconf$ for $\theta \le
+1$, with equality at $\theta = 1$, and the first-order part at $x$ is
+$\infty \, \partial(u^\lambda; x, \delta)$. So $u^\lambda$ serves for
+$T^{\mathrm{D}\pm}$, and $u^\lambda$ with the weight $\infty$ for
+$T^{\mathbb{N}}$; no finite list serves, as $k \, \partial(u^\lambda; x, x)
+= k \emptyconf$ while $t$ gives $\infty \emptyconf$. The three outcomes
+$t \circ \pk(x)$ are $\emptyconf$ and $(1 + \lambda) \emptyconf$, which
+the three foci accept. By~(1), the least lift lies below these lifts, so
+none of the three tests satisfies it. \qed
+
+\subsubsection{Proof of Theorem~\ref{copying:thm-least-single}}\label{copying:app-least-single}
+
+Let $\kappa := c_{(1)}(\nil)$, so that $\pk(\theta x) = \theta [\sy
+b^+(\kappa)]$; by the proof of Theorem~\ref{copying:thm-domination}(3),
+$u \circ \der = \sum_{m \ge 0} h_m$ and $\partial(u^\lambda; x, \delta) =
+(u \circ \der) \circ \pk(\delta)$. (1) implies (2) by
+Theorem~\ref{copying:thm-domination}(1).
+
+\emph{Clauses.} The clauses of $\symm(\{\sy a\})$ leave literals $\sy
+b^-(c_{(m)}(s))$, and $t \circ \symm(\{\sy a\}) = t$; so every literal of
+$t$ has this form. Call it \emph{visible} when $m = 1$ and $s$ is $\nil$
+or a variable, that is, when it unifies with $\kappa$; as $\kappa$ is
+ground, the visible literals of a clause are capped together by
+instances of $\pk(x)$, in one way. Let $t^{(1)}$ collect, for each clause
+$K$ of $t$ and each literal $\ell$ of $K$ whose other literals are
+visible, the residual of $K$ with these others capped, with the weight
+$t(K)$. An interaction counted by $\partial(t; \pk(x), D)$ caps one
+literal of a clause by an instance of a clause of $D^{\sy d}$ and the
+others by instances of $\pk(x)$; so $\partial(t; \pk(x), D) = t^{(1)}
+\circ D$ for every series $D$ on $\{\sy b\}$.
+
+\emph{Separation.} Let $n \in \mathbb{N}$ with $t^{(1)} \circ \pk(\delta)
+= n \, (u \circ \der) \circ \pk(\delta)$ for every series $\delta$ on
+$\{\sy a\}$. Let $K = [\sy b^-(c_{(m)}(s)), L]$ be a clause of $t^{(1)}$,
+with $L$ its other expressions, and $E := [\sy a^-(s'_1), \dots, \sy
+a^-(s'_m)]$, where $s'$ is $s$ with each variable replaced by $(\nil,
+\nil)$. Then $K$ meets $\pk(E)$ with a positive weight and the residual
+$L$ under a substitution, while $n \, (u \circ \der) \circ \pk(E)$ is $n
+\emptyconf$ if every $s'_i$ is $\nil$, and $\zs$ otherwise. As no weight
+cancels, $L$ is empty and every $s_i$ is $\nil$, so $K = h_m$; and $E =
+[\sy a^-(\nil), \dots, \sy a^-(\nil)]$ gives the weight $n$. So $t^{(1)} =
+n \, (u \circ \der)$.
+
+\emph{(2) implies (3), and the form of the tests.} By~(2), $t \circ
+\pk(x)$ is accepted, and the list of $T^{\mathbb{N}, \mathrm{fin}}_B$ at
+$x$ consists of $n$ copies of $u^\lambda$, the only test of $B$, for some
+$n \in \mathbb{N}$; so $t^{(1)} = n \, (u \circ \der)$, by separation, and
+the case $n = 0$ of~(3) holds. Let $n \ge 1$, and sort the clauses of $t$
+into four kinds: (i) those without literals, of sum $S$; (ii) those with
+$j \ge 1$ literals, all visible; (iii) those with exactly one invisible
+literal; (iv) those with at least two. The clauses of kind~(iv) add
+nothing to $t^{(1)}$, nor to $t \circ \pk(\theta x)$. In $t^{(1)} = n
+\sum_m h_m$, a clause of kind~(ii) gives a visible residual for each
+literal left out, and one of kind~(iii) an invisible one; as no weight
+cancels, the clauses of kinds~(ii) and~(iii) have no other expressions,
+each clause of kind~(ii) gives $h_1$ for each literal left out, and the
+clauses of kind~(iii) give $n \sum_{m \ne 1} h_m$ together. So $\sum_j j
+s_j = n$, where $s_j$ is the total weight of the clauses of kind~(ii)
+with $j$ literals. Such a clause meets $j$ instances of $\pk(\theta x)$
+in $\emptyconf$, with the weight $\theta^j$, so $t \circ \pk(\theta x) = S
++ \sum_j s_j \theta^j \emptyconf$. As $t$ responds at $x$ along
+$\emptyconf$, with $t^{(1)} \circ \pk(\emptyconf) = n \emptyconf$,
+$T^{\mathrm{D}\pm}_B$ gives $t \circ \pk(x) = u^\lambda \circ x = (1 +
+\lambda) \emptyconf$; so $S = s_0 \emptyconf$, and $P(\theta) := s_0 +
+\sum_j s_j \theta^j$ has $P(1) = 1 + \lambda$. With one marker and
+$\gamma := [\sy a^-(\nil), \sy d_1^-(\nil)]$, $\gamma(1) = x$, and each
+literal of a clause of kind~(ii) meets $\pk(\gamma) = [\sy b^+(\kappa),
+\sy d_1^-(\nil)]$; so $t \circ \pk(\gamma)$ has the part $s_j \emptyconf$
+in the degree $j$, and $T^{\mathrm{Mk}}_B$, with
+$\operatorname{supp}(u^\lambda \circ \gamma) = \{0, 1\}$, gives $s_j = 0$
+for $j > n$. Conversely, if $t$ satisfies~(3), separation gives $t^{(1)} =
+n \, (u \circ \der)$, and the same reading gives the same form, with $S =
+s_0 \emptyconf$ and $s_j = 0$ for $j > n$ when $n \ge 1$, from $P$.
+
+\emph{(3) implies (1).} For a series $z$ on two copies $\{\sy b', \sy
+b''\}$ of $\{\sy b\}$ whose clauses, with the primes removed, add up to
+$t$, let $\bar z := z \circ (\symm' + \symm'')$. As $\dup = \symm' +
+\symm''$, and $\symm$ is idempotent and fixes $t$, $\bar z \circ \dup =
+t$. And $\bar z \circ \pk(x)' = (z \circ \pk(x)') \circ \symm''$ caps the
+literals on $\sy b'$ by $\pk(x)$, so that a clause with an invisible
+literal on $\sy b'$ disappears; likewise on $\sy b''$. If both of these
+marginals satisfy the least lift, $\bar z$ is a test of ${!B} \ctp {!B}$,
+as $x$ is the only point of $B$, and $t$ satisfies the least lift
+by~(dup). A clause without literals stays in both marginals. We split by
+induction on $n$, with the form of the tests above.
+
+For $n = 0$, $t$ is $S$ plus clauses of kind~(iv): a clause of kind~(ii)
+or~(iii) would leave a residual in $t^{(1)} = \zs$. Put one invisible
+literal of each clause of kind~(iv) on each side. Both marginals are $S
+= t \circ \pk(x)$, an accepted scalar, so they satisfy the least lift
+by~(weak).
+
+For $n = 1$, the clauses of kind~(ii) have one literal, so they are their
+own residuals, and they form $h_1$; and $s_0 = \lambda$. Put $h_1$ on $\sy
+b'$, the invisible literal of each clause of kind~(iii) on $\sy b'$ and
+its visible literals on $\sy b''$, and the clauses of kind~(iv) as for
+$n = 0$. Capping $\sy b''$ leaves $\lambda \emptyconf + h_1 + \sum_{m \ne
+1} h_m = u^\lambda \circ \der$, which satisfies the least lift by~(der);
+capping $\sy b'$ leaves $(1 + \lambda) \emptyconf$, by~(weak).
+
+For $n \ge 2$, choose $f_j \in [0, 1]$ with $f_n = 1$ and $\sum_{j \ge 1}
+f_j s_j = 1$; they exist as $s_n \le 1 \le \sum_{j \ge 1} s_j$, by
+$\sum_j j s_j = n$. Split each clause $K$ of kind~(ii), with $j$ literals
+and the weight $w$, into the clauses $[(K \setminus \ell)', \ell'']$ for its
+literals $\ell$, each with the weight $f_j w / j$, and $[K']$, with the
+weight $(1 - f_j) w$; put each clause of kind~(iii) on $\sy b'$ with
+$\frac{n-1}{n}$ of its weight and on $\sy b''$ with $\frac1n$; and the
+clauses of kind~(iv) as before. Let $t_3$ be the sum of the clauses of
+kind~(iii). Capping $\sy b'$ leaves
+\[
+  \textstyle s_0 \emptyconf + \sum_j (1 - f_j) s_j \emptyconf + \sum_j f_j
+  s_j h_1 + \frac1n t_3 = \lambda \emptyconf + h_1 + \frac1n t_3,
+\]
+which satisfies~(3) for $n = 1$. Capping $\sy b''$ leaves a test $y$, the
+pieces $(K \setminus \ell)$ under the substitution of the capping and
+$\frac{n-1}{n} t_3$ among its clauses, with
+\[
+  \textstyle y \circ \pk(\theta x) = \bigl(s_0 + \sum_j s_j (f_j
+  \theta^{j-1} + (1 - f_j) \theta^j)\bigr) \emptyconf,
+\]
+of degree at most $n - 1$, as $f_n = 1$, and with the value $1 + \lambda$
+at $\theta = 1$; and $y^{(1)} = (n - 1)(u \circ \der)$, as a clause $K$ of
+kind~(ii) gives $h_1$ with the weight $f_j w (j - 1) + (1 - f_j) w j$,
+with $\sum_j s_j (j - f_j) = n - 1$, and $\frac{n-1}{n} t_3$ gives $(n -
+1) \sum_{m \ne 1} h_m$. So $y$ satisfies~(3) for $n - 1$, and by
+induction both marginals satisfy the least lift. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-depth-two}}\label{copying:app-depth-two}

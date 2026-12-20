@@ -1523,6 +1523,28 @@ Fix a focus.
   \pk_R(p) = x \circ p$ for a test $x$ of $C$ that responds at $p$ along
   $\delta$. In particular, if $C$ has a single test $c$, then $t \circ
   \pk_R(p) = c \circ p$ whenever $t$ responds at $p$.
+\item At $\Ffin$, $\FGoI$ and $\Fset$, let $\lambda \in (0, \infty)$,
+  $u$ and $x$ be as in Theorem~\ref{copying:thm-cone-lift}(3), $u^\lambda
+  := u + \lambda \emptyconf$ and $A_1^\lambda := (\{\sy a\},
+  \eqto{u^\lambda}, \eqto{x})$, a \compat\ type as $x \circ u^\lambda = (1
+  + \lambda) \emptyconf$. Let $B := (A_1^\lambda)^*$, with $\sy b$ the packed symbol of
+  ${!B}$, $h_0 := [\sy b^-(c_1)]$ and $h_m := [\sy b^-(c_{(m)}(\nil, \dots,
+  \nil))]$ for $m \ge 1$. Then $u \circ \der$ satisfies
+  $T^{\mathrm{D}}_B$, $T^{\mathbb{N}, \mathrm{fin}}_B$ and
+  $T^{\mathrm{Mk}}_B$, but not $T^{\mathrm{D}\pm}_B$;
+  \[
+    \lambda \emptyconf + \tfrac12 h_1 + \tfrac12 h_1^3 + 2 \textstyle\sum_{m
+    \ne 1} h_m
+  \]
+  satisfies $T^{\mathrm{D}\pm}_B$ and $T^{\mathbb{N}, \mathrm{fin}}_B$,
+  but not $T^{\mathrm{Mk}}_B$; and
+  \[
+    \lambda \emptyconf + \textstyle\sum_{j \ge 1} \frac{6}{\pi^2 j^2} \,
+    h_1^j + \infty \textstyle\sum_{m \ne 1} h_m
+  \]
+  satisfies $T^{\mathrm{D}\pm}_B$ and $T^{\mathbb{N}}_B$, but not
+  $T^{\mathbb{N}, \mathrm{fin}}_B$. None of the three satisfies the least
+  lift.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -1536,7 +1558,48 @@ inequalities pass along the same chains
 (Appendix~\ref{copying:app-domination}). The least lift therefore has
 finite integer cones at every type, and a test of it that responds at a
 point meets the packing of the point exactly as some test of $C$ meets the
-point: the responding tests are pinned to the outcomes of $C$.
+point: the responding tests are pinned to the outcomes of $C$. By~(3),
+$T^{\mathrm{D}\pm}$ does not follow from the other three lifts together,
+$T^{\mathrm{Mk}}$ does not follow from $T^{\mathrm{D}\pm}$ and
+$T^{\mathbb{N}, \mathrm{fin}}$, and $T^{\mathbb{N}, \mathrm{fin}}$ does not
+follow from $T^{\mathrm{D}\pm}$ and $T^{\mathbb{N}}$: the first pins the
+outcome at the point, the second bounds the marked degrees of $t$ by
+sums of those of the tests in a list, and the third keeps the lists
+finite.
+
+At the type $B$ of~(3), the three lifts together give the least lift,
+and its tests can be listed.
+
+\begin{theorem}[The least lift at one test]\label{copying:thm-least-single}
+At $\Ffin$, $\FGoI$ and $\Fset$, let $B$, $u$, $u^\lambda$, $x$ and $h_m$
+be as in Theorem~\ref{copying:thm-domination}(3), and $t$ a test of
+${!\Psi}$, with $\Psi$ the object of $B$. The following are equivalent.
+\begin{enumerate}
+\item $t$ satisfies the least lift at $B$.
+\item $t$ satisfies $T^{\mathbb{N}, \mathrm{fin}}_B$,
+  $T^{\mathrm{D}\pm}_B$ and $T^{\mathrm{Mk}}_B$.
+\item For some $n \in \mathbb{N}$, $\partial(t; \pk(x), \pk(\delta)) = n
+  \, \partial(u^\lambda; x, \delta)$ for every series $\delta$ on $\{\sy
+  a\}$; if $n = 0$, $t \circ \pk(x)$ is accepted, and if $n \ge 1$, $t
+  \circ \pk(\theta x) = P(\theta) \emptyconf$ for $\theta \in [0, 1]$,
+  with a polynomial $P$ of degree at most $n$ and $P(1) = 1 + \lambda$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+In~(3), with $n \ge 1$, $P$ has nonnegative coefficients and $P'(1) =
+n$, as $\partial(u^\lambda; x, x) = \emptyconf$; so $P(0) \le \lambda$,
+and $P / (1 + \lambda)$ is the generating function of a law on $\{0,
+\dots, n\}$ with mean $n / (1 + \lambda)$. Every such law $(p_j)$ occurs,
+for the test $(1 + \lambda)(p_0 \emptyconf + \sum_{j \ge 1} p_j h_1^j) + n
+\sum_{m \ne 1} h_m$. Domination below $x$ is not among the conditions:
+by convexity, $P(\theta) \le P(0) + \theta (P(1) - P(0)) \le \lambda +
+\theta$ on $[0, 1]$. The proof generates every test of~(3) from
+dereliction, weakening and duplication alone, by splitting its clauses
+between the two copies of a duplication so that $n$ goes down by one
+(Appendix~\ref{copying:app-least-single}); and the three tests of
+Theorem~\ref{copying:thm-domination}(3) show that none of the three lifts
+in~(2) can be left out.
 
 At the empty focus, then, extraction is a map for every lift, the least
 one included. At a focus that accepts $\emptyconf$, no lift below the
@@ -1804,15 +1867,16 @@ Take the least lift to \compat\ types.
 Let $\sy c$ be the packed symbol of ${!\Psi^*}$. For a point $v$ of $A$,
 the clauses of $\lfree(v)$ are accepted interactions of $v \circ
 \der_{A^*}$ by themselves, and every other one has a literal on $\sy c$;
-so $\lfree(v \circ \der_{A^*}) = \lfree(v)$. The decoder clause $[\sy
-c^-(c_1)]$ of size $0$ is alone an accepted interaction of $v \circ
-\der_{A^*}$, of weight $1$, and it meets $\pk(\emptyconf) = [\sy
-c^+(c_1)]$ in $\emptyconf$; so a test of ${!\Psi^*}$ with this clause
+so $\lfree(v \circ \der_{A^*}) = \lfree(v)$. The size list $(0, \dots, 0)$ has the code $c_{(0, \dots, 0)}$, which is
+$c_1$ on one symbol. The decoder clause $[\sy c^-(c_{(0, \dots, 0)})]$ is alone an
+accepted interaction of $v \circ \der_{A^*}$, of weight $1$, and it meets
+$\pk(\emptyconf) = [\sy c^+(c_{(0, \dots, 0)})]$ in $\emptyconf$; so a test of ${!\Psi^*}$ with this clause
 responds at every point of $A^*$ along $\emptyconf$.
 
 (1) The series $t := u \circ \der_{A^*} - \theta \, \lfree(u)$ is fixed
-by the idempotent, as $u \circ \der_{A^*}$ and scalars are, and it has the
-clause $[\sy c^-(c_1)]$. If
+by the idempotent, as $u \circ \der_{A^*}$ and the series without
+literals are (Lemma~\ref{lem:cappings-mult}), and it has the clause
+$[\sy c^-(c_{(0, \dots, 0)})]$. If
 $T_{A^*}(t)$, then, as $t$ responds at the point $x$ of $A^*$, whose only
 test is $u$, Theorem~\ref{copying:thm-domination}(2) gives $t \circ \pk(x)
 = u \circ x$. But $t \circ \pk(x) + \theta \, \lfree(u) = u \circ x$, by
@@ -1822,25 +1886,22 @@ linearity and Lemma~\ref{lem:packing}, and at $E$ the weight $\theta \,
 (2) The proof of $\vdash {?\alpha^*}, {?\alpha}$ by an axiom and two
 derelictions has a series $g$ with $g \circ \pk(v) = v \circ \der_{A^*}$
 for the points $v$ of the type $A$ of $\alpha$, and $f = (g \otimes g)
-\circ \dup$, whose clause $[\sy b^-(c_1)]$ comes once from each copy. For
-$\lambda \in (0, \infty)$, let $u_\lambda := [\sy a^+(\nil)] + \lambda
-\emptyconf$ and $A_\lambda := (\{\sy a\}, \eqto{u_\lambda}, \eqto{x})$ with
-$x := [\sy a^-(\nil)]$; as $x \circ u_\lambda = (1 + \lambda) \emptyconf$,
-it is a \compat\ type at the three foci. Since $\pk(u_\lambda)$ has the
+\circ \dup$, whose clause $[\sy b^-(c_1)]$ comes once from each copy. Take $A_1^\lambda$, $u^\lambda$ and $x$ as in
+Theorem~\ref{copying:thm-domination}(3). Since $\pk(u^\lambda)$ has the
 clause $\lambda [\sy b^+(c_1)]$,
 \[
-  (f - \theta \, [\sy b^-(c_1)]) \circ \pk(u_\lambda) = (u_\lambda \circ
-  \der)' + (u_\lambda \circ \der)'' - \theta \lambda \, \emptyconf,
+  (f - \theta \, [\sy b^-(c_1)]) \circ \pk(u^\lambda) = (u^\lambda \circ
+  \der)' + (u^\lambda \circ \der)'' - \theta \lambda \, \emptyconf,
 \]
-by Lemma~\ref{lem:cappings-mult}. A point of ${?A_\lambda} \ctp
-{?A_\lambda}$ is a sum $v' + v''$ of points of the two copies, so the
-clauses with literals go to their copies, and $v' = (u_\lambda \circ \der
-- \lambda \emptyconf)' + a$ and $v'' = (u_\lambda \circ \der - \lambda
+by Lemma~\ref{lem:cappings-mult}. A point of ${?A_1^\lambda} \ctp
+{?A_1^\lambda}$ is a sum $v' + v''$ of points of the two copies, so the
+clauses with literals go to their copies, and $v' = (u^\lambda \circ \der
+- \lambda \emptyconf)' + a$ and $v'' = (u^\lambda \circ \der - \lambda
 \emptyconf)'' + a'$, with scalars $a + a' = (2 - \theta) \lambda
-\emptyconf$. Both $v'$ and $v''$ satisfy $T_{A_\lambda^*}$ and have the
+\emptyconf$. Both $v'$ and $v''$ satisfy $T_{(A_1^\lambda)^*}$ and have the
 clause $[\sy c^-(c_1)]$, so they respond at the point $x$ of
-$A_\lambda^*$, whose only test is $u_\lambda$; by
-Theorem~\ref{copying:thm-domination}(2), $v' \circ \pk(x) = u_\lambda
+$(A_1^\lambda)^*$, whose only test is $u^\lambda$; by
+Theorem~\ref{copying:thm-domination}(2), $v' \circ \pk(x) = u^\lambda
 \circ x = (1 + \lambda) \emptyconf$. As $v' \circ \pk(x) = \emptyconf +
 a$, $a = \lambda \emptyconf$, and likewise $a' = \lambda \emptyconf$,
 against $a + a' = (2 - \theta) \lambda \emptyconf$.

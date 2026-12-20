@@ -490,3 +490,6 @@ label = "copying:thm-domination"
 
 [LOG-227]
 label = "copying:prop-removals"
+
+[LOG-228]
+label = "copying:thm-least-single"
