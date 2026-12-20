@@ -52,9 +52,9 @@ of interfaces placed in disjoint symbols (`CalculusProg.tensorIn`).
 tensor and the par of `Types/` at the connectives (`Formula.progPoints`); with their polar they
 form a tight type (`Formula.tightType`), which is `CompatibleType.intervalTensor` and
 `CompatibleType.intervalPar` of the tight types of the two sides (`Formula.progType_tensor`,
-`Formula.progType_par`). When the generators of each leaf lie on it, the points and the tests of
-`Formula.type`, read in `Sym`, are those of this tight type (`Formula.image_progPoints`,
-`Formula.image_tightType`).
+`Formula.progType_par`). When the generators of each leaf of the formula lie on it, as the leaf
+parts of `BlockTests` give, the points and the tests of `Formula.type`, read in `Sym`, are those
+of this tight type (`Formula.image_progPoints`, `Formula.image_tightType`).
 
 The lemmas of `BlockTests` and `RecordedBlockTests` are statements about the series at 1; this
 module does not restate them for `TightType`.
@@ -624,18 +624,19 @@ theorem placement_sign (F : Formula Sym) (hF : F.DistinctLeaves) :
 /-- **The types of formulas in one set of symbols are those of Prog** (Paper III (Logic) at
 main 1bc4e5e9, Definition 4.9, LOG-036): for a formula with distinct leaves whose generators lie
 on their leaves, the points and the tests of `Formula.type`, read in `Sym`, are the points of
-the formula in Prog and their polar. -/
-theorem image_progPoints (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) :
-    ∀ (F : Formula Sym) (hF : F.DistinctLeaves),
+the formula in Prog and their polar. The generators need to lie on their leaves only at the
+leaves of the formula, as the leaf parts of `BlockTests` give (`LeafPart.generators_liesOn`). -/
+theorem image_progPoints : ∀ (F : Formula Sym) (hF : F.DistinctLeaves),
+    (∀ a ∈ F.leaves, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) →
       pointSeries (F.placement s hF) '' F.progPoints s q V = F.points q s V ∧
         testSeries (F.placement s hF) '' (scalarFocus q).polar (F.progPoints s q V) =
           F.tests q s V
-  | leaf a, _ => by
+  | leaf a, _, hV => by
     have hrange : Set.range (finsetPlacement s {a}) = {a} := by
       rw [range_finsetPlacement, Finset.coe_singleton]
     have hU : ∀ σ ∈ V a, σ.LiesOn (signedOn s (Set.range (finsetPlacement s {a}))) := by
       rw [hrange]
-      exact hV a
+      exact hV a (Finset.mem_singleton_self a)
     constructor
     · show pointSeries (finsetPlacement s {a}) '' (scalarFocus q).closure
           (pointSeries (finsetPlacement s {a}) ⁻¹' V a) = closureOn q s {a} (V a)
@@ -643,9 +644,9 @@ theorem image_progPoints (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) 
     · show testSeries (finsetPlacement s {a}) '' (scalarFocus q).polar ((scalarFocus q).closure
           (pointSeries (finsetPlacement s {a}) ⁻¹' V a)) = polarOn q (flipSigns s) {a} (V a)
       rw [Focus.polar_closure, ← polarOn_eq_image q (finsetPlacement_sign s {a}) hU, hrange]
-  | tensor G H, ⟨hG, hH, hd⟩ => by
-    obtain ⟨hGp, -⟩ := image_progPoints hV G hG
-    obtain ⟨hHp, -⟩ := image_progPoints hV H hH
+  | tensor G H, ⟨hG, hH, hd⟩, hV => by
+    obtain ⟨hGp, -⟩ := image_progPoints G hG fun a ha => hV a (Finset.mem_union_left _ ha)
+    obtain ⟨hHp, -⟩ := image_progPoints H hH fun a ha => hV a (Finset.mem_union_right _ ha)
     have hsep : ∀ p p', G.placement s hG p ≠ H.placement s hH p' := place_ne s hd
     constructor
     · show pointSeries (P := G.interface s ⊗ H.interface s)
@@ -661,9 +662,9 @@ theorem image_progPoints (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) 
         polarOn q (flipSigns s) ↑(G.leaves ∪ H.leaves) (G.points q s V + H.points q s V)
       rw [image_polar_tensor q (G.placement_sign s hG) (H.placement_sign s hH), hGp, hHp,
         range_placement, range_placement, Finset.coe_union]
-  | par G H, ⟨hG, hH, hd⟩ => by
-    obtain ⟨-, hGt⟩ := image_progPoints hV G hG
-    obtain ⟨-, hHt⟩ := image_progPoints hV H hH
+  | par G H, ⟨hG, hH, hd⟩, hV => by
+    obtain ⟨-, hGt⟩ := image_progPoints G hG fun a ha => hV a (Finset.mem_union_left _ ha)
+    obtain ⟨-, hHt⟩ := image_progPoints H hH fun a ha => hV a (Finset.mem_union_right _ ha)
     have hsep : ∀ p p', G.placement s hG p ≠ H.placement s hH p' := place_ne s hd
     rw [image_polar q (G.placement_sign s hG)] at hGt
     rw [image_polar q (H.placement_sign s hH)] at hHt
@@ -684,11 +685,11 @@ theorem image_progPoints (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) 
 
 /-- The points and the tests of `Formula.type` are those of the tight type of the formula in
 Prog, read in `Sym`. -/
-theorem image_tightType (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) (F : Formula Sym)
-    (hF : F.DistinctLeaves) :
+theorem image_tightType (F : Formula Sym) (hF : F.DistinctLeaves)
+    (hV : ∀ a ∈ F.leaves, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) :
     pointSeries (F.placement s hF) '' (F.tightType s q V).obj.points = F.points q s V ∧
       testSeries (F.placement s hF) '' (F.tightType s q V).obj.tests = F.tests q s V :=
-  image_progPoints s q V hV F hF
+  image_progPoints s q V F hF hV
 
 end Formula
 
