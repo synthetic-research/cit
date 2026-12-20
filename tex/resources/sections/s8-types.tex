@@ -1917,7 +1917,10 @@ is critical at that weight. At $\Ffin$ only tests with infinitely many
 clauses are critical, and the sets of pairs at which one test is critical
 are exactly the feasible sets; in a complete bipartite relation these lie
 in one row or one column, so the relation takes as many tests as its
-shorter side, and two more, whatever the weights; at $\Fone$ and $\Fe$
+shorter side, and two more, whatever the weights. Deleting pairs never
+raises the count, which can exceed both $\mathrm{lb}(E)$ and $2 +
+\mathrm{cov}(E)$: a tree of seven pairs takes five tests where both give
+four. At $\Fone$ and $\Fe$
 one such pair takes
 two tests. And
 some closed predicates with finite test bases need a test with infinitely

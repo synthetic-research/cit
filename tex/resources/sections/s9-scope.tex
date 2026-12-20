@@ -121,8 +121,10 @@ section as follows.
   of finite flat points; Section~\ref{types:sec-bases-other} treats
   scalars, the weight $1$ at $\emptyconf$, one flow, and ground relations,
   whose test numbers at $\Ffin$ it settles when their components are
-  complete and for $29$ of the $35$ relations with at most three rows
-  and three columns. Proposition~\ref{types:prop-constants}
+  complete, for $29$ of the $35$ relations with at most three rows and
+  three columns and for two trees, and, with computed steps, for the
+  cycles, the paths of at least six pairs and the staircases with at most
+  seven rows. Proposition~\ref{types:prop-constants}
   concerns one closed predicate, given by sixteen tests, at $\Fe$.
   Point equality is undecidable between two fixed compatible types, for
   maps given by finite programmes with weights~$1$
@@ -564,7 +566,8 @@ enter through critical tests and the count does not depend on their
 values; for every ground relation $E$ it gives the lower bound
 $\mathrm{lb}(E)$, which $29$ of the $35$ relations with at most three
 rows and three columns reach, and which a tree of seven pairs misses
-(Theorem~\ref{types:thm-spider}).
+(Theorem~\ref{types:thm-spider}), and it shows that deleting pairs never
+raises the test number (Proposition~\ref{types:prop-lower-bound}(2)).
 These problems remain.
 \begin{itemize}
 \item \emph{Which types are finitely based.}
@@ -579,24 +582,32 @@ These problems remain.
   arguments, and gives a sufficient condition for its failure.
 \item \emph{Test numbers at the other foci.} At $\Ffin$, what is the
   test number of a point $v$ of Theorem~\ref{types:thm-bases-fin}(3)? It
-  is at least $\mathrm{lb}(E)$ (Proposition~\ref{types:prop-lower-bound}(1)),
-  so at least $2 + \mathrm{cov}(E)$ when $\mathrm{cov}(E) \le 2$, and it
-  can exceed both (Theorem~\ref{types:thm-spider}). On the connected
-  relations with at most seven pairs it is $\mathrm{lb}(E)$ or
-  $\mathrm{lb}(E) + 1$, and the computed values after
-  Theorem~\ref{types:thm-spider} leave $22$ of them between $4$ and $5$,
-  the smallest a path and a tree of five pairs; the octagon is between
-  $5$ and $6$. Is the test number always the largest of $\mathrm{lb}(E)$,
-  $2 + \mathrm{cov}(E)$ and, when $E$ contains, up to the order of the
-  rows and of the columns, a path of six pairs, the relation of
-  Theorem~\ref{types:thm-spider} or its transpose, the number $5$? For
+  is at least $\mathrm{lb}(E)$
+  (Proposition~\ref{types:prop-lower-bound}(1)); it never grows when
+  pairs are deleted (Proposition~\ref{types:prop-lower-bound}(2)); and it
+  can exceed both $\mathrm{lb}(E)$ and $2 + \mathrm{cov}(E)$
+  (Theorem~\ref{types:thm-spider}). With computed steps, it is $5$ on the
+  cycles and on the paths of at least six pairs, and $n + 2$ on the
+  staircases $T_n$ with $n \le 7$
+  (Proposition~\ref{types:prop-small-relations} and the computed values
+  after Theorem~\ref{types:thm-spider}). On the connected relations with
+  at most seven pairs it is $\mathrm{lb}(E)$ or $\mathrm{lb}(E) + 1$, and
+  the computed values leave $22$ of them between $4$ and $5$, the smallest
+  a path and a tree of five pairs. Is the test number always at least $2
+  + \mathrm{cov}(E)$? It is whenever $\mathrm{lb}(E) = 2 +
+  \mathrm{cov}(E)$, as when $\mathrm{cov}(E) \le 2$ and on the staircases,
+  and on the relations with at most seven pairs. Is there a closed
+  formula for the test number? Wherever it is known here, it is the
+  largest of $\mathrm{lb}(E)$, $2 + \mathrm{cov}(E)$ and, when $E$
+  contains, up to the order of the rows and of the columns, a path of six
+  pairs, the relation of Theorem~\ref{types:thm-spider}, or the transpose
+  of one of them, the number $5$. For
   the relation of Theorem~\ref{types:thm-spider} with the pairs $(3, 4)$
-  and $(4, 4)$ added, this would give $5$; the program
-  excludes four tests and the construction of
-  Proposition~\ref{types:prop-small-relations} has six, so its test number
-  is $5$ or $6$. Can the test number be less than $2 + \mathrm{cov}(E)$
-  when $\mathrm{cov}(E) \ge 3$? It is not on the relations with at most
-  seven pairs.
+  and $(4, 4)$ added, this would give $5$; its test number is at least $5$
+  by Theorem~\ref{types:thm-spider}, and the construction of
+  Proposition~\ref{types:prop-small-relations} has six tests, so it is $5$
+  or $6$. Which is the least number of pairs of a relation with the test
+  number $7$? The staircase $T_5$ has $15$.
   Is the principal
   predicate of a finite flat point with several flows that are not ground
   finitely based at $\Ffin$, beginning with the point $v_2$ of
