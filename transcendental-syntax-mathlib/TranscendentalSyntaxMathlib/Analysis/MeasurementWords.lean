@@ -109,6 +109,36 @@ theorem lt_one_of_sum_lt_one [Fintype ι] {w : ι → ℝ} (hw : ∀ i, 0 < w i)
     (i : ι) : w i < 1 :=
   lt_of_le_of_lt (Finset.single_le_sum (fun j _ => (hw j).le) (Finset.mem_univ i)) hS
 
+/-- The summability half of the merging test, for a real function `g`: for every `k ≥ 2` and all
+weights `w₁, …, w_k` in `(0, 1)` with a sum less than `1`, the sum of `|g|` over the primitive
+words up to rotation, at their weights, converges. -/
+def CycleSummable (g : ℝ → ℝ) : Prop :=
+  ∀ k : ℕ, 2 ≤ k → ∀ w : Fin k → ℝ, (∀ i, 0 < w i ∧ w i < 1) → ∑ i, w i < 1 →
+    Summable (fun c : PrimitiveCycle (Fin k) => |g (weight w c.1)|)
+
+theorem MergingKeeps.cycleSummable {m : ℝ → ℝ} (hm : MergingKeeps m) : CycleSummable m :=
+  fun k hk w hw hS => (hm k hk w hw hS).1
+
+/-- The summability for a family indexed by any finite type with at least two elements. -/
+theorem CycleSummable.summable_fintype {g : ℝ → ℝ} (hg : CycleSummable g) [Fintype ι]
+    (hι : 2 ≤ Fintype.card ι) (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
+    Summable (fun c : PrimitiveCycle ι => |g (weight w c.1)|) := by
+  classical
+  set e := Fintype.equivFin ι
+  have hw' : ∀ i, 0 < (w ∘ e.symm) i ∧ (w ∘ e.symm) i < 1 := fun i =>
+    ⟨hw _, lt_one_of_sum_lt_one hw hS _⟩
+  have hS' : ∑ i, (w ∘ e.symm) i = ∑ i, w i := e.symm.sum_comp w
+  have h1 := hg _ hι (w ∘ e.symm) hw' (by rwa [hS'])
+  have hcomp : ∀ c : PrimitiveCycle ι,
+      weight (w ∘ e.symm) (primitiveCycleEquiv e c).1 = weight w c.1 := fun c =>
+    weight_map_equiv e w c.1
+  have hf : (fun c : PrimitiveCycle (Fin (Fintype.card ι)) =>
+      |g (weight (w ∘ e.symm) c.1)|) ∘ primitiveCycleEquiv e =
+      fun c : PrimitiveCycle ι => |g (weight w c.1)| := funext fun c => by
+    simp only [Function.comp_apply, hcomp]
+  rw [← hf]
+  exact (primitiveCycleEquiv e).summable_iff.mpr h1
+
 /-- The merging test for a family indexed by any finite type with at least two elements. -/
 theorem MergingKeeps.summable_hasSum {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
     (hι : 2 ≤ Fintype.card ι) (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
@@ -127,9 +157,7 @@ theorem MergingKeeps.summable_hasSum {m : ℝ → ℝ} (hm : MergingKeeps m) [Fi
       g (weight (w ∘ e.symm) c.1)) ∘ primitiveCycleEquiv e =
       fun c : PrimitiveCycle ι => g (weight w c.1) := fun g => funext fun c => by
     simp only [Function.comp_apply, hcomp]
-  have hs : Summable (fun c : PrimitiveCycle ι => |m (weight w c.1)|) := by
-    rw [← hf (fun y => |m y|)]
-    exact (primitiveCycleEquiv e).summable_iff.mpr h1
+  have hs := hm.cycleSummable.summable_fintype hι w hw hS
   refine ⟨hs, ?_⟩
   have hh := (Summable.of_abs h1).hasSum
   rw [h2, hS'] at hh
@@ -435,9 +463,9 @@ theorem natCard_fibre_primitive_length (N : ℕ) :
 /-- **Doubling**, the record's Lemma 1: when `2 (w₁ + ⋯ + w_k) < 1`, the test on the doubled
 family, each letter with two labels, counts every word `u` once for each primitive binary
 labelling of the same length, so `∑_u M_2(|u|) |m(w_u)| < ∞`. -/
-theorem MergingKeeps.summable_cycleCount_mul {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
+theorem CycleSummable.summable_cycleCount_mul {g : ℝ → ℝ} (hg : CycleSummable g) [Fintype ι]
     [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : 2 * ∑ i, w i < 1) :
-    Summable fun u : List ι => (cycleCount 2 u.length : ℝ) * |m (wordWeight w u)| := by
+    Summable fun u : List ι => (cycleCount 2 u.length : ℝ) * |g (wordWeight w u)| := by
   classical
   set w2 : ι × Fin 2 → ℝ := fun p => w p.1 with hw2
   have hcard : 2 ≤ Fintype.card (ι × Fin 2) := by
@@ -449,8 +477,8 @@ theorem MergingKeeps.summable_cycleCount_mul {m : ℝ → ℝ} (hm : MergingKeep
     simp only [w2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     rw [← Finset.mul_sum]
     norm_num
-  obtain ⟨h1, -⟩ := hm.summable_hasSum hcard w2 (fun p => hw p.1) (by rw [hS2]; exact hS)
-  have hP := summable_primitiveWords_of_summable w2 m h1
+  have h1 := hg.summable_fintype hcard w2 (fun p => hw p.1) (by rw [hS2]; exact hS)
+  have hP := summable_primitiveWords_of_summable w2 g h1
   let D := {p : List ι × {ℓ : List (Fin 2) // IsPrimitive ℓ} // p.1.length = p.2.1.length}
   let j : D → {ν : List (ι × Fin 2) // IsPrimitive ν} := fun p =>
     ⟨p.1.1.zip p.1.2.1, IsPrimitive.of_map Prod.snd (by
@@ -476,7 +504,7 @@ theorem MergingKeeps.summable_cycleCount_mul {m : ℝ → ℝ} (hm : MergingKeep
     rintro ⟨⟨u, ℓ⟩, h⟩
     change (u.zip ℓ.1).length = u.length
     rw [List.length_zip, h, min_self]
-  have hD : Summable fun p : D => |m (wordWeight w p.1.1)| / p.1.1.length := by
+  have hD : Summable fun p : D => |g (wordWeight w p.1.1)| / p.1.1.length := by
     have := hP.comp_injective hj
     convert this using 1
     funext p
@@ -486,9 +514,9 @@ theorem MergingKeeps.summable_cycleCount_mul {m : ℝ → ℝ} (hm : MergingKeep
   rw [summable_sigma_of_nonneg (fun p => by simp only [Function.comp_apply]; positivity)] at hσ
   convert hσ.2 using 1
   funext u
-  change (cycleCount 2 u.length : ℝ) * |m (wordWeight w u)| =
+  change (cycleCount 2 u.length : ℝ) * |g (wordWeight w u)| =
     ∑' (_ : {ℓ : {ℓ : List (Fin 2) // IsPrimitive ℓ} // u.length = ℓ.1.length}),
-      |m (wordWeight w u)| / u.length
+      |g (wordWeight w u)| / u.length
   rw [tsum_const_of_finite, natCard_fibre_primitive_length, nsmul_eq_mul]
   rcases Nat.eq_zero_or_pos u.length with h0 | hpos
   · rw [h0, cycleCount_zero]; simp
@@ -496,18 +524,30 @@ theorem MergingKeeps.summable_cycleCount_mul {m : ℝ → ℝ} (hm : MergingKeep
     push_cast
     field_simp
 
+/-- Scalar merging supplies the cycle-summability hypothesis. -/
+theorem MergingKeeps.summable_cycleCount_mul {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
+    [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : 2 * ∑ i, w i < 1) :
+    Summable fun u : List ι => (cycleCount 2 u.length : ℝ) * |m (wordWeight w u)| :=
+  hm.cycleSummable.summable_cycleCount_mul w hw hS
+
 /-- From doubling, a polynomial weight: when `2 (w₁ + ⋯ + w_k) < 1`,
 `∑_u |u| |m(w_u)| < ∞`. -/
-theorem MergingKeeps.summable_length_mul_of_two_mul {m : ℝ → ℝ} (hm : MergingKeeps m)
+theorem CycleSummable.summable_length_mul_of_two_mul {g : ℝ → ℝ} (hg : CycleSummable g)
     [Fintype ι] [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : 2 * ∑ i, w i < 1) :
-    Summable fun u : List ι => (u.length : ℝ) * |m (wordWeight w u)| := by
-  refine Summable.of_norm_bounded_eventually (hm.summable_cycleCount_mul w hw hS) ?_
+    Summable fun u : List ι => (u.length : ℝ) * |g (wordWeight w u)| := by
+  refine Summable.of_norm_bounded_eventually (hg.summable_cycleCount_mul w hw hS) ?_
   have hfin : {u : List ι | u.length < 16}.Finite := List.finite_length_lt ι 16
   filter_upwards [hfin.compl_mem_cofinite] with u hu
   simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_lt] at hu
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   gcongr
   exact_mod_cast le_cycleCount_two hu
+
+/-- Scalar merging supplies the cycle-summability hypothesis. -/
+theorem MergingKeeps.summable_length_mul_of_two_mul {m : ℝ → ℝ} (hm : MergingKeeps m)
+    [Fintype ι] [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : 2 * ∑ i, w i < 1) :
+    Summable fun u : List ι => (u.length : ℝ) * |m (wordWeight w u)| :=
+  hm.cycleSummable.summable_length_mul_of_two_mul w hw hS
 
 /-! ## Blocks: the record's Lemma 2 -/
 
@@ -577,9 +617,9 @@ theorem sum_vector_wordWeight [Fintype ι] (w : ι → ℝ) (n : ℕ) :
 /-- **Blocks**, the record's Lemma 2 with a polynomial weight: for every family of positive
 weights with a sum less than `1`, `∑_u |u| |m(w_u)| < ∞`. Words of blocks of lengths `d` and
 `d + 1` form a family with a sum `S ^ d + S ^ (d + 1) < 1 / 2`, to which doubling applies. -/
-theorem MergingKeeps.summable_length_mul {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
+theorem CycleSummable.summable_length_mul {g : ℝ → ℝ} (hg : CycleSummable g) [Fintype ι]
     [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
-    Summable fun u : List ι => (u.length : ℝ) * |m (wordWeight w u)| := by
+    Summable fun u : List ι => (u.length : ℝ) * |g (wordWeight w u)| := by
   classical
   set S := ∑ i, w i with hSdef
   have hS0 : 0 < S := Finset.sum_pos (fun i _ => hw i) Finset.univ_nonempty
@@ -587,7 +627,8 @@ theorem MergingKeeps.summable_length_mul {m : ℝ → ℝ} (hm : MergingKeeps m)
   set d := n + 1 with hd
   have hd1 : 1 ≤ d := by omega
   have hSd : S ^ d < 1 / 4 := lt_of_le_of_lt (pow_le_pow_of_le_one hS0.le hS.le (by omega)) hn
-  have hSd1 : S ^ (d + 1) < 1 / 4 := lt_of_le_of_lt (pow_le_pow_of_le_one hS0.le hS.le (by omega)) hn
+  have hSd1 : S ^ (d + 1) < 1 / 4 :=
+    lt_of_le_of_lt (pow_le_pow_of_le_one hS0.le hS.le (by omega)) hn
   set wB : Block ι d → ℝ := fun b => wordWeight w b.toList with hwB
   have hwB0 : ∀ b, 0 < wB b := fun b => wordWeight_pos hw _
   have hSB : ∑ b, wB b = S ^ d + S ^ (d + 1) := by
@@ -596,7 +637,7 @@ theorem MergingKeeps.summable_length_mul {m : ℝ → ℝ} (hm : MergingKeeps m)
     rw [sum_vector_wordWeight, sum_vector_wordWeight]
   obtain ⟨i₀⟩ := (inferInstance : Nonempty ι)
   have : Nonempty (Block ι d) := ⟨Sum.inl (List.Vector.replicate d i₀)⟩
-  have hB := hm.summable_length_mul_of_two_mul wB hwB0 (by rw [hSB]; linarith)
+  have hB := hg.summable_length_mul_of_two_mul wB hwB0 (by rw [hSB]; linarith)
   -- cutting long words into blocks
   set s : Set (List ι) := {u | u.length < d * d} with hs
   have hsfin : s.Finite := List.finite_length_lt ι (d * d)
@@ -632,15 +673,26 @@ theorem MergingKeeps.summable_length_mul {m : ℝ → ℝ} (hm : MergingKeeps m)
   rw [hw', ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (hlen u) (abs_nonneg _)
 
+/-- Scalar merging supplies the cycle-summability hypothesis. -/
+theorem MergingKeeps.summable_length_mul {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
+    [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
+    Summable fun u : List ι => (u.length : ℝ) * |m (wordWeight w u)| :=
+  hm.cycleSummable.summable_length_mul w hw hS
+
 /-- The record's Lemma 2 for one letter: for `0 < y < 1`, `∑_N N |m(y ^ N)| < ∞`. -/
-theorem MergingKeeps.summable_pow {m : ℝ → ℝ} (hm : MergingKeeps m) {y : ℝ} (hy0 : 0 < y)
-    (hy1 : y < 1) : Summable fun N : ℕ => (N : ℝ) * |m (y ^ N)| := by
-  have h := hm.summable_length_mul (ι := Unit) (fun _ => y) (fun _ => hy0) (by simpa using hy1)
+theorem CycleSummable.summable_pow {g : ℝ → ℝ} (hg : CycleSummable g) {y : ℝ} (hy0 : 0 < y)
+    (hy1 : y < 1) : Summable fun N : ℕ => (N : ℝ) * |g (y ^ N)| := by
+  have h := hg.summable_length_mul (ι := Unit) (fun _ => y) (fun _ => hy0) (by simpa using hy1)
   have hinj : Function.Injective (fun N : ℕ => List.replicate N ()) := fun a b hab => by
     simpa using congrArg List.length hab
   convert h.comp_injective hinj using 1
   funext N
   simp [wordWeight, List.prod_replicate]
+
+/-- Scalar merging supplies the cycle-summability hypothesis. -/
+theorem MergingKeeps.summable_pow {m : ℝ → ℝ} (hm : MergingKeeps m) {y : ℝ} (hy0 : 0 < y)
+    (hy1 : y < 1) : Summable fun N : ℕ => (N : ℝ) * |m (y ^ N)| :=
+  hm.cycleSummable.summable_pow hy0 hy1
 
 end Words
 end Contraction
