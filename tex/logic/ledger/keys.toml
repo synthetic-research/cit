@@ -496,3 +496,9 @@ label = "copying:thm-least-single"
 
 [LOG-229]
 label = "copying:thm-fresh-conclusion"
+
+[LOG-290]
+label = "copying:lem-unit-conclusion"
+
+[LOG-291]
+label = "copying:thm-unit-conclusion"

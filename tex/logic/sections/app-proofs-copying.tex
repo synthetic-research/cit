@@ -3405,6 +3405,138 @@ quotient characterises it (Theorem~\ref{copying:thm-positive-below-cone}).
 \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-unit-conclusion}}\label{copying:app-unit-conclusion}
+% ---------------------------------------------------------------------------
+
+(1) The type $\cunitp$ has the single point $\zs$, so any two maps into it
+are point-equal. A proof of $\vdash \Gamma^*, {!E}$ and the proof of
+$\vdash 1^*, 1$ by the two unit rules give, by the tensor rule, a proof of
+$\vdash \Gamma^*, {!E} \tp 1^*, 1$, whose series is a uniform map by
+Theorem~\ref{thm:mell-sound}(1), with units.
+
+(2) and (3). Let $f$ be a uniform map of $\Gamma, H \vdash 1$. By
+Lemma~\ref{copying:lem-unit-conclusion}(2), read as a morphism from the
+object of $\Gamma$ to that of ${!E}$, $f$ sends points to points in every
+interpretation, so it has a selection $\chi$, which is balanced
+(Lemma~\ref{copying:lem-selection} and
+Proposition~\ref{copying:prop-balanced}). If $\chi$ has access, it is the
+axiom selection of a cut-free proof of $\Gamma \vdash {!E}$ in MELL
+(Proposition~\ref{copying:prop-access}(3)). If no box of $\Gamma$ is
+mixed, $\chi$ has access, as in the proof of
+Theorem~\ref{copying:thm-unmixed}; this proves~(2).
+
+For~(3), suppose that $\chi$ lacks access: there are a leaf $j$ of ${!E}$,
+the boxes $K_1 \supsetneq \dots \supsetneq K_r$ of $\Gamma$ that contain
+$o := \chi(j)$, and some $q < r$ such that the block of $K_q$ is nonempty
+and no leaf $j'$ with $\mathrm{level}(j') \le \mathrm{level}(j)$ has
+$\chi(j')$ in it. As in Appendix~\ref{copying:app-positive-below-cone},
+the boxes of ${!E}$ that contain $j$ form the \emph{path}, and the leaves
+$j'$ with $\mathrm{level}(j') \le \mathrm{level}(j)$ are the \emph{path
+leaves}. Let $u := [\sy a^+(\nil)]$; for a leaf $o'$ of $\Gamma$, let
+$\delta_{o'}$ be the family with $u$ at $o'$ and $\zs$ elsewhere, and
+$N_{o'}$ the number of the path leaves $j'$ with $\chi(j') = o'$. So $N_o
+\ge 1$, as $j$ is a path leaf, and $N_{o'} = 0$ for the leaves $o'$ of the
+block of $K_q$.
+
+\emph{Pinning.} By Lemma~\ref{copying:lem-selection}, for the families
+$\lambda \delta_{o'}$, and as $\Gamma[\cdot]$ and ${!E}[\cdot]$ are linear,
+\[
+  \textstyle\sum_k \lambda^k \, \partial_k(f; \zs, \Gamma[\delta_{o'}]) =
+  f \circ \lambda \Gamma[\delta_{o'}] = \lambda \, {!E}[\delta_{o'} \circ
+  \chi], \qquad \lambda \in [0, \infty).
+\]
+The weight of each clause on the left is a power series in $\lambda$ with
+nonnegative coefficients, equal to $\lambda$ times a finite weight; so
+$\partial(f; \zs, \Gamma[\delta_{o'}]) = {!E}[\delta_{o'} \circ \chi]$, an
+identity of series.
+
+\emph{The test.} Interpret every atom by $A^\foc_0$. By
+Lemma~\ref{copying:lem-positive-points}(1), every positive formula has the
+single point $\zs$. Define $z_D$ for the subformulas $D$ of ${!E}$: $x$,
+relabelled, at a leaf; $z_{D_1} + z_{D_2}$ at $D_1 \tp D_2$; $z_D \circ
+\der$ at a box ${!D}$ of the path; and $\zs$ at the other boxes. By
+induction, every clause of $z_D$ has a literal, and $z_D + s$ is a test of
+$D$ for every accepted scalar $s$. At a leaf this is the definition. At
+$D_1 \tp D_2$, the series $z_{D_1} + z_{D_2} + s$, composed with the point
+$\zs$ of $D_1$, gives $z_{D_2} + s$, a test of $D_2$, by the vacuum, as
+each clause of $z_{D_1}$ has a literal on $D_1$ and $z_{D_2}$ has none;
+symmetrically on $D_2$, so it is a test of $D_1 \ctp D_2$
+(Definition~\ref{def:tensors}). At a box of the path, $(z_D + s) \circ \der
+= z_D \circ \der + s$ is a test by the rule (der), and each of its clauses
+keeps a literal of $\der$ on the packed symbol; at the other boxes, $s$ is
+a test by (weak). Then $z_{!E} \circ \zs = \lfree(z_{!E}) = \zs$, and $z_{!E}
+\circ \hat\varphi_E = z_{!E}$, as $\der \circ \hat\varphi_E = \der$; so
+$z_{!E}$ is a point of $H$ (Lemma~\ref{copying:lem-unit-conclusion}(1)).
+Fix an accepted scalar $s$. By Lemma~\ref{copying:lem-unit-conclusion}(2),
+$t := z_{!E} \circ f + s$ is a test of $\Gamma$.
+
+\emph{Counting.} We show $\partial(t; \zs, \Gamma[\delta_{o'}]) = N_{o'}
+\emptyconf$. The scalar $s$ adds nothing to first-order parts
+(Lemma~\ref{interfaces:lem-scalars}(3)), and $f \circ \zs = {!E}[\zs] =
+\zs$, by Lemma~\ref{copying:lem-selection}. By the chain rule (part~(b) of
+Appendix~\ref{copying:app-cone-lift}) and pinning, $\partial(t; \zs,
+\Gamma[\delta_{o'}]) = \partial(z_{!E}; \zs, {!E}[v])$, with $v :=
+\delta_{o'} \circ \chi$. For a subformula $D$, $\partial(z_D; \zs, D[v])$
+is $\emptyconf$ times the number of the path leaves $j'$ in $D$ with $v_{j'}
+= u$. At a leaf, $x \circ (\zs + u^{\sy d}) = [\sy d^-(\nil)]$. At $D_1 \tp
+D_2$, the two parts are independent (Lemma~\ref{lem:at-one}(X3)), as $\sy
+d$ is not executed. At a box ${!D}$ of the path, the chain rule applies
+with $\der \circ \zs = \zs$ and $\partial(\der; \zs, \pk(D[v])) = D[v]$, by
+part~(c) of Appendix~\ref{copying:app-cone-lift}, as $D[v]$ is a point of
+$D$ in the interpretation without tests whose points are $\zs$ and $u$
+(Lemma~\ref{copying:lem-positive-points}(1)). At the other boxes, $\zs$ has
+no first-order part, and no path leaf lies inside them.
+
+\emph{Nested cones.} Write $K_m = {!D_m}$; then $K_1$ is a factor of
+$\Gamma$, and $K_{m + 1}$ one of $D_m$. For a series $\delta$ on the
+object of $D_m$, let $\delta^\uparrow$ be $\delta$ packed through $K_m,
+\dots, K_1$, and $\Delta_m(\delta) := \partial(t; \zs,
+\delta^\uparrow)$; for a leaf $o'$ of the block of $K_m$,
+$\Gamma[\delta_{o'}] = (u \text{ at } o')^\uparrow$, as the packings of
+$\zs$ are $\zs$. Currying $t$ with the point $\zs$ of the other factors of
+$\Gamma$ gives a test $x^1$ of $K_1$ with $\Delta_1(\delta) =
+\partial(x^1; \zs, \pk(\delta))$, by part~(d) of
+Appendix~\ref{copying:app-cone-lift}. Suppose that $\Delta_m(\delta) =
+\sum_\iota \Lambda^m_\iota \, \partial(x^m_\iota; \zs, \pk(\delta))$ for
+all $\delta$, with tests $x^m_\iota$ of $K_m$ and weights
+$\Lambda^m_\iota \in [0, \infty]$. As $T_{D_m} \le
+T^{\mathrm{cone}}_{D_m}$ and $\zs$ is the point of $D_m$,
+$\partial(x^m_\iota; \zs, \pk(\delta')) = \sum_k \mu^m_{\iota k} \,
+\partial(y^m_{\iota k}; \zs, \delta')$ for all $\delta'$, with tests
+$y^m_{\iota k}$ of $D_m$ and weights $\mu^m_{\iota k} \in [0, \infty]$.
+For $\delta'$ the packing of a series $\delta$ on the factor $K_{m + 1}$,
+currying $y^m_{\iota k}$ with the point $\zs$ of the other factors of
+$D_m$ gives tests $x^{m + 1}_{(\iota, k)}$ of $K_{m + 1}$, and part~(d)
+gives the same form at $m + 1$, with the weights $\Lambda^{m + 1}_{(\iota,
+k)} := \Lambda^m_\iota \mu^m_{\iota k}$, as $\Delta_{m + 1}(\delta) =
+\Delta_m(\delta')$. For a leaf $o'$ of the block of $K_m$, a factor of $D_m$, currying
+$y^m_{\iota k}$ in the same way gives a test $x + s'$ of $A^\foc_0$, and
+$\partial(x + s'; \zs, u) = \emptyconf$; so $\Delta_m(u \text{ at } o') =
+W_m \emptyconf$, with $W_m := \sum_{\iota, k} \Lambda^m_\iota
+\mu^m_{\iota k}$, and $W_m = N_{o'}$ by counting.
+
+\emph{Contradiction.} As the block of $K_q$ is nonempty and $N_{o'} = 0$
+on it, $W_q = 0$: every $\Lambda^q_\iota \mu^q_{\iota k}$ vanishes, so
+$\Delta_{q + 1} = 0$, and $\Delta_r = 0$, as $\Delta_r(\delta)$ is
+$\Delta_{q + 1}$ of $\delta$ packed through $K_r, \dots, K_{q + 2}$. But
+$\Delta_r(u \text{ at } o) = N_o \emptyconf \ne \zs$, as $o$ lies in the
+block of $K_r$. So $\chi$ has access, which proves~(3).
+
+(4) If the lift has extraction maps, $\mathrm{ex}$ is a uniform map of
+$\Gamma \vdash {!\beta}$, and $\mathrm{ev}$ and tensors of maps are maps
+(Proposition~\ref{prop:compatible-maps}(4)), so $f_{\mathrm{ex}}$ is a
+uniform map. In a cut-free proof of $\vdash {?(\alpha^* \tm {?\beta^*})},
+{!\beta} \tp 1^*, 1$, also with the mix rules, each axiom pairs an atom
+with its dual. A copy of ${?(\alpha^* \tm {?\beta^*})}$ that is derelicted
+gives an occurrence of $\alpha^*$, which no axiom can pair, as $\alpha$
+occurs nowhere; so every copy is weakened, and then the $\beta$ of
+${!\beta}$ meets no $\beta^*$. So the sequent has no cut-free proof, and by
+cut elimination no proof. Below the cone lift, by~(3), a uniform map would
+give a proof of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$, which has none
+(Example~\ref{copying:ex-positive}(2)); so $f_{\mathrm{ex}}$ is not a
+uniform map, and the lift has no extraction maps. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-exp-formula}}\label{copying:app-exp-formula}
 % ---------------------------------------------------------------------------
 

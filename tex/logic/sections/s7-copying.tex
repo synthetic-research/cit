@@ -2924,6 +2924,127 @@ presheaves over $\CatC_{\mathrm{pt}}$, whose function type identifies
 $\dec(R)$ with $\dec(R) + \lambda h^2$ (Remark~\ref{scope:separated}),
 characterise intuitionistic MELL is open.
 
+When the conclusion is the unit, no interpretation of it can record which
+point of ${!E}$ a uniform map chooses, as the unit has a single point; what
+remains is whether a uniform map exists. For this question we add the
+units to MELL: a formula $1$, with the dual $1^*$, and the rules that
+prove $\vdash 1$ and, from $\vdash \Delta$, $\vdash \Delta, 1^*$. In
+\compat\ types, $1$ stands for $\cunitp$ and $1^*$ for $\cunitm$, the unit
+of the $*$-autonomous structure and its dual
+(Proposition~\ref{prop:compatible-maps}(4)), so the proof of
+Theorem~\ref{thm:mell-sound}(1) applies unchanged: the series of every
+proof of MELL with units is a uniform point of its sequent, and the proof
+of $\vdash 1$ has the series $\zs$. Write ${!E} \multimap 1 := {?E^*} \tm
+1$. By Proposition~\ref{prop:compatible-maps}(1), its points are the maps
+from ${!E}$ to the unit: they send every point of ${!E}$ to $\zs$, and they
+pull the accepted scalars back to tests of ${!E}$.
+
+\begin{lemma}[Hypotheses with the unit as conclusion]\label{copying:lem-unit-conclusion}
+Fix a focus, a lift to \compat\ types and an interpretation. Let $\Gamma$
+be a list of formulas, $E$ a formula with the object $(Q, \varphi_E)$, so
+that ${!E}$ has the object $(\{\sy b\}, \hat\varphi_E)$, and $H := {!E}
+\multimap 1$.
+\begin{enumerate}
+\item The points of $H$ are the series $\phi$ with $\phi \circ
+  \hat\varphi_E = \phi$ such that $\phi \circ p = \zs$ for every point $p$
+  of ${!E}$ and $\phi + s$ is a test of ${!E}$ for every accepted scalar
+  $s$.
+\item Suppose that the focus accepts some scalar, and let $f$ be a map from
+  $\Gamma \ctp H$ to $\cunitp$. Then $f \circ w$ is a point of ${!E}$ for
+  every point $w$ of $\Gamma$, and $\phi \circ f + s$ is a test of $\Gamma$
+  for every point $\phi$ of $H$ and every accepted scalar $s$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The points of $H$ are the maps from ${!E}$ to $\cunitp = (I,
+\eqto{\zs}, \foc)$, which are morphisms of $\Kar(\Prog)$ out of $(\{\sy
+b\}, \hat\varphi_E)$. The point condition says that $\phi \circ p = \zs$,
+and the test condition that $s \circ \phi = \phi + s$ is a test of ${!E}$
+for every accepted scalar $s$ (Lemma~\ref{interfaces:lem-scalars}(3)).
+(2) By~(1) and the rule (weak) of a lift, $\zs$ is a point of $H$, so $f
+\circ (w + \zs) = \zs$; by staging and the vacuum
+(Lemmas~\ref{lem:at-one}(X2) and~\ref{interfaces:lem-scalars}(4)), the
+left side is $\lfree(f \circ w)$. For an accepted scalar $s$, the test $s
+\circ f = f + s$ of $\Gamma \ctp H$ is a map from $\Gamma$ to $H^*$
+(Definition~\ref{def:tensors}), so $f \circ w + s$ is a test of $H$, that
+is, a sum $p + s'$ of a point $p$ of ${!E}$ and an accepted scalar $s'$
+(Proposition~\ref{prop:compatible-maps}(1)). The points of ${!E}$ are
+packings (Theorem~\ref{thm:point-rigidity}), with a literal in each
+clause; comparing the clauses without literals gives $s = s'$, and then $f
+\circ w = p$. Read as a map from $H$ to $\Gamma^*$, the same test gives the
+test $\phi \circ (f + s) = \phi \circ f + s$ of $\Gamma$.
+\end{proof}
+
+\begin{theorem}[The unit as conclusion]\label{copying:thm-unit-conclusion}
+Fix a focus that accepts some scalar, and a lift to \compat\ types. Let
+$\Gamma$ and $E$ be positive, and $H := {!E} \multimap 1$.
+\begin{enumerate}
+\item Any two uniform maps of $\Gamma, H \vdash 1$ are point-equal in
+  every interpretation. If $\Gamma \vdash {!E}$ has a proof in MELL, then
+  $\Gamma, H \vdash 1$ has a proof in MELL with units, and its series is a
+  uniform map.
+\item If no box of $\Gamma$ is mixed, then $\Gamma, H \vdash 1$ has a
+  uniform map only if $\Gamma \vdash {!E}$ has a proof in MELL.
+\item If $T_C \le T^{\mathrm{cone}}_C$ for every \compat\ type $C$, then
+  likewise $\Gamma, H \vdash 1$ has a uniform map only if $\Gamma \vdash
+  {!E}$ has a proof in MELL.
+\item Let $\Gamma := {!(\alpha \tp {!\beta})}$ and $E := \beta$. If the
+  lift has extraction maps, then $f_{\mathrm{ex}} := \mathrm{ev} \circ
+  (\mathrm{id}_H \otimes \mathrm{ex})$, with the evaluation $\mathrm{ev}
+  \colon H \ctp {!E} \to \cunitp$, is a uniform map of $\Gamma, H \vdash
+  1$, a sequent without proof in MELL with units, with or without the mix
+  rules. If $T_C \le T^{\mathrm{cone}}_C$ for every $C$, the sequent has
+  no uniform map; so no lift below the cone lift has extraction maps.
+\end{enumerate}
+So under the hypotheses of~(2) or of~(3), the point quotient characterises
+$\Gamma, H \vdash 1$: every uniform map is point-equal, in every
+interpretation, to the series of a proof in MELL with units.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part~(1) holds as $\cunitp$ has the single point $\zs$, and a proof of
+$\Gamma \vdash {!E}$ gives one of $\Gamma, H \vdash 1$ by a tensor rule
+with the proof of $\vdash 1^*, 1$. For~(2) and~(3), a uniform map $f$, read
+as a morphism from the object of $\Gamma$ to that of ${!E}$, sends points
+to points in every interpretation
+(Lemma~\ref{copying:lem-unit-conclusion}(2)); so it has a balanced
+selection $\chi$ (Lemma~\ref{copying:lem-selection} and
+Proposition~\ref{copying:prop-balanced}), and it is enough that $\chi$ has
+access (Proposition~\ref{copying:prop-access}(3)). Without mixed boxes,
+$\chi$ has access, as in the proof of Theorem~\ref{copying:thm-unmixed}.
+Below the cone lift, suppose
+that $\chi$ lacks access at a leaf $j$ of ${!E}$. The tests $y_C$ of the
+proof of Theorem~\ref{copying:thm-positive-below-cone} cannot be used:
+they pass the point of $C$ with the outcome $\emptyconf$, so they are not
+points of $H$. Instead, interpret every atom by
+\[
+  A^\foc_0 := (\{\sy a\}, \eqto{\zs}, \eqto{x} + \foc), \qquad x := [\sy
+  a^-(\nil)],
+\]
+a \compat\ type as $(x + s) \circ \zs = s$ for every accepted scalar $s$,
+in which every positive formula has the single point $\zs$. Let $z_D$ be
+$x$ at a leaf and the sum $z_{D_1} + z_{D_2}$ at $D_1 \tp D_2$, and at a
+box ${!D}$ let $z_{!D}$ be $z_D \circ \der$ if the box contains $j$, and
+$\zs$ if not. Then
+$z_D + s$ is a test of $D$ for every accepted scalar $s$, while $z_D$ sends
+the point $\zs$ to $\zs$; so $z_{!E}$ is a point of $H$, and $z_{!E} \circ
+f + s$ is a test of $\Gamma$. Its first-order part at $\zs$, in the
+direction of $[\sy a^+(\nil)]$ at a leaf $o$ of $\Gamma$, counts the leaves
+$j'$ with $\mathrm{level}(j') \le \mathrm{level}(j)$ and $\chi(j') = o$;
+the cone condition, unfolded along the boxes that contain $\chi(j)$, then
+gives the contradiction of Theorem~\ref{copying:thm-positive-below-cone}
+(Appendix~\ref{copying:app-unit-conclusion}). In~(4), $\Gamma \vdash
+{!E}$ is the sequent of Example~\ref{copying:ex-positive}(2).
+
+So Theorem~\ref{copying:thm-unit-conclusion}(3) is the companion of
+Theorem~\ref{copying:thm-fresh-conclusion}(5) for the unit, where the
+recorder is replaced by tests that send the point to $\zs$. It needs only
+an accepted scalar, not $\emptyconf$; so by~(4) the lifts with extraction
+maps and the lifts below the cone lift are apart at every focus that
+accepts some scalar, already on sequents with the unit as conclusion.
+
 % ---------------------------------------------------------------------------
 \subsection{Other packings}\label{copying:other-packings}
 % ---------------------------------------------------------------------------
