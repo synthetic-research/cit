@@ -502,3 +502,12 @@ label = "copying:lem-unit-conclusion"
 
 [LOG-291]
 label = "copying:thm-unit-conclusion"
+
+[LOG-292]
+label = "copying:thm-iterated"
+
+[LOG-293]
+label = "copying:thm-linear-hypothesis"
+
+[LOG-294]
+label = "copying:prop-shared-conclusion"

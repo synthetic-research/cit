@@ -3046,6 +3046,190 @@ maps and the lifts below the cone lift are apart at every focus that
 accepts some scalar, already on sequents with the unit as conclusion.
 
 % ---------------------------------------------------------------------------
+\subsection{Conclusions that share atoms}\label{copying:shared-atoms}
+% ---------------------------------------------------------------------------
+
+In Theorems~\ref{copying:thm-fresh-conclusion}
+and~\ref{copying:thm-unit-conclusion} the conclusion shares no atom with
+the hypotheses, so its interpretation can record the point that a uniform
+map chooses, or ignore it. When the conclusion shares its atom, the points
+of the hypotheses act on its points, and interpretations without tests
+whose points form orbits of this action pin every uniform map to a fixed
+composite of the hypotheses. In this subsection we fix a focus and a lift
+to \compat\ types, and an atom $\alpha$ on $\{\sy a\}$, with the packed
+symbol $\sy b$ of ${!\alpha}$ and $\symm := \symm(\{\sy a\})$.
+
+Call a series $\phi$ from $\{\sy b\}$ to $\{\sy a\}$ with $\phi \circ \symm
+= \phi$ an \emph{action}: a morphism of $\Kar(\Prog)$ from the object of
+${!\alpha}$ to that of $\alpha$. In every interpretation, the points of
+${!\alpha} \multimap \alpha$ are actions
+(Proposition~\ref{prop:compatible-maps}(1)). For an action $\phi$ and a
+series $v$ on $\{\sy a\}$, let
+\[
+  \mathrm{ap}_\phi(v) := \phi \circ \pk(v),
+\]
+the image of the point $\pk(v)$; it is linear in $\phi$, as each clause of
+$\pk(v)$ has one literal (Lemma~\ref{lem:cappings-mult}). For actions
+$\phi_1, \dots, \phi_p$ and a word $w = i_1 \cdots i_k$ over $\{1, \dots,
+p\}$, let $\mathrm{ap}_w := \mathrm{ap}_{\phi_{i_1}} \circ \dots \circ
+\mathrm{ap}_{\phi_{i_k}}$, the identity for the empty word.
+
+For a symbol $\sy r$ used nowhere else, the \emph{recorder}
+$\mathrm{rec}_{\sy r} := [\sy b^-(y), \sy a^+(\sy r(y))] \circ \symm$ is
+an action, and $\mathrm{ap}_{\mathrm{rec}_{\sy r}}(v)$ is $\pk(v)$ with
+each literal $\sy b^+(c)$ replaced by $\sy a^+(\sy r(c))$. So recorders
+write words on \emph{markers} $[\sy a^+(\sy m)]$, for symbols $\sy m$ used
+nowhere else: for the recorders of distinct symbols $\sy r_1, \dots, \sy
+r_p$, $\mathrm{ap}_w([\sy a^+(\sy m)])$ is the clause $[\sy a^+(\sy
+r_{i_1}(c_{(1)}(\dots \sy r_{i_k}(c_{(1)}(\sy m)) \dots)))]$, and distinct
+words, or distinct markers, give distinct clauses. For actions $\psi_1,
+\dots, \psi_p$ and series $v_1, \dots, v_r$ on $\{\sy a\}$, the
+\emph{orbit type}
+\[
+  \mathrm{Orb}(\psi; v) := \bigl(\{\sy a\},\ \{\mathrm{ap}_w(v_j) : w
+  \text{ a word},\ j \le r\},\ \false\bigr)
+\]
+has no test. Interpreting $\alpha$ by it, each $\psi_i$ is a map from
+${!\mathrm{Orb}(\psi; v)}$ to $\mathrm{Orb}(\psi; v)$, that is, a point of
+${!\alpha} \multimap \alpha$, for every lift: the points of the first are
+the packings of the points of the second
+(Theorem~\ref{thm:point-rigidity}), which $\psi_i$ sends to points, and
+the second has no test.
+
+\begin{theorem}[Iterated hypotheses]\label{copying:thm-iterated}
+Let $\Gamma_{p, r}$ list $p$ copies of ${!({!\alpha} \multimap \alpha)}$
+and $r$ copies of ${!\alpha}$, each with its own symbols, to which the
+series below are relabelled. For a word $w$ over $\{1, \dots, p\}$ and $j
+\le r$, define the cut-free proof $\pi_{w, j}$ of $\Gamma_{p, r} \vdash
+\alpha$ by induction on $w$: for the empty word, it derelicts the $j$-th
+copy of ${!\alpha}$ and weakens the other hypotheses; for $w = i w'$, it
+promotes $\pi_{w', j}$ to a proof of $\Gamma_{p, r} \vdash {!\alpha}$,
+applies a derelicted copy of the $i$-th hypothesis to it by a tensor rule
+with an axiom on $\alpha$, and contracts this copy into the $i$-th
+hypothesis.
+\begin{enumerate}
+\item For all actions $\phi_1, \dots, \phi_p$ and series $v_1, \dots,
+  v_r$ on $\{\sy a\}$,
+  \[
+    \mathrm{ser}(\pi_{w, j}) \circ \bigl(\textstyle\sum_i \pk(\phi_i) +
+    \sum_{j'} \pk(v_{j'})\bigr) = \mathrm{ap}_w(v_j).
+  \]
+\item For every uniform map $f$ of $\Gamma_{p, r} \vdash \alpha$, exactly
+  one pair $(w, j)$ has $f \circ (\sum_i \pk(\phi_i) + \sum_{j'}
+  \pk(v_{j'})) = \mathrm{ap}_w(v_j)$ for all actions $\phi_i$ and series
+  $v_{j'}$ on $\{\sy a\}$. If $r = 0$, there is no uniform map.
+\end{enumerate}
+So the uniform maps of $\Gamma_{p, r} \vdash \alpha$, up to point equality
+in every interpretation, are the series of the $\pi_{w, j}$, pairwise not
+point-equal, and the point quotient characterises $\Gamma_{p, r} \vdash
+\alpha$. In particular the uniform maps of ${!({!\alpha} \multimap
+\alpha)}, {!\alpha} \vdash \alpha$ are, up to point equality, the series
+of the Church numerals $\pi_n := \pi_{1^n, 1}$, which act by
+$\mathrm{ap}^n_\phi$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part~(1) is computed rule by rule, as in
+Lemma~\ref{copying:lem-proof-selection}. For~(2), interpret $\alpha$ by the
+orbit type of the recorders of distinct symbols $\sy r_i$ and the markers
+of distinct symbols $\sy m_j$. As $f$ is a map, it sends the point $\sum_i
+\pk(\mathrm{rec}_{\sy r_i}) + \sum_j \pk([\sy a^+(\sy m_j)])$ of
+$\Gamma_{p, r}$ to one point of the orbit, and the clause of this point
+names a pair $(w_0, j_0)$. For given actions $\phi_i$ and series $v_j$,
+interpret $\alpha$ by the orbit type of the actions $\mu_i \phi_i +
+\epsilon_i \mathrm{rec}_{\sy r_i}$ and the series $\nu_j v_j + \delta_j
+[\sy a^+(\sy m_j)]$. For each choice of the $2(p + r)$ weights in $(0,
+\infty)$, $f$ takes the point of $\Gamma_{p, r}$ to one of countably many
+points of the orbit. The weights of the clauses of the image are power
+series in the weights with nonnegative coefficients, so by Baire's theorem
+one pair $(w, j)$ serves on an open set of weights, and then everywhere,
+by the identity theorem for power series. Setting $\mu_i = \nu_j = 0$ and
+$\epsilon_i = \delta_j = 1$ identifies $(w, j)$ with $(w_0, j_0)$, and
+$\mu_i = \nu_j = 1$ and $\epsilon_i = \delta_j = 0$ give~(2), first for
+actions and series with finitely many clauses and then, by truncation, for
+all (Appendix~\ref{copying:app-iterated}). For $r = 0$, interpret $\alpha$ by
+$(\{\sy a\}, \false, \false)$: every action is then a point of ${!\alpha}
+\multimap \alpha$, while $\alpha$ has no point to receive the image. No
+test is used.
+
+A hypothesis that is not under a box can be used once only, and the test
+condition sees it.
+
+\begin{theorem}[The linear hypothesis]\label{copying:thm-linear-hypothesis}
+Every uniform map $f$ of ${!\alpha} \multimap \alpha, {!\alpha} \vdash
+\alpha$ has one $n \ge 1$ such that
+\[
+  f \circ (\phi + \pk(v)) = \mathrm{ap}^n_\phi(v)
+\]
+for every action $\phi$ and every series $v$ on $\{\sy a\}$. If the focus
+accepts $\emptyconf$, then $n = 1$: $f$ is point-equal, in every
+interpretation, to the series of the proof that applies the hypothesis to
+${!\alpha}$, and the point quotient characterises the sequent.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The orbit argument of Theorem~\ref{copying:thm-iterated}, with $\phi$ in
+place of $\pk(\phi)$, gives $n \in \mathbb{N}$. Interpretations without
+tests already exclude $n = 0$: the scalar $\emptyconf$ is an action, with
+$\mathrm{ap}_{\emptyconf}(v) = \emptyconf$, and $f \circ (\emptyconf + \zs)
+= f \circ \zs + \emptyconf$ keeps the clause without literals, which
+$\mathrm{ap}^0_{\emptyconf}(\zs) = \zs$ lacks. One test excludes $n \ge 2$.
+At the type $A_1$ of Theorem~\ref{copying:thm-cone-lift}(3), with the
+point $u$ and the test $x$, the tests of ${!\alpha} \multimap \alpha$ are
+the single series $\pk(u) + x$; so the test $x \circ f$, curried with the
+point $\pk(u)$ of ${!A_1}$, is $\pk(u) + x$. Composed with the action $2
+\der_{\{\sy a\}}$, it gives $x \circ \mathrm{ap}_{2 \der}(u) = 2
+\emptyconf$, and also $x \circ \mathrm{ap}^n_{2 \der}(u) = 2^n
+\emptyconf$ (Appendix~\ref{copying:app-linear-hypothesis}). In
+Theorem~\ref{copying:thm-iterated} every number of uses is a proof, and no
+test is needed.
+
+Sharing the conclusion atom does not repair the uniform points of
+Theorem~\ref{thm:no-lift}(3) inside a hypothesis.
+
+\begin{proposition}[A shared conclusion atom]\label{copying:prop-shared-conclusion}
+Let $E := {!(\alpha \tp \beta)} \multimap (\alpha \tp \beta)$, $H := {!E}
+\multimap \alpha$, and, for the $q_\lambda$ of
+Theorem~\ref{copying:thm-fresh-conclusion}(4), $f_{q_\lambda} :=
+\mathrm{ev} \circ (\mathrm{id}_H \otimes q_\lambda)$, with the evaluation
+$\mathrm{ev} \colon H \ctp {!E} \to \alpha$. The $f_{q_\lambda}$, $\lambda
+\in [0, \infty)$, are uniform maps of $H \vdash \alpha$, pairwise not
+point-equal, while every proof of this sequent in MELL has the series
+$f_{q_0}$. So the point quotient does not characterise $H \vdash \alpha$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As in Theorem~\ref{copying:thm-fresh-conclusion}(1), the $f_{q_\lambda}$
+are uniform maps, and $f_q \circ \phi = \phi \circ q$ for every point
+$\phi$ of $H$. Interpret $\alpha$ by $\mathrm{G}(\{\sy a\})$, with every
+point and no test, and $\beta$ by any type. Let $\rho$ be $\hat\varphi_E$
+with the symbol of its target renamed to that of the atom $\alpha$ of
+$H$. As $\rho \circ
+\hat\varphi_E = \rho$, it is a map from ${!E}$ to $\mathrm{G}(\{\sy a\})$,
+a point of $H$, and $f_{q_\lambda} \circ \rho = \rho \circ q_\lambda$ is
+$q_\lambda$ renamed, as $q_\lambda$, a point of ${!E}$
+(Proposition~\ref{copying:prop-not-complete}(1)), is fixed by
+$\hat\varphi_E$. The $q_\lambda$ are pairwise distinct, so the
+$f_{q_\lambda}$ are pairwise not point-equal. A proof with cuts has the
+series of its cut-free form. A cut-free proof of $\vdash {!E} \tp
+\alpha^*, \alpha$ ends with a tensor rule, as the sequent is not an axiom
+and neither formula is a par or a formula ${?C}$; as $\vdash \alpha^*$
+has no proof, its premises are $\vdash {!E}$ and $\vdash \alpha^*,
+\alpha$, the axiom. By Appendix~\ref{copying:app-fresh-conclusion}(4), the
+proof of $\vdash {!E}$ has the series $q_0$, so the whole proof has the
+series $f_{q_0}$.
+\end{proof}
+
+So the obstruction of Theorem~\ref{copying:thm-fresh-conclusion}(4) does
+not need a fresh conclusion: when the type of the conclusion has every
+series as a point, the renamed idempotent of ${!E}$ is a point of $H$ and
+records the points of ${!E}$. For the hypotheses of
+Theorems~\ref{copying:thm-iterated}
+and~\ref{copying:thm-linear-hypothesis}, the orbit types instead pin the
+uniform maps to composites of the hypotheses.
+
+% ---------------------------------------------------------------------------
 \subsection{Other packings}\label{copying:other-packings}
 % ---------------------------------------------------------------------------
 

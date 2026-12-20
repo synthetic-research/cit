@@ -3537,6 +3537,139 @@ give a proof of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$, which has none
 uniform map, and the lift has no extraction maps. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-iterated}}\label{copying:app-iterated}
+% ---------------------------------------------------------------------------
+
+(1) By part~(c) of Appendix~\ref{copying:app-cone-lift}, the equations on
+generators after Theorem~\ref{thm:exponential-types} hold for all series
+that the idempotents fix. So, for every action $\phi$ and every series $v$
+on $\{\sy a\}$: $\der \circ \pk(v) = v$ and $\der \circ \pk(\phi) = \phi$;
+$\weak \circ \pk(\phi) = \zs$ and $\weak \circ \pk(v) = \zs$; and $\dup
+\circ \pk(\phi) = \pk(\phi)' + \pk(\phi)''$. Let $P := \sum_i \pk(\phi_i)
++ \sum_{j'} \pk(v_{j'})$, and argue by induction on $w$. For the empty
+word, the series of $\pi_{w, j}$ sends $P$ to $\der \circ \pk(v_j) =
+v_j$, the other hypotheses being weakened
+(Lemma~\ref{lem:at-one}(X3)). For $w = i w'$, the contraction gives the
+two copies of the $i$-th hypothesis the same point $\pk(\phi_i)$, and the
+dereliction turns one of them into $\phi_i$. The promotion of $\pi_{w',
+j}$ sends the point to $\pk(\mathrm{ser}(\pi_{w', j})) \circ P =
+\pk(\mathrm{ser}(\pi_{w', j}) \circ P) = \pk(\mathrm{ap}_{w'}(v_j))$, by
+Lemma~\ref{lem:packing}(4), as each clause of $P$ has one literal, and by
+induction. The tensor rule with the axiom on $\alpha$ evaluates, as in
+Appendix~\ref{copying:app-fresh-conclusion}: as a series it is the identity
+on the symbols of ${!\alpha}$ and $\alpha$, so by associativity the image
+is $\phi_i \circ \pk(\mathrm{ap}_{w'}(v_j)) = \mathrm{ap}_w(v_j)$.
+
+(2) Let $f$ be a uniform map, and fix distinct symbols $\sy r_1, \dots,
+\sy r_p$ and $\sy m_1, \dots, \sy m_r$ used nowhere else; write
+$\mathrm{rec}_i := \mathrm{rec}_{\sy r_i}$ and $e_j := [\sy a^+(\sy
+m_j)]$. In the interpretation by $\mathrm{Orb}(\mathrm{rec}; e)$, the
+series $\sum_i \pk(\mathrm{rec}_i) + \sum_j \pk(e_j)$ is a point of
+$\Gamma_{p, r}$ (Theorem~\ref{thm:point-rigidity}), so $f$ sends it to a
+point $\mathrm{ap}_{w_0}(e_{j_0})$ of the orbit, for one pair $(w_0, j_0)$,
+as distinct pairs give distinct points.
+
+Let first each $\phi_i$ be $\phi'_i \circ \symm$ for a series $\phi'_i$
+with finitely many clauses and finite weights, and each $v_j$ such a
+series. Then $\mathrm{ap}_{\phi_i}(v) = \phi'_i \circ \pk(v)$, as $\symm
+\circ \pk(v) = \pk(v)$ (Lemma~\ref{lem:packing}(1) and~(2)), has finitely
+many clauses and finite weights for every such $v$: as each clause of
+$\pk(v)$ has one literal, an accepted interaction of $\phi'_i$ with
+$\pk(v)$ has one instance of a clause of $\phi'_i$, whose literals on $\sy
+b$ are linked to instances of the finitely many clauses of $\pk(v)$; and
+its weights are polynomials in those of $v$. The same holds for the
+recorders. For weights $\lambda := (\mu_i, \epsilon_i, \nu_j,
+\delta_j)_{i, j}$ in $(0, \infty)^{2(p + r)}$, let $\psi_i := \mu_i \phi_i
++ \epsilon_i \mathrm{rec}_i$, which are actions, $v'_j := \nu_j v_j +
+\delta_j e_j$, and $\mathrm{ap}^\lambda_w$ the composite $\mathrm{ap}_w$
+for the actions $\psi_i$. In the interpretation by $\mathrm{Orb}(\psi;
+v')$, the series $\sum_i \pk(\psi_i) + \sum_j \pk(v'_j)$ is a point of
+$\Gamma_{p, r}$, and as packing is linear and $f$ is a map,
+\[
+  f \circ \Bigl(\textstyle\sum_i (\mu_i \pk(\phi_i) + \epsilon_i
+  \pk(\mathrm{rec}_i)) + \sum_j (\nu_j \pk(v_j) + \delta_j
+  \pk(e_j))\Bigr) = \mathrm{ap}^\lambda_w(v'_j)
+\]
+for some pair $(w, j)$. By Lemma~\ref{lem:at-one}(X1), with one index for
+each of the $2(p + r)$ parts, the weight of each clause on the left is a
+power series in $\lambda$ with nonnegative coefficients, finite at every
+$\lambda$ as the right side is; so it converges on every polydisc and is
+continuous. On the right, $\mathrm{ap}_\psi(v)$ is linear in $\psi$, and
+its weights are polynomials in those of $v$, so the weight of each clause
+is a polynomial in $\lambda$. So the sets $Z_{w, j}$
+of the $\lambda$ at which the identity holds for $(w, j)$ are closed in
+$(0, \infty)^{2(p + r)}$, and countably many of them cover it; by Baire's
+theorem, one of them has an interior point. For each clause, the
+difference of its weights on the two sides is then a power series that
+converges on every polydisc and vanishes on an open set, so its
+coefficients vanish: the identity holds for this pair $(w, j)$ as an
+identity of power series, at every $\lambda \in [0, \infty)^{2(p + r)}$.
+At $\mu_i = \nu_j = 0$ and $\epsilon_i = \delta_j = 1$ it reads $f \circ
+(\sum_i \pk(\mathrm{rec}_i) + \sum_j \pk(e_j)) = \mathrm{ap}_w(e_j)$ for
+the recorders, so $(w, j) = (w_0, j_0)$; at $\mu_i = \nu_j = 1$ and
+$\epsilon_i = \delta_j = 0$ it reads $f \circ (\sum_i \pk(\phi_i) + \sum_j
+\pk(v_j)) = \mathrm{ap}_{w_0}(v_{j_0})$.
+
+In general, as $\phi_i = \phi_i \circ \symm$, each action $\phi_i$ is the
+directed supremum of the actions $\tau \circ \symm$ over the truncations
+$\tau$ of $\phi_i$, and each $v_j$ that of its truncations; as execution
+commutes with suprema of directed families (Section~\ref{sec:at-one}),
+both sides of the identity do, and it holds for all actions and series.
+The pair is unique, as distinct pairs differ at the recorders and markers.
+If $r = 0$, interpret $\alpha$ by $(\{\sy a\}, \false, \false)$. Every
+action, $\zs$ for instance, is then a map from ${!\alpha}$ to $\alpha$, as
+both conditions are empty, so $\sum_i \pk(\zs) = \zs$ is a point of
+$\Gamma_{p, 0}$, and $f \circ \zs$ would be a point of a type that has
+none. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-linear-hypothesis}}\label{copying:app-linear-hypothesis}
+% ---------------------------------------------------------------------------
+
+The proof of Theorem~\ref{copying:thm-iterated}(2), with $p = r = 1$ and the
+hypothesis $\phi$ in place of $\pk(\phi)$, gives one $n \in \mathbb{N}$
+with $f \circ (\phi + \pk(v)) = \mathrm{ap}^n_\phi(v)$ for every action
+$\phi$ and every series $v$: in the interpretation by $\mathrm{Orb}(\psi;
+v')$, $\psi$ is a point of ${!\alpha} \multimap \alpha$ and $\pk(v')$ one
+of ${!\alpha}$, and the left side is again a power series in the four
+weights.
+
+The scalar $\emptyconf$ is an action: $\emptyconf \circ \symm = \zs \circ
+\symm + \emptyconf = \emptyconf$, by
+Lemma~\ref{interfaces:lem-scalars}(3), as every clause of $\symm$ has a
+literal on the executed symbol. By the same lemma and the vacuum,
+$\mathrm{ap}_{\emptyconf}(v) = \lfree(\pk(v)) + \emptyconf = \emptyconf$,
+as packings have no clause without literals. If $n = 0$, then $f \circ
+(\emptyconf + \zs) = \mathrm{ap}^0_{\emptyconf}(\zs) = \zs$; but $f \circ
+(\emptyconf + \zs) = f \circ \zs + \emptyconf$, by
+Lemma~\ref{interfaces:lem-scalars}(3), which has a clause without
+literals. So $n \ge 1$.
+
+Let the focus accept $\emptyconf$, and interpret $\alpha$ by $A_1 =
+(\{\sy a\}, \eqto{u}, \eqto{x})$, with $u = [\sy a^+(\nil)]$ and $x = [\sy
+a^-(\nil)]$, a \compat\ type as $x \circ u = \emptyconf$. The type of
+${!\alpha}$ has the single point $\pk(u)$
+(Theorem~\ref{thm:point-rigidity}), so the tests of ${!\alpha} \multimap
+\alpha$ are the sums of $\pk(u)$ and $x$, that is, the single series
+$\pk(u) + x$ (Proposition~\ref{prop:compatible-maps}(1)). As $f$ is a map,
+$x \circ f$ is a test of $({!\alpha} \multimap \alpha) \ctp {!\alpha}$,
+and curried with the point $\pk(u)$ it is a test of ${!\alpha} \multimap
+\alpha$ (Definition~\ref{def:tensors}): $\pk(u) \circ (x \circ f) = \pk(u)
++ x$. Compose both sides with $\phi := 2 \der_{\{\sy a\}} = 2 \dec(\{\sy
+a\})$, an action with $\mathrm{ap}_\phi(v) = 2 v$, by
+Lemma~\ref{lem:packing}(3) and~(1). By staging and associativity, the left side
+gives $x \circ (f \circ (\phi + \pk(u))) = x \circ \mathrm{ap}^n_\phi(u) =
+x \circ (2^n u) = 2^n \emptyconf$, and the right side gives $x \circ (\phi
+\circ \pk(u)) = x \circ (2 u) = 2 \emptyconf$, as $x$ has one literal. So
+$n = 1$. The proof that applies the hypothesis to ${!\alpha}$, by a tensor
+rule on the proof of $\vdash {?\alpha^*}, {!\alpha}$ of series $\symm$ and
+the axiom $\vdash \alpha^*, \alpha$, has a series that sends $\phi +
+\pk(v)$ to $\phi \circ \symm \circ \pk(v) = \mathrm{ap}_\phi(v)$; as every
+point of the hypotheses is $\phi + \pk(v)$ for an action $\phi$ and a
+series $v$, $f$ and this series agree on all points, in every
+interpretation. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-exp-formula}}\label{copying:app-exp-formula}
 % ---------------------------------------------------------------------------
 
