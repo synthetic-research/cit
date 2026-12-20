@@ -2866,17 +2866,17 @@ read as a point, in $s + \lfree(x)$.
 \paragraph{Proof of Lemma~\ref{proofs:lem:registers}.} Write $L' :=
 L_{\Theta'}$, and fix numbers $j_0 > 0$ and $\rho$ in $\Theta'$. As $\foc$
 stacks on $\Theta'$, $L' + L' \subseteq L'$; and $L'$ holds $\zs$ and the
-$j \emptyconf$ for $j \in \Theta'$, so that $l + j \emptyconf \in L'$ for
-$l \in L'$, and $l + j \emptyconf$ is accepted. The generators of
-$A_{\Theta'}$ are $[\sy a^+(t_0)]$, the $j \emptyconf$ and the $[\sy
+$j E_0$ for $j \in \Theta'$, so that $l + j E_0 \in L'$ for
+$l \in L'$, and $l + j E_0$ is accepted. The generators of
+$A_{\Theta'}$ are $[\sy a^+(t_0)]$, the $j E_0$ and the $[\sy
 a^+(t_2)] + p'^{\, \sy a^+(t_1)}$, for $j \in \Theta'$ and admissible
 profiles $p'$.
 
 \emph{Step 1 (split tests).} A test $\gamma$ of a formula $J$
 \emph{splits} as $\gamma = \gamma' + \gamma''$ when $\gamma'' + j
-\emptyconf$ is a test of $J$ for every $j \in \Theta'$, and every clause
+E_0$ is a test of $J$ for every $j \in \Theta'$, and every clause
 of $\gamma'$ has a literal. Then $\gamma'' \circ g \in L'$ for every point
-$g$ of $J$, as $\gamma'' \circ g + j \emptyconf$ is accepted for every $j
+$g$ of $J$, as $\gamma'' \circ g + j E_0$ is accepted for every $j
 \in \Theta'$. For a list $\ell$ of ground literals and a series $e'$, let
 $\ell \cdot e'$ add to each clause of $e'$ one copy of $\ell$ for each of
 its literals. For series $e = e' + e''$ and $g$, the \emph{tagged
@@ -2894,8 +2894,8 @@ $\ell$.
 $(c, \ell)$ of a series $c$ on the leaves of $K$ with $\lfree(c) = \zs$
 and a nonempty list $\ell$ of ground literals at the leaves of $K$, such
 that $r(p) := c + p^\ell$ is a test of $K$ for every admissible profile
-$p$. The profile $j \emptyconf$, with $k = 0$, is admissible for $j \in
-\Theta'$, so $c + j \emptyconf$ is a test, and $c \circ g \in L'$ for every
+$p$. The profile $j E_0$, with $k = 0$, is admissible for $j \in
+\Theta'$, so $c + j E_0$ is a test, and $c \circ g \in L'$ for every
 point $g$ of $K$. Let $\Gamma$ be a sequent, $\lambda$ a series on its
 leaves, $K$ a formula of $\Gamma$ and $\sigma$ a scalar with finite
 weights. We say that $(\Gamma, \lambda)$ \emph{reads} $\sigma$ at $K$
@@ -2905,23 +2905,23 @@ $(c, \ell)$ of $K$ with $r(p) \circ \eta = p(1) + \sigma$ for every
 admissible $p$, where the \emph{reading point} $\eta$ is the execution of
 $\lambda + \sum_J \gamma_J$ on the leaves of $\Gamma$ outside $K$.
 
-\emph{Step 3 (one atom).} The series $y := j_0 [\sy a^-(t_0)] + [\sy
-a^-(t_1)]$ meets the generators in $j_0 \emptyconf$, $j \emptyconf$ and
+\emph{Step 3 (one atom).} The series $y := j_0 [\sy a^-(t_0), E_0] + [\sy
+a^-(t_1)]$ meets the generators in $j_0 E_0$, $j E_0$ and
 $p'(1)$, by Lemma~\ref{lem:stars}, as each literal $\sy a^+(t_1)$ is
 capped by its own instance of $[\sy a^-(t_1)]$; so it is a test. The
-series $r(p) := \rho [\sy a^-(t_2)] + p^{\sy a^-(t_0)}$ meets them in
-$p(1)$, in $p(0) + j \emptyconf$ and in $\rho \emptyconf + p(0) + p'(0)$,
+series $r(p) := \rho [\sy a^-(t_2), E_0] + p^{\sy a^-(t_0)}$ meets them in
+$p(1)$, in $p(0) + j E_0$ and in $\rho E_0 + p(0) + p'(0)$,
 as the clauses with $\sy a^-(t_0)$ or $\sy a^+(t_1)$ find no partner in
 the last one; these scalars are accepted, the last because $p(0) + p'(0)
-\in L'$. So $(\rho [\sy a^-(t_2)], (\sy a^-(t_0)))$ is a register of a
+\in L'$. So $(\rho [\sy a^-(t_2), E_0], (\sy a^-(t_0)))$ is a register of a
 leaf $\alpha$, and $([\sy a^+(t_2)], (\sy a^+(t_1)))$ is a register of a
 leaf $\alpha^*$, as its series $r(p)$ are generators; the first meets the
 point $[\sy a^+(t_0)]$, and the second the test $y$, in $p(1)$. The
 test $y$ of a leaf $\alpha$ and the test $[\sy a^+(t_0)]$ of a leaf
 $\alpha^*$ split with $\gamma'' = \zs$: their clauses have literals, and
-$j \emptyconf$ is a test of both leaves, as it is a point of
-$A_{\Theta'}$ and meets the generators in $j \emptyconf$, $(j + j')
-\emptyconf$ and $p'(0) + j \emptyconf$.
+$j E_0$ is a test of both leaves, as it is a point of
+$A_{\Theta'}$ and meets the generators in $j E_0$, $(j + j')
+E_0$ and $p'(0) + j E_0$.
 
 \emph{Step 4 (any profile).} Let $(c, \ell)$ be a register of $K$, and
 let $r(p) \circ \eta = p(1) + \sigma$ for every admissible $p$, with
@@ -2929,17 +2929,23 @@ $\sigma$ of finite weights. Then the execution of $c + p^\ell + \eta$ on
 the leaves of $K$ is $p(1) + \sigma$ for every profile $p$ whose payloads
 $E$ are configurations without literals at the leaves of $K$, where $p(1)
 := \sum_{k, E} p_k(E) \, E$; the payloads may have literals elsewhere.
-Indeed, the profile $j_0 \emptyconf$, with $k = 0$, is admissible, and
-gives $c \circ \eta + j_0 \emptyconf = j_0 \emptyconf + \sigma$, so $c
+Indeed, the profile $j_0 E_0$, with $k = 0$, is admissible, and
+gives $c \circ \eta + j_0 E_0 = j_0 E_0 + \sigma$, so $c
 \circ \eta = \sigma$, as $\sigma$ has finite weights. For $k \ge 1$ and
-$\varphi \in \{j_0, 2 j_0\}$, the profile $\varphi s^k \emptyconf$ is
-admissible, and $r(p) \circ \eta = \sigma + \sum_{d \ge 1} \varphi^d
-\Delta_d$, where $\varphi^d \Delta_d$ collects the classes with $d$
-instances of the clause $\varphi [\ell^k]$; so $\sum_{d \ge 1} \varphi^{d
-- 1} \Delta_d = \emptyconf$ for both values, whence $\Delta_d = \zs$ for
-$d \ge 2$ and $\Delta_1 = \emptyconf$. For a finite set $\Lambda$ of
-exponents $k \ge 1$, the profile $\sum_{k \in \Lambda} j_0 s^k \emptyconf$
-is admissible, with the value $|\Lambda| j_0 \emptyconf$; so no class has
+$\varphi \in \{j_0, 2 j_0\}$, the profile $\varphi s^k E_0$ is
+admissible. As the literals of $\ell$ are ground, each instance of its
+clause $\varphi [E_0, \ell^k]$ leaves its own copy of $E_0$ in the
+residual of a class, so $r(p) \circ \eta = \sigma + \sum_{d \ge 1}
+\varphi^d \Delta_d E_0^d$, where $\varphi^d \Delta_d E_0^d$ collects the
+classes with $d$ instances of this clause, and $\Delta E_0^d$ adds $d$
+copies of the plain terms of $E_0$ to each configuration of a scalar
+$\Delta$. So $\sum_{d \ge 1} \varphi^{d - 1} \Delta_d E_0^d = E_0$ for both
+values; subtracting, $\sum_{d \ge 2} (2^{d - 1} - 1) j_0^{d - 1} \Delta_d
+E_0^d = \zs$, whence $\Delta_d = \zs$ for $d \ge 2$, and $\Delta_1 E_0 =
+E_0$ gives $\Delta_1 = \emptyconf$, as $[E, E_0] = E_0$ only for $E =
+\emptyconf$. For a finite set $\Lambda$ of
+exponents $k \ge 1$, the profile $\sum_{k \in \Lambda} j_0 s^k E_0$
+is admissible, with the value $|\Lambda| j_0 E_0$; so no class has
 instances of two of these clauses. A payload changes no link, equation or
 automorphism on the leaves of $K$, as the literals of $\ell$ are ground;
 so no class has two payload instances, the classes with one instance of
@@ -2948,7 +2954,7 @@ stand alone, and the execution is $\sigma + p(1)$.
 
 \emph{Step 5 (the rules).} Fix $j \in \Theta'$. We show, by induction on a
 proof of a sequent $\Gamma$ with $m$ mix rules, with $\lambda$ the sum of
-its axiom wires, that $(\Gamma, \lambda)$ reads $m j \emptyconf$ at each
+its axiom wires, that $(\Gamma, \lambda)$ reads $m j E_0$ at each
 of its formulas.
 
 \emph{Axiom} $\alpha^*_i, \alpha_{i'}$, with $\lambda = [\sy
@@ -2960,7 +2966,7 @@ split by Step~3.
 
 \emph{Par}, from $\Gamma, G, H$ to $\Gamma, G \tm H$. At a formula of
 $\Gamma$, test $G \tm H$ by $\gamma_G + \gamma_H$, split as $\gamma'_G +
-(\gamma''_G + \gamma_H)$: the sum $(\gamma''_G + j \emptyconf) +
+(\gamma''_G + \gamma_H)$: the sum $(\gamma''_G + j E_0) +
 \gamma_H$ of tests of the premises is a test of $G \tm H$. The reading
 point does not change. At $G \tm H$, take the register $(c + \gamma_H,
 \ell)$, with $\gamma_H$ from the reading at $G$: $r(p) + \gamma_H$ is a
@@ -3005,8 +3011,8 @@ $\sigma_1$ and $\sigma_2$, to $\Gamma_1, \Gamma_2, G \tp H$, with $\lambda
   $p_G(1) + \sigma_2 = \gamma_G + \sigma_2$, and the new reading point is
   the old one plus $\sigma_2$. The test $q$ has $\lfree(q) = \zs$, and it
   splits as $\ell_2 \cdot \gamma'_G + (c_2 + \gamma''_G)$: the series $c_2
-  + \gamma''_G + j \emptyconf$ meets $g + h$ in $r_2(p) \circ h$ for the
-  profile $p := \gamma''_G \circ g + j \emptyconf$ with $k = 0$, which is
+  + \gamma''_G + j E_0$ meets $g + h$ in $r_2(p) \circ h$ for the
+  profile $p := \gamma''_G \circ g + j E_0$ with $k = 0$, which is
   admissible, as $\gamma''_G \circ g \in L'$. At a formula of $\Gamma_2$
   the same holds, with the two premises exchanged.
 \end{itemize}
@@ -3015,20 +3021,20 @@ $\sigma_1$ and $\sigma_2$, to $\Gamma_1, \Gamma_2, G \tp H$, with $\lambda
 $\sigma_2$, to $\Gamma_1, \Gamma_2$. At a formula of $\Gamma_1$, keep its
 reading, choose a formula $K'$ of $\Gamma_2$ with the register $(c',
 \ell')$ and the reading point $\eta'$, take the tests of the reading at
-$K'$, and test $K'$ by $r'(j s \emptyconf) = c' + j [\ell']$, for the
-admissible profile $j s \emptyconf$. Its literal-free part is $\zs$, and
-it splits as $j [\ell'] + c'$, by Step~2. The leaves of $\Gamma_2$
-execute to $r'(j s \emptyconf) \circ \eta' = j \emptyconf + \sigma_2$, a
-scalar, so the new reading point is the old one plus $j \emptyconf +
+$K'$, and test $K'$ by $r'(j s E_0) = c' + j [E_0, \ell']$, for the
+admissible profile $j s E_0$. Its literal-free part is $\zs$, and
+it splits as $j [E_0, \ell'] + c'$, by Step~2. The leaves of $\Gamma_2$
+execute to $r'(j s E_0) \circ \eta' = j E_0 + \sigma_2$, a
+scalar, so the new reading point is the old one plus $j E_0 +
 \sigma_2$.
 
-So, by induction, $\sigma = m j \emptyconf$. At the end the sequent is $G$
+So, by induction, $\sigma = m j E_0$. At the end the sequent is $G$
 alone, and its reading point is $\lambda$. For an accepted scalar $f$, the
 profile $p := \sum_E f(E) \, s E$ is admissible, and the test $r(p)$
-meets $\lambda$ in $f + m j \emptyconf$. \qed
+meets $\lambda$ in $f + m j E_0$. \qed
 
 \paragraph{Proof of Lemma~\ref{proofs:lem:shape}.}
-We prove case~(1) and then list the changes for case~(2). Let $\Theta$ be
+We prove case~(1) and then list the changes for cases~(2) and~(3). Let $\Theta$ be
 a gapped shift set on which $\foc$ stacks, $L := L_\Theta$, and $K_\Theta$
 the set of the scalars $s$ with $\foc(s + l)$ for every $l \in L$. Then
 $K_\Theta \subseteq L$, as $L$ holds the $j \emptyconf$ for $j \in
@@ -3266,11 +3272,57 @@ $s_0 + l$ in $S'$, and $S' + T \subseteq S'$. Every outcome $x \circ u$ is then 
 than $\emptyconf$ vanish, which makes $\lfree(u)$ a multiple of
 $\emptyconf$, and $m$ takes no interval of values. With these changes the
 steps above apply, the outcome at $n_i$ gaining the term $\kappa
-\emptyconf$ of that tensor. \qed
+\emptyconf$ of that tensor.
+
+\emph{Case~(3).} Let $\Theta$ be the shift set along $E_0$ on which $\foc$
+stacks, $L := L_\Theta$, and $K_\Theta$ the set of the scalars $s$ with
+$\foc(s + l)$ for every $l \in L$, and fix a positive $j_0 \in \Theta$. As
+in case~(1), $K_\Theta \subseteq L$, as $L$ holds the $j E_0$ for $j \in
+\Theta$, and $K_\Theta + K_\Theta \subseteq K_\Theta$; shiftable tests are
+defined as there, and Step~0 holds. For $l \in L$, the accepted scalar $l
++ j_0 E_0$ has a positive weight on $E_0$, so it is a multiple of $E_0$;
+so every scalar of $L$ is a multiple $m E_0$ with $m + j_0 \in
+S_\foc(E_0)$. Hence every outcome of a shiftable test on $u$ is a multiple
+of $E_0$, with a finite weight that takes no interval of values of
+positive length; this replaces the gap. The generators carry $E_0$ in
+place of $\emptyconf$: in Steps~1 to~3 they are the series $(j_0 - \tau)
+E_0 + \tau [\sy a^\pm(s), E_0] + l$, for $0 < \tau \le j_0$ and $l \in L$,
+with a variable $s$ that does not occur in $E_0$ in Step~1 and a ground
+term in Steps~2 and~3, and in Steps~4 and~5 they are $j_0 [\sy
+a^+(c_\alpha), E_0] + l + w \Delta'_j$ and $j_0 [\sy a^+(c_\alpha), E_0] +
+l + \sum_{e \in E_\alpha} W_e [\sy a^+(e)]$. These generators plus a
+scalar of $L$ are generators, and the tests that the steps use, the
+series $[\sy a^\mp(y)]$, $[\sy a^\mp(y)] + W [\sy a^\mp(d)]$, $X_i$ and
+$[\sy a^-(c_\alpha)] + W [\sy a^-(t)]$, meet them in $j_0 E_0 + l$, as
+each cap from a generator now leaves $E_0$; so all of them are shiftable.
+
+In Step~1, a clause $C$ of $u$ with literals leaves $[\bar C, E_0^k]$, the
+configuration $\bar C$ with $k$ copies of the plain terms of $E_0$ added,
+where $k$ counts its literals in $\Lambda$. As $E_0$ has a plain term,
+this configuration is $E_0$ only when $k = 1$ and $\bar C = \emptyconf$,
+or $k = 0$ and $\bar C = E_0$; every other clause with literals has the
+weight $0$, and $\lfree(u)$ is a multiple of $E_0$. Every leaf lies in
+some $\Lambda$, so no clause with literals has $\bar C = E_0$; so each
+such clause has no plain term and exactly one literal in every
+$\Lambda$. A single literal is excluded, as some $\Lambda$ misses its
+leaf, and two literals lie at a leaf $\alpha$ and a leaf $\alpha^*$ of
+one atom. The weight of $E_0$ is affine in each $\tau_\ell$, hence
+constant, so the clauses at each leaf have the total weight $1$. Steps~2
+and~3 hold as they stand, with $E_0$ in place of $\emptyconf$ in the
+outcomes. In Step~4, the interactions around cycles use no cap from a
+generator, so they leave $\emptyconf$ with a positive weight, which a
+multiple of $E_0$ cannot hold; so the graph is a forest, without a free
+weight. In Step~5, the scalar in which $y_\iota$ plus $W$ times the clause
+at $\iota$ meets $v$ is a multiple of $E_0$ whose weight on $E_0$ is
+constant in $W$; a solvable capping with a cap with the argument $t$
+would add, for $W > 0$, a positive weight that grows with $W$ on $E_0$ or
+one off $E_0$, so there is none, and the rest of the step holds as it
+stands. So $u = \lfree(u) + \lambda$ for the series $\lambda$ of a mix
+net, and $\lfree(u)$ is a multiple of $E_0$. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:every-formula}.}
-For~(1) and~(2), let $\foc$ stack on a shift set $\Theta'$ that holds a
-positive number; the register lemma applies in the interpretation by
+For~(1) and~(2), let $\foc$ stack on a shift set $\Theta'$ along a
+configuration $E_0$ without literals that holds a positive number; the register lemma applies in the interpretation by
 $A_{\Theta'}$, and we fix $j > 0$ in $\Theta'$.
 
 (1) A proof net is the linking of a proof without the mix rule
@@ -3283,18 +3335,20 @@ an absorbed $r$ (Proposition~\ref{prop:absorbed-act}).
 (2) A mix net that is not a proof net is the linking of a proof with the
 mix rule, which uses it $m \ge 1$ times, by the count of
 Section~\ref{sec:every-formula}. If $\lambda + r$ is a uniform point,
-then $\foc$ accepts $f + m j \emptyconf + r$ for every accepted $f$, so it
-absorbs $m j \emptyconf + r \ne \zs$.
+then $\foc$ accepts $f + m j E_0 + r$ for every accepted $f$, so it
+absorbs $m j E_0 + r \ne \zs$.
 
-(3) By Lemma~\ref{proofs:lem:shape}(1), a uniform point is $r + \lambda$
+(3) By Lemma~\ref{proofs:lem:shape}(1) or~(3), a uniform point is $r + \lambda$
 with $r := \lfree(u)$ and $\lambda$ a mix net. In the third class $\foc$
 absorbs only $\zs$, so $\lambda$ is a proof net by~(2), and $r = \zs$
 by~(1). Conversely the series of proof nets are uniform points.
 
-(4) A focus that stacks on a shift set $\Theta$ accepts $j \emptyconf$
-for arbitrarily large $j$, as $\Theta + \Theta \subseteq \Theta$, so it is
-not bounded; it accepts a scalar, so it lies in the third class unless it
-absorbs some $r \ne \zs$. A gapped shift set holds a positive number. In
+(4) A focus that stacks on a shift set $\Theta$ along a configuration
+$E$, with a positive number in $\Theta$, accepts $j E$ for arbitrarily
+large $j$, as $\Theta + \Theta \subseteq \Theta$, so it is not bounded; it
+accepts a scalar, so it lies in the third class unless it absorbs some $r
+\ne \zs$. A gapped shift set holds a positive number, and so does the
+shift set of case~(3) of Lemma~\ref{proofs:lem:shape}. In
 the third class, (3) gives every unit-free formula. If $\foc$ absorbs $r \ne \zs$, then
 $w + r$ and $\pi + r$ are uniform points
 (Proposition~\ref{prop:absorbed-act}) that are not series of proof nets.
@@ -3315,6 +3369,58 @@ and is gapped above $0$, and $\{1, 2, \dots\}$ tolerates exactly the $n
 \emptyconf$ for the integers $n \ge 0$, as $\frac32 \emptyconf$ is
 rejected; so it stacks on this gapped shift set, and it lies in the third
 class (Corollary~\ref{proofs:cor:identity-alone}(2)).
+
+(4) $\foc_+^{\mathrm{sw}}$ accepts only scalars with finite weights. It
+isolates $[\nil]$, as the scalars that it accepts with a positive weight
+on $[\nil]$ are the $n [\nil]$. The scalar $l + [\nil]$ is accepted only
+when $l = (n - 1) [\nil]$ for an integer $n \ge 1$, and conversely $l + j
+[\nil]$ is accepted for these $l$ and the integers $j \ge 1$; so the shift
+set $\{1, 2, \dots\}$ along $[\nil]$ tolerates exactly the $n [\nil]$ for
+the integers $n \ge 0$, a set closed under sums, and the focus stacks on
+it. $S_{\foc_+^{\mathrm{sw}}}([\nil])$ is the set of the integers $n \ge
+1$, which includes no interval. So case~(3) of
+Lemma~\ref{proofs:lem:shape} applies. The focus is not bounded, and it
+absorbs only $\zs$: if it absorbs $r$, it accepts $\emptyconf + r$, which
+has a positive weight on $\emptyconf$, so $\emptyconf + r = \emptyconf$.
+So it lies in the third class, and Theorem~\ref{proofs:thm:every-formula}(3)
+applies. As $S_{\foc_+^{\mathrm{sw}}} = \{1\}$, the focus has no shift
+set along $\emptyconf$, which would hold some $j$ and $2j$, and it adds
+with no gain from any level, as $1 + 1 + \kappa \ne 1$ for $\kappa > 0$.
+
+(5) $\foc^\theta$ accepts only scalars with finite weights, isolates
+$\emptyconf$ and adds with a gain $\kappa$ with $\kappa + \theta$ an
+integer, and $S_{\foc^\theta}$ includes no interval
+(Theorem~\ref{proofs:thm:gain}). So by Lemma~\ref{proofs:lem:shape}(2), a
+uniform point of a formula $G$ with $n$ leaves and $m$ tensors is $\rho
+\emptyconf + \lambda$, where $\lambda$ is the series of a mix net, with
+$n/2$ wires, and the linking of a proof that uses the mix rule $k := n/2 -
+m - 1$ times (Section~\ref{sec:every-formula}). Interpret every atom by the
+\tgt\ type generated by the points $[\sy a^+(y)] + i \emptyconf$, for a
+variable $y$ and the integers $i \ge 0$. The series $\theta \emptyconf +
+[\sy a^-(z)]$ meets these points in $(\theta + 1 + i) \emptyconf$, so it
+is a test, and the point $[\sy a^+(y)]$ is a test of a leaf $\alpha^*$.
+For a subformula $H$, let $x^H$ be the sum of these tests at its leaves,
+$\theta \emptyconf + [\sy a^-(z)]$ at the leaves $\alpha$ and $[\sy
+a^+(y)]$ at the leaves $\alpha^*$, plus $\kappa \emptyconf$ for each of
+its tensors. By induction on $H$, $x^H + i \emptyconf$ is a test of $H$
+for every integer $i \ge 0$. At a leaf this is the above, as the points
+$[\sy a^+(y)] + i \emptyconf$ are generators. At a par, $(x^{H_1} + i
+\emptyconf) + x^{H_2}$ is a sum of tests of the premises. At a tensor, let
+$g_1$ and $g_2$ be points of the premises. The scalars $x^{H_1} \circ g_1$
+and $x^{H_1} \circ g_1 + \emptyconf$ are accepted, so they are multiples of
+$\emptyconf$, and $x^{H_1} \circ g_1 = s_1 \emptyconf$ with $s_1 \in
+S_{\foc^\theta}$, as $\foc^\theta$ rejects $\zs$; likewise $x^{H_2} \circ
+g_2 = s_2 \emptyconf$. So $x^{H_1} + x^{H_2} + (\kappa + i) \emptyconf$
+meets $g_1 + g_2$ in $(s_1 + s_2 + \kappa + i) \emptyconf$, which is
+accepted, as $S_{\foc^\theta} + S_{\foc^\theta} + \kappa \subseteq
+S_{\foc^\theta}$ and $S_{\foc^\theta} + 1 \subseteq S_{\foc^\theta}$. So
+$x^G$ is a test of $G$. By Lemma~\ref{lem:stars} it meets each wire of
+$\lambda$ in $\emptyconf$, so it meets the uniform point in $(\rho +
+\frac n2 \theta + \frac n2 + m \kappa) \emptyconf$, and $\rho + \frac n2
+\theta + m \kappa \in \theta + \mathbb{Z}$. As $\kappa + \theta$ is an
+integer and $\frac n2 - m = k + 1$, this says that $\rho + k \theta$ is an
+integer. A proof net has $k = 0$; and when $\theta$ is irrational and $k
+\ge 1$, $\rho$ is irrational, hence positive and not whole.
 \qed
 
 \paragraph{Proof of Remark~\ref{proofs:rem:tame-foci}.}
