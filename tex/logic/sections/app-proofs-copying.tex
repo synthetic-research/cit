@@ -3158,6 +3158,150 @@ interpreted by the images of their classes. As $y$ is full and faithful, a
 positive sequent is characterised in the separated presheaves exactly when
 it is characterised in $\CatC_{\mathrm{pt}}$. \qed
 
+\subsubsection{Proof of Theorem~\ref{copying:thm-fresh-conclusion}}\label{copying:app-fresh-conclusion}
+
+As a series, $\mathrm{ev}$ is the identity on the symbols of ${!E}$ and
+of $\gamma$, so $f_q \circ (w + \phi) = \phi \circ (q \circ w)$ by
+associativity. For an interpretation of the atoms of $\Gamma$ and $E$, the
+\emph{recorder} is the \compat\ type $\mathrm{Rec} := (\{\sy s\}, \{\rho
+\circ p\}, \emptyset)$, over the points $p$ of ${!E}$; as $\gamma$ is
+fresh, interpreting it by $\mathrm{Rec}$ changes neither $\Gamma$ nor $E$.
+A point $p$ of ${!E}$ is fixed by $\hat\varphi_E$, so $\rho \circ p$ is $p$
+renamed; and $\rho \circ \hat\varphi_E = \rho$, so $\rho$ is a map from
+${!E}$ to $\mathrm{Rec}$, which has no test, and a point of $H$
+(Proposition~\ref{prop:compatible-maps}(1)).
+
+(1) Tensors and composites of maps are maps
+(Proposition~\ref{prop:compatible-maps}(4)), so $f_q$ is a uniform map.
+If $q$ and $q'$ are point-equal in every interpretation, so are $f_q$ and
+$f_{q'}$, as $f_q \circ (w + \phi) = \phi \circ (q \circ w)$.
+Conversely, with $\gamma$ interpreted by $\mathrm{Rec}$, $f_q \circ (w +
+\rho) = \rho \circ (q \circ w)$ is $q \circ w$ renamed, as $q \circ w$ is
+a point of ${!E}$; so if $f_q$ and $f_{q'}$ are point-equal in every
+interpretation, then $q \circ w = q' \circ w$ for every point $w$ of
+$\Gamma$, in every interpretation of the atoms of $\Gamma$ and $E$.
+
+(2) Fix an interpretation of the atoms of $\Gamma$ and $E$, and a point
+$w$ of $\Gamma$. With $\gamma$ interpreted by $\mathrm{Rec}$, $f \circ (w
++ \rho)$ is a point $\rho \circ p$ of $\mathrm{Rec}$, so $g_f \circ w =
+\hat\varphi_E \circ p = p$ is a point of ${!E}$. Let $y$ be a test of
+${!E}$, and interpret $\gamma$ by $\mathrm{Rec}_y := (\{\sy s\}, \{\rho
+\circ p\}, \{r^{-1}(y)\})$. It is \compat, as $r^{-1}(y) \circ (\rho \circ
+p) = y \circ p$ is accepted; and $\rho$ is still a map from ${!E}$, as
+$r^{-1}(y) \circ \rho = y \circ \hat\varphi_E = y$, so it is a point of
+$H$. As $f$ is a map, $f \circ (\mathrm{id} \otimes \rho)$ is a map from
+$\Gamma \ctp \cunitp = \Gamma$ to $\mathrm{Rec}_y$
+(Proposition~\ref{prop:compatible-maps}(3) and~(4)), which pulls the test
+$r^{-1}(y)$ back to the test $r^{-1}(y) \circ f \circ (\mathrm{id} \otimes
+\rho) = y \circ g_f$ of $\Gamma$. So $g_f$, which $\hat\varphi_E$ fixes,
+is a map from $\Gamma$ to ${!E}$ in every interpretation.
+
+(3) Let first $u$ be a family of series with finitely many clauses and
+finite weights, $w := \Gamma[u]$, and $\phi$ such a series with $\phi
+\circ \hat\varphi_E = \phi$. Interpret each atom of $\Gamma$ and $E$ by
+the \compat\ type on $\{\sy a\}$ without tests whose points are $\zs$ and
+the $u_o$ at the leaves $o$ of the atom. By
+Lemma~\ref{copying:lem-positive-points}(1), $w$ is a point of $\Gamma$,
+$E$ has finitely many points $e$, each with finitely many clauses and
+finite weights, and the points of ${!E}$ are their packings. For $\mu,
+\epsilon \in [0, \infty)$, interpret $\gamma$ by the type without tests
+whose points are the $(\mu \phi + \epsilon \rho) \circ \pk(e)$; then $\mu
+\phi + \epsilon \rho$ is a point of $H$, and as $f$ is a map,
+\[
+  f \circ (w + \mu \phi + \epsilon \rho) = \mu A_e + \epsilon B_e, \qquad
+  A_e := \phi \circ \pk(e), \quad B_e := \rho \circ \pk(e),
+\]
+for some point $e$ of $E$, by Lemma~\ref{lem:cappings-mult}. Here $A_e$
+has finitely many clauses and finite weights, as $\phi$ and $\pk(e)$ have,
+and $B_e$ is $\pk(e)$ renamed. The left side is $\sum_{j, k} \mu^j
+\epsilon^k L_{jk}$, where $L_{jk}$ collects the complete interactions with
+$j$ instances of clauses of $\phi$ and $k$ of $\rho$. So the weight of
+each clause on the left is a power series in $\mu$ and $\epsilon$ with
+nonnegative coefficients, finite at every point of $[0, \infty)^2$ as the
+right side is; it converges on every polydisc and is continuous. So the
+sets $Z_e$ of the $(\mu, \epsilon) \in (0, \infty)^2$ at which the
+identity holds for $e$ are closed in $(0, \infty)^2$, and finitely many of
+them cover it; so one of them has an interior point, as a finite union of
+closed sets without interior points has none. For each clause, the
+difference of its weights on the two sides is then a power series that
+converges on every polydisc and vanishes on an open set, so its
+coefficients vanish: $L_{10} = A_e$, $L_{01} = B_e$, and $L_{jk} = \zs$
+otherwise. At $(\mu, \epsilon) = (0, 1)$, $f \circ (w + \rho) = \rho \circ
+\pk(e)$, so $g_f \circ w = \pk(e)$; at $(1, 0)$, $f \circ (w + \phi) = A_e
+= \phi \circ (g_f \circ w)$. In general, a point of $\Gamma$ is $\Gamma[u]$
+for a family $u$ of points (Lemma~\ref{copying:lem-positive-points}(1)).
+The family $u$ is the directed supremum of the families of truncations of
+its series, and $\phi$ that of the composites with $\hat\varphi_E$ of its
+truncations, which have finitely many clauses: as $\phi = \phi \circ
+\hat\varphi_E$, each literal of $\phi$ on $\sy b$ is an instance of one of
+$\hat\varphi_E$, which fixes the size lists of its codes at every depth,
+so it unifies with finitely many clauses of $\hat\varphi_E$. As $\Gamma[u]$
+and execution commute with suprema of directed families
+(Section~\ref{sec:at-one}), the identity holds for all $u$ and $\phi$. A
+point of $H$ is a map from ${!E}$, a morphism of $\Kar(\Prog)$ out of
+$(\{\sy b\}, \hat\varphi_E)$, so it is fixed by $\hat\varphi_E$ on its
+source; so $f$ and $f_{g_f}$ agree on all points $w + \phi$ of $\Gamma$ and
+$H$, in every interpretation.
+
+(4) By Theorem~\ref{thm:no-lift}(3) and
+Proposition~\ref{copying:prop-not-complete}(1), the $q_\lambda$ are
+pairwise distinct uniform maps of $\vdash {!E}$; by~(1), the
+$f_{q_\lambda}$ are uniform, and as the only point of the empty tensor is
+$\zs$, with $q \circ \zs = q$, they are pairwise not point-equal. A proof
+with cuts has the series of its cut-free form, as cut elimination
+\cite{Girard1987} does not change the series \cite[pp.~21 and~36, and
+\S7.4]{Mellies2009}. In a cut-free proof of $\vdash {!E} \tp \gamma^*,
+\gamma$, the last rule is the tensor, as the sequent is not an axiom and
+neither formula is a par or a formula ${?C}$; as $\vdash \gamma^*$ has no proof, its premises are
+$\vdash {!E}$, a promotion of a proof of $\vdash E$, which ends with a
+par rule on a proof $\pi$ of $\vdash {?(\alpha^* \tm \beta^*)}, \alpha
+\tp \beta$, and $\vdash \gamma^*, \gamma$, the axiom. Each axiom of $\pi$
+links an occurrence of $\alpha$ or $\beta$ to one of $\alpha^*$ or
+$\beta^*$. The tensor rule on $\alpha \tp \beta$ has premises $\vdash
+\Delta, \alpha$ and $\vdash \Delta', \beta$, and the occurrences of
+$\beta^*$ in $\Delta$ that are not weakened above would need a $\beta$
+there; so the copies of ${?(\alpha^* \tm \beta^*)}$ in $\Delta$ are
+weakened, and $\Delta$ has the atom $\alpha^*$ and no formula $\alpha^*
+\tm \beta^*$; likewise for $\Delta'$. So below this rule a par rule
+splits $\alpha^* \tm \beta^*$, from a dereliction of one copy, and the
+other copies are weakened and contracted: $\pi$ is a proof of
+intuitionistic MELL, with the series $\dec(R)$
+(Theorem~\ref{thm:no-lift}(3)), and the whole proof has the series
+$f_{q_0}$. With the mix rules, the binary rule read as the sum of series,
+axioms still pair the atoms, so a cut-free proof is as above but for
+binary mix rules with proofs of the empty sequent or of copies of ${?(\alpha^*
+\tm \beta^*)}$, which have no axiom and the series $l m_0$, $l \in
+\mathbb{N}$. Its series is $f_{q'} + l' m_0$, with $q' := \pk(\dec(R) + l
+m_0)$ and $l, l' \in \mathbb{N}$, as a packing packs the scalars inside the
+promotion. If it were point-equal to $f_{q_\lambda}$, composing with the
+point $\rho$ of $H$ as in~(1) would give $q' + l' m_0 = q_\lambda$,
+renamed; as
+$q_\lambda$ has no clause without literals, $l' m_0 = \zs$, and as $\pk$
+is injective, $l m_0 = \lambda h^2$, so $\lambda = 0$, as $h^2$ has
+literals.
+
+(5) By~(2), $g_f$ is a uniform map of the positive sequent $\Gamma \vdash
+{!E}$, so it is point-equal, in every interpretation, to the series $s$ of
+a proof $\pi'$ of it (Theorem~\ref{copying:thm-positive-below-cone}). The
+tensor of $\pi'$ and the axiom on $\gamma$ proves $\vdash \Gamma^*, {!E}
+\tp \gamma^*, \gamma$ with the series $f_s$, and $f_s \circ (w + \phi) =
+\phi \circ (s \circ w) = \phi \circ (g_f \circ w) = f \circ (w + \phi)$
+for all points $w$ of $\Gamma$ and $\phi$ of $H$, in every interpretation,
+by~(3).
+
+(6) The extraction is a uniform map of ${!(\alpha \tp {!\beta})} \vdash
+{!\beta}$ for this lift (Proposition~\ref{copying:prop-closed-lift}(2)),
+so $f_{\mathrm{ex}}$ is uniform by~(1). A proof of $\Gamma, H \vdash
+\gamma$, with ${!\beta}$ substituted for $\gamma$ and cut with the
+identity of ${!\beta}$, would give a proof of ${!(\alpha \tp {!\beta})}
+\vdash {!\beta}$, which has none, with or without the nullary mix rule
+(Proposition~\ref{copying:prop-closed-lift}(2)). Below the cone lift, at
+a focus that accepts $\emptyconf$, a uniform map of $\Gamma, H \vdash
+\gamma$ would give one of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$,
+by~(2), and that sequent has none there, as it has no proof and the point
+quotient characterises it (Theorem~\ref{copying:thm-positive-below-cone}).
+\qed
+
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-exp-formula}}\label{copying:app-exp-formula}
 % ---------------------------------------------------------------------------

@@ -2818,6 +2818,83 @@ on fixed interfaces, point equality of finite programmes with weights $1$,
 in one set of maps, is co-r.e.-hard (\compIV, Theorem ``Undecidable point
 equality''). What stays open is listed in Section~\ref{sec:open}.
 
+The uniform points of Theorem~\ref{thm:no-lift}(3) also survive inside a
+hypothesis whose conclusion is a fresh atom, where only the action on the
+points of the hypothesis is compared. For a formula $E$ and an atom
+$\gamma$, write ${!E} \multimap \gamma$ for ${?E^*} \tm \gamma$, so that a
+sequent $\Gamma, {!E} \multimap \gamma \vdash \gamma$ stands for $\vdash
+\Gamma^*, {!E} \tp \gamma^*, \gamma$; by
+Proposition~\ref{prop:compatible-maps}(1), the points of the type of
+${!E} \multimap \gamma$ are the maps from the type of ${!E}$ to that of
+$\gamma$.
+
+\begin{theorem}[Hypotheses with an atomic conclusion]\label{copying:thm-fresh-conclusion}
+Fix a focus and a lift to \compat\ types. Let $\Gamma$ be a list of
+formulas, $E$ a formula with the object $(Q, \varphi_E)$, so that ${!E}$
+has the object $(\{\sy b\}, \hat\varphi_E)$, and $\gamma$ an atom, with
+the symbol $\sy s$, that occurs in neither; let $H := {!E} \multimap
+\gamma$. Let $\rho$ be $\hat\varphi_E$ with the symbol of its target
+renamed to $\sy s$, and $r$ the renaming of $\sy s$ to $\sy b$. For a
+series $q$ from $\Gamma$ to ${!E}$, let $f_q := \mathrm{ev} \circ
+(\mathrm{id}_H \otimes q)$, with the evaluation $\mathrm{ev} \colon H \ctp
+{!E} \to \gamma$ of the $*$-autonomous structure
+(Proposition~\ref{prop:compatible-maps}(4)); for a series $f$ from
+$\Gamma$ and $H$ to $\gamma$, let $g_f := \hat\varphi_E \circ r(f \circ
+(\mathrm{id} \otimes \rho))$. So $f_q \circ (w + \phi) = \phi \circ (q
+\circ w)$ and $g_f \circ w = \hat\varphi_E \circ r(f \circ (w + \rho))$.
+\begin{enumerate}
+\item If $q$ is a uniform map of $\Gamma \vdash {!E}$, then $f_q$ is a
+  uniform map of $\Gamma, H \vdash \gamma$; and $f_q$ and $f_{q'}$ are
+  point-equal in every interpretation if and only if $q$ and $q'$ are.
+\item If $f$ is a uniform map of $\Gamma, H \vdash \gamma$, then $g_f$ is
+  a uniform map of $\Gamma \vdash {!E}$.
+\item If $\Gamma$ and $E$ are positive and $f$ is a uniform map of
+  $\Gamma, H \vdash \gamma$, then $f \circ (w + \phi) = \phi \circ (g_f
+  \circ w)$ for every point $w$ of $\Gamma$, in every interpretation, and
+  every series $\phi$ with $\phi \circ \hat\varphi_E = \phi$; so $f$ is
+  point-equal to $f_{g_f}$ in every interpretation.
+\item Let $\Gamma$ be empty and $E := {!(\alpha \tp \beta)} \multimap
+  (\alpha \tp \beta)$, and let $q_\lambda := \pk(\dec(R) + \lambda h^2)$,
+  with $R$ and $h$ as in Theorem~\ref{thm:no-lift}(3). The series
+  $f_{q_\lambda}$, $\lambda \in [0, \infty)$, are uniform maps of $H
+  \vdash \gamma$, pairwise not point-equal, while every proof of this
+  sequent in MELL has the series $f_{q_0}$. With the binary and the
+  nullary mix rules, no $f_{q_\lambda}$, $\lambda > 0$, is point-equal to
+  the series of a cut-free proof.
+\item At a focus that accepts $\emptyconf$, for a lift below the cone
+  lift, if $\Gamma$ and $E$ are positive, then every uniform map of
+  $\Gamma, H \vdash \gamma$ is point-equal, in every interpretation, to
+  the series of a proof in MELL.
+\item Let $\Gamma := {!(\alpha \tp {!\beta})}$ and $E := \beta$. For the
+  lift of Theorem~\ref{thm:exponential-types}, $f_{\mathrm{ex}}$ is a
+  uniform map of $\Gamma, H \vdash \gamma$, a sequent without proof in
+  MELL, with or without the nullary mix rule; at a focus that accepts
+  $\emptyconf$, for a lift below the cone lift, it has no uniform map.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part~(4) works because $H$ has a point that reads the name of a point of
+${!E}$: interpreting $\gamma$ by the type without tests whose points are
+those of ${!E}$ renamed, $\rho$ is a point of $H$, and $f_q \circ \rho$
+is $q$ renamed. The point quotient compares maps only through points, and
+$\dec(R)$ and $\dec(R) + \lambda h^2$ agree on every point of ${!(\alpha
+\tp \beta)}$ (Proposition~\ref{scope:point-quotient}(2)), but their
+packings differ, and a point of $H$ carries the difference. So point
+equality cannot repair the uniform points of
+Theorem~\ref{thm:no-lift}(3) once they sit inside a hypothesis. Part~(4)
+holds for every lift, the least one included; part~(5) needs a lift below
+the cone lift, and part~(6) shows that the lift matters there. In~(3),
+every point of $H$ is fixed by $\hat\varphi_E$ on its source, as a map
+out of ${!E}$ in $\Kar(\Prog)$; the proof interprets $\gamma$ by the types
+whose points are the $(\mu \phi + \epsilon \rho) \circ \pk(e)$, for the
+finitely many points $e$ of $E$ in a finite interpretation, and the
+identity theorem for power series forces $f$ to be linear in $\phi$ and
+$\rho$ (Appendix~\ref{copying:app-fresh-conclusion}). Whether the separated
+presheaves over $\CatC_{\mathrm{pt}}$, whose function type identifies
+$\dec(R)$ with $\dec(R) + \lambda h^2$ (Remark~\ref{scope:separated}),
+characterise intuitionistic MELL is open.
+
 % ---------------------------------------------------------------------------
 \subsection{Other packings}\label{copying:other-packings}
 % ---------------------------------------------------------------------------

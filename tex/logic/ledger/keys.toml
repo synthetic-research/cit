@@ -493,3 +493,6 @@ label = "copying:prop-removals"
 
 [LOG-228]
 label = "copying:thm-least-single"
+
+[LOG-229]
+label = "copying:thm-fresh-conclusion"
