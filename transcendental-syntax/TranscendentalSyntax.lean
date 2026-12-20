@@ -5,6 +5,7 @@ import TranscendentalSyntax.Terms.Unification.StagedUnification
 import TranscendentalSyntax.Terms.Unification.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.Unification.Fuel.StableStatus
 import TranscendentalSyntax.Interactions.Connectivity
+import TranscendentalSyntax.Interactions.FreshEnds
 import TranscendentalSyntax.Interactions.Interaction
 import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Isomorphism
