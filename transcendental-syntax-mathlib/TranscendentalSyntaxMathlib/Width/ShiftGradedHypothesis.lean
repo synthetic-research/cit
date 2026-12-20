@@ -184,7 +184,8 @@ theorem isShiftGraded_iff_candidate (a b : Term Symbol) :
 def isShiftGradedB (a b : Term Symbol) : Bool :=
   shiftGradedB (shiftCandidate a b) a b
 
-/-- **Shift-gradedness is decided**: by the places, with the shift read off the first common
+/-- **Shift-gradedness is decided** (the definition before Lemma "Shift-graded products", RES-138,
+being placed in Paper IV Section 7.9): by the places, with the shift read off the first common
 variable. -/
 theorem isShiftGradedB_iff (a b : Term Symbol) : isShiftGradedB a b = true ↔ IsShiftGraded a b :=
   (shiftGradedB_iff _ a b).trans (isShiftGraded_iff_candidate a b).symm
@@ -346,9 +347,9 @@ def oneSymbolB (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R
   | some c => idx.all (indexOneSymbolB P R c)
   | none => idx.all fun i => !hasPositionOnB P R i
 
-/-- **Being a one-symbol programme is decided** (the definition before Proposition "Route
-flows", RES-130, being placed in Paper IV Section 7.9), when `idx` lists every index: the check
-passes exactly when `P` is a one-symbol programme on `R` or no index has a position on `R`. -/
+/-- **Being a one-symbol programme is decided** (the class of Proposition "Route flows", RES-130,
+being placed in Paper IV Section 7.9), when `idx` lists every index: the check passes exactly when
+`P` is a one-symbol programme on `R` or no index has a position on `R`. -/
 theorem oneSymbolB_iff {idx : List ι} (hidx : ∀ j, j ∈ idx) :
     oneSymbolB P R idx = true ↔ IsOneSymbol P R ∨ ∀ i, ¬ HasPosition P R i := by
   constructor
