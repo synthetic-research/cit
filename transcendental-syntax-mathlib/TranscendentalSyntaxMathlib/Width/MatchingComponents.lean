@@ -1,5 +1,4 @@
-import Mathlib.Data.List.Flatten
-import Mathlib.Data.List.Nodup
+import TranscendentalSyntax.Execution.Restriction
 import TranscendentalSyntax.Interactions.Connectivity
 import TranscendentalSyntax.Interactions.Transfer
 import TranscendentalSyntaxMathlib.Width.Matchings
@@ -21,23 +20,43 @@ exactly when each of them is.
   that `n` reaches have a solution, the whole matching has one. The variables of the instances of
   one component are those of no other instance, so a solution chosen for each component, as a
   function of the component alone (`solutionOn`), glues (`glued`).
-* **The matching of a set of instances** (`restrict`): the instances in `S`, numbered in
-  increasing order (`kept`), and the links whose first end is in `S`, renumbered. Its literals
-  are those of `Γ` (`literal_restrict`), it is a matching when `Γ` is and `S` is closed under links
-  (`isMatching_restrict`), and its equations are solvable exactly when the links of `S` are
-  (`restrict_solvable_iff`). The matching of the instances that `v` reaches is connected
-  (`connected_restrict`): it is the connected component of `v`.
+* **The components are the core's restrictions** (`Interaction.restrict`, in
+  `Execution/Restriction.lean`: the instances in a set `S`, renumbered by their rank, and the
+  links with both ends in `S`). The restriction of a matching to any set is a matching
+  (`IsMatching.restrict`). When every link that leaves `S` ends in `S`, its equations are solvable
+  exactly when the links of `S` are (`restrict_solvable_iff_solvesOn`). The restriction to the
+  instances that `v` reaches is connected (`connected_restrict_reaches`): it is the connected
+  component of `v`.
 * **A matching is solvable exactly when its connected components are**
-  (`solvable_iff_components`), and so **(H) holds exactly when every connected matching is
-  solvable** (`satisfiesH_iff_connected`).
+  (`solvable_iff_restrict_reaches`, with no hypothesis on the ends of the links), and so **(H)
+  holds exactly when every connected matching is solvable** (`satisfiesH_iff_connected`).
+* **The matching of a set of instances, numbered in the kept list** (`restrict`): the instances
+  in `S`, numbered in increasing order (`kept`), and the links whose first end is in `S`, with
+  each end renumbered by the place of its instance in that list (`renumber`). Its literals are
+  those of `Γ` (`literal_restrict`). Off the sets closed under links it is another operation: on
+  a link from instance `0` to instance `1` with only `0` in `S`, it keeps the link, with an end at
+  no instance, where the core's restriction drops it. **It is the core's restriction** when the
+  ends of the links are instances and every link that leaves `S` ends in `S`
+  (`restrict_eq_restrict`, from `kept_eq_positions` and `renumber_eq_rank`). Through this
+  agreement, the facts above give that it is a matching when `Γ` is and `S` is closed under links
+  (`isMatching_restrict`), that its equations are solvable exactly when the links of `S` are
+  (`restrict_solvable_iff`), and that a matching is solvable exactly when these matchings of its
+  components are (`solvable_iff_components`). The matching of the instances that `v` reaches is
+  connected (`connected_restrict`), also when links end at no instance.
 
 Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `item`, `literal`,
 `argument`, `equations`, `Solvable`, `Adjacent`, `Reaches`, `Reaches.single`, `Reaches.trans`,
 `Reaches.symm`, `Reaches.closed`, `argument_eq_some`, `inst_lt_of_argument_eq_some`,
 `inst_lt_of_literal_eq_some`, `solves_equations_iff`; `Occurrence.relabel`; `slot`, `unslot`,
-`unslot_slot`, `renameSlots`, `renameSlots_slot`; `Term.subst_rename`. From Lean's library and
-Mathlib: `List.idxOf`, `List.getElem_idxOf`, `List.idxOf_lt_length_of_mem`,
-`List.Nodup.idxOf_getElem`, `List.Nodup.map_on`, `List.Sublist.flatMap`. From this package:
+`unslot_slot`, `renameSlots`, `renameSlots_slot`; `Term.subst_rename`; and from
+`Execution/Restriction.lean`: `positions`, `rank`, `rank_lt_length`, `getElem?_positions_rank`,
+`getElem?_filterMap_of_isSome`, `length_filterMap_of_isSome`, `Interaction.restrict`,
+`Interaction.restrict_length`, `Interaction.exists_rank_eq_of_lt_restrict`,
+`Interaction.mem_restrict_links`, `Interaction.argument_restrict`,
+`Interaction.restrict_complementary`, `Interaction.restrict_disjoint`,
+`Interaction.restrict_solvable`, `Interaction.LinkClosed`, `Interaction.Reaches.restrict`. From
+Lean's library and Mathlib: `List.idxOf`, `List.getElem_idxOf`, `List.idxOf_lt_length_of_mem`,
+`List.Nodup.idxOf_getElem`, `List.filter_congr`, `List.map_congr_left`. From this package:
 `Width/Matchings.lean` (`IsMatching`, `Connected`, `SatisfiesH`, `IsMatching.partners`,
 `IsMatching.disjoint`).
 -/
@@ -50,26 +69,17 @@ open TranscendentalSyntax FiniteUnification
 universe u v w
 variable {ι : Type u} {Symbol : Type v}
 
-/-! ## Lists whose members all map to a value -/
+/-! ## Lists whose members all map to a value
+
+The core's facts of the same name, in `Execution/Restriction.lean`. -/
 
 theorem getElem?_filterMap_of_isSome {α : Type v} {β : Type w} {f : α → Option β} :
-    ∀ {l : List α}, (∀ a ∈ l, (f a).isSome) → ∀ k : Nat, (l.filterMap f)[k]? = l[k]?.bind f
-  | [], _, k => by simp
-  | a :: l, h, k => by
-    obtain ⟨b, hb⟩ := Option.isSome_iff_exists.mp (h a List.mem_cons_self)
-    rw [List.filterMap_cons, hb]
-    cases k with
-    | zero => simp [hb]
-    | succ k =>
-      simpa using getElem?_filterMap_of_isSome (fun a' ha' => h a' (List.mem_cons_of_mem a ha')) k
+    ∀ {l : List α}, (∀ a ∈ l, (f a).isSome) → ∀ k : Nat, (l.filterMap f)[k]? = l[k]?.bind f :=
+  TranscendentalSyntax.getElem?_filterMap_of_isSome
 
 theorem length_filterMap_of_isSome {α : Type v} {β : Type w} {f : α → Option β} :
-    ∀ {l : List α}, (∀ a ∈ l, (f a).isSome) → (l.filterMap f).length = l.length
-  | [], _ => rfl
-  | a :: l, h => by
-    obtain ⟨b, hb⟩ := Option.isSome_iff_exists.mp (h a List.mem_cons_self)
-    rw [List.filterMap_cons, hb, List.length_cons, List.length_cons,
-      length_filterMap_of_isSome (fun a' ha' => h a' (List.mem_cons_of_mem a ha'))]
+    ∀ {l : List α}, (∀ a ∈ l, (f a).isSome) → (l.filterMap f).length = l.length :=
+  TranscendentalSyntax.length_filterMap_of_isSome
 
 /-! ## Solving the links of a set of instances -/
 
@@ -132,7 +142,95 @@ theorem solvable_of_components {P : ι → Clause Symbol} {Γ : TranscendentalSy
   rw [← reaches_eq_of_adjacent hadj]
   exact hspec
 
-/-! ## The matching of a set of instances -/
+/-! ## The components, by the core's restriction -/
+
+section Components
+
+variable {P : ι → Clause Symbol} {Γ : TranscendentalSyntax.Interaction ι}
+
+/-- **The restriction of a matching is a matching**, for any set `S` of instances: its links are
+links of `Γ` with both ends in `S`, renumbered (the core's `Interaction.restrict`). -/
+theorem IsMatching.restrict {R : Symbol → Prop} (hΓ : IsMatching P R Γ) (S : Nat → Prop)
+    [DecidablePred S] : IsMatching P R (Γ.restrict S) :=
+  ⟨Interaction.restrict_complementary hΓ.partners, Interaction.restrict_disjoint hΓ.disjoint⟩
+
+variable {S : Nat → Prop} [DecidablePred S]
+
+/-- A solution of the restriction to `S` gives one of the links of `S`, when every link that
+leaves `S` ends in `S`. -/
+theorem solvesOn_of_solves_restrict (hS : ∀ l ∈ Γ.links, S l.1.inst → S l.2.inst)
+    {σ : Nat → Term Symbol} (h : Solves ((Γ.restrict S).equations P) σ) :
+    SolvesOn P Γ S fun z => σ (renameSlots (rank S) z) := by
+  intro l hl hSl s t hs ht
+  obtain ⟨a, ha, rfl⟩ := Interaction.argument_eq_some.mp hs
+  obtain ⟨b, hb, rfl⟩ := Interaction.argument_eq_some.mp ht
+  have hl' : (l.1.relabel (rank S), l.2.relabel (rank S)) ∈ (Γ.restrict S).links :=
+    Interaction.mem_restrict_links.mpr ⟨l, hl, hSl, hS l hl hSl, rfl⟩
+  have he := Interaction.solves_equations_iff.1 h _ hl' _ _
+    (by rw [Interaction.argument_restrict P hSl, ha]; rfl)
+    (by rw [Interaction.argument_restrict P (hS l hl hSl), hb]; rfl)
+  simp only [Term.subst_rename, renameSlots_slot] at he ⊢
+  exact he
+
+/-- A solution of the links of `S` gives one of the restriction to `S`: the variable `x` of
+instance `rank S n` takes the value that it gives the variable `x` of instance `n`. -/
+theorem solvable_restrict_of_solvesOn {σ : Nat → Term Symbol} (h : SolvesOn P Γ S σ) :
+    (Γ.restrict S).Solvable P := by
+  let g : Nat → Nat := fun k => ((positions S Γ.instances.length)[k]?).getD 0
+  have key : ∀ (o : Occurrence) (a : Literal Symbol), S o.inst → Γ.literal P o = some a →
+      (a.arg.rename (slot (rank S o.inst))).subst (fun z => σ (renameSlots g z)) =
+        (a.arg.rename (slot o.inst)).subst σ := by
+    intro o a hS ha
+    have hg : g (rank S o.inst) = o.inst := by
+      simp only [g, getElem?_positions_rank (Interaction.inst_lt_of_literal_eq_some ha) hS,
+        Option.getD_some]
+    rw [Term.subst_rename, Term.subst_rename]
+    simp only [renameSlots_slot, hg]
+  refine ⟨fun z => σ (renameSlots g z),
+    Interaction.solves_equations_iff.2 fun l' hl' s t hs ht => ?_⟩
+  obtain ⟨l, hl, hS₁, hS₂, rfl⟩ := Interaction.mem_restrict_links.1 hl'
+  rw [Interaction.argument_restrict P hS₁] at hs
+  rw [Interaction.argument_restrict P hS₂] at ht
+  obtain ⟨a, ha, rfl⟩ := Option.map_eq_some_iff.1 hs
+  obtain ⟨b, hb, rfl⟩ := Option.map_eq_some_iff.1 ht
+  rw [key _ _ hS₁ ha, key _ _ hS₂ hb]
+  exact h l hl hS₁ _ _ (by rw [Interaction.argument, ha]; rfl)
+    (by rw [Interaction.argument, hb]; rfl)
+
+/-- **The restriction to `S` is solvable exactly when the links of `S` are**, when every link
+that leaves `S` ends in `S`. -/
+theorem restrict_solvable_iff_solvesOn (hS : ∀ l ∈ Γ.links, S l.1.inst → S l.2.inst) :
+    (Γ.restrict S).Solvable P ↔ ∃ σ, SolvesOn P Γ S σ :=
+  ⟨fun ⟨_, h⟩ => ⟨_, solvesOn_of_solves_restrict hS h⟩,
+    fun ⟨_, h⟩ => solvable_restrict_of_solvesOn h⟩
+
+/-- **The restriction to the instances that `v` reaches is connected**: it is the connected
+component of `v`. -/
+theorem connected_restrict_reaches {v : Nat} [DecidablePred (Γ.Reaches v)]
+    (hv : v < Γ.instances.length) : Connected (Γ.restrict (Γ.Reaches v)) := by
+  have hS : Γ.LinkClosed (Γ.Reaches v) := fun _ hl => reaches_link_iff v hl
+  have hpos : 0 < (Γ.restrict (Γ.Reaches v)).instances.length := by
+    rw [Interaction.restrict_length]
+    exact Nat.lt_of_le_of_lt (Nat.zero_le _)
+      (rank_lt_length (S := Γ.Reaches v) hv (Interaction.Reaches.refl v))
+  refine ⟨List.length_pos_iff.1 hpos, fun k hk => ?_⟩
+  obtain ⟨n₀, -, h₀, hr₀⟩ := Interaction.exists_rank_eq_of_lt_restrict hpos
+  obtain ⟨n, -, hn, rfl⟩ := Interaction.exists_rank_eq_of_lt_restrict hk
+  have h := ((h₀.symm.trans hn).restrict hS h₀).2
+  rwa [hr₀] at h
+
+open Classical in
+/-- **A matching is solvable exactly when its connected components are**, the restrictions to
+the instances that each instance reaches. No hypothesis on the ends of the links is needed. -/
+theorem solvable_iff_restrict_reaches :
+    Γ.Solvable P ↔ ∀ n < Γ.instances.length, (Γ.restrict (Γ.Reaches n)).Solvable P :=
+  ⟨fun h _ _ => Interaction.restrict_solvable h,
+    fun h => solvable_of_components fun n hn =>
+      (restrict_solvable_iff_solvesOn fun _ hl => (reaches_link_iff n hl).1).1 (h n hn)⟩
+
+end Components
+
+/-! ## The matching of a set of instances, numbered in the kept list -/
 
 open Classical in
 /-- The instances of `Γ` in `S`, in increasing order. -/
@@ -229,6 +327,55 @@ theorem IsMatching.inst_lt {P : ι → Clause Symbol} {R : Symbol → Prop}
   obtain ⟨a, b, ha, hb, -⟩ := hΓ.partners l hl
   exact ⟨Interaction.inst_lt_of_literal_eq_some ha, Interaction.inst_lt_of_literal_eq_some hb⟩
 
+/-! ## Agreement with the core's restriction -/
+
+/-- The kept instances are the core's positions of `S`. -/
+theorem kept_eq_positions (Γ : TranscendentalSyntax.Interaction ι) (S : Nat → Prop)
+    [DecidablePred S] : kept Γ S = positions S Γ.instances.length := by
+  unfold kept positions
+  congr 1
+  funext m
+  congr
+
+/-- The new number of a kept instance is its rank. -/
+theorem renumber_eq_rank {Γ : TranscendentalSyntax.Interaction ι} {S : Nat → Prop}
+    [DecidablePred S] {m : Nat} (hm : m ∈ kept Γ S) : renumber Γ S m = rank S m := by
+  obtain ⟨hlt, hSm⟩ := mem_kept.mp hm
+  have hr : rank S m < (kept Γ S).length := by
+    rw [kept_eq_positions]
+    exact rank_lt_length hlt hSm
+  have hget : (kept Γ S)[rank S m] = m := by
+    have h := getElem?_positions_rank (S := S) hlt hSm
+    rw [← kept_eq_positions, List.getElem?_eq_getElem hr] at h
+    exact Option.some.inj h
+  have h := renumber_getElem hr
+  rwa [hget] at h
+
+/-- **The matching of a set of instances is the core's restriction to it**, when the ends of the
+links are instances and every link that leaves `S` ends in `S`. Both keep the instances in `S`, in
+their order; the links whose first end is in `S` are then those with both ends in `S`; and the
+place of a kept instance in the kept list is its rank. Without the two hypotheses the operations
+differ: a link from instance `0` to instance `1`, with only `0` in `S`, is kept here with an end
+at no instance and dropped by the core's restriction. -/
+theorem restrict_eq_restrict {Γ : TranscendentalSyntax.Interaction ι} {S : Nat → Prop}
+    [DecidablePred S]
+    (hΓ : ∀ l ∈ Γ.links, l.1.inst < Γ.instances.length ∧ l.2.inst < Γ.instances.length)
+    (hS : ∀ l ∈ Γ.links, S l.1.inst → S l.2.inst) :
+    restrict Γ S = Γ.restrict S := by
+  have hrel : ∀ o : Occurrence, o.inst < Γ.instances.length → S o.inst →
+      o.relabel (renumber Γ S) = o.relabel (rank S) := fun o hlt hSo => by
+    simp only [Occurrence.relabel, renumber_eq_rank (mem_kept.mpr ⟨hlt, hSo⟩)]
+  unfold restrict Interaction.restrict
+  rw [kept_eq_positions Γ S]
+  congr 1
+  refine (List.map_congr_left fun l hl => ?_).trans
+    (congrArg (List.map _) (List.filter_congr fun l hl => ?_))
+  · obtain ⟨hl, h⟩ := List.mem_filter.1 hl
+    have h₁ : S l.1.inst := by simpa using h
+    rw [hrel l.1 (hΓ l hl).1 h₁, hrel l.2 (hΓ l hl).2 (hS l hl h₁)]
+  · simp only [decide_eq_decide]
+    exact ⟨fun h => ⟨h, hS l hl h⟩, And.left⟩
+
 section Restrict
 
 variable {P : ι → Clause Symbol} {Γ : TranscendentalSyntax.Interaction ι} {S : Nat → Prop}
@@ -271,49 +418,23 @@ theorem restrict_solves_of_solvesOn {σ : Nat → Term Symbol} (h : SolvesOn P �
     original_renumber h₂] at he ⊢
   exact he
 
-/-- **The matching of `S` is solvable exactly when the links of `S` are.** -/
-theorem restrict_solvable_iff : (restrict Γ S).Solvable P ↔ ∃ σ, SolvesOn P Γ S σ :=
-  ⟨fun ⟨_, h⟩ => ⟨_, solvesOn_of_restrict hΓ hS h⟩,
-    fun ⟨_, h⟩ => ⟨_, restrict_solves_of_solvesOn hΓ hS h⟩⟩
+/-- **The matching of `S` is solvable exactly when the links of `S` are**: it is the core's
+restriction to `S` (`restrict_eq_restrict`, `restrict_solvable_iff_solvesOn`). -/
+theorem restrict_solvable_iff : (restrict Γ S).Solvable P ↔ ∃ σ, SolvesOn P Γ S σ := by
+  classical
+  rw [restrict_eq_restrict hΓ hS]
+  exact restrict_solvable_iff_solvesOn hS
 
 end Restrict
 
 open Classical in
-/-- **The matching of a set of instances closed under links is a matching.** -/
+/-- **The matching of a set of instances closed under links is a matching**: it is the core's
+restriction to the set (`restrict_eq_restrict`, `IsMatching.restrict`). -/
 theorem isMatching_restrict {P : ι → Clause Symbol} {R : Symbol → Prop}
     {Γ : TranscendentalSyntax.Interaction ι} {S : Nat → Prop} (hΓ : IsMatching P R Γ)
     (hS : ∀ l ∈ Γ.links, S l.1.inst → S l.2.inst) : IsMatching P R (restrict Γ S) := by
-  have hb := fun l (hl : l ∈ Γ.links) => hΓ.inst_lt hl
-  constructor
-  · intro l' hl'
-    obtain ⟨l, hl, hSl, rfl⟩ := mem_restrict_links.mp hl'
-    obtain ⟨h₁, h₂⟩ := kept_of_link hb hS hl hSl
-    obtain ⟨a, b, ha, hb', hR, hc⟩ := hΓ.partners l hl
-    exact ⟨a, b, by rw [literal_restrict h₁, ha], by rw [literal_restrict h₂, hb'], hR, hc⟩
-  · have hends : (restrict Γ S).endpoints =
-        ((Γ.links.filter fun l => decide (S l.1.inst)).flatMap fun l => [l.1, l.2]).map
-          (Occurrence.relabel (renumber Γ S)) := by
-      simp [Interaction.endpoints, restrict, List.flatMap_map, List.map_flatMap]
-    rw [hends]
-    have hsub : ((Γ.links.filter fun l => decide (S l.1.inst)).flatMap fun l => [l.1, l.2]).Sublist
-        Γ.endpoints := (List.filter_sublist).flatMap _
-    refine List.Nodup.map_on ?_ (hΓ.disjoint.sublist hsub)
-    have hmem : ∀ o ∈ (Γ.links.filter fun l => decide (S l.1.inst)).flatMap (fun l => [l.1, l.2]),
-        o.inst ∈ kept Γ S := by
-      intro o ho
-      simp only [List.mem_flatMap, List.mem_filter, decide_eq_true_eq, List.mem_cons,
-        List.not_mem_nil, or_false] at ho
-      obtain ⟨l, ⟨hl, hSl⟩, rfl | rfl⟩ := ho
-      · exact (kept_of_link hb hS hl hSl).1
-      · exact (kept_of_link hb hS hl hSl).2
-    intro o ho o' ho' he
-    have hi := renumber_injective (hmem o ho) (hmem o' ho')
-      (congrArg Occurrence.inst he)
-    have hp := congrArg Occurrence.pos he
-    simp only [Occurrence.relabel_pos] at hp
-    cases o
-    cases o'
-    simp_all
+  rw [restrict_eq_restrict (fun l hl => hΓ.inst_lt hl) hS]
+  exact hΓ.restrict S
 
 /-- Reaching within a set of instances closed under links, renumbered. -/
 theorem reaches_restrict {Γ : TranscendentalSyntax.Interaction ι} {S : Nat → Prop}
@@ -348,33 +469,31 @@ theorem connected_restrict {Γ : TranscendentalSyntax.Interaction ι} {v : Nat}
     have hr := reaches_restrict (fun l hl => reaches_link_iff v hl) (h₀.symm.trans hk') h₀
     rwa [renumber_getElem hpos, renumber_getElem hk] at hr
 
-/-- **A matching is solvable exactly when its connected components are.** -/
+/-- **A matching is solvable exactly when its connected components are**, as matchings of sets of
+instances: they are the core's restrictions (`restrict_eq_restrict`,
+`solvable_iff_restrict_reaches`). -/
 theorem solvable_iff_components {P : ι → Clause Symbol} {Γ : TranscendentalSyntax.Interaction ι}
     (hΓ : ∀ l ∈ Γ.links, l.1.inst < Γ.instances.length ∧ l.2.inst < Γ.instances.length) :
     Γ.Solvable P ↔ ∀ n < Γ.instances.length, (restrict Γ (Γ.Reaches n)).Solvable P := by
-  constructor
-  · rintro ⟨σ, hσ⟩ n _
-    refine (restrict_solvable_iff hΓ (fun l hl => (reaches_link_iff n hl).1)).2
-      ⟨σ, fun l hl _ s t hs ht => ?_⟩
-    exact Interaction.solves_equations_iff.1 hσ l hl s t hs ht
-  · intro h
-    exact solvable_of_components fun n hn =>
-      (restrict_solvable_iff hΓ (fun l hl => (reaches_link_iff n hl).1)).1 (h n hn)
+  classical
+  refine solvable_iff_restrict_reaches.trans (forall₂_congr fun n _ => ?_)
+  rw [restrict_eq_restrict hΓ fun _ hl => (reaches_link_iff n hl).1]
 
 /-- **(H) needs only the connected matchings** (hypothesis (H) of Paper IV (Resources) at main
 1bc4e5e9, Section 7, opening; the first step of Proposition 7.4 "Low cycle rank", RES-074): every
 matching is solvable exactly when every connected matching is, as a matching is solvable exactly
-when its connected components are. -/
+when its connected components, the core's restrictions to the instances that each instance
+reaches, are. -/
 theorem satisfiesH_iff_connected {P : ι → Clause Symbol} {R : Symbol → Prop} :
     SatisfiesH P R ↔
       ∀ Γ : TranscendentalSyntax.Interaction ι, IsMatching P R Γ → Connected Γ → Γ.Solvable P := by
+  classical
   constructor
   · intro h Γ hΓ _
     exact h Γ hΓ
   · intro h Γ hΓ
-    have hb := fun l (hl : l ∈ Γ.links) => hΓ.inst_lt hl
-    exact (solvable_iff_components hb).2 fun n hn =>
-      h _ (isMatching_restrict hΓ fun l hl => (reaches_link_iff n hl).1) (connected_restrict hn)
+    exact solvable_iff_restrict_reaches.2 fun n hn =>
+      h _ (hΓ.restrict _) (connected_restrict_reaches hn)
 
 end Matchings
 end Contraction
