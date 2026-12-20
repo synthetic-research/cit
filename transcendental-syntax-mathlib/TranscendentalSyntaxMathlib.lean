@@ -207,3 +207,4 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformRecords
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CommutativeConfiguration
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.NoStagedContraction
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafPartition
