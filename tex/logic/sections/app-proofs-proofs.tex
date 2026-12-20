@@ -2599,7 +2599,29 @@ Remark~\ref{proofs:rem:bounded-configurations}, and $\foc$ accepts $h
 Finally, a uniform point $c \ne \zs$ is a multiple $c_0 \emptyconf$ with
 $c_0 > 0$, as in (a) $\Rightarrow$ (b), and by~(1) a number $c_0 > 0$
 gives one exactly when $c_0 + \ell(\emptyconf) \in S_\foc$ for every
-literal-free sum $\ell$, as these are multiples of $\emptyconf$. \qed
+literal-free sum $\ell$, as these are multiples of $\emptyconf$.
+
+(4) Fix a variable $y_0$ that does not occur in $E_0$, and interpret $\alpha$
+and $\beta$ by the \tgt\ type $H_0$ whose points are the closure of the
+series $h_s := (\lambda_0 - s) E_0 + s [\sy a^+(y_0), E_0]$ for $0 < s <
+\lambda_0$. The series $[\sy a^-(y')]$, for a variable $y'$, meets $h_s$ in
+$\lambda_0 E_0$, so it is a test of $H_0$. A test $x$ of $H_0$ meets $h_s$
+in a scalar with a positive weight on $E_0$, hence in a multiple of $E_0$,
+which includes $\lfree(x)$; so $\lfree(x)$ is a multiple $l_x E_0$ with
+$l_x \ge 0$. Let $z := [\sy a_1^-(y')]$, with its one literal at the leaf
+$1$, as in~(3). By independent parts it meets $h_s + x + h_{s'} + y$, for
+tests $x$ and $y$ of $H_0$, in $(\lambda_0 - s) E_0 + s E_0 + l_x E_0 +
+(\lambda_0 - s') E_0 + l_y E_0$, as the clauses with literals at the
+leaves $2$ to~$4$ find no partner; this is $(2 \lambda_0 - s' + l_x + l_y)
+E_0$, with $2 \lambda_0 - s' + l_x + l_y \ge \lambda_0$, so it is accepted,
+and $z$ is a test of $D$, as in~(3). With the points $h_s$ and $h_{s'}$
+and the tests $[\sy a^-(y')]$, its literal-free sums are $(2 \lambda_0 - s
+- s') E_0$, which gives every $(2 \lambda_0 - \theta) E_0$ with $0 <
+\theta < 2 \lambda_0$. By~(1), a uniform scalar $c$ has $c + (2 \lambda_0
+- \theta) E_0$ accepted; this scalar has a positive weight on $E_0$, so it
+is a multiple of $E_0$, and so is $c$. Under the hypotheses of~(3), these
+literal-free sums are not multiples of $\emptyconf$, so~(b) fails, and so
+does~(a). \qed
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:ge-sw}.}
 (1) By Remark~\ref{proofs:rem:bounded-configurations}, every
