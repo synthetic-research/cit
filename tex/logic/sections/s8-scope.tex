@@ -343,11 +343,21 @@ any unit-free formula $\Phi$, $\unitp \tm \Phi$ has no uniform point
 For $D^* \tm D$ one design reaches every accepted scalar at the foci that
 isolate a configuration and add along it with a gain from some level
 (Proposition~\ref{proofs:prop:register-design}), and when the accepted
-multiples of that configuration take no interval of values, $\pi$ is the
-only uniform point exactly in the third class
-(Theorem~\ref{proofs:thm:gain}(1)). When they take an interval, a gain
-still decides $D^* \tm D$ at the foci that isolate $\emptyconf$
-(Theorem~\ref{proofs:thm:gain}(2) and~(3)). The literal-free
+multiples of that configuration take no interval of values above some
+level, $\pi$ is the only uniform point exactly in the third class
+(Theorem~\ref{proofs:thm:gain}(1)). Otherwise they include a half-line.
+Then a gain still decides $D^* \tm D$ at the foci that isolate
+$\emptyconf$ (Theorem~\ref{proofs:thm:gain}(2) and~(3)); along a
+configuration other than $\emptyconf$, every uniform point is a multiple
+of it plus wires that keep their term, with a total weight at most $1$ at
+each leaf, and $\pi$ is the only one under~(N4) when the accepted
+multiples of some isolated configuration form a half-line with a gap
+below it, or when the focus rejects $\zs$ and has no scale factor
+(Theorem~\ref{proofs:thm:gain}(4)). At the foci that accept all positive
+multiples of two or more configurations and bounded sets $T_E$ of
+multiples of the others, and nothing else, $\pi$ is the only uniform
+point exactly when the ratios $\varepsilon_E / \tau_E$ have the
+infimum $0$ (Proposition~\ref{proofs:prop:five-conditions}(3)). The literal-free
 sums of $D$ decide which scalars are uniform points
 (Theorem~\ref{proofs:thm:scalar-points}), and at the foci of
 Theorem~\ref{proofs:thm:gain}(2), (N4) alone decides $D^* \tm D$. At $\foc_+$, $D$ is still not nil-free in an interpretation
@@ -370,7 +380,11 @@ open is the following.
   passes through the leaf of $\theta w_1$. The third class alone
   decides at the foci that stack on a gapped shift set and at those of
   Lemma~\ref{proofs:lem:shape}(2) and~(3), among them those of
-  Theorem~\ref{proofs:thm:gain}(1).
+  Theorem~\ref{proofs:thm:gain}(1). Theorem~\ref{proofs:thm:gain}(4)
+  answers it along a configuration with a half-line under its
+  conditions, and Proposition~\ref{proofs:prop:five-conditions}(3)
+  answers it at the foci that accept all positive multiples of two or
+  more configurations and bounded sets of multiples of the others.
 \item At the focus that accepts exactly the scalars $\lambda \emptyconf$
   and $\lambda [\nil]$ for $\lambda \ge 1$, do \tgt\ types characterise
   the proofs of every unit-free formula? It isolates $\emptyconf$ and
@@ -379,7 +393,9 @@ open is the following.
   mix net $\lambda$, only the series of the proof nets are uniform points
   (Theorem~\ref{proofs:thm:every-formula}(1) and~(2)). But its accepted
   multiples of $\emptyconf$ and of $[\nil]$ take intervals of values, so
-  the shape lemma does not apply.
+  the shape lemma does not apply. For $D^* \tm D$ they do: this focus is
+  $\foc_{[1, \infty)}$, where $\pi$ is the only uniform point
+  (Theorem~\ref{proofs:thm:gain}(4)).
 \item At a focus of the third class that accepts only scalars with finite
   weights, isolates $\emptyconf$ and accepts multiples of $\emptyconf$
   that take no interval of values, do \tgt\ types characterise the proofs
