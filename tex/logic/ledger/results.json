@@ -659,6 +659,7 @@
     "proofs:prop:q-plus",
     "proofs:thm:scalar-points",
     "proofs:prop:register-design",
+    "proofs:prop:five-conditions",
     "copying:prop-infinite"
    ],
    "fingerprint": "5a00b7683c758b5e",
@@ -1379,7 +1380,8 @@
     "rem:slack",
     "proofs:prop:open-wire",
     "proofs:cor:third-class",
-    "proofs:thm:d-uniform"
+    "proofs:thm:d-uniform",
+    "proofs:prop:five-conditions"
    ],
    "fingerprint": "cea577fe160a96f0",
    "proof_fingerprint": "923e2ad4e53d7434",
@@ -2933,13 +2935,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3827,
-     "end_line": 3963
+     "line": 3973,
+     "end_line": 4109
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3989,
-     "end_line": 4007
+     "line": 4135,
+     "end_line": 4153
     }
    ],
    "cites": [
@@ -3053,7 +3055,8 @@
     "proofs:prop:pow-atoms",
     "cor:compare",
     "rem:slack",
-    "proofs:cor:third-class"
+    "proofs:cor:third-class",
+    "proofs:prop:five-conditions"
    ],
    "fingerprint": "f8225ea0c0fc691f",
    "proof_fingerprint": "0c8775658e23037c",
@@ -3090,7 +3093,8 @@
     "proofs:prop:nil-carrying",
     "proofs:thm:scalar-points",
     "proofs:prop:ge-sw",
-    "proofs:thm:gain"
+    "proofs:thm:gain",
+    "proofs:prop:five-conditions"
    ],
    "fingerprint": "52f2c36e0f2d113f",
    "proof_fingerprint": "c70dfbff7cbd9c7f",
@@ -3131,7 +3135,8 @@
     "proofs:lem:reach",
     "proofs:prop:products",
     "proofs:thm:scalar-points",
-    "proofs:prop:register-design"
+    "proofs:prop:register-design",
+    "proofs:prop:five-conditions"
    ],
    "fingerprint": "a95f4a6b0fc29ce8",
    "proof_fingerprint": "4da9a51d53d07524",
@@ -3390,7 +3395,8 @@
    "cited_by": [
     "proofs:thm:heavy-loops",
     "proofs:cor:third-class",
-    "proofs:prop:ge-sw"
+    "proofs:prop:ge-sw",
+    "proofs:prop:five-conditions"
    ],
    "fingerprint": "06a7dd2056654685",
    "proof_fingerprint": "a9ad47b9b8ce4c47",
@@ -3567,6 +3573,7 @@
     "proofs:prop:q-plus",
     "proofs:thm:scalar-points",
     "proofs:prop:register-design",
+    "proofs:prop:five-conditions",
     "proofs:lem:registers",
     "proofs:lem:shape",
     "lem:caps",
@@ -3771,7 +3778,8 @@
     "proofs:thm:weight-foci",
     "proofs:prop:free-bases",
     "proofs:thm:plain-free",
-    "proofs:cor:third-class"
+    "proofs:cor:third-class",
+    "proofs:prop:five-conditions"
    ],
    "fingerprint": "069e7fa52282ac72",
    "proof_fingerprint": "464d008008f4d7cd",
@@ -4498,7 +4506,8 @@
    ],
    "cited_by": [
     "proofs:prop:ge-sw",
-    "proofs:thm:gain"
+    "proofs:thm:gain",
+    "proofs:prop:five-conditions"
    ],
    "fingerprint": "5335caa3d878c3f0",
    "proof_fingerprint": "1fb87835b75e655e",
@@ -4536,7 +4545,9 @@
     "proofs:prop:products"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:prop:five-conditions"
+   ],
    "fingerprint": "c03bf20c50d5f838",
    "proof_fingerprint": "568707e6e2f8decc",
    "statement": "Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item Let $\\foc$ accept only scalars with finite weights, accept $\\lambda\n  \\emptyconf$ for every $\\lambda \\ge r$, and have $M_E < \\infty$ for every\n  configuration $E \\ne \\emptyconf$ without literals. Then $r \\emptyconf$\n  is a uniform point of $D^* \\tm D$.\n\\item At $\\foc_\\ge$, $r \\emptyconf$ is a uniform point of $D^* \\tm D$\n  exactly when $r \\ge 1$. At $\\foc_{\\mathrm{sw}}$, $r [\\nil]$ is one for\n  every $r \\ge 1$.\n\\item $\\foc_\\ge$ and $\\foc_{\\mathrm{sw}}$ lie in the third class and meet\n  \\textup{(N1)} to \\textup{(N3)} of\n  Corollary~\\ref{proofs:cor:third-class}.\n\\end{enumerate}",
@@ -4622,15 +4633,56 @@
    "checks": []
   },
   {
+   "id": "LOG-200",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.50",
+   "title": "Five conditions",
+   "label": "proofs:prop:five-conditions",
+   "file": "sections/s5-proofs.tex",
+   "line": 2555,
+   "end_line": 2564,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2876,
+     "end_line": 3020
+    }
+   ],
+   "cites": [
+    "proofs:prop:wire",
+    "lem:stars",
+    "interfaces:lem-scalars",
+    "proofs:prop:ge-sw",
+    "prop:classes",
+    "proofs:prop:products",
+    "proofs:thm:scalar-points",
+    "proofs:rem:bounded-configurations",
+    "thm:collapse",
+    "proofs:lem:shifted"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "7d67f322127550f2",
+   "proof_fingerprint": "308a6aaab7d9e929",
+   "statement": "Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item At $\\foc_{\\sy e}$ and at $\\foc_{\\sy e\\sy e'}$, \\textup{(N1)}\n  to~\\textup{(N4)} hold, and $\\zs$ is a uniform point of $D^* \\tm D$.\n\\item At $\\foc_{\\sy e/2}$, \\textup{(N1)} to~\\textup{(N5)} hold, and\n  $\\theta w_1 + w_2 + w_3 + w_4$ is a uniform point of $D^* \\tm D$ for $0\n  < \\theta \\le \\frac12$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "LOG-197",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.50",
+   "number": "5.51",
    "title": "Registers",
    "label": "proofs:lem:registers",
    "file": "sections/s5-proofs.tex",
-   "line": 2690,
-   "end_line": 2705,
+   "line": 2753,
+   "end_line": 2768,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4639,8 +4691,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2888,
-     "end_line": 3248
+     "line": 3034,
+     "end_line": 3394
     }
    ],
    "cites": [
@@ -4662,12 +4714,12 @@
    "id": "LOG-196",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.51",
+   "number": "5.52",
    "title": "Shapes",
    "label": "proofs:lem:shape",
    "file": "sections/s5-proofs.tex",
-   "line": 2738,
-   "end_line": 2754,
+   "line": 2801,
+   "end_line": 2817,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4676,8 +4728,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3250,
-     "end_line": 3544
+     "line": 3396,
+     "end_line": 3690
     }
    ],
    "cites": [
@@ -4704,12 +4756,12 @@
    "id": "LOG-194",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.52",
+   "number": "5.53",
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 2788,
-   "end_line": 2812,
+   "line": 2851,
+   "end_line": 2875,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4718,8 +4770,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3546,
-     "end_line": 3587
+     "line": 3692,
+     "end_line": 3733
     }
    ],
    "cites": [
@@ -4746,12 +4798,12 @@
    "id": "LOG-195",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.53",
+   "number": "5.54",
    "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 2822,
-   "end_line": 2847,
+   "line": 2885,
+   "end_line": 2910,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4760,8 +4812,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3589,
-     "end_line": 3648
+     "line": 3735,
+     "end_line": 3794
     }
    ],
    "cites": [
@@ -4784,12 +4836,12 @@
    "id": "LOG-198",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.54",
+   "number": "5.55",
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 2868,
-   "end_line": 2888,
+   "line": 2931,
+   "end_line": 2951,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4798,8 +4850,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3650,
-     "end_line": 3682
+     "line": 3796,
+     "end_line": 3828
     }
    ],
    "cites": [
@@ -4816,12 +4868,12 @@
    "id": "LOG-070",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.55",
+   "number": "5.56",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 2957,
-   "end_line": 2967,
+   "line": 3020,
+   "end_line": 3030,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4830,8 +4882,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3686,
-     "end_line": 3728
+     "line": 3832,
+     "end_line": 3874
     }
    ],
    "cites": [
@@ -4853,12 +4905,12 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.56",
+   "number": "5.57",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 3002,
-   "end_line": 3016,
+   "line": 3065,
+   "end_line": 3079,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4867,8 +4919,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3730,
-     "end_line": 3751
+     "line": 3876,
+     "end_line": 3897
     }
    ],
    "cites": [
@@ -4888,12 +4940,12 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.57",
+   "number": "5.58",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3037,
-   "end_line": 3044,
+   "line": 3100,
+   "end_line": 3107,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4902,8 +4954,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3753,
-     "end_line": 3771
+     "line": 3899,
+     "end_line": 3917
     }
    ],
    "cites": [
@@ -4925,12 +4977,12 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.58",
+   "number": "5.59",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3052,
-   "end_line": 3059,
+   "line": 3115,
+   "end_line": 3122,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4939,8 +4991,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3773,
-     "end_line": 3825
+     "line": 3919,
+     "end_line": 3971
     }
    ],
    "cites": [
@@ -4961,12 +5013,12 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.59",
+   "number": "5.60",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 3146,
-   "end_line": 3158,
+   "line": 3209,
+   "end_line": 3221,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -4975,8 +5027,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3965,
-     "end_line": 3987
+     "line": 4111,
+     "end_line": 4133
     }
    ],
    "cites": [
@@ -6722,8 +6774,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 539,
-   "end_line": 567,
+   "line": 545,
+   "end_line": 573,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -6763,8 +6815,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 582,
-   "end_line": 604,
+   "line": 588,
+   "end_line": 610,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",

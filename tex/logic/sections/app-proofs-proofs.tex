@@ -2873,6 +2873,152 @@ $S_\foc$, so $c$ is an integer, and then $\frac12 + c$ is not in
 $S_\foc$. So $\foc_{\mathrm{ex}}$ absorbs only $\zs$, and (1) applies.
 \qed
 
+\paragraph{Proof of Proposition~\ref{proofs:prop:five-conditions}.}
+Let $\foc$ be one of the three foci, and $s_1$ its only accepted scalar
+with a weight above $\frac12$ on $[\sy e]$: $s_1 = [\sy e]$ at $\foc_{\sy
+e}$ and $\foc_{\sy e/2}$, and $s_1 = [\sy e] + [\sy e']$ at $\foc_{\sy
+e\sy e'}$. Write $s_1 = [\sy e] + s'_1$.
+
+\emph{(N2).} The focus accepts $\lambda \emptyconf$ for arbitrarily large
+$\lambda$, so it is not bounded. If it absorbs $c$, it accepts $s_1 + c$,
+whose weight on $[\sy e]$ is above $\frac12$; so $s_1 + c = s_1$, and $c =
+\zs$. So $\foc$ lies in the third class, and it is not absorbing.
+
+\emph{(N1).} For $0 < l, m < \frac12$ and $c \in \{c_0, c_1\}$, let
+\begin{leftdisplay}
+x^{l,m}_{\sy e} &:= l\,[\sy a_1^+(y)] + m\,[\sy a_2^-(y), \sy e] + (1
+  - lm) [\sy e] + s'_1,\\
+x^{l,m}_{\sy e, c} &:= l\,[\sy a_1^+(c)] + m\,[\sy a_2^-(c), \sy e] + (1
+  - lm) [\sy e] + s'_1,\\
+x_{\sy e, *} &:= \tfrac12 \bigl([\sy a_1^+(c_0)] + [\sy a_1^+(c_1)] +
+  [\sy a_2^-(c_0), \sy e] + [\sy a_2^-(c_1), \sy e]\bigr) + \tfrac12 [\sy
+  e] + s'_1.
+\end{leftdisplay}
+As in the proof of Proposition~\ref{proofs:prop:wire}(1), by
+Lemmas~\ref{lem:stars} and~\ref{interfaces:lem-scalars}, a point $r$ of
+$R_w$ meets $x^{l,m}_{\sy e}$ in
+\begin{leftdisplay}
+&s'_1 + (1 - lm) [\sy e] + \textstyle\sum_E r(E) \, l^{i_E} m^{j_E} \,
+  [P_E, \sy e^{j_E}],
+\end{leftdisplay}
+where $i_E$ and $j_E$ count the literals of the clause $E$ on $\sy a_1$
+and on $\sy a_2$, and $[P_E, \sy e^{j_E}]$ is the configuration of its
+plain terms with $j_E$ copies of $\sy e$ added; and the wire meets each of
+the three kinds of tests in $s_1$, which $\foc$ accepts. Let $r$ satisfy
+$\cl\eqto{w}$, so that it meets these tests in accepted scalars. Its
+outcome on $x^{l,m}_{\sy e}$ has a weight at least $1 - lm > \frac12$ on
+$[\sy e]$, so it is $s_1$, and the sum over $E$ is $lm [\sy e]$. The
+configuration $[P_E, \sy e^{j_E}]$ is $[\sy e]$ exactly when $j_E = 1$
+and $E$ has no plain term, or $j_E = 0$ and the plain terms of $E$ are one
+$\sy e$; as the weights are positive, $r$ has no other clause. Let $C_i$
+and $C'_i$ be the total weights of the clauses of these two kinds with
+$i_E = i$. Then $\sum_i C_i l^i m + \sum_i C'_i l^i = lm$ for $0 < l, m <
+\frac12$. For a fixed $m$ both sides are power series in $l$ with
+nonnegative coefficients, so $C_i m + C'_i$ is $m$ for $i = 1$ and $0$
+otherwise, for every such $m$: $C_1 = 1$, and the other $C_i$ and all
+$C'_i$ are $0$. So $r = \sum_E r(E) \, [\sy a_1^-(s_E), \sy a_2^+(t_E)]$,
+with the total weight $1$. The test $x^{l,m}_{\sy e, c}$ meets $r$ in
+$s'_1 + (1 - lm + lm \mu_c) [\sy e]$, where $\mu_c$ is the total weight of
+the clauses whose two arguments unify with $c$ at once; the weight on
+$[\sy e]$ is above $\frac12$, so this is $s_1$, and $\mu_c = 1$. So each
+$s_E$ and each $t_E$ unifies with $c_0 = \nil$ and with $c_1 = (\nil,
+\nil)$, and is a variable. Then $x_{\sy e, *}$ meets $r$ in $s'_1 +
+(\frac12 + \sum_E r(E) \, k_E) [\sy e]$, where $k_E = \frac12$ if $s_E =
+t_E$, from two solvable cappings, and $k_E = 1$ otherwise, from four. The
+weight on $[\sy e]$ is at least $1$, so the outcome is $s_1$, and $s_E =
+t_E$ for every $E$. So $r = w$, and the wire is closed.
+
+\emph{(N3) and two literal-free sums.} Let $H_1$ be the \tgt\ type whose
+points are the closure of the series $h_t := (1 - t) \emptyconf + t [\sy
+a^+(y)]$ for $0 < t \le 1$, as in the proof of
+Proposition~\ref{proofs:prop:ge-sw}(2). The series $[\sy a^-(z)]$ meets
+each $h_t$ in $\emptyconf$, which $\foc$ accepts, so it is a test. A test
+$x$ of $H_1$ meets $h_t$ with $t < 1$ in a scalar with a positive weight
+on $\emptyconf$, which $\foc$ accepts only if it is a multiple of
+$\emptyconf$; so $\lfree(x) = l \emptyconf$ with $0 \le l < \infty$. As
+in that proof, $z_1 := [\sy a_1^-(z)] + [\sy a_3^-(z)]$ meets a sum of two
+generators $h_t$ and $h_{t'}$ and two tests $x$ and $y$, relabelled to the
+leaves of $D$, in $(2 + l + l') \emptyconf$, where $\lfree(y) = l'
+\emptyconf$, which $\foc$ accepts; so $z_1$ is a test of $D(H_1, H_1)$,
+which is not degenerate. As $\foc$ is not absorbing, it rejects
+$s_\infty$ (Proposition~\ref{prop:classes}(1)), and
+Proposition~\ref{proofs:prop:products}(1) gives~(N3). With $x = y = [\sy
+a^-(z)]$, the literal-free sum is $(2 - t - t') \emptyconf$: it is
+$\emptyconf$ for $t = t' = \frac12$, and $\zs$ for $t = t' = 1$.
+
+\emph{(N4) and~(N5).} The focus isolates $[\nil]$ and accepts $\lambda
+[\nil]$ for every $\lambda \ge 1$. By
+Theorem~\ref{proofs:thm:scalar-points}(4), a scalar $c$ that is a
+uniform point of $D^* \tm D$ is a multiple of $[\nil]$, and by part~(1)
+of that theorem $\foc$ accepts $c + \emptyconf$, which forces $c = \zs$.
+This is~(N4). At $\foc_{\sy e/2}$, which rejects $\zs$, the literal-free
+sum $\zs$ and Theorem~\ref{proofs:thm:scalar-points}(1) give~(N5).
+
+\emph{The uniform point $\zs$.} At $\foc_{\sy e}$ and $\foc_{\sy e\sy
+e'}$, let $\ell$ be the literal-free sum of a test $z$ of $D$, points $u$
+and $v$ of $A$ and $B$, and tests $x$ and $y$ of $A$ and $B$. By
+rule~(X1), each clause without literals of these series forms an
+interaction alone, so $\ell$ lies below the accepted outcome $z \circ (u
++ x + v + y)$, coefficient by coefficient. By
+Remark~\ref{proofs:rem:bounded-configurations}, $\ell$ vanishes on $[\sy
+e]$ and on $[\sy e']$, where $M_{[\sy e]} = M_{[\sy e']} = 1$. The other
+accepted scalars are multiples of $\emptyconf$ or of $[\nil]$, so $\ell
+= \lambda \emptyconf$ or $\ell = \lambda [\nil]$ with $\lambda \ge 0$, and
+$\foc$ accepts $\ell$. By Theorem~\ref{proofs:thm:scalar-points}(1),
+$\zs$ is a uniform point. This proves~(1).
+
+\emph{A uniform point at $\foc_{\sy e/2}$.} Let $0 < \theta \le \frac12$
+and $\sigma_\theta := \theta w_1 + w_2 + w_3 + w_4$. The focus absorbs
+only $\zs$ and accepts $\emptyconf$, so by Theorem~\ref{thm:collapse}(1)
+$\sigma_\theta$ is a point of $D^* \tm D$ in every interpretation in which
+an atom is degenerate or lossless. Let both atoms be lossy and not
+degenerate, and let $f \colon A \to A$ be a lossy map. For a point $u'$
+and a test $x'$ of $A$, the accepted scalars $x' \circ f^n \circ u'$
+carry $n$ times $\lfree(f)$, as in the proof of
+Theorem~\ref{thm:collapse}(2), and no accepted scalar has a weight above
+$1$ on $[\sy e]$; so $\lfree(f)$ vanishes on $[\sy e]$, and has a positive
+weight on some configuration $E_1 \ne [\sy e]$.
+
+Let $z$ be a test of $D$, and $g = u + x + v + y$ a sum of points $u$ and
+$v$ of $A$ and $B$ and tests $x$ and $y$ of $A$ and $B$, relabelled to the
+leaves of $D$. By rule~(X1), with one index for each clause of $z$, $u$,
+$x$, $v$ and $y$, the accepted outcome $o := z \circ g$ is the sum of
+$\frac{w(\Gamma)}{|\Aut \Gamma|} \res(\Gamma)$ over the classes $[\Gamma]$
+of accepted interactions. Let $\Gamma$ have the residual $[\sy e]$ and a
+positive weight. By Remark~\ref{proofs:rem:bounded-configurations}, the
+clauses without literals give no weight on $[\sy e]$, so $\Gamma$ is not
+one instance of such a clause; as $\Gamma$ is connected, each of its
+instances is an instance of a clause with literals. Suppose that $\Gamma$
+has no instance of a clause of $u$. Then $\Gamma$ is
+also an accepted interaction of the clauses of $z$, $f \circ u$, $x$, $v$
+and $y$, with the same weight, and $f \circ u$ is a point of $A$ whose
+clauses without literals include those of $f$. So the outcome $z \circ
+(f \circ u + x + v + y)$, which $\foc$ accepts, has positive weights on
+$[\sy e]$ and on $E_1$; but every scalar that $\foc_{\sy e/2}$ accepts is
+a multiple of one configuration. So $\Gamma$ has an instance of a clause
+of $u$ with literals.
+
+By Lemma~\ref{lem:stars}, each literal of a clause of $u$ is capped by its
+own instance of $\theta w_1$, which moves it to the other side with the
+factor $\theta$, and the other wires move the clauses of $x$, $v$ and $y$
+with the factor $1$; so, read on the leaves of $D$, $\sigma_\theta \circ g
+= u_\theta + x + v + y$, where $u_\theta$ is $u$ with the weight of each
+clause multiplied by $\theta$ once for each of its literals. The clauses
+of $z$, $u_\theta$, $x$, $v$ and $y$ have the same accepted interactions,
+and $\Gamma$ has the weight $\theta^{k(\Gamma)} w(\Gamma)$, where
+$k(\Gamma)$ counts the literals of the instances of clauses of $u$ in
+$\Gamma$. As $0 < \theta \le 1$, $o_\theta := z \circ (\sigma_\theta
+\circ g)$ lies below $o$, coefficient by coefficient, and has a positive
+weight on the same configurations. If $o$ is a multiple of $\emptyconf$
+or of $[\nil]$, or $\lambda [\sy e]$ with $\lambda \le \frac12$, then
+$\foc$ accepts $o_\theta$. If $o = [\sy e]$, its weight $1$ on $[\sy e]$
+comes from interactions with $k(\Gamma) \ge 1$, so $o_\theta = \lambda
+[\sy e]$ with $0 < \lambda \le \theta \le \frac12$, which $\foc$ accepts.
+So $\sigma_\theta$ sends each sum $g$ to a point of $D$, and by transfer,
+as in the proof of Lemma~\ref{proofs:lem:shifted}, it is a map $D \to
+D$, that is, a point of $D^* \tm D$. With~(N1) to~(N5) above, this
+proves~(2). \qed
+
 \subsubsection{The proofs of Section~\ref{sec:every-formula}}\label{proofs:app-every-formula}
 
 Fix a unit-free formula $G$ and an interpretation by \tgt\ types. As in
