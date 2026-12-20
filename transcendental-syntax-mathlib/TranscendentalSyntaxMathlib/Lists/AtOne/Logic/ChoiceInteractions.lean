@@ -24,7 +24,8 @@ every choice, and is the graph of an accepted interaction, which exists and is a
   leaves and signs when they move (`literal_moveOccurrence`), so the links join complementary
   literals; no occurrence is in two links; each equation binds the variable of a literal of a
   main clause, which occurs once, so the interaction is solvable (the core's
-  `Interaction.solvable_of_freshEnds`); every literal at a leaf is the moved end of the link of
+  `Interaction.solvable_of_freshEnds`, as fresh arguments are the core's fresh literal arguments,
+  `FreshArguments.freshLiterals`); every literal at a leaf is the moved end of the link of
   `Γ` at that leaf of the clause it replaces, so it is linked; and it is connected, as `Γ` is.
 * **Every choice is accepted, and `∏_J ω_J = 1`** (`acceptedChoice_of_fresh`,
   `prod_partWeight_of_fresh`): with fresh arguments and an accepted interaction with a main
@@ -37,7 +38,7 @@ Package declarations used: `Choice`, `choiceIndex`, `choiceIndex_injective`, `le
 `literalAt`, `literalAt_eq_true`, `countAt`, `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`,
 `exists_leafLink`, `LeafLink.eq_point`, `literal_of_label_none`, `link_literals` (from
 `LeafLinks`); `literalSymbol`, `literalSymbol_eq_some`, `Configuration.FreshArguments`,
-`FreshArguments.var`, `FreshArguments.absent` (from `LeafPartition`);
+`FreshArguments.var`, `FreshArguments.freshLiterals` (from `LeafPartition`);
 `Configuration.literalCount_eq_countAt_out`, `Series.single_apply_ne_zero_iff`. Core
 declarations used: `Interaction.movePositions`, `Interaction.moveOccurrence`,
 `Interaction.moveOccurrence_of_some`, `Interaction.moveOccurrence_inst`,
@@ -386,7 +387,7 @@ theorem accepted_choiceInteraction (hD : ChoiceHypotheses ρ τ R s C)
       rw [choiceInteraction_links] at hl'
       obtain ⟨l, hl, rfl⟩ := List.mem_map.1 hl'
       simpa using link_sides hD hΓ h1 hl
-    · rintro n ⟨p, hp⟩ i hi q a hq
+    · rintro n ⟨p, hp⟩ i hi
       have hi' : i = Sum.inr p := by
         rw [choiceInteraction_instances, List.getElem?_map, hp] at hi
         exact (Option.some.inj hi).symm
@@ -394,19 +395,8 @@ theorem accepted_choiceInteraction (hD : ChoiceHypotheses ρ τ R s C)
       obtain ⟨j, E, hE⟩ := p
       have hE' := hE
       rw [hD.single] at hE'
-      have hEC : E = C j := (Series.single_apply_ne_zero_iff one_ne_zero).1 hE'
-      have hq' : (Configuration.out (C j))[q]? = some (Item.literal a) := by
-        rw [← hEC]
-        exact hq
-      obtain ⟨w, hw⟩ := Contraction.FreshArguments.var (hfresh j) hq'
-      refine ⟨w, hw, fun q' b hb hne => ?_⟩
-      have hb' : (Configuration.out (C j))[q']? = some (Item.literal b) := by
-        rw [← hEC]
-        exact hb
-      obtain ⟨w', hw', hab⟩ := Contraction.FreshArguments.absent (hfresh j) hq' hb' hne
-      rw [hw] at hw'
-      cases hw'
-      exact hab
+      obtain rfl : E = C j := (Series.single_apply_ne_zero_iff one_ne_zero).1 hE'
+      exact Contraction.FreshArguments.freshLiterals (hfresh j)
   · -- every literal at a leaf is linked
     intro o x hx hxR
     rw [choiceInteraction_endpoints]

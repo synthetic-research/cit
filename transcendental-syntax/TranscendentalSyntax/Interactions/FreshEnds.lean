@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Interactions.FreshLiterals
 import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Terms.Unification.FreshVariables
@@ -6,19 +7,20 @@ import TranscendentalSyntax.Terms.Unification.FreshVariables
 # Links that each bind a fresh variable
 
 An interaction is solvable when a set `S` of its instances meets every link at exactly one end,
-and in the clause of each instance of `S` every literal has a variable as its argument, which
-occurs in the argument of no other literal of that clause (`solvable_of_freshEnds`). Turn each
-link so that its second end is in `S` (`orient`): its equation then binds the variable of that
-end, renamed by its instance, which occurs in no first side, as those are at instances outside
-`S`, and in no other second side, as no occurrence is in two links. The equations are then
-solvable by `FiniteUnification.solves_append_fresh`.
+and the clause of each instance of `S` has fresh literal arguments (`Clause.FreshLiterals`): every
+literal has a variable as its argument, which occurs in the argument of no other literal of that
+clause (`solvable_of_freshEnds`). Turn each link so that its second end is in `S` (`orient`): its
+equation then binds the variable of that end, renamed by its instance, which occurs in no first
+side, as those are at instances outside `S`, and in no other second side, as no occurrence is in
+two links. The equations are then solvable by `FiniteUnification.solves_append_fresh`.
 
 This is the step "each of its equations binds a variable of a block test that occurs once, so it is
 complete and solvable" of step (c) of the proof of Theorem 5.7(3) (LOG-052) in Paper III (Logic)
 at main 1bc4e5e9, which the proof of the theorem "Tight types at F_rec" (LOG-154), being placed
 in Paper III Section 5.6, follows. No source states it separately.
 
-Declarations used: `FiniteUnification.solves_append_fresh`, `Interaction.equations`,
+Declarations used: `Clause.FreshLiterals` (from `FreshLiterals`),
+`FiniteUnification.solves_append_fresh`, `Interaction.equations`,
 `Interaction.mem_equations`, `Interaction.argument`, `Interaction.argument_eq_some`,
 `Interaction.literal_eq_some`, `Interaction.item_eq_some`, `Interaction.link_eq_of_mem`,
 `Term.absent_subst_var`, `slot`, `slot_inj`.
@@ -46,9 +48,7 @@ theorem argument_orient (S : Nat → Prop) [DecidablePred S] (P : ι → Clause 
 
 /-- The argument of a literal of a clause of `S` is a variable, renamed by its instance. -/
 private theorem argument_var {P : ι → Clause Symbol} {δ : Interaction ι} {S : Nat → Prop}
-    (hfresh : ∀ n, S n → ∀ i, δ.instances[n]? = some i → ∀ (q : Nat) (a : Literal Symbol),
-      (P i)[q]? = some (.literal a) → ∃ x, a.arg = .var x ∧
-        ∀ (q' : Nat) (b : Literal Symbol), (P i)[q']? = some (.literal b) → q' ≠ q → Term.Absent x b.arg)
+    (hfresh : ∀ n, S n → ∀ i, δ.instances[n]? = some i → (P i).FreshLiterals)
     {o : Occurrence} (ho : S o.inst) {t : Term Symbol} (ht : δ.argument P o = some t) :
     ∃ (i : ι) (a : Literal Symbol) (x : Nat), δ.instances[o.inst]? = some i ∧
       (P i)[o.pos]? = some (.literal a) ∧ a.arg = .var x ∧ t = .var (slot o.inst x) ∧
@@ -63,15 +63,12 @@ private theorem argument_var {P : ι → Clause Symbol} {δ : Interaction ι} {S
 
 /-- **Links that each bind a fresh variable give a solvable interaction.** Let no occurrence be in
 two links, let every link have exactly one end at an instance of `S`, and let the clause of each
-instance of `S` have a variable as the argument of each literal, which occurs in the argument of
-no other literal of it. Then the interaction is solvable. -/
+instance of `S` have fresh literal arguments: a variable as the argument of each literal, which
+occurs in the argument of no other literal of it. Then the interaction is solvable. -/
 theorem solvable_of_freshEnds {P : ι → Clause Symbol} {δ : Interaction ι} (S : Nat → Prop)
     (hnd : δ.endpoints.Nodup)
     (hS : ∀ l ∈ δ.links, (S l.1.inst ∧ ¬ S l.2.inst) ∨ (S l.2.inst ∧ ¬ S l.1.inst))
-    (hfresh : ∀ n, S n → ∀ i, δ.instances[n]? = some i → ∀ (q : Nat) (a : Literal Symbol),
-      (P i)[q]? = some (.literal a) → ∃ x, a.arg = .var x ∧
-        ∀ (q' : Nat) (b : Literal Symbol), (P i)[q']? = some (.literal b) → q' ≠ q →
-          Term.Absent x b.arg) :
+    (hfresh : ∀ n, S n → ∀ i, δ.instances[n]? = some i → (P i).FreshLiterals) :
     δ.Solvable P := by
   classical
   let f : Link → Link := fun l => if S l.1.inst then (l.2, l.1) else l

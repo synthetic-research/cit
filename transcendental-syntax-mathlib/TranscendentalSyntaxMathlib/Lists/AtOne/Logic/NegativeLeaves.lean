@@ -82,7 +82,7 @@ Package declarations used: `countAt_signedShape`, `literalCount_kindMain_of_ne`,
 `Interaction.mem_equations_capped`, `Interaction.mem_resolvent_capped`,
 `Interaction.exists_linked_literal` (from `Caps`); `Interaction.Linked.eq_of_linked`,
 `Interaction.Linked.symm`, `Interaction.unifier_principal`, `Interaction.solvable_iff_unifier`,
-`Interaction.literal_eq_some`, `Interaction.item_eq_some`, `Term.Absent`, `Sign.flip_ne`,
+`Interaction.literal_eq_some`, `Interaction.item_eq_some`, `Clause.FreshLiterals`, `Sign.flip_ne`,
 `Sign.flip_flip`.
 -/
 
@@ -413,9 +413,7 @@ theorem exists_negativeLeaf_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F
     refine ⟨_, hcapEq q a hq, ?_, rfl⟩
     rw [(hleaf q a hq).2.2]
     exact (Sign.flip_ne _).symm
-  have hfresh : ∀ (q : ℕ) (a : Literal Sym), (P e)[q]? = some (.literal a) →
-      ∃ x, a.arg = .var x ∧ ∀ (q' : ℕ) (b : Literal Sym), (P e)[q']? = some (.literal b) →
-        q' ≠ q → Term.Absent x b.arg := by
+  have hfresh : (P e).FreshLiterals := by
     intro q a hq
     rw [hPe] at hq
     obtain ⟨⟨z, hz⟩, hdiff⟩ := hargs E hE q a hq (hpos _ (hleaf q a hq).1)
