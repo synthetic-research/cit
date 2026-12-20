@@ -20,6 +20,12 @@ clauses of `u` with the set of leaves `J`, as these clauses have one literal at 
 instances have two literals at `j'`, which can be linked only to the one literal of the shape at
 `j'`. This contradiction proves (e)."
 
+One phrase of the quoted proof is corrected here: in the residual, only the variables of the
+literals of `E` receive `c_0`; a variable that occurs only in plain terms stays a variable. For a
+literal with the sign `+` and argument `x` and a plain term `(x, y)`, with `y` nowhere else, the
+cap gives `(nil, y)` up to renaming. The residual is record-free all the same, by principality of
+the unifier (`exists_negativeLeaf_countPoint`), without making every variable ground.
+
 The leaves `α` are those with the sign `+` (`s a = .pos`) and the leaves `α*` those with the sign
 `-`. As in `LeafArguments`, `c_0 = nil` is the symbol `n` of the shifts `[nil]` (`n ≠ m`).
 
