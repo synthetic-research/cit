@@ -3233,8 +3233,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3772,
-     "end_line": 3795
+     "line": 3771,
+     "end_line": 3794
     }
    ],
    "cites": [
@@ -4370,7 +4370,7 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 3390,
-     "end_line": 3441
+     "end_line": 3440
     }
    ],
    "cites": [
@@ -4382,12 +4382,12 @@
     "frag:thm-halving-machines"
    ],
    "fingerprint": "1d2d7f83d6665ec7",
-   "proof_fingerprint": "c21cc799ed8eebf1",
+   "proof_fingerprint": "3ddda7a6052f69de",
    "statement": "Let $P$ be a doubling machine of depth $r$, $z = z_1 \\cdots z_\\ell$ a word\nwith a letter other than $S$, and $k \\in \\mathbb{N}^n$ with $T_z(k) = k$;\nlet $k^0, \\dots, k^\\ell$ be the run of $z$ from $k$.\n\\begin{enumerate}\n\\item The vectors $T_{z^i}(0)$ are bounded, and $k^*(z) \\le k$, entry by\n  entry. If a closed walk of $\\Delta(P)$ follows $z$ and its step at each\n  letter $z_i$ is open at $k^{i-1}$, then its step at each letter $z_i$ is\n  also open at the vector before $z_i$ in the run of $z$ from $k^*(z)$.\n\\item If such a walk has a step of positive surplus in the run of $z$ from\n  $k$, the matching of $z$ closed into a cycle is not solvable.\n\\end{enumerate}",
    "checks": []
   },
   {
-   "id": "RES-160",
+   "id": "RES-230",
    "kind": "theorem",
    "name": "Theorem",
    "number": "7.44",
@@ -4404,8 +4404,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3443,
-     "end_line": 3535
+     "line": 3442,
+     "end_line": 3534
     }
    ],
    "cites": [
@@ -4422,7 +4422,7 @@
    "checks": []
   },
   {
-   "id": "RES-161",
+   "id": "RES-231",
    "kind": "theorem",
    "name": "Theorem",
    "number": "7.45",
@@ -4439,8 +4439,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3706,
-     "end_line": 3770
+     "line": 3705,
+     "end_line": 3769
     }
    ],
    "cites": [
@@ -4478,23 +4478,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3801,
-     "end_line": 3836
+     "line": 3800,
+     "end_line": 3835
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3838,
-     "end_line": 3857
+     "line": 3837,
+     "end_line": 3856
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3859,
-     "end_line": 3897
+     "line": 3858,
+     "end_line": 3896
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3899,
-     "end_line": 3927
+     "line": 3898,
+     "end_line": 3926
     }
    ],
    "cites": [
@@ -5895,8 +5895,8 @@
    "title": "Greedy records",
    "label": "frag:lem-greedy-records",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3557,
-   "end_line": 3563,
+   "line": 3556,
+   "end_line": 3562,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -5905,8 +5905,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3566,
-     "end_line": 3580
+     "line": 3565,
+     "end_line": 3579
     }
    ],
    "cites": [
@@ -5929,8 +5929,8 @@
    "title": "Monotone runs",
    "label": "frag:lem-monotone-runs",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3582,
-   "end_line": 3587,
+   "line": 3581,
+   "end_line": 3586,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -5939,8 +5939,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3590,
-     "end_line": 3607
+     "line": 3589,
+     "end_line": 3606
     }
    ],
    "cites": [
@@ -5954,15 +5954,15 @@
    "checks": []
   },
   {
-   "id": "RES-162",
+   "id": "RES-232",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.28",
    "title": "Bounded walks",
    "label": "frag:lem-bounded-walks",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3609,
-   "end_line": 3613,
+   "line": 3608,
+   "end_line": 3612,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -5971,8 +5971,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3616,
-     "end_line": 3704
+     "line": 3615,
+     "end_line": 3703
     }
    ],
    "cites": [

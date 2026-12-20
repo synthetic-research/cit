@@ -482,11 +482,11 @@ label = "frag:lem-surplus"
 [RES-159]
 label = "frag:lem-fixed-laps"
 
-[RES-160]
+[RES-230]
 label = "frag:thm-ring-criterion"
 
-[RES-161]
+[RES-231]
 label = "frag:thm-halving-machines"
 
-[RES-162]
+[RES-232]
 label = "frag:lem-bounded-walks"
