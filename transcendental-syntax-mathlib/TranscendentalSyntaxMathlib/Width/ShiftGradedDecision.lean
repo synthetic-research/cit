@@ -26,7 +26,9 @@ at main 1bc4e5e9).
   `decisionHeight` is very large (`2^483` for one index whose flow has height `1`), so the check
   decides in principle; it runs on small heights.
 
-The number `ν = stateCount` itself, the least length of a cover, is not computed here.
+The number `ν = stateCount` itself, the least length of a cover, is not computed here. The checks
+take the one-symbol data with `P`; `Width/OneSymbolData.lean` reads them off the clauses, so that
+the decision takes the programme alone (`IsShiftGradedOneSymbol.decideSatisfiesH`).
 
 Uses, from the core: `ResourceOverlay.Disjoint`; `ProtectedFork.height`;
 `ResourceInteraction.Item.literal?`. From Mathlib: `Fintype.ofList`. From this package:
