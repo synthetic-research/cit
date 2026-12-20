@@ -336,7 +336,8 @@ programmes.
   proof of `types:prop-small-relations`, over the divisions of E into
   cov(E) feasible sets and the placements of the lifts of the pairs inside
   components that are not in E: lb(E) for 29 of the 35 relations, 5 for
-  the six others, 6 for the octagon; never below lb(E). Supports
+  the six others, 6 for the octagon (which takes 5 with three feasible
+  sets, by `designs.py`); never below lb(E). Supports
   `types:prop-small-relations` (Section 8). 3.1 s. `a07c7ce5cc2f298f`.
 - `species_check.py`. The decomposition of `types:lem-rank-one`(1), exact
   up to the order 7 in u, in seven cases with classes of cycle rank at
@@ -369,7 +370,8 @@ programmes.
   hexagon and the paths of six and seven pairs, every placement on 4 =
   lb(E) tests is excluded; on 22 a placement stays open; the octagon and
   the larger relation have lb 4 and ub 6, and every placement on 4 tests
-  is excluded. Supports the computed values after `types:thm-spider`
+  is excluded (the octagon takes 5 tests with three feasible sets, by
+  `designs.py`). Supports the computed values after `types:thm-spider`
   (Section 8) and Section 9.3. 519.3 s. `9278ae2f5047f043`.
 - `staircase.py`. The cover numbers of the staircases T_n = {(i, j) :
   i, j <= n, i + j >= n + 1} for 3 <= n <= 7: the n rows are feasible,
