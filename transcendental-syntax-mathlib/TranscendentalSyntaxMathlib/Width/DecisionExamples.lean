@@ -1,7 +1,7 @@
-import TranscendentalSyntaxMathlib.Width.OneSymbolData
+import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
 
 /-!
-# A negative test for the decision of (H)
+# Examples of the decision of (H): a negative test and three decision heights
 
 Theorem "Shift-graded clauses"(1) (RES-139, being placed in Paper IV (Resources) Section 7.9),
 the clause "(H) is decidable", is decided for shift-graded one-symbol programmes by
@@ -23,6 +23,10 @@ decision must reject: the one index with the flow `(x, a) → (d, x)`, for two d
   `decideSatisfiesH_clashing`, `heightCheckOf_clashing`, `heightCheck_clashing`): the checks
   return `false`. The decision height is `2^899` here, so the checks are not evaluated; the
   rejection follows from the failure of (H) through the `_iff` lemmas of the checks.
+* **With its class decided** (`shiftGradedOneSymbolB_clashing`, `hDecision_clashing`,
+  `shiftGradedOneSymbolB_clashing_nat`, `decideSatisfiesHOfCheck_clashing_nat`): the class check
+  of `Width/ShiftGradedHypothesis.lean` passes, `decide` evaluating it on the symbols `0`, `1`,
+  `2`, and the decision `hDecision` answers `some false`.
 * **(H) cannot be dropped from the route-height step** (`clashing_route_heights`,
   `not_satisfiesHeight_clashing`): renamed apart, two copies of the flow compose to
   `(a, a) → (d, d)` and no third copy composes, so the flow of every route that is defined has
@@ -52,9 +56,11 @@ Uses, from the core: `ResourceInteraction.programme`, `Flow.clause`; `ResourcePa
 `OneSymbol.heightCheck_iff`, `positionIndices`, `flowSymbols`), `Width/WordStates.lean`
 (`stateList`), `Width/StateListLength.lean` (`stateListLength`, `length_stateList`),
 `Width/ShiftGradedDecision.lean` (`shiftGradedCheck`, `OneSymbol.shiftGradedCheck_iff`,
-`wordHeightBound`, `decisionHeight`, `flowHeightOf`) and `Width/OneSymbolData.lean`
+`wordHeightBound`, `decisionHeight`, `flowHeightOf`), `Width/OneSymbolData.lean`
 (`IsShiftGradedOneSymbol`, `shiftGradedCheckOf`, `IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`,
-`IsShiftGradedOneSymbol.decideSatisfiesH`, `heightCheckOf`, `IsOneSymbol.heightCheckOf_iff`).
+`IsShiftGradedOneSymbol.decideSatisfiesH`, `heightCheckOf`, `IsOneSymbol.heightCheckOf_iff`) and
+`Width/ShiftGradedHypothesis.lean` (`shiftGradedOneSymbolB`, `shiftGradedOneSymbolB_iff`,
+`hDecision`, `hDecision_eq_some_iff`, `decideSatisfiesHOfCheck`).
 -/
 
 namespace Contraction
@@ -197,6 +203,21 @@ theorem decideSatisfiesH_clashing (hR : R b) (had : a ≠ d) :
   @decide_eq_false _ ((isShiftGradedOneSymbol_clashing hR).decideSatisfiesH mem_unit_list)
     (not_satisfiesH_clashing hR had)
 
+/-- **The class check passes on the programme** (`shiftGradedOneSymbolB_iff`): the hypothesis of
+the decision of (H) is decided, and holds. -/
+theorem shiftGradedOneSymbolB_clashing (hR : R b) :
+    shiftGradedOneSymbolB (clashingProgramme b a d) R [()] = true :=
+  (shiftGradedOneSymbolB_iff mem_unit_list).mpr (Or.inl (isShiftGradedOneSymbol_clashing hR))
+
+/-- **The decision of (H) from decidable data rejects the programme** (`hDecision_eq_some_iff`,
+Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9): `hDecision`
+finds the programme in its class and answers `false`. -/
+theorem hDecision_clashing (hR : R b) (had : a ≠ d) :
+    hDecision (clashingProgramme b a d) R [()] = some false :=
+  (hDecision_eq_some_iff mem_unit_list false).mpr
+    ⟨Or.inl (isShiftGradedOneSymbol_clashing hR),
+      iff_of_false Bool.false_ne_true (not_satisfiesH_clashing hR had)⟩
+
 /-- **The check of `H_m` from the programme alone rejects it at every height `m`**
 (`IsOneSymbol.heightCheckOf_iff`, Proposition 7.5(2), RES-075, of Paper IV at main 1bc4e5e9). -/
 theorem heightCheckOf_clashing (hR : R b) (had : a ≠ d) (m : Nat) :
@@ -207,6 +228,21 @@ theorem heightCheckOf_clashing (hR : R b) (had : a ≠ d) (m : Nat) :
     ((IsOneSymbol.heightCheckOf_iff ⟨b, _, _, _, clashing_oneSymbol hR⟩ mem_unit_list m).mp h)
 
 end Clashing
+
+/-- **The class check computes**: Lean's `decide` evaluates it on the programme with the symbols
+`b = 0`, `a = 1` and `d = 2`, and `R = {0}`. So the decision of (H) applies to it with a
+hypothesis that a computation discharges (`decideSatisfiesHOfCheck`). -/
+theorem shiftGradedOneSymbolB_clashing_nat :
+    shiftGradedOneSymbolB (clashingProgramme (0 : Nat) 1 2) (· = 0) [()] = true := by
+  decide
+
+/-- The decision of (H) from decidable data on the programme with the symbols `0`, `1` and `2`,
+whose class check `decide` discharges; it decides that (H) fails. -/
+theorem decideSatisfiesHOfCheck_clashing_nat :
+    @decide (SatisfiesH (clashingProgramme (0 : Nat) 1 2) (· = 0))
+      (decideSatisfiesHOfCheck mem_unit_list shiftGradedOneSymbolB_clashing_nat) = false :=
+  @decide_eq_false _ (decideSatisfiesHOfCheck mem_unit_list shiftGradedOneSymbolB_clashing_nat)
+    (not_satisfiesH_clashing rfl (by decide))
 
 /-! ## (H) cannot be dropped from the route-height step -/
 
