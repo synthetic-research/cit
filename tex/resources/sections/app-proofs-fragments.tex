@@ -1616,7 +1616,7 @@ decided by Proposition~\ref{frag:prop-fixed-height}(2).
 
 \begin{proof}[Proof of the last sentence of Theorem~\ref{thm:fragments}]
 Rows 1, 2, 4, 5, 6, 9 and 13 to 15 are conditions on the arguments and on
-the positions, checked by reading them; rows 16 to 19 are decided in the
+the positions, checked by reading them; rows 16 to 20 are decided in the
 proof of these rows (Appendix~\ref{frag:app-doubling}). Rows 3 and 7 ask for a
 decomposition and for a principal unifier of each pair of partners, both
 computed by unification; in row 7, the letters are found among the
@@ -2456,7 +2456,7 @@ the matching is solvable.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsubsection{Slots and doubling: rows 16 to 19}\label{frag:app-doubling}
+\subsubsection{Slots and doubling: rows 16 to 20}\label{frag:app-doubling}
 
 \begin{proof}[Proof of Theorem~\ref{frag:thm-slots}]
 For a flow in sink-slot form at $F$ and $\Sigma$, call the slots at the
@@ -3213,6 +3213,32 @@ T_3(k) &= (0, 0, 0, 0, 0, g(k_1, k_0), 0, 0).
 \end{leftdisplay}
 \end{proof}
 
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-level-seven}]
+By Lemma~\ref{frag:lem-levels}, the level at a slot $j$ of the right
+argument is $\mathrm{dbl}_j$ plus the largest of $0$ and the numbers $k_s -
+\mathrm{pr}_s$ over the slots $s$ of the piece of $v_j$ at $k$. In $A$, all
+four slots of the left argument are whole, $y$ fills the slots $1$ and $3$,
+and every slot of the right argument is a double; the slot $0$ doubles
+$y$, and the slots $1$ to $3$ double new variables, whose pieces are empty.
+In $B$, the pair slot $0$ holds $(y, y')$ and the slot $2$ holds $y$; when
+$k_0 \ge 1$ the piece of $y'$ is $\{0, 2\}$, and the double at the slot $2$
+gets $1 + \max(k_0 - 1, k_2) = g(k_0, k_2)$, and when $k_0 = 0$ the piece
+is empty and the slot gets $1 = g(0, k_2)$; $v$ moves from the slot $3$ to
+the slot $1$, $u$ from the slot $1$ to the slot $3$, and the new variable
+$w$ gets $0$. In $C$, in the same way, the pair slot $3$ holds $(y, y')$
+and the slot $2$ holds $y'$, so the double of $y$ at the slot $2$ gets
+$g(k_3, k_2)$; $u$ stays at the slot $1$, the double of the new variable
+$w$ gets $1$, and $w'$ gets $0$. The variables of the right arguments that
+occur in the left ones, $y$, $y'$, $u$ and $v$, are doubled or lie in whole
+slots only, so no slot is halving, and in each flow the variables of
+different slots of the right argument lie in different components. With
+$T_S(k) = (k_2, k_3, k_0, k_1)$ and $g(1, b) = b + 1$, the eight vectors
+follow one letter at a time. The value $L = 7$ is computed
+(Appendix~\ref{app:checks}); then Theorem~\ref{frag:thm-doubling}(1) gives
+(H), and the bound $16 = n 2^{n-2}$, for $n = 4$, is the one shown after
+Theorem~\ref{frag:thm-doubling}.
+\end{proof}
+
 \begin{proof}[Proof of the claims on halving slots]
 \emph{Example~\ref{frag:ex-halving}.} The slot $0$ of the right argument of
 $g$ holds $u$, which lies in the pair slot $0$ of the left argument; the
@@ -3346,8 +3372,170 @@ So a closed walk whose steps are open in the run from $T_{y^i}(0)$ has
 them open in the run from $k^*$, and the weight $0$ by (3).
 \end{proof}
 
-The next two lemmas bear on the question whether (H) bounds the levels when
-$\Delta(P)$ has a cycle of negative weight (Section~\ref{rel:open}). Let
+\begin{proof}[Proof of Lemma~\ref{frag:lem-surplus}]
+(1) Let a path from $s$ to $v_j$ pass through no pair slot $\gamma \ne s$
+with $k_\gamma = 0$. If $s$ is a whole slot, or a pair slot with $k_s \ge
+1$, the path stays when the pair slots $\gamma$ with $k_\gamma = 0$ are
+taken out, so $s$ lies in the piece of $v_j$ at $k$, and $T_f(k)_j =
+\mathrm{dbl}_j + a_k(v_j) \ge \mathrm{dbl}_j + k_s - \mathrm{pr}_s$. If $s$
+is a pair slot with $k_s = 0$, then $T_f(k)_j \ge \mathrm{dbl}_j = k_s +
+(\mathrm{dbl}_j - \mathrm{pr}_s) + 1$.
+
+(2) Let the walk be $s_0 \to \dots \to s_\ell = s_0$, and $k^0 := k$ and
+$k^i := T_{y_i}(k^{i-1})$. The surpluses add up to the sum of the
+differences $k^i_{s_i} - k^{i-1}_{s_{i-1}}$ less the weight, and that sum
+is $k^\ell_{s_\ell} - k^0_{s_0} = 0$, as $k^\ell = T_y(k) = k$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{frag:lem-fixed-laps}]
+(1) As the proof of Lemma~\ref{frag:lem-gated-laps}(1) shows, the maps
+are monotone; so $T_{z^i}(0) \le T_{z^i}(k) = k$ for all $i$, and the vectors $T_{z^i}(0)$ rise and are bounded by $k$, so they stop
+at $k^* := k^*(z) \le k$, and $T_z(k^*) = k^*$. Let $K^t$ and $K^{*t}$, for
+$t \ge 0$, be the runs of $z z z \cdots$ from $k$ and from $k^*$. Both have
+the period $\ell$, and $K^{*t} \le K^t$ by monotonicity; read the times
+modulo $\ell$. Call a \emph{position} a pair $(t, s)$ of a time and a slot,
+\emph{raised} when $K^t_s > K^{*t}_s$. Let $F$ send $(t - 1, s)$ to $(t,
+j)$ when $s \to j$ is an arrow of $z_t$, a flow, and to $(t, \bar s)$ when
+$z_t = S$; as the variables of different slots of a right argument lie in
+different components, each slot has at most one arrow, and $F$ is a partial
+map.
+
+Every raised position $(t, j)$ is $F(x)$ for a raised position $x$. If
+$z_t = S$, take $x := (t - 1, \bar j)$. If $z_t$ is a flow, then $K^t_j >
+K^{*t}_j \ge \mathrm{dbl}_j$, so a slot $d$ of the piece of $v_j$ at
+$K^{t-1}$ has $K^{t-1}_d - \mathrm{pr}_d = K^t_j - \mathrm{dbl}_j \ge 1$,
+on a path to $v_j$ whose pair slots $\gamma$, $d$ included if it is one,
+all have $K^{t-1}_\gamma \ge 1$. If they all have $K^{*(t-1)}_\gamma \ge
+1$ too, $d$ lies in the piece of $v_j$ at $K^{*(t-1)}$, so $K^{*t}_j \ge
+\mathrm{dbl}_j + K^{*(t-1)}_d - \mathrm{pr}_d$, and $K^{t-1}_d >
+K^{*(t-1)}_d$; take $x := (t - 1, d)$. Otherwise take $x := (t - 1,
+\gamma)$ for one of these pair slots with $K^{*(t-1)}_\gamma = 0 <
+K^{t-1}_\gamma$. Either way $x$ is raised, and lies in the component of
+$v_j$, so $F(x) = (t, j)$.
+
+So every raised position lies on a cycle of $F$: from it, go back to a
+raised position that $F$ sends to it, and so on; the positions are finitely
+many, so some position $x'$ comes twice, and then $x'$ lies on a cycle of
+$F$, which passes through every position that $F$ sends $x'$ to, among them
+the first one. Now let the walk be $s_0 \to s_1 \to \dots \to s_\ell =
+s_0$. Its positions $(t, s_t)$, for the times $t$ modulo $\ell$, form a
+cycle of $F$ with one position at each time. Let $\gamma$ be a gate of its
+step at the letter $z_t$, on a path from $s_{t-1}$ to $v_{s_t}$ whose gates
+all have $K^{t-1}_\gamma \ge 1$, and suppose that $K^{*(t-1)}_\gamma = 0$.
+Then $(t - 1, \gamma)$ is raised and $F(t - 1, \gamma) = (t, s_t)$, as
+$\gamma$ lies in the component of $v_{s_t}$; so the cycle of $F$ through
+$(t - 1, \gamma)$ passes through $(t, s_t)$, and as $F$ is a partial map it
+is the cycle of the walk. That cycle has only one position at the time $t
+- 1$, namely $(t - 1, s_{t-1})$, while $\gamma \ne s_{t-1}$. So all the
+gates have $K^{*(t-1)}_\gamma \ge 1$, and the step is open at
+$K^{*(t-1)}$.
+
+(2) By Lemma~\ref{frag:lem-surplus}(1), the surpluses of the steps in the
+run from $k$ are at least $0$; one is positive, so the walk has a negative
+weight, by Lemma~\ref{frag:lem-surplus}(2). By (1), its steps are open in
+the run of $z$ from $k^*(z)$. If the matching of $z$ closed into a cycle
+were solvable, $k^*(z)$ would be the vector of
+Lemma~\ref{frag:lem-gated-laps}, and part (3) of that lemma would give the
+walk the weight $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-ring-criterion}]
+($\Rightarrow$) Let the matching of $y$ closed into a cycle be solvable. By
+Lemma~\ref{frag:lem-gated-laps}(1), the vectors $T_{y^i}(0)$ are bounded,
+which is (1). Let $p \ge 1$. A solution of that matching, given to each of
+$p$ copies, solves the matching of $y^p$ closed into a cycle, and $y^p$ has
+the stable vector $k^*(y)$, as its vectors $T_{y^{pi}}(0)$ are among those
+of $y$. So a closed walk that follows $y^p$, with its steps open in the run
+of $y^p$ from $k^*(y)$, has the weight $0$, by
+Lemma~\ref{frag:lem-gated-laps}(3); as $T_{y^p}(k^*(y)) = k^*(y)$, its
+surpluses add up to $0$ (Lemma~\ref{frag:lem-surplus}(2)), and each is at
+least $0$ (Lemma~\ref{frag:lem-surplus}(1), and $0$ for the steps of $S$);
+so all are $0$, which is (2).
+
+($\Leftarrow$) Let (1) and (2) hold, let $\ell$ be the length of $y$ and
+$k^* := k^*(y)$, and let $K^0, \dots, K^\ell$ be the run of $y$ from $k^*$,
+so that $K^\ell = K^0$. The matching has an instance of each letter
+$y_i$, whose positive position is linked to the negative position of the
+instance of $y_{i+1}$, and that of $y_\ell$ to that of $y_1$; the vector
+$K^{i-1}$ is the one in front of the instance of $y_i$.
+
+\emph{Values.} Let an instance of a flow $f = [\sy b^-(t), \sy b^+(t')]$
+have the vector $K$ in front of it. Take the pair slots $s$ with $K_s = 0$
+out of the graph that joins each slot of $t$ to its variables, keeping
+their variables, and add the variables of $t'$ that are not in $t$; the
+connected components of the result are the \emph{components} of the
+instance. Each variable of $t$ and $t'$ lies in exactly one of them, and
+the slots of the component of $v_j$ form the piece of $v_j$ at $K$. For a
+component $A$, let $\lambda_A$ be the largest of $0$ and the numbers $K_s -
+\mathrm{pr}_s$ over its slots $s$, give $A$ an unknown $Z_A$, and each
+variable of $A$ the value $Z_A^{[\lambda_A]}$. Then the slot $j$ of $t'$,
+whose variable lies in a component $A$, takes the value
+$Z_A^{[\mathrm{dbl}_j + \lambda_A]}$, and $\mathrm{dbl}_j + \lambda_A =
+T_f(K)_j$. The instances of $S$ move the term at each slot $s$ to $\bar s$,
+as $T_S$ moves the levels, and give their variables the terms they face. So
+each slot $s$ of the left argument of an instance of a flow, with the
+vector $K$ in front of it, faces a term $Z_B^{[K_s]}$, for a component $B$
+of the last instance of a flow before it, taken cyclically.
+
+\emph{Equations.} Recall that $X^{[a]} = Y^{[b]}$, for $a \ge b$, holds
+exactly when $Y = X^{[a - b]}$. If $s$ is a whole slot, with its variable
+in the component $A$, the slot asks that $Z_A^{[\lambda_A]} = Z_B^{[K_s]}$,
+where $\lambda_A \ge K_s$; so $Z_B = Z_A^{[\lambda_A - K_s]}$. If $s$ is a
+pair slot with $K_s \ge 1$, its two variables lie in its component $A$,
+and it asks that $Z_A^{[\lambda_A + 1]} = Z_B^{[K_s]}$, where $\lambda_A + 1
+\ge K_s$; so $Z_B = Z_A^{[\lambda_A + 1 - K_s]}$. If $s$ is a pair slot $(u,
+u')$ with $K_s = 0$, with $u$ in the component $A$ and $u'$ in $A'$, it
+asks that $Z_B = (Z_A^{[\lambda_A]}, Z_{A'}^{[\lambda_{A'}]})$. With $e :=
+\lambda_A - K_s + \mathrm{pr}_s$ in the first two cases, the slot gives an
+\emph{identity} $Z_B = Z_A$ when $e = 0$, a \emph{doubling} $Z_B =
+Z_A^{[e]}$ when $e \ge 1$, and a \emph{pair equation} in the third case;
+and a solution of all these equations gives a solution of the matching.
+
+\emph{Classes.} The component $B$ on the left of the equation of a slot
+holds the variable of the slot of a right argument that faces it; each
+such slot faces one slot, and a component holds the variable of at most
+one such slot; so each component is on the left of at most one equation, and a component that holds no variable of a right argument is on
+the left of none. Draw an edge from $B$ to $A$ for each identity $Z_B =
+Z_A$. As at most one edge leaves each component, each connected component
+of this graph, a \emph{class}, has at most one component that no edge
+leaves, its \emph{end}; the \emph{binding} of a class is the doubling or
+pair equation that has its end on the left, if there is one, and every
+equation is an identity within a class or a binding. A class $C$
+\emph{names} a class $C'$ when the binding of $C$ has the unknown of a
+component of $C'$ on its right. If no class names itself through a chain
+of namings, the equations are solved: give the classes without a binding
+new variables, and then each class with a binding, after the classes that
+it names, the value that its binding asks.
+
+\emph{Cycles.} Let $C$ name $C'$ through the component $A$ of $C'$, at the
+slot $s$ of an instance of a flow $f$ with the vector $K$ in front of it,
+and let $C'$ have a binding. Then $A$ holds the variable $v_j$ of a slot
+$j$ of the right argument of $f$: otherwise no equation has $A$ on its left,
+so $A$ is the end of $C'$ and $C'$ has no binding. If the binding of $C$ is
+a doubling, $s$ and $v_j$ lie in $A$, so the arrow $s \to j$ is open at
+$K$, with the surplus $\mathrm{dbl}_j + \lambda_A - K_s - (\mathrm{dbl}_j -
+\mathrm{pr}_s) = e \ge 1$. If it is a pair equation at $s = (u, u')$, with
+$u$ in $A$, say, then $u$ and $v_j$ are joined in $A$, so the arrow $s \to
+j$ is open at $K$, with the surplus $\lambda_A + 1 \ge 1$, as $K_s = 0$. In
+the same way an identity $Z_B = Z_A$ at a slot $s$, with $v_j$ in $A$,
+gives the arrow $s \to j$, open at $K$, with the surplus $0$. Now let $C_1,
+\dots, C_m$ be classes with bindings, each naming the next and $C_m$ naming
+$C_1$. Start at the slot of a right argument whose variable lies in the end
+of $C_1$; follow the instances of $S$ to the slot of the binding of $C_1$,
+the arrow of positive surplus above to a slot $j$ of a component of $C_2$,
+then, through the instances of $S$ between them, the arrows of the
+identities along the edges from that component to the end of $C_2$, each of
+surplus $0$, and so on, back to the end of $C_1$.
+This closed walk of $\Delta(P)$ passes the instances in their cyclic order,
+some number $p \ge 1$ of times round. Read from the instance of $y_1$ on,
+it follows $y^p$, its steps are open in the run of $y^p$ from $k^*$, and it
+has a step of positive surplus, which (2) excludes. So no class names
+itself through a chain of namings, and the matching is solvable.
+\end{proof}
+
+The next three lemmas bound the levels under (H): the first two in
+special cases, with elementary bounds, and the third, which the proof of
+Theorem~\ref{frag:thm-halving-machines} uses, in general. Let
 $P$ be a doubling machine of depth $r$, and fix a word with the letters
 $x_1, x_2, \dots$ and the vectors $k(t) := T_{x_1 \cdots x_t}(0)$. A
 \emph{step} from $(t - 1, s)$ to $(t, j)$ is an arrow $s \to j$ of $x_t$
@@ -3417,12 +3605,180 @@ most $n - 1$ single steps from $\tau'_l$ to $\tau_{l+1}$, of weight at most
 $1$; so $k(t)_j \le \max(M, 1) + n - 1$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 19]
+\begin{lemma}[Bounded walks]\label{frag:lem-bounded-walks}
+Let $P$ be a doubling machine of depth $r$ that satisfies \textup{(H)} on
+$\{\sy b\}$. Then the weights of the walks in the runs of the words of $P$
+from $0$ are bounded, and so are the levels of $P$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For a flow $f$ of $P$, let $\psi_f$ be the partial map of the slots with
+$\psi_f(s) := j$ when $s \to j$ is an arrow of $f$, let $\psi_S(s) := \bar
+s$, and, for a word $w = w_1 \cdots w_m$, let $\psi_w$ be $\psi_{w_1}$,
+then $\psi_{w_2}$, and so on, applied in turn, the identity for the empty
+word. These maps lie in the finite monoid of the partial maps of the $n$
+slots. Fix a word with the letters $x_1, x_2, \dots$ and its vectors
+$k(t)$, as above. A step from $(t - 1, s)$ ends at $(t, \psi_{x_t}(s))$; so a walk
+that has a step at each letter of a factor $w$ of the word, from the slot
+$s$ in front of $w$, ends at $\psi_w(s)$.
+
+\emph{Locality.} For a flow $f$, $T_f(k)_j$ depends only on the entries
+$k_s$ at the slots $s$ with $\psi_f(s) = j$, the slots of the component of
+$v_j$, and it is monotone in them; and $T_S(k)_j = k_{\bar j}$. By
+induction on the length of $w$, $T_w(k)_j$ depends only, and monotonically,
+on the entries $k_s$ with $\psi_w(s) = j$; in particular it does not depend
+on $k$ when $j$ is not in the image of $\psi_w$.
+
+A walk is \emph{inside} a factor $x_{t_0 + 1} \cdots x_{t_1}$ when all its
+steps are at the times $t_0 + 1$ to $t_1$. A \emph{factorisation tree} of a
+nonempty word $y$ is a letter, when $y$ is one, or a split $y = y_1 \cdots
+y_N$ with a factorisation tree for each $y_l$, where $N = 2$, or $N \ge 3$
+and $\psi_{y_1} = \dots = \psi_{y_N}$ is idempotent; a letter has the
+height $0$, and a split $1$ plus the largest height of its parts. Let $B_0
+:= 1$ and $B_{i+1} := ((B_i + 2)^{n-1} + 3) B_i$. We show that every walk
+inside a factor $y$ that has a factorisation tree of height at most $i$
+weighs at most $B_i$.
+
+For $i = 0$, the walk has at most one step, of weight at most $1$. Let $i
+\ge 1$ and $B := B_{i-1}$. If $y = y_1 y_2$, the walk is made of a walk
+inside $y_1$ and one inside $y_2$, and weighs at most $2B$. Let $y = y_1
+\cdots y_N$, with $N \ge 3$ and $\psi_{y_l} = e$ idempotent for all $l$,
+and let the walk have its first step in $y_a$ and its last in $y_b$. If $b
+\le a + 2$, it weighs at most $3B$. Otherwise it has a step at each letter
+of $y_{a+1}, \dots, y_{b-1}$; let $c$ be its slot at the end of $y_{a+1}$.
+Then $c$ is in the image of $e$, so $e(c) = c$, and the walk is at $c$ at
+the start of each of $y_{a+2}, \dots, y_b$; let $w_l \le B$ be its weight
+inside $y_l$, for $a + 2 \le l \le b - 1$. Let $N_c$ be the set of the
+slots $s \ne c$ with $e(s) = c$; it misses the image of $e$, which $e$
+fixes. For $a + 2 \le l \le b$, let $\chi_l$ be the list of the levels at
+the slots of $N_c$ at the start of $y_l$, the end of $y_{l-1}$. Such a
+level, when it is at least $2$, is $1$ plus the weight of a greedy walk
+that ends there; that walk has no step at some letter of $y_{l-1}$, as its
+slot is not in the image of $e$, so it lies inside $y_{l-1}$, and the level
+is at most $B + 1$. So the lists $\chi_l$ take at most $(B + 2)^{n-1}$
+values.
+
+If $a + 2 \le l < l' \le b - 1$ and $\chi_l \le \chi_{l'}$ entry by entry,
+then $w_l + \dots + w_{l'-1} = 0$. Let $Y := y_l \cdots y_{l'-1}$, so that
+$\psi_Y = e$; the part of the walk inside $Y$ is a closed walk from $c$
+that follows $Y$. If $Y$ has no letter other than $S$, it weighs $0$.
+Otherwise, by (H) and Proposition~\ref{frag:prop-route-flows}(3), the
+matching of $Y$ closed into a cycle is solvable, and
+Lemma~\ref{frag:lem-gated-laps} gives its stable vector and the run of $Y$
+from it. Let the part have a step at a letter $x_t$ of $y_\lambda$ that is a
+flow, from $(t - 1, s)$ to $(t, s')$, and let $\gamma$ be a gate on a path from
+$s$ to $v_{s'}$ inside the piece of $v_{s'}$ at $k(t - 1)$, so that $k(t -
+1)_\gamma \ge 1$. By locality, the level at $\gamma$ at the time $t - 1$
+depends only, and monotonically, on the levels at the start of $y_\lambda$
+at the slots $x$ that the letters of $y_\lambda$ before the time $t$ send
+to $\gamma$. Such a slot has $e(x) = c$, as the walk goes on from $(t, s')
+= (t, \psi_{x_t}(\gamma))$ to $c$ at the end of $y_\lambda$; and $x \ne c$,
+as those letters send $c$ to $s \ne \gamma$; so $x \in N_c$. In the run of
+$Y$ from its stable vector, the levels at $N_c$ at the start of
+$y_\lambda$ are, by locality, those at the end of $y_{\lambda - 1}$ in the
+run of the word from $0$, which are $\chi_\lambda$, when $\lambda > l$;
+and, when $\lambda = l$, as that run comes back to its first vector, those
+at the end of $y_{l'-1}$, which are $\chi_{l'} \ge \chi_l$. So the gate
+$\gamma$ has a level of at least $1$ in that run too, the steps of the
+closed walk are open in it, and Lemma~\ref{frag:lem-gated-laps}(3) gives
+the weight $0$.
+
+Now let $p_0 := a + 2$, let $q_0$ be the last $l \le b - 1$ with $\chi_l
+\ge \chi_{p_0}$, let $p_1 := q_0 + 1$ and $q_1$ the last $l \le b - 1$ with
+$\chi_l \ge \chi_{p_1}$, and so on, while $p_\rho \le b - 1$. The factors
+from $y_{p_\rho}$ to $y_{q_\rho}$ add $w_{q_\rho} \le B$ to the weight, by
+the above. For $\rho < \rho'$, $p_{\rho'} > q_\rho$, so $\chi_{p_{\rho'}}
+\not\ge \chi_{p_\rho}$; so the lists $\chi_{p_\rho}$ are all different,
+and there are at most $(B + 2)^{n-1}$ of them. The walk therefore weighs
+at most $3B + (B + 2)^{n-1} B = B_i$.
+
+By the factorisation forest theorem, due to Simon
+\cite[Section~2]{Kufleitner2007}, there is a number $h$, which depends only
+on the finite semigroup of the maps $\psi_w$ of the nonempty words $w$, such
+that every nonempty word has a factorisation tree of height at most $h$.
+So every walk in the run of a word from $0$ weighs at most $B_h$, and every
+level, $1$ plus the weight of a greedy walk when it is at least $2$, is at
+most $1 + B_h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-halving-machines}]
+In a doubling machine every negative position is a partner of every
+positive one, and the flows of all its words are defined
+(Lemma~\ref{frag:lem-levels}); so, by
+Proposition~\ref{frag:prop-route-flows}(3), $P$ satisfies (H) exactly when
+the matching of every word closed into a cycle is solvable. For a word of
+letters $S$ alone, that matching only identifies variables, and it is
+solvable. So (a) $\iff$ (d) by Theorem~\ref{frag:thm-ring-criterion}; and
+(b) $\Rightarrow$ (a), as $\Hd{d}$ implies (H).
+
+(c) $\Rightarrow$ (d). Let $y$ have a letter other than $S$. Its vectors
+$T_{y^i}(0)$ lie in $V$, which is finite as the levels are bounded; this
+is (1). The stable vector $k^*(y)$ is one of them, and the run of $y^p$
+from it passes through vectors of $V$ and ends at $k^*(y)$. A closed walk
+$s_0 \to \dots \to s_{p\ell} = s_0$ that follows $y^p$, with its steps open
+in that run $K^0, \dots, K^{p\ell}$, gives the closed walk of $\Pi(P)$
+through the vertices $(K^t, s_t)$, whose edges have the surpluses of the
+steps. Each edge of a closed walk lies on a cycle made of edges of the
+walk, so by (c) every step has the surplus $0$; this is (2).
+
+(a) $\Rightarrow$ (c). By Lemma~\ref{frag:lem-bounded-walks}, the levels
+are bounded. Let a cycle of $\Pi(P)$ through the vertex $(k, s)$ have an
+edge of positive surplus. Its edges, read from $(k, s)$, spell a word $z$,
+one letter for each edge, and form a closed walk that follows $z$ with its
+steps open in the run of $z$ from $k$, which ends at $T_z(k) = k$. The
+edges of $S$ have the surplus $0$, so $z$ has a letter other than $S$; and
+by Lemma~\ref{frag:lem-fixed-laps}(2), the matching of $z$ closed into a
+cycle is not solvable, against (H).
+
+(c) $\Rightarrow$ (b). Let $d := r + (L + 1)(n \lvert V\rvert + 2)$. By
+Proposition~\ref{frag:prop-fixed-height}(1), it suffices to give each tree
+matching a ground unifier within height $d$. Its connected parts share no
+variable, and each is the path of a word: instances $I_1, \dots, I_m$, each
+with its positive position linked to the negative position of the next.
+The path of a word with a letter other than $S$ is the matching of the word
+closed into a cycle, less one link, so a solution of the latter solves it,
+with the same arguments; the path of $S^m$ is part of that of $S^m f$ for a
+flow $f$ of $P$, and if $P$ has no flow other than $S$ it is solved by
+$\nil$ in every variable, within height $r$. So let $y$ have a letter other
+than $S$, and take the solution of the proof of
+Theorem~\ref{frag:thm-ring-criterion}, which applies by (c) $\Rightarrow$
+(d), for the matching of $y$ closed into a cycle, with $\nil$ for the
+classes without a binding. Its vectors lie in $V$, so all their entries,
+and all the numbers $\lambda_A$, are at most $L$. A doubling has an
+exponent $e = \lambda_A - K_s + \mathrm{pr}_s \le L$, as $K_s \ge 1$ when
+$\mathrm{pr}_s = 1$, and a pair equation pairs terms $Z^{[\lambda]}$ with
+$\lambda \le L$; so the value of a class with a binding has a height of at
+most $L + 1$ plus the largest height of the values of the classes that it
+names, and the value of a class without one has the height $0$. Hence the
+value of a class with a binding has a height of at most $(L + 1) m$ for
+some chain $C_1, \dots, C_m$ of classes with bindings, the first being that
+class, each naming the next. The walk of the proof of
+Theorem~\ref{frag:thm-ring-criterion} from the end of $C_1$ to the end of
+$C_m$ has $m - 1$ steps of positive surplus, and gives a walk of $\Pi(P)$
+through the vertices $(K, s)$ of its times and slots. If two of these
+steps started from one vertex, the part of the walk of $\Pi(P)$ between
+them would be a closed walk through an edge of positive surplus, which
+would lie on a cycle of $\Pi(P)$, against (c). So $m - 1 \le n \lvert
+V\rvert$, and every class has a value of height at most $(L + 1)(n \lvert
+V\rvert + 1)$. The slots of the arguments hold terms $Z^{[a]}$ with $a \le
+L + 1$, the largest at a pair slot that holds a token, or pairs of two
+terms $Z^{[a]}$ with $a \le L$; so they have heights of at most $(L + 1)(n
+\lvert V\rvert + 2)$, and the arguments, full to depth $r$, heights of at
+most $d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 20]
 The indices without a position on $R$ take no part in the matchings on
 $R$. So rows 16 and 17 are Theorem~\ref{frag:thm-slots}(2); row 18 is
-Corollary~\ref{frag:cor-check-double}; and row 19 is
-Theorem~\ref{frag:thm-doubling}, as $L \le n 2^n$ under (H). Whether $P$
-lies in row 18 or 19 is read off its arguments, whose slots fix $r$. For
+Corollary~\ref{frag:cor-check-double}; row 19 is
+Theorem~\ref{frag:thm-doubling}, as $L \le n 2^n$ under (H); and row 20 is
+Theorem~\ref{frag:thm-halving-machines}. There (H) implies $\UH$, so (H)
+is decided as in Proposition~\ref{frag:prop-fixed-height}(3); when $P$
+satisfies it, a search finds the finitely many vectors $T_w(0)$, and
+$d_{20}(P) := r + (L + 1)(n \lvert V\rvert + 2)$; otherwise $d_{20}(P) :=
+0$, as then neither (H) nor $\Hd{0}$ holds. Whether $P$ lies in row 18, 19
+or 20 is read off its arguments, whose slots fix $r$. For
 rows 16 and 17, let the flows be in sink-slot form at a cut $F$ and a set
 $\Sigma$, and let $p$ be a node of $T_F$ whose two children are leaves, at
 a depth of at least $h$. No argument has a pair at $p$, which refining provides, so in every

@@ -513,7 +513,10 @@ narrows.
   (Theorem~\ref{frag:thm-doubling}), and it stays PSPACE-complete when
   their flows are check-and-double flows, while there each fixed height
   $\Hd{r + c}$ is decided in nondeterministic logarithmic space
-  (Theorem~\ref{frag:thm-check-double-cost}). Is deciding (H) still
+  (Theorem~\ref{frag:thm-check-double-cost}). On all doubling machines,
+  (H) is decidable, as it implies $\UH$ there
+  (Theorem~\ref{frag:thm-halving-machines}), and PSPACE-hard; what does
+  deciding it cost when halving slots are allowed? Is deciding (H) still
   PSPACE-hard on sums of check-and-double flows with one check each that
   drop no slot?
 \item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
@@ -551,7 +554,7 @@ narrows.
   a monoid of square matrices over a field a product $AB$ equal to the unit
   has $BA$ equal to it too; so the flows on $\sy b$, with a zero for the
   products that are not defined, form no such monoid. The answer is yes when
-  $f + S$ lies in one of the rows $10$ to $19$ of
+  $f + S$ lies in one of the rows $10$ to $20$ of
   Table~\ref{frag:tab-fragments}; when, for some order of the common
   variables of $f$, its two shared-value flows are shift-graded, or in
   sink-slot form at one cut and one set of sinks
@@ -563,31 +566,25 @@ narrows.
   each index has at most two positions on $R$ and the flows of the steps
   are shift-graded (the remark after
   Theorem~\ref{frag:thm-shift-graded}). Doubling machines, which act on how often the
-  terms at their slots are doubled, satisfy $\UH$ under (H) when they have
-  no halving slots, with the least uniform height computed
-  (Theorem~\ref{frag:thm-doubling}); at depth $1$, where (H) leaves no
-  halving slot; and when their arrow graph has no cycle of negative weight
-  (Proposition~\ref{frag:prop-halving}). With halving slots, bounded
-  levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
-  uniform height is not $r + L$ plus a constant
-  (Proposition~\ref{frag:prop-halving}(3)). When the arrow graph has a cycle
-  of negative weight, does (H) bound the levels? Under (H) it bounds them
-  along the powers of each closed route, by
-  Proposition~\ref{frag:prop-route-flows}(2); and a machine that satisfies
-  (H) with unbounded levels would need a cycle of negative weight through an
-  arrow with a gate that holds no token, at that letter, in the run of the
-  word of the cycle from its stable vector
-  (Lemma~\ref{frag:lem-gated-laps}), and greedy walks of unbounded weight
-  at whose records a second level exceeds every bound
-  (Lemma~\ref{frag:lem-greedy-records}); and its runs would climb more
-  than $n$ above the largest level of some time only by lowering some level
-  after it (Lemma~\ref{frag:lem-monotone-runs}). When (H) holds and the levels are
-  bounded, the least uniform height is at most $r + L + g(r)$ for a function $g$ of the
-  depth alone, with $g(r) \ge 2^{r-1}$, as the machines of each depth are
-  finitely many (Section~\ref{frag:sec-doubling}); is there an explicit, or
-  at least computable, such $g$? The flows left open have two nonlinear
+  terms at their slots are doubled, satisfy $\UH$ under (H), with or
+  without halving slots: (H) bounds their levels, also when their arrow
+  graph has a cycle of negative weight, and it holds exactly when the
+  levels are bounded and no cycle of their level graph has an edge of
+  positive surplus
+  (Theorem~\ref{frag:thm-halving-machines}). Without halving slots, the
+  least uniform height is computed (Theorem~\ref{frag:thm-doubling}). With
+  halving slots, bounded levels do not give (H)
+  (Example~\ref{frag:ex-halving}), and the least uniform height is not $r +
+  L$ plus a constant (Proposition~\ref{frag:prop-halving}(3)). Under (H),
+  it is at most $r + L + g(r)$ for a computable function $g$ of the depth
+  alone, with $g(r) \ge 2^{r-1}$, as the machines of each depth are
+  finitely many (Section~\ref{frag:sec-doubling}). Is there an explicit
+  such $g$, and how fast must it grow? The height of
+  Theorem~\ref{frag:thm-halving-machines}, $r + (L + 1)(n \lvert V\rvert +
+  2)$, depends on the number $\lvert V\rvert$ of the vectors of levels, and
+  not on $r$ and $L$ alone. The flows left open have two nonlinear
   arguments, neither of whose sets of variables contains the other, and $f
-  + S$ lies in none of the rows $13$ to $19$. Among them are flows in
+  + S$ lies in none of the rows $13$ to $20$. Among them are flows in
   which every variable common to the two arguments has all its places, in
   both, at one depth, a class that holds the check-and-double flows: is the
   answer yes for all of these?

@@ -728,7 +728,8 @@ $R$:
   negative and the positive literal of one symbol $\sy b$, the same for all
   indices; and the flows of these indices form a doubling machine whose
   flows other than $S$ are check-and-double flows;
-\item as in row $18$, with a doubling machine without halving slots.
+\item as in row $18$, with a doubling machine without halving slots;
+\item as in row $18$, with any doubling machine.
 \end{enumerate}
 
 For row $10$, a \emph{step} is a pair $(r, r')$ of different positions on
@@ -773,6 +774,7 @@ partners.
 17 & sink-slot form & $2m - 1$ & decidable\\
 18 & check-and-double flows & $r + q 2^{n-1} + 2$ & polynomial space\\
 19 & doubling without halving & $r + n 2^n + 1$ & polynomial space\\
+20 & doubling machines & $d_{20}(P)$ & decidable\\
 \bottomrule
 \end{tabular}
 \caption{The decidable fragments of Theorem~\ref{thm:fragments}, with $h
@@ -782,12 +784,15 @@ or unary, and takes its bound. The bounds of rows 6 to 10 and 12 are
 explicit functions of $P$, and of $k$, given with their proofs; in row 15,
 $c$ and $\nu$ are the numbers of Theorem~\ref{frag:thm-shift-graded}; in
 rows 16 and 17, $m$ is the largest size of an argument of the flow of a
-word, computed from $P$ (Theorem~\ref{frag:thm-slots}); and in rows 18 and
-19, $r$ is the depth of the slots, $n := 2^r$, and $q$ is the number of the
-slots at which some flow has a double (Section~\ref{frag:sec-doubling});
-under (H), the least such $d$ there is $r + L + 1$ or $r + L$, for the
-largest level $L$ (Theorem~\ref{frag:thm-doubling}(2) and
-Corollary~\ref{frag:cor-check-double}).}
+word, computed from $P$ (Theorem~\ref{frag:thm-slots}); and in rows 18 to
+20, $r$ is the depth of the slots, $n := 2^r$, and $q$ is the number of the
+slots at which some flow has a double (Section~\ref{frag:sec-doubling}).
+Under (H), the least such $d$ is $r + L + 1$ or $r + L$ in rows 18 and 19,
+for the largest level $L$ (Theorem~\ref{frag:thm-doubling}(2) and
+Corollary~\ref{frag:cor-check-double}); in row 20 it is at most $d_{20}(P)
+:= r + (L + 1)(n \lvert V\rvert + 2)$, for the number $\lvert V\rvert$ of
+the vectors of levels, and $d_{20}(P)$ is computed from $P$
+(Theorem~\ref{frag:thm-halving-machines}).}
 \label{frag:tab-fragments}
 \end{table}
 
@@ -798,7 +803,7 @@ lies in one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$
 satisfies \textup{(H)} on $R$ exactly when it satisfies $\Hd{d}$ for the
 $d$ of its row, and whether it does is decided within the cost of its row,
 measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to
-$7$ and $9$ to $19$ is decidable, and so is whether it is stable after $k$
+$7$ and $9$ to $20$ is decidable, and so is whether it is stable after $k$
 rounds, for each given $k$.
 \end{theorem}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
@@ -860,23 +865,24 @@ as far as the shifts of its prefixes fall below $0$, and a word whose
 shifts fell to a new low more than $\nu$ times would repeat a state between
 two such lows, and repeating the part between them would make the heights
 grow without bound, which (H) forbids
-(Theorem~\ref{frag:thm-shift-graded}). Rows 16 to 19 rest on slots
+(Theorem~\ref{frag:thm-shift-graded}). Rows 16 to 20 rest on slots
 (Section~\ref{frag:sec-doubling}): in rows 16 and 17 the flows of words
 keep one frame whose slots hold terms from a finite set, and in rows 18
-and 19 the frame holds doubles of variables, and the programme acts on how
+to 20 the frame holds doubles of variables, and the programme acts on how
 often they are doubled, which a finite graph follows.
 
 The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
-$P$, and those of rows 6 to 10, 12, 15, 18 and 19 are explicit. Deciding (H)
-in rows 14, 15, 18 and 19 is PSPACE-hard, in rows 18 and 19 it takes
+$P$, and those of rows 6 to 10, 12, 15, 18 and 19 are explicit; that of row 20
+is computed from $P$. Deciding (H) in rows 14, 15 and 18 to 20 is
+PSPACE-hard, in rows 18 and 19 it takes
 polynomial space (Theorems~\ref{frag:thm-doubling}
 and~\ref{frag:thm-check-double-cost}), in row 18 each fixed $\Hd{r + c}$
 is decided in nondeterministic logarithmic space, and on the graded programmes in which every index with a position on
 $R$ has exactly two, the negative and the positive literal of one symbol
 $\sy b$, the same for all indices, it takes space exponential in $h$
 only
-(Theorem~\ref{frag:thm-graded-cost}); for deciding (H) in rows 6 to 12, 16 and 17
-we claim no complexity bound. In row 8,
+(Theorem~\ref{frag:thm-graded-cost}); for deciding (H) in rows 6 to 12, 16, 17
+and 20 we claim no complexity bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
 by translating it into monadic second-order logic on finite trees
 (Appendix~\ref{frag:app-rounds}). The procedures of this section were also
@@ -1166,7 +1172,8 @@ Proposition~\ref{frag:prop-fixed-height}(3), does whether testing $\Hd{0},
 \Hd{1}, \dots$ alongside a search for a matching that is not solvable
 decides (H). For the doubling machines without halving slots of
 Section~\ref{frag:sec-doubling}, the least $D$ is known exactly
-(Theorem~\ref{frag:thm-doubling}(2)).
+(Theorem~\ref{frag:thm-doubling}(2)), and with halving slots it is at most
+the height of Theorem~\ref{frag:thm-halving-machines}.
 
 Can the heights grow along one context, repeated? Let $C$ be a context
 with the top occurrence $\tau$ and the bottom occurrence $\beta$, and let
@@ -1786,7 +1793,7 @@ height at least $2h - 1$, and $D(h, h + 1) \ge 2h - 1$.
 
 In $f_h$ the variable $w$ sits at depth $1$ and at depth $h$, and pairs sit
 inside pairs, so $f_h + S$ lies in none of the rows 13 to 15, nor, for $h
-\ge 3$, in the rows 16 to 19 of Section~\ref{frag:sec-doubling}: a
+\ge 3$, in the rows 16 to 20 of Section~\ref{frag:sec-doubling}: a
 symmetric cut other than $\{1, 2\}$, and the slots of a doubling machine of
 depth $r \ge 2$, need a pair at the address $2$ of the left argument, where
 $f_h$ has $w$, which has two places; at the cut $\{1, 2\}$ the slots $(x,
@@ -1806,7 +1813,7 @@ put a variable inside itself.
 % ---------------------------------------------------------------------------
 
 Two more mechanisms bound the flows of the words of a one-symbol programme
-on $\{\sy b\}$, and give rows $16$ to $19$ of
+on $\{\sy b\}$, and give rows $16$ to $20$ of
 Table~\ref{frag:tab-fragments}. In the first, the flows keep one frame,
 and the terms that fill it come from a finite set. In the second, the
 frame holds terms $z$, $(z, z)$, $((z, z), (z, z))$, \dots, and the
@@ -2003,6 +2010,13 @@ a double exactly when all of them accept one word. The matchings that
 need the height of (2) are cycles or lie in cycles, so it is also the least
 $D$ of Proposition~\ref{frag:prop-cycle-rank}(1) for these machines.
 
+The bound $n 2^n$ in (2) counts all the pairs $(\Omega, s)$, and it can be
+sharpened. A vertex $(\Omega, s)$ of $G(P)$ has $s \in \Omega$, so there are
+at most $n 2^{n-1}$ of them; and the edges of $S$ join $(\Omega, s)$ to
+$(\Phi_S(\Omega), \bar s)$ and back, as $\Phi_S(\Phi_S(\Omega)) = \Omega$,
+two different vertices, as $\bar s \ne s$. So each strongly connected
+component of $G(P)$ has at least two vertices, and $L \le n 2^{n-2}$.
+
 A \emph{check-and-double flow} of depth $r$ is a machine flow whose
 doubles are at one or more slots $o_i$ of $t'$, each with a pair
 slot $c_i$ of $t$ holding $(y_i, y'_i)$ or $(y'_i, y_i)$ and a whole slot
@@ -2189,6 +2203,37 @@ and $19$; Appendix~\ref{frag:app-doubling} gives their maps.
 \end{example}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_check_double.py
 
+Flows that are not check-and-double flows can go higher at depth $2$.
+
+\begin{example}[A level $7$ at depth $2$]\label{frag:ex-level-seven}
+At depth $2$, the machine flows
+\begin{leftdisplay}
+A &:= [\sy b^-(((x, y), (x', y))),\ \sy b^+((((y, y), (w, w)), ((w', w'),
+  (w'', w''))))],\\
+B &:= [\sy b^-((((y, y'), u), (y, v))),\ \sy b^+(((w, v), ((y', y'),
+  u)))],\\
+C &:= [\sy b^-(((x, u), (y', (y, y')))),\ \sy b^+((((w, w), u), ((y, y),
+  w')))]
+\end{leftdisplay}
+have no halving slot, and, with $g$ as above, their maps are
+\begin{leftdisplay}
+T_A(k) &= (1 + \max(k_1, k_3), 1, 1, 1), \qquad T_B(k) = (0, k_3, g(k_0,
+  k_2), k_1),\\
+T_C(k) &= (1, k_1, g(k_3, k_2), 0).
+\end{leftdisplay}
+From $0$ the word $A A S B C B C B$ passes through the vectors
+\begin{leftdisplay}
+&(1, 1, 1, 1),\ (2, 1, 1, 1),\ (1, 1, 2, 1),\ (0, 1, 3, 1),\\
+&(1, 1, 4, 0),\ (0, 0, 5, 1),\ (1, 0, 6, 0),\ (0, 0, 7, 0).
+\end{leftdisplay}
+A computation of the vectors $T_w(0)$, which are finitely many, gives $L =
+7$ for $A + B + C + S$ (Appendix~\ref{app:checks}); so this machine
+satisfies (H), by Theorem~\ref{frag:thm-doubling}(1). With the bound $L \le
+n 2^{n-2}$ above, the largest $L$ of the doubling machines of depth $2$
+without halving slots that satisfy (H) lies between $7$ and $16$.
+\end{example}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_doubling_witness.py
+
 Halving slots change the picture: the levels no longer decide (H).
 
 \begin{example}[Halving]\label{frag:ex-halving}
@@ -2262,22 +2307,25 @@ Theorem~\ref{frag:thm-doubling} again. By (3), part (2) of that theorem
 fails with halving slots: no bound $r + L + c$ with a constant $c$ holds
 for all doubling machines that satisfy (H), and a bound $r + L + g(r)$
 would need $g(r) \ge 2^{r-1}$. Such a bound does hold, with some function
-$g$, on the machines that satisfy (H) and have bounded levels. At each depth there are
+$g$, on the machines that satisfy (H). At each depth there are
 finitely many machine flows, up to renaming, as each has at most $3n$
 variables, and so finitely many doubling machines once flows equal up to
 renaming are identified, which changes no matching up to renaming; and a
-machine that satisfies (H) with bounded levels satisfies $\UH$, by
-Proposition~\ref{frag:prop-one-orbit}(2) and Lemma~\ref{frag:lem-levels}.
-So $g(r)$ can be the largest difference between the least uniform height
-of such a machine of depth $r$ and $r + L$. We know no explicit or
-computable such $g$.
+machine that satisfies (H) has bounded levels and satisfies $\UH$
+(Theorem~\ref{frag:thm-halving-machines} below). So $g(r)$ can be the
+largest difference between the least uniform height of such a machine of
+depth $r$ and $r + L$, and this $g$ is computable (the remarks after
+Theorem~\ref{frag:thm-halving-machines}).
 
 Part (1) of Proposition~\ref{frag:prop-halving} has a form at every
 depth, through the stable vectors of words. Let $y$ be a word with a letter other
-than $S$ whose matching closed into a cycle is solvable, as under (H)
-(Proposition~\ref{frag:prop-route-flows}(3)). The vectors $T_{y^i}(0)$ then
-rise with $i$ and stop at a vector $k^*(y)$, the \emph{stable vector} of
-$y$ (Lemma~\ref{frag:lem-gated-laps} below). An arrow $s \to j$ of a flow
+than $S$. The vectors $T_{y^i}(0)$ rise with $i$, as the maps $T_f$ and
+$T_S$ are monotone (Appendix~\ref{frag:app-doubling}); when they are
+bounded, they stop at a vector $k^*(y)$, the \emph{stable vector} of $y$,
+with $T_y(k^*(y)) = k^*(y)$. They are bounded when the matching of $y$
+closed into a cycle is solvable, as under (H)
+(Proposition~\ref{frag:prop-route-flows}(3) and
+Lemma~\ref{frag:lem-gated-laps} below). An arrow $s \to j$ of a flow
 $f$ is \emph{open} at $k \in \mathbb{N}^n$ when some path from $s$ to
 $v_j$, in the graph that joins each slot of $t$ to its variables, passes
 through no pair slot $\gamma \ne s$ with $k_\gamma = 0$; the pair slots other than
@@ -2317,10 +2365,180 @@ follows $y^p$, which has the same stable vector. Under (H), the matching of
 every word closed into a cycle is solvable; so every closed walk of
 $\Delta(P)$ whose arrows have no gates has weight $0$, and (1) of
 Proposition~\ref{frag:prop-halving} is the case of one arrow of weight $-1$
-at depth $1$, with $j = s$ or $j = \bar s$. A cycle of negative weight of $\Delta(P)$, which a machine
-that satisfies (H) with unbounded levels needs by (2) of that proposition,
-must therefore pass through an arrow with a gate that holds no token, at
-that letter, in the run of the word of the cycle from its stable vector.
+at depth $1$, with $j = s$ or $j = \bar s$. Under (H), then, a closed walk
+of nonzero weight that follows a word has a step, at some letter, whose
+arrow has a gate that holds no token in the run of the word from its stable
+vector. What such steps leave over is their surplus.
+
+Let $k^0, k^1, \dots$ be the run of a word $y$ from a vector $k$, and $s_0
+\to s_1 \to \cdots$ a walk that follows $y$. The \emph{surplus} of its step
+$s_{i-1} \to s_i$ in that run is $k^i_{s_i} - k^{i-1}_{s_{i-1}} - c$, for
+the weight $c$ of the step: how far the level at $s_i$ lies above the level
+at $s_{i-1}$ plus the weight. A step of $S$ has the surplus $0$, as
+$T_S(k)_{\bar s} = k_s$. The surplus of an arrow $s \to j$ of a flow $f$ at
+$k$ is that of the step $s \to j$ in the run of $f$ from $k$, $T_f(k)_j -
+k_s - (\mathrm{dbl}_j - \mathrm{pr}_s)$.
+
+\begin{lemma}[Surplus]\label{frag:lem-surplus}
+Let $P$ be a doubling machine of depth $r$.
+\begin{enumerate}
+\item Let $s \to j$ be an arrow of a flow of $P$, open at $k \in
+  \mathbb{N}^n$. Its surplus at $k$ is at least $0$, and at least $1$ when
+  $s$ is a pair slot with $k_s = 0$.
+\item Let $y$ be a word and $k \in \mathbb{N}^n$ with $T_y(k) = k$. The
+  weight of a closed walk that follows $y$ is minus the sum of the
+  surpluses of its steps in the run of $y$ from $k$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+In (1), when $s$ lies in the piece of $v_j$ at $k$, the level at $j$ is at
+least $\mathrm{dbl}_j + k_s - \mathrm{pr}_s$ by the definition of $T_f$; and
+when $s$ is a pair slot with $k_s = 0$, the level at $j$ is still at least
+$\mathrm{dbl}_j$, which is $k_s$ plus the weight plus $1$. In (2), the
+differences of the levels add up to $0$ along a closed walk, as the run
+comes back to $k$.
+
+\begin{lemma}[Laps at fixed points]\label{frag:lem-fixed-laps}
+Let $P$ be a doubling machine of depth $r$, $z = z_1 \cdots z_\ell$ a word
+with a letter other than $S$, and $k \in \mathbb{N}^n$ with $T_z(k) = k$;
+let $k^0, \dots, k^\ell$ be the run of $z$ from $k$.
+\begin{enumerate}
+\item The vectors $T_{z^i}(0)$ are bounded, and $k^*(z) \le k$, entry by
+  entry. If a closed walk of $\Delta(P)$ follows $z$ and its step at each
+  letter $z_i$ is open at $k^{i-1}$, then its step at each letter $z_i$ is
+  also open at the vector before $z_i$ in the run of $z$ from $k^*(z)$.
+\item If such a walk has a step of positive surplus in the run of $z$ from
+  $k$, the matching of $z$ closed into a cycle is not solvable.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The vectors $T_{z^i}(0)$ lie below $T_{z^i}(k) = k$, as the maps are
+monotone. For the rest of (1), the proof (Appendix~\ref{frag:app-doubling})
+compares the runs of $z z z \cdots$ from $k$ and from $k^*(z)$: a position,
+a time and a slot, at which the first run is higher than the second is the
+end of the arrow of another such position, so it lies on a cycle of the
+map that sends each position to the end of its arrow; and a gate of the
+walk that held no token in the run from $k^*(z)$ would put a second
+position at one time on the cycle of the walk. In (2), the surpluses in the
+run from $k$ are at least $0$ by Lemma~\ref{frag:lem-surplus}(1), and one is
+positive, so the walk has a negative weight by
+Lemma~\ref{frag:lem-surplus}(2); by (1) its steps are open in the run from
+$k^*(z)$, where Lemma~\ref{frag:lem-gated-laps}(3) would give it the weight
+$0$ if the matching were solvable. A walk that goes round $p$ times follows
+$z^p$, with $T_{z^p}(k) = k$ and the same stable vector, and a solution of
+the matching of $z$ closed into a cycle, repeated, solves that of $z^p$; so
+the lemma, applied to $z^p$, covers such walks too.
+
+\begin{theorem}[Ring criterion]\label{frag:thm-ring-criterion}
+Let $P$ be a doubling machine of depth $r$, and $y$ a word with a letter
+other than $S$. The matching of $y$ closed into a cycle is solvable exactly
+when
+\begin{enumerate}
+\item the vectors $T_{y^i}(0)$, $i \ge 0$, are bounded; and
+\item for each $p \ge 1$, no closed walk of $\Delta(P)$ that follows $y^p$,
+  and whose steps are open in the run of $y^p$ from $k^*(y)$, has a step
+  of positive surplus in that run.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The direction $\Rightarrow$ follows from
+Lemma~\ref{frag:lem-gated-laps}(1) and (3), applied to $y^p$, and from
+Lemma~\ref{frag:lem-surplus}: in the run from
+$k^*(y)$, which comes back to $k^*(y)$, the surpluses of such a walk are at
+least $0$ and add up to minus its weight, which is $0$. For $\Leftarrow$,
+the proof (Appendix~\ref{frag:app-doubling}) builds a solution from the run
+of $y$ from $k^*(y)$. In each instance of a flow, the pair slots that hold
+no token are taken out of the graph that joins each slot of the left
+argument to its variables, and each connected component $A$ of what is
+left gets an unknown $Z_A$: its variables take the value $Z_A^{[\lambda]}$,
+where $\lambda$ is the largest of $0$ and the numbers $k_s -
+\mathrm{pr}_s$ over its slots $s$, for the vector $k$ in front of the
+instance. Each slot of
+a left argument then asks for an equation between the unknown $Z_B$ of the
+component that faces it and those of its own components, of one of three
+kinds: $Z_B = Z_A$, $Z_B = Z_A^{[e]}$ with $e \ge 1$, or $Z_B =
+(Z_A^{[\lambda]}, Z_{A'}^{[\lambda']})$ at a pair slot that holds no token.
+Each component is on the left of at most one equation, so the equations of
+the first kind join the components into classes, each with at most one
+equation of the other kinds, its \emph{binding}. The equations are solved
+from the classes without a binding upwards, unless the bindings form a
+cycle; and the arrows of such a cycle form a closed walk, open in the run,
+with a step of positive surplus at each binding, which (2) excludes.
+Without halving slots, every arrow has a weight of at least $0$ (the proof
+of Proposition~\ref{frag:prop-halving}), so the surpluses in (2), at least
+$0$ and adding up to minus a weight, are all $0$, and the criterion is (1)
+alone.
+
+The \emph{level graph} $\Pi(P)$ of a doubling machine $P$ has the vertices
+$(k, s)$ for the vectors $k$ in the set $V$ of the vectors $T_w(0)$, for
+all words $w$, the empty word included, and the slots $s$. For each flow
+$f$ of $P$ and each arrow $s \to j$ of $f$ open at $k$, it has an edge from
+$(k, s)$ to $(T_f(k), j)$ whose surplus is that of the arrow at $k$; and
+$S$ gives an edge of surplus $0$ from $(k, s)$ to $(T_S(k), \bar s)$. So
+$\Pi(P)$ is finite exactly when the levels of $P$ are bounded, and then it
+has $n \lvert V\rvert$ vertices.
+
+\begin{theorem}[Doubling machines with halving]\label{frag:thm-halving-machines}
+Let $P$ be a doubling machine of depth $r$, with or without halving slots.
+The following are equivalent: (a) $P$ satisfies \textup{(H)} on $\{\sy
+b\}$; (b) $P$ satisfies $\UH$ on $\{\sy b\}$; (c) the levels of $P$ are
+bounded, and no cycle of $\Pi(P)$ has an edge of positive surplus; (d)
+every word with a letter other than $S$ satisfies (1) and (2) of
+Theorem~\ref{frag:thm-ring-criterion}. When they hold, $P$ satisfies
+$\Hd{d}$ on $\{\sy b\}$ for $d := r + (L + 1)(n \lvert V\rvert + 2)$.
+\end{theorem}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_doubling_witness.py
+
+The proof is in Appendix~\ref{frag:app-doubling}. By
+Proposition~\ref{frag:prop-route-flows}(3), (a) asks that the matching of
+every word closed into a cycle be solvable, so (a) $\iff$ (d) is
+Theorem~\ref{frag:thm-ring-criterion}; and (c) $\Rightarrow$ (d), as the vectors
+$T_{y^i}(0)$ lie in $V$, and a closed walk of
+Theorem~\ref{frag:thm-ring-criterion}(2) runs through vectors of $V$ and
+gives a closed walk of $\Pi(P)$. For (a) $\Rightarrow$ (c), a
+cycle of $\Pi(P)$ through $(k, s)$ spells a word $z$ with $T_z(k) = k$, and
+an edge of positive surplus on it would make the matching of $z$ closed
+into a cycle unsolvable, by Lemma~\ref{frag:lem-fixed-laps}(2); and (H)
+bounds the levels, by Lemma~\ref{frag:lem-bounded-walks}. That lemma cuts a
+word along a factorisation tree, for the maps that send each slot to the
+end of its arrows along a word; by the factorisation forest theorem, due to
+Simon, every word has such a tree whose height is at most a number that
+depends only on the finite monoid of these maps
+\cite[Section~2]{Kufleitner2007}. At a node whose children all have one
+idempotent map $e$, a walk that crosses many children is back at one slot
+$c$ at each border between them, and its part between two borders weighs
+$0$, by Lemma~\ref{frag:lem-gated-laps}(3), when no level at the other
+slots that $e$ sends to $c$ is lower at the second border than at the
+first: these levels decide whether its steps are open, and at the borders
+they take boundedly many values. For (c) $\Rightarrow$ (b), the solution of
+Theorem~\ref{frag:thm-ring-criterion} with $\nil$ for its free unknowns
+gives a class with a binding a value at most $L + 1$ higher than those of
+the classes that it names, and the steps of positive surplus along a chain
+of bindings start from different vertices of $\Pi(P)$, as a repeat would
+close a cycle through one of them; every path of instances lies in such a
+cycle, and Proposition~\ref{frag:prop-fixed-height}(1) gives $\Hd{d}$.
+
+In Example~\ref{frag:ex-halving}, $V = \{0\}$, and the arrow $0 \to 0$ of
+$g$, open at $0$ as it has no gate, starts from the pair slot $0$, which
+holds no token; so it is a loop of $\Pi(P)$ of surplus $1$, and (c) fails,
+as (H) does. Without halving slots, the surpluses along a cycle of
+$\Pi(P)$, which are at least $0$ and add up to minus its weight, are all
+$0$, so (c) is (d) of Theorem~\ref{frag:thm-doubling}.
+Proposition~\ref{frag:prop-halving}(2) asks that $\Delta(P)$ have no cycle
+of negative weight; the theorem does not. By (a) $\iff$ (b) and
+Proposition~\ref{frag:prop-fixed-height}(3), testing $\Hd{0}, \Hd{1},
+\dots$ alongside a search for a matching that is not solvable decides (H)
+on doubling machines; deciding it is PSPACE-hard by
+Theorem~\ref{frag:thm-doubling}(3), and we claim no upper bound on its
+cost. Under (H), a search finds the finitely many vectors of $V$, and
+testing $\Hd{0}, \dots, \Hd{d}$ (Proposition~\ref{frag:prop-fixed-height}(2))
+finds the least uniform height; so the function $g$ above is computable,
+depth by depth. The height of the theorem depends on the number of the
+vectors of $V$, not on $r$ and $L$ alone; how fast $g$ must grow is open
+(Section~\ref{rel:open}).
 
 % ---------------------------------------------------------------------------
 \subsection{Limits}\label{frag:sec-limits}

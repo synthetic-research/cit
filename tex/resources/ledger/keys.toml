@@ -472,3 +472,21 @@ label = "frag:lem-greedy-records"
 
 [RES-156]
 label = "frag:lem-monotone-runs"
+
+[RES-157]
+label = "frag:ex-level-seven"
+
+[RES-158]
+label = "frag:lem-surplus"
+
+[RES-159]
+label = "frag:lem-fixed-laps"
+
+[RES-160]
+label = "frag:thm-ring-criterion"
+
+[RES-161]
+label = "frag:thm-halving-machines"
+
+[RES-162]
+label = "frag:lem-bounded-walks"

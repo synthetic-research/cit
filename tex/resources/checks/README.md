@@ -11,7 +11,7 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 - `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
   complexities, the one-variable compiler, the rank problems).
-- `fragments/`: twenty-two scripts for Section 7 (condition (H) and its
+- `fragments/`: twenty-three scripts for Section 7 (condition (H) and its
   fragments).
 - `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
   the composition bound, the scanner, and the test of closing of the
@@ -44,7 +44,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 38 scripts end with status 0.
+agreed. All 39 scripts end with status 0.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -63,7 +63,7 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the thirteen scripts in `deciding/`, these are the outputs recorded
   when the scripts were first run. The runs for the paper reproduce every
   one of them byte for byte.
-- For the twenty-two scripts in `fragments/`, the outputs are those of the runs
+- For the twenty-three scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
 - For the two scripts in `composition/`, `check-output.txt` is the output
@@ -292,6 +292,27 @@ programmes.
   word does not unify; without one the levels are bounded, with L = 3.
   Supports `frag:cor-check-double`, `frag:thm-check-double-cost` and
   `frag:ex-check-double-sums`. 0.3 s. `1084196ecbdf7ec4`. Its output is
+  that of its first run, reproduced byte for byte.
+- `check_H_doubling_witness.py`. Doubling machines and their level graphs.
+  For the machine A + B + C + S of `frag:ex-level-seven`, the printed maps
+  agree with the level map of `frag:lem-levels`, computed from the pieces
+  of the terms, on every vector T_w(0); the word A A S B C B C B gives the
+  eight printed vectors; the vectors T_w(0) are finitely many, with L = 7;
+  and the token graph G(P) has no cycle through an edge of weight 1 and
+  gives the same L. For every machine the script builds the level graph
+  Pi(P) of `frag:thm-halving-machines` from the terms, checks
+  `frag:lem-surplus` on every edge, and compares the criterion of the
+  theorem with the direct unification of the cycles of words. Example
+  `frag:ex-halving` fails, with a loop of surplus 1; C_2 + S of
+  `frag:prop-halving`(3) meets the criterion. Of 200 random machines at
+  depth 1 and 600 at depth 2 (fixed seeds), 47 and 262 reach a level above
+  12 and are skipped; 66 and 196 fail, each with a cycle of Pi(P) whose
+  word does not unify; and 87 and 142 meet the criterion, with every
+  closed word of at most 4 letters unifying within the height
+  r + (L + 1)(n|V| + 2) of the theorem. Of the 142, 42 have a halving slot
+  and 7 a cycle of negative weight in the arrow graph; at depth 1 none has
+  a halving slot. Supports `frag:ex-level-seven` and
+  `frag:thm-halving-machines`. 1.1 s. `80d4444da38284a3`. Its output is
   that of its first run, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
