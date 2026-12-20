@@ -487,3 +487,12 @@ label = "proofs:prop:rec-unit-sequents"
 
 [LOG-166]
 label = "proofs:prop:rec-foci"
+
+[LOG-167]
+label = "proofs:lem:rec-reweight"
+
+[LOG-168]
+label = "proofs:thm:rec-misses"
+
+[LOG-169]
+label = "proofs:prop:rec-small"

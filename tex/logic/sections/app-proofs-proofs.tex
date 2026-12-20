@@ -1326,6 +1326,49 @@ the closure of $\eqto{w_1 + \dots + w_k}$; by
 Proposition~\ref{proofs:prop:rec-tensors}(3) they are $\eqto{w_1 + \dots +
 w_k}$. \qed
 
+\paragraph{Proof of Lemma~\ref{proofs:lem:rec-reweight}.} (1) Number the
+leaves of $F := \alpha^* \tm ((\alpha^* \tm \alpha)^* \tm \alpha)$ from
+$1$ to $4$, so that $J_1 = \{1, 2\}$ and $J_2 = \{3, 4\}$. The tests of
+$F$ are the points of $F^* = \alpha \tp ((\alpha^* \tm \alpha) \tp
+\alpha^*)$, the closure of the sums $u + e + x$ of a point $u$ of $A$ at
+the leaf $1$, a map $e \colon A \to A$ with its inputs at the leaf $2$ and
+its outputs at $3$ (Theorem~\ref{thm:interval-formulas}(2)), and a test
+$x$ of $A$ at the leaf $4$; by stability
+(Proposition~\ref{prop:lattice}(1)), a series is a point of $F$ exactly
+when it passes these sums. In an accepted interaction of $u + e + x$ with
+$\omega \cdot \pi$, each literal at the leaf $2$ of an instance of a clause
+$C$ of $e$ is linked to its own instance of $w_{J_1}$, whose other literal
+is linked to $u$, and each literal at the leaf $3$ to its own instance of
+$w_{J_2}$, linked to $x$; no other instance of the wires occurs. So the
+interaction has the weight of the same interaction of $u + e_\omega + x$
+with $\pi$, and the outcomes agree. With $\pi$ the wires compose as
+identities, so the outcome is $x \circ (e_\omega \circ u)$. Hence $\omega
+\cdot \pi$ is a point exactly when $e_\omega \circ u$ passes every test of
+$A$ for every map $e$ and every point $u$, that is, when every $e_\omega$
+is a map (Theorem~\ref{thm:interval-formulas}(2)). If the only map is
+$w$, with one literal on each side, then $w_\omega = \omega_1 \omega_2 w$
+is a map exactly when $\omega_1 \omega_2 = 1$.
+
+(2) Let the focus be $\Frec$, $\Fconv$ or some $\Frec^\Lambda$ with $1
+\in \Lambda$. The series $e_0 := [\sy a'^+(y)]$ and $e_1 := [\sy a^-(x),
+\sy a^-(x'), \sy a'^+(x)]$ send $g$ to $g$, read on $\sy a'$: the clause
+$[\sy a^+(y)]$ of $g$ has no partner in $e_0$, and caps the two literals
+of $e_1$ with two instances, at different positions, without automorphism,
+leaving $[\sy a'^+(x)]$ with the weight $1$; the constant $[\nil]$ passes.
+By transfer (Lemma~\ref{lem:transfer}) both are maps $A_g \to A_g$, and
+$e_0 \ne w$; $e_0$ is the map of Lemma~\ref{proofs:lem:rec-maps}(3). The series $t := [\sy a^-(v), \ksym(\nil)]$ meets $g$ in
+$[\ksym(\nil)] + [\nil] = a_{[\nil]}$, which the focus accepts, so it is a
+test of $A_g$. By the computation of~(1), $\omega \cdot \pi$ meets the
+tests $g + e_1 + t$ and $g + e_0 + t$ of $F$ in $t \circ ((e_1)_\omega
+\circ g) = \omega_1^2 \omega_2 [\ksym(\nil)] + [\nil]$ and in $\omega_2
+[\ksym(\nil)] + [\nil]$. The focus accepts such a scalar only when it is
+$a_{[\nil]}$: at $\Frec^\Lambda$, its record-free configuration $[\nil]$,
+with the weight $1$, must be $\lambda K$ with $\lambda = 1$ and $K =
+[\nil]$, whose record has the weight $1$; at $\Fconv$, a record-free
+configuration with the weight $1$ leaves the single term $a_{[\nil]}$ in
+the convex combination. So $\omega_1^2 \omega_2 = \omega_2 = 1$, and
+$\omega_1 = \omega_2 = 1$. \qed
+
 \paragraph{Proof of Proposition~\ref{proofs:prop:genuine-wire}.} By
 Lemma~\ref{observation:lem-roots}, a genuine test $T$ passes a genuine
 point $r$ exactly when $T \circ r = \rts(r) \, \rts(T)$, one configuration
@@ -1611,7 +1654,31 @@ other than $b$ and $b_G$, and $\theta^{b_G \cup b_H}$. By~$(**)$, with $E
 $V_{b_H}$ to the result of executing the leaves of $G$ outside $b$ in
 $u^G$ and the $\theta^{b'}$ of the blocks of $G$ other than $b$, with the
 shift $M M_V$ at $b_G$, which satisfies $\cl(V_b)$ by~(2) for $G$. By
-transfer, $\Psi$ sends $r^H$ into $\cl(V_b)$ too. \qed
+transfer, $\Psi$ sends $r^H$ into $\cl(V_b)$ too.
+
+For the last sentence, fix a focus, \tgt\ types of the atoms and a
+switching $s$ of $F$, with the blocks $b_1, \dots, b_k$, and let $T_s :=
+T_{b_1} \tm \dots \tm T_{b_k}$. We show by induction on $F$ that the sum
+$\delta_s$ of the wires that join each leaf of $F$ to its copy in $T_s$ is
+a map $F \to T_s$. For a leaf, $\delta_s$ is the wire. For $G \tm H$, the
+par hangs on one premise, so the blocks are those of $G$ and of $H$, $T_s
+= T_G \tm T_H$ for theirs, and $\delta_s$ is the par of $\delta_G$ and
+$\delta_H$, a map as the connectives are functors
+(Theorem~\ref{thm:interval-formulas}(3)). For $G \tp H$, let $b_G$ be the
+block of $G$ that contains its root, which a path of kept premises joins
+to a leaf, and $b_H$ likewise; the tensor merges $b_G$ and $b_H$ and keeps
+the other blocks, so $T_s = (T_{b_G} \tp T_{b_H}) \tm R_G \tm R_H$, where
+$T_G = T_{b_G} \tm R_G$ and $T_H = T_{b_H} \tm R_H$. Then $\delta_s$ is
+the tensor of $\delta_G$ and $\delta_H$ followed by two weak
+distributivities $(A \tm R) \tp B \to (A \tp B) \tm R$. The series of
+such a distributivity, the wires that join each leaf to its copy, is that
+of a proof net, given by a proof (Danos and Regnier's theorem), so it is a
+point at every focus (Lemma~\ref{lem:nets-uniform}) and a map
+(Theorem~\ref{thm:interval-formulas}(2)); and wires compose as
+identities. A sum $\sum_b \theta^b$ of tests of the $T_b$ is a point of $T_{b_1}^* \tp
+\dots \tp T_{b_k}^*$, that is, a test of $T_s$, and $(\sum_b \theta^b)
+\circ \delta_s$ is $\sum_b \theta^b$, read on the leaves of $F$; by
+transfer (Lemma~\ref{lem:transfer}) it is a test of $F$. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:rec-tight}.} Proof nets give
 uniform points (Lemma~\ref{lem:nets-uniform}). Conversely, let $u$ be a
@@ -1868,13 +1935,7 @@ with $p_0^{(i)}$ the copy of $p_0$ on $\sy a'_i$. It sends each sum $u_1 +
 p_0^{(n+1)} + \dots + p_0^{(m)}$, on the outputs, a point of $A^{\tp m}$;
 by transfer (Lemma~\ref{lem:transfer}) and
 Theorem~\ref{thm:intervals}(2), $f$ is a map, again a point of a formula
-without proof net. The only proof net of $(\alpha^* \tm \alpha)^* \tm
-(\alpha^* \tm \alpha)$ links each leaf of the first copy of $\alpha^* \tm
-\alpha$ to the leaf of the other sign in the second. If $A$ is not rigid,
-(1) applies. If it is, the points of $\alpha^* \tm \alpha$ are $w$ alone,
-and the series $w$ on the two leaves of the second copy sends $w$ to $w$,
-as the clause of $w$ on the first copy has no partner; so it is a map, a
-point other than the proof net. \qed
+without proof net. \qed
 
 \paragraph{Proof of Lemma~\ref{proofs:lem:rec-maps}.} Under $\alpha
 \mapsto A$, the points of $\alpha^* \tm \alpha$ are the series that pass
@@ -1969,7 +2030,130 @@ read on $\sy a'$. Each clause of $f$, with the literals $\sy a^-(s_1),
 \dots, \sy a^-(s_k)$ on $\sy a$, the literals $L$ on $\sy a'$ and the
 plain terms $Q$, is capped by $u_0$ in one way, with the residual $L \, Q
 \, [s_1, \dots, s_k]$; this is a variant of $[\sy a'^+(y), y]$ exactly
-for $w$ and for $[\sy a'^+(y), y]$, whose weights must add up to $1$. \qed
+for $w$ and for $[\sy a'^+(y), y]$, whose weights must add up to $1$.
+
+The anchored atom $A_g$ of Lemma~\ref{proofs:lem:rec-reweight} is none
+of these types. The series $t := [\sy a^-(v), \ksym(\nil)]$ is a test of
+$A_g$ (proof of that lemma). It meets each generating point $Q M +
+\rec(M)$ of an $A[\mathcal Q]$, $q_n^d M + \rec(M)$ or $q_n^d M + [\sy
+a^+(b)] + \rec(M)$ of an $A_\#^d$, and $u_0$, in a scalar each of whose
+configurations has a term $\ksym(s)$, as every residual keeps the term
+$\ksym(\nil)$ of $t$; $\Frec$ rejects it, so $t$ is not a test of these
+types. And $g$ meets a generating test $Q^- K + \rec(K)$ of an
+$A^{[\mathcal Q]}$, for a record-free $K \ne [\nil]$, in a scalar with
+the two record-free configurations $K$, with a positive weight, and
+$[\nil]$, which $\Frec$ rejects; so $g$ is not a point of
+$A^{[\mathcal Q]}$. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:rec-misses}.} The
+isomorphisms of associativity and commutativity relabel leaves
+(Theorem~\ref{thm:interval-formulas}(3)), so we may take the subformulas
+named up to associativity and commutativity to be subformulas.
+
+(1) Let $h$ be the series $g$ on the output copy of the leaves of $G$,
+read as a morphism from $G$ to $G$. For a point $v$ of $G$, the clauses of
+$v$ with literals have no partner in $h$, so $h \circ v = g + \lfree(v) =
+g$, and $h$ is a map $G \to G$ (Theorem~\ref{thm:interval-formulas}(2)).
+Read with the two copies exchanged, it is a map $h^* \colon G^* \to G^*$
+with $g$ on its input copy; the connectives are functors
+(Theorem~\ref{thm:interval-formulas}(3)), so the sum $E$ of $h^*$ at the
+leaves of $G^*$ and of the wires at the other leaves of $F$ is a map $F
+\to F$. As the wires compose as identities, $E \circ u$ is the result of
+executing the leaves of $G^*$ in $u + g$, a point of $F$ without literals
+at these leaves; if $u$ is the series of a proof net, $E \circ u$ is not.
+
+(2) Let $\alpha$ stand for $A$. If $A$ is not rigid,
+Proposition~\ref{proofs:prop:rec-one}(1) applies. Otherwise the only point
+of $\alpha^* \tm \alpha$ is $w$, with $\lfree(w) = \zs$, and a mixed
+cluster contains the subformula $(\alpha^* \tm \alpha)^*$, so~(1) applies
+with $G = \alpha^* \tm \alpha$. Next let $G := X^* \tm X$ and $H := G^*
+\tm G$, and write $H = (X_1 \tp X_2^*) \tm (X_3^* \tm X_4)$ for its four
+copies of $X$. The identity linking is a proof net of $G$, whose series is
+a point (Lemma~\ref{lem:nets-uniform}). If the points of $G$ are the series
+of its proof nets, they are sums of wires, so~(1) applies to $H$.
+Otherwise let $p$ be a point of $G$ that is not. The map $G \to G$ that
+sends $f$ to $f \circ p$ is the par of the dual of $p$ and of the identity
+of $X$ (Theorem~\ref{thm:interval-formulas}(3)); its series $\nu_p$ is
+$p$, read on the leaves of $X_3^*$ and $X_1$, plus the identity linking of
+$X_2^*$ and $X_4$, and it is a point of $H$. Suppose that $\nu_p$ is the
+series of a proof net. Then $p$ is a sum of wires with the weight $1$, the
+series of a linking $\ell$ of $X_3^* \tm X_1$. Take a switching of $X_3^*
+\tm X_1$, the same switching of the pars of $X_3^*$ and $X_1$ in $H$, any
+switching of the pars of $X_2^*$ and $X_4$, and let the root of $H$ keep
+$X_1 \tp X_2^*$ and the par $X_3^* \tm X_4$ keep $X_4$. The part $S$ of
+this switching graph made of the trees of $X_1$ and $X_3^*$ and the pairs
+of $\ell$ meets the rest in one edge only, from the root of $X_1$ to the
+tensor; as the switching graph is a tree, so is $S$, and adding the root
+par of $X_3^* \tm X_1$, which hangs on one premise, gives the switching
+graph of $\ell$, a tree. So $\ell$ is a proof net, and $p$ is the series
+of one, a contradiction: $\nu_p$ is a point of $H$ that is not the series
+of a proof net.
+
+(3) The maps $A \to A^*$ are the points of $A^* \tm A^*$
+(Theorem~\ref{thm:interval-formulas}(2)), the tests of $A \tp A$, and the
+maps $A^* \to A$ are the tests of $A^* \tp A^*$. For such maps $z$ and
+$y$, $y \circ z$ is a map $A \to A$, so it is $w$, and $z \circ y$ is a map
+$A^* \to A^*$, also $w$, as these are the maps $A \to A$ read with the two
+copies exchanged. So $z$ is an isomorphism, with the inverse $y$.
+
+(4) Let $\alpha$ stand for $A$, and let $F_1 := (\alpha \tp \alpha)^*
+\tm (\alpha \tp \alpha)$ and $F_2 := (\alpha \tm \alpha)^* \tm (\alpha \tm
+\alpha)$. Each has two proof nets. $F_3 = (\alpha_1^* \tp \alpha_2^*) \tm
+\alpha_3^* \tm \alpha_4 \tm (\alpha_5 \tp \alpha_6)$, with its leaves
+numbered, has the blocks $\{1, 2\}$, $\{3\}$, $\{4\}$ and $\{5, 6\}$ in
+every switching, and its proof nets are the linkings whose pairs join
+these blocks in a tree: $3$ with $5$ or $6$, $4$ with $1$ or $2$, and the
+remaining pair; four in all. If $A$ is not rigid,
+Proposition~\ref{proofs:prop:rec-one}(1) applies to the three formulas. If
+$A \tp A$ has no test, the points of $\alpha \tp \alpha$ are $\pol(\false)
+= \true$, all series. In $F_1$ and in $F_3$, $\alpha \tp \alpha$ is an
+argument of the par at the root, and the points of a par $C \tm D$ are the
+maps $C^* \to D$ (Theorem~\ref{thm:interval-formulas}(2)), all series when
+every series is a point of $D$; so every series is a point of $F_1$ and of
+$F_3$. If $A^* \tp A^*$ has no test, the same holds for $\alpha^* \tp
+\alpha^*$ in $F_2$ and in $F_3$. Otherwise, by~(3), $A$ has inverse maps
+$z \colon A \to A^*$ and $y \colon A^* \to A$. Let $\pi$ be the series of a
+proof net of $F_1$ or of $F_3$, and let $5$ and $6$ be the leaves of its
+cluster $\alpha \tp \alpha$. Composing $\pi$ with $z$ at the leaf $6$
+gives, by functoriality, a point of the formula with $\alpha^*$ at the
+leaf $6$, whose cluster $\alpha_5 \tp \alpha_6^*$ is mixed; executing the
+leaves $5$ and $6$ against $w$, as in~(1), gives a point without literals
+at them; and composing with $y$ at the leaf $6$ gives a point of the first
+formula without literals at the leaf $5$, as the wire at $5$ carries
+nothing, whatever $y$ leaves at $6$. It is not the series of a proof net.
+For $F_2$, the same holds with the cluster $\alpha^* \tp \alpha^*$ and
+with $y$ and $z$ exchanged. So $F_3$ is never characterised, and $F_1$ or
+$F_2$ is not.
+
+(5) Let $\alpha$ stand for $A$. If $A$ is not rigid, or if $A \tp A$ and
+$A^* \tp A^*$ both have tests, the argument of~(4) applies to the cluster
+with two arguments $\alpha$, which contains the subformula $\alpha \tp
+\alpha$. Otherwise say that $A \tp A$ has no test; the other case is the
+same with $\alpha^* \tp \alpha^*$. Let $\mathsf G$ be the type with every
+series as a point and no test, and $\mathsf L$ the type with no point and
+every series as a test. At the three foci, if a test $x$ passes a series
+$u$, it does not pass $u + [K]$ for some record-free configuration $K$, as
+$x \circ (u + [K]) = x \circ u + [K]$: at $\Frec$ and at $\Frec^\Lambda$
+an accepted scalar has a single record-free configuration, and $K$ may
+differ from it, and at $\Fconv$ the record-free configurations of an
+accepted scalar have weights that add up to $1$. So $\pol(\true) =
+\false$, and for a type $C$:
+\begin{itemize}
+\item $\mathsf G \tm C = \mathsf G$, as its points are $\pol(\false)$ and
+  its tests $\cl(\false) = \pol(\true)$;
+\item if $C$ has a point $u$, then $\mathsf G \tp C = \mathsf G$, as a
+  test would pass $s + u$ for every series $s$, both $\zs + u$ and $[K] +
+  u$;
+\item if $C$ has no point, $\mathsf G \tp C = \mathsf L$, as its points
+  are $\cl(\false) = \false$; and $\mathsf L \tp C = \mathsf L$;
+\item $\mathsf L \tm C$ is the dual of $\mathsf G \tp C^*$, so it is
+  $\mathsf L$ or $\mathsf G$.
+\end{itemize}
+The subformula $\alpha \tp \alpha$ has the type $\mathsf G$, so every
+subformula that contains it, and $F$ itself, has the type $\mathsf G$ or
+$\mathsf L$. As the series of a proof net of $F$ is a point
+(Lemma~\ref{lem:nets-uniform}), $F$ has the type $\mathsf G$, and every
+series is a point of $F$. \qed
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:rec-rigid}.} At $\Frec$:
 $x_h$ meets $u_g$ in $M_g + \rec(M_g)$, through the links of $D_g$ with
@@ -2161,6 +2345,87 @@ would pass $x_G + x_H$, a point of $G^* \tp H^*$, for such tests with $K_G
 standing alone, which none of the three foci accepts. A tensor with a
 factor without points has the points $\pol(\true) = \false$. \qed
 
+\paragraph{Proof of Proposition~\ref{proofs:prop:rec-small}.} (1) In
+every switching of $F$, each leaf $\beta_j^*$ is a block, and the leaves
+$\gamma_i$ form one block. A linking pairs each $\beta_j^*$ with a leaf
+$\gamma_{\sigma(j)}$ of the same atom, for a bijection $\sigma$, and joins
+the blocks in a star, a tree; so the proof nets are these $\sigma$, with
+the series $f_\sigma$, and there is none unless each atom occurs as often
+among the $\beta_j$ as among the $\gamma_i$. The points of $F$ are the
+maps $\beta_1 \tp \dots \tp \beta_n \to \gamma_1 \tp \dots \tp \gamma_m$
+(Theorem~\ref{thm:interval-formulas}(2)), and we argue as in the proof of
+Proposition~\ref{proofs:prop:rec-tensors}(2), with the terms of the paired
+atom of each atom at its leaves. The records of the outcome are those of
+the $N_{g_i}$, each built from the ground terms of one atom, while the
+capping of a clause of a map $f$ gives each of its literals a term
+$\ksym(o', s)$ or $\ksym(o, r)$ with the ground terms of the atom of its
+leaf; so a clause of $f$ with literals at leaves of two atoms has the
+weight $0$. The equations at the records of an atom $\gamma$ then involve
+only its $n_\gamma$ inputs and $m_\gamma$ outputs, and they are those of
+that proof; at $\kappa_h$ they give $\sum_i \varepsilon_{i h} + l_h =
+m_\gamma - n_\gamma$. So if $\gamma$ occurs less often among the outputs
+than among the inputs, there is no map, and otherwise, atom by atom, $W$
+is the matrix of a permutation, and $f = f_\sigma$ with $\gamma_{\sigma(j)}
+= \beta_j$; conversely each such $f_\sigma$ is the series of a proof net,
+a map.
+
+(2) By Danos and Regnier's theorem, a formula has a proof net exactly when
+it is provable without the mix rule. A provable formula has as many leaves
+$\alpha$ as $\alpha^*$, so two or four here. With two, $\alpha^* \tm
+\alpha$ is the only one, as $\alpha \tp \alpha^*$ is mixed. With four, two
+$\alpha$ and two $\alpha^*$, take the formula up to associativity and
+commutativity. If its root is a tensor, its arguments are provable, with
+two leaves each: $(\alpha^* \tm \alpha) \tp (\alpha^* \tm \alpha)$. If its
+root is a par, the sequent of its arguments, leaves and tensors, is
+provable. Four leaves are not provable without the mix rule, nor are two
+tensors of two leaves, as the tensor rule would leave a leaf alone. Two
+leaves and a tensor of two leaves of one sign give $(\alpha \tp \alpha)^*
+\tm (\alpha \tp \alpha)$ and $(\alpha \tm \alpha)^* \tm (\alpha \tm
+\alpha)$. A leaf $x$ and a tensor of three leaves that is not mixed joins
+a leaf $y$ and a par $z \tm v$ of two leaves; a proof of $\vdash x, y \tp
+(z \tm v)$ ends with the tensor rule, and as a leaf alone is not
+provable, it proves $\vdash x, y$ and $\vdash z \tm v$, so $\{x, y\}$ and
+$\{z, v\}$ are pairs of dual leaves, which gives $\alpha^* \tm (\alpha \tp (\alpha^* \tm
+\alpha))$ and $\alpha \tm (\alpha^* \tp (\alpha^* \tm \alpha))$, that is,
+$((\alpha^* \tm \alpha) \tp \alpha^*) \tm \alpha$.
+
+The first two are settled by Propositions~\ref{proofs:prop:rec-one}(1)
+and~\ref{proofs:prop:rec-tensors}(3), and $(\alpha \tp \alpha)^* \tm
+(\alpha \tp \alpha)$ by Proposition~\ref{proofs:prop:rec-tensors}(2). Let
+$F_v := \alpha_1^* \tm (\alpha_2 \tp (\alpha_3^* \tm \alpha_4))$, with its
+leaves numbered, and let $u$ be a point of $F_v$ under $\alpha \mapsto
+\Apair$. Moving the par out of the tensor, $\alpha_2 \tp (\alpha_3^* \tm
+\alpha_4) \to \alpha_3^* \tm (\alpha_2 \tp \alpha_4)$, with the wires
+that join each leaf to its copy, is a map, as in the proof of
+Lemma~\ref{proofs:lem:rec-blocks}; with the wire at the leaf $1$ it gives
+a map from $F_v$ to $\alpha_1^* \tm \alpha_3^* \tm (\alpha_2 \tp
+\alpha_4)$, which is $(\alpha \tp \alpha)^* \tm (\alpha \tp \alpha)$ up
+to associativity and commutativity, and it sends $u$ to $u$, read on the
+copies. So $u$ is the series of one of the two linkings, $\{1, 2\}$ with
+$\{3, 4\}$, a proof net, or $\{1, 4\}$ with $\{3, 2\}$. Suppose it is the
+second. $\Apair$ is rigid, by Proposition~\ref{proofs:prop:rec-tensors}(2)
+with $n = 1$, so the only point of $\alpha_3^* \tm \alpha_4$ is $w$, and
+the series $h$, which is $w$ on the output copy of the leaves $3$ and $4$,
+is a map from $\alpha_3^* \tm \alpha_4$ to itself, as in the proof of
+Theorem~\ref{proofs:thm:rec-misses}(1); with the wires at the leaves $1$
+and $2$ it gives a map $F_v \to F_v$. It sends $u$ to $w$ on the leaves
+$3$ and $4$ alone, as both wires of $u$ have a leaf among $3$ and $4$,
+where $h$ has no literal on its input copy. This point has no literals at
+the leaves $1$ and $2$, so it is the series of neither linking, against
+the first step. So the points of $F_v$ are the series of its proof net.
+
+Last, changing every sign keeps outcomes (proof of
+Corollary~\ref{proofs:cor:rec-not-rigid}), so the points of a formula
+under $\alpha \mapsto A^\flat$ are, with the signs changed, the points of
+the formula with $\alpha$ and $\alpha^*$ exchanged under $\alpha \mapsto
+A$; the same holds for the series of the proof nets, as a wire with its
+signs changed is the wire of the same pair after the exchange. The
+exchange turns $(\alpha \tm \alpha)^* \tm (\alpha \tm \alpha)$ into
+$(\alpha \tp \alpha)^* \tm (\alpha \tp \alpha)$, and $((\alpha^* \tm
+\alpha) \tp \alpha^*) \tm \alpha$ into $\alpha^* \tm (\alpha \tp (\alpha^*
+\tm \alpha))$, up to associativity and commutativity, so $\alpha \mapsto
+(\Apair)^\flat$ characterises the proofs of the last two. \qed
+
 \paragraph{Proof of Proposition~\ref{proofs:prop:rec-constants}.} (1)
 $\Frec$ absorbs only $\zs$ (Proposition~\ref{prop:classes}), so
 $\operatorname{Stab}(\Frec) = \eqto{\zs}$, and
@@ -2335,13 +2600,79 @@ average of their records is $2 [\ksym(y)] + \frac12 ([\ksym(c_1)] +
 [\ksym(c_2)]$, the records of the outcome, which $\Fconv$ therefore
 accepts.
 
-At $\Frec^{(0, \infty)}$, with $\beta := \alpha^* \tm \alpha$, the points
-of $\alpha^* \tm (\beta^* \tm \alpha)$ under a rigid $A$ are the series
-that pass $u + w + x$, for the points $u$ and the tests $x$ of $A$, as the
-only point of $\beta$ is $w$. An accepted interaction of $\omega_1
-w_{J_1} + \omega_2 w_{J_2} + u + w + x$ has, for each link of an
-interaction of $u + x$, a chain of a clause of $u$, an instance of
-$w_{J_1}$, one of $w$, one of $w_{J_2}$ and a clause of $x$; so its weight
-is that of the interaction of $u + x$ times $(\omega_1 \omega_2)^\ell$,
-for its $\ell$ links, and the outcome is that of $u + x$ when $\omega_1
-\omega_2 = 1$. \qed
+Anchored series. A scalar $\sum_K p_K a_K$ accepted at $\Fconv$ in which
+a record-free $K_0$ has a weight of at least $1$ has $p_{K_0} \ge 1$, so
+it is $a_{K_0}$, which $\Frec$ accepts; and $\Fconv$ accepts what $\Frec$
+accepts. The literal-free part of a series passes into every outcome with
+it, and weights are nonnegative, so the outcomes of an anchored series
+are anchored, and a predicate of anchored points, or tests, has the same
+polar at both foci. If $x$ is an anchored test of $A$, with $K_0$ in its
+literal-free part, the sum $x + x'$ of $x$ and a copy $x'$ on the other
+leaf is a point of $A^* \tp A^*$, and every series meets it in a scalar
+in which $K_0$ has a weight of at least $2$, which $\Frec$ and $\Fconv$
+reject; so $A^* \tp A^*$ has no test. Dually, $A \tp A$ has no test when
+$A$ has an anchored point. The generating tests of $\Apair$ are anchored,
+by $N_g$, so $\Apair \tm \Apair$, whose points are the tests of
+$(\Apair)^* \tp (\Apair)^*$, has none; and $g$ is an anchored point of
+$A_g$.
+
+For $A_y$ at $\Fconv$, the series $x$ meets a generator $p_M$ in
+\begin{leftdisplay}
+&\tfrac12 [\nil] M M + \tfrac12 \emptyconf + \tfrac12 [\ksym(\nil)] +
+  \rec(M) = \tfrac12 a_{[\nil] M M} + \tfrac12 a_{\emptyconf},
+\end{leftdisplay}
+as its first clause caps two instances of $[\sy a^+(y)] \, M$, and $\rec$
+is a monoid map; so $x$ is a test, while $\Frec$ rejects this scalar, with
+two record-free configurations. The sum of two copies of $x$ is a point
+of $A_y^* \tp A_y^*$, and its literal-free part $\emptyconf +
+[\ksym(\nil)]$ passes into every outcome; an accepted scalar at $\Fconv$
+in which $\emptyconf$ has a weight of at least $1$ is $a_{\emptyconf} =
+\emptyconf$, so $A_y^* \tp A_y^*$ has no test. Under a type $A$ such that
+$A \tp A$, or $A^* \tp A^*$, has no test, the subformula $\alpha \tp
+\alpha$, or $\alpha^* \tp \alpha^*$, of $F_3$ has every series as a point,
+and so has $F_3$, as in the proof of
+Theorem~\ref{proofs:thm:rec-misses}(4).
+
+At $\Frec^{(0, \infty)}$, let $\pi = \sum_J w_J$ be the series of a proof
+net of $F$, and $s$ a switching of $F$ whose blocks each contain at most
+one leaf $\beta^*$. The blocks and the pairs form a tree, so there is one
+block more than pairs, and as each pair has one leaf $\beta^*$, exactly
+one block $r$ has no leaf $\beta^*$. Each other block $b$ has one, whose
+pair joins it to a leaf $\beta$ of a block $p(b)$, and $b \mapsto p(b)$
+makes the blocks a tree with the root $r$. Interpret each atom $\beta$ by
+the anchored atom on its symbol, with the point $g_\beta$, relabelled to
+each leaf. At this focus, $[\sy a^+(y)] + k [\nil]$ is a point of $A_g$
+for every $k \ge 1$: a test meets $g$ in $\lambda K + \rec(K)$, where $K =
+[\nil]$ as $[\nil]$ has a positive weight, and meets $[\sy a^+(y)] + k
+[\nil]$ in $(\lambda + k - 1) [\nil] + \rec([\nil])$. Choose a
+multiplicity $n_\ell \ge 1$ for each leaf $\ell$ of the form $\beta$, and
+let $\theta^r$ be the clause with $n_\ell$ literals $\sy a_\ell^-$ at each
+leaf $\ell$ of $r$, with arguments that are different variables, and the
+term $\ksym(\nil)$. For $b \ne r$ with the leaf $\gamma^*$ at $\ell_b$, let
+$\theta^b := g_\gamma$ at $\ell_b$ if $b = \{\ell_b\}$, a point of the
+type of $\gamma$; otherwise let $\theta^b$ be the clause with $n_\ell$
+literals $\sy a_\ell^-$ at each leaf $\ell$ of the form $\beta$ in $b$,
+with different variables as arguments, and the literal $\sy
+a_{\ell_b}^+(x)$, for the argument $x$ of one of them. Each $\theta^b$ is a
+test of $T_b$: $\theta^r$ meets the sum of the $g_\beta$ at its leaves in
+$k_r [\nil] + [\ksym(\nil)]$, for the number $k_r$ of leaves of $r$, and
+the other clauses $\theta^b$ send the sum of the $g_\beta$ at their leaves
+$\beta$ to a point $[\sy a_{\ell_b}^+(y)] + k [\nil]$, by capping; by
+transfer and stability, this suffices. By Lemma~\ref{proofs:lem:rec-blocks}, $\theta := \sum_b
+\theta^b$ is a test of $F$. In an accepted interaction of $\theta$ with
+$\sum_J \omega_J w_J$, each literal of an instance of $\theta^{p(b)}$ at
+the leaf of the pair $J$ of $b$ is linked, through its own instance of
+$w_J$, to its own instance of $\theta^b$; so the interaction is the one
+tree below an instance of $\theta^r$, with $N_J$ instances of $w_J$,
+where $N_J$ is the product of the multiplicities along the path from $b$
+to $r$, and the outcome is $n_s [\nil] + \prod_J \omega_J^{N_J}
+[\ksym(\nil)]$, for the number $n_s \ge 1$ of blocks $\{\ell_b\}$. It is
+accepted exactly when $\sum_J N_J \log \omega_J = 0$. With all
+multiplicities $1$, and then with the multiplicity $2$ at the leaf of the
+pair $J$ of one block $b$, the difference gives that $\log \omega_J$ and
+the $\log \omega_{J'}$ of the pairs $J'$ of the blocks below $b$ add up to
+$0$; by induction from the leaves of the tree, every $\omega_J$ is $1$.
+For the turned type, changing every sign exchanges $\beta$ and $\beta^*$,
+as in the proof of Proposition~\ref{proofs:prop:rec-small}. The formulas
+named in the remark have the switchings required, as their blocks show.
+\qed

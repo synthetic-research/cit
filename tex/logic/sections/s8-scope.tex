@@ -396,23 +396,38 @@ first for a tensor of such types.
 \paragraph{Records and \tgt\ types.}
 At $\Frec$, two \tgt\ interpretations characterise the proofs of every
 formula, and no single one does (Corollary~\ref{proofs:cor:rec-count}).
-One interpretation needs rigid types, which exist, and no one
-interpretation characterises the provable formula $(\alpha^* \tm
-\alpha)^* \tm (\alpha^* \tm \alpha)$
-(Propositions~\ref{proofs:prop:rec-one} and~\ref{proofs:prop:rec-rigid});
-the paired atom characterises $(\alpha^{\tp n})^* \tm \alpha^{\tp m}$ for
-$n \ge m$, and every rigid type the block formulas
-(Proposition~\ref{proofs:prop:rec-tensors}). Which formulas does one
-interpretation characterise? At $\Fconv$ and at every $\Frec^\Lambda$, the
-same types settle these formulas and those with one atom and at most two
-leaves, and at $\Fconv$ they exclude the convex combinations of the proof
-nets of $(\alpha^{\tp n})^* \tm \alpha^{\tp n}$
+One interpretation needs rigid types, which exist
+(Propositions~\ref{proofs:prop:rec-one} and~\ref{proofs:prop:rec-rigid}),
+but rigidity is not enough: at every focus no single interpretation
+characterises a formula with a proof net and a mixed tensor cluster, nor
+$(X^* \tm X)^* \tm (X^* \tm X)$, nor the formula $F_3$ with six leaves,
+and at the record foci none characterises a formula with a cluster with two
+arguments $\alpha$ and one with two arguments $\alpha^*$
+(Theorem~\ref{proofs:thm:rec-misses}). The paired atoms characterise the
+formulas $(\beta_1 \tp \dots \tp \beta_n)^* \tm (\gamma_1 \tp \dots \tp
+\gamma_m)$ in which no atom occurs more often among the $\gamma_i$ than
+among the $\beta_j$, the paired atom or its turned type every formula with
+one atom, a proof net, at most four leaves and no mixed cluster, and every
+rigid type the block formulas
+(Propositions~\ref{proofs:prop:rec-tensors}
+and~\ref{proofs:prop:rec-small}). Which formulas does one interpretation
+characterise? The class lies between these families and the formulas that
+satisfy the necessary conditions above. At $\Fconv$ and at every
+$\Frec^\Lambda$, the same types settle the same formulas and those with
+one atom and at most two leaves, and at $\Fconv$ they exclude the convex
+combinations of the proof nets of $(\alpha^{\tp n})^* \tm \alpha^{\tp n}$
 (Proposition~\ref{proofs:prop:rec-foci}); sums of wires are closed at all
 three foci (Corollary~\ref{proofs:cor:rec-wires}). Do \tgt\ types
-characterise the proofs of every formula at $\Fconv$? At $\Frec^{\{1,
-2\}}$, where the recorded block tests fail? At $\Frec^{(0, \infty)}$,
-where no rigid type excludes the series $2 w_{J_1} + \frac12 w_{J_2}$ of
-Remark~\ref{proofs:rem:record-foci}, is that series a uniform point? The
+characterise the proofs of every formula at $\Fconv$, where the recorded
+block tests fail? Are the uniform points of $F_3$ there its proof nets?
+Under $A_y$, and under every type with an anchored point or test, every
+series is a point of $F_3$ at $\Fconv$
+(Remark~\ref{proofs:rem:record-foci}). At $\Frec^{\{1, 2\}}$, where they
+fail too? At $\Frec^{(0, \infty)}$, the anchored atom excludes the
+reweighted proof nets of every formula with a switching
+whose blocks have at most one leaf $\beta^*$, or at most one leaf $\beta$
+(Remark~\ref{proofs:rem:record-foci}); are the reweighted proof nets of
+the other formulas, such as $F_3$, excluded too? The
 units do not survive at $\Frec$: the constant formulas take four values
 (Proposition~\ref{proofs:prop:rec-constants}), and their uniform points are
 not the series of their proofs, although the unit laws keep the
