@@ -108,13 +108,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-161](#log-161) | Lemma 5.42 | Maps other than the wire | by hand |  | [sections/s5-proofs.tex:2179](../sections/s5-proofs.tex#L2179) |
 | [LOG-162](#log-162) | Corollary 5.43 | Atoms that are not rigid | by hand |  | [sections/s5-proofs.tex:2207](../sections/s5-proofs.tex#L2207) |
 | [LOG-163](#log-163) | Proposition 5.44 | A rigid atom | by hand |  | [sections/s5-proofs.tex:2243](../sections/s5-proofs.tex#L2243) |
-| [LOG-164](#log-164) | Proposition 5.45 | Rigid atoms and tensors | by hand |  | [sections/s5-proofs.tex:2267](../sections/s5-proofs.tex#L2267) |
-| [LOG-156](#log-156) | Proposition 5.46 | `The constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2295](../sections/s5-proofs.tex#L2295) |
-| [LOG-157](#log-157) | Corollary 5.47 | `Unit laws at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2317](../sections/s5-proofs.tex#L2317) |
-| [LOG-165](#log-165) | Proposition 5.48 | `Sequents of constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2330](../sections/s5-proofs.tex#L2330) |
-| [LOG-151](#log-151) | Corollary 5.49 | `Units, mix and exponentials at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2343](../sections/s5-proofs.tex#L2343) |
-| [LOG-166](#log-166) | Proposition 5.50 | `Some formulas at $\Fconv$ and $\Frec^\Lambda$` | by hand |  | [sections/s5-proofs.tex:2390](../sections/s5-proofs.tex#L2390) |
-| [LOG-158](#log-158) | Remark 5.51 | Other record foci | by hand |  | [sections/s5-proofs.tex:2410](../sections/s5-proofs.tex#L2410) |
+| [LOG-164](#log-164) | Proposition 5.45 | Rigid atoms and tensors | by hand |  | [sections/s5-proofs.tex:2268](../sections/s5-proofs.tex#L2268) |
+| [LOG-156](#log-156) | Proposition 5.46 | `The constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2296](../sections/s5-proofs.tex#L2296) |
+| [LOG-157](#log-157) | Corollary 5.47 | `Unit laws at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2318](../sections/s5-proofs.tex#L2318) |
+| [LOG-165](#log-165) | Proposition 5.48 | `Sequents of constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2331](../sections/s5-proofs.tex#L2331) |
+| [LOG-151](#log-151) | Corollary 5.49 | `Units, mix and exponentials at $\Frec$` | by hand |  | [sections/s5-proofs.tex:2344](../sections/s5-proofs.tex#L2344) |
+| [LOG-166](#log-166) | Proposition 5.50 | `Some formulas at $\Fconv$ and $\Frec^\Lambda$` | by hand |  | [sections/s5-proofs.tex:2391](../sections/s5-proofs.tex#L2391) |
+| [LOG-158](#log-158) | Remark 5.51 | Other record foci | by hand |  | [sections/s5-proofs.tex:2411](../sections/s5-proofs.tex#L2411) |
 | [LOG-075](#log-075) | Example 6.1 | One clause |  |  | [sections/s6-decide.tex:20](../sections/s6-decide.tex#L20) |
 | [LOG-076](#log-076) | Example 6.2 | A counter |  |  | [sections/s6-decide.tex:121](../sections/s6-decide.tex#L121) |
 | [LOG-077](#log-077) | Lemma 6.3 | Balance | by hand |  | [sections/s6-decide.tex:215](../sections/s6-decide.tex#L215) |
@@ -2796,7 +2796,7 @@ $\Fconv$, the tensor $\Alab \tp \Alab$ has no test.
 
 <a id="log-164"></a>
 
-- Label `proofs:prop:rec-tensors`; [sections/s5-proofs.tex:2267–2284](../sections/s5-proofs.tex#L2267); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-tensors`; [sections/s5-proofs.tex:2268–2285](../sections/s5-proofs.tex#L2268); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:2018–2162](../sections/app-proofs-proofs.tex#L2018).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.44](#log-163), [Corollary 5.43](#log-162), [Lemma 3.10](#log-018), [Proposition 3.11](#log-019).
@@ -2826,7 +2826,7 @@ and $\lambda_0 N_g$ in place of $M_g$ and $N_g$ in the generating tests:
 
 <a id="log-156"></a>
 
-- Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:2295–2314](../sections/s5-proofs.tex#L2295); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:2296–2315](../sections/s5-proofs.tex#L2296); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:2164–2199](../sections/app-proofs-proofs.tex#L2164).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Proposition 4.16](#log-043), [Proposition 3.15](#log-023), [Lemma 5.36](#log-153).
@@ -2858,7 +2858,7 @@ At $\Frec$, with \intv\ and with \tgt\ types:
 
 <a id="log-157"></a>
 
-- Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:2317–2324](../sections/s5-proofs.tex#L2317); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:2318–2325](../sections/s5-proofs.tex#L2318); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:2201–2216](../sections/app-proofs-proofs.tex#L2201).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.46](#log-156), [Theorem 5.37](#log-154), [Theorem 7.24](#log-110).
@@ -2877,7 +2877,7 @@ units.
 
 <a id="log-165"></a>
 
-- Label `proofs:prop:rec-unit-sequents`; [sections/s5-proofs.tex:2330–2340](../sections/s5-proofs.tex#L2330); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-unit-sequents`; [sections/s5-proofs.tex:2331–2341](../sections/s5-proofs.tex#L2331); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:2218–2279](../sections/app-proofs-proofs.tex#L2218).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.46](#log-156), [Theorem 5.37](#log-154), [Proposition 5.2](#log-047).
@@ -2899,8 +2899,8 @@ nullary mix rule and contraction. Neither rule can be left out: $\vdash
 
 <a id="log-151"></a>
 
-- Label `proofs:cor:rec-units`; [sections/s5-proofs.tex:2343–2362](../sections/s5-proofs.tex#L2343); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/s5-proofs.tex:2365–2386](../sections/s5-proofs.tex#L2365).
+- Label `proofs:cor:rec-units`; [sections/s5-proofs.tex:2344–2363](../sections/s5-proofs.tex#L2344); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Proofs: [sections/s5-proofs.tex:2366–2387](../sections/s5-proofs.tex#L2366).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.24](#log-110), [Proposition 3.15](#log-023), [Proposition 5.46](#log-156), [Proposition 4.17](#log-044), [Theorem 7.25](#log-111).
 - Fingerprint `e1aed88d23ed3653`, proofs `f57e3cbd6a7516f9`.
@@ -2930,7 +2930,7 @@ At $\Frec$:
 
 <a id="log-166"></a>
 
-- Label `proofs:prop:rec-foci`; [sections/s5-proofs.tex:2390–2403](../sections/s5-proofs.tex#L2390); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-foci`; [sections/s5-proofs.tex:2391–2404](../sections/s5-proofs.tex#L2391); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:2281–2298](../sections/app-proofs-proofs.tex#L2281).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.3](#log-048), [Proposition 5.44](#log-163), [Proposition 5.2](#log-047), [Proposition 5.45](#log-164).
@@ -2956,7 +2956,7 @@ nets:
 
 <a id="log-158"></a>
 
-- Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:2410–2458](../sections/s5-proofs.tex#L2410); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:2411–2459](../sections/s5-proofs.tex#L2411); Section 5.6 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:2300–2347](../sections/app-proofs-proofs.tex#L2300).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.37](#log-154), [Corollary 5.38](#log-155), [Lemma 5.34](#log-152), [Proposition 5.50](#log-166), [Lemma 5.36](#log-153).
