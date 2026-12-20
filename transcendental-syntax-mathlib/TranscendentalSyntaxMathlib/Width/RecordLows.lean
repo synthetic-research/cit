@@ -253,7 +253,8 @@ theorem le_of_recordLows (s : Nat → Int) (c : Nat) (h0 : s 0 = 0)
     | succ n =>
       by_cases hr : ∀ m ≤ n, s (n + 1) < s m
       · have hc : (recordLows s (n + 1)).card = (recordLows s n).card + 1 := by
-          rw [recordLows_succ, ite_eq_left_of_eq_true _ _ (eq_true hr), Finset.card_insert_of_notMem]
+          rw [recordLows_succ, ite_eq_left_of_eq_true _ _ (eq_true hr),
+            Finset.card_insert_of_notMem]
           intro hn
           exact Finset.notMem_range_self (Finset.mem_filter.mp hn).1
         have h₁ := ih n (Nat.lt_succ_self n)
