@@ -288,10 +288,10 @@ class PackageTest(unittest.TestCase):
                         self.assertNotIn(folder, package_reach(target))
 
     def test_what_the_graph_guarantees(self):
-        # Outside Lists/ and Width/, no folder reaches the list model, and the only core module
-        # reached is the one of signs, from ExecutionRules/.
+        # Outside Lists/, Width/ and Unification/, no folder reaches the list model,
+        # and the only core module reached is the one of signs, from ExecutionRules/.
         for folder in PACKAGE_FOLDERS:
-            if folder.startswith("Lists/") or folder == "Width":
+            if folder.startswith("Lists/") or folder in {"Width", "Unification"}:
                 continue
             with self.subTest(folder=folder):
                 reached = package_reach(folder)
@@ -301,11 +301,16 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(package_reach("ExecutionRules"),
                          {"ExecutionRules", "core:Interactions/Sign"})
         # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
-        # with what they reach in the core, and no other folder of the second package.
+        # with what they reach in the core, and the independent unification theory.
+        self.assertEqual(package_reach("Unification"),
+                         {"Unification", "core:Terms/Unification", "core:Terms"})
         self.assertEqual(package_reach("Width"),
-                         {"Width", "core:Width/Chains", "core:Width/Patterns",
+                         {"Width", "Unification", "core:Width/Chains", "core:Width/Patterns",
                           "core:Width/BinaryClauses", "core:Ground", "core:Execution",
                           "core:Interactions", "core:Terms/Unification", "core:Terms"})
+        # The typed graphs and their based ops reach only the abstract contraction systems.
+        self.assertEqual(package_reach("FeynmanCategories"),
+                         {"FeynmanCategories", "ContractionSystems", "Algebra"})
         # An edge to a core folder brings what that folder reaches in the core.
         self.assertLessEqual({"core:Ground", "core:Execution", "core:Interactions",
                               "core:Terms/Unification", "core:Terms"},

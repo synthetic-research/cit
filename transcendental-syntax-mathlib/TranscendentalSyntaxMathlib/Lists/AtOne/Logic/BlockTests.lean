@@ -10,7 +10,11 @@ induction of Lemma 5.20 (LOG-065, block tests with closures), with two facts at 
 of the computation at a leaf. Part (1) cannot be proved alone, since at `G ⊗ H` it uses part (2)
 for `G`; so both parts are proved by one induction over formulas (`blockTests_joint`).
 
-The setting is abstract, so that the one induction serves several interpretations.
+The setting is abstract, so that the one induction serves several interpretations. The lemma is
+stated and proved for series at 1, not for the tight types of Prog. For a formula with distinct
+leaves whose generators lie on their leaves, `Formula.type` is, read in `Sym`, the tight type of
+the formula in Prog built with the tensor and the par of `Types/` (`ProgPolars`:
+`Formula.image_progPoints`, `Formula.progType_tensor`, `Formula.progType_par`).
 
 * The focus is any predicate `q` on series, and the types are those of the paper's one set of
   symbols (`polarOn`, `closureOn` from `InterfacePolars`).
