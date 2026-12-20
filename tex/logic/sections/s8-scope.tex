@@ -486,22 +486,31 @@ meet, with tests listed by a multiple and a polynomial
 the other types with one test, whether the conditions of
 Proposition~\ref{copying:forced} generate it at the type $A_1 \ctp A_1'$
 of the padding example, and a description at every type. Outside the
-positive fragment, the point quotient still fails for
-every lift: at $\Ffin$, $\Fone$ and $\Fe$, no lift characterises the
-classical sequent $\vdash {?\alpha}, {?\alpha^*}$, with or
-without the mix rules (Theorem~\ref{thm:no-lift}(5)). That
-construction needs a ${?}$ on both sides, and the intuitionistic
-sequents without linear implications and units are the positive
-sequents, treated above (Theorems~\ref{copying:thm-positive-classes}
-and~\ref{copying:thm-positive-below-cone}); so for intuitionistic MELL
-the question stays open at the sequents with linear implications, whose
-points involve tests. For the lifts other than the greatest, it
-is also open whether the convex combinations of
-Proposition~\ref{copying:prop-closed-lift}(3) are maps. Open as well are
-the sequents that are not positive, in the point quotient, and, for
-\intv\ and \tgt\ types, whose exponentials take closures of packings,
-whether a lift characterises intuitionistic MELL; there extraction is a
-map at none of the five foci
+positive fragment, the point quotient fails for every lift, at every
+focus, already in intuitionistic MELL: $\vdash {!E}$, for $E :=
+{?(\alpha^* \tm \beta^*)} \tm (\alpha \tp \beta)$, has the pairwise
+distinct uniform points $\pk(\dec(R) + \lambda h^2)$, $\lambda \ge 0$,
+of which its proofs give only $\lambda = 0$
+(Proposition~\ref{copying:prop-not-complete}(1)), and they stay apart
+inside a hypothesis ${!E} \multimap \gamma$ with a fresh atom $\gamma$,
+where only the points of the hypothesis are compared
+(Theorem~\ref{copying:thm-fresh-conclusion}(4)). For classical MELL, at
+$\Ffin$, $\Fone$ and $\Fe$, no lift characterises even $\vdash
+{?\alpha}, {?\alpha^*}$, with or without the mix rules
+(Theorem~\ref{thm:no-lift}(5)). Below the cone lift, at a focus that
+accepts $\emptyconf$, the point quotient characterises the sequents
+$\Gamma, {!E} \multimap \gamma \vdash \gamma$ with $\Gamma$ and $E$
+positive and $\gamma$ fresh
+(Theorem~\ref{copying:thm-fresh-conclusion}(5)). Which other sequents
+with linear implications it characterises is open, and so is whether
+the separated presheaves over it, whose function type identifies
+$\dec(R)$ with $\dec(R) + \lambda h^2$ (Remark~\ref{scope:separated}),
+characterise intuitionistic MELL. For the lifts other than the greatest,
+it is also open whether the convex combinations of
+Proposition~\ref{copying:prop-closed-lift}(3) are maps. Open as well is,
+for \intv\ and \tgt\ types, whose exponentials take closures of
+packings, whether a lift characterises intuitionistic MELL; there
+extraction is a map at none of the five foci
 (Proposition~\ref{copying:prop-extraction-closure}).
 
 Does $\Prog$ itself have a linear exponential comonad? None has ${!I}
