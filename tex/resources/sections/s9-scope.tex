@@ -484,18 +484,32 @@ what an observation of \compIII\ sees.
   some overloaded pairs, defined after
   Proposition~\ref{focus:two-flows}. In their first case, and in their
   second case when $F_1$ is ground, as it is whenever $G_A = (y, y)$, or
-  when $F_1$ and $G_B$ are rectangular and $N(u)(F_1) < w_A$, $v$
-  dominates $u$ (Corollary~\ref{focus:one-unanchored},
-  Theorem~\ref{focus:overloaded}(3) and (6)); in their second case, the
-  count of $u$ on a skeleton with $m$ slots is at most $1 + m\,
-  N(u)(F_1)/w_A$ times that of $v$ (Proposition~\ref{focus:linear-bound}),
-  so (3) can fail only at a test on the edge of the domain of $v$. Does
-  (3) hold in the second case when $F_1$ is rectangular and not ground,
-  and $N(u)(F_1) = w_A$ or $G_B$ is not rectangular? At most $(6\lambda_S
-  + 3)\, q_S^{\lambda_S}$ slots of a cycle are pairwise in conflict, in the
+  when $G_B$ is rectangular and $N(u)(F_1) < w_A$ or a term of $F_1$ lies
+  below the term of $G_B$ on its side, $v$ dominates $u$
+  (Corollary~\ref{focus:one-unanchored}, Theorem~\ref{focus:overloaded}(3)
+  and (6), and the remark after Proposition~\ref{focus:tape}); in their
+  second case, the count of $u$ on a skeleton with $m$ slots is at most $1
+  + m\, N(u)(F_1)/w_A$ times that of $v$
+  (Proposition~\ref{focus:linear-bound}), so (3) can fail only at a test
+  on the edge of the domain of $v$. Does (3) hold in the second case when
+  $F_1$ is not ground, and $G_B$ is not rectangular, or $N(u)(F_1) = w_A$
+  and no term of $F_1$ lies below the term of $G_B$ on its side? With a
+  $G_B$ that is not rectangular, condition (4) is not read off the terms
+  one side at a time: the flows $G_A := ((w_1, y), (y, w_2))$, $F_1 :=
+  (((\sy d, \sy e), \sy d), (\sy d, (\sy d, w)))$, $F_2 := ((x, x), (x,
+  (x', x)))$ and $G_B := (((z, \sy e), \sy d), (\sy d, (\sy d, z)))$ have
+  the shapes of the second case, and each term of $F_1$ lies below the
+  term of $G_B$ on its side, but the rectangle $(((\sy d, y_1), y_2), (y_3,
+  (y_4, (y_5, y_6))))$ has a common instance with $F_1$ and one with $F_2$,
+  which sets $(y_5, y_6)$ to $(\sy d, y_1)$, and none with $G_B$, which
+  would set it to $\sy d$; so (4) fails when the weights of $F_1$ and
+  $F_2$ add up to more than that of $G_A$. At most $(6\lambda_S + 3)\,
+  q_S^{\lambda_S}$ slots of a cycle are pairwise in conflict, in the
   notation of Theorem~\ref{focus:overloaded}(6), and some cycles have
-  $2\lambda_S + 3$ of them with $q_S = 1$: what is the largest number? In
-  their third case both answers occur, also with a rectangular $G_B$. When
+  $2\lambda_S + 3$ of them with $q_S = 1$, and
+  $\lambda_S!/((\lambda_S/q_S)!)^{q_S}$ of them when $q_S$ divides
+  $\lambda_S$: what is the largest number? In their third case both
+  answers occur, also with a rectangular $G_B$. When
   $G_B$ is rectangular and lies above the left term of one of $F_1$ and
   $F_2$ and the right term of the other, $v$ dominates $u$ skeleton by
   skeleton at every weight tuple except $a = b = g$, in the notation of
@@ -517,22 +531,27 @@ what an observation of \compIII\ sees.
   fails for witness (v) and for the pairs of Theorem~\ref{focus:bulk} in
   this case, whose $G_B$ is not rectangular. Which pairs of the third case
   satisfy (3)? Does (3) imply that $W$ is finite for the pairs without a
-  channel? Which pairs with $G_A = (y, y)$ that lie outside the hypotheses
-  of Theorem~\ref{focus:diagonal}(1) satisfy (3), already with linear
-  terms? For linear profiles, the constant of
-  Theorem~\ref{focus:diagonal}(2) grows with $M'$ like $\mathrm N(M')$,
-  and at $a = b = g$, for $G_A = (y, y)$, it is at most $2^{M(P_1, P_2) +
-  2} - 3$, while a constant must grow at least like $2^{\gamma
-  \sqrt{M(P_1, P_2)}}$ for some $\gamma > 0$, by
-  Theorem~\ref{focus:diagonal}(6): what is the growth of the least one
-  between these bounds? Off $a = b = g$, by
-  Theorem~\ref{focus:diagonal}(9), the constant of its part (7) is the
-  least that serves for all the pairs of (1) when $\max(a, b) = g >
-  \min(a, b) = t g$ with $t \ge (\sqrt5 - 1)/2$: for smaller $t$, is the
-  least such constant $(1 + t)/(1 - t)$, the bound of (9)? At $a = b = x
-  g$, for $\frac12 < x < 1$, the least such constant lies between $\sup_{r \ge 2}\, (r + 1)\,
-  x^r$ and $\max(2, x/(1 - x))$ (after Theorem~\ref{focus:diagonal}):
-  which is it? Is the least constant of the family of
+  channel? For $G_A = (y, y)$, do all the pairs of (1) whose chains are
+  unbounded fail (3) at $a = b = g$, as those with a channel do, and can
+  such a pair have a finite $W$? For $G_A = (y, y)$, a rectangular $G_B$
+  and linear terms $s_1$ and $s_2$, (4) implies (3) at every weight tuple,
+  also outside the hypotheses of (1), by
+  Theorem~\ref{focus:diagonal}(10): which pairs satisfy (3) when $G_B$ is
+  not rectangular, already with $G_A = (y, y)$ and linear terms? For
+  linear profiles, the constant of Theorem~\ref{focus:diagonal}(2) grows
+  with $M'$ like $\mathrm N(M')$, and at $a = b = g$ it is at most
+  $2^{M(P_1, P_2) + 2} - 3$, that of (8) at most $2^{M(q', q) + 2} - 3$
+  and that of (10) at most $1 + 2\omega$, with its number $\omega$, while a
+  constant must grow at least like $2^{\gamma \sqrt{M(P_1, P_2)}}$ for some
+  $\gamma > 0$, by Theorem~\ref{focus:diagonal}(6), and a skeleton
+  constant at least like $2^{\gamma \sqrt M}$ in the exponent $M$ of each
+  of these bounds, by the pairs with binomial counts after that theorem:
+  what is the growth of the least ones between these bounds? Off $a = b = g$, by Theorem~\ref{focus:diagonal}(9), the
+  constants of its part (7) are the least that serve for all the pairs of
+  (1), except perhaps when $\max(a, b) < g$, $a \ne b$, and some $\bar
+  t^{\,r-1} (\bar t + r t)$ exceeds all the $(1 + \xi)^{r'}/((1 +
+  \xi)^{r'} - r' \xi)$: what is the least constant there? Is the least
+  constant of the family of
   Theorem~\ref{focus:diagonal}(3) with other variables in $C$ the pattern
   ratio $(a + b)/g$, the skeleton constant $K_{\mathrm{loop}}$, or a
   number in between, already for $C = ((h_2, h_1), y)$?
@@ -565,16 +584,18 @@ what an observation of \compIII\ sees.
   side and finite weights in $N(v)$ that are not overloaded. It is not
   necessary for (3): in the third case of an overloaded pair both flows
   are unanchored, so that it is (2), which fails, while (3) holds for the
-  pairs of Theorem~\ref{focus:diagonal}(2) to (4), (7) and (8). Is it
-  sufficient? Under
+  pairs of Theorem~\ref{focus:diagonal}(2) to (4), (7), (8) and (10). Is
+  it sufficient? Under
   it, the count of $u$ on a skeleton with $m$ slots is at most $1 + m C$
   times that of $v$ (Proposition~\ref{focus:linear-bound}(3)), so only a
   test on the edge of the domain of $v$ can separate such a pair, where $C$
   is the constant of Theorem~\ref{focus:anchors}; for two
   flows on each side, the question is whether (3) holds in the second
   case of an overloaded pair with $F_1$ not ground, which
-  Theorem~\ref{focus:overloaded}(6) settles when $F_1$ and $G_B$ are
-  rectangular and $N(u)(F_1) < w_A$.
+  Theorem~\ref{focus:overloaded}(6) settles when $G_B$ is rectangular and
+  $N(u)(F_1) < w_A$, and the remark after Proposition~\ref{focus:tape}
+  when $G_B$ is rectangular and a term of $F_1$ lies below the term of
+  $G_B$ on its side.
 \item \emph{One clause.} Does a test with one clause separate the pair of
   Proposition~\ref{focus:tape}? The probe $\lambda\, [\sy a^+(y), \sy
   b^-(y)]$ does not, and Proposition~\ref{focus:one-clause} needs the tape
@@ -596,7 +617,14 @@ what an observation of \compIII\ sees.
   (Theorem~\ref{focus:linear-positives}(5)); so are the separation
   problem with fixed variables, the rectangle separation problem with
   linear flows to meet and rectangular ones to avoid, and the comparison
-  of the weights on patterns when the flows of $N(u)$ are linear. Heights
+  of the weights on patterns when the flows of $N(u)$ are linear. With one
+  linear term $r$ to avoid, the term separation problem is decided in
+  polynomial time, by at most $|r|\, (n + 2) + |r|^2$ candidate
+  solutions, where $|r|$ is the number of the addresses of $r$ and $n$
+  that of the symbols of the terms; so, for two flows on each side, when
+  one flow of $N(v)$ lies above both flows of $N(u)$ and the other is
+  linear, condition (4) is decided in polynomial time
+  (Appendix~\ref{app:proofs-focus}). Heights
   of $2D - 1$ can be needed (after Proposition~\ref{focus:sep-heights}):
   what is the least bound between $2D - 1$ and $3D + 2$? Is the rectangle
   separation problem decidable in general, already with linear flows to

@@ -1745,9 +1745,12 @@ with $q_S = 1$, so that the factor $6\lambda_S + 3$ cannot be dropped
 (Appendix~\ref{app:proofs-focus}). But the sets of slots that can hold
 $F_1$ need no longer be matched as above. In (6), $G_B$ cuts the cycle
 too, and each arc between two slots of a set that can hold $G_B$ contains
-few of the slots that this set leaves out; whether (3) holds in the second
-case when $F_1$ is not ground is open for $f_1 = w_A$ and for $G_B$ not
-rectangular (Section~\ref{sec:scope}).
+few of the slots that this set leaves out. With $G_B$ rectangular, (3)
+holds at every $f_1 \le w_A$ when the right term of $F_1$ lies below that
+of $G_B$, or its left term below that of $G_B$ (after
+Proposition~\ref{focus:tape}); whether (3) holds in the second case when
+$F_1$ is not ground is open for the other pairs at $f_1 = w_A$ and for
+$G_B$ not rectangular (Section~\ref{sec:scope}).
 For the pairs of (2) in the first case, the constant $\max(1, f_1/(w_A -
 f_2))$ of Corollary~\ref{focus:one-unanchored} is never the smaller, as
 $(f_1 + f_2)(w_A - f_2) - f_1 w_A = f_2 (w_A - f_1 - f_2) < 0$ when $f_1 +
@@ -1961,6 +1964,35 @@ by the discussion after Proposition~\ref{focus:two-flows}: in its third
 case, as witness (v) is, or in its second case with $F_1$ not ground, by
 Corollary~\ref{focus:one-unanchored} and
 Theorem~\ref{focus:overloaded}(3).
+
+In the second case with $F_1$ not ground, (3) holds when $G_B$ is
+rectangular and a term of $F_1$ lies below the term of $G_B$ on its side.
+Let $G_B = (q, q')$ be rectangular, and let the right term of $F_1$ be an
+instance of $q'$, or its left term one of $q$. Then $v$ dominates $u$
+skeleton by skeleton with the constant $1 + 2\omega r$, in the notation
+of Theorem~\ref{focus:overloaded}(6), at every $r = f_1/w_A \le 1$, and
+$u \sqsubseteq v$ (Appendix~\ref{app:proofs-focus}). This covers every
+pair of the second case with $G_B$ rectangular in which the left term of
+$F_1$ or of $F_2$ is an instance of $q$ and the right term of $F_1$ or of
+$F_2$ one of $q'$: as neither flow is an instance of $G_B$, these terms
+belong to different flows, and one of them is a term of $F_1$. The proof
+charges each filling by $N(u)$ that works to the last slot that holds
+$F_1$. When the cycle passes all its slots in one direction, a set of
+slots that $G_B$ can hold is charged at most $\omega$ times by fillings
+that it cannot pay for itself; a cycle that passes some slots in the
+other direction, as one that meets a test instance at two literals $\sy
+a^+$ does, is compared through two cycles that pass all their slots in
+one direction, which doubles $\omega$. The number of slots that are pairwise
+in conflict, which $\omega$ bounds, can grow exponentially with
+$\lambda_S$: for $q_S$ dividing $\lambda_S$, the flows $G_A$ and $F_1$
+alone have cycles with $\lambda_S!/((\lambda_S/q_S)!)^{q_S}$ such slots,
+which is $\binom{\lambda_S}{\lambda_S/2}$ for $q_S = 2$; and the factor
+$q_S^{\lambda_S}$ of $\omega$ is not reached when the values that define
+$q_S$ and $\lambda_S$ in (6) are the symbols $\sy d$ and $\sy c$: it is
+$4$ there, the step of the proof that gives it gives $3$, and a cycle of
+three test instances reaches $3$ (Appendix~\ref{app:proofs-focus}).
+These cycles bound the number of slots in conflict from below, not the
+skeleton constant.
 
 The test $x'_{1/2}$ lies on the edge of the domain of $v$: by the proof
 of Proposition~\ref{focus:tape}, $\Phi_{x'_\lambda}(v) = \sum_{h \ge 1}
@@ -2194,12 +2226,18 @@ N(2) = 9$ and $\mathrm N(3) = 31$.
 
 \begin{theorem}[Two diagonal flows]\label{focus:diagonal}
 Let $a, b, g, e \in (0, \infty)$ with $a, b \le g < a + b \le g + e$, let
-$\xi := (a + b - g)/g$ and
+$t := \min(a, b)/g$, $\bar t := \max(a, b)/g$ and $\xi := t + \bar t - 1
+= (a + b - g)/g$, and let
 \begin{leftdisplay}
-K_{\mathrm{loop}} := \max_{r \ge 1} \frac{(a + b)^r}{(g + e)^r - r\, e\,
-  g^{r-1}},
+K_{\mathrm{loop}} &:= \max_{r \ge 1} \frac{(a + b)^r}{(g + e)^r - r\, e\,
+  g^{r-1}},\\
+K_< &:= \max_{r \ge 1} \max\Bigl(\bar t^{\,r-1} (\bar t + r t),
+  \frac{(1 + \xi)^r}{(1 + \xi)^r - r \xi}\Bigr),\\
+K_= &:= \max_{d \ge 1} T_d, \qquad T_d := \frac{1 + 2\, ((1 + t)^d - 1) +
+  2 t^{d+1}/(1 - t)}{1 + 2\, ((1 + t)^d - 1 - d t)},
 \end{leftdisplay}
-and let $u$ and $v$ be finite flat points of $R$, with the infinite set of
+the second for $\bar t < 1$ and the third for $t < 1$; and let $u$ and $v$
+be finite flat points of $R$, with the infinite set of
 symbols of \compIII, with $N(u) = a\, F_1 + b\, F_2$ and $N(v) = g\, G_A +
 e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
 \begin{enumerate}
@@ -2217,8 +2255,8 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
   $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the
   constant $\max(1 + 2\mathrm N(M')\, \xi, 1 + \sqrt{\mathrm N(M')})$,
   where $M' := \sum_{i, j \in \{1, 2\}} M(P_i, P_j)$, and $u \sqsubseteq
-  v$. If also $G_A = (y, y)$ and $a = b = g$, the constant $2^{M(P_1,
-  P_2) + 2} - 3$ serves as well.
+  v$. If also $a = b = g$, the constant $2^{M(P_1, P_2) + 2} - 3$ serves
+  as well.
   \proofsitemlabel{focus:diagonal-2}
 \item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,
   let $s_1 := C[h_1 := \sy c]$ and $s_2 := C[h_2 := \sy d]$ for distinct
@@ -2260,16 +2298,13 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
   constant less than $n + 1$.
   \proofsitemlabel{focus:diagonal-6}
 \item Let $u$ and $v$ be as in (1). If $\max(a, b) < g$, then $v$
-  dominates $u$ skeleton by skeleton with the constant
-  \begin{leftdisplay}
-  \max\Bigl(2, \frac{\min(a, b)}{g - \max(a, b)}\Bigr),
-  \end{leftdisplay}
-  and if $\max(a, b) = g > \min(a, b)$, with the constant
-  \begin{leftdisplay}
-  \max\Bigl(\frac{1 + t}{t}, \frac{1}{1 - t}\Bigr) + \frac{t}{1 - t},
-    \qquad t := \frac{\min(a, b)}{g}.
-  \end{leftdisplay}
-  So $u \sqsubseteq v$ unless $a = b = g$.
+  dominates $u$ skeleton by skeleton with the constant $K_<$, which is at
+  most $\max(2, \min(a, b)/(g - \max(a, b)))$, and if $\max(a, b) = g >
+  \min(a, b)$, with the constant $K_=$. So $u \sqsubseteq v$ unless $a = b
+  = g$. For $a = b$, $K_< = \max_{r \ge 1} \max((r + 1)\, t^r,
+  (2t)^r/((2t)^r - r\, (2t - 1)))$. And $K_= = T_1 = (1 + t)/(1 - t)$
+  exactly when $t \ge \sqrt2 - 1$, while $T_2 = (1 + 3t - 2t^2)/((1 - t)(1
+  + 2t^2))$ is larger for $t < \sqrt2 - 1$.
   \proofsitemlabel{focus:diagonal-7}
 \item Let $u$ and $v$ be as in (1), with $G_A = (y, y)$, and let the
   terms $q$ and $q'$ of $G_B$ be linear. Then, at $a = b = g$, $v$
@@ -2282,12 +2317,26 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
   \proofsitemlabel{focus:diagonal-8}
 \item Let $F_i = (s_i, s_i)$ with $s_1 := ((y, y), w)$ and $s_2 := (w',
   (y', y'))$, $G_A = (y, y)$ and $G_B := ((w_1, (y_2, y_2)), ((y_3, y_3),
-  w_4))$, and let $\max(a, b) = g > \min(a, b) = t g$. Then $u$ and $v$ are
-  an overloaded pair in its third case that satisfies the hypotheses of
-  (1), and its skeleton constant is at least $(1 + t)/(1 - t)$; so, for $t
-  \ge (\sqrt5 - 1)/2$, it is $(1 + t)/(1 - t)$, and the constant of (7) is
-  the least that serves for all the pairs of (1).
+  w_4))$. Then $u$ and $v$ are an overloaded pair in its third case that
+  satisfies the hypotheses of (1). Let $e = a + b - g$. If $\max(a, b) = g
+  > \min(a, b)$, the skeleton constant of the pair is $K_=$; if $a = b <
+  g$, it is $K_<$; and if $\max(a, b) < g$, it is at least $\max_{r \ge 1}
+  (1 + \xi)^r/((1 + \xi)^r - r \xi)$. So, at these weight tuples, the
+  constants of (7) are the least that serve for all the pairs of (1),
+  except perhaps when $\max(a, b) < g$, $a \ne b$, and some $\bar
+  t^{\,r-1} (\bar t + r t)$ exceeds all the $(1 + \xi)^{r'}/((1 +
+  \xi)^{r'} - r' \xi)$.
   \proofsitemlabel{focus:diagonal-9}
+\item Let $F_i = (s_i, s_i)$ with linear terms $s_1$ and $s_2$, $G_A =
+  (y, y)$ and $G_B = (q, q')$ rectangular, with any terms $q$ and $q'$,
+  and let $u$ and $v$ satisfy condition (4) of
+  Theorem~\ref{focus:flow-chain}. Let $\omega := 2^{2 M(s_1, s_1) + 2
+  M(s_2, s_2) + M(s_1, s_2)}$, where $s_i$ stands for the list with one
+  term. Then $v$ dominates $u$ skeleton by skeleton with the constant $K_<$
+  if $\max(a, b) < g$, and with the constant $1 + \max(2 t \omega,
+  \sqrt\omega)$ if $\max(a, b) = g$; so $u \sqsubseteq v$ at every weight
+  tuple.
+  \proofsitemlabel{focus:diagonal-10}
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -2307,20 +2356,29 @@ block one another. A coupling of the two counts, slot by slot, leaves
 only the free slots that $G_B$ cannot hold alone, which block themselves,
 and the constant comes from the largest numbers of them that block one
 another, at most $\mathrm N(M')$ when the profiles are linear; at $a = b
-= g$, and for $G_A = (y, y)$, each of the two directions in which a cycle
-can pass its slots contributes at most $2^{M(P_1, P_2)} - 1$ of them, by
-a bound on the rank of a triangular matrix, and in (8) at most $2^{M(q',
-q)} - 1$. In (7), no such number enters: when $\max(a, b) < g$, keeping
-each element of a set of free slots at random, with a fixed probability,
-turns the count of $u$ into that of $v$ at a bounded loss, and when
-$\max(a, b) = g$, an induction that removes the classes of the free
-slots that reach one another, one class at a time, does it. In (3),
-when one of these slots blocks another, the other blocks it back, and a
-term $C$ without other variables makes all of them block one another. In
-(4) to (6), the counts are made by hand, and in (9) on cycles that pass
-their first half of slots in one direction and the other half in the
-other, so that the weights of the fillings of $u$ that work fall off on
-both sides of the heaviest one.
+= g$, each of the two directions in which a cycle can pass its slots
+contributes at most $2^{M(P_1, P_2)} - 1$ of them, by a bound on the rank
+of a triangular matrix, and in (8) at most $2^{M(q', q)} - 1$. In (7), no
+such number enters. When $\max(a, b) < g$, the count of $u$ is at most a
+weighted count of the sets of classes of free slots no two of which reach
+one another, a family that contains the subsets of its sets, and the
+ratio of two such counts, one without the singletons, is largest for the
+family of the empty set and the singletons or for that of all sets. When
+$\max(a, b) = g$, the count of $u$ is a sum over the sets of these classes
+that are closed upwards, and splitting it at the least classes shows that
+the ratio is largest on partial orders \emph{made of levels}, each
+element of a level lying below all the elements of the higher levels,
+where it is computed; in (9), the pair realises every partial order made
+of levels, with any set of its elements for the heavier flow. In (10),
+no flow is named: the fillings by $N(u)$ that work are at most as many as
+the sets of free slots on which they show all the combinations of $F_1$
+and $F_2$, $G_B$ can hold every such set with at least two elements, and
+a triangular matrix of rank at most $\omega$ bounds the number of such
+slots that $G_B$ cannot hold alone and that pairwise fail some
+combination of $F_1$ and $F_2$. In (3), when
+one of these slots blocks another, the other blocks it back, and a term
+$C$ without other variables makes all of them block one another. In (4)
+to (6), the counts are made by hand.
 
 For $C = (h_2, h_1)$, (3) gives the pair $u = a\, ((y, \sy c), (y, \sy
 c)) + b\, ((\sy d, y), (\sy d, y))$ and $v = g\, (y, y) + e\, ((\sy d,
@@ -2378,6 +2436,23 @@ b^-$ each, its cycles pass all their slots in one direction, and on their
 skeletons the proof of (2) gives the constant with $\mathrm N(M(P_1,
 P_2))$ in the place of $\mathrm N(M')$.
 
+The exponentials of (2), (8) and (10) cannot be replaced by polynomials in
+the numbers $M$. For $p, q \ge 1$, let $s_1$ be the tuple of $p$ symbols
+$\sy c$ and then of variables $y_1, \dots, y_q$ and $w$, and $s_2$ that
+of variables $z_1, \dots, z_p$, then $q$ symbols $\sy d$ and $w'$; let
+$F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (s_2[\rho],
+s_1[\rho'])$, for renamings $\rho$ and $\rho'$ apart. These points satisfy
+the hypotheses of (2), (8) and (10), with $M(s_1, s_1) = 2p\, (p + q)$,
+$M(s_2, s_2) = 2q\, (p + q)$ and $M(s_1, s_2) = (p + q)^2 + p q + p\, (p
++ q - 1) - p\, (p - 1)/2$, and at $a = b = g$ a cycle of $\binom{p +
+q}{p} - 1$ slots has the ratio $\binom{p + q}{p}$
+(Appendix~\ref{app:proofs-focus}). Its messages carry sets $U_k$ of at
+most $p$ variables, which $s_1$ sets to $\sy c$, and $V_k$ of at most $q$,
+which $s_2$ sets to $\sy d$, with $U_k$ and $V_l$ meeting exactly when $k
+\le l$; and no such list of pairs of sets is longer. For $p = q = h$, the
+skeleton constant is at least $\binom{2h}{h} \ge 4^h/(2h + 1)$, while the
+exponents of (2), (8) and (10) are at most $23 h^2$.
+
 By (7), the pairs of (1) can fail (3) only at $a = b = g$, and there (3)
 depends on the terms of the flows, through the following number. Say that
 a free slot $k$ \emph{reaches} a free slot $l$ when there are free slots
@@ -2406,11 +2481,17 @@ constant $1 + 2w$ (Appendix~\ref{app:proofs-focus}). The upper bound
 counts the closed sets of free slots. For the lower bound, each arc
 between consecutive slots of a set counted by $W$ is replaced by one
 clause, its two end literals under a principal unifier of the arc, and
-the cycle of these clauses has the ratio at least $W$. For $G_A = (y,
-y)$, linear profiles give clique numbers at most $2^{M(P_1, P_2) + 1} -
-2$, which is the last claim of (2), and linear terms of $G_B$ give
-exclusion numbers at most $2^{M(q', q) + 1} - 2$, which is (8); but
-neither kind of linearity is needed. Let $s_1 := (y, y)$ and $s_2 := (\sy d,
+the cycle of these clauses has the ratio at least $W$. Linear profiles give
+clique numbers at most $2^{M(P_1, P_2) + 1} - 2$, which is the last claim
+of (2), and, for $G_A = (y, y)$, linear terms of $G_B$ give exclusion
+numbers at most $2^{M(q', q) + 1} - 2$, which is (8). The profile must be
+linear as a list: for $G_A := ((y, y'), (y, y'))$, $F_1 := ((z, z), (z,
+z))$, $F_2 := (s, s)$ with $s := (((\sy d, z_1), z_2), z_3)$ and $G_B :=
+((((\sy d, w_1), w_2), w_3), (w, w))$, which satisfy the hypotheses of
+(1), the terms of the profiles $(z, z)$ and $(((\sy d, z_1), z_2), z_3)$
+are linear one by one and $M(P_1, P_2) = 0$, but the clique numbers are
+unbounded (Appendix~\ref{app:proofs-focus}). Neither kind of linearity is
+needed, though. Let $s_1 := (y, y)$ and $s_2 := (\sy d,
 y')$, for a symbol $\sy d$, and let $F_i := (s_i, s_i)$, $G_A := (y, y)$
 and $G_B := ((\sy d, z'), (z, z))$. These points satisfy the hypotheses of
 (1) and are an overloaded pair in its third case, the profile $(y, y)$ of
@@ -2463,15 +2544,18 @@ q'[\rho]$ and $B \eqd q[\rho']$ have no common solution only when $B \eqd
 q'[\rho]$ and $A \eqd q[\rho']$ have none, the chains have length at most
 $1$, and the constant $5$ serves.
 
-In (9), for $t \ge (\sqrt5 - 1)/2$, the constant of (7) is the supremum
-of the ratios of the cycles of the proof, none of which reaches it; for
-smaller $t$, the bounds $(1 + t)/(1 - t)$ of (9) and $(1 + t)/t + t/(1 -
-t)$ of (7) still differ. With the flows of (5) at $a = b = xg$, for $\frac12 < x < 1$, the
-cycles $S_r$ of its proof have the counts $(r + 1)\, (xg)^r$ and $g^r$, so
-that no constant less than $\sup_{r \ge 2}\, (r + 1)\, x^r$ serves for all
-the pairs of (1); as $x$ tends to $1$, the product of this
-supremum with $1 - x$ tends to $1/\exp(1)$, and that of the constant
-$x/(1 - x)$ of (7) tends to $1$.
+In (9), at $\max(a, b) = g$, $K_=$ is the supremum of the ratios of the
+cycles of the proof, none of which reaches it: two levels of $d$ elements
+between two long chains come near $T_d$, and for $t < \sqrt2 - 1$ some $d
+\ge 2$ does better than the chain, $d = 1$; for instance $K_= = T_2 =
+\frac{235}{99}$ at $t = \frac25$, against $(1 + t)/(1 - t) = \frac73$,
+and $K_= = T_4 = \frac{3935}{1934}$ at $t = \frac15$. At $a = b = tg$, the
+cycles of a chain and of a single level reach the two parts of $K_<$, as
+do the cycles $S_r$ of the proof of (5) for the first; so $K_<$ is
+$\frac{7776}{4651}$ at $t = \frac35$, and $(1 - t)\, K_<$ tends to
+$1/\exp(1)$ as $t$ tends to $1$. At $(a, b, g) = (\frac9{10}, \frac12,
+1)$, $K_< \approx 2.344$, and $\max(2, \min(a, b)/(g - \max(a, b))) =
+5$.
 
 % ---------------------------------------------------------------------------
 \subsection{Deciding the flow order}\label{focus:deciding-flow}

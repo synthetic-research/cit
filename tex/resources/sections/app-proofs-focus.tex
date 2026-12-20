@@ -1617,6 +1617,248 @@ and $U' \le (1 + \omega r + 4 \omega r/(1 - r))\, V'$. With the bound on
 $\omega$ of the paragraph ``conflicts when $F_1$ is rectangular'' and the
 paragraph ``one cycle'', this proves (6).
 
+\paragraph{One-sided pairs in the second case.}
+Let $u$ and $v$ be an overloaded pair in its second case, and let $\omega
+:= (6 \lambda_S + 3)\, q_S^{\lambda_S}$, as in (6), which bounds the
+number of slots of every cycle that are pairwise in conflict, by the
+paragraph ``conflicts when $F_1$ is rectangular''. Fix a cycle with its
+bridges, with $\mathcal J$, $\mathcal V$, $U'$, $V'$, $r$ and $s$ as in the
+proof of (3) and (4), and let $V'_r := \sum_{T \in \mathcal V}
+r^{|T|}$, which is at most $V'$, as $r \le s$. Call the slot $k$
+\emph{forward} when it meets the instance $k + 1$ at $\sy b^-$, with the
+right term of its flow, and \emph{backward} otherwise. The slots of a
+cycle are all forward, or all backward, exactly when the cycle meets each
+of its instances at one literal $\sy a^+$ and one literal $\sy b^-$; a
+cycle that meets an instance at two literals $\sy a^+$, or at two
+literals $\sy b^-$, has slots of both kinds.
+
+\emph{End anchors.} Read ``before'' and ``after'' in the order $0, \dots,
+m - 1$ of the slots. For a slot $b$, let $\mathcal N_b$ be the family of
+the sets $T$ of slots before $b$ such that the cycle works with $F_1$ at
+$b$, $G_B$ on $T$ and $G_A$ elsewhere; each lies in $\mathcal V$, as $F_1$
+is an instance of $G_A$. Call $b$ a \emph{bad end} of $T$ when $b$ is the
+last slot of a nonempty member of $\mathcal J$, $T \in \mathcal N_b$ and
+$T \cup \{b\} \notin \mathcal V$, and let $\mathrm{Bad}(T)$ be the set of
+the bad ends of $T$. Then
+\begin{leftdisplay}
+U' \le V'_r + r \sum_{T \in \mathcal V} |\mathrm{Bad}(T)|\, r^{|T|}.
+\end{leftdisplay}
+Indeed, let $b$ be the last slot of some nonempty member of $\mathcal J$.
+Hold $F_1$ at $b$, and give the weights $r$ to $F_1$ and $G_B$ and $1$ to
+$F_2$ and $G_A$ in the other slots. In a slot $k \ne b$, with flows in the
+others, no flow works or a flow works exactly when it has a common
+instance with a rectangle $Q$, by Lemma~\ref{focus:cut}(2), as $b$ holds
+the rectangular $F_1$; and $r\, [F_1 \text{ works}] + [F_2 \text{ works}]
+\le [G_A \text{ works}] + r\, [G_B \text{ works}]$ and $[F_2 \text{
+works}] \le [G_A \text{ works}]$, as in the paragraph ``the second case
+with a rectangular $F_1$''. Replacing $F_1$ and $F_2$ by $G_A$ and $G_B$
+in the slots before $b$, and $F_2$ by $G_A$ in the slots after $b$, one
+slot at a time, as there,
+\begin{leftdisplay}
+\sum_{J} r^{|J|} \le r \sum_{T \in \mathcal N_b} r^{|T|},
+\end{leftdisplay}
+over the $J \in \mathcal J$ whose last slot is $b$. Adding up over $b$,
+each pair of a slot $b$ and a set $T \in \mathcal N_b$ brings $r^{|T| +
+1}$. If $T \cup \{b\} \in \mathcal V$, this is the term of $T \cup \{b\}$
+in $V'_r$, and the nonempty set $T \cup \{b\}$ gives back $b$, its last
+slot, and $T$; otherwise $b \in \mathrm{Bad}(T)$. If $\emptyset \in
+\mathcal J$, the cycle works with $G_A$ everywhere, and the term $1$ of
+$\emptyset$ in $V'_r$ pays for that of $\emptyset$ in $U'$.
+
+\emph{Bad ends.} (a) Two bad ends of $\emptyset$ are in conflict. Let $b$
+before $b'$ be bad ends of $\emptyset$, and $b$ the last slot of $J \in
+\mathcal J$, which then omits $b'$; and $b'$ lies in a member of $\mathcal
+J$. If they were not in conflict, the first point of the proof of (6),
+whose proof uses neither that $G_B$ is rectangular nor that $f_1 < w_A$,
+would make the cycle work with $F_1$ at $b$,
+$G_B$ at $b'$ and $G_A$ elsewhere, and so with $G_B$ at $b'$ and $G_A$
+elsewhere; but $\emptyset \in \mathcal N_{b'}$ and $\{b'\} \notin
+\mathcal V$.
+
+(b) Let $G_B$ be rectangular, $T \in \mathcal V$ nonempty, and $t$ and $t'$
+its last and its first slot, and use the stretches of the proof of (6). A
+bad end $b$ of $T$ comes after $t$, so that it lies on the arc of the
+cycle from $t$ to $t'$; $\mu(t, b)$ and $\nu(b, t')$ are
+solvable, as $T \in \mathcal N_b$, and $\beta(t, b)$ or $\beta(b, t')$ is
+not, as $T \cup \{b\} \notin \mathcal V$: call $b$ \emph{left} when
+$\beta(t, b)$ is not solvable, and \emph{right} otherwise. If $b'$ is a
+left bad end of $T$, every bad end $b$ of $T$ before $b'$ is in conflict
+with it: otherwise, as $b$ is the last slot of some $J \in \mathcal J$,
+which omits $b'$, the first point of the proof of (6) makes $\nu(b, b')$
+solvable, and, with $\mu(t, b)$, this makes $\beta(t, b')$ solvable. So
+the left bad ends of $T$ are pairwise in conflict.
+
+(c) Let moreover $G_B = (q, q')$ and the right term of $F_1$ be an
+instance $q'[\pi]$ of $q'$. Then a forward slot $b$ is not a right bad
+end. Indeed, the slot $b$ meets the instance $b + 1$ with the right term
+of its flow, so a solution $\sigma$ of $\nu(b, t')$ solves the equation
+between the argument there and $q'[\pi][\rho]$, for the renaming $\rho$
+of the instance of $F_1$. In $\beta(b, t')$, the flow $G_B$ in $b$
+brings only the term $q'[\rho']$ of its new instance, in the same
+equation, and its variables occur in no other equation; so $\sigma$, with
+$x[\rho']$ sent to $x[\pi][\rho][\sigma]$ for each variable $x$ of $q'$,
+solves $\beta(b, t')$.
+
+So, on a cycle whose slots are all forward, $|\mathrm{Bad}(T)| \le \omega$
+for every $T \in \mathcal V$, by (a) for $T = \emptyset$ and by (b) and (c)
+otherwise, and
+\begin{leftdisplay}
+U' \le (1 + \omega r)\, V'_r.
+\end{leftdisplay}
+The same holds when the left term of $F_1$ is an instance of $q$, with
+the first slots of the members of $\mathcal J$ in the place of the last,
+the sets $T$ after them, and \emph{bad starts} in the place of bad ends.
+Then (a) holds with the same proof. A bad start $a$ of a nonempty $T$
+comes before its first slot $t'$, so that it lies on the arc from its
+last slot $t$ to $t'$, and is left or right as above. If $a$ is a right
+bad start, every bad start $a'$ of $T$ after $a$ is in conflict with it:
+otherwise, as $a'$ is the first slot of a member of $\mathcal J$, which
+omits $a$, the first point, with $F_1$ at $a'$ and $G_B$ at $a$, makes
+$\mu(a, a')$ solvable, and, with $\nu(a', t')$, $\beta(a, t')$. And a
+forward slot $a$, which meets the instance $a$ with the left term of its
+flow, is not a left bad start, as in (c).
+
+Point (c) needs forward slots. For $G_A := ((y, w_1), (y, w_2))$, $F_1 :=
+((\sy e, v), (\sy e, \sy d))$, $F_2 := ((x, x), (x, x))$ and $G_B := ((w,
+w), (\sy e, w'))$, the right term of $F_1$ is an instance of $(\sy e,
+w')$. On the cycle of the instances $0$ of $[\sy a^+((y_1, \sy c)), \sy
+a^+((y_1, \sy e))]$ and $1$ of $[\sy b^-(z), \sy b^-(z)]$, where the slot
+$0$ joins $(y_1, \sy e)$ to the first $z$, and is forward, and the slot $1$
+joins the second $z$ to $(y_1, \sy c)$, and is backward, the cycle works
+with $F_1$ in both slots, and with no other filling by $F_1$ and $F_2$:
+$F_2$ at the slot $1$ sets $y_1$ to $\sy c$, while either flow at the
+slot $0$ sets it to $\sy e$, and $F_2$ at the slot $0$ sets $z$ to $(\sy
+e, \sy e)$, while $F_1$ at the slot $1$ sets it to $(\sy e, \sy d)$. And
+$\mathcal V = \{\emptyset, \{0\}\}$: $G_B$ at the slot $1$ sets $y_1$ to
+$\sy c$ and $z$ to a pair with the first term $\sy e$, while $G_A$ at the
+slot $0$ sets $z$ to $(y_1, w_2)$ and $G_B$ there sets $y_1$ to $\sy e$.
+The cycle works with $F_1$ at the slot $1$ and $G_B$ at the slot $0$,
+which set $y_1$ to $\sy e$ and $z$ to $(\sy e, \sy d)$. So the slot $1$
+is a bad end of $\{0\}$, and it is right: $\beta(0,
+1)$ has the equations $z \eqd (\sy e, w')$ twice, with new variables,
+and is solvable; $\nu(1, 0)$ has $(y_1, \sy c) \eqd (\sy e, v)$ and $(y_1,
+\sy e) \eqd (w, w)$, solved with $y_1 = \sy e$; and $\beta(1, 0)$ has
+$(y_1, \sy c) \eqd (w, w)$ and $(y_1, \sy e) \eqd (w, w)$, with new
+variables, which set $y_1$ to $\sy c$ and to $\sy e$.
+
+\emph{Splitting by orientation.} (a) Let a set $A$ of slots be given, with
+flows in the other slots, one of them rectangular. Then
+\begin{leftdisplay}
+\sum_{J \subseteq A} r^{|J|}\, [F_1 \text{ on } J, F_2 \text{ on } A
+  \setminus J] \le \sum_{T \subseteq A} r^{|T|}\, [G_B \text{ on } T, G_A
+  \text{ on } A \setminus T],
+\end{leftdisplay}
+where $[\dots]$ is $1$ when the cycle works with these flows in $A$ and
+the given ones elsewhere, and $0$ otherwise: replace $F_1$ and $F_2$ by
+$G_A$ and $G_B$ in the slots of $A$ one at a time, as for the end
+anchors, with the given rectangular flow in the place of $F_1$ at $b$.
+
+(b) For the fillings of its slots, a cycle with flows in its bridges is
+the cycle of a skeleton without bridges: solving the equations of the
+bridges, which share no variable between the parts that hang from
+distinct instances of the cycle, by an idempotent principal unifier, and
+keeping of each instance of the cycle the two literals that the cycle
+meets, with their arguments under it, gives clauses without common
+variables, and the cycle of these clauses works with a filling exactly
+when the first one does; if the bridges have no solution, no filling
+works. Likewise, holding a flow in a slot and solving
+its two equations, by an idempotent principal unifier that moves and
+introduces only their variables, merges the two instances that the slot
+joins into one clause, made of their two other literals under it; the
+other fillings work on the cycle with one slot less exactly when they
+work with that flow in that slot, and no filling works with it there if
+its equations have no solution. Reading the cycle in the other order
+keeps $\mathcal J$ and $\mathcal V$ and turns forward slots into backward
+ones.
+
+(c) Let $K \ge 1$, and let $U' \le K\, V'_r$ hold on every cycle, of
+every skeleton of every test, whose slots are all forward. Then $U' \le
+(2K - 1)\, V'_r$ on every cycle. Indeed, let $A$ and $B$ be the sets of
+the forward and of the backward slots, and, for $J_B \subseteq B$, let
+$U_1(J_B)$ be the sum of $r^{|J_A|}$ over the $J_A \subseteq A$ such
+that the cycle works with $F_1$ on $J_A \cup J_B$ and $F_2$ elsewhere, and
+$V_1(J_B)$ that of $r^{|T_A|}$ over the $T_A \subseteq A$ such that it
+works with $G_B$ on $T_A$, $G_A$ on $A \setminus T_A$, $F_1$ on $J_B$ and
+$F_2$ on $B \setminus J_B$; if $A$ or $B$ is empty, the hypothesis
+applies to the cycle as it is, or read in the other order. So $U' =
+\sum_{J_B} r^{|J_B|}\, U_1(J_B)$. For $J_B \ne \emptyset$, a slot of
+$J_B$ holds the rectangular $F_1$, and (a) gives $U_1(J_B) \le
+V_1(J_B)$. For $J_B = \emptyset$, merging the slots of $B$ with $F_2$ in
+them gives a cycle whose slots, those of $A$, are all forward, and the
+hypothesis gives $U_1(\emptyset) \le K\, V_1(\emptyset)$. So $U' \le X +
+(K - 1)\, V_1(\emptyset)$, with
+\begin{leftdisplay}
+X &:= \sum_{J_B} r^{|J_B|}\, V_1(J_B)\\
+  &= \sum_{T_A} r^{|T_A|} \sum_{J_B} r^{|J_B|}\, [G_B \text{ on } T_A, G_A
+  \text{ on } A \setminus T_A, F_1 \text{ on } J_B, F_2 \text{ on } B
+  \setminus J_B].
+\end{leftdisplay}
+For fixed $T_A$, merging the slots of $A$ with these flows and reading
+the result in the other order gives a cycle whose slots, those of $B$,
+are all forward, and on which the inner sum is $U'$; by the hypothesis,
+it is at most $K$ times the sum of $r^{|T_B|}$ over the $T_B \subseteq B$
+such that the cycle works with $G_B$ on $T_A \cup T_B$ and $G_A$
+elsewhere. Adding up over $T_A$, $X \le K\, V'_r$. And $V_1(\emptyset)
+\le V'_r$, as $F_2$ is an instance of $G_A$. So $U' \le (2K - 1)\,
+V'_r$.
+
+\emph{The theorem.} Let $G_B = (q, q')$ be rectangular, and let the right
+term of $F_1$ be an instance of $q'$, or its left term one of $q$. As
+$\omega$ bounds the slots pairwise in conflict on every cycle, the bound
+for forward cycles holds with $K = 1 + \omega r$ on all of these, and (c)
+gives $U' \le (1 + 2\omega r)\, V'_r \le (1 + 2 \omega r)\, V'$ on every
+cycle. With the paragraph ``one cycle'', $v$ dominates $u$ skeleton by
+skeleton with the constant $1 + 2\omega r$, and $u \sqsubseteq v$. If
+$G_B$ is rectangular, the left term of $F_i$ is an instance of $q$ and
+the right term of $F_j$ one of $q'$, then $i \ne j$, as otherwise $F_i$
+would be an instance of $G_B$, whose terms have no variable in common;
+so one of these terms is a term of $F_1$, and the theorem applies.
+
+\emph{Many slots in conflict.} Let $q \ge 1$ divide $\lambda \ge 1$, let
+$\sy c_1, \dots, \sy c_q$ be distinct symbols, $G_A := ((S, w_1), (S,
+w_2))$ with $S := (x_1, \dots, x_\lambda)$, and $F_1 := ((g, v), (g,
+w))$, where the tuple $g$ has $\sy c_j$ at the $\lambda/q$ places of its
+$j$-th block; so $g_S = g$, $\lambda_S = \lambda$ and $q_S = q$. Let
+$\Pi_0, \dots, \Pi_{M-1}$ be the $M := \lambda!/((\lambda/q)!)^q$ ways
+of splitting $\{1, \dots, \lambda\}$ into $q$ numbered blocks of
+$\lambda/q$ elements, and $\mathrm{arr}(\Pi)$ the tuple of the variables
+$y_i$ in the order of the blocks of $\Pi$, each block in increasing
+order. On the cycle of the clauses $[\sy b^-((\mathrm{arr}(\Pi_{k-1}),
+z)), \sy a^+((\mathrm{arr}(\Pi_k), z'))]$, for $k$ modulo $M$, $G_A$ at
+the slot $k$ identifies the copies of each $y_i$ in the instances $k$ and
+$k + 1$, which list them in the same order; so the cycle works with $G_A$
+everywhere, with one copy of the $y_i$. The flow $F_1$ at the slot $k$
+sets the $y_i$ of the block $j$ of $\Pi_k$ to $\sy c_j$, so every slot can
+hold $F_1$, and two slots $k \ne l$ give some $y_i$ two different
+symbols, as $\Pi_k \ne \Pi_l$: all $M$ slots are pairwise in conflict,
+and $M = \binom{\lambda}{\lambda/2}$ for $q = 2$. And $M \ge
+q^\lambda/(\lambda + 1)^{q - 1}$, as $M$ is the largest of the at most
+$(\lambda + 1)^{q - 1}$ multinomial coefficients of $\lambda$ with $q$
+parts, which add up to $q^\lambda$. For $g_S = (\sy d, \sy
+c)$, with $q_S = \lambda_S = 2$, a part of the splitting in the paragraph
+``conflicts when $F_1$ is rectangular'' has at most $3$ slots, not $4$:
+a slot $k$ that can hold $F_1$ has $S_k = (s_1, s_2)$ with $s_1$ the
+symbol $\sy d$ or a variable, $s_2$ the symbol $\sy c$ or another
+variable, so $\mathrm{val}_k$ gives $\sy d$ and $\sy c$ to at most two
+variables. An event $E_k$ has the probability $1$, $\frac12$ or
+$\frac14$, with $0$, $1$ or $2$ alive variables, and the events of a part
+are disjoint; so four slots of a part would have events of the
+probability $\frac14$ that cover all the choices of values, while these
+events miss the choice that gives every variable $\sy d$. So a part has
+at most $3$ slots. Three are reached: for $G_A := (((y_1, y_2), w_1),
+((y_1, y_2), w_2))$ and $F_1 := (((\sy d, \sy c), v), ((\sy d, \sy c),
+w))$, take the cycle of three instances of $[\sy b^-(((z_1, z_2), z_3)),
+\sy a^+(((z_4, z_1), z_5))]$, the slot $k$ joining the literal $\sy a^+$
+of the instance $k$ to the literal $\sy b^-$ of the instance $k + 1$,
+modulo $3$. Then $G_A$ at the slot $k$ sets $z_1$ and $z_2$ of the
+instance $k + 1$ to $z_4$ and $z_1$ of the instance $k$, so that, with
+$\alpha_k$ the variable $z_4$ of the instance $k$, the shared variables
+at $k$ have the values $(\alpha_k, \alpha_{k-1})$, and $F_1$ at $k$ sets
+$\alpha_k$ to $\sy d$ and $\alpha_{k-1}$ to $\sy c$. So each slot can hold
+$F_1$, and the messages of two slots share one variable $\alpha_k$ and no
+other, alive at both and given $\sy d$ by one and $\sy c$ by the other:
+the three slots are pairwise in conflict, with no join between them.
+
 \paragraph{Theorem~\ref{focus:overloaded}(5).}
 Let $t := (\sy d, z)$, $F_1 := (\gamma_n, \gamma_n)$, $F_2 := (t, t)$,
 $G_A := (y, y)$ and $G_B := (\gamma_n, \gamma'_n)$. These flows are
@@ -2761,19 +3003,56 @@ one element, $A \in \{\emptyset, A'\} \subseteq \mathcal D \setminus
 
 \emph{Below $g$.} Let $\max(a, b) < g$, so that $x_0 < \min(a, b)$ and
 $\beta < \beta'$. By (a), $\mathrm P_p(\mathcal U_N) \le \mathrm
-P_{\beta'}(\mathcal A_N)$. Thin with $\mathcal D := \mathcal A_N$ and
-the set $\mathcal S$ of the singletons $\{q\}$ with $q \in Q$; here
-$\vartheta = x_0/\min(a, b)$ and $1/(1 - \vartheta) = \min(a, b)/(g -
-\max(a, b))$. The sets of $\mathcal A_N \setminus \mathcal S$ lie in
-$\mathcal A$: no two elements of such a set block one another, as in (c),
-and its singletons are those of representatives of classes that are not
-stuck, which lie outside $L$. So, as $x_0 \le e$, with $K := \max(2,
-\min(a, b)/(g - \max(a, b)))$,
+P_{\beta'}(\mathcal A_N)$. The family $\mathcal A_N$ contains the subsets
+of its sets, and those of its sets that do not have exactly one element
+lie in $\mathcal A$, as no two elements of such a set block one another,
+as in (c). We show below that
 \begin{leftdisplay}
-U_N \le K\, (a + b)^n\, \mathrm P_\beta(\mathcal A_N \setminus \mathcal S)
-  = K \sum_{T \in \mathcal A_N \setminus \mathcal S} x_0^{|T|}\, g^{n -
-  |T|} \le K\, V_N.
+\mathrm P_{\beta'}(\mathcal D) \le K_<\, \mathrm P_\beta(\mathcal D
+  \setminus \mathcal S)
 \end{leftdisplay}
+for every family $\mathcal D$ of subsets of $N$ that contains the subsets
+of its sets, with the set $\mathcal S$ of its singletons. Then, with
+$\mathcal D := \mathcal A_N$ and as $x_0 \le e$,
+\begin{leftdisplay}
+U_N \le K_<\, (a + b)^n\, \mathrm P_\beta(\mathcal A_N \setminus \mathcal
+  S) \le K_< \sum_{T \in \mathcal A} x_0^{|T|}\, g^{n - |T|} \le K_<\, V_N.
+\end{leftdisplay}
+We argue by induction on $|N|$; for $N = \emptyset$ both sides are $1$.
+If a point of $N$ lies in no set of $\mathcal D$, removing it from $N$
+divides the left-hand side by $1 - \beta'$ and the right-hand side by $1
+- \beta > 1 - \beta'$, so the bound follows from that for the smaller
+set. Otherwise every singleton is in $\mathcal D$. Let $n := |N|$, $c_k$
+the number of the sets of $\mathcal D$ with $k$ elements and $d_k :=
+c_k/\binom nk$, so that $d_0 = d_1 = 1$. Each set of $\mathcal D$ with $k
+\ge 1$ elements contains $k$ sets of $\mathcal D$ with $k - 1$, each of
+which lies in at most $n - k + 1$ sets with $k$ elements; so $k c_k \le
+(n - k + 1)\, c_{k-1}$, that is, $d_k \le d_{k-1}$. With $\mu_k :=
+\binom nk \beta'^k (1 - \beta')^{n-k}$, $\nu_k := \binom nk \beta^k (1 -
+\beta)^{n-k}$ for $k \ne 1$ and $\nu_1 := 0$, the two sides are $\sum_k d_k
+\mu_k$ and $K_< \sum_k d_k \nu_k$. As $d_k = \sum_{K \ge \max(k, 1)} (d_K -
+d_{K+1})$, with $d_{n+1} := 0$, the ratio of these sums is a mean of the
+ratios $\rho_K := \sum_{k \le K} \mu_k / \sum_{k \le K} \nu_k$, for $1 \le K
+\le n$, with the weights $(d_K - d_{K+1}) \sum_{k \le K} \nu_k \ge 0$. For $k
+\ge 2$, $\mu_k/\nu_k$ is a constant times $(\beta' (1 - \beta)/(\beta (1 -
+\beta')))^k$, which increases with $k$. If $\rho_K \ge \rho_{K-1}$ for
+some $K \ge 2$, then $\mu_K/\nu_K \ge \rho_K$, as $\rho_K$ is a mean of
+$\rho_{K-1}$ and $\mu_K/\nu_K$, and $\rho_{K+1}$, a mean of $\rho_K$ and
+$\mu_{K+1}/\nu_{K+1} > \rho_K$, is at least $\rho_K$. So the $\rho_K$ first
+decrease and then increase, and the largest is $\rho_1$ or $\rho_n$. As
+$\beta' = t g/(a + b)$, $1 - \beta' = \bar t g/(a + b)$ and $1 - \beta =
+g/(a + b) = 1/(1 + \xi)$,
+\begin{leftdisplay}
+\rho_1 &= \frac{(1 - \beta')^n + n \beta' (1 - \beta')^{n-1}}{(1 -
+  \beta)^n} = \bar t^{\,n-1} (\bar t + n t),\\
+\rho_n &= \frac{1}{1 - n \beta (1 - \beta)^{n-1}} = \frac{(1 + \xi)^n}{(1
+  + \xi)^n - n \xi},
+\end{leftdisplay}
+both at most $K_<$. The family of the empty set and the singletons has
+the ratio $\rho_1$, and that of all the subsets of $N$ the ratio
+$\rho_n$; as the thinning bounds both by $\max(2, 1/(1 - \vartheta))$,
+with $\vartheta := x_0/\min(a, b)$, $K_< \le \max(2, \min(a, b)/(g -
+\max(a, b)))$.
 
 \emph{At $g$.} Let $\max(a, b) = g > \min(a, b)$ and $t := \min(a,
 b)/g$, so that $x_0 = g t$. Let $A$ be the set of the free slots $k$
@@ -2799,54 +3078,118 @@ Then $U_N \le g^n L_{\bar A}(\bar P)$. The sets of $\mathcal A_N$ are
 the sets of the representatives of the antichains of $\bar P$; so, as $e
 \ge x_0 = g t$ and as above, $V_N \ge g^n \sum_{T \in \mathcal A_N
 \setminus \mathcal S} t^{|T|} = g^n (R(\bar P) - r t) \ge g^n
-\tilde R(\bar P)$. It remains to show that $L_A(P) \le K\, \tilde R(P)$ for $K :=
-C + t/(1 - t)$ and $C := \max((1 + t)/t, 1/(1 - t))$.
+\tilde R(\bar P)$. It remains to show that $L_A(P) \le K_=\, \tilde R(P)$
+for every finite partial order $P$ and every set $A$ of its elements;
+here $0 < t < 1$.
 
-Let $x$ be a maximal element of $P$, and ${\downarrow} x$ the set of the
-elements below it, $x$ included. The up-sets that contain $x$ are those of
-$P - x$ with $x$ added, and those that miss $x$ are those of $P -
-{\downarrow} x$; the antichains that miss $x$ are those of $P - x$, and
-those that contain $x$ are those of $P - {\downarrow} x$ with $x$ added,
-as no element lies above $x$. So, writing $L(P')$ for $L_{A \cap
-P'}(P')$, with $[x \notin A]$ equal to $1$ if $x \notin A$ and to $0$
-otherwise,
+\emph{Up-sets.} We may take $A$ closed upwards. If $x \in A$ lies below
+some $y \notin A$, let $A' := (A \setminus \{x\}) \cup \{y\}$. For an
+up-set $J$, the elements $x$ and $y$ contribute the same, $1$, to $|J
+\triangle A|$ and to $|J \triangle A'|$ when $x \in J$ or $y \notin J$, as
+$x \in J$ forces $y \in J$, and otherwise $2$ and $0$; so $L_{A'}(P) \ge
+L_A(P)$. Such moves raise $\sum_{z \in A} |{\downarrow} z|$, so they end
+at an up-set.
+
+\emph{Antichains.} Let $A$ be an up-set and $B := P \setminus A$; for a
+set $Y$, let ${\downarrow_A} Y$ be the set of the elements of $A$ below
+an element of $Y \cap A$, and ${\uparrow_B} Y$ that of the elements of
+$B$ above an element of $Y \cap B$. For an up-set $J$, the set $Y$ of the
+maximal elements of $A \setminus J$ and of the minimal elements of $J \cap
+B$ is an antichain: an element of $A$ below one of $B$ would put the
+latter in $A$, and one of $J$ below one of $A \setminus J$ would put the
+latter in $J$. As $A \setminus J$ is closed downwards in $A$ and $J \cap
+B$ upwards in $B$, $A \setminus J = {\downarrow_A} Y$ and $J \cap B =
+{\uparrow_B} Y$, so $Y$ determines $J$. Conversely, for an antichain $Y$,
+the set $(A \setminus {\downarrow_A} Y) \cup {\uparrow_B} Y$ is closed
+upwards, as an element of ${\uparrow_B} Y$ below one of ${\downarrow_A}
+Y$ would put two elements of $Y$ in order, and it gives back $Y$. So,
+with $c(Y) := |{\downarrow_A} Y| + |{\uparrow_B} Y| \ge |Y|$,
 \begin{leftdisplay}
-L_A(P) &= t^{[x \notin A]}\, L(P - x) + t^{|A \cap {\downarrow} x|}\, L(P
-  - {\downarrow} x),\\
-R(P) &= R(P - x) + t\, R(P - {\downarrow} x),\\
-\tilde R(P) &= \tilde R(P - x) + t\, \bigl(R(P - {\downarrow} x) - 1\bigr).
+L_A(P) = \sum_Y t^{c(Y)},
 \end{leftdisplay}
-And $R$ and $\tilde R$ do not decrease from a subset of $P$, with the order
-induced, to $P$.
+the sum running over the antichains $Y$ of $P$.
 
-First, $L_A(P) \le R(P)$, by induction on the number of elements, both
-sides being $1$ for the empty order. If $x \in A$, the recursions give
-$L_A(P) \le R(P - x) + t\, R(P - {\downarrow} x) = R(P)$, as $|A \cap
-{\downarrow} x| \ge 1$. If $x \notin A$, they give $L_A(P) \le t\, R(P -
-x) + t^{|A \cap {\downarrow} x|}\, R(P - {\downarrow} x)$, which is at most
-$R(P)$, as $R(P - {\downarrow} x) \le R(P - x)$.
+\emph{Splitting.} For a finite partial order $X$, let $Z(X) := \sum_D
+t^{|D|}$ over its down-sets $D$, which is $\sum_Y t^{|{\downarrow} Y|}$
+over its antichains, and $R_2(X) := R(X) - 1 - t\, |X|$, the part of
+$R(X)$ from the antichains with at least two elements; for $\lambda \ge
+1$ and $0 < \gamma \le 1$, let $G_\gamma(X) := \gamma\, (Z(X) - 1) -
+\lambda R_2(X)$. In $L_A(P) - \lambda \tilde R(P)$, the empty antichain
+gives $1 - \lambda$, the nonempty antichains inside $A$ give $G_1(A)$,
+those inside $B$ give $G_1(B^\circ)$, where $B^\circ$ is $B$ with the
+order reversed, and the others, which have at least two elements, give
+$t^{c(Y)} - \lambda t^{|Y|} \le 0$ each. So
+\begin{leftdisplay}
+L_A(P) - \lambda \tilde R(P) \le 1 - \lambda + G_1(A) + G_1(B^\circ).
+\end{leftdisplay}
 
-Next, with $S(j) := t + t^2 + \dots + t^j$, $L_A(P) \le C\, \tilde R(P) +
-S(|A|)$, by induction; for the empty order, $1 \le C$. If $x \in A$, by
-the induction for $P - x$ and the first point for $P - {\downarrow} x$,
-it is enough that $t^{|A \cap {\downarrow} x|}\, R(P - {\downarrow} x) \le
-C t\, (R(P - {\downarrow} x) - 1) + t^{|A|}$. If $P = {\downarrow} x$,
-both sides are $t^{|A|}$. Otherwise $R(P - {\downarrow} x) \ge 1 + t$,
-so that $t\, R(P - {\downarrow} x) \le (1 + t)\, (R(P - {\downarrow} x)
-- 1) \le C t\, (R(P - {\downarrow} x) - 1)$, and $t^{|A \cap {\downarrow}
-x|} \le t$. If $x \notin A$, by the induction for $P - x$, as $t\,
-S(|A|) \le S(|A|)$, and by the first point for $P - {\downarrow} x$, it
-is enough that $t^{|A \cap {\downarrow} x|}\, R(P - {\downarrow} x) \le (1
-- t)\, C\, \tilde R(P - x) + C t\, (R(P - {\downarrow} x) - 1)$. If $P =
-{\downarrow} x$, the left side is at most $1$ and the right side at least
-$(1 - t)\, C \ge 1$. Otherwise write $R(P - {\downarrow} x) = \tilde R(P -
-{\downarrow} x) + j t$, with $j := |P - {\downarrow} x| \ge 1$: then $j t
-\le C j t^2$, as $C \ge 1/t$; $\tilde R(P - {\downarrow} x) \le \tilde R(P - x)
-\le (1 - t)\, C\, \tilde R(P - x)$, as $(1 - t)\, C \ge 1$; and $C t\, (\tilde R(P
-- {\downarrow} x) - 1) \ge 0$.
+\emph{Least elements.} Let $X$ be nonempty, $M$ the set of its minimal
+elements, $j_0 := |M|$, $X' := X \setminus M$, and, for $T \subseteq M$,
+$X^T$ the set of the elements of $X'$ above no element of $T$, which is
+closed downwards in $X'$; so $X^\emptyset = X'$ and $X^M = \emptyset$. A
+down-set of $X$ is a set $S \subseteq M$ with a down-set of $X^{M
+\setminus S}$, and an antichain of $X$ is a set $T \subseteq M$ with an
+antichain of $X^T$; so $Z(X) = \sum_T t^{j_0 - |T|}\, Z(X^T)$ and $R(X) =
+\sum_T t^{|T|}\, R(X^T)$. Let $f(j) := (1 + t)^j - 1$ and $\varphi(j) :=
+f(j) - j t$. Take out the terms $T = \emptyset$ and $T = M$, and, in the
+others, exchange the sums over $T$ and over the nonempty antichains $Y$
+of $X'$ inside $X^T$, that is, with $T$ disjoint from the set of the
+minimal elements below $Y$, which has $j_0 - j$ elements, say. This
+gives, with ${\downarrow} Y$ taken in $X$,
+\begin{leftdisplay}
+G_\gamma(X) &= \gamma f(j_0) - \lambda \varphi(j_0) + G_{\gamma
+  t^{j_0}}(X') + \sum_Y \delta_Y,\\
+\delta_Y &:= \gamma\, t^{|{\downarrow} Y|} \bigl((1 + t)^j - t^j\bigr) -
+  \lambda t^{|Y|} \bigl((1 + t)^j - 1\bigr).
+\end{leftdisplay}
+If $j = 0$, $\delta_Y = 0$. Otherwise, as $|{\downarrow} Y| \ge |Y| + 1$,
+$\gamma \le 1 \le \lambda$, $(1 + t)^j - 1 \ge j t$ and $1 - t^j \le j\,
+(1 - t)$,
+\begin{leftdisplay}
+\delta_Y \le t^{|Y|} \bigl(t\, (1 - t^j) - (\lambda - t)\, ((1 + t)^j -
+  1)\bigr) \le t^{|Y|} \bigl(t j\, (1 - t) - (1 - t)\, j t\bigr) = 0.
+\end{leftdisplay}
 
-Last, $S(|A|) \le t/(1 - t) \le (t/(1 - t))\, \tilde R(P)$, so that $L_A(P)
-\le K\, \tilde R(P)$, and $U_N \le K\, V_N$.
+\emph{Lists of levels.} For $\gamma \in (0, 1]$, let $H(\gamma)$ be the
+supremum of
+\begin{leftdisplay}
+\sum_{i=1}^k \bigl(\gamma\, t^{j_1 + \dots + j_{i-1}} f(j_i) - \lambda
+  \varphi(j_i)\bigr)
+\end{leftdisplay}
+over the lists $(j_1, \dots, j_k)$ of positive integers, the empty list
+included. By induction on $|X|$,
+$G_\gamma(X) \le H(\gamma)$: $G_\gamma(\emptyset) = 0$, and, by the last
+point, $G_\gamma(X) \le \gamma f(j_0) - \lambda \varphi(j_0) + H(\gamma
+t^{j_0})$, which is at most $H(\gamma)$, as $j_0$ put in front of a list
+for $\gamma t^{j_0}$ gives a list for $\gamma$. If $\gamma \le t$, then $H(\gamma)
+\le \gamma t/(1 - t)$, by induction on the length of the list, as $\gamma
+f(j) - \lambda \varphi(j) + \gamma t^j \cdot t/(1 - t) \le \gamma t/(1 -
+t)$ for $j \ge 1$. Indeed, this says $\gamma\, (f(j) - t - t^2 - \dots -
+t^j) \le \lambda \varphi(j)$. For $j = 1$ both sides are $0$. For $j \ge
+2$ the bracket is positive, so, as $\gamma \le t$ and $\lambda \ge 1$, it
+is enough that $j t - t\, (t + \dots + t^j) \le (1 - t)\, f(j)$; as $f(j)
+\ge j t + \binom j2 t^2$, it is enough that $j - (1 + t + \dots +
+t^{j-1}) \le (1 - t) \binom j2$, which holds as $1 - t^i \le i\, (1 -
+t)$.
+
+\emph{The constant.} A list that begins with $d$ gives at most $f(d) -
+\lambda \varphi(d) + H(t^d)$ at $\gamma = 1$; so $H(1) \le \max(0,
+\max_{d \ge 1} (f(d) - \lambda \varphi(d) + t^{d+1}/(1 - t)))$. Let
+$\lambda := K_=$, which is a maximum, as $T_d$ tends to $1$ as $d$ grows
+and $T_1 = (1 + t)/(1 - t) > 1$; by the definition of $T_d$, $\lambda\,
+(1 + 2 \varphi(d)) \ge 1 + 2 f(d) + 2 t^{d+1}/(1 - t)$ for every $d$, so
+$1 - \lambda + 2 H(1) \le 0$. So, by the splitting, $L_A(P) - K_=\,
+\tilde R(P) \le 1 - \lambda + 2 H(1) \le 0$ for every up-set $A$, and so,
+by the first point, for every $A$; and $U_N \le K_=\, V_N$.
+
+Last, clearing the denominators in $T_d \le T_1$ and dividing by $2t$
+shows that $T_d \le T_1$ exactly when $\Delta_d := 1 + d\, (1 + t) + t^d -
+2\, (1 + t)^d \le 0$. Here $\Delta_1 = 0$ and $\Delta_2 = 1 - 2t - t^2$,
+which is at most $0$ exactly when $t \ge \sqrt2 - 1$, and $\Delta_{d+1} -
+\Delta_d = (1 + t) - (1 - t)\, t^d - 2t\, (1 + t)^d \le (1 + t)(1 - 2t\,
+(1 + t))$ for $d \ge 2$, which is at most $0$ for $t \ge \sqrt2 - 1$. So
+$K_= = T_1$ exactly when $t \ge \sqrt2 - 1$; $T_2$, which is $(1 + 3t -
+2t^2)/((1 - t)(1 + 2t^2))$, is larger otherwise.
 
 \paragraph{Theorem~\ref{focus:diagonal}: the clique number.}
 Let $u$ and $v$ be as in (1), with $a = b = g$, so that $e \ge g$, and fix
@@ -2956,9 +3299,9 @@ the $n \times n$ matrix of these numbers has zeros above its diagonal and
 none on it, and its rank is $n$; it is the product of an $n \times 2^M$
 and a $2^M \times n$ matrix, so that $n \le 2^M$.
 
-\emph{A chain count.} Let $G_A = (y, y)$, so that the messages are terms,
-and let $\mathfrak F$ be a set of $M$ pairs $(\kappa, \kappa')$ of
-addresses. Say that a slot $k$ is \emph{tied} to a slot $l$ at $(\kappa,
+\emph{A chain count.} Let $\mathfrak F$ be a set of $M$ pairs $(\kappa,
+\kappa')$ of addresses of the messages, that is, of one of their terms.
+Say that a slot $k$ is \emph{tied} to a slot $l$ at $(\kappa,
 \kappa')$ when $m_k|_\kappa$ and $m_l|_{\kappa'}$ are one variable. If
 slots $k_1, \dots, k_h$ are such that $k_c$ is tied to $k_{c'}$ at some
 pair of $\mathfrak F$ when $c \le c'$, and at none when $c > c'$, then $h
@@ -2972,9 +3315,8 @@ $k_c$ is not tied to $k_{c-1}$, and $U_c$ and $V_{c'}$ agree for $c <
 c'$, as $k_c$ is tied to $k_{c'-1}$, with $c \le c' - 1$. So $h + 1 \le
 2^M$.
 
-\emph{Linear profiles.} Let moreover $G_A = (y, y)$, so that $F_i = (s_i,
-s_i)$ and the profiles are the terms $s_i$, and let them be linear; let
-$M := M(P_1, P_2) = M(P_2, P_1)$. Let $K$ be a set of stuck free slots,
+\emph{Linear profiles.} Let moreover the profiles be linear, and $M :=
+M(P_1, P_2) = M(P_2, P_1)$. Let $K$ be a set of stuck free slots,
 no two of which reach one another in both orders, that pairwise block one
 another. As in the proof of (2), they block themselves, by (iii), can be
 numbered so that each blocks exactly itself and those after it, and $k$
@@ -2986,6 +3328,28 @@ $(1, \kappa, 2, \kappa')$, and those with $\tau = 2$ with the $M$ pairs of
 the families $(2, \kappa, 1, \kappa')$. Hence $|K| \le 2\, (2^M - 1)$, the
 clique number is at most $2^{M+1} - 2$, and the constant $1 + 2w$ of the
 first point is $2^{M+2} - 3$, which is the last claim of (2).
+
+\emph{A profile linear term by term.} Let $G_A := ((y, y'), (y, y'))$,
+$F_1 := ((z, z), (z, z))$, $F_2 := (s, s)$ with $s := (((\sy d, z_1),
+z_2), z_3)$, and $G_B := (q, q')$ with $q := (((\sy d, w_1), w_2), w_3)$
+and $q' := (w, w)$. The terms $q$ and $q'$ have no variable in common,
+$s$ is an instance of $q$ and $(z, z)$ one of $q'$, so (1) applies; the
+profiles are $P_1 = (z, z)$ and $P_2 = (((\sy d, z_1), z_2), z_3)$, and
+$M(P_1, P_2) = 0$, as every subterm of $P_1$ is a variable. For $n \ge 1$,
+a symbol $\sy e$ and variables $x_1, \dots, x_n$, let $T := (x_1, \dots,
+x_n, \sy e)$ and, for $1 \le k \le n$, $L_k := (x_k, \dots, x_n, T)$ and
+$C_k$ the tuple of $n - k + 1$ symbols $\sy c$ and then $T$. On the cycle
+of the clauses $[\sy b^-((L_{k-1}, C_{k-1})), \sy a^+((L_k, C_k))]$, for
+$k$ modulo $n$ with $(L_0, C_0) := (L_n, C_n)$, every slot is passed in
+one direction, $G_A$ in all the slots identifies the copies of the
+variables, as every argument contains $T$, and the message of the slot
+$k$ is the list $(L_k, C_k)$. Then $F_1$ at $k$ sets $x_k, \dots, x_n$ to
+$\sy c$, and $F_2$ at $k$ sets $x_k$ to a pair $(\sy d, z_1)$; so every
+slot is free, and $k$ blocks $l$ exactly when $k \le l$. With $G_B$ at
+$k$ alone, the one arc asks $(L_k, C_k)$ to be an instance of $q' = (w,
+w)$, which sets $x_k$ to $\sy c$, and of $q$, which sets it to a pair; so
+every slot is stuck. Each class has one slot, and the clique number of
+this cycle is $n$.
 
 \emph{A profile that is not linear.} Let $s_1 = (y, y)$, $s_2 = (\sy d,
 y')$, $F_i = (s_i, s_i)$, $G_A = (y, y)$ and $G_B = ((\sy d, z'), (z,
@@ -3218,49 +3582,336 @@ and none with $G_B$, which would ask $x$ to be $\sy d$, through $q$, and
 $\sy c$, through $q'$. So the points are an overloaded pair in its third
 case.
 
-Let $h \ge 1$, $n := 2h$, $\sy e$ a symbol, $T := (x_1, \dots, x_n, \sy
-e)$, and, for $1 \le p \le n$, let $L_p := (x_p, \dots, x_n, T)$ and $C_p$
-the tuple of $n - p + 1$ symbols $\sy c$ and then $T$. Let $\tau(p) := 2$
-for $p \le h$ and $\tau(p) := 1$ for $p > h$ when $a \ge b$, and the other
-way round when $a < b$; so the named flow $F_{\tau(p)}$ weighs $t g$ for
-$p \le h$ and $g$ for $p > h$. Let $m_p := ((L_p, C_p), (x_p, \sy d))$
-when $\tau(p) = 1$ and $m_p := ((x_p, \sy d), (L_p, C_p))$ when $\tau(p)
-= 2$, with $m_0 := m_n$ and $\tau(0) := \tau(n)$. Let the instance $p$ of
-a cycle $S$, for $1 \le p \le n$, be the clause with the literal $\sy
-b^-(m_{p-1})$ if $\tau(p - 1) = 1$ and $\sy a^+(m_{p-1})$ otherwise, and
-the literal $\sy a^+(m_p)$ if $\tau(p) = 1$ and $\sy b^-(m_p)$ otherwise,
-and let the slot $p$ join its literal of $m_p$ to the literal of $m_p$ of
-the instance $p + 1$, modulo $n$; so the slot $p$ meets the instance $p +
-1$ at $\sy b^-$ when $\tau(p) = 1$ and at $\sy a^+$ when $\tau(p) = 2$.
-As every $m_p$ contains $T$, $G_A$ in all the slots identifies the copies
-of the variables, and the messages are the $m_p$. The named flow at $p$
-makes the half $(L_p, C_p)$ of $m_p$ an instance of $(y, y)$, that is,
-sets $x_p, \dots, x_n$ to $\sy c$, and the other flow sets $x_p$ to $\sy
-d$. So every slot is free, and the fillings by $N(u)$ that work are the
-$n + 1$ fillings with the named flows exactly at the slots $p \ge i$, for
-$1 \le i \le n + 1$. The filling $i$ has the weight $g^n t^{|h + 1 -
-i|}$, as $|h + 1 - i|$ of its slots hold the flow of the weight $t g$;
-so
+Let $P$ be a finite partial order made of levels, with its elements
+numbered $p_1, \dots, p_n$ in any order, and $A \subseteq P$; we identify
+$p_i$ with $i$. For $p \in P$, let $\mathrm{up}(p)$ consist of $p$ and of
+the elements of the higher levels. Let $\sy e$ be a symbol, $T := (x_1,
+\dots, x_n, \sy e)$, and, for $1 \le p \le n$, let $L_p$ be the tuple of
+the variables $x_i$ for $i \in \mathrm{up}(p)$, in increasing order, and
+then $T$, and $C_p$ the tuple of as many symbols $\sy c$ and then $T$. Let
+$\tau(p) := 1$ for $p \in A$ and $\tau(p) := 2$ for $p \notin A$ when $a
+\ge b$, and the other way round when $a < b$; so the named flow
+$F_{\tau(p)}$ weighs $\max(a, b)$ for $p \in A$ and $\min(a, b)$
+otherwise. Let $m_p := ((L_p, C_p), (x_p, \sy d))$ when $\tau(p) = 1$ and
+$m_p := ((x_p, \sy d), (L_p, C_p))$ when $\tau(p) = 2$, with $m_0 := m_n$
+and $\tau(0) := \tau(n)$. Let the instance $p$ of a cycle $S$, for $1 \le
+p \le n$, be the clause with the literal $\sy b^-(m_{p-1})$ if $\tau(p -
+1) = 1$ and $\sy a^+(m_{p-1})$ otherwise, and the literal $\sy a^+(m_p)$
+if $\tau(p) = 1$ and $\sy b^-(m_p)$ otherwise, and let the slot $p$ join
+its literal of $m_p$ to the literal of $m_p$ of the instance $p + 1$,
+modulo $n$; so the slot $p$ meets the instance $p + 1$ at $\sy b^-$ when
+$\tau(p) = 1$ and at $\sy a^+$ when $\tau(p) = 2$. As every $m_p$ contains
+$T$, $G_A$ in all the slots identifies the copies of the variables, and
+the messages are the $m_p$. The named flow at $p$ makes the half $(L_p,
+C_p)$ of $m_p$ an instance of $(y, y)$, that is, sets the $x_i$ with $i
+\in \mathrm{up}(p)$ to $\sy c$, and the other flow sets $x_p$ to $\sy d$.
+So every slot is free, and a filling by $N(u)$ works exactly when the set
+$J$ of the slots that hold their named flows is an up-set of $P$; its
+weight is $\prod_{p \in J} w_p \prod_{p \notin J} \bar w_p$, where $w_p$
+and $\bar w_p$ are the weights of the named flow at $p$ and of the other.
+
+At the slot $p$, whichever its direction, the term of $G_B$ that meets the
+instance $p + 1$ sets the $x_i$ with $i \in \mathrm{up}(p)$ to $\sy c$ in
+the copy of $m_p$ there, and the other term sets $x_p$ to $\sy d$ in the
+copy of $m_p$ of the instance $p$: for $\tau(p) = 1$, these terms are
+$q' = ((y_3, y_3), w_4)$, which meets the half $(L_p, C_p)$, and $q =
+(w_1, (y_2, y_2))$, which meets the half $(x_p, \sy d)$; for $\tau(p) = 2$,
+they are $q$, which now meets the half $(L_p, C_p)$, and $q'$, which meets
+$(x_p, \sy d)$. With $G_B$ on a nonempty set of slots and $G_A$ elsewhere,
+each arc between two slots $p$ and $p'$ of the set that follow one another
+on the cycle, $p' = p$ when the set has one slot, has one copy of the
+variables, and asks the $x_i$ with $i \in \mathrm{up}(p)$ to be $\sy c$
+and $x_{p'}$ to be $\sy d$, which fails exactly when $p' \in
+\mathrm{up}(p)$, that is, when $p' = p$ or $p'$ lies in a higher level
+than $p$. So $G_B$ can hold the set exactly when it has at least two
+elements and the level never rises from one of its elements to the next
+round the cycle, that is, when it lies inside one level. So
 \begin{leftdisplay}
-U = g^n\, \bigl(1 + 2\, (t + t^2 + \dots + t^h)\bigr).
+V = \sum_S e^{|S|}\, g^{n - |S|},
 \end{leftdisplay}
-At the slot $p$, the term of $G_B$ that meets the instance $p + 1$ is $q'$
-when $\tau(p) = 1$ and $q$ when $\tau(p) = 2$, so it sets $x_p, \dots,
-x_n$ to $\sy c$, like the named flow, and the other term sets $x_p$ to
-$\sy d$. With $G_B$ on a nonempty set of slots and $G_A$ elsewhere, each
-arc between two slots $p$ and $p'$ of the set that follow one another on
-the cycle, $p' = p$ when the set has one slot, has one copy of the
-variables, and asks $x_p, \dots, x_n$ to be $\sy c$ and $x_{p'}$ to be
-$\sy d$, which fails when $p \le p'$; and some arc has $p \le p'$, the one
-that begins at the first slot of the set when it has several. So only
-$G_A$ everywhere works, and $V = g^n$. The ratio $U/V$ tends to $1 +
-2t/(1 - t) = (1 + t)/(1 - t)$ as $h$ grows; for $h = 4$ and $t = \frac12$,
-$\frac23$ and $\frac34$ it is $\frac{23}8$, $\frac{341}{81}$ and
-$\frac{653}{128}$, against the limits $3$, $5$ and $7$. By the remark in
-the paragraph ``one cycle'', these cycles bound the skeleton constant from
-below by $(1 + t)/(1 - t)$. For $t \ge (\sqrt5 - 1)/2$, that is, $t^2 + t
-\ge 1$, we have $(1 + t)/t \le 1/(1 - t)$, and the constant of (7) is
-$1/(1 - t) + t/(1 - t) = (1 + t)/(1 - t)$.
+over the antichains $S$ of $P$ that do not have exactly one element. By
+the remark in the paragraph ``one cycle'', the ratios $U/V$ of these
+cycles bound the skeleton constant from below. Let $e = a + b - g$.
+
+Let $\max(a, b) = g > \min(a, b) = t g$, so that $e = t g$. Then the
+filling of $J$ weighs $g^n t^{|J \triangle A|}$, and $U/V = L_A(P)/\tilde
+R(P)$, in the notation of the proof of (7). For $d, k \ge 1$, let $P$ be
+made of a chain of $k$ elements, two levels of $d$ elements and a chain
+of $k$ elements, from the bottom up, and $A$ its upper half. No antichain
+meets both $A$ and $P \setminus A$, and the latter, with the order
+reversed, is made like $A$; so, by the form of $L_A$ with antichains in
+that proof, $L_A(P) = 1 + 2\, (Z(A) - 1)$, where $Z(A) = (1 + t)^d +
+t^{d+1} (1 - t^k)/(1 - t)$, from the subsets of the level and from the
+level with the first elements of the chain, and $\tilde R(P) = 1 + 2\,
+((1 + t)^d - 1 - d t)$. As $k$ grows, $U/V$ tends to $T_d$; so the
+skeleton constant is at least $K_=$, and, by (7), it is $K_=$.
+
+Let $a = b = t g < g$, so that $e = \xi g$ and $1 + \xi = 2t$. Every filling
+of an up-set weighs $a^n$. A chain of $n$ elements has $n + 1$ up-sets
+and no antichain with two elements, so $U/V = (n + 1)\, t^n$; a single level of
+$n$ elements has $U = (2a)^n$ and $V = (g + e)^n - n e g^{n-1}$, so $U/V
+= (1 + \xi)^n/((1 + \xi)^n - n \xi)$. So the skeleton constant is at
+least $K_<$, and, by (7), it is $K_<$. Last, let $\max(a, b) < g$. A
+single level of $n$ elements has $U = (a + b)^n$, as every filling works,
+and the same $V$, so $U/V = (1 + \xi)^n/((1 + \xi)^n - n \xi)$.
+
+\paragraph{Theorem~\ref{focus:diagonal}(10).}
+Let $u$ and $v$ be as in (10). Say that a term $A$ \emph{unifies with} a
+term $A'$ when $A$ and $A'[\rho]$, for a renaming $\rho$ apart, have a
+common instance. By (4), every term $A$ that unifies with $s_1$ and
+$s_2$ unifies with $q$ and $q'$: a common instance of $A$ and
+$s_i[\rho]$ gives one of the rectangle $(A, A[\rho'])$ and $F_i$, for a
+renaming $\rho'$ apart, so this rectangle weighs $a + b > g$ in $u$, and
+$G_B$ must have a common instance with it, which gives one of $A$ with
+$q[\rho]$ and one with $q'[\rho]$.
+
+\emph{Lifting.} Let $m_1, \dots, m_k$ be terms and, for each choice of
+terms $h_1, \dots, h_k$ among $s_1$, $s_2$, $q$ and $q'$, consider the
+equations $m_j \eqd h_j[\rho_j]$, with new renamings $\rho_j$. If they
+have a common solution whenever every $h_j$ is $s_1$ or $s_2$, they have
+one for every choice. By induction on the number of the $h_j$ that are
+$q$ or $q'$: let $h_j$ be one, $E$ the equations of the other indices,
+which have a solution, as with $s_1$ in the place of $h_j$, and $\mu$ an
+idempotent principal unifier of $E$ that moves and introduces only
+variables of $E$. Equations $E \cup E'$ have a common solution exactly
+when $E'[\mu]$ has one, as every solution of $E$ is $\mu$ followed by
+another substitution. With $s_1$ or $s_2$ in the place of $h_j$, this
+gives a solution of $m_j[\mu] \eqd s_i[\rho_j]$, as $\mu$ does not move
+the variables of $\rho_j$; so $m_j[\mu]$ unifies with $s_1$ and $s_2$,
+and so with $h_j$, and the equations of the choice have a common
+solution.
+
+\emph{Free slots and arcs.} Fix a cycle with $\beta$ in its bridges, with
+$G := G_A$, $\sigma$ and the messages $m_k$, which are terms, as in the
+paragraph ``one cycle''; we may assume $U(\beta) > 0$, so that $\sigma$
+exists. Define the free slots, $N$ and $n := |N|$ as in the proof of (1);
+a slot that is not free holds the same flow of $N(u)$, of weight at most
+$g$, in all the fillings by $N(u)$ that work. Let $\mathcal J$ be the
+family of the sets $J \subseteq N$ such that some filling by $N(u)$ that
+works holds $F_1$ exactly in the free slots of $J$; it determines the
+filling, so that $U(\beta) \le g^{m-n} U_N$ with $U_N := \sum_{J \in
+\mathcal J} a^{|J|}\, b^{n - |J|}$, and $V(\beta) \ge g^{m-n} V_N$, where
+$V_N$ adds up $e^{|T|} g^{n - |T|}$ over the sets $T \subseteq N$ such
+that the cycle works with $G_B$ on $T$ and $G_A$ elsewhere. For $k, l \in
+N$, possibly equal, and $i, j \in \{1, 2\}$, say that the combination
+$(i, j)$ \emph{works} on $(k, l)$ when the equations $m_k \eqd
+s_i[\rho]$ and $m_l \eqd s_j[\rho']$, for new renamings $\rho$ and
+$\rho'$, have a common solution; for $k \ne l$, this holds exactly when
+the cycle works with $F_i$ at $k$, $F_j$ at $l$ and $G_A$ elsewhere.
+(a) If $T \subseteq N$ has at least two elements and all four combinations
+work on every two of them, the cycle works with $G_B$ on $T$ and $G_A$
+elsewhere. Indeed, as in (ii) of the proof of (1), the equations fall
+into one system for each arc between two slots $s \ne s'$ of $T$ that
+follow one another, and, whichever the directions of $s$ and $s'$, its
+equations have a solution, $\sigma$ followed by a solution of $m_s \eqd
+h[\rho]$ and $m_{s'} \eqd h'[\rho']$, where $h$ and $h'$ are the terms of
+$G_B$ that meet the arc at $s$ and at $s'$; and these equations have one,
+by lifting. (b) Likewise, if $k \in N$ is \emph{stuck}, that is, the cycle
+does not work with $G_B$ at $k$ alone, some combination fails on $(k,
+k)$. It is not $(i, i)$: a solution $\mu$ of $m_k \eqd s_i[\rho]$ extends
+to one of $m_k \eqd s_i[\rho']$ by sending each $x[\rho']$ to
+$x[\rho][\mu]$. So $(1, 2)$ fails on $(k, k)$. (c) As in the proof of (2), with
+the profiles $P_i = s_i$, a \emph{family} is a quadruple $(i, \kappa, j,
+\kappa')$ of $i, j \in \{1, 2\}$, an address $\kappa$ of $s_i$ and an
+address $\kappa'$ of $s_j$ such that $s_i|_\kappa$ and $s_j|_{\kappa'}$,
+renamed apart, have no common instance; say that it \emph{joins} $k$ to
+$l$ when $m_k|_\kappa$ and $m_l|_{\kappa'}$ are one variable. Then $(i, j)$ fails on $(k, l)$
+exactly when some family $(i, \kappa, j, \kappa')$ joins $k$ to $l$:
+such a family makes it fail; conversely, $m_k$ unifies with $s_i$ and
+$m_l$ with $s_j$, as $k$ and $l$ are free, so, by
+Lemma~\ref{focus:linear-meet} for the tuples $(m_k, m_l)$ and $(s_i[\rho],
+s_j[\rho'])$, the second of which is linear, the failure comes from a
+variable at an address $\kappa$ in $m_k$ and an address $\kappa'$ in
+$m_l$ at which the subterms of $s_i$ and $s_j$ clash, and $(i, \kappa,
+j, \kappa')$ is a family that joins $k$ to $l$. In particular no family $(i, \kappa,
+i, \kappa')$ joins $k$ to $k$, by (b).
+
+\emph{Shifting.} For a family $\mathcal G$ of subsets of a finite set and
+numbers $p_k \in (0, \frac12]$, $\mathrm P_p(\mathcal G) \le \mathrm
+P_p(\mathcal H(\mathcal G))$, where $\mathcal H(\mathcal G)$ is the family
+of the sets $S$ \emph{shattered} by $\mathcal G$, every subset of which is
+$S \cap J$ for some $J \in \mathcal G$. For an element $k$, replacing each
+$J \in \mathcal G$ with $k \in J$ and $J \setminus \{k\} \notin \mathcal
+G$ by $J \setminus \{k\}$ gives a family $\mathcal G_k$ with as many sets,
+in which each moved set gains the factor $(1 - p_k)/p_k \ge 1$; and
+$\mathcal H(\mathcal G_k) \subseteq \mathcal H(\mathcal G)$: for $k \notin
+S$ the moved sets keep their intersections with $S$, and for $k \in S$, a
+set of $\mathcal G_k$ that contains $k$ was not moved, so that it and the
+set without $k$ both lie in $\mathcal G$. These steps lower the total size
+of the sets while they move any, so repeating them ends at a family that
+contains, with each set, the set without any one of its elements, and so
+all its subsets; each of its sets is shattered by it, and $\mathrm
+P_p(\mathcal G) \le \mathrm P_p(\mathcal H(\mathcal G))$ follows.
+
+\emph{Below $g$.} Let $\max(a, b) < g$, and encode each $J \in \mathcal J$
+by the set $J'$ of the free slots that hold the flow of the weight
+$\min(a, b)$, which is $J$ if $a \le b$ and $N \setminus J$ otherwise;
+the sets $J'$ shatter the same sets as $\mathcal J$. With
+$\beta' := \min(a, b)/(a + b)$ and $\beta := x_0/(a + b)$, as in (c) of
+the proof of (1), $U_N = (a + b)^n\, \mathrm P_{\beta'}(\mathcal J') \le (a +
+b)^n\, \mathrm P_{\beta'}(\mathcal H(\mathcal J))$, by shifting, where
+$\mathcal J'$ is the family of the sets $J'$. A set of
+$\mathcal H(\mathcal J)$ with at least two elements shows all four
+combinations on every two of its elements, in fillings that work, which
+still work with $G_A$ in the place of their other flows; so $G_B$ can
+hold it, by (a). So $V_N \ge (a + b)^n\, \mathrm P_\beta(\mathcal
+H(\mathcal J) \setminus \mathcal S)$, with $\mathcal S$ the set of the
+singletons, as $x_0 \le e$, and the bound shown in the proof of (7) gives
+$U_N \le K_<\, V_N$.
+
+\emph{At $g$.} Let $\max(a, b) = g$. Call free slots $k$ and $l$
+\emph{coupled} when every set of $\mathcal J$ contains both or neither, or
+every one contains exactly one of them; choose a representative in each
+class of coupled slots, and let $R$ be the set of the representatives. A set
+of $\mathcal J$ is determined by its intersection with $R$, and, on a
+class $C$, it is one of two fillings that differ at every slot. Of these,
+the lighter, either one if they weigh the same, holds the flow of the
+weight $t g$ in at least one slot; so it weighs some $\lambda_C \le t
+g^{|C|}$, and the other some $\eta_C \le g^{|C|}$, with $\lambda_C \le
+\eta_C$. Encode each set of $\mathcal J$ by the set of the
+representatives of the classes on which it is the lighter filling; this
+changes, at fixed representatives, whether they belong to the set, so the
+codes shatter the same sets as $\mathcal J$. Shifting, with $p_C :=
+\lambda_C/(\lambda_C + \eta_C) \le \frac12$, gives
+\begin{leftdisplay}
+U_N \le \sum_S \prod_{C \in S} \lambda_C \prod_{C \notin S} \eta_C \le
+  g^n \Lambda, \qquad \Lambda := \sum_S t^{|S|},
+\end{leftdisplay}
+over the sets $S \subseteq R$ shattered by $\mathcal J$, with each class
+named by its representative. Let $r'$ be the
+number of the stuck $k \in R$ with $\{k\}$ shattered, and $\nu$ the
+number of the pairs of them on which all four combinations work, of which
+$\nu_0$ are shattered. By (a), as $e \ge a + b - g = t g$, $V_N \ge g^n\,
+(\Lambda - t r' + t^2 (\nu - \nu_0))$, and $\Lambda \ge 1 + t r' + t^2
+\nu_0$; so, as $\Lambda/(\Lambda - X)$ decreases in $\Lambda$ for $X >
+0$, $U_N/V_N \le 1 + t r'/(1 + t^2 \nu)$. Let $\omega'$ be the largest number of these $r'$
+slots no two of which have all four combinations working. By Tur\'an's
+theorem, $\nu \ge r' (r' - \omega')/(2\omega')$. If $r' \le 2\omega'$,
+the ratio is at most $1 + 2 t \omega'$; otherwise $\nu \ge
+r'^2/(4\omega')$, $1 + t^2 \nu \ge t r'/\sqrt{\omega'}$, and the ratio is
+at most $1 + \sqrt{\omega'}$.
+
+\emph{The matrix.} It remains to show $\omega' \le \omega$. Let $K$ be a
+set of such slots, no two of which have all four combinations working.
+On two slots $k \ne l$ of $K$, exactly one combination fails: two failing
+ones would fix the flow at $k$ or at $l$ in all the sets of $\mathcal J$,
+against $\{k\}$ and $\{l\}$ being shattered, or make $k$ and $l$
+coupled.
+Write $k \to l$ when $(1, 2)$ fails on $(k, l)$, so that every set of
+$\mathcal J$ that contains $k$ contains $l$; distinct slots $k \to l \to
+\dots \to k$ would be coupled, so $K$ can be numbered $k_1, \dots, k_h$
+so that $k_c \to k_{c'}$, for $c \ne c'$, only when $c < c'$. Let $\iota$
+send the variables of the messages, and three more values $\bot_1$,
+$\bot_2$ and $\bot_3$, injectively to rational numbers, and, for a family
+$f = (i, \kappa, j, \kappa')$, let $x_f(k) := (1, \iota(m_k|_\kappa))$
+and $y_f(l) := (\iota(m_l|_{\kappa'}), -1)$ in $\mathbb Q^2$, with
+$\bot_1$ and $\bot_2$ in the place of $m_k|_\kappa$ and $m_l|_{\kappa'}$
+when these are not variables or do not exist; so $\langle x_f(k), y_f(l)
+\rangle$ is $0$ exactly when $f$ joins $k$ to $l$. Let $y_f(\bot) :=
+(\iota(\bot_3), -1)$. For $l \in K$, let $\hat l$ be the last slot $k \ne
+l$ of $K$ with $k \to l$, and $\bot$ if there is none. Let $\mathfrak S$ be the set of the families
+with $i = j$, and $\mathfrak P$ that of those with $(i, j) = (1, 2)$; so
+$|\mathfrak S| = M(s_1, s_1) + M(s_2, s_2)$ and $|\mathfrak P| = M(s_1,
+s_2)$. Let
+\begin{leftdisplay}
+B_{k l} := \prod_{f \in \mathfrak S} \langle x_f(k), y_f(l) \rangle
+  \prod_{f \in \mathfrak P} \langle x_f(k), y_f(\hat l) \rangle
+  \prod_{f \in \mathfrak S} \langle x_f(k), y_f(\hat l) \rangle,
+\end{leftdisplay}
+the scalar product of two tensor products in a space of dimension
+$\omega$, as in the skew agreement above; so the $h \times h$ matrix
+$(B_{k_c k_{c'}})$ has rank at most $\omega$. For $c < c'$, the failing
+combination on $(k_c, k_{c'})$ is $(i, i)$, and then the first product
+is $0$, by (c), or $(1, 2)$, so that $k_c \to k_{c'}$ and $\hat k_{c'}$ is
+$k_c$ or comes after it: in the first case the second product is $0$, by
+(b) and (c); in the second, the failing combination on $(k_c, \hat
+k_{c'})$ is $(i, i)$ or $(1, 2)$, as $\hat k_{c'} \to k_c$ is excluded,
+and the third or the second product is $0$. On the diagonal, the first
+product is not $0$, by (c); and if $\hat l \ne \bot$, the only
+combination that fails on $(l, \hat l)$ is $(2, 1)$, as $\hat l \to l$,
+so neither of the other two products is $0$. So the matrix is triangular
+with no zero on its diagonal, its rank is $h$, and $h \le \omega$. This
+gives the constants of (10), and $u \sqsubseteq v$, as domination gives
+it.
+
+\paragraph{Theorem~\ref{focus:diagonal}: binomial pairs.}
+\emph{Thresholds.} Let $U_1, \dots, U_n$ and $V_1, \dots, V_n$ be sets with
+at most $p$ and at most $q$ elements, such that $U_k$ and $V_l$ meet
+exactly when $k \le l$. Then $n \le \binom{p+q}{p} - 1$. Indeed, add
+$U_{n+1} := \emptyset$ and $V_0 := \emptyset$, and send the elements of
+the sets injectively to rational numbers by $\theta$. For $1 \le k \le n
++ 1$, let $F_k(y_1, \dots, y_q) := \prod_{j \le q} \prod_{x \in U_k} (y_j
+- \theta(x))$, a polynomial symmetric in $y_1, \dots, y_q$ and of degree
+at most $p$ in each; for $0 \le l \le n$, let $v_l \in \mathbb Q^q$ list
+the numbers $\theta(x)$, for $x \in V_l$, completed by a number outside
+the image of $\theta$. Then $F_k(v_l) = 0$ exactly when $U_k$ and $V_l$
+meet, that is, when $k \le l$; so the matrix $(F_k(v_l))$, with $1 \le k
+\le n + 1$ and $0 \le l \le n$, is triangular with no zero at $k = l + 1$,
+and the $F_k$ are linearly independent. They lie in the space spanned by
+the sums of the monomials $y_1^{i_1} \cdots y_q^{i_q}$, $i_j \le p$, over
+the permutations of the variables, one for each list $p \ge i_1 \ge \dots
+\ge i_q \ge 0$, of dimension $\binom{p+q}{q}$. So $n + 1 \le
+\binom{p+q}{p}$. The bound is reached: for $p, q \ge 1$, let $L(p, q)$ be
+the list $L(p - 1, q)$ with a new element $z$ added to each $U_k$, then
+$(\{z\}, \{z\})$, then $L(p, q - 1)$ with $z$ added to each $V_k$, where
+$L(p, 0)$ and $L(0, q)$ are empty and all the elements added are
+distinct. It has $\binom{p+q}{p} - 1$ pairs, by Pascal's rule, and its
+sets have at most $p$ and $q$ elements. Inside its first or its third
+part, $z$ changes nothing, as it lies in no set $V_k$ of the first part
+and no $U_k$ of the third; $z$ makes the sets $U_k$ of the first part and
+of the middle pair meet the sets $V_l$ of the middle pair and of the
+third part; and no $U_k$ of the middle pair or of the third part meets a
+$V_l$ of the first part, nor a $U_k$ of the third part the $V_l$ of the
+middle pair, as their elements differ.
+
+\emph{The pairs.} Let $s_1$, $s_2$, $F_i$, $G_A$ and $G_B$ be as in the
+text after Theorem~\ref{focus:diagonal}. The terms $s_2[\rho]$ and
+$s_1[\rho']$ of $G_B$ have no variable in common, and $s_2$ and $s_1$ are
+instances of them; so (1) applies, and, as $s_1$, $s_2$ and the terms of
+$G_B$ are linear, so do (2), (8) and (10). Write $s_1 = (t_1, \dots,
+t_{p+q+1})$; its subterms are the symbols $t_1 = \dots = t_p = \sy c$,
+variables, and its $p + q$ pairs $(t_j, \dots, t_{p+q+1})$, $j \le p + q$.
+Two pairs of $s_1$ have a common instance, as the shorter ends with a
+variable and they put only $\sy c$ and variables against each other; so
+$M(s_1, s_1)$ counts the address of a symbol with that of a pair, in
+either order, $2p\, (p + q)$ in all, and likewise $M(s_2, s_2) = 2q\, (p
++ q)$. In $M(s_1, s_2)$, a $\sy c$ against a pair counts $p\, (p + q)$, a
+pair against a $\sy d$ counts $q\, (p + q)$, a $\sy c$ against a $\sy d$
+counts $p q$, and the pair of $s_1$ that begins at its component $j$
+against that of $s_2$ that begins at its component $j'$ counts exactly
+when $j \le p$ and $j' > j$: then their components $j + i$ and $j' + i$,
+for $i := \max(0, p + 1 - j')$, are a $\sy c$ and a $\sy d$, and
+otherwise each $\sy c$ of the first faces a variable of the second. This
+adds $\sum_{j \le p} (p + q - j) = p\, (p + q - 1) - p\, (p - 1)/2$.
+
+Let $n := \binom{p+q}{p} - 1$, let $(U_k, V_k)$, for $1 \le k \le n$, be
+the pairs of $L(p, q)$, with their elements as variables, $T$ the tuple
+of these variables followed by a symbol $\sy e$, and $m_k$ the tuple of
+the elements of $U_k$, completed by new variables to $p$ terms, then of
+those of $V_k$, completed to $q$ terms, and then $T$. On the cycle of the
+clauses $[\sy b^-(m_{k-1}), \sy a^+(m_k)]$, for $k$ modulo $n$, with $m_0
+:= m_n$, every slot is passed in one direction and meets the instance $k
++ 1$ with the right terms of the flows. The flows of $N(u)$, and $G_A$,
+identify the two copies of $T$ at their slots, so that, with these flows,
+the cycle has one copy of the variables of the sets, and the new
+variables of $m_k$ occur only in its two copies. So $F_1$ at $k$ sets the
+elements of $U_k$ to $\sy c$, and $F_2$ those of $V_k$ to $\sy d$, and a
+filling by $N(u)$ works exactly when no slots $k < l$ hold $F_1$ and
+$F_2$, in this order: these are the $n + 1$ fillings with $F_2$ before a slot $j$ and
+$F_1$ from $j$ on, for $1 \le j \le n + 1$, and at $a = b = g$, $U = (n +
+1)\, g^n$. With $G_B$ on a nonempty set of slots and $G_A$ elsewhere, the
+arc from a slot $k$ of the set to the next one $l$, $l = k$ when the set
+has one slot, has one copy of the variables of the sets, and, through
+$q' = s_1[\rho']$ at $k$ and $q = s_2[\rho]$ at $l$, asks the elements of
+$U_k$ to be $\sy c$ and those of $V_l$ to be $\sy d$, which fails when $k
+\le l$; and every such set has an arc with $k \le l$, its one arc or the
+arc from its first slot to its second. So $V = g^n$ and $U/V =
+\binom{p+q}{p}$, which bounds the skeleton constant from below, by the
+remark in the paragraph ``one cycle''. For $p = q = h$, $\binom{2h}{h}
+\ge 4^h/(2h + 1)$, as it is the largest of the $2h + 1$ numbers
+$\binom{2h}{i}$, which add up to $4^h$, while $M(s_1, s_2) + 2 = (13 h^2
+- h)/2 + 2$ and $2 M(s_1, s_1) + 2 M(s_2, s_2) + M(s_1, s_2) = (45 h^2 -
+h)/2$ are at most $23 h^2$.
 
 \paragraph{Meeting a linear term.}
 Two terms \emph{clash} at an address of both when one of them has a
@@ -3363,6 +4014,80 @@ to renaming of variables, and unification decides whether two terms have
 a common instance. When $k = 1$, (2) reduces both problems to finitely
 many instance checks. With (1), the term separation problem is decidable
 when every $r_j$ is linear, as $(r_j, y)$ is then linear.
+
+\paragraph{One linear term to avoid.}
+For one term to avoid, a linear one, the term separation problem has a
+short list of candidate solutions. Let $r$ be a linear term and $t_1,
+\dots, t_k$ terms, and call the addresses at which $r$ has a symbol or a
+pair its \emph{inner} addresses; as in the proof of
+Theorem~\ref{focus:overloaded}(4), a term has the \emph{label} $\sy c$ at
+an address where it has the symbol $\sy c$, and the label ``pair'' where
+it has a pair. For an inner address $p$ of $r$ and a label $h$ other than
+that of $r$ at $p$, let $\tau_{p,h}$ be the linear term with pairs at the
+proper prefixes of $p$, the label $h$ at $p$, with two new variables below
+it if $h$ is ``pair'', and new variables at the other addresses. For inner addresses
+$\pi_1$ and $\pi_2$ of $r$, neither a prefix of the other, at which $r$
+has subterms that clash at some address, let $\tau_{\pi_1, \pi_2}$ be the
+term with pairs at the proper prefixes of $\pi_1$ and of $\pi_2$, one
+variable $y$ at both, and new variables at the other addresses. Let $\sy
+e$ be a symbol that occurs in no $t_i$ and not in $r$. Then the term
+separation problem for $t_1, \dots, t_k$ and $r$ has a solution exactly
+when some $\tau_{p,h}$ with $h$ ``pair'', $\sy e$ or a symbol of the
+$t_i$ or of $r$, or some $\tau_{\pi_1, \pi_2}$, has a common instance with
+every $t_i$. These are at most $|r|\, (n + 2) + |r|^2$ terms, where $|r|$
+is the number of the addresses of $r$ and $n$ that of the symbols of the
+$t_i$ and of $r$, each with at most $|r| + 2$ addresses, and unification
+decides in polynomial time whether two terms have a common instance; so
+the problem is decided in polynomial time.
+
+Indeed, no instance of a candidate has a common instance with $r$: an
+instance of $\tau_{p,h}$ clashes with $r$ at $p$; and if $\tau_{\pi_1,
+\pi_2}[\sigma][\sigma''] = r[\sigma']$, then $r|_{\pi_1}[\sigma'] =
+y[\sigma][\sigma''] = r|_{\pi_2}[\sigma']$, while $r|_{\pi_1}$ and
+$r|_{\pi_2}$, which have no variable in common as $r$ is linear, clash.
+So a candidate that has a common instance with every $t_i$ is a solution.
+Conversely, let $\tau$ be a solution. By Lemma~\ref{focus:linear-meet},
+$\tau$ and $r$ clash at some address $p$, or a variable $y$ of $\tau$
+occurs at two addresses $\pi_1$ and $\pi_2$ of $r$ at which $r$ has
+subterms that clash. In the first case, $p$ is an inner address of $r$,
+$\tau$ has pairs at the proper prefixes of $p$ and, at $p$, a label $h$
+other than that of $r$, and $\tau$ is an instance of $\tau_{p,h}$. In the
+second, $\pi_1$ and $\pi_2$ are inner addresses of $r$, as a variable
+clashes with nothing, neither is a prefix of the other, as variables sit
+at the leaves of $\tau$, and $\tau$ is an instance of $\tau_{\pi_1,
+\pi_2}$. A term of which $\tau$ is an instance has a common instance with
+each $t_i$, as $\tau$ has. Last, if $h$ is a symbol that occurs in no
+$t_i$ and not in $r$, then, by Lemma~\ref{focus:linear-meet},
+$\tau_{p,h}$ has a common instance with $t_i$ exactly when $t_i$ has a
+variable at a prefix of $p$: otherwise $t_i$ has a symbol or a pair at
+every prefix of $p$ that is one of its addresses, and it clashes with
+$\tau_{p,h}$ at the first of them at which it has a symbol, or at $p$; so
+$\tau_{p,\sy e}$ serves in the place of $\tau_{p,h}$.
+
+This decides condition (4) for two flows on each side when one flow of
+$N(v)$ lies above both flows of $N(u)$ and the other is linear. Let $N(u)
+= f_1\, F_1 + f_2\, F_2$ and $N(v) = w_A\, G_A + w_B\, G_B$, with weights
+in $(0, \infty)$, $F_1 =
+(a_1, b_1)$ and $F_2 = (a_2, b_2)$ instances of $G_A$ and $G_B = (q, q')$
+rectangular. Then (4) holds exactly when, for $i = 1, 2$, $f_i \le w_A$,
+or $F_i$ is an instance of $G_B$ and $f_i \le w_A + w_B$; and, if $f_1 +
+f_2 > w_A$, also $f_1 + f_2 \le w_A + w_B$, and the term separation
+problems for $a_1$, $a_2$ and $q$ and for $b_1$, $b_2$ and $q'$ have no
+solution. Indeed, a rectangle that has a common instance with $F_i$ has
+one with $G_A$. If the first condition fails for $F_i$, (4) fails at the
+ground pair of $F_i^\sharp$, with new symbols, which is an instance of
+$G_B$ exactly when $F_i$ is, by Lemma~\ref{focus:fresh}(1); and if $f_1 +
+f_2 > w_A + w_B$, it fails at $(y, y')$. If $f_1 + f_2 > w_A$ and a term
+$s$ has a common instance with $a_1$ and $a_2$ and none with $q$, then
+$(s, y)$, for a new variable $y$, has a common instance with $F_1$ and
+with $F_2$, and none with $G_B$, and (4) fails there; likewise on the
+right. Conversely, under these conditions, (4) holds at a rectangle that
+has a common instance with at most one $F_i$, by the first condition, as
+it has one with $G_B$ if $F_i$ is an instance of $G_B$. It holds at a
+rectangle $(s, s')$ that has one with both if $f_1 + f_2 \le w_A$; and
+otherwise $s$ has a common instance with $a_1$ and $a_2$, so with $q$, and
+$s'$ one with $q'$, which give a common instance of $(s, s')$ and $G_B$,
+as both are rectangles, and $f_1 + f_2 \le w_A + w_B$.
 
 \paragraph{Deciding the flow order.}
 We prove Theorem~\ref{focus:deciding}. (1) If (4) fails at a rectangle
