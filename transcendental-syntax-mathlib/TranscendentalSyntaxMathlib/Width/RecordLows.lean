@@ -11,8 +11,8 @@ given by a function on indices, as the flows of the indices with a position on `
 one-symbol programme are. The setting (`GradedLetters`): the flows of the indices with a position
 are shift-graded with the shifts `k`, of size at most `c`, with arguments of height at most `h`
 over the symbols `S`, and every closed route of such indices whose relation relates something
-closes. Under (H) every closed route closes (`OneSymbol.satisfiesH_iff_routes`); part (2) of the
-theorem assumes it of the routes whose flows are defined.
+closes. Under (H) every closed route closes (`OneSymbol.satisfiesH_iff_routes`); part (2) of
+the theorem assumes it of the routes whose flows are defined.
 
 * **Two record lows in one state** (`false_of_same_state`): if a route `u v` relates something,
   is not a rectangle, has the state of `u`, and the shifts along `v` add up to less than `0`,

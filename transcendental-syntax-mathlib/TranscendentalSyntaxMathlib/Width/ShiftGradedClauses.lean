@@ -306,10 +306,10 @@ theorem OneSymbol.shiftGraded_flows_cover [Fintype ι] (hP : OneSymbol P R b E n
 
 /-- **Theorem "Shift-graded clauses"(2)** (RES-139, being placed in Paper IV Section 7.9): in a
 shift-graded one-symbol programme with finitely many indices in which the flow of every word that
-is defined closes, the flows of the words that are defined are finitely many, up to renaming. The
-theorem also asks that every negative position be a partner of every positive one, so that every
-word is a closed route (`isClosedRoute_of_partners_on`); the proof does not need it, as a word
-whose flow is defined is a route, and the closed routes it uses come from the states. -/
+is defined closes, the flows of the words that are defined are finitely many, up to renaming.
+The theorem also asks that every negative position be a partner of every positive one, so that
+every word is a closed route (`isClosedRoute_of_partners_on`); the proof does not need it, as a
+word whose flow is defined is a route, and the closed routes it uses come from the states. -/
 theorem OneSymbol.shiftGraded_word_flows_cover [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
     (hsg : ShiftGradedOn P R E)
     (hcl : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') →
