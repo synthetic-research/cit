@@ -148,6 +148,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.InterfacePolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LabelledClasses
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafFacts
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
