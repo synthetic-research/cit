@@ -208,10 +208,6 @@ def homEquiv (F F' : FiniteFamily Y) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- In a groupoid, the morphisms between isomorphic objects are as many as the automorphisms. -/
-theorem natCard_hom_of_hom {y y' : Y} (g : y ⟶ y') : Nat.card (y ⟶ y') = Nat.card (y ⟶ y) :=
-  (Nat.card_congr (Iso.homCongr (Iso.refl y) ((Groupoid.isoEquivHom _ _).symm g))).symm
-
 variable [∀ y y' : Y, Finite (y ⟶ y')]
 
 instance (F F' : FiniteFamily Y) : Finite (F ⟶ F') :=

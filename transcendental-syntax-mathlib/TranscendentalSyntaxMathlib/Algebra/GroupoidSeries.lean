@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Finprod
 import Mathlib.Algebra.MonoidAlgebra.Defs
+import Mathlib.CategoryTheory.Elements
 import Mathlib.CategoryTheory.Equivalence
 import Mathlib.CategoryTheory.Groupoid
 import Mathlib.CategoryTheory.HomCongr
@@ -32,6 +33,12 @@ configurations, whose monoid algebra is the configuration algebra `Λ(𝕂)`.
 * `series_eq_of_fullyFaithful` (Lemma 4.6(4), abstract form): a fully faithful, essentially
   surjective functor that keeps weights, degrees and values keeps the series;
   `finiteInEachDegree_iff`: one that keeps degrees keeps finiteness in each degree, both ways.
+* `natCard_iso_mul_natCard_aut`: the count behind Paper I's Lemma 5.16 (STR-100) for a category
+  of elements `∫S` of a functor `S` from a groupoid to finite sets (Mathlib's `Functor.Elements`):
+  for an element `e` over an object isomorphic to `y`, the number of `s` with `(y, s)` isomorphic to
+  `e`, times `|Aut e|`, is `|Aut y|`. It is proved by double counting the morphisms from `e` to the
+  elements over `y` (`elementsHomEquiv`), with no group action; summed over the classes it gives
+  the fibred cardinality behind Lemma 4.6(2) and (5), which are not formalised.
 
 No package or core declaration is used.
 -/
@@ -40,7 +47,7 @@ namespace Contraction
 
 open CategoryTheory
 
-universe u v u' v'
+universe u v w u' v'
 
 /-! ## Isomorphism classes -/
 
@@ -70,6 +77,10 @@ theorem natCard_hom_self_eq {y y' : Y} (f : y ⟶ y') : Nat.card (y ⟶ y) = Nat
 theorem natCard_hom_out (y : Y) :
     Nat.card ((isoClass y).out ⟶ (isoClass y).out) = Nat.card (y ⟶ y) :=
   natCard_hom_self_eq (nonempty_hom_out y).some
+
+/-- In a groupoid, the morphisms between isomorphic objects are as many as the automorphisms. -/
+theorem natCard_hom_of_hom {y y' : Y} (g : y ⟶ y') : Nat.card (y ⟶ y') = Nat.card (y ⟶ y) :=
+  (Nat.card_congr (Iso.homCongr (Iso.refl y) ((Groupoid.isoEquivHom _ _).symm g))).symm
 
 end Classes
 
@@ -225,5 +236,55 @@ theorem series_eq_of_fullyFaithful [CommMonoid M] (h : Keeps X X' G) (hG : G.Ful
 end Equivalence
 
 end ValuedGroupoid
+
+/-! ## Categories of elements -/
+
+section Elements
+
+variable {Y : Type u} [Groupoid.{v} Y] (S : Y ⥤ Type w)
+
+/-- A morphism from an element `e` to `(y, s)` is a morphism `g` of `Y` with `S(g)(e) = s`. -/
+def elementsHomEquivSubtype (e : S.Elements) (y : Y) (s : S.obj y) :
+    (e ⟶ S.elementsMk y s) ≃ {g : e.obj ⟶ y // S.map g e.val = s} where
+  toFun f := ⟨f.hom, f.map_val⟩
+  invFun g := ⟨g.1, g.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- The morphisms from an element `e` to the elements over `y`, over all values, are the morphisms
+from the object of `e` to `y`. -/
+def elementsHomEquiv (e : S.Elements) (y : Y) :
+    (Σ s : S.obj y, (e ⟶ S.elementsMk y s)) ≃ (e.obj ⟶ y) :=
+  (Equiv.sigmaCongrRight fun s => elementsHomEquivSubtype S e y s).trans
+    (Equiv.sigmaFiberEquiv fun g : e.obj ⟶ y => S.map g e.val)
+
+variable [∀ y y' : Y, Finite (y ⟶ y')] [∀ y, Finite (S.obj y)]
+
+instance (e e' : S.Elements) : Finite (e ⟶ e') :=
+  Finite.of_injective (fun f : Functor.Elements.Hom e e' => f.hom) fun _ _ h =>
+    Functor.Elements.Hom.ext h
+
+/-- **The count behind the fibred cardinality** (Paper I (Structure) at main 1bc4e5e9, the proof of
+Lemma 5.16, STR-100, for a category of elements): for an element `e` and an object `y` isomorphic
+to its object, the values `s` with `(y, s)` isomorphic to `e`, counted with the automorphisms of
+`e`, are as many as the automorphisms of `y`. -/
+theorem natCard_iso_mul_natCard_aut (e : S.Elements) {y : Y} (g : e.obj ⟶ y) :
+    Nat.card {s : S.obj y // Nonempty (e ⟶ S.elementsMk y s)} * Nat.card (e ⟶ e) =
+      Nat.card (y ⟶ y) := by
+  classical
+  have := Fintype.ofFinite (S.obj y)
+  have hsum : ∑ s : S.obj y, Nat.card (e ⟶ S.elementsMk y s) = Nat.card (y ⟶ y) := by
+    rw [← Nat.card_sigma, Nat.card_congr (elementsHomEquiv S e y), natCard_hom_of_hom g,
+      natCard_hom_self_eq g]
+  have hterm : ∀ s : S.obj y, Nat.card (e ⟶ S.elementsMk y s) =
+      if Nonempty (e ⟶ S.elementsMk y s) then Nat.card (e ⟶ e) else 0 := fun s => by
+    split_ifs with h
+    · exact natCard_hom_of_hom h.some
+    · have : IsEmpty (e ⟶ S.elementsMk y s) := not_nonempty_iff.1 h
+      exact Nat.card_of_isEmpty
+  rw [← hsum, Finset.sum_congr rfl fun s _ => hterm s, Finset.sum_ite, Finset.sum_const_zero,
+    add_zero, Finset.sum_const, smul_eq_mul, Nat.card_eq_fintype_card, Fintype.card_subtype]
+
+end Elements
 
 end Contraction
