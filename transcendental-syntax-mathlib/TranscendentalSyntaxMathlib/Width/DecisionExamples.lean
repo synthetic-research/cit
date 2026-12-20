@@ -27,23 +27,34 @@ decision must reject: the one index with the flow `(x, a) → (d, x)`, for two d
   `not_satisfiesHeight_clashing`): renamed apart, two copies of the flow compose to
   `(a, a) → (d, d)` and no third copy composes, so the flow of every route that is defined has
   arguments of height at most `1`, while `H_m` fails for every `m`. Without (H),
-  `OneSymbol.satisfiesHeight_of_route_heights` (`Width/RouteHeights.lean`) would give `H_2`.
+  `OneSymbol.satisfiesHeight_of_route_heights` (`Width/RouteHeights.lean`) would give `H_2`
+  (`clashing_route_heights_without_H`).
+* **Decision heights** (`decisionHeight_diagonal`, `decisionHeight_identity`,
+  `decisionHeight_clashing`, with `length_stateList_diagonal` and `length_stateList_identity`):
+  by the recurrence of `Width/StateListLength.lean`, the decision height is `2^483` for the flow
+  `(x, x) → (x, x)` at `idx = [j]`, whose cover has `30 · 16 = 480` entries, and `2^899` for the
+  identity flow `(x, a) → (x, a)` and for `(x, a) → (d, x)`, whose covers have `56 · 16 = 896`
+  entries, as `flowSymbols` keeps repeated occurrences. These are the values of the module
+  overview of `Width/ShiftGradedDecision.lean`. Lean's `decide` computes them, the cover length
+  by the recurrence, as `stateList` is never built.
 
-Uses, from the core: `ResourceInteraction.programme`; `ResourcePath.Path` with `realizes` and
-`first`; `GroundBasis.Instance`, `Instance.refl`; `ProtectedFork.height`; `height_le_subst`;
-`Term.subst_pair`, `Term.subst_id`. From this package: `Width/WordMatchings.lean` (`flowsOn`),
-`Width/RouteFlows.lean` (`OneSymbol`, `oneSymbol_flowsOn`, `hasPosition_flowsOn`,
+Uses, from the core: `ResourceInteraction.programme`, `Flow.clause`; `ResourcePath.Path` with
+`realizes` and `first`; `GroundBasis.Instance`, `Instance.refl`; `ProtectedFork.height`;
+`height_le_subst`; `Term.subst_pair`, `Term.subst_id`. From this package:
+`Width/WordMatchings.lean` (`flowsOn`), `Width/RouteFlows.lean` (`OneSymbol`,
+`oneSymbol_flowsOn`, `hasPosition_flowsOn`, `literalAt_flowsOn_zero`,
 `OneSymbol.satisfiesH_iff_routes`, `HasPosition`), `Width/ProgrammeWords.lean` (`Partners`,
 `IsRoute`, `IsClosedRoute`, `pathOfWord`), `Width/SharedValues.lean` (`FlowOf`, `pathOf`,
 `realizes_of_flowOf`), `Width/ClosingRotation.lean` (`flowCloses_iff`),
 `Width/ShiftGradedFlows.lean` (`IsShiftGraded`, `PlaceAt`), `Width/ShiftGradedClauses.lean`
 (`ShiftGradedOn`), `Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`,
-`SatisfiesHeight.satisfiesH`, `hgt`),
-`Width/HeightDecision.lean` (`heightCheck`, `OneSymbol.heightCheck_iff`),
-`Width/ShiftGradedDecision.lean` (`shiftGradedCheck`, `OneSymbol.shiftGradedCheck_iff`) and
-`Width/OneSymbolData.lean` (`IsShiftGradedOneSymbol`, `shiftGradedCheckOf`,
-`IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`, `IsShiftGradedOneSymbol.decideSatisfiesH`,
-`heightCheckOf`, `IsOneSymbol.heightCheckOf_iff`).
+`SatisfiesHeight.satisfiesH`, `hgt`), `Width/HeightDecision.lean` (`heightCheck`,
+`OneSymbol.heightCheck_iff`, `positionIndices`, `flowSymbols`), `Width/WordStates.lean`
+(`stateList`), `Width/StateListLength.lean` (`stateListLength`, `length_stateList`),
+`Width/ShiftGradedDecision.lean` (`shiftGradedCheck`, `OneSymbol.shiftGradedCheck_iff`,
+`wordHeightBound`, `decisionHeight`, `flowHeightOf`) and `Width/OneSymbolData.lean`
+(`IsShiftGradedOneSymbol`, `shiftGradedCheckOf`, `IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`,
+`IsShiftGradedOneSymbol.decideSatisfiesH`, `heightCheckOf`, `IsOneSymbol.heightCheckOf_iff`).
 -/
 
 namespace Contraction
@@ -249,8 +260,8 @@ theorem clashing_route_heights (had : a ≠ d) :
     heights_le_of_flowOf hf (x := (clashingFlow a d).1) (y := (clashingFlow a d).2)
       ⟨Term.var, Term.subst_id _, Term.subst_id _⟩
   | (), [()], _, _, hf =>
-    heights_le_of_flowOf hf (x := .pair (.symbol a) (.symbol a)) (y := .pair (.symbol d) (.symbol d))
-      ⟨fun _ => .symbol a, rfl, fun _ => .symbol d, rfl, rfl⟩
+    heights_le_of_flowOf hf (x := .pair (.symbol a) (.symbol a))
+      (y := .pair (.symbol d) (.symbol d)) ⟨fun _ => .symbol a, rfl, fun _ => .symbol d, rfl, rfl⟩
   | (), () :: () :: js, u, u', hf =>
     absurd (realizes_of_flowOf hf) (not_realizes_clashing had js u u')
 
@@ -270,6 +281,92 @@ theorem clashing_route_heights_without_H {R : Symbol → Prop} (hR : R b) (had :
     not_satisfiesHeight_clashing hR had _⟩
 
 end RouteHeights
+
+/-! ## The decision heights of three programmes of one index -/
+
+section DecisionHeights
+
+/-- The flow `(x, x) → (x, x)`. -/
+def diagonalFlow : Term Symbol × Term Symbol :=
+  (.pair (.var 0) (.var 0), .pair (.var 0) (.var 0))
+
+/-- The identity flow `(x, a) → (x, a)`. -/
+def identityFlow (a : Symbol) : Term Symbol × Term Symbol :=
+  (.pair (.var 0) (.symbol a), .pair (.var 0) (.symbol a))
+
+/-- **The cover of the flow `(x, x) → (x, x)` has `30 · 16 = 480` entries**: `5` leaves over the
+one symbol `b` and the `4` variables less than `2^2`, `30` terms of height at most `1`, `16`
+lists of variables, and one index. -/
+theorem length_stateList_diagonal (b : Symbol) : (stateList 1 [b] [()]).length = 480 := by
+  rw [length_stateList]
+  show stateListLength 1 1 1 = 480
+  decide
+
+/-- **The cover of the flow `(x, a) → (x, a)` has `56 · 16 = 896` entries**: `flowSymbols` is
+`[b, a, a]`, as it keeps repeated occurrences, which gives `7` leaves and `56` terms of height at
+most `1`. -/
+theorem length_stateList_identity (b a : Symbol) :
+    (stateList 1 [b, a, a] [()]).length = 896 := by
+  rw [length_stateList]
+  show stateListLength 1 3 1 = 896
+  decide
+
+variable [DecidableEq Symbol] {ι : Type*}
+
+/-- Every index of the core's two-literal programme of the flows `E` has its negative position at
+`0`, so `positionIndices` keeps every index of `idx`. -/
+theorem positionIndices_flowsOn (b : Symbol) (E : ι → Term Symbol × Term Symbol) (idx : List ι) :
+    positionIndices (programme (flowsOn b E)) b E (fun _ => 0) idx = idx :=
+  List.filter_eq_self.mpr fun j _ => decide_eq_true (literalAt_flowsOn_zero b E j)
+
+/-- The bound `h' + h' ν'` of the flow `(x, x) → (x, x)` at `idx = [j]` is `1 + 480`. -/
+theorem wordHeightBound_diagonal (b : Symbol) :
+    wordHeightBound (programme (flowsOn b fun _ : Unit => diagonalFlow)) b
+      (fun _ => diagonalFlow) (fun _ => 0) [()] = 481 := by
+  rw [wordHeightBound, positionIndices_flowsOn]
+  show 1 + 1 * stateListLength 1 1 1 = 481
+  decide
+
+/-- **The decision height of the flow `(x, x) → (x, x)`** (the module overview of
+`Width/ShiftGradedDecision.lean`): for `idx = [j]`, the flow has height `1` and no symbol, and
+`decisionHeight = 2^483`. -/
+theorem decisionHeight_diagonal (b : Symbol) :
+    decisionHeight (programme (flowsOn b fun _ : Unit => diagonalFlow)) b
+      (fun _ => diagonalFlow) (fun _ => 0) [()] = 2 ^ 483 := by
+  rw [decisionHeight, wordHeightBound_diagonal]
+
+/-- The bound `h' + h' ν'` of the identity flow `(x, a) → (x, a)` is `1 + 896`. -/
+theorem wordHeightBound_identity (b a : Symbol) :
+    wordHeightBound (programme (flowsOn b fun _ : Unit => identityFlow a)) b
+      (fun _ => identityFlow a) (fun _ => 0) [()] = 897 := by
+  rw [wordHeightBound, positionIndices_flowsOn]
+  show 1 + 1 * stateListLength 1 3 1 = 897
+  decide
+
+/-- **The decision height of the identity flow `(x, a) → (x, a)`** (the module overview of
+`Width/ShiftGradedDecision.lean`): `decisionHeight = 2^899`. -/
+theorem decisionHeight_identity (b a : Symbol) :
+    decisionHeight (programme (flowsOn b fun _ : Unit => identityFlow a)) b
+      (fun _ => identityFlow a) (fun _ => 0) [()] = 2 ^ 899 := by
+  rw [decisionHeight, wordHeightBound_identity]
+
+/-- The bound `h' + h' ν'` of the negative test `(x, a) → (d, x)` is `1 + 896`, as its
+`flowSymbols` is `[b, a, d]`. -/
+theorem wordHeightBound_clashing (b a d : Symbol) :
+    wordHeightBound (clashingProgramme b a d) b (fun _ => clashingFlow a d) (fun _ => 0) [()] =
+      897 := by
+  rw [wordHeightBound, clashingProgramme, positionIndices_flowsOn]
+  show 1 + 1 * stateListLength 1 3 1 = 897
+  decide
+
+/-- **The decision height of the negative test `(x, a) → (d, x)`** is `2^899`, the height at
+which `shiftGradedCheck` would look for ground values. -/
+theorem decisionHeight_clashing (b a d : Symbol) :
+    decisionHeight (clashingProgramme b a d) b (fun _ => clashingFlow a d) (fun _ => 0) [()] =
+      2 ^ 899 := by
+  rw [decisionHeight, wordHeightBound_clashing]
+
+end DecisionHeights
 
 end Matchings
 end Contraction
