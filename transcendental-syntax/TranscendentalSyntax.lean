@@ -18,6 +18,7 @@ import TranscendentalSyntax.Interactions.Transfer
 import TranscendentalSyntax.Interactions.VariableArguments
 import TranscendentalSyntax.Interactions.Variants
 import TranscendentalSyntax.Execution.Agreement
+import TranscendentalSyntax.Execution.Caps
 import TranscendentalSyntax.Execution.Completion
 import TranscendentalSyntax.Execution.Covers
 import TranscendentalSyntax.Execution.Degree
