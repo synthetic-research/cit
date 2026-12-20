@@ -2756,11 +2756,9 @@ would have ground instances with the count vectors $k\, e_{\sy a, c}$
 and $l\, e_{\sy b, d}$, and then $kl\, (e_{\sy a, c} + e_{\sy b, d})$
 would be a nonzero vector of $C(x) \cap C(F)$. \qed
 
-\emph{Proof of Proposition~\ref{types:prop-small-relations}.} The lower
-bounds are Proposition~\ref{types:prop-lower-bound}(1), with the values of
-$\mathrm{lb}(E)$ that the script \texttt{feasible\_cov.py} computes from
-the definitions; it finds $35$ relations, and $\mathrm{lb}(E) = 4$ for the
-seven named. For the upper bounds, let the components of $E$ have the
+\emph{Proof of Proposition~\ref{types:prop-small-relations}.} We first
+build test bases for every $v$ as in
+Theorem~\ref{types:thm-bases-fin}(3). Let the components of $E$ have the
 sets $E_k$ of pairs, the rows $I_k$ and the columns $J_k$, and call a pair
 $(i, j) \notin E$ with $i \in I_k$ and $j \in J_k$ for some $k$ a
 \emph{gap}. Let $\Lambda_\pm$ be the halves for the map that records the
@@ -2802,13 +2800,80 @@ Theorem~\ref{types:thm-bases-fin}(3). A point $u$ that passes all these
 tests has, by the halves and the probes of $x_-$, as in that proof, only
 flows $f_{ij}$ inside components as clauses with literals; the lifts
 remove those of the gaps, and the tests $x_{B_t}$ bound the weights of the
-others. So these $2 + p + q$ tests form a test basis of $\cl\eqto{v}$. The
-script \texttt{upper\_bound.py} searches, for each relation, the divisions
-of $E$ into $\mathrm{cov}(E)$ feasible sets and the ways to give the gaps
-to the tests, for the least $q$, with the criterion above read as paths
-and cycles of a directed graph. The least $2 + \mathrm{cov}(E) + q$ is
-$\mathrm{lb}(E)$ for $29$ of the $35$ relations, $5$ for the six others,
-and $6$ for the octagon. \qed
+others. So these $2 + p + q$ tests form a test basis of $\cl\eqto{v}$.
+
+(1) The lower bounds are Proposition~\ref{types:prop-lower-bound}(1),
+with the values of $\mathrm{lb}(E)$ that the script
+\texttt{feasible\_cov.py} computes from the definitions; it finds $35$
+relations, and $\mathrm{lb}(E) = 4$ for the six named. The script
+\texttt{upper\_bound.py} searches, for each relation, the divisions of $E$
+into $\mathrm{cov}(E)$ feasible sets and the ways to give the gaps to the
+tests, for the least $q$, with the criterion above read as paths and
+cycles of a directed graph. The least $2 + \mathrm{cov}(E) + q$ is
+$\mathrm{lb}(E)$ for $29$ of the $35$ relations and $5$ for the six
+others. For the octagon it is $6$, while three feasible sets give five
+tests, by~(2).
+
+(2) In~(2) and~(3) we check the criterion for $x_+$ and for a test of
+lifts only with numbers $\nu_i$ on the rows and $\nu'_j$ on the columns
+such that $\nu_i < \nu'_j$ for every $(i, j) \in E$ and $\nu'_j <
+\nu_i$ for every gap $(i, j)$ lifted in the test: these numbers increase
+strictly along each chain of the test, which therefore does not close up.
+
+Let $E$ be a path or a cycle. Its pair $(2, 1)$ has the row-blocker $(1,
+1)$ and the column-blocker $(2, 2)$ in $E$, so $E$ is not feasible and
+$\mathrm{lb}(E) \ge 4$, by Proposition~\ref{types:prop-lower-bound}(1).
+Each $R_{ij}$ lies in two rows and two columns and holds no rectangle, as
+$E$ holds none; so it is the union of one of its rows and at most one
+further pair, two feasible sets, and $\mathrm{lb}(E) = 4$.
+
+Let $E$ be a path. Its gaps $(i, j)$ have $j \ge i + 1$ or $j \le i - 2$.
+The pairs of $E$ in the odd columns form a feasible set, and so do those
+in the even columns, as no pair has a column-blocker there: the other pair
+of its row, if any, lies in a column of the other parity. Give the gaps
+with $j \le i - 2$ to $x_+$, with $\nu_i := 2i$ and $\nu'_j := 2j + 3$,
+and those with $j \ge i + 1$ to one further test, with $\nu_i := -2i$
+and $\nu'_j := 1 - 2j$. For $(i, j) \in E$, $j$ is $i - 1$ or $i$, and
+$\nu'_j - \nu_i$ is $1$ or $3$ for both choices; for the gaps given,
+$\nu_i - \nu'_j$ is $2(i - j) - 3 \ge 1$, respectively $2(j - i) - 1 \ge
+1$. With $x_-$ these are five tests.
+
+Let $E$ be a cycle. Here $N(c_1) = \{1, n\}$ and $N(c_i) = \{i - 1, i\}$
+for $i \ge 2$, and the gaps are the pairs $(1, j)$ with $2 \le j \le n -
+1$ and the pairs $(i, j)$ with $i \ge 2$ and $j \ge i + 1$ or $j \le i -
+2$. Let $B_1$ and $B_2$ be the sets of the pairs of $E$ in the odd and in
+the even columns $j \le n - 1$, and $B_3 := \{(n, n), (1, n)\}$. These
+three feasible sets divide $E$: no pair of $B_1$ or $B_2$ has a
+column-blocker in its set, as the other pair of its row lies in a column
+of the other parity or in the column $n$, and $B_3$ lies in one column.
+Give the gaps $(1, j)$ to $x_{B_2}$, the gaps $(i, j)$ with
+$2 \le i < j$ to $x_{B_3}$, and those with $j \le i - 2$ to $x_+$, with
+$\nu_i := 2i$ and $\nu'_j := 2j + 3$ as for a path; for the pair $(1,
+n)$, $\nu'_n - \nu_1 = 2n + 1 > 0$. A chain of $x_{B_2}$ reaches the row
+$1$ through its first lift and goes on with a flow $f_{1j'}$, $j' \in \{1,
+n\}$; no lift of $x_{B_2}$ lies in the column $1$ or $n$, so the chain
+ends there, at a column that is not in $B_2$, and it does not close up.
+Along a chain of $x_{B_3}$, each lift $(i', j)$ has $2 \le i' < j$, and
+the flow after it is some $f_{i'j'}$ with $j' \le i' < j$; so the columns of
+the chain decrease strictly, and its last column $j_*$ is less than its
+first column $j_1$. A chain that closed up, with the lift $(i_1, j_*)$,
+would have $2 \le i_1 < j_* < j_1 \le i_1$; and a chain ends at the
+column $j_* < j_1 \le n$, not at the column $n$ of $B_3$. With $x_-$ these are five tests.
+
+(3) The rows of $T_n$ are feasible sets, as a set in one row has no
+row-blocker. Give every gap, that is every $(i, j)$ with $i + j \le n$, to
+$x_+$, with $\nu_i := -2i$ and $\nu'_j := 2j - 2n - 1$: then $\nu'_j -
+\nu_i = 2(i + j - n) - 1$ is positive on $E$ and negative on the gaps.
+With $x_-$ these are $n + 2$ tests. As $N(d_n)$ holds every row and
+$N(c_n)$ every column, $R_{nn} = T_n$, and $\mathrm{lb}(T_n) = 2 +
+\mathrm{cov}(T_n)$, by Proposition~\ref{types:prop-lower-bound}(1). The
+staircase $T_1$ is feasible, and $T_2 = \{(1, 2), (2, 1), (2, 2)\}$ is
+not, so their cover numbers are $1$ and $2$. For $3 \le n \le 7$, the
+script \texttt{staircase.py} finds by a complete search that $T_n$ is not
+the union of $n - 1$ feasible sets, so that $\mathrm{cov}(T_n) = n$. The
+script \texttt{designs.py} checks the tests of~(2) and~(3) against the
+criterion, for the paths of up to $40$ pairs, the cycles with $n \le 40$
+and the staircases with $n \le 12$. \qed
 
 \paragraph{Killing clauses.} The lower bounds beyond
 Proposition~\ref{types:prop-lower-bound} follow single clauses through the
@@ -3285,7 +3350,30 @@ $\epsilon_{12} \ge \epsilon_{13}$, from $h(\delta_D) > 0$ or $h(33) \ge
 killed by no test, as $z$ does not kill it by
 Lemma~\ref{types:lem-survival}(7) at $32$. The case of the hub sides $\sy
 a$ at $32$ and $\sy b$ at $43$ is the image under $\sigma$. So no test
-basis has four tests. \qed
+basis has four tests.
+
+\emph{The tree of nine pairs.} Let $E'' := E \cup \{15, 16\}$. Now
+$N(c_1) = \{1, 2, 3, 5, 6\}$ and $N(d_5) = N(d_6) = \{1\}$, the other
+neighbourhoods being as above. The sets $R_{11}$, $R_{12}$ and $R_{13}$
+gain the pairs $15$ and $16$, which join the feasible set $\{11, 12, 13\}$
+in the row $1$; $R_{15} = R_{16} = \{11, 12, 13, 15, 16\}$ lies in one
+row and is feasible; and the other sets $R_{ij}$ do not change. So
+$\mathrm{lb}(E'') = 4$. The pair $11$ has the row-blocker $21$ and the
+column-blocker $12$ in $E''$, which is therefore not feasible; and $E''$
+is the union of the feasible sets $\{11, 12, 13, 15, 16\}$, in one row,
+and $\{21, 24, 32, 43\}$, whose pairs have no row-blocker in it, as such a
+blocker of $21$, $32$ or $43$ would lie in the row $1$, and $24$ has
+none. So $\mathrm{lb}(E'') = 2 + \mathrm{cov}(E'') = 4$. The gaps of
+$E''$ are those of $E$ and $25, 26, 35, 36, 45, 46$. Five tests come from
+the same construction, with the lifts of $35, 36, 45, 46$ added to $x_+$
+and those of $25, 26$ to the further test, and with $\sy b_5, \sy b_6$
+put right after $\sy b_1$ in the order for $x_+$ and right after $\sy b_3$
+in the order for the further test: every flow of $v$ and every lift of
+the test still leads forwards. Conversely, the point $v'$ of
+Proposition~\ref{types:prop-lower-bound}(2) for $E \subseteq E''$ is a
+point as in the theorem for $E$, so the test number is at least $5$; and
+in the same way for every relation that contains $E$, up to the order of
+the rows and of the columns. \qed
 
 \emph{Proof of Proposition~\ref{types:prop-finite-programmes}.} (1) For
 each $(i, j) \in E$ and $\epsilon > 0$, the point $(w_{ij} + \epsilon)

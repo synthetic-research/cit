@@ -18,11 +18,12 @@ cases it tries; it cannot show that a statement holds for all cases.
   symbolic automaton).
 - `focus/`: one script for Section 4 (the tape test, which separates the
   weights on rectangles from the flow order).
-- `types/`: five scripts for Section 8 (feasible sets, cover numbers and
+- `types/`: seven scripts for Section 8 (feasible sets, cover numbers and
   the bound lb(E) of small ground relations, the search of upper bounds
   for their test numbers, the decomposition of the corner series, the
-  exclusion of test bases with few tests, and the census of the connected
-  relations with at most seven pairs).
+  exclusion of test bases with few tests, the census of the connected
+  relations with at most seven pairs, the cover numbers of the
+  staircases, and the test bases of paths, cycles and staircases).
 
 ## Running them
 
@@ -31,7 +32,8 @@ write no files. The runs reported below used Python 3.14.0; the times are
 wall-clock times of single runs. The two scripts of `composition/` were
 timed in a separate run, on 2026-12-16, three scripts of `types/` in
 another, on 2026-12-17, the script of `focus/` in
-another, on 2026-12-17, and `types/exclusion.py` and `types/census.py` in
+another, on 2026-12-17, `types/exclusion.py` and `types/census.py` in
+another, on 2026-12-20, and `types/staircase.py` and `types/designs.py` in
 another, on 2026-12-20.
 
 Run a script by its path, from any directory, for example
@@ -51,7 +53,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 41 scripts end with status 0. `types/upper_bound.py` reads
+agreed. All 43 scripts end with status 0. `types/upper_bound.py` reads
 `types/feasible_cov.py`, which must lie beside it, by its path; it needs
 no change of the module path. In the same way `types/census.py` reads
 `types/feasible_cov.py`, `types/upper_bound.py` and `types/exclusion.py`.
@@ -82,9 +84,10 @@ Next to each script, `NAME-output.txt` holds its standard output.
   that run; its counts equal those recorded when the script was first run.
 - For `feasible_cov.py`, `upper_bound.py` and `species_check.py` in
   `types/`, the outputs are those of their first runs, on 2026-12-17,
-  and a second run reproduces each byte for byte. For `exclusion.py`
-  and `census.py`, they are those of their first runs, on 2026-12-20,
-  and a second run reproduces each byte for byte.
+  and a second run reproduces each byte for byte. For `exclusion.py`,
+  `census.py`, `staircase.py` and `designs.py`, they are those of their
+  first runs, on 2026-12-20, and a second run reproduces each byte for
+  byte.
 - For the script in `focus/`, `check_tape_test-output.txt` is the output
   of its first complete run, and a second run reproduces it byte for
   byte.
@@ -368,3 +371,23 @@ programmes.
   the larger relation have lb 4 and ub 6, and every placement on 4 tests
   is excluded. Supports the computed values after `types:thm-spider`
   (Section 8) and Section 9.3. 519.3 s. `9278ae2f5047f043`.
+- `staircase.py`. The cover numbers of the staircases T_n = {(i, j) :
+  i, j <= n, i + j >= n + 1} for 3 <= n <= 7: the n rows are feasible,
+  and a complete search finds no division of T_n into n - 1 feasible
+  sets, so cov(T_n) = n; R_nn = T_n, so lb(T_n) = n + 2. For n <= 5, a
+  second count from the definitions: 23, 72 and 201 nonempty feasible
+  sets, of which 8, 16 and 28 are maximal, and no n - 1 maximal ones
+  cover T_n. Supports `types:prop-small-relations`(3) (Section 8).
+  0.5 s. `c10a7a1694dca930`.
+- `designs.py`. The test bases of the construction in the proof of
+  `types:prop-small-relations` for the paths of 1 to 40 pairs, the
+  cycles of 2n pairs with 3 <= n <= 40, the staircases T_1 to T_12, the relation of
+  `types:thm-spider` and the tree of nine pairs that contains it: the
+  sets are feasible and cover E, every gap is lifted once, no chain of
+  the lifts of a test closes up or runs from a row to a column of its
+  set, and the tests number at most 5, 5, n + 2, 5 and 5. lb(E) = 4 for
+  the paths of 3 to 12 pairs and the cycles with n <= 10, and lb(E) = 2
+  + cov(E) = 4 for the two trees. Controls: seven wrong designs are
+  rejected, each by the check named. Supports
+  `types:prop-small-relations`(2), (3) and `types:thm-spider`
+  (Section 8). 0.2 s. `3332b200303edafa`.

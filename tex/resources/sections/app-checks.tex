@@ -13,19 +13,19 @@ this series: $52$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
-\texttt{checks} holds the $41$ scripts of the checks and their recorded
+\texttt{checks} holds the $43$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
 
 The scripts use Python~3 and its standard library only, and read and
 write no files. Each compares a construction with a direct computation
 that does not use it, such as the unification of the cyclic words or of
 the matchings that the construction concerns, and stops with an error
-when the two disagree; four scripts of Section~\ref{sec:types} compute
-cover numbers, search constructions and exclude test bases with few
-tests, and stop with an error when a bound they find contradicts
-another. Some comparisons are made with one ingredient of a
+when the two disagree; six scripts of Section~\ref{sec:types} compute
+cover numbers, search or check constructions and exclude test bases
+with few tests, and stop with an error when a bound they find
+contradicts another or a construction fails its criterion. Some comparisons are made with one ingredient of a
 construction removed, and must then fail. Run with Python~3.14.0, all
-$41$ scripts end with status~$0$; the four mutated compilers stop with an
+$43$ scripts end with status~$0$; the four mutated compilers stop with an
 error, pruning with three variables fails to commute with the steps, and
 closing a word with the two sides of its product renamed apart accepts a
 word that has no solution, as they must. The checks are bounded: they see
@@ -117,6 +117,10 @@ Lean & Computed & By hand\\
   tests for the relation of Theorem~\ref{types:thm-spider}, by the rules
   of Lemmas~\ref{types:lem-survival} and~\ref{types:lem-sealed}, and the
   same search on the $68$ connected relations with at most seven pairs
+  ($2$ scripts); the cover numbers of the staircases $T_3$ to $T_7$ by a
+  complete search, and the test bases of
+  Proposition~\ref{types:prop-small-relations}(2), (3) and
+  Theorem~\ref{types:thm-spider} against the criterion of chains
   ($2$ scripts).
   & Every other result of the section, and the proofs of these three.\\
 \end{longtable}

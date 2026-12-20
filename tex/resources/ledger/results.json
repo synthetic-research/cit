@@ -4145,15 +4145,15 @@
    "kind": "proposition",
    "name": "Proposition",
    "number": "8.25",
-   "title": "Small relations",
+   "title": "Small relations and three families",
    "label": "types:prop-small-relations",
    "file": "sections/s8-types.tex",
    "line": 1394,
-   "end_line": 1410,
+   "end_line": 1422,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: feasible_cov.py, upper_bound.py",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: feasible_cov.py, upper_bound.py, staircase.py, designs.py",
    "lean": [],
    "proofs": [],
    "cites": [
@@ -4161,9 +4161,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "bb078d8f6e13c546",
+   "fingerprint": "8d43c9af5dc95477",
    "proof_fingerprint": null,
-   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $m, n \\le 3$\nand every row and every column meeting $E$. Up to permutations of the\nrows and of the columns there are $35$ such relations $E$. For $29$ of\nthem, $\\tn_{\\Ffin}(\\cl\\eqto{v}) = \\mathrm{lb}(E)$. For the other six, $4\n= \\mathrm{lb}(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$: the hexagon, a path,\ntwo trees and two relations with a rectangle,\n\\begin{leftdisplay}\n&\\{(1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\},\\\\\n&\\{(1, 1), (1, 2), (1, 3), (2, 2), (3, 1)\\}, \\qquad \\{(1, 1), (1, 3), (2,\n  1), (2, 2), (3, 1)\\},\\\\\n&\\{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 1)\\},\\\\\n&\\{(1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2)\\}.\n\\end{leftdisplay}\nFor the octagon $\\{(1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4,\n4), (1, 4)\\}$, with $m = n = 4$, $4 \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 6$.",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $m, n \\le 3$, with every row and every column meeting $E$. Up to\n  permutations of the rows and of the columns there are $35$ such\n  relations $E$. For $29$ of them, $\\tn_{\\Ffin}(\\cl\\eqto{v}) =\n  \\mathrm{lb}(E)$. For the other six, $4 = \\mathrm{lb}(E) \\le\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$: the hexagon, a path, two trees and two\n  relations with a rectangle,\n  \\begin{leftdisplay}\n  &\\{(1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (3, 1)\\}, \\qquad \\{(1, 1), (1, 3),\n    (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2)\\}.\n  \\end{leftdisplay}\n\\item Let $E$ be a \\emph{path}, the first $2n - 1$ or $2n$ terms of the\n  sequence $(1, 1)$, $(2, 1)$, $(2, 2)$, $(3, 2)$, $(3, 3)$, \\dots, with\n  $n \\ge 2$, or a \\emph{cycle}, the pairs $(i, i)$ and $(i + 1, i)$ for $1 \\le i\n  \\le n$, with $n \\ge 3$ and the row $n + 1$ read as the row $1$: the\n  hexagon for $n = 3$, the \\emph{octagon} for $n = 4$. Then $4 =\n  \\mathrm{lb}(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$.\n\\item Let $E$ be the \\emph{staircase} $T_n := \\{(i, j) : i, j \\le n,\\ i + j\n  \\ge n + 1\\}$, of $n(n + 1)/2$ pairs. Then $2 + \\mathrm{cov}(T_n) =\n  \\mathrm{lb}(T_n) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le n + 2$. For $n \\le 7$,\n  $\\mathrm{cov}(T_n) = n$, so that $\\tn_{\\Ffin}(\\cl\\eqto{v}) = n + 2$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4174,12 +4174,12 @@
    "title": "The spider",
    "label": "types:thm-spider",
    "file": "sections/s8-types.tex",
-   "line": 1424,
-   "end_line": 1433,
+   "line": 1447,
+   "end_line": 1459,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: exclusion.py",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: exclusion.py, designs.py",
    "lean": [],
    "proofs": [],
    "cites": [
@@ -4187,9 +4187,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "7391c994b46643c9",
+   "fingerprint": "0ba0cd57186f5624",
    "proof_fingerprint": null,
-   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $m = n = 4$\nand\n\\begin{leftdisplay}\nE &= \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 2), (4, 3)\\},\n\\end{leftdisplay}\nthe tree whose row $1$ carries legs of three, two and two pairs. Then\n$\\mathrm{lb}(E) = 2 + \\mathrm{cov}(E) = 4$, and $\\tn_{\\Ffin}(\\cl\\eqto{v})\n= 5$ whatever the weights.",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $m = n = 4$\nand\n\\begin{leftdisplay}\nE &= \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 2), (4, 3)\\},\n\\end{leftdisplay}\nthe tree whose row $1$ carries legs of three, two and two pairs. Then\n$\\mathrm{lb}(E) = 2 + \\mathrm{cov}(E) = 4$, and $\\tn_{\\Ffin}(\\cl\\eqto{v})\n= 5$ whatever the weights. The same holds for the tree $E \\cup \\{(1, 5),\n(1, 6)\\}$ of nine pairs, with $m = 4$ and $n = 6$; and every relation that\ncontains $E$, up to the order of the rows and of the columns, has the test\nnumber at least $5$.",
    "checks": []
   },
   {
@@ -4200,8 +4200,8 @@
    "title": "Tests with bounded clauses",
    "label": "types:prop-bounded-clauses",
    "file": "sections/s8-types.tex",
-   "line": 1483,
-   "end_line": 1490,
+   "line": 1519,
+   "end_line": 1526,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4226,8 +4226,8 @@
    "title": "Finite programmes",
    "label": "types:prop-finite-programmes",
    "file": "sections/s8-types.tex",
-   "line": 1493,
-   "end_line": 1502,
+   "line": 1529,
+   "end_line": 1538,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4254,8 +4254,8 @@
    "title": "Test bases at $\\Fone$ and $\\Fe$",
    "label": "types:thm-bases-one",
    "file": "sections/s8-types.tex",
-   "line": 1516,
-   "end_line": 1530,
+   "line": 1552,
+   "end_line": 1566,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4280,8 +4280,8 @@
    "title": "One variable",
    "label": "types:prop-one-variable",
    "file": "sections/s8-types.tex",
-   "line": 1548,
-   "end_line": 1557,
+   "line": 1584,
+   "end_line": 1593,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4290,8 +4290,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1560,
-     "end_line": 1598
+     "line": 1596,
+     "end_line": 1634
     }
    ],
    "cites": [],
@@ -4310,8 +4310,8 @@
    "title": "Infinitely many symbols",
    "label": "types:prop-constants",
    "file": "sections/s8-types.tex",
-   "line": 1624,
-   "end_line": 1628,
+   "line": 1660,
+   "end_line": 1664,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4334,8 +4334,8 @@
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 1650,
-   "end_line": 1679,
+   "line": 1686,
+   "end_line": 1715,
    "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -4344,8 +4344,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1682,
-     "end_line": 1706
+     "line": 1718,
+     "end_line": 1742
     }
    ],
    "cites": [
@@ -4370,8 +4370,8 @@
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1820,
-   "end_line": 1841,
+   "line": 1856,
+   "end_line": 1877,
    "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -4380,8 +4380,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3592,
-     "end_line": 3653
+     "line": 3680,
+     "end_line": 3741
     }
    ],
    "cites": [],
@@ -5554,8 +5554,8 @@
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
-   "line": 2858,
-   "end_line": 2893,
+   "line": 2923,
+   "end_line": 2958,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5564,8 +5564,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2896,
-     "end_line": 3024
+     "line": 2961,
+     "end_line": 3089
     }
    ],
    "cites": [
@@ -5591,8 +5591,8 @@
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
-   "line": 3026,
-   "end_line": 3049,
+   "line": 3091,
+   "end_line": 3114,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5601,8 +5601,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3052,
-     "end_line": 3093
+     "line": 3117,
+     "end_line": 3158
     }
    ],
    "cites": [
@@ -5631,15 +5631,27 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1455,
-   "end_line": 1478,
+   "line": 1425,
+   "end_line": 1442,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
-   "status": "computed, Appendix \\ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program",
+   "status": "computed, Appendix \\ref{app:checks}: staircase.py, designs.py; the constructions, R_nn = T_n and the cover numbers of T_1 and T_2 by hand (proof of Proposition types:prop-small-relations), the cover numbers of T_3 to T_7 by the program",
    "lean": [],
-   "fingerprint": "1a749ceb23e55efc",
-   "statement": "A program applies these rules to every placement on a given number of\ntests (Appendix~\\ref{app:checks}); on this tree it finds the same eight\nplacements on four tests and excludes each of them. On other relations\nits verdicts are computed values, which rest on the program as well as on\nthe lemmas. Up to permutations of the rows and of the columns and\ntransposition, which amounts to exchanging the symbols $\\sy a$ and $\\sy\nb$ and the signs and so keeps the test number, there are $68$ connected\nrelations with at most seven pairs. On each of them the construction of\nProposition~\\ref{types:prop-small-relations} has at most $\\mathrm{lb}(E)\n+ 1$ tests, so the test number is $\\mathrm{lb}(E)$ or $\\mathrm{lb}(E) +\n1$, and it has $\\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other\n$32$ the program excludes every placement on $\\mathrm{lb}(E) = 4$ tests,\nso the test number is $5$: on the hexagon, the paths of six and of seven\npairs, this tree, and six other relations of seven pairs. On the\nremaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}, the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound}(1) where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$ or $6$."
+   "fingerprint": "4ab2bc748a04d9bb",
+   "statement": "The proof is in Appendix~\\ref{types:app-bases-other}: the lower bounds\nare Proposition~\\ref{types:prop-lower-bound}(1), and the upper bounds come\nfrom one test of Theorem~\\ref{types:thm-joint-critical} for each set of a\ndivision of $E$ into feasible sets, the two halves, and lifts of the\npairs inside components that are not in $E$, placed so that no chain of\nflows and lifts closes up or joins two ends of a test. For~(1) a program\nsearches the placements with $\\mathrm{cov}(E)$ feasible sets, and the six\nrelations are where it finds none at $\\mathrm{lb}(E)$; the search covers\nthese relations only, and only these constructions. In the hexagon,\n$\\mathrm{cov}(E) = 3$ while $\\mathrm{lb}(E) = 4$. For~(2) the sets are\nthe pairs in the odd columns and those in the even columns of a path, and\nthree sets for a cycle, and for~(3) the rows of the staircase, whose\nlifts all fit in one half, as the rows decrease along every chain. The\ncover numbers $\\mathrm{cov}(T_n)$ for $3 \\le n \\le 7$ are computed, by a\ncomplete search for divisions into $n - 1$ feasible sets. So $T_5$, with\n$15$ pairs, has the test number $7$, as has, by\nTheorem~\\ref{types:thm-bases-fin}(3), the complete relation with five rows\nand five columns, with $25$ pairs."
+  },
+  {
+   "file": "sections/s8-types.tex",
+   "line": 1483,
+   "end_line": 1512,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "other",
+   "status": "computed, Appendix \\ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program; the values for paths and cycles from these exclusions with Propositions types:prop-lower-bound(2) and types:prop-small-relations(2)",
+   "lean": [],
+   "fingerprint": "621253015e1c744b",
+   "statement": "A program applies these rules to every placement on a given number of\ntests (Appendix~\\ref{app:checks}); on this tree it finds the same eight\nplacements on four tests and excludes each of them. On other relations\nits verdicts are computed values, which rest on the program as well as on\nthe lemmas. Up to permutations of the rows and of the columns and\ntransposition, which amounts to exchanging the symbols $\\sy a$ and $\\sy\nb$ and the signs and so keeps the test number, there are $68$ connected\nrelations with at most seven pairs. On each of them the construction of\nProposition~\\ref{types:prop-small-relations} has at most $\\mathrm{lb}(E)\n+ 1$ tests, so the test number is $\\mathrm{lb}(E)$ or $\\mathrm{lb}(E) +\n1$, and it has $\\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other\n$32$ the program excludes every placement on $\\mathrm{lb}(E) = 4$ tests,\nso the test number is $5$: on the hexagon, the paths of six and of seven\npairs, this tree, and six other relations of seven pairs. On the\nremaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}(1), the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound}(1) where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$, by\nProposition~\\ref{types:prop-small-relations}(2). By\nProposition~\\ref{types:prop-lower-bound}(2), the lower bound $5$ passes\nfrom these relations to every relation that contains one of them: every\npath of at least six pairs and every cycle of\nProposition~\\ref{types:prop-small-relations}(2) has the test number $5$,\nas it is the hexagon or contains the path of six pairs."
   }
  ],
  "proofs_in_prose": []
