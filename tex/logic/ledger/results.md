@@ -97,7 +97,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-081](#log-081) | Lemma 6.7 | Upper bound | by hand |  | [sections/s6-decide.tex:488](../sections/s6-decide.tex#L488) |
 | [LOG-082](#log-082) | Lemma 6.8 | Covers | by hand |  | [sections/s6-decide.tex:506](../sections/s6-decide.tex#L506) |
 | [LOG-083](#log-083) | Theorem 6.9 | Growth | by hand |  | [sections/s6-decide.tex:529](../sections/s6-decide.tex#L529) |
-| [LOG-200](#log-200) | Corollary 6.10 | A singular point on the positive half-line | by hand |  | [sections/s6-decide.tex:596](../sections/s6-decide.tex#L596) |
+| [LOG-295](#log-295) | Corollary 6.10 | A singular point on the positive half-line | by hand |  | [sections/s6-decide.tex:596](../sections/s6-decide.tex#L596) |
 | [LOG-084](#log-084) | Corollary 6.11 | Deciding the tests | by hand |  | [sections/s6-decide.tex:662](../sections/s6-decide.tex#L662) |
 | [LOG-085](#log-085) | Proposition 6.12 | Runs | by hand |  | [sections/s6-decide.tex:783](../sections/s6-decide.tex#L783) |
 | [LOG-086](#log-086) | Proposition 6.13 | Undecidable tests | by hand |  | [sections/s6-decide.tex:814](../sections/s6-decide.tex#L814) |
@@ -2526,7 +2526,7 @@ $m_j$ of each index $j$, and let $c_\Gamma := \prod_j m_j^{m_j}$, with $0^0
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.7](#log-081), [Lemma 6.8](#log-082), [Lemma 6.3](#log-077).
 - Cites sections: `decide:app-growth`.
-- Cited by: [Corollary 6.10](#log-200), [Corollary 6.11](#log-084), [Proposition 6.13](#log-086).
+- Cited by: [Corollary 6.10](#log-295), [Corollary 6.11](#log-084), [Proposition 6.13](#log-086).
 - Fingerprint `99b307b4b80b6dcb`, proofs `339b16b453111e40`.
 
 ```latex
@@ -2556,9 +2556,9 @@ weights, executed together on $R$.
 \end{enumerate}
 ```
 
-### LOG-200: Corollary 6.10 (A singular point on the positive half-line)
+### LOG-295: Corollary 6.10 (A singular point on the positive half-line)
 
-<a id="log-200"></a>
+<a id="log-295"></a>
 
 - Label `decide:cor-borel`; [sections/s6-decide.tex:596–607](../sections/s6-decide.tex#L596); Section 6.2 (Growth of the measurement).
 - Proofs: [sections/s6-decide.tex:610–643](../sections/s6-decide.tex#L610).

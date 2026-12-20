@@ -407,9 +407,6 @@ label = "copying:prop-cfg-lafont"
 [LOG-134]
 label = "copying:prop-infinite"
 
-[LOG-200]
-label = "decide:cor-borel"
-
 [LOG-201]
 label = "copying:rem-unit-prog"
 
@@ -511,3 +508,6 @@ label = "copying:thm-linear-hypothesis"
 
 [LOG-294]
 label = "copying:prop-shared-conclusion"
+
+[LOG-295]
+label = "decide:cor-borel"
