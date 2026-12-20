@@ -29,12 +29,13 @@ indexed by `Fin m` instead of finite sets.
   `d` correspond to the multiplicities of total degree `d` (`bijOn_classMultiplicities`), and
   `seriesExp_classSeries` sums them into the exponential.
 
-The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `ValuedGroupoid`
-with `term`, `series` and `FiniteInEachDegree`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `classSeries`,
-`mem_classesUpTo`, `familiesOfDegree`, `mem_familiesOfDegree`, `familySeries` and
-`seriesExp_classSeries` (`TranscendentalSyntaxMathlib/Algebra/ClassSeries.lean`). No core
-declaration is used.
+The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
+`nonempty_hom_out`, `natCard_hom_self_eq`, `natCard_hom_of_hom`, and `ValuedGroupoid` with
+`term`, `series`, `coeff_series` and `FiniteInEachDegree`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), `classSeries`, `mem_classesUpTo`,
+`familiesOfDegree`, `mem_familiesOfDegree`, `familySeries` and `seriesExp_classSeries`
+(`TranscendentalSyntaxMathlib/Algebra/ClassSeries.lean`), and `seriesExp`
+(`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`). No core declaration is used.
 -/
 
 namespace Contraction
