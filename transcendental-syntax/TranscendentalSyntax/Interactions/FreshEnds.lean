@@ -17,6 +17,11 @@ This is the step "each of its equations binds a variable of a block test that oc
 complete and solvable" of step (c) of the proof of Theorem 5.7(3) (LOG-052) in Paper III (Logic)
 at main 1bc4e5e9, which the proof of the theorem "Tight types at F_rec" (LOG-154), being placed
 in Paper III Section 5.6, follows. No source states it separately.
+
+Declarations used: `FiniteUnification.solves_append_fresh`, `Interaction.equations`,
+`Interaction.mem_equations`, `Interaction.argument`, `Interaction.argument_eq_some`,
+`Interaction.literal_eq_some`, `Interaction.item_eq_some`, `Interaction.link_eq_of_mem`,
+`Term.absent_subst_var`, `slot`, `slot_inj`.
 -/
 
 namespace TranscendentalSyntax

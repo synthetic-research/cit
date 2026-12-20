@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Interactions.FreshEnds
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Choices
 
 /-!
@@ -10,6 +11,40 @@ proof". "That proof" is the proof of Theorem 5.7(3) (LOG-052) in Paper III (Logi
 variable of a block test that occurs once, so it is complete and solvable; and it is connected, as
 its graph, with a vertex for each `J` and each block and an edge for each leaf, is the same for
 every choice, and is the graph of an accepted interaction, which exists and is a choice."
+
+* **The interaction of a choice** (`choiceSwap`, `choicePositions`, `choiceInteraction`): from an
+  accepted interaction `Γ` made of a choice `c₀`, the clause of each part becomes the clause that
+  `c` chooses for it, and each end of a link at a literal of that clause moves to the literal at
+  the same leaf of the new clause (`literal_moveOccurrence_choiceIndex`); the main clauses stay.
+  The links join the same instances, so the graph is that of `Γ`
+  (`reaches_choiceInteraction_iff`), and the interaction is made of `c`
+  (`isChoiceOf_choiceInteraction`).
+* **It is accepted** (`accepted_choiceInteraction`), when the main clauses have fresh arguments:
+  every link joins a main clause to a clause of `ρ` (`link_sides`), whose literals keep their
+  leaves and signs when they move (`literal_moveOccurrence`), so the links join complementary
+  literals; no occurrence is in two links; each equation binds the variable of a literal of a
+  main clause, which occurs once, so the interaction is solvable (the core's
+  `Interaction.solvable_of_freshEnds`); every literal at a leaf is the moved end of the link of
+  `Γ` at that leaf of the clause it replaces, so it is linked; and it is connected, as `Γ` is.
+* **Every choice is accepted, and `∏_J ω_J = 1`** (`acceptedChoice_of_fresh`,
+  `prod_partWeight_of_fresh`): with fresh arguments and an accepted interaction with a main
+  clause, every choice is accepted; when the classes with a main clause weigh `1`, which is step
+  (a), the choices weigh `1` in all, and that is `∏_J ω_J`.
+
+Package declarations used: `Choice`, `choiceIndex`, `choiceIndex_injective`, `leafSet_choice`,
+`IsChoiceOf`, `AcceptedChoice`, `ChoiceHypotheses`, `exists_isChoiceOf`,
+`exists_literal_of_mem_leafSet`, `tsum_choiceWeight`, `tsum_classWeight_eq` (from `Choices`);
+`literalAt`, `literalAt_eq_true`, `countAt`, `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`,
+`exists_leafLink`, `LeafLink.eq_point`, `literal_of_label_none`, `link_literals` (from
+`LeafLinks`); `literalSymbol`, `literalSymbol_eq_some`, `Configuration.FreshArguments`,
+`FreshArguments.var`, `FreshArguments.absent` (from `LeafPartition`);
+`Configuration.literalCount_eq_countAt_out`, `Series.single_apply_ne_zero_iff`. Core
+declarations used: `Interaction.movePositions`, `Interaction.moveOccurrence`,
+`Interaction.moveOccurrence_of_some`, `Interaction.moveOccurrence_inst`,
+`Interaction.endpoints_movePositions`, `Interaction.reaches_movePositions_iff`,
+`Interaction.reindex`, `Interaction.reaches_iff_of_links`, `Interaction.solvable_of_freshEnds`,
+`Interaction.mem_endpoints`, `Interaction.literal_eq_some`, `Interaction.item_eq_some`,
+`Occurrence.eq_mk`, `Term.subst_var`, `Term.subst_id`.
 -/
 
 namespace Contraction

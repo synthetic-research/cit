@@ -1,11 +1,62 @@
-import TranscendentalSyntax.Interactions.FreshEnds
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafPartition
 
 /-!
 # Choices of clauses: step (c)
 
 Step (c) of the proof of the theorem "Tight types at F_rec" (LOG-154), being placed in Paper III
-(Logic) Section 5.6.
+(Logic) Section 5.6, reads: "Let `ω_J` be the total weight of the clauses of `u` whose set of
+leaves is `J`, for each `J` in the partition. Then `∏_J ω_J = 1`; with single leaf parts, in every
+interpretation, any choice of one clause for each `J`, with the main clauses, is an accepted
+interaction". Its proof begins: "By (a) and (b), with single leaf parts, an accepted interaction
+with a main clause is such a choice, with its links determined, and its only automorphism is the
+identity". This module proves that sentence for any series, with steps (a) and (b) as hypotheses,
+and the counting that follows it.
+
+* **Products of sums** (`tsum_pi_prod`): a finite product of sums in `[0, ∞]` is the sum, over the
+  choices of one term in each factor, of the products of the chosen terms.
+* **Parts and choices** (`IsPart`, `Parts`, `PartClause`, `Choice`, `partWeight`,
+  `choiceWeight`): the parts of a series are the sets of leaves of its clauses with literals, and
+  `partWeight ρ J` is `ω_J`; a choice picks, for each part, a clause with that part as its leaves.
+  The choices weigh `∏_J ω_J` in all (`tsum_choiceWeight`), each a positive weight
+  (`choiceWeight_ne_zero`).
+* **Interactions made of a choice** (`choiceIndex`, `IsChoiceOf`, `AcceptedChoice`): their
+  instances have different indices, and they are the main clauses and the chosen clauses. The
+  choice of an interaction is unique (`IsChoiceOf.unique`), and isomorphic interactions have the
+  same choice (`IsChoiceOf.of_isomorphic`).
+* **Steps (a) and (b) as hypotheses** (`ChoiceHypotheses`): those of `LeafPartitionHypotheses`
+  without fresh arguments, with the conclusions of step (b): at most one literal at each symbol,
+  and sets of leaves equal or disjoint.
+* **An accepted interaction with a main clause is made of a choice** (`exists_isChoiceOf`): each
+  clause of `ρ` in it has a literal (`exists_literal_of_label_none`), and two instances of clauses
+  of `ρ` with a common leaf are one, the instance of the point end of the link at that leaf
+  (`inst_eq_of_mem_leafSet`). Its links join exactly the pairs of different occurrences of
+  literals at one leaf (`linked_iff`, with `LeafLink.eq_main`), so accepted interactions made of
+  one choice are isomorphic (`isomorphic_of_isChoiceOf`): "with its links determined".
+* **Automorphisms and weights** (`autCard_eq_one_of_nodup`, `groupoidWeight_eq_choiceWeight`): an
+  interaction whose instances have different indices has only the identity as automorphism. The
+  paper cites Lemma 2.3 (LOG-003) in Paper III (Logic) at main 1bc4e5e9, free action, which gives
+  this from one index that occurs once in a connected interaction; here every index occurs once,
+  and connectedness is not used. The groupoid weight of an interaction made of a choice is the
+  weight of the choice, as the main clauses weigh `1`.
+* **Classes and choices** (`tsum_classWeight_eq`, `acceptedChoice_of_tsum`): the classes of
+  accepted interactions with a main clause correspond to the accepted choices, with their
+  weights; so when the classes weigh `1` in all and `∏_J ω_J ≤ 1`, every choice is accepted.
+
+Package declarations used: `Series.LiesOn`, `Series.single`, `Series.single_apply_ne_zero_iff`,
+`Series.single_apply_self`, `signedOn`, `flipSigns`, `Configuration.leafSet`,
+`Configuration.literalCount_eq_countAt_out`, `Configuration.head_mem_heads`, `countAt`,
+`exists_getElem?_of_countAt_pos`, `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`, `CountIndex`,
+`countProgramme`, `countLabel`, `labelCount`, `exists_index_of_labelCount_pos`,
+`eq_of_labelCount_le_one`, `labelCount_pos_of_getElem?`, `LeafLink`, `exists_leafLink`,
+`LeafLink.eq_point`, `literal_of_label_none`, `literal_of_label_some`, `link_literals` (from
+`LeafLinks` and `RecordsCount`); `Programme.classWeight`, `groupoidWeight`, `interactionWeight`,
+`InstanceIso`, `InstanceIso.autCard`, `InstanceIso.autCard_eq_one_iff`,
+`isomorphic_iff_nonempty_instanceIso`, `linksAtInstances_of_admissible` (from `Weights` and
+`Automorphisms`). Core declarations used: `Interaction.Accepted`, `Interaction.Iso`,
+`Interaction.Isomorphic`, `Interaction.Linked`, `Interaction.literal`, `Interaction.item`,
+`Interaction.literal_eq_some`, `Interaction.item_eq_some`, `Interaction.endpoints_nodup_iff`,
+`Interaction.Reaches.exists_crossing`, `Occurrence.eq_mk`, `Execution`, `Execution.mk`,
+`Execution.rep`, `Execution.rep_accepted`, `Execution.mk_out`, `Execution.isomorphic_rep`.
 -/
 
 namespace Contraction
