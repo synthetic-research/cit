@@ -1355,7 +1355,9 @@ and $X$ a finite test basis of $\cl\eqto{v}$ at $\Ffin$. Then $X$ holds a
 source killer for $c_i$ and a sink killer for $d_j$, which differ and are
 critical at no pair of $R_{ij}$, and at least $\mathrm{cov}(R_{ij})$ other
 tests that are critical at pairs of $R_{ij}$. So $\tn_{\Ffin}(\cl\eqto{v})
-\ge \mathrm{lb}(E)$.
+\ge \mathrm{lb}(E)$. If $E$ is not feasible, $\mathrm{lb}(E) \ge 4$; so
+$\tn_{\Ffin}(\cl\eqto{v}) \ge 2 + \mathrm{cov}(E)$ when $\mathrm{cov}(E)
+\le 2$.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -1397,6 +1399,65 @@ program searches the placements, and the six relations and the octagon
 are where it finds none at $\mathrm{lb}(E)$. The search covers these
 relations only, and only these constructions. In the hexagon,
 $\mathrm{cov}(E) = 3$ while $\mathrm{lb}(E) = 4$.
+
+\begin{theorem}[The spider]\label{types:thm-spider}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with $m = n = 4$
+and
+\begin{leftdisplay}
+E &= \{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 2), (4, 3)\},
+\end{leftdisplay}
+the tree whose row $1$ carries legs of three, two and two pairs. Then
+$\mathrm{lb}(E) = 2 + \mathrm{cov}(E) = 4$, and $\tn_{\Ffin}(\cl\eqto{v})
+= 5$ whatever the weights.
+\end{theorem}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: exclusion.py
+
+So the test number is in general neither $\mathrm{lb}(E)$ nor $2 +
+\mathrm{cov}(E)$. The proof is in Appendix~\ref{types:app-bases-other}.
+Five tests come from the construction of
+Proposition~\ref{types:prop-small-relations}. For four, the rules of
+Proposition~\ref{types:prop-lower-bound} leave eight ways to place the
+killers and the critical pairs, and in each some clause that is not a flow
+of $v$ survives all four tests. A test \emph{kills} a clause when it fails
+all its positive multiples, and two lemmas decide which clauses a test can
+kill. A test that passes $v$ leaves no part of a class open only at
+literals that one of its killers would close
+(Lemma~\ref{types:lem-survival}); its critical pairs then give it pieces of
+classes with which to close literals, and a clause whose copies can be
+replaced by such pieces and by flows of $v$ survives. A test that is a
+source killer at every row, or a sink killer at every column, has only
+cycles of two-literal clauses as classes (Lemma~\ref{types:lem-sealed});
+the clauses it kills then obey a potential on the rows and the columns, as
+in a transport problem, and on this tree the potentials of the two such
+tests cannot serve all the clauses that the other two leave alive.
+
+A program applies these rules to every placement on a given number of
+tests (Appendix~\ref{app:checks}); on this tree it finds the same eight
+placements on four tests and excludes each of them. On other relations
+its verdicts are computed values, which rest on the program as well as on
+the lemmas. Up to permutations of the rows and of the columns and
+transposition, which amounts to exchanging the symbols $\sy a$ and $\sy
+b$ and the signs and so keeps the test number, there are $68$ connected
+relations with at most seven pairs. On each of them the construction of
+Proposition~\ref{types:prop-small-relations} has at most $\mathrm{lb}(E)
++ 1$ tests, so the test number is $\mathrm{lb}(E)$ or $\mathrm{lb}(E) +
+1$, and it has $\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other
+$32$ the program excludes every placement on $\mathrm{lb}(E) = 4$ tests,
+so the test number is $5$: on the hexagon, the paths of six and of seven
+pairs, this tree, and six other relations of seven pairs. On the
+remaining $22$, among them the path, the trees and the relations with a
+rectangle of Proposition~\ref{types:prop-small-relations}, the program
+leaves a placement open, and the test number is $4$ or $5$. So the path
+of six pairs already needs more than $\mathrm{lb}(E) = 2 +
+\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +
+\mathrm{cov}(E)$ on all $68$ relations, by
+Proposition~\ref{types:prop-lower-bound} where $\mathrm{cov}(E) \le 2$,
+and where $\mathrm{cov}(E) = 3$ as $\mathrm{lb}(E) \ge 5$ or the program
+excludes four tests. For the octagon it excludes every placement on four
+tests, so the test number of the octagon is $5$ or $6$.
+% status: computed, Appendix \ref{app:checks}: exclusion.py, census.py; the lower bounds
+% lb(E) and the construction by hand (Propositions types:prop-lower-bound and
+% types:prop-small-relations), the exclusions by the program
 
 \begin{proposition}[Tests with bounded clauses]%
 \label{types:prop-bounded-clauses}

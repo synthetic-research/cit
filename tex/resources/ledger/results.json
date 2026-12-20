@@ -4053,6 +4053,7 @@
     "types:thm-joint-critical",
     "types:prop-lower-bound",
     "types:prop-small-relations",
+    "types:thm-spider",
     "types:prop-finite-programmes",
     "types:thm-bases-one"
    ],
@@ -4081,7 +4082,9 @@
     "types:thm-bases-fin"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "types:lem-survival"
+   ],
    "fingerprint": "bb227099467bc603",
    "proof_fingerprint": null,
    "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), and $S \\subseteq\nE$. Some test that passes $v$ at $\\Ffin$ is critical at $(c_i, d_j)$ for\nevery $(i, j) \\in S$ exactly when $S$ is feasible.",
@@ -4120,7 +4123,7 @@
    "label": "types:prop-lower-bound",
    "file": "sections/s8-types.tex",
    "line": 1352,
-   "end_line": 1359,
+   "end_line": 1361,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4132,9 +4135,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "767a12258ea02a77",
+   "fingerprint": "419e9e6db9a2905d",
    "proof_fingerprint": null,
-   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), $(i, j) \\in E$,\nand $X$ a finite test basis of $\\cl\\eqto{v}$ at $\\Ffin$. Then $X$ holds a\nsource killer for $c_i$ and a sink killer for $d_j$, which differ and are\ncritical at no pair of $R_{ij}$, and at least $\\mathrm{cov}(R_{ij})$ other\ntests that are critical at pairs of $R_{ij}$. So $\\tn_{\\Ffin}(\\cl\\eqto{v})\n\\ge \\mathrm{lb}(E)$.",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), $(i, j) \\in E$,\nand $X$ a finite test basis of $\\cl\\eqto{v}$ at $\\Ffin$. Then $X$ holds a\nsource killer for $c_i$ and a sink killer for $d_j$, which differ and are\ncritical at no pair of $R_{ij}$, and at least $\\mathrm{cov}(R_{ij})$ other\ntests that are critical at pairs of $R_{ij}$. So $\\tn_{\\Ffin}(\\cl\\eqto{v})\n\\ge \\mathrm{lb}(E)$. If $E$ is not feasible, $\\mathrm{lb}(E) \\ge 4$; so\n$\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge 2 + \\mathrm{cov}(E)$ when $\\mathrm{cov}(E)\n\\le 2$.",
    "checks": []
   },
   {
@@ -4145,8 +4148,8 @@
    "title": "Small relations",
    "label": "types:prop-small-relations",
    "file": "sections/s8-types.tex",
-   "line": 1371,
-   "end_line": 1387,
+   "line": 1373,
+   "end_line": 1389,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4164,15 +4167,41 @@
    "checks": []
   },
   {
+   "id": "RES-207",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.26",
+   "title": "The spider",
+   "label": "types:thm-spider",
+   "file": "sections/s8-types.tex",
+   "line": 1403,
+   "end_line": 1412,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: exclusion.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "7391c994b46643c9",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $m = n = 4$\nand\n\\begin{leftdisplay}\nE &= \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 2), (4, 3)\\},\n\\end{leftdisplay}\nthe tree whose row $1$ carries legs of three, two and two pairs. Then\n$\\mathrm{lb}(E) = 2 + \\mathrm{cov}(E) = 4$, and $\\tn_{\\Ffin}(\\cl\\eqto{v})\n= 5$ whatever the weights.",
+   "checks": []
+  },
+  {
    "id": "RES-200",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.26",
+   "number": "8.27",
    "title": "Tests with bounded clauses",
    "label": "types:prop-bounded-clauses",
    "file": "sections/s8-types.tex",
-   "line": 1401,
-   "end_line": 1408,
+   "line": 1462,
+   "end_line": 1469,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4193,12 +4222,12 @@
    "id": "RES-201",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.27",
+   "number": "8.28",
    "title": "Finite programmes",
    "label": "types:prop-finite-programmes",
    "file": "sections/s8-types.tex",
-   "line": 1411,
-   "end_line": 1420,
+   "line": 1472,
+   "end_line": 1481,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4221,12 +4250,12 @@
    "id": "RES-188",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.28",
+   "number": "8.29",
    "title": "Test bases at $\\Fone$ and $\\Fe$",
    "label": "types:thm-bases-one",
    "file": "sections/s8-types.tex",
-   "line": 1434,
-   "end_line": 1448,
+   "line": 1495,
+   "end_line": 1509,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4247,12 +4276,12 @@
    "id": "RES-189",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.29",
+   "number": "8.30",
    "title": "One variable",
    "label": "types:prop-one-variable",
    "file": "sections/s8-types.tex",
-   "line": 1466,
-   "end_line": 1475,
+   "line": 1527,
+   "end_line": 1536,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4261,8 +4290,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1478,
-     "end_line": 1516
+     "line": 1539,
+     "end_line": 1577
     }
    ],
    "cites": [],
@@ -4277,12 +4306,12 @@
    "id": "RES-190",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.30",
+   "number": "8.31",
    "title": "Infinitely many symbols",
    "label": "types:prop-constants",
    "file": "sections/s8-types.tex",
-   "line": 1542,
-   "end_line": 1546,
+   "line": 1603,
+   "end_line": 1607,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4301,12 +4330,12 @@
    "id": "RES-097",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.31",
+   "number": "8.32",
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 1568,
-   "end_line": 1597,
+   "line": 1629,
+   "end_line": 1658,
    "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -4315,8 +4344,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1600,
-     "end_line": 1624
+     "line": 1661,
+     "end_line": 1685
     }
    ],
    "cites": [
@@ -4337,12 +4366,12 @@
    "id": "RES-098",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.32",
+   "number": "8.33",
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1738,
-   "end_line": 1759,
+   "line": 1799,
+   "end_line": 1820,
    "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -4351,8 +4380,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3040,
-     "end_line": 3101
+     "line": 3526,
+     "end_line": 3587
     }
    ],
    "cites": [],
@@ -5374,7 +5403,9 @@
     "flows:replace"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "types:lem-survival"
+   ],
    "fingerprint": "1b63887a0b42c49e",
    "proof_fingerprint": "c7bd2d701e55fba1",
    "statement": "Let $x$ be a test of $R$.\n\\begin{enumerate}\n\\item \\emph{Monotonicity.} Let $u$ and $v$ be points without plain terms\n  whose clauses with literals are flows, and write $u = u(\\emptyconf)\\,\n  \\emptyconf + \\sum_{i=1}^k u_i E_i$ with flows $E_i$ that need not be\n  distinct. If each $E_i$ is an instance of a flow $F_i$ of $v$, and for\n  each flow $F$ of $v$ the weights $u_i$ with $F_i = F$ add up to at most\n  $v(F)$, then $L_x(u) \\le L_x(v)$ and $L^0_x(u) \\le L^0_x(v)$.\n\\end{enumerate}\nIn (2) and (3), $(c, d)$ is a ground pair, $\\alpha$ and $\\beta$ are the\nvariables of $(\\sy a, c)$ and $(\\sy b, d)$, $T := T_{\\{(\\sy a, c), (\\sy b,\nd)\\}}(\\er\\, x) = \\sum_{k, l} \\rho_{kl}\\, \\alpha^k \\beta^l$, and $w \\in (0,\n\\infty)$.\n\\begin{enumerate}\n\\setcounter{enumi}{1}\n\\item \\emph{Killers.} The test $x$ fails $t\\, [\\sy a^-(c)]$ at $\\Ffin$\n  exactly when $\\aug(\\lfree(x)) = \\infty$ or $\\sum_k \\rho_{k0}\\, t^k =\n  \\infty$. Let $x$ pass at $\\Ffin$ a point $\\sum_{q \\in Q} w_q f_q$, for a\n  finite set $Q$ of ground pairs and weights $w_q \\in (0, \\infty)$, and\n  fail $t\\, [\\sy a^-(c)]$ for every $t > 0$. Then no clause $E$ of $\\er\\,\n  x$ with $x(E) > 0$ has a ground instance whose count vector $\\gamma$ has\n  $j \\ge 1$ more literals of $\\sy b$ than of $\\sy a$ and makes $\\gamma + j\\,\n  e_{\\sy a, c}$ a sum of count vectors of pairs of $Q$.\n\\item \\emph{One ground pair.} If $x$ passes $w f_{cd}$ at $\\Ffin$ and\n  $\\rho_{kl} = 0$ whenever $l > k$, then $\\rho_{kk} = 0$ for $k \\ge 2$,\n  $r_x(N) = \\rho_{11}^N$, $\\rho_{11} w < 1$, and $x$ passes $w' f_{cd}$\n  for every $w' < 1/\\rho_{11}$. No test that passes $w f_{cd}$ at\n  $\\Ffin$ fails both $t\\, [\\sy a^-(c)]$ and $t\\, [\\sy b^+(d)]$ for every\n  $t > 0$.\n\\item \\emph{Many literals.} Let $P$ and $T'$ be power series as in\n  Lemma~\\ref{types:lem-pairing}, and $\\gamma$ the count vector of a ground\n  clause with $k \\ge 2$ literals of $\\sy a$ and $k$ of $\\sy b$ that is the\n  sum of the count vectors of $k$ ground pairs. If $P$ has a coefficient\n  $\\tau > 0$ at $m^\\gamma$, and $T'$ a coefficient at least $\\varphi > 0$\n  at the monomial of each of these pairs, then $Z(P, T') = Z(T', P) =\n  \\infty$.\n\\end{enumerate}\nParts (2) and (3) also hold with the roles of $(\\sy a, c)$ and $(\\sy b,\nd)$ exchanged, and at $\\FGoI$ with $\\pf$ for $\\er$, $x(\\emptyconf)$ for\n$\\aug(\\lfree(x))$, and the points $\\emptyconf + t\\, [\\sy a^-(c)]$,\n$\\emptyconf + t\\, [\\sy b^+(d)]$, $\\emptyconf + \\sum_q w_q f_q$ and\n$\\emptyconf + w f_{cd}$, at which the weight at $\\emptyconf$ is positive.",
@@ -5439,7 +5470,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "types:lem-hub-side"
+    "types:lem-hub-side",
+    "types:lem-survival"
    ],
    "fingerprint": "018b1e49882fa4e7",
    "proof_fingerprint": "9b6d913ad8e4eebc",
@@ -5506,10 +5538,81 @@
     "types:lem-surgery"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "types:lem-survival"
+   ],
    "fingerprint": "2fb2d67227f80689",
    "proof_fingerprint": "b18090e742fb9422",
    "statement": "Let $x$ pass $v$ at $\\Ffin$. For a row $i'$ let $S_{i'}$ be the total\nweight of the planted trees at $\\sy a^+(c_{i'})$ built from all the flows\nof $v$ and all the ground instances on $K$ of clauses of $\\er\\, x$, and\nfor a column $j'$ let $K_{j'}$ be the same at $\\sy b^-(d_{j'})$.\n\\begin{enumerate}\n\\item If a type $(k', l')$ with $k' \\le 1$ and $l' \\ge 4$ is productive at\n  $e' = (i', j') \\in E$, then $S_{e'}(w_{i'j'}) > 0$ and $S_{i'} > 0$. If\n  a type with $k' \\ge 4$ and $l' \\le 1$ is, then $K_{e'}(w_{i'j'}) > 0$\n  and $K_{j'} > 0$.\n\\item Let $x$ be critical at $e = (i, j) \\in E$. The productive types at\n  $e$ are unbounded in $l$ or in $k$, and not in both; the \\emph{hub\n  side} of $e$ is $\\sy b$ in the first case and $\\sy a$ in the second. If\n  it is $\\sy b$, the sum of the productive terms of $H_e$ is $B_0(\\beta) +\n  \\alpha B_1(\\beta) + P(\\alpha, \\beta)$, where every monomial of the\n  polynomial $P$ has the degree $2$ or $3$ in $\\alpha$ and at most $1$ in\n  $\\beta$; the least radius of convergence $R_e$ of $B_0$ and $B_1$ is\n  finite; and $\\eta_e(w_{ij}) = R_e$. If it is $\\sy a$, the same holds\n  with $\\sy a$ and $\\sy b$, $\\alpha$ and $\\beta$, and $\\xi_e$ and\n  $\\eta_e$ exchanged.\n\\item Let $x$ be critical at $e = (i, j)$. If the hub side of $e$ is $\\sy\n  b$, then $S_{i'} = 0$ for every row $i' \\ne i$ with $(i', j) \\in E$; if\n  it is $\\sy a$, then $K_{j'} = 0$ for every column $j' \\ne j$ with $(i,\n  j') \\in E$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-208",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.34",
+   "title": "Survival",
+   "label": "types:lem-survival",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2792,
+   "end_line": 2827,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2830,
+     "end_line": 2958
+    }
+   ],
+   "cites": [
+    "types:lem-weights",
+    "types:lem-rank-one",
+    "types:thm-joint-critical",
+    "types:lem-hub-side"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-sealed"
+   ],
+   "fingerprint": "f4857ece9c50484b",
+   "proof_fingerprint": "d98f2ecdf0b68ff6",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$.\n\\begin{enumerate}\n\\item \\emph{Forbidden literals.} No piece has open literals that are all\n  forbidden.\n\\item \\emph{Critical pairs.} If $x$ is critical at $(i, j) \\in E$, a piece\n  has $\\sy a^+(c_i)$ as its only open literal and a piece has $\\sy\n  b^-(d_j)$.\n\\item \\emph{Schemes.} If a clause $\\delta$ has a scheme at $x$, then $x$\n  does not kill $\\delta$.\n\\item \\emph{Saturation.} Let $x$ be critical at $e = (i, j)$ and at $e' =\n  (i', j')$ in $E$. If $i' \\ne i$ and $(i', j) \\in E$, the hub side of $e$\n  is $\\sy a$; if $j' \\ne j$ and $(i, j') \\in E$, it is $\\sy b$. If the\n  hub side of $e$ is $\\sy b$, then $S_i = S_e(w_{ij}) > 0$, every planted\n  tree at $\\sy a^+(c_i)$ of nonzero weight is a \\emph{corner tree} of $e$,\n  whose literals are $\\sy a^+(c_i)$ and $\\sy b^-(d_j)$ and whose edges are\n  instances of $f_{ij}$, and $S_{i''} = 0$ for $i'' \\in N(d_j) \\setminus\n  \\{i\\}$.\n\\item \\emph{Two pairs in a line.} If $x$ is critical at $(i, j)$ and $(i,\n  j')$ with $j \\ne j'$, both have the hub side $\\sy b$, $S_i = \\sigma_i$,\n  and $K_j, K_{j'} > 0$.\n\\item \\emph{Dead rows.} Let $\\delta$ have a literal $\\sy a^-(c_p)$ with\n  $S_p = 0$, and let the dual of every literal of $\\delta$ be closable.\n  Let each of these duals that is not closable by trees be a literal $\\sy\n  a^+(c_r)$ with $S_r = 0$ or with $x$ critical at a pair $(r, j)$ of the\n  hub side $\\sy b$, or a literal $\\sy b^-(d_c)$ with $K_c = 0$ or with $x$\n  critical at a pair $(i, c)$ of the hub side $\\sy a$ and $i \\ne p$. Then\n  $x$ does not kill $\\delta$.\n\\item \\emph{Gaps.} Let $(p, q) \\notin E$. If $x$ is critical at a pair\n  $(i, q)$ of the hub side $\\sy a$ and $\\sy a^+(c_p)$ is closable, or at a\n  pair $(p, j)$ of the hub side $\\sy b$ and $\\sy b^-(d_q)$ is closable,\n  then $x$ does not kill $f_{pq}$.\n\\end{enumerate}\nItems (4) to (7) also hold with $\\sy a$ and $\\sy b$, the rows and the\ncolumns, and $S$ and $K$ exchanged.",
+   "checks": []
+  },
+  {
+   "id": "RES-209",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.35",
+   "title": "Sealed tests",
+   "label": "types:lem-sealed",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2960,
+   "end_line": 2983,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2986,
+     "end_line": 3027
+    }
+   ],
+   "cites": [
+    "types:lem-survival"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "df0ccb983ed27c75",
+   "proof_fingerprint": "57f6b6e389db6af6",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$, and let every literal $\\sy b^-(d_j)$, or\nevery literal $\\sy a^+(c_i)$, be forbidden for $x$: $x$ is \\emph{sealed}.\nLet $P := \\{(i, j) : \\varphi_{ij} > 0\\}$, and for rationals $h_i$ and\n$h'_j$ let $h(i, j) := h_i + h'_j$ and let $h(\\delta)$ be the sum of $h_i$\nover the literals $\\sy a^-(c_i)$ of $\\delta$ and of $h'_j$ over its literals\n$\\sy b^+(d_j)$.\n\\begin{enumerate}\n\\item Every class of $v + \\er\\, x$ whose vertices have nonzero weights is\n  a cycle of probes and edges, at pairs\n  $(i, j)$ with $\\varphi_{ij} < \\infty$.\n\\item Call a kill of $\\delta$ by $x$ \\emph{weak} when every class of\n  $t\\delta + \\er\\, x$ of nonzero weight has only probes as vertices, at\n  pairs with $\\varphi_{ij} < \\infty$, and \\emph{strong} otherwise. For every\n  finite set $Q$ of clauses that $x$ kills strongly there is an $h$ with\n  $h \\le 0$ on $E$, $h \\ge 0$ on $P$, and $h(\\gamma) > 0$ for $\\gamma \\in\n  Q$.\n\\item If $x$ kills $\\delta$ weakly, the literals $\\sy a^-(c_i)$ of $\\delta$\n  can be matched one to one with its literals $\\sy b^+(d_j)$, each match at a\n  pair $(i, j) \\in P$; for $h$ as in~(2), $h \\ge 0$ at these pairs, and $h\n  = 0$ at those in $E$. Every kill of a flow $f_{pq}$ with $(p, q) \\notin\n  E$ is strong.\n\\end{enumerate}",
    "checks": []
   }
  ],
@@ -5525,6 +5628,18 @@
    "lean": [],
    "fingerprint": "e3b0c44298fc1c14",
    "statement": ""
+  },
+  {
+   "file": "sections/s8-types.tex",
+   "line": 1434,
+   "end_line": 1457,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "other",
+   "status": "computed, Appendix \\ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program",
+   "lean": [],
+   "fingerprint": "6ba1d7da2dce3a9b",
+   "statement": "A program applies these rules to every placement on a given number of\ntests (Appendix~\\ref{app:checks}); on this tree it finds the same eight\nplacements on four tests and excludes each of them. On other relations\nits verdicts are computed values, which rest on the program as well as on\nthe lemmas. Up to permutations of the rows and of the columns and\ntransposition, which amounts to exchanging the symbols $\\sy a$ and $\\sy\nb$ and the signs and so keeps the test number, there are $68$ connected\nrelations with at most seven pairs. On each of them the construction of\nProposition~\\ref{types:prop-small-relations} has at most $\\mathrm{lb}(E)\n+ 1$ tests, so the test number is $\\mathrm{lb}(E)$ or $\\mathrm{lb}(E) +\n1$, and it has $\\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other\n$32$ the program excludes every placement on $\\mathrm{lb}(E) = 4$ tests,\nso the test number is $5$: on the hexagon, the paths of six and of seven\npairs, this tree, and six other relations of seven pairs. On the\nremaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}, the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound} where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$ or $6$."
   }
  ],
  "proofs_in_prose": []

@@ -18,18 +18,21 @@ cases it tries; it cannot show that a statement holds for all cases.
   symbolic automaton).
 - `focus/`: one script for Section 4 (the tape test, which separates the
   weights on rectangles from the flow order).
-- `types/`: three scripts for Section 8 (feasible sets, cover numbers and
+- `types/`: five scripts for Section 8 (feasible sets, cover numbers and
   the bound lb(E) of small ground relations, the search of upper bounds
-  for their test numbers, and the decomposition of the corner series).
+  for their test numbers, the decomposition of the corner series, the
+  exclusion of test bases with few tests, and the census of the connected
+  relations with at most seven pairs).
 
 ## Running them
 
 The scripts need Python 3 and its standard library only. They read and
 write no files. The runs reported below used Python 3.14.0; the times are
 wall-clock times of single runs. The two scripts of `composition/` were
-timed in a separate run, on 2026-12-16, the three scripts of `types/` in
-another, on 2026-12-17, and the script of `focus/` in
-another, on 2026-12-17.
+timed in a separate run, on 2026-12-16, three scripts of `types/` in
+another, on 2026-12-17, the script of `focus/` in
+another, on 2026-12-17, and `types/exclusion.py` and `types/census.py` in
+another, on 2026-12-20.
 
 Run a script by its path, from any directory, for example
 
@@ -48,9 +51,10 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 39 scripts end with status 0. `types/upper_bound.py` reads
+agreed. All 41 scripts end with status 0. `types/upper_bound.py` reads
 `types/feasible_cov.py`, which must lie beside it, by its path; it needs
-no change of the module path.
+no change of the module path. In the same way `types/census.py` reads
+`types/feasible_cov.py`, `types/upper_bound.py` and `types/exclusion.py`.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -76,8 +80,11 @@ Next to each script, `NAME-output.txt` holds its standard output.
   recorded when `check.py` was first run, and the run of 2026-12-16
   reproduces it byte for byte. `audit_check-output.txt` is the output of
   that run; its counts equal those recorded when the script was first run.
-- For the three scripts in `types/`, the outputs are those of their first
-  runs, on 2026-12-17, and a second run reproduces each byte for byte.
+- For `feasible_cov.py`, `upper_bound.py` and `species_check.py` in
+  `types/`, the outputs are those of their first runs, on 2026-12-17,
+  and a second run reproduces each byte for byte. For `exclusion.py`
+  and `census.py`, they are those of their first runs, on 2026-12-20,
+  and a second run reproduces each byte for byte.
 - For the script in `focus/`, `check_tape_test-output.txt` is the output
   of its first complete run, and a second run reproduces it byte for
   byte.
@@ -332,3 +339,32 @@ programmes.
   up to the order 7 in u, in seven cases with classes of cycle rank at
   most 1; a control with classes of cycle rank 2 differs, as it must.
   Supports `types:lem-rank-one` (Section 8). 0.04 s. `cd545fadf0492922`.
+- `exclusion.py`. A search that excludes test bases with few tests for
+  the points of `types:thm-bases-fin`(3). It places a source killer for
+  each row, a sink killer for each column and a critical test for each
+  pair of E on m tests, under the rules of the proof of
+  `types:prop-lower-bound` and the side rule of the proof of
+  `types:thm-joint-critical`, and excludes a placement when a bad clause
+  of a finite family survives every test by `types:lem-survival`, or when
+  the kills of the gaps and of at most 32 further bad clauses cannot be
+  shared out so that each sealed test keeps a potential
+  (`types:lem-sealed`). It uses no other rule, and counts a placement as
+  not excluded when a search reaches its node limit. For the relation of
+  `types:thm-spider` it excludes every placement on 3 and on 4 tests (0
+  and 8 placements); controls on 5 tests, where the construction of
+  `types:prop-small-relations` gives test bases, leave a placement open
+  for that relation (of 5,292) and for the hexagon (of 125). Supports
+  `types:thm-spider` (Section 8). 26.1 s. `2873bf30cc942fd1`.
+- `census.py`. The 68 connected relations with at most seven pairs, up
+  to permutations of the rows and of the columns and transposition (1,
+  1, 2, 4, 7, 17 and 36 with 1 to 7 pairs), the octagon, and the
+  relation of `types:thm-spider` with the pairs (3, 4) and (4, 4):
+  cov(E) and lb(E) by `feasible_cov.py`, the least number ub of tests of
+  the construction by `upper_bound.py`, and, when ub > lb(E), the
+  verdict of `exclusion.py` on lb(E) tests. ub is at most lb(E) + 1 on
+  all 68, and equals lb(E) on 36; on 10 of the other 32, among them the
+  hexagon and the paths of six and seven pairs, every placement on 4 =
+  lb(E) tests is excluded; on 22 a placement stays open; the octagon and
+  the larger relation have lb 4 and ub 6, and every placement on 4 tests
+  is excluded. Supports the computed values after `types:thm-spider`
+  (Section 8) and Section 9.3. 519.3 s. `9278ae2f5047f043`.

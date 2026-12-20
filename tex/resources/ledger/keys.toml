@@ -473,3 +473,12 @@ label = "types:lem-surgery"
 
 [RES-206]
 label = "types:lem-hub-side"
+
+[RES-207]
+label = "types:thm-spider"
+
+[RES-208]
+label = "types:lem-survival"
+
+[RES-209]
+label = "types:lem-sealed"

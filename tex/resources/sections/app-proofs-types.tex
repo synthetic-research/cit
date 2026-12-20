@@ -2452,7 +2452,16 @@ $\sy b^-(d_{j'})$ other than its cycle literals, and join them by $k$
 instances of $f_{ij'}$ to the $k$ literals of an instance counted in
 $\rho_k$. The result has cycle rank at least $k - 1 \ge 2$, or infinite
 weight. In each case $x_s$ fails $v$, directly or by Theorem ``Growth''(1) of \compIII,
-a contradiction. \qed
+a contradiction.
+
+Finally, let $E$ not be feasible: some $(i, j) \in E$ has a row-blocker
+$(i', j')$ and a column-blocker $(i'', j'')$ in $E$. Then $(i', j)$ and
+$(i, j'')$ lie in $R_{ij}$, and $\{(i, j), (i', j), (i, j'')\}$ is not
+feasible, as $(i, j)$ has a row-blocker and a column-blocker in it; so
+$\mathrm{cov}(R_{ij}) \ge 2$, by Corollary~\ref{types:cor-feasible}(1),
+and $\mathrm{lb}(E) \ge 4$. As $\mathrm{lb}(E) \ge 3$ always, and $E$ is
+feasible when $\mathrm{cov}(E) = 1$, $\mathrm{lb}(E) \ge 2 +
+\mathrm{cov}(E)$ when $\mathrm{cov}(E) \le 2$. \qed
 
 \emph{Proof of Theorem~\ref{types:thm-bases-fin}.} (1) We argue at
 $\Ffin$; at $\FGoI$ the argument is the same, with the changes listed in
@@ -2734,6 +2743,483 @@ to the tests, for the least $q$, with the criterion above read as paths
 and cycles of a directed graph. The least $2 + \mathrm{cov}(E) + q$ is
 $\mathrm{lb}(E)$ for $29$ of the $35$ relations, $5$ for the six others,
 and $6$ for the octagon. \qed
+
+\paragraph{Killing clauses.} The lower bounds beyond
+Proposition~\ref{types:prop-lower-bound} follow single clauses through the
+tests of a basis. Let $\delta$ be a ground clause whose literals have the
+forms $\sy a^-(c_i)$ and $\sy b^+(d_j)$. A test $x$ \emph{kills} $\delta$
+when it fails $t\delta$ at $\Ffin$ for every $t > 0$. When $x$ passes $v$,
+$\aug(\lfree(x)) < \infty$, and, by Lemma~\ref{types:lem-pairing}, $x$
+kills $\delta$ exactly when for every $t > 0$ the classes of $t\delta + \er\,
+x$ have an infinite total weight, the copies of $\delta$ taking the place
+of the flows; it does not kill $\delta$ when no such class has a nonzero
+weight. Call $\delta$ \emph{bad} when it is not a flow $f_{ij}$ with $(i,
+j) \in E$. A finite test basis $X$ of $\cl\eqto{v}$ has a test that kills
+any given bad clause: by Theorem~\ref{types:thm-bases-fin}(3), $t\delta
+\notin \cl\eqto{v}$ for $t > 0$, so a test of $X$ fails $t\delta$; as the
+weights of the classes grow with $t$, the $t$ at which a test fails
+$t\delta$ form an up-set, and one test of $X$ fails $t\delta$ for every $t
+> 0$. A class with literals has
+at most as many automorphisms as vertices, as the positions of the literals
+are labelled and an automorphism that fixes a vertex fixes its neighbours.
+
+Let $x$ pass $v$. A literal $\sy b^-(d_j)$ is \emph{forbidden} for $x$
+when $x$ is a source killer for some $c_i$ with $j \in N(c_i)$, and $\sy
+a^+(c_i)$ when $x$ is a sink killer for some $d_j$ with $i \in N(d_j)$. A
+\emph{piece} is a connected graph like a class of $v + \er\, x$ whose
+vertices have nonzero weights, except that some of its literals, its
+\emph{open} literals, lie on no edge; its cycle rank is its number of edges
+less its number of vertices, plus $1$. With $S_i$ and $K_j$ as in
+Lemma~\ref{types:lem-hub-side}, the literal $\sy a^+(c_i)$ is
+\emph{closable} when some piece has a literal $\sy b^-(d_j)$ with $j \in
+N(c_i)$ as its only open literal, and \emph{closable by trees} when $K_j >
+0$ for some $j \in N(c_i)$; likewise $\sy b^-(d_j)$, with $\sy a^+(c_i)$,
+$i \in N(d_j)$, and $S_i$. A closable literal of a vertex can be joined by
+a new instance of a flow of $v$ to the open literal of a new copy of such a
+piece. For a clause $\delta$ as above, the \emph{dual} of its literal $\sy
+a^-(c_i)$ is $\sy a^+(c_i)$, and that of $\sy b^+(d_j)$ is $\sy b^-(d_j)$.
+A \emph{scheme} for $\delta$ at $x$ matches some literals $\sy a^-(c_i)$ of
+$\delta$ one to one with literals $\sy b^+(d_j)$ of $\delta$, with $(i, j)
+\in E$ for each match, so that the dual of every literal left out is
+closable or forbidden, and that of at least one is forbidden. Let
+$\sigma_i$ and $\tau_j$ be the total weights of the vertices $[\sy
+a^+(c_i)]$ and $[\sy b^-(d_j)]$. A \emph{probe} is a vertex with the two
+literals $\sy a^+(c_i)$ and $\sy b^-(d_j)$, at the pair $(i, j)$, which
+need not lie in $E$, and $\varphi_{ij}$ is the total weight of the probes
+at $(i, j)$. Each critical pair of $x$ has a hub side, by
+Lemma~\ref{types:lem-hub-side}(2).
+
+\begin{lemma}[Survival]\label{types:lem-survival}
+Let $x$ pass $v$ at $\Ffin$.
+\begin{enumerate}
+\item \emph{Forbidden literals.} No piece has open literals that are all
+  forbidden.
+\item \emph{Critical pairs.} If $x$ is critical at $(i, j) \in E$, a piece
+  has $\sy a^+(c_i)$ as its only open literal and a piece has $\sy
+  b^-(d_j)$.
+\item \emph{Schemes.} If a clause $\delta$ has a scheme at $x$, then $x$
+  does not kill $\delta$.
+\item \emph{Saturation.} Let $x$ be critical at $e = (i, j)$ and at $e' =
+  (i', j')$ in $E$. If $i' \ne i$ and $(i', j) \in E$, the hub side of $e$
+  is $\sy a$; if $j' \ne j$ and $(i, j') \in E$, it is $\sy b$. If the
+  hub side of $e$ is $\sy b$, then $S_i = S_e(w_{ij}) > 0$, every planted
+  tree at $\sy a^+(c_i)$ of nonzero weight is a \emph{corner tree} of $e$,
+  whose literals are $\sy a^+(c_i)$ and $\sy b^-(d_j)$ and whose edges are
+  instances of $f_{ij}$, and $S_{i''} = 0$ for $i'' \in N(d_j) \setminus
+  \{i\}$.
+\item \emph{Two pairs in a line.} If $x$ is critical at $(i, j)$ and $(i,
+  j')$ with $j \ne j'$, both have the hub side $\sy b$, $S_i = \sigma_i$,
+  and $K_j, K_{j'} > 0$.
+\item \emph{Dead rows.} Let $\delta$ have a literal $\sy a^-(c_p)$ with
+  $S_p = 0$, and let the dual of every literal of $\delta$ be closable.
+  Let each of these duals that is not closable by trees be a literal $\sy
+  a^+(c_r)$ with $S_r = 0$ or with $x$ critical at a pair $(r, j)$ of the
+  hub side $\sy b$, or a literal $\sy b^-(d_c)$ with $K_c = 0$ or with $x$
+  critical at a pair $(i, c)$ of the hub side $\sy a$ and $i \ne p$. Then
+  $x$ does not kill $\delta$.
+\item \emph{Gaps.} Let $(p, q) \notin E$. If $x$ is critical at a pair
+  $(i, q)$ of the hub side $\sy a$ and $\sy a^+(c_p)$ is closable, or at a
+  pair $(p, j)$ of the hub side $\sy b$ and $\sy b^-(d_q)$ is closable,
+  then $x$ does not kill $f_{pq}$.
+\end{enumerate}
+Items (4) to (7) also hold with $\sy a$ and $\sy b$, the rows and the
+columns, and $S$ and $K$ exchanged.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $P$ be such a piece, with the open literals $l_1, \dots, l_o$, $o
+\ge 1$, and the cycle rank $r_P \ge 0$. For each $k$ choose a killer that
+forbids $l_k$: if $l_k = \sy b^-(d_j)$, a row $i_k$ with $j \in N(c_{i_k})$
+of which $x$ is a source killer; then $l_k$ can be joined by an instance
+of $f_{i_k j}$ to a literal $\sy a^+(c_{i_k})$; and likewise for $\sy
+a^+(c_i)$. Let $\rho^k_K$ be the total weight of the vertices with $K$
+literals, all $\sy a^+(c_{i_k})$, or all $\sy b^-(d_{j_k})$. By
+Lemma~\ref{types:lem-weights}(2), $\sum_K \rho^k_K t^K = \infty$ for every
+$t > 0$, so some $\rho^k_K$ is infinite, or $\rho^k_K > 0$ for infinitely
+many $K$. Choose for each $k$ a size $K_k$ with $\rho^k_{K_k} > 0$, at
+least $3$ when the $\rho^k_K$ are finite, let $N$ be a common multiple of
+the $K_k$, take $N$ copies of $P$, and join, for each $k$, their $N$ open
+literals $l_k$ by new flows to the literals of $N/K_k$ vertices of the size
+$K_k$. Every component of the result is a class of $v + \er\, x$. If some
+chosen $\rho^k_{K_k}$ is infinite, the classes so obtained, as one vertex
+of the size $K_k$ ranges over all such vertices, have an infinite total
+weight, as each arises from boundedly many choices and has boundedly many
+automorphisms. Otherwise the numbers of edges and vertices give
+\begin{leftdisplay}
+\sum_{\Gamma} (r_\Gamma - 1) &= N \Bigl(r_P - 1 + o - \sum_k
+  \frac{1}{K_k}\Bigr),
+\end{leftdisplay}
+over the components $\Gamma$, with their cycle ranks $r_\Gamma$. If $o \ge
+2$ or $r_P \ge 1$, this is positive, as each $K_k \ge 3$, so some
+component has the cycle rank at least $2$. If $o = 1$ and $P$ is a tree,
+the classes made of $K$ copies of $P$ and one vertex of the size $K$,
+larger than the vertices of $P$, have no automorphism other than the
+identity, as that vertex is fixed, and weigh $\sum_K \rho^1_K\, (w W_P)^K
+= \infty$ in all, with the weight $w$ of the new flow and the weight $W_P$
+of $P$. In each case $x$ fails $v$, directly or by Theorem
+``Growth''(1) of \compIII.
+
+(2) The classes of $u f_{ij} + \er\, x$ do not depend on $u > 0$; those
+whose vertices have nonzero weights are classes of $v + \er\, x$, so their
+cycle ranks are at most $1$. If none of them has an edge whose removal
+disconnects it, each is a cycle, every vertex of which has exactly two
+literals, of the types $(1, 1)$, $(2, 0)$ and $(0, 2)$ of the proof of
+Lemma~\ref{types:lem-rank-one}; then $\xi = \eta = 0$, $J = u J_1$ for a
+fixed matrix $J_1$, and $\Psi(u) = \det(1 - u J_1)^{-1/2}$ for $u\,
+\varrho(J_1) < 1$, by Lemma~\ref{types:lem-rank-one}(1),(2): finite at
+$w_{ij}$ only if finite beyond, against criticality. So some class has
+such an edge, and removing it leaves the two pieces.
+
+(3) Let a class of $t\delta + \er\, x$ have a nonzero weight. Replace each
+copy of $\delta$ in it: each match of the scheme by a new instance of the
+flow $f_{ij}$ of $v$ that joins the two test literals linked to the match;
+the dual of a literal left out, if it is designated closable, by a new flow
+and a new copy of a piece; and leave the forbidden ones open, at least one
+for each copy. The component of an open literal is a piece whose open
+literals are all forbidden, against~(1).
+
+(4) The first statement is the converse half of the proof of
+Theorem~\ref{types:thm-joint-critical}, which uses only $e$ and $e'$. Let
+the hub side of $e$ be $\sy b$, and $Y_j := \sum_{i'' \in N(d_j)}
+w_{i''j} S_{i''}$, the weight of what hangs from a literal $\sy b^-(d_j)$
+in $v + \er\, x$. The proof of Lemma~\ref{types:lem-hub-side}(3) shows that
+$Y_j \le R_e$, and $Y_j \ge w_{ij} S_i \ge w_{ij} S_e(w_{ij}) =
+\eta_e(w_{ij}) = R_e$ by Lemma~\ref{types:lem-hub-side}(2). So equality
+holds throughout: the other terms of $Y_j$ vanish, and the planted trees at
+$\sy a^+(c_i)$ that are not corner trees of $e$ weigh $0$. Finally,
+$S_e(w_{ij}) > 0$ by the proof of Lemma~\ref{types:lem-hub-side}(2).
+
+(5) By~(4), each pair has the other as a column-blocker, so both have the
+hub side $\sy b$, and every planted tree at $\sy a^+(c_i)$ of nonzero
+weight is a corner tree of both: it has no edge, and it is one vertex
+$[\sy a^+(c_i)]$; so $S_i = \sigma_i > 0$. A vertex with one literal $\sy
+a^+(c_i)$ and $l \ge 1$ literals $\sy b^-(d_j)$, each joined by an instance
+of $f_{ij}$ to a vertex $[\sy a^+(c_i)]$, would be a planted tree with
+edges; so the productive types at $(i, j)$, unbounded in $l$, are $(0, l)$,
+and a vertex of such a type with one open literal and the others joined to
+vertices $[\sy a^+(c_i)]$ gives $K_j > 0$; likewise $K_{j'} > 0$.
+
+(6) Two facts first. \emph{Rooting}: if all the literals of a vertex but
+one, $l$, are closable by trees, closing them by planted trees gives a
+planted tree at $l$ of nonzero weight. \emph{Two cycles}: if all the
+literals of a vertex are closable, at most one of them is not closable by
+trees, as closing two such literals by pieces, each of which then has a
+cycle, and the others by pieces, gives a class of cycle rank at least $2$,
+against Theorem ``Growth''(1) of \compIII. Let a vertex $D$ of nonzero
+weight have as its literals duals of literals of $\delta$, among them a
+literal $\sy a^+(c_p)$, set aside. If its other literals are closable by trees, rooting gives $S_p
+> 0$. If one other literal $l$ is not, and $\sy a^+(c_p)$ is, rooting
+gives a planted tree at $l$ that contains $\sy a^+(c_p)$, against $S_r = 0$
+or $K_c = 0$, or against~(4) at the pair named for $l$, whose corner trees
+have no literal $\sy a^+(c_p)$: for a row $r$, as $S_p = 0$ while $S_r >
+0$. Otherwise two literals of $D$ are not closable by trees. So no such
+$D$ exists, while in a class of $t\delta + \er\, x$ the literal $\sy
+a^-(c_p)$ of a copy of $\delta$ is linked to a literal $\sy a^+(c_p)$ of
+such a vertex, whose literals are all linked to copies of $\delta$; so these
+classes weigh $0$.
+
+(7) Let $(i, q)$ have the hub side $\sy a$, and $\sy a^+(c_p)$ be
+closable. The classes of $t f_{pq} + \er\, x$ are made of vertices of
+types $(k, l)$, with $k$ literals $\sy a^+(c_p)$ and $l$ literals $\sy
+b^-(d_q)$. By~(2), a piece has the open literal $\sy a^+(c_i)$, so $\sy
+b^-(d_q)$ is closable. A vertex of a type with $l \ge 2$ is excluded: by
+Lemma~\ref{types:lem-hub-side}(2), the productive types at $(i, q)$ with
+$l' \le 1$ are unbounded in $k'$, and $K_{(i, q)}(w_{iq}) > 0$ by
+Lemma~\ref{types:lem-hub-side}(1); two copies of the vertex, with four of
+their literals $\sy b^-(d_q)$ joined by instances of $f_{iq}$ to one vertex
+of a type $(k', 0)$ with $k' \ge 4$, or one copy with two such literals
+joined to a vertex of a type $(k', 1)$ with $k' \ge 3$ whose literal $\sy
+b^-(d_q)$ is joined to a third of its literals $\sy a^+(c_i)$, and the
+other literals closed by pieces and by planted trees at $\sy b^-(d_q)$ of
+$(i, q)$, form a class of cycle rank at least $2$. A vertex of a type $(k,
+1)$ with $k \ge 1$ is excluded when $\sy a^+(c_p)$ is closable by trees, by
+rooting and~(4) at the column $q$, as $p \ne i$; otherwise every piece that
+closes $\sy a^+(c_p)$ has a cycle, which excludes $k \ge 2$. What remains
+are the vertices $[\sy a^+(c_p)^k]$, of the total weights $\rho_k$, the
+vertices $[\sy b^-(d_q)]$, of the weight $\tau_q \le K_q = K_{(i,
+q)}(w_{iq}) < \infty$, by~(4) and Lemma~\ref{types:lem-hub-side}(2), and
+the probes at $(p, q)$; so the classes of $t f_{pq} + \er\, x$ of nonzero
+weight weigh
+\begin{leftdisplay}
+&\sum_k \rho_k \Bigl(\frac{t \tau_q}{1 - t \varphi_{pq}}\Bigr)^k - \log(1 -
+  t \varphi_{pq})
+\end{leftdisplay}
+in all for $t \varphi_{pq} < 1$, each class being a vertex $[\sy a^+(c_p)^k]$
+with $k$ chains of probes, each ending at a vertex $[\sy b^-(d_q)]$, or a
+cycle of probes. Now $x$ is no source killer for $c_p$, as a piece with an
+open literal $\sy b^-(d_j)$, $j \in N(c_p)$, would contradict~(1); so
+$\sum_k \rho_k t^k$ has a positive radius. And $\varphi_{pq} < \infty$:
+otherwise the classes made of a piece with the open literal $\sy b^-(d_j)$,
+an instance of $f_{pj}$, a probe at $(p, q)$, an instance of $f_{iq}$ and a
+piece with the open literal $\sy a^+(c_i)$ would have an infinite total
+weight. So the series is finite for small $t > 0$. The other case is the
+mirror.
+\end{proof}
+
+\begin{lemma}[Sealed tests]\label{types:lem-sealed}
+Let $x$ pass $v$ at $\Ffin$, and let every literal $\sy b^-(d_j)$, or
+every literal $\sy a^+(c_i)$, be forbidden for $x$: $x$ is \emph{sealed}.
+Let $P := \{(i, j) : \varphi_{ij} > 0\}$, and for rationals $h_i$ and
+$h'_j$ let $h(i, j) := h_i + h'_j$ and let $h(\delta)$ be the sum of $h_i$
+over the literals $\sy a^-(c_i)$ of $\delta$ and of $h'_j$ over its literals
+$\sy b^+(d_j)$.
+\begin{enumerate}
+\item Every class of $v + \er\, x$ whose vertices have nonzero weights is
+  a cycle of probes and edges, at pairs
+  $(i, j)$ with $\varphi_{ij} < \infty$.
+\item Call a kill of $\delta$ by $x$ \emph{weak} when every class of
+  $t\delta + \er\, x$ of nonzero weight has only probes as vertices, at
+  pairs with $\varphi_{ij} < \infty$, and \emph{strong} otherwise. For every
+  finite set $Q$ of clauses that $x$ kills strongly there is an $h$ with
+  $h \le 0$ on $E$, $h \ge 0$ on $P$, and $h(\gamma) > 0$ for $\gamma \in
+  Q$.
+\item If $x$ kills $\delta$ weakly, the literals $\sy a^-(c_i)$ of $\delta$
+  can be matched one to one with its literals $\sy b^+(d_j)$, each match at a
+  pair $(i, j) \in P$; for $h$ as in~(2), $h \ge 0$ at these pairs, and $h
+  = 0$ at those in $E$. Every kill of a flow $f_{pq}$ with $(p, q) \notin
+  E$ is strong.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let every $\sy b^-(d_j)$ be forbidden; the other case is the mirror. (1)
+An edge whose removal disconnects a class leaves a piece whose only open
+literal is a literal $\sy b^-(d_j)$, against
+Lemma~\ref{types:lem-survival}(1). So every edge lies on a cycle, and as the
+cycle rank is at most $1$, by Theorem ``Growth''(1) of \compIII, the class
+is one cycle, and each vertex has two literals. A vertex $[\sy b^-(d_j), \sy
+b^-(d_{j'})]$ is itself a piece excluded by
+Lemma~\ref{types:lem-survival}(1), so, as each edge has one literal of each
+symbol, no vertex $[\sy a^+(c_i), \sy a^+(c_{i'})]$ occurs either. A probe
+at a pair with $\varphi_{ij} = \infty$ in a class would give classes of an
+infinite total weight, as it ranges over the probes at that pair.
+
+(2) If no such $h$ exists, Motzkin's transposition theorem gives natural
+numbers $m_\gamma$, not all $0$, $q_e$ for $e \in P$ and $c_e$ for $e \in
+E$ with $\sum_\gamma m_\gamma \chi(\gamma) + \sum_{e \in P} q_e \chi(e) =
+\sum_{e \in E} c_e \chi(e)$, where $\chi$ is the count vector, with an
+entry at each row and each column; the data are rational, so the numbers
+may be taken integral. For each $\gamma$ take a class $\Gamma_\gamma$ of
+$t\gamma + \er\, x$ of nonzero weight, with $n_\gamma$ copies of $\gamma$ and
+a vertex that is not a probe at a pair with $\varphi_{ij} < \infty$, and
+let $L$ be a common multiple of the $n_\gamma$. Take $L m_\gamma /
+n_\gamma$ copies of each $\Gamma_\gamma$, delete their copies of $\gamma$,
+and add $L q_e$ probes at each $e \in P$, with their literals open. The open
+literals have the count vector $L \sum_e c_e \chi(e)$, so $L c_e$ new
+instances of $f_e$ for each $e \in E$ close them, coordinate by coordinate.
+Every component of the result is a class of $v + \er\, x$, and the one
+through a vertex of some $\Gamma_\gamma$ with $m_\gamma > 0$ that is not a
+probe at a pair with $\varphi_{ij} < \infty$ contradicts~(1).
+
+(3) In a class of $N$ copies of $\delta$ whose vertices are probes, each
+literal $\sy a^-(c_i)$ is linked to a probe whose other literal is linked
+to a literal $\sy b^+(d_j)$; so $N \delta$ has as many literals of each
+symbol, and the numbers of probes at the pairs form a transport, a
+nonnegative integral matrix on $P$ with the row sums and column sums of $N
+\delta$. Dividing by $N$ gives a point of the transportation polytope of
+$\delta$ on $P$, whose vertices are integral; one of them matches the
+literals of $\delta$ as stated, and $h \ge 0$ on $P$, $h \le 0$ on $E$. For
+$f_{pq}$ with $(p, q) \notin E$, a weak kill has only cycles of copies of
+$f_{pq}$ and probes at $(p, q)$, of the total weight $-\log(1 - t
+\varphi_{pq})$, finite for small $t$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{types:thm-spider}.} Write $ij$ for the pair
+$(i, j)$, and $[I \mid J]$ for the clause with a literal $\sy a^-(c_i)$ for
+each entry $i$ of the list $I$ and a literal $\sy b^+(d_j)$ for each entry
+$j$ of $J$, so that $f_{ij} = [i \mid j]$. Here $N(c_1) = \{1, 2, 3\}$,
+$N(c_2) = \{1, 4\}$, $N(c_3) = \{2\}$, $N(c_4) = \{3\}$, $N(d_1) = \{1,
+2\}$, $N(d_2) = \{1, 3\}$, $N(d_3) = \{1, 4\}$ and $N(d_4) = \{2\}$, and
+the map $\sigma$ that exchanges the rows $3$ and $4$ and the columns $2$
+and $3$ preserves $E$. The row-blockers of $11$ are $21, 24$ and its
+column-blockers $12, 13, 32, 43$; those of $12$ are $32$ and $11, 13, 21,
+43$; those of $13$ are $43$ and $11, 12, 21, 32$; those of $21$ are $11,
+12, 13$ and $24$; the pairs $24$, $32$ and $43$ have none of one kind. So
+a set $S \subseteq E$ is feasible unless it holds $11$ with $21$ or $24$
+and one of $12, 13, 32, 43$; or $12$ and $32$ with one of $11, 13, 21,
+43$; or $13$ and $43$ with one of $11, 12, 21, 32$; or $21$ and $24$ with
+one of $11, 12, 13$. Then $R_{11} = \{11, 12, 13, 21\}$ is not feasible
+and is the union of the feasible sets $\{11, 12, 13\}$ and $\{21\}$; the
+other sets $R_{21} = \{11, 21, 24\}$, $R_{12} = \{11, 12, 13, 32\}$,
+$R_{13} = \{11, 12, 13, 43\}$, $R_{24} = \{21, 24\}$, $R_{32} = \{12,
+32\}$ and $R_{43} = \{13, 43\}$ have $\mathrm{cov} \le 2$ in the same way;
+and $E$ is not feasible and is the union of the feasible sets $\{11, 12,
+13\}$ and $\{21, 24, 32, 43\}$. So $\mathrm{lb}(E) = 2 + \mathrm{cov}(E) =
+4$.
+
+\emph{Five tests.} Take the construction in the proof of
+Proposition~\ref{types:prop-small-relations} with these two feasible sets,
+the lifts of the gaps $14, 31, 33, 34, 41, 44$ in $x_+$, and one further
+test with the lifts of $22, 23, 42$. The tests $x_B$ carry no lifts. Order
+the literals as $\sy a_2, \sy b_4, \sy a_1, \sy b_1, \sy a_4, \sy b_3, \sy
+a_3, \sy b_2$ for $x_+$ and as $\sy a_1, \sy a_3, \sy b_2, \sy a_4, \sy
+b_3, \sy a_2, \sy b_1, \sy b_4$ for the further test, where $\sy a_i$ and
+$\sy b_j$ stand for the rows and the columns. Then every flow $f_{ij}$ of
+$v$ leads from $\sy a_i$ forwards to $\sy b_j$, and every lift of the test
+from $\sy b_j$ forwards to $\sy a_i$; so no chain of its lifts closes up,
+and these five tests form a test basis.
+
+\emph{Four tests.} Let $X$ be a test basis with four tests. Choose in $X$,
+for each row $i$, a source killer $A_i$ for $c_i$, for each column $j$ a
+sink killer $B_j$ for $d_j$, and for each pair of $E$ a test critical
+there; by the proof of Proposition~\ref{types:prop-lower-bound}, $A_i \ne
+B_j$ when $ij \in E$, $A_i$ is critical at no pair in a column of
+$N(c_i)$, and $B_j$ at no pair in a row of $N(d_j)$, and by
+Theorem~\ref{types:thm-joint-critical} the pairs at which one test is
+critical form a feasible set. At $11$, the same proposition gives the
+tests $t_{\sy a} := A_1$ and $t_{\sy b} := B_1$, and two tests $y$ and $z$
+critical at pairs of $R_{11}$, all different; so $X = \{t_{\sy a}, t_{\sy
+b}, y, z\}$, $t_{\sy a}$ is critical at $24$ at most, $t_{\sy b}$ at $32$
+and $43$ at most, and $11, 12, 13, 21$ are shared by $y$ and $z$.
+
+\emph{Placing.} First, $A_2 = t_{\sy a}$. Otherwise $A_2 \ne t_{\sy b}$,
+as $21 \in E$, and say $A_2 = z$; then $z$ is critical at none of $11, 21,
+24$, so $y$ is critical at $11$ and $21$, hence at neither $12$ nor $13$,
+and $z$ is critical at both. Then $32$ fits neither $y$ nor $z$, so
+$t_{\sy b}$ is critical at $32$, and $B_2$, which differs from $t_{\sy a}$
+and is critical at none of $11, 12, 13, 32$, fits no test. So $t_{\sy a}$
+is critical at no pair, as $A_2$ excludes $24$. Let $z$ be critical at
+$24$. If $z$ is not critical at $21$, then $y$ is, and either $z$ is
+critical at $11$, hence at neither $12$ nor $13$, which go to $y$, or $y$
+is critical at $11$, hence at neither $12$ nor $13$, which go to $z$; in
+both cases $32$ fits neither $y$ nor $z$, and $B_2$ fits no test as
+before. So $z$ is critical at $21$ and $24$, and at none of $11, 12, 13$;
+$y$ is critical at $11, 12, 13$, and at none of $21, 24, 32, 43$. The
+tests $B_2$ and $B_3$ differ from $t_{\sy a}$ and $y$, so $B_2$ is the one
+of $z$ and $t_{\sy b}$ that is not critical at $32$, the other being
+critical there, and likewise $B_3$ with $43$. The test $A_3$ is not $y$,
+as $12$ excludes it, and not the test critical at $32$; nor is it $B_2$,
+as $32 \in E$; so $A_3 = t_{\sy a}$, and likewise $A_4 = t_{\sy a}$; and
+$B_4$, which excludes $21$, is $t_{\sy b}$ or $y$. So $t_{\sy a}$ is a
+source killer for every $c_i$, and every literal $\sy b^-(d_j)$ is
+forbidden for it. By Lemma~\ref{types:lem-survival}(5) and~(4), $y$ has
+$S_1 > 0$, $K_1, K_2, K_3 > 0$ and $S_2 = S_3 = S_4 = 0$, and $z$ has $S_2
+> 0$, $K_1, K_4 > 0$ and $S_1 = 0$. At $y$, every literal $\sy a^+(c_i)$
+and every $\sy b^-(d_j)$ with $j \le 3$ is closable by trees; so, by
+Lemma~\ref{types:lem-survival}(6), $y$ kills no clause that has a literal
+$\sy a^-(c_p)$ with $p \ge 2$ and no literal $\sy b^+(d_4)$.
+
+\emph{The test $t_{\sy b}$ critical at $32$ or at $43$.} By $\sigma$ we
+may let $t_{\sy b}$ be critical at $43$. If $z$ is critical at $32$, let
+$\delta := [1, 1, 1, 2 \mid 1, 2, 2, 3, 3]$; otherwise $t_{\sy b}$ is
+critical at $32$ too, and let $\delta := [1, 1, 1, 2 \mid 1, 1, 1, 2, 3]$.
+No test kills $\delta$, against Theorem~\ref{types:thm-bases-fin}(3),
+which puts $t\delta$ outside $\cl\eqto{v}$ for every $t > 0$. The test $y$
+does not, by the above. The others have schemes for $\delta$, by
+Lemma~\ref{types:lem-survival}(3): a literal is closable through a
+critical pair $ij$ by Lemma~\ref{types:lem-survival}(2), and $\sy
+a^+(c_2)$ and $\sy b^-(d_1)$ are closable by trees at $z$, as $K_1, S_2 >
+0$ there. For the first $\delta$, $z$ carries $B_3$ and $t_{\sy b}$
+carries $B_2$. At $t_{\sy a}$, match at $12, 12, 13, 21$ and leave out $\sy
+b^+(d_3)$, whose dual is forbidden. At $t_{\sy b}$, for which $\sy
+a^+(c_1), \sy a^+(c_2), \sy a^+(c_3)$ are forbidden and $\sy b^-(d_3)$ is
+closable through $43$, match at $11, 12, 12$ and leave out $\sy a^-(c_2)$ and
+$\sy b^+(d_3)$ twice. At $z$, for which $\sy a^+(c_1)$ and $\sy a^+(c_4)$
+are forbidden and $\sy b^-(d_2)$ is closable through $32$, match at $13, 13$
+and leave out the rest. For the second $\delta$, $z$ carries $B_2$ and
+$B_3$. At $t_{\sy a}$, match at $11, 12, 13, 21$ and leave out $\sy
+b^+(d_1)$. At $t_{\sy b}$, for which $\sy a^+(c_1)$ and $\sy a^+(c_2)$ are
+forbidden and $\sy b^-(d_2), \sy b^-(d_3)$ are closable through $32$ and
+$43$, match at $11, 11, 21$ and leave out $\sy a^-(c_1)$, $\sy b^+(d_2)$ and
+$\sy b^+(d_3)$. At $z$, for which $\sy a^+(c_1), \sy a^+(c_3), \sy
+a^+(c_4)$ are forbidden, match at $12, 13$ and leave out the rest.
+
+\emph{The test $z$ critical at $32$ and at $43$.} Then $t_{\sy b}$ carries
+$B_1, B_2, B_3$, and every literal $\sy a^+(c_i)$ is forbidden for it.
+Lemma~\ref{types:lem-sealed} applies to $t_{\sy a}$ and $t_{\sy b}$. As
+$E$ is a tree on the rows and the columns, a function $h$ as there is
+fixed by the numbers $\epsilon_e := -h(e) \ge 0$, $e \in E$, through the
+alternating sums along the paths of $E$:
+\begin{leftdisplay}
+h(22) &= \epsilon_{11} - \epsilon_{21} - \epsilon_{12}, & h(31) &=
+  \epsilon_{12} - \epsilon_{32} - \epsilon_{11},\\
+h(23) &= \epsilon_{11} - \epsilon_{21} - \epsilon_{13}, & h(41) &=
+  \epsilon_{13} - \epsilon_{43} - \epsilon_{11},\\
+h(33) &= \epsilon_{12} - \epsilon_{32} - \epsilon_{13}, & h(42) &=
+  \epsilon_{13} - \epsilon_{43} - \epsilon_{12}.
+\end{leftdisplay}
+A flow $f_{pq}$ with $pq \notin E$ that $t_{\sy a}$ or $t_{\sy b}$ kills
+has $h(pq) > 0$ there, by Lemma~\ref{types:lem-sealed}(3). A clause $[i,
+i' \mid j, j']$ with $h([i, i' \mid j, j']) \le 0$ for all such $h$ is
+killed weakly or not at all, and then, by Lemma~\ref{types:lem-sealed}(3),
+$h = 0$ on $\{ij, i'j'\}$ or on $\{ij', i'j\}$ when these pairs lie in
+$E$, and $h \ge 0$ on the others. The test $y$ kills none of the clauses
+below, by the above, and $z$ kills no clause with a literal $\sy a^-(c_1)$,
+by Lemma~\ref{types:lem-survival}(6) with $p = 1$: the duals $\sy
+a^+(c_1), \sy a^+(c_2), \sy b^-(d_1), \sy b^-(d_4)$ are closable by trees,
+and $\sy a^+(c_3)$ and $\sy b^-(d_2)$ are closable through $32$; if $32$
+has the hub side $\sy b$, then $S_3 > 0$ by
+Lemma~\ref{types:lem-survival}(4), so $\sy b^-(d_2)$ is closable by trees
+and $\sy a^+(c_3)$ meets the condition of~(6) at $32$; if $\sy a$, the
+same holds with $K_2 > 0$, and $\sy b^-(d_2)$ meets the condition at $32$,
+as $3 \ne 1$; and likewise $\sy a^+(c_4)$ and $\sy b^-(d_3)$ at $43$. By
+Lemma~\ref{types:lem-survival}(7), $z$ kills no $f_{2q}$ with $q
+\in \{2, 3\}$, as $21$ has the hub side $\sy b$; if $32$ has the hub side
+$\sy b$, no $f_{3q}$ with $q \in \{1, 3\}$, and if $\sy a$, no $f_{p2}$
+with $p \in \{2, 4\}$; and likewise for $43$ with $f_{4q}$, $q \in \{1,
+2\}$, and $f_{p3}$, $p \in \{2, 3\}$.
+
+If $32$ and $43$ have the hub side $\sy b$, then $f_{22}, f_{23}, f_{31},
+f_{33}, f_{41}, f_{42}$ and $\delta_l := [1, 2 \mid 1, l]$ for $l = 1, 2,
+3$ must be killed by $t_{\sy a}$ or $t_{\sy b}$. As $h(\delta_l) =
+-\epsilon_{21} - \epsilon_{1l}$, each $\delta_l$ is killed weakly, and its
+killer has $\epsilon_{1l} = 0$: the pairs $1l, 21$ give it at once, and
+the pairs $11, 2l$ through $\epsilon_{11} = 0$ and $h(2l) \ge 0$. The six flows ask for $\epsilon_{11} >
+\epsilon_{12}$ and $\epsilon_{12} > \epsilon_{11}$, $\epsilon_{11} >
+\epsilon_{13}$ and $\epsilon_{13} > \epsilon_{11}$, $\epsilon_{12} >
+\epsilon_{13}$ and $\epsilon_{13} > \epsilon_{12}$; so each of the two
+tests orders $\epsilon_{11}, \epsilon_{12}, \epsilon_{13}$ strictly and
+has at most one of them $0$, while the three $\delta_l$ need three.
+
+If $32$ and $43$ have the hub side $\sy a$, then $f_{22}, f_{23}, f_{33},
+f_{42}$, $\iota := [1, 3 \mid 1, 2]$, $\delta_D := [1, 3 \mid 1, 3]$ and
+$\delta_E := [1, 4 \mid 1, 2]$ must be killed by $t_{\sy a}$ or $t_{\sy
+b}$. Let $x$ kill $f_{33}$ and $x'$ kill $f_{42}$; they differ, as
+$h(33) > 0$ gives $\epsilon_{12} > \epsilon_{13}$ and $h(42) > 0$ the
+reverse. As $h(\iota) = -\epsilon_{11} - \epsilon_{32}$, the killer of
+$\iota$ has $\epsilon_{11} = \epsilon_{32} = 0$, and then $f_{22}$ and
+$f_{23}$ are killed by the other one. If $x$ kills $\iota$, then $x'$ has
+$\epsilon_{11} > \epsilon_{13} > \epsilon_{12}$, and $x$ has
+$\epsilon_{11} = 0$ and $\epsilon_{12} > \epsilon_{13}$; the clause
+$\delta_E$, with $h(\delta_E) = \epsilon_{13} - \epsilon_{43} -
+\epsilon_{12} - \epsilon_{11}$ and the pairs $11, 42$ or $12, 41$, would
+need $\epsilon_{13} \ge \epsilon_{12} + \epsilon_{11}$, or $\epsilon_{11}
+= 0 \le h(42)$, or $\epsilon_{12} = 0 \le h(41)$, which fail at $x$ and
+at $x'$. If $x'$ kills $\iota$, then $x$ has $\epsilon_{11} >
+\epsilon_{12} > \epsilon_{13}$, and $x'$ has $\epsilon_{11} = 0$ and
+$\epsilon_{13} > \epsilon_{12}$; the clause $\delta_D$, with $h(\delta_D)
+= \epsilon_{12} - \epsilon_{32} - \epsilon_{13} - \epsilon_{11}$ and the
+pairs $11, 33$ or $13, 31$, fails at both in the same way.
+
+If $32$ has the hub side $\sy b$ and $43$ the hub side $\sy a$, then
+$f_{22}, f_{23}, f_{31}, f_{33}$, $\iota$, $\delta_D$, $\delta_E$,
+$\delta_B := [1, 3 \mid 2, 2]$ and $\delta_C := [1, 3 \mid 3, 3]$ must be
+killed by $t_{\sy a}$ or $t_{\sy b}$. Let $x$ kill $f_{22}$ and $x'$ kill
+$f_{31}$; they differ, as $\epsilon_{11} > \epsilon_{12}$ at $x$ and
+$\epsilon_{12} > \epsilon_{11}$ at $x'$. The clause $\delta_B$, with
+$h(\delta_B) = -\epsilon_{12} - \epsilon_{32}$, needs $\epsilon_{12} =
+\epsilon_{32} = 0$, so $x$ kills it; $\iota$ needs $\epsilon_{11} =
+\epsilon_{32} = 0$, so $x'$ kills it; then $f_{23}$ is killed by $x$,
+where $\epsilon_{11} > \epsilon_{21} + \epsilon_{13}$. The clause
+$\delta_E$ cannot be killed by $x$, where $\epsilon_{12} = 0 <
+\epsilon_{11}$ and $\epsilon_{13} < \epsilon_{11}$, so $x'$ kills it; as
+$\epsilon_{11} = 0$ there, each of its three possible kills gives
+$\epsilon_{13} \ge \epsilon_{43} + \epsilon_{12}$, and $\epsilon_{12} > 0$
+there, as $h(31) > 0$. The clause $\delta_C$, with $h(\delta_C) =
+\epsilon_{12} - \epsilon_{32} - 2 \epsilon_{13}$ and the pairs $13, 33$,
+cannot be killed by $x'$, where $h(\delta_C) \le -\epsilon_{13} < 0$ and
+$\epsilon_{13} > 0$; so $x$ kills it weakly, and $\epsilon_{13} = 0$
+there. Then $\delta_D$ cannot be killed by $x$, where $h(\delta_D) =
+-\epsilon_{11} < 0$ and $h(31) = -\epsilon_{11} < 0$; at $x'$ it needs
+$\epsilon_{12} \ge \epsilon_{13}$, from $h(\delta_D) > 0$ or $h(33) \ge
+0$, as $\epsilon_{13} > 0$ rules out the pairs $13, 31$; so $\epsilon_{12}
+= \epsilon_{13}$ and $\epsilon_{43} = 0$. Now $h(33) = 0$ at both $x$ and $x'$, and $f_{33}$ is
+killed by no test, as $z$ does not kill it by
+Lemma~\ref{types:lem-survival}(7) at $32$. The case of the hub sides $\sy
+a$ at $32$ and $\sy b$ at $43$ is the image under $\sigma$. So no test
+basis has four tests. \qed
 
 \emph{Proof of Proposition~\ref{types:prop-finite-programmes}.} (1) For
 each $(i, j) \in E$ and $\epsilon > 0$, the point $(w_{ij} + \epsilon)

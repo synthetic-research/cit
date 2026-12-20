@@ -563,7 +563,8 @@ relations at $\Ffin$ whose components are complete, where the weights
 enter through critical tests and the count does not depend on their
 values; for every ground relation $E$ it gives the lower bound
 $\mathrm{lb}(E)$, which $29$ of the $35$ relations with at most three
-rows and three columns reach.
+rows and three columns reach, and which a tree of seven pairs misses
+(Theorem~\ref{types:thm-spider}).
 These problems remain.
 \begin{itemize}
 \item \emph{Which types are finitely based.}
@@ -576,15 +577,26 @@ These problems remain.
   (F) be decided? Proposition~\ref{types:prop-condition-f} decides it for
   one flow and for points none of whose flows has a variable in both
   arguments, and gives a sufficient condition for its failure.
-\item \emph{Test numbers at the other foci.} At $\Ffin$, is the test
-  number of every point $v$ of Theorem~\ref{types:thm-bases-fin}(3) the
-  bound $\mathrm{lb}(E)$ of Proposition~\ref{types:prop-lower-bound}? The
-  smallest open cases are the six relations of
-  Proposition~\ref{types:prop-small-relations}, among them the hexagon,
-  between $4$ and $5$, and then the octagon, between $4$ and $6$. Can the
-  test number be less than $2 + \mathrm{cov}(E)$? In the hexagon
-  $\mathrm{cov}(E) = 3$ and $\mathrm{lb}(E) = 4$, and a test basis of four
-  tests would need a killer that is critical at some pair of the hexagon.
+\item \emph{Test numbers at the other foci.} At $\Ffin$, what is the
+  test number of a point $v$ of Theorem~\ref{types:thm-bases-fin}(3)? It
+  is at least $\mathrm{lb}(E)$ (Proposition~\ref{types:prop-lower-bound}),
+  so at least $2 + \mathrm{cov}(E)$ when $\mathrm{cov}(E) \le 2$, and it
+  can exceed both (Theorem~\ref{types:thm-spider}). On the connected
+  relations with at most seven pairs it is $\mathrm{lb}(E)$ or
+  $\mathrm{lb}(E) + 1$, and the computed values after
+  Theorem~\ref{types:thm-spider} leave $22$ of them between $4$ and $5$,
+  the smallest a path and a tree of five pairs; the octagon is between
+  $5$ and $6$. Is the test number always the largest of $\mathrm{lb}(E)$,
+  $2 + \mathrm{cov}(E)$ and, when $E$ contains, up to the order of the
+  rows and of the columns, a path of six pairs, the relation of
+  Theorem~\ref{types:thm-spider} or its transpose, the number $5$? For
+  the relation of Theorem~\ref{types:thm-spider} with the pairs $(3, 4)$
+  and $(4, 4)$ added, this would give $5$; the program
+  excludes four tests and the construction of
+  Proposition~\ref{types:prop-small-relations} has six, so its test number
+  is $5$ or $6$. Can the test number be less than $2 + \mathrm{cov}(E)$
+  when $\mathrm{cov}(E) \ge 3$? It is not on the relations with at most
+  seven pairs.
   Is the principal
   predicate of a finite flat point with several flows that are not ground
   finitely based at $\Ffin$, beginning with the point $v_2$ of
