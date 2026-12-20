@@ -21,7 +21,14 @@ role and position of the other end. Counting the classes of accepted interaction
 roles needs this when the indices of the instances repeat, so that an instance is not determined
 by its index.
 
-No source states this lemma separately.
+No source states this lemma separately. The classification in step (f) of the proof of the
+theorem "Tight types at F_rec" (LOG-154), being placed in Paper III (Logic) Section 5.6, uses it
+with the slots of the main clauses as roles.
+
+Declarations used: `Interaction.Isomorphic`, `Interaction.Accepted`,
+`Interaction.Admissible.complementary`, `Interaction.Linked`, `Interaction.item`,
+`Interaction.literal`, `Interaction.inst_lt_of_literal_eq_some`,
+`Interaction.exists_linked_of_mem_endpoints`, `Occurrence.relabel`, `Occurrence.eq_mk`.
 -/
 
 namespace TranscendentalSyntax

@@ -1,10 +1,98 @@
 import TranscendentalSyntax.Execution.Roles
+import TranscendentalSyntax.Interactions.LinkEnds
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NegativeLeaves
 
 /-!
-# Slots of the main clauses: step (f), the classification
+# Slots of the main clauses: the classification of step (f)
 
-HEADER TO WRITE
+Step (f) of the proof of the theorem "Tight types at F_rec" (LOG-154), being placed in Paper III
+(Logic) Section 5.6 (label `proofs:thm:rec-tight`), puts the shape `q_n^{d_{m'}}` at the leaf
+`α*`, `j`, of a set `J` of leaves, and the shape with one literal at the other leaves `α*`, and
+reads: "By (a) and (e), an accepted interaction with a main clause has one instance of each main
+clause, one instance of a clause with the set of leaves `J'`, linked to the main clauses at all
+its leaves, for each `J' ≠ J`, and `n` instances of clauses with the set of leaves `J`, one at
+each literal of `q_n^{d_{m'}}`; at each leaf `α` of `J` one of these `n` is linked to `μ^i`, and
+the others to instances of `aux^i`." With the converse, it concludes that
+`∏_{J' ≠ J} A_{J'} · T(n) = 1`. This module proves the half `1 ≤ ∏_{J' ≠ J} A_{J'} · T(n)`, in
+the form `1 ≤ Σ_hit ∏_r W(hit⁻¹(r); e_r)`: each class of accepted interactions with a main clause
+is fixed by its data, and weighs the product of the weights of the clauses of its data. The
+converse, which builds an accepted interaction from data, is not formalised here, nor are the
+regrouping and the case analysis that follow it in the paper.
+
+The statement holds for every choice of shapes at the leaves with the sign `-`, not only at `j`.
+A *slot* is a position of the main clause of a block that holds a literal at a leaf with the sign
+`-` (`Slot`). The paper's `n` instances at `j`, and its one instance for each `J' ≠ J`, are the
+instances at the slots; its partition `S_1, …, S_n` is the map `hit` that sends each leaf with
+the sign `+` to the slot whose instance is linked to the leaf part `μ^i` at that leaf.
+
+* **The leaf parts of `A_#^d`** (`IsMarkKind`, `isMarkKind_countKind`, `auxClause`,
+  `IsMarkKind.pointAndAux_cases`, `IsMarkKind.pointAndAux_auxClause`): at a leaf with the sign
+  `+`, the leaf part `[a^-(mark a)]` and the auxiliary clause `[a^-(c_0)]`; at a leaf with the sign
+  `-`, a shape with ground arguments. A clause of `u` with the auxiliary clauses is a clause of `u`
+  or an auxiliary clause, of the weight `1`.
+* **Ground arguments** (`GroundArgs`, `IsMarkKind.groundArgs_mainBlock`, `Slot.subst_arg`): the
+  main clauses have ground arguments, so a solution sends the argument of every literal linked to
+  a main clause or to an auxiliary clause to that ground argument (the core's
+  `Interaction.subst_rename_eq_of_linked`).
+* **Roles** (`IsMain`, `IsPoint`, `IsAux`, `SlotRole`, `HasRole`,
+  `SlotHypotheses.roleAssignment`): in an accepted interaction with one instance of each main
+  clause, under the hypotheses of step (f) (`SlotHypotheses`), every instance is an instance of a
+  main clause, the instance at a slot, linked to the literal of the slot, or an auxiliary clause
+  linked to the instance at a slot (`SlotHypotheses.literal_cases`); different instances have
+  different roles.
+* **Data** (`IsSlotData`, `SlotHypotheses.exists_isSlotData`, `SlotHypotheses.hit_iff`,
+  `SlotHypotheses.exists_isAux_iff`): the clause at each slot and the map `hit` fix the roles that
+  occur and the links between roles (`RolePartner`, `RoleLink`,
+  `SlotHypotheses.roleLink_of_linked`, `SlotHypotheses.roleLink_functional`), so two accepted
+  interactions with the same data are isomorphic (`SlotHypotheses.isomorphic_of_isSlotData`, by
+  the core's `Interaction.isomorphic_of_roles`).
+* **The equations of a slot** (`slotTarget`, `Matches`, `SlotClause`, `slotWeight`,
+  `SlotHypotheses.matches_of_isSlotData`): the clause at a slot `r` has the leaf of `r` and the
+  leaves sent to `r`, and one substitution sends its arguments to the argument of the literal of
+  `r` at the leaf of `r`, to the marks at the leaves sent to `r`, and to `c_0` at its other leaves
+  with the sign `+`. These are the equations of `W(S; e)` in the paper, with `S` the leaves sent to
+  `r` and `e` the argument of the literal of `r`.
+* **Weights** (`roleWeight`, `SlotHypotheses.interactionWeight_eq`,
+  `SlotHypotheses.groupoidWeight_eq`): the main and auxiliary clauses have the weight `1`, and an
+  accepted interaction with a main clause is a tree, whose only automorphism is the identity
+  (`InstanceIso.autCard_eq_one_of_isTree`; the paper cites Lemma `lem:free-action` here), so the
+  weight of its class is the product of the weights of the clauses at the slots.
+* **The classification** (`SlotData`, `tsum_slotData_weight`,
+  `SlotHypotheses.exists_injective_slotData`, `SlotHypotheses.one_le_tsum_slotWeight`,
+  `one_le_tsum_slotWeight_countPoint`): the classes with a main clause embed into the data, with
+  their weights, so the total weight `1` of these classes (step (a)) is at most the sum over the
+  maps `hit` of the products of the slot weights. At the record focus this holds for every point
+  `u` of the type of `F` in `A_#^d` with steps (b) and (e), any counts and any switching.
+
+Core declarations used: `Interaction.isomorphic_of_roles`, `Interaction.RoleAssignment` (from
+`Execution.Roles`, new); `Interaction.literals_of_linked`, `Interaction.subst_rename_eq_of_linked`,
+`Term.subst_of_vars_eq_nil` (from `Interactions.LinkEnds`, new);
+`Interaction.exists_linked_of_mem_endpoints`, `Interaction.Linked.eq_of_linked`,
+`Interaction.inst_lt_of_literal_eq_some`, `Interaction.literal_eq_some`,
+`Interaction.item_eq_some`, `Execution.rep_accepted`, `Execution.mk_out`, `Occurrence.eq_mk`,
+`Sign.ne_iff_eq_flip`, `Sign.flip_ne`, `Sign.flip_flip`, `Term.rename`, `Term.subst_rename`.
+Package declarations used: `countKind`, `countKind_of_pos`, `countKind_of_neg`, `countKind_facts`,
+`points_countKind`, `heads_kindMain_subset`, `literalCount_mainBlock`, `pointAndAux_ne_zero`,
+`Configuration.out_mk_ground` (from `NegativeLeaves`); `recordsCount_blockTests`, `pointAndAux`,
+`mainClause`, `shapeInterpretation` (from `UniformRecords`); `CountIndex`, `countProgramme`,
+`countLabel` (from `RecordsCount`); `labelCount`, `Series.single_apply_self`,
+`Series.single_apply_of_ne` (from `LabelledClasses`); `countProgramme_clause`, `literalCount`,
+`Configuration.literalCount_mk`, `Configuration.literalCount_eq_countAt_out`,
+`Configuration.head_mem_heads`, `countAt`, `countAt_singleton`, `countAt_pos_of_getElem?`,
+`eq_of_countAt_le_one`, `exists_getElem?_of_countAt_pos`, `eq_of_labelCount_le_one`,
+`exists_index_of_labelCount_pos`, `Switching.exists_mem_blocks` (from `LeafLinks`);
+`tsum_pi_prod`, `exists_literal_of_mem_leafSet`, `exists_literal_of_label_none` (from
+`Choices`); `Configuration.ArgumentAt.prod`, `Configuration.argumentAt_mk`,
+`Configuration.argumentAt_of_literalCount_eq_zero`, `literalCount_kindMain_of_ne` (from
+`LeafArguments`); `LeafKind`, `kindMain`, `kindAux` (from `RecordedBlockTests`); `markShape`
+(from `LeafFacts`); `Configuration.leafSet`, `eq_literal_of_rename` (from `LeafPartition`);
+`signedOn`, `Configuration.heads_prod_subset` (from `InterfacePolars`); `leafGenerators` (from
+`Interpretations`); `RecAccepts` (from `AtomTests`); `Formula.points` (from `BlockTests`);
+`Switching.nonempty_blocks` (from `UniformChoices`); `Series.single_apply_ne_zero_iff` (from
+`AtOne.Identity`); `Series.LiesOn`, `Programme.classWeight` (from `AtOne.Series`);
+`interactionWeight`, `groupoidWeight` (from `Weights`); `InstanceIso.autCard_eq_one_of_isTree`
+(from `Automorphisms`); `Configuration.mk_mul_mk`, `Configuration.one_def`, `Variant` (from
+`ConfigurationAlgebra.Configuration`).
 -/
 
 namespace Contraction
@@ -47,12 +135,6 @@ theorem ne_auxClause {s : Sym → Sign} {R : Set Sym} {u : Series Sym}
 
 /-! ## The leaf parts of `A_#^d` -/
 
-omit [DecidableEq Sym] in
-theorem sign_eq_neg_of_ne_pos {x : Sign} (h : x ≠ .pos) : x = .neg := by
-  cases x with
-  | pos => exact absurd rfl h
-  | neg => rfl
-
 /-- **The leaf parts of `A_#^d`**, for the marks `mark` (`mark a = d_m` at a leaf `a` of the atom
 `α_m`), with `c_0 = n`: at a leaf with the sign `+`, the leaf part `[a^-(mark a)]` with the
 auxiliary clause `[a^-(c_0)]`; at a leaf with the sign `-`, a shape with ground arguments. -/
@@ -64,12 +146,6 @@ structure IsMarkKind (s : Sym → Sign) (κ : Sym → LeafKind Sym) (mark : Sym 
     (∀ θ : ℕ → Term Sym, t₀.subst θ = t₀) ∧ ∀ θ : ℕ → Term Sym, t₁.subst θ = t₁
 
 omit [DecidableEq Sym] in
-/-- A term without variables is fixed by substitutions. -/
-theorem subst_of_vars_eq_nil {t : Term Sym} (ht : t.vars = []) (θ : ℕ → Term Sym) :
-    t.subst θ = t :=
-  (Term.subst_congr fun x hx => by simp [ht] at hx).trans (Term.subst_id t)
-
-omit [DecidableEq Sym] in
 theorem isMarkKind_countKind {Atom : Type v} (s : Sym → Sign) {d : Atom → Term Sym}
     (hd : ∀ α, (d α).vars = []) (atom : Sym → Atom) (n : Sym) (k : Sym → ℕ) :
     IsMarkKind s (countKind s d atom n k) (fun a => d (atom a)) n where
@@ -79,7 +155,7 @@ theorem isMarkKind_countKind {Atom : Type v} (s : Sym → Sign) {d : Atom → Te
     unfold countKind at h
     split_ifs at h
     cases h
-    exact ⟨subst_of_vars_eq_nil (hd _), fun _ => rfl⟩
+    exact ⟨Term.subst_of_vars_eq_nil (hd _), fun _ => rfl⟩
 
 section Kinds
 
@@ -118,7 +194,7 @@ theorem IsMarkKind.pointAndAux_cases (hκ : IsMarkKind s κ mark n) {B : Finset 
     · rw [hκ.pos a hs, LeafKind.count.injEq] at ha
       obtain ⟨-, rfl⟩ := ha
       exact Or.inr ⟨a, hs, rfl⟩
-    · obtain ⟨t₀', t₁', k, h⟩ := hκ.neg a (sign_eq_neg_of_ne_pos hs)
+    · obtain ⟨t₀', t₁', k, h⟩ := hκ.neg a (Sign.ne_iff_eq_flip.1 (Ne.symm hs))
       rw [h] at ha
       cases ha
 
@@ -197,8 +273,8 @@ theorem mainBlock_literal {b : Finset Sym} {q : ℕ} {x : Literal Sym}
   exact ⟨h.1, h.2⟩
 
 /-- The main clause of a block has one literal at each of its leaves with the sign `+`. -/
-theorem IsMarkKind.literalCount_mainBlock_eq_one (hκ : IsMarkKind s κ mark n) {b : Finset Sym} {a : Sym}
-    (ha : a ∈ b) (hs : s a = .pos) : (∏ i ∈ b, kindMain s κ i).literalCount a = 1 := by
+theorem IsMarkKind.literalCount_mainBlock_eq_one (hκ : IsMarkKind s κ mark n) {b : Finset Sym}
+    {a : Sym} (ha : a ∈ b) (hs : s a = .pos) : (∏ i ∈ b, kindMain s κ i).literalCount a = 1 := by
   rw [literalCount_mainBlock ha, hκ.kindMain_of_pos hs, Configuration.literalCount_mk,
     countAt_singleton, ite_eq_left rfl]
 
@@ -245,7 +321,7 @@ theorem IsMarkKind.mem_blocks_of_auxClause (hκ : IsMarkKind s κ mark n) {R : S
     subst hia
     refine ⟨?_, b, hb, hi⟩
     by_contra hs
-    obtain ⟨t₀', t₁', k, h'⟩ := hκ.neg a (sign_eq_neg_of_ne_pos hs)
+    obtain ⟨t₀', t₁', k, h'⟩ := hκ.neg a (Sign.ne_iff_eq_flip.1 (Ne.symm hs))
     rw [h'] at hκi
     cases hκi
   | single _ _ => rw [hκi] at hi'; exact absurd rfl hi'
@@ -321,7 +397,7 @@ theorem IsMarkKind.groundArgs_mainBlock (hκ : IsMarkKind s κ mark n)
     rw [List.mem_singleton, Item.literal.injEq] at hy
     rw [hy]
     exact hg i θ
-  · obtain ⟨t₀, t₁, k, h⟩ := hκ.neg i (sign_eq_neg_of_ne_pos hs)
+  · obtain ⟨t₀, t₁, k, h⟩ := hκ.neg i (Sign.ne_iff_eq_flip.1 (Ne.symm hs))
     obtain ⟨h₀, h₁⟩ := hκ.shapeGround i t₀ t₁ k h
     unfold kindMain
     rw [h]
@@ -442,14 +518,20 @@ def Matches (E : Configuration Sym) (g : Sym → Term Sym) : Prop :=
   ∃ σ : ℕ → Term Sym, ∀ x : Literal Sym, Item.literal x ∈ Configuration.out E →
     x.arg.subst σ = g x.symbol
 
-/-- **The weight of a slot**, when `hit` sends each leaf with the sign `+` to a slot: the total
-weight of the clauses of `u` with the leaf of the slot whose arguments unify with the targets of
-the slot (`W(S; e)` of the paper, with `S` the leaves sent to the slot and `e` the argument of the
-literal of the slot). -/
+/-- **A clause for a slot**, when `hit` sends each leaf with the sign `+` to a slot: a clause of
+`u` with the leaf of the slot and the leaves that `hit` sends to it, whose arguments unify, all
+together, with the targets of the slot. -/
+def SlotClause (u : Series Sym) (mark : Sym → Term Sym) (n : Sym) (hit : PosLeaf s L → Slot s κ B)
+    (r : Slot s κ B) (E : Configuration Sym) : Prop :=
+  u E ≠ 0 ∧ r.literal.symbol ∈ E.leafSet ∧ (∀ a, hit a = r → a.1 ∈ E.leafSet) ∧
+    Matches E (slotTarget mark n hit r)
+
+/-- **The weight of a slot**: the total weight of the clauses for the slot (`W(S; e)` of the
+paper, with `S` the leaves that `hit` sends to the slot and `e` the argument of the literal of the
+slot). -/
 noncomputable def slotWeight (u : Series Sym) (mark : Sym → Term Sym) (n : Sym)
     (hit : PosLeaf s L → Slot s κ B) (r : Slot s κ B) : ℝ≥0∞ :=
-  ∑' E : {E : Configuration Sym // u E ≠ 0 ∧ r.literal.symbol ∈ E.leafSet ∧
-    Matches E (slotTarget mark n hit r)}, u E
+  ∑' E : {E : Configuration Sym // SlotClause u mark n hit r E}, u E
 
 end Slots
 
@@ -473,20 +555,7 @@ structure SlotHypotheses (s : Sym → Sign) (κ : Sym → LeafKind Sym) (mark : 
   series : ρ = pointAndAux u (kindAux s κ) w.blocks
   tests : ∀ b, τ b = Series.single (∏ i ∈ b.1, kindMain s κ i) 1
 
-omit [DecidableEq Sym] in
-/-- The ends of a link hold literals at one symbol with opposite signs. -/
-theorem linked_literals {ι : Type*} {P : ι → Clause Sym} {A : Sym → Prop}
-    {δ : TranscendentalSyntax.Interaction ι} (hδ : δ.Admissible P A) {o o' : Occurrence}
-    (h : δ.Linked o o') :
-    ∃ x y, δ.literal P o = some x ∧ δ.literal P o' = some y ∧ A x.symbol ∧
-      y.symbol = x.symbol ∧ y.sign = x.sign.flip := by
-  rcases h with h | h
-  · obtain ⟨x, y, hx, hy, hA, hs, hf, -⟩ := hδ.complementary _ h
-    exact ⟨x, y, hx, hy, hA, hf.symm, Sign.ne_iff_eq_flip.1 hs⟩
-  · obtain ⟨y, x, hy, hx, hA, hs, hf, -⟩ := hδ.complementary _ h
-    exact ⟨x, y, hx, hy, hf ▸ hA, hf, Sign.ne_iff_eq_flip.1 (Ne.symm hs)⟩
-
-section Classification
+section Literals
 
 variable {s : Sym → Sign} {κ : Sym → LeafKind Sym} {mark : Sym → Term Sym} {n : Sym}
   {u : Series Sym} {F : Formula Sym} {w : Switching F} {ρ : Series Sym}
@@ -534,7 +603,7 @@ theorem SlotHypotheses.literal_cases (hS : SlotHypotheses s κ mark n u w ρ τ)
     obtain ⟨h₁, h₂⟩ := mainBlock_literal hq
     exact ⟨b, _, hi, rfl, h₂, h₁, hq⟩
 
-end Classification
+end Literals
 
 /-! ## Roles of the instances -/
 
@@ -644,7 +713,7 @@ theorem SlotHypotheses.isPoint_cases (hS : SlotHypotheses s κ mark n u w ρ τ)
       δ.instances[m]? = some (Sum.inl ⟨E, hE⟩) ∧ u E ≠ 0 ∧
       (Configuration.out E)[q]? = some (.literal y) ∧ y.symbol = r.literal.symbol := by
   obtain ⟨m₀, q, hm₀, hlk⟩ := h
-  obtain ⟨x, y, hx, hy, -, hsym, hsign⟩ := linked_literals hδ.admissible hlk
+  obtain ⟨x, y, hx, hy, -, hsym, hsign⟩ := Interaction.literals_of_linked hδ.admissible hlk
   rw [hS.literal_of_isMain hm₀ r.getElem?_literal, Option.some.injEq] at hx
   subst hx
   have hneg := r.sign_literal
@@ -700,7 +769,7 @@ theorem SlotHypotheses.exists_isPoint_of_inl (hS : SlotHypotheses s κ mark n u 
   have hyE := getElem?_of_literal_inl hm hy
   have hhead := hS.liesOn _ hu (Configuration.head_mem_heads (List.mem_of_getElem? hyE))
   obtain ⟨o, ho⟩ := Interaction.exists_linked_of_mem_endpoints (hδ.complete _ _ hy hhead.1)
-  obtain ⟨y', z, hy', hz, -, hzs, hzsign⟩ := linked_literals hδ.admissible ho
+  obtain ⟨y', z, hy', hz, -, hzs, hzsign⟩ := Interaction.literals_of_linked hδ.admissible ho
   rw [hy, Option.some.injEq] at hy'
   subst hy'
   rcases hS.literal_cases hz with ⟨b, i, hi, hl, -, -, hq⟩ | ⟨E', hE', -, -, hzsg, -⟩ |
@@ -729,7 +798,7 @@ theorem SlotHypotheses.exists_isAux_of_inl (hS : SlotHypotheses s κ mark n u w 
   have hx : δ.literal (countProgramme ρ τ).clause ⟨m, 0⟩ = some ⟨(s a).flip, a, .symbol n⟩ :=
     literal_of_inl hm (by rw [out_auxClause]; rfl)
   obtain ⟨o, ho⟩ := Interaction.exists_linked_of_mem_endpoints (hδ.complete _ _ hx hleaf)
-  obtain ⟨x', z, hx', hz, -, hzs, hzsign⟩ := linked_literals hδ.admissible ho
+  obtain ⟨x', z, hx', hz, -, hzs, hzsign⟩ := Interaction.literals_of_linked hδ.admissible ho
   rw [hx, Option.some.injEq] at hx'
   subst hx'
   rcases hS.literal_cases hz with ⟨-, -, -, -, hzsg, -⟩ | ⟨E, hE'', hi, hu, -, -⟩ |
@@ -828,7 +897,7 @@ theorem SlotHypotheses.isAux_inst_eq (hS : SlotHypotheses s κ mark n u w ρ τ)
       δ.Linked ⟨k, 0⟩ ⟨m₁, q⟩ → ∃ y : Literal Sym,
         (Configuration.out E)[q]? = some (.literal y) ∧ y.symbol = a := by
     intro k q hk hk' hl
-    obtain ⟨x, y, hx, hy, -, hys, -⟩ := linked_literals hδ.admissible hl
+    obtain ⟨x, y, hx, hy, -, hys, -⟩ := Interaction.literals_of_linked hδ.admissible hl
     rw [literal_of_inl hk' (by rw [out_auxClause]; rfl), Option.some.injEq] at hx
     subst hx
     exact ⟨y, getElem?_of_literal_inl hm₁ hy, hys⟩
@@ -1019,10 +1088,10 @@ theorem SlotHypotheses.hit_iff (hS : SlotHypotheses s κ mark n u w ρ τ)
     subst hqq
     exact ⟨m₁', q₁', b₁, hmain₁, hlk₁⟩
   · rintro ⟨m', q', b, hmain, hlk⟩
-    obtain ⟨x', y, hx', hy, -, hys, -⟩ := linked_literals hδ.admissible hlk
+    obtain ⟨x', y, hx', hy, -, hys, -⟩ := Interaction.literals_of_linked hδ.admissible hlk
     rw [hx, Option.some.injEq] at hx'
     subst hx'
-    obtain ⟨x₁', y₁, hx₁', hy₁, -, hy₁s, -⟩ := linked_literals hδ.admissible hlk₁
+    obtain ⟨x₁', y₁, hx₁', hy₁, -, hy₁s, -⟩ := Interaction.literals_of_linked hδ.admissible hlk₁
     rw [hx₁, Option.some.injEq] at hx₁'
     subst hx₁'
     have heq := hS.main_eq_of_pos h1 hmain hmain₁ hy hy₁ (by rw [hy₁s, hys, hx₁a])
@@ -1056,11 +1125,6 @@ theorem pos_eq_zero_of_auxClause {a : Sym} {q : ℕ} {it : Item Sym}
   have := (List.getElem?_eq_some_iff.1 h).1
   simp only [List.length_singleton] at this
   omega
-
-theorem sign_eq_pos_of_ne_neg {x : Sign} (h : x ≠ .neg) : x = .pos := by
-  cases x with
-  | pos => rfl
-  | neg => exact absurd rfl h
 
 variable (s κ) in
 /-- **The role and position at the other end of a link**, from the role and position `q` of one
@@ -1099,7 +1163,7 @@ theorem SlotHypotheses.rolePartner_of_linked (hS : SlotHypotheses s κ mark n u 
     (hy : δ.literal (countProgramme ρ τ).clause o = some y) :
     RolePartner s κ hit x o.pos x' o'.pos y.symbol := by
   have hr := hS.roleAssignment hδ h1
-  obtain ⟨y₁, y', hy₁, hy', hleaf, hsym, hsign⟩ := linked_literals hδ.admissible hlk
+  obtain ⟨y₁, y', hy₁, hy', hleaf, hsym, hsign⟩ := Interaction.literals_of_linked hδ.admissible hlk
   rw [hy, Option.some.injEq] at hy₁
   subst hy₁
   have hleaf' : y.symbol ∈ F.leaves := Finset.mem_coe.1 hleaf
@@ -1112,7 +1176,7 @@ theorem SlotHypotheses.rolePartner_of_linked (hS : SlotHypotheses s κ mark n u 
       have hp : HasRole s κ n δ o'.inst (.point ⟨(b, o.pos), ⟨y, hq, hs⟩⟩) :=
         ⟨o.inst, o'.pos, hx, hlk⟩
       exact hr.unique _ _ _ hx' hp
-    · have hpos := sign_eq_pos_of_ne_neg hs
+    · have hpos : s y.symbol = .pos := Sign.ne_iff_eq_flip.1 (Ne.symm hs)
       refine Or.inr ⟨⟨hleaf', hpos⟩, ?_⟩
       rcases hS.literal_cases hy' with ⟨-, -, -, -, hy'sg, -⟩ | ⟨E, hE, hi, hu, -, -⟩ |
           ⟨-, -, -, hy'eq, -⟩
@@ -1156,7 +1220,7 @@ theorem SlotHypotheses.rolePartner_of_linked (hS : SlotHypotheses s κ mark n u 
       have he := Interaction.Linked.eq_of_linked hδ.admissible.disjoint hlk hlk₀'
       subst he
       exact Or.inl ⟨hs, hr.unique _ _ _ hx' hm₀, rfl⟩
-    · have hpos := sign_eq_pos_of_ne_neg hs
+    · have hpos : s y.symbol = .pos := Sign.ne_iff_eq_flip.1 (Ne.symm hs)
       by_cases hhit : ∃ h, hit ⟨y.symbol, h⟩ = r
       · obtain ⟨h, hh⟩ := hhit
         refine Or.inr (Or.inl ⟨h, hh, ?_⟩)
@@ -1198,7 +1262,7 @@ theorem SlotHypotheses.roleLink_of_linked (hS : SlotHypotheses s κ mark n u w �
     {o o' : Occurrence} (hlk : δ.Linked o o') {x x' : SlotRole w.blocks (Slot s κ w.blocks) Sym}
     (hx : HasRole s κ n δ o.inst x) (hx' : HasRole s κ n δ o'.inst x') :
     RoleLink s κ n hit clause (x, o.pos) (x', o'.pos) := by
-  obtain ⟨y, y', hy, hy', -, hsym, -⟩ := linked_literals hδ.admissible hlk
+  obtain ⟨y, y', hy, hy', -, hsym, -⟩ := Interaction.literals_of_linked hδ.admissible hlk
   exact ⟨y, y', hS.getElem?_roleClause hδ h1 hD hx hy, hS.getElem?_roleClause hδ h1 hD hx' hy',
     hsym, hS.rolePartner_of_linked hδ h1 hD hlk hx hx' hy⟩
 
@@ -1289,7 +1353,7 @@ theorem SlotHypotheses.exists_isAux_iff (hS : SlotHypotheses s κ mark n u w ρ 
     obtain ⟨hE₁, hi₁⟩ := hD.getElem?_of_isPoint hδ h1 hp₁
     have hx : δ.literal (countProgramme ρ τ).clause ⟨m, 0⟩ = some ⟨(s a).flip, a, .symbol n⟩ :=
       literal_of_inl hm (by rw [out_auxClause]; rfl)
-    obtain ⟨x, y, hx', hy, -, hys, -⟩ := linked_literals hδ.admissible hlk₁
+    obtain ⟨x, y, hx', hy, -, hys, -⟩ := Interaction.literals_of_linked hδ.admissible hlk₁
     rw [hx, Option.some.injEq] at hx'
     subst hx'
     have hyq := getElem?_of_literal_inl hi₁ hy
@@ -1318,7 +1382,7 @@ theorem SlotHypotheses.exists_isAux_iff (hS : SlotHypotheses s κ mark n u w ρ 
     have hyq := getElem?_of_literal_inl hi₁ hy
     have hhead := hS.liesOn _ (hiE ▸ hu) (Configuration.head_mem_heads (List.mem_of_getElem? hyq))
     obtain ⟨o, ho⟩ := Interaction.exists_linked_of_mem_endpoints (hδ.complete _ _ hy hhead.1)
-    obtain ⟨y', z, hy', hz, -, hzs, hzsign⟩ := linked_literals hδ.admissible ho
+    obtain ⟨y', z, hy', hz, -, hzs, hzsign⟩ := Interaction.literals_of_linked hδ.admissible ho
     rw [hy, Option.some.injEq] at hy'
     subst hy'
     subst hya
@@ -1335,26 +1399,6 @@ theorem SlotHypotheses.exists_isAux_iff (hS : SlotHypotheses s κ mark n u w ρ 
       have haux : IsAux s n δ o.inst r.1.1 r.1.2 z.symbol :=
         ⟨⟨hE', hi'⟩, m₁, q, hp₁, by rw [← ho']; exact ho.symm⟩
       exact ⟨o.inst, hzs ▸ haux⟩
-
-omit [DecidableEq Sym] in
-/-- **A solution sends the argument at one end of a link to the ground argument at the other.** -/
-theorem subst_rename_eq_of_linked {ι : Type*} {P : ι → Clause Sym}
-    {γ : TranscendentalSyntax.Interaction ι} {σ : ℕ → Term Sym}
-    (hσ : FiniteUnification.Solves (γ.equations P) σ) {o o' : Occurrence} (hlk : γ.Linked o o')
-    {x y : Literal Sym} (hx : γ.literal P o = some x) (hy : γ.literal P o' = some y)
-    (hg : ∀ θ : ℕ → Term Sym, y.arg.subst θ = y.arg) :
-    (x.arg.rename (slot o.inst)).subst σ = y.arg := by
-  have hargx : γ.argument P o = some (x.arg.rename (slot o.inst)) :=
-    Interaction.argument_eq_some.2 ⟨x, hx, rfl⟩
-  have hargy : γ.argument P o' = some (y.arg.rename (slot o'.inst)) :=
-    Interaction.argument_eq_some.2 ⟨y, hy, rfl⟩
-  have hground : (y.arg.rename (slot o'.inst)).subst σ = y.arg := by
-    rw [Term.rename, hg, hg]
-  rcases hlk with hl | hl
-  · rw [hσ _ (Interaction.mem_equations_of_mem_links hl hargx hargy)]
-    exact hground
-  · rw [← hσ _ (Interaction.mem_equations_of_mem_links hl hargy hargx)]
-    exact hground
 
 /-- The clauses of the data are clauses of `u`. -/
 theorem SlotHypotheses.u_clause_ne_zero (hS : SlotHypotheses s κ mark n u w ρ τ)
@@ -1449,7 +1493,7 @@ theorem SlotHypotheses.exists_isSlotData (hS : SlotHypotheses s κ mark n u w ρ
       rw [hya]
       exact Finset.mem_coe.2 a.2.1
     obtain ⟨o, ho⟩ := Interaction.exists_linked_of_mem_endpoints (hδ.complete _ _ hy hreq)
-    obtain ⟨y', z, hy', hz, -, hzs, hzsign⟩ := linked_literals hδ.admissible ho
+    obtain ⟨y', z, hy', hz, -, hzs, hzsign⟩ := Interaction.literals_of_linked hδ.admissible ho
     rw [hy, Option.some.injEq] at hy'
     subst hy'
     rcases hS.literal_cases hz with ⟨-, -, -, -, hz2, -, -⟩ | ⟨E, hE, hi, hu, -, -⟩ |
@@ -1484,7 +1528,7 @@ theorem SlotHypotheses.matches_of_isSlotData (hS : SlotHypotheses s κ mark n u 
     (Configuration.head_mem_heads (List.mem_of_getElem? hq))
   obtain ⟨o', hlk⟩ := Interaction.exists_linked_of_mem_endpoints
     (hδ.complete _ _ hlit hhead.1)
-  obtain ⟨x₁, z, hx₁, hz, -, hzs, -⟩ := linked_literals hδ.admissible hlk
+  obtain ⟨x₁, z, hx₁, hz, -, hzs, -⟩ := Interaction.literals_of_linked hδ.admissible hlk
   rw [hlit, Option.some.injEq] at hx₁
   subst hx₁
   obtain ⟨x', hx'⟩ := hr.exists_role o'.inst (Interaction.inst_lt_of_literal_eq_some hz)
@@ -1492,7 +1536,7 @@ theorem SlotHypotheses.matches_of_isSlotData (hS : SlotHypotheses s κ mark n u 
   have key : ∀ t : Term Sym, (∀ θ : ℕ → Term Sym, z.arg.subst θ = z.arg) → z.arg = t →
       x.arg.subst (fun v => σ (slot m v)) = t := fun t hg ht => by
     rw [← ht, ← Term.subst_rename]
-    exact subst_rename_eq_of_linked hσ hlk hlit hz hg
+    exact Interaction.subst_rename_eq_of_linked hσ hlk hlit hz hg
   rcases hpart with ⟨-, rfl, hpos⟩ | ⟨h, hh, b, rfl, -⟩ | ⟨hh, hs, rfl⟩
   · have hz' := hS.getElem?_of_literal_isMain hx' hz
     rw [hpos] at hz'
@@ -1514,7 +1558,264 @@ theorem SlotHypotheses.matches_of_isSlotData (hS : SlotHypotheses s κ mark n u 
     rw [slotTarget_of_ne hmem (hh hmem)]
     exact key _ (fun _ => rfl) rfl
 
+/-- The leaf of a slot is a leaf of the clause at it. -/
+theorem SlotHypotheses.mem_leafSet_clause (hS : SlotHypotheses s κ mark n u w ρ τ)
+    (hδ : δ.Accepted (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed)
+    (hD : IsSlotData δ hit clause) (r : Slot s κ w.blocks) :
+    r.literal.symbol ∈ (clause r).leafSet := by
+  obtain ⟨m, hE, hm, hi⟩ := hD.clause_spec r
+  obtain ⟨-, q, E, hE', y, -, -, hiE, -, hq, hy⟩ := hS.isPoint_cases hδ hm
+  rw [hi, Option.some.injEq, Sum.inl.injEq, Subtype.mk.injEq] at hiE
+  subst hiE
+  show 0 < (clause r).literalCount r.literal.symbol
+  rw [Configuration.literalCount_eq_countAt_out]
+  exact countAt_pos_of_getElem? hq hy
+
+/-- The leaves that the data send to a slot are leaves of the clause at it. -/
+theorem IsSlotData.mem_leafSet_of_hit (hD : IsSlotData δ hit clause)
+    (hδ : δ.Accepted (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed)
+    (h1 : ∀ b, labelCount (countLabel ρ τ) b δ = 1) {a : PosLeaf s F.leaves}
+    {r : Slot s κ w.blocks} (h : hit a = r) : a.1 ∈ (clause r).leafSet := by
+  obtain ⟨m, q, -, -, x, -, hp, -, hx, hxa, -⟩ := hD.hit_spec a
+  rw [h] at hp
+  obtain ⟨hE, hi⟩ := hD.getElem?_of_isPoint hδ h1 hp
+  show 0 < (clause r).literalCount a.1
+  rw [Configuration.literalCount_eq_countAt_out]
+  exact countAt_pos_of_getElem? (getElem?_of_literal_inl hi hx) hxa
+
+/-! ## The weight of an interaction -/
+
+variable (u) in
+/-- **The weight of a role**: `u` of the clause at a slot, `1` for a main or auxiliary clause. -/
+def roleWeight (clause : Slot s κ w.blocks → Configuration Sym) :
+    SlotRole w.blocks (Slot s κ w.blocks) Sym → ℝ≥0∞
+  | .main _ => 1
+  | .point r => u (clause r)
+  | .aux _ _ => 1
+
+/-- **The weight of an instance is that of its role.** -/
+theorem SlotHypotheses.weight_eq_roleWeight (hS : SlotHypotheses s κ mark n u w ρ τ)
+    (hδ : δ.Accepted (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed)
+    (h1 : ∀ b, labelCount (countLabel ρ τ) b δ = 1) (hD : IsSlotData δ hit clause) {m : ℕ}
+    {i : CountIndex ρ τ} (hi : δ.instances[m]? = some i)
+    {x : SlotRole w.blocks (Slot s κ w.blocks) Sym} (hm : HasRole s κ n δ m x) :
+    (countProgramme ρ τ).weight i = roleWeight u clause x := by
+  cases x with
+  | main b =>
+    obtain ⟨hE, hi'⟩ := hS.getElem?_of_isMain hm
+    rw [hi', Option.some.injEq] at hi
+    subst hi
+    show τ b (∏ i ∈ b.1, kindMain s κ i) = 1
+    rw [hS.tests b]
+    exact Series.single_apply_self _ _
+  | point r =>
+    obtain ⟨hE, hi'⟩ := hD.getElem?_of_isPoint hδ h1 hm
+    rw [hi', Option.some.injEq] at hi
+    subst hi
+    show ρ (clause r) = u (clause r)
+    rw [hS.series]
+    exact pointAndAux_apply_of_ne_zero hS.liesOn _ (hS.u_clause_ne_zero hδ hD r)
+  | aux r a =>
+    obtain ⟨⟨hE, hi'⟩, -⟩ := hm
+    rw [hi', Option.some.injEq] at hi
+    subst hi
+    show ρ (auxClause s n a) = 1
+    have hE' := hE
+    rw [hS.series] at hE'
+    obtain ⟨hs, b, hb, hab⟩ := hS.kind.mem_blocks_of_auxClause hS.liesOn hE'
+    rw [hS.series]
+    exact hS.kind.pointAndAux_auxClause hS.distinct w hS.liesOn
+      ((w.wellFormed hS.distinct).subset b hb hab) hs
+
+/-- **The weight of an interaction is the product of the weights of the clauses at the slots**:
+the main and auxiliary clauses have the weight `1`, and there is one instance at each slot. -/
+theorem SlotHypotheses.interactionWeight_eq (hS : SlotHypotheses s κ mark n u w ρ τ)
+    (hδ : δ.Accepted (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed)
+    (h1 : ∀ b, labelCount (countLabel ρ τ) b δ = 1) (hD : IsSlotData δ hit clause) :
+    interactionWeight (countProgramme ρ τ).weight δ = ∏ r, u (clause r) := by
+  classical
+  have hr := hS.roleAssignment hδ h1
+  choose role hrole using fun i : Fin δ.instances.length => hr.exists_role i i.2
+  have hw : ∀ i : Fin δ.instances.length,
+      (countProgramme ρ τ).weight δ.instances[i.1] = roleWeight u clause (role i) := fun i =>
+    hS.weight_eq_roleWeight hδ h1 hD (List.getElem?_eq_getElem i.2) (hrole i)
+  choose pt hpt' using hS.exists_isPoint hδ h1
+  have hpt : ∀ r, HasRole s κ n δ (pt r) (.point r) := hpt'
+  have hlt : ∀ r, pt r < δ.instances.length := fun r => hr.lt _ _ (hpt r)
+  have hsub : ∏ i, roleWeight u clause (role i) =
+      ∏ i ∈ Finset.univ.filter (fun i => ∃ r, role i = .point r), roleWeight u clause (role i) := by
+    refine (Finset.prod_subset (Finset.filter_subset _ _) fun i _ hi => ?_).symm
+    cases h : role i with
+    | main b => rfl
+    | point r => exact absurd (Finset.mem_filter.2 ⟨Finset.mem_univ _, r, h⟩) hi
+    | aux r a => rfl
+  have hbij : ∏ r, u (clause r) =
+      ∏ i ∈ Finset.univ.filter (fun i => ∃ r, role i = .point r), roleWeight u clause (role i) := by
+    refine Finset.prod_bij (fun r _ => ⟨pt r, hlt r⟩) (fun r _ => ?_) (fun r₁ _ r₂ _ h => ?_)
+      (fun i hi => ?_) (fun r _ => ?_)
+    · exact Finset.mem_filter.2 ⟨Finset.mem_univ _, r, hr.unique _ _ _ (hrole _) (hpt r)⟩
+    · have h' : pt r₁ = pt r₂ := congrArg Fin.val h
+      have h₂ := hpt r₂
+      rw [← h'] at h₂
+      exact SlotRole.point.inj (hr.unique _ _ _ (hpt r₁) h₂)
+    · obtain ⟨-, r, hri⟩ := Finset.mem_filter.1 hi
+      have hri' : HasRole s κ n δ i (.point r) := hri ▸ hrole i
+      exact ⟨r, Finset.mem_univ _, Fin.ext (hr.injective _ _ _ (hpt r) hri')⟩
+    · show u (clause r) = roleWeight u clause (role ⟨pt r, hlt r⟩)
+      rw [hr.unique _ _ _ (hrole _) (hpt r)]
+      rfl
+  rw [interactionWeight, ← Fin.prod_univ_fun_getElem, Finset.prod_congr rfl fun i _ => hw i, hsub,
+    ← hbij]
+
+/-- **The groupoid weight of an accepted interaction with one instance of each main clause** is
+the product of the weights of the clauses at the slots: a tree has only the identity as
+automorphism. -/
+theorem SlotHypotheses.groupoidWeight_eq (hS : SlotHypotheses s κ mark n u w ρ τ)
+    (hδ : δ.Accepted (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed)
+    (h1 : ∀ b, labelCount (countLabel ρ τ) b δ = 1) (ht : δ.IsTree)
+    (hD : IsSlotData δ hit clause) :
+    groupoidWeight (countProgramme ρ τ).weight δ = ∏ r, u (clause r) := by
+  rw [groupoidWeight, InstanceIso.autCard_eq_one_of_isTree hδ.admissible ht, Nat.cast_one,
+    div_one, hS.interactionWeight_eq hδ h1 hD]
+
 end Data
+
+/-! ## The classification -/
+
+section Classification
+
+variable {s : Sym → Sign} {κ : Sym → LeafKind Sym} {mark : Sym → Term Sym} {n : Sym}
+  {u : Series Sym} {F : Formula Sym} {w : Switching F} {ρ : Series Sym}
+  {τ : w.blocks → Series Sym}
+
+variable (s κ mark n u w) in
+/-- **The valid data**: a map `hit` from the leaves with the sign `+` to the slots and, at each
+slot `r`, a clause of `u` with the leaf of `r` whose arguments match the targets of `r`. -/
+abbrev SlotData : Type u :=
+  Σ hit : PosLeaf s F.leaves → Slot s κ w.blocks, ∀ r : Slot s κ w.blocks,
+    {E : Configuration Sym // SlotClause u mark n hit r E}
+
+/-- The weight of valid data: the product of the weights of its clauses. -/
+noncomputable def SlotData.weight (x : SlotData s κ mark n u w) : ℝ≥0∞ := ∏ r, u (x.2 r).1
+
+/-- **The total weight of the valid data** is the sum over the maps `hit` of the products of the
+slot weights. -/
+theorem tsum_slotData_weight :
+    ∑' x : SlotData s κ mark n u w, x.weight =
+      ∑' hit : PosLeaf s F.leaves → Slot s κ w.blocks, ∏ r, slotWeight u mark n hit r := by
+  rw [tsum_sigma']
+  refine tsum_congr fun hit => ?_
+  have h := tsum_pi_prod (P := Slot s κ w.blocks)
+    fun r (E : {E : Configuration Sym // SlotClause u mark n hit r E}) => u E.1
+  exact h
+
+/-- **The classes of accepted interactions with a main clause embed into the valid data, with
+their weights**: each class has data, its weight is the product of the weights of the clauses
+of its data, and classes with the same data are equal. -/
+theorem SlotHypotheses.exists_injective_slotData (hS : SlotHypotheses s κ mark n u w ρ τ)
+    (hmain : ∀ δ : TranscendentalSyntax.Interaction (CountIndex ρ τ),
+      δ.Accepted (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed →
+      (∃ j, labelCount (countLabel ρ τ) j δ ≠ 0) →
+      (∀ j, labelCount (countLabel ρ τ) j δ = 1) ∧ δ.IsTree) :
+    ∃ Φ : {c : Execution (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed //
+        ∃ j, labelCount (countLabel ρ τ) j
+          (Execution.rep (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed c) ≠ 0} →
+        SlotData s κ mark n u w, Function.Injective Φ ∧
+      ∀ c, (countProgramme ρ τ).classWeight ↑F.leaves c.1 = (Φ c).weight := by
+  have hex : ∀ c : {c : Execution (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed //
+      ∃ j, labelCount (countLabel ρ τ) j
+        (Execution.rep (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed c) ≠ 0},
+      ∃ (hit : PosLeaf s F.leaves → Slot s κ w.blocks)
+        (clause : Slot s κ w.blocks → Configuration Sym),
+        IsSlotData (Execution.rep (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed
+          c.1) hit clause := fun c =>
+    hS.exists_isSlotData (Execution.rep_accepted _ _ _ c.1)
+      (hmain _ (Execution.rep_accepted _ _ _ c.1) c.2).1
+  choose hit clause hD using hex
+  refine ⟨fun c => ⟨hit c, fun r => ⟨clause c r,
+    hS.u_clause_ne_zero (Execution.rep_accepted _ _ _ c.1) (hD c) r,
+    hS.mem_leafSet_clause (Execution.rep_accepted _ _ _ c.1) (hD c) r,
+    fun a ha => (hD c).mem_leafSet_of_hit (Execution.rep_accepted _ _ _ c.1)
+      (hmain _ (Execution.rep_accepted _ _ _ c.1) c.2).1 ha,
+    hS.matches_of_isSlotData (Execution.rep_accepted _ _ _ c.1)
+      (hmain _ (Execution.rep_accepted _ _ _ c.1) c.2).1 (hD c) r⟩⟩, fun c c' e => ?_,
+    fun c => hS.groupoidWeight_eq (Execution.rep_accepted _ _ _ c.1)
+      (hmain _ (Execution.rep_accepted _ _ _ c.1) c.2).1
+      (hmain _ (Execution.rep_accepted _ _ _ c.1) c.2).2 (hD c)⟩
+  have hh : hit c = hit c' := congrArg Sigma.fst e
+  have hc : clause c = clause c' :=
+    congrArg (fun x : SlotData s κ mark n u w => fun r => (x.2 r).1) e
+  have hD' := hD c'
+  rw [← hh, ← hc] at hD'
+  have hiso := hS.isomorphic_of_isSlotData (Execution.rep_accepted _ _ _ c.1)
+    (Execution.rep_accepted _ _ _ c'.1) (hmain _ (Execution.rep_accepted _ _ _ c.1) c.2).1
+    (hmain _ (Execution.rep_accepted _ _ _ c'.1) c'.2).1 (hD c) hD'
+  apply Subtype.ext
+  rw [← Execution.mk_out _ _ _ c.1, ← Execution.mk_out _ _ _ c'.1]
+  exact Quotient.sound hiso
+
+/-- **Step (f) of the proof of the theorem "Tight types at F_rec"** (LOG-154), the
+classification: when the accepted interactions with a main clause have one instance of each
+main clause and are trees, with class weights adding up to `1` (step (a)), then
+`1 ≤ Σ_hit ∏_r W(hit⁻¹(r); e_r)`, the sum over the maps `hit` from the leaves with the sign `+`
+to the slots of the products of the slot weights. -/
+theorem SlotHypotheses.one_le_tsum_slotWeight (hS : SlotHypotheses s κ mark n u w ρ τ)
+    (hmain : ∀ δ : TranscendentalSyntax.Interaction (CountIndex ρ τ),
+      δ.Accepted (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed →
+      (∃ j, labelCount (countLabel ρ τ) j δ ≠ 0) →
+      (∀ j, labelCount (countLabel ρ τ) j δ = 1) ∧ δ.IsTree)
+    (hsum : ∑' c : {c : Execution (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed //
+        ∃ j, labelCount (countLabel ρ τ) j
+          (Execution.rep (countProgramme ρ τ).clause (· ∈ (↑F.leaves : Set Sym)) .closed c) ≠ 0},
+        (countProgramme ρ τ).classWeight ↑F.leaves c = 1) :
+    1 ≤ ∑' hit : PosLeaf s F.leaves → Slot s κ w.blocks, ∏ r, slotWeight u mark n hit r := by
+  obtain ⟨Φ, hinj, hΦ⟩ := hS.exists_injective_slotData hmain
+  rw [← tsum_slotData_weight, ← hsum, tsum_congr hΦ]
+  exact tsum_comp_le_tsum_of_injective hinj _
+
+end Classification
+
+/-! ## Step (f) at the record focus -/
+
+section RecordFocus
+
+variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
+
+/-- **Step (f), the classification, at the record focus**: for a point `u` of the type of `F` in
+the interpretation `A_#^d`, with the marks `d`, terms without variables different from
+`c_0 = n`, whose clauses have one literal at each of their leaves (step (b)) and, when they have
+leaves, exactly one leaf with the sign `-` (step (e)), and for any counts `k` of the shapes at
+the leaves with the sign `-` and any switching `w`: `1 ≤ Σ_hit ∏_r W(hit⁻¹(r); e_r)`. -/
+theorem one_le_tsum_slotWeight_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
+    {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
+    (k : Sym → ℕ) {u : Series Sym}
+    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
+      (shapeInterpretation m o (fun _ => .pos)
+        fun α => Set.range (markShape (d α) (.symbol n)))))
+    (hlies : u.LiesOn (signedOn s ↑F.leaves))
+    (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
+    (hneg : ∀ E, u E ≠ 0 → E.leafSet.Nonempty → ∃ a ∈ E.leafSet, s a = .neg ∧
+      ∀ b ∈ E.leafSet, s b = .neg → b = a)
+    (w : Switching F) :
+    1 ≤ ∑' hit : PosLeaf s F.leaves → Slot s (countKind s d atom n k) w.blocks,
+      ∏ r, slotWeight u (fun a => d (atom a)) n hit r := by
+  obtain ⟨hκ, -, -⟩ := countKind_facts (F := F) (atom := atom) s hd k
+  have hpts := points_countKind (o := o) s hd k hu
+  obtain ⟨K₀, -, -, hmain, -, hsum, -⟩ := recordsCount_blockTests hn s w hF hκ hpts
+  have hS : SlotHypotheses s (countKind s d atom n k) (fun a => d (atom a)) n u w
+      (pointAndAux u (kindAux s (countKind s d atom n k)) w.blocks)
+      (fun j : w.blocks => mainClause (kindMain s (countKind s d atom n k)) j.1) :=
+    { kind := isMarkKind_countKind s (fun α => (hd α).1) atom n k
+      ground := fun a θ => Term.subst_of_vars_eq_nil (hd _).1 θ
+      distinct := hF
+      liesOn := hlies
+      one := hone
+      negative := hneg
+      series := rfl
+      tests := fun _ => rfl }
+  exact hS.one_le_tsum_slotWeight (fun δ hδ hj => ⟨(hmain δ hδ hj).2.1, (hmain δ hδ hj).2.2⟩) hsum
+
+end RecordFocus
 
 end AtOne
 

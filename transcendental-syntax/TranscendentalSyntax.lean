@@ -9,6 +9,7 @@ import TranscendentalSyntax.Interactions.FreshEnds
 import TranscendentalSyntax.Interactions.Interaction
 import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Isomorphism
+import TranscendentalSyntax.Interactions.LinkEnds
 import TranscendentalSyntax.Interactions.Literals
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Interactions.Renaming

@@ -19,9 +19,8 @@ leaf parts of the paper.
 * **The two facts at a leaf** (`leafPart_generated`, `leafPart_generated_single`,
   `leafPart_generated_mark`, `leafPart_generated_count`, `leafPart_polar`): (L2) at a generated
   leaf is a capping (`leaf_generator_signed`, `leaf_generator_mark`), and (L1) follows from it;
-  at a polar leaf,
-  (L1) holds as the block test of the leaf is a generator of its tests, and (L2) is part (3) of
-  the lemma "Records count instances" (LOG-152), `leaf_polar_shape`.
+  at a polar leaf, (L1) holds as the block test of the leaf is a generator of its tests, and (L2)
+  is part (3) of the lemma "Records count instances" (LOG-152), `leaf_polar_shape`.
 * **The lemma** (`LeafKind`, `leafPart_kind`, `recordedBlockTests_mem_tests` for part (1),
   `recordedBlockTests_execution_mem` for part (2)): each leaf has a kind, generated or polar, for
   `A_t` or `A^t` (`LeafKind.single`, `LeafKind.polarSingle`) or for `A_#`, `A^#` or `A_#^d`

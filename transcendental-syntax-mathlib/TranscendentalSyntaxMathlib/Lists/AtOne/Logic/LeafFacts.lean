@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Interactions.LinkEnds
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShapeTests
 
 /-!
@@ -31,19 +32,18 @@ relabelling of a leaf: the leaf is the symbol `a`.
   `leaf_generator_mark`, `leaf_test_generator_mark`): the leaf part `[a^{s.flip}(t₀)]` and the
   auxiliary clause `[a^{s.flip}(t₁)]` against the generator `Q M + rec(M)`, where `Q` has the
   argument `t₀` at its first literal and `t₁` at its `n - 1` others, for different terms `t₀` and
-  `t₁` without variables (`rename_subst_of_vars_eq_nil`). The only solvable choice of caps puts
-  the leaf part at the literal with `t₀` and the auxiliary clause at the `n - 1` literals with
-  `t₁`. `A_#` and `A^#` have the constants `t₀ = c₀` and `t₁ = c₁` (`countShape`,
-  `execution_count_caps`, `leaf_generator_count`, `leaf_test_generator_count`), and `A_#^d` has
-  `t₀ = d` and `t₁ = c₀`.
+  `t₁` without variables. The only solvable choice of caps puts the leaf part at the literal with
+  `t₀` and the auxiliary clause at the `n - 1` literals with `t₁`. `A_#` and `A^#` have the
+  constants `t₀ = c₀` and `t₁ = c₁` (`countShape`, `execution_count_caps`,
+  `leaf_generator_count`, `leaf_test_generator_count`), and `A_#^d` has `t₀ = d` and `t₁ = c₀`.
 * **Polar leaves** (`leaf_polar_shape`, `leaf_polar_single`, `leaf_polar_count`): (L2) is part (3)
   of the lemma "Records count instances" (`atomTest_formula`), for every shape and either sign.
   (L1) at a polar leaf holds because `Q M + rec(M)` is a generator of the tests of the leaf; it is
   not stated here.
 
 Core declarations used: `Interaction.solvable_iff_unifier`, `Interaction.unifier_principal`,
-`Sign.flip`, `Sign.flip_flip`, `Term.rename`, `Term.mem_vars_subst`, `Term.subst_rename`,
-`Term.subst_congr`, `Term.subst_id`, `slot_inj`. Package
+`Sign.flip`, `Sign.flip_flip`, `Term.rename`, `Term.mem_vars_subst`,
+`Term.rename_subst_of_vars_eq_nil`, `slot_inj`. Package
 declarations used: `Series.execution_add_caps_of_presents`, `capping`, `cappedClause`,
 `capLiteral`, `solvable_capping_iff`, `mem_capping_equations`, `Programme.series_of_unique`
 (from `Cappings`); `mk_resolvent_capping_of_apart`, `mk_resolvent_capping_of_caps_apart`,
@@ -255,13 +255,6 @@ omit [DecidableEq Sym] in
 theorem rename_subst_symbol (c : Sym) (f : ℕ → ℕ) (μ : ℕ → Term Sym) :
     ((Term.symbol c).rename f).subst μ = .symbol c := rfl
 
-omit [DecidableEq Sym] in
-/-- A term without variables is fixed by renamings and substitutions. -/
-theorem rename_subst_of_vars_eq_nil {t : Term Sym} (ht : t.vars = []) (f : ℕ → ℕ)
-    (μ : ℕ → Term Sym) : (t.rename f).subst μ = t := by
-  rw [Term.subst_rename]
-  exact (Term.subst_congr fun x hx => by simp [ht] at hx).trans (Term.subst_id t)
-
 /-- **The caps of a shape with two ground arguments**: the clause `[a^s(t₀), a^s(t₁), …] Ml`
 against the leaf part `a^{s.flip}(t₀) El` and the auxiliary clause `[a^{s.flip}(t₁)]`, for
 different terms `t₀` and `t₁` without variables, gives `El·Ml` with the weight `1`. The only
@@ -317,7 +310,8 @@ theorem execution_mark_caps (s : Sign) {t₀ t₁ : Term Sym} (h₀ : t₀.vars 
   have hs : (capping L PUnit.unit κ₀).Solvable (cappedClause A sgn L B c C) := by
     refine (solvable_capping_iff PUnit.unit κ₀).2 ⟨Term.var, fun j hj => ?_⟩
     rw [hL j hj, hcκ₀ ⟨j, hj⟩]
-    by_cases h : j = 0 <;> simp [h, rename_subst_of_vars_eq_nil h₀, rename_subst_of_vars_eq_nil h₁]
+    by_cases h : j = 0 <;>
+      simp [h, Term.rename_subst_of_vars_eq_nil h₀, Term.rename_subst_of_vars_eq_nil h₁]
   have huniq : ∀ κ : Fin (L PUnit.unit).length → PUnit.{u + 1} ⊕ PUnit.{u + 1},
       (capping L PUnit.unit κ).Solvable (cappedClause A sgn L B c C) → κ = κ₀ := by
     intro κ hκ
@@ -327,17 +321,17 @@ theorem execution_mark_caps (s : Sign) {t₀ t₁ : Term Sym} (h₀ : t₀.vars 
     simp only [Fin.eta] at hj
     rw [hL j j.2] at hj
     by_cases h : (j : ℕ) = 0
-    · simp only [h, ↓reduceIte, rename_subst_of_vars_eq_nil h₀] at hj
+    · simp only [h, ↓reduceIte, Term.rename_subst_of_vars_eq_nil h₀] at hj
       simp only [κ₀, h, ↓reduceIte]
       rcases hκj : κ j with ⟨⟩ | ⟨⟩
       · rfl
       · rw [hκj] at hj
-        simp [c, rename_subst_of_vars_eq_nil h₁, ht] at hj
-    · simp only [h, ↓reduceIte, rename_subst_of_vars_eq_nil h₁] at hj
+        simp [c, Term.rename_subst_of_vars_eq_nil h₁, ht] at hj
+    · simp only [h, ↓reduceIte, Term.rename_subst_of_vars_eq_nil h₁] at hj
       simp only [κ₀, h, ↓reduceIte]
       rcases hκj : κ j with ⟨⟩ | ⟨⟩
       · rw [hκj] at hj
-        simp [c, rename_subst_of_vars_eq_nil h₀, Ne.symm ht] at hj
+        simp [c, Term.rename_subst_of_vars_eq_nil h₀, Ne.symm ht] at hj
       · rfl
   have hres : Configuration.mk ((capping L PUnit.unit κ₀).resolvent
       (cappedClause A sgn L B c C)) = Configuration.mk El * Configuration.mk Ml := by
