@@ -33,7 +33,9 @@ that. This module shows that (C1) cannot be dropped: (C2), (C4), (U) and (R) do 
   `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)`, fails for some parameter vectors `τ` and `τ'`.
 
 With one symbol the operators `D_{{f}}` always commute (`paramFlow_paramFlow_of_subsingleton`), so a
-system that fails (C1) needs two symbols to break part (1).
+system that fails (C1) needs two symbols to break part (1). The bonded system is such a system: it
+has one symbol and fails (C1) (`bondedSystem_axioms`), and part (1) holds in it
+(`bondedSystem_paramFlow_paramFlow`).
 
 The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem_pairSupport`,
 `IsPair`, `IsMatching`, `IsMatchingOf`, `isMatching_empty`, `isMatching_singleton`,
@@ -46,8 +48,9 @@ The package declarations used are `LinearContractionSystem`, `pairSupport`, `mem
 `classContraction_toClassAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`); `paramFlow`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`);
-`paramFlow_paramFlow_iff` (`TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean`);
-`isMatching_smul_iff` and `VanishesOffMatchings`
+`paramFlow_paramFlow_iff` and `paramFlow_paramFlow_of_subsingleton`
+(`TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean`);
+`isMatching_smul_iff`, `VanishesOffMatchings`, `bondedSystem` and `bondedSystem_natural`
 (`TranscendentalSyntaxMathlib/ContractionSystems/BondedSets.lean`); `typesKept_of_local`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Witnesses.lean`); `SignedType`,
 `SignedType.Compl`, `SignedType.compl_symm`, `SignedType.compl_plus_minus`, `SignedType.sym`,
@@ -660,5 +663,24 @@ theorem mergingSystem_axioms (hab : a ≠ b) {p q p' q' : Pos} (h01 : p ≠ q) (
     mergingSystem_not_local hab h01 h02 h12, mergingSystem_not_commute hab h01 h02 h03 h12 h13 h23⟩
 
 end Failures
+
+/-! ## With one symbol, (C1) is not needed -/
+
+section OneSymbol
+
+variable {k : Type*} [Field k] {Pos : Type*} [DecidableEq Pos]
+
+/-- **With one symbol, Theorem 4.12(1) holds without (C1)** (Paper II (Algebra) at main 1bc4e5e9,
+ALG-038): the bonded system, whose one symbol is that of `Unit`, satisfies (C2), (C3), (C4), (U)
+and (R) but not (C1) (`bondedSystem_axioms`), and in it `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)` for all
+parameter vectors `τ` and `τ'` with values in the field, with infinitely many positions and in
+characteristic `0`. -/
+theorem bondedSystem_paramFlow_paramFlow [Infinite Pos] [CharZero k] (τ τ' : Unit → k)
+    {S : PowerSeries (bondedSystem k Pos).ClassAlgebra} (hS : PowerSeries.constantCoeff S = 0) :
+    (bondedSystem k Pos).paramFlow τ ((bondedSystem k Pos).paramFlow τ' S) =
+      (bondedSystem k Pos).paramFlow (τ + τ') S :=
+  (bondedSystem k Pos).paramFlow_paramFlow_of_subsingleton bondedSystem_natural τ τ' hS
+
+end OneSymbol
 
 end Contraction

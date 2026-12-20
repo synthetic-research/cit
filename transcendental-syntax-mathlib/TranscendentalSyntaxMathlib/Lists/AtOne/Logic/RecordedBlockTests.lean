@@ -34,6 +34,11 @@ The leaves are symbols of their own, each with the type of its atom built on it:
 relabelling, and an atom and its dual are leaves whose signs are given separately. The lemma
 "Records count instances" needs one symbol `n` other than the record symbol `m` (`hn`).
 
+The lemma is a statement about series at 1. The focus `RecAccepts m` is `F_rec` on the scalars of
+Prog at 1 (`recFocusAtOne_eq_scalarFocus`, in `ProgPolars`), and the types of the formulas are,
+read in `Sym`, tight types of Prog (`Formula.image_progPoints`); the lemma is not restated for
+them here.
+
 Core declarations used: `Sign`, `Sign.flip`, `Sign.flip_flip`, `Term`, `Term.rename`, `Term.subst`,
 `Term.subst_rename`, `Term.subst_congr`, `Term.vars`, `slot`, `slot_inj`. Package declarations used:
 `RecAccepts`, `noLiteralOn_recordSeries`, `unifies_var` (from `AtomTests`);

@@ -32,6 +32,12 @@ under which the lemma "Recorded block tests", being placed in Paper III Section 
   which is Proposition 3.6(1) by Lemma 3.4(2). As in the paper, it is transfer along the series
   `u`, which sends a point `v` to `u + v`, applied twice.
 
+These are the polars and closures of Prog: on a finite interface, read through
+`CalculusProg.homEquiv`, `polarOn` and `closureOn` are `Focus.polar` and `Focus.closure` of
+`CalculusProg Sym` at the focus `scalarFocus q`, and the sums on disjoint interfaces give the
+tensor and the par of `Types/` (`ProgPolars`: `image_polar`, `image_closure`,
+`closureOn_eq_image`, `image_tensor`, `image_par`).
+
 Core declarations used: `Sign`, `Sign.flip`, `Sign.flip_flip`. Package declarations used:
 `Configuration.heads`, `Configuration.heads_mk`, `listHeads`, `Configuration.free_iff_heads`,
 `Configuration.ind`, `Configuration.exists_apart`, `Configuration.mk_mul_mk_of_apart`,
