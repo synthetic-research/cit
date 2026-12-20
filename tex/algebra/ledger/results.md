@@ -69,10 +69,10 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-150](#alg-150) | Proposition 4.16 | Merging clauses | by hand |  | [sections/s4-execution.tex:801](../sections/s4-execution.tex#L801) |
 | [ALG-151](#alg-151) | Example 4.17 | Numbers depend on the grouping |  |  | [sections/s4-execution.tex:855](../sections/s4-execution.tex#L855) |
 | [ALG-038](#alg-038) | Theorem 4.18 | Contraction flow | by hand |  | [sections/s4-execution.tex:917](../sections/s4-execution.tex#L917) |
-| [ALG-039](#alg-039) | Corollary 4.19 | One pair at a time | by hand |  | [sections/s4-execution.tex:986](../sections/s4-execution.tex#L986) |
-| [ALG-152](#alg-152) | Proposition 4.20 | One required position at a time | by hand |  | [sections/s4-execution.tex:1033](../sections/s4-execution.tex#L1033) |
-| [ALG-040](#alg-040) | Example 4.21 | A cycle |  |  | [sections/s4-execution.tex:1105](../sections/s4-execution.tex#L1105) |
-| [ALG-041](#alg-041) | Proposition 4.22 | What the flow counts | by hand |  | [sections/s4-execution.tex:1138](../sections/s4-execution.tex#L1138) |
+| [ALG-039](#alg-039) | Corollary 4.19 | One pair at a time | by hand |  | [sections/s4-execution.tex:987](../sections/s4-execution.tex#L987) |
+| [ALG-152](#alg-152) | Proposition 4.20 | One required position at a time | by hand |  | [sections/s4-execution.tex:1034](../sections/s4-execution.tex#L1034) |
+| [ALG-040](#alg-040) | Example 4.21 | A cycle |  |  | [sections/s4-execution.tex:1106](../sections/s4-execution.tex#L1106) |
+| [ALG-041](#alg-041) | Proposition 4.22 | What the flow counts | by hand |  | [sections/s4-execution.tex:1139](../sections/s4-execution.tex#L1139) |
 | [ALG-042](#alg-042) | Example 5.1 | One free pair |  |  | [sections/s5-composition.tex:16](../sections/s5-composition.tex#L16) |
 | [ALG-043](#alg-043) | Definition 5.2 | Contraction graph and regimes |  |  | [sections/s5-composition.tex:70](../sections/s5-composition.tex#L70) |
 | [ALG-044](#alg-044) | Lemma 5.3 | Where the full regime comes from | by hand |  | [sections/s5-composition.tex:153](../sections/s5-composition.tex#L153) |
@@ -1917,8 +1917,8 @@ For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
 
 <a id="alg-039"></a>
 
-- Label `cor:recursion`; [sections/s4-execution.tex:986–995](../sections/s4-execution.tex#L986); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/s4-execution.tex:999–1005](../sections/s4-execution.tex#L999).
+- Label `cor:recursion`; [sections/s4-execution.tex:987–996](../sections/s4-execution.tex#L987); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/s4-execution.tex:1000–1006](../sections/s4-execution.tex#L1000).
 - Status: by hand, proof in the paper; computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra
 - Cites: [Theorem 4.18](#alg-038).
 - Fingerprint `d6527cb2c3e3fdb5`, proofs `d6ea6a36bf268561`.
@@ -1938,8 +1938,8 @@ where in each degree in $z$ only finitely many $\Flow^{(k)}$ are nonzero.
 
 <a id="alg-152"></a>
 
-- Label `prop:required-position`; [sections/s4-execution.tex:1033–1062](../sections/s4-execution.tex#L1033); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/s4-execution.tex:1065–1087](../sections/s4-execution.tex#L1065).
+- Label `prop:required-position`; [sections/s4-execution.tex:1034–1063](../sections/s4-execution.tex#L1034); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/s4-execution.tex:1066–1088](../sections/s4-execution.tex#L1066).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.14](#alg-021).
 - Cites sections: `contraction:operators`.
@@ -1980,7 +1980,7 @@ $\E_{B,R}$, and $r$ is an occurrence required on $B$ relative to $R$.
 
 <a id="alg-040"></a>
 
-- Label `ex:cycle`; [sections/s4-execution.tex:1105–1131](../sections/s4-execution.tex#L1105); Section 4.4 (The flow that adds one link at a time).
+- Label `ex:cycle`; [sections/s4-execution.tex:1106–1132](../sections/s4-execution.tex#L1106); Section 4.4 (The flow that adds one link at a time).
 - Cites: [Example 1.1](#alg-001).
 - Fingerprint `76c254b9ecec5f51`.
 
@@ -2016,7 +2016,7 @@ cyclic permutations of $m$ copies, with the factor $1/m!$, which gives $1/m$.
 
 <a id="alg-041"></a>
 
-- Label `prop:flow-interactions`; [sections/s4-execution.tex:1138–1151](../sections/s4-execution.tex#L1138); Section 4.4 (The flow that adds one link at a time).
+- Label `prop:flow-interactions`; [sections/s4-execution.tex:1139–1152](../sections/s4-execution.tex#L1139); Section 4.4 (The flow that adds one link at a time).
 - Proofs: [sections/app-proofs-execution.tex:150–177](../sections/app-proofs-execution.tex#L150).
 - Status: by hand, proof in the paper; computed under completeness, for the value at 1 only, checks C3 and C6 of Appendix app:checks
 - Cites: [Proposition 3.14](#alg-021), [Lemma 4.8](#alg-032), [Theorem 4.18](#alg-038).

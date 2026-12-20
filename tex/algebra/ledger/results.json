@@ -1797,8 +1797,8 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 986,
-   "end_line": 995,
+   "line": 987,
+   "end_line": 996,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -1807,8 +1807,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 999,
-     "end_line": 1005
+     "line": 1000,
+     "end_line": 1006
     }
    ],
    "cites": [
@@ -1829,8 +1829,8 @@
    "title": "One required position at a time",
    "label": "prop:required-position",
    "file": "sections/s4-execution.tex",
-   "line": 1033,
-   "end_line": 1062,
+   "line": 1034,
+   "end_line": 1063,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -1839,8 +1839,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1065,
-     "end_line": 1087
+     "line": 1066,
+     "end_line": 1088
     }
    ],
    "cites": [
@@ -1865,8 +1865,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1105,
-   "end_line": 1131,
+   "line": 1106,
+   "end_line": 1132,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -1891,8 +1891,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1138,
-   "end_line": 1151,
+   "line": 1139,
+   "end_line": 1152,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
