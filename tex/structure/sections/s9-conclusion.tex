@@ -354,8 +354,13 @@ by units, which no context with trivial groups sees
 classes, all over their list and of degree $1$, the twists are all that
 contexts with trivial groups miss, and eleven plain contexts see all that
 these contexts see, one of them meeting two instances of the module
-(Theorem~\ref{plain:thm-twists-generate}). What remains open is what the
-contexts with trivial groups see in general.
+(Theorem~\ref{plain:thm-twists-generate}). The same holds in every degree
+on every list, labelled by itself, whose values are literals with one sign
+for each symbol and whose variable components are not variants of each
+other and have abelian groups, with the twists read on the support of the
+character, and finitely many plain contexts see all that these contexts
+see (Theorem~\ref{context:thm-support-twists}). What remains open is what
+the contexts with trivial groups see in general.
 
 \begin{question}\label{q:groups-plain}
 Let $H$ be a set of symbols with infinitely many symbols outside it. On
@@ -386,7 +391,25 @@ the answer to the second part is yes
 contexts determine the character of such a module exactly when it lies
 outside an explicit arithmetic set; on that set the relation is coarser
 than the equality of the characters
-(Corollary~\ref{plain:cor-twists-decide}(3)). Under structural
+(Corollary~\ref{plain:cor-twists-decide}(3)). More generally, let the
+residual programmes have finitely many classes, of any degrees, all over
+one list whose values are literals with one sign for each symbol and whose
+variable components are not variants of each other and have abelian
+groups. Then the relation is that of support twists between the
+characters with labels forgotten, and finitely many plain contexts decide
+it (Theorem~\ref{context:thm-support-twists}, with the reduction to the
+residual programmes in the proof of Theorem~\ref{thm:full-counts}); when
+the blocks of Proposition~\ref{context:prop-twists} are the variable
+components, support twists are twists, and the answer to the second part
+is yes. So, on these lists, the relation differs from the equality of the
+characters only when the list has several variable components and a
+support twist moves a character: with one variable component it is that
+equality, without groundness or semiregularity, and so it is with
+semiregular actions under the condition of
+Proposition~\ref{context:prop-twist-condition}. The twists need to be
+admissible only on the support (Example~\ref{context:ex-support-twist}),
+and for $p$-groups finitely many levels decide
+(Proposition~\ref{context:prop-levels}). Under structural
 maximality, plain contexts see what all contexts see of the counts on
 ground public labels, whatever the groups and the totals; on semiregular
 framed images when the labels of the linked closures follow their values
@@ -426,11 +449,16 @@ the lists
 of the objects with a position on $\sy f$ must agree with their labels
 kept outside $Q_X$, and the converse when objects with a link between two
 literals on $\sy f$ have nonempty lists; whether the twists generate on
-other lists, a first case being two copies of the triangle and hexagon,
-with two classes of the groups $C \times 1$ and $1 \times C$ against two
-of the groups $C \times 1$ and $1 \times C^*$; and whether, under the
+lists whose variable components are variants of each other, a first case
+being two copies of the triangle and hexagon on the same two symbols, with
+two classes of the groups $C \times 1$ and $1 \times C$ against two of the
+groups $C \times 1$ and $1 \times C^*$ (on four symbols no twist relates
+them, and a ring-cover context separates them:
+Appendix~\ref{context:app-abelian-lists}), on lists with groups that are
+not abelian, and for classes over several lists; and whether, under the
 condition of Proposition~\ref{context:prop-twist-condition}, plain
-contexts see what all contexts see. Of the weights, plain contexts see what all contexts see in
+contexts see what all contexts see beyond the lists of
+Theorem~\ref{context:thm-support-twists}. Of the weights, plain contexts see what all contexts see in
 the scopes of Theorems~\ref{thm:full-weights}
 and~\ref{context:thm-sm-weights}(2), and beyond these it is open whether
 they do.
@@ -476,10 +504,17 @@ contexts with trivial groups would see the whole character if the twists
 generated what they see. In general the counts beside contexts with
 trivial groups are polynomials in the values of the character at the
 holonomies of their shapes, which twists do not change
-(Proposition~\ref{context:prop-twists}). That the polynomials realised by
-plain contexts separate the characters that no twist relates is a
-hypothesis under which the twists generate; it is proved only on the
-triangle and hexagon.
+(Proposition~\ref{context:prop-twists}). On lists whose variable
+components are not variants of each other and have abelian groups, the
+polynomials realised by cover contexts, which are plain, separate the
+characters that no support twist relates, through power sums over cycles
+of copies, and they need no rings
+(Theorem~\ref{context:thm-support-twists}); the twists need to be
+admissible only on the support (Example~\ref{context:ex-support-twist}),
+and for $p$-groups finitely many levels decide
+(Proposition~\ref{context:prop-levels}). Lists whose components are
+variants of each other, groups that are not abelian, classes over several
+lists, and the number of levels needed beyond $p$-groups are open.
 
 With
 the groups kept, counts compose with no hypothesis, and $\cxc{H}$ is a

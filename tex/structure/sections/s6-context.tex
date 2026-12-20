@@ -1862,7 +1862,14 @@ of their execution that fixes a position of its residual fixes the instance
 of that position, hence is the identity (Lemma~\ref{lem:rigidity},
 Step~1). So, for plain modules under completeness whose residual values are
 literals, plain contexts see everything that contexts see of the counts, as
-soon as one public symbol occurs in no residual.
+soon as one public symbol occurs in no residual. Neither groundness nor
+semiregularity is needed for modules with no private symbol, the same
+obligations and finitely many classes, all over one list, labelled by
+itself, whose values are
+literals with one sign for each symbol and which has one variable
+component with an abelian group: there too plain contexts see the whole
+character (Theorem~\ref{context:thm-support-twists}, with modules read as
+after Theorem~\ref{context:thm-groups-see-more}).
 
 The proof (Appendix~\ref{context:app-full-counts}) follows one plan for
 the three parts. Under completeness the labels at literal positions decide
@@ -2022,7 +2029,10 @@ are all that contexts with trivial groups miss, and eleven plain contexts
 see what these contexts see; the ten of them that meet one instance of the
 module do not suffice without the eleventh, which meets two
 (Theorem~\ref{plain:thm-twists-generate} and
-Example~\ref{plain:ex-one-instance}).
+Example~\ref{plain:ex-one-instance}). The first claim holds in every
+degree, and, with support twists in place of twists, on every list whose
+variable components are not variants of each other and have abelian groups
+(Theorem~\ref{context:thm-support-twists}).
 
 Whatever the framed images, plain contexts still see the character at the
 elements that generate semiregular subgroups, when the values form
@@ -2093,6 +2103,235 @@ trivial groups, each instance becoming a copy of its group whose shape the
 residual records (Corollary~\ref{plain:cor-semiregular-contexts}). The
 group $C$ of the probe of Theorem~\ref{context:thm-groups-see-more} is
 not semiregular.
+
+\paragraph{Lists with abelian components.}
+On a large class of lists we can say exactly what contexts with trivial
+groups see: twists by units, in a form that does not ask the groups to act
+freely. Let $K$ be a list, labelled by itself, whose values are literals,
+each symbol of $K$ occurring with one sign only. Its \emph{variable
+components} are its sublists $K_1, \ldots, K_n$ on the classes of the
+smallest equivalence on its positions under which two positions whose
+values share a variable are equivalent; a ground position is a component
+of its own. Suppose that no two components are variants of each other, and
+that their groups $A_i := \Aut_{\Rc}(K_i)$ are abelian. An automorphism of
+$K$ maps each component onto a component, as its renaming keeps the sharing
+of variables, and onto a variant of it, hence onto itself; and
+automorphisms of the components, whose renamings act on disjoint sets of
+variables, combine. So $G := \Aut_{\Rc}(K)$ is
+$A_1 \times \cdots \times A_n$, abelian, and we write $h = (h_i)_i$ for
+its elements. For $h \in A_i$ and $o \ge 1$, let $P_o(h)$ be the set of the
+positions of $K_i$ whose orbits under $\langle h \rangle$ have $o$
+elements, and $O(h)$ the set of the $o$ for which $P_o(h)$ is not empty. A
+unit family $\kappa$ is \emph{admissible} at $(l, h)$, for $l \ge 1$, when
+\begin{enumerate}
+\item[(a)] the integers $k_{lo}$, $o \in O(h)$, are congruent modulo $l$,
+  to $r$ say, and
+\item[(b)] some $g \in A_i$ acts on each $P_o(h)$, $o \in O(h)$, as
+  $h^{(k_{lo} - r)/l}$.
+\end{enumerate}
+Then $g$ maps each $P_o(h)$ onto itself, $h^r g^l$ acts on it as
+$h^{k_{lo}}$, and, as $A_i$ acts faithfully on the positions of $K_i$, it
+is the only element of $A_i$ that does; we write it $\tau^\kappa_l(h)$, and
+$\tau^\kappa_l(h) := (\tau^\kappa_l(h_i))_i$ for $h \in G$ when $\kappa$ is
+admissible at each $(l, h_i)$. When $A_i$ acts semiregularly on the
+positions of $K_i$, every orbit of $\langle h \rangle$ has
+$\mathrm{ord}(h)$ elements, every unit family is admissible at every
+$(l, h)$, and $\tau^\kappa_l(h) = h^{k_{l \cdot \mathrm{ord}(h)}}$: the
+twist of Proposition~\ref{context:prop-twists}, with the components as
+blocks.
+
+For a programme $X$ with finitely many classes, all over $K$, let
+$\chi_X(h; z) := \sum_n \chi_X(n, K; h)\, z^n$; by Lemma~\ref{lem:cosets},
+as $G$ is abelian, a class of degree $n$ whose framed image is $S$ adds
+$\frac{|G|}{|S|} z^n$ at the elements of $S$ and nothing elsewhere. The
+\emph{support} $S_X$ of $X$ is the set of the $h$ with
+$\chi_X(h; z) \ne 0$, the union of these framed images, and $B_i(X)$ is
+the set of the components $h_i$ of its elements. Two such programmes $X$
+and $Y$ are \emph{related by a support twist} when some unit family
+$\kappa$, admissible at $(l, h)$ for every $l \ge 1$, every $i$ and every
+$h \in B_i(X)$, has $\tau^\kappa_l(S_X) = S_Y$ and
+\begin{leftdisplay}
+  \chi_Y(\tau^\kappa_l(h); z) = \chi_X(h; z) \qquad \text{for every }
+  l \ge 1 \text{ and } h \in S_X.
+\end{leftdisplay}
+
+The contexts that read these relations meet several instances of $X$ or
+$Y$. For $k \ge 1$, let $kK$ be the list of $k$ copies of $K$, renamed
+apart, with the positions $(v, p)$ for the copies $v$ and the positions $p$
+of $K$. Its variable components are the copies of the $K_i$, and a variant
+of a copy of $K_i$ is a copy of $K_i$; so its automorphisms are the
+permutations $(v, p) \mapsto (\sigma_i(v), g_{i,v}\, p)$, for $p$ in $K_i$,
+with $\sigma_i \in \mathfrak{S}_k$ and $g_{i,v} \in A_i$, and
+$\Gamma_k := \Aut_{\Rc}(kK)$ is the product of the wreath products
+$A_i \wr \mathfrak{S}_k$. Let $y \in \Gamma_k$. For each length $m$ of the
+orbits of $\langle y \rangle$ on the positions of $kK$, choose a set $T_m$
+of positions, one in each orbit of length $m$, and pairwise distinct
+symbols $\sy a_m$ and $\sy c_m$ that do not occur in $K$; for
+$t \in T_m$ with the value $f^s(e)$, let $\check t := f^{\bar s}(u_t)$,
+with a fresh variable $u_t$. The \emph{cover context} $W(y)$ is the plain
+programme with, for each $m$, the clause
+\begin{leftdisplay}
+  M_m := [\,\check t \ (t \in T_m),\ \sy c_m(\vec u)\,],
+\end{leftdisplay}
+where $\vec u$ lists the variables $u_t$, so that $\sy c_m(\vec u)$ is a
+plain term (Definition~\ref{def:terms}); the \emph{ring-cover context}
+$W^\circ(y)$ has, for each $m \ge 2$, the clause
+\begin{leftdisplay}
+  M^\circ_m := [\,\check t \ (t \in T_m),\ \sy a_m^+(w),\
+  \sy a_m^-(w'),\ \sy c_m(\vec u, w, w')\,]
+\end{leftdisplay}
+in place of $M_m$, with fresh variables $w$ and $w'$. Take the literals of
+$kK$, for $k$ instances of $X$ or $Y$, and the instances $0, \ldots, m - 1$
+of each clause, and link $\check t$ in the instance $j$ to the position
+$y^j t$, and, in $W^\circ(y)$, $\sy a_m^+$ in the instance $j$ to
+$\sy a_m^-$ in the instance $j + 1$, modulo $m$: every literal is linked,
+the equations are solvable, and the residual, a list of plain terms, is
+the \emph{target} of the context. A cover context $W(y)$ is \emph{padded}
+when, for each orbit length $m \ge 2$ of $\langle y \rangle$, there are a
+component $K_i$ with two positions $p \ne p'$ at least and copies
+$v_0, \ldots, v_{m-1}$ such that $y$ maps $(v_j, q)$ to $(v_{j+1}, q)$,
+indices modulo $m$, for every position $q$ of $K_i$, and $T_m$ contains
+$(v_0, p)$ and $(v_1, p')$. Cover contexts are plain programmes; read with
+no private symbol, as after Theorem~\ref{context:thm-groups-see-more},
+they are plain contexts (Definition~\ref{def:contexts}).
+
+\begin{theorem}[Support twists]\label{context:thm-support-twists}
+Let $K$ be as above, and let $X$ and $Y$ be programmes with the same
+obligations and finitely many classes, all over $K$. The following are
+equivalent:
+\begin{enumerate}
+\item for every programme $W$ whose objects have trivial groups, every set
+  $B$ of symbols and every set $O$ of expressions, the interactions over
+  $X + W$ and over $Y + W$ accepted on $B$ relative to $O$ have, in each
+  degree, equally many classes over each list;
+\item for a completion $\gamma$, $(X + W)^\gamma_{\Sym}$ and
+  $(Y + W)^\gamma_{\Sym}$ have the same counts, refined by degree, for
+  every ring-cover context $W$ of $K$;
+\item the same holds for every padded cover context $W$ of $K$;
+\item $X$ and $Y$ are related by a support twist.
+\end{enumerate}
+In (2), finitely many ring-cover contexts, which depend only on $K$,
+suffice. When the groups $A_i$ act semiregularly, (4) says that some unit
+family $\kappa$ has $\chi_Y(\tau^\kappa_l(h); z) = \chi_X(h; z)$ for every
+$l \ge 1$ and every $h \in G$. When $K$ has one variable component, (4)
+says that $\chi_X = \chi_Y$, and then $(X + W)^\gamma_B$ and
+$(Y + W)^\gamma_B$ have the same counts, refined by degree, for every
+programme $W$, every set $B$ of symbols and either completion $\gamma$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{context:app-abelian-lists}) reads a cover
+context through the formula $(\ast)$ of the proof of
+Proposition~\ref{context:prop-twists}. Its pre-interactions over its target
+form one orbit under $\Gamma_k$ and the permutations of the instances of
+its clauses, and the rings, or a padded cycle of copies, make the
+stabiliser of a point the group of the elements of $\Gamma_k$ that act as
+a power of $y$ on the positions of each orbit length. An inversion over
+these groups gives, for each $y$, the sum of the terms of $(\ast)$ over the
+elements whose group, in this sense, is that of $y$. In these sums the unit
+families appear as the exponents of the generators, admissibility as the
+condition that a generator moves whole copies, and power sums over finitely
+many levels at once single out a unit family that carries $\chi_X$ to
+$\chi_Y$ on the support. Conversely, a support twist changes the terms of
+$(\ast)$ only by a relabelling of the copies, as in the proof of
+Proposition~\ref{context:prop-twists}, which needs admissibility only at
+the holonomies whose terms are not zero.
+
+So Proposition~\ref{context:prop-twists} holds with admissibility on the
+support in place of semiregularity, and its converse holds on these lists:
+where the blocks of Proposition~\ref{context:prop-twists} are the variable
+components of the list, contexts with trivial groups see exactly the twists
+by units. Admissibility at every element would be too strong
+(Example~\ref{context:ex-support-twist}), and rings are not needed, by
+(3). With one variable component no twist survives, and plain contexts see
+what all contexts see without the groundness and the semiregularity of
+Theorem~\ref{thm:full-counts}(2) and (3): the programmes $Z_1$ and $Z_2$ of
+Theorem~\ref{context:thm-groups-see-more}, moved to the list of the
+literals $\sy p^+(x_i, x_{i+1}, w)$ and $\sy q^+(v_j, v_{j+1}, w)$, which
+share the variable $w$, are separated by a ring-cover context with three
+copies (Appendix~\ref{context:app-abelian-lists}). On these lists, then,
+equality beside contexts with trivial groups is coarser than equality of
+the characters only when the list has several variable components, and
+only at characters that a support twist moves; with semiregular actions
+and under the condition of Proposition~\ref{context:prop-twist-condition},
+no twist moves a character, and plain contexts see the whole character.
+
+\begin{example}[Admissibility on the support]%
+\label{context:ex-support-twist}
+Let
+\begin{leftdisplay}
+  K_1 := [\sy r^+(x_0, x_1, w),\ \sy r^+(x_1, x_0, w),\ \sy u^+(w)],
+\end{leftdisplay}
+whose group is $\{1, s\}$, where $s$ exchanges $x_0$ and $x_1$, hence the
+first two positions, and fixes the third, so that $O(s) = \{1, 2\}$. Let
+$K$ be the list, labelled by itself, of $K_1$, the triangle
+$\sy p^+(y_i, y_{i+1})$, $i \in \mathbb{Z}/3$, and the hexagon
+$\sy q^+(v_j, v_{j+1})$, $j \in \mathbb{Z}/6$; its group is
+$G = \{1, s\} \times \mathbb{Z}/3 \times \mathbb{Z}/6$, of order $36$, and
+we write $(e, a, b)$ for its elements, with $e \in \{0, s\}$. With $C$,
+$D$, $C^*$ and $D^*$ as in Theorem~\ref{context:thm-groups-see-more}, let
+$X$ have three classes over $K$, of degree $1$, with the framed images
+$0 \times C$, $0 \times C$ and $0 \times D$, and $Y$ likewise with
+$0 \times C^*$, $0 \times C^*$ and $0 \times D^*$, with the same
+obligations. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
+[h \in 0 \times D])\, z$, and $\chi_Y$ likewise with $C^*$ and $D^*$.
+\begin{enumerate}
+\item $B_1(X) = \{0\}$, every unit family is admissible at $(l, 0)$, and
+  the groups of the triangle and the hexagon act semiregularly. The unit
+  family that carries $\chi_{Z_1}$ to $\chi_{Z_2}$ after
+  Theorem~\ref{context:thm-groups-see-more} carries $\chi_X$ to $\chi_Y$
+  at every level, as $\chi_X(0, a, b; z) = 2\chi_{Z_1}(1, K; a, b)\, z$ and
+  likewise for $Y$; so $X$ and $Y$ are related by a support twist, and have
+  the same counts beside every context with trivial groups.
+\item No unit family that is admissible at $(l, s)$ for every $l$ carries
+  $\chi_X$ to $\chi_Y$, even at the level $1$. At $h := (0, 1, 1)$,
+  $\chi_X(h; z) = 12 z$, while $\chi_Y(\tau^\kappa_1(h); z) =
+  \chi_Y((0, k_3, k_6); z)$ is $12 z$ only when $(k_3, k_6)$ is $(1, 5)$
+  or $(2, 1)$ modulo $(3, 6)$, which asks $k_3 \not\equiv k_6 \pmod 3$;
+  and (a) at $(3, s)$ asks $k_3 \equiv k_6 \pmod 3$, as $O(s) = \{1, 2\}$.
+\item Let $X'$ and $Y'$ be $X$ and $Y$ with one more class each, of degree
+  $1$, with the framed image $\langle (s, 0, 0) \rangle$. Now
+  $s \in B_1(X')$, and the two conditions of (2) show that $X'$ and $Y'$
+  are not related by a support twist. A ring-cover context with four
+  copies separates them: $y$ maps the copy $0$ to itself, acting on it by
+  $(0, 1, 1)$, and the copies $1$, $2$ and $3$ each to the next, with the
+  holonomy $(s, 0, 0)$. Beside $W^\circ(y)$, the pre-interactions over the
+  target (Appendix~\ref{context:app-groups}), all of degree $14$, form
+  $300404592$ classes for $X'$ and $300403944$ for $Y'$, so that the
+  counts differ (Appendix~\ref{context:app-abelian-lists}).
+\end{enumerate}
+\end{example}
+% status: by hand, proof in the paper
+
+How many levels must be compared? When the groups act semiregularly, the
+condition of Theorem~\ref{context:thm-support-twists}(4) at the level $l$
+depends on the integers $k_{l d}$ modulo $d$, for the orders $d$ of the
+elements; for a $p$-group finitely many levels suffice, with a bound in the
+size of the group.
+
+\begin{proposition}[Finitely many levels]\label{context:prop-levels}
+Let $K$, $X$ and $Y$ be as in Theorem~\ref{context:thm-support-twists},
+with the groups $A_i$ acting semiregularly and $G$ a $p$-group, for a prime
+$p$, of exponent $p^a$. Let $U := \prod_{c=1}^{a} (\mathbb{Z}/p^c)^\times$
+and $N := \lfloor \log_2 |U| \rfloor + 2$. If a unit family $\kappa$ has
+$\chi_Y(\tau^\kappa_l(h); z) = \chi_X(h; z)$ for every $h \in G$ at the
+levels $l = 1, p, \ldots, p^{N-1}$, then some unit family has it at every
+level. So, in (2) of Theorem~\ref{context:thm-support-twists}, the
+ring-cover contexts $W^\circ(y)$ whose element $y$ has cycles of copies of
+these lengths only suffice.
+\end{proposition}
+% status: by hand, proof in the paper
+
+On three directed cycles of the lengths $3$, $9$ and $27$, with distinct
+symbols, the programme with two classes of degree $1$ whose framed images
+are $\langle (1, 1, 1) \rangle$ and $\langle (0, 2, 1) \rangle$ and the
+one whose framed images are $\langle (2, 1, 1) \rangle$ and
+$\langle (0, 2, 1) \rangle$, with the same obligations, are not related by
+a twist, as the levels $1$ and $3$ already show; every
+ring-cover context whose orbit lengths divide $27$ confuses them, and one
+with an orbit of $81$ positions separates them, as does a cover context
+without rings, with $13$ copies
+(Appendix~\ref{context:app-abelian-lists}).
 
 \paragraph{Counts under structural maximality.}
 Under structural maximality the requirement depends on the context, and a

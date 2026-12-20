@@ -3883,6 +3883,751 @@ $n$, and $\chi_U = \chi_{Z^{\mathrm{v}}}$, $\chi_{U'} =
 \chi_{V^{\mathrm{v}}}$.
 \end{proof}
 
+\subsubsection{Lists with abelian components}%
+\label{context:app-abelian-lists}
+
+Here $K$, $G = A_1 \times \cdots \times A_n$, $X$ and $Y$ are as in
+Theorem~\ref{context:thm-support-twists}. In $\Gamma_k$, the elements
+that move the copies of all the components by one permutation form the
+group $G \wr \mathfrak{S}_k$, and those that rotate no copy the group
+$\mathfrak{S}_k^n$; every element of $\Gamma_k$ is $g \rho$ with
+$\rho \in \mathfrak{S}_k^n$ and $g \in G^k$, which only rotates copies and
+lies in $G \wr \mathfrak{S}_k$. For $r \in \Gamma_k$, a cycle of its
+permutation of the copies of $K_i$ has a \emph{holonomy} in $A_i$, the
+product of the rotations along it; for $y \in G \wr \mathfrak{S}_k$, a
+cycle $c$ of its permutation of the copies, of length $l_c$, has the
+holonomy $h_c = (h_{c,i})_i \in G$, and we put
+\begin{leftdisplay}
+  \omega(y) := \prod_c \chi(h_c; z^{l_c})
+\end{leftdisplay}
+for $\chi = \chi_X$ or $\chi_Y$. As $G$ is abelian, conjugation in $G \wr \mathfrak{S}_k$
+keeps the lengths and the holonomies of the cycles, so $\omega$ is a class
+function on $G \wr \mathfrak{S}_k$. If $\kappa$ is admissible at $(l, h)$, $h \in A_i$, then
+$\tau^\kappa_l(h)$ acts on each $P_o(h)$ as a power of $h$ prime to $o$,
+the order of $h$ there; so $P_o(\tau^\kappa_l(h)) = P_o(h)$, $h$ acts on
+$P_o(h)$ as a power of $\tau^\kappa_l(h)$, and, as $A_i$ acts faithfully,
+$\tau^\kappa_l$ is injective on the elements at which $\kappa$ is
+admissible.
+
+\emph{The formula $(\ast)$.} The proof of
+Proposition~\ref{context:prop-twists} up to $(\ast)$ uses neither its
+hypothesis on the blocks nor the degrees of the classes, except that
+$P_i(k, M)$ counts classes of one degree. Refined by the degrees of the
+instances of $Z_i$, which are constant on the cycles of $\phi$, it gives
+$(\ast)$ with $\chi_{Z_i}(h_c; z^{l_c})$ in place of
+$\chi_{Z_i}(1, K; h_c)$, where $P_i(k, M)$ is now the polynomial in $z$
+whose coefficient of $z^d$ is the number of the classes in which the
+degrees of the instances of $Z_i$ add up to $d$. Summing over the
+$|G|^{l-1}$ families of rotations along a cycle of length $l$ with a given
+holonomy, as there,
+\begin{leftdisplay}
+  P(k, M) = \frac{1}{k!\, |\Pi_W|\, |G|^k}
+  \sum_{(y, \phi_W) \in (G \wr \mathfrak{S}_k) \times \Pi_W}
+  |\mathrm{Fix}_{\mathcal{L}}(\gamma_{y, \phi_W})|\, \omega(y),
+  \qquad (\ast\ast)
+\end{leftdisplay}
+where $\gamma_{y, \phi_W}$ is the permutation of the occurrences of the
+instances given by $(y, \phi_W)$. The group $\Gamma_k \times \Pi_W$ acts on
+these occurrences too, $(\beta, \pi)$ moving the position $(v, p)$ of the
+instance $v$ of the programme as $\beta$ moves the positions of $kK$, and
+the instances of $W$ as $\pi$; as for $\rho$ in that proof, one renaming
+carries the value at each occurrence to the value at its image, and
+$(\beta, \pi)$ maps $\mathcal{L}$ onto itself. For a cover context $W$ of
+$y \in \Gamma_k$, with $k$ copies, its target as $K'$ and the multiset $M$
+of the objects of its instances $0, \ldots, m - 1$ of each clause, we call
+$P(k, M)$ the \emph{reading} of $W$.
+
+\emph{Stabilisers and unit sums.} For an orbit $\mathcal{O}$ of
+$\Gamma_k \times \Pi_W$ on $\mathcal{L}$, let $\hat R_{\mathcal{O}}$ be the
+image in $\Gamma_k$ of the stabiliser of a point of $\mathcal{O}$, defined
+up to conjugation. For $s \in \Gamma_k$ and each length $m$ of the orbits
+of $\langle s \rangle$ on the positions of $kK$, let
+$\mathrm{cl}_m(s)$ be the set of the positions on these orbits; let
+$\hat R(s)$ be the group of the elements of $\Gamma_k$ that agree on each
+$\mathrm{cl}_m(s)$ with a power of $s$, $\mathrm{Gen}(s)$ the set of the
+$t \in \Gamma_k$ with $\hat R(t) = \hat R(s)$, and, for $r \in \Gamma_k$,
+\begin{leftdisplay}
+  T(r) := \sum_{\rho \in \mathfrak{S}_k^n} [\rho r \rho^{-1} \in G \wr \mathfrak{S}_k]\;
+  \omega(\rho r \rho^{-1}), \qquad
+  U(s) := \sum_{t \in \mathrm{Gen}(s)} T(t),
+\end{leftdisplay}
+the \emph{unit sum} of $s$; we write $T_X$, $U_X$ and $T_Y$, $U_Y$ for the
+two programmes. Writing an element of $\Gamma_k$ as $g \rho$ shows that
+$T$ is invariant under conjugation in $\Gamma_k$; as
+$\hat R(\delta s \delta^{-1}) = \delta \hat R(s) \delta^{-1}$, so is $U$.
+
+\begin{lemma}[Cover contexts]\label{context:lem-cover-contexts}
+Let $y \in \Gamma_k$, and let $W$ be the cover context $W(y)$ or the
+ring-cover context $W^\circ(y)$, with the link set $L_0$ that defines its
+target.
+\begin{enumerate}
+\item The link sets of the pre-interactions of $k$ instances of $X$ and
+  the instances $0, \ldots, m - 1$ of each clause of $W$ whose residual is
+  a variant of the target form one orbit of $\Gamma_k \times \Pi_W$, that
+  of $L_0$.
+\item The image $\hat R$ in $\Gamma_k$ of the stabiliser of $L_0$ contains
+  $\hat R(y)$. It is $\hat R(y)$ if $W = W^\circ(y)$; and if $W = W(y)$
+  and, for each $m \ge 2$, $T_m$ contains (a) a position $(v, p)$ such that
+  $y$ maps the copy $v$ of the component of $p$ to itself, or (b)
+  positions $(v_0, p)$ and $(v_1, p')$ as in the
+  definition of padded cover contexts, or (c), when the groups $A_i$ act
+  semiregularly, positions $(v_0, p)$ and $(v_1, p')$ of copies of one
+  component $K_i$, with $y$ mapping the copy $v_0$ of $K_i$ to $v_1$.
+\item For every programme $W$ whose objects have trivial groups and which
+  has finitely many classes, and all $k$, $M$ and $K'$,
+  \begin{leftdisplay}
+    P(k, M) = \sum_{\mathcal{O}} \frac{1}{k!\, |\hat R_{\mathcal{O}}|}
+    \sum_{r \in \hat R_{\mathcal{O}}} T(r),
+  \end{leftdisplay}
+  the sum running over the orbits $\mathcal{O}$ of $\Gamma_k \times \Pi_W$
+  on $\mathcal{L}$.
+\item Each $\hat R_{\mathcal{O}}$ contains $\hat R(s)$ for each of its
+  elements $s$, and it is a union of sets $\mathrm{Gen}(t)$.
+\item For $s, t \in \Gamma_k$, $t \in \hat R(s)$ exactly when
+  $\hat R(t) \subseteq \hat R(s)$; and $\mathrm{Gen}(s)$ is the set of the
+  elements of $\Gamma_k$ that agree with $s^{a_m}$ on each
+  $\mathrm{cl}_m(s)$, for integers $a_m$ prime to $m$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $L$ be the link set of such a pre-interaction. As the target has
+no literal, $L$ links every literal. A literal of an instance of $X$ can be
+linked only to a literal $\check t$, as the symbols of $K$ have one sign in
+$K$, and the literals on $\sy a_m$ only to each other. The literals
+$\check t$ with a symbol $f$ are as many as the positions of $kK$ on $f$,
+as $j \mapsto y^j t$ maps $\mathbb{Z}/m$ onto the orbit of $t$; so $L$
+links $\check t$ in the instance $j$ to a position $L(j, t)$ of $kK$,
+bijectively, and, in $W^\circ(y)$, $\sy a_m^+$ in the instance $j$ to
+$\sy a_m^-$ in the instance $\psi_m(j)$, for permutations $\psi_m$ of
+$\mathbb{Z}/m$. Write $e_q$ for the argument of the value at a position
+$q$ of $kK$. Each variable $u_t$ of the instance $j$ is equated with
+$e_{L(j, t)}$, and the variables $w$ and $w'$ in pairs; so the equations
+are solvable, and the residual is the list of the markers
+$\sy c_m(e_{L(j, t)}\ (t \in T_m))$, with, in $W^\circ(y)$, the further
+arguments $w_j$ and $w_{\psi_m^{-1}(j)}$, where $w_j$ is the variable $w$
+of the instance $j$; for $L_0$ the arguments are the $e_{y^j t}$ and, in
+$W^\circ(y)$, $w_j$ and $w_{j-1}$. As the residual of $L$ is a variant of
+the target, there are permutations $\pi_m$ of $\mathbb{Z}/m$ and a renaming
+$\nu$ that carries the marker on $\sy c_m$ of the instance $j$ to that of
+the instance $\pi_m(j)$ in the target: argument by argument, $\nu$ maps
+$e_{L(j, t)}$ to $e_{y^{\pi_m(j)} t}$, and, in $W^\circ(y)$, $w_j$ to
+$w_{\pi_m(j)}$ and $w_{\psi_m^{-1}(j)}$ to $w_{\pi_m(j) - 1}$. Let $\beta$
+map $L(j, t)$ to $y^{\pi_m(j)} t$, a permutation of the positions of $kK$.
+As every variable of $kK$ occurs in an argument, $\nu$ maps the variables
+of $kK$ onto themselves, and it carries the value $f^s(e_q)$ at each
+position $q$ to $f^s(e_{\beta(q)})$, the value at $\beta(q)$, as $q$ and
+$\beta(q)$ both have the symbol and the sign of $t$ when $q = L(j, t)$; so
+$\beta \in \Gamma_k$. In $W^\circ(y)$, comparing the two images of
+$w_{\psi_m^{-1}(j)}$ gives $\pi_m(\psi_m^{-1}(j)) = \pi_m(j) - 1$ for every
+$j$, that is, $\pi_m(\psi_m(j)) = \pi_m(j) + 1$. So $(\beta, \pi)$, with
+$\pi := (\pi_m)_m$, maps $L$ onto $L_0$. Conversely,
+$\Gamma_k \times \Pi_W$ maps these link sets onto themselves.
+
+(2) An element $(\beta, \pi)$ fixes $L_0$ exactly when
+$\beta(y^j t) = y^{\pi_m(j)} t$ for all $m$, $j$ and $t \in T_m$, and, in
+$W^\circ(y)$, $\pi_m(j + 1) = \pi_m(j) + 1$ for $m \ge 2$. If $\beta$
+agrees with $y^{a_m}$ on each $\mathrm{cl}_m(y)$, then
+$(\beta, (j \mapsto j + a_m)_m)$ fixes $L_0$; so
+$\hat R \supseteq \hat R(y)$. Conversely, if every $\pi_m$ is a
+translation $j \mapsto j + a_m$, then $\beta$ agrees with $y^{a_m}$ on the
+positions $y^j t$, which make up $\mathrm{cl}_m(y)$. With rings, the
+$\pi_m$ are translations. Without rings, they are in each case. (a) Let
+$(v, p) \in T_m$, with $y$ acting on the copy $v$ of the component $K_i$ of
+$p$ by $g \in A_i$; $\beta$ maps this copy to a copy $v'$ by some
+$b \in A_i$, and $\beta(v, g^j p) = (v, g^{\pi_m(j)} p)$ gives $v' = v$ and
+$g^{\pi_m(j)} p = b g^j p = g^j b p = g^{j + \pi_m(0)} p$; as $p$ has $m$
+elements in its orbit under $\langle g \rangle$,
+$\pi_m(j) = j + \pi_m(0)$. (b) and (c): in case (c) we may suppose that
+$v_1 \ne v_0$, by (a). Conjugating $y$, and $W$ with it, by an element of
+$G^k$, we may suppose that $y$ rotates the copies $v_0, v_1, \ldots,
+v_{l-1}$ of $K_i$ that it moves cyclically only at the last one, by some
+$h \in A_i$, so that $y^x (v_0, q) = (v_{x \bmod l}, h^{\lfloor x/l
+\rfloor} q)$ for $x \ge 0$ and $q$ in $K_i$, where $m = ld$ with $d$ the
+order of $h$ in case (c), and $h = 1$ in case (b), where $l = m$. For
+$j + 1 = l B + e$, $0 \le e < l$, $\beta$ maps the copy $v_e$ to one copy,
+by one element $b$ of $A_i$; the base point $(v_0, p)$, at $j + 1$, gives
+$(v_e, h^B p) \mapsto y^{\pi_m(j+1)} (v_0, p)$, and the base point
+$(v_1, p') = y(v_0, p')$, at $j$, gives
+$(v_e, h^B p') \mapsto y^{\pi_m(j) + 1}(v_0, p')$. So the copies
+$v_{\pi_m(j+1) \bmod l}$ and $v_{(\pi_m(j) + 1) \bmod l}$ agree, and, as
+$b h^B$ sends $p$ to $h^{\lfloor \pi_m(j+1)/l \rfloor} p$ and $p'$ to
+$h^{\lfloor (\pi_m(j) + 1)/l \rfloor} p'$, the two exponents agree modulo
+$d$ when the action is free; reading the exponents of $y$ in
+$[0, m]$, this gives $\pi_m(j + 1) = \pi_m(j) + 1$ modulo $m$.
+
+(3) The sum in $(\ast\ast)$ is the sum, over $L \in \mathcal{L}$, of
+$\omega(y)$ over the elements $(y, \phi_W)$ of
+$(G \wr \mathfrak{S}_k) \times \Pi_W$ that fix
+$L$. Let $S$ be the stabiliser of a point $L_{\mathcal{O}}$ of an orbit
+$\mathcal{O}$; each point of $\mathcal{O}$ is the image of $L_{\mathcal{O}}$
+under $|S|$ elements, which conjugate $S$ onto its stabiliser. So the part
+of the sum over $\mathcal{O}$ is
+\begin{leftdisplay}
+  &\frac{1}{|S|} \sum_{(\beta, \pi)} \sum_{(r, \phi) \in S}
+  [\beta r \beta^{-1} \in G \wr \mathfrak{S}_k]\,
+  \omega(\beta r \beta^{-1})\\
+  &\qquad = \frac{|\Pi_W|}{|\hat R_{\mathcal{O}}|} \sum_{\beta \in \Gamma_k}
+  \sum_{r \in \hat R_{\mathcal{O}}} [\beta r \beta^{-1} \in G \wr
+  \mathfrak{S}_k]\, \omega(\beta r \beta^{-1}),
+\end{leftdisplay}
+as $S \to \hat R_{\mathcal{O}}$ has fibres of $|S|/|\hat R_{\mathcal{O}}|$
+elements; writing $\beta = g \rho$ turns the sum over $\beta$ into
+$|G|^k\, T(r)$.
+
+(4) Let $(s, \phi)$ fix $L \in \mathcal{O}$, and let $t$ agree with
+$s^{a_m}$ on each $\mathrm{cl}_m(s)$. An occurrence of an instance of $X$
+has under $\langle (s, \phi) \rangle$ an orbit of the length of that of
+its position under $\langle s \rangle$, and an occurrence of an instance
+of $W$, whose group is trivial, one of the length of the cycle of $\phi$
+through it. By Lemma~\ref{context:lem-orbit-lengths}(1) the two ends of a
+link of $L$ have orbits of one length $e$, so the permutation that acts as
+$(s, \phi)^{a_e}$ on the occurrences on orbits of length $e$, with
+$a_e := 1$ for the lengths of no orbit of $\langle s \rangle$, maps $L$
+into itself. It is the permutation of $(t, \phi')$, where $\phi'$ acts as
+$\phi^{a_e}$ on the cycles of $\phi$ of length $e$, and lies in $\Pi_W$. So
+$t \in \hat R_{\mathcal{O}}$. As $\mathrm{Gen}(t) \subseteq \hat R(t)$ for
+every $t$, $\hat R_{\mathcal{O}}$ is the union of the $\mathrm{Gen}(s)$,
+$s \in \hat R_{\mathcal{O}}$.
+
+(5) If $t \in \hat R(s)$, $t$ agrees with $s^{a_m}$ on each
+$\mathrm{cl}_m(s)$, so its orbits there have one length, each class of $t$
+is a union of classes of $s$, and an element that agrees with powers of $t$
+on the classes of $t$ agrees with powers of $s$ on those of $s$; so
+$\hat R(t) \subseteq \hat R(s)$. Conversely $t \in \hat R(t)$. If moreover
+the $a_m$ are prime to $m$, the classes of $t$ are those of $s$ and $s$
+agrees with $t^{a'_m}$ on $\mathrm{cl}_m(s)$ for an inverse $a'_m$ of $a_m$
+modulo $m$, so $\hat R(t) = \hat R(s)$; and if $\hat R(t) = \hat R(s)$,
+then $s$ agrees with a power $t^{b}$ on $\mathrm{cl}_m(s)$, so $s^{a_m b}$
+agrees with $s$ there, and $a_m b \equiv 1 \pmod m$.
+\end{proof}
+
+\begin{lemma}[Unit sums]\label{context:lem-unit-sums}
+Let $y \in \Gamma_k$. For each $i$, its permutation of the copies of $K_i$
+has cycles $c$, of lengths $l_c$, with holonomies $h_c \in A_i$.
+\begin{enumerate}
+\item Let $a_m$ be integers prime to $m$, one for each orbit length $m$ of
+  $\langle y \rangle$, and $y^{(a)}$ the permutation of the positions of
+  $kK$ that agrees with $y^{a_m}$ on each $\mathrm{cl}_m(y)$. Then
+  $y^{(a)} \in \Gamma_k$ exactly when $a$ is admissible at $(l_c, h_c)$
+  for every such cycle $c$, reading $k_n$ as $a_n$; and then $y^{(a)}$
+  moves the copies of each cycle $c$ along one cycle of length $l_c$, with
+  the holonomy $\tau^a_{l_c}(h_c)$.
+\item Let $r \in \Gamma_k$. Then $T(r) = 0$ unless the permutations of the
+  copies of the components under $r$ have one cycle type $\mu$, with $m'_l$
+  cycles of length $l$, and then
+  \begin{leftdisplay}
+    T(r) = \frac{k!}{z_\mu} \prod_l l^{n m'_l} \prod_l
+    P_{m'_l}(f_l)(h^{(l)}), \qquad z_\mu := \prod_l l^{m'_l}\, m'_l!,
+  \end{leftdisplay}
+  where $f_l(g) := \chi(g; z^l)$, $h^{(l)} = (h^{(l)}_i)_i$ with
+  $h^{(l)}_i$ the list of the holonomies on $K_i$ of the cycles of length
+  $l$ of $r$, and, for lists $h_i = (h_{i,1}, \ldots, h_{i,m})$,
+  \begin{leftdisplay}
+    P_m(f)(h_1, \ldots, h_n) := \sum_{\beta \in \mathfrak{S}_m^n}
+    \prod_{j=1}^{m} f(h_{1, \beta_1(j)}, \ldots, h_{n, \beta_n(j)}).
+  \end{leftdisplay}
+\item For sets $B_i \subseteq A_i$, a function $f$ on $\prod_i B_i$ and
+  variables $x_{i,b}$, let $F_f := \sum_g f(g) \prod_i x_{i, g_i}$. The
+  coefficient in $F_f^m$ of $\prod_{i,b} x_{i,b}^{\mu_{i,b}}$, where
+  $\sum_b \mu_{i,b} = m$ for each $i$, is
+  $P_m(f)(h)/\prod_{i,b} \mu_{i,b}!$, for lists $h_i$ in which each $b$
+  occurs $\mu_{i,b}$ times.
+\end{enumerate}
+So $U(y) = 0$ unless the permutations of the copies of the components
+under $y$ have one cycle type. If $y \in G \wr \mathfrak{S}_k$, with the cycle type $\lambda$,
+$m_l$ cycles of length $l$ and the holonomies $h_c = (h_{c,i})_i \in G$,
+then $U(y) = c(y) \sum_a \prod_l P_{m_l}(f_{a,l})(h^{(l)})$, over the
+families $a$ of (1) with $y^{(a)} \in \Gamma_k$, with
+$c(y) := \frac{k!}{z_\lambda} \prod_l l^{n m_l}$,
+$f_{a,l}(g) := \chi(\tau^a_l(g); z^l)$ and $h^{(l)}$ the lists of the
+holonomies of the cycles of length $l$ of $y$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Conjugating by an element of $G^k$, which keeps the holonomies, we may
+suppose that $y$ rotates the copies of $K_i$ only at the last copy of each
+cycle $c = (v_0 \cdots v_{l-1})$: $y(v_t, p) = (v_{t+1}, p)$ for
+$t < l - 1$ and $y(v_{l-1}, p) = (v_0, h p)$ for $p$ in $K_i$,
+$h := h_c$. For
+$p \in P_o(h)$ the orbit of $(v_t, p)$ has $lo$ elements, and
+$y^x(v_t, p) = (v_{(t + x) \bmod l}, h^{\lfloor (t + x)/l \rfloor} p)$ for
+$0 \le t < l$ and $x \ge 0$. Take $a_{lo} \ge 0$. Then $y^{(a)}$ maps the
+copy $v_t$ of $K_i$ to one copy exactly when the residues of $t + a_{lo}$
+modulo $l$, $o \in O(h)$, agree, which is (a); write $a_{lo} = r + l q_o$
+with $0 \le r < l$. It acts on that copy through an element of $A_i$
+exactly when $p \mapsto h^{\lfloor (t + r)/l \rfloor + q_o} p$, on each
+$P_o(h)$, is the action of one, that is, when some $g \in A_i$ acts on each
+$P_o(h)$ as $h^{q_o}$, which is (b). Then the copies move by
+$t \mapsto t + r$, along one cycle as $r$ is prime to $l$, the rotation at
+$v_t$ is $h^{\varepsilon_t} g$ with
+$\varepsilon_t := \lfloor (t + r)/l \rfloor$, and the holonomy is
+$h^r g^l = \tau^a_l(h)$, as exactly $r$ of the $t$ have $t + r \ge l$.
+
+(2) If $\rho r \rho^{-1} \in G \wr \mathfrak{S}_k$, the permutations
+$\rho_i \sigma_i \rho_i^{-1}$, with $\sigma_i$ the permutation of the
+copies of $K_i$ under $r$, are one permutation $\sigma$, so the $\sigma_i$
+have one cycle type. Conversely, for each of the $k!/z_\mu$ permutations
+$\sigma$ of type $\mu$, the $\rho_i$ with
+$\rho_i \sigma_i \rho_i^{-1} = \sigma$ are $z_\mu$: one for each matching of
+the cycles of $\sigma_i$ with those of $\sigma$ of the same lengths, with
+$l^{m'_l}$ choices of the starting points of the $l$-cycles. These choices
+keep the holonomies, $A_i$ being abelian; numbering the $l$-cycles of
+$\sigma$ by $j$, the matchings are the $\beta \in \prod_l
+\mathfrak{S}_{m'_l}^n$, and $\omega(\rho r \rho^{-1})$ is the product of the
+factors $f_l(h_{1,\beta_1(j)}, \ldots, h_{n,\beta_n(j)})$.
+
+(3) The monomial comes from the sequences $(g^1, \ldots, g^m)$ in which,
+for each $i$, each $b$ occurs $\mu_{i,b}$ times among the $g^j_i$, each
+with the coefficient $\prod_j f(g^j)$; writing $g^j_i = h_{i, \beta_i(j)}$,
+each such sequence comes from $\prod_{i,b} \mu_{i,b}!$ families $\beta$.
+
+By Lemma~\ref{context:lem-cover-contexts}(5), $\mathrm{Gen}(y)$ is the set
+of the $y^{(a)}$ of (1) that lie in $\Gamma_k$, distinct families $a$ of
+residues giving distinct elements; by (1) they have the cycle types of $y$
+on every component, and (2) gives the last two statements.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{context:thm-support-twists}]
+\emph{Readings.} Let $W$ be a cover context of $y \in \Gamma_k$. An
+interaction over $X + W$ whose residual is a variant of the target links
+every literal, as the target has none; its residual is made of the markers
+of its instances of clauses, which are plain terms, so it has $m$
+instances of the clause on $\sy c_m$ for each $m$; and the literals of its
+instances of $X$ are linked to the literals $\check t$ of these instances,
+which are as many as the positions of $kK$, so it has $k$ instances of
+$X$. So the classes of the pre-interactions
+over the target, refined by the degrees of the instances of $X$, number
+the reading of $W$. As in the proof of
+Proposition~\ref{context:prop-twists}, the numbers of the classes of
+pre-interactions of each degree over each list are determined by the
+counts, refined by degree; so equal counts beside $W$ give equal readings.
+By Lemma~\ref{context:lem-cover-contexts}(1) and (3), the reading of $W$
+is $\frac{1}{k!\, |\hat R|} \sum_{r \in \hat R} T(r)$, with $\hat R$ as in
+its part (2).
+
+\emph{(1) implies (2) and (3)}, as the first statement of
+Proposition~\ref{context:prop-twists} implies its last, cover contexts
+being plain programmes, whose objects have trivial groups.
+
+\emph{(2) gives the unit sums.} Suppose (2). For $t \in \Gamma_k$, the
+reading of $W^\circ(t)$ is $\frac{1}{k!\, |\hat R(t)|} f(\hat R(t))$, with
+$f(R) := \sum_{r \in R} T(r)$, by
+Lemma~\ref{context:lem-cover-contexts}(2). By its part (5), the groups
+$\hat R(t')$ contained in $\hat R(t)$ are those with $t' \in \hat R(t)$,
+and $\hat R(t)$ is the disjoint union of the sets $\mathrm{Gen}(t')$,
+$t' \in \hat R(t)$, each contained in $\hat R(t')$; so $f(\hat R(t))$ is
+the sum of the $U(t')$ over the groups $\hat R(t') \subseteq \hat R(t)$,
+one $t'$ for each. Möbius inversion on the finite set of the groups
+$\hat R(t)$, ordered by inclusion, then gives each $U(s)$ from the
+readings: $U_X(s) = U_Y(s)$ for every $k$ and every $s \in \Gamma_k$. We
+call this (U).
+
+\emph{(U) implies (1).} By Lemma~\ref{context:lem-cover-contexts}(3) and
+(4), each $P(k, M)$ is a sum of unit sums with coefficients that do not
+depend on the programme. So (U) gives $X$ and $Y$ the same numbers of
+classes of pre-interactions beside every programme $W$ with trivial groups
+and finitely many classes, and the induction and the inclusion and
+exclusion of the proof of Proposition~\ref{context:prop-twists} give (1).
+
+\emph{(U) implies (4).} If $X$ has no class, (U) for $k := 1$ and $s := 1$
+gives $\chi_Y(1; z) = \chi_X(1; z) = 0$, so $Y$ has none either. Otherwise
+$1 \in S_X$ and $1 \in B_i(X)$ for every $i$. Let $L$ be a finite set of
+levels, $\Sigma_L$ the set of the triples $(l, i, h)$ with $l \in L$ and
+$h \in B_i(X)$, $N_L$ the set of the $lo$ with $(l, i, h) \in \Sigma_L$ and
+$o \in O(h)$, and $J_L$ the finite set of the families
+$a = (a_n)_{n \in N_L}$ of residues prime to $n$ that are admissible at
+$(l, h)$ for every $(l, i, h) \in \Sigma_L$. Take variables
+$x^{(l)}_{i,h}$ for $(l, i, h) \in \Sigma_L$, and $t_l$ for $l \in L$, and
+put
+\begin{leftdisplay}
+  \lambda^X_a := \sum_{l \in L} t_l\, F^{(l)}_{f^X_{a,l}}, \qquad
+  f^X_{a,l}(g) := \chi_X(\tau^a_l(g); z^l),
+\end{leftdisplay}
+with $F^{(l)}$ formed as in Lemma~\ref{context:lem-unit-sums}(3) with the
+variables $x^{(l)}$ and $B_i := B_i(X)$: polynomials over $\mathbb{Q}$ in
+the $x$, the $t$ and $z$. Let $\lambda^Y_a$ be the same with $\chi_Y$, on
+the same variables. Let $V$ be the set of the variables $x$, and
+$\pi_V(p)$ the part of a polynomial $p$ made of the monomials in which
+every variable of $V$ occurs.
+
+(i) $\pi_V$ of $\sum_{a \in J_L} (\lambda^X_a)^N$ and of
+$\sum_a (\lambda^Y_a)^N$ agree for every $N$. A monomial
+$\prod_l t_l^{m_l} \prod x^{\mu}$ in which every variable of $V$ occurs has
+$\sum_h \mu^{(l)}_{i,h} = m_l$ for each $l$ and $i$; let $y \in G \wr \mathfrak{S}_k$ have,
+for each $l$, $m_l$ cycles of length $l$, the components on $K_i$ of whose
+holonomies are the $h \in B_i(X)$, each $\mu^{(l)}_{i,h}$ times. The
+triples $(l_c, i, h_{c,i})$ of $y$ are those of $\Sigma_L$ and its orbit
+lengths are $N_L$, so the families of
+Lemma~\ref{context:lem-unit-sums}(1) with $y^{(a)} \in \Gamma_k$ are
+those of $J_L$; by that lemma, the coefficient of the monomial is
+$N!\, U(y) / (\prod_l m_l!\, \prod \mu!\, c(y))$, alike for $X$ and $Y$ by
+(U).
+
+(ii) With $p|_S$ the polynomial $p$ with the variables of $S$ set to $0$,
+$\pi_V(p) = \sum_{S \subseteq V} (-1)^{|S|} p|_S$. So, with a further
+variable $u$,
+\begin{leftdisplay}
+  \sum_{S \subseteq V} (-1)^{|S|} \sum_{a \in J_L}
+  \exp(u\, \lambda^X_a|_S) = \sum_{S \subseteq V} (-1)^{|S|}
+  \sum_{a \in J_L} \exp(u\, \lambda^Y_a|_S)
+\end{leftdisplay}
+as power series in $u$ with polynomial coefficients. Exponentials of
+distinct polynomials $\mu_1, \ldots, \mu_q$ are linearly independent over
+$\mathbb{Q}$: at a rational point where the $\mu_j$ take distinct values
+$\xi_j$, $\sum_j c_j \exp(u \xi_j) = 0$ gives $\sum_j c_j \xi_j^N = 0$ for
+$N < q$, hence $c = 0$. Call a polynomial \emph{full} when every variable of
+$V$ occurs in it; $\lambda|_S$ is full only if $S = \emptyset$. So the full
+$\lambda^X_a$ and the full $\lambda^Y_a$ form the same multiset.
+
+(iii) The family $a = 1$ lies in $J_L$, with $\tau^1_l(h) = h$, and
+$\lambda^X_1$ is full: for $(l, i, h) \in \Sigma_L$ some $g \in S_X$ has
+$g_i = h$, and the coefficient of $t_l \prod_i x^{(l)}_{i, g_i}$ is
+$\chi_X(g; z^l) \ne 0$. So $\lambda^X_1 = \lambda^Y_a$ for some
+$a \in J_L$, that is,
+$\chi_Y(\tau^a_l(g); z) = \chi_X(g; z)$ for every
+$g \in \prod_i B_i(X)$ and $l \in L$. As $\tau^a_l$ is injective, it maps
+$S_X$ into $S_Y$ injectively; the same argument with $X$ and $Y$ exchanged
+gives $|S_Y| \le |S_X|$, so $\tau^a_l(S_X) = S_Y$ for $l \in L$.
+
+(iv) Let $A_L$ be the set of the $a \in J_L$ with these properties at every
+$l \in L$: finite, not empty, and mapped into $A_{L'}$ by the restriction
+to $N_{L'}$ when $L' \subseteq L$, as admissibility at $(l, h)$ and
+$\tau^a_l$ involve only the $a_{lo}$. By König's lemma, applied to the
+sets $A_{\{1, \ldots, N\}}$, there are families
+$a^{(N)} \in A_{\{1, \ldots, N\}}$ each the restriction of the next;
+integers $k_n \equiv a^{(N)}_n \pmod n$ for $n \in N_{\{1, \ldots, N\}}$,
+and $k_n := 1$ for the other $n$, form a unit family that relates $X$ and
+$Y$ by a support twist.
+
+\emph{(3) implies (4).} If no component has two positions, every $A_i$ is
+trivial, and the reading of the cover context $W(1)$ with one copy, which
+is padded, is $\chi(1; z)$; so $\chi_X = \chi_Y$, and $k_e := 1$ relates
+$X$ and $Y$ by a support twist. Otherwise let $K_{i_0}$ have two positions or
+more, and call $y \in \Gamma_k$ padded when, for each orbit length
+$m \ge 2$ of $\langle y \rangle$, $y$ moves $m$ copies of $K_{i_0}$
+cyclically without rotating them. Then every $t \in \hat R(y)$ is padded:
+on such a cycle $t$ agrees with $y^{a_m}$, which moves the copies along
+cycles of the length of its orbits there, without rotating them. So, by
+Lemma~\ref{context:lem-cover-contexts}(2)(b), the readings of the padded
+cover contexts $W(t)$, $t \in \hat R(y)$, give $U(y)$ as above, for every
+padded $y$. In (i) to (iv), add to $\Sigma_L$ the triples $(m, i, 1)$ for
+$m \in N_L \setminus L$, $m \ge 2$, and every $i$, with variables
+$x^{(m)}_{i,1}$ and $t_m$ and the terms $t_m \chi(1; z^m) \prod_i
+x^{(m)}_{i,1}$ in each $\lambda_a$; they add no modulus and no condition of
+admissibility. The elements $y$ of (i) then have only trivial holonomies on
+their cycles of a length $m \in N_L \setminus L$, every orbit length
+$m \ge 2$ of $\langle y \rangle$ lies in $N_L$, and $y$ has a cycle of
+length $m$ with the holonomy $1$ on $K_{i_0}$; so $y$ is padded, and (i) to
+(iv) go through.
+
+\emph{(4) implies (1).} Let $\kappa$ be a support twist, $W$ a programme
+with trivial groups and finitely many classes, the general case following
+by inclusion and exclusion as in the proof of
+Proposition~\ref{context:prop-twists}, and $k$, $M$ and a list $K'$ given.
+In $(\ast)$ for $X$, refined by degree, the terms in which some holonomy
+$h_c$ lies outside $S_X$ vanish; in the others every $h_{c,i}$ lies in
+$B_i(X)$, where $\kappa$ is admissible. Fix such $\phi$, $\phi_W$ and $h$,
+let $\gamma$ be the permutation of that proof, and $\gamma'$ the
+permutation that acts as $\gamma^{k_e}$ on each orbit of length $e$; by
+Lemma~\ref{context:lem-orbit-lengths}(2),
+$\mathrm{Fix}_{\mathcal{L}}(\gamma') = \mathrm{Fix}_{\mathcal{L}}(\gamma)$.
+On the copies of $K_i$ along a cycle $c$ of $\phi$ of length $l$, $\gamma'$
+acts as the element $y^{(a)}$ of the proof of
+Lemma~\ref{context:lem-unit-sums}(1), with $a_{lo} := k_{lo}$: it moves the
+copies by $t \mapsto t + r$, rotating the copy $v_t$ by $h^{\varepsilon_t}
+g$; on an instance of $W$ on a cycle of $\phi_W$ of length $l$ it acts as
+$\gamma^{k_l}$. Let $\rho$ send, on each component $K_i$ and each cycle
+$c$, the copy $v_t$ to $v_{t'}$ with $r t' \equiv t \pmod l$, and, on each
+cycle $(u_0 \cdots u_{l-1})$ of $\phi_W$, the instance $u_t$ to $u_{t'}$
+with $k_l t' \equiv t$; as an element of $\Gamma_k \times \Pi_W$ it maps
+$\mathcal{L}$ onto itself. Then $\rho \gamma' \rho^{-1}$ moves the copies
+of every component along the cycles of $\phi$, $v_s \mapsto v_{s+1}$, with
+the rotation $h^{\varepsilon_{rs \bmod l}} g$ at $v_s$ on $K_i$, whose
+product along $c$ is $h^r g^l = \tau^\kappa_l(h_{c,i})$, and it acts as
+$\gamma$ on the instances of $W$, as in that proof. So
+$\Phi(\phi, \phi_W, h) = \Phi(\phi, \phi_W, \tau(h))$, with
+$\tau(h) := (\tau^\kappa_{l_c}(h_c))_c$. As $\tau^\kappa_l$ maps $S_X$
+bijectively onto $S_Y$, substituting $\tau(h)$ for $h$ in $(\ast)$ for $Y$,
+whose terms with a holonomy outside $S_Y$ vanish, and using
+$\chi_Y(\tau^\kappa_l(h_c); z) = \chi_X(h_c; z)$, gives $(\ast)$ for $X$.
+So the pre-interactions of $X + W$ and $Y + W$ have the same numbers of
+classes, and so, by the induction of that proof, have the interactions.
+
+\emph{Finitely many contexts.} For a family $B = (B_i)_i$ of sets
+$B_i \subseteq A_i$, whether $X$ and $Y$ with $B_i(X) = B_i$ are related
+by a support twist depends only on $B$ and on the set $C$ of the maps
+$f \colon \prod_i B_i \to G$, $g \mapsto (f_i(g_i))_i$, with
+$f(S_X) = S_Y$ and $\chi_Y(f(g); z) = \chi_X(g; z)$ for $g \in S_X$: the
+condition is that some unit family $\kappa$, admissible on $B$, has
+$\tau^\kappa_l \in C$ at every level, $\tau^\kappa_l$ read on
+$\prod_i B_i$. There are finitely many pairs $(B, C)$. For each pair for
+which no unit family exists, (iv) gives a level $N_{B,C}$ such that no
+family in $J_{\{1, \ldots, N_{B,C}\}}$ meets the condition at the levels up
+to $N_{B,C}$; let $N_0$ be the largest. In (i) to (iii) with
+$L := \{1, \ldots, N_0\}$, for $X$ and $Y$ and with $X$ and $Y$
+exchanged, the argument of (ii) needs the powers $N$ only up to the number
+of the distinct polynomials $\lambda^X_a|_S$ and $\lambda^Y_a|_S$, which
+is bounded in terms of $K$ and $N_0$; so (i) to (iii) use the unit sums of
+the $y$ with at most $k_0$ copies, for some $k_0$ that depends only on
+$K$, and the inversion uses the readings of the ring-cover contexts
+$W^\circ(t)$ with at most $k_0$ copies, finitely many up to the choice of
+the transversals and of the fresh symbols, on which the readings do not
+depend. Equal counts beside these give, by (iii), a family that meets the
+condition at the levels up to $N_0$, so that a unit family exists, and $X$
+and $Y$ are related by a support twist.
+
+\emph{Semiregular actions.} Then every unit family is admissible
+everywhere, and $\tau^\kappa_l$ is a bijection of $G$. If
+$\chi_Y(\tau^\kappa_l(h); z) = \chi_X(h; z)$ for every $h \in G$, then
+$\tau^\kappa_l(S_X) = S_Y$; conversely, if $\kappa$ is a support twist and
+$h \notin S_X$, then $\tau^\kappa_l(h) \notin S_Y$, and both sides vanish.
+
+\emph{One component.} Let $\kappa$ be a support twist and $l$ the exponent
+of $G = A_1$. For $h \in S_X$, $\tau^\kappa_l(h) = h^r g^l = h^r$, with
+$r \equiv k_{lo} \pmod l$ prime to $l$, hence to the order of $h$. As
+$S_X$ is a union of groups, $h^r \in S_X$; so $\tau^\kappa_l(S_X) \subseteq
+S_X$, and $S_Y = S_X$. As $h$ and $h^r$ generate one group, a framed image
+contains $h$ exactly when it contains $h^r$; so
+$\chi_Y(h; z) = \chi_Y(h^r; z) = \chi_X(h; z)$ on $S_X = S_Y$, and both
+vanish elsewhere. Conversely, $k_e := 1$ relates two programmes with one
+character. Equal characters and equal obligations give the same counts
+beside every programme (Corollary~\ref{cor:factoring}(2)).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{context:prop-levels}]
+The group $U$ acts on $G$ componentwise by the order: $u = (u_c)_c$ raises
+each component $h_i$ of order $p^c$, $c \ge 1$, to the power $u_c$. At the
+level $l = p^b l'$, with $l'$ prime to $p$, $\tau^\kappa_l$ is the action
+of the \emph{window} $w(l) := (k_{l p^c} \bmod p^c)_c$. Let $C$ be the set
+of the $u \in U$ with $\chi_Y(u h; z) = \chi_X(h; z)$ for every
+$h \in G$: it is empty, or a coset of the group of the $u$ with
+$\chi_X(u h; z) = \chi_X(h; z)$ for every $h$, as $U$ is abelian. Let
+$\mathrm{hd}$ and $\mathrm{tl}$ send $u$ to $(u_c)_{c < a}$ and to
+$(u_{c+1} \bmod p^c)_{c < a}$ in
+$\prod_{1 \le c < a} (\mathbb{Z}/p^c)^\times$, two homomorphisms. The
+windows $w_b := w(p^b)$ have $\mathrm{tl}(w_b) = \mathrm{hd}(w_{b+1})$, as
+both are $(k_{p^{b+c+1}} \bmod p^c)_c$. Conversely, a sequence
+$(w_b)_{b \ge 0}$ in $U$ with $\mathrm{tl}(w_b) = \mathrm{hd}(w_{b+1})$
+for every $b$ is the sequence of the windows of a unit family with
+$w(p^b l') = w_b$ for all $b$ and $l'$: for $n = p^s l'$, take $k_n \equiv 1$
+modulo $l'$ and $k_n \equiv$ the component $c$ of $w_{s-c}$ modulo $p^c$,
+for $c := \min(s, a)$, by the Chinese remainder theorem; the conditions
+modulo $p^{c'}$ for the other $c' \le \min(s, a)$ follow, as the tails and
+heads agree. So some unit family has the property at every level exactly
+when such a sequence lies in $C$.
+
+Let $C_1 := C$ and $C_{j+1} := C \cap \mathrm{tl}^{-1}(\mathrm{hd}(C_j))$,
+the set of the $w \in C$ that begin a sequence of $j + 1$ windows in $C$,
+each tail the next head. Images, preimages and intersections of cosets are
+cosets or empty, so each $C_j$ is a coset or empty, and
+$C_{j+1} \subseteq C_j$ by induction. If $C_{j+1} = C_j$, then
+$C_{j+2} = C_{j+1}$, and each $w \in C_j$ has
+$\mathrm{tl}(w) = \mathrm{hd}(w')$ for some $w' \in C_j$; so, if moreover
+$C_j$ is not empty, an infinite sequence in $C$ exists. A coset strictly
+inside another has at most half its elements; as $|C_1| \le |U| <
+2^{N-1}$, if $C_N$ is not empty, the inclusions
+$C_N \subseteq \cdots \subseteq C_1$ are not all strict, and some
+$C_j = C_{j+1}$ is not empty. A unit family with the property at the levels
+$1, p, \ldots, p^{N-1}$ has its windows there in $C$, so $C_N$ is not
+empty.
+
+For the last statement, run the proof of
+Theorem~\ref{context:thm-support-twists} with $L := \{1, p, \ldots,
+p^{N-1}\}$: the elements $y$ of (i) have cycles of copies of these lengths,
+and so have the $t \in \hat R(y)$, whose cycles of copies on a cycle of
+$y$ have lengths dividing its length; the family of (iii), extended by
+$k_n := 1$ outside $N_L$, has the property at these levels on all of $G$,
+by the semiregular case, and the first part gives a twist.
+\end{proof}
+
+\paragraph{Readings of some cover contexts.} We compute the readings
+claimed in Section~\ref{sec:context}, using
+Lemmas~\ref{context:lem-cover-contexts} and~\ref{context:lem-unit-sums};
+in the examples all classes have degree $1$, so we read the readings at
+$z := 1$.
+
+\emph{Example~\ref{context:ex-support-twist}(3).} On the copy $0$ the
+positions of $K_1$ are fixed, those of the triangle have orbits of length
+$3$ and those of the hexagon of length $6$; on the copies $1$, $2$, $3$ the
+position of $\sy u^+(w)$ and those of the triangle and the hexagon have
+orbits of length $3$, and the two positions on $\sy r$ one orbit of length
+$6$. An element that agrees with $y^{a_3}$ and $y^{a_6}$ on these classes
+moves the copies $1$, $2$, $3$ of $K_1$ by $a_3$ at $\sy u$ and by $a_6$ at
+$\sy r$, so $\hat R(y)$ asks $a_3 \equiv a_6 \pmod 3$ and is $\langle y
+\rangle$, of order $6$. On the copy $0$ and the cycle of the copies $1$,
+$2$, $3$, $y^j$ has the holonomies $(0, 1, 1)$ and $(s, 0, 0)$ for
+$j = 1$, $(0, 2, 5)$ and $(s, 0, 0)$ for $j = 5$, $(0, 2, 2)$ and $1$ for
+$j = 2$, $(0, 1, 4)$ and $1$ for $j = 4$; $y^3$ fixes the four copies, with
+the holonomies $(0, 0, 3)$, $(s, 0, 0)$, $(s, 0, 0)$, $(s, 0, 0)$, and $y^0$
+with trivial ones. With one fixed copy and one $3$-cycle,
+$k!/z_\mu \cdot 3^3 = 8 \cdot 27 = 216$. The characters of $X'$ and $Y'$
+are those of $X$ and $Y$ plus $18$ on $\langle (s, 0, 0) \rangle$; they
+are $42$ at $1$, both $12$ at $(0, 2, 2)$, $(0, 1, 4)$ and $(0, 0, 3)$, and
+$\chi_{X'}(0, 1, 1) = \chi_{X'}(0, 2, 5) = 12$ while $Y'$ has $0$ there. So
+$T(y) = T(y^5)$ is $216 \cdot 12 \cdot 18 = 46656$ for $X'$ and $0$ for
+$Y'$; $T(y^2) = T(y^4) = 216 \cdot 12 \cdot 42 = 108864$ for both. For
+$y^3$, $\chi(s, 0, 3) = 0$, so only the $4 \cdot 3!^2 \cdot 4! = 3456$
+matchings that put $(0, 0, 3)$ together count, and
+$T(y^3) = 3456 \cdot 12 \cdot 18^3 = 241864704$; and
+$T(1) = 4!^3 \cdot 42^4 = 43016085504$, both for $X'$ and $Y'$. Dividing the
+sums by $4! \cdot 6 = 144$ gives the readings $300404592$ and $300403944$.
+
+\emph{One component.} Let $K$ be the list, labelled by itself, of the
+literals $\sy p^+(x_i, x_{i+1}, w)$, $i \in \mathbb{Z}/3$, and
+$\sy q^+(v_j, v_{j+1}, w)$, $j \in \mathbb{Z}/6$. Its automorphisms fix
+$w$ and rotate the triangle and the hexagon independently, so
+$G = \mathbb{Z}/3 \times \mathbb{Z}/6$ acts faithfully but not
+semiregularly on its nine positions, and $K$ has one variable component.
+Let $Z_1$ and $Z_2$ be the programmes of
+Theorem~\ref{context:thm-groups-see-more} with this $K$ in place of
+theirs, and the obligations $\sy p^+(u_1, u_2, u_3)$ and
+$\sy q^+(u_1, u_2, u_3)$. Let $y \in \Gamma_3 = G \wr \mathfrak{S}_3$
+move three copies along one cycle with the holonomy $h := (1, 1)$, for
+which $O(h) = \{3, 6\}$: the orbits of $\langle y \rangle$ have $9$
+elements on the triangles and $18$ on the hexagons. As every pair of
+rotations is an automorphism, $\hat R(y)$ is the set of the elements that
+agree with $y^{a_9}$ and $y^{a_{18}}$ on these classes with
+$a_9 \equiv a_{18} \pmod 3$, of order $54$; as $\Gamma_3 = G \wr
+\mathfrak{S}_3$, $T(r) = 3!\, \omega(r)$, and the reading
+of $W^\circ(y)$ is $\frac{1}{54} \sum_{r \in \hat R(y)} \omega(r)$. If $3$
+does not divide $a_9$, the element moves the copies along one cycle with
+the holonomy $(a_9 \bmod 3, a_{18} \bmod 6)$, which is $(1, 1)$, $(1, 4)$,
+$(2, 2)$ or $(2, 5)$, each for $9$ of the $36$ pairs; otherwise it fixes
+the copies, acting on each by $(a_9/3, a_{18}/3)$, which runs over $G$ once.
+So the reading is
+\begin{leftdisplay}
+  \tfrac{1}{54} \Bigl( \sum_{g \in G} \chi(g)^3 + 9 \bigl(\chi(1, 1) +
+  \chi(1, 4) + \chi(2, 2) + \chi(2, 5)\bigr) \Bigr).
+\end{leftdisplay}
+For $Z_1$, $\chi$ is $12$ at $(0, 0)$, $6$ at the other elements of $C$ and
+of $D$, and $0$ elsewhere, and for $Z_2$ likewise with $C^*$ and $D^*$; so
+$\sum_g \chi(g)^3 = 12^3 + 7 \cdot 6^3 = 3240$ for both, the brackets are
+$24$ and $12$, and the readings are $64$ and $62$.
+
+\emph{Three directed cycles.} Let $K$ be the list, labelled by itself, of
+the literals $\sy s_i^+(x_{i,j}, x_{i,j+1})$, $j \in \mathbb{Z}/e_i$, with
+$(e_1, e_2, e_3) := (3, 9, 27)$ and three symbols $\sy s_i$, so that
+$G = \mathbb{Z}/3 \times \mathbb{Z}/9 \times \mathbb{Z}/27$ acts
+semiregularly on each component. Let $X$ have two classes, of degree $1$,
+with the framed images $A := \langle (1, 1, 1) \rangle$ and
+$B := \langle (0, 2, 1) \rangle$, and $Y$ two with $A' := \langle (2, 1, 1)
+\rangle$ and $B$, with the same obligations; each class adds $27$ on its
+framed image.
+
+(a) \emph{No twist.} At the level $1$, $\tau^\kappa_1(1, 1, 1) =
+(k_3, k_9, k_{27})$ must lie in $A'$, the elements of $B$ having the first
+component $0$: so $k_9 \equiv k_{27} \pmod 9$ and $k_3 \equiv -k_{27}
+\pmod 3$. At the level $3$, $(k_9, k_{27}, k_{81})$ must lie in $A'$:
+$k_{27} \equiv k_{81}$ and $k_9 \equiv -k_{81} \pmod 3$. Together,
+$k_{27} \equiv k_9 \equiv -k_{27} \pmod 3$, which is false.
+
+(b) \emph{A twisted form.} Let $v$ negate the components of order $3$ and
+keep the others. Then $\chi_Y = \chi_X \circ v$: $\chi_Y = \chi_X \circ
+\nu_1$ for the negation $\nu_1$ of the first component, and
+$v \circ \nu_1$, which negates the components of order $3$ on the second
+and third cycles, exchanges the elements $(0, 3t, 3t)$ of $A$ with the
+elements $(0, 6t, 3t)$ of $B$, $t$ prime to $3$, fixes the other elements
+of $A \cup B$ outside $A \cap B$, and maps $A \cap B$ onto itself, so that
+it keeps $\chi_X$. On the elements
+$G_{\le 9}$ whose components have orders at most $9$,
+$\chi_X = 27\, ([\cdot \in \langle (0, 3, 3) \rangle] +
+[\cdot \in \langle (0, 6, 3) \rangle])$, and the map $s$ that negates the
+components of order $3$ exchanges these two groups.
+
+(c) \emph{Short orbits confuse them.} Let $t \in G \wr \mathfrak{S}_k$ have all its orbit
+lengths in $\{1, 3, 9, 27\}$. Its families $a$ in
+Lemma~\ref{context:lem-unit-sums} are all the families of residues prime
+to the orbit lengths, and $\tau^a_l$ raises a component of order $o$ to the
+power $a_{lo}$. Replace $a$ by $a'$ with $a'_m := v_m a_m$, where
+$v_1 = v_9 = v_{27} = 1$ and $v_3 = -1$: then $v \circ \tau^a_l =
+w^{(l)} \circ \tau^{a'}_l$, where $w^{(l)}$ raises a component of order
+$o$ to the power $v_o v_{lo}^{-1}$. It is the identity for $l = 1$ and
+$l = 27$, $s$ on $G_{\le 9}$ for $l = 3$, and $-1$ on the elements of order
+$3$ for $l = 9$, the only elements at which it is read, as $lo \le 27$; so
+$\chi_X \circ w^{(l)} = \chi_X$ there, by (b) and as a character takes one
+value at $g$ and $-g$. So $U_Y(t) = U_X(t)$; and so for every
+$t \in \Gamma_k$ with these orbit lengths, as $U$ is invariant under
+conjugation and vanishes at the $t$ that are conjugate to no element of
+$G \wr \mathfrak{S}_k$, by Lemma~\ref{context:lem-unit-sums}. A ring-cover context
+$W^\circ(y)$
+whose orbit lengths divide $27$ reads a sum of the $U(t)$,
+$t \in \hat R(y)$, whose orbit lengths divide those of $y$; so it reads $X$
+and $Y$ alike.
+
+(d) \emph{A separating ring cover.} Let $y \in G \wr \mathfrak{S}_4$ fix
+the copy $0$,
+acting on it by $(0, 1, 1)$, and move the copies $1$, $2$, $3$ along a
+cycle with the holonomy $(1, 1, 1)$: its orbit lengths are $1$, $9$, $27$
+and $81$, the positions of each cycle of $K$ on the copy $0$, and on the
+other copies, lie in one class, and $\hat R(y)$ is the set of the
+$y^{(a)}$, $a = (a_9, a_{27}, a_{81})$, of order $9 \cdot 27 \cdot 81 =
+19683$. By Lemma~\ref{context:lem-unit-sums}(2), $T(y^{(a)}) = 0$ unless
+$3$ divides all or none of the $a_m$. If none,
+$T(y^{(a)}) = 216\, \chi(0, a_9, a_{27})\, \chi(a_9, a_{27}, a_{81})$, with
+the components read modulo $3$, $9$ and $27$. Here $\chi(0, a_9, a_{27})$
+is $27$ when $a_9 \equiv 2 a_{27} \pmod 9$ and $0$ otherwise, for both
+programmes, and then $a_9 \equiv -a_{27} \pmod 3$; and
+$\chi(a_9, a_{27}, a_{81})$ is $27$ when $a_{27} \equiv a_{81} \pmod 9$
+and, for $X$, $a_9 \equiv a_{81}$, for $Y$, $a_9 \equiv -a_{81} \pmod 3$.
+Only $Y$'s condition can hold, for the $18 \cdot 9 = 162$ families with
+$a_9 \equiv 2 a_{27}$ and $a_{81} \equiv a_{27}$, which add
+$216 \cdot 27^2 \cdot 162 = 25509168$ to $Y$'s sum and nothing to $X$'s.
+If $3$ divides all, the copies are fixed, with the holonomies
+$(0, 3x, 3y')$ on the copy $0$ and $(x, y', w)$ on the others, where
+$x := a_9/3$, $y' := a_{27}/3$ and $w := a_{81}/3$. The characters of $X$
+and $Y$ differ only on $A \cup A'$ outside $A \cap A'$, at elements whose
+third component is prime to $3$; such a holonomy needs $w$ prime to $3$,
+$y' \equiv w \pmod 9$ and $x \ne 0$, and then the only matching with a
+nonzero term puts $(0, 3x, 3y')$, at which both characters are $27$,
+together, and $(x, y', w)$ on the other three copies, which lies in $A$
+when $x \equiv w$ and in $A'$ when $x \equiv -w \pmod 3$. Exchanging $x$
+and $-x$ exchanges these, so the two sums agree. The readings differ by
+$25509168/(4! \cdot 19683) = 54$, more for $Y$.
+
+(e) \emph{A separating cover without rings.} Add to $y$ a cycle of the
+copies $4, \ldots, 12$ with the holonomy $(0, 3, 3)$, rotating only from
+the copy $12$ back to the copy $4$: the orbit lengths
+stay $1$, $9$, $27$ and $81$, and $\hat R(y)$ is again the set of the
+$y^{(a)}$, of order $19683$. Take $T_9$ and $T_{27}$ with positions of the
+copy $0$, and $T_{81}$ with the positions $(4, p)$ and $(5, p + 1)$ of the
+third cycle of $K$, which lie in different orbits, as the holonomy $3$
+rotates its $27$ positions by $3$. By
+Lemma~\ref{context:lem-cover-contexts}(2)(a) and (c), the reading of
+$W(y)$, with $13$ copies, is
+$\frac{1}{13!\, 19683} \sum_{r \in \hat R(y)} T(r)$. On the new cycle,
+$y^{(a)}$ moves the copies of the three cycles of $K$ along
+$\gcd(a_9, 9)$, $\gcd(a_{27}, 9)$ and $\gcd(a_{81}, 9)$ cycles, so
+$T(y^{(a)}) = 0$ unless these agree. If they are $1$, there are one fixed
+copy, one $3$-cycle and one $9$-cycle, and
+\begin{leftdisplay}
+  T(y^{(a)}) = 13!\, 729\; \chi(0, a_9, a_{27})\,
+  \chi(a_9, a_{27}, a_{81})\, \chi(0, 3a_{27}, 3a_{81});
+\end{leftdisplay}
+by (d), the product of the first two factors is $0$ for $X$, and for $Y$ it
+is $27^2$ at $162$ families, at which $a_{81} \equiv a_{27} \pmod 9$, so
+that $(0, 3a_{27}, 3a_{81}) \in A \cap A'$ and the last factor is $27$.
+If they are $3$, the new cycle splits into three $3$-cycles with the
+holonomy $(0, 3y', 3w)$, with $y'$ and $w$ prime to $3$, at which both
+characters are $27$, and the argument of (d) applies; if they are $9$, no
+holonomy has a third component prime to $3$. So the readings differ by
+$162 \cdot 13!\, 729 \cdot 27^3 / (13!\, 19683) = 162 \cdot 729 = 118098 =
+2 \cdot 3^{10}$, more for $Y$.
+
+\emph{Two copies of the triangle and the hexagon.} With four symbols, the
+list made of two directed triangles and two directed hexagons has the group
+$(\mathbb{Z}/3 \times \mathbb{Z}/6)^2$, acting semiregularly on each
+component. Programmes with the same obligations and two classes of degree
+$1$, with the framed images $C \times 1$ and $1 \times C$, and with
+$C \times 1$ and $1 \times C^*$, are not related by a twist: at the level
+$1$, the element $(1, 1, 0, 0)$ asks $k_3 \equiv k_6 \pmod 3$, and
+$(0, 0, 1, 1)$ asks $k_3 \equiv -k_6 \pmod 3$. So a ring-cover context
+separates them (Theorem~\ref{context:thm-support-twists}). With two
+symbols the two triangles, and the two hexagons, are variants of each
+other, and the theorem does not apply.
+
 \subsubsection{Counts under structural maximality}%
 \label{context:app-sm-counts}
 

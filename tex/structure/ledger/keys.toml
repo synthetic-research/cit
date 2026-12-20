@@ -862,3 +862,18 @@ label = "plain:ex-one-instance"
 
 [STR-292]
 label = "plain:cor-twists-decide"
+
+[STR-293]
+label = "context:thm-support-twists"
+
+[STR-294]
+label = "context:prop-levels"
+
+[STR-295]
+label = "context:ex-support-twist"
+
+[STR-296]
+label = "context:lem-cover-contexts"
+
+[STR-297]
+label = "context:lem-unit-sums"
