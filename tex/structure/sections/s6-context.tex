@@ -1868,13 +1868,15 @@ obligations and finitely many classes, all over one list, labelled by
 itself, whose values are literals with one sign for each symbol and which
 has one variable component: there too plain contexts see the whole
 character (Theorem~\ref{context:thm-support-twists}, with modules read as
-after Theorem~\ref{context:thm-groups-see-more}). On lists split into two
-parts, with infinitely many objects over a part, the probes below read the
-character part by part, without semiregularity: sums of two probes, one on
-each part, read the average of the character of the objects over the
-whole list over the generators of the cyclic subgroups that its two
-components generate, which is all that contexts see there
-(Theorem~\ref{context:thm-split-lists}).
+after Theorem~\ref{context:thm-groups-see-more}). On a list split into two
+parts with abelian groups, when the linked closures differ only in
+finitely many objects over the whole list and have objects over each part,
+infinitely many over one, contexts see these objects only through the
+average of their character over the generators of the cyclic subgroups
+that its two components generate; under the conditions of
+Theorem~\ref{context:thm-split-lists}(2), the probes below read this
+average part by part, without semiregularity, as sums of two probes, one
+on each part.
 
 The proof (Appendix~\ref{context:app-full-counts}) follows one plan for
 the three parts. Under completeness the labels at literal positions decide
@@ -2648,19 +2650,23 @@ none is $0$. So the condition of (1) is sufficient but not necessary when
 totals are infinite, and contexts then see less of $Z^*$ than its totals.
 Appendix~\ref{context:app-infinite-totals} makes this exact in three
 cases. When the list $K$ is the sum of two parts with abelian groups and
-the other objects have infinite fibres over a part, counts see the objects
-over $K$ only through an average of their character over the generators of
-cyclic subgroups, taken on each part separately; when, moreover, the
-values are literals, no two of them complementary, the parts have no
-common symbol and only finitely many other objects have symbols of both
-parts, they see exactly this average, through sums of two probes, one on
-each part (Theorem~\ref{context:thm-split-lists}). With infinite fibres
-over both parts, contexts with trivial groups see less: equal averages
-give equal counts beside them, equal counts beside them give equal sums of
-the character over unit powers taken orbit length by orbit length on each
-part, and neither converse holds; when one part is a single literal, their
-counts agree exactly when a support twist on the other part relates the
-objects over $K$ (Theorem~\ref{context:thm-split-plain} and
+the other objects include objects over each part, infinitely many over
+one, counts see the objects over $K$ only through an average of their
+character over the generators of cyclic subgroups, taken on each part
+separately; when, moreover, the list is labelled by itself, its values are
+literals on public symbols, no two of them complementary, the parts have
+no common symbol, the other objects with symbols of both parts are
+finitely many and lie over variants of the list, and infinitely many
+public symbols are unused, they see exactly this average, through sums of
+two probes, one on each part (Theorem~\ref{context:thm-split-lists}).
+With infinitely many objects over both parts, contexts with trivial groups
+see less: under the conditions of Theorem~\ref{context:thm-split-plain},
+equal averages give equal counts beside them, equal counts beside them
+give equal sums of the character over unit powers taken orbit length by
+orbit length on each part, and neither converse holds; when one part is a
+single literal $\sy k^+(w)$, their counts agree exactly when a support
+twist on the other part relates the objects over $K$
+(Theorem~\ref{context:thm-split-plain} and
 Example~\ref{context:ex-split-between}). On two triangles, where this
 average is the whole information, plain contexts decide
 (Theorem~\ref{context:thm-two-triangles}). And a clause

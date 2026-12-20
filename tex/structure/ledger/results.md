@@ -152,21 +152,21 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-131](#str-131) | Example 6.36 | Sixteen positions |  |  | [sections/s6-context.tex:1719](../sections/s6-context.tex#L1719) |
 | [STR-132](#str-132) | Theorem 6.37 | Wheels | by hand |  | [sections/s6-context.tex:1766](../sections/s6-context.tex#L1766) |
 | [STR-133](#str-133) | Theorem 6.38 | Full abstraction for counts | by hand |  | [sections/s6-context.tex:1835](../sections/s6-context.tex#L1835) |
-| [STR-267](#str-267) | Proposition 6.39 | Unit twists | by hand |  | [sections/s6-context.tex:1938](../sections/s6-context.tex#L1938) |
-| [STR-277](#str-277) | Proposition 6.40 | When twists change nothing | by hand |  | [sections/s6-context.tex:1961](../sections/s6-context.tex#L1961) |
-| [STR-268](#str-268) | Theorem 6.41 | Contexts with groups see more | by hand |  | [sections/s6-context.tex:1986](../sections/s6-context.tex#L1986) |
-| [STR-270](#str-270) | Proposition 6.42 | Plain contexts see the semiregular part | by hand |  | [sections/s6-context.tex:2046](../sections/s6-context.tex#L2046) |
-| [STR-271](#str-271) | Example 6.43 | Plain contexts see more than the semiregular part |  |  | [sections/s6-context.tex:2072](../sections/s6-context.tex#L2072) |
-| [STR-293](#str-293) | Theorem 6.44 | Support twists | by hand |  | [sections/s6-context.tex:2206](../sections/s6-context.tex#L2206) |
-| [STR-295](#str-295) | Example 6.45 | Admissibility on the support | by hand |  | [sections/s6-context.tex:2271](../sections/s6-context.tex#L2271) |
-| [STR-294](#str-294) | Theorem 6.46 | Finitely many levels | by hand |  | [sections/s6-context.tex:2365](../sections/s6-context.tex#L2365) |
-| [STR-260](#str-260) | Definition 6.47 | Linked closure |  |  | [sections/s6-context.tex:2457](../sections/s6-context.tex#L2457) |
-| [STR-261](#str-261) | Theorem 6.48 | Counts under structural maximality | by hand |  | [sections/s6-context.tex:2474](../sections/s6-context.tex#L2474) |
-| [STR-262](#str-262) | Example 6.49 | A linked closure |  |  | [sections/s6-context.tex:2533](../sections/s6-context.tex#L2533) |
-| [STR-278](#str-278) | Lemma 6.50 | Labels at required positions | by hand |  | [sections/s6-context.tex:2572](../sections/s6-context.tex#L2572) |
-| [STR-279](#str-279) | Example 6.51 | Labels that do not follow values |  |  | [sections/s6-context.tex:2602](../sections/s6-context.tex#L2602) |
-| [STR-272](#str-272) | Proposition 6.52 | Narrow contexts | by hand |  | [sections/s6-context.tex:2683](../sections/s6-context.tex#L2683) |
-| [STR-134](#str-134) | Corollary 6.53 | Counts and weights together | by hand |  | [sections/s6-context.tex:2719](../sections/s6-context.tex#L2719) |
+| [STR-267](#str-267) | Proposition 6.39 | Unit twists | by hand |  | [sections/s6-context.tex:1940](../sections/s6-context.tex#L1940) |
+| [STR-277](#str-277) | Proposition 6.40 | When twists change nothing | by hand |  | [sections/s6-context.tex:1963](../sections/s6-context.tex#L1963) |
+| [STR-268](#str-268) | Theorem 6.41 | Contexts with groups see more | by hand |  | [sections/s6-context.tex:1988](../sections/s6-context.tex#L1988) |
+| [STR-270](#str-270) | Proposition 6.42 | Plain contexts see the semiregular part | by hand |  | [sections/s6-context.tex:2048](../sections/s6-context.tex#L2048) |
+| [STR-271](#str-271) | Example 6.43 | Plain contexts see more than the semiregular part |  |  | [sections/s6-context.tex:2074](../sections/s6-context.tex#L2074) |
+| [STR-293](#str-293) | Theorem 6.44 | Support twists | by hand |  | [sections/s6-context.tex:2208](../sections/s6-context.tex#L2208) |
+| [STR-295](#str-295) | Example 6.45 | Admissibility on the support | by hand |  | [sections/s6-context.tex:2273](../sections/s6-context.tex#L2273) |
+| [STR-294](#str-294) | Theorem 6.46 | Finitely many levels | by hand |  | [sections/s6-context.tex:2367](../sections/s6-context.tex#L2367) |
+| [STR-260](#str-260) | Definition 6.47 | Linked closure |  |  | [sections/s6-context.tex:2459](../sections/s6-context.tex#L2459) |
+| [STR-261](#str-261) | Theorem 6.48 | Counts under structural maximality | by hand |  | [sections/s6-context.tex:2476](../sections/s6-context.tex#L2476) |
+| [STR-262](#str-262) | Example 6.49 | A linked closure |  |  | [sections/s6-context.tex:2535](../sections/s6-context.tex#L2535) |
+| [STR-278](#str-278) | Lemma 6.50 | Labels at required positions | by hand |  | [sections/s6-context.tex:2574](../sections/s6-context.tex#L2574) |
+| [STR-279](#str-279) | Example 6.51 | Labels that do not follow values |  |  | [sections/s6-context.tex:2604](../sections/s6-context.tex#L2604) |
+| [STR-272](#str-272) | Proposition 6.52 | Narrow contexts | by hand |  | [sections/s6-context.tex:2689](../sections/s6-context.tex#L2689) |
+| [STR-134](#str-134) | Corollary 6.53 | Counts and weights together | by hand |  | [sections/s6-context.tex:2725](../sections/s6-context.tex#L2725) |
 | [STR-135](#str-135) | Example 7.1 | `The triple $\mathcal{A}$` | partly Lean | 3 | [sections/s7-plain.tex:18](../sections/s7-plain.tex#L18) |
 | [STR-136](#str-136) | Definition 7.2 | Plain staging |  |  | [sections/s7-plain.tex:59](../sections/s7-plain.tex#L59) |
 | [STR-137](#str-137) | Lemma 7.3 | A stuck list | Lean | 3 | [sections/s7-plain.tex:127](../sections/s7-plain.tex#L127) |
@@ -4452,7 +4452,7 @@ are when $X$ and $Y$ are (Corollary~\ref{cor:characters-executions}).
 
 <a id="str-267"></a>
 
-- Label `context:prop-twists`; [sections/s6-context.tex:1938–1952](../sections/s6-context.tex#L1938); Section 6.4 (Counts).
+- Label `context:prop-twists`; [sections/s6-context.tex:1940–1954](../sections/s6-context.tex#L1940); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:3913–4039](../sections/app-proofs-context.tex#L3913).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.33](#str-128), [Lemma 3.13](#str-030), [Lemma 6.31](#str-126), [Lemma A.37](#str-269).
@@ -4479,7 +4479,7 @@ refined by degree, for either completion $\gamma$.
 
 <a id="str-277"></a>
 
-- Label `context:prop-twist-condition`; [sections/s6-context.tex:1961–1974](../sections/s6-context.tex#L1961); Section 6.4 (Counts).
+- Label `context:prop-twist-condition`; [sections/s6-context.tex:1963–1976](../sections/s6-context.tex#L1963); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4041–4060](../sections/app-proofs-context.tex#L4041).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267).
@@ -4503,7 +4503,7 @@ unit family $\kappa$.
 
 <a id="str-268"></a>
 
-- Label `context:thm-groups-see-more`; [sections/s6-context.tex:1986–2012](../sections/s6-context.tex#L1986); Section 6.4 (Counts).
+- Label `context:thm-groups-see-more`; [sections/s6-context.tex:1988–2014](../sections/s6-context.tex#L1988); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4062–4124](../sections/app-proofs-context.tex#L4062).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Proposition 6.39](#str-267), [Theorem 6.9](#str-109), [Lemma A.36](#str-259).
@@ -4541,7 +4541,7 @@ Let $B$ be a set of symbols and $\gamma$ a completion.
 
 <a id="str-270"></a>
 
-- Label `context:prop-semiregular-part`; [sections/s6-context.tex:2046–2059](../sections/s6-context.tex#L2046); Section 6.4 (Counts).
+- Label `context:prop-semiregular-part`; [sections/s6-context.tex:2048–2061](../sections/s6-context.tex#L2048); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4126–4214](../sections/app-proofs-context.tex#L4126).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Lemma A.36](#str-259), [Lemma A.19](#str-257), [Lemma A.35](#str-258).
@@ -4565,7 +4565,7 @@ semiregular subgroup.
 
 <a id="str-271"></a>
 
-- Label `context:ex-semiregular-part`; [sections/s6-context.tex:2072–2097](../sections/s6-context.tex#L2072); Section 6.4 (Counts).
+- Label `context:ex-semiregular-part`; [sections/s6-context.tex:2074–2099](../sections/s6-context.tex#L2074); Section 6.4 (Counts).
 - Fingerprint `ce713cb818d9e242`.
 
 ```latex
@@ -4598,7 +4598,7 @@ and $(V + T)^{\cp}_{\Sym}$ has $1$.
 
 <a id="str-293"></a>
 
-- Label `context:thm-support-twists`; [sections/s6-context.tex:2206–2228](../sections/s6-context.tex#L2206); Section 6.4 (Counts).
+- Label `context:thm-support-twists`; [sections/s6-context.tex:2208–2230](../sections/s6-context.tex#L2208); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4560–4771](../sections/app-proofs-context.tex#L4560).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267), [Lemma A.38](#str-296), [Lemma A.39](#str-297), [Lemma A.37](#str-269), [Corollary 6.33](#str-128).
@@ -4633,7 +4633,7 @@ programme $W$, every set $B$ of symbols and either completion $\gamma$.
 
 <a id="str-295"></a>
 
-- Label `context:ex-support-twist`; [sections/s6-context.tex:2271–2345](../sections/s6-context.tex#L2271); Section 6.4 (Counts).
+- Label `context:ex-support-twist`; [sections/s6-context.tex:2273–2347](../sections/s6-context.tex#L2273); Section 6.4 (Counts).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.41](#str-268).
 - Cites sections: `context:app-groups`, `context:app-abelian-lists`.
@@ -4719,7 +4719,7 @@ obligations. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
 
 <a id="str-294"></a>
 
-- Label `context:prop-levels`; [sections/s6-context.tex:2365–2395](../sections/s6-context.tex#L2365); Section 6.4 (Counts).
+- Label `context:prop-levels`; [sections/s6-context.tex:2367–2397](../sections/s6-context.tex#L2367); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4773–4993](../sections/app-proofs-context.tex#L4773).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.44](#str-293).
@@ -4761,7 +4761,7 @@ are levels named in (2), (4) or (5) suffice.
 
 <a id="str-260"></a>
 
-- Label `context:def-linked-closure`; [sections/s6-context.tex:2457–2463](../sections/s6-context.tex#L2457); Section 6.4 (Counts).
+- Label `context:def-linked-closure`; [sections/s6-context.tex:2459–2465](../sections/s6-context.tex#L2459); Section 6.4 (Counts).
 - Fingerprint `53ce12224b1a2354`.
 
 ```latex
@@ -4776,7 +4776,7 @@ solvable, with their residuals, degrees and isomorphisms.
 
 <a id="str-261"></a>
 
-- Label `context:thm-sm-counts`; [sections/s6-context.tex:2474–2507](../sections/s6-context.tex#L2474); Section 6.4 (Counts).
+- Label `context:thm-sm-counts`; [sections/s6-context.tex:2476–2509](../sections/s6-context.tex#L2476); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:5226–5464](../sections/app-proofs-context.tex#L5226).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.25](#str-068), [Lemma A.20](#str-263), [Lemma A.19](#str-257), [Lemma A.23](#str-266), [Theorem 6.37](#str-132), [Lemma A.36](#str-259), [Lemma A.21](#str-264), [Lemma A.22](#str-265), [Theorem 6.38](#str-133).
@@ -4822,7 +4822,7 @@ Let $X$, $Y$, $Z$ and $V$ be as above.
 
 <a id="str-262"></a>
 
-- Label `context:ex-linked-closure`; [sections/s6-context.tex:2533–2549](../sections/s6-context.tex#L2533); Section 6.4 (Counts).
+- Label `context:ex-linked-closure`; [sections/s6-context.tex:2535–2551](../sections/s6-context.tex#L2535); Section 6.4 (Counts).
 - Cites: [Theorem 6.48](#str-261).
 - Fingerprint `0fc0921c17074d88`.
 
@@ -4848,8 +4848,8 @@ those of $Z$, are what contexts see.
 
 <a id="str-278"></a>
 
-- Label `context:lem-required-labels`; [sections/s6-context.tex:2572–2580](../sections/s6-context.tex#L2572); Section 6.4 (Counts).
-- Proofs: [sections/s6-context.tex:2583–2596](../sections/s6-context.tex#L2583).
+- Label `context:lem-required-labels`; [sections/s6-context.tex:2574–2582](../sections/s6-context.tex#L2574); Section 6.4 (Counts).
+- Proofs: [sections/s6-context.tex:2585–2598](../sections/s6-context.tex#L2585).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Example 6.51](#str-279), [Theorem A.34](#str-288).
@@ -4868,7 +4868,7 @@ then the two have the same residual, up to variants.
 
 <a id="str-279"></a>
 
-- Label `context:ex-labels-values`; [sections/s6-context.tex:2602–2638](../sections/s6-context.tex#L2602); Section 6.4 (Counts).
+- Label `context:ex-labels-values`; [sections/s6-context.tex:2604–2640](../sections/s6-context.tex#L2604); Section 6.4 (Counts).
 - Cites: [Lemma 6.50](#str-278).
 - Fingerprint `dcc6c36ad5e0f227`.
 
@@ -4913,7 +4913,7 @@ $Z^*$ and $V^*$ together.
 
 <a id="str-272"></a>
 
-- Label `context:prop-narrow`; [sections/s6-context.tex:2683–2698](../sections/s6-context.tex#L2683); Section 6.4 (Counts).
+- Label `context:prop-narrow`; [sections/s6-context.tex:2689–2704](../sections/s6-context.tex#L2689); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:5466–5537](../sections/app-proofs-context.tex#L5466).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Theorem 6.48](#str-261), [Lemma A.23](#str-266).
@@ -4940,8 +4940,8 @@ Let $X$ and $Y$ be modules with private symbols $H$.
 
 <a id="str-134"></a>
 
-- Label `cor:counts-weights`; [sections/s6-context.tex:2719–2726](../sections/s6-context.tex#L2719); Section 6.5 (Counts and weights together).
-- Proofs: [sections/s6-context.tex:2729–2737](../sections/s6-context.tex#L2729).
+- Label `cor:counts-weights`; [sections/s6-context.tex:2725–2732](../sections/s6-context.tex#L2725); Section 6.5 (Counts and weights together).
+- Proofs: [sections/s6-context.tex:2735–2743](../sections/s6-context.tex#L2735).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Corollary 6.21](#str-121).
 - Fingerprint `1a9bfc3225c30120`, proofs `abea4ab6ce1a5d81`.

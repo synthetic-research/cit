@@ -408,12 +408,14 @@ equality, without groundness or semiregularity, and so it is with
 semiregular actions under the condition of
 Proposition~\ref{context:prop-twist-condition}. The twists need to be
 admissible only on the support, and orbits of two lengths can remove a
-twist (Example~\ref{context:ex-support-twist}). For abelian groups a
-finite and computable set of levels decides: the levels that divide the
-exponent $E$ of the group when every prime is coherent, where the
-relation is again the equality of the characters; an explicit bound from a
-chain of cosets when one prime is not; and, in general, a bound
-$1 + d(E)$ for which no closed form is known
+twist (Example~\ref{context:ex-support-twist}). For abelian groups
+finitely many levels decide, determined by the exponent $E$ of the group:
+the levels that divide $E$ when every prime is coherent, where the
+relation is again the equality of the characters; the levels below an
+explicit bound, from a chain of cosets, when exactly one prime is not;
+and, in
+general, the levels below a bound fixed by a number $d(E)$ that can be
+computed from $E$ but for which no closed form is known
 (Theorem~\ref{context:prop-levels}). Under structural
 maximality, plain contexts see what all contexts see of the counts on
 ground public labels, whatever the groups and the totals; on semiregular
@@ -432,9 +434,11 @@ only in finitely many objects over the list and have, besides, objects
 over each part, infinitely many over one, the counts see the objects over
 the list only through the average of their character over the generators
 of the cyclic subgroups that its two components generate, and exactly
-through it when the values are literals on public symbols, no two of them
-complementary, the parts have no common symbol, and only finitely many
-other objects of the closures have symbols of both parts
+through it when, besides, the list is labelled by itself, its values are
+literals on public symbols, no two of them complementary, the parts have
+no common symbol, the other objects of the closures with symbols of both
+parts are finitely many and lie over variants of the list, and infinitely
+many public symbols are unused
 (Theorem~\ref{context:thm-split-lists}). With infinitely many objects
 over both parts, the relation that contexts with trivial groups decide is
 coarser there too, again at a support twist: two programmes related by
@@ -444,7 +448,7 @@ probes, one on each part (Example~\ref{context:ex-split-between}). In
 general, there, equal counts beside these contexts lie strictly between
 equal averages and equal sums of the character over unit powers taken
 orbit length by orbit length on each part, and, when one part is a single
-literal, they amount to a support twist on the other part
+literal $\sy k^+(w)$, they amount to a support twist on the other part
 (Theorem~\ref{context:thm-split-plain}). And when the
 residual programmes
 have objects over a clause $[\sy f^+(x), \sy f^-(x)]$, every term in which an
@@ -464,7 +468,8 @@ not the products of those of two parts, when the parts share variables, or
 when only unions of parts have infinite fibres; whether the equality of
 the averages is necessary on split lists without the conditions of
 Theorem~\ref{context:thm-split-lists}(2), and which relation contexts with
-trivial groups decide there when neither part is a single literal; for
+trivial groups decide there when neither part is a single literal
+$\sy k^+(w)$; for
 residual
 programmes with objects over a clause $[\sy f^+(x), \sy f^-(x)]$, whether
 the lists
@@ -501,9 +506,9 @@ masking: an infinite fibre at one slot of a shape makes its term infinite
 whatever the fibres at the other slots are, unless one is empty
 (Lemma~\ref{context:lem-shapes}), so contexts see less than the totals.
 On split lists they see the objects over the whole list only through an
-average of their character, and, when the values are literals on two parts
-with no common symbol, exactly through it
-(Theorem~\ref{context:thm-split-lists}), as on two triangles
+average of their character, and, under the conditions of
+Theorem~\ref{context:thm-split-lists}(2), among them literal values on two
+parts with no common symbol, exactly through it, as on two triangles
 (Theorem~\ref{context:thm-two-triangles}); when the residual programmes
 have objects over a clause $[\sy f^+(x), \sy f^-(x)]$, they see the
 objects with a position on $\sy f$ only through their lists, up to the
@@ -535,18 +540,18 @@ characters that no support twist relates, through power sums over cycles
 of copies, and they need no rings
 (Theorem~\ref{context:thm-support-twists}); the twists need to be
 admissible only on the support (Example~\ref{context:ex-support-twist}),
-and, for abelian groups, the levels of the cycles that decide are
-explicitly bounded (Theorem~\ref{context:prop-levels}). On split lists
+and, for abelian groups, finitely many levels of the cycles decide,
+bounded in terms of the exponent of the group
+(Theorem~\ref{context:prop-levels}). On split lists
 with infinitely many objects over both parts, the relation that contexts
 with trivial groups decide lies strictly between the equality of the
 averages and that of sums of the character over unit powers, and is a
 support twist on one part when the other is a single literal
-(Theorem~\ref{context:thm-split-plain} and
+$\sy k^+(w)$ (Theorem~\ref{context:thm-split-plain} and
 Example~\ref{context:ex-split-between}). Lists whose components are
 variants of each other, classes over several lists, a closed form for the
 number of levels, levels for groups that are not abelian, and plain
-contexts on split lists whose parts both have several positions are
-open.
+contexts on split lists when neither part is such a literal are open.
 
 With
 the groups kept, counts compose with no hypothesis, and $\cxc{H}$ is a
