@@ -471,18 +471,32 @@ map under it (Theorem~\ref{copying:thm-positive-below-cone}); so on
 positive sequents, failure needs a lift that is not below the cone lift,
 such as one with extraction maps.
 At a focus that accepts scalars but not $\emptyconf$, the question stays
+open. The least lift also lies below lifts defined by domination,
+finite integer cones and supports
+(Theorem~\ref{copying:thm-domination}): a test of it that responds at a
+point meets the packing of the point as some test of the type meets the
+point, so it excludes removals as well as additions
+(Proposition~\ref{copying:prop-removals}), while padding moves mass that
+every point misses onto clauses with more literals
+(Proposition~\ref{copying:forced}(3)). A description of the least lift at
+every type, for instance whether it is the meet of the lifts of
+Theorem~\ref{copying:thm-domination} at the types with a single test, is
 open. Outside the positive fragment, the point quotient still fails for
 every lift: at $\Ffin$, $\Fone$ and $\Fe$, no lift characterises the
 classical sequent $\vdash {?\alpha}, {?\alpha^*}$, with or
 without the mix rules (Theorem~\ref{thm:no-lift}(5)). That
-construction needs a ${?}$ on both sides, so the question for
-intuitionistic MELL stays open. For the lifts other than the greatest, it
+construction needs a ${?}$ on both sides. In the intuitionistic sequents
+built from atoms by $\tp$ and $!$, every uniform map acts on points by a
+selection of atoms (Lemma~\ref{copying:lem-selection}), so it adds no
+accepted scalar to the points that it is given; the question for
+intuitionistic MELL stays open for the sequents with linear
+implications, whose points involve tests. For the lifts other than the greatest, it
 is also open whether the convex combinations of
 Proposition~\ref{copying:prop-closed-lift}(3) are maps. Open as well are
 the sequents that are not positive, in the point quotient, and, for
 \intv\ and \tgt\ types, whose exponentials take closures of packings,
-whether a lift characterises intuitionistic MELL; there, at $\FGoI$ and
-$\Fset$, extraction is not a map
+whether a lift characterises intuitionistic MELL; there extraction is a
+map at none of the five foci
 (Proposition~\ref{copying:prop-extraction-closure}).
 
 Does $\Prog$ itself have a linear exponential comonad? None has ${!I}

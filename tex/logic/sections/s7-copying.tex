@@ -1276,6 +1276,10 @@ $\Psi$.
 \item \emph{Products,} at $\Fe$. $T_A(\emptyconf)$, and $T_A(x \cdot y)$
   whenever $T_A(x)$ and $T_A(y)$. For \compat\ types $B$ and $C$, the
   maps ${!B} \to {?C}$ are closed under the product.
+\item \emph{Padding,} at every focus. If $T_A(t)$, $w \in [0, \infty)$,
+  and $k$ and $W$ are tests of ${!\Psi}$ such that $w k \le t$, and $k
+  \circ p = \zs$ and $W \circ p = \emptyconf$ for every point $p$ of
+  ${!A}$, then $T_A(t - w k + w k \cdot W)$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -1290,7 +1294,24 @@ the second copy turns it into $t'$. Composed with $\dup = \hat\varphi' +
 \hat\varphi''$, it gives $t + h \cdot k$. For~(2), $z := x' \cdot y''$
 serves in the same way, as $x \circ p = \emptyconf$, the unit of the
 product, for every point $p$ of ${!A}$
-(Appendix~\ref{copying:app-forced}).
+(Appendix~\ref{copying:app-forced}). For~(3), $z := (t - w k)' + w k'
+\cdot W''$ serves: a point $p$ on the second copy turns it into $(t - w
+k)' + w k' \cdot (W \circ p)' = t'$, and a point on the first copy into
+$(t - w k) \circ p + w (k \circ p) \cdot W'' = t \circ p$, an accepted
+scalar, as $t \circ p = (t - w k) \circ p + w (k \circ p)$ by linearity;
+composed with $\dup$, it gives $t - w k + w k \cdot W$. Forced additions
+add mass that every point misses; padding moves such mass onto clauses
+with more literals, multiplying it by a test that every point meets in
+$\emptyconf$. For instance, let $A_1$ be as in
+Theorem~\ref{copying:thm-cone-lift}(3), $A_1'$ a copy on $\{\sy a'\}$,
+$C := A_1 \ctp A_1'$, whose only point is $u + u'$, and $\kappa_{ij}$ the
+ground code of the size list $(i, j)$. The test $[\sy a^-(\nil), \sy
+a'^{\,-}(\nil)] \circ \der$ of ${!C}$ has the clause $k := [\sy
+b^-(\kappa_{11})]$ with the weight $1$, which meets $\pk(u + u')$ in
+$\zs$, while $W := [\sy b^-(\kappa_{10}), \sy b^-(\kappa_{01})]$ meets
+it in $\emptyconf$; so every lift may replace $k$ by $[\sy
+b^-(\kappa_{11}), \sy b^-(\kappa_{10}), \sy b^-(\kappa_{01})]$ in this
+test.
 
 \begin{example}[Tests that no lift has]\label{copying:ex-generated}
 At $\Fe$, let $A := (\{\sy a\}, \eqto{\zs}, \false)$, whose only point is
@@ -1444,6 +1465,78 @@ Example~\ref{copying:ex-generated}. In~(3), the cone at the point $u$ of
 $A_1$, whose only test is $x$, holds the multiples of $\delta \mapsto
 \partial(x; u, \delta)$, which is not $0$, and the test has the
 coefficient $\frac12$.
+
+The cone at a point is not the only first-order constraint that the
+rules keep. Let $C = (\Psi, U, X)$ be a \compat\ type on $\Psi = (R,
+\varphi)$, $t$ a test of ${!\Psi}$ and $p$ a point of $C$. Say that $t$
+\emph{responds} at $p$ along a series $\delta$ on $R$ when $\partial(t;
+\pk_R(p), \pk_R(\delta)) \ne \zs$, and likewise a test $x$ of $\Psi$ when
+$\partial(x; p, \delta) \ne \zs$; and call a series $q$ on $R$
+\emph{below} $p$ when $q \le p$ and $\varphi \circ q = q$. Let
+$T^{\mathrm{D}}_C$ hold of the tests $t$ of ${!\Psi}$ such that $t \circ
+\pk_R(u)$ is accepted for every point $u$ of $C$ and, whenever $t$
+responds at a point $p$ along $\delta$, some test $x$ of $C$ responds at
+$p$ along $\delta$ and \emph{dominates} $t$ below $p$: $t \circ \pk_R(q)
+\le x \circ q$ for every $q$ below $p$. Let $T^{\mathrm{D}\pm}_C$ ask
+moreover that $t \circ \pk_R(p) \ge x \circ p$, so that $t \circ
+\pk_R(p) = x \circ p$. Let $T^{\mathbb{N}, \mathrm{fin}}_C$ hold of the
+tests $t$ such that $t \circ \pk_R(u)$ is accepted for every point $u$
+and, for every point $p$, one finite list of tests $x_1, \dots, x_k$ of
+$C$, with repetitions, gives
+\[
+  \partial(t; \pk_R(p), \pk_R(\delta)) = \textstyle\sum_{i \le k}
+  \partial(x_i; p, \delta) \qquad \text{for every series } \delta \text{
+  on } R.
+\]
+For supports, fix symbols $\sy d_1, \dots, \sy d_m$ of the sign $+$
+outside every interface in play. A \emph{marked} series on $R$ is a
+series on $R \cup \{\sy d_1, \dots, \sy d_m\}$ whose literals on the $\sy
+d_j$ are all $\sy d_j^-(\nil)$; for $e \in \mathbb{N}^m$, its part of
+degree $e$ has the clauses with exactly $e_j$ literals on each $\sy d_j$,
+these literals removed, and its \emph{support} $\operatorname{supp}(\gamma)$ is the set
+of the $e$ whose part is not $\zs$. Let $\gamma(1)$ be $\gamma$ composed
+with each $[\sy d_j^+(\nil)]$, which removes these literals with the
+weight $1$. Packing and execution keep the literals off $R$, so $t \circ
+\pk_R(\gamma)$ is marked too. For $Q, Q' \subseteq \mathbb{N}^m$, $Q + Q'$
+is the set of the sums $e + e'$, and an empty sum is $\{0\}$. Let
+$T^{\mathrm{Mk}}_C$ hold of the tests $t$ of $T^{\mathbb{N},
+\mathrm{fin}}_C$ for which the list $x_1, \dots, x_k$ at each point $p$
+can be chosen so that also
+\[
+  \operatorname{supp}\bigl(t \circ \pk_R(\gamma)\bigr) \subseteq \operatorname{supp}(x_1 \circ \gamma)
+  + \dots + \operatorname{supp}(x_k \circ \gamma)
+\]
+for every marked series $\gamma$ with $\varphi \circ \gamma = \gamma$ and
+$\gamma(1) = p$.
+
+\begin{theorem}[Domination, finite cones and supports]\label{copying:thm-domination}
+Fix a focus.
+\begin{enumerate}
+\item $T^{\mathrm{D}}$, $T^{\mathrm{D}\pm}$, $T^{\mathbb{N},
+  \mathrm{fin}}$ and $T^{\mathrm{Mk}}$ are lifts to \compat\ types, with
+  $T^{\mathrm{D}\pm} \le T^{\mathrm{D}}$ and $T^{\mathrm{Mk}} \le
+  T^{\mathbb{N}, \mathrm{fin}} \le T^{\mathbb{N}}$.
+\item Let $t$ be a test of ${!C}$ under the least lift, and $p$ a point of
+  $C$. Then $\delta \mapsto \partial(t; \pk_R(p), \pk_R(\delta))$ is a
+  finite sum of maps $\delta \mapsto \partial(x; p, \delta)$, with tests
+  $x$ of $C$; and if $t$ responds at $p$ along $\delta$, then $t \circ
+  \pk_R(p) = x \circ p$ for a test $x$ of $C$ that responds at $p$ along
+  $\delta$. In particular, if $C$ has a single test $c$, then $t \circ
+  \pk_R(p) = c \circ p$ whenever $t$ responds at $p$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Each rule builds the test it forces from given ones, and the proof of
+Theorem~\ref{copying:thm-cone-lift} shows which test of $C$ each first-order
+part comes from: dereliction from its own test, duplication from one of
+the two copies, digging through a test of ${!C}$, and functoriality and
+$m$ through composites. Execution is monotone in the weights, so the
+inequalities pass along the same chains
+(Appendix~\ref{copying:app-domination}). The least lift therefore has
+finite integer cones at every type, and a test of it that responds at a
+point meets the packing of the point exactly as some test of $C$ meets the
+point: the responding tests are pinned to the outcomes of $C$.
 
 At the empty focus, then, extraction is a map for every lift, the least
 one included. At a focus that accepts $\emptyconf$, no lift below the
@@ -1681,6 +1774,78 @@ such a clause tells $d + \lambda y_1^2 y_2^2$ from $d$.
 Part~(2) gives the powers $d^k$ for every lift at $\Fe$; part~(5) works
 at $\Ffin$ and $\Fone$ too, for every lift, the least one included.
 
+The least lift also excludes removals. Dereliction keeps the part of a
+test free of literals, duplication adds up the clauses of the two copies,
+and a responding test of the least lift is pinned to an outcome of the
+type (Theorem~\ref{copying:thm-domination}(2)); so a test that loses some
+of this mass, or a point that loses some of it after a contraction,
+falls outside the least lift.
+
+\begin{proposition}[Removals]\label{copying:prop-removals}
+Take the least lift to \compat\ types.
+\begin{enumerate}
+\item At every focus, let $A = (\Psi, \eqto{u}, X)$ be a \compat\ type
+  with the single point $u$, $x$ a test of $A$, and $E$ a configuration
+  with $\lfree(u)(E) > 0$ and $(x \circ u)(E) < \infty$. For $\theta \in
+  (0, 1]$, the test $u \circ \der_{A^*} - \theta \, \lfree(u)$ of
+  ${!\Psi^*}$, which is $u \circ \der_{A^*}$ with its part free of
+  literals multiplied by $1 - \theta$, does not satisfy $T_{A^*}$.
+\item At $\Ffin$, $\FGoI$ and $\Fset$, let $f$ be the series of the proof
+  of $\vdash {?\alpha^*}, {?\alpha} \tp {?\alpha}$ by two axioms,
+  derelictions, the tensor rule and a contraction, and $\sy b$ the packed
+  symbol of ${?\alpha^*}$, so that $f$ has the clause $[\sy b^-(c_1)]$
+  with the weight $2$. For $\theta \in (0, 2]$, $f - \theta \, [\sy
+  b^-(c_1)]$ is not a uniform point of this sequent.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\sy c$ be the packed symbol of ${!\Psi^*}$. For a point $v$ of $A$,
+the clauses of $\lfree(v)$ are accepted interactions of $v \circ
+\der_{A^*}$ by themselves, and every other one has a literal on $\sy c$;
+so $\lfree(v \circ \der_{A^*}) = \lfree(v)$. The decoder clause $[\sy
+c^-(c_1)]$ of size $0$ is alone an accepted interaction of $v \circ
+\der_{A^*}$, of weight $1$, and it meets $\pk(\emptyconf) = [\sy
+c^+(c_1)]$ in $\emptyconf$; so a test of ${!\Psi^*}$ with this clause
+responds at every point of $A^*$ along $\emptyconf$.
+
+(1) The series $t := u \circ \der_{A^*} - \theta \, \lfree(u)$ is fixed
+by the idempotent, as $u \circ \der_{A^*}$ and scalars are, and it has the
+clause $[\sy c^-(c_1)]$. If
+$T_{A^*}(t)$, then, as $t$ responds at the point $x$ of $A^*$, whose only
+test is $u$, Theorem~\ref{copying:thm-domination}(2) gives $t \circ \pk(x)
+= u \circ x$. But $t \circ \pk(x) + \theta \, \lfree(u) = u \circ x$, by
+linearity and Lemma~\ref{lem:packing}, and at $E$ the weight $\theta \,
+\lfree(u)(E)$ is positive while $(u \circ x)(E)$ is finite.
+
+(2) The proof of $\vdash {?\alpha^*}, {?\alpha}$ by an axiom and two
+derelictions has a series $g$ with $g \circ \pk(v) = v \circ \der_{A^*}$
+for the points $v$ of the type $A$ of $\alpha$, and $f = (g \otimes g)
+\circ \dup$, whose clause $[\sy b^-(c_1)]$ comes once from each copy. For
+$\lambda \in (0, \infty)$, let $u_\lambda := [\sy a^+(\nil)] + \lambda
+\emptyconf$ and $A_\lambda := (\{\sy a\}, \eqto{u_\lambda}, \eqto{x})$ with
+$x := [\sy a^-(\nil)]$; as $x \circ u_\lambda = (1 + \lambda) \emptyconf$,
+it is a \compat\ type at the three foci. Since $\pk(u_\lambda)$ has the
+clause $\lambda [\sy b^+(c_1)]$,
+\[
+  (f - \theta \, [\sy b^-(c_1)]) \circ \pk(u_\lambda) = (u_\lambda \circ
+  \der)' + (u_\lambda \circ \der)'' - \theta \lambda \, \emptyconf,
+\]
+by Lemma~\ref{lem:cappings-mult}. A point of ${?A_\lambda} \ctp
+{?A_\lambda}$ is a sum $v' + v''$ of points of the two copies, so the
+clauses with literals go to their copies, and $v' = (u_\lambda \circ \der
+- \lambda \emptyconf)' + a$ and $v'' = (u_\lambda \circ \der - \lambda
+\emptyconf)'' + a'$, with scalars $a + a' = (2 - \theta) \lambda
+\emptyconf$. Both $v'$ and $v''$ satisfy $T_{A_\lambda^*}$ and have the
+clause $[\sy c^-(c_1)]$, so they respond at the point $x$ of
+$A_\lambda^*$, whose only test is $u_\lambda$; by
+Theorem~\ref{copying:thm-domination}(2), $v' \circ \pk(x) = u_\lambda
+\circ x = (1 + \lambda) \emptyconf$. As $v' \circ \pk(x) = \emptyconf +
+a$, $a = \lambda \emptyconf$, and likewise $a' = \lambda \emptyconf$,
+against $a + a' = (2 - \theta) \lambda \emptyconf$.
+\end{proof}
+
 For the lift of Theorem~\ref{thm:exponential-types}, the failure goes
 further: a sequent without proofs has a uniform point, at every focus,
 and the point has no clause without literals. Let $X$ and $Y$ be \compat\
@@ -1756,19 +1921,28 @@ Theorem~\ref{thm:exponential-types} takes closures of packings, and
 closures can add scalars.
 
 \begin{proposition}[Extraction in the closure kinds]\label{copying:prop-extraction-closure}
-At $\FGoI$ and at $\Fset$, take \intv\ types, or \tgt\ types, with the
-exponential of Theorem~\ref{thm:exponential-types}. Let $B :=
+Take \intv\ types, or \tgt\ types, with the exponential of
+Theorem~\ref{thm:exponential-types}. Let $B :=
 \ival{\cl\eqto{u}}{\cl\eqto{u}}$ on $\{\sy a_2\}$, with $u := [\sy
-a_2^+(\nil)]$.
+a_2^+(\nil)]$, and $x := [\sy a_2^-(\nil)]$.
 \begin{enumerate}
-\item For every $\epsilon \in (0, \infty)$, the scalar $\epsilon
-  \emptyconf$ is a point of ${!B}$, and $\zs$ is not.
-\item For every type $A$ of the kind on $\{\sy a_1\}$ with a guaranteed
-  point $v$, $\mathrm{ex}$ sends the point $\pk_R(v + \epsilon
-  \emptyconf)$ of ${!(A \tp {!B})}$ to $\zs$. So it is not a map ${!(A
-  \tp {!B})} \to {!B}$, and not a uniform point of ${!(\alpha \tp
-  {!\beta})} \vdash {!\beta}$ in these kinds.
+\item At $\FGoI$ and at $\Fset$, for every $\epsilon \in (0, \infty)$,
+  the scalar $\epsilon \emptyconf$ is a point of ${!B}$, and $\zs$ is
+  not.
+\item At $\FGoI$ and at $\Fset$, for every type $A$ of the kind on $\{\sy
+  a_1\}$ with a guaranteed point $v$, $\mathrm{ex}$ sends the point
+  $\pk_R(v + \epsilon \emptyconf)$ of ${!(A \tp {!B})}$ to $\zs$.
+\item At $\Ffin$, $\Fone$ and $\Fe$, let $A := \ival{\true}{\true}$ on
+  $\{\sy a_1\}$, and $\lambda := \infty$ at $\Ffin$ and $\lambda := 2$
+  at $\Fone$ and $\Fe$. Then $A$ has no test, every point of the object
+  of $A \tp {!B}$ is a guaranteed point of $A \tp {!B}$, and
+  $\mathrm{ex}$ sends the point $\pk_R(\lambda \pk(u))$ of ${!(A \tp
+  {!B})}$ to $\lambda \pk(u)$, which fails the test $x \circ \der$ of
+  ${!B}$.
 \end{enumerate}
+So at each of the five foci, $\mathrm{ex}$ is not a map ${!(A \tp {!B})}
+\to {!B}$, and not a uniform point of ${!(\alpha \tp {!\beta})} \vdash
+{!\beta}$ in these kinds.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -1799,10 +1973,37 @@ Neither series has a clause free of literals, so $\mathrm{ex} \circ
 \pk_R(v + \epsilon \emptyconf) = \zs$, which is not a point of ${!B}$
 by~(1). A map sends guaranteed points to guaranteed points
 (Theorem~\ref{thm:intervals}(2)).
+
+(3) For a test $y$ of $\{\sy a_1\}$, $y \circ (\zs + \lambda \emptyconf)
+= \lfree(y) + \lambda \emptyconf$ (Lemma~\ref{interfaces:lem-scalars}(3)
+and~(4)), which the focus rejects: its augmentation is infinite at
+$\Ffin$ and at least $2$ at $\Fone$, and it is not $\emptyconf$ at
+$\Fe$. So no test passes the point $\lambda \emptyconf$ of $\true$,
+$\pol(\true) = \false$, and $A$ has no test. For the same reason no test
+of $A \tp {!B}$ passes a sum $\lambda \emptyconf + p$, where $p$ is a point
+of ${!B}$, such as $\pk(u)$; so the closure of the sums of points of $A$
+and of ${!B}$ is $\true$, and by Theorem~\ref{thm:interval-formulas}(1)
+every point of the object of $A \tp {!B}$ is a guaranteed point, among
+them $\lambda \pk(u)$, which is fixed by its idempotent. Its packing
+$\pk_R(\lambda \pk(u))$ is a point of ${!(A \tp {!B})}$. Each clause of
+$\lambda \pk(u)$ has one literal, on the packed symbol of ${!B}$, so its
+packing has the code of the size list $e$, and $\mathrm{ex} \circ
+\pk_R(\lambda \pk(u)) = \lambda \pk(u)$. As $x \circ u = \emptyconf$ is
+accepted, $x$ is a test of $B$, and $x \circ \der$ is a test of ${!B}$, as
+$(x \circ \der) \circ \pk(w) = x \circ w$ for the points $w$ of $B$. But
+$(x \circ \der) \circ \lambda \pk(u) = \lambda \emptyconf$, which the focus
+rejects. So $\lambda \pk(u)$ is not a point of ${!B}$, and $\mathrm{ex}$
+does not send guaranteed points to guaranteed points.
 \end{proof}
 
 At $\FGoI$ and $\Fset$, then, the closure exponential has points with a
-part free of literals, and extraction loses them.
+part free of literals, and extraction loses them; at the other three
+foci it has points that extraction sends out of ${!B}$. That the packed
+points $\pk(v + p)$, with $p$ a point of ${!B}$, are sent to points does
+not suffice: the points of ${!(A \tp {!B})}$ are generated by the
+packings of all guaranteed points of $A \tp {!B}$, which form a closure,
+and need not be such sums. In \compat\ types the points of ${!(A \ctp
+{!B})}$ are exactly the packings $\pk(v + \pk(w))$, by point rigidity.
 
 In \compat\ types, small sequents are characterised, at every focus. The single-point
 interpretations $A_u := (\{\sy a\}, \eqto{u}, \false)$, by point

@@ -1514,6 +1514,140 @@ $T^{\mathrm{cone}}_{A_1}$, and not $T^{\mathbb{N}}_{A_1}$, as $\frac12
 The least lift lies below $T^{\mathbb{N}}$. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-domination}}\label{copying:app-domination}
+% ---------------------------------------------------------------------------
+
+We use the notation of the proof of Theorem~\ref{copying:thm-cone-lift}:
+$C = (\Psi, U, X)$ on $\Psi = (R, \varphi)$, a point $p$ of $C$, a series
+$\delta$ on $R$ and $\delta_1 := \partial(\varphi; p, \delta)$. In each
+rule, that proof shows that the forced test meets the packed points in
+accepted scalars, and computes its first-order part at $p$ along $\delta$.
+By invariance, a test of $C$ responds at $p$ along $\delta_1$ exactly when
+it responds along $\delta$. Two more facts are used.
+\begin{enumerate}
+\item[(e)] Execution is monotone in the weights of each argument, as the
+  weight of a class is a product of the weights of its instances; and
+  packing is linear. So $y \circ \pk_R(q) \le y \circ \pk_R(q')$ for a test
+  $y$ of ${!\Psi}$ and series $q \le q'$, and if $q$ is below $p$, then
+  $\pk_R(q)$ is below $\pk_R(p)$ in ${!C}$, as $\hat\varphi \circ \pk_R(q) =
+  \pk_R(\varphi \circ q)$ (Lemma~\ref{lem:packing}(4)).
+\item[(f)] Fact~(c) holds for morphisms out of $\{\sy d_1, \dots, \sy
+  d_m\}$, with the same proof. Composing with $[\sy d_j^+(\nil)]$ commutes
+  with packing and execution, as $\sy d_j$ is never executed; so
+  $\pk_R(\gamma)(1) = \pk_R(\gamma(1))$, and the equations of~(c) hold for
+  marked series $\gamma$ with $\varphi \circ \gamma = \gamma$: $\der \circ
+  \pk_R(\gamma) = \gamma$, $\dup \circ \pk_R(\gamma) = \pk_R(\gamma)' +
+  \pk_R(\gamma)''$, $\dig \circ \pk_R(\gamma) = \pk(\pk_R(\gamma))$, ${!g}
+  \circ \pk_R(\gamma) = \pk(g \circ \gamma)$ and $m \circ (\pk(v)' +
+  \pk_R(\gamma)'') = \pk(v + \gamma)$.
+\end{enumerate}
+
+\emph{Domination.} Let $q$ be below $p$, and let $t$ be the test that a
+rule forces.
+(der) For $t = x \circ \der$, $t \circ \pk_R(q) = x \circ \varphi \circ q =
+x \circ q$ and $\partial(t; \pk_R(p), \pk_R(\delta)) = \partial(x; p,
+\delta)$; so $x$ serves, with equalities.
+(weak) An accepted scalar has the first-order part $\zs$, and never
+responds.
+(dup) Let $t = z \circ \dup$, with $y := z \circ \pk_R(p)''$ and $\tilde y
+:= z \circ \pk_R(p)'$, which satisfy $T_C$. If $t$ responds at $p$ along
+$\delta$, then by the formula of the proof of
+Theorem~\ref{copying:thm-cone-lift}, $y$ or $\tilde y$ responds at $p$
+along $\delta_1$; say $y$, with the test $x$ of $C$, which responds at $p$
+along $\delta_1$, hence along $\delta$. By~(c), $t \circ \pk_R(q) = z \circ
+(\pk_R(q)' + \pk_R(q)'') = (z \circ \pk_R(q)'') \circ \pk_R(q)$, which
+by~(e) is at most $y \circ \pk_R(q)$, and so at most $x \circ q$; and $t
+\circ \pk_R(p) = y \circ \pk_R(p) \ge x \circ p$. For $\tilde y$, exchange
+the copies.
+(dig) Let $t = s \circ \dig$, with $s$ satisfying $T_{!C}$, for the type
+${!C}$ with the points $\pk_R(U)$ and the tests $T_C$. As $\partial(t;
+\pk_R(p), \pk_R(\delta)) = \partial(s; \pk(\pk_R(p)), \pk(\pk_R(\delta_1)))$,
+if $t$ responds at $p$ along $\delta$, then $s$ responds at the point
+$\pk_R(p)$ of ${!C}$ along $\pk_R(\delta_1)$; let $y$, satisfying $T_C$,
+be its test. Then $y$ responds at $p$ along $\delta_1$; let $x$ be its
+test, which responds at $p$ along $\delta$. As $\pk_R(q)$ is below
+$\pk_R(p)$ by~(e), $t \circ \pk_R(q) = s \circ \pk(\pk_R(q)) \le y \circ
+\pk_R(q) \le x \circ q$, and $t \circ \pk_R(p) = s \circ \pk(\pk_R(p)) \ge
+y \circ \pk_R(p) \ge x \circ p$.
+(fun) Let $t = s \circ {!g}$, for a map $g \colon C \to C'$, with $g \colon
+\Psi \to (R', \varphi')$, and $s$ satisfying $T_{C'}$. By~(b) and~(c),
+$\partial(t; \pk_R(p), \pk_R(\delta)) = \partial(s; \pk(g \circ p),
+\pk(\delta'))$ with $\delta' := \partial(g; p, \delta)$; if $t$ responds,
+$s$ responds at the point $g \circ p$ of $C'$ along $\delta'$, with a test
+$x'$ of $C'$; then $x := x' \circ g$ is a test of $C$, and $\partial(x; p,
+\delta) = \partial(x'; g \circ p, \delta') \ne \zs$ by~(b). As $g \circ q$
+is below $g \circ p$, $t \circ \pk_R(q) = s \circ \pk(g \circ q) \le x'
+\circ g \circ q = x \circ q$, and $t \circ \pk_R(p) = s \circ \pk(g \circ
+p) \ge x \circ p$.
+(m) Let $t$ satisfy $T_{D \ctp C}$, with $D$ on $(S, \psi)$, let $v$ be a
+point of $D$, and $s := (t \circ m) \circ \pk_S(v)'$. By~(c) and~(d), $s
+\circ \pk_R(q) = t \circ \pk(v + q)$, and the first-order part of $s$ at
+$p$ along $\delta$ is $\partial(t; \pk(v + p), \pk(\delta_1))$. If $s$
+responds, $t$ responds at the point $v + p$ along $\delta_1$, with a test
+$w$ of $D \ctp C$, a map $D \to C^*$; then $x := w \circ v$ is a test of
+$C$, and $\partial(x; p, \delta_1) = \partial(w; v + p, \delta_1) \ne \zs$
+by~(d). As $v + q$ is below $v + p$, $s \circ \pk_R(q) = t \circ \pk(v +
+q) \le w \circ (v + q) = x \circ q$, and $s \circ \pk_R(p) \ge w \circ (v
++ p) = x \circ p$. The other side is symmetric.
+So $T^{\mathrm{D}\pm}$ is a lift, and $T^{\mathrm{D}}$ is one by the same
+proof without the last inequalities. Both lie below $\pol(\pk_R(U))$ by
+definition.
+
+\emph{Finite lists.} The proof of Theorem~\ref{copying:thm-cone-lift}
+builds the coefficients of the forced test at $p$ from those of the given
+tests at points that depend only on $p$: (der) the list $(x)$; (weak) the
+empty list; (dup) the lists of $y$ and of $\tilde y$ at $p$, concatenated;
+(dig) for the list $y_1, \dots, y_k$ of $s$ at $\pk_R(p)$, the lists of
+the $y_i$ at $p$, concatenated; (fun) the $x'_i \circ g$, for the list of
+$s$ at $g \circ p$; and (m) the $w_i \circ v$, for the list of $t$ at $v +
+p$. So $T^{\mathbb{N}, \mathrm{fin}}$ is a lift, and a finite list is a
+family with the weights $1$, so $T^{\mathbb{N}, \mathrm{fin}} \le
+T^{\mathbb{N}}$.
+
+\emph{Supports.} Let $\gamma$ be marked, with $\varphi \circ \gamma =
+\gamma$ and $\gamma(1) = p$, and give each rule the list above. Sums of
+subsets of $\mathbb{N}^m$ are associative, commutative and monotone, with
+the neutral element $\{0\}$. By~(f):
+(der) $t \circ \pk_R(\gamma) = x \circ \gamma$.
+(weak) An accepted scalar $s$ has $s \circ \pk_R(\gamma) = s$, whose support
+lies in $\{0\}$.
+(dup) Let $\gamma'$ and $\gamma''$ be $\gamma$ with each $\sy d_j$ renamed
+$\sy d_j'$ and $\sy d_j''$, and $G := z \circ (\pk_R(\gamma')' +
+\pk_R(\gamma'')'')$. Then $t \circ \pk_R(\gamma)$ is $G$ with the $\sy
+d_j'$ and $\sy d_j''$ renamed $\sy d_j$, so its support is contained in
+the set of the $e' + e''$ such that $G$ has a nonzero part of degree $(e',
+e'')$. Composing $G$ with each $[\sy d_j''^{\,+}(\nil)]$ gives $z \circ
+(\pk_R(\gamma')' + \pk_R(p)'') = y \circ \pk_R(\gamma')$, and as all
+weights are nonnegative it sums the parts of $G$ over $e''$ without
+cancellation; so the $e'$ that occur form $\operatorname{supp}(y \circ
+\pk_R(\gamma))$, and likewise the $e''$ form $\operatorname{supp}(\tilde y
+\circ \pk_R(\gamma))$. So $\operatorname{supp}(t \circ \pk_R(\gamma))
+\subseteq \operatorname{supp}(y \circ \pk_R(\gamma)) +
+\operatorname{supp}(\tilde y \circ \pk_R(\gamma))$, which lies in the sum
+for the concatenated list.
+(dig) $\pk_R(\gamma)$ is fixed by $\hat\varphi$, with $\pk_R(\gamma)(1) =
+\pk_R(p)$, so $\operatorname{supp}(t \circ \pk_R(\gamma)) =
+\operatorname{supp}(s \circ \pk(\pk_R(\gamma)))$ lies in the sum of the
+$\operatorname{supp}(y_i \circ \pk_R(\gamma))$, and each of these in the
+sum for the list of $y_i$.
+(fun) $g \circ \gamma$ is fixed by $\varphi'$, with $(g \circ \gamma)(1) =
+g \circ p$, and $\operatorname{supp}(t \circ \pk_R(\gamma)) =
+\operatorname{supp}(s \circ \pk(g \circ \gamma))$ lies in the sum of the
+$\operatorname{supp}(x'_i \circ g \circ \gamma)$.
+(m) $v + \gamma$ is fixed, with $(v + \gamma)(1) = v + p$, and
+$\operatorname{supp}(s \circ \pk_R(\gamma)) = \operatorname{supp}(t \circ
+\pk(v + \gamma))$ lies in the sum of the $\operatorname{supp}(w_i \circ (v
++ \gamma)) = \operatorname{supp}((w_i \circ v) \circ \gamma)$.
+So $T^{\mathrm{Mk}}$ is a lift.
+
+(2) The least lift is the meet of all lifts
+(Theorem~\ref{copying:thm-lift-bounds}(2)), so it lies below
+$T^{\mathbb{N}, \mathrm{fin}}$ and $T^{\mathrm{D}\pm}$. If $t$ responds at
+$p$ along $\delta$, its test $x$ for $T^{\mathrm{D}\pm}$ responds at $p$
+along $\delta$, and as $p$ is below itself, $t \circ \pk_R(p) \le x \circ
+p \le t \circ \pk_R(p)$. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-depth-two}}\label{copying:app-depth-two}
 % ---------------------------------------------------------------------------
 

@@ -484,3 +484,9 @@ label = "copying:thm-cone-lift"
 
 [LOG-225]
 label = "copying:thm-positive-below-cone"
+
+[LOG-226]
+label = "copying:thm-domination"
+
+[LOG-227]
+label = "copying:prop-removals"
