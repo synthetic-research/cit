@@ -667,12 +667,12 @@ theorem one_le_matchWeight_marks_countPoint (hn : n ≠ m) (s : Sym → Sign) (h
     have haj : a = j := (hc a ha hsa).trans (hc j hjE hsj).symm
     rw [slotTarget_of_eq (haj.trans hrjs.symm), hrj, haj]
 
-/-- **Step (f) at the record focus: the weights of the parts are `1`** (finding 25's route). For a
-point `u` of the type of `F` in `A_#^d`, with the marks `d`, terms without variables different
-from `c_0 = n`, with steps (b), (c) and (e): every part `J` has `ω_J = 1`, `D = W(∅; c_0) = 1` and
-`A_J = W({1, …, k}; d_{m'}) = 1`, and every clause with the set of leaves `J` satisfies the
-equations of both: its arguments match `c_0` at all its leaves, and the marks at all its
-leaves. -/
+/-- **Step (f) at the record focus: the weights of the parts are `1`**, from the forward
+inequality alone. For a point `u` of the type of `F` in `A_#^d`, with the marks `d`, terms without
+variables different from `c_0 = n`, with steps (b), (c) and (e): every part `J` has `ω_J = 1`,
+`D = W(∅; c_0) = 1` and `A_J = W({1, …, k}; d_{m'}) = 1`, and every clause with the set of leaves
+`J` satisfies the equations of both: its arguments match `c_0` at all its leaves, and the marks
+at all its leaves. -/
 theorem partWeights_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
     {u : Series Sym}
