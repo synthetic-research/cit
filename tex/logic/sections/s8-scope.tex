@@ -67,7 +67,10 @@ small sequents are characterised in \compat\ types at every focus
 focus, for any lift: at a focus that accepts some scalar by
 Theorem~\ref{thm:no-lift}(1), and at the empty focus because unit-free
 multiplicative linear logic already collapses there
-(Proposition~\ref{proofs:prop:empty-focus}). No lift to \compat\ types
+(Proposition~\ref{proofs:prop:empty-focus}). At $\Ffin$, $\Fone$ and
+$\Fe$, no lift to \compat\ types characterises it even in the quotient
+by point equality, as the classical sequent $\vdash {?\alpha},
+{?\alpha^*}$ shows (Theorem~\ref{thm:no-lift}(5)). No lift to \compat\ types
 characterises intuitionistic MELL at any focus
 (Theorem~\ref{thm:no-lift}(3)), nor the proofs of ${!!\alpha} \vdash
 \alpha$, which have infinitely many series
@@ -86,7 +89,11 @@ boxes, for every lift (Theorem~\ref{copying:thm-unmixed}); for the lift
 of Theorem~\ref{thm:exponential-types}, the greatest lift
 (Theorem~\ref{copying:thm-lift-bounds}), it characterises exactly the
 sequents whose balanced selections have access
-(Theorem~\ref{copying:thm-positive-classes}). Among the linear
+(Theorem~\ref{copying:thm-positive-classes}), while at a focus that
+accepts $\emptyconf$, under every lift below the cone lift, the least
+one included, it characterises every positive sequent
+(Theorems~\ref{copying:thm-cone-lift}
+and~\ref{copying:thm-positive-below-cone}). Among the linear
 exponential comonads whose comonoids are those of the series with one
 output, the exponential is terminal, and each of them is, as a comonad,
 $JQN$ for a comonad $Q$ on $\Kar(\Kc)$
@@ -411,9 +418,13 @@ linear logic? Not with the exponential of Theorem~\ref{thm:exponential},
 whatever the tests: no lift characterises MELL at any focus, and no lift
 to \compat\ types characterises intuitionistic MELL at any focus
 (Section~\ref{sec:scope} and Theorem~\ref{thm:no-lift}). The
-counterexamples have four sources: weakening makes every accepted scalar a
+counterexamples have five sources: weakening makes every accepted scalar a
 uniform point of $\vdash {?\alpha}$; the product of series gives the
-powers $d^k$ at $\Fe$; inaccessible codes, of the size list $(1, 1)$ or,
+powers $d^k$ at $\Fe$; a code of three slots on both sides of $\vdash
+{?\alpha}, {?\alpha^*}$, which a point and a test of one \compat\ type
+cannot both fill at $\Ffin$, $\Fone$ and $\Fe$
+(Theorem~\ref{thm:no-lift}(5)); inaccessible codes, of the size list
+$(1, 1)$ or,
 with one atom, at depth two, carry the additions that rigid points force
 on tests (Section~\ref{copying:lifts}); and, for the lift of
 Theorem~\ref{thm:exponential-types}, extraction gives an unprovable
@@ -423,8 +434,10 @@ Not as a condition on the focus: the empty focus accepts no scalar, and
 unit-free multiplicative linear logic collapses there
 (Proposition~\ref{proofs:prop:empty-focus}). Nor does excluding the
 clauses without literals from the uniform points: at $\Fe$ the powers
-$d^k$ of Theorem~\ref{thm:no-lift}(2) have none, and at every focus
-extraction has none. Nor does identifying the maps that agree on points:
+$d^k$ of Theorem~\ref{thm:no-lift}(2) have none, nor, at $\Ffin$,
+$\Fone$ and $\Fe$ and for every lift to \compat\ types, do the series
+of Theorem~\ref{thm:no-lift}(5); and at every focus extraction has
+none. Nor does identifying the maps that agree on points:
 the point quotient makes the exponential idempotent and identifies the
 series of distinct proofs, it is complete for no lift, and for every lift
 with extraction maps, among them that of

@@ -4766,9 +4766,9 @@ $K \in \mathcal{Y}$ exactly one $E \in \mathcal{X}$ has $H(E, K) \ne 0$.
 
 Paragraphs that carry a status comment but are not numbered. They have no id; their place is the paragraph above the comment.
 
-### sections/s8-scope.tex:170
+### sections/s8-scope.tex:177
 
-- [sections/s8-scope.tex:170–182](../sections/s8-scope.tex#L170); Section A (Proofs).
+- [sections/s8-scope.tex:177–189](../sections/s8-scope.tex#L177); Section A (Proofs).
 - Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d
 - Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277).
 - Fingerprint `0f9322e41c4b42f2`.
