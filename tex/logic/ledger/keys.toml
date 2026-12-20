@@ -496,3 +496,6 @@ label = "proofs:rem:tame-foci"
 
 [LOG-199]
 label = "proofs:cor:pow-closure"
+
+[LOG-200]
+label = "proofs:prop:five-conditions"
