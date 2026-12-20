@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Terms.Lists
+import TranscendentalSyntax.Terms.Unification.FreshVariables
 import TranscendentalSyntax.Terms.Unification.PrincipalRenaming
 import TranscendentalSyntax.Terms.Unification.StagedUnification
 import TranscendentalSyntax.Terms.Unification.TotalExecutableUnifier
@@ -20,10 +21,12 @@ import TranscendentalSyntax.Execution.Completion
 import TranscendentalSyntax.Execution.Covers
 import TranscendentalSyntax.Execution.Degree
 import TranscendentalSyntax.Execution.Execution
+import TranscendentalSyntax.Execution.Gluing
 import TranscendentalSyntax.Execution.Invariance
 import TranscendentalSyntax.Execution.Maximality
 import TranscendentalSyntax.Execution.Readings
 import TranscendentalSyntax.Execution.Reindexing
+import TranscendentalSyntax.Execution.Restriction
 import TranscendentalSyntax.Execution.Rigidity
 import TranscendentalSyntax.Execution.Stuck
 import TranscendentalSyntax.Execution.Trees
