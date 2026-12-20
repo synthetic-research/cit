@@ -965,72 +965,83 @@ the state of $j_1 \cdots j_i$ is one of the $\nu$ triples of the
 statement. Each record low is at most $c$ below the least of the earlier
 values: $s_i = s_{i-1} + \frsh(E_{j_i}) \ge s_{i-1} - c$.
 
-(1) Let $P$ satisfy (H), so that the flow of every word is defined, as its
-path is a tree matching. Let $w$ be a word whose flow is not disjoint, and
-suppose that two record lows $i < i'$ of $w$ give $u := j_1 \cdots j_i$
-and $u v$, with $v := j_{i+1} \cdots j_{i'}$, one state. The two states
-have the last index $j_i = j_{i'}$, and $j_{i+1}$ may follow $j_i$; so $u
-v^n$ is a word for every $n \ge 1$, $v$ is a closed route, and, by
-induction on $n$ and the paragraph on states, $u v^n$ has the state of $u$,
-whose set $Y$ is not empty, as the flow of $u v$ is a part of that of $w$
-and so is not disjoint. So the flow of $u v^n$ is not disjoint, and by
-Proposition~\ref{frag:prop-disjoint}(1) and
+(1) Let the flow of every closed route of $P$ that is defined close. Let
+$w$ be a word whose flow is defined and not disjoint, and suppose that two
+record lows $i < i'$ of $w$ give $u := j_1 \cdots j_i$ and $u v$, with $v
+:= j_{i+1} \cdots j_{i'}$, one state. The two states have the last index
+$j_i = j_{i'}$, and $j_{i+1}$ may follow $j_i$; so $u v^n$ is a word for
+every $n \ge 1$, $v$ is a closed route, and, by induction on $n$ and the
+paragraph on states, the flow of $u v^n$ is defined and $u v^n$ has the
+state of $u$, whose set $Y$ is not empty, as the flow of $u v$ is a part
+of that of $w$ and so is not disjoint. So the flow of $u v^n$ is not
+disjoint, and by Proposition~\ref{frag:prop-disjoint}(1) and
 Lemma~\ref{frag:lem-shift-graded}(1), the flow of $v^n$ is not disjoint
 and has the shift $n (s_{i'} - s_i) \le -n$. A common variable of its two
 arguments sits in the right one at its depth $e$ in the left one plus that
 shift, so $e \ge n$, and the left argument of the flow of $v^n$ has height
-at least $n$, for every
-$n$; but as $v$ is a closed route, these flows are finitely many, up to
-renaming, by Proposition~\ref{frag:prop-route-flows}(2). So the record lows
-of $w$ have different states, and they are at most $\nu$ in number; as each
-lies at most $c$ below the earlier values, $s_i \ge -c\nu$ for all $i$.
-Now let $w$ be any word. Each prefix $j_1 \cdots j_i$ of $w$ whose flow is
-not disjoint is a word as above, and its shift, the last of its own
-numbers $s$, is at least $-c\nu$; so by
+at least $n$, for every $n$. But the flow of $v$ is defined, as a part of
+that of $u v$, so it closes, and by
+Proposition~\ref{frag:prop-route-flows}(2) the flows of the routes $v^n$
+are finitely many, up to renaming. So the record lows of $w$ have
+different states, and they are at most $\nu$ in number; as each lies at
+most $c$ below the earlier values, $s_i \ge -c\nu$ for all $i$. Now let
+$w$ be any word whose flow is defined. Each prefix $j_1 \cdots j_i$ of $w$
+whose flow is not disjoint is a word as above, and its shift, the last of
+its own numbers $s$, is at least $-c\nu$; so by
 Lemma~\ref{frag:lem-shift-graded}(2), $\hgt(L_w) \le h + c\nu$. The
 programme with the literals $\sy b^-(t'_j)$ and $\sy b^+(t_j)$ in each
 index $j$, the signs exchanged, has the same matchings with the same
-equations, so it satisfies (H); it is
-shift-graded, with the opposite shifts and the same $h$, $c$ and $\nu$;
-and its words are those of $P$ read backwards, with the arguments of their
-flows exchanged. So $\hgt(R_w) \le h + c\nu$ too.
+equations; its closed routes are those of $P$ read backwards, whose flows
+have their two arguments exchanged, so they close when they are defined;
+it is shift-graded, with the opposite shifts and the same $h$, $c$ and
+$\nu$; and its words are those of $P$ read backwards, with the arguments
+of their flows exchanged. So $\hgt(R_w) \le h + c\nu$ too. These flows
+have arguments of bounded height whose symbols occur in $P$, so they are
+finitely many, up to renaming.
 
-Let $\mu := 2^{h + c\nu + 1} - 1$, so that a term of height at most $h +
-c\nu$ has at most $\mu$ nodes. A connected matching of $P$ is a path or a
-cycle of instances, as each instance has two occurrences on $R$, and
-different connected matchings have no variable in common. A cycle has a
-ground unifier within height $2\mu - 1$ by
-Proposition~\ref{frag:prop-route-flows}(1). Read a path as a word $w = j_1
+(2) Let $P$ satisfy (H). The flow of every word is defined, as its path is
+a tree matching, and the flow of every closed route is defined and closes,
+as its matching is solvable; so by (1) the arguments of the flows of the
+words have height at most $h + c\nu$, and we let $M$ be the largest of
+these heights.
+
+\emph{Unification at one depth.} Let $a$ and $a'$ be terms with no common
+variable, in each of which every variable has all its places at one depth,
+and let them unify. Join each node of $a$ to the node of $a'$ at the same
+address, when both are nodes, and two places of one variable; let the
+\emph{classes} be the sets of nodes joined, closed under joining the left
+children and the right children of two pairs in one class. All the nodes
+of a class have one depth. A principal unifier sends $a$ to the term that
+has, at each class, a pair when the class holds a pair, a symbol when it
+holds one, and a variable otherwise, with the classes of the children
+below a pair; so the subterm at a class of depth $e$ has height at most
+$\max(\hgt(a), \hgt(a')) - e$, as a class below a pair holds a node of $a$
+or $a'$, and the value of $a$ has height at most $\max(\hgt(a),
+\hgt(a'))$.
+
+By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about
+the tree matchings, and a connected one is a single instance or a path, as
+each instance has two occurrences on $R$. Read a path as a word $w = j_1
 \cdots j_n$, as in the proof of Theorem~\ref{frag:thm-graded-cost}(2).
 Under a principal unifier of its equations, the first and the last
 occurrence carry $L_w$ and $R_w$, and the two occurrences of the link
 after the $i$-th instance carry, up to renaming, $R_{w_1}[\sigma]$, where
 $w_1 := j_1 \cdots j_i$, $w_2 := j_{i+1} \cdots j_n$, and $\sigma$ is a
 principal unifier of $R_{w_1} \eqd L_{w_2}$, renamed apart, by staged
-unification (\compI, Fact ``Staged unification''). As in the proof of
-Proposition~\ref{frag:prop-route-flows}(1), a unification of two terms of
-at most $\mu$ nodes each gives values of height less than $2\mu$. Sending
-the remaining variables to $\nil$ changes no height. So
-every matching has a ground unifier under which every argument has height
-at most $2\mu - 1 < d$, and $P$ satisfies $\Hd{d}$. As $\Hd{d}$ implies
-(H), $P$ satisfies (H) exactly when it satisfies $\Hd{d}$, which is
-decidable by Proposition~\ref{frag:prop-fixed-height}(2). This is also
-row 15 of Theorem~\ref{thm:fragments}: whether $P$ is shift-graded is read
-off its arguments.
-
-(2) Now every sequence of indices is a word and a closed route. The
-argument of (1) goes through for the words whose flows are defined, with
-two changes. In it, the flow of $u v^n$ is defined because $u v^n$ has the
-state of $u$, as the states decide whether the flows are defined. And the
-flow of $v$ is defined, as a part of that of $u v$, so it closes by
-hypothesis; the matching of the closed route $v$ is then solvable, and a
-ground unifier of it, given to every copy of $v$, solves the path of $v^n$;
-the flow of $v^n$, whose arguments are those of this path under a
-principal unifier, has arguments of height at most the largest height of
-an argument under that ground unifier, for every $n$. So the flows of the
-words that are defined have arguments of height at most $h + c\nu$, and
-their symbols occur in $P$; there are finitely many of them, up to
-renaming.
+unification (\compI, Fact ``Staged unification''). These two arguments
+belong to shift-graded flows, by Lemma~\ref{frag:lem-shift-graded}(1), so
+every variable of each has one depth, and by the paragraph above
+$R_{w_1}[\sigma]$ has height at most $M$. Sending the remaining variables
+to $\nil$ changes no height. So every matching has a ground unifier under
+which every argument has height at most $M$, and $P$ satisfies $\Hd{M}$,
+hence $\Hd{h + c\nu}$. Conversely, under any ground unifier of the path of
+a word whose flow has an argument of height $M$, the first or the last
+occurrence carries an instance of that argument; so $\Hd{d}$ fails for $d
+< M$. As $\Hd{d}$ implies (H), $P$ satisfies (H) exactly when it
+satisfies $\Hd{h + c\nu}$, which is decidable by
+Proposition~\ref{frag:prop-fixed-height}(2). This is also row 15 of
+Theorem~\ref{thm:fragments}: whether $P$ is shift-graded is read off its
+arguments.
 \end{proof}
 
 \begin{proof}[Proof of the two claims after Theorem~\ref{frag:thm-shift-graded}]
@@ -1605,7 +1616,8 @@ decided by Proposition~\ref{frag:prop-fixed-height}(2).
 
 \begin{proof}[Proof of the last sentence of Theorem~\ref{thm:fragments}]
 Rows 1, 2, 4, 5, 6, 9 and 13 to 15 are conditions on the arguments and on
-the positions, checked by reading them. Rows 3 and 7 ask for a
+the positions, checked by reading them; rows 16 to 19 are decided in the
+proof of these rows (Appendix~\ref{frag:app-doubling}). Rows 3 and 7 ask for a
 decomposition and for a principal unifier of each pair of partners, both
 computed by unification; in row 7, the letters are found among the
 finitely many factorisations of each term of a free binding, and two
@@ -2027,7 +2039,8 @@ $\theta$, followed by $\nil$ for every variable, is a ground unifier of
 $\Gamma$ within height $2m - 1$, and $P$ satisfies $\UH$ by
 Proposition~\ref{frag:prop-cycle-rank}(2) and~(3).
 
-(2) Under (H) the matching of $\rho$ has a ground unifier $\vartheta$. The
+(2) As the flow of $\rho$ is defined and closes, the matching of $\rho$ is
+solvable and has a ground unifier $\vartheta$. The
 path of $\rho^n$ is $n$ copies of the path of $\rho$, each linked to the
 next as the last instance of $\rho$ is linked to the first in the
 matching of $\rho$; so giving every copy the values of $\vartheta$ solves
@@ -2042,12 +2055,14 @@ of cycle rank at most $1$ are paths and cycles. A link joins a negative
 occurrence to a positive one; so a path, read from one end, enters each
 instance at its negative occurrence and leaves at its positive one, or the
 other way round, and it is the path of a word, or of a word read
-backwards, which is the same matching. Likewise a cycle is the matching of
-a word. The path of a word is solvable exactly when the flow of the word is
-defined, and the matching of the word exactly when that flow is defined
-and closes, by staged unification; every word is a closed route, as every
-negative position is a partner of every positive one. So the statement is
-Proposition~\ref{frag:prop-low-rank} for these programmes.
+backwards, which is the same matching. A cycle is the matching of a closed
+route. The path of a word is solvable exactly when the flow of the word is
+defined, and the matching of a closed route exactly when its flow is
+defined and closes, by staged unification. So the first statement is
+Proposition~\ref{frag:prop-low-rank} for these programmes; when every
+negative position is a partner of every positive one, every word is a
+closed route, and the closed routes are the words and the words read
+backwards, whose flows have their arguments exchanged.
 
 (4) Let $P$ satisfy (H), and take $\sy a := \sy b$. For steps $s$ and $s'$
 and a set $X$ of steps, let $\mathcal{F}_X(s, s')$ be the set of the flows of the
@@ -2438,6 +2453,589 @@ the variables of the terms $Y_{a+1}$ of the runs with $b > a$, among them
 $w_{a+1}$, which is not the first $w$ of a run, and the $x_a$ of the runs
 with one instance. So no variable is bound to a term that contains it, and
 the matching is solvable.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Slots and doubling: rows 16 to 19}\label{frag:app-doubling}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-slots}]
+For a flow in sink-slot form at $F$ and $\Sigma$, call the slots at the
+addresses of $W := F \setminus \Sigma$ its \emph{working} slots, and the
+terms at them, one for each group of equal working slots, its
+\emph{roots}; different roots have no common variable.
+
+\emph{Products of refined flows.} Let $E = [\sy b^-(t_1), \sy b^+(t'_1)]$
+and $E' = [\sy b^-(t_2), \sy b^+(t'_2)]$ be in sink-slot form at $F$ and
+$\Sigma$, with $F$-cut arguments, and renamed apart, and let $M$ be a set
+of terms. As $t'_1$ and $t_2$ are $F$-cut, the equation $t'_1 \eqd t_2$
+is the set of the equations between their slots. At a sink $a$, $t_2$ has
+a variable $x'$ with one place in $t_2$, and the equation binds $x'$ to
+the slot of $t'_1$ at $a$ and constrains nothing else. The equations at
+the working slots join roots of $E$ to roots of $E'$; on each group $C$ of
+roots that they join, they ask that all the roots of $C$ be equal, and as
+different groups have no common variable, they have a unifier exactly when
+the roots of each group $C$ have a common instance $m_C$, and a principal
+unifier $\sigma$ then sends each root of $C$ to $m_C$, with the variables
+of $m_C$ new, and fixes the variables of the other roots, which occur in no
+equation except as parts of slots of $t'_1$ at sinks. So, when the product
+$(t_1[\sigma], t'_2[\sigma])$ is defined, each of its working slots holds
+$m_C$ or a root of $E$ or of $E'$ that no equation touched, and any two of
+them are the same term or have no common variable. A sink variable $x$ of
+$t_1$ lies in no root, and occurs in $t'_1$ only as slots at sinks, where
+its equations face sink variables $x''$ of $t_2$; we orient them as $x''
+:= x$, so $x$ stays a variable with one place in $t_1[\sigma]$, and it
+reaches $t'_2[\sigma]$ only through such $x''$, which occur in $t'_2$ only
+as slots at sinks. A variable of $t_2$ at a sink occurs in $t'_2$ only as
+slots at sinks, so no term of a sink of $t'_1$ enters a working slot of
+the product. So the product is again in sink-slot form at $F$ and
+$\Sigma$, with $F$-cut arguments.
+
+\emph{Counting.} Let the flows of $A$ be refined at $F$, let $M_0$ be the
+set of their roots, and $M$ the set of the common instances of the
+nonempty sets of copies of elements of $M_0$, renamed apart, up to
+renaming, which is finite: a common instance of a set with two copies of
+one term $s$, renamed apart, is a common instance of $s$ alone. By
+induction on the number of factors, the roots of a product of refined
+flows of $A$ lie in $M$, as a common instance of common instances is a
+common instance of the union. The term at a sink of the right argument of
+such a product is either a sink variable of its left argument or a term
+$s[\rho]$, where $s$ is the term at that sink of the right argument of
+one of its factors, and $\rho$ sends the variables of $s$ that lie in a
+root of that factor to subterms of elements of $M$ and the other variables
+of $s$ to variables: by the paragraph above, a later equation only copies
+such a term whole to a sink variable of the next factor, or applies a
+principal unifier, which sends the variables of roots to subterms of the
+common instances. So the terms at the sinks have bounded size, and a
+product of refined flows is fixed, up to renaming, by finitely many
+choices: the groups of its working slots and their roots in $M$, which
+sinks of its right argument hold which sink variables of its left one,
+and the terms $s[\rho]$ at the others, with the identifications of their
+variables among themselves and with the variables of the roots.
+
+\emph{Wildcards.} Let $E_1, \dots, E_l$ be flows of $A$ and $E'_1,
+\dots, E'_l$ their refinements, renamed apart. A wildcard at a node of
+$T_F$ that is not a leaf, in the right argument of $E_i$ for $i < l$ or in
+the left argument of $E_i$ for $i > 1$, meets in its equation a term or
+another wildcard, and constrains nothing, as it occurs nowhere else;
+likewise the new variables of its refinement constrain nothing. So the
+principal product of $E_1, \dots, E_l$ is defined exactly when that of
+$E'_1, \dots, E'_l$ is, and it is obtained from it by putting back, in its
+left argument, the wildcards of the left argument of $E_1$ for the terms
+that refined them, which no equation touches, and in its right argument
+those of the right argument of $E_l$. So the products over $A$ are at
+most $\lvert A \rvert^2$ times as many as those over the refined flows,
+which gives (1).
+
+(2) Let some flow of $P$ be the swap, so that $F$ is symmetric and
+$\Sigma$ closed under $a \mapsto \bar a$. Let $S' := [\sy b^-(U), \sy
+b^+(U')]$, where $U$ is the $F$-cut term with a new variable $s_a$ at each
+slot $a$ and $U'$ the $F$-cut term with $s_{\bar a}$ at each slot $a$.
+Then $S'$ is in sink-slot form at $F$ and $\Sigma$, as $s_a$ has its
+other place at the slot $\bar a$, a sink when $a$ is. The equations of $S$
+with its neighbours in a word ask that the slot $\bar a$ of the right
+argument before it equal the slot $a$ of the left argument after it, for
+$F$-cut terms, exactly as those of $S'$ do; a wildcard at a node of
+$T_F$ that is not a leaf, on either side, again constrains nothing,
+whether $S$ splits it into two new variables or $S'$ into new variables at
+the slots. So, as above, the flow of a word $w'$ that begins and ends with
+flows other than the swap is fixed by the flow of the word of refined
+flows and $S'$ in their places, which is a product over a finite set of
+flows in sink-slot form at $F$ and $\Sigma$, and by the first and the last
+flow of $w'$. Every word of $P$ is $S^a w' S^b$ for such a $w'$ and $a, b
+\ge 0$, or a power of $S$; as $S S S$ has the flow of $S$, its flow is one
+of at most nine products of the flow of $w'$ with $S$ or $S S$ on either
+side, or one of two flows. So the flows of the words of $P$ are finitely
+many, by (1); without the swap, they are the products over the flows of
+$P$, and (1) gives this at once.
+
+Let $m$ be the largest size of an argument of these flows, and let $P$
+satisfy (H). By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{2m - 1}$
+asks only about the tree matchings, which are single instances and paths
+of words, read in one direction, as each index has two positions on $R$.
+The arguments of an instance have size at most $m$. In the path of a word
+$w$, whose flow is defined under (H), a principal unifier gives the first
+and the last occurrence the arguments of the flow of $w$, and the two
+occurrences of a link, by staged unification (\compI, Fact ``Staged
+unification''), the value of the equation between the right argument of
+the flow of the part of $w$ before the link and the left argument of the
+flow of the part after it, renamed apart; as in the proof of
+Proposition~\ref{frag:prop-route-flows}(1), that value has height less
+than $2m$. Sending the remaining variables to $\nil$, every tree matching
+has a ground unifier within height $2m - 1$. So (H) implies $\Hd{2m -
+1}$, which implies (H). The flows of the words are computed by closing the
+set of the flows of the indices under principal products, which stops as
+they are finitely many; so $m$ is computed from $P$, and
+Proposition~\ref{frag:prop-fixed-height}(2) decides $\Hd{2m - 1}$.
+
+(3) By (1), the products over $\{K_0, K_1\}$, which are the flows of the
+words of $K := K_0 + K_1$, are finitely many, $N$ say. Let $f + S$ satisfy
+(H). For flows $g$ and $g'$ of $f + S$, four instances of $g$, $S$, $S$
+and $g'$, with links from each to the next, form a matching, as the
+arguments of $f$ are pairs; under a principal unifier of its equations
+$t'_g \eqd (y_1, y'_1)$, $(y'_1, y_1) \eqd (y_2, y'_2)$ and $(y'_2, y_2)
+\eqd t_{g'}$, for the right argument $t'_g$ of $g$ and the left argument
+$t_{g'}$ of $g'$, these ask exactly that $t'_g$ and $t_{g'}$, renamed
+apart, unify. So by (H) every negative position of $f + S$ is a partner of
+every positive one, and Lemma~\ref{frag:lem-shared-values}(3), with $k =
+2$, bounds the flows of the words of $f + S$ by $2 + 4(N + 1)$.
+\end{proof}
+
+\begin{proof}[Proof of the claims on doubling machines before
+Lemma~\ref{frag:lem-levels}]
+Let $f$ and $f_2$ be machine flows of depth $r$, renamed apart, with the
+left arguments $t$ and $t_2$ and the right arguments $t'$ and $t'_2$. The
+equation $t' \eqd t_2$ is the set of the equations of the slots, and each variable of
+$t'$ has its places in one slot of $t'$. A slot of $t'$ that is a variable
+$v$ faces a term $s_v$ of $t_2$. A double $(v, v)$ faces a whole slot $y$
+of $t_2$, asking $y \eqd (v, v)$, or a pair slot $(u, u')$, asking $u \eqd
+v \eqd u'$. Join the variables by the equations of the second kind, and
+let $z$ be a variable. Give each class the value $(z, z)$ when it holds a
+whole slot of $t_2$ that faces a double, and $z$ otherwise; give the
+variable of each double facing a whole slot the value $z$, which it gets
+from no other equation; and give each variable $v$ of a slot of $t'$ the
+value of $s_v$. Every equation then holds, so $f$ is a partner of $f_2$;
+and the swap is a partner of every flow of depth $r \ge 1$, on either
+side, as their arguments are pairs.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{frag:lem-levels}]
+Let $t$ and $u(k)$ be renamed apart. The equation $u(k) \eqd t$ is the set
+of the equations of the slots. A whole slot $y$ gives $y = z_s^{[k_s]}$; a
+pair slot $(y, y')$ with $k_s \ge 1$ gives $y = y' = z_s^{[k_s - 1]}$; and
+a pair slot with $k_s = 0$ gives $z_s = (y, y')$, where $z_s$ occurs
+nowhere else, so it only binds $z_s$. So the variables of each piece at
+$k$ are all made equal to the terms $z_s^{[k_s - \mathrm{pr}_s]}$ of its
+slots $s$, and these have different variables $z_s$, each at one slot;
+binding each of them to the double of the right order of the one with the
+largest exponent $a_k$ solves the equations of the piece, with the value
+$z^{[a_k]}$ for one of its variables $z$, and this is a principal unifier.
+A variable in no piece stays free. So the slot $j$ of $t'$ receives
+$z^{[\mathrm{dbl}_j + a_k(v_j)]}$, with $z$ a variable of the piece of
+$v_j$, or $v_j$ itself, or its double, when $v_j$ is in no piece; and the
+variables of different slots of $t'$ lie in different components, hence in
+different pieces, so these variables $z$ differ, and $t'[\theta]$ is
+$u(T_f(k))$, up to renaming. The swap, given a term full to depth $r \ge
+1$, moves its slot $s$ to the slot $\bar s$. The flow of a word is defined
+when each product along it is, as the right argument of the flow of a
+product depends only on the right argument of the first factor and on the
+second (Lemma~\ref{flows:stages}); the right arguments met are $u(k)$, or
+the arguments of $S$ and $S S$, which are pairs of variables, and $u(k)$
+unifies with the left argument of every flow, by the above for machine
+flows and at once for the swap. The right argument of the flow of the
+first letter of $w$ other than $S$ is its own right argument, which is
+$u(T_f(0))$, up to renaming, by the above with $k = 0$; and $T_S(0) = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-doubling}]
+By Lemma~\ref{frag:lem-levels}, for a flow $f$ of $P$ and $k \in
+\mathbb{N}^n$, a slot $j$ of the right argument of $f$ that holds a
+double gets the level $1 + \max\,(\{0\} \cup \{k_s - \mathrm{pr}_s\})$
+over the slots $s$ with $k_s \ge 1$ in its piece, as a whole slot with
+$k_s = 0$ adds $0$; a slot holding a variable $v$ of $t$ gets the largest
+$k_s$ over the move slots holding $v$, which are whole slots, as no slot
+is halving; and a slot holding a new variable gets $0$. So the slots $s$
+with $T_f(k)_s \ge 1$ form the set $\Phi_f(\Omega)$, for the set $\Omega$
+of the slots $s$ with $k_s \ge 1$, and along an edge of $G(P)$ from $(\Omega,
+s)$ to $(\Omega', j)$, of weight $c$, for the vector $k$ of a word $w$ with
+$\Phi_w(\emptyset) = \Omega$ and the letter $g$ of the edge, $T_g(k)_j \ge
+k_s + c$.
+
+\emph{Walks.} By induction on the length of $w$, each level $T_w(0)_j \ge
+1$ is $1$ plus the weight of a walk of $G(P)$ that ends at
+$(\Phi_w(\emptyset), j)$: by the paragraph above, the level is $1$, the
+empty walk, or $k_s + c$ for an edge from $(\Omega, s)$ of weight $c$, and
+$S$ only moves the levels. Conversely, a walk from $(\Omega, s)$, with
+$\Omega = \Phi_w(\emptyset)$, spells a word $y$ after which the level of
+its last slot is at least $1$ plus its weight. So $L$, when the levels are
+bounded, is $1$ plus the largest weight of a walk, and $0$ when $G(P)$ has
+no vertex. If a cycle of $G(P)$ has an edge of weight $1$, the walks that
+repeat it have unbounded weights, and the levels are unbounded. If none
+has, the edges of weight $1$ join different strongly connected components,
+which a walk leaves in an order without return, so every walk has weight
+less than the number of components, which is at most the number $n 2^n$
+of the pairs $(\Omega, s)$. So (d) $\iff$ (e), with the bounds of (2).
+
+\emph{Cycles of instances.} Let $w$ be a word with a letter other than
+$S$, and $M_w$ the matching of the closed route $w$, a cycle of
+instances, as every negative position is a partner of every positive one.
+An instance of $S$ only passes the two halves of a term full to depth $r$
+from one neighbour to the other, exchanged; so $M_w$ is solvable exactly
+when the equations of the other instances $f^1, \dots, f^N$, in their
+order around the cycle, are, where the right argument $t'^{\,i}$ of $f^i$
+faces the left argument $t^{i+1}$ of $f^{i+1}$, indices modulo $N$, slot
+by slot after the exchange of the halves when an odd number of $S$ lie
+between them. Call the slots of the right arguments \emph{outputs}; each
+faces one slot of the next instance. An output \emph{passes on} to the
+output $j$ of $f^{i+1}$ when it faces a move slot of $f^{i+1}$ with the
+target $j$, and the \emph{classes} are the sets of outputs joined by
+passing on; in a solution, the outputs of a class carry one term. An
+output passes on to at most one output, so a class has at most one output
+that does not pass on, its \emph{end}, which faces a piece slot. A pair
+slot of $f^{i+1}$ is \emph{kept} when the output it faces lies in a class
+with a double, and the \emph{pieces} of $f^{i+1}$ are the sets of the
+slots joined, as in Lemma~\ref{frag:lem-levels}, among its piece slots
+other than the pair slots that are not kept. The graph $\Gamma_w$ has the
+classes with a double and the pieces as vertices, an edge of weight $0$
+from a piece to the class of the double that holds its variable, and an
+edge of weight $1 - \mathrm{pr}_s$ from a class with a double whose end
+faces the slot $s$ to the piece of $s$. Each vertex has at most one edge
+leaving it: a piece holds the variable of at most one slot of the right
+argument, and a class has at most one end.
+
+\emph{Claim: $M_w$ is solvable exactly when no cycle of $\Gamma_w$ has an
+edge of weight $1$; and then it has a solution in which every argument has
+height at most $r + 1 + H$, where $H$ is the largest value of a function
+$h \ge 0$ on the vertices with $h(B) = h(A) + c$ for each edge from $A$ to
+$B$ of weight $c$, and least value $0$ on each component of $\Gamma_w$.}
+Let $\theta$ be a solution. The value of a class with a double $(v, v)$ is
+the double of the value of $v$; and the variables of a piece all take one
+value, as a whole slot takes the value that it faces and the two variables
+of a kept pair slot take each half of a double. So, writing $Z_A$ for the
+value of a piece $A$ and for the half of the value of a class $A$, an edge
+from $A$ to $B$ of weight $c$ gives $Z_B = Z_A^{[c]}$: the double of the
+variable of a piece is the value of its class, the end of a class at a
+kept pair slot asks for the halves of its value to be the value of the
+piece, and at a whole slot for its value to be that value. A cycle with an
+edge of weight $1$ would ask for a term to be a proper subterm of itself.
+Conversely, let no cycle of $\Gamma_w$ have an edge of weight $1$. As each
+vertex has at most one edge leaving it, every cycle of the graph without
+its directions is a cycle of $\Gamma_w$, read in its direction: a change
+of direction would need a vertex with two edges leaving it. So all these
+cycles have weight $0$, and a function $h$ as in the claim exists. Take
+one new variable $z_C$ for each component $C$ of $\Gamma_w$, and give each
+piece $A$ of $C$ the value $z_C^{[h(A)]}$ for its variables and each class
+$A$ with a double the value $z_C^{[h(A) + 1]}$; give a class without a
+double the value at its end, that is, the value of the piece of its end
+when it is a whole slot, the pair slot with its variables' values when
+it is a pair slot that is not kept, and a new variable when it has no end; give the variable of a double that lies in no piece the half of the value of its class, and the other variables new variables. Every equation of a slot then
+holds: a move slot faces its class and its target carries it; a piece
+slot faces the end of a class, and the edge from the class to the piece
+gives the equation, or the class has no double and takes the value there;
+and a double of a piece is the value of its class by the edge from the
+piece. Sending the new variables to $\nil$, a slot of a piece holds a term
+of height at most $H + 1$, a class at most $H + 1$, and a pair slot that is
+not kept at most $H + 1$; so every argument has height at most $r + 1 + H$.
+
+\emph{(d) implies (a).} Let (H) fail. By
+Proposition~\ref{frag:prop-route-flows}(3) and Lemma~\ref{frag:lem-levels},
+the flow of some word $w$ does not close, and $w$ has a letter other than
+$S$, as the flows of $S$ and of $S S$ close. So $M_w$ is not solvable, and
+$\Gamma_w$ has a cycle $Z$ with an edge of weight $1$. Consider the run
+of $w^T := w \cdots w$, $T$ copies, from the levels $0$. Following passing
+on backwards from the end of a class with an end, as $M_w$ goes round,
+meets each output at most once, so it passes the $n$ outputs that face the
+first instance at most $n$ times, and stays within $n + 1$ copies of $w$.
+So in the copies of $w$ after the first $n + 1$, the slots with level $1$
+or more, at the ends of the classes with an end, and so the kept pair slots
+and the pieces, are those of $M_w$: by induction backwards, an output has
+a double behind it exactly when its slot has a level of $1$ or more. Each
+edge of $\Gamma_w$ is then followed in the run: the level at the end of a
+class is at least the level of each double of the class, as moves take the
+largest level, and the double of a piece $A$ has the level $1 + a_k(A)$,
+where $a_k(A)$, the largest value $k_s - \mathrm{pr}_s$ over the slots $s$
+of $A$, is at least the level at the end of a class with an edge to $A$,
+less $\mathrm{pr}_s$. Going round $Z$ moves on by some $\mu \ge 1$ copies
+of $w$, as an end lies after the outputs of its class, and raises the
+levels by at least the weight of $Z$, so the levels after $w^T$ are at
+least $\lfloor (T - n - 1)/\mu \rfloor$, and (d) fails.
+
+\emph{(a) implies (e).} Let a cycle of $G(P)$, through $(\Omega, s)$, have
+an edge of weight $1$, and let $y$ be the word that it spells, so that
+$\Phi_y(\Omega) = \Omega$, and $y$ has a letter other than $S$. Following
+the sets $\Phi$ along $y$ from $\Omega$, round the cycle $M_y$, gives each
+output of $M_y$ a mark, whether its slot is in the set, and these marks
+satisfy the rule of passing on: an output is marked exactly when it is a
+double or it receives a marked output through a move slot. On a class with
+an end, which has no cycle of passing on, this rule has one solution, by
+induction backwards, in which the end is marked exactly when the class has
+a double. So the kept pair slots and the pieces of $M_y$ are those that
+$G(P)$ uses along $y$ from $\Omega$, and the cycle of $G(P)$ is read as a
+closed walk of $\Gamma_y$: a move edge stays in one class, and an edge from
+a piece slot $s$ to a double, of weight $1 - \mathrm{pr}_s$, is the edge
+from the class whose end faces $s$, which has a double, to the piece of
+$s$, followed by the edge of weight $0$ to the class of the double. This
+closed walk has weight at least $1$; as each vertex of $\Gamma_y$ has at
+most one edge leaving it, it goes round one cycle of $\Gamma_y$, which then
+has an edge of weight $1$. By the claim, $M_y$ is not solvable, and (H)
+fails.
+
+\emph{The other conditions.} Under (a) and (d), the right arguments of the
+flows of the words are the terms $u(T_w(0))$ and those of $S$ and $S S$,
+finitely many, so (b) holds by Proposition~\ref{frag:prop-one-orbit}(2);
+(b) implies (a). Under (a) and (b), the flows of the closed routes, which
+are those of the words and their reversals, are finitely many by
+Proposition~\ref{frag:prop-route-flows}(1), which gives (c); and (c)
+implies (d), as $u(k)$ determines $k$.
+
+(2) Let (a) to (e) hold, and let $\Pi$ say that $a_{T_w(0)}(u) = L$ for some
+word $w$, some flow $f$ and some variable $u$ of a pair slot of $f$. By
+Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about the
+tree matchings, which are single instances and paths of words, as each
+index has two positions on $\{\sy b\}$, and the path of a word $w$ with a
+letter other than $S$ is part of $M_w$. A single instance has arguments of
+height at most $r + 1$, and $r + 1$ only with a pair slot or a double;
+a double gives $L \ge 1$, and with $L = 0$ a pair slot gives $\Pi$, with
+the empty word. Let now $w$ be a word with a letter other than $S$, $C$ a
+component of $\Gamma_w$, $h$ as in the claim with least value $0$ on $C$,
+and $E$ the vertex of $C$ without an edge leaving it, or a class on the
+cycle of $C$, whose edges all have weight $0$, so that $h(A) \le h(E)$ for
+all $A$ in $C$. Let $h(A_0) = 0$. The path of $\Gamma_w$ from $A_0$ to $E$,
+of weight $h(E)$, is followed in the run of $w^T$ after the first $n + 1$
+copies, as above: give a class the level at its end less $1$, and a piece
+$A$ the number $a_k(A)$; these are at least $0$, rise along each edge by at
+least its weight, and are at most $L - 1$ on classes and at most $L$ on
+pieces. So $h(E) \le L$, and $h(E) \le L - 1$ when $E$ is a class. By the
+claim, $M_w$ has a solution within height $r + L + 1$, and $P$ satisfies
+$\Hd{r + L + 1}$. In that solution, a slot holds a term of height $L + 1$
+only at a class with $h = L$, at a kept pair slot of a piece with $h = L$,
+or at a pair slot that is not kept with a variable in a piece with $h = L$.
+Then $h(E) = L$, so $E$ is a piece without an edge leaving it, the path
+from that vertex to $E$ has weight $0$, and so $E$ holds a kept pair slot,
+the last edge of a path of weight $0$ into a piece, or is that piece; in
+each case $E$ holds a variable $u$ of a pair slot of its flow $f$. Followed
+in the run, after a word $w'$, the path from $A_0$ to $E$ gives
+$a_{T_{w'}(0)}(u) = a_{T_{w'}(0)}(E) \ge L$, so $\Pi$ holds. So without
+$\Pi$, $P$ satisfies $\Hd{r + L}$. Conversely, the path of a word $w$ with
+the level $L$ at a slot has, under any ground unifier, a last argument
+that is an instance of $u(T_w(0))$, of height $r + L$; and under $\Pi$,
+the instance of $f$ in the path of $w f$ has, at the pair slot holding
+$u$, the pair of $u$ and another term, under a principal unifier, where
+$u$ takes the value $z^{[L]}$ of its piece by
+Lemma~\ref{frag:lem-levels}, so that pair slot has height at least $L +
+1$, and the argument height at least $r + L + 1$. The cycles $M_w$ hold
+these paths, so the same values are the least $D$ of
+Proposition~\ref{frag:prop-cycle-rank}(1).
+
+(3) \emph{Membership.} By (a) $\iff$ (e), $P$ violates (H) exactly when a
+word leads from $\emptyset$ to a set $\Omega$ and then round a cycle of
+$G(P)$ through some $(\Omega, s)$ with an edge of weight $1$. Guessing the
+letters one at a time, and keeping only the current set, the current
+vertex, the vertex $(\Omega, s)$ and whether an edge of weight $1$ has been
+taken, a procedure finds such a word in nondeterministic space polynomial
+in $n$ and the size of $P$, and $n$ is at most the size of $P$. By
+Savitch's theorem, as in the proof of
+Theorem~\ref{frag:thm-graded-cost}(2), (H) is decided in polynomial space.
+
+\emph{Hardness.} We reduce to the failure of (H) the problem of the proof
+of Theorem~\ref{frag:thm-graded-cost}(3), there shown PSPACE-hard: given
+deterministic finite automata $A_1, \dots, A_k$ over $\Sigma$, with
+states $Q_i$, initial states $q^0_i$, transition functions $\delta_i$ and
+final states $F_i$, is there a nonempty word that all of them accept? Let
+$N := \lvert Q_1 \rvert + \dots + \lvert Q_k \rvert$, and $r$ least with
+$2^{r-1} \ge N + k + 1$; fix different slots below $n/2$ for the pairs
+$(i, q)$ with $q \in Q_i$, for $a_1, \dots, a_k$ and for $c$. The flows
+below have depth $r$; in each, a slot of the left argument not mentioned
+holds a variable with one place, and a slot of the right argument not
+mentioned holds a new variable.
+\begin{itemize}
+\item For $a \in \Sigma$, \emph{start}$_a$ has $x$ at $c$ in both
+  arguments, and, in the right one, the double $(z_i, z_i)$ of a new
+  variable at $(i, \delta_i(q^0_i, a))$ for each $i$.
+\item For $a \in \Sigma$, the flow $T_a$ has $x$ at $c$ in both arguments,
+  $y_{i, \delta_i(q, a)}$ at each slot $(i, q)$ of the left argument, and
+  $y_{i, q'}$ at $(i, q')$ in the right argument for each $q'$ of the form
+  $\delta_i(q, a)$.
+\item \emph{Collapse} has $x$ at $c$ in both arguments, $\alpha_i$ at each
+  slot $(i, q)$ with $q \in F_i$ of the left argument, and $\alpha_i$ at
+  $a_i$ in the right one.
+\item \emph{Test} has $x_0$ at $c$ and $(x_{i-1}, x_i)$ at $a_i$ in the left
+  argument, and $(x_k, x_k)$ at $c$ in the right one.
+\end{itemize}
+They are machine flows without halving slots, and with $S$ they form a
+doubling machine $P$ of size polynomial in that of the automata. The sets
+$\Phi$ follow the automata: $\Phi_{\mathrm{start}_a}(\Omega)$ holds the
+slots $(i, \delta_i(q^0_i, a))$, $\Phi_{T_a}$ moves $(i, q)$ to $(i,
+\delta_i(q, a))$, $\Phi_{\mathrm{collapse}}(\Omega)$ holds $a_i$ exactly
+when $\Omega$ holds a slot $(i, q)$ with $q \in F_i$, these three keep $c$,
+$\Phi_{\mathrm{test}}(\Omega) = \{c\}$, and every flow other than $S$ drops
+the slots from $n/2$ on, which only $S$ fills. The only double held by a
+piece is that of test, whose piece holds $c$ exactly when $a_1, \dots, a_k$
+are all in $\Omega$; so the edges of weight $1$ of $G(P)$ go from $(\Omega,
+c)$, with $a_1, \dots, a_k, c \in \Omega$, to $(\{c\}, c)$. A cycle
+through such an edge then leaves $(\{c\}, c)$ with its slot at $c$, or at
+$\bar c$ between two letters $S$, until it takes test again; before that,
+$\Omega$ must hold every $a_i$, which only collapse puts there, from a
+token of $A_i$ at a final state, and which every other flow but $S$
+removes; the tokens at the slots $(i, q)$ are put there by start$_a$, one
+for each $A_i$, in place of those there, moved by the flows $T_b$, and
+removed by collapse and test; and two letters $S$ in a row change no
+set. So such a cycle exists exactly
+when, for some letters $a, b_1, \dots, b_p$, the walk along start$_a\, T_{b_1}
+\cdots T_{b_p}$ collapse test from $(\{c\}, c)$, a vertex as $\{c\} =
+\Phi_{\mathrm{test}}(\emptyset)$, has its edge of weight $1$, that is, when
+every $A_i$ accepts $a b_1 \cdots b_p$. So $P$ violates (H) exactly when
+the automata accept a common nonempty word, and deciding (H) on doubling
+machines without halving slots is PSPACE-hard. When they accept none, the
+slots $a_1, \dots, a_k$ never all hold tokens, so the piece of the double
+of test never holds $c$, and by induction on the words all levels are at
+most $1$; so $L = 1$ and, by (2), $P$ satisfies (H) exactly when it
+satisfies $\Hd{r + 2}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-check-double}]
+A check-and-double flow is a machine flow without halving slots: its only
+pair slots are the slots $c_i$, whose variables occur elsewhere only at
+$e_i$ and in the double at $o_i$. So Theorem~\ref{frag:thm-doubling}
+gives the equivalence, and $\Hd{r + L + 1}$ under (H). The piece of the
+double at $o_i$ is $\{c_i, e_i\}$ when $c_i$ holds a token and empty
+otherwise, so an edge of weight $1$ of $G(P)$ goes from $(\Omega, e_i)$
+to $(\Omega', o_i)$, with $o_i \in \Omega'$. Under (e), a walk takes at
+most one edge of weight $1$ into each vertex: after such an edge into $X$,
+a second one into $X$ would close a cycle through it. There are at most
+$q 2^{n-1}$ vertices $(\Omega', o)$ with $o \in \Omega'$ and $o$ among the
+$q$ slots, so every walk has weight at most $q 2^{n-1}$, and $L \le 1 + q
+2^{n-1}$ by the theorem. Levels at most $1$ are bounded.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-conveyor}]
+The flow $K_r$ has the check $(c, e, o) = (0, 1, 1)$, and its map is
+$T(k)_0 = k_{n-1}$, $T(k)_1 = g(k_0, k_1)$, $T(k)_2 = 0$ and $T(k)_{s+1} =
+k_s$ for $2 \le s \le n - 2$, with $g$ as for the example above. After a
+word with $i$ letters $K_r$ and $i'$ letters $S$, let $D :=
+i + m i'$ and give the slot $s$ the \emph{position} $D - s$,
+modulo $n$; a level that $K_r$ or $S$ moves keeps its position. Let
+$\delta := D - 1$, the position of the slot $1$. Then $S$ adds $m$ to
+$\delta$, and $K_r$ adds $1$ to $\delta$, writes $0$ at the position
+$\delta$ and writes at $\delta + 1$ the level $g(k_c, k_e)$ of the levels
+$k_c$ and $k_e$ there and at $\delta$ before; call this a \emph{deposit} at
+$\delta + 1$. Call a position occupied when its level is $1$ or more; a
+position is occupied exactly when the last $K_r$ that wrote at it made a
+deposit there, and as each $K_r$ writes $0$ somewhere, some position is
+not occupied.
+
+\emph{Runs.} Let the positions $p, p + 1, \dots, p + l - 1$ be occupied, and
+$p - 1$ and $p + l$ not, a \emph{run} of length $l$, with its \emph{back}
+at $p$. The deposit at $q + 1$ wrote $0$ at $q$, so when $q$ and $q + 1$
+are both occupied, the deposit at $q$ is the later one. Let $l \ge m + 2$.
+Just after the deposit at $p + 1$, $\delta = p + 1$, and the positions $p +
+1$ and $p + 1 + m$, whose deposit came earlier, are occupied and are not
+written at again. But $K_r$ writes at $\delta$, and $S$ moves $\delta$
+between these two positions only; so no $K_r$ follows, against the later
+deposit at $p$. So every run has length at most $m + 1$.
+
+\emph{Bound.} For an occupied position $q$, let $x(q)$ be its level less
+$1$, and $\rho(q)$ the number of occupied positions $q + 1, q + 2, \dots$
+before the first one that is not. We show $x(q) + \rho(q) \le m$ after
+every word, by induction. A letter $S$ changes neither. A letter $K_r$
+leaves $\delta$ unoccupied, so the deposit at $\delta + 1$ extends no run
+behind it, and it shortens the run through $\delta$; the numbers $\rho$ of
+the other positions do not grow. At $\delta + 1$: if $\delta + 1$ was not
+occupied, the new level is $1$, and $x + \rho \le m$ as its run has length
+$1 + \rho \le m + 1$; if $\delta + 1$ was occupied and $\delta$ not, the
+level does not change; if both were, the new level less $1$ is $\max(x(\delta
++ 1), x(\delta) + 1)$, and $x(\delta) + 1 + \rho(\delta + 1) = x(\delta) +
+\rho(\delta) \le m$. So the levels are at most $m + 1$, and by
+Theorem~\ref{frag:thm-doubling} $K_r + S$ satisfies (H) and $\UH$.
+
+\emph{The word.} The first $K_r$ makes a deposit at $0$, with $\delta = 0$.
+For $j = 1, \dots, m$, the $j$-th block $S K_r^{m-1}$ moves $\delta$ from
+$1 - j$ to $m + 1 - j$, writes $0$ at $m + 1 - j, \dots, 2m - 1 - j$, and
+makes a deposit of level $1$ at $2m - j \equiv -j$, ending with $\delta
+= -j$; these positions are not among the occupied ones $1 - j, \dots, 0$.
+So after the $m$ blocks the run $-m, \dots, 0$, of length $m + 1$, has
+level $1$ everywhere and $\delta = -m$ at its back, and each of the next
+$m$ letters $K_r$ finds $\delta$ and $\delta + 1$ occupied and raises the
+level at $\delta + 1$ to $1$ more than the level at $\delta$; so the
+position $0$, the slot $1$, gets the level $m + 1$. So $L = m + 1$, and
+$a_k(y) \ge k_1 = L$ at the vector $k$ of this word, for the variable $y$
+of the pair slot $0$, which also sits at the slot $1$; by
+Theorem~\ref{frag:thm-doubling}(2) the least uniform height is $r + L + 1
+= r + m + 2$.
+\end{proof}
+
+\begin{proof}[Proof of the claims on halving slots]
+\emph{Example~\ref{frag:ex-halving}.} The slot $0$ of the right argument of
+$g$ holds $u$, which lies in the pair slot $0$ of the left argument; the
+slot $0$ gets $\max(0, k_0 - 1)$ by Lemma~\ref{frag:lem-levels}, and the
+slot $1$ gets $k_1$, so all levels are $0$. The matching of one instance
+of $g$ linked to itself asks for $((u, w), y) \eqd (u, y)$, which has no
+solution.
+
+\emph{The function $\varphi$.} Let $\Delta(P)$ have no cycle of negative
+weight. Then each walk ending at a slot $j$ has weight at least the least
+weight of a path without repeated slots, so these least weights, at most
+$0$ through the empty walk, exist; adding a constant gives $\varphi \ge
+0$, with least value $0$. An arrow $s \to j$ of weight $c_0$ gives
+$\varphi(j) \le \varphi(s) + c_0$, so $c(s, j) \ge 0$, and the edges of
+$S$ between $s$ and $\bar s$, both ways, give $\varphi(s) = \varphi(\bar
+s)$. Let $l_s := k_s - \varphi(s)$. By Lemma~\ref{frag:lem-levels},
+$T_f(k)_j - \varphi(j)$ is the largest of $\mathrm{dbl}_j - \varphi(j)$
+and the numbers $l_s + c(s, j)$ over the slots $s$ of the piece of $v_j$
+at $k$. Capping at $1$ does not change $\min(1, \cdot)$ of this, as $c
+\ge 0$, which gives $\kappa(T_f(k)) = \tilde\Phi_f(\kappa(k))$; and
+$\kappa(T_S(k)) = \tilde\Phi_S(\kappa(k))$ as $\varphi(\bar s) =
+\varphi(s)$. As $\varphi \ge 0$, $k_s \ge 1$ exactly when $\kappa(k)_s \ge
+1 - \varphi(s)$, and $-\varphi(s) \le \kappa(k)_s \le 1$, so the vectors
+$\kappa$ are finitely many.
+
+(2) As in the proof of Theorem~\ref{frag:thm-doubling}, each $l_j$ after a
+word $w$ is the largest, over the walks of $\tilde G(P)$ along $w$ that end
+at $j$, of the weight of the walk plus $-\varphi(s)$, for a walk from the
+start at the slot $s$, or plus $\mathrm{dbl}_s - \varphi(s)$, for a walk
+from a slot $s$ written by a letter; these values are at most $1$. If no
+cycle of $\tilde G(P)$ has an edge of positive weight, every edge of
+positive weight joins different strongly connected components, so the
+weights of walks, and the levels, are bounded. If a cycle through
+$(\kappa, s)$ has an edge of positive weight, let $u$ be a word with
+$\kappa(T_u(0)) = \kappa$ and $y$ the word of the cycle; then $l_s$ rises
+by at least $1$ along each copy of $y$, and the levels of $u y^i$ are
+unbounded. Let $P$ satisfy (H). Every word is a closed route, so by
+Proposition~\ref{frag:prop-route-flows}(2) the flows of the words $y^i$
+are finitely many; by Lemma~\ref{flows:stages}, the right argument of the
+flow of $u y^i$ depends only on that of $u$ and on the flow of $y^i$, so
+these right arguments are finitely many, and so are the levels of the
+words $u y^i$, as $y$ has a letter other than $S$. So no cycle of $\tilde
+G(P)$ has an edge of positive weight, the levels are bounded, and $P$ satisfies $\UH$ by
+Proposition~\ref{frag:prop-one-orbit}(2), as in the proof of
+Theorem~\ref{frag:thm-doubling}. Without halving slots, an arrow into a
+slot of $t'$ that is not a double has weight $0$, as the variable there
+lies only in whole slots, which form its component, and an arrow into a
+double has weight $1 - \mathrm{pr}_s \ge 0$; so $\varphi = 0$.
+
+(1) Let $j$ be a halving slot of a flow $f$, whose variable $v$ lies in
+the pair slot $s$ of $t$. As $r = 1$, $j$ is $s$ or $\bar s$. The matching
+of one instance of $f$ linked to itself, when $j = s$, or of the closed
+route $f S$, when $j = \bar s$, asks for the term at the slot $s$ of $t$, a
+pair with $v$ in it, to equal $v$; so (H) fails.
+
+(3) The left argument of $C_r$ has $(a_s, x_s)$ at each slot $s < m$, and
+its right argument $x_{j-1}$ at each slot $1 \le j \le m - 1$; so the
+level at $j$ is $\max(0, k_{j-1} - 1)$ there and $0$ elsewhere, and all
+levels are $0$. In the cycle of a word with $N \ge 1$ instances of $C_r$,
+the equation between the slot $j$ of the right argument of one instance
+and the slot of the left argument of the next that faces it binds a new
+variable or a variable with one place, unless the two slots are both $j$
+with $1 \le j \le m - 1$, which happens when an even number of $S$ lie
+between the instances, and then it binds $x_{j-1}$ of the first instance
+to the pair $(a_j, x_j)$ of the next. Each variable is bound at most once,
+and from $x_i$ the bindings lead only to $x_{i+1}$ of a later instance, up
+to $x_{m-1}$, which is never bound; so there is no cycle, the matching is
+solvable, and $x_0$ takes a value of height at most $m - 1$. So every
+argument has height at most $r + m$, the paths lie in these cycles, and
+$C_r + S$ satisfies (H) and $\Hd{r + m}$. In the matching of one instance
+of $C_r$ linked to itself, $x_0 = (a_1, (a_2, \dots, (a_{m-1}, x_{m-1})
+\dots))$, so the slot $0$ of the left argument holds a term of height $m$,
+and the least uniform height is $r + m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 19]
+The indices without a position on $R$ take no part in the matchings on
+$R$. So rows 16 and 17 are Theorem~\ref{frag:thm-slots}(2); row 18 is
+Corollary~\ref{frag:cor-check-double}; and row 19 is
+Theorem~\ref{frag:thm-doubling}, as $L \le n 2^n$ under (H). Whether $P$
+lies in row 18 or 19 is read off its arguments, whose slots fix $r$. For
+rows 16 and 17, let the flows be in sink-slot form at a cut $F$ and a set
+$\Sigma$, and let $p$ be a node of $T_F$ whose two children are leaves, at
+a depth of at least $h$. No argument has a pair at $p$, which refining provides, so in every
+argument $p$ lies at or below a wildcard, and after refining the slots at
+$p1$ and $p2$ hold new variables. So the flows are also in sink-slot form
+at the cut $(F \setminus \{p1, p2\}) \cup \{p\}$ and the set $\Sigma
+\setminus \{p1, p2\}$, the slot at $p$ holding a new variable; when $F$ is
+symmetric, doing the same at the node $\bar p$, of the same depth, keeps
+the cut symmetric and the set of sinks closed under $a \mapsto \bar a$.
+Repeating this, $P$ lies in row 16 or 17 exactly when it does at a cut
+whose leaves have depth at most $h$; these cuts and their sets of sinks
+are finitely many, and each is checked on the arguments.
 \end{proof}
 
 % ---------------------------------------------------------------------------

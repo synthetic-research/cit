@@ -715,7 +715,20 @@ $R$:
   its variables have one depth; and each index $j$ has an integer
   $\frsh_j$ such that every variable of both of its arguments sits in the
   positive argument at its depth in the negative one plus $\frsh_j$; we
-  call such a programme \emph{shift-graded}.
+  call such a programme \emph{shift-graded};
+\item as in row $13$, each index with a position on $R$ has exactly two, the
+  negative and the positive literal of one symbol $\sy b$, the same for all
+  indices; and, for one cut $F$, the flow of each such index is in slot
+  form at $F$ or is the swap $S$, and $F$ is symmetric if $S$ occurs
+  (Section~\ref{frag:sec-doubling});
+\item as in row $16$, with sink-slot form at $F$ and one set $\Sigma$ of
+  sinks, and with $\bar a \in \Sigma$ for each $a \in \Sigma$ if $S$
+  occurs;
+\item as in row $13$, each index with a position on $R$ has exactly two, the
+  negative and the positive literal of one symbol $\sy b$, the same for all
+  indices; and the flows of these indices form a doubling machine whose
+  flows other than $S$ are check-and-double flows;
+\item as in row $18$, with a doubling machine without halving slots.
 \end{enumerate}
 
 For row $10$, a \emph{step} is a pair $(r, r')$ of different positions on
@@ -755,7 +768,11 @@ partners.
 12 & dominant positions & $d_{12}(P)$ & decidable\\
 13 & shallow arguments & $h$ & polynomial time\\
 14 & graded & $h$ & decidable\\
-15 & shift-graded & $2^{h + c\nu + 2}$ & decidable\\
+15 & shift-graded & $h + c\nu$ & decidable\\
+16 & slot form & $2m - 1$ & decidable\\
+17 & sink-slot form & $2m - 1$ & decidable\\
+18 & check-and-double flows & $r + q 2^{n-1} + 2$ & polynomial space\\
+19 & doubling without halving & $r + n 2^n + 1$ & polynomial space\\
 \bottomrule
 \end{tabular}
 \caption{The decidable fragments of Theorem~\ref{thm:fragments}, with $h
@@ -763,7 +780,11 @@ partners.
 identified. Row 2 is the case of row 4 in which every argument is ground
 or unary, and takes its bound. The bounds of rows 6 to 10 and 12 are
 explicit functions of $P$, and of $k$, given with their proofs; in row 15,
-$c$ and $\nu$ are the numbers of Theorem~\ref{frag:thm-shift-graded}.}
+$c$ and $\nu$ are the numbers of Theorem~\ref{frag:thm-shift-graded}; in
+rows 16 and 17, $m$ is the largest size of an argument of the flow of a
+word, computed from $P$ (Theorem~\ref{frag:thm-slots}); and in rows 18 and
+19, $r$ is the depth of the slots, $n := 2^r$, and $q$ is the number of the
+slots at which some flow has a double (Section~\ref{frag:sec-doubling}).}
 \label{frag:tab-fragments}
 \end{table}
 
@@ -774,7 +795,7 @@ lies in one of the fragments of Table~\ref{frag:tab-fragments}. Then $P$
 satisfies \textup{(H)} on $R$ exactly when it satisfies $\Hd{d}$ for the
 $d$ of its row, and whether it does is decided within the cost of its row,
 measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to
-$7$ and $9$ to $15$ is decidable, and so is whether it is stable after $k$
+$7$ and $9$ to $19$ is decidable, and so is whether it is stable after $k$
 rounds, for each given $k$.
 \end{theorem}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
@@ -836,16 +857,21 @@ as far as the shifts of its prefixes fall below $0$, and a word whose
 shifts fell to a new low more than $\nu$ times would repeat a state between
 two such lows, and repeating the part between them would make the heights
 grow without bound, which (H) forbids
-(Theorem~\ref{frag:thm-shift-graded}).
+(Theorem~\ref{frag:thm-shift-graded}). Rows 16 to 19 rest on slots
+(Section~\ref{frag:sec-doubling}): in rows 16 and 17 the flows of words
+keep one frame whose slots hold terms from a finite set, and in rows 18
+and 19 the frame holds doubles of variables, and the programme acts on how
+often they are doubled, which a finite graph follows.
 
 The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
-$P$, and those of rows 6 to 10, 12 and 15 are explicit. Deciding (H) in
-rows 14 and 15 is PSPACE-hard, and on the graded programmes in which every index with a position on
+$P$, and those of rows 6 to 10, 12, 15, 18 and 19 are explicit. Deciding (H)
+in rows 14, 15 and 19 is PSPACE-hard, in rows 18 and 19 it takes
+polynomial space (Theorem~\ref{frag:thm-doubling}), and on the graded programmes in which every index with a position on
 $R$ has exactly two, the negative and the positive literal of one symbol
 $\sy b$, the same for all indices, it takes space exponential in $h$
 only
-(Theorem~\ref{frag:thm-graded-cost}); for deciding (H) in rows 6 to 12 we
-claim no complexity bound. In row 8,
+(Theorem~\ref{frag:thm-graded-cost}); for deciding (H) in rows 6 to 12, 16 and 17
+we claim no complexity bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
 by translating it into monadic second-order logic on finite trees
 (Appendix~\ref{frag:app-rounds}). The procedures of this section were also
@@ -1133,7 +1159,9 @@ $\Hd{d}$. So whether (H) implies $\UH$ depends only on the connected
 matchings of cycle rank $1$, and so, by
 Proposition~\ref{frag:prop-fixed-height}(3), does whether testing $\Hd{0},
 \Hd{1}, \dots$ alongside a search for a matching that is not solvable
-decides (H).
+decides (H). For the doubling machines without halving slots of
+Section~\ref{frag:sec-doubling}, the least $D$ is known exactly
+(Theorem~\ref{frag:thm-doubling}(2)).
 
 Can the heights grow along one context, repeated? Let $C$ be a context
 with the top occurrence $\tau$ and the bottom occurrence $\beta$, and let
@@ -1221,9 +1249,13 @@ position to its positive one, as $E_j = [\sy b^-(t_j), \sy b^+(t'_j)]$. A
 \emph{word} is a sequence $j_1 \cdots j_n$ of such indices, $n \ge 1$, read
 as the route of the steps from the negative position to the positive one,
 when it is a route; its flow is the principal product of $E_{j_1}, \dots,
-E_{j_n}$. When every negative position is a partner of every positive one,
-every word is a closed route, and the flows of the words form a semigroup
-under principal products.
+E_{j_n}$. A sequence of indices whose principal product is defined is a
+word, as the right argument of the product of its first $i$ flows is an
+instance of $t'_{j_i}$ and unifies with $t_{j_{i+1}}$; so the flows of the
+words, with a zero for the products that are not defined, form a semigroup
+under principal products (Lemma~\ref{flows:stages}). When every negative
+position is a partner of every positive one, every word is a closed
+route.
 
 \begin{proposition}[Route flows]\label{frag:prop-route-flows}
 Let $P$ be a finite programme over the infinite set of symbols of
@@ -1234,13 +1266,14 @@ index has at most two positions on $R$.
   exactly when the flows of its closed routes are finitely many, up to
   renaming. If their arguments have size at most $m$, every matching whose
   graph is a cycle has a ground unifier within height $2m - 1$.
-\item Let $P$ satisfy \textup{(H)} on $R$, and let $\rho$ be a closed route.
-  Then the flows of the routes $\rho^n := \rho \cdots \rho$, of $n \ge 1$
+\item Let $\rho$ be a closed route whose flow is defined and closes, as
+  when $P$ satisfies \textup{(H)} on $R$. Then the flows of the routes $\rho^n := \rho \cdots \rho$, of $n \ge 1$
   copies of $\rho$, are finitely many, up to renaming.
-\item Let $P$ be a one-symbol programme on $R$ in which every negative
-  position is a partner of every positive one. Then $P$ satisfies
+\item Let $P$ be a one-symbol programme on $R$. Then $P$ satisfies
   \textup{(H)} on $R$ exactly when the flow of every word is defined and
-  closes.
+  the flow of every closed route closes. When every negative position is
+  a partner of every positive one, every word is a closed route, and this
+  says that the flow of every word is defined and closes.
 \item Let $\sy b$ be a symbol. If \textup{(H)} implies $\UH$ on $\{\sy b\}$
   for every finite one-symbol programme on $\{\sy b\}$ in which every
   negative position is a partner of every positive one, then \textup{(H)}
@@ -1260,7 +1293,8 @@ ground unifier of the matching of $\rho$, given to every copy of $\rho$,
 solves the path of $\rho^n$, as in the proof of
 Proposition~\ref{frag:prop-repeat}, and so bounds the heights of its flow.
 Part (3) is Proposition~\ref{frag:prop-low-rank} read on these programmes,
-whose connected matchings are paths and cycles. Part (4) is an induction
+whose connected matchings of cycle rank at most $1$ are paths of words
+and matchings of closed routes. Part (4) is an induction
 on a set $X$ of steps, as in Kleene's theorem: a route through $X$ that
 uses a step $s \in X$ returns to $s$ along routes through $X \setminus
 \{s\}$, and the flows of these returns, read as clauses on $\sy b$, form a
@@ -1464,7 +1498,10 @@ Lemma ``Variables outside the equations''); (2) and (3) follow by counting
 (Appendix~\ref{frag:app-two-positions}). By (2), the flows of the words of
 a programme in which every negative position is a partner of every
 positive one are finitely many as soon as those that are not disjoint are,
-and (3) certifies it in finitely many products. For $f + S$, with $f$ a
+and (3) certifies it in finitely many products. The hypothesis of (3)
+for $N$ gives it for $N + 1$, by (1): a defined product of $g, G_1, \dots,
+G_N, g$ begins with a defined product of $g, G_1, \dots, G_{N-1}, g$
+(Lemma~\ref{flows:stages}), which is then disjoint. For $f + S$, with $f$ a
 flow between pairs, the products over $\{S\}$ are $S$ and $S S$, which
 changes no flow between pairs, so (3) asks only about the $2^{N-1}$ words
 $f\, S^{e_1}\, f \cdots S^{e_{N-1}}\, f$ with each $e_i \in \{0, 1\}$.
@@ -1566,13 +1603,15 @@ triples $(u, Y, j)$ of a term $u$ of height at most $h$ whose symbols
 occur in the arguments on $R$, a set $Y$ of variables of $u$, and an index
 $j$ with a position on $R$, counted up to renamings of the variables.
 \begin{enumerate}
-\item If $P$ satisfies \textup{(H)} on $R$, the flow of every word of $P$
-  has arguments of height at most $h + c\nu$, and $P$ satisfies $\Hd{d}$
-  on $R$ for $d := 2^{h + c\nu + 2}$. So $P$ satisfies \textup{(H)} on $R$
-  exactly when it satisfies $\Hd{d}$, and whether it does is decidable.
-\item If every negative position of $P$ is a partner of every positive one,
-  and the flow of every word of $P$ that is defined closes, then the flows
-  of the words of $P$ that are defined are finitely many, up to renaming.
+\item If the flow of every closed route of $P$ that is defined closes, as
+  when $P$ satisfies \textup{(H)} on $R$, the flow of every word of $P$
+  that is defined has arguments of height at most $h + c\nu$, and these
+  flows are finitely many, up to renaming.
+\item If $P$ satisfies \textup{(H)} on $R$, it satisfies $\Hd{d}$ on $R$ for
+  $d := h + c\nu$, and the least such $d$ is the largest height of an
+  argument of the flow of a word. So $P$ satisfies \textup{(H)} on $R$
+  exactly when it satisfies $\Hd{h + c\nu}$, and whether it does is
+  decidable.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -1595,10 +1634,12 @@ Proposition~\ref{frag:prop-repeat}. So a word has at most $\nu$
 record lows, each at most $c$ below the one before, and
 Lemma~\ref{frag:lem-shift-graded}(2) bounds the left arguments; the right
 ones follow on the programme with the signs of the two literals of each
-index exchanged, and $d$ from the sizes of the unifications that make up a
-matching. Part (2) is the same argument for the semigroup of the flows of
-the words, with a zero for the products that are not defined: when every
-element other than the zero closes, the semigroup is finite.
+index exchanged. The argument uses (H) only through the closed routes
+whose flows are defined, whose powers are solved by repeating one
+solution. For (2), Proposition~\ref{frag:prop-fixed-height}(1) leaves only
+the paths, and the unification at a link relates only nodes of one depth,
+as each variable of an argument has one depth; so its value is no higher
+than the higher of the two arguments.
 
 The proofs use only three facts about depths: the arguments of a link have
 one level, each variable of an instance has one level, and the children of
@@ -1619,6 +1660,33 @@ one-symbol programmes whose clauses are flows of routes of $P$ and which
 satisfy (H), to which Theorem~\ref{frag:thm-shift-graded} applies. No
 value of $d$ comes out of this argument.
 % status: by hand, proof in the paper
+
+How large is $d = h + c\nu$? With $k$ indices with a position on $R$ and
+$s$ symbols in the arguments on $R$, $\nu \le k\, (8(s + 2^h))^{2^h}$:
+the shapes of the terms of height at most $h$, made of pairs, are fewer
+than $4^{2^h}$, as their number $T_h$ satisfies $T_0 = 1$ and $T_h = 1 +
+T_{h-1}^2$, so that $T_h < 2^{2^h}$; such a term has at most $2^h$ leaves,
+each a symbol or one of at most $2^h$ variables, up to renaming; and $Y$ is
+one of at most $2^{2^h}$ sets. No bound in $h$, $c$ and the number of variables of each clause alone exists, as the following programmes show.
+
+\begin{example}[Chains]\label{frag:ex-chains}
+For $k \ge 1$ and different symbols $\sy q_1, \dots, \sy q_{k+1}$ and $\sy
+o$, the programme $E_1 + \dots + E_k$ on $\{\sy b\}$ with
+\begin{leftdisplay}
+E_i := [\sy b^-((\sy q_i, (y, \sy o))),\ \sy b^+((\sy q_{i+1}, y))]
+\end{leftdisplay}
+is shift-graded, with $h = 2$, $c = 1$ and one variable in each clause.
+The right argument of $E_i$ unifies with the left argument of $E_l$
+exactly when $l = i + 1$, so the words are the sequences $E_i E_{i+1}
+\cdots E_l$, no route is closed, and the paths have the solutions of their
+equations, which bind the variable of each instance to the pair of the
+variable of the next and $\sy o$; so the programme satisfies (H). The
+left argument of the flow of $E_1 \cdots E_k$ has height $k + 1$, the
+largest, so the least $d$ is $k + 1$ by
+Theorem~\ref{frag:thm-shift-graded}(2).
+\end{example}
+% status: by hand, proof in the paper
+
 
 How tall must the cycles be? For $h, v \ge 0$, let $\mathcal{C}(h, v)$ be
 the set of the one-symbol programmes $[\sy b^-(t_1), \sy b^+(t'_1)] + [\sy
@@ -1712,8 +1780,13 @@ height at least $2h - 1$, and $D(h, h + 1) \ge 2h - 1$.
 % status: by hand, proof in the paper
 
 In $f_h$ the variable $w$ sits at depth $1$ and at depth $h$, and pairs sit
-inside pairs, so $f_h + S$ lies in none of the rows 13 to 15; it lies in
-neither row 11 nor row 12 either, as both arguments of $f_h$ are nonlinear,
+inside pairs, so $f_h + S$ lies in none of the rows 13 to 15, nor, for $h
+\ge 3$, in the rows 16 to 19 of Section~\ref{frag:sec-doubling}: a
+symmetric cut other than $\{1, 2\}$, and the slots of a doubling machine of
+depth $r \ge 2$, need a pair at the address $2$ of the left argument, where
+$f_h$ has $w$, which has two places; at the cut $\{1, 2\}$ the slots $(x,
+Y)$ and $w$ share $w$, and $(x, Y)$ is not a variable; and at depth $1$,
+$(x, Y)$ is not a pair of variables. For $h = 2$ it lies in row 18. It lies in neither row 11 nor row 12 either, as both arguments of $f_h$ are nonlinear,
 with sets of variables of which neither contains the other. That it
 satisfies (H) is shown in Appendix~\ref{frag:app-two-positions}: the
 variable $z$ occurs once, so the link into an instance of $f_h$ from the
@@ -1722,6 +1795,351 @@ asks, besides an equation that only binds the variable $z$ of the instance
 before, for $x \eqd x'$ and $Y \eqd x'$, or for $w \eqd (x', x')$, where
 $x'$ is the variable $x$ of the instance before; and these equations never
 put a variable inside itself.
+
+% ---------------------------------------------------------------------------
+\subsection{Slots and doubling}\label{frag:sec-doubling}
+% ---------------------------------------------------------------------------
+
+Two more mechanisms bound the flows of the words of a one-symbol programme
+on $\{\sy b\}$, and give rows $16$ to $19$ of
+Table~\ref{frag:tab-fragments}. In the first, the flows keep one frame,
+and the terms that fill it come from a finite set. In the second, the
+frame holds terms $z$, $(z, z)$, $((z, z), (z, z))$, \dots, and the
+programme acts on how often they are doubled.
+
+A \emph{cut} $F$ is the set of the leaves of a finite tree $T_F$ in which
+each node is a leaf or has two children, its nodes written as addresses
+over $\{1, 2\}$. It is \emph{symmetric} when $F = 1F' \cup 2F'$ for a cut
+$F'$, and then, for $a \in F$, $\bar a \in F$ is $a$ with its first letter
+exchanged. A term is \emph{$F$-cut} when it has a pair at every node of
+$T_F$ that is not a leaf; its \emph{slots} are then its subterms at the
+addresses in $F$. A variable with exactly one place in a flow is a
+\emph{wildcard} of the flow, and \emph{refining} the flow at $F$ replaces
+each wildcard at a node of $T_F$ that is not a leaf by the term that is
+$F$-cut below that node, with new variables, all different, as its slots.
+A flow $[\sy b^-(t), \sy b^+(t')]$ is in \emph{sink-slot form} at $F$ and a
+set $\Sigma \subseteq F$ of \emph{sinks} when, once it is refined at $F$,
+$t$ and $t'$ are $F$-cut; at each sink, the slot of $t$ is a variable with
+one place in $t$, which occurs in $t'$ only as slots at sinks; and any two
+of the slots of $t$ and $t'$ at the addresses of $F \setminus \Sigma$ are
+the same term or have no common variable. The slots of $t'$ at the sinks
+are otherwise free. The flow is in \emph{slot form} at $F$ when this holds
+with $\Sigma = \emptyset$. For instance,
+\begin{leftdisplay}
+[\sy b^-(((((y, y'), y), z), (u, x))),\ \sy b^+(((u, v), (x, x)))]
+\end{leftdisplay}
+is in slot form at the symmetric cut $\{11, 12, 21, 22\}$: no wildcard
+sits at the root or at the addresses $1$ and $2$, the slots of its left
+argument are $((y, y'), y)$, $z$, $u$ and $x$, those of its right argument
+are $u$, $v$, $x$ and $x$, and any two of them are equal or have no common
+variable. As $y$ has places at two depths of one argument, the flow is
+neither graded nor shift-graded.
+
+\begin{theorem}[Slots]\label{frag:thm-slots}
+Let $\sy b$ be a symbol and $S$ the swap.
+\begin{enumerate}
+\item Let $A$ be a finite set of flows on $\sy b$, all in sink-slot form at
+  one cut $F$ and one set $\Sigma$ of sinks. Then the products over $A$
+  are finitely many, up to renaming.
+\item Let $P$ be a finite one-symbol programme on a set $R$ of symbols,
+  over the symbol $\sy b$, in which the flow of each index with a position
+  on $R$ is in sink-slot form at one cut $F$ and one set $\Sigma$ of
+  sinks, or is the swap; if some flow is the swap, let $F$ be symmetric and
+  $\bar a \in \Sigma$ for each $a \in \Sigma$. Then the flows of the words of
+  $P$ are finitely many, up to renaming; and if $m$ is the largest size of
+  their arguments, $P$ satisfies \textup{(H)} on $R$ exactly when it
+  satisfies $\Hd{2m - 1}$ on $R$, and whether it does is decidable.
+\item Let $f$ be a flow on $\sy b$ between pairs such that, for some order
+  of its common variables, its two shared-value flows $K_0$ and $K_1$ are
+  defined and in sink-slot form at one cut and one set of sinks. If $f + S$
+  satisfies \textup{(H)} on $\{\sy b\}$, the flows of its words are
+  finitely many, up to renaming.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-doubling}) follows the slots through a
+product. The equation between the right argument of one flow and the left
+argument of the next splits into one equation for each slot. At a sink it
+binds only the variable of the second flow; at the other slots it equates
+terms that are equal or have no common variable, so it asks, for each
+group of slots that the equations join, for one common instance of their
+terms. So the product is again in sink-slot form, the terms at its slots
+outside the sinks are common instances of sets of such terms of the flows
+of $A$, of which there are finitely many, and the terms at its sinks stay
+of bounded size. Neither (1) nor the finiteness in (2) uses (H). In (2),
+the swap exchanges the slots $a$ and $\bar a$ of an $F$-cut term, and a
+wildcard of a flow inside a word meets an $F$-cut term or another wildcard
+and constrains nothing, as its refinement would not; under (H), by
+Proposition~\ref{frag:prop-fixed-height}(1), only the paths of words need
+the bound $2m - 1$, and their links carry common instances of two
+arguments of flows of words, as in the proof of
+Proposition~\ref{frag:prop-route-flows}(1).
+Part (3) applies (1) to $\{K_0, K_1\}$, and then
+Lemma~\ref{frag:lem-shared-values}(3). That lemma asks that every negative
+position be a partner of every positive one, and (H) gives this whenever
+the swap is present: the matching of instances of $g$, $S$, $S$ and $g'$,
+linked in this order, asks only that the right argument of $g$ and the
+left argument of $g'$ unify.
+
+Fix now $r \ge 1$ and $n := 2^r$. A term is \emph{full to depth} $r$ when
+it is $F$-cut for the cut $F$ of the $n$ addresses of length $r$. We number
+its slots $0$ to $n - 1$ from left to right, so that $\bar s = s + n/2$
+modulo $n$, and the swap moves the term at the slot $s$ to the slot $\bar
+s$. Write $z^{[0]} := z$ and $z^{[i+1]} := (z^{[i]}, z^{[i]})$. A
+\emph{machine flow} of depth $r$ is a flow $f = [\sy b^-(t), \sy b^+(t')]$
+such that $t$ and $t'$ are full to depth $r$; each slot of $t$ is a
+variable, a \emph{whole} slot, or a pair of variables, a \emph{pair} slot;
+each slot of $t'$ is a variable $v$ or its double $(v, v)$; and, in the
+graph that joins each slot of $t$ to its variables, the variables of
+different slots of $t'$ lie in different components, a variable of $t'$
+that is not in $t$ forming a component of its own. A slot of $t'$ is
+\emph{halving} when it is a variable that occurs in a pair slot of $t$. A
+\emph{doubling machine} of depth $r$ is a programme $f_1 + \dots + f_p + S$
+on $\{\sy b\}$ of machine flows of depth $r$ and the swap. In a doubling
+machine every negative position is a partner of every positive one
+(Appendix~\ref{frag:app-doubling}).
+
+For $k = (k_0, \dots, k_{n-1})$ in $\mathbb{N}^n$, let $u(k)$ be the term
+full to depth $r$ with $z_s^{[k_s]}$ at each slot $s$, for different
+variables $z_s$. In a machine flow $f = [\sy b^-(t), \sy b^+(t')]$, let
+$\mathrm{pr}_s$ be $1$ when the slot $s$ of $t$ is a pair slot and $0$
+otherwise, and $\mathrm{dbl}_j$ be $1$ when the slot $j$ of $t'$ is a
+double and $0$ otherwise, and let $v_j$ be the variable of that slot. The
+\emph{piece} of a variable $v$ at $k$ is the set of the slots of $t$
+joined to $v$ in the graph above once the pair slots $s$ with $k_s = 0$
+are taken out of it, and
+\begin{leftdisplay}
+a_k(v) &:= \max\,(\{0\} \cup \{k_s - \mathrm{pr}_s : s \text{ in the piece
+  of } v \text{ at } k\}),\\
+T_f(k)_j &:= \mathrm{dbl}_j + a_k(v_j),
+\end{leftdisplay}
+and $T_S(k)_s := k_{\bar s}$. For a word $w$, $T_w$ applies the maps of
+its letters in turn.
+
+\begin{lemma}[Levels]\label{frag:lem-levels}
+Let $f = [\sy b^-(t), \sy b^+(t')]$ be a machine flow of depth $r$ and $k
+\in \mathbb{N}^n$. Then $u(k)$ and $t$, renamed apart, unify, and for a
+principal unifier $\theta$, $t'[\theta]$ is $u(T_f(k))$, up to renaming.
+So the flows of all the words of a doubling machine are defined, and the
+right argument of the flow of a word $w$ that contains a letter other than
+$S$ is $u(T_w(0))$, up to renaming.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Under the unifier, a whole slot takes the term at its slot of $u(k)$, and a
+pair slot with $k_s \ge 1$ splits that term into its two halves
+$z_s^{[k_s - 1]}$, while a pair slot with $k_s = 0$ only binds $z_s$; so
+the variables of a piece all take one value, the highest of these terms,
+and the variables of different slots of $t'$, which lie in different
+pieces, keep different variables at the bottom. The entries of the vectors
+$T_w(0)$ are the \emph{levels} of the machine, and $L$ is the largest of
+them when they are bounded.
+
+Let the doubling machine $P$ have no halving slot. In a flow $f$ of $P$, a
+whole slot of $t$ whose variable is also a slot of $t'$, its
+\emph{target}, is a \emph{move} slot; as that slot of $t'$ is not halving,
+all the slots of $t$ with this variable are whole slots, and $f$ checks
+that they are equal. The other slots of $t$ are \emph{piece} slots. For a
+set $\Omega$ of slots, the \emph{tokens}, let $\Phi_f(\Omega)$ be the set
+of the doubles of $t'$ and of the targets of the move slots in $\Omega$,
+and $\Phi_S(\Omega) := \{\bar s : s \in \Omega\}$. By the lemma, the slots
+$s$ with $T_w(0)_s \ge 1$ form the set $\Phi_w(\emptyset)$, where $\Phi_w$
+applies the maps of the letters of $w$ in turn. The \emph{token graph}
+$G(P)$ has the vertices $(\Omega, s)$ with $s \in \Omega$ and $\Omega =
+\Phi_w(\emptyset)$ for some word $w$. From a vertex $(\Omega, s)$, each
+flow $f$ of $P$ gives an edge of weight $0$ to $(\Phi_f(\Omega), j)$ when
+$s$ is a move slot of $f$ with the target $j$, and an edge of weight $1 -
+\mathrm{pr}_s$ to $(\Phi_f(\Omega), j)$ when $s$ is a piece slot of $f$
+whose piece at $\Omega$, the set of the slots of $t$ joined to $s$ once
+the pair slots outside $\Omega$ are taken out, holds the variable of the
+double at the slot $j$ of $t'$; and $S$ gives an edge of weight $0$ to
+$(\Phi_S(\Omega), \bar s)$.
+
+\begin{theorem}[Doubling machines]\label{frag:thm-doubling}
+Let $P$ be a doubling machine of depth $r$ without halving slots.
+\begin{enumerate}
+\item The following are equivalent: (a) $P$ satisfies \textup{(H)} on
+  $\{\sy b\}$; (b) $P$ satisfies $\UH$ on $\{\sy b\}$; (c) the flows of
+  the words of $P$ are finitely many, up to renaming; (d) the levels of $P$
+  are bounded; (e) no cycle of $G(P)$ has an edge of weight $1$.
+\item Let them hold. Then $L = 0$ when $G(P)$ has no vertex, and otherwise
+  $L$ is $1$ plus the largest weight of a walk of $G(P)$; so $L$ is at most
+  the number of strongly connected components of $G(P)$, and at most $n
+  2^n$. The least $d$ such that $P$ satisfies $\Hd{d}$ on $\{\sy b\}$ is $r
+  + L + 1$ if $a_{T_w(0)}(u) = L$ for some word $w$, possibly empty, some
+  flow $f$ of $P$ and some variable $u$ of a pair slot of $f$; and it is $r +
+  L$ otherwise.
+\item Deciding \textup{(H)} on these machines is PSPACE-complete, already
+  on machines that satisfy \textup{(H)} on $\{\sy b\}$ exactly when they
+  satisfy $\Hd{r + 2}$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The edges of $G(P)$ follow a token through a word: by
+Lemma~\ref{frag:lem-levels}, a move keeps its level, and a token that ends
+in a piece lifts the double of that piece to at least its own level plus
+$1 - \mathrm{pr}_s$. So each level, less $1$, is the weight of a walk,
+which gives (d) $\iff$ (e) and the value of $L$. For (a) $\iff$ (e), the
+flow of a word $w$ closes exactly when the matching of $w$ closed into a
+cycle is solvable (Proposition~\ref{frag:prop-route-flows}(3)), and the
+proof (Appendix~\ref{frag:app-doubling}) reads its equations on a graph of
+the same kind, whose vertices are the pieces of its instances and the
+classes of the values that moves pass on unchanged. Every vertex of that
+graph has at most one edge leaving it, so each of its cycles is followed
+in one direction; a cycle with an edge of weight $1$ asks for a term to equal a repeated double of itself, and without one, values set by a potential solve the
+equations. That solution gives the height in (2), and the path of a word
+$w f$ the lower bound. For (3), a cycle of $G(P)$ is guessed one vertex at
+a time, in space polynomial in the size of $P$; and the automata of the
+proof of Theorem~\ref{frag:thm-graded-cost}(3) are run side by side on the
+slots of a doubling machine, with a last flow whose piece joins a token to
+a double exactly when all of them accept one word. The matchings that
+need the height of (2) are cycles or lie in cycles, so it is also the least
+$D$ of Proposition~\ref{frag:prop-cycle-rank}(1) for these machines.
+
+A \emph{check-and-double flow} of depth $r$ is a machine flow whose
+doubles are at one or more slots $o_i$ of $t'$, each with a pair
+slot $c_i$ of $t$ holding $(y_i, y'_i)$ or $(y'_i, y_i)$ and a whole slot
+$e_i$ of $t$ holding $y_i$, where $t'$ has $(y'_i, y'_i)$ at $o_i$, the slots $c_i$ and $e_i$ are all different, and $y_i$ and $y'_i$ occur
+nowhere else; every other slot of $t$ holds a variable with one place in
+$t$, which occurs in $t'$ at most once, as a slot; and every other slot of
+$t'$ holds a variable that occurs nowhere else. The flow \emph{checks} $y_i$
+at $c_i$ against $e_i$, \emph{doubles} the other half into $o_i$, and moves
+or drops the other slots. It has no halving slot, and $T_f(k)_{o_i} =
+\max(k_{c_i}, k_{e_i} + 1)$ when $k_{c_i} \ge 1$, and $1$ when $k_{c_i} =
+0$.
+
+\begin{corollary}[Check-and-double flows]\label{frag:cor-check-double}
+Let $P$ be a doubling machine of depth $r$ whose flows other than $S$ are
+check-and-double flows, and let $q$ be the number of the slots at which
+one of these has a double. Then
+$P$ satisfies \textup{(H)} on $\{\sy b\}$ exactly when its levels are
+bounded, and then $L \le 1 + q 2^{n-1}$, and $P$ satisfies $\Hd{r + q
+2^{n-1} + 2}$. In particular, $P$ satisfies \textup{(H)} on $\{\sy b\}$
+when its levels are at most $1$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+An edge of weight $1$ of $G(P)$ ends at a vertex $(\Omega', o_i)$ with $o_i
+\in \Omega'$, and under (e) a walk enters each such vertex through such an
+edge at most once, as a second entry would close a cycle with an edge of
+weight $1$; this gives the bound. For instance, with the slots numbered
+$0$ to $3$, the flow
+\begin{leftdisplay}
+[\sy b^-((((y, y'), u), (x, y))),\ \sy b^+(((u, (y', y')), (w, x)))]
+\end{leftdisplay}
+checks $y$ at slot $0$ against slot $3$, doubles $y'$ into slot $1$, moves
+$u$ from slot $1$ to slot $0$ and $x$ from slot $2$ to slot $3$, and has
+the new variable $w$ at slot $2$. Its map is $T_f(k) = (k_1, g(k_0, k_3),
+0, k_2)$, with $g(a, b) := \max(a, b + 1)$ for $a \ge 1$ and $g(0, b) :=
+1$, and $T_S(k) = (k_2, k_3, k_0, k_1)$. From $T_f(0) = (0, 1, 0, 0)$ the
+two maps reach exactly the five vectors $(0, 1, 0, 0)$, $(1, 1, 0, 0)$,
+$(0, 0, 0, 1)$, $(0, 0, 1, 1)$ and $(0, 1, 0, 1)$. So its levels are at
+most $1$, and $f + S$ satisfies (H) and $\UH$, and its words have finitely
+many flows. Its largest level is $L = 1$, and $a_{(0, 0, 0, 1)}(y) = 1$
+for the word $f S$, as $y$ also sits at slot $3$; so its least uniform
+height is $2 + 1 + 1 = 4$.
+
+One check can already raise the levels exponentially with the depth. For
+$r \ge 2$ and $m := 2^{r-1}$, the \emph{conveyor} $K_r$ is the
+check-and-double flow of depth $r$ that checks $y$ at slot $0$ against
+slot $1$, doubles $y'$ into slot $1$, moves slot $s$ to slot $s + 1$ for $2
+\le s \le n - 2$ and slot $n - 1$ to slot $0$, and has a new variable at
+slot $2$.
+
+\begin{proposition}[The conveyor]\label{frag:prop-conveyor}
+For $r \ge 2$ and $m = 2^{r-1}$, the doubling machine $K_r + S$ satisfies
+\textup{(H)} and $\UH$ on $\{\sy b\}$. Its largest level is $m + 1$,
+reached by the word $K_r (S K_r^{m-1})^m K_r^m$, and its least uniform
+height is $r + m + 2$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-doubling}) gives each slot a position
+that $K_r$ and $S$ do not change: the number of letters $K_r$ read so
+far, plus $m$ times the number of letters $S$, less the slot number,
+modulo $n$. In these positions the tokens stand still; $K_r$ clears the
+position $\delta$ of its slot $1$, puts a token at $\delta + 1$, the
+position of its slot $0$, and moves $\delta$ one position on; and $S$
+moves $\delta$ by $m$ positions. A run of consecutive tokens has at
+most $m + 1$ of them, and a token's level, less $1$, plus the number of
+tokens just ahead of it never exceeds $m$; the word above builds a run of
+$m + 1$ tokens and then passes the check along it.
+
+Halving slots change the picture: the levels no longer decide (H).
+
+\begin{example}[Halving]\label{frag:ex-halving}
+The flow $g := [\sy b^-(((u, w), y)),\ \sy b^+((u, y))]$ is a machine
+flow of depth $1$ whose slot $0$ of the right argument is halving. Its
+levels are all $0$, as $T_g(k) = (\max(0, k_0 - 1), k_1)$; but its own
+loop asks for $u \eqd (u, w)$, so $g + S$ violates \textup{(H)}.
+\end{example}
+% status: by hand, proof in the paper
+
+For a machine flow $f$ and a slot $j$ of $t'$ whose variable lies in $t$,
+each slot $s$ of $t$ in the component of that variable gives an
+\emph{arrow} $s \to j$ of weight $\mathrm{dbl}_j - \mathrm{pr}_s$. The
+\emph{arrow graph} $\Delta(P)$ of a doubling machine has the slots as
+vertices, the arrows of its flows as edges, and an edge $s \to \bar s$ of
+weight $0$ for $S$. When $\Delta(P)$ has no cycle of negative weight, the
+least weights of the walks of $\Delta(P)$ that end at each slot, raised by
+a constant to make the least of them $0$, form a map $\varphi$ from the
+slots to $\mathbb{N}$ with $\varphi(\bar s) = \varphi(s)$ and $c(s, j) :=
+\mathrm{dbl}_j - \mathrm{pr}_s + \varphi(s) - \varphi(j) \ge 0$ for every
+arrow. For $k \in \mathbb{N}^n$, let $\kappa(k)_s := \min(k_s -
+\varphi(s), 1)$. Then $k_s \ge 1$ exactly when $\kappa(k)_s \ge 1 -
+\varphi(s)$, so pieces are defined at $\kappa$, and
+\begin{leftdisplay}
+\tilde\Phi_f(\kappa)_j := \min(1, \max(&\{\mathrm{dbl}_j - \varphi(j)\}\\
+  &\cup \{\kappa_s + c(s, j) : s \text{ in the piece of } v_j \text{ at }
+  \kappa\}))
+\end{leftdisplay}
+and $\tilde\Phi_S(\kappa)_s := \kappa_{\bar s}$ give $\kappa(T_f(k)) =
+\tilde\Phi_f(\kappa(k))$ and $\kappa(T_S(k)) = \tilde\Phi_S(\kappa(k))$.
+The graph $\tilde G(P)$ has the vertices $(\kappa, s)$ for the vectors
+$\kappa$ obtained from $\kappa(0)$ by these maps, and, for each flow $f$,
+an edge of weight $c(s, j)$ from $(\kappa, s)$ to $(\tilde\Phi_f(\kappa),
+j)$ for each slot $s$ in the piece of $v_j$ at $\kappa$, and, for $S$, an
+edge of weight $0$ from $(\kappa, s)$ to $(\tilde\Phi_S(\kappa), \bar s)$.
+
+\begin{proposition}[Halving slots]\label{frag:prop-halving}
+Let $P$ be a doubling machine of depth $r$.
+\begin{enumerate}
+\item If $r = 1$ and $P$ satisfies \textup{(H)} on $\{\sy b\}$, $P$ has no
+  halving slot.
+\item Let $\Delta(P)$ have no cycle of negative weight. Then the levels of
+  $P$ are bounded exactly when no cycle of $\tilde G(P)$ has an edge of
+  positive weight. If they are unbounded, there are words $u$ and $y$ such
+  that the levels of the words $u y^i$, $i \ge 1$, are unbounded. If $P$
+  satisfies \textup{(H)} on $\{\sy b\}$, its levels are bounded and it
+  satisfies $\UH$ on $\{\sy b\}$.
+\item For $r \ge 2$ and $m := 2^{r-1}$, let $C_r$ be the machine flow of
+  depth $r$ whose left argument has the pair $(a_s, x_s)$ at each slot $s <
+  m$ and a variable with one place at each other slot, and whose right
+  argument has $x_{j-1}$ at each slot $1 \le j \le m - 1$ and a new
+  variable at each other slot. Then $C_r + S$ satisfies \textup{(H)} on
+  $\{\sy b\}$, its levels are all $0$, and its least uniform height is $r +
+  m$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+In (1), a halving slot $j$ whose variable $v$ lies in the pair slot $s$ is
+$s$ or $\bar s$ at depth $1$, and the matching of one instance of its flow
+linked to itself, or of the closed route of its flow and $S$, asks for $v$
+to equal a pair that holds $v$. In (2), the vectors $\kappa$ are finitely
+many, and a level less $\varphi$ is the largest, over the walks of $\tilde
+G(P)$ along the word that end at its slot, of the weight of the walk plus
+the value where it starts; a cycle with an edge of positive weight,
+reached by $u$ and run along $y$, raises a level at each turn, which
+under (H) the powers of the closed route $y$ forbid
+(Proposition~\ref{frag:prop-route-flows}(2)). Without halving slots,
+$\varphi = 0$ will do, and (2) gives (a) $\Rightarrow$ (d) of
+Theorem~\ref{frag:thm-doubling} again. By (3), part (2) of that theorem
+fails with halving slots: no bound $r + L + c$ with a constant $c$ holds
+for all doubling machines that satisfy (H), and a bound $r + L + g(r)$
+would need $g(r) \ge 2^{r-1}$.
 
 % ---------------------------------------------------------------------------
 \subsection{Limits}\label{frag:sec-limits}

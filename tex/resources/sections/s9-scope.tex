@@ -508,7 +508,9 @@ narrows.
   deciding (H) is PSPACE-hard and takes space exponential in the
   height alone, so it lies in EXPSPACE, and it is PSPACE-complete when the
   height is logarithmic in the size (Theorem~\ref{frag:thm-graded-cost}).
-  Is it in PSPACE at every height, or EXPSPACE-hard?
+  Is it in PSPACE at every height, or EXPSPACE-hard? On doubling machines
+  without halving slots, deciding (H) is PSPACE-complete
+  (Theorem~\ref{frag:thm-doubling}).
 \item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
   some $d$? Each $\Hd{d}$ is decidable, and a failure of (H) is a finite
   matching that is not solvable, so a search for a failure of (H), run
@@ -544,38 +546,43 @@ narrows.
   a monoid of square matrices over a field a product $AB$ equal to the unit
   has $BA$ equal to it too; so the flows on $\sy b$, with a zero for the
   products that are not defined, form no such monoid. The answer is yes when
-  $f + S$ lies in one of the rows $10$ to $15$ of
+  $f + S$ lies in one of the rows $10$ to $19$ of
   Table~\ref{frag:tab-fragments}; when, for some order of the common
-  variables of $f$, its two shared-value flows are shift-graded
-  (Lemma~\ref{frag:lem-shared-values} and
-  Theorem~\ref{frag:thm-shift-graded}); and when
+  variables of $f$, its two shared-value flows are shift-graded, or in
+  sink-slot form at one cut and one set of sinks
+  (Lemma~\ref{frag:lem-shared-values}, Theorem~\ref{frag:thm-shift-graded}
+  and Theorem~\ref{frag:thm-slots}(3)); and when
   Proposition~\ref{frag:prop-disjoint}(3) applies to $f + S$, or to the
   sum of the two shared-value flows, with
   Lemma~\ref{frag:lem-shared-values}(3). And (H) implies $\UH$ whenever
   each index has at most two positions on $R$ and the flows of the steps
   are shift-graded (the remark after
-  Theorem~\ref{frag:thm-shift-graded}). The flows left open have two
-  nonlinear arguments, neither of whose sets of variables contains the
-  other, and are neither shallow nor shift-graded. Among them are flows
-  with a variable at two depths inside one argument, such as
-\begin{leftdisplay}
-f := [\sy b^-(((((y, y'), y), z), (u, x))),\ \sy b^+(((u, v), (x, x)))],
-\end{leftdisplay}
-  whose common variables are $u$ and $x$. A computation shows that $f +
-  S$ satisfies (H) and has $34$ flows of words, and that $f$ fails all
-  these tests. In the order $(u, x)$, its shared-value flows are, up to
-  renaming,
-\begin{leftdisplay}
-K_0 &= [\sy b^-((((y_1, y_2), y_1), y_3)),\ \sy b^+((y_3, y_3))],\\
-K_1 &= [\sy b^-((y_1, ((y_2, y_3), y_2))),\ \sy b^+((y_1, y_4))].
-\end{leftdisplay}
-  Neither $f + S$ nor $K_0 + K_1$, in either order, lies in one
-  of the rows 1 to 7 and 9 to 15, even with weighted depths, and
-  Proposition~\ref{frag:prop-disjoint}(3) applies to neither, at any $N$
-  and with either of the two flows as $g$. Is there a
-  bound $d$ polynomial in the height and the number of variables for
-  shift-graded programmes, and a computable one for the programmes with at
-  most two positions per index whose steps have shift-graded flows? On the
+  Theorem~\ref{frag:thm-shift-graded}). Doubling machines, which act on how often the
+  terms at their slots are doubled, satisfy $\UH$ under (H) when they have
+  no halving slots, with the least uniform height computed
+  (Theorem~\ref{frag:thm-doubling}); at depth $1$, where (H) leaves no
+  halving slot; and when their arrow graph has no cycle of negative weight
+  (Proposition~\ref{frag:prop-halving}). With halving slots, bounded
+  levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
+  uniform height is not $r + L$ plus a constant
+  (Proposition~\ref{frag:prop-halving}(3)). When the arrow graph has a cycle
+  of negative weight, does (H) bound the levels? Under (H) it bounds them
+  along the powers of each closed route, by
+  Proposition~\ref{frag:prop-route-flows}(2). Is the least uniform height at
+  most $r + L + g(r)$ for a function $g$ of the depth alone, which would
+  need $g(r) \ge 2^{r-1}$? The flows left open have two nonlinear
+  arguments, neither of whose sets of variables contains the other, and $f
+  + S$ lies in none of the rows $13$ to $19$. Among them are flows in
+  which every variable common to the two arguments has all its places, in
+  both, at one depth, a class that holds the check-and-double flows: is the
+  answer yes for all of these?
+  For shift-graded programmes, the least $d$ is the largest height of an
+  argument of the flow of a word, at most $h + c\nu$
+  (Theorem~\ref{frag:thm-shift-graded}), and no bound in $h$, $c$ and the
+  number of variables of each clause alone exists
+  (Example~\ref{frag:ex-chains}). Is there one polynomial in $h$ and the
+  number of all the variables, and a computable $d$ for the programmes with
+  at most two positions per index whose steps have shift-graded flows? On the
   two-clause programmes of height at most $h$ with at most $v$ variables in
   each clause, the least heights of the matchings whose graphs are cycles
   are bounded exactly when (H) implies $\UH$ there, their least upper bound

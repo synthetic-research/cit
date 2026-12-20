@@ -430,3 +430,27 @@ label = "frag:lem-shared-values"
 
 [RES-142]
 label = "frag:prop-disjoint"
+
+[RES-143]
+label = "frag:ex-chains"
+
+[RES-144]
+label = "frag:thm-slots"
+
+[RES-145]
+label = "frag:lem-levels"
+
+[RES-146]
+label = "frag:thm-doubling"
+
+[RES-147]
+label = "frag:cor-check-double"
+
+[RES-148]
+label = "frag:prop-conveyor"
+
+[RES-149]
+label = "frag:ex-halving"
+
+[RES-150]
+label = "frag:prop-halving"
