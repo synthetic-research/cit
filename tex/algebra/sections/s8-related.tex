@@ -424,14 +424,16 @@ Several questions remain open.
   when the solutions form a telescopic complete intersection, as those of
   $x + y \eqd u + v$ do, and not when their minimal relations are
   dependent (Theorem~\ref{thm:contraction-agreement}). Without that
-  solution, no contraction of flat lists that cancels common summands,
-  agrees with unification on simpler pairs and has constant weights on
-  the unifiers of $x + y \eqd u + v$ is staged, up to renaming
-  (Remark~\ref{rem:contraction-ac-lists}); with a unit, contraction by the
-  principal unifier is staged up to mutual instance, but with a constant no
-  finite combination of unifiers counts each solution of
-  $x + y \eqd u + v + \sy k$ once by its instances
-  (Proposition~\ref{prop:contraction-acu}). With single and sum variables,
+  solution, no contraction of flat lists that cancels common summands and
+  agrees with unification on simpler pairs is staged up to renaming:
+  without a unit, if it has constant weights on the unifiers of
+  $x + y \eqd u + v$ (Remark~\ref{rem:contraction-ac-lists}), and, with a
+  unit, if it contracts that pair by its principal unifier alone, with any
+  weight. With a unit, contraction by the principal unifier is staged up
+  to mutual instance, but with a constant no finite combination of
+  unifiers counts each solution of $x + y \eqd u + v + \sy k$ once by its
+  instances (Proposition~\ref{prop:contraction-acu}). With single and sum
+  variables,
   witnesses contract sums, and the lazy rule is staged on lazy-finite
   lists, coefficient by coefficient, but no finite combination of
   unifiers that does not read the list replaces it for a sum variable
