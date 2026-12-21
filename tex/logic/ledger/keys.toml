@@ -538,3 +538,15 @@ label = "proofs:prop:scale-points"
 
 [LOG-242]
 label = "proofs:rem:counting-focus"
+
+[LOG-243]
+label = "proofs:lem:half-line-shape"
+
+[LOG-244]
+label = "proofs:thm:half-line"
+
+[LOG-245]
+label = "proofs:lem:walk-bound"
+
+[LOG-246]
+label = "proofs:rem:walk-witness"

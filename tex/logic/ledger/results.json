@@ -2334,6 +2334,7 @@
     "proofs:thm:plain-free",
     "proofs:prop:q-plus",
     "proofs:lem:symmetries",
+    "proofs:rem:walk-witness",
     "lem:karoubi",
     "thm:exponential-types",
     "prop:no-cofree"
@@ -2957,13 +2958,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5191,
-     "end_line": 5327
+     "line": 5445,
+     "end_line": 5581
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5353,
-     "end_line": 5371
+     "line": 5607,
+     "end_line": 5625
     }
    ],
    "cites": [
@@ -3713,6 +3714,9 @@
     "proofs:cor:one-term",
     "proofs:lem:registers",
     "proofs:lem:shape",
+    "proofs:lem:half-line-shape",
+    "proofs:thm:half-line",
+    "proofs:rem:walk-witness",
     "lem:caps",
     "cor:exact-focus",
     "lem:cappings-mult",
@@ -5278,7 +5282,9 @@
     "proofs:thm:d-uniform",
     "proofs:thm:gain",
     "proofs:thm:every-formula",
-    "proofs:cor:every-formula"
+    "proofs:cor:every-formula",
+    "proofs:lem:half-line-shape",
+    "proofs:thm:half-line"
    ],
    "fingerprint": "b4f9d6769ef59fe0",
    "proof_fingerprint": "a7510388f2cfbc46",
@@ -5320,7 +5326,8 @@
    "cited_by": [
     "rem:slack",
     "proofs:cor:every-formula",
-    "proofs:rem:tame-foci"
+    "proofs:rem:tame-foci",
+    "proofs:thm:half-line"
    ],
    "fingerprint": "0ce16ecbfee48098",
    "proof_fingerprint": "b33252225a15861c",
@@ -5397,16 +5404,157 @@
    "checks": []
   },
   {
+   "id": "LOG-243",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.69",
+   "title": "Shapes at $\\foc_{[1, \\infty)}$",
+   "label": "proofs:lem:half-line-shape",
+   "file": "sections/s5-proofs.tex",
+   "line": 3526,
+   "end_line": 3535,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5071,
+     "end_line": 5144
+    }
+   ],
+   "cites": [
+    "proofs:lem:shape",
+    "lem:stars"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:thm:half-line",
+    "proofs:lem:walk-bound",
+    "proofs:rem:walk-witness"
+   ],
+   "fingerprint": "8f29b2684ccb73a0",
+   "proof_fingerprint": "1bdd8ea0113891c4",
+   "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$, and let $u$ be a uniform\npoint of a unit-free formula.\n\\begin{enumerate}\n\\item $\\lfree(u) = \\zs$, and every clause of $u$ with literals is a clause\n  $w_{ij}(s)$, for an atom $\\alpha$, a leaf $i$ of $\\alpha$, a leaf $j$ of\n  $\\alpha^*$ and a term $s$.\n\\item $\\lambda_\\ell \\le 1$ at every leaf $\\ell$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-244",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.70",
+   "title": "Proof nets at $\\foc_{[1, \\infty)}$",
+   "label": "proofs:thm:half-line",
+   "file": "sections/s5-proofs.tex",
+   "line": 3554,
+   "end_line": 3561,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5146,
+     "end_line": 5213
+    }
+   ],
+   "cites": [
+    "proofs:lem:half-line-shape",
+    "proofs:lem:shape",
+    "lem:stars",
+    "proofs:thm:every-formula"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "2e6ef3f834a251da",
+   "proof_fingerprint": "13284741c5e5521f",
+   "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$, and let $u$ be a uniform\npoint of a unit-free formula $G$. Then $u$ is the series of a proof net of\n$G$ exactly when $\\lambda_\\ell(c) \\ge 1$ for every leaf $\\ell$ of $G$ and\nevery ground term $c$. So the uniform points of $G$ are exactly the series\nof its proof nets exactly when every uniform point of $G$ meets these\ninequalities.",
+   "checks": []
+  },
+  {
+   "id": "LOG-245",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.71",
+   "title": "Walk bound",
+   "label": "proofs:lem:walk-bound",
+   "file": "sections/s5-proofs.tex",
+   "line": 3594,
+   "end_line": 3604,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5215,
+     "end_line": 5252
+    }
+   ],
+   "cites": [
+    "proofs:lem:half-line-shape"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:rem:walk-witness"
+   ],
+   "fingerprint": "371534b67b4b734c",
+   "proof_fingerprint": "41a7a1402ead3f30",
+   "statement": "Let $u$ be a series on the interface of a unit-free formula $G$, with\n$\\lfree(u) = \\zs$, whose clauses with literals are clauses $w_{ij}(s)$,\nand with $\\lambda_\\ell \\le 1$ at every leaf $\\ell$. Then the walk test $x$\nof $(\\ell_0, \\ell_1, \\sigma, c)$ meets $u$ in $P [\\nil] + C \\emptyconf$,\nwhere $C \\in [0, \\infty]$ and the total weight $P$ of the walks satisfies\n$P \\le \\lambda_{\\ell_0}(c)$. So if $x$ is a test of $G$ in some\ninterpretation by \\tgt\\ types at $\\foc_{[1, \\infty)}$, every uniform point\nof $G$ has $\\lambda_{\\ell_0}(c) \\ge P \\ge 1$, or meets $x$ in a multiple\nof $\\emptyconf$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-246",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.72",
+   "title": "The shape is not enough",
+   "label": "proofs:rem:walk-witness",
+   "file": "sections/s5-proofs.tex",
+   "line": 3616,
+   "end_line": 3628,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5254,
+     "end_line": 5300
+    }
+   ],
+   "cites": [
+    "proofs:lem:half-line-shape",
+    "proofs:lem:walk-bound",
+    "lem:stars",
+    "thm:interval-formulas"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "519fe6d81cd2c503",
+   "proof_fingerprint": "259c2ee328526303",
+   "statement": "Let $G := (\\alpha \\tm \\alpha^*) \\tp (\\alpha \\tm \\alpha^*)$, with the\nleaves $1$, $2$, $3$ and $4$ from left to right, and $u := \\frac12 (w_{12}\n+ w_{34} + w_{14})$. Then $\\lfree(u) = \\zs$, $\\lambda_1 = \\lambda_4 = 1$\nand $\\lambda_2 = \\lambda_3 = \\frac12$, so $u$ meets the conditions of\nLemma~\\ref{proofs:lem:half-line-shape}. Interpret $\\alpha$ at $\\foc_{[1,\n\\infty)}$ by the \\tgt\\ type whose points are the closure of $[\\sy\na^+(c)]$, for a ground term $c$. Then the walk test of $(1, 4, \\sigma, c)$\nwith $\\sigma(2) = 3$ is a test of $G$, and it meets $u$ in $\\frac34\n[\\nil]$: the walk $1, 4$ has the weight $\\frac12$, and the walk $1, 2, 3,\n4$ the weight $\\frac14$. So $u$ is not a uniform point, and the bound of\nLemma~\\ref{proofs:lem:walk-bound} is strict here, as $\\lambda_1(c) = 1$.",
+   "checks": []
+  },
+  {
    "id": "LOG-070",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.69",
+   "number": "5.73",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 3558,
-   "end_line": 3568,
-   "section": "5.6",
+   "line": 3695,
+   "end_line": 3705,
+   "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5414,8 +5562,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5050,
-     "end_line": 5092
+     "line": 5304,
+     "end_line": 5346
     }
    ],
    "cites": [
@@ -5437,13 +5585,13 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.70",
+   "number": "5.74",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 3603,
-   "end_line": 3617,
-   "section": "5.6",
+   "line": 3740,
+   "end_line": 3754,
+   "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5451,8 +5599,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5094,
-     "end_line": 5115
+     "line": 5348,
+     "end_line": 5369
     }
    ],
    "cites": [
@@ -5472,13 +5620,13 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.71",
+   "number": "5.75",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3638,
-   "end_line": 3645,
-   "section": "5.6",
+   "line": 3775,
+   "end_line": 3782,
+   "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5486,8 +5634,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5117,
-     "end_line": 5135
+     "line": 5371,
+     "end_line": 5389
     }
    ],
    "cites": [
@@ -5509,13 +5657,13 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.72",
+   "number": "5.76",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3653,
-   "end_line": 3660,
-   "section": "5.6",
+   "line": 3790,
+   "end_line": 3797,
+   "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5523,8 +5671,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5137,
-     "end_line": 5189
+     "line": 5391,
+     "end_line": 5443
     }
    ],
    "cites": [
@@ -5545,13 +5693,13 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.73",
+   "number": "5.77",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 3747,
-   "end_line": 3759,
-   "section": "5.6",
+   "line": 3884,
+   "end_line": 3896,
+   "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5559,8 +5707,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5329,
-     "end_line": 5351
+     "line": 5583,
+     "end_line": 5605
     }
    ],
    "cites": [

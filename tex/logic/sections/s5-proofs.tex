@@ -3492,6 +3492,143 @@ sum.
 The checks are in Appendix~\ref{proofs:app-every-formula}.
 
 % ===========================================================================
+\subsection{A focus with a half-line of weights}\label{sec:half-line}
+% ===========================================================================
+
+The focus $\foc_{[1, \infty)}$ of Section~\ref{sec:closed-wire} accepts
+exactly the scalars $\lambda \emptyconf$ and $\lambda [\nil]$ for $\lambda
+\ge 1$. It lies in the third class, and $\pi$ is the only uniform point of
+$D^* \tm D$ there (Theorem~\ref{proofs:thm:gain}(4)). It isolates
+$[\nil]$, and it stacks on the shift set $[1, \infty)$ along $[\nil]$,
+which tolerates the scalars $m [\nil]$ for $m \ge 0$; but $S_\foc([\nil])$
+is a half-line, so Lemma~\ref{proofs:lem:shape} does not apply: the weight
+of an outcome may vary over an interval. Exactness remains. A sum of
+shiftable tests meets a uniform point in a multiple of $[\nil]$, so a
+configuration other than $[\nil]$ in the outcome, with any positive
+weight, is excluded. This subsection shows what exactness gives, and it
+reduces the uniform points to one inequality at each leaf. Types are
+\tgt\ throughout.
+
+\paragraph{Wires and leaf weights.} For an atom $\alpha$, a leaf $i$ of
+$\alpha$, a leaf $j$ of $\alpha^*$ and a term $s$, let $w_{ij}(s) := [\sy
+a_i^+(s), \sy a_j^-(s)]$, the wire between $i$ and $j$ with the argument
+$s$ at both ends, and $w_{ij} := w_{ij}(y)$. For a series $\sigma$ on the
+interface of a formula and a ground term $c$, let $\omega_{ij}(c)$ be the
+total weight in $\sigma$ of the clauses $w_{ij}(s)$ whose term $s$
+unifies with $c$. For a leaf $\ell$, let $\lambda_\ell(c)$ be the total
+weight in $\sigma$ of the clauses $w_{ij}(s)$ with an end at $\ell$, that
+is, with $\ell \in \{i, j\}$, whose term unifies with $c$, and
+$\lambda_\ell$ the total weight of all the clauses $w_{ij}(s)$ with an end
+at $\ell$. So $\lambda_i(c) = \sum_j \omega_{ij}(c)$ at a leaf $i$ of
+$\alpha$, and $\lambda_j(c) = \sum_i \omega_{ij}(c)$ at a leaf $j$ of
+$\alpha^*$.
+
+\begin{lemma}[Shapes at $\foc_{[1, \infty)}$]\label{proofs:lem:half-line-shape}
+Consider \tgt\ types at $\foc_{[1, \infty)}$, and let $u$ be a uniform
+point of a unit-free formula.
+\begin{enumerate}
+\item $\lfree(u) = \zs$, and every clause of $u$ with literals is a clause
+  $w_{ij}(s)$, for an atom $\alpha$, a leaf $i$ of $\alpha$, a leaf $j$ of
+  $\alpha^*$ and a term $s$.
+\item $\lambda_\ell \le 1$ at every leaf $\ell$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-half-line}) uses three kinds of tests.
+The fractional tests of Step~1 of the proof of
+Lemma~\ref{proofs:lem:shape}, in its case~(3) along $[\nil]$, meet $u$ in
+a scalar with a configuration other than $[\nil]$ unless every clause of
+$u$ with literals is a pair without plain terms, at a leaf $\alpha$ and a
+leaf $\alpha^*$ of one atom; the same tests along $\emptyconf$ remove
+$\lfree(u)$. A probe $[\sy a_i^-(c)] + [\sy a_i^-(d), \nil]$, with ground
+terms $d \ne c$, meets a pair whose arguments some substitution sends to
+$d$ and to $c$ in a capping that leaves $[\nil, \nil]$; so the two
+arguments agree under every ground substitution, and they are equal.
+Finally, against the points $(1 - r) [\nil] + r [\sy a^+(y)]$ with $0 \le
+r < 1$, the test $\sum_{k \ge 1} [\sy a_i^-(y_1), \dots, \sy a_i^-(y_k),
+\nil]$ meets $u$ in a scalar whose weight on $[\nil]$ is at least
+$\sum_k (r \lambda_i)^k$, which is finite for every $r < 1$ only if
+$\lambda_i \le 1$.
+
+\begin{theorem}[Proof nets at $\foc_{[1, \infty)}$]\label{proofs:thm:half-line}
+Consider \tgt\ types at $\foc_{[1, \infty)}$, and let $u$ be a uniform
+point of a unit-free formula $G$. Then $u$ is the series of a proof net of
+$G$ exactly when $\lambda_\ell(c) \ge 1$ for every leaf $\ell$ of $G$ and
+every ground term $c$. So the uniform points of $G$ are exactly the series
+of its proof nets exactly when every uniform point of $G$ meets these
+inequalities.
+\end{theorem}
+% status: by hand, proof in the paper
+
+By Lemma~\ref{proofs:lem:half-line-shape} the inequalities are equalities,
+$\lambda_\ell(c) = \lambda_\ell = 1$, so every term of positive weight
+unifies with every ground term, and it is a variable; the weights of the
+wires $w_{ij}$ then have row and column sums $1$. Steps~4 and~5 of the
+proof of Lemma~\ref{proofs:lem:shape}, in its case~(3) along $[\nil]$,
+make $u$ the series of a mix net (Appendix~\ref{proofs:app-half-line}).
+Step~4 holds as it stands, as the cycles of its test leave $\emptyconf$.
+Step~5 used constant weights to keep the trap clauses from firing; here a
+symbol $\sy p \ne \nil$ in its clauses with a free weight does it, as a
+capping that uses such a clause keeps $\sy p$ in its residual, which no
+outcome may hold. As $\foc_{[1, \infty)}$ is not absorbing,
+Theorem~\ref{proofs:thm:every-formula}(2) leaves the proof nets, whose
+series are uniform points by part~(1).
+
+\paragraph{Walk tests.} Tests that read the weights at one leaf follow
+walks through the wires. Let $\alpha$ be an atom, $\ell_0$ a leaf of
+$\alpha$, $\ell_1$ a leaf of $\alpha^*$, $\sigma$ a map from the leaves of
+$\alpha^*$ other than $\ell_1$ to the leaves of $\alpha$, and $c$ a ground
+term. The \emph{walk test} of $(\ell_0, \ell_1, \sigma, c)$ is the series
+\begin{leftdisplay}
+&[\sy a_{\ell_0}^-(c), \nil] + [\sy a_{\ell_1}^+(c)] + \textstyle\sum_j
+  [\sy a_j^+(y), \sy a_{\sigma(j)}^-(y)],
+\end{leftdisplay}
+over the leaves $j \ne \ell_1$ of $\alpha^*$. A \emph{walk} is a list
+$\ell_0 = k_0, j_1, k_1, j_2, \dots, k_{r-1}, j_r = \ell_1$, with $r \ge
+1$, of leaves $k_q$ of $\alpha$ and $j_q$ of $\alpha^*$, such that $j_q
+\ne \ell_1$ and $k_q = \sigma(j_q)$ for $0 < q < r$; its \emph{weight} in
+a series is $\omega_{k_0 j_1}(c) \, \omega_{k_1 j_2}(c) \cdots
+\omega_{k_{r-1} j_r}(c)$.
+
+\begin{lemma}[Walk bound]\label{proofs:lem:walk-bound}
+Let $u$ be a series on the interface of a unit-free formula $G$, with
+$\lfree(u) = \zs$, whose clauses with literals are clauses $w_{ij}(s)$,
+and with $\lambda_\ell \le 1$ at every leaf $\ell$. Then the walk test $x$
+of $(\ell_0, \ell_1, \sigma, c)$ meets $u$ in $P [\nil] + C \emptyconf$,
+where $C \in [0, \infty]$ and the total weight $P$ of the walks satisfies
+$P \le \lambda_{\ell_0}(c)$. So if $x$ is a test of $G$ in some
+interpretation by \tgt\ types at $\foc_{[1, \infty)}$, every uniform point
+of $G$ has $\lambda_{\ell_0}(c) \ge P \ge 1$, or meets $x$ in a multiple
+of $\emptyconf$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Every clause of $u$ and of $x$ with literals has one literal or two, so an
+accepted interaction of $u + x$ is a path from the clause of $x$ at
+$\ell_0$ to the one at $\ell_1$, which follows a walk and leaves $[\nil]$
+with the weight of the walk, or a cycle, which leaves $\emptyconf$. A walk
+from a leaf $k$ of $\alpha$ is a wire from $k$ to $\ell_1$, or a wire from
+$k$ to a leaf $j \ne \ell_1$ followed by a walk from $\sigma(j)$; by
+induction on their length, the walks from $k$ have the total weight at
+most $\lambda_k(c) \le 1$ (Appendix~\ref{proofs:app-half-line}).
+
+\begin{remark}[The shape is not enough]\label{proofs:rem:walk-witness}
+Let $G := (\alpha \tm \alpha^*) \tp (\alpha \tm \alpha^*)$, with the
+leaves $1$, $2$, $3$ and $4$ from left to right, and $u := \frac12 (w_{12}
++ w_{34} + w_{14})$. Then $\lfree(u) = \zs$, $\lambda_1 = \lambda_4 = 1$
+and $\lambda_2 = \lambda_3 = \frac12$, so $u$ meets the conditions of
+Lemma~\ref{proofs:lem:half-line-shape}. Interpret $\alpha$ at $\foc_{[1,
+\infty)}$ by the \tgt\ type whose points are the closure of $[\sy
+a^+(c)]$, for a ground term $c$. Then the walk test of $(1, 4, \sigma, c)$
+with $\sigma(2) = 3$ is a test of $G$, and it meets $u$ in $\frac34
+[\nil]$: the walk $1, 4$ has the weight $\frac12$, and the walk $1, 2, 3,
+4$ the weight $\frac14$. So $u$ is not a uniform point, and the bound of
+Lemma~\ref{proofs:lem:walk-bound} is strict here, as $\lambda_1(c) = 1$.
+\end{remark}
+% status: by hand, proof in the paper
+
+% ===========================================================================
 \subsection{Finitely many tests}\label{sec:finite-tests}
 % ===========================================================================
 
