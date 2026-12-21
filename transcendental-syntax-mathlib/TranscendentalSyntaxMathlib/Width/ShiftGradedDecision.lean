@@ -1,5 +1,6 @@
 import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
+import TranscendentalSyntaxMathlib.Width.StateListLength
 
 /-!
 # Deciding (H) for shift-graded programmes
@@ -14,12 +15,15 @@ at main 1bc4e5e9).
 * **A computable bound** (`flowHeightOf`, `natAbs_shiftOf_le_flowHeight`, `wordHeightBound`): the
   largest height `h'` of a flow bounds `h = hgt(P)`, and also `c`, since the shift of a
   shift-graded flow is at most its height; the length `ν'` of the explicit cover of the states
-  (`stateList`, `Width/WordStates.lean`) bounds `ν`. Under (H) the flows of the words have
-  arguments of height at most `h' + h' ν'` (`OneSymbol.word_heights_le_bound`, by
+  (`stateList`, `Width/WordStates.lean`) bounds `ν`. That length is computed by the recurrence of
+  the enumeration (`stateListLength`, `Width/StateListLength.lean`), without building the cover;
+  it is the length of `stateList` (`wordHeightBound_eq_length`). Under (H) the flows of the words
+  have arguments of height at most `h' + h' ν'` (`OneSymbol.word_heights_le_bound`, by
   `flow_heights_le_of_cover`).
 * **(H) gives `H_d`** for `d = decisionHeight = 2^(h' + h' ν' + 2)`
   (`OneSymbol.satisfiesHeight_decisionHeight`, through
-  `OneSymbol.satisfiesHeight_of_route_heights`).
+  `OneSymbol.satisfiesHeight_of_route_heights`). Its value is that of `ν'` read off the cover
+  itself (`decisionHeight_eq_length`).
 * **The check and the decision** (`shiftGradedCheck`, `OneSymbol.shiftGradedCheck_iff`,
   `OneSymbol.decideSatisfiesH`): (H) holds exactly when `heightCheck` passes at `decisionHeight`;
   the decision of (H) is `decidable_of_iff` of the check, with no classical instance. The number
@@ -29,7 +33,8 @@ at main 1bc4e5e9).
   entries (`5` leaves, `30` terms of height at most `1`, `16` lists of variables), and
   `decisionHeight = 2^483`. For the identity flow `(x, a) → (x, a)`, also of height `1`,
   `flowSymbols` is `[b, a, a]`, as it keeps repeated occurrences: `7` leaves, `56` terms,
-  `896` entries, and `decisionHeight = 2^899`.
+  `896` entries, and `decisionHeight = 2^899`. Both values are proved in
+  `Width/DecisionExamples.lean`.
 * **Not the sharper bound.** `decisionHeight` is a computable overestimate of a `d` with
   (H) ⟺ `H_d`. It does not give `H_(h + c ν)` of the statement of the theorem as revised since
   it was first placed, which is not formalised (`Width/ShiftGradedClauses.lean`).
@@ -44,6 +49,7 @@ Uses, from the core: `ResourceOverlay.Disjoint`; `ProtectedFork.height`;
 `OneSymbol.mem_positionIndices`, `flowSymbols`, `over_flowSymbols`), `Width/ShiftGradedClauses.lean`
 (`ShiftGradedOn`, `closes_of_routes`), `Width/RecordLows.lean` (`GradedLetters`,
 `flow_heights_le_of_cover`), `Width/WordStates.lean` (`stateList`, `stateCover_stateList`),
+`Width/StateListLength.lean` (`stateListLength`, `length_stateList`),
 `Width/ShiftGradedFlows.lean` (`shiftOf`, `shiftOf_of_disjoint`,
 `IsShiftGraded.shiftGraded_shiftOf`, `exists_common_of_not_disjoint`, `exists_placeAt`,
 `placeAt_le`), `Width/GradedFlows.lean` (`flowHeight`), `Width/RouteFlows.lean`
@@ -101,18 +107,40 @@ variable [DecidableEq Symbol]
 
 /-- The bound `h' + h' ν'` on the heights of the flows of the words, with `h'` the largest height
 of a flow (a bound on `hgt(P)` and on the shifts) and `ν'` the length of the explicit cover of the
-states (a bound on `ν`). -/
+states (a bound on `ν`), computed by the recurrence of the enumeration (`stateListLength`). -/
 def wordHeightBound (P : ι → Clause Symbol) (b : Symbol) (E : ι → Term Symbol × Term Symbol)
     (negAt : ι → Nat) (idx : List ι) : Nat :=
   flowHeightOf E (positionIndices P b E negAt idx) +
     flowHeightOf E (positionIndices P b E negAt idx) *
-      (stateList (flowHeightOf E (positionIndices P b E negAt idx))
-        (flowSymbols b E (positionIndices P b E negAt idx)) idx).length
+      stateListLength (flowHeightOf E (positionIndices P b E negAt idx))
+        (flowSymbols b E (positionIndices P b E negAt idx)).length idx.length
+
+/-- **The bound reads `ν'` off the cover itself**: computed by the recurrence, `ν'` is the length
+of the explicit cover `stateList`, so `wordHeightBound` is `h' + h' |stateList|`. -/
+theorem wordHeightBound_eq_length (P : ι → Clause Symbol) (b : Symbol)
+    (E : ι → Term Symbol × Term Symbol) (negAt : ι → Nat) (idx : List ι) :
+    wordHeightBound P b E negAt idx =
+      flowHeightOf E (positionIndices P b E negAt idx) +
+        flowHeightOf E (positionIndices P b E negAt idx) *
+          (stateList (flowHeightOf E (positionIndices P b E negAt idx))
+            (flowSymbols b E (positionIndices P b E negAt idx)) idx).length := by
+  rw [wordHeightBound, length_stateList]
 
 /-- The height `2^(h' + h' ν' + 2)` at which `H_d` decides (H). -/
 def decisionHeight (P : ι → Clause Symbol) (b : Symbol) (E : ι → Term Symbol × Term Symbol)
     (negAt : ι → Nat) (idx : List ι) : Nat :=
   2 ^ (wordHeightBound P b E negAt idx + 2)
+
+/-- **The decision height is unchanged** by reading the length of the cover off the recurrence:
+it is `2^(h' + h' |stateList| + 2)`. -/
+theorem decisionHeight_eq_length (P : ι → Clause Symbol) (b : Symbol)
+    (E : ι → Term Symbol × Term Symbol) (negAt : ι → Nat) (idx : List ι) :
+    decisionHeight P b E negAt idx =
+      2 ^ (flowHeightOf E (positionIndices P b E negAt idx) +
+        flowHeightOf E (positionIndices P b E negAt idx) *
+          (stateList (flowHeightOf E (positionIndices P b E negAt idx))
+            (flowSymbols b E (positionIndices P b E negAt idx)) idx).length + 2) := by
+  rw [decisionHeight, wordHeightBound_eq_length]
 
 /-- **The computable bound on the flows of the words**: in a shift-graded one-symbol programme
 with finitely many indices that satisfies (H) on `R`, the arguments of the flow of every route
@@ -125,6 +153,7 @@ theorem OneSymbol.word_heights_le_bound (hP : OneSymbol P R b E negAt posAt)
         height u ≤ wordHeightBound P b E negAt idx ∧
           height u' ≤ wordHeightBound P b E negAt idx := by
   intro j js hj hjs hr u u' hf
+  rw [wordHeightBound_eq_length]
   have hJ : ∀ i, HasPosition P R i → i ∈ positionIndices P b E negAt idx :=
     fun i hi => (hP.mem_positionIndices hidx).mpr hi
   have hG : GradedLetters E (HasPosition P R) shiftOf
