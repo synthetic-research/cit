@@ -172,6 +172,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShapeTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SlotInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Slots
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SpareClauses
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.StageSteps
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformChoices
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformNets
