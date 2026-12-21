@@ -390,8 +390,10 @@ Several questions remain open.
   only contractions by unifiers with locality and staging, although (A4)
   fails (Proposition~\ref{prop:contraction-idempotent} and
   Theorem~\ref{thm:contraction-collapsing}). Left distributivity has
-  property~(F) without being decomposable, with one unifier for each
-  solvable set of equations (Theorem~\ref{thm:contraction-distributive}).
+  property~(F) without being decomposable, with one principal unifier for
+  each solvable set of equations, which its procedure finds, with or
+  without the positional occurs check
+  (Theorem~\ref{thm:contraction-distributive}).
   Under (A1)--(A4) the weights of indicator rules are rational; their
   denominators divide powers of products of self-counts, whose primes,
   for permutation theories with head tests, divide the orders of the
@@ -408,7 +410,26 @@ Several questions remain open.
   weights that read the list
   (Theorem~\ref{thm:contraction-associative-list}); and the failures need
   variables as summands or factors
-  (Remark~\ref{rem:contraction-summands}). With single and sum variables,
+  (Remark~\ref{rem:contraction-summands}). Modulo associativity and
+  commutativity, lists that carry a ground solution of their pairs have a
+  staged contraction, with or without a unit, which weights the
+  factorisations of the solution through unifiers by the numbers of
+  morphisms between them (Theorem~\ref{thm:contraction-factorisations}),
+  in closed form (Proposition~\ref{prop:contraction-factorisation-weights}).
+  Weighting by the order of the factorisations alone gives another
+  contraction, which is not staged
+  (Proposition~\ref{prop:contraction-order-only} and
+  Observation~\ref{obs:contraction-order-only}); the two weightings agree
+  when the solutions form a telescopic complete intersection, as those of
+  $x + y \eqd u + v$ do, and not when their minimal relations are
+  dependent (Theorem~\ref{thm:contraction-agreement}). Without that
+  solution, no contraction of flat lists with constant weights on the
+  unifiers of $x + y \eqd u + v$ is staged, up to renaming
+  (Remark~\ref{rem:contraction-ac-lists}); with a unit, contraction by the
+  principal unifier is staged up to instance, but with a constant no
+  finite combination of unifiers counts each solution of
+  $x + y \eqd u + v + \sy k$ once by its instances
+  (Proposition~\ref{prop:contraction-acu}). With single and sum variables,
   witnesses contract sums, and the lazy rule is staged on lazy-finite
   lists, coefficient by coefficient, but no finite combination of
   unifiers that does not read the list replaces it for a sum variable
@@ -423,16 +444,15 @@ Several questions remain open.
   contractions without locality whose unifiers also substitute for other
   variables of the list, or that are infinite combinations; rules for sum
   variables with finite coefficients beyond lazy-finite lists, or with
-  weights that read the list; configurations that record more than
-  which occurrences are identified, where the record
-  must reach the ground terms, since pins with plain ground sums already
-  force property~(F), by the argument of
-  Theorem~\ref{thm:contraction-indicator}, and where, on one linear
-  equation, the unifiers that
-  split each variable summand into parts count every ground solution,
-  together with a matching of the occurrences of its constants, exactly
-  once; whether the procedure for left distributivity, with the positional
-  occurs check, stops on every set of equations; whether every theory
+  weights that read the list; on flat lists, contractions whose weights
+  read the list; for which monoids of solutions the two weightings of
+  factorisations agree, beyond the telescopic complete intersections, and
+  in particular whether they agree for every normal complete intersection;
+  whether staging forces the count by instances up to instance, with a
+  unit and constants; whether the procedure for left distributivity, with
+  the positional occurs check, stops on every single equation, which
+  decides every set of equations in stack order
+  (Proposition~\ref{prop:contraction-distributive-runs}); whether every theory
   with finitely many symbols and property~(F) has finitely many primes in
   the denominators of its indicator rules; a finitely
   axiomatised theory with property~(F) and decidable equality whose
