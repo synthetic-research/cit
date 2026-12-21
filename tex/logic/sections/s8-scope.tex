@@ -301,7 +301,9 @@ excludes some series from the type of $D^* \tm D$ has both atoms lossy and
 not degenerate (Theorem~\ref{thm:collapse}(1)). Not every focus of the
 class will do: at $\foc_{\mathrm b}$ and at $\Fpow^\aug$ the wire is open;
 $\foc_\ge$ and $\foc_{\mathrm{sw}}$ meet (N1) to~(N3) but not (N4)
-(Proposition~\ref{proofs:prop:ge-sw}); at $\foc_{\sy e}$, (N1) to~(N4)
+(Proposition~\ref{proofs:prop:ge-sw}), and at $\foc_{\mathrm{sw}}$ the
+uniform points of $D^* \tm D$ are known exactly
+(Corollary~\ref{proofs:cor:one-term}); at $\foc_{\sy e}$, (N1) to~(N4)
 hold and $\zs$ is a uniform point; and at $\foc_{\sy e/2}$ the five
 conditions hold, and $\pi$ is not the only uniform point
 (Proposition~\ref{proofs:prop:five-conditions}). $\foc_+$ meets the five
@@ -353,7 +355,25 @@ of it plus wires that keep their term, with a total weight at most $1$ at
 each leaf, and $\pi$ is the only one under~(N4) when the accepted
 multiples of some isolated configuration form a half-line with a gap
 below it, or when the focus rejects $\zs$ and has no scale factor
-(Theorem~\ref{proofs:thm:gain}(4)). At the foci that accept all positive
+(Theorem~\ref{proofs:thm:gain}(4)). In the second case the condition on
+$\zs$ can give way to designs whose atoms use one ground term, one with a
+rejected literal-free sum for each term
+(Corollary~\ref{proofs:cor:ground-designs}), as at $\foc_{\mathrm{ct}}$,
+which accepts $\zs$ (Remark~\ref{proofs:rem:counting-focus}); and
+under~(N4) and~(N5) every uniform point has wires at every leaf
+(Corollary~\ref{proofs:cor:wires-every-leaf}). Conversely, where every
+literal-free sum lies on a configuration whose positive multiples are all
+accepted, a scale factor $\theta$ makes $\theta \pi$ a uniform point
+(Proposition~\ref{proofs:prop:scale-points}). At the foci $\foc_{N, h}$,
+which accept a set $N$ of scalars on configurations with at most one
+plain term and the scalars $\lambda [\nil]$ with $\lambda \ge h$, no
+class of an outcome whose residual is not $[\nil]$ is diagonal
+(Theorem~\ref{proofs:thm:diagonal-classes}); when $N$ has an anchor, as at
+$\foc_{\mathrm{sw}}$, the uniform points of $D^* \tm D$ are $\pi$, the
+series $\rho [\nil]$ with $\rho \ge h$ plus wires that keep their term,
+with a total weight at most $1$ at each leaf and none at some leaf, and
+the series $\rho [\nil] + \pi_{c, d}(\lambda)$
+(Corollary~\ref{proofs:cor:one-term}). At the foci that accept all positive
 multiples of two or more configurations and bounded sets $T_E$ of
 multiples of the others, and nothing else, $\pi$ is the only uniform
 point exactly when the ratios $\varepsilon_E / \tau_E$ have the
@@ -384,7 +404,22 @@ open is the following.
   answers it along a configuration with a half-line under its
   conditions, and Proposition~\ref{proofs:prop:five-conditions}(3)
   answers it at the foci that accept all positive multiples of two or
-  more configurations and bounded sets of multiples of the others.
+  more configurations and bounded sets of multiples of the others. At a
+  focus of Theorem~\ref{proofs:thm:gain}(4) that accepts $\zs$, meets~(N4)
+  and~(N5) and has no scale factor, a uniform point other than $\pi$ has
+  $\lambda_j(t) = 0$ at some leaf $j$ for some ground term $t$, and the
+  focus then accepts the literal-free sum of every design whose atoms use
+  only the term $t$ (Lemma~\ref{proofs:lem:leaves-without-wires}); can
+  this happen? Is the absence of a scale factor necessary for $\pi$ to be
+  alone when some literal-free sum lies on no configuration whose positive
+  multiples are all accepted? Where all of them do, it is
+  (Proposition~\ref{proofs:prop:scale-points}).
+\item Which series $\sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ other than $\pi$
+  are uniform points at $\foc_{N, h}$ when $N$ has no anchor, for example
+  when $N$ is the set of the scalars $t \emptyconf$ with $0 < t \le 1$?
+  They are the only uniform points
+  besides those of Corollary~\ref{proofs:cor:one-term}(2) and~(3)
+  (Remark~\ref{proofs:rem:one-term-foci}(2)).
 \item At the focus that accepts exactly the scalars $\lambda \emptyconf$
   and $\lambda [\nil]$ for $\lambda \ge 1$, do \tgt\ types characterise
   the proofs of every unit-free formula? It isolates $\emptyconf$ and
