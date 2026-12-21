@@ -197,6 +197,7 @@ import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
+import TranscendentalSyntaxMathlib.Width.ClosingValues
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
@@ -212,6 +213,7 @@ import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.Matchings
+import TranscendentalSyntaxMathlib.Width.OneSymbolData
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PathReversal
 import TranscendentalSyntaxMathlib.Width.PathValues

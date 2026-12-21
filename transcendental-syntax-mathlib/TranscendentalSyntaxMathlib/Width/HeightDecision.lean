@@ -34,6 +34,11 @@ ground values within height `d`, a finite monoid of relations.
   letter is followed by its first has a pair `(g, g)`. The decision of `H_d` is `decidable_of_iff`
   of the check, with no classical instance.
 
+The check takes the one-symbol data with `P`; `Width/OneSymbolData.lean` reads them off the
+clauses, so that the decision takes the programme alone (`IsOneSymbol.decideSatisfiesHeight`). The
+test on the closed routes could be dropped by `Width/ClosingValues.lean`; it is kept, at the cost
+of one unification and one search through `G` per triple.
+
 Uses, from the core: `TotalExecutableUnifier.solve`, `TotalUnification.Result`;
 `FiniteUnification.Equation`, `Solves`, `Derivation.principal`;
 `UnificationObstructions.Unsatisfiable`; `ResourceAlphabet.enumerate`, `leaves`,

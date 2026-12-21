@@ -34,7 +34,9 @@ at main 1bc4e5e9).
   (H) ⟺ `H_d`. It does not give `H_(h + c ν)` of the statement of the theorem as revised since
   it was first placed, which is not formalised (`Width/ShiftGradedClauses.lean`).
 
-The number `ν = stateCount` itself, the least length of a cover, is not computed here.
+The number `ν = stateCount` itself, the least length of a cover, is not computed here. The checks
+take the one-symbol data with `P`; `Width/OneSymbolData.lean` reads them off the clauses, so that
+the decision takes the programme alone (`IsShiftGradedOneSymbol.decideSatisfiesH`).
 
 Uses, from the core: `ResourceOverlay.Disjoint`; `ProtectedFork.height`;
 `ResourceInteraction.Item.literal?`. From Mathlib: `Fintype.ofList`. From this package:
