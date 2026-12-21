@@ -35,13 +35,21 @@ bridge (`Switching.LinksAcyclic`).
 * **Uniform points** (`isProofNet_uniform`, `isProofNet_tight`): with `linkingSeries_uniform` and
   `linkingSeries_tight`, a uniform point is the series of a proof net, for a class with the three
   interpretations of `isWire_uniform`, and for the tight interpretations.
+* **Proofs give proof nets** (`linkingSeries_pairWire`, `linkingSeries_injective`,
+  `ProofLinking.nonempty`, `isProofNet_of_proofLinking_of_ne`, `isProofNet_of_proofLinking`):
+  with the lemma "Proof nets are uniform" (label `lem:nets-uniform`), which the module
+  `ProofNets` proves for the linkings of proofs (`linkingSeries_mem_uniformPoints`), the linking
+  of a proof without mix is a proof net, as a linking is determined by its series: the soundness
+  half of Danos and Regnier's theorem, obtained from the semantics. Any two distinct symbols
+  serve for the record focus, and the two leaves of a pair of the linking, which is not empty,
+  are two such symbols.
 
 The paper's "one instance of each wire" is not used as such: the proof uses that the links at the
 two leaves of a pair meet at one wire, as every literal at a leaf in a clause of `ρ` is the end
 of the one link at that leaf (`LeafLink.eq_point`). The other direction of the theorem, that
-proof nets give uniform points, is the lemma of the module `ProofNets` for the linkings of proofs
-(`linkingSeries_mem_uniformPoints`); Danos and Regnier's theorem, that the proof nets are these
-linkings, is not formalised.
+proof nets give uniform points, is the lemma "Proof nets are uniform" for the linkings of proofs;
+the other half of Danos and Regnier's theorem, that every proof net is the linking of a proof
+(sequentialization), is not formalised.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`);
 `Term.vars` (from `Interactions.Renaming`); `Interaction`, `Interaction.literal`,
@@ -53,8 +61,10 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 `Completion.closed` (from `Execution.Completion`).
 Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pairWire_injective`
 (from `WireSums`); `IsLinking`, `pairWire`, `heads_pairWire`, `linkingSeries`,
-`Switching.Joined`, `Switching.LinksConnect`, `Switching.LinksAcyclic`, `IsProofNet` (from
-`ProofNets`); `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
+`Switching.Joined`, `Switching.LinksConnect`, `Switching.LinksAcyclic`, `IsProofNet`,
+`ProofLinking`, `ProofLinking.mem_leaves`, `linkingSeries_mem_uniformPoints` (from
+`ProofNets`); `Formula`,
+`Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
 `Switching.blocks`, `Switching.root`, `Switching.root_mem_blocks`, `Switching.wellFormed`,
 `Switching.WellFormed.subset`, `Switching.WellFormed.nonempty`, `Switching.WellFormed.disjoint`
 (from `Switchings`); `freeKind`, `LeafKind.IsVariable.isSingle`,
@@ -69,9 +79,9 @@ Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pair
 `points_shapeInterpretation`, `exists_accepted_mainClause` (from `UniformRecords`); `LeafKind`,
 `LeafKind.Valid`, `LeafKind.valid_single_var`, `kindMain`, `kindAux`, `kindGenerators` (from
 `RecordedBlockTests`); `CountIndex`, `countLabel`, `countProgramme` (from `RecordsCount`);
-`labelCount`, `Series.single_apply_of_ne` (from `LabelledClasses`); `spareInterpretation` (from
-`SpareClauses`); `markShape` (from `LeafFacts`); `RecAccepts` (from `AtomTests`);
-`Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints` (from
+`labelCount`, `Series.single_apply_self`, `Series.single_apply_of_ne` (from `LabelledClasses`);
+`spareInterpretation` (from `SpareClauses`); `markShape` (from `LeafFacts`); `RecAccepts` (from
+`AtomTests`); `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints` (from
 `Interpretations`); `Formula.points`, `Formula.liesOn_of_mem_points` (from `BlockTests`);
 `signedOn`, `flipSigns` (from `InterfacePolars`); `Series.single` (from `AtOne.Scalars`);
 `Series`, `Series.LiesOn`, `Configuration.mk_out`, `Configuration.heads`,
@@ -509,5 +519,77 @@ theorem isProofNet_tight {atom : Sym → Atom} (hn : n ≠ m) (s : Sym → Sign)
   exact ⟨L, isProofNet_freePoint 0 hn s hF hL (hu.2 _ (shapeInterpretation_mem m o _ _)), rfl⟩
 
 end Free
+
+/-! ## Proofs give proof nets -/
+
+section Proofs
+
+variable {m n : Sym} {F : Formula Sym} {Atom : Type v}
+
+/-- The series of a linking weighs the wire of a pair `1` if the pair is in the linking, and `0`
+otherwise. -/
+theorem linkingSeries_pairWire (L : Finset (Sym × Sym)) (q : Sym × Sym) :
+    linkingSeries L (pairWire q) = if q ∈ L then 1 else 0 := by
+  rw [linkingSeries, Finset.sum_apply, Finset.sum_congr rfl fun p _ =>
+    show Series.single (pairWire p) 1 (pairWire q) = if q = p then 1 else 0 by
+      split_ifs with h
+      · subst h
+        exact Series.single_apply_self _ _
+      · exact Series.single_apply_of_ne _ fun e => h (pairWire_injective e)]
+  exact Finset.sum_ite_eq L q fun _ => 1
+
+omit [DecidableEq Sym] in
+/-- **A linking is determined by its series.** -/
+theorem linkingSeries_injective : Function.Injective (linkingSeries (Sym := Sym)) := by
+  classical
+  intro L L' h
+  ext q
+  have e := congrFun h (pairWire q)
+  rw [linkingSeries_pairWire, linkingSeries_pairWire] at e
+  by_cases hq : q ∈ L <;> by_cases hq' : q ∈ L' <;> simp_all
+
+/-- **The linking of a proof is not empty**: an axiom gives one pair, the par and exchange rules
+keep the linking, and the tensor and mix rules take unions. -/
+theorem ProofLinking.nonempty {atom : Sym → Atom} {s : Sym → Sign} {mix : Bool}
+    {Γ : List (Formula Sym)} {L : Finset (Sym × Sym)} (h : ProofLinking atom s mix Γ L) :
+    L.Nonempty := by
+  induction h with
+  | axiomRule => exact Finset.singleton_nonempty _
+  | par _ ih => exact ih
+  | tensor _ _ ih _ => exact ih.mono Finset.subset_union_left
+  | exchange _ _ ih => exact ih
+  | mix _ _ _ ih _ => exact ih.mono Finset.subset_union_left
+
+/-- **The linking of a proof without mix is a proof net, given two symbols `n ≠ m`**, the record
+symbol `m` and the counting symbol `n`; the base symbol is taken to be `m`. The series of `L` is
+a uniform point of `F` in the tight interpretations at `F_rec` (`linkingSeries_mem_uniformPoints`,
+by induction on the proof), so it is the series of a proof net (`isProofNet_tight`), which is
+`L`, as a linking is determined by its series (`linkingSeries_injective`). -/
+theorem isProofNet_of_proofLinking_of_ne (hn : n ≠ m) {atom : Sym → Atom} (s : Sym → Sign)
+    (hF : F.DistinctLeaves) {L : Finset (Sym × Sym)} (hL : ProofLinking atom s false [F] L) :
+    IsProofNet atom s F L := by
+  have hu := linkingSeries_mem_uniformPoints (q := RecAccepts m) (o := m)
+    (C := tightInterpretations m) (fun h => absurd h Bool.false_ne_true) subset_rfl hF hL
+  obtain ⟨L', hL', e⟩ := isProofNet_tight hn s hF hu
+  rw [linkingSeries_injective e]
+  exact hL'
+
+/-- **The linking of a proof without mix is a proof net** (the lemma "Proof nets are uniform"
+(label `lem:nets-uniform`) and the theorem "Tight types at F_rec" (LOG-154), Paper III (Logic)
+Section 5): for a formula `F` with distinct leaves and the linking `L` of a proof of `F` without
+the mix rule, `L` is a proof net, at every switching of `F`. This is the soundness half of Danos
+and Regnier's theorem, obtained from the semantics (`isProofNet_of_proofLinking_of_ne`). Any two
+distinct symbols serve there, and the leaves of a pair of `L` are two such symbols: the linking of
+a proof is not empty (`ProofLinking.nonempty`), and the two leaves of a pair have the signs `+`
+and `-` (`ProofLinking.mem_leaves`). -/
+theorem isProofNet_of_proofLinking {atom : Sym → Atom} (s : Sym → Sign) (hF : F.DistinctLeaves)
+    {L : Finset (Sym × Sym)} (hL : ProofLinking atom s false [F] L) : IsProofNet atom s F L := by
+  obtain ⟨p, hp⟩ := hL.nonempty
+  obtain ⟨-, -, h1, h2, -⟩ := hL.mem_leaves p hp
+  refine isProofNet_of_proofLinking_of_ne (m := p.1) (n := p.2) (fun e => ?_) s hF hL
+  rw [e, h1] at h2
+  cases h2
+
+end Proofs
 
 end Contraction.AtOne
