@@ -1,3 +1,4 @@
+import Mathlib.Data.FinEnum
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
 
 /-!
@@ -40,6 +41,13 @@ decidable data: finitely many indices, listed in `idx`, and membership in `R` de
   returns `none` outside the class and the answer of the check inside it. The same check of the
   one-symbol shape makes the decision of `H_d` (Proposition 7.5(2), RES-075, of Paper IV at main
   1bc4e5e9) need only decidable data too (`heightCheckOf_iff_of_check`).
+* **A list of every index** (`hDecision_nil`, `IndexList`, `IndexList.ofFinEnum`, `hDecisionOn`,
+  `hDecisionOn_eq_none_iff`, `hDecisionOn_eq_some_iff`): the checks read only the clauses of the
+  indices listed in `idx`, so their answers are correct when `idx` lists every index, as the
+  lemmas above assume. `hDecision` itself takes any list, and on the empty list it answers
+  `some true` for every programme. `hDecisionOn` takes the list with the proof that it lists
+  every index (`IndexList`), so its answers are correct with no further hypothesis; a type with a
+  `FinEnum` instance gives that list (`IndexList.ofFinEnum`).
 
 `OneSymbol` asks `R b` of its symbol even when no index has a position on `R`; then whether `P`
 is a one-symbol programme on `R` is whether `R` holds a symbol, which membership in `R` does not
@@ -49,7 +57,8 @@ programmes that are shift-graded one-symbol programmes on `R` or have no positio
 Uses, from the core: `Literal`, `Sign`, `Item.literal?`, `Interaction.equations`,
 `Interaction.literal`. From Lean's library: `List.all`, `List.any`, `List.range`,
 `List.flatMap`, `List.filterMap`, `List.headD`, `List.findSome?`, `List.find?_some`,
-`List.findSome?_eq_none_iff`, `List.exists_of_findSome?_eq_some`. From this package:
+`List.findSome?_eq_none_iff`, `List.exists_of_findSome?_eq_some`. From Mathlib: `FinEnum`,
+`FinEnum.toList`, `FinEnum.mem_toList`. From this package:
 `Width/ShiftGradedFlows.lean` (`PlaceAt`, `OneDepth`, `ShiftGraded`, `IsShiftGraded`),
 `Width/RouteFlows.lean` (`OneSymbol`, `literalAt`, `PositionOn`, `HasPosition`,
 `IsMatching.positionOn`, `exists_of_literal_eq_some`), `Width/Matchings.lean` (`IsMatching`,
@@ -489,7 +498,11 @@ def decideSatisfiesHOfCheck (hidx : ∀ j, j ∈ idx) (h : shiftGradedOneSymbolB
   decidable_of_iff _ (shiftGradedCheckOf_iff_of_check hidx h)
 
 /-- **The decision of (H) with its class decided**: `none` when `P` is not in the class of the
-decision, and otherwise the answer of `shiftGradedCheckOf`. -/
+decision, and otherwise the answer of `shiftGradedCheckOf`. The answers mean this only when `idx`
+lists every index, as `hDecision_eq_none_iff` and `hDecision_eq_some_iff` assume: the checks read
+only the clauses of the indices listed, so on a shorter list `hDecision` may answer `some true`
+for a programme that fails (H), and on the empty list it answers `some true` for every programme
+(`hDecision_nil`). `hDecisionOn` takes the list with the proof that it lists every index. -/
 def hDecision (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R] (idx : List ι) :
     Option Bool :=
   if shiftGradedOneSymbolB P R idx then some (shiftGradedCheckOf P R idx) else none
@@ -523,6 +536,13 @@ theorem hDecision_eq_some_iff (hidx : ∀ j, j ∈ idx) (v : Bool) :
     intro h'
     exact absurd h' h
 
+/-- **On the empty list `hDecision` answers `some true`**, for every programme: with no index
+listed, the class check and the check of (H) both pass. So an answer of `hDecision` means nothing
+without the proof that its list holds every index. -/
+theorem hDecision_nil (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R] :
+    hDecision P R [] = some true :=
+  rfl
+
 /-- **`H_d` is decided from decidable data** (Proposition 7.5(2), RES-075, of Paper IV at main
 1bc4e5e9, for the one-symbol programmes being placed in Section 7.9): when `idx` lists every index,
 `oneSymbolB` passes and there is a symbol, `heightCheckOf` passes exactly when `P` satisfies `H_d`
@@ -535,6 +555,49 @@ theorem heightCheckOf_iff_of_check (hidx : ∀ j, j ∈ idx) (h : oneSymbolB P R
     exact satisfiesHeight_of_forall_not_hasPosition hno c d
 
 end Decision
+
+/-! ## The decision of (H) on a list of every index -/
+
+/-- **A list of every index**, with the proof that every index is in it: the data on which the
+answers of `hDecision` are correct. -/
+structure IndexList (ι : Type u) where
+  /-- The list. -/
+  list : List ι
+  /-- Every index is in the list. -/
+  mem_list : ∀ j, j ∈ list
+
+/-- **The list of every index of a type with a `FinEnum` instance**: `FinEnum.toList`. -/
+def IndexList.ofFinEnum (ι : Type u) [FinEnum ι] : IndexList ι :=
+  ⟨FinEnum.toList ι, FinEnum.mem_toList⟩
+
+section DecisionOn
+
+variable {P : ι → Clause Symbol} {R : Symbol → Prop} [DecidablePred R] [DecidableEq Symbol]
+  [DecidableEq ι]
+
+/-- **The decision of (H) on a list of every index** (Theorem "Shift-graded clauses"(1), RES-139,
+being placed in Paper IV Section 7.9, the clause "(H) is decidable"): `hDecision` on the list of
+`idx`, whose answers need no further hypothesis (`hDecisionOn_eq_none_iff`,
+`hDecisionOn_eq_some_iff`). -/
+def hDecisionOn (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R]
+    (idx : IndexList ι) : Option Bool :=
+  hDecision P R idx.list
+
+/-- **`hDecisionOn` says when it does not apply**: it returns `none` exactly when `P` is neither a
+shift-graded one-symbol programme on `R` nor without a position on `R`. -/
+theorem hDecisionOn_eq_none_iff (idx : IndexList ι) :
+    hDecisionOn P R idx = none ↔ ¬ (IsShiftGradedOneSymbol P R ∨ ∀ i, ¬ HasPosition P R i) :=
+  hDecision_eq_none_iff idx.mem_list
+
+/-- **`hDecisionOn` decides (H) where it applies** (Theorem "Shift-graded clauses"(1), RES-139,
+being placed in Paper IV Section 7.9): it returns `some v` exactly when `P` is in the class of the
+decision and `v` says whether `P` satisfies (H) on `R`. -/
+theorem hDecisionOn_eq_some_iff (idx : IndexList ι) (v : Bool) :
+    hDecisionOn P R idx = some v ↔
+      (IsShiftGradedOneSymbol P R ∨ ∀ i, ¬ HasPosition P R i) ∧ (v = true ↔ SatisfiesH P R) :=
+  hDecision_eq_some_iff idx.mem_list v
+
+end DecisionOn
 
 end Matchings
 end Contraction

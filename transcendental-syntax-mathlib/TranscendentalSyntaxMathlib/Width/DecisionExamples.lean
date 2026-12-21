@@ -27,6 +27,9 @@ decision must reject: the one index with the flow `(x, a) → (d, x)`, for two d
   `shiftGradedOneSymbolB_clashing_nat`, `decideSatisfiesHOfCheck_clashing_nat`): the class check
   of `Width/ShiftGradedHypothesis.lean` passes, `decide` evaluating it on the symbols `0`, `1`,
   `2`, and the decision `hDecision` answers `some false`.
+* **The list must hold every index** (`hDecision_nil_clashing`, `hDecisionOn_clashing`): on the
+  empty list `hDecision` answers `some true`, though (H) fails; `hDecisionOn`, which takes a list
+  of every index with its proof, answers `some false` on every such list.
 * **(H) cannot be dropped from the route-height step** (`clashing_route_heights`,
   `not_satisfiesHeight_clashing`): renamed apart, two copies of the flow compose to
   `(a, a) → (d, d)` and no third copy composes, so the flow of every route that is defined has
@@ -72,7 +75,8 @@ Uses, from the core: `ResourceInteraction.programme`, `Flow.clause`, `ResourceIn
 (`IsShiftGradedOneSymbol`, `shiftGradedCheckOf`, `IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`,
 `IsShiftGradedOneSymbol.decideSatisfiesH`, `heightCheckOf`, `IsOneSymbol.heightCheckOf_iff`) and
 `Width/ShiftGradedHypothesis.lean` (`shiftGradedOneSymbolB`, `shiftGradedOneSymbolB_iff`,
-`hDecision`, `hDecision_eq_some_iff`, `decideSatisfiesHOfCheck`).
+`hDecision`, `hDecision_eq_some_iff`, `decideSatisfiesHOfCheck`, `hDecision_nil`, `IndexList`,
+`hDecisionOn`, `hDecisionOn_eq_some_iff`).
 -/
 
 namespace Contraction
@@ -233,6 +237,23 @@ finds the programme in its class and answers `false`. -/
 theorem hDecision_clashing (hR : R b) (had : a ≠ d) :
     hDecision (clashingProgramme b a d) R [()] = some false :=
   (hDecision_eq_some_iff mem_unit_list false).mpr
+    ⟨Or.inl (isShiftGradedOneSymbol_clashing hR),
+      iff_of_false Bool.false_ne_true (not_satisfiesH_clashing hR had)⟩
+
+/-- **On the empty list, `hDecision` accepts the programme, which fails (H)** (`hDecision_nil`,
+`not_satisfiesH_clashing`): an answer of `hDecision` needs a list of every index. -/
+theorem hDecision_nil_clashing (hR : R b) (had : a ≠ d) :
+    hDecision (clashingProgramme b a d) R [] = some true ∧
+      ¬ SatisfiesH (clashingProgramme b a d) R :=
+  ⟨hDecision_nil _ _, not_satisfiesH_clashing hR had⟩
+
+/-- **On a list of every index, the decision rejects the programme** (`hDecisionOn_eq_some_iff`,
+Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9): whatever list of
+every index it is given, `[()]` or `IndexList.ofFinEnum Unit` among them, `hDecisionOn` answers
+`some false`. -/
+theorem hDecisionOn_clashing (hR : R b) (had : a ≠ d) (idx : IndexList Unit) :
+    hDecisionOn (clashingProgramme b a d) R idx = some false :=
+  (hDecisionOn_eq_some_iff idx false).mpr
     ⟨Or.inl (isShiftGradedOneSymbol_clashing hR),
       iff_of_false Bool.false_ne_true (not_satisfiesH_clashing hR had)⟩
 
