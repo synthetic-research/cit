@@ -17,7 +17,8 @@ terms of one more instance, of any clause with the leaves `J`; so these are empt
 `K_0 = ∅`, `lf(u) = rec(∅) = 0`, and `u = Σ_J w_J`." Its last paragraph begins: "So `u` is the
 series of a linking of `F`, with the weight `1` on each wire." This module proves this part of
 step (g) and that sentence, with the counts of the module `PlainTerms`. The rest of the last
-paragraph, that in the free interpretation the linking is a proof net, is not formalised here.
+paragraph, that in the free interpretation the linking is a proof net, is in the module
+`UniformNets`.
 
 The shape `q_{n_J}^{d_m}` is the leaf part of the counts `k` of the module `NegativeLeaves`
 (`countKind`), with `n_J = k j + 1` at the leaf `j` of `J` with the sign `-`. The proof departs
