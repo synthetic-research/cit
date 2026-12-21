@@ -7,13 +7,12 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Multigraphs
 /-!
 # Parsing stages of a proof net
 
-The invariant of a bottom-up reading of a proof net, the route to sequentialization (every proof
-net is the linking of a proof), which is not formalised. A stage
-(`ParsingStage atom s F L S μ B link`) has a skeleton `S` whose leaf `a` stands for the
-subformula `μ a` of `F`, and boxes `B` of leaves of `S`, each the list of conclusions of a proof
-without mix, with the linking `link X`. At every switching of `S`, the incidence multigraph of the
-blocks and the boxes (`incidence`) is a tree, in the reading of `Multigraphs`: connected, with
-every edge a bridge.
+A parsing stage records the invariant used in the bottom-up proof of sequentialization.
+In `ParsingStage atom s F L S μ B link`, each leaf `a` of the skeleton `S` stands for the
+subformula `μ a` of `F`. Each box `X` in `B` groups leaves that stand for the conclusions of
+a proof without mix whose linking is `link X`. At every switching of `S`, the incidence
+multigraph of the blocks and the boxes (`incidence`) is a tree. It is connected and every
+edge is a bridge.
 
 * **Parts** (`partOf`, `partOf_eq`, `Switching.biUnion_blocks`, `Switching.nonempty`): the member
   of a partition that contains a symbol; the blocks of a switching cover the leaves, and every
@@ -32,8 +31,8 @@ every edge a bridge.
   axioms as boxes; a stage has one more box than its skeleton has tensors; and at a stage whose
   skeleton is a leaf, the linking is that of a proof of `F` without mix.
 
-No statement of the papers is proved here. What remains for sequentialization is that the steps
-of `FormulaSteps` keep stages, and that one of them applies while the skeleton is not a leaf.
+`StageSteps.lean` proves that the two steps of `FormulaSteps` preserve the invariant.
+`Sequentialization.lean` proves that one of them applies whenever the skeleton is not a leaf.
 `Switching.biUnion_blocks` and `Switching.nonempty` are proved here because the module that has
 the same facts imports interpretations, which this one does not need.
 

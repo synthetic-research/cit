@@ -46,10 +46,10 @@ bridge (`Switching.LinksAcyclic`).
 
 The paper's "one instance of each wire" is not used as such: the proof uses that the links at the
 two leaves of a pair meet at one wire, as every literal at a leaf in a clause of `ρ` is the end
-of the one link at that leaf (`LeafLink.eq_point`). The other direction of the theorem, that
-proof nets give uniform points, is the lemma "Proof nets are uniform" for the linkings of proofs;
-the other half of Danos and Regnier's theorem, that every proof net is the linking of a proof
-(sequentialization), is not formalised.
+of the one link at that leaf (`LeafLink.eq_point`). In the other direction, every proof net
+gives a proof without mix (`IsProofNet.proofLinking` in `Sequentialization.lean`). Applying
+`linkingSeries_mem_uniformPoints` in `ProofNets.lean` to that proof gives uniformity for tight
+types.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`);
 `Term.vars` (from `Interactions.Renaming`); `Interaction`, `Interaction.literal`,

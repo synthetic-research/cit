@@ -21,8 +21,8 @@ invariant of a bottom-up reading of a proof net.
   can start with any of them, so that exchange brings the premises of a rule to the front; and a
   leaf lies in its block and in its box.
 
-No statement of the papers is proved here. What remains for sequentialization is that one of the
-two steps applies at every stage whose skeleton is not a leaf.
+The proof of sequentialization uses both steps. In `Sequentialization.lean`,
+`ParsingStage.exists_next` proves that one applies whenever the skeleton is not a leaf.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching`, `Switching.blocks`, `Switching.wellFormed`,
