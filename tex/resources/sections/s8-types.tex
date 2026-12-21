@@ -1468,8 +1468,8 @@ strictly shorter. With one component, the complete relations of
 Theorem~\ref{types:thm-bases-fin}(3) are the case $\lambda_1 = \lambda_m$,
 and the staircases are the other extreme. So $T_5$, with $15$ pairs, has
 the test number $7$, as has the complete relation with five rows and five
-columns, with $25$ pairs; and no relation with fewer than $15$ pairs has
-$\mathrm{lb}(E) = 7$.
+columns, with $25$ pairs; and, by the next proposition, no relation with
+fewer than $15$ pairs has $\mathrm{lb}(E) \ge 7$.
 
 \begin{proposition}[Seven tests]\label{types:prop-seven-tests}
 Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with $\mathrm{lb}(E)
@@ -2015,8 +2015,9 @@ is critical at that weight. At $\Ffin$ only tests with infinitely many
 clauses are critical, and the sets of pairs at which one test is critical
 are exactly the feasible sets; in a complete bipartite relation these lie
 in one row or one column, so the relation takes as many tests as its
-shorter side, and two more, whatever the weights. Deleting pairs never
-raises the count, which can exceed both $\mathrm{lb}(E)$ and $2 +
+shorter side, and two more, whatever the weights; when the rows are
+nested, the count is $2 + \mathrm{cov}(E)$. Deleting pairs never raises
+the count, which can exceed both $\mathrm{lb}(E)$ and $2 +
 \mathrm{cov}(E)$: a tree of seven pairs takes five tests where both give
 four. At $\Fone$ and $\Fe$
 one such pair takes

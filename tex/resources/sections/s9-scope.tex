@@ -121,10 +121,10 @@ section as follows.
   of finite flat points; Section~\ref{types:sec-bases-other} treats
   scalars, the weight $1$ at $\emptyconf$, one flow, and ground relations,
   whose test numbers at $\Ffin$ it settles when their components are
-  complete, for $29$ of the $35$ relations with at most three rows and
-  three columns and for two trees, and, with computed steps, for the
-  cycles, the paths of at least six pairs and the staircases with at most
-  seven rows. Proposition~\ref{types:prop-constants}
+  complete or their rows are nested, for $29$ of the $35$ relations with
+  at most three rows and three columns, for three trees and for one more
+  relation of $15$ pairs, and, with computed steps, for the cycles and
+  the paths of at least six pairs. Proposition~\ref{types:prop-constants}
   concerns one closed predicate, given by sixteen tests, at $\Fe$.
   Point equality is undecidable between two fixed compatible types, for
   maps given by finite programmes with weights~$1$
@@ -561,11 +561,12 @@ give the test numbers at $\Fset$, where they count cones, and
 Section~\ref{types:sec-bases-other} gives them at the other foci for
 scalars and for the weight $1$ at $\emptyconf$, for one flow at $\Ffin$
 and $\FGoI$, for one ground pair at $\Fone$ and $\Fe$, and for ground
-relations at $\Ffin$ whose components are complete, where the weights
-enter through critical tests and the count does not depend on their
-values; for every ground relation $E$ it gives the lower bound
-$\mathrm{lb}(E)$, which $29$ of the $35$ relations with at most three
-rows and three columns reach, and which a tree of seven pairs misses
+relations at $\Ffin$ whose components are complete or whose rows are
+nested, where the weights enter through critical tests and the count
+does not depend on their values; for every ground relation $E$ it gives
+the lower bounds $\mathrm{lb}(E) \le \mathrm{lb}_2(E)$, which $29$ of the
+$35$ relations with at most three rows and three columns reach, and which
+a tree of seven pairs misses
 (Theorem~\ref{types:thm-spider}), and it shows that deleting pairs never
 raises the test number (Proposition~\ref{types:prop-lower-bound}(2)).
 These problems remain.
@@ -583,20 +584,32 @@ These problems remain.
 \item \emph{Test numbers at the other foci.} At $\Ffin$, what is the
   test number of a point $v$ of Theorem~\ref{types:thm-bases-fin}(3)? It
   is at least $\mathrm{lb}(E)$
-  (Proposition~\ref{types:prop-lower-bound}(1)); it never grows when
-  pairs are deleted (Proposition~\ref{types:prop-lower-bound}(2)); and it
-  can exceed both $\mathrm{lb}(E)$ and $2 + \mathrm{cov}(E)$
-  (Theorem~\ref{types:thm-spider}). With computed steps, it is $5$ on the
-  cycles and on the paths of at least six pairs, and $n + 2$ on the
-  staircases $T_n$ with $n \le 7$
-  (Proposition~\ref{types:prop-small-relations} and the computed values
-  after Theorem~\ref{types:thm-spider}). On the connected relations with
-  at most seven pairs it is $\mathrm{lb}(E)$ or $\mathrm{lb}(E) + 1$, and
-  the computed values leave $22$ of them between $4$ and $5$, the smallest
-  a path and a tree of five pairs. Is the test number always at least $2
-  + \mathrm{cov}(E)$? It is whenever $\mathrm{lb}(E) = 2 +
-  \mathrm{cov}(E)$, as when $\mathrm{cov}(E) \le 2$ and on the staircases,
-  and on the relations with at most seven pairs. Is there a closed
+  (Proposition~\ref{types:prop-lower-bound}(1)) and at least the
+  assignment number $\mathrm{lb}_2(E)$, which lies between
+  $\mathrm{lb}(E)$ and $2 + \mathrm{cov}(E)$
+  (Proposition~\ref{types:prop-assignments}), so that the lower bound
+  known is $\max(\mathrm{lb}(E), \mathrm{lb}_2(E)) = \mathrm{lb}_2(E)$; it
+  never grows when pairs are deleted
+  (Proposition~\ref{types:prop-lower-bound}(2)); and it can exceed both
+  $\mathrm{lb}_2(E)$ and $2 + \mathrm{cov}(E)$
+  (Theorem~\ref{types:thm-spider}). It is $2 + \mathrm{cov}(E)$ when the
+  rows are nested (Theorem~\ref{types:thm-ferrers}), $n + 2$ on the
+  staircase $T_n$. With computed steps, it is $5$ on the cycles and on the
+  paths of at least six pairs (Proposition~\ref{types:prop-small-relations}
+  and the computed values after Theorem~\ref{types:thm-spider}). On the
+  connected relations with at most seven pairs it is $\mathrm{lb}(E)$ or
+  $\mathrm{lb}(E) + 1$, and the computed values leave $22$ of them between
+  $4$ and $5$, the smallest a path and a tree of five pairs. Is the test
+  number always at least $2 + \mathrm{cov}(E)$? It is whenever
+  $\mathrm{lb}_2(E) = 2 + \mathrm{cov}(E)$: when $\mathrm{lb}(E) = 2 +
+  \mathrm{cov}(E)$, as when $\mathrm{cov}(E) \le 2$ and when the rows are
+  nested, and on the tree $Y_7$, where $\mathrm{lb}(E) = 4$
+  (Proposition~\ref{types:prop-assignment-numbers}(1)); and it is on the
+  relations with at most seven pairs. On the cycles with odd $n$ the
+  assignment number is $4 < 2 + \mathrm{cov}(E)$
+  (Proposition~\ref{types:prop-assignment-numbers}(2)), so the assignment
+  bound cannot decide them; the computed exclusions do. Is the test number
+  always at most $3 + \mathrm{cov}(E)$? Is there a closed
   formula for the test number? Wherever it is known here, it is the
   largest of $\mathrm{lb}(E)$, $2 + \mathrm{cov}(E)$ and, when $E$
   contains, up to the order of the rows and of the columns, a path of six
@@ -606,8 +619,18 @@ These problems remain.
   and $(4, 4)$ added, this would give $5$; its test number is at least $5$
   by Theorem~\ref{types:thm-spider}, and the construction of
   Proposition~\ref{types:prop-small-relations} has six tests, so it is $5$
-  or $6$. Which is the least number of pairs of a relation with the test
-  number $7$? The staircase $T_5$ has $15$.
+  or $6$. What is the test number of the relation $H$ of the Fano plane
+  (Remark~\ref{types:rem-heawood})? It is at least $5$ by hand, and at
+  least $\mathrm{lb}_2(H) = 6$ by a complete search; its exact value is
+  open. Do all trees take at most five tests? Their cover numbers are at
+  most $3$, and it suffices to decide the complete trees $U_{d, h}$
+  (Lemma~\ref{types:lem-trees}). Which is the least number of pairs of a
+  relation with the test number $7$? It is at most $15$: the staircase
+  $T_5$ and the relation $T_5'$ have $15$ pairs and the test number $7$,
+  and they are the only relations of $15$ pairs with $\mathrm{lb}(E) \ge
+  7$ (Proposition~\ref{types:prop-seven-tests}); a relation with fewer
+  pairs and the test number $7$ would have a test number above
+  $\mathrm{lb}(E)$.
   Is the principal
   predicate of a finite flat point with several flows that are not ground
   finitely based at $\Ffin$, beginning with the point $v_2$ of
