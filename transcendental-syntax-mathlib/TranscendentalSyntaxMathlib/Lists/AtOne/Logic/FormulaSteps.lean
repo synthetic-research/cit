@@ -40,8 +40,8 @@ of two leaves (`Formula.ParStep`).
 * **Ready subterms** (`Formula.exists_ready`): a formula that is not a leaf has a tensor or a par
   of two leaves.
 
-No statement of the papers is proved here. The steps are those of a bottom-up reading of a proof
-net, a route to sequentialization, which is not formalised.
+These are the two steps used in the bottom-up proof of sequentialization
+(`IsProofNet.proofLinking` in `Sequentialization.lean`).
 
 Package declarations used: `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
 `Switching.root`, `Switching.others`, `Switching.blocks`, `Switching.blocks_leaf`,

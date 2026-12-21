@@ -13,11 +13,10 @@ Mathlib's `SimpleGraph` has trees and their edge count, but there two edges with
 are one edge; Mathlib's multigraphs (`Graph`) have bridges, but no paths, trees or edge counts
 yet.
 
-The module is a first step towards sequentialization, the other half of Danos and Regnier's
-theorem, which is not formalised: every proof net is the linking of a proof. The direction of
-the corollary "Two interpretations" (label `proofs:cor:rec-count`, being placed in Paper III
-(Logic) Section 5.6) from proof nets to points needs it. No statement of the papers is proved
-here.
+The proof of sequentialization in `Sequentialization.lean` uses these tree operations.
+It gives a proof without mix for every proof net (`IsProofNet.proofLinking`). This is the
+direction of Danos and Regnier's theorem used to pass from proof nets to points in the
+corollary "Two interpretations" (Paper III, Section 5.6, label `proofs:cor:rec-count`).
 
 * **Paths** (`Multigraph.joins_ends`, `Multigraph.Joins.symm`, `Multigraph.Joined.symm`,
   `Multigraph.Joined.mono`, `Multigraph.Joins.mapVerts`, `Multigraph.Joined.mapVerts`,
@@ -96,7 +95,8 @@ def induce [DecidableEq V] (G : Multigraph V E) (A : Finset V) : Multigraph V E 
 
 /-- **`G` is a tree**: the ends of its edges are vertices, every two vertices are joined by a
 path, and every edge is a bridge, its ends not being joined without it. A tree has no edge with
-equal ends and no two edges with the same ends. -/
+equal ends and no two edges with the same ends. The empty graph satisfies this definition.
+The edge count in `IsTree.card` requires a nonempty vertex set. -/
 structure IsTree [DecidableEq E] (G : Multigraph V E) : Prop where
   /-- The ends of the edges are vertices. -/
   ends_mem : ∀ e ∈ G.edges, (G.ends e).1 ∈ G.verts ∧ (G.ends e).2 ∈ G.verts

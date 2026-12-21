@@ -10,12 +10,20 @@ proof of Lemma 5.3 (LOG-048, proof nets are uniform). The other direction, that 
 proof without mix is a proof net, is `isProofNet_of_proofLinking` in `UniformNets`, which this
 module does not import. Fleury and Retoré's theorem, for mix nets, is not formalised.
 
-The proof reads a proof net bottom-up through the stages of `ParsingStages`: the net gives a first
-stage (`IsProofNet.parsingStage`); each step of `StageSteps` removes one connective of the
-skeleton; and a step applies until the skeleton is a leaf, where the stage gives the proof
-(`ParsingStage.proofLinking`). The route, its invariant and the argument that a step always
-applies are this library's own, checked here in Lean; they are not transcribed from a published
-proof.
+The proof uses Danos's parsing criterion, presented as a parsing procedure by Guerrini.
+See P.-L. Curien, [Introduction to linear logic and ludics, Part II][curien], §1, Definition 1.8,
+Lemma 1.9 and Propositions 1.10–1.11, for the contractions, preservation of the switching
+criterion and the argument that switches away from a class.
+
+Here each box carries a proof and its linking. The incidence graph of blocks and boxes is a tree.
+To find a step, we use the fact that there is one more box than there are tensors
+(`ParsingStage.card_boxes`) in place of the maximal path in Curien's Proposition 1.10.
+
+The net gives a first stage (`IsProofNet.parsingStage`). Each step of `StageSteps` removes one
+connective of the skeleton. A step applies until the skeleton is a leaf, where the stage gives
+the proof (`ParsingStage.proofLinking`).
+
+[curien]: https://curien.galene.org/ECI2023/ll-LL-ludintroII.pdf#page=5
 
 * **A step always applies** (`ParsingStage.exists_next`, `Formula.leafSymbol`,
   `Formula.mem_leafSymbol`, `Formula.tensorChildren`, `Formula.card_tensorChildren_le`,
