@@ -4794,8 +4794,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3892,
-     "end_line": 3928
+     "line": 3896,
+     "end_line": 3932
     }
    ],
    "cites": [
@@ -4840,8 +4840,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3932,
-     "end_line": 3999
+     "line": 3936,
+     "end_line": 4003
     }
    ],
    "cites": [
@@ -4875,8 +4875,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4003,
-     "end_line": 4036
+     "line": 4007,
+     "end_line": 4040
     }
    ],
    "cites": [
@@ -4944,8 +4944,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4040,
-     "end_line": 4128
+     "line": 4044,
+     "end_line": 4132
     }
    ],
    "cites": [
@@ -4981,8 +4981,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4455,
-     "end_line": 4553
+     "line": 4459,
+     "end_line": 4557
     }
    ],
    "cites": [
@@ -5029,8 +5029,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4585,
-     "end_line": 4711
+     "line": 4589,
+     "end_line": 4715
     }
    ],
    "cites": [
@@ -5070,8 +5070,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4713,
-     "end_line": 4732
+     "line": 4717,
+     "end_line": 4736
     }
    ],
    "cites": [
@@ -5102,8 +5102,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4734,
-     "end_line": 4796
+     "line": 4738,
+     "end_line": 4800
     }
    ],
    "cites": [
@@ -5140,8 +5140,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4798,
-     "end_line": 4886
+     "line": 4802,
+     "end_line": 4890
     }
    ],
    "cites": [
@@ -5199,8 +5199,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5232,
-     "end_line": 5443
+     "line": 5236,
+     "end_line": 5447
     }
    ],
    "cites": [
@@ -5271,8 +5271,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5445,
-     "end_line": 5665
+     "line": 5449,
+     "end_line": 5669
     }
    ],
    "cites": [
@@ -5327,8 +5327,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5898,
-     "end_line": 6136
+     "line": 5902,
+     "end_line": 6140
     }
    ],
    "cites": [
@@ -5459,8 +5459,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6138,
-     "end_line": 6209
+     "line": 6142,
+     "end_line": 6213
     }
    ],
    "cites": [
@@ -8379,8 +8379,8 @@
    "title": "Leaves",
    "label": "context:lem-leaves",
    "file": "sections/app-proofs-context.tex",
-   "line": 2766,
-   "end_line": 2777,
+   "line": 2770,
+   "end_line": 2781,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8389,8 +8389,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2780,
-     "end_line": 2815
+     "line": 2784,
+     "end_line": 2819
     }
    ],
    "cites": [
@@ -8413,8 +8413,8 @@
    "title": "Leaf contexts",
    "label": "context:thm-leaf-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 2824,
-   "end_line": 2837,
+   "line": 2828,
+   "end_line": 2841,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8423,8 +8423,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2840,
-     "end_line": 2876
+     "line": 2844,
+     "end_line": 2880
     }
    ],
    "cites": [
@@ -8453,8 +8453,8 @@
    "title": "Plain contexts on split lists",
    "label": "context:thm-split-plain",
    "file": "sections/app-proofs-context.tex",
-   "line": 2878,
-   "end_line": 2922,
+   "line": 2882,
+   "end_line": 2926,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8463,8 +8463,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2925,
-     "end_line": 3002
+     "line": 2929,
+     "end_line": 3006
     }
    ],
    "cites": [
@@ -8494,8 +8494,8 @@
    "title": "Between the two averages",
    "label": "context:ex-split-between",
    "file": "sections/app-proofs-context.tex",
-   "line": 3004,
-   "end_line": 3075,
+   "line": 3008,
+   "end_line": 3079,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8527,8 +8527,8 @@
    "title": "Averages without twists",
    "label": "context:ex-averages-twists",
    "file": "sections/app-proofs-context.tex",
-   "line": 3095,
-   "end_line": 3131,
+   "line": 3099,
+   "end_line": 3135,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8555,8 +8555,8 @@
    "title": "Whole copies",
    "label": "context:lem-whole-copies",
    "file": "sections/app-proofs-context.tex",
-   "line": 3142,
-   "end_line": 3149,
+   "line": 3146,
+   "end_line": 3153,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8565,8 +8565,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3152,
-     "end_line": 3162
+     "line": 3156,
+     "end_line": 3166
     }
    ],
    "cites": [
@@ -8590,8 +8590,8 @@
    "title": "The connected case",
    "label": "context:thm-connected",
    "file": "sections/app-proofs-context.tex",
-   "line": 3185,
-   "end_line": 3202,
+   "line": 3189,
+   "end_line": 3206,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8600,8 +8600,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3205,
-     "end_line": 3385
+     "line": 3209,
+     "end_line": 3389
     }
    ],
    "cites": [
@@ -8631,8 +8631,8 @@
    "title": "A deeper tree",
    "label": "context:ex-deeper-tree",
    "file": "sections/app-proofs-context.tex",
-   "line": 3392,
-   "end_line": 3467,
+   "line": 3396,
+   "end_line": 3471,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8661,8 +8661,8 @@
    "title": "Two components on each part",
    "label": "context:ex-two-components",
    "file": "sections/app-proofs-context.tex",
-   "line": 3475,
-   "end_line": 3530,
+   "line": 3479,
+   "end_line": 3534,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8692,8 +8692,8 @@
    "title": "Block contexts",
    "label": "context:lem-block-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 3554,
-   "end_line": 3565,
+   "line": 3558,
+   "end_line": 3569,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8702,8 +8702,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3568,
-     "end_line": 3616
+     "line": 3572,
+     "end_line": 3620
     }
    ],
    "cites": [
@@ -8727,8 +8727,8 @@
    "title": "Two triangles",
    "label": "context:cor-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3622,
-   "end_line": 3637,
+   "line": 3626,
+   "end_line": 3641,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8737,8 +8737,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3640,
-     "end_line": 3656
+     "line": 3644,
+     "end_line": 3660
     }
    ],
    "cites": [
@@ -8763,8 +8763,8 @@
    "title": "Two triangles",
    "label": "context:thm-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3663,
-   "end_line": 3683,
+   "line": 3667,
+   "end_line": 3687,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8773,8 +8773,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3686,
-     "end_line": 3720
+     "line": 3690,
+     "end_line": 3724
     }
    ],
    "cites": [
@@ -8801,8 +8801,8 @@
    "title": "Attaching relays",
    "label": "context:lem-relay-attach",
    "file": "sections/app-proofs-context.tex",
-   "line": 3739,
-   "end_line": 3745,
+   "line": 3743,
+   "end_line": 3749,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8811,8 +8811,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3748,
-     "end_line": 3775
+     "line": 3752,
+     "end_line": 3779
     }
    ],
    "cites": [
@@ -8836,8 +8836,8 @@
    "title": "Subdividing links",
    "label": "context:lem-relay-subdivide",
    "file": "sections/app-proofs-context.tex",
-   "line": 3777,
-   "end_line": 3781,
+   "line": 3781,
+   "end_line": 3785,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8846,8 +8846,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3784,
-     "end_line": 3794
+     "line": 3788,
+     "end_line": 3798
     }
    ],
    "cites": [],
@@ -8868,8 +8868,8 @@
    "title": "Relays",
    "label": "context:thm-relays",
    "file": "sections/app-proofs-context.tex",
-   "line": 3796,
-   "end_line": 3802,
+   "line": 3800,
+   "end_line": 3806,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8878,8 +8878,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3805,
-     "end_line": 3836
+     "line": 3809,
+     "end_line": 3840
     }
    ],
    "cites": [
@@ -8903,8 +8903,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 4190,
-   "end_line": 4214,
+   "line": 4194,
+   "end_line": 4218,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8913,8 +8913,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4217,
-     "end_line": 4273
+     "line": 4221,
+     "end_line": 4277
     }
    ],
    "cites": [],
@@ -8936,8 +8936,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 4330,
-   "end_line": 4354,
+   "line": 4334,
+   "end_line": 4358,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8946,8 +8946,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4357,
-     "end_line": 4453
+     "line": 4361,
+     "end_line": 4457
     }
    ],
    "cites": [
@@ -8976,8 +8976,8 @@
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 4560,
-   "end_line": 4570,
+   "line": 4564,
+   "end_line": 4574,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8986,8 +8986,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4573,
-     "end_line": 4583
+     "line": 4577,
+     "end_line": 4587
     }
    ],
    "cites": [],
@@ -9010,8 +9010,8 @@
    "title": "Cover contexts",
    "label": "context:lem-cover-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 4991,
-   "end_line": 5024,
+   "line": 4995,
+   "end_line": 5028,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9020,8 +9020,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5027,
-     "end_line": 5139
+     "line": 5031,
+     "end_line": 5143
     }
    ],
    "cites": [
@@ -9047,8 +9047,8 @@
    "title": "Unit sums",
    "label": "context:lem-unit-sums",
    "file": "sections/app-proofs-context.tex",
-   "line": 5141,
-   "end_line": 5182,
+   "line": 5145,
+   "end_line": 5186,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9057,8 +9057,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5185,
-     "end_line": 5230
+     "line": 5189,
+     "end_line": 5234
     }
    ],
    "cites": [
@@ -9081,8 +9081,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 6214,
-   "end_line": 6231,
+   "line": 6218,
+   "end_line": 6235,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9107,8 +9107,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 6234,
-   "end_line": 6266,
+   "line": 6238,
+   "end_line": 6270,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -9117,8 +9117,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6268,
-     "end_line": 6304
+     "line": 6272,
+     "end_line": 6308
     }
    ],
    "cites": [
@@ -9144,8 +9144,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 6306,
-   "end_line": 6319,
+   "line": 6310,
+   "end_line": 6323,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",

@@ -238,29 +238,29 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-282](#str-282) | Theorem A.26 | Split lists | by hand |  | [sections/app-proofs-context.tex:2387](../sections/app-proofs-context.tex#L2387) |
 | [STR-350](#str-350) | Lemma A.27 | Averaged terms | by hand |  | [sections/app-proofs-context.tex:2607](../sections/app-proofs-context.tex#L2607) |
 | [STR-351](#str-351) | Proposition A.28 | Probes with finite terms | by hand |  | [sections/app-proofs-context.tex:2667](../sections/app-proofs-context.tex#L2667) |
-| [STR-352](#str-352) | Lemma A.29 | Leaves | by hand |  | [sections/app-proofs-context.tex:2766](../sections/app-proofs-context.tex#L2766) |
-| [STR-353](#str-353) | Theorem A.30 | Leaf contexts | by hand |  | [sections/app-proofs-context.tex:2824](../sections/app-proofs-context.tex#L2824) |
-| [STR-299](#str-299) | Theorem A.31 | Plain contexts on split lists | by hand |  | [sections/app-proofs-context.tex:2878](../sections/app-proofs-context.tex#L2878) |
-| [STR-298](#str-298) | Example A.32 | Between the two averages | by hand |  | [sections/app-proofs-context.tex:3004](../sections/app-proofs-context.tex#L3004) |
-| [STR-354](#str-354) | Example A.33 | Averages without twists | by hand |  | [sections/app-proofs-context.tex:3095](../sections/app-proofs-context.tex#L3095) |
-| [STR-355](#str-355) | Lemma A.34 | Whole copies | by hand |  | [sections/app-proofs-context.tex:3142](../sections/app-proofs-context.tex#L3142) |
-| [STR-356](#str-356) | Theorem A.35 | The connected case | by hand |  | [sections/app-proofs-context.tex:3185](../sections/app-proofs-context.tex#L3185) |
-| [STR-357](#str-357) | Example A.36 | A deeper tree | by hand |  | [sections/app-proofs-context.tex:3392](../sections/app-proofs-context.tex#L3392) |
-| [STR-358](#str-358) | Example A.37 | Two components on each part | by hand |  | [sections/app-proofs-context.tex:3475](../sections/app-proofs-context.tex#L3475) |
-| [STR-283](#str-283) | Lemma A.38 | Block contexts | by hand |  | [sections/app-proofs-context.tex:3554](../sections/app-proofs-context.tex#L3554) |
-| [STR-284](#str-284) | Corollary A.39 | Two triangles | by hand |  | [sections/app-proofs-context.tex:3622](../sections/app-proofs-context.tex#L3622) |
-| [STR-285](#str-285) | Theorem A.40 | Two triangles | by hand |  | [sections/app-proofs-context.tex:3663](../sections/app-proofs-context.tex#L3663) |
-| [STR-286](#str-286) | Lemma A.41 | Attaching relays | by hand |  | [sections/app-proofs-context.tex:3739](../sections/app-proofs-context.tex#L3739) |
-| [STR-287](#str-287) | Lemma A.42 | Subdividing links | by hand |  | [sections/app-proofs-context.tex:3777](../sections/app-proofs-context.tex#L3777) |
-| [STR-288](#str-288) | Theorem A.43 | Relays | by hand |  | [sections/app-proofs-context.tex:3796](../sections/app-proofs-context.tex#L3796) |
-| [STR-258](#str-258) | Lemma A.44 | Contracted fibres | by hand |  | [sections/app-proofs-context.tex:4190](../sections/app-proofs-context.tex#L4190) |
-| [STR-259](#str-259) | Lemma A.45 | Readings | by hand |  | [sections/app-proofs-context.tex:4330](../sections/app-proofs-context.tex#L4330) |
-| [STR-269](#str-269) | Lemma A.46 | Orbit lengths | by hand |  | [sections/app-proofs-context.tex:4560](../sections/app-proofs-context.tex#L4560) |
-| [STR-296](#str-296) | Lemma A.47 | Cover contexts | by hand |  | [sections/app-proofs-context.tex:4991](../sections/app-proofs-context.tex#L4991) |
-| [STR-297](#str-297) | Lemma A.48 | Unit sums | by hand |  | [sections/app-proofs-context.tex:5141](../sections/app-proofs-context.tex#L5141) |
-| [STR-192](#str-192) | Remark A.49 |  | by hand |  | [sections/app-proofs-context.tex:6214](../sections/app-proofs-context.tex#L6214) |
-| [STR-193](#str-193) | Example A.50 | An invisible label |  |  | [sections/app-proofs-context.tex:6234](../sections/app-proofs-context.tex#L6234) |
-| [STR-194](#str-194) | Example A.51 | Redistributed weights |  |  | [sections/app-proofs-context.tex:6306](../sections/app-proofs-context.tex#L6306) |
+| [STR-352](#str-352) | Lemma A.29 | Leaves | by hand |  | [sections/app-proofs-context.tex:2770](../sections/app-proofs-context.tex#L2770) |
+| [STR-353](#str-353) | Theorem A.30 | Leaf contexts | by hand |  | [sections/app-proofs-context.tex:2828](../sections/app-proofs-context.tex#L2828) |
+| [STR-299](#str-299) | Theorem A.31 | Plain contexts on split lists | by hand |  | [sections/app-proofs-context.tex:2882](../sections/app-proofs-context.tex#L2882) |
+| [STR-298](#str-298) | Example A.32 | Between the two averages | by hand |  | [sections/app-proofs-context.tex:3008](../sections/app-proofs-context.tex#L3008) |
+| [STR-354](#str-354) | Example A.33 | Averages without twists | by hand |  | [sections/app-proofs-context.tex:3099](../sections/app-proofs-context.tex#L3099) |
+| [STR-355](#str-355) | Lemma A.34 | Whole copies | by hand |  | [sections/app-proofs-context.tex:3146](../sections/app-proofs-context.tex#L3146) |
+| [STR-356](#str-356) | Theorem A.35 | The connected case | by hand |  | [sections/app-proofs-context.tex:3189](../sections/app-proofs-context.tex#L3189) |
+| [STR-357](#str-357) | Example A.36 | A deeper tree | by hand |  | [sections/app-proofs-context.tex:3396](../sections/app-proofs-context.tex#L3396) |
+| [STR-358](#str-358) | Example A.37 | Two components on each part | by hand |  | [sections/app-proofs-context.tex:3479](../sections/app-proofs-context.tex#L3479) |
+| [STR-283](#str-283) | Lemma A.38 | Block contexts | by hand |  | [sections/app-proofs-context.tex:3558](../sections/app-proofs-context.tex#L3558) |
+| [STR-284](#str-284) | Corollary A.39 | Two triangles | by hand |  | [sections/app-proofs-context.tex:3626](../sections/app-proofs-context.tex#L3626) |
+| [STR-285](#str-285) | Theorem A.40 | Two triangles | by hand |  | [sections/app-proofs-context.tex:3667](../sections/app-proofs-context.tex#L3667) |
+| [STR-286](#str-286) | Lemma A.41 | Attaching relays | by hand |  | [sections/app-proofs-context.tex:3743](../sections/app-proofs-context.tex#L3743) |
+| [STR-287](#str-287) | Lemma A.42 | Subdividing links | by hand |  | [sections/app-proofs-context.tex:3781](../sections/app-proofs-context.tex#L3781) |
+| [STR-288](#str-288) | Theorem A.43 | Relays | by hand |  | [sections/app-proofs-context.tex:3800](../sections/app-proofs-context.tex#L3800) |
+| [STR-258](#str-258) | Lemma A.44 | Contracted fibres | by hand |  | [sections/app-proofs-context.tex:4194](../sections/app-proofs-context.tex#L4194) |
+| [STR-259](#str-259) | Lemma A.45 | Readings | by hand |  | [sections/app-proofs-context.tex:4334](../sections/app-proofs-context.tex#L4334) |
+| [STR-269](#str-269) | Lemma A.46 | Orbit lengths | by hand |  | [sections/app-proofs-context.tex:4564](../sections/app-proofs-context.tex#L4564) |
+| [STR-296](#str-296) | Lemma A.47 | Cover contexts | by hand |  | [sections/app-proofs-context.tex:4995](../sections/app-proofs-context.tex#L4995) |
+| [STR-297](#str-297) | Lemma A.48 | Unit sums | by hand |  | [sections/app-proofs-context.tex:5145](../sections/app-proofs-context.tex#L5145) |
+| [STR-192](#str-192) | Remark A.49 |  | by hand |  | [sections/app-proofs-context.tex:6218](../sections/app-proofs-context.tex#L6218) |
+| [STR-193](#str-193) | Example A.50 | An invisible label |  |  | [sections/app-proofs-context.tex:6238](../sections/app-proofs-context.tex#L6238) |
+| [STR-194](#str-194) | Example A.51 | Redistributed weights |  |  | [sections/app-proofs-context.tex:6310](../sections/app-proofs-context.tex#L6310) |
 | [STR-195](#str-195) | Example A.52 | `$\perp^{\mathrm{roots}}$ under staging` | Lean | 8 | [sections/app-proofs-plain.tex:40](../sections/app-proofs-plain.tex#L40) |
 | [STR-196](#str-196) | Remark A.53 | Where every literal has a partner | Lean | 9 | [sections/app-proofs-plain.tex:77](../sections/app-proofs-plain.tex#L77) |
 | [STR-197](#str-197) | Remark A.54 | Mechanisms without disagreement | by hand |  | [sections/app-proofs-plain.tex:217](../sections/app-proofs-plain.tex#L217) |
@@ -4242,7 +4242,7 @@ which its holonomy starts.
 <a id="str-128"></a>
 
 - Label `cor:factoring`; [sections/s6-context.tex:1560–1581](../sections/s6-context.tex#L1560); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3892–3928](../sections/app-proofs-context.tex#L3892).
+- Proofs: [sections/app-proofs-context.tex:3896–3932](../sections/app-proofs-context.tex#L3896).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.9](#str-026), [Proposition 3.16](#str-033), [Corollary 5.12](#str-096), [Lemma A.17](#str-190), [Corollary A.18](#str-191), [Lemma 6.31](#str-126).
 - Cited by: [Corollary 6.35](#str-130), [Theorem 6.38](#str-133), [Proposition 6.39](#str-267), [Theorem 6.44](#str-293), [Proposition A.9](#str-276), [Lemma A.45](#str-259), [Example A.51](#str-194), [Corollary A.65](#str-292).
@@ -4276,7 +4276,7 @@ Let $\gamma$ be a completion.
 <a id="str-129"></a>
 
 - Label `prop:cycle-types`; [sections/s6-context.tex:1600–1634](../sections/s6-context.tex#L1600); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3932–3999](../sections/app-proofs-context.tex#L3932).
+- Proofs: [sections/app-proofs-context.tex:3936–4003](../sections/app-proofs-context.tex#L3936).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.31](#str-126), [Lemma A.10](#str-185).
 - Cited by: [Remark A.49](#str-192).
@@ -4323,7 +4323,7 @@ where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
 <a id="str-130"></a>
 
 - Label `thm:gassmann`; [sections/s6-context.tex:1649–1668](../sections/s6-context.tex#L1649); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4003–4036](../sections/app-proofs-context.tex#L4003).
+- Proofs: [sections/app-proofs-context.tex:4007–4040](../sections/app-proofs-context.tex#L4007).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.20](#str-037), [Lemma A.10](#str-185), [Lemma 6.31](#str-126), [Definition 6.30](#str-125), [Corollary 6.33](#str-128), [Theorem 6.9](#str-109).
 - Cited by: [Example 6.36](#str-131), [Theorem 6.37](#str-132).
@@ -4397,7 +4397,7 @@ condition of Corollary~\ref{thm:gassmann}(3) cannot be dropped.
 <a id="str-132"></a>
 
 - Label `thm:wheels`; [sections/s6-context.tex:1766–1783](../sections/s6-context.tex#L1766); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4040–4128](../sections/app-proofs-context.tex#L4040).
+- Proofs: [sections/app-proofs-context.tex:4044–4132](../sections/app-proofs-context.tex#L4044).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.35](#str-130), [Example 6.36](#str-131), [Lemma 6.31](#str-126).
 - Cited by: [Theorem 6.38](#str-133), [Theorem 6.48](#str-261).
@@ -4427,7 +4427,7 @@ $X^\rho \simeq^H_\mu X^{\rho'}$ exactly when $|G| = |G'|$.
 <a id="str-133"></a>
 
 - Label `thm:full-counts`; [sections/s6-context.tex:1835–1857](../sections/s6-context.tex#L1835); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4455–4553](../sections/app-proofs-context.tex#L4455).
+- Proofs: [sections/app-proofs-context.tex:4459–4557](../sections/app-proofs-context.tex#L4459).
 - Status: by hand, proof in the paper
 - Cites: [Corollary A.18](#str-191), [Corollary 4.25](#str-068), [Proposition 3.16](#str-033), [Lemma A.12](#str-187), [Corollary 6.33](#str-128), [Lemma A.17](#str-190), [Lemma A.19](#str-257), [Lemma A.45](#str-259), [Lemma A.44](#str-258), [Theorem 6.37](#str-132).
 - Cited by: [Theorem 6.41](#str-268), [Proposition 6.42](#str-270), [Theorem 6.48](#str-261), [Proposition 6.52](#str-272), [Corollary 6.53](#str-134), [Proposition A.9](#str-276).
@@ -4462,7 +4462,7 @@ are when $X$ and $Y$ are (Corollary~\ref{cor:characters-executions}).
 <a id="str-267"></a>
 
 - Label `context:prop-twists`; [sections/s6-context.tex:1969–1983](../sections/s6-context.tex#L1969); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4585–4711](../sections/app-proofs-context.tex#L4585).
+- Proofs: [sections/app-proofs-context.tex:4589–4715](../sections/app-proofs-context.tex#L4589).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.33](#str-128), [Lemma 3.13](#str-030), [Lemma 6.31](#str-126), [Lemma A.46](#str-269).
 - Cited by: [Proposition 6.40](#str-277), [Theorem 6.41](#str-268), [Theorem 6.44](#str-293), [Question 9.7](#str-177), [Theorem A.63](#str-290).
@@ -4489,7 +4489,7 @@ refined by degree, for either completion $\gamma$.
 <a id="str-277"></a>
 
 - Label `context:prop-twist-condition`; [sections/s6-context.tex:1992–2005](../sections/s6-context.tex#L1992); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4713–4732](../sections/app-proofs-context.tex#L4713).
+- Proofs: [sections/app-proofs-context.tex:4717–4736](../sections/app-proofs-context.tex#L4717).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267).
 - Fingerprint `adfd2e9d8e0c6a89`, proofs `ee597085c16d358f`.
@@ -4513,7 +4513,7 @@ unit family $\kappa$.
 <a id="str-268"></a>
 
 - Label `context:thm-groups-see-more`; [sections/s6-context.tex:2017–2043](../sections/s6-context.tex#L2017); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4734–4796](../sections/app-proofs-context.tex#L4734).
+- Proofs: [sections/app-proofs-context.tex:4738–4800](../sections/app-proofs-context.tex#L4738).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Proposition 6.39](#str-267), [Theorem 6.9](#str-109), [Lemma A.45](#str-259).
 - Cited by: [Example 6.45](#str-295), [Corollary A.65](#str-292).
@@ -4551,7 +4551,7 @@ Let $B$ be a set of symbols and $\gamma$ a completion.
 <a id="str-270"></a>
 
 - Label `context:prop-semiregular-part`; [sections/s6-context.tex:2077–2090](../sections/s6-context.tex#L2077); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4798–4886](../sections/app-proofs-context.tex#L4798).
+- Proofs: [sections/app-proofs-context.tex:4802–4890](../sections/app-proofs-context.tex#L4802).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Lemma A.45](#str-259), [Lemma A.19](#str-257), [Lemma A.44](#str-258).
 - Fingerprint `32c55e1dc69f5dcf`, proofs `1af0cfbb11a04cbb`.
@@ -4608,7 +4608,7 @@ and $(V + T)^{\cp}_{\Sym}$ has $1$.
 <a id="str-293"></a>
 
 - Label `context:thm-support-twists`; [sections/s6-context.tex:2237–2259](../sections/s6-context.tex#L2237); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:5232–5443](../sections/app-proofs-context.tex#L5232).
+- Proofs: [sections/app-proofs-context.tex:5236–5447](../sections/app-proofs-context.tex#L5236).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267), [Lemma A.47](#str-296), [Lemma A.48](#str-297), [Lemma A.46](#str-269), [Corollary 6.33](#str-128).
 - Cited by: [Theorem 6.46](#str-294), [Theorem A.30](#str-353), [Theorem A.31](#str-299), [Lemma A.34](#str-355).
@@ -4729,7 +4729,7 @@ obligations. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
 <a id="str-294"></a>
 
 - Label `context:prop-levels`; [sections/s6-context.tex:2396–2426](../sections/s6-context.tex#L2396); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:5445–5665](../sections/app-proofs-context.tex#L5445).
+- Proofs: [sections/app-proofs-context.tex:5449–5669](../sections/app-proofs-context.tex#L5449).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.44](#str-293).
 - Fingerprint `bdb9478e35cc2866`, proofs `76be6706e72e53ab`.
@@ -4786,7 +4786,7 @@ solvable, with their residuals, degrees and isomorphisms.
 <a id="str-261"></a>
 
 - Label `context:thm-sm-counts`; [sections/s6-context.tex:2505–2538](../sections/s6-context.tex#L2505); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:5898–6136](../sections/app-proofs-context.tex#L5898).
+- Proofs: [sections/app-proofs-context.tex:5902–6140](../sections/app-proofs-context.tex#L5902).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.25](#str-068), [Lemma A.20](#str-263), [Lemma A.19](#str-257), [Lemma A.23](#str-266), [Theorem 6.37](#str-132), [Lemma A.45](#str-259), [Lemma A.21](#str-264), [Lemma A.22](#str-265), [Theorem 6.38](#str-133).
 - Cites sections: `context:app-full-counts`.
@@ -4923,7 +4923,7 @@ $Z^*$ and $V^*$ together.
 <a id="str-272"></a>
 
 - Label `context:prop-narrow`; [sections/s6-context.tex:2731–2746](../sections/s6-context.tex#L2731); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:6138–6209](../sections/app-proofs-context.tex#L6138).
+- Proofs: [sections/app-proofs-context.tex:6142–6213](../sections/app-proofs-context.tex#L6142).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Theorem 6.48](#str-261), [Lemma A.23](#str-266).
 - Fingerprint `408e6d7fb2a159a0`, proofs `013a17ca5d3461a9`.
@@ -6769,8 +6769,8 @@ whose slots carry lists with nonempty fibres in $Z_0$, has finite fibres.
 
 <a id="str-352"></a>
 
-- Label `context:lem-leaves`; [sections/app-proofs-context.tex:2766–2777](../sections/app-proofs-context.tex#L2766); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2780–2815](../sections/app-proofs-context.tex#L2780).
+- Label `context:lem-leaves`; [sections/app-proofs-context.tex:2770–2781](../sections/app-proofs-context.tex#L2770); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2784–2819](../sections/app-proofs-context.tex#L2784).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.13](#str-030).
 - Cited by: [Theorem A.30](#str-353).
@@ -6793,8 +6793,8 @@ leaf.
 
 <a id="str-353"></a>
 
-- Label `context:thm-leaf-contexts`; [sections/app-proofs-context.tex:2824–2837](../sections/app-proofs-context.tex#L2824); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2840–2876](../sections/app-proofs-context.tex#L2840).
+- Label `context:thm-leaf-contexts`; [sections/app-proofs-context.tex:2828–2841](../sections/app-proofs-context.tex#L2828); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2844–2880](../sections/app-proofs-context.tex#L2844).
 - Status: by hand, proof in the paper
 - Cites: [Theorem A.26](#str-282), [Lemma A.29](#str-352), [Lemma A.24](#str-280), [Theorem 6.44](#str-293).
 - Cited by: [Theorem A.31](#str-299), [Example A.32](#str-298), [Example A.36](#str-357), [Example A.37](#str-358).
@@ -6819,8 +6819,8 @@ and likewise with the parts exchanged.
 
 <a id="str-299"></a>
 
-- Label `context:thm-split-plain`; [sections/app-proofs-context.tex:2878–2922](../sections/app-proofs-context.tex#L2878); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2925–3002](../sections/app-proofs-context.tex#L2925).
+- Label `context:thm-split-plain`; [sections/app-proofs-context.tex:2882–2926](../sections/app-proofs-context.tex#L2882); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2929–3006](../sections/app-proofs-context.tex#L2929).
 - Status: by hand, proof in the paper
 - Cites: [Theorem A.26](#str-282), [Lemma A.24](#str-280), [Theorem 6.44](#str-293), [Lemma A.47](#str-296), [Theorem A.30](#str-353).
 - Cited by: [Example A.32](#str-298), [Example A.33](#str-354), [Example A.36](#str-357), [Example A.37](#str-358).
@@ -6875,7 +6875,7 @@ $K_2$ without common symbol.
 
 <a id="str-298"></a>
 
-- Label `context:ex-split-between`; [sections/app-proofs-context.tex:3004–3075](../sections/app-proofs-context.tex#L3004); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `context:ex-split-between`; [sections/app-proofs-context.tex:3008–3079](../sections/app-proofs-context.tex#L3008); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Status: by hand, proof in the paper
 - Cites: [Theorem A.26](#str-282), [Theorem A.31](#str-299), [Theorem 6.9](#str-109), [Example 6.45](#str-295), [Theorem A.30](#str-353).
 - Cited by: [Example A.36](#str-357), [Example A.37](#str-358).
@@ -6958,7 +6958,7 @@ weight $1$ and with trivial groups.
 
 <a id="str-354"></a>
 
-- Label `context:ex-averages-twists`; [sections/app-proofs-context.tex:3095–3131](../sections/app-proofs-context.tex#L3095); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `context:ex-averages-twists`; [sections/app-proofs-context.tex:3099–3135](../sections/app-proofs-context.tex#L3099); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Status: by hand, proof in the paper
 - Cites: [Corollary A.39](#str-284), [Theorem A.31](#str-299), [Theorem A.26](#str-282).
 - Fingerprint `08f748190e4f8483`.
@@ -7005,8 +7005,8 @@ weight $1$ and with trivial groups.
 
 <a id="str-355"></a>
 
-- Label `context:lem-whole-copies`; [sections/app-proofs-context.tex:3142–3149](../sections/app-proofs-context.tex#L3142); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3152–3162](../sections/app-proofs-context.tex#L3152).
+- Label `context:lem-whole-copies`; [sections/app-proofs-context.tex:3146–3153](../sections/app-proofs-context.tex#L3146); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3156–3166](../sections/app-proofs-context.tex#L3156).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.44](#str-293).
 - Cited by: [Theorem A.35](#str-356), [Example A.36](#str-357).
@@ -7025,8 +7025,8 @@ $y^{a'}$ on $\mathrm{cl}_{m'}(y)$ has $a \equiv a' \pmod l$.
 
 <a id="str-356"></a>
 
-- Label `context:thm-connected`; [sections/app-proofs-context.tex:3185–3202](../sections/app-proofs-context.tex#L3185); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3205–3385](../sections/app-proofs-context.tex#L3205).
+- Label `context:thm-connected`; [sections/app-proofs-context.tex:3189–3206](../sections/app-proofs-context.tex#L3189); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3209–3389](../sections/app-proofs-context.tex#L3209).
 - Status: by hand, proof in the paper
 - Cites: [Theorem A.26](#str-282), [Lemma A.23](#str-266), [Lemma 3.13](#str-030), [Lemma A.47](#str-296), [Lemma A.27](#str-350), [Lemma A.24](#str-280), [Lemma A.34](#str-355).
 - Cited by: [Example A.36](#str-357), [Example A.37](#str-358).
@@ -7055,7 +7055,7 @@ on the positions, the following are equivalent:
 
 <a id="str-357"></a>
 
-- Label `context:ex-deeper-tree`; [sections/app-proofs-context.tex:3392–3467](../sections/app-proofs-context.tex#L3392); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `context:ex-deeper-tree`; [sections/app-proofs-context.tex:3396–3471](../sections/app-proofs-context.tex#L3396); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Status: by hand, proof in the paper
 - Cites: [Example A.32](#str-298), [Theorem A.35](#str-356), [Theorem A.31](#str-299), [Theorem A.30](#str-353), [Lemma A.34](#str-355).
 - Fingerprint `136a9ba7278b505e`.
@@ -7141,7 +7141,7 @@ with trivial groups.
 
 <a id="str-358"></a>
 
-- Label `context:ex-two-components`; [sections/app-proofs-context.tex:3475–3530](../sections/app-proofs-context.tex#L3475); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `context:ex-two-components`; [sections/app-proofs-context.tex:3479–3534](../sections/app-proofs-context.tex#L3479); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Status: by hand, proof in the paper
 - Cites: [Example A.32](#str-298), [Theorem A.26](#str-282), [Theorem 6.9](#str-109), [Theorem A.31](#str-299), [Theorem A.30](#str-353), [Theorem A.35](#str-356).
 - Fingerprint `88cbb69fcccef946`.
@@ -7206,8 +7206,8 @@ groups separate $X$ and $Y$ is open.
 
 <a id="str-283"></a>
 
-- Label `context:lem-block-contexts`; [sections/app-proofs-context.tex:3554–3565](../sections/app-proofs-context.tex#L3554); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3568–3616](../sections/app-proofs-context.tex#L3568).
+- Label `context:lem-block-contexts`; [sections/app-proofs-context.tex:3558–3569](../sections/app-proofs-context.tex#L3558); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3572–3620](../sections/app-proofs-context.tex#L3572).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.11](#str-095).
 - Cited by: [Theorem A.40](#str-285), [Lemma A.62](#str-289).
@@ -7230,8 +7230,8 @@ finite.
 
 <a id="str-284"></a>
 
-- Label `context:cor-two-triangles`; [sections/app-proofs-context.tex:3622–3637](../sections/app-proofs-context.tex#L3622); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3640–3656](../sections/app-proofs-context.tex#L3640).
+- Label `context:cor-two-triangles`; [sections/app-proofs-context.tex:3626–3641](../sections/app-proofs-context.tex#L3626); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3644–3660](../sections/app-proofs-context.tex#L3644).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.31](#str-126), [Theorem A.26](#str-282).
 - Cited by: [Example A.33](#str-354), [Theorem A.40](#str-285).
@@ -7258,8 +7258,8 @@ $\Phi_{X_2^*}(K, S; \langle 1, 1 \rangle) = 0$.
 
 <a id="str-285"></a>
 
-- Label `context:thm-two-triangles`; [sections/app-proofs-context.tex:3663–3683](../sections/app-proofs-context.tex#L3663); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3686–3720](../sections/app-proofs-context.tex#L3686).
+- Label `context:thm-two-triangles`; [sections/app-proofs-context.tex:3667–3687](../sections/app-proofs-context.tex#L3667); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3690–3724](../sections/app-proofs-context.tex#L3690).
 - Status: by hand, proof in the paper
 - Cites: [Corollary A.39](#str-284), [Theorem A.26](#str-282), [Lemma A.23](#str-266), [Corollary 4.25](#str-068), [Lemma A.20](#str-263), [Lemma A.38](#str-283), [Lemma A.24](#str-280).
 - Fingerprint `32e98a1217a81452`, proofs `6298bfab62a5d2ac`.
@@ -7290,8 +7290,8 @@ The following are equivalent:
 
 <a id="str-286"></a>
 
-- Label `context:lem-relay-attach`; [sections/app-proofs-context.tex:3739–3745](../sections/app-proofs-context.tex#L3739); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3748–3775](../sections/app-proofs-context.tex#L3748).
+- Label `context:lem-relay-attach`; [sections/app-proofs-context.tex:3743–3749](../sections/app-proofs-context.tex#L3743); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3752–3779](../sections/app-proofs-context.tex#L3752).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.24](#str-280), [Fact 2.6](#str-010).
 - Cited by: [Theorem A.43](#str-288).
@@ -7309,8 +7309,8 @@ residual of $b$, is infinite.
 
 <a id="str-287"></a>
 
-- Label `context:lem-relay-subdivide`; [sections/app-proofs-context.tex:3777–3781](../sections/app-proofs-context.tex#L3777); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3784–3794](../sections/app-proofs-context.tex#L3784).
+- Label `context:lem-relay-subdivide`; [sections/app-proofs-context.tex:3781–3785](../sections/app-proofs-context.tex#L3781); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3788–3798](../sections/app-proofs-context.tex#L3788).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem A.43](#str-288).
 - Fingerprint `20c172ae13bbd471`, proofs `245ece642f25078a`.
@@ -7325,8 +7325,8 @@ classes of objects of $Z^*$ have the list of $\delta$, up to variants.
 
 <a id="str-288"></a>
 
-- Label `context:thm-relays`; [sections/app-proofs-context.tex:3796–3802](../sections/app-proofs-context.tex#L3796); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3805–3836](../sections/app-proofs-context.tex#L3805).
+- Label `context:thm-relays`; [sections/app-proofs-context.tex:3800–3806](../sections/app-proofs-context.tex#L3800); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3809–3840](../sections/app-proofs-context.tex#L3809).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.41](#str-286), [Lemma A.42](#str-287), [Lemma A.24](#str-280), [Lemma 6.50](#str-278).
 - Fingerprint `f2256323a76f697e`, proofs `62aa202a145c32cd`.
@@ -7343,8 +7343,8 @@ $V^0$ are $\Phi$-equivalent at every pair $(K, S)$. Then $X \cxc{H} Y$.
 
 <a id="str-258"></a>
 
-- Label `context:lem-contracted`; [sections/app-proofs-context.tex:4190–4214](../sections/app-proofs-context.tex#L4190); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:4217–4273](../sections/app-proofs-context.tex#L4217).
+- Label `context:lem-contracted`; [sections/app-proofs-context.tex:4194–4218](../sections/app-proofs-context.tex#L4194); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:4221–4277](../sections/app-proofs-context.tex#L4221).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 6.38](#str-133), [Proposition 6.42](#str-270).
 - Fingerprint `e514560c3c9bfbf5`, proofs `16292a1715661a8b`.
@@ -7379,8 +7379,8 @@ with a representative $\hat y$,
 
 <a id="str-259"></a>
 
-- Label `context:lem-readings`; [sections/app-proofs-context.tex:4330–4354](../sections/app-proofs-context.tex#L4330); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:4357–4453](../sections/app-proofs-context.tex#L4357).
+- Label `context:lem-readings`; [sections/app-proofs-context.tex:4334–4358](../sections/app-proofs-context.tex#L4334); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:4361–4457](../sections/app-proofs-context.tex#L4361).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.33](#str-128), [Lemma A.19](#str-257).
 - Cited by: [Theorem 6.38](#str-133), [Theorem 6.41](#str-268), [Proposition 6.42](#str-270), [Theorem 6.48](#str-261), [Theorem A.26](#str-282), [Corollary A.65](#str-292).
@@ -7416,8 +7416,8 @@ positions in degrees less than $n$.
 
 <a id="str-269"></a>
 
-- Label `context:lem-orbit-lengths`; [sections/app-proofs-context.tex:4560–4570](../sections/app-proofs-context.tex#L4560); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:4573–4583](../sections/app-proofs-context.tex#L4573).
+- Label `context:lem-orbit-lengths`; [sections/app-proofs-context.tex:4564–4574](../sections/app-proofs-context.tex#L4564); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:4577–4587](../sections/app-proofs-context.tex#L4577).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 6.39](#str-267), [Theorem 6.44](#str-293), [Lemma A.47](#str-296).
 - Fingerprint `f62fc7ad4846ee20`, proofs `e2c2249d61be67d5`.
@@ -7438,8 +7438,8 @@ $k_e$ prime to $e$.
 
 <a id="str-296"></a>
 
-- Label `context:lem-cover-contexts`; [sections/app-proofs-context.tex:4991–5024](../sections/app-proofs-context.tex#L4991); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:5027–5139](../sections/app-proofs-context.tex#L5027).
+- Label `context:lem-cover-contexts`; [sections/app-proofs-context.tex:4995–5028](../sections/app-proofs-context.tex#L4995); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:5031–5143](../sections/app-proofs-context.tex#L5031).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.46](#str-269).
 - Cited by: [Theorem 6.44](#str-293), [Theorem A.31](#str-299), [Theorem A.35](#str-356), [Lemma A.48](#str-297).
@@ -7484,8 +7484,8 @@ target.
 
 <a id="str-297"></a>
 
-- Label `context:lem-unit-sums`; [sections/app-proofs-context.tex:5141–5182](../sections/app-proofs-context.tex#L5141); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:5185–5230](../sections/app-proofs-context.tex#L5185).
+- Label `context:lem-unit-sums`; [sections/app-proofs-context.tex:5145–5186](../sections/app-proofs-context.tex#L5145); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:5189–5234](../sections/app-proofs-context.tex#L5189).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.47](#str-296).
 - Cited by: [Theorem 6.44](#str-293).
@@ -7538,7 +7538,7 @@ holonomies of the cycles of length $l$ of $y$.
 
 <a id="str-192"></a>
 
-- Label `rem:terms`; [sections/app-proofs-context.tex:6214–6231](../sections/app-proofs-context.tex#L6214); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `rem:terms`; [sections/app-proofs-context.tex:6218–6235](../sections/app-proofs-context.tex#L6218); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.34](#str-129).
 - Fingerprint `0ebc233ab86ff80a`.
@@ -7566,8 +7566,8 @@ or not.
 
 <a id="str-193"></a>
 
-- Label `ex:invisible-label`; [sections/app-proofs-context.tex:6234–6266](../sections/app-proofs-context.tex#L6234); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:6268–6304](../sections/app-proofs-context.tex#L6268).
+- Label `ex:invisible-label`; [sections/app-proofs-context.tex:6238–6270](../sections/app-proofs-context.tex#L6238); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:6272–6308](../sections/app-proofs-context.tex#L6272).
 - Cites: [Lemma 3.24](#str-041), [Fact 2.6](#str-010), [Definition 6.26](#str-251), [Theorem 6.28](#str-253), [Corollary 4.25](#str-068), [Lemma 3.20](#str-037).
 - Fingerprint `00d8d173e9d4598d`, proofs `b9abf0cf9f6f9fb6`.
 
@@ -7609,7 +7609,7 @@ Theorem~\ref{context:thm-sm-weights}(1) gives the conclusion at once.
 
 <a id="str-194"></a>
 
-- Label `ex:redistributed-weights`; [sections/app-proofs-context.tex:6306–6319](../sections/app-proofs-context.tex#L6306); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `ex:redistributed-weights`; [sections/app-proofs-context.tex:6310–6323](../sections/app-proofs-context.tex#L6310); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Cites: [Theorem 6.9](#str-109), [Corollary 6.33](#str-128), [Example 6.36](#str-131).
 - Fingerprint `afcb64496d6711b0`.
 
