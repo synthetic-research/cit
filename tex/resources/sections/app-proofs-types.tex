@@ -2814,11 +2814,17 @@ $\mathrm{lb}(E)$ for $29$ of the $35$ relations and $5$ for the six
 others. For the octagon it is $6$, while three feasible sets give five
 tests, by~(2).
 
-(2) In~(2) and~(3) we check the criterion for $x_+$ and for a test of
+(2) Here and below we check the criterion for $x_+$ and for a test of
 lifts only with numbers $\nu_i$ on the rows and $\nu'_j$ on the columns
 such that $\nu_i < \nu'_j$ for every $(i, j) \in E$ and $\nu'_j <
 \nu_i$ for every gap $(i, j)$ lifted in the test: these numbers increase
 strictly along each chain of the test, which therefore does not close up.
+For a test $x_B$ with lifts it suffices that $\nu_i \le \nu'_j$ for every
+$(i, j) \in E$, $\nu'_j < \nu_i$ for every gap $(i, j)$ lifted in it,
+$\nu_i \ge 0$ at the rows of $B$ and $\nu'_j \le 0$ at its columns: along
+a chain the numbers do not decrease and grow at each lift, of which it
+has one at least, so that the chain neither closes up nor runs from a row
+of $B$, where $\nu_i \ge 0$, to a column of $B$, where $\nu'_j \le 0$.
 
 Let $E$ be a path or a cycle. Its pair $(2, 1)$ has the row-blocker $(1,
 1)$ and the column-blocker $(2, 2)$ in $E$, so $E$ is not feasible and
@@ -2859,21 +2865,254 @@ the chain decrease strictly, and its last column $j_*$ is less than its
 first column $j_1$. A chain that closed up, with the lift $(i_1, j_*)$,
 would have $2 \le i_1 < j_* < j_1 \le i_1$; and a chain ends at the
 column $j_* < j_1 \le n$, not at the column $n$ of $B_3$. With $x_-$ these are five tests.
+The script \texttt{designs.py} checks these tests against the criterion,
+for the paths of up to $40$ pairs and the cycles with $n \le 40$. \qed
 
-(3) The rows of $T_n$ are feasible sets, as a set in one row has no
-row-blocker. Give every gap, that is every $(i, j)$ with $i + j \le n$, to
-$x_+$, with $\nu_i := -2i$ and $\nu'_j := 2j - 2n - 1$: then $\nu'_j -
-\nu_i = 2(i + j - n) - 1$ is positive on $E$ and negative on the gaps.
-With $x_-$ these are $n + 2$ tests. As $N(d_n)$ holds every row and
-$N(c_n)$ every column, $R_{nn} = T_n$, and $\mathrm{lb}(T_n) = 2 +
-\mathrm{cov}(T_n)$, by Proposition~\ref{types:prop-lower-bound}(1). The
-staircase $T_1$ is feasible, and $T_2 = \{(1, 2), (2, 1), (2, 2)\}$ is
-not, so their cover numbers are $1$ and $2$. For $3 \le n \le 7$, the
-script \texttt{staircase.py} finds by a complete search that $T_n$ is not
-the union of $n - 1$ feasible sets, so that $\mathrm{cov}(T_n) = n$. The
-script \texttt{designs.py} checks the tests of~(2) and~(3) against the
-criterion, for the paths of up to $40$ pairs, the cycles with $n \le 40$
-and the staircases with $n \le 12$. \qed
+The next lemma collects what the rest of this subsection uses about cover
+numbers. In it and below, the cover number $\mathrm{cov}(F)$ of a set $F$
+of pairs is that of $F$ as a relation in its own right, with feasibility
+read in $F$; for $F = R_{ij}$ this is the cover number within $E$ of
+Section~\ref{types:sec-bases-other}, by~(1) of the lemma. The rows and the
+columns of $F$
+are those that meet it, and the \emph{transpose} of $F$ is the set of the
+pairs $(j, i)$ with $(i, j) \in F$.
+
+\begin{lemma}[Cover numbers]\label{types:lem-cover-numbers}
+Let $E$ be a finite nonempty set of pairs, with $m$ rows and $n$ columns.
+\begin{enumerate}
+\item Let $F \subseteq E$. A subset of $F$ that is feasible in $E$ is
+  feasible in $F$, and $\mathrm{cov}(F) \le \mathrm{cov}(E)$. When $F$ is
+  the set of the pairs of $E$ in some rows and some columns, as $R_{ij}$,
+  a component of $E$, or $E$ less a row or a column, a subset of $F$ is
+  feasible in $F$ exactly when it is feasible in $E$.
+\item $\mathrm{cov}(E) \le \min(m, n)$. Deleting a row or a column lowers
+  $\mathrm{cov}(E)$ by $1$ at most. The cover number of $E$ is the largest
+  of those of its components, and its transpose has the same.
+\item Let $(p, q) \in E$ be \emph{universal}: $(p, j) \in E$ and $(i, q)
+  \in E$ for every column $j$ and every row $i$. Then every feasible set
+  that holds $(p, q)$ lies in the row $p$ or in the column $q$, and
+  $\mathrm{cov}(E) \ge 1 + \min(\mathrm{cov}(E_p), \mathrm{cov}(E^q))$,
+  where $E_p$ and $E^q$ are $E$ less its row $p$ and less its column $q$,
+  and $\mathrm{cov}(\emptyset) := 0$.
+\item If $E$ is connected and $\mathrm{cov}(E) \ge 3$, then $E$ has at
+  least six pairs, and if it has six it is, up to the order of the rows
+  and of the columns, the hexagon or the staircase $T_3$. A feasible
+  subset of the hexagon has at most two pairs. The hexagon and $T_3$ have
+  the cover number $3$.
+\item Let $Q := \{(2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (2, 4)\}$, a
+  hexagon in the rows and the columns $2$ to $4$. The relation $G :=
+  \{(5, 1), (5, 2), (5, 3), (5, 4)\} \cup Q$ has $\mathrm{cov}(G) = 4$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py
+
+\begin{proof}
+(1) A row-blocker of a pair of a set $S \subseteq F$ within $F$, a pair
+$(i', j') \in S$ with $i' \ne i$ and $(i', j) \in F$, is one within $E$, as
+$F \subseteq E$, and the same holds for column-blockers; so a set feasible
+in $E$ is feasible in $F$. Intersecting with $F$ the feasible sets of a
+cover of $E$ gives sets feasible in $E$, by
+Corollary~\ref{types:cor-feasible}(1), hence in $F$, that cover $F$; so
+$\mathrm{cov}(F) \le \mathrm{cov}(E)$. When $F$ is the set of the pairs
+of $E$ in the rows of a set $I$ and the columns of a set $J$, and $(i', j')
+\in S \subseteq F$ is a row-blocker within $E$ of $(i, j) \in S$, then
+$i' \in I$ and $j \in J$, so $(i', j) \in F$; it is a row-blocker within
+$F$, and the same holds for column-blockers.
+
+(2) A set within one row has no row-blocker, and a set within one column
+no column-blocker; so the $m$ rows, and the $n$ columns, are feasible sets
+that cover $E$. Let $E_p$ be $E$ less its row $p$. By~(1) the sets of a
+cover of $E_p$ by $\mathrm{cov}(E_p)$ sets feasible in $E_p$ are feasible
+in $E$, and with the row $p$ they cover $E$; so $\mathrm{cov}(E) \le 1 +
+\mathrm{cov}(E_p)$, and likewise for a column. A row-blocker of a pair of
+a component $E_k$ lies in a row of the column of that pair, so in $E_k$,
+and the same holds for column-blockers; so a set is feasible exactly when
+its intersection with each component is, by~(1), and the union of one
+feasible set of each component is feasible. So $\mathrm{cov}(E)$ is the
+largest $\mathrm{cov}(E_k)$, which is at most $\mathrm{cov}(E)$ by~(1).
+Transposing exchanges the row-blockers and the column-blockers, and keeps
+the feasible sets.
+
+(3) Let $S$ be feasible with $(p, q) \in S$. If $(p, q)$ has no row-blocker
+in $S$, every pair of $S$ lies in the row $p$, as $(i', q) \in E$ for
+every row $i'$; otherwise it has no column-blocker, and every pair of $S$
+lies in the column $q$, as $(p, j') \in E$ for every column $j'$. Of a
+cover of $E$ by $\mathrm{cov}(E)$ feasible sets, one holds $(p, q)$. If it
+lies in the row $p$, the others cover $E_p$, and their intersections with
+$E_p$ are feasible in $E_p$ by Corollary~\ref{types:cor-feasible}(1)
+and~(1); so $\mathrm{cov}(E_p) \le \mathrm{cov}(E) - 1$. Otherwise
+$\mathrm{cov}(E^q) \le \mathrm{cov}(E) - 1$ in the same way.
+
+(4) Read $E$ as a graph on its rows and columns. If deleting one row or
+column $z$ leaves a set $F$ of pairs each of which is alone in its row or
+alone in its column within $F$, then no pair of $F$ has both a row-blocker
+and a column-blocker in $F$, so $\mathrm{cov}(F) \le 1$, and
+$\mathrm{cov}(E) \le 2$ by~(2). A tree with at most seven rows and columns
+has such a $z$. When every row and column lies at a distance at most $2$
+from some $z$, delete $z$: each part left is a neighbour $u$ of $z$ with
+the other neighbours of $u$, which have no further neighbours, so that
+each pair left is alone in the row or the column of its end away from
+$u$. Otherwise the longest
+path of the tree has five or six pairs. With six, the tree is a path of
+six pairs, and we delete its middle row or column. With five, it is a path
+$z_1, \dots, z_6$ of rows and columns, with at most one further neighbour
+$u$ of some $z_k$ with $2 \le k \le 5$; by symmetry $k \le 3$, and we
+delete $z_4$ if $u$ is absent or $k = 2$, and $z_3$ if $k = 3$.
+
+Now let $E$ be connected with $\mathrm{cov}(E) \ge 3$. By~(2) it has at
+least three rows and three columns, and so at least five pairs, with five
+only if it is a tree on six rows and columns, whose cover number is $2$ at
+most. So $E$ has six pairs at least. If it has six, it is not a tree, and
+so it has three rows, three columns and one cycle, of six or of four
+pairs. A cycle of six pairs is the hexagon. A cycle of four pairs fills
+two rows $r_1, r_2$ and two columns $s_1, s_2$; the other row $r_3$ and
+the other column $s_3$ hold the two other pairs. If these are $(r_3, s_k)$
+and $(r_l, s_3)$ with $k, l \le 2$, then $E$ is $T_3$, up to the order of
+the rows and of the columns. Otherwise they are $(r_3, s_3)$ and $(r_3,
+s_k)$, or $(r_3, s_3)$ and $(r_l, s_3)$; in the first case, deleting the
+column $s_k$ leaves pairs each alone in its row, and $\mathrm{cov}(E) \le
+2$; the second case is its transpose.
+
+Let $S$ be a feasible subset of the hexagon with two pairs in one row.
+Each is a column-blocker of the other, so neither has a row-blocker in
+$S$; as the other rows of their two columns are the two other rows of the
+hexagon, $S$ lies in that row. Likewise for two pairs in one column. A
+set of three pairs in three rows and three columns is a set of three
+alternate pairs, which is not feasible, by
+Corollary~\ref{types:cor-feasible}(1). So the feasible subsets have at
+most two pairs, and with six pairs and three rows the hexagon has the
+cover number $3$. In $T_3$ the pair $(3, 3)$ is universal, and $T_3$ less
+its row $3$ or its column $3$ is $T_2$ or its transpose, up to the order
+of the rows and the columns, where $(2, 2)$ has the row-blocker $(1, 2)$
+and the column-blocker $(2, 1)$; so $\mathrm{cov}(T_3) \ge 3$, by~(3),
+and $\mathrm{cov}(T_3) = 3$ by~(2).
+
+(5) The four rows of $G$ cover it. Let three feasible sets $S_1, S_2, S_3$
+cover $G$; by Corollary~\ref{types:cor-feasible}(1) we may take them
+disjoint. The hexagon $Q$ is the set of the pairs of $G$ in the rows and
+the columns $2$ to $4$; so, by~(1) and~(4), each $S_k$ holds at most two pairs of $Q$, and
+hence exactly two, which form a set $P_k$. Let $(5, j) \in S_k$ with $2
+\le j \le 4$. Every pair $(i, j')$ of $P_k$ has the row-blocker $(5, j)$,
+as $(5, j') \in G$; so it has no column-blocker, and $P_k$ does not lie in
+one row. If $(5, j)$ had no row-blocker in $S_k$, the rows of $P_k$ would
+avoid the two rows of $Q$ in the column $j$, and $P_k$ would lie in the
+third row. So $(5, j)$ has a row-blocker in $S_k$, hence no
+column-blocker, and as the row $5$ is full, $S_k$ lies in the column $j$.
+So $(5, 2)$, $(5, 3)$ and $(5, 4)$ lie in three different sets, each
+within its column, and $(5, 1)$ lies in none, a contradiction. So
+$\mathrm{cov}(G) = 4$.
+\end{proof}
+
+\emph{Proof of Theorem~\ref{types:thm-ferrers}.} The rows and the columns
+that do not meet $E$ do not occur in $v$, and the rows among them only add
+zeros at the end of $\lambda$; so let every row and every column meet $E$.
+If $(i, j) \in E$ and the row $i'$ has at least as many pairs as the row
+$i$, then $N(c_i) \subseteq N(c_{i'})$, as the rows are nested, so $(i',
+j) \in E$. Number the rows so that the row $k$ has $\lambda_k$ pairs, and
+let $f(\lambda) :=
+\min_{r \ge 0} (r + \lambda_{r + 1})$ for every sequence $\lambda_1 \ge
+\lambda_2 \ge \dots$ of numbers, with $\lambda_k := 0$ beyond its end;
+zeros at its end do not change $f(\lambda)$. Every row holds the columns
+of $N(c_m)$, so $E$ is connected, and the gaps are the pairs outside $E$
+in its rows and its columns.
+
+The rows $1$ to $r$, and for each column $j \in N(c_{r + 1})$ the pairs of
+the column $j$ in the rows $r + 1$ to $m$ (none when $r = m$), are $r +
+\lambda_{r + 1}$ sets
+within one row or one column, so feasible; they cover $E$, as $N(c_i)
+\subseteq N(c_{r + 1})$ for $i > r$. So $\mathrm{cov}(E) \le f(\lambda)$.
+
+Conversely, we show $\mathrm{cov}(E) \ge f(\lambda)$ by induction on the
+number of pairs, leaving out at each step the rows that do not meet the
+relation, with $\mathrm{cov}(\emptyset) = 0 = f(0)$. The row $1$ is
+full, and so is each column $q \in N(c_m)$, as $N(c_m) \subseteq N(c_i)$
+for every row $i$; so $(1, q)$ is universal. The relations $E_1$, less the
+row $1$, and $E^q$, less the column $q$, again have nested rows, with
+$\lambda_2, \lambda_3, \dots$ and $\lambda_1 - 1, \dots, \lambda_m - 1$
+pairs. By Lemma~\ref{types:lem-cover-numbers}(3) and the induction,
+$\mathrm{cov}(E) \ge 1 + \min(f(\lambda_2, \lambda_3, \dots),
+f(\lambda_1 - 1, \dots, \lambda_m - 1))$. Here
+\begin{leftdisplay}
+1 + f(\lambda_2, \lambda_3, \dots) &= \min_{r \ge 1}\, (r + \lambda_{r +
+  1}),\\
+1 + f(\lambda_1 - 1, \dots, \lambda_m - 1) &= \min\bigl(\min_{r < m}\, (r
+  + \lambda_{r + 1}),\ m + 1\bigr),
+\end{leftdisplay}
+and both are at least $f(\lambda)$, which is at most $m + \lambda_{m + 1}
+= m$. So $\mathrm{cov}(E) = f(\lambda)$.
+
+As the row $1$ and the column $q$ are full, $R_{1q} = E$, and its cover
+number within $E$ is $\mathrm{cov}(E)$, by
+Lemma~\ref{types:lem-cover-numbers}(1); so $\mathrm{lb}(E) \ge 2 +
+\mathrm{cov}(E)$, and $\mathrm{lb}(E) = 2 + \mathrm{cov}(E)$ by
+Proposition~\ref{types:prop-lower-bound}(1), which also gives
+$\tn_{\Ffin}(\cl\eqto{v}) \ge \mathrm{lb}(E)$.
+
+For the upper bound take the construction in the proof of
+Proposition~\ref{types:prop-small-relations}, with the
+$\mathrm{cov}(E)$ sets above for an $r$ with $r + \lambda_{r + 1} =
+\mathrm{cov}(E)$, each pair kept in one of them
+(Corollary~\ref{types:cor-feasible}(1)), and every gap lifted in $x_+$.
+For a column $j$ let $\rho_j$ be the least number of pairs in a row of
+the column $j$; by the first paragraph, $(i, j) \in E$ exactly when the
+row $i$ has at least $\rho_j$ pairs. With $\nu_i := -2\lambda_i$ and
+$\nu'_j := 1 - 2\rho_j$, the difference $\nu'_j - \nu_i = 2(\lambda_i -
+\rho_j) + 1$ is at least $1$ on $E$ and at most $-1$ on the gaps. So no
+chain of the lifts of $x_+$ closes up: along a chain of flows and lifts
+the rows have fewer and fewer pairs. With $x_-$
+these are $2 + \mathrm{cov}(E)$ tests. For the staircase, $\lambda = (n, n
+- 1, \dots, 1)$ and $f(\lambda) = n$. \qed
+
+\emph{Proof of Proposition~\ref{types:prop-seven-tests}.} Let $(p, q) \in
+E$ with $\mathrm{cov}(R_{pq}) = \mathrm{lb}(E) - 2 \ge 5$, and $R :=
+R_{pq}$. Its rows are those of $N(d_q)$, say $r$ of them, and its columns
+those of $N(c_p)$, say $c$ of them; as $(i, q)$ and $(p, j)$ lie in $R$
+for all of them, $(p, q)$ is universal in $R$. By
+Lemma~\ref{types:lem-cover-numbers}(1) the cover numbers of $R$ within $E$
+and within $R$ agree, and by Lemma~\ref{types:lem-cover-numbers}(2), $r, c
+\ge 5$. Let $X$ be $R$ less its row $p$ and its column $q$. Then $|R| = c
++ (r - 1) + |X|$, and $\mathrm{cov}(X) \ge \mathrm{cov}(R) - 2 \ge 3$ by
+Lemma~\ref{types:lem-cover-numbers}(2), which also gives a component of
+$X$ with the cover number at least $3$; it has at least six pairs, by
+Lemma~\ref{types:lem-cover-numbers}(4). So $|E| \ge |R| \ge 5 + 4 + 6 =
+15$.
+
+Let $|E| = 15$. Then $E = R$, $r = c = 5$, and $X$ is a connected
+relation with six pairs, the hexagon or $T_3$ up to the order of the rows
+and of the columns, in three of the four rows other than $p$ and three of
+the four columns other than $q$. So one row other than $p$ meets $E$ in
+the column $q$ only, and one column other than $q$ meets it in the row
+$p$ only. Numbering $p$ and $q$ as $5$, that row and that column as $1$,
+and the others from $2$ to $4$, we get $T_5$ when $X$ is $T_3$ and $T_5'$
+when $X$ is the hexagon.
+
+By Theorem~\ref{types:thm-ferrers}, $T_5$ has the test number $7$. In
+$T_5'$ the pair $(5, 5)$ is universal, so $R_{55} = T_5'$. Less its column
+$5$, $T_5'$ is the relation $G$ of
+Lemma~\ref{types:lem-cover-numbers}(5), and less its row $5$ it is the
+transpose of $G$, up to the order of the rows and of the columns; both
+have the cover number $4$, so $\mathrm{cov}(T_5') \ge 5$, by
+Lemma~\ref{types:lem-cover-numbers}(3), and $\mathrm{cov}(T_5') = 5$
+by~(2) of that lemma. So $\mathrm{lb}(T_5') = 2 + \mathrm{cov}(R_{55}) =
+7$, and the test number is at least $7$, by
+Proposition~\ref{types:prop-lower-bound}(1). For seven tests
+take the construction in the proof of
+Proposition~\ref{types:prop-small-relations} with the five rows $B_1,
+\dots, B_5$ of $T_5'$ as the feasible sets. Its ten gaps are the pairs
+$(1, j)$ with $j \le 4$, and $(2, 1)$, $(2, 3)$, $(3, 1)$, $(3, 4)$, $(4,
+1)$ and $(4, 2)$. Give the lifts of $(1, 3)$ and $(2, 3)$ to $x_{B_2}$,
+those of $(1, 1)$, $(1, 4)$, $(2, 1)$, $(3, 1)$, $(3, 4)$ and $(4, 1)$ to
+$x_{B_3}$, and those of $(1, 2)$ and $(4, 2)$ to $x_{B_4}$. The numbers
+\begin{leftdisplay}
+&x_{B_2}: & \nu &= (0, 0, -1, -1, -1), & \nu' &= (0, 0, -1, 0, 0),\\
+&x_{B_3}: & \nu &= (0, -1, 0, -1, -2), & \nu' &= (-2, 0, 0, -1, 0),\\
+&x_{B_4}: & \nu &= (0, -1, -1, 0, -1), & \nu' &= (0, -1, 0, 0, 0),
+\end{leftdisplay}
+on the rows and on the columns $1$ to $5$, satisfy the conditions for a
+test $x_B$ with lifts in the proof of
+Proposition~\ref{types:prop-small-relations}(2), as one checks pair by
+pair. With $x_{B_1}$, $x_{B_5}$, $x_+$ and $x_-$ these are seven tests.
+\qed
 
 \paragraph{Killing clauses.} The lower bounds beyond
 Proposition~\ref{types:prop-lower-bound} follow single clauses through the

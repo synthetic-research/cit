@@ -2,6 +2,9 @@ spider: lb = 2 + cov = 4; design with 5 tests
 spider + 15, 16: lb = 2 + cov = 4; design with 5 tests; contains the spider
 paths of 1 to 40 pairs: designs with at most 5 tests; lb = 4 for 3 to 12 pairs
 cycles of 2n pairs, 3 <= n <= 40: designs with 5 tests; lb = 4 for n <= 10
-staircases T_1 to T_12: designs with n + 2 tests
-controls: 7 wrong designs rejected, each by the check named
+staircases T_1 to T_12: designs with n + 2 tests, with the rows and with the sets of the theorem; the numbers of its proof
+relations with nested rows within 6 rows and 6 columns: 923; designs with 2 + min_r (r + lambda_(r+1)) tests, every gap in x_+, and the numbers of the proof
+T_5': 15 pairs; the five rows, the gaps with the rows 2, 3 and 4: design with 7 tests; the numbers printed
+Y_7: lb = 4, cov = 3, its own transpose; design with 5 tests; the numbers printed
+controls: 9 wrong designs rejected, each by the check named
 all checks passed

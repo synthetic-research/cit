@@ -482,3 +482,12 @@ label = "types:lem-survival"
 
 [RES-209]
 label = "types:lem-sealed"
+
+[RES-260]
+label = "types:thm-ferrers"
+
+[RES-261]
+label = "types:prop-seven-tests"
+
+[RES-262]
+label = "types:lem-cover-numbers"

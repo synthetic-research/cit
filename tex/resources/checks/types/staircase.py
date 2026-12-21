@@ -1,5 +1,5 @@
-# Cover numbers of the staircases of Section 8
-# (Proposition types:prop-small-relations(3)):
+# Cover numbers of the staircases and of the other relations with nested rows
+# of Section 8 (Theorem types:thm-ferrers):
 #   T_n = {(i, j) : 1 <= i, j <= n, i + j >= n + 1}.
 # Exact search, no floating point.  Run: python3 -I -B staircase.py
 #
@@ -18,7 +18,14 @@
 #    itself, so lb(T_n) = 2 + max cov(R_ij) = 2 + cov(T_n) = n + 2;
 #  - for 3 <= n <= 5, a second count from the definitions: all feasible sets
 #    (grown one pair at a time, as subsets of feasible sets are feasible), the
-#    maximal ones, and that no n - 1 maximal feasible sets cover T_n.
+#    maximal ones, and that no n - 1 maximal feasible sets cover T_n;
+#  - for every relation with nested rows within six rows and six columns,
+#    E = {(i, j) : j <= lambda_i} with 6 >= lambda_1 >= ... >= lambda_m >= 1
+#    and m <= 6 (923 relations), the formula of the theorem: E is the union
+#    of f := min_r (r + lambda_{r+1}) feasible sets (the r longest rows and
+#    the pairs of the other rows, column by column, for a best r) and of no
+#    f - 1; and R_1j = E for the full row 1 and a full column j, so that
+#    lb(E) = 2 + f.
 # A failed comparison stops the script with an AssertionError.
 import sys
 from itertools import combinations
@@ -161,7 +168,65 @@ def main():
             print('  second count: %d nonempty feasible sets, %d maximal; '
                   'no %d maximal ones cover T_%d' % (len(F), len(maximal),
                                                      n - 1, n))
+    count, pairs_max, nodes_max = ferrers(6)
+    print('relations with nested rows within 6 rows and 6 columns: %d; for '
+          'each, cov = min_r (r + lambda_(r+1)), by the cover of the proof '
+          'and no division into one set fewer (at most %d search nodes); '
+          'R_1j = E at a full column j, so lb = 2 + cov; the largest has %d '
+          'pairs' % (count, nodes_max, pairs_max))
     print('all checks passed')
+
+
+def shapes(box):
+    """The sequences box >= lambda_1 >= ... >= lambda_m >= 1, m <= box."""
+    out = []
+
+    def rec(prefix, cap):
+        if prefix:
+            out.append(tuple(prefix))
+        if len(prefix) == box:
+            return
+        for x in range(cap, 0, -1):
+            rec(prefix + [x], x)
+    rec([], box)
+    return out
+
+
+def ferrers(box):
+    count = pairs_max = nodes_max = 0
+    for lam in shapes(box):
+        m = len(lam)
+        E = [(i + 1, j) for i in range(m) for j in range(1, lam[i] + 1)]
+        rb, cb, Nc, Nd = blockers(E)
+        idx = {e: k for k, e in enumerate(E)}
+        for i in range(1, m + 1):
+            for i2 in range(1, m + 1):
+                assert Nc[i] <= Nc[i2] or Nc[i2] <= Nc[i]
+        lamx = list(lam) + [0]
+        f, r = min((r + lamx[r], r) for r in range(m + 1))
+        # the cover of the proof: the r longest rows, and the pairs of the
+        # rows r + 1 to m column by column
+        sets = [[(i, j) for (i, j) in E if i == i0] for i0 in range(1, r + 1)]
+        sets += [[(i, j) for (i, j) in E if i > r and j == j0]
+                 for j0 in range(1, lamx[r] + 1)]
+        assert len(sets) == f
+        assert sorted(e for S in sets for e in S) == sorted(E)
+        for S in sets:
+            assert feasible_mask(sum(1 << idx[e] for e in S), rb, cb)
+        if f > 1:
+            less, nodes = divisible(E, f - 1)
+            assert not less, lam
+            nodes_max = max(nodes_max, nodes)
+        # the full row 1 and a full column j meet in a pair with R = E
+        j = lam[-1]
+        assert Nd[j] == set(range(1, m + 1))
+        assert Nc[1] == set(range(1, lam[0] + 1))
+        R = [(a, b) for (a, b) in E if a in Nd[j] and b in Nc[1]]
+        assert sorted(R) == sorted(E)
+        count += 1
+        pairs_max = max(pairs_max, len(E))
+    assert count == 923
+    return count, pairs_max, nodes_max
 
 
 def sum_or(c):

@@ -1389,9 +1389,10 @@ now fails every multiple of $f_{c_p d_q}$, and the basis with it in place
 of $x$ is a test basis of $\cl\eqto{v'}$. Every lower bound thus passes
 from a relation to the relations that contain it, up to the order of the
 rows and of the columns. For the small relations a search settles most
-cases, and three families have explicit tests.
+cases; paths, cycles and the relations with nested rows have explicit
+tests.
 
-\begin{proposition}[Small relations and three families]%
+\begin{proposition}[Small relations, paths and cycles]%
 \label{types:prop-small-relations}
 Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
 \begin{enumerate}
@@ -1414,13 +1415,9 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
   \le n$, with $n \ge 3$ and the row $n + 1$ read as the row $1$: the
   hexagon for $n = 3$, the \emph{octagon} for $n = 4$. Then $4 =
   \mathrm{lb}(E) \le \tn_{\Ffin}(\cl\eqto{v}) \le 5$.
-\item Let $E$ be the \emph{staircase} $T_n := \{(i, j) : i, j \le n,\ i + j
-  \ge n + 1\}$, of $n(n + 1)/2$ pairs. Then $2 + \mathrm{cov}(T_n) =
-  \mathrm{lb}(T_n) \le \tn_{\Ffin}(\cl\eqto{v}) \le n + 2$. For $n \le 7$,
-  $\mathrm{cov}(T_n) = n$, so that $\tn_{\Ffin}(\cl\eqto{v}) = n + 2$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: feasible_cov.py, upper_bound.py, staircase.py, designs.py
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: feasible_cov.py, upper_bound.py, designs.py
 
 The proof is in Appendix~\ref{types:app-bases-other}: the lower bounds
 are Proposition~\ref{types:prop-lower-bound}(1), and the upper bounds come
@@ -1433,16 +1430,65 @@ relations are where it finds none at $\mathrm{lb}(E)$; the search covers
 these relations only, and only these constructions. In the hexagon,
 $\mathrm{cov}(E) = 3$ while $\mathrm{lb}(E) = 4$. For~(2) the sets are
 the pairs in the odd columns and those in the even columns of a path, and
-three sets for a cycle, and for~(3) the rows of the staircase, whose
-lifts all fit in one half, as the rows decrease along every chain. The
-cover numbers $\mathrm{cov}(T_n)$ for $3 \le n \le 7$ are computed, by a
-complete search for divisions into $n - 1$ feasible sets. So $T_5$, with
-$15$ pairs, has the test number $7$, as has, by
-Theorem~\ref{types:thm-bases-fin}(3), the complete relation with five rows
-and five columns, with $25$ pairs.
-% status: computed, Appendix \ref{app:checks}: staircase.py, designs.py; the constructions,
-% R_nn = T_n and the cover numbers of T_1 and T_2 by hand (proof of Proposition
-% types:prop-small-relations), the cover numbers of T_3 to T_7 by the program
+three sets for a cycle. When the rows are nested, the lower bound and the
+construction meet.
+
+\begin{theorem}[Ferrers relations]\label{types:thm-ferrers}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with nested rows:
+$N(c_i) \subseteq N(c_{i'})$ or $N(c_{i'}) \subseteq N(c_i)$ for any two
+rows $i$ and $i'$. Let $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_m$ be
+the numbers of pairs of $E$ in its rows, in decreasing order, and
+$\lambda_{m + 1} := 0$. Then, whatever the weights,
+\begin{leftdisplay}
+\mathrm{cov}(E) &= \min_{0 \le r \le m}\, (r + \lambda_{r + 1}), &
+  \tn_{\Ffin}(\cl\eqto{v}) &= \mathrm{lb}(E) = 2 + \mathrm{cov}(E).
+\end{leftdisplay}
+In particular the \emph{staircase} $T_n := \{(i, j) : i, j \le n,\ i + j
+\ge n + 1\}$, of $n(n + 1)/2$ pairs, has $\mathrm{cov}(T_n) = n$ and the
+test number $n + 2$.
+\end{theorem}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: staircase.py, designs.py
+
+The proof is in Appendix~\ref{types:app-bases-other}. The longest row and
+the longest column are full, and every feasible set through their common
+pair lies in that row or in that column; deleting either leaves the rows
+nested, and an induction gives the lower bound on $\mathrm{cov}(E)$. The
+$r$ longest rows, with the pairs of the other rows column by column, give
+the upper bound. At that common pair $R_{ij} = E$, so $\mathrm{lb}(E) = 2
++ \mathrm{cov}(E)$, and the construction of
+Proposition~\ref{types:prop-small-relations} with these sets meets it, as
+all the lifts fit in $x_+$: along a chain of flows and lifts the rows get
+strictly shorter. With one component, the complete relations of
+Theorem~\ref{types:thm-bases-fin}(3) are the case $\lambda_1 = \lambda_m$,
+and the staircases are the other extreme. So $T_5$, with $15$ pairs, has
+the test number $7$, as has the complete relation with five rows and five
+columns, with $25$ pairs; and no relation with fewer than $15$ pairs has
+$\mathrm{lb}(E) = 7$.
+
+\begin{proposition}[Seven tests]\label{types:prop-seven-tests}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with $\mathrm{lb}(E)
+\ge 7$. Then $E$ has at least $15$ pairs. If it has $15$, then, up to the
+order of the rows and of the columns, $E$ is the staircase $T_5$ or
+\begin{leftdisplay}
+T_5' := \{(i, 5), (5, i) : i \le 5\} \cup \{(2, 2), (3, 2), (3, 3), (4, 3),
+  (4, 4), (2, 4)\},
+\end{leftdisplay}
+which has a hexagon in the rows and the columns $2$ to $4$, where $T_5$
+has the six pairs $(i, j)$ with $2 \le i, j \le 4$ and $i + j \ge 6$. Both
+have the test number $7$, whatever the weights.
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py, designs.py
+
+The proof is in Appendix~\ref{types:app-bases-other}. Let
+$\mathrm{cov}(R_{pq}) \ge 5$. The row $p$ and the column $q$ of $R_{pq}$
+are full, so each has at least five pairs; deleting both leaves pairs
+whose cover number is at least $3$, and a connected relation with the
+cover number $3$ has at least six pairs, the hexagon and $T_3$ being the
+only ones with six (Lemma~\ref{types:lem-cover-numbers}). In $T_5'$ the
+five rows are feasible sets, and the ten gaps fit in the tests of the
+rows $2$, $3$ and $4$. A relation with fewer than $15$ pairs and the test
+number $7$, if there is one, therefore has a test number above
+$\mathrm{lb}(E)$.
 
 \begin{theorem}[The spider]\label{types:thm-spider}
 Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with $m = n = 4$
