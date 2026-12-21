@@ -148,6 +148,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ChoiceInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Choices
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.HalfWires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.InterfacePolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Interpretations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LabelledClasses
@@ -165,6 +166,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShapeTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SlotInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Slots
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SpareClauses
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformChoices
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformRecords
