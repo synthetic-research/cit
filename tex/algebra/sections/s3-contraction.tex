@@ -1119,6 +1119,249 @@ contraction are statements about ranked lists.
 \end{remark}
 % status: by hand, proof in the remark
 
+Associativity and commutativity have a staged contraction too, if lists
+carry a ground solution of their pairs, as term graphs carry their
+witnesses. Let $+$ be associative and commutative, without a unit, and
+call a list \emph{flat} when its arguments and plain terms are sums
+$x_1 + \dots + x_k$, $k \ge 1$, of variables; modulo these axioms a sum is
+the multiset of its variables. A vector $c \in \mathbb N^V$, for a finite
+set $V$ of variables, \emph{solves} a pair with the arguments $s$ and $t$
+when the numbers $c(x)$ of the variables $x$ of $s$, counted with their
+multiplicities, add up to those of $t$; for a finite set $S$ of such
+pairs, the vectors that solve all of them form a submonoid $H_S$ of
+$\mathbb N^V$. Fix a finite set $A$ of \emph{atoms}, constants that occur
+in no list. A ground sum of atoms is a nonzero vector of $\mathbb N^A$,
+its numbers of occurrences of the atoms, and an \emph{annotated list}
+$(K, \rho)$ is a flat list $K$ with such a vector $\rho(x)$ for each of
+its variables $x$, its \emph{annotation}. Read as a matrix
+$\rho \in \mathbb N^{V \times A}$, with a column for each atom, an
+annotation is a ground substitution, which solves a pair exactly when each
+column does. The configurations are the annotated lists up to variants,
+which rename the variables together with their annotations, with
+positions fixed and the types of commutative contraction; the product
+puts the variables of its factors apart.
+
+\begin{definition}[Factorisations]\label{def:contraction-factorisations}
+Let $H$ be a submonoid of $\mathbb N^V$ and $\rho \in \mathbb N^{V \times
+A}$. The category $\operatorname{Fact}(H, \rho)$ has the objects
+$(Z, C, L)$ made of a finite set $Z$, a matrix $C \in \mathbb N^{V \times
+Z}$ whose columns lie in $H \setminus \{0\}$ and a matrix $L \in \mathbb
+N^{Z \times A}$ whose rows are nonzero, with $CL = \rho$, of which there
+are none unless the columns of $\rho$ lie in $H$; its morphisms
+$(Z, C, L) \to (Z', C', L')$ are the matrices $\tau \in \mathbb N^{Z'
+\times Z}$ with $C = C'\tau$ and $L' = \tau L$, composed as matrices. Let
+$n(h, g)$ be the number of morphisms $h \to g$. A \emph{weighting} gives
+each isomorphism class $[g]$ a number $w(g)$ such that
+\begin{leftdisplay}
+\sum_{[g]} w(g) \, n(h, g) = 1 \quad \text{for every object } h.
+\end{leftdisplay}
+For a finite set $S$ of pairs of flat lists, $\operatorname{Fact}(S,
+\rho) := \operatorname{Fact}(H_S, \rho)$. The \emph{factorisation
+contraction} of an annotated list $(K, \rho)$ along a matching $N$ of
+$K$, whose pairs have the variables $V_N$, is
+\begin{leftdisplay}
+\ctr{(K, \rho)}{N} := \sum_{[f]} w(f) \,
+  \bigl[(K'\theta_f, \; \lambda_f \cup \rho')\bigr],
+\end{leftdisplay}
+over the isomorphism classes of $\operatorname{Fact}(N, \rho_N)$, with its
+weighting $w$, where $\rho_N$ is $\rho$ on $V_N$, $K'$ is the list of the
+positions of $K$ outside $N$, and, for $f = (Z, C, L)$, $\theta_f$ sends
+each $x \in V_N$ to $\sum_{z \in Z} C(x, z) \, z$, with the elements of
+$Z$ as new variables, $\lambda_f$ annotates each $z \in Z$ with the row
+$L(z, \cdot)$, and $\rho'$ is $\rho$ on the other variables of $K$, both
+restricted to the variables of $K'\theta_f$.
+\end{definition}
+
+An object is a factorisation of the annotation through a unifier: the
+substitution $\theta_f$ unifies the pairs of $N$, as the columns of $C$
+solve them, and the ground values $\lambda_f$ of its new variables give
+$\theta_f\lambda_f = \rho_N$. A morphism $\tau \colon h \to g$ makes
+$\theta_h$ the instance of $\theta_g$ that sends each new variable $z'$ of
+$g$ to $\sum_z \tau(z', z) \, z$, and then $\lambda_g = \tau\lambda_h$: $g$
+is the more general of the two. A morphism has no zero row, as the rows of
+$L'$ are nonzero, and no zero column, as the columns of $C$ are nonzero;
+an endomorphism $\tau$ of $(Z, C, L)$ is a permutation, since $L = \tau L$,
+while the entries of $\tau L$ add up to more than those of $L$ unless each
+column of $\tau$ has a single nonzero entry, equal to $1$. So the
+existence of a morphism orders the isomorphism classes, of which there are
+finitely many, as $\rho$ bounds the entries of $C$ and $L$ and the size of
+$Z$; and as $n(h, h) = \lvert\Aut h\rvert \ge 1$, the matrix of the numbers
+$n(h, g)$ is triangular, and the weighting exists and is unique. The object
+whose columns are the nonzero columns of $\rho$, each with the row of its
+atom, has exactly one morphism to every object $(Z, C, L)$, the columns of
+$L$ at these atoms; so the weights add up to $1$. When the arguments of a
+pair are equal, or are a variable $x$ and a sum $t$ without $x$, every
+object has exactly one morphism to the object of the identity, or of
+$\{x \mapsto t\}$, with the annotation on the remaining variables, and the
+weighting is $1$ there and $0$ elsewhere: the pair contracts as in
+unification, as (H1) and (H2) of Remark~\ref{rem:contraction-lists} ask.
+Witnessed contraction (Definition~\ref{def:contraction-witnessed}) reads,
+besides the list, which occurrences an identification matches and in
+which order; factorisation contraction reads a ground solution, and
+weights its factorisations by the morphisms between them. Like witnessed
+contraction (Proposition~\ref{prop:contraction-witnessed}), it is staged.
+
+\begin{theorem}[Factorisation contraction is staged]%
+\label{thm:contraction-factorisations}
+For every finite set $A$ of atoms, annotated lists with factorisation
+contraction form a linear contraction system that satisfies
+\textup{(C1)}--\textup{(C4)}. With a unit $\sy o$, $x + \sy o = x$, the
+same holds when sums may be empty, the empty sum being $\sy o$, and
+annotations lie in $\mathbb N^A$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof composes a factorisation $f$ for a matching $N_1$ with one, $g$,
+for the pairs that a disjoint matching $N_2$ becomes through $\theta_f$,
+and shows that the products of their weights, added up over the pairs
+$(f, g)$ with the same composite, satisfy the equations of the weighting
+of $\operatorname{Fact}(N_1 \cup N_2, \rho)$: the morphisms from an object
+to a composite correspond to pairs of morphisms, one from its part on
+$N_1$ and one from what remains (Appendix~\ref{app:proofs-contraction}).
+It uses that the columns of $C$ and the rows of $L$ are nonzero, never
+that annotations are, which gives the case of a unit. The weights have a
+closed form.
+
+\begin{proposition}[Weights]\label{prop:contraction-factorisation-weights}
+For a submonoid $H$ of $\mathbb N^V$, there are unique integers $e_v$, for
+$v \in H \setminus \{0\}$, the \emph{Euler exponents} of $H$, with
+\begin{leftdisplay}
+\sum_{r \in H} X^r = \prod_{v \in H \setminus \{0\}} (1 - X^v)^{-e_v},
+\qquad X^r := \prod_{x \in V} X_x^{r(x)},
+\end{leftdisplay}
+in the power series in variables $X_x$, $x \in V$. The weighting of
+$\operatorname{Fact}(H, \rho)$ is
+\begin{leftdisplay}
+w(g) = \frac{1}{\lvert\Aut g\rvert} \prod_v (e_v)_{k_v(g)},
+\end{leftdisplay}
+where $k_v(g)$ is the number of columns of $g$ equal to $v$,
+$(e)_k := e (e - 1) \cdots (e - k + 1)$, and $\Aut g$ is the group of the
+permutations $\pi$ of $Z$ with $C\pi = C$ and $\pi L = L$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The \emph{Hilbert basis} $B$ of $H$, the set of its elements that are not
+sums of two nonzero elements, has $e_b = 1$ for $b \in B$, so an object
+with a nonzero weight has each element of $B$ as a column at most once, as
+$(1)_k = 0$ for $k \ge 2$. For the pair $x + y \eqd u + v$, let $c_{xu}$
+be the vector that is $1$ at $x$ and $u$ and $0$ elsewhere, and so on:
+$B$ is $\{c_{xu}, c_{xv}, c_{yu}, c_{yv}\}$, with the one relation
+$c_{xu} + c_{yv} = c_{xv} + c_{yu}$, and the Euler exponents are $1$ on
+$B$, $-1$ at $(1, 1, 1, 1)$ and $0$ elsewhere
+(Appendix~\ref{app:proofs-contraction}). With one atom and all four
+variables annotated $1$, the three objects have the columns $c_{xu}$ and
+$c_{yv}$, the columns $c_{xv}$ and $c_{yu}$, and the column
+$(1, 1, 1, 1)$, with the weights $1$, $1$ and $-1$: each of the two
+minimal unifiers counts the ground solution once, and the unifier that
+identifies all four variables, an instance of both, takes one count away,
+as $\theta_{12}$ does modulo commutativity
+(Theorem~\ref{thm:contraction-permutation-lists} below).
+
+Factorisation contraction does not reduce to the order of the
+factorisations. Let $w^{\le}$ be the function on the isomorphism classes
+of $\operatorname{Fact}(H, \rho)$ with $\sum_{g \ge h} w^{\le}(g) = 1$ for
+every object $h$, summed over the classes $g$ with a morphism $h \to g$:
+the weighting of the order alone, which is unique as the order is finite.
+Say that the two weightings \emph{agree} at $\rho$ when $w = w^{\le}$, that
+is, when $\sum_{g \ge h} w(g) = 1$ for every object $h$.
+
+\begin{proposition}[The order alone]\label{prop:contraction-order-only}
+For the pair $x + y \eqd u + u + v$, with one atom and the annotation
+$(x, y, u, v) = (5, 5, 4, 2)$, the object $g^*$ with the columns
+$(1, 2, 1, 1)$, $(2, 1, 1, 1)$ and $(2, 2, 2, 0)$, each with the row $1$,
+has $w(g^*) = -1$ and $w^{\le}(g^*) = 0$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Each column of $g^*$ has exactly two decompositions into two elements of
+the Hilbert basis, and the objects above $g^*$ with a nonzero weight keep
+or split each column; two ways of splitting all three give the same
+object, which $n(g^*, \cdot)$ counts twice and the order once
+(Appendix~\ref{app:proofs-contraction}). So weighting the factorisations
+by $w^{\le}$ gives another contraction, which differs at the residual of
+$g^*$ when each variable has one more literal, and it is not staged:
+
+\begin{observation}[The order alone is not staged]%
+\label{obs:contraction-order-only}
+The contraction that weights each factorisation by $w^{\le}$ in place of
+$w$ does not satisfy \textup{(C4)} on the list
+$[\sy a^+(p + q + y), \sy a^-(u + v), \sy b^+(u), \sy b^-(s + t)]$, with
+one more literal on each of $p$, $q$, $y$, $v$, $s$ and $t$, annotated
+with one atom by $p = q = y = 2$, $u = v = 3$, $s = 1$ and $t = 2$, either
+on the annotated lists or on the lists that they carry.
+\end{observation}
+% status: computed, brute force against the definitions on this list; not
+% among the checks of the checks appendix
+
+When do the two weightings agree? Let $H$ be finitely generated, as every
+$H_S$ is, with its Hilbert basis $B$. A \emph{decomposition} of $r \in H$
+is a $\gamma \in \mathbb N^B$ with $\sum_b \gamma(b) \, b = r$; call two
+of them \emph{adjacent} when they share an element of $B$, and let
+$m_r + 1$ be the number of classes of the equivalence that adjacency
+generates. Then $r$ is a \emph{Betti degree} when $m_r > 0$, and a
+\emph{minimal} one when no other Betti degree $r'$ has $r - r' \in H$;
+choosing one decomposition $\gamma_r$ of each, the \emph{minimal
+relations} are the vectors $\gamma - \gamma_r \in \mathbb Z^B$, for the
+other decompositions $\gamma$ of the minimal Betti degrees $r$. A
+submonoid $H$ is a \emph{free extension} of a submonoid $H'$ by
+$b_1, \dots, b_m \in H \setminus H'$ and $\beta \in \mathbb N^m$ when
+$r := \sum_i \beta_i b_i$ lies in $H'$ and each element of $H$ is
+$v' + \sum_i \nu_i b_i$ for exactly one $v' \in H'$ and one
+$\nu \in \mathbb N^m$ with $\nu \not\ge \beta$. Let $I_H$ be the kernel of
+the homomorphism $\field[x_b : b \in B] \to \field[X_x : x \in V]$ of
+polynomial rings that sends $x_b$ to $X^b$; then $H$ is a \emph{telescopic
+complete intersection} when $I_H$ is generated by binomials
+$x^{\beta_j} - x^{\alpha_j}$, $j = 1, \dots, c$, with
+$\alpha_j, \beta_j \in \mathbb N^B$, such that the supports of
+$\beta_1, \dots, \beta_c$ are pairwise disjoint and that of $\alpha_j$
+meets none of those of $\beta_j, \dots, \beta_c$.
+
+\begin{theorem}[Agreement]\label{thm:contraction-agreement}
+Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
+\begin{enumerate}
+\item If $H$ is a free extension of $H'$, and the two weightings agree at
+  every annotation for $H'$, they agree at every annotation for $H$. So
+  they agree at every annotation when $H$ is a telescopic complete
+  intersection.
+\item If $F$ is a \emph{face} of $H$, a submonoid that contains $u$ and
+  $v$ whenever $u, v \in H$ and $u + v \in F$, and the columns of $\rho$
+  lie in $F$, then $\operatorname{Fact}(F, \rho) =
+  \operatorname{Fact}(H, \rho)$.
+\item If the minimal relations of $H$ are linearly dependent, the two
+  weightings do not agree at some annotation with one atom.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The minimal relations lie in the lattice
+$\{\gamma \in \mathbb Z^B : \sum_b \gamma(b) \, b = 0\}$ of the relations
+between the elements of $B$, whose rank is $\lvert B\rvert$ minus the rank
+of $H$; so, by~(3), when the weightings agree at every annotation there
+are at most that many minimal relations. The solutions of
+$x + y \eqd u + v$ form a free extension of the free monoid on $c_{xv}$
+and $c_{yu}$ by $c_{xu}$ and $c_{yv}$, with $\beta = (1, 1)$, as each
+solution is $a c_{xv} + b c_{yu} + \nu_1 c_{xu} + \nu_2 c_{yv}$ for exactly
+one $(a, b, \nu_1, \nu_2)$ with $\nu_1 \nu_2 = 0$: the weightings agree
+there at every annotation. They do not for $x + y \eqd u + u + v$: the
+three columns of $g^*$ in Proposition~\ref{prop:contraction-order-only}
+are minimal Betti degrees, each with two decompositions into the five
+elements of $B$, and the minimal relation of the third is the difference
+of those of the first two, in a lattice of rank $2$. For
+$x + y \eqd w + \dots + w$, with $n \ge 3$ copies of $w$, $B$ consists of
+the $(i, n - i, 1)$, $0 \le i \le n$, and the solutions with $w = 2$ carry
+$\binom n2$ minimal relations, in a lattice of rank $n - 1$: they are
+dependent, and the weightings do not agree. By~(2), neither do they for
+the two pairs $x + y \eqd u + u$ and $u + v \eqd w + w$, whose solutions
+with $v = 0$ form a face, on which $u = 2w$ and $x + y = 4w$, as for
+$n = 4$: for instance not at $(x, y, u, v, w) = (15, 9, 12, 0, 6)$, with
+one atom. For which monoids the two weightings agree, beyond the
+telescopic complete intersections, is open; in particular, whether they
+agree for every normal complete intersection, where $H$ is \emph{normal}
+when an element of the group that it generates lies in $H$ as soon as a
+positive multiple of it does, as every $H_S$ is, and a \emph{complete
+intersection} when $I_H$ is generated by $\lvert B\rvert$ minus the rank
+of $H$ binomials.
+
 Can lists keep (C4) after all, by weighting more unifiers than the minimal
 ones, and modulo which theories? An \emph{equational theory} $E$ over a
 ranked signature is a set of equations between ranked terms, its

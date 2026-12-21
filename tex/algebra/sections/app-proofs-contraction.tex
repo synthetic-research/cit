@@ -539,6 +539,427 @@ $\cp_{B,R}$, exponentials and logarithms, which gives the last display of
 the proposition.
 \end{proof}
 
+The results on factorisation contraction, from
+Definition~\ref{def:contraction-factorisations} on, write an object as
+$g = (Z_g, C_g, L_g)$, and $g \ge h$ when there is a morphism $h \to g$.
+An isomorphism of objects is a permutation of the new variables, by the
+count of mass after the definition, which applies to a morphism and its
+inverse; so a class $[g]$ is a finite multiset of pairs $(v, \ell)$ of a
+column $v$ and its row $\ell$, and $\lvert\Aut g\rvert = \prod m_{v,
+\ell}!$ over the multiplicities $m_{v, \ell}$ of these pairs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-factorisations} (Factorisation contraction is staged)]
+A variant renames the variables of the pairs, and with them the rows of
+the matrices $C_g$, and it renames the residuals alike, so the
+contraction is defined on configurations. (C1) and (C2) hold, as positions
+and their types are carried along; and (C3) holds, as the pairs of $N$,
+their variables and their annotation are the same in a product with an
+annotated list whose variables are apart, which then multiplies the
+residuals. When $N = \emptyset$ the only object is the empty one, of
+weight $1$, so that $\ctr{(K, \rho)}{\emptyset} = [(K, \rho)]$.
+
+Let $N_1$ and $N_2$ be disjoint matchings of $K$, with the variables $V_1$
+and $V_2$; let $\mathcal F_1$ and $\mathcal F_{12}$ be the categories of
+$N_1$ and of $N_1 \cup N_2$, with $\rho$ restricted to $V_1$ and to
+$V_1 \cup V_2$, and $w_1$ and $w_{12}$ their weightings. Let
+$f = (Z_1, C_1, L_1)$ be an object of $\mathcal F_1$. Contracting $N_1$
+through $f$ turns the pairs of $N_2$ into the pairs $N_2\theta_f$, whose
+variables form the set $V^f$ of those of $V_2 \setminus V_1$ and the
+$z \in Z_1$ with $C_1(x, z) > 0$ for some $x \in V_1 \cap V_2$, annotated
+by $\rho^f$, which is $\rho$ on $V_2 \setminus V_1$ and $L_1$ on
+$Z_1 \cap V^f$. Let $\mathcal F^f$ be the category of $N_2\theta_f$ at
+$\rho^f$, and $w^f$ its weighting. Let $\Theta_f$ be the matrix with the
+rows $V_1 \cup V_2$ and the columns $Z_1 \cup (V_2 \setminus V_1)$ that is
+$C_1$ on the rows $V_1$ and the identity on the rows $V_2 \setminus V_1$.
+As a variable $z$ occurs $\sum_x s(x) \, \Theta_f(x, z)$ times in
+$s\theta_f$, a vector $c$ on $V^f$, extended by $0$, solves the pairs
+$N_2\theta_f$ exactly when $\Theta_f c$ solves those of $N_2$.
+
+\emph{Composites.} For an object $g = (Z_2, C_2, L_2)$ of $\mathcal F^f$,
+let $W := Z_2 \sqcup (Z_1 \setminus V^f)$, let $\Theta_g$ be the matrix
+with the rows $Z_1 \cup (V_2 \setminus V_1)$ and the columns $W$ that is
+$C_2$ on the rows $V^f$ and the identity on the rows $Z_1 \setminus V^f$,
+and let $\rho^g$ be $L_2$ on $Z_2$ and $L_1$ on $Z_1 \setminus V^f$. The
+\emph{composite} is $f;g := (W, \Theta_f\Theta_g, \rho^g)$. Its matrix
+sends each $x$ to $x\theta_f\theta_g$, so contracting $N_1$ through $f$
+and then $N_2\theta_f$ through $g$ gives the residual of $f;g$, with its
+annotation. It is an object of $\mathcal F_{12}$. Its rows are nonzero.
+$\Theta_g\rho^g$ is $L_1$ on $Z_1$, as $C_2L_2 = \rho^f$, and $\rho$ on
+$V_2 \setminus V_1$, so $\Theta_f\Theta_g\rho^g = \rho$ on $V_1 \cup V_2$.
+Its columns are nonzero, as neither $\Theta_f$ nor $\Theta_g$ has a zero
+column; they solve $N_1$, as their parts on $V_1$ are combinations of the
+columns of $C_1$, and $N_2$, by the remark above for the columns in $Z_2$,
+while a column in $Z_1 \setminus V^f$ vanishes on $V_2$. So both sides of
+(C4) are combinations of the residuals of the objects $k$ of
+$\mathcal F_{12}$, and it suffices that
+\begin{leftdisplay}
+\Phi(k) := \sum_{f;g \cong k} w_1(f) \, w^f(g),
+\end{leftdisplay}
+over the classes $[f]$ of $\mathcal F_1$ and $[g]$ of $\mathcal F^f$, is
+$w_{12}(k)$; then the same holds with $N_1$ and $N_2$ exchanged. Isomorphic
+objects $f$ give isomorphic categories $\mathcal F^f$, and composites
+that correspond. By uniqueness of the weighting, it suffices that
+$\sum_{[k]} \Phi(k) \, n(h, k) = 1$ for every object $h$ of
+$\mathcal F_{12}$.
+
+\emph{Projection and quotients.} Let $h = (Z, C, L)$ be an object of
+$\mathcal F_{12}$, and $Z^1$ the set of the $z \in Z$ whose columns do not
+vanish on $V_1$. Then $\pi_1 h := (Z^1, C, L)$, with $C$ restricted to
+the rows $V_1$ and $L$ to the rows $Z^1$, is an object of $\mathcal F_1$.
+For a morphism $\tau_1 \colon \pi_1 h \to f$, extended by zero columns to
+$Z$, let $\sigma$ be the matrix with the rows $V^f$ and the columns $Z$
+that is $\tau_1$ on the rows $Z_1 \cap V^f$ and $C$ on the rows
+$V_2 \setminus V_1$, and let $h/\tau_1 := (Z', \sigma, L)$, restricted to
+the set $Z'$ of the columns where $\sigma$ does not vanish. It is an
+object of $\mathcal F^f$. First, $\sigma L = \rho^f$, as
+$\tau_1 L = L_1$. Next, $\Theta_f\sigma = C$ on the rows $V_2$, with
+$\sigma$ extended by zero rows: on a row $x \in V_1 \cap V_2$, the
+entries $C_1(x, z)$ vanish for $z \notin V^f$, so that
+$(\Theta_f\sigma)(x, \cdot) = (C_1\tau_1)(x, \cdot) = C(x, \cdot)$. So the
+columns of $\sigma$ solve $N_2\theta_f$.
+
+\emph{Morphisms into a composite.} The morphisms $\tau \colon h \to f;g$
+correspond bijectively to the pairs of a morphism
+$\tau_1 \colon \pi_1 h \to f$ and a morphism $\tau_2 \colon h/\tau_1 \to
+g$. Given $\tau$, let $\tau_1$ be $\Theta_g\tau$ on the rows $Z_1$, and
+$\tau_2$ be $\tau$ on the rows $Z_2$. Then $C_1\tau_1 =
+\Theta_f\Theta_g\tau = C$ on the rows $V_1$, and $\tau_1 L =
+\Theta_g\rho^g = L_1$; $\tau_1$ vanishes on the columns outside $Z^1$,
+where $C_1\tau_1 = 0$, as $C_1$ has no zero column; and its rows are
+nonzero, as those of $L_1$ are. So $\tau_1 \colon \pi_1 h \to f$. Next,
+$C_2\tau_2 = \sigma$: on the rows $Z_1 \cap V^f$ both are $\Theta_g\tau =
+\tau_1$, and on the rows $V_2 \setminus V_1$ both are
+$\Theta_f\Theta_g\tau = C$. Also $\tau_2 L = L_2$, and $\tau_2$ vanishes
+outside $Z'$, as $C_2$ has no zero column; so $\tau_2 \colon h/\tau_1
+\to g$. Conversely, given $\tau_1$ and $\tau_2$, let $\tau$ be $\tau_2$ on
+the rows $Z_2$ and $\tau_1$ on the rows $Z_1 \setminus V^f$. Then
+$\Theta_g\tau = \tau_1$ on $Z_1$, as $C_2\tau_2 = \sigma = \tau_1$ on
+$Z_1 \cap V^f$, so that $\Theta_f\Theta_g\tau$ is $C_1\tau_1 = C$ on
+$V_1$ and $C_2\tau_2 = \sigma = C$ on $V_2 \setminus V_1$; and
+$\tau L = \rho^g$. The two constructions are inverse to each other.
+
+\emph{Conclusion.} Hence $n(h, f;g) = \sum_{\tau_1} n(h/\tau_1, g)$, over
+the morphisms $\tau_1 \colon \pi_1 h \to f$, and
+\begin{leftdisplay}
+\sum_{[k]} \Phi(k) \, n(h, k)
+  &= \sum_{[f]} w_1(f) \sum_{\tau_1} \sum_{[g]} w^f(g) \,
+    n(h/\tau_1, g)\\
+  &= \sum_{[f]} w_1(f) \, n(\pi_1 h, f) = 1,
+\end{leftdisplay}
+by the equations of the weightings $w^f$, at $h/\tau_1$, and $w_1$, at
+$\pi_1 h$.
+
+With a unit, a variable with the annotation $0$ has a zero row in every
+matrix $C_g$, and $\theta_g$ sends it to $\sy o$. The categories,
+composites, projections and quotients are as before, and the proof uses
+that the columns of the matrices $C_g$ and the rows of the matrices $L_g$
+are nonzero, never that annotations are.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-factorisation-weights} (Weights)]
+Order $H$ by $u \le v$ when $v - u \in H$; each element has finitely many
+elements below it. A product of monomials $X^{u_1} \cdots X^{u_k}$ with
+$u_i \in H \setminus \{0\}$ is $X^v$ only if $v \in H$ and each
+$u_i \le v$; so the coefficient of $X^v$ in
+$\prod_u (1 - X^u)^{-e_u}$ is $0$ when $v \notin H$, and is $e_v$ plus a
+polynomial in the $e_u$ with $u < v$ when $v \in H \setminus \{0\}$.
+Setting it to $1$ determines the $e_v$ one after the other, which gives
+existence and uniqueness; at $b \in B$ no such product has $k \ge 2$, so
+$e_b = 1$. Let $w_e(g)$ be the right-hand side of the statement.
+
+\emph{The weights add up to $1$.} In variables $Y_{x, a}$, for $x \in V$
+and $a \in A$, let $Y^\rho := \prod_{x, a} Y_{x, a}^{\rho(x, a)}$ and
+$Y_a^v := \prod_x Y_{x, a}^{v(x)}$, so that the column $v$ with the row
+$\ell$ contributes $Y^{v\ell} = \prod_a (Y_a^v)^{\ell(a)}$. As
+$(1 + T)^e = \sum_k \binom ek T^k$ for every integer $e$, and
+$\binom ek \bigl(\sum_\ell T_\ell\bigr)^k = \sum (e)_k \prod_\ell
+T_\ell^{m_\ell}/m_\ell!$ over the multiplicities $m_\ell$ with
+$\sum_\ell m_\ell = k$,
+\begin{leftdisplay}
+\sum_{[g]} w_e(g) \, Y^{C_gL_g}
+  = \prod_v \Bigl(1 + \sum_{\ell \ne 0} Y^{v\ell}\Bigr)^{e_v}
+  = \prod_v \prod_{a \in A} (1 - Y_a^v)^{-e_v}
+  = \prod_{a \in A} \sum_{r \in H} Y_a^r,
+\end{leftdisplay}
+summed over the classes of all the categories $\operatorname{Fact}(H,
+\rho)$, $\rho \in \mathbb N^{V \times A}$: the second equality is
+$1 + \sum_{\ell \ne 0} Y^{v\ell} = \prod_a \sum_{n \ge 0} (Y_a^v)^n$, and
+the third is the definition of the $e_v$, in the variables $Y_{\cdot,
+a}$. The coefficient of $Y^\rho$ on the right is $1$ when the columns of
+$\rho$ lie in $H$; so the weights $w_e$ of the classes of each
+$\operatorname{Fact}(H, \rho)$ add up to $1$.
+
+\emph{The equations.} Let $h$ be an object of $\operatorname{Fact}(H,
+\rho)$. A morphism $\tau \colon h \to g$ makes $(Z_g, C_g, \tau)$ an
+object of $\operatorname{Fact}(H, C_h)$, with the atoms $Z_h$: its rows
+are nonzero, as those of $L_g = \tau L_h$ are, and $C_g\tau = C_h$.
+Conversely, an object $(Y, C, T)$ of $\operatorname{Fact}(H, C_h)$ gives
+the object $(Y, C, TL_h)$ of $\operatorname{Fact}(H, \rho)$ and the
+morphism $T$ to it. Two pairs $(g, \tau)$ and $(g', \tau')$ are
+isomorphic, through an isomorphism $\phi \colon g \to g'$ with
+$\phi\tau = \tau'$, exactly when the corresponding objects of
+$\operatorname{Fact}(H, C_h)$ are, and the automorphisms of $(g, \tau)$
+are those of the corresponding object, which has the columns of $g$. The
+group $\Aut g$ acts on the morphisms $h \to g$, with these classes as its
+orbits; so, by orbit and stabiliser,
+\begin{leftdisplay}
+\sum_{[g]} w_e(g) \, n(h, g)
+  = \sum_{[g]} \sum_{[(g, \tau)]} \frac{\lvert\Aut g\rvert}
+    {\lvert\Aut(g, \tau)\rvert} \,
+    \frac{\prod_v (e_v)_{k_v(g)}}{\lvert\Aut g\rvert}
+  = \sum_{[g']} w_e(g') = 1,
+\end{leftdisplay}
+over the classes $[g']$ of $\operatorname{Fact}(H, C_h)$. So $w_e$ is the
+weighting.
+
+For $x + y \eqd u + v$, a solution $c$ is
+$a c_{xv} + b c_{yu} + \nu_1 c_{xu} + \nu_2 c_{yv}$ with $\nu_1\nu_2 = 0$
+exactly for
+\begin{leftdisplay}
+(a, b, \nu_1, \nu_2) = \begin{cases}
+  (c(v), c(y), c(x) - c(v), 0) & \text{if } c(x) \ge c(v),\\
+  (c(x), c(u), 0, c(v) - c(x)) & \text{if } c(x) \le c(v).
+  \end{cases}
+\end{leftdisplay}
+As the terms with $\nu_1, \nu_2 \ge 1$ are those of
+$X^{c_{xu} + c_{yv}} \prod_{b \in B} (1 - X^b)^{-1}$,
+\begin{leftdisplay}
+\sum_{r \in H} X^r = \bigl(1 - X^{(1, 1, 1, 1)}\bigr) \prod_{b \in B}
+  (1 - X^b)^{-1},
+\end{leftdisplay}
+and the Euler exponents are those stated.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-order-only} (The order alone)]
+Write vectors on $(x, y, u, v)$, so that $H$ is the set of the $c$ with
+$c(x) + c(y) = 2c(u) + c(v)$. As $H$ contains the difference of two of
+its elements whenever it is in $\mathbb N^4$, its Hilbert basis is the set
+of its minimal nonzero elements: $p := 1001$ and $q := 0101$, with
+$c(u) = 0$, and $2010$, $1110$ and $0210$, with $c(v) = 0$; from an
+element with $c(u)$ and $c(v)$ positive, $p$ or $q$ can be taken away.
+The columns $A := 1211$, $A' := 2111$ and $D := 2220$ of $g^*$ have no
+nonzero elements of $H$ below them other than themselves and elements of
+$B$, and each has exactly two decompositions:
+\begin{leftdisplay}
+A &= p + 0210 = q + 1110, \qquad A' = p + 1110 = q + 2010,\\
+D &= 2010 + 0210 = 1110 + 1110.
+\end{leftdisplay}
+So the coefficient of $X^A$ in $\prod_{b \in B} (1 - X^b)^{-1}$ is $2$,
+$e_A = 1 - 2 = -1$, and likewise $e_{A'} = e_D = -1$; by
+Proposition~\ref{prop:contraction-factorisation-weights}, $w(g^*) =
+(-1)^3 = -1$. A morphism $g^* \to g$ writes each column of $g^*$ as a
+combination of the columns of $g$, and every column of $g$ occurs, so
+these lie among $A$, $A'$, $D$ and the elements of $B$; when $w(g) \ne 0$,
+each occurs at most once, as $(e_b)_2 = 0$ and as $A$, $A'$ and $D$
+occur once in $g^*$, with the row $1$. Such an object is given by a
+choice, for each column of $g^*$, to keep it or to split it by one of its
+two decompositions, the rows being the multiplicities, and its weight is
+$(-1)^\kappa$, where $\kappa$ is the number of kept columns. The $27$
+choices give $26$ objects: the only coincidence is
+\begin{leftdisplay}
+&(p + 0210) + (q + 2010) + (1110 + 1110)\\
+&\qquad = (q + 1110) + (p + 1110) + (2010 + 0210),
+\end{leftdisplay}
+which splits all three columns; on two columns or fewer, different
+decompositions have different sums. So
+$\sum_{g \ge g^*} w(g) = (-1 + 1 + 1)^3 - 1 = 0$. Let $h \ge g^*$ be
+another object. At most two columns of $g^*$ are kept in $h$, and a
+morphism from $h$ to an object $g$ of nonzero weight sends each other
+column of $h$, an element of $B$, to the column of $g$ equal to it, and
+each kept column to itself or to one of its decompositions, according as
+$g$ keeps or splits it; the rows of $g$ fix the sum of the decompositions
+chosen, and so the decompositions. So $n(h, g) \le 1$, and
+$\sum_{g \ge h} w(g) = \sum_g w(g) \, n(h, g) = 1$. Hence $w^{\le} = w$
+strictly above $g^*$, and $w^{\le}(g^*) = 1 - (0 - w(g^*)) = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-agreement} (Agreement)]
+Write $e^H$ for the Euler exponents of $H$. The weightings agree at
+$\rho$ exactly when $\sum_{g \ge h} w(g) = 1$ for every object $h$ of
+$\operatorname{Fact}(H, \rho)$, as these equations determine $w^{\le}$.
+
+(1) Let $H$ be a free extension of $H'$ by $b_1, \dots, b_m$ and $\beta$,
+with $r := \sum_i \beta_i b_i$, and write $\nu \cdot b := \sum_i \nu_i b_i$
+for $\nu \in \mathbb N^m$. As $0 \in H$, $\beta \ne 0$, and as
+$b_i \notin H'$, $\beta$ is no unit vector; so $b_i = 0 + b_i$ is a normal
+form, and the $b_i$ are distinct.
+
+\emph{(a) Other expressions.} If $v = v' + \nu \cdot b$ is the normal form
+of $v \in H$, then every $v = u' + \mu \cdot b$ with $u' \in H'$ and
+$\mu \in \mathbb N^m$ has $\mu = \nu + j\beta$ and $v' = u' + jr$ for some
+$j \in \mathbb N$: take $\beta$ away from $\mu$, and add $r$ to $u'$, as
+long as $\mu \ge \beta$, and use uniqueness.
+
+\emph{(b) Exponents.} The normal forms give
+$\sum_{v \in H} X^v = \sum_{v' \in H'} X^{v'} \, (1 - X^r) \prod_i
+(1 - X^{b_i})^{-1}$, as the monomials $X^{\nu \cdot b}$ with
+$\nu \ge \beta$ are those of $X^r \prod_i (1 - X^{b_i})^{-1}$. By
+uniqueness of the exponents, $e^H$ is $e^{H'}$, extended by $0$, plus $1$
+at each $b_i$ and minus $1$ at $r$.
+
+\emph{(c) Weights.} So an object $g$ of $\operatorname{Fact}(H, \rho)$ of
+nonzero weight has each $b_i$ as a column at most once and its other
+columns in $H'$. Write $\lambda_i$ for the row of its column $b_i$, or
+$0$, and $g''$ for the object made of its columns in $H'$; then
+$w^H(g) = \prod_{v \in H'} (e^{H'}_v - \delta_{v, r})_{k_v(g'')} /
+\lvert\Aut g''\rvert$. As $(1 + T)^{e - 1} = (1 + T)^e \sum_{K \ge 0}
+(-1)^K T^K$, with $T = \sum_\ell T_\ell$ over the rows $\ell$ as in the
+proof of Proposition~\ref{prop:contraction-factorisation-weights}, and as
+$T^K$ is the sum over the sequences of $K$ rows,
+\begin{leftdisplay}
+w^H(g) = \sum_\sigma (-1)^{\lvert\sigma\rvert} \, w^{H'}(g'' - \sigma),
+\end{leftdisplay}
+over the sequences $\sigma = (\sigma_1, \dots, \sigma_K)$ of rows such
+that, for each row $\ell$, $g''$ has at least as many columns $r$ with the
+row $\ell$ as $\sigma$ has terms equal to $\ell$, where $g'' - \sigma$
+takes away one such column for each term of $\sigma$.
+
+\emph{(d) The order.} Let $h = (Z, C, L)$ be an object of
+$\operatorname{Fact}(H, \rho)$, with the columns
+$c_z = c'_z + \nu_z \cdot b$ in normal form and the rows $\ell_z$. For
+$j \in \mathbb N^Z$ with $c'_z - j_z r \in H'$ for every $z$, let $h'_j$
+be the object with the columns $c'_z - j_z r$ that are not zero and the
+rows $\ell_z$. By (a), a morphism from $h$ to an object $g$ as in (c)
+writes each $c_z$ as $(\nu_z + j_z\beta) \cdot b$, on the columns $b_i$,
+plus a combination of the columns of $g''$ equal to $c'_z - j_z r$, for
+some $j$; then $\lambda_i = \sum_z \nu_{z, i}\ell_z + \beta_i J$ with
+$J := \sum_z j_z\ell_z$, which fixes $J$, as $\beta \ne 0$, and the rest
+is a morphism $h'_j \to g''$. Conversely, such a $j$ and a morphism
+$h'_j \to g''$ give a morphism $h \to g$ when the rows $\lambda_i$ are
+these. So $g \ge h$ exactly when the rows $\lambda_i$ have this form for
+some $J \in \mathbb N^A$, and $g'' \ge h'_j$ for some $j$ with
+$\sum_z j_z\ell_z = J$.
+
+\emph{(e) The involution.} By (c) and (d), $\sum_{g \ge h} w^H(g)$ is the
+sum of $(-1)^K w^{H'}(g')$ over the triples $(J, g', \sigma)$ of
+$J \in \mathbb N^A$, a class $g'$ with columns in $H'$, and a sequence
+$\sigma$ of $K$ nonzero rows such that $g' + \sigma \ge h'_j$ for some
+$j$ with $\sum_z j_z\ell_z = J$, where $g' + \sigma$ adds to $g'$ new
+columns $r$ with the rows $\sigma_1, \dots, \sigma_K$. If $J \ne 0$, then
+$(0, g', (J, \sigma_1, \dots, \sigma_K))$ is such a triple: a morphism
+$h'_j \to g' + \sigma$ extends to a morphism $h'_0 \to g' + (J, \sigma)$
+that adds to each $c'_z - j_z r$ the first new column $j_z$ times, which
+has the row $J$. Conversely, a morphism $h'_0 \to g' + (\sigma_0,
+\sigma)$ gives the numbers $j_z$ of times that it uses the first new
+column, with $\sum_z j_z\ell_z = \sigma_0$, and a morphism
+$h'_j \to g' + \sigma$; so $(\sigma_0, g', \sigma)$ is a triple. These
+two maps are inverse to each other, between the triples with $J \ne 0$
+and those with $J = 0$ and $K \ge 1$, and they change the sign. There
+remain the triples $(0, g', \emptyset)$, where $J = 0$ forces $j = 0$, as
+the rows $\ell_z$ are nonzero; so $\sum_{g \ge h} w^H(g) =
+\sum_{g' \ge h'_0} w^{H'}(g') = 1$, by agreement for $H'$ at the
+annotation of $h'_0$, or as only the empty object, of weight $1$, lies
+above the empty one.
+
+\emph{Telescopic complete intersections.} Let $I_H$ be generated by
+$f_j := x^{\beta_j} - x^{\alpha_j}$, $j = 1, \dots, c$, as in the
+definition; let $B_j$ be the support of $\beta_j$,
+$B_0 := B \setminus (B_1 \cup \dots \cup B_c)$, and $H_j$ the submonoid
+generated by $B_0 \cup \dots \cup B_j$. Let $R_j := \field[x_b : b \in
+B_0 \cup \dots \cup B_j]/(f_1, \dots, f_j)$. As $f_1, \dots, f_{j-1}$ and
+$x^{\alpha_j}$ have no variable of $B_j$, $R_j$ is $R_{j-1}[x_b : b \in
+B_j]$ modulo $x^{\beta_j} - a$, with $a \in R_{j-1}$, which is a free
+$R_{j-1}$-module with the basis of the monomials $x^\nu$,
+$\nu \not\ge \beta_j$: they span it, by reduction, and a nonzero multiple
+$(x^{\beta_j} - a) q$ has, at $x^{\mu + \beta_j}$ for an exponent $\mu$ of
+$q$ that is maximal, the nonzero coefficient of $x^\mu$ in $q$. So
+$R_{j-1} \to R_j$ is injective, and so is $R_j \to R_c = \field[x_b : b
+\in B]/I_H \cong \field[H]$, whose image is spanned by the monomials
+$X^v$, $v \in H_j$; hence $R_j \cong \field[H_j]$, and $H_0$ is free on
+$B_0$, as $R_0$ is a polynomial ring. The basis of the elements $x^\nu$,
+$\nu \not\ge \beta_j$, times the monomials of $R_{j-1}$ maps to monomials;
+so each element of $H_j$ is $v' + \sum_{b \in B_j} \nu(b) \, b$ for exactly
+one $v' \in H_{j-1}$ and one $\nu \not\ge \beta_j$. As
+$\sum_b \beta_j(b) \, b = \sum_b \alpha_j(b) \, b \in H_{j-1}$, and as the
+elements of $B_j$, which are in the Hilbert basis, are not in $H_{j-1}$,
+$H_j$ is a free extension of $H_{j-1}$. A free monoid agrees at every
+annotation: a column has a single decomposition into the basis, so above
+each object exactly one object has a nonzero weight, the one with the
+basis elements used as columns, and its weight is $1$. By induction, so
+does $H = H_c$.
+
+(2) If $CL = \rho$ and the rows of $L$ are nonzero, each column of $C$ is
+a summand of a column of $\rho$, hence lies in $F$ when the columns of
+$\rho$ do. So $\operatorname{Fact}(F, \rho)$ and $\operatorname{Fact}(H,
+\rho)$ have the same objects and the same morphisms.
+
+(3) For $r \in H$, let $F_r \subseteq \mathbb N^B$ be the set of its
+decompositions, and $D(r)$ the set of its decompositions into nonzero
+elements of $H$, multisets $\gamma \in \mathbb N^{H \setminus \{0\}}$.
+
+\emph{(a) Decompositions.} If $\lvert F_r\rvert \ge 2$, a Betti degree lies
+at or below $r$: if adjacency does not connect $F_r$, $r$ is one;
+otherwise two decompositions share some $b$, and give two decompositions
+of $r - b$, below which, by induction, a Betti degree lies. At a minimal
+Betti degree $r$ no two decompositions are adjacent, as $r - b$ would have
+two; so $\lvert F_r\rvert = m_r + 1$.
+
+\emph{(b) Exponents.} The coefficient of $X^d$ in $\prod_{b \in B}
+(1 - X^b)^{-1}$ is $\lvert F_d\rvert$. By induction along the order, the
+exponent $e_d$ is $1$ if $d \in B$ and $0$ otherwise when no Betti degree
+lies at or below $d$: the elements below $d$ have the same property, so
+the coefficient of $X^d$ is $1 = \lvert F_d\rvert - \delta + e_d$, with
+$\delta = 1$ if $d \in B$ and $\delta = 0$ otherwise, and
+$\lvert F_d\rvert = 1$ by (a). At a minimal Betti degree $r$, likewise,
+$1 = \lvert F_r\rvert + e_r$, so $e_r = -m_r$.
+
+\emph{(c) One atom.} With one atom, rows are positive integers. For an
+object $g$, let $N(g) \in \mathbb N^{H \setminus \{0\}}$ add up, for each
+$v$, the rows of the columns of $g$ equal to $v$. If $h$ has the columns
+$c_z$, all with the row $1$, then $g \ge h$ exactly when $N(g) =
+\sum_z \gamma_z$ for some $\gamma_z \in D(c_z)$: a morphism gives them,
+and conversely, for each $v$, the rows of the columns $v$ of $g$ and the
+numbers $\gamma_z(v)$ have the same total, so a matrix of natural numbers
+with these row and column sums exists. By
+Proposition~\ref{prop:contraction-factorisation-weights}, the weights of
+the objects $g$ with $N(g) = N$ add up to
+\begin{leftdisplay}
+\varepsilon(N) := \prod_v [t^{N_v}] \, (1 - t)^{-e_v},
+\end{leftdisplay}
+as their rows at the columns $v$ form a partition of $N_v$, and
+\begin{leftdisplay}
+\sum_\lambda \frac{(e)_{k(\lambda)}}{\prod_i m_i(\lambda)!} \,
+  t^{\lvert\lambda\rvert} = \sum_k \binom ek \Bigl(\frac{t}{1 - t}\Bigr)^k
+  = (1 - t)^{-e},
+\end{leftdisplay}
+over the partitions $\lambda$ with $k(\lambda)$ parts, $m_i(\lambda)$ of
+them equal to $i$. So $\sum_{g \ge h} w(g)$ is the sum of $\varepsilon(N)$
+over the set of the sums $\sum_z \gamma_z$.
+
+\emph{(d) Minimal Betti degrees.} Let the columns of $h$ be minimal Betti
+degrees, $k_r$ of them equal to $r$, with the row $1$. Below such an $r$,
+the exponents are $1$ on $B$, $0$ elsewhere and $-m_r$ at $r$, by (b); so
+$\varepsilon(N) \ne 0$ only if each $\gamma_z$ is $c_z$ itself, kept, or
+lies in $F_{c_z}$. Then $N$ records the number $K_r$ of kept columns
+equal to each $r$, and its part on $B$ is the image of a choice of
+$k_r - K_r$ elements of $F_r$, with repetitions, for each $r$, under the
+map $\pi_{k - K}$ that adds them up, where $\pi_j$ is defined on the
+$\prod_r \binom{m_r + j_r}{j_r}$ choices of $j_r$ elements of each $F_r$;
+and $\varepsilon(N) = \prod_r (-1)^{K_r} \binom{m_r}{K_r}$. So
+\begin{leftdisplay}
+\sum_{g \ge h} w(g) = \sum_{K \le k} \prod_r (-1)^{K_r}
+  \binom{m_r}{K_r} \, \lvert\operatorname{im} \pi_{k - K}\rvert.
+\end{leftdisplay}
+If $\pi_j$ is injective, $\lvert\operatorname{im} \pi_j\rvert = \prod_r
+\binom{m_r + j_r}{j_r}$, and $\sum_t (-1)^t \binom mt \binom{m + k - t}{k
+- t} = [x^k] \, (1 - x)^m (1 - x)^{-m-1} = 1$. So, if $\pi_k$ is not
+injective but $\pi_j$ is for every $j \le k$ other than $k$, the sum is
+$1 - (\lvert\operatorname{dom} \pi_k\rvert -
+\lvert\operatorname{im} \pi_k\rvert) < 1$.
+
+\emph{(e) Dependence.} A linear dependence between the minimal relations,
+$\sum c_{r, \gamma} (\gamma - \gamma_r) = 0$ with integers
+$c_{r, \gamma}$ not all zero, gives two different choices with the same
+sum: on one side each $\gamma$ with $c_{r, \gamma} > 0$, $c_{r, \gamma}$
+times, and $\gamma_r$, $\lvert c_{r, \gamma}\rvert$ times for each
+$\gamma$ with $c_{r, \gamma} < 0$; on the other side the same with the
+signs exchanged. Both choose $j_r := \sum_\gamma \lvert c_{r, \gamma}\rvert$
+elements of $F_r$ for each $r$, and they differ, as a $\gamma$ with
+$c_{r, \gamma} \ne 0$ occurs on one side only. So some $\pi_j$ is not
+injective; for a minimal such $j$ and $k := j$, (d) shows that the
+weightings do not agree at the annotation $\sum_r j_r r$, with one atom.
+\end{proof}
+
 The results on substitution rules, from
 Definition~\ref{def:contraction-substitution} on, rest on four lemmas.
 Throughout, $E$ is an equational theory over a ranked signature, and

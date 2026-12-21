@@ -487,3 +487,18 @@ label = "prop:contraction-denominators"
 
 [ALG-209]
 label = "rem:contraction-other-theories"
+
+[ALG-210]
+label = "def:contraction-factorisations"
+
+[ALG-211]
+label = "thm:contraction-factorisations"
+
+[ALG-212]
+label = "prop:contraction-factorisation-weights"
+
+[ALG-213]
+label = "prop:contraction-order-only"
+
+[ALG-214]
+label = "thm:contraction-agreement"
