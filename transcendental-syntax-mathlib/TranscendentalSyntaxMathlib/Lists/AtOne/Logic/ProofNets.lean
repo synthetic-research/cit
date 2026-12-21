@@ -440,8 +440,10 @@ theorem linkingSeries_pair_mem_points {I : Interpretation Atom Sym}
 /-- **Proof nets are uniform** (Paper III at main 1bc4e5e9, Lemma 5.3 (LOG-048)), for tight types,
 at every focus, for the linkings given by proofs: the series of the linking of a proof of a
 formula is a uniform point of it for every class of interpretations by tight types; with the
-mix rule, if the focus accepts sums. Danos and Regnier's theorem, that these linkings are the
-proof nets, and Fleury and Retoré's, for mix nets, are cited by the paper and not formalised. -/
+mix rule, if the focus accepts sums. The soundness half of Danos and Regnier's theorem, that
+the linking of a proof without mix is a proof net, follows from this lemma in `UniformNets.lean`
+(`isProofNet_of_proofLinking`); the other half, sequentialization, and Fleury and Retoré's
+theorem, for mix nets, are cited by the paper and not formalised. -/
 theorem linkingSeries_mem_uniformPoints {mix : Bool} (hq : mix = true → AcceptsSums q)
     {C : Set (Interpretation Atom Sym)} (hC : C ⊆ tightInterpretations o) {F : Formula Sym}
     (hF : F.DistinctLeaves) {L : Finset (Sym × Sym)} (hL : ProofLinking atom s mix [F] L) :

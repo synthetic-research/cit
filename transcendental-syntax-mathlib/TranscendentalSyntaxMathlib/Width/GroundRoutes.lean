@@ -23,8 +23,9 @@ its instances, one step of a flow at each instance and each value passed on alon
 
 The closed routes are needed here only because the proof does not unroll a cycle: by
 Proposition 7.5(1) (RES-075, Paper IV at main 1bc4e5e9), whose proof lifts a matching into its
-tree covering, the matchings of the routes alone already decide `H_d`. This is the first step of
-the decision of `H_d` in `Width/HeightDecision.lean`.
+tree covering, the matchings of the routes alone already decide `H_d`. `Width/ClosingValues.lean`
+drops them, with no tree covering (`OneSymbol.satisfiesHeight_iff_routeValues`). This criterion is
+the first step of the decision of `H_d` in `Width/HeightDecision.lean`.
 
 Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_exists`, `leftArg`,
 `rightArg`, `leftArg_eq`, `rightArg_eq`, `neg_item`, `pos_item`, `readPath`, `read_equations`,

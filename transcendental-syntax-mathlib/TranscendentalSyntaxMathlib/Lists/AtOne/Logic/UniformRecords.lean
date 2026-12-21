@@ -46,7 +46,7 @@ Package declarations used: `Series.relabel`, `Configuration.relabel`, `Configura
 `countProgramme`, `countLabel`; `labelCount` (from `LabelledClasses`); `RecAccepts`, `shift`,
 `shift_free`, `shift_recordFree`, `noLiteralOn_recordSeries` (from `AtomTests`);
 `recordSeries`, `Configuration.recordFree_one` (from `Records`); `signedShape` (from
-`ShapeTests`); `countShape` (from `LeafFacts`); `Series.execution_eq_literalFree` (from
+`ShapeTests`); `markShape` (from `LeafFacts`); `Series.execution_eq_literalFree` (from
 `Scalars`). Core declarations used: `GroundSemantics.relabelClause`, `Interaction.IsTree`,
 `Interaction.resolvent`, `Execution.rep`, `Execution.rep_accepted`.
 -/
@@ -178,12 +178,12 @@ theorem leafGenerators_shape_neg_neg (hs : s a = .neg) (hσ : σ (atom a) = .neg
 namespace LeafKind
 
 /-- The shapes of a kind of leaf: `{[t]}` for `A_t` and `A^t`, the shapes `q_k` for `A_#` and
-`A^#`. -/
+`A^#`, and `q_k^d` for `A_#^d`. -/
 def shapes : LeafKind Sym → Set (List (Term Sym))
   | single t _ => {[t]}
-  | count c₀ c₁ => Set.range (countShape c₀ c₁)
+  | count t₀ t₁ => Set.range (markShape t₀ t₁)
   | polarSingle t => {[t]}
-  | polarCount c₀ c₁ _ => Set.range (countShape c₀ c₁)
+  | polarCount t₀ t₁ _ => Set.range (markShape t₀ t₁)
 
 /-- A kind of leaf is generated, rather than polar. -/
 def IsGenerated : LeafKind Sym → Prop

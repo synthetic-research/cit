@@ -26,9 +26,11 @@ series. `ProofNets.lean` gives the series of a linking and proves the lemma.
   across formulas.
 * **Proofs** (`ProofLinking`): the linkings given by the axioms of proofs of a sequent, with the
   rules axiom, par, tensor, exchange and, where allowed, mix; with distinct leaves they are
-  linkings of the leaves of the conclusion (`ProofLinking.isLinking`). Danos and Regnier's
-  theorem, that the proof nets are these linkings, and Fleury and Retoré's, for mix nets, are not
-  formalised here.
+  linkings of the leaves of the conclusion (`ProofLinking.isLinking`). The soundness half of
+  Danos and Regnier's theorem, that the linking of a proof without mix is a proof net, is proved
+  from the semantics in `UniformNets.lean` (`isProofNet_of_proofLinking`), which this module does
+  not import. The other half, sequentialization, that every proof net is the linking of a proof,
+  and Fleury and Retoré's theorem, for mix nets, are not formalised.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching`, `Switching.blocks` (from `Switchings`).
