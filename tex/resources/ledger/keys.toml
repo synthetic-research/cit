@@ -490,3 +490,15 @@ label = "frag:thm-halving-machines"
 
 [RES-232]
 label = "frag:lem-bounded-walks"
+
+[RES-233]
+label = "frag:thm-level-bound"
+
+[RES-234]
+label = "frag:cor-deciding-doubling"
+
+[RES-235]
+label = "frag:thm-no-negative-cycle"
+
+[RES-236]
+label = "frag:ex-level-nine"

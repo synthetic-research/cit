@@ -513,10 +513,15 @@ narrows.
   (Theorem~\ref{frag:thm-doubling}), and it stays PSPACE-complete when
   their flows are check-and-double flows, while there each fixed height
   $\Hd{r + c}$ is decided in nondeterministic logarithmic space
-  (Theorem~\ref{frag:thm-check-double-cost}). On all doubling machines,
-  (H) is decidable, as it implies $\UH$ there
-  (Theorem~\ref{frag:thm-halving-machines}), and PSPACE-hard; what does
-  deciding it cost when halving slots are allowed? Is deciding (H) still
+  (Theorem~\ref{frag:thm-check-double-cost}). With halving slots, deciding (H) is
+  still PSPACE-complete when the arrow graph has no cycle of negative weight
+  (Theorem~\ref{frag:thm-no-negative-cycle}); on all doubling machines it
+  is PSPACE-hard and decided by an elementary procedure
+  (Corollary~\ref{frag:cor-deciding-doubling}), as (H) implies $\UH$ there
+  and bounds the levels explicitly
+  (Theorems~\ref{frag:thm-halving-machines}
+  and~\ref{frag:thm-level-bound}). What does deciding it cost when the
+  arrow graph has a cycle of negative weight? Is deciding (H) still
   PSPACE-hard on sums of check-and-double flows with one check each that
   drop no slot?
 \item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
@@ -567,22 +572,30 @@ narrows.
   are shift-graded (the remark after
   Theorem~\ref{frag:thm-shift-graded}). Doubling machines, which act on how often the
   terms at their slots are doubled, satisfy $\UH$ under (H), with or
-  without halving slots: (H) bounds their levels, also when their arrow
-  graph has a cycle of negative weight, and it holds exactly when the
-  levels are bounded and no cycle of their level graph has an edge of
-  positive surplus
-  (Theorem~\ref{frag:thm-halving-machines}). Without halving slots, the
-  least uniform height is computed (Theorem~\ref{frag:thm-doubling}). With
-  halving slots, bounded levels do not give (H)
-  (Example~\ref{frag:ex-halving}), and the least uniform height is not $r +
-  L$ plus a constant (Proposition~\ref{frag:prop-halving}(3)). Under (H),
-  it is at most $r + L + g(r)$ for a computable function $g$ of the depth
-  alone, with $g(r) \ge 2^{r-1}$, as the machines of each depth are
-  finitely many (Section~\ref{frag:sec-doubling}). Is there an explicit
-  such $g$, and how fast must it grow? The height of
-  Theorem~\ref{frag:thm-halving-machines}, $r + (L + 1)(n \lvert V\rvert +
-  2)$, depends on the number $\lvert V\rvert$ of the vectors of levels, and
-  not on $r$ and $L$ alone. The flows left open have two nonlinear
+  without halving slots: (H) bounds their levels by $1 +
+  4^{n^{3(n+1)^n}}$, also when their arrow graph has a cycle of negative
+  weight, and it holds exactly when the levels are bounded and no cycle of
+  their level graph has an edge of positive surplus
+  (Theorems~\ref{frag:thm-halving-machines}
+  and~\ref{frag:thm-level-bound}). When their arrow graph has no cycle of
+  negative weight, (H) holds exactly when the levels are bounded, and they
+  are then at most $n^2 (n + 1)^n$, single exponential in $n$
+  (Theorem~\ref{frag:thm-no-negative-cycle}); with such cycles, only the
+  triply exponential bound of Theorem~\ref{frag:thm-level-bound} is known.
+  Without halving slots, the least uniform height is computed
+  (Theorem~\ref{frag:thm-doubling}), and at depth $2$ the largest level
+  under (H) lies between $9$ and $16$ (Example~\ref{frag:ex-level-nine});
+  what is it? Is $m + 1$, the largest level of the conveyor, the largest
+  level of the machines $f + S$ under (H), for $f$ a check-and-double flow
+  with one check that drops no slot, at every depth, as it is at depths $2$
+  and $3$ (Section~\ref{frag:sec-doubling})? With halving slots, bounded
+  levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
+  uniform height is not $r + L$ plus a constant
+  (Proposition~\ref{frag:prop-halving}(3)). Under (H), it is at most $r + L
+  + g(r)$ for an explicit function $g$ of the depth alone, which must have
+  $g(r) \ge 2^{r-1}$: the number $D_r - r$ of
+  Corollary~\ref{frag:cor-deciding-doubling} will do, and it is triply
+  exponential in $n$. How fast must $g$ grow? The flows left open have two nonlinear
   arguments, neither of whose sets of variables contains the other, and $f
   + S$ lies in none of the rows $13$ to $20$. Among them are flows in
   which every variable common to the two arguments has all its places, in

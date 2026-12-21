@@ -1,4 +1,4 @@
-"""Doubling machines: a level 7 at depth 2, and the level graph (Section 7).
+"""Doubling machines: levels 7 and 9 at depth 2, and the level graph (Section 7).
 
 A doubling machine of depth r has n = 2^r slots, numbered 0 to n - 1, and
 the swap S moves the slot s to s + n/2 modulo n. A machine flow is given by
@@ -26,10 +26,14 @@ The script
   height at most r + (L + 1)(n |V| + 2);
 - among the random machines that meet the criterion, counts those with a
   halving slot (none at depth 1, by Proposition "Halving slots"(1)) and
-  those whose arrow graph Delta(P) has a cycle of negative weight.
+  those whose arrow graph Delta(P) has a cycle of negative weight; and,
+  by Theorem "Doubling machines without negative cycles", checks that no
+  random machine whose arrow graph has no cycle of negative weight has
+  bounded levels and fails the criterion.
 
-Machines: the depth-2 witness A + B + C + S of Example "A level 7 at depth
-2" (its printed maps and word are followed step by step), the flow g of
+Machines: the depth-2 witnesses A + B + C + S of Example "A level 7 at
+depth 2" and f_0 + ... + f_4 + S of Example "A level 9 at depth 2" (their
+printed maps and words are followed step by step), the flow g of
 Example "Halving", the flow C_2 of Proposition "Halving slots"(3), and
 random machines with halving slots at depths 1 and 2 (fixed seeds).
 
@@ -489,6 +493,57 @@ def witness():
           'and every closed word of at most 4 letters unifies within the height of the theorem')
 
 
+def witness_nine():
+    """Example "A level 9 at depth 2"."""
+    f0 = ('f0', [('pair', 'y1', 'y0'), ('var', 'y0'), ('var', 'y3'), ('var', 'y4')],
+          [('dbl', 'w'), ('var', 'y3'), ('var', "w'"), ('dbl', 'y1')])
+    f1 = ('f1', [('var', 'y5'), ('var', 'y0'), ('var', 'y3'), ('pair', 'y1', 'y0')],
+          [('var', 'y3'), ('dbl', 'y1'), ('var', 'y5'), ('var', 'w')])
+    f2 = ('f2', [('pair', 'y3', 'y1'), ('var', 'y0'), ('var', 'y1'), ('var', 'y6')],
+          [('var', 'w'), ('dbl', 'y2'), ('dbl', 'y3'), ('dbl', "w'")])
+    f3 = ('f3', [('var', 'y4'), ('pair', 'y2', 'y3'), ('var', 'y7'), ('pair', 'y6', 'y3')],
+          [('dbl', 'w'), ('dbl', "w'"), ('dbl', 'y1'), ('dbl', 'y7')])
+    f4 = ('f4', [('pair', 'y4', 'y0'), ('var', 'y5'), ('pair', 'y6', 'y2'), ('var', 'y4')],
+          [('var', 'w'), ('dbl', 'y0'), ('var', "w'"), ('dbl', 'y3')])
+    P = Machine('f0 + f1 + f2 + f3 + f4 + S', 2, [f0, f1, f2, f3, f4])
+    for f in P.flows:
+        require(not f.halving, (f.name, 'a halving slot'))
+    require(not negative_cycle(P), 'f0 + ... + f4 + S: a cycle of negative weight')
+    printed = {
+        'f0': lambda k: (1, k[2], 0, g(k[0], k[1])),
+        'f1': lambda k: (k[2], g(k[3], k[1]), k[0], 0),
+        'f2': lambda k: (0, 1, g(k[0], k[2]), 1),
+        'f3': lambda k: (1, 1, 1, k[2] + 1),
+        'f4': lambda k: (0, g(k[0], k[3]), 0, 1),
+    }
+    for k in [(a, b, c, d) for a in range(6) for b in range(6) for c in range(6) for d in range(6)]:
+        for name, fmap in printed.items():
+            require(P.by_name[name].level_map(k) == fmap(k), (name, k, 'printed map differs'))
+    orbit = P.orbit(64)
+    require(orbit is not None, 'witness nine: levels above 64')
+    word = ['f3', 'f2', 'f3', 'S', 'f1', 'f0', 'S', 'f1', 'f0', 'f4', 'f1']
+    expected = [(1, 1, 1, 1), (0, 1, 2, 1), (1, 1, 1, 3), (1, 3, 1, 1), (1, 4, 1, 0),
+                (1, 1, 0, 5), (0, 5, 1, 1), (1, 6, 0, 0), (1, 0, 0, 7), (0, 8, 0, 1),
+                (0, 9, 0, 0)]
+    k = (0, 0, 0, 0)
+    for letter, e in zip(word, expected):
+        k = P.apply(letter, k)
+        require(k == e, (letter, k, e, 'trace differs'))
+    L = max(max(k) for k in orbit)
+    require(L == 9 and len(orbit) == 95, ('witness nine: largest level and vectors', L, len(orbit)))
+    bad, value = token_graph(P)
+    require(not bad and value == 9, ('witness nine: G(P)', bad, value))
+    verdict, data = theorem_h(P, 64, 4)
+    require(verdict == 'holds' and data[0] == 9, ('witness nine: level graph', verdict, data))
+    print('witness f0 + f1 + f2 + f3 + f4 + S: no halving slot, and no cycle of negative weight '
+          'in the arrow graph; the printed maps agree with Lemma "Levels" on [0, 5]^4; the word '
+          'f3 f2 f3 S f1 f0 S f1 f0 f4 f1 gives the eleven printed vectors; the vectors T_w(0) '
+          'are finitely many, %d with the zero vector, with largest level L = 9; G(P) has no '
+          'cycle through an edge of weight 1, and 1 plus its largest walk weight is 9; Pi(P) '
+          'agrees, and every closed word of at most 4 letters unifies within the height of the '
+          'theorem' % len(orbit))
+
+
 def controls():
     g_flow = ('g', [('pair', 'u', 'w'), ('var', 'y')], [('var', 'u'), ('var', 'y')])
     P = Machine('g + S', 1, [g_flow])
@@ -550,6 +605,8 @@ def random_tests(r, seed, count, cap, max_letters):
     halving = 0
     holds_halving = 0
     holds_negative = 0
+    in_n = 0
+    in_n_holds = 0
     for i in range(count):
         p = rng.choice([1, 2])
         flows = [random_flow(rng, 'f%d' % t, 2 ** r) for t in range(p)]
@@ -558,6 +615,12 @@ def random_tests(r, seed, count, cap, max_letters):
             halving += 1
         verdict, _ = theorem_h(P, cap, max_letters)
         tally[verdict] += 1
+        if not negative_cycle(P):
+            in_n += 1
+            require(verdict != 'fails', (P.name, 'no cycle of negative weight and bounded '
+                                         'levels, but the criterion fails'))
+            if verdict == 'holds':
+                in_n_holds += 1
         if verdict == 'holds' and any(f.halving for f in P.flows):
             require(r >= 2, (P.name, 'a halving slot at depth 1 under (H)'))
             holds_halving += 1
@@ -567,13 +630,16 @@ def random_tests(r, seed, count, cap, max_letters):
           '%d with a level above %d (skipped); %d fail, each with a cycle of Pi(P) whose word '
           'does not unify; %d satisfy the criterion, %d of them with a halving slot and %d with '
           'a cycle of negative weight in the arrow graph, and every closed word of at most %d '
-          'letters unifies within the height of the theorem'
+          'letters unifies within the height of the theorem; %d machines have no cycle of '
+          'negative weight in the arrow graph, and none of them fails: %d satisfy the criterion '
+          'and the others reach a level above %d'
           % (r, seed, count, halving, tally['unbounded'], cap, tally['fails'],
-             tally['holds'], holds_halving, holds_negative, max_letters))
+             tally['holds'], holds_halving, holds_negative, max_letters, in_n, in_n_holds, cap))
 
 
 def main():
     witness()
+    witness_nine()
     controls()
     random_tests(1, 61, 200, 12, 4)
     random_tests(2, 62, 600, 12, 4)

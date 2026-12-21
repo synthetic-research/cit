@@ -3148,8 +3148,8 @@
    "title": "Decidable fragments",
    "label": "thm:fragments",
    "file": "sections/s7-fragments.tex",
-   "line": 799,
-   "end_line": 808,
+   "line": 806,
+   "end_line": 814,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3233,8 +3233,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3771,
-     "end_line": 3794
+     "line": 3902,
+     "end_line": 3929
     }
    ],
    "cites": [
@@ -3258,7 +3258,9 @@
     "frag:thm-slots",
     "frag:cor-check-double",
     "frag:thm-doubling",
-    "frag:thm-halving-machines"
+    "frag:thm-halving-machines",
+    "frag:cor-deciding-doubling",
+    "frag:thm-no-negative-cycle"
    ],
    "cites_sections": [
     "frag:sec-two-positions",
@@ -3270,9 +3272,9 @@
     "frag:thm-shift-graded",
     "frag:prop-ring-heights"
    ],
-   "fingerprint": "5ff7ca1a09f14106",
-   "proof_fingerprint": "049d66452fe55969",
-   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to\n$7$ and $9$ to $20$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
+   "fingerprint": "000c7b4ff8c3a5ae",
+   "proof_fingerprint": "57185927e5dcbfbf",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
   {
@@ -3283,8 +3285,8 @@
    "title": "Graded clauses",
    "label": "frag:prop-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 980,
-   "end_line": 994,
+   "line": 987,
+   "end_line": 1001,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3325,8 +3327,8 @@
    "title": "Deciding (H) on graded clauses",
    "label": "frag:thm-graded-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 1013,
-   "end_line": 1028,
+   "line": 1020,
+   "end_line": 1035,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3366,8 +3368,8 @@
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 1070,
-   "end_line": 1091,
+   "line": 1077,
+   "end_line": 1098,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3400,8 +3402,8 @@
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 1105,
-   "end_line": 1112,
+   "line": 1112,
+   "end_line": 1119,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3432,8 +3434,8 @@
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 1134,
-   "end_line": 1152,
+   "line": 1141,
+   "end_line": 1159,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3471,8 +3473,8 @@
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 1189,
-   "end_line": 1196,
+   "line": 1198,
+   "end_line": 1205,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3501,8 +3503,8 @@
    "title": "Route flows",
    "label": "frag:prop-route-flows",
    "file": "sections/s7-fragments.tex",
-   "line": 1272,
-   "end_line": 1295,
+   "line": 1281,
+   "end_line": 1304,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3550,8 +3552,8 @@
    "title": "Two clauses suffice",
    "label": "frag:thm-two-clauses",
    "file": "sections/s7-fragments.tex",
-   "line": 1373,
-   "end_line": 1383,
+   "line": 1382,
+   "end_line": 1392,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3585,8 +3587,8 @@
    "title": "One flow and the swap",
    "label": "frag:cor-swap",
    "file": "sections/s7-fragments.tex",
-   "line": 1400,
-   "end_line": 1409,
+   "line": 1409,
+   "end_line": 1418,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3621,8 +3623,8 @@
    "title": "Shared values",
    "label": "frag:lem-shared-values",
    "file": "sections/s7-fragments.tex",
-   "line": 1442,
-   "end_line": 1466,
+   "line": 1451,
+   "end_line": 1475,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3656,8 +3658,8 @@
    "title": "Disjoint flows",
    "label": "frag:prop-disjoint",
    "file": "sections/s7-fragments.tex",
-   "line": 1487,
-   "end_line": 1504,
+   "line": 1496,
+   "end_line": 1513,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3692,8 +3694,8 @@
    "title": "One orbit",
    "label": "frag:prop-one-orbit",
    "file": "sections/s7-fragments.tex",
-   "line": 1527,
-   "end_line": 1543,
+   "line": 1536,
+   "end_line": 1552,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3728,8 +3730,8 @@
    "title": "Shift-graded products",
    "label": "frag:lem-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1579,
-   "end_line": 1593,
+   "line": 1588,
+   "end_line": 1602,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3768,8 +3770,8 @@
    "title": "Shift-graded clauses",
    "label": "frag:thm-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1608,
-   "end_line": 1628,
+   "line": 1617,
+   "end_line": 1637,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3813,8 +3815,8 @@
    "title": "Chains",
    "label": "frag:ex-chains",
    "file": "sections/s7-fragments.tex",
-   "line": 1684,
-   "end_line": 1699,
+   "line": 1693,
+   "end_line": 1708,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3839,8 +3841,8 @@
    "title": "Ring heights of two clauses",
    "label": "frag:prop-ring-heights",
    "file": "sections/s7-fragments.tex",
-   "line": 1712,
-   "end_line": 1727,
+   "line": 1721,
+   "end_line": 1736,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3875,8 +3877,8 @@
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 1772,
-   "end_line": 1791,
+   "line": 1781,
+   "end_line": 1800,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3907,8 +3909,8 @@
    "title": "Slots",
    "label": "frag:thm-slots",
    "file": "sections/s7-fragments.tex",
-   "line": 1850,
-   "end_line": 1870,
+   "line": 1859,
+   "end_line": 1879,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -3943,8 +3945,8 @@
    "title": "Levels",
    "label": "frag:lem-levels",
    "file": "sections/s7-fragments.tex",
-   "line": 1932,
-   "end_line": 1939,
+   "line": 1941,
+   "end_line": 1948,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -3970,6 +3972,7 @@
     "frag:thm-doubling",
     "frag:ex-check-double-sums",
     "frag:ex-level-seven",
+    "frag:ex-level-nine",
     "frag:lem-gated-laps",
     "frag:thm-halving-machines",
     "frag:lem-stack-rounds"
@@ -3987,8 +3990,8 @@
    "title": "Doubling machines",
    "label": "frag:thm-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 1971,
-   "end_line": 1989,
+   "line": 1980,
+   "end_line": 1998,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4017,6 +4020,8 @@
     "frag:thm-check-double-cost",
     "frag:prop-conveyor",
     "frag:ex-level-seven",
+    "frag:ex-level-nine",
+    "frag:thm-no-negative-cycle",
     "frag:lem-stack-rounds"
    ],
    "fingerprint": "e4b1e484bc16a759",
@@ -4032,8 +4037,8 @@
    "title": "Check-and-double flows",
    "label": "frag:cor-check-double",
    "file": "sections/s7-fragments.tex",
-   "line": 2033,
-   "end_line": 2043,
+   "line": 2061,
+   "end_line": 2071,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4069,8 +4074,8 @@
    "title": "Pumping from $0$",
    "label": "frag:prop-pumping-zero",
    "file": "sections/s7-fragments.tex",
-   "line": 2074,
-   "end_line": 2078,
+   "line": 2102,
+   "end_line": 2106,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4102,8 +4107,8 @@
    "title": "Deciding (H) with checks",
    "label": "frag:thm-check-double-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 2099,
-   "end_line": 2110,
+   "line": 2127,
+   "end_line": 2138,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4135,8 +4140,8 @@
    "title": "The conveyor",
    "label": "frag:prop-conveyor",
    "file": "sections/s7-fragments.tex",
-   "line": 2149,
-   "end_line": 2154,
+   "line": 2177,
+   "end_line": 2182,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4167,8 +4172,8 @@
    "title": "Sums of check-and-double flows",
    "label": "frag:ex-check-double-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2171,
-   "end_line": 2203,
+   "line": 2218,
+   "end_line": 2250,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4203,8 +4208,8 @@
    "title": "A level $7$ at depth $2$",
    "label": "frag:ex-level-seven",
    "file": "sections/s7-fragments.tex",
-   "line": 2208,
-   "end_line": 2234,
+   "line": 2255,
+   "end_line": 2279,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4214,7 +4219,7 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 3216,
-     "end_line": 3240
+     "end_line": 3239
     }
    ],
    "cites": [
@@ -4225,21 +4230,56 @@
     "app:checks"
    ],
    "cited_by": [],
-   "fingerprint": "5b23643f9db40a3a",
-   "proof_fingerprint": "36edc51560b6a22c",
-   "statement": "At depth $2$, the machine flows\n\\begin{leftdisplay}\nA &:= [\\sy b^-(((x, y), (x', y))),\\ \\sy b^+((((y, y), (w, w)), ((w', w'),\n  (w'', w''))))],\\\\\nB &:= [\\sy b^-((((y, y'), u), (y, v))),\\ \\sy b^+(((w, v), ((y', y'),\n  u)))],\\\\\nC &:= [\\sy b^-(((x, u), (y', (y, y')))),\\ \\sy b^+((((w, w), u), ((y, y),\n  w')))]\n\\end{leftdisplay}\nhave no halving slot, and, with $g$ as above, their maps are\n\\begin{leftdisplay}\nT_A(k) &= (1 + \\max(k_1, k_3), 1, 1, 1), \\qquad T_B(k) = (0, k_3, g(k_0,\n  k_2), k_1),\\\\\nT_C(k) &= (1, k_1, g(k_3, k_2), 0).\n\\end{leftdisplay}\nFrom $0$ the word $A A S B C B C B$ passes through the vectors\n\\begin{leftdisplay}\n&(1, 1, 1, 1),\\ (2, 1, 1, 1),\\ (1, 1, 2, 1),\\ (0, 1, 3, 1),\\\\\n&(1, 1, 4, 0),\\ (0, 0, 5, 1),\\ (1, 0, 6, 0),\\ (0, 0, 7, 0).\n\\end{leftdisplay}\nA computation of the vectors $T_w(0)$, which are finitely many, gives $L =\n7$ for $A + B + C + S$ (Appendix~\\ref{app:checks}); so this machine\nsatisfies (H), by Theorem~\\ref{frag:thm-doubling}(1). With the bound $L \\le\nn 2^{n-2}$ above, the largest $L$ of the doubling machines of depth $2$\nwithout halving slots that satisfy (H) lies between $7$ and $16$.",
+   "fingerprint": "2d915a1bc8bcbe29",
+   "proof_fingerprint": "a19defc023daa3da",
+   "statement": "At depth $2$, the machine flows\n\\begin{leftdisplay}\nA &:= [\\sy b^-(((x, y), (x', y))),\\ \\sy b^+((((y, y), (w, w)), ((w', w'),\n  (w'', w''))))],\\\\\nB &:= [\\sy b^-((((y, y'), u), (y, v))),\\ \\sy b^+(((w, v), ((y', y'),\n  u)))],\\\\\nC &:= [\\sy b^-(((x, u), (y', (y, y')))),\\ \\sy b^+((((w, w), u), ((y, y),\n  w')))]\n\\end{leftdisplay}\nhave no halving slot, and, with $g$ as above, their maps are\n\\begin{leftdisplay}\nT_A(k) &= (1 + \\max(k_1, k_3), 1, 1, 1), \\qquad T_B(k) = (0, k_3, g(k_0,\n  k_2), k_1),\\\\\nT_C(k) &= (1, k_1, g(k_3, k_2), 0).\n\\end{leftdisplay}\nFrom $0$ the word $A A S B C B C B$ passes through the vectors\n\\begin{leftdisplay}\n&(1, 1, 1, 1),\\ (2, 1, 1, 1),\\ (1, 1, 2, 1),\\ (0, 1, 3, 1),\\\\\n&(1, 1, 4, 0),\\ (0, 0, 5, 1),\\ (1, 0, 6, 0),\\ (0, 0, 7, 0).\n\\end{leftdisplay}\nA computation of the vectors $T_w(0)$, which are finitely many, gives $L =\n7$ for $A + B + C + S$ (Appendix~\\ref{app:checks}); so this machine\nsatisfies (H), by Theorem~\\ref{frag:thm-doubling}(1).",
+   "checks": []
+  },
+  {
+   "id": "RES-236",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.39",
+   "title": "A level $9$ at depth $2$",
+   "label": "frag:ex-level-nine",
+   "file": "sections/s7-fragments.tex",
+   "line": 2284,
+   "end_line": 2319,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_doubling_witness.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3241,
+     "end_line": 3267
+    }
+   ],
+   "cites": [
+    "frag:thm-doubling",
+    "frag:lem-levels"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "55ed9786d12a1d9f",
+   "proof_fingerprint": "9aed708d656d07e0",
+   "statement": "At depth $2$, the machine flows\n\\begin{leftdisplay}\nf_0 &:= [\\sy b^-((((y_1, y_0), y_0), (y_3, y_4))),\\\\\n  &\\qquad \\sy b^+((((w, w), y_3), (w', (y_1, y_1))))],\\\\\nf_1 &:= [\\sy b^-(((y_5, y_0), (y_3, (y_1, y_0)))),\\\\\n  &\\qquad \\sy b^+(((y_3, (y_1, y_1)), (y_5, w)))],\\\\\nf_2 &:= [\\sy b^-((((y_3, y_1), y_0), (y_1, y_6))),\\\\\n  &\\qquad \\sy b^+(((w, (y_2, y_2)), ((y_3, y_3), (w', w'))))],\\\\\nf_3 &:= [\\sy b^-(((y_4, (y_2, y_3)), (y_7, (y_6, y_3)))),\\\\\n  &\\qquad \\sy b^+((((w, w), (w', w')), ((y_1, y_1), (y_7, y_7))))],\\\\\nf_4 &:= [\\sy b^-((((y_4, y_0), y_5), ((y_6, y_2), y_4))),\\\\\n  &\\qquad \\sy b^+(((w, (y_0, y_0)), (w', (y_3, y_3))))]\n\\end{leftdisplay}\nhave no halving slot, and, with $g$ as above, their maps are\n\\begin{leftdisplay}\nT_{f_0}(k) &= (1, k_2, 0, g(k_0, k_1)), \\qquad T_{f_1}(k) = (k_2, g(k_3,\n  k_1), k_0, 0),\\\\\nT_{f_2}(k) &= (0, 1, g(k_0, k_2), 1), \\qquad T_{f_3}(k) = (1, 1, 1, k_2 +\n  1),\\\\\nT_{f_4}(k) &= (0, g(k_0, k_3), 0, 1).\n\\end{leftdisplay}\nFrom $0$ the word $f_3 f_2 f_3 S f_1 f_0 S f_1 f_0 f_4 f_1$ passes through\nthe vectors\n\\begin{leftdisplay}\n&(1, 1, 1, 1),\\ (0, 1, 2, 1),\\ (1, 1, 1, 3),\\ (1, 3, 1, 1),\\\\\n&(1, 4, 1, 0),\\ (1, 1, 0, 5),\\ (0, 5, 1, 1),\\ (1, 6, 0, 0),\\\\\n&(1, 0, 0, 7),\\ (0, 8, 0, 1),\\ (0, 9, 0, 0).\n\\end{leftdisplay}\nA computation of the vectors $T_w(0)$, which are finitely many, gives $L =\n9$ for $f_0 + \\dots + f_4 + S$ (Appendix~\\ref{app:checks}); so this\nmachine satisfies (H), by Theorem~\\ref{frag:thm-doubling}(1). With the\nbound $L \\le n 2^{n-2}$ above, the largest $L$ of the doubling machines of\ndepth $2$ without halving slots that satisfy (H) lies between $9$ and\n$16$.",
    "checks": []
   },
   {
    "id": "RES-149",
    "kind": "example",
    "name": "Example",
-   "number": "7.39",
+   "number": "7.40",
    "title": "Halving",
    "label": "frag:ex-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2239,
-   "end_line": 2244,
+   "line": 2324,
+   "end_line": 2329,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4260,12 +4300,12 @@
    "id": "RES-150",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.40",
+   "number": "7.41",
    "title": "Halving slots",
    "label": "frag:prop-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2273,
-   "end_line": 2292,
+   "line": 2358,
+   "end_line": 2377,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4275,6 +4315,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "frag:thm-no-negative-cycle",
     "frag:lem-greedy-records"
    ],
    "fingerprint": "c405d271c72e746d",
@@ -4286,12 +4327,12 @@
    "id": "RES-154",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.41",
+   "number": "7.42",
    "title": "Gated laps",
    "label": "frag:lem-gated-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 2340,
-   "end_line": 2356,
+   "line": 2426,
+   "end_line": 2442,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4300,8 +4341,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3317,
-     "end_line": 3373
+     "line": 3344,
+     "end_line": 3400
     }
    ],
    "cites": [
@@ -4322,12 +4363,12 @@
    "id": "RES-158",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.42",
+   "number": "7.43",
    "title": "Surplus",
    "label": "frag:lem-surplus",
    "file": "sections/s7-fragments.tex",
-   "line": 2382,
-   "end_line": 2392,
+   "line": 2468,
+   "end_line": 2478,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4336,15 +4377,16 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3375,
-     "end_line": 3388
+     "line": 3402,
+     "end_line": 3415
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "frag:lem-fixed-laps",
-    "frag:thm-ring-criterion"
+    "frag:thm-ring-criterion",
+    "frag:thm-no-negative-cycle"
    ],
    "fingerprint": "4c48e81995b74634",
    "proof_fingerprint": "3437a9f56708505e",
@@ -4355,12 +4397,12 @@
    "id": "RES-159",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.43",
+   "number": "7.44",
    "title": "Laps at fixed points",
    "label": "frag:lem-fixed-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 2402,
-   "end_line": 2414,
+   "line": 2488,
+   "end_line": 2500,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4369,8 +4411,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3390,
-     "end_line": 3440
+     "line": 3417,
+     "end_line": 3467
     }
    ],
    "cites": [
@@ -4390,12 +4432,12 @@
    "id": "RES-230",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.44",
+   "number": "7.45",
    "title": "Ring criterion",
    "label": "frag:thm-ring-criterion",
    "file": "sections/s7-fragments.tex",
-   "line": 2434,
-   "end_line": 2444,
+   "line": 2520,
+   "end_line": 2530,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4404,8 +4446,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3442,
-     "end_line": 3534
+     "line": 3469,
+     "end_line": 3561
     }
    ],
    "cites": [
@@ -4425,12 +4467,12 @@
    "id": "RES-231",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.45",
+   "number": "7.46",
    "title": "Doubling machines with halving",
    "label": "frag:thm-halving-machines",
    "file": "sections/s7-fragments.tex",
-   "line": 2484,
-   "end_line": 2492,
+   "line": 2570,
+   "end_line": 2578,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4439,8 +4481,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3705,
-     "end_line": 3769
+     "line": 3738,
+     "end_line": 3802
     }
    ],
    "cites": [
@@ -4453,7 +4495,9 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:fragments"
+    "thm:fragments",
+    "frag:cor-deciding-doubling",
+    "frag:thm-no-negative-cycle"
    ],
    "fingerprint": "2968c5002199c80d",
    "proof_fingerprint": "318e5a04396c0666",
@@ -4461,15 +4505,121 @@
    "checks": []
   },
   {
+   "id": "RES-233",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.47",
+   "title": "Levels under (H)",
+   "label": "frag:thm-level-bound",
+   "file": "sections/s7-fragments.tex",
+   "line": 2621,
+   "end_line": 2625,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3804,
+     "end_line": 3816
+    }
+   ],
+   "cites": [
+    "frag:lem-bounded-walks"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:cor-deciding-doubling"
+   ],
+   "fingerprint": "cf2d4324f70fec4e",
+   "proof_fingerprint": "05cae9c243b66d90",
+   "statement": "Let $P$ be a doubling machine of depth $r$, with or without halving slots,\nthat satisfies \\textup{(H)} on $\\{\\sy b\\}$. Then $L \\le L_r := 1 +\n4^{n^{3(n+1)^n}}$.",
+   "checks": []
+  },
+  {
+   "id": "RES-234",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.48",
+   "title": "Deciding (H) on doubling machines",
+   "label": "frag:cor-deciding-doubling",
+   "file": "sections/s7-fragments.tex",
+   "line": 2638,
+   "end_line": 2651,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3818,
+     "end_line": 3840
+    }
+   ],
+   "cites": [
+    "frag:thm-level-bound",
+    "frag:thm-halving-machines"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments"
+   ],
+   "fingerprint": "d62960522d5b45a0",
+   "proof_fingerprint": "5b984a4b39bd12ff",
+   "statement": "Let $P$ be a doubling machine of depth $r$, with or without halving slots,\nand $L_r$ as in Theorem~\\ref{frag:thm-level-bound}.\n\\begin{enumerate}\n\\item $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when no vector\n  $T_w(0)$ has an entry above $L_r$ and no cycle of $\\Pi(P)$ has an edge\n  of positive surplus. So an elementary procedure decides (H): it searches\n  the vectors $T_w(0)$, stops at the first with an entry above $L_r$, and\n  otherwise tests the strongly connected components of $\\Pi(P)$.\n\\item $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when it satisfies\n  $\\Hd{D_r}$ on $\\{\\sy b\\}$, for $D_r := r + (L_r + 1)(n (L_r + 1)^n +\n  2)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-235",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.49",
+   "title": "Doubling machines without negative cycles",
+   "label": "frag:thm-no-negative-cycle",
+   "file": "sections/s7-fragments.tex",
+   "line": 2668,
+   "end_line": 2682,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3842,
+     "end_line": 3900
+    }
+   ],
+   "cites": [
+    "frag:prop-halving",
+    "frag:thm-halving-machines",
+    "frag:lem-surplus",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments"
+   ],
+   "fingerprint": "38b35adf43893a9c",
+   "proof_fingerprint": "0498f6c3fd062c91",
+   "statement": "Whether the arrow graph of a doubling machine has a cycle of negative\nweight is decided in polynomial time. Let $P$ be a doubling machine of\ndepth $r$, with or without halving slots, whose arrow graph $\\Delta(P)$\nhas no cycle of negative weight, and let $\\tilde N$ be the number of the\nvertices of $\\tilde G(P)$.\n\\begin{enumerate}\n\\item The following are equivalent: (a) $P$ satisfies \\textup{(H)} on\n  $\\{\\sy b\\}$; (b) $P$ satisfies $\\UH$ on $\\{\\sy b\\}$; (c) the levels of $P$\n  are bounded; (d) no cycle of $\\tilde G(P)$ has an edge of positive\n  weight.\n\\item Let them hold. Then $L \\le n \\tilde N \\le n^2 (n + 1)^n$.\n\\item Deciding \\textup{(H)} on these machines is PSPACE-complete.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.46",
+   "number": "7.50",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 2565,
-   "end_line": 2592,
+   "line": 2726,
+   "end_line": 2753,
    "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -4478,23 +4628,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3800,
-     "end_line": 3835
+     "line": 3935,
+     "end_line": 3970
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3837,
-     "end_line": 3856
+     "line": 3972,
+     "end_line": 3991
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3858,
-     "end_line": 3896
+     "line": 3993,
+     "end_line": 4031
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3898,
-     "end_line": 3926
+     "line": 4033,
+     "end_line": 4061
     }
    ],
    "cites": [
@@ -5865,8 +6015,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3242,
-     "end_line": 3315
+     "line": 3269,
+     "end_line": 3342
     }
    ],
    "cites": [
@@ -5895,8 +6045,8 @@
    "title": "Greedy records",
    "label": "frag:lem-greedy-records",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3556,
-   "end_line": 3562,
+   "line": 3584,
+   "end_line": 3590,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -5905,8 +6055,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3565,
-     "end_line": 3579
+     "line": 3593,
+     "end_line": 3607
     }
    ],
    "cites": [
@@ -5929,8 +6079,8 @@
    "title": "Monotone runs",
    "label": "frag:lem-monotone-runs",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3581,
-   "end_line": 3586,
+   "line": 3609,
+   "end_line": 3614,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -5939,8 +6089,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3589,
-     "end_line": 3606
+     "line": 3617,
+     "end_line": 3634
     }
    ],
    "cites": [
@@ -5961,8 +6111,8 @@
    "title": "Bounded walks",
    "label": "frag:lem-bounded-walks",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3608,
-   "end_line": 3612,
+   "line": 3636,
+   "end_line": 3640,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -5971,8 +6121,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3615,
-     "end_line": 3703
+     "line": 3643,
+     "end_line": 3736
     }
    ],
    "cites": [
@@ -5981,10 +6131,11 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "frag:thm-halving-machines"
+    "frag:thm-halving-machines",
+    "frag:thm-level-bound"
    ],
    "fingerprint": "f27fd11e0c2073e5",
-   "proof_fingerprint": "d51a1e0803cb59cf",
+   "proof_fingerprint": "85e7401f8912bcbd",
    "statement": "Let $P$ be a doubling machine of depth $r$ that satisfies \\textup{(H)} on\n$\\{\\sy b\\}$. Then the weights of the walks in the runs of the words of $P$\nfrom $0$ are bounded, and so are the levels of $P$.",
    "checks": []
   },
@@ -6026,8 +6177,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1339,
-   "end_line": 1348,
+   "line": 1348,
+   "end_line": 1357,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -6038,8 +6189,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1656,
-   "end_line": 1673,
+   "line": 1665,
+   "end_line": 1682,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -6050,8 +6201,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1761,
-   "end_line": 1769,
+   "line": 1770,
+   "end_line": 1778,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

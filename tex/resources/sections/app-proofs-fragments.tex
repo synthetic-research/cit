@@ -1616,7 +1616,7 @@ decided by Proposition~\ref{frag:prop-fixed-height}(2).
 
 \begin{proof}[Proof of the last sentence of Theorem~\ref{thm:fragments}]
 Rows 1, 2, 4, 5, 6, 9 and 13 to 15 are conditions on the arguments and on
-the positions, checked by reading them; rows 16 to 20 are decided in the
+the positions, checked by reading them; rows 16 to 21 are decided in the
 proof of these rows (Appendix~\ref{frag:app-doubling}). Rows 3 and 7 ask for a
 decomposition and for a principal unifier of each pair of partners, both
 computed by unification; in row 7, the letters are found among the
@@ -2456,7 +2456,7 @@ the matching is solvable.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsubsection{Slots and doubling: rows 16 to 20}\label{frag:app-doubling}
+\subsubsection{Slots and doubling: rows 16 to 21}\label{frag:app-doubling}
 
 \begin{proof}[Proof of Theorem~\ref{frag:thm-slots}]
 For a flow in sink-slot form at $F$ and $\Sigma$, call the slots at the
@@ -3235,6 +3235,33 @@ different slots of the right argument lie in different components. With
 $T_S(k) = (k_2, k_3, k_0, k_1)$ and $g(1, b) = b + 1$, the eight vectors
 follow one letter at a time. The value $L = 7$ is computed
 (Appendix~\ref{app:checks}); then Theorem~\ref{frag:thm-doubling}(1) gives
+(H).
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-level-nine}]
+We use Lemma~\ref{frag:lem-levels} as in the proof above. In $f_0$, the
+pair slot $0$ holds $(y_1, y_0)$ and the slot $1$ holds $y_0$, so the double
+of $y_1$ at the slot $3$ gets $g(k_0, k_1)$; $y_3$ moves from the slot $2$
+to the slot $1$, the double of the new variable $w$ gets $1$, and $w'$ gets
+$0$. In $f_1$, the pair slot $3$ holds $(y_1, y_0)$ and the slot $1$ holds
+$y_0$, so the double of $y_1$ at the slot $1$ gets $g(k_3, k_1)$; $y_3$
+moves from the slot $2$ to the slot $0$, $y_5$ from the slot $0$ to the
+slot $2$, and $w$ gets $0$. In $f_2$, the pair slot $0$ holds $(y_3, y_1)$
+and the slot $2$ holds $y_1$, so the double of $y_3$ at the slot $2$ gets
+$g(k_0, k_2)$; the doubles of $y_2$, which occurs in no slot of the left
+argument, and of $w'$ get $1$, and $w$ gets $0$. In $f_3$, every slot of the
+right argument is a double: those of $w$, $w'$ and $y_1$, which occur in no
+slot of the left argument, get $1$, and that of $y_7$, which fills the
+whole slot $2$ alone, gets $k_2 + 1$. In $f_4$, the pair slot $0$ holds
+$(y_4, y_0)$ and the slot $3$ holds $y_4$, so the double of $y_0$ at the
+slot $1$ gets $g(k_0, k_3)$; the double of $y_3$, which occurs in no slot of
+the left argument, gets $1$, and $w$ and $w'$ get $0$. In each flow, the
+variables of the right argument that occur in the left one are doubled or
+fill whole slots only, so no slot is halving, and the variables of
+different slots of the right argument lie in different components. With
+$T_S(k) = (k_2, k_3, k_0, k_1)$ and $g(1, b) = b + 1$, the eleven vectors
+follow one letter at a time. The value $L = 9$ is computed
+(Appendix~\ref{app:checks}); then Theorem~\ref{frag:thm-doubling}(1) gives
 (H), and the bound $16 = n 2^{n-2}$, for $n = 4$, is the one shown after
 Theorem~\ref{frag:thm-doubling}.
 \end{proof}
@@ -3534,8 +3561,9 @@ itself through a chain of namings, and the matching is solvable.
 \end{proof}
 
 The next three lemmas bound the levels under (H): the first two in
-special cases, with elementary bounds, and the third, which the proof of
-Theorem~\ref{frag:thm-halving-machines} uses, in general. Let
+special cases, and the third in general; the proofs of
+Theorems~\ref{frag:thm-halving-machines} and~\ref{frag:thm-level-bound}
+use the third. Let
 $P$ be a doubling machine of depth $r$, and fix a word with the letters
 $x_1, x_2, \dots$ and the vectors $k(t) := T_{x_1 \cdots x_t}(0)$. A
 \emph{step} from $(t - 1, s)$ to $(t, j)$ is an arrow $s \to j$ of $x_t$
@@ -3693,13 +3721,18 @@ the above. For $\rho < \rho'$, $p_{\rho'} > q_\rho$, so $\chi_{p_{\rho'}}
 and there are at most $(B + 2)^{n-1}$ of them. The walk therefore weighs
 at most $3B + (B + 2)^{n-1} B = B_i$.
 
-By the factorisation forest theorem, due to Simon
-\cite[Section~2]{Kufleitner2007}, there is a number $h$, which depends only
-on the finite semigroup of the maps $\psi_w$ of the nonempty words $w$, such
-that every nonempty word has a factorisation tree of height at most $h$.
-So every walk in the run of a word from $0$ weighs at most $B_h$, and every
-level, $1$ plus the weight of a greedy walk when it is at least $2$, is at
-most $1 + B_h$.
+The factorisation forest theorem, due to Simon, in the form proved by
+Kufleitner \cite[Section~2]{Kufleitner2007}, says: for a finite monoid $M$
+and a map $\mu$ from the nonempty words to $M$ with $\mu(w w') = \mu(w)
+\mu(w')$, every nonempty word has a factorisation tree as above, with $\mu$
+in place of $\psi$, of height at most $3 \lvert M\rvert$. Here $M$ is the
+monoid of the partial maps of the $n$ slots, in which the product of $\psi$
+and $\psi'$ applies $\psi$, then $\psi'$; it has $(n + 1)^n$ elements, and
+$\psi_{w w'}$ is the product of $\psi_w$ and $\psi_{w'}$. So every nonempty
+word has a factorisation tree of height at most $h := 3 (n + 1)^n$. A walk
+in the run of a word from $0$ lies inside the prefix of the word that ends
+with its last step; so it weighs at most $B_h$, and every level, $1$ plus
+the weight of a greedy walk when it is at least $2$, is at most $1 + B_h$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{frag:thm-halving-machines}]
@@ -3768,17 +3801,119 @@ terms $Z^{[a]}$ with $a \le L$; so they have heights of at most $(L + 1)(n
 most $d$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 20]
+\begin{proof}[Proof of Theorem~\ref{frag:thm-level-bound}]
+By the proof of Lemma~\ref{frag:lem-bounded-walks}, every level of $P$ is
+at most $1 + B_h$, for $h = 3(n + 1)^n$ and the numbers $B_0 := 1$ and
+$B_{i+1} := ((B_i + 2)^{n-1} + 3) B_i$. Let $C_i := B_i + 3$, so that $C_0
+= 4$. For $B := B_i$, as $n \ge 2$,
+\begin{leftdisplay}
+C_i^n - C_{i+1} &= B \bigl((B + 3)^{n-1} - (B + 2)^{n-1}\bigr) + 3 (B +
+  3)^{n-1} - 3 B - 3\\
+&\ge B + 3 (B + 3) - 3 B - 3 > 0,
+\end{leftdisplay}
+so $C_{i+1} \le C_i^n$, and $C_i \le 4^{n^i}$ by induction on $i$. So $B_h
+< 4^{n^h}$, and $L \le 1 + B_h \le L_r$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-deciding-doubling}]
+(1) If $P$ satisfies (H), its levels are at most $L_r$ by
+Theorem~\ref{frag:thm-level-bound}, and no cycle of $\Pi(P)$ has an edge of
+positive surplus by Theorem~\ref{frag:thm-halving-machines}. Conversely, if
+no vector $T_w(0)$ has an entry above $L_r$, the levels are bounded, and
+with the condition on $\Pi(P)$ this is (c) of
+Theorem~\ref{frag:thm-halving-machines}, which gives (H). The procedure
+applies the maps $T_f$ and $T_S$ to the vectors found, from $0$, and keeps
+the new ones; if one has an entry above $L_r$, (H) fails, and otherwise it
+ends with $V \subseteq \{0, \dots, L_r\}^n$. It then computes, at each
+vector of $V$, the arrows of each flow that are open there and their
+surpluses, and the strongly connected components of $\Pi(P)$; an edge lies
+on a cycle exactly when its two ends lie in one component. Each step takes
+a time polynomial in the size of $P$ and in the number of digits of $L_r$,
+and there are at most $(L_r + 1)^n$ vectors, a number of the form
+$2^{2^{2^{O(n \log n)}}}$, where $n$ is at most the size of $P$; so the
+procedure is elementary.
+
+(2) Under (H), $P$ satisfies $\Hd{d}$ for $d := r + (L + 1)(n \lvert
+V\rvert + 2)$, by Theorem~\ref{frag:thm-halving-machines}. As $L \le L_r$
+and $V \subseteq \{0, \dots, L\}^n$, $d \le D_r$, and $\Hd{d}$ implies
+$\Hd{D_r}$. Conversely, $\Hd{D_r}$ implies (H).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-no-negative-cycle}]
+The arrows of a flow are read off its two arguments. For $i \ge 0$, let
+$\delta_i(j)$ be the least weight of a walk of $\Delta(P)$ with at most $i$
+edges that ends at the slot $j$; so $\delta_0 = 0$, through the empty
+walks, and $\delta_{i+1}(j)$ is the least of $\delta_i(j)$ and the numbers
+$\delta_i(s) + c_0$ for the edges $s \to j$ of weight $c_0$. If $\Delta(P)$
+has no cycle of negative weight, the least weights are those of walks
+without repeated slots, which have at most $n - 1$ edges, so $\delta_n =
+\delta_{n-1}$. If it has one, the walks around it have weights without a
+lower bound, while $\delta_n = \delta_{n-1}$ would give $\delta_i =
+\delta_{n-1}$ for all $i \ge n - 1$. So $n$ rounds of the rule decide, in
+polynomial time, whether $\Delta(P)$ has a cycle of negative weight, and
+give $\varphi = \delta_{n-1} - \min \delta_{n-1}$ when it has none; then
+$-(n - 1) \le \delta_{n-1} \le 0$, as every edge weighs at least $-1$, so
+$0 \le \varphi \le n - 1$.
+
+(1) (c) $\iff$ (d) and (a) $\Rightarrow$ (c) are
+Proposition~\ref{frag:prop-halving}(2), and (a) $\iff$ (b) is
+Theorem~\ref{frag:thm-halving-machines}. Let the levels be bounded, and let
+a cycle of $\Pi(P)$ pass through $(k, s)$, along the word $z$ of its edges.
+Then $T_z(k) = k$, and the slots of the cycle form a closed walk of
+$\Delta(P)$ that follows $z$; its weight is at least $0$, as it is made of
+cycles of $\Delta(P)$. By Lemma~\ref{frag:lem-surplus}, the surpluses of its
+steps in the run of $z$ from $k$, which are those of the edges of the
+cycle, are at least $0$, and their sum is minus that weight, at most $0$;
+so they are all $0$. So (c) of Theorem~\ref{frag:thm-halving-machines}
+holds, and with it (H).
+
+(2) By the proof of Proposition~\ref{frag:prop-halving}(2), each $l_j =
+k_j - \varphi(j)$ after a word is the largest, over the walks of $\tilde
+G(P)$ along the word that end at $j$, of the weight of the walk plus a value
+of at most $1$. By (d), an edge of positive weight joins two different
+strongly connected components of $\tilde G(P)$. A walk meets the components
+in an order in which none comes back, so at most $\tilde N - 1$ of its edges
+join different components, and its edges of positive weight are among
+them; each weighs $c(s, j) \le 1 + \varphi(s) \le n$. So $l_j \le 1 + n
+(\tilde N - 1)$, and $k_j \le l_j + n - 1 \le n \tilde N$. A vertex of
+$\tilde G(P)$ is a slot and a vector $\kappa$ with $-\varphi(s) \le
+\kappa_s \le 1$, at most $n + 1$ values at each slot; so $\tilde N \le n (n
++ 1)^n$.
+
+(3) Compute $\varphi$ as above. A vertex $(\kappa, s)$ of $\tilde G(P)$
+takes $O(n \log n)$ bits, and its edges are computed from it in polynomial
+time: the slots with $k_s \ge 1$ are those with $\kappa_s \ge 1 -
+\varphi(s)$, which give the pieces, and then $\tilde\Phi_f(\kappa)$ and the
+weights $c(s, j)$. By (1), (H) fails exactly when some vertex $(\kappa, s)$,
+whose vector comes from $\kappa(0)$ by the maps of a word, lies on a cycle
+of $\tilde G(P)$ through an edge of positive weight. Guessing the letters of
+that word one at a time from $\kappa(0)$, and then the edges of the cycle,
+and keeping only the current vertex, the vertex $(\kappa, s)$ and whether
+an edge of positive weight has been taken, a procedure finds such a cycle
+in nondeterministic space polynomial in the size of $P$, and $n$ is at most
+the size of $P$. By Savitch's theorem, as in the proof of
+Theorem~\ref{frag:thm-doubling}(3), (H) is decided in polynomial space. A
+machine without halving slots has arrows of weight at least $0$ (the proof
+of Proposition~\ref{frag:prop-halving}(2)), so it lies in this class, and
+deciding (H) on these machines is PSPACE-hard by
+Theorem~\ref{frag:thm-doubling}(3).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 21]
 The indices without a position on $R$ take no part in the matchings on
 $R$. So rows 16 and 17 are Theorem~\ref{frag:thm-slots}(2); row 18 is
 Corollary~\ref{frag:cor-check-double}; row 19 is
-Theorem~\ref{frag:thm-doubling}, as $L \le n 2^n$ under (H); and row 20 is
-Theorem~\ref{frag:thm-halving-machines}. There (H) implies $\UH$, so (H)
-is decided as in Proposition~\ref{frag:prop-fixed-height}(3); when $P$
-satisfies it, a search finds the finitely many vectors $T_w(0)$, and
+Theorem~\ref{frag:thm-doubling}, as $L \le n 2^n$ under (H); row 20 is
+Theorem~\ref{frag:thm-halving-machines}, and (H) is decided there by
+Corollary~\ref{frag:cor-deciding-doubling}; when $P$ satisfies it, the
+search of that corollary finds the finitely many vectors $T_w(0)$, and
 $d_{20}(P) := r + (L + 1)(n \lvert V\rvert + 2)$; otherwise $d_{20}(P) :=
-0$, as then neither (H) nor $\Hd{0}$ holds. Whether $P$ lies in row 18, 19
-or 20 is read off its arguments, whose slots fix $r$. For
+0$, as then neither (H) nor $\Hd{0}$ holds. Row 21 is
+the part of row 20 of Theorem~\ref{frag:thm-no-negative-cycle}, which
+decides (H) there in polynomial space. Whether $P$ lies in row 18, 19 or 20
+is read off its arguments, whose slots fix $r$, and whether it lies in row
+21 is then decided in polynomial time
+(Theorem~\ref{frag:thm-no-negative-cycle}). For
 rows 16 and 17, let the flows be in sink-slot form at a cut $F$ and a set
 $\Sigma$, and let $p$ be a node of $T_F$ whose two children are leaves, at
 a depth of at least $h$. No argument has a pair at $p$, which refining provides, so in every

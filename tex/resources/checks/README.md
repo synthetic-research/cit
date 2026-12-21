@@ -11,7 +11,7 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 - `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
   complexities, the one-variable compiler, the rank problems).
-- `fragments/`: twenty-three scripts for Section 7 (condition (H) and its
+- `fragments/`: twenty-four scripts for Section 7 (condition (H) and its
   fragments).
 - `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
   the composition bound, the scanner, and the test of closing of the
@@ -63,7 +63,7 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the thirteen scripts in `deciding/`, these are the outputs recorded
   when the scripts were first run. The runs for the paper reproduce every
   one of them byte for byte.
-- For the twenty-three scripts in `fragments/`, the outputs are those of the runs
+- For the twenty-four scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
 - For the two scripts in `composition/`, `check-output.txt` is the output
@@ -299,7 +299,12 @@ programmes.
   of the terms, on every vector T_w(0); the word A A S B C B C B gives the
   eight printed vectors; the vectors T_w(0) are finitely many, with L = 7;
   and the token graph G(P) has no cycle through an edge of weight 1 and
-  gives the same L. For every machine the script builds the level graph
+    gives the same L. For the machine f_0 + ... + f_4 + S of
+  `frag:ex-level-nine`, the printed maps agree with that level map on
+  [0, 5]^4; the word f_3 f_2 f_3 S f_1 f_0 S f_1 f_0 f_4 f_1 gives the
+  eleven printed vectors; the vectors T_w(0) are finitely many, with L = 9;
+  its arrow graph has no cycle of negative weight; and G(P) and Pi(P) give
+  (H) and the same L. For every machine the script builds the level graph
   Pi(P) of `frag:thm-halving-machines` from the terms, checks
   `frag:lem-surplus` on every edge, and compares the criterion of the
   theorem with the direct unification of the cycles of words. Example
@@ -310,10 +315,36 @@ programmes.
   word does not unify; and 87 and 142 meet the criterion, with every
   closed word of at most 4 letters unifying within the height
   r + (L + 1)(n|V| + 2) of the theorem. Of the 142, 42 have a halving slot
-  and 7 a cycle of negative weight in the arrow graph; at depth 1 none has
-  a halving slot. Supports `frag:ex-level-seven` and
-  `frag:thm-halving-machines`. 1.1 s. `80d4444da38284a3`. Its output is
-  that of its first run, reproduced byte for byte.
+    and 7 a cycle of negative weight in the arrow graph; at depth 1 none has
+  a halving slot. Of the 120 and 280 machines whose arrow graph has no
+  cycle of negative weight, none fails: 87 and 135 meet the criterion, and
+  the others reach a level above 12, as `frag:thm-no-negative-cycle`(1)
+  requires. Supports `frag:ex-level-seven`, `frag:ex-level-nine`,
+  `frag:thm-halving-machines` and `frag:thm-no-negative-cycle`. 0.8 s.
+  `3f38f988591f50df`. Its output is that of its first run in this form,
+  reproduced byte for byte.
+- `check_H_one_check_census.py`. The machines f + S for a check-and-double
+  flow f with one check that drops no slot, given by the two slots c and e
+  of its check, the slot o of its double, the slot of its new variable and
+  the moves of its other slots, with the map of the checks and the token
+  graph G(P) of `frag:thm-doubling`. This model agrees with the level map
+  and the token graph computed from the terms, with both orders of the
+  checked pair, on all 288 flows of depth 2 and on 150 of depth 3, and G(P)
+  agrees with a search of the vectors T_w(0) on (H) and on L for all flows
+  of depth 2. Depth 2: 208 of the 288 flows satisfy (H), with largest level
+  3 = m + 1. Depth 3: the 3,136 choices of (c, e, o, new) fall into 30
+  orbits under the 384 permutations of the slots that commute with the
+  swap, which keep the verdict and L (checked on 300 flows); with every
+  bijection for the moves, weighted by the sizes of the orbits, 718,848 of
+  the 2,257,920 flows satisfy (H), with L = 1, 2, 3, 4 and 5 for 678,912,
+  13,824, 19,968, 4,608 and 1,536 of them; up to these permutations, 20
+  classes reach a level of at least 4, and the 4 classes of level 5 = m + 1
+  are those of the twisted registers R(3, t) with t odd. Twisted registers
+  at depths 2, 3 and 4, for every t: all satisfy (H), with L = 1 + m/gcd(t,
+  m) for t != m and L = 1 for t = m; R(r, n - 1) is the conveyor K_r.
+  Supports the computation after `frag:prop-conveyor`. 6.9 s.
+  `c2127299de8f9f5b`. Its output is that of its first run, reproduced byte
+  for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
 

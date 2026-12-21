@@ -13,7 +13,7 @@ this series: $52$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
-\texttt{checks} holds the $39$ scripts of the checks and their recorded
+\texttt{checks} holds the $40$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
 
 The scripts use Python~3 and its standard library only, and read and
@@ -21,8 +21,7 @@ write no files. Each compares a construction with a direct computation
 that does not use it, such as the unification of the cyclic words or of
 the matchings that the construction concerns, and stops with an error
 when the two disagree. Some comparisons are made with one ingredient of a
-construction removed, and must then fail. Run with Python~3.14.0, all
-$39$ scripts end with status~$0$; the four mutated compilers stop with an
+construction removed, and must then fail. Run with Python~3.14.0, all $40$ scripts end with status~$0$; the four mutated compilers stop with an
 error, pruning with three variables fails to commute with the steps, and
 closing a word with the two sides of its product renamed apart accepts a
 word that has no solution, as they must. The checks are bounded: they see
@@ -103,9 +102,9 @@ Lean & Computed & By hand\\
   None.
   & The decision procedures for (H) on the fragments, the codings of
   Post's correspondence problem, folding and rounds, the computed
-  ring heights of two clauses, and the levels and heights of
-  check-and-double flows, and the level graphs of doubling machines with
-  halving slots ($23$ scripts).
+  ring heights of two clauses, the levels and heights of
+  check-and-double flows and of single flows with one check, and the level
+  graphs of doubling machines with halving slots ($24$ scripts).
   & Every theorem of the section.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.
