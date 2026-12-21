@@ -163,6 +163,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShapeTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SlotInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Slots
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformChoices
