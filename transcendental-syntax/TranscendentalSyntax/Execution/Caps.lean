@@ -7,12 +7,13 @@ import TranscendentalSyntax.Interactions.FreshEnds
 
 Take an instance of a clause `e` and, at each position `q` of a literal of `e`, link that literal
 to an instance of a clause `cap q` that is one complementary literal (`capped`: instance `0` is
-`e`, instance `k + 1` the cap of its `k`-th literal). When every literal of `e` has a variable as
-its argument, which occurs in the argument of no other literal of `e`, this interaction is
-accepted, on any symbols that hold the literals of `e` and for every completion
-(`capped_accepted`): it is connected through instance `0`, no occurrence is in two links
-(`capped_endpoints_nodup`), every literal is linked (`capped_mem_endpoints`), and each equation
-binds the variable of a literal of `e` (`Interaction.solvable_of_freshEnds`). Its equations join
+`e`, instance `k + 1` the cap of its `k`-th literal). When `e` has fresh literal arguments
+(`Clause.FreshLiterals`: every literal of `e` has a variable as its argument, which occurs in the
+argument of no other literal of `e`), this interaction is accepted, on any symbols that hold the
+literals of `e` and for every completion (`capped_accepted`): it is connected through instance
+`0`, no occurrence is in two links (`capped_endpoints_nodup`), every literal is linked
+(`capped_mem_endpoints`), and each equation binds the variable of a literal of `e`
+(`Interaction.solvable_of_freshEnds`). Its equations join
 the arguments of the literals of `e`, renamed by instance `0`, to those of the caps
 (`mem_equations_capped`), and its resolvent is made of the terms of `e`, renamed by instance
 `0`, with the unifier applied (`mem_resolvent_capped`).
@@ -27,6 +28,7 @@ instance of `aux^i` at each of its literals is complete, connected and solvable,
 of `E` are variables". No source states it separately.
 
 Core declarations used: `Interaction.solvable_of_freshEnds` (from `FreshEnds`);
+`Clause.FreshLiterals` (from `FreshLiterals`);
 `Interaction.endpoints_nodup_iff` (from `Trees`); `Interaction.Accepted`,
 `Interaction.Admissible`, `Interaction.Complete` (from `Completion`); `Interaction.mem_equations`,
 `Interaction.argument_eq_some`, `Interaction.literal_eq_some`, `Interaction.item_eq_some`,
@@ -177,13 +179,11 @@ theorem capped_mem_endpoints
     have hk : k < (literalPositions (P e)).length := (List.getElem?_eq_some_iff.1 hkq).1
     exact mem_endpoints.2 ⟨_, mem_capped_links.2 ⟨k, hk, rfl⟩, Or.inr rfl⟩
 
-/-- **A clause capped at its literals is accepted**, when the arguments of its literals are
-variables that each occur at no other literal of it, each cap is one literal complementary to
-the literal it caps, and the symbols `A` hold the literals of the clause. -/
-theorem capped_accepted {A : Symbol → Prop} (c : Completion)
-    (hfresh : ∀ (q : Nat) (a : Literal Symbol), (P e)[q]? = some (.literal a) → ∃ x, a.arg = .var x ∧
-      ∀ (q' : Nat) (b : Literal Symbol), (P e)[q']? = some (.literal b) → q' ≠ q →
-        Term.Absent x b.arg)
+/-- **A clause capped at its literals is accepted**, when it has fresh literal arguments (the
+arguments of its literals are variables that each occur at no other literal of it), each cap is
+one literal complementary to the literal it caps, and the symbols `A` hold the literals of the
+clause. -/
+theorem capped_accepted {A : Symbol → Prop} (c : Completion) (hfresh : (P e).FreshLiterals)
     (hcap : ∀ (q : Nat) (a : Literal Symbol), (P e)[q]? = some (.literal a) →
       ∃ b : Literal Symbol, P (cap q) = [.literal b] ∧ a.sign ≠ b.sign ∧ a.symbol = b.symbol)
     (hA : ∀ (q : Nat) (a : Literal Symbol), (P e)[q]? = some (.literal a) → A a.symbol) :
@@ -197,7 +197,7 @@ theorem capped_accepted {A : Symbol → Prop} (c : Completion)
           exact List.getElem_mem hk
         obtain ⟨a, ha⟩ := mem_literalPositions.1 hq
         obtain ⟨b, hb, hsign, hsym⟩ := hcap _ a ha
-        obtain ⟨x, hx, -⟩ := hfresh _ a ha
+        obtain ⟨x, hx⟩ := hfresh.var ha
         have hkq : (literalPositions (P e))[k]? = some ((literalPositions (P e)).getD k 0) := by
           rw [getD_eq_getElem hk]
           exact List.getElem?_eq_getElem hk

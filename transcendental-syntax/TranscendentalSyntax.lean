@@ -6,6 +6,7 @@ import TranscendentalSyntax.Terms.Unification.TotalExecutableUnifier
 import TranscendentalSyntax.Terms.Unification.Fuel.StableStatus
 import TranscendentalSyntax.Interactions.Connectivity
 import TranscendentalSyntax.Interactions.FreshEnds
+import TranscendentalSyntax.Interactions.FreshLiterals
 import TranscendentalSyntax.Interactions.FromRoles
 import TranscendentalSyntax.Interactions.GroundEnds
 import TranscendentalSyntax.Interactions.Interaction

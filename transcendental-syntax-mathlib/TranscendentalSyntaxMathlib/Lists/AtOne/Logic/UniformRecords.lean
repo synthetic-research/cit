@@ -33,9 +33,9 @@ With single leaf parts, `lf(u) = rec(K₀)`.
   (`mainClause`), and its conclusions, among them that an accepted interaction with a main clause
   exists.
 
-Package declarations used: `Series.relabel`, `Configuration.relabel`, `Configuration.relabel_mk`
-(from `Relabelling`); from `Interpretations`: `Series.relabel_add`, `Series.relabel_single`,
-`Configuration.relabel_mul`, `Configuration.relabel_of_free`, `Series.relabel_of_isScalar`,
+Package declarations used: `Series.relabel`, `Configuration.relabel`, `Configuration.relabel_mk`,
+`Series.relabel_add`, `Configuration.relabel_mul`, `Configuration.relabel_of_free`,
+`Series.relabel_of_isScalar` (from `Relabelling`); from `Interpretations`: `Series.relabel_single`,
 `polarOn_relabel`, `closureOn_relabel`, `polarOn_congr`, `closureOn_congr`,
 `Formula.points_congr`, `Interpretation`, `leafGenerators`, `tightInterpretations`,
 `uniformPoints`, `posSigns`, `negSigns`, `swap_image_singleton`; from `RecordedBlockTests`:

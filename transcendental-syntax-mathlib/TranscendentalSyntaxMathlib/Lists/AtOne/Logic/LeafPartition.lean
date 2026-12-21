@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Interactions.FreshLiterals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
 
 /-!
@@ -18,7 +19,10 @@ tree `Γ` at the link of each leaf `i`, keeps the part `Γ_i` with the block tes
   variable as its argument, and literals at different positions have different ones. Variants and
   products keep it (`FreshArguments.of_variant`, `Configuration.FreshArguments.mul`,
   `Configuration.FreshArguments.prod`). It makes each new equation of the gluing bind a variable
-  that occurs at no other literal of its clause (`FreshArguments.absent`).
+  that occurs at no other literal of its clause (`FreshArguments.absent`). It is the core's
+  condition of fresh literal arguments (`Clause.FreshLiterals`), which the core's
+  `Interaction.solvable_of_freshEnds` and `Interaction.capped_accepted` ask for
+  (`FreshArguments.freshLiterals`, `freshArguments_iff_freshLiterals`).
 * **The glued interaction of a clause** (`leafGlue`, `leafGlue_accepted`): the core's gluing
   (`Interaction.glue`), cutting the link at the leaf of each literal of `E` (`LeafLink`). It is
   accepted, so by step (a) it has one instance of each main clause (`labelCount_leafGlue`).
@@ -59,7 +63,7 @@ Package declarations used: `LeafLink`, `exists_leafLink`, `LeafLink.eq_point`,
 `Interaction.two_le_countP_glue`, `Interaction.reaches_removeLink_iff`,
 `Interaction.IsBridge.not_reaches_removeLink`, `Interaction.mem_of_closed`,
 `Interaction.endpoints_nodup_iff`, `Interaction.item_eq_some`, `Interaction.literal_eq_some`,
-`Term.Absent`.
+`Term.Absent`, `Clause.FreshLiterals`, `Clause.FreshLiterals.var`, `Clause.FreshLiterals.arg_ne`.
 -/
 
 namespace Contraction
@@ -182,6 +186,28 @@ theorem FreshArguments.absent {L : Clause Sym} (h : FreshArguments L) {q q' : �
   show w' ≠ w
   intro e
   exact h.ne hq hq' (Ne.symm hne) (by rw [hw, hw', e])
+
+/-- **Fresh arguments are the core's fresh literal arguments** (`Clause.FreshLiterals`, the
+condition of `Interaction.solvable_of_freshEnds` and `Interaction.capped_accepted`): the argument
+of every literal is a variable that occurs in the argument of no other literal. -/
+theorem FreshArguments.freshLiterals {L : Clause Sym} (h : FreshArguments L) : L.FreshLiterals :=
+  fun _ _ hq => (h.var hq).imp fun _ hw => ⟨hw, fun _ _ hq' hne => by
+    obtain ⟨_, hw', hab⟩ := h.absent hq hq' hne
+    rw [hw] at hw'
+    cases hw'
+    exact hab⟩
+
+/-- **The two conditions agree**: a list has fresh arguments exactly when it has the core's fresh
+literal arguments. -/
+theorem freshArguments_iff_freshLiterals {L : Clause Sym} :
+    FreshArguments L ↔ L.FreshLiterals := by
+  refine ⟨FreshArguments.freshLiterals, fun h => ⟨fun x hx y hy => ?_, ?_⟩⟩
+  · subst hy
+    obtain ⟨q, hq⟩ := List.mem_iff_getElem?.1 hx
+    exact h.var hq
+  · refine List.pairwise_iff_getElem.2 fun i j hi hj hij y y' hy hy' => ?_
+    exact (h.arg_ne (by rw [List.getElem?_eq_getElem hj, hy'])
+      (by rw [List.getElem?_eq_getElem hi, hy]) (Nat.ne_of_lt hij)).symm
 
 namespace Configuration
 

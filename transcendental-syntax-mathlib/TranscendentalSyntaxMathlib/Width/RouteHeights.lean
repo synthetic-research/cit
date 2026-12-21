@@ -40,13 +40,15 @@ Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_ex
 `rightArg`, `leftArg_eq`, `rightArg_eq`, `neg_item`, `pos_item`, `readPath`, `read_first`,
 `read_last`, `read_solves_iff`; `Interaction.Admissible`, `literal_eq_some`, `item_eq_some`,
 `moveOccurrence_of_some`, `solves_equations_iff`, `inst_lt_of_literal_eq_some`, `Reaches`;
+`Interaction.restrict`, `Interaction.literal_restrict`, `rank` (from `Execution/Restriction.lean`);
 `slot`, `unslot`, `renameSlots`; `ResourceClosure.principal_exists`; `FiniteUnification.Solves`,
 `Principal`; `ResourceAlphabet.Over`, `finite_variants`, `enumerate`; `ProtectedFork.height`;
 `ResourceOverlay.nodes`, `nodes_le_subst`; `GroundBasis.Instance`, `Variant`;
 `Term.subst_comp`, `Term.subst_rename`. From this package: `Width/Matchings.lean`
 (`IsMatching`, `Connected`, `SatisfiesH`, `SatisfiesHeight`, `UniformHeight`, `hgt`,
-`height_le_hgt`), `Width/MatchingComponents.lean` (`restrict`, `isMatching_restrict`,
-`connected_restrict`, `solvesOn_of_restrict`, `literal_restrict`), `Width/RouteFlows.lean`
+`height_le_hgt`), `Width/MatchingComponents.lean` (`SolvesOn`, `reaches_link_iff`,
+`reaches_eq_of_adjacent`, `IsMatching.restrict`, `connected_restrict_reaches`,
+`solvesOn_of_solves_restrict`), `Width/RouteFlows.lean`
 (`OneSymbol`, `toTwo`, `fromTwo` and their lemmas), `Width/WordMatchings.lean`
 (`wordMatching`), `Width/GradedFiniteness.lean` (`nodes_pair_le`), `Width/PathValues.lean`
 (`over_of_flowOf`), `Width/OrderValues.lean`, `Width/RouteRelations.lean` and
@@ -117,7 +119,6 @@ theorem satisfiesHeight_of_connected {P : ι → Clause Symbol} {R : Symbol → 
     SatisfiesHeight P R d := by
   classical
   intro Γ hΓ
-  have hb := fun l (hl : l ∈ Γ.links) => hΓ.inst_lt hl
   let Good : (Nat → Prop) → (Nat → Term Symbol) → Prop := fun S τ =>
     SolvesOn P Γ S τ ∧ (∀ x y, Term.Absent y (τ x)) ∧
       ∀ o a, S o.inst → Γ.literal P o = some a → R a.symbol →
@@ -126,13 +127,11 @@ theorem satisfiesHeight_of_connected {P : ι → Clause Symbol} {R : Symbol → 
     intro n hn
     have hS : ∀ l ∈ Γ.links, Γ.Reaches n l.1.inst → Γ.Reaches n l.2.inst :=
       fun l hl => (reaches_link_iff n hl).1
-    obtain ⟨σ, hσ, hg, hh⟩ := h _ (isMatching_restrict hΓ hS) (connected_restrict hn)
-    refine ⟨fun z => σ (renameSlots (renumber Γ (Γ.Reaches n)) z),
-      solvesOn_of_restrict hb hS hσ, fun x y => hg _ y, fun o a ho ha hR => ?_⟩
-    have hk : o.inst ∈ kept Γ (Γ.Reaches n) :=
-      mem_kept.mpr ⟨Interaction.inst_lt_of_literal_eq_some ha, ho⟩
-    have h₁ := hh (o.relabel (renumber Γ (Γ.Reaches n))) a
-      (by rw [literal_restrict hk]; exact ha) hR
+    obtain ⟨σ, hσ, hg, hh⟩ := h _ (hΓ.restrict (Γ.Reaches n)) (connected_restrict_reaches hn)
+    refine ⟨fun z => σ (renameSlots (rank (Γ.Reaches n)) z),
+      solvesOn_of_solves_restrict hS hσ, fun x y => hg _ y, fun o a ho ha hR => ?_⟩
+    have h₁ := hh (o.relabel (rank (Γ.Reaches n))) a
+      (by rw [Interaction.literal_restrict P ho]; exact ha) hR
     simp only [Term.subst_rename, renameSlots_slot, Occurrence.relabel_inst] at h₁ ⊢
     exact h₁
   let pick : (Nat → Prop) → Nat → Term Symbol := fun S =>
