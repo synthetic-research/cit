@@ -156,6 +156,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafFacts
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafPartition
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NegativeLeaves
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProofNets
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
