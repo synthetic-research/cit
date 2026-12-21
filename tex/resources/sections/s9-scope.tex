@@ -521,7 +521,8 @@ narrows.
   and bounds the levels explicitly
   (Theorems~\ref{frag:thm-halving-machines}
   and~\ref{frag:thm-level-bound}). What does deciding it cost when the
-  arrow graph has a cycle of negative weight? Is deciding (H) still
+  arrow graph has a cycle of negative weight, where (H) can hold with levels
+  exponential in $n$ (Example~\ref{frag:ex-pop})? Is deciding (H) still
   PSPACE-hard on sums of check-and-double flows with one check each that
   drop no slot?
 \item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
@@ -585,10 +586,17 @@ narrows.
   Without halving slots, the least uniform height is computed
   (Theorem~\ref{frag:thm-doubling}), and at depth $2$ the largest level
   under (H) lies between $9$ and $16$ (Example~\ref{frag:ex-level-nine});
-  what is it? Is $m + 1$, the largest level of the conveyor, the largest
-  level of the machines $f + S$ under (H), for $f$ a check-and-double flow
-  with one check that drops no slot, at every depth, as it is at depths $2$
-  and $3$ (Section~\ref{frag:sec-doubling})? With halving slots, bounded
+  what is it? For $f$ a check-and-double flow with one check that drops no
+  slot, the machine $f + S$ satisfies (H) and has $L \le m + 1$ when $f$
+  satisfies condition (C) of Section~\ref{frag:sec-doubling}, with equality
+  exactly for the twisted registers $R_{r, t}$ with $t$ odd, up to renaming
+  (Proposition~\ref{frag:prop-one-check} and
+  Corollary~\ref{frag:cor-reaching-top}). Is $m + 1$ the largest level of
+  these machines under (H) also when $f$ fails (C)? At depths $2$ and $3$
+  it is: there each of them that satisfies (H) has $L \le 1 + m_O$, and $L
+  \le m_O$ when $f$ fails (C), for the number $2m_O$ of the slots of the
+  orbit of the checked slot. Do these two bounds hold at every depth? With
+  halving slots, bounded
   levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
   uniform height is not $r + L$ plus a constant
   (Proposition~\ref{frag:prop-halving}(3)). Under (H), it is at most $r + L

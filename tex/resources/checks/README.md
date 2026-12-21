@@ -319,9 +319,22 @@ programmes.
   a halving slot. Of the 120 and 280 machines whose arrow graph has no
   cycle of negative weight, none fails: 87 and 135 meet the criterion, and
   the others reach a level above 12, as `frag:thm-no-negative-cycle`(1)
-  requires. Supports `frag:ex-level-seven`, `frag:ex-level-nine`,
-  `frag:thm-halving-machines` and `frag:thm-no-negative-cycle`. 0.8 s.
-  `3f38f988591f50df`. Its output is that of its first run in this form,
+  requires. For the counter Q_r and the machine Q_r + pop of `frag:ex-pop`,
+  at depths 2 and 3: the printed maps agree with that level map on [0, 3]^4
+  and [0, 2]^8; pop has the halving slot 0 and the arrow 0 -> 0 of weight
+  -1, so the arrow graph has a cycle of negative weight, while Q_r has no
+  halving slot; the vectors T_w(0) of Q_r and of Q_r + pop are finitely
+  many, with the largest level 2^(n-2) - 1, 3 and 63, for both, the bits
+  at most 1, and T_pop <= T_count0 at each vector of Q_r + pop; G(P) gives
+  (H) and the same L for Q_r; Pi(P) gives (H) for Q_r + pop, and every
+  closed word of at most 4 letters at depth 2, and 3 at depth 3, unifies
+  within the height of the theorem; and fill with 2^(n-2) - 2 letters
+  count_i, each for the lowest bit at 1, reaches the vector with 2^(n-2) - 2
+  at the slot 0 and 1 at b_0, where the arrow 0 -> 0 of pop is open and
+  lowers the level by 1, and count_0 reaches 2^(n-2) - 1. Supports
+  `frag:ex-level-seven`, `frag:ex-level-nine`, `frag:thm-halving-machines`,
+  `frag:thm-no-negative-cycle` and `frag:ex-pop`. 4.2 s.
+  `0d7918a40046d371`. Its output is that of its first run in this form,
   reproduced byte for byte.
 - `check_H_one_check_census.py`. The machines f + S for a check-and-double
   flow f with one check that drops no slot, given by the two slots c and e
@@ -342,9 +355,29 @@ programmes.
   are those of the twisted registers R(3, t) with t odd. Twisted registers
   at depths 2, 3 and 4, for every t: all satisfy (H), with L = 1 + m/gcd(t,
   m) for t != m and L = 1 for t = m; R(r, n - 1) is the conveyor K_r.
-  Supports the computation after `frag:prop-conveyor`. 6.9 s.
-  `c2127299de8f9f5b`. Its output is that of its first run, reproduced byte
-  for byte.
+  One check commuting with the swap: for every flow, the script computes
+  the completion, the orbit O of e under it and the swap, condition (C) and
+  m_O = |O|/2, and, under (C) with c in O, the group G_O, checked to act
+  regularly on O, and the orders n_tau and m_tau of the element tau with
+  tau(e) = c. Depth 2: 96 of the 288 flows satisfy (C), all of them
+  commuting with the swap on all slots. Depth 3, weighted by the orbits:
+  107,520 of the 2,257,920 flows satisfy (C), 21,504 of them commuting
+  with the swap on all slots; renaming keeps these data (checked on 300
+  flows). At both depths, every flow with (C) satisfies (H) with the L of
+  `frag:prop-one-check`, and a search of the vectors T_w(0) finds the
+  level L at e exactly when c lies in O (2,416 searches at depth 3), as
+  `frag:cor-one-check-height` requires through `frag:cor-check-double`;
+  every flow with c outside O satisfies (H) with L = 1 (32 at depth 2,
+  172,032 at depth 3); every flow with (H) has L <= 1 + m_O, and L <= m_O
+  when it fails (C); and at depth 3 the 1,536 flows with (C) of level 5
+  are renamings of the twisted registers R(3, t) with t odd. For the
+  twisted registers at depths 2 to 6, (C) holds on all slots, O is all the
+  slots, n_tau = n/gcd(t, n) and m_tau = m/gcd(t, m), so that
+  `frag:prop-one-check` gives the levels of `frag:cor-twisted`. Supports
+  the computation after `frag:prop-conveyor`, `frag:prop-one-check`,
+  `frag:cor-one-check-height`, `frag:cor-twisted` and
+  `frag:cor-reaching-top`. 25.5 s. `3fcad6c08e97cc9e`. Its output is that
+  of its first run in this form, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
 

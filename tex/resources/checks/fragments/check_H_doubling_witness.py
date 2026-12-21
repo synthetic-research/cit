@@ -1,4 +1,5 @@
-"""Doubling machines: levels 7 and 9 at depth 2, and the level graph (Section 7).
+"""Doubling machines: levels 7 and 9 at depth 2, the level graph, and a pop at
+exponential level (Section 7).
 
 A doubling machine of depth r has n = 2^r slots, numbered 0 to n - 1, and
 the swap S moves the slot s to s + n/2 modulo n. A machine flow is given by
@@ -34,8 +35,19 @@ The script
 Machines: the depth-2 witnesses A + B + C + S of Example "A level 7 at
 depth 2" and f_0 + ... + f_4 + S of Example "A level 9 at depth 2" (their
 printed maps and words are followed step by step), the flow g of
-Example "Halving", the flow C_2 of Proposition "Halving slots"(3), and
-random machines with halving slots at depths 1 and 2 (fixed seeds).
+Example "Halving", the flow C_2 of Proposition "Halving slots"(3), the
+counter Q_r and the machine Q_r + pop of Example "A pop at exponential
+level" at depths 2 and 3, and random machines with halving slots at depths
+1 and 2 (fixed seeds). For the counter, the script checks the printed maps
+of its flows against Lemma "Levels" on small vectors; that pop has the
+halving slot 0 and the arrow 0 -> 0 of weight -1, so that the arrow graph
+has a cycle of negative weight, while Q_r has no halving slot; that the
+vectors T_w(0) of Q_r and of Q_r + pop are finitely many, with the largest
+level 2^(n-2) - 1 for both and levels at most 1 at the bits, and that
+T_pop <= T_count0 at each of them; G(P) for Q_r; the verdict of Pi(P) for
+Q_r + pop; and the word of the example that reaches the vector with
+2^(n-2) - 2 at the slot 0 and 1 at the bit b_0, where the arrow 0 -> 0 of
+pop is open.
 
 Standard library only; a mismatch raises an exception.
 """
@@ -637,10 +649,111 @@ def random_tests(r, seed, count, cap, max_letters):
              tally['holds'], holds_halving, holds_negative, max_letters, in_n, in_n_holds, cap))
 
 
+def counter_flows(r, with_pop):
+    """The flows fill, count_0, ..., count_{n-3} (and pop) of the counter."""
+    n, m = 2 ** r, 2 ** (r - 1)
+    bits = [s for s in range(n) if s not in (0, m)]
+    flows = []
+    left = [('var', 'a%d' % s) for s in range(n)]
+    right = [('var', 'z0') if s == 0 else ('var', 'zm') if s == m else ('dbl', 'd%d' % s)
+             for s in range(n)]
+    flows.append(('fill', left, right))
+    for i, bi in enumerate(bits):
+        left, right = [None] * n, [None] * n
+        left[0], left[bi], right[0] = ('var', 'y'), ('pair', 'y', "y'"), ('dbl', "y'")
+        for j, bj in enumerate(bits):
+            if j > i:
+                left[bj] = right[bj] = ('var', 'k%d' % j)
+            elif j < i:
+                left[bj], right[bj] = ('var', 'x%d' % j), ('dbl', 'd%d' % j)
+        right[bi] = ('var', 'nb')
+        left[m], right[m] = ('var', 'xm'), ('var', 'nm')
+        flows.append(('count%d' % i, left, right))
+    if with_pop:
+        left, right = [None] * n, [None] * n
+        left[0], left[bits[0]], right[0] = ('pair', 'u', 'w'), ('pair', 'u', 'x'), ('var', 'x')
+        for j, bj in enumerate(bits):
+            if j > 0:
+                left[bj] = right[bj] = ('var', 'k%d' % j)
+        right[bits[0]] = ('var', 'nb')
+        left[m], right[m] = ('var', 'xm'), ('var', 'nm')
+        flows.append(('pop', left, right))
+    return flows, bits
+
+
+def counter():
+    """Example "A pop at exponential level", at depths 2 and 3."""
+    for r, cap, letters in ((2, 12, 4), (3, 70, 3)):
+        n, m = 2 ** r, 2 ** (r - 1)
+        top = 2 ** (n - 2) - 1
+        flows, bits = counter_flows(r, False)
+        Q = Machine('Q_%d' % r, r, flows)
+        QP = Machine('Q_%d + pop' % r, r, counter_flows(r, True)[0])
+        pop, count0 = QP.by_name['pop'], QP.by_name['count0']
+        # the printed maps
+        grid = [()]
+        for _ in range(n):
+            grid = [k + (a,) for k in grid for a in range(3 if r == 3 else 4)]
+        for k in grid:
+            want = [1 if s in bits else 0 for s in range(n)]
+            require(QP.by_name['fill'].level_map(k) == tuple(want), ('fill', k))
+            for i, bi in enumerate(bits):
+                want = [0] * n
+                want[0] = g(k[bi], k[0])
+                for j, bj in enumerate(bits):
+                    want[bj] = k[bj] if j > i else (1 if j < i else 0)
+                require(QP.by_name['count%d' % i].level_map(k) == tuple(want), ('count', i, k))
+            want = [0] * n
+            want[0] = max(0, k[bits[0]] - 1, k[0] - 1) if k[bits[0]] >= 1 else 0
+            for j, bj in enumerate(bits):
+                if j > 0:
+                    want[bj] = k[bj]
+            require(pop.level_map(k) == tuple(want), ('pop', k))
+        require(pop.halving == [0], ('pop: halving slots', pop.halving))
+        require(all(not f.halving for f in Q.flows), 'Q_r: a halving slot')
+        require(pop.arrow.get(0) == 0 and pop.dbl[0] - pop.pr[0] == -1, 'pop: the arrow 0 -> 0')
+        require(negative_cycle(QP), 'Q_r + pop: no cycle of negative weight')
+        orbit_q, orbit_qp = Q.orbit(cap), QP.orbit(cap)
+        require(orbit_q is not None and orbit_qp is not None, (r, 'levels above the cap'))
+        vq, vqp = set(orbit_q), set(orbit_qp)
+        require(max(max(k) for k in vq) == top and max(max(k) for k in vqp) == top,
+                (r, 'largest levels', top))
+        require(all(k[b] <= 1 for k in vqp for b in bits), (r, 'a bit above 1'))
+        for k in vqp:
+            require(all(a <= b for a, b in zip(pop.level_map(k), count0.level_map(k))),
+                    (r, k, 'T_pop above T_count0'))
+        bad, value = token_graph(Q)
+        require(not bad and value == top, ('Q_r: G(P)', bad, value))
+        verdict, data = theorem_h(QP, cap, letters)
+        require(verdict == 'holds' and data[0] == top, ('Q_r + pop: level graph', verdict, data))
+        # the word of the example: fill, then the count of the lowest bit at 1
+        k = Q.apply('fill', tuple([0] * n))
+        for _ in range(top - 1):
+            i = min(j for j, bj in enumerate(bits) if k[bj] == 1)
+            k = Q.apply('count%d' % i, k)
+        want = [0] * n
+        want[0], want[bits[0]] = top - 1, 1
+        require(k == tuple(want) and k in vq, (r, k, 'the vector of the pop'))
+        require(pop.is_open(0, 0, k) and pop.level_map(k)[0] == top - 2, (r, 'the pop'))
+        require(Q.apply('count0', k)[0] == top, (r, 'one more count0'))
+        print('counter at depth %d: the printed maps agree with Lemma "Levels" on [0, %d]^%d; '
+              'pop has the halving slot 0 and the arrow 0 -> 0 of weight -1, so Delta(P) has a '
+              'cycle of negative weight, and Q_%d has no halving slot; the vectors T_w(0) are '
+              'finitely many for Q_%d and for Q_%d + pop, with largest level 2^(n-2) - 1 = %d for '
+              'both, the bits at most 1, and T_pop <= T_count0 at each vector of Q_%d + pop; G(P) '
+              'of Q_%d gives (H) and L = %d; Pi(P) gives (H) for Q_%d + pop, and every closed word '
+              'of at most %d letters unifies within the height of the theorem; fill and %d letters '
+              'count_i, each for the lowest bit at 1, reach the vector with %d at the slot 0 and 1 '
+              'at b_0, where the arrow 0 -> 0 of pop is open and lowers the level to %d'
+              % (r, 2 if r == 3 else 3, n, r, r, r, top, r, r, top, r, letters, top - 1, top - 1,
+                 top - 2))
+
+
 def main():
     witness()
     witness_nine()
     controls()
+    counter()
     random_tests(1, 61, 200, 12, 4)
     random_tests(2, 62, 600, 12, 4)
     print('all comparisons agree')

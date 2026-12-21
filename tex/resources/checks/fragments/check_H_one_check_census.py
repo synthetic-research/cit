@@ -46,6 +46,37 @@ The script
   R(r, n - 1) is the conveyor K_r. The script computes (H) and L for every
   t at depths 2, 3 and 4.
 
+One check that commutes with the swap. For every flow, the script computes
+the completion pi-hat of f (c -> o, e -> new, and pi on the other slots),
+the orbit O of e under pi-hat and the swap sigma (s -> s + m), whether the
+two commute on O (condition (C)) and whether they commute on all slots,
+m_O = |O|/2, and, under (C) with c in O, the group G_O that they induce on
+O (checked to act regularly: as many elements as O has slots), the element
+tau of G_O with tau(e) = c, its order n_tau and its order m_tau modulo
+sigma, the least i >= 1 with tau^i the identity or sigma on O. On all flows
+of depths 2 and 3 (weighted by the sizes of the orbits at depth 3), it
+checks
+- Proposition "One check commuting with the swap": under (C), f + S
+  satisfies (H), with L = 1 when c lies outside O and L = 1 + min(m_tau,
+  n_tau - 2) otherwise;
+- Corollary "Least uniform height of one check", through Corollary
+  "Check-and-double flows": under (C), a search of the vectors T_w(0) finds
+  one with the level L at e exactly when c lies in O;
+- that every flow with c outside O, commuting or not, satisfies (H) with
+  L = 1;
+- that every flow with (H) has L <= 1 + m_O, and L <= m_O when it does not
+  satisfy (C);
+and it counts the flows that satisfy (C), and those that commute with the
+swap on all slots (96 at depth 2, 21,504 at depth 3). At depth 3 it checks
+on a sample that renaming by a permutation that commutes with the swap
+keeps these data, and that the flows with (C) of level m + 1 are renamings
+of the twisted registers R(3, t) with t odd (Corollary "Who reaches
+m + 1"). For the twisted registers at depths 2 to 6 it checks (C) on all
+slots, O = all slots, n_tau = n/gcd(t, n) and m_tau = m/gcd(t, m), so that
+the proposition gives L = 1 + m/gcd(t, m) for t != m and L = 1 for t = m,
+which is 1 + m exactly for t odd (Corollaries "Twisted registers" and "Who
+reaches m + 1").
+
 Standard library only; a mismatch raises an exception.
 """
 
@@ -506,11 +537,204 @@ def registers():
               % (r, n - 1, ' '.join(map(str, values)), m, r, n - 1, values[-1]))
 
 
+# ---------------------------------------------------------------------------
+# One check that commutes with the swap
+
+def completion(n, flow):
+    c, e, o, new, pi = flow
+    hat = list(pi)
+    hat[c] = o
+    hat[e] = new
+    require(sorted(hat) == list(range(n)), (flow, 'the completion is not a permutation'))
+    return tuple(hat)
+
+
+def group_data(n, flow):
+    """The orbit O of e under the completion and the swap; (C) on O and on
+    all slots; m_O; and, under (C) with c in O, n_tau and m_tau."""
+    c, e = flow[0], flow[1]
+    m = n // 2
+    hat = completion(n, flow)
+    sigma = tuple((s + m) % n for s in range(n))
+    orb = {e}
+    todo = [e]
+    while todo:
+        x = todo.pop()
+        for y in (hat[x], sigma[x]):
+            if y not in orb:
+                orb.add(y)
+                todo.append(y)
+    require(len(orb) % 2 == 0, (flow, 'an orbit of odd size'))
+    data = {'m_O': len(orb) // 2, 'c_in_O': c in orb,
+            'C': all(hat[sigma[x]] == sigma[hat[x]] for x in orb),
+            'global': all(hat[sigma[x]] == sigma[hat[x]] for x in range(n))}
+    if not (data['C'] and data['c_in_O']):
+        return data
+    ident = tuple(range(n))
+    gens = (tuple(hat[x] if x in orb else x for x in range(n)),
+            tuple(sigma[x] if x in orb else x for x in range(n)))
+    group = {ident}
+    todo = [ident]
+    while todo:
+        p = todo.pop()
+        for q in gens:
+            qp = tuple(q[p[x]] for x in range(n))
+            if qp not in group:
+                group.add(qp)
+                todo.append(qp)
+    require(len(group) == len(orb), (flow, 'G_O does not act regularly on O'))
+    taus = [p for p in group if p[e] == c]
+    require(len(taus) == 1, (flow, 'tau is not unique'))
+    tau = taus[0]
+    power, i, m_tau = tau, 1, None
+    while True:
+        if m_tau is None and power in (ident, gens[1]):
+            m_tau = i
+        if power == ident:
+            break
+        power = tuple(tau[power[x]] for x in range(n))
+        i += 1
+    data.update(n_tau=i, m_tau=m_tau)
+    return data
+
+
+def predicted(data):
+    if not data['c_in_O']:
+        return 1
+    return 1 + min(data['m_tau'], data['n_tau'] - 2)
+
+
+def level_at_e(n, flow, L):
+    """Whether some vector T_w(0) has the level L at the slot e; the search
+    ends, as the levels are bounded under (H)."""
+    e = flow[1]
+    zero = tuple([0] * n)
+    seen = {zero}
+    todo = [zero]
+    while todo:
+        k = todo.pop()
+        if k[e] == L:
+            return True
+        for k2 in (level_map(n, flow, k), swap(n, k)):
+            if k2 not in seen:
+                seen.add(k2)
+                todo.append(k2)
+    return False
+
+
+def check_commuting(n, flow, holds, L, tally, weight):
+    m = n // 2
+    data = group_data(n, flow)
+    if not data['c_in_O']:
+        require(holds and L == 1, (flow, 'c outside O, but not (H) with L = 1'))
+        tally['outside'] = tally.get('outside', 0) + weight
+    if holds:
+        require(L <= 1 + data['m_O'], (flow, L, data['m_O'], 'L above 1 + m_O'))
+        if not data['C']:
+            require(L <= data['m_O'], (flow, L, data['m_O'], 'L above m_O without (C)'))
+    if data['global']:
+        tally['global'] = tally.get('global', 0) + weight
+    if not data['C']:
+        return data
+    tally['C'] = tally.get('C', 0) + weight
+    require(holds, (flow, '(C), but (H) fails'))
+    require(L == predicted(data), (flow, L, data, 'L differs from the proposition'))
+    require(L <= 1 + m, (flow, L, 'L above 1 + m'))
+    require(level_at_e(n, flow, L) == data['c_in_O'],
+            (flow, L, data, 'the level L at e and c in O disagree'))
+    tally['searched'] = tally.get('searched', 0) + 1
+    return data
+
+
+def commuting_two():
+    n = 4
+    tally = {}
+    for flow in all_flows(n):
+        holds, L = evaluate(n, flow)
+        check_commuting(n, flow, holds, L, tally, 1)
+    require(tally.get('global') == 96, ('depth 2: flows commuting on all slots', tally))
+    print('one check commuting with the swap, depth 2: %d of the 288 flows satisfy (C), %d of '
+          'them commuting with the swap on all slots; each satisfies (H), with L = 1 if c lies '
+          'outside O and L = 1 + min(m_tau, n_tau - 2) otherwise, G_O acts regularly on O, and '
+          'a search finds a vector T_w(0) with the level L at e exactly when c lies in O; the '
+          '%d flows with c outside O, with (C) or not, satisfy (H) with L = 1; every flow with '
+          '(H) has L <= 1 + m_O, and L <= m_O when it does not satisfy (C)'
+          % (tally['C'], tally['global'], tally['outside']))
+
+
+def commuting_three(rng):
+    n, m = 8, 4
+    group = centraliser(n)
+    keys = ('m_O', 'c_in_O', 'C', 'global', 'n_tau', 'm_tau')
+    for _ in range(300):
+        c, e = rng.sample(range(n), 2)
+        o, new = rng.sample(range(n), 2)
+        flow = rng.choice(list(flows_at(n, (c, e, o, new))))
+        psi = rng.choice(group)
+        d1, d2 = group_data(n, flow), group_data(n, rename(n, psi, flow))
+        require(all(d1.get(key) == d2.get(key) for key in keys),
+                (flow, psi, 'renaming changed the data of the orbit'))
+    quads = [(c, e, o, new) for c in range(n) for e in range(n) if e != c
+             for o in range(n) for new in range(n) if new != o]
+    reps = {}
+    for q in quads:
+        key = min(tuple(tau[x] for x in q) for tau in group)
+        reps.setdefault(key, []).append(q)
+    tally = {}
+    top_weight = 0
+    top_flows = []
+    for key, members in sorted(reps.items()):
+        weight = len(members)
+        for flow in flows_at(n, key):
+            holds, L = evaluate(n, flow)
+            data = check_commuting(n, flow, holds, L, tally, weight)
+            if data['C'] and L == m + 1:
+                top_flows.append(flow)
+                top_weight += weight
+    require(tally.get('global') == 21504, ('depth 3: flows commuting on all slots', tally))
+    odd = set()
+    for t in (1, 3, 5, 7):
+        odd |= orbit(n, group, twisted(n, t))
+    require(all(flow in odd for flow in top_flows),
+            'depth 3: a flow with (C) of level 5 that is not a twisted register')
+    require(top_weight == 1536, ('depth 3: flows with (C) of level 5', top_weight))
+    print('one check commuting with the swap, depth 3: renaming by the permutations that '
+          'commute with the swap keeps O, m_O, (C), n_tau and m_tau on a sample of 300 flows; '
+          '%d of the 2257920 flows satisfy (C), %d of them commuting with the swap on all '
+          'slots; each satisfies (H), with L = 1 if c lies outside O and L = 1 + min(m_tau, '
+          'n_tau - 2) otherwise, G_O acts regularly on O, and a search of the vectors T_w(0), '
+          'one for each of the %d evaluated flows with (C), finds the level L at e exactly when '
+          'c lies in O; the %d flows with c outside O satisfy (H) with L = 1; every flow with '
+          '(H) has L <= 1 + m_O, and L <= m_O when it does not satisfy (C); the %d flows with '
+          '(C) of level 5 = m + 1 are renamings of R(3, t) with t = 1, 3, 5, 7'
+          % (tally['C'], tally['global'], tally['searched'], tally['outside'], top_weight))
+
+
+def commuting_registers():
+    for r in range(2, 7):
+        n, m = 2 ** r, 2 ** (r - 1)
+        for t in range(1, n):
+            data = group_data(n, twisted(n, t))
+            require(data['C'] and data['global'] and data['c_in_O'] and data['m_O'] == m,
+                    (r, t, data, 'twisted register: (C), O'))
+            require(data['n_tau'] == n // gcd(t, n) and data['m_tau'] == m // gcd(t, m),
+                    (r, t, data, 'twisted register: n_tau, m_tau'))
+            want = 1 if t == m else 1 + m // gcd(t, m)
+            require(predicted(data) == want, (r, t, data, want, 'twisted register: L'))
+            require((want == 1 + m) == (t % 2 == 1), (r, t, want, 'twisted register: 1 + m'))
+    print('twisted registers at depths 2 to 6: each commutes with the swap on all slots, O is '
+          'all the slots, n_tau = n/gcd(t, n) and m_tau = m/gcd(t, m), so the proposition gives '
+          'L = 1 + m/gcd(t, m) for t != m and L = 1 for t = m, which is 1 + m exactly for t odd')
+
+
 def main():
     rng = random.Random(2026)
     depth_two(rng)
     depth_three(rng)
     registers()
+    commuting_two()
+    commuting_three(rng)
+    commuting_registers()
     print('all comparisons agree')
 
 

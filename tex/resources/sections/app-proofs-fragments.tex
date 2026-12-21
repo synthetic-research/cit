@@ -3126,59 +3126,266 @@ closed under complement, which gives (2).
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{frag:prop-conveyor}]
-The flow $K_r$ has the check $(c, e, o) = (0, 1, 1)$, and its map is
-$T(k)_0 = k_{n-1}$, $T(k)_1 = g(k_0, k_1)$, $T(k)_2 = 0$ and $T(k)_{s+1} =
-k_s$ for $2 \le s \le n - 2$, with $g$ as for the example above. After a
-word with $i$ letters $K_r$ and $i'$ letters $S$, let $D :=
-i + m i'$ and give the slot $s$ the \emph{position} $D - s$,
-modulo $n$; a level that $K_r$ or $S$ moves keeps its position. Let
-$\delta := D - 1$, the position of the slot $1$. Then $S$ adds $m$ to
-$\delta$, and $K_r$ adds $1$ to $\delta$, writes $0$ at the position
-$\delta$ and writes at $\delta + 1$ the level $g(k_c, k_e)$ of the levels
-$k_c$ and $k_e$ there and at $\delta$ before; call this a \emph{deposit} at
-$\delta + 1$. Call a position occupied when its level is $1$ or more; a
-position is occupied exactly when the last $K_r$ that wrote at it made a
-deposit there, and as each $K_r$ writes $0$ somewhere, some position is
-not occupied.
-
-\emph{Runs.} Let the positions $p, p + 1, \dots, p + l - 1$ be occupied, and
-$p - 1$ and $p + l$ not, a \emph{run} of length $l$, with its \emph{back}
-at $p$. The deposit at $q + 1$ wrote $0$ at $q$, so when $q$ and $q + 1$
-are both occupied, the deposit at $q$ is the later one. Let $l \ge m + 2$.
-Just after the deposit at $p + 1$, $\delta = p + 1$, and the positions $p +
-1$ and $p + 1 + m$, whose deposit came earlier, are occupied and are not
-written at again. But $K_r$ writes at $\delta$, and $S$ moves $\delta$
-between these two positions only; so no $K_r$ follows, against the later
-deposit at $p$. So every run has length at most $m + 1$.
-
-\emph{Bound.} For an occupied position $q$, let $x(q)$ be its level less
-$1$, and $\rho(q)$ the number of occupied positions $q + 1, q + 2, \dots$
-before the first one that is not. We show $x(q) + \rho(q) \le m$ after
-every word, by induction. A letter $S$ changes neither. A letter $K_r$
-leaves $\delta$ unoccupied, so the deposit at $\delta + 1$ extends no run
-behind it, and it shortens the run through $\delta$; the numbers $\rho$ of
-the other positions do not grow. At $\delta + 1$: if $\delta + 1$ was not
-occupied, the new level is $1$, and $x + \rho \le m$ as its run has length
-$1 + \rho \le m + 1$; if $\delta + 1$ was occupied and $\delta$ not, the
-level does not change; if both were, the new level less $1$ is $\max(x(\delta
-+ 1), x(\delta) + 1)$, and $x(\delta) + 1 + \rho(\delta + 1) = x(\delta) +
-\rho(\delta) \le m$. So the levels are at most $m + 1$, and by
-Theorem~\ref{frag:thm-doubling} $K_r + S$ satisfies (H) and $\UH$.
+The flow $K_r$ is the twisted register $R_{r, n-1}$, and $\gcd(n - 1, m) =
+1$; so Corollary~\ref{frag:cor-twisted} gives \textup{(H)}, $\UH$, $L = m +
+1$ and the least uniform height $r + m + 2$. It remains to show that the
+word of the statement reaches the level $m + 1$. The flow $K_r$ has the
+check $(c, e, o) = (0, 1, 1)$, and its map is $T(k)_0 = k_{n-1}$, $T(k)_1 =
+g(k_0, k_1)$, $T(k)_2 = 0$ and $T(k)_{s+1} = k_s$ for $2 \le s \le n - 2$,
+with $g$ as for the example above. After a word with $i$ letters $K_r$ and
+$i'$ letters $S$, let $D := i + m i'$ and give the slot $s$ the
+\emph{position} $D - s$, modulo $n$, the opposite of its position in the
+proof of Proposition~\ref{frag:prop-one-check}; a level that $K_r$ or $S$
+moves keeps its position. Let $\delta := D - 1$, the position of the slot
+$1$. Then $S$ adds $m$ to $\delta$, and $K_r$ adds $1$ to $\delta$, writes
+$0$ at the position $\delta$ and writes at $\delta + 1$ the level $g(k_c,
+k_e)$ of the levels $k_c$ and $k_e$ there and at $\delta$ before; call this
+a \emph{deposit} at $\delta + 1$. Call a position occupied when its level
+is $1$ or more; a position is occupied exactly when the last $K_r$ that
+wrote at it made a deposit there.
 
 \emph{The word.} The first $K_r$ makes a deposit at $0$, with $\delta = 0$.
 For $j = 1, \dots, m$, the $j$-th block $S K_r^{m-1}$ moves $\delta$ from
 $1 - j$ to $m + 1 - j$, writes $0$ at $m + 1 - j, \dots, 2m - 1 - j$, and
 makes a deposit of level $1$ at $2m - j \equiv -j$, ending with $\delta
 = -j$; these positions are not among the occupied ones $1 - j, \dots, 0$.
-So after the $m$ blocks the run $-m, \dots, 0$, of length $m + 1$, has
-level $1$ everywhere and $\delta = -m$ at its back, and each of the next
-$m$ letters $K_r$ finds $\delta$ and $\delta + 1$ occupied and raises the
-level at $\delta + 1$ to $1$ more than the level at $\delta$; so the
-position $0$, the slot $1$, gets the level $m + 1$. So $L = m + 1$, and
-$a_k(y) \ge k_1 = L$ at the vector $k$ of this word, for the variable $y$
-of the pair slot $0$, which also sits at the slot $1$; by
-Theorem~\ref{frag:thm-doubling}(2) the least uniform height is $r + L + 1
-= r + m + 2$.
+So after the $m$ blocks the $m + 1$ positions $-m, \dots, 0$ hold the
+level $1$, and $\delta = -m$; each of the next $m$ letters $K_r$ finds
+$\delta$ and $\delta + 1$ occupied and raises the level at $\delta + 1$ to
+$1$ more than the level at $\delta$. So the position $0$, the slot $1$,
+gets the level $m + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-one-check}]
+Let $P := f + S$. We follow the walks of the token graph $G(P)$ of
+Theorem~\ref{frag:thm-doubling} in positions, and count their edges of
+weight $1$.
+
+\emph{Step 0: the token graph.} The slots $s \notin \{c, e\}$ of $t$ are
+move slots, with the targets $\pi(s)$; $c$ and $e$ are piece slots; and the
+only double of $t'$ is at $o$. So $\Phi_f(\Omega) = \{o\} \cup \pi(\Omega
+\setminus \{c, e\}) = \hat\pi((\Omega \setminus \{e\}) \cup \{c\})$. From a
+vertex $(\Omega, s)$, the letter $f$ gives an edge of weight $0$ to
+$(\Phi_f(\Omega), \hat\pi(s))$ when $s \ne e$: for $s = c$, the piece of
+$c$ holds $y'$, and $1 - \mathrm{pr}_c = 0$. When $s = e$, it gives an edge
+of weight $1$ to $(\Phi_f(\Omega), o)$ if $c \in \Omega$, as the piece of
+$e$ then holds $y'$, and no edge if $c \notin \Omega$. The letter $S$ gives
+an edge of weight $0$ to $(\Phi_S(\Omega), \bar s)$. As $f$ has no halving
+slot, Theorem~\ref{frag:thm-doubling} applies: if the weights of the walks
+of $G(P)$ are bounded, no cycle has an edge of weight $1$, so $P$ satisfies
+\textup{(H)} and $\UH$, and $L$ is $1$ plus the largest weight of a walk;
+and $L \ge 1$, as $f$ puts a token at $o$.
+
+\emph{Step 1: $c \notin O$.} By Step 0, for every word $w$, the set
+$\Phi_w(\emptyset)$ lies in the orbit of $c$, the set of the slots reached
+from $c$ by applying $\hat\pi$ and $\sigma$. Two orbits are equal or
+disjoint; so if $c \notin O$, $e$ never holds a token, $G(P)$ has no vertex
+$(\Omega, e)$ and no edge of weight $1$, and $L = 1$. This step does not
+use (C).
+
+\emph{Step 2: positions.} Let now $c \in O$; then $O$ is also the orbit of
+$c$, and the tokens lie in $O$. By (C), the restrictions of $\hat\pi$ and
+$\sigma$ to $O$ commute, so the group $G_O$ that they generate is
+commutative, and it sends $e$ to every slot of $O$. An element $\gamma$ of
+$G_O$ that fixes $e$ fixes every slot $\gamma'(e)$ with $\gamma' \in G_O$,
+as $\gamma\gamma'(e) = \gamma'\gamma(e)$, so it is the identity. So each
+slot of $O$ is $\gamma(e)$ for exactly one $\gamma \in G_O$, $G_O$ has
+$2m_O$ elements, and $\tau$ is well defined; $\tau$ is not the identity, as
+$c \ne e$, so it fixes no slot of $O$. The restriction of $\sigma$ has
+order $2$, as $\sigma$ fixes no slot, and the quotient of $G_O$ by $\{1,
+\sigma\}$ is cyclic of order $m_O$, generated by the class of $\hat\pi$;
+$m_\tau$ is the order of the class of $\tau$, so $m_\tau$ divides $m_O$,
+and as $\tau^{m_\tau} \in \{1, \sigma\}$, $n_\tau$ is $m_\tau$ or $2
+m_\tau$.
+
+For a word $w = w_1 \cdots w_l$, let $\hat w := \hat w_l \circ \dots \circ
+\hat w_1$ on $O$, with $\hat f := \hat\pi$ and $\hat S := \sigma$; the
+\emph{position} of a slot $x \in O$ after $w$ is $\hat w^{-1}(x)$, and the
+position of $e$ is $E_w := \hat w^{-1}(e)$. As $G_O$ is commutative, the
+position of $c$ is $\hat w^{-1}(\tau(e)) = \tau(E_w)$, and $E_{wf} =
+\hat\pi^{-1}(E_w)$ and $E_{wS} = \sigma(E_w)$. The positions of the tokens
+after $w$ form the set $V_w := \hat w^{-1}(\Phi_w(\emptyset))$. A letter
+$S$ keeps it, and by Step 0 a letter $f$ turns it into $(V_w \setminus
+\{E_w\}) \cup \{\tau(E_w)\}$: it \emph{visits} $E_w$, clearing $E_w$ and
+filling $\tau(E_w)$. As $V$ starts empty, a position $q$ holds a token
+after $w$ exactly when some letter $f$ of $w$ visits $q$ or $\tau^{-1}(q)$,
+and the last of these visits $\tau^{-1}(q)$. In positions, by Step 0, a
+walk of $G(P)$ stays at its position $p$ at every letter except the
+letters $f$ that visit $p$; at such a letter it \emph{jumps} to $\tau(p)$,
+with the weight $1$, if $\tau(p)$ holds a token, and it ends otherwise. So
+the weight of a walk is its number of jumps.
+
+The classes $\{p, \sigma(p)\}$ of the positions are their \emph{lanes}.
+Number the $m_O$ lanes by the integers modulo $m_O$ so that $\hat\pi^{-1}$
+adds $1$, and let $u$ be the number that $\tau$ adds. Counting only the
+letters $f$ of a word, the $a$-th of them visits a position in the lane
+$\lambda + a$, where $\lambda + 1$ is the lane of $e$; which of the two
+positions of that lane it visits is decided by the parity of the number of
+letters $S$ before it, which a word can choose freely.
+
+\emph{Step 3: the jumps of a walk.} Let a walk of $G(P)$ start after a
+word $w_0$ at a position $p_0$ and follow a word $z$, with $J \ge 1$ jumps,
+and let $p_i := \tau^i(p_0)$. In the word $w_0 z$, number the letters $f$
+from the first on, and let the jumps be at the letters numbered $\alpha_1
+< \dots < \alpha_J$. Then:
+\begin{enumerate}
+\item[(F1)] $\alpha_i$ visits $p_{i-1}$, which differs from $p_i$; no
+  letter $f$ between the start of the walk and $\alpha_1$ visits $p_0$, and
+  none between $\alpha_i$ and $\alpha_{i+1}$ visits $p_i$.
+\item[(F2)] For $0 \le i \le J - 1$, let $\beta_i$ be the last letter $f$
+  before $\alpha_{i+1}$ that visits $p_i$ or $p_{i+1}$. As $p_{i+1}$ holds
+  a token just before $\alpha_{i+1}$, $\beta_i$ exists and visits $p_i$,
+  and no letter $f$ between $\beta_i$ and $\alpha_{i+1}$ visits $p_i$ or
+  $p_{i+1}$. By (F1), $\beta_i < \alpha_i$ for $i \ge 1$.
+\item[(F3)] $\beta_{i+1} < \beta_i$ for $0 \le i \le J - 2$: $\beta_{i+1}$
+  visits $p_{i+1}$ before $\alpha_{i+1}$, so not between $\beta_i$ and
+  $\alpha_{i+1}$, and it is not $\beta_i$, which visits $p_i$.
+\end{enumerate}
+Let $I_i$ be the set of the letters $f$ strictly between $\beta_i$ and
+$\alpha_{i+1}$, for $0 \le i \le J - 1$, and $I_J$ that of those strictly
+between $\beta_{J-1}$ and $\alpha_J$; by (F2), no letter of $I_i$ visits
+$p_i$. By (F3), each $I_j$ with $j \ge 1$ contains $I_0$, and, when $J \ge
+2$, also $I_1$.
+
+\emph{Step 4: $J \le n_\tau - 2$.} Just before $\alpha_1$, the walk is at
+$p_0$, which holds a token, as at every vertex of $G(P)$; so the last letter
+$f$ before $\alpha_1$ that visits $p_0$ or $\tau^{-1}(p_0)$ visits
+$\tau^{-1}(p_0)$, and it comes after $\beta_0$, which visits $p_0$. So it
+lies in $I_0$, and in every $I_j$ with $1 \le j \le J$; so $\tau^{-1}(p_0)
+\ne p_j$, that is, $\tau^{j+1} \ne 1$, for $1 \le j \le J$. With $\tau \ne
+1$, this gives $n_\tau \ge J + 2$.
+
+\emph{Step 5: $J \le m_\tau$ when $m_\tau \ge 2$.} Then $1 \le u \le m_O -
+1$, and $p_i$ lies in the lane of $p_0$ plus $iu$. Two letters $f$ that
+visit the same lane are a multiple of $m_O$ apart in the numbering. So
+$\beta_i - \beta_{i+1} \equiv -u$, $\alpha_1 - \beta_0 \equiv 0$ and
+$\alpha_{i+1} - \alpha_i \equiv u$, modulo $m_O$; as these differences are
+positive, $\beta_i - \beta_{i+1} \ge m_O - u$, $\alpha_1 - \beta_0 \ge
+m_O$ and $\alpha_{i+1} - \alpha_i \ge u$, and, adding up, $\alpha_{i+1} -
+\beta_i \ge (i + 1) m_O$ for $0 \le i \le J - 1$. Let $J \ge j := m_\tau +
+1$, so that $j \ge 3$. As $\tau^{m_\tau} \in \{1, \sigma\}$, $p_j$ is $p_1$
+or $\sigma(p_1)$. If $p_j = p_1$, then $\beta_1$, which visits $p_1$, lies
+in $I_j$, as $\beta_j < \beta_1$ when $j \le J - 1$, and $\beta_{J-1} <
+\beta_1$ as $J \ge 3$; but no letter of $I_j$ visits $p_j$. If $p_j =
+\sigma(p_1)$, no letter of $I_1$ visits $p_1$, nor, as $I_1 \subseteq I_j$,
+$\sigma(p_1)$; but the letter $f$ numbered $\beta_1 + m_O$ visits the lane
+of $p_1$, and it lies in $I_1$, as $\alpha_2 - \beta_1 \ge 2m_O$. So $J \le
+m_\tau$.
+
+\emph{Step 6: the upper bound.} If $m_\tau = 1$, then $\tau = \sigma$,
+$n_\tau = 2$, and Step 4 leaves no jump. Otherwise Steps 4 and 5 give $J
+\le \min(m_\tau, n_\tau - 2)$, which holds for $m_\tau = 1$ too. So the
+weights of the walks are bounded, and by Step 0 $P$ satisfies (H) and
+$\UH$, with $L \le 1 + \min(m_\tau, n_\tau - 2) \le 1 + m_\tau \le 1 + m_O
+\le 1 + m$. It remains to find walks with $\min(m_\tau, n_\tau - 2)$
+jumps; as $n_\tau \in \{m_\tau, 2m_\tau\}$ and $L \ge 1$, only the cases
+$n_\tau = 2m_\tau \ge 4$ and $n_\tau = m_\tau \ge 3$ are left.
+
+\emph{Step 7: $n_\tau = 2 m_\tau \ge 4$, and $J := m_\tau$ jumps.} The
+lanes of $p_0, \dots, p_{J-1}$ are different, as $m_\tau$ is the order of
+$u$ modulo $m_O$; $p_J = \sigma(p_0)$, as $\tau^{m_\tau} = \sigma$; and
+$\sigma(p_{J-1}) = \tau^{2m_\tau - 1}(p_0) = \tau^{-1}(p_0)$. Take the
+letters $f$ numbered
+\begin{leftdisplay}
+\beta_i := X + (J - 1 - i)(m_O - u), \qquad \alpha_1 := \beta_0 + m_O,
+\qquad \alpha_{i+1} := \alpha_1 + iu,
+\end{leftdisplay}
+for $0 \le i \le J - 1$ and some $X \ge 1$, and let $p_0$ lie in the lane
+that the letter $\beta_0$ visits; then $\beta_i$ and $\alpha_{i+1}$ visit
+the lane of $p_i$, and $\alpha_{i+1} - \beta_i = (i + 1) m_O$. By the free
+parities of Step 2, a word with $\alpha_J$ letters $f$ can follow these
+rules: for $0 \le i \le J - 1$, $\beta_i$ and $\alpha_{i+1}$ visit $p_i$,
+and the other letters $f$ between them that visit the lane of $p_i$ visit
+$\sigma(p_i)$; and the letters $f$ between $\beta_{J-1}$ and $\alpha_J$
+that visit the lane of $p_0$ visit $p_0$. The rules agree, as the lanes of
+$p_0, \dots, p_{J-1}$ are different and no letter strictly between $\beta_0$
+and $\alpha_1 = \beta_0 + m_O$ visits the lane of $p_0$. Of the letters
+strictly between $\beta_0$ and $\alpha_1$, exactly one, $y$, visits the
+lane of $p_{J-1}$; by the rules it visits
+$\sigma(p_{J-1}) = \tau^{-1}(p_0)$, so it puts a token at $p_0$, and no
+letter between $y$ and $\alpha_1$ visits $p_0$. Let the walk start at
+$p_0$ just after $y$. For $0 \le i \le J - 1$, no letter between $\beta_i$
+and $\alpha_{i+1}$ visits $p_i$, and none visits $p_{i+1}$: for $i + 1 \le
+J - 1$ by the rule for $p_{i+1}$, as $\beta_{i+1} < \beta_i$, and for $i +
+1 = J$ because $p_J = \sigma(p_0)$ and the letters there that visit the
+lane of $p_0$ visit $p_0$. So $p_{i+1}$ holds a token just before
+$\alpha_{i+1}$; the walk, at $p_i$ since $\alpha_i$ or since its start,
+both after $\beta_i$, is still there; and it jumps at $\alpha_{i+1}$. So the walk has $J = m_\tau$
+jumps, and $L \ge 1 + m_\tau$.
+
+\emph{Step 8: $n_\tau = m_\tau \ge 3$, and $J := m_\tau - 2$ jumps.} Now
+$\tau^{m_\tau} = 1$, the lanes of $p_0, \dots, p_{m_\tau - 1}$ are
+different, and $\tau^{-1}(p_0) = p_{m_\tau - 1}$. Take the same letters
+$\beta_i$ and $\alpha_{i+1}$ and the same rules for $0 \le i \le J - 1$,
+and let the letters $f$ between $\beta_{J-1}$ and $\alpha_J$ that visit the
+lane of $p_J$ visit $\sigma(p_J)$. The letter $y$ between $\beta_0$ and
+$\alpha_1$ that visits the lane of $p_{m_\tau - 1}$, which no rule covers,
+is made to visit $p_{m_\tau - 1} = \tau^{-1}(p_0)$, and puts a token at
+$p_0$. As in Step 7, the walk that starts at $p_0$ just after $y$ jumps at
+$\alpha_1, \dots, \alpha_J$, and $L \ge 1 + (m_\tau - 2) = 1 +
+\min(m_\tau, n_\tau - 2)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-one-check-height}]
+By Corollary~\ref{frag:cor-check-double}, which reads
+Theorem~\ref{frag:thm-doubling}(2) on the pieces of $y$ and $y'$ at the
+only pair slot $c$, the least $d$ is $r + L + 1$ if some vector $T_w(0)$
+has the level $L$ at $e$, and $r + L$ otherwise. If $c \notin O$, no token
+reaches $e$ (Step 1 of the proof above), so $k_e = 0 < 1 = L$ at every
+vector, and the least $d$ is $r + 1$. Let $c \in O$, with the positions of
+Step 2. A letter $S$ keeps the level at each position; a letter $f$ keeps
+it at the positions other than $E$ and $\tau(E)$, puts $0$ at $E$, and puts
+at $\tau(E)$, the position of $c$, the level $\max(k_c, k_e + 1) \ge k_c$
+if $k_c \ge 1$, and $1$ if $k_c = 0$. So the level at a position does not
+fall until a letter $f$ visits it. Let $T_w(0)$ have the level $L$ at a
+slot whose position is $p$, and let $z$ be a shortest word with $E_{wz} =
+p$; it exists,
+as $E_{wz} = \hat z^{-1}(E_w)$ and $G_O$ sends $E_w$ to every slot of $O$.
+No letter $f$ of $z$ visits $p$, as $E$ would then be $p$ after a shorter
+word; so after $wz$ the position $p$ still has the level $L$, and it is
+the position of $e$. So the least $d$ is $r + L + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-twisted}]
+The flow $R_{r, t}$ has the check $(c, e, o) = (t + 1, 1, t + 2)$, the new
+variable at $o' = 2$ and the moves $\pi(s) = s + 1$, modulo $n$; it drops no
+slot, and its completion is $\hat\pi(s) = s + 1$. As $\sigma(s) = s + m$,
+$\hat\pi$ and $\sigma$ commute, $O$ holds all the slots, $G_O$ is the group
+of the maps $s \mapsto s + a$, and $\tau(s) = s + t$. So $n_\tau = n /
+\gcd(t, n)$, and $m_\tau$, the least $i \ge 1$ with $it \equiv 0$ modulo
+$m$, is $m / \gcd(t, m)$. As $n$ is a power of $2$ and $1 \le t < n$,
+$\gcd(t, n) = \gcd(t, m)$, so $n_\tau = 2m_\tau$. For $t \ne m$, $m$ does
+not divide $t$, so $m_\tau \ge 2$, and
+Proposition~\ref{frag:prop-one-check} gives $L = 1 + \min(m_\tau, 2m_\tau
+- 2) = 1 + m / \gcd(t, m)$; for $t = m$, $\tau = \sigma$, and $L = 1 +
+\min(1, 0) = 1$. As $c \in O$, Corollary~\ref{frag:cor-one-check-height}
+gives the least uniform height $r + L + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-reaching-top}]
+A permutation $\psi$ of the slots that commutes with $\sigma$ renames $f$
+into a flow with the check $(\psi(c), \psi(e), \psi(o))$, the new variable
+at $\psi(o')$ and the completion $\psi\hat\pi\psi^{-1}$, which commutes with
+$\sigma$ on the orbit $\psi(O)$ of $\psi(e)$ when $\hat\pi$ does on $O$; the
+vectors $T_w(0)$ are moved by $\psi$, so the levels do not change. By
+Corollary~\ref{frag:cor-twisted}, $R_{r, t}$ with $t$ odd has $L = 1 + m$,
+as $\gcd(t, m) = 1$ and $t \ne m$, $m$ being even. Conversely, let $L = 1 +
+m$. Then $c \in O$, as $L = 1$ otherwise, and $\min(m_\tau, n_\tau - 2) =
+m$; as $m_\tau \le m_O \le m$, $m_\tau = m_O = m$, so $O$ holds all the $n$
+slots, and $n_\tau \ge m + 2 > m_\tau$ gives $n_\tau = 2m_\tau = n$, the
+number of the elements of $G_O$. So $G_O$ is cyclic, generated by $\tau$,
+and $\sigma$ is its only element of order $2$. The class of $\hat\pi$
+generates the quotient of $G_O$ by $\{1, \sigma\}$, cyclic of order $m$; so
+$\hat\pi = \tau^j$ with $j$ prime to $m$, hence odd, and $\hat\pi$ also
+generates $G_O$. As $G_O$ sends $e$ to each slot exactly once, $\hat\pi$ is
+a cycle through all the slots, $\sigma = \hat\pi^m$, and $\tau =
+\hat\pi^t$ for some $1 \le t \le n - 1$, odd as $\tau$ has order $n$. Let
+$x_i := \hat\pi^{i+1}(e)$, with $i$ modulo $n$. Then $e = x_{n-1}$, $o' =
+\hat\pi(e) = x_0$, $c = \tau(e) = x_{t-1}$ and $o = \hat\pi(c) = x_t$; the
+moves send $x_i$ to $x_{i+1}$; and $\sigma(x_i) = x_{i+m}$. So the
+permutation $\psi(x_i) := i + 2$, modulo $n$, commutes with $\sigma$ and
+renames $f$ into $R_{r, t}$, up to the names of its variables and the
+order of its checked pair.
 \end{proof}
 
 \begin{proof}[Proof of the claims of Example~\ref{frag:ex-check-double-sums}]
@@ -3899,10 +4106,86 @@ deciding (H) on these machines is PSPACE-hard by
 Theorem~\ref{frag:thm-doubling}(3).
 \end{proof}
 
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-pop}]
+The flows are machine flows of depth $r$: in each, the variables of
+different slots of $t'$ lie in different components of the graph that joins
+each slot of $t$ to its variables. Their maps follow from
+Lemma~\ref{frag:lem-levels}. In $\mathit{count}_i$, the piece of $y'$ at
+$k$ is $\{0, b_i\}$ when $k_{b_i} \ge 1$, which gives $1 + \max(0, k_{b_i}
+- 1, k_0) = g(k_{b_i}, k_0)$, and it is empty when $k_{b_i} = 0$, which
+gives $1$; in $\mathit{pop}$, the piece of $x$ is empty when $k_{b_0} = 0$,
+and otherwise holds $b_0$, and the slot $0$ when $k_0 \ge 1$. The arrows
+into the slot $0$ are, for $\mathit{count}_i$, $b_i \to 0$, of weight $1 -
+1 = 0$ and without gate, and $0 \to 0$, of weight $1 - 0 = 1$ and with the
+gate $b_i$; and, for $\mathit{pop}$, $b_0 \to 0$, of weight $0 - 1 = -1$
+and without gate, and $0 \to 0$, of weight $0 - 1 = -1$ and with the gate
+$b_0$. The other arrows are the arrows $b_j \to b_j$, of weight $0$, of the
+bits that a flow keeps; $\mathit{fill}$ has none, and no arrow starts at
+the slot $m$, whose variable no flow keeps. This gives (1).
+
+For a vector $k$, let $x := k_0$, $x' := k_m$, $N := \sum_i k_{b_i} 2^i$
+and $N' := \sum_i k_{\bar b_i} 2^i$, with $i$ from $0$ to $n - 3$; the swap
+maps the bits to the bits, and $T_S$ exchanges the pairs $(x, N)$ and $(x',
+N')$. The bits of the vectors $T_w(0)$ of $P$ are $0$ or $1$, as each flow
+keeps them or sets them to $0$ or $1$, and $S$ moves them among the bits. A
+letter $\mathit{count}_i$ with $k_{b_i} = 1$ raises $x$ by $1$, to $g(1,
+x)$, and lowers $N$ by $1 + \sum_{j < i} k_{b_j} 2^j \ge 1$, as it sets
+$b_i$ to $0$ and the bits below it to $1$; with $k_{b_i} = 0$, it sets $x$
+to $1$ and leaves $N \le 2^{n-2} - 1 - 2^i$, as $b_i$ stays $0$. A letter
+$\mathit{pop}$ with $k_{b_0} = 1$ lowers $N$ by $1$.
+
+(3) At every vector of $Q_r$, $x + N \le 2^{n-2} - 1$ and $x' + N' \le
+2^{n-2} - 1$, by induction along the word. Both hold at $0$, and a letter
+$S$ exchanges them. A letter other than $S$ sets $x'$ to $0$ and leaves $N'
+\le \sum_{i \le n - 3} 2^i = 2^{n-2} - 1$, as the bits are at most $1$;
+$\mathit{fill}$ gives $x = 0$ and $N = 2^{n-2} - 1$; and a letter
+$\mathit{count}_i$ keeps $x + N \le 2^{n-2} - 1$ by the above, as $1 +
+2^{n-2} - 1 - 2^i \le 2^{n-2} - 1$. So the levels of $Q_r$ are at most
+$2^{n-2} - 1$. Next, $T_{\mathit{pop}} \le T_{\mathit{count}_0}$ entry by
+entry: the two maps agree outside the slot $0$, and at the slot $0$,
+$\max(0, k_{b_0} - 1, k_0 - 1) \le \max(k_{b_0}, k_0 + 1)$, and $0 \le 1$.
+As the maps $T_f$ and $T_S$ are monotone (the proof of
+Lemma~\ref{frag:lem-gated-laps}(1)), replacing each letter $\mathit{pop}$
+of a word by $\mathit{count}_0$ gives a word of $Q_r$ whose vector is at
+least as large, entry by entry, by induction along the word. So the levels
+of $P$ are at most those of $Q_r$, whose words are words of $P$; and the
+vector of (4), followed by $\mathit{count}_0$, has the level $g(1, 2^{n-2}
+- 2) = 2^{n-2} - 1$ at the slot $0$. So $L = 2^{n-2} - 1$ for both.
+
+(4) After $\mathit{fill}$, $x = 0$ and $N = 2^{n-2} - 1$. A letter
+$\mathit{count}_i$ for the lowest bit $b_i$ at $1$ lowers $N$ by exactly
+$1$, as the bits below $b_i$ are $0$, and raises $x$ by $1$. After $2^{n-2}
+- 2$ of them, $x = 2^{n-2} - 2$ and $N = 1$, so $b_0$ holds $1$ and the
+other bits $0$, and the slot $m$ holds $0$. There the gate $b_0$ of the
+arrow $0 \to 0$ of $\mathit{pop}$ holds a token, so the arrow is open, and
+$\mathit{pop}$ sets the slot $0$ to $2^{n-2} - 3$; the surplus of the
+arrow there is $0$.
+
+(2) By (3), the levels of $P$ are bounded, so by
+Theorem~\ref{frag:thm-halving-machines} it remains to show that no cycle of
+$\Pi(P)$ has an edge of positive surplus. An edge of $\Pi(P)$ from a vertex
+at the slot $0$ or $m$ goes to the slot $0$ or $m$, and an edge from a bit
+goes to a bit or to the slot $0$; so a cycle lies among the bits, or among
+the slots $0$ and $m$. Among the bits, its edges are arrows $b_j \to b_j$,
+of surplus $k_{b_j} - k_{b_j} - 0 = 0$, and edges of $S$, of surplus $0$.
+Among the slots $0$ and $m$, a step other than $S$ is an arrow $0 \to 0$ of
+a letter $\mathit{count}_i$ or $\mathit{pop}$, open at the vector $k$ in
+front of it, so that $k_{b_i} = 1$, or $k_{b_0} = 1$; and between two such
+steps, and from the last back to the first, the cycle takes an even number
+of steps of $S$, from the slot $0$ to the slot $0$, which leave the vector
+unchanged, as $T_S T_S$ is the identity. So these steps lower $N$ one after
+the other, around the cycle, which is impossible. So the cycle takes only
+steps of $S$, of surplus $0$, and $P$ satisfies (H) and $\UH$ by
+Theorem~\ref{frag:thm-halving-machines}.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 21]
 The indices without a position on $R$ take no part in the matchings on
 $R$. So rows 16 and 17 are Theorem~\ref{frag:thm-slots}(2); row 18 is
-Corollary~\ref{frag:cor-check-double}; row 19 is
+Corollary~\ref{frag:cor-check-double}, and its sub-row is
+Proposition~\ref{frag:prop-one-check} with
+Corollary~\ref{frag:cor-one-check-height}, as $L \le 1 + n/2$ there; row
+19 is
 Theorem~\ref{frag:thm-doubling}, as $L \le n 2^n$ under (H); row 20 is
 Theorem~\ref{frag:thm-halving-machines}, and (H) is decided there by
 Corollary~\ref{frag:cor-deciding-doubling}; when $P$ satisfies it, the
@@ -3911,8 +4194,10 @@ $d_{20}(P) := r + (L + 1)(n \lvert V\rvert + 2)$; otherwise $d_{20}(P) :=
 0$, as then neither (H) nor $\Hd{0}$ holds. Row 21 is
 the part of row 20 of Theorem~\ref{frag:thm-no-negative-cycle}, which
 decides (H) there in polynomial space. Whether $P$ lies in row 18, 19 or 20
-is read off its arguments, whose slots fix $r$, and whether it lies in row
-21 is then decided in polynomial time
+is read off its arguments, whose slots fix $r$; whether it lies in the
+sub-row of row 18 is then decided in polynomial time, from the completion
+of its flow other than $S$, the orbit $O$ and condition (C); and whether
+it lies in row 21 is decided in polynomial time
 (Theorem~\ref{frag:thm-no-negative-cycle}). For
 rows 16 and 17, let the flows be in sink-slot form at a cut $F$ and a set
 $\Sigma$, and let $p$ be a node of $T_F$ whose two children are leaves, at

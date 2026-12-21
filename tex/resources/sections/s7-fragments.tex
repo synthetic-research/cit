@@ -775,6 +775,7 @@ partners.
 16 & slot form & $2m - 1$ & decidable\\
 17 & sink-slot form & $2m - 1$ & decidable\\
 18 & check-and-double flows & $r + q 2^{n-1} + 2$ & polynomial space\\
+  & \quad one check, condition (C) & $r + n/2 + 2$ & always holds\\
 19 & doubling without halving & $r + n 2^n + 1$ & polynomial space\\
 20 & doubling machines & $d_{20}(P)$ & decidable\\
 21 & doubling, no negative cycle & $d_{20}(P)$ & polynomial space\\
@@ -788,7 +789,8 @@ explicit functions of $P$, and of $k$, given with their proofs; in row 15,
 $c$ and $\nu$ are the numbers of Theorem~\ref{frag:thm-shift-graded}; in
 rows 16 and 17, $m$ is the largest size of an argument of the flow of a
 word, computed from $P$ (Theorem~\ref{frag:thm-slots}); and in rows 18 to 21, $r$ is the depth of the slots, $n := 2^r$, and $q$ is the number of the
-slots at which some flow has a double (Section~\ref{frag:sec-doubling}).
+slots at which some flow has a double (Section~\ref{frag:sec-doubling},
+also for condition (C)).
 Under (H), the least such $d$ is $r + L + 1$ or $r + L$ in rows 18 and 19,
 for the largest level $L$ (Theorem~\ref{frag:thm-doubling}(2) and
 Corollary~\ref{frag:cor-check-double}); in rows 20 and 21 it is at most $d_{20}(P)
@@ -874,7 +876,16 @@ grow without bound, which (H) forbids
 (Theorem~\ref{frag:thm-shift-graded}). Rows 16 to 21 rest on slots
 (Section~\ref{frag:sec-doubling}): in rows 16 and 17 the flows of words
 keep one frame whose slots hold terms from a finite set, and in rows 18 to 21 the frame holds doubles of variables, and the programme acts on how
-often they are doubled, which a finite graph follows.
+often they are doubled, which a finite graph follows. In the sub-row of
+row 18, $P = f + S$ for a flow $f$ with one check $(c, e, o)$ that drops
+no slot and satisfies condition (C) of Section~\ref{frag:sec-doubling}:
+its completion commutes with the swap on the orbit $O$ of $e$. There (H)
+always holds; $L = 1 + \min(m_\tau, n_\tau - 2)$, from the orders
+$n_\tau$ and $m_\tau$ of an element $\tau$ of the group that the
+completion and the swap generate on $O$, or $L = 1$ when $c \notin O$; and
+the least $d$ is $r + L + 1$ if $c \in O$ and $r + 1$ otherwise
+(Proposition~\ref{frag:prop-one-check} and
+Corollary~\ref{frag:cor-one-check-height}), at most $r + n/2 + 2$.
 
 The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
 $P$, and those of rows 6 to 10, 12, 15, 18 and 19 are explicit; those of rows 20 and 21 are computed from $P$, and at most
@@ -2074,7 +2085,11 @@ when its levels are at most $1$.
 An edge of weight $1$ of $G(P)$ ends at a vertex $(\Omega', o_i)$ with $o_i
 \in \Omega'$, and under (e) a walk enters each such vertex through such an
 edge at most once, as a second entry would close a cycle with an edge of
-weight $1$; this gives the bound. The least $d$ is that of
+weight $1$; this gives the bound. For a machine $f + S$ whose flow $f$ has
+one check and drops no slot, under condition (C) below,
+Proposition~\ref{frag:prop-one-check} and
+Corollary~\ref{frag:cor-one-check-height} turn the bound into the exact
+values of $L$ and of the least $d$. The least $d$ is that of
 Theorem~\ref{frag:thm-doubling}(2): at a vector $k$, the variables
 $y_i$ and $y'_i$ of the pair slot $c_i$ of a check have $a_k(y_i) =
 a_k(y'_i) = \max(k_{c_i} - 1, k_{e_i})$ when $k_{c_i} \ge 1$, and
@@ -2182,35 +2197,137 @@ height is $r + m + 2$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{frag:app-doubling}) gives each slot a position
-that $K_r$ and $S$ do not change: the number of letters $K_r$ read so
-far, plus $m$ times the number of letters $S$, less the slot number,
+The conveyor is the twisted register $R_{r, n-1}$ below, and its bound $L
+\le m + 1$ is the case $t = n - 1$ of Corollary~\ref{frag:cor-twisted}. The
+proof of the word (Appendix~\ref{frag:app-doubling}) gives each slot a
+position that $K_r$ and $S$ do not change: the number of letters $K_r$ read
+so far, plus $m$ times the number of letters $S$, less the slot number,
 modulo $n$. In these positions the tokens stand still; $K_r$ clears the
 position $\delta$ of its slot $1$, puts a token at $\delta + 1$, the
-position of its slot $0$, and moves $\delta$ one position on; and $S$
-moves $\delta$ by $m$ positions. A run of consecutive tokens has at
-most $m + 1$ of them, and a token's level, less $1$, plus the number of
-tokens just ahead of it never exceeds $m$; the word above builds a run of
-$m + 1$ tokens and then passes the check along it.
+position of its slot $0$, and moves $\delta$ one position on; and $S$ moves
+$\delta$ by $m$ positions. The word above builds $m + 1$ tokens at
+consecutive positions and then passes the check along them.
 
-At depths $2$ and $3$, no single flow with one check goes higher. Up to the
-names of its variables and the order of its checked pair, a check-and-double
-flow with one check that drops no slot is given by the two slots of its
-check, the slot of its double, the slot of its new variable, and the moves
-of its other slots; at depth $3$ there are $(8
-\cdot 7)^2 \cdot 6! = 2{,}257{,}920$ of them. A computation
+Such positions exist for every flow with one check whose moves commute with
+the swap. Up to the names of its variables and the order of its checked
+pair, a check-and-double flow $f$ with one check $(c, e, o)$ that drops no
+slot is given by $c$, $e$, $o$, the slot $o'$ of its new variable, and its
+moves: it moves each slot $s \notin \{c, e\}$ to a slot $\pi(s)$, and
+$\pi$ is one to one onto the slots other than $o$ and $o'$. Its
+\emph{completion} is the permutation $\hat\pi$ of the slots with
+$\hat\pi(c) := o$, $\hat\pi(e) := o'$ and $\hat\pi(s) := \pi(s)$ for the
+other slots; for the conveyor, $\hat\pi(s) = s + 1$, modulo $n$. Let
+$\sigma$ be the swap $s \mapsto \bar s$ of the slots, and $O$ the
+\emph{orbit} of $e$, the set of the slots reached from $e$ by applying
+$\hat\pi$ and $\sigma$ any number of times. As $\sigma$ fixes no slot and
+$\sigma(O) = O$, $O$ has an even number $2 m_O$ of slots, and $m_O \le m$.
+The flow $f$ satisfies \emph{condition} (C) when $\hat\pi(\bar x) =
+\overline{\hat\pi(x)}$ for every slot $x$ of $O$. Then $\hat\pi$ and
+$\sigma$, restricted to $O$, generate a commutative group $G_O$ of
+permutations of $O$, and for each slot $x$ of $O$ exactly one element of
+$G_O$ sends $e$ to $x$ (Appendix~\ref{frag:app-doubling}). So, when $c \in
+O$, exactly one $\tau \in G_O$ has $\tau(e) = c$; let $n_\tau$ be its
+order, and $m_\tau$ its order modulo the swap, the least $i \ge 1$ such
+that $\tau^i$ is the identity or $\sigma$ on $O$.
+
+\begin{proposition}[One check commuting with the swap]\label{frag:prop-one-check}
+Let $r \ge 2$, and let $f$ be a check-and-double flow of depth $r$ with one
+check $(c, e, o)$ that drops no slot and satisfies condition \textup{(C)}.
+Then $f + S$ satisfies \textup{(H)} and $\UH$ on $\{\sy b\}$, and its
+largest level is
+\begin{leftdisplay}
+L = 1 \quad\text{if } c \notin O, \qquad L = 1 + \min(m_\tau, n_\tau - 2)
+\quad\text{if } c \in O.
+\end{leftdisplay}
+So $L \le 1 + m_O \le 1 + m$.
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
+
+The proof (Appendix~\ref{frag:app-doubling}) follows the tokens in
+positions, as for the conveyor. After a word $w$, let $\hat w$ compose, in
+the order of the word, $\hat\pi$ for each letter $f$ and $\sigma$ for each
+letter $S$; the \emph{position} of a slot $x$ after $w$ is $\hat
+w^{-1}(x)$, and a level that $f$ or $S$ moves keeps its position. For the
+conveyor, these are the positions above with the opposite sign. Tokens are
+made only at $o = \hat\pi(c)$, and they stay in the orbit of $c$; so when
+$c \notin O$, no token reaches $e$, and no edge of $G(f + S)$ has weight
+$1$. When $c \in O$, a letter $f$ \emph{visits} the position $E$ of $e$:
+it clears $E$ and puts a token at $\tau(E)$, the position of $c$; and $E$
+moves by $\hat\pi^{-1}$ at each letter $f$ and by $\sigma$ at each letter
+$S$. A walk of $G(f + S)$ stays at its position $p$ until a letter $f$
+visits $p$; then, if $\tau(p)$ holds a token, it jumps there with the
+weight $1$, and otherwise it ends. So the weight of a walk is its number of
+jumps. The order in which the jumps of one walk must be prepared allows at
+most $n_\tau - 2$ of them, and at most $m_\tau$; and words that prepare them
+in that order reach the bound.
+
+\begin{corollary}[Least uniform height of one check]\label{frag:cor-one-check-height}
+Let $f$ be as in Proposition~\ref{frag:prop-one-check}. The least $d$ such
+that $f + S$ satisfies $\Hd{d}$ on $\{\sy b\}$ is $r + L + 1$ if $c \in
+O$, and $r + 1$ if $c \notin O$.
+\end{corollary}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
+
+By Corollary~\ref{frag:cor-check-double}, the question is whether some
+vector $T_w(0)$ has the level $L$ at $e$. A level at a position does not
+fall until a letter $f$ visits it; so, when $c \in O$, a shortest word that
+brings $E$ to the position of a level $L$ brings that level to $e$.
+
+For $1 \le t \le n - 1$, the \emph{twisted register} $R_{r, t}$ is the
+check-and-double flow of depth $r$ that checks $y$ at slot $t + 1$ against
+slot $1$, doubles $y'$ into slot $t + 2$, moves each other slot $s$ to slot
+$s + 1$, and has a new variable at slot $2$, all modulo $n$; so $R_{r,
+n-1} = K_r$. Its completion is $s \mapsto s + 1$, which commutes with the
+swap $s \mapsto s + m$; so $O$ holds all the slots, and $\tau$ is $s
+\mapsto s + t$.
+
+\begin{corollary}[Twisted registers]\label{frag:cor-twisted}
+For $r \ge 2$ and $1 \le t \le n - 1$, the machine $R_{r, t} + S$ satisfies
+\textup{(H)} and $\UH$ on $\{\sy b\}$, with $L = 1 + m / \gcd(t, m)$ for
+$t \ne m$ and $L = 1$ for $t = m$, and its least uniform height is $r + L
++ 1$.
+\end{corollary}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
+
+Here $n_\tau = n / \gcd(t, n)$, and $m_\tau = m / \gcd(t, m)$, which is
+$n_\tau / 2$, as $n$ is a power of $2$ and $t < n$. So the twisted
+registers with $t$ odd, the conveyor among them, reach the bound $1 + m$ of
+Proposition~\ref{frag:prop-one-check}, and, up to renaming, no other flow
+that satisfies (C) does. A permutation $\psi$ of the slots that commutes
+with the swap \emph{renames} a flow by moving its slots by $\psi$; it moves
+the vectors $T_w(0)$ in the same way, so it changes no level, and it keeps
+(C).
+
+\begin{corollary}[Who reaches $m + 1$]\label{frag:cor-reaching-top}
+Let $f$ be as in Proposition~\ref{frag:prop-one-check}. Then $f + S$ has
+$L = m + 1$ exactly when a permutation of the slots that commutes with the
+swap renames $f$ into a twisted register $R_{r, t}$ with $t$ odd, up to the
+names of its variables and the order of its checked pair.
+\end{corollary}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
+
+When $L = m + 1$, the two orders force $m_\tau = m_O = m$ and $n_\tau = n$;
+so $\tau$ generates $G_O$, and $\hat\pi$ turns out to be a cycle through
+all the slots, with $\sigma = \hat\pi^m$ and $\tau = \hat\pi^t$ for an odd
+$t$; numbering the slots along $\hat\pi$ gives $R_{r, t}$.
+
+At depths $2$ and $3$, no single flow with one check goes above $m + 1$,
+whether it satisfies (C) or not. At depth $3$ there are $(8 \cdot 7)^2 \cdot 6! =
+2{,}257{,}920$ check-and-double flows with one check that drop no slot; of
+these, $107{,}520$ satisfy (C), and $21{,}504$ have a completion that
+commutes with the swap on all the slots. A computation
 (Appendix~\ref{app:checks}) finds that every machine $f + S$ for such a
-flow $f$ that satisfies (H) has $L \le m + 1$, at depth $3$ and at depth
-$2$. Up to a permutation of the slots that commutes with the swap, which
-changes no level, the flows of depth $3$ that reach $m + 1 = 5$ are the
-four \emph{twisted registers} $R_{3, t}$ with $t$ odd, where $R_{r, t}$,
-for $1 \le t \le n - 1$, checks $y$ at slot $t + 1$ against slot $1$,
-doubles $y'$ into slot $t + 2$, moves each other slot $s$ to slot $s + 1$,
-modulo $n$, and has a new variable at slot $2$; so $R_{r, n-1} = K_r$. At
-depths $2$ to $4$, the same computation finds that every $R_{r, t} + S$
-satisfies (H), with $L = 1 + m / \gcd(t, m)$ for $t \ne m$ and $L = 1$ for
-$t = m$. Whether $m + 1$ is the largest level of such single flows at depth
-$4$ and beyond is open.
+flow $f$ that satisfies (H) has $L \le 1 + m_O$, and $L \le m_O$ when $f$
+fails (C), at depth $3$ and at depth $2$; so $L \le m + 1$, and, up to a
+permutation of the slots that commutes with the swap, the flows of depth
+$3$ that reach $m + 1 = 5$ are the four twisted registers $R_{3, t}$ with
+$t$ odd. The same computation confirms
+Proposition~\ref{frag:prop-one-check} and
+Corollary~\ref{frag:cor-one-check-height} on the flows that satisfy (C), at
+depths $2$ and $3$, and the levels of Corollary~\ref{frag:cor-twisted} at
+depths $2$ to $4$, which it finds from $G(P)$. Whether $m + 1$ is the
+largest level of the single flows that fail (C), at depth $4$ and beyond,
+is open (Section~\ref{rel:open}).
 
 The conveyor is a single flow with a single check. Sums of such flows, and
 flows with more checks, raise the levels further.
@@ -2700,6 +2817,63 @@ weight at least $0$, so they lie in the class, with $\varphi = 0$. With
 cycles of negative weight, Theorem~\ref{frag:thm-level-bound} is the only
 bound on the levels that we know, and the procedure of
 Corollary~\ref{frag:cor-deciding-doubling} the only one for (H).
+
+Cycles of negative weight do not keep (H) from holding at levels
+exponential in $n$, even when a halving step is taken at such a level.
+
+\begin{example}[A pop at exponential level]\label{frag:ex-pop}
+Let $r \ge 2$, and call the $n - 2$ slots other than $0$ and $m$ the
+\emph{bits} $b_0 < b_1 < \dots < b_{n-3}$. The \emph{counter} $Q_r$ is the
+doubling machine $\mathit{fill} + \mathit{count}_0 + \dots +
+\mathit{count}_{n-3} + S$ of depth $r$, without halving slots, whose flows
+are as follows. The flow $\mathit{fill}$ has a different variable at each
+slot of $t$ and of $t'$, doubled at the bits of $t'$. The flow
+$\mathit{count}_i$ has $y$ at the slot $0$ of $t$, $(y, y')$ at $b_i$ and
+$(y', y')$ at the slot $0$ of $t'$, one variable at $b_j$ in both $t$ and
+$t'$ for each $j > i$, and a different variable at each other slot,
+doubled at the bits $b_j$ of $t'$ with $j < i$. By
+Lemma~\ref{frag:lem-levels}, $\mathit{fill}$ sets the bits to $1$ and the
+slots $0$ and $m$ to $0$; and $\mathit{count}_i$ keeps the bits $b_j$ with
+$j > i$, sets those with $j < i$ to $1$, sets $b_i$ and the slot $m$ to
+$0$, and sets the slot $0$ to $g(k_{b_i}, k_0)$. The flow $\mathit{pop}$
+has $(u, w)$ at the slot $0$ of $t$, $(u, x)$ at $b_0$ and $x$ at the slot
+$0$ of $t'$, which is halving, one variable at $b_j$ in both $t$ and $t'$
+for each $j \ge 1$, and a different variable at each other slot; it keeps
+the bits $b_j$ with $j \ge 1$, sets $b_0$ and the slot $m$ to $0$, and sets
+the slot $0$ to
+\begin{leftdisplay}
+T_{\mathit{pop}}(k)_0 = \max(0, k_{b_0} - 1, k_0 - 1) \quad\text{if }
+k_{b_0} \ge 1, \qquad T_{\mathit{pop}}(k)_0 = 0 \quad\text{if } k_{b_0} =
+0.
+\end{leftdisplay}
+Let $P := Q_r + \mathit{pop}$. Then:
+\begin{enumerate}
+\item The arrow $0 \to 0$ of $\mathit{pop}$ has the weight $0 - 1 = -1$; so
+  $\Delta(P)$ has a cycle of negative weight, and
+  Theorem~\ref{frag:thm-no-negative-cycle} does not apply to $P$.
+\item $P$ satisfies \textup{(H)} and $\UH$ on $\{\sy b\}$.
+\item $P$ and $Q_r$ have the same largest level, $L = 2^{n-2} - 1$.
+\item The letter $\mathit{fill}$, followed by $2^{n-2} - 2$ letters
+  $\mathit{count}_i$, each for the lowest bit at $1$, reaches the vector
+  with the level $2^{n-2} - 2$ at the slot $0$, $1$ at $b_0$ and $0$
+  elsewhere. There the arrow $0 \to 0$ of $\mathit{pop}$ is open, and
+  $\mathit{pop}$ lowers the level at the slot $0$ by $1$.
+\end{enumerate}
+\end{example}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_doubling_witness.py
+
+The proof is in Appendix~\ref{frag:app-doubling}. The bits count down in
+binary: with $N(k) := \sum_i k_{b_i} 2^i$, a letter $\mathit{count}_i$
+whose bit holds $1$ raises the level at the slot $0$ by $1$ and lowers $N$,
+and $\mathit{pop}$ lowers $N$ by $1$ when $b_0$ holds $1$. Only then are
+their arrows $0 \to 0$ open, so no cycle of $\Pi(P)$ through the slot $0$ takes a
+step other than $S$, and Theorem~\ref{frag:thm-halving-machines} gives (H).
+At depths $2$ and $3$, a computation (Appendix~\ref{app:checks}) confirms
+(1) to (4), with $L = 3$ and $L = 63$. So a procedure that caps the levels
+to decide (H) on machines whose arrow graph has a cycle of negative weight,
+as Corollary~\ref{frag:cor-deciding-doubling} does with $L_r$, needs caps
+at least exponential in $n$; the example does not exceed the levels of
+machines without halving slots, as its levels are those of $Q_r$.
 
 % ---------------------------------------------------------------------------
 \subsection{Limits}\label{frag:sec-limits}
