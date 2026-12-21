@@ -409,6 +409,7 @@
    "cited_by": [
     "prop:trace",
     "interfaces:lem-scalars",
+    "proofs:thm:frontier",
     "proofs:thm:factorisation",
     "lem:karoubi",
     "lem:cartesian",
@@ -2960,13 +2961,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5647,
-     "end_line": 5783
+     "line": 5806,
+     "end_line": 5942
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5809,
-     "end_line": 5827
+     "line": 5968,
+     "end_line": 5986
     }
    ],
    "cites": [
@@ -3722,6 +3723,7 @@
     "proofs:thm:linkable",
     "proofs:cor:true-sets",
     "proofs:lem:kill",
+    "proofs:rem:answer-no",
     "lem:caps",
     "cor:exact-focus",
     "lem:cappings-mult",
@@ -5617,7 +5619,9 @@
     "proofs:thm:half-line"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:rem:answer-no"
+   ],
    "fingerprint": "e5fb3b326c814ddf",
    "proof_fingerprint": "e3bc0457512a85a5",
    "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$, and let $G$ be a unit-free\nformula.\n\\begin{enumerate}\n\\item If a leaf $\\ell_0$ of $G$ is linkable, every uniform point of $G$\n  has $\\lambda_{\\ell_0}(c) \\ge 1$ for every ground term $c$.\n\\item If every leaf of an atom of $G$ is linkable, and each atom has as\n  many leaves as its dual, the uniform points of $G$ are exactly the\n  series of its proof nets.\n\\end{enumerate}",
@@ -5721,7 +5725,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "proofs:rem:d-half-line"
+    "proofs:rem:d-half-line",
+    "proofs:rem:answer-no"
    ],
    "fingerprint": "63e4338b523150ba",
    "proof_fingerprint": "d62cb7a0153ac98e",
@@ -5758,15 +5763,111 @@
    "checks": []
   },
   {
-   "id": "LOG-070",
+   "id": "LOG-253",
    "kind": "theorem",
    "name": "Theorem",
    "number": "5.79",
+   "title": "A formula with eight leaves",
+   "label": "proofs:thm:frontier",
+   "file": "sections/s5-proofs.tex",
+   "line": 3810,
+   "end_line": 3824,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5515,
+     "end_line": 5569
+    }
+   ],
+   "cites": [
+    "thm:prog"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "48772672868b8534",
+   "proof_fingerprint": "100c1a994a046399",
+   "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$. Let $\\Phi' := (\\alpha \\tm\n\\alpha^*) \\tm \\bigl((\\alpha \\tp \\alpha) \\tm (\\alpha^* \\tp \\alpha^*)\\bigr)$\nand $\\Phi := \\alpha \\tm (\\alpha \\tm \\Phi')$, with the leaves numbered from\n$1$ to $8$ from the left, and let $u := w_{37} + w_{54} + w_{68}$.\n\\begin{enumerate}\n\\item On the leaves $3$ to $8$, $u$ is the series of a proof net of\n  $\\Phi'$; and $\\Phi$ has no proof net.\n\\item When $\\alpha$ is interpreted by a \\tgt\\ type $A$, $u$ is a point of\n  $\\Phi$ exactly when $A$ does not answer Question~Z with yes. So $u$ is a\n  uniform point of $\\Phi$ exactly when no \\tgt\\ type answers Question~Z\n  with yes, and then \\tgt\\ types at $\\foc_{[1, \\infty)}$ do not\n  characterise the proofs of $\\Phi$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-254",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.80",
+   "title": "Answers with yes",
+   "label": "proofs:lem:positive-answers",
+   "file": "sections/s5-proofs.tex",
+   "line": 3837,
+   "end_line": 3850,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5571,
+     "end_line": 5605
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "63519e645ec5fba7",
+   "proof_fingerprint": "df0a373725f7ab45",
+   "statement": "Let $A$ answer Question~Z with yes, with the line of $E$, and let $z$,\n$f$, $p$ and $x$ be as in~(Z2).\n\\begin{enumerate}\n\\item Some point $p_0$ of $A$ has the literal-free part $\\mu E$ with $\\mu >\n  0$.\n\\item Every class of $z \\circ (x^{(1)} + (f \\circ_1 p)^{(2)})$ whose\n  residual is not $E$ contains a clause of $x$, a clause of $z$ with\n  literals on both copies, and a clause of $f \\circ_1 p$ that comes from\n  a class of $f + p^{(1)}$ with a clause of $p$ and a clause of $f$ with\n  literals on both copies. Its clauses carry no $\\nil$ when $E = [\\nil]$,\n  and one $\\nil$ in all when $E = \\emptyconf$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-255",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.81",
+   "title": "Three types that answer no",
+   "label": "proofs:rem:answer-no",
+   "file": "sections/s5-proofs.tex",
+   "line": 3856,
+   "end_line": 3865,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5607,
+     "end_line": 5661
+    }
+   ],
+   "cites": [
+    "proofs:lem:kill",
+    "proofs:thm:linkable",
+    "lem:stars"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1e7601e46e57f083",
+   "proof_fingerprint": "6565a370eecb710f",
+   "statement": "Let $A'$ be the \\tgt\\ type whose tests are the closure of $[\\sy a^-(c)]$\nand $[\\nil]$. The points of $A \\tm A$, for the type $A$ of\nLemma~\\ref{proofs:lem:kill}, and the tests of $A' \\tp A'$ are the scalars\n$\\mu [\\nil]$ with $1 \\le \\mu < \\infty$, and every test of the type $H$ of\nTheorem~\\ref{proofs:thm:linkable} meets every point of $H$ in a multiple\nof $[\\nil]$. So $A$, $A'$ and $H$ answer Question~Z with no, and $u$ is a\npoint of $\\Phi$ when $\\alpha$ is interpreted by any of them: no test built\nfrom these types removes it.",
+   "checks": []
+  },
+  {
+   "id": "LOG-070",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.82",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 3854,
-   "end_line": 3864,
+   "line": 3932,
+   "end_line": 3942,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5775,8 +5876,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5506,
-     "end_line": 5548
+     "line": 5665,
+     "end_line": 5707
     }
    ],
    "cites": [
@@ -5798,12 +5899,12 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.80",
+   "number": "5.83",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 3899,
-   "end_line": 3913,
+   "line": 3977,
+   "end_line": 3991,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5812,8 +5913,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5550,
-     "end_line": 5571
+     "line": 5709,
+     "end_line": 5730
     }
    ],
    "cites": [
@@ -5833,12 +5934,12 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.81",
+   "number": "5.84",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3934,
-   "end_line": 3941,
+   "line": 4012,
+   "end_line": 4019,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5847,8 +5948,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5573,
-     "end_line": 5591
+     "line": 5732,
+     "end_line": 5750
     }
    ],
    "cites": [
@@ -5870,12 +5971,12 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.82",
+   "number": "5.85",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3949,
-   "end_line": 3956,
+   "line": 4027,
+   "end_line": 4034,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5884,8 +5985,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5593,
-     "end_line": 5645
+     "line": 5752,
+     "end_line": 5804
     }
    ],
    "cites": [
@@ -5906,12 +6007,12 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.83",
+   "number": "5.86",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 4043,
-   "end_line": 4055,
+   "line": 4121,
+   "end_line": 4133,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5920,8 +6021,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5785,
-     "end_line": 5807
+     "line": 5944,
+     "end_line": 5966
     }
    ],
    "cites": [

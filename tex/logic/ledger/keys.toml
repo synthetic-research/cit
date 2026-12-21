@@ -568,3 +568,12 @@ label = "proofs:rem:d-half-line"
 
 [LOG-252]
 label = "proofs:rem:fixed-locks"
+
+[LOG-253]
+label = "proofs:thm:frontier"
+
+[LOG-254]
+label = "proofs:lem:positive-answers"
+
+[LOG-255]
+label = "proofs:rem:answer-no"
