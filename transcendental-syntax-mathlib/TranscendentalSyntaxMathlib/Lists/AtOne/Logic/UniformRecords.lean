@@ -26,8 +26,9 @@ With single leaf parts, `lf(u) = rec(K₀)`.
   `leafGenerators_shape_neg_neg`), so the types of formulas agree
   (`points_shapeInterpretation`), and a uniform point for a class with the interpretation is a
   point of `RecordedBlockTests`' types (`mem_points_kindGenerators`).
-* **Step (a)** (`recAccepts_blockTests`, `recordsCount_blockTests`,
-  `exists_accepted_mainClause`, `literalFree_eq_recordSeries`): the hypothesis of the lemma
+* **Step (a)** (`PassesBlockTests`, `passesBlockTests_of_tests`, `recAccepts_blockTests`,
+  `recordsCount_blockTests`, `exists_accepted_of_recAccepts`, `exists_accepted_mainClause`,
+  `literalFree_eq_recordSeries`): the hypothesis of the lemma
   "Records count instances" from part (1) of the lemma "Recorded block tests", with the
   auxiliary clauses joined to `u` (`pointAndAux`) and the main clause of each block as its series
   (`mainClause`), and its conclusions, among them that an accepted interaction with a main clause
@@ -41,9 +42,11 @@ Package declarations used: `Series.relabel`, `Configuration.relabel`, `Configura
 `uniformPoints`, `posSigns`, `negSigns`, `swap_image_singleton`; from `RecordedBlockTests`:
 `shapeGenerators`, `liesOn_shapeGenerators`, `LeafKind`, `kindGenerators`, `kindMain`,
 `kindAux`, `recordShifts_record`, `recordedBlockTests_mem_tests`; from `BlockTests`:
-`blockTests`, `blockTest`, `Formula.points_eq_polarOn`, `Switching.wellFormed`; from
-`RecordsCount`: `recordsCount`, `Series.mulConfiguration_single`, `CountIndex`,
-`countProgramme`, `countLabel`; `labelCount` (from `LabelledClasses`); `RecAccepts`, `shift`,
+`blockTests`, `blockTest`, `Formula.points`, `Formula.tests`, `Formula.points_eq_polarOn`,
+`Formula.liesOn_of_mem_points`, `Switching.wellFormed`; `Switching.root`,
+`Switching.root_mem_blocks` (from `Switchings`); from `RecordsCount`: `recordsCount`,
+`Series.mulConfiguration_single`, `CountIndex`, `countProgramme`, `countLabel`; `labelCount`
+(from `LabelledClasses`); `RecAccepts`, `shift`,
 `shift_free`, `shift_recordFree`, `noLiteralOn_recordSeries` (from `AtomTests`);
 `recordSeries`, `Configuration.recordFree_one` (from `Records`); `signedShape` (from
 `ShapeTests`); `markShape` (from `LeafFacts`); `Series.execution_eq_literalFree` (from
@@ -278,19 +281,33 @@ noncomputable def pointAndAux (u : Series Sym) (aux : Sym → Series Sym)
 noncomputable def mainClause (μ : Sym → Configuration Sym) (b : Finset Sym) : Series Sym :=
   Series.single (∏ i ∈ b, μ i) 1
 
-/-- **The hypothesis of the lemma "Records count instances"** (LOG-152), from part (1) of the
-lemma "Recorded block tests" (LOG-153), both being placed in Paper III (Logic) Section 5.6: for a
-point `u` of `F` in the types of the generated and polar leaves, and a switching `w`, `F_rec`
-accepts `u` with the recorded block tests for all the shifts `∅` and `[nil]` at the blocks. -/
-theorem recAccepts_blockTests {n : Sym} (hn : n ≠ m) (s : Sym → Sign) {κ : Sym → LeafKind Sym}
-    {F : Formula Sym} (w : Switching F) (hF : F.DistinctLeaves)
-    (hκ : ∀ a ∈ F.leaves, (κ a).Valid) {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (kindGenerators m s κ))
-    (M : w.blocks → Configuration Sym) (hM : ∀ j, M j = 1 ∨ M j = shift n) :
+/-- **A series passes the recorded block tests** of the leaf kinds `κ`: at every switching `w` of
+`F`, `F_rec` accepts `u` with the recorded block tests of `w` for all the shifts `∅` and `[nil]`
+(`shift n`) at the blocks. This is the hypothesis of the lemma "Records count instances"
+(LOG-152), being placed in Paper III (Logic) Section 5.6, for the series `ρ` of `u` and the
+auxiliary clauses (`pointAndAux`) and the main clause `τ_b` of each block `b` (`mainClause`); the
+count arguments of steps (e) and (f), and of the second part of step (g), use only this of a
+point (`CountPoint`, module `NegativeLeaves`). -/
+def PassesBlockTests (m n : Sym) (s : Sym → Sign) (κ : Sym → LeafKind Sym) (F : Formula Sym)
+    (u : Series Sym) : Prop :=
+  ∀ (w : Switching F) (M : w.blocks → Configuration Sym), (∀ j, M j = 1 ∨ M j = shift n) →
     RecAccepts m ((pointAndAux u (kindAux s κ) w.blocks + ∑ j : w.blocks,
       ((mainClause (kindMain s κ) j.1).mulConfiguration (M j) + recordSeries m (M j))).execution
-        ↑F.leaves) := by
+        ↑F.leaves)
+
+/-- **A point passes the recorded block tests when they are tests**: if, at every switching, the
+sum of the recorded block tests of the leaf kinds `κ` is a test of `F` in the types of the leaf
+generators `V`, for all shifts without literals and free of records, then every point of `F` in
+these types passes the recorded block tests, as a point passes every test. -/
+theorem passesBlockTests_of_tests {n : Sym} (hn : n ≠ m) (s : Sym → Sign)
+    {κ : Sym → LeafKind Sym} {F : Formula Sym} {V : Sym → Set (Series Sym)}
+    (htests : ∀ (w : Switching F) (M : Finset Sym → Configuration Sym),
+      (∀ b ∈ w.blocks, (M b).Free Set.univ ∧ (M b).RecordFree m) →
+        blockTests (recordShifts m) (kindMain s κ) (kindAux s κ) M w.blocks ∈
+          F.tests (RecAccepts m) s V)
+    {u : Series Sym} (hu : u ∈ F.points (RecAccepts m) s V) : PassesBlockTests m n s κ F u := by
   classical
+  intro w M hM
   let M' : Finset Sym → Configuration Sym := fun b => if h : b ∈ w.blocks then M ⟨b, h⟩ else 1
   have hMj : ∀ j : w.blocks, M' j.1 = M j := fun j => by simp [M', j.2]
   have hM' : ∀ b ∈ w.blocks, (M' b).Free Set.univ ∧ (M' b).RecordFree m := by
@@ -299,9 +316,8 @@ theorem recAccepts_blockTests {n : Sym} (hn : n ≠ m) (s : Sym → Sign) {κ : 
     rcases hM ⟨b, hb⟩ with h | h <;> rw [h]
     · exact ⟨Configuration.free_one _, Configuration.recordFree_one m⟩
     · exact ⟨shift_free n, shift_recordFree hn⟩
-  have htest := recordedBlockTests_mem_tests hn s w hF hκ hM'
   rw [Formula.points_eq_polarOn] at hu
-  have hacc := hu.2 _ htest
+  have hacc := hu.2 _ (htests w M' hM')
   have heq : blockTests (recordShifts m) (kindMain s κ) (kindAux s κ) M' w.blocks + u =
       pointAndAux u (kindAux s κ) w.blocks + ∑ j : w.blocks,
         ((mainClause (kindMain s κ) j.1).mulConfiguration (M j) + recordSeries m (M j)) := by
@@ -311,6 +327,22 @@ theorem recAccepts_blockTests {n : Sym} (hn : n ≠ m) (s : Sym → Sign) {κ : 
     abel
   rw [heq] at hacc
   exact hacc
+
+/-- **The hypothesis of the lemma "Records count instances"** (LOG-152), from part (1) of the
+lemma "Recorded block tests" (LOG-153), both being placed in Paper III (Logic) Section 5.6: for a
+point `u` of `F` in the types of the generated and polar leaves, and a switching `w`, `F_rec`
+accepts `u` with the recorded block tests for all the shifts `∅` and `[nil]` at the blocks, as
+the recorded block tests are tests (`passesBlockTests_of_tests`). -/
+theorem recAccepts_blockTests {n : Sym} (hn : n ≠ m) (s : Sym → Sign) {κ : Sym → LeafKind Sym}
+    {F : Formula Sym} (w : Switching F) (hF : F.DistinctLeaves)
+    (hκ : ∀ a ∈ F.leaves, (κ a).Valid) {u : Series Sym}
+    (hu : u ∈ F.points (RecAccepts m) s (kindGenerators m s κ))
+    (M : w.blocks → Configuration Sym) (hM : ∀ j, M j = 1 ∨ M j = shift n) :
+    RecAccepts m ((pointAndAux u (kindAux s κ) w.blocks + ∑ j : w.blocks,
+      ((mainClause (kindMain s κ) j.1).mulConfiguration (M j) + recordSeries m (M j))).execution
+        ↑F.leaves) :=
+  passesBlockTests_of_tests hn s (fun w' _ hM' => recordedBlockTests_mem_tests hn s w' hF hκ hM')
+    hu w M hM
 
 /-- **Step (a) of the proof of the theorem "Tight types at F_rec"** (LOG-154, being placed in
 Paper III (Logic) Section 5.6), at the record focus: let `u` be a point of `F` in the types of
@@ -369,10 +401,35 @@ theorem recordsCount_blockTests {n : Sym} (hn : n ≠ m) (s : Sym → Sign) {κ 
   exact recordsCount hn _ (fun j : w.blocks => mainClause (kindMain s κ) j.1) ↑F.leaves
     (recAccepts_blockTests hn s w hF hκ hu)
 
+/-- **An accepted interaction with an instance of some `τ_j` exists**, under the hypothesis of
+the lemma "Records count instances" (LOG-152), being placed in Paper III (Logic) Section 5.6: the
+weights of the classes with such an instance add up to `1`, so some accepted interaction has
+one; it has the residual `K₀`, exactly one instance of each `τ_j`, and is a tree. -/
+theorem exists_accepted_of_recAccepts {J : Type u} [Fintype J] [DecidableEq J] [Nonempty J]
+    {n : Sym} (hn : n ≠ m) (ρ : Series Sym) (τ : J → Series Sym) (R : Set Sym)
+    (h : ∀ M : J → Configuration Sym, (∀ j, M j = 1 ∨ M j = shift n) →
+      RecAccepts m
+        ((ρ + ∑ j, ((τ j).mulConfiguration (M j) + recordSeries m (M j))).execution R)) :
+    ∃ K₀ : Configuration Sym, K₀.Free Set.univ ∧ K₀.RecordFree m ∧
+      ∃ δ : TranscendentalSyntax.Interaction (CountIndex ρ τ),
+        δ.Accepted (countProgramme ρ τ).clause (· ∈ R) .closed ∧
+        Configuration.mk (δ.resolvent (countProgramme ρ τ).clause) = K₀ ∧
+        (∀ j, labelCount (countLabel ρ τ) j δ = 1) ∧ δ.IsTree := by
+  obtain ⟨K₀, hK₀, hK₀r, h1, -, hw, -⟩ := recordsCount hn ρ τ R h
+  refine ⟨K₀, hK₀, hK₀r, ?_⟩
+  rcases isEmpty_or_nonempty {c : TranscendentalSyntax.Execution (countProgramme ρ τ).clause
+      (· ∈ R) .closed // ∃ j, labelCount (countLabel ρ τ) j
+        (TranscendentalSyntax.Execution.rep (countProgramme ρ τ).clause (· ∈ R) .closed c) ≠ 0}
+    with hc | ⟨⟨c, hc⟩⟩
+  · rw [tsum_empty] at hw
+    exact absurd hw zero_ne_one
+  · have hδ := TranscendentalSyntax.Execution.rep_accepted _ _ _ c
+    exact ⟨_, hδ, h1 _ hδ hc⟩
+
 /-- **An accepted interaction with a main clause exists** (step (a), "so there is one"): the
 weights of the classes with an instance of a main clause add up to `1`, so some accepted
 interaction has one; it has the residual `K₀`, exactly one instance of each main clause, and is a
-tree. Steps (b) and (c) start from such an interaction. -/
+tree (`exists_accepted_of_recAccepts`). Steps (b) and (c) start from such an interaction. -/
 theorem exists_accepted_mainClause {n : Sym} (hn : n ≠ m) (s : Sym → Sign)
     {κ : Sym → LeafKind Sym} {F : Formula Sym} (w : Switching F) (hF : F.DistinctLeaves)
     (hκ : ∀ a ∈ F.leaves, (κ a).Valid) {u : Series Sym}
@@ -387,21 +444,8 @@ theorem exists_accepted_mainClause {n : Sym} (hn : n ≠ m) (s : Sym → Sign)
           fun j : w.blocks => mainClause (kindMain s κ) j.1).clause) = K₀ ∧
         (∀ j, labelCount (countLabel (pointAndAux u (kindAux s κ) w.blocks)
           fun j : w.blocks => mainClause (kindMain s κ) j.1) j δ = 1) ∧ δ.IsTree := by
-  obtain ⟨K₀, hK₀, hK₀r, h1, -, hw, -⟩ := recordsCount_blockTests hn s w hF hκ hu
-  refine ⟨K₀, hK₀, hK₀r, ?_⟩
-  rcases isEmpty_or_nonempty {c : TranscendentalSyntax.Execution
-      (countProgramme (pointAndAux u (kindAux s κ) w.blocks)
-        fun j : w.blocks => mainClause (kindMain s κ) j.1).clause
-      (· ∈ (↑F.leaves : Set Sym)) .closed //
-      ∃ j, labelCount (countLabel (pointAndAux u (kindAux s κ) w.blocks)
-        fun j : w.blocks => mainClause (kindMain s κ) j.1) j
-        (TranscendentalSyntax.Execution.rep (countProgramme (pointAndAux u (kindAux s κ) w.blocks)
-          fun j : w.blocks => mainClause (kindMain s κ) j.1).clause
-            (· ∈ (↑F.leaves : Set Sym)) .closed c) ≠ 0} with hc | ⟨⟨c, hc⟩⟩
-  · rw [tsum_empty] at hw
-    exact absurd hw zero_ne_one
-  · have hδ := TranscendentalSyntax.Execution.rep_accepted _ _ _ c
-    exact ⟨_, hδ, h1 _ hδ hc⟩
+  have : Nonempty w.blocks := ⟨⟨w.root, w.root_mem_blocks⟩⟩
+  exact exists_accepted_of_recAccepts hn _ _ _ (recAccepts_blockTests hn s w hF hκ hu)
 
 /-- **Step (a) with single leaf parts**: when no leaf has auxiliary clauses, as with `A_t` and
 `A^t` at every leaf, `ρ` is `u`, whose clauses are not linked to each other, so `lf(u) =

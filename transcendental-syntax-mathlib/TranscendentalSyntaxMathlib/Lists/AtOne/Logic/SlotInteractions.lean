@@ -41,8 +41,8 @@ sum is `1` (`tsum_slotWeight_countPoint`).
   interactions with a main clause are trees (step (a), `SlotHypotheses.groupoidWeight_eq`); the
   trees stand for the paper's appeal to free actions.
 * **The converse** (`SlotHypotheses.tsum_slotWeight_le_one`) and the identity at the record focus
-  (`tsum_slotWeight_countPoint`): `Σ_hit ∏_r W(hit⁻¹(r); e_r) = 1`, given the partition of the
-  leaves (step (b)) besides the hypotheses of the classification.
+  (`tsum_slotWeight_countPoint`): `Σ_hit ∏_r W(hit⁻¹(r); e_r) = 1`, for a count point, given the
+  partition of the leaves (step (b)) besides the hypotheses of the classification.
 
 Core declarations used: `Interaction.ofRoles`, `Interaction.roleOcc`,
 `Interaction.getElem?_idxOf_of_mem`, `Interaction.ofRoles_getElem?_idxOf`,
@@ -79,15 +79,14 @@ Core declarations used: `Interaction.ofRoles`, `Interaction.roleOcc`,
 `Configuration.literalCount`, `Configuration.literalCount_eq_countAt_out`,
 `Switching.exists_mem_blocks`, `countProgramme_clause` (from `LeafLinks`);
 `Switching.nonempty_blocks` (from `UniformChoices`); `Switching.blocks`, `Switching.wellFormed`,
-`Formula.DistinctLeaves` (from `Switchings`); `CountIndex`, `countLabel`, `countProgramme` (from
-`RecordsCount`); `kindMain`, `kindAux`, `LeafKind` (from `RecordedBlockTests`); `labelCount`,
-`labelCount_rep`, `Series.single_apply_self` (from `LabelledClasses`); `Programme.classWeight`,
+`Formula.DistinctLeaves` (from `Switchings`); `recordsCount`, `CountIndex`, `countLabel`,
+`countProgramme` (from `RecordsCount`); `kindMain`, `kindAux`, `LeafKind` (from
+`RecordedBlockTests`); `labelCount`, `labelCount_rep`, `Series.single_apply_self` (from
+`LabelledClasses`); `Programme.classWeight`,
 `Programme.classWeight_mk`, `Series.LiesOn`, `Configuration.out` (from `AtOne.Series`);
-`Configuration.leafSet` (from `LeafPartition`); `pointAndAux`, `mainClause`,
-`shapeInterpretation`, `recordsCount_blockTests` (from `UniformRecords`); `countKind`,
-`countKind_facts`, `points_countKind` (from `NegativeLeaves`); `leafGenerators` (from
-`Interpretations`); `markShape` (from `LeafFacts`); `RecAccepts` (from `AtomTests`);
-`Formula.points` (from `BlockTests`); `signedOn` (from `InterfacePolars`).
+`Configuration.leafSet` (from `LeafPartition`); `pointAndAux`, `mainClause` (from
+`UniformRecords`); `countKind`, `CountPoint` (from `NegativeLeaves`); `signedOn` (from
+`InterfacePolars`).
 -/
 
 namespace Contraction
@@ -1038,18 +1037,15 @@ section RecordFocus
 
 variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 
-/-- **Step (f), the classification and its converse, at the record focus**: for a point `u` of
-the type of `F` in the interpretation `A_#^d`, with the marks `d`, terms without variables
+/-- **Step (f), the classification and its converse, at the record focus**: for a count point `u`
+of `F` (`CountPoint`), with the marks `d`, terms without variables
 different from `c_0 = n`, whose clauses have one literal at each of their leaves (step (b)), form
 a partition, and, when they have leaves, have exactly one leaf with the sign `-` (step (e)), and
 for any counts `k` of the shapes at the leaves with the sign `-` and any switching `w`:
 `Σ_hit ∏_r W(hit⁻¹(r); e_r) = 1`. -/
 theorem tsum_slotWeight_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
-    (k : Sym → ℕ) {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    (k : Sym → ℕ) {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hpart : ∀ E E', u E ≠ 0 → u E' ≠ 0 → E.leafSet = E'.leafSet ∨ Disjoint E.leafSet E'.leafSet)
@@ -1058,9 +1054,8 @@ theorem tsum_slotWeight_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.Dis
     (w : Switching F) :
     ∑' hit : PosLeaf s F.leaves → Slot s (countKind s d atom n k) w.blocks,
       ∏ r, slotWeight u (fun a => d (atom a)) n hit r = 1 := by
-  obtain ⟨hκ, -, -⟩ := countKind_facts (F := F) (atom := atom) s hd k
-  have hpts := points_countKind (o := o) s hd k hu
-  obtain ⟨K₀, -, -, hmain, -, hsum, -⟩ := recordsCount_blockTests hn s w hF hκ hpts
+  have := Switching.nonempty_blocks w
+  obtain ⟨K₀, -, -, hmain, -, hsum, -⟩ := recordsCount hn _ _ _ (hu k w)
   have hS : SlotHypotheses s (countKind s d atom n k) (fun a => d (atom a)) n u w
       (pointAndAux u (kindAux s (countKind s d atom n k)) w.blocks)
       (fun j : w.blocks => mainClause (kindMain s (countKind s d atom n k)) j.1) :=
