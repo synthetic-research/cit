@@ -157,6 +157,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafFacts
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafPartition
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Multigraphs
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NegativeLeaves
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
