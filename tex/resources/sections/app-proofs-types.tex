@@ -3851,6 +3851,39 @@ point as in the theorem for $E$, so the test number is at least $5$; and
 in the same way for every relation that contains $E$, up to the order of
 the rows and of the columns. \qed
 
+\emph{Proof of Lemma~\ref{types:lem-trees}.} Choose a row $z$ as the
+root. Each pair $e$ of $E$ joins a row and a column whose distances from
+$z$ in the tree differ by $1$; call the nearer one its \emph{upper end},
+and its distance from $z$ the \emph{level} of $e$. For $k = 0, 1, 2$, let
+$S_k$ be the set of the pairs whose levels are congruent to $k$ modulo
+$3$. Let $e = (i, j) \in S_k$ have the level $h$, and let its lower end be
+the column $j$. A row-blocker of $e$ in $S_k$ would be a pair of $S_k$ in
+a row $i' \ne i$ with $(i', j) \in E$; such a row lies at the distance $h
++ 2$ from $z$, and its pairs have the levels $h + 1$, for $(i', j)$, and
+$h + 2$, for the others, neither congruent to $h$ modulo $3$. So $e$ has
+no row-blocker in $S_k$; when its lower end is the row $i$, it has no
+column-blocker in the same way. So $S_0$, $S_1$ and $S_2$ are feasible,
+and $\mathrm{cov}(E) \le 3$. If $(i', j') \in R_{ij}$ with $i' \ne i$ and
+$j' \ne j$, the pairs $(i, j)$, $(i', j)$, $(i', j')$ and $(i, j')$ of $E$
+would close a cycle; so $R_{ij}$ is the union of the row $i$ and the
+column $j$ of $E$, two feasible sets, $\mathrm{cov}(R_{ij}) \le 2$, and
+$\mathrm{lb}(E) \le 4$.
+
+Let $d$ be the largest number of pairs at a row or a column of $E$, and
+$h$ the largest distance from $z$. Map $z$ to the root of $U_{d, h}$, and,
+distance by distance, the neighbours of each row or column further from
+$z$, at most $d$ of them, to different neighbours of its image further
+from the root. This maps the rows of $E$ to rows and its columns to
+columns, as both trees have the rows at the even distances from the root
+and the columns at the odd ones, and it maps the pairs of $E$ to pairs of
+$U_{d, h}$; so $E$ is contained in $U_{d, h}$, up to the order of the rows
+and of the columns. Given weights on $E$, give the other pairs of $U_{d,
+h}$ any weights in $(0, \infty)$; by
+Proposition~\ref{types:prop-lower-bound}(2), the test number for $E$ is at
+most that for $U_{d, h}$. So if every $U_{d, h}$ has the test number at
+most $5$, whatever the weights, so has every tree; the converse holds as
+each $U_{d, h}$ is a tree. \qed
+
 \emph{Proof of Proposition~\ref{types:prop-finite-programmes}.} (1) For
 each $(i, j) \in E$ and $\epsilon > 0$, the point $(w_{ij} + \epsilon)
 f_{ij}$ is not in $\cl\eqto{v}$, by Theorem~\ref{types:thm-bases-fin}(3).

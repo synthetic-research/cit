@@ -1588,6 +1588,32 @@ complete search finds it to be $6 = 2 + \mathrm{cov}(E)$.
 % the cycles, and lb(E) for the relation of the Fano plane, by hand (Proposition
 % types:prop-assignment-numbers and Remark types:rem-heawood)
 
+Trees have small cover numbers, and whether they all take at most five
+tests comes down to one family.
+
+\begin{lemma}[Trees have small covers]\label{types:lem-trees}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with $E$ a
+\emph{tree}: read as edges between its rows and its columns, the pairs of
+$E$ connect the rows and the columns that they meet, and close no cycle.
+Then $\mathrm{cov}(E) \le 3$ and
+$\mathrm{lb}(E) \le 4$. For $d, h \ge 1$, let $U_{d, h}$ be the tree with
+a row as its \emph{root} in which every row and every column at a distance
+less than $h$ from the root has $d$ neighbours further from the root, and
+those at the distance $h$ have none. Then $E$ is contained in some $U_{d,
+h}$, up to the order of the rows and of the columns; so every tree has the
+test number at most $5$, whatever the weights, if and only if every $U_{d,
+h}$ has.
+\end{lemma}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py
+
+The proof is in Appendix~\ref{types:app-bases-other}. Rooted at a row,
+the pairs whose ends nearer to the root lie at distances that agree
+modulo $3$ form a feasible set, as no pair has a blocker on the side away
+from the root; and as a tree holds no rectangle, each $R_{ij}$ is the
+union of the row $i$ and the column $j$. The relation of
+Theorem~\ref{types:thm-spider} and $Y_7$ are trees with the test number
+$5$, with the cover numbers $2$ and $3$.
+
 \begin{proposition}[Tests with bounded clauses]%
 \label{types:prop-bounded-clauses}
 Let $(c, d)$ be a ground pair, $w \in (0, \infty)$, and $x$ a test whose

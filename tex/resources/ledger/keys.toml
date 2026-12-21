@@ -500,3 +500,6 @@ label = "types:prop-assignment-numbers"
 
 [RES-265]
 label = "types:rem-heawood"
+
+[RES-266]
+label = "types:lem-trees"
