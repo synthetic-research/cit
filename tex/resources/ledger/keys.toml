@@ -491,3 +491,12 @@ label = "types:prop-seven-tests"
 
 [RES-262]
 label = "types:lem-cover-numbers"
+
+[RES-263]
+label = "types:prop-assignments"
+
+[RES-264]
+label = "types:prop-assignment-numbers"
+
+[RES-265]
+label = "types:rem-heawood"

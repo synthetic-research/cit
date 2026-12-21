@@ -1388,9 +1388,15 @@ can be added to $x$ with the weight $\infty$: the test still passes $v'$,
 now fails every multiple of $f_{c_p d_q}$, and the basis with it in place
 of $x$ is a test basis of $\cl\eqto{v'}$. Every lower bound thus passes
 from a relation to the relations that contain it, up to the order of the
-rows and of the columns. For the small relations a search settles most
-cases; paths, cycles and the relations with nested rows have explicit
-tests.
+rows and of the columns. The proof of~(1) gives more: the killers and the
+critical pairs of a test basis obey three rules, and the least number of
+tests on which they can be placed by these rules, the \emph{assignment
+number} $\mathrm{lb}_2(E)$, lies between $\mathrm{lb}(E)$ and $2 +
+\mathrm{cov}(E)$ and below the test number
+(Proposition~\ref{types:prop-assignments} in
+Appendix~\ref{types:app-bases-other}). For the small relations a search
+settles most cases; paths, cycles and the relations with nested rows have
+explicit tests.
 
 \begin{proposition}[Small relations, paths and cycles]%
 \label{types:prop-small-relations}
@@ -1539,8 +1545,15 @@ Proposition~\ref{types:prop-small-relations} has at most $\mathrm{lb}(E)
 1$, and it has $\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other
 $32$ the program excludes every placement on $\mathrm{lb}(E) = 4$ tests,
 so the test number is $5$: on the hexagon, the paths of six and of seven
-pairs, this tree, and six other relations of seven pairs. On the
-remaining $22$, among them the path, the trees and the relations with a
+pairs, this tree, and six other relations of seven pairs. For one of
+these six, the tree
+\begin{leftdisplay}
+Y_7 := \{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 1), (4, 2)\},
+\end{leftdisplay}
+the rules of the proof of Proposition~\ref{types:prop-lower-bound}(1)
+leave no placement at all on four tests, and its test number $5$ is also
+proved by hand (Proposition~\ref{types:prop-assignment-numbers}(1)). On
+the remaining $22$, among them the path, the trees and the relations with a
 rectangle of Proposition~\ref{types:prop-small-relations}(1), the program
 leaves a placement open, and the test number is $4$ or $5$. So the path
 of six pairs already needs more than $\mathrm{lb}(E) = 2 +
@@ -1560,7 +1573,20 @@ as it is the hexagon or contains the path of six pairs.
 % lb(E) and the construction by hand (Propositions types:prop-lower-bound and
 % types:prop-small-relations), the exclusions by the program; the values for paths and
 % cycles from these exclusions with Propositions types:prop-lower-bound(2) and
-% types:prop-small-relations(2)
+% types:prop-small-relations(2); the value for Y_7 also by hand (Proposition
+% types:prop-assignment-numbers(1))
+
+The assignment number accounts for some of these exclusions and reaches
+beyond them (Proposition~\ref{types:prop-assignment-numbers} and
+Remark~\ref{types:rem-heawood}). It is $5 = 2 + \mathrm{cov}(E)$ on $Y_7$,
+where $\mathrm{lb}(E) = 4$. It is $4 = \mathrm{lb}(E)$ on every cycle, also
+for odd $n$, where $2 + \mathrm{cov}(E) = 5$; so for these cycles the value
+$5$ rests on the exclusions above. On the relation of the points and the
+lines of the Fano plane, with $21$ pairs and $\mathrm{lb}(E) = 4$, a
+complete search finds it to be $6 = 2 + \mathrm{cov}(E)$.
+% status: computed, Appendix \ref{app:checks}: assignments.py; the values for Y_7 and
+% the cycles, and lb(E) for the relation of the Fano plane, by hand (Proposition
+% types:prop-assignment-numbers and Remark types:rem-heawood)
 
 \begin{proposition}[Tests with bounded clauses]%
 \label{types:prop-bounded-clauses}

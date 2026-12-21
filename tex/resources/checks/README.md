@@ -18,13 +18,15 @@ cases it tries; it cannot show that a statement holds for all cases.
   symbolic automaton).
 - `focus/`: one script for Section 4 (the tape test, which separates the
   weights on rectangles from the flow order).
-- `types/`: eight scripts for Section 8 (feasible sets, cover numbers and
+- `types/`: nine scripts for Section 8 (feasible sets, cover numbers and
   the bound lb(E) of small ground relations, the search of upper bounds
   for their test numbers, the decomposition of the corner series, the
   exclusion of test bases with few tests, the census of the connected
   relations with at most seven pairs, the cover numbers of the relations
-  with nested rows, of small relations and of trees, and the test bases of
-  paths, cycles, relations with nested rows and two further relations).
+  with nested rows, of small relations and of trees, the assignment
+  numbers of small relations, of cycles and of one relation of 21 pairs,
+  and the test bases of paths, cycles, relations with nested rows and two
+  further relations).
 
 ## Running them
 
@@ -34,8 +36,8 @@ wall-clock times of single runs. The two scripts of `composition/` were
 timed in a separate run, on 2026-12-16, three scripts of `types/` in
 another, on 2026-12-17, the script of `focus/` in
 another, on 2026-12-17, `types/exclusion.py` and `types/census.py` in
-another, on 2026-12-20, and `types/staircase.py`, `types/covers.py` and
-`types/designs.py` in another, on 2026-12-21.
+another, on 2026-12-20, and `types/staircase.py`, `types/covers.py`,
+`types/designs.py` and `types/assignments.py` in another, on 2026-12-21.
 
 Run a script by its path, from any directory, for example
 
@@ -54,7 +56,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 44 scripts end with status 0. `types/upper_bound.py` reads
+agreed. All 45 scripts end with status 0. `types/upper_bound.py` reads
 `types/feasible_cov.py`, which must lie beside it, by its path; it needs
 no change of the module path. In the same way `types/census.py` reads
 `types/feasible_cov.py`, `types/upper_bound.py` and `types/exclusion.py`,
@@ -88,9 +90,9 @@ Next to each script, `NAME-output.txt` holds its standard output.
   `types/`, the outputs are those of their first runs, on 2026-12-17,
   and a second run reproduces each byte for byte. For `exclusion.py` and
   `census.py`, they are those of their first runs, on 2026-12-20, and for
-  `staircase.py`, `covers.py` and `designs.py` those of their runs of
-  2026-12-21, after the changes of that day; a second run reproduces each
-  byte for byte.
+  `staircase.py`, `covers.py`, `designs.py` and `assignments.py` those of
+  their runs of 2026-12-21, after the changes of that day; a second run
+  reproduces each byte for byte.
 - For the script in `focus/`, `check_tape_test-output.txt` is the output
   of its first complete run, and a second run reproduces it byte for
   byte.
@@ -421,3 +423,25 @@ programmes.
   Supports `types:prop-small-relations`(2), `types:thm-ferrers`,
   `types:prop-seven-tests`, `types:prop-assignment-numbers`(1) and
   `types:thm-spider` (Section 8). 0.2 s. `7a672eb57b39756a`.
+- `assignments.py`. Assignment numbers lb2(E): the least number of tests
+  on which every row, every column and every pair of E can be given a
+  test under the rules (1) to (3) of `types:prop-assignments`, by a
+  complete search that gives the rows and the columns their tests, each
+  new test opened as the least unused one, and then places the pairs;
+  every assignment found is checked against the rules directly. Values:
+  Y_7 cov 3, lb 4, lb2 5 (no assignment on 4 tests, 145 search nodes);
+  the relation of `types:thm-spider` cov 2, lb 4, lb2 4; that relation
+  with (3, 4) and (4, 4) cov 3, lb 4, lb2 5 (106 nodes); the path of six
+  pairs cov 2, lb 4, lb2 4; the cycles with 3 <= n <= 8 cov 3 for odd n
+  and 2 for even n, lb 4, lb2 4. The relation H of
+  `types:rem-heawood` (21 pairs, any two columns share exactly one row):
+  cov 4 (no division into three feasible sets), lb 4, the three paths
+  from the row 1 to the column 2, and no assignment on 4 or 5 tests
+  (1,838 and 94,463 nodes), so lb2 6. Controls: a plain enumeration of
+  all the maps on 4 tests agrees for Y_7 and for the relation of nine
+  pairs (none) and for the relation of `types:thm-spider` (some);
+  without rule (2) Y_7 has an assignment on 3 tests, and without rule
+  (3) the hexagon has one on 3 tests, which it has not with the rule.
+  Supports `types:prop-assignments`, `types:prop-assignment-numbers` and
+  `types:rem-heawood` (Section 8 and its appendix). 2.2 s.
+  `5dcb825f3ba9c66c`.
