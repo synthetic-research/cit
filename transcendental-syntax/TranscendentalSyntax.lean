@@ -9,6 +9,7 @@ import TranscendentalSyntax.Interactions.FreshEnds
 import TranscendentalSyntax.Interactions.Interaction
 import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Isomorphism
+import TranscendentalSyntax.Interactions.LinkEnds
 import TranscendentalSyntax.Interactions.Literals
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Interactions.Renaming
@@ -30,6 +31,7 @@ import TranscendentalSyntax.Execution.Readings
 import TranscendentalSyntax.Execution.Reindexing
 import TranscendentalSyntax.Execution.Restriction
 import TranscendentalSyntax.Execution.Rigidity
+import TranscendentalSyntax.Execution.Roles
 import TranscendentalSyntax.Execution.Stuck
 import TranscendentalSyntax.Execution.Trees
 import TranscendentalSyntax.Execution.Labelled.Embedding
