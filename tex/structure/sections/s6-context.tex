@@ -1876,7 +1876,8 @@ average of their character over the generators of the cyclic subgroups
 that its two components generate; under the conditions of
 Theorem~\ref{context:thm-split-lists}(2), the probes below read this
 average part by part, without semiregularity, as sums of two probes, one
-on each part.
+on each part; it suffices that these sums have no shape with an infinite
+term (Proposition~\ref{context:prop-finite-probes}).
 
 The proof (Appendix~\ref{context:app-full-counts}) follows one plan for
 the three parts. Under completeness the labels at literal positions decide
@@ -1919,6 +1920,34 @@ the character (Remark~\ref{rem:terms}, in
 Appendix~\ref{context:app-identifications}), and, by (3), exactly its
 average over the automorphisms that fix the literal positions when the
 framed images are semiregular.
+
+What a probe has and a plain context lacks is a cyclic symmetry inside
+one instance. In a shape beside a plain context, an automorphism maps each
+instance of the context to an instance of the same clause by the identity,
+so the occurrences linked to one instance all lie on orbits of one length,
+the length of the cycle of that instance; the group of a probe acts inside
+its one instance, and may move the positions of $K$ on orbits of several
+lengths, as $\langle (1, 1) \rangle$ does on a triangle and a $9$-cycle.
+On a list split into two parts $K_1$ and $K_2$, when an element $y_i$ acts
+semiregularly on $K_i$, its wheel $W^{K_i, y_i}$ makes up for it: by the
+proof of Lemma~\ref{context:lem-readings}, the instances of a wheel in a
+shape over its target form one ring that presents $K_i$ once, and
+collapsing the ring to one instance of the probe $T^{K_i, 1}$, the dual at
+each position going to the dual at that position, keeps the slots, their
+lists and their links, as the equations of the ring only rename variables,
+and expanding the probe back into a ring reverses it; so the sum of the
+wheels of $y_1$ and $y_2$, built with distinct symbols, has a shape over
+its target with an infinite term exactly when $T^{K_1, 1} + T^{K_2, 1}$
+has one over its own, as whether a term is infinite depends only on the
+lists of the slots. Without semiregularity there is no such wheel: on two
+parts each made of a triangle and a $9$-cycle, a sum of two probes
+separates two modules that the plain contexts of
+Theorems~\ref{context:thm-split-plain}(2)
+and~\ref{context:thm-leaf-contexts} do not, and whether any context with
+trivial groups separates them is open
+(Example~\ref{context:ex-two-components}); when each part is a single
+variable component, contexts with trivial groups see the average whatever
+the actions (Theorem~\ref{context:thm-connected}).
 
 \paragraph{Contexts with groups.}
 In Theorem~\ref{thm:full-counts}, plain contexts see everything that
@@ -2663,13 +2692,26 @@ With infinitely many objects over both parts, contexts with trivial groups
 see less: under the conditions of Theorem~\ref{context:thm-split-plain},
 equal averages give equal counts beside them, equal counts beside them
 give equal sums of the character over unit powers taken orbit length by
-orbit length on each part, and neither converse holds; when one part is a
-single literal $\sy k^+(w)$, their counts agree exactly when a support
-twist on the other part relates the objects over $K$
-(Theorem~\ref{context:thm-split-plain} and
-Example~\ref{context:ex-split-between}). On two triangles, where this
-average is the whole information, plain contexts decide
-(Theorem~\ref{context:thm-two-triangles}). And a clause
+orbit length on each part, and neither converse holds; when the group of
+one part is trivial, as when that part is a single literal $\sy k^+(w)$,
+their counts agree exactly when a support twist on the other part relates
+the objects over $K$, and in general contexts that meet one part through
+ring covers and the other through leaves, one clause for each variable
+component, read the restrictions of these objects to the first part
+(Theorems~\ref{context:thm-split-plain}
+and~\ref{context:thm-leaf-contexts}, and
+Example~\ref{context:ex-split-between}). When each part is a single
+variable component, contexts with trivial groups see exactly the average,
+as all contexts do, whatever the actions of the groups, through trees of
+ring-cover contexts on the two parts (Theorem~\ref{context:thm-connected});
+there, equal sums over unit powers together with equal restrictions to the
+parts are not enough (Example~\ref{context:ex-deeper-tree}). Equal
+averages need not come from a twist, nor from unit powers taken on each
+part (Example~\ref{context:ex-averages-twists}); and when a part has
+several variable components, whether contexts with trivial groups see the
+average is open (Example~\ref{context:ex-two-components}). On two
+triangles, where this average is the whole information, plain contexts
+decide (Theorem~\ref{context:thm-two-triangles}). And a clause
 $[\sy f^+(x), \sy f^-(x)]$, a \emph{relay}, makes infinite every term with
 a position on $\sy f$, which leaves only the support of the objects that
 carry such positions (Theorem~\ref{context:thm-relays}).

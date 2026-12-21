@@ -883,3 +883,30 @@ label = "context:ex-split-between"
 
 [STR-299]
 label = "context:thm-split-plain"
+
+[STR-350]
+label = "context:lem-averaged-terms"
+
+[STR-351]
+label = "context:prop-finite-probes"
+
+[STR-352]
+label = "context:lem-leaves"
+
+[STR-353]
+label = "context:thm-leaf-contexts"
+
+[STR-354]
+label = "context:ex-averages-twists"
+
+[STR-355]
+label = "context:lem-whole-copies"
+
+[STR-356]
+label = "context:thm-connected"
+
+[STR-357]
+label = "context:ex-deeper-tree"
+
+[STR-358]
+label = "context:ex-two-components"
