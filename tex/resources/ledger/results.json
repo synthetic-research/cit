@@ -4053,9 +4053,14 @@
     "types:thm-joint-critical",
     "types:prop-lower-bound",
     "types:prop-small-relations",
+    "types:thm-ferrers",
+    "types:prop-seven-tests",
     "types:thm-spider",
+    "types:lem-trees",
     "types:prop-finite-programmes",
-    "types:thm-bases-one"
+    "types:thm-bases-one",
+    "types:prop-assignments",
+    "types:prop-assignment-numbers"
    ],
    "fingerprint": "dc78776b290cbba3",
    "proof_fingerprint": null,
@@ -4083,6 +4088,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "types:prop-assignments",
     "types:lem-survival"
    ],
    "fingerprint": "bb227099467bc603",
@@ -4108,7 +4114,10 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "types:prop-assignments",
+    "types:lem-cover-numbers"
+   ],
    "fingerprint": "6ef8bafc99647fb3",
    "proof_fingerprint": null,
    "statement": "Let $E$ be a finite set of pairs.\n\\begin{enumerate}\n\\item Every subset of a feasible set is feasible. The minimal sets that\n  are not feasible are the pairs $\\{(i, j), (i', j')\\}$ with $i \\ne i'$, $j\n  \\ne j'$ and $(i, j'), (i', j) \\in E$, the opposite corners of a\n  rectangle of $E$, and the sets of three pairs, no two of them opposite\n  corners of a rectangle of $E$, one of which has a row-blocker and a\n  column-blocker among the other two. Among the latter are the sets $\\{(i,\n  j), (i', j), (i, j')\\}$ with $(i', j') \\notin E$, and the sets $\\{(i_1,\n  j_1), (i_2, j_2), (i_3, j_3)\\}$ in three rows and three columns with\n  $(i_2, j_1), (i_3, j_2) \\in E$, $(i_1, j_2), (i_2, j_3) \\notin E$, and\n  $(i_1, j_3)$ or $(i_3, j_1)$ outside $E$, such as three alternate pairs\n  of a \\emph{hexagon} $\\{(i_1, j_1), (i_2, j_1), (i_2, j_2), (i_3, j_2),\n  (i_3, j_3), (i_1, j_3)\\}$.\n\\item A feasible set inside a complete component of $E$ lies in one row\n  or in one column; so a complete component with $m'$ rows and $n'$\n  columns has the cover number $\\min(m', n')$.\n\\end{enumerate}",
@@ -4134,7 +4143,10 @@
     "types:thm-bases-fin"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "types:prop-assignments",
+    "types:rem-heawood"
+   ],
    "fingerprint": "e772d34671e60a52",
    "proof_fingerprint": null,
    "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $(i, j) \\in E$, and $X$ a finite test basis of $\\cl\\eqto{v}$ at\n  $\\Ffin$. Then $X$ holds a source killer for $c_i$ and a sink killer for\n  $d_j$, which differ and are critical at no pair of $R_{ij}$, and at\n  least $\\mathrm{cov}(R_{ij})$ other tests that are critical at pairs of\n  $R_{ij}$. So $\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge \\mathrm{lb}(E)$. Always\n  $\\mathrm{lb}(E) \\le 2 + \\mathrm{cov}(E)$. If $E$ is not feasible,\n  $\\mathrm{lb}(E) \\ge 4$; so $\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge 2 +\n  \\mathrm{cov}(E)$ when $\\mathrm{cov}(E) \\le 2$.\n\\item \\emph{Deleting pairs.} Let $E' \\subseteq E$ be nonempty, and $v' :=\n  s \\emptyconf + \\sum_{(i, j) \\in E'} w_{ij} f_{c_i d_j}$. Then\n  $\\tn_{\\Ffin}(\\cl\\eqto{v'}) \\le \\tn_{\\Ffin}(\\cl\\eqto{v})$.\n\\end{enumerate}",
@@ -4145,15 +4157,43 @@
    "kind": "proposition",
    "name": "Proposition",
    "number": "8.25",
-   "title": "Small relations and three families",
+   "title": "Small relations, paths and cycles",
    "label": "types:prop-small-relations",
    "file": "sections/s8-types.tex",
-   "line": 1394,
-   "end_line": 1422,
+   "line": 1401,
+   "end_line": 1425,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: feasible_cov.py, upper_bound.py, staircase.py, designs.py",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: feasible_cov.py, upper_bound.py, designs.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignment-numbers"
+   ],
+   "fingerprint": "cb741daa5ac4efaa",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $m, n \\le 3$, with every row and every column meeting $E$. Up to\n  permutations of the rows and of the columns there are $35$ such\n  relations $E$. For $29$ of them, $\\tn_{\\Ffin}(\\cl\\eqto{v}) =\n  \\mathrm{lb}(E)$. For the other six, $4 = \\mathrm{lb}(E) \\le\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$: the hexagon, a path, two trees and two\n  relations with a rectangle,\n  \\begin{leftdisplay}\n  &\\{(1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (3, 1)\\}, \\qquad \\{(1, 1), (1, 3),\n    (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2)\\}.\n  \\end{leftdisplay}\n\\item Let $E$ be a \\emph{path}, the first $2n - 1$ or $2n$ terms of the\n  sequence $(1, 1)$, $(2, 1)$, $(2, 2)$, $(3, 2)$, $(3, 3)$, \\dots, with\n  $n \\ge 2$, or a \\emph{cycle}, the pairs $(i, i)$ and $(i + 1, i)$ for $1 \\le i\n  \\le n$, with $n \\ge 3$ and the row $n + 1$ read as the row $1$: the\n  hexagon for $n = 3$, the \\emph{octagon} for $n = 4$. Then $4 =\n  \\mathrm{lb}(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-260",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.26",
+   "title": "Ferrers relations",
+   "label": "types:thm-ferrers",
+   "file": "sections/s8-types.tex",
+   "line": 1442,
+   "end_line": 1455,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: staircase.py, designs.py",
    "lean": [],
    "proofs": [],
    "cites": [
@@ -4161,21 +4201,47 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "8d43c9af5dc95477",
+   "fingerprint": "40d95be0046b7b64",
    "proof_fingerprint": null,
-   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $m, n \\le 3$, with every row and every column meeting $E$. Up to\n  permutations of the rows and of the columns there are $35$ such\n  relations $E$. For $29$ of them, $\\tn_{\\Ffin}(\\cl\\eqto{v}) =\n  \\mathrm{lb}(E)$. For the other six, $4 = \\mathrm{lb}(E) \\le\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$: the hexagon, a path, two trees and two\n  relations with a rectangle,\n  \\begin{leftdisplay}\n  &\\{(1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (3, 1)\\}, \\qquad \\{(1, 1), (1, 3),\n    (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2)\\}.\n  \\end{leftdisplay}\n\\item Let $E$ be a \\emph{path}, the first $2n - 1$ or $2n$ terms of the\n  sequence $(1, 1)$, $(2, 1)$, $(2, 2)$, $(3, 2)$, $(3, 3)$, \\dots, with\n  $n \\ge 2$, or a \\emph{cycle}, the pairs $(i, i)$ and $(i + 1, i)$ for $1 \\le i\n  \\le n$, with $n \\ge 3$ and the row $n + 1$ read as the row $1$: the\n  hexagon for $n = 3$, the \\emph{octagon} for $n = 4$. Then $4 =\n  \\mathrm{lb}(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$.\n\\item Let $E$ be the \\emph{staircase} $T_n := \\{(i, j) : i, j \\le n,\\ i + j\n  \\ge n + 1\\}$, of $n(n + 1)/2$ pairs. Then $2 + \\mathrm{cov}(T_n) =\n  \\mathrm{lb}(T_n) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le n + 2$. For $n \\le 7$,\n  $\\mathrm{cov}(T_n) = n$, so that $\\tn_{\\Ffin}(\\cl\\eqto{v}) = n + 2$.\n\\end{enumerate}",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with nested rows:\n$N(c_i) \\subseteq N(c_{i'})$ or $N(c_{i'}) \\subseteq N(c_i)$ for any two\nrows $i$ and $i'$. Let $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_m$ be\nthe numbers of pairs of $E$ in its rows, in decreasing order, and\n$\\lambda_{m + 1} := 0$. Then, whatever the weights,\n\\begin{leftdisplay}\n\\mathrm{cov}(E) &= \\min_{0 \\le r \\le m}\\, (r + \\lambda_{r + 1}), &\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) &= \\mathrm{lb}(E) = 2 + \\mathrm{cov}(E).\n\\end{leftdisplay}\nIn particular the \\emph{staircase} $T_n := \\{(i, j) : i, j \\le n,\\ i + j\n\\ge n + 1\\}$, of $n(n + 1)/2$ pairs, has $\\mathrm{cov}(T_n) = n$ and the\ntest number $n + 2$.",
+   "checks": []
+  },
+  {
+   "id": "RES-261",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.27",
+   "title": "Seven tests",
+   "label": "types:prop-seven-tests",
+   "file": "sections/s8-types.tex",
+   "line": 1474,
+   "end_line": 1485,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py, designs.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "17afe8a74a60d913",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $\\mathrm{lb}(E)\n\\ge 7$. Then $E$ has at least $15$ pairs. If it has $15$, then, up to the\norder of the rows and of the columns, $E$ is the staircase $T_5$ or\n\\begin{leftdisplay}\nT_5' := \\{(i, 5), (5, i) : i \\le 5\\} \\cup \\{(2, 2), (3, 2), (3, 3), (4, 3),\n  (4, 4), (2, 4)\\},\n\\end{leftdisplay}\nwhich has a hexagon in the rows and the columns $2$ to $4$, where $T_5$\nhas the six pairs $(i, j)$ with $2 \\le i, j \\le 4$ and $i + j \\ge 6$. Both\nhave the test number $7$, whatever the weights.",
    "checks": []
   },
   {
    "id": "RES-207",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.26",
+   "number": "8.28",
    "title": "The spider",
    "label": "types:thm-spider",
    "file": "sections/s8-types.tex",
-   "line": 1447,
-   "end_line": 1459,
+   "line": 1499,
+   "end_line": 1511,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4186,22 +4252,50 @@
     "types:thm-bases-fin"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "types:rem-heawood"
+   ],
    "fingerprint": "0ba0cd57186f5624",
    "proof_fingerprint": null,
    "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $m = n = 4$\nand\n\\begin{leftdisplay}\nE &= \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 2), (4, 3)\\},\n\\end{leftdisplay}\nthe tree whose row $1$ carries legs of three, two and two pairs. Then\n$\\mathrm{lb}(E) = 2 + \\mathrm{cov}(E) = 4$, and $\\tn_{\\Ffin}(\\cl\\eqto{v})\n= 5$ whatever the weights. The same holds for the tree $E \\cup \\{(1, 5),\n(1, 6)\\}$ of nine pairs, with $m = 4$ and $n = 6$; and every relation that\ncontains $E$, up to the order of the rows and of the columns, has the test\nnumber at least $5$.",
    "checks": []
   },
   {
+   "id": "RES-266",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.29",
+   "title": "Trees have small covers",
+   "label": "types:lem-trees",
+   "file": "sections/s8-types.tex",
+   "line": 1594,
+   "end_line": 1606,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ba84ef2c952acd38",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $E$ a\n\\emph{tree}: read as edges between its rows and its columns, the pairs of\n$E$ connect the rows and the columns that they meet, and close no cycle.\nThen $\\mathrm{cov}(E) \\le 3$ and\n$\\mathrm{lb}(E) \\le 4$. For $d, h \\ge 1$, let $U_{d, h}$ be the tree with\na row as its \\emph{root} in which every row and every column at a distance\nless than $h$ from the root has $d$ neighbours further from the root, and\nthose at the distance $h$ have none. Then $E$ is contained in some $U_{d,\nh}$, up to the order of the rows and of the columns; so every tree has the\ntest number at most $5$, whatever the weights, if and only if every $U_{d,\nh}$ has.",
+   "checks": []
+  },
+  {
    "id": "RES-200",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.27",
+   "number": "8.30",
    "title": "Tests with bounded clauses",
    "label": "types:prop-bounded-clauses",
    "file": "sections/s8-types.tex",
-   "line": 1519,
-   "end_line": 1526,
+   "line": 1617,
+   "end_line": 1624,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4222,12 +4316,12 @@
    "id": "RES-201",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.28",
+   "number": "8.31",
    "title": "Finite programmes",
    "label": "types:prop-finite-programmes",
    "file": "sections/s8-types.tex",
-   "line": 1529,
-   "end_line": 1538,
+   "line": 1627,
+   "end_line": 1636,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4250,12 +4344,12 @@
    "id": "RES-188",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.29",
+   "number": "8.32",
    "title": "Test bases at $\\Fone$ and $\\Fe$",
    "label": "types:thm-bases-one",
    "file": "sections/s8-types.tex",
-   "line": 1552,
-   "end_line": 1566,
+   "line": 1650,
+   "end_line": 1664,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4276,12 +4370,12 @@
    "id": "RES-189",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.30",
+   "number": "8.33",
    "title": "One variable",
    "label": "types:prop-one-variable",
    "file": "sections/s8-types.tex",
-   "line": 1584,
-   "end_line": 1593,
+   "line": 1682,
+   "end_line": 1691,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4290,8 +4384,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1596,
-     "end_line": 1634
+     "line": 1694,
+     "end_line": 1732
     }
    ],
    "cites": [],
@@ -4306,12 +4400,12 @@
    "id": "RES-190",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.31",
+   "number": "8.34",
    "title": "Infinitely many symbols",
    "label": "types:prop-constants",
    "file": "sections/s8-types.tex",
-   "line": 1660,
-   "end_line": 1664,
+   "line": 1758,
+   "end_line": 1762,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -4330,12 +4424,12 @@
    "id": "RES-097",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.32",
+   "number": "8.35",
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 1686,
-   "end_line": 1715,
+   "line": 1784,
+   "end_line": 1813,
    "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -4344,8 +4438,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1718,
-     "end_line": 1742
+     "line": 1816,
+     "end_line": 1840
     }
    ],
    "cites": [
@@ -4366,12 +4460,12 @@
    "id": "RES-098",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.33",
+   "number": "8.36",
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1856,
-   "end_line": 1877,
+   "line": 1954,
+   "end_line": 1975,
    "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -4380,8 +4474,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3680,
-     "end_line": 3741
+     "line": 4189,
+     "end_line": 4250
     }
    ],
    "cites": [],
@@ -5404,6 +5498,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "types:prop-assignments",
     "types:lem-survival"
    ],
    "fingerprint": "1b63887a0b42c49e",
@@ -5547,15 +5642,148 @@
    "checks": []
   },
   {
+   "id": "RES-263",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.34",
+   "title": "Assignments",
+   "label": "types:prop-assignments",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2536,
+   "end_line": 2557,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: assignments.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2560,
+     "end_line": 2597
+    }
+   ],
+   "cites": [
+    "types:thm-bases-fin",
+    "types:prop-lower-bound",
+    "types:lem-weights",
+    "types:thm-joint-critical",
+    "types:cor-feasible"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignment-numbers",
+    "types:rem-heawood"
+   ],
+   "fingerprint": "52f90a8f9f0cca2f",
+   "proof_fingerprint": "afa368efcf5be08f",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3). An\n\\emph{assignment} of $E$ on $m$ tests gives each row $i$ a test $A_i$,\neach column $j$ a test $B_j$ and each pair $e \\in E$ a test $t_e$, among\n$m$ tests, so that\n\\begin{enumerate}\n\\item $A_i \\ne B_j$ for every $(i, j) \\in E$;\n\\item for every $(i', j') \\in E$, $t_{(i', j')} \\ne A_i$ for every row $i\n  \\in N(d_{j'})$, and $t_{(i', j')} \\ne B_j$ for every column $j \\in\n  N(c_{i'})$;\n\\item for each test, the pairs $e$ with $t_e$ equal to it form a feasible\n  set.\n\\end{enumerate}\nLet the \\emph{assignment number} $\\mathrm{lb}_2(E)$ be the least $m$ for\nwhich $E$ has an assignment on $m$ tests. Then\n\\begin{leftdisplay}\n\\mathrm{lb}(E) &\\le \\mathrm{lb}_2(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}), &\n  \\mathrm{lb}_2(E) &\\le 2 + \\mathrm{cov}(E),\n\\end{leftdisplay}\nand $\\mathrm{lb}_2(E') \\le \\mathrm{lb}_2(E)$ for every nonempty $E'\n\\subseteq E$.",
+   "checks": []
+  },
+  {
+   "id": "RES-262",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.35",
+   "title": "Cover numbers",
+   "label": "types:lem-cover-numbers",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2947,
+   "end_line": 2973,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2976,
+     "end_line": 3071
+    }
+   ],
+   "cites": [
+    "types:cor-feasible"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "11e1d3f0594d1311",
+   "proof_fingerprint": "4fd6b320cbaea6cc",
+   "statement": "Let $E$ be a finite nonempty set of pairs, with $m$ rows and $n$ columns.\n\\begin{enumerate}\n\\item Let $F \\subseteq E$. A subset of $F$ that is feasible in $E$ is\n  feasible in $F$, and $\\mathrm{cov}(F) \\le \\mathrm{cov}(E)$. When $F$ is\n  the set of the pairs of $E$ in some rows and some columns, as $R_{ij}$,\n  a component of $E$, or $E$ less a row or a column, a subset of $F$ is\n  feasible in $F$ exactly when it is feasible in $E$.\n\\item $\\mathrm{cov}(E) \\le \\min(m, n)$. Deleting a row or a column lowers\n  $\\mathrm{cov}(E)$ by $1$ at most. The cover number of $E$ is the largest\n  of those of its components, and its transpose has the same.\n\\item Let $(p, q) \\in E$ be \\emph{universal}: $(p, j) \\in E$ and $(i, q)\n  \\in E$ for every column $j$ and every row $i$. Then every feasible set\n  that holds $(p, q)$ lies in the row $p$ or in the column $q$, and\n  $\\mathrm{cov}(E) \\ge 1 + \\min(\\mathrm{cov}(E_p), \\mathrm{cov}(E^q))$,\n  where $E_p$ and $E^q$ are $E$ less its row $p$ and less its column $q$,\n  and $\\mathrm{cov}(\\emptyset) := 0$.\n\\item If $E$ is connected and $\\mathrm{cov}(E) \\ge 3$, then $E$ has at\n  least six pairs, and if it has six it is, up to the order of the rows\n  and of the columns, the hexagon or the staircase $T_3$. A feasible\n  subset of the hexagon has at most two pairs. The hexagon and $T_3$ have\n  the cover number $3$.\n\\item Let $Q := \\{(2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (2, 4)\\}$, a\n  hexagon in the rows and the columns $2$ to $4$. The relation $G :=\n  \\{(5, 1), (5, 2), (5, 3), (5, 4)\\} \\cup Q$ has $\\mathrm{cov}(G) = 4$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-264",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.36",
+   "title": "Assignment numbers",
+   "label": "types:prop-assignment-numbers",
+   "file": "sections/app-proofs-types.tex",
+   "line": 3187,
+   "end_line": 3200,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: assignments.py, designs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 3203,
+     "end_line": 3312
+    }
+   ],
+   "cites": [
+    "types:thm-bases-fin",
+    "types:prop-small-relations",
+    "types:prop-assignments"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4e90d755017dab03",
+   "proof_fingerprint": "f93435c9a3b75a94",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $E$ be the tree $Y_7 = \\{(1, 1), (1, 2), (1, 3), (2, 1), (2,\n  4), (3, 1), (4, 2)\\}$. Then $\\mathrm{lb}(E) = 4$, $\\mathrm{cov}(E) =\n  3$, and $\\mathrm{lb}_2(E) = \\tn_{\\Ffin}(\\cl\\eqto{v}) = 5$, whatever the\n  weights.\n\\item Let $E$ be a cycle of Proposition~\\ref{types:prop-small-relations}(2),\n  with $n \\ge 3$. A feasible set has at most $n$ pairs, and $n$ only when\n  $n$ is even. So $\\mathrm{cov}(E)$ is $2$ for even $n$ and $3$ for odd\n  $n$, while $\\mathrm{lb}_2(E) = \\mathrm{lb}(E) = 4$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-265",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "A.37",
+   "title": "The Heawood relation",
+   "label": "types:rem-heawood",
+   "file": "sections/app-proofs-types.tex",
+   "line": 3329,
+   "end_line": 3349,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: assignments.py; lb(H) = 4 and the lower bound 5 by hand, cov(H) = 4, lb2(H) = 6 and the lower bound 6 by the script only",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-spider",
+    "types:prop-lower-bound",
+    "types:prop-assignments"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "79eb1bbcd225074c",
+   "proof_fingerprint": null,
+   "statement": "Let $H := \\{(i, k) : i, k \\le 7,\\ i - k \\equiv 0, 1 \\text{ or } 3 \\pmod\n7\\}$, the relation of the points and the lines of the Fano plane, with\n$21$ pairs, three in each row and in each column; read as a graph, it is\nthe Heawood graph. As the differences of $0$, $1$ and $3$ modulo $7$ are\n$1$ to $6$, each once, any two rows of $H$ share exactly one column, and\nany two columns one row. So $H$ holds no rectangle, and each $R_{pq}$ is\nthe union of the row $p$ and the column $q$, two feasible sets; it is not\nfeasible itself, as $(p, q)$ has a row-blocker and a column-blocker in\nit, and $\\mathrm{lb}(H) = 4$. The relation $H$ holds the three paths $(1, 1), (2, 1), (2, 2)$ and\n$(1, 7), (3, 7), (3, 2)$ and $(1, 5), (5, 5), (5, 2)$ from the row $1$ to\nthe column $2$, which form, up to the order of the rows and of the\ncolumns, the relation of Theorem~\\ref{types:thm-spider} with the pairs\n$(3, 4)$ and $(4, 4)$; so its test number is at least $5$, by that\ntheorem and Proposition~\\ref{types:prop-lower-bound}(2). A complete\nsearch on the rules of Proposition~\\ref{types:prop-assignments}, by the\nscript \\texttt{assignments.py} in about two seconds, finds\n$\\mathrm{cov}(H) = 4$ and no assignment on four or on five tests; so\n$\\mathrm{lb}_2(H) = 6 = 2 + \\mathrm{cov}(H)$, and the test number of $H$\nis at least $6$, two above $\\mathrm{lb}(H)$. Its exact value is open.",
+   "checks": []
+  },
+  {
    "id": "RES-208",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.34",
+   "number": "A.38",
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
-   "line": 2923,
-   "end_line": 2958,
+   "line": 3399,
+   "end_line": 3434,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5564,8 +5792,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2961,
-     "end_line": 3089
+     "line": 3437,
+     "end_line": 3565
     }
    ],
    "cites": [
@@ -5587,12 +5815,12 @@
    "id": "RES-209",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.35",
+   "number": "A.39",
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
-   "line": 3091,
-   "end_line": 3114,
+   "line": 3567,
+   "end_line": 3590,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5601,8 +5829,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3117,
-     "end_line": 3158
+     "line": 3593,
+     "end_line": 3634
     }
    ],
    "cites": [
@@ -5631,27 +5859,39 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1425,
-   "end_line": 1442,
+   "line": 1553,
+   "end_line": 1571,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
-   "status": "computed, Appendix \\ref{app:checks}: staircase.py, designs.py; the constructions, R_nn = T_n and the cover numbers of T_1 and T_2 by hand (proof of Proposition types:prop-small-relations), the cover numbers of T_3 to T_7 by the program",
+   "status": "computed, Appendix \\ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program; the values for paths and cycles from these exclusions with Propositions types:prop-lower-bound(2) and types:prop-small-relations(2); the value for Y_7 also by hand (Proposition types:prop-assignment-numbers(1))",
    "lean": [],
-   "fingerprint": "4ab2bc748a04d9bb",
-   "statement": "The proof is in Appendix~\\ref{types:app-bases-other}: the lower bounds\nare Proposition~\\ref{types:prop-lower-bound}(1), and the upper bounds come\nfrom one test of Theorem~\\ref{types:thm-joint-critical} for each set of a\ndivision of $E$ into feasible sets, the two halves, and lifts of the\npairs inside components that are not in $E$, placed so that no chain of\nflows and lifts closes up or joins two ends of a test. For~(1) a program\nsearches the placements with $\\mathrm{cov}(E)$ feasible sets, and the six\nrelations are where it finds none at $\\mathrm{lb}(E)$; the search covers\nthese relations only, and only these constructions. In the hexagon,\n$\\mathrm{cov}(E) = 3$ while $\\mathrm{lb}(E) = 4$. For~(2) the sets are\nthe pairs in the odd columns and those in the even columns of a path, and\nthree sets for a cycle, and for~(3) the rows of the staircase, whose\nlifts all fit in one half, as the rows decrease along every chain. The\ncover numbers $\\mathrm{cov}(T_n)$ for $3 \\le n \\le 7$ are computed, by a\ncomplete search for divisions into $n - 1$ feasible sets. So $T_5$, with\n$15$ pairs, has the test number $7$, as has, by\nTheorem~\\ref{types:thm-bases-fin}(3), the complete relation with five rows\nand five columns, with $25$ pairs."
+   "fingerprint": "feee990ca4871b36",
+   "statement": "the rules of the proof of Proposition~\\ref{types:prop-lower-bound}(1)\nleave no placement at all on four tests, and its test number $5$ is also\nproved by hand (Proposition~\\ref{types:prop-assignment-numbers}(1)). On\nthe remaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}(1), the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound}(1) where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$, by\nProposition~\\ref{types:prop-small-relations}(2). By\nProposition~\\ref{types:prop-lower-bound}(2), the lower bound $5$ passes\nfrom these relations to every relation that contains one of them: every\npath of at least six pairs and every cycle of\nProposition~\\ref{types:prop-small-relations}(2) has the test number $5$,\nas it is the hexagon or contains the path of six pairs."
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1483,
-   "end_line": 1512,
+   "line": 1579,
+   "end_line": 1586,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
-   "status": "computed, Appendix \\ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program; the values for paths and cycles from these exclusions with Propositions types:prop-lower-bound(2) and types:prop-small-relations(2)",
+   "status": "computed, Appendix \\ref{app:checks}: assignments.py; the values for Y_7 and the cycles, and lb(E) for the relation of the Fano plane, by hand (Proposition types:prop-assignment-numbers and Remark types:rem-heawood)",
    "lean": [],
-   "fingerprint": "621253015e1c744b",
-   "statement": "A program applies these rules to every placement on a given number of\ntests (Appendix~\\ref{app:checks}); on this tree it finds the same eight\nplacements on four tests and excludes each of them. On other relations\nits verdicts are computed values, which rest on the program as well as on\nthe lemmas. Up to permutations of the rows and of the columns and\ntransposition, which amounts to exchanging the symbols $\\sy a$ and $\\sy\nb$ and the signs and so keeps the test number, there are $68$ connected\nrelations with at most seven pairs. On each of them the construction of\nProposition~\\ref{types:prop-small-relations} has at most $\\mathrm{lb}(E)\n+ 1$ tests, so the test number is $\\mathrm{lb}(E)$ or $\\mathrm{lb}(E) +\n1$, and it has $\\mathrm{lb}(E)$ tests on $36$ of them. On $10$ of the other\n$32$ the program excludes every placement on $\\mathrm{lb}(E) = 4$ tests,\nso the test number is $5$: on the hexagon, the paths of six and of seven\npairs, this tree, and six other relations of seven pairs. On the\nremaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}(1), the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound}(1) where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$, by\nProposition~\\ref{types:prop-small-relations}(2). By\nProposition~\\ref{types:prop-lower-bound}(2), the lower bound $5$ passes\nfrom these relations to every relation that contains one of them: every\npath of at least six pairs and every cycle of\nProposition~\\ref{types:prop-small-relations}(2) has the test number $5$,\nas it is the hexagon or contains the path of six pairs."
+   "fingerprint": "6b1ad83b4f82cfcb",
+   "statement": "The assignment number accounts for some of these exclusions and reaches\nbeyond them (Proposition~\\ref{types:prop-assignment-numbers} and\nRemark~\\ref{types:rem-heawood}). It is $5 = 2 + \\mathrm{cov}(E)$ on $Y_7$,\nwhere $\\mathrm{lb}(E) = 4$. It is $4 = \\mathrm{lb}(E)$ on every cycle, also\nfor odd $n$, where $2 + \\mathrm{cov}(E) = 5$; so for these cycles the value\n$5$ rests on the exclusions above. On the relation of the points and the\nlines of the Fano plane, with $21$ pairs and $\\mathrm{lb}(E) = 4$, a\ncomplete search finds it to be $6 = 2 + \\mathrm{cov}(E)$."
+  },
+  {
+   "file": "sections/app-proofs-types.tex",
+   "line": 3314,
+   "end_line": 3325,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "other",
+   "status": "computed, Appendix \\ref{app:checks}: assignments.py, exclusion.py, census.py; the assignment number of the relation of nine pairs by the script only",
+   "lean": [],
+   "fingerprint": "2dee50b1867cdf42",
+   "statement": "For odd $n$, the hexagon included, the assignment number of the cycle is\n$4 < 5 = 2 + \\mathrm{cov}(E)$: there the rules of\nProposition~\\ref{types:prop-assignments} cannot show that the test number\nreaches $2 + \\mathrm{cov}(E)$. It does reach it, by the exclusions\ncomputed in Section~\\ref{types:sec-bases-other}, as the cycle is the\nhexagon or contains the path of six pairs. For the relation of\nTheorem~\\ref{types:thm-spider} with the pairs $(3, 4)$ and $(4, 4)$\nadded, three paths of three pairs from the row $1$ to the column $4$, a\ncomplete search finds the assignment number $5 = 2 + \\mathrm{cov}(E)$,\nwhere $\\mathrm{lb}(E) = 4$; its test number is at least $5$ already by\nTheorem~\\ref{types:thm-spider} and\nProposition~\\ref{types:prop-lower-bound}(2)."
   }
  ],
  "proofs_in_prose": []
