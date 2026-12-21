@@ -1379,14 +1379,17 @@
     "focus:overloaded",
     "focus:flow-special",
     "focus:tape",
+    "focus:sandwich",
     "focus:bulk",
     "focus:few-slots",
     "focus:one-clause",
     "focus:diagonal",
+    "focus:reach-below",
     "focus:deciding",
     "focus:swap",
     "focus:trees",
-    "focus:finite-leaves"
+    "focus:finite-leaves",
+    "focus:any-flow"
    ],
    "fingerprint": "6e5979dfb979e172",
    "proof_fingerprint": "1f05203fc7524167",
@@ -1426,6 +1429,7 @@
     "focus:least-constant",
     "focus:overloaded",
     "focus:flow-special",
+    "focus:two-sided",
     "focus:few-slots",
     "focus:diagonal",
     "focus:deciding"
@@ -1504,7 +1508,9 @@
    "cited_by": [
     "focus:rectangular-cases",
     "focus:one-unanchored",
-    "focus:linear-bound"
+    "focus:linear-bound",
+    "focus:sandwich",
+    "focus:other-flows"
    ],
    "fingerprint": "02a1942a8cf13ecc",
    "proof_fingerprint": "7e59b8ed2e04d983",
@@ -1780,8 +1786,8 @@
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1862,
-     "end_line": 1905
+     "line": 2173,
+     "end_line": 2216
     }
    ],
    "cites": [
@@ -1800,6 +1806,9 @@
    "cites_sections": [],
    "cited_by": [
     "focus:half-ground",
+    "focus:segments",
+    "focus:sandwich",
+    "focus:other-flows",
     "focus:diagonal"
    ],
    "fingerprint": "0d437ddf6df1821b",
@@ -1815,8 +1824,8 @@
    "title": "Scaled tests",
    "label": "focus:scaled",
    "file": "sections/s4-focus.tex",
-   "line": 1764,
-   "end_line": 1778,
+   "line": 1769,
+   "end_line": 1783,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1825,8 +1834,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1907,
-     "end_line": 1942
+     "line": 2218,
+     "end_line": 2253
     }
    ],
    "cites": [
@@ -1850,8 +1859,8 @@
    "title": "Rational tests",
    "label": "focus:rational-tests",
    "file": "sections/s4-focus.tex",
-   "line": 1800,
-   "end_line": 1814,
+   "line": 1805,
+   "end_line": 1819,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1860,8 +1869,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1944,
-     "end_line": 1970
+     "line": 2255,
+     "end_line": 2281
     }
    ],
    "cites": [],
@@ -1880,8 +1889,8 @@
    "title": "Special cases",
    "label": "focus:flow-special",
    "file": "sections/s4-focus.tex",
-   "line": 1839,
-   "end_line": 1859,
+   "line": 1844,
+   "end_line": 1864,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1890,8 +1899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1972,
-     "end_line": 2015
+     "line": 2283,
+     "end_line": 2326
     }
    ],
    "cites": [
@@ -1917,8 +1926,8 @@
    "title": "A tape test",
    "label": "focus:tape",
    "file": "sections/s4-focus.tex",
-   "line": 1888,
-   "end_line": 1912,
+   "line": 1893,
+   "end_line": 1917,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1927,8 +1936,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2017,
-     "end_line": 2184
+     "line": 2328,
+     "end_line": 2495
     }
    ],
    "cites": [
@@ -1948,15 +1957,15 @@
    "checks": []
   },
   {
-   "id": "RES-164",
+   "id": "RES-293",
    "kind": "theorem",
    "name": "Theorem",
    "number": "4.35",
-   "title": "Bulk tests",
-   "label": "focus:bulk",
+   "title": "Segments",
+   "label": "focus:segments",
    "file": "sections/s4-focus.tex",
-   "line": 2021,
-   "end_line": 2057,
+   "line": 2013,
+   "end_line": 2042,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1965,8 +1974,153 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2186,
-     "end_line": 2307
+     "line": 1862,
+     "end_line": 1968
+    }
+   ],
+   "cites": [
+    "focus:overloaded",
+    "focus:linear-meet"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:sandwich",
+    "focus:other-flows"
+   ],
+   "fingerprint": "f4e0d6b6042f9f39",
+   "proof_fingerprint": "02d8e50f126e9c91",
+   "statement": "Let $u$ and $v$ be an overloaded pair in its second case with $F_1 =\n(t_1, t'_1)$ and $G_B = (q, q')$ rectangular, and let $r := f_1/w_A$ and\n$\\omega := (6 \\lambda_S + 3)\\, q_S^{\\lambda_S}$ be as in\nTheorem~\\ref{focus:overloaded}(6), now with $r \\le 1$.\n\\begin{enumerate}\n\\item If the straight condition holds, then $\\#_u(S) \\le (1 + \\omega r)\\,\n  \\#_v(S)$ for every skeleton $S$ whose cycle passes all its slots in one\n  direction, of every test $x$ of $R$ without plain terms with $\\Phi_x(v)\n  < \\infty$; $v$ dominates $u$ skeleton by skeleton with the constant $1\n  + 2 \\omega r$; and $u \\sqsubseteq v$.\n\n\\item If the three conditions hold, then $v$ dominates $u$ skeleton by\n  skeleton with the constant $1 + \\omega r$.\n\n\\item If $t'_1$ is an instance of $q'$, the straight and the right\n  conditions hold; if $t_1$ is an instance of $q$, the straight and the\n  left conditions hold.\n\n\\item Let $q$ and $q'$ be linear. Then the straight condition fails\n  exactly when, for some addresses $\\kappa$ of $q'$ and $\\kappa'$ of $q$\n  such that $q'|_\\kappa$ and $q|_{\\kappa'}$, renamed apart, have no\n  common instance, the most general pattern with one variable at the\n  address $\\kappa$ of its first term and at $\\kappa'$ of its second sees\n  $(t'_1, q)$ and $(q', t_1)$. Likewise, when $q$ is linear, for the left\n  condition, with $(t_1, q)$, $(q, t_1)$ and two addresses of $q$, and\n  when $q'$ is linear, for the right one.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-294",
+   "kind": "example",
+   "name": "Example",
+   "number": "4.36",
+   "title": "Two sides",
+   "label": "focus:two-sided",
+   "file": "sections/s4-focus.tex",
+   "line": 2072,
+   "end_line": 2084,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 1970,
+     "end_line": 2033
+    }
+   ],
+   "cites": [
+    "focus:patterns"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "505d7cf11a25eac6",
+   "proof_fingerprint": "f74b34ae78336a6b",
+   "statement": "Let $G_A := ((y, w_1), (y, w_2))$, $F_1 := ((\\sy e, v), (\\sy e, \\sy d))$,\n$F_2 := ((x, x), (x, (x, x')))$ and $G_B := ((w, w), (\\sy e, (z_1,\nz_2)))$, with $f_2 = w_A$ and $f_1 \\le \\min(w_A, w_B)$. Then $u$ and $v$\nare an overloaded pair in its second case with $F_1$ and $G_B$\nrectangular, no term of $F_1$ is an instance of the term of $G_B$ on its\nside, and the pair satisfies the straight and the right conditions, and\nnot the left one, which the pattern $((\\sy e, y), (y, \\sy d))$ breaks. As\nthe value of $y$ under $F_1$ is a symbol, $\\omega = 9$; so $v$ dominates\n$u$ skeleton by skeleton with the constant $1 + 18 r$, and $u\n\\sqsubseteq v$, and $1 + 9 r$, which is $10$ at $r = 1$, serves on the\nskeletons whose cycle passes all its slots in one direction.",
+   "checks": []
+  },
+  {
+   "id": "RES-295",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "4.37",
+   "title": "Transport on both sides",
+   "label": "focus:sandwich",
+   "file": "sections/s4-focus.tex",
+   "line": 2097,
+   "end_line": 2102,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-focus.tex",
+     "line": 2105,
+     "end_line": 2113
+    },
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 2035,
+     "end_line": 2171
+    }
+   ],
+   "cites": [
+    "focus:flow-chain",
+    "focus:segments",
+    "focus:anchors",
+    "focus:overloaded"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:other-flows"
+   ],
+   "fingerprint": "e35a5bd51c034f3e",
+   "proof_fingerprint": "81757386b70cba6c",
+   "statement": "Let $u$, $u'$, $v'$ and $v$ be finite flat points of $R$, with a\ntransport plan from $u$ to $u'$ and one from $v'$ to $v$. If $v'$\ndominates $u'$ with a constant $K$, then $v$ dominates $u$ with the\nconstant $K$; and likewise skeleton by skeleton.",
+   "checks": []
+  },
+  {
+   "id": "RES-296",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.38",
+   "title": "Pairs through other flows",
+   "label": "focus:other-flows",
+   "file": "sections/s4-focus.tex",
+   "line": 2115,
+   "end_line": 2171,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 2035,
+     "end_line": 2171
+    }
+   ],
+   "cites": [
+    "focus:segments",
+    "focus:sandwich",
+    "focus:anchors",
+    "focus:overloaded"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "f9145145c91b4241",
+   "proof_fingerprint": "77ac6af2650bb215",
+   "statement": "Let $\\sy c$, $\\sy d$ and $\\sy e$ be distinct symbols, and in each case\nlet $N(u) = f_1\\, F_1 + f_2\\, F_2$ and $N(v) = w_A\\, G_A + w_B\\, G_B$, with\n$f_2 = w_A$, $0 < f_1 \\le \\min(w_A, w_B)$ and $r := f_1/w_A$. In each\ncase $u$ and $v$ are an overloaded pair in its second case, $G_B$ is not\nrectangular, and $v$ dominates $u$ skeleton by skeleton with the\nconstant given, so that $u \\sqsubseteq v$.\n\\begin{enumerate}\n\\item With\n  \\begin{leftdisplay}\n  G_A &:= ((w_1, y), (y, w_2)), & F_1 &:= (((\\sy c, \\sy e), \\sy d),\n    (\\sy d, (x', \\sy d))),\\\\\n  G_B &:= (((\\sy e, \\sy d), (z, z)), z), & F_2 &:= (((\\sy e, \\sy d), (x,\n    x)), ((x, x), \\sy c)),\n  \\end{leftdisplay}\n  the constant $1 + 9 r$, through $G_B[z := (\\sy c, \\sy c)]$.\n\n\\item With\n  \\begin{leftdisplay}\n  G_A &:= ((w_1, y), (y, w_2)), & F_1 &:= ((\\sy c, \\sy d), (\\sy d, (x',\n    x'))),\\\\\n  G_B &:= (z, (z, z')), & F_2 &:= (((\\sy d, x), \\sy c), (\\sy c, (x, \\sy\n    d))),\n  \\end{leftdisplay}\n  the constant $1 + 9 r$, through $G_B[z := (\\sy c, \\sy d)]$.\n\n\\item With $\\tau := (((\\sy c, \\sy d), \\sy d), x)$ and\n  \\begin{leftdisplay}\n  G_A &:= (((y_1, y_2), w_1), ((y_1, y_2), w_2)),\\\\\n  F_1 &:= (((\\sy d, \\sy e), v), ((\\sy d, \\sy e), (\\sy c, x'))),\\\\\n  G_B &:= (((z_1, \\sy e), z_2), ((\\sy d, z_2), (\\sy c, z_3))),\\\\\n  F_2 &:= (\\tau, \\tau),\n  \\end{leftdisplay}\n  the constant $\\max(1, (f_1 + f_2)/\\min(1, w_A))$, through $(\\tau,\n  \\tau[x := x''])$.\n\n\\item With\n  \\begin{leftdisplay}\n  G_A &:= ((y, w_1), (y, w_2)), & F_1 &:= ((\\sy d, \\sy e), (\\sy d, \\sy\n    c)),\\\\\n  G_B &:= (z, ((\\sy c, z), z')), & F_2 &:= (((\\sy c, \\sy c), (x, x')),\n    ((\\sy c, \\sy c), x')),\n  \\end{leftdisplay}\n  the constant $1 + 27 r$.\n\n\\item With\n  \\begin{leftdisplay}\n  G_A &:= (((y_1, y_2), w_1), ((y_1, y_2), w_2)),\\\\\n  F_1 &:= (((\\sy e, \\sy e), \\sy d), ((\\sy e, \\sy e), (\\sy e, \\sy d))),\\\\\n  G_B &:= ((z_1, z_2), (((\\sy c, z_3), (z_4, z_1)), z_1)),\\\\\n  F_2 &:= ((((\\sy c, \\sy d), (x, x)), \\sy d), (((\\sy c, \\sy d), (x, x)),\n    x)),\n  \\end{leftdisplay}\n  the constant $1 + 243 r$.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-164",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.39",
+   "title": "Bulk tests",
+   "label": "focus:bulk",
+   "file": "sections/s4-focus.tex",
+   "line": 2212,
+   "end_line": 2248,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 2497,
+     "end_line": 2618
     }
    ],
    "cites": [
@@ -1987,12 +2141,12 @@
    "id": "RES-165",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.36",
+   "number": "4.40",
    "title": "Few slots",
    "label": "focus:few-slots",
    "file": "sections/s4-focus.tex",
-   "line": 2089,
-   "end_line": 2113,
+   "line": 2280,
+   "end_line": 2304,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2001,8 +2155,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2116,
-     "end_line": 2152
+     "line": 2307,
+     "end_line": 2343
     }
    ],
    "cites": [
@@ -2025,12 +2179,12 @@
    "id": "RES-166",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.37",
+   "number": "4.41",
    "title": "One clause",
    "label": "focus:one-clause",
    "file": "sections/s4-focus.tex",
-   "line": 2184,
-   "end_line": 2200,
+   "line": 2375,
+   "end_line": 2391,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2039,8 +2193,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2309,
-     "end_line": 2374
+     "line": 2620,
+     "end_line": 2685
     }
    ],
    "cites": [
@@ -2059,12 +2213,12 @@
    "id": "RES-179",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.38",
+   "number": "4.42",
    "title": "Two diagonal flows",
    "label": "focus:diagonal",
    "file": "sections/s4-focus.tex",
-   "line": 2227,
-   "end_line": 2341,
+   "line": 2434,
+   "end_line": 2550,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2073,73 +2227,73 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2376,
-     "end_line": 2469
+     "line": 2687,
+     "end_line": 2780
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2471,
-     "end_line": 2599
+     "line": 2782,
+     "end_line": 2910
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2601,
-     "end_line": 2650
+     "line": 2912,
+     "end_line": 2961
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2652,
-     "end_line": 2748
+     "line": 2963,
+     "end_line": 3059
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2750,
-     "end_line": 2804
+     "line": 3061,
+     "end_line": 3115
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2806,
-     "end_line": 2820
+     "line": 3117,
+     "end_line": 3131
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2822,
-     "end_line": 2909
+     "line": 3133,
+     "end_line": 3220
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2911,
-     "end_line": 2973
+     "line": 3222,
+     "end_line": 3284
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2975,
-     "end_line": 3192
+     "line": 3286,
+     "end_line": 3503
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3194,
-     "end_line": 3387
+     "line": 3505,
+     "end_line": 3698
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3389,
-     "end_line": 3452
+     "line": 3700,
+     "end_line": 3763
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3572,
-     "end_line": 3656
+     "line": 3883,
+     "end_line": 3967
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3658,
-     "end_line": 3835
+     "line": 3969,
+     "end_line": 4175
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3837,
-     "end_line": 3914
+     "line": 4280,
+     "end_line": 4363
     }
    ],
    "cites": [
@@ -2149,27 +2303,137 @@
     "focus:patterns",
     "focus:overloaded",
     "focus:rerouting",
-    "focus:tape"
+    "focus:tape",
+    "focus:clash-count"
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:overloaded"
+    "focus:overloaded",
+    "focus:clash-count",
+    "focus:reach-below",
+    "focus:least-below"
    ],
-   "fingerprint": "0005053b43830f1a",
-   "proof_fingerprint": "2a2ad7efcffb87ba",
-   "statement": "Let $a, b, g, e \\in (0, \\infty)$ with $a, b \\le g < a + b \\le g + e$, let\n$t := \\min(a, b)/g$, $\\bar t := \\max(a, b)/g$ and $\\xi := t + \\bar t - 1\n= (a + b - g)/g$, and let\n\\begin{leftdisplay}\nK_{\\mathrm{loop}} &:= \\max_{r \\ge 1} \\frac{(a + b)^r}{(g + e)^r - r\\, e\\,\n  g^{r-1}},\\\\\nK_< &:= \\max_{r \\ge 1} \\max\\Bigl(\\bar t^{\\,r-1} (\\bar t + r t),\n  \\frac{(1 + \\xi)^r}{(1 + \\xi)^r - r \\xi}\\Bigr),\\\\\nK_= &:= \\max_{d \\ge 1} T_d, \\qquad T_d := \\frac{1 + 2\\, ((1 + t)^d - 1) +\n  2 t^{d+1}/(1 - t)}{1 + 2\\, ((1 + t)^d - 1 - d t)},\n\\end{leftdisplay}\nthe second for $\\bar t < 1$ and the third for $t < 1$; and let $u$ and $v$\nbe finite flat points of $R$, with the infinite set of\nsymbols of \\compIII, with $N(u) = a\\, F_1 + b\\, F_2$ and $N(v) = g\\, G_A +\ne\\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.\n\\begin{enumerate}\n\\item Let $G_B = (q, q')$ be rectangular, and let the left term of $F_2$\n  be an instance of $q$ and the right term of $F_1$ one of $q'$, or the\n  left term of $F_1$ one of $q$ and the right term of $F_2$ one of $q'$.\n  Then $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}; every skeleton $S$ with $m$ slots of\n  every test $x$ of $R$ without plain terms with $\\Phi_x(v) < \\infty$ has\n  $\\#_u(S) \\le (1 + m\\xi)\\, \\#_v(S)$; and every test $x$ of $R$ without\n  plain terms with $\\Phi_{\\lambda x}(v) < \\infty$ for some $\\lambda > 1$\n  has $\\Phi_x(u) < \\infty$.\n\n\\item If moreover the profiles $P_1$ and $P_2$ of $F_1$ and $F_2$ over\n  $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the\n  constant $\\max(1 + 2\\mathrm N(M')\\, \\xi, 1 + \\sqrt{\\mathrm N(M')})$,\n  where $M' := \\sum_{i, j \\in \\{1, 2\\}} M(P_i, P_j)$, and $u \\sqsubseteq\n  v$. If also $a = b = g$, the constant $2^{M(P_1, P_2) + 2} - 3$ serves\n  as well.\n\n\\item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,\n  let $s_1 := C[h_1 := \\sy c]$ and $s_2 := C[h_2 := \\sy d]$ for distinct\n  symbols $\\sy c$ and $\\sy d$, and let $F_i = (s_i, s_i)$, $G_A = (y, y)$\n  and $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$\n  apart. Then $u$ and $v$ are an overloaded pair in its third case. If\n  $C$ has no variable besides $h_1$ and $h_2$, $(a + b)/g$ is both the\n  skeleton constant and the least constant with which $v$ dominates $u$.\n  Otherwise the skeleton constant is $K_{\\mathrm{loop}}$, and the least\n  constant lies in $[(a + b)/g, K_{\\mathrm{loop}}]$.\n\n\\item Let $C$ be a linear term with a variable $h$ and at least one other\n  variable, $C'$ the term $C$ with its variables renamed apart, $h'$ the\n  new name of $h$, and $\\sy c_1$, $\\sy c_2$, $\\sy g_1$ and $\\sy g_2$\n  distinct symbols, and let $F_i = (C[h := \\sy c_i], C[h := \\sy c_i])$,\n  $G_A = (y, y)$ and $G_B = (C[h := \\sy g_1], C'[h' := \\sy g_2])$. Then\n  $u$ and $v$ are an overloaded pair in its third case, $F_1$ and $F_2$\n  have no common instance, $v$ dominates $u$ skeleton by skeleton with the\n  constant $2$, and the least constant with which $v$ dominates $u$ lies in\n  $[(a + b)/g, 2]$.\n\n\\item Let $a = b = g$, let $F_i = (s_i, s_i)$ with $s_1 := (y, y)$ and\n  $s_2 := (((\\sy d, y_1), y_2), y_3)$, $G_A = (y, y)$ and $G_B := ((((\\sy\n  d, w_1), w_2), w_3), (z, z))$. Then $u$ and $v$ are an overloaded pair\n  in its third case that satisfies the hypotheses of (1), and $u\n  \\not\\sqsubseteq v$. Replacing every flow $(t, t')$ of $u$ and $v$ by\n  $((t, w), (t', w'))$, with new variables $w$ and $w'$, keeps $u\n  \\not\\sqsubseteq v$.\n\n\\item Let $a = b = g = e = 1$, let $F_i = (s_i, s_i)$, $G_A = (y, y)$ and\n  $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$ apart,\n  where either $s_1 = ((\\sy c, \\sy c), y_1)$, $s_2 = ((\\sy d, y_0), (\\sy\n  d, y_2))$ and $n := 3$, or, for some $B \\ge 1$ and $n := 2^B$, $s_1$ and\n  $s_2$ are the tuples $(\\sy c, (\\sy c, y_0), \\dots, (\\sy c, y_{B-1}), y)$\n  and $(\\sy d, (y_0, \\sy d), \\dots, (y_{B-1}, \\sy d), y)$, where a tuple\n  $(t_1, \\dots, t_k)$ is the term $(t_1, (t_2, \\dots (t_{k-1}, t_k)\n  \\dots))$. Then $u$ and $v$ are an overloaded pair in its third case\n  that satisfies the hypotheses of (2), and $v$ dominates $u$ with no\n  constant less than $n + 1$.\n\n\\item Let $u$ and $v$ be as in (1). If $\\max(a, b) < g$, then $v$\n  dominates $u$ skeleton by skeleton with the constant $K_<$, which is at\n  most $\\max(2, \\min(a, b)/(g - \\max(a, b)))$, and if $\\max(a, b) = g >\n  \\min(a, b)$, with the constant $K_=$. So $u \\sqsubseteq v$ unless $a = b\n  = g$. For $a = b$, $K_< = \\max_{r \\ge 1} \\max((r + 1)\\, t^r,\n  (2t)^r/((2t)^r - r\\, (2t - 1)))$. And $K_= = T_1 = (1 + t)/(1 - t)$\n  exactly when $t \\ge \\sqrt2 - 1$, while $T_2 = (1 + 3t - 2t^2)/((1 - t)(1\n  + 2t^2))$ is larger for $t < \\sqrt2 - 1$.\n\n\\item Let $u$ and $v$ be as in (1), with $G_A = (y, y)$, and let the\n  terms $q$ and $q'$ of $G_B$ be linear. Then, at $a = b = g$, $v$\n  dominates $u$ skeleton by skeleton with the constant $2^{M(q', q) + 2} -\n  3$, where $q'$ and $q$ stand for the lists with one term, and with the\n  constant $5$ if, whenever $q'|_\\kappa$ and $q|_{\\kappa'}$ have no common\n  instance, $\\kappa$ is an address of $q$, $\\kappa'$ one of $q'$, and\n  $q'|_{\\kappa'}$ and $q|_\\kappa$ have none either. So $u \\sqsubseteq v$\n  at every weight tuple.\n\n\\item Let $F_i = (s_i, s_i)$ with $s_1 := ((y, y), w)$ and $s_2 := (w',\n  (y', y'))$, $G_A = (y, y)$ and $G_B := ((w_1, (y_2, y_2)), ((y_3, y_3),\n  w_4))$. Then $u$ and $v$ are an overloaded pair in its third case that\n  satisfies the hypotheses of (1). Let $e = a + b - g$. If $\\max(a, b) = g\n  > \\min(a, b)$, the skeleton constant of the pair is $K_=$; if $a = b <\n  g$, it is $K_<$; and if $\\max(a, b) < g$, it is at least $\\max_{r \\ge 1}\n  (1 + \\xi)^r/((1 + \\xi)^r - r \\xi)$. So, at these weight tuples, the\n  constants of (7) are the least that serve for all the pairs of (1),\n  except perhaps when $\\max(a, b) < g$, $a \\ne b$, and some $\\bar\n  t^{\\,r-1} (\\bar t + r t)$ exceeds all the $(1 + \\xi)^{r'}/((1 +\n  \\xi)^{r'} - r' \\xi)$.\n\n\\item Let $F_i = (s_i, s_i)$ with linear terms $s_1$ and $s_2$, $G_A =\n  (y, y)$ and $G_B = (q, q')$ rectangular, with any terms $q$ and $q'$,\n  and let $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}. Let $\\omega := 2^{2 M(s_1, s_1) + 2\n  M(s_2, s_2) + M(s_1, s_2)}$, where $s_i$ stands for the list with one\n  term. Then $v$ dominates $u$ skeleton by skeleton with the constant $K_<$\n  if $\\max(a, b) < g$, and with the constant $1 + \\max(2 t \\omega,\n  \\sqrt\\omega)$ if $\\max(a, b) = g$; so $u \\sqsubseteq v$ at every weight\n  tuple.\n\n\\end{enumerate}",
+   "fingerprint": "fa11b023522082d2",
+   "proof_fingerprint": "b2394158e85fc608",
+   "statement": "Let $a, b, g, e \\in (0, \\infty)$ with $a, b \\le g < a + b \\le g + e$, let\n$t := \\min(a, b)/g$, $\\bar t := \\max(a, b)/g$ and $\\xi := t + \\bar t - 1\n= (a + b - g)/g$, and let\n\\begin{leftdisplay}\nK_{\\mathrm{loop}} &:= \\max_{r \\ge 1} \\frac{(a + b)^r}{(g + e)^r - r\\, e\\,\n  g^{r-1}},\\\\\nK_< &:= \\max_{r \\ge 1} \\max\\Bigl(\\bar t^{\\,r-1} (\\bar t + r t),\n  \\frac{(1 + \\xi)^r}{(1 + \\xi)^r - r \\xi}\\Bigr),\\\\\nK_= &:= \\max_{d \\ge 1} T_d, \\qquad T_d := \\frac{1 + 2\\, ((1 + t)^d - 1) +\n  2 t^{d+1}/(1 - t)}{1 + 2\\, ((1 + t)^d - 1 - d t)},\n\\end{leftdisplay}\nthe second for $\\bar t < 1$ and the third for $t < 1$; and let $u$ and $v$\nbe finite flat points of $R$, with the infinite set of\nsymbols of \\compIII, with $N(u) = a\\, F_1 + b\\, F_2$ and $N(v) = g\\, G_A +\ne\\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.\n\\begin{enumerate}\n\\item Let $G_B = (q, q')$ be rectangular, and let the left term of $F_2$\n  be an instance of $q$ and the right term of $F_1$ one of $q'$, or the\n  left term of $F_1$ one of $q$ and the right term of $F_2$ one of $q'$.\n  Then $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}; every skeleton $S$ with $m$ slots of\n  every test $x$ of $R$ without plain terms with $\\Phi_x(v) < \\infty$ has\n  $\\#_u(S) \\le (1 + m\\xi)\\, \\#_v(S)$; and every test $x$ of $R$ without\n  plain terms with $\\Phi_{\\lambda x}(v) < \\infty$ for some $\\lambda > 1$\n  has $\\Phi_x(u) < \\infty$.\n\n\\item If moreover the profiles $P_1$ and $P_2$ of $F_1$ and $F_2$ over\n  $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the\n  constant $\\max(1 + 2\\mathrm N(M')\\, \\xi, 1 + \\sqrt{\\mathrm N(M')})$,\n  where $M' := \\sum_{i, j \\in \\{1, 2\\}} M(P_i, P_j)$, and $u \\sqsubseteq\n  v$. If also $a = b = g$, the constant $2^{M(P_1, P_2) + 2} - 3$ serves\n  as well.\n\n\\item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,\n  let $s_1 := C[h_1 := \\sy c]$ and $s_2 := C[h_2 := \\sy d]$ for distinct\n  symbols $\\sy c$ and $\\sy d$, and let $F_i = (s_i, s_i)$, $G_A = (y, y)$\n  and $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$\n  apart. Then $u$ and $v$ are an overloaded pair in its third case. If\n  $C$ has no variable besides $h_1$ and $h_2$, $(a + b)/g$ is both the\n  skeleton constant and the least constant with which $v$ dominates $u$.\n  Otherwise the skeleton constant is $K_{\\mathrm{loop}}$, and the least\n  constant lies in $[(a + b)/g, K_{\\mathrm{loop}}]$.\n\n\\item Let $C$ be a linear term with a variable $h$ and at least one other\n  variable, $C'$ the term $C$ with its variables renamed apart, $h'$ the\n  new name of $h$, and $\\sy c_1$, $\\sy c_2$, $\\sy g_1$ and $\\sy g_2$\n  distinct symbols, and let $F_i = (C[h := \\sy c_i], C[h := \\sy c_i])$,\n  $G_A = (y, y)$ and $G_B = (C[h := \\sy g_1], C'[h' := \\sy g_2])$. Then\n  $u$ and $v$ are an overloaded pair in its third case, $F_1$ and $F_2$\n  have no common instance, $v$ dominates $u$ skeleton by skeleton with the\n  constant $2$, and the least constant with which $v$ dominates $u$ lies in\n  $[(a + b)/g, 2]$.\n\n\\item Let $a = b = g$, let $F_i = (s_i, s_i)$ with $s_1 := (y, y)$ and\n  $s_2 := (((\\sy d, y_1), y_2), y_3)$, $G_A = (y, y)$ and $G_B := ((((\\sy\n  d, w_1), w_2), w_3), (z, z))$. Then $u$ and $v$ are an overloaded pair\n  in its third case that satisfies the hypotheses of (1), and $u\n  \\not\\sqsubseteq v$. Replacing every flow $(t, t')$ of $u$ and $v$ by\n  $((t, w), (t', w'))$, with new variables $w$ and $w'$, keeps $u\n  \\not\\sqsubseteq v$.\n\n\\item Let $a = b = g = e = 1$, let $F_i = (s_i, s_i)$, $G_A = (y, y)$ and\n  $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$ apart,\n  where either $s_1 = ((\\sy c, \\sy c), y_1)$, $s_2 = ((\\sy d, y_0), (\\sy\n  d, y_2))$ and $n := 3$, or, for some $B \\ge 1$ and $n := 2^B$, $s_1$ and\n  $s_2$ are the tuples $(\\sy c, (\\sy c, y_0), \\dots, (\\sy c, y_{B-1}), y)$\n  and $(\\sy d, (y_0, \\sy d), \\dots, (y_{B-1}, \\sy d), y)$, where a tuple\n  $(t_1, \\dots, t_k)$ is the term $(t_1, (t_2, \\dots (t_{k-1}, t_k)\n  \\dots))$. Then $u$ and $v$ are an overloaded pair in its third case\n  that satisfies the hypotheses of (2), and $v$ dominates $u$ with no\n  constant less than $n + 1$.\n\n\\item Let $u$ and $v$ be as in (1). If $\\max(a, b) < g$, then $v$\n  dominates $u$ skeleton by skeleton with the constant $K_<$, which is at\n  most $\\max(2, \\min(a, b)/(g - \\max(a, b)))$, and if $\\max(a, b) = g >\n  \\min(a, b)$, with the constant $K_=$. So $u \\sqsubseteq v$ unless $a = b\n  = g$. For $a = b$, $K_< = \\max_{r \\ge 1} \\max((r + 1)\\, t^r,\n  (2t)^r/((2t)^r - r\\, (2t - 1)))$. And $K_= = T_1 = (1 + t)/(1 - t)$\n  exactly when $t \\ge \\sqrt2 - 1$, while $T_2 = (1 + 3t - 2t^2)/((1 - t)(1\n  + 2t^2))$ is larger for $t < \\sqrt2 - 1$.\n\n\\item Let $u$ and $v$ be as in (1), with $G_A = (y, y)$, and let the\n  terms $q$ and $q'$ of $G_B$ be linear. Then, at $a = b = g$, $v$\n  dominates $u$ skeleton by skeleton with the constant $2^{M(q', q) + 2} -\n  3$, where $q'$ and $q$ stand for the lists with one term, and with the\n  constant $5$ if, whenever $q'|_\\kappa$ and $q|_{\\kappa'}$ have no common\n  instance, $\\kappa$ is an address of $q$, $\\kappa'$ one of $q'$, and\n  $q'|_{\\kappa'}$ and $q|_\\kappa$ have none either. So $u \\sqsubseteq v$\n  at every weight tuple.\n\n\\item Let $F_i = (s_i, s_i)$ with $s_1 := ((y, y), w)$ and $s_2 := (w',\n  (y', y'))$, $G_A = (y, y)$ and $G_B := ((w_1, (y_2, y_2)), ((y_3, y_3),\n  w_4))$. Then $u$ and $v$ are an overloaded pair in its third case that\n  satisfies the hypotheses of (1). Let $e = a + b - g$. If $\\max(a, b) = g\n  > \\min(a, b)$, the skeleton constant of the pair is $K_=$; if $a = b <\n  g$, it is $K_<$; and if $\\max(a, b) < g$, it is at least $\\max_{r \\ge 1}\n  (1 + \\xi)^r/((1 + \\xi)^r - r \\xi)$. So, at these weight tuples, the\n  constants of (7) are the least that serve for all the pairs of (1),\n  except perhaps when $\\max(a, b) < g$, $a \\ne b$, and some $\\bar\n  t^{\\,r-1} (\\bar t + r t)$ exceeds all the $(1 + \\xi)^{r'}/((1 +\n  \\xi)^{r'} - r' \\xi)$.\n\n\\item Let $G_B = (q, q')$ be rectangular, with any terms $q$ and $q'$,\n  and let $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}. If $\\max(a, b) < g$, then $v$\n  dominates $u$ skeleton by skeleton with the constant $K_<$. Let\n  moreover $F_i = (s_i, s_i)$ with linear terms $s_1$ and $s_2$, and $G_A\n  = (y, y)$, and let $\\omega := A(s_1, s_1)^2\\, A(s_2, s_2)^2\\, A(s_1,\n  s_2)$, which is at most $2^{2 M(s_1, s_1) + 2 M(s_2, s_2) + M(s_1,\n  s_2)}$, where $s_i$ stands for the list with one term. Then, if\n  $\\max(a, b) = g$, $v$ dominates $u$ skeleton by skeleton with the\n  constant $1 + \\max(2 t \\omega, \\sqrt\\omega)$; so $u \\sqsubseteq v$ at\n  every weight tuple.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-290",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.43",
+   "title": "Counting the clashes",
+   "label": "focus:clash-count",
+   "file": "sections/s4-focus.tex",
+   "line": 2675,
+   "end_line": 2684,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 4262,
+     "end_line": 4278
+    }
+   ],
+   "cites": [
+    "focus:diagonal"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:diagonal"
+   ],
+   "fingerprint": "e88ae2f247ea2315",
+   "proof_fingerprint": "1b5f4372ddac74cd",
+   "statement": "Let $s_1$ and $s_2$ be linear terms, $L$ the number of the occurrences of\nsymbols in $s_1$ and $s_2$, $c := M(s_1, s_1) + M(s_2, s_2) + M(s_1,\ns_2)$, and $\\omega := A(s_1, s_1)^2\\, A(s_2, s_2)^2\\, A(s_1, s_2)$, as in\nTheorem~\\ref{focus:diagonal}(10). Then $(L - 1)^2 \\le 1 + M(s_1, s_1) +\nM(s_2, s_2)$ and\n\\begin{leftdisplay}\n\\omega \\le (1 + c)^{5L} \\le 2^{5\\, (1 + \\sqrt{1 + c}) \\log_2 (1 + c)}.\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "RES-291",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.44",
+   "title": "Reaching $K_<$",
+   "label": "focus:reach-below",
+   "file": "sections/s4-focus.tex",
+   "line": 2800,
+   "end_line": 2825,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 4365,
+     "end_line": 4443
+    }
+   ],
+   "cites": [
+    "focus:diagonal",
+    "focus:flow-chain",
+    "focus:any-flow",
+    "focus:linear-meet"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:least-below"
+   ],
+   "fingerprint": "abf20a5e34e4da2c",
+   "proof_fingerprint": "ee97491cdcb238f4",
+   "statement": "In the setting of Theorem~\\ref{focus:diagonal}, let $h \\ge 1$, let $\\sy\nc$, $\\sy d$ and $\\sy e$ be distinct symbols, let $Y(w)$ be the tuple of\nthe $2h$ symbols $\\sy c, \\sy d, \\sy c, \\sy d, \\dots, \\sy c, \\sy d$ and\nthen $w$, and let\n\\begin{leftdisplay}\ns_1 &:= (((u_1, u_2), y), w_1), & s_2 &:= ((\\sy e, \\sy e), Y(w_2)),\\\\\nq &:= ((\\sy e, \\sy e), Y(w_3)), & q' &:= (((p_1, p_2), w'), Y(w_4)),\n\\end{leftdisplay}\n$F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.\n\\begin{enumerate}\n\\item The terms $s_1$, $s_2$, $q$ and $q'$ are linear, $G_B$ is\n  rectangular, and $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}; so they satisfy the hypotheses of\n  Theorem~\\ref{focus:diagonal}(10), and not those of its part (1).\n\n\\item For $1 \\le n \\le 3^h$, a test has a skeleton $S$ made of one cycle\n  of $n$ test instances with $\\#_u(S) = a^n + n\\, a^{n-1} b$ and $\\#_v(S)\n  = g^n$.\n\n\\item For $n \\ge 1$, a test has a skeleton $S$ made of one cycle of $n$\n  test instances with $\\#_u(S) = (a + b)^n$ and $\\#_v(S) = (g + e)^n - n\\,\n  e\\, g^{n-1}$.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-292",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "4.45",
+   "title": "The least constant below $g$",
+   "label": "focus:least-below",
+   "file": "sections/s4-focus.tex",
+   "line": 2828,
+   "end_line": 2839,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 4365,
+     "end_line": 4443
+    }
+   ],
+   "cites": [
+    "focus:diagonal",
+    "focus:reach-below",
+    "focus:any-flow",
+    "focus:linear-meet"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "be721d967a5e7307",
+   "proof_fingerprint": "ee97491cdcb238f4",
+   "statement": "In the setting of Theorem~\\ref{focus:diagonal}, let $\\max(a, b) < g$, so\nthat $\\bar t^{\\,r-1} (\\bar t + r t)$ is largest at $r = n^* := \\lfloor\n\\bar t \\xi/(t\\, (1 - \\bar t)) \\rfloor + 1$. If $e = a + b - g$, or if\n$\\bar t^{\\,n^* - 1} (\\bar t + n^* t) = K_<$, then $K_<$ is the least\nconstant with which $v$ dominates $u$ skeleton by skeleton for all the\npairs of Theorem~\\ref{focus:diagonal}(10) at these weights, and the pair\nof Theorem~\\ref{focus:reach-below} with $3^h \\ge n^*$, with its two flows\nexchanged if $a < b$, has the skeleton constant $K_<$. At $(a, b, g) =\n(\\frac9{10}, \\frac12, 1)$, $n^* = 8$ and $K_< = (\\frac9{10})^7 \\cdot\n\\frac{49}{10} = \\frac{234365481}{100000000}$, at every $e$, with $h = 2$.",
    "checks": []
   },
   {
    "id": "RES-167",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.39",
+   "number": "4.46",
    "title": "Separation problems",
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
-   "line": 2578,
-   "end_line": 2600,
+   "line": 2868,
+   "end_line": 2890,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2178,8 +2442,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3968,
-     "end_line": 4016
+     "line": 4497,
+     "end_line": 4545
     }
    ],
    "cites": [
@@ -2200,12 +2464,12 @@
    "id": "RES-168",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.40",
+   "number": "4.47",
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 2603,
-   "end_line": 2642,
+   "line": 2893,
+   "end_line": 2932,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2214,8 +2478,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4092,
-     "end_line": 4147
+     "line": 4621,
+     "end_line": 4676
     }
    ],
    "cites": [
@@ -2235,12 +2499,12 @@
    "id": "RES-172",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.41",
+   "number": "4.48",
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 2675,
-   "end_line": 2726,
+   "line": 2965,
+   "end_line": 3016,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2249,8 +2513,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4149,
-     "end_line": 4334
+     "line": 4678,
+     "end_line": 4863
     }
    ],
    "cites": [
@@ -2270,12 +2534,12 @@
    "id": "RES-177",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.42",
+   "number": "4.49",
    "title": "Heights with fixed variables",
    "label": "focus:sep-heights",
    "file": "sections/s4-focus.tex",
-   "line": 2753,
-   "end_line": 2775,
+   "line": 3043,
+   "end_line": 3065,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2284,8 +2548,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4367,
-     "end_line": 4443
+     "line": 4896,
+     "end_line": 4972
     }
    ],
    "cites": [
@@ -2303,12 +2567,12 @@
    "id": "RES-173",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.43",
+   "number": "4.50",
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 2814,
-   "end_line": 2824,
+   "line": 3104,
+   "end_line": 3114,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2317,8 +2581,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4445,
-     "end_line": 4466
+     "line": 4974,
+     "end_line": 4995
     }
    ],
    "cites": [
@@ -2335,12 +2599,12 @@
    "id": "RES-040",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.44",
+   "number": "4.51",
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 2843,
-   "end_line": 2852,
+   "line": 3133,
+   "end_line": 3142,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -2359,12 +2623,12 @@
    "id": "RES-041",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.45",
+   "number": "4.52",
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 2859,
-   "end_line": 2881,
+   "line": 3149,
+   "end_line": 3171,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2373,8 +2637,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2890,
-     "end_line": 2903
+     "line": 3180,
+     "end_line": 3193
     }
    ],
    "cites": [
@@ -2396,12 +2660,12 @@
    "id": "RES-042",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.46",
+   "number": "4.53",
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 2907,
-   "end_line": 2915,
+   "line": 3197,
+   "end_line": 3205,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2410,8 +2674,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2921,
-     "end_line": 2934
+     "line": 3211,
+     "end_line": 3224
     }
    ],
    "cites": [
@@ -2430,12 +2694,12 @@
    "id": "RES-043",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.47",
+   "number": "4.54",
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 2947,
-   "end_line": 2969,
+   "line": 3237,
+   "end_line": 3259,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2444,8 +2708,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2979,
-     "end_line": 2990
+     "line": 3269,
+     "end_line": 3280
     }
    ],
    "cites": [
@@ -4881,15 +5145,15 @@
    "checks": []
   },
   {
-   "id": "RES-169",
+   "id": "RES-297",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.6",
-   "title": "Meeting a linear term",
-   "label": "focus:linear-meet",
+   "title": "Lists of messages",
+   "label": "focus:any-flow",
    "file": "sections/app-proofs-focus.tex",
-   "line": 3920,
-   "end_line": 3925,
+   "line": 4187,
+   "end_line": 4202,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -4898,15 +5162,53 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3928,
-     "end_line": 3966
+     "line": 4205,
+     "end_line": 4238
+    }
+   ],
+   "cites": [
+    "focus:flow-chain"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "focus:reach-below",
+    "focus:least-below"
+   ],
+   "fingerprint": "7f7bf9b2c480e1bd",
+   "proof_fingerprint": "b4a4dc4dded7ffd2",
+   "statement": "In this setting:\n\\begin{enumerate}\n\\item $u$ and $v$ satisfy condition (4) of Theorem~\\ref{focus:flow-chain}\n  exactly when every list $m$ that unifies with $P_1$ and with $P_2$ has\n  $p[m]$ unify with $q$ and $p'[m]$ with $q'$;\n\n\\item if they satisfy it, let $m_1, \\dots, m_k$ be lists and, for each\n  $j$, let $E_j$ be one of the systems $m_j \\eqd P_1[\\rho_j]$, $m_j \\eqd\n  P_2[\\rho_j]$, $p[m_j] \\eqd q[\\rho_j]$ and $p'[m_j] \\eqd q'[\\rho_j]$,\n  with new renamings $\\rho_j$; if $E_1 \\cup \\dots \\cup E_k$ has a\n  solution whenever every $E_j$ is one of the first two, it has one for\n  every choice.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-169",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.7",
+   "title": "Meeting a linear term",
+   "label": "focus:linear-meet",
+   "file": "sections/app-proofs-focus.tex",
+   "line": 4449,
+   "end_line": 4454,
+   "section": "A.3",
+   "section_title": "Proofs for Section~\\ref{sec:focus}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 4457,
+     "end_line": 4495
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "focus:overloaded",
+    "focus:segments",
     "focus:diagonal",
+    "focus:reach-below",
+    "focus:least-below",
     "focus:separation",
     "focus:linear-positives",
     "focus:sep-heights",
@@ -4921,7 +5223,7 @@
    "id": "RES-099",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.7",
+   "number": "A.8",
    "title": null,
    "label": "auto:lem:value-at-one",
    "file": "sections/app-proofs-automaton.tex",
@@ -4954,7 +5256,7 @@
    "id": "RES-100",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.8",
+   "number": "A.9",
    "title": null,
    "label": "dec:nilpotent",
    "file": "sections/app-proofs-deciding.tex",
@@ -4989,7 +5291,7 @@
    "id": "RES-101",
    "kind": "fact",
    "name": "Fact",
-   "number": "A.9",
+   "number": "A.10",
    "title": null,
    "label": "dec:reductions",
    "file": "sections/app-proofs-deciding.tex",
@@ -5028,7 +5330,7 @@
    "id": "RES-102",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.10",
+   "number": "A.11",
    "title": null,
    "label": "dec:rank-zero",
    "file": "sections/app-proofs-deciding.tex",
@@ -5067,7 +5369,7 @@
    "id": "RES-103",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.11",
+   "number": "A.12",
    "title": null,
    "label": "dec:rotation",
    "file": "sections/app-proofs-deciding.tex",
@@ -5099,7 +5401,7 @@
    "id": "RES-104",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.12",
+   "number": "A.13",
    "title": null,
    "label": "dec:micro",
    "file": "sections/app-proofs-deciding.tex",
@@ -5136,7 +5438,7 @@
    "id": "RES-105",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.13",
+   "number": "A.14",
    "title": null,
    "label": "dec:exist-one",
    "file": "sections/app-proofs-deciding.tex",
@@ -5171,7 +5473,7 @@
    "id": "RES-106",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.14",
+   "number": "A.15",
    "title": null,
    "label": "dec:gates",
    "file": "sections/app-proofs-deciding.tex",
@@ -5208,7 +5510,7 @@
    "id": "RES-107",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.15",
+   "number": "A.16",
    "title": null,
    "label": "dec:p-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -5245,7 +5547,7 @@
    "id": "RES-108",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.16",
+   "number": "A.17",
    "title": null,
    "label": "dec:posslp-hard",
    "file": "sections/app-proofs-deciding.tex",
@@ -5283,7 +5585,7 @@
    "id": "RES-109",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.17",
+   "number": "A.18",
    "title": "Clocked simulation",
    "label": "dec:clocked",
    "file": "sections/app-proofs-deciding.tex",
@@ -5318,7 +5620,7 @@
    "id": "RES-110",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.18",
+   "number": "A.19",
    "title": null,
    "label": "dec:two-stack",
    "file": "sections/app-proofs-deciding.tex",
@@ -5354,7 +5656,7 @@
    "id": "RES-111",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.19",
+   "number": "A.20",
    "title": null,
    "label": "dec:zipper",
    "file": "sections/app-proofs-deciding.tex",
@@ -5393,7 +5695,7 @@
    "id": "RES-112",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.20",
+   "number": "A.21",
    "title": null,
    "label": "dec:rank-points",
    "file": "sections/app-proofs-deciding.tex",
@@ -5432,7 +5734,7 @@
    "id": "RES-113",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.21",
+   "number": "A.22",
    "title": "Copies along walks",
    "label": "frag:lem-walks",
    "file": "sections/app-proofs-fragments.tex",
@@ -5465,7 +5767,7 @@
    "id": "RES-114",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.22",
+   "number": "A.23",
    "title": "Forced labels",
    "label": "frag:lem-forced",
    "file": "sections/app-proofs-fragments.tex",
@@ -5499,7 +5801,7 @@
    "id": "RES-115",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.23",
+   "number": "A.24",
    "title": "Paths and runs",
    "label": "frag:lem-paths",
    "file": "sections/app-proofs-fragments.tex",
@@ -5533,7 +5835,7 @@
    "id": "RES-116",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.24",
+   "number": "A.25",
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
@@ -5565,7 +5867,7 @@
    "id": "RES-117",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.25",
+   "number": "A.26",
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
@@ -5598,7 +5900,7 @@
    "id": "RES-118",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.26",
+   "number": "A.27",
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",

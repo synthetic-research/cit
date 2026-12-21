@@ -1859,6 +1859,317 @@ $F_1$, and the messages of two slots share one variable $\alpha_k$ and no
 other, alive at both and given $\sy d$ by one and $\sy c$ by the other:
 the three slots are pairwise in conflict, with no join between them.
 
+\paragraph{Theorem~\ref{focus:segments}.}
+Let $u$ and $v$ be an overloaded pair in its second case, and fix a cycle
+with its bridges, with $\mathcal J$, $\mathcal V$, $U'$, $V'$, $V'_r$,
+$r$, $s$ and the forward and backward slots as in the paragraph
+``one-sided pairs in the second case''.
+
+\emph{What a base gives.} Let $B$ be a base of some $J \in \mathcal J$
+with at least two slots, and $p \in B$. Then the cycle works with $F_1$
+on $B \setminus \{p\}$, $G_B$ at $p$ and $G_A$ elsewhere: by (c)(ii) and
+(c)(iii) of the proof of (3) and (4), it works with $F_1$ on $B$ and
+with $F_1$ on $B \setminus \{p\}$ and $F_2$ at $p$, $G_A$ elsewhere, and,
+as $B \setminus \{p\}$ is not empty, the insertion (a) applies at $p$.
+This does not use that $G_B$ is rectangular.
+
+\emph{Segments.} Let now $F_1 = (t_1, t'_1)$ and $G_B = (q, q')$ be
+rectangular, and use the stretches $\beta(l, l')$, $\mu(l, l')$ and
+$\nu(l, l')$ of the proof of (6). For slots $l \ne l'$, let $\theta$ be an
+idempotent principal unifier of the equations of the stretch from $l$ to
+$l'$ other than those of the flows at its ends, and $I$ and $O$ the
+arguments of the instances $l + 1$ and $l'$ that the slots $l$ and $l'$
+meet, under $\theta$; if there is no $\theta$, no stretch from $l$ to
+$l'$ is solvable. As each flow at an end brings a new instance, the
+stretch with $F_1$ or $G_B$ at $l$ and at $l'$ is solvable exactly when
+the pattern $(I, O)$ sees the pair of the terms of these flows that meet
+the instances $l + 1$ and $l'$. A forward slot $l$ meets the instance $l
++ 1$ with the right term of its flow, and a backward one with the left
+term; a forward slot $l'$ meets the instance $l'$ with the left term, and
+a backward one with the right term. So, with $l$ and $l'$ in this order:
+\begin{center}
+\begin{tabular}{llll}
+$l$ & $l'$ & $\nu(l, l')$ and $\mu(l, l')$ see & $\beta(l, l')$ sees\\
+\hline
+forward & forward & $(t'_1, q)$ and $(q', t_1)$ & $(q', q)$\\
+backward & backward & $(t_1, q')$ and $(q, t'_1)$ & $(q, q')$\\
+backward & forward & $(t_1, q)$ and $(q, t_1)$ & $(q, q)$\\
+forward & backward & $(t'_1, q')$ and $(q', t'_1)$ & $(q', q')$
+\end{tabular}
+\end{center}
+A pattern $(I, O)$ sees $(t, t')$ exactly when $(O, I)$ sees $(t', t)$;
+so the straight condition, for $(O, I)$, gives $\beta(l, l')$ from
+$\nu(l, l')$ and $\mu(l, l')$ in the first two rows, the left condition
+in the third, and the right condition in the last. Let $p_1, \dots, p_n$
+be the slots of the base $B$ in the order of the cycle, indices modulo
+$n \ge 2$. With $G_B$ at $p_{i+1}$ and with $G_B$ at $p_i$, and $F_1$ on
+the rest of $B$, the fillings of the last point work, so that $\nu(p_i,
+p_{i+1})$ and $\mu(p_i, p_{i+1})$ are solvable. So, when the conditions
+of the rows that occur hold, every $\beta(p_i, p_{i+1})$ is solvable, and
+$B \in \mathcal V$.
+
+\emph{The count.} Then step (f) of the proof of (3) and (4) holds without
+step (d), with $r^{|B(J)|}$ in the place of $s^{|B(J)|}$: $U' \le V'_r +
+H r \le (1 + H r)\, V'_r$, with $H$ the number of the hubs, as $V'_r \ge
+1$ when $\mathcal J$ is not empty. By (e), the slots $c$ of distinct hubs
+are pairwise in conflict, so that $H$ is at most the largest number of
+slots of the cycle that are pairwise in conflict, and so at most
+$\omega$. So $U' \le (1 + \omega r)\, V'_r \le (1 + \omega r)\, V'$ when
+the slots of the cycle are all forward, or all backward, and the straight
+condition holds, as only the first two rows occur; and on every cycle
+when the three conditions hold. With the paragraph ``one cycle'', this
+gives the bounds of (1) on the skeletons whose cycle passes all its
+slots in one direction, and (2). Point (c) of the splitting by
+orientation, with $K = 1 + \omega r$, gives $U' \le (1 + 2\omega r)\,
+V'_r$ on every cycle under the straight condition, and so the rest of
+(1), as domination gives $u \sqsubseteq v$.
+
+(3) Let $t'_1 = q'[\pi]$. A common instance of a pattern with $(t'_1,
+q[\rho])$ is one with $(q', q[\rho])$, of which $(t'_1, q[\rho])$ is an
+instance, as $q'$ and $q[\rho]$ have no variable in common; so a pattern
+that sees $(t'_1, q)$ sees $(q', q)$, and likewise one that sees $(t'_1,
+q')$ sees $(q', q')$. The case $t_1 = q[\pi]$ is the same, with $(q',
+t_1)$ and $(q, t_1)$.
+
+(4) The pair $(q', q[\rho])$ is linear. Let a pattern $(\alpha, \beta)$
+see $(t'_1, q)$ and $(q', t_1)$. Then $\alpha$ has a common instance with
+$q'$ and $\beta$ one with $q$; so, by Lemma~\ref{focus:linear-meet},
+$\alpha$ and $q'$ clash nowhere, and no two of the subterms of $q'$ at
+the addresses of one variable in $\alpha$ clash, and likewise for $\beta$
+and $q$. By the same lemma for $(\alpha, \beta)$ and $(q', q[\rho])$, the
+pattern fails to see $(q', q)$ exactly when one of its variables has an
+address $\kappa$ in $\alpha$ and $\kappa'$ in $\beta$, which are addresses
+of $q'$ and of $q$, such that $q'|_\kappa$ and $q|_{\kappa'}$ clash at
+some address, that is, as they are linear and renamed apart, have no
+common instance. The pattern is then an instance of the most general
+pattern with one variable at $\kappa$ in its first term and at $\kappa'$
+in its second, which sees all that it sees, and fails to see $(q', q)$
+too. The left and the right conditions are the same.
+
+\emph{More of a base.} Without the conditions, the same steps show that a
+set $T \subseteq B$ that contains no two consecutive slots $p_i$ and
+$p_{i+1}$ with $\beta(p_i, p_{i+1})$ not solvable lies in $\mathcal V$.
+Indeed, with $G_B$ on $T$, $F_1$ on $B \setminus T$ and $G_A$ elsewhere,
+each stretch from $p_i$ to $p_{i+1}$ is $\beta$, $\mu$, $\nu$ or the
+stretch with $F_1$ at both ends, which is solvable as the cycle works
+with $F_1$ on $B$ and $G_A$ elsewhere; so this filling works, and still
+works with $G_A$ in the place of $F_1$. And a slot $n$ that can hold $F_1$
+alone, is in conflict with no other such slot, and cannot hold $G_B$
+alone lies in every nonempty member of $\mathcal J$; then $U' \le 1 + r
+V'_r$. Indeed, if some $J \in \mathcal J$ contains a slot $c$ and not
+$n$, the cycle works with $F_1$ at $c$ and $F_2$ at $n$, and with $F_1$ at
+both, $G_A$ elsewhere, and the insertion (a) makes it work with $F_1$ at
+$c$, $G_B$ at $n$ and $G_A$ elsewhere, and so with $G_B$ at $n$ alone,
+against the choice of $n$. And point (a) of the splitting by
+orientation, with $F_1$ held at $n$ and $A$ the other slots, bounds the
+sum of $r^{|J|}$ over the members that contain $n$ by $r$ times the sum
+of $r^{|T|}$ over the sets $T$ such that the cycle works with $F_1$ at
+$n$, $G_B$ on $T$ and $G_A$ elsewhere, which lie in $\mathcal V$; the
+empty member, if there is one, adds $1$.
+
+\paragraph{Example~\ref{focus:two-sided}.}
+The flows $F_1 = G_A[y := \sy e, w_1 := v, w_2 := \sy d]$ and $F_2 =
+G_A[y := x, w_1 := x, w_2 := (x, x')]$ are not instances of $G_B$, whose
+first term $(w, w)$ would make $v$ equal to $\sy e$ and whose second
+term starts with $\sy e$; and $(\sy e, v)$ and $(\sy e, \sy d)$ are not
+instances of $(w, w)$ and $(\sy e, (z_1, z_2))$. A rectangle $(\rho,
+\lambda)$ that has common instances with $F_1$ and $F_2$ has $\rho$ meet
+$(x, x)$, a renaming of $(w, w)$, and $\lambda$ a variable or $(\lambda_1,
+z)$, with $z$ a variable, as $\lambda$ meets $(\sy e, \sy d)$ and $(x, (x,
+x'))$, and $\lambda_1$ the symbol $\sy e$ or a variable other than $z$;
+so it has one with $G_B$, and (4) holds, as $f_1 + f_2 \le w_A + w_B$.
+The pattern $((s, (s', s'')), (s, s'''))$ has common instances with $F_1$,
+$F_2$ and $G_A$, and not with $G_B$, which asks $s$ to be the pair $(s',
+s'')$ and $\sy e$; so $\gw{u}$ exceeds $\gw{v}$ there, by $f_1$, and (2)
+fails, by Theorem~\ref{focus:patterns}(2).
+
+\emph{The straight condition.} Let a pattern $(\alpha, \beta)$ see the
+pairs $((\sy e, \sy d), (w, w))$ and $((\sy e, (z_1, z_2)), (\sy e,
+v))$. As $\alpha$ meets
+$(\sy e, \sy d)$ and $(\sy e, (z_1, z_2))$, it is a variable or a pair
+$(\alpha_1, a)$ of a variable or $\sy e$ and a variable $a$. Let $\mu$
+and $\mu'$ be the principal unifiers of $\alpha$ with $(\sy e, (z_1,
+z_2))$ and with $(\sy e, \sy d)$, on the variables of $\alpha$; they
+agree, except that $\mu$ gives $(z_1, z_2)$ where $\mu'$ gives $\sy d$.
+The pattern sees $(q', t_1)$, $(t'_1, q)$ and $(q', q)$ exactly when
+$\beta[\mu]$ meets $(\sy e, v)$, $\beta[\mu']$ meets $(w, w)$, and
+$\beta[\mu]$ meets $(w, w)$. If $\beta$ is a variable, it is not one of
+$\alpha$, as $\beta[\mu']$ would be a symbol or $(\sy e, \sy d)$, and
+$\beta[\mu]$ meets $(w, w)$. Let $\beta = (\beta_1, \beta_2)$. As
+$\beta[\mu]$ meets $(\sy e, v)$, $\beta_1[\mu]$ is $\sy e$ or a
+variable. If it is $\sy e$, then so is $\beta_1[\mu']$, and
+$\beta_2[\mu']$, which meets it, is $\sy e$ or a variable, so that
+$\beta_2$ is not the variable $a$, and $\beta_2[\mu]$ is $\sy e$ or a
+variable. Otherwise $\beta_1$ is a variable $b$ outside $\alpha$, which
+meets $\beta_2[\mu']$, so that $b$ occurs in $\beta_2$ only if $\beta_2 =
+b$; then $b$ meets $\beta_2[\mu]$ too. In both cases $\beta[\mu]$ meets
+$(w, w)$.
+
+\emph{The right condition} holds by (4) of the theorem, as $q' = (\sy e,
+(z_1, z_2))$ is linear: its subterms that have no common instance are at
+the addresses $\varepsilon$ and $1$, and $1$ and $2$, and the patterns
+$(y, (y, s))$, $((y, s), y)$, $((y, s), (s', y))$ and $((s, y), (y,
+s'))$ do not see $((\sy e, \sy d), q')$, which asks $y$ to be a pair and
+$\sy e$, a pair and $\sy e$, $\sy e$ and a pair, and $\sy d$ and $\sy e$.
+\emph{The left condition} fails: $((\sy e, y), (y, \sy d))$ sees $((\sy
+e, v), (w, w))$, with $y = \sy d$, and $((w, w), (\sy e, v))$, with $y =
+\sy e$, and not $((w, w), (w', w'))$, which asks $y$ to be $\sy e$ and
+$\sy d$. And $\omega = 9$, as $y$ is the only variable in both terms of
+$G_A$, and its value $\sy e$ under $F_1$ has one subterm and one leaf.
+
+The pair with $G_A = ((w_1, y), (y, w_2))$ and $F_1 = ((z, \sy e), (\sy
+e, z'))$ after the example is an overloaded pair in its second case too:
+$F_1 = G_A[w_1 := z, y := \sy e, w_2 := z']$ is not an instance of $G_B$;
+a rectangle $(\rho, \lambda)$ that has common instances with $F_1$ and
+$F_2$ has $\rho$ meet $(w, w)$, and $\lambda$ a variable or $(\lambda_1,
+\lambda_2)$ with $\lambda_1$ the symbol $\sy e$ or a variable and
+$\lambda_2$ a pair or a variable other than $\lambda_1$, as $F_2$ asks
+$\lambda_2$ to be $(\lambda_1, x')$; so it meets $G_B$; and the pattern
+$(((s, s'), s''), (s'', s'''))$ has common instances with $F_1$, $F_2$ and
+$G_A$, and not with $G_B$, which asks $s''$ to be a pair and $\sy e$. The
+pair of the example after point (c) in the paragraph ``one-sided pairs in
+the second case'' satisfies the straight and the right conditions, by
+(3), as $(\sy e, \sy d)$ is an instance of $(\sy e, w')$, and fails the
+left one at $((\sy e, y), (y, \sy d))$, as above.
+
+\paragraph{Lemma~\ref{focus:sandwich} and
+Proposition~\ref{focus:other-flows}.}
+In each case, $F_1$ and $F_2$ are instances of $G_A$, with the values
+named below, $F_1$ is rectangular, $F_2$ and $G_A$ are not, and neither
+$F_1$ nor $F_2$ is an instance of $G_B$. For a ground pair $(X, Y)$, a
+pattern $(\alpha, \beta)$ sees $(X, Y)$ exactly when $X$ is an instance of
+$\alpha$ and $Y$ one of $\beta$ by substitutions that agree on the
+variables of both; we use this below.
+
+(1) $F_1 = G_A[w_1 := (\sy c, \sy e), y := \sy d, w_2 := (x', \sy d)]$
+and $F_2 = G_A[w_1 := (\sy e, \sy d), y := (x, x), w_2 := \sy c]$. The
+flow $G_B$ has no common instance with $G_A$, which would ask $z$ to be
+$((z, z), w_2)$; so $G_A$ is a pattern where $\gw{u}$ is $f_1 + f_2$ and
+$\gw{v}$ is $w_A$, and (2) fails. A rectangle $(\rho, \lambda)$ that has
+common instances with $F_1$ and $F_2$ has $\rho$ a variable or a pair of
+a variable or a pair of two variables and of a variable that does not
+occur in it, and $\lambda$ a variable or a pair of two variables, as
+$\rho$ meets $((\sy c, \sy e), \sy d)$ and $((\sy e, \sy d), (x, x))$, and
+$\lambda$ meets $(\sy d, (x', \sy d))$ and $((x, x), \sy c)$. So it has a common instance with the ground flow $H := G_B[z :=
+(\sy c, \sy c)] = (q, q')$, where $q = ((\sy e, \sy d), ((\sy c, \sy c),
+(\sy c, \sy c)))$ and $q' = (\sy c, \sy c)$. Let $v'$ be the point with
+$N(v') = w_A\, G_A + w_B\, H$. Then $u$ and $v'$ satisfy (4), and so do
+$u$ and $v$, as $H$ is an instance of $G_B$; neither $F_1$ nor $F_2$ is an
+instance of $H$, and $G_A$ is again a pattern where $u$ weighs more, as
+$H$ would ask $y$ to be $((\sy c, \sy c), (\sy c, \sy c))$ and $\sy c$.
+So $u$ and $v'$ are an overloaded pair in its second case, with $F_1$ and
+$H$ rectangular. The three conditions hold. For the straight one, let
+$(\alpha, \beta)$ see $(t'_1, q)$ and $(q', t_1)$, where $t_1 = ((\sy c,
+\sy e), \sy d)$ and $t'_1 = (\sy d, (x', \sy d))$; then $q'$ is an
+instance of $\alpha$, and $q$ one of $\beta$, and a variable of both
+would take, by the second pair, a value among $\sy c$ and $(\sy c, \sy
+c)$ in $\alpha$ and a subterm of $t_1$ in $\beta$, so $\sy c$, at the
+address $1.1$ of $\beta$, where $q$ has $\sy e$, while $\alpha$, which
+meets $t'_1$, gives it $\sy d$ or an instance of $(x', \sy d)$; so there
+is none, and $(\alpha, \beta)$ sees $(q', q)$. For the left one, a
+variable at an address $\pi$ of $\alpha$ and $\pi'$ of $\beta$ would need
+$t_1|_\pi = q|_{\pi'}$ and $q|_\pi = t_1|_{\pi'}$, and no addresses $\pi$
+and $\pi'$ of both $t_1$ and $q$ satisfy both. For the right one,
+$\alpha$ and $\beta$ have $(\sy c, \sy c)$ as an instance, and the values
+that $(q', q')$ gives a variable of both disagree only if it is one of
+them and occurs below the root of the other, which the hypotheses
+exclude, as they ask it to be an instance of $t'_1$ and $\sy c$. And
+$\omega = 9$, as $y$ has the value $\sy d$.
+By Theorem~\ref{focus:segments}(2), $v'$ dominates $u$ skeleton by
+skeleton with the constant $1 + 9r$, and Lemma~\ref{focus:sandwich}, with
+the transport plan from $v'$ to $v$ that moves the weight of $H$ to
+$G_B$, gives the same for $v$.
+
+(2) $F_1 = G_A[w_1 := \sy c, y := \sy d, w_2 := (x', x')]$ and $F_2 =
+G_A[w_1 := (\sy d, x), y := \sy c, w_2 := (x, \sy d)]$. The flow $G_B$ has
+no common instance with $G_A$, which would ask $y$ to be $(w_1, y)$, nor
+has $H := G_B[z := (\sy c, \sy d)] = ((\sy c, \sy d), ((\sy c, \sy d),
+z'))$, which would ask $y$ to be $\sy d$ and $(\sy c, \sy d)$; so (2)
+fails, for $v$ and for $v'$ with $N(v') = w_A\, G_A + w_B\, H$. A
+rectangle that has common instances with $F_1$ and $F_2$ has $\rho$ a
+variable or a pair of two variables, and $\lambda$ a variable or a pair
+whose first term is a variable, as $\lambda$ meets $(\sy d, (x', x'))$
+and $(\sy c, (x, \sy d))$; so it meets $H$. The left term $(\sy c, \sy d)$
+of $F_1$ is the left term of $H$, so that the straight and the left
+conditions hold, by Theorem~\ref{focus:segments}(3). For the right one,
+let $(\alpha, \beta)$ see $((\sy d, (x', x')), q')$ and $(q', (\sy d, (x',
+x')))$, with $q' = ((\sy c, \sy d), z')$; then $\alpha$ and $\beta$ are
+variables or pairs whose first term is a variable, and they see $(q',
+q')$ unless one of them is a variable that is the first term of the
+other, which the hypotheses exclude, as they ask it to be $(\sy c, \sy
+d)$ and to start with $\sy d$. As $\omega = 9$, the rest is as in (1).
+
+(3) $F_1 = G_A[y_1 := \sy d, y_2 := \sy e, w_1 := v, w_2 := (\sy c, x')]$
+and $F_2 = G_A[y_1 := (\sy c, \sy d), y_2 := \sy d, w_1 := x, w_2 :=
+x]$. The pattern $(((y_1, y_2), w_1), ((y_1, y_2), w_1))$ has common
+instances with $F_1$, $F_2$ and $G_A$, and not with $G_B$, which asks
+$z_2$ to be $\sy e$ and $w_1$ to be $z_2$ and $(\sy c, z_3)$; so (2)
+fails. The flow $F_2' := (\tau, \tau[x := x''])$ is rectangular, $F_2$
+is an instance of it, and it is the instance of $G_A$ with $y_1 := (\sy c,
+\sy d)$, $y_2 := \sy d$, $w_1 := x$ and $w_2 := x''$. Let $u'$ be the
+point with $N(u') = f_1\, F_1 + f_2\, F_2'$. A rectangle $(\rho, \lambda)$
+that has common instances with $F_1$ and $F_2'$ has $\rho$ a variable or
+$(\rho_1, \rho_2)$ with $\rho_1$ a variable or a pair of two variables,
+and $\lambda$ a variable or $(\lambda_1, \lambda_2)$ with $\lambda_1$ a
+variable or a pair of two variables, and $\lambda_2$ a variable outside
+$\lambda_1$ or a pair whose first term is $\sy c$ or a variable outside
+$\lambda_1$, as $F_1$ asks $\lambda_2$ to meet $(\sy c, x')$ once the
+variables of $\lambda_1$ are $\sy d$ and $\sy e$, or $(\sy d, \sy e)$.
+It has a common instance with $G_B$: $\rho$ gives $z_2$ a value
+$\rho_2'$, an instance of $\rho_2$ or a new variable, and the shape of
+$\lambda$, whose variables $\rho$ does not have, allows $\lambda_1 :=
+(\sy d, \rho_2')$ and $\lambda_2 := (\sy c, z_3)$. So $u'$ and $v$ satisfy (4), and
+so do $u$ and $v$, as every rectangle that meets $F_2$ meets $F_2'$. No
+flow of $N(u')$ is unanchored, as both are rectangular; $G_B$ lies above
+neither of them, while $G_A$ lies above $F_1$, so that the set $V$ of
+Theorem~\ref{focus:anchors} is $\{G_B\}$, $W_1 = f_1 + f_2$, $W_2 = 0$,
+$w_1 = \min(1, w_A)$ and $w_2 = 1$, as $N(v)$ has no rectangular flow. By
+Theorem~\ref{focus:anchors}(2), whose proof bounds each skeleton on its
+own, $v$ dominates $u'$ skeleton by skeleton with the constant $\max(1,
+(f_1 + f_2)/\min(1, w_A))$, and Lemma~\ref{focus:sandwich}, with the
+plan from $u$ to $u'$ that moves the weight of $F_2$ to $F_2'$, gives the
+same for $u$.
+
+(4) $F_1 = G_A[y := \sy d, w_1 := \sy e, w_2 := \sy c]$ and $F_2 = G_A[y
+:= (\sy c, \sy c), w_1 := (x, x'), w_2 := x']$; $F_1$ is not an instance
+of $G_B$, as $\sy d$ is not one of $(\sy c, z)$, nor is $F_2$, which would
+ask $z$ to be $\sy c$ and a pair. A rectangle $(\rho, \lambda)$ that has
+common instances with $F_1$ and $F_2$ has $\rho$ a variable or a pair of
+two variables, and $\lambda$ a variable or $(\lambda_1, \lambda_2)$ with
+$\lambda_1$ a variable, as it meets $\sy d$ and $(\sy c, \sy c)$; $G_B$
+meets it with $z$ the value of $\rho$ and $\lambda_1 := (\sy c, z)$. The
+pattern $((s, s'), (s, s''))$ has common instances with $F_1$, $F_2$ and
+$G_A$, and not with $G_B$, which asks $s$ to be $(\sy c, (s, s'))$; so
+(2) fails. The profile $(\sy d, \sy e, \sy c)$ of $F_1$ has
+$3$ distinct subterms and $3$ leaves, and
+Theorem~\ref{focus:overloaded}(3) gives the constant $1 + 27 r$.
+
+(5) $F_1 = G_A[y_1 := \sy e, y_2 := \sy e, w_1 := \sy d, w_2 := (\sy e,
+\sy d)]$ and $F_2 = G_A[y_1 := (\sy c, \sy d), y_2 := (x, x), w_1 := \sy
+d, w_2 := x]$; $F_1$ is not an instance of $G_B$, as $(\sy e, \sy e)$ is
+not one of $((\sy c, z_3), (z_4, z_1))$, nor is $F_2$, which would ask
+$x$ to be $z_1 = ((\sy c, \sy d), (x, x))$. A rectangle $(\rho, \lambda)$
+that has common instances with $F_1$ and $F_2$ has $\rho$ a variable or a
+pair whose first term is a variable or a pair of two variables, as it
+meets $((\sy e, \sy e), \sy d)$ and $(((\sy c, \sy d), (x, x)), \sy d)$,
+and $\lambda$ a variable or $(\lambda_1, \lambda_2)$, where
+$\lambda_1$ is a variable or a pair $(s, s')$ of two variables, as it
+meets $(\sy e, \sy e)$ and $((\sy c, \sy d), (x, x))$, and the variable
+$\lambda_1$, or $s'$, does not occur in $\lambda_2$, as $F_2$ would then
+ask $x$ to contain $(x, x)$. $G_B$ meets it: $\lambda_1$ can be
+$((\sy c, z_3), (z_4, z_1))$, as the variable $\lambda_1$, or $s :=
+(\sy c, z_3)$ and $s' := (z_4, z_1)$, and then $z_1$ is asked to be the
+first term of $\rho$, or a new variable, and $\lambda_2$, with $s$
+replaced; these unify, as they have no variable in common and the
+second is a variable or a pair, since $\lambda_2$ meets $(\sy e, \sy d)$;
+and $\lambda_1$, or $s'$, does not occur in them. The pattern $((s, s'),
+(s, s''))$ has common instances with $F_1$, $F_2$ and $G_A$, and not with
+$G_B$, which asks $s$ to be $((\sy c, z_3), (z_4, s))$; so (2) fails. The profile $(\sy e, \sy e,
+\sy d, (\sy e, \sy d))$ of $F_1$ has the $3$ distinct subterms $\sy e$,
+$\sy d$ and $(\sy e, \sy d)$, and $5$ leaves, and
+Theorem~\ref{focus:overloaded}(3) gives the constant $1 + 3^5 r = 1 +
+243 r$.
+
 \paragraph{Theorem~\ref{focus:overloaded}(5).}
 Let $t := (\sy d, z)$, $F_1 := (\gamma_n, \gamma_n)$, $F_2 := (t, t)$,
 $G_A := (y, y)$ and $G_B := (\gamma_n, \gamma'_n)$. These flows are
@@ -3656,7 +3967,10 @@ single level of $n$ elements has $U = (a + b)^n$, as every filling works,
 and the same $V$, so $U/V = (1 + \xi)^n/((1 + \xi)^n - n \xi)$.
 
 \paragraph{Theorem~\ref{focus:diagonal}(10).}
-Let $u$ and $v$ be as in (10). Say that a term $A$ \emph{unifies with} a
+Let $u$ and $v$ be as in (10), with $G_A = (y, y)$ and $F_i = (s_i, s_i)$
+for linear terms $s_i$; the paragraph ``any flow $G_A$'' below extends
+the part of the proof below $g$ to any $G_A$. Say that a term $A$
+\emph{unifies with} a
 term $A'$ when $A$ and $A'[\rho]$, for a renaming $\rho$ apart, have a
 common instance. By (4), every term $A$ that unifies with $s_1$ and
 $s_2$ unifies with $q$ and $q'$: a common instance of $A$ and
@@ -3818,9 +4132,35 @@ B_{k l} := \prod_{f \in \mathfrak S} \langle x_f(k), y_f(l) \rangle
   \prod_{f \in \mathfrak P} \langle x_f(k), y_f(\hat l) \rangle
   \prod_{f \in \mathfrak S} \langle x_f(k), y_f(\hat l) \rangle,
 \end{leftdisplay}
-the scalar product of two tensor products in a space of dimension
-$\omega$, as in the skew agreement above; so the $h \times h$ matrix
-$(B_{k_c k_{c'}})$ has rank at most $\omega$. For $c < c'$, the failing
+and the $h \times h$ matrix $(B_{k_c k_{c'}})$. Only its zero entries
+matter below, and an entry is $0$ exactly when one of its factors is;
+so each factor may be formed with its own map $\iota$ to rational
+numbers, as long as $\langle x_f(k), y_f(l) \rangle$ stays $0$ exactly
+when $f$ joins $k$ to $l$, and, as the rank of a product of matrices
+entry by entry is at most the product of their ranks, the rank of the
+matrix is at most the product of the ranks of the matrices of the five
+products over the families $(i, \kappa, j, \kappa')$ with fixed $i$ and
+$j$, two with $l$ and three with $\hat l$. Fix one of them. By the definition of $A(s_i,
+s_j)$, a symbol occurs in $s_i|_\kappa$ or in $s_j|_{\kappa'}$; call the
+family \emph{left} in the first case, and give it the leftmost occurrence
+$\gamma$ of a symbol in $s_i|_\kappa$, so that $\kappa$ is a prefix of
+the address of $\gamma$. For the left families, let $\iota$ send
+$\bot_1$ to $0$, and the variables, $\bot_2$ and $\bot_3$ to distinct
+other numbers. The product of their factors $\iota(m_l|_{\kappa'}) -
+\iota(m_k|_\kappa)$ is a sum of products $X(k)\, Y(l)$, where $X(k)$ is a
+product of powers of values $\iota(m_k|_\kappa)$, one for each address
+$\kappa$ of a set; and $X(k)$ is $0$ unless $m_k$ has a variable at each
+of these addresses, which are then not prefixes of one another, so that
+at most one of them is given each $\gamma$. So at most $\prod_\gamma (1
++ D_\gamma)$ of the $X$ are not $0$ at every slot, and the matrix of the
+product over the left families has rank at most $\prod_\gamma (1 +
+D_\gamma)$, with the numbers $D_\gamma$ of $A(s_i, s_j)$. Likewise, with
+$\iota(\bot_2) = \iota(\bot_3) = 0$, the other values distinct and not
+$0$, and the values $\iota(m_l|_{\kappa'})$, or $\iota(m_{\hat l}|_{\kappa'})$, the
+product over the other families gives a matrix of rank at most
+$\prod_{\gamma'} (1 + D'_{\gamma'})$. So the matrix $(B_{k_c
+k_{c'}})$ has rank at most $A(s_1, s_1)^2\, A(s_2, s_2)^2\, A(s_1, s_2) =
+\omega$. For $c < c'$, the failing
 combination on $(k_c, k_{c'})$ is $(i, i)$, and then the first product
 is $0$, by (c), or $(1, 2)$, so that $k_c \to k_{c'}$ and $\hat k_{c'}$ is
 $k_c$ or comes after it: in the first case the second product is $0$, by
@@ -3833,6 +4173,109 @@ so neither of the other two products is $0$. So the matrix is triangular
 with no zero on its diagonal, its rank is $h$, and $h \le \omega$. This
 gives the constants of (10), and $u \sqsubseteq v$, as domination gives
 it.
+
+\paragraph{Any flow $G_A$.}
+Let now $F_1$ and $F_2$ be any instances of $G_A = (p, p')$, with the
+profiles $P_1$ and $P_2$ over $G_A$, let $G_B = (q, q')$ be rectangular,
+and let the weights be as in Theorem~\ref{focus:diagonal}. For a list
+$m$ of as many terms as $G_A$ has variables, let $p[m]$ and $p'[m]$ be $p$
+and $p'$ with these variables, in the order of their first occurrences,
+replaced by the terms of $m$; and say that $m$ \emph{unifies with} a list
+$P$ of the same length when the equations between their terms, with $P$
+renamed apart, have a common solution.
+
+\begin{lemma}[Lists of messages]\label{focus:any-flow}
+In this setting:
+\begin{enumerate}
+\item $u$ and $v$ satisfy condition (4) of Theorem~\ref{focus:flow-chain}
+  exactly when every list $m$ that unifies with $P_1$ and with $P_2$ has
+  $p[m]$ unify with $q$ and $p'[m]$ with $q'$;
+  \proofsitemlabel{focus:any-flow-1}
+\item if they satisfy it, let $m_1, \dots, m_k$ be lists and, for each
+  $j$, let $E_j$ be one of the systems $m_j \eqd P_1[\rho_j]$, $m_j \eqd
+  P_2[\rho_j]$, $p[m_j] \eqd q[\rho_j]$ and $p'[m_j] \eqd q'[\rho_j]$,
+  with new renamings $\rho_j$; if $E_1 \cup \dots \cup E_k$ has a
+  solution whenever every $E_j$ is one of the first two, it has one for
+  every choice.
+  \proofsitemlabel{focus:any-flow-2}
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let (4) hold, and let $m$ unify with $P_1$ and with $P_2$. For each
+$i$, a substitution $\tau$ with $m[\tau] = P_i[\rho][\tau]$, term by term,
+sends $p[m]$ to $p[P_i][\rho][\tau]$ and $p'[m]$ to $p'[P_i][\rho][\tau]$,
+and so gives a common instance of the rectangle $(p[m][\rho_1],
+p'[m][\rho_2])$, for renamings $\rho_1$ and $\rho_2$ apart, with $F_i =
+(p[P_i], p'[P_i])$. So the rectangle weighs $a + b > g$ in $u$, $G_B$ has
+a common instance with it, and $p[m]$ unifies with $q$, and $p'[m]$ with
+$q'$. Conversely, let a rectangle $(t, t')$ have common instances with
+$F_1$ and with $F_2$, and so with $G_A$; let $\mu$ be an idempotent
+principal unifier of $t \eqd p[\rho]$ and $t' \eqd p'[\rho]$, for a
+renaming $\rho$ of the variables $y_1, \dots, y_j$ of $G_A$ apart, and $m$
+the list of the terms $y_r[\rho][\mu]$. A common instance with $F_i$
+solves these equations together with $y_r[\rho] \eqd P_{i,r}[\rho']$, for
+the terms $P_{i,r}$ of $P_i$ and a renaming $\rho'$ apart, and so it is
+$\mu$ followed by a solution of $m \eqd P_i[\rho']$: $m$ unifies with
+$P_1$ and with $P_2$. So $t[\mu] = p[m]$ unifies with $q$, and $t'[\mu] =
+p'[m]$ with $q'$; then $t$ unifies with $q$ and $t'$ with $q'$, and, as
+$(t, t')$ and $G_B$ are rectangles, $(t, t')$ has a common instance with
+$G_B$. A rectangle that has a common instance with at most one of $F_1$
+and $F_2$ weighs at most $\max(a, b) \le g$ in $u$, and has one with
+$G_A$ if it has one with them; as $a + b \le g + e$, (4) holds.
+
+(2) By induction on the number of the $E_j$ of the last two kinds. Let
+$E_j$ be $p[m_j] \eqd q[\rho_j]$, say. With $m_j \eqd P_1[\rho_j]$ in its
+place there is one fewer, so the union $E$ of the other $E_l$ has a
+solution; let $\mu$ be an idempotent principal unifier of $E$ that moves
+and introduces only variables of $E$. Every solution of $E$ is $\mu$
+followed by another substitution, so $E \cup E_j$ has a solution exactly
+when $E_j[\mu]$, which is $p[m_j[\mu]] \eqd q[\rho_j]$, has one. With
+$m_j \eqd P_1[\rho_j]$ and with $m_j \eqd P_2[\rho_j]$ in the place of
+$E_j$, the induction gives solutions, so $m_j[\mu]$ unifies with $P_1$
+and with $P_2$, and, by (1), $p[m_j[\mu]]$ unifies with $q$.
+\end{proof}
+
+Fix a cycle with $\beta$ in its bridges and $\sigma$ as in the paragraph
+``one cycle'', and let the message $m_k$ be the list of the values under
+$\sigma$ of the variables of the instance of $G_A$ in the slot $k$.
+Replacing that instance by one of $F_i$ adds the equations between its
+variables and the terms of $P_i$, under a new renaming, which $\sigma$
+turns into $m_k \eqd P_i[\rho]$; as $\sigma$ is principal, the cycle
+works with $F_i$ at $k$, $F_j$ at $l \ne k$ and $G_A$ elsewhere exactly
+when $m_k \eqd P_i[\rho]$ and $m_l \eqd P_j[\rho']$ have a common
+solution, and we say that $(i, j)$ works on $(k, l)$ when they have one,
+for $k = l$ too. With these lists as the messages, (a) and (b) of the
+proof of (10) hold with the same proofs, with the lemma for lifting: the
+terms of $G_A$ that meet an arc at its ends are, under $\sigma$,
+$p[m_s]$ or $p'[m_s]$ and $p[m_{s'}]$ or $p'[m_{s'}]$, and the terms of
+$G_B$ on the same sides take their places, on a loop at $k$ the two
+terms $q$ and $q'$, against $p[m_k]$ and $p'[m_k]$. When $P_1$ and $P_2$
+are linear, (c) holds too, with the families of the proof of (2), by
+Lemma~\ref{focus:linear-meet} for the lists written as tuples, which have
+pairs along their spines in all of them. The part of the proof of (10)
+below $g$ uses only the free slots, (a), shifting and the bound of the
+proof of (7); so it gives the constant $K_<$ for all these pairs with
+(4), among them the pairs of (1).
+
+\paragraph{Proposition~\ref{focus:clash-count}.}
+Let $L_i$ be the number of the occurrences of symbols in $s_i$. The
+number $A(s_i, s_i)$ is a product of $2 L_i$ factors $1 + D$ whose
+numbers $D$ add up to $M(s_i, s_i)$, and $A(s_1, s_2)$ one of $L_1 + L_2$
+factors whose numbers add up to $M(s_1, s_2)$. By the inequality between
+the arithmetic and the geometric means, a product of $N \ge 1$ factors $1
++ D$ with $\sum D = M$ is at most $(1 + M/N)^N \le (1 + c)^N$, and an
+empty product is $1$; so $\omega \le (1 + c)^{4 L_1 + 4 L_2 + L_1 + L_2}
+= (1 + c)^{5L}$. A term with $L' \ge 1$ occurrences of symbols has at
+least $L' - 1$ addresses at which it has a pair, as a term with $n$
+leaves has $n - 1$ of them; and a symbol and a pair have no common
+instance, so each occurrence of a symbol in $s_i$, at an address
+$\gamma$, and each such address $\pi$ of $s_i$ give two pairs $(\gamma,
+\pi)$ and $(\pi, \gamma)$ counted by $M(s_i, s_i)$. So $M(s_i, s_i) \ge 2
+L_i (L_i - 1)$, also for $L_i = 0$, and $1 + M(s_1, s_1) + M(s_2, s_2) -
+(L - 1)^2 \ge (L_1 - L_2)^2 \ge 0$. So $L \le 1 + \sqrt{1 + c}$, and
+$(1 + c)^{5L} = 2^{5 L \log_2 (1 + c)}$ gives the last bound.
 
 \paragraph{Theorem~\ref{focus:diagonal}: binomial pairs.}
 \emph{Thresholds.} Let $U_1, \dots, U_n$ and $V_1, \dots, V_n$ be sets with
@@ -3910,8 +4353,94 @@ arc from its first slot to its second. So $V = g^n$ and $U/V =
 remark in the paragraph ``one cycle''. For $p = q = h$, $\binom{2h}{h}
 \ge 4^h/(2h + 1)$, as it is the largest of the $2h + 1$ numbers
 $\binom{2h}{i}$, which add up to $4^h$, while $M(s_1, s_2) + 2 = (13 h^2
-- h)/2 + 2$ and $2 M(s_1, s_1) + 2 M(s_2, s_2) + M(s_1, s_2) = (45 h^2 -
-h)/2$ are at most $23 h^2$.
+- h)/2 + 2 \le 7 h^2 + 2$, and $c = 4 h^2 + 4 h^2 + (13 h^2 - h)/2 = (29
+h^2 - h)/2$. For the growth, given $C$, the largest $h$ with $(29 h^2 -
+h)/2 \le C$ is at least $\sqrt{2C/29} - 1$, and its pair has a skeleton
+constant with a logarithm to the base $2$ of at least $2h - \log_2 (2h +
+1)$, which is $(\sqrt{8/29} - o(1)) \sqrt C$. Conversely, at $a = b = g$,
+where $t = 1$, the constant of (10) is at most $1 + 2\omega \le 4
+\omega$, and Proposition~\ref{focus:clash-count} bounds $\log_2 \omega$
+by $5\, (1 + \sqrt{1 + c}) \log_2 (1 + c)$, which grows with $c$.
+
+\paragraph{Theorem~\ref{focus:reach-below} and
+Corollary~\ref{focus:least-below}.}
+(1) The four terms are linear, and $q$ and $q'$ have no variable in
+common. The term $s_1$ is an instance of neither $q$ nor $q'$, as its
+first term $((u_1, u_2), y)$ is not an instance of $(\sy e, \sy e)$, and
+its variable $w_1$ stands where $q'$ has a tuple; so the hypothesis of
+(1) fails, with the flows in either order. By
+Lemma~\ref{focus:any-flow}(1), for the lists of one term, (4) holds when
+every term $t$ that unifies with $s_1$ and with $s_2$ unifies with $q$
+and with $q'$, as $a + b \le g + e$. Such a $t$ unifies with $q$, which
+is $s_2$ renamed. For $q'$, we use Lemma~\ref{focus:linear-meet}. Inside
+its first term, $q'$ has a symbol or a pair at the addresses where $s_1$
+has one, the same, and inside its second term where $s_2$ has one; so
+$t$ and $q'$ clash nowhere, as $t$ clashes neither with $s_1$ nor with
+$s_2$, and the subterms of $q'$ at two addresses of a variable of $t$
+inside one of its terms do not clash, as those of $s_1$, or of $s_2$,
+do not. Let a variable of $t$ have an address $\pi$ inside the first
+term and $\pi'$ inside the second at which the subterms of $q'$ clash.
+Then $q'|_\pi$ is a pair, $((p_1, p_2), w')$ or $(p_1, p_2)$, so that
+$s_2|_\pi$ is $(\sy e, \sy e)$ or $\sy e$, and $q'|_{\pi'}$ is not a
+variable, so that $s_2|_{\pi'}$ is the symbol $\sy c$ or $\sy d$, or a
+pair whose first term is one of them; so $s_2|_\pi$ and $s_2|_{\pi'}$
+clash, against $t$ unifying with $s_2$. So $t$ unifies with $q'$.
+
+(2) Take variables $y_{i, j}$, for $1 \le i \le h$ and $j \in \mathbb
+Z/3$, distinct vectors $v_1, \dots, v_n$ of $(\mathbb Z/3)^h$, with the
+coordinates $v_{k, i}$, and variables $z_1, \dots, z_n$; let $T$ be a
+tuple of all these variables, $Y_k$ the tuple $(y_{1, v_{k,1}}, y_{1,
+v_{k,1} + 1}, \dots, y_{h, v_{k,h}}, y_{h, v_{k,h} + 1})$ followed by
+$T$, and $m_k := ((z_k, z_k), Y_k)$. Let the instance $k$ of the cycle,
+for $k$ modulo $n$, be the clause $[\sy b^-(m_{k-1}), \sy a^+(m_k)]$, and
+the slot $k$ join its literal $\sy a^+$ to the literal $\sy b^-$ of the
+instance $k + 1$. The flows of $N(u)$ and $G_A$ have the form $(s, s)$, so
+in the slot $k$ they make the two copies of $m_k$ equal, and with them
+the copies of all the variables, as $m_k$ contains $T$; with these flows
+in all the slots, the equations come to $m_k \eqd s[\rho_k]$, for the
+flow $(s, s)$ in the slot $k$, in one copy of the variables. The flow
+$F_1$ in the slot $k$ asks $z_k$ to be a pair, and $F_2$ asks $z_k$ to be
+$\sy e$ and, for each $i$, $y_{i, v_{k,i}}$ to be $\sy c$ and $y_{i,
+v_{k,i} + 1}$ to be $\sy d$. For slots $k \ne l$, some coordinate $i$ has
+$v_{l,i} = v_{k,i} \pm 1$, and $F_2$ in both slots asks $y_{i, v_{k,i} +
+1}$, or $y_{i, v_{l,i} + 1}$, to be $\sy c$ and $\sy d$; otherwise the
+equations have a solution, as distinct slots ask for distinct variables
+$z_k$. So the fillings by $N(u)$ that work are those with $F_2$ in at
+most one slot, and $\#_u(S) = a^n + n\, a^{n-1} b$. With $G_B$ on a
+nonempty set of slots and $G_A$ elsewhere, the equations fall into one
+system for each arc from a slot $k$ of the set to the next one, $l$, with
+one copy of the variables. As the slot $k$ meets the instance $k + 1$ at
+$\sy b^-$ with the right term of its flow, the system asks $m_k$ to be an
+instance of $q'$ and $m_l$ one of $q$: for $l \ne k$, the variables at
+the places of $v_k$ and of $v_l$ are asked to be $\sy c$ and $\sy d$ as
+by $F_2$, which fails as above, and for $l = k$, $z_k$ is asked to be a
+pair and $\sy e$. So only $G_A$ in all the slots works, and $\#_v(S) =
+g^n$, at every $e$.
+
+(3) Take instead new variables $y_{k, 1}, \dots, y_{k, 2h}$ for each
+$k$, a tuple $T$ of all the variables, $Y_k$ the tuple of $y_{k, 1},
+\dots, y_{k, 2h}$ followed by $T$, and the same cycle. Distinct slots
+then ask for distinct variables, every filling by $N(u)$ works, and
+$\#_u(S) = (a + b)^n$. With $G_B$ on a set of slots, an arc between two
+distinct slots of the set asks for distinct variables and works, distinct
+arcs share no variable, and an arc from a slot to itself asks $z_k$ to be
+a pair and $\sy e$. So $G_B$ can hold exactly the sets that do not have
+exactly one element, and $\#_v(S) = (g + e)^n - n\, e\, g^{n-1}$.
+
+For the corollary, let $a \ge b$, or exchange the two flows, so that
+$\bar t = a/g$ and $t = b/g$. For $r \le 3^h$, the cycle of (2) has the
+ratio $(a^r + r\, a^{r-1} b)/g^r = \bar t^{\,r-1} (\bar t + r t)$, and,
+at $e = a + b - g$, the cycle of (3) has the ratio $(1 + \xi)^r/((1 +
+\xi)^r - r \xi)$, as $g + e = a + b = (1 + \xi)\, g$. By the remark in
+the paragraph ``one cycle'', these ratios bound the skeleton constant
+from below, and (10) bounds it by $K_<$. The quotient of the terms at $r
++ 1$ and at $r$ is $\bar t\, (\bar t + (r + 1) t)/(\bar t + r t)$, which
+is at least $1$ exactly when $r\, t\, (1 - \bar t) \le \bar t \xi$; so the
+term is largest at $r = n^*$. At $(\frac9{10}, \frac12, 1)$, $\bar t
+\xi/(t\, (1 - \bar t)) = \frac{36}{5}$, so $n^* = 8$, with the value
+$(\frac9{10})^7 \cdot \frac{49}{10} = \frac{234365481}{100000000}$, while
+$(\frac75)^r/((\frac75)^r - \frac{2r}5)$ is largest at $r = 3$, where it
+is $\frac{343}{193} < 2$; so $K_<$ is the first number, and $3^2 \ge 8$.
 
 \paragraph{Meeting a linear term.}
 Two terms \emph{clash} at an address of both when one of them has a

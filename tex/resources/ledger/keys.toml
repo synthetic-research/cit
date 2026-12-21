@@ -451,3 +451,27 @@ label = "focus:overloaded"
 
 [RES-179]
 label = "focus:diagonal"
+
+[RES-290]
+label = "focus:clash-count"
+
+[RES-291]
+label = "focus:reach-below"
+
+[RES-292]
+label = "focus:least-below"
+
+[RES-293]
+label = "focus:segments"
+
+[RES-294]
+label = "focus:two-sided"
+
+[RES-295]
+label = "focus:sandwich"
+
+[RES-296]
+label = "focus:other-flows"
+
+[RES-297]
+label = "focus:any-flow"

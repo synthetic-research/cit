@@ -484,16 +484,37 @@ what an observation of \compIII\ sees.
   some overloaded pairs, defined after
   Proposition~\ref{focus:two-flows}. In their first case, and in their
   second case when $F_1$ is ground, as it is whenever $G_A = (y, y)$, or
-  when $G_B$ is rectangular and $N(u)(F_1) < w_A$ or a term of $F_1$ lies
-  below the term of $G_B$ on its side, $v$ dominates $u$
+  when $G_B$ is rectangular and $N(u)(F_1) < w_A$ or the straight
+  condition of Theorem~\ref{focus:segments} holds, as it does when a term
+  of $F_1$ lies below the term of $G_B$ on its side, $v$ dominates $u$
   (Corollary~\ref{focus:one-unanchored}, Theorem~\ref{focus:overloaded}(3)
-  and (6), and the remark after Proposition~\ref{focus:tape}); in their
-  second case, the count of $u$ on a skeleton with $m$ slots is at most $1
-  + m\, N(u)(F_1)/w_A$ times that of $v$
+  and (6), and Theorem~\ref{focus:segments}); some pairs of the second
+  case with $G_B$ not rectangular reduce to these, or to
+  Theorem~\ref{focus:anchors}, through other flows
+  (Proposition~\ref{focus:other-flows}); and in their second case, the
+  count of $u$ on a skeleton with $m$ slots is at most $1 + m\,
+  N(u)(F_1)/w_A$ times that of $v$
   (Proposition~\ref{focus:linear-bound}), so (3) can fail only at a test
   on the edge of the domain of $v$. Does (3) hold in the second case when
-  $F_1$ is not ground, and $G_B$ is not rectangular, or $N(u)(F_1) = w_A$
-  and no term of $F_1$ lies below the term of $G_B$ on its side? With a
+  $F_1$ is not ground, and $G_B$ is not rectangular and no such reduction
+  applies, or $G_B$ is rectangular, $N(u)(F_1) = w_A$ and the straight
+  condition fails, as for the pair after Example~\ref{focus:two-sided}?
+  For $G_A := ((w_1, y), (y, w_2))$, $F_1 := (((\sy d, v), \sy d), (\sy d,
+  \sy e))$, $F_2 := ((x, (\sy c, x)), ((\sy c, x), \sy c))$ and $G_B :=
+  ((z, (\sy c, z)), z)$, with $f_2 = w_A$ and $f_1 \le \min(w_A, w_B)$, an
+  overloaded pair in its second case, neither reduction is available: a
+  rectangular instance of $G_B$ gives $z$ a ground value, so that it
+  misses one of the rectangles $(((\sy d, \sy c), y_1), y_2)$ and $(((\sy
+  d, \sy d), y_1), y_2)$, which have common instances with $F_1$ and
+  $F_2$, and breaks condition (4) in the place of $G_B$; and no
+  rectangular flow lies between $F_2$ and $G_A$, as the value $(\sy c, x)$
+  of $y$ under $F_2$ is not ground. For the pairs that satisfy the
+  straight condition and not all three, such as those of
+  Example~\ref{focus:two-sided} and of the example after point (c) of the
+  paragraph ``one-sided pairs in the second case'' of
+  Appendix~\ref{app:proofs-focus}, does $1 + \omega r$ serve on every
+  cycle, and not only on those that pass all their slots in one
+  direction? With a
   $G_B$ that is not rectangular, condition (4) is not read off the terms
   one side at a time: the flows $G_A := ((w_1, y), (y, w_2))$, $F_1 :=
   (((\sy d, \sy e), \sy d), (\sy d, (\sy d, w)))$, $F_2 := ((x, x), (x,
@@ -508,7 +529,11 @@ what an observation of \compIII\ sees.
   notation of Theorem~\ref{focus:overloaded}(6), and some cycles have
   $2\lambda_S + 3$ of them with $q_S = 1$, and
   $\lambda_S!/((\lambda_S/q_S)!)^{q_S}$ of them when $q_S$ divides
-  $\lambda_S$: what is the largest number? In their third case both
+  $\lambda_S$: what is the largest number? Is it reached on a cycle that
+  passes all its slots in one direction? Then, under the three conditions
+  of Theorem~\ref{focus:segments}, the largest number over these cycles
+  would serve in the place of $\omega$ on every cycle, by the remark after
+  that theorem. In their third case both
   answers occur, also with a rectangular $G_B$. When
   $G_B$ is rectangular and lies above the left term of one of $F_1$ and
   $F_2$ and the right term of the other, $v$ dominates $u$ skeleton by
@@ -533,24 +558,46 @@ what an observation of \compIII\ sees.
   satisfy (3)? Does (3) imply that $W$ is finite for the pairs without a
   channel? For $G_A = (y, y)$, do all the pairs of (1) whose chains are
   unbounded fail (3) at $a = b = g$, as those with a channel do, and can
-  such a pair have a finite $W$? For $G_A = (y, y)$, a rectangular $G_B$
-  and linear terms $s_1$ and $s_2$, (4) implies (3) at every weight tuple,
-  also outside the hypotheses of (1), by
-  Theorem~\ref{focus:diagonal}(10): which pairs satisfy (3) when $G_B$ is
-  not rectangular, already with $G_A = (y, y)$ and linear terms? For
-  linear profiles, the constant of Theorem~\ref{focus:diagonal}(2) grows
-  with $M'$ like $\mathrm N(M')$, and at $a = b = g$ it is at most
-  $2^{M(P_1, P_2) + 2} - 3$, that of (8) at most $2^{M(q', q) + 2} - 3$
-  and that of (10) at most $1 + 2\omega$, with its number $\omega$, while a
-  constant must grow at least like $2^{\gamma \sqrt{M(P_1, P_2)}}$ for some
-  $\gamma > 0$, by Theorem~\ref{focus:diagonal}(6), and a skeleton
-  constant at least like $2^{\gamma \sqrt M}$ in the exponent $M$ of each
-  of these bounds, by the pairs with binomial counts after that theorem:
-  what is the growth of the least ones between these bounds? Off $a = b = g$, by Theorem~\ref{focus:diagonal}(9), the
+  such a pair have a finite $W$? It would be enough that (3) passes from a
+  pair of (1) with $G_A = (y, y)$ to the pair with $(s_i, y_i)$, $(q, w)$
+  and $(q', w')$ in the places of $s_i$, $q$ and $q'$, for new variables
+  $y_i$, $w$ and $w'$, which has a channel and gets a chain from each chain
+  of the first, its terms paired with new variables. The converse holds:
+  a test passes to the second pair, with each argument paired with a new
+  variable, and keeps its outcomes, as the new equations are between
+  variables that occur nowhere else. For a rectangular $G_B$, (4) implies
+  (3) at every weight tuple with $\max(a, b) < g$, and, for $G_A = (y, y)$
+  and linear terms $s_1$ and $s_2$, at every weight tuple, also outside the
+  hypotheses of (1), by Theorem~\ref{focus:diagonal}(10). Does it at
+  $\max(a, b) = g$ for other $G_A$, already when the profiles are linear,
+  and with a constant whose logarithm is at most a multiple of $\sqrt c
+  \log c$, for the number $c$ of Proposition~\ref{focus:clash-count} for
+  the profiles? The proof of that proposition uses $(L - 1)^2 \le 1 +
+  M(s_1, s_1) + M(s_2, s_2)$, which fails for lists of symbols. Which pairs
+  satisfy (3) when $G_B$ is not rectangular, already with $G_A = (y, y)$
+  and linear terms? For linear profiles, the constant of
+  Theorem~\ref{focus:diagonal}(2) grows with $M'$ like $\mathrm N(M')$,
+  and at $a = b = g$ it is at most $2^{M(P_1, P_2) + 2} - 3$, and that of
+  (8) at most $2^{M(q', q) + 2} - 3$, while a constant must grow at least
+  like $2^{\gamma \sqrt{M(P_1, P_2)}}$ for some $\gamma > 0$, by
+  Theorem~\ref{focus:diagonal}(6), and a skeleton constant at least like
+  $2^{\gamma \sqrt M}$ in the exponent $M$ of these bounds, by the pairs
+  with binomial counts after that theorem: what is the growth of the least
+  ones between these bounds? For (10), these pairs and
+  Proposition~\ref{focus:clash-count} place the logarithm of the supremum
+  of the skeleton constants at $a = b = g$ of the pairs with $c \le C$
+  between multiples of $\sqrt C$ and of $\sqrt C \log C$: can the factor
+  $\log C$ go? Off $a = b = g$, by Theorem~\ref{focus:diagonal}(9), the
   constants of its part (7) are the least that serve for all the pairs of
   (1), except perhaps when $\max(a, b) < g$, $a \ne b$, and some $\bar
   t^{\,r-1} (\bar t + r t)$ exceeds all the $(1 + \xi)^{r'}/((1 +
-  \xi)^{r'} - r' \xi)$: what is the least constant there? Is the least
+  \xi)^{r'} - r' \xi)$; there $K_<$ is the least constant over the pairs of
+  (10), by Corollary~\ref{focus:least-below}, through pairs that are not
+  pairs of (1). What is the least constant that serves for all the pairs of
+  (1) there? Is it the supremum of the ratios of the cycles that the proof
+  of (9) builds from partial orders made of levels, and is that supremum
+  approached by those made of a chain, two levels and a chain, as at
+  $\max(a, b) = g$? Is the least
   constant of the family of
   Theorem~\ref{focus:diagonal}(3) with other variables in $C$ the pattern
   ratio $(a + b)/g$, the skeleton constant $K_{\mathrm{loop}}$, or a
@@ -593,9 +640,11 @@ what an observation of \compIII\ sees.
   flows on each side, the question is whether (3) holds in the second
   case of an overloaded pair with $F_1$ not ground, which
   Theorem~\ref{focus:overloaded}(6) settles when $G_B$ is rectangular and
-  $N(u)(F_1) < w_A$, and the remark after Proposition~\ref{focus:tape}
-  when $G_B$ is rectangular and a term of $F_1$ lies below the term of
-  $G_B$ on its side.
+  $N(u)(F_1) < w_A$, and Theorem~\ref{focus:segments} when $G_B$ is
+  rectangular and the straight condition holds, as it does when a term of
+  $F_1$ lies below the term of $G_B$ on its side; and
+  Proposition~\ref{focus:other-flows} reduces some pairs with $G_B$ not
+  rectangular to these.
 \item \emph{One clause.} Does a test with one clause separate the pair of
   Proposition~\ref{focus:tape}? The probe $\lambda\, [\sy a^+(y), \sy
   b^-(y)]$ does not, and Proposition~\ref{focus:one-clause} needs the tape
@@ -639,7 +688,25 @@ what an observation of \compIII\ sees.
   have one of height at most $N + 1 + \lceil \log_2 q \rceil$? This bound
   would be tight up to $1$ on the problems of that proposition. Is the
   term separation problem decidable with terms to meet that are not
-  linear, already with the single term $(y, y)$ to avoid? And is condition
+  linear, already with the single term $(y, y)$ to avoid? It can be put
+  in terms of ground terms: for $k \ge 1$, the problem for $t_1, \dots,
+  t_k$ and $r_1, \dots, r_l$ has a solution exactly when some ground
+  instances $u_1, \dots, u_k$ of $t_1, \dots, t_k$ have a least general
+  generalisation, the term of which they are all instances and which is
+  an instance of every other such term, with no common instance with any
+  $r_j$. Indeed, that term has the common instance $u_i$ with $t_i$; and
+  conversely, a solution has a ground common instance $u_i$ with each
+  $t_i$, and, as all the $u_i$ are instances of it, it has their least
+  general generalisation as an instance, which has no common instance with
+  an $r_j$ either, as an instance of a term that has none with $r_j$ has
+  none. Is there a bound on the heights of the $u_i$ that are needed, as
+  there is one on the heights of the solutions when the terms to meet are
+  linear? The three conditions of Theorem~\ref{focus:segments} ask whether
+  some pattern sees two pairs of terms and not a third, a problem of the
+  same kind on patterns, which part (4) of that theorem decides when the
+  terms of $G_B$ involved are linear. Are they decidable in general? For
+  the pair of Example~\ref{focus:two-sided}, the term $(w, w)$ of $G_B$
+  is not linear, and the straight condition is checked by hand. And is condition
   (3) decidable, or are the pairs that satisfy it, or those that fail it,
   recursively enumerable? On the pairs of Theorem~\ref{focus:diagonal}(1)
   at $a = b = g$, is it decidable whether the number $W$ defined after
