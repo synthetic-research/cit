@@ -3326,6 +3326,38 @@ keys never change a reading. A mix rule adds an arbitrary accepted
 scalar, read by the register of a formula of the other premise. In the
 arithmetic case the budget plays no part.
 
+\begin{remark}[Fixed locks]\label{proofs:rem:fixed-locks}
+In case~(2) the interpretation depends on $G$ through the budget $n + 1$.
+Let $Y_\infty$ be the set of the finite sums of excesses, the union of the
+sets $Y_b$.
+\begin{enumerate}
+\item The proof of case~(2) runs with a set $L$ of numbers in place of
+  every $Y_b$, and so with one interpretation for every formula, when $0
+  \in L$, $L + Y_1 \subseteq L$ and $\rho + L + L \subseteq S_\foc(E_0)$
+  for a number $\rho$, which replaces $(2n + 3) \theta_1 + (2n + 2)
+  \kappa$.
+  Such a set includes $Y_\infty$. So one exists exactly when $\rho +
+  Y_\infty \subseteq S_\foc(E_0)$ for some number $\rho$, and then
+  $Y_\infty$ is one.
+\item This holds when $\theta_1$ and the numbers of $S_\foc(E_0)$ are
+  integer multiples of one number $\varepsilon > 0$, and in the
+  arithmetic case.
+\item It fails, for every choice of $\theta_1$, at the focus
+  $\foc_{\sqrt 2}$ that accepts exactly $[\nil]$ and the scalars $\lambda
+  \emptyconf$ for the positive numbers $\lambda = a + b \sqrt 2$ with
+  integers $a, b \ge 0$. This focus accepts only scalars with finite
+  weights, isolates $\emptyconf$ and adds along $\emptyconf$ with the gain
+  $1$ from the level $1$, so case~(2) applies to it, with the budget.
+\end{enumerate}
+\end{remark}
+% status: by hand, proof in the paper
+
+The three conditions in~(1) are the three uses of the sets $Y_b$: the
+series of a leaf $\alpha$ reads a lock, the tests of Step~3$'$ have the
+lock values $\theta_1 + \kappa$, and a tensor adds one excess to a lock
+value (Appendix~\ref{proofs:app-every-formula}). Whether some other
+interpretation serves every formula at $\foc_{\sqrt 2}$ is open.
+
 \begin{lemma}[Shapes]\label{proofs:lem:shape}
 Consider \tgt\ types, and let $\foc$
 \begin{enumerate}

@@ -565,3 +565,6 @@ label = "proofs:lem:kill"
 
 [LOG-251]
 label = "proofs:rem:d-half-line"
+
+[LOG-252]
+label = "proofs:rem:fixed-locks"

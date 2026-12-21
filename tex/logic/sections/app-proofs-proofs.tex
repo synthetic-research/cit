@@ -4578,6 +4578,69 @@ So, by induction, at the end the sequent is $G$ alone, its reading point
 is $\lambda$, and for an accepted $f_0$ the test $r(p_{f_0})$ meets
 $\lambda$ in $f_0 + f_1 + \dots + f_m$. \qed
 
+\paragraph{Proof of Remark~\ref{proofs:rem:fixed-locks}.}
+(1) The proof of case~(2) uses the sets $Y_b$ only here: in Step~2$'$ the
+series of a leaf $\alpha$ meets a generator in $\rho E_0 + p_d + p'(0,
+1)$, accepted as $\rho + Y_N + Y_N \subseteq S_\foc(E_0)$ by~(Y3); the
+profiles of Step~3$'$, of Step~4$'$(ii) and of the mix rules have the lock
+values $0$ and $\theta_1 + \kappa$, which lie in $Y_1$; and a tensor turns
+lock values into excesses, in~(b), or adds an excess to them, in~(a), as
+$Y_{b - 1} + Y_1 \subseteq Y_b$. Call a profile admissible with $L$ when
+$\foc$ accepts its value and its lock values lie in $L E_0$. If $0 \in L$
+and $L + Y_1 \subseteq L$, then $Y_1 \subseteq L$, so $\theta_1 + \kappa
+\in L$ by~(Y1); with $\rho + L + L \subseteq S_\foc(E_0)$, every step holds
+with $L$ in place of each $Y_b$ and $\rho$ in place of $(2N + 1) \theta_1
++ 2N \kappa$, and the budgets play no part. The key type whose generators
+come from the profiles admissible with $L$, and the series of the leaves,
+then do not depend on $G$. By induction on the number of excesses, $0 \in
+L$ and $L + Y_1 \subseteq L$ give $Y_\infty \subseteq L$, so $\rho +
+Y_\infty \subseteq \rho + L + L \subseteq S_\foc(E_0)$. Conversely, if
+$\rho + Y_\infty \subseteq S_\foc(E_0)$, the set $L := Y_\infty$ has $0
+\in L$, $L + Y_1 \subseteq L$ and $\rho + L + L = \rho + L$.
+
+(2) In the arithmetic case the excesses are the multiples $n \theta_0$,
+for the integers $n \ge 0$, whichever positive number of $S'$ the number
+$\theta_1$ is; so $Y_\infty$ is the set of these multiples, and $\rho :=
+\theta_1$ serves. Now let $\theta_1$ and the numbers of $S_\foc(E_0)$ be integer
+multiples of a number $\varepsilon > 0$, so that the excesses are too. Put $c_0 := \theta_1 + \kappa$, a
+positive excess by~(Y1). For excesses $y = t - \theta_1$ and $y' = t' -
+\theta_1$ the gain puts $t + t' + \kappa$ in $S_\foc(E_0)$, as $t, t' \ge
+\theta_1 \ge \sigma_0$; so $y + y' + c_0 = (t + t' + \kappa) - \theta_1$ is
+an excess, and by induction on $k \ge 1$, so is $y_1 + \dots + y_k + (k -
+1) c_0$ for all excesses $y_1, \dots, y_k$. Let $d$ be the largest number
+of which every excess is an integer multiple; finitely many excesses
+already have $d$ as their greatest common divisor, so $Y_\infty$, which
+holds only multiples of $d$, holds every multiple of $d$ from some number
+$C$ on, as the sums of finitely many positive integers with the greatest
+common divisor $1$ include every large enough integer. Let $g$ be the least positive excess. For a
+multiple $m$ of $d$, take an integer $k$ with
+\begin{leftdisplay}
+&\frac{m + c_0}{g + c_0} \le k \le \frac{m - C}{c_0} + 1,
+\end{leftdisplay}
+which exists once $m$ is large, as $1/(g + c_0) < 1/c_0$. Then $k \ge 1$,
+and $s := m - (k - 1) c_0$ is a multiple of $d$ with $s \ge C$, so $s \in
+Y_\infty$. It is a sum of positive excesses, each at least $g$, so of at
+most $s / g \le k$ of them, as $m + c_0 \le k (g + c_0)$; adding zeros, $s
+= y_1 + \dots + y_k$, and $m = s + (k - 1) c_0$ is an excess. So every
+multiple of $d$ from some multiple $m_0$ of $d$ on is an excess. Put $\rho
+:= \theta_1 + m_0$. For $y \in Y_\infty$, $m_0 + y$ is such a multiple,
+an excess $t - \theta_1$ with $t \in S_\foc(E_0)$, and $\rho + y = t$.
+
+(3) Here $S_\foc(\emptyconf)$ is the set $S$ of the positive numbers $a + b
+\sqrt 2$ with integers $a, b \ge 0$; as $\sqrt 2$ is irrational, a number
+$a + b \sqrt 2$ with integers $a$ and $b$ determines them, and it lies in
+$S$ only when $a, b \ge 0$. The scalar $[\nil]$ has no weight on
+$\emptyconf$, so $\foc_{\sqrt 2}$ isolates $\emptyconf$, and $s + s' + 1
+\in S$ for all $s, s' \in S$. Let $\theta_1 = a + b \sqrt 2$, and suppose
+$\rho + Y_\infty \subseteq S$; then $\rho \in S$, as $0 \in Y_\infty$, so
+$\rho = c + d' \sqrt 2$ with integers $c, d' \ge 0$. If $b \ge 1$, an
+integer $t \ge \theta_1$ lies in $S$ and gives the excess $e := (t - a) - b
+\sqrt 2$, and $\rho + k e = (c + k (t - a)) + (d' - k b) \sqrt 2$ lies
+outside $S$ for $k > d' / b$, though $k e \in Y_\infty$. If $b = 0$, then
+$a \ge 1$, an integer $n$ with $n \sqrt 2 \ge a$ gives the excess $e := n
+\sqrt 2 - a$, and $\rho + k e = (c - k a) + (d' + k n) \sqrt 2$ lies
+outside $S$ for $k > c / a$. So no number $\rho$ serves. \qed
+
 \paragraph{Proof of Lemma~\ref{proofs:lem:shape}.}
 We prove case~(1) and then list the changes for cases~(2) and~(3). Let $\Theta$ be
 a gapped shift set on which $\foc$ stacks, $L := L_\Theta$, and $K_\Theta$

@@ -2960,13 +2960,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5584,
-     "end_line": 5720
+     "line": 5647,
+     "end_line": 5783
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5746,
-     "end_line": 5764
+     "line": 5809,
+     "end_line": 5827
     }
    ],
    "cites": [
@@ -5252,15 +5252,15 @@
    "checks": []
   },
   {
-   "id": "LOG-196",
-   "kind": "lemma",
-   "name": "Lemma",
+   "id": "LOG-252",
+   "kind": "remark",
+   "name": "Remark",
    "number": "5.65",
-   "title": "Shapes",
-   "label": "proofs:lem:shape",
+   "title": "Fixed locks",
+   "label": "proofs:rem:fixed-locks",
    "file": "sections/s5-proofs.tex",
    "line": 3329,
-   "end_line": 3345,
+   "end_line": 3352,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5270,7 +5270,37 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 4581,
-     "end_line": 4881
+     "end_line": 4642
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e72242cf892edb54",
+   "proof_fingerprint": "dc14bb9cf3932051",
+   "statement": "In case~(2) the interpretation depends on $G$ through the budget $n + 1$.\nLet $Y_\\infty$ be the set of the finite sums of excesses, the union of the\nsets $Y_b$.\n\\begin{enumerate}\n\\item The proof of case~(2) runs with a set $L$ of numbers in place of\n  every $Y_b$, and so with one interpretation for every formula, when $0\n  \\in L$, $L + Y_1 \\subseteq L$ and $\\rho + L + L \\subseteq S_\\foc(E_0)$\n  for a number $\\rho$, which replaces $(2n + 3) \\theta_1 + (2n + 2)\n  \\kappa$.\n  Such a set includes $Y_\\infty$. So one exists exactly when $\\rho +\n  Y_\\infty \\subseteq S_\\foc(E_0)$ for some number $\\rho$, and then\n  $Y_\\infty$ is one.\n\\item This holds when $\\theta_1$ and the numbers of $S_\\foc(E_0)$ are\n  integer multiples of one number $\\varepsilon > 0$, and in the\n  arithmetic case.\n\\item It fails, for every choice of $\\theta_1$, at the focus\n  $\\foc_{\\sqrt 2}$ that accepts exactly $[\\nil]$ and the scalars $\\lambda\n  \\emptyconf$ for the positive numbers $\\lambda = a + b \\sqrt 2$ with\n  integers $a, b \\ge 0$. This focus accepts only scalars with finite\n  weights, isolates $\\emptyconf$ and adds along $\\emptyconf$ with the gain\n  $1$ from the level $1$, so case~(2) applies to it, with the budget.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-196",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.66",
+   "title": "Shapes",
+   "label": "proofs:lem:shape",
+   "file": "sections/s5-proofs.tex",
+   "line": 3361,
+   "end_line": 3377,
+   "section": "5.5",
+   "section_title": "Every formula in the third class",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4644,
+     "end_line": 4944
     }
    ],
    "cites": [
@@ -5301,12 +5331,12 @@
    "id": "LOG-194",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.66",
+   "number": "5.67",
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3379,
-   "end_line": 3402,
+   "line": 3411,
+   "end_line": 3434,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5315,8 +5345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4883,
-     "end_line": 4926
+     "line": 4946,
+     "end_line": 4989
     }
    ],
    "cites": [
@@ -5345,12 +5375,12 @@
    "id": "LOG-195",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.67",
+   "number": "5.68",
    "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3414,
-   "end_line": 3445,
+   "line": 3446,
+   "end_line": 3477,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5359,8 +5389,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4928,
-     "end_line": 5012
+     "line": 4991,
+     "end_line": 5075
     }
    ],
    "cites": [
@@ -5382,12 +5412,12 @@
    "id": "LOG-198",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.68",
+   "number": "5.69",
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 3471,
-   "end_line": 3491,
+   "line": 3503,
+   "end_line": 3523,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5396,8 +5426,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5014,
-     "end_line": 5046
+     "line": 5077,
+     "end_line": 5109
     }
    ],
    "cites": [
@@ -5414,12 +5444,12 @@
    "id": "LOG-243",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.69",
+   "number": "5.70",
    "title": "Shapes at $\\foc_{[1, \\infty)}$",
    "label": "proofs:lem:half-line-shape",
    "file": "sections/s5-proofs.tex",
-   "line": 3528,
-   "end_line": 3537,
+   "line": 3560,
+   "end_line": 3569,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5428,8 +5458,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5071,
-     "end_line": 5144
+     "line": 5134,
+     "end_line": 5207
     }
    ],
    "cites": [
@@ -5453,12 +5483,12 @@
    "id": "LOG-244",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.70",
+   "number": "5.71",
    "title": "Proof nets at $\\foc_{[1, \\infty)}$",
    "label": "proofs:thm:half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 3556,
-   "end_line": 3563,
+   "line": 3588,
+   "end_line": 3595,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5467,8 +5497,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5146,
-     "end_line": 5213
+     "line": 5209,
+     "end_line": 5276
     }
    ],
    "cites": [
@@ -5491,12 +5521,12 @@
    "id": "LOG-245",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.71",
+   "number": "5.72",
    "title": "Walk bound",
    "label": "proofs:lem:walk-bound",
    "file": "sections/s5-proofs.tex",
-   "line": 3597,
-   "end_line": 3607,
+   "line": 3629,
+   "end_line": 3639,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5505,8 +5535,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5215,
-     "end_line": 5252
+     "line": 5278,
+     "end_line": 5315
     }
    ],
    "cites": [
@@ -5526,12 +5556,12 @@
    "id": "LOG-246",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.72",
+   "number": "5.73",
    "title": "The shape is not enough",
    "label": "proofs:rem:walk-witness",
    "file": "sections/s5-proofs.tex",
-   "line": 3619,
-   "end_line": 3631,
+   "line": 3651,
+   "end_line": 3663,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5540,8 +5570,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5254,
-     "end_line": 5300
+     "line": 5317,
+     "end_line": 5363
     }
    ],
    "cites": [
@@ -5561,12 +5591,12 @@
    "id": "LOG-247",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.73",
+   "number": "5.74",
    "title": "Linkable leaves",
    "label": "proofs:thm:linkable",
    "file": "sections/s5-proofs.tex",
-   "line": 3646,
-   "end_line": 3656,
+   "line": 3678,
+   "end_line": 3688,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5575,8 +5605,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5310,
-     "end_line": 5341
+     "line": 5373,
+     "end_line": 5404
     }
    ],
    "cites": [
@@ -5597,12 +5627,12 @@
    "id": "LOG-248",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.74",
+   "number": "5.75",
    "title": "Budgets",
    "label": "proofs:lem:budgets",
    "file": "sections/s5-proofs.tex",
-   "line": 3678,
-   "end_line": 3690,
+   "line": 3710,
+   "end_line": 3722,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5611,8 +5641,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5343,
-     "end_line": 5374
+     "line": 5406,
+     "end_line": 5437
     }
    ],
    "cites": [
@@ -5632,12 +5662,12 @@
    "id": "LOG-249",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.75",
+   "number": "5.76",
    "title": "True sets of leaves",
    "label": "proofs:cor:true-sets",
    "file": "sections/s5-proofs.tex",
-   "line": 3693,
-   "end_line": 3699,
+   "line": 3725,
+   "end_line": 3731,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5646,8 +5676,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5376,
-     "end_line": 5390
+     "line": 5439,
+     "end_line": 5453
     }
    ],
    "cites": [
@@ -5668,12 +5698,12 @@
    "id": "LOG-250",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.76",
+   "number": "5.77",
    "title": "Kill tests",
    "label": "proofs:lem:kill",
    "file": "sections/s5-proofs.tex",
-   "line": 3717,
-   "end_line": 3731,
+   "line": 3749,
+   "end_line": 3763,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5682,8 +5712,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5392,
-     "end_line": 5439
+     "line": 5455,
+     "end_line": 5502
     }
    ],
    "cites": [
@@ -5702,12 +5732,12 @@
    "id": "LOG-251",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.77",
+   "number": "5.78",
    "title": "$D^* \\tm D$ again",
    "label": "proofs:rem:d-half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 3740,
-   "end_line": 3755,
+   "line": 3772,
+   "end_line": 3787,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5731,12 +5761,12 @@
    "id": "LOG-070",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.78",
+   "number": "5.79",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 3822,
-   "end_line": 3832,
+   "line": 3854,
+   "end_line": 3864,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5745,8 +5775,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5443,
-     "end_line": 5485
+     "line": 5506,
+     "end_line": 5548
     }
    ],
    "cites": [
@@ -5768,12 +5798,12 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.79",
+   "number": "5.80",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 3867,
-   "end_line": 3881,
+   "line": 3899,
+   "end_line": 3913,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5782,8 +5812,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5487,
-     "end_line": 5508
+     "line": 5550,
+     "end_line": 5571
     }
    ],
    "cites": [
@@ -5803,12 +5833,12 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.80",
+   "number": "5.81",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3902,
-   "end_line": 3909,
+   "line": 3934,
+   "end_line": 3941,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5817,8 +5847,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5510,
-     "end_line": 5528
+     "line": 5573,
+     "end_line": 5591
     }
    ],
    "cites": [
@@ -5840,12 +5870,12 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.81",
+   "number": "5.82",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3917,
-   "end_line": 3924,
+   "line": 3949,
+   "end_line": 3956,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5854,8 +5884,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5530,
-     "end_line": 5582
+     "line": 5593,
+     "end_line": 5645
     }
    ],
    "cites": [
@@ -5876,12 +5906,12 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.82",
+   "number": "5.83",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 4011,
-   "end_line": 4023,
+   "line": 4043,
+   "end_line": 4055,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5890,8 +5920,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5722,
-     "end_line": 5744
+     "line": 5785,
+     "end_line": 5807
     }
    ],
    "cites": [
