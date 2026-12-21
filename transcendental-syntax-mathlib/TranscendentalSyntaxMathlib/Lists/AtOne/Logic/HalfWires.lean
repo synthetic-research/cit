@@ -29,13 +29,17 @@ module `WireSums`.
   argument is `(n, (n, n))` (numerals over `n`), as the spare clause needs no marks that tell the
   atoms apart.
 
-The uniform version asks for three interpretations in the class: the free interpretation for
-steps (b) to (d), `A_#^d` for steps (e) and (f), as in `wires_uniform`, and `A_#^d` with the
-spare clause for step (g). The corollary "Two interpretations" (label `proofs:cor:rec-count`)
-uses two, `A_y` and `A_#^{d_m}` with the spare clause; to match it, the lemmas of steps (e) and
-(f), stated for the points of `A_#^d`, would have to take the points of `A_#^d` with the spare
-clause, whose leaf parts without spare clauses are those of `A_#^d` (`leafPart_spare`,
-`spareAux_empty`). This is not done here. The tight interpretations contain all three.
+The uniform version asks for the free interpretation for steps (b) to (d), a count point
+(`CountPoint`) for steps (e) and (f), as in `wires_uniform`, and `A_#^d` with the spare clause
+for step (g). The points of `A_#^d` are count points (`countPoint_of_points`), and so are those of
+`A_#^d` with the spare clause (`countPoint_spare`), whose leaf parts without spare clauses are
+those of `A_#^d` (`leafPart_spare`, `spareAux_empty`), although neither set of points contains the
+other (by hand): at a leaf with the sign `-`, `[a^-(y)]` is a point of `A_#^d`, as it passes every
+`q_k^d M + rec(M)`, but it meets `q_1^d + [a^+(b)]` in `2 δ_∅`; at a leaf with the sign `+`,
+`q_1^d + [a^+(b)]` is a point of `A_#^d` with the spare clause but fails the test `[a^-(y)]` of
+`A_#^d`. So two interpretations suffice, `A_y` and `A_#^{d_m}` with the spare clause, as in the
+corollary "Two interpretations" (label `proofs:cor:rec-count`; `isProofNet_twoInterpretations`,
+module `UniformNets`). The tight interpretations contain all three.
 
 Core declarations used: `Literal`, `Item.literal` (from `Interactions.Literals`); `Sign` (from
 `Interactions.Sign`); `Term` (from `Terms.Term`); `Term.vars` (from `Interactions.Renaming`).
@@ -45,9 +49,9 @@ Package declarations used: `spareInterpretation`, `spareInterpretation_mem`, `sp
 `SpareClauses`); `IsWire`, `IsHalfWire`, `numeral`, `vars_numeral`, `numeral_injective`,
 `wires_uniform`, `wires_tight` (from `Wires`); `partWeight` (from `Choices`);
 `Configuration.leafSet` (from `LeafPartition`); `Configuration.head_mem_heads`, `Switching.leftmost`
-(from `LeafLinks`); `countKind` (from `NegativeLeaves`); `shapeInterpretation` (from
-`UniformRecords`); `recordShifts`, `kindMain`, `kindAux` (from `RecordedBlockTests`); `markShape`
-(from `LeafFacts`); `Interpretation`, `uniformPoints`, `tightInterpretations` (from
+(from `LeafLinks`); `countKind`, `CountPoint` (from `NegativeLeaves`); `shapeInterpretation`
+(from `UniformRecords`); `recordShifts`, `kindMain`, `kindAux` (from `RecordedBlockTests`);
+`markShape` (from `LeafFacts`); `Interpretation`, `uniformPoints`, `tightInterpretations` (from
 `Interpretations`); `blockTests`, `Formula.points`, `Formula.liesOn_of_mem_points`,
 `Formula.points_eq_polarOn` (from `BlockTests`); `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching.blocks` (from `Switchings`); `RecAccepts` (from `AtomTests`);
@@ -142,25 +146,24 @@ theorem not_isHalfWire_tight {atom : Sym → Atom} (hn : n ≠ m) (s : Sym → S
 
 /-- **Step (g), first part, for uniform points** (the theorem "Tight types at F_rec" (LOG-154),
 being placed in Paper III (Logic) Section 5.6): for a uniform point `u` of `F` for a class of
-interpretations that contains the free interpretation, `A_#^d` and `A_#^d` with the spare
-clause, with marks `d` that tell the atoms of the leaves apart, every clause of `u` with
-literals is a wire of one atom, times record-free plain terms, and the clauses with its set of
-leaves weigh `ω_J = 1`. -/
+interpretations that contains the free interpretation and `A_#^d` with the spare clause, when
+`u` is a count point, as it is when the class contains `A_#^d` with or without the spare clause
+(`countPoint_of_points`, `countPoint_spare`), with marks `d` that tell the atoms of the
+leaves apart, every clause of `u` with literals is a wire of one atom, times record-free plain
+terms, and the clauses with its set of leaves weigh `ω_J = 1`. -/
 theorem isWire_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → Atom} (y : ℕ)
     (hfree : shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}) ∈ Cl)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
     (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)
-    (hcount : shapeInterpretation m o (fun _ => .pos)
-      (fun α => Set.range (markShape (d α) (.symbol n))) ∈ Cl)
     {b : Term Sym} (hb : b.vars = [] ∧ b ≠ .symbol n ∧ ∀ α, b ≠ d α)
     (hspare : spareInterpretation m o (fun α => Set.range (markShape (d α) (.symbol n))) b ∈ Cl)
     (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
-    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) :
+    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) (hcount : CountPoint m n s d atom F u) :
     ∀ E, u E ≠ 0 → E.leafSet.Nonempty →
       IsWire s atom E ∧
         (∀ t, Item.term t ∈ Configuration.out E → AtOne.Term.Within (· ≠ m) t) ∧
         partWeight u E.leafSet = 1 := fun E hE hne =>
-  have h := wires_uniform y hfree hd hdinj hcount hn s hF hu E hE hne
+  have h := wires_uniform y hfree hd hdinj hn s hF hu hcount E hE hne
   ⟨h.1.resolve_right (not_isHalfWire_uniform hd hb hspare hn s hF hu E hE), h.2⟩
 
 /-- **Step (g), first part, for the tight interpretations** (the theorem "Tight types at F_rec"

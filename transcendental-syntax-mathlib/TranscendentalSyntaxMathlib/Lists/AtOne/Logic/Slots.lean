@@ -63,8 +63,8 @@ the sign `+` to the slot whose instance is linked to the leaf part `μ^i` at tha
   `SlotHypotheses.exists_injective_slotData`, `SlotHypotheses.one_le_tsum_slotWeight`,
   `one_le_tsum_slotWeight_countPoint`): the classes with a main clause embed into the data, with
   their weights, so the total weight `1` of these classes (step (a)) is at most the sum over the
-  maps `hit` of the products of the slot weights. At the record focus this holds for every point
-  `u` of the type of `F` in `A_#^d` with steps (b) and (e), any counts and any switching.
+  maps `hit` of the products of the slot weights. At the record focus this holds for every count
+  point `u` of `F` (`CountPoint`) with steps (b) and (e), any counts and any switching.
 
 Core declarations used: `Interaction.isomorphic_of_roles`, `Interaction.RoleAssignment` (from
 `Execution.Roles`, new); `Interaction.literals_of_linked`, `Interaction.subst_rename_eq_of_linked`,
@@ -73,10 +73,10 @@ Core declarations used: `Interaction.isomorphic_of_roles`, `Interaction.RoleAssi
 `Interaction.inst_lt_of_literal_eq_some`, `Interaction.literal_eq_some`,
 `Interaction.item_eq_some`, `Execution.rep_accepted`, `Execution.mk_out`, `Occurrence.eq_mk`,
 `Sign.ne_iff_eq_flip`, `Sign.flip_ne`, `Sign.flip_flip`, `Term.rename`, `Term.subst_rename`.
-Package declarations used: `countKind`, `countKind_of_pos`, `countKind_of_neg`, `countKind_facts`,
-`points_countKind`, `heads_kindMain_subset`, `literalCount_mainBlock`, `pointAndAux_ne_zero`,
-`Configuration.out_mk_ground` (from `NegativeLeaves`); `recordsCount_blockTests`, `pointAndAux`,
-`mainClause`, `shapeInterpretation` (from `UniformRecords`); `CountIndex`, `countProgramme`,
+Package declarations used: `countKind`, `countKind_of_pos`, `countKind_of_neg`, `CountPoint`,
+`heads_kindMain_subset`, `literalCount_mainBlock`, `pointAndAux_ne_zero`,
+`Configuration.out_mk_ground` (from `NegativeLeaves`); `pointAndAux`,
+`mainClause` (from `UniformRecords`); `recordsCount`, `CountIndex`, `countProgramme`,
 `countLabel` (from `RecordsCount`); `labelCount`, `Series.single_apply_self`,
 `Series.single_apply_of_ne` (from `LabelledClasses`); `countProgramme_clause`, `literalCount`,
 `Configuration.literalCount_mk`, `Configuration.literalCount_eq_countAt_out`,
@@ -86,10 +86,9 @@ Package declarations used: `countKind`, `countKind_of_pos`, `countKind_of_neg`, 
 `tsum_pi_prod`, `exists_literal_of_mem_leafSet`, `exists_literal_of_label_none` (from
 `Choices`); `Configuration.ArgumentAt.prod`, `Configuration.argumentAt_mk`,
 `Configuration.argumentAt_of_literalCount_eq_zero`, `literalCount_kindMain_of_ne` (from
-`LeafArguments`); `LeafKind`, `kindMain`, `kindAux` (from `RecordedBlockTests`); `markShape`
-(from `LeafFacts`); `Configuration.leafSet`, `eq_literal_of_rename` (from `LeafPartition`);
-`signedOn`, `Configuration.heads_prod_subset` (from `InterfacePolars`); `leafGenerators` (from
-`Interpretations`); `RecAccepts` (from `AtomTests`); `Formula.points` (from `BlockTests`);
+`LeafArguments`); `LeafKind`, `kindMain`, `kindAux` (from `RecordedBlockTests`);
+`Configuration.leafSet`, `eq_literal_of_rename` (from `LeafPartition`);
+`signedOn`, `Configuration.heads_prod_subset` (from `InterfacePolars`);
 `Switching.nonempty_blocks` (from `UniformChoices`); `Series.single_apply_ne_zero_iff` (from
 `AtOne.Identity`); `Series.LiesOn`, `Programme.classWeight` (from `AtOne.Series`);
 `interactionWeight`, `groupoidWeight` (from `Weights`); `InstanceIso.autCard_eq_one_of_isTree`
@@ -1783,17 +1782,14 @@ section RecordFocus
 
 variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 
-/-- **Step (f), the classification, at the record focus**: for a point `u` of the type of `F` in
-the interpretation `A_#^d`, with the marks `d`, terms without variables different from
+/-- **Step (f), the classification, at the record focus**: for a count point `u` of `F`
+(`CountPoint`), with the marks `d`, terms without variables different from
 `c_0 = n`, whose clauses have one literal at each of their leaves (step (b)) and, when they have
 leaves, exactly one leaf with the sign `-` (step (e)), and for any counts `k` of the shapes at
 the leaves with the sign `-` and any switching `w`: `1 ≤ Σ_hit ∏_r W(hit⁻¹(r); e_r)`. -/
 theorem one_le_tsum_slotWeight_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
-    (k : Sym → ℕ) {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    (k : Sym → ℕ) {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hneg : ∀ E, u E ≠ 0 → E.leafSet.Nonempty → ∃ a ∈ E.leafSet, s a = .neg ∧
@@ -1801,9 +1797,8 @@ theorem one_le_tsum_slotWeight_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF 
     (w : Switching F) :
     1 ≤ ∑' hit : PosLeaf s F.leaves → Slot s (countKind s d atom n k) w.blocks,
       ∏ r, slotWeight u (fun a => d (atom a)) n hit r := by
-  obtain ⟨hκ, -, -⟩ := countKind_facts (F := F) (atom := atom) s hd k
-  have hpts := points_countKind (o := o) s hd k hu
-  obtain ⟨K₀, -, -, hmain, -, hsum, -⟩ := recordsCount_blockTests hn s w hF hκ hpts
+  have := Switching.nonempty_blocks w
+  obtain ⟨K₀, -, -, hmain, -, hsum, -⟩ := recordsCount hn _ _ _ (hu k w)
   have hS : SlotHypotheses s (countKind s d atom n k) (fun a => d (atom a)) n u w
       (pointAndAux u (kindAux s (countKind s d atom n k)) w.blocks)
       (fun j : w.blocks => mainClause (kindMain s (countKind s d atom n k)) j.1) :=

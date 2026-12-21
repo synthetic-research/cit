@@ -40,6 +40,12 @@ The leaves `α` are those with the sign `+` (`s a = .pos`) and the leaves `α*` 
   `count`); at a leaf with the sign `-`, the shape `q_{k+1}^d = [a^+(d), a^+(n), …]` (the kind
   `polarCount`), with `k` chosen at each leaf. The marks `d α` are terms without variables
   different from `n`.
+* **Count points** (`CountPoint`, `countPoint_of_points`): steps (e) and (f), and the second
+  part of step (g), use a point of `A_#^d` only to pass the recorded block tests of these leaf
+  parts, for all counts and at every switching (`PassesBlockTests`); a series that does is a
+  count point. The points of `A_#^d` are count points, and so are the points of `A_#^d` with the
+  spare clause (`countPoint_spare`, module `SpareClauses`), as the corollary "Two
+  interpretations" (label `proofs:cor:rec-count`) needs.
 * **The clauses of `u` with the auxiliary clauses** (`pointAndAux_ne_zero`,
   `pointAndAux_ne_zero_of_point`, `pointAndAux_ne_zero_of_aux`): a clause with a weight is a
   clause of `u` or an auxiliary clause, and both have weights; a literal at a leaf with the sign
@@ -54,10 +60,12 @@ The leaves `α` are those with the sign `+` (`s a = .pos`) and the leaves `α*` 
   two different instances of clauses of `u` with the leaves of `E`; their literals at `j'` are
   both linked to the one literal of the main clauses at `j'` (`Linked.eq_of_linked`).
 * **Step (e) for uniform points** (`negativeLeaf_uniform`, `negativeLeaf_tight`): steps (b), (c)
-  and (d) from the free interpretation, then both parts with the marks `d α = (n, n)`.
+  and (d) from the free interpretation, then both parts for a count point; with the tight
+  interpretations, the marks `d α = (n, n)`.
 
 Package declarations used: `countAt_signedShape`, `literalCount_kindMain_of_ne`,
-`leafArguments_freePoint` (from `LeafArguments`); `choices_freePoint` (from `UniformChoices`);
+`leafArguments_freePoint` (from `LeafArguments`); `choices_freePoint`,
+`Switching.nonempty_blocks` (from `UniformChoices`);
 `leafPartition_freePoint`, `countProgramme_clause_inl`, `Configuration.leafSet` (from
 `LeafPartition`); `countAt`, `literalAt`, `literalAt_eq_true`, `exists_getElem?_of_countAt_pos`,
 `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`, `Configuration.literalCount_mk`,
@@ -65,17 +73,18 @@ Package declarations used: `countAt_signedShape`, `literalCount_kindMain_of_ne`,
 `Configuration.head_mem_heads`, `exists_index_of_labelCount_pos`, `eq_of_labelCount_le_one`,
 `countProgramme_clause`, `indexConfiguration`, `indexConfiguration_of_none`,
 `indexConfiguration_of_some`, `literal_of_label_some`, `Switching.exists_mem_blocks`,
-`Switching.leftmost` (from `LeafLinks`); `recordsCount_blockTests`, `exists_accepted_mainClause`,
+`Switching.leftmost` (from `LeafLinks`); `PassesBlockTests`, `recAccepts_blockTests`,
+`exists_accepted_of_recAccepts`,
 `points_shapeInterpretation`, `shapeInterpretation`, `shapeInterpretation_mem`, `pointAndAux`,
 `mainClause`, `LeafKind.shapes`, `LeafKind.IsGenerated` (from `UniformRecords`); `kindMain`,
 `kindAux`, `kindGenerators`, `LeafKind`, `LeafKind.Valid` (from `RecordedBlockTests`);
-`countLabel`, `countProgramme`, `CountIndex` (from `RecordsCount`); `labelCount`,
+`recordsCount`, `countLabel`, `countProgramme`, `CountIndex` (from `RecordsCount`); `labelCount`,
 `Series.single_apply_self`, `Series.single_apply_of_ne` (from `LabelledClasses`); `markShape`
 (from `LeafFacts`); `signedShape` (from `ShapeTests`); `Switching.wellFormed`,
 `Switching.WellFormed` (from `Switchings`); `Configuration.heads_prod_subset`, `signedOn`,
 `flipSigns` (from `InterfacePolars`); `leafGenerators`, `uniformPoints`, `tightInterpretations`
-(from `Interpretations`); `RecAccepts` (from `AtomTests`); `within_of_principal`,
-`AtOne.Term.Within`, `AtOne.Term.Within.subst` (from `Prog.Symbols`);
+(from `Interpretations`); `RecAccepts` (from `AtomTests`); `Formula.points` (from `BlockTests`);
+`within_of_principal`, `AtOne.Term.Within`, `AtOne.Term.Within.subst` (from `Prog.Symbols`);
 `Configuration.recordFree_mk` (from `Records`); `mem_heads_mk_literal` (from `Identity`);
 `Configuration.heads_mk`, `Configuration.out`, `Configuration.mk_out`, `Configuration.mk_eq_mk`,
 `Series.LiesOn`, `Series.single`. Core declarations used: `Interaction.capped`,
@@ -260,6 +269,28 @@ theorem points_countKind {m o : Sym} {F : Formula Sym} (s : Sym → Sign)
     (κ := countKind s d atom n k) (F := F) hshape hgen]
   exact hu
 
+/-- **A count point** of `F`: a series that passes the recorded block tests of the leaf parts of
+`A_#^d` (`countKind`) for all counts `k` (`PassesBlockTests`), at every switching and for all
+the shifts `∅` and `[nil]` at the blocks. Steps (e) and (f), and the second part of step (g),
+use only this of a point of `A_#^d`. The points of `A_#^d` are count points
+(`countPoint_of_points`), and so are the points of `A_#^d` with the spare clause
+(`countPoint_spare`, module `SpareClauses`), which need not be points of `A_#^d`. -/
+def CountPoint (m n : Sym) (s : Sym → Sign) (d : Atom → Term Sym) (atom : Sym → Atom)
+    (F : Formula Sym) (u : Series Sym) : Prop :=
+  ∀ k : Sym → ℕ, PassesBlockTests m n s (countKind s d atom n k) F u
+
+/-- **The points of `A_#^d` are count points**: part (1) of the lemma "Recorded block tests"
+(LOG-153), being placed in Paper III (Logic) Section 5.6, for the leaf parts of `A_#^d`, with any
+counts (`recAccepts_blockTests`, `points_countKind`). -/
+theorem countPoint_of_points {m o : Sym} {F : Formula Sym} (hn : n ≠ m) (s : Sym → Sign)
+    (hF : F.DistinctLeaves) (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {u : Series Sym}
+    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
+      (shapeInterpretation m o (fun _ => .pos)
+        fun α => Set.range (markShape (d α) (.symbol n))))) :
+    CountPoint m n s d atom F u := fun k w =>
+  recAccepts_blockTests hn s w hF (countKind_facts (F := F) (atom := atom) s hd k).1
+    (points_countKind s hd k hu)
+
 end CountKind
 
 /-! ## The leaf parts and the main clauses -/
@@ -345,14 +376,11 @@ theorem pointClause_of_neg {s : Sym → Sign} {d : Atom → Term Sym} {k : Sym �
     cases hneg
 
 /-- **Every clause of `u` with literals has a leaf with the sign `-`** (step (e), first part):
-for a point `u` of the type of `F` in the interpretation `A_#^d`, with the arguments of its clauses
-at the leaves with the sign `+` different variables (step (d)) and its plain terms record-free
-(step (c)). -/
-theorem exists_negativeLeaf_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
-    {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+for a count point `u` of `F` (`CountPoint`), such as a point of `F` in the interpretation
+`A_#^d`, with the arguments of its clauses at the leaves with the sign `+` different variables
+(step (d)) and its plain terms record-free (step (c)). -/
+theorem exists_negativeLeaf_countPoint (hn : n ≠ m) (s : Sym → Sign) {d : Atom → Term Sym}
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hplain : ∀ E, u E ≠ 0 → E.leafSet.Nonempty → ∀ t, Item.term t ∈ Configuration.out E →
       AtOne.Term.Within (· ≠ m) t)
@@ -369,10 +397,8 @@ theorem exists_negativeLeaf_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F
     cases h : s a with
     | pos => rfl
     | neg => exact absurd h (hall a ha)
-  obtain ⟨hκ, -, -⟩ := countKind_facts (F := F) (atom := atom) s hd (fun _ => 0)
-  have hpts := points_countKind (o := o) s hd (fun _ => 0) hu
-  obtain ⟨-, -, -, -, h2, -⟩ :=
-    recordsCount_blockTests hn s (Switching.leftmost F) hF hκ hpts
+  have := Switching.nonempty_blocks (Switching.leftmost F)
+  obtain ⟨-, -, -, -, h2, -⟩ := recordsCount hn _ _ _ (hu (fun _ => 0) (Switching.leftmost F))
   set w := Switching.leftmost F
   set ρ := pointAndAux u (kindAux s (countKind s d atom n fun _ => 0)) w.blocks with hρ
   set τ := fun j : w.blocks => mainClause (kindMain s (countKind s d atom n fun _ => 0)) j.1
@@ -481,13 +507,10 @@ theorem exists_negativeLeaf_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F
     exact hn
 
 /-- **A clause of `u` has at most one leaf with the sign `-`** (step (e), second part): for a
-point `u` of the type of `F` in the interpretation `A_#^d`, with one literal at each leaf of a
-clause and sets of leaves equal or disjoint (step (b)). -/
+count point `u` of `F` (`CountPoint`), such as a point of `F` in the interpretation `A_#^d`, with
+one literal at each leaf of a clause and sets of leaves equal or disjoint (step (b)). -/
 theorem negativeLeaf_unique_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
-    {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {d : Atom → Term Sym} {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hb₁ : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hb₂ : ∀ E E', u E ≠ 0 → u E' ≠ 0 → E.leafSet = E'.leafSet ∨ Disjoint E.leafSet E'.leafSet)
@@ -497,8 +520,6 @@ theorem negativeLeaf_unique_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F
   by_contra hjj
   -- `q_2` at `j`, `q_1` at the other leaves with the sign `-`
   set k : Sym → ℕ := fun a => if a = j then 1 else 0 with hk
-  obtain ⟨hκ, -, -⟩ := countKind_facts (F := F) (atom := atom) s hd k
-  have hpts := points_countKind (o := o) s hd k hu
   set w := Switching.leftmost F with hw
   have hwf := w.wellFormed hF
   set κ := countKind s d atom n k with hκdef
@@ -506,7 +527,8 @@ theorem negativeLeaf_unique_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F
   set M : w.blocks → Configuration Sym := fun b => ∏ i ∈ b.1, kindMain s κ i with hM
   set τ := fun b : w.blocks => mainClause (kindMain s κ) b.1 with hτdef
   set P := (countProgramme ρ τ).clause with hP
-  obtain ⟨-, -, -, Γ, hΓ, -, hΓ1, -⟩ := exists_accepted_mainClause hn s w hF hκ hpts
+  have := Switching.nonempty_blocks w
+  obtain ⟨-, -, -, Γ, hΓ, -, hΓ1, -⟩ := exists_accepted_of_recAccepts hn ρ τ _ (hu k w)
   have hτ : ∀ b, τ b = Series.single (M b) 1 := fun _ => rfl
   have hC : ∀ b, (M b).heads ⊆ signedOn (flipSigns s) ↑F.leaves := heads_mainBlock w hF
   have hleaf : ∀ E', u E' ≠ 0 → ∀ a ∈ E'.leafSet, a ∈ F.leaves := by
@@ -661,25 +683,23 @@ theorem negativeLeaf_unique_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F
 
 /-- **Step (e) for uniform points** (the theorem "Tight types at F_rec" (LOG-154), being placed in
 Paper III (Logic) Section 5.6, step (e) of its proof): for a uniform point `u` of `F` for a class
-of interpretations that contains the free interpretation and `A_#^d`, every clause of `u` with
-literals has exactly one leaf with the sign `-`. -/
+of interpretations that contains the free interpretation, when `u` is a count point, as it is
+when the class contains `A_#^d` (`countPoint_of_points`) or `A_#^d` with the spare clause
+(`countPoint_spare`, module `SpareClauses`), every clause of `u` with literals has exactly one
+leaf with the sign `-`. -/
 theorem negativeLeaf_uniform {Cl : Set (Interpretation Atom Sym)} (y : ℕ)
     (hfree : shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}) ∈ Cl)
-    {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
-    (hcount : shapeInterpretation m o (fun _ => .pos)
-      (fun α => Set.range (markShape (d α) (.symbol n))) ∈ Cl)
-    (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
-    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) :
+    {d : Atom → Term Sym} (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
+    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) (hcount : CountPoint m n s d atom F u) :
     ∀ E, u E ≠ 0 → E.leafSet.Nonempty →
       ∃ a ∈ E.leafSet, s a = .neg ∧ ∀ b ∈ E.leafSet, s b = .neg → b = a := by
   intro E hE hne
   have hfreePts := hu.2 _ hfree
-  have hcountPts := hu.2 _ hcount
   obtain ⟨hb₁, -, hb₂, -⟩ := leafPartition_freePoint y hn s hF hfreePts
-  obtain ⟨a, ha, hsa⟩ := exists_negativeLeaf_countPoint hn s hF hd hcountPts hu.1
+  obtain ⟨a, ha, hsa⟩ := exists_negativeLeaf_countPoint hn s hcount hu.1
     (choices_freePoint y hn s hF hfreePts).2 (leafArguments_freePoint y hn s hF hfreePts) hE hne
   exact ⟨a, ha, hsa, fun b hb hsb =>
-    negativeLeaf_unique_countPoint hn s hF hd hcountPts hu.1 hb₁ hb₂ hE hb ha hsb hsa⟩
+    negativeLeaf_unique_countPoint hn s hF hcount hu.1 hb₁ hb₂ hE hb ha hsb hsa⟩
 
 /-- **Step (e) for the uniform points of the theorem "Tight types at F_rec"** (LOG-154), being
 placed in Paper III (Logic) Section 5.6, with the tight interpretations: the marks
@@ -688,9 +708,9 @@ theorem negativeLeaf_tight (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLea
     {u : Series Sym} (hu : u ∈ uniformPoints (RecAccepts m) o atom s (tightInterpretations o) F) :
     ∀ E, u E ≠ 0 → E.leafSet.Nonempty →
       ∃ a ∈ E.leafSet, s a = .neg ∧ ∀ b ∈ E.leafSet, s b = .neg → b = a :=
-  negativeLeaf_uniform 0 (shapeInterpretation_mem m o _ _)
-    (d := fun _ => .pair (.symbol n) (.symbol n)) (fun _ => ⟨rfl, fun h => by cases h⟩)
-    (shapeInterpretation_mem m o _ _) hn s hF hu
+  negativeLeaf_uniform 0 (shapeInterpretation_mem m o _ _) hn s hF hu
+    (countPoint_of_points (d := fun _ => .pair (.symbol n) (.symbol n)) hn s hF
+      (fun _ => ⟨rfl, fun h => by cases h⟩) (hu.2 _ (shapeInterpretation_mem m o _ _)))
 
 end RecordFocus
 

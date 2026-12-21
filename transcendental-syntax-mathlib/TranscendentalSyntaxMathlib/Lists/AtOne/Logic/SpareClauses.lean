@@ -54,6 +54,10 @@ the conclusion.
   `proofs:lem:rec-blocks`), for `A_#^d` with the spare clause, with the spare clause as `aux^j`
   at leaves `j` with the sign `-`; with the spare clause at one leaf `j`, `θ' = θ + [a_j^+(b)]`,
   as `j` lies in one block.
+* **Count points** (`countPoint_spare`): with the spare clause at no leaf (`spareAux_empty`),
+  these are the recorded block tests of `A_#^d`, so a point of `A_#^d` with the spare clause is a
+  count point (`CountPoint`, module `NegativeLeaves`), as steps (e) and (f) need, although it need
+  not be a point of `A_#^d`.
 * **The class of a clause with one literal and the spare clause** (`exists_execution_add_spare`):
   if `σ` has a clause `E` whose only literal is `j^τ(y)`, once, then
   `(σ + [j^{τ.flip}(t)])_R = σ_R + c` with `c ≠ 0`, as the clause `E` capped by the new clause
@@ -97,14 +101,15 @@ Core declarations used: `Interaction.capped_accepted`, `Interaction.exists_linke
 `Series.liesOn_zero` (from `InterfacePolars`); `Interpretation`, `tightInterpretations`,
 `leafGenerators`, `sideGenerators`, `posSigns`, `negSigns`, `polarOn_relabel`, `polarOn_congr`,
 `swap_image_singleton`, `Series.relabel_add`, `Series.relabel_single` (from `Interpretations`);
-`relabel_shapeGenerators` (from `UniformRecords`); `recordShifts`, `recordShifts_isShift`,
+`relabel_shapeGenerators`, `passesBlockTests_of_tests` (from `UniformRecords`); `recordShifts`,
+`recordShifts_isShift`,
 `recordShifts_record`, `shapeGenerators`, `heads_signedShape_subset`, `singleton_subset_signedOn`,
 `heads_literal_subset`, `liesOn_shapeGenerators`, `LeafKind`, `kindMain`, `kindAux` (from
 `RecordedBlockTests`); `markShape`, `leaf_generator_mark`, `leaf_polar_shape` (from `LeafFacts`);
 `signedShape` (from `ShapeTests`); `countAt`, `eq_of_countAt_le_one`, `Configuration.literalCount`,
 `Configuration.literalCount_eq_countAt_out`, `Switching.exists_mem_blocks` (from `LeafLinks`);
 `eq_literal_of_rename` (from `LeafPartition`); `countKind`, `countKind_of_pos`, `countKind_of_neg`,
-`kindAux_countKind_of_pos` (from `NegativeLeaves`).
+`kindAux_countKind_of_pos`, `CountPoint` (from `NegativeLeaves`).
 -/
 
 namespace Contraction.AtOne
@@ -669,6 +674,22 @@ theorem spareBlockTests_mem_tests {m n : Sym} (hn : n ≠ m) (s : Sym → Sign)
       F.tests (RecAccepts m) s
         (spareLeafGenerators m s (fun a => Set.range (markShape (d (atom a)) (.symbol n))) b) :=
   blockTests_mem_tests w hF (fun a _ => leafPart_spare hn s hd hb atom k hS a) hM
+
+/-- **The points of `A_#^d` with the spare clause are count points** (`CountPoint`): without
+spare clauses (`S = ∅`, `spareAux_empty`), the recorded block tests of the leaf parts of `A_#^d`
+are tests of `F` in `A_#^d` with the spare clause (`spareBlockTests_mem_tests`), for all counts,
+so its points pass them (`passesBlockTests_of_tests`). -/
+theorem countPoint_spare {m n : Sym} (hn : n ≠ m) (s : Sym → Sign) {d : Atom → Term Sym}
+    (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {b : Term Sym}
+    (hb : b.vars = [] ∧ b ≠ .symbol n ∧ ∀ α, b ≠ d α) (atom : Sym → Atom) {F : Formula Sym}
+    (hF : F.DistinctLeaves) {u : Series Sym}
+    (hu : u ∈ F.points (RecAccepts m) s
+      (spareLeafGenerators m s (fun a => Set.range (markShape (d (atom a)) (.symbol n))) b)) :
+    CountPoint m n s d atom F u := fun k =>
+  passesBlockTests_of_tests hn s (fun w _ hM => by
+    have h := spareBlockTests_mem_tests hn s hd hb atom k (S := ∅)
+      (fun a h => absurd h (Finset.notMem_empty a)) w hF hM
+    rwa [spareAux_empty] at h) hu
 
 /-- The auxiliary clauses of a block with the spare clause at `j` only: those without it, plus
 the spare clause if `j` is in the block. -/

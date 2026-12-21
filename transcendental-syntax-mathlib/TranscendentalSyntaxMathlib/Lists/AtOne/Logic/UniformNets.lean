@@ -33,8 +33,14 @@ bridge (`Switching.LinksAcyclic`).
   with single leaf parts, gives these hypotheses at every switching
   (`exists_accepted_mainClause`, `exists_leafLink_blockTests`), so `L` is a proof net.
 * **Uniform points** (`isProofNet_uniform`, `isProofNet_tight`): with `linkingSeries_uniform` and
-  `linkingSeries_tight`, a uniform point is the series of a proof net, for a class with the three
-  interpretations of `isWire_uniform`, and for the tight interpretations.
+  `linkingSeries_tight`, a uniform point is the series of a proof net, for a class with the free
+  interpretation, `A_#^d` and `A_#^d` with the spare clause (`countPoint_of_points`), and for the
+  tight interpretations.
+* **Two interpretations** (`isProofNet_twoInterpretations`): the direction of the corollary "Two
+  interpretations" (label `proofs:cor:rec-count`, being placed in Paper III (Logic) Section 5.6)
+  that the theorem gives: a point of `F` in the free interpretation and in `A_#^d` with the spare
+  clause is the series of a proof net, as the second makes it a count point (`countPoint_spare`,
+  `points_spareInterpretation`).
 * **Proofs give proof nets** (`linkingSeries_pairWire`, `linkingSeries_injective`,
   `ProofLinking.nonempty`, `isProofNet_of_proofLinking_of_ne`, `isProofNet_of_proofLinking`):
   with the lemma "Proof nets are uniform" (label `lem:nets-uniform`), which the module
@@ -49,7 +55,9 @@ two leaves of a pair meet at one wire, as every literal at a leaf in a clause of
 of the one link at that leaf (`LeafLink.eq_point`). In the other direction, every proof net
 gives a proof without mix (`IsProofNet.proofLinking` in `Sequentialization.lean`). Applying
 `linkingSeries_mem_uniformPoints` in `ProofNets.lean` to that proof gives uniformity for tight
-types.
+types. This module states the direction from the two point memberships to a proof net.
+The converse for these two interpretations has yet to be stated separately. The claim that
+no single tight interpretation works for every formula remains unformalised.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`);
 `Term.vars` (from `Interactions.Renaming`); `Interaction`, `Interaction.literal`,
@@ -80,7 +88,8 @@ Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pair
 `LeafKind.Valid`, `LeafKind.valid_single_var`, `kindMain`, `kindAux`, `kindGenerators` (from
 `RecordedBlockTests`); `CountIndex`, `countLabel`, `countProgramme` (from `RecordsCount`);
 `labelCount`, `Series.single_apply_self`, `Series.single_apply_of_ne` (from `LabelledClasses`);
-`spareInterpretation` (from `SpareClauses`); `markShape` (from `LeafFacts`); `RecAccepts` (from
+`spareInterpretation`, `points_spareInterpretation`, `countPoint_spare` (from `SpareClauses`);
+`countPoint_of_points` (from `NegativeLeaves`); `markShape` (from `LeafFacts`); `RecAccepts` (from
 `AtomTests`); `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints` (from
 `Interpretations`); `Formula.points`, `Formula.liesOn_of_mem_points` (from `BlockTests`);
 `signedOn`, `flipSigns` (from `InterfacePolars`); `Series.single` (from `AtOne.Scalars`);
@@ -492,7 +501,8 @@ theorem isProofNet_freePoint {atom : Sym → Atom} (y : ℕ) (hn : n ≠ m) (s :
 at F_rec" (LOG-154), being placed in Paper III (Logic) Section 5.6): for a uniform point `u` of
 `F` for a class of interpretations that contains the free interpretation, `A_#^d` and `A_#^d`
 with the spare clause, with marks `d` that tell the atoms of the leaves apart, `u` is the series
-of a proof net. -/
+of a proof net. `A_#^d` makes `u` a count point (`countPoint_of_points`); so does `A_#^d` with the
+spare clause, which is why `isProofNet_twoInterpretations` does without `A_#^d`. -/
 theorem isProofNet_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → Atom} (y : ℕ)
     (hfree : shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}) ∈ Cl)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
@@ -504,9 +514,42 @@ theorem isProofNet_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → 
     (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
     (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) :
     ∃ L : Finset (Sym × Sym), IsProofNet atom s F L ∧ u = linkingSeries L := by
-  obtain ⟨L, hL, rfl⟩ :=
-    linkingSeries_uniform y hfree hd hdinj hcount hb hspare hn s hF hu
+  obtain ⟨L, hL, rfl⟩ := linkingSeries_uniform y hfree hd hdinj hb hspare hn s hF hu
+    (countPoint_of_points hn s hF hd (hu.2 _ hcount))
   exact ⟨L, isProofNet_freePoint y hn s hF hL (hu.2 _ hfree), rfl⟩
+
+/-- **The corollary "Two interpretations"** (label `proofs:cor:rec-count`, being placed in Paper
+III (Logic) Section 5.6), the direction that the theorem "Tight types at F_rec" (LOG-154) gives:
+let `d` be marks that tell the atoms of the leaves apart, terms without variables different from
+`c_0 = n`, and `b` a term without variables other than `c_0` and the marks. A series `u` that is
+a point of `F` at `F_rec` in the two interpretations, the free one, by `A_y` at every atom, and
+`A_#^d` with the spare clause, is the series of a proof net. The second interpretation makes `u`
+a count point (`countPoint_spare`), which is all that steps (e) and (f) use, and serves step (g)
+itself. The first serves steps (b) to (d) and the correctness criterion. For the converse,
+`IsProofNet.proofLinking` gives a proof without mix to which the lemma "Proof nets are
+uniform" (`linkingSeries_mem_uniformPoints`, label `lem:nets-uniform`) applies.
+The claim that no single tight interpretation works for every formula remains unformalised. -/
+theorem isProofNet_twoInterpretations {atom : Sym → Atom} (y : ℕ) {d : Atom → Term Sym}
+    (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
+    (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)
+    {b : Term Sym} (hb : b.vars = [] ∧ b ≠ .symbol n ∧ ∀ α, b ≠ d α) (hn : n ≠ m)
+    (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
+    (hfree : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
+      (shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}))))
+    (hspare : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
+      (spareInterpretation m o (fun α => Set.range (markShape (d α) (.symbol n))) b))) :
+    ∃ L : Finset (Sym × Sym), IsProofNet atom s F L ∧ u = linkingSeries L := by
+  have hu : u ∈ uniformPoints (RecAccepts m) o atom s
+      {shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}),
+        spareInterpretation m o (fun α => Set.range (markShape (d α) (.symbol n))) b} F := by
+    refine ⟨Formula.liesOn_of_mem_points hfree, fun I hI => ?_⟩
+    rcases hI with rfl | rfl
+    · exact hfree
+    · exact hspare
+  rw [points_spareInterpretation] at hspare
+  obtain ⟨L, hL, rfl⟩ := linkingSeries_uniform y (Set.mem_insert _ _) hd hdinj hb
+    (Set.mem_insert_of_mem _ rfl) hn s hF hu (countPoint_spare hn s hd hb atom hF hspare)
+  exact ⟨L, isProofNet_freePoint y hn s hF hL hfree, rfl⟩
 
 /-- **Step (g) for the tight interpretations: `u` is the series of a proof net** (the theorem
 "Tight types at F_rec" (LOG-154), being placed in Paper III (Logic) Section 5.6): a uniform point

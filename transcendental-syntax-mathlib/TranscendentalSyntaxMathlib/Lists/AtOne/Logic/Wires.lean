@@ -43,11 +43,12 @@ used.
   a variable, as it matches `c_0` and the mark of `j`, which differs from `c_0`; the pair form of
   the marks is not needed. With different variables at the leaves with the sign `+` (step (d)), a
   clause with literals is a half wire, or a wire between two leaves with the same mark.
-* **Uniform points** (`wires_uniform`, `wires_tight`): with steps (b) to (e) from the free
-  interpretation and `A_#^d`, and marks that tell the atoms of the leaves apart (`numeral`,
-  `exists_marks_injOn`, `IsWire.of_comp`), step (f) in full: every clause of `u` with literals is
-  a wire of one atom or a half wire, times record-free plain terms (step (c)), and the clauses
-  with its set of leaves weigh `ω_J = 1` (`partWeights_uniform`).
+* **Uniform points** (`wires_uniform`, `wires_tight`): with steps (b) to (d) from the free
+  interpretation, step (e) for a count point (`CountPoint`), and marks that tell the atoms of
+  the leaves apart (`numeral`, `exists_marks_injOn`, `IsWire.of_comp`), step (f) in full for a
+  count point: every clause of `u` with literals is a wire of one atom or a half wire, times
+  record-free plain terms (step (c)), and the clauses with its set of leaves weigh `ω_J = 1`
+  (`partWeights_uniform`).
 
 The partition of step (b) enters the case analysis twice: through `tsum_slotWeight_countPoint`,
 whose converse needs it for connectedness, and in `hit₁`, which is well defined, and has the
@@ -68,12 +69,13 @@ Core declarations used: `Term.subst`, `Term.subst_var` (from `Terms.Term`); `Ter
 `Switching.exists_mem_blocks`, `Switching.leftmost` (from `LeafLinks`); `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching.blocks`, `Switching.wellFormed` (from `Switchings`);
 `Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`); `countKind`,
-`negativeLeaf_uniform` (from `NegativeLeaves`); `leafArguments_free` (from `LeafArguments`);
+`CountPoint`, `countPoint_of_points`, `negativeLeaf_uniform` (from `NegativeLeaves`);
+`leafArguments_free` (from `LeafArguments`);
 `choices_freePoint` (from `UniformChoices`); `Parts`, `partWeight` (from `Choices`);
 `shapeInterpretation`, `shapeInterpretation_mem` (from `UniformRecords`); `Interpretation`,
-`uniformPoints`, `tightInterpretations`, `leafGenerators` (from `Interpretations`); `LeafKind` (from
-`RecordedBlockTests`); `markShape` (from `LeafFacts`); `RecAccepts` (from `AtomTests`);
-`Formula.points` (from `BlockTests`); `signedOn` (from `InterfacePolars`); `AtOne.Term.Within` (from
+`uniformPoints`, `tightInterpretations` (from `Interpretations`); `LeafKind` (from
+`RecordedBlockTests`); `RecAccepts` (from `AtomTests`); `signedOn` (from `InterfacePolars`);
+`AtOne.Term.Within` (from
 `Prog/Symbols`); `Series.LiesOn`, `Configuration.out` (from `AtOne.Series`).
 -/
 
@@ -329,7 +331,7 @@ variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 
 /-- **The case analysis of step (f): the arguments at the leaves with the sign `+` are the
 variable at the leaf with the sign `-`** (the theorem "Tight types at F_rec" (LOG-154), being
-placed in Paper III (Logic) Section 5.6). For a point `u` of the type of `F` in `A_#^d`, with the
+placed in Paper III (Logic) Section 5.6). For a count point `u` of `F` (`CountPoint`), with the
 marks `d`, terms without variables different from `c_0 = n`, with steps (b), (c) and (e), and
 variables at the leaves with the sign `+` (step (d)): if a clause `E₀` of `u` has a variable `y`
 at its leaf `j` with the sign `-`, its argument at every leaf with the sign `+` is `y`. Otherwise,
@@ -340,10 +342,7 @@ to the slot of the mark of the leaf with the sign `-` of its part has a product 
 `Σ_hit ∏_r W(hit⁻¹(r); e_r) > 1`, against `tsum_slotWeight_countPoint`. -/
 theorem positiveArgs_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -613,7 +612,7 @@ theorem positiveArgs_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.Distin
 
 /-- **Step (f) at the record focus: every clause with literals is a wire or a half wire** (the
 theorem "Tight types at F_rec" (LOG-154), being placed in Paper III (Logic) Section 5.6). For a
-point `u` of the type of `F` in `A_#^d`, with the marks `d`, terms without variables different
+count point `u` of `F` (`CountPoint`), with the marks `d`, terms without variables different
 from `c_0 = n`, with steps (b) to (e): every clause of `u` with literals is a half wire, or a wire
 between a leaf with the sign `+` and a leaf with the sign `-` that have the same mark. The
 argument at the leaf with the sign `-` is a variable, as it matches `c_0` and the mark there
@@ -622,10 +621,7 @@ argument at the leaf with the sign `-` is a variable, as it matches `c_0` and th
 most. -/
 theorem wires_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -714,18 +710,18 @@ variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 
 /-- **Step (f) for uniform points** (the theorem "Tight types at F_rec" (LOG-154), being placed
 in Paper III (Logic) Section 5.6): for a uniform point `u` of `F` for a class of interpretations
-that contains the free interpretation and `A_#^d`, with marks `d` that tell the atoms of the
+that contains the free interpretation, when `u` is a count point, as it is when the class
+contains `A_#^d` with or without the spare clause, with marks `d` that tell the atoms of the
 leaves apart, every clause of `u` with literals is a wire of one atom or a half wire, times
-record-free plain terms, and the clauses with its set of leaves weigh `ω_J = 1`. Steps (b) to (e)
-come from the free interpretation and `A_#^d`, the partition among them. -/
+record-free plain terms, and the clauses with its set of leaves weigh `ω_J = 1`. Steps (b) to (d),
+the partition among them, come from the free interpretation, and step (e) from the count point
+with them. -/
 theorem wires_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → Atom} (y : ℕ)
     (hfree : shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}) ∈ Cl)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
     (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)
-    (hcount : shapeInterpretation m o (fun _ => .pos)
-      (fun α => Set.range (markShape (d α) (.symbol n))) ∈ Cl)
     (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
-    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) :
+    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) (hcount : CountPoint m n s d atom F u) :
     ∀ E, u E ≠ 0 → E.leafSet.Nonempty →
       (IsWire s atom E ∨ IsHalfWire s E) ∧
         (∀ t, Item.term t ∈ Configuration.out E → AtOne.Term.Within (· ≠ m) t) ∧
@@ -734,10 +730,10 @@ theorem wires_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → Atom}
   obtain ⟨hb₁, hb₂, hb₃, hb₄⟩ := leafPartition_freePoint y hn s hF hfreePts
   have hc := choices_freePoint y hn s hF hfreePts
   intro E hE hne
-  refine ⟨(wires_countPoint hn s hF hd atom (hu.2 _ hcount) hu.1 hb₁ hb₂ hb₃ hb₄ hc.1
-    (negativeLeaf_uniform y hfree hd hcount hn s hF hu) (leafArguments_free y hfree hn s hF hu)
+  refine ⟨(wires_countPoint hn s hF hd atom hcount hu.1 hb₁ hb₂ hb₃ hb₄ hc.1
+    (negativeLeaf_uniform y hfree hn s hF hu hcount) (leafArguments_free y hfree hn s hF hu)
     E hE hne).imp (fun h => h.of_comp (hb₂ E hE) hdinj) id, hc.2 E hE hne,
-    (partWeights_uniform y hfree hd hcount hn s hF hu E hE hne).1⟩
+    (partWeights_uniform y hfree hd hn s hF hu hcount E hE hne).1⟩
 
 /-- **Step (f) for the uniform points of the theorem "Tight types at F_rec"** (LOG-154), being
 placed in Paper III (Logic) Section 5.6, with the tight interpretations: every clause of `u` with
@@ -754,7 +750,8 @@ theorem wires_tight {atom : Sym → Atom} (hn : n ≠ m) (s : Sym → Sign) (hF 
   obtain ⟨d, hd, hdinj⟩ := exists_marks_injOn n (F.leaves.image atom)
   exact wires_uniform 0 (shapeInterpretation_mem m o _ _) hd
     (fun a ha b hb h => hdinj _ (Finset.mem_image_of_mem atom ha) _
-      (Finset.mem_image_of_mem atom hb) h) (shapeInterpretation_mem m o _ _) hn s hF hu
+      (Finset.mem_image_of_mem atom hb) h) hn s hF hu
+    (countPoint_of_points hn s hF hd (hu.2 _ (shapeInterpretation_mem m o _ _)))
 
 end Uniform
 

@@ -34,9 +34,9 @@ needs only that half, and a bound on the sum.
   `1`, is at most the weight of the slot of `J`, which is at most `A_J`.
 * **The equations** (`matches_of_matchWeight_eq`): as `D = ω_J = A_J = 1` and the clauses of `u`
   have positive weights, every clause with the set of leaves `J` matches `c_0` and the marks at all
-  its leaves (`partWeights_countPoint`). For uniform points, with steps (b), (c) and (e) from the
-  free interpretation and `A_#^d`: `partWeights_uniform`; with the tight interpretations, for all
-  marks `d`: `partWeights_tight`.
+  its leaves (`partWeights_countPoint`), for a count point `u` (`CountPoint`). For uniform
+  points, with steps (b), (c) and (e) from the free interpretation and a count point:
+  `partWeights_uniform`; with the tight interpretations, for all marks `d`: `partWeights_tight`.
 * **Counting** (`Configuration.count_out_mk`, `Configuration.count_out_prod`,
   `card_filter_getElem?_eq`, `card_slot_symbol_le_countKind`, `card_slot_le_countKind`,
   `count_le_card_slot`, `le_count_mainBlock`): an item that every renaming fixes, one without
@@ -50,15 +50,16 @@ declarations used: `Slot`, `Slot.literal`, `Slot.getElem?_literal`, `Slot.sign_l
 `Slot.literal_eq`, `PosLeaf`, `slotTarget`, `slotTarget_of_eq`, `slotTarget_of_hit`, `Matches`,
 `SlotClause`, `slotWeight`, `mainBlock_literal`, `one_le_tsum_slotWeight_countPoint` (from
 `Slots`); `countKind`, `countKind_of_neg`, `literalCount_mainBlock`,
-`literalCount_kindMain_polarCount`, `negativeLeaf_uniform` (from `NegativeLeaves`); `Parts`,
+`literalCount_kindMain_polarCount`, `CountPoint`, `countPoint_of_points`, `negativeLeaf_uniform`
+(from `NegativeLeaves`); `Parts`,
 `partWeight` (from `Choices`); `choices_freePoint` (from `UniformChoices`);
 `Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`); `countAt`,
 `countAt_pos_of_getElem?`, `Configuration.literalCount_eq_countAt_out`,
 `Switching.exists_mem_blocks`, `Switching.leftmost` (from `LeafLinks`); `kindMain` (from
 `RecordedBlockTests`); `signedShape` (from `ShapeTests`); `markShape` (from `LeafFacts`);
 `Switching.wellFormed` (from `Switchings`); `shapeInterpretation`, `shapeInterpretation_mem`
-(from `UniformRecords`); `uniformPoints`, `tightInterpretations`, `leafGenerators` (from
-`Interpretations`); `RecAccepts` (from `AtomTests`); `Formula.points` (from `BlockTests`);
+(from `UniformRecords`); `uniformPoints`, `tightInterpretations` (from `Interpretations`);
+`RecAccepts` (from `AtomTests`);
 `signedOn` (from `InterfacePolars`); `Series.LiesOn`, `Configuration.out`,
 `Configuration.mk_out` (from `AtOne.Series`); `Configuration.mk`, `Configuration.mk_eq_mk`,
 `Configuration.mk_mul_mk`, `Configuration.mulRep`, `Configuration.one_def`, `Variant`,
@@ -481,7 +482,7 @@ section RecordFocus
 
 variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 
-/-- **`D ≥ 1`** for each part: for a point `u` of the type of `F` in `A_#^d`, with steps (b),
+/-- **`D ≥ 1`** for each part: for a count point `u` of `F` (`CountPoint`), with steps (b),
 (c) and (e), the clauses of the part of a clause `E₀` whose arguments all match `c_0` weigh at
 least `1`. The shape at the leaf `j` with the sign `-` of the part has `N + 1` literals, `N` of
 them at `c_0`; a slot at `c_0` that no leaf is sent to weighs at most `D`, and the other slots,
@@ -489,10 +490,7 @@ at most `Ω` each, are boundedly many; so `1 ≤ (N + c)^P D^N Ω^C` for every `
 large `N` when `D < 1`. -/
 theorem one_le_matchWeight_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -564,18 +562,15 @@ theorem one_le_matchWeight_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.
   exact mul_le_mul_left (mul_le_mul_left
     (pow_le_pow_left₀ zero_le (by exact_mod_cast hslots) _) _) _
 
-/-- **`A_J ≥ 1`** for each part, once the parts weigh at most `1`: for a point `u` of the type of
-`F` in `A_#^d`, with steps (b) and (e), the clauses of the part of a clause `E₀` whose arguments
+/-- **`A_J ≥ 1`** for each part, once the parts weigh at most `1`: for a count point `u` of
+`F` (`CountPoint`), with steps (b) and (e), the clauses of the part of a clause `E₀` whose arguments
 all match the marks weigh at least `1`. With one literal in each shape (`n = 1`), there is one
 slot at each leaf with the sign `-`, and a map `hit` with a nonzero product sends each leaf with
 the sign `+` to the slot at the leaf with the sign `-` of its part; so one map carries the sum,
 and its product is at most the weight of the slot of the part. -/
 theorem one_le_matchWeight_marks_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -668,17 +663,14 @@ theorem one_le_matchWeight_marks_countPoint (hn : n ≠ m) (s : Sym → Sign) (h
     rw [slotTarget_of_eq (haj.trans hrjs.symm), hrj, haj]
 
 /-- **Step (f) at the record focus: the weights of the parts are `1`**, from the forward
-inequality alone. For a point `u` of the type of `F` in `A_#^d`, with the marks `d`, terms without
+inequality alone. For a count point `u` of `F` (`CountPoint`), with the marks `d`, terms without
 variables different from `c_0 = n`, with steps (b), (c) and (e): every part `J` has `ω_J = 1`,
 `D = W(∅; c_0) = 1` and `A_J = W({1, …, k}; d_{m'}) = 1`, and every clause with the set of leaves
 `J` satisfies the equations of both: its arguments match `c_0` at all its leaves, and the marks
 at all its leaves. -/
 theorem partWeights_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) (atom : Sym → Atom)
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -712,24 +704,23 @@ theorem partWeights_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.Distinc
 
 /-- **Step (f) for uniform points: the weights of the parts are `1`** (the theorem "Tight types at
 F_rec" (LOG-154), being placed in Paper III (Logic) Section 5.6). For a uniform point `u` of `F`
-for a class of interpretations that contains the free interpretation and `A_#^d`: every part has
+for a class of interpretations that contains the free interpretation, when `u` is a count point,
+as it is when the class contains `A_#^d` with or without the spare clause: every part has
 `ω_J = 1`, `W(∅; c_0) = 1` and `W({1, …, k}; d_{m'}) = 1`, and every clause of `u` with literals
 satisfies the equations of both. -/
 theorem partWeights_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → Atom} (y : ℕ)
     (hfree : shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}) ∈ Cl)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
-    (hcount : shapeInterpretation m o (fun _ => .pos)
-      (fun α => Set.range (markShape (d α) (.symbol n))) ∈ Cl)
     (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
-    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) :
+    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) (hcount : CountPoint m n s d atom F u) :
     ∀ E, u E ≠ 0 → E.leafSet.Nonempty →
       partWeight u E.leafSet = 1 ∧ matchWeight u E.leafSet (fun _ => .symbol n) = 1 ∧
         matchWeight u E.leafSet (fun a => d (atom a)) = 1 ∧
         Matches E (fun _ => .symbol n) ∧ Matches E (fun a => d (atom a)) := by
   have hfreePts := hu.2 _ hfree
   obtain ⟨hb₁, hb₂, hb₃, -⟩ := leafPartition_freePoint y hn s hF hfreePts
-  exact partWeights_countPoint hn s hF hd atom (hu.2 _ hcount) hu.1 hb₁ hb₂ hb₃
-    (choices_freePoint y hn s hF hfreePts).1 (negativeLeaf_uniform y hfree hd hcount hn s hF hu)
+  exact partWeights_countPoint hn s hF hd atom hcount hu.1 hb₁ hb₂ hb₃
+    (choices_freePoint y hn s hF hfreePts).1 (negativeLeaf_uniform y hfree hn s hF hu hcount)
 
 /-- **Step (f) for the uniform points of the theorem "Tight types at F_rec"** (LOG-154), being
 placed in Paper III (Logic) Section 5.6, with the tight interpretations: for all marks `d`, terms
@@ -744,8 +735,8 @@ theorem partWeights_tight {atom : Sym → Atom} (hn : n ≠ m) (s : Sym → Sign
       partWeight u E.leafSet = 1 ∧ matchWeight u E.leafSet (fun _ => .symbol n) = 1 ∧
         matchWeight u E.leafSet (fun a => d (atom a)) = 1 ∧
         Matches E (fun _ => .symbol n) ∧ Matches E (fun a => d (atom a)) :=
-  partWeights_uniform 0 (shapeInterpretation_mem m o _ _) hd (shapeInterpretation_mem m o _ _) hn
-    s hF hu
+  partWeights_uniform 0 (shapeInterpretation_mem m o _ _) hd hn s hF hu
+    (countPoint_of_points hn s hF hd (hu.2 _ (shapeInterpretation_mem m o _ _)))
 
 end RecordFocus
 

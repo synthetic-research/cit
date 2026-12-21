@@ -24,7 +24,7 @@ The shape `q_{n_J}^{d_m}` is the leaf part of the counts `k` of the module `Nega
 (`countKind`), with `n_J = k j + 1` at the leaf `j` of `J` with the sign `-`. The proof departs
 from the paper's at one point: it does not show `lf(u) = rec(K_0)`. That `K_0` does not depend
 on the counts follows instead from step (a), which gives `rec(K_0)` as the execution of `u` with
-the auxiliary clauses (`recordsCount_blockTests`): these do not depend on the counts
+the auxiliary clauses (`recordsCount`, for a count point `u`): these do not depend on the counts
 (`kindAux_countKind`), and `rec` is injective (`recordSeries_injective`). Then `lf(u) = 0`
 follows from `K_0 = ∅`: a clause of `u` without literals would add a class of positive weight to
 that execution, which is `rec(∅) = 0` (`execution_ne_zero_of_free`, `recordSeries_one`).
@@ -44,9 +44,10 @@ that execution, which is `rec(∅) = 0` (`execution_ne_zero_of_free`, `recordSer
   `linkingSeries_countPoint`): a wire without plain terms is the wire `w_J` of its pair `J`, and
   with `ω_J = 1` it weighs `1`; so `u` is the series of a linking of `F` (`IsLinking`,
   `linkingSeries`).
-* **Uniform points** (`linkingSeries_uniform`, `linkingSeries_tight`): a uniform point is the
-  series of a linking of `F`, for a class with the three interpretations of `isWire_uniform`, and
-  for the tight interpretations.
+* **Uniform points** (`linkingSeries_uniform`, `linkingSeries_tight`): a uniform point that is a
+  count point is the series of a linking of `F`, for a class with the two interpretations of
+  `isWire_uniform`; so is every uniform point for the tight interpretations
+  (`countPoint_of_points`).
 
 Core declarations used: `Literal`, `Item.literal`, `Item.rename`, `Item.subst`, `Literal.subst`
 (from `Interactions.Literals`); `Sign` (from `Interactions.Sign`); `Term`, `Term.subst` (from
@@ -71,9 +72,9 @@ Package declarations used: `isPlain`, `countPlain`, `Configuration.plainCount`,
 `SlotHypotheses.getElem?_of_isMain`, `SlotHypotheses.exists_isPoint`,
 `SlotHypotheses.roleAssignment`, `slotTarget`, `slotTarget_of_eq`, `slotTarget_of_hit`,
 `slotTarget_of_ne`, `isMarkKind_countKind`, `pointAndAux_apply_of_ne_zero` (from `Slots`);
-`countKind`, `countKind_facts`, `points_countKind` (from `NegativeLeaves`); `LeafKind`, `kindMain`,
+`countKind`, `CountPoint`, `countPoint_of_points` (from `NegativeLeaves`); `LeafKind`, `kindMain`,
 `kindAux` (from `RecordedBlockTests`); `pointAndAux`, `mainClause`, `shapeInterpretation`,
-`shapeInterpretation_mem`, `recordsCount_blockTests` (from `UniformRecords`); `CountIndex`,
+`shapeInterpretation_mem` (from `UniformRecords`); `recordsCount`, `CountIndex`,
 `countLabel`, `countProgramme` (from `RecordsCount`); `labelCount`, `Series.single_apply_self`,
 `Series.single_apply_of_ne` (from `LabelledClasses`); `Configuration.literalCount`,
 `Configuration.literalCount_eq_countAt_out`, `countAt`, `exists_getElem?_of_countAt_pos`,
@@ -81,9 +82,9 @@ Package declarations used: `isPlain`, `countPlain`, `Configuration.plainCount`,
 `Switching.nonempty_blocks` (from `UniformChoices`); `Configuration.leafSet`,
 `leafPartition_freePoint` (from `LeafPartition`); `partWeight` (from `Choices`); `pairWire`,
 `heads_pairWire`, `linkingSeries`, `IsLinking` (from `ProofNets`); `signedShape` (from
-`ShapeTests`); `markShape` (from `LeafFacts`); `leafGenerators`, `Interpretation`,
-`uniformPoints`, `tightInterpretations` (from `Interpretations`); `Formula.points` (from
-`BlockTests`); `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
+`ShapeTests`); `markShape` (from `LeafFacts`); `Interpretation`,
+`uniformPoints`, `tightInterpretations` (from `Interpretations`);
+`Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
 `Switching.blocks` (from `Switchings`); `signedOn` (from `InterfacePolars`); `RecAccepts`,
 `recordSeries_injective` (from `AtomTests`); `recordSeries`, `recordSeries_one` (from
 `Records`); `Series.literalFree` (from `AtOne.Scalars`); `Series`, `Series.LiesOn`,
@@ -588,10 +589,7 @@ plain terms are those of its instances (`countPlain_resolventWith`), which are t
 clauses at the slots (`SlotHypotheses.sum_countPlain_eq`). -/
 theorem plainCount_residual_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {atom : Sym → Atom}
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -603,9 +601,8 @@ theorem plainCount_residual_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F
     (hK₀ : (pointAndAux u (kindAux s (countKind s d atom n k)) w.blocks).execution ↑F.leaves =
       recordSeries m K₀) :
     K₀.plainCount = ∑ a ∈ F.leaves.filter (fun a => s a = .neg), (k a + 1) * (C a).plainCount := by
-  obtain ⟨hκ, -, -⟩ := countKind_facts (F := F) (atom := atom) s hd k
-  have hpts := points_countKind (o := o) s hd k hu
-  obtain ⟨K₁, -, -, hmain, -, hsum, hexec, -⟩ := recordsCount_blockTests hn s w hF hκ hpts
+  have := Switching.nonempty_blocks w
+  obtain ⟨K₁, -, -, hmain, -, hsum, hexec, -⟩ := recordsCount hn _ _ _ (hu k w)
   obtain rfl : K₀ = K₁ := recordSeries_injective m (hK₀.symm.trans hexec)
   have hS : SlotHypotheses s (countKind s d atom n k) (fun a => d (atom a)) n u w
       (pointAndAux u (kindAux s (countKind s d atom n k)) w.blocks)
@@ -665,10 +662,7 @@ those of `K₀` (`plainCount_residual_countPoint`), while `K₀` stays the same,
 clauses do not depend on the counts and `rec` is injective. -/
 theorem emptyResidual_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {atom : Sym → Atom}
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -687,10 +681,9 @@ theorem emptyResidual_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.Disti
     have e : C a = C₀ a ha := dite_eq_left ha
     rw [e]
     exact hC₀ a ha
-  have hκ := (countKind_facts (F := F) (atom := atom) s hd (fun _ => 0)).1
-  have hpts := points_countKind (o := o) s hd (fun _ => 0) hu
+  have := Switching.nonempty_blocks (Switching.leftmost F)
   obtain ⟨K₀, hK₀, -, -, -, -, hexec, -⟩ :=
-    recordsCount_blockTests hn s (Switching.leftmost F) hF hκ hpts
+    recordsCount hn _ _ _ (hu (fun _ => 0) (Switching.leftmost F))
   have hexec' : ∀ k : Sym → ℕ,
       (pointAndAux u (kindAux s (countKind s d atom n k)) (Switching.leftmost F).blocks).execution
         ↑F.leaves = recordSeries m K₀ := fun k => by
@@ -728,7 +721,8 @@ theorem emptyResidual_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.Disti
         recordSeries m K₀' → K₀' = 1 := by
     intro k w K₀' h
     rw [kindAux_countKind s d atom n k fun _ => 0] at h
-    obtain ⟨K₁, hK₁, -, -, -, -, hexec₁, -⟩ := recordsCount_blockTests hn s w hF hκ hpts
+    have := Switching.nonempty_blocks w
+    obtain ⟨K₁, hK₁, -, -, -, -, hexec₁, -⟩ := recordsCount hn _ _ _ (hu (fun _ => 0) w)
     obtain rfl : K₀' = K₁ := recordSeries_injective m (h.symm.trans hexec₁)
     refine Configuration.eq_one_of_plainCount_eq_zero hK₁ ?_
     rw [plainCount_residual_countPoint hn s hF hd hu hlies hone hsub hpart hwire
@@ -753,10 +747,7 @@ theorem emptyResidual_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.Disti
 and form a partition of the leaves, `u` is the series of a linking of `F`. -/
 theorem linkingSeries_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {atom : Sym → Atom}
-    {u : Series Sym}
-    (hu : u ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
-      (shapeInterpretation m o (fun _ => .pos)
-        fun α => Set.range (markShape (d α) (.symbol n)))))
+    {u : Series Sym} (hu : CountPoint m n s d atom F u)
     (hlies : u.LiesOn (signedOn s ↑F.leaves))
     (hone : ∀ E, u E ≠ 0 → ∀ a ∈ E.leafSet, E.literalCount a = 1)
     (hsub : ∀ E, u E ≠ 0 → E.leafSet ⊆ ↑F.leaves)
@@ -793,24 +784,23 @@ variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 
 /-- **Step (g) for uniform points: `u = Σ_J w_J`** (the theorem "Tight types at F_rec"
 (LOG-154), being placed in Paper III (Logic) Section 5.6): for a uniform point `u` of `F` for a
-class of interpretations that contains the free interpretation, `A_#^d` and `A_#^d` with the
-spare clause, with marks `d` that tell the atoms of the leaves apart, `u` is the series of a
-linking of `F`. -/
+class of interpretations that contains the free interpretation and `A_#^d` with the spare clause,
+with marks `d` that tell the atoms of the leaves apart, when `u` is a count point, as it is when
+the class contains `A_#^d` with or without the spare clause, `u` is the series of a linking of
+`F`. -/
 theorem linkingSeries_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → Atom} (y : ℕ)
     (hfree : shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}) ∈ Cl)
     {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
     (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)
-    (hcount : shapeInterpretation m o (fun _ => .pos)
-      (fun α => Set.range (markShape (d α) (.symbol n))) ∈ Cl)
     {b : Term Sym} (hb : b.vars = [] ∧ b ≠ .symbol n ∧ ∀ α, b ≠ d α)
     (hspare : spareInterpretation m o (fun α => Set.range (markShape (d α) (.symbol n))) b ∈ Cl)
     (hn : n ≠ m) (s : Sym → Sign) (hF : F.DistinctLeaves) {u : Series Sym}
-    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) :
+    (hu : u ∈ uniformPoints (RecAccepts m) o atom s Cl F) (hcount : CountPoint m n s d atom F u) :
     ∃ L : Finset (Sym × Sym), IsLinking atom s F.leaves L ∧ u = linkingSeries L := by
   obtain ⟨hb₁, hb₂, hb₃, hb₄⟩ := leafPartition_freePoint y hn s hF (hu.2 _ hfree)
-  exact linkingSeries_countPoint hn s hF hd (hu.2 _ hcount) hu.1 hb₁ hb₂ hb₃ hb₄
+  exact linkingSeries_countPoint hn s hF hd hcount hu.1 hb₁ hb₂ hb₃ hb₄
     fun E hE hne =>
-      have h := isWire_uniform y hfree hd hdinj hcount hb hspare hn s hF hu E hE hne
+      have h := isWire_uniform y hfree hd hdinj hb hspare hn s hF hu hcount E hE hne
       ⟨h.1, h.2.2⟩
 
 /-- **Step (g) for the tight interpretations: `u = Σ_J w_J`** (the theorem "Tight types at
@@ -820,11 +810,13 @@ theorem linkingSeries_tight {atom : Sym → Atom} (hn : n ≠ m) (s : Sym → Si
     (hF : F.DistinctLeaves) {u : Series Sym}
     (hu : u ∈ uniformPoints (RecAccepts m) o atom s (tightInterpretations o) F) :
     ∃ L : Finset (Sym × Sym), IsLinking atom s F.leaves L ∧ u = linkingSeries L := by
+  have hd : ∀ _ : Atom, (numeral n 1).vars = [] ∧ numeral n 1 ≠ .symbol n :=
+    fun _ => ⟨vars_numeral n 1, fun h => by cases h⟩
   obtain ⟨hb₁, hb₂, hb₃, hb₄⟩ :=
     leafPartition_freePoint 0 hn s hF (hu.2 _ (shapeInterpretation_mem m o _ _))
-  exact linkingSeries_countPoint hn s hF (d := fun _ : Atom => numeral n 1)
-    (fun _ => ⟨vars_numeral n 1, fun h => by cases h⟩)
-    (hu.2 _ (shapeInterpretation_mem m o _ _)) hu.1 hb₁ hb₂ hb₃ hb₄ fun E hE hne =>
+  exact linkingSeries_countPoint hn s hF (d := fun _ : Atom => numeral n 1) hd
+    (countPoint_of_points hn s hF hd (hu.2 _ (shapeInterpretation_mem m o _ _))) hu.1 hb₁ hb₂
+    hb₃ hb₄ fun E hE hne =>
       have h := isWire_tight hn s hF hu E hE hne
       ⟨h.1, h.2.2⟩
 
