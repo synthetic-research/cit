@@ -442,8 +442,9 @@ at every focus, for the linkings given by proofs: the series of the linking of a
 formula is a uniform point of it for every class of interpretations by tight types; with the
 mix rule, if the focus accepts sums. In `UniformNets.lean`, this lemma gives the soundness half
 of Danos and Regnier's theorem (`isProofNet_of_proofLinking`). For a proof net, the required
-proof without mix is supplied by `IsProofNet.proofLinking` in `Sequentialization.lean`.
-Fleury and Retoré's theorem for mix nets remains unformalised. -/
+proof without mix is supplied by `IsProofNet.proofLinking` in `Sequentialization.lean`, and
+`IsProofNet.linkingSeries_mem_uniformPoints` in `UniformProofNets.lean` states the lemma for
+proof nets. Fleury and Retoré's theorem for mix nets remains unformalised. -/
 theorem linkingSeries_mem_uniformPoints {mix : Bool} (hq : mix = true → AcceptsSums q)
     {C : Set (Interpretation Atom Sym)} (hC : C ⊆ tightInterpretations o) {F : Formula Sym}
     (hF : F.DistinctLeaves) {L : Finset (Sym × Sym)} (hL : ProofLinking atom s mix [F] L) :
