@@ -411,8 +411,8 @@ Several questions remain open.
   (Theorem~\ref{thm:contraction-associative-list}); and the failures need
   variables as summands or factors
   (Remark~\ref{rem:contraction-summands}). Modulo associativity and
-  commutativity, lists that carry a ground solution of their pairs have a
-  staged contraction, with or without a unit, which gives the
+  commutativity, flat lists that carry a ground solution of their pairs
+  have a staged contraction, with or without a unit, which gives the
   factorisations of the solution through unifiers the weights that the
   numbers of morphisms between them fix
   (Theorem~\ref{thm:contraction-factorisations}), in closed form
@@ -424,10 +424,11 @@ Several questions remain open.
   when the solutions form a telescopic complete intersection, as those of
   $x + y \eqd u + v$ do, and not when their minimal relations are
   dependent (Theorem~\ref{thm:contraction-agreement}). Without that
-  solution, no contraction of flat lists with constant weights on the
-  unifiers of $x + y \eqd u + v$ is staged, up to renaming
+  solution, no contraction of flat lists that cancels common summands,
+  agrees with unification on simpler pairs and has constant weights on
+  the unifiers of $x + y \eqd u + v$ is staged, up to renaming
   (Remark~\ref{rem:contraction-ac-lists}); with a unit, contraction by the
-  principal unifier is staged up to instance, but with a constant no
+  principal unifier is staged up to mutual instance, but with a constant no
   finite combination of unifiers counts each solution of
   $x + y \eqd u + v + \sy k$ once by its instances
   (Proposition~\ref{prop:contraction-acu}). With single and sum variables,
@@ -449,8 +450,9 @@ Several questions remain open.
   read the list; for which monoids of solutions the two weightings of
   factorisations agree, beyond the telescopic complete intersections, and
   in particular whether they agree for every normal complete intersection;
-  whether staging forces the count by instances up to instance, with a
-  unit and constants; whether the procedure for left distributivity, with
+  whether, with a unit and constants, staging up to mutual instance
+  forces the count by instances; whether the procedure for left
+  distributivity, with
   the positional occurs check, stops on every single equation, which
   decides every set of equations in stack order
   (Proposition~\ref{prop:contraction-distributive-runs}); whether every theory

@@ -1140,8 +1140,10 @@ column does. The configurations are the annotated lists up to variants,
 which rename the variables together with their annotations, with
 positions fixed and the types of commutative contraction; the product
 puts the variables of its factors apart. Without annotations, no
-contraction of flat lists with constant weights is staged
-(Remark~\ref{rem:contraction-ac-lists} below).
+contraction of flat lists that cancels common summands, agrees with
+unification on simpler pairs and has constant weights on the unifiers of
+$x + y \eqd u + v$ is staged (Remark~\ref{rem:contraction-ac-lists}
+below).
 
 \begin{definition}[Factorisations]\label{def:contraction-factorisations}
 Let $H$ be a submonoid of $\mathbb N^V$ and $\rho \in \mathbb N^{V \times
@@ -1987,12 +1989,14 @@ and $\sy c$ tell $u$ from $v$; on ranked lists with constants,
 Proposition~\ref{prop:contraction-ac} excludes them too, under (C3),
 through pins, but flat lists have no constants, and whether such
 coefficients make them staged is open (Section~\ref{sec:related}).
-Annotations are one way out. Comparing lists up to instance is another,
+Annotations are one way out. Comparing lists up to mutual instance is
+another,
 once $+$ has a unit: staged unification is a fact about unifiers up to
 instance (Section~\ref{contraction:instances}), and unification of sums of
 variables is then unitary.
 
-\begin{proposition}[A unit, up to instance]\label{prop:contraction-acu}
+\begin{proposition}[A unit, up to mutual instance]%
+\label{prop:contraction-acu}
 Let $+$ have a unit $\sy o$, let the sums of flat lists be possibly
 empty, the empty sum being $\sy o$, and call a list $K'$ an
 \emph{instance} of $K$ when $K' = K\sigma$ for a substitution $\sigma$ of
