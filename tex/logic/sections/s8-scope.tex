@@ -428,9 +428,29 @@ open is the following.
   mix net $\lambda$, only the series of the proof nets are uniform points
   (Theorem~\ref{proofs:thm:every-formula}(1) and~(2)). But its accepted
   multiples of $\emptyconf$ and of $[\nil]$ take intervals of values, so
-  the shape lemma does not apply. For $D^* \tm D$ they do: this focus is
-  $\foc_{[1, \infty)}$, where $\pi$ is the only uniform point
-  (Theorem~\ref{proofs:thm:gain}(4)).
+  the shape lemma does not apply. This focus is $\foc_{[1, \infty)}$.
+  There every uniform point is a sum of wires that keep their term, with
+  a weight at most $1$ at each leaf, and it is the series of a proof net
+  exactly when every leaf has a weight at least $1$
+  (Lemma~\ref{proofs:lem:half-line-shape} and
+  Theorem~\ref{proofs:thm:half-line}). Every linkable leaf has such a
+  weight (Theorem~\ref{proofs:thm:linkable}), so the answer is yes for the
+  formulas whose leaves of atoms are all linkable and whose atoms have as
+  many leaves as their duals, and for $D^* \tm D$,
+  where $\pi$ is the only uniform point (Theorem~\ref{proofs:thm:gain}(4)
+  and Remark~\ref{proofs:rem:d-half-line}). Does every leaf of every
+  formula have a weight at least $1$? The walk tests, the budgets and the
+  kill tests of Section~\ref{sec:half-line} give lower bounds on sums of
+  weights and remove wires; whether they always suffice is open.
+\item At the foci of Lemma~\ref{proofs:lem:registers}(2), the
+  interpretation of the atoms depends on the formula through its number
+  of tensors. One interpretation serves every formula when the locks can
+  be fixed once for all, which happens exactly when $\rho + Y_\infty
+  \subseteq S_\foc(E_0)$ for some number $\rho$, for instance when the
+  accepted multiples of $E_0$ are integer multiples of one number
+  (Remark~\ref{proofs:rem:fixed-locks}). At $\foc_{\sqrt 2}$ they cannot
+  be fixed. Does some other interpretation serve every formula there, or
+  is the dependence on the formula needed?
 \item At a focus of the third class that accepts only scalars with finite
   weights, isolates $\emptyconf$ and accepts multiples of $\emptyconf$
   that take no interval of values, do \tgt\ types characterise the proofs
