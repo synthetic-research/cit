@@ -27,8 +27,12 @@ finite system of equations, with a bound in pairs:
   `n` nodes has `(n - 1) / 2` pairs (`nodes_eq_pairs`), so when `u` and `u'` have at most `m`
   nodes each, the height is less than `m`, half the placed bound `2m`
   (`height_closing_lt_two_mul`).
+* **Heights under renamings and ground values** (`height_le_pairs`, `length_pairNodes_subst_var`,
+  `height_subst_symbol`, `absent_subst_symbol`): a term has height at most its number of pairs,
+  which a renaming keeps; sending every variable to one symbol keeps the height and leaves no
+  variable. The proof of "Route flows"(1) uses them to make a principal unifier ground.
 
-Uses, from the core: `Term` with `subst`, `subst_var`, `subst_pair`, `pair.inj`;
+Uses, from the core: `Term` with `subst`, `subst_var`, `subst_pair`, `pair.inj`, `Absent`;
 `FiniteUnification.Equation`, `Solves`, `Principal`; `ResourceOverlay.nodes`;
 `ProtectedFork.height`. From Lean's library and Mathlib: `List.Nodup.subperm`,
 `List.Subperm.length_le`.
@@ -310,6 +314,46 @@ theorem height_closing_lt_two_mul {u u' : Term Symbol} {μ : Nat → Term Symbol
     height (u.subst μ) < 2 * m := by
   have := height_closing_lt hμ hu hu'
   omega
+
+/-! ## Heights under renamings and ground values -/
+
+/-- **A term is no higher than its number of pairs.** -/
+theorem height_le_pairs : ∀ t : Term Symbol, height t ≤ (pairNodes t).length
+  | .var _ => Nat.le_refl _
+  | .symbol _ => Nat.le_refl _
+  | .pair a b => by
+    have ha := height_le_pairs a
+    have hb := height_le_pairs b
+    have hm : max (height a) (height b) ≤ (pairNodes a).length + (pairNodes b).length :=
+      Nat.max_le.mpr ⟨by omega, by omega⟩
+    simp only [height_pair, pairNodes, List.length_cons, List.length_append]
+    omega
+
+/-- Renaming the variables of a term keeps the number of its pairs. -/
+theorem length_pairNodes_subst_var (f : Nat → Nat) :
+    ∀ t : Term Symbol, (pairNodes (t.subst fun x => .var (f x))).length = (pairNodes t).length
+  | .var _ => rfl
+  | .symbol _ => rfl
+  | .pair a b => by
+    simp only [Term.subst_pair, pairNodes, List.length_cons, List.length_append,
+      length_pairNodes_subst_var f a, length_pairNodes_subst_var f b]
+
+/-- Sending every variable to a symbol keeps the height. -/
+theorem height_subst_symbol (c : Symbol) :
+    ∀ t : Term Symbol, height (t.subst fun _ => .symbol c) = height t
+  | .var _ => rfl
+  | .symbol _ => rfl
+  | .pair a b => by
+    simp only [Term.subst_pair, height_pair, height_subst_symbol c a, height_subst_symbol c b]
+
+/-- Sending every variable to a symbol leaves no variable: the value is ground. -/
+theorem absent_subst_symbol (c : Symbol) (y : Nat) :
+    ∀ t : Term Symbol, Term.Absent y (t.subst fun _ => .symbol c)
+  | .var _ => trivial
+  | .symbol _ => trivial
+  | .pair a b => by
+    rw [Term.subst_pair]
+    exact ⟨absent_subst_symbol c y a, absent_subst_symbol c y b⟩
 
 end Unifiers
 end Contraction
