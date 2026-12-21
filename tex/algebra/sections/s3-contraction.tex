@@ -1139,7 +1139,9 @@ annotation is a ground substitution, which solves a pair exactly when each
 column does. The configurations are the annotated lists up to variants,
 which rename the variables together with their annotations, with
 positions fixed and the types of commutative contraction; the product
-puts the variables of its factors apart.
+puts the variables of its factors apart. Without annotations, no
+contraction of flat lists with constant weights is staged
+(Remark~\ref{rem:contraction-ac-lists} below).
 
 \begin{definition}[Factorisations]\label{def:contraction-factorisations}
 Let $H$ be a submonoid of $\mathbb N^V$ and $\rho \in \mathbb N^{V \times
@@ -1896,8 +1898,167 @@ $\sy a$ first by identifying $x$ with $u$ or with $v$, and $y$ with the
 other, makes a pin fail, and gives $\zs$ whatever the weights: the
 solution splits $x$ and $v$.
 
+Nor do constant weights on the unifiers of $x + y \eqd u + v$ give a
+staged contraction of flat lists without annotations. Without a unit, a
+unifier of flat lists sends variables to nonempty sums of variables. Call
+$xu$, $xv$, $yu$ and $yv$ the \emph{cells}, with the \emph{rows}
+$\{xu, xv\}$ and $\{yu, yv\}$ and the \emph{columns} $\{xu, yu\}$ and
+$\{xv, yv\}$. For each set $S$ of cells that meets both rows and both
+columns, of which there are seven, let $\theta_S$ send each of $x$, $y$,
+$u$ and $v$ to the sum of new variables $w_c$, one for each cell $c \in S$
+in its row or column. They form a complete set of unifiers
+(Appendix~\ref{app:proofs-contraction}), and
+$\theta_{\{xu, yv\}}$ and $\theta_{\{xv, yu\}}$ are renamings of
+$\{x \mapsto u, y \mapsto v\}$ and $\{x \mapsto v, y \mapsto u\}$.
+
+\begin{remark}[No staged contraction on flat lists]%
+\label{rem:contraction-ac-lists}
+Without a unit, take a linear contraction system with the flat lists up
+to variants as configurations, and the types, transports and products of
+commutative contraction, and suppose that the configuration of a flat list
+contracts along a pair of it, with the list $L$ of the other positions,
+\begin{description}
+\item[\textup{(H0)}] to $\zs$ when the arguments of the pair have no
+  unifier;
+\item[\textup{(H1)}] to $[L\{x \mapsto t\}]$ when they are a variable $x$
+  and a sum $t$ without $x$;
+\item[\textup{(H2)}] to $[L]$ when they are equal;
+\item[\textup{(H3$'$)}] to $\sum_S \alpha_S \, [L\theta_S]$ when they
+  are $x + y$ and $u + v$, with four distinct variables, where the
+  $\alpha_S \in \field$ are constants;
+\item[\textup{(H4)}] as the list with the arguments $s$ and $t$ in their
+  place, when they are $s + w$ and $t + w$, for sums $s$, $t$ and $w$.
+\end{description}
+Then \textup{(C4)} fails. Summing over the seven unifiers gives
+$\alpha_S = 1$, and their mean $\alpha_S = \frac17$; unification
+satisfies (H0), (H1) and (H2), and (H4) as sums cancel: $s + w$ and
+$t + w$ have the unifiers of $s$ and $t$. For the proof, suppose (C4), and
+let
+\begin{leftdisplay}
+C_2 := [\sy a^+(x + y), \sy a^-(u + v), \sy b^+(x), \sy b^-(u),
+  \sy c^+(y), \sy c^-(v), \sy r_1^+(u), \sy r_2^+(v)].
+\end{leftdisplay}
+Contracting the pair on $\sy b$ substitutes $u$ for $x$, by (H1); the pair
+on $\sy a$ then has the arguments $u + y$ and $u + v$, and contracting it
+substitutes $v$ for $y$, by (H4) and (H1), which gives
+\begin{leftdisplay}
+M_1 := [\sy c^+(v), \sy c^-(v), \sy r_1^+(u), \sy r_2^+(v)].
+\end{leftdisplay}
+Contracting the pair on $\sy a$ first gives
+$\sum_S \alpha_S \, [L\theta_S]$, by (H3$'$), where $L$ is the list of
+the other positions. In $L\theta_S$ the pair on $\sy b$ has the arguments
+$x\theta_S$ and $u\theta_S$; write $p$, $q$, $s$ and $t$ for the new
+variables of the cells $xu$, $xv$, $yu$ and $yv$. For $S = \{xu, yv\}$
+the two arguments are equal, and contracting the pair gives $M_1$ again,
+by (H2). For $\{xv, yu\}$ they are $q$ and $s$, and for
+$\{xu, xv, yu\}$, $\{xv, yu, yv\}$ and the four cells they are $p + q$
+and $p + s$, $q$ and $s$, and $p + q$ and $p + s$; contracting the pair
+gives, by (H1), and by (H4) and (H1) when the arguments share $p$,
+\begin{leftdisplay}
+M_2 &:= [\sy c^+(s), \sy c^-(s), \sy r_1^+(s), \sy r_2^+(s)],\\
+M_3 &:= [\sy c^+(s), \sy c^-(s), \sy r_1^+(p + s), \sy r_2^+(s)],\\
+M_6 &:= [\sy c^+(s + t), \sy c^-(s + t), \sy r_1^+(s),
+  \sy r_2^+(s + t)],\\
+M_7 &:= [\sy c^+(s + t), \sy c^-(s + t), \sy r_1^+(p + s),
+  \sy r_2^+(s + t)].
+\end{leftdisplay}
+For the two other sets the arguments are $p + q$ and $p$, or $p$ and
+$p + s$, which have no unifier without a unit, and contracting gives
+$\zs$, by (H0). The five lists $M_1$, $M_2$, $M_3$, $M_6$ and $M_7$ are
+not variants of each other: $M_2$ has one variable and $M_7$ three, and of
+the others $M_3$ has a sum at $\sy r_1$, $M_6$ at $\sy c$, and $M_1$ none.
+So (C4) forces $\alpha_{\{xu, yv\}} = 1$ and $\alpha_{\{xv, yu\}} = 0$.
+But the pair on $\sy a$ is also the pair of $x + y$ and $v + u$, which
+exchanges the roles of $u$ and $v$, and with them the cells $xu$ and
+$xv$, and $yu$ and $yv$; for this reading (H3$'$) gives
+$\sum_S \alpha_{S'} \, [L\theta_S]$, where $S'$ is $S$ with these cells
+exchanged. The seven lists $L\theta_S$ are not variants of each other, as
+$S$ is the set of the cells whose row and column have values that share a
+variable at the positions on $\sy b$ and $\sy c$; so
+$\alpha_{S'} = \alpha_S$, and $\alpha_{\{xv, yu\}} = \alpha_{\{xu, yv\}}$:
+a contradiction.
+\end{remark}
+% status: by hand, proof in the remark
+
+The remark compares lists up to renaming, as the configurations so far
+do, and so does Proposition~\ref{prop:contraction-ac}.
+Coefficients that read the whole list escape it, as the pairs on $\sy b$
+and $\sy c$ tell $u$ from $v$; on ranked lists with constants,
+Proposition~\ref{prop:contraction-ac} excludes them too, under (C3),
+through pins, but flat lists have no constants, and whether such
+coefficients make them staged is open (Section~\ref{sec:related}).
+Annotations are one way out. Comparing lists up to instance is another,
+once $+$ has a unit: staged unification is a fact about unifiers up to
+instance (Section~\ref{contraction:instances}), and unification of sums of
+variables is then unitary.
+
+\begin{proposition}[A unit, up to instance]\label{prop:contraction-acu}
+Let $+$ have a unit $\sy o$, let the sums of flat lists be possibly
+empty, the empty sum being $\sy o$, and call a list $K'$ an
+\emph{instance} of $K$ when $K' = K\sigma$ for a substitution $\sigma$ of
+sums for variables, and $K$ and $K'$ \emph{equivalent} when each is an
+instance of the other.
+\begin{enumerate}
+\item The flat lists up to equivalence, with the types, transports and
+  products of commutative contraction, form a linear contraction system
+  that satisfies \textup{(C1)}--\textup{(C4)}, and \textup{(H1)},
+  \textup{(H2)} and \textup{(H4)} of
+  Remark~\ref{rem:contraction-ac-lists}, when a list $K$ contracts along
+  a matching $N$ to the class of $K'\theta_N$, where $K'$ is the list of
+  the positions outside $N$, and $\theta_N$ sends each variable $x$ of the
+  pairs of $N$ to $\sum_{b \in B} b(x) \, z_b$, over the Hilbert basis $B$
+  of $H_N$, with a new variable $z_b$ for each $b \in B$.
+\item Let there be infinitely many constants, and, for a unifier $\theta$
+  and a ground substitution $\eta$ on $V$, let $\iota_\theta(\eta)$ be
+  $1$ when $\chi_\theta(\eta) \ge 1$, that is, when $\eta$ is an instance
+  of $\theta$, and $0$ otherwise. The functions $\iota_\theta$ of pairwise
+  inequivalent unifiers on $V$ are linearly independent. Let $s \eqd t$ be
+  an equation whose only constant is $\sy k$, and $H$ and $S$ the sets of
+  the vectors $n \in \mathbb N^V$ that, extended by $0$ or by $1$ at
+  $\sy k$, solve $s \eqd t$ read as a pair of flat lists with $\sy k$ as
+  one more variable. If a finite combination
+  $\sum_\theta c_\theta \, \iota_\theta$ of unifiers of $s \eqd t$ on $V$
+  is the indicator function of $\Sol^V(s \eqd t)$, then the indicator
+  function of $S$ is a finite combination of those of translates $m + H$,
+  for $m \in \mathbb N^V$.
+\item No finite combination $\sum_\theta c_\theta \, \iota_\theta$ of
+  unifiers of $x + y \eqd u + v + \sy k$ on $V := \{x, y, u, v\}$ is the
+  indicator function of $\Sol^V$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Two lists are equivalent exactly when they have the same instances, and
+by~(1) the instances of a contraction are those of the rest under the
+unifiers of the pairs: $\theta_N$ is a principal unifier. Up to renaming,
+a unit does not help. In the list $C_2$ of
+Remark~\ref{rem:contraction-ac-lists}, with a unit, suppose (H1), (H2) and
+(H4), and that $x + y \eqd u + v$ contracts to $\alpha \, [L\theta]$ for
+its principal unifier $\theta := \theta_S$, with $S$ the four cells.
+Contracting the pair on $\sy b$ first gives $M_1$, as there, and the pair
+on $\sy a$ first gives $\alpha \, M_7$, by (H4) and (H1). The lists
+\begin{leftdisplay}
+M_1 = M_7\{p \mapsto u, s \mapsto \sy o, t \mapsto v\}, \qquad
+M_7 = M_1\{u \mapsto p + s, v \mapsto s + t\}
+\end{leftdisplay}
+are equivalent, but they are not variants, as they have two and three
+variables; so up to renaming (C4) fails for every $\alpha$, while up to
+equivalence $\alpha = 1$ is staged. With constants in the values but
+none in the pairs, $\theta_N$ still counts each ground solution once
+through $\iota$, as the numbers of occurrences of each constant form a
+vector of $H_N$. With a constant in the pair, (2) and (3) show that no
+finite combination of unifiers counts each solution of
+$x + y \eqd u + v + \sy k$ once through $\iota$: the indicator function
+of $S$, the set of the $n$ with $n(x) + n(y) = n(u) + n(v) + 1$, would be
+a finite combination of those of translates of $H$, which the generating
+function of $S$ forbids (Appendix~\ref{app:proofs-contraction}). Whether
+staging forces this count up to equivalence, as it forces $\chi_R$ up to
+renaming (Theorem~\ref{thm:contraction-indicator}), is open.
+
 \begin{remark}[Variable summands]\label{rem:contraction-summands}
-The difficulty comes from variables that are summands or factors. Modulo
+In the failures from Proposition~\ref{prop:contraction-associative} to
+Remark~\ref{rem:contraction-ac-lists}, the difficulty comes from variables
+that are summands or factors. Modulo
 associativity and commutativity, with or without a unit $\sy o$, say that
 a ranked list has no \emph{variable summand} when every sum in it,
 flattened to $s_1 + \dots + s_k$ with $k \ge 2$, has summands that are
@@ -2066,8 +2227,8 @@ and the axiom $x \cdot (y + z) = x \cdot y + x \cdot z$.
 
 \begin{theorem}[Left distributivity]\label{thm:contraction-distributive}
 $D_L$ satisfies \textup{(A1)}--\textup{(A4)}. Every finite set of
-equations with a ground unifier on $V$ has a unifier $\sigma$ on $V$
-through which every ground unifier on $V$ factors in exactly one way, so
+equations with a ground unifier on $V$ has a principal unifier $\sigma$ on
+$V$, through which every ground unifier on $V$ factors in exactly one way, so
 that $\chi_\sigma$ is the indicator function of these ground unifiers.
 So $D_L$ has property~\textup{(F)}, and its indicator rule contracts a
 pair whose equation has a ground unifier, with the list $L$ of the other
@@ -2095,9 +2256,34 @@ elimination, in every order of its steps, while the occurs check never
 applies. A \emph{positional} occurs check stops it there: a variable at
 the end of a product cannot occur in the sum that the product must equal
 at a position reached through sums and right factors only, since the
-tree of the sums of its value would be a proper part of itself. Whether
-the procedure with this check stops on every set of equations is open
-(Section~\ref{sec:related}).
+tree of the sums of its value would be a proper part of itself. Being
+sound, the check never applies to equations with a ground unifier: with or
+without it, the procedure stops on them with the principal unifier
+$\sigma$ of the theorem. Whether the procedure with the check stops on
+every set of equations is open (Section~\ref{sec:related}); when it works
+on the equation that it added last, single equations decide it.
+
+\begin{proposition}[Runs of the procedure]%
+\label{prop:contraction-distributive-runs}
+Let the procedure run with or without the positional occurs check.
+\begin{enumerate}
+\item In \emph{stack order}, each step takes the equation added last
+  among those left, and adds the equations that replace it after the
+  others. Every run in stack order stops on every finite set of equations
+  if and only if every run in stack order stops on every single equation.
+\item In every order, an infinite run is on equations without a ground
+  unifier; it splits infinitely often, and it has an infinite sequence
+  $e_0, e_1, \dots$ of split variables, each $e_{k+1}$ one of the two new
+  variables that replace $e_k$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+A step reads only the equation that it takes, and changes the others only
+by substituting into them, so in stack order a run on several equations
+begins with a run on the one added last; without splits, the number of
+variables and the size of the equations decrease
+(Appendix~\ref{app:proofs-contraction}).
 
 Under (A1)--(A4) the coefficients of indicator rules are rational, and
 their denominators come from symmetries. For a unifier $\theta$ on $V$, let $\kappa_\theta$

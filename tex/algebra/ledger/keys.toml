@@ -502,3 +502,12 @@ label = "prop:contraction-order-only"
 
 [ALG-214]
 label = "thm:contraction-agreement"
+
+[ALG-215]
+label = "rem:contraction-ac-lists"
+
+[ALG-216]
+label = "prop:contraction-acu"
+
+[ALG-217]
+label = "prop:contraction-distributive-runs"
