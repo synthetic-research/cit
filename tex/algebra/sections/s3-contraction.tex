@@ -4,7 +4,7 @@
 % Notation of this section, shared with [I]: the types and configurations of
 % a contraction system, their types, their groupoid, the averaged value, the
 % family groupoid, and the average over orientations of Section 3.5.
-% Observations print computed results.
+% Observations (declared in the preamble) print computed results.
 \providecommand{\Types}{\mathbb{T}}
 \providecommand{\Confs}{\mathbb{K}}
 \providecommand{\typ}{\operatorname{typ}}
@@ -12,10 +12,6 @@
 \providecommand{\val}{\operatorname{val}}
 \providecommand{\Fam}{\operatorname{Fam}}
 \providecommand{\Avg}{\operatorname{Avg}}
-\ifcsname observation\endcsname\else
-  \theoremstyle{plain}\newtheorem{observation}[theorem]{Observation}%
-  \theoremstyle{remark}
-\fi
 
 Which properties of contraction does the execution formula use? The
 configuration $K := [\sy b^+, \sy b^-, \sy e^+]$ has one pair on $\sy b$,

@@ -511,3 +511,12 @@ label = "prop:contraction-acu"
 
 [ALG-217]
 label = "prop:contraction-distributive-runs"
+
+[ALG-218]
+label = "obs:contraction-order-only"
+
+[ALG-219]
+label = "obs:contraction-not-normal"
+
+[ALG-220]
+label = "obs:contraction-separating"
