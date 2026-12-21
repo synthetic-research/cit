@@ -52,13 +52,12 @@ bridge (`Switching.LinksAcyclic`).
 
 The paper's "one instance of each wire" is not used as such: the proof uses that the links at the
 two leaves of a pair meet at one wire, as every literal at a leaf in a clause of `ρ` is the end
-of the one link at that leaf (`LeafLink.eq_point`). The other direction of the theorem, that
-proof nets give uniform points, is the lemma "Proof nets are uniform" for the linkings of proofs;
-the other half of Danos and Regnier's theorem, that every proof net is the linking of a proof
-(sequentialization), is not formalised. So the other direction of the corollary "Two
-interpretations", that the series of every proof net is a point in both interpretations, is not
-formalised either: it needs sequentialization. Nor is its last sentence, that no single
-interpretation by tight types does this for every formula.
+of the one link at that leaf (`LeafLink.eq_point`). In the other direction, every proof net
+gives a proof without mix (`IsProofNet.proofLinking` in `Sequentialization.lean`). Applying
+`linkingSeries_mem_uniformPoints` in `ProofNets.lean` to that proof gives uniformity for tight
+types. This module states the direction from the two point memberships to a proof net.
+The converse for these two interpretations has yet to be stated separately. The claim that
+no single tight interpretation works for every formula remains unformalised.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`);
 `Term.vars` (from `Interactions.Renaming`); `Interaction`, `Interaction.literal`,
@@ -526,12 +525,10 @@ let `d` be marks that tell the atoms of the leaves apart, terms without variable
 a point of `F` at `F_rec` in the two interpretations, the free one, by `A_y` at every atom, and
 `A_#^d` with the spare clause, is the series of a proof net. The second interpretation makes `u`
 a count point (`countPoint_spare`), which is all that steps (e) and (f) use, and serves step (g)
-itself; the first serves steps (b) to (d) and the correctness criterion. The paper's other
-direction, that the series of every proof net is such a point, is the lemma "Proof nets are
-uniform" (label `lem:nets-uniform`): `linkingSeries_mem_uniformPoints` proves it for the
-linkings of proofs, and for all proof nets it needs sequentialization, which is not formalised.
-The corollary's last sentence, that no single interpretation by tight types does this for every
-formula, is not formalised either. -/
+itself. The first serves steps (b) to (d) and the correctness criterion. For the converse,
+`IsProofNet.proofLinking` gives a proof without mix to which the lemma "Proof nets are
+uniform" (`linkingSeries_mem_uniformPoints`, label `lem:nets-uniform`) applies.
+The claim that no single tight interpretation works for every formula remains unformalised. -/
 theorem isProofNet_twoInterpretations {atom : Sym → Atom} (y : ℕ) {d : Atom → Term Sym}
     (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
     (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)
