@@ -5216,8 +5216,8 @@ net a uniform point. \qed
 a_{\ell_0}^-(c), \nil]$ the \emph{source} and $[\sy a_{\ell_1}^+(c)]$ the
 \emph{eater}. On each symbol the literals of $u$ have one sign and those
 of $x$ the other, so every link of an interaction of $u + x$ joins an
-instance of a clause of $u$ to one of $x$, and the clauses of $u$ at the
-leaves of other atoms, where $x$ has no literal, lie in no complete
+instance of a clause of $u$ to one of $x$, and the clauses of $u$ with an
+end at a leaf where $x$ has no literal lie in no complete
 interaction. The source and the eater have one literal, and the other
 clauses of $u$ and of $x$ with literals have two. So a connected, complete
 interaction is a cycle of instances, or a path whose two ends are
@@ -5236,7 +5236,7 @@ $P [\nil]$. A cycle holds no source, so its residual is $\emptyconf$. As
 $\lfree(u) = \lfree(x) = \zs$, $x \circ u = P [\nil] + C \emptyconf$ for
 some $C \in [0, \infty]$.
 
-For a leaf $k$ of $\alpha$ and $R \ge 1$, let $h_k^R$ be the total weight
+For a leaf $k$ of an atom and $R \ge 1$, let $h_k^R$ be the total weight
 of the walks from $k$, defined as the walks with $k$ in place of $\ell_0$,
 with $r \le R$. A walk from $k$ is $k, \ell_1$, or $k, j$ followed by a
 walk from $\sigma(j)$ for a leaf $j \ne \ell_1$, so
@@ -5298,6 +5298,145 @@ $G$. By Lemma~\ref{proofs:lem:walk-bound}, $x \circ u = P [\nil] + C
 \frac14$, and those through $\omega_{32} = 0$; a cycle of instances would
 pass through a clause $w_{32}(s)$, which $u$ lacks. So $x \circ u =
 \frac34 [\nil]$, which $\foc_{[1, \infty)}$ rejects. \qed
+
+\paragraph{The type $H$.} Every test $x$ of $H$ meets each $h_r$ in a
+scalar with a weight at least $1 - r > 0$ on $[\nil]$, so in a scalar of
+$M$; so $x + t [\nil]$ is a test for every $t \ge 0$, and $x$ meets every
+point of $H$ in a scalar of $M$. The scalar $[\nil]$ meets $h_r$ in $(2 -
+r) [\nil]$, so it is a test, which a point $p$ meets in $\lfree(p) +
+[\nil]$; so $\lfree(p)$ is a multiple of $[\nil]$, and $\lfree(x)$ is one
+too, as $x \circ h_r$ holds it.
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:linkable}.} (1) Let $L$ be
+the proof net, identify the leaves of $G_\gamma^*$ with those of $G$, and
+interpret every atom by $H$, so that $G$ and $G_\gamma$ stand for the same
+type. By Theorem~\ref{proofs:thm:every-formula}(1), $L$ is a point of
+$G_\gamma^* \tm (\gamma^* \tm \gamma)$. For a point $g$ of $G$, a test of
+$G_\gamma^*$, the series $g + h_r + [\sy a_\gamma^-(c)]$, with $h_r$ at
+the leaf $\gamma^*$, is a sum of tests of the three parts, so $L$ meets it
+in an accepted scalar. Let $x_r$ execute $L + h_r + [\sy a_\gamma^-(c)]$
+on the symbols of $\gamma^*$ and $\gamma$; staging gives $x_r \circ g = L
+\circ (g + h_r + [\sy a_\gamma^-(c)])$, so $x_r$ is a test of $G$. By
+Lemma~\ref{lem:stars}, the wire of $L$ between $\gamma$ and $\ell_0$
+becomes $[\sy a_{\ell_0}^-(c)]$, the wire between $\gamma^*$ and $\ell_1$
+becomes $r [\sy a_{\ell_1}^+(c), \nil]$, the scalar $(1 - r) [\nil]$ is
+added, and every other wire is a clause $[\sy a_j^+(y), \sy
+a_{\sigma(j)}^-(y)]$. Let $u$ be a uniform point of $G$. It has the shape
+of Lemma~\ref{proofs:lem:half-line-shape}, and the proof of
+Lemma~\ref{proofs:lem:walk-bound} applies to $x_r$, with the clause with
+$\nil$ now at $\ell_1$: the accepted interactions of $u + x_r$ are the
+clause $(1 - r) [\nil]$, the paths from $[\sy a_{\ell_0}^-(c)]$ to the
+clause at $\ell_1$ along the walks, with the residual $[\nil]$ and $r$
+times the weight of the walk, and cycles, with the residual $\emptyconf$.
+So $x_r \circ u = ((1 - r) + r P) [\nil] + C \emptyconf$, which $\foc$
+accepts. As $1 - r > 0$, $C = 0$ and $(1 - r) + r P \ge 1$; so $P \ge 1$,
+and $\lambda_{\ell_0}(c) \ge P$ by Lemma~\ref{proofs:lem:walk-bound}.
+
+(2) By~(1) and Lemma~\ref{proofs:lem:half-line-shape}, $\lambda_i(c) = 1$
+at every leaf $i$ of an atom $\alpha$, for every ground term $c$. So the
+$\lambda_j(c)$ over the leaves $j$ of $\alpha^*$ add up to $\sum_{i, j}
+\omega_{ij}(c) = \sum_i \lambda_i(c)$, the number of the leaves of
+$\alpha$, which is the number of the leaves of $\alpha^*$; as $\lambda_j(c)
+\le \lambda_j \le 1$, each is $1$. Theorem~\ref{proofs:thm:half-line} then
+makes every uniform point the series of a proof net, and conversely. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:budgets}.} (1) A series of
+$P_1(G)$ meets every point in a scalar of $M$, which $\foc$ accepts; and
+$z + t [\nil]$ meets a point $p$ in $z \circ p + t [\nil]$
+(Lemma~\ref{interfaces:lem-scalars}).
+
+(2) By the paragraph on $H$, $[\sy a^-(c)]$, a test of $H$, meets every
+point in a scalar of $M$, and every test meets $h_r$ in one; $\zs$ meets a
+point or a test $p$ of $H$ in $\lfree(p)$, a multiple of $[\nil]$.
+
+(3) First, if $z + (1 - \nu) [\nil]$ and $z + (2 - \nu) [\nil]$ are tests
+of a formula, for some $\nu \le 1$, then $z$ lies in $P_\nu$: for a point
+$p$, the accepted scalar $z \circ p + (2 - \nu) [\nil]$ has a positive
+weight on $[\nil]$, so $z \circ p = m [\nil]$, and then $m + 1 - \nu \ge
+1$.
+
+At $G \tp G'$, independent parts give $(z + z') \circ (g + g') = z \circ g
++ z' \circ g' = m [\nil]$ with $m \ge \mu + \mu'$, for points $g$ of $G$
+and $g'$ of $G'$. So $z + z' + t [\nil]$ meets every such sum in a scalar
+of $M$ when $t \ge 0$ and $t \ge 1 - \mu - \mu'$, and it is then a test of
+$G \tp G'$, whose tests are the series that every such sum passes
+(Theorem~\ref{thm:interval-formulas}(1)). With $\nu := \min(1, \mu +
+\mu')$, both $t = 1 - \nu$ and $t = 2 - \nu$ qualify, so $z + z' \in
+P_\nu$.
+
+At $G \tm G'$, by~(1), $z + t_1 [\nil]$ and $z' + t_2 [\nil]$ lie in $P_1$
+for $t_1 \ge 1 - \mu$ and $t_2 \ge 1 - \mu'$, so they are tests, and
+their sum is a test of $G \tm G'$; so $z + z' + t [\nil]$ is a test for
+every $t \ge 2 - \mu - \mu'$. If $\mu + \mu' \ge 1$, then $\nu := \mu +
+\mu' - 1$ has $1 - \nu = 2 - \mu - \mu'$, and $z + z' \in P_\nu$. If $\mu
++ \mu' < 1$, the test $z + z' + (2 - \mu - \mu') [\nil]$ meets every point
+$p$ in a scalar with a positive weight on $[\nil]$, so $(z + z') \circ p$
+is a multiple of $[\nil]$, and $z + z' \in P_0$. \qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:true-sets}.} Give each leaf
+the budget $1$ if it lies in $K$ and $0$ if not. On $\{0, 1\}$, $\min(1,
+\mu + \mu')$ is ``or'' and $\max(0, \mu + \mu' - 1)$ is ``and'', so by
+Lemma~\ref{proofs:lem:budgets}(2) and~(3) and induction, the series $z_K$,
+with $0 < r_j < 1$ at each leaf $j \in K$ of a dual, lies in $P_1(G)$,
+and it is a test of $G$. Let $u$ be a uniform point. By
+Lemma~\ref{proofs:lem:half-line-shape} and Lemma~\ref{lem:stars}, as each
+clause of $z_K$ with literals has one literal, $z_K \circ u$ is its
+literal-free part $\sum_j (1 - r_j) [\nil]$ plus, for each clause
+$w_{ij}(s)$ of $u$ with $i, j \in K$ and $s$ unifying with $c$, the
+capping at both ends, with the weight $r_j \, u(w_{ij}(s))$ and the
+residual $[\nil]$; a clause with an end outside $K$ has no cap there. So
+$\sum_j (1 - r_j) + \sum_{i, j} r_j \omega_{ij}(c) \ge 1$ for all the
+$r_j$ in $(0, 1)$, and letting every $r_j$ tend to $1$ gives the claim.
+\qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:kill}.} The tests of $A$ are the
+series $x$ that meet $[\sy a^+(c)]$ and $[\nil]$ in accepted scalars; the
+second is $\lfree(x) + [\nil]$, so $\lfree(x)$ is a multiple of $[\nil]$.
+
+(1) The series $[\nil]$, $[\sy a^-(y), \nil]$ and $[\sy a^-(c)]$, and
+$[\sy a^-(d)] + [\nil]$ for a ground term $d \ne c$, are tests of $A$:
+they meet $[\sy a^+(c)]$ in $[\nil]$, $[\nil]$, $\emptyconf$ and
+$[\nil]$, and $[\nil]$ in multiples of $[\nil]$. Let $v$ be a point. It
+meets $[\nil]$ in $\lfree(v) + [\nil]$, so $\lfree(v) = m [\nil]$ with $m
+\ge 0$. By Lemma~\ref{lem:stars}, it meets $[\sy a^-(y), \nil]$ in
+$\lfree(v) + \sum_E v(E) \, [\bar E, \nil^{k_E}]$, over its clauses $E$
+with $k_E \ge 1$ literals, with $\bar E$ the configuration of their plain
+terms; this scalar is accepted, so it is a multiple of $[\nil]$, and every
+clause of $v$ with literals is a single literal without plain terms: $v =
+m [\nil] + \sum_s v_s [\sy a^+(s)]$. The test $[\sy a^-(d)] + [\nil]$
+meets $v$ in $(m + 1) [\nil]$ plus the weight $\sum v_s$, over the $s$ that
+unify with $d$, on $\emptyconf$; so no $s$ with $v_s > 0$ unifies with a
+ground term other than $c$, and every such $s$ is $c$, as a term with a
+variable has two ground instances, with $\nil$ and with $(\nil, \nil)$ in
+place of its variables. So $v = m [\nil] + W [\sy a^+(c)]$, which meets
+$[\sy a^-(c)]$ in $m [\nil] + W \emptyconf$: either $W = 0$ and $m \ge 1$,
+or $m = 0$ and $W \ge 1$. In the second case, for $0 < b < 1$, the series
+$\frac{1 - b}{b} \sum_{k \ge 1} b^k [\sy a^-(c)^k]$ meets $[\sy a^+(c)]$
+in $\emptyconf$ and $[\nil]$ in $[\nil]$, so it is a test, and it meets $W
+[\sy a^+(c)]$ in $\frac{1 - b}{b} \sum_k (b W)^k \emptyconf$, which is
+infinite when $b W \ge 1$; so $W = 1$. Conversely, every test $x$ has
+$\lfree(x) = a [\nil]$, and it meets $m [\nil]$ in $(a + m) [\nil]$.
+
+(2) By induction on $G$, $[\nil]$ is a point and a test of $G$, and the
+literal-free parts of its points and tests are multiples of $[\nil]$. At a
+leaf this is~(1) and the remark above. At $G \tp G'$, a test $x$ meets
+the point $[\nil] + [\nil]$ in $\lfree(x) + 2 [\nil]$, so $\lfree(x)$ is a
+multiple of $[\nil]$, and then $x$ meets $[\nil]$ in an accepted scalar;
+$[\nil]$ meets every sum $g + g'$ of points in $[\nil] + \lfree(g) +
+\lfree(g')$, so it is a test, and every point $p$ meets it in $\lfree(p) +
+[\nil]$. A par is dual. So $\zs$, which meets a point $p$ in $\lfree(p)$,
+lies in $N_G$, and $z + [\nil]$ meets $p$ in $z \circ p + [\nil] = m
+[\nil]$ with $m \ge 1$. For $z \in N_G$ and $z' \in N_{G'}$, $z + z' +
+[\nil]$ meets every sum $g + g'$ of points in such a scalar, so it is a
+test of $G \tp G'$, and every point $p$ meets it in $(z + z') \circ p +
+[\nil]$, an accepted scalar with a positive weight on $[\nil]$; so $(z +
+z') \circ p$ is a multiple of $[\nil]$. For a test $x$ of $G$ and $z \in
+N_{G'}$, $x + z + [\nil]$ is a sum of tests of $G$ and $G'$, so a test of
+$G \tm G'$, and the same argument puts $x + z$ in $N_{G \tm G'}$.
+
+(3) The scalar $x \circ u$ is a multiple of $[\nil]$, and the accepted
+interactions with the residual $\emptyconf$ add up to its weight on
+$\emptyconf$. \qed
 
 \subsubsection{The proofs of Section~\ref{sec:finite-tests}}\label{proofs:app-finite}
 

@@ -550,3 +550,18 @@ label = "proofs:lem:walk-bound"
 
 [LOG-246]
 label = "proofs:rem:walk-witness"
+
+[LOG-247]
+label = "proofs:thm:linkable"
+
+[LOG-248]
+label = "proofs:lem:budgets"
+
+[LOG-249]
+label = "proofs:cor:true-sets"
+
+[LOG-250]
+label = "proofs:lem:kill"
+
+[LOG-251]
+label = "proofs:rem:d-half-line"

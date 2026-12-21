@@ -2733,7 +2733,9 @@ a gap, the design of Proposition~\ref{proofs:prop:register-design}, along
 a register direction and with a clause of $k$ literals for the scalar $s_k$
 of a family, turns the outcome $\sum_k s_k$ into $\sum_k P^k s_k$, where
 $P$ is a product of four of the weights $\lambda_j(c)$; so $P$ is $1$ or a
-scale factor.
+scale factor. At $\foc_{[1, \infty)}$ the tests of
+Section~\ref{sec:half-line} give a shorter proof
+(Remark~\ref{proofs:rem:d-half-line}).
 
 \paragraph{A fifth condition.} The scalar $\zs$ is a series on the
 interface of $D^* \tm D$ other than $\pi$, so \tgt\ types also need
@@ -3576,20 +3578,21 @@ Theorem~\ref{proofs:thm:every-formula}(2) leaves the proof nets, whose
 series are uniform points by part~(1).
 
 \paragraph{Walk tests.} Tests that read the weights at one leaf follow
-walks through the wires. Let $\alpha$ be an atom, $\ell_0$ a leaf of
-$\alpha$, $\ell_1$ a leaf of $\alpha^*$, $\sigma$ a map from the leaves of
-$\alpha^*$ other than $\ell_1$ to the leaves of $\alpha$, and $c$ a ground
-term. The \emph{walk test} of $(\ell_0, \ell_1, \sigma, c)$ is the series
+walks through the wires. Let $\ell_0$ be a leaf of an atom, $\ell_1$ a
+leaf of a dual, $\sigma$ a map from the leaves of duals other than
+$\ell_1$ to the leaves of atoms, and $c$ a ground term. The \emph{walk
+test} of $(\ell_0, \ell_1, \sigma, c)$ is the series
 \begin{leftdisplay}
 &[\sy a_{\ell_0}^-(c), \nil] + [\sy a_{\ell_1}^+(c)] + \textstyle\sum_j
   [\sy a_j^+(y), \sy a_{\sigma(j)}^-(y)],
 \end{leftdisplay}
-over the leaves $j \ne \ell_1$ of $\alpha^*$. A \emph{walk} is a list
-$\ell_0 = k_0, j_1, k_1, j_2, \dots, k_{r-1}, j_r = \ell_1$, with $r \ge
-1$, of leaves $k_q$ of $\alpha$ and $j_q$ of $\alpha^*$, such that $j_q
-\ne \ell_1$ and $k_q = \sigma(j_q)$ for $0 < q < r$; its \emph{weight} in
-a series is $\omega_{k_0 j_1}(c) \, \omega_{k_1 j_2}(c) \cdots
-\omega_{k_{r-1} j_r}(c)$.
+over the leaves $j \ne \ell_1$ of duals. A \emph{walk} is a list $\ell_0 =
+k_0, j_1, k_1, j_2, \dots, k_{r-1}, j_r = \ell_1$, with $r \ge 1$, of
+leaves $k_q$ of atoms and $j_q$ of duals, such that $j_q \ne \ell_1$ and
+$k_q = \sigma(j_q)$ for $0 < q < r$; its \emph{weight} in a series is
+$\omega_{k_0 j_1}(c) \, \omega_{k_1 j_2}(c) \cdots \omega_{k_{r-1}
+j_r}(c)$, where $\omega_{kj}(c) := 0$ when $k$ and $j$ are leaves of
+different atoms.
 
 \begin{lemma}[Walk bound]\label{proofs:lem:walk-bound}
 Let $u$ be a series on the interface of a unit-free formula $G$, with
@@ -3608,7 +3611,7 @@ Every clause of $u$ and of $x$ with literals has one literal or two, so an
 accepted interaction of $u + x$ is a path from the clause of $x$ at
 $\ell_0$ to the one at $\ell_1$, which follows a walk and leaves $[\nil]$
 with the weight of the walk, or a cycle, which leaves $\emptyconf$. A walk
-from a leaf $k$ of $\alpha$ is a wire from $k$ to $\ell_1$, or a wire from
+from a leaf $k$ of an atom is a wire from $k$ to $\ell_1$, or a wire from
 $k$ to a leaf $j \ne \ell_1$ followed by a walk from $\sigma(j)$; by
 induction on their length, the walks from $k$ have the total weight at
 most $\lambda_k(c) \le 1$ (Appendix~\ref{proofs:app-half-line}).
@@ -3625,6 +3628,130 @@ with $\sigma(2) = 3$ is a test of $G$, and it meets $u$ in $\frac34
 [\nil]$: the walk $1, 4$ has the weight $\frac12$, and the walk $1, 2, 3,
 4$ the weight $\frac14$. So $u$ is not a uniform point, and the bound of
 Lemma~\ref{proofs:lem:walk-bound} is strict here, as $\lambda_1(c) = 1$.
+\end{remark}
+% status: by hand, proof in the paper
+
+\paragraph{Linkable leaves.} Which walk tests are tests? Those that come
+from proofs. For a unit-free formula $G$, let $G_\gamma$ be $G$ with every
+atom replaced by one atom $\gamma$. A leaf $\ell_0$ of an atom of $G$ is
+\emph{linkable} when the formula $G_\gamma^* \tm (\gamma^* \tm \gamma)$
+has a proof net that pairs its last leaf $\gamma$ with the leaf $\ell_0$
+of $G_\gamma^*$. The proof net then pairs $\gamma^*$ with a leaf $\ell_1$
+of $G_\gamma^*$ that is a leaf of a dual in $G$, and each other leaf $j$
+of a dual of $G$ with a leaf $\sigma(j)$ of an atom. For a ground term
+$c$, let $H$ be the \tgt\ type whose points are the closure of the series
+$h_r := (1 - r) [\nil] + r [\sy a^+(c), \nil]$ for $0 < r < 1$; the clause
+$[\sy a^-(c)]$ meets each $h_r$ in $[\nil]$, so it is a test of $H$.
+
+\begin{theorem}[Linkable leaves]\label{proofs:thm:linkable}
+Consider \tgt\ types at $\foc_{[1, \infty)}$, and let $G$ be a unit-free
+formula.
+\begin{enumerate}
+\item If a leaf $\ell_0$ of $G$ is linkable, every uniform point of $G$
+  has $\lambda_{\ell_0}(c) \ge 1$ for every ground term $c$.
+\item If every leaf of an atom of $G$ is linkable, and each atom has as
+  many leaves as its dual, the uniform points of $G$ are exactly the
+  series of its proof nets.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+With every atom interpreted by $H$, the proof net is a uniform point of
+$G_\gamma^* \tm (\gamma^* \tm \gamma)$
+(Theorem~\ref{proofs:thm:every-formula}(1)), and executed against $[\sy
+a^-(c)]$ at its leaf $\gamma$ and $h_r$ at its leaf $\gamma^*$ it becomes
+a test of $G$: the walk test of $(\ell_0, \ell_1, \sigma, c)$, with the
+plain term $\nil$ moved from $\ell_0$ to $\ell_1$, the weight $r$ on the
+clause at $\ell_1$, and $(1 - r) [\nil]$ added. It meets a uniform point
+in $((1 - r) + r P) [\nil] + C \emptyconf$, as in
+Lemma~\ref{proofs:lem:walk-bound}; so $C = 0$, $P \ge 1$ and
+$\lambda_{\ell_0}(c) \ge P$ (Appendix~\ref{proofs:app-half-line}).
+Part~(2) follows by counting: the weights at the leaves of each atom then
+add up to the number of its leaves, which is also the number of the leaves
+of its dual, where they are at most $1$.
+
+\paragraph{Budgets.} Tests built from $[\sy a^-(c)]$ and the $h_r$ alone
+read sums of weights. With every atom interpreted by $H$, let $P_\mu(G)$,
+for a formula $G$ and a number $\mu \ge 0$, be the set of the series that
+meet every point of $G$ in a scalar $m [\nil]$ with $\mu \le m < \infty$.
+
+\begin{lemma}[Budgets]\label{proofs:lem:budgets}
+Consider \tgt\ types at $\foc_{[1, \infty)}$, with every atom interpreted
+by $H$.
+\begin{enumerate}
+\item The series of $P_1(G)$ are tests of $G$, and $z + t [\nil] \in
+  P_{\mu + t}(G)$ for $z \in P_\mu(G)$ and $t \ge 0$.
+\item At a leaf of an atom, $[\sy a^-(c)]$ lies in $P_1$; at a leaf of a
+  dual, so does $h_r$; and $\zs$ lies in $P_0$ at every leaf.
+\item For $z \in P_\mu(G)$ and $z' \in P_{\mu'}(G')$, with $\mu, \mu' \le
+  1$, $z + z'$ lies in $P_{\min(1, \mu + \mu')}(G \tp G')$ and in
+  $P_{\max(0, \mu + \mu' - 1)}(G \tm G')$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{corollary}[True sets of leaves]\label{proofs:cor:true-sets}
+Let $K$ be a set of leaves of a unit-free formula $G$ such that $G$ is
+true when the leaves in $K$ are true and the others false, with a tensor
+read as ``or'' and a par as ``and''. At $\foc_{[1, \infty)}$, every
+uniform point of $G$ has $\sum \omega_{ij}(c) \ge 1$, over the leaves $i
+\in K$ of atoms and $j \in K$ of duals, for every ground term $c$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The budgets of Lemma~\ref{proofs:lem:budgets}(3) compute the truth value
+of $G$ on $\{0, 1\}$, so the sum $z_K$ of the clauses $[\sy a_i^-(c)]$ at
+the leaves $i \in K$ of atoms and of the series $h_{r_j}$ at the leaves $j
+\in K$ of duals is a test. It caps a clause $w_{ij}(s)$ of a uniform point
+at both ends exactly when $i, j \in K$ and $s$ unifies with $c$, so it
+meets the point in $\bigl(\sum_j (1 - r_j) + \sum_{i, j} r_j
+\omega_{ij}(c)\bigr) [\nil]$, and the corollary follows as every $r_j$
+tends to $1$.
+
+\paragraph{Kill tests.} Another type removes wires. For a ground term
+$c$, let $A$ be the \tgt\ type whose points are the closure of $[\sy
+a^+(c)]$ and $[\nil]$, and, with every atom interpreted by $A$, let $N_G$
+be the set of the series that meet every point of a formula $G$ in a
+multiple of $[\nil]$, with any weight $m \ge 0$.
+
+\begin{lemma}[Kill tests]\label{proofs:lem:kill}
+Consider \tgt\ types at $\foc_{[1, \infty)}$, with every atom interpreted
+by $A$.
+\begin{enumerate}
+\item The points of $A$ are $[\sy a^+(c)]$ and the scalars $m [\nil]$
+  with $1 \le m < \infty$.
+\item For every formula $G$, $\zs \in N_G$, and $z + [\nil]$ is a test of
+  $G$ for every $z \in N_G$. For formulas $G$ and $G'$, $N_G + N_{G'}
+  \subseteq N_{G \tp G'}$, and $x + z \in N_{G \tm G'}$ for every test $x$
+  of $G$ and every $z \in N_{G'}$.
+\item If $x \in N_G$, every uniform point $u$ of $G$ meets $x$ in a
+  multiple of $[\nil]$; so the accepted interactions of $u + x$ with the
+  residual $\emptyconf$ have the total weight $0$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The \emph{detectors} $[\sy a_i^-(c)]$, at a leaf $i$ of an atom, and $[\sy
+a_j^+(c)]$, at a leaf $j$ of a dual, are a test and a point of $A$; a
+detector at each end caps a clause $w_{ij}(s)$, with $s$ unifying with
+$c$, with the residual $\emptyconf$. So a series of $N_G$ with detectors at
+$i$ and $j$ shows that $\omega_{ij}(c) = 0$ for every uniform point.
+
+\begin{remark}[$D^* \tm D$ again]\label{proofs:rem:d-half-line}
+These tests give a short proof that $\pi$ is the only uniform point of
+$D^* \tm D$ at $\foc_{[1, \infty)}$ (Theorem~\ref{proofs:thm:gain}(4)).
+Number the leaves of $D$ from $1$ to $4$, and let $j'$ be the leaf of
+$D^*$ that dualises $j$; the leaves of atoms are $1$, $3$, $2'$ and $4'$.
+The detectors at the four leaves of $D^*$ add up to a test of $D^*$, which
+lies in $N_{D^* \tm D}$ by Lemma~\ref{proofs:lem:kill}(2), as $\zs \in
+N_D$; so $\omega_{2'1'}(c) = \omega_{4'3'}(c) = 0$. The leaves of $D^*$
+and one leaf of $D$ form a set $K$ as in
+Corollary~\ref{proofs:cor:true-sets}, which then gives $\omega_{11'}(c)
+\ge 1$, $\omega_{2'2}(c) \ge 1$, $\omega_{33'}(c) \ge 1$ and
+$\omega_{4'4}(c) \ge 1$, with the leaf $1$, $2$, $3$ or $4$ of $D$. So
+$\lambda_\ell(c) \ge 1$ at all eight leaves, and by
+Theorem~\ref{proofs:thm:half-line} a uniform point is the series of a
+proof net of $D^* \tm D$, which is $\pi$.
 \end{remark}
 % status: by hand, proof in the paper
 

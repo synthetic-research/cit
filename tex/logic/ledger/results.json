@@ -665,6 +665,7 @@
     "proofs:thm:diagonal-classes",
     "proofs:cor:one-term",
     "proofs:lem:leaves-without-wires",
+    "proofs:lem:budgets",
     "copying:prop-infinite"
    ],
    "fingerprint": "5a00b7683c758b5e",
@@ -2335,6 +2336,7 @@
     "proofs:prop:q-plus",
     "proofs:lem:symmetries",
     "proofs:rem:walk-witness",
+    "proofs:lem:budgets",
     "lem:karoubi",
     "thm:exponential-types",
     "prop:no-cofree"
@@ -2958,13 +2960,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5445,
-     "end_line": 5581
+     "line": 5584,
+     "end_line": 5720
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5607,
-     "end_line": 5625
+     "line": 5746,
+     "end_line": 5764
     }
    ],
    "cites": [
@@ -3717,6 +3719,9 @@
     "proofs:lem:half-line-shape",
     "proofs:thm:half-line",
     "proofs:rem:walk-witness",
+    "proofs:thm:linkable",
+    "proofs:cor:true-sets",
+    "proofs:lem:kill",
     "lem:caps",
     "cor:exact-focus",
     "lem:cappings-mult",
@@ -4791,7 +4796,8 @@
     "proofs:cor:ground-designs",
     "proofs:prop:scale-points",
     "proofs:rem:counting-focus",
-    "proofs:cor:every-formula"
+    "proofs:cor:every-formula",
+    "proofs:rem:d-half-line"
    ],
    "fingerprint": "8dee5e22d511a2e9",
    "proof_fingerprint": "94654139d575afb3",
@@ -4806,8 +4812,8 @@
    "title": "Five conditions",
    "label": "proofs:prop:five-conditions",
    "file": "sections/s5-proofs.tex",
-   "line": 2765,
-   "end_line": 2784,
+   "line": 2767,
+   "end_line": 2786,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4850,8 +4856,8 @@
    "title": "Diagonal classes",
    "label": "proofs:thm:diagonal-classes",
    "file": "sections/s5-proofs.tex",
-   "line": 2851,
-   "end_line": 2856,
+   "line": 2853,
+   "end_line": 2858,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4889,8 +4895,8 @@
    "title": "Wires on an outcome",
    "label": "proofs:lem:wires",
    "file": "sections/s5-proofs.tex",
-   "line": 2876,
-   "end_line": 2897,
+   "line": 2878,
+   "end_line": 2899,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4922,8 +4928,8 @@
    "title": "The uniform points at $\\foc_{N, h}$",
    "label": "proofs:cor:one-term",
    "file": "sections/s5-proofs.tex",
-   "line": 2900,
-   "end_line": 2914,
+   "line": 2902,
+   "end_line": 2916,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4964,8 +4970,8 @@
    "title": "One-term foci",
    "label": "proofs:rem:one-term-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 2935,
-   "end_line": 2957,
+   "line": 2937,
+   "end_line": 2959,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4999,8 +5005,8 @@
    "title": "Symmetries",
    "label": "proofs:lem:symmetries",
    "file": "sections/s5-proofs.tex",
-   "line": 2978,
-   "end_line": 2984,
+   "line": 2980,
+   "end_line": 2986,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5037,8 +5043,8 @@
    "title": "Leaves without wires",
    "label": "proofs:lem:leaves-without-wires",
    "file": "sections/s5-proofs.tex",
-   "line": 2994,
-   "end_line": 3008,
+   "line": 2996,
+   "end_line": 3010,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5075,8 +5081,8 @@
    "title": "Wires at every leaf",
    "label": "proofs:cor:wires-every-leaf",
    "file": "sections/s5-proofs.tex",
-   "line": 3011,
-   "end_line": 3015,
+   "line": 3013,
+   "end_line": 3017,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5108,8 +5114,8 @@
    "title": "Ground designs",
    "label": "proofs:cor:ground-designs",
    "file": "sections/s5-proofs.tex",
-   "line": 3025,
-   "end_line": 3033,
+   "line": 3027,
+   "end_line": 3035,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5143,8 +5149,8 @@
    "title": "Scale factors give uniform points",
    "label": "proofs:prop:scale-points",
    "file": "sections/s5-proofs.tex",
-   "line": 3049,
-   "end_line": 3059,
+   "line": 3051,
+   "end_line": 3061,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5180,8 +5186,8 @@
    "title": "A counting focus",
    "label": "proofs:rem:counting-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 3081,
-   "end_line": 3093,
+   "line": 3083,
+   "end_line": 3095,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5216,8 +5222,8 @@
    "title": "Registers",
    "label": "proofs:lem:registers",
    "file": "sections/s5-proofs.tex",
-   "line": 3274,
-   "end_line": 3290,
+   "line": 3276,
+   "end_line": 3292,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5253,8 +5259,8 @@
    "title": "Shapes",
    "label": "proofs:lem:shape",
    "file": "sections/s5-proofs.tex",
-   "line": 3327,
-   "end_line": 3343,
+   "line": 3329,
+   "end_line": 3345,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5299,8 +5305,8 @@
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3377,
-   "end_line": 3400,
+   "line": 3379,
+   "end_line": 3402,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5327,7 +5333,8 @@
     "rem:slack",
     "proofs:cor:every-formula",
     "proofs:rem:tame-foci",
-    "proofs:thm:half-line"
+    "proofs:thm:half-line",
+    "proofs:thm:linkable"
    ],
    "fingerprint": "0ce16ecbfee48098",
    "proof_fingerprint": "b33252225a15861c",
@@ -5342,8 +5349,8 @@
    "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3412,
-   "end_line": 3443,
+   "line": 3414,
+   "end_line": 3445,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5379,8 +5386,8 @@
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 3469,
-   "end_line": 3489,
+   "line": 3471,
+   "end_line": 3491,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5411,8 +5418,8 @@
    "title": "Shapes at $\\foc_{[1, \\infty)}$",
    "label": "proofs:lem:half-line-shape",
    "file": "sections/s5-proofs.tex",
-   "line": 3526,
-   "end_line": 3535,
+   "line": 3528,
+   "end_line": 3537,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5433,7 +5440,9 @@
    "cited_by": [
     "proofs:thm:half-line",
     "proofs:lem:walk-bound",
-    "proofs:rem:walk-witness"
+    "proofs:rem:walk-witness",
+    "proofs:thm:linkable",
+    "proofs:cor:true-sets"
    ],
    "fingerprint": "8f29b2684ccb73a0",
    "proof_fingerprint": "1bdd8ea0113891c4",
@@ -5448,8 +5457,8 @@
    "title": "Proof nets at $\\foc_{[1, \\infty)}$",
    "label": "proofs:thm:half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 3554,
-   "end_line": 3561,
+   "line": 3556,
+   "end_line": 3563,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5469,7 +5478,10 @@
     "proofs:thm:every-formula"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:thm:linkable",
+    "proofs:rem:d-half-line"
+   ],
    "fingerprint": "2e6ef3f834a251da",
    "proof_fingerprint": "13284741c5e5521f",
    "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$, and let $u$ be a uniform\npoint of a unit-free formula $G$. Then $u$ is the series of a proof net of\n$G$ exactly when $\\lambda_\\ell(c) \\ge 1$ for every leaf $\\ell$ of $G$ and\nevery ground term $c$. So the uniform points of $G$ are exactly the series\nof its proof nets exactly when every uniform point of $G$ meets these\ninequalities.",
@@ -5483,8 +5495,8 @@
    "title": "Walk bound",
    "label": "proofs:lem:walk-bound",
    "file": "sections/s5-proofs.tex",
-   "line": 3594,
-   "end_line": 3604,
+   "line": 3597,
+   "end_line": 3607,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5502,10 +5514,11 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "proofs:rem:walk-witness"
+    "proofs:rem:walk-witness",
+    "proofs:thm:linkable"
    ],
    "fingerprint": "371534b67b4b734c",
-   "proof_fingerprint": "41a7a1402ead3f30",
+   "proof_fingerprint": "ff4093879de3203e",
    "statement": "Let $u$ be a series on the interface of a unit-free formula $G$, with\n$\\lfree(u) = \\zs$, whose clauses with literals are clauses $w_{ij}(s)$,\nand with $\\lambda_\\ell \\le 1$ at every leaf $\\ell$. Then the walk test $x$\nof $(\\ell_0, \\ell_1, \\sigma, c)$ meets $u$ in $P [\\nil] + C \\emptyconf$,\nwhere $C \\in [0, \\infty]$ and the total weight $P$ of the walks satisfies\n$P \\le \\lambda_{\\ell_0}(c)$. So if $x$ is a test of $G$ in some\ninterpretation by \\tgt\\ types at $\\foc_{[1, \\infty)}$, every uniform point\nof $G$ has $\\lambda_{\\ell_0}(c) \\ge P \\ge 1$, or meets $x$ in a multiple\nof $\\emptyconf$.",
    "checks": []
   },
@@ -5517,8 +5530,8 @@
    "title": "The shape is not enough",
    "label": "proofs:rem:walk-witness",
    "file": "sections/s5-proofs.tex",
-   "line": 3616,
-   "end_line": 3628,
+   "line": 3619,
+   "end_line": 3631,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5545,15 +5558,185 @@
    "checks": []
   },
   {
-   "id": "LOG-070",
+   "id": "LOG-247",
    "kind": "theorem",
    "name": "Theorem",
    "number": "5.73",
+   "title": "Linkable leaves",
+   "label": "proofs:thm:linkable",
+   "file": "sections/s5-proofs.tex",
+   "line": 3646,
+   "end_line": 3656,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5310,
+     "end_line": 5341
+    }
+   ],
+   "cites": [
+    "proofs:thm:every-formula",
+    "lem:stars",
+    "proofs:lem:half-line-shape",
+    "proofs:lem:walk-bound",
+    "proofs:thm:half-line"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e5fb3b326c814ddf",
+   "proof_fingerprint": "e3bc0457512a85a5",
+   "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$, and let $G$ be a unit-free\nformula.\n\\begin{enumerate}\n\\item If a leaf $\\ell_0$ of $G$ is linkable, every uniform point of $G$\n  has $\\lambda_{\\ell_0}(c) \\ge 1$ for every ground term $c$.\n\\item If every leaf of an atom of $G$ is linkable, and each atom has as\n  many leaves as its dual, the uniform points of $G$ are exactly the\n  series of its proof nets.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-248",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.74",
+   "title": "Budgets",
+   "label": "proofs:lem:budgets",
+   "file": "sections/s5-proofs.tex",
+   "line": 3678,
+   "end_line": 3690,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5343,
+     "end_line": 5374
+    }
+   ],
+   "cites": [
+    "interfaces:lem-scalars",
+    "thm:interval-formulas"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:true-sets"
+   ],
+   "fingerprint": "bf9ec42833ef366f",
+   "proof_fingerprint": "cc1813228a8eb58f",
+   "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$, with every atom interpreted\nby $H$.\n\\begin{enumerate}\n\\item The series of $P_1(G)$ are tests of $G$, and $z + t [\\nil] \\in\n  P_{\\mu + t}(G)$ for $z \\in P_\\mu(G)$ and $t \\ge 0$.\n\\item At a leaf of an atom, $[\\sy a^-(c)]$ lies in $P_1$; at a leaf of a\n  dual, so does $h_r$; and $\\zs$ lies in $P_0$ at every leaf.\n\\item For $z \\in P_\\mu(G)$ and $z' \\in P_{\\mu'}(G')$, with $\\mu, \\mu' \\le\n  1$, $z + z'$ lies in $P_{\\min(1, \\mu + \\mu')}(G \\tp G')$ and in\n  $P_{\\max(0, \\mu + \\mu' - 1)}(G \\tm G')$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-249",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.75",
+   "title": "True sets of leaves",
+   "label": "proofs:cor:true-sets",
+   "file": "sections/s5-proofs.tex",
+   "line": 3693,
+   "end_line": 3699,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5376,
+     "end_line": 5390
+    }
+   ],
+   "cites": [
+    "proofs:lem:budgets",
+    "proofs:lem:half-line-shape",
+    "lem:stars"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:rem:d-half-line"
+   ],
+   "fingerprint": "380303a5fc625dcc",
+   "proof_fingerprint": "4bc824c4d8ec3bbc",
+   "statement": "Let $K$ be a set of leaves of a unit-free formula $G$ such that $G$ is\ntrue when the leaves in $K$ are true and the others false, with a tensor\nread as ``or'' and a par as ``and''. At $\\foc_{[1, \\infty)}$, every\nuniform point of $G$ has $\\sum \\omega_{ij}(c) \\ge 1$, over the leaves $i\n\\in K$ of atoms and $j \\in K$ of duals, for every ground term $c$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-250",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.76",
+   "title": "Kill tests",
+   "label": "proofs:lem:kill",
+   "file": "sections/s5-proofs.tex",
+   "line": 3717,
+   "end_line": 3731,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 5392,
+     "end_line": 5439
+    }
+   ],
+   "cites": [
+    "lem:stars"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:rem:d-half-line"
+   ],
+   "fingerprint": "63e4338b523150ba",
+   "proof_fingerprint": "d62cb7a0153ac98e",
+   "statement": "Consider \\tgt\\ types at $\\foc_{[1, \\infty)}$, with every atom interpreted\nby $A$.\n\\begin{enumerate}\n\\item The points of $A$ are $[\\sy a^+(c)]$ and the scalars $m [\\nil]$\n  with $1 \\le m < \\infty$.\n\\item For every formula $G$, $\\zs \\in N_G$, and $z + [\\nil]$ is a test of\n  $G$ for every $z \\in N_G$. For formulas $G$ and $G'$, $N_G + N_{G'}\n  \\subseteq N_{G \\tp G'}$, and $x + z \\in N_{G \\tm G'}$ for every test $x$\n  of $G$ and every $z \\in N_{G'}$.\n\\item If $x \\in N_G$, every uniform point $u$ of $G$ meets $x$ in a\n  multiple of $[\\nil]$; so the accepted interactions of $u + x$ with the\n  residual $\\emptyconf$ have the total weight $0$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-251",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.77",
+   "title": "$D^* \\tm D$ again",
+   "label": "proofs:rem:d-half-line",
+   "file": "sections/s5-proofs.tex",
+   "line": 3740,
+   "end_line": 3755,
+   "section": "5.6",
+   "section_title": "A focus with a half-line of weights",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "proofs:thm:gain",
+    "proofs:lem:kill",
+    "proofs:cor:true-sets",
+    "proofs:thm:half-line"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "63fb4924d604be2b",
+   "proof_fingerprint": null,
+   "statement": "These tests give a short proof that $\\pi$ is the only uniform point of\n$D^* \\tm D$ at $\\foc_{[1, \\infty)}$ (Theorem~\\ref{proofs:thm:gain}(4)).\nNumber the leaves of $D$ from $1$ to $4$, and let $j'$ be the leaf of\n$D^*$ that dualises $j$; the leaves of atoms are $1$, $3$, $2'$ and $4'$.\nThe detectors at the four leaves of $D^*$ add up to a test of $D^*$, which\nlies in $N_{D^* \\tm D}$ by Lemma~\\ref{proofs:lem:kill}(2), as $\\zs \\in\nN_D$; so $\\omega_{2'1'}(c) = \\omega_{4'3'}(c) = 0$. The leaves of $D^*$\nand one leaf of $D$ form a set $K$ as in\nCorollary~\\ref{proofs:cor:true-sets}, which then gives $\\omega_{11'}(c)\n\\ge 1$, $\\omega_{2'2}(c) \\ge 1$, $\\omega_{33'}(c) \\ge 1$ and\n$\\omega_{4'4}(c) \\ge 1$, with the leaf $1$, $2$, $3$ or $4$ of $D$. So\n$\\lambda_\\ell(c) \\ge 1$ at all eight leaves, and by\nTheorem~\\ref{proofs:thm:half-line} a uniform point is the series of a\nproof net of $D^* \\tm D$, which is $\\pi$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-070",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.78",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 3695,
-   "end_line": 3705,
+   "line": 3822,
+   "end_line": 3832,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5562,8 +5745,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5304,
-     "end_line": 5346
+     "line": 5443,
+     "end_line": 5485
     }
    ],
    "cites": [
@@ -5585,12 +5768,12 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.74",
+   "number": "5.79",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 3740,
-   "end_line": 3754,
+   "line": 3867,
+   "end_line": 3881,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5599,8 +5782,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5348,
-     "end_line": 5369
+     "line": 5487,
+     "end_line": 5508
     }
    ],
    "cites": [
@@ -5620,12 +5803,12 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.75",
+   "number": "5.80",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3775,
-   "end_line": 3782,
+   "line": 3902,
+   "end_line": 3909,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5634,8 +5817,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5371,
-     "end_line": 5389
+     "line": 5510,
+     "end_line": 5528
     }
    ],
    "cites": [
@@ -5657,12 +5840,12 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.76",
+   "number": "5.81",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3790,
-   "end_line": 3797,
+   "line": 3917,
+   "end_line": 3924,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5671,8 +5854,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5391,
-     "end_line": 5443
+     "line": 5530,
+     "end_line": 5582
     }
    ],
    "cites": [
@@ -5693,12 +5876,12 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.77",
+   "number": "5.82",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 3884,
-   "end_line": 3896,
+   "line": 4011,
+   "end_line": 4023,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5707,8 +5890,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5583,
-     "end_line": 5605
+     "line": 5722,
+     "end_line": 5744
     }
    ],
    "cites": [
