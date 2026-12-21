@@ -577,3 +577,24 @@ label = "proofs:lem:positive-answers"
 
 [LOG-255]
 label = "proofs:rem:answer-no"
+
+[LOG-256]
+label = "proofs:lem:composites"
+
+[LOG-257]
+label = "proofs:cor:powers"
+
+[LOG-258]
+label = "proofs:thm:one-term-gap"
+
+[LOG-259]
+label = "proofs:lem:levelled-register"
+
+[LOG-320]
+label = "proofs:cor:levelled-scale"
+
+[LOG-321]
+label = "proofs:prop:levelled-gap"
+
+[LOG-322]
+label = "proofs:thm:focus-lv"

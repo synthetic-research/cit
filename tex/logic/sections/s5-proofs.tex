@@ -2737,6 +2737,59 @@ scale factor. At $\foc_{[1, \infty)}$ the tests of
 Section~\ref{sec:half-line} give a shorter proof
 (Remark~\ref{proofs:rem:d-half-line}).
 
+\paragraph{Composites and renamings.} In a \tgt\ interpretation the
+points of $D^* \tm D$ are the maps $D \to D$
+(Theorem~\ref{thm:interval-formulas}(2)), and maps compose; so the uniform
+points of $D^* \tm D$ compose, as morphisms of $\Prog$. For a bijection
+$h$ of the set of symbols and a series $\sigma$, let $h(\sigma)$ be
+$\sigma$ with each symbol $\sy b$ inside its terms, in the arguments of
+its literals and in its plain terms, replaced by $h(\sy b)$; the symbols
+of its literals stay. We write $h(\foc) = \foc$ when $\foc$ accepts $h(s)$
+exactly when it accepts $s$.
+
+\begin{lemma}[Composites and renamings]\label{proofs:lem:composites}
+Fix a focus, and consider \tgt\ types.
+\begin{enumerate}
+\item If $\sigma$ and $\tau$ are uniform points of $D^* \tm D$, so is
+  $\tau \circ \sigma$.
+\item Let $\sigma = r + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ and $\tau =
+  r' + \sum_{j, s} \tau(w_j(s)) \, w_j(s)$, for scalars $r$ and $r'$. Then
+  \begin{leftdisplay}
+  &\tau \circ \sigma = r + r' + \textstyle\sum_j \sum_{s, s'}
+    \sigma(w_j(s)) \, \tau(w_j(s')) \, w_j(s \vartheta),
+  \end{leftdisplay}
+  over the terms $s$ and $s'$, renamed apart, that unify, with a
+  principal unifier $\vartheta$. So at every leaf $j$ and every ground
+  term $c$, $\lambda_j(c)$ of $\tau \circ \sigma$ is the product of
+  $\lambda_j(c)$ of $\sigma$ and of $\tau$, and $\lambda_j$ of $\tau \circ
+  \sigma$ is at most the product of $\lambda_j$ of $\sigma$ and of
+  $\tau$.
+\item If $h(\foc) = \foc$ for a bijection $h$ of the set of symbols, then
+  $h(\sigma)$ is a uniform point of $D^* \tm D$ whenever $\sigma$ is one.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Powers]\label{proofs:cor:powers}
+Fix a focus, consider \tgt\ types, and let every uniform point of $D^*
+\tm D$ be a series $r + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ for a scalar
+$r$. If, for a leaf $j$, a ground term $c$ and a number $\kappa > 0$,
+every uniform point has $\lambda_j(c) \ge \kappa$, then every uniform
+point has $\lambda_j(c) \ge 1$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The composite $\sigma \circ \dots \circ \sigma$ of $n$ copies of a
+uniform point $\sigma$ is a uniform point of this form, with the weight
+$\lambda_j(c)^n \ge \kappa$, by the lemma; so $\lambda_j(c) \ge 1$. Under
+the hypotheses of Theorem~\ref{proofs:thm:gain}(4) every uniform point has
+this form, with $\lambda_j \le 1$, and then $\lambda_j(c) = 1$. In the
+lemma (Appendix~\ref{proofs:app-closed-wire}), part~(1) holds as $(\tau
+\circ \sigma) \circ g = \tau \circ (\sigma \circ g)$ for every point $g$
+of $D$; in~(2) an interaction of $\sigma + \tau$ links one clause $w_j(s)$
+of each; and in~(3) the renaming commutes with unification, and so with
+execution.
+
 \paragraph{A fifth condition.} The scalar $\zs$ is a series on the
 interface of $D^* \tm D$ other than $\pi$, so \tgt\ types also need
 \begin{enumerate}
@@ -2832,19 +2885,25 @@ plain term, a ground term $q_1$, and let $h > 0$. A focus $\foc$ is a
 \item[(e)] each scalar that it accepts vanishes off the ground
   configurations with at most one plain term.
 \end{enumerate}
-Let $N$ be a set of scalars other than $\zs$, each with the weight $0$ on
-$[\nil]$ and vanishing off the ground configurations with at most one
-plain term, such that $\sup_{s \in N} s(E) < \infty$ for every
-configuration $E$; and let $\foc_{N, h}$ accept exactly the scalars of
-$N$ and the $\lambda [\nil]$ with $\lambda \ge h$. It is a one-term focus
-along $[\nil]$. An \emph{anchor} of $N$ is a scalar $s^* \in N$ such
-that the set $T(s^*)$ of the numbers $t > 0$ with $t s^* \in N$ has a
-positive infimum. Thus $\foc_{\mathrm{sw}} = \foc_{\{\emptyconf\}, 1}$,
-with the anchor $\emptyconf$; and for a bounded set $T$ of positive
-numbers with a positive infimum, $\foc_{T, h} := \foc_{N, h}$ with $N :=
-\{t \emptyconf : t \in T\}$ has the anchor $t \emptyconf$ for each $t \in
-T$. For ground terms $c$ and $d$, possibly equal, and $\lambda = (\lambda_1,
-\dots, \lambda_4)$, let
+Let $N_\foc(E_1)$ be the set of the scalars other than $\zs$ that $\foc$
+accepts with the weight $0$ on $E_1$. By~(c) there is a least number $h_0
+\ge 0$ with $(h_0, \infty) \subseteq S_\foc(E_1)$, and $\foc$ has a
+\emph{gap} when $h_0 > 0$, that is, when $S_\foc(E_1)$ does not include
+$(0, \infty)$. Let $N$ be a nonempty set of scalars other than $\zs$,
+each with the weight $0$ on $[\nil]$ and vanishing off the ground
+configurations with at most one plain term, such that $\sup_{s \in N} s(E)
+< \infty$ for every configuration $E$; and let $\foc_{N, h}$ accept
+exactly the scalars of $N$ and the $\lambda [\nil]$ with $\lambda \ge h$.
+It is a one-term focus along $[\nil]$, with the gap $h$ and
+$N_{\foc_{N, h}}([\nil]) = N$. An \emph{anchor} of $N$ is a scalar $s^*
+\in N$ such that the set $T(s^*)$ of the numbers $t > 0$ with $t s^* \in
+N$ has a positive infimum. Thus $\foc_{\mathrm{sw}} =
+\foc_{\{\emptyconf\}, 1}$, with the anchor $\emptyconf$; and for a
+nonempty bounded set $T$ of positive numbers, $\foc_{T, h} := \foc_{N,
+h}$ with $N := \{t \emptyconf : t \in T\}$, which has the anchor $t
+\emptyconf$ for each $t \in T$ when $\inf T > 0$. For ground terms $c$
+and $d$, possibly equal, and $\lambda = (\lambda_1, \dots, \lambda_4)$,
+let
 \begin{leftdisplay}
 &\pi_{c, d}(\lambda) := \lambda_1 w_1(c) + \lambda_2 w_2(c) + \lambda_3
   w_3(d) + \lambda_4 w_4(d).
@@ -2899,9 +2958,26 @@ d)$-diagonal, and $0$ otherwise.
 \end{lemma}
 % status: by hand, proof in the paper
 
+\begin{theorem}[One-term foci with a gap]\label{proofs:thm:one-term-gap}
+Let $\foc$ be a one-term focus along $E_1$ with a gap and with
+$N_\foc(E_1)$ not empty, and consider \tgt\ types. Whether $\foc$ accepts
+$\zs$ or not, the uniform points of $D^* \tm D$ are exactly
+\begin{enumerate}
+\item $\pi$;
+\item the series $\rho E_1 + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ with
+  $\lambda_j \le 1$ at every leaf $j$, and $\lambda_j = 0$ at some leaf;
+\item the series $\rho E_1 + \pi_{c, d}(\lambda)$ with ground terms $c$
+  and $d$, possibly equal, and $0 < \lambda_j \le 1$ for $j = 1, \dots,
+  4$;
+\end{enumerate}
+where in~(2) and~(3) $\rho > 0$ and $[\rho, \infty) \subseteq
+S_\foc(E_1)$.
+\end{theorem}
+% status: by hand, proof in the paper
+
 \begin{corollary}[The uniform points at $\foc_{N, h}$]\label{proofs:cor:one-term}
-Let $N$ have an anchor, and consider \tgt\ types. The uniform points of
-$D^* \tm D$ at $\foc_{N, h}$ are exactly
+For every $N$, consider \tgt\ types. The uniform points of $D^* \tm D$ at
+$\foc_{N, h}$ are exactly
 \begin{enumerate}
 \item $\pi$;
 \item the series $\rho [\nil] + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$
@@ -2919,20 +2995,31 @@ $h = 1$, and at $\foc_{T, h}$.
 So at $\foc_{\mathrm{sw}}$ the uniform points of $D^* \tm D$ are known
 exactly; besides $\pi$ they include $r [\nil] + \lambda_1 w_1(c)$, with
 $r \ge 1$ and $0 < \lambda_1 \le 1$, and $r [\nil] + \pi_{c, d}(\lambda)$.
-The proof (Appendix~\ref{proofs:app-closed-wire}) takes the shape from
-Theorem~\ref{proofs:thm:gain}(4) and reads $\rho$ and the weights
-$\lambda_j(c)$ with a \emph{twisted register}: the atom of $\alpha$ is
-generated by the points $\sum_E s^*(E) \, [\sy a^+(s), E]$ and $h [\nil] +
-[\sy a^+(s), \nil]$ for $s = c, d$, and a test of $D$ joins the leaf $1$
-at $c$ to the leaf $2$ at $d$. Its outcome $t_0 s^*$, for $t_0 \in
-T(s^*)$, becomes $\rho [\nil] + P t_0 s^*$ under $\sigma$, with $P :=
-\lambda_1(c) \lambda_2(d) \lambda_3(q_0) \lambda_4(q_1)$. For $\rho = 0$
-the anchor forces $P = 1$, so $\sigma = \pi$; for $\rho > 0$, $P = 0$ in
-both orientations, which leaves a leaf without wires or a single ground
-term on each atom. Conversely, by Lemma~\ref{proofs:lem:wires}, an outcome
-on $[\nil]$ keeps a weight between $\rho$ and $\rho$ plus its own, and the
-other outcomes keep only $\rho [\nil]$, as their classes meet all four
-leaves and are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}).
+The corollary is the theorem at $\foc_{N, h}$, where $[\rho, \infty)
+\subseteq S_\foc([\nil])$ says $\rho \ge h$. The proof of the theorem
+(Appendix~\ref{proofs:app-closed-wire}) takes the shape from
+Theorem~\ref{proofs:thm:gain}(4), with $E_0 = E_1$. For $\rho = 0$, the
+gap gives $\lambda_j(c) \ge 1$ as in part~(4)(a) of that theorem, so
+$\sigma = \pi$. For $\rho > 0$, it reads the weights $\lambda_j(c)$ with
+a \emph{twisted register}: for a scalar $s^*$ of $N_\foc(E_1)$, the atom
+of $\alpha$ is generated by the points $\sum_E s^*(E) \, [\sy a^+(s), E]$
+and $h E_1 + [\sy a^+(s), q_1]$ for $s = c, d$, and a test of $D$ joins
+the leaf $1$ at $c$ to the leaf $2$ at $d$. Its outcome $t_0 s^*$, for
+$t_0 > 0$ with $\foc(t_0 s^*)$, becomes $\rho E_1 + P t_0 s^*$ under
+$\sigma$, with $P := \lambda_1(c) \lambda_2(d) \lambda_3(p_0)
+\lambda_4(p_1)$ for two ground terms $p_0 \ne p_1$. By~(b), $\rho \in
+S_\foc(E_1)$, and $P = 0$ in both orientations, which leaves a leaf without
+wires or a single ground term on each atom. If $\lambda_j(e) = 0$ at a
+leaf $j$, the test of part~(4)(a), at the term $e$ and the leaf $j$, has
+outcomes that fill the intervals $(\rho, \rho + 2 \lambda_0)$ for all
+large $\lambda_0$, so $[\rho, \infty) \subseteq S_\foc(E_1)$.
+Conversely, by Lemma~\ref{proofs:lem:wires}, an outcome on $E_1$ keeps a weight between $\rho$ and $\rho$ plus its own, and the other
+outcomes keep only $\rho E_1$, as their classes meet all four leaves and
+are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}). Neither the
+anchor nor the rejection of $\zs$ is needed. At $\foc_{T, h}$ with $T =
+(0, 1]$, where $N$ has no anchor, the twisted register alone does not
+exclude $\theta \pi$, for $0 < \theta < 1$, as its outcomes $\theta^4
+t_0 s^*$ stay in $N$; the outcomes of the gap do.
 
 \begin{remark}[One-term foci]\label{proofs:rem:one-term-foci}
 \begin{enumerate}
@@ -2941,11 +3028,16 @@ leaves and are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}).
   and the $t \emptyconf + [\sy e']$ with $t > 0$, both (N4) and (N5) fail:
   $\zs$ and every $\gamma [\nil]$ with $\gamma > 0$ are uniform points of
   $D^* \tm D$.
-\item At every $\foc_{N, h}$, with or without an anchor, the series
-  of~(2) and~(3) of Corollary~\ref{proofs:cor:one-term} are uniform
-  points of $D^* \tm D$, so (N4) fails; every other uniform point is a
-  series $\sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ with $\lambda_j \le 1$ at
-  every leaf, and with an anchor $\pi$ is the only one.
+\item Let $\foc_{\mathrm{ot}}$ accept exactly the scalars $\lambda
+  [\nil]$ for $\lambda > 0$ and $t [\sy e]$ for $0 < t \le 1$, and
+  $\foc^0_{\mathrm{ot}}$ these scalars and $\zs$; they are one-term foci
+  along $[\nil]$ with neither a gap nor an anchor. A series $\sum_{j, s}
+  \sigma(w_j(s)) \, w_j(s)$ with $\lambda_j \le 1$ at every leaf $j$ is a
+  uniform point of $D^* \tm D$ at $\foc^0_{\mathrm{ot}}$, and at
+  $\foc_{\mathrm{ot}}$ exactly when $\lambda_j(c) > 0$ for every leaf $j$
+  and every ground term $c$. So $\theta \pi$ is one at both, for $0 <
+  \theta \le 1$, and $\zs$ is one at $\foc^0_{\mathrm{ot}}$, where (N5)
+  fails.
 \item For a number $\beta > 0$, let $T_\beta$ multiply the weight of each
   clause of a series by $\beta^p$, where $p$ is the number of plain terms
   of the clause, and let $T_\beta(\foc)$ accept the scalars $T_\beta(s)$
@@ -2962,11 +3054,13 @@ leaves and are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}).
 At $\foc_Z$, Lemma~\ref{proofs:lem:fake}, with $E_0 = \emptyconf$ and
 $s_0 = [\sy e']$, and Remark~\ref{proofs:rem:bounded-configurations} make
 every literal-free sum of $D$ a multiple of $[\nil]$
-(Appendix~\ref{proofs:app-closed-wire}). Part~(2) is the proof of
-Corollary~\ref{proofs:cor:one-term} with any scalar of $N$ in place of the
-anchor, which serves only to exclude the series with $\rho = 0$ other
-than $\pi$; part~(3) holds as every plain term of an interaction passes to
-its residual.
+(Appendix~\ref{proofs:app-closed-wire}). In~(2), by
+Lemma~\ref{proofs:lem:wires}, an outcome $t E$, with $E = [\nil]$ or $[\sy
+e]$, becomes $\tau E$ with $0 \le \tau \le t$, and $\tau > 0$ when every
+$\lambda_j(c)$ is positive; conversely, the register of the proof of
+Theorem~\ref{proofs:thm:gain}(4)(b) at $\foc_{\mathrm{ot}}$, with the
+scalar $[\sy e]$, has the outcome $P [\sy e]$, so $P > 0$. Part~(3) holds
+as every plain term of an interaction passes to its residual.
 
 \paragraph{Leaves without wires.} Write $\sy a'_j$ for the symbol of the
 leaf of $D^*$ that dualises the leaf $j$ of $D$. For a series $\sigma$ on
@@ -3094,6 +3188,110 @@ only uniform point of $D^* \tm D$, by
 Corollary~\ref{proofs:cor:ground-designs}.
 \end{remark}
 % status: by hand, proof in the paper
+
+\paragraph{Levelled directions.} The register of
+Theorem~\ref{proofs:thm:gain}(4)(b) needs its direction to be isolated
+only to read the tests of its own atom, and these have a large weight on
+it. A \emph{levelled direction} of $\foc$ is a pair $(E, L)$ of a
+configuration $E$ without literals, possibly $\emptyconf$, and a number $L
+\ge 0$ such that every scalar that $\foc$ accepts with a weight above $L$
+on $E$ is a multiple of $E$, and $S_\foc(E)$ includes a half-line $[h',
+\infty)$ with $h' > 0$. A configuration that $\foc$ isolates, with such a
+half-line, gives the levelled direction $(E, 0)$. A number $0 < \theta <
+1$ is a \emph{levelled scale factor} of $\foc$ when, for every levelled
+direction $(E, L)$, every number $0 \le l \le L$ and all scalars $s_1,
+\dots, s_K$ with the weight $0$ on $E$, $\foc$ accepts $l E + \sum_k
+\theta^k s_k$ whenever it accepts $l E + \sum_k s_k$.
+
+\begin{lemma}[A levelled register]\label{proofs:lem:levelled-register}
+Let $\foc$ meet the hypotheses of Theorem~\ref{proofs:thm:gain}(4)
+and~\textup{(N4)}, consider \tgt\ types, and let $\sigma$ be a uniform
+point of $D^* \tm D$, $t$ a ground term, and $t_0 \ne t_1$ ground terms.
+Then, for every levelled direction $(E, L)$, every number $0 \le l \le L$
+and all scalars $s_1, \dots, s_K$ with the weight $0$ on $E$, $\foc$
+accepts $l E + \sum_k P^k s_k$ whenever it accepts $l E + \sum_k s_k$,
+where $P := \lambda_1(t) \, \lambda_2(t) \, \lambda_3(t_0) \,
+\lambda_4(t_1)$. So $P$ is $0$, $1$ or a levelled scale factor.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{corollary}[No levelled scale factor]\label{proofs:cor:levelled-scale}
+Let $\foc$ meet the hypotheses of Theorem~\ref{proofs:thm:gain}(4)
+and~\textup{(N4)}, and have no levelled scale factor. If $\foc$ rejects
+$\zs$, or meets the hypothesis on ground terms of
+Corollary~\ref{proofs:cor:ground-designs}, then $\pi$ is the only uniform
+point of $D^* \tm D$ for \tgt\ types.
+\end{corollary}
+% status: by hand, proof in the paper
+
+By the lemma, each product $P$ is $0$ or $1$. If $\foc$ rejects $\zs$,
+the lemma along $(E_0, 0)$, with $l = 0$, $K = 1$ and a scalar $s_1 \ne
+\zs$ with the weight $0$ on $E_0$ that $\foc$ accepts, which exists as
+$\foc$ lies in the third class, gives $\foc(P s_1)$, so $P > 0$; under
+the hypothesis of Corollary~\ref{proofs:cor:ground-designs},
+Lemma~\ref{proofs:lem:leaves-without-wires}(1) makes every $\lambda_j(t)$
+positive. So $P = 1$ for every ground term $t$ and all ground terms $t_0
+\ne t_1$, so $\lambda_j(c) = 1$ at every leaf $j$ and every ground term
+$c$, and $\sigma = \pi$, as at the end of the proof of
+Theorem~\ref{proofs:thm:gain}. The lemma
+(Appendix~\ref{proofs:app-closed-wire}) takes the register of part~(4)(b)
+along $E$, with a point $\mu E + \mu [\sy a^+(t), E]$ for a number $\mu$
+above $L$ and in the half-line: it meets every test in a multiple of $E$
+with a weight at least $\mu$, and every other reading of the register is
+such a multiple, so that only the half-line of weights on $E$ is used.
+When $E = \emptyconf$, the clauses of the tests that meet the register may have several literals; they still
+leave the outcome $l E + \sum_k s_k$ unchanged. A gap along a levelled
+direction decides as well.
+
+\begin{proposition}[Levelled gaps]\label{proofs:prop:levelled-gap}
+Let $\foc$ meet the hypotheses of Theorem~\ref{proofs:thm:gain}(4)
+and~\textup{(N4)}, and have a levelled direction $(E, L)$ such that
+$S_\foc(E)$ does not include $(0, \infty)$. Then, whether $\foc$ accepts
+$\zs$ or not, $\pi$ is the only uniform point of $D^* \tm D$ for \tgt\
+types.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Part~(4)(a) of Theorem~\ref{proofs:thm:gain} is the case $L = 0$. The
+proof (Appendix~\ref{proofs:app-closed-wire}) runs Step~7 of the proof of
+that theorem along $E$: one generator with a weight above $L$ on $E$
+forces the literal-free part of every test of its atom onto $E$, the
+outcomes of one test of $D$ fill the interval $(\lambda_1(c) \lambda_0, 2
+\lambda_0)$ for a number $\lambda_0 > \max(L, h_0)$, where $h_0 > 0$ is the
+least number with $(h_0, \infty) \subseteq S_\foc(E)$, and a number just
+below $h_0$ is rejected unless $\lambda_1(c) \ge h_0 / \lambda_0$. This
+bound holds at every leaf and for every uniform point, so
+Corollary~\ref{proofs:cor:powers} gives $\lambda_j(c) = 1$.
+
+With $\emptyconf$ among the levelled directions, the levelled scale
+factors decide a focus that no other condition above decides. Let
+$\foc_{\mathrm{lv}}$ accept exactly the scalars $\lambda [\nil]$ and
+$\lambda \emptyconf$ for $\lambda > 0$, and the scalars $a \emptyconf + b
+[\sy e]$ for $0 < a \le \frac12$ and $0 < b \le 1$, and for $\frac12 < a
+\le 1$ and $\frac12 < b \le 1$.
+
+\begin{theorem}[A focus decided along $\emptyconf$]\label{proofs:thm:focus-lv}
+The focus $\foc_{\mathrm{lv}}$ meets the hypotheses of
+Theorem~\ref{proofs:thm:gain}(4), along $[\nil]$, and (N4) and~(N5). Its
+scale factors are the numbers $0 < \theta \le \frac12$, and these are
+also the numbers $\theta$ that meet the condition of a levelled scale
+factor along its levelled directions $(E, L)$ with $E \ne \emptyconf$. No
+configuration $E'$ has $S_{\foc_{\mathrm{lv}}}(E')$ including a half-line
+but not $(0, \infty)$, and $\foc_{\mathrm{lv}}$ has no levelled scale
+factor. So $\pi$ is the only uniform point of $D^* \tm D$ for \tgt\
+types, by Corollary~\ref{proofs:cor:levelled-scale}, though neither~(a)
+nor~(b) of Theorem~\ref{proofs:thm:gain}(4), nor
+Corollary~\ref{proofs:cor:ground-designs}, nor
+Proposition~\ref{proofs:prop:levelled-gap}, applies.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The levelled direction $(\emptyconf, 1)$ excludes the scale factors: at
+$\foc_{\mathrm{lv}}$ a product $P$ is positive, by the register along
+$[\nil]$ with the scalar $\emptyconf$, and the register along
+$(\emptyconf, 1)$, with $l = 1$ and the scalar $(\frac12 + \varepsilon)
+[\sy e]$, needs $P (\frac12 + \varepsilon) > \frac12$ for every
+$\varepsilon > 0$, so $P = 1$ (Appendix~\ref{proofs:app-closed-wire}).
 
 So at $\foc_+$ \tgt\ types characterise the proofs of $\alpha^* \tm
 \alpha$ (Proposition~\ref{proofs:prop:q-plus}) and those of $D^* \tm D$,
