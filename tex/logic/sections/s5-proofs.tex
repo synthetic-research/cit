@@ -2939,6 +2939,20 @@ leaves and are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}).
   and the $t \emptyconf + [\sy e']$ with $t > 0$, both (N4) and (N5) fail:
   $\zs$ and every $\gamma [\nil]$ with $\gamma > 0$ are uniform points of
   $D^* \tm D$.
+\item At every $\foc_{N, h}$, with or without an anchor, the series
+  of~(2) and~(3) of Corollary~\ref{proofs:cor:one-term} are uniform
+  points of $D^* \tm D$, so (N4) fails; every other uniform point is a
+  series $\sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ with $\lambda_j \le 1$ at
+  every leaf, and with an anchor $\pi$ is the only one.
+\item For a number $\beta > 0$, let $T_\beta$ multiply the weight of each
+  clause of a series by $\beta^p$, where $p$ is the number of plain terms
+  of the clause, and let $T_\beta(\foc)$ accept the scalars $T_\beta(s)$
+  for which $\foc$ accepts $s$. Then $T_\beta$ sends the uniform points of
+  $D^* \tm D$ at $\foc$ to those at $T_\beta(\foc)$, for \tgt\ types; it
+  fixes the clauses $w_j(s)$, and so $\pi$ and every $\pi_{c,
+  d}(\lambda)$; and $T_\beta(\foc_{N, h}) = \foc_{T_\beta(N), \beta h}$,
+  where $T_\beta(N)$ has the anchor $T_\beta(s^*)$ when $s^*$ is an anchor
+  of $N$. So $h$ only sets a scale.
 \end{enumerate}
 \end{remark}
 % status: by hand, proof in the paper
@@ -2946,7 +2960,138 @@ leaves and are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}).
 At $\foc_Z$, Lemma~\ref{proofs:lem:fake}, with $E_0 = \emptyconf$ and
 $s_0 = [\sy e']$, and Remark~\ref{proofs:rem:bounded-configurations} make
 every literal-free sum of $D$ a multiple of $[\nil]$
-(Appendix~\ref{proofs:app-closed-wire}).
+(Appendix~\ref{proofs:app-closed-wire}). Part~(2) is the proof of
+Corollary~\ref{proofs:cor:one-term} with any scalar of $N$ in place of the
+anchor, which serves only to exclude the series with $\rho = 0$ other
+than $\pi$; part~(3) holds as every plain term of an interaction passes to
+its residual.
+
+\paragraph{Leaves without wires.} Write $\sy a'_j$ for the symbol of the
+leaf of $D^*$ that dualises the leaf $j$ of $D$. For a series $\sigma$ on
+the interface of $D^* \tm D$, let $\sigma^{(12)}$ be $\sigma$ with $\sy
+a_1$ and $\sy a_2$ exchanged, and $\sy a'_1$ and $\sy a'_2$, and with the
+signs of the literals on these four symbols reversed; and let
+$\sigma^{(13)(24)}$ be $\sigma$ with $\sy a_1$ and $\sy a_3$ exchanged,
+and $\sy a_2$ and $\sy a_4$, and likewise the symbols $\sy a'_j$. Both
+lie on the interface of $D^* \tm D$, and both send $\pi$ to $\pi$.
+
+\begin{lemma}[Symmetries]\label{proofs:lem:symmetries}
+At every focus, for \tgt\ types, if $\sigma$ is a uniform point of $D^*
+\tm D$, so are $\sigma^{(12)}$ and $\sigma^{(13)(24)}$. So if a uniform
+point has $\lambda_j(t) = 0$ at a leaf $j$, for a ground term $t$, then
+for each leaf $k$ some uniform point has $\lambda_k(t) = 0$; and likewise
+with $\lambda_j = 0$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The first exchange reads the tests of the atom of $\alpha$, with their
+signs reversed, as the points of a \tgt\ type, and the second exchanges
+the atoms (Appendix~\ref{proofs:app-closed-wire}). Under the hypotheses
+of Theorem~\ref{proofs:thm:gain}(4) and~(N4), a uniform point is a sum of
+wires that keep their term, and a leaf without wires for a term passes no
+literal with that term.
+
+\begin{lemma}[Leaves without wires]\label{proofs:lem:leaves-without-wires}
+Let $\foc$ meet the hypotheses of Theorem~\ref{proofs:thm:gain}(4)
+and~\textup{(N4)}, consider \tgt\ types, and let $\sigma$ be a uniform
+point of $D^* \tm D$ and $j$ a leaf of $D$.
+\begin{enumerate}
+\item If $\lambda_j(t) = 0$ for a ground term $t$, then, in every
+  interpretation, $\foc$ accepts the literal-free sum of a test $z$ of $D$,
+  points $u$ of $A$ and $v$ of $B$, and tests $x$ of $A$ and $y$ of $B$
+  whenever all the literals of $u$, $x$, $v$ and $y$ have the argument
+  $t$.
+\item If $\lambda_j = 0$, then $\foc$ accepts every literal-free sum of
+  $D$, in every interpretation, so $\zs$ is a uniform point of $D^* \tm
+  D$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Wires at every leaf]\label{proofs:cor:wires-every-leaf}
+Under the hypotheses of Theorem~\ref{proofs:thm:gain}(4), \textup{(N4)}
+and~\textup{(N5)}, every uniform point of $D^* \tm D$ has $\lambda_j > 0$
+at every leaf $j$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+Part~(2) of the lemma and~(N5) give the corollary. (N4) cannot be
+dropped: $\foc_{\mathrm{sw}}$ meets the other hypotheses and~(N5), and
+$r [\nil]$ is a uniform point there for every $r \ge 1$
+(Corollary~\ref{proofs:cor:one-term}). Part~(1) can replace the
+hypothesis that $\foc$ rejects $\zs$ in
+Theorem~\ref{proofs:thm:gain}(4)(b).
+
+\begin{corollary}[Ground designs]\label{proofs:cor:ground-designs}
+Let $\foc$ meet the hypotheses of Theorem~\ref{proofs:thm:gain}(4)
+and~\textup{(N4)}, and have no scale factor. For every ground term $t$,
+let $\foc$ reject the literal-free sum of some test $z$ of $D$, points $u$
+of $A$ and $v$ of $B$, and tests $x$ of $A$ and $y$ of $B$, in some
+interpretation by \tgt\ types, such that all the literals of $u$, $x$,
+$v$ and $y$ have the argument $t$. Then $\pi$ is the only uniform point of
+$D^* \tm D$ for \tgt\ types.
+\end{corollary}
+% status: by hand, proof in the paper
+
+By Lemma~\ref{proofs:lem:leaves-without-wires}(1), every $\lambda_j(t)$
+of a uniform point is then positive, so the register of the proof of
+Theorem~\ref{proofs:thm:gain}(4)(b) (Appendix~\ref{proofs:app-closed-wire})
+reads a positive product $P$ of four of them, which is $1$ or a scale
+factor. The focus of Remark~\ref{proofs:rem:counting-focus} below meets
+these hypotheses, and accepts $\zs$.
+
+Conversely, a scale factor gives other uniform points where the
+literal-free sums of $D$ lie on configurations whose positive multiples
+are all accepted. Call a configuration $E$ without literals \emph{full}
+for $\foc$ when $\foc$ isolates $E$ and accepts $\lambda E$ for every
+$\lambda > 0$.
+
+\begin{proposition}[Scale factors give uniform points]\label{proofs:prop:scale-points}
+Let $\foc$ meet the hypotheses of Theorem~\ref{proofs:thm:gain}(4) with
+$E_0$ full, and let every literal-free sum of $D$, in every interpretation
+by \tgt\ types, be a multiple of a full configuration. Let $0 < \theta <
+1$ be such that $\foc$ accepts $\sum_{k \ge 1} \theta^k s_k$ whenever it
+accepts $\sum_{k \ge 1} s_k$, for all scalars $s_1, s_2, \dots$ with the
+weight $0$ on $E_0$. Then $\theta \pi$ is a uniform point of $D^* \tm D$
+for \tgt\ types. If $\foc$ accepts only scalars with finitely many
+configurations of positive weight, every scale factor of $\foc$ is such a
+number $\theta$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+So if such a focus also rejects $\zs$, meets~(N4) and accepts only
+scalars with finitely many configurations of positive weight, $\pi$ is
+the only uniform point of $D^* \tm D$ exactly when $\foc$ has no scale
+factor (Theorem~\ref{proofs:thm:gain}(4)(b)). At $\foc_{\sy e/2}$ the
+scale factors are the numbers $0 < \theta \le \frac12$, and $\theta \pi$ is
+a uniform point for each of them. The proof
+(Appendix~\ref{proofs:app-closed-wire}) reads the outcome of $\theta \pi$
+by Lemma~\ref{proofs:lem:wires}: it is the outcome of $\pi$ with each class
+of $k$ links weighted by $\theta^k$. On a full configuration this leaves
+a positive multiple of it; off the full configurations the literal-free
+sum vanishes, and $\theta$ acts on the sums $s_k$ of the classes with $k$
+links.
+
+Let $\foc_{\mathrm{ct}}$ accept exactly $\zs$, the scalars $\lambda
+[\nil]$ for $\lambda > 0$, and the scalars $t \emptyconf + n [\sy e']$ for
+$t > 0$ and the integers $n \ge 1$, with the symbol $\sy e'$ fixed before
+Theorem~\ref{proofs:thm:gain}; its outcomes count the configuration $[\sy
+e']$.
+
+\begin{remark}[A counting focus]\label{proofs:rem:counting-focus}
+$\foc_{\mathrm{ct}}$ meets the hypotheses of
+Theorem~\ref{proofs:thm:gain}(4), along $[\nil]$, and (N4) and~(N5); it
+accepts $\zs$, has no scale factor, and isolates no configuration $E'$
+such that $S_{\foc_{\mathrm{ct}}}(E')$ includes a half-line but not $(0,
+\infty)$, so neither~(a) nor~(b) of Theorem~\ref{proofs:thm:gain}(4)
+applies. But for every ground term $c$, the atoms generated by the points
+$t_0 \emptyconf + [\sy a^+(c), \sy e']$ and $t_0 \emptyconf + [\sy e']$,
+for a number $t_0 > 0$, have the test $[\sy a_1^-(c)]$ of $D$ and the
+literal-free sum $2 t_0 \emptyconf$, which is rejected; so $\pi$ is the
+only uniform point of $D^* \tm D$, by
+Corollary~\ref{proofs:cor:ground-designs}.
+\end{remark}
+% status: by hand, proof in the paper
 
 So at $\foc_+$ \tgt\ types characterise the proofs of $\alpha^* \tm
 \alpha$ (Proposition~\ref{proofs:prop:q-plus}) and those of $D^* \tm D$,

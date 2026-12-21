@@ -520,3 +520,21 @@ label = "proofs:cor:one-term"
 
 [LOG-236]
 label = "proofs:rem:one-term-foci"
+
+[LOG-237]
+label = "proofs:lem:symmetries"
+
+[LOG-238]
+label = "proofs:lem:leaves-without-wires"
+
+[LOG-239]
+label = "proofs:cor:wires-every-leaf"
+
+[LOG-240]
+label = "proofs:cor:ground-designs"
+
+[LOG-241]
+label = "proofs:prop:scale-points"
+
+[LOG-242]
+label = "proofs:rem:counting-focus"

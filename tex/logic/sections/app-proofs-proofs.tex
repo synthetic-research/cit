@@ -3915,7 +3915,253 @@ literal-free sum of $D$ vanishes on $[\sy e]$ and $[\sy e']$, so it is
 $\gamma [\nil]$ with $0 \le \gamma < \infty$. The focus accepts $\zs$ and
 every $\gamma [\nil]$ with $\gamma > 0$, so by
 Theorem~\ref{proofs:thm:scalar-points}(1), $\zs$ and the scalars $\gamma
-[\nil]$ with $\gamma > 0$ are uniform points of $D^* \tm D$. \qed
+[\nil]$ with $\gamma > 0$ are uniform points of $D^* \tm D$.
+
+(2) In the proof of Corollary~\ref{proofs:cor:one-term}, the anchor $s^*$
+serves only for $\rho = 0$, where $\inf T(s^*) > 0$ gives $P = 1$. With any
+scalar $s^* \in N$ in its place, and $t_0 := 1 \in T(s^*)$, the rest of
+that proof applies as it stands: the focus lies in the third class, a
+uniform point is $\rho [\nil] + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ with
+$\lambda_j \le 1$ at every leaf, for $\rho > 0$ the twisted register gives
+$\rho \ge h$ and $P = 0$ in both orientations, so that $\sigma$ is a
+series of~(2) or~(3), and the converse shows that these series are
+uniform points. Among them, $h [\nil]$ is a scalar other than $\zs$.
+
+(3) In an interaction, links join literals, so every plain term of its
+instances passes to its residual: if the instances carry $p_1, \dots, p_n$
+plain terms, the residual carries $p_1 + \dots + p_n$, and $T_\beta$
+multiplies the weight of the interaction by $\beta^{p_1 + \dots + p_n}$,
+while its automorphisms do not depend on the weights. By rule~(X1),
+$T_\beta$ therefore commutes with execution, and it commutes with sums. So
+$\foc$ accepts $x \circ u$ exactly when $T_\beta(\foc)$ accepts $T_\beta(x)
+\circ T_\beta(u)$; $T_\beta$ sends the polars at $\foc$ to those at
+$T_\beta(\foc)$, and the \tgt\ types at $\foc$, with their duals, tensors
+and pars, to those at $T_\beta(\foc)$; and every interpretation at
+$T_\beta(\foc)$ comes from one at $\foc$, through $T_{1/\beta}$. So
+$T_\beta$ sends the uniform points at $\foc$ to those at $T_\beta(\foc)$,
+and $T_{1/\beta}$ sends them back. The clauses $w_j(s)$ have no plain
+term. Finally, $T_\beta$ keeps the configurations of positive weight of a
+scalar and multiplies the weight of $[\nil]$ by $\beta$, and $t T_\beta(s^*)
+\in T_\beta(N)$ exactly when $t s^* \in N$; so $T_\beta(N)$ meets the
+conditions on $N$, $T_\beta(\foc_{N, h}) = \foc_{T_\beta(N), \beta h}$,
+and $T_\beta(s^*)$ is an anchor of $T_\beta(N)$ when $s^*$ is one of $N$.
+\qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:symmetries}.}
+Write $\bar s$ for the mirror image of a series $s$, with the signs of its
+literals reversed. Reversing the signs of all the literals on some
+symbols, in all the series of a sum, keeps the links of every interaction,
+as a link joins two literals with one symbol and opposite signs whose
+arguments unify; it keeps the weights, the automorphisms and the plain
+terms, and reverses the signs of the literals of the residuals on these
+symbols. So it commutes with execution, and two series meet in the same
+scalar as their mirror images. Let $A = (\{\sy a\}, U, X)$ be a \tgt\ type
+on $\{\sy a\}$ with the sign $+$. Its tests lie on $\{\sy a\}$ with the
+sign $-$, so the mirror images $\bar x$ of its tests lie on $\{\sy a\}$
+with the sign $+$, and those of its points on the dual; as $\bar x$ meets
+$\bar u$ in $x \circ u$, $A^\sharp := (\{\sy a\}, \bar X, \bar U)$ is a
+\tgt\ type on $\{\sy a\}$ with the sign $+$, and $(A^\sharp)^\sharp = A$.
+
+Let $\tau$ send a series $s$ on the interface of $D$, or on that of $D^*
+\tm D$, to $s^{(12)}$, with $\sy a_1$ and $\sy a_2$ exchanged, and $\sy
+a'_1$ and $\sy a'_2$, and the signs of the literals on these symbols
+reversed. As $\sy a_1$ and $\sy a_2$ have opposite signs in the interface
+of $D$, and so have $\sy a'_1$ and $\sy a'_2$, $\tau$ is a bijection of the
+series on each of these interfaces, and of the series on their duals; it
+commutes with execution, and it keeps the scalars. In the interpretation
+in which $\alpha$ stands for $A$ and $\beta$ for $B$, the points of $D$ are
+the closure of the sums $g = u + x + v + y$, relabelled to the leaves of
+$D$ (stability, Proposition~\ref{prop:lattice}); $\tau$ sends $g$ to
+$\bar x + \bar u + v + y$, with $\bar x$ relabelled to $\sy a_1$ and $\bar
+u$ to $\sy a_2$, a sum of the same kind in the interpretation in which
+$\alpha$ stands for $A^\sharp$ and $\beta$ for $B$. As $\tau$ keeps the
+outcome of a test and a point, it sends polars to polars, so it maps the
+points and the tests of $D$ in the first interpretation onto those in the
+second (Lemma~\ref{lem:polars}). A series $\sigma$ on the interface of
+$D^* \tm D$ is a point of its type exactly when it sends the points of $D$
+to points of $D$ (Theorem~\ref{thm:interval-formulas}(2) and
+Theorem~\ref{thm:intervals}(4), as in the proof of
+Lemma~\ref{proofs:lem:shifted}); as $\tau(\sigma \circ g) = \tau(\sigma)
+\circ \tau(g)$, $\sigma$ is one in the first interpretation exactly when
+$\sigma^{(12)}$ is one in the second. Every interpretation is of the
+second kind, for $A$ the type $(A')^\sharp$ of the type $A'$ of $\alpha$
+in it. So $\sigma^{(12)}$ is a uniform point when $\sigma$ is. The
+exchange $\sigma \mapsto \sigma^{(13)(24)}$ is a relabelling that keeps the
+signs, and it sends the sums $u + x + v + y$ of the interpretation of
+$\alpha$ by $A$ and $\beta$ by $B$ to those of the interpretation of
+$\alpha$ by $B$ and $\beta$ by $A$, so the same argument applies.
+
+The exchanges send a clause with two literals at the leaf $j$ of $D$ and
+at the leaf of $D^*$ that dualises it, with the signs of these leaves and
+the term $s$ at both ends, to such a clause at the image of $j$: so
+$w_1(s)$ goes to $w_2(s)$ and to $w_3(s)$, $w_2(s)$ to $w_1(s)$ and to
+$w_4(s)$, and so on, and $\pi$ to $\pi$; and $\lambda_k(t)$ of the image of
+$\sigma$ is $\lambda_j(t)$ of $\sigma$ for the leaf $j$ sent to $k$. The
+two exchanges, and the exchange of the leaves $1$ and $2$ followed by that
+of the atoms, send the leaf $1$ to $2$, $3$ and~$4$; composing them sends
+each leaf to each leaf. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:leaves-without-wires}.}
+By Theorem~\ref{proofs:thm:gain}(4) and~(N4), every uniform point of
+$D^* \tm D$ is a sum of clauses $w_j(s)$. Let $\sigma'$ be one, and $g$ a
+point of $D$ each of whose clauses has its literals at one leaf. As in the
+proof of Theorem~\ref{proofs:thm:gain}(4), $\sigma'$ sends $g$, relabelled
+to the leaves of $D^*$, to a point $\sigma' \circ g$ of $D$. In a complete,
+solvable interaction of $\sigma'$ and $g$, a literal of a clause of $g$ is
+linked to an instance of a clause $w_j(s)$ at its leaf, as the literals of
+$g$ at one leaf have one sign and those at different leaves different
+symbols, and a clause $w_j(s)$ has one literal on the leaves of $D^*$; so
+the interaction is one instance of a clause $C$ of $g$ and, at each literal
+of $C$, its own instance of a clause $w_j(s)$ whose term unifies with the
+argument of the literal, and its residual is $C$ with its literals moved
+to the leaves of $D$. So $\lfree(\sigma' \circ g) = \lfree(g)$; each other
+clause of $\sigma' \circ g$ has its literals at one leaf, where $C$ has
+them; if $\sigma'$ has no clause $w_k(s)$, no clause of $\sigma' \circ g$
+has a literal at the leaf $k$; and if all the literals of $g$ have a
+ground argument $t$, so have those of $\sigma' \circ g$, as a term that
+unifies with $t$ has the instance $t$ under the unifier, and if moreover
+$\lambda_k(t) = 0$ for $\sigma'$, no clause of $\sigma' \circ g$ has a
+literal at the leaf $k$.
+
+(1) By Lemma~\ref{proofs:lem:symmetries}, for each leaf $k$ some uniform
+point $\sigma_k$ has $\lambda_k(t) = 0$. Let $z$, $u$, $x$, $v$ and $y$ be
+as in~(1), $g_0 := u + x + v + y$, relabelled to the leaves of $D$, and
+$g_k := \sigma_k \circ g_{k - 1}$ for $k = 1, \dots, 4$. By induction,
+each $g_k$ is a point of $D$ whose literals all have the argument $t$,
+whose clauses have their literals at one leaf, none at the leaves $1,
+\dots, k$, and with $\lfree(g_k) = \lfree(g_0)$. So $g_4 = \lfree(u) +
+\lfree(x) + \lfree(v) + \lfree(y)$ is a point of $D$, and the test $z$
+meets it in $\lfree(z) + g_4$ (Lemma~\ref{interfaces:lem-scalars}(4)),
+which $\foc$ accepts.
+
+(2) In the same way, with uniform points $\sigma_k$ that have no clause
+$w_k(s)$ of positive weight, every test $z$ of $D$ and every sum $g_0 =
+u + x + v + y$ give a point $g_4 = \lfree(g_0)$ of $D$, and $\foc$
+accepts $\lfree(z) + \lfree(g_0)$. So $\foc$ accepts every literal-free
+sum of $D$, in every interpretation, and $\zs$ is a uniform point, by
+Theorem~\ref{proofs:thm:scalar-points}(1). \qed
+
+\paragraph{Proof of Corollaries~\ref{proofs:cor:wires-every-leaf}
+and~\ref{proofs:cor:ground-designs}.} If a uniform point had $\lambda_j =
+0$ at a leaf $j$, $\zs$ would be a uniform point, by
+Lemma~\ref{proofs:lem:leaves-without-wires}(2), against~(N5). For the
+second corollary, let $\sigma$ be a uniform point. By
+Theorem~\ref{proofs:thm:gain}(4) and~(N4), it is a sum of clauses
+$w_j(s)$ with $\lambda_j \le 1$ at every leaf, and by
+Lemma~\ref{proofs:lem:leaves-without-wires}(1) and the hypothesis,
+$\lambda_j(t) > 0$ for every leaf $j$ and every ground term $t$. Step~8 of
+the proof of Theorem~\ref{proofs:thm:gain} uses that $\foc$ rejects $\zs$
+only to show that $P > 0$; its design and its outcome $\sum_k P^k s_k$
+need neither this nor the scalar $s^*$. Here $P = \lambda_1(t) \,
+\lambda_2(t) \, \lambda_3(t_0) \, \lambda_4(t_1) > 0$, and if $P < 1$, it
+is a scale factor; so $P = 1$ for every ground term $t$ and all distinct
+ground terms $t_0$ and $t_1$, each factor is $1$, and the end of that proof
+gives $\sigma = \pi$, which is a uniform point. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:scale-points}.}
+The focus lies in the third class: it absorbs only $\zs$ and accepts $h
+E_0 \ne \zs$. So, by Theorem~\ref{thm:collapse}(1), $\theta \pi$ is a
+point of $D^* \tm D$ in every interpretation in which an atom stands for a
+degenerate or a lossless type. In the others, let $z$ be a test of $D$ and
+$g := u + x + v + y$. The clauses of $\theta \pi$ are the wires $w_j$ with
+the weight $\theta$, one at each leaf, each with a variable at both ends;
+so in Lemma~\ref{proofs:lem:wires}, with $r = \zs$, each class $\Gamma$ of
+$z \circ g$ with links has one assignment, $\Gamma_a$ is solvable with the
+residual $\res(\Gamma)$, as inserting a wire with a fresh variable in a
+link keeps the solutions of the equations of $\Gamma$, and
+$\Lambda(\Gamma) = \theta^{k(\Gamma)}$, where $k(\Gamma)$ is the number of
+links of $\Gamma$. Let $\ell := \lfree(z) + \lfree(g)$, and, for $k \ge
+1$, let $s_k$ be the sum of the terms $\frac{w(\Gamma)}{|\Aut\Gamma|}
+\res(\Gamma)$ over the classes with $k$ links. By rule~(X1) and the lemma,
+\begin{leftdisplay}
+&o := z \circ g = \ell + \textstyle\sum_{k \ge 1} s_k, \qquad z \circ
+  (\theta \pi \circ g) = \ell + \sum_{k \ge 1} \theta^k s_k,
+\end{leftdisplay}
+and $\foc$ accepts $o$. If $o$ has a positive weight on a full
+configuration $E$, it is a multiple of $E$, as $\foc$ isolates $E$, and so
+are $\ell$ and every $s_k$; then $z \circ (\theta \pi \circ g) = \mu E$
+with $0 < \mu \le o(E) < \infty$, which $\foc$ accepts. Otherwise $\ell$,
+a multiple of a full configuration $E'$ that lies below $o$, has the
+weight $\ell(E') \le o(E') = 0$ on it, so $\ell = \zs$; and $o$ has the
+weight $0$ on the full configuration $E_0$, so the $s_k$ have the weight
+$0$ on $E_0$, and $\foc$ accepts $\sum_k \theta^k s_k$, by the choice of
+$\theta$. So $\theta \pi$ sends each sum $g$ to a point of $D$, and by
+transfer, as in the proof of Lemma~\ref{proofs:lem:shifted}, it is a point
+of $D^* \tm D$.
+
+For the last claim, let $\theta$ be a scale factor, and $s_1, s_2, \dots$
+scalars with the weight $0$ on $E_0$ such that $\foc$ accepts $s :=
+\sum_k s_k$; let $E_1, \dots, E_m$ be the configurations of positive
+weight of $s$, and $s' := \sum_k \theta^k s_k$. Then $s'$ vanishes off
+$E_1, \dots, E_m$, and $0 < s'(E_i) \le \theta s(E_i) < \infty$ for each
+$i$. Take an integer $K \ge 2$ with $\theta^K s(E_i) \le s'(E_i)$ for each
+$i$, and numbers $a_i, b_i \ge 0$ with $a_i + b_i = s(E_i)$ and $\theta
+a_i + \theta^K b_i = s'(E_i)$. The scalars $t_1 := \sum_i a_i E_i$, $t_K
+:= \sum_i b_i E_i$ and $t_k := \zs$ for $1 < k < K$ have the weight $0$
+on $E_0$ and the sum $s$, and $E_0$ is a register direction; so $\foc$
+accepts $\theta t_1 + \theta^K t_K = s'$.
+
+At $\foc_{\sy e/2}$, $E_0 := [\nil]$ is full, and so is $\emptyconf$. The
+focus meets the hypotheses of Theorem~\ref{proofs:thm:gain}(4) along
+$[\nil]$: it accepts only scalars with finite weights, adds along $[\nil]$
+with every gain, and lies in the third class
+(Proposition~\ref{proofs:prop:five-conditions}(2)). A literal-free sum of
+$D$ vanishes on $[\sy e]$, where $M_{[\sy e]} = 1$
+(Remark~\ref{proofs:rem:bounded-configurations}), and lies below an
+accepted outcome, so it is a multiple of $\emptyconf$ or of $[\nil]$. The
+focus accepts only scalars with one configuration of positive weight, and
+its only register direction is $[\nil]$: $[\sy e]$ is not one, as $1 + 1 +
+\kappa > 1$, and $\emptyconf$ is excluded. A scalar with the weight $0$ on
+$[\nil]$ that it accepts is $\lambda \emptyconf$ with $\lambda > 0$, or
+$\lambda [\sy e]$ with $\lambda \in (0, \frac12] \cup \{1\}$; scaled as in
+the definition of a scale factor by $0 < \theta \le \frac12$, these become
+$\mu \emptyconf$ with $\mu > 0$, or $\mu [\sy e]$ with $0 < \mu \le
+\theta \lambda \le \frac12$, which the focus accepts; and for $\frac12 <
+\theta < 1$, it rejects $\theta [\sy e]$. So the scale factors are the
+numbers $0 < \theta \le \frac12$, and each gives the uniform point $\theta
+\pi$. \qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:counting-focus}.}
+Write $\foc := \foc_{\mathrm{ct}}$. It accepts only scalars with finite
+weights, it isolates $[\nil]$, with $S_\foc([\nil]) \supseteq (0,
+\infty)$, and it adds along $[\nil]$ with every gain. If it absorbs $r$,
+it accepts $[\nil] + r$, so $r = \gamma [\nil]$ for a number $\gamma \ge
+0$, and $\emptyconf + [\sy e'] + \gamma [\nil]$, so $\gamma = 0$; and
+$M_{[\nil]} = \infty$. So it lies in the third class, and $[\nil]$ meets
+the hypotheses of Theorem~\ref{proofs:thm:gain}(4), with every $h > 0$.
+The configurations $\emptyconf$ and $[\sy e']$ are not isolated, as $\foc$
+accepts $\emptyconf + [\sy e']$, and every other configuration $E' \ne
+[\nil]$ has $S_\foc(E') \subseteq \{0\}$; so~(a) does not apply, and
+neither does~(b), as $\foc$ accepts $\zs$. Its only register direction is
+$[\nil]$, and it has no scale factor: it accepts $\emptyconf + [\sy e']$,
+which has the weight $0$ on $[\nil]$, and rejects $\theta \emptyconf +
+\theta [\sy e']$ for $0 < \theta < 1$.
+
+Fix a ground term $c$ and a number $t_0 > 0$, and let both atoms stand for
+the \tgt\ type $H$ whose points are the closure of $h_1 := t_0 \emptyconf
++ [\sy a^+(c), \sy e']$ and $h_2 := t_0 \emptyconf + [\sy e']$. A test $x$
+of $H$ meets $h_2$ in $\lfree(x) + t_0 \emptyconf + [\sy e']$, which has a
+positive weight on $\emptyconf$; as it is accepted, $\lfree(x) = l
+\emptyconf + m [\sy e']$ with $l \ge 0$ and an integer $m \ge 0$. The
+series $[\sy a^-(c)]$ meets $h_1$ and $h_2$ in $t_0 \emptyconf + [\sy
+e']$, so it is a test of $H$. The series $z := [\sy a_1^-(c)]$ meets a sum
+$u + x + v + y$ of generators $u$ and $v$ and tests $x$ and $y$,
+relabelled to the leaves of $D$, in the literal-free parts and the
+interaction of its clause with the clause $[\sy a_1^+(c), \sy e']$ when $u
+= h_1$, as the literals of $x$, $v$ and $y$ find no partner in $z$; this
+is $(2 t_0 + l + l') \emptyconf + (1 + m + m' + n) [\sy e']$, with $n = 1$
+if $v = h_2$ and $n = 0$ otherwise, which $\foc$ accepts. So $z$ is a test
+of $D$, by stability (Proposition~\ref{prop:lattice}) and
+Lemma~\ref{lem:polars}. With $u = v = h_1$ and $x = y = [\sy a^-(c)]$, all
+of whose literals have the argument $c$, the literal-free sum is $2 t_0
+\emptyconf$, which $\foc$ rejects. So~(N5) holds, by
+Theorem~\ref{proofs:thm:scalar-points}(1). A scalar that is a uniform
+point is $\gamma [\nil]$ for a number $\gamma \ge 0$, by
+Theorem~\ref{proofs:thm:scalar-points}(4), and $\foc$ would accept $\gamma
+[\nil] + 2 t_0 \emptyconf$, by part~(1) of that theorem, which it does not;
+so no scalar is a uniform point, and~(N4) holds.
+Corollary~\ref{proofs:cor:ground-designs} then gives that $\pi$ is the
+only uniform point. \qed
 
 \subsubsection{The proofs of Section~\ref{sec:every-formula}}\label{proofs:app-every-formula}
 

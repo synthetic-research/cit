@@ -664,6 +664,7 @@
     "proofs:prop:five-conditions",
     "proofs:thm:diagonal-classes",
     "proofs:cor:one-term",
+    "proofs:lem:leaves-without-wires",
     "copying:prop-infinite"
    ],
    "fingerprint": "5a00b7683c758b5e",
@@ -880,6 +881,8 @@
     "proofs:thm:scalar-points",
     "proofs:prop:register-design",
     "proofs:thm:gain",
+    "proofs:lem:symmetries",
+    "proofs:rem:counting-focus",
     "lem:karoubi",
     "copying:prop-additives"
    ],
@@ -1072,6 +1075,8 @@
     "proofs:thm:scalar-points",
     "proofs:prop:register-design",
     "proofs:thm:gain",
+    "proofs:lem:symmetries",
+    "proofs:rem:counting-focus",
     "lem:karoubi",
     "thm:exponential-types"
    ],
@@ -1785,6 +1790,7 @@
     "proofs:lem:shifted",
     "proofs:prop:products",
     "cor:compare",
+    "proofs:lem:symmetries",
     "lem:karoubi",
     "prop:no-products"
    ],
@@ -2327,6 +2333,7 @@
     "thm:closed-wire",
     "proofs:thm:plain-free",
     "proofs:prop:q-plus",
+    "proofs:lem:symmetries",
     "lem:karoubi",
     "thm:exponential-types",
     "prop:no-cofree"
@@ -2950,13 +2957,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4945,
-     "end_line": 5081
+     "line": 5191,
+     "end_line": 5327
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5107,
-     "end_line": 5125
+     "line": 5353,
+     "end_line": 5371
     }
    ],
    "cites": [
@@ -3073,7 +3080,8 @@
     "proofs:cor:third-class",
     "proofs:prop:five-conditions",
     "proofs:thm:diagonal-classes",
-    "proofs:cor:one-term"
+    "proofs:cor:one-term",
+    "proofs:prop:scale-points"
    ],
    "fingerprint": "f8225ea0c0fc691f",
    "proof_fingerprint": "0c8775658e23037c",
@@ -3113,7 +3121,8 @@
     "proofs:prop:ge-sw",
     "proofs:thm:gain",
     "proofs:prop:five-conditions",
-    "proofs:rem:one-term-foci"
+    "proofs:rem:one-term-foci",
+    "proofs:prop:scale-points"
    ],
    "fingerprint": "52f2c36e0f2d113f",
    "proof_fingerprint": "c70dfbff7cbd9c7f",
@@ -3156,7 +3165,9 @@
     "proofs:thm:scalar-points",
     "proofs:prop:register-design",
     "proofs:prop:five-conditions",
-    "proofs:cor:one-term"
+    "proofs:cor:one-term",
+    "proofs:lem:symmetries",
+    "proofs:prop:scale-points"
    ],
    "fingerprint": "a95f4a6b0fc29ce8",
    "proof_fingerprint": "4da9a51d53d07524",
@@ -4635,7 +4646,9 @@
     "proofs:prop:ge-sw",
     "proofs:thm:gain",
     "proofs:prop:five-conditions",
-    "proofs:rem:one-term-foci"
+    "proofs:rem:one-term-foci",
+    "proofs:lem:leaves-without-wires",
+    "proofs:rem:counting-focus"
    ],
    "fingerprint": "5335caa3d878c3f0",
    "proof_fingerprint": "1fb87835b75e655e",
@@ -4769,6 +4782,11 @@
     "rem:slack",
     "proofs:prop:five-conditions",
     "proofs:cor:one-term",
+    "proofs:lem:leaves-without-wires",
+    "proofs:cor:wires-every-leaf",
+    "proofs:cor:ground-designs",
+    "proofs:prop:scale-points",
+    "proofs:rem:counting-focus",
     "proofs:cor:every-formula"
    ],
    "fingerprint": "8dee5e22d511a2e9",
@@ -4812,7 +4830,9 @@
     "proofs:thm:gain"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:prop:scale-points"
+   ],
    "fingerprint": "1a56f9ddf56720c5",
    "proof_fingerprint": "bdcea68deaec27ac",
    "statement": "Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item At $\\foc_{\\sy e}$ and at $\\foc_{\\sy e\\sy e'}$, \\textup{(N1)}\n  to~\\textup{(N4)} hold, and $\\zs$ is a uniform point of $D^* \\tm D$.\n\\item At $\\foc_{\\sy e/2}$, \\textup{(N1)} to~\\textup{(N5)} hold, and\n  $\\theta w_1 + w_2 + w_3 + w_4$ is a uniform point of $D^* \\tm D$ for $0\n  < \\theta \\le \\frac12$.\n\\item For each configuration $E$ without literals, let $T_E$ be a set of\n  positive numbers, with $T_E = (0, \\infty)$ for at least two\n  configurations $E$, every other $T_E$ bounded, and some $T_E$ bounded\n  and not empty; let $\\foc$ accept exactly the scalars $\\lambda E$ with\n  $\\lambda \\in T_E$. For each bounded nonempty $T_E$, let $\\tau_E := \\sup\n  T_E$, and let $\\varepsilon_E$ be the supremum of the numbers\n  $\\varepsilon \\ge 0$ with $(0, \\varepsilon) \\subseteq T_E$. Then $\\pi$ is\n  the only uniform point of $D^* \\tm D$ exactly when the numbers\n  $\\varepsilon_E / \\tau_E$ have the infimum $0$; otherwise $\\theta w_1 +\n  w_2 + w_3 + w_4$ is a uniform point for every $\\theta > 0$ below it.\n\\end{enumerate}",
@@ -4882,7 +4902,8 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "proofs:cor:one-term"
+    "proofs:cor:one-term",
+    "proofs:prop:scale-points"
    ],
    "fingerprint": "89975df4522f0a80",
    "proof_fingerprint": "2be5a5f69465f8c0",
@@ -4923,7 +4944,9 @@
     "proofs:lem:shifted"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:rem:one-term-foci"
+   ],
    "fingerprint": "48d0112aafde3d38",
    "proof_fingerprint": "5cc290f1eb31b2f7",
    "statement": "Let $N$ have an anchor, and consider \\tgt\\ types. The uniform points of\n$D^* \\tm D$ at $\\foc_{N, h}$ are exactly\n\\begin{enumerate}\n\\item $\\pi$;\n\\item the series $\\rho [\\nil] + \\sum_{j, s} \\sigma(w_j(s)) \\, w_j(s)$\n  with $\\rho \\ge h$, $\\lambda_j \\le 1$ at every leaf $j$, and $\\lambda_j =\n  0$ at some leaf;\n\\item the series $\\rho [\\nil] + \\pi_{c, d}(\\lambda)$ with $\\rho \\ge h$,\n  ground terms $c$ and $d$, possibly equal, and $0 < \\lambda_j \\le 1$ for\n  $j = 1, \\dots, 4$.\n\\end{enumerate}\nIn particular these are the uniform points at $\\foc_{\\mathrm{sw}}$, with\n$h = 1$, and at $\\foc_{T, h}$.",
@@ -4938,7 +4961,7 @@
    "label": "proofs:rem:one-term-foci",
    "file": "sections/s5-proofs.tex",
    "line": 2935,
-   "end_line": 2943,
+   "end_line": 2957,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4948,31 +4971,249 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 3904,
-     "end_line": 3918
+     "end_line": 3948
     }
    ],
    "cites": [
+    "proofs:cor:one-term",
     "proofs:lem:fake",
     "proofs:rem:bounded-configurations",
     "proofs:thm:scalar-points"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "32f2bb4d68d8b7c3",
-   "proof_fingerprint": "f2e7196295a672e8",
-   "statement": "\\begin{enumerate}\n\\item At the focus $\\foc_Z$ that accepts exactly $\\zs$, the scalars\n  $\\lambda [\\nil]$ with $\\lambda > 0$, the $2^{-n} [\\sy e]$ with $n \\ge 0$\n  and the $t \\emptyconf + [\\sy e']$ with $t > 0$, both (N4) and (N5) fail:\n  $\\zs$ and every $\\gamma [\\nil]$ with $\\gamma > 0$ are uniform points of\n  $D^* \\tm D$.\n\\end{enumerate}",
+   "fingerprint": "b231c353cdcba631",
+   "proof_fingerprint": "0073f84f63bf34d2",
+   "statement": "\\begin{enumerate}\n\\item At the focus $\\foc_Z$ that accepts exactly $\\zs$, the scalars\n  $\\lambda [\\nil]$ with $\\lambda > 0$, the $2^{-n} [\\sy e]$ with $n \\ge 0$\n  and the $t \\emptyconf + [\\sy e']$ with $t > 0$, both (N4) and (N5) fail:\n  $\\zs$ and every $\\gamma [\\nil]$ with $\\gamma > 0$ are uniform points of\n  $D^* \\tm D$.\n\\item At every $\\foc_{N, h}$, with or without an anchor, the series\n  of~(2) and~(3) of Corollary~\\ref{proofs:cor:one-term} are uniform\n  points of $D^* \\tm D$, so (N4) fails; every other uniform point is a\n  series $\\sum_{j, s} \\sigma(w_j(s)) \\, w_j(s)$ with $\\lambda_j \\le 1$ at\n  every leaf, and with an anchor $\\pi$ is the only one.\n\\item For a number $\\beta > 0$, let $T_\\beta$ multiply the weight of each\n  clause of a series by $\\beta^p$, where $p$ is the number of plain terms\n  of the clause, and let $T_\\beta(\\foc)$ accept the scalars $T_\\beta(s)$\n  for which $\\foc$ accepts $s$. Then $T_\\beta$ sends the uniform points of\n  $D^* \\tm D$ at $\\foc$ to those at $T_\\beta(\\foc)$, for \\tgt\\ types; it\n  fixes the clauses $w_j(s)$, and so $\\pi$ and every $\\pi_{c,\n  d}(\\lambda)$; and $T_\\beta(\\foc_{N, h}) = \\foc_{T_\\beta(N), \\beta h}$,\n  where $T_\\beta(N)$ has the anchor $T_\\beta(s^*)$ when $s^*$ is an anchor\n  of $N$. So $h$ only sets a scale.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-237",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.58",
+   "title": "Symmetries",
+   "label": "proofs:lem:symmetries",
+   "file": "sections/s5-proofs.tex",
+   "line": 2978,
+   "end_line": 2984,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 3950,
+     "end_line": 4002
+    }
+   ],
+   "cites": [
+    "prop:lattice",
+    "lem:polars",
+    "thm:interval-formulas",
+    "thm:intervals",
+    "proofs:lem:shifted"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:lem:leaves-without-wires"
+   ],
+   "fingerprint": "1cc5f67f08944af7",
+   "proof_fingerprint": "93a21f3bd01bcba1",
+   "statement": "At every focus, for \\tgt\\ types, if $\\sigma$ is a uniform point of $D^*\n\\tm D$, so are $\\sigma^{(12)}$ and $\\sigma^{(13)(24)}$. So if a uniform\npoint has $\\lambda_j(t) = 0$ at a leaf $j$, for a ground term $t$, then\nfor each leaf $k$ some uniform point has $\\lambda_k(t) = 0$; and likewise\nwith $\\lambda_j = 0$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-238",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.59",
+   "title": "Leaves without wires",
+   "label": "proofs:lem:leaves-without-wires",
+   "file": "sections/s5-proofs.tex",
+   "line": 2994,
+   "end_line": 3008,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4004,
+     "end_line": 4042
+    }
+   ],
+   "cites": [
+    "proofs:thm:gain",
+    "proofs:lem:symmetries",
+    "interfaces:lem-scalars",
+    "proofs:thm:scalar-points"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:cor:wires-every-leaf",
+    "proofs:cor:ground-designs"
+   ],
+   "fingerprint": "c2de47ffed543cef",
+   "proof_fingerprint": "508c58c9a721b73f",
+   "statement": "Let $\\foc$ meet the hypotheses of Theorem~\\ref{proofs:thm:gain}(4)\nand~\\textup{(N4)}, consider \\tgt\\ types, and let $\\sigma$ be a uniform\npoint of $D^* \\tm D$ and $j$ a leaf of $D$.\n\\begin{enumerate}\n\\item If $\\lambda_j(t) = 0$ for a ground term $t$, then, in every\n  interpretation, $\\foc$ accepts the literal-free sum of a test $z$ of $D$,\n  points $u$ of $A$ and $v$ of $B$, and tests $x$ of $A$ and $y$ of $B$\n  whenever all the literals of $u$, $x$, $v$ and $y$ have the argument\n  $t$.\n\\item If $\\lambda_j = 0$, then $\\foc$ accepts every literal-free sum of\n  $D$, in every interpretation, so $\\zs$ is a uniform point of $D^* \\tm\n  D$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-239",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.60",
+   "title": "Wires at every leaf",
+   "label": "proofs:cor:wires-every-leaf",
+   "file": "sections/s5-proofs.tex",
+   "line": 3011,
+   "end_line": 3015,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4044,
+     "end_line": 4059
+    }
+   ],
+   "cites": [
+    "proofs:thm:gain",
+    "proofs:lem:leaves-without-wires"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ca6d5d7aee3842cc",
+   "proof_fingerprint": "ae0651ebcdeb2384",
+   "statement": "Under the hypotheses of Theorem~\\ref{proofs:thm:gain}(4), \\textup{(N4)}\nand~\\textup{(N5)}, every uniform point of $D^* \\tm D$ has $\\lambda_j > 0$\nat every leaf $j$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-240",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.61",
+   "title": "Ground designs",
+   "label": "proofs:cor:ground-designs",
+   "file": "sections/s5-proofs.tex",
+   "line": 3025,
+   "end_line": 3033,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4044,
+     "end_line": 4059
+    }
+   ],
+   "cites": [
+    "proofs:thm:gain",
+    "proofs:lem:leaves-without-wires"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:rem:counting-focus"
+   ],
+   "fingerprint": "4ad7d5870c18bca6",
+   "proof_fingerprint": "ae0651ebcdeb2384",
+   "statement": "Let $\\foc$ meet the hypotheses of Theorem~\\ref{proofs:thm:gain}(4)\nand~\\textup{(N4)}, and have no scale factor. For every ground term $t$,\nlet $\\foc$ reject the literal-free sum of some test $z$ of $D$, points $u$\nof $A$ and $v$ of $B$, and tests $x$ of $A$ and $y$ of $B$, in some\ninterpretation by \\tgt\\ types, such that all the literals of $u$, $x$,\n$v$ and $y$ have the argument $t$. Then $\\pi$ is the only uniform point of\n$D^* \\tm D$ for \\tgt\\ types.",
+   "checks": []
+  },
+  {
+   "id": "LOG-241",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.62",
+   "title": "Scale factors give uniform points",
+   "label": "proofs:prop:scale-points",
+   "file": "sections/s5-proofs.tex",
+   "line": 3049,
+   "end_line": 3059,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4061,
+     "end_line": 4122
+    }
+   ],
+   "cites": [
+    "proofs:thm:gain",
+    "thm:collapse",
+    "proofs:lem:wires",
+    "proofs:lem:shifted",
+    "proofs:prop:five-conditions",
+    "proofs:rem:bounded-configurations"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5a09fb1294c5a841",
+   "proof_fingerprint": "a8309b289670fb4a",
+   "statement": "Let $\\foc$ meet the hypotheses of Theorem~\\ref{proofs:thm:gain}(4) with\n$E_0$ full, and let every literal-free sum of $D$, in every interpretation\nby \\tgt\\ types, be a multiple of a full configuration. Let $0 < \\theta <\n1$ be such that $\\foc$ accepts $\\sum_{k \\ge 1} \\theta^k s_k$ whenever it\naccepts $\\sum_{k \\ge 1} s_k$, for all scalars $s_1, s_2, \\dots$ with the\nweight $0$ on $E_0$. Then $\\theta \\pi$ is a uniform point of $D^* \\tm D$\nfor \\tgt\\ types. If $\\foc$ accepts only scalars with finitely many\nconfigurations of positive weight, every scale factor of $\\foc$ is such a\nnumber $\\theta$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-242",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "5.63",
+   "title": "A counting focus",
+   "label": "proofs:rem:counting-focus",
+   "file": "sections/s5-proofs.tex",
+   "line": 3081,
+   "end_line": 3093,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4124,
+     "end_line": 4164
+    }
+   ],
+   "cites": [
+    "proofs:thm:gain",
+    "proofs:cor:ground-designs",
+    "prop:lattice",
+    "lem:polars",
+    "proofs:thm:scalar-points"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "b71143aa524b93e8",
+   "proof_fingerprint": "0f26815badd3c7cd",
+   "statement": "$\\foc_{\\mathrm{ct}}$ meets the hypotheses of\nTheorem~\\ref{proofs:thm:gain}(4), along $[\\nil]$, and (N4) and~(N5); it\naccepts $\\zs$, has no scale factor, and isolates no configuration $E'$\nsuch that $S_{\\foc_{\\mathrm{ct}}}(E')$ includes a half-line but not $(0,\n\\infty)$, so neither~(a) nor~(b) of Theorem~\\ref{proofs:thm:gain}(4)\napplies. But for every ground term $c$, the atoms generated by the points\n$t_0 \\emptyconf + [\\sy a^+(c), \\sy e']$ and $t_0 \\emptyconf + [\\sy e']$,\nfor a number $t_0 > 0$, have the test $[\\sy a_1^-(c)]$ of $D$ and the\nliteral-free sum $2 t_0 \\emptyconf$, which is rejected; so $\\pi$ is the\nonly uniform point of $D^* \\tm D$, by\nCorollary~\\ref{proofs:cor:ground-designs}.",
    "checks": []
   },
   {
    "id": "LOG-197",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.58",
+   "number": "5.64",
    "title": "Registers",
    "label": "proofs:lem:registers",
    "file": "sections/s5-proofs.tex",
-   "line": 3129,
-   "end_line": 3145,
+   "line": 3274,
+   "end_line": 3290,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -4981,8 +5222,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3932,
-     "end_line": 4333
+     "line": 4178,
+     "end_line": 4579
     }
    ],
    "cites": [
@@ -5004,12 +5245,12 @@
    "id": "LOG-196",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.59",
+   "number": "5.65",
    "title": "Shapes",
    "label": "proofs:lem:shape",
    "file": "sections/s5-proofs.tex",
-   "line": 3182,
-   "end_line": 3198,
+   "line": 3327,
+   "end_line": 3343,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5018,8 +5259,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4335,
-     "end_line": 4635
+     "line": 4581,
+     "end_line": 4881
     }
    ],
    "cites": [
@@ -5048,12 +5289,12 @@
    "id": "LOG-194",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.60",
+   "number": "5.66",
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3232,
-   "end_line": 3255,
+   "line": 3377,
+   "end_line": 3400,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5062,8 +5303,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4637,
-     "end_line": 4680
+     "line": 4883,
+     "end_line": 4926
     }
    ],
    "cites": [
@@ -5090,12 +5331,12 @@
    "id": "LOG-195",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.61",
+   "number": "5.67",
    "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3267,
-   "end_line": 3298,
+   "line": 3412,
+   "end_line": 3443,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5104,8 +5345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4682,
-     "end_line": 4766
+     "line": 4928,
+     "end_line": 5012
     }
    ],
    "cites": [
@@ -5127,12 +5368,12 @@
    "id": "LOG-198",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.62",
+   "number": "5.68",
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 3324,
-   "end_line": 3344,
+   "line": 3469,
+   "end_line": 3489,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5141,8 +5382,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4768,
-     "end_line": 4800
+     "line": 5014,
+     "end_line": 5046
     }
    ],
    "cites": [
@@ -5159,12 +5400,12 @@
    "id": "LOG-070",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.63",
+   "number": "5.69",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 3413,
-   "end_line": 3423,
+   "line": 3558,
+   "end_line": 3568,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5173,8 +5414,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4804,
-     "end_line": 4846
+     "line": 5050,
+     "end_line": 5092
     }
    ],
    "cites": [
@@ -5196,12 +5437,12 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.64",
+   "number": "5.70",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 3458,
-   "end_line": 3472,
+   "line": 3603,
+   "end_line": 3617,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5210,8 +5451,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4848,
-     "end_line": 4869
+     "line": 5094,
+     "end_line": 5115
     }
    ],
    "cites": [
@@ -5231,12 +5472,12 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.65",
+   "number": "5.71",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3493,
-   "end_line": 3500,
+   "line": 3638,
+   "end_line": 3645,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5245,8 +5486,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4871,
-     "end_line": 4889
+     "line": 5117,
+     "end_line": 5135
     }
    ],
    "cites": [
@@ -5268,12 +5509,12 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.66",
+   "number": "5.72",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3508,
-   "end_line": 3515,
+   "line": 3653,
+   "end_line": 3660,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5282,8 +5523,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4891,
-     "end_line": 4943
+     "line": 5137,
+     "end_line": 5189
     }
    ],
    "cites": [
@@ -5304,12 +5545,12 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.67",
+   "number": "5.73",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 3602,
-   "end_line": 3614,
+   "line": 3747,
+   "end_line": 3759,
    "section": "5.6",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -5318,8 +5559,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5083,
-     "end_line": 5105
+     "line": 5329,
+     "end_line": 5351
     }
    ],
    "cites": [
