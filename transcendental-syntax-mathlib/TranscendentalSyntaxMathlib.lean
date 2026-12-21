@@ -148,6 +148,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ChoiceInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Choices
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.FormulaSteps
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.HalfWires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.InterfacePolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Interpretations
