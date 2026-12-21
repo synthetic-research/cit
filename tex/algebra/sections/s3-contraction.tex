@@ -2048,14 +2048,15 @@ instance of the other.
   $1$ when $\chi_\theta(\eta) \ge 1$, that is, when $\eta$ is an instance
   of $\theta$, and $0$ otherwise. The functions $\iota_\theta$ of pairwise
   inequivalent unifiers on $V$ are linearly independent. Let $s \eqd t$ be
-  an equation whose only constant is $\sy k$, and $H$ and $S$ the sets of
-  the vectors $n \in \mathbb N^V$ that, extended by $0$ or by $1$ at
-  $\sy k$, solve $s \eqd t$ read as a pair of flat lists with $\sy k$ as
-  one more variable. If a finite combination
+  an equation with the constants $\sy k_1, \dots, \sy k_p$, read as a pair
+  of flat lists with them as more variables, and $H$, and $S_j$ for
+  $j \le p$, the sets of the vectors $n \in \mathbb N^V$ that solve it
+  when extended by $0$ at each $\sy k_i$, or by $1$ at $\sy k_j$ and $0$
+  at the others. Some finite combination
   $\sum_\theta c_\theta \, \iota_\theta$ of unifiers of $s \eqd t$ on $V$
-  is the indicator function of $\Sol^V(s \eqd t)$, then the indicator
-  function of $S$ is a finite combination of those of translates $m + H$,
-  for $m \in \mathbb N^V$.
+  is the indicator function of $\Sol^V(s \eqd t)$ exactly when some $S_j$
+  is empty or the indicator function of each $S_j$ is a finite
+  combination of those of translates $m + H$, for $m \in \mathbb N^V$.
 \item No finite combination $\sum_\theta c_\theta \, \iota_\theta$ of
   unifiers of $x + y \eqd u + v + \sy k$ on $V := \{x, y, u, v\}$ is the
   indicator function of $\Sol^V$.
@@ -2084,11 +2085,22 @@ through $\iota$, as the numbers of occurrences of each constant form a
 vector of $H_N$. With a constant in the pair, (2) and (3) show that no
 finite combination of unifiers counts each solution of
 $x + y \eqd u + v + \sy k$ once through $\iota$: the indicator function
-of $S$, the set of the $n$ with $n(x) + n(y) = n(u) + n(v) + 1$, would be
+of $S_1$, the set of the $n$ with $n(x) + n(y) = n(u) + n(v) + 1$, would be
 a finite combination of those of translates of $H$, which the generating
-function of $S$ forbids (Appendix~\ref{app:proofs-contraction}). Whether
-staging forces this count up to equivalence, as it forces $\chi_R$ up to
-renaming (Theorem~\ref{thm:contraction-indicator}), is open.
+function of $S_1$ forbids (Appendix~\ref{app:proofs-contraction}). Some
+equations with constants have such a combination although $H$ is not
+free. For $x + x \eqd y + z + \sy k + \sy k$, $H$ is the set of the $n$
+with $2n(x) = n(y) + n(z)$, whose Hilbert basis consists of $(1, 2, 0)$,
+$(1, 0, 2)$ and $(1, 1, 1)$, in the order $x$, $y$, $z$: a nonzero
+$n \in H$ has $n(x) \ge 1$ and $n(y) + n(z) = 2n(x) \ge 2$, so $n$ minus
+one of them lies in $H$, and the three, with $n(x) = 1$, are not sums of
+two nonzero elements. As $(1, 2, 0) + (1, 0, 2) = 2 \cdot (1, 1, 1)$, $H$
+is not free. But $S_1 = (1, 0, 0) + H$, as an element of $S_1$ has
+$n(x) \ge 1$; so, by the proof of~(2), the unifier
+$\{x \mapsto \sy k + p + q + r, y \mapsto p + p + r, z \mapsto q + q +
+r\}$ has the solutions as its instances. Whether staging forces the count
+by instances up to equivalence, as it forces $\chi_R$ up to renaming
+(Theorem~\ref{thm:contraction-indicator}), is open.
 
 \begin{remark}[Variable summands]\label{rem:contraction-summands}
 In the failures from Proposition~\ref{prop:contraction-associative} to

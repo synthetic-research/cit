@@ -1485,7 +1485,7 @@
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
    "line": 2029,
-   "end_line": 2063,
+   "end_line": 2064,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1495,7 +1495,7 @@
     {
      "file": "sections/app-proofs-contraction.tex",
      "line": 1904,
-     "end_line": 2010
+     "end_line": 2053
     }
    ],
    "cites": [
@@ -1503,9 +1503,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "cdf4b5a5dcd43a9e",
-   "proof_fingerprint": "ae1ad7114f3f4c18",
-   "statement": "Let $+$ have a unit $\\sy o$, let the sums of flat lists be possibly\nempty, the empty sum being $\\sy o$, and call a list $K'$ an\n\\emph{instance} of $K$ when $K' = K\\sigma$ for a substitution $\\sigma$ of\nsums for variables, and $K$ and $K'$ \\emph{equivalent} when each is an\ninstance of the other.\n\\begin{enumerate}\n\\item The flat lists up to equivalence, with the types, transports and\n  products of commutative contraction, form a linear contraction system\n  that satisfies \\textup{(C1)}--\\textup{(C4)}, and \\textup{(H1)},\n  \\textup{(H2)} and \\textup{(H4)} of\n  Remark~\\ref{rem:contraction-ac-lists}, when a list $K$ contracts along\n  a matching $N$ to the class of $K'\\theta_N$, where $K'$ is the list of\n  the positions outside $N$, and $\\theta_N$ sends each variable $x$ of the\n  pairs of $N$ to $\\sum_{b \\in B} b(x) \\, z_b$, over the Hilbert basis $B$\n  of $H_N$, with a new variable $z_b$ for each $b \\in B$.\n\\item Let there be infinitely many constants, and, for a unifier $\\theta$\n  and a ground substitution $\\eta$ on $V$, let $\\iota_\\theta(\\eta)$ be\n  $1$ when $\\chi_\\theta(\\eta) \\ge 1$, that is, when $\\eta$ is an instance\n  of $\\theta$, and $0$ otherwise. The functions $\\iota_\\theta$ of pairwise\n  inequivalent unifiers on $V$ are linearly independent. Let $s \\eqd t$ be\n  an equation whose only constant is $\\sy k$, and $H$ and $S$ the sets of\n  the vectors $n \\in \\mathbb N^V$ that, extended by $0$ or by $1$ at\n  $\\sy k$, solve $s \\eqd t$ read as a pair of flat lists with $\\sy k$ as\n  one more variable. If a finite combination\n  $\\sum_\\theta c_\\theta \\, \\iota_\\theta$ of unifiers of $s \\eqd t$ on $V$\n  is the indicator function of $\\Sol^V(s \\eqd t)$, then the indicator\n  function of $S$ is a finite combination of those of translates $m + H$,\n  for $m \\in \\mathbb N^V$.\n\\item No finite combination $\\sum_\\theta c_\\theta \\, \\iota_\\theta$ of\n  unifiers of $x + y \\eqd u + v + \\sy k$ on $V := \\{x, y, u, v\\}$ is the\n  indicator function of $\\Sol^V$.\n\\end{enumerate}",
+   "fingerprint": "34982ca3286f3548",
+   "proof_fingerprint": "b925744aabc7d50e",
+   "statement": "Let $+$ have a unit $\\sy o$, let the sums of flat lists be possibly\nempty, the empty sum being $\\sy o$, and call a list $K'$ an\n\\emph{instance} of $K$ when $K' = K\\sigma$ for a substitution $\\sigma$ of\nsums for variables, and $K$ and $K'$ \\emph{equivalent} when each is an\ninstance of the other.\n\\begin{enumerate}\n\\item The flat lists up to equivalence, with the types, transports and\n  products of commutative contraction, form a linear contraction system\n  that satisfies \\textup{(C1)}--\\textup{(C4)}, and \\textup{(H1)},\n  \\textup{(H2)} and \\textup{(H4)} of\n  Remark~\\ref{rem:contraction-ac-lists}, when a list $K$ contracts along\n  a matching $N$ to the class of $K'\\theta_N$, where $K'$ is the list of\n  the positions outside $N$, and $\\theta_N$ sends each variable $x$ of the\n  pairs of $N$ to $\\sum_{b \\in B} b(x) \\, z_b$, over the Hilbert basis $B$\n  of $H_N$, with a new variable $z_b$ for each $b \\in B$.\n\\item Let there be infinitely many constants, and, for a unifier $\\theta$\n  and a ground substitution $\\eta$ on $V$, let $\\iota_\\theta(\\eta)$ be\n  $1$ when $\\chi_\\theta(\\eta) \\ge 1$, that is, when $\\eta$ is an instance\n  of $\\theta$, and $0$ otherwise. The functions $\\iota_\\theta$ of pairwise\n  inequivalent unifiers on $V$ are linearly independent. Let $s \\eqd t$ be\n  an equation with the constants $\\sy k_1, \\dots, \\sy k_p$, read as a pair\n  of flat lists with them as more variables, and $H$, and $S_j$ for\n  $j \\le p$, the sets of the vectors $n \\in \\mathbb N^V$ that solve it\n  when extended by $0$ at each $\\sy k_i$, or by $1$ at $\\sy k_j$ and $0$\n  at the others. Some finite combination\n  $\\sum_\\theta c_\\theta \\, \\iota_\\theta$ of unifiers of $s \\eqd t$ on $V$\n  is the indicator function of $\\Sol^V(s \\eqd t)$ exactly when some $S_j$\n  is empty or the indicator function of each $S_j$ is a finite\n  combination of those of translates $m + H$, for $m \\in \\mathbb N^V$.\n\\item No finite combination $\\sum_\\theta c_\\theta \\, \\iota_\\theta$ of\n  unifiers of $x + y \\eqd u + v + \\sy k$ on $V := \\{x, y, u, v\\}$ is the\n  indicator function of $\\Sol^V$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -1516,8 +1516,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 2093,
-   "end_line": 2118,
+   "line": 2105,
+   "end_line": 2130,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1547,8 +1547,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 2158,
-   "end_line": 2198,
+   "line": 2170,
+   "end_line": 2210,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1557,8 +1557,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2036,
-     "end_line": 2163
+     "line": 2079,
+     "end_line": 2206
     }
    ],
    "cites": [
@@ -1580,8 +1580,8 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 2219,
-   "end_line": 2232,
+   "line": 2231,
+   "end_line": 2244,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1590,8 +1590,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2165,
-     "end_line": 2187
+     "line": 2208,
+     "end_line": 2230
     }
    ],
    "cites": [
@@ -1613,8 +1613,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 2263,
-   "end_line": 2278,
+   "line": 2275,
+   "end_line": 2290,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1623,8 +1623,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2189,
-     "end_line": 2304
+     "line": 2232,
+     "end_line": 2347
     }
    ],
    "cites": [
@@ -1646,8 +1646,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 2301,
-   "end_line": 2314,
+   "line": 2313,
+   "end_line": 2326,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1656,8 +1656,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2306,
-     "end_line": 2337
+     "line": 2349,
+     "end_line": 2380
     }
    ],
    "cites": [],
@@ -1676,8 +1676,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 2338,
-   "end_line": 2362,
+   "line": 2350,
+   "end_line": 2374,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1686,8 +1686,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2339,
-     "end_line": 2430
+     "line": 2382,
+     "end_line": 2473
     }
    ],
    "cites": [
@@ -1710,8 +1710,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 2376,
-   "end_line": 2409,
+   "line": 2388,
+   "end_line": 2421,
    "section": "3.5",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -5828,8 +5828,8 @@
   },
   {
    "file": "sections/s3-contraction.tex",
-   "line": 2431,
-   "end_line": 2430,
+   "line": 2443,
+   "end_line": 2442,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
