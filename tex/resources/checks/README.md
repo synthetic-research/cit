@@ -346,38 +346,76 @@ programmes.
   agrees with a search of the vectors T_w(0) on (H) and on L for all flows
   of depth 2. Depth 2: 208 of the 288 flows satisfy (H), with largest level
   3 = m + 1. Depth 3: the 3,136 choices of (c, e, o, new) fall into 30
-  orbits under the 384 permutations of the slots that commute with the
-  swap, which keep the verdict and L (checked on 300 flows); with every
-  bijection for the moves, weighted by the sizes of the orbits, 718,848 of
-  the 2,257,920 flows satisfy (H), with L = 1, 2, 3, 4 and 5 for 678,912,
+  orbits under the 384 permutations of the slots that commute with the swap,
+  which keep the verdict and L (checked on 300 flows); with every bijection
+  for the moves, weighted by the sizes of the orbits, 718,848 of the
+  2,257,920 flows satisfy (H), with L = 1, 2, 3, 4 and 5 for 678,912,
   13,824, 19,968, 4,608 and 1,536 of them; up to these permutations, 20
   classes reach a level of at least 4, and the 4 classes of level 5 = m + 1
   are those of the twisted registers R(3, t) with t odd. Twisted registers
   at depths 2, 3 and 4, for every t: all satisfy (H), with L = 1 + m/gcd(t,
-  m) for t != m and L = 1 for t = m; R(r, n - 1) is the conveyor K_r.
-  One check commuting with the swap: for every flow, the script computes
-  the completion, the orbit O of e under it and the swap, condition (C) and
-  m_O = |O|/2, and, under (C) with c in O, the group G_O, checked to act
+  m) for t != m and L = 1 for t = m; R(r, n - 1) is the conveyor K_r. One
+  check commuting with the swap: for every flow, the script computes the
+  completion, the orbit O of e under it and the swap, condition (C) and m_O
+  = |O|/2, and, under (C) with c in O, the group G_O, checked to act
   regularly on O, and the orders n_tau and m_tau of the element tau with
   tau(e) = c. Depth 2: 96 of the 288 flows satisfy (C), all of them
   commuting with the swap on all slots. Depth 3, weighted by the orbits:
-  107,520 of the 2,257,920 flows satisfy (C), 21,504 of them commuting
-  with the swap on all slots; renaming keeps these data (checked on 300
-  flows). At both depths, every flow with (C) satisfies (H) with the L of
-  `frag:prop-one-check`, and a search of the vectors T_w(0) finds the
-  level L at e exactly when c lies in O (2,416 searches at depth 3), as
+  107,520 of the 2,257,920 flows satisfy (C), 21,504 of them commuting with
+  the swap on all slots; renaming keeps these data (checked on 300 flows).
+  At both depths, every flow with (C) satisfies (H) with the L of
+  `frag:prop-one-check`, and a search of the vectors T_w(0) finds the level
+  L at e exactly when c lies in O (2,416 searches at depth 3), as
   `frag:cor-one-check-height` requires through `frag:cor-check-double`;
   every flow with c outside O satisfies (H) with L = 1 (32 at depth 2,
   172,032 at depth 3); every flow with (H) has L <= 1 + m_O, and L <= m_O
-  when it fails (C); and at depth 3 the 1,536 flows with (C) of level 5
-  are renamings of the twisted registers R(3, t) with t odd. For the
-  twisted registers at depths 2 to 6, (C) holds on all slots, O is all the
-  slots, n_tau = n/gcd(t, n) and m_tau = m/gcd(t, m), so that
-  `frag:prop-one-check` gives the levels of `frag:cor-twisted`. Supports
-  the computation after `frag:prop-conveyor`, `frag:prop-one-check`,
-  `frag:cor-one-check-height`, `frag:cor-twisted` and
-  `frag:cor-reaching-top`. 25.5 s. `3fcad6c08e97cc9e`. Its output is that
-  of its first run in this form, reproduced byte for byte.
+  when it fails (C); and at depth 3 the 1,536 flows with (C) of level 5 are
+  renamings of the twisted registers R(3, t) with t odd. For the twisted
+  registers at depths 2 to 6, (C) holds on all slots, O is all the slots,
+  n_tau = n/gcd(t, n) and m_tau = m/gcd(t, m), so that `frag:prop-one-check`
+  gives the levels of `frag:cor-twisted`. One check, decided: for every
+  flow, the script computes the live set Lambda (checked to be a union of
+  lanes that holds every token set and lies in O when it holds e), the slot
+  o'_Lambda, the reduced completion and the group G_Lambda, checked to send
+  o to every slot of Lambda; a search for relays over the slots and the
+  pairs of slots, which visits at most n^2 states; the ready pairs, by a
+  search back from (e, c), against a forward search at depth 2 and on 200
+  flows of depth 3; and whether the flow is functional, with tau, n_tau and
+  m_tau. At depths 2 and 3, (H) holds exactly when there is no relay (80 of
+  the 288 flows of depth 2 have one, and 1,539,072 of the 2,257,920 of depth
+  3); every flow with c or e outside Lambda satisfies (H) with L = 1 (64 and
+  344,064); the others have L <= |Lambda| - 1 under (H), and a relay exactly
+  when some pair (s, o) with s in Lambda - {o, o'_Lambda} is ready; renaming
+  keeps these data (checked on 200 flows of depth 3). Functional flows: 112
+  at depth 2 (96 with G_Lambda commutative) and 218,112 at depth 3 (132,096
+  with G_Lambda commutative, 104,448 of these without (C)); each satisfies
+  (H) with L <= n_tau - 1, L = 1 + min(m_tau, n_tau - 2) when G_Lambda is
+  commutative, and n_tau <= |Lambda|/2 and L <= |Lambda|/2 - 1 otherwise
+  (for 23,040 of these flows of depth 3, 2 n_tau does not divide |Lambda|);
+  under (C) with c in O, Lambda = O and tau is that of
+  `frag:prop-one-check`. The flows that are not functional and satisfy (H),
+  32 at depth 2 and 156,672 at depth 3, have L <= |Lambda|/2. The twisted
+  registers at depth 4 have no relay, and Lambda holds all their slots. The
+  flow of `frag:ex-dead-lane`: L = 4 from G(P), with Lambda, o'_Lambda, the
+  cycle pi-hat_Lambda, tau, n_tau = 6 and m_tau = 3. Sums: the token graph
+  of f_1 + ... + f_q + S and the relay graph, checked against the code for
+  single flows on all 288 flows of depth 2; of the 21,528 sums of two
+  different flows of depth 2 that satisfy (H), the 17,696 with a cycle of
+  relays violate (H) and the other 3,832 satisfy it; of 600 random sums of
+  two such flows of depth 3, the 573 with a cycle of relays violate (H). The
+  sum of `frag:ex-relay-sums`: its flows against their terms and printed
+  maps, the live sets {0, 4} and {1, 2, 5, 6}, each flow alone with (H) and
+  L = 1, the relay graph {f_2 -> f_1} with the relay S f_1 S f_2 S, the word
+  y on (1, x, 1, 0, 0, 1, 1, 0) for x = 1 to 50 and from 0, the levels 1, 1,
+  3, 5, 7 and 9 at the slot 1 after 1 to 6 laps, and the jumps of y^6, each
+  jump of f_2 received by a token made before the token that makes it.
+  Supports the computation after `frag:prop-conveyor`,
+  `frag:prop-one-check`, `frag:cor-one-check-height`, `frag:cor-twisted`,
+  `frag:cor-reaching-top`, `frag:lem-live-set`,
+  `frag:thm-one-check-decided`, `frag:cor-one-check-pairs`,
+  `frag:cor-functional`, `frag:ex-dead-lane`, `frag:prop-relay-sums` and
+  `frag:ex-relay-sums`. 127.7 s. `f222dd2d9ce506e9`. Its output is that of
+  its first run in this form, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
 

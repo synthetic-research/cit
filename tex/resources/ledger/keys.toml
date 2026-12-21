@@ -517,3 +517,24 @@ label = "frag:cor-reaching-top"
 
 [RES-241]
 label = "frag:ex-pop"
+
+[RES-242]
+label = "frag:lem-live-set"
+
+[RES-243]
+label = "frag:thm-one-check-decided"
+
+[RES-244]
+label = "frag:cor-one-check-pairs"
+
+[RES-245]
+label = "frag:cor-functional"
+
+[RES-246]
+label = "frag:ex-dead-lane"
+
+[RES-247]
+label = "frag:prop-relay-sums"
+
+[RES-248]
+label = "frag:ex-relay-sums"

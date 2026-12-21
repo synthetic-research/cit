@@ -3148,8 +3148,8 @@
    "title": "Decidable fragments",
    "label": "thm:fragments",
    "file": "sections/s7-fragments.tex",
-   "line": 808,
-   "end_line": 816,
+   "line": 809,
+   "end_line": 817,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3233,8 +3233,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4182,
-     "end_line": 4214
+     "line": 4500,
+     "end_line": 4534
     }
    ],
    "cites": [
@@ -3257,6 +3257,7 @@
     "frag:prop-cycle-rank",
     "frag:thm-slots",
     "frag:cor-check-double",
+    "frag:thm-one-check-decided",
     "frag:prop-one-check",
     "frag:cor-one-check-height",
     "frag:thm-doubling",
@@ -3275,7 +3276,7 @@
     "frag:prop-ring-heights"
    ],
    "fingerprint": "000c7b4ff8c3a5ae",
-   "proof_fingerprint": "94a9d4daee8f5ca1",
+   "proof_fingerprint": "882b798155759fd1",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
@@ -3287,8 +3288,8 @@
    "title": "Graded clauses",
    "label": "frag:prop-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 998,
-   "end_line": 1012,
+   "line": 1004,
+   "end_line": 1018,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3329,8 +3330,8 @@
    "title": "Deciding (H) on graded clauses",
    "label": "frag:thm-graded-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 1031,
-   "end_line": 1046,
+   "line": 1037,
+   "end_line": 1052,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -3370,8 +3371,8 @@
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 1088,
-   "end_line": 1109,
+   "line": 1094,
+   "end_line": 1115,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3404,8 +3405,8 @@
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 1123,
-   "end_line": 1130,
+   "line": 1129,
+   "end_line": 1136,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3436,8 +3437,8 @@
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 1152,
-   "end_line": 1170,
+   "line": 1158,
+   "end_line": 1176,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3475,8 +3476,8 @@
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 1209,
-   "end_line": 1216,
+   "line": 1215,
+   "end_line": 1222,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -3505,8 +3506,8 @@
    "title": "Route flows",
    "label": "frag:prop-route-flows",
    "file": "sections/s7-fragments.tex",
-   "line": 1292,
-   "end_line": 1315,
+   "line": 1298,
+   "end_line": 1321,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3554,8 +3555,8 @@
    "title": "Two clauses suffice",
    "label": "frag:thm-two-clauses",
    "file": "sections/s7-fragments.tex",
-   "line": 1393,
-   "end_line": 1403,
+   "line": 1399,
+   "end_line": 1409,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3589,8 +3590,8 @@
    "title": "One flow and the swap",
    "label": "frag:cor-swap",
    "file": "sections/s7-fragments.tex",
-   "line": 1420,
-   "end_line": 1429,
+   "line": 1426,
+   "end_line": 1435,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3625,8 +3626,8 @@
    "title": "Shared values",
    "label": "frag:lem-shared-values",
    "file": "sections/s7-fragments.tex",
-   "line": 1462,
-   "end_line": 1486,
+   "line": 1468,
+   "end_line": 1492,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3660,8 +3661,8 @@
    "title": "Disjoint flows",
    "label": "frag:prop-disjoint",
    "file": "sections/s7-fragments.tex",
-   "line": 1507,
-   "end_line": 1524,
+   "line": 1513,
+   "end_line": 1530,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3696,8 +3697,8 @@
    "title": "One orbit",
    "label": "frag:prop-one-orbit",
    "file": "sections/s7-fragments.tex",
-   "line": 1547,
-   "end_line": 1563,
+   "line": 1553,
+   "end_line": 1569,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3732,8 +3733,8 @@
    "title": "Shift-graded products",
    "label": "frag:lem-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1599,
-   "end_line": 1613,
+   "line": 1605,
+   "end_line": 1619,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3772,8 +3773,8 @@
    "title": "Shift-graded clauses",
    "label": "frag:thm-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1628,
-   "end_line": 1648,
+   "line": 1634,
+   "end_line": 1654,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3817,8 +3818,8 @@
    "title": "Chains",
    "label": "frag:ex-chains",
    "file": "sections/s7-fragments.tex",
-   "line": 1704,
-   "end_line": 1719,
+   "line": 1710,
+   "end_line": 1725,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3843,8 +3844,8 @@
    "title": "Ring heights of two clauses",
    "label": "frag:prop-ring-heights",
    "file": "sections/s7-fragments.tex",
-   "line": 1732,
-   "end_line": 1747,
+   "line": 1738,
+   "end_line": 1753,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3879,8 +3880,8 @@
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 1792,
-   "end_line": 1811,
+   "line": 1798,
+   "end_line": 1817,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -3911,8 +3912,8 @@
    "title": "Slots",
    "label": "frag:thm-slots",
    "file": "sections/s7-fragments.tex",
-   "line": 1870,
-   "end_line": 1890,
+   "line": 1876,
+   "end_line": 1896,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -3947,8 +3948,8 @@
    "title": "Levels",
    "label": "frag:lem-levels",
    "file": "sections/s7-fragments.tex",
-   "line": 1952,
-   "end_line": 1959,
+   "line": 1958,
+   "end_line": 1965,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -3972,6 +3973,7 @@
    "cites_sections": [],
    "cited_by": [
     "frag:thm-doubling",
+    "frag:ex-relay-sums",
     "frag:ex-check-double-sums",
     "frag:ex-level-seven",
     "frag:ex-level-nine",
@@ -3993,8 +3995,8 @@
    "title": "Doubling machines",
    "label": "frag:thm-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 1991,
-   "end_line": 2009,
+   "line": 1997,
+   "end_line": 2015,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4023,6 +4025,8 @@
     "frag:thm-check-double-cost",
     "frag:prop-one-check",
     "frag:cor-one-check-height",
+    "frag:thm-one-check-decided",
+    "frag:prop-relay-sums",
     "frag:ex-level-seven",
     "frag:ex-level-nine",
     "frag:thm-no-negative-cycle",
@@ -4041,8 +4045,8 @@
    "title": "Check-and-double flows",
    "label": "frag:cor-check-double",
    "file": "sections/s7-fragments.tex",
-   "line": 2072,
-   "end_line": 2082,
+   "line": 2078,
+   "end_line": 2088,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4064,6 +4068,8 @@
     "frag:prop-pumping-zero",
     "frag:thm-check-double-cost",
     "frag:cor-one-check-height",
+    "frag:thm-one-check-decided",
+    "frag:ex-relay-sums",
     "frag:ex-check-double-sums"
    ],
    "fingerprint": "a08305307f217a7d",
@@ -4079,8 +4085,8 @@
    "title": "Pumping from $0$",
    "label": "frag:prop-pumping-zero",
    "file": "sections/s7-fragments.tex",
-   "line": 2117,
-   "end_line": 2121,
+   "line": 2124,
+   "end_line": 2128,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4112,8 +4118,8 @@
    "title": "Deciding (H) with checks",
    "label": "frag:thm-check-double-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 2142,
-   "end_line": 2153,
+   "line": 2149,
+   "end_line": 2160,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4145,8 +4151,8 @@
    "title": "The conveyor",
    "label": "frag:prop-conveyor",
    "file": "sections/s7-fragments.tex",
-   "line": 2192,
-   "end_line": 2197,
+   "line": 2199,
+   "end_line": 2204,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4178,8 +4184,8 @@
    "title": "One check commuting with the swap",
    "label": "frag:prop-one-check",
    "file": "sections/s7-fragments.tex",
-   "line": 2233,
-   "end_line": 2243,
+   "line": 2240,
+   "end_line": 2250,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4201,7 +4207,11 @@
     "frag:prop-conveyor",
     "frag:cor-one-check-height",
     "frag:cor-twisted",
-    "frag:cor-reaching-top"
+    "frag:cor-reaching-top",
+    "frag:lem-live-set",
+    "frag:thm-one-check-decided",
+    "frag:cor-functional",
+    "frag:prop-relay-sums"
    ],
    "fingerprint": "33806356bfbe2131",
    "proof_fingerprint": "c482d2a66a37be78",
@@ -4216,8 +4226,8 @@
    "title": "Least uniform height of one check",
    "label": "frag:cor-one-check-height",
    "file": "sections/s7-fragments.tex",
-   "line": 2264,
-   "end_line": 2268,
+   "line": 2271,
+   "end_line": 2275,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4253,8 +4263,8 @@
    "title": "Twisted registers",
    "label": "frag:cor-twisted",
    "file": "sections/s7-fragments.tex",
-   "line": 2284,
-   "end_line": 2289,
+   "line": 2291,
+   "end_line": 2296,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4289,8 +4299,8 @@
    "title": "Who reaches $m + 1$",
    "label": "frag:cor-reaching-top",
    "file": "sections/s7-fragments.tex",
-   "line": 2301,
-   "end_line": 2306,
+   "line": 2308,
+   "end_line": 2313,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4315,15 +4325,266 @@
    "checks": []
   },
   {
+   "id": "RES-242",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.41",
+   "title": "Live set",
+   "label": "frag:lem-live-set",
+   "file": "sections/s7-fragments.tex",
+   "line": 2370,
+   "end_line": 2384,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3391,
+     "end_line": 3423
+    }
+   ],
+   "cites": [
+    "frag:prop-one-check"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-one-check-decided",
+    "frag:cor-one-check-pairs",
+    "frag:cor-functional"
+   ],
+   "fingerprint": "76a980cf7c7df3ae",
+   "proof_fingerprint": "f4f830aa8a098789",
+   "statement": "Let $r \\ge 2$, let $f$ be a check-and-double flow of depth $r$ with one\ncheck $(c, e, o)$ that drops no slot, and let $\\Lambda$ be its live set.\n\\begin{enumerate}\n\\item $\\Lambda$ is a union of lanes, and every token set $\\Phi_w(\\emptyset)$\n  lies in $\\Lambda$.\n\\item If $e \\in \\Lambda$, then $G_\\Lambda$ sends $e$ to every slot of\n  $\\Lambda$, and $\\Lambda \\subseteq O$.\n\\item If $c, e \\in \\Lambda$, then $o \\ne o'_\\Lambda$, and $\\Phi_f(\\Omega) =\n  \\hat\\pi_\\Lambda((\\Omega \\setminus \\{e\\}) \\cup \\{c\\})$ for every token set\n  $\\Omega$, a set that does not hold $o'_\\Lambda$. So the token sets and the\n  token graph of $f + S$ are given by $\\hat\\pi_\\Lambda$ and $\\sigma$ on\n  $\\Lambda$, by the rules above.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-243",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.42",
+   "title": "One check, decided",
+   "label": "frag:thm-one-check-decided",
+   "file": "sections/s7-fragments.tex",
+   "line": 2396,
+   "end_line": 2409,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3425,
+     "end_line": 3497
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:prop-one-check",
+    "frag:thm-doubling",
+    "frag:cor-check-double"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:cor-one-check-pairs",
+    "frag:cor-functional",
+    "frag:ex-relay-sums"
+   ],
+   "fingerprint": "1658043a43d70438",
+   "proof_fingerprint": "fc177f84e4a59aac",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}.\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when $f$ has no\n  relay, and then it satisfies $\\UH$.\n\\item Whether $f$ has a relay, and so whether $f + S$ satisfies\n  \\textup{(H)}, is decided in $O(n^2)$ operations from $c$, $e$, $o$ and\n  the moves of $f$.\n\\item If $c \\notin \\Lambda$ or $e \\notin \\Lambda$, then $f$ has no relay,\n  and $L = 1$. Under \\textup{(H)}, $L \\le \\lvert\\Lambda\\rvert - 1 \\le n -\n  1$, and the least $d$ such that $f + S$ satisfies $\\Hd{d}$ on $\\{\\sy b\\}$\n  is at most $r + \\lvert\\Lambda\\rvert$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-244",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.43",
+   "title": "Ready pairs",
+   "label": "frag:cor-one-check-pairs",
+   "file": "sections/s7-fragments.tex",
+   "line": 2431,
+   "end_line": 2437,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3499,
+     "end_line": 3516
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:thm-one-check-decided"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:cor-functional"
+   ],
+   "fingerprint": "8d9f09e2f23e768d",
+   "proof_fingerprint": "343fe98ad20e8015",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$.\nThen $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when no pair $(s,\no)$ with $s \\in \\Lambda \\setminus \\{o, o'_\\Lambda\\}$ is ready; and the ready\npairs are found in $O(n^2)$ operations, by a search back from $(e,\nc)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-245",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.44",
+   "title": "Functional flows",
+   "label": "frag:cor-functional",
+   "file": "sections/s7-fragments.tex",
+   "line": 2454,
+   "end_line": 2473,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3518,
+     "end_line": 3597
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:prop-one-check",
+    "frag:cor-one-check-pairs",
+    "frag:thm-one-check-decided"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:ex-dead-lane"
+   ],
+   "fingerprint": "64b5ebe44acc7f48",
+   "proof_fingerprint": "491ebdf5fcc22f1a",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$. If\n$G_\\Lambda$ is commutative, then $f$ is functional, and $\\tau \\in\nG_\\Lambda$. If $f$ is functional, then:\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} and $\\UH$ on $\\{\\sy b\\}$, and $L \\le\n  n_\\tau - 1$.\n\\item If $G_\\Lambda$ is not commutative, then $n_\\tau \\le\n  \\lvert\\Lambda\\rvert/2$, so $L \\le \\lvert\\Lambda\\rvert/2 - 1$.\n\\item If $G_\\Lambda$ is commutative, then $L = 1 + \\min(m_\\tau, n_\\tau -\n  2)$, where $m_\\tau$ is the least $i \\ge 1$ such that\n  $\\tau^i$ is the identity or $\\sigma$ on $\\Lambda$; so $L \\le 1 +\n  \\lvert\\Lambda\\rvert/2$.\n\\item $L \\le 1 + \\lvert\\Lambda\\rvert/2 \\le 1 + m_O$, and $L \\le m_O$ when $f$\n  fails \\textup{(C)}.\n\\end{enumerate}\nIf $f$ satisfies \\textup{(C)} and $c \\in O$, then $\\Lambda = O$, $\\hat\\pi_\\Lambda$\nis $\\hat\\pi$ on $O$, $G_\\Lambda = G_O$, and $\\tau$ is that of\nProposition~\\ref{frag:prop-one-check}; so (3) is that proposition.",
+   "checks": []
+  },
+  {
+   "id": "RES-246",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.45",
+   "title": "A dead lane",
+   "label": "frag:ex-dead-lane",
+   "file": "sections/s7-fragments.tex",
+   "line": 2490,
+   "end_line": 2506,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3599,
+     "end_line": 3618
+    }
+   ],
+   "cites": [
+    "frag:cor-functional"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "f9493771a872af8e",
+   "proof_fingerprint": "c8899aed0838408c",
+   "statement": "At depth $3$, let $f$ be the conveyor $K_3$ with two moves changed: it\nchecks $y$ at slot $0$ against slot $1$, doubles $y'$ into slot $1$, moves\nthe slots $2, 3, 4, 5, 6, 7$ to the slots $3, 4, 5, 7, 6, 0$, and has a new\nvariable at slot $2$. Then $O$ holds all eight slots, so $m_O = 4$, and $f$\nfails (C), as $\\hat\\pi(\\bar 2) = \\hat\\pi(6) = 6$ while $\\overline{\\hat\\pi(2)}\n= 7$. Its live set is $\\Lambda = \\{0, 1, 3, 4, 5, 7\\}$: the lane $\\{2, 6\\}$\nnever holds a token. On $\\Lambda$, $o'_\\Lambda = 3$, $\\hat\\pi_\\Lambda$ is\nthe cycle $0 \\mapsto 1 \\mapsto 3 \\mapsto 4 \\mapsto 5 \\mapsto 7 \\mapsto 0$,\nand $\\sigma = \\hat\\pi_\\Lambda^3$; so $G_\\Lambda$ is commutative, $\\tau =\n\\hat\\pi_\\Lambda^{-1}$, $n_\\tau = 6$ and $m_\\tau = 3$, and\nCorollary~\\ref{frag:cor-functional}(3) gives $L = 1 + \\min(3, 4) = 4$, which a\ncomputation of $G(f + S)$ confirms (Appendix~\\ref{app:checks}). So $L = 1 +\n\\lvert\\Lambda\\rvert/2 = m_O$: the flow reaches the bound $m_O$ of the flows\nthat fail (C) because $\\hat\\pi_\\Lambda$ commutes with $\\sigma$ on its six\nlive slots.",
+   "checks": []
+  },
+  {
+   "id": "RES-247",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.46",
+   "title": "Relays of sums",
+   "label": "frag:prop-relay-sums",
+   "file": "sections/s7-fragments.tex",
+   "line": 2521,
+   "end_line": 2524,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3620,
+     "end_line": 3645
+    }
+   ],
+   "cites": [
+    "frag:prop-one-check",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "601070025e6d144b",
+   "proof_fingerprint": "569d6f77857f9a68",
+   "statement": "Let $P$ be as above. If its relay graph has a cycle, then $P$ violates\n\\textup{(H)} on $\\{\\sy b\\}$.",
+   "checks": []
+  },
+  {
+   "id": "RES-248",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.47",
+   "title": "Relays do not decide sums",
+   "label": "frag:ex-relay-sums",
+   "file": "sections/s7-fragments.tex",
+   "line": 2532,
+   "end_line": 2555,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3647,
+     "end_line": 3707
+    }
+   ],
+   "cites": [
+    "frag:thm-one-check-decided",
+    "frag:lem-levels",
+    "frag:cor-check-double"
+   ],
+   "cites_sections": [
+    "frag:sec-doubling"
+   ],
+   "cited_by": [],
+   "fingerprint": "a23ce9653fccf5cf",
+   "proof_fingerprint": "d6d8ba7ee9273b82",
+   "statement": "At depth $3$, let $f_1$ check $y$ at slot $0$ against slot $1$, double $y'$\ninto slot $0$, keep the slots $2$ to $7$, and have a new variable at slot\n$1$; and let $f_2$ check $y$ at slot $5$ against slot $0$, double $y'$ into\nslot $6$, move slot $6$ to slot $5$, keep the slots $1$, $2$, $3$, $4$ and\n$7$, and have a new variable at slot $0$. So $\\hat\\pi_1$ is the identity,\nand $\\hat\\pi_2$ exchanges $5$ and $6$. Alone, each $f_i + S$ satisfies (H)\nwith $L = 1$, as $e_i$ lies outside its live set, $\\{0, 4\\}$ and $\\{1, 2, 5,\n6\\}$ (Theorem~\\ref{frag:thm-one-check-decided}(3)). The relay graph of $P\n:= f_1 + f_2 + S$ has the single edge from $f_2$ to $f_1$, with the relay\n$S f_1 S f_2 S$; so it has no cycle. But $P$ violates (H): with $g$ as\nabove,\n\\begin{leftdisplay}\nT_{f_1}(k) &= (g(k_0, k_1), 0, k_2, k_3, k_4, k_5, k_6, k_7),\\\\\nT_{f_2}(k) &= (0, k_1, k_2, k_3, k_4, k_6, g(k_5, k_0), k_7),\n\\end{leftdisplay}\nand the word $y := f_1 f_2 S f_2 f_1 S f_2 S$ takes $0$ to $(1, 1, 1, 0, 0,\n0, 1, 0)$ and then to $(1, 1, 1, 0, 0, 1, 1, 0)$, and $(1, x, 1, 0, 0, 1, 1,\n0)$ to $(1, x + 2, 1, 0, 0, 1, 1, 0)$ for every $x \\ge 1$; so the levels of\nthe words $y^i$ are unbounded. In each lap of $y$ from the third on, its\nsecond letter makes a jump, and the token that receives it was made in an\nearlier lap, before the token that makes it: a relay asks for the opposite\norder.",
+   "checks": []
+  },
+  {
    "id": "RES-153",
    "kind": "example",
    "name": "Example",
-   "number": "7.41",
+   "number": "7.48",
    "title": "Sums of check-and-double flows",
    "label": "frag:ex-check-double-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2335,
-   "end_line": 2367,
+   "line": 2561,
+   "end_line": 2593,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4332,8 +4593,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3391,
-     "end_line": 3421
+     "line": 3709,
+     "end_line": 3739
     }
    ],
    "cites": [
@@ -4354,12 +4615,12 @@
    "id": "RES-157",
    "kind": "example",
    "name": "Example",
-   "number": "7.42",
+   "number": "7.49",
    "title": "A level $7$ at depth $2$",
    "label": "frag:ex-level-seven",
    "file": "sections/s7-fragments.tex",
-   "line": 2372,
-   "end_line": 2396,
+   "line": 2598,
+   "end_line": 2622,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4368,8 +4629,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3423,
-     "end_line": 3446
+     "line": 3741,
+     "end_line": 3764
     }
    ],
    "cites": [
@@ -4389,12 +4650,12 @@
    "id": "RES-236",
    "kind": "example",
    "name": "Example",
-   "number": "7.43",
+   "number": "7.50",
    "title": "A level $9$ at depth $2$",
    "label": "frag:ex-level-nine",
    "file": "sections/s7-fragments.tex",
-   "line": 2401,
-   "end_line": 2436,
+   "line": 2627,
+   "end_line": 2662,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4403,8 +4664,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3448,
-     "end_line": 3474
+     "line": 3766,
+     "end_line": 3792
     }
    ],
    "cites": [
@@ -4424,12 +4685,12 @@
    "id": "RES-149",
    "kind": "example",
    "name": "Example",
-   "number": "7.44",
+   "number": "7.51",
    "title": "Halving",
    "label": "frag:ex-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2441,
-   "end_line": 2446,
+   "line": 2667,
+   "end_line": 2672,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4450,12 +4711,12 @@
    "id": "RES-150",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.45",
+   "number": "7.52",
    "title": "Halving slots",
    "label": "frag:prop-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2475,
-   "end_line": 2494,
+   "line": 2701,
+   "end_line": 2720,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4477,12 +4738,12 @@
    "id": "RES-154",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.46",
+   "number": "7.53",
    "title": "Gated laps",
    "label": "frag:lem-gated-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 2543,
-   "end_line": 2559,
+   "line": 2769,
+   "end_line": 2785,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4491,8 +4752,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3551,
-     "end_line": 3607
+     "line": 3869,
+     "end_line": 3925
     }
    ],
    "cites": [
@@ -4514,12 +4775,12 @@
    "id": "RES-158",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.47",
+   "number": "7.54",
    "title": "Surplus",
    "label": "frag:lem-surplus",
    "file": "sections/s7-fragments.tex",
-   "line": 2585,
-   "end_line": 2595,
+   "line": 2811,
+   "end_line": 2821,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4528,8 +4789,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3609,
-     "end_line": 3622
+     "line": 3927,
+     "end_line": 3940
     }
    ],
    "cites": [],
@@ -4548,12 +4809,12 @@
    "id": "RES-159",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.48",
+   "number": "7.55",
    "title": "Laps at fixed points",
    "label": "frag:lem-fixed-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 2605,
-   "end_line": 2617,
+   "line": 2831,
+   "end_line": 2843,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4562,8 +4823,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3624,
-     "end_line": 3674
+     "line": 3942,
+     "end_line": 3992
     }
    ],
    "cites": [
@@ -4583,12 +4844,12 @@
    "id": "RES-230",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.49",
+   "number": "7.56",
    "title": "Ring criterion",
    "label": "frag:thm-ring-criterion",
    "file": "sections/s7-fragments.tex",
-   "line": 2637,
-   "end_line": 2647,
+   "line": 2863,
+   "end_line": 2873,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4597,8 +4858,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3676,
-     "end_line": 3768
+     "line": 3994,
+     "end_line": 4086
     }
    ],
    "cites": [
@@ -4618,12 +4879,12 @@
    "id": "RES-231",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.50",
+   "number": "7.57",
    "title": "Doubling machines with halving",
    "label": "frag:thm-halving-machines",
    "file": "sections/s7-fragments.tex",
-   "line": 2687,
-   "end_line": 2695,
+   "line": 2913,
+   "end_line": 2921,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4632,8 +4893,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3945,
-     "end_line": 4009
+     "line": 4263,
+     "end_line": 4327
     }
    ],
    "cites": [
@@ -4660,12 +4921,12 @@
    "id": "RES-233",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.51",
+   "number": "7.58",
    "title": "Levels under (H)",
    "label": "frag:thm-level-bound",
    "file": "sections/s7-fragments.tex",
-   "line": 2738,
-   "end_line": 2742,
+   "line": 2964,
+   "end_line": 2968,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4674,8 +4935,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4011,
-     "end_line": 4023
+     "line": 4329,
+     "end_line": 4341
     }
    ],
    "cites": [
@@ -4694,12 +4955,12 @@
    "id": "RES-234",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.52",
+   "number": "7.59",
    "title": "Deciding (H) on doubling machines",
    "label": "frag:cor-deciding-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 2755,
-   "end_line": 2768,
+   "line": 2981,
+   "end_line": 2994,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4708,8 +4969,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4025,
-     "end_line": 4047
+     "line": 4343,
+     "end_line": 4365
     }
    ],
    "cites": [
@@ -4729,12 +4990,12 @@
    "id": "RES-235",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.53",
+   "number": "7.60",
    "title": "Doubling machines without negative cycles",
    "label": "frag:thm-no-negative-cycle",
    "file": "sections/s7-fragments.tex",
-   "line": 2785,
-   "end_line": 2799,
+   "line": 3011,
+   "end_line": 3025,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4743,8 +5004,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4049,
-     "end_line": 4107
+     "line": 4367,
+     "end_line": 4425
     }
    ],
    "cites": [
@@ -4767,12 +5028,12 @@
    "id": "RES-241",
    "kind": "example",
    "name": "Example",
-   "number": "7.54",
+   "number": "7.61",
    "title": "A pop at exponential level",
    "label": "frag:ex-pop",
    "file": "sections/s7-fragments.tex",
-   "line": 2824,
-   "end_line": 2862,
+   "line": 3050,
+   "end_line": 3088,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -4781,8 +5042,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4109,
-     "end_line": 4180
+     "line": 4427,
+     "end_line": 4498
     }
    ],
    "cites": [
@@ -4802,12 +5063,12 @@
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.55",
+   "number": "7.62",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 2900,
-   "end_line": 2927,
+   "line": 3126,
+   "end_line": 3153,
    "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -4816,23 +5077,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4220,
-     "end_line": 4255
+     "line": 4540,
+     "end_line": 4575
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4257,
-     "end_line": 4276
+     "line": 4577,
+     "end_line": 4596
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4278,
-     "end_line": 4316
+     "line": 4598,
+     "end_line": 4636
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4318,
-     "end_line": 4346
+     "line": 4638,
+     "end_line": 4666
     }
    ],
    "cites": [
@@ -6203,8 +6464,8 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3476,
-     "end_line": 3549
+     "line": 3794,
+     "end_line": 3867
     }
    ],
    "cites": [
@@ -6233,8 +6494,8 @@
    "title": "Greedy records",
    "label": "frag:lem-greedy-records",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3791,
-   "end_line": 3797,
+   "line": 4109,
+   "end_line": 4115,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -6243,8 +6504,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3800,
-     "end_line": 3814
+     "line": 4118,
+     "end_line": 4132
     }
    ],
    "cites": [
@@ -6267,8 +6528,8 @@
    "title": "Monotone runs",
    "label": "frag:lem-monotone-runs",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3816,
-   "end_line": 3821,
+   "line": 4134,
+   "end_line": 4139,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -6277,8 +6538,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3824,
-     "end_line": 3841
+     "line": 4142,
+     "end_line": 4159
     }
    ],
    "cites": [
@@ -6299,8 +6560,8 @@
    "title": "Bounded walks",
    "label": "frag:lem-bounded-walks",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 3843,
-   "end_line": 3847,
+   "line": 4161,
+   "end_line": 4165,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -6309,8 +6570,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3850,
-     "end_line": 3943
+     "line": 4168,
+     "end_line": 4261
     }
    ],
    "cites": [
@@ -6365,8 +6626,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1359,
-   "end_line": 1368,
+   "line": 1365,
+   "end_line": 1374,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -6377,8 +6638,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1676,
-   "end_line": 1693,
+   "line": 1682,
+   "end_line": 1699,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -6389,8 +6650,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1781,
-   "end_line": 1789,
+   "line": 1787,
+   "end_line": 1795,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

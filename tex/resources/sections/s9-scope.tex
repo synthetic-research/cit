@@ -522,9 +522,15 @@ narrows.
   (Theorems~\ref{frag:thm-halving-machines}
   and~\ref{frag:thm-level-bound}). What does deciding it cost when the
   arrow graph has a cycle of negative weight, where (H) can hold with levels
-  exponential in $n$ (Example~\ref{frag:ex-pop})? Is deciding (H) still
-  PSPACE-hard on sums of check-and-double flows with one check each that
-  drop no slot?
+  exponential in $n$ (Example~\ref{frag:ex-pop})? For a single
+  check-and-double flow $f$ with one check that drops no slot, $f + S$
+  satisfies (H) exactly when $f$ has no relay, which a search decides in
+  $O(n^2)$ operations (Theorem~\ref{frag:thm-one-check-decided}). Is
+  deciding (H) still PSPACE-hard on sums of such flows? There a cycle of
+  relays violates (H), but (H) can also fail without one
+  (Proposition~\ref{frag:prop-relay-sums} and
+  Example~\ref{frag:ex-relay-sums}): a procedure must keep track of the
+  tokens, made in earlier laps, that receive the jumps.
 \item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
   some $d$? Each $\Hd{d}$ is decidable, and a failure of (H) is a finite
   matching that is not solvable, so a search for a failure of (H), run
@@ -592,10 +598,16 @@ narrows.
   exactly for the twisted registers $R_{r, t}$ with $t$ odd, up to renaming
   (Proposition~\ref{frag:prop-one-check} and
   Corollary~\ref{frag:cor-reaching-top}). Is $m + 1$ the largest level of
-  these machines under (H) also when $f$ fails (C)? At depths $2$ and $3$
-  it is: there each of them that satisfies (H) has $L \le 1 + m_O$, and $L
-  \le m_O$ when $f$ fails (C), for the number $2m_O$ of the slots of the
-  orbit of the checked slot. Do these two bounds hold at every depth? With
+  these machines under (H) also when $f$ fails (C)? Under (H), $L \le
+  \lvert\Lambda\rvert - 1$ for the live set $\Lambda$ of $f$
+  (Theorem~\ref{frag:thm-one-check-decided}); and when $f$ is functional,
+  $L \le 1 + \lvert\Lambda\rvert/2 \le 1 + m_O$, and $L \le m_O$ when $f$
+  fails (C), for the number $2m_O$ of the slots of the orbit of the
+  checked slot (Corollary~\ref{frag:cor-functional}). So the question is
+  whether $L \le \lvert\Lambda\rvert/2$ under (H) when $f$ is not
+  functional, which would give both bounds at every depth; a computation
+  finds that it holds at depths $2$ and $3$ (Appendix~\ref{app:checks}),
+  and beyond it is open. With
   halving slots, bounded
   levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
   uniform height is not $r + L$ plus a constant

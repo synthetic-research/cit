@@ -3388,6 +3388,324 @@ renames $f$ into $R_{r, t}$, up to the names of its variables and the
 order of its checked pair.
 \end{proof}
 
+\begin{proof}[Proof of Lemma~\ref{frag:lem-live-set}]
+(1) $\Lambda$ contains $\bar x$ with each of its slots $x$, so it is a union
+of lanes. By Step 0 of the proof of Proposition~\ref{frag:prop-one-check},
+which does not use (C), $\Phi_f(\Omega) = \hat\pi((\Omega \setminus \{e\})
+\cup \{c\}) = \hat\pi(\Omega \setminus \{e\}) \cup \{o\}$ and
+$\Phi_S(\Omega) = \{\bar s : s \in \Omega\}$; both lie in $\Lambda$ when
+$\Omega$ does, so, by induction on the word, every token set does.
+
+(2) Let $e \in \Lambda$. As $\hat\pi$ is one to one, $\hat\pi(\Lambda
+\setminus \{e\})$ has $\lvert\Lambda\rvert - 1$ slots, all in $\Lambda$; so
+it misses exactly one slot $o'_\Lambda$ of $\Lambda$, and $\hat\pi_\Lambda$
+is a permutation of $\Lambda$. As $\hat\pi(e) = o'$ lies outside
+$\hat\pi(\Lambda \setminus \{e\})$, $o'_\Lambda = o'$ when $o' \in \Lambda$.
+Each slot of $\Lambda$ comes from $o$ by steps that apply $\sigma$, or
+$\hat\pi$ at a slot other than $e$, where it agrees with $\hat\pi_\Lambda$;
+and $\Lambda$ is closed under $\hat\pi_\Lambda$ and $\sigma$. So $\Lambda$ is
+the set of the images of $o$ under $G_\Lambda$, and $G_\Lambda$ sends $e$,
+which is one of them, to every slot of $\Lambda$. The same steps apply
+$\hat\pi$ and $\sigma$; so $\Lambda$ lies in the orbit of $o$ under them,
+which contains $e$ and is therefore $O$.
+
+(3) Let also $c \in \Lambda$. For every token set $\Omega$, $(\Omega
+\setminus \{e\}) \cup \{c\} \subseteq \Lambda \setminus \{e\}$ by (1), and
+there $\hat\pi$ is $\hat\pi_\Lambda$; so $\Phi_f(\Omega) =
+\hat\pi_\Lambda((\Omega \setminus \{e\}) \cup \{c\}) \subseteq \hat\pi(\Lambda
+\setminus \{e\}) = \Lambda \setminus \{o'_\Lambda\}$, and $o = \hat\pi(c)$
+is not $o'_\Lambda$. The edges of $G(f + S)$, as Step 0 gives them, apply
+$\hat\pi$ only at the slots other than $e$ of a token set, where it is
+$\hat\pi_\Lambda$, and otherwise use $o$, $\sigma$ and whether $c$ holds a
+token. When $c \notin \Lambda$ and $e \in \Lambda$, the slot that $\hat\pi$
+misses is $o$, as $\hat\pi^{-1}(o) = c$, and $o$ holds a token after every
+letter $f$; so (3) needs $c \in \Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{frag:thm-one-check-decided}]
+Let $P := f + S$. By Step 0 of the proof of
+Proposition~\ref{frag:prop-one-check}, which does not use (C), the edges of
+weight $1$ of $G(P)$ are the jumps, and a walk follows one token at a time,
+as recalled before Lemma~\ref{frag:lem-live-set}. Tokens never merge, as
+$\hat\pi$ is one to one and the token at $e$ is cleared; so each token is
+made by one letter $f$, and a word $z$ moves a token at $x$ to $\hat z(x)$
+when it spares $x$, and clears it otherwise. As $f$ has no halving slot,
+Theorem~\ref{frag:thm-doubling} applies to $P$: it satisfies (H) exactly
+when it satisfies $\UH$, exactly when the weights of the walks of $G(P)$
+are bounded, and then $L$ is $1$ plus the largest of them.
+
+\emph{A relay violates (H).} Let $z f z'$ be a relay, and run the word $f (z
+f z' f)^R$ from the empty set of tokens. After the first letter a token
+sits at $o$; let a walk of $G(P)$ start there. Along $z f z'$, the token
+that it follows is spared and reaches $e$; at the middle letter it is at
+$\hat z(o) \ne c$, so the token that this letter puts at $o$ is another
+one, which $z'$ spares and carries to $c$. So the last letter $f$ makes a
+jump, and the walk is at $o$ again, right after a letter $f$. As the three
+conditions on a relay concern the slots alone, this repeats in each lap,
+and the walk takes $R$ edges of weight $1$. So the weights of the walks are
+unbounded, and $P$ violates (H).
+
+\emph{Without relays.} Let a walk of $G(P)$ start at a vertex reached by a
+word $w$ and follow a word $z$, with $J \ge 1$ jumps, at the letters
+$\alpha_1 < \dots < \alpha_J$ of $w z$, numbered from the first. Let
+$\kappa_0$ be the token that it follows first, and $\kappa_j$ the token
+that receives its $j$-th jump; $\kappa_{j-1}$ is at $e$ just before
+$\alpha_j$, makes that jump and is cleared, and $\kappa_j$ is at $c$ then.
+Let $\nu_j$ be the letter that made $\kappa_j$. Then $\nu_0$ is a letter of
+$w$, $\nu_j < \alpha_j$, and $\kappa_j$ is not cleared from $\nu_j$ until
+$\alpha_{j+1}$, or until the end for $j = J$. Suppose that $\nu_{j-1} <
+\nu_j$ for some $j$, and let $z_1$ and $z_2$ be the words of the letters
+strictly between $\nu_{j-1}$ and $\nu_j$, and strictly between $\nu_j$ and
+$\alpha_j$. Right after $\nu_{j-1}$, $\kappa_{j-1}$ is at $o$, and it is not
+cleared before $\alpha_j$, where it is at $e$; so $z_1 f z_2$ spares $o$ and
+carries it to $e$. As $\nu_j$ makes a token, $c$ holds none then, so $\hat
+z_1(o) \ne c$. Right after $\nu_j$, $\kappa_j$ is at $o$, and $z_2$ spares
+it and carries it to $c$. So $z_1 f z_2$ is a relay. So, without relays,
+$\nu_J < \dots < \nu_1 < \nu_0$, as a letter makes at most one token. Right
+after $\nu_0$, every $\kappa_j$ has been made, and none has been cleared, as
+$\alpha_{j+1} \ge \alpha_1 > \nu_0$; and they are different, as $\kappa_i$
+is cleared at $\alpha_{i+1} \le \alpha_j$ for $i < j$, while $\kappa_j$ is
+there right after $\alpha_j$. A jump needs tokens at $c$ and at $e$, so $c,
+e \in \Lambda$ by Lemma~\ref{frag:lem-live-set}(1); and by
+Lemma~\ref{frag:lem-live-set}(3), right after the letter $\nu_0$ the $J + 1$
+tokens lie at different slots of $\Lambda \setminus \{o'_\Lambda\}$. So $J
+\le \lvert\Lambda\rvert - 2$: the weights of the walks are bounded, $P$
+satisfies (H), and $L \le \lvert\Lambda\rvert - 1$. This proves (1), and
+(3) under (H).
+
+(3) If $c \notin \Lambda$ or $e \notin \Lambda$, then $c$ or $e$ never holds
+a token, by Lemma~\ref{frag:lem-live-set}(1), so $G(P)$ has no jump, and $f$
+has no relay, by the first part of the proof. As $f$ puts a token at $o$,
+$G(P)$ has vertices, and $L = 1$. In all cases $L \le \lvert\Lambda\rvert -
+1$ under (H), as $\lvert\Lambda\rvert \ge 2$, so by
+Corollary~\ref{frag:cor-check-double} the least $d$ is at most $r + L + 1
+\le r + \lvert\Lambda\rvert$.
+
+(2) Given $c$, $e$, $o$ and the moves, $\hat\pi$ is found in $O(n)$ operations.
+Take the graph whose vertices are the pairs $(p, q)$ of different slots and
+the slots $p$ alone, with these edges: for $S$, from $(p, q)$ to $(\bar p,
+\bar q)$ and from $p$ to $\bar p$; for $f$, from $(p, q)$ to $(\hat\pi(p),
+\hat\pi(q))$ when $p \ne e$ and $q \ne e$, from $p$ to $\hat\pi(p)$ when $p
+\ne e$, and from $p$ to $(\hat\pi(p), o)$ when $p \notin \{c, e\}$. Along a
+path from the vertex $o$, the first slot follows the token at $o$, a letter
+$f$ being read only when it does not meet that token at $e$; an edge from
+$p$ to $(\hat\pi(p), o)$ reads the middle letter of a relay, at which that
+token is not at $c$; and the second slot then follows the token that this
+letter puts at $o$. So $f$ has a relay exactly when a path leads from $o$
+to $(e, c)$. The graph has $n^2$ vertices and at most $3n^2$ edges, so a
+search decides this in $O(n^2)$ operations.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-one-check-pairs}]
+Let $z f z'$ be a relay, and $x := \hat z(o)$. As $z$ spares $o$, $x$ lies
+in $\Lambda$; $x \ne c$ by the definition, and $x \ne e$ as $z f$ spares
+$o$. So $s := \hat\pi(x)$ lies in $\hat\pi(\Lambda \setminus \{c, e\}) =
+\Lambda \setminus \{o'_\Lambda, o\}$, by Lemma~\ref{frag:lem-live-set}(2) and
+as $\hat\pi(c) = o$; and $z'$ spares $s$ and $o$ and carries them to $e$
+and $c$, so $(s, o)$ is ready. Conversely, let $(s, o)$ be ready through a
+word $z'$, with $s \in \Lambda \setminus \{o, o'_\Lambda\}$. Then $s =
+\hat\pi(x)$ for some $x \in \Lambda \setminus \{c, e\}$, and by the
+definition of $\Lambda$ some word $z$ spares $o$ and carries it to $x$: the
+steps that reach $x$ from $o$ apply $\sigma$, or $\hat\pi$ at a slot other
+than $e$. So $z f z'$ is a relay, and Theorem~\ref{frag:thm-one-check-decided}(1)
+gives the equivalence. The ready pairs are those from which a path reaches
+$(e, c)$ in the graph on the pairs of different slots with the edges from
+$(x, y)$ to $(\bar x, \bar y)$, and to $(\hat\pi(x), \hat\pi(y))$ when $x \ne
+e$ and $y \ne e$; a search back from $(e, c)$ over its $n(n - 1)$ vertices
+finds them in $O(n^2)$ operations.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{frag:cor-functional}]
+A permutation $\gamma$ of $\Lambda$ that commutes with $G_\Lambda$ and fixes
+a slot $x$ fixes $g(x)$ for every $g \in G_\Lambda$, so every slot, by
+Lemma~\ref{frag:lem-live-set}(2): it is the identity. If $G_\Lambda$ is
+commutative, this applies to its own elements; so exactly one element of
+$G_\Lambda$ sends $e$ to each slot of $\Lambda$, and the one that sends $e$
+to $c$ commutes with $\hat\pi_\Lambda$ and $\sigma$: $f$ is functional,
+and $\tau \in G_\Lambda$. Let now $f$ be functional. Then $\tau$ is unique,
+no power $\tau^i \ne 1$ fixes a slot, every orbit of $\tau$ has $n_\tau$
+slots, and $n_\tau$ divides $\lvert\Lambda\rvert$; and $n_\tau \ge 2$, as
+$c \ne e$. The pairs $(g(e), g(c)) = (g(e), \tau(g(e)))$, $g \in G_\Lambda$,
+are the pairs $(x, \tau(x))$, $x \in \Lambda$; conversely, if these pairs
+form the graph of a function $\tau$, then $\tau(h(g(e))) = h(g(c)) =
+h(\tau(g(e)))$ for $g, h \in G_\Lambda$, so $\tau$ commutes with
+$G_\Lambda$, and it is a permutation, as $G_\Lambda$ sends $c$ to every
+slot. A word that spares two slots $x$ and $x'$ of $\Lambda$ keeps them in
+$\Lambda$, where its letters $f$ act as $\hat\pi_\Lambda$; so it acts on
+them as an element $g$ of $G_\Lambda$, and if it carries them to $e$ and
+$c$, then $x' = g^{-1}(\tau(e)) = \tau(g^{-1}(e)) = \tau(x)$. So every ready
+pair of slots of $\Lambda$ is $(x, \tau(x))$ for some $x$. Also
+$\tau(o'_\Lambda) = \tau(\hat\pi_\Lambda(e)) = \hat\pi_\Lambda(\tau(e)) =
+\hat\pi_\Lambda(c) = o$.
+
+(1) A relay would give, by Corollary~\ref{frag:cor-one-check-pairs}, a
+ready pair $(s, o)$ with $s \in \Lambda \setminus \{o, o'_\Lambda\}$; then
+$o = \tau(s)$, so $s = o'_\Lambda$, a contradiction. So $f + S$ satisfies
+(H) and $\UH$, by Theorem~\ref{frag:thm-one-check-decided}(1). Take a walk
+with $J \ge 1$ jumps, with the tokens $\kappa_j$ and the letters $\nu_j$ and
+$\alpha_j$ of the proof of that theorem, and let $s_j$ be the slot of
+$\kappa_j$ right after $\nu_0$, so $s_0 = o$. For $j < J$, the letters after
+$\nu_0$ and before $\alpha_{j+1}$ spare $s_j$ and $s_{j+1}$ and carry them to
+$e$ and $c$, as neither token is cleared before $\alpha_{j+1}$, where
+$\kappa_j$ is at $e$ and $\kappa_{j+1}$ at $c$; so $(s_j, s_{j+1})$ is
+ready, and $s_{j+1} = \tau(s_j)$. So $s_j = \tau^j(o)$ for $j \le J$. These
+slots are different, and none is $o'_\Lambda = \tau^{n_\tau - 1}(o)$, by
+Lemma~\ref{frag:lem-live-set}(3); as the orbit of $o$ under $\tau$ has
+$n_\tau$ slots, $J \le n_\tau - 2$. So $L \le n_\tau - 1$.
+
+(2) If $n_\tau = \lvert\Lambda\rvert$, every slot is $\tau^j(o)$ for some
+$j$, and each $g \in G_\Lambda$, with $g(o) = \tau^j(o)$, has $g(\tau^i(o)) =
+\tau^i(g(o)) = \tau^{i+j}(o)$ for all $i$, so $g = \tau^j$; then $G_\Lambda$
+would be commutative. So, when it is not, $n_\tau < \lvert\Lambda\rvert$,
+and $n_\tau \le \lvert\Lambda\rvert/2$, as $n_\tau$ divides
+$\lvert\Lambda\rvert$.
+
+(3) Let $G_\Lambda$ be commutative; then $\tau \in G_\Lambda$. Steps 2 to 8
+of the proof of Proposition~\ref{frag:prop-one-check} use the flow only
+through Step 0, which applies $\hat\pi$ only at $c$ and at the slots other
+than $e$ of a token set, and through the group $G_O$ that $\hat\pi$ and
+$\sigma$ generate on $O$, where the tokens lie: they use (C) and $c \in O$
+only to know that $G_O$ is commutative, sends $e$ to every slot of $O$, and
+contains $\tau$; and they use that $\sigma$ fixes no slot. By
+Lemma~\ref{frag:lem-live-set}, the tokens lie in $\Lambda$, Step 0 holds
+with $\hat\pi_\Lambda$ in place of $\hat\pi$, and $G_\Lambda$ is commutative,
+sends $e$ to every slot of $\Lambda$, and contains $\tau$. So Steps 2 to 8
+hold with $\Lambda$, $\hat\pi_\Lambda$ and $G_\Lambda$ in place of $O$,
+$\hat\pi$ and $G_O$, and with the $\lvert\Lambda\rvert/2$ lanes of
+$\Lambda$ in place of the $m_O$ lanes of $O$; they give $L = 1 +
+\min(m_\tau, n_\tau - 2)$, where $m_\tau$ divides $\lvert\Lambda\rvert/2$.
+
+(4) By (2) and (3), $L \le 1 + \lvert\Lambda\rvert/2$, and $\lvert\Lambda\rvert
+\le \lvert O\rvert = 2m_O$ by Lemma~\ref{frag:lem-live-set}(2). Let $f$
+fail (C). If $G_\Lambda$ is not commutative, $L \le \lvert\Lambda\rvert/2 -
+1 < m_O$ by (2). If it is, then $\Lambda \ne O$: otherwise $o' = \hat\pi(e)
+\in O = \Lambda$, so $o'_\Lambda = o'$, $\hat\pi_\Lambda$ is $\hat\pi$ on $O$,
+and it would commute with $\sigma$ there. As $\Lambda$ and $O$ are unions of
+lanes, $\lvert\Lambda\rvert \le \lvert O\rvert - 2$, and $L \le 1 +
+\lvert\Lambda\rvert/2 \le m_O$.
+
+Let $f$ satisfy (C), with $c \in O$. By (C), $\hat\pi$ maps each lane of $O$ onto a
+lane; the lanes reached from that of $e$ by $\hat\pi$ cover $O$, as their
+union is closed under $\hat\pi$ and $\sigma$, and $\hat\pi$ permutes the
+finitely many lanes of $O$; so it permutes them in one cycle. $\Lambda$
+contains the lane of $o$, which lies in $O$, as $c$ does; and with a lane
+$\{x, \bar x\}$, one of whose slots is not $e$, it contains the image of
+that lane under $\hat\pi$. So $\Lambda = O$; $o'_\Lambda = o'$, as $o' =
+\hat\pi(e) \in O$; $\hat\pi_\Lambda$ is $\hat\pi$ on $O$; and $G_\Lambda =
+G_O$, which is commutative by (C). Its element that sends $e$ to $c$ is
+$\tau$, and (3) gives the value of Proposition~\ref{frag:prop-one-check}.
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-dead-lane}]
+Here $(c, e, o) = (0, 1, 1)$, $o' = 2$, $\hat\pi$ sends $0, 1, \dots, 7$ to
+$1, 2, 3, 4, 5, 7, 6, 0$, and $\bar s = s + 4$, modulo $8$. From $e = 1$,
+$\hat\pi$ runs through $2, 3, 4, 5, 7, 0$, and $\bar 2 = 6$; so $O$ holds
+all the slots, $m_O = 4$, and (C) fails at the slot $2$. From $o = 1$, the
+steps of the definition of $\Lambda$ reach $\bar 1 = 5$, $\hat\pi(5) = 7$,
+$\bar 7 = 3$, $\hat\pi(7) = 0$, $\hat\pi(3) = 4$, and then only slots
+already reached, as $\bar 0 = 4$, $\hat\pi(0) = 1$, $\hat\pi(4) = 5$, $\bar 3
+= 7$, $\bar 4 = 0$ and $\bar 5 = 1$, while $\hat\pi$ is not applied at $1 =
+e$; so $\Lambda = \{0, 1, 3, 4, 5, 7\}$, with $c, e \in \Lambda$. As
+$\hat\pi(\Lambda \setminus \{1\}) = \{0, 1, 4, 5, 7\}$, $o'_\Lambda = 3$, and
+$\hat\pi_\Lambda$ is the cycle $0 \mapsto 1 \mapsto 3 \mapsto 4 \mapsto 5
+\mapsto 7 \mapsto 0$. Its cube exchanges $0$ and $4$, $1$ and $5$, $3$ and
+$7$, so it is $\sigma$ on $\Lambda$, and $G_\Lambda$ is the cyclic group of
+order $6$ that $\hat\pi_\Lambda$ generates. Then $\hat\pi_\Lambda^{-1}$ sends
+$e = 1$ to $0 = c$, so $\tau = \hat\pi_\Lambda^{-1}$ and $n_\tau = 6$; and
+$\tau^3 = \sigma$ on $\Lambda$, while $\tau$ and $\tau^2$ are neither the
+identity nor $\sigma$, so $m_\tau = 3$.
+Corollary~\ref{frag:cor-functional}(3) gives $L = 1 + \min(3, 4) = 4$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-relay-sums}]
+Step 0 of the proof of Proposition~\ref{frag:prop-one-check} reads the
+edges of one letter at a time and does not use (C); applied to each flow
+$f_i$, it shows that a letter $f_i$ moves the token at each slot $s \ne
+e_i$ to $\hat\pi_i(s)$, clears the token at $e_i$, and makes a new token
+at $o_i$ when $c_i$ holds none, that $S$ moves each token from $s$ to $\bar
+s$, and that the edges of weight $1$ of $G(P)$ are the jumps: at a letter
+$f_k$, from a vertex $(\Omega, e_k)$ with $c_k \in \Omega$ to
+$(\Phi_{f_k}(\Omega), o_k)$. Let $z f_l z'$ be a relay from $f_i$ to
+$f_k$, and let a walk of $G(P)$ start right after a letter $f_i$, at
+$o_i$, where $f_i$ has put a token. Along $z f_l z'$, the walk follows that
+token, which is spared and reaches $e_k$. At the letter $f_l$ it is at
+$\hat z(o_i) \ne c_l$, so the token that $f_l$ puts at $o_l$ is another
+one, which $z'$ spares and carries to $c_k$. So a letter $f_k$ read next
+makes a jump, and the walk is at $o_k$, right after a letter $f_k$. The
+three conditions on a relay concern the slots alone. So, for a cycle
+$f_{i_1} \to f_{i_2} \to \dots \to f_{i_p} \to f_{i_1}$ of the relay graph,
+with relays $z_1, \dots, z_p$ along its edges, the word
+\begin{leftdisplay}
+f_{i_1} (z_1 f_{i_2} z_2 f_{i_3} \cdots z_{p-1} f_{i_p} z_p f_{i_1})^R,
+\end{leftdisplay}
+read from the empty set of tokens, carries a walk from the vertex after its
+first letter with $pR$ edges of weight $1$. So the weights of the walks of
+$G(P)$ are unbounded; as the flows $f_i$ have no halving slot, $P$
+violates (H) by Theorem~\ref{frag:thm-doubling}.
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-relay-sums}]
+Here $(c_1, e_1, o_1) = (0, 1, 0)$ and $o'_1 = 1$, so $\hat\pi_1$ is the
+identity; $(c_2, e_2, o_2) = (5, 0, 6)$ and $o'_2 = 0$, so $\hat\pi_2$
+exchanges $5$ and $6$; and $\bar s = s + 4$, modulo $8$. The maps
+$T_{f_1}$ and $T_{f_2}$ are those of Lemma~\ref{frag:lem-levels}: the level
+$g(k_{c_i}, k_{e_i})$ at $o_i$, as in Section~\ref{frag:sec-doubling}, the
+level $0$ at $o'_i$, and the moves.
+
+\emph{Each flow alone.} The live set of $f_1$ contains $o_1 = 0$ and $\bar
+0 = 4$, which $\hat\pi_1$ fixes, so it is $\{0, 4\}$, without $e_1 = 1$.
+That of $f_2$ contains $o_2 = 6$, $\bar 6 = 2$, $\hat\pi_2(6) = 5$ and
+$\bar 5 = 1$, and $\hat\pi_2$ fixes $1$ and $2$, so it is $\{1, 2, 5, 6\}$,
+without $e_2 = 0$. By Theorem~\ref{frag:thm-one-check-decided}(3), each $f_i
++ S$ satisfies (H) with $L = 1$.
+
+\emph{The relay graph.} The maps $\hat\pi_1$, $\hat\pi_2$ and $\sigma$
+preserve $\{0, 4\}$ and $\{1, 2, 5, 6\}$. So a word carries $o_1 = 0$ into
+$\{0, 4\}$, which does not hold $e_1$, and $o_2 = 6$ into $\{1, 2, 5, 6\}$,
+which does not hold $e_2$: there is no relay from $f_1$ to $f_1$, nor from
+$f_2$ to $f_2$. Let $z f_l z'$ be a relay from $f_1$ to $f_2$. As $z'$
+carries $o_l$ to $c_2 = 5$, $l = 2$. Just after the letter $f_l$, the token
+from $o_1$ is not at $0 = e_2$, so it is at $4$, and the token from $o_2$
+is at $6$. In both $\{0, 4\}$ and $\{1, 2, 5, 6\}$, $\sigma$ exchanges the
+slots below $4$ with those above, and $\hat\pi_1$ and $\hat\pi_2$ keep
+them. As $z'$ carries $4$ to $e_2 = 0$, it has an odd number of letters
+$S$; so it carries $6$ to $1$ or $2$, not to $c_2 = 5$, a contradiction.
+And $S f_1 S f_2 S$ is a relay from $f_2$ to $f_1$: it carries $o_2 = 6$
+through $2$, $2$, $6$ and $5$ to $1 = e_1$, and meets neither $e_1$ at a
+letter $f_1$ nor $e_2$ at a letter $f_2$; its first letter carries $6$ to
+$2 \ne c_1$; and $S f_2 S$ carries $o_1 = 0$ through $4$ and $4$ to $0 = c_1$, sparing it. So
+the relay graph has the single edge from $f_2$ to $f_1$.
+
+\emph{The levels.} Let $x \ge 1$. The eight letters of $y$ take each of
+these nine vectors to the next:
+\begin{leftdisplay}
+&(1, x, 1, 0, 0, 1, 1, 0),\\
+&(x + 1, 0, 1, 0, 0, 1, 1, 0),\quad (0, 0, 1, 0, 0, 1, x + 2, 0),\\
+&(0, 1, x + 2, 0, 0, 0, 1, 0),\quad (0, 1, x + 2, 0, 0, 1, 1, 0),\\
+&(1, 0, x + 2, 0, 0, 1, 1, 0),\quad (0, 1, 1, 0, 1, 0, x + 2, 0),\\
+&(0, 1, 1, 0, 1, x + 2, 1, 0),\quad (1, x + 2, 1, 0, 0, 1, 1, 0),
+\end{leftdisplay}
+as $g(1, x) = x + 1$, $g(1, x + 1) = x + 2$, $g(0, 0) = g(0, 1) = 1$, and
+the other levels are moved or kept. From $0$, the same maps give $(1, 1,
+1, 0, 0, 0, 1, 0)$ after one lap and $(1, 1, 1, 0, 0, 1, 1, 0)$
+after two, so the level at the slot $1$ after $i \ge 2$ laps is $2i - 3$.
+The levels of the words $y^i$ are unbounded, and $P$ violates (H) by
+Corollary~\ref{frag:cor-check-double}.
+
+\emph{The jumps.} A letter $f_2$ leaves the slot $0$ empty, and a letter
+$f_1$ the slot $1$, as $\hat\pi_2(e_2) = 0$ and $\hat\pi_1(e_1) = 1$. So, just before the fifth letter, an
+$f_1$, the slot $0$ is empty, and this letter makes a token at $0$, which
+the last three letters carry through $4$ and $4$ back to $0$. Just before
+the seventh letter, an $f_2$, the slot $5$ is empty, as the slot $1$ was
+after the fifth; so it makes a token at $6$, which the last letter carries
+to $2$. In the next lap, that token goes through $2$, $2$, $6$, $5$, $5$,
+$1$ and $1$ to $5$. So, from the third lap on, at the second letter of the
+lap, an $f_2$, the slot $0$ holds the token made at the fifth letter of the
+lap before, which the first letter, an $f_1$, kept at $0$; and the slot
+$5$ holds the token made at the seventh letter of the lap two before. The
+first makes a jump, and the second, made one lap before it, receives it.
+\end{proof}
+
 \begin{proof}[Proof of the claims of Example~\ref{frag:ex-check-double-sums}]
 By Lemma~\ref{frag:lem-levels}, the map of a check-and-double flow gives the
 output $o$ of each check $(c, e, o)$ the value $g(k_c, k_e)$, as for the
@@ -4182,8 +4500,9 @@ Theorem~\ref{frag:thm-halving-machines}.
 \begin{proof}[Proof of Theorem~\ref{thm:fragments}, rows 16 to 21]
 The indices without a position on $R$ take no part in the matchings on
 $R$. So rows 16 and 17 are Theorem~\ref{frag:thm-slots}(2); row 18 is
-Corollary~\ref{frag:cor-check-double}, and its sub-row is
-Proposition~\ref{frag:prop-one-check} with
+Corollary~\ref{frag:cor-check-double}; its first sub-row is
+Theorem~\ref{frag:thm-one-check-decided}, as $\lvert\Lambda\rvert \le n$,
+and its second is Proposition~\ref{frag:prop-one-check} with
 Corollary~\ref{frag:cor-one-check-height}, as $L \le 1 + n/2$ there; row
 19 is
 Theorem~\ref{frag:thm-doubling}, as $L \le n 2^n$ under (H); row 20 is
@@ -4195,8 +4514,9 @@ $d_{20}(P) := r + (L + 1)(n \lvert V\rvert + 2)$; otherwise $d_{20}(P) :=
 the part of row 20 of Theorem~\ref{frag:thm-no-negative-cycle}, which
 decides (H) there in polynomial space. Whether $P$ lies in row 18, 19 or 20
 is read off its arguments, whose slots fix $r$; whether it lies in the
-sub-row of row 18 is then decided in polynomial time, from the completion
-of its flow other than $S$, the orbit $O$ and condition (C); and whether
+sub-rows of row 18 is then decided in polynomial time, from the checks and
+the moves of its flow other than $S$, its completion, the orbit $O$ and
+condition (C); and whether
 it lies in row 21 is decided in polynomial time
 (Theorem~\ref{frag:thm-no-negative-cycle}). For
 rows 16 and 17, let the flows be in sink-slot form at a cut $F$ and a set
