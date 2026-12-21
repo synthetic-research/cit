@@ -13,8 +13,8 @@ parts being the same; so `θ' = θ + [a_j^+(b)]`. [...] `F_rec` accepts both (Le
 `α` and a leaf `α*` of one atom, and every clause of `u` with literals is the wire
 `w_J := [a_i^+(z), a_j^-(z)]` of its pair `J = {i, j}`, times record-free plain terms, with
 `ω_J = 1`." This module proves this first part of step (g), with the facts of the module
-`SpareClauses`. The rest of step (g), `n_J ∈ {1, 2}`, `lf(u) = 0` and `u = Σ_J w_J`, is not
-formalised here.
+`SpareClauses`. The rest of step (g), `n_J ∈ {1, 2}`, `lf(u) = 0` and `u = Σ_J w_J`, is in the
+module `WireSums`.
 
 * **No half wire** (`not_isHalfWire_spare`): at a point `u` of `F` in `A_#^d` with the spare
   clause, a half wire `E` at a leaf `j` gives two tests, `θ` without the spare clause and `θ'`
