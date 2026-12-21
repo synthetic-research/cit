@@ -157,6 +157,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafPartition
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NegativeLeaves
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProofNets
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
@@ -169,6 +170,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SpareClauses
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformChoices
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformRecords
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
