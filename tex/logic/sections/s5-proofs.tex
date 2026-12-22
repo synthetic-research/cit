@@ -124,7 +124,12 @@ Fix a focus.
   $\alpha^* \tm \alpha$, the two kinds have the same uniform points.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, (1) for tight types, on the
+% series at 1 in one set of symbols, at any focus and for any class of
+% interpretations, Contraction.AtOne.uniformPoints_eq_polarOn,
+% Contraction.AtOne.closureOn_uniformPoints and
+% Contraction.AtOne.mem_uniformPoints_of_polarOn_subset; (1) for interval
+% types, and (2), are not in Lean, at main 01d262a2
 
 \begin{proof}
 (1) In each interpretation, the formula stands for an \intv\ type, whose
@@ -150,7 +155,13 @@ for \intv\ types, hence for \tgt\ types. If $\foc$ accepts sums,
 accepting $s + s'$ whenever it accepts $s$ and $s'$, as $\Ffin$, $\FGoI$
 and $\Fset$ do, so is the series of a mix net.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, for tight types and for the
+% linkings of proofs only, on the series at 1 in one set of symbols, at any
+% focus, for formulas with distinct leaves, with the mix rule when the focus
+% accepts sums, Contraction.AtOne.ProofLinking.linkingSeries_mem_points and
+% Contraction.AtOne.linkingSeries_mem_uniformPoints; sequentialization and the
+% theorem of Fleury and Retoré, which the proof cites, are not in Lean, at
+% main 01d262a2
 
 The proof (Appendix~\ref{app:nets-uniform}) follows a proof of the
 formula: an axiom gives a wire, a point of $A^* \tm A$, as the points of
@@ -563,7 +574,14 @@ is a variable that occurs nowhere else in the clause, then every capping is
 solvable, and its residual consists of $E$ without its literals on $A$ and
 of the caps without their literals on $A$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, on the series at 1,
+% Contraction.AtOne.Series.execution_add_caps, with every accepted interaction
+% isomorphic to a capping, which has one automorphism,
+% Contraction.AtOne.exists_instanceIso_capping and
+% Contraction.AtOne.autCard_capping, and the last sentence,
+% Contraction.AtOne.solvable_capping_of_var,
+% Contraction.AtOne.mk_resolvent_capping_of_var and
+% Contraction.AtOne.Series.execution_add_caps_of_var, at main 01d262a2
 
 \begin{proof}
 By rule (X1) (Lemma~\ref{lem:at-one}), the programme of the clauses of
@@ -1981,7 +1999,13 @@ interactions of $\rho + \sum_j \tau_j$ on $R$.
   The same holds for the points of $A^{[\mathcal Q]}$, with $Q^-$ for $Q$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, at the record focus on the
+% series at 1, (1) and (2), Contraction.AtOne.recordsCount, and (3) for shapes
+% with any number of literals, Contraction.AtOne.atomTest_of_shape, with each
+% accepted interaction a tree, Contraction.AtOne.isTree_of_shapeCount, in
+% which each clause of the test has one literal,
+% Contraction.AtOne.length_literalsOn_eq_one; that it is a capping is not
+% stated, at main 01d262a2
 
 In~(1), with $\emptyconf$ in place of a shift the residuals are variants
 of $K_0$, and with $[\nil]$ for one $\tau_j$ they must be variants of $K_0
@@ -2070,7 +2094,15 @@ At every focus, and for any \tgt\ types of the atoms, a sum of tests of
 the tensors $T_b$, one for each block of a switching, is a test of $F$; so
 (1) asks only that each $\theta^b$ be a test of $T_b$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, (1) and (2), on the series
+% at 1 in one set of symbols, for formulas with distinct leaves, at any focus
+% and for any leaf parts with the two facts of the proof,
+% Contraction.AtOne.blockTests_mem_tests,
+% Contraction.AtOne.execution_mem_block and
+% Contraction.AtOne.execution_mem_tensor, and at the record focus with the
+% leaf parts of the paper, Contraction.AtOne.recordedBlockTests_mem_tests and
+% Contraction.AtOne.recordedBlockTests_execution_mem; the last paragraph, for
+% any tests of the tensors, is not stated, at main 01d262a2
 
 The proof (Appendix~\ref{proofs:app-rec}) is that of
 Lemma~\ref{lem:closed-block-tests}, with two facts at one leaf $i$ in place
@@ -2089,7 +2121,14 @@ for any leaf parts that satisfy these two facts.
 At $\Frec$, with \tgt\ types, the uniform points of every formula, and so
 of every sequent, are exactly the series of its proof nets.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, at the record focus on the
+% series at 1, for formulas with distinct leaves: a uniform point is the
+% series of a proof net, Contraction.AtOne.isProofNet_uniform and
+% Contraction.AtOne.isProofNet_tight; the way back only for the linkings of
+% proofs, Contraction.AtOne.ProofLinking.linkingSeries_mem_points and
+% Contraction.AtOne.linkingSeries_mem_uniformPoints, and without mix
+% Contraction.AtOne.isProofNet_of_proofLinking; sequentialization, which the
+% proof takes from the literature, is not in Lean, at main 01d262a2
 
 The proof (Appendix~\ref{proofs:app-rec}) is that of
 Theorem~\ref{thm:later}(3), with recorded block tests in place of block

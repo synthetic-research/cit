@@ -584,8 +584,13 @@ tests.
 % Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects,
 % Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot,
 % Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and
-% Contraction.Logic.Focus.polar_iInter, at main d26d58cd; by hand: Prog at 1
-% as an instance, Theorem thm:prog
+% Contraction.Logic.Focus.polar_iInter; at 1, in one set of symbols, (2),
+% Contraction.AtOne.polarOn_closureOn, with the closure idempotent,
+% Contraction.AtOne.closureOn_closureOn, and the polars and closures of Prog
+% at 1 as those of this theory, Contraction.AtOne.image_polar,
+% Contraction.AtOne.image_testPolar, Contraction.AtOne.image_closure and
+% Contraction.AtOne.image_testClosure, at main 01d262a2; by hand: Prog at 1 as
+% an instance, Theorem thm:prog
 
 These are the facts of any Galois connection (Appendix~\ref{app:polars}).
 A join can be larger than the ``or'' of its arguments
@@ -620,8 +625,11 @@ and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 % Contraction.Logic.Focus.mapsTo_testPolar_iff_closure and
 % Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure, and the last
 % sentence, Contraction.Logic.Focus.mapsTo_closure and
-% Contraction.Logic.Focus.mapsTo_testClosure, at main d26d58cd; by hand: Prog
-% at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.Focus.mapsTo_testClosure; at 1, in one set of symbols, for
+% a series that executes part of the interface of its input, the first
+% sentence, Contraction.AtOne.execution_transpose, and that f maps cl(U) into
+% a closed V when it maps U into V, Contraction.AtOne.polarOn_transfer, at
+% main 01d262a2; by hand: Prog at 1 as an instance, Theorem thm:prog
 
 By staging, both sides of the identity are the scalar $(u + f + y)_{R
 \cup S}$: transfer is staging seen through a focus, as
@@ -677,9 +685,14 @@ $R$, $S$ and $Q$.
 % Contraction.Logic.Focus.tensor_closure_iUnion_right and
 % Contraction.Logic.Focus.tensor_mono, and that the par is monotone,
 % Contraction.Logic.Focus.par_mono; and (4)
-% Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par,
-% at main d26d58cd; by hand: that the par preserves meets in (3), proof in the
-% paper, and Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par;
+% at 1, in one set of symbols, (1), stability, on disjoint interfaces,
+% Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1
+% and their polars as those of this theory, Contraction.AtOne.image_tensor,
+% Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and
+% Contraction.AtOne.image_polar_par, at main 01d262a2; by hand: that the par
+% preserves meets in (3), proof in the paper, and Prog at 1 as an instance,
+% Theorem thm:prog
 
 Stability is transfer (T$'$) along the morphisms $u \otimes
 \mathrm{id}_S \colon S \to R \otimes S$, which send a point $v$ to $u +
@@ -767,7 +780,7 @@ Let $(M, +, 0)$ be a commutative monoid and $\foc$ a predicate on $M$.
 % Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of
 % a category with a focus and a scalar that absorbs on both sides, in place of
 % Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, at main
-% d26d58cd; by hand: Prog at 1 as an instance in (5), Theorem thm:prog and
+% 01d262a2; by hand: Prog at 1 as an instance in (5), Theorem thm:prog and
 % Lemma interfaces:lem-scalars
 
 \begin{proof}
@@ -829,7 +842,7 @@ Fix a focus $\foc$.
 % Contraction.Logic.Focus.id_mem_polar_sums_iff and
 % Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4)
 % Contraction.Logic.Focus.absorbed_of_closed_under_sums and
-% Contraction.Logic.Focus.polar_sums_eq_empty, at main d26d58cd; by hand: Prog
+% Contraction.Logic.Focus.polar_sums_eq_empty, at main 01d262a2; by hand: Prog
 % at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars
 
 Each item unfolds the definitions on $I$, where $x \circ u = u + x$: for
@@ -891,7 +904,30 @@ Two predicates on the scalars describe what $\FGoI$ and $\Fset$ absorb:
   scalars, and lie in the classes, of Table~\ref{observation:table}.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, on the scalars as weights in
+% [0, infinity] on the configurations without literals, (1)
+% Contraction.Logic.Weights.rejects_top_of_not_isAbsorbing, (2)
+% Contraction.Logic.Weights.not_isBounded_of_isAbsorbing,
+% Contraction.Logic.Weights.isBounded_false and
+% Contraction.Logic.Weights.isAbsorbing_false, and (3) at the five foci, Fplus
+% and Fpow, Contraction.Logic.Weights.absorbed_finFocus,
+% Contraction.Logic.Weights.absorbed_oneFocus,
+% Contraction.Logic.Weights.absorbed_eFocus,
+% Contraction.Logic.Weights.absorbed_goiFocus,
+% Contraction.Logic.Weights.absorbed_setFocus,
+% Contraction.Logic.Weights.absorbed_plusFocus,
+% Contraction.Logic.Weights.absorbed_powFocus and
+% Contraction.Logic.Weights.classes, and at Frec,
+% Contraction.Logic.Weights.absorbed_recFocus,
+% Contraction.Logic.Weights.not_isBounded_recFocus and
+% Contraction.Logic.Weights.recFocus_classes, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_absorbed and
+% Contraction.AtOne.recFocusAtOne_classes; and (1) for a category with a
+% focus, when s_infinity is not the zero series,
+% Contraction.Logic.Focus.not_and_satisfiesU0_of_not_isAbsorbing, and for Prog
+% over any model of the rules,
+% Contraction.Logic.Prog.not_and_satisfiesU0_of_not_isAbsorbing, at main
+% 01d262a2
 
 \begin{table}[ht]
 \centering
@@ -952,7 +988,12 @@ Fix a focus $\foc$.
   w$ for every scalar $c$ and fatal $w$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, for a category with a focus,
+% without commutativity, (1) Contraction.Logic.Focus.ObsEquiv.comp, in (2)
+% that it is the largest congruence,
+% Contraction.Logic.Focus.isCongruence_obsEquiv and
+% Contraction.Logic.Focus.IsCongruence.obsEquiv, and (3)
+% Contraction.Logic.Focus.mem_fatal_of_closure_eq_univ, at main 01d262a2
 
 \begin{proof}
 (1) A test $y$ passes $f \circ u$ exactly when $y \circ f$ passes $u$
@@ -1000,7 +1041,22 @@ are made of classes. At the five foci they can all be listed.
   closed predicates $U_i$ on $I$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, (1) for Prog over any model
+% of the rules and a scalar that absorbs every scalar,
+% Contraction.Logic.Prog.tfae_isClosed_empty, at the five foci, Fplus and
+% Fpow, Contraction.Logic.Prog.sevenFoci, at Frec,
+% Contraction.Logic.Prog.recFocus_empty_closed, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_empty_closed; in (2) the first claim, over
+% commuting scalars,
+% Contraction.Logic.Focus.isClosed_iff_isTestClosed_of_comm; and (3) over
+% commuting, zero-sum-free and nontrivial scalars,
+% Contraction.Logic.Focus.closure_union_eq_univ,
+% Contraction.Logic.Focus.not_isClosed_union and
+% Contraction.Logic.Prog.not_isClosed_union, at Fe, F1, Fplus and Fpow,
+% Contraction.Logic.Prog.fourFoci, at Frec,
+% Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_union_not_closed; the rest of (2), with the
+% table observation:table-closed, and (4) are not in Lean, at main 01d262a2
 
 \begin{table}[ht]
 \centering

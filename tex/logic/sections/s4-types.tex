@@ -154,9 +154,15 @@ Fix a focus $\foc$ and an interface $R$.
 % Contraction.Logic.TightType.closedAllTestsAdjunction,
 % Contraction.Logic.TightType.closedAllPointsAdjunction,
 % Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff and
-% Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff, at main
-% d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog and Lemma
-% interfaces:lem-scalars
+% Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff; for Prog
+% over any model of the rules, with a scalar that absorbs every scalar in
+% place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and
+% Contraction.Logic.Prog.isInterval_allPoints_iff, and (3)
+% Contraction.Logic.Prog.intervalAllTestsAdjunction,
+% Contraction.Logic.Prog.intervalAllPointsAdjunction,
+% Contraction.Logic.Prog.tightAllTestsAdjunction and
+% Contraction.Logic.Prog.tightAllPointsAdjunction, at main 01d262a2; by hand:
+% Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars
 
 \begin{proof}
 (1) There is nothing to check for compatibility. The predicate $\true$ is
@@ -255,9 +261,14 @@ Fix a focus and an interface $R$.
 % Contraction.Logic.CompatibleType.isTight_ival_self,
 % Contraction.Logic.CompatibleType.IsTight.ival_eq,
 % Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests and
-% Contraction.Logic.CompatibleType.isMap_iff_of_isTight, at main d26d58cd; by
-% hand: Prog at 1 as an instance, with the dual type on R* in (3), Theorem
-% thm:prog
+% Contraction.Logic.CompatibleType.isMap_iff_of_isTight; for Prog over any
+% model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and
+% Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4)
+% Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of
+% symbols, the tight type of the points and tests of (4),
+% Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points
+% and Contraction.AtOne.image_tightTypeOf_tests, at main 01d262a2; by hand:
+% Prog at 1 as an instance, with the dual type on R* in (3), Theorem thm:prog
 
 \begin{proof}
 (1) If $U$ and $X$ are closed and $U \le \pol(X)$, then $U' := \pol(X)$
@@ -333,7 +344,7 @@ isomorphism of categories
 % Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful and
 % Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective, with
 % Contraction.Logic.IntervalType.toArrow and
-% Contraction.Logic.IntervalType.toArrowFullyFaithful, at main d26d58cd; by
+% Contraction.Logic.IntervalType.toArrowFullyFaithful, at main 01d262a2; by
 % hand: Prog at 1 as an instance, Theorem thm:prog
 
 \begin{proof}
@@ -396,7 +407,7 @@ on objects, and let both act on maps as the identity on series.
 % Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff,
 % Contraction.Logic.CompatibleType.closePointsIntervalAdjunction and
 % Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, at main
-% d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog
+% 01d262a2; by hand: Prog at 1 as an instance, Theorem thm:prog
 
 \begin{proof}
 (1) As $U \le \pol(X)$ and $\pol(X)$ is closed, $\cl(U) \le \pol(X)$, so
@@ -447,7 +458,18 @@ points and on the tests of every interface
   \end{enumerate}
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, (1) and (2) for a category
+% with a focus at which false is closed on the points and the tests of every
+% object, Contraction.Logic.CompatibleType.exists_greatest_of_reflection,
+% Contraction.Logic.CompatibleType.exists_greatest_of_coreflection,
+% Contraction.Logic.CompatibleType.isTestClosed_iUnion_of_isRightAdjoint and
+% Contraction.Logic.CompatibleType.isClosed_iUnion_of_isLeftAdjoint; and
+% (3)(a), Contraction.Logic.CompatibleType.no_adjoint_of_not_isAbsorbing and
+% Contraction.Logic.Prog.no_adjoint_of_not_isAbsorbing, at Fe, F1, Fplus and
+% Fpow, Contraction.Logic.Prog.fourFoci, at Frec,
+% Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_union_not_closed; (3)(b) and (3)(c) are not
+% in Lean, at main 01d262a2
 
 The proof (Appendix~\ref{app:no-closing}) shows first that a reflection
 $\eta \colon (R, \false, Y) \to FA$ into $\CatI$ is an isomorphism of
@@ -505,7 +527,7 @@ $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 % Contraction.Logic.IntervalType.upAdjunction and
 % Contraction.Logic.IntervalType.lowAdjunction, with identities as units and
 % counits, and the duals, Contraction.Logic.CompatibleType.low_dual and
-% Contraction.Logic.CompatibleType.up_dual, at main d26d58cd; by hand: Prog at
+% Contraction.Logic.CompatibleType.up_dual, at main 01d262a2; by hand: Prog at
 % 1 as an instance, with the dual type on R*, Theorem thm:prog
 
 \begin{proof}
@@ -612,7 +634,7 @@ types.
 % Contraction.Logic.CompatibleType.isMap_curry_iff, (3) up to the right
 % unitor, Contraction.Logic.CompatibleType.tensorUnitIso, and in (4) the
 % tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.tensor
-% and Contraction.Logic.CompatibleType.IsMap.par, at main d26d58cd; by hand:
+% and Contraction.Logic.CompatibleType.IsMap.par, at main 01d262a2; by hand:
 % the rest of (4), proof in the paper, and Prog at 1 as an instance, Theorem
 % thm:prog
 
@@ -689,9 +711,15 @@ types.
 % Contraction.Logic.CompatibleType.isTight_intervalTensor and
 % Contraction.Logic.CompatibleType.isTight_intervalPar, currying,
 % Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor, and its
-% last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff, at
-% main d26d58cd; by hand: the rest of (3), proof in the paper, and Prog at 1
-% as an instance, Theorem thm:prog
+% last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff; for
+% Prog over any model of the rules, (1)
+% Contraction.Logic.Prog.intervalTensor_eq_ival and
+% Contraction.Logic.Prog.intervalPar_eq_ival, (2)
+% Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal
+% closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed
+% and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, at main 01d262a2;
+% by hand: the rest of (3), proof in the paper, and Prog at 1 as an instance,
+% Theorem thm:prog
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
@@ -763,7 +791,7 @@ test is $\mathrm{G}(R)$.
 % that there is no map from the unit to L(I),
 % Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and
 % Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, at main
-% d26d58cd; by hand: (1), in (2) G(R) par B for interval types and the
+% 01d262a2; by hand: (1), in (2) G(R) par B for interval types and the
 % equations for tight types, the rest of (3) and the closing sentence, proof
 % in the paper, and Prog at 1 as an instance, Theorem thm:prog and Lemma
 % interfaces:lem-scalars
@@ -856,7 +884,7 @@ for $1 \le k \le n$, be \intv\ types.
 % Contraction.Logic.CompatibleType.low_parUnit,
 % Contraction.Logic.CompatibleType.up_parUnit,
 % Contraction.Logic.CompatibleType.isMap_up_intervalTensor and
-% Contraction.Logic.CompatibleType.isMap_low_intervalPar, at main d26d58cd; by
+% Contraction.Logic.CompatibleType.isMap_low_intervalPar, at main 01d262a2; by
 % hand: (2) and the last sentence of (1), proof in the paper, and Prog at 1 as
 % an instance, Theorem thm:prog
 
@@ -967,8 +995,11 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 % Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed,
 % Contraction.Logic.CompatibleType.isTight_intervalUnit,
 % Contraction.Logic.CompatibleType.parUnit_eq_ival and
-% Contraction.Logic.CompatibleType.isTight_parUnit, at main d26d58cd; by hand:
-% the rest, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.CompatibleType.isTight_parUnit; for Prog over any model of
+% the rules, the first sentence,
+% Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed and
+% Contraction.Logic.Prog.parUnit_eq_ival, at main 01d262a2; by hand: the rest,
+% proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
 
 The maps between the units are scalars, and
 Proposition~\ref{observation:units}(2)--(4) decides them: the identity is a map $\unitm
