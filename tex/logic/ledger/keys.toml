@@ -598,3 +598,12 @@ label = "proofs:prop:levelled-gap"
 
 [LOG-322]
 label = "proofs:thm:focus-lv"
+
+[LOG-323]
+label = "proofs:thm:one-term-anchor"
+
+[LOG-324]
+label = "proofs:cor:gap-or-anchor"
+
+[LOG-325]
+label = "proofs:prop:levelled-undecided"

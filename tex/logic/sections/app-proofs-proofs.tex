@@ -3937,8 +3937,9 @@ in~(3), at the leaf $1$, for every $e \ne e'$. The exchanges of
 Lemma~\ref{proofs:lem:symmetries} and their composites keep the clause
 $\rho E_1$, and one of them carries $\sigma$ to a uniform point with
 $\lambda_1(e) = 0$; so let $\lambda_1(e) = 0$. For a number $\lambda_0 >
-h_0$, interpret both atoms by the \tgt\ type whose points are the closure of the series $(\lambda_0 -
-r) E_1 + r [\sy a^+(e), q_1]$ for $0 < r < \lambda_0$. As in Step~7 of the
+h_0$, interpret both atoms by the \tgt\ type whose points are the
+closure of the series $(\lambda_0 - r) E_1 + r [\sy a^+(e), q_1]$ for $0
+< r < \lambda_0$. As in Step~7 of the
 proof of Theorem~\ref{proofs:thm:gain}, $[\sy a^-(e)]$ is a test of it,
 $z := [\sy a_1^-(y)]$ is a test of $D$, and, with two generators, with
 $r$ and $r'$, and two tests $[\sy a^-(e)]$, $z$ meets $\sigma \circ g$ in
@@ -3986,6 +3987,167 @@ N$ is not empty. So Theorem~\ref{proofs:thm:one-term-gap} applies, and
 $[\rho, \infty) \subseteq S_\foc([\nil])$ says $\rho \ge h$. The sets
 $\{\emptyconf\}$, for $\foc_{\mathrm{sw}}$, and $\{t \emptyconf : t \in
 T\}$, for $\foc_{T, h}$, meet the conditions on $N$. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:one-term-anchor}.}
+Let $s^*$ be an anchor, and $\tau_0 := \inf T(s^*) > 0$. In the proof of
+Theorem~\ref{proofs:thm:one-term-gap}, the first paragraph, the twisted
+register and the first paragraph of the case $\rho > 0$ use neither the
+gap nor the rejection of $\zs$. So a uniform point $\sigma$ is $\rho E_1
++ \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$, with $\rho \ge 0$ and $\lambda_j
+\le 1$ at every leaf; $\foc$ accepts $\rho E_1 + P t_0 s^*$ for every
+$t_0 \in T(s^*)$, where $P := \lambda_1(c) \, \lambda_2(d) \,
+\lambda_3(p_0) \, \lambda_4(p_1)$, for all ground terms $c$ and $d$ and
+all distinct ground terms $p_0$ and $p_1$, and likewise with $\lambda_3(c)
+\, \lambda_4(d) \, \lambda_1(p_0) \, \lambda_2(p_1)$ in place of $P$; and
+if $\rho > 0$, then $\sigma$ is a series of~(2) or~(3) of that theorem,
+with $[\rho, \infty) \subseteq S_\foc(E_1)$, as $\foc$ has no gap. We use
+the anchor through this fact:
+\begin{enumerate}
+\item[$(*)$] if $0 \le \beta \le 1$ and $\foc$ accepts $\beta t_0 s^*$
+  for every $t_0 \in T(s^*)$, then $\beta = 1$, or $\beta = 0$ and $\foc$
+  accepts $\zs$.
+\end{enumerate}
+Indeed, if $0 < \beta < 1$, there is $t_0 \in T(s^*)$ with $t_0 < \tau_0
+/ \beta$, as $\tau_0 / \beta > \tau_0$; then $\beta t_0 s^* \ne \zs$ has
+the weight $0$ on $E_1$, and $\beta t_0 < \tau_0$ is not in $T(s^*)$, so
+$\foc$ rejects it.
+
+\emph{The case $\rho = 0$, with $\foc$ rejecting $\zs$.} By~$(*)$, $P =
+1$ for all ground terms $c$ and $d$ and all distinct ground terms $p_0$
+and $p_1$; as each factor is at most $1$, $\lambda_j(c) = 1$ at every
+leaf $j$ and every ground term $c$, and $\sigma = \pi$, as at the end of
+the proof of Theorem~\ref{proofs:thm:gain}.
+
+\emph{The split registers.} Let $n \ge 1$, let $c_1, \dots, c_n$ be
+distinct ground terms and $d_1, \dots, d_n$ ground terms, with $d_i =
+c_i$ for every $i$, or with the $2 n$ terms $c_i$ and $d_i$ distinct; let
+$\alpha_1, \dots, \alpha_n > 0$ with $\sum_i \alpha_i = 1$; and call
+$d_i$ the \emph{partner} of $c_i$, and $c_i$ that of $d_i$. With $g_s$,
+$u_s$, $K_{s t}$, $J$, $v_0$ and $y_0$ as in the twisted register, let
+\begin{leftdisplay}
+&g := \textstyle\sum_i \alpha_i \, g_{c_i}, \qquad g' := \sum_i
+  \alpha_i \, g_{d_i},
+\end{leftdisplay}
+let $A$ be the \tgt\ type whose points are the closure of $g$, $g'$ and
+the series $u_s$ for the terms $s$ among the $c_i$ and $d_i$, and let $z$
+be $J$ plus the clauses $K_{c_i d_i}$ and, when $d_i \ne c_i$, $K_{d_i
+c_i}$, for $i = 1, \dots, n$. For $n = 1$ this is the twisted register.
+The tests $x$ of $A$ are as there: $\lfree(x) = l E_1$, the $s$-visible
+clauses of $x$ of positive weight have one literal and no plain term, and
+$x \circ u_s = (h + l + W_s) E_1$.
+
+Let $u$ be a generator and $x$ a test of $A$. In an accepted interaction
+of $z + u + x$ on $\{\sy a_1, \sy a_2\}$, the clauses of $J$ stand alone,
+and each instance of a clause $K_{s t}$ is linked at $\sy a_1$ to its own
+instance of a clause of $u$, all of whose literals have the argument $s$,
+and at $\sy a_2$ to a literal of a clause of $x$ that unifies with $t$,
+the partner of $s$. If $u = u_s$, every literal of that clause of $x$ is
+linked in this way, so the clause is $t$-visible and has one literal, and
+$Z_{u_s, x} = (h + l) E_1 + J + W_t \, [\sy a_3^-(p_0), \sy a_4^+(p_1),
+q_1]$. If $u = g$, each literal of a clause $C$ of $x$ in the interaction
+is linked to its own instance of a clause $K_{c_i d_i}$, and that to its
+own instance of a clause $\alpha_i s^*(E) \, [\sy a_1^+(c_i), E]$ of $g$;
+the clauses $K_{d_i c_i}$ find no partner in $g$. Such an interaction
+matches the interaction of $C$ with $g'$ that links the same literals to
+instances of the clauses $\alpha_i s^*(E) \, [\sy a^+(d_i), E]$ of $g'$;
+it has the same weight, and it leaves the same residual with a pair $[\sy
+a_3^-(p_0), \sy a_4^+(p_1)]$ added for each literal of $C$. Likewise
+for $u = g'$, with $g$ in place of $g'$.
+
+Let $O$ and $B$ be as in the twisted register, and $v_1 := Z_{u_1, x_1}
+\circ v_0$. Its clauses other than $\lfree(Z_{u_1, x_1})$ and $[\sy
+a^+(p_2)]$ have only literals $\sy a^+(p_1)$, and die at the next step,
+as no clause of $z$ has a literal $\sy a_3^-(p_1)$; and the clauses of
+$z$ with a literal $\sy a_3^-(p_0)$ die at the later steps, as only $v_0$
+has a literal with $p_0$. So the points $v_n$, for $n \ge 2$, are those
+of the twisted register, and $y_0$ meets $v_0$ in $h E_1$, and $v_n$, for
+$n \ge 2$, in a multiple of $E_1$ with a finite weight at least $(n - 1)
+h$. It meets $v_1$ in $x_1 \circ u_t$ if $u_1 = u_s$, for the partner $t$
+of $s$. If $u_1 = g$, it meets $v_1$, by staging, in $z \circ (g + x_1 +
+v_0 + y_0)$, relabelled. In an accepted interaction of $z + g + x_1 + v_0
++ y_0$, the clauses of $J$ find no partner for some literal, as $v_0$
+offers only a literal with $p_0$ at the leaf $3$, and $y_0$ only literals
+with $p_0$, $p_1$ and $p_3$ at the leaf $4$; so the clauses of $y_0$
+other than $[\sy a^-(p_1)]$ find none either, and each such interaction
+is an interaction of a clause of $x_1$ with $g'$, as above, with, at each
+of its links, its own instances of $K_{c_i d_i}$, of a clause of $g$, of
+$v_0$ and of $[\sy a^-(p_1)]$, all but the clause of $g$ of the weight
+$1$. Their weights, residuals and automorphisms correspond, so $y_0$
+meets $v_1$ in $x_1 \circ g'$; likewise in $x_1 \circ g$ if $u_1 = g'$.
+The focus accepts all of these, so $y_0$ is a test of $B$, and $z$ is a
+test of $D$, as in the twisted register.
+
+For $t_0 \in T(s^*)$, the series $x_* := t_0 \sum_s [\sy a^-(s)]$, over
+the distinct terms $s$ among the $c_i$ and $d_i$, has $l = 0$ and $W_s =
+t_0$; it meets $u_s$ in $(h + t_0) E_1$, and $g$ and $g'$ in $\sum_i
+\alpha_i t_0 s^* = t_0 s^*$, so it is a test of $A$. Let $g_* := g + x_*
++ v_0 + y_0$, relabelled to the leaves of $D$. As for the twisted
+register, an accepted interaction of $z + g_*$ is an instance of a clause
+$K_{c_i d_i}$ linked to instances of $\alpha_i s^*(E) \, [\sy a^+(c_i),
+E]$, of $t_0 [\sy a^-(d_i)]$, of $v_0$ and of $[\sy a^-(p_1)]$; all the
+arguments in $g_*$ are ground, and each clause of $g_*$ has one literal;
+so
+\begin{leftdisplay}
+&z \circ (\sigma \circ g_*) = \rho E_1 + t_0 \textstyle\sum_i \alpha_i P_i
+  \, s^*, \qquad P_i := \lambda_1(c_i) \, \lambda_2(d_i) \,
+  \lambda_3(p_0) \, \lambda_4(p_1),
+\end{leftdisplay}
+which $\foc$ accepts.
+
+\emph{The case $\rho = 0$, with $\foc$ accepting $\zs$.} By~$(*)$, each
+product $P$ is $0$ or $1$. Fix distinct ground terms $p_0$ and $p_1$. The
+split register with $n = 2$, $d_i = c_i$ and $\alpha_1 = \alpha_2 =
+\frac12$ has the outcome $\frac12 (P_1 + P_2) t_0 s^*$ for every $t_0 \in
+T(s^*)$, so $P_1 = P_2$, by~$(*)$: $P$ takes one value $\kappa_{=}$ at
+all the pairs $(c, c)$. Likewise, with four distinct terms $c_1$, $d_1$,
+$c_2$ and $d_2$, $P$ takes the same value at the pairs $(c_1, d_1)$ and
+$(c_2, d_2)$; two pairs of distinct terms that share a term are compared
+through a third pair of distinct terms that avoids both; so $P$ takes one
+value $\kappa_{\ne}$ at all the pairs $(c, d)$ with $c \ne d$. Both
+values depend on $p_0$ and $p_1$. Let $G_j$ be the set of the ground
+terms $e$ with $\lambda_j(e) > 0$.
+\begin{enumerate}
+\item[(i)] If some $G_j$ is empty, $\sigma$ has no clause $w_j(s)$ of
+  positive weight, as every term has a ground instance, and it is a
+  series of~(2).
+\item[(ii)] Let every $G_j$ be nonempty, and let $p_0 \in G_3$ and $p_1
+  \in G_4$ be distinct. If $\kappa_{\ne} = 0$, then $\lambda_1(c) \,
+  \lambda_2(d) = 0$ for all $c \ne d$, so $G_1 = G_2 = \{e\}$ for a
+  ground term $e$; then $\kappa_{=}$ is $P > 0$ at $(e, e)$ and $0$ at
+  $(c, c)$ for $c \ne e$, which is absurd. So $\kappa_{\ne} = 1$, and as
+  each factor of $P$ is at most $1$, $\lambda_1(c) = \lambda_2(c) = 1$
+  for every ground term $c$. The uniform point $\sigma^{(13)(24)}$
+  (Lemma~\ref{proofs:lem:symmetries}), which keeps $\rho = 0$, has the
+  weights $\lambda_3$, $\lambda_4$, $\lambda_1$ and $\lambda_2$ of
+  $\sigma$ at the leaves $1$ to~$4$; so its own sets $G_j$ are nonempty,
+  and its $G_3$ and $G_4$ hold every ground term, and the same argument
+  gives $\lambda_3(c) = \lambda_4(c) = 1$ for every ground term $c$. So
+  $\sigma = \pi$, as at the end of the proof of
+  Theorem~\ref{proofs:thm:gain}.
+\item[(iii)] Let every $G_j$ be nonempty, with no distinct terms $p_0 \in
+  G_3$ and $p_1 \in G_4$; then $G_3 = G_4 = \{e\}$ for a ground term $e$. If
+  $G_1$ and $G_2$ held distinct terms, $\sigma^{(13)(24)}$ would fall
+  under~(ii), so it would be $\pi$, and so would $\sigma$, against $G_3 =
+  \{e\}$. So $G_1 = G_2 = \{e'\}$, and, as in the case $\rho > 0$ of the
+  proof of Theorem~\ref{proofs:thm:one-term-gap}, $\sigma = \pi_{e',
+  e}(\lambda)$ with $0 < \lambda_j \le 1$: a series of~(3).
+\end{enumerate}
+
+\emph{The converse.} For $\rho > 0$, the converse in the proof of
+Theorem~\ref{proofs:thm:one-term-gap} applies, as $[\rho, \infty)
+\subseteq S_\foc(E_1)$. For $\rho = 0$, when $\foc$ accepts $\zs$, it
+applies as well: in an open interpretation, an outcome $o$ with $o(E_1) >
+0$ becomes a multiple of $E_1$ with a weight between $0$ and $o(E_1)$,
+which $\foc$ accepts, as it accepts $\zs$ and has no gap, and an outcome
+with $o(E_1) = 0$ becomes $\rho E_1 = \zs$. \qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:gap-or-anchor}.}
+With a gap, Theorem~\ref{proofs:thm:one-term-gap} gives the uniform
+points, and the series of~(2) and~(3) with $\rho = 0$, which are not
+$\pi$, are not among them. Without a gap, $\foc$ has an anchor,
+Theorem~\ref{proofs:thm:one-term-anchor} gives the uniform points, and
+$[\rho, \infty) \subseteq (0, \infty) \subseteq S_\foc(E_1)$ for every
+$\rho > 0$. \qed
 
 \paragraph{Proof of Remark~\ref{proofs:rem:one-term-foci}.}
 (1) The configurations $\emptyconf$ and $[\nil]$ are the only ones with
@@ -4354,9 +4516,10 @@ factor. \qed
 \paragraph{Proof of Proposition~\ref{proofs:prop:levelled-gap}.}
 As $(E, L)$ is a levelled direction, $S_\foc(E)$ includes a half-line, so
 there is a least number $h_0$ with $(h_0, \infty) \subseteq S_\foc(E)$,
-and $h_0 > 0$ as $S_\foc(E)$ does not include $(0, \infty)$; for $0 < \delta < h_0$,
-the interval $[h_0 - \delta, h_0]$ holds a number outside $S_\foc(E)$. By
-Theorem~\ref{proofs:thm:gain}(4) and~(N4), every uniform point is $\sigma
+and $h_0 > 0$ as $S_\foc(E)$ does not include $(0, \infty)$; for $0 <
+\delta < h_0$, the interval $[h_0 - \delta, h_0]$ holds a number outside
+$S_\foc(E)$. By Theorem~\ref{proofs:thm:gain}(4) and~(N4), every uniform
+point is $\sigma
 = \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ with $\lambda_j \le 1$ at every
 leaf. Fix a number $\lambda_0 > \max(L, h_0)$ and a ground term $c$, and
 interpret both atoms by the \tgt\ type $H$ whose points are the closure
@@ -4463,6 +4626,72 @@ $\lambda_j(c) = 1$ at every leaf $j$ and every ground term $c$, and
 $\sigma = \pi$, as at the end of the proof of
 Theorem~\ref{proofs:thm:gain}. This is the proof of
 Corollary~\ref{proofs:cor:levelled-scale} at $\foc$. \qed
+
+\paragraph{Proof of Proposition~\ref{proofs:prop:levelled-undecided}.}
+Write $\foc := \foc^{\sy e'}_{\mathrm{lv}}$, with $A_1$ as in the proof
+of Theorem~\ref{proofs:thm:focus-lv}. No scalar that $\foc$ accepts has a
+positive weight on $[\nil]$ and on another configuration, or on both
+$[\sy e]$ and $[\sy e']$; and each has a positive weight on $[\nil]$ or
+on $\emptyconf$. So the first paragraph of that proof holds at $\foc$ as
+it stands, and $[\nil]$ meets the hypotheses of
+Theorem~\ref{proofs:thm:gain}(4), with every $h > 0$.
+
+\emph{(N4) and (N5).} In the proof of (N4) there, a test $x$ meets
+$h_r$ in a scalar with a weight above $1$ on $\emptyconf$, which $\foc$
+accepts only if it is $a \emptyconf + a' [\sy e']$ with $a' \ge 0$; so
+$\lfree(x)$, which lies below it, is $l_x \emptyconf + l'_x [\sy e']$, and
+$z := [\sy a_1^-(y')]$ meets $h_r + x + h_{r'} + x'$ in $(4 - r' + l_x +
+l_{x'}) \emptyconf + (l'_x + l'_{x'}) [\sy e']$, which $\foc$ accepts. The
+rest of the proof of (N4) and (N5) there holds at $\foc$ as it stands.
+
+\emph{Directions and scale factors.} $S_\foc(E')$ is $(0, \infty)$ for
+$E' = [\nil]$ and $E' = \emptyconf$, and empty for every other
+configuration $E'$ without literals. As $\foc$ accepts $\emptyconf + [\sy
+e]$, and $a \emptyconf + [\sy e']$ for every $a > 0$, $[\nil]$ is its only
+register direction, and its levelled directions are the pairs $([\nil],
+L)$. Along them, as there, the condition of a levelled scale factor is
+empty for $l > 0$, and for $l = 0$ it is that of a scale factor. A scalar
+$\sum_k s_k$ that $\foc$ accepts, with each $s_k$ of the weight $0$ on
+$[\nil]$, is $a \emptyconf$, $a \emptyconf + a' [\sy e']$ or $a
+\emptyconf + b [\sy e]$, with $a, a' > 0$ and $(a, b) \in A_1$, and
+$\sum_k \theta^k s_k$ has the same configurations, each weight multiplied
+by a number in $[\theta^K, \theta]$; so the scale factors are the numbers
+$0 < \theta \le \frac12$, as there, and so are the levelled scale
+factors.
+
+\emph{The uniform points.} Let $\sigma$ be a uniform point, and $t$, $t_0
+\ne t_1$ and $P$ as in the proof of Theorem~\ref{proofs:thm:focus-lv}. As
+there, Lemma~\ref{proofs:lem:levelled-register} along $([\nil], 0)$, with
+$s_1 := \emptyconf$, gives $P > 0$. Take the design of the proof of that
+lemma along $\emptyconf$, which is not levelled here, with a number $\mu >
+1$, $K = 1$ and $s_1 := (\frac12 + \varepsilon) [\sy e]$ for $0 <
+\varepsilon \le \frac12$: so $g_0 = (\frac12 + \varepsilon) [\sy a^+(t),
+\sy e]$ and $u_1 = \mu \emptyconf + \mu [\sy a^+(t)]$. Let $x$ be a test
+of its atom $A$. The scalar $x \circ u_1$ has a weight at least $\mu > 1$
+on $\emptyconf$, so it is $a \emptyconf + a' [\sy e']$ with $a' \ge 0$;
+by Lemma~\ref{lem:stars}, as there, $\lfree(x) = l_x \emptyconf + l'_x
+[\sy e']$, and each visible clause $C$ of $x$ of positive weight has
+$[p_C] = \emptyconf$ or $[p_C] = [\sy e']$. The scalar $x \circ g_0$ is
+$\lfree(x)$ plus, for each such $C$, the weight $x(C) (\frac12 +
+\varepsilon)^{k_C}$ on $[p_C, \sy e^{k_C}]$, where $\sy e^k$ stands for
+$k$ plain terms $\sy e$. The only configuration with $\sy e$ on which
+$\foc$ accepts a positive weight is $[\sy e]$, and it accepts none on
+$[\sy e]$ and $[\sy e']$ together; so each such $C$ has one literal and
+no plain term, and $l'_x = 0$ if $x$ has such a clause. With $W(x)$ the
+total weight of these clauses, $x \circ u_1 = (\mu + l_x + \mu W(x))
+\emptyconf + l'_x [\sy e']$ and $x \circ g_0 = l_x \emptyconf + l'_x [\sy
+e'] + (\frac12 + \varepsilon) W(x) [\sy e]$. The readings of $y$ in the
+proof of the lemma are then $\mu \emptyconf$; $x_1 \circ g_0$ or $x_1
+\circ u_1$; and, for $n \ge 2$, $\Phi_n \emptyconf + \sum_{i \le n}
+l'_{x_i} [\sy e']$ with $\Phi_n \ge n \mu$; $\foc$ accepts all of them.
+So $z$ is a test of $D$, and $x_* := \emptyconf + [\sy a^-(t)]$ is a test
+of $A$, as $\foc$ accepts $(2 \mu + 1) \emptyconf$ and $\emptyconf +
+(\frac12 + \varepsilon) [\sy e]$. As in the proof of the lemma, $z \circ
+(\sigma \circ (g_0 + x_* + v_0 + y)) = \emptyconf + P (\frac12 +
+\varepsilon) [\sy e]$, which $\foc$ accepts; as $0 < P \le 1$, this needs
+$P (\frac12 + \varepsilon) > \frac12$, for every $0 < \varepsilon \le
+\frac12$. So $P = 1$, and $\sigma = \pi$, as at the end of the proof of
+Theorem~\ref{proofs:thm:focus-lv}. \qed
 
 \subsubsection{The proofs of Section~\ref{sec:every-formula}}\label{proofs:app-every-formula}
 

@@ -3013,13 +3013,57 @@ wires or a single ground term on each atom. If $\lambda_j(e) = 0$ at a
 leaf $j$, the test of part~(4)(a), at the term $e$ and the leaf $j$, has
 outcomes that fill the intervals $(\rho, \rho + 2 \lambda_0)$ for all
 large $\lambda_0$, so $[\rho, \infty) \subseteq S_\foc(E_1)$.
-Conversely, by Lemma~\ref{proofs:lem:wires}, an outcome on $E_1$ keeps a weight between $\rho$ and $\rho$ plus its own, and the other
-outcomes keep only $\rho E_1$, as their classes meet all four leaves and
-are not diagonal (Theorem~\ref{proofs:thm:diagonal-classes}). Neither the
-anchor nor the rejection of $\zs$ is needed. At $\foc_{T, h}$ with $T =
-(0, 1]$, where $N$ has no anchor, the twisted register alone does not
-exclude $\theta \pi$, for $0 < \theta < 1$, as its outcomes $\theta^4
-t_0 s^*$ stay in $N$; the outcomes of the gap do.
+Conversely, by Lemma~\ref{proofs:lem:wires}, an outcome on $E_1$ keeps a
+weight between $\rho$ and $\rho$ plus its own, and the other outcomes keep
+only $\rho E_1$, as their classes meet all four leaves and are not
+diagonal (Theorem~\ref{proofs:thm:diagonal-classes}). Neither the anchor
+nor the rejection of $\zs$ is needed. At $\foc_{T, h}$ with $T = (0, 1]$,
+where $N$ has no anchor, the twisted register alone does not exclude
+$\theta \pi$, for $0 < \theta < 1$, as its outcomes $\theta^4 t_0 s^*$
+stay in $N$; the outcomes of the gap do.
+
+Without a gap, an anchor decides instead. We say that $\foc$ has an
+\emph{anchor} when $N_\foc(E_1)$ has one.
+
+\begin{theorem}[Anchored one-term foci]\label{proofs:thm:one-term-anchor}
+Let $\foc$ be a one-term focus along $E_1$ without a gap and with an
+anchor, and consider \tgt\ types. The uniform points of $D^* \tm D$ are
+exactly $\pi$ and the series of~(2) and~(3) of
+Theorem~\ref{proofs:thm:one-term-gap} for every $\rho > 0$, and, when
+$\foc$ accepts $\zs$, these series for $\rho = 0$ as well.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Foci with a gap or an anchor]\label{proofs:cor:gap-or-anchor}
+Let $\foc$ be a one-term focus along $E_1$ with an anchor, or with a gap
+and with $N_\foc(E_1)$ not empty, and consider \tgt\ types. The uniform
+points of $D^* \tm D$ are exactly $\pi$ and the series of~(2) and~(3) of
+Theorem~\ref{proofs:thm:one-term-gap} for the numbers $\rho > 0$ with
+$[\rho, \infty) \subseteq S_\foc(E_1)$, and, when $\foc$ accepts $\zs$
+and has no gap, these series for $\rho = 0$ as well.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The corollary joins the two theorems, as without a gap $[\rho, \infty)
+\subseteq S_\foc(E_1)$ for every $\rho > 0$; so the series with $\rho =
+0$ are uniform points exactly when $\foc$ accepts $\zs$ and has no gap. By
+Remark~\ref{proofs:rem:one-term-foci}(2), the corollary fails at a
+one-term focus with neither a gap nor an anchor. The proof of the theorem
+(Appendix~\ref{proofs:app-closed-wire}) takes the shape, the twisted
+register and the case $\rho > 0$ from the proof of
+Theorem~\ref{proofs:thm:one-term-gap}, which use neither the gap nor the
+rejection of $\zs$. For $\rho = 0$ and an anchor $s^*$, the outcome $P
+t_0 s^*$ is accepted for every $t_0 \in T(s^*)$; as $\inf T(s^*) > 0$,
+this forces $P = 1$, or $P = 0$ when $\foc$ accepts $\zs$. In the second
+case two \emph{split registers} compare these products: the twisted
+register with the point $\sum_i \alpha_i \sum_E s^*(E) \, [\sy a^+(c_i),
+E]$, for numbers $\alpha_i > 0$ with the sum $1$, in place of $\sum_E
+s^*(E) \, [\sy a^+(c), E]$, and likewise with terms $d_i$ in place of
+$d$, has the outcome $t_0 (\sum_i \alpha_i P_i) s^*$, where $P_i$ is the
+product $P$ at the pair $(c_i, d_i)$. So the products are equal at all
+the pairs $(c, c)$, and at all the pairs of distinct terms, and the
+exchange $\sigma^{(13)(24)}$ of Lemma~\ref{proofs:lem:symmetries} leaves
+only $\pi$ and the series of~(2) and~(3).
 
 \begin{remark}[One-term foci]\label{proofs:rem:one-term-foci}
 \begin{enumerate}
@@ -3290,8 +3334,34 @@ The levelled direction $(\emptyconf, 1)$ excludes the scale factors: at
 $\foc_{\mathrm{lv}}$ a product $P$ is positive, by the register along
 $[\nil]$ with the scalar $\emptyconf$, and the register along
 $(\emptyconf, 1)$, with $l = 1$ and the scalar $(\frac12 + \varepsilon)
-[\sy e]$, needs $P (\frac12 + \varepsilon) > \frac12$ for every
-$\varepsilon > 0$, so $P = 1$ (Appendix~\ref{proofs:app-closed-wire}).
+[\sy e]$, needs $P (\frac12 + \varepsilon) > \frac12$ for $0 <
+\varepsilon \le \frac12$, so $P = 1$
+(Appendix~\ref{proofs:app-closed-wire}).
+
+The levelled scale factors do not decide in general. Let
+$\foc^{\sy e'}_{\mathrm{lv}}$ accept the scalars that
+$\foc_{\mathrm{lv}}$ accepts and the scalars $a \emptyconf + a' [\sy e']$
+for $a, a' > 0$.
+
+\begin{proposition}[A focus with levelled scale factors]\label{proofs:prop:levelled-undecided}
+The focus $\foc^{\sy e'}_{\mathrm{lv}}$ meets the hypotheses of
+Theorem~\ref{proofs:thm:gain}(4), along $[\nil]$, and (N4) and~(N5). Its
+levelled directions are the pairs $([\nil], L)$ for $L \ge 0$, its
+levelled scale factors are the numbers $0 < \theta \le \frac12$, and no
+configuration $E'$ has $S_{\foc^{\sy e'}_{\mathrm{lv}}}(E')$ including a
+half-line but not $(0, \infty)$. Yet $\pi$ is the only uniform point of
+$D^* \tm D$ for \tgt\ types.
+\end{proposition}
+% status: by hand, proof in the paper
+
+So neither Corollary~\ref{proofs:cor:levelled-scale} nor
+Proposition~\ref{proofs:prop:levelled-gap} decides this focus. The
+scalars $a \emptyconf + a' [\sy e']$ keep $\emptyconf$ from being a
+levelled direction, but the register along $\emptyconf$ of the proof of
+Theorem~\ref{proofs:thm:focus-lv} still applies: no accepted scalar has a
+positive weight on both $[\sy e]$ and $[\sy e']$, so a test of its atom
+that meets its point $(\frac12 + \varepsilon) [\sy a^+(t), \sy e]$ has no
+clause $[\sy e']$ (Appendix~\ref{proofs:app-closed-wire}).
 
 So at $\foc_+$ \tgt\ types characterise the proofs of $\alpha^* \tm
 \alpha$ (Proposition~\ref{proofs:prop:q-plus}) and those of $D^* \tm D$,
