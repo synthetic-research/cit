@@ -461,7 +461,7 @@ The text rests also on the following declarations, listed by the result they sup
 
 - Labels and values: Lean reads links on values, and for solvable interactions this agrees with links read on labels, `EnrichedLabels.accepted_iff`, `EnrichedObject.admissible_labels_iff`.
 
-- Example "Two readings": `Examples.Three.listing` and `Examples.Pair.oneClass`, for structural maximality; completeness accepts the same interactions there, since every literal has a partner, `EveryLiteralHasPartner.accepted_iff`.
+- Example "Two readings", its last two executions: `Examples.Three.listing`, `Examples.Pair.oneClass` and `Examples.readings`, for structural maximality; completeness accepts the same interactions there, since every literal has a partner, `EveryLiteralHasPartner.accepted_iff`. The programme $[\mathrm{c}^+(x), \mathrm{d}(x)] + [\mathrm{c}^-(\mathrm{a})]$, alone and beside $[\mathrm{c}^-(\mathrm{b})]$, is by hand.
 
 - Definition "Blocks": the block of an instance, `Staging.blockOf`. Definition "Conditions on a staging": `Staging.Separated`, `Staging.KeepsPartners`, `Staging.FindsPartners` and `Staging.Rigid`, with the completion as a parameter, and `Staging.Private`.
 
