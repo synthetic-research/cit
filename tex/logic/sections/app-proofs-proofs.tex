@@ -3473,56 +3473,85 @@ accepted scalars are multiples of $\emptyconf$ or of $[\nil]$, so $\ell
 $\foc$ accepts $\ell$. By Theorem~\ref{proofs:thm:scalar-points}(1),
 $\zs$ is a uniform point. This proves~(1).
 
-\emph{A uniform point at $\foc_{\sy e/2}$.} Let $0 < \theta \le \frac12$
-and $\sigma_\theta := \theta w_1 + w_2 + w_3 + w_4$. The focus absorbs
-only $\zs$ and accepts $\emptyconf$, so by Theorem~\ref{thm:collapse}(1)
-$\sigma_\theta$ is a point of $D^* \tm D$ in every interpretation in which
-an atom is degenerate or lossless. Let both atoms be lossy and not
-degenerate, and let $f \colon A \to A$ be a lossy map. For a point $u'$
-and a test $x'$ of $A$, the accepted scalars $x' \circ f^n \circ u'$
+\emph{The uniform points at $\foc_{\sy e/2}$.} For numbers $\theta_1,
+\dots, \theta_4 \ge 0$, let $\sigma_\theta := \sum_j \theta_j w_j$ and $P
+:= \theta_1 \theta_2 \theta_3 \theta_4$. If every $\theta_j$ is $1$, then
+$\sigma_\theta = \pi$, a uniform point. Let now $0 < \theta_j \le 1$ at
+every leaf $j$, and $P \le \frac12$. The focus absorbs only $\zs$ and
+accepts $\emptyconf$, so by Theorem~\ref{thm:collapse}(1) $\sigma_\theta$
+is a point of $D^* \tm D$ in every interpretation in which an atom is
+degenerate or lossless. Let both atoms be lossy and not degenerate, and
+let $f \colon A \to A$ and $f' \colon B \to B$ be lossy maps. For a point
+$u'$ and a test $x'$ of $A$, the accepted scalars $x' \circ f^n \circ u'$
 carry $n$ times $\lfree(f)$, as in the proof of
 Theorem~\ref{thm:collapse}(2), and no accepted scalar has a weight above
 $1$ on $[\sy e]$; so $\lfree(f)$ vanishes on $[\sy e]$, and has a positive
-weight on some configuration $E_1 \ne [\sy e]$.
+weight on some configuration $E_1 \ne [\sy e]$. In the same way
+$\lfree(f')$ vanishes on $[\sy e]$, and has a positive weight on some
+configuration $E'_1 \ne [\sy e]$.
 
 Let $z$ be a test of $D$, and $g = u + x + v + y$ a sum of points $u$ and
 $v$ of $A$ and $B$ and tests $x$ and $y$ of $A$ and $B$, relabelled to the
-leaves of $D$. By rule~(X1), with one index for each clause of $z$, $u$,
-$x$, $v$ and $y$, the accepted outcome $o := z \circ g$ is the sum of
-$\frac{w(\Gamma)}{|\Aut \Gamma|} \res(\Gamma)$ over the classes $[\Gamma]$
-of accepted interactions. Let $\Gamma$ have the residual $[\sy e]$ and a
-positive weight. By Remark~\ref{proofs:rem:bounded-configurations}, the
-clauses without literals give no weight on $[\sy e]$, so $\Gamma$ is not
-one instance of such a clause; as $\Gamma$ is connected, each of its
-instances is an instance of a clause with literals. Suppose that $\Gamma$
-has no instance of a clause of $u$. Then $\Gamma$ is
-also an accepted interaction of the clauses of $z$, $f \circ u$, $x$, $v$
-and $y$, with the same weight, and $f \circ u$ is a point of $A$ whose
-clauses without literals include those of $f$. So the outcome $z \circ
-(f \circ u + x + v + y)$, which $\foc$ accepts, has positive weights on
-$[\sy e]$ and on $E_1$; but every scalar that $\foc_{\sy e/2}$ accepts is
-a multiple of one configuration. So $\Gamma$ has an instance of a clause
-of $u$ with literals.
+leaves $1$ to~$4$ of $D$. By rule~(X1), with one index for each clause of
+$z$, $u$, $x$, $v$ and $y$, the accepted outcome $o := z \circ g$ is the
+sum of $\frac{w(\Gamma)}{|\Aut \Gamma|} \res(\Gamma)$ over the classes
+$[\Gamma]$ of accepted interactions. Let $\Gamma$ have the residual $[\sy
+e]$ and a positive weight. By
+Remark~\ref{proofs:rem:bounded-configurations}, the clauses without
+literals give no weight on $[\sy e]$, so $\Gamma$ is not one instance of
+such a clause; as $\Gamma$ is connected, each of its instances is an
+instance of a clause with literals. Suppose that $\Gamma$ has no instance
+of a clause of $u$. Then $\Gamma$ is also an accepted interaction of the
+clauses of $z$, $f \circ u$, $x$, $v$ and $y$, with the same weight, and
+$f \circ u$ is a point of $A$ whose clauses without literals include
+those of $f$, as these are accepted interactions of $f + u$ by
+themselves. So the outcome $z \circ (f \circ u + x + v + y)$, which
+$\foc$ accepts, has positive weights on $[\sy e]$ and on $E_1$; but every
+scalar that $\foc_{\sy e/2}$ accepts is a multiple of one configuration.
+So $\Gamma$ has an instance of a clause of $u$ with literals. In the same
+way, $\Gamma$ has one of a clause of $x$, of $v$ and of $y$: in place of
+$x$, take the series $x \circ f$, which meets each point $u'$ of $A$ in $x
+\circ (f \circ u')$ (Lemma~\ref{lem:transfer}), so that it is a test of
+$A$, and whose clauses without literals include those of $f$; and in
+place of $v$ and $y$, the point $f' \circ v$ and the test $y \circ f'$ of
+$B$, with the configuration $E'_1$.
 
-By Lemma~\ref{lem:stars}, each literal of a clause of $u$ is capped by its
-own instance of $\theta w_1$, which moves it to the other side with the
-factor $\theta$, and the other wires move the clauses of $x$, $v$ and $y$
-with the factor $1$; so, read on the leaves of $D$, $\sigma_\theta \circ g
-= u_\theta + x + v + y$, where $u_\theta$ is $u$ with the weight of each
-clause multiplied by $\theta$ once for each of its literals. The clauses
-of $z$, $u_\theta$, $x$, $v$ and $y$ have the same accepted interactions,
-and $\Gamma$ has the weight $\theta^{k(\Gamma)} w(\Gamma)$, where
-$k(\Gamma)$ counts the literals of the instances of clauses of $u$ in
-$\Gamma$. As $0 < \theta \le 1$, $o_\theta := z \circ (\sigma_\theta
-\circ g)$ lies below $o$, coefficient by coefficient, and has a positive
-weight on the same configurations. If $o$ is a multiple of $\emptyconf$
-or of $[\nil]$, or $\lambda [\sy e]$ with $\lambda \le \frac12$, then
-$\foc$ accepts $o_\theta$. If $o = [\sy e]$, its weight $1$ on $[\sy e]$
-comes from interactions with $k(\Gamma) \ge 1$, so $o_\theta = \lambda
-[\sy e]$ with $0 < \lambda \le \theta \le \frac12$, which $\foc$ accepts.
-So $\sigma_\theta$ sends each sum $g$ to a point of $D$, and by transfer,
-as in the proof of Lemma~\ref{proofs:lem:shifted}, it is a map $D \to
-D$, that is, a point of $D^* \tm D$. With~(N1) to~(N5) above, this
+By Lemma~\ref{lem:stars}, each literal of a clause at the leaf $j$ is
+capped by its own instance of $\theta_j w_j$, which moves it to the other
+side with the factor $\theta_j$; so, read on the leaves of $D$,
+$\sigma_\theta \circ g = u_\theta + x_\theta + v_\theta + y_\theta$, where
+$u_\theta$ is $u$ with the weight of each clause multiplied by $\theta_1$
+once for each of its literals, and likewise $x_\theta$, $v_\theta$ and
+$y_\theta$ with $\theta_2$, $\theta_3$ and $\theta_4$. The clauses of $z$,
+$u_\theta$, $x_\theta$, $v_\theta$ and $y_\theta$ have the same accepted
+interactions as those of $z$ and $g$, and $\Gamma$ has the weight
+$\theta_1^{k_1(\Gamma)} \theta_2^{k_2(\Gamma)} \theta_3^{k_3(\Gamma)}
+\theta_4^{k_4(\Gamma)} w(\Gamma)$, where $k_j(\Gamma)$ counts the literals
+of the instances in $\Gamma$ of clauses of the series at the leaf $j$. As
+$0 < \theta_j \le 1$, $o_\theta := z \circ (\sigma_\theta \circ g)$ lies
+below $o$, coefficient by coefficient, and has a positive weight on the
+same configurations. If $o$ is a multiple of $\emptyconf$ or of $[\nil]$,
+or $\lambda [\sy e]$ with $\lambda \le \frac12$, then $\foc$ accepts
+$o_\theta$. If $o = [\sy e]$, its weight $1$ on $[\sy e]$ comes from
+interactions with $k_j(\Gamma) \ge 1$ at every leaf $j$, so $o_\theta =
+\lambda [\sy e]$ with $0 < \lambda \le P \le \frac12$, which $\foc$
+accepts. So $\sigma_\theta$ sends each sum $g$ to a point of $D$, and by
+transfer, as in the proof of Lemma~\ref{proofs:lem:shifted}, it is a map
+$D \to D$, that is, a point of $D^* \tm D$.
+
+Conversely, let $\sigma_\theta$ be a uniform point. The focus meets the
+hypotheses of Theorem~\ref{proofs:thm:gain}(4) along $E_0 := [\nil]$: it
+accepts only scalars with finite weights; it isolates $[\nil]$, as each
+scalar that it accepts is a multiple of one configuration, with
+$S_\foc([\nil]) = (0, \infty)$, so that it adds along $[\nil]$ with every
+gain from every level; and it lies in the third class, by~(N2) above. So
+$\theta_j = \lambda_j \le 1$ at every leaf $j$. The pair $([\nil], 0)$ is
+a levelled direction, and $\foc$ meets~(N4). As $w_j = w_j(y)$ for a
+variable $y$, $\lambda_j(c) = \theta_j$ for every ground term $c$, so
+Lemma~\ref{proofs:lem:levelled-register} below, along $([\nil], 0)$ with
+$l = 0$, $K = 1$ and $s_1 := [\sy e]$, which $\foc$ accepts, gives
+$\foc(P [\sy e])$. So $P$ lies in $(0, \frac12] \cup \{1\}$, and every
+$\theta_j$ is positive, as $P > 0$. With~(N1) to~(N5) above, this
 proves~(2).
 
 (3) Call $E$ \emph{bounded} when $T_E$ is bounded and not empty. The focus
@@ -4512,6 +4541,31 @@ as the clause $l E$ has no literal. As $\sigma$ is a uniform point,
 $\foc$ accepts this scalar. As $0 \le P \le 1$ does not depend on $(E,
 L)$, on $l$ or on the scalars $s_k$, it is $0$, $1$ or a levelled scale
 factor. \qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:levelled-zs}.}
+Let $\foc$ be $\foc_{\sy e}$ or $\foc_{\sy e\sy e'}$, and $s_1$ its only
+accepted scalar with a positive weight on $[\sy e]$: $s_1 = [\sy e]$ or
+$s_1 = [\sy e] + [\sy e']$. The focus accepts only scalars with finite
+weights; it isolates $[\nil]$, as every scalar that it accepts with a
+positive weight on $[\nil]$ is a multiple of $[\nil]$; $S_\foc([\nil])$
+includes $(0, \infty)$, so $\foc$ adds along $[\nil]$ with every gain
+from every level; and it lies in the third class, by the part~(N2) of
+the proof of Proposition~\ref{proofs:prop:five-conditions}. So it meets
+the hypotheses of Theorem~\ref{proofs:thm:gain}(4) along $[\nil]$, with
+every $h > 0$, and it meets~(N4) by part~(1) of that proposition. The
+pair $([\nil], 0)$ is a levelled direction, and $s_1$ has the weight $0$
+on $[\nil]$. For $0 < \theta < 1$, $\foc$ accepts $s_1$ but not $\theta
+s_1$, whose weight on $[\sy e]$ is positive and below $1$; so, with $l =
+0$ and $K = 1$, $\theta$ is not a levelled scale factor. The focus
+accepts $\zs$: $\foc_{\sy e}$ accepts $0 \emptyconf$, and $\foc_{\sy e\sy
+e'}$ accepts $\zs$ by its definition. By the part on the uniform point
+$\zs$ of that proof, $\foc$ accepts the literal-free sum of every test of
+$D$, points of $A$ and $B$ and tests of $A$ and $B$, in every
+interpretation; so it rejects no such sum, whatever the arguments of
+their literals, and the hypothesis on ground terms of
+Corollary~\ref{proofs:cor:ground-designs} fails. By part~(1) of the
+proposition, $\zs$ is a uniform point of $D^* \tm D$, and it is not $\pi$.
+\qed
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:levelled-gap}.}
 As $(E, L)$ is a levelled direction, $S_\foc(E)$ includes a half-line, so

@@ -2822,9 +2822,11 @@ Consider \tgt\ types.
 \begin{enumerate}
 \item At $\foc_{\sy e}$ and at $\foc_{\sy e\sy e'}$, \textup{(N1)}
   to~\textup{(N4)} hold, and $\zs$ is a uniform point of $D^* \tm D$.
-\item At $\foc_{\sy e/2}$, \textup{(N1)} to~\textup{(N5)} hold, and
-  $\theta w_1 + w_2 + w_3 + w_4$ is a uniform point of $D^* \tm D$ for $0
-  < \theta \le \frac12$.
+\item At $\foc_{\sy e/2}$, \textup{(N1)} to~\textup{(N5)} hold, and a
+  series $\sum_j \theta_j w_j$, with numbers $\theta_1, \dots, \theta_4
+  \ge 0$, is a uniform point of $D^* \tm D$ exactly when $0 < \theta_j \le
+  1$ at every leaf $j$ and the product $\theta_1 \theta_2 \theta_3
+  \theta_4$ is at most $\frac12$ or equal to $1$.
 \item For each configuration $E$ without literals, let $T_E$ be a set of
   positive numbers, with $T_E = (0, \infty)$ for at least two
   configurations $E$, every other $T_E$ bounded, and some $T_E$ bounded
@@ -2841,7 +2843,10 @@ Consider \tgt\ types.
 
 So (N5) does not follow from (N1) to~(N4); (N4) does not follow from
 (N1) to~(N3) and~(N5), by $\foc_\ge$; and the five conditions together do
-not make $\pi$ the only uniform point of $D^* \tm D$. The proof
+not make $\pi$ the only uniform point of $D^* \tm D$. At $\foc_{\sy e/2}$,
+part~(2) decides every series that scales the wires of $\pi$ leaf by
+leaf; so $\theta \pi$ is a uniform point there exactly when $\theta = 1$
+or $0 < \theta^4 \le \frac12$. The proof
 (Appendix~\ref{proofs:app-closed-wire}) tests the wire as in
 Proposition~\ref{proofs:prop:wire}(1), with the plain term $\sy e$ added
 to the clauses on $\sy a_2$ and $[\sy e]$ in place of $\emptyconf$: each
@@ -2854,14 +2859,21 @@ and at $\foc_{\sy e/2}$ (N5). At $\foc_{\sy e}$ and $\foc_{\sy e\sy e'}$
 a literal-free sum vanishes on $[\sy e]$ and $[\sy e']$
 (Remark~\ref{proofs:rem:bounded-configurations}) and lies below an
 accepted outcome, so it is a multiple of $\emptyconf$ or of $[\nil]$.
-For~(2), Theorem~\ref{thm:collapse}(1) leaves the interpretations in
-which both atoms are lossy and not degenerate. There every interaction
-whose residual is $[\sy e]$ uses a clause with literals of the point of
-$A$: otherwise a lossy map applied to this point would keep the
-interaction and add a literal-free part beside $[\sy e]$. The wire
-$\theta w_1$ multiplies the weight of such an interaction by at most
-$\theta$, so an outcome $[\sy e]$ becomes $\lambda [\sy e]$ with $0 <
-\lambda \le \frac12$. Part~(3) reads the scalars on the configurations
+For the uniform points in~(2), Theorem~\ref{thm:collapse}(1) leaves the
+interpretations in which both atoms are lossy and not degenerate. There
+every interaction whose residual is $[\sy e]$ uses a clause with literals
+of the series at each leaf of $D$: otherwise a lossy map composed with
+the series at a leaf that the interaction misses would keep the
+interaction and add a literal-free part beside $[\sy e]$. The wires
+$\theta_j w_j$ multiply the weight of such an interaction by a positive
+number at most $\theta_1 \theta_2 \theta_3 \theta_4$, so an outcome $[\sy
+e]$ becomes $\lambda [\sy e]$ with $0 < \lambda \le \frac12$ when this
+product is at most $\frac12$. Conversely, a uniform point $\sum_j
+\theta_j w_j$ has every $\theta_j \le 1$, by
+Theorem~\ref{proofs:thm:gain}(4) along $[\nil]$, and
+Lemma~\ref{proofs:lem:levelled-register} below, along $[\nil]$ with the
+accepted scalar $[\sy e]$, makes the focus accept $\theta_1 \theta_2
+\theta_3 \theta_4 [\sy e]$. Part~(3) reads the scalars on the configurations
 with bounded weights: at $\foc_{\sy e/2}$ the infimum is $\frac12$, and
 at $\foc^T_{\sy e}$ with a bounded nonempty $T$, $\pi$ is the only
 uniform point exactly when $T$ includes no interval $(0, \varepsilon)$
@@ -3285,8 +3297,20 @@ above $L$ and in the half-line: it meets every test in a multiple of $E$
 with a weight at least $\mu$, and every other reading of the register is
 such a multiple, so that only the half-line of weights on $E$ is used.
 When $E = \emptyconf$, the clauses of the tests that meet the register may have several literals; they still
-leave the outcome $l E + \sum_k s_k$ unchanged. A gap along a levelled
-direction decides as well.
+leave the outcome $l E + \sum_k s_k$ unchanged.
+
+\begin{remark}[The condition on $\zs$]\label{proofs:rem:levelled-zs}
+The last hypothesis of Corollary~\ref{proofs:cor:levelled-scale} cannot
+be dropped. The foci $\foc_{\sy e}$ and $\foc_{\sy e\sy e'}$ meet the
+hypotheses of Theorem~\ref{proofs:thm:gain}(4), along $[\nil]$,
+and~\textup{(N4)}, and have no levelled scale factor. They accept $\zs$,
+and they accept every literal-free sum of $D$, so they meet neither
+alternative of the corollary; and $\zs$ is a uniform point of $D^* \tm D$
+there, by Proposition~\ref{proofs:prop:five-conditions}(1).
+\end{remark}
+% status: by hand, proof in the paper
+
+A gap along a levelled direction decides as well.
 
 \begin{proposition}[Levelled gaps]\label{proofs:prop:levelled-gap}
 Let $\foc$ meet the hypotheses of Theorem~\ref{proofs:thm:gain}(4)

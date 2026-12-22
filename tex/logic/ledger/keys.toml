@@ -607,3 +607,6 @@ label = "proofs:cor:gap-or-anchor"
 
 [LOG-325]
 label = "proofs:prop:levelled-undecided"
+
+[LOG-326]
+label = "proofs:rem:levelled-zs"
