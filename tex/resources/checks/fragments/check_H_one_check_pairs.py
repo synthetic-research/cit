@@ -31,18 +31,34 @@ From the definitions of Section 7, the script computes
   1, and then L is 1 plus the largest weight of a walk;
 - the vectors T_w(0) of the levels, with T_f(k)_o = g(k_c, k_e),
   T_f(k)_pi(s) = k_s, T_f(k)_new = 0, g(a, b) = max(a, b + 1) for a >= 1 and
-  g(0, b) = 1, and T_S moving the level of each slot s to s + m.
+  g(0, b) = 1, and T_S moving the level of each slot s to s + m;
+- the ready tuples and the lineage starts of Proposition "Lineage starts".
+  The letters move a tuple (x_0, ..., x_m) of different slots of Lambda: S
+  applies the swap to each member; f applies pihat_Lambda to each member
+  when no member is at e, and, when x_0 is at e and x_1 at c, makes a jump:
+  it drops x_0 and applies pihat_Lambda to the others. A tuple is ready when
+  some word moves it with m jumps, and a lineage start is a ready tuple with
+  x_0 = o and no member at o'_Lambda. A tuple of m + 1 members is ready
+  exactly when the moves lead it to a tuple (e, c, x_2, ..., x_m) whose jump
+  gives a lineage start (o, y_2, ..., y_m) with m members; so the script
+  finds the ready tuples with m + 1 members by a search back from these
+  tuples, for m = 1, 2, ..., until no lineage start is found.
 
 Flows given by their live set alone (slots with their own pairing into
 lanes, a permutation p, and c, e) are placed on the lanes of a depth r by the
 construction of Lemma "Prescribed live sets", and the script checks that the
 flow built has the live set, o'_Lambda and pihat_Lambda of the lemma.
 
-It checks Proposition "Block systems through the check" and Proposition
-"Ready pairs that form a partial injection" on all flows of depth 2 and on
-all flows of depth 3 with (c, e, o, new) = (0, 1, 2, 3) or (0, 4, 1, 2), and
-the claims of the examples "Ready pairs that do not form a partial
-injection", "Levels that grow" and "Outside both cases".
+It checks Proposition "Block systems through the check", Proposition "Ready
+pairs that form a partial injection" and parts (1) to (4) and (6) of
+Proposition "Lineage starts" on all flows of depth 2 and on all flows of
+depth 3 with (c, e, o, new) = (0, 1, 2, 3) or (0, 4, 1, 2), and the claims
+of the examples "Ready pairs that do not form a partial injection", "Levels
+that grow" and "Outside both cases": for family (2) of "Levels that grow",
+the token sets of the proof of L = p letter by letter and the walk of its
+last letters; for "Outside both cases", the cycle of three slots, the parity
+of pihat_Lambda and the conjugates of that cycle; and the lineage starts of
+the three examples, for k = 3, 5 and p = 2, 3, 4 in "Levels that grow".
 """
 
 
@@ -268,6 +284,105 @@ def blocks_of(n, data, joined):
             require(image in blocks, "G_Lambda permutes the blocks")
     require(len({len(b) for b in blocks}) == 1, "blocks of one size")
     return blocks, where
+
+
+# ---------------------------------------------------------------------------
+# Ready tuples and lineage starts
+
+def lineage_starts(n, flow, data):
+    """(ready, starts, words): ready[m] is the set of the ready tuples with
+    m + 1 members, and starts[m] that of the lineage starts with m + 1
+    members, for m = 0, 1, ... until starts[m] is empty; words[t] is a word
+    that moves the lineage start t with its jumps, read off the search."""
+    c, e, o, new, pi = flow
+    lam, ou, pl = data
+    inv = {v: x for x, v in pl.items()}
+    ready = [{(x,) for x in lam}]
+    starts = [{(o,)}]
+    toward = [{}]
+    while starts[-1]:
+        nxt = {}
+        for t in starts[-1]:
+            require(t[0] == o and ou not in t, "a lineage start")
+            nxt[(e, c) + tuple(inv[y] for y in t[1:])] = ("jump", t)
+        todo = list(nxt)
+        while todo:
+            t = todo.pop()
+            require(len(set(t)) == len(t) and all(x in lam for x in t),
+                    "different slots of Lambda")
+            back = [("S", tuple(bar(n, x) for x in t))]
+            if ou not in t:
+                back.append(("f", tuple(inv[x] for x in t)))
+            for letter, q in back:
+                if q not in nxt:
+                    nxt[q] = (letter, t)
+                    todo.append(q)
+        toward.append(nxt)
+        ready.append(set(nxt))
+        starts.append({t for t in nxt if t[0] == o and ou not in t})
+    words = {}
+    for m in range(1, len(starts)):
+        for t0 in starts[m]:
+            word, t, k = [], t0, m
+            while k >= 1:
+                letter, t = toward[k][t]
+                word.append("f" if letter == "jump" else letter)
+                if letter == "jump":
+                    k -= 1
+            words[t0] = "".join(word)
+    return ready, starts, words
+
+
+def moves_tuple(n, flow, data, word, t):
+    """The tuple after the word and the number of its jumps, or None when a
+    letter f meets a member at e outside a jump."""
+    c, e, o, new, pi = flow
+    lam, ou, pl = data
+    jumps = 0
+    for letter in word:
+        if letter == "S":
+            t = tuple(bar(n, x) for x in t)
+        elif e not in t:
+            t = tuple(pl[x] for x in t)
+        elif len(t) >= 2 and t[0] == e and t[1] == c:
+            t = tuple(pl[x] for x in t[1:])
+            jumps += 1
+        else:
+            return None
+    return t, jumps
+
+
+def lineage_check(n, flow, data, ready_lam, L):
+    """Parts (1) to (4) and (6) of Proposition "Lineage starts" for a flow
+    with c and e live that satisfies (H) with the largest level L; returns
+    (bound of (1), lanes different in every lineage start, numbers of
+    lineage starts by members)."""
+    c, e, o, new, pi = flow
+    lam, ou, pl = data
+    ready, starts, words = lineage_starts(n, flow, data)
+    require(ready[1] == ready_lam, "ready tuples of two members = ready pairs")
+    for m in range(1, len(starts)):
+        for t in starts[m]:
+            moved = moves_tuple(n, flow, data, words[t], t)
+            require(moved is not None and moved[1] == m and len(moved[0]) == 1,
+                    "the word of a lineage start makes its jumps")
+    for tuples in ready:
+        for t in tuples:
+            require(all((t[j], t[j + 1]) in ready_lam for j in range(len(t) - 1)),
+                    "(2): consecutive members form ready pairs")
+    top = max(m for m in range(len(starts)) if starts[m])
+    bound = 1 + top
+    require(L <= bound, "(1): L <= 1 + the largest m")
+    lanes_ok = all(len({min(x, bar(n, x)) for x in t}) == len(t)
+                   for tuples in starts for t in tuples)
+    if (ou, o) not in ready_lam:
+        require(all(bar(n, x) != o for tuples in starts for t in tuples
+                    for x in t[1:]), "(4): no member in the lane of o")
+        if injective(ready_lam):
+            require(lanes_ok, "(3): different lanes")
+    if lanes_ok:
+        require(2 * L <= len(lam), "(6): L <= |Lambda|/2")
+    return bound, lanes_ok, [len(s) for s in starts if s], starts
 
 
 # ---------------------------------------------------------------------------
@@ -572,6 +687,12 @@ def check_propositions(n, flow, tally):
     if holds:
         tally["(H)"] += 1
         tally["largest L"] = max(tally["largest L"], L)
+        # Proposition "Lineage starts"
+        bound, lanes_ok, counts, starts = lineage_check(n, flow, data, ready, L)
+        if bound == L:
+            tally["(H), bound of the lineage starts = L"] += 1
+        if tau is None and lanes_ok:
+            tally["not functional, lineage starts in different lanes"] += 1
 
 
 def propositions():
@@ -580,7 +701,9 @@ def propositions():
         tally = {"flows": 0, "live": 0, "(H)": 0, "largest L": 0,
                  "injective": 0, "injective with (o', o)": 0,
                  "injective, not functional": 0, "functional": 0,
-                 "blocks, (H)": 0, "blocks moved by the swap, (H)": 0}
+                 "blocks, (H)": 0, "blocks moved by the swap, (H)": 0,
+                 "(H), bound of the lineage starts = L": 0,
+                 "not functional, lineage starts in different lanes": 0}
         source = all_flows(n) if quads is None else (
             flow for quad in quads for flow in flows_at(n, quad))
         for flow in source:
@@ -632,14 +755,20 @@ def example_pairs():
     require(holds and L == 3, "(H) and L = 3 by the token graph")
     vectors = vector_search(n, flow, 40)
     require(vectors is not None and vectors[1] == 3, "the vectors T_w(0)")
+    bound, lanes_ok, counts, starts = lineage_check(n, flow, data, ready, L)
+    require(bound == L and lanes_ok, "lineage starts: different lanes, bound L")
+    require(all(x < 8 for tuples in starts for t in tuples for x in t),
+            "lineage starts in the half of o")
     print("Example \"Ready pairs that do not form a partial injection\": Lambda"
           " = all 16 slots, o'_Lambda = 3, the 24 ready pairs, none ending at"
           " o = 2; (2, 3) and (2, 7) ready (f, S f S f); |W| = %d, |Gamma| = %d,"
           " W not a partial injection; not functional; the copies are blocks"
           " exchanged by the swap; least blocks through the check: %d of %d"
           " slots; (H), L = 3 (%d token sets; %d vectors T_w(0), largest level"
-          " %d)." % (len(W), len(orbit), len(blocks), len(blocks[0]), count,
-                     vectors[0], vectors[1]))
+          " %d); lineage starts with 1, 2, ... members: %s, all in the slots 0"
+          " to 7, in different lanes; bound of (1): %d." % (
+              len(W), len(orbit), len(blocks), len(blocks[0]), count,
+              vectors[0], vectors[1], ", ".join(map(str, counts)), bound))
 
 
 # ---------------------------------------------------------------------------
@@ -712,6 +841,109 @@ def family_case(r, shape, cert, word):
     return n, flow, len(chain), end, top
 
 
+def psi_sets(q):
+    """The token sets of the proof of L = p in family (2), after each letter
+    of f^3 (X f^4)^(p-2) X, on the names of psi_shape (p = q)."""
+    v0 = 3 * q + 2
+
+    def U(a, b):
+        return {3 * s + 2 for s in range(a, b + 1)}
+
+    def U1(a, b):
+        return {3 * s + 4 for s in range(a, b + 1)}
+
+    def T(d):
+        return {0, 1, 2, 3, v0} | U(q - d, q - 1)
+
+    def omega(d, j):
+        if j <= d:
+            return {0, 1, 2, 3, v0} | U(1, j) | U(q - d + j, q - 1)
+        if j == d + 1:
+            return {1, 2, 3, v0} | U(1, d + 1)
+        return {1, 2, v0} | U(j - d - 1, j)
+
+    def s_omega(d, j):
+        """The set after the letter S that follows Omega_j."""
+        if j + 1 <= d:
+            return {0, 1, 2, 4, v0} | U1(1, j) | U1(q - d + j, q - 1)
+        if j == d:
+            return {0, 1, 2, 4, v0} | U1(1, d)
+        if j == d + 1:
+            return {0, 1, 4, v0} | U1(1, d + 1)
+        return {0, 1, v0} | U1(j - d - 1, j)
+
+    out = [{1}, {1, 2}, {1, 2, 3}]
+    if q == 2:
+        return out + [{0, 4, v0}]
+    out += [{0, 4, v0}, {1, 5, v0}, {1, 7, v0}]
+    if q >= 4:
+        out.append({1, 2, 8, v0})
+        for j in range(2, q - 2):
+            out += [{0, 1, 3 * j + 4, v0}, {1, 2, 3 * j + 5, v0}]
+        out.append({0, 1, 3 * q - 2, v0})
+    out += [{1, 2, 3 * q - 1, v0}, {1, 2, 3, 3 * q, v0},
+            {1, 2, 3, 3 * q + 1, v0}, T(0)]
+    for d in range(0, q - 2):
+        for j in range(0, q - 2):
+            out += [s_omega(d, j), omega(d, j + 1)]
+        out.append(s_omega(d, q - 2))
+        if d <= q - 4:
+            third = range(q - d - 2, q)
+            out += [{1, 2, v0} | U(q - d - 2, q - 1),
+                    {1, 2, 3, v0} | {3 * s + 3 for s in third},
+                    {1, 2, 3, v0} | {3 * s + 4 for s in third}, T(d + 1)]
+    return out
+
+
+def psi_tokens(q):
+    """The token sets of the word of family (2) on the placed flow, against
+    psi_sets, and the walk of its last letters f^(3p-1)."""
+    shape, cert = psi_shape(q)
+    n, flow, data, place = realise(depth_for(4 * q + 2), shape)
+    c, e, o, new, pi = flow
+    ph = completion(n, flow)
+    word = psi_word(q)
+    expected = psi_sets(q)
+    head = len(word) - (3 * q - 1)
+    require(len(expected) == head and word[head:] == "f" * (3 * q - 1),
+            "one set for each letter before f^(3p-1)")
+    omega = set()
+    sets = []
+    for letter in word:
+        if letter == "S":
+            omega = {bar(n, s) for s in omega}
+        else:
+            omega = {o} | {ph[s] for s in omega if s not in (c, e)}
+        sets.append(omega)
+    for i in range(head):
+        require(sets[i] == {place[x] for x in expected[i]},
+                "the token set after letter %d" % (i + 1))
+    before = sets[head - 1]
+    v0 = 3 * q + 2
+    last = {0, 4, v0} if q == 2 else {0, 1, 4, v0} | {3 * s + 4 for s in range(1, q - 1)}
+    require(before == {place[x] for x in last}, "the set before f^(3p-1)")
+    require({place[3 * t + 1] for t in range(1, q)} <= before, "tokens at u_(3t+1)")
+    for s in range(1, q):
+        x = place[3 * (q - s) + 1]
+        for _ in range(3 * s + 1):
+            require(x != e, "the token does not pass e")
+            x = ph[x]
+        require(x == c, "the token at u_(3(p-s)+1) reaches c after 3s + 1 letters")
+    walk, jumps = o, []
+    for i in range(head + 2, len(word)):
+        omega = sets[i - 1]
+        require(walk in omega, "the walk follows a token")
+        if walk == e:
+            require(c in omega, "a jump needs a token at c")
+            walk = o
+            jumps.append(i + 1 - head)
+        else:
+            walk = ph[walk]
+    require(walk == o and jumps == list(range(5, 3 * q, 3)),
+            "jumps at the letters 5, 8, ..., 3p - 1 of f^(3p-1), ending at o")
+    return len(jumps)
+
+
 def example_levels():
     out = []
     for k in range(3, 42, 2):
@@ -726,8 +958,14 @@ def example_levels():
                 n, flow, data, place = realise(r, shape)
                 holds, L, count = evaluate(n, flow)
                 require(holds and L == (k + 3) // 2, "exact L of family (1)")
-                out.append("k = %d at depth %d: (H), L = %d (%d token sets)"
-                           % (k, r, L, count))
+                ready = {q for q in ready_pairs(n, flow)
+                         if q[0] in data[0] and q[1] in data[0]}
+                bound, lanes_ok, counts, starts = lineage_check(n, flow, data, ready, L)
+                require(bound == L and lanes_ok, "lineage starts of family (1)")
+                out.append("k = %d at depth %d: (H), L = %d (%d token sets),"
+                           " lineage starts with 1, 2, ... members: %s, in"
+                           " different lanes, bound of (1): %d"
+                           % (k, r, L, count, ", ".join(map(str, counts)), bound))
     print("Example \"Levels that grow\" (1): for k = 3, 5, ..., 41, the live set"
           " has 3k + 1 slots, the ready pairs and W are the certificate, a"
           " partial injection with no pair ending at o, whose path from o has k"
@@ -742,17 +980,29 @@ def example_levels():
         n, flow, chain, end, top = family_case(depth_for(4 * q + 2), shape, cert, word)
         require(chain == q, "the path from o has p slots")
         require(end == q and top == q, "the word of family (2) reaches p")
+        require(psi_tokens(q) == q - 1, "the token sets of the proof and p - 1 jumps")
         if q <= 4:
             holds, L, count = evaluate(n, flow)
             require(holds and L == q, "exact L of family (2)")
-            out.append("p = %d at depth %d: (H), L = %d (%d token sets)"
-                       % (q, depth_for(4 * q + 2), L, count))
+            data = live_data(n, flow)
+            ready = {x for x in ready_pairs(n, flow)
+                     if x[0] in data[0] and x[1] in data[0]}
+            bound, lanes_ok, counts, starts = lineage_check(n, flow, data, ready, L)
+            require(bound == L and lanes_ok, "lineage starts of family (2)")
+            out.append("p = %d at depth %d: (H), L = %d (%d token sets),"
+                       " lineage starts with 1, 2, ... members: %s, in"
+                       " different lanes, bound of (1): %d"
+                       % (q, depth_for(4 * q + 2), L, count,
+                          ", ".join(map(str, counts)), bound))
     print("Example \"Levels that grow\" (2): for p = 2, ..., 40, the live set"
           " has 4p + 2 slots, the ready pairs and W are the certificate, a"
           " partial injection with no pair ending at o, whose path from o has p"
           " slots; f is not functional; the word f^3 (X f^4)^(p-2) X f^(3p-1),"
           " with X = (S f)^(p-2) S, ends with the level p at o and never goes"
-          " above it; by the token graph, " + "; ".join(out) + ".")
+          " above it; its token sets before f^(3p-1) are those of the proof,"
+          " letter by letter, and its last letters move a walk from o with p - 1"
+          " jumps, at their letters 5, 8, ..., 3p - 1, back to o; by the token"
+          " graph, " + "; ".join(out) + ".")
 
 
 # ---------------------------------------------------------------------------
@@ -779,6 +1029,35 @@ def example_outside():
                 length += 1
             lengths.append(length)
     require(sorted(lengths) == [3, 4, 13], "cycle type of sigma pihat^5")
+    power = list(range(20))
+    for _ in range(52):
+        power = [q[y] for y in power]
+    require(power == cycles_to_perm(20, [(10, 19, 16)]),
+            "(sigma pihat^5)^52 is the cycle (10 19 16)")
+    seen, cycles = set(), 0
+    for x in range(20):
+        if x not in seen:
+            cycles += 1
+            y = x
+            while y not in seen:
+                seen.add(y)
+                y = p[y]
+    require(cycles == 7 and (20 - cycles) % 2 == 1, "pihat_Lambda is odd")
+
+    def rotated(t):
+        i = t.index(min(t))
+        return t[i:] + t[:i]
+
+    conj = {rotated((10, 19, 16))}
+    todo = list(conj)
+    while todo:
+        t = todo.pop()
+        for h in (p, sig):
+            u = rotated(tuple(h[x] for x in t))
+            if u not in conj:
+                conj.add(u)
+                todo.append(u)
+    require(len(conj) == 2 * (20 * 19 * 18 // 6), "every cycle of three slots")
     expected = {(0, 4), (1, 0), (2, 7), (3, 1), (3, 5), (4, 3), (4, 7), (5, 4),
                 (6, 5), (7, 0), (7, 6), (8, 12), (9, 8), (10, 15), (11, 9),
                 (11, 13), (12, 11), (12, 15), (13, 12), (14, 13), (15, 8),
@@ -798,12 +1077,22 @@ def example_outside():
                 require(len(blocks) == 1, "G_Lambda is primitive")
     holds, L, count = evaluate(n, flow)
     require(holds and L == 3, "(H) and L = 3")
+    ready_lam = {(x, y) for x, y in ready_pairs(n, flow) if x in lam and y in lam}
+    bound, lanes_ok, counts, starts = lineage_check(n, flow, data, ready_lam, L)
+    require(bound == L and lanes_ok, "lineage starts: different lanes, bound L")
+    require(all(name[x] < 8 for tuples in starts for t in tuples for x in t),
+            "lineage starts among u_0, ..., u_7")
     print("Example \"Outside both cases\": placed at depth 5 by the lemma;"
-          " sigma pihat^5 has cycles of lengths 3, 4 and 13; no partition of the"
-          " 20 slots other than the trivial ones is kept by G_Lambda; the 24"
-          " ready pairs, none ending at o, with (3, 1) and (3, 5); |W| = %d, not"
-          " a partial injection; not functional; (H), L = 3 (%d token sets)."
-          % (len(W), count))
+          " sigma pihat^5 has cycles of lengths 3, 4 and 13, and its 52-th power"
+          " is the cycle (10 19 16); pihat_Lambda has 7 cycles and is odd; the"
+          " conjugates of (10 19 16) under G_Lambda are all %d cycles of three"
+          " of the 20 slots; no partition of the 20 slots other than the trivial"
+          " ones is kept by G_Lambda; the 24 ready pairs, none ending at o, with"
+          " (3, 1) and (3, 5); |W| = %d, not a partial injection; not"
+          " functional; (H), L = 3 (%d token sets); lineage starts with 1, 2,"
+          " ... members: %s, all among u_0, ..., u_7, in different lanes; bound"
+          " of (1): %d." % (len(conj), len(W), count,
+                            ", ".join(map(str, counts)), bound))
 
 
 def main():

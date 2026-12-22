@@ -3714,6 +3714,86 @@ $\Lambda$, $J + 1 \le \lvert\Lambda\rvert/2$, and $L \le
 \lvert\Lambda\rvert/2$ by Theorem~\ref{frag:thm-doubling}(2).
 \end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{frag:prop-lineage-starts}]
+Let $P := f + S$. A letter that moves a tuple moves each member as it moves
+a token there: $S$ by $\sigma$, and $f$ by $\hat\pi_\Lambda$, which agrees
+with $\hat\pi$ off $e$; at a jump, the member at $e$ is dropped, as the
+token there is cleared, and the member at $c$ goes to $o$. Conversely, if a
+word spares two slots $x$ and $y$ of $\Lambda$ and carries them to $e$ and
+$c$, then it moves the tuple $(x, y)$ without a jump, as no letter $f$ of
+it finds $x$ or $y$ at $e$, and the word followed by $f$ moves it with one
+jump; with (2), this shows that the ready tuples $(x_0, x_1)$ are the ready
+pairs of slots of $\Lambda$.
+
+(1) For $J = 0$, the tuple $(o)$ is a lineage start, as $o \ne
+o'_\Lambda$ by Lemma~\ref{frag:lem-live-set}(3). Let $J \ge 1$. By (H) and
+Theorem~\ref{frag:thm-one-check-decided}(1), $f$ has no relay; so, in the
+notation of the proof of that theorem, the walk follows the tokens
+$\kappa_0, \dots, \kappa_J$, made by the letters $\nu_J < \dots < \nu_0$,
+and right after $\nu_0$ they lie at different slots $z_0 = o, z_1, \dots,
+z_J$ of $\Lambda \setminus \{o'_\Lambda\}$. Each $\kappa_j$ is not cleared
+before $\alpha_{j+1}$, where it is at $e$ and $\kappa_{j+1}$ is at $c$, and
+$\kappa_J$ is not cleared before the end of the walk. So, after $\nu_0$,
+no letter $f$ before $\alpha_1$ finds one of these tokens at $e$, and
+$\alpha_1$ clears
+$\kappa_0$ at $e$ and moves $\kappa_1$ from $c$ to $o$ and the others by
+$\hat\pi$, as a jump moves the tuple $(z_0, \dots, z_J)$; in the same way,
+between $\alpha_j$ and $\alpha_{j+1}$, no letter $f$ finds one of
+$\kappa_j, \dots, \kappa_J$ at $e$, and $\alpha_{j+1}$ makes the next jump.
+So the letters after $\nu_0$, up to $\alpha_J$, move $(z_0, \dots, z_J)$
+with $J$ jumps: it is a ready tuple, and so a lineage start, and $J \le
+m$. As $L$ is $1$ plus the largest number of jumps of a walk of $G(P)$,
+by Theorem~\ref{frag:thm-doubling}(2), $L \le 1 + m$.
+
+(2) Let a word move $(x_0, \dots, x_m)$ with $m$ jumps, and let $j < m$. Its
+$i$-th jump drops the member that was $x_{i-1}$, which is then at $e$, and
+a letter $f$ that makes no jump finds no member at $e$; so, before the
+$(j + 1)$-th jump, no letter $f$ finds $x_j$ or $x_{j+1}$ at $e$, and at
+that jump $x_j$ is at $e$ and $x_{j+1}$ at $c$. So the letters before that
+jump spare $x_j$ and $x_{j+1}$ and carry them to $e$ and $c$: the pair
+$(x_j, x_{j+1})$ is ready.
+
+(3) Let $\delta_0$ be the partial injection whose graph is the set of the
+ready pairs of slots of $\Lambda$. By (2), the members of a lineage start
+$(x_0, \dots, x_m)$ are the slots $x_j = \delta_0^j(o)$. With $(x, y)$, the
+pair $(\bar x, \bar y)$ is ready, through $S$ followed by a word for $(x,
+y)$. So, as in the proof of Proposition~\ref{frag:prop-ready-injective}(3),
+$x_i = \bar x_j$ for some $i$ and $j$ gives $\delta_0^h(\bar o) = o$ for
+some $h \ge 1$; then the pair $(\delta_0^{h-1}(\bar o), o)$ is ready, its
+first slot is not $o$, so it is $o'_\Lambda$, by
+Corollary~\ref{frag:cor-one-check-pairs} and (H), against the assumption.
+
+(4) Let $x_k = \bar o$ for a member $x_k$ of a lineage start, with $k \ge
+1$. By (2), the pair $(x_{k-1}, \bar o)$ is ready, and so is $(\bar
+x_{k-1}, o)$. By Corollary~\ref{frag:cor-one-check-pairs} and (H), $\bar
+x_{k-1}$ is $o$ or $o'_\Lambda$; it is not $o$, as $x_{k-1} \ne x_k = \bar
+o$. So $(o'_\Lambda, o)$ is ready.
+
+(5) First, under (H), if at some moment two tokens lie at the slots $x$ and
+$y$ of a ready pair $(x, y)$, then the token at $x$ was made after the
+token at $y$. Otherwise, right after the letter $f$ that made the token at
+$y$, which puts it at $o$, the token at $x$ lies at a slot $z$ other than
+$o$, as no other token is moved to $o$ then, and other than $o'_\Lambda$,
+by Lemma~\ref{frag:lem-live-set}(3). Both tokens are there from then on, so
+the letters from then on spare $z$ and $o$ and carry them to $x$ and $y$;
+followed by a word for $(x, y)$, they show that $(z, o)$ is ready, against
+Corollary~\ref{frag:cor-one-check-pairs}. Now let $z_k = \bar z_i$ with $i
+< k$. By (1) and (2), the pairs $(z_j, z_{j+1})$ are ready, and so are the
+pairs $(\bar z_j, \bar z_{j+1})$, as in (3); they join $z_i, z_{i+1},
+\dots, z_k = \bar z_i, \bar z_{i+1}, \dots, \bar z_k = z_i$ in a cycle. If,
+right after $\nu_0$, every slot of this cycle held a token, then each of
+these tokens would have been made after the next one along the cycle,
+which is impossible. The slots $z_i, \dots, z_k$ hold tokens of the walk,
+and $\bar z_i = z_k$ and $\bar z_k = z_i$; so some slot $\bar z_j$ with $i
+< j < k$ holds no token, and $k \ge i + 2$.
+
+(6) By (1), a walk of $G(P)$ with $J$ jumps gives a lineage start with $J +
+1$ members, which lie in different lanes. By
+Lemma~\ref{frag:lem-live-set}(1), $\Lambda$ is a union of
+$\lvert\Lambda\rvert/2$ lanes, so $J + 1 \le \lvert\Lambda\rvert/2$, and
+$L \le \lvert\Lambda\rvert/2$ by Theorem~\ref{frag:thm-doubling}(2).
+\end{proof}
+
 \begin{proof}[Proof of the claims of Example~\ref{frag:ex-pairs-not-injective}]
 The moves $2 \mapsto 1$, $3 \mapsto 0$, $4 \mapsto 7$, $5 \mapsto 4$, $6
 \mapsto 5$, $7 \mapsto 6$, $8 \mapsto 13$, $9 \mapsto 14$, $10 \mapsto
@@ -3893,12 +3973,97 @@ ready and lies in $W \subseteq B$; and $\beta$ sends $u_1$ to $u_{3p}$,
 then to $u_{3p-3}$, and so on down to $u_6$, where it stops: $p$ slots in
 all. So $J + 1 \le p$, and $L \le p$.
 
+Lower bound. A letter moves each token by itself: a letter $f$ clears a
+token only at $e$, and a jump needs only some token at $c$. So we follow
+the token sets of the word from the empty set, and exhibit the jumps. For
+integers $a$ and $b$, let $U[a, b]$ and $U'[a, b]$ be the sets of the slots
+$u_{3s+2}$ and $u_{3s+4}$ with $a \le s \le b$. When $a \ge 1$ and $b \le p
+- 1$, $\sigma$ exchanges $U[a, b]$ and $U'[a, b]$; when $b \le p - 2$,
+$\hat\pi_\Lambda$ maps $U'[a, b]$ onto $U[a + 1, b + 1]$; and
+$\hat\pi_\Lambda(u_{3p+1}) = u_0$. No slot of $U'[a, b]$ with $a \ge 1$ is
+$u_0$ or $u_3$.
+
+The last letters. Suppose that, right before the letters $f^{3p-1}$ that
+end the word, tokens lie at $u_{3t+1}$ for $1 \le t \le p - 1$. For $1 \le
+s \le p - 1$, the token at $u_{3(p-s)+1}$ is at $c = u_0$ right after the
+$(3s + 1)$-th of these letters, and is not at $e = u_3$ before; and each
+letter $f$ puts a token at $o$. Let a walk start at $o$ right after the
+second of these letters. For $0 \le s \le p - 2$, if it is at $o$ right
+after the $(3s + 2)$-th letter, with $s$ jumps, then it is at $u_2$ and at
+$e$ right after the next two, when the token from $u_{3(p-s-1)+1}$ is at
+$c$; so the $(3s + 5)$-th letter makes a jump, and the walk is at $o$
+again, with $s + 1$ jumps. So right after the last letter, the $(3p -
+1)$-th, the walk is at $o$ with $p - 1$ jumps.
+
+The first letters. As $c$ holds no token, $f^3$ gives the set $\{u_1, u_2,
+u_3\}$. For $p = 2$, $X = S$ then gives $\{u_0, u_4, v_0\}$, which holds
+$u_4$. Let $p \ge 3$, and, for $0 \le d \le p - 3$,
+\[
+  \Theta_d := \{u_0, u_1, u_2, u_3, v_0\} \cup U[p - d, p - 1].
+\]
+From $\{u_1, u_2, u_3\}$, the letters $S f S$ give $\{u_0, u_4, v_0\}$,
+$\{u_1, u_5, v_0\}$ and $\{u_1, u_7, v_0\}$, which ends $X$ when $p = 3$.
+When $p \ge 4$, the next letter $f$ makes a token and gives $\{u_1, u_2,
+u_8, v_0\}$; for $2 \le j \le p - 3$, the block $S f$ then sends $\{u_1,
+u_2, u_{3j+2}, v_0\}$, through $\{u_0, u_1, u_{3j+4}, v_0\}$, to $\{u_1,
+u_2, u_{3j+5}, v_0\}$; and the last letter $S$ of $X$ gives $\{u_0, u_1,
+u_{3p-2}, v_0\}$. In both cases the letters $f^4$ then give, in turn,
+$\{u_1, u_2, u_{3p-1}, v_0\}$, $\{u_1, u_2, u_3, u_{3p}, v_0\}$, $\{u_1,
+u_2, u_3, u_{3p+1}, v_0\}$ and $\Theta_0$: from the second of them on, $c$
+holds no token, so each of them makes a token, and clears the token at $e$,
+if any, without a jump.
+
+Within $X$, from $\Theta_d$, let $\Omega_j$ be the set after the first $j$
+blocks $S f$, for $0 \le j \le p - 2$. Then
+\begin{align*}
+  \Omega_j &= \{u_0, u_1, u_2, u_3, v_0\} \cup U[1, j] \cup U[p - d + j, p -
+  1] && \text{for } j \le d,\\
+  \Omega_{d+1} &= \{u_1, u_2, u_3, v_0\} \cup U[1, d + 1], &&\\
+  \Omega_j &= \{u_1, u_2, v_0\} \cup U[j - d - 1, j] && \text{for } j \ge d +
+  2.
+\end{align*}
+These hold for $j = 0$, as $\Omega_0 = \Theta_d$. In the $(j + 1)$-th
+block $S f$, the letter $S$ gives the set $\sigma(\Omega_j)$, which is
+\begin{align*}
+  &\{u_0, u_1, u_2, u_4, v_0\} \cup U'[1, j] \cup U'[p - d + j, p - 1] &&
+  \text{for } j + 1 \le d,\\
+  &\{u_0, u_1, u_2, u_4, v_0\} \cup U'[1, d] && \text{for } j = d,\\
+  &\{u_0, u_1, u_4, v_0\} \cup U'[1, d + 1] && \text{for } j = d + 1,\\
+  &\{u_0, u_1, v_0\} \cup U'[j - d - 1, j] && \text{for } j \ge d + 2.
+\end{align*}
+This set holds $c$ and not $e$, so the letter $f$ moves its token at $c$
+to $o$ and its other tokens by $\hat\pi_\Lambda$, and clears none. For $j
+\le p - 3$, this gives the set
+\begin{align*}
+  &\{u_0, u_1, u_2, u_3, v_0\} \cup U[1, j + 1] \cup U[p - d + j + 1, p -
+  1] && \text{for } j + 1 \le d,\\
+  &\{u_1, u_2, u_3, v_0\} \cup U[1, d + 1] && \text{for } j = d,\\
+  &\{u_1, u_2, v_0\} \cup U[1, d + 2] && \text{for } j = d + 1,\\
+  &\{u_1, u_2, v_0\} \cup U[j - d, j + 1] && \text{for } j \ge d + 2,
+\end{align*}
+as $u_5 = u_{3 \cdot 1 + 2}$, the token at $u_{3p+1}$ going to $u_0$ in
+the first case; in each case this is $\Omega_{j+1}$.
+The letter $S$ that ends $X$ then gives $\sigma(\Omega_{p-2})$. If $d = p -
+3$, this is $\{u_0, u_1, u_4, v_0\} \cup U'[1, p - 2]$, which holds $u_4,
+u_7, \dots, u_{3p-2}$. If $d \le p - 4$, it is $\{u_0, u_1, v_0\} \cup
+U'[p - d - 3, p - 2]$, and the letters $f^4$ give, in turn, $\{u_1, u_2,
+v_0\} \cup U[p - d - 2, p - 1]$; then, as $c$ holds no token, the set
+$\{u_1, u_2, u_3, v_0\}$ with
+the slots $u_{3s+3}$, and then with the slots $u_{3s+4}$, for $p - d - 2
+\le s \le p - 1$; and finally $\Theta_{d+1}$, the token at $u_{3p+1}$
+going to $u_0$. So the $p - 2$ blocks $X f^4$ of the word lead from $\{u_1,
+u_2, u_3\}$ to $\Theta_0$, and then from $\Theta_d$ to $\Theta_{d+1}$ for
+$d = 0, \dots, p - 4$, and the last $X$ leads from $\Theta_{p-3}$ to a set
+that holds $u_{3t+1}$ for $1 \le t \le p - 1$. By the last letters, $L \ge
+p$, and so $L = p$, reached at $o$ by the word.
+
 A permutation $\tau$ that commutes with $\hat\pi_\Lambda$ maps its only
 cycle of $3p + 2$ slots onto itself, where it agrees with a power of
 $\hat\pi_\Lambda$; as $\tau(u_3) = u_0$, it sends $u_x$ to $u_{x-3}$
 there, modulo $3p + 2$. Then $\tau(\bar u_3) = \tau(u_4) = u_1$, while
-$\overline{\tau(u_3)} = \bar u_0 = u_2$; so $f$ is not functional. The
-levels $L = p$ for $2 \le p \le 40$, and those of the word, are computed
+$\overline{\tau(u_3)} = \bar u_0 = u_2$; so $f$ is not functional. A
+computation follows the token sets of the word, letter by letter, and the
+walk of its last letters, for $2 \le p \le 40$
 (Appendix~\ref{app:checks}).
 \end{proof}
 
@@ -3924,6 +4089,60 @@ generates would be the blocks of a partition kept by $G_\Lambda$, with
 $n_\tau$ slots each, as after Proposition~\ref{frag:prop-check-blocks},
 and $n_\tau \ge 2$, as $\tau(e) = c \ne e$; so $n_\tau = 20$, against
 Corollary~\ref{frag:cor-functional}(2), which gives $n_\tau \le 10$.
+
+Moreover, $G_\Lambda$ holds every permutation of $\Lambda$. Products of
+permutations apply their right factor first. As $52$ is a multiple of $4$
+and of $13$, and $52 = 3 \cdot 17 + 1$, the $52$-th power of
+$\sigma\hat\pi_\Lambda^5$ is the cycle $(10\ 19\ 16)$ of three slots. We
+use the following fact, with its proof: a group $G$ of permutations of a
+finite set $\Lambda$ that keeps no partition of $\Lambda$ other than
+$\{\Lambda\}$ and the partition into single slots, and holds a cycle of
+three slots, holds every cycle of three slots of $\Lambda$. For $g \in G$,
+$g\,(x\ y\ z)\,g^{-1} = (g(x)\ g(y)\ g(z))$. Call a set $\Delta$ of at
+least three slots \emph{full} when $G$ holds every cycle of three slots of
+$\Delta$; then so is $g(\Delta)$.
+\begin{itemize}
+\item If $\Delta$ is full, $a, b \in \Delta$, $y \notin \Delta$ and $(a\
+  b\ y) \in G$, then $\Delta \cup \{y\}$ is full. Indeed, the set $E$ of
+  the pairs $(x, z)$ of different slots of $\Delta$ with $(x\ z\ y) \in G$
+  holds $(a, b)$; with $(x, z)$ it holds $(z, x)$, as $(z\ x\ y) = (x\ z\
+  y)^{-1}$, and $(k(x), k(z))$ for each cycle $k$ of three slots of
+  $\Delta$, which fixes $y$. For $x \in \Delta \setminus \{a, b\}$, the
+  cycles $(a\ b\ x)$ and $(a\ x\ b)$ send $(a, b)$ to $(b, x)$ and $(x,
+  a)$; and for different $x, z \in \Delta \setminus \{a, b\}$, the cycle
+  $(a\ z\ b)$ sends $(x, a)$ to $(x, z)$. So $E$ holds every pair of
+  different slots of $\Delta$, and $G$ holds each cycle of three slots of
+  $\Delta \cup \{y\}$ that moves $y$, as it is $(x\ z\ y)$ for some $(x, z)
+  \in E$.
+\item If $\Delta$ and $\Delta'$ are full and meet, and $\Delta'
+  \not\subseteq \Delta$, then $G$ holds a cycle $(a\ b\ y)$ with $a, b \in
+  \Delta$ and $y \in \Delta' \setminus \Delta$. If $\Delta \cap \Delta'$
+  holds two slots $a$ and $b$, any $y \in \Delta' \setminus \Delta$ will
+  do. Otherwise $\Delta \cap \Delta' = \{a\}$; take different $b, b' \in
+  \Delta \setminus \{a\}$ and different $y, y' \in \Delta' \setminus
+  \{a\}$, and $t := (a\ b\ b')\,(a\ y\ y')$. Then $t(a) = y$, $t(b) = b'$
+  and $t(b') = a$, so $G$ holds $t\,(a\ b\ b')\,t^{-1} = (y\ b'\ a) = (b'\
+  a\ y)$.
+\item The orbits of $G$ form a partition that $G$ keeps, and not the
+  partition into single slots; so $G$ has one orbit. Let $\Delta$ be a full
+  set with the most slots; the slots of the given cycle form a full set. If
+  $\Delta \ne \Lambda$, the sets $g(\Delta)$ for $g \in G$ cover
+  $\Lambda$, and they do not form a partition, which $G$ would keep, with
+  blocks of $\lvert\Delta\rvert$ slots and $3 \le \lvert\Delta\rvert <
+  \lvert\Lambda\rvert$; so two of them, $g_1(\Delta) \ne g_2(\Delta)$,
+  meet. Then $\Delta' := g_1^{-1}g_2(\Delta)$ is full, meets $\Delta$, and
+  differs from it with as many slots, so $\Delta' \not\subseteq \Delta$;
+  and the first two items give a full set with more slots than $\Delta$.
+  So $\Delta = \Lambda$.
+\end{itemize}
+So $G_\Lambda$ holds every cycle of three slots of $\Lambda$, and so every
+even permutation of $\Lambda$, a product of pairs of transpositions: for
+different $x, y, z, w$, $(x\ y)(x\ y)$ is the identity, $(x\ y)(y\ z) =
+(x\ y\ z)$, and $(x\ y)(z\ w) = (x\ y\ z)(y\ z\ w)$. And $\hat\pi_\Lambda$
+is odd: its cycles have $7$, $4$, $2$, $2$, $2$, $2$ and $1$ slots, so it
+is a product of $6 + 3 + 4 = 13$ transpositions. So $G_\Lambda$, which
+holds every even permutation and an odd one, holds every permutation of
+$\Lambda$.
 
 Let $R_0$ be the set of the pairs $(0, 4)$, $(1, 0)$, $(2, 7)$, $(3, 1)$,
 $(3, 5)$, $(4, 3)$, $(4, 7)$, $(5, 4)$, $(6, 5)$, $(7, 0)$, $(7, 6)$ and

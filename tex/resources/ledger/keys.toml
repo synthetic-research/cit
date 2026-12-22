@@ -556,3 +556,6 @@ label = "frag:ex-levels-grow"
 
 [RES-254]
 label = "frag:ex-outside-cases"
+
+[RES-255]
+label = "frag:prop-lineage-starts"

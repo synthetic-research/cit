@@ -627,11 +627,21 @@ narrows.
   permutes the blocks of a partition of $\Lambda$ other than $\{\Lambda\}$
   with $c$ and $e$ in one block (Proposition~\ref{frag:prop-check-blocks});
   a computation finds that it holds at depths $2$ and $3$
-  (Appendix~\ref{app:checks}); and it is open in general, for instance when
-  $G_\Lambda$ keeps no partition of $\Lambda$ other than $\{\Lambda\}$ and
-  the partition into single slots and $W$ is not the graph of a partial
-  injection (Example~\ref{frag:ex-outside-cases}). The levels of these flows
-  are not bounded by a constant (Example~\ref{frag:ex-levels-grow}). With
+  (Appendix~\ref{app:checks}); and it is open in general. Arguments through
+  blocks cannot settle it: in Example~\ref{frag:ex-outside-cases}, where $W$
+  is not the graph of a partial injection, $G_\Lambda$ is the group of all
+  permutations of $\Lambda$. The question can be put on the lineage starts
+  of $f$, the tuples of slots from which the tokens of a walk can make
+  their jumps in turn (Proposition~\ref{frag:prop-lineage-starts}): under
+  (H), when $f$ is not functional, do the members of every lineage start lie
+  in different lanes? This would give $L \le \lvert\Lambda\rvert/2$, by part (6) of that
+  proposition. They do when the ready pairs form the graph of a partial
+  injection and $(o'_\Lambda, o)$ is not ready (part (3)), which holds when
+  $W$ is the graph of a partial injection and $f$ is not functional, and
+  they do in Examples~\ref{frag:ex-pairs-not-injective},
+  \ref{frag:ex-levels-grow} and~\ref{frag:ex-outside-cases}. The levels of
+  these flows are not bounded by a constant: they reach
+  $(\lvert\Lambda\rvert - 2)/4$ (Example~\ref{frag:ex-levels-grow}). With
   halving slots, bounded
   levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
   uniform height is not $r + L$ plus a constant

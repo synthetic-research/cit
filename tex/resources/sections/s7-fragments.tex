@@ -2569,6 +2569,61 @@ cancel, so every slot is $\delta$ of exactly one slot, and $\delta$
 commutes with $\hat\pi_\Lambda$ and $\sigma$. In (3), the tokens of a walk,
 right after the letter that made the first, lie at the slots $\delta^j(o)$,
 and two of them in one lane would make the pair $(o'_\Lambda, o)$ ready.
+
+The tokens of a walk can also be followed together. Let $f$ be as in
+Lemma~\ref{frag:lem-live-set}, with $c, e \in \Lambda$. The letters move a
+tuple $(x_0, \dots, x_m)$ of different slots of $\Lambda$: $S$ applies
+$\sigma$ to each member; $f$ applies $\hat\pi_\Lambda$ to each member when
+no member is at $e$; and when $x_0$ is at $e$ and $x_1$ at $c$, $f$ makes a
+\emph{jump} of the tuple: it drops $x_0$ and applies $\hat\pi_\Lambda$ to
+the other members, so that $x_1$ goes to $o$. The letter $f$ moves no
+other tuple. We call the tuple \emph{ready} when some word
+moves it, letter by letter, with $m$ jumps; so the ready tuples $(x_0,
+x_1)$ are the ready pairs of slots of $\Lambda$. A \emph{lineage start} is
+a ready tuple with $x_0 = o$ and no member at $o'_\Lambda$.
+
+\begin{proposition}[Lineage starts]\label{frag:prop-lineage-starts}
+Let $f$ be as in Lemma~\ref{frag:lem-live-set}, with $c, e \in \Lambda$,
+such that $f + S$ satisfies \textup{(H)} on $\{\sy b\}$.
+\begin{enumerate}
+\item Right after the letter that made the first token of a walk of $G(f +
+  S)$ with $J$ jumps, the slots $z_0, \dots, z_J$ of the tokens that the
+  walk follows, in turn, form a lineage start $(z_0, \dots, z_J)$. So $L \le
+  1 + m$ for the largest $m$ such that some lineage start has $m + 1$
+  members.
+\item Consecutive members of a ready tuple form ready pairs.
+\item If the ready pairs of slots of $\Lambda$ form the graph of a partial
+  injection, and $(o'_\Lambda, o)$ is not ready, then the members of every
+  lineage start lie in different lanes.
+\item If $(o'_\Lambda, o)$ is not ready, then no member of a lineage start
+  other than $o$ lies in the lane of $o$.
+\item If, in \textup{(1)}, $z_k = \bar z_i$ with $i < k$, then at that
+  moment some slot $\bar z_j$ with $i < j < k$ holds no token; so $k \ge i +
+  2$.
+\item If the members of every lineage start lie in different lanes, then
+  $L \le \lvert\Lambda\rvert/2$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
+
+The proof is in Appendix~\ref{frag:app-doubling}. In (1), the letters
+after the one that made the first token carry the tokens of the walk to its
+jumps in turn, as in the proof of
+Theorem~\ref{frag:thm-one-check-decided}; in (2), the letters before the
+jump that drops $x_j$ carry $x_j$ and $x_{j+1}$ to $e$ and $c$. In (3), the
+members of a lineage start are $o, \delta_0(o), \delta_0^2(o), \dots$ for
+that partial injection $\delta_0$, as in the proof of
+Proposition~\ref{frag:prop-ready-injective}. When $W$ is the graph of a
+partial injection and $f$ is not functional, (H) and the assumptions of
+(3) hold, by Proposition~\ref{frag:prop-ready-injective}(1) and~(2); so
+(3) and (1) give Proposition~\ref{frag:prop-ready-injective}(3). Part (4)
+applies (H) to the pair $(\bar x_{k-1}, o)$, which is ready when $x_k =
+\bar o$. In (5), the ready pairs $(z_j, z_{j+1})$ and $(\bar z_j, \bar
+z_{j+1})$ form a cycle through $z_i, \dots, z_k = \bar z_i, \bar z_{i+1},
+\dots, \bar z_k = z_i$, while, under (H), when two tokens lie at the slots
+of a ready pair, the token at its first slot was made after the other; so,
+in (1), consecutive tokens of the walk never lie in one lane. Part (6)
+counts lanes.
 Under (H), the ready pairs need not form a partial injection.
 
 \begin{example}[Ready pairs that do not form a partial injection]\label{frag:ex-pairs-not-injective}
@@ -2637,14 +2692,13 @@ reduced completion $\hat\pi_\Lambda$, with $o'_\Lambda =
   and $u_{3p+1}$ to $u_0$, and fix each $v_t$; and let $f$ be given by
   Lemma~\ref{frag:lem-prescribed-live-set} with $c := u_0$ and $e := u_3$,
   so that $o = u_1$ and $o'_\Lambda = u_4$. Then $W$ is the graph of a
-  partial injection, $f$ is not functional, and $L \le p$. A computation
-  finds $L = p$ for $2 \le p \le 40$ (Appendix~\ref{app:checks}), reached
-  at $o$ by the word $f^3 (X f^4)^{p-2} X f^{3p-1}$, where $X := (S
-  f)^{p-2} S$.
+  partial injection, $f$ is not functional, and $L = p$, reached at $o$ by
+  the word $f^3 (X f^4)^{p-2} X f^{3p-1}$, where $X := (S f)^{p-2} S$.
 \end{enumerate}
 So the levels of the flows that are not functional are not bounded by a
 constant, even when $W$ is the graph of a partial injection: in (1), $L =
-(\lvert\Lambda\rvert + 8)/6$.
+(\lvert\Lambda\rvert + 8)/6$, and in (2), $L = (\lvert\Lambda\rvert -
+2)/4$, which is larger once $\lvert\Lambda\rvert > 22$.
 \end{example}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 
@@ -2660,8 +2714,9 @@ which fixes $12$, and let $f$ be given by
 Lemma~\ref{frag:lem-prescribed-live-set} with $c := u_0$ and $e := u_1$, so
 that $o = u_2$ and $o'_\Lambda = u_3$. Then $\sigma\hat\pi_\Lambda^5$ has
 cycles of $3$, $4$ and $13$ slots, and $G_\Lambda$ keeps no partition of
-$\Lambda$ other than $\{\Lambda\}$ and the partition into single slots;
-the pairs $(u_3, u_1)$ and $(u_3, u_5)$ are ready, so $W$ is not the graph
+$\Lambda$ other than $\{\Lambda\}$ and the partition into single slots; in
+fact, $G_\Lambda$ is the group of all permutations of $\Lambda$; the pairs
+$(u_3, u_1)$ and $(u_3, u_5)$ are ready, so $W$ is not the graph
 of a partial injection; $f$ is not functional; and $f + S$ satisfies (H),
 as none of the $24$ ready pairs ends at $o$. A computation of $G(f + S)$
 gives $L = 3$ (Appendix~\ref{app:checks}).
@@ -2673,9 +2728,24 @@ under (H) when $W$ is the graph of a partial injection, and $L \le
 \lvert\Lambda\rvert/2 - 1$ when $G_\Lambda$ permutes the blocks of a
 partition other than $\{\Lambda\}$ with $c$ and $e$ in one block, while the
 levels grow with $\lvert\Lambda\rvert$. The flow of
-Example~\ref{frag:ex-outside-cases} lies outside both cases, and whether $L
-\le \lvert\Lambda\rvert/2$ holds for all these flows is open
-(Section~\ref{rel:open}).
+Example~\ref{frag:ex-outside-cases} lies outside both cases, and no
+argument through blocks reaches it, as $G_\Lambda$ is the group of all
+permutations of $\Lambda$. Lineage starts reach it: its ready pairs whose
+first slot is one of $u_0, \dots, u_7$ also end at one of them, so, by
+Proposition~\ref{frag:prop-lineage-starts}(2), the members of each lineage
+start, from $o = u_2$, lie among $u_0, \dots, u_7$, in different lanes,
+and part (6) of that proposition gives $L \le 10$. In
+Example~\ref{frag:ex-pairs-not-injective}, likewise, each ready pair lies
+in one half, so the members of each lineage start, from $o = 2$, lie
+among the slots $0, \dots, 7$, in different lanes; and in
+Example~\ref{frag:ex-levels-grow} they lie in different lanes by part
+(3), as $W$ is there the graph of a partial injection in which no pair
+ends at $o$. A computation finds the lineage starts of these examples, for $k =
+3, 5$ and $p = 2, 3, 4$ in Example~\ref{frag:ex-levels-grow}, and that the
+bound of part (1) is $L$ for each of them (Appendix~\ref{app:checks}).
+Whether, under (H), the members of every lineage start lie in different
+lanes for all the flows that are not functional, which would give $L \le
+\lvert\Lambda\rvert/2$ for all of them, is open (Section~\ref{rel:open}).
 
 For sums of such flows, relays lead from flow to flow. Let $P = f_1 +
 \dots + f_q + S$ be a doubling machine of depth $r$ whose flows $f_i$ are

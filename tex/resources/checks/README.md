@@ -421,9 +421,12 @@ programmes.
   letters and their reverses join to (e, c), the orbit of (e, c) under
   G_Lambda, whether W is the graph of a partial injection, whether the flow
   is functional (tau built slot by slot), the least partition of Lambda
-  that G_Lambda keeps with c and e in one block, and (H) and L from the
-  token graph G(P) of `frag:thm-doubling`. Flows given by a live set alone
-  are placed on the lanes of a depth by the construction of
+  that G_Lambda keeps with c and e in one block, the ready tuples and the
+  lineage starts of `frag:prop-lineage-starts` (by a search back from the
+  tuples whose jump gives a lineage start with one member fewer; a word read
+  off the search moves each lineage start with its jumps), and (H) and L
+  from the token graph G(P) of `frag:thm-doubling`. Flows given by a live
+  set alone are placed on the lanes of a depth by the construction of
   `frag:lem-prescribed-live-set`, and the flow built has the live set,
   o'_Lambda and pi-hat_Lambda of the lemma. On all 288 flows of depth 2 and
   on the 1,440 flows of depth 3 with (c, e, o, new) = (0, 1, 2, 3) or (0, 4,
@@ -433,25 +436,40 @@ programmes.
   partial injection from o has its slots in different lanes (32 and 296);
   under (H), L <= b - 1 for the least partition through the check, whose
   block of o holds o'_Lambda and every slot that ready pairs reach from o;
-  and for functional flows the orbits of tau are blocks of n_tau slots
-  through the check. The flow of `frag:ex-pairs-not-injective`: Lambda,
-  o'_Lambda = 3, the 24 ready pairs, (2, 3) and (2, 7) through the words f
-  and S f S f, |W| = 96, not functional, the halves as blocks exchanged by
-  the swap, and L = 3 from G(P) (526 token sets) and from the 126,958
-  vectors T_w(0). The flows of `frag:ex-levels-grow`, for k = 3, 5, ..., 41
-  and p = 2, ..., 40: the ready pairs and W are the sets B of the proof,
-  graphs of partial injections in which no pair ends at o, with paths of k
-  and p slots from o; the flows are not functional; and the words of the
-  example end with the levels (k + 3)/2 and p at o and never go above them.
-  Exact L from G(P): 3 and 4 for k = 3 and 5, each at two depths, and 2, 3
-  and 4 for p = 2, 3 and 4. The flow of `frag:ex-outside-cases`, at depth 5:
-  sigma pi-hat_Lambda^5 with cycles of lengths 3, 4 and 13, no partition
-  other than {Lambda} through any pair of slots, the 24 ready pairs, (3, 1)
-  and (3, 5) through their words, |W| = 380, not functional, and L = 3
-  (4,024 token sets). Supports `frag:prop-check-blocks`,
-  `frag:prop-ready-injective`, `frag:ex-pairs-not-injective`,
+  for functional flows the orbits of tau are blocks of n_tau slots through
+  the check; and under (H) the ready tuples of two members are the ready
+  pairs, consecutive members of ready tuples form ready pairs, parts (3),
+  (4) and (6) of `frag:prop-lineage-starts` hold, the members of each
+  lineage start of the flows that are not functional lie in different lanes
+  (32 and 296), and the bound of part (1) is L (all 144 and 462 flows). The
+  flow of `frag:ex-pairs-not-injective`: Lambda, o'_Lambda = 3, the 24
+  ready pairs, (2, 3) and (2, 7) through the words f and S f S f, |W| = 96,
+  not functional, the halves as blocks exchanged by the swap, L = 3 from
+  G(P) (526 token sets) and from the 126,958 vectors T_w(0), and one lineage
+  start of each of 1, 2 and 3 members, among the slots 0 to 7, in different
+  lanes, with the bound 3. The flows of `frag:ex-levels-grow`, for k = 3, 5,
+  ..., 41 and p = 2, ..., 40: the ready pairs and W are the sets B of the
+  proof, graphs of partial injections in which no pair ends at o, with paths
+  of k and p slots from o; the flows are not functional; the words of the
+  example end with the levels (k + 3)/2 and p at o and never go above them;
+  and, for family (2), the token sets of its word before the last letters
+  f^(3p-1) are those of the proof of L = p, letter by letter, and these
+  last letters move a walk from o with p - 1 jumps, at their letters 5, 8,
+  ..., 3p - 1, back to o. Exact L from G(P): 3 and 4 for k = 3 and 5, each
+  at two depths, and 2, 3 and 4 for p = 2, 3 and 4, each with one lineage
+  start of each number of members up to L, in different lanes, and the
+  bound L. The flow of `frag:ex-outside-cases`, at depth 5: sigma
+  pi-hat_Lambda^5 with cycles of lengths 3, 4 and 13 and its 52-th power the
+  cycle (10 19 16), pi-hat_Lambda odd with 7 cycles, the conjugates of that
+  cycle under G_Lambda all 2,280 cycles of three of the 20 slots, no
+  partition other than {Lambda} through any pair of slots, the 24 ready
+  pairs, (3, 1) and (3, 5) through their words, |W| = 380, not functional,
+  L = 3 (4,024 token sets), and one lineage start of each of 1, 2 and 3
+  members, among u_0 to u_7, in different lanes, with the bound 3. Supports
+  `frag:prop-check-blocks`, `frag:prop-ready-injective`,
+  `frag:prop-lineage-starts`, `frag:ex-pairs-not-injective`,
   `frag:lem-prescribed-live-set`, `frag:ex-levels-grow` and
-  `frag:ex-outside-cases`. 7.5 s. `645a257e5694a00b`. Its output is that of
+  `frag:ex-outside-cases`. 11.5 s. `1b3116db9fa23304`. Its output is that of
   its first run in this form, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
