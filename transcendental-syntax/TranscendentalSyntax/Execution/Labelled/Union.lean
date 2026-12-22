@@ -21,15 +21,15 @@ separately: the enriched execution of their union is the union of their enriched
   module, and it is then an isomorphism over that module. It is surjective
   (`EnrichedObject.unionClass_surjective`), because each accepted interaction lies in one
   module.
-* **Residuals and supports.** The labelled clause of each class is a variant of the labelled
-  clause of its image (`EnrichedObject.ofModule_union_clauses`), and the supports are equal
-  (`EnrichedObject.ofModule_union_support`).
+* **Residuals and extra obligations.** The labelled clause of each class is a variant of the
+  labelled clause of its image (`EnrichedObject.ofModule_union_clauses`), and the extra
+  obligations are equal (`EnrichedObject.ofModule_union_extraObligations`).
 
 * **Reindexing.** Along a bijection of indices, the classes of the reindexed object and of the
   object are in bijection, with the same resolvents (`EnrichedObject.countsAgree_reindex`).
 
 The conclusion is stated with `EnrichedObject.Isomorphic`: a bijection of the indices carrying
-each labelled clause to a variant, with equal supports.
+each labelled clause to a variant, with equal extra obligations.
 
 Source: the paper's Proposition `prop:union` (Section 5), which the paper proves by hand; its
 appendix of Lean declarations has no item for it. The bijection along a reindexing serves the
@@ -43,7 +43,7 @@ Deviations from the paper's statement:
   occurs in a literal of the union.
 * The paper's equality is read as `EnrichedObject.Isomorphic`, which is finer than the paper's
   `≈` (Definition `def:ctx-equiv`, item 3): the labels are kept rather than renamed, and the
-  supports are equal rather than equal up to inert literals.
+  extra obligations are equal rather than equal up to inert literals.
 -/
 
 namespace TranscendentalSyntax
@@ -166,10 +166,10 @@ namespace EnrichedObject
 variable {ι κ : Type u}
 
 /-- The object over the indices `ι` that reads the clauses of `X` along `f`, with the same
-support. -/
+extra obligations. -/
 def reindex (X : EnrichedObject κ Symbol) (f : ι → κ) : EnrichedObject ι Symbol where
   clauses i := X.clauses (f i)
-  support := X.support
+  extraObligations := X.extraObligations
 
 private theorem labelledAt_reindex (X : EnrichedObject κ Symbol) (f : ι → κ) (δ : Interaction ι)
     (o : Occurrence) : X.labelledAt (δ.reindex f) o = (X.reindex f).labelledAt δ o := by
@@ -217,7 +217,7 @@ theorem obligation_reindex (hfg : ∀ k, f (g k) = k) {a : Literal Symbol} :
 when its reindexing is accepted over the object. -/
 private theorem accepted_reindex_iff (hfg : ∀ k, f (g k) = k) {A : Symbol → Prop}
     {δ : Interaction ι} : (X.reindex f).Accepted A δ ↔ X.Accepted A (δ.reindex f) := by
-  have hlink : ∀ a, (X.reindex f).Linkable A a ↔ X.Linkable A a := fun a =>
+  have hlink : ∀ a, (X.reindex f).Required A a ↔ X.Required A a := fun a =>
     and_congr_right fun _ => exists_congr fun _ => and_congr_left fun _ => obligation_reindex hfg
   have hadm := Interaction.admissible_reindex_iff (P := (X.reindex f).values) (Q := X.values)
     (e := f) (fun _ => rfl) A δ
@@ -574,11 +574,11 @@ theorem ofModule_union_clauses [DecidableEq Symbol]
       rw [unionClass_inr]
       exact h1.trans h2
 
-theorem ofModule_union_support [DecidableEq Symbol]
+theorem ofModule_union_extraObligations [DecidableEq Symbol]
     (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
     (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) (a : Literal Symbol) :
-    ((ofModule Ψ₁ P₁).union (ofModule Ψ₂ P₂)).support a ↔
-      (ofModule (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s)).support a := by
+    ((ofModule Ψ₁ P₁).union (ofModule Ψ₂ P₂)).extraObligations a ↔
+      (ofModule (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s)).extraObligations a := by
   show (¬ P₁ a.symbol ∧ ∃ i, Item.literal a ∈ Ψ₁ i) ∨ (¬ P₂ a.symbol ∧ ∃ j, Item.literal a ∈ Ψ₂ j) ↔
     ¬ (P₁ a.symbol ∨ P₂ a.symbol) ∧ ∃ s, Item.literal a ∈ Sum.elim Ψ₁ Ψ₂ s
   constructor
@@ -595,15 +595,15 @@ and `Ψ₂` be modules with private symbols `P₁` and `P₂`, such that no lite
 symbol in `P₂` and no literal of `Ψ₂` has a symbol in `P₁`. Then the enriched execution of the
 union on `P₁ ∪ P₂` is the union of the enriched executions: a bijection of classes
 (`unionClass`) carries each labelled clause of the union of the two to a variant of the
-labelled clause of the union's class, and the supports are equal. The public links, inside
-each module and between the two, are not executed. -/
+labelled clause of the union's class, and the extra obligations are equal. The public links,
+inside each module and between the two, are not executed. -/
 theorem ofModule_union [DecidableEq Symbol]
     (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
     (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) :
     Isomorphic ((ofModule Ψ₁ P₁).union (ofModule Ψ₂ P₂))
       (ofModule (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s)) :=
   ⟨unionClass h₁ h₂, unionClass_injective h₁ h₂, unionClass_surjective h₁ h₂,
-    ofModule_union_clauses h₁ h₂, ofModule_union_support h₁ h₂⟩
+    ofModule_union_clauses h₁ h₂, ofModule_union_extraObligations h₁ h₂⟩
 
 end EnrichedObject
 

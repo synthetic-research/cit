@@ -15,10 +15,11 @@ Tools to compute the executions of the small programmes of `Examples/`.
   `pair_solvable`, `pair_complete`). A pair is isomorphic to the same pair taken in the other order
   (`pair_isomorphic_swap`); otherwise these interactions are isomorphic only when their instances
   are (`single_isomorphic_single`, `not_pair_isomorphic_single`, `pair_isomorphic_pair`).
-* **Classification** (`Admissible.single_or_pair`). When every clause occurring in an admissible
-  interaction can be linked at one position at most, the interaction is one instance with no link,
-  or it is isomorphic to a pair linked at those positions. This is
-  `Admissible.shape_of_degree_le_one` of `Execution/Degree.lean`, with the positions.
+* **Classification** (`Admissible.single_or_pair`). When the required literals of every clause
+  occurring in an admissible interaction are at one position (`Interaction.RequiredAt`), the
+  interaction is one instance with no link, or it is isomorphic to a pair linked at those
+  positions. This is `Admissible.shape_of_degree_le_one` of `Execution/Degree.lean`, with the
+  positions.
 * **Clauses without variables.** When no substitution changes the clauses of a programme, the
   resolvent of an interaction is its unlinked items, with no unifier to compute
   (`resolvent_eq_of_ground`).
@@ -329,13 +330,14 @@ section Classification
 
 variable {P : ι → Clause Symbol} {A : Symbol → Prop} {δ : Interaction ι} (p : ι → Nat)
 
-/-- Every clause occurring in the interaction can be linked at position `p i` at most: each of its
-selected literals with a complementary literal in the programme is at `p i`. -/
-def LinkableAt (P : ι → Clause Symbol) (A : Symbol → Prop) (δ : Interaction ι) : Prop :=
+/-- The required literals of every clause occurring in the interaction are at position `p i`:
+each of its selected literals with a complementary literal in the programme, which structural
+maximality requires (`Completion.Requires`), is at `p i`. -/
+def RequiredAt (P : ι → Clause Symbol) (A : Symbol → Prop) (δ : Interaction ι) : Prop :=
   ∀ i ∈ δ.instances, ∀ k a, (P i)[k]? = some (.literal a) → A a.symbol → HasPartner P a →
     k = p i
 
-theorem Admissible.pos_eq_of_mem_endpoints (h : δ.Admissible P A) (hp : LinkableAt p P A δ)
+theorem Admissible.pos_eq_of_mem_endpoints (h : δ.Admissible P A) (hp : RequiredAt p P A δ)
     {o : Occurrence} (ho : o ∈ δ.endpoints) {i : ι} (hi : δ.instances[o.inst]? = some i) :
     o.pos = p i := by
   obtain ⟨a, ha, hA, hpart⟩ := h.hasPartner_of_mem_endpoints ho
@@ -344,21 +346,21 @@ theorem Admissible.pos_eq_of_mem_endpoints (h : δ.Admissible P A) (hp : Linkabl
   subst hj
   exact hp i (List.mem_of_getElem? hi) o.pos a hk hA hpart
 
-theorem Admissible.degree_le_one_of_linkableAt (h : δ.Admissible P A) (hp : LinkableAt p P A δ)
+theorem Admissible.degree_le_one_of_requiredAt (h : δ.Admissible P A) (hp : RequiredAt p P A δ)
     {n : Nat} (hn : n < δ.instances.length) : δ.degree n ≤ 1 := by
   have hi : δ.instances[n]? = some δ.instances[n] := List.getElem?_eq_getElem hn
   refine degree_le_length (ks := [p δ.instances[n]]) h.disjoint fun o ho hon => ?_
   rw [List.mem_singleton]
   exact h.pos_eq_of_mem_endpoints p hp ho (hon ▸ hi)
 
-/-- **Classification.** When every clause occurring in an admissible interaction can be linked at
-one position at most, the interaction is one instance with no link, or it is isomorphic to two
-instances linked at those positions, whose literals there are complementary. -/
-theorem Admissible.single_or_pair (h : δ.Admissible P A) (hp : LinkableAt p P A δ) :
+/-- **Classification.** When the required literals of every clause occurring in an admissible
+interaction are at one position, the interaction is one instance with no link, or it is
+isomorphic to two instances linked at those positions, whose literals there are complementary. -/
+theorem Admissible.single_or_pair (h : δ.Admissible P A) (hp : RequiredAt p P A δ) :
     (∃ i, δ = single i) ∨
       ∃ i j a b, δ.Isomorphic (pair i j (p i) (p j)) ∧ (P i)[p i]? = some (.literal a) ∧
         (P j)[p j]? = some (.literal b) ∧ A a.symbol ∧ a.Complementary b := by
-  have hdeg := fun n hn => h.degree_le_one_of_linkableAt p hp (n := n) hn
+  have hdeg := fun n hn => h.degree_le_one_of_requiredAt p hp (n := n) hn
   rcases h.shape_of_degree_le_one hdeg with ⟨hlen, hlinks⟩ | ⟨hlen, l, hlinks, hends⟩
   · left
     obtain ⟨insts, links⟩ := δ
@@ -773,11 +775,11 @@ theorem no_partner {ι : Type u} {P : ι → Clause Sym} (ls : List (Literal Sym
   have hb : b ∈ ls := hls j b (List.mem_filterMap.2 ⟨_, List.mem_of_getElem? hk', rfl⟩)
   exact h a ha b hb ⟨hab.1, hab.2.1⟩
 
-/-- When no literal has a partner, every clause can be linked anywhere: there is nothing to link. -/
-theorem linkableAt_of_no_partner {ι : Type u} {P : ι → Clause Sym} {A : Sym → Prop}
+/-- When no literal has a partner, no literal is required: `RequiredAt` holds at any positions. -/
+theorem requiredAt_of_no_partner {ι : Type u} {P : ι → Clause Sym} {A : Sym → Prop}
     {δ : Interaction ι} (p : ι → Nat)
     (h : ∀ i (k : Nat) (a : Literal Sym), (P i)[k]? = some (Item.literal a) → ¬ HasPartner P a) :
-    Interaction.LinkableAt p P A δ :=
+    Interaction.RequiredAt p P A δ :=
   fun i _ k a hk _ hpart => absurd hpart (h i k a hk)
 
 /-- **Programmes without partners.** When no literal has a partner, the classes are the clauses
@@ -789,7 +791,7 @@ def lonelyListing {ι : Type u} {P : ι → Clause Sym} {A : Sym → Prop}
   accepted _ := Interaction.single_accepted fun _ _ hk hreq => h _ _ _ hk hreq.2
   distinct _ _ e := Interaction.single_isomorphic_single e
   exhaustive δ hδ := by
-    rcases hδ.admissible.single_or_pair (fun _ => 0) (linkableAt_of_no_partner _ h) with
+    rcases hδ.admissible.single_or_pair (fun _ => 0) (requiredAt_of_no_partner _ h) with
       ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
     · exact ⟨i, ⟨Interaction.Iso.refl _⟩⟩
     · exact absurd ⟨j, _, b, hb, hab⟩ (h _ _ _ ha)

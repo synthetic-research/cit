@@ -211,7 +211,7 @@ theorem noPartner_d : ¬ HasPartner P (lit .pos .d) :=
   not_hasPartner [lit .pos .c, lit .pos .d, lit .neg .c] (fun i => by cases i <;> decide)
     (by decide)
 
-theorem linkableAt (δ : Interaction Idx) : Interaction.LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt (δ : Interaction Idx) : Interaction.RequiredAt (fun _ => 0) P all δ := by
   intro i _ k a hk _ hpart
   cases i with
   | f =>
@@ -245,7 +245,7 @@ theorem accepted : (Interaction.pair Idx.f Idx.a 0 0).Accepted P all .maximal :=
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     δ.Isomorphic (Interaction.pair Idx.f Idx.a 0 0) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (Interaction.single_not_accepted (k := 0) rfl
@@ -298,11 +298,11 @@ theorem noPartner_c : ¬ HasPartner Q (lit .neg .c) :=
   not_hasPartner [lit .neg .c, lit .neg .d, lit .pos .d]
     (fun | .inl () => by decide | .inr () => by decide) (by decide)
 
-/-- Where each clause can be linked: at `−d` of `[−c, −d]` and at `+d` of `[+d]`. -/
+/-- Where the required literal of each clause is: `−d` of `[−c, −d]` and `+d` of `[+d]`. -/
 def p : Unit ⊕ Unit → Nat :=
   Sum.elim (fun _ => 1) (fun _ => 0)
 
-theorem linkableAt (δ : Interaction (Unit ⊕ Unit)) : Interaction.LinkableAt p Q all δ := by
+theorem requiredAt (δ : Interaction (Unit ⊕ Unit)) : Interaction.RequiredAt p Q all δ := by
   intro i _ k a hk _ hpart
   rcases i with ⟨⟨⟩⟩ | ⟨⟨⟩⟩ <;> rcases k with _ | _ | k
   · simp [Q, minusCD, neg] at hk
@@ -337,7 +337,7 @@ theorem accepted : cls.Accepted Q all .maximal :=
 
 theorem exhaustive (δ : Interaction (Unit ⊕ Unit)) (h : δ.Accepted Q all .maximal) :
     δ.Isomorphic cls := by
-  rcases h.admissible.single_or_pair p (linkableAt δ) with
+  rcases h.admissible.single_or_pair p (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · rcases i with ⟨⟨⟩⟩ | ⟨⟨⟩⟩
     · exact absurd h (Interaction.single_not_accepted (k := 1) rfl
