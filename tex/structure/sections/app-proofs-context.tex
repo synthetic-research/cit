@@ -2831,13 +2831,15 @@ Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in
 Theorem~\ref{context:thm-split-lists}, with $K$ as above, $K_1$ and $K_2$
 without common symbol, every object of $Z_0$ over a variant of $K_1$ or of
 $K_2$, $Q_X = Q_Y$, and the symbols of $K$ outside $H$. Let $k \ge 1$ and
-$y \in \Gamma_k$, for the list $K_1$, and let the symbols of
-$W^\circ(y) + \Lambda$ lie outside $H$ and occur neither in $X$ nor in
-$Y$. Then the number of classes of $(X + W^\circ(y) + \Lambda)_{\Sym}$
-over its target, in each degree, is the reading of $W^\circ(y)$ for
-$\mathrm{res}_1 A$ in that degree. So $X$ and $Y$ have the same counts,
-refined by degree, over these targets, for all $k$ and $y$, exactly when
-$\mathrm{res}_1 A$ and $\mathrm{res}_1 B$ are related by a support twist;
+$y \in \Gamma_k$, for the list $K_1$, and let the symbols $\sy a_m$,
+$\sy c_m$ and $\sy m_C$ of $W^\circ(y) + \Lambda$ lie outside $H$ and occur
+neither in $X$ nor in $Y$. Then the number of classes of
+$(X + W^\circ(y) + \Lambda)_{\Sym}$ over its target, in each degree, is the
+reading of $W^\circ(y)$ for $\mathrm{res}_1 A$ in that degree when the link
+set $L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$
+have the same counts, refined by degree, over these targets, for all $k$
+and $y$, exactly when $\mathrm{res}_1 A$ and $\mathrm{res}_1 B$ are related
+by a support twist;
 and likewise with the parts exchanged.
 \end{theorem}
 % status: by hand, proof in the paper
@@ -2865,15 +2867,35 @@ the slots through $G_1 \times 1$. Conversely, an automorphism of the part
 of $b$ without the leaves and the positions on $K_2$ extends, uniquely, by
 moving the leaves with their slots. So removing the leaves and the
 positions on $K_2$ maps the shapes over $T'$, their isomorphisms and their
-automorphisms bijectively onto the pre-interactions over the target of
-$W^\circ(y)$ of $k$ slots carrying $K_1$ and the instances of the clauses
-of $W^\circ(y)$, with the holonomies read in $G_1 \times 1$. By
+automorphisms bijectively onto the connected pre-interactions over the
+target of $W^\circ(y)$ of $k$ slots carrying $K_1$ and the instances of
+the clauses of $W^\circ(y)$, with the holonomies read in $G_1 \times 1$. By
 Lemma~\ref{context:lem-shapes}, and as the character of
 $\mathrm{res}_1 A$ is $\chi_A(\langle \cdot, 1 \rangle; z)$, the number of
 classes over $T'$, in each degree, is the number of the classes of the
 interactions over $\mathrm{res}_1 A + W^\circ(y)$ whose residuals are
-variants of the target of $W^\circ(y)$, which is the reading of
-$W^\circ(y)$. By Theorem~\ref{context:thm-support-twists}, for
+variants of the target of $W^\circ(y)$, which, when $L_0$ is connected, is
+the reading of $W^\circ(y)$, as every pre-interaction over the target is
+then connected (Lemma~\ref{context:lem-cover-contexts}(1)).
+
+For the second sentence, note first that, in the target, the $m$ instances
+of $M^\circ_m$ form a ring through the shared variables $w$ and $w'$, so
+they lie in one component, and that $M_1$ has one instance. In $L_0$, the
+instance $j$ of $M^\circ_m$ is linked to $y^j t$ for every $t \in T_m$, so
+it meets every orbit of length $m$. So each component of $L_0$ contains
+every orbit, and every instance, of each orbit length that it meets, and
+its set of copies is closed under the permutations of the copies by $y$.
+Restricting $y$ to those copies gives an element $y_a \in \Gamma_{k_a}$;
+the clauses of $W^\circ(y_a)$ are the same $M^\circ_m$, and the link set
+$L_0$ of $W^\circ(y_a)$ is this component, which is connected. The
+components share no variable and are told apart by their symbols
+$\sy c_m$. Hence the classes of the pre-interactions over the target of
+$W^\circ(y)$ are the tuples of the classes of the connected ones over the
+targets of the $W^\circ(y_a)$, and the reading of $W^\circ(y)$ is the
+product of the readings of the $W^\circ(y_a)$, refined by degree. So equal
+counts for all $k$ and $y$ give equal readings for all $k$ and $y$;
+conversely, equal readings give equal counts. By
+Theorem~\ref{context:thm-support-twists}, for
 $\mathrm{res}_1 A$ and $\mathrm{res}_1 B$ read as programmes over $K_1$
 with no obligation, and by its proof from (2) to (4), these readings agree
 for all $k$ and $y$ exactly when $\mathrm{res}_1 A$ and $\mathrm{res}_1 B$
@@ -2913,14 +2935,14 @@ $K_2$ without common symbol.
 \item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$ and the
   symbols of $K$ outside $H$, let $G_2$ be trivial, as when $K_2$ is a
   single literal $\sy k^+(w)$, and let the classes of $A$ and $B$ have one
-  degree. The following are equivalent:
+  common degree. The following are equivalent:
   \begin{enumerate}
   \item[(i)] $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts for
     every programme $W$ free of $H$ whose objects have trivial groups;
   \item[(ii)] they have the same counts over the targets of the plain
     contexts $W^\circ(y) + \Lambda$, for every $k \ge 1$ and
-    $y \in \Gamma_k$ for the list $K_1$, whose symbols lie outside $H$ and
-    occur neither in $X$ nor in $Y$;
+    $y \in \Gamma_k$ for the list $K_1$, whose symbols $\sy a_m$, $\sy c_m$
+    and $\sy m_C$ lie outside $H$ and occur neither in $X$ nor in $Y$;
   \item[(iii)] $A$ and $B$ are related by a support twist.
   \end{enumerate}
 \end{enumerate}
@@ -2997,13 +3019,14 @@ support twist of $A$ and $B$ is one of $\mathrm{res}_1 A$ and
 $\mathrm{res}_1 B$, whose characters are those of $A$ and $B$ read on
 $G_1$, and conversely: the components of $K_2$ have trivial groups, on
 which every $\tau^\kappa_l$ is the identity. (iii) implies (i) by (1), and
-(i) implies (ii). Suppose (ii). By Theorem~\ref{context:thm-leaf-contexts},
-whose hypotheses on $Z_0$ are those of (1), the counts over the targets of
-$W^\circ(y) + \Lambda$ are the readings of $W^\circ(y)$ for
-$\mathrm{res}_1 A$ and $\mathrm{res}_1 B$ at their one degree, and their
-equality for all $k$ and $y$ gives a support twist of $\mathrm{res}_1 A$
-and $\mathrm{res}_1 B$, hence of $A$ and $B$. When $K_2 = [\sy k^+(w)]$,
-$\Lambda$ is the clause $[\sy k^-(w'), \sy m(w')]$.
+(i) implies (ii). Suppose (ii). As the classes of $A$ and $B$ have one
+common degree, the classes over the target of $W^\circ(y) + \Lambda$, for
+given $k$ and $y$, all have one degree, the same for $X$ and $Y$; so (ii)
+gives the same counts, refined by degree, over these targets, and the
+second sentence of Theorem~\ref{context:thm-leaf-contexts}, whose
+hypotheses on $Z_0$ are those of (1), gives a support twist of
+$\mathrm{res}_1 A$ and $\mathrm{res}_1 B$, hence of $A$ and $B$. When
+$K_2 = [\sy k^+(w)]$, $\Lambda$ is the clause $[\sy k^-(w'), \sy m(w')]$.
 \end{proof}
 
 \begin{example}[Between the two averages]\label{context:ex-split-between}
