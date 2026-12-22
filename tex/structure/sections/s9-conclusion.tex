@@ -7,7 +7,7 @@ answers in two layers. In the structural layer
 marked stage in every contraction system that satisfies the four
 contraction axioms, and staging is exact under the two conditions of the
 staging theorem; for stellar resolution this means that labels,
-obligations and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
+requirements and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
 observation needs less, and for weights and counts the paper says what a
 context sees, within stated scopes. Section~\ref{sec:plain} measures what
 is lost when execution keeps plain lists only. Two questions on full
@@ -40,10 +40,10 @@ equivalence of groupoids over $\Rc$,
 that keeps weights and degrees (Theorem~\ref{thm:staging}). So the
 residuals, the counts and the weights all compose. Privacy, for which it
 suffices that the context be free of $A$, is a condition on the composition
-(Proposition~\ref{prop:privacy}); the labels with their obligations, and
-the groups, are information that the residual programme keeps. Indexed by
+(Proposition~\ref{prop:privacy}); the labels with the requirement, and the
+groups, are information that the residual programme keeps. Indexed by
 multiplicities, which record how often each symbol has been executed,
-executions relative to one fixed set of obligations compose by addition,
+executions relative to one fixed requirement compose by addition,
 with no further condition (Theorem~\ref{thm:multiplicities}). Execution is a polynomial functor, and
 staging is substitution of polynomials (Theorems~\ref{thm:representation}
 and~\ref{thm:substitution}).
@@ -95,8 +95,9 @@ Under completeness, plain staging keeps the sets of plain residuals, by
 symbols always and by parts under \cond{private}
 (Theorem~\ref{thm:closure}), and executing a plain module on its private
 symbols composes on sets, and on counts and weights under \cond{rigid}
-(Theorem~\ref{thm:plain-private}). So labels and obligations matter under
-structural maximality. There, stubs encode the obligations, and the labelled
+(Theorem~\ref{thm:plain-private}). So labels and the requirement matter
+under structural maximality. There, stubs encode ground requirements, and
+the labelled
 residuals with stubs represent a plain module on sets beside every context
 that does not use the stub symbol (Theorems~\ref{thm:stubs}
 and~\ref{thm:B2}); no representation scheme that is compositional on sets
@@ -130,7 +131,7 @@ proves.
 % ---------------------------------------------------------------------------
 
 Is the residual programme the least that suffices, and can the contexts see
-all of it? The staging theorem is adequacy: labels, obligations and groups
+all of it? The staging theorem is adequacy: labels, requirements and groups
 suffice. \emph{Minimality} asks whether, for each observation, the
 representation of Section~\ref{sec:context} is the least that suffices.
 The lower bounds of Section~\ref{sec:plain} concern plain representations
@@ -163,9 +164,9 @@ and the same sums of their permutation characters, which count the left
 cosets in $\mathfrak{S}_4$ that a permutation fixes: $6 + 6 + 24 = 3 \cdot
 12$ at the identity, $6 + 6 + 0 = 3 \cdot 4$ at the products of two
 disjoint transpositions, and $0$ elsewhere. Let $X$ and $Y$ be modules
-with private symbols $H$ whose residual programmes have the same
-obligations once the expressions inert for $H$ are removed, and differ
-only over $K$: there the first has three classes, whose groups act on the
+with private symbols $H$ whose residual programmes have requirements that
+agree off $H$ and at their labels, and differ only over $K$: there the
+first has three classes, whose groups act on the
 positions of $K$ as $V_4$, $V_4$ and $1$, and the second three, whose
 groups act as $C_2$, $C_2$ and $C_2$, all six of one degree. Then $X
 \simeq^H_\mu Y$, by Theorem~\ref{thm:weights} and contextual staging
@@ -213,11 +214,11 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree.
 \end{corollary}
 % status: by hand, proof in the paper
 
-The corollary holds whatever the obligations, for ground programmes and
+The corollary holds whatever the requirements, for ground programmes and
 others. For ground programmes with finitely many clauses that are
 one-partner on $H$, Theorem~\ref{thm:one-partner} had already excluded
-such residual programmes when their obligations agree once the expressions
-inert for $H$ are removed, given enough symbols outside $H$: such
+such residual programmes when their requirements agree off $H$ and at
+their labels, given enough symbols outside $H$: such
 programmes satisfy $X \simeq^H_\mu Y$, as in the example above, and the
 theorem would make $X^\gamma_H$ and $Y^\gamma_H$ equivalent. When the parts
 over the empty list differ, Theorem~\ref{conclusion:p-subgroups} constrains
@@ -252,8 +253,8 @@ degree.
 
 \begin{question}\label{q:closed}
 Are there plain programmes $X$ and $Y$ and a set of symbols $H$ such that
-$X_H$ and $Y_H$ have the same obligations once the expressions inert for
-$H$ are removed, and equivalent parts over the labelled lists other than
+$X_H$ and $Y_H$ have requirements that agree off $H$ and at their labels,
+and equivalent parts over the labelled lists other than
 $\emptyconf$, while their parts over $\emptyconf$ have the same weights and
 are not equivalent as groupoids over $\Rc$ with weights and degrees?
 \end{question}
@@ -273,9 +274,10 @@ clauses.
 
 \begin{proof}
 Every class of $X_H$ and of $Y_H$ is closed, so their parts over the lists
-other than $\emptyconf$ are empty. As they have no label, every literal on
-$H$ among their obligations is inert for $H$; the others are the literals
-$f^s(x)$ with $f \notin H$, which completeness adds on both sides. Their
+other than $\emptyconf$ are empty. As they have no label, their
+requirements agree at their labels; and they agree off $H$, where they are
+empty under structural maximality, as every literal of $X$ and of $Y$ is
+on $H$, and hold every literal under completeness. Their
 parts over $\emptyconf$ have the same weights and are not equivalent
 (Example~\ref{one-partner:rings}).
 \end{proof}
@@ -454,7 +456,7 @@ through it when, besides, the list is labelled by itself, its values are
 literals on public symbols, no two of them complementary, the parts have
 no common symbol, the other objects of the closures with symbols of both
 parts are finitely many and lie over variants of the list, and infinitely
-many public symbols are unused
+many public symbols are fresh for both programmes
 (Theorem~\ref{context:thm-split-lists}). With infinitely many objects
 over both parts, the relation that contexts with trivial groups decide is
 coarser there too, again at a support twist: two programmes related by
@@ -619,21 +621,27 @@ structural maximality is open.
 \paragraph{Weights.}
 Under structural maximality the weights are known exactly when the
 residual programmes have finite weights and finitely many classes in each
-degree, given infinitely many unused symbols
+degree, given infinitely many fresh symbols
 (Theorem~\ref{context:thm-sm-weights}). Beyond these the exact invariant
 is open, and it is not made of the sums of the coefficients of the weight
 series over classes of configurations
-(Proposition~\ref{context:prop-sm-limits}); whether fewer unused symbols
+(Proposition~\ref{context:prop-sm-limits}); whether fewer fresh symbols
 suffice is open too. Under completeness the transform of the weight
 series is exact when the values are literals
 (Theorem~\ref{thm:full-weights}); for values that are plain terms the
 exact invariant is open.
 
-\paragraph{Obligations.}
-On a set of symbols $A$, two sets of obligations act alike in every
-context exactly when they require the same literals on $A$
-(Proposition~\ref{prop:obligations-equivalent}).
-Appendix~\ref{app:obligations} describes the classes of this equivalence by
+\paragraph{Presentations.}
+A requirement has a presentation exactly when it is ground
+(Theorem~\ref{thm:ground-instances}(4)), and stubs encode exactly these
+requirements (Theorem~\ref{thm:stubs}); beyond them a plain programme can
+fail to act as a requirement does: for the renamings of one literal, no
+plain programme does so beside every context (the paragraph after
+Proposition~\ref{prop:gadget}). On a set of symbols $A$, two presentations
+act alike in every context exactly when they present requirements with the
+same literals on $A$
+(Proposition~\ref{prop:presentations-equivalent}).
+Appendix~\ref{app:presentations} describes the classes of this equivalence by
 their bases, decides it over a finite set of symbols, and computes the
 basis of a finite set whose arguments are linear. Deciding the equivalence
 is $\mathrm{coNP}$-complete, already over one constant
@@ -649,10 +657,10 @@ at most $1$, or with linear terms, have finite bases
 exceptions, or with disequations, describe no infinite basis
 (Remark~\ref{rem:finite-descriptions}). What remains open is a finite
 description of the basis in general, whether its finiteness is decidable,
-and a criterion for it read off the obligations.
+and a criterion for it read off the presentation.
 
 \paragraph{Public links.}
-A live public link can be executed on sets with labels and support
+A live public link can be executed on sets with labels and requirement
 exactly when it is transparent: every private class that a context can
 enter at a literal of $\Lambda$ leaves the plain residual $[c^-(x),
 c^+(x)]$, with one variable $x$; and a link that is live under
@@ -679,8 +687,8 @@ groups act freely on positions
 (Corollary~\ref{plain:cor-semiregular-contexts}); contexts with other
 groups can do better (Theorem~\ref{context:thm-groups-see-more}), and
 Question~\ref{q:groups-plain} asks by how much. Narrow plain contexts,
-whose literals have the symbols of public literals among the obligations
-of the modules, are as strong in the scopes of
+whose literals have the symbols of public literals of the requirements of
+the modules, are as strong in the scopes of
 Proposition~\ref{context:prop-narrow}; whether they are as strong in
 general is open. So is a bound on the number of distinct links that a plain
 representation needs, beyond the bound class by class of
