@@ -1279,8 +1279,9 @@ $\rho\sigma$ by $\gamma$ gives the formula, a finite sum by (A3).
 \end{proof}
 
 \begin{lemma}[Pinning]\label{lem:contraction-pinning}
-Let a contraction by unifiers modulo $E$ satisfy \textup{(C4)},
-\textup{(H1)} and \textup{(H2)}. Take a ranked list, a pair $P$ of it
+Let the set $\Sym$ of symbols be infinite, and let a contraction by
+unifiers modulo $E$ satisfy \textup{(C4)}, \textup{(H1)} and
+\textup{(H2)}. Take a ranked list, a pair $P$ of it
 whose literals have ground arguments $g$ and $g'$, and the list $L$ of its
 other positions. Then the configuration of the list contracts along $P$
 to $[L]$ if $g =_E g'$, and to $\zs$ otherwise.
@@ -1308,8 +1309,9 @@ $\sy f^+(z)$; and let $\delta$ delete the position of $\sy f^+$ from each
 configuration, linearly.
 \begin{enumerate}
 \item $\ctr{C}{N} = \delta(\ctr{C_z}{N})$.
-\item If the argument of $\sy f^+$ is ground in every configuration of
-  $\ctr{C_z}{N}$, then, for every ground term $\kappa$,
+\item If the set $\Sym$ of symbols is infinite, and the argument of
+  $\sy f^+$ is ground in every configuration of $\ctr{C_z}{N}$, then, for
+  every ground term $\kappa$,
   $\ctr{C\{z \mapsto \kappa\}}{N}$ is the image under $\delta$ of the part
   of $\ctr{C_z}{N}$ made of the configurations in which that argument is
   $\kappa$, modulo $E$.
@@ -1680,10 +1682,13 @@ the pair with the arguments $\sy f(x, y)$ and $\sy a$ has two.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:contraction-collapsing} (Idempotency and units)]
-(1) In the proof of Theorem~\ref{thm:contraction-indicator}(3), (A1) and
-(A4) serve only through Lemma~\ref{lem:contraction-cones}, whose
-conclusion is count-faithfulness, and (A2) and (A3) through
-Lemma~\ref{lem:contraction-compose} and parts (1) and (2).
+(1) In the proof of Theorem~\ref{thm:contraction-indicator}(3), (A4)
+serves only through Lemma~\ref{lem:contraction-cones}, whose conclusion
+is count-faithfulness, and (A1) through that lemma and through the
+infinitely many symbols that it gives, which~(1) assumes, for the
+half-pins, for Lemma~\ref{lem:contraction-pinning} and for parts (1)
+and (2); (A2) and (A3) serve through Lemma~\ref{lem:contraction-compose}
+and parts (1) and (2).
 
 (2) For idempotency and for commutativity with a unit, the proof of
 Proposition~\ref{prop:contraction-idempotent} gives (A1)--(A3),
@@ -1817,9 +1822,10 @@ on $\{x\}$ is ground, its count is the indicator function of one point,
 and a finite combination of them counts finitely many points, while
 $x \cdot \sy c \eqd \sy c \cdot x$ has infinitely many ground unifiers. So
 property~(F) fails, and by Theorem~\ref{thm:contraction-indicator}(2),
-whose (A2) holds here, no contraction by unifiers satisfies (C3), (C4),
-(H1) and (H2). Directly: on $D_m$, contracting the pair on $\sy b$ first
-gives $[\sy a^+(\sy c^{m+1}), \sy a^-(\sy c^{m+1})]$, by (H1), and then
+as (A2) holds here and the constants are infinitely many, no contraction
+by unifiers satisfies (C3), (C4), (H1) and (H2). Directly: on $D_m$,
+contracting the pair on $\sy b$ first gives
+$[\sy a^+(\sy c^{m+1}), \sy a^-(\sy c^{m+1})]$, by (H1), and then
 $\emptyconf$, by Lemma~\ref{lem:contraction-pinning}; contracting the pair
 on $\sy a$ first gives, by (C3), $\sum_n r_n [\sy b^+(\sy c^n),
 \sy b^-(\sy c^m)]$, where $r_n$ is the coefficient of
@@ -1967,9 +1973,9 @@ $\lambda = 1$, it does not exist, and nor does the given rule.
 
 \begin{proof}[Proof of Theorem~\ref{thm:contraction-associative-list} (Associativity, with weights that read the list)]
 The proof of Lemma~\ref{lem:contraction-pinning} uses (C4), (H1) and
-(H2) alone, so the lemma applies, as a unifier of the equation of a pair
-on the variables of the pair, extended by the identity, is one on the
-variables of the list. Write $\theta_n := \{x \mapsto \sy c^n\}$ and
+(H2) alone, and the constants are infinitely many, so the lemma applies,
+as a unifier of the equation of a pair on the variables of the pair,
+extended by the identity, is one on the variables of the list. Write $\theta_n := \{x \mapsto \sy c^n\}$ and
 $\rho_k := \{y \mapsto \sy c^k\}$, the unifiers of the pairs on $\sy a$
 and on $\sy b$ on their variables, by
 Proposition~\ref{prop:contraction-associative}(1); write
@@ -2123,7 +2129,7 @@ the restriction of $A_\theta$ to the $n$ with $n_j = 0$ for $j \in J$, a
 map from some $\{0, 1\}^{m'}$, takes every value in $H'$ once and no other
 value. Then $H'$ has $2^{m'}$ elements, while it has ten: a contradiction.
 The rest follows from Theorem~\ref{thm:contraction-indicator}(2), as the
-four theories satisfy (A2).
+four theories satisfy (A2) and the constants are infinitely many.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:contraction-acu} (A unit, up to mutual instance)]
@@ -2305,10 +2311,10 @@ seven ways out of sixteen.
 (1) Let $D$ be a term graph whose roots are $+_k$-nodes with variable
 nodes and constant nodes as children, possibly shared between positions,
 and $U(D)$ the list that it spells out, with one node for each occurrence
-of a constant; a list without sum variables is $U(D)$ for its own term
-graph. An oriented congruence that solves a pair identifies its two roots,
-which are then $+_k$-nodes with the same $k$, by (O1), with a witness
-$\omega \in S_k$, and it contains the relation $Y_\omega$ generated by the
+of a constant; a list is $U(D)$ for its own term graph, with its sum
+variables as variable nodes. An oriented congruence that solves a pair
+identifies its two roots, which are then $+_k$-nodes with the same $k$,
+by (O1), with a witness $\omega \in S_k$, and it contains the relation $Y_\omega$ generated by the
 roots and the children $i$ and $\omega(i)$ of the two roots; $Y_\omega$,
 with $\omega$ and identity witnesses between constant nodes, is an
 oriented congruence exactly when no class holds two different constants,
@@ -2322,7 +2328,10 @@ on $U(D)$ sum over the same families $\omega$, with the weights $1$.
 Fix $\omega$, and let $G_D$ be the graph on the leaves of $D$, its
 variable and constant nodes, with an edge between the children $i$ and
 $\omega(i)$ of the two roots of each pair; the classes of $Y_\omega$ on
-the leaves are its connected components. The graph $G_{U(D)}$ is $G_D$
+the leaves are its connected components. The pairs of a matching that
+single contraction takes contain no sum variable, so a sum variable has
+no edge: it is a class of its own, without a constant, and both residuals
+keep it as it is. The graph $G_{U(D)}$ is $G_D$
 with each constant node split into its occurrences, so each class of
 $U(D)$ lies in a class of $D$. If a class of $D$ holds two different
 constants, a path in $G_D$ between them has two consecutive constant
@@ -2337,8 +2346,9 @@ residual of $D$, read as a list, is the residual of $U(D)$:
 U(\ctr{D}{N}) = \ctr{U(D)}{N},
 \end{leftdisplay}
 where on the right single contraction is meant, and the residual of $D$
-again has roots whose children are leaves. For a list $C$ without sum
-variables and disjoint matchings $N_1$ and $N_2$, applying this twice and
+again has roots whose children are leaves. For disjoint matchings $N_1$
+and $N_2$ of a list $C$ whose pairs contain no sum variable, applying
+this twice and
 then (C4) of Proposition~\ref{prop:contraction-witnessed} gives
 $\ctr{\ctr{C}{N_1}}{N_2} = U(\ctr{\ctr{C}{N_1}}{N_2}) =
 U(\ctr{C}{N_1 \cup N_2}) = \ctr{C}{N_1 \cup N_2}$, with witnessed
@@ -2380,9 +2390,9 @@ $N_1$ commutes with single contraction along $N_1$, which only replaces
 single variables. So contracting along $N_1$ and then along $N_2$ by the
 lazy rule gives the sum over $n$, for the sum variables of the pairs of
 $N$, of $\prod_x 1/n_x!$ times the single contraction of $C_n$ along
-$N_1$ and then $N_2$, which is that along $N$, by~(1): the lazy rule
-along $N$. The coefficients are nonnegative, so the sums may be
-rearranged, and they are finite, by the first part, as $K_N = \{0\}$. By
+$N_1$ and then $N_2$, which is that along $N$, by~(1), as the pairs of
+$N$ contain no sum variable in $C_n$: the lazy rule along $N$. The
+coefficients are nonnegative, so the sums may be rearranged, and they are finite, by the first part, as $K_N = \{0\}$. By
 induction on the number of pairs, every order of the pairs of $N$ gives
 the lazy rule along $N$.
 
@@ -2410,8 +2420,16 @@ F_i(x) := x^{u_i} \prod_j \bigl(e^{x^{m_{ij}}} - 1\bigr)
 \end{leftdisplay}
 without a unit, with $e^{x^{m_{ij}}}$ in place of $e^{x^{m_{ij}}} - 1$
 with one, and $F_i := 0$ in the first case. By (C4),
-$\sum_i r_i \, [x^k] F_i(x) = 1$ for every $k \ge 1$. But
-$\sum_i r_i F_i$ is an entire function, while a power series with the
+$\sum_i r_i \, [x^k] F_i(x) = 1$ for every $k \ge 1$: linear equations
+with rational coefficients in the finitely many unknowns $r_i$. Their
+rows, with the right sides, span a rational vector space of finite
+dimension, so finitely many of them imply the others; and whether a
+finite linear system with rational coefficients has a solution depends
+only on the ranks of its matrix and of its augmented matrix, which do not
+change from $\mathbb Q$ to $\field$, a field that contains $\mathbb Q$ as
+it has characteristic $0$. So rational numbers $q_i$ satisfy
+$\sum_i q_i \, [x^k] F_i(x) = 1$ for every $k \ge 1$. But
+$\sum_i q_i F_i$ is an entire function, while a power series with the
 coefficient $1$ at every $k \ge 1$ has the radius of convergence $1$.
 
 On $K'$, along the pair on $\sy a$, a contribution expands $x$, $y$, $u$
