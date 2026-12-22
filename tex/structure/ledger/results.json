@@ -5346,13 +5346,14 @@
     {
      "file": "sections/app-proofs-context.tex",
      "line": 6000,
-     "end_line": 6244
+     "end_line": 6247
     }
    ],
    "cites": [
     "cor:laws",
     "context:lem-closure",
     "context:lem-linked",
+    "context:lem-shapes",
     "context:lem-requirements-seen",
     "thm:wheels",
     "context:lem-readings",
@@ -5369,7 +5370,7 @@
     "context:prop-narrow"
    ],
    "fingerprint": "b01969ec975a7796",
-   "proof_fingerprint": "d52cdc58db5408d0",
+   "proof_fingerprint": "bb24929fa14ab410",
    "statement": "Let $X$, $Y$, $Z$ and $V$ be as above.\n\\begin{enumerate}\n\\item If $Q_X = Q_Y$, and $Z^*$ and $V^*$ are $\\Phi$-equivalent at\n  $(K, S_\\Omega(K))$ for every list $K$ and every set $\\Omega$ of public\n  literals, then $X \\cxc{H} Y$.\n\\item Suppose that two public labels of $Z$ or of $V$ with a common\n  instance are variants; that, for every $K$ and $\\Omega$ at which\n  $\\Phi_{Z^*}(K, S_\\Omega(K); 1)$ is finite and not $0$, the group\n  $H_{S_\\Omega(K)}$ consists of the permutations that map each block of\n  some partition of $S_\\Omega(K)$ onto itself; and that infinitely many\n  symbols outside $H$ occur in no list of $Z$ or of $V$. Then\n  $X \\cxc{H} Y$ if and only if $(X + T)_{\\Sym}$ and $(Y + T)_{\\Sym}$ have\n  the same counts for every plain context $T$ for $H$ whose literals have\n  the symbols of literals of $\\Req(X)$ or of $\\Req(Y)$, and if\n  and only if the condition of (1) holds.\n\\item The first two hypotheses of (2) hold when every public literal\n  position of every list of $Z$ and of $V$ has a ground label, whatever\n  the groups and the totals.\n\\item Suppose that the labels of $Z^*$ and of $V^*$ follow their values:\n  any two public literal positions, each in the list of an object of\n  $Z^*$ or of $V^*$, whose values are variants have labels that are\n  variants. Suppose also\n  that $Z$ and $V$ have semiregular framed images, that $Z^*$ and $V^*$\n  have finitely many classes over each list, and that a symbol $\\sy b$\n  outside $H$ and a symbol $\\sy c$ occur in no list of $Z$ or of $V$.\n  Then $X \\cxc{H} Y$ if and only if the counts agree beside\n  every plain context for $H$, and if and only if $Q_X = Q_Y$ and\n  $\\Phi_{Z^*}(K, S; \\cdot) = \\Phi_{V^*}(K, S; \\cdot)$ for every $K$ and\n  every set $S$ of public literal positions of $K$ that every automorphism\n  of $K$ maps onto itself.\n\\end{enumerate}",
    "checks": []
   },
@@ -5478,8 +5479,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6246,
-     "end_line": 6322
+     "line": 6249,
+     "end_line": 6325
     }
    ],
    "cites": [
@@ -7748,7 +7749,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "93a42d3346787882",
-   "proof_fingerprint": "e34c032e2e58569d",
+   "proof_fingerprint": "3aea35d77500a4f5",
    "statement": "Let $H := \\{\\sy b, \\sy c, \\sy e\\}$, $A := \\{\\sy b\\}$, and let $X$ and $Z$\nbe the plain programmes\n\\begin{leftdisplay}\n  X &:= [\\sy b^+, \\sy b^-, \\sy e^+] + [\\sy e^-, \\sy a] + [\\sy e^-, \\sy d],\\\\\n  Z &:= [\\sy c^+, \\sy c^-, \\sy e^+] + [\\sy e^-, \\sy a] + [\\sy e^-, \\sy d].\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item For every programme $W$ free of $H$, renaming $\\sy b$ to $\\sy c$ in\n  the instances of the first clause is a bijection from the interactions\n  over $X + W$ accepted on $\\Sym$ onto those over $Z + W$, which keeps\n  residuals, isomorphisms, weights and degrees. In particular\n  $X \\cxc{H} Z$.\n\\item $\\rigpub{A}{\\Sym}$ holds for $Z$ and fails for $X$.\n\\item For $i + j \\ge 1$, $((X_A)^\\flat)_{\\Sym}$ has $\\binom{i+j}{i}$\n  classes over $[\\sy a^i, \\sy d^j]$, and $((Z_A)^\\flat)_{\\Sym}$ has as many\n  as there are ways of placing $i$ copies of $\\sy a$ and $j$ of $\\sy d$\n  around a directed cycle of $i + j$ places, up to rotation, all of degree\n  $2(i + j)$. Over $[\\sy a, \\sy d]$ these numbers are $2$ and $1$, so\n  $(X_A)^\\flat$ and $(Z_A)^\\flat$ are not related by $\\cxc{H \\cup A}$.\n\\end{enumerate}",
    "checks": []
   },
@@ -8343,6 +8344,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "context:thm-sm-counts",
     "context:thm-split-lists",
     "context:lem-averaged-terms",
     "context:prop-finite-probes",
@@ -9218,8 +9220,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 6327,
-   "end_line": 6345,
+   "line": 6330,
+   "end_line": 6348,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9244,8 +9246,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 6348,
-   "end_line": 6379,
+   "line": 6351,
+   "end_line": 6382,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -9254,8 +9256,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6381,
-     "end_line": 6417
+     "line": 6384,
+     "end_line": 6420
     }
    ],
    "cites": [
@@ -9281,8 +9283,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 6419,
-   "end_line": 6433,
+   "line": 6422,
+   "end_line": 6436,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -10317,9 +10319,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "35096498803831d6",
+   "fingerprint": "7416a7fdbb8fc0e0",
    "proof_fingerprint": "5a655ea789971f54",
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item No algorithm decides, for a finite plain module $P$ and a public link\n  $\\lambda$ of $P$ that is live, and live under completeness, whether\n  $\\lambda$ is executable on sets, for either completion, or executable on\n  sets with stubs. This remains so when every class of $P_{\\Sym}$, and of\n  $P^{\\cp}_{H \\cup \\{\\sym(\\lambda)\\}}$, that links an occurrence of $\\ell$\n  to one of $m$ has no unlinked occurrence, and every such link lies on a\n  cycle.\n\\item For either completion, the finite plain modules with a public link,\n  live for that completion, that is not executable on sets can be listed\n  by an algorithm.\n\\item When $P$ has no private literal, or each clause of $P$ has at most\n  one, transparency is decidable, and so, for live links, is\n  executability on sets.\n\\end{enumerate}",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item No algorithm decides, for a finite plain module $P$ and a public link\n  $\\lambda$ of $P$ that is live, and live under completeness, whether\n  $\\lambda$ is executable on sets, for either completion, or executable on\n  sets with stubs. This remains so when every class of $P_{\\Sym}$, and of\n  $P^{\\cp}_{H \\cup \\{\\sym(\\lambda)\\}}$, that links an occurrence of $\\ell$\n  to one of $m$ has no unlinked occurrence, and every such link lies on a\n  cycle.\n\\item For either completion, the finite plain modules with a public link,\n  live for that completion, that is not executable on sets can be listed\n  by an algorithm.\n\\item When a finite plain module $P$ has no private literal, or each clause\n  of $P$ has at most one, transparency is decidable, and so, for live\n  links, is executability on sets.\n\\end{enumerate}",
    "checks": []
   },
   {

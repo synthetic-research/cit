@@ -262,9 +262,9 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-269](#str-269) | Lemma A.46 | Orbit lengths | by hand |  | [sections/app-proofs-context.tex:4659](../sections/app-proofs-context.tex#L4659) |
 | [STR-296](#str-296) | Lemma A.47 | Cover contexts | by hand |  | [sections/app-proofs-context.tex:5093](../sections/app-proofs-context.tex#L5093) |
 | [STR-297](#str-297) | Lemma A.48 | Unit sums | by hand |  | [sections/app-proofs-context.tex:5243](../sections/app-proofs-context.tex#L5243) |
-| [STR-192](#str-192) | Remark A.49 |  | by hand |  | [sections/app-proofs-context.tex:6327](../sections/app-proofs-context.tex#L6327) |
-| [STR-193](#str-193) | Example A.50 | An invisible label |  |  | [sections/app-proofs-context.tex:6348](../sections/app-proofs-context.tex#L6348) |
-| [STR-194](#str-194) | Example A.51 | Redistributed weights |  |  | [sections/app-proofs-context.tex:6419](../sections/app-proofs-context.tex#L6419) |
+| [STR-192](#str-192) | Remark A.49 |  | by hand |  | [sections/app-proofs-context.tex:6330](../sections/app-proofs-context.tex#L6330) |
+| [STR-193](#str-193) | Example A.50 | An invisible label |  |  | [sections/app-proofs-context.tex:6351](../sections/app-proofs-context.tex#L6351) |
+| [STR-194](#str-194) | Example A.51 | Redistributed weights |  |  | [sections/app-proofs-context.tex:6422](../sections/app-proofs-context.tex#L6422) |
 | [STR-195](#str-195) | Example A.52 | `$\perp^{\mathrm{roots}}$ under staging` | Lean | 8 | [sections/app-proofs-plain.tex:40](../sections/app-proofs-plain.tex#L40) |
 | [STR-196](#str-196) | Remark A.53 | Where every literal has a partner | Lean | 9 | [sections/app-proofs-plain.tex:77](../sections/app-proofs-plain.tex#L77) |
 | [STR-197](#str-197) | Remark A.54 | Mechanisms without disagreement | by hand |  | [sections/app-proofs-plain.tex:218](../sections/app-proofs-plain.tex#L218) |
@@ -4854,12 +4854,12 @@ solvable, with their residuals, degrees and isomorphisms.
 <a id="str-261"></a>
 
 - Label `context:thm-sm-counts`; [sections/s6-context.tex:2526–2559](../sections/s6-context.tex#L2526); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:6000–6244](../sections/app-proofs-context.tex#L6000).
+- Proofs: [sections/app-proofs-context.tex:6000–6247](../sections/app-proofs-context.tex#L6000).
 - Status: by hand, proof in the paper
-- Cites: [Corollary 4.25](#str-068), [Lemma A.20](#str-263), [Lemma A.19](#str-257), [Lemma A.23](#str-266), [Theorem 6.37](#str-132), [Lemma A.45](#str-259), [Lemma A.21](#str-264), [Lemma A.22](#str-265), [Theorem 6.38](#str-133).
+- Cites: [Corollary 4.25](#str-068), [Lemma A.20](#str-263), [Lemma A.19](#str-257), [Lemma A.24](#str-280), [Lemma A.23](#str-266), [Theorem 6.37](#str-132), [Lemma A.45](#str-259), [Lemma A.21](#str-264), [Lemma A.22](#str-265), [Theorem 6.38](#str-133).
 - Cites sections: `staging:context-requirement`, `context:app-full-counts`.
 - Cited by: [Example 6.49](#str-262), [Proposition 6.52](#str-272).
-- Fingerprint `b01969ec975a7796`, proofs `d52cdc58db5408d0`.
+- Fingerprint `b01969ec975a7796`, proofs `bb24929fa14ab410`.
 
 ```latex
 Let $X$, $Y$, $Z$ and $V$ be as above.
@@ -4993,7 +4993,7 @@ $Z^*$ and $V^*$ together.
 <a id="str-272"></a>
 
 - Label `context:prop-narrow`; [sections/s6-context.tex:2755–2770](../sections/s6-context.tex#L2755); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:6246–6322](../sections/app-proofs-context.tex#L6246).
+- Proofs: [sections/app-proofs-context.tex:6249–6325](../sections/app-proofs-context.tex#L6249).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Theorem 6.48](#str-261), [Lemma A.23](#str-266).
 - Fingerprint `9610c85b76242bd4`, proofs `759af75024218263`.
@@ -6372,7 +6372,7 @@ Let $X$, $Z$ and $V$ be programmes and $A$, $B$, $H$ sets of symbols.
 - Proofs: [sections/app-proofs-context.tex:430–485](../sections/app-proofs-context.tex#L430).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.20](#str-037).
-- Fingerprint `93a42d3346787882`, proofs `e34c032e2e58569d`.
+- Fingerprint `93a42d3346787882`, proofs `3aea35d77500a4f5`.
 
 ```latex
 Let $H := \{\sy b, \sy c, \sy e\}$, $A := \{\sy b\}$, and let $X$ and $Z$
@@ -6817,7 +6817,7 @@ $[\lambda]$, and $(Y + [\lambda])_{\Sym}$ has one at least.
 - Proofs: [sections/app-proofs-context.tex:2302–2340](../sections/app-proofs-context.tex#L2302).
 - Status: by hand, proof in the paper
 - Cites: [Definition 5.10](#str-094), [Theorem 5.11](#str-095), [Lemma 3.13](#str-030), [Definition 5.4](#str-088), [Definition 6.30](#str-125).
-- Cited by: [Theorem A.26](#str-282), [Lemma A.27](#str-350), [Proposition A.28](#str-351), [Theorem A.30](#str-353), [Theorem A.31](#str-299), [Theorem A.35](#str-356), [Theorem A.40](#str-285), [Lemma A.41](#str-286), [Theorem A.43](#str-288), [Lemma A.62](#str-289).
+- Cited by: [Theorem 6.48](#str-261), [Theorem A.26](#str-282), [Lemma A.27](#str-350), [Proposition A.28](#str-351), [Theorem A.30](#str-353), [Theorem A.31](#str-299), [Theorem A.35](#str-356), [Theorem A.40](#str-285), [Lemma A.41](#str-286), [Theorem A.43](#str-288), [Lemma A.62](#str-289).
 - Fingerprint `da0576c7d0bc0fa5`, proofs `aca084ef6d771d02`.
 
 ```latex
@@ -7735,7 +7735,7 @@ holonomies of the cycles of length $l$ of $y$.
 
 <a id="str-192"></a>
 
-- Label `rem:terms`; [sections/app-proofs-context.tex:6327–6345](../sections/app-proofs-context.tex#L6327); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `rem:terms`; [sections/app-proofs-context.tex:6330–6348](../sections/app-proofs-context.tex#L6330); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.34](#str-129).
 - Fingerprint `49c3949abd3bc2b6`.
@@ -7764,8 +7764,8 @@ or not.
 
 <a id="str-193"></a>
 
-- Label `ex:invisible-label`; [sections/app-proofs-context.tex:6348–6379](../sections/app-proofs-context.tex#L6348); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:6381–6417](../sections/app-proofs-context.tex#L6381).
+- Label `ex:invisible-label`; [sections/app-proofs-context.tex:6351–6382](../sections/app-proofs-context.tex#L6351); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:6384–6420](../sections/app-proofs-context.tex#L6384).
 - Cites: [Lemma 3.24](#str-041), [Definition 6.26](#str-251), [Theorem 6.28](#str-253), [Corollary 4.25](#str-068), [Lemma 3.20](#str-037), [Fact 2.6](#str-010).
 - Fingerprint `91d0ef63282dc58c`, proofs `004584810bbd92da`.
 
@@ -7806,7 +7806,7 @@ Theorem~\ref{context:thm-sm-weights}(1) gives the conclusion at once.
 
 <a id="str-194"></a>
 
-- Label `ex:redistributed-weights`; [sections/app-proofs-context.tex:6419–6433](../sections/app-proofs-context.tex#L6419); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `ex:redistributed-weights`; [sections/app-proofs-context.tex:6422–6436](../sections/app-proofs-context.tex#L6422); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Cites: [Theorem 6.9](#str-109), [Corollary 6.33](#str-128), [Example 6.36](#str-131).
 - Fingerprint `c29978c84f477c41`.
 
@@ -8533,7 +8533,7 @@ $\sy c$ from Lemma~\ref{lem:generic-probes}(2).
 - Proofs: [sections/app-proofs-plain.tex:2174–2241](../sections/app-proofs-plain.tex#L2174).
 - Status: by hand, proof in the paper; it uses the undecidability of the correspondence problem
 - Cites: [Proposition A.77](#str-322), [Theorem 7.25](#str-315), [Proposition A.76](#str-321).
-- Fingerprint `35096498803831d6`, proofs `5a655ea789971f54`.
+- Fingerprint `7416a7fdbb8fc0e0`, proofs `5a655ea789971f54`.
 
 ```latex
 \leavevmode
@@ -8548,9 +8548,9 @@ $\sy c$ from Lemma~\ref{lem:generic-probes}(2).
 \item For either completion, the finite plain modules with a public link,
   live for that completion, that is not executable on sets can be listed
   by an algorithm.
-\item When $P$ has no private literal, or each clause of $P$ has at most
-  one, transparency is decidable, and so, for live links, is
-  executability on sets.
+\item When a finite plain module $P$ has no private literal, or each clause
+  of $P$ has at most one, transparency is decidable, and so, for live
+  links, is executability on sets.
 \end{enumerate}
 ```
 
