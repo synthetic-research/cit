@@ -731,7 +731,7 @@ numbers of classes over each plain residual, or the weights over each plain
 residual, of $(P + T)^\gamma_{\Sym}$. It \emph{executes} $\lambda$ when
 $I(P) = I(P^\lambda)$, \emph{executes it with stubs} when $I(P) =
 I(P^{\lambda,\mathrm{stub}})$, and \emph{executes it with labels and
-support} when, for every plain context $T$, executing $I(P)$ against $T$
+requirement} when, for every plain context $T$, executing $I(P)$ against $T$
 gives the plain residuals and the counts of $(P^{\lambda,\mathrm{lab}} +
 T)_{\Sym}$.
 \end{definition}
@@ -843,7 +843,7 @@ them, with a fresh constant $f$ to record where a probe went, show it: in
 the union a probe can take the place of one end of $\lambda$, while on the
 executed sides it can only meet the other probe (Lemma~\ref{lem:probes}).
 So executing a live public link changes the number of classes that contain
-$f$, with stubs and with labels and support (Theorem~\ref{thm:C1star}),
+$f$, with stubs and with labels and requirement (Theorem~\ref{thm:C1star}),
 and the plain residuals when the link is a bridge of a class
 (Theorem~\ref{thm:C1prime}) or lies on a cycle of a class with an unlinked
 occurrence. Keeping eligibility does not repair competition: in the
@@ -852,7 +852,7 @@ sealing the middle part with stubs loses the plain residual $[\sy d]$.
 What is left on plain residuals is a live public link such that every
 class that links its two literals has no unlinked occurrence, and every
 such link lies on a cycle. Some of these links can be executed with labels
-and support: exactly those through which the module hands every argument
+and requirement: exactly those through which the module hands every argument
 on unchanged, as the \emph{transparent wire} $[\sy c^-(x), \sy c^+(x)]$
 does (Theorem~\ref{thm:transparent}). The \emph{identity wire} $[\sy c^+,
 \sy c^-]$ and the \emph{swap wire} cannot be: the first keeps the plain
@@ -1041,7 +1041,7 @@ representation
 \begin{leftdisplay}
 &P^{\lambda,\cp} := r\bigl((P^\lambda)^{\cp}_{H \cup \{h\}}\bigr);
 \end{leftdisplay}
-the sides with stubs and with labels and support reduce to
+the sides with stubs and with labels and requirement reduce to
 $P^{\lambda,\cp}$, since stubs are dead and values decide
 (Lemma~\ref{plain:values-decide}). A probe now meets a class that may
 leave public literals unlinked, and these must be linked too. A \emph{cap}
@@ -1138,12 +1138,12 @@ $h$ nor $g$ occurs.
 
 By the paragraph after Definition~\ref{def:executed-links}, a
 representation scheme that is compositional on sets and executes $\lambda$
-with labels and support, or with stubs, makes it executable on sets, or
+with labels and requirement, or with stubs, makes it executable on sets, or
 with stubs; under completeness, so does one that executes $\lambda$.
 Conversely, if $\lambda$ is executable on sets, representing $P$ by
 $P^{\lambda,\mathrm{lab}}$ and every other module $Q$ by $Q_H$ gives a
 scheme that is compositional on sets (Appendix~\ref{app:representations})
-and executes $\lambda$ with labels and support; under completeness,
+and executes $\lambda$ with labels and requirement; under completeness,
 representing $P$ and $P^\lambda$ by $P^{\lambda,\cp}$, and every other
 module $Q$ by $r(Q^{\cp}_H)$, gives one that executes $\lambda$
 (Theorem~\ref{thm:plain-private}).
@@ -1169,7 +1169,7 @@ Let $\lambda = (\ell, m)$ be a public link of $P$ and $c := \sym(\lambda)$.
 % status: by hand, proof in the paper
 
 So a representation scheme that is compositional on sets can execute a
-live public link with labels and support exactly when the module, entered
+live public link with labels and requirement exactly when the module, entered
 at a literal of $\Lambda$ by a context, always leaves by one literal of the
 opposite sign, with nothing else left over, and hands the argument on
 unchanged and unconstrained. The proof (Appendix~\ref{app:limits}) replaces
@@ -1295,7 +1295,7 @@ kind, which results show that each must be remembered?
   (Theorem~\ref{thm:closure}(2) and Proposition~\ref{prop:H}). Kept
   information does not replace it: labels and the requirement do not undo
   competition (the example after Proposition~\ref{prop:H}), nor do stubs,
-  labels and support when a public link is executed in advance
+  labels and requirement when a public link is executed in advance
   (Theorem~\ref{thm:C1star}), except on sets for a transparent link
   (Theorem~\ref{thm:transparent}), nor, under completeness, the plain
   representation (Theorem~\ref{thm:caps}).

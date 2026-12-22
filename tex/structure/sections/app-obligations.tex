@@ -1,9 +1,9 @@
 % Part E writes this file.
-\section{Presentations of requirements}\label{app:obligations}
+\section{Presentations of requirements}\label{app:presentations}
 
 When do two sets of expressions present requirements with the same
 literals on the symbols executed, and so act alike in every context
-(Proposition~\ref{prop:obligations-equivalent})? Whether they do can
+(Proposition~\ref{prop:presentations-equivalent})? Whether they do can
 depend on the set of symbols: when it contains a symbol $\sy b$,
 $\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
 $\{\sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z))\}$ does not, while over
@@ -19,13 +19,13 @@ symbols $A$ when $\Req_A(O) = \Req_A(O')$. A literal is complementary only
 to literals with its own symbol, so only the literals of $O$ on $A$ matter:
 $\Req_A(O) = \Req_A(\lit_A(O))$, where $\lit_A(O)$ is the set of the
 literals of $O$ whose symbol lies in $A$. The proofs are in
-Appendix~\ref{obligations:proofs}.
+Appendix~\ref{presentations:proofs}.
 
 \subsection{Normal forms}\label{sec:normal-forms}
 
 Which sets of expressions present the same requirement? Adding an instance
 of an expression changes nothing
-(Proposition~\ref{prop:obligations-equivalent}), so a presentation is
+(Proposition~\ref{prop:presentations-equivalent}), so a presentation is
 equivalent to its most general literals, and when enough symbols are left
 over these form a normal form.
 
@@ -512,7 +512,7 @@ finite and computable when the arguments are linear, and possibly infinite
 otherwise, as for $W$, whose whole basis
 Proposition~\ref{prop:whole-basis} describes.
 
-\subsection{Proofs}\label{obligations:proofs}
+\subsection{Proofs}\label{presentations:proofs}
 
 The proofs of Theorem~\ref{thm:deciding-hull} and
 Example~\ref{ex:infinite-basis} separate distinct terms by ground instances
@@ -649,7 +649,7 @@ $\Gr(g) = \{g\}$, so by (2) the literal $f^{\bar s}(g)$ lies in $\Req(O)$
 exactly when $g \in \Gr(O_{f^s})$: for $f \in A$, $\Req_A(O)$ determines
 $\Gr(O_{f^s})$.
 (4) Every requirement $\Req(O)$ is ground
-(Section~\ref{remember:obligations}, after
+(Section~\ref{remember:requirements}, after
 Definition~\ref{def:requirement}). Conversely, let $\selr$ be ground, and
 $O$ the set of the literals $f^s(g)$ such that $f^{\bar s}(g)$ is a ground
 literal of $\selr$. By (1), and since a ground term is its only ground

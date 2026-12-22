@@ -676,7 +676,7 @@ $\mu(Z^{(1)}) = \mu(Z^{(2)})$ makes the labels of $Z^{(1)}$ and of
 $Z^{(2)}$ the same up to renaming. So $\Req(Z^{(1)})$ contains
 $\Req(\labels(Z^{(2)})) = \Req(\labels(Z^{(1)}))$, and, by the hypothesis,
 it agrees with $\Req(Z^{(2)})$ off $H$ and at the labels of $Z^{(2)}$: it
-is a pruning of $\Req(Z^{(2)})$ for $H$ (Definition~\ref{def:inert}). By
+is a pruning of $\Req(Z^{(2)})$ for $H$ (Definition~\ref{def:pruning}). By
 Lemma~\ref{lem:pruning}, we may give $Z^{(2)}$ the requirement of
 $Z^{(1)}$, and by Lemma~\ref{lem:A2} we may take $W$ to be a skeletal
 presentation. By Lemma~\ref{lem:orbit-stabiliser}, with $J'$ the indices
@@ -2232,7 +2232,7 @@ a u)$, which is the right-hand side, as $\hat y a$ maps $C$ onto itself.
 Summing over $n$ gives the totals.
 \end{proof}
 
-\begin{lemma}[Requirements are seen]\label{context:lem-obligations-seen}
+\begin{lemma}[Requirements are seen]\label{context:lem-requirements-seen}
 Let $X$ and $Y$ be programmes, and $\lambda$ a literal in $\Req(X)$ and
 not in $\Req(Y)$. Then, with $[\lambda]$
 labelled by itself, $(X + [\lambda])_{\Sym}$ has no class over
@@ -2565,7 +2565,7 @@ $\tilde\chi_A = \tilde\chi_B$, the terms agree.
 
 (2) If a public literal $\lambda$ lies in $\Req(X)$ and not in $\Req(Y)$,
 the context $[\lambda]$, free of $H$, separates them
-(Lemma~\ref{context:lem-obligations-seen}); so $Q_X = Q_Y$. Let
+(Lemma~\ref{context:lem-requirements-seen}); so $Q_X = Q_Y$. Let
 $P_1 \le G_1$ and $P_2 \le G_2$ be cyclic, and $W$ the sum of the probes
 $T^{K_1, P_1}$ and $T^{K_2, P_2}$, built with distinct symbols $\sy m_1$
 and $\sy m_2$ outside $H$ and fresh for $X$ and for $Y$; as the symbols of
@@ -3238,7 +3238,7 @@ on the positions, the following are equivalent:
 (4) implies (1) by Theorem~\ref{context:thm-split-lists}(1), and (1)
 implies (2), which implies (3), as these contexts are free of $H$ and
 their objects have trivial groups. Let (3) hold. Then $Q_X = Q_Y$
-(Lemma~\ref{context:lem-obligations-seen}). Fix $h_1 \in G_1$ and
+(Lemma~\ref{context:lem-requirements-seen}). Fix $h_1 \in G_1$ and
 $h_2 \in G_2$, of orders $n_1$ and $n_2$, and let $y_i := y(h_i)$,
 $k_i := k(h_i)$, $W := T(h_1, h_2)$, with the target $T$, and
 $s := 1 + \sum_{g \in D(h_1)} g + \sum_{g \in D(h_2)} g$, so that
@@ -3707,7 +3707,7 @@ The following are equivalent:
 \begin{enumerate}
 \item $X \cxc{H} Y$;
 \item $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts when $W$
-  is the context $[\lambda]$ of Lemma~\ref{context:lem-obligations-seen}
+  is the context $[\lambda]$ of Lemma~\ref{context:lem-requirements-seen}
   for a public literal $\lambda$ of $\Req(X)$ or of $\Req(Y)$, and when
   $W$ is one of the four block contexts of $K$
   with one block or three on each triangle, with marker symbols outside
@@ -3723,7 +3723,7 @@ $\pm 1$, and a character takes one value at an element and at its inverse,
 so $\tilde\chi = \bar\chi$ for characters. So (3) implies (1) by
 Theorem~\ref{context:thm-split-lists}(1), and (1) implies (2), as these
 contexts are free of $H$. Let (2) hold. Then $Q_X = Q_Y$ by
-Lemma~\ref{context:lem-obligations-seen}. Let $Q$ be one of the four block
+Lemma~\ref{context:lem-requirements-seen}. Let $Q$ be one of the four block
 contexts, with the group $P$ and the target $T$. The four satisfy the
 conditions on blocks: with one block on a triangle, $P$ fixes its positions
 and so does every automorphism that agrees with an element of $P$ there;
@@ -3873,7 +3873,7 @@ Lemma~\ref{context:lem-shapes} agree.
 \end{proof}
 
 The converse holds only in part. Let $X \cxc{H} Y$. Then $Q_X = Q_Y$, by
-Lemma~\ref{context:lem-obligations-seen}. Suppose that every object of
+Lemma~\ref{context:lem-requirements-seen}. Suppose that every object of
 $Z^{\mathrm{m}}$ or of $V^{\mathrm{m}}$ with no position on $\sy f$ has
 the empty list, and that the hypotheses of
 Theorem~\ref{context:thm-sm-counts}(4) hold with $Z^0$ and $V^0$ in place
@@ -5984,7 +5984,7 @@ same counts.
 beside every plain context for $H$. Conversely, let the counts agree beside
 the plain contexts of (2). For a public literal $\lambda$ of $\Req(X)$ or
 of $\Req(Y)$, the plain context $[\lambda]$ is one of them, so
-$Q_X = Q_Y$ by Lemma~\ref{context:lem-obligations-seen}.
+$Q_X = Q_Y$ by Lemma~\ref{context:lem-requirements-seen}.
 Fix a relevant list $K$ and a set $\Omega$ of public literals, and let
 $S := S_\Omega(K)$. By the condition on labels, a label of $Z$ or of $V$
 with a common instance with a label at $S$ is a variant of it; and, with a
@@ -6071,7 +6071,7 @@ itself. A list at which $\Phi_{Z^*}(K, S; 1)$ is not $0$ is relevant.
 of $K$ maps $S_\Omega(K)$ onto itself, and (1) gives $X \cxc{H} Y$, hence
 equal counts beside every plain context. Conversely, let the counts agree
 beside every plain context for $H$. By
-Lemma~\ref{context:lem-obligations-seen}, $Q_X = Q_Y$. By
+Lemma~\ref{context:lem-requirements-seen}, $Q_X = Q_Y$. By
 Lemma~\ref{context:lem-closure}(3), $Z^*$ and $V^*$ have semiregular framed
 images, and by hypothesis their totals are finite. The symbols $\sy b$ and
 $\sy c$ occur in no relevant list.
@@ -6187,7 +6187,7 @@ Narrow plain contexts are plain contexts for $H$, as their literals are
 public. Conversely, the proofs of necessity of
 Theorems~\ref{thm:full-counts}(2), (3) and~\ref{context:thm-sm-counts}(4)
 read the counts beside three kinds of plain contexts: the empty one; the
-contexts $[\lambda]$ of Lemma~\ref{context:lem-obligations-seen}, whose
+contexts $[\lambda]$ of Lemma~\ref{context:lem-requirements-seen}, whose
 literal lies in $\Req(X)$ or in $\Req(Y)$, and which are narrow; and the
 wheels $W^\lambda_L$
 and $W^{L,y}$. The literals of a wheel are the duals of values of $Z$ or of

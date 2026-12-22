@@ -316,8 +316,8 @@ one that the Lean library uses.
 \end{proof}
 
 Semantic separation thus makes the labels redundant, as it rules out
-instantiation, and normalisation makes the support redundant, as it rules
-out drop-out.
+instantiation, and normalisation makes the requirement beyond the labels
+redundant, as it rules out drop-out.
 
 \begin{remark}[Staging by parts with labels]\label{rem:B2prime}
 Let the first stage execute every symbol of $P$, and let $Z := (Q +
@@ -639,7 +639,7 @@ label lies in the requirement or is complementary to a label renamed apart
 morphisms of $\Rc$, which read each label up to its own renaming
 (Definition~\ref{def:R}), of residuals, which copy labels
 (Definition~\ref{def:solvable}), and of prunings, which compare
-requirements at the labels (Definition~\ref{def:inert}).
+requirements at the labels (Definition~\ref{def:pruning}).
 
 \paragraph{The gadget.}
 For a labelled list $C$ whose labels $e'_1, \ldots, e'_n$ have values $e_1,
@@ -1549,7 +1549,7 @@ Lemma~\ref{lem:probes} for $\delta_\kappa$, a fresh constant $f$ and $T :=
 \begin{leftdisplay}
 &\rowlabel{with stubs} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
   \#\bigl(r((P^{\lambda,\mathrm{stub}} + T)_{\Sym})\bigr),\\
-&\rowlabel{labels and support} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
+&\rowlabel{labels and requirement} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
   \#\bigl(r((P^{\lambda,\mathrm{lab}} + T)_{\Sym})\bigr).
 \end{leftdisplay}
 More precisely, at least two classes of $(P + T)_{\Sym}$ contain $f$, and
@@ -1557,7 +1557,7 @@ exactly one on each executed side does, with plain residual $[f]$. If
 $\lambda$ lies on a cycle of $\delta_\kappa$ and $\delta_\kappa$ has an
 unlinked occurrence, the plain residuals differ as well. Hence no
 representation scheme that is compositional on counts executes a live
-public link, with stubs or with labels and support, and none that is
+public link, with stubs or with labels and requirement, and none that is
 compositional on sets does so for a link on a cycle of a class with an
 unlinked occurrence. The conclusions of Theorem~\ref{thm:C1prime} also hold
 with $P^{\lambda,\mathrm{lab}}$ in place of $P^{\lambda,\mathrm{stub}}$.
@@ -1583,7 +1583,7 @@ contains $[m', f]$ is the pair of $[m', f]$ linked to $[\ell']$. It is
 solvable, and complete since its only unlinked expression is the term $f$.
 So exactly one class contains $f$, with the plain residual $[f]$.
 
-\emph{The side with labels and support.} The labels of
+\emph{The side with labels and requirement.} The labels of
 $P^{\lambda,\mathrm{lab}}$ are expressions of $P^\lambda$, so none is
 complementary to a probe (Lemma~\ref{lem:probes}(2)), and neither is any of
 its values, an instance of its label (Fact~\ref{fact:descent}); its
@@ -1689,7 +1689,7 @@ the two wires below are not transparent, and show what a restriction on
 the contexts changes.
 
 \emph{The identity wire is executed invisibly on sets, with labels and
-support.} Let $P := [\sy c^+, \sy c^-]$, with $\sy c$ public, and $\lambda$
+requirement.} Let $P := [\sy c^+, \sy c^-]$, with $\sy c$ public, and $\lambda$
 the pair of its two literals. The classes of $P_{\Sym}$ are the cycles of
 wires, with plain residual $\emptyconf$, and $P^{\lambda,\mathrm{lab}}$ has
 an empty labelled list for each of them and the requirement that
@@ -1743,7 +1743,7 @@ list, and the literals of $T$, required through the stubs or the
 requirement, can only be linked to each other, which gives $z_3 = z_1$ and
 $z_4 = z_2$ and the plain residual $[\sy m(z_1, z_2), \sy n(z_1, z_2)]$
 only. The two are not variants, so the swap wire cannot be executed on
-sets, with stubs or with labels and support.
+sets, with stubs or with labels and requirement.
 % status: by hand, proof in the paper
 
 \paragraph{Proof of Theorem~\ref{thm:transparent}.}
@@ -2437,7 +2437,7 @@ constant $\sy d$.
 \emptyset$, so that $P^\lambda = [h^+, h^-]$ and $P^{\lambda,\cp}$ has one
 clause $\emptyconf$ for each cycle of wires. Against a plain context $T$ in
 which $\sy c$ occurs only in the literals $\sy c^+$ and $\sy c^-$, the
-argument above for the side with labels and support applies to the sealed
+argument above for the side with labels and requirement applies to the sealed
 module, completeness now requiring the literals of $T$ that the
 requirement required there: so the union, $P^\lambda + T$ and
 $P^{\lambda,\cp} + T$ have the same plain residuals. On counts and

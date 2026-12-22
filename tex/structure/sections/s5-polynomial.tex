@@ -9,7 +9,7 @@ construction, applied to every programme alike? And what becomes of
 staging when the requirement is fixed in advance, instead of being that of
 the programme executed? One list already shows what changes.
 
-\begin{example}[A fixed requirement]\label{ex:fixed-obligations}
+\begin{example}[A fixed requirement]\label{ex:fixed-requirement}
 Let $K := [\sy c^+, \sy c^-]$, labelled by itself, and take the
 interactions over the plain programme with the one clause $K$ that are
 accepted on $\sy c$ relative to the empty requirement, so that nothing is
@@ -57,7 +57,7 @@ the loop.
 \draw[ts arrow] ($(bb.south)+(0,-0.08)$) -- ($(b2.north)+(0,0.25)$);
 \draw[ts arrow] ($(cb.south)+(0,-0.08)$) -- ($(c2.north)+(0,0.95)$);
 \end{tikzpicture}
-\caption{The classes of Example~\ref{ex:fixed-obligations} with one
+\caption{The classes of Example~\ref{ex:fixed-requirement} with one
 instance of $K = [\sy c^+, \sy c^-]$ in all, relative to the empty
 requirement. Top: executed twice on $\sy c$. A dashed box is an instance of
 the second stage, carrying an interaction of the first; a link inside a box
@@ -679,7 +679,7 @@ accepted on $A \cup B$ having exactly one such marking. By
 Theorem~\ref{thm:substitution}(2) and Lemma~\ref{lem:extension}(3),
 $\Pol_B(\Pol_A(X))$ is therefore equivalent to the sum of $\Pol_{A \cup B,\selr}(X)$ and of the extension over the shapes
 with a mark $2$, such as the loop formed in the second stage of
-Example~\ref{ex:fixed-obligations}. That second summand is empty for every
+Example~\ref{ex:fixed-requirement}. That second summand is empty for every
 $X$ exactly when no shape has a free link on $A \cap B$, that is, when every
 two complementary literals with their symbol in $A \cap B$ include one in
 $\selr$, which is the condition of the exactness theorem

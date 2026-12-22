@@ -87,7 +87,7 @@ groups an observation needs is the subject of Section~\ref{sec:context}:
 the weights need only their orders, and the counts only their characters.
 
 \subsection{Under structural maximality, labels and requirements}%
-\label{remember:obligations}
+\label{remember:requirements}
 
 The completion of the sources requires fewer literals. Under
 \emph{structural maximality}, a literal of a plain programme $P$ on a set
@@ -633,7 +633,7 @@ context exactly when they require the same literals, among all literals and
 not only among the labels present.
 
 \begin{proposition}[Equivalent presentations]%
-\label{prop:obligations-equivalent}
+\label{prop:presentations-equivalent}
 Let $O$ and $O'$ be sets of expressions and $A$ a set of symbols. The
 following are equivalent.
 \begin{enumerate}
@@ -676,7 +676,7 @@ the partner $f^{\bar s}(x)$, which lies in each of the three sets, so each
 requires every literal on $A$. So a programme carries a requirement, a set
 of literals that fixes which labels are required in every extension, and
 not a set of required labels; a comparison of the labels present does not
-give this equivalence. Appendix~\ref{app:obligations} describes the
+give this equivalence. Appendix~\ref{app:presentations} describes the
 presentations of one requirement by normal forms, and decides over a
 finite set of symbols whether two finite sets of expressions present the
 same requirement.
@@ -685,7 +685,7 @@ The requirement grows: a sum unites the requirements, and an execution
 keeps the requirement while its residuals may lose labels. Part of what
 accumulates can never act again, and may be removed.
 
-\begin{definition}[Pruning]\label{def:inert}
+\begin{definition}[Pruning]\label{def:pruning}
 Let $H'$ be a set of symbols and $X$ a programme. A requirement $\selr'$ is
 a \emph{pruning} of $\Req(X)$ for $H'$ when it contains
 $\Req(\labels(X))$, the requirement of the labels of $X$, and agrees with
@@ -735,7 +735,7 @@ complete relative to the expressions of $P$, so it is complementary to none
 of them; this is the whole argument, given in
 Appendix~\ref{proofs-calculus:after}, which also shows that after later
 executions the requirement may be pruned again
-(Lemma~\ref{lem:support-after-execution}). Lean defines this pruned
+(Lemma~\ref{lem:requirement-after-execution}). Lean defines this pruned
 programme, with the groups forgotten, as the execution of a plain programme
 on its private symbols, and does not state its identification with
 $(P_H)^\flat$. The example below shows the labels and the requirement
