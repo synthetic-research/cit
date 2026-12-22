@@ -1046,12 +1046,14 @@ solvability and isomorphisms do not depend on the set of symbols:
 \Int_B(X_A + W) &= \Int_{A \cup B}(X_A + W),
 \end{leftdisplay}
 with the same objects and the same isomorphisms. For programmes whose
-clauses carry no groups, Lean checks these statements
-(Appendix~\ref{app:mechanisation}).
-% status: partly Lean: for programmes whose clauses carry no groups,
-% EnrichedObject.labelsUnlinkable_hide, EnrichedObject.LabelsUnlinkable.union,
-% EnrichedObject.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at
-% main 8438f77d; by hand: the general case, in the paragraph above
+clauses carry no groups and whose requirements are presented, Lean checks
+these statements (Appendix~\ref{app:mechanisation}).
+% status: partly Lean: for programmes whose clauses carry no groups and whose
+% requirements are presented, EnrichedObject.labelsUnlinkable_hide,
+% EnrichedObject.LabelsUnlinkable.union, EnrichedObject.accepted_or_iff,
+% Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the
+% general case, including clauses with groups and requirements that are not
+% presented, in the paragraph above
 
 So the residuals of an execution on $A$ cannot link with each other on $A$,
 and a context free of $A$ can neither link them on $A$ nor require them: a
@@ -1166,10 +1168,12 @@ that keeps weights and degrees.
 % Contraction.exists_accepted_iso_expand,
 % Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids,
 % Contraction.SymmetricClass.expansionEquivOr, at main 8438f77d (programmes
-% whose clauses carry no groups; acceptedExpansion_bijective, residual_variant
-% and exists_accepted_iso_expand for A in B); by hand: that expansion keeps
-% weights and degrees, collapse as its quasi-inverse, the general case, the
-% general form (i) and (ii), proof in the paper
+% whose clauses carry no groups and whose requirements are presented;
+% acceptedExpansion_bijective, residual_variant and exists_accepted_iso_expand
+% for A in B); by hand: that expansion keeps weights and degrees, collapse as
+% its quasi-inverse, the general case, including clauses with groups and
+% requirements that are not presented, the general form (i) and (ii), proof in
+% the paper
 
 \begin{proof}
 \emph{The general form (i).} $\Theta$ is well defined: the composite
@@ -1470,9 +1474,10 @@ $Y$ a skeletal presentation of $X_A$.
 % Contraction.SymmetricClass.residual_expansionEquivOr,
 % Contraction.autMulEquiv,
 % Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d,
-% for programmes whose groups are trivial, and in (2) and (3) for A in B; by
-% hand: programmes with groups, and (2) and (3) for other A and B, proof in
-% the paper
+% for programmes whose groups are trivial and whose requirements are
+% presented, and in (2) and (3) for A in B; by hand: programmes with groups,
+% programmes whose requirements are not presented, and (2) and (3) for other
+% A and B, proof in the paper
 
 \begin{proof}
 Every object of $X_A$ is isomorphic to a representative, and the
@@ -1641,14 +1646,16 @@ programmes.
   $(P + Q)_{H \cup H'} \simeq P_H + Q_{H'}$.
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: (1) for A in B and X with trivial groups,
-% EnrichedObject.expansionClass_surjective,
+% status: partly Lean: (1) for X and W whose requirements are presented, for A
+% in B and X with trivial groups, EnrichedObject.expansionClass_surjective,
 % EnrichedObject.hiding_resolventsAgree, EnrichedObject.hiding_sameClauses,
 % and for all A and B, EnrichedObject.hide_union_hide_sameClauses; (2) and
 % (3), the same with EnrichedObject.embedding_union and
-% EnrichedObject.embedding; (4) for the pruned programmes,
-% EnrichedObject.ofModule_union, at main 8438f77d; by hand: the rest, proof
-% in the paper
+% EnrichedObject.embedding, in (2) for programmes in place of T whose
+% requirements are presented; (4) for the pruned programmes,
+% EnrichedObject.ofModule_union, at main 8438f77d; by hand: the rest,
+% including requirements that are not presented in (1) and in (2), proof in
+% the paper
 
 \begin{proof}
 (1) Take $X_A$ on a skeletal presentation (Lemma~\ref{lem:A2}); its
@@ -1763,8 +1770,9 @@ let $\simeq^H_\bullet$ be any of $\cxs{H}$, $\cxc{H}$ and $\simeq^H_\mu$.
 \end{enumerate}
 No rigidity and no finiteness is assumed.
 \end{theorem}
-% status: partly Lean: with the groups forgotten, on sets, and on counts
-% under rigidity, EnrichedObject.union_comm,
+% status: partly Lean: for programmes whose requirements are presented, with
+% the groups forgotten, on sets, and on counts under rigidity,
+% EnrichedObject.union_comm,
 % EnrichedObject.hide_hide_sameClauses,
 % EnrichedObject.hide_or_sameClauses_hide_hide,
 % EnrichedObject.hide_hide_sameCounts, EnrichedObject.compose_assoc_sameClauses,
@@ -1773,7 +1781,8 @@ No rigidity and no finiteness is assumed.
 % and are coarser than those of (ii) and (iv),
 % EnrichedObject.ContextEquivE.union, EnrichedObject.ContextEquivE.hide_symbol,
 % EnrichedObject.compose_assoc_contextEquivE; at main 8438f77d; by hand: the
-% equivalences of the theorem, with labels and groups kept, proof in the paper
+% equivalences of the theorem, with labels and groups kept, also for
+% requirements that are not presented, proof in the paper
 
 \begin{proof}
 (i) holds by reindexing the objects. (ii) If $W'$ is free of $H$, then so

@@ -350,8 +350,8 @@ Let $X$, $Z$ and $V$ be programmes and $A$, $B$, $H$ sets of symbols.
   $(((X_A)^\flat)_A)^\flat \apc (X_A)^\flat$.
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: for programmes whose clauses carry no groups,
-% EnrichedObject.hide_hide_sameClauses,
+% status: partly Lean: for programmes whose clauses carry no groups and whose
+% requirements are presented, EnrichedObject.hide_hide_sameClauses,
 % EnrichedObject.hide_or_sameClauses_hide_hide,
 % EnrichedObject.hide_hide_sameCounts,
 % EnrichedObject.compose_assoc_sameClauses,
@@ -360,8 +360,9 @@ Let $X$, $Z$ and $V$ be programmes and $A$, $B$, $H$ sets of symbols.
 % and are coarser than those of the corollary,
 % EnrichedObject.ContextEquivE.hide_symbol,
 % EnrichedObject.ContextEquivN.hide_symbol; at main 8438f77d; by hand: the
-% general case, the contextual equivalences with labels kept, and the
-% criterion in (i), proof in the paper
+% general case, including clauses with groups and requirements that are not
+% presented, the contextual equivalences with labels kept, and the criterion
+% in (i), proof in the paper
 
 \begin{proof}
 (i) By Theorem~\ref{thm:forgetting}(1) with $W = \zs$, the two programmes
@@ -607,11 +608,13 @@ $\Int_B(Z^{J'})$ contained in the class of $\Gamma$. Hence $\mu(Z^{J'}_B) =
 \mu(Z_B)$.
 \end{lemma}
 % status: partly Lean: for Z the sum of a residual programme and a programme
-% whose clauses carry no groups, with J' the indices of the residual
-% programme and A in B, Contraction.finsum_inv_autCard_symmetricClass,
+% whose clauses carry no groups, both with presented requirements, with J'
+% the indices of the residual programme and A in B,
+% Contraction.finsum_inv_autCard_symmetricClass,
 % Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre,
 % at main 8438f77d; by hand: the last sentence, μ(Z^{J'}_B) = μ(Z_B), and the
-% general statement, proof in the paper
+% general statement, including requirements that are not presented, proof in
+% the paper
 
 \begin{proof}
 An interaction assigns an index to each instance, and its acceptance and

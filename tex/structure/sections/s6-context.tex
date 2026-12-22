@@ -401,15 +401,17 @@ In the setting above:
 No finiteness is assumed for (1).
 \end{theorem}
 % status: partly Lean: for A in B and programmes whose clauses carry no
-% groups, EnrichedObject.expansionClass_surjective,
+% groups and whose requirements are presented,
+% EnrichedObject.expansionClass_surjective,
 % EnrichedObject.hiding_resolventsAgree,
 % EnrichedObject.expansionClass_injectiveAt_iff,
 % EnrichedObject.injectiveOn_of_countsAgree,
 % EnrichedObject.countsAgree_of_injectiveOn,
 % EnrichedObject.hiding_sameCounts_of_rigidPub,
 % EnrichedObject.rigidPub_of_isTree, EnrichedObject.rigidPub_of_finiteClasses,
-% at main 8438f77d; by hand: the general case, the counts from injectivity
-% over the residuals with finitely many direct classes, and the necessity of
+% at main 8438f77d; by hand: the general case, including clauses with groups
+% and requirements that are not presented, the counts from injectivity over
+% the residuals with finitely many direct classes, and the necessity of
 % rigid_pub(A, B), proof in the paper
 
 The proof (Appendix~\ref{context:app-forgetting}) rests on one
@@ -527,11 +529,13 @@ symbols.
 Neither rigidity nor finiteness is assumed.
 \end{theorem}
 % status: partly Lean: for A in B and programmes whose clauses carry no
-% groups, (3), with the degrees forgotten (each coefficient summed over all
-% degrees), is Contraction.weightedExecution_union_hide with
+% groups and whose requirements are presented, (3), with the degrees
+% forgotten (each coefficient summed over all degrees), is
+% Contraction.weightedExecution_union_hide with
 % Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre
 % and Contraction.finsum_inv_autCard_symmetricClass, at main 8438f77d; by
-% hand: (1), (2), the grading of (3) and its general case, proof in the paper
+% hand: (1), (2), the grading of (3) and its general case, including clauses
+% with groups and requirements that are not presented, proof in the paper
 
 \begin{proof}
 (1) is Lemma~\ref{lem:orbit-stabiliser} with $J'$ all indices. In (3), the
