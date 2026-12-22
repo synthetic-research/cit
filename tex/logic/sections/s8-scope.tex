@@ -638,12 +638,69 @@ loops and simple cycles, (H) is decidable and implies such a bound.
 Whether (H) itself is decidable stays open.
 
 \paragraph{The test $\perp^{\rts}$.}
-What do the three kinds of type become for the test $\perp^{\rts}$? No
-focus gives it, as it separates two points that meet a test in the same
-outcome (Section~\ref{sec:measurement}); so the constructions of
-Sections~\ref{sec:observation} and~\ref{sec:types}, which move predicates
-along morphisms by transfer, do not apply to it as they stand. Is there a
-category whose scalars record the roots?
+No focus gives the test $\perp^{\rts}$ on series, as it separates two
+points that meet a test in the same outcome
+(Section~\ref{sec:measurement}), and read directly on genuine series it
+does not move along morphisms (Proposition~\ref{observation:prop-direct}).
+Once each series records its roots, a focus gives it, and every category
+that gives it by a focus records them (Section~\ref{observation:recording});
+in $\Prog$ this focus is $\Frec$, at which all three kinds characterise
+the proofs of every formula: \compat\ types by
+Theorem~\ref{thm:later}(3), \intv\ types by
+Corollary~\ref{proofs:cor:rec}(1), and \tgt\ types by
+Theorem~\ref{proofs:thm:rec-tight}. Read directly, among genuine series,
+polars and closure can still be
+taken, and they close the wire (Proposition~\ref{proofs:prop:genuine-wire}).
+Do they give, without records, types that characterise the proofs of every
+formula? The connectives of Section~\ref{sec:types} do not apply as they
+stand, as the tensor of Definition~\ref{def:tensors} is then not
+compatible (Section~\ref{observation:recording}); so the question asks
+first for a tensor of such types.
+
+\paragraph{Records and \tgt\ types.}
+At $\Frec$, two \tgt\ interpretations characterise the proofs of every
+formula, and no single one does (Corollary~\ref{proofs:cor:rec-count}).
+One interpretation needs rigid types, which exist
+(Propositions~\ref{proofs:prop:rec-one} and~\ref{proofs:prop:rec-rigid}),
+but rigidity is not enough: at every focus no single interpretation
+characterises a formula with a proof net and a mixed tensor cluster, nor
+$(X^* \tm X)^* \tm (X^* \tm X)$, nor the formula $F_3$ with six leaves,
+and at the record foci none characterises a formula with a cluster with two
+arguments $\alpha$ and one with two arguments $\alpha^*$
+(Theorem~\ref{proofs:thm:rec-misses}). The paired atoms characterise the
+formulas $(\beta_1 \tp \dots \tp \beta_n)^* \tm (\gamma_1 \tp \dots \tp
+\gamma_m)$ in which no atom occurs more often among the $\gamma_i$ than
+among the $\beta_j$, the paired atom or its turned type every formula with
+one atom, a proof net, at most four leaves and no mixed cluster, and every
+rigid type the block formulas
+(Propositions~\ref{proofs:prop:rec-tensors}
+and~\ref{proofs:prop:rec-small}). Which formulas does one interpretation
+characterise? The class lies between these families and the formulas that
+satisfy the necessary conditions above. At $\Fconv$ and at every
+$\Frec^\Lambda$, the same types settle the same formulas and those with
+one atom and at most two leaves, and at $\Fconv$ they exclude the convex
+combinations of the proof nets of $(\alpha^{\tp n})^* \tm \alpha^{\tp n}$
+(Proposition~\ref{proofs:prop:rec-foci}); sums of wires are closed at all
+three foci (Corollary~\ref{proofs:cor:rec-wires}). Do \tgt\ types
+characterise the proofs of every formula at $\Fconv$, where the recorded
+block tests fail? Are the uniform points of $F_3$ there its proof nets?
+Under $A_y$, and under every type with an anchored point or test, every
+series is a point of $F_3$ at $\Fconv$
+(Remark~\ref{proofs:rem:record-foci}). At $\Frec^{\{1, 2\}}$, where they
+fail too? At $\Frec^{(0, \infty)}$, the anchored atom excludes the
+reweighted proof nets of every formula with a switching
+whose blocks have at most one leaf $\beta^*$, or at most one leaf $\beta$
+(Remark~\ref{proofs:rem:record-foci}); are the reweighted proof nets of
+the other formulas, such as $F_3$, excluded too? The
+units do not survive at $\Frec$: the constant formulas take four values
+(Proposition~\ref{proofs:prop:rec-constants}), and their uniform points are
+not the series of their proofs, although the unit laws keep the
+characterisation (Corollary~\ref{proofs:cor:rec-unit-laws}), and the
+sequents of constants with uniform points are those provable with the
+nullary mix rule and contraction
+(Proposition~\ref{proofs:prop:rec-unit-sequents}). Contraction is unsound
+with atoms; is there a calculus with constants and atoms whose proofs the
+uniform points characterise?
 
 \paragraph{Exponentials.}
 Does some kind of type with an exponential characterise the proofs of

@@ -407,6 +407,96 @@ label = "copying:prop-cfg-lafont"
 [LOG-134]
 label = "copying:prop-infinite"
 
+[LOG-140]
+label = "observation:lem-roots"
+
+[LOG-141]
+label = "observation:prop-direct"
+
+[LOG-142]
+label = "observation:thm-recording"
+
+[LOG-143]
+label = "observation:thm-forced"
+
+[LOG-144]
+label = "observation:thm-rec"
+
+[LOG-145]
+label = "proofs:thm:rec-wire"
+
+[LOG-146]
+label = "proofs:prop:genuine-wire"
+
+[LOG-147]
+label = "proofs:cor:rec"
+
+[LOG-148]
+label = "proofs:prop:rec-atom"
+
+[LOG-149]
+label = "proofs:thm:rec-d"
+
+[LOG-150]
+label = "proofs:rem:gauge"
+
+[LOG-151]
+label = "proofs:cor:rec-units"
+
+[LOG-152]
+label = "proofs:lem:rec-count"
+
+[LOG-153]
+label = "proofs:lem:rec-blocks"
+
+[LOG-154]
+label = "proofs:thm:rec-tight"
+
+[LOG-155]
+label = "proofs:cor:rec-count"
+
+[LOG-156]
+label = "proofs:prop:rec-constants"
+
+[LOG-157]
+label = "proofs:cor:rec-unit-laws"
+
+[LOG-158]
+label = "proofs:rem:record-foci"
+
+[LOG-159]
+label = "proofs:cor:rec-wires"
+
+[LOG-160]
+label = "proofs:prop:rec-one"
+
+[LOG-161]
+label = "proofs:lem:rec-maps"
+
+[LOG-162]
+label = "proofs:cor:rec-not-rigid"
+
+[LOG-163]
+label = "proofs:prop:rec-rigid"
+
+[LOG-164]
+label = "proofs:prop:rec-tensors"
+
+[LOG-165]
+label = "proofs:prop:rec-unit-sequents"
+
+[LOG-166]
+label = "proofs:prop:rec-foci"
+
+[LOG-167]
+label = "proofs:lem:rec-reweight"
+
+[LOG-168]
+label = "proofs:thm:rec-misses"
+
+[LOG-169]
+label = "proofs:prop:rec-small"
+
 [LOG-170]
 label = "proofs:prop:nil-free"
 
