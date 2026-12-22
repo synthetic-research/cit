@@ -2151,7 +2151,9 @@ Lemma~\ref{proofs:lem:rec-count}(2) excludes; and the shape $q_2^d$ at one
 leaf $\alpha^*$ of a part asks for two instances of its clauses, which a
 second leaf $\alpha^*$ of the part cannot take. So each part has one leaf
 $\alpha^*$. With the shape $q_n^d$ there, the weight of the accepted
-interactions is a polynomial in $n$ that must be constant, and this leaves
+interactions is $D^{n-1}$ times a polynomial in $n$, where $D$ is the
+weight of the clauses of the part that solve the equations with $c_0$
+everywhere, and must be constant, and this leaves
 in each part only wires of one atom, with the weight $1$, and \emph{half
 wires}, clauses $[\sy a_j^-(y)] \, P$ with one literal, at a leaf
 $\alpha^*$. A half wire meets the spare clause at its leaf, so with the
