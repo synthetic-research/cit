@@ -1021,9 +1021,10 @@ Let $v$ be a finite flat point of $R$.
   an edge between $(\sy a, t)$ and $(\sy b, t')$ for each $(t, t') \in
   \gr(v)$; it is bipartite, with the coordinates of $\sy a$ on one side
   and those of $\sy b$ on the other. For a bipartite graph $G$ of this
-  kind, $K_G$ is the cone of the finite sums $\sum_e \lambda_e (e_x +
-  e_y)$, with rationals $\lambda_e \ge 0$, over its edges $e = xy$. So
-  $C(v) = K_{G(v)}$.
+  kind, $K_G$, the \emph{edge cone} \cite{ValenciaVillarreal2005} of
+  $G$, is the cone of the finite sums $\sum_e \lambda_e (e_x + e_y)$, with
+  rationals $\lambda_e \ge 0$, over its edges $e = xy$. So $C(v) =
+  K_{G(v)}$.
 \item A \emph{component} is a connected component with an edge. It is
   \emph{complete} when each of its vertices on one side is joined to each
   on the other. \emph{Twins} are vertices on the same side with the same
@@ -1065,9 +1066,13 @@ is a basis exactly when its cones meet four conditions: no cone $D$ meets
 $C(v)$; the cones $D$ cover the nonnegative vectors outside $C(v)$; one
 test has nothing at $\emptyconf$ and a cone $C$ that meets $C(v)$ only in
 $0$; and the cones $C$ cover $C(v)$. By Hall's theorem, the cone of a
-finite component is cut out by the inequalities $y(N(S)) \ge y(S)$, for
-the sets $S$ of vertices of one side and their sets $N(S)$ of neighbours,
-and twins can be merged. One test for each facet of the twin quotients
+finite component with the sides $A$ and $B$ is the set of the nonnegative
+rational vectors $y$ on its vertices with $y(A) = y(B)$ and $y(N(S)) \ge
+y(S)$ for the sets $S \subseteq A$ and their sets $N(S)$ of neighbours;
+Valencia and Villarreal describe edge cones by such inequalities, and give
+the facets of those of connected bipartite graphs \cite[Cor.~3.8 and
+Prop.~4.6]{ValenciaVillarreal2005}. Twins can be merged. One test for
+each facet of the twin quotients
 that is not a coordinate facet, with the two lexicographic halves of the
 imbalance between the sides, gives $R(v) + 1$ tests. Conversely, the
 facets give a pairwise family of $R(v)$ vectors, which need $R(v)$ tests,
@@ -1464,7 +1469,17 @@ the upper bound. At that common pair $R_{ij} = E$, so $\mathrm{lb}(E) = 2
 + \mathrm{cov}(E)$, and the construction of
 Proposition~\ref{types:prop-small-relations} with these sets meets it, as
 all the lifts fit in $x_+$: along a chain of flows and lifts the rows get
-strictly shorter. With one component, the complete relations of
+strictly shorter. The value $\mu := \min_r (r + \lambda_{r + 1})$ is
+classical, the least number of rows and columns that cover $E$ and the
+largest number of pairs of $E$ in distinct rows and columns: number the
+rows by decreasing length and the columns so that the row $i$ holds the
+columns $1, \dots, \lambda_i$; then the rows $1, \dots, r$ and the
+columns $1, \dots, \lambda_{r + 1}$ cover $E$; for $i \le \mu$, where
+$\mu \le m$ by the term $r = m$, the term $r = i - 1$ gives $\lambda_i \ge
+\mu + 1 - i$, so the $\mu$ pairs $(i, \mu + 1 - i)$ lie in $E$, in
+distinct rows and columns; and a row or a column holds at most one pair
+of any set of pairs in distinct rows and columns. With one component,
+the complete relations of
 Theorem~\ref{types:thm-bases-fin}(3) are the case $\lambda_1 = \lambda_m$,
 and the staircases are the other extreme. So $T_5$, with $15$ pairs, has
 the test number $7$, as has the complete relation with five rows and five
@@ -1609,8 +1624,13 @@ h}$ has.
 The proof is in Appendix~\ref{types:app-bases-other}. Rooted at a row,
 the pairs whose ends nearer to the root lie at distances that agree
 modulo $3$ form a feasible set, as no pair has a blocker on the side away
-from the root; and as a tree holds no rectangle, each $R_{ij}$ is the
-union of the row $i$ and the column $j$. The relation of
+from the root. Axenovich, D\"orr, Rollin and Ueckerdt
+\cite[Prop.~4]{AxenovichDorrRollinUeckerdt2018} use the same layers
+modulo $3$, and the pieces that they count are feasible for every $E$:
+such a piece $S$ holds every pair of $E$ whose row and column both meet
+$S$, and each pair of $S$ has an end that no other pair of $S$ meets, so
+it has blockers of at most one kind. As a tree holds no rectangle, each
+$R_{ij}$ is the union of the row $i$ and the column $j$. The relation of
 Theorem~\ref{types:thm-spider} and $Y_7$ are trees with the test number
 $5$, with the cover numbers $2$ and $3$.
 
@@ -1989,9 +2009,13 @@ compute every computable function \cite{Tarnlund1977}, and one binary
 clause with two unit clauses already has the power of Turing machines
 \cite[Cor.~8.1]{DevienneLebegueParrainRoutierWurtz1996}. Stellar
 resolution is Turing-complete \cite[Theorem~36]{EngSeiller2020},
-\cite[Proposition~3.7]{EngSeiller2022}. What is new here is the
-consequence for typed equality: the maps lie in one fixed hom-set of
-compatible types, with a single point to test.
+\cite[Proposition~3.7]{EngSeiller2022}. Like observational equivalence
+in finitary PCF, which Loader showed undecidable
+\cite[\S1, p.~3]{AbramskyJagadeesanMalacaria2014}, and equality of
+rational series with multiplicities in the tropical semiring
+\cite{Krob1994}, point equality is undecidable; what is new here is that
+it is so already for the maps of one hom-set of compatible types, given
+by finite programmes with weights~$1$, with a single point to test.
 
 \paragraph{What was learned.} A closed predicate need not be the polar of
 finitely many tests, at any of the five foci, on one symbol, and through
