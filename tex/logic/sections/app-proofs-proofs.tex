@@ -2781,8 +2781,12 @@ $[\sy a^-(y), \nil]$ meets in $[\nil]$. Every choice of caps of $f$ against
 $[\sy a_1^+(y)]$ is solvable, so $f \circ [\sy a_1^+(y)]$ is the sum of the
 clauses of $f$ without their inputs, with their weights
 (Lemma~\ref{lem:stars}), and the test meets it in the sum of $f(E)$ times
-the plain terms of $E$ with one $\nil$ for each output. Some clause has an
-output, by Step~1, so this scalar is $[\nil]$, and the weights of $f$ add
+the plain terms of $E$ with one $\nil$ for each output. Fix a ground term
+$t_0$. By Step~1, the clauses whose inputs fit $t_0$ have the total
+weight $1$, and each has one output and no plain term, so together they
+give $[\nil]$; this scalar is then $[\nil] + s$, where $s$ comes from the
+other clauses, and it is $[\nil]$, as $\foc_+$ accepts no scalar $[\nil]
++ s$ with $s \ne \zs$. So $f$ has no other clauses, and its weights add
 up to $1$. By Step~1 the clauses whose inputs fit $t$ have the total weight
 $1$, for every ground term $t$; so every clause fits every ground term. By
 Step~2 it has one input, whose argument $s$ unifies with $c_0$ and with
@@ -2813,12 +2817,12 @@ isolates $\emptyconf$, an absorbed $r$ gives the accepted scalar $j
 
 (2) Let $c > 0$. If $\foc$ absorbs $c \emptyconf$, then it accepts $s + c
 \emptyconf$ for each accepted $s$: for $s = \lambda \emptyconf$ this
-gives $S_\foc + c \subseteq S_\foc$; for $s \in N_\foc$, $s + c
+gives $S_\foc + c \subseteq S_\foc$; and for $s \in N_\foc$, $s + c
 \emptyconf$ has a positive weight on $\emptyconf$, so it is a multiple of
-$\emptyconf$, and $s = \zs$; and if $\foc$ accepts $\zs$, it accepts $c
-\emptyconf$. Conversely, the accepted scalars are the $\lambda \emptyconf$
-with $\lambda \in S_\foc$ and the scalars of $N_\foc$, and under the three
-conditions their sums with $c \emptyconf$ are accepted. \qed
+$\emptyconf$, and $s = \zs$. Conversely, the accepted scalars are the
+$\lambda \emptyconf$ with $\lambda \in S_\foc$, among them $\zs = 0
+\emptyconf$ if $\foc$ accepts it, and the scalars of $N_\foc$, and under
+the two conditions their sums with $c \emptyconf$ are accepted. \qed
 
 \paragraph{Proof of Remark~\ref{proofs:rem:family-foci}.}
 When $\foc$ isolates $\emptyconf$ and accepts some $\lambda_0 \emptyconf$
@@ -2892,10 +2896,11 @@ sum $\ell$ has finite weights and vanishes at every configuration $E$ with
 $M_E < \infty$. So $\foc$ accepts $c + \ell$, and~(1) applies.
 
 (3) Let $\kappa$ be a gain of $\foc$. We first find literal-free sums that
-fill an interval. Fix $s_1 \in S_\foc$ and a ground term $e$, let $0 < t_0
-\le \min(s_1, \kappa)/2$, and interpret $\alpha$ and $\beta$ by the \tgt\
-type $H$ whose points are the closure of the series $h_t := (s_1 - t)
-\emptyconf + t [\sy a^+(e)]$ for $0 < t \le t_0$. The series $[\sy
+fill an interval. Fix $s_1 \in S_\foc$ with $s_1 > 0$, which exists as
+$2 s + \kappa \in S_\foc$ for every $s \in S_\foc$, and a ground term $e$,
+let $0 < t_0 \le \min(s_1, \kappa)/2$, and interpret $\alpha$ and $\beta$
+by the \tgt\ type $H$ whose points are the closure of the series $h_t :=
+(s_1 - t) \emptyconf + t [\sy a^+(e)]$ for $0 < t \le t_0$. The series $[\sy
 a^-(e)]$ meets each $h_t$ in $s_1 \emptyconf$, so it is a test of $H$. A
 test $x$ of $H$ meets $h_t$ in a scalar with a positive weight on
 $\emptyconf$, hence in $\mu_x(t) \emptyconf$ with $\mu_x(t) \in S_\foc$.
@@ -8336,8 +8341,8 @@ exact, in Lemma~\ref{proofs:lem:rec-blocks} and in~(g). With $r$ in place
 of $\rec$, a mixed configuration still has the weight $0$ in every
 accepted scalar, as the configurations of the values of $r$ have only terms
 of the form $\ksym(t)$, and the clauses with $\ksym$ of $K + r(K)$ form
-$r(K)$, as these configurations are nonempty; so the focus is exact, as
-$\Frec$ is.
+$r(K)$, as these configurations are nonempty; so, as the values of $r$
+have finite weights, the focus is exact, as $\Frec$ is.
 
 At $\Frec^\Lambda$, the outcome in Lemma~\ref{proofs:lem:rec-count} is
 $\lambda K + \rec(K)$, and a shift changes the residuals of the accepted

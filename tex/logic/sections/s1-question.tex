@@ -150,7 +150,7 @@ each kind characterises the proofs of every formula.
 \midrule
 \compat & yes & yes & yes & yes & yes\\
 \intv & no & no & yes & yes & yes\\
-\tgt & no & no & no & open & open\\
+\tgt & no & no & no & open & yes\\
 \bottomrule
 \end{tabular}
 \caption{Whether, for each kind of type and each focus, the uniform points
@@ -293,9 +293,17 @@ The obstructions follow the classes.
 Neither of the first two obstructions applies in the third class. There
 the wire is closed at $\Fpow$ and at $\foc_+$, and at $\foc_+$ the \tgt\
 types already give $w$ as the only uniform point of $\alpha^* \tm \alpha$
-(Proposition~\ref{proofs:prop:q-plus}); whether \tgt\ types characterise
-the proofs of every formula at some focus of the third class is open
-(Section~\ref{sec:limitations}).
+(Proposition~\ref{proofs:prop:q-plus}). They characterise the proofs of
+every unit-free formula at $\foc_+$
+(Corollary~\ref{proofs:cor:every-formula}(2)), at the other foci of the
+third class that Theorem~\ref{proofs:thm:every-formula}(3) covers, and at
+the focus $\Frec$ of Section~\ref{observation:recording}
+(Theorem~\ref{proofs:thm:rec-tight}). At some foci of the class they fail
+even on $\alpha^* \tm \alpha$ (Corollary~\ref{proofs:cor:third-class}(2));
+at others, among them $\Fpow$ and the focus $\foc_{[1, \infty)}$ that
+accepts exactly the scalars $\lambda \emptyconf$ and $\lambda [\nil]$ for
+$\lambda \ge 1$, whether they characterise the proofs of every unit-free
+formula is open (Section~\ref{sec:open}).
 
 Not everything is read off the scalars. $\Fone$ and $\Fe$ absorb the same
 scalars and are both bounded, yet the wire is closed at $\Fe$ and not at
@@ -448,7 +456,10 @@ characterisations are those by uniform points, of the proof nets with
 \compat\ types and, where the wire is closed, with \intv\ types, and of
 the mix nets among linkings, and those by finitely many tests; their
 nearest relatives are the full completeness theorems that
-Section~\ref{sec:proofs} compares. The obstructions are the wires under
+Section~\ref{sec:proofs} compares. Nguy\~{\^e}n and Seiller single out
+the mix nets among linkings by orthogonality to one test, in their
+coherent interaction graphs \cite[Section~4.2]{NguyenSeiller2019}. The
+obstructions are the wires under
 structural maximality (Example~\ref{prop:wires}), the uniform points that
 are not proofs, the collapse theorem, the absence of best closings, of
 finite products and of cofree commutative comonoids over $\Prog$, point

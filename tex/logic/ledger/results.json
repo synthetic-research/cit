@@ -1052,7 +1052,7 @@
    "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.Focus.subset_testPolar_iff, (2) Contraction.Logic.Focus.polar_anti, Contraction.Logic.Focus.subset_closure and Contraction.Logic.Focus.polar_closure, (3) Contraction.Logic.Focus.isClosed_iff_exists and Contraction.Logic.Focus.closure_subset_iff, and (4) Contraction.Logic.Focus.closedEquiv, Contraction.Logic.Focus.extent_iInf, Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects, Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot, Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and Contraction.Logic.Focus.polar_iInter; at 1, in one set of symbols, (2), Contraction.AtOne.polarOn_closureOn, with the closure idempotent, Contraction.AtOne.closureOn_closureOn, and the polars and closures of Prog at 1 as those of this theory, Contraction.AtOne.image_polar, Contraction.AtOne.image_testPolar, Contraction.AtOne.image_closure and Contraction.AtOne.image_testClosure, at main 01d262a2; by hand: Prog at 1 as an instance, Theorem thm:prog",
+   "status": "partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.Focus.subset_testPolar_iff, (2) Contraction.Logic.Focus.polar_anti, Contraction.Logic.Focus.subset_closure and Contraction.Logic.Focus.polar_closure, (3) Contraction.Logic.Focus.isClosed_iff_exists and Contraction.Logic.Focus.closure_subset_iff, and (4) Contraction.Logic.Focus.closedEquiv, Contraction.Logic.Focus.extent_iInf, Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects, Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot, Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and Contraction.Logic.Focus.polar_iInter; at 1, in one set of symbols, (2), Contraction.AtOne.polarOn_closureOn, with the closure idempotent, Contraction.AtOne.closureOn_closureOn, and the polars and closures of Prog at 1 as those of this theory, Contraction.AtOne.image_polar, Contraction.AtOne.image_testPolar, Contraction.AtOne.image_closure and Contraction.AtOne.image_testClosure, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
    "lean": [
     {
      "name": "Contraction.Logic.Focus.subset_testPolar_iff",
@@ -1158,6 +1158,16 @@
      "name": "Contraction.AtOne.image_testClosure",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
      "line": 363
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 175
+    },
+    {
+     "name": "Contraction.AtOne.SortedSeries.executionRules",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean",
+     "line": 728
     }
    ],
    "proofs": [
@@ -1208,8 +1218,8 @@
    "title": "Transfer",
    "label": "lem:transfer",
    "file": "sections/s3-observation.tex",
-   "line": 609,
-   "end_line": 621,
+   "line": 610,
+   "end_line": 622,
    "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
@@ -1303,8 +1313,8 @@
    "title": "Tensor and par of closed predicates",
    "label": "prop:lattice",
    "file": "sections/s3-observation.tex",
-   "line": 659,
-   "end_line": 675,
+   "line": 660,
+   "end_line": 676,
    "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
@@ -1450,8 +1460,8 @@
    "title": "Absorbed scalars",
    "label": "def:absorbed",
    "file": "sections/s3-observation.tex",
-   "line": 719,
-   "end_line": 727,
+   "line": 720,
+   "end_line": 728,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1477,8 +1487,8 @@
    "title": "Fatal scalars",
    "label": "def:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 736,
-   "end_line": 741,
+   "line": 737,
+   "end_line": 742,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1501,8 +1511,8 @@
    "title": "Fatal scalars",
    "label": "prop:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 757,
-   "end_line": 774,
+   "line": 758,
+   "end_line": 775,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "partly Lean",
@@ -1547,8 +1557,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 786,
-     "end_line": 799
+     "line": 787,
+     "end_line": 800
     }
    ],
    "cites": [
@@ -1575,8 +1585,8 @@
    "title": "Absorbed scalars on $I$",
    "label": "observation:units",
    "file": "sections/s3-observation.tex",
-   "line": 807,
-   "end_line": 827,
+   "line": 808,
+   "end_line": 828,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "partly Lean",
@@ -1698,8 +1708,8 @@
    "title": "Bounded foci",
    "label": "observation:def-bounded",
    "file": "sections/s3-observation.tex",
-   "line": 869,
-   "end_line": 877,
+   "line": 870,
+   "end_line": 878,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1722,8 +1732,8 @@
    "title": "Three classes of foci",
    "label": "prop:classes",
    "file": "sections/s3-observation.tex",
-   "line": 894,
-   "end_line": 906,
+   "line": 895,
+   "end_line": 907,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -1828,8 +1838,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 958,
-     "end_line": 966
+     "line": 959,
+     "end_line": 967
     },
     {
      "file": "sections/app-proofs-observation.tex",
@@ -1866,8 +1876,8 @@
    "title": "Observational equivalence of scalars",
    "label": "prop:congruence",
    "file": "sections/s3-observation.tex",
-   "line": 976,
-   "end_line": 990,
+   "line": 977,
+   "end_line": 991,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -1897,8 +1907,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 998,
-     "end_line": 1013
+     "line": 999,
+     "end_line": 1014
     }
    ],
    "cites": [
@@ -1921,8 +1931,8 @@
    "title": "Closed predicates at the five foci",
    "label": "prop:closed-scalars",
    "file": "sections/s3-observation.tex",
-   "line": 1018,
-   "end_line": 1043,
+   "line": 1019,
+   "end_line": 1044,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -3690,18 +3700,18 @@
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2193,
-     "end_line": 2197
+     "line": 2194,
+     "end_line": 2198
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6845,
-     "end_line": 6981
+     "line": 6850,
+     "end_line": 6986
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7007,
-     "end_line": 7025
+     "line": 7012,
+     "end_line": 7030
     }
    ],
    "cites": [
@@ -4749,11 +4759,11 @@
    "label": "rem:slack",
    "file": "sections/s5-proofs.tex",
    "line": 1718,
-   "end_line": 1805,
+   "end_line": 1806,
    "section": "5.3",
    "section_title": "Compatible types",
    "status_class": "cited",
-   "status": "cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Devarajan, Hughes, Plotkin and Pratt Thms 9.25 and 10.8; Ragot, Seiller and Tortora de Falco Thm 88",
+   "status": "cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Devarajan, Hughes, Plotkin and Pratt Thms 9.25, 10.8 and 10.9; Ragot, Seiller and Tortora de Falco Thm 88",
    "lean": [],
    "proofs": [],
    "cites": [
@@ -4779,9 +4789,9 @@
    "cited_by": [
     "proofs:cor:third-class"
    ],
-   "fingerprint": "b3cd6aa55181f27a",
+   "fingerprint": "5b18f67c5f5e1913",
    "proof_fingerprint": null,
-   "statement": "\\Compat\\ types are chosen: a point of an atom is whatever the\ninterpretation says it is, and nothing is generated by tests. So they are\nnot the behaviours of Girard and of Eng and Seiller, which are closed\npredicates. The focus hardly matters for them: it may accept every scalar,\nwhich gives the double glueing of Hyland and Tan \\cite{Tan1997}. For\n\\intv\\ and \\tgt\\ types the focus decides, and the results so far exclude:\n\\begin{itemize}\n\\item every absorbing focus, by $u + c$\n  (Proposition~\\ref{prop:absorbed-act});\n\\item every focus that lowering coefficients keeps, such as $\\eqto{\\zs}$,\n  by $\\zs$ (Proposition~\\ref{proofs:prop:lowering});\n\\item every focus determined by the augmentation, by plain terms\n  (Theorem~\\ref{thm:plain-terms});\n\\item for \\tgt\\ types, every bounded focus: the empty focus collapses $D^*\n  \\tm D$ (Proposition~\\ref{proofs:prop:empty-focus}), $\\eqto{\\zs}$ is kept\n  by lowering, and a bounded focus that accepts a scalar other than $\\zs$\n  absorbs only $\\zs$ (Proposition~\\ref{prop:classes}), so that $D^* \\tm D$\n  collapses again (Theorem~\\ref{thm:collapse}).\n\\end{itemize}\nSo \\tgt\\ types can characterise the proofs only at a focus of the third\nclass, neither bounded nor absorbing, such as $\\foc_+$ and $\\Fpow$.\nWithin this class they need more: the wire must be closed and the atoms\nmust carry products, and at some foci of the class the wire is open\n(Corollary~\\ref{proofs:cor:third-class}). At the foci that stack on a\ngapped shift set, and at those of Lemma~\\ref{proofs:lem:shape}(2), which\nadd with a gain from some level and accept multiples of one configuration\nthat take no interval of values above some level, the third class is\nenough for every\nunit-free formula\n(Theorem~\\ref{proofs:thm:every-formula}), and for $D^* \\tm D$ alone at a\nwider family (Theorem~\\ref{proofs:thm:gain}).\n\n\\Intv\\ types escape the collapse: they characterise the proofs at\nthe bounded focus $\\Fe$ (Theorem~\\ref{thm:later}(4)), and\nSection~\\ref{sec:closed-proofs} finds exactly where. At $\\Fone$, \\tgt\\\ntypes characterise the proofs of one class of sequents among the series\nwithout plain terms (Theorem~\\ref{thm:later}(5)), and for each such sequent\nseven interpretations suffice, by \\tgt\\ types whose points are the\nclosure of one or two points.\n\nFull completeness by double glueing is known for other categories. Tan\nproves it over relations \\cite[Thm.~2.2.14]{Tan1997}. Schalk and Steele\nprove it, without the mix rule, over compact closed categories with finite\nbiproducts that satisfy a weak completeness hypothesis, feeble full\ncompleteness \\cite[Def.~2.7 and Thm.~4.24]{SchalkSteele2015}; their theorem\ndoes not apply to $\\Prog$, which has no finite products\n(Proposition~\\ref{prop:no-products}). With the mix rule, Haghverdi proves\nit over categories obtained by $\\mathrm{Int}$ from partially additive ones\n\\cite[abstract, p.~iv, and Thm.~10.6.11, pp.~199--200]{Haghverdi2000}, and\nSchalk and Steele over those of their categories that are zero-sum-free,\nfor the focus that accepts only the canonical map from the unit of the\ntensor to that of the par \\cite[Fact~2.12 and Thm.~5.11]{SchalkSteele2015}.\nHere the mix rule fails: a linking with two components in a switching\nmeets its block tests in $2 \\emptyconf$ (Lemma~\\ref{lem:switching-tests}), whereas\nLemma~\\ref{lem:block-tests}(3) asks $\\emptyconf$ of a point. This comes\nfrom the chosen points and tests and their tensor and par, not from the\nfocus: it holds even when the focus accepts $2 \\emptyconf$. Other models\nthat characterise the proofs by uniformity are Loader's totality spaces,\nfor multiplicative linear logic with the mix rule\n\\cite[Thm.~10]{Loader1994}, and Chu spaces, for multiplicative linear logic\nwithout it, in part. Devarajan, Hughes, Plotkin and Pratt prove that the\nlogical elements of a formula are its proof nets up to what coherence\nspaces observe of them, and exactly when the formula is a par of tensors of\nliterals; whether this holds at every formula is open, and the argument of\ntheir conference version \\cite{DevarajanHughesPrattPlotkin1999} does not\nestablish it \\cite[Sec.~1, Thms~9.25 and~10.8, Open\nProblem~10.10]{DevarajanHughesPlotkinPratt2026}. A logical element there is\na family of points, one for each interpretation of the atoms. A uniform\npoint here is one series, which the proof of Theorem~\\ref{thm:later}(3)\nreads clause by clause; what tests cannot tell apart enters only through\nthe closure of \\intv\\ types, and it adds nothing beyond the proof nets\nexactly when the wire is closed (Theorem~\\ref{thm:closed-wire}). Girard\nclaims the case of the identity \\cite[annex~A.1]{Girard2022TS4}. For realisability over\nnets, Ragot, Seiller and Tortora de Falco state it for every sequent and\nthe cut-free nets made of the syntactic forest of the sequent and of daimon\nlinks with two outputs at its leaves \\cite[Thm.~88 and\nRem.~68]{RagotSeillerTortoraDeFalco2025}; these nets pair the leaves, but\nnot necessarily $\\alpha$ with $\\alpha^*$. In the case of a tensor, their\nproof assumes that the two subproofs have no propositional variable in\ncommon, without giving a reason\n\\cite[App.~G.6]{RagotSeillerTortoraDeFalco2025}. Read literally, the\nhypothesis of their theorem is never met: their interpretation bases\n\\cite[Def.~57]{RagotSeillerTortoraDeFalco2025} include the one that\ninterprets every atom by the empty set of nets, which is a type in their\nsense, and in it no net realises a sequent; so the bases have to be\nrestricted.",
+   "statement": "\\Compat\\ types are chosen: a point of an atom is whatever the\ninterpretation says it is, and nothing is generated by tests. So they are\nnot the behaviours of Girard and of Eng and Seiller, which are closed\npredicates. The focus hardly matters for them: it may accept every scalar,\nwhich gives the double glueing of Hyland and Tan \\cite{Tan1997}. For\n\\intv\\ and \\tgt\\ types the focus decides, and the results so far exclude:\n\\begin{itemize}\n\\item every absorbing focus, by $u + c$\n  (Proposition~\\ref{prop:absorbed-act});\n\\item every focus that lowering coefficients keeps, such as $\\eqto{\\zs}$,\n  by $\\zs$ (Proposition~\\ref{proofs:prop:lowering});\n\\item every focus determined by the augmentation, by plain terms\n  (Theorem~\\ref{thm:plain-terms});\n\\item for \\tgt\\ types, every bounded focus: the empty focus collapses $D^*\n  \\tm D$ (Proposition~\\ref{proofs:prop:empty-focus}), $\\eqto{\\zs}$ is kept\n  by lowering, and a bounded focus that accepts a scalar other than $\\zs$\n  absorbs only $\\zs$ (Proposition~\\ref{prop:classes}), so that $D^* \\tm D$\n  collapses again (Theorem~\\ref{thm:collapse}).\n\\end{itemize}\nSo \\tgt\\ types can characterise the proofs only at a focus of the third\nclass, neither bounded nor absorbing, such as $\\foc_+$ and $\\Fpow$.\nWithin this class they need more: the wire must be closed and the atoms\nmust carry products, and at some foci of the class the wire is open\n(Corollary~\\ref{proofs:cor:third-class}). At the foci that stack on a\ngapped shift set, and at those of Lemma~\\ref{proofs:lem:shape}(2), which\nadd with a gain from some level and accept multiples of one configuration\nthat take no interval of values above some level, the third class is\nenough for every\nunit-free formula\n(Theorem~\\ref{proofs:thm:every-formula}), and for $D^* \\tm D$ alone at a\nwider family (Theorem~\\ref{proofs:thm:gain}).\n\n\\Intv\\ types escape the collapse: they characterise the proofs at\nthe bounded focus $\\Fe$ (Theorem~\\ref{thm:later}(4)), and\nSection~\\ref{sec:closed-proofs} finds exactly where. At $\\Fone$, \\tgt\\\ntypes characterise the proofs of one class of sequents among the series\nwithout plain terms (Theorem~\\ref{thm:later}(5)), and for each such sequent\nseven interpretations suffice, by \\tgt\\ types whose points are the\nclosure of one or two points.\n\nFull completeness by double glueing is known for other categories. Tan\nproves it over relations \\cite[Thm.~2.2.14]{Tan1997}. Schalk and Steele\nprove it, without the mix rule, over compact closed categories with finite\nbiproducts that satisfy a weak completeness hypothesis, feeble full\ncompleteness \\cite[Def.~2.7 and Thm.~4.24]{SchalkSteele2015}; their theorem\ndoes not apply to $\\Prog$, which has no finite products\n(Proposition~\\ref{prop:no-products}). With the mix rule, Haghverdi proves\nit over categories obtained by $\\mathrm{Int}$ from partially additive ones\n\\cite[abstract, p.~iv, and Thm.~10.6.11, pp.~199--200]{Haghverdi2000}, and\nSchalk and Steele over those of their categories that are zero-sum-free,\nfor the focus that accepts only the canonical map from the unit of the\ntensor to that of the par \\cite[Fact~2.12 and Thm.~5.11]{SchalkSteele2015}.\nHere the mix rule fails: a linking with two components in a switching\nmeets its block tests in $2 \\emptyconf$ (Lemma~\\ref{lem:switching-tests}), whereas\nLemma~\\ref{lem:block-tests}(3) asks $\\emptyconf$ of a point. This comes\nfrom the chosen points and tests and their tensor and par, not from the\nfocus: it holds even when the focus accepts $2 \\emptyconf$. Other models\nthat characterise the proofs by uniformity are Loader's totality spaces,\nfor multiplicative linear logic with the mix rule\n\\cite[Thm.~10]{Loader1994}, and Chu spaces, for multiplicative linear logic\nwithout it, in part. Devarajan, Hughes, Plotkin and Pratt prove that the\nlogical elements of a formula are its proof nets up to what coherence\nspaces observe of them, and exactly, up to separability, when the formula\nis a par of tensors of literals; whether the exact statement holds at every\nformula is open, and the argument of their conference version\n\\cite{DevarajanHughesPrattPlotkin1999} does not establish it\n\\cite[Sec.~1, Thms~9.25, 10.8 and~10.9, Open\nProblem~10.10]{DevarajanHughesPlotkinPratt2026}. A logical element there is\na family of points, one for each interpretation of the atoms. A uniform\npoint here is one series, which the proof of Theorem~\\ref{thm:later}(3)\nreads clause by clause; what tests cannot tell apart enters only through\nthe closure of \\intv\\ types, and it adds nothing beyond the proof nets\nexactly when the wire is closed (Theorem~\\ref{thm:closed-wire}). Girard\nclaims the case of the identity \\cite[annex~A.1]{Girard2022TS4}. For realisability over\nnets, Ragot, Seiller and Tortora de Falco state it for every sequent and\nthe cut-free nets made of the syntactic forest of the sequent and of daimon\nlinks with two outputs at its leaves \\cite[Thm.~88 and\nRem.~68]{RagotSeillerTortoraDeFalco2025}; these nets pair the leaves, but\nnot necessarily $\\alpha$ with $\\alpha^*$. In the case of a tensor, their\nproof assumes that the two subproofs have no propositional variable in\ncommon, without giving a reason\n\\cite[App.~G.6]{RagotSeillerTortoraDeFalco2025}. Read literally, the\nhypothesis of their theorem is never met: their interpretation bases\n\\cite[Def.~57]{RagotSeillerTortoraDeFalco2025} include the one that\ninterprets every atom by the empty set of nets, which is a type in their\nsense, and in it no net realises a sequent; so the bases have to be\nrestricted.",
    "checks": []
   },
   {
@@ -4792,8 +4802,8 @@
    "title": "The wire at the foci",
    "label": "proofs:prop:wire",
    "file": "sections/s5-proofs.tex",
-   "line": 1826,
-   "end_line": 1849,
+   "line": 1827,
+   "end_line": 1850,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4836,8 +4846,8 @@
    "title": "Sums of wires at $\\Fpow$",
    "label": "proofs:cor:pow-closure",
    "file": "sections/s5-proofs.tex",
-   "line": 1867,
-   "end_line": 1872,
+   "line": 1868,
+   "end_line": 1873,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4869,8 +4879,8 @@
    "title": "Foci determined by a weight",
    "label": "proofs:thm:weight-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 1910,
-   "end_line": 1923,
+   "line": 1911,
+   "end_line": 1924,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4903,8 +4913,8 @@
    "title": "The wire at gapped foci",
    "label": "proofs:thm:wire-gapped",
    "file": "sections/s5-proofs.tex",
-   "line": 1951,
-   "end_line": 1960,
+   "line": 1952,
+   "end_line": 1961,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4941,8 +4951,8 @@
    "title": "An open wire without absorbed scalars",
    "label": "proofs:prop:open-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 1986,
-   "end_line": 2002,
+   "line": 1987,
+   "end_line": 2003,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4977,8 +4987,8 @@
    "title": "Star probes",
    "label": "proofs:lem:star-probes",
    "file": "sections/s5-proofs.tex",
-   "line": 2042,
-   "end_line": 2056,
+   "line": 2043,
+   "end_line": 2057,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -4987,8 +4997,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2059,
-     "end_line": 2070
+     "line": 2060,
+     "end_line": 2071
     }
    ],
    "cites": [
@@ -5011,8 +5021,8 @@
    "title": "Predicates cut out by probes",
    "label": "proofs:lem:cut-out",
    "file": "sections/s5-proofs.tex",
-   "line": 2072,
-   "end_line": 2087,
+   "line": 2073,
+   "end_line": 2088,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5050,8 +5060,8 @@
    "title": "Block tests with closures",
    "label": "lem:closed-block-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 2114,
-   "end_line": 2133,
+   "line": 2115,
+   "end_line": 2134,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5094,8 +5104,8 @@
    "title": "The closed wire",
    "label": "thm:closed-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 2149,
-   "end_line": 2168,
+   "line": 2150,
+   "end_line": 2169,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5104,8 +5114,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2171,
-     "end_line": 2178
+     "line": 2172,
+     "end_line": 2179
     },
     {
      "file": "sections/app-proofs-proofs.tex",
@@ -5149,8 +5159,8 @@
    "title": "Finite tests on one symbol",
    "label": "proofs:prop:one-symbol",
    "file": "sections/s5-proofs.tex",
-   "line": 2220,
-   "end_line": 2246,
+   "line": 2221,
+   "end_line": 2247,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5186,8 +5196,8 @@
    "title": "Finite bases in the free interpretation",
    "label": "proofs:prop:free-bases",
    "file": "sections/s5-proofs.tex",
-   "line": 2290,
-   "end_line": 2314,
+   "line": 2291,
+   "end_line": 2315,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5228,8 +5238,8 @@
    "title": "Finite bases at $\\Fpow$",
    "label": "proofs:rem:pow-bases",
    "file": "sections/s5-proofs.tex",
-   "line": 2334,
-   "end_line": 2353,
+   "line": 2335,
+   "end_line": 2354,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5254,8 +5264,8 @@
    "title": "Series without plain terms",
    "label": "proofs:thm:plain-free",
    "file": "sections/s5-proofs.tex",
-   "line": 2366,
-   "end_line": 2374,
+   "line": 2367,
+   "end_line": 2375,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5295,8 +5305,8 @@
    "title": "Uniform points up to erasure",
    "label": "proofs:cor:erasure",
    "file": "sections/s5-proofs.tex",
-   "line": 2393,
-   "end_line": 2399,
+   "line": 2394,
+   "end_line": 2400,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5305,8 +5315,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2402,
-     "end_line": 2409
+     "line": 2403,
+     "end_line": 2410
     }
    ],
    "cites": [
@@ -5330,8 +5340,8 @@
    "title": "The wire at $\\foc_+$",
    "label": "proofs:prop:q-plus",
    "file": "sections/s5-proofs.tex",
-   "line": 2425,
-   "end_line": 2430,
+   "line": 2426,
+   "end_line": 2431,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5341,7 +5351,7 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 2725,
-     "end_line": 2796
+     "end_line": 2800
     }
    ],
    "cites": [
@@ -5358,7 +5368,7 @@
     "proofs:prop:ge-sw"
    ],
    "fingerprint": "fde087bebd6c8cab",
-   "proof_fingerprint": "f9599ebd0a915a65",
+   "proof_fingerprint": "c2ab606d9c1d464e",
    "statement": "At $\\foc_+$, with \\tgt\\ types, the uniform points of $\\alpha^* \\tm \\alpha$\nare exactly $w$. So the wire is closed at $\\foc_+$, and with \\intv\\ types\nthe uniform points of every formula at $\\foc_+$ are exactly the series of\nits proof nets.",
    "checks": []
   },
@@ -5370,8 +5380,8 @@
    "title": "Tight types in the third class",
    "label": "proofs:cor:third-class",
    "file": "sections/s5-proofs.tex",
-   "line": 2450,
-   "end_line": 2466,
+   "line": 2451,
+   "end_line": 2467,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5380,8 +5390,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2469,
-     "end_line": 2500
+     "line": 2470,
+     "end_line": 2501
     }
    ],
    "cites": [
@@ -5416,7 +5426,7 @@
    "title": "The uniform points of $D^* \\tm D$",
    "label": "proofs:thm:d-uniform",
    "file": "sections/s5-proofs.tex",
-   "line": 2531,
+   "line": 2532,
    "end_line": 2544,
    "section": "5.4",
    "section_title": "The closed wire",
@@ -5426,8 +5436,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2798,
-     "end_line": 2821
+     "line": 2802,
+     "end_line": 2825
     }
    ],
    "cites": [
@@ -5442,9 +5452,9 @@
     "proofs:thm:gain",
     "proofs:cor:every-formula"
    ],
-   "fingerprint": "44eb0ad6c7417c27",
-   "proof_fingerprint": "323414907cef8923",
-   "statement": "Let $\\foc$ stack on a gapped shift set, and consider \\tgt\\ types.\n\\begin{enumerate}\n\\item The uniform points of $D^* \\tm D$ are the series $\\pi + r$ for the\n  scalars $r$ that $\\foc$ absorbs. So $\\pi$ is the only one exactly when\n  $\\foc$ lies in the third class of Proposition~\\ref{prop:classes}; and if\n  $\\foc$ isolates $\\emptyconf$, every scalar that it absorbs is a multiple\n  of $\\emptyconf$.\n\\item If $\\foc$ also isolates $\\emptyconf$, then it absorbs $c\n  \\emptyconf$, for a number $c > 0$, exactly when $S_\\foc + c \\subseteq\n  S_\\foc$, $N_\\foc \\subseteq \\{\\zs\\}$, and $c \\in S_\\foc$ in case $\\foc$\n  accepts $\\zs$.\n\\end{enumerate}",
+   "fingerprint": "f11417a9548190e3",
+   "proof_fingerprint": "b32cded4b1b163ea",
+   "statement": "Let $\\foc$ stack on a gapped shift set, and consider \\tgt\\ types.\n\\begin{enumerate}\n\\item The uniform points of $D^* \\tm D$ are the series $\\pi + r$ for the\n  scalars $r$ that $\\foc$ absorbs. So $\\pi$ is the only one exactly when\n  $\\foc$ lies in the third class of Proposition~\\ref{prop:classes}; and if\n  $\\foc$ isolates $\\emptyconf$, every scalar that it absorbs is a multiple\n  of $\\emptyconf$.\n\\item If $\\foc$ also isolates $\\emptyconf$, then it absorbs $c\n  \\emptyconf$, for a number $c > 0$, exactly when $S_\\foc + c \\subseteq\n  S_\\foc$ and $N_\\foc \\subseteq \\{\\zs\\}$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -5500,8 +5510,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2823,
-     "end_line": 2877
+     "line": 2827,
+     "end_line": 2881
     }
    ],
    "cites": [
@@ -5532,8 +5542,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2879,
-     "end_line": 2978
+     "line": 2883,
+     "end_line": 2983
     }
    ],
    "cites": [
@@ -5559,7 +5569,7 @@
     "proofs:thm:focus-lv"
    ],
    "fingerprint": "5335caa3d878c3f0",
-   "proof_fingerprint": "1fb87835b75e655e",
+   "proof_fingerprint": "f34df2002f4b705c",
    "statement": "Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item At every focus, a scalar $c$ is a uniform point of $D^* \\tm D$\n  exactly when $\\foc$ accepts $c + \\ell$ for every literal-free sum $\\ell$\n  of $D$, in every interpretation.\n\\item Let $\\foc$ accept only scalars with finite weights. If $\\foc$\n  accepts $c + k$ for every scalar $k$ with finite weights that vanishes\n  at every configuration $E$ with $M_E < \\infty$, then $c$ is a uniform\n  point of $D^* \\tm D$.\n\\item Let $\\foc$ accept only scalars with finite weights, isolate\n  $\\emptyconf$ and add with a gain. The following are equivalent:\n  \\begin{enumerate}\n  \\item[(a)] some scalar other than $\\zs$ is a uniform point of $D^* \\tm\n    D$;\n  \\item[(b)] $S_\\foc$ includes an interval of positive length, and every\n    literal-free sum of $D$, in every interpretation, is a multiple of\n    $\\emptyconf$;\n  \\item[(c)] $S_\\foc$ includes a half-line $[h, \\infty)$ with $h > 0$, and\n    every literal-free sum of $D$, in every interpretation, is a multiple\n    of $\\emptyconf$.\n  \\end{enumerate}\n  The uniform points of $D^* \\tm D$ that are scalars other than $\\zs$ are\n  then the $c \\emptyconf$, for the numbers $c > 0$ with $c +\n  \\ell(\\emptyconf) \\in S_\\foc$ for every literal-free sum $\\ell$, and $h\n  \\emptyconf$ is one of them.\n\\item Let $\\foc$ isolate a configuration $E_0 \\ne \\emptyconf$ without\n  literals (Section~\\ref{sec:every-formula}) and accept $\\lambda E_0$ for\n  every $\\lambda \\ge \\lambda_0$, for a number $\\lambda_0 > 0$. Then the\n  scalars $(2 \\lambda_0 - \\theta) E_0$, for $0 < \\theta < 2 \\lambda_0$,\n  are literal-free sums of $D$, and every scalar that is a uniform point\n  of $D^* \\tm D$ is a multiple of $E_0$. If $\\foc$ also meets the\n  hypotheses of~(3), no scalar other than $\\zs$ is a uniform point of\n  $D^* \\tm D$.\n\\end{enumerate}",
    "checks": []
   },
@@ -5581,8 +5591,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2980,
-     "end_line": 3031
+     "line": 2985,
+     "end_line": 3036
     }
    ],
    "cites": [
@@ -5621,8 +5631,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3033,
-     "end_line": 3190
+     "line": 3038,
+     "end_line": 3195
     }
    ],
    "cites": [
@@ -5667,8 +5677,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3192,
-     "end_line": 3523
+     "line": 3197,
+     "end_line": 3528
     }
    ],
    "cites": [
@@ -5732,8 +5742,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3525,
-     "end_line": 3580
+     "line": 3530,
+     "end_line": 3585
     }
    ],
    "cites": [
@@ -5792,8 +5802,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3582,
-     "end_line": 3798
+     "line": 3587,
+     "end_line": 3803
     }
    ],
    "cites": [
@@ -5839,8 +5849,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3800,
-     "end_line": 3986
+     "line": 3805,
+     "end_line": 3991
     }
    ],
    "cites": [
@@ -5879,8 +5889,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3988,
-     "end_line": 4033
+     "line": 3993,
+     "end_line": 4038
     }
    ],
    "cites": [],
@@ -5915,8 +5925,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4035,
-     "end_line": 4206
+     "line": 4040,
+     "end_line": 4211
     }
    ],
    "cites": [
@@ -5963,8 +5973,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4208,
-     "end_line": 4218
+     "line": 4213,
+     "end_line": 4223
     }
    ],
    "cites": [
@@ -5995,8 +6005,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4220,
-     "end_line": 4371
+     "line": 4225,
+     "end_line": 4376
     }
    ],
    "cites": [
@@ -6033,8 +6043,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4373,
-     "end_line": 4379
+     "line": 4378,
+     "end_line": 4384
     }
    ],
    "cites": [
@@ -6066,8 +6076,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4381,
-     "end_line": 4458
+     "line": 4386,
+     "end_line": 4463
     }
    ],
    "cites": [
@@ -6106,8 +6116,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4460,
-     "end_line": 4499
+     "line": 4465,
+     "end_line": 4504
     }
    ],
    "cites": [
@@ -6144,8 +6154,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4501,
-     "end_line": 4547
+     "line": 4506,
+     "end_line": 4552
     }
    ],
    "cites": [
@@ -6183,8 +6193,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4549,
-     "end_line": 4710
+     "line": 4554,
+     "end_line": 4715
     }
    ],
    "cites": [
@@ -6223,8 +6233,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4712,
-     "end_line": 4764
+     "line": 4717,
+     "end_line": 4769
     }
    ],
    "cites": [
@@ -6266,8 +6276,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4766,
-     "end_line": 4804
+     "line": 4771,
+     "end_line": 4809
     }
    ],
    "cites": [
@@ -6304,8 +6314,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4806,
-     "end_line": 4821
+     "line": 4811,
+     "end_line": 4826
     }
    ],
    "cites": [
@@ -6337,8 +6347,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4806,
-     "end_line": 4821
+     "line": 4811,
+     "end_line": 4826
     }
    ],
    "cites": [
@@ -6375,8 +6385,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4823,
-     "end_line": 4884
+     "line": 4828,
+     "end_line": 4889
     }
    ],
    "cites": [
@@ -6412,8 +6422,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4886,
-     "end_line": 4926
+     "line": 4891,
+     "end_line": 4931
     }
    ],
    "cites": [
@@ -6448,8 +6458,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4928,
-     "end_line": 4998
+     "line": 4933,
+     "end_line": 5003
     }
    ],
    "cites": [
@@ -6517,8 +6527,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5000,
-     "end_line": 5023
+     "line": 5005,
+     "end_line": 5028
     }
    ],
    "cites": [
@@ -6552,8 +6562,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5025,
-     "end_line": 5060
+     "line": 5030,
+     "end_line": 5065
     }
    ],
    "cites": [
@@ -6589,8 +6599,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5062,
-     "end_line": 5137
+     "line": 5067,
+     "end_line": 5142
     }
    ],
    "cites": [
@@ -6628,8 +6638,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5139,
-     "end_line": 5203
+     "line": 5144,
+     "end_line": 5208
     }
    ],
    "cites": [
@@ -6663,8 +6673,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5217,
-     "end_line": 5618
+     "line": 5222,
+     "end_line": 5623
     }
    ],
    "cites": [
@@ -6700,8 +6710,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5620,
-     "end_line": 5681
+     "line": 5625,
+     "end_line": 5686
     }
    ],
    "cites": [],
@@ -6730,8 +6740,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5683,
-     "end_line": 5983
+     "line": 5688,
+     "end_line": 5988
     }
    ],
    "cites": [
@@ -6776,8 +6786,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5985,
-     "end_line": 6028
+     "line": 5990,
+     "end_line": 6033
     }
    ],
    "cites": [
@@ -6820,8 +6830,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6030,
-     "end_line": 6114
+     "line": 6035,
+     "end_line": 6119
     }
    ],
    "cites": [
@@ -6857,8 +6867,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6116,
-     "end_line": 6148
+     "line": 6121,
+     "end_line": 6153
     }
    ],
    "cites": [
@@ -6889,8 +6899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6173,
-     "end_line": 6246
+     "line": 6178,
+     "end_line": 6251
     }
    ],
    "cites": [
@@ -6928,8 +6938,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6248,
-     "end_line": 6315
+     "line": 6253,
+     "end_line": 6320
     }
    ],
    "cites": [
@@ -6966,8 +6976,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6317,
-     "end_line": 6354
+     "line": 6322,
+     "end_line": 6359
     }
    ],
    "cites": [
@@ -7001,8 +7011,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6356,
-     "end_line": 6402
+     "line": 6361,
+     "end_line": 6407
     }
    ],
    "cites": [
@@ -7036,8 +7046,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6412,
-     "end_line": 6443
+     "line": 6417,
+     "end_line": 6448
     }
    ],
    "cites": [
@@ -7074,8 +7084,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6445,
-     "end_line": 6476
+     "line": 6450,
+     "end_line": 6481
     }
    ],
    "cites": [
@@ -7109,8 +7119,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6478,
-     "end_line": 6492
+     "line": 6483,
+     "end_line": 6497
     }
    ],
    "cites": [
@@ -7145,8 +7155,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6494,
-     "end_line": 6541
+     "line": 6499,
+     "end_line": 6546
     }
    ],
    "cites": [
@@ -7209,8 +7219,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6554,
-     "end_line": 6608
+     "line": 6559,
+     "end_line": 6613
     }
    ],
    "cites": [
@@ -7241,8 +7251,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6610,
-     "end_line": 6644
+     "line": 6615,
+     "end_line": 6649
     }
    ],
    "cites": [],
@@ -7271,8 +7281,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6646,
-     "end_line": 6700
+     "line": 6651,
+     "end_line": 6705
     }
    ],
    "cites": [
@@ -7305,8 +7315,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6704,
-     "end_line": 6746
+     "line": 6709,
+     "end_line": 6751
     }
    ],
    "cites": [
@@ -7342,8 +7352,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6748,
-     "end_line": 6769
+     "line": 6753,
+     "end_line": 6774
     }
    ],
    "cites": [
@@ -7377,8 +7387,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6771,
-     "end_line": 6789
+     "line": 6776,
+     "end_line": 6794
     }
    ],
    "cites": [
@@ -7414,8 +7424,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6791,
-     "end_line": 6843
+     "line": 6796,
+     "end_line": 6848
     }
    ],
    "cites": [
@@ -7450,8 +7460,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6983,
-     "end_line": 7005
+     "line": 6988,
+     "end_line": 7010
     }
    ],
    "cites": [
@@ -7485,8 +7495,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7052,
-     "end_line": 7072
+     "line": 7057,
+     "end_line": 7077
     }
    ],
    "cites": [
@@ -7520,8 +7530,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7074,
-     "end_line": 7083
+     "line": 7079,
+     "end_line": 7088
     }
    ],
    "cites": [
@@ -7554,8 +7564,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7085,
-     "end_line": 7126
+     "line": 7090,
+     "end_line": 7131
     }
    ],
    "cites": [
@@ -7592,8 +7602,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7128,
-     "end_line": 7173
+     "line": 7133,
+     "end_line": 7178
     }
    ],
    "cites": [
@@ -7651,7 +7661,7 @@
    "label": "proofs:lem:rec-count",
    "file": "sections/s5-proofs.tex",
    "line": 5005,
-   "end_line": 5032,
+   "end_line": 5033,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -7681,8 +7691,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7252,
-     "end_line": 7305
+     "line": 7257,
+     "end_line": 7310
     }
    ],
    "cites": [],
@@ -7694,9 +7704,9 @@
     "proofs:cor:rec-not-rigid",
     "proofs:rem:record-foci"
    ],
-   "fingerprint": "5dc776ca2e5f1a53",
+   "fingerprint": "32fb205a4c4a1c18",
    "proof_fingerprint": "054bdf6db4f04f4f",
-   "statement": "Let $\\rho$ be a series on an interface $R$, and $\\tau_1, \\dots, \\tau_m$,\nwith $m \\ge 1$, series on $R$ whose clauses have literals. Suppose that\n$\\Frec$ accepts\n\\begin{leftdisplay}\n&\\Bigl(\\rho + \\textstyle\\sum_j \\bigl(\\tau_j M_j + \\rec(M_j)\\bigr)\\Bigr)_R\n\\end{leftdisplay}\nwhenever each $M_j$ is $\\emptyconf$ or $[\\nil]$. Consider the accepted\ninteractions of $\\rho + \\sum_j \\tau_j$ on $R$.\n\\begin{enumerate}\n\\item Each one with an instance of a clause of some $\\tau_j$ has a\n  record-free residual and exactly one instance of a clause of each\n  $\\tau_j$, and it is a tree. The residuals of these are variants of one\n  record-free configuration $K_0$, and their weights add up to $1$.\n\\item The others, made of clauses of $\\rho$ alone, have residuals that\n  contain $\\ksym$, and together they give $\\rec(K_0)$.\n\\item In particular, let $x$ be a test of $A[\\mathcal Q]$, $Q$ a shape in\n  $\\mathcal Q$, and $E$ a configuration without literals on $\\sy a$, with\n  variables apart from $Q$. Then $\\lfree(x) = \\rec(L_x)$ for a record-free\n  $L_x$; each accepted interaction of $x + Q E$ on $\\{\\sy a\\}$, other than\n  a clause of $\\lfree(x)$ alone, is a capping of one instance of $Q E$ by\n  clauses of $x$ with one literal; and\n  \\begin{leftdisplay}\n  &(x + Q E)_{\\{\\sy a\\}} = E \\, L_x + \\rec(L_x).\n  \\end{leftdisplay}\n  The same holds for the points of $A^{[\\mathcal Q]}$, with $Q^-$ for $Q$.\n\\end{enumerate}",
+   "statement": "Let $\\rho$ be a series whose literals, of either sign, are on the symbols\nof an interface $R$, and $\\tau_1, \\dots, \\tau_m$, with $m \\ge 1$, series\non $R$ whose clauses have literals. Suppose that\n$\\Frec$ accepts\n\\begin{leftdisplay}\n&\\Bigl(\\rho + \\textstyle\\sum_j \\bigl(\\tau_j M_j + \\rec(M_j)\\bigr)\\Bigr)_R\n\\end{leftdisplay}\nwhenever each $M_j$ is $\\emptyconf$ or $[\\nil]$. Consider the accepted\ninteractions of $\\rho + \\sum_j \\tau_j$ on $R$.\n\\begin{enumerate}\n\\item Each one with an instance of a clause of some $\\tau_j$ has a\n  record-free residual and exactly one instance of a clause of each\n  $\\tau_j$, and it is a tree. The residuals of these are variants of one\n  record-free configuration $K_0$, and their weights add up to $1$.\n\\item The others, made of clauses of $\\rho$ alone, have residuals that\n  contain $\\ksym$, and together they give $\\rec(K_0)$.\n\\item In particular, let $x$ be a test of $A[\\mathcal Q]$, $Q$ a shape in\n  $\\mathcal Q$, and $E$ a configuration without literals on $\\sy a$, with\n  variables apart from $Q$. Then $\\lfree(x) = \\rec(L_x)$ for a record-free\n  $L_x$; each accepted interaction of $x + Q E$ on $\\{\\sy a\\}$, other than\n  a clause of $\\lfree(x)$ alone, is a capping of one instance of $Q E$ by\n  clauses of $x$ with one literal; and\n  \\begin{leftdisplay}\n  &(x + Q E)_{\\{\\sy a\\}} = E \\, L_x + \\rec(L_x).\n  \\end{leftdisplay}\n  The same holds for the points of $A^{[\\mathcal Q]}$, with $Q^-$ for $Q$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -7707,8 +7717,8 @@
    "title": "A lossy atom at $\\Frec$",
    "label": "proofs:prop:rec-atom",
    "file": "sections/s5-proofs.tex",
-   "line": 5049,
-   "end_line": 5065,
+   "line": 5050,
+   "end_line": 5066,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -7717,8 +7727,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7175,
-     "end_line": 7250
+     "line": 7180,
+     "end_line": 7255
     }
    ],
    "cites": [
@@ -7750,8 +7760,8 @@
    "title": "Recorded block tests",
    "label": "proofs:lem:rec-blocks",
    "file": "sections/s5-proofs.tex",
-   "line": 5115,
-   "end_line": 5127,
+   "line": 5116,
+   "end_line": 5128,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -7786,8 +7796,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7307,
-     "end_line": 7437
+     "line": 7312,
+     "end_line": 7442
     }
    ],
    "cites": [
@@ -7823,8 +7833,8 @@
    "title": "\\Tgt\\ types at $\\Frec$",
    "label": "proofs:thm:rec-tight",
    "file": "sections/s5-proofs.tex",
-   "line": 5151,
-   "end_line": 5154,
+   "line": 5152,
+   "end_line": 5155,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -7854,8 +7864,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7439,
-     "end_line": 7646
+     "line": 7444,
+     "end_line": 7651
     }
    ],
    "cites": [
@@ -7892,8 +7902,8 @@
    "title": "Two interpretations",
    "label": "proofs:cor:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 5196,
-   "end_line": 5204,
+   "line": 5197,
+   "end_line": 5205,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -7913,8 +7923,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 5213,
-     "end_line": 5220
+     "line": 5214,
+     "end_line": 5221
     }
    ],
    "cites": [
@@ -7941,8 +7951,8 @@
    "title": "Two formulas at $\\Frec$",
    "label": "proofs:thm:rec-d",
    "file": "sections/s5-proofs.tex",
-   "line": 5233,
-   "end_line": 5236,
+   "line": 5234,
+   "end_line": 5237,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -7951,8 +7961,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 5239,
-     "end_line": 5242
+     "line": 5240,
+     "end_line": 5243
     }
    ],
    "cites": [
@@ -7973,8 +7983,8 @@
    "title": "Why the counting atom",
    "label": "proofs:rem:gauge",
    "file": "sections/s5-proofs.tex",
-   "line": 5244,
-   "end_line": 5261,
+   "line": 5245,
+   "end_line": 5262,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -7983,8 +7993,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7648,
-     "end_line": 7668
+     "line": 7653,
+     "end_line": 7673
     }
    ],
    "cites": [
@@ -8012,8 +8022,8 @@
    "title": "One interpretation",
    "label": "proofs:prop:rec-one",
    "file": "sections/s5-proofs.tex",
-   "line": 5287,
-   "end_line": 5299,
+   "line": 5288,
+   "end_line": 5300,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8022,8 +8032,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7670,
-     "end_line": 7699
+     "line": 7675,
+     "end_line": 7704
     }
    ],
    "cites": [
@@ -8050,8 +8060,8 @@
    "title": "Maps other than the wire",
    "label": "proofs:lem:rec-maps",
    "file": "sections/s5-proofs.tex",
-   "line": 5308,
-   "end_line": 5333,
+   "line": 5309,
+   "end_line": 5334,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8060,8 +8070,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7701,
-     "end_line": 7731
+     "line": 7706,
+     "end_line": 7736
     }
    ],
    "cites": [
@@ -8086,8 +8096,8 @@
    "title": "Atoms that are not rigid",
    "label": "proofs:cor:rec-not-rigid",
    "file": "sections/s5-proofs.tex",
-   "line": 5336,
-   "end_line": 5346,
+   "line": 5337,
+   "end_line": 5347,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8096,8 +8106,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7733,
-     "end_line": 7807
+     "line": 7738,
+     "end_line": 7812
     }
    ],
    "cites": [
@@ -8124,8 +8134,8 @@
    "title": "Formulas that one interpretation misses",
    "label": "proofs:thm:rec-misses",
    "file": "sections/s5-proofs.tex",
-   "line": 5366,
-   "end_line": 5393,
+   "line": 5367,
+   "end_line": 5394,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8134,8 +8144,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7809,
-     "end_line": 7917
+     "line": 7814,
+     "end_line": 7922
     }
    ],
    "cites": [
@@ -8161,8 +8171,8 @@
    "title": "A rigid atom",
    "label": "proofs:prop:rec-rigid",
    "file": "sections/s5-proofs.tex",
-   "line": 5437,
-   "end_line": 5443,
+   "line": 5438,
+   "end_line": 5444,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8171,8 +8181,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7919,
-     "end_line": 7961
+     "line": 7924,
+     "end_line": 7966
     }
    ],
    "cites": [
@@ -8197,8 +8207,8 @@
    "title": "Rigid atoms and tensors",
    "label": "proofs:prop:rec-tensors",
    "file": "sections/s5-proofs.tex",
-   "line": 5462,
-   "end_line": 5479,
+   "line": 5463,
+   "end_line": 5480,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8207,8 +8217,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7963,
-     "end_line": 8107
+     "line": 7968,
+     "end_line": 8112
     }
    ],
    "cites": [
@@ -8236,8 +8246,8 @@
    "title": "Formulas that one interpretation characterises",
    "label": "proofs:prop:rec-small",
    "file": "sections/s5-proofs.tex",
-   "line": 5493,
-   "end_line": 5515,
+   "line": 5494,
+   "end_line": 5516,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8246,8 +8256,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8109,
-     "end_line": 8189
+     "line": 8114,
+     "end_line": 8194
     }
    ],
    "cites": [
@@ -8275,8 +8285,8 @@
    "title": "The constants at $\\Frec$",
    "label": "proofs:prop:rec-constants",
    "file": "sections/s5-proofs.tex",
-   "line": 5532,
-   "end_line": 5551,
+   "line": 5533,
+   "end_line": 5552,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8285,8 +8295,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8191,
-     "end_line": 8226
+     "line": 8196,
+     "end_line": 8231
     }
    ],
    "cites": [
@@ -8314,8 +8324,8 @@
    "title": "Unit laws at $\\Frec$",
    "label": "proofs:cor:rec-unit-laws",
    "file": "sections/s5-proofs.tex",
-   "line": 5554,
-   "end_line": 5561,
+   "line": 5555,
+   "end_line": 5562,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8324,8 +8334,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8228,
-     "end_line": 8243
+     "line": 8233,
+     "end_line": 8248
     }
    ],
    "cites": [
@@ -8348,8 +8358,8 @@
    "title": "Sequents of constants at $\\Frec$",
    "label": "proofs:prop:rec-unit-sequents",
    "file": "sections/s5-proofs.tex",
-   "line": 5567,
-   "end_line": 5577,
+   "line": 5568,
+   "end_line": 5578,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8358,8 +8368,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8245,
-     "end_line": 8306
+     "line": 8250,
+     "end_line": 8311
     }
    ],
    "cites": [
@@ -8382,8 +8392,8 @@
    "title": "Units, mix and exponentials at $\\Frec$",
    "label": "proofs:cor:rec-units",
    "file": "sections/s5-proofs.tex",
-   "line": 5580,
-   "end_line": 5599,
+   "line": 5581,
+   "end_line": 5600,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8392,8 +8402,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 5602,
-     "end_line": 5623
+     "line": 5603,
+     "end_line": 5624
     }
    ],
    "cites": [
@@ -8418,8 +8428,8 @@
    "title": "Some formulas at $\\Fconv$ and $\\Frec^\\Lambda$",
    "label": "proofs:prop:rec-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 5627,
-   "end_line": 5640,
+   "line": 5628,
+   "end_line": 5641,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8428,8 +8438,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8308,
-     "end_line": 8325
+     "line": 8313,
+     "end_line": 8330
     }
    ],
    "cites": [
@@ -8455,8 +8465,8 @@
    "title": "Other record foci",
    "label": "proofs:rem:record-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 5647,
-   "end_line": 5728,
+   "line": 5648,
+   "end_line": 5729,
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8465,8 +8475,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8327,
-     "end_line": 8440
+     "line": 8332,
+     "end_line": 8445
     }
    ],
    "cites": [
@@ -8481,9 +8491,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "4b439440803f9369",
-   "proof_fingerprint": "a073421a334f638c",
-   "statement": "The proofs of Theorem~\\ref{proofs:thm:rec-tight} and\nCorollary~\\ref{proofs:cor:rec-count} use only that $\\Frec$ accepts exactly\nthe scalars $K + \\rec(K)$, for the record-free $K$; that $\\rec$ is an\ninjective monoid map; and that the configurations of its values are\nnonempty and have only terms of the form $\\ksym(t)$, so that a\nconfiguration with such a term and the term $\\nil$ has the weight $0$ in\nevery accepted scalar. So they hold at every focus that accepts exactly\nthe scalars $K + r(K)$, for the record-free $K$ in $\\Lz$, where $r$ is an\ninjective monoid map from the record-free configurations in $\\Lz$, under\nthe product, into the scalars whose configurations are nonempty and have\nonly terms of the form $\\ksym(t)$, under the sum, with the atoms generated\nby the series $Q M + r(M)$.\n\nAt $\\Frec^\\Lambda$, Lemma~\\ref{proofs:lem:rec-count} holds with weights\nthat add up to some $\\lambda$ in $\\Lambda$, the same for all shifts; in~(3)\n$(x + Q E)_{\\{\\sy a\\}} = \\lambda_{x, Q} \\, E \\, L_x + \\rec(L_x)$, where\nthe factor $\\lambda_{x, Q}$ in $\\Lambda$ depends on the shape $Q$ as well\nas on $x$: if $\\Lambda$ contains $2$ and $4$, the test $2 [\\sy a^-(y)]$ of\n$A[\\{[\\sy a^+(y)], [\\sy a^+(y), \\sy a^+(c_0)]\\}]$ gives $2 M + \\rec(M)$\nwith the first shape and $4 M + \\rec(M)$ with the second. The recorded\nblock tests can fail there: for $\\Lambda = \\{1, 2\\}$, $2 [\\sy a^-(y)]$ is\na test of $A_y$, and the recorded block test of a block with two leaves\n$\\alpha^*$ meets two such tests in a scalar of the weight $4$. This\ndefeats the recorded block tests, not the characterisation of\nProposition~\\ref{proofs:prop:rec-foci}.\n\nAt $\\Fconv$, a test whose records agree with those of a mixture on\naverage does not exclude it. Let $c_1 \\ne c_2$ be ground and record-free.\nThe point $[\\sy a_1^+(y), y, c_1] + [\\ksym(c_1)] + [\\sy a_2^+(y), y, c_2] +\n[\\ksym(c_2)]$ and the test $[\\sy a'^-_1(y), \\sy a'^-_2(y')] + 2\n[\\ksym(y)]$ meet $f_\\sigma$ in an accepted scalar for both permutations\n$\\sigma$ of $\\{1, 2\\}$, and also the mixture $\\frac12 f_{\\mathrm{id}} +\n\\frac12 f_{(1 2)}$: its four classes have the weight $\\frac14$, and their\nrecords add up to $2 [\\ksym(y)] + [\\ksym(c_1)] + [\\ksym(c_2)]$. The pair\nclause of $\\Apair$ meets two instances of a map at once, so its outcome is\na quadratic function of the weights of the map, and it excludes the\nmixtures (Proposition~\\ref{proofs:prop:rec-foci}(2)).\n\n$\\Fconv$ accepts an anchored scalar exactly when $\\Frec$ does, as a\nrecord-free configuration with a weight of at least $1$ leaves a single\n$a_K$ in the convex combination; so a predicate of anchored series has the\nsame polar at both foci. If a test of $A$ is anchored, $A^* \\tp A^*$ has\nno test at $\\Frec$ or at $\\Fconv$, as two copies of that test carry its\nrecord-free configuration twice; dually, if a point of $A$ is anchored,\n$A \\tp A$ has no test. So $\\Apair \\tm \\Apair$ has no point, and $A_g \\tp\nA_g$, like $\\Alab \\tp \\Alab$, has no test. Lemma~\\ref{proofs:lem:rec-blocks}\ndoes not extend to $\\Fconv$: there the series\n\\begin{leftdisplay}\n&x := \\tfrac12 [\\sy a^-(y), \\sy a^-(y'), \\nil] + \\tfrac12 \\emptyconf +\n  \\tfrac12 [\\ksym(\\nil)]\n\\end{leftdisplay}\nis a test of $A_y$, though not at $\\Frec$, and every series meets two\ncopies of $x$ in a scalar in which $\\emptyconf$ and $[\\ksym(\\nil)]$ both\nhave a weight of at least $1$, which $\\Fconv$ rejects; so $A_y^* \\tp\nA_y^*$ has no test, and part~(1) of the lemma fails for $\\alpha^* \\tp\n\\alpha^*$, whose one block has two leaves $\\alpha^*$. Under $A_y$, and\nunder every type with an\nanchored point or test, $A \\tp A$ or $A^* \\tp A^*$ thus has no test at\n$\\Fconv$, and the formula $F_3$ of\nTheorem~\\ref{proofs:thm:rec-misses} has every series as a point, as in the\nproof of its part~(4). This does not touch\nProposition~\\ref{proofs:prop:rec-foci}(4), which characterises the block\nformulas through rigid atoms, not through block tests.\n\nAt $\\Frec^{(0, \\infty)}$, rigid types do not see every weight: under each\nof them, $\\omega \\cdot \\pi$ is a point whenever $\\omega_1 \\omega_2 = 1$\n(Lemma~\\ref{proofs:lem:rec-reweight}(1)). The anchored atom sees them all\n(Lemma~\\ref{proofs:lem:rec-reweight}(2)), so $2 w_{J_1} + \\frac12 w_{J_2}$\nis not a uniform point there. More generally, let $\\pi = \\sum_J w_J$ be\nthe series of a proof net of a formula $F$ that has a switching whose\nblocks each contain at most one leaf $\\beta^*$, for any atoms $\\beta$.\nThen, at $\\Frec^{(0, \\infty)}$, giving every atom the anchored atom on its\nsymbol excludes every series $\\sum_J \\omega_J w_J$ with weights $\\omega_J\n> 0$ other than $\\pi$; and giving every atom the turned type $A_g^\\flat$\ndoes the same when each block contains at most one leaf $\\beta$. This\ncovers $\\alpha^* \\tm ((\\alpha^* \\tm \\alpha)^* \\tm \\alpha)$, $(\\alpha \\tp\n\\alpha)^* \\tm (\\alpha \\tp \\alpha)$, $(\\alpha \\tm \\alpha)^* \\tm (\\alpha \\tm\n\\alpha)$ and $(\\alpha^{\\tp n})^* \\tm \\alpha^{\\tp n}$, but not the formula\n$F_3$ of Theorem~\\ref{proofs:thm:rec-misses}, every switching of which has\na block with two leaves $\\alpha^*$ and one with two leaves $\\alpha$.",
+   "fingerprint": "c83368a1a7f4969e",
+   "proof_fingerprint": "56dc126dfe312a93",
+   "statement": "The proofs of Theorem~\\ref{proofs:thm:rec-tight} and\nCorollary~\\ref{proofs:cor:rec-count} use only that $\\Frec$ accepts exactly\nthe scalars $K + \\rec(K)$, for the record-free $K$; that $\\rec$ is an\ninjective monoid map; and that its values have finite weights and their\nconfigurations are nonempty and have only terms of the form $\\ksym(t)$,\nso that a configuration with such a term and the term $\\nil$ has the\nweight $0$ in every accepted scalar. So they hold at every focus that\naccepts exactly the scalars $K + r(K)$, for the record-free $K$ in $\\Lz$,\nwhere $r$ is an injective monoid map from the record-free configurations\nin $\\Lz$, under the product, into the scalars with finite weights whose\nconfigurations are nonempty and have only terms of the form $\\ksym(t)$,\nunder the sum, with the atoms generated by the series $Q M + r(M)$.\n\nAt $\\Frec^\\Lambda$, Lemma~\\ref{proofs:lem:rec-count} holds with weights\nthat add up to some $\\lambda$ in $\\Lambda$, the same for all shifts; in~(3)\n$(x + Q E)_{\\{\\sy a\\}} = \\lambda_{x, Q} \\, E \\, L_x + \\rec(L_x)$, where\nthe factor $\\lambda_{x, Q}$ in $\\Lambda$ depends on the shape $Q$ as well\nas on $x$: if $\\Lambda$ contains $2$ and $4$, the test $2 [\\sy a^-(y)]$ of\n$A[\\{[\\sy a^+(y)], [\\sy a^+(y), \\sy a^+(c_0)]\\}]$ gives $2 M + \\rec(M)$\nwith the first shape and $4 M + \\rec(M)$ with the second. The recorded\nblock tests can fail there: for $\\Lambda = \\{1, 2\\}$, $2 [\\sy a^-(y)]$ is\na test of $A_y$, and the recorded block test of a block with two leaves\n$\\alpha^*$ meets two such tests in a scalar of the weight $4$. This\ndefeats the recorded block tests, not the characterisation of\nProposition~\\ref{proofs:prop:rec-foci}.\n\nAt $\\Fconv$, a test whose records agree with those of a mixture on\naverage does not exclude it. Let $c_1 \\ne c_2$ be ground and record-free.\nThe point $[\\sy a_1^+(y), y, c_1] + [\\ksym(c_1)] + [\\sy a_2^+(y), y, c_2] +\n[\\ksym(c_2)]$ and the test $[\\sy a'^-_1(y), \\sy a'^-_2(y')] + 2\n[\\ksym(y)]$ meet $f_\\sigma$ in an accepted scalar for both permutations\n$\\sigma$ of $\\{1, 2\\}$, and also the mixture $\\frac12 f_{\\mathrm{id}} +\n\\frac12 f_{(1 2)}$: its four classes have the weight $\\frac14$, and their\nrecords add up to $2 [\\ksym(y)] + [\\ksym(c_1)] + [\\ksym(c_2)]$. The pair\nclause of $\\Apair$ meets two instances of a map at once, so its outcome is\na quadratic function of the weights of the map, and it excludes the\nmixtures (Proposition~\\ref{proofs:prop:rec-foci}(2)).\n\n$\\Fconv$ accepts an anchored scalar exactly when $\\Frec$ does, as a\nrecord-free configuration with a weight of at least $1$ leaves a single\n$a_K$ in the convex combination; so a predicate of anchored series has the\nsame polar at both foci. If a test of $A$ is anchored, $A^* \\tp A^*$ has\nno test at $\\Frec$ or at $\\Fconv$, as two copies of that test carry its\nrecord-free configuration twice; dually, if a point of $A$ is anchored,\n$A \\tp A$ has no test. So $\\Apair \\tm \\Apair$ has no point, and $A_g \\tp\nA_g$, like $\\Alab \\tp \\Alab$, has no test. Lemma~\\ref{proofs:lem:rec-blocks}\ndoes not extend to $\\Fconv$: there the series\n\\begin{leftdisplay}\n&x := \\tfrac12 [\\sy a^-(y), \\sy a^-(y'), \\nil] + \\tfrac12 \\emptyconf +\n  \\tfrac12 [\\ksym(\\nil)]\n\\end{leftdisplay}\nis a test of $A_y$, though not at $\\Frec$, and every series meets two\ncopies of $x$ in a scalar in which $\\emptyconf$ and $[\\ksym(\\nil)]$ both\nhave a weight of at least $1$, which $\\Fconv$ rejects; so $A_y^* \\tp\nA_y^*$ has no test, and part~(1) of the lemma fails for $\\alpha^* \\tp\n\\alpha^*$, whose one block has two leaves $\\alpha^*$. Under $A_y$, and\nunder every type with an\nanchored point or test, $A \\tp A$ or $A^* \\tp A^*$ thus has no test at\n$\\Fconv$, and the formula $F_3$ of\nTheorem~\\ref{proofs:thm:rec-misses} has every series as a point, as in the\nproof of its part~(4). This does not touch\nProposition~\\ref{proofs:prop:rec-foci}(4), which characterises the block\nformulas through rigid atoms, not through block tests.\n\nAt $\\Frec^{(0, \\infty)}$, rigid types do not see every weight: under each\nof them, $\\omega \\cdot \\pi$ is a point whenever $\\omega_1 \\omega_2 = 1$\n(Lemma~\\ref{proofs:lem:rec-reweight}(1)). The anchored atom sees them all\n(Lemma~\\ref{proofs:lem:rec-reweight}(2)), so $2 w_{J_1} + \\frac12 w_{J_2}$\nis not a uniform point there. More generally, let $\\pi = \\sum_J w_J$ be\nthe series of a proof net of a formula $F$ that has a switching whose\nblocks each contain at most one leaf $\\beta^*$, for any atoms $\\beta$.\nThen, at $\\Frec^{(0, \\infty)}$, giving every atom the anchored atom on its\nsymbol excludes every series $\\sum_J \\omega_J w_J$ with weights $\\omega_J\n> 0$ other than $\\pi$; and giving every atom the turned type $A_g^\\flat$\ndoes the same when each block contains at most one leaf $\\beta$. This\ncovers $\\alpha^* \\tm ((\\alpha^* \\tm \\alpha)^* \\tm \\alpha)$, $(\\alpha \\tp\n\\alpha)^* \\tm (\\alpha \\tp \\alpha)$, $(\\alpha \\tm \\alpha)^* \\tm (\\alpha \\tm\n\\alpha)$ and $(\\alpha^{\\tp n})^* \\tm \\alpha^{\\tp n}$, but not the formula\n$F_3$ of Theorem~\\ref{proofs:thm:rec-misses}, every switching of which has\na block with two leaves $\\alpha^*$ and one with two leaves $\\alpha$.",
    "checks": []
   },
   {
@@ -9728,7 +9738,7 @@
    "label": "thm:mell-sound",
    "file": "sections/s7-copying.tex",
    "line": 1068,
-   "end_line": 1079,
+   "end_line": 1080,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -9737,8 +9747,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1082,
-     "end_line": 1101
+     "line": 1083,
+     "end_line": 1102
     }
    ],
    "cites": [
@@ -9751,9 +9761,9 @@
     "thm:no-lift",
     "thm:small-sequents"
    ],
-   "fingerprint": "8ef88989b2a9b148",
+   "fingerprint": "cf700779fee38d32",
    "proof_fingerprint": "7020c245c6d52d5b",
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Fix a kind, a focus and a lift. The series of every proof of a\n  sequent of MELL is a uniform point of the sequent. The series depends\n  neither on the kind, nor on the focus, nor on the lift.\n\\item Read the nullary mix rule, which proves the empty sequent, as a\n  fixed scalar $m_0$. In each kind, at a focus that accepts $m_0$,\n  and for every lift, the series of every proof of MELL with this rule is\n  a uniform point of its sequent.\n\\end{enumerate}",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Fix a kind, a focus and a lift. The series of every proof of a\n  sequent of MELL is a uniform point of the sequent. The series depends\n  neither on the kind, nor on the focus, nor on the lift.\n\\item Read the nullary mix rule, which proves the empty sequent, as a\n  fixed scalar $m_0$, and the empty sequent, the par of no formulas, as\n  the unit of the par. In each kind, at a focus that accepts $m_0$,\n  and for every lift, the series of every proof of MELL with this rule is\n  a uniform point of its sequent.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -9764,8 +9774,8 @@
    "title": "No compatible lift characterises MELL or its intuitionistic fragment",
    "label": "thm:no-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1106,
-   "end_line": 1139,
+   "line": 1107,
+   "end_line": 1140,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -9806,8 +9816,8 @@
    "title": "Small sequents",
    "label": "thm:small-sequents",
    "file": "sections/s7-copying.tex",
-   "line": 1181,
-   "end_line": 1195,
+   "line": 1182,
+   "end_line": 1196,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -9843,8 +9853,8 @@
    "title": "MELL at $\\Fe$",
    "label": "copying:prop-fe",
    "file": "sections/s7-copying.tex",
-   "line": 1217,
-   "end_line": 1230,
+   "line": 1218,
+   "end_line": 1231,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -9878,8 +9888,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 1301,
-   "end_line": 1311,
+   "line": 1302,
+   "end_line": 1312,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "none",
@@ -9902,8 +9912,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s7-copying.tex",
-   "line": 1325,
-   "end_line": 1330,
+   "line": 1326,
+   "end_line": 1331,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -9939,8 +9949,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 1347,
-   "end_line": 1371,
+   "line": 1348,
+   "end_line": 1372,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -9978,8 +9988,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 1418,
-   "end_line": 1429,
+   "line": 1419,
+   "end_line": 1430,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -10013,8 +10023,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 1459,
-   "end_line": 1481,
+   "line": 1460,
+   "end_line": 1482,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -10047,8 +10057,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 1513,
-   "end_line": 1544,
+   "line": 1514,
+   "end_line": 1545,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -10084,8 +10094,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 1565,
-   "end_line": 1591,
+   "line": 1566,
+   "end_line": 1592,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -10112,8 +10122,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 1652,
-   "end_line": 1686,
+   "line": 1653,
+   "end_line": 1687,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -10151,8 +10161,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 1725,
-   "end_line": 1729,
+   "line": 1726,
+   "end_line": 1730,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -10184,8 +10194,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 1759,
-   "end_line": 1774,
+   "line": 1760,
+   "end_line": 1775,
    "section": "7.8",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -10194,8 +10204,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1777,
-     "end_line": 1799
+     "line": 1778,
+     "end_line": 1800
     }
    ],
    "cites": [
@@ -10219,8 +10229,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 765,
-   "end_line": 793,
+   "line": 776,
+   "end_line": 804,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -10260,8 +10270,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 808,
-   "end_line": 830,
+   "line": 819,
+   "end_line": 841,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",
@@ -10570,12 +10580,12 @@
  "claims_in_prose": [
   {
    "file": "sections/s8-scope.tex",
-   "line": 147,
-   "end_line": 159,
+   "line": 151,
+   "end_line": 163,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",
-   "status": "Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d",
+   "status": "Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2",
    "lean": [
     {
      "name": "Contraction.Interaction.Iso.eq_refl_of_apply_eq",
@@ -10596,10 +10606,35 @@
      "name": "Contraction.tidy_unique",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean",
      "line": 277
+    },
+    {
+     "name": "Contraction.AtOne.SortedSeries.executionRules",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean",
+     "line": 728
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 181
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.rigidCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 188
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.homEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 267
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.toSym_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 278
     }
    ],
-   "fingerprint": "0f9322e41c4b42f2",
-   "statement": "\\paragraph{Proofs by hand and in Lean.}\nLemma~\\ref{lem:free-action} and Fact~\\ref{fact:tidy} are also proved in\nLean \\cite{TSRepo}. So are parts of Sections~\\ref{sec:interfaces}\nto~\\ref{sec:types}, in a general form: the rules of\nLemma~\\ref{lem:at-one} at~$1$; the category of Theorem~\\ref{thm:prog},\nwith its symmetric monoidal structure, its duals and its scalars, over\nevery family of series that satisfies the rules of execution; and parts of\nthe results of Sections~\\ref{sec:observation} and~\\ref{sec:types} on\npolars, closed predicates and types, for a category with a focus in place\nof $\\Prog$. That the series at~$1$ form such a family, so that $\\Prog$\nat~$1$ is an instance, is proved by hand only. The other results are\nproved by hand only, and the computed checks of\nAppendix~\\ref{app:checks} test some of them on examples."
+   "fingerprint": "247ab3d844097c45",
+   "statement": "\\paragraph{Proofs by hand and in Lean.}\nLemma~\\ref{lem:free-action} and Fact~\\ref{fact:tidy} are also proved in\nLean \\cite{TSRepo}. So are parts of Sections~\\ref{sec:interfaces}\nto~\\ref{sec:types}, in a general form: the rules of\nLemma~\\ref{lem:at-one} at~$1$; the category of Theorem~\\ref{thm:prog},\nwith its symmetric monoidal structure, its duals and its scalars, over\nevery family of series that satisfies the rules of execution; and parts of\nthe results of Sections~\\ref{sec:observation} and~\\ref{sec:types} on\npolars, closed predicates and types, for a category with a focus in place\nof $\\Prog$. That the series at~$1$ form such a family, so that $\\Prog$\nat~$1$ is an instance, is proved in Lean as well. The other results are\nproved by hand only, and the computed checks of\nAppendix~\\ref{app:checks} test some of them on examples."
   }
  ],
  "proofs_in_prose": []
