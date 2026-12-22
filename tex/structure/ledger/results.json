@@ -6388,8 +6388,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2296,
-     "end_line": 2362
+     "line": 2297,
+     "end_line": 2363
     }
    ],
    "cites": [
@@ -6490,8 +6490,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2396,
-     "end_line": 2437
+     "line": 2397,
+     "end_line": 2438
     }
    ],
    "cites": [
@@ -10282,8 +10282,8 @@
    "title": "Transparency is undecidable",
    "label": "thm:transparency-undecidable",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2090,
-   "end_line": 2107,
+   "line": 2091,
+   "end_line": 2108,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10292,8 +10292,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2111,
-     "end_line": 2178
+     "line": 2112,
+     "end_line": 2179
     }
    ],
    "cites": [
@@ -10316,8 +10316,8 @@
    "title": null,
    "label": "q:public-links",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2180,
-   "end_line": 2193,
+   "line": 2181,
+   "end_line": 2194,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
@@ -10344,8 +10344,8 @@
    "title": "Signs",
    "label": "lem:signs",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2201,
-   "end_line": 2204,
+   "line": 2202,
+   "end_line": 2205,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10354,8 +10354,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2207,
-     "end_line": 2219
+     "line": 2208,
+     "end_line": 2220
     }
    ],
    "cites": [],
@@ -10374,8 +10374,8 @@
    "title": "One link",
    "label": "lem:one-link",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2229,
-   "end_line": 2239,
+   "line": 2230,
+   "end_line": 2240,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10384,8 +10384,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2242,
-     "end_line": 2252
+     "line": 2243,
+     "end_line": 2253
     }
    ],
    "cites": [],
@@ -10404,8 +10404,8 @@
    "title": null,
    "label": "prop:variables",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2440,
-   "end_line": 2454,
+   "line": 2441,
+   "end_line": 2455,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10414,8 +10414,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2457,
-     "end_line": 2470
+     "line": 2458,
+     "end_line": 2471
     }
    ],
    "cites": [
@@ -11686,7 +11686,7 @@
     {
      "file": "sections/app-obligations.tex",
      "line": 871,
-     "end_line": 922
+     "end_line": 923
     }
    ],
    "cites": [
@@ -11701,7 +11701,7 @@
     "prop:basis-cost"
    ],
    "fingerprint": "c81e3b7e537e1ae0",
-   "proof_fingerprint": "f7173a44f1f5c7cf",
+   "proof_fingerprint": "ebf07240b3c296ed",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Deciding, for a finite set of terms $S$ and a term $t$, whether $t\n  \\in \\Hull(S)$ is $\\mathrm{coNP}$-complete, and $\\mathrm{coNP}$-hard\n  already when $\\Sym = \\{\\nil\\}$ and the terms of $S$ are linear.\n\\item Deciding, for finite sets of expressions $O$ and $O'$ and a set of\n  symbols $A$, whether $O$ and $O'$ are equivalent on $A$ is\n  $\\mathrm{coNP}$-complete, and $\\mathrm{coNP}$-hard already when $\\Sym =\n  \\{\\nil\\}$.\n\\end{enumerate}",
    "checks": []
   },
@@ -11792,8 +11792,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 924,
-     "end_line": 1004
+     "line": 925,
+     "end_line": 1005
     }
    ],
    "cites": [
@@ -11828,8 +11828,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1006,
-     "end_line": 1043
+     "line": 1007,
+     "end_line": 1044
     }
    ],
    "cites": [
@@ -11930,8 +11930,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1045,
-     "end_line": 1084
+     "line": 1046,
+     "end_line": 1087
     }
    ],
    "cites": [
@@ -11941,7 +11941,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "5106be46ebbf6dec",
-   "proof_fingerprint": "a6622e3ee082ca0f",
+   "proof_fingerprint": "c717bc3fd5328b8b",
    "statement": "Deciding, for a finite set of terms $S$ and a term $m$, whether $m$ is most\ngeneral in $\\Hull(S)$ is $\\Pi_2^{\\mathrm{p}}$-complete, and\n$\\Pi_2^{\\mathrm{p}}$-hard already when $\\Sym = \\{\\nil\\}$ and $m$ and the\nterms of $S$ are linear.",
    "checks": []
   },
@@ -12310,8 +12310,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 2472,
-   "end_line": 2480,
+   "line": 2473,
+   "end_line": 2481,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",

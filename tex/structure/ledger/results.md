@@ -291,11 +291,11 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-320](#str-320) | Remark A.75 | Stubs execute every public link | by hand |  | [sections/app-proofs-plain.tex:1958](../sections/app-proofs-plain.tex#L1958) |
 | [STR-321](#str-321) | Proposition A.76 | Transparency with stubs | by hand |  | [sections/app-proofs-plain.tex:1970](../sections/app-proofs-plain.tex#L1970) |
 | [STR-322](#str-322) | Proposition A.77 | A dead link with a twin | by hand |  | [sections/app-proofs-plain.tex:2024](../sections/app-proofs-plain.tex#L2024) |
-| [STR-323](#str-323) | Theorem A.78 | Transparency is undecidable | by hand |  | [sections/app-proofs-plain.tex:2090](../sections/app-proofs-plain.tex#L2090) |
-| [STR-324](#str-324) | Question A.79 |  | open |  | [sections/app-proofs-plain.tex:2180](../sections/app-proofs-plain.tex#L2180) |
-| [STR-325](#str-325) | Lemma A.80 | Signs | by hand |  | [sections/app-proofs-plain.tex:2201](../sections/app-proofs-plain.tex#L2201) |
-| [STR-326](#str-326) | Lemma A.81 | One link | by hand |  | [sections/app-proofs-plain.tex:2229](../sections/app-proofs-plain.tex#L2229) |
-| [STR-209](#str-209) | Proposition A.82 |  | by hand |  | [sections/app-proofs-plain.tex:2440](../sections/app-proofs-plain.tex#L2440) |
+| [STR-323](#str-323) | Theorem A.78 | Transparency is undecidable | by hand |  | [sections/app-proofs-plain.tex:2091](../sections/app-proofs-plain.tex#L2091) |
+| [STR-324](#str-324) | Question A.79 |  | open |  | [sections/app-proofs-plain.tex:2181](../sections/app-proofs-plain.tex#L2181) |
+| [STR-325](#str-325) | Lemma A.80 | Signs | by hand |  | [sections/app-proofs-plain.tex:2202](../sections/app-proofs-plain.tex#L2202) |
+| [STR-326](#str-326) | Lemma A.81 | One link | by hand |  | [sections/app-proofs-plain.tex:2230](../sections/app-proofs-plain.tex#L2230) |
+| [STR-209](#str-209) | Proposition A.82 |  | by hand |  | [sections/app-proofs-plain.tex:2441](../sections/app-proofs-plain.tex#L2441) |
 | [STR-210](#str-210) | Proposition A.83 | Explicit forms | by hand |  | [sections/app-proofs-sources.tex:180](../sections/app-proofs-sources.tex#L180) |
 | [STR-211](#str-211) | Definition B.1 | One partner |  |  | [sections/app-one-partner.tex:20](../sections/app-one-partner.tex#L20) |
 | [STR-212](#str-212) | Proposition B.2 | Covers | by hand |  | [sections/app-one-partner.tex:55](../sections/app-one-partner.tex#L55) |
@@ -5539,7 +5539,7 @@ Under structural maximality:
 <a id="str-155"></a>
 
 - Label `thm:caps`; [sections/s7-plain.tex:1043–1073](../sections/s7-plain.tex#L1043); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/app-proofs-plain.tex:2296–2362](../sections/app-proofs-plain.tex#L2296).
+- Proofs: [sections/app-proofs-plain.tex:2297–2363](../sections/app-proofs-plain.tex#L2297).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.66](#str-203), [Fact 2.6](#str-010), [Theorem A.69](#str-206).
 - Cited by: [Lemma A.73](#str-318), [Proposition A.77](#str-322), [Question A.79](#str-324).
@@ -5638,7 +5638,7 @@ Let $\lambda = (\ell, m)$ be a public link of $P$ and $c := \sym(\lambda)$.
 <a id="str-156"></a>
 
 - Label `prop:symmetric-boundary`; [sections/s7-plain.tex:1196–1219](../sections/s7-plain.tex#L1196); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/app-proofs-plain.tex:2396–2437](../sections/app-proofs-plain.tex#L2396).
+- Proofs: [sections/app-proofs-plain.tex:2397–2438](../sections/app-proofs-plain.tex#L2397).
 - Status: partly Lean: (1) under structural maximality, Examples.WitnessSymmetry.direct_maximal (F15), at main 8438f77d; by hand: the rest, proof in the paper
 - Lean: [`Examples.WitnessSymmetry.direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean#L869).
 - Cites: [Definition 3.11](#str-028), [Lemma A.3](#str-180).
@@ -8453,8 +8453,8 @@ $\sy c$ from Lemma~\ref{lem:generic-probes}(2).
 
 <a id="str-323"></a>
 
-- Label `thm:transparency-undecidable`; [sections/app-proofs-plain.tex:2090–2107](../sections/app-proofs-plain.tex#L2090); Section A.6 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:2111–2178](../sections/app-proofs-plain.tex#L2111).
+- Label `thm:transparency-undecidable`; [sections/app-proofs-plain.tex:2091–2108](../sections/app-proofs-plain.tex#L2091); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:2112–2179](../sections/app-proofs-plain.tex#L2112).
 - Status: by hand, proof in the paper; it uses the undecidability of the correspondence problem
 - Cites: [Proposition A.77](#str-322), [Theorem 7.25](#str-315), [Proposition A.76](#str-321).
 - Fingerprint `35096498803831d6`, proofs `5a655ea789971f54`.
@@ -8482,7 +8482,7 @@ $\sy c$ from Lemma~\ref{lem:generic-probes}(2).
 
 <a id="str-324"></a>
 
-- Label `q:public-links`; [sections/app-proofs-plain.tex:2180–2193](../sections/app-proofs-plain.tex#L2180); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Label `q:public-links`; [sections/app-proofs-plain.tex:2181–2194](../sections/app-proofs-plain.tex#L2181); Section A.6 (Proofs for Section~\ref{sec:plain}).
 - Status: open
 - Cites: [Remark A.75](#str-320), [Theorem 7.23](#str-155), [Proposition A.77](#str-322).
 - Fingerprint `6fad4fdc744bc70d`.
@@ -8506,8 +8506,8 @@ $\sy c$ from Lemma~\ref{lem:generic-probes}(2).
 
 <a id="str-325"></a>
 
-- Label `lem:signs`; [sections/app-proofs-plain.tex:2201–2204](../sections/app-proofs-plain.tex#L2201); Section A.6 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:2207–2219](../sections/app-proofs-plain.tex#L2207).
+- Label `lem:signs`; [sections/app-proofs-plain.tex:2202–2205](../sections/app-proofs-plain.tex#L2202); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:2208–2220](../sections/app-proofs-plain.tex#L2208).
 - Status: by hand, proof in the paper
 - Fingerprint `1ae37ec76ba48292`, proofs `d11da16f3f4e1b98`.
 
@@ -8520,8 +8520,8 @@ public symbol $e$. Then $P$ has a literal on $e$ of sign $s$.
 
 <a id="str-326"></a>
 
-- Label `lem:one-link`; [sections/app-proofs-plain.tex:2229–2239](../sections/app-proofs-plain.tex#L2229); Section A.6 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:2242–2252](../sections/app-proofs-plain.tex#L2242).
+- Label `lem:one-link`; [sections/app-proofs-plain.tex:2230–2240](../sections/app-proofs-plain.tex#L2230); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:2243–2253](../sections/app-proofs-plain.tex#L2243).
 - Status: by hand, proof in the paper
 - Fingerprint `1dc718764dc54373`, proofs `f05c20fa47128633`.
 
@@ -8541,8 +8541,8 @@ most one with a link and $n$ entries in its plain residual, for each $n$.
 
 <a id="str-209"></a>
 
-- Label `prop:variables`; [sections/app-proofs-plain.tex:2440–2454](../sections/app-proofs-plain.tex#L2440); Section A.6 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:2457–2470](../sections/app-proofs-plain.tex#L2457).
+- Label `prop:variables`; [sections/app-proofs-plain.tex:2441–2455](../sections/app-proofs-plain.tex#L2441); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:2458–2471](../sections/app-proofs-plain.tex#L2458).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.20](#str-154).
 - Fingerprint `ceb3687f8825a65b`, proofs `0983d42874e13128`.
@@ -9637,12 +9637,12 @@ whether a literal lies in $\Hull_A(O)$.
 <a id="str-307"></a>
 
 - Label `prop:hull-cost`; [sections/app-obligations.tex:330–341](../sections/app-obligations.tex#L330); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:871–922](../sections/app-obligations.tex#L871).
+- Proofs: [sections/app-obligations.tex:871–923](../sections/app-obligations.tex#L871).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.21](#str-238), [Theorem C.11](#str-233), [Theorem C.6](#str-228).
 - Cites sections: `sec:finite-symbols`.
 - Cited by: [Proposition C.20](#str-311).
-- Fingerprint `c81e3b7e537e1ae0`, proofs `f7173a44f1f5c7cf`.
+- Fingerprint `c81e3b7e537e1ae0`, proofs `ebf07240b3c296ed`.
 
 ```latex
 \leavevmode
@@ -9715,7 +9715,7 @@ finite.
 <a id="str-308"></a>
 
 - Label `prop:whole-basis`; [sections/app-obligations.tex:409–418](../sections/app-obligations.tex#L409); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:924–1004](../sections/app-obligations.tex#L924).
+- Proofs: [sections/app-obligations.tex:925–1005](../sections/app-obligations.tex#L925).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.19](#str-237), [Lemma C.21](#str-238), [Corollary C.9](#str-231).
 - Cited by: [Remark C.18](#str-310).
@@ -9737,7 +9737,7 @@ variables off $\pi$.
 <a id="str-309"></a>
 
 - Label `rem:small-bases`; [sections/app-obligations.tex:425–433](../sections/app-obligations.tex#L425); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:1006–1043](../sections/app-obligations.tex#L1006).
+- Proofs: [sections/app-obligations.tex:1007–1044](../sections/app-obligations.tex#L1007).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.14](#str-235), [Lemma C.21](#str-238).
 - Fingerprint `5c90768e9342a640`, proofs `7c5896304768e778`.
@@ -9800,10 +9800,10 @@ to variants.
 <a id="str-311"></a>
 
 - Label `prop:basis-cost`; [sections/app-obligations.tex:494–499](../sections/app-obligations.tex#L494); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:1045–1084](../sections/app-obligations.tex#L1045).
+- Proofs: [sections/app-obligations.tex:1046–1087](../sections/app-obligations.tex#L1046).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.19](#str-237), [Proposition C.13](#str-307).
-- Fingerprint `5106be46ebbf6dec`, proofs `a6622e3ee082ca0f`.
+- Fingerprint `5106be46ebbf6dec`, proofs `c717bc3fd5328b8b`.
 
 ```latex
 Deciding, for a finite set of terms $S$ and a term $m$, whether $m$ is most
@@ -10134,9 +10134,9 @@ only. The two are not variants, so the swap wire cannot be executed on
 sets, with stubs or with labels and support.
 ```
 
-### sections/app-proofs-plain.tex:2472
+### sections/app-proofs-plain.tex:2473
 
-- [sections/app-proofs-plain.tex:2472–2480](../sections/app-proofs-plain.tex#L2472); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- [sections/app-proofs-plain.tex:2473–2481](../sections/app-proofs-plain.tex#L2473); Section A.6 (Proofs for Section~\ref{sec:plain}).
 - Status: by hand, proof in the paper
 - Fingerprint `49af2102099536e8`.
 
