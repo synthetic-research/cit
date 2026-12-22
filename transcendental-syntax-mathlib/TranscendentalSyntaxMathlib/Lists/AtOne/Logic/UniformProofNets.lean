@@ -24,7 +24,8 @@ Lemma 5.3 holds for mix nets too.
   and for every class of interpretations by tight types; `ProofNets` proves it for the linkings of
   proofs. The lemma's clause for mix nets (Paper III (Logic) at main 1bc4e5e9), at every focus
   that accepts sums, follows from Fleury and Retoré's theorem (`IsMixNet.proofLinking` in
-  `MixNets`), for tight types as well.
+  `MixNets`), for tight types as well. `Foci` applies it at `F_fin`, `F_GoI` and `F_set`, which
+  accept sums.
 * **Tight types at F_rec, for a formula** (`uniformPoints_tight_eq`): the theorem (LOG-154, being
   placed in Paper III (Logic) Section 5.6) for a formula with distinct leaves, with `c_0 = n` other
   than the record mark `m`: its uniform points at `F_rec` in the tight interpretations are exactly
@@ -127,7 +128,9 @@ focus that accepts sums: the series of a mix net of `F` is a uniform point of `F
 of interpretations by tight types. Fleury and Retoré's theorem (`IsMixNet.proofLinking`) gives a
 proof with mix, to which `linkingSeries_mem_uniformPoints` applies. As for proof nets, the lemma
 is stated here for tight types, where the paper states it for interval types, hence for tight
-types; that `F_fin`, `F_GoI` and `F_set` accept sums, as the paper notes, is not checked here. -/
+types. That `F_fin`, `F_GoI` and `F_set` accept sums, as the paper notes, is proved in `Foci`
+(`finAccepts_acceptsSums`, `goiAccepts_acceptsSums`, `setAccepts_acceptsSums`), with this lemma
+at each of them. -/
 theorem IsMixNet.linkingSeries_mem_uniformPoints {q : Series Sym → Prop} {o : Sym}
     {atom : Sym → Atom} {s : Sym → Sign} {C : Set (Interpretation Atom Sym)} (hq : AcceptsSums q)
     (hC : C ⊆ tightInterpretations o) {F : Formula Sym} {L : Finset (Sym × Sym)}
