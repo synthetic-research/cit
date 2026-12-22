@@ -120,7 +120,7 @@ label = "lem:A2"
 label = "def:forget"
 
 [STR-039]
-label = "prop:presentations-equivalent"
+label = "prop:obligations-equivalent"
 
 [STR-040]
 label = "def:pruning"

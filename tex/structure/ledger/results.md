@@ -33,30 +33,30 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-017](#str-017) | Definition 2.13 | Completeness |  |  | [sections/s2-calculus.tex:500](../sections/s2-calculus.tex#L500) |
 | [STR-018](#str-018) | Definition 3.1 | Labelled expressions |  |  | [sections/s3-remember.tex:109](../sections/s3-remember.tex#L109) |
 | [STR-019](#str-019) | Definition 3.2 | Requirement |  |  | [sections/s3-remember.tex:136](../sections/s3-remember.tex#L136) |
-| [STR-020](#str-020) | Definition 3.3 | `The groupoid $\Rc$` |  |  | [sections/s3-remember.tex:183](../sections/s3-remember.tex#L183) |
-| [STR-021](#str-021) | Definition 3.4 | Programmes |  |  | [sections/s3-remember.tex:202](../sections/s3-remember.tex#L202) |
-| [STR-022](#str-022) | Definition 3.5 | Presentations |  |  | [sections/s3-remember.tex:224](../sections/s3-remember.tex#L224) |
-| [STR-023](#str-023) | Definition 3.6 | Plain programmes as programmes, sums |  |  | [sections/s3-remember.tex:242](../sections/s3-remember.tex#L242) |
-| [STR-024](#str-024) | Definition 3.7 | Interactions over programmes |  |  | [sections/s3-remember.tex:271](../sections/s3-remember.tex#L271) |
-| [STR-025](#str-025) | Definition 3.8 | Residuals |  |  | [sections/s3-remember.tex:296](../sections/s3-remember.tex#L296) |
-| [STR-026](#str-026) | Definition 3.9 | The two completions |  |  | [sections/s3-remember.tex:319](../sections/s3-remember.tex#L319) |
-| [STR-027](#str-027) | Proposition 3.10 |  | partly Lean | 9 | [sections/s3-remember.tex:347](../sections/s3-remember.tex#L347) |
-| [STR-028](#str-028) | Definition 3.11 | Isomorphisms |  |  | [sections/s3-remember.tex:374](../sections/s3-remember.tex#L374) |
-| [STR-029](#str-029) | Definition 3.12 | The interaction groupoid |  |  | [sections/s3-remember.tex:398](../sections/s3-remember.tex#L398) |
-| [STR-030](#str-030) | Lemma 3.13 | Transport | by hand |  | [sections/s3-remember.tex:418](../sections/s3-remember.tex#L418) |
-| [STR-031](#str-031) | Proposition 3.14 | The residual functor | partly Lean | 1 | [sections/s3-remember.tex:445](../sections/s3-remember.tex#L445) |
-| [STR-032](#str-032) | Definition 3.15 | Execution |  |  | [sections/s3-remember.tex:475](../sections/s3-remember.tex#L475) |
-| [STR-033](#str-033) | Proposition 3.16 |  | by hand |  | [sections/s3-remember.tex:492](../sections/s3-remember.tex#L492) |
-| [STR-034](#str-034) | Fact 3.17 | Covers | Lean | 4 | [sections/s3-remember.tex:521](../sections/s3-remember.tex#L521) |
-| [STR-035](#str-035) | Corollary 3.18 | Residuals never link | by hand |  | [sections/s3-remember.tex:537](../sections/s3-remember.tex#L537) |
-| [STR-036](#str-036) | Definition 3.19 | `Equivalence over $\Rc$` |  |  | [sections/s3-remember.tex:571](../sections/s3-remember.tex#L571) |
-| [STR-037](#str-037) | Lemma 3.20 | Execution respects equivalence | by hand |  | [sections/s3-remember.tex:586](../sections/s3-remember.tex#L586) |
-| [STR-038](#str-038) | Definition 3.21 | Forgetting |  |  | [sections/s3-remember.tex:609](../sections/s3-remember.tex#L609) |
-| [STR-039](#str-039) | Proposition 3.22 | Equivalent presentations | by hand |  | [sections/s3-remember.tex:635](../sections/s3-remember.tex#L635) |
-| [STR-040](#str-040) | Definition 3.23 | Pruning |  |  | [sections/s3-remember.tex:688](../sections/s3-remember.tex#L688) |
-| [STR-041](#str-041) | Lemma 3.24 | Pruning | by hand |  | [sections/s3-remember.tex:698](../sections/s3-remember.tex#L698) |
-| [STR-042](#str-042) | Proposition 3.25 | Executing private symbols | partly Lean | 1 | [sections/s3-remember.tex:714](../sections/s3-remember.tex#L714) |
-| [STR-043](#str-043) | Example 3.26 | Labels and requirements at work | partly Lean | 3 | [sections/s3-remember.tex:745](../sections/s3-remember.tex#L745) |
+| [STR-020](#str-020) | Definition 3.3 | `The groupoid $\Rc$` |  |  | [sections/s3-remember.tex:184](../sections/s3-remember.tex#L184) |
+| [STR-021](#str-021) | Definition 3.4 | Programmes |  |  | [sections/s3-remember.tex:203](../sections/s3-remember.tex#L203) |
+| [STR-022](#str-022) | Definition 3.5 | Presentations |  |  | [sections/s3-remember.tex:225](../sections/s3-remember.tex#L225) |
+| [STR-023](#str-023) | Definition 3.6 | Plain programmes as programmes, sums |  |  | [sections/s3-remember.tex:243](../sections/s3-remember.tex#L243) |
+| [STR-024](#str-024) | Definition 3.7 | Interactions over programmes |  |  | [sections/s3-remember.tex:272](../sections/s3-remember.tex#L272) |
+| [STR-025](#str-025) | Definition 3.8 | Residuals |  |  | [sections/s3-remember.tex:297](../sections/s3-remember.tex#L297) |
+| [STR-026](#str-026) | Definition 3.9 | The two completions |  |  | [sections/s3-remember.tex:320](../sections/s3-remember.tex#L320) |
+| [STR-027](#str-027) | Proposition 3.10 |  | partly Lean | 9 | [sections/s3-remember.tex:348](../sections/s3-remember.tex#L348) |
+| [STR-028](#str-028) | Definition 3.11 | Isomorphisms |  |  | [sections/s3-remember.tex:375](../sections/s3-remember.tex#L375) |
+| [STR-029](#str-029) | Definition 3.12 | The interaction groupoid |  |  | [sections/s3-remember.tex:399](../sections/s3-remember.tex#L399) |
+| [STR-030](#str-030) | Lemma 3.13 | Transport | by hand |  | [sections/s3-remember.tex:419](../sections/s3-remember.tex#L419) |
+| [STR-031](#str-031) | Proposition 3.14 | The residual functor | partly Lean | 1 | [sections/s3-remember.tex:446](../sections/s3-remember.tex#L446) |
+| [STR-032](#str-032) | Definition 3.15 | Execution |  |  | [sections/s3-remember.tex:476](../sections/s3-remember.tex#L476) |
+| [STR-033](#str-033) | Proposition 3.16 |  | by hand |  | [sections/s3-remember.tex:493](../sections/s3-remember.tex#L493) |
+| [STR-034](#str-034) | Fact 3.17 | Covers | Lean | 4 | [sections/s3-remember.tex:522](../sections/s3-remember.tex#L522) |
+| [STR-035](#str-035) | Corollary 3.18 | Residuals never link | by hand |  | [sections/s3-remember.tex:538](../sections/s3-remember.tex#L538) |
+| [STR-036](#str-036) | Definition 3.19 | `Equivalence over $\Rc$` |  |  | [sections/s3-remember.tex:572](../sections/s3-remember.tex#L572) |
+| [STR-037](#str-037) | Lemma 3.20 | Execution respects equivalence | by hand |  | [sections/s3-remember.tex:587](../sections/s3-remember.tex#L587) |
+| [STR-038](#str-038) | Definition 3.21 | Forgetting |  |  | [sections/s3-remember.tex:610](../sections/s3-remember.tex#L610) |
+| [STR-039](#str-039) | Proposition 3.22 | Equivalent obligations | by hand |  | [sections/s3-remember.tex:636](../sections/s3-remember.tex#L636) |
+| [STR-040](#str-040) | Definition 3.23 | Pruning |  |  | [sections/s3-remember.tex:689](../sections/s3-remember.tex#L689) |
+| [STR-041](#str-041) | Lemma 3.24 | Pruning | by hand |  | [sections/s3-remember.tex:699](../sections/s3-remember.tex#L699) |
+| [STR-042](#str-042) | Proposition 3.25 | Executing private symbols | partly Lean | 1 | [sections/s3-remember.tex:715](../sections/s3-remember.tex#L715) |
+| [STR-043](#str-043) | Example 3.26 | Labels and requirements at work | partly Lean | 3 | [sections/s3-remember.tex:746](../sections/s3-remember.tex#L746) |
 | [STR-044](#str-044) | Example 4.1 | A context that uses the first stage |  |  | [sections/s4-staging.tex:13](../sections/s4-staging.tex#L13) |
 | [STR-045](#str-045) | Definition 4.2 | Contraction systems |  |  | [sections/s4-staging.tex:59](../sections/s4-staging.tex#L59) |
 | [STR-046](#str-046) | Lemma 4.3 | Contraction of products | by hand |  | [sections/s4-staging.tex:140](../sections/s4-staging.tex#L140) |
@@ -325,23 +325,23 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-224](#str-224) | Lemma C.2 | Generalisations | by hand |  | [sections/app-obligations.tex:64](../sections/app-obligations.tex#L64) |
 | [STR-225](#str-225) | Definition C.3 | Enough fresh symbols |  |  | [sections/app-obligations.tex:80](../sections/app-obligations.tex#L80) |
 | [STR-226](#str-226) | Theorem C.4 | Inclusion of requirements | by hand |  | [sections/app-obligations.tex:94](../sections/app-obligations.tex#L94) |
-| [STR-227](#str-227) | Theorem C.5 | Most general literals | by hand |  | [sections/app-obligations.tex:108](../sections/app-obligations.tex#L108) |
+| [STR-227](#str-227) | Theorem C.5 | Most general obligations | by hand |  | [sections/app-obligations.tex:108](../sections/app-obligations.tex#L108) |
 | [STR-228](#str-228) | Theorem C.6 | Requirement reads ground instances | by hand |  | [sections/app-obligations.tex:144](../sections/app-obligations.tex#L144) |
-| [STR-229](#str-229) | Definition C.7 | Hull and basis |  |  | [sections/app-obligations.tex:167](../sections/app-obligations.tex#L167) |
-| [STR-230](#str-230) | Proposition C.8 | The hull | by hand |  | [sections/app-obligations.tex:184](../sections/app-obligations.tex#L184) |
-| [STR-231](#str-231) | Corollary C.9 | The basis | by hand |  | [sections/app-obligations.tex:200](../sections/app-obligations.tex#L200) |
-| [STR-232](#str-232) | Example C.10 | Fresh symbols are needed | by hand |  | [sections/app-obligations.tex:224](../sections/app-obligations.tex#L224) |
-| [STR-233](#str-233) | Theorem C.11 | Deciding the hull | by hand |  | [sections/app-obligations.tex:291](../sections/app-obligations.tex#L291) |
-| [STR-234](#str-234) | Corollary C.12 | Deciding equivalence | by hand |  | [sections/app-obligations.tex:308](../sections/app-obligations.tex#L308) |
-| [STR-307](#str-307) | Proposition C.13 | The cost of the hull | by hand |  | [sections/app-obligations.tex:337](../sections/app-obligations.tex#L337) |
-| [STR-235](#str-235) | Proposition C.14 | Linear arguments | by hand |  | [sections/app-obligations.tex:355](../sections/app-obligations.tex#L355) |
-| [STR-236](#str-236) | Example C.15 | An infinite basis | by hand |  | [sections/app-obligations.tex:373](../sections/app-obligations.tex#L373) |
-| [STR-308](#str-308) | Proposition C.16 | A basis described in full | by hand |  | [sections/app-obligations.tex:416](../sections/app-obligations.tex#L416) |
-| [STR-309](#str-309) | Remark C.17 | Small sets have finite bases | by hand |  | [sections/app-obligations.tex:432](../sections/app-obligations.tex#L432) |
-| [STR-310](#str-310) | Remark C.18 | Finite descriptions | by hand |  | [sections/app-obligations.tex:446](../sections/app-obligations.tex#L446) |
-| [STR-237](#str-237) | Proposition C.19 | Membership in the basis | by hand |  | [sections/app-obligations.tex:489](../sections/app-obligations.tex#L489) |
-| [STR-311](#str-311) | Proposition C.20 | The cost of the basis | by hand |  | [sections/app-obligations.tex:501](../sections/app-obligations.tex#L501) |
-| [STR-238](#str-238) | Lemma C.21 | Separating instances | by hand |  | [sections/app-obligations.tex:522](../sections/app-obligations.tex#L522) |
+| [STR-229](#str-229) | Definition C.7 | Hull and basis |  |  | [sections/app-obligations.tex:168](../sections/app-obligations.tex#L168) |
+| [STR-230](#str-230) | Proposition C.8 | The hull | by hand |  | [sections/app-obligations.tex:185](../sections/app-obligations.tex#L185) |
+| [STR-231](#str-231) | Corollary C.9 | The basis | by hand |  | [sections/app-obligations.tex:201](../sections/app-obligations.tex#L201) |
+| [STR-232](#str-232) | Example C.10 | Fresh symbols are needed | by hand |  | [sections/app-obligations.tex:225](../sections/app-obligations.tex#L225) |
+| [STR-233](#str-233) | Theorem C.11 | Deciding the hull | by hand |  | [sections/app-obligations.tex:292](../sections/app-obligations.tex#L292) |
+| [STR-234](#str-234) | Corollary C.12 | Deciding equivalence | by hand |  | [sections/app-obligations.tex:309](../sections/app-obligations.tex#L309) |
+| [STR-307](#str-307) | Proposition C.13 | The cost of the hull | by hand |  | [sections/app-obligations.tex:338](../sections/app-obligations.tex#L338) |
+| [STR-235](#str-235) | Proposition C.14 | Linear arguments | by hand |  | [sections/app-obligations.tex:356](../sections/app-obligations.tex#L356) |
+| [STR-236](#str-236) | Example C.15 | An infinite basis | by hand |  | [sections/app-obligations.tex:374](../sections/app-obligations.tex#L374) |
+| [STR-308](#str-308) | Proposition C.16 | A basis described in full | by hand |  | [sections/app-obligations.tex:417](../sections/app-obligations.tex#L417) |
+| [STR-309](#str-309) | Remark C.17 | Small sets have finite bases | by hand |  | [sections/app-obligations.tex:433](../sections/app-obligations.tex#L433) |
+| [STR-310](#str-310) | Remark C.18 | Finite descriptions | by hand |  | [sections/app-obligations.tex:447](../sections/app-obligations.tex#L447) |
+| [STR-237](#str-237) | Proposition C.19 | Membership in the basis | by hand |  | [sections/app-obligations.tex:490](../sections/app-obligations.tex#L490) |
+| [STR-311](#str-311) | Proposition C.20 | The cost of the basis | by hand |  | [sections/app-obligations.tex:502](../sections/app-obligations.tex#L502) |
+| [STR-238](#str-238) | Lemma C.21 | Separating instances | by hand |  | [sections/app-obligations.tex:523](../sections/app-obligations.tex#L523) |
 
 ## Entries
 
@@ -821,7 +821,7 @@ $[(e_1 \mid e_1), \dots, (e_n \mid e_n)]$.
 
 - Label `def:requirement`; [sections/s3-remember.tex:136–147](../sections/s3-remember.tex#L136); Section 3.2 (Under structural maximality, labels and requirements).
 - Cited by: [Theorem C.6](#str-228).
-- Fingerprint `417d0e8e4b0f5d6f`.
+- Fingerprint `e5f61d361e12fd1a`.
 
 ```latex
 A \emph{requirement} is a set of literals closed under renaming. For a set
@@ -831,8 +831,8 @@ are
 \Req(O) &:= \{ \ell : \ell \dual o \text{ for some literal } o \in O \},\\
 \Req_A(O) &:= \{ \ell \in \Req(O) : \sym(\ell) \in A \}.
 \end{leftdisplay}
-$\Req(O)$ is a requirement, and $O$ \emph{presents} it, or is a
-\emph{presentation} of it. A requirement $\selr$ is \emph{ground} when a
+$\Req(O)$ is a requirement; $O$ \emph{presents} it, and $O$ is then a set
+of \emph{obligations} for it. A requirement $\selr$ is \emph{ground} when a
 literal lies in $\selr$ exactly when one of its ground instances does.
 ```
 
@@ -840,7 +840,7 @@ literal lies in $\selr$ exactly when one of its ground instances does.
 
 <a id="str-020"></a>
 
-- Label `def:R`; [sections/s3-remember.tex:183–193](../sections/s3-remember.tex#L183); Section 3.3 (Programmes).
+- Label `def:R`; [sections/s3-remember.tex:184–194](../sections/s3-remember.tex#L184); Section 3.3 (Programmes).
 - Cited by: [Lemma 4.5](#str-048).
 - Fingerprint `62ab86831bbc9a5b`.
 
@@ -860,7 +860,7 @@ up to variants.
 
 <a id="str-021"></a>
 
-- Label `def:programme`; [sections/s3-remember.tex:202–216](../sections/s3-remember.tex#L202); Section 3.3 (Programmes).
+- Label `def:programme`; [sections/s3-remember.tex:203–217](../sections/s3-remember.tex#L203); Section 3.3 (Programmes).
 - Fingerprint `3c25af077c781ebb`.
 
 ```latex
@@ -883,7 +883,7 @@ The last condition is the \emph{representation invariant}.
 
 <a id="str-022"></a>
 
-- Label `def:presentation`; [sections/s3-remember.tex:224–236](../sections/s3-remember.tex#L224); Section 3.3 (Programmes).
+- Label `def:presentation`; [sections/s3-remember.tex:225–237](../sections/s3-remember.tex#L225); Section 3.3 (Programmes).
 - Fingerprint `2bf967a0a625c61b`.
 
 ```latex
@@ -904,7 +904,7 @@ $\selr = \Req(X)$.
 
 <a id="str-023"></a>
 
-- Label `def:clauses`; [sections/s3-remember.tex:242–253](../sections/s3-remember.tex#L242); Section 3.3 (Programmes).
+- Label `def:clauses`; [sections/s3-remember.tex:243–254](../sections/s3-remember.tex#L243); Section 3.3 (Programmes).
 - Cites: [Definition 2.9](#str-013).
 - Fingerprint `e997f655ac96a9e6`.
 
@@ -925,7 +925,7 @@ literals of $\Req(X)$ whose symbol is in $A$. A programme $X$ is
 
 <a id="str-024"></a>
 
-- Label `def:interaction`; [sections/s3-remember.tex:271–288](../sections/s3-remember.tex#L271); Section 3.3 (Programmes).
+- Label `def:interaction`; [sections/s3-remember.tex:272–289](../sections/s3-remember.tex#L272); Section 3.3 (Programmes).
 - Cites: [Definition 2.10](#str-014).
 - Cited by: [Proposition 3.10](#str-027), [Lemma 4.12](#str-055).
 - Fingerprint `4090f0d7f1669bdc`.
@@ -953,7 +953,7 @@ means relative to $\Req(O)$.
 
 <a id="str-025"></a>
 
-- Label `def:solvable`; [sections/s3-remember.tex:296–308](../sections/s3-remember.tex#L296); Section 3.3 (Programmes).
+- Label `def:solvable`; [sections/s3-remember.tex:297–309](../sections/s3-remember.tex#L297); Section 3.3 (Programmes).
 - Cited by: [Lemma 4.5](#str-048), [Lemma 4.12](#str-055).
 - Fingerprint `18c643f19207feb5`.
 
@@ -975,7 +975,7 @@ r(\Gamma) &:= \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
 
 <a id="str-026"></a>
 
-- Label `def:completion`; [sections/s3-remember.tex:319–330](../sections/s3-remember.tex#L319); Section 3.3 (Programmes).
+- Label `def:completion`; [sections/s3-remember.tex:320–331](../sections/s3-remember.tex#L320); Section 3.3 (Programmes).
 - Cited by: [Proposition 3.10](#str-027), [Proposition 4.41](#str-084), [Definition 5.10](#str-094), [Corollary 6.33](#str-128), [Definition 7.2](#str-136), [Lemma 7.8](#str-142), [Lemma A.12](#str-187), [Proposition A.83](#str-210).
 - Fingerprint `d079c1fb13809367`.
 
@@ -996,8 +996,8 @@ on $A$ relative to $\Req(X^\gamma)$.
 
 <a id="str-027"></a>
 
-- Label `prop:embedding`; [sections/s3-remember.tex:347–354](../sections/s3-remember.tex#L347); Section 3.3 (Programmes).
-- Proofs: [sections/s3-remember.tex:363–368](../sections/s3-remember.tex#L363).
+- Label `prop:embedding`; [sections/s3-remember.tex:348–355](../sections/s3-remember.tex#L348); Section 3.3 (Programmes).
+- Proofs: [sections/s3-remember.tex:364–369](../sections/s3-remember.tex#L364).
 - Status: partly Lean: the agreement with the library's execution of plain programmes, EnrichedObject.embedding, EnrichedObject.embedding_union, EnrichedObject.accepted_embed, EnrichedObject.complete_embed, EnrichedObject.embedClass, EnrichedObject.embedClassInv, EnrichedObject.resolvent_embedClass, EnrichedObject.residual_embed_values, EnrichedObject.residual_embed_labels, at main 8438f77d; by hand: the statement, which restates the definitions, proof in the paper
 - Lean: [`EnrichedObject.embedding`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L150), [`EnrichedObject.embedding_union`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L162), [`EnrichedObject.accepted_embed`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L62), [`EnrichedObject.complete_embed`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L54), [`EnrichedObject.embedClass`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L102), [`EnrichedObject.embedClassInv`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L108), [`EnrichedObject.resolvent_embedClass`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L131), [`EnrichedObject.residual_embed_values`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L78), [`EnrichedObject.residual_embed_labels`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L84).
 - Cites: [Definition 3.7](#str-024), [Definition 3.9](#str-026).
@@ -1017,7 +1017,7 @@ of the values.
 
 <a id="str-028"></a>
 
-- Label `def:iso`; [sections/s3-remember.tex:374–385](../sections/s3-remember.tex#L374); Section 3.3 (Programmes).
+- Label `def:iso`; [sections/s3-remember.tex:375–386](../sections/s3-remember.tex#L375); Section 3.3 (Programmes).
 - Cited by: [Definition 4.10](#str-053), [Lemma 4.12](#str-055), [Proposition 7.26](#str-156).
 - Fingerprint `ff1acde70d4c7c8f`.
 
@@ -1038,7 +1038,7 @@ by $(\phi', g') \circ (\phi, g) := (\phi' \phi, (g'_{\phi(v)} g_v)_v)$. A
 
 <a id="str-029"></a>
 
-- Label `def:groupoid`; [sections/s3-remember.tex:398–411](../sections/s3-remember.tex#L398); Section 3.4 (Execution is a programme).
+- Label `def:groupoid`; [sections/s3-remember.tex:399–412](../sections/s3-remember.tex#L399); Section 3.4 (Execution is a programme).
 - Fingerprint `0025b170b2cabe21`.
 
 ```latex
@@ -1060,7 +1060,7 @@ $\{f\}$ where a set of symbols is expected.
 
 <a id="str-030"></a>
 
-- Label `lem:transport`; [sections/s3-remember.tex:418–432](../sections/s3-remember.tex#L418); Section 3.4 (Execution is a programme).
+- Label `lem:transport`; [sections/s3-remember.tex:419–433](../sections/s3-remember.tex#L419); Section 3.4 (Execution is a programme).
 - Proofs: [sections/app-proofs-remember.tex:6–53](../sections/app-proofs-remember.tex#L6).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.3](#str-007).
@@ -1087,7 +1087,7 @@ requirement $\selr$:
 
 <a id="str-031"></a>
 
-- Label `prop:groupoid`; [sections/s3-remember.tex:445–462](../sections/s3-remember.tex#L445); Section 3.4 (Execution is a programme).
+- Label `prop:groupoid`; [sections/s3-remember.tex:446–463](../sections/s3-remember.tex#L446); Section 3.4 (Execution is a programme).
 - Proofs: [sections/app-proofs-remember.tex:57–80](../sections/app-proofs-remember.tex#L57).
 - Status: partly Lean: for plain programmes, the plain residuals of isomorphic interactions are variants (Interaction.Iso.resolvent_variant), at main 8438f77d; by hand: the rest, proof in the paper
 - Lean: [`Interaction.Iso.resolvent_variant`](../../../transcendental-syntax/TranscendentalSyntax/Interactions/Invariance.lean#L342).
@@ -1118,7 +1118,7 @@ Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
 
 <a id="str-032"></a>
 
-- Label `def:execution`; [sections/s3-remember.tex:475–490](../sections/s3-remember.tex#L475); Section 3.4 (Execution is a programme).
+- Label `def:execution`; [sections/s3-remember.tex:476–491](../sections/s3-remember.tex#L476); Section 3.4 (Execution is a programme).
 - Cites: [Proposition 3.14](#str-031).
 - Cited by: [Corollary 5.12](#str-096).
 - Fingerprint `3153249337a4ee8d`.
@@ -1144,8 +1144,8 @@ $X_A + Y$ is $(X_A) + Y$.
 
 <a id="str-033"></a>
 
-- Label `prop:execution-programme`; [sections/s3-remember.tex:492–495](../sections/s3-remember.tex#L492); Section 3.4 (Execution is a programme).
-- Proofs: [sections/s3-remember.tex:498–504](../sections/s3-remember.tex#L498).
+- Label `prop:execution-programme`; [sections/s3-remember.tex:493–496](../sections/s3-remember.tex#L493); Section 3.4 (Execution is a programme).
+- Proofs: [sections/s3-remember.tex:499–505](../sections/s3-remember.tex#L499).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.14](#str-031).
 - Cited by: [Lemma 3.24](#str-041), [Proposition 3.25](#str-042), [Theorem 4.32](#str-075), [Corollary 6.33](#str-128), [Theorem 6.38](#str-133), [Theorem 7.9](#str-143), [Lemma A.2](#str-179), [Corollary A.7](#str-184), [Proposition A.9](#str-276), [Lemma A.20](#str-263), [Proposition A.55](#str-198).
@@ -1160,7 +1160,7 @@ is a label of $X$.
 
 <a id="str-034"></a>
 
-- Label `fact:covers`; [sections/s3-remember.tex:521–527](../sections/s3-remember.tex#L521); Section 3.4 (Execution is a programme).
+- Label `fact:covers`; [sections/s3-remember.tex:522–528](../sections/s3-remember.tex#L522); Section 3.4 (Execution is a programme).
 - Status: Lean Execution.not_finiteClasses_of_not_isBridge, Execution.isTree_of_finiteClasses, Interaction.IsTree.not_loop, Interaction.IsTree.not_parallel, at main 8438f77d
 - Lean: [`Execution.not_finiteClasses_of_not_isBridge`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Covers.lean#L429), [`Execution.isTree_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Covers.lean#L445), [`Interaction.IsTree.not_loop`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Trees.lean#L156), [`Interaction.IsTree.not_parallel`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Trees.lean#L162).
 - Cited by: [Theorem 6.8](#str-108), [Corollary 6.12](#str-112), [Theorem 7.10](#str-144), [Theorem 7.16](#str-150), [Proposition 8.9](#str-166), [Proposition 8.12](#str-169), [Theorem A.67](#str-204), [Theorem A.68](#str-205).
@@ -1178,8 +1178,8 @@ tree: it has no cycle, no loop and no parallel links.
 
 <a id="str-035"></a>
 
-- Label `cor:exposed`; [sections/s3-remember.tex:537–547](../sections/s3-remember.tex#L537); Section 3.4 (Execution is a programme).
-- Proofs: [sections/s3-remember.tex:550–559](../sections/s3-remember.tex#L550).
+- Label `cor:exposed`; [sections/s3-remember.tex:538–548](../sections/s3-remember.tex#L538); Section 3.4 (Execution is a programme).
+- Proofs: [sections/s3-remember.tex:551–560](../sections/s3-remember.tex#L551).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Theorem A.67](#str-204), [Proposition A.76](#str-321).
@@ -1201,7 +1201,7 @@ of $\Gamma'$ whose values are literals. Then
 
 <a id="str-036"></a>
 
-- Label `def:equivalence`; [sections/s3-remember.tex:571–576](../sections/s3-remember.tex#L571); Section 3.4 (Execution is a programme).
+- Label `def:equivalence`; [sections/s3-remember.tex:572–577](../sections/s3-remember.tex#L572); Section 3.4 (Execution is a programme).
 - Cited by: [Proposition 4.31](#str-074), [Lemma A.17](#str-190), [Proposition A.83](#str-210).
 - Fingerprint `f809da8ef403a1f2`.
 
@@ -1216,7 +1216,7 @@ degrees and $\Req(X) = \Req(Y)$. We write $X \simeq Y$ when there is one.
 
 <a id="str-037"></a>
 
-- Label `lem:A2`; [sections/s3-remember.tex:586–592](../sections/s3-remember.tex#L586); Section 3.4 (Execution is a programme).
+- Label `lem:A2`; [sections/s3-remember.tex:587–593](../sections/s3-remember.tex#L587); Section 3.4 (Execution is a programme).
 - Proofs: [sections/app-proofs-remember.tex:84–125](../sections/app-proofs-remember.tex#L84).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.13](#str-030).
@@ -1235,7 +1235,7 @@ that keeps weights and degrees. In particular $X_A \simeq Y_A$.
 
 <a id="str-038"></a>
 
-- Label `def:forget`; [sections/s3-remember.tex:609–617](../sections/s3-remember.tex#L609); Section 3.4 (Execution is a programme).
+- Label `def:forget`; [sections/s3-remember.tex:610–618](../sections/s3-remember.tex#L610); Section 3.4 (Execution is a programme).
 - Cited by: [Lemma 7.8](#str-142).
 - Fingerprint `8f8ee79bc44bbff9`.
 
@@ -1249,12 +1249,12 @@ For a programme $X$ with a skeletal presentation $(L, \selr, w, G)$,
 \end{enumerate}
 ```
 
-### STR-039: Proposition 3.22 (Equivalent presentations)
+### STR-039: Proposition 3.22 (Equivalent obligations)
 
 <a id="str-039"></a>
 
-- Label `prop:presentations-equivalent`; [sections/s3-remember.tex:635–654](../sections/s3-remember.tex#L635); Section 3.5 (The requirement after execution).
-- Proofs: [sections/s3-remember.tex:657–669](../sections/s3-remember.tex#L657).
+- Label `prop:obligations-equivalent`; [sections/s3-remember.tex:636–655](../sections/s3-remember.tex#L636); Section 3.5 (The requirement after execution).
+- Proofs: [sections/s3-remember.tex:658–670](../sections/s3-remember.tex#L658).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Fingerprint `947de0afd2120571`, proofs `4d4c728741dd685d`.
@@ -1283,7 +1283,7 @@ an instance, can only add required literals.
 
 <a id="str-040"></a>
 
-- Label `def:pruning`; [sections/s3-remember.tex:688–696](../sections/s3-remember.tex#L688); Section 3.5 (The requirement after execution).
+- Label `def:pruning`; [sections/s3-remember.tex:689–697](../sections/s3-remember.tex#L689); Section 3.5 (The requirement after execution).
 - Cited by: [Theorem 6.9](#str-109).
 - Fingerprint `9b6fbd9f52f08efe`.
 
@@ -1301,7 +1301,7 @@ $X$ for $H'$.
 
 <a id="str-041"></a>
 
-- Label `lem:pruning`; [sections/s3-remember.tex:698–706](../sections/s3-remember.tex#L698); Section 3.5 (The requirement after execution).
+- Label `lem:pruning`; [sections/s3-remember.tex:699–707](../sections/s3-remember.tex#L699); Section 3.5 (The requirement after execution).
 - Proofs: [sections/app-proofs-remember.tex:129–152](../sections/app-proofs-remember.tex#L129).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.16](#str-033).
@@ -1323,7 +1323,7 @@ same executions.
 
 <a id="str-042"></a>
 
-- Label `prop:private-execution`; [sections/s3-remember.tex:714–728](../sections/s3-remember.tex#L714); Section 3.5 (The requirement after execution).
+- Label `prop:private-execution`; [sections/s3-remember.tex:715–729](../sections/s3-remember.tex#L715); Section 3.5 (The requirement after execution).
 - Proofs: [sections/app-proofs-remember.tex:154–168](../sections/app-proofs-remember.tex#L154).
 - Status: partly Lean: the labelled lists (EnrichedObject.embedding and the declarations of Proposition prop:embedding), at main 8438f77d; by hand: the requirement and its pruning, proof in the paper
 - Lean: [`EnrichedObject.embedding`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L150).
@@ -1351,7 +1351,7 @@ replace $\Req(P)$ beside every programme free of $H$.
 
 <a id="str-043"></a>
 
-- Label `ex:labels-at-work`; [sections/s3-remember.tex:745–791](../sections/s3-remember.tex#L745); Section 3.5 (The requirement after execution).
+- Label `ex:labels-at-work`; [sections/s3-remember.tex:746–792](../sections/s3-remember.tex#L746); Section 3.5 (The requirement after execution).
 - Status: partly Lean: item 1 for the pruned form of P_c, with the requirement presented by {e^+(x)}, given as computed here by hand (EnrichedLabels.hidden): [d] is the only class against T (EnrichedLabels.class_eq_dClass), and r((P + T)_S) = [d] (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the computation of P_c and its pruning, and item 2, proof in the paper
 - Lean: [`EnrichedLabels.hidden`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean#L65), [`EnrichedLabels.class_eq_dClass`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean#L207), [`Examples.Eligibility.direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Eligibility.lean#L437).
 - Cites: [Example 1.3](#str-003).
@@ -7909,7 +7909,7 @@ stuck too, as in Lemma~\ref{lem:stuck} with $\sy q$ in place of $\sy c$.
 - Lean: [`Staging.sameResolvents_preExecution`](../../../transcendental-syntax/TranscendentalSyntax/Staging/RenamingStages.lean#L281).
 - Cites: [Proposition 7.13](#str-147), [Fact 2.6](#str-010), [Proposition 3.16](#str-033), [Proposition 3.10](#str-027).
 - Cites sections: `sec:calculus`.
-- Fingerprint `f83b29964f54f5e8`, proofs `4ee52b93ad14b905`.
+- Fingerprint `f83b29964f54f5e8`, proofs `669c7b703962d584`.
 
 ```latex
 In the setting of Proposition~\ref{prop:H}, with the first stage on $A$
@@ -9425,7 +9425,7 @@ variant of an expression of the other.
 <a id="str-224"></a>
 
 - Label `lem:generalisations`; [sections/app-obligations.tex:64–74](../sections/app-obligations.tex#L64); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:549–575](../sections/app-obligations.tex#L549).
+- Proofs: [sections/app-obligations.tex:550–576](../sections/app-obligations.tex#L550).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem C.5](#str-227), [Corollary C.9](#str-231), [Proposition C.14](#str-235), [Proposition C.19](#str-237).
 - Fingerprint `b1b0370bcbfa1455`, proofs `50a1523d7ee9c92b`.
@@ -9463,7 +9463,7 @@ have.
 <a id="str-226"></a>
 
 - Label `thm:inclusion`; [sections/app-obligations.tex:94–105](../sections/app-obligations.tex#L94); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:577–597](../sections/app-obligations.tex#L577).
+- Proofs: [sections/app-obligations.tex:578–598](../sections/app-obligations.tex#L578).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Theorem C.5](#str-227), [Corollary C.9](#str-231).
@@ -9482,12 +9482,12 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{enumerate}
 ```
 
-### STR-227: Theorem C.5 (Most general literals)
+### STR-227: Theorem C.5 (Most general obligations)
 
 <a id="str-227"></a>
 
 - Label `thm:most-general`; [sections/app-obligations.tex:108–129](../sections/app-obligations.tex#L108); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:599–637](../sections/app-obligations.tex#L599).
+- Proofs: [sections/app-obligations.tex:600–638](../sections/app-obligations.tex#L600).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.2](#str-224), [Theorem C.4](#str-226).
 - Cited by: [Corollary C.9](#str-231), [Example C.10](#str-232).
@@ -9520,13 +9520,13 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 <a id="str-228"></a>
 
-- Label `thm:ground-instances`; [sections/app-obligations.tex:144–160](../sections/app-obligations.tex#L144); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:639–660](../sections/app-obligations.tex#L639).
+- Label `thm:ground-instances`; [sections/app-obligations.tex:144–161](../sections/app-obligations.tex#L144); Section C.1 (Normal forms).
+- Proofs: [sections/app-obligations.tex:640–661](../sections/app-obligations.tex#L640).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.2](#str-019).
 - Cites sections: `remember:requirements`.
 - Cited by: [Proposition A.58](#str-201), [Proposition C.8](#str-230), [Example C.10](#str-232), [Proposition C.13](#str-307).
-- Fingerprint `136ec7271eb1fe52`, proofs `5221619793a59394`.
+- Fingerprint `870161569401850a`, proofs `5221619793a59394`.
 
 ```latex
 Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
@@ -9539,9 +9539,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \item $O$ and $O'$ are equivalent on $A$ exactly when
   $\Gr(O_{f^s}) = \Gr(O'_{f^s})$ for every symbol $f \in A$ and every sign
   $s$.
-\item A requirement has a presentation exactly when it is ground. A ground
-  requirement $\selr$ is presented by the set of the literals $f^s(g)$ such
-  that $f^{\bar s}(g)$ is a ground literal of $\selr$.
+\item A requirement is presented by a set of expressions exactly when it
+  is ground. A ground requirement $\selr$ is presented by the set of the
+  literals $f^s(g)$ such that $f^{\bar s}(g)$ is a ground literal of
+  $\selr$.
 \end{enumerate}
 ```
 
@@ -9549,7 +9550,7 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 <a id="str-229"></a>
 
-- Label `def:hull`; [sections/app-obligations.tex:167–178](../sections/app-obligations.tex#L167); Section C.1 (Normal forms).
+- Label `def:hull`; [sections/app-obligations.tex:168–179](../sections/app-obligations.tex#L168); Section C.1 (Normal forms).
 - Fingerprint `3a9588ecb0b53633`.
 
 ```latex
@@ -9569,8 +9570,8 @@ and the \emph{basis} of $O$ on $A$ is $\Basis_A(O) := \Max(\Hull_A(O))$.
 
 <a id="str-230"></a>
 
-- Label `prop:hull`; [sections/app-obligations.tex:184–197](../sections/app-obligations.tex#L184); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:662–682](../sections/app-obligations.tex#L662).
+- Label `prop:hull`; [sections/app-obligations.tex:185–198](../sections/app-obligations.tex#L185); Section C.1 (Normal forms).
+- Proofs: [sections/app-obligations.tex:663–683](../sections/app-obligations.tex#L663).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.6](#str-228).
 - Cited by: [Corollary C.9](#str-231).
@@ -9595,8 +9596,8 @@ Let $O$ be a set of expressions and $A$ a set of symbols.
 
 <a id="str-231"></a>
 
-- Label `cor:basis`; [sections/app-obligations.tex:200–216](../sections/app-obligations.tex#L200); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:684–716](../sections/app-obligations.tex#L684).
+- Label `cor:basis`; [sections/app-obligations.tex:201–217](../sections/app-obligations.tex#L201); Section C.1 (Normal forms).
+- Proofs: [sections/app-obligations.tex:685–717](../sections/app-obligations.tex#L685).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.2](#str-224), [Proposition C.8](#str-230), [Theorem C.5](#str-227), [Theorem C.4](#str-226).
 - Cited by: [Proposition C.14](#str-235), [Example C.15](#str-236), [Proposition C.16](#str-308), [Proposition C.19](#str-237).
@@ -9624,7 +9625,7 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 <a id="str-232"></a>
 
-- Label `ex:fresh-needed`; [sections/app-obligations.tex:224–262](../sections/app-obligations.tex#L224); Section C.1 (Normal forms).
+- Label `ex:fresh-needed`; [sections/app-obligations.tex:225–263](../sections/app-obligations.tex#L225); Section C.1 (Normal forms).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.6](#str-228), [Theorem C.5](#str-227).
 - Fingerprint `deacd6f06eb76126`.
@@ -9673,8 +9674,8 @@ $\{ \sy a^+(x) \}$.
 
 <a id="str-233"></a>
 
-- Label `thm:deciding-hull`; [sections/app-obligations.tex:291–300](../sections/app-obligations.tex#L291); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:718–751](../sections/app-obligations.tex#L718).
+- Label `thm:deciding-hull`; [sections/app-obligations.tex:292–301](../sections/app-obligations.tex#L292); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:719–752](../sections/app-obligations.tex#L719).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.21](#str-238).
 - Cited by: [Corollary C.12](#str-234), [Proposition C.13](#str-307), [Proposition C.14](#str-235), [Proposition C.19](#str-237).
@@ -9695,8 +9696,8 @@ of a term of $S$.
 
 <a id="str-234"></a>
 
-- Label `cor:deciding-equivalence`; [sections/app-obligations.tex:308–312](../sections/app-obligations.tex#L308); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:315–320](../sections/app-obligations.tex#L315).
+- Label `cor:deciding-equivalence`; [sections/app-obligations.tex:309–313](../sections/app-obligations.tex#L309); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:316–321](../sections/app-obligations.tex#L316).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.11](#str-233).
 - Fingerprint `fa8a079d72440fe4`, proofs `dec676cab4b78929`.
@@ -9711,8 +9712,8 @@ whether a literal lies in $\Hull_A(O)$.
 
 <a id="str-307"></a>
 
-- Label `prop:hull-cost`; [sections/app-obligations.tex:337–348](../sections/app-obligations.tex#L337); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:887–939](../sections/app-obligations.tex#L887).
+- Label `prop:hull-cost`; [sections/app-obligations.tex:338–349](../sections/app-obligations.tex#L338); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:888–940](../sections/app-obligations.tex#L888).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.21](#str-238), [Theorem C.11](#str-233), [Theorem C.6](#str-228).
 - Cites sections: `sec:finite-symbols`.
@@ -9736,8 +9737,8 @@ whether a literal lies in $\Hull_A(O)$.
 
 <a id="str-235"></a>
 
-- Label `prop:linear`; [sections/app-obligations.tex:355–361](../sections/app-obligations.tex#L355); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:753–777](../sections/app-obligations.tex#L753).
+- Label `prop:linear`; [sections/app-obligations.tex:356–362](../sections/app-obligations.tex#L356); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:754–778](../sections/app-obligations.tex#L754).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.11](#str-233), [Lemma C.2](#str-224), [Corollary C.9](#str-231).
 - Cited by: [Remark C.17](#str-309).
@@ -9755,8 +9756,8 @@ $O$ whose literals on $A$ have linear arguments.
 
 <a id="str-236"></a>
 
-- Label `ex:infinite-basis`; [sections/app-obligations.tex:373–395](../sections/app-obligations.tex#L373); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:779–848](../sections/app-obligations.tex#L779).
+- Label `ex:infinite-basis`; [sections/app-obligations.tex:374–396](../sections/app-obligations.tex#L374); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:780–849](../sections/app-obligations.tex#L780).
 - Status: by hand, proof in the paper
 - Cites: [Corollary C.9](#str-231), [Lemma C.21](#str-238).
 - Fingerprint `84966de8efcc60de`, proofs `ecd31ff069a3a165`.
@@ -9789,8 +9790,8 @@ finite.
 
 <a id="str-308"></a>
 
-- Label `prop:whole-basis`; [sections/app-obligations.tex:416–425](../sections/app-obligations.tex#L416); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:941–1021](../sections/app-obligations.tex#L941).
+- Label `prop:whole-basis`; [sections/app-obligations.tex:417–426](../sections/app-obligations.tex#L417); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:942–1022](../sections/app-obligations.tex#L942).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.19](#str-237), [Lemma C.21](#str-238), [Corollary C.9](#str-231).
 - Cited by: [Remark C.18](#str-310).
@@ -9811,8 +9812,8 @@ variables off $\pi$.
 
 <a id="str-309"></a>
 
-- Label `rem:small-bases`; [sections/app-obligations.tex:432–440](../sections/app-obligations.tex#L432); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:1023–1060](../sections/app-obligations.tex#L1023).
+- Label `rem:small-bases`; [sections/app-obligations.tex:433–441](../sections/app-obligations.tex#L433); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:1024–1061](../sections/app-obligations.tex#L1024).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.14](#str-235), [Lemma C.21](#str-238).
 - Fingerprint `5c90768e9342a640`, proofs `7c5896304768e778`.
@@ -9831,8 +9832,8 @@ $2$, not all linear, as $W$ has, over one symbol.
 
 <a id="str-310"></a>
 
-- Label `rem:finite-descriptions`; [sections/app-obligations.tex:446–458](../sections/app-obligations.tex#L446); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:461–475](../sections/app-obligations.tex#L461).
+- Label `rem:finite-descriptions`; [sections/app-obligations.tex:447–459](../sections/app-obligations.tex#L447); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:462–476](../sections/app-obligations.tex#L462).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.16](#str-308).
 - Fingerprint `d009dd50ab846339`, proofs `1e4aa4f43c2acf53`.
@@ -9855,8 +9856,8 @@ basis of $W$, or any infinite basis.
 
 <a id="str-237"></a>
 
-- Label `prop:basis-membership`; [sections/app-obligations.tex:489–495](../sections/app-obligations.tex#L489); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:850–885](../sections/app-obligations.tex#L850).
+- Label `prop:basis-membership`; [sections/app-obligations.tex:490–496](../sections/app-obligations.tex#L490); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:851–886](../sections/app-obligations.tex#L851).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.2](#str-224), [Theorem C.11](#str-233), [Corollary C.9](#str-231).
 - Cited by: [Proposition C.16](#str-308), [Proposition C.20](#str-311).
@@ -9874,8 +9875,8 @@ to variants.
 
 <a id="str-311"></a>
 
-- Label `prop:basis-cost`; [sections/app-obligations.tex:501–506](../sections/app-obligations.tex#L501); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:1062–1103](../sections/app-obligations.tex#L1062).
+- Label `prop:basis-cost`; [sections/app-obligations.tex:502–507](../sections/app-obligations.tex#L502); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:1063–1104](../sections/app-obligations.tex#L1063).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.19](#str-237), [Proposition C.13](#str-307).
 - Fingerprint `5106be46ebbf6dec`, proofs `c717bc3fd5328b8b`.
@@ -9891,8 +9892,8 @@ terms of $S$ are linear.
 
 <a id="str-238"></a>
 
-- Label `lem:separating`; [sections/app-obligations.tex:522–528](../sections/app-obligations.tex#L522); Section C.3 (Proofs).
-- Proofs: [sections/app-obligations.tex:531–547](../sections/app-obligations.tex#L531).
+- Label `lem:separating`; [sections/app-obligations.tex:523–529](../sections/app-obligations.tex#L523); Section C.3 (Proofs).
+- Proofs: [sections/app-obligations.tex:532–548](../sections/app-obligations.tex#L532).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem C.11](#str-233), [Proposition C.13](#str-307), [Example C.15](#str-236), [Proposition C.16](#str-308), [Remark C.17](#str-309).
 - Fingerprint `08aee1492d19a269`, proofs `cf57fd6f44d3bcaa`.

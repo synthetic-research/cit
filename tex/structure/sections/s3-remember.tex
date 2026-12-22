@@ -141,8 +141,8 @@ are
 \Req(O) &:= \{ \ell : \ell \dual o \text{ for some literal } o \in O \},\\
 \Req_A(O) &:= \{ \ell \in \Req(O) : \sym(\ell) \in A \}.
 \end{leftdisplay}
-$\Req(O)$ is a requirement, and $O$ \emph{presents} it, or is a
-\emph{presentation} of it. A requirement $\selr$ is \emph{ground} when a
+$\Req(O)$ is a requirement; $O$ \emph{presents} it, and $O$ is then a set
+of \emph{obligations} for it. A requirement $\selr$ is \emph{ground} when a
 literal lies in $\selr$ exactly when one of its ground instances does.
 \end{definition}
 
@@ -159,10 +159,11 @@ $\ell$ and $o$ have a common ground instance $g$
 (Theorem~\ref{thm:ground-instances}(1)), and $\ell$ with the argument $g$
 is a ground instance of $\ell$ complementary to $o$; and a literal with a
 ground instance in $\Req(O)$ lies in $\Req(O)$, by
-Fact~\ref{fact:descent}. Conversely every ground requirement has a
-presentation (Theorem~\ref{thm:ground-instances}(4)). A plain programme
-requires what its expressions require, so structural maximality on $A$
-requires exactly the literals on $A$ with a partner in the programme.
+Fact~\ref{fact:descent}. Conversely every ground requirement is presented
+by a set of obligations (Theorem~\ref{thm:ground-instances}(4)). A plain
+programme requires what its expressions require, so structural maximality
+on $A$ requires exactly the literals on $A$ with a partner in the
+programme.
 Example~\ref{ex:labels-at-work} shows the labels and the requirement
 repairing the two examples.
 
@@ -628,12 +629,12 @@ the values require.
 \subsection{The requirement after execution}\label{remember:after}
 
 The requirement decides whether each label is required, including the
-labels that a context brings. So two presentations behave alike in every
-context exactly when they require the same literals, among all literals and
-not only among the labels present.
+labels that a context brings. So two sets of obligations behave alike in
+every context exactly when they require the same literals, among all
+literals and not only among the labels present.
 
-\begin{proposition}[Equivalent presentations]%
-\label{prop:presentations-equivalent}
+\begin{proposition}[Equivalent obligations]%
+\label{prop:obligations-equivalent}
 Let $O$ and $O'$ be sets of expressions and $A$ a set of symbols. The
 following are equivalent.
 \begin{enumerate}
@@ -668,17 +669,17 @@ Fact~\ref{fact:descent}, so every partner of an instance of $o_0$ is a
 partner of $o_0$.
 \end{proof}
 
-In particular, on every set of symbols $A$, the presentation
-$\{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$ of $\selr_{\cp}$ is
-equivalent to the set of all literals, and to
+In particular, on every set of symbols $A$, the obligations
+$\{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$, which present $\selr_{\cp}$,
+are equivalent to the set of all literals, and to
 $\{ f^+(x), f^-(x) : f \in A \}$: every literal $f^s(t)$ with $f \in A$ has
 the partner $f^{\bar s}(x)$, which lies in each of the three sets, so each
 requires every literal on $A$. So a programme carries a requirement, a set
 of literals that fixes which labels are required in every extension, and
 not a set of required labels; a comparison of the labels present does not
-give this equivalence. Appendix~\ref{app:presentations} describes the
-presentations of one requirement by normal forms, and decides over a
-finite set of symbols whether two finite sets of expressions present the
+give this equivalence. Appendix~\ref{app:obligations} describes the sets
+of obligations for one requirement by normal forms, and decides over a
+finite set of symbols whether two finite sets of obligations present the
 same requirement.
 
 The requirement grows: a sum unites the requirements, and an execution

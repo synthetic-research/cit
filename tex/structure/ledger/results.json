@@ -461,7 +461,7 @@
    "cites_sections": [],
    "cited_by": [
     "cor:exposed",
-    "prop:presentations-equivalent",
+    "prop:obligations-equivalent",
     "thm:forgetting",
     "context:prop-sm-limits",
     "context:lem-required-labels",
@@ -731,9 +731,9 @@
    "cited_by": [
     "thm:ground-instances"
    ],
-   "fingerprint": "417d0e8e4b0f5d6f",
+   "fingerprint": "e5f61d361e12fd1a",
    "proof_fingerprint": null,
-   "statement": "A \\emph{requirement} is a set of literals closed under renaming. For a set\n$O$ of expressions and a set $A$ of symbols, the \\emph{required} literals\nare\n\\begin{leftdisplay}\n\\Req(O) &:= \\{ \\ell : \\ell \\dual o \\text{ for some literal } o \\in O \\},\\\\\n\\Req_A(O) &:= \\{ \\ell \\in \\Req(O) : \\sym(\\ell) \\in A \\}.\n\\end{leftdisplay}\n$\\Req(O)$ is a requirement, and $O$ \\emph{presents} it, or is a\n\\emph{presentation} of it. A requirement $\\selr$ is \\emph{ground} when a\nliteral lies in $\\selr$ exactly when one of its ground instances does.",
+   "statement": "A \\emph{requirement} is a set of literals closed under renaming. For a set\n$O$ of expressions and a set $A$ of symbols, the \\emph{required} literals\nare\n\\begin{leftdisplay}\n\\Req(O) &:= \\{ \\ell : \\ell \\dual o \\text{ for some literal } o \\in O \\},\\\\\n\\Req_A(O) &:= \\{ \\ell \\in \\Req(O) : \\sym(\\ell) \\in A \\}.\n\\end{leftdisplay}\n$\\Req(O)$ is a requirement; $O$ \\emph{presents} it, and $O$ is then a set\nof \\emph{obligations} for it. A requirement $\\selr$ is \\emph{ground} when a\nliteral lies in $\\selr$ exactly when one of its ground instances does.",
    "checks": []
   },
   {
@@ -744,8 +744,8 @@
    "title": "The groupoid $\\Rc$",
    "label": "def:R",
    "file": "sections/s3-remember.tex",
-   "line": 183,
-   "end_line": 193,
+   "line": 184,
+   "end_line": 194,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -770,8 +770,8 @@
    "title": "Programmes",
    "label": "def:programme",
    "file": "sections/s3-remember.tex",
-   "line": 202,
-   "end_line": 216,
+   "line": 203,
+   "end_line": 217,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -794,8 +794,8 @@
    "title": "Presentations",
    "label": "def:presentation",
    "file": "sections/s3-remember.tex",
-   "line": 224,
-   "end_line": 236,
+   "line": 225,
+   "end_line": 237,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -818,8 +818,8 @@
    "title": "Plain programmes as programmes, sums",
    "label": "def:clauses",
    "file": "sections/s3-remember.tex",
-   "line": 242,
-   "end_line": 253,
+   "line": 243,
+   "end_line": 254,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -844,8 +844,8 @@
    "title": "Interactions over programmes",
    "label": "def:interaction",
    "file": "sections/s3-remember.tex",
-   "line": 271,
-   "end_line": 288,
+   "line": 272,
+   "end_line": 289,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -873,8 +873,8 @@
    "title": "Residuals",
    "label": "def:solvable",
    "file": "sections/s3-remember.tex",
-   "line": 296,
-   "end_line": 308,
+   "line": 297,
+   "end_line": 309,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -900,8 +900,8 @@
    "title": "The two completions",
    "label": "def:completion",
    "file": "sections/s3-remember.tex",
-   "line": 319,
-   "end_line": 330,
+   "line": 320,
+   "end_line": 331,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -933,8 +933,8 @@
    "title": null,
    "label": "prop:embedding",
    "file": "sections/s3-remember.tex",
-   "line": 347,
-   "end_line": 354,
+   "line": 348,
+   "end_line": 355,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -989,8 +989,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 363,
-     "end_line": 368
+     "line": 364,
+     "end_line": 369
     }
    ],
    "cites": [
@@ -1015,8 +1015,8 @@
    "title": "Isomorphisms",
    "label": "def:iso",
    "file": "sections/s3-remember.tex",
-   "line": 374,
-   "end_line": 385,
+   "line": 375,
+   "end_line": 386,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1043,8 +1043,8 @@
    "title": "The interaction groupoid",
    "label": "def:groupoid",
    "file": "sections/s3-remember.tex",
-   "line": 398,
-   "end_line": 411,
+   "line": 399,
+   "end_line": 412,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1067,8 +1067,8 @@
    "title": "Transport",
    "label": "lem:transport",
    "file": "sections/s3-remember.tex",
-   "line": 418,
-   "end_line": 432,
+   "line": 419,
+   "end_line": 433,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1114,8 +1114,8 @@
    "title": "The residual functor",
    "label": "prop:groupoid",
    "file": "sections/s3-remember.tex",
-   "line": 445,
-   "end_line": 462,
+   "line": 446,
+   "end_line": 463,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "partly Lean",
@@ -1157,8 +1157,8 @@
    "title": "Execution",
    "label": "def:execution",
    "file": "sections/s3-remember.tex",
-   "line": 475,
-   "end_line": 490,
+   "line": 476,
+   "end_line": 491,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1185,8 +1185,8 @@
    "title": null,
    "label": "prop:execution-programme",
    "file": "sections/s3-remember.tex",
-   "line": 492,
-   "end_line": 495,
+   "line": 493,
+   "end_line": 496,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1195,8 +1195,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 498,
-     "end_line": 504
+     "line": 499,
+     "end_line": 505
     }
    ],
    "cites": [
@@ -1229,8 +1229,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/s3-remember.tex",
-   "line": 521,
-   "end_line": 527,
+   "line": 522,
+   "end_line": 528,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "Lean",
@@ -1283,8 +1283,8 @@
    "title": "Residuals never link",
    "label": "cor:exposed",
    "file": "sections/s3-remember.tex",
-   "line": 537,
-   "end_line": 547,
+   "line": 538,
+   "end_line": 548,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1293,8 +1293,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 550,
-     "end_line": 559
+     "line": 551,
+     "end_line": 560
     }
    ],
    "cites": [
@@ -1318,8 +1318,8 @@
    "title": "Equivalence over $\\Rc$",
    "label": "def:equivalence",
    "file": "sections/s3-remember.tex",
-   "line": 571,
-   "end_line": 576,
+   "line": 572,
+   "end_line": 577,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1346,8 +1346,8 @@
    "title": "Execution respects equivalence",
    "label": "lem:A2",
    "file": "sections/s3-remember.tex",
-   "line": 586,
-   "end_line": 592,
+   "line": 587,
+   "end_line": 593,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1396,8 +1396,8 @@
    "title": "Forgetting",
    "label": "def:forget",
    "file": "sections/s3-remember.tex",
-   "line": 609,
-   "end_line": 617,
+   "line": 610,
+   "end_line": 618,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1419,11 +1419,11 @@
    "kind": "proposition",
    "name": "Proposition",
    "number": "3.22",
-   "title": "Equivalent presentations",
-   "label": "prop:presentations-equivalent",
+   "title": "Equivalent obligations",
+   "label": "prop:obligations-equivalent",
    "file": "sections/s3-remember.tex",
-   "line": 635,
-   "end_line": 654,
+   "line": 636,
+   "end_line": 655,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1432,8 +1432,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 657,
-     "end_line": 669
+     "line": 658,
+     "end_line": 670
     }
    ],
    "cites": [
@@ -1454,8 +1454,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 688,
-   "end_line": 696,
+   "line": 689,
+   "end_line": 697,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "none",
@@ -1480,8 +1480,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 698,
-   "end_line": 706,
+   "line": 699,
+   "end_line": 707,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1521,8 +1521,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/s3-remember.tex",
-   "line": 714,
-   "end_line": 728,
+   "line": 715,
+   "end_line": 729,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
@@ -1567,8 +1567,8 @@
    "title": "Labels and requirements at work",
    "label": "ex:labels-at-work",
    "file": "sections/s3-remember.tex",
-   "line": 745,
-   "end_line": 791,
+   "line": 746,
+   "end_line": 792,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
@@ -9513,7 +9513,7 @@
    ],
    "cited_by": [],
    "fingerprint": "f83b29964f54f5e8",
-   "proof_fingerprint": "4ee52b93ad14b905",
+   "proof_fingerprint": "669c7b703962d584",
    "statement": "In the setting of Proposition~\\ref{prop:H}, with the first stage on $A$\nand the second on $B \\supseteq A$, suppose that executing $P$ on $A$ only\nrenames, by a one-to-one map of variables, the unlinked literals whose\nsymbol lies in $B \\setminus A$ (\\emph{semantic separation}), and that every\nclause of $P$ has an instance in some interaction over $P$ accepted on $A$\n(\\emph{normalisation}). Each of\n\\begin{leftdisplay}\n&(P_A)^\\flat + Q \\qquad\\text{and}\\qquad r(P_A) + Q\n\\end{leftdisplay}\nhas one labelled list for each class of $\\Int_A(P)$ and one for each clause\nof $Q$, and the two have the same interactions accepted on $B$, with the\nsame isomorphisms and the same plain residuals. So\nProposition~\\ref{prop:H} gives\n\\begin{leftdisplay}\n&\\Res\\bigl(r((r(P_A) + Q)_B)\\bigr) = \\Res\\bigl(r((P + Q)_B)\\bigr),\n\\end{leftdisplay}\nthe conclusion of the Lean library's staging theorem.",
    "checks": []
   },
@@ -11341,8 +11341,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 549,
-     "end_line": 575
+     "line": 550,
+     "end_line": 576
     }
    ],
    "cites": [],
@@ -11400,8 +11400,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 577,
-     "end_line": 597
+     "line": 578,
+     "end_line": 598
     }
    ],
    "cites": [
@@ -11422,7 +11422,7 @@
    "kind": "theorem",
    "name": "Theorem",
    "number": "C.5",
-   "title": "Most general literals",
+   "title": "Most general obligations",
    "label": "thm:most-general",
    "file": "sections/app-obligations.tex",
    "line": 108,
@@ -11435,8 +11435,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 599,
-     "end_line": 637
+     "line": 600,
+     "end_line": 638
     }
    ],
    "cites": [
@@ -11462,7 +11462,7 @@
    "label": "thm:ground-instances",
    "file": "sections/app-obligations.tex",
    "line": 144,
-   "end_line": 160,
+   "end_line": 161,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11471,8 +11471,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 639,
-     "end_line": 660
+     "line": 640,
+     "end_line": 661
     }
    ],
    "cites": [
@@ -11487,9 +11487,9 @@
     "ex:fresh-needed",
     "prop:hull-cost"
    ],
-   "fingerprint": "136ec7271eb1fe52",
+   "fingerprint": "870161569401850a",
    "proof_fingerprint": "5221619793a59394",
-   "statement": "Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.\n\\begin{enumerate}\n\\item For a symbol $f$ and a sign $s$, two literals $f^s(t)$ and\n  $f^{\\bar s}(u)$ are complementary exactly when $t$ and $u$ have a common\n  ground instance.\n\\item For a symbol $f$ and a sign $s$, a literal $f^{\\bar s}(u)$ lies in\n  $\\Req(O)$ exactly when $\\Gr(u)$ meets $\\Gr(O_{f^s})$.\n\\item $O$ and $O'$ are equivalent on $A$ exactly when\n  $\\Gr(O_{f^s}) = \\Gr(O'_{f^s})$ for every symbol $f \\in A$ and every sign\n  $s$.\n\\item A requirement has a presentation exactly when it is ground. A ground\n  requirement $\\selr$ is presented by the set of the literals $f^s(g)$ such\n  that $f^{\\bar s}(g)$ is a ground literal of $\\selr$.\n\\end{enumerate}",
+   "statement": "Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.\n\\begin{enumerate}\n\\item For a symbol $f$ and a sign $s$, two literals $f^s(t)$ and\n  $f^{\\bar s}(u)$ are complementary exactly when $t$ and $u$ have a common\n  ground instance.\n\\item For a symbol $f$ and a sign $s$, a literal $f^{\\bar s}(u)$ lies in\n  $\\Req(O)$ exactly when $\\Gr(u)$ meets $\\Gr(O_{f^s})$.\n\\item $O$ and $O'$ are equivalent on $A$ exactly when\n  $\\Gr(O_{f^s}) = \\Gr(O'_{f^s})$ for every symbol $f \\in A$ and every sign\n  $s$.\n\\item A requirement is presented by a set of expressions exactly when it\n  is ground. A ground requirement $\\selr$ is presented by the set of the\n  literals $f^s(g)$ such that $f^{\\bar s}(g)$ is a ground literal of\n  $\\selr$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -11500,8 +11500,8 @@
    "title": "Hull and basis",
    "label": "def:hull",
    "file": "sections/app-obligations.tex",
-   "line": 167,
-   "end_line": 178,
+   "line": 168,
+   "end_line": 179,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "none",
@@ -11524,8 +11524,8 @@
    "title": "The hull",
    "label": "prop:hull",
    "file": "sections/app-obligations.tex",
-   "line": 184,
-   "end_line": 197,
+   "line": 185,
+   "end_line": 198,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11534,8 +11534,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 662,
-     "end_line": 682
+     "line": 663,
+     "end_line": 683
     }
    ],
    "cites": [
@@ -11558,8 +11558,8 @@
    "title": "The basis",
    "label": "cor:basis",
    "file": "sections/app-obligations.tex",
-   "line": 200,
-   "end_line": 216,
+   "line": 201,
+   "end_line": 217,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11568,8 +11568,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 684,
-     "end_line": 716
+     "line": 685,
+     "end_line": 717
     }
    ],
    "cites": [
@@ -11598,8 +11598,8 @@
    "title": "Fresh symbols are needed",
    "label": "ex:fresh-needed",
    "file": "sections/app-obligations.tex",
-   "line": 224,
-   "end_line": 262,
+   "line": 225,
+   "end_line": 263,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11625,8 +11625,8 @@
    "title": "Deciding the hull",
    "label": "thm:deciding-hull",
    "file": "sections/app-obligations.tex",
-   "line": 291,
-   "end_line": 300,
+   "line": 292,
+   "end_line": 301,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11635,8 +11635,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 718,
-     "end_line": 751
+     "line": 719,
+     "end_line": 752
     }
    ],
    "cites": [
@@ -11662,8 +11662,8 @@
    "title": "Deciding equivalence",
    "label": "cor:deciding-equivalence",
    "file": "sections/app-obligations.tex",
-   "line": 308,
-   "end_line": 312,
+   "line": 309,
+   "end_line": 313,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11672,8 +11672,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 315,
-     "end_line": 320
+     "line": 316,
+     "end_line": 321
     }
    ],
    "cites": [
@@ -11694,8 +11694,8 @@
    "title": "The cost of the hull",
    "label": "prop:hull-cost",
    "file": "sections/app-obligations.tex",
-   "line": 337,
-   "end_line": 348,
+   "line": 338,
+   "end_line": 349,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11704,8 +11704,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 887,
-     "end_line": 939
+     "line": 888,
+     "end_line": 940
     }
    ],
    "cites": [
@@ -11732,8 +11732,8 @@
    "title": "Linear arguments",
    "label": "prop:linear",
    "file": "sections/app-obligations.tex",
-   "line": 355,
-   "end_line": 361,
+   "line": 356,
+   "end_line": 362,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11742,8 +11742,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 753,
-     "end_line": 777
+     "line": 754,
+     "end_line": 778
     }
    ],
    "cites": [
@@ -11768,8 +11768,8 @@
    "title": "An infinite basis",
    "label": "ex:infinite-basis",
    "file": "sections/app-obligations.tex",
-   "line": 373,
-   "end_line": 395,
+   "line": 374,
+   "end_line": 396,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11778,8 +11778,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 779,
-     "end_line": 848
+     "line": 780,
+     "end_line": 849
     }
    ],
    "cites": [
@@ -11801,8 +11801,8 @@
    "title": "A basis described in full",
    "label": "prop:whole-basis",
    "file": "sections/app-obligations.tex",
-   "line": 416,
-   "end_line": 425,
+   "line": 417,
+   "end_line": 426,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11811,8 +11811,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 941,
-     "end_line": 1021
+     "line": 942,
+     "end_line": 1022
     }
    ],
    "cites": [
@@ -11837,8 +11837,8 @@
    "title": "Small sets have finite bases",
    "label": "rem:small-bases",
    "file": "sections/app-obligations.tex",
-   "line": 432,
-   "end_line": 440,
+   "line": 433,
+   "end_line": 441,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11847,8 +11847,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1023,
-     "end_line": 1060
+     "line": 1024,
+     "end_line": 1061
     }
    ],
    "cites": [
@@ -11870,8 +11870,8 @@
    "title": "Finite descriptions",
    "label": "rem:finite-descriptions",
    "file": "sections/app-obligations.tex",
-   "line": 446,
-   "end_line": 458,
+   "line": 447,
+   "end_line": 459,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11880,8 +11880,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 461,
-     "end_line": 475
+     "line": 462,
+     "end_line": 476
     }
    ],
    "cites": [
@@ -11902,8 +11902,8 @@
    "title": "Membership in the basis",
    "label": "prop:basis-membership",
    "file": "sections/app-obligations.tex",
-   "line": 489,
-   "end_line": 495,
+   "line": 490,
+   "end_line": 496,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11912,8 +11912,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 850,
-     "end_line": 885
+     "line": 851,
+     "end_line": 886
     }
    ],
    "cites": [
@@ -11939,8 +11939,8 @@
    "title": "The cost of the basis",
    "label": "prop:basis-cost",
    "file": "sections/app-obligations.tex",
-   "line": 501,
-   "end_line": 506,
+   "line": 502,
+   "end_line": 507,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11949,8 +11949,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1062,
-     "end_line": 1103
+     "line": 1063,
+     "end_line": 1104
     }
    ],
    "cites": [
@@ -11972,8 +11972,8 @@
    "title": "Separating instances",
    "label": "lem:separating",
    "file": "sections/app-obligations.tex",
-   "line": 522,
-   "end_line": 528,
+   "line": 523,
+   "end_line": 529,
    "section": "C.3",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -11982,8 +11982,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 531,
-     "end_line": 547
+     "line": 532,
+     "end_line": 548
     }
    ],
    "cites": [],

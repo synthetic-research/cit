@@ -1,17 +1,17 @@
 % Part E writes this file.
-\section{Presentations of requirements}\label{app:presentations}
+\section{Obligations up to their requirement}\label{app:obligations}
 
-When do two sets of expressions present requirements with the same
-literals on the symbols executed, and so act alike in every context
-(Proposition~\ref{prop:presentations-equivalent})? Whether they do can
+When do two sets of obligations act alike in every context? Exactly when
+they present requirements with the same literals on the symbols executed
+(Proposition~\ref{prop:obligations-equivalent}). Whether they do can
 depend on the set of symbols: when it contains a symbol $\sy b$,
 $\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
 $\{\sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z))\}$ does not, while over
 the symbols $\nil$ and $\sy a$ alone the two require the same literals
-(Example~\ref{ex:fresh-needed}(2)). This appendix describes the
-presentations of one requirement by normal forms, decides the question
-over a finite set of symbols, and shows that the requirements with a
-presentation are exactly the ground ones
+(Example~\ref{ex:fresh-needed}(2)). This appendix describes the sets of
+obligations for one requirement by normal forms, decides the question over
+a finite set of symbols, and shows that a requirement is presented by a
+set of obligations exactly when it is ground
 (Theorem~\ref{thm:ground-instances}(4)).
 
 Two sets of expressions $O$ and $O'$ are \emph{equivalent on} a set of
@@ -19,13 +19,13 @@ symbols $A$ when $\Req_A(O) = \Req_A(O')$. A literal is complementary only
 to literals with its own symbol, so only the literals of $O$ on $A$ matter:
 $\Req_A(O) = \Req_A(\lit_A(O))$, where $\lit_A(O)$ is the set of the
 literals of $O$ whose symbol lies in $A$. The proofs are in
-Appendix~\ref{presentations:proofs}.
+Appendix~\ref{obligations:proofs}.
 
 \subsection{Normal forms}\label{sec:normal-forms}
 
-Which sets of expressions present the same requirement? Adding an instance
-of an expression changes nothing
-(Proposition~\ref{prop:presentations-equivalent}), so a presentation is
+Which sets of obligations present the same requirement? Adding an instance
+of an obligation changes nothing
+(Proposition~\ref{prop:obligations-equivalent}), so a set of obligations is
 equivalent to its most general literals, and when enough symbols are left
 over these form a normal form.
 
@@ -105,7 +105,7 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{theorem}
 % status: by hand, proof in the paper
 
-\begin{theorem}[Most general literals]\label{thm:most-general}
+\begin{theorem}[Most general obligations]\label{thm:most-general}
 Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \begin{enumerate}
 \item $O$ and $\Max_A(O)$ are equivalent on $A$, and no literal of
@@ -153,9 +153,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \item $O$ and $O'$ are equivalent on $A$ exactly when
   $\Gr(O_{f^s}) = \Gr(O'_{f^s})$ for every symbol $f \in A$ and every sign
   $s$.
-\item A requirement has a presentation exactly when it is ground. A ground
-  requirement $\selr$ is presented by the set of the literals $f^s(g)$ such
-  that $f^{\bar s}(g)$ is a ground literal of $\selr$.
+\item A requirement is presented by a set of expressions exactly when it
+  is ground. A ground requirement $\selr$ is presented by the set of the
+  literals $f^s(g)$ such that $f^{\bar s}(g)$ is a ground literal of
+  $\selr$.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -506,13 +507,13 @@ terms of $S$ are linear.
 \end{proposition}
 % status: by hand, proof in the paper
 
-So the basis of a finite presentation over a finite set of symbols is
+So the basis of a finite set of obligations over a finite set of symbols is
 a decidable set, though deciding it is $\Pi_2^{\mathrm{p}}$-complete; it is
 finite and computable when the arguments are linear, and possibly infinite
 otherwise, as for $W$, whose whole basis
 Proposition~\ref{prop:whole-basis} describes.
 
-\subsection{Proofs}\label{presentations:proofs}
+\subsection{Proofs}\label{obligations:proofs}
 
 The proofs of Theorem~\ref{thm:deciding-hull} and
 Example~\ref{ex:infinite-basis} separate distinct terms by ground instances

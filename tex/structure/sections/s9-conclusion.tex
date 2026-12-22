@@ -631,17 +631,17 @@ series is exact when the values are literals
 (Theorem~\ref{thm:full-weights}); for values that are plain terms the
 exact invariant is open.
 
-\paragraph{Presentations.}
-A requirement has a presentation exactly when it is ground
-(Theorem~\ref{thm:ground-instances}(4)), and stubs encode exactly these
-requirements (Theorem~\ref{thm:stubs}); beyond them a plain programme can
-fail to act as a requirement does: for the renamings of one literal, no
-plain programme does so beside every context (the paragraph after
-Proposition~\ref{prop:gadget}). On a set of symbols $A$, two presentations
-act alike in every context exactly when they present requirements with the
-same literals on $A$
-(Proposition~\ref{prop:presentations-equivalent}).
-Appendix~\ref{app:presentations} describes the classes of this equivalence by
+\paragraph{Obligations.}
+A requirement is presented by a set of obligations exactly when it is
+ground (Theorem~\ref{thm:ground-instances}(4)), and stubs encode exactly
+these requirements (Theorem~\ref{thm:stubs}); beyond them a plain
+programme can fail to act as a requirement does: for the renamings of one
+literal, no plain programme does so beside every context (the paragraph
+after Proposition~\ref{prop:gadget}). On a set of symbols $A$, two sets of
+obligations act alike in every context exactly when they present
+requirements with the same literals on $A$
+(Proposition~\ref{prop:obligations-equivalent}).
+Appendix~\ref{app:obligations} describes the classes of this equivalence by
 their bases, decides it over a finite set of symbols, and computes the
 basis of a finite set whose arguments are linear. Deciding the equivalence
 is $\mathrm{coNP}$-complete, already over one constant
@@ -657,7 +657,7 @@ at most $1$, or with linear terms, have finite bases
 exceptions, or with disequations, describe no infinite basis
 (Remark~\ref{rem:finite-descriptions}). What remains open is a finite
 description of the basis in general, whether its finiteness is decidable,
-and a criterion for it read off the presentation.
+and a criterion for it read off the obligations.
 
 \paragraph{Public links.}
 A live public link can be executed on sets with labels and requirement
