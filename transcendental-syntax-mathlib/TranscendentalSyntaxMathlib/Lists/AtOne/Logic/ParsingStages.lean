@@ -14,9 +14,7 @@ a proof without mix whose linking is `link X`. At every switching of `S`, the in
 multigraph of the blocks and the boxes (`incidence`) is a tree. It is connected and every
 edge is a bridge.
 
-* **Parts** (`partOf`, `partOf_eq`, `Switching.biUnion_blocks`, `Switching.nonempty`): the member
-  of a partition that contains a symbol; the blocks of a switching cover the leaves, and every
-  formula has a switching.
+* **Parts** (`partOf`, `partOf_eq`): the member of a partition that contains a symbol.
 * **Axiom boxes** (`axiomBoxes`, `axiomLink`, `IsLinking.fst_ne_snd`, `IsLinking.exists_pair`,
   `IsLinking.eq_of_mem`, `IsLinking.disjoint_axiomBoxes`, `IsLinking.partOf_axiomBoxes`,
   `IsLinking.axiomLink_eq`, `eq_of_mem_pair`): the two leaves of each pair of a linking make a
@@ -33,13 +31,10 @@ edge is a bridge.
 
 `StageSteps.lean` proves that the two steps of `FormulaSteps` preserve the invariant.
 `Sequentialization.lean` proves that one of them applies whenever the skeleton is not a leaf.
-`Switching.biUnion_blocks` and `Switching.nonempty` are proved here because the module that has
-the same facts imports interpretations, which this one does not need.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
-`Formula.DistinctLeaves`, `Switching`, `Switching.root`, `Switching.blocks`,
-`Switching.blocks_leaf`, `Switching.blocks_tensor`, `Switching.blocks_left`,
-`Switching.blocks_right`, `Switching.root_mem_blocks`, `Switching.wellFormed`,
+`Formula.DistinctLeaves`, `Switching`, `Switching.root`, `Switching.blocks`, `Switching.wellFormed`,
+`Switching.root_mem_blocks`, `Switching.biUnion_blocks`, `Switching.leftmost`,
 `Switching.WellFormed.disjoint` (from `Switchings`); `IsLinking`, `Switching.PairJoins`,
 `Switching.Joined`, `IsProofNet`, `ProofLinking` (from `Linkings`); `Formula.tensors`,
 `Formula.subst`, `Formula.subst_leaf`, `Formula.card_leaves`, `Switching.card_blocks` (from
@@ -56,37 +51,7 @@ universe u v
 
 namespace Switching
 
-/-- **Every formula has a switching**, for instance the one that keeps the left premise at each
-par. -/
-theorem nonempty {Sym : Type u} : ∀ F : Formula Sym, Nonempty (Switching F)
-  | .leaf a => ⟨.leaf a⟩
-  | .tensor G H =>
-    let ⟨g⟩ := nonempty G
-    let ⟨h⟩ := nonempty H
-    ⟨.tensor g h⟩
-  | .par G H =>
-    let ⟨g⟩ := nonempty G
-    let ⟨h⟩ := nonempty H
-    ⟨.left g h⟩
-
 variable {Sym : Type u} [DecidableEq Sym]
-
-/-- **The blocks of a switching cover the leaves**, and lie among them. -/
-theorem biUnion_blocks : ∀ {F : Formula Sym} (w : Switching F), w.blocks.biUnion id = F.leaves
-  | _, leaf a => by simp [blocks_leaf, Formula.leaves]
-  | _, tensor g h => by
-    rw [blocks_tensor, Finset.biUnion_insert, Finset.union_biUnion, Formula.leaves,
-      ← biUnion_blocks g, ← biUnion_blocks h, blocks, blocks, Finset.biUnion_insert,
-      Finset.biUnion_insert]
-    ext x
-    simp only [Finset.mem_union, id]
-    tauto
-  | _, left g h => by
-    rw [blocks_left, Finset.union_biUnion, biUnion_blocks g, biUnion_blocks h]
-    rfl
-  | _, right g h => by
-    rw [blocks_right, Finset.union_biUnion, biUnion_blocks g, biUnion_blocks h]
-    rfl
 
 variable {F : Formula Sym}
 
@@ -409,7 +374,7 @@ and a vertex for each of the `p + 1` blocks and each box. -/
 theorem ParsingStage.card_boxes {F : Formula Sym} {L : Finset (Sym × Sym)} {S : Formula Sym}
     {μ : Sym → Formula Sym} {B : Finset (Finset Sym)} {link : Finset Sym → Finset (Sym × Sym)}
     (hσ : ParsingStage atom s F L S μ B link) : B.card = S.tensors + 1 := by
-  obtain ⟨w⟩ := Switching.nonempty S
+  obtain ⟨w⟩ : Nonempty (Switching S) := ⟨Switching.leftmost S⟩
   have hne : (incidence w B).verts.Nonempty :=
     ⟨.inl w.root, Finset.inl_mem_disjSum.2 w.root_mem_blocks⟩
   have hcard := (hσ.tree w).card hne

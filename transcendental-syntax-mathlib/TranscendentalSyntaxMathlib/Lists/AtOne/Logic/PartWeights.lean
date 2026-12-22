@@ -55,11 +55,11 @@ declarations used: `Slot`, `Slot.literal`, `Slot.getElem?_literal`, `Slot.sign_l
 `partWeight` (from `Choices`); `choices_freePoint` (from `UniformChoices`);
 `Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`); `countAt`,
 `countAt_pos_of_getElem?`, `Configuration.literalCount_eq_countAt_out`,
-`Switching.exists_mem_blocks`, `Switching.leftmost` (from `LeafLinks`); `kindMain` (from
+`Switching.exists_mem_blocks` (from `LeafLinks`); `kindMain` (from
 `RecordedBlockTests`); `signedShape` (from `ShapeTests`); `markShape` (from `LeafFacts`);
-`Switching.wellFormed` (from `Switchings`); `shapeInterpretation`, `shapeInterpretation_mem`
-(from `UniformRecords`); `uniformPoints`, `tightInterpretations` (from `Interpretations`);
-`RecAccepts` (from `AtomTests`);
+`Switching.leftmost`, `Switching.wellFormed` (from `Switchings`); `shapeInterpretation`,
+`shapeInterpretation_mem` (from `UniformRecords`); `uniformPoints`, `tightInterpretations`
+(from `Interpretations`); `RecAccepts` (from `AtomTests`);
 `signedOn` (from `InterfacePolars`); `Series.LiesOn`, `Configuration.out`,
 `Configuration.mk_out` (from `AtOne.Series`); `Configuration.mk`, `Configuration.mk_eq_mk`,
 `Configuration.mk_mul_mk`, `Configuration.mulRep`, `Configuration.one_def`, `Variant`,
@@ -664,7 +664,7 @@ theorem one_le_matchWeight_marks_countPoint (hn : n ≠ m) (s : Sym → Sign) (h
 
 /-- **Step (f) at the record focus: the weights of the parts are `1`**, from the forward
 inequality alone. For a count point `u` of `F` (`CountPoint`), with the marks `d`, terms without
-variables different from `c_0 = n`, with steps (b), (c) and (e): every part `J` has `ω_J = 1`,
+variables with `d α ≠ c_0 = n`, with steps (b), (c) and (e): every part `J` has `ω_J = 1`,
 `D = W(∅; c_0) = 1` and `A_J = W({1, …, k}; d_{m'}) = 1`, and every clause with the set of leaves
 `J` satisfies the equations of both: its arguments match `c_0` at all its leaves, and the marks
 at all its leaves. -/
@@ -724,7 +724,7 @@ theorem partWeights_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym →
 
 /-- **Step (f) for the uniform points of the theorem "Tight types at F_rec"** (LOG-154), being
 placed in Paper III (Logic) Section 5.6, with the tight interpretations: for all marks `d`, terms
-without variables different from `c_0 = n`, every part has `ω_J = 1`, `W(∅; c_0) = 1` and
+without variables with `d α ≠ c_0 = n`, every part has `ω_J = 1`, `W(∅; c_0) = 1` and
 `W({1, …, k}; d_{m'}) = 1`, and every clause of `u` with literals matches `c_0` and the marks at
 all its leaves. -/
 theorem partWeights_tight {atom : Sym → Atom} (hn : n ≠ m) (s : Sym → Sign)

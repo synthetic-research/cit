@@ -66,7 +66,7 @@ Core declarations used: `Term.subst`, `Term.subst_var` (from `Terms.Term`); `Ter
 `partWeights_uniform` (from `PartWeights`); `countAt`, `eq_of_countAt_le_one`,
 `exists_getElem?_of_countAt_pos`, `Configuration.literalCount`,
 `Configuration.literalCount_eq_countAt_out`, `Configuration.head_mem_heads`,
-`Switching.exists_mem_blocks`, `Switching.leftmost` (from `LeafLinks`); `Formula.leaves`,
+`Switching.exists_mem_blocks` (from `LeafLinks`); `Formula.leaves`, `Switching.leftmost`,
 `Formula.DistinctLeaves`, `Switching.blocks`, `Switching.wellFormed` (from `Switchings`);
 `Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`); `countKind`,
 `CountPoint`, `countPoint_of_points`, `negativeLeaf_uniform` (from `NegativeLeaves`);
@@ -157,8 +157,8 @@ theorem numeral_injective (n : Sym) : Function.Injective (numeral n) := by
       rw [ih h.2]
 
 omit [DecidableEq Sym] in
-/-- **Marks that tell the atoms of a finite set apart**: terms without variables, different from
-`c_0 = n`, and different at different atoms of `A`. -/
+/-- **Marks that tell the atoms of a finite set apart**: terms without variables with
+`d α ≠ c_0 = n`, and different at different atoms of `A`. -/
 theorem exists_marks_injOn {Atom : Type v} (n : Sym) (A : Finset Atom) :
     ∃ d : Atom → Term Sym, (∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) ∧
       ∀ α ∈ A, ∀ α' ∈ A, d α = d α' → α = α' := by
@@ -332,7 +332,7 @@ variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 /-- **The case analysis of step (f): the arguments at the leaves with the sign `+` are the
 variable at the leaf with the sign `-`** (the theorem "Tight types at F_rec" (LOG-154), being
 placed in Paper III (Logic) Section 5.6). For a count point `u` of `F` (`CountPoint`), with the
-marks `d`, terms without variables different from `c_0 = n`, with steps (b), (c) and (e), and
+marks `d`, terms without variables with `d α ≠ c_0 = n`, with steps (b), (c) and (e), and
 variables at the leaves with the sign `+` (step (d)): if a clause `E₀` of `u` has a variable `y`
 at its leaf `j` with the sign `-`, its argument at every leaf with the sign `+` is `y`. Otherwise,
 at the counts `1` at `j` and `0` elsewhere, the map `hit₁` that sends every leaf with the sign `+`
@@ -612,8 +612,8 @@ theorem positiveArgs_countPoint (hn : n ≠ m) (s : Sym → Sign) (hF : F.Distin
 
 /-- **Step (f) at the record focus: every clause with literals is a wire or a half wire** (the
 theorem "Tight types at F_rec" (LOG-154), being placed in Paper III (Logic) Section 5.6). For a
-count point `u` of `F` (`CountPoint`), with the marks `d`, terms without variables different
-from `c_0 = n`, with steps (b) to (e): every clause of `u` with literals is a half wire, or a wire
+count point `u` of `F` (`CountPoint`), with the marks `d`, terms without variables with
+`d α ≠ c_0 = n`, with steps (b) to (e): every clause of `u` with literals is a half wire, or a wire
 between a leaf with the sign `+` and a leaf with the sign `-` that have the same mark. The
 argument at the leaf with the sign `-` is a variable, as it matches `c_0` and the mark there
 (`exists_var_of_subst`); the arguments at the leaves with the sign `+` are that variable

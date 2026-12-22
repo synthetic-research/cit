@@ -13,8 +13,8 @@ kinds `single` and `polarSingle` of `RecordedBlockTests`.
 * **Literals at a symbol** (`literalAt`, `countAt`, `Configuration.literalCount`): the number of
   literals at a symbol does not depend on the list of a configuration, and adds up under the
   product (`Configuration.literalCount_mul`, `Configuration.literalCount_prod`).
-* **The blocks of a switching cover the leaves** (`Switching.exists_mem_blocks`), which
-  `Switchings` does not need; and a switching exists (`Switching.leftmost`).
+* **Every leaf lies in a block** (`Switching.exists_mem_blocks`), as the blocks of a switching
+  cover the leaves.
 * **One link at each leaf, for any series** (`exists_leafLink`, `existsUnique_link`): in
   `ρ + Σ_j τ_j`, with `ρ` on the leaves `R` with the signs `s`, each `τ_j` one configuration `C_j`
   of the weight `1` on `R` with the other signs, and one literal at each leaf among all the
@@ -31,7 +31,8 @@ Package declarations used: `countProgramme`, `countLabel`, `CountIndex`, `labell
 (from `RecordsCount`); `labelCount` (from `LabelledClasses`); `recordsCount_blockTests`,
 `pointAndAux`, `mainClause` (from `UniformRecords`); `LeafKind`, `kindMain`, `kindAux`,
 `kindGenerators`, `signedShape` (from `RecordedBlockTests` and `ShapeTests`); `Switching`,
-`Switching.blocks`, `Switching.wellFormed`, `Formula.leaves` (from `Switchings`);
+`Switching.blocks`, `Switching.biUnion_blocks`, `Switching.wellFormed`, `Formula.leaves`
+(from `Switchings`);
 `Formula.liesOn_of_mem_points` (from `BlockTests`); `signedOn`, `flipSigns`,
 `Configuration.heads_mul`, `Configuration.heads_prod_subset` (from `InterfacePolars`);
 `Configuration`, `Variant`, `mulRep`, `Configuration.mk_mul_mk`, `Configuration.out`,
@@ -161,45 +162,10 @@ namespace AtOne
 namespace Switching
 
 /-- **Every leaf lies in a block.** -/
-theorem exists_mem_blocks {a : Sym} :
-    ∀ {F : Formula Sym} (w : Switching F), a ∈ F.leaves → ∃ b ∈ w.blocks, a ∈ b
-  | _, leaf a', ha => ⟨{a'}, by rw [blocks_leaf]; exact Finset.mem_singleton_self _,
-      by simpa [Formula.leaves] using ha⟩
-  | _, tensor g h, ha => by
-    simp only [Formula.leaves, Finset.mem_union] at ha
-    rw [blocks_tensor]
-    rcases ha with ha | ha
-    · obtain ⟨b, hb, hab⟩ := exists_mem_blocks g ha
-      rcases Finset.mem_insert.1 hb with rfl | hb
-      · exact ⟨_, Finset.mem_insert_self _ _, Finset.mem_union_left _ hab⟩
-      · exact ⟨b, Finset.mem_insert_of_mem (Finset.mem_union_left _ hb), hab⟩
-    · obtain ⟨b, hb, hab⟩ := exists_mem_blocks h ha
-      rcases Finset.mem_insert.1 hb with rfl | hb
-      · exact ⟨_, Finset.mem_insert_self _ _, Finset.mem_union_right _ hab⟩
-      · exact ⟨b, Finset.mem_insert_of_mem (Finset.mem_union_right _ hb), hab⟩
-  | _, left g h, ha => by
-    simp only [Formula.leaves, Finset.mem_union] at ha
-    rw [blocks_left]
-    rcases ha with ha | ha
-    · obtain ⟨b, hb, hab⟩ := exists_mem_blocks g ha
-      exact ⟨b, Finset.mem_union_left _ hb, hab⟩
-    · obtain ⟨b, hb, hab⟩ := exists_mem_blocks h ha
-      exact ⟨b, Finset.mem_union_right _ hb, hab⟩
-  | _, right g h, ha => by
-    simp only [Formula.leaves, Finset.mem_union] at ha
-    rw [blocks_right]
-    rcases ha with ha | ha
-    · obtain ⟨b, hb, hab⟩ := exists_mem_blocks g ha
-      exact ⟨b, Finset.mem_union_left _ hb, hab⟩
-    · obtain ⟨b, hb, hab⟩ := exists_mem_blocks h ha
-      exact ⟨b, Finset.mem_union_right _ hb, hab⟩
-
-omit [DecidableEq Sym] in
-/-- The switching that keeps the left premise of every par. -/
-def leftmost : (F : Formula Sym) → Switching F
-  | .leaf a => .leaf a
-  | .tensor G H => .tensor (leftmost G) (leftmost H)
-  | .par G H => .left (leftmost G) (leftmost H)
+theorem exists_mem_blocks {a : Sym} {F : Formula Sym} (w : Switching F) (ha : a ∈ F.leaves) :
+    ∃ b ∈ w.blocks, a ∈ b := by
+  rw [← w.biUnion_blocks, Finset.mem_biUnion] at ha
+  exact ha
 
 end Switching
 

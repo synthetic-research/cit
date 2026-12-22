@@ -1,5 +1,6 @@
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Finset.Lattice.Lemmas
+import Mathlib.Data.Finset.Union
 
 /-!
 # Formulas, switchings and blocks
@@ -22,8 +23,9 @@ root's leaves (`Switching.root`), and the others (`Switching.others`).
   `Switching.blocks_right`).
 
 With distinct leaves, the blocks lie in the leaves, are nonempty and pairwise disjoint, and the
-root is not among the others (`Switching.wellFormed`). That the blocks cover the leaves is not
-needed below.
+root is not among the others (`Switching.wellFormed`). The blocks cover the leaves
+(`Switching.biUnion_blocks`), and every formula has a switching, the one that keeps the left
+premise of every par (`Switching.leftmost`).
 
 No core or package declarations are used.
 -/
@@ -107,6 +109,30 @@ theorem mem_blocks_of_mem_others {F : Formula Sym} (w : Switching F) {b : Finset
 
 theorem root_mem_blocks {F : Formula Sym} (w : Switching F) : w.root ∈ w.blocks :=
   Finset.mem_insert_self _ _
+
+omit [DecidableEq Sym] in
+/-- **Every formula has a switching**: the one that keeps the left premise of every par. -/
+def leftmost : (F : Formula Sym) → Switching F
+  | .leaf a => .leaf a
+  | .tensor G H => .tensor (leftmost G) (leftmost H)
+  | .par G H => .left (leftmost G) (leftmost H)
+
+/-- **The blocks of a switching cover the leaves**, and lie among them. -/
+theorem biUnion_blocks : ∀ {F : Formula Sym} (w : Switching F), w.blocks.biUnion id = F.leaves
+  | _, leaf a => by simp [blocks_leaf, Formula.leaves]
+  | _, tensor g h => by
+    rw [blocks_tensor, Finset.biUnion_insert, Finset.union_biUnion, Formula.leaves,
+      ← biUnion_blocks g, ← biUnion_blocks h, blocks, blocks, Finset.biUnion_insert,
+      Finset.biUnion_insert]
+    ext x
+    simp only [Finset.mem_union, id]
+    tauto
+  | _, left g h => by
+    rw [blocks_left, Finset.union_biUnion, biUnion_blocks g, biUnion_blocks h]
+    rfl
+  | _, right g h => by
+    rw [blocks_right, Finset.union_biUnion, biUnion_blocks g, biUnion_blocks h]
+    rfl
 
 /-- What the block tests need of the blocks of a switching. -/
 structure WellFormed {F : Formula Sym} (w : Switching F) : Prop where

@@ -39,7 +39,7 @@ The leaves `α` are those with the sign `+` (`s a = .pos`) and the leaves `α*` 
   with the sign `+`, the leaf part `[a^-(d)]` and the auxiliary clause `[a^-(n)]` (the kind
   `count`); at a leaf with the sign `-`, the shape `q_{k+1}^d = [a^+(d), a^+(n), …]` (the kind
   `polarCount`), with `k` chosen at each leaf. The marks `d α` are terms without variables
-  different from `n`.
+  with `d α ≠ n`.
 * **Count points** (`CountPoint`, `countPoint_of_points`): steps (e) and (f), and the second
   part of step (g), use a point of `A_#^d` only to pass the recorded block tests of these leaf
   parts, for all counts and at every switching (`PassesBlockTests`); a series that does is a
@@ -72,15 +72,15 @@ Package declarations used: `countAt_signedShape`, `literalCount_kindMain_of_ne`,
 `Configuration.literalCount_eq_countAt_out`, `Configuration.literalCount_prod`,
 `Configuration.head_mem_heads`, `exists_index_of_labelCount_pos`, `eq_of_labelCount_le_one`,
 `countProgramme_clause`, `indexConfiguration`, `indexConfiguration_of_none`,
-`indexConfiguration_of_some`, `literal_of_label_some`, `Switching.exists_mem_blocks`,
-`Switching.leftmost` (from `LeafLinks`); `PassesBlockTests`, `recAccepts_blockTests`,
+`indexConfiguration_of_some`, `literal_of_label_some`, `Switching.exists_mem_blocks`
+(from `LeafLinks`); `PassesBlockTests`, `recAccepts_blockTests`,
 `exists_accepted_of_recAccepts`,
 `points_shapeInterpretation`, `shapeInterpretation`, `shapeInterpretation_mem`, `pointAndAux`,
 `mainClause`, `LeafKind.shapes`, `LeafKind.IsGenerated` (from `UniformRecords`); `kindMain`,
 `kindAux`, `kindGenerators`, `LeafKind`, `LeafKind.Valid` (from `RecordedBlockTests`);
 `recordsCount`, `countLabel`, `countProgramme`, `CountIndex` (from `RecordsCount`); `labelCount`,
 `Series.single_apply_self`, `Series.single_apply_of_ne` (from `LabelledClasses`); `markShape`
-(from `LeafFacts`); `signedShape` (from `ShapeTests`); `Switching.wellFormed`,
+(from `LeafFacts`); `signedShape` (from `ShapeTests`); `Switching.leftmost`, `Switching.wellFormed`,
 `Switching.WellFormed` (from `Switchings`); `Configuration.heads_prod_subset`, `signedOn`,
 `flipSigns` (from `InterfacePolars`); `leafGenerators`, `uniformPoints`, `tightInterpretations`
 (from `Interpretations`); `RecAccepts` (from `AtomTests`); `Formula.points` (from `BlockTests`);

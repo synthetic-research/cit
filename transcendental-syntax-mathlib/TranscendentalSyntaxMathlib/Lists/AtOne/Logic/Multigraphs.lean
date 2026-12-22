@@ -8,7 +8,9 @@ A finite multigraph (`Multigraph`) has vertices, edges, and the two ends of each
 may have the same ends. It is a tree (`Multigraph.IsTree`) when the ends of its edges are
 vertices, every two vertices are joined by a path (`Multigraph.Joined`, the reflexive and
 transitive closure of `Multigraph.Joins`), and every edge is a bridge: its ends are not joined
-without it (`Multigraph.eraseEdge`). So a tree has no loop and no two edges with the same ends.
+without it (`Multigraph.eraseEdge`). So a tree has no loop and no two edges with the same ends
+(`Multigraph.IsTree.ends_ne_of_ne`): two vertices joined by two edges are not a tree
+(`Multigraph.not_isTree_parallelEdges`).
 Mathlib's `SimpleGraph` has trees and their edge count, but there two edges with the same ends
 are one edge; Mathlib's multigraphs (`Graph`) have bridges, but no paths, trees or edge counts
 yet.
@@ -499,6 +501,23 @@ theorem IsTree.merge [DecidableEq E] [DecidableEq W] {G : Multigraph V E} (hG : 
           Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hg)⟩, hge⟩)
         hsame (hG.ends_mem f hfG).1 h'
       exact hG.bridge f hfG (huv.trans (hsame v hv _ (hG.ends_mem f hfG).2 hφv))
+
+/-! ## Two edges with the same ends -/
+
+/-- **A tree has no two edges with the same ends**, in either order: the second edge would join
+the ends of the first without it. -/
+theorem IsTree.ends_ne_of_ne [DecidableEq E] {G : Multigraph V E} (hG : G.IsTree) {e f : E}
+    (he : e ∈ G.edges) (hf : f ∈ G.edges) (hef : e ≠ f) :
+    G.ends f ≠ G.ends e ∧ G.ends f ≠ ((G.ends e).2, (G.ends e).1) := by
+  have hf' : f ∈ (G.eraseEdge e).edges := Finset.mem_erase.2 ⟨Ne.symm hef, hf⟩
+  exact ⟨fun h => hG.bridge e he (Relation.ReflTransGen.single ⟨f, hf', Or.inl h⟩),
+    fun h => hG.bridge e he (Relation.ReflTransGen.single ⟨f, hf', Or.inr h⟩)⟩
+
+/-- **Two vertices joined by two edges are not a tree**, a regression example for `IsTree`: the
+edges `0` and `1` both join the vertices `0` and `1`. -/
+theorem not_isTree_parallelEdges :
+    ¬ (⟨{0, 1}, {0, 1}, fun _ => (0, 1)⟩ : Multigraph ℕ ℕ).IsTree := fun h =>
+  (h.ends_ne_of_ne (e := 0) (f := 1) (by simp) (by simp) zero_ne_one).1 rfl
 
 end Multigraph
 

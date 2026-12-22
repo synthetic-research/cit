@@ -48,12 +48,12 @@ Package declarations used: `spareInterpretation`, `spareInterpretation_mem`, `sp
 `blockTests_spareAux_singleton`, `exists_execution_add_spare`, `RecAccepts.eq_zero_of_add` (from
 `SpareClauses`); `IsWire`, `IsHalfWire`, `numeral`, `vars_numeral`, `numeral_injective`,
 `wires_uniform`, `wires_tight` (from `Wires`); `partWeight` (from `Choices`);
-`Configuration.leafSet` (from `LeafPartition`); `Configuration.head_mem_heads`, `Switching.leftmost`
+`Configuration.leafSet` (from `LeafPartition`); `Configuration.head_mem_heads`
 (from `LeafLinks`); `countKind`, `CountPoint` (from `NegativeLeaves`); `shapeInterpretation`
 (from `UniformRecords`); `recordShifts`, `kindMain`, `kindAux` (from `RecordedBlockTests`);
 `markShape` (from `LeafFacts`); `Interpretation`, `uniformPoints`, `tightInterpretations` (from
 `Interpretations`); `blockTests`, `Formula.points`, `Formula.liesOn_of_mem_points`,
-`Formula.points_eq_polarOn` (from `BlockTests`); `Formula`, `Formula.leaves`,
+`Formula.points_eq_polarOn` (from `BlockTests`); `Formula`, `Formula.leaves`, `Switching.leftmost`,
 `Formula.DistinctLeaves`, `Switching.blocks` (from `Switchings`); `RecAccepts` (from `AtomTests`);
 `Configuration.RecordFree`, `Configuration.recordFree_one` (from `Records`);
 `Configuration.free_one` (from `ConfigurationAlgebra.Algebra`); `AtOne.Term.Within` (from

@@ -78,13 +78,13 @@ Package declarations used: `isPlain`, `countPlain`, `Configuration.plainCount`,
 `countLabel`, `countProgramme` (from `RecordsCount`); `labelCount`, `Series.single_apply_self`,
 `Series.single_apply_of_ne` (from `LabelledClasses`); `Configuration.literalCount`,
 `Configuration.literalCount_eq_countAt_out`, `countAt`, `exists_getElem?_of_countAt_pos`,
-`countProgramme_clause`, `Switching.exists_mem_blocks`, `Switching.leftmost` (from `LeafLinks`);
+`countProgramme_clause`, `Switching.exists_mem_blocks` (from `LeafLinks`);
 `Switching.nonempty_blocks` (from `UniformChoices`); `Configuration.leafSet`,
 `leafPartition_freePoint` (from `LeafPartition`); `partWeight` (from `Choices`); `pairWire`,
 `heads_pairWire`, `linkingSeries`, `IsLinking` (from `ProofNets`); `signedShape` (from
 `ShapeTests`); `markShape` (from `LeafFacts`); `Interpretation`,
 `uniformPoints`, `tightInterpretations` (from `Interpretations`);
-`Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
+`Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`, `Switching.leftmost`,
 `Switching.blocks` (from `Switchings`); `signedOn` (from `InterfacePolars`); `RecAccepts`,
 `recordSeries_injective` (from `AtomTests`); `recordSeries`, `recordSeries_one` (from
 `Records`); `Series.literalFree` (from `AtOne.Scalars`); `Series`, `Series.LiesOn`,
