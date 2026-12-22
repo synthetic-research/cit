@@ -361,19 +361,40 @@ rejected literal-free sum for each term
 (Corollary~\ref{proofs:cor:ground-designs}), as at $\foc_{\mathrm{ct}}$,
 which accepts $\zs$ (Remark~\ref{proofs:rem:counting-focus}); and
 under~(N4) and~(N5) every uniform point has wires at every leaf
-(Corollary~\ref{proofs:cor:wires-every-leaf}). Conversely, where every
+(Corollary~\ref{proofs:cor:wires-every-leaf}). Both conditions of
+Theorem~\ref{proofs:thm:gain}(4) extend to the levelled directions, pairs
+$(E, L)$ of a configuration $E$ without literals, possibly $\emptyconf$,
+and a level $L$ above which every accepted weight on $E$ comes with a
+multiple of $E$: under~(N4), $\pi$ is the only uniform point when the
+accepted multiples of $E$ form a half-line with a gap below it, whether
+the focus accepts $\zs$ or not (Proposition~\ref{proofs:prop:levelled-gap}),
+or when the focus has no levelled scale factor and rejects $\zs$, or
+meets the condition of Corollary~\ref{proofs:cor:ground-designs}
+(Corollary~\ref{proofs:cor:levelled-scale}). The second condition decides
+$\foc_{\mathrm{lv}}$, which has scale factors, and which no other
+condition above decides (Theorem~\ref{proofs:thm:focus-lv}).
+Conversely, where every
 literal-free sum lies on a configuration whose positive multiples are all
 accepted, a scale factor $\theta$ makes $\theta \pi$ a uniform point
 (Proposition~\ref{proofs:prop:scale-points}). At the foci $\foc_{N, h}$,
 which accept a set $N$ of scalars on configurations with at most one
-plain term and the scalars $\lambda [\nil]$ with $\lambda \ge h$, no
-class of an outcome whose residual is not $[\nil]$ is diagonal
-(Theorem~\ref{proofs:thm:diagonal-classes}); when $N$ has an anchor, as at
+plain term and the scalars $\lambda [\nil]$ with $\lambda \ge h$, and at
+every one-term focus along a configuration $E_1$, no class of an outcome
+whose residual is not $E_1$ is diagonal
+(Theorem~\ref{proofs:thm:diagonal-classes}). At $\foc_{N, h}$, as at
 $\foc_{\mathrm{sw}}$, the uniform points of $D^* \tm D$ are $\pi$, the
 series $\rho [\nil]$ with $\rho \ge h$ plus wires that keep their term,
 with a total weight at most $1$ at each leaf and none at some leaf, and
 the series $\rho [\nil] + \pi_{c, d}(\lambda)$
-(Corollary~\ref{proofs:cor:one-term}). At the foci that accept all positive
+(Corollary~\ref{proofs:cor:one-term}); the gap below $h$ decides this,
+whether $N$ has an anchor or not. At every one-term focus that accepts
+a scalar other than $\zs$ with the weight $0$ on $E_1$ and has a gap or
+an anchor, the uniform points have the same form, with the multiples of
+$E_1$ from $\rho$ on accepted, and they include the series with $\rho =
+0$ exactly when the focus accepts $\zs$ and has no gap
+(Theorems~\ref{proofs:thm:one-term-gap}
+and~\ref{proofs:thm:one-term-anchor} and
+Corollary~\ref{proofs:cor:gap-or-anchor}). At the foci that accept all positive
 multiples of two or more configurations and bounded sets $T_E$ of
 multiples of the others, and nothing else, $\pi$ is the only uniform
 point exactly when the ratios $\varepsilon_E / \tau_E$ have the
@@ -402,7 +423,9 @@ open is the following.
   Lemma~\ref{proofs:lem:shape}(2) and~(3), among them those of
   Theorem~\ref{proofs:thm:gain}(1). Theorem~\ref{proofs:thm:gain}(4)
   answers it along a configuration with a half-line under its
-  conditions, and Proposition~\ref{proofs:prop:five-conditions}(3)
+  conditions, Proposition~\ref{proofs:prop:levelled-gap} and
+  Corollary~\ref{proofs:cor:levelled-scale} along a levelled direction,
+  and Proposition~\ref{proofs:prop:five-conditions}(3)
   answers it at the foci that accept all positive multiples of two or
   more configurations and bounded sets of multiples of the others. At a
   focus of Theorem~\ref{proofs:thm:gain}(4) that accepts $\zs$, meets~(N4)
@@ -410,16 +433,25 @@ open is the following.
   $\lambda_j(t) = 0$ at some leaf $j$ for some ground term $t$, and the
   focus then accepts the literal-free sum of every design whose atoms use
   only the term $t$ (Lemma~\ref{proofs:lem:leaves-without-wires}); can
-  this happen? Is the absence of a scale factor necessary for $\pi$ to be
-  alone when some literal-free sum lies on no configuration whose positive
-  multiples are all accepted? Where all of them do, it is
-  (Proposition~\ref{proofs:prop:scale-points}).
-\item Which series $\sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ other than $\pi$
-  are uniform points at $\foc_{N, h}$ when $N$ has no anchor, for example
-  when $N$ is the set of the scalars $t \emptyconf$ with $0 < t \le 1$?
-  They are the only uniform points
-  besides those of Corollary~\ref{proofs:cor:one-term}(2) and~(3)
-  (Remark~\ref{proofs:rem:one-term-foci}(2)).
+  this happen? Where every literal-free sum lies on a configuration whose
+  positive multiples are all accepted, the absence of a scale factor is
+  necessary for $\pi$ to be alone
+  (Proposition~\ref{proofs:prop:scale-points}); it is not necessary in
+  general, as $\pi$ is the only uniform point at $\foc_{\mathrm{lv}}$,
+  which has scale factors (Theorem~\ref{proofs:thm:focus-lv}). Nor are the
+  conditions along the levelled directions: at $\foc^{\sy
+  e'}_{\mathrm{lv}}$, $\pi$ is the only uniform point, though it has
+  levelled scale factors and no gap along a levelled direction
+  (Proposition~\ref{proofs:prop:levelled-undecided}).
+\item Which series $\sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ are uniform
+  points of $D^* \tm D$ at a one-term focus that accepts a scalar other
+  than $\zs$ with the weight $0$ on $E_1$ and has neither a gap nor an
+  anchor? With a gap or an anchor, they are $\pi$ and, when the focus
+  accepts $\zs$ and has no gap, the series of
+  Theorem~\ref{proofs:thm:one-term-gap}(2) and~(3) with $\rho = 0$
+  (Corollary~\ref{proofs:cor:gap-or-anchor}). With neither, $\theta \pi$
+  can be one for $0 < \theta < 1$, and at the two foci of
+  Remark~\ref{proofs:rem:one-term-foci}(2) the remark finds them all.
 \item At the focus that accepts exactly the scalars $\lambda \emptyconf$
   and $\lambda [\nil]$ for $\lambda \ge 1$, do \tgt\ types characterise
   the proofs of every unit-free formula? It isolates $\emptyconf$ and
