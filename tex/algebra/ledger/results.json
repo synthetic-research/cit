@@ -3955,7 +3955,7 @@
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for X and Y with trivial groups, A a subset of B and Y free of A, with the residual programme presented with trivial groups and the groupoid weights, Contraction.weightedExecution_union_hide, at main 5614c167; by hand: the rest, proof in the paper",
+   "status": "partly Lean: for X and Y with presented requirements and trivial groups, A a subset of B and Y free of A, with the residual programme presented with trivial groups and the groupoid weights, Contraction.weightedExecution_union_hide, at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper",
    "lean": [
     {
      "name": "Contraction.weightedExecution_union_hide",
@@ -3966,8 +3966,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1203,
-     "end_line": 1209
+     "line": 1204,
+     "end_line": 1210
     }
    ],
    "cites": [],
@@ -3989,8 +3989,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1217,
-   "end_line": 1233,
+   "line": 1218,
+   "end_line": 1234,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -3999,8 +3999,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1236,
-     "end_line": 1263
+     "line": 1237,
+     "end_line": 1264
     }
    ],
    "cites": [
@@ -4024,8 +4024,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1268,
-   "end_line": 1285,
+   "line": 1269,
+   "end_line": 1286,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4051,8 +4051,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1293,
-   "end_line": 1303,
+   "line": 1294,
+   "end_line": 1304,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4072,8 +4072,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1310,
-     "end_line": 1314
+     "line": 1311,
+     "end_line": 1315
     }
    ],
    "cites": [
@@ -4096,12 +4096,12 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1336,
-   "end_line": 1347,
+   "line": 1337,
+   "end_line": 1348,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
-   "status": "partly Lean: for trivial groups and Y free of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, proof in the paper",
+   "status": "partly Lean: for presented requirements, trivial groups and Y free of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper",
    "lean": [
     {
      "name": "EnrichedObject.hide_union_hide_sameClauses",
@@ -4127,8 +4127,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1356,
-     "end_line": 1367
+     "line": 1357,
+     "end_line": 1368
     }
    ],
    "cites": [
@@ -4149,8 +4149,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1390,
-   "end_line": 1416,
+   "line": 1391,
+   "end_line": 1417,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -4176,8 +4176,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1450,
-   "end_line": 1461,
+   "line": 1451,
+   "end_line": 1462,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",

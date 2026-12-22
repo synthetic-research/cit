@@ -125,12 +125,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-065](#alg-065) | Corollary 5.24 | `Privacy with (P2) on $A \setminus B$` | by hand |  | [sections/s5-composition.tex:1099](../sections/s5-composition.tex#L1099) |
 | [ALG-066](#alg-066) | Example 5.25 | Privacy is needed |  |  | [sections/s5-composition.tex:1139](../sections/s5-composition.tex#L1139) |
 | [ALG-067](#alg-067) | Corollary 5.26 | At one | partly Lean | 1 | [sections/s5-composition.tex:1189](../sections/s5-composition.tex#L1189) |
-| [ALG-153](#alg-153) | Corollary 5.27 | At one, with complex weights | by hand |  | [sections/s5-composition.tex:1217](../sections/s5-composition.tex#L1217) |
-| [ALG-154](#alg-154) | Example 5.28 | Collapsing a stage |  |  | [sections/s5-composition.tex:1268](../sections/s5-composition.tex#L1268) |
-| [ALG-068](#alg-068) | Corollary 5.29 | Weighted staging under completeness | partly Lean | 2 | [sections/s5-composition.tex:1293](../sections/s5-composition.tex#L1293) |
-| [ALG-069](#alg-069) | Corollary 5.30 | Staging on sets | partly Lean | 4 | [sections/s5-composition.tex:1336](../sections/s5-composition.tex#L1336) |
-| [ALG-070](#alg-070) | Example 5.31 | Executing twice |  |  | [sections/s5-composition.tex:1390](../sections/s5-composition.tex#L1390) |
-| [ALG-071](#alg-071) | Proposition 5.32 | Presentation invariance forces the weights | by hand |  | [sections/s5-composition.tex:1450](../sections/s5-composition.tex#L1450) |
+| [ALG-153](#alg-153) | Corollary 5.27 | At one, with complex weights | by hand |  | [sections/s5-composition.tex:1218](../sections/s5-composition.tex#L1218) |
+| [ALG-154](#alg-154) | Example 5.28 | Collapsing a stage |  |  | [sections/s5-composition.tex:1269](../sections/s5-composition.tex#L1269) |
+| [ALG-068](#alg-068) | Corollary 5.29 | Weighted staging under completeness | partly Lean | 2 | [sections/s5-composition.tex:1294](../sections/s5-composition.tex#L1294) |
+| [ALG-069](#alg-069) | Corollary 5.30 | Staging on sets | partly Lean | 4 | [sections/s5-composition.tex:1337](../sections/s5-composition.tex#L1337) |
+| [ALG-070](#alg-070) | Example 5.31 | Executing twice |  |  | [sections/s5-composition.tex:1391](../sections/s5-composition.tex#L1391) |
+| [ALG-071](#alg-071) | Proposition 5.32 | Presentation invariance forces the weights | by hand |  | [sections/s5-composition.tex:1451](../sections/s5-composition.tex#L1451) |
 | [ALG-072](#alg-072) | Lemma 6.1 | Two clauses | by hand |  | [sections/s6-coefficients.tex:49](../sections/s6-coefficients.tex#L49) |
 | [ALG-073](#alg-073) | Lemma 6.2 | Lists that count colourings | by hand |  | [sections/s6-coefficients.tex:82](../sections/s6-coefficients.tex#L82) |
 | [ALG-074](#alg-074) | Theorem 6.3 | Computing a coefficient | by hand |  | [sections/s6-coefficients.tex:116](../sections/s6-coefficients.tex#L116) |
@@ -3638,8 +3638,8 @@ requirement: $\mu((X_A + Y)_B) = \mu((X + Y)_B)$.
 <a id="alg-067"></a>
 
 - Label `cor:at-one`; [sections/s5-composition.tex:1189–1197](../sections/s5-composition.tex#L1189); Section 5.7 (Weighted staging of programmes).
-- Proofs: [sections/s5-composition.tex:1203–1209](../sections/s5-composition.tex#L1203).
-- Status: partly Lean: for X and Y with trivial groups, A a subset of B and Y free of A, with the residual programme presented with trivial groups and the groupoid weights, Contraction.weightedExecution_union_hide, at main 5614c167; by hand: the rest, proof in the paper
+- Proofs: [sections/s5-composition.tex:1204–1210](../sections/s5-composition.tex#L1204).
+- Status: partly Lean: for X and Y with presented requirements and trivial groups, A a subset of B and Y free of A, with the residual programme presented with trivial groups and the groupoid weights, Contraction.weightedExecution_union_hide, at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper
 - Lean: [`Contraction.weightedExecution_union_hide`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L363).
 - Cited by: [Remark 4.13](#alg-037), [Corollary 5.27](#alg-153).
 - Fingerprint `46f7d228465edb20`, proofs `00c3c56f320f7cf0`.
@@ -3658,8 +3658,8 @@ labelled configuration $K$,
 
 <a id="alg-153"></a>
 
-- Label `cor:at-one-complex`; [sections/s5-composition.tex:1217–1233](../sections/s5-composition.tex#L1217); Section 5.7 (Weighted staging of programmes).
-- Proofs: [sections/s5-composition.tex:1236–1263](../sections/s5-composition.tex#L1236).
+- Label `cor:at-one-complex`; [sections/s5-composition.tex:1218–1234](../sections/s5-composition.tex#L1218); Section 5.7 (Weighted staging of programmes).
+- Proofs: [sections/s5-composition.tex:1237–1264](../sections/s5-composition.tex#L1237).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.26](#alg-067), [Corollary 4.10](#alg-034), [Theorem 4.15](#alg-149), [Proposition 4.16](#alg-150).
 - Fingerprint `e6977ed8e9316052`, proofs `83a563364afb1774`.
@@ -3686,7 +3686,7 @@ $A(\Int_{A \cup B}(\lvert X \rvert + \lvert Y \rvert), 1) < \infty$.
 
 <a id="alg-154"></a>
 
-- Label `ex:collapse-stage`; [sections/s5-composition.tex:1268–1285](../sections/s5-composition.tex#L1268); Section 5.7 (Weighted staging of programmes).
+- Label `ex:collapse-stage`; [sections/s5-composition.tex:1269–1286](../sections/s5-composition.tex#L1269); Section 5.7 (Weighted staging of programmes).
 - Cites: [Example 4.17](#alg-151), [Corollary 5.29](#alg-068).
 - Fingerprint `14167df951ff79c4`.
 
@@ -3713,8 +3713,8 @@ $r = 1$.
 
 <a id="alg-068"></a>
 
-- Label `cor:closure-staging`; [sections/s5-composition.tex:1293–1303](../sections/s5-composition.tex#L1293); Section 5.7 (Weighted staging of programmes).
-- Proofs: [sections/s5-composition.tex:1310–1314](../sections/s5-composition.tex#L1310).
+- Label `cor:closure-staging`; [sections/s5-composition.tex:1294–1304](../sections/s5-composition.tex#L1294); Section 5.7 (Weighted staging of programmes).
+- Proofs: [sections/s5-composition.tex:1311–1315](../sections/s5-composition.tex#L1311).
 - Status: partly Lean: with the labels forgotten, Contraction.Family.weightedExecution_staged_sum and Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the labelled form, proof in the paper; computed, checks C2 and L5 of Appendix app:checks
 - Lean: [`Contraction.Family.weightedExecution_staged_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean#L137), [`Contraction.Family.weightedExecution_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean#L130).
 - Cites: [Theorem 5.22](#alg-063).
@@ -3736,9 +3736,9 @@ $A$. Then
 
 <a id="alg-069"></a>
 
-- Label `cor:staging-sets`; [sections/s5-composition.tex:1336–1347](../sections/s5-composition.tex#L1336); Section 5.8 (Sets, counts and forced weights).
-- Proofs: [sections/s5-composition.tex:1356–1367](../sections/s5-composition.tex#L1356).
-- Status: partly Lean: for trivial groups and Y free of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, proof in the paper
+- Label `cor:staging-sets`; [sections/s5-composition.tex:1337–1348](../sections/s5-composition.tex#L1337); Section 5.8 (Sets, counts and forced weights).
+- Proofs: [sections/s5-composition.tex:1357–1368](../sections/s5-composition.tex#L1357).
+- Status: partly Lean: for presented requirements, trivial groups and Y free of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper
 - Lean: [`EnrichedObject.hide_union_hide_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L211), [`Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagingOnSets.lean#L164), [`Contraction.Family.residuals_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagingOnSets.lean#L226), [`Contraction.Family.residuals_staged_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagingOnSets.lean#L243).
 - Cites: [Theorem 4.9](#alg-033).
 - Fingerprint `b48f8b45b48f2163`, proofs `da9ed88a126f3265`.
@@ -3760,7 +3760,7 @@ residuals of the accepted interactions over $X$ on $B$.
 
 <a id="alg-070"></a>
 
-- Label `ex:witness`; [sections/s5-composition.tex:1390–1416](../sections/s5-composition.tex#L1390); Section 5.8 (Sets, counts and forced weights).
+- Label `ex:witness`; [sections/s5-composition.tex:1391–1417](../sections/s5-composition.tex#L1391); Section 5.8 (Sets, counts and forced weights).
 - Cites: [Example 1.1](#alg-001), [Corollary 4.10](#alg-034).
 - Fingerprint `d0bd6fb035530a26`.
 
@@ -3796,7 +3796,7 @@ weight $w^3 w_{\sy a}^2 w_{\sy d}$ directly.
 
 <a id="alg-071"></a>
 
-- Label `prop:forced`; [sections/s5-composition.tex:1450–1461](../sections/s5-composition.tex#L1450); Section 5.8 (Sets, counts and forced weights).
+- Label `prop:forced`; [sections/s5-composition.tex:1451–1462](../sections/s5-composition.tex#L1451); Section 5.8 (Sets, counts and forced weights).
 - Proofs: [sections/app-proofs-composition.tex:652–700](../sections/app-proofs-composition.tex#L652).
 - Status: by hand, proof in the paper; the controls of Appendix app:checks compute one instance: with each class counted once, the identity of C8 fails
 - Fingerprint `997d8afa70e424d0`, proofs `0b50c6188a0add1c`.

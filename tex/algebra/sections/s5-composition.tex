@@ -1195,10 +1195,11 @@ labelled configuration $K$,
 &\mu_K\bigl((X_A + Y)_B\bigr) = \mu_K\bigl((X + Y)_{A \cup B}\bigr).
 \end{leftdisplay}
 \end{corollary}
-% status: partly Lean: for X and Y with trivial groups, A a subset of B and
-% Y free of A, with the residual programme presented with trivial groups and
-% the groupoid weights, Contraction.weightedExecution_union_hide, at main
-% 5614c167; by hand: the rest, proof in the paper
+% status: partly Lean: for X and Y with presented requirements and trivial
+% groups, A a subset of B and Y free of A, with the residual programme
+% presented with trivial groups and the groupoid weights,
+% Contraction.weightedExecution_union_hide, at main 5614c167; by hand: the
+% rest, including requirements that are not presented, proof in the paper
 
 \begin{proof}
 \compI's Proposition ``Privacy''(1) gives an equivalence over $\Rcat$ from
@@ -1345,13 +1346,13 @@ If $X$ is finite in each degree and its weights are positive real numbers,
 the configurations with a nonzero coefficient in $\mu(X_B)$ are the
 residuals of the accepted interactions over $X$ on $B$.
 \end{corollary}
-% status: partly Lean: for trivial groups and Y free of A,
-% TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for
+% status: partly Lean: for presented requirements, trivial groups and Y free
+% of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for
 % weighted plain programmes under completeness with the labels forgotten,
 % Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last
 % sentence), Contraction.Family.residuals_staged and
 % Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the
-% rest, proof in the paper
+% rest, including requirements that are not presented, proof in the paper
 
 \begin{proof}
 Forgetting the groups of a skeletal presentation of $X_A$ changes no
