@@ -680,6 +680,15 @@ label = "proofs:thm:one-term-gap"
 [LOG-259]
 label = "proofs:lem:levelled-register"
 
+[LOG-260]
+label = "proofs:lem:degree-two"
+
+[LOG-261]
+label = "proofs:lem:lower-bound"
+
+[LOG-262]
+label = "proofs:prop:zero-criterion"
+
 [LOG-320]
 label = "proofs:cor:levelled-scale"
 
