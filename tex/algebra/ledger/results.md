@@ -24,8 +24,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-008](#alg-008) | Definition 2.7 | Configuration algebras |  |  | [sections/s2-configurations.tex:292](../sections/s2-configurations.tex#L292) |
 | [ALG-009](#alg-009) | Proposition 2.8 | Polynomial algebras | by hand |  | [sections/s2-configurations.tex:308](../sections/s2-configurations.tex#L308) |
 | [ALG-010](#alg-010) | Definition 2.9 | Series and augmentation |  |  | [sections/s2-configurations.tex:328](../sections/s2-configurations.tex#L328) |
-| [ALG-011](#alg-011) | Definition 2.10 | Requirement projections |  |  | [sections/s2-configurations.tex:380](../sections/s2-configurations.tex#L380) |
-| [ALG-012](#alg-012) | Proposition 2.11 | Projections are homomorphisms | partly Lean | 3 | [sections/s2-configurations.tex:405](../sections/s2-configurations.tex#L405) |
+| [ALG-011](#alg-011) | Definition 2.10 | Requirement projections |  |  | [sections/s2-configurations.tex:371](../sections/s2-configurations.tex#L371) |
+| [ALG-012](#alg-012) | Proposition 2.11 | Projections are homomorphisms | partly Lean | 3 | [sections/s2-configurations.tex:406](../sections/s2-configurations.tex#L406) |
 | [ALG-013](#alg-013) | Definition 3.1 | Linear contraction systems |  |  | [sections/s3-contraction.tex:37](../sections/s3-contraction.tex#L37) |
 | [ALG-014](#alg-014) | Lemma 3.2 | Pair by pair | Lean | 1 | [sections/s3-contraction.tex:104](../sections/s3-contraction.tex#L104) |
 | [ALG-140](#alg-140) | Definition 3.3 | Feynman categories and ops, after Kaufmann and Ward |  |  | [sections/s3-contraction.tex:164](../sections/s3-contraction.tex#L164) |
@@ -78,27 +78,27 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-209](#alg-209) | Remark 3.50 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:2683](../sections/s3-contraction.tex#L2683) |
 | [ALG-220](#alg-220) | Observation 3.51 | Further separating instances | other |  | [sections/s3-contraction.tex:2723](../sections/s3-contraction.tex#L2723) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
-| [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:139](../sections/s4-execution.tex#L139) |
-| [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | by hand |  | [sections/s4-execution.tex:181](../sections/s4-execution.tex#L181) |
-| [ALG-146](#alg-146) | Proposition 4.4 | The disc of an execution | by hand |  | [sections/s4-execution.tex:228](../sections/s4-execution.tex#L228) |
-| [ALG-147](#alg-147) | Example 4.5 | A zero inside the disc |  |  | [sections/s4-execution.tex:275](../sections/s4-execution.tex#L275) |
+| [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:137](../sections/s4-execution.tex#L137) |
+| [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | by hand |  | [sections/s4-execution.tex:180](../sections/s4-execution.tex#L180) |
+| [ALG-146](#alg-146) | Proposition 4.4 | The disc of an execution | by hand |  | [sections/s4-execution.tex:227](../sections/s4-execution.tex#L227) |
+| [ALG-147](#alg-147) | Example 4.5 | A zero inside the disc |  |  | [sections/s4-execution.tex:274](../sections/s4-execution.tex#L274) |
 | [ALG-030](#alg-030) | Definition 4.6 | Programmes |  |  | [sections/s4-execution.tex:320](../sections/s4-execution.tex#L320) |
-| [ALG-031](#alg-031) | Definition 4.7 | `Interactions and execution, after~\compI` |  |  | [sections/s4-execution.tex:366](../sections/s4-execution.tex#L366) |
-| [ALG-032](#alg-032) | Lemma 4.8 | Valuation | partly Lean | 1 | [sections/s4-execution.tex:505](../sections/s4-execution.tex#L505) |
-| [ALG-033](#alg-033) | Theorem 4.9 | Correspondence | partly Lean | 1 | [sections/s4-execution.tex:589](../sections/s4-execution.tex#L589) |
-| [ALG-034](#alg-034) | Corollary 4.10 | Presentation invariance | partly Lean | 1 | [sections/s4-execution.tex:637](../sections/s4-execution.tex#L637) |
-| [ALG-035](#alg-035) | Remark 4.11 | Kernels count |  |  | [sections/s4-execution.tex:664](../sections/s4-execution.tex#L664) |
-| [ALG-036](#alg-036) | Remark 4.12 | Flattening |  |  | [sections/s4-execution.tex:676](../sections/s4-execution.tex#L676) |
-| [ALG-037](#alg-037) | Remark 4.13 | Infinitely many clauses of one degree |  |  | [sections/s4-execution.tex:688](../sections/s4-execution.tex#L688) |
-| [ALG-148](#alg-148) | Definition 4.14 | Absolute class sums and numbers |  |  | [sections/s4-execution.tex:703](../sections/s4-execution.tex#L703) |
-| [ALG-149](#alg-149) | Theorem 4.15 | Absolute convergence | by hand |  | [sections/s4-execution.tex:739](../sections/s4-execution.tex#L739) |
-| [ALG-150](#alg-150) | Proposition 4.16 | Merging clauses | by hand |  | [sections/s4-execution.tex:803](../sections/s4-execution.tex#L803) |
-| [ALG-151](#alg-151) | Example 4.17 | Numbers depend on the grouping |  |  | [sections/s4-execution.tex:857](../sections/s4-execution.tex#L857) |
-| [ALG-038](#alg-038) | Theorem 4.18 | Contraction flow | Lean | 8 | [sections/s4-execution.tex:919](../sections/s4-execution.tex#L919) |
-| [ALG-039](#alg-039) | Corollary 4.19 | One pair at a time | Lean | 8 | [sections/s4-execution.tex:998](../sections/s4-execution.tex#L998) |
-| [ALG-152](#alg-152) | Proposition 4.20 | One required position at a time | by hand |  | [sections/s4-execution.tex:1052](../sections/s4-execution.tex#L1052) |
-| [ALG-040](#alg-040) | Example 4.21 | A cycle |  |  | [sections/s4-execution.tex:1124](../sections/s4-execution.tex#L1124) |
-| [ALG-041](#alg-041) | Proposition 4.22 | What the flow counts | by hand |  | [sections/s4-execution.tex:1157](../sections/s4-execution.tex#L1157) |
+| [ALG-031](#alg-031) | Definition 4.7 | `Interactions and execution, after~\compI` |  |  | [sections/s4-execution.tex:378](../sections/s4-execution.tex#L378) |
+| [ALG-032](#alg-032) | Lemma 4.8 | Valuation | partly Lean | 1 | [sections/s4-execution.tex:519](../sections/s4-execution.tex#L519) |
+| [ALG-033](#alg-033) | Theorem 4.9 | Correspondence | partly Lean | 1 | [sections/s4-execution.tex:603](../sections/s4-execution.tex#L603) |
+| [ALG-034](#alg-034) | Corollary 4.10 | Presentation invariance | partly Lean | 1 | [sections/s4-execution.tex:651](../sections/s4-execution.tex#L651) |
+| [ALG-035](#alg-035) | Remark 4.11 | Kernels count |  |  | [sections/s4-execution.tex:678](../sections/s4-execution.tex#L678) |
+| [ALG-036](#alg-036) | Remark 4.12 | Flattening |  |  | [sections/s4-execution.tex:690](../sections/s4-execution.tex#L690) |
+| [ALG-037](#alg-037) | Remark 4.13 | Infinitely many clauses of one degree |  |  | [sections/s4-execution.tex:702](../sections/s4-execution.tex#L702) |
+| [ALG-148](#alg-148) | Definition 4.14 | Absolute class sums and numbers |  |  | [sections/s4-execution.tex:717](../sections/s4-execution.tex#L717) |
+| [ALG-149](#alg-149) | Theorem 4.15 | Absolute convergence | by hand |  | [sections/s4-execution.tex:753](../sections/s4-execution.tex#L753) |
+| [ALG-150](#alg-150) | Proposition 4.16 | Merging clauses | by hand |  | [sections/s4-execution.tex:817](../sections/s4-execution.tex#L817) |
+| [ALG-151](#alg-151) | Example 4.17 | Numbers depend on the grouping |  |  | [sections/s4-execution.tex:871](../sections/s4-execution.tex#L871) |
+| [ALG-038](#alg-038) | Theorem 4.18 | Contraction flow | Lean | 8 | [sections/s4-execution.tex:933](../sections/s4-execution.tex#L933) |
+| [ALG-039](#alg-039) | Corollary 4.19 | One pair at a time | Lean | 8 | [sections/s4-execution.tex:1012](../sections/s4-execution.tex#L1012) |
+| [ALG-152](#alg-152) | Proposition 4.20 | One required position at a time | by hand |  | [sections/s4-execution.tex:1066](../sections/s4-execution.tex#L1066) |
+| [ALG-040](#alg-040) | Example 4.21 | A cycle |  |  | [sections/s4-execution.tex:1138](../sections/s4-execution.tex#L1138) |
+| [ALG-041](#alg-041) | Proposition 4.22 | What the flow counts | by hand |  | [sections/s4-execution.tex:1171](../sections/s4-execution.tex#L1171) |
 | [ALG-042](#alg-042) | Example 5.1 | One free pair |  |  | [sections/s5-composition.tex:16](../sections/s5-composition.tex#L16) |
 | [ALG-043](#alg-043) | Definition 5.2 | Contraction graph and regimes |  |  | [sections/s5-composition.tex:70](../sections/s5-composition.tex#L70) |
 | [ALG-044](#alg-044) | Lemma 5.3 | Where the full regime comes from | by hand |  | [sections/s5-composition.tex:153](../sections/s5-composition.tex#L153) |
@@ -491,14 +491,13 @@ nonnegative real number or $\infty$.
 
 <a id="alg-011"></a>
 
-- Label `def:requirement`; [sections/s2-configurations.tex:380–397](../sections/s2-configurations.tex#L380); Section 2.4 (Requirement and projections).
-- Fingerprint `8c5b1182954ea461`.
+- Label `def:requirement`; [sections/s2-configurations.tex:371–387](../sections/s2-configurations.tex#L371); Section 2.4 (Requirement and projections).
+- Fingerprint `3178f95756d81339`.
 
 ```latex
 A \emph{requirement set} $R$ is a set of literals, each up to renaming. An
 occurrence of a labelled configuration is \emph{required on $B$} relative
-to $R$ when its label is a literal on $B$ that lies in $R$, and relative to
-a set of obligations $O$ when it is required relative to $\Req(O)$. The
+to $R$ when its label is a literal on $B$ that lies in $R$. The
 \emph{requirement projection} $\cp_{B,R}$ of $\Lam$ keeps the labelled
 configurations with no occurrence required on $B$ relative to $R$, and
 sends the others to $\zs$; its image $\Img_{B,R}$ is the span of the
@@ -516,7 +515,7 @@ kernel $\Ideal{B}$ the span of the others, so that
 
 <a id="alg-012"></a>
 
-- Label `prop:closure`; [sections/s2-configurations.tex:405–424](../sections/s2-configurations.tex#L405); Section 2.4 (Requirement and projections).
+- Label `prop:closure`; [sections/s2-configurations.tex:406–425](../sections/s2-configurations.tex#L406); Section 2.4 (Requirement and projections).
 - Proofs: [sections/app-proofs-contraction.tex:44–58](../sections/app-proofs-contraction.tex#L44).
 - Status: partly Lean: (2) Contraction.closure_idem, Contraction.closure_comp_closure and Contraction.isCompl_free_ideal, at main 5614c167; by hand: (1) and (3), proof in the paper
 - Lean: [`Contraction.closure_idem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L186), [`Contraction.closure_comp_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L194), [`Contraction.isCompl_free_ideal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L306).
@@ -2262,36 +2261,34 @@ $\theta_d$ give these counts, as $\sum_{d \ge 1} (-1)^{d + 1}
 
 <a id="alg-027"></a>
 
-- Label `def:execution`; [sections/s4-execution.tex:99–117](../sections/s4-execution.tex#L99); Section 4.1 (Expectation and execution).
+- Label `def:execution`; [sections/s4-execution.tex:99–115](../sections/s4-execution.tex#L99); Section 4.1 (Expectation and execution).
 - Cited by: [Theorem 7.2](#alg-097).
-- Fingerprint `2aef8f9b8cf2d441`.
+- Fingerprint `23786b4ec2bef7bf`.
 
 ```latex
 For a set of symbols $B$ and a requirement set $R$, the \emph{expectation}
 on $\series{\Lam}$ is
 \begin{leftdisplay}
-\E_{B,R}[F] &:= \cp_{B,R} \, e^{\D_B} F, &
-\E_{B,O} &:= \E_{B,\Req(O)},
+\E_{B,R}[F] := \cp_{B,R} \, e^{\D_B} F,
 \end{leftdisplay}
-for a set of obligations $O$, and $\E_B := \cp_B \, e^{\D_B}$ under
-completeness, on $\series{\Lam}$ and on $\series{\Alg}$. An
-\emph{algebraic programme} is a pair $(S, O)$ of a series
-$S \in z\series{\Lam}$ and a set of obligations $O$. Its \emph{execution}
-on $B$ is the algebraic programme
+and $\E_B := \cp_B \, e^{\D_B}$ under completeness, on $\series{\Lam}$ and
+on $\series{\Alg}$. An \emph{algebraic programme} is a pair $(S, R)$ of a
+series $S \in z\series{\Lam}$ and a requirement set $R$. Its
+\emph{execution} on $B$ is the algebraic programme
 \begin{leftdisplay}
-(S, O)_B := \bigl(\log \E_{B,O}\bigl[e^S\bigr], \; O\bigr).
+(S, R)_B := \bigl(\log \E_{B,R}\bigl[e^S\bigr], \; R\bigr).
 \end{leftdisplay}
-When $O$ is fixed we write $S_B := \log \E_{B,O}[e^S]$, and under
+When $R$ is fixed we write $S_B := \log \E_{B,R}[e^S]$, and under
 completeness $S_B := \log \E_B[e^S]$, also for $S \in z\series{\Alg}$.
-Algebraic programmes add by $(S, O) + (T, O') := (S + T, O \cup O')$.
+Algebraic programmes add by $(S, R) + (T, R') := (S + T, R \cup R')$.
 ```
 
 ### ALG-028: Proposition 4.2 (Expectation of a configuration)
 
 <a id="alg-028"></a>
 
-- Label `prop:expectation`; [sections/s4-execution.tex:139–152](../sections/s4-execution.tex#L139); Section 4.1 (Expectation and execution).
-- Proofs: [sections/s4-execution.tex:160–175](../sections/s4-execution.tex#L160).
+- Label `prop:expectation`; [sections/s4-execution.tex:137–150](../sections/s4-execution.tex#L137); Section 4.1 (Expectation and execution).
+- Proofs: [sections/s4-execution.tex:158–173](../sections/s4-execution.tex#L158).
 - Status: partly Lean: under completeness on the unlabelled algebra, Contraction.expectationMap_ofFamily, Contraction.coeff_expectation, Contraction.expectation_map_mul, Contraction.expectation_one and Contraction.isFreeSeries_hide, at main 5614c167; by hand: the labelled form for every requirement set, proof in the paper; computed, check L1 of Appendix app:checks
 - Lean: [`Contraction.expectationMap_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean#L166), [`Contraction.coeff_expectation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean#L201), [`Contraction.expectation_map_mul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean#L206), [`Contraction.expectation_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean#L216), [`Contraction.isFreeSeries_hide`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Expectation.lean#L277).
 - Cites: [Proposition 3.14](#alg-021), [Proposition 2.11](#alg-012).
@@ -2317,8 +2314,8 @@ on $B$, and $S_B \in z\series{\Free{B}}$.
 
 <a id="alg-029"></a>
 
-- Label `cor:closure-forgets`; [sections/s4-execution.tex:181–191](../sections/s4-execution.tex#L181); Section 4.1 (Expectation and execution).
-- Proofs: [sections/s4-execution.tex:194–201](../sections/s4-execution.tex#L194).
+- Label `cor:closure-forgets`; [sections/s4-execution.tex:180–190](../sections/s4-execution.tex#L180); Section 4.1 (Expectation and execution).
+- Proofs: [sections/s4-execution.tex:193–200](../sections/s4-execution.tex#L193).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.18](#alg-024), [Proposition 2.11](#alg-012), [Proposition 2.8](#alg-009).
 - Cited by: [Corollary 5.13](#alg-054), [Corollary 5.15](#alg-056), [Corollary 5.16](#alg-057), [Theorem 7.36](#alg-159).
@@ -2340,8 +2337,8 @@ $\iota S$, which is $S$ labelled by itself.
 
 <a id="alg-146"></a>
 
-- Label `prop:disc`; [sections/s4-execution.tex:228–247](../sections/s4-execution.tex#L228); Section 4.1 (Expectation and execution).
-- Proofs: [sections/s4-execution.tex:250–267](../sections/s4-execution.tex#L250).
+- Label `prop:disc`; [sections/s4-execution.tex:227–246](../sections/s4-execution.tex#L227); Section 4.1 (Expectation and execution).
+- Proofs: [sections/s4-execution.tex:249–266](../sections/s4-execution.tex#L249).
 - Status: by hand, proof in the paper
 - Cited by: [Example 4.17](#alg-151), [Corollary 7.9](#alg-158).
 - Fingerprint `4c67b21606aafa2c`, proofs `1dae0b7bb70b98f3`.
@@ -2371,7 +2368,7 @@ The same holds on $\Alg$, under completeness.
 
 <a id="alg-147"></a>
 
-- Label `ex:zero-in-disc`; [sections/s4-execution.tex:275–302](../sections/s4-execution.tex#L275); Section 4.1 (Expectation and execution).
+- Label `ex:zero-in-disc`; [sections/s4-execution.tex:274–301](../sections/s4-execution.tex#L274); Section 4.1 (Expectation and execution).
 - Cited by: [Example 4.17](#alg-151).
 - Fingerprint `f653cf0727ade6b7`.
 
@@ -2408,9 +2405,9 @@ zero above or below gives $\ln\lvert e(x)\rvert \pm i\pi$.
 
 <a id="alg-030"></a>
 
-- Label `def:programme`; [sections/s4-execution.tex:320–337](../sections/s4-execution.tex#L320); Section 4.2 (Programmes and interactions).
+- Label `def:programme`; [sections/s4-execution.tex:320–346](../sections/s4-execution.tex#L320); Section 4.2 (Programmes and interactions).
 - Cited by: [Corollary 7.35](#alg-117).
-- Fingerprint `f7f0957f37ef5871`.
+- Fingerprint `2e30e9b1808cb3b0`.
 
 ```latex
 A \emph{programme} $X$ is a programme of~\compI\ (Definition
@@ -2418,29 +2415,38 @@ A \emph{programme} $X$ is a programme of~\compI\ (Definition
 whose hom-sets are finite; a functor $p \colon X \to \Rcat$, which gives
 each object $x$ a labelled list $p(x)$ and each morphism a bijection of
 positions; a \emph{weight} $w(x) \in \field$ and a \emph{degree}
-$n(x) \geq 1$ for each object, equal on isomorphic objects; and a set
-$\ob(X)$ of \emph{obligations} that contains every label of every $p(x)$.
-It is \emph{finite in each degree} when it has finitely many classes of
-objects of each degree, and its \emph{series} is then
+$n(x) \geq 1$ for each object, equal on isomorphic objects; and a
+requirement set $\Req(X)$, its \emph{requirement}, that contains every
+literal with a partner among its labels:
+\begin{leftdisplay}
+\Req\bigl(\labels(X)\bigr) \subseteq \Req(X),
+\end{leftdisplay}
+where $\labels(X)$ is the set of the labels of the $p(x)$. This condition
+is the \emph{representation invariant}. The programme is \emph{finite in
+each degree} when it has finitely many classes of objects of each degree,
+and its \emph{series} is then
 \begin{leftdisplay}
 \mu(X) := \sum_{[x]} \frac{w(x)}{\lvert \Aut x \rvert} \, z^{n(x)} \, p(x)
   \;\in\; z\series{\Lam},
 \end{leftdisplay}
 summed over the classes of objects, with $p(x)$ read as its labelled
 configuration. The \emph{sum} $X + Y$ and the empty programme $\zs$ are
-those of~\compI\ (Definition ``Plain programmes as programmes, sums'').
+those of~\compI\ (Definition ``Plain programmes as programmes, sums''):
+$X + Y$ is the disjoint union, with
+$\Req(X + Y) := \Req(X) \cup \Req(Y)$, and $\zs$ has no object and the
+empty requirement.
 ```
 
 ### ALG-031: Definition 4.7 (Interactions and execution, after~\compI)
 
 <a id="alg-031"></a>
 
-- Label `def:interaction`; [sections/s4-execution.tex:366–407](../sections/s4-execution.tex#L366); Section 4.2 (Programmes and interactions).
+- Label `def:interaction`; [sections/s4-execution.tex:378–420](../sections/s4-execution.tex#L378); Section 4.2 (Programmes and interactions).
 - Cited by: [Definition 4.14](#alg-148).
-- Fingerprint `4b50e563e676a6b4`.
+- Fingerprint `f1f41d0d21ac7458`.
 
 ```latex
-Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
+Let $X$ be a programme, $B$ a set of symbols and $R$ a requirement set.
 \begin{enumerate}
 \item An \emph{interaction} $\Gamma$ over $X$ has a finite nonempty set
   $V_\Gamma$ of \emph{instances}, an object $x_v$ of $X$ at each instance
@@ -2453,9 +2459,10 @@ Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
 \item $\Gamma$ is \emph{admissible on $B$} when $\ell_o \dual \ell_{o'}$
   and $\sym(\ell_o) \in B$ for every link $\{o, o'\}$; \emph{connected}
   when every two instances are joined by a path of links; \emph{solvable}
-  when $E(\Gamma)$ has a unifier; \emph{complete on $B$ relative to $O$}
-  when every occurrence $o$ with $\ell_o \in \Req_B(O)$ is linked; and
-  \emph{accepted on $B$ relative to $O$} when it is all four.
+  when $E(\Gamma)$ has a unifier; \emph{complete on $B$ relative to $R$}
+  when every occurrence $o$ whose label $\ell_o$ is a literal on $B$ in
+  $R$ is linked; and \emph{accepted on $B$ relative to $R$} when it is all
+  four.
 \item A solvable $\Gamma$ has the \emph{residual} $\res(\Gamma)$, the
   labelled list of its unlinked occurrences $o$, with the values
   $e_o[\theta_\Gamma]$ under a principal unifier $\theta_\Gamma$ of
@@ -2469,12 +2476,12 @@ Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
   links of $\Gamma$ onto those of $\Gamma'$. A \emph{class} is an
   isomorphism class, and
   $\Aut\Gamma$ is the group of the isomorphisms of $\Gamma$ onto itself.
-\item The \emph{interaction groupoid} $\Int_{B,O}(X)$ has the interactions
-  accepted on $B$ relative to $O$ as objects and their isomorphisms as
-  morphisms, and $\Int_B(X) := \Int_{B, \ob(X)}(X)$. The \emph{execution}
+\item The \emph{interaction groupoid} $\Int_{B,R}(X)$ has the interactions
+  accepted on $B$ relative to $R$ as objects and their isomorphisms as
+  morphisms, and $\Int_B(X) := \Int_{B, \Req(X)}(X)$. The \emph{execution}
   of $X$ on $B$ is the programme $X_B := \Int_B(X)$, with the functor
   $\res$, the weights $w(\Gamma)$, the degrees $n(\Gamma)$ and the
-  obligations $\ob(X)$. A skeletal presentation of $X_B$, with one
+  requirement $\Req(X)$. A skeletal presentation of $X_B$, with one
   interaction $\delta_\kappa$ in each class $\kappa$, is a \emph{residual
   programme}. The \emph{groupoid weight} of $\Gamma$ is
   $w(\Gamma) / \lvert\Aut\Gamma\rvert$.
@@ -2485,8 +2492,8 @@ Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
 
 <a id="alg-032"></a>
 
-- Label `lem:valuation`; [sections/s4-execution.tex:505–533](../sections/s4-execution.tex#L505); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:551–564](../sections/s4-execution.tex#L551), [sections/app-proofs-execution.tex:11–37](../sections/app-proofs-execution.tex#L11), [sections/app-proofs-execution.tex:39–73](../sections/app-proofs-execution.tex#L39), [sections/app-proofs-execution.tex:75–82](../sections/app-proofs-execution.tex#L75), [sections/app-proofs-execution.tex:84–105](../sections/app-proofs-execution.tex#L84).
+- Label `lem:valuation`; [sections/s4-execution.tex:519–547](../sections/s4-execution.tex#L519); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:565–578](../sections/s4-execution.tex#L565), [sections/app-proofs-execution.tex:11–37](../sections/app-proofs-execution.tex#L11), [sections/app-proofs-execution.tex:39–73](../sections/app-proofs-execution.tex#L39), [sections/app-proofs-execution.tex:75–82](../sections/app-proofs-execution.tex#L75), [sections/app-proofs-execution.tex:84–105](../sections/app-proofs-execution.tex#L84).
 - Status: partly Lean: the formal multiplicity/factorial power-series identity underlying (1), Contraction.seriesExp_classSeries; the identification of family groupoid classes and their automorphisms, finiteness of the groupoids, and (2)--(5) are by hand.
 - Lean: [`Contraction.seriesExp_classSeries`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/ClassSeries.lean#L168).
 - Cited by: [Theorem 4.9](#alg-033), [Proposition 4.22](#alg-041), [Corollary 5.10](#alg-051), [Corollary 5.14](#alg-055), [Theorem 6.7](#alg-078), [Proposition 6.12](#alg-083), [Lemma 6.20](#alg-090), [Corollary 6.21](#alg-091).
@@ -2526,29 +2533,29 @@ degrees at least $1$, finite in each degree.
 
 <a id="alg-033"></a>
 
-- Label `thm:correspondence`; [sections/s4-execution.tex:589–608](../sections/s4-execution.tex#L589); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:616–627](../sections/s4-execution.tex#L616).
-- Status: partly Lean: under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; by hand: labelled programmes with groups and every set of obligations, proof in the paper; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
+- Label `thm:correspondence`; [sections/s4-execution.tex:603–622](../sections/s4-execution.tex#L603); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:630–641](../sections/s4-execution.tex#L630).
+- Status: partly Lean: under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; by hand: labelled programmes with groups and every requirement set, proof in the paper; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
 - Lean: [`Contraction.Family.hide_programme`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean#L63).
 - Cites: [Lemma 4.8](#alg-032).
 - Cited by: [Corollary 4.10](#alg-034), [Theorem 4.15](#alg-149), [Corollary 5.20](#alg-061), [Theorem 5.22](#alg-063), [Corollary 5.23](#alg-064), [Corollary 5.24](#alg-065), [Corollary 5.30](#alg-069), [Lemma 6.1](#alg-072), [Corollary 6.4](#alg-075), [Corollary 6.5](#alg-076), [Corollary 6.9](#alg-080), [Theorem 6.14](#alg-155), [Proposition 7.33](#alg-115), [Corollary 7.35](#alg-117).
-- Fingerprint `b49f68039fd2e645`, proofs `2d334e19070edeae`.
+- Fingerprint `eb9e0db4f9a3fd3f`, proofs `04302c585bf60f0e`.
 
 ```latex
-Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$
-a set of expressions. Then
+Let $X$ be a programme finite in each degree, $B$ a set of symbols and $R$
+a requirement set. Then
 \begin{leftdisplay}
-\log \E_{B,O}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
+\log \E_{B,R}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
   \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
   \res(\Gamma),
 \end{leftdisplay}
-summed over the classes of $\Int_{B,O}(X)$. In particular, with
-$O = \ob(X)$, the square
+summed over the classes of $\Int_{B,R}(X)$. In particular, with
+$R = \Req(X)$, the square
 \[
 \begin{tikzcd}[column sep=7em, row sep=2.6em]
 X \arrow[r, mapsto, "\text{execute on } B"] \arrow[d, mapsto, "\mu"']
   & X_B \arrow[d, mapsto, "\mu"] \\
-\mu(X) \arrow[r, mapsto, "{\log \E_{B,\ob(X)}[e^{(\cdot)}]}"']
+\mu(X) \arrow[r, mapsto, "{\log \E_{B,\Req(X)}[e^{(\cdot)}]}"']
   & \mu(X_B) = \mu(X)_B
 \end{tikzcd}
 \]
@@ -2559,17 +2566,17 @@ commutes: the series of the execution is the execution of the series.
 
 <a id="alg-034"></a>
 
-- Label `cor:presentation`; [sections/s4-execution.tex:637–645](../sections/s4-execution.tex#L637); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:650–654](../sections/s4-execution.tex#L650).
+- Label `cor:presentation`; [sections/s4-execution.tex:651–659](../sections/s4-execution.tex#L651); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:664–668](../sections/s4-execution.tex#L664).
 - Status: partly Lean: under completeness, for unlabelled programmes with trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq, at main 5614c167; by hand: the rest, from Theorem thm:correspondence
 - Lean: [`Contraction.Family.weightedExecution_eq_of_programme_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean#L69).
 - Cites: [Theorem 4.9](#alg-033).
 - Cited by: [Corollary 5.23](#alg-064), [Corollary 5.27](#alg-153), [Example 5.31](#alg-070).
-- Fingerprint `d5410e0f27e1347e`, proofs `673671d648d0e5d5`.
+- Fingerprint `1d2e2f54e3cd3e9f`, proofs `cdae06ea91f18e21`.
 
 ```latex
 Let $X$ and $Y$ be programmes finite in each degree with
-$\mu(X) = \mu(Y)$ and $\ob(X) = \ob(Y)$. Then $\mu(X_B) = \mu(Y_B)$ for
+$\mu(X) = \mu(Y)$ and $\Req(X) = \Req(Y)$. Then $\mu(X_B) = \mu(Y_B)$ for
 every set of symbols $B$. In particular, listing a clause twice, with
 weights $w_1$ and $w_2$, is the same as listing it once with weight
 $w_1 + w_2$; a clause can be replaced by a variant; and a clause with
@@ -2581,15 +2588,15 @@ $w / \lvert G \rvert$.
 
 <a id="alg-035"></a>
 
-- Label `rem:kernels`; [sections/s4-execution.tex:664–674](../sections/s4-execution.tex#L664); Section 4.3 (Each coefficient counts interactions).
+- Label `rem:kernels`; [sections/s4-execution.tex:678–688](../sections/s4-execution.tex#L678); Section 4.3 (Each coefficient counts interactions).
 - Cited by: [Example 6.24](#alg-094).
-- Fingerprint `720d9a683abf1614`.
+- Fingerprint `9b7b5284fdb2b777`.
 
 ```latex
 The group of a clause of $X_B$ is kept as a group, with its action, and
 not only as the permutations of positions it induces. In the example that
 opens this section, the plain programme $X = [\sy b^+, \sy b^-]$ requires both
-of its literals on $\sy b$, since each has a partner among its obligations,
+of its literals on $\sy b$, since each has a partner among its expressions,
 and the classes of $\Int_{\sy b}(X)$ are the $k$-cycles: each has the empty
 residual and the rotation group of order $k$, which acts trivially on the
 positions of $\emptyconf$. The theorem gives $\mu(X_{\sy b}) = -\log(1 - z) \,
@@ -2601,7 +2608,7 @@ elements of each group.
 
 <a id="alg-036"></a>
 
-- Label `rem:flattening`; [sections/s4-execution.tex:676–686](../sections/s4-execution.tex#L676); Section 4.3 (Each coefficient counts interactions).
+- Label `rem:flattening`; [sections/s4-execution.tex:690–700](../sections/s4-execution.tex#L690); Section 4.3 (Each coefficient counts interactions).
 - Fingerprint `b1c7cd0edf70fc45`.
 
 ```latex
@@ -2620,7 +2627,7 @@ clause: here the clause $[\sy a^+, \sy b^+]$, of degree $2$.
 
 <a id="alg-037"></a>
 
-- Label `rem:infinite`; [sections/s4-execution.tex:688–697](../sections/s4-execution.tex#L688); Section 4.3 (Each coefficient counts interactions).
+- Label `rem:infinite`; [sections/s4-execution.tex:702–711](../sections/s4-execution.tex#L702); Section 4.3 (Each coefficient counts interactions).
 - Cites: [Corollary 5.26](#alg-067).
 - Cites sections: `sec:composition`.
 - Fingerprint `a9268648fbfb8f04`.
@@ -2640,9 +2647,9 @@ Section~\ref{sec:composition} also evaluates at $z = 1$, in $[0, \infty]$
 
 <a id="alg-148"></a>
 
-- Label `def:numbers`; [sections/s4-execution.tex:703–722](../sections/s4-execution.tex#L703); Section 4.3 (Each coefficient counts interactions).
+- Label `def:numbers`; [sections/s4-execution.tex:717–736](../sections/s4-execution.tex#L717); Section 4.3 (Each coefficient counts interactions).
 - Cites: [Definition 4.7](#alg-031).
-- Fingerprint `36645794d26f6603`.
+- Fingerprint `720d092fea1b6218`.
 
 ```latex
 Let $\field \subseteq \mathbb{C}$, and write $\ell^1(\Lam)$ for the complex
@@ -2659,33 +2666,33 @@ $\lvert x \rvert \le r$, the \emph{number} of $Y$ at $x$ is
 \mu_x(Y) := \sum_{[y]} \frac{w(y)}{\lvert \Aut y \rvert} \, x^{n(y)} \,
   p(y) \;\in\; \ell^1(\Lam).
 \end{leftdisplay}
-For a programme $X$, a set of symbols $B$ and a set of expressions $O$,
-both are taken for the interaction groupoid $\Int_{B,O}(X)$, with the
+For a programme $X$, a set of symbols $B$ and a requirement set $R$,
+both are taken for the interaction groupoid $\Int_{B,R}(X)$, with the
 residuals, weights and degrees of Definition~\ref{def:interaction}: the
-\emph{number of the execution} at $x$ is $\mu_x(\Int_{B,O}(X))$.
+\emph{number of the execution} at $x$ is $\mu_x(\Int_{B,R}(X))$.
 ```
 
 ### ALG-149: Theorem 4.15 (Absolute convergence)
 
 <a id="alg-149"></a>
 
-- Label `thm:absolute`; [sections/s4-execution.tex:739–759](../sections/s4-execution.tex#L739); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:762–788](../sections/s4-execution.tex#L762).
+- Label `thm:absolute`; [sections/s4-execution.tex:753–773](../sections/s4-execution.tex#L753); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:776–802](../sections/s4-execution.tex#L776).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.9](#alg-033).
 - Cited by: [Example 4.17](#alg-151), [Corollary 5.27](#alg-153).
-- Fingerprint `c814ccceb15abce2`, proofs `03cd5dc7632abd72`.
+- Fingerprint `122889677b81f534`, proofs `f8c4c746ae5ff1f0`.
 
 ```latex
 Let $\field \subseteq \mathbb{C}$, $X$ a programme finite in each degree,
-$B$ a set of symbols, $O$ a set of expressions and $r > 0$ with
-$A := A(\Int_{B,O}(X), r) < \infty$. Write
-$\log \E_{B,O}[e^{\mu(X)}] = \sum_n S_n z^n$ and
-$\E_{B,O}[e^{\mu(X)}] = \sum_n E_n z^n$. Then for every $x$ with
+$B$ a set of symbols, $R$ a requirement set and $r > 0$ with
+$A := A(\Int_{B,R}(X), r) < \infty$. Write
+$\log \E_{B,R}[e^{\mu(X)}] = \sum_n S_n z^n$ and
+$\E_{B,R}[e^{\mu(X)}] = \sum_n E_n z^n$. Then for every $x$ with
 $\lvert x \rvert \le r$:
 \begin{enumerate}
 \item the series $S(x) := \sum_n S_n x^n$ converges absolutely in
-  $\ell^1(\Lam)$, its sum is the number $\mu_x(\Int_{B,O}(X))$, and
+  $\ell^1(\Lam)$, its sum is the number $\mu_x(\Int_{B,R}(X))$, and
   $\lVert S(x) \rVert \le A$;
 \item $E(x) := \sum_n E_n x^n$ converges absolutely in $\ell^1(\Lam)$, and
   $E(x) = \exp S(x)$, the exponential of the Banach algebra
@@ -2702,35 +2709,35 @@ $\lvert x \rvert \le r$:
 
 <a id="alg-150"></a>
 
-- Label `prop:merging-numbers`; [sections/s4-execution.tex:803–819](../sections/s4-execution.tex#L803); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:822–852](../sections/s4-execution.tex#L822).
+- Label `prop:merging-numbers`; [sections/s4-execution.tex:817–833](../sections/s4-execution.tex#L817); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:836–866](../sections/s4-execution.tex#L836).
 - Status: by hand, proof in the paper
 - Cited by: [Example 4.17](#alg-151), [Corollary 5.27](#alg-153).
-- Fingerprint `efb08a5214ca5a95`, proofs `a94405f214c3d215`.
+- Fingerprint `248a848b8b07f123`, proofs `b4289ac2dff27b6c`.
 
 ```latex
-Let $\field \subseteq \mathbb{C}$, $B$ a set of symbols and $O$ a set of
-expressions. Let $X$ and $X'$ be programmes with trivial groups, presented
+Let $\field \subseteq \mathbb{C}$, $B$ a set of symbols and $R$ a
+requirement set. Let $X$ and $X'$ be programmes with trivial groups, presented
 by the labelled lists $L_j$, weights $w_j$ and degrees $n_j$ of their
 indices $j \in J$, and $L'_k$, $w'_k$ and $n'_k$ for $k \in J'$. Let
 $\phi \colon J \to J'$ be a map with morphisms
 $\beta_j \colon L'_{\phi(j)} \to L_j$ of $\Rcat$, such that
 $w'_k = \sum_{\phi(j) = k} w_j$ for each $k$, the sum converging
-absolutely. If $A(\Int_{B,O}(X), 1) < \infty$, then
+absolutely. If $A(\Int_{B,R}(X), 1) < \infty$, then
 \begin{leftdisplay}
-A(\Int_{B,O}(X'), 1) \le A(\Int_{B,O}(X), 1), \qquad
-\mu_1(\Int_{B,O}(X')) = \mu_1(\Int_{B,O}(X)).
+A(\Int_{B,R}(X'), 1) \le A(\Int_{B,R}(X), 1), \qquad
+\mu_1(\Int_{B,R}(X')) = \mu_1(\Int_{B,R}(X)).
 \end{leftdisplay}
 If moreover $n_j = n'_{\phi(j)}$ for all $j$, the same holds at every $x$
 with $\lvert x \rvert \le r$, for $r$ with
-$A(\Int_{B,O}(X), r) < \infty$.
+$A(\Int_{B,R}(X), r) < \infty$.
 ```
 
 ### ALG-151: Example 4.17 (Numbers depend on the grouping)
 
 <a id="alg-151"></a>
 
-- Label `ex:grouping`; [sections/s4-execution.tex:857–893](../sections/s4-execution.tex#L857); Section 4.3 (Each coefficient counts interactions).
+- Label `ex:grouping`; [sections/s4-execution.tex:871–907](../sections/s4-execution.tex#L871); Section 4.3 (Each coefficient counts interactions).
 - Cites: [Example 4.5](#alg-147), [Proposition 4.4](#alg-146), [Theorem 4.15](#alg-149), [Proposition 4.16](#alg-150).
 - Cited by: [Example 5.28](#alg-154).
 - Fingerprint `62a0fb1f9e4fd260`.
@@ -2777,7 +2784,7 @@ principal logarithm $(4 - 2\pi) i$.
 
 <a id="alg-038"></a>
 
-- Label `thm:flow`; [sections/s4-execution.tex:919–939](../sections/s4-execution.tex#L919); Section 4.4 (The flow that adds one link at a time).
+- Label `thm:flow`; [sections/s4-execution.tex:933–953](../sections/s4-execution.tex#L933); Section 4.4 (The flow that adds one link at a time).
 - Proofs: [sections/app-proofs-execution.tex:125–148](../sections/app-proofs-execution.tex#L125).
 - Status: Lean: on the class algebra with infinitely many positions over a characteristic-zero field: (1) Contraction.LinearContractionSystem.paramFlow_zero and Contraction.LinearContractionSystem.paramFlow_paramFlow under (C1), (C2), (C4); the commutation equivalence under (C2), Contraction.LinearContractionSystem.paramFlow_paramFlow_iff. (2) Contraction.LinearContractionSystem.classContraction_flow_equation under (C2), (C3); (3) Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp under (C2) for arbitrary requirement sets. The list-model transport gives (1) and (3) under completeness: Contraction.paramFlow_zero, Contraction.paramFlow_paramFlow and Contraction.seriesLog_expectation_seriesExp; the list-model versions of (2) and other requirement sets are not separately formalised. Computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra.
 - Lean: [`Contraction.LinearContractionSystem.paramFlow_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L506), [`Contraction.LinearContractionSystem.paramFlow_paramFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L514), [`Contraction.LinearContractionSystem.paramFlow_paramFlow_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean#L504), [`Contraction.LinearContractionSystem.classContraction_flow_equation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean#L364), [`Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L539), [`Contraction.paramFlow_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L130), [`Contraction.paramFlow_paramFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L137), [`Contraction.seriesLog_expectation_seriesExp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L147).
@@ -2811,8 +2818,8 @@ For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
 
 <a id="alg-039"></a>
 
-- Label `cor:recursion`; [sections/s4-execution.tex:998–1007](../sections/s4-execution.tex#L998); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/s4-execution.tex:1018–1024](../sections/s4-execution.tex#L1018).
+- Label `cor:recursion`; [sections/s4-execution.tex:1012–1021](../sections/s4-execution.tex#L1012); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/s4-execution.tex:1032–1038](../sections/s4-execution.tex#L1032).
 - Status: Lean: on the class algebra with infinitely many positions over a characteristic-zero field: Contraction.LinearContractionSystem.paramCoeff_zero_classFlow, Contraction.LinearContractionSystem.paramCoeff_succ_classFlow (C2), (C3), Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow and Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum (C2); in the list model under completeness, Contraction.paramCoeff_zero_flow_contraction, Contraction.paramCoeff_succ_flow_contraction, Contraction.finite_support_coeff_paramCoeff_flow_contraction and Contraction.seriesLog_expectation_eq_finsum. Computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra.
 - Lean: [`Contraction.LinearContractionSystem.paramCoeff_zero_classFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L551), [`Contraction.LinearContractionSystem.paramCoeff_succ_classFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L557), [`Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L569), [`Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L589), [`Contraction.paramCoeff_zero_flow_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L160), [`Contraction.paramCoeff_succ_flow_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L167), [`Contraction.finite_support_coeff_paramCoeff_flow_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L179), [`Contraction.seriesLog_expectation_eq_finsum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L197).
 - Cites: [Theorem 4.18](#alg-038).
@@ -2833,8 +2840,8 @@ where in each degree in $z$ only finitely many $\Flow^{(k)}$ are nonzero.
 
 <a id="alg-152"></a>
 
-- Label `prop:required-position`; [sections/s4-execution.tex:1052–1081](../sections/s4-execution.tex#L1052); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/s4-execution.tex:1084–1106](../sections/s4-execution.tex#L1084).
+- Label `prop:required-position`; [sections/s4-execution.tex:1066–1095](../sections/s4-execution.tex#L1066); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/s4-execution.tex:1098–1120](../sections/s4-execution.tex#L1098).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.14](#alg-021).
 - Cites sections: `contraction:operators`.
@@ -2875,7 +2882,7 @@ $\E_{B,R}$, and $r$ is an occurrence required on $B$ relative to $R$.
 
 <a id="alg-040"></a>
 
-- Label `ex:cycle`; [sections/s4-execution.tex:1124–1150](../sections/s4-execution.tex#L1124); Section 4.4 (The flow that adds one link at a time).
+- Label `ex:cycle`; [sections/s4-execution.tex:1138–1164](../sections/s4-execution.tex#L1138); Section 4.4 (The flow that adds one link at a time).
 - Cites: [Example 1.1](#alg-001).
 - Fingerprint `76c254b9ecec5f51`.
 
@@ -2911,12 +2918,12 @@ cyclic permutations of $m$ copies, with the factor $1/m!$, which gives $1/m$.
 
 <a id="alg-041"></a>
 
-- Label `prop:flow-interactions`; [sections/s4-execution.tex:1157–1170](../sections/s4-execution.tex#L1157); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/app-proofs-execution.tex:150–177](../sections/app-proofs-execution.tex#L150).
+- Label `prop:flow-interactions`; [sections/s4-execution.tex:1171–1184](../sections/s4-execution.tex#L1171); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/app-proofs-execution.tex:150–176](../sections/app-proofs-execution.tex#L150).
 - Status: by hand, proof in the paper; computed under completeness, for the value at 1 only, checks C3 and C6 of Appendix app:checks
 - Cites: [Proposition 3.14](#alg-021), [Lemma 4.8](#alg-032), [Theorem 4.18](#alg-038).
 - Cited by: [Proposition 7.33](#alg-115).
-- Fingerprint `c2fbbee4e88d3054`, proofs `530ddf05f8b6aaa2`.
+- Fingerprint `a3a3a234c972fc5a`, proofs `9cf09eed8b466bf8`.
 
 ```latex
 Let $X$ be a programme finite in each degree, $B$ a set of symbols and
@@ -2929,8 +2936,8 @@ $\tau$ a formal parameter. The flow on $B$ is
 summed over the classes of the connected, solvable interactions over $X$
 admissible on $B$, complete or not, which are the classes of
 $\Int_{B,\emptyset}(X)$. So $\Flow^{(k)}$ sums those with $k$ links,
-whatever the obligations, and $\cp_{B,\Req(O)} \Flow_{1_B}(\mu(X))$ keeps
-those complete on $B$ relative to $O$.
+whatever the requirement, and $\cp_{B,R} \Flow_{1_B}(\mu(X))$ keeps
+those complete on $B$ relative to a requirement set $R$.
 ```
 
 ### ALG-042: Example 5.1 (One free pair)

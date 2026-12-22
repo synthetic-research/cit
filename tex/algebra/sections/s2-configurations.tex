@@ -365,24 +365,14 @@ algebra homomorphism, since $\aug(K K') = 1 = \aug(K) \aug(K')$.
 % ---------------------------------------------------------------------------
 
 An execution must link some occurrences and may leave the others. Which
-ones must be linked is decided by a set of literals, read on the labels.
-For a set $O$ of expressions, its \emph{obligations}, \compI\ (Definition
-``Requirement'') calls a literal \emph{required} when it has a partner
-among them:
-\begin{leftdisplay}
-\Req(O) &:= \{\ell : \ell \dual o \text{ for some literal } o \in O\},\\
-\Req_B(O) &:= \{\ell \in \Req(O) : \sym(\ell) \in B\}.
-\end{leftdisplay}
-The requirement of a union is the union of the requirements, a renaming of
-a required literal is required, and, by Fact~\ref{lem:descent}(1), if an
-instance of $\ell$ is required, so is $\ell$.
+ones must be linked is decided by a set of literals, the \emph{required}
+ones, read on the labels.
 
 \begin{definition}[Requirement projections]\label{def:requirement}%
 \label{def:closure}
 A \emph{requirement set} $R$ is a set of literals, each up to renaming. An
 occurrence of a labelled configuration is \emph{required on $B$} relative
-to $R$ when its label is a literal on $B$ that lies in $R$, and relative to
-a set of obligations $O$ when it is required relative to $\Req(O)$. The
+to $R$ when its label is a literal on $B$ that lies in $R$. The
 \emph{requirement projection} $\cp_{B,R}$ of $\Lam$ keeps the labelled
 configurations with no occurrence required on $B$ relative to $R$, and
 sends the others to $\zs$; its image $\Img_{B,R}$ is the span of the
@@ -397,10 +387,21 @@ kernel $\Ideal{B}$ the span of the others, so that
 \end{definition}
 
 The set of all literals is the requirement of \emph{completeness}: every
-occurrence on $B$ is required on $B$. It is $\Req(O)$ whenever $O$
-contains $f^+(x)$ and $f^-(x)$ for every symbol $f$, since every literal
-$f^s(t)$ has the partner $f^{\bar s}(x)$. Under completeness we write
-$\cp_B$ and $\Img_B$ also on $\Lam$.
+occurrence on $B$ is required on $B$. Under completeness we write $\cp_B$
+and $\Img_B$ also on $\Lam$.
+
+A requirement set is often given by expressions that require. A set $O$ of
+expressions \emph{presents} the requirement set of the literals with a
+partner in $O$ (\compI, Definition ``Requirement''):
+\begin{leftdisplay}
+\Req(O) &:= \{\ell : \ell \dual o \text{ for some literal } o \in O\},\\
+\Req_B(O) &:= \{\ell \in \Req(O) : \sym(\ell) \in B\}.
+\end{leftdisplay}
+A union presents the union, $\Req(O \cup O') = \Req(O) \cup \Req(O')$, and
+complementarity is symmetric, so $\ell \in \Req(\{m\})$ exactly when
+$m \in \Req(\{\ell\})$. Completeness is presented by the literals $f^+(x)$
+and $f^-(x)$ for all symbols $f$, since every literal $f^s(t)$ has the
+partner $f^{\bar s}(x)$.
 
 \begin{proposition}[Projections are homomorphisms]\label{prop:closure}
 \leavevmode
@@ -436,14 +437,14 @@ evaluates the corresponding indeterminates at $0$. A residual of a matching
 on $B$ keeps the occurrences outside the matching with their labels, so it
 is kept by $\cp_{B,R}$ exactly when the matching contains every occurrence
 required on $B$ relative to $R$; the other occurrences are free to
-survive. Two choices of obligations matter most, the two completions of
+survive. Two requirements matter most, those of the two completions of
 \compI. Completeness requires every literal on the executed symbols.
-Structural maximality takes as obligations those that a programme brings
-itself, which include its own labels; a literal is then required when it
-has a partner in the programme or in its other obligations, and \compI\
-shows that this is the saturation of Eng and Seiller
+Structural maximality executes a programme relative to the requirement it
+carries, which contains every literal with a partner among its labels; for
+a plain programme, a literal is then required when it has a partner in the
+programme, and \compI\ shows that this is the saturation of Eng and Seiller
 \cite{EngSeiller2022}. Its requirement depends on the programme, so it is
-no projection of $\Alg$; on $\Lam$ it is one, once the obligations are
+no projection of $\Alg$; on $\Lam$ it is one, once the requirement is
 fixed.
 
 So a requirement set and the labels of a series decide which occurrences
