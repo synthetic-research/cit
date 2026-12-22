@@ -5,10 +5,11 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.StageSteps
 
 Danos and Regnier's theorem in the direction of sequentialization: every proof net is the linking
 of a proof without mix (`IsProofNet.proofLinking`). Paper III (Logic) at main 01d262a2 cites the
-theorem in Section 5.1, with the definition of proof nets (label `def:nets`), and uses it in the
-proof of Lemma 5.3 (LOG-048, proof nets are uniform). The other direction, that the linking of a
-proof without mix is a proof net, is `isProofNet_of_proofLinking` in `UniformNets`, which this
-module does not import. Fleury and Retoré's theorem, for mix nets, is not formalised.
+theorem in Section 5, in the paragraph "Formulas and proofs" before Section 5.1, with the
+definition of proof nets (label `def:nets`), and uses it in the proof of Lemma 5.3 (LOG-048, proof
+nets are uniform). The other direction, that the linking of a proof without mix is a proof net,
+is `isProofNet_of_proofLinking` in `UniformNets`, which this module does not import. Fleury and
+Retoré's theorem, for mix nets, is not formalised.
 
 The proof uses Danos's parsing criterion, presented as a parsing procedure by Guerrini.
 See P.-L. Curien, [Introduction to linear logic and ludics, Part II][curien], §1, Definition 1.8,
