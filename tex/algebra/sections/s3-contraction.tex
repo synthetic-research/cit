@@ -1800,9 +1800,9 @@ asks less of a contraction elsewhere, and more on the pair of (H3), whose
 weights it allows on the two minimal unifiers only.
 
 \begin{theorem}[The indicator rule]\label{thm:contraction-indicator}
-Let $E$ satisfy \textup{(A2)}. In \textup{(1)} and \textup{(2)}, let a
-contraction by unifiers modulo $E$ satisfy \textup{(C3)}, \textup{(C4)},
-\textup{(H1)} and \textup{(H2)}.
+Let $E$ satisfy \textup{(A2)}. In \textup{(1)} and \textup{(2)}, let the
+set $\Sym$ of symbols be infinite, and let a contraction by unifiers modulo
+$E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
 \begin{enumerate}
 \item Take a ranked list made of pairs
   $[\sy e_i^+(t_i), \sy e_i^-(g_i)]$, for $i = 1, \dots, n$, with ground
@@ -1855,7 +1855,11 @@ argument applies to the list with its half-pins, and deleting them
 afterwards gives the contraction of the list itself. The count of a
 composite of two unifiers adds up the counts of the second over the
 factorisations through the first, so the indicator rule is staged. The
-proofs are in Appendix~\ref{app:proofs-contraction}. They use (C3) for two
+proofs are in Appendix~\ref{app:proofs-contraction}. They take symbols
+that occur nowhere in the list at hand, to contract pairs of ground terms
+and for half-pins, and~(2) takes $n + 1$ distinct symbols; so~(1) and~(2)
+ask for infinitely many symbols, which in~(3) the constants of (A1)
+supply. The proofs use (C3) for two
 kinds of factor only: lists of ground literals, such as pins, and a single
 literal $\sy f^-(w)$ whose symbol and variable occur nowhere else. So~(1)
 and~(2) need (C3) only for products with such factors, and so do the
@@ -2020,15 +2024,16 @@ ground substitution $\eta$ on $V$ is $R = 0$. Under (A1)--(A4) every
 theory is count-faithful, by Lemma~\ref{lem:contraction-cones} of
 Appendix~\ref{app:proofs-contraction}, and the proof of
 Theorem~\ref{thm:contraction-indicator}(3) uses (A1) and (A4) for nothing
-else. A \emph{left unit} $\sy e$ of $\sy f$ has
+else, besides the infinitely many symbols that (A1) gives. A \emph{left
+unit} $\sy e$ of $\sy f$ has
 the axiom $\sy f(\sy e, x) = x$ alone.
 
 \begin{theorem}[Idempotency and units]\label{thm:contraction-collapsing}
 \leavevmode
 \begin{enumerate}
-\item Theorem~\ref{thm:contraction-indicator}(3) holds for every theory
-  $E$ that satisfies \textup{(A2)} and \textup{(A3)} and is
-  count-faithful.
+\item When the set $\Sym$ of symbols is infinite,
+  Theorem~\ref{thm:contraction-indicator}(3) holds for every theory $E$
+  that satisfies \textup{(A2)} and \textup{(A3)} and is count-faithful.
 \item Let the ranked signature have infinitely many constants and a
   binary symbol $\sy f$, and let $E$ be idempotency of $\sy f$,
   commutativity of $\sy f$ with idempotency, commutativity of $\sy f$
@@ -2474,9 +2479,9 @@ a plain term.
   a list: the residual of Definition~\ref{def:contraction-witnessed} has
   one node for each class with a constant, shared by the occurrences of
   the class, the list one node for each occurrence, and the contractions
-  that follow do not see the difference. So, on the lists without sum
-  variables, single contraction satisfies \textup{(C1)}--\textup{(C4)}
-  and \textup{(R)}; it contracts a pair of ground arguments to the number
+  that follow do not see the difference. So, for matchings whose pairs
+  contain no sum variable, single contraction satisfies
+  \textup{(C1)}--\textup{(C4)} and \textup{(R)}; it contracts a pair of ground arguments to the number
   of bijections between their summands that keep the constants, and so
   fails \textup{(U)}: $[\sy a^+(\sy c + \sy c), \sy a^-(\sy c + \sy c)]$
   contracts to $2 \, \emptyconf$.
@@ -2601,9 +2606,29 @@ at a position reached through sums and right factors only, since the
 tree of the sums of its value would be a proper part of itself. Being
 sound, the check never applies to equations with a ground unifier: with or
 without it, the procedure stops on them with the principal unifier
-$\sigma$ of the theorem. Whether the procedure with the check stops on
-every set of equations is open (Section~\ref{sec:related}); when it works
-on the equation that it added last, single equations decide it.
+$\sigma$ of the theorem.
+
+Unification modulo left distributivity has been studied before. Baader
+and Snyder state that, with constants, it is decidable and unitary, after
+Tid\'en and Arnborg \cite[p.~478]{BaaderSnyder2001}. Narendran, Marshall
+and Mahapatra \cite[Section~1.1]{NarendranMarshallMahapatra2010}, and
+Marshall, Meadows and Narendran
+\cite[Sections~1 and~4.1]{MarshallMeadowsNarendran2015}, present Tid\'en
+and Arnborg's algorithm for elementary problems, whose terms contain only
+the symbols of the theory and variables; the first say that free
+constants are not allowed. In that algorithm, the rule that splits a
+variable to match a sum is the split of our procedure, and failure is
+detected by cycles in two graphs built from all the equations. A theorem
+of Tid\'en and Arnborg, as stated by Marshall, Meadows and Narendran
+\cite[Theorem~4.5]{MarshallMeadowsNarendran2015}, says that the algorithm
+is sound, complete and terminating, and gives a unique most general
+unifier. What is new here: $\chi_\sigma$ is an indicator function; $D_L$
+satisfies (A1)--(A4), and has property~(F) without being decomposable;
+the procedure stops in every order of its steps on every set of equations
+with a ground unifier; and its positional occurs check reads one equation
+at a time. Whether the procedure with this check stops on every set of
+equations is open (Section~\ref{sec:related}); when it works on the
+equation that it added last, single equations decide it.
 
 \begin{proposition}[Runs of the procedure]%
 \label{prop:contraction-distributive-runs}
@@ -2712,7 +2737,11 @@ can be permuted. So the polynomial
 $\sum_d R(\theta_d) \, (n)_d$ in $n$ would be $1$ at every $n \ge 1$, and
 so at $n = 0$, where it vanishes. The weights $(-1)^{d + 1}/d!$ on all the
 $\theta_d$ give these counts, as $\sum_{d \ge 1} (-1)^{d + 1}
-\binom{n}{d} = 1$.
+\binom{n}{d} = 1$, and no other weights do, as $(n)_d = 0$ for $d > n$
+and $(n)_n = n!$. They give the count $1$ at a product exactly when some
+factor occurs in it once, and $\frac12$ at $\sy a \cdot (\sy a \cdot
+\sy b)$; so no combination of the $\theta_d$, even an infinite one, has
+the indicator count.
 \end{remark}
 % status: by hand, proof in the remark
 

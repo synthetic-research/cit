@@ -60,23 +60,23 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-219](#alg-219) | Observation 3.32 | A complete intersection that is not normal | other |  | [sections/s3-contraction.tex:1680](../sections/s3-contraction.tex#L1680) |
 | [ALG-191](#alg-191) | Definition 3.33 | Substitution rules |  |  | [sections/s3-contraction.tex:1751](../sections/s3-contraction.tex#L1751) |
 | [ALG-192](#alg-192) | Theorem 3.34 | The indicator rule | by hand |  | [sections/s3-contraction.tex:1802](../sections/s3-contraction.tex#L1802) |
-| [ALG-200](#alg-200) | Theorem 3.35 | Decomposable theories | by hand |  | [sections/s3-contraction.tex:1881](../sections/s3-contraction.tex#L1881) |
-| [ALG-193](#alg-193) | Theorem 3.36 | Lists modulo a permutation theory | by hand |  | [sections/s3-contraction.tex:1900](../sections/s3-contraction.tex#L1900) |
-| [ALG-201](#alg-201) | Proposition 3.37 | Idempotency and commutativity with a unit | by hand |  | [sections/s3-contraction.tex:1970](../sections/s3-contraction.tex#L1970) |
-| [ALG-204](#alg-204) | Theorem 3.38 | Idempotency and units | by hand |  | [sections/s3-contraction.tex:2026](../sections/s3-contraction.tex#L2026) |
-| [ALG-194](#alg-194) | Proposition 3.39 | Associativity | by hand |  | [sections/s3-contraction.tex:2063](../sections/s3-contraction.tex#L2063) |
-| [ALG-205](#alg-205) | Theorem 3.40 | Associativity, with weights that read the list | by hand |  | [sections/s3-contraction.tex:2148](../sections/s3-contraction.tex#L2148) |
-| [ALG-195](#alg-195) | Proposition 3.41 | Associativity and commutativity | by hand |  | [sections/s3-contraction.tex:2186](../sections/s3-contraction.tex#L2186) |
-| [ALG-215](#alg-215) | Remark 3.42 | No staged contraction on flat lists | by hand |  | [sections/s3-contraction.tex:2242](../sections/s3-contraction.tex#L2242) |
-| [ALG-216](#alg-216) | Proposition 3.43 | A unit, up to mutual instance | by hand |  | [sections/s3-contraction.tex:2324](../sections/s3-contraction.tex#L2324) |
-| [ALG-202](#alg-202) | Remark 3.44 | Variable summands | by hand |  | [sections/s3-contraction.tex:2400](../sections/s3-contraction.tex#L2400) |
-| [ALG-206](#alg-206) | Proposition 3.45 | Single and sum variables | by hand |  | [sections/s3-contraction.tex:2465](../sections/s3-contraction.tex#L2465) |
-| [ALG-196](#alg-196) | Corollary 3.46 | Property (F) and the kinds of unification | by hand |  | [sections/s3-contraction.tex:2526](../sections/s3-contraction.tex#L2526) |
-| [ALG-207](#alg-207) | Theorem 3.47 | Left distributivity | by hand |  | [sections/s3-contraction.tex:2570](../sections/s3-contraction.tex#L2570) |
-| [ALG-217](#alg-217) | Proposition 3.48 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:2608](../sections/s3-contraction.tex#L2608) |
-| [ALG-208](#alg-208) | Proposition 3.49 | Denominators | by hand |  | [sections/s3-contraction.tex:2645](../sections/s3-contraction.tex#L2645) |
-| [ALG-209](#alg-209) | Remark 3.50 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:2683](../sections/s3-contraction.tex#L2683) |
-| [ALG-220](#alg-220) | Observation 3.51 | Further separating instances | other |  | [sections/s3-contraction.tex:2723](../sections/s3-contraction.tex#L2723) |
+| [ALG-200](#alg-200) | Theorem 3.35 | Decomposable theories | by hand |  | [sections/s3-contraction.tex:1885](../sections/s3-contraction.tex#L1885) |
+| [ALG-193](#alg-193) | Theorem 3.36 | Lists modulo a permutation theory | by hand |  | [sections/s3-contraction.tex:1904](../sections/s3-contraction.tex#L1904) |
+| [ALG-201](#alg-201) | Proposition 3.37 | Idempotency and commutativity with a unit | by hand |  | [sections/s3-contraction.tex:1974](../sections/s3-contraction.tex#L1974) |
+| [ALG-204](#alg-204) | Theorem 3.38 | Idempotency and units | by hand |  | [sections/s3-contraction.tex:2031](../sections/s3-contraction.tex#L2031) |
+| [ALG-194](#alg-194) | Proposition 3.39 | Associativity | by hand |  | [sections/s3-contraction.tex:2068](../sections/s3-contraction.tex#L2068) |
+| [ALG-205](#alg-205) | Theorem 3.40 | Associativity, with weights that read the list | by hand |  | [sections/s3-contraction.tex:2153](../sections/s3-contraction.tex#L2153) |
+| [ALG-195](#alg-195) | Proposition 3.41 | Associativity and commutativity | by hand |  | [sections/s3-contraction.tex:2191](../sections/s3-contraction.tex#L2191) |
+| [ALG-215](#alg-215) | Remark 3.42 | No staged contraction on flat lists | by hand |  | [sections/s3-contraction.tex:2247](../sections/s3-contraction.tex#L2247) |
+| [ALG-216](#alg-216) | Proposition 3.43 | A unit, up to mutual instance | by hand |  | [sections/s3-contraction.tex:2329](../sections/s3-contraction.tex#L2329) |
+| [ALG-202](#alg-202) | Remark 3.44 | Variable summands | by hand |  | [sections/s3-contraction.tex:2405](../sections/s3-contraction.tex#L2405) |
+| [ALG-206](#alg-206) | Proposition 3.45 | Single and sum variables | by hand |  | [sections/s3-contraction.tex:2470](../sections/s3-contraction.tex#L2470) |
+| [ALG-196](#alg-196) | Corollary 3.46 | Property (F) and the kinds of unification | by hand |  | [sections/s3-contraction.tex:2531](../sections/s3-contraction.tex#L2531) |
+| [ALG-207](#alg-207) | Theorem 3.47 | Left distributivity | by hand |  | [sections/s3-contraction.tex:2575](../sections/s3-contraction.tex#L2575) |
+| [ALG-217](#alg-217) | Proposition 3.48 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:2633](../sections/s3-contraction.tex#L2633) |
+| [ALG-208](#alg-208) | Proposition 3.49 | Denominators | by hand |  | [sections/s3-contraction.tex:2670](../sections/s3-contraction.tex#L2670) |
+| [ALG-209](#alg-209) | Remark 3.50 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:2708](../sections/s3-contraction.tex#L2708) |
+| [ALG-220](#alg-220) | Observation 3.51 | Further separating instances | other |  | [sections/s3-contraction.tex:2752](../sections/s3-contraction.tex#L2752) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
 | [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:137](../sections/s4-execution.tex#L137) |
 | [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | by hand |  | [sections/s4-execution.tex:180](../sections/s4-execution.tex#L180) |
@@ -201,7 +201,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-197](#alg-197) | Lemma A.4 | Cone counts are independent | by hand |  | [sections/app-proofs-contraction.tex:1226](../sections/app-proofs-contraction.tex#L1226) |
 | [ALG-198](#alg-198) | Lemma A.5 | Composition | by hand |  | [sections/app-proofs-contraction.tex:1256](../sections/app-proofs-contraction.tex#L1256) |
 | [ALG-199](#alg-199) | Lemma A.6 | Pinning | by hand |  | [sections/app-proofs-contraction.tex:1281](../sections/app-proofs-contraction.tex#L1281) |
-| [ALG-203](#alg-203) | Lemma A.7 | Half-pins | by hand |  | [sections/app-proofs-contraction.tex:1302](../sections/app-proofs-contraction.tex#L1302) |
+| [ALG-203](#alg-203) | Lemma A.7 | Half-pins | by hand |  | [sections/app-proofs-contraction.tex:1303](../sections/app-proofs-contraction.tex#L1303) |
 | [ALG-119](#alg-119) | Lemma A.8 | The cycle-index ring | by hand |  | [sections/app-proofs-coefficients.tex:563](../sections/app-proofs-coefficients.tex#L563) |
 | [ALG-120](#alg-120) | Lemma A.9 |  | by hand |  | [sections/app-proofs-classical.tex:65](../sections/app-proofs-classical.tex#L65) |
 | [ALG-121](#alg-121) | Lemma A.10 |  | by hand |  | [sections/app-proofs-classical.tex:150](../sections/app-proofs-classical.tex#L150) |
@@ -1624,16 +1624,16 @@ $R^V_{s,t}$.
 <a id="alg-192"></a>
 
 - Label `thm:contraction-indicator`; [sections/s3-contraction.tex:1802–1830](../sections/s3-contraction.tex#L1802); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:1341–1481](../sections/app-proofs-contraction.tex#L1341).
+- Proofs: [sections/app-proofs-contraction.tex:1343–1483](../sections/app-proofs-contraction.tex#L1343).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.6](#alg-199), [Lemma A.7](#alg-203), [Lemma A.4](#alg-197), [Lemma A.5](#alg-198), [Lemma 3.2](#alg-014).
 - Cited by: [Theorem 3.36](#alg-193), [Proposition 3.37](#alg-201), [Theorem 3.38](#alg-204), [Proposition 3.39](#alg-194), [Proposition 3.41](#alg-195).
-- Fingerprint `9c326b5aac5a65f0`, proofs `46f862556a4f3104`.
+- Fingerprint `d8d085d0f3659a78`, proofs `46f862556a4f3104`.
 
 ```latex
-Let $E$ satisfy \textup{(A2)}. In \textup{(1)} and \textup{(2)}, let a
-contraction by unifiers modulo $E$ satisfy \textup{(C3)}, \textup{(C4)},
-\textup{(H1)} and \textup{(H2)}.
+Let $E$ satisfy \textup{(A2)}. In \textup{(1)} and \textup{(2)}, let the
+set $\Sym$ of symbols be infinite, and let a contraction by unifiers modulo
+$E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
 \begin{enumerate}
 \item Take a ranked list made of pairs
   $[\sy e_i^+(t_i), \sy e_i^-(g_i)]$, for $i = 1, \dots, n$, with ground
@@ -1664,8 +1664,8 @@ contraction by unifiers modulo $E$ satisfy \textup{(C3)}, \textup{(C4)},
 
 <a id="alg-200"></a>
 
-- Label `thm:contraction-decomposable`; [sections/s3-contraction.tex:1881–1887](../sections/s3-contraction.tex#L1881); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:1483–1525](../sections/app-proofs-contraction.tex#L1483).
+- Label `thm:contraction-decomposable`; [sections/s3-contraction.tex:1885–1891](../sections/s3-contraction.tex#L1885); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:1485–1527](../sections/app-proofs-contraction.tex#L1485).
 - Status: by hand, proof in the paper; computed for idempotency and for commutativity with a unit, check U1 of the checks appendix
 - Cited by: [Theorem 3.36](#alg-193), [Proposition 3.37](#alg-201), [Theorem 3.38](#alg-204), [Remark 3.44](#alg-202), [Theorem 3.47](#alg-207), [Proposition 3.49](#alg-208).
 - Fingerprint `e144b5bb079fbbf4`, proofs `90d5c3a4f15a1214`.
@@ -1682,8 +1682,8 @@ unifiers of $S$ on $V$. In particular, $E$ has property~\textup{(F)}.
 
 <a id="alg-193"></a>
 
-- Label `thm:contraction-permutation-lists`; [sections/s3-contraction.tex:1900–1919](../sections/s3-contraction.tex#L1900); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:1527–1588](../sections/app-proofs-contraction.tex#L1527).
+- Label `thm:contraction-permutation-lists`; [sections/s3-contraction.tex:1904–1923](../sections/s3-contraction.tex#L1904); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:1529–1590](../sections/app-proofs-contraction.tex#L1529).
 - Status: by hand, proof in the paper
 - Cites: [Remark 3.21](#alg-124), [Theorem 3.35](#alg-200), [Theorem 3.34](#alg-192).
 - Cited by: [Remark 3.44](#alg-202).
@@ -1713,8 +1713,8 @@ with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
 
 <a id="alg-201"></a>
 
-- Label `prop:contraction-idempotent`; [sections/s3-contraction.tex:1970–1983](../sections/s3-contraction.tex#L1970); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:1590–1680](../sections/app-proofs-contraction.tex#L1590).
+- Label `prop:contraction-idempotent`; [sections/s3-contraction.tex:1974–1987](../sections/s3-contraction.tex#L1974); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:1592–1682](../sections/app-proofs-contraction.tex#L1592).
 - Status: by hand, proof in the paper; computed, check U1 of the checks appendix
 - Cites: [Lemma A.4](#alg-197), [Theorem 3.35](#alg-200), [Theorem 3.34](#alg-192).
 - Cited by: [Theorem 3.38](#alg-204).
@@ -1738,18 +1738,18 @@ $R^V_{s,t}$ gives a staged substitution rule, which satisfies
 
 <a id="alg-204"></a>
 
-- Label `thm:contraction-collapsing`; [sections/s3-contraction.tex:2026–2044](../sections/s3-contraction.tex#L2026); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:1682–1807](../sections/app-proofs-contraction.tex#L1682).
+- Label `thm:contraction-collapsing`; [sections/s3-contraction.tex:2031–2049](../sections/s3-contraction.tex#L2031); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:1684–1812](../sections/app-proofs-contraction.tex#L1684).
 - Status: by hand, proof in the paper
-- Cites: [Theorem 3.34](#alg-192), [Lemma A.4](#alg-197), [Lemma A.5](#alg-198), [Proposition 3.37](#alg-201), [Theorem 3.35](#alg-200).
-- Fingerprint `540c5b2f6f0f8723`, proofs `4ba581eaf0c40e22`.
+- Cites: [Theorem 3.34](#alg-192), [Lemma A.4](#alg-197), [Lemma A.6](#alg-199), [Lemma A.5](#alg-198), [Proposition 3.37](#alg-201), [Theorem 3.35](#alg-200).
+- Fingerprint `553a167d63d0f4a5`, proofs `7db685aee8cad594`.
 
 ```latex
 \leavevmode
 \begin{enumerate}
-\item Theorem~\ref{thm:contraction-indicator}(3) holds for every theory
-  $E$ that satisfies \textup{(A2)} and \textup{(A3)} and is
-  count-faithful.
+\item When the set $\Sym$ of symbols is infinite,
+  Theorem~\ref{thm:contraction-indicator}(3) holds for every theory $E$
+  that satisfies \textup{(A2)} and \textup{(A3)} and is count-faithful.
 \item Let the ranked signature have infinitely many constants and a
   binary symbol $\sy f$, and let $E$ be idempotency of $\sy f$,
   commutativity of $\sy f$ with idempotency, commutativity of $\sy f$
@@ -1768,12 +1768,12 @@ on solved unifiers, and which satisfies \textup{(C1)}--\textup{(C4)} and
 
 <a id="alg-194"></a>
 
-- Label `prop:contraction-associative`; [sections/s3-contraction.tex:2063–2103](../sections/s3-contraction.tex#L2063); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:1809–1966](../sections/app-proofs-contraction.tex#L1809).
+- Label `prop:contraction-associative`; [sections/s3-contraction.tex:2068–2108](../sections/s3-contraction.tex#L2068); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:1814–1972](../sections/app-proofs-contraction.tex#L1814).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.34](#alg-192), [Lemma A.6](#alg-199), [Lemma A.4](#alg-197).
 - Cited by: [Theorem 3.40](#alg-205), [Remark 3.44](#alg-202).
-- Fingerprint `335c2c2306b0ee86`, proofs `16e9055bd9c363f1`.
+- Fingerprint `335c2c2306b0ee86`, proofs `73219a5e855b38be`.
 
 ```latex
 Let the ranked signature have an associative binary symbol $\cdot$ and
@@ -1821,11 +1821,11 @@ associativity are the nonempty words over variables and constants.
 
 <a id="alg-205"></a>
 
-- Label `thm:contraction-associative-list`; [sections/s3-contraction.tex:2148–2169](../sections/s3-contraction.tex#L2148); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:1968–2031](../sections/app-proofs-contraction.tex#L1968).
+- Label `thm:contraction-associative-list`; [sections/s3-contraction.tex:2153–2174](../sections/s3-contraction.tex#L2153); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:1974–2037](../sections/app-proofs-contraction.tex#L1974).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.39](#alg-194), [Lemma A.6](#alg-199).
-- Fingerprint `23a04fa6793ffba8`, proofs `12ee4ea7512fa24b`.
+- Fingerprint `23a04fa6793ffba8`, proofs `1f7bed8d3107a89c`.
 
 ```latex
 Let the ranked signature be that of
@@ -1853,12 +1853,12 @@ every $n \ge m$.
 
 <a id="alg-195"></a>
 
-- Label `prop:contraction-ac`; [sections/s3-contraction.tex:2186–2197](../sections/s3-contraction.tex#L2186); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2033–2127](../sections/app-proofs-contraction.tex#L2033).
+- Label `prop:contraction-ac`; [sections/s3-contraction.tex:2191–2202](../sections/s3-contraction.tex#L2191); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:2039–2133](../sections/app-proofs-contraction.tex#L2039).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.34](#alg-192).
 - Cited by: [Remark 3.44](#alg-202).
-- Fingerprint `c5c56c5df861aadf`, proofs `6530c6fae628eaf3`.
+- Fingerprint `c5c56c5df861aadf`, proofs `c9dc13e212e64ffc`.
 
 ```latex
 Let the ranked signature have an associative and commutative binary
@@ -1876,7 +1876,7 @@ contraction by unifiers satisfy \textup{(C3)}, \textup{(C4)},
 
 <a id="alg-215"></a>
 
-- Label `rem:contraction-ac-lists`; [sections/s3-contraction.tex:2242–2308](../sections/s3-contraction.tex#L2242); Section 3.6 (Separating instances).
+- Label `rem:contraction-ac-lists`; [sections/s3-contraction.tex:2247–2313](../sections/s3-contraction.tex#L2247); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Cited by: [Proposition 3.43](#alg-216), [Remark 3.44](#alg-202).
 - Fingerprint `42fc89040aed183e`.
@@ -1952,8 +1952,8 @@ a contradiction.
 
 <a id="alg-216"></a>
 
-- Label `prop:contraction-acu`; [sections/s3-contraction.tex:2324–2359](../sections/s3-contraction.tex#L2324); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2129–2278](../sections/app-proofs-contraction.tex#L2129).
+- Label `prop:contraction-acu`; [sections/s3-contraction.tex:2329–2364](../sections/s3-contraction.tex#L2329); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:2135–2284](../sections/app-proofs-contraction.tex#L2135).
 - Status: by hand, proof in the paper
 - Cites: [Remark 3.42](#alg-215).
 - Fingerprint `34982ca3286f3548`, proofs `b925744aabc7d50e`.
@@ -1998,7 +1998,7 @@ instance of the other.
 
 <a id="alg-202"></a>
 
-- Label `rem:contraction-summands`; [sections/s3-contraction.tex:2400–2425](../sections/s3-contraction.tex#L2400); Section 3.6 (Separating instances).
+- Label `rem:contraction-summands`; [sections/s3-contraction.tex:2405–2430](../sections/s3-contraction.tex#L2405); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Cites: [Proposition 3.39](#alg-194), [Remark 3.42](#alg-215), [Theorem 3.35](#alg-200), [Theorem 3.36](#alg-193), [Proposition 3.23](#alg-126), [Proposition 3.41](#alg-195).
 - Fingerprint `7424f10d160ce10e`.
@@ -2034,11 +2034,11 @@ unitary.
 
 <a id="alg-206"></a>
 
-- Label `prop:contraction-single-sum`; [sections/s3-contraction.tex:2465–2505](../sections/s3-contraction.tex#L2465); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2304–2431](../sections/app-proofs-contraction.tex#L2304).
+- Label `prop:contraction-single-sum`; [sections/s3-contraction.tex:2470–2510](../sections/s3-contraction.tex#L2470); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:2310–2449](../sections/app-proofs-contraction.tex#L2310).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.22](#alg-125), [Proposition 3.23](#alg-126).
-- Fingerprint `1c7855e1b7c6bb83`, proofs `fc728675bc9f73a3`.
+- Fingerprint `014091835ddd14a3`, proofs `d9887ea515165d56`.
 
 ```latex
 \leavevmode
@@ -2051,9 +2051,9 @@ unitary.
   a list: the residual of Definition~\ref{def:contraction-witnessed} has
   one node for each class with a constant, shared by the occurrences of
   the class, the list one node for each occurrence, and the contractions
-  that follow do not see the difference. So, on the lists without sum
-  variables, single contraction satisfies \textup{(C1)}--\textup{(C4)}
-  and \textup{(R)}; it contracts a pair of ground arguments to the number
+  that follow do not see the difference. So, for matchings whose pairs
+  contain no sum variable, single contraction satisfies
+  \textup{(C1)}--\textup{(C4)} and \textup{(R)}; it contracts a pair of ground arguments to the number
   of bijections between their summands that keep the constants, and so
   fails \textup{(U)}: $[\sy a^+(\sy c + \sy c), \sy a^-(\sy c + \sy c)]$
   contracts to $2 \, \emptyconf$.
@@ -2085,8 +2085,8 @@ unitary.
 
 <a id="alg-196"></a>
 
-- Label `cor:contraction-property-f`; [sections/s3-contraction.tex:2526–2539](../sections/s3-contraction.tex#L2526); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2433–2455](../sections/app-proofs-contraction.tex#L2433).
+- Label `cor:contraction-property-f`; [sections/s3-contraction.tex:2531–2544](../sections/s3-contraction.tex#L2531); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:2451–2473](../sections/app-proofs-contraction.tex#L2451).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#alg-023), [Lemma A.4](#alg-197).
 - Fingerprint `68b5ae752e08e1b9`, proofs `d06550ce71285470`.
@@ -2109,8 +2109,8 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 
 <a id="alg-207"></a>
 
-- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:2570–2585](../sections/s3-contraction.tex#L2570); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2457–2572](../sections/app-proofs-contraction.tex#L2457).
+- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:2575–2590](../sections/s3-contraction.tex#L2575); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:2475–2590](../sections/app-proofs-contraction.tex#L2475).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.4](#alg-197), [Theorem 3.35](#alg-200).
 - Fingerprint `93c28ab1ffef5946`, proofs `718230f8038654a9`.
@@ -2136,8 +2136,8 @@ and no renaming of it is solved.
 
 <a id="alg-217"></a>
 
-- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:2608–2621](../sections/s3-contraction.tex#L2608); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2574–2605](../sections/app-proofs-contraction.tex#L2574).
+- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:2633–2646](../sections/s3-contraction.tex#L2633); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:2592–2623](../sections/app-proofs-contraction.tex#L2592).
 - Status: by hand, proof in the paper
 - Fingerprint `b97f5e6f3089eb99`, proofs `fea8123a14f0343b`.
 
@@ -2159,8 +2159,8 @@ Let the procedure run with or without the positional occurs check.
 
 <a id="alg-208"></a>
 
-- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:2645–2669](../sections/s3-contraction.tex#L2645); Section 3.6 (Separating instances).
-- Proofs: [sections/app-proofs-contraction.tex:2607–2698](../sections/app-proofs-contraction.tex#L2607).
+- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:2670–2694](../sections/s3-contraction.tex#L2670); Section 3.6 (Separating instances).
+- Proofs: [sections/app-proofs-contraction.tex:2625–2716](../sections/app-proofs-contraction.tex#L2625).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.4](#alg-197), [Theorem 3.35](#alg-200), [Lemma A.5](#alg-198).
 - Fingerprint `94fcbc8863921ff6`, proofs `5de20837db6b0201`.
@@ -2195,9 +2195,9 @@ indicator rule of an equation on $V$.
 
 <a id="alg-209"></a>
 
-- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:2683–2716](../sections/s3-contraction.tex#L2683); Section 3.6 (Separating instances).
+- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:2708–2745](../sections/s3-contraction.tex#L2708); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
-- Fingerprint `02bd9339b4c96165`.
+- Fingerprint `1e29314245f8a831`.
 
 ```latex
 Property~(F) does not make unification decidable. Take constants
@@ -2230,14 +2230,18 @@ can be permuted. So the polynomial
 $\sum_d R(\theta_d) \, (n)_d$ in $n$ would be $1$ at every $n \ge 1$, and
 so at $n = 0$, where it vanishes. The weights $(-1)^{d + 1}/d!$ on all the
 $\theta_d$ give these counts, as $\sum_{d \ge 1} (-1)^{d + 1}
-\binom{n}{d} = 1$.
+\binom{n}{d} = 1$, and no other weights do, as $(n)_d = 0$ for $d > n$
+and $(n)_n = n!$. They give the count $1$ at a product exactly when some
+factor occurs in it once, and $\frac12$ at $\sy a \cdot (\sy a \cdot
+\sy b)$; so no combination of the $\theta_d$, even an infinite one, has
+the indicator count.
 ```
 
 ### ALG-220: Observation 3.51 (Further separating instances)
 
 <a id="alg-220"></a>
 
-- Label `obs:contraction-separating`; [sections/s3-contraction.tex:2723–2737](../sections/s3-contraction.tex#L2723); Section 3.6 (Separating instances).
+- Label `obs:contraction-separating`; [sections/s3-contraction.tex:2752–2766](../sections/s3-contraction.tex#L2752); Section 3.6 (Separating instances).
 - Status: computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text
 - Cites: [Theorem 5.6](#alg-047).
 - Fingerprint `4918a7e9442e5f72`.
@@ -5879,15 +5883,16 @@ over the factorisations $\gamma$ of $\eta$ through $\rho$.
 
 <a id="alg-199"></a>
 
-- Label `lem:contraction-pinning`; [sections/app-proofs-contraction.tex:1281–1287](../sections/app-proofs-contraction.tex#L1281); Section A.1 (Proofs for Sections~\ref{sec:configurations} and~\ref{sec:contraction}).
-- Proofs: [sections/app-proofs-contraction.tex:1290–1300](../sections/app-proofs-contraction.tex#L1290).
+- Label `lem:contraction-pinning`; [sections/app-proofs-contraction.tex:1281–1288](../sections/app-proofs-contraction.tex#L1281); Section A.1 (Proofs for Sections~\ref{sec:configurations} and~\ref{sec:contraction}).
+- Proofs: [sections/app-proofs-contraction.tex:1291–1301](../sections/app-proofs-contraction.tex#L1291).
 - Status: by hand, proof in the paper
-- Cited by: [Theorem 3.34](#alg-192), [Proposition 3.39](#alg-194), [Theorem 3.40](#alg-205), [Lemma A.7](#alg-203).
-- Fingerprint `d0ac6cb9343ac326`, proofs `c198e2097f870eda`.
+- Cited by: [Theorem 3.34](#alg-192), [Theorem 3.38](#alg-204), [Proposition 3.39](#alg-194), [Theorem 3.40](#alg-205), [Lemma A.7](#alg-203).
+- Fingerprint `e968d87d8b9d51fc`, proofs `c198e2097f870eda`.
 
 ```latex
-Let a contraction by unifiers modulo $E$ satisfy \textup{(C4)},
-\textup{(H1)} and \textup{(H2)}. Take a ranked list, a pair $P$ of it
+Let the set $\Sym$ of symbols be infinite, and let a contraction by
+unifiers modulo $E$ satisfy \textup{(C4)}, \textup{(H1)} and
+\textup{(H2)}. Take a ranked list, a pair $P$ of it
 whose literals have ground arguments $g$ and $g'$, and the list $L$ of its
 other positions. Then the configuration of the list contracts along $P$
 to $[L]$ if $g =_E g'$, and to $\zs$ otherwise.
@@ -5897,12 +5902,12 @@ to $[L]$ if $g =_E g'$, and to $\zs$ otherwise.
 
 <a id="alg-203"></a>
 
-- Label `lem:contraction-half-pins`; [sections/app-proofs-contraction.tex:1302–1317](../sections/app-proofs-contraction.tex#L1302); Section A.1 (Proofs for Sections~\ref{sec:configurations} and~\ref{sec:contraction}).
-- Proofs: [sections/app-proofs-contraction.tex:1320–1339](../sections/app-proofs-contraction.tex#L1320).
+- Label `lem:contraction-half-pins`; [sections/app-proofs-contraction.tex:1303–1319](../sections/app-proofs-contraction.tex#L1303); Section A.1 (Proofs for Sections~\ref{sec:configurations} and~\ref{sec:contraction}).
+- Proofs: [sections/app-proofs-contraction.tex:1322–1341](../sections/app-proofs-contraction.tex#L1322).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.6](#alg-199).
 - Cited by: [Theorem 3.34](#alg-192).
-- Fingerprint `02af367f513ba63c`, proofs `d32d95f9ed4ff6ba`.
+- Fingerprint `a6dc52e42c3761de`, proofs `d32d95f9ed4ff6ba`.
 
 ```latex
 Let a contraction by unifiers modulo $E$ satisfy \textup{(C3)},
@@ -5913,8 +5918,9 @@ $\sy f^+(z)$; and let $\delta$ delete the position of $\sy f^+$ from each
 configuration, linearly.
 \begin{enumerate}
 \item $\ctr{C}{N} = \delta(\ctr{C_z}{N})$.
-\item If the argument of $\sy f^+$ is ground in every configuration of
-  $\ctr{C_z}{N}$, then, for every ground term $\kappa$,
+\item If the set $\Sym$ of symbols is infinite, and the argument of
+  $\sy f^+$ is ground in every configuration of $\ctr{C_z}{N}$, then, for
+  every ground term $\kappa$,
   $\ctr{C\{z \mapsto \kappa\}}{N}$ is the image under $\delta$ of the part
   of $\ctr{C_z}{N}$ made of the configurations in which that argument is
   $\kappa$, modulo $E$.

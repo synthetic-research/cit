@@ -407,20 +407,22 @@ Several questions remain open.
   holds verbatim modulo every unitary theory, for unifiers up to instance
   (Section~\ref{contraction:instances}); a contraction of configurations
   up to variants needs, besides, principal unifiers that are unique up to
-  renaming, which idempotency does not give. On lists, a contraction by
-  unifiers with locality, staging, (H1) and (H2) gives the theory
+  renaming, which idempotency does not give. On lists, when the set of
+  symbols is infinite, a contraction by unifiers modulo a theory that
+  satisfies (A2), with locality, staging, (H1) and (H2), gives the theory
   property~(F), even when its weights read the whole list, and locality
   is needed only for products with ground literals and with one new
   literal; when the counts of substitutions are independent, as under
   (A1)--(A4), it is the indicator rule
   (Theorems~\ref{thm:contraction-indicator}
-  and~\ref{thm:contraction-collapsing}). Decomposable theories have
-  property~(F) (Theorem~\ref{thm:contraction-decomposable}): permutation
+  and~\ref{thm:contraction-collapsing}). Regular and decomposable
+  theories have property~(F)
+  (Theorem~\ref{thm:contraction-decomposable}): permutation
   theories (Theorem~\ref{thm:contraction-permutation-lists}), and
   idempotency, with or without commutativity, commutativity with a unit
   and a left unit, whose indicator rules, with integer weights, are the
-  only contractions by unifiers with locality and staging, although (A4)
-  fails (Proposition~\ref{prop:contraction-idempotent} and
+  only contractions by unifiers with locality, staging, (H1) and (H2),
+  although (A4) fails (Proposition~\ref{prop:contraction-idempotent} and
   Theorem~\ref{thm:contraction-collapsing}). Left distributivity has
   property~(F) without being decomposable, with one principal unifier for
   each solvable set of equations, which its procedure finds, with or
@@ -490,9 +492,16 @@ Several questions remain open.
   the solutions of flat lists, which form normal monoids;
   whether, with a unit and constants, staging up to mutual instance
   forces the count by instances; whether, in stack order, the procedure
-  for left distributivity with the positional occurs check stops on every
-  single equation, which decides every set of equations
-  (Proposition~\ref{prop:contraction-distributive-runs}); whether every theory
+  for left distributivity with its positional occurs check, which reads
+  one equation at a time, stops on every single equation, which decides
+  every set of equations
+  (Proposition~\ref{prop:contraction-distributive-runs}), while the
+  algorithm of Tid\'en and Arnborg, whose checks for failure look for
+  cycles across all the equations
+  \cite[Section~1.1]{NarendranMarshallMahapatra2010}, is sound, complete
+  and terminating, by a theorem of theirs as stated by Marshall, Meadows
+  and Narendran \cite[Theorem~4.5]{MarshallMeadowsNarendran2015}, and so
+  decides solvability; whether every theory
   with finitely many symbols and property~(F) has finitely many primes in
   the denominators of its indicator rules; a finitely
   axiomatised theory with property~(F) and decidable equality whose
