@@ -24,7 +24,12 @@ when the two disagree; eight scripts of Section~\ref{sec:types} compute
 cover numbers and assignment numbers, search or check constructions and
 exclude test bases with few tests, and stop with an error when a bound
 they find
-contradicts another or a construction fails its criterion. Some comparisons are made with one ingredient of a
+contradicts another or a construction fails its criterion. The script
+\texttt{census.py} prints the bounds $5$ and $6$ for the test number of
+the octagon, as it builds test bases from $\mathrm{cov}(E) = 2$ feasible
+sets only; three feasible sets give five tests
+(Proposition~\ref{types:prop-small-relations}(2)), so the test number is
+$5$. Some comparisons are made with one ingredient of a
 construction removed, and must then fail. Run with Python~3.14.0, all
 $45$ scripts end with status~$0$; the four mutated compilers stop with an
 error, pruning with three variables fails to commute with the steps, and

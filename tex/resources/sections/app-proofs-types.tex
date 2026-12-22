@@ -3966,34 +3966,60 @@ plain terms in the residual of the class of one of its instances and one
 instance of the probe of $C$. So $u$ has no plain terms, and $u = \er\,
 u = v$. With~(1), the test number is $2$ at both foci.
 
-(3) Let $\Lambda_\pm$, $\varphi$ and the probes be as in
-Theorem~\ref{types:thm-bases-fin}(3), with $\varphi$ so small that $P :=
--\log(1 - \varphi \sum_{i, j} w_{ij}) < 1 - s$; let $m \le n$, the other
-case being the same with columns, $c > 0$ with $c n \pi^2/6 < 1 - s$, and
+(3) Let the components of $E$ have the sets $E_k$ of pairs, the rows
+$I_k$ and the columns $J_k$, and let $W_k := \sum_{(i, j) \in E_k}
+w_{ij}$. Let $\Lambda_\pm$ be the halves of the proof of
+Theorem~\ref{types:thm-bases-fin}(3) for the relation whose components
+are the rectangles $I_k \times J_k$, as in the proof of
+Proposition~\ref{types:prop-small-relations}; let $\varphi > 0$ with
+$\varphi W_k < 1$ for every $k$ and $P := -\sum_k \log(1 - \varphi W_k) <
+1 - s$; let $m \le n$, the other case being the same with columns, $n_i
+:= |N(c_i)|$, $c > 0$ with $c n \pi^2/6 < 1 - s$, and
 \begin{leftdisplay}
 x'_- &:= (1 - s)\, \emptyconf + \sum_{\gamma \in \Lambda_-} \infty\,
   [\gamma], \\
 x'_+ &:= (1 - s - P)\, \emptyconf + \sum_{\gamma \in \Lambda_+}
-  \infty\, [\gamma] + \varphi \sum_{i, j} [\sy a^+(c_i), \sy b^-(d_j)],
-  \\
-y'_i &:= \Bigl(1 - s - \frac{c n \pi^2}{6}\Bigr)\, \emptyconf + [\sy
-  a^+(c_i)] + c \sum_j \sum_{l \ge 1} l^{-2} w_{ij}^{-l}\, [\sy
-  b^-(d_j)^l] \qquad (i \le m).
+  \infty\, [\gamma] + \varphi \sum_k \sum_{i \in I_k,\, j \in J_k} [\sy
+  a^+(c_i), \sy b^-(d_j)], \\
+y'_i &:= \Bigl(1 - s - \frac{c n_i \pi^2}{6}\Bigr)\, \emptyconf + [\sy
+  a^+(c_i)] \\
+  &\qquad + c \sum_{j \in N(c_i)} \sum_{l \ge 1} l^{-2} w_{ij}^{-l}\,
+  [\sy b^-(d_j)^l] \qquad (i \le m,\ n_i \ge 1).
 \end{leftdisplay}
-By the computations of Theorem~\ref{types:thm-bases-fin}(3), they meet
-$v$ in the augmentation $1$. Let $u$ pass them at $\Fone$. By the halves,
-the count vectors of the ground instances of the clauses of $\er\, u$
-with literals and nonzero weights are not in $\Lambda_-$, so no class of
-$u + x'_-$ has an instance of a clause of the weight $\infty$, and
-$x'_-$ gives $\aug(\lfree(u)) = s$. As in
-Theorem~\ref{types:thm-bases-fin}(3), $x'_+$ leaves only clauses $f_{c_i
-d_j}$, with weights $w'_{ij}$. Then $y'_i$ meets $u$ in the augmentation
-$1 - c n \pi^2/6 + c \sum_j g(w'_{ij}/w_{ij})$, where $g(r) := \sum_{l
-\ge 1} l^{-2} r^l$ is finite exactly for $r \le 1$, and strictly
-increasing there, with $g(1) = \pi^2/6$. So $\sum_j g(w'_{ij}/w_{ij}) = n
-g(1)$ forces $w'_{ij} = w_{ij}$ for every $j$. So $\er\, u = v$, and the
-$\min(m, n) + 2$ tests form a test basis of $\cl_{\Fone}\eqto{v} = \{u
-\mid \er\, u = v\}$.
+They meet $v$ in the augmentation $1$. The probes of $x'_+$, like the
+flows of $v$, lie inside the rectangles, so their count vectors are in
+the cone of the halves, and no clause of the weight $\infty$ enters a
+class of $v + x'_\pm$; as the rectangles have disjoint coordinates and
+$x'_+$ probes every pair of each, Lemma~\ref{types:lem-all-pairs} gives
+$L_{x'_+}(v) = P$, as in Theorem~\ref{types:thm-bases-fin}(3). The
+classes of $v + y'_i$ are fans, as in
+Theorem~\ref{types:thm-bases-fin}(2): one instance of a clause $[\sy
+b^-(d_j)^l]$ with $j \in N(c_i)$, $l$ instances of $f_{c_i d_j}$ and $l$
+instances of $[\sy a^+(c_i)]$. Against flows $f_{c_i d_j}$ of the total
+weight $w'$, those at the column $j$ have the total weight $c\,
+g(w'/w_{ij})$, where $g(r) := \sum_{l \ge 1} l^{-2} r^l$ is finite
+exactly for $r \le 1$, and strictly increasing there, with $g(1) =
+\pi^2/6$; at $v$ this is $c \pi^2/6$ for each of the $n_i$ columns.
+
+Let $u$ pass the tests at $\Fone$. By the halves, the count vectors of
+the ground instances of the clauses of $\er\, u$ with literals and
+nonzero weights are not in $\Lambda_-$, so no class of $u + x'_-$ has an
+instance of a clause of the weight $\infty$, and $x'_-$ gives
+$\aug(\lfree(u)) = s$. As in Theorem~\ref{types:thm-bases-fin}(3), the
+halves and the probes of $x'_+$ leave only clauses $f_{c_i d_j}$ with $i
+\in I_k$ and $j \in J_k$ for some $k$, of the total weights $w'_{ij}$.
+Then $y'_i$ meets $u$ in the augmentation $1 - c n_i \pi^2/6 + c \sum_{j
+\in N(c_i)} g(w'_{ij}/w_{ij})$, which is $\infty$ if $w'_{ij} > w_{ij}$
+for some $j \in N(c_i)$, and otherwise at most $1$, with equality only
+when $w'_{ij} = w_{ij}$ for every $j \in N(c_i)$; so $u$ has the weights
+of $v$ on $E$. And, by the same computation as at $v$, $x'_+$ meets $u$
+in the augmentation $1 - P - \sum_k \log(1 - \varphi W'_k)$, with $W'_k
+:= \sum_{i \in I_k,\, j \in J_k} w'_{ij} \ge W_k$; as $-\log(1 - \varphi W)$ is
+strictly increasing in $W$, and $\infty$ for $\varphi W \ge 1$, this is
+$1$ only when $W'_k = W_k$ for every $k$, that is, when the pairs of the
+rectangles outside $E$ have the weight $0$. So $\er\, u = v$, and these
+at most $m + 2 = \min(m, n) + 2$ tests form a test basis of
+$\cl_{\Fone}\eqto{v} = \{u \mid \er\, u = v\}$.
 
 (4) Let $F = [\sy a^-(p), \sy b^+(p')]$, and $\Lambda_\pm$ the halves of
 $C(F)$ of Theorem~\ref{types:thm-bases-fin}(2). Choose two substitutions

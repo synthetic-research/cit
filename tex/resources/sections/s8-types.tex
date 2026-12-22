@@ -1425,7 +1425,8 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
   $n \ge 2$, or a \emph{cycle}, the pairs $(i, i)$ and $(i + 1, i)$ for $1 \le i
   \le n$, with $n \ge 3$ and the row $n + 1$ read as the row $1$: the
   hexagon for $n = 3$, the \emph{octagon} for $n = 4$. Then $4 =
-  \mathrm{lb}(E) \le \tn_{\Ffin}(\cl\eqto{v}) \le 5$.
+  \mathrm{lb}(E) \le \tn_{\Ffin}(\cl\eqto{v}) \le 5$; for the paths with
+  $n = 2$, which lie in~(1), the test number is $4$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: feasible_cov.py, upper_bound.py, designs.py
@@ -1640,7 +1641,8 @@ Let $(c, d)$ be a ground pair, $w \in (0, \infty)$, and $x$ a test whose
 ground instances on the coordinates $(\sy a, c)$ and $(\sy b, d)$ have
 boundedly many literals, as when $x$ has finitely many clauses. If $x$
 passes $w f_{cd}$ at $\Ffin$, it passes $(w + \epsilon) f_{cd}$ for some
-$\epsilon > 0$; so $x$ is critical at no ground pair.
+$\epsilon > 0$; so $x$ is not critical at $(c, d)$, and a test with
+finitely many clauses is critical at no ground pair.
 \end{proposition}
 % status: by hand, proof in the paper
 
