@@ -66,9 +66,11 @@ $u$. The injection $\phi^F\psi^F$ keeps types, and
 $\psi_V\phi_V(\partial\phi^F\psi^F(f)) = \psi_V(\partial\psi^F(f)) =
 \partial f$. Since $\phi^F$ is injective, $F_X \setminus
 \phi^F\psi^F(F_Z)$ is the disjoint union of
-$F_X \setminus \phi^F(F_Y)$, covered by $N_\phi$, and of
-$\phi^F(F_Y \setminus \psi^F(F_Z))$, covered by $\phi^F(N_\psi)$; the
-pairs of $\phi^F(N_\psi)$ have complementary types, and the two flags of
+$F_X \setminus \phi^F(F_Y)$, the union of $N_\phi$, and of
+$\phi^F(F_Y \setminus \psi^F(F_Z))$, the union of $\phi^F(N_\psi)$; so the
+pairs of $N_{\psi\phi}$ are disjoint, and their union is
+$F_X \setminus \phi^F\psi^F(F_Z)$. The pairs of $\phi^F(N_\psi)$ have
+complementary types, and the two flags of
 $\phi^F\{g, g'\}$ lie over $\psi_V(\partial g) = \psi_V(\partial g')$. So
 $\psi\phi$ is a morphism; composition is associative, since
 $N_\phi \cup \phi^F(N_\psi \cup \psi^F(N_\chi)) = N_{\psi\phi} \cup
@@ -95,12 +97,14 @@ Definition~\ref{def:feynman-category}.
 $X_w$ be the family of the vertices of $\phi_V^{-1}(w)$, and $\phi_w$ the
 restriction of $\phi_V$, of $\phi^F$ to $S_w$, and of $N_\phi$ to the
 pairs at these vertices. Each $\phi_w$ is a morphism: if $S_w$ is
-nonempty, its flags lie at vertices of the fibre; a flag of $X_w$ outside
-$\phi^F(S_w)$ lies in a pair of $N_\phi$, whose two flags lie over the
-same vertex, $w$. So $\phi = \bigsqcup_w \phi_w$, up to the bijection
-$X \iso \bigsqcup_w X_w$; and an isomorphism between two such unions is a
-bijection of the target vertices with isomorphisms of the fibres over
-them, determined by its two components. This is condition~(2), and
+nonempty, the images of its flags lie at vertices of the fibre; a flag
+$\phi^F(h)$ at a vertex of the fibre has $\partial h = w$, so the flags of
+$X_w$ outside $\phi^F(S_w)$ are those outside $\phi^F(F_Y)$, which are the
+flags of the pairs of $N_\phi$ at these vertices, the two flags of a pair
+lying over the same vertex. So $\phi = \bigsqcup_w \phi_w$, up to the
+bijection $X \iso \bigsqcup_w X_w$; and an isomorphism between two such
+unions is a bijection of the target vertices with isomorphisms of the
+fibres over them, determined by its two components. This is condition~(2), and
 condition~(3) holds because a family is determined up to isomorphism by
 finite data and there are finitely many morphisms between two families.
 The isomorphisms have one vertex in each fibre and no ghost edge, so they
@@ -115,6 +119,20 @@ A vertex of $Y$ with an empty fibre has no flag, hence no ghost edge of
 $\psi$, so the connected ghost graph of $\psi$ over $u$ either is that one
 vertex, and the fibre of $\psi\phi$ is empty, or has only vertices with
 nonempty fibres, which are then joined.
+
+So $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ is a symmetric monoidal subcategory
+that contains the transports, and its isomorphisms are those of
+$\mathbf{G}_{\Types}$, which gives condition~(1) for it. The ghost graph of
+$\phi_w$ is that of $\phi$ over $w$, so a morphism lies in
+$\mathbf{G}^{\mathrm{ctd}}_{\Types}$ exactly when its one-comma generators
+do; since the isomorphisms are the same, the groupoids of condition~(2) for
+$\mathbf{G}^{\mathrm{ctd}}_{\Types}$ are full subgroupoids of those for
+$\mathbf{G}_{\Types}$, and the equivalence restricts to them. The comma
+categories $(\mathbf{G}^{\mathrm{ctd}}_{\Types} \downarrow *)$ are
+subcategories of the $(\mathbf{G}_{\Types} \downarrow *)$ with the same
+isomorphisms, so they too are equivalent to small categories. So
+$(\mathbf{V}_{\Types}, \mathbf{G}^{\mathrm{ctd}}_{\Types}, \imath)$ is a
+Feynman category.
 
 (2) The decomposition into one-comma generators is the one above. For
 $\phi \colon X \to *_{(S,t)}$, the composite

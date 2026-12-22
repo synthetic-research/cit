@@ -747,10 +747,14 @@ $\sum_{K_1 K_2 = K} a_{K_1} b_{K_2}$ at $K$, and $\lVert a b \rVert \le
 algebra. Since $\lvert w(\Gamma) \rvert = \prod_v \lvert w(x_v) \rvert$,
 the absolute class sum of an execution of $X$ is that of the same execution
 of $\lvert X \rvert$, the programme $X$ with the weights
-$\lvert w(x) \rvert$. When $X$ is finite in each degree, it is therefore
-the augmentation of a series that Theorem~\ref{thm:correspondence}
-computes, evaluated at $r$: $A(\Int_{B,R}(X), r) = \aug(\log
-\E_{B,R}[e^{\mu(\lvert X \rvert)}])(r)$.
+$\lvert w(x) \rvert$, which are real but need not lie in $\field$. When
+$X$ is finite in each degree, it is therefore the augmentation of a series
+that Theorem~\ref{thm:correspondence} computes over $\mathbb{R}$, evaluated
+at $r$: $A(\Int_{B,R}(X), r) = \aug(\log
+\E_{B,R}[e^{\mu(\lvert X \rvert)}])(r)$, where, for a series $F$ whose
+coefficients are nonnegative real numbers, $\aug(F)(r) := \sum_n
+\aug(F_n) \, r^n \in [0, \infty]$, as at $r = 1$ in
+Definition~\ref{def:series}.
 
 \begin{theorem}[Absolute convergence]\label{thm:absolute}
 Let $\field \subseteq \mathbb{C}$, $X$ a programme finite in each degree,
@@ -894,7 +898,8 @@ clauses contribute $1/k$ times the products of their weights, so
   weight $\sum_n c_n = c(1) = 0$, gives the number $0$.
 \end{enumerate}
 The absolute class sum is $\sum_k (e^{2\pi r} - 1)^k / k = -\log(2 -
-e^{2\pi r})$ for $r < \log 2 / (2\pi) \approx 0.11$, and infinite beyond,
+e^{2\pi r})$ for $r < \log 2 / (2\pi) \approx 0.11$, and infinite for
+$r \ge \log 2 / (2\pi)$, where its terms are at least $1/k$,
 so Theorem~\ref{thm:absolute} and Proposition~\ref{prop:merging-numbers}
 apply only below that radius. If instead the weights $c_n$ are real, the
 two groupings agree where both converge: at a real $x$ with
