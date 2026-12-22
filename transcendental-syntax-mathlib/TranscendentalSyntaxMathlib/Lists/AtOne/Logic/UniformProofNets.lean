@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ParInversion
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Sequentialization
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformNets
 
@@ -11,8 +12,9 @@ its proofs without mix, and the results of `ProofNets` and `UniformNets` on the 
 hold for all proof nets.
 
 * **Danos and Regnier's theorem without mix** (`isProofNet_iff_proofLinking`,
-  `proofLinking_and_not_isProofNet`), which the paper cites in Section 5.1, for a formula with
-  distinct leaves: its proof nets are the linkings of its proofs without mix. The leaves must be
+  `proofLinking_and_not_isProofNet`), which the paper cites in Section 5, the paragraph
+  "Formulas and proofs", for a formula with distinct leaves: its proof nets are the linkings of
+  its proofs without mix. The leaves must be
   distinct: two copies of one axiom, joined by a tensor and then by two pars, give a proof of
   `((j ⊗ j) ⅋ i) ⅋ i` whose linking `{(i, j)}` is not a proof net.
 * **Proof nets are uniform** (`IsProofNet.linkingSeries_mem_uniformPoints`): Lemma 5.3 (LOG-048) for
@@ -22,7 +24,13 @@ hold for all proof nets.
 * **Tight types at F_rec, for a formula** (`uniformPoints_tight_eq`): the theorem (LOG-154, being
   placed in Paper III (Logic) Section 5.6) for a formula with distinct leaves, with `c_0 = n` other
   than the record mark `m`: its uniform points at `F_rec` in the tight interpretations are exactly
-  the series of its proof nets. The theorem's statement for every sequent is not formalised.
+  the series of its proof nets.
+* **Tight types at F_rec, for a sequent** (`isProofNet_sequentPar_iff`,
+  `uniformPoints_tight_eq_sequent`, `uniformPoints_tight_sequentPar_perm`): the theorem's "and so
+  of every sequent". A sequent `G :: Γ` with distinct leaves stands for the par of its formulas
+  (`Sequent.par`, in `ParInversion`). By par inversion, the proof nets of that par are the
+  linkings of the proofs of the sequent without mix, so its uniform points are exactly their
+  series, and they do not depend on the order of the formulas.
 * **Two interpretations** (`IsProofNet.mem_points_twoInterpretations`,
   `mem_points_twoInterpretations_iff`, `exists_marks_spare`): the first sentence of the corollary
   "Two interpretations" (label `proofs:cor:rec-count`, being placed in Paper III (Logic) Section
@@ -38,7 +46,9 @@ hold for all proof nets.
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`); `Term.vars`
 (from `Interactions.Renaming`). Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves` (from `Switchings`); `IsProofNet`, `ProofLinking`,
-`ProofLinking.axiomRule`, `ProofLinking.tensor`, `ProofLinking.par` (from `Linkings`);
+`ProofLinking.axiomRule`, `ProofLinking.tensor`, `ProofLinking.par`, `Sequent.DistinctLeaves`,
+`Sequent.DistinctLeaves.perm` (from `Linkings`); `Sequent.par`, `Sequent.distinctLeaves_par`,
+`ProofLinking.sequentPar_iff`, `ProofLinking.exchange_iff` (from `ParInversion`);
 `linkingSeries`, `linkingSeries_mem_uniformPoints` (from `ProofNets`); `IsProofNet.proofLinking`
 (from `Sequentialization`); `isProofNet_of_proofLinking`, `isProofNet_tight`,
 `isProofNet_twoInterpretations` (from `UniformNets`); `Interpretation`, `leafGenerators`,
@@ -60,9 +70,9 @@ variable {Sym : Type u} [DecidableEq Sym] {Atom : Type v}
 /-! ## Proof nets and proofs -/
 
 /-- **Danos and Regnier's theorem without mix** (cited by Paper III (Logic) at main 5b57eef5,
-Section 5.1), for a formula with distinct leaves: its proof nets are the linkings of its proofs
-without mix. Sequentialization gives one direction (`IsProofNet.proofLinking`) and the semantics
-the other (`isProofNet_of_proofLinking`). -/
+Section 5, the paragraph "Formulas and proofs"), for a formula with distinct leaves: its proof
+nets are the linkings of its proofs without mix. Sequentialization gives one direction
+(`IsProofNet.proofLinking`) and the semantics the other (`isProofNet_of_proofLinking`). -/
 theorem isProofNet_iff_proofLinking {atom : Sym → Atom} {s : Sym → Sign} {F : Formula Sym}
     (hF : F.DistinctLeaves) {L : Finset (Sym × Sym)} :
     IsProofNet atom s F L ↔ ProofLinking atom s false [F] L :=
@@ -111,6 +121,45 @@ theorem uniformPoints_tight_eq {m n o : Sym} (hn : n ≠ m) {atom : Sym → Atom
   · exact isProofNet_tight (n := n) hn s hF
   · rintro ⟨L, hL, rfl⟩
     exact hL.linkingSeries_mem_uniformPoints subset_rfl
+
+/-! ## Sequents -/
+
+/-- **Danos and Regnier's theorem without mix, for a sequent** with distinct leaves: the proof
+nets of the par of its formulas are the linkings of the proofs of the sequent without mix. -/
+theorem isProofNet_sequentPar_iff {atom : Sym → Atom} {s : Sym → Sign} {G : Formula Sym}
+    {Γ : List (Formula Sym)} (hΓ : Sequent.DistinctLeaves (G :: Γ)) {L : Finset (Sym × Sym)} :
+    IsProofNet atom s (Sequent.par G Γ) L ↔ ProofLinking atom s false (G :: Γ) L :=
+  (isProofNet_iff_proofLinking ((Sequent.distinctLeaves_par G Γ).2 hΓ)).trans
+    ProofLinking.sequentPar_iff
+
+/-- **The uniform points of a sequent at `F_rec` with tight types are the series of its proofs**:
+the result "Tight types at F_rec" (LOG-154, being placed in Paper III (Logic) Section 5.6), its
+words "and so of every sequent". A sequent `G :: Γ` with distinct leaves stands for the par of
+its formulas; with `c_0 = n` other than the record mark `m`, its uniform points in the tight
+interpretations are exactly the series of the linkings of its proofs without mix, which are the
+proof nets of that par (`isProofNet_sequentPar_iff`). -/
+theorem uniformPoints_tight_eq_sequent {m n o : Sym} (hn : n ≠ m) {atom : Sym → Atom}
+    (s : Sym → Sign) {G : Formula Sym} {Γ : List (Formula Sym)}
+    (hΓ : Sequent.DistinctLeaves (G :: Γ)) :
+    uniformPoints (RecAccepts m) o atom s (tightInterpretations o) (Sequent.par G Γ) =
+      {u | ∃ L : Finset (Sym × Sym), ProofLinking atom s false (G :: Γ) L ∧
+        u = linkingSeries L} := by
+  rw [uniformPoints_tight_eq hn s ((Sequent.distinctLeaves_par G Γ).2 hΓ)]
+  ext u
+  simp only [Set.mem_ofPred_eq, isProofNet_sequentPar_iff hΓ]
+
+/-- **The uniform points of a sequent do not depend on the order of its formulas**, at `F_rec`
+with tight types: a sequent is a list of formulas "taken up to order" (Paper III (Logic) at main
+5b57eef5, Section 5, the paragraph "Formulas and proofs"), and its par in any order has the same
+uniform points. -/
+theorem uniformPoints_tight_sequentPar_perm {m n o : Sym} (hn : n ≠ m) {atom : Sym → Atom}
+    (s : Sym → Sign) {G G' : Formula Sym} {Γ Γ' : List (Formula Sym)}
+    (hΓ : Sequent.DistinctLeaves (G :: Γ)) (hp : (G :: Γ).Perm (G' :: Γ')) :
+    uniformPoints (RecAccepts m) o atom s (tightInterpretations o) (Sequent.par G Γ) =
+      uniformPoints (RecAccepts m) o atom s (tightInterpretations o) (Sequent.par G' Γ') := by
+  rw [uniformPoints_tight_eq_sequent hn s hΓ, uniformPoints_tight_eq_sequent hn s (hΓ.perm hp)]
+  ext u
+  simp only [Set.mem_ofPred_eq, ProofLinking.exchange_iff hp]
 
 /-! ## The two interpretations -/
 
