@@ -672,6 +672,86 @@ t)]$, of weight $\frac12$. At $q = 2$ that is $3$ classes against $4$,
 with the weight $2$ on each side.
 \end{example}
 
+\paragraph{Hidden parameters as a weight of contraction.} The factor
+$q^{\hid(\Gamma)}$ can be put into contraction itself. For a labelled
+configuration $C$ and a solvable matching $N$ of $C$, read $\ctr{C}{N}$
+with a principal unifier $\theta$ of the equations of $N$; let
+$\Par(C, N)$ be the set of the variables of the terms $y[\theta]$ for the
+variables $y$ of $C$, $\Par_{\res}(C, N)$ the set of the variables of the
+values of $\ctr{C}{N}$, and
+\begin{leftdisplay}
+\hid(C, N) := \lvert \Par(C, N) \setminus \Par_{\res}(C, N) \rvert,
+\end{leftdisplay}
+which does not depend on $\theta$, by \compI's Lemma ``Principal
+unifiers''. For an interaction $\Gamma$, $\hid(\Gamma) = \hid(C_\Gamma,
+M_\Gamma)$, where $C_\Gamma$ is the product of the configurations of its
+instances and $M_\Gamma$ its set of links. For $q \in \field$, let
+$\Confs_q$ have the labelled configurations, transports and products of
+stellar resolution, and the contraction
+\begin{leftdisplay}
+\ctr{C}{_q N} := q^{\hid(C, N)} \, \ctr{C}{N}
+\end{leftdisplay}
+for a solvable matching $N$, and $\zs$ otherwise. Write $\D^{(q)}_\Phi$,
+$\E^{(q)}_{B,R}$ and $\E^{(q)}_{(\tau,B),R}$ for its operators. Fix a
+length $k_f \ge 1$ for each symbol $f$, and call a labelled configuration
+\emph{flat} when the argument of every literal on $f$ among its values is a
+variable or a constant if $k_f = 1$, and a tuple of $k_f$ variables and
+constants otherwise; a programme whose lists are flat is flat in the sense
+above. For a finite set $U$ of $q$ constants and a flat configuration $C$
+whose constants lie in $U$, let
+\begin{leftdisplay}
+\gr_U(C) := \sum_{\nu} C[\nu],
+\end{leftdisplay}
+the sum over the substitutions $\nu$ that send the variables of $C$ into
+$U$, with the labels kept.
+
+\begin{theorem}[Counting hidden parameters]\label{thm:hidden-weights}
+Let $q \in \field$.
+\begin{enumerate}
+\item $\Confs_q$ satisfies \textup{(C1)}--\textup{(C4)}, and \textup{(U)}
+  exactly when $q = 0$ or $q = 1$. For disjoint sets of pairs $N$ and $N'$
+  with $N \cup N'$ a solvable matching of $C$,
+  \begin{leftdisplay}
+  \hid(C, N \cup N') = \hid(C, N) + \hid(\ctr{C}{N}, N').
+  \end{leftdisplay}
+\item For a programme $X$ finite in each degree, a set of symbols $B$ and a
+  set of expressions $O$,
+  \begin{leftdisplay}
+  \log \E^{(q)}_{B,O}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
+    q^{\hid(\Gamma)} \, \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
+    z^{n(\Gamma)} \, \res(\Gamma),
+  \end{leftdisplay}
+  over the classes of $\Int_{B,O}(X)$.
+\item Let $U$ be a finite set of $q$ constants. The flat configurations
+  with constants in $U$ span a subalgebra that the operators of
+  $\Confs_q$ map into itself; on it $\gr_U$ is an algebra homomorphism, and
+  for every matching $N$ of such a $C$,
+  \begin{leftdisplay}
+  \gr_U(\ctr{C}{_q N}) = \sum_\nu \ctr{C[\nu]}{N},
+  \end{leftdisplay}
+  read in stellar resolution on the right. So $\gr_U$ carries $\D^{(q)}_\Phi$
+  to $\D_\Phi$ and commutes with $\cp_{B,R}$, and it carries the
+  expectations, the flow, the fusion bracket and the execution of
+  $\Confs_q$ to those of stellar resolution: for instance
+  $\gr_U(\log \E^{(q)}_{B,R}[e^S]) = \log \E_{B,R}[e^{\gr_U(S)}]$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:proofs-coefficients}; parts~(1)
+and~(3) rest on \compI's Lemma ``Variables outside the equations'', by
+which a principal unifier sends the variables outside its equations
+injectively to variables that occur in no image of a variable of the
+equations. Applied to a flat programme, (2) and~(3) give the execution of
+its grounding over $U$ as the image under $\gr_U$ of an execution that
+weighs each class by $q^{\hid(\Gamma)}$, with the residuals still
+symbolic; the augmentation of its coefficient of degree $n$ is the total
+weight $W_n(q)$ of Proposition~\ref{coefficients:finite-universe}(3),
+since $\aug(\gr_U(\res(\Gamma))) = q^{\lvert\Par_{\res}(\Gamma)\rvert}$.
+In matrix models the factor $q^{\hid}$ counts faces: each hidden parameter
+is an index summed over $q$ values around one face
+(Theorem~\ref{thm:faces}).
+
 \begin{remark}[Truncations]\label{coefficients:rem-truncations}
 Over $\Herb$, a class with a hidden parameter has infinitely many ground
 classes over each of its ground residuals. Truncating the ground terms does

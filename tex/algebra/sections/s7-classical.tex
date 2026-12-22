@@ -36,6 +36,7 @@ the loop, and why this determinant?
 We work under completeness on the configuration algebra $\Alg$, where
 $\E_A = \cp_A e^{\D_A}$ and $S_A = \log \E_A[e^S]$
 (Definition~\ref{def:execution}), except in
+Theorem~\ref{thm:background} and its corollary and in
 Section~\ref{sec:goi-loops}. A series $S \in z\series{\Alg}$ is executed as
 its weighted plain programme under completeness, with one index for each
 clause $(n, K)$ of $S$: a representative of $K$ labelled by itself, the
@@ -194,18 +195,159 @@ solvable pairs can form an unsolvable matching (\compI, Remark ``Pair by
 pair''), and the proof of Theorem~\ref{thm:goi-wick}, which multiplies the
 counts at the locations, does not extend.
 
+Requirement by whole symbols also has a Gaussian form. For a set of
+symbols $A$, let $R_A$ be the set of the literals on $A$. Read a ground
+configuration as labelled by itself (Corollary~\ref{cor:closure-forgets});
+a principal unifier of ground equations is the identity, so contraction
+keeps such configurations, and we identify them with $\Alg_\gr$. Relative
+to $R_A$ an edge is forced exactly when its symbol lies in $A$
+(Definition~\ref{def:graph}), so for $A \subseteq B$ and a parameter vector
+$\tau$, by Proposition~\ref{prop:goi-ground}(2) symbol by symbol,
+\begin{leftdisplay}
+\D_{(\tau,B),R_A} = \sum_\lambda c_\lambda \,
+  \frac{\partial^2}{\partial\phi_\lambda \, \partial\bar\phi_\lambda},
+  \qquad c_\lambda := \begin{cases} 1 & \lambda \text{ on } A,\\
+  \tau_f & \lambda = (f, t),\ f \notin A, \end{cases}
+\end{leftdisplay}
+and $\cp_{B,R_A}$ is the evaluation at $\phi_\lambda = \bar\phi_\lambda =
+0$ for the locations $\lambda$ on $A$. Write $\mathcal{N}_{C_\tau}$ for the
+law of independent complex Gaussian variables $\zeta_\lambda$ with
+$\int \lvert\zeta_\lambda\rvert^2 \, d\mathcal{N}_{C_\tau} = c_\lambda$, a
+point mass at $0$ where $c_\lambda = 0$, and $F(\phi + \zeta)$ for $F$ with
+each $\phi_\lambda$ replaced by $\phi_\lambda + \zeta_\lambda$ and each
+$\bar\phi_\lambda$ by $\bar\phi_\lambda + \overline{\zeta_\lambda}$.
+
+\begin{theorem}[Requirement by whole symbols]\label{thm:background}
+Let $\field \subseteq \mathbb{C}$, $A \subseteq B$ sets of symbols and
+$\tau$ a parameter vector with $\tau_f \ge 0$ for $f \notin A$. For
+$F \in \Alg_\gr$, integrating coefficientwise in the other indeterminates
+over the locations of $F$,
+\begin{leftdisplay}
+\E_{(\tau,B),R_A}[F] = \Bigl(\int F(\phi + \zeta) \,
+  d\mathcal{N}_{C_\tau}(\zeta)\Bigr)\Big|_{\phi_\lambda = \bar\phi_\lambda
+  = 0\ (\lambda \text{ on } A)},
+\end{leftdisplay}
+and the same holds coefficientwise on $\series{\Alg_\gr}$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The operators at different locations commute and act on different
+indeterminates, so $e^{\D_{(\tau,B),R_A}}$ is the product of the
+$e^{c_\lambda \partial^2 / \partial\phi_\lambda \partial\bar\phi_\lambda}$,
+and by Fubini's theorem it suffices to take one location. There
+\begin{leftdisplay}
+e^{c \, \partial^2 / \partial\phi \, \partial\bar\phi} \, \phi^a
+  \bar\phi^b = \sum_i c^i \, i! \binom{a}{i} \binom{b}{i} \,
+  \phi^{a-i} \bar\phi^{b-i}
+  = \int (\phi + \zeta)^a (\bar\phi + \bar\zeta)^b \,
+  d\mathcal{N}_c(\zeta),
+\end{leftdisplay}
+since $\int \zeta^i \bar\zeta^j \, d\mathcal{N}_c = \delta_{ij} \, i! \,
+c^i$, the moment computed at the start of this section, scaled by $c$;
+for $c = 0$ only $i = 0$ remains. Then apply $\cp_{B,R_A}$.
+\end{proof}
+
+\begin{corollary}[Effective actions, stages and Polchinski's equation]%
+\label{cor:wilson-polchinski}
+Let $\field$, $A \subseteq B$ and $\tau$ be as in the theorem, and
+$S \in z\series{\Alg_\gr}$. Integrals and logarithms are taken
+coefficientwise in $z$.
+\begin{enumerate}
+\item The execution is
+  \begin{leftdisplay}
+  S_{(\tau,B),R_A} &:= \log \E_{(\tau,B),R_A}[e^S]\\
+    &= \log \Bigl(\int
+    e^{S(\phi + \zeta)} \, d\mathcal{N}_{C_\tau}(\zeta)\Bigr)
+    \Big|_{\phi_\lambda = \bar\phi_\lambda = 0\ (\lambda \text{ on } A)}.
+  \end{leftdisplay}
+  For
+  $\tau = 0$ and $B = A$ this is $S_A$: the fields on $A$ are integrated
+  out and the others kept, as in Wilson's effective action. For $\tau \ne
+  0$ each field off $A$ is split into a background $\phi_\lambda$ and a
+  fluctuation $\zeta_\lambda$ of variance $\tau_f$, and only the
+  fluctuation is integrated.
+\item For $A \subseteq B \cap B'$ and $\tau'$ also nonnegative off $A$,
+  the staging law $\E_{(\tau',B'),R_A} \E_{(\tau,B),R_A} =
+  \E_{(\tau + \tau', B \cup B'),R_A}$ of
+  Theorem~\ref{thm:multiplicities} is, off $A$, the convolution
+  $\mathcal{N}_{C_\tau} * \mathcal{N}_{C_{\tau'}} =
+  \mathcal{N}_{C_{\tau + \tau'}}$ of Gaussian laws, and on $A$ the
+  evaluation at $0$ after the first stage: integrating out in stages.
+\item For $A = \emptyset$, where every edge is free and nothing is
+  required, $\E_{(\tau,B),\emptyset} = e^{\D_\tau}$, and the contraction
+  flow of Theorem~\ref{thm:flow} is $\Flow_\tau(S) = \log \int
+  e^{S(\phi + \zeta)} \, d\mathcal{N}_{C_\tau}(\zeta)$. Along a
+  differentiable path $t \mapsto \tau(t)$ of nonnegative vectors,
+  \begin{leftdisplay}
+  \frac{d}{dt} \Flow_{\tau(t)}(S) &= \sum_f \dot\tau_f \,
+    \bigl(\D_{\{f\}} \Flow + \tfrac12 \fus{\Flow}{\Flow}_{\{f\}}\bigr)\\
+    &= \sum_\lambda \dot c_\lambda \, \Bigl(
+    \frac{\partial^2 \Flow}{\partial\phi_\lambda \partial\bar\phi_\lambda}
+    + \frac{\partial \Flow}{\partial\phi_\lambda}
+      \frac{\partial \Flow}{\partial\bar\phi_\lambda}\Bigr),
+  \end{leftdisplay}
+  with $\Flow := \Flow_{\tau(t)}(S)$. In the real coordinates
+  $\phi_\lambda = (u_\lambda + i v_\lambda)/\sqrt 2$, $V := -\Flow$
+  satisfies $\partial_t V = \frac12 \Delta_{\dot C} V - \frac12
+  (\nabla V)^2_{\dot C}$, where $\Delta_{\dot C}$ and
+  $(\nabla V)^2_{\dot C}$ weight the two coordinates of $\lambda$ by
+  $\dot c_\lambda$; for $c_\lambda(t) = t$ this is the form
+  $\partial_t V = \frac12 \Delta V - \frac12 (\nabla V)^2$ of Polchinski's
+  equation \cite{Polchinski1984}
+  \cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024}.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Apply the theorem to the coefficients of $e^S$; for $\tau = 0$ and
+$B = A$, $\D_{(0,A),R_A} = \D_A$ and $\cp_{A,R_A} = \cp_A$. (2) Applied
+twice, the theorem gives the left side as the integral of
+$F(\phi + \zeta + \zeta')$ against $\mathcal{N}_{C_\tau}$ and
+$\mathcal{N}_{C_{\tau'}}$, evaluated at $0$ on $A$, where the second stage
+finds no indeterminate on $A$ left; on $A$ the variance is $1$, from the
+first stage, as on the right, and off $A$, $\zeta + \zeta'$ has the law
+$\mathcal{N}_{C_{\tau + \tau'}}$. (3) With nothing required,
+$\cp_{B,\emptyset}$ is the identity and $\D_{(\tau,B),\emptyset} =
+\Dfree_\tau = \D_\tau$. By Theorem~\ref{thm:flow}(1),
+$\Flow_{\tau(t+h)}(S) = \Flow_\delta(\Flow_{\tau(t)}(S))$ with
+$\delta := \tau(t+h) - \tau(t)$. In each degree only finitely many
+symbols occur, and for $G \in z\series{\Alg_\gr}$, by
+\eqref{lem:exp-derivative}, $e^{\D_\delta} e^G = e^G \bigl(1 + \sum_f
+\delta_f (\D_{\{f\}} G + \frac12 \fus{G}{G}_{\{f\}})\bigr)$ up to terms of
+order two in $\delta$; taking logarithms and $\delta = h \dot\tau(t) +
+o(h)$ gives the first form. The second is
+Proposition~\ref{prop:goi-ground}(2), with
+$\frac12 \fus{G}{G}_{\{f\}} = \sum_{\lambda \text{ on } f}
+(\partial G / \partial\phi_\lambda)(\partial G / \partial\bar\phi_\lambda)$
+by Definition~\ref{def:fusion}. In the real coordinates,
+$\partial^2 / \partial\phi \partial\bar\phi = \frac12 (\partial_u^2 +
+\partial_v^2)$ and $(\partial V / \partial\phi)(\partial V /
+\partial\bar\phi) = \frac12 ((\partial_u V)^2 + (\partial_v V)^2)$.
+\end{proof}
+
+So Wilson's effective action, integrating out in stages and Polchinski's
+equation are theorems for ground configurations. Requirement by whole
+symbols is the split of a field into a background and a fluctuation, as in
+the background-field method; requirement by obligations that are patterns
+with variables, read on labels, has no counterpart that we know.
+
 Table~\ref{classical:tab-physics} lists what corresponds to what. In its
-first group of rows the correspondence is a theorem of this paper, for
-ground configurations under completeness: Theorem~\ref{thm:goi-wick}
-identifies the expectation with a Gaussian integral,
-Theorem~\ref{thm:correspondence} the terms of the execution with the
-weighted connected diagrams, and Proposition~\ref{prop:loop-expansion} the
-power of $\hbar$ with the number of loops. The second group are readings
-of the physics literature, which we do not prove; the flow is discussed
-after Corollary~\ref{cor:recursion}. The last group has no counterpart.
-Substitution by unification has none in Wick's formalism: the
-identification of indices in matrix and tensor models may be a partial
-one, and function symbols go beyond it.
+first group of rows the correspondence is a theorem of this paper for
+ground configurations: Theorem~\ref{thm:goi-wick} identifies the
+expectation with a Gaussian integral, Theorem~\ref{thm:correspondence} the
+terms of the execution with the weighted connected diagrams,
+Proposition~\ref{prop:loop-expansion} the power of $\hbar$ with the number
+of loops, and Corollary~\ref{cor:wilson-polchinski} the last four rows. In
+the second group the correspondence is a theorem for flat programmes over
+a finite universe of $N$ constants (Theorem~\ref{thm:hidden-weights}):
+substitution identifies indices, and the hidden parameters of a class are
+summed indices, the faces of its ribbon graph in matrix models
+(Theorem~\ref{thm:faces}) and the cycles of two symbols in tensor models
+(Proposition~\ref{prop:tensor-faces}). The last group has no counterpart
+that we know: substitution with function symbols goes beyond the
+identification of indices.
 
 \begin{table}[tb]
 \centering
@@ -213,8 +355,7 @@ one, and function symbols go beyond it.
 \toprule
 here & physics\\
 \midrule
-\multicolumn{2}{@{}l}{\emph{Theorems, for ground configurations under
-  completeness}}\\
+\multicolumn{2}{@{}l}{\emph{Theorems, for ground configurations}}\\
 clause & vertex\\
 weight of a clause & coupling constant\\
 occurrence & half-edge\\
@@ -226,18 +367,24 @@ logarithm & sum over connected diagrams\\
 $\E_A$ & Gaussian integral\\
 cycle rank, the power of $\hbar$ in $S^\hbar_A$
   (Section~\ref{sec:goi-loops}) & number of loops\\
-\midrule
-\multicolumn{2}{@{}l}{\emph{Readings of the physics literature, not proved
-  here}}\\
 $S_A$ & effective action in Wilson's sense: the fields on $A$ integrated
   out, up to sign conventions\\
 staging & integrating out in stages\\
-the flow $\Flow_\tau$ & Polchinski's equation, for constant coefficients;
-  an analogy beyond\\
+the flow $\Flow_\tau$ & Polchinski's equation, for diagonal
+  covariances\\
+requirement by whole symbols, $R_A$ & a background and a fluctuation,
+  as in the background-field method\\
 \midrule
-\multicolumn{2}{@{}l}{\emph{No counterpart}}\\
-obligations, partial requirement & --\\
-substitution by unification & --\\
+\multicolumn{2}{@{}l}{\emph{Theorems, for flat programmes over $N$
+  constants}}\\
+substitution of variables and constants & identification of indices\\
+hidden parameter & a summed index, a factor $N$\\
+hidden parameters of a complete interaction & faces of a ribbon graph
+  (matrix models); cycles of two symbols (tensor models)\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{No known counterpart}}\\
+obligations that are patterns with variables & --\\
+substitution with function symbols & --\\
 \bottomrule
 \end{tabular}
 \caption{Execution and perturbative quantum field theory.}
@@ -415,6 +562,70 @@ Example~\ref{ex:goi-loop}. A path leaves the tail of its first instance
 and the head of its last unlinked; a cycle links every occurrence.}
 \label{classical:fig-two-cycle}
 \end{figure}
+
+For a finite series of edges the numbers of Section~\ref{execution:counts}
+are explicit. Write $\rho(M)$ for the spectral radius of a square matrix
+$M$, and $\lvert M \rvert$ for the matrix of the moduli of its entries.
+
+\begin{corollary}[The determinant as numbers]\label{cor:det-numbers}
+Let $\field \subseteq \mathbb{C}$, $S$ a finite series of edges with
+$\Omega = z\omega$, and $A$ a set of symbols. Let
+$s := -\log\det(1 - z\omega_{AA})$ be the coefficient of $\emptyconf$ in
+$S_A$, and $e := \det(1 - z\omega_{AA})^{-1}$ that in $\E_A[e^S]$.
+\begin{enumerate}
+\item $R_s = R_e = 1/\rho(\omega_{AA})$, infinite when
+  $\rho(\omega_{AA}) = 0$, and $e$ has no zero.
+\item The absolute class sum of the execution at $r$ is finite exactly
+  when $r < 1/\rho(\lvert\omega_{AA}\rvert)$, and
+  $\rho(\omega_{AA}) \le \rho(\lvert\omega_{AA}\rvert)$: for
+  $1/\rho(\lvert\omega_{AA}\rvert) \le \lvert x \rvert <
+  1/\rho(\omega_{AA})$, Proposition~\ref{prop:disc} gives the number
+  $s(x)$, while the classes are not absolutely summable.
+\item The coefficients of the edges in $S_A$ are rational functions of $z$,
+  and $s$ continues along every path that avoids the points $1/\mu$ for the
+  eigenvalues $\mu \ne 0$ of $\omega_{AA}$; once around $1/\mu$ it changes
+  by $\pm 2\pi i \, m_\mu$, where $m_\mu$ is the multiplicity of $\mu$. For
+  real $\omega$ and real $x > 0$ with $\det(1 - x\omega_{AA}) \ne 0$,
+  continuing $s$ along the real axis, past each of these points on the same
+  side, gives $-\ln\lvert\det(1 - x\omega_{AA})\rvert \mp i\pi m$, where $m$
+  is the number of eigenvalues of $\omega_{AA}$ in $(1/x, \infty)$, counted
+  with multiplicity.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Over $\mathbb{C}$, $\det(1 - z\omega_{AA}) = \prod_\mu (1 - z\mu)^{m_\mu}$
+over the eigenvalues $\mu \ne 0$, so $e$ has no zero and its poles are the
+points $1/\mu$; so $R_e = 1/\rho(\omega_{AA})$, and $R_s = R_e$ by
+Proposition~\ref{prop:disc}(1). (2) By Lemma~\ref{lem:goi-cycles-paths},
+with $M := \lvert\omega_{AA}\rvert$, the absolute class sum at $r$ is
+$f(r) := \sum_k \trace(M^k) r^k / k$, from the cycles, plus the sum of the
+entries of $r \lvert\omega_{\partial\partial}\rvert + \sum_{k \ge 2} r^k
+\lvert\omega_{\partial A}\rvert M^{k-2} \lvert\omega_{A\partial}\rvert$, from
+the paths. For $r < 1/\rho(M)$, Gelfand's formula gives
+$\lVert (rM)^k \rVert \le C \vartheta^k$ for some $\vartheta < 1$, and both
+sums converge. If $\rho(M) > 0$ and $f$ converged at $r_0 := 1/\rho(M)$,
+then $\lvert f(z) \rvert \le f(r_0)$ for $\lvert z \rvert < r_0$, since the
+coefficients of $f$ are nonnegative; but $e^{f(z)} = \det(1 - zM)^{-1}$
+there, which is unbounded as $z$ tends to $1/\mu$ for an eigenvalue $\mu$
+of $M$ with $\lvert\mu\rvert = \rho(M)$. Finally,
+$\lvert\omega_{AA}^k\rvert \le M^k$ entrywise, so Gelfand's formula with
+the maximum row sum norm gives $\rho(\omega_{AA}) \le \rho(M)$. (3) The
+open part is Theorem~\ref{thm:goi-det}. Near $0$,
+$s = -\sum_\mu m_\mu \log(1 - z\mu)$, and each term continues along paths
+that avoid $1/\mu$, changing by $\pm 2\pi i$ once around it. For real
+$\omega$ and $x > 0$, the points $1/\mu$ on the segment $(0, x)$ come from
+the real eigenvalues $\mu > 1/x$, and passing each on one side contributes
+$\mp i\pi m_\mu$; the other eigenvalues have $1 - x\mu > 0$, or come in
+conjugate pairs whose terms are real on the real axis.
+\end{proof}
+
+The two radii can differ. For $\omega_{AA} = \bigl(\begin{smallmatrix} 1 &
+1\\ -1 & -1 \end{smallmatrix}\bigr)$, $\omega_{AA}^2 = 0$, so
+$s = 0$, a number at every $x$, while $\lvert\omega_{AA}\rvert$ has the
+spectral radius $2$: the classes cancel in each degree, and their absolute
+class sum is finite only for $r < 1/2$.
 
 \paragraph{Variables.} Edges are ground. \compIV\ carries the determinant
 to clauses of two literals on one symbol whose arguments have variables,
@@ -1731,6 +1942,153 @@ solvability, which is not a product over the links (\compI, Remark ``Pair
 by pair''), and the staging of the grading through it.
 % status: by hand, the count in the paper
 
+\paragraph{Faces.} Over a finite universe the hidden parameters give a
+second grading, which in matrix models is the genus. Fix a symbol
+$\sy m$, and for $k \ge 1$ let
+\begin{leftdisplay}
+V_k := [&\sy m^+(x_1, y_1), \sy m^-(x_2, y_1), \sy m^+(x_2, y_2),
+  \sy m^-(x_3, y_2),\\ &\dots, \sy m^+(x_k, y_k), \sy m^-(x_1, y_k)],
+\end{leftdisplay}
+a flat configuration, with $k_{\sy m} = 2$, in which each variable occurs
+in two consecutive literals, cyclically. For a finite set $U$ of $N$
+constants put $M_{ab} := \phi_{(\sy m, (a, b))}$ and $M^\dagger_{ba} :=
+\bar\phi_{(\sy m, (a, b))}$ for $a, b \in U$; then, with labels forgotten,
+$\gr_U(V_k) = \trace((M M^\dagger)^k)$, the sum over the $2k$ indices of the
+products along the cycle. An interaction $\Gamma$ of copies of the $V_k$
+that is complete on $\sy m$ is a \emph{ribbon graph}: its instances are
+vertices, each with the cyclic order of its literals, and its links are
+edges, each joining an occurrence of $\sy m^+$ to one of $\sy m^-$. Its
+\emph{faces} are the cycles of the permutation $\sigma^{-1}\alpha$ of the
+occurrences, where $\sigma$ moves each occurrence to the next one of its
+instance and $\alpha$ exchanges the two ends of each link; $F(\Gamma)$ is
+their number, and for connected $\Gamma$ the \emph{genus} $g(\Gamma)$ is
+given by $\lvert V_\Gamma \rvert - \lvert M_\Gamma \rvert + F(\Gamma) =
+2 - 2g(\Gamma)$.
+
+\begin{theorem}[Faces]\label{thm:faces}
+Let $X$ be a weighted plain programme under completeness whose lists are
+$V_k$'s, with weights in $\field$.
+\begin{enumerate}
+\item Every interaction $\Gamma$ over $X$ complete on $\sy m$ is solvable,
+  with the residual $\emptyconf$ and $\hid(\Gamma) = F(\Gamma)$.
+\item For a finite set $U$ of $N$ constants and $S := \mu(X)$,
+  \begin{leftdisplay}
+  \gr_U(S)^\hbar_{\sy m} = \sum_{[\Gamma]} \hbar^{b(\Gamma)} \,
+    N^{F(\Gamma)} \, \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
+    z^{n(\Gamma)} \, \emptyconf,
+  \end{leftdisplay}
+  over the classes of $\Int_{\sy m}(X)$; at $\hbar = 1/N$,
+  $\log \cp_{\sy m} e^{\D_{\sy m}/N} e^{N \gr_U(S)} = \sum_{[\Gamma]}
+  N^{2 - 2g(\Gamma)} \, (w(\Gamma) / \lvert\Aut\Gamma\rvert) \,
+  z^{n(\Gamma)} \, \emptyconf$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Each variable of $V_k$ is a \emph{corner}, between two consecutive
+literals: $\sy m^+(x_j, y_j)$ has the corner $x_j$ before it and $y_j$
+after it, and $\sy m^-(x_{j+1}, y_j)$ the corner $y_j$ before it and
+$x_{j+1}$ after it. A link between $\sy m^+(t, u)$ and $\sy m^-(t', u')$
+gives the equations $t \eqd t'$ and $u \eqd u'$: it identifies the corner
+after each end with the corner before the other. Writing $c(h)$ for the
+corner after the occurrence $h$, so that the corner before $h$ is
+$c(\sigma^{-1} h)$, the equations identify $c(h)$ with
+$c(\sigma^{-1}\alpha h)$ for every occurrence $h$, and the classes of
+variables are the cycles of $\sigma^{-1}\alpha$. There is no constant, so
+$\Gamma$ is solvable and each class remains one variable; completeness
+links every occurrence, so the residual is $\emptyconf$ and every
+parameter is hidden. (2) Multiplying each contraction of
+Theorem~\ref{thm:hidden-weights} by $\hbar$ to the power of the number of
+pairs contracted keeps (C1)--(C4), since these numbers add. Theorem~\ref{thm:contraction-correspondence} for this system
+and for $X$ with its weights divided by $\hbar$ gives each class the
+factor $\hbar^{\lvert M_\Gamma \rvert - \lvert V_\Gamma \rvert}
+N^{\hid(\Gamma)}$, as in Proposition~\ref{prop:loop-expansion}; then
+Theorem~\ref{thm:hidden-weights}(3), with labels forgotten
+(Corollary~\ref{cor:closure-forgets}), and~(1) give the formula. Each
+coefficient is a polynomial in $\hbar$, and at $\hbar = 1/N$,
+$\hbar^{b(\Gamma) - 1} N^{F(\Gamma)} = N^{\lvert V_\Gamma \rvert -
+\lvert M_\Gamma \rvert + F(\Gamma)}$.
+\end{proof}
+
+So the genus expansion of a matrix integral is a loop expansion in which
+each class also carries $N$ to the power of its hidden parameters. On a
+single clause, Proposition~\ref{prop:required-position}(1) computes the
+moments one link at a time.
+
+\begin{example}[Moments]\label{ex:matrix-moments}
+In $\Confs_N$, under completeness on $\sy m$, contract the first literal
+$\sy m^+(x_1, y_1)$ of $V_k$ with each $\sy m^-(x_{j+1}, y_j)$. For $j = 1$
+and for $j = k$ the result is $V_{k-1}$, with one hidden parameter, $y_1$
+or $x_1$; for $1 < j < k$ it is $V_{j-1} V_{k-j}$, with none; and for
+$k = 1$ it is $\emptyconf$, with two. With $V_0 := N \emptyconf$,
+Proposition~\ref{prop:required-position}(1) gives
+$\E^{(N)}_{\sy m}[V_k] = \sum_{a=0}^{k-1} \E^{(N)}_{\sy m}[V_a V_{k-1-a}]$.
+Contracting the same literal with one of the $b$ occurrences of
+$\sy m^-$ of another factor $V_b$ joins the two cycles into $V_{a+b-1}$,
+with no hidden parameter, so
+\begin{leftdisplay}
+\E^{(N)}_{\sy m}[V_a V_b] = \sum_{c=0}^{a-1} \E^{(N)}_{\sy m}[V_c
+  V_{a-1-c} V_b] + b \, \E^{(N)}_{\sy m}[V_{a+b-1}].
+\end{leftdisplay}
+By Theorems~\ref{thm:hidden-weights}(3) and~\ref{thm:goi-wick}, $\gr_U$
+turns these into the moments of $W := M M^\dagger$ for a matrix $M$ with
+independent standard complex Gaussian entries, with $\trace W^0 = N$ and
+$\int$ the integral against the law of $M$:
+\begin{leftdisplay}
+&\textstyle\int \trace W = N^2, \qquad \int \trace W^2 = 2N^3, \qquad
+  \int (\trace W)^2 = N^4 + N^2,\\
+&\textstyle\int \trace W^3 = 5N^4 + N^2, \qquad
+  \int \trace W \, \trace W^2 = 2N^5 + 4N^3,\\
+&\textstyle\int \trace W^4 = 14N^5 + 10N^3,
+\end{leftdisplay}
+each by the recursion from the previous ones; for instance
+$\int \trace W^4 = 2N \int \trace W^3 + 2 \int \trace W \, \trace W^2$.
+\end{example}
+
+Tensors behave in the same way, with one face for each cycle of two
+symbols.
+
+\begin{proposition}[Tensor models]\label{prop:tensor-faces}
+Let $D \ge 2$, let $\sy t_0, \dots, \sy t_D$ be distinct symbols,
+$A := \{\sy t_0, \dots, \sy t_D\}$, and let $a_{cd} = a_{dc}$ and
+$b_{cd} = b_{dc}$ be variables indexed by the pairs $\{c, d\}$ of
+$\{0, \dots, D\}$. Let
+\begin{leftdisplay}
+P := \bigl[\sy t_c^+\bigl((a_{cd})_{d \ne c}\bigr)\bigr]_{c = 0}^D,
+  \qquad
+Q := \bigl[\sy t_c^-\bigl((b_{cd})_{d \ne c}\bigr)\bigr]_{c = 0}^D,
+\end{leftdisplay}
+each argument the tuple of the $D$ variables in increasing order of $d$,
+and let $X$ be a weighted plain programme under completeness with the
+lists $P$ and $Q$. An interaction $\Gamma$ over $X$ complete on $A$ is a
+bipartite graph on copies of $P$ and of $Q$ in which every instance has
+exactly one link on each $\sy t_c$; it is solvable, with the residual
+$\emptyconf$, and
+\begin{leftdisplay}
+\hid(\Gamma) = \sum_{c < d} F_{cd}(\Gamma),
+\end{leftdisplay}
+where $F_{cd}(\Gamma)$ is the number of cycles of $\Gamma$ whose links
+alternate between $\sy t_c$ and $\sy t_d$. So over $N$ constants each class
+carries the factor $N^{\sum_{c<d} F_{cd}(\Gamma)}$
+(Theorem~\ref{thm:hidden-weights}).
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A link on $\sy t_c$ joins the occurrence of $\sy t_c^+$ of a copy of $P$ to
+that of $\sy t_c^-$ of a copy of $Q$, and completeness links every
+occurrence. Write $a_{cd,v}$ for the copy of $a_{cd}$ at the instance $v$.
+The link on $\sy t_c$ from $v$ to $v'$ gives the equations
+$a_{cd,v} \eqd b_{cd,v'}$ for $d \ne c$. The variable $a_{cd,v}$ occurs
+in the literals on $\sy t_c$ and on $\sy t_d$ of $v$, and likewise for
+$b$, so the equations join the variables of the pair $\{c, d\}$ along the
+links on $\sy t_c$ and $\sy t_d$, in which every instance has degree $2$:
+their classes are the cycles of these links, which alternate between the
+two symbols. There is no constant, so $\Gamma$ is solvable, each class
+remains one variable, and the residual is empty.
+\end{proof}
+
 For series of edges, the grading separates the two parts of
 Theorem~\ref{thm:goi-det}.
 
@@ -1771,6 +2129,13 @@ determinant and the execution formula of the geometry of interaction, and
 Seiller's associativity, trefoil property and adjunction are instances of
 staging; merging parallel edges forces the determinant, with no
 regularity assumed, and the loop grading separates the execution formula,
-at tree level, from the determinant, at one loop. What unification adds to
-these classical identities is solvability, and staging through it. The
-next section places these results among the sources.
+at tree level, from the determinant, at one loop. Requirement by whole
+symbols splits a field into a background and a fluctuation
+(Theorem~\ref{thm:background}). With variables and constants alone, over
+a finite universe, execution is the same integration with indices:
+substitution identifies indices, and each hidden parameter is a summed
+index, a face of a ribbon graph in matrix models
+(Theorem~\ref{thm:faces}). What unification adds to these classical
+identities is solvability, and staging through it, and function symbols,
+which no identification of indices expresses. The next section places
+these results among the sources.

@@ -520,3 +520,69 @@ label = "obs:contraction-not-normal"
 
 [ALG-220]
 label = "obs:contraction-separating"
+
+[ALG-140]
+label = "def:feynman-category"
+
+[ALG-141]
+label = "def:typed-graphs"
+
+[ALG-142]
+label = "lem:typed-graphs"
+
+[ALG-143]
+label = "thm:feynman"
+
+[ALG-144]
+label = "rem:master-equation"
+
+[ALG-145]
+label = "prop:coherence-not-locality"
+
+[ALG-146]
+label = "prop:disc"
+
+[ALG-147]
+label = "ex:zero-in-disc"
+
+[ALG-148]
+label = "def:numbers"
+
+[ALG-149]
+label = "thm:absolute"
+
+[ALG-150]
+label = "prop:merging-numbers"
+
+[ALG-151]
+label = "ex:grouping"
+
+[ALG-152]
+label = "prop:required-position"
+
+[ALG-153]
+label = "cor:at-one-complex"
+
+[ALG-154]
+label = "ex:collapse-stage"
+
+[ALG-155]
+label = "thm:hidden-weights"
+
+[ALG-156]
+label = "thm:background"
+
+[ALG-157]
+label = "cor:wilson-polchinski"
+
+[ALG-158]
+label = "cor:det-numbers"
+
+[ALG-159]
+label = "thm:faces"
+
+[ALG-160]
+label = "ex:matrix-moments"
+
+[ALG-161]
+label = "prop:tensor-faces"
