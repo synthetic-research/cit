@@ -11,7 +11,7 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 - `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
   complexities, the one-variable compiler, the rank problems).
-- `fragments/`: twenty-four scripts for Section 7 (condition (H) and its
+- `fragments/`: twenty-five scripts for Section 7 (condition (H) and its
   fragments).
 - `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
   the composition bound, the scanner, and the test of closing of the
@@ -44,7 +44,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 39 scripts end with status 0.
+agreed. All 41 scripts end with status 0.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -63,7 +63,7 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the thirteen scripts in `deciding/`, these are the outputs recorded
   when the scripts were first run. The runs for the paper reproduce every
   one of them byte for byte.
-- For the twenty-four scripts in `fragments/`, the outputs are those of the runs
+- For the twenty-five scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
 - For the two scripts in `composition/`, `check-output.txt` is the output
@@ -415,6 +415,43 @@ programmes.
   `frag:thm-one-check-decided`, `frag:cor-one-check-pairs`,
   `frag:cor-functional`, `frag:ex-dead-lane`, `frag:prop-relay-sums` and
   `frag:ex-relay-sums`. 127.7 s. `f222dd2d9ce506e9`. Its output is that of
+  its first run in this form, reproduced byte for byte.
+- `check_H_one_check_pairs.py`. Single flows with one check that drops no
+  slot: the set W of the pairs of slots of Lambda that the moves of the
+  letters and their reverses join to (e, c), the orbit of (e, c) under
+  G_Lambda, whether W is the graph of a partial injection, whether the flow
+  is functional (tau built slot by slot), the least partition of Lambda
+  that G_Lambda keeps with c and e in one block, and (H) and L from the
+  token graph G(P) of `frag:thm-doubling`. Flows given by a live set alone
+  are placed on the lanes of a depth by the construction of
+  `frag:lem-prescribed-live-set`, and the flow built has the live set,
+  o'_Lambda and pi-hat_Lambda of the lemma. On all 288 flows of depth 2 and
+  on the 1,440 flows of depth 3 with (c, e, o, new) = (0, 1, 2, 3) or (0, 4,
+  1, 2): when W is the graph of a partial injection, (H) holds (144 and 462
+  flows); with (o'_Lambda, o) in W, the flow is functional and W is the
+  graph of tau (112 and 166); otherwise L <= |Lambda|/2, and the path of the
+  partial injection from o has its slots in different lanes (32 and 296);
+  under (H), L <= b - 1 for the least partition through the check, whose
+  block of o holds o'_Lambda and every slot that ready pairs reach from o;
+  and for functional flows the orbits of tau are blocks of n_tau slots
+  through the check. The flow of `frag:ex-pairs-not-injective`: Lambda,
+  o'_Lambda = 3, the 24 ready pairs, (2, 3) and (2, 7) through the words f
+  and S f S f, |W| = 96, not functional, the halves as blocks exchanged by
+  the swap, and L = 3 from G(P) (526 token sets) and from the 126,958
+  vectors T_w(0). The flows of `frag:ex-levels-grow`, for k = 3, 5, ..., 41
+  and p = 2, ..., 40: the ready pairs and W are the sets B of the proof,
+  graphs of partial injections in which no pair ends at o, with paths of k
+  and p slots from o; the flows are not functional; and the words of the
+  example end with the levels (k + 3)/2 and p at o and never go above them.
+  Exact L from G(P): 3 and 4 for k = 3 and 5, each at two depths, and 2, 3
+  and 4 for p = 2, 3 and 4. The flow of `frag:ex-outside-cases`, at depth 5:
+  sigma pi-hat_Lambda^5 with cycles of lengths 3, 4 and 13, no partition
+  other than {Lambda} through any pair of slots, the 24 ready pairs, (3, 1)
+  and (3, 5) through their words, |W| = 380, not functional, and L = 3
+  (4,024 token sets). Supports `frag:prop-check-blocks`,
+  `frag:prop-ready-injective`, `frag:ex-pairs-not-injective`,
+  `frag:lem-prescribed-live-set`, `frag:ex-levels-grow` and
+  `frag:ex-outside-cases`. 7.5 s. `645a257e5694a00b`. Its output is that of
   its first run in this form, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)

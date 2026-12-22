@@ -2335,7 +2335,9 @@ depths $2$ and $3$, and the levels of Corollary~\ref{frag:cor-twisted} at
 depths $2$ to $4$, which it finds from $G(P)$. Whether $m + 1$ is the
 largest level of the single flows that fail (C), at depth $4$ and beyond,
 is settled below for the flows that we call functional
-(Corollary~\ref{frag:cor-functional}), and open for the others
+(Corollary~\ref{frag:cor-functional}) and for two classes of the
+others (Propositions~\ref{frag:prop-check-blocks}
+and~\ref{frag:prop-ready-injective}), and open for the rest
 (Section~\ref{rel:open}).
 
 Without (C) there are no positions, but the tokens of a single flow with
@@ -2505,6 +2507,175 @@ that fail (C) because $\hat\pi_\Lambda$ commutes with $\sigma$ on its six
 live slots.
 \end{example}
 % status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
+
+Theorem~\ref{frag:thm-one-check-decided}(3) bounds $L$ by
+$\lvert\Lambda\rvert - 1$ under (H), and
+Corollary~\ref{frag:cor-functional} by $n_\tau - 1$ when $f$ is
+functional. Two further cases come from the pairs of slots that lead to the
+check. Let $f$ be as in Lemma~\ref{frag:lem-live-set}, with $c, e \in
+\Lambda$. A letter \emph{moves} a pair $(x, y)$ of different slots of
+$\Lambda$: $S$ to $(\bar x, \bar y)$, and $f$ to $(\hat\pi_\Lambda(x),
+\hat\pi_\Lambda(y))$ when $x \ne e$ and $y \ne e$; so a move of $f$ can be
+reversed at the pairs that do not hold $o'_\Lambda = \hat\pi_\Lambda(e)$.
+Let $W$ be the set of the pairs reached from $(e, c)$ by these moves and
+their reverses. A word that spares two slots of $\Lambda$ moves them by
+these moves, so the ready pairs of slots of $\Lambda$ lie in $W$. We say
+that $W$ is the graph of a \emph{partial injection} $\delta$ when no two of
+its pairs share their first slot, and no two their second slot; then
+$\delta(x) := y$ for each pair $(x, y)$ of $W$.
+
+\begin{proposition}[Block systems through the check]\label{frag:prop-check-blocks}
+Let $f$ be as in Lemma~\ref{frag:lem-live-set}, with $c, e \in \Lambda$,
+such that $f + S$ satisfies \textup{(H)} on $\{\sy b\}$. Let the elements
+of $G_\Lambda$ permute the blocks of a partition of $\Lambda$, and let $c$
+and $e$ lie in one block, of $b$ slots. Then $L \le b - 1$; so $L \le
+\lvert\Lambda\rvert/2 - 1$ when the partition is not $\{\Lambda\}$. If
+moreover $\sigma$ maps the block of $o$ onto another block, then, right
+after the letter that made the first token of a walk of $G(f + S)$, its
+tokens lie in different lanes.
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
+
+The proof is in Appendix~\ref{frag:app-doubling}: the tokens of a walk,
+right after the letter that made the first, are carried two by two to $e$
+and $c$, so they all lie in the block of $o$, which also holds $o'_\Lambda
+= \hat\pi_\Lambda(e)$, where no token is then. For a functional $f$, the
+orbits of the group that $\tau$ generates are such blocks, with $b =
+n_\tau$: an element $g$ of $G_\Lambda$ commutes with $\tau$, so it maps the
+orbit of a slot $x$ onto the orbit of $g(x)$; the orbit of $e$ holds $c =
+\tau(e)$; and each orbit has $n_\tau$ slots, as a power of $\tau$ that fixes
+a slot is the identity. So the proposition gives the bound of
+Corollary~\ref{frag:cor-functional}(1) again.
+
+\begin{proposition}[Ready pairs that form a partial injection]\label{frag:prop-ready-injective}
+Let $f$ be as in Lemma~\ref{frag:lem-live-set}, with $c, e \in \Lambda$,
+and let $W$ be the graph of a partial injection $\delta$.
+\begin{enumerate}
+\item $f + S$ satisfies \textup{(H)} on $\{\sy b\}$.
+\item If $(o'_\Lambda, o) \in W$, then $f$ is functional, and $\delta =
+  \tau$.
+\item If $f$ is not functional, then, right after the letter that made the
+  first token of a walk of $G(f + S)$, its tokens lie in different lanes;
+  so $L \le \lvert\Lambda\rvert/2$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
+
+The proof (Appendix~\ref{frag:app-doubling}) counts the pairs of $W$ that
+end at each slot: for $y \ne e$, the moves of $f$ match those that end at
+$y$, other than $(e, y)$, with those that end at $\hat\pi_\Lambda(y)$,
+other than $(o'_\Lambda, \hat\pi_\Lambda(y))$. In (2) the two exceptions
+cancel, so every slot is $\delta$ of exactly one slot, and $\delta$
+commutes with $\hat\pi_\Lambda$ and $\sigma$. In (3), the tokens of a walk,
+right after the letter that made the first, lie at the slots $\delta^j(o)$,
+and two of them in one lane would make the pair $(o'_\Lambda, o)$ ready.
+Under (H), the ready pairs need not form a partial injection.
+
+\begin{example}[Ready pairs that do not form a partial injection]\label{frag:ex-pairs-not-injective}
+At depth $4$, let $f$ check $y$ at slot $0$ against slot $1$, double $y'$
+into slot $2$, have a new variable at slot $3$, and move the other slots by
+the completion
+\[
+  \hat\pi = (0\ 2\ 1\ 3)\,(4\ 7\ 6\ 5)\,(8\ 13)\,(9\ 14)\,(11\ 15),
+\]
+which fixes $10$ and $12$. It keeps each of the halves $\{0, \dots, 7\}$
+and $\{8, \dots, 15\}$, which $\sigma$ exchanges. Then $\Lambda$ holds all
+sixteen slots, $o'_\Lambda = 3$, and the ready pairs are the $24$ pairs
+$(x, y)$ and $(x + 8, y + 8)$ for
+\[
+  \begin{aligned}
+  (x, y) \in \{&(0, 4), (1, 0), (2, 3), (2, 7), (3, 1), (3, 5),\\
+  &(4, 3), (4, 7), (5, 4), (6, 5), (7, 0), (7, 6)\}.
+  \end{aligned}
+\]
+None of them ends at $o = 2$, so $f + S$ satisfies (H), by
+Corollary~\ref{frag:cor-one-check-pairs}. The ready pairs $(2, 3)$ and $(2,
+7)$, through the words $f$ and $S f S f$, share their first slot, so $W$ is
+not the graph of a partial injection; and $f$ is not functional. The two
+halves are blocks as in Proposition~\ref{frag:prop-check-blocks}, with $b =
+8$, and $\sigma$ exchanges them. A computation of $G(f + S)$ gives $L = 3$
+(Appendix~\ref{app:checks}).
+\end{example}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
+
+By Lemma~\ref{frag:lem-live-set}(3) and
+Theorem~\ref{frag:thm-doubling}, (H) and $L$ for $f + S$ depend only on
+$\Lambda$ with its lanes, on $\hat\pi_\Lambda$, and on $c$ and $e$.
+Every such choice comes from a flow, at every depth that has room for
+$\Lambda$.
+
+\begin{lemma}[Prescribed live sets]\label{frag:lem-prescribed-live-set}
+Let $r \ge 2$, let $\Lambda$ be a set of slots of depth $r$ that is a union
+of lanes, let $c$ and $e$ be two different slots of $\Lambda$, and let
+$\hat\pi_\Lambda$ be a permutation of $\Lambda$ such that every slot of
+$\Lambda$ is reached from $\hat\pi_\Lambda(c)$ by steps that apply
+$\sigma$, or $\hat\pi_\Lambda$ at a slot other than $e$. Then some
+check-and-double flow $f$ of depth $r$ with one check $(c, e,
+\hat\pi_\Lambda(c))$ that drops no slot has the live set $\Lambda$ and the
+reduced completion $\hat\pi_\Lambda$, with $o'_\Lambda =
+\hat\pi_\Lambda(e)$.
+\end{lemma}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
+
+\begin{example}[Levels that grow]\label{frag:ex-levels-grow}
+\begin{enumerate}
+\item Let $k \ge 3$ be odd, and $2^r \ge 3k + 1$. Choose $(3k + 1)/2$ lanes
+  of depth $r$, and name their slots $u_0, \dots, u_{2k}$ and $v_1, v_3,
+  \dots, v_{2k-1}$ so that the lanes are $\{u_j, u_{j+k+1}\}$ for even $j
+  \le k - 1$ and $\{u_j, v_j\}$ for odd $j$. Let $\hat\pi_\Lambda$ send
+  $u_j$ to $u_{j+1}$ for $j < 2k$ and $u_{2k}$ to $u_0$, and fix each
+  $v_j$; and let $f$ be given by Lemma~\ref{frag:lem-prescribed-live-set}
+  with $c := u_0$ and $e := u_{2k}$, so that $o = u_1$ and $o'_\Lambda =
+  u_0$. Then $W$ is the graph of a partial injection, $f$ is not
+  functional, and $L = (k + 3)/2$, reached at $o$ by the word $f^{2k} S f
+  (f^{k-2} S f)^{(k-1)/2}$.
+\item Let $p \ge 2$, and $2^r \ge 4p + 2$. Choose $2p + 1$ lanes of depth
+  $r$, and name their slots $u_0, \dots, u_{3p+1}$ and $v_0, \dots,
+  v_{p-1}$ so that the lanes are $\{u_0, u_2\}$, $\{u_1, v_0\}$, $\{u_3,
+  u_4\}$, and $\{u_{3t+2}, u_{3t+4}\}$ and $\{u_{3t+3}, v_t\}$ for $1 \le t
+  \le p - 1$. Let $\hat\pi_\Lambda$ send $u_x$ to $u_{x+1}$ for $x \le 3p$
+  and $u_{3p+1}$ to $u_0$, and fix each $v_t$; and let $f$ be given by
+  Lemma~\ref{frag:lem-prescribed-live-set} with $c := u_0$ and $e := u_3$,
+  so that $o = u_1$ and $o'_\Lambda = u_4$. Then $W$ is the graph of a
+  partial injection, $f$ is not functional, and $L \le p$. A computation
+  finds $L = p$ for $2 \le p \le 40$ (Appendix~\ref{app:checks}), reached
+  at $o$ by the word $f^3 (X f^4)^{p-2} X f^{3p-1}$, where $X := (S
+  f)^{p-2} S$.
+\end{enumerate}
+So the levels of the flows that are not functional are not bounded by a
+constant, even when $W$ is the graph of a partial injection: in (1), $L =
+(\lvert\Lambda\rvert + 8)/6$.
+\end{example}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
+
+\begin{example}[Outside both cases]\label{frag:ex-outside-cases}
+Let $2^r \ge 20$. Choose ten lanes of depth $r$, and name their slots
+$u_0, \dots, u_{19}$ so that the lanes are $\{u_x, u_{x+8}\}$ for $x \le
+7$, $\{u_{16}, u_{17}\}$ and $\{u_{18}, u_{19}\}$. Let $\hat\pi_\Lambda$
+move the indices by the permutation
+\[
+  (0\ 2\ 17\ 16\ 19\ 1\ 3)\,(4\ 7\ 6\ 5)\,(8\ 13)\,(9\ 14)\,(10\ 18)\,(11\ 15),
+\]
+which fixes $12$, and let $f$ be given by
+Lemma~\ref{frag:lem-prescribed-live-set} with $c := u_0$ and $e := u_1$, so
+that $o = u_2$ and $o'_\Lambda = u_3$. Then $\sigma\hat\pi_\Lambda^5$ has
+cycles of $3$, $4$ and $13$ slots, and $G_\Lambda$ keeps no partition of
+$\Lambda$ other than $\{\Lambda\}$ and the partition into single slots;
+the pairs $(u_3, u_1)$ and $(u_3, u_5)$ are ready, so $W$ is not the graph
+of a partial injection; $f$ is not functional; and $f + S$ satisfies (H),
+as none of the $24$ ready pairs ends at $o$. A computation of $G(f + S)$
+gives $L = 3$ (Appendix~\ref{app:checks}).
+\end{example}
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
+
+So, for the flows that are not functional, $L \le \lvert\Lambda\rvert/2$
+under (H) when $W$ is the graph of a partial injection, and $L \le
+\lvert\Lambda\rvert/2 - 1$ when $G_\Lambda$ permutes the blocks of a
+partition other than $\{\Lambda\}$ with $c$ and $e$ in one block, while the
+levels grow with $\lvert\Lambda\rvert$. The flow of
+Example~\ref{frag:ex-outside-cases} lies outside both cases, and whether $L
+\le \lvert\Lambda\rvert/2$ holds for all these flows is open
+(Section~\ref{rel:open}).
 
 For sums of such flows, relays lead from flow to flow. Let $P = f_1 +
 \dots + f_q + S$ be a doubling machine of depth $r$ whose flows $f_i$ are

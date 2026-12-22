@@ -3617,6 +3617,339 @@ identity nor $\sigma$, so $m_\tau = 3$.
 Corollary~\ref{frag:cor-functional}(3) gives $L = 1 + \min(3, 4) = 4$.
 \end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{frag:prop-check-blocks}]
+By Lemma~\ref{frag:lem-live-set}(2), $G_\Lambda$ sends $e$ to every slot of
+$\Lambda$, and an element of $G_\Lambda$ maps the block of $e$ onto the
+block of its image; so all the blocks have $b$ slots, and $b \le
+\lvert\Lambda\rvert/2$ when there are two blocks or more. Let $P := f + S$.
+By (H) and Theorem~\ref{frag:thm-one-check-decided}(1), $f$ has no relay;
+so, in the notation of the proof of that theorem, a walk of $G(P)$ with $J
+\ge 1$ jumps has its tokens $\kappa_0, \dots, \kappa_J$ at different slots
+$z_0, \dots, z_J$ of $\Lambda \setminus \{o'_\Lambda\}$ right after the
+letter $\nu_0$, with $z_0 = o$. For $j < J$, the letters after $\nu_0$ and
+before $\alpha_{j+1}$ spare $z_j$ and $z_{j+1}$ and carry them to $e$ and
+$c$, as $\kappa_j$ and $\kappa_{j+1}$ are not cleared before
+$\alpha_{j+1}$, where $\kappa_j$ is at $e$ and $\kappa_{j+1}$ at $c$. These
+letters act on the two slots as an element $g$ of $G_\Lambda$: a letter $f$
+as $\hat\pi_\Lambda$, as neither slot is then at $e$, and a letter $S$ as
+$\sigma$. As $g(z_j) = e$ and $g(z_{j+1}) = c$ lie in one block, and $g$
+permutes the blocks, $z_j$ and $z_{j+1}$ lie in one block. So $z_0, \dots,
+z_J$ all lie in the block $B$ of $o$. The element $\hat\pi_\Lambda$ maps
+the block of $c$ and $e$ onto the block that holds $\hat\pi_\Lambda(c) = o$,
+so $B$ also holds $\hat\pi_\Lambda(e) = o'_\Lambda$, which differs from $o$
+and holds none of the tokens, by Lemma~\ref{frag:lem-live-set}(3). So $J +
+1 \le b - 1$, and $L \le b - 1$ by
+Theorem~\ref{frag:thm-doubling}(2), as $b \ge 2$. If $\sigma(B)$ is
+another block, it meets $B$ nowhere, so each lane $\{s, \bar s\}$ has at
+most one slot in $B$, and $z_0, \dots, z_J$ lie in different lanes.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-ready-injective}]
+For a slot $y$ of $\Lambda$, let $\mu(y)$ be the number of the pairs of $W$
+that end at $y$. First, for $y \ne e$,
+\[
+  \mu(\hat\pi_\Lambda(y)) = \mu(y) - [(e, y) \in W] + [(o'_\Lambda,
+  \hat\pi_\Lambda(y)) \in W],
+\]
+where $[\,\cdot\,]$ is $1$ when the pair lies in $W$ and $0$ otherwise.
+Indeed, the move of $f$ sends a pair $(x, y)$ of $W$ with $x \ne e$ to the
+pair $(\hat\pi_\Lambda(x), \hat\pi_\Lambda(y))$ of $W$, whose first slot
+is not $\hat\pi_\Lambda(e) = o'_\Lambda$; and each pair $(x',
+\hat\pi_\Lambda(y))$ of $W$ with $x' \ne o'_\Lambda$ comes in this way
+from the pair $(x, y)$ with $x := \hat\pi_\Lambda^{-1}(x') \ne e$, which
+lies in $W$, as the move is reversed there. Also $\mu(\bar y) = \mu(y)$, as
+the moves of $S$ map $W$ onto itself.
+
+(1) Let a pair $(s, o)$ with $s \in \Lambda \setminus \{o, o'_\Lambda\}$ be
+ready, and $x := \hat\pi_\Lambda^{-1}(s)$. Then $x \ne e$, as $s \ne
+o'_\Lambda$, and $x \ne c$, as $s \ne o = \hat\pi_\Lambda(c)$; so the move
+of $f$ sends $(x, c)$ to $(s, o)$, which lies in $W$, and $(x, c)$ lies in
+$W$, as the move is reversed there. So $(x, c)$ and $(e, c)$ are two pairs of $W$ that end at $c$, which
+the assumption excludes. So no such pair is ready, and
+Corollary~\ref{frag:cor-one-check-pairs} gives (H).
+
+(2) Now $\delta(e) = c$ and $\delta(o'_\Lambda) = o$. For $y \ne e$, $(e,
+y) \in W$ exactly when $y = c$, and $(o'_\Lambda, \hat\pi_\Lambda(y)) \in
+W$ exactly when $\hat\pi_\Lambda(y) = o$, that is, when $y = c$; so
+$\mu(\hat\pi_\Lambda(y)) = \mu(y)$. Along the cycle of $\hat\pi_\Lambda$
+through $e$, the slots after $e$ and before its return differ from $e$, so
+$\mu(\hat\pi_\Lambda(e)) = \mu(e)$ too. So $\mu$ takes one value at $y$,
+$\hat\pi_\Lambda(y)$ and $\bar y$ for every $y$; as $G_\Lambda$ sends $e$
+to every slot of $\Lambda$, by Lemma~\ref{frag:lem-live-set}(2), $\mu$ is
+constant, equal to $\mu(c) = 1$. So every slot of $\Lambda$ is $\delta$ of
+exactly one slot: $\delta$ is a permutation of $\Lambda$. For $x \ne e$
+with $\delta(x) \ne e$, the move of $f$ sends $(x, \delta(x))$ to
+$(\hat\pi_\Lambda(x), \hat\pi_\Lambda(\delta(x)))$, so
+$\delta(\hat\pi_\Lambda(x)) = \hat\pi_\Lambda(\delta(x))$; and at $x = e$,
+$\delta(\hat\pi_\Lambda(e)) = \delta(o'_\Lambda) = o = \hat\pi_\Lambda(c)
+= \hat\pi_\Lambda(\delta(e))$. So the permutations
+$\delta\hat\pi_\Lambda$ and $\hat\pi_\Lambda\delta$ agree at every slot
+but $\delta^{-1}(e)$, and so at that one too. As the moves of $S$ keep
+$W$, $\delta(\bar x) = \overline{\delta(x)}$. So $\delta$ commutes with
+$\hat\pi_\Lambda$ and $\sigma$ and sends $e$ to $c$: $f$ is functional,
+and $\delta = \tau$.
+
+(3) By (1), $f + S$ satisfies (H), so $f$ has no relay
+(Theorem~\ref{frag:thm-one-check-decided}(1)). As in the proof of
+Proposition~\ref{frag:prop-check-blocks}, a walk with $J \ge 1$ jumps has
+its tokens at different slots $z_0 = o, z_1, \dots, z_J$ right after the
+letter that made the first, and each pair $(z_j, z_{j+1})$ is ready. The
+ready pairs of slots of $\Lambda$ lie in $W$, so they form the graph of
+the restriction $\delta_0$ of $\delta$ to their first slots, and $z_j =
+\delta_0^j(o)$. With $(x, y)$, the pair $(\bar x, \bar y)$ is ready,
+through $S$ followed by a word for $(x, y)$; so $\delta_0(\bar x) =
+\overline{\delta_0(x)}$ whenever $\delta_0(x)$ is defined, and
+$\delta_0^i(\bar x) = \overline{\delta_0^i(x)}$ whenever $\delta_0^i(x)$
+is. Suppose that $z_i = \bar z_j$ for some $i$ and $j$; then $i \ne j$, as
+$\sigma$ fixes no slot. If $i > j$, then $\delta_0^j(\delta_0^{i-j}(o)) =
+\delta_0^j(\bar o)$, so $\delta_0^{i-j}(o) = \bar o$, as $\delta_0^j$ is one
+to one, and $\delta_0^{i-j}(\bar o) = o$. If $i < j$, then $\delta_0^i(o)
+= \delta_0^i(\delta_0^{j-i}(\bar o))$, so $\delta_0^{j-i}(\bar o) = o$.
+Either way $\delta_0^h(\bar o) = o$ for some $h \ge 1$, and the pair
+$(\delta_0^{h-1}(\bar o), o)$ is ready. Its first slot is not $o$, so it
+is $o'_\Lambda$, by Corollary~\ref{frag:cor-one-check-pairs} and (H); then
+$(o'_\Lambda, o) \in W$, and $f$ is functional by (2), against the
+assumption. So $z_0, \dots, z_J$ lie in $J + 1$ different lanes of
+$\Lambda$, $J + 1 \le \lvert\Lambda\rvert/2$, and $L \le
+\lvert\Lambda\rvert/2$ by Theorem~\ref{frag:thm-doubling}(2).
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-pairs-not-injective}]
+The moves $2 \mapsto 1$, $3 \mapsto 0$, $4 \mapsto 7$, $5 \mapsto 4$, $6
+\mapsto 5$, $7 \mapsto 6$, $8 \mapsto 13$, $9 \mapsto 14$, $10 \mapsto
+10$, $11 \mapsto 15$, $12 \mapsto 12$, $13 \mapsto 8$, $14 \mapsto 9$ and
+$15 \mapsto 11$ are one to one onto the slots other than $o = 2$ and $o' =
+3$, and $\hat\pi(0) = 2$, $\hat\pi(1) = 3$. From $o = 2$, the steps that
+define $\Lambda$ reach $10 = \bar 2$, $1 = \hat\pi(2)$, $9 = \bar 1$, $14 =
+\hat\pi(9)$, $6 = \overline{14}$, then $5$, $4$ and $7$ along $\hat\pi$,
+their partners $13$, $12$ and $15$, then $8 = \hat\pi(13)$, $11 =
+\hat\pi(15)$, $0 = \bar 8$ and $3 = \overline{11}$. So $\Lambda$ holds all
+the slots, $\hat\pi_\Lambda = \hat\pi$, and $o'_\Lambda = o' = 3$.
+
+Let $R$ be the set of the $24$ pairs of the example, and call $(x, y)$ and
+$(x + 8, y + 8)$ the copies of $(x, y)$ in the two halves. The ready pairs
+are the pairs from which the moves reach $(1, 0)$; so they form the least
+set that holds $(1, 0)$ and holds each pair that a move sends into it. The
+set $R$ holds $(1, 0)$, and the moves of $S$ exchange the copies. A pair
+that holds $3$ is reached by no move of $f$, and the others each by one:
+in the second half, where $\hat\pi$ is an involution, the moves of $f$
+exchange the copies of $(1, 0)$ and $(6, 5)$, of $(7, 6)$ and $(3, 1)$, of
+$(4, 7)$ and $(4, 3)$, of $(5, 4)$ and $(0, 4)$, of $(3, 5)$ and $(7, 0)$,
+and of $(2, 3)$ and $(2, 7)$; in the first half, they send $(2, 3)$ to
+$(1, 0)$, $(3, 5)$ to $(0, 4)$, $(0, 4)$ to $(2, 7)$, $(4, 3)$ to $(7,
+0)$, and each of $(5, 4)$, $(4, 7)$, $(7, 6)$ and $(6, 5)$ to the next,
+cyclically. So the ready pairs lie in $R$. Conversely, going back from
+$(1, 0)$, a move of $f$ gives $(2, 3)$; $S$ gives the copies of $(1, 0)$
+and $(2, 3)$ in the second half, and $f$ there those of $(6, 5)$ and $(2,
+7)$; $S$ gives these in the first half, and $f$ there $(7, 6)$, $(4, 7)$,
+$(5, 4)$, then $(0, 4)$ and $(3, 5)$; $S$ gives the copies of these five in
+the second half, and $f$ there those of $(3, 1)$, $(4, 3)$ and $(7, 0)$;
+and $S$ gives these in the first half. So $R$ is the set of the ready
+pairs. None of them ends at $2$, so (H) holds by
+Corollary~\ref{frag:cor-one-check-pairs}. The word $f$ carries $(2, 3)$ to
+$(1, 0)$, and $S f S f$ carries $(2, 7)$ to $(10, 15)$, $(10, 11)$, $(2,
+3)$ and $(1, 0)$, with neither slot at $1$ at a letter $f$.
+
+A permutation $\tau$ that commutes with $\hat\pi$ and sends $1$ to $0$
+sends $\hat\pi^i(1)$ to $\hat\pi^i(0)$, so $\tau(3) = 2$, $\tau(0) = 1$
+and $\tau(2) = 3$. If it also commuted with $\sigma$, then $\tau(10) =
+\overline{\tau(2)} = 11$, and $\tau(\hat\pi(10)) = \tau(10) = 11$ while
+$\hat\pi(\tau(10)) = \hat\pi(11) = 15$. So $f$ is not functional. As
+$\hat\pi$ keeps each half and $\sigma$ exchanges them, the elements of
+$G_\Lambda$ permute the two halves, and $c = 0$ and $e = 1$ lie in the
+first. The level $L = 3$ is computed (Appendix~\ref{app:checks}).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{frag:lem-prescribed-live-set}]
+If $\Lambda$ holds all the slots, put the new variable at
+$\hat\pi_\Lambda(e)$ and move each slot $s \notin \{c, e\}$ to
+$\hat\pi_\Lambda(s)$; these moves are one to one onto the slots other than
+$\hat\pi_\Lambda(c)$ and $\hat\pi_\Lambda(e)$, and $\hat\pi =
+\hat\pi_\Lambda$. Otherwise $\Lambda$ misses a lane; let $d$ be a slot
+outside $\Lambda$, put the new variable at $d$, move $d$ to
+$\hat\pi_\Lambda(e)$, each slot $s \in \Lambda \setminus \{c, e\}$ to
+$\hat\pi_\Lambda(s)$, and each other slot outside $\Lambda$ to itself;
+these moves are one to one onto the slots other than $\hat\pi_\Lambda(c)$
+and $d$. In both cases the double and the new variable are at different
+slots, and $\hat\pi$ agrees with $\hat\pi_\Lambda$ on $\Lambda \setminus
+\{e\}$. As $\Lambda$ is a union of lanes, the least set of slots that holds
+$o = \hat\pi_\Lambda(c)$ and contains $\bar x$ with each of its slots $x$
+and $\hat\pi(x)$ with each of its slots $x \ne e$ lies in $\Lambda$, and it
+is $\Lambda$ by the assumption. So $\Lambda$ is the live set of $f$;
+$\hat\pi$ maps $\Lambda \setminus \{e\}$ onto $\Lambda \setminus
+\{\hat\pi_\Lambda(e)\}$, so $o'_\Lambda = \hat\pi_\Lambda(e)$, and the
+reduced completion of $f$ is $\hat\pi_\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-levels-grow}]
+In both parts, Lemma~\ref{frag:lem-prescribed-live-set} applies, as the
+steps below reach every slot from $o$; then $f + S$ satisfies (H) by
+Proposition~\ref{frag:prop-ready-injective}(1), once $W$ is shown to be the
+graph of a partial injection, and $L$ is $1$ plus the largest number of
+jumps of a walk of $G(f + S)$, by Theorem~\ref{frag:thm-doubling}(2). We
+use the notation of the proof of
+Theorem~\ref{frag:thm-one-check-decided} for a walk with $J \ge 1$ jumps.
+
+(1) From $o = u_1$, $\hat\pi_\Lambda$ reaches $u_2, \dots, u_{2k} = e$,
+and $\sigma$ gives $u_0 = \bar u_{k+1}$ and $v_j = \bar u_j$ for odd $j$.
+Let $B$ be the union of the sets
+\begin{align*}
+  E &:= \{(u_j, u_{j+2}) : j \text{ even}, j \le 2k - 2\} \cup \{(u_{2k},
+  u_0)\},\\
+  O &:= \{(u_j, u_{j+2}) : j \text{ odd}, j \le 2k - 3\},\\
+  F &:= \{(v_j, v_{j+2}) : j \text{ odd}, j \le 2k - 3\}.
+\end{align*}
+It holds $(e, c) = (u_{2k}, u_0)$. Number the slots $u_{2a}$ by $a$ in
+$\mathbb{Z}/(k + 1)$: then $\sigma$ adds $(k + 1)/2$, and $E$ is the set of
+the pairs $(a, a + 1)$, so the moves of $S$ keep $E$; they exchange $O$
+and $F$, index by index. The moves of $f$, at the pairs that do not hold
+$u_{2k}$, add $1$ to the indices of the slots $u_j$ and fix the slots
+$v_j$: they send the pairs of $E$ into $O$, those of $O$ into $E$, and fix
+those of $F$; their reverses, at the pairs that do not hold $o'_\Lambda =
+u_0$, send $E$ into $O$, $O$ into $E$, and fix $F$. So $W \subseteq B$. The
+sets $E$, $O$ and $F$ are the graphs of one-to-one maps of the even slots
+$u_j$, of the odd slots $u_j$ and of the slots $v_j$ into themselves, so
+$B$ is the graph of a partial injection $\beta$, and so is $W$. No pair of
+$B$ ends at $o = u_1$.
+
+A permutation $\tau$ that commutes with $\hat\pi_\Lambda$ maps its only
+cycle of $2k + 1$ slots onto itself, where it agrees with a power of
+$\hat\pi_\Lambda$; as $\tau(u_{2k}) = u_0$, it is $\hat\pi_\Lambda$ there.
+Then $\tau(\bar u_0) = \tau(u_{k+1}) = u_{k+2}$, while
+$\overline{\tau(u_0)} = \bar u_1 = v_1$; so $f$ is not functional.
+
+Upper bound. Right after $\nu_0$, and after each later letter before
+$\alpha_1$, the slots of the tokens $\kappa_0, \dots, \kappa_J$ form a
+chain $(y_0, \dots, y_J)$ with $y_{i+1} = \beta(y_i)$, as each pair
+$(y_i, y_{i+1})$ is ready and lies in $W \subseteq B$; so the chain lies in
+one of the three sets of slots. It starts in the odd slots $u_j$, at $y_0
+= o$, and ends, right before $\alpha_1$, in the even ones, with $y_0 =
+u_{2k}$. A letter $S$ keeps the even slots and exchanges the odd slots
+$u_j$ with the slots $v_j$. A letter $f$ read before $\alpha_1$ finds no
+token of the chain at $e$, as it would clear it, and $\kappa_0$ makes its
+first jump at $\alpha_1$; so it sends the odd slots $u_j$ to the even ones
+and back, and fixes the slots $v_j$. Consider the last letter before
+$\alpha_1$ that finds the chain in the odd slots $u_j$. It is a letter $f$:
+after a letter $S$ the chain would lie in the slots $v_j$, which only a
+letter $S$ leaves, back to the odd slots $u_j$. After it the chain lies in
+the even slots, and the letters up to $\alpha_1$ are letters $S$, as a
+letter $f$ would send the chain back to the odd slots. Before that letter
+$f$, the chain is $(u_{2a +
+1}, u_{2a + 3}, \dots, u_{2a + 2J + 1})$ for some $a \ge 0$, with $2a + 2J
++ 1 \le 2k - 1$, and after it $(u_{2a+2}, \dots)$. An even number of
+letters $S$ then needs $u_{2a+2} = u_{2k}$, so $J = 0$; an odd number needs
+$\bar u_{2a+2} = u_{2k}$, so $u_{2a+2} = u_{k-1}$ and $2a + 1 = k - 2$.
+So $k - 2 + 2J \le 2k - 1$, $J \le (k + 1)/2$, and $L \le (k + 3)/2$.
+
+Lower bound. Let $J := (k + 1)/2$. Each of the first $k + 2$ letters of
+the word makes a token at $o$, as $c = u_0 = o'_\Lambda$ holds none after a
+letter $f$; right after the $(k + 2)$-th, the token $\kappa_j$ made by the
+$(k + 2 - 2j)$-th lies at $u_{2j+1}$, for $0 \le j \le J$, as $k + 2 <
+2k$. We show, for $t = 0, \dots, J - 1$: if, right after a letter $f$, the
+tokens $\kappa_t, \dots, \kappa_J$ lie at $u_1, u_3, \dots, u_{2l - 1}$,
+where $l := J - t + 1$, then the letters $f^{k-2} S f$ make a jump from
+$\kappa_t$ to $\kappa_{t+1}$, and leave $\kappa_{t+1}, \dots, \kappa_J$ at
+$u_1, u_3, \dots, u_{2l - 3}$. Before each of the letters $f^{k-2}$, the
+highest of these tokens is at most at $u_{2l - 1 + k - 3}$, below $u_{2k}$,
+as $2l \le k + 3$; so none is cleared, and they end at $u_{k-1}, u_{k+1},
+\dots, u_{k + 2l - 3}$. The letter $S$ moves $\kappa_t$ from $u_{k-1}$ to
+$u_{2k} = e$, and $\kappa_{t+1+i}$ from $u_{k+1+2i}$ to $u_{2i}$; so
+$\kappa_{t+1}$ is at $c$, and the letter $f$ makes a jump from $\kappa_t$
+and moves $\kappa_{t+1+i}$ to $u_{2i+1}$. The word runs this for $t = 0$
+with its letters $k + 3$ to $2k + 2$, and for $t = 1, \dots, J - 1$ with
+its blocks $f^{k-2} S f$. So the walk that follows $\kappa_0$ from right
+after the $(k + 2)$-th letter, and $\kappa_{t+1}$ after its $(t + 1)$-th
+jump, makes $J$ jumps and ends at $o$, and $L \ge J + 1 = (k + 3)/2$.
+
+(2) From $o = u_1$, $\hat\pi_\Lambda$ reaches $u_2$ and $u_3 = e$;
+$\sigma$ gives $u_0$ and $u_4$; $\hat\pi_\Lambda$ reaches $u_5, \dots,
+u_{3p+1}$ from $u_4$; and $\sigma$ gives $v_0 = \bar u_1$ and $v_t = \bar
+u_{3t+3}$. Let $B$ be the set of the pairs
+\[
+  (u_0, u_{3p-1}),\ (u_1, u_{3p}),\ (u_2, u_{3p+1}),\ (u_3, u_0),\ (u_4,
+  u_2),\ (u_5, u_3),\ (v_0, v_{p-1}),
+\]
+of the pairs $(u_x, u_{x-3})$ for $7 \le x \le 3p + 1$, and of the pairs
+$(v_t, v_{t-1})$ for $2 \le t \le p - 1$. It holds $(e, c) = (u_3, u_0)$.
+Its first slots are all the slots but $u_6$ and $v_1$, and its second
+slots all but $u_1$ and $v_0$, each once; so $B$ is the graph of a partial
+injection, and no pair of $B$ ends at $o$. The moves of $S$ exchange $(u_0,
+u_{3p-1})$ and $(u_2, u_{3p+1})$, $(u_1, u_{3p})$ and $(v_0, v_{p-1})$,
+$(u_3, u_0)$ and $(u_4, u_2)$, $(u_5, u_3)$ and $(u_7, u_4)$, the pairs
+$(u_x, u_{x-3})$ for $x = 3t + 2$ and $x = 3t + 4$ when $2 \le t \le p -
+1$, and $(u_{3t+3}, u_{3t})$ and $(v_t, v_{t-1})$ for $2 \le t \le p - 1$.
+The moves of $f$ add $1$ to the indices of the slots $u_x$, modulo $3p +
+2$, at the pairs that do not hold $u_3$: they send $(u_0, u_{3p-1})$ to
+$(u_1, u_{3p})$, this to $(u_2, u_{3p+1})$, this to $(u_3, u_0)$, $(u_4,
+u_2)$ to $(u_5, u_3)$, $(u_x, u_{x-3})$ to $(u_{x+1}, u_{x-2})$ for $7 \le
+x \le 3p$, and $(u_{3p+1}, u_{3p-2})$ to $(u_0, u_{3p-1})$, and they fix
+the pairs of slots $v_t$. So every pair of $B$ that does not hold
+$o'_\Lambda = u_4$ is sent by a move of $f$ from a pair of $B$, as $(u_4,
+u_2)$ and $(u_7, u_4)$ are the pairs of $B$ that hold $u_4$; the reverse
+moves keep $B$ too, and $W \subseteq B$. Let $\beta$ be the partial
+injection whose graph is $B$. Right after $\nu_0$, the tokens of a walk lie
+at $o, \beta(o), \dots, \beta^J(o)$, as each pair $(z_j, z_{j+1})$ is
+ready and lies in $W \subseteq B$; and $\beta$ sends $u_1$ to $u_{3p}$,
+then to $u_{3p-3}$, and so on down to $u_6$, where it stops: $p$ slots in
+all. So $J + 1 \le p$, and $L \le p$.
+
+A permutation $\tau$ that commutes with $\hat\pi_\Lambda$ maps its only
+cycle of $3p + 2$ slots onto itself, where it agrees with a power of
+$\hat\pi_\Lambda$; as $\tau(u_3) = u_0$, it sends $u_x$ to $u_{x-3}$
+there, modulo $3p + 2$. Then $\tau(\bar u_3) = \tau(u_4) = u_1$, while
+$\overline{\tau(u_3)} = \bar u_0 = u_2$; so $f$ is not functional. The
+levels $L = p$ for $2 \le p \le 40$, and those of the word, are computed
+(Appendix~\ref{app:checks}).
+\end{proof}
+
+\begin{proof}[Proof of the claims of Example~\ref{frag:ex-outside-cases}]
+We write $x$ for $u_x$. From $o = 2$, $\hat\pi_\Lambda$ reaches $17$,
+$16$, $19$ and $1 = e$; then $\sigma$ and $\hat\pi_\Lambda$ give $10$,
+$18$, $9$, $14$, $6$, $5$, $4$, $7$, $13$, $12$, $15$, $8$, $11$, $0$ and
+$3$, so Lemma~\ref{frag:lem-prescribed-live-set} applies. On the cycle of
+seven slots, $\hat\pi_\Lambda^5$ is $\hat\pi_\Lambda^{-2}$, and on the
+others it is $\hat\pi_\Lambda$; so $\sigma\hat\pi_\Lambda^5$ has the
+cycles $(0\ 9\ 6\ 13)$, $(1\ 17\ 8\ 5\ 12\ 4\ 15\ 3\ 18\ 2\ 11\ 7\ 14)$
+and $(10\ 19\ 16)$, and its $12$-th power $h$ is a cycle of $13$ slots
+that fixes the other $7$. Let $G_\Lambda$ permute the blocks of a partition
+of $\Lambda$ other than $\{\Lambda\}$ and the partition into single slots.
+The blocks have one size, as $G_\Lambda$ sends $e$ to every slot, so at
+least $2$ and at most $10$ slots each, and there are at most $10$ of them.
+The element $h$ has order $13$, so its orbits on the blocks have $1$ or
+$13$ blocks, and it keeps each block; then the $13$ slots of its cycle lie
+in one block, which is too many. So no such partition exists. And
+$G_\Lambda$ is not commutative: otherwise $h$ would commute with
+$G_\Lambda$ and fix $0$, and so be the identity. If $f$ were functional, the orbits of the group that $\tau$
+generates would be the blocks of a partition kept by $G_\Lambda$, with
+$n_\tau$ slots each, as after Proposition~\ref{frag:prop-check-blocks},
+and $n_\tau \ge 2$, as $\tau(e) = c \ne e$; so $n_\tau = 20$, against
+Corollary~\ref{frag:cor-functional}(2), which gives $n_\tau \le 10$.
+
+Let $R_0$ be the set of the pairs $(0, 4)$, $(1, 0)$, $(2, 7)$, $(3, 1)$,
+$(3, 5)$, $(4, 3)$, $(4, 7)$, $(5, 4)$, $(6, 5)$, $(7, 0)$, $(7, 6)$ and
+$(19, 3)$, and $R$ the union of $R_0$ and the images of its pairs under
+$\sigma$: $24$ pairs, closed under the moves of $S$. The pairs of $R$ that
+hold $3$ are $(3, 1)$, $(3, 5)$, $(4, 3)$ and $(19, 3)$; each other pair of
+$R$ is reached by a move of $f$ from a pair of $R$: $(0, 4)$ from $(3,
+5)$, $(1, 0)$ from $(19, 3)$, $(2, 7)$ from $(0, 4)$, $(4, 7)$ from $(5,
+4)$, $(5, 4)$ from $(6, 5)$, $(6, 5)$ from $(7, 6)$, $(7, 0)$ from $(4,
+3)$, $(7, 6)$ from $(4, 7)$, and, among the images, $(8, 12)$ from $(13,
+12)$, $(9, 8)$ from $(14, 13)$, $(10, 15)$ from $(18, 11)$, $(11, 9)$ from
+$(15, 14)$, $(11, 13)$ from $(15, 8)$, $(12, 11)$ from $(12, 15)$, $(12,
+15)$ from $(12, 11)$, $(13, 12)$ from $(8, 12)$, $(14, 13)$ from $(9, 8)$,
+$(15, 8)$ from $(11, 13)$, $(15, 14)$ from $(11, 9)$ and $(18, 11)$ from
+$(10, 15)$. So the ready pairs lie in $R$. Conversely, going back from $(1,
+0)$ by these moves and those of $S$ reaches, in turn, $(19, 3)$, $(18,
+11)$, $(10, 15)$, $(2, 7)$, $(0, 4)$, $(8, 12)$, $(13, 12)$, $(5, 4)$, $(6,
+5)$, $(14, 13)$ and $(9, 8)$; from $(6, 5)$, $(7, 6)$, $(15, 14)$, $(11,
+9)$ and $(3, 1)$; from $(7, 6)$, $(4, 7)$, $(12, 15)$, $(12, 11)$ and $(4,
+3)$; and from $(0, 4)$, $(3, 5)$, $(11, 13)$, $(15, 8)$ and $(7, 0)$. So
+$R$ is the set of the ready pairs, and none of them ends at $2$; (H) holds
+by Corollary~\ref{frag:cor-one-check-pairs}. The pairs $(3, 1)$ and $(3,
+5)$ of $R$ share their first slot, so $W$ is not the graph of a partial
+injection. The level $L = 3$ is computed (Appendix~\ref{app:checks}).
+\end{proof}
+
 \begin{proof}[Proof of Proposition~\ref{frag:prop-relay-sums}]
 Step 0 of the proof of Proposition~\ref{frag:prop-one-check} reads the
 edges of one letter at a time and does not use (C); applied to each flow

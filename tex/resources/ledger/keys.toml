@@ -538,3 +538,21 @@ label = "frag:prop-relay-sums"
 
 [RES-248]
 label = "frag:ex-relay-sums"
+
+[RES-249]
+label = "frag:prop-check-blocks"
+
+[RES-250]
+label = "frag:prop-ready-injective"
+
+[RES-251]
+label = "frag:ex-pairs-not-injective"
+
+[RES-252]
+label = "frag:lem-prescribed-live-set"
+
+[RES-253]
+label = "frag:ex-levels-grow"
+
+[RES-254]
+label = "frag:ex-outside-cases"

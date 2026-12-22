@@ -522,7 +522,22 @@ narrows.
   (Theorems~\ref{frag:thm-halving-machines}
   and~\ref{frag:thm-level-bound}). What does deciding it cost when the
   arrow graph has a cycle of negative weight, where (H) can hold with levels
-  exponential in $n$ (Example~\ref{frag:ex-pop})? For a single
+  exponential in $n$ (Example~\ref{frag:ex-pop})? A bound on the levels
+  would answer it. If every doubling machine with $n$ slots that satisfies
+  (H) has $L \le B(n)$, then, as in
+  Corollary~\ref{frag:cor-deciding-doubling}(1) with $B(n)$ in place of
+  $L_r$, (H) holds exactly when no vector $T_w(0)$ has an entry above
+  $B(n)$ and no cycle of $\Pi(P)$ has an edge of positive surplus. A
+  nondeterministic search for a word whose vector has an entry above
+  $B(n)$, or for such a cycle, keeps a few vectors at a time, with entries
+  at most $B(n) + 1$, as a letter raises a level by at most $1$; so, by
+  Savitch's theorem, (H) is then decided in space polynomial in the size
+  of $P$ and in $\log B(n)$, and a bound $B(n) = 2^{n^{O(1)}}$ would make
+  deciding (H) PSPACE-complete on all doubling machines, with the
+  hardness of Theorem~\ref{frag:thm-doubling}(3). Without halving slots,
+  Theorem~\ref{frag:thm-doubling} gives such a bound, $n 2^{n-2}$, and
+  these equivalences already; so only the machines whose arrow graph has a
+  cycle of negative weight need it. For a single
   check-and-double flow $f$ with one check that drops no slot, $f + S$
   satisfies (H) exactly when $f$ has no relay, which a search decides in
   $O(n^2)$ operations (Theorem~\ref{frag:thm-one-check-decided}). Is
@@ -605,9 +620,18 @@ narrows.
   fails (C), for the number $2m_O$ of the slots of the orbit of the
   checked slot (Corollary~\ref{frag:cor-functional}). So the question is
   whether $L \le \lvert\Lambda\rvert/2$ under (H) when $f$ is not
-  functional, which would give both bounds at every depth; a computation
-  finds that it holds at depths $2$ and $3$ (Appendix~\ref{app:checks}),
-  and beyond it is open. With
+  functional, which would give both bounds at every depth. It holds when
+  the set $W$ of the pairs of slots that the moves of the letters join to
+  $(e, c)$ is the graph of a partial injection
+  (Proposition~\ref{frag:prop-ready-injective}), and when $G_\Lambda$
+  permutes the blocks of a partition of $\Lambda$ other than $\{\Lambda\}$
+  with $c$ and $e$ in one block (Proposition~\ref{frag:prop-check-blocks});
+  a computation finds that it holds at depths $2$ and $3$
+  (Appendix~\ref{app:checks}); and it is open in general, for instance when
+  $G_\Lambda$ keeps no partition of $\Lambda$ other than $\{\Lambda\}$ and
+  the partition into single slots and $W$ is not the graph of a partial
+  injection (Example~\ref{frag:ex-outside-cases}). The levels of these flows
+  are not bounded by a constant (Example~\ref{frag:ex-levels-grow}). With
   halving slots, bounded
   levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
   uniform height is not $r + L$ plus a constant
