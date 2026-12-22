@@ -959,7 +959,39 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
   \unitp$, as the mix rule asks;
 \item at $\Fone$ and at $\Fe$, there is no map $\unitm \to \unitp$;
 \item at $\FGoI$ and at $\Fset$, $\unitp \ne \unitm$, and $\mathrm{id}_I =
-  \zs$ is a map $\unitm \to \unitp$.
+  \zs$ is a map $\unitm \to \unitp$;
+\item if $\foc$ accepts a scalar other than $\zs$ and absorbs only $\zs$,
+  then $\unitm = (I, \foc, \eqto{\zs})$, and for \tgt\ types $A$ and $B$:
+  the tests of $\unitm \tp B$ are the series $x$ with $x \circ v = \zs$
+  for every point $v$ of $B$; $\unitm \tp \unitm$ has no test, so every
+  scalar is a point of it, and $\unitp \tm \unitp$ has no point. Let $A$
+  be on the interface $\{\sy a\}$, and let $w := [\sy a_1^-(y), \sy
+  a_2^+(y)]$ be the wire on the interface of $A^* \tm A$, whose copies of
+  $\sy a$ are $\sy a_1$ and $\sy a_2$. If $x \circ w = \zs$, then $x \circ q
+  = \zs$ for every series $q$ of \emph{bundles} $[\sy a_1^-(t_1), \sy
+  a_2^+(t_1), \dots, \sy a_1^-(t_k), \sy a_2^+(t_k), E]$, with $k \ge 1$,
+  terms $t_i$ and a configuration $E$ without literals. So $s + q$ is a
+  point of $\unitm \tp (A^* \tm A)$ for every scalar $s$ that $\foc$
+  accepts and every such series $q$; for instance $s + \mu w$, for every
+  $\mu \in [0, \infty]$;
+\item if $\foc$ accepts a scalar other than $\zs$ and absorbs only $\zs$,
+  then for every \tgt\ type $B$ the points of $\unitp \tm B$ are the
+  series $p$ with $x \circ p = \zs$ for every test $x$ of $B$; so $\unitp
+  \tm B$ has a point exactly when $\zs$ is one, and none when some test of
+  $B$ has a literal-free part other than $\zs$. If moreover $\foc$ stacks
+  on a shift set along a configuration $E_0$ without literals that holds
+  a positive number, or accepts only scalars with finite weights, isolates
+  such an $E_0$ and adds along $E_0$ with a gain from some level
+  (Section~\ref{sec:every-formula}), then for every unit-free formula
+  $\Phi$ some interpretation by \tgt\ types leaves $\unitp \tm \Phi$
+  without a point; so $\unitp \tm \Phi$ has no uniform point;
+\item at $\foc_+$, the series that are points of $\unitm \tp (A^* \tm A)$
+  for every \tgt\ type $A$ on $\{\sy a\}$ are exactly the series $s + q$,
+  for the scalars $s$ that $\foc_+$ accepts and the series $q$ whose
+  clauses all have literals and that meet in $\zs$ every test of $\unitm
+  \tp (A^* \tm A)$, for every such $A$. So $w$ is not one of them. The
+  series $q$ include every series of bundles, by~(4), and not $[\sy
+  a_1^-(c), \sy a_2^+(d)]$ for distinct ground terms $c$ and $d$.
 \end{enumerate}
 \end{proposition}
 % status: partly Lean: for a monoidal category with a focus in place of Prog,
@@ -977,7 +1009,15 @@ accepts; and at a focus that absorbs only $\zs$ and accepts a scalar other
 than $\zs$ there is no map $\unitm \to \unitp$ at all, since weights are
 nonnegative. The proof (Appendix~\ref{app:units}) computes
 $\operatorname{Stab}(\foc)$ at the five foci and applies these facts. So
-finiteness and uniqueness differ as the measurement suggested. Neither
+finiteness and uniqueness differ as the measurement suggested. Parts~(4)
+and~(6) put a unit next to an atom: the formula $\unitm \tp (\alpha^* \tm
+\alpha)$, whose only proof uses the mix rule on the empty sequent, has a
+continuum of series that are points in every interpretation, the $s +
+\mu w$, and at $\foc_+$ the series $w$ of its proof is not one of them;
+so no notion of net with countably many nets of each formula matches
+them. Part~(5) puts the other unit next to any unit-free formula $\Phi$:
+at the foci of Section~\ref{sec:every-formula}, among them $\foc_+$,
+$\unitp \tm \Phi$ has no uniform point at all. Neither
 makes the \tgt\ types compact closed, although $\Prog$ is.
 
 \begin{proposition}[Not compact closed]\label{prop:not-compact}

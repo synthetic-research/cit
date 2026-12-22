@@ -322,6 +322,25 @@ $z$; $p$ & a test of $D$; a point of $B \tp B^*$ & Sec.~\ref{sec:proofs}
   \\
 $\pi$ & the proof net of $D^* \tm D$ that pairs dual leaves &
   Lem.~\ref{proofs:lem:shifted} \\
+$t_0$, $t_1$, $t_2$; $\rho$, $\sigma_0$; $z_{g, x}$; $O$ & the
+  \emph{states} of the design; weights; $(z + g + x)_{\{\sy a_1, \sy
+  a_2\}}$, for the test $z$ of $D$ of the design; the least set of points
+  that contains $[\sy a^+(t_0)]$ and is closed under the $z_{g, x}$ &
+  Prop.~\ref{proofs:prop:orbit-design} \\
+$A_\nil$, $B_\nil$; $H_5$; $z_\nil$; $u_\nil$, $x_\nil$, $v_\nil$,
+  $y_\nil$ & two types at $\foc_+$; five points that generate $B_\nil$; a
+  test of $D$; the points and tests that it meets in $[\nil]$ &
+  Prop.~\ref{proofs:prop:not-nil-free} \\
+$\Theta$; $L_\Theta$ & a \emph{shift set} of a focus; the scalars that it
+  \emph{tolerates} & Lem.~\ref{proofs:lem:reach} \\
+$A_{\mathrm{bin}}$; $u_k$; $x_{r, m}$; $[\sy a^-(t)^j]$ & a type at
+  $\Fpow$; its generating points; tests of it; the clause with $j$
+  literals $\sy a^-(t)$ & Prop.~\ref{proofs:prop:pow-atoms} \\
+$(g; p_1, p_2, p_3)$, $(\lambda; x_1, x_2, x_3)$; $G_1$, $F_1$; $A_1$,
+  $A_2$; $\hat x_r$, $\hat u_r$ & a point and a test of $\{\sy a\}$, by
+  their weights on $\emptyconf$ and on the literals at $c_1$, $c_2$,
+  $c_3$; sets of them; two types at $\Fpow$; loops among their tests and
+  their points & Thm.~\ref{proofs:thm:heavy-loops} \\
 $h$ & a \emph{half map} of $\ival{U}{U'}$: $h \circ U \le U'$ &
   Sec.~\ref{sec:proofs} \\
 $b$; $b_1, \dots, b_k$; $o_i$, $\iota_{i + 1}$; $n_i$ & a block of a
@@ -363,6 +382,219 @@ $[\sy a^\mp(t)] \, w$ & a \emph{marked} clause: a \emph{counter} when $t$
 $\Sigma_b$; $\er(\sigma)$ & the sums $\sum_{i \in b} v^i$; the erasure,
   without plain terms; \compIV, Lemma ``Erasure'' &
   Lem.~\ref{lem:closed-block-tests}, Sec.~\ref{sec:closed-proofs} \\
+$e^\circ$; $w_j$ & $e$ without its clauses with a plain term, and $K$ is
+  \emph{twinned} when $e^\circ + \emptyconf$ satisfies it whenever $e$
+  does; the wire of $\pi$ at the $j$th leaf of $D$ &
+  Prop.~\ref{proofs:prop:nil-free}, Prop.~\ref{proofs:prop:scaled} \\
+$\omega$; $J$; $w \rho$ & a weight on the configurations without
+  literals, which a scalar \emph{preserves} when $\sum_P \rho(P) \,
+  \omega(QP) = \omega(Q)$; the accepted values; the wire with the plain
+  terms of $\rho$ & Thm.~\ref{proofs:thm:weight-foci} \\
+$\foc_{\mathrm b}$; $w^2$; $\Fpow^\aug$ & the focus of
+  Prop.~\ref{proofs:prop:open-wire}; two renamed wires in one clause;
+  $\aug(s) = 2^n$, $n \ge 0$ & Prop.~\ref{proofs:prop:open-wire},
+  Cor.~\ref{proofs:cor:third-class} \\
+$S_\foc$; $N_\foc$; $\foc_{1/2}$ & the numbers $\lambda$ with
+  $\foc(\lambda \emptyconf)$; the accepted scalars with the weight $0$ on
+  $\emptyconf$; the focus that accepts exactly $\frac12 \emptyconf$ and
+  the $n \emptyconf$, $n \ge 1$ & Thm.~\ref{proofs:thm:d-uniform} \\
+$Z$ & the map $(z + u + x)_{\{\sy a_1, \sy a_2\}}$ from $B$ to $B$ &
+  Rem.~\ref{proofs:rem:bounded-configurations} \\
+$g_t(s)$; $A_s$, $A'_s$; $Q_p$ & $s_0 - t \emptyconf + t [\sy a^+(s)]$;
+  the types that these series and their mirror images generate; $\sum_E
+  p(E) \, [\sy a^+(c), E]$ & Thm.~\ref{proofs:thm:wire-gapped} \\
+$\kappa$; $\sigma_0$, $S'$; $\foc_{\mathrm{ex}}$ & a \emph{gain}, with
+  $S_\foc + S_\foc + \kappa \subseteq S_\foc$; a level from which $\foc$
+  adds with a gain, and the numbers of $S_\foc$ at least $\sigma_0$; the
+  focus that accepts $\frac12 \emptyconf$ and $n \emptyconf$, $n \ge 10$ &
+  Sec.~\ref{sec:closed-proofs} \\
+$\foc_\ge$; $\foc_{\mathrm{sw}}$; (N4) & the focus that accepts $\lambda
+  \emptyconf$, $\lambda \ge 1$, and $[\nil]$; the same with $\emptyconf$
+  and $[\nil]$ exchanged; no scalar other than $\zs$ is a uniform point of
+  $D^* \tm D$ & Prop.~\ref{proofs:prop:ge-sw} \\
+(N5); $\sy e$, $\sy e'$; $\foc_{\sy e}$, $\foc_{\sy e\sy e'}$, $\foc_{\sy
+  e/2}$; $s_1$, $s'_1$; $\sigma_\theta$ & $\zs$ is not a uniform point of
+  $D^* \tm D$; two symbols other than $\nil$; the foci that accept
+  $\lambda \emptyconf$ and $\lambda [\nil]$ and also $[\sy e]$, or $\zs$
+  and $[\sy e] + [\sy e']$, or $\lambda [\sy e]$ with $\lambda \le \frac12$
+  or $\lambda = 1$; the accepted scalar with a weight above $\frac12$ on
+  $[\sy e]$, and $s_1 - [\sy e]$; $\sum_j \theta_j w_j$ &
+  Prop.~\ref{proofs:prop:five-conditions} \\
+$s^*$; $Q$, $u_1$; $\mu$; $t_3$, $t_4$; $v_n$; $t(x)$, $W(x)$; $s^k$ & a
+  scalar of $N_\foc$, or $\zs$; the generators of the atom of $\alpha$ in
+  the register design; $s_0 + \kappa$; two more states; the points of the
+  orbit; $\mu$ plus the literal-free weight of a test $x$ plus $W(x)$, the
+  weights of its visible clauses times $s_0$ per literal; the product of
+  $k$ copies of a scalar $s$ & Prop.~\ref{proofs:prop:register-design}
+  \\
+$\foc^\theta$; $\foc^\theta_0$ & the focus that accepts $(\theta + n)
+  \emptyconf$, $n \ge 0$, and $[\nil]$; the same with $\zs$ in place of
+  $[\nil]$ & Thm.~\ref{proofs:thm:gain} \\
+$w_j(s)$; $\lambda_j(c)$, $\lambda_j$; $\theta$; $\foc_S$, $\foc^T_{\sy
+  e}$, $\foc^T_{\sy e\sy e'}$; $T_2$ & the wire $w_j$ with the argument
+  $s$ at both ends; the total weight of the clauses $w_j(s)$ of a series
+  whose term unifies with $c$, and of all of them; a \emph{scale
+  factor}, along every \emph{register direction}; the foci that accept
+  $\lambda \emptyconf$ and $\lambda [\nil]$ for $\lambda \in S$, or for
+  $\lambda > 0$ and also $\lambda [\sy e]$, or $\lambda ([\sy e] + [\sy
+  e'])$, for $\lambda \in T$; the numbers $2^{-n}$, $n \ge 0$ &
+  Thm.~\ref{proofs:thm:gain} \\
+$g_0$; $P$ & the point $\sum_k \sum_{E'} s_k(E') \, [\sy a^+(t)^k, E']$
+  of a family of scalars; $\lambda_1(t) \lambda_2(t) \lambda_3(t_0)
+  \lambda_4(t_1)$ & App.~\ref{proofs:app-closed-wire} \\
+$T_E$; $\tau_E$, $\varepsilon_E$ & the numbers $\lambda$ with
+  $\foc(\lambda E)$; $\sup T_E$, and the supremum of the $\varepsilon$
+  with $(0, \varepsilon) \subseteq T_E$ &
+  Prop.~\ref{proofs:prop:five-conditions} \\
+open; $(c, d)$-diagonal, $\vartheta_\Gamma$; $c$-visible & both atoms
+  lossy and not degenerate; a class whose equations, with $t \eqd c$ at
+  $\sy a_1$, $\sy a_2$ and $t \eqd d$ at $\sy a_3$, $\sy a_4$, have the
+  unifier $\vartheta_\Gamma$; a clause with a literal whose literal
+  arguments some substitution sends to $c$ &
+  Sec.~\ref{sec:proofs} \\
+inputs, outputs; $W$; $\beta$-, $\alpha$-channel; $P$, $Q$, $o_P$, $i_Q$
+  & the literals at $\sy a_3$ and $\sy a_4$ of a map $B \to B$, or at $\sy
+  a_1$ and $\sy a_2$ of one $A \to A$; $(z + v + y)_{\{\sy a_3, \sy
+  a_4\}}$; a component of the $z$-, $u$- and $x$-instances of a class, or
+  of its $z$-, $v$- and $y$-instances; the parts that are glued, and their
+  outputs and inputs linked outside & Lem.~\ref{proofs:lem:glue} \\
+$E_1 = [q_1]$, $h$; (a)--(e); $\foc_{N, h}$, $T(s^*)$; $\foc_{T, h}$;
+  $\pi_{c, d}(\lambda)$ & a configuration with one ground plain term, and
+  a level; the conditions of a one-term focus; the focus that accepts $N$
+  and the $\lambda [\nil]$, $\lambda \ge h$, and the $t > 0$ with $t s^*
+  \in N$; the case $N = \{t \emptyconf : t \in T\}$; $\lambda_1 w_1(c) +
+  \lambda_2 w_2(c) + \lambda_3 w_3(d) + \lambda_4 w_4(d)$ &
+  Cor.~\ref{proofs:cor:one-term} \\
+$\Gamma_a$, $\Lambda(\Gamma)$; $\hat x$, $\hat u$, $\hat y$, $\hat v$;
+  $g_s$, $u_s$, $K_{s t}$, $J$, $y_0$; $\foc_Z$ & a class with a wire in
+  each link, and the total weight of the wires; $h E_1 + [\sy a^\mp(c),
+  q_1]$, and the same with $d$; the twisted register; the focus of
+  Remark~\ref{proofs:rem:one-term-foci} & App.~\ref{proofs:app-closed-wire}
+  \\
+$\sy a'_j$; $\sigma^{(12)}$, $\sigma^{(13)(24)}$; $\bar s$, $A^\sharp$ &
+  the symbol of the leaf of $D^*$ that dualises the leaf $j$; the exchange
+  of the leaves of $\alpha$, with the signs reversed, and of the atoms; the
+  mirror image of $s$, and the type of the mirror images of the tests and
+  the points of $A$ & Lem.~\ref{proofs:lem:symmetries} \\
+full configuration; $\foc_{\mathrm{ct}}$; $T_\beta$ & a configuration
+  that $\foc$ isolates and whose positive multiples it all accepts; the
+  focus of Remark~\ref{proofs:rem:counting-focus}; the weight of each
+  clause multiplied by $\beta^p$, for its $p$ plain terms &
+  Prop.~\ref{proofs:prop:scale-points} \\
+$\tau \circ \sigma$; $h(\sigma)$, $h(\foc) = \foc$ & the composite of two
+  maps $D \to D$; $\sigma$ with the symbols inside its terms renamed by a
+  bijection $h$, and a focus that this renaming keeps &
+  Lem.~\ref{proofs:lem:composites} \\
+$N_\foc(E_1)$; $h_0$, gap; $p_0, \dots, p_3$ & the accepted scalars
+  other than $\zs$ with the weight $0$ on $E_1$; the least number with
+  $(h_0, \infty) \subseteq S_\foc(E_1)$, and $h_0 > 0$; the states of the
+  twisted register & Thm.~\ref{proofs:thm:one-term-gap} \\
+anchor of $\foc$; $\tau_0$; partner, $g$, $g'$ & an anchor of
+  $N_\foc(E_1)$; $\inf T(s^*)$; the term $d_i$ of $c_i$ and $c_i$ of $d_i$
+  in a split register, and its points $\sum_i \alpha_i g_{c_i}$ and
+  $\sum_i \alpha_i g_{d_i}$ & Thm.~\ref{proofs:thm:one-term-anchor} \\
+$\foc_{\mathrm{ot}}$, $\foc^0_{\mathrm{ot}}$ & the focus that accepts
+  $\lambda [\nil]$, $\lambda > 0$, and $t [\sy e]$, $0 < t \le 1$, and the
+  same with $\zs$ & Remark~\ref{proofs:rem:one-term-foci} \\
+levelled direction $(E, L)$; levelled scale factor; $\foc_{\mathrm{lv}}$
+  & a configuration $E$ and a level $L$ above which every accepted weight
+  on $E$ comes with a multiple of $E$, with a half-line of weights; a
+  number $\theta$ with $\foc(l E + \sum_k \theta^k s_k)$ whenever $\foc(l
+  E + \sum_k s_k)$, along each of them; the focus of
+  Theorem~\ref{proofs:thm:focus-lv} &
+  Lem.~\ref{proofs:lem:levelled-register} \\
+$\foc^{\sy e'}_{\mathrm{lv}}$ & the focus $\foc_{\mathrm{lv}}$ with the
+  scalars $a \emptyconf + a' [\sy e']$, $a, a' > 0$, as well &
+  Prop.~\ref{proofs:prop:levelled-undecided} \\
+$\Pi_\foc$; $P_\sigma(a_1, a_2, b_1, b_2)$ & the numbers $0 < P \le 1$
+  with $\foc(P s^*)$ for every $s^* \in N_\foc(E_1)$, and $0$ if
+  $\foc(\zs)$; $\lambda_1(a_1) \lambda_2(a_2) \lambda_3(b_1)
+  \lambda_4(b_2)$ & Prop.~\ref{proofs:prop:one-term-products} \\
+$\foc_{\mathrm{hb}}$ & the focus that accepts $\lambda [\nil]$, $\lambda >
+  0$, and $\lambda [\sy e]$, $0 < \lambda \le \frac12$ or $\lambda = 1$ &
+  Prop.~\ref{proofs:prop:focus-hb} \\
+$\varphi_{j, \tau}(s)$, $\varphi'_{j, \tau}(s)$; $\Phi_s$, $\Phi^s$;
+  $\bar C$ & $(j - \tau) \emptyconf + \tau [\sy a^\pm(s)]$; the
+  \emph{fractional} types that they generate; the configuration of the
+  plain terms of $C$ & App.~\ref{proofs:app-every-formula} \\
+$B(S, \pi)$; $E_{J, P}$; $p^=_\pi$, $p^{\ne}_\pi$ & the graph of the
+  blocks of a switching $S$ and of a partition $\pi$; the clause on $J$
+  with variables equal in the classes of $P$; the mixtures with one class
+  and with single leaves & Prop.~\ref{proofs:prop:free-bases} \\
+$p$; $p(1)$, $p(0)$; $p^\ell$; $[E, \ell^k]$ & a \emph{profile} $\sum_k
+  \sum_E p_k(E) \, s^k E$; its values; $\sum_k \sum_E p_k(E) \, [E,
+  \ell^k]$; $E$ with $k$ copies of the literals of $\ell$ &
+  Sec.~\ref{sec:every-formula} \\
+$A_{\Theta'}$; $(c, \ell)$, $r(p)$; $\eta$; $\ell \cdot e$ & the
+  \emph{register type}; a \emph{register} and its tests $c + p^\ell$; a
+  reading point; $e$ with a copy of $\ell$ for each literal of each clause
+  & Lem.~\ref{proofs:lem:registers} \\
+$\theta_0$, $\theta_1$; $p(1, 0)$, $p(0, 1)$; $p^{\ell, \ell'}$; $t_3$ &
+  an \emph{arithmetic} $S_\foc(E_0)$ has the positive numbers $\theta_1 +
+  n \theta_0$; the \emph{value} and the \emph{lock value} of a
+  \emph{keyed profile} $\sum_{k, i} \sum_E p_{k, i}(E) \, s^k s'^{\,i} E$;
+  $\sum_{k, i} \sum_E p_{k, i}(E) \, [E, \ell^k, \ell'^{\,i}]$; the ground
+  term of the key and of the lock & Sec.~\ref{sec:every-formula} \\
+$S'$; $t - \theta_1$; $Y_b$; $b$ & the numbers of $S_\foc(E_0)$ from the
+  level on, $\theta_1$ a positive one of them; an \emph{excess}, for $t
+  \ge \theta_1$ in $S_\foc(E_0)$; the sums of at most $b$ excesses; the
+  \emph{budget} of a key type & Sec.~\ref{sec:every-formula} \\
+$s_d$; $p_v$, $p_d$; $b_K$ & the variable of a key $d$; the value and the
+  lock value at $d$ of a profile over several keys; the budgets of a
+  register of $K$ & App.~\ref{proofs:app-every-formula} \\
+$E_0$; $S_\foc(E_0)$; $\foc_+^{\mathrm{sw}}$ & a configuration without
+  literals along which a shift set runs; the numbers $\lambda$ with
+  $\foc(\lambda E_0)$; the focus that accepts exactly $\emptyconf$ and the
+  $n [\nil]$, $n \ge 1$ & Sec.~\ref{sec:every-formula} \\
+$K_\Theta$; $\Delta_i$, $\Delta'_j$; $C_\alpha$, $X_i$, $P_j$; $E_\alpha$,
+  $T_\alpha$, $y_\ell$, $x^H$ & the scalars $s$ with $\foc(s + l)$ for all
+  $l \in L_\Theta$; clauses along a row and a column; a type and its tests
+  for cycles; trap terms, a type, tests and their sums for switchings &
+  App.~\ref{proofs:app-every-formula} \\
+$\foc_{\mathrm{dy}}$; $S_{\mathrm{dy}}$ & the focus that accepts $\lambda
+  \emptyconf$, $\lambda \in S_{\mathrm{dy}}$, and $[\nil]$; the integers
+  $n \ge 1$ and the $n + i/2^k$, $n \ge k \ge 1$, $i$ odd &
+  Rem.~\ref{proofs:rem:tame-foci} \\
+$Y_\infty$; $\foc_{\sqrt 2}$ & the finite sums of excesses; the focus that
+  accepts exactly $[\nil]$ and the $\lambda \emptyconf$ with $\lambda = a +
+  b \sqrt 2 > 0$, for integers $a, b \ge 0$ &
+  Rem.~\ref{proofs:rem:fixed-locks} \\
+$w_{ij}(s)$, $w_{ij}$; $\omega_{ij}(c)$; $\lambda_\ell(c)$, $\lambda_\ell$
+  & the wire between a leaf $i$ of $\alpha$ and a leaf $j$ of $\alpha^*$
+  with the argument $s$ at both ends, and with a variable; the total weight
+  of the clauses $w_{ij}(s)$ of a series whose term unifies with $c$; the
+  same over the clauses with an end at the leaf $\ell$, and the total
+  weight of all of these & Sec.~\ref{sec:half-line} \\
+walk test, walk; $\ell_0$, $\ell_1$, $\sigma$ & the series $[\sy
+  a_{\ell_0}^-(c), \nil] + [\sy a_{\ell_1}^+(c)] + \sum_j [\sy a_j^+(y),
+  \sy a_{\sigma(j)}^-(y)]$, and the lists of leaves that it follows; its
+  leaves and its map & Sec.~\ref{sec:half-line} \\
+$M$, $M'$; $\sy p$; source, eater & the multiples $m [\nil]$, or $m
+  \emptyconf$, with $1 \le m < \infty$; a symbol in the clauses with a free
+  weight of the trap; the clauses of a walk test with one literal &
+  App.~\ref{proofs:app-half-line} \\
+$G_\gamma$; linkable; $H$, $h_r$ & $G$ with every atom replaced by
+  $\gamma$; a leaf $\ell_0$ that a proof net of $G_\gamma^* \tm (\gamma^*
+  \tm \gamma)$ pairs with $\gamma$; the type whose points are the closure of
+  the $h_r = (1 - r) [\nil] + r [\sy a^+(c), \nil]$, $0 < r < 1$ &
+  Thm.~\ref{proofs:thm:linkable} \\
+$P_\mu(G)$; $K$, $z_K$ & the series that meet every point of $G$ in an $m
+  [\nil]$ with $\mu \le m < \infty$; a set of leaves that makes $G$ true,
+  with a tensor as ``or'' and a par as ``and''; its test &
+  Lem.~\ref{proofs:lem:budgets}, Cor.~\ref{proofs:cor:true-sets} \\
+$A$; $N_G$; detectors & the type whose points are the closure of $[\sy
+  a^+(c)]$ and $[\nil]$; the series that meet every point of $G$ in a
+  multiple of $[\nil]$; $[\sy a_i^-(c)]$ and $[\sy a_j^+(c)]$ &
+  Lem.~\ref{proofs:lem:kill} \\
+lines; (Z1), (Z2); Question~Z; $x^{(i)}$; $f \circ_1 p$ & the sets of the
+  $t E$, $t \ge 0$, for $E = \emptyconf$ and $E = [\nil]$; the two
+  conditions of a yes; whether some \tgt\ type meets both; a series moved to
+  the copy $\sy a_i$; $(f + p^{(1)})_{\{\sy a_1\}}$ &
+  Sec.~\ref{sec:half-line} \\
+$\Phi$, $\Phi'$, $u$; $A'$ & the formulas and the series of
+  Thm.~\ref{proofs:thm:frontier}; the type whose tests are the closure of
+  $[\sy a^-(c)]$ and $[\nil]$ & Thm.~\ref{proofs:thm:frontier},
+  Rem.~\ref{proofs:rem:answer-no} \\
 $R_b$; $h$; $f_F$, $F'$, $H_F$, $\Phi_h$ & the interface of $b$; $\sum_{b'
   \ne b} \tau^{b'} + \mathrm{id}_{R_b}$; the morphisms, the formula and the
   probes of the factorisation & Sec.~\ref{sec:finite-tests} \\
@@ -561,7 +793,7 @@ $K$ & the closed predicate $\cl\eqto{[\sy a^+]}$ & Sec.~\ref{sec:scope}
   \\
 $\pi$ & the proof net of Lemma~\ref{proofs:lem:shifted}; $D$ is
   \emph{nil-free} when no test meets a point in $[\nil]$ &
-  Sec.~\ref{sec:open} \\
+  Prop.~\ref{proofs:prop:nil-free} \\
 $p_X$; $\kappa$; $F(f)$ & the wires on the codes $\kappa$ of the
   packings of the points of $X$; $p_B \circ {!f} \circ p_A$ &
   Sec.~\ref{sec:open} \\
