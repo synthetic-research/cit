@@ -1,15 +1,18 @@
 % Part E writes this file.
-\section{Obligations up to their requirement}\label{app:obligations}
+\section{Presentations of requirements}\label{app:obligations}
 
-When do two sets of obligations act alike in every context? Exactly when
-they require the same literals on the symbols executed
-(Proposition~\ref{prop:obligations-equivalent}). Whether they do can depend
-on the symbols available: $\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
+When do two sets of expressions present requirements with the same
+literals on the symbols executed, and so act alike in every context
+(Proposition~\ref{prop:obligations-equivalent})? Whether they do can
+depend on the set of symbols: when it contains a symbol $\sy b$,
+$\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
 $\{\sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z))\}$ does not, while over
 the symbols $\nil$ and $\sy a$ alone the two require the same literals
-(Example~\ref{ex:fresh-needed}(2)). This appendix describes the sets that
-require the same literals by normal forms, and decides the question over a
-finite set of symbols.
+(Example~\ref{ex:fresh-needed}(2)). This appendix describes the
+presentations of one requirement by normal forms, decides the question
+over a finite set of symbols, and shows that the requirements with a
+presentation are exactly the ground ones
+(Theorem~\ref{thm:ground-instances}(4)).
 
 Two sets of expressions $O$ and $O'$ are \emph{equivalent on} a set of
 symbols $A$ when $\Req_A(O) = \Req_A(O')$. A literal is complementary only
@@ -20,9 +23,9 @@ Appendix~\ref{obligations:proofs}.
 
 \subsection{Normal forms}\label{sec:normal-forms}
 
-Which sets of obligations require the same literals? Adding an instance of
-an obligation changes nothing
-(Proposition~\ref{prop:obligations-equivalent}), so a set of obligations is
+Which sets of expressions present the same requirement? Adding an instance
+of an expression changes nothing
+(Proposition~\ref{prop:obligations-equivalent}), so a presentation is
 equivalent to its most general literals, and when enough symbols are left
 over these form a normal form.
 
@@ -102,7 +105,7 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{theorem}
 % status: by hand, proof in the paper
 
-\begin{theorem}[Most general obligations]\label{thm:most-general}
+\begin{theorem}[Most general literals]\label{thm:most-general}
 Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \begin{enumerate}
 \item $O$ and $\Max_A(O)$ are equivalent on $A$, and no literal of
@@ -150,6 +153,9 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \item $O$ and $O'$ are equivalent on $A$ exactly when
   $\Gr(O_{f^s}) = \Gr(O'_{f^s})$ for every symbol $f \in A$ and every sign
   $s$.
+\item A requirement has a presentation exactly when it is ground. A ground
+  requirement $\selr$ is presented by the set of the literals $f^s(g)$ such
+  that $f^{\bar s}(g)$ is a ground literal of $\selr$.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -246,8 +252,9 @@ Let $\sy a$ be a symbol and $A$ a set of symbols that contains it.
   which contains no variant of $\sy a^+(x)$. So
   Theorem~\ref{thm:most-general}(2) fails for these two sets, in which both
   symbols occur in arguments, and~(3), without its restriction, fails for
-  $\{ \sy a^+(x) \}$. With a third symbol $\sy b$, the literal
-  $\sy a^-(\sy b)$ is required by $\{ \sy a^+(x) \}$ and not by $O'$.
+  $\{ \sy a^+(x) \}$. Over a set of symbols with a third symbol $\sy b$, the
+  literal $\sy a^-(\sy b)$ is required by $\{ \sy a^+(x) \}$ and not by
+  $O'$.
 \end{enumerate}
 In both cases the two sets have the hull
 $\{ \sy a^+(t) : t \text{ a term} \}$ on $A$, and the basis
@@ -499,7 +506,7 @@ terms of $S$ are linear.
 \end{proposition}
 % status: by hand, proof in the paper
 
-So the basis of a finite set of obligations over a finite set of symbols is
+So the basis of a finite presentation over a finite set of symbols is
 a decidable set, though deciding it is $\Pi_2^{\mathrm{p}}$-complete; it is
 finite and computable when the arguments are linear, and possibly infinite
 otherwise, as for $W$, whose whole basis
@@ -641,6 +648,15 @@ require the same literals on $A$, by (2). Conversely, a ground term $g$ has
 $\Gr(g) = \{g\}$, so by (2) the literal $f^{\bar s}(g)$ lies in $\Req(O)$
 exactly when $g \in \Gr(O_{f^s})$: for $f \in A$, $\Req_A(O)$ determines
 $\Gr(O_{f^s})$.
+(4) Every requirement $\Req(O)$ is ground
+(Section~\ref{remember:obligations}, after
+Definition~\ref{def:requirement}). Conversely, let $\selr$ be ground, and
+$O$ the set of the literals $f^s(g)$ such that $f^{\bar s}(g)$ is a ground
+literal of $\selr$. By (1), and since a ground term is its only ground
+instance, a literal $\ell = f^{\bar s}(u)$ lies in $\Req(O)$ exactly when
+$f^{\bar s}(g) \in \selr$ for some ground instance $g$ of $u$, that is,
+when some ground instance of $\ell$ lies in $\selr$; as $\selr$ is ground,
+this holds exactly when $\ell \in \selr$. So $\Req(O) = \selr$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:hull}]

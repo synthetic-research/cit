@@ -86,7 +86,7 @@ sets of plain residuals need no labels; and in the weighted setting of
 groups an observation needs is the subject of Section~\ref{sec:context}:
 the weights need only their orders, and the counts only their characters.
 
-\subsection{Under structural maximality, labels and obligations}%
+\subsection{Under structural maximality, labels and requirements}%
 \label{remember:obligations}
 
 The completion of the sources requires fewer literals. Under
@@ -125,43 +125,52 @@ By \textup{(W1)}, the value and the label of a labelled expression are both
 plain terms, or both literals with the same sign and symbol, since a
 substitution changes neither.
 
-\paragraph{Obligations.}
+\paragraph{Requirements.}
 In the drop-out example (Example~\ref{ex:eligibility}(2)), the clause $K$
 lies in no class of the first stage, so no residual carries its literal
 $\sy e^+$; yet it is that $\sy e^+$ which requires the $\sy e^-$ of the
-rest. So the first stage also keeps the expressions that require, its
-\emph{obligations}, whether or not a residual carries them. A literal is
-required when it has a partner among the obligations.
+rest. So the first stage also keeps what its expressions require, its
+\emph{requirement}, whether or not a residual carries them: the literals
+with a partner among these expressions.
 
 \begin{definition}[Requirement]\label{def:requirement}
-For a set $O$ of expressions and a set $A$ of symbols, the \emph{required}
-literals are
+A \emph{requirement} is a set of literals closed under renaming. For a set
+$O$ of expressions and a set $A$ of symbols, the \emph{required} literals
+are
 \begin{leftdisplay}
 \Req(O) &:= \{ \ell : \ell \dual o \text{ for some literal } o \in O \},\\
 \Req_A(O) &:= \{ \ell \in \Req(O) : \sym(\ell) \in A \}.
 \end{leftdisplay}
+$\Req(O)$ is a requirement, and $O$ \emph{presents} it, or is a
+\emph{presentation} of it. A requirement $\selr$ is \emph{ground} when a
+literal lies in $\selr$ exactly when one of its ground instances does.
 \end{definition}
 
-Three properties are used throughout. The requirement of a union is the
-union of the requirements,
+The requirement of a union is the union of the requirements,
 \begin{leftdisplay}
 \Req(O \cup O') = \Req(O) \cup \Req(O'),
 \end{leftdisplay}
 which is what composition needs: beside a context, a programme requires
-what its own obligations require and what the context's require, and
-nothing else. A renaming of a required literal is required. And a literal
-of which an instance is required is required: if $\ell[\theta] \dual o$,
-then $\ell \dual o$ (Fact~\ref{fact:descent}). For a plain programme the
-obligations are its expressions, so structural maximality on $A$ requires
-exactly the literals on $A$ with a partner in the programme.
-Example~\ref{ex:labels-at-work} shows the labels and the obligations
+what it requires and what the context requires, and nothing else. An
+instance of an expression requires no more than the expression: if
+$\ell \dual o[\theta]$, then $\ell \dual o$ (Fact~\ref{fact:descent}).
+Every requirement $\Req(O)$ is ground. If $\ell \dual o$, the arguments of
+$\ell$ and $o$ have a common ground instance $g$
+(Theorem~\ref{thm:ground-instances}(1)), and $\ell$ with the argument $g$
+is a ground instance of $\ell$ complementary to $o$; and a literal with a
+ground instance in $\Req(O)$ lies in $\Req(O)$, by
+Fact~\ref{fact:descent}. Conversely every ground requirement has a
+presentation (Theorem~\ref{thm:ground-instances}(4)). A plain programme
+requires what its expressions require, so structural maximality on $A$
+requires exactly the literals on $A$ with a partner in the programme.
+Example~\ref{ex:labels-at-work} shows the labels and the requirement
 repairing the two examples.
 
 \subsection{Programmes}\label{sec:programmes}
 
 A programme keeps, beside the values it computes with, a label for each
-value, a weight and a group of symmetries for each clause, and a set of
-obligations. How are the symmetries of clauses kept, so that two labelled
+value, a weight and a group of symmetries for each clause, and a
+requirement. How are the symmetries of clauses kept, so that two labelled
 lists that differ by a renaming and a permutation are compared by the
 bijections that carry one onto the other? By a \emph{groupoid}, a category
 in which every morphism is invertible. Functors and natural isomorphisms
@@ -200,31 +209,30 @@ A \emph{programme} $X$ consists of
 \item a \emph{weight} $w(x)$, a nonnegative real number or $\infty$, and a
   \emph{degree} $n(x) \in \{1, 2, \dots\}$ for each object $x$, equal on
   isomorphic objects;
-\item a set $\ob(X)$ of expressions, taken up to renaming, its
-  \emph{obligations}, which contains every label of every $p(x)$.
+\item a requirement $\Req(X)$ that contains what the labels of every
+  $p(x)$ require: $\Req(\labels(p(x))) \subseteq \Req(X)$.
 \end{enumerate}
-The last condition is the \emph{representation invariant}. The
-\emph{support} of $X$ is the set of its obligations that are not labels of
-any $p(x)$.
+The last condition is the \emph{representation invariant}.
 \end{definition}
 
 The degrees serve only to grade the weights and counts of
-Section~\ref{sec:context}, and may be ignored until then. The obligations
-are part of the
-data, not computed from the clauses: after an execution, a programme keeps
-as obligations the expressions of clauses that took part in no class
-(Example~\ref{ex:labels-at-work}(2)).
+Section~\ref{sec:context}, and may be ignored until then. The requirement
+is part of the data, not computed from the clauses: after an execution, a
+programme keeps in its requirement what the expressions of clauses that
+took part in no class require (Example~\ref{ex:labels-at-work}(2)).
 
 \begin{definition}[Presentations]\label{def:presentation}
-A \emph{skeletal presentation} $X = (L, O, w, G)$ consists of labelled lists
-$L = (L_j)_{j \in J}$, indexed by any set $J$; a set $O$ of expressions
-containing $\labels(L_j)$ for every $j$; weights $w_j$ and degrees $n_j$;
+A \emph{skeletal presentation} $X = (L, \selr, w, G)$ consists of labelled
+lists $L = (L_j)_{j \in J}$, indexed by any set $J$; a requirement $\selr$
+containing $\Req(\labels(L_j))$ for every $j$; weights $w_j$ and degrees
+$n_j$;
 and finite groups $G_j$ with homomorphisms
 $p_j \colon G_j \to \Aut_{\Rc}(L_j)$. It is the programme whose objects are
 the indices $j$, with $\mathrm{Hom}(j, j) = G_j$ and no morphism between
-distinct indices, and with $p(j) = L_j$ and $p(g) = p_j(g)$. Every programme
-has one: choose an object $j$ in each isomorphism class, and take
-$L_j = p(j)$ and $G_j = \Aut(j)$.
+distinct indices, with $p(j) = L_j$ and $p(g) = p_j(g)$, and with the
+requirement $\selr$. Every programme $X$ has one: choose an object $j$ in
+each isomorphism class, and take $L_j = p(j)$, $G_j = \Aut(j)$ and
+$\selr = \Req(X)$.
 \end{definition}
 
 The homomorphisms $p_j$ need not be injective. An element of the kernel
@@ -235,12 +243,13 @@ below, and the kernels are kept (Example~\ref{ex:abstract-group}).
 A plain programme $P$ (Definition~\ref{calculus:plain}) is read as the
 programme whose objects are its indices, with identity morphisms only,
 where the clause $P(i)$ at the index $i$ is labelled by itself, every
-weight and degree is $1$, and the obligations are the expressions of $P$,
-up to renaming. The \emph{sum} $X + Y$ of two programmes is their disjoint
-union, with $p$, weights and degrees taken from each, and
-$\ob(X + Y) := \ob(X) \cup \ob(Y)$. The empty programme $\zs$ has no object
-and no obligation. A programme $X$ is \emph{free of} a set of symbols $A$
-when no obligation of $X$ is a literal with its symbol in $A$.
+weight and degree is $1$, and the requirement $\Req(P)$ is the one that the
+expressions of $P$ present. The \emph{sum} $X + Y$ of two programmes is
+their disjoint union, with $p$, weights and degrees taken from each, and
+$\Req(X + Y) := \Req(X) \cup \Req(Y)$. The empty programme $\zs$ has no
+object and the empty requirement. We write $\Req_A(X)$ for the set of the
+literals of $\Req(X)$ whose symbol is in $A$. A programme $X$ is
+\emph{free of} a set of symbols $A$ when $\Req_A(X)$ is empty.
 \end{definition}
 
 For plain programmes this is the sum of Definition~\ref{calculus:plain},
@@ -250,9 +259,14 @@ X + \zs \cong X, \qquad X + Y \cong Y + X, \qquad
 (X + Y) + W \cong X + (Y + W),
 \end{leftdisplay}
 isomorphisms of groupoids that commute with $p$ and keep weights, degrees
-and obligations. If $X$ is free of $A$, then by the representation
-invariant and \textup{(W1)} no label and no value of $X$ is a literal on
-$A$.
+and requirements. A literal $f^s(t)$ is complementary to $f^{\bar s}(t)$,
+so if $X$ is free of $A$, then by the representation invariant no label of
+$X$ is a literal on $A$, and by \textup{(W1)} no value either. A programme
+$X$ \emph{uses} the symbols that occur in its values and labels, and the
+symbols of the literals of $\Req(X)$; a symbol is \emph{fresh} for $X$ when
+$X$ does not use it, and for a set of expressions when it occurs in none of
+them. A plain programme uses the symbols that occur in it, since the
+literals that it requires have the symbols of its literals.
 
 \begin{definition}[Interactions over programmes]\label{def:interaction}
 Let $X$ be a programme. An \emph{interaction} $\Gamma$ over $X$ is defined
@@ -263,12 +277,14 @@ $e_o$ is the value of $p(x_v)$ at $r$ with the variables renamed apart,
 $y \mapsto y_v$, and its \emph{label} $\ell_o$ is the label of $p(x_v)$ at
 $r$. Links and their equations are as before, the equations read on
 values, and admissibility reads labels: a link $o \lk{} o'$ is admissible
-on $A$ when $\ell_o \dual \ell_{o'}$ and $\sym(\ell_o) \in A$. For a set of
-expressions $O$, an occurrence $o$ is \emph{required} on $A$ relative to
-$O$ when $\ell_o \in \Req_A(O)$, and $\Gamma$ is \emph{complete} on $A$
-relative to $O$ when every occurrence required on $A$ relative to $O$ is
-linked. It is \emph{accepted} on $A$ relative to $O$ when it is admissible
-on $A$, connected, solvable, and complete on $A$ relative to $O$.
+on $A$ when $\ell_o \dual \ell_{o'}$ and $\sym(\ell_o) \in A$. For a
+requirement $\selr$, an occurrence $o$ is \emph{required} on $A$ relative
+to $\selr$ when $\ell_o \in \selr$ and $\sym(\ell_o) \in A$, and $\Gamma$
+is \emph{complete} on $A$ relative to $\selr$ when every occurrence
+required on $A$ relative to $\selr$ is linked. It is \emph{accepted} on $A$
+relative to $\selr$ when it is admissible on $A$, connected, solvable, and
+complete on $A$ relative to $\selr$. Relative to a set of expressions $O$
+means relative to $\Req(O)$.
 \end{definition}
 
 By \textup{(W1)}, each admissible link joins two literals as values, and
@@ -302,25 +318,27 @@ first contraction axiom, (C1) \emph{types are kept}, for stellar resolution
 
 \begin{definition}[The two completions]\label{def:completion}
 Executing a programme $X$ on $A$ under \emph{structural maximality} accepts
-interactions relative to $\ob(X)$. Under \emph{completeness} it accepts
-them relative to the obligations of
+interactions relative to $\Req(X)$. Under \emph{completeness} it accepts
+them relative to the requirement of
 \begin{leftdisplay}
-X^{\cp} := X \text{ with the obligations }
-\ob(X) \cup \{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}.
+X^{\cp} := X \text{ with the requirement } \selr_{\cp},
 \end{leftdisplay}
-We call the two \emph{completions}, write $X^{\sm} := X$, and for a
-completion $\gamma$ we say that an interaction is accepted on $A$ for
-$\gamma$ when it is accepted on $A$ relative to $\ob(X^\gamma)$.
+where $\selr_{\cp}$ is the set of all literals. We call the two
+\emph{completions}, write $X^{\sm} := X$, and for a completion $\gamma$ we
+say that an interaction is accepted on $A$ for $\gamma$ when it is accepted
+on $A$ relative to $\Req(X^\gamma)$.
 \end{definition}
 
-Every literal $f^s(t)$ has the partner $f^{\bar s}(x)$, so under
-completeness every literal on $A$ is required, and for a plain programme
-this is the completeness of Definition~\ref{calculus:completeness}. Under
-structural maximality a literal on $A$ is required exactly when it has a
-partner among the obligations; for a plain programme $P$,
+Under completeness every literal on $A$ is required, and for a plain
+programme this is the completeness of
+Definition~\ref{calculus:completeness}. Every literal $f^s(t)$ has the
+partner $f^{\bar s}(x)$, so $\{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$
+presents $\selr_{\cp}$. Under structural maximality a literal on $A$ is
+required exactly when it lies in the requirement of the programme; for a
+plain programme $P$,
 \begin{leftdisplay}
-\Req_A(\ob(P^{\cp})) &= \{ \ell : \sym(\ell) \in A \},\\
-\Req_A(\ob(P)) &= \{ \ell : \sym(\ell) \in A,\ \ell \dual P \}.
+\Req_A(P^{\cp}) &= \{ \ell : \sym(\ell) \in A \},\\
+\Req_A(P) &= \{ \ell : \sym(\ell) \in A,\ \ell \dual P \}.
 \end{leftdisplay}
 So every interaction accepted under completeness is accepted under
 structural maximality. The requirement of completeness depends only on
@@ -328,7 +346,7 @@ symbols, and that of structural maximality on the whole programme.
 
 \begin{proposition}\label{prop:embedding}
 For a plain programme $P$ and a set of symbols $A$, the interactions
-accepted on $A$ relative to $\ob(P)$ are the admissible, connected and
+accepted on $A$ relative to $\Req(P)$ are the admissible, connected and
 solvable interactions over $P$ that link every occurrence of a literal on
 $A$ with a partner in $P$. The label at each unlinked occurrence of a
 residual is the expression of $P$ there, and the plain residual is the list
@@ -346,7 +364,7 @@ of the values.
 This restates Definitions~\ref{def:interaction} and~\ref{def:completion}
 for a plain programme: links compare labels, which are the expressions of
 $P$; equations compare values, which are the same expressions; and the
-obligations are the expressions of $P$.
+requirement is the one that the expressions of $P$ present.
 \end{proof}
 
 The Lean library defines the execution of plain programmes separately, with
@@ -378,12 +396,12 @@ Can an execution be executed again, with its symmetries? It can, because
 the accepted interactions, with their isomorphisms, form a programme.
 
 \begin{definition}[The interaction groupoid]\label{def:groupoid}
-Let $X$ be a programme, $A$ a set of symbols and $O$ a set of expressions.
-The \emph{interaction groupoid} $\Int_{A,O}(X)$ has as objects the
-interactions over $X$ accepted on $A$ relative to $O$, and as morphisms
-their isomorphisms. We write
+Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
+The \emph{interaction groupoid} $\Int_{A,\selr}(X)$ has as objects the
+interactions over $X$ accepted on $A$ relative to $\selr$, and as
+morphisms their isomorphisms. We write
 \begin{leftdisplay}
-\Int_A(X) := \Int_{A, \ob(X)}(X), \qquad
+\Int_A(X) := \Int_{A, \Req(X)}(X), \qquad
 \Int^\gamma_A(X) := \Int_A(X^\gamma)
 \end{leftdisplay}
 for a completion $\gamma$, and $\pz \Int_A(X)$ for the set of its classes.
@@ -403,11 +421,11 @@ a programme $X'$. Let $\phi$ be a bijection from the instances of $\Gamma$
 to those of $\Gamma'$, and $s_v \colon p(x_v) \to p'(x'_{\phi(v)})$ a
 morphism of $\Rc$ for each instance $v$, such that the map
 $\hat s \colon (v, r) \mapsto (\phi(v), s_v(r))$ carries the links of
-$\Gamma$ onto those of $\Gamma'$. Then, for every set of symbols $A$ and set
-of expressions $O$:
+$\Gamma$ onto those of $\Gamma'$. Then, for every set of symbols $A$ and
+requirement $\selr$:
 \begin{enumerate}
 \item $\Gamma$ is admissible on $A$, connected, solvable, or complete on $A$
-  relative to $O$ exactly when $\Gamma'$ is;
+  relative to $\selr$ exactly when $\Gamma'$ is;
 \item if $\Gamma$ is solvable, $\hat s$ restricted to the unlinked
   occurrences is a morphism $\res(\Gamma) \to \res(\Gamma')$ of $\Rc$.
 \end{enumerate}
@@ -425,11 +443,11 @@ resolution (Lemma~\ref{lem:stellar-system}): contracting commutes with
 renaming the positions.
 
 \begin{proposition}[The residual functor]\label{prop:groupoid}
-Let $X$ be a programme, $A$ a set of symbols and $O$ a set of expressions.
+Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
 \begin{enumerate}
-\item $\Int_{A,O}(X)$ is a groupoid with finite hom-sets. An interaction
-  isomorphic to an accepted one is accepted.
-\item The residual is a functor $\res \colon \Int_{A,O}(X) \to \Rc$. It
+\item $\Int_{A,\selr}(X)$ is a groupoid with finite hom-sets. An
+  interaction isomorphic to an accepted one is accepted.
+\item The residual is a functor $\res \colon \Int_{A,\selr}(X) \to \Rc$. It
   sends $\Gamma$ to $\res(\Gamma)$, whose positions are the unlinked
   occurrences of $\Gamma$, and an isomorphism to the restriction of its
   occurrence map.
@@ -461,7 +479,7 @@ programme
 X_A := \Int_A(X),
 \end{leftdisplay}
 with the functor $\res$, the weights and degrees of
-Proposition~\ref{prop:groupoid}(3), and the obligations $\ob(X)$. For a
+Proposition~\ref{prop:groupoid}(3), and the requirement $\Req(X)$. For a
 completion $\gamma$, $X^\gamma_A := (X^\gamma)_A$. A skeletal presentation
 of $X_A$ chooses one interaction $\delta_\kappa$ in each class $\kappa$; it
 has one labelled list $\res(\delta_\kappa)$ for each class, with the weight
@@ -472,8 +490,8 @@ $X_A + Y$ is $(X_A) + Y$.
 \end{definition}
 
 \begin{proposition}\label{prop:execution-programme}
-$X_A$ is a programme, with $\ob(X_A) = \ob(X)$, and every label of $X_A$ is
-a label of $X$.
+$X_A$ is a programme, with $\Req(X_A) = \Req(X)$, and every label of $X_A$
+is a label of $X$.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -481,10 +499,11 @@ a label of $X$.
 Proposition~\ref{prop:groupoid} gives the groupoid with finite hom-sets,
 the functor $\res$, and weights and degrees constant on classes. The labels
 of $\res(\Gamma)$ are labels of the lists $p(x_v)$, unchanged by
-unification, so they lie in $\ob(X)$, which is $\ob(X_A)$.
+unification, so what they require lies in $\Req(X)$, which is
+$\Req(X_A)$.
 \end{proof}
 
-So execution keeps the obligations and the representation invariant. The
+So execution keeps the requirement and the representation invariant. The
 objects of $X_A$ are the accepted interactions themselves, and no
 representative is chosen. The groups of the residual programme are data
 that its residuals do not determine (Example~\ref{ex:symmetry}). Executing
@@ -492,9 +511,10 @@ $X$ and $Y$ together on $A$ is $(X + Y)_A$, so composition needs no
 notation of its own.
 
 Execution does not eliminate $A$. Under structural maximality an
-occurrence on $A$ with no partner among the obligations survives in a
-residual; under completeness none does, since every occurrence on $A$ is
-required. In both cases the obligations on $A$ stay in $\ob(X_A)$. The
+occurrence on $A$ whose label is not required survives in a residual;
+under completeness none does, since every occurrence on $A$ is required.
+In both cases the literals of the requirement on $A$ stay in $\Req(X_A)$.
+The
 execution of a plain programme has infinitely many classes as soon as one
 accepted interaction has a link on a cycle:
 
@@ -515,9 +535,9 @@ not be trees: the cycles $\delta_k$ of Section~\ref{remember:symmetries}
 are accepted.
 
 \begin{corollary}[Residuals never link]\label{cor:exposed}
-Let $X$ be a programme, $A$ a set of symbols, $O$ a set of expressions
-containing $\ob(X)$, and $\Gamma$, $\Gamma'$ interactions over $X$
-accepted on $A$ relative to $O$,
+Let $X$ be a programme, $A$ a set of symbols, $\selr$ a requirement
+containing $\Req(X)$, and $\Gamma$, $\Gamma'$ interactions over $X$
+accepted on $A$ relative to $\selr$,
 with an unlinked occurrence $o$ of $\Gamma$ and an unlinked occurrence $o'$
 of $\Gamma'$ whose values are literals. Then
 \begin{leftdisplay}
@@ -532,9 +552,10 @@ Suppose $e_o[\theta_\Gamma] \dual e_{o'}[\theta_{\Gamma'}]$ and
 $\sym(e_o) \in A$. By Fact~\ref{fact:descent}, $e_o \dual e_{o'}$. By
 \textup{(W1)}, $e_o$ and $e_{o'}$ are instances of the labels $\ell_o$ and
 $\ell_{o'}$, so $\ell_o \dual \ell_{o'}$, again by Fact~\ref{fact:descent}.
-The label $\ell_{o'}$ lies in $\ob(X) \subseteq O$ by the representation
-invariant. So $\ell_o \in \Req_A(O)$, and $o$ is required; yet it is
-unlinked in the complete interaction $\Gamma$.
+The label $\ell_{o'}$ is a label of $X$, so
+$\ell_o \in \Req(\{\ell_{o'}\}) \subseteq \Req(X) \subseteq \selr$, by the
+representation invariant. So $o$ is required on $A$; yet it is unlinked in
+the complete interaction $\Gamma$.
 \end{proof}
 
 The last two steps of the proof show the same for the labels: no two
@@ -551,7 +572,7 @@ execution reads.
 An \emph{equivalence over $\Rc$}, $(G, a) \colon X \to Y$, is an
 equivalence of groupoids $G \colon X \to Y$ with a natural isomorphism
 $a \colon p_X \Rightarrow p_Y \circ G$, such that $G$ keeps weights and
-degrees and $\ob(X) = \ob(Y)$. We write $X \simeq Y$ when there is one.
+degrees and $\Req(X) = \Req(Y)$. We write $X \simeq Y$ when there is one.
 \end{definition}
 
 A programme is equivalent over $\Rc$ to each of its skeletal presentations:
@@ -559,13 +580,14 @@ the inclusion of the chosen objects is an equivalence, with $a$ the
 identity. Two skeletal presentations are equivalent over $\Rc$ exactly when
 a bijection of their indices carries each labelled list to a variant, by a
 morphism $a_j$ of $\Rc$, and keeps weights, degrees, and groups with their
-actions up to conjugation by $a_j$, and the obligations are equal. Sums
+actions up to conjugation by $a_j$, and the requirements are equal. Sums
 respect $\simeq$: if $X \simeq X'$, then $X + Y \simeq X' + Y$.
 
 \begin{lemma}[Execution respects equivalence]\label{lem:A2}
 Let $(G, a) \colon X \to Y$ be an equivalence over $\Rc$. For every set of
-symbols $A$ and set of expressions $O$, $G$ induces an equivalence
-$G_* \colon \Int_{A,O}(X) \to \Int_{A,O}(Y)$ over $\Rc$, through $\res$,
+symbols $A$ and requirement $\selr$, $G$ induces an equivalence
+$G_* \colon \Int_{A,\selr}(X) \to \Int_{A,\selr}(Y)$ over $\Rc$, through
+$\res$,
 that keeps weights and degrees. In particular $X_A \simeq Y_A$.
 \end{lemma}
 % status: by hand, proof in the paper
@@ -585,10 +607,10 @@ another list of the same configuration changes no execution, up to
 equivalence over $\Rc$.
 
 \begin{definition}[Forgetting]\label{def:forget}
-For a programme $X$ with a skeletal presentation $(L, O, w, G)$,
+For a programme $X$ with a skeletal presentation $(L, \selr, w, G)$,
 \begin{enumerate}
 \item $X^\flat$ is $X$ with its groups forgotten: the skeletal presentation
-  $(L, O, w, 1)$, with trivial groups;
+  $(L, \selr, w, 1)$, with trivial groups;
 \item $r(X)$ is the plain programme of its values: the list of the values
   of $L_j$, for each index $j$.
 \end{enumerate}
@@ -600,26 +622,27 @@ with its weight and the trivial group, and $r(X_A)$ is the plain programme
 of the plain residuals of the classes, one clause for each class; for a
 plain programme under completeness, it is $r(P^{\cp}_A)$ of
 Definition~\ref{calculus:completeness}. Feeding back $r(X_A)$ forgets
-labels, obligations, weights and groups at once.
+labels, weights and groups at once, and keeps of the requirement only what
+the values require.
 
-\subsection{Obligations after execution}\label{remember:after}
+\subsection{The requirement after execution}\label{remember:after}
 
-Obligations decide the requirement of every label, including the labels
-that a context brings. So two sets of obligations behave alike in every
+The requirement decides whether each label is required, including the
+labels that a context brings. So two presentations behave alike in every
 context exactly when they require the same literals, among all literals and
 not only among the labels present.
 
-\begin{proposition}[Equivalent obligations]%
+\begin{proposition}[Equivalent presentations]%
 \label{prop:obligations-equivalent}
 Let $O$ and $O'$ be sets of expressions and $A$ a set of symbols. The
 following are equivalent.
 \begin{enumerate}
 \item $\Req_A(O) = \Req_A(O')$: the same literals on $A$ have a partner in
   $O$ as in $O'$.
-\item For every set of expressions $O''$, every programme $Y$ and every
+\item For every requirement $\selr$, every programme $Y$ and every
   interaction $\Gamma$ over $Y$, $\Gamma$ is accepted on $A$ relative to
-  $O \cup O''$ exactly when it is accepted on $A$ relative to
-  $O' \cup O''$.
+  $\Req(O) \cup \selr$ exactly when it is accepted on $A$ relative to
+  $\Req(O') \cup \selr$.
 \item For every literal $\ell$ on $A$, the interaction with one instance of
   the list $[\ell]$, labelled by itself, and no link is accepted on $A$
   relative to $O \cup \{\ell\}$ exactly when it is accepted relative to
@@ -632,10 +655,11 @@ an instance, can only add required literals.
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) implies (2): only completeness depends on the obligations, and
-$\Req_A(O \cup O'') = \Req_A(O) \cup \Req_A(O'')$, which is
-$\Req_A(O' \cup O'')$ by (1). (2) implies (3), taking $Y = [\ell]$ and
-$O'' = \{\ell\}$. (3) implies (1): no literal is complementary to itself,
+(1) implies (2): only completeness depends on the requirement, and by (1)
+the literals on $A$ of $\Req(O) \cup \selr$ are those of
+$\Req(O') \cup \selr$. (2) implies (3), taking $Y = [\ell]$ and
+$\selr = \Req(\{\ell\})$. (3) implies (1): no literal is complementary to
+itself,
 so $\ell \in \Req_A(O \cup \{\ell\})$ exactly when $\ell \in \Req_A(O)$;
 and the interaction of (3), with its one unlinked occurrence of label
 $\ell$, is accepted exactly when $\ell$ is not required. For the last
@@ -644,69 +668,81 @@ Fact~\ref{fact:descent}, so every partner of an instance of $o_0$ is a
 partner of $o_0$.
 \end{proof}
 
-In particular, on every set of symbols $A$, the obligations
-$\{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$ of completeness are equivalent
-to the set of all literals, and to $\{ f^+(x), f^-(x) : f \in A \}$: every
-literal $f^s(t)$ with $f \in A$ has the partner $f^{\bar s}(x)$, which lies
-in each of the three sets, so each requires every literal on $A$. So a
-programme carries obligations, which fix the requirement in every
-extension, and not a set of required labels; a comparison of the labels
-present does not give this equivalence (Appendix~\ref{app:obligations},
-which also describes its classes by normal forms and decides it over a
-finite set of symbols).
+In particular, on every set of symbols $A$, the presentation
+$\{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$ of $\selr_{\cp}$ is
+equivalent to the set of all literals, and to
+$\{ f^+(x), f^-(x) : f \in A \}$: every literal $f^s(t)$ with $f \in A$ has
+the partner $f^{\bar s}(x)$, which lies in each of the three sets, so each
+requires every literal on $A$. So a programme carries a requirement, a set
+of literals that fixes which labels are required in every extension, and
+not a set of required labels; a comparison of the labels present does not
+give this equivalence. Appendix~\ref{app:obligations} describes the
+presentations of one requirement by normal forms, and decides over a
+finite set of symbols whether two finite sets of expressions present the
+same requirement.
 
-The support grows: a sum unites the obligations, and an execution keeps
-them while its residuals may lose labels. Part of what accumulates can
-never act again, and may be removed.
+The requirement grows: a sum unites the requirements, and an execution
+keeps the requirement while its residuals may lose labels. Part of what
+accumulates can never act again, and may be removed.
 
-\begin{definition}[Inert obligations]\label{def:inert}
-Let $H'$ be a set of symbols. An expression $e$ of the support of a
-programme $X$ is \emph{inert} in $X$ for $H'$ when it is a plain term, or a
-literal whose symbol is in $H'$ and to which no label of $X$ is
-complementary.
+\begin{definition}[Pruning]\label{def:inert}
+Let $H'$ be a set of symbols and $X$ a programme. A requirement $\selr'$ is
+a \emph{pruning} of $\Req(X)$ for $H'$ when it contains
+$\Req(\labels(X))$, the requirement of the labels of $X$, and agrees with
+$\Req(X)$ off $H'$ and at the labels of $X$: a literal whose symbol is not
+in $H'$, or which is a label of $X$, lies in $\selr'$ exactly when it lies
+in $\Req(X)$. Then $X$ with the requirement $\selr'$ is a \emph{pruning} of
+$X$ for $H'$.
 \end{definition}
 
 \begin{lemma}[Pruning]\label{lem:pruning}
-Removing from $X$ expressions of its support that are inert for $H'$
-changes no interaction groupoid $\Int_B(X + W)$ with $W$ free of $H'$, nor
-any programme obtained from $X$ by sums with such programmes and by
-executions, up to the same removal.
+Let $X'$ be a pruning of a programme $X$ for a set of symbols $H'$. Then
+$\Int_B(X' + W) = \Int_B(X + W)$ for every set of symbols $B$ and every
+programme $W$ free of $H'$, with the same objects, isomorphisms, residuals,
+weights and degrees. Moreover $X' + W$ is a pruning of $X + W$ for $H'$, and
+$X'_B$ one of $X_B$; so the same holds for the programmes obtained from
+$X'$ and from $X$ by the same sums with programmes free of $H'$ and the
+same executions.
 \end{lemma}
 % status: by hand, proof in the paper
 
-Obligations act only through complementarity with labels; the labels that
-can occur later are those of $X$ and of programmes free of $H'$, and an
-inert expression is complementary to none of them. The proof is in
+A requirement acts only at the labels of occurrences. The labels that can
+occur later are those of $X$ and of programmes free of $H'$, which are not
+literals on $H'$, and at these the two requirements agree. The proof is in
 Appendix~\ref{proofs-calculus:after}.
 
 \begin{proposition}[Executing private symbols]\label{prop:private-execution}
 Let $P$ be a plain programme and $H$ a set of symbols. The labelled lists
 of $P_H$ are the residuals of the classes of $P$ on $H$, each unlinked
 occurrence carrying its value under the principal unifier and, as its
-label, the expression of $P$ at that occurrence; its obligations are the
-expressions of $P$; and every expression of $P$ that is a plain term, or a
-literal on $H$, is a label of $P_H$ or inert in $P_H$ for $H$. So, by
-Lemma~\ref{lem:pruning}, the obligations may be pruned to the labels of
-$P_H$ and the literals of $P$ whose symbol is not in $H$,
-$\lit_{\Sym \setminus H}(P)$.
+label, the expression of $P$ at that occurrence; its requirement is
+$\Req(P)$; and no label of $P_H$ on $H$ lies in $\Req(P)$. So the
+requirement presented by the labels of $P_H$ and the literals of $P$ whose
+symbol is not in $H$,
+\begin{leftdisplay}
+\Req\bigl(\labels(P_H) \cup \lit_{\Sym \setminus H}(P)\bigr) =
+\Req(\labels(P_H)) \cup \Req_{\Sym \setminus H}(P),
+\end{leftdisplay}
+is a pruning of $\Req(P)$ for $H$, and by Lemma~\ref{lem:pruning} it may
+replace $\Req(P)$ beside every programme free of $H$.
 \end{proposition}
 % status: partly Lean: the labelled lists (EnrichedObject.embedding and
 % the declarations of Proposition prop:embedding), at main 8438f77d; by
-% hand: the obligations and their inertness, proof in the paper
+% hand: the requirement and its pruning, proof in the paper
 
 A label of $P_H$ on $H$ sits at an unlinked occurrence of an interaction
 complete relative to the expressions of $P$, so it is complementary to none
 of them; this is the whole argument, given in
-Appendix~\ref{proofs-calculus:after}, which also shows that later
-executions add to the support only what is inert
+Appendix~\ref{proofs-calculus:after}, which also shows that after later
+executions the requirement may be pruned again
 (Lemma~\ref{lem:support-after-execution}). Lean defines this pruned
 programme, with the groups forgotten, as the execution of a plain programme
 on its private symbols, and does not state its identification with
-$(P_H)^\flat$. The example below shows the labels and the obligations
+$(P_H)^\flat$. The example below shows the labels and the requirement
 restoring what plain staging lost in the lost-eligibility examples of
 Section~\ref{sec:problem}.
 
-\begin{example}[Labels and obligations at work]\label{ex:labels-at-work}
+\begin{example}[Labels and requirements at work]\label{ex:labels-at-work}
 \leavevmode
 \begin{enumerate}
 \item \emph{Labels.} Take the instantiation example,
@@ -718,13 +754,15 @@ Section~\ref{sec:problem}.
   The execution on $\sy c$ has the class
   $[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, so $P_{\sy c}$
   has the one labelled list $[(\sy e^+(\sy a) \mid \sy e^+(x))]$, and its
-  obligations are the expressions of $P$,
+  requirement is the one that the expressions of $P$ present,
   \begin{leftdisplay}
-  \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\},
+  \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\}.
   \end{leftdisplay}
-  whose literals $\sy c^-(x)$ and $\sy c^+(\sy a)$ form the support and are
-  inert for $\sy c$, since no label is complementary to them; pruned, the
-  obligations are $\{\sy e^+(x)\}$. Against $T$, the label $\sy e^+(x)$ is
+  Its literals on $\sy c$, which $\sy c^-(x)$ and $\sy c^+(\sy a)$
+  require, are not labels, and the label $\sy e^+(x)$ requires none of
+  them; pruned for $\sy c$, the requirement is the one that
+  $\{\sy e^+(x)\}$ presents, the literals $\sy e^-(t)$ for all terms $t$.
+  Against $T$, the label $\sy e^+(x)$ is
   complementary to $\sy e^-(\sy b)$, so neither that list nor
   $[\sy e^-(\sy b)]$ is complete alone, and the interaction linking them is
   not solvable, since the values $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$ have
@@ -736,14 +774,15 @@ Section~\ref{sec:problem}.
   \end{leftdisplay}
   whereas feeding back the plain residual $[\sy e^+(\sy a)]$, as a plain
   programme, gives $[\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$.
-\item \emph{Support.} Take the drop-out example,
+\item \emph{Requirement.} Take the drop-out example,
   Example~\ref{ex:eligibility}(2): $P = K + G$ and $T = [\sy e^-]$. The
   execution on $\sy c$ drops $K$, so $P_{\sy c}$ has the one clause $G$,
-  labelled by itself, and as obligations the expressions of $P$, of which
-  $\sy c^-$ and $\sy c^+$ are inert for $\sy c$; pruned, the obligations
-  are $\{\sy e^+, \sy b^+, \sy b'^+\}$. Against $T$, the literal $\sy e^-$
-  is complementary to the obligation $\sy e^+$ but to no literal of $G$, so
-  $[\sy e^-]$ is never complete, while $G$ is:
+  labelled by itself, and the requirement that the expressions of $P$
+  present; pruned for $\sy c$, it is the one that
+  $\{\sy e^+, \sy b^+, \sy b'^+\}$ presents. Against $T$, the literal
+  $\sy e^-$ lies in it, required by the expression $\sy e^+$ of $K$, but is
+  complementary to no literal of $G$, so $[\sy e^-]$ is never complete,
+  while $G$ is:
   \begin{leftdisplay}
   r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = G = r\bigl((P + T)_{\Sym}\bigr),
   \end{leftdisplay}
@@ -751,7 +790,7 @@ Section~\ref{sec:problem}.
 \end{enumerate}
 \end{example}
 % status: partly Lean: item 1 for the pruned form of P_c, with the
-% obligations {e^+(x)}, given as computed here by hand
+% requirement presented by {e^+(x)}, given as computed here by hand
 % (EnrichedLabels.hidden): [d] is the only class against T
 % (EnrichedLabels.class_eq_dClass), and r((P + T)_S) = [d]
 % (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the
@@ -773,8 +812,9 @@ here: $[\sy d]$ is the only class against $T$, on both sides.
 \node[ts star, anchor=west] (lab) at ($(out)+(4mm,0)$)
   {$(\sy e^+(\sy a) \mid \sy e^+(x))$};
 \node[ts note, anchor=north west] at ($(lab.south west)+(0,-2mm)$)
-  {obligations $\{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\}$;\\
-  pruned, $\{\sy e^+(x)\}$};
+  {requirement presented by\\
+  $\{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\}$;\\
+  pruned, by $\{\sy e^+(x)\}$};
 \node[ts star, anchor=west] (lab2) at (0,-27mm)
   {$(\sy e^+(\sy a) \mid \sy e^+(x))$};
 \node[ts star, right=12mm of lab2] (eb) {$\sy e^-(\sy b)$};
@@ -789,8 +829,9 @@ here: $[\sy d]$ is the only class against $T$, on both sides.
 \caption{Labels at work (Example~\ref{ex:labels-at-work}(1)). Top:
 executing $P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ on $\sy c$
 keeps the expression $\sy e^+(x)$ as the label of the value
-$\sy e^+(\sy a)$, and among the obligations, with the other expressions of
-$P$, which are inert. Bottom: against $[\sy e^-(\sy b)] + [\sy d]$ the label
+$\sy e^+(\sy a)$, and the requirement that the expressions of $P$ present,
+whose literals on $\sy c$ may be pruned. Bottom: against
+$[\sy e^-(\sy b)] + [\sy d]$ the label
 is still complementary to $\sy e^-(\sy b)$, so neither list is complete
 alone, and the interaction linking them is not solvable; as in the direct
 execution of Figure~\ref{fig:instantiation}, $[\sy d]$ is the only class.}
@@ -798,7 +839,7 @@ execution of Figure~\ref{fig:instantiation}, $[\sy d]$ is the only class.}
 \end{figure}
 
 Execution that remembers keeps, beside the values, the labels, the
-obligations and the symmetries, and it is again a programme, so it can be
+requirement and the symmetries, and it is again a programme, so it can be
 executed again beside a context. Under completeness the sets of plain
 residuals need no labels; under structural maximality all three are needed.
 Whether they suffice is the question of Section~\ref{sec:staging}: when the
