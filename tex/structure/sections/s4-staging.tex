@@ -962,6 +962,14 @@ only terms and literals whose symbols are public symbols of literals of
 $P$.
 \end{definition}
 
+Fresh symbols and terms let plain contexts tell their instances apart. The
+cover contexts of Section~\ref{sec:context} mark each instance of a clause
+with a term on a fresh symbol and may chain the instances with literals on
+further fresh symbols; they are plain contexts for modules with no private
+literal in the lists they read, and they see all that contexts with
+trivial groups see on a large class of lists
+(Theorem~\ref{context:thm-support-twists}).
+
 Staging needs less than a context for the symbols of the first stage. When
 a programme $Y$ is added to a programme $X$ before $A$ is executed, two
 conditions keep $Y$ out of the way of the execution on $A$. Together they

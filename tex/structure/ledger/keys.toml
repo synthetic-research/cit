@@ -733,3 +733,180 @@ label = "one-partner:exp-small"
 
 [STR-243]
 label = "one-partner:rigid"
+
+[STR-250]
+label = "context:ex-chain"
+
+[STR-251]
+label = "context:def-forced"
+
+[STR-252]
+label = "context:prop-forced"
+
+[STR-253]
+label = "context:thm-sm-weights"
+
+[STR-254]
+label = "context:prop-sm-limits"
+
+[STR-255]
+label = "context:lem-sparse"
+
+[STR-256]
+label = "context:lem-forced"
+
+[STR-257]
+label = "context:lem-linked"
+
+[STR-258]
+label = "context:lem-contracted"
+
+[STR-259]
+label = "context:lem-readings"
+
+[STR-260]
+label = "context:def-linked-closure"
+
+[STR-261]
+label = "context:thm-sm-counts"
+
+[STR-262]
+label = "context:ex-linked-closure"
+
+[STR-263]
+label = "context:lem-closure"
+
+[STR-264]
+label = "context:lem-closed-sets"
+
+[STR-265]
+label = "context:lem-averaging"
+
+[STR-266]
+label = "context:lem-obligations-seen"
+
+[STR-267]
+label = "context:prop-twists"
+
+[STR-268]
+label = "context:thm-groups-see-more"
+
+[STR-269]
+label = "context:lem-orbit-lengths"
+
+[STR-270]
+label = "context:prop-semiregular-part"
+
+[STR-271]
+label = "context:ex-semiregular-part"
+
+[STR-272]
+label = "context:prop-narrow"
+
+[STR-273]
+label = "plain:prop-semiregular-contexts"
+
+[STR-274]
+label = "plain:cor-semiregular-contexts"
+
+[STR-275]
+label = "context:prop-rigid-both"
+
+[STR-276]
+label = "context:prop-forgetting-stage"
+
+[STR-277]
+label = "context:prop-twist-condition"
+
+[STR-278]
+label = "context:lem-required-labels"
+
+[STR-279]
+label = "context:ex-labels-values"
+
+[STR-280]
+label = "context:lem-shapes"
+
+[STR-281]
+label = "context:lem-rational"
+
+[STR-282]
+label = "context:thm-split-lists"
+
+[STR-283]
+label = "context:lem-block-contexts"
+
+[STR-284]
+label = "context:cor-two-triangles"
+
+[STR-285]
+label = "context:thm-two-triangles"
+
+[STR-286]
+label = "context:lem-relay-attach"
+
+[STR-287]
+label = "context:lem-relay-subdivide"
+
+[STR-288]
+label = "context:thm-relays"
+
+[STR-289]
+label = "plain:lem-readings-hexagon"
+
+[STR-290]
+label = "plain:thm-twists-generate"
+
+[STR-291]
+label = "plain:ex-one-instance"
+
+[STR-292]
+label = "plain:cor-twists-decide"
+
+[STR-293]
+label = "context:thm-support-twists"
+
+[STR-294]
+label = "context:prop-levels"
+
+[STR-295]
+label = "context:ex-support-twist"
+
+[STR-296]
+label = "context:lem-cover-contexts"
+
+[STR-297]
+label = "context:lem-unit-sums"
+
+[STR-298]
+label = "context:ex-split-between"
+
+[STR-299]
+label = "context:thm-split-plain"
+
+[STR-350]
+label = "context:lem-averaged-terms"
+
+[STR-351]
+label = "context:prop-finite-probes"
+
+[STR-352]
+label = "context:lem-leaves"
+
+[STR-353]
+label = "context:thm-leaf-contexts"
+
+[STR-354]
+label = "context:ex-averages-twists"
+
+[STR-355]
+label = "context:lem-whole-copies"
+
+[STR-356]
+label = "context:thm-connected"
+
+[STR-357]
+label = "context:ex-deeper-tree"
+
+[STR-358]
+label = "context:ex-two-components"
