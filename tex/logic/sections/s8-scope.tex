@@ -37,9 +37,10 @@ $\emptyconf$, so at each of the five foci (Theorem~\ref{thm:later}(3)).
 At a focus that accepts $\emptyconf$, \intv\ types characterise them
 exactly when the wire is closed (Theorem~\ref{thm:closed-wire}): among the
 five foci at $\Fe$ only (Theorem~\ref{thm:later}(4) and
-Proposition~\ref{proofs:prop:wire}), and also at the foci $\Fpow$ and
-$\foc_+$ of Section~\ref{sec:observation}
-(Propositions~\ref{proofs:prop:wire}(2) and~\ref{proofs:prop:q-plus}). At
+Proposition~\ref{proofs:prop:wire}), and also at the foci $\Fpow$,
+$\foc_+$ and $\Frec$ of Section~\ref{sec:observation}
+(Propositions~\ref{proofs:prop:wire}(2) and~\ref{proofs:prop:q-plus} and
+Corollary~\ref{proofs:cor:rec}(1)). At
 $\Fone$ they characterise them among the series without plain terms
 (Theorem~\ref{proofs:thm:plain-free}), and not with plain terms
 (Theorem~\ref{thm:plain-terms}). At $\Ffin$, $\FGoI$ and $\Fset$, \intv\
@@ -53,7 +54,13 @@ terms, those of Theorem~\ref{thm:later}(5); at $\Fe$, $\alpha^* \tm
 (Corollary~\ref{cor:compare}(3)). But at every bounded focus that accepts
 a scalar other than $\zs$, such as $\Fone$ and $\Fe$, every series on the
 interface of $D^* \tm D$ is a uniform point in \tgt\ types
-(Theorem~\ref{thm:collapse}(2)). Most of these differences are read off
+(Theorem~\ref{thm:collapse}(2)). In the third class, \tgt\ types
+characterise the proofs of every unit-free formula at $\foc_+$, at the
+other foci that Theorem~\ref{proofs:thm:every-formula}(3) and
+Corollary~\ref{proofs:cor:every-formula} cover, and at $\Frec$
+(Theorem~\ref{proofs:thm:rec-tight}); at some foci of the class they
+fail (Corollary~\ref{proofs:cor:third-class}(2)), and at $\Fpow$ it is
+open. Most of these differences are read off
 how the focus treats the scalars (Section~\ref{sec:observation}): an
 absorbed scalar acts on the uniform points of \intv\ and \tgt\ types
 (Proposition~\ref{prop:absorbed-act}), boundedness collapses $D^* \tm D$
@@ -158,7 +165,15 @@ every family of series that satisfies the rules of execution; and parts of
 the results of Sections~\ref{sec:observation} and~\ref{sec:types} on
 polars, closed predicates and types, for a category with a focus in place
 of $\Prog$. That the series at~$1$ form such a family, so that $\Prog$
-at~$1$ is an instance, is proved in Lean as well. The other results are
+at~$1$ is an instance, is proved in Lean as well. So are seven results of
+Section~\ref{sec:proofs}, on the series at~$1$: Lemma~\ref{lem:stars},
+Theorem~\ref{proofs:thm:rec-tight} and
+Corollary~\ref{proofs:cor:rec-count} in full, and in part
+Proposition~\ref{prop:uniform}, its part~(1) for \tgt\ types,
+Lemma~\ref{lem:nets-uniform}, for \tgt\ types and without its clause on
+mix nets, Lemma~\ref{proofs:lem:rec-count}, its parts~(1) and~(2) and
+part of~(3), and Lemma~\ref{proofs:lem:rec-blocks}, its parts~(1)
+and~(2). The other results are
 proved by hand only, and the computed checks of
 Appendix~\ref{app:checks} test some of them on examples.
 % status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
@@ -168,7 +183,8 @@ Appendix~\ref{app:checks} test some of them on examples.
 % Contraction.AtOne.CalculusProg.symmetricCategory and
 % Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols,
 % Contraction.AtOne.CalculusProg.homEquiv and
-% Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2
+% Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and seven
+% results of Section 5, with the Lean names that their own statuses give
 
 % ---------------------------------------------------------------------------
 \subsection{Related work}\label{sec:related}
@@ -329,7 +345,7 @@ and $\alpha^* \tm \alpha$ alone decides
 (Theorem~\ref{proofs:thm:every-formula}). So it is at the foci that isolate
 a configuration $E_0 \ne \emptyconf$ and stack on a shift set along it,
 such as $\foc_+^{\mathrm{sw}}$, which has no shift set along $\emptyconf$
-and adds with no gain (Lemma~\ref{proofs:lem:shape}(3) and
+and adds along $\emptyconf$ with no gain (Lemma~\ref{proofs:lem:shape}(3) and
 Corollary~\ref{proofs:cor:every-formula}(4)); and at the foci that
 isolate a configuration, add along it with a gain from some level and
 accept multiples of it that take no interval of values, such as
@@ -569,8 +585,6 @@ open is the following.
   (Corollary~\ref{proofs:cor:pow-closure}), so the question lies in the
   interpretations, not in the closure. Do \tgt\ types characterise the
   proofs of every formula at $\Fpow$?
-\item Do they characterise the proofs at the record foci over sets of
-  weights other than $\{1\}$?
 \item At $\Fpow$, is every \tgt\ type with outcomes of degree~$2$ at two
   ground terms and of rank one lossless, so that $D(A, B)$ and $D(B, A)$
   are degenerate for every \tgt\ type $B$ when $A$ is such a type? Is it
@@ -589,8 +603,9 @@ open is the following.
 
 \paragraph{The closed wire.}
 Which foci close the wire? Among the five foci only $\Fe$, and also
-$\Fpow$ and $\foc_+$ (Propositions~\ref{proofs:prop:wire}
-and~\ref{proofs:prop:q-plus}); at $\Fone$ it is closed among the series
+$\Fpow$, $\foc_+$ and $\Frec$ (Propositions~\ref{proofs:prop:wire}
+and~\ref{proofs:prop:q-plus} and Theorem~\ref{proofs:thm:rec-wire}); at
+$\Fone$ it is closed among the series
 without plain terms. At the foci determined by a weight, three
 obstructions decide: the absorbed scalars, the products $w \rho$ and the
 multiples $\theta w$ (Theorem~\ref{proofs:thm:weight-foci}); so the
@@ -711,12 +726,14 @@ one atom and at most two leaves, and at $\Fconv$ they exclude the convex
 combinations of the proof nets of $(\alpha^{\tp n})^* \tm \alpha^{\tp n}$
 (Proposition~\ref{proofs:prop:rec-foci}); sums of wires are closed at all
 three foci (Corollary~\ref{proofs:cor:rec-wires}). Do \tgt\ types
-characterise the proofs of every formula at $\Fconv$, where the recorded
-block tests fail? Are the uniform points of $F_3$ there its proof nets?
-Under $A_y$, and under every type with an anchored point or test, every
-series is a point of $F_3$ at $\Fconv$
-(Remark~\ref{proofs:rem:record-foci}). At $\Frec^{\{1, 2\}}$, where they
-fail too? At $\Frec^{(0, \infty)}$, the anchored atom excludes the
+characterise the proofs of every formula at the record foci other than
+$\Frec$: at $\Fconv$, where the recorded block tests fail, and at the
+foci $\Frec^\Lambda$ with $\Lambda \ne \{1\}$, among them $\Frec^{\{1,
+2\}}$, where they fail too? Are the uniform points of $F_3$ at $\Fconv$
+its proof nets? Under $A_y$, and under every type with an anchored point
+or test, every series is a point of $F_3$ at $\Fconv$
+(Remark~\ref{proofs:rem:record-foci}). At $\Frec^{(0, \infty)}$, the
+anchored atom excludes the
 reweighted proof nets of every formula with a switching
 whose blocks have at most one leaf $\beta^*$, or at most one leaf $\beta$
 (Remark~\ref{proofs:rem:record-foci}); are the reweighted proof nets of

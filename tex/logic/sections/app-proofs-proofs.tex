@@ -2829,12 +2829,15 @@ When $\foc$ isolates $\emptyconf$ and accepts some $\lambda_0 \emptyconf$
 with $\lambda_0 > 0$, a scalar $l$ tolerated by a shift set $\Theta$ gives
 the accepted scalar $l + j \emptyconf$, with a positive weight on
 $\emptyconf$, so $l = \lambda \emptyconf$ with $\lambda + \Theta \subseteq
-S_\foc$; and an absorbed scalar $r$ gives the accepted scalar $\lambda_0
+S_\foc$, or $l = \infty \emptyconf$ if $\foc$ accepts $\infty
+\emptyconf$; and an absorbed scalar $r$ gives the accepted scalar $\lambda_0
 \emptyconf + r$, so $r$ is a multiple of $\emptyconf$.
 
-(1) For $S_\foc = \{\frac12, 2, 3, \dots\}$, the weights on $\emptyconf$
-of the accepted scalars form $S_\foc$, which includes no interval, so
-$\foc$ is gapped above $0$. As $\lambda + 2 \in S_\foc$ with $\lambda \ge
+(1) As $N_\foc$ is empty and $\foc$ rejects $\infty \emptyconf$, the
+accepted scalars are the $\lambda \emptyconf$ with $\lambda \in S_\foc$,
+and an absorbed scalar is $c \emptyconf$ for a number $c \ge 0$. For
+$S_\foc = \{\frac12, 2, 3, \dots\}$, their weights on $\emptyconf$ form
+$S_\foc$, which includes no interval, so $\foc$ is gapped above $0$. As $\lambda + 2 \in S_\foc$ with $\lambda \ge
 0$ makes $\lambda$ an integer, $\Theta = \{2, 3, \dots\}$ tolerates the
 scalars $n \emptyconf$ for the integers $n \ge 0$, and $\foc$ stacks on
 it. If $S_\foc + c \subseteq S_\foc$ with $c > 0$, then $2 + c$ makes $c$
@@ -2859,14 +2862,22 @@ Theorem~\ref{proofs:thm:d-uniform}(1) and~(2) apply. Every $c \in
 S_\foc$ has $S_\foc + c \subseteq S_\foc$; so if $N_\foc \subseteq
 \{\zs\}$, $\foc$ absorbs $c \emptyconf$ for the $c > 0$ in $S_\foc$, and
 otherwise it absorbs only $\zs$. For the positive rational numbers,
-$S_\foc$ includes no interval, and $S_\foc + c \subseteq S_\foc$ holds
-for $c > 0$ exactly when $c$ is rational.
+$S_\foc$ includes no interval and $\infty \emptyconf$ is rejected, so
+$\foc$ is gapped above $0$; and $S_\foc + c \subseteq S_\foc$ holds for
+$c > 0$ exactly when $c$ is rational.
 
-(3) The set $S_\foc$ is countable, so $\foc$ is gapped above $0$, and $\{1,
-2, \dots\} \subseteq S_\foc$ is a shift set. For $n \ge 1$, $(\sqrt2 - 1)
+(3) The set $\{1, 2, \dots\} \subseteq S_\foc$ is a shift set. For $n
+\ge 1$, $(\sqrt2 - 1)
 + n = (n - 1) + \sqrt2$ lies in $S_\foc$; but $2 \sqrt2 - 1$ does not, as
 $\sqrt2$ is irrational and $n + m \sqrt2 = 2\sqrt2 - 1$ forces $m = 2$
-and $n = -1$.
+and $n = -1$. As $S_\foc + S_\foc \subseteq S_\foc$, the set $\Theta :=
+S_\foc \cap [1, \infty)$ is a shift set. A scalar that it tolerates is
+$c \emptyconf$ with $c \in [0, \infty]$, by the first paragraph. For
+finite $c$ and $c'$ with $c \emptyconf$ and $c' \emptyconf$ tolerated,
+and for $j \in \Theta$, $c' + j$ lies in $\Theta$, so $(c + c') + j \in
+S_\foc$; and a sum with $\infty \emptyconf$ is $\infty \emptyconf$, which
+is tolerated when it occurs. So $L_\Theta + L_\Theta \subseteq L_\Theta$,
+and $\foc$ stacks on $\Theta$.
 
 (4) The accepted scalars with a positive weight on $\emptyconf$ have the
 weights $1, 2, \dots$ on $\emptyconf$ and $0$ or $1$ on $[\nil]$, and the
@@ -3039,8 +3050,9 @@ $\foc_{\mathrm{sw}}$ accepts. So $D(H', H')$ has a point and a test. \qed
 Let $\foc$ add with the gain $\kappa$ from the level $\sigma_0$, let $S'$
 be the set of the numbers of $S_\foc$ that are at least $\sigma_0$, and
 $T := S' + \kappa$. Then $S' + T \subseteq S'$ and $T + T \subseteq T$,
-by the gain. Fix $s_0 \in S'$, so that $s_0 > 0$, let $\mu := s_0 +
-\kappa \in T$, and fix a ground term $t$ and five distinct ground terms
+by the gain. Fix $s_0 \in S'$ with $s_0 > 0$, which exists, as $S'$ is
+not empty and $2 s + \kappa \in S'$ for every $s \in S'$; let $\mu := s_0
++ \kappa \in T$, and fix a ground term $t$ and five distinct ground terms
 $t_0, \dots, t_4$, the states. Let $s^*$ be a scalar of $N_\foc$, or
 $s^* := \zs$, and
 \begin{leftdisplay}
@@ -3065,15 +3077,16 @@ configuration algebra, as each literal of $C$ is capped by its own
 instance of a clause $[\sy a^+(t), E]$. As $x \circ u_1$ has a weight at
 least $\mu > 0$ on $\emptyconf$, it is accepted only if it is a multiple
 of $\emptyconf$. So the tests of $A$ are the series $x$ with $\lfree(x)
-= l \emptyconf$ for a number $l \ge 0$, with $[p_C] = \emptyconf$ for
+= l \emptyconf$ for an $l \in [0, \infty]$, with $[p_C] = \emptyconf$ for
 each visible $C$ with $x(C) > 0$, with
 \begin{leftdisplay}
-&t(x) := \mu + l + W(x) \in S_\foc, \qquad W(x) := \textstyle\sum_C
-  x(C) \, s_0^{k_C},
+&t(x) := \mu + l + W(x) \in S_\foc \cup \{\infty\}, \qquad W(x) :=
+  \textstyle\sum_C x(C) \, s_0^{k_C},
 \end{leftdisplay}
-over the visible clauses $C$, and with $x \circ Q = l \emptyconf +
-\sum_C x(C) \, (s^*)^{k_C}$ accepted. As $t(x) \ge \mu > \sigma_0$, then
-$t(x) \in S'$. If $s^* \in N_\foc$, the series $[\sy a^-(t)]$ is a test,
+over the visible clauses $C$, where $t(x) = \infty$ only if $\foc$
+accepts $\infty \emptyconf$, and with $x \circ Q = l \emptyconf + \sum_C
+x(C) \, (s^*)^{k_C}$ accepted. As $t(x) \ge \mu > \sigma_0$, then $t(x)
+\in S' \cup \{\infty\}$. If $s^* \in N_\foc$, the series $[\sy a^-(t)]$ is a test,
 as $t([\sy a^-(t)]) = 2 s_0 + \kappa \in S'$, and it meets $Q$ in $s^*$.
 If $s^* = \zs$, let $l \in S_\foc$; the numbers $k s_0 + (k - 1)
 \kappa$, for $k \ge 1$, lie in $S'$, by induction, so some $s \in S'$ is
@@ -3154,9 +3167,11 @@ that all go through $K$, in $x_1 \circ Q$ if $g_1 = Q$, and in $t(x_1)
 \Phi_n &= \bigl(t(x_1) + m_1\bigr) + \textstyle\sum_{i = 2}^n \bigl(t(x_i)
   + \kappa + m_i\bigr).
 \end{leftdisplay}
-Here $t(x_1) + m_1 \in S' + (\{0\} \cup T) \subseteq S'$, and each later
-term lies in $T + \{0, \mu\} \subseteq T$, so $\Phi_n \in S'$. All these
-scalars are accepted, so $y$ is a test of $B$.
+If every $t(x_i)$ is finite, then $t(x_1) + m_1 \in S' + (\{0\} \cup T)
+\subseteq S'$, and each later term lies in $T + \{0, \mu\} \subseteq T$,
+so $\Phi_n \in S'$; otherwise $\Phi_n = \infty$, and $\foc$ accepts
+$\infty \emptyconf$. All these scalars are accepted, so $y$ is a test of
+$B$.
 
 \emph{Step 5 (the outcomes).} By stability
 (Proposition~\ref{prop:lattice}(1)) and Lemma~\ref{lem:polars}, as in the
@@ -3169,9 +3184,21 @@ meets $Q + x + v_0 + y$ in $y \circ v_1 = x \circ Q$, which is $s^*$ for
 $s^* \in N_\foc$ and $x = [\sy a^-(t)]$, and $l \emptyconf$ for $s^* =
 \zs$ and $x = l \emptyconf + w [\sy a^-(t)]$. As $\foc$ isolates
 $\emptyconf$, the accepted scalars are the $l \emptyconf$ with $l \in
-S_\foc$ and the scalars of $N_\foc$; so every accepted scalar is an
-outcome of $D$, and, by Lemma~\ref{proofs:lem:shifted}, $\pi + r$ is a
-uniform point exactly when $\foc$ absorbs $r$, as in the proof of
+S_\foc$, the scalars of $N_\foc$, and $\infty \emptyconf$ if $\foc$
+accepts it. The last is an outcome of $D$ too. Let both atoms stand for
+the \tgt\ type generated by $\infty \emptyconf$. Its tests are the
+series $x$ with $\lfree(x) = c \emptyconf$ for some $c \in [0, \infty]$,
+as $x \circ \infty \emptyconf = \lfree(x) + \infty \emptyconf$
+(Lemma~\ref{interfaces:lem-scalars}(4)); so $c \emptyconf$ is a test for
+every such $c$, and each point $u$ has $\lfree(u) = \lambda \emptyconf$
+with $(\lambda + c) \emptyconf$ accepted for every $c \in [0, \infty]$.
+So the empty series, which meets each sum $u + x + v + y$ of points and
+tests of the atoms in $\lfree(u) + \lfree(x) + \lfree(v) + \lfree(y)$,
+such a scalar $(\lambda + c) \emptyconf$, is a test of $D$, and it meets
+$\infty \emptyconf + \zs + \infty \emptyconf + \zs$ in $\infty
+\emptyconf$. So every accepted scalar is an outcome of $D$, and, by
+Lemma~\ref{proofs:lem:shifted}, $\pi + r$ is a uniform point exactly
+when $\foc$ absorbs $r$, as in the proof of
 Lemma~\ref{proofs:lem:reach}.
 
 \emph{Along $E_0$.} Let $\foc$ accept only scalars with finite weights,
@@ -3240,11 +3267,14 @@ leaves $\pi$ alone. Outside the third class, $\foc$ absorbs some $r \ne
 \zs$, and $\pi + r$ is a second uniform point, by
 Proposition~\ref{proofs:prop:register-design}.
 
-For $\foc^\theta$ and $\foc^\theta_0$, $S_\foc = \theta + \{0, 1, 2,
-\dots\}$, which includes no interval, and $S_\foc + S_\foc + \kappa
-\subseteq S_\foc$ holds exactly when $\theta + \kappa$ is an integer. At
-$\foc^\theta$, $N_\foc = \{[\nil]\}$, so~(2) applies. At
-$\foc^\theta_0$, $N_\foc = \{\zs\}$; an absorbed $c \emptyconf$ with $c >
+For $\foc^\theta$, $S_\foc = \theta + \{0, 1, 2, \dots\}$, which includes
+no interval, and $S_\foc + S_\foc + \kappa \subseteq S_\foc$ holds exactly
+when $\theta + \kappa$ is an integer; $N_\foc = \{[\nil]\}$, so~(2)
+applies. For $\foc^\theta_0$, which accepts $\zs$, $S_\foc$ is this set
+with $0$ added, and $N_\foc = \{\zs\}$. It adds with the same gain from
+the level $\theta$, though not from the level $0$ when $\theta$ is not an
+integer, so~(1) applies, and $\pi$ is the only uniform point exactly when
+$\foc^\theta_0$ absorbs only $\zs$. An absorbed $c \emptyconf$ with $c >
 0$ keeps $(\theta + n) \emptyconf$ accepted, so $c$ is an integer, and
 $\zs + c \emptyconf$ accepted, so $c \in \theta + \{0, 1, \dots\}$; such
 a $c$ exists exactly when $\theta$ is an integer, $c = \theta$ for one.
@@ -6063,7 +6093,8 @@ has a positive weight on $\emptyconf$, so $\emptyconf + r = \emptyconf$.
 So it lies in the third class, and Theorem~\ref{proofs:thm:every-formula}(3)
 applies. As $S_{\foc_+^{\mathrm{sw}}} = \{1\}$, the focus has no shift
 set along $\emptyconf$, which would hold some $j$ and $2j$, and it adds
-with no gain from any level, as $1 + 1 + \kappa \ne 1$ for $\kappa > 0$.
+along $\emptyconf$ with no gain from any level, as $1 + 1 + \kappa \ne 1$
+for $\kappa > 0$.
 
 (5) The focus meets case~(2) of Lemma~\ref{proofs:lem:shape}, by the
 paragraph after the proof of that case. Let $T$ be the set of the

@@ -161,8 +161,11 @@ Fix a focus $\foc$ and an interface $R$.
 % Contraction.Logic.Prog.intervalAllTestsAdjunction,
 % Contraction.Logic.Prog.intervalAllPointsAdjunction,
 % Contraction.Logic.Prog.tightAllTestsAdjunction and
-% Contraction.Logic.Prog.tightAllPointsAdjunction, at main 01d262a2; by hand:
-% Prog at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars
+% Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an
+% instance, the category Contraction.AtOne.CalculusProg of the sorted series at
+% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, Theorem thm:prog and Lemma
+% interfaces:lem-scalars
 
 \begin{proof}
 (1) There is nothing to check for compatibility. The predicate $\true$ is
@@ -267,8 +270,11 @@ Fix a focus and an interface $R$.
 % Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of
 % symbols, the tight type of the points and tests of (4),
 % Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points
-% and Contraction.AtOne.image_tightTypeOf_tests, at main 01d262a2; by hand:
-% Prog at 1 as an instance, with the dual type on R* in (3), Theorem thm:prog
+% and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an
+% instance, the category Contraction.AtOne.CalculusProg of the sorted series at
+% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, with the dual type on R* in (3), Theorem
+% thm:prog
 
 \begin{proof}
 (1) If $U$ and $X$ are closed and $U \le \pol(X)$, then $U' := \pol(X)$
@@ -344,8 +350,10 @@ isomorphism of categories
 % Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful and
 % Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective, with
 % Contraction.Logic.IntervalType.toArrow and
-% Contraction.Logic.IntervalType.toArrowFullyFaithful, at main 01d262a2; by
-% hand: Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.IntervalType.toArrowFullyFaithful, with Prog at 1 as an
+% instance, the category Contraction.AtOne.CalculusProg of the sorted series at
+% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, Theorem thm:prog
 
 \begin{proof}
 By Theorem~\ref{thm:intervals}(4), $\mathrm{id}_R$ is a map $\ival{U}{U}
@@ -406,8 +414,10 @@ on objects, and let both act on maps as the identity on series.
 % Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff,
 % Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff,
 % Contraction.Logic.CompatibleType.closePointsIntervalAdjunction and
-% Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, at main
-% 01d262a2; by hand: Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, with Prog at 1
+% as an instance, the category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
 
 \begin{proof}
 (1) As $U \le \pol(X)$ and $\pol(X)$ is closed, $\cl(U) \le \pol(X)$, so
@@ -527,8 +537,11 @@ $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 % Contraction.Logic.IntervalType.upAdjunction and
 % Contraction.Logic.IntervalType.lowAdjunction, with identities as units and
 % counits, and the duals, Contraction.Logic.CompatibleType.low_dual and
-% Contraction.Logic.CompatibleType.up_dual, at main 01d262a2; by hand: Prog at
-% 1 as an instance, with the dual type on R*, Theorem thm:prog
+% Contraction.Logic.CompatibleType.up_dual, with Prog at 1 as an instance, the
+% category Contraction.AtOne.CalculusProg of the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, with the dual type on R*, Theorem
+% thm:prog
 
 \begin{proof}
 Under the isomorphism $\CatI \cong \CatE$ of
@@ -634,8 +647,12 @@ types.
 % Contraction.Logic.CompatibleType.isMap_curry_iff, (3) up to the right
 % unitor, Contraction.Logic.CompatibleType.tensorUnitIso, and in (4) the
 % tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.tensor
-% and Contraction.Logic.CompatibleType.IsMap.par, at main 01d262a2; by hand:
-% the rest of (4), proof in the paper, and Prog at 1 as an instance, Theorem
+% and Contraction.Logic.CompatibleType.IsMap.par, with Prog at 1 as an
+% instance, the monoidal closed category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules,
+% Contraction.AtOne.CalculusProg.rigidCategory and
+% Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of
+% (4), proof in the paper, and reading this category as Prog at 1, Theorem
 % thm:prog
 
 \begin{proof}
@@ -717,9 +734,13 @@ types.
 % Contraction.Logic.Prog.intervalPar_eq_ival, (2)
 % Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal
 % closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed
-% and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, at main 01d262a2;
-% by hand: the rest of (3), proof in the paper, and Prog at 1 as an instance,
-% Theorem thm:prog
+% and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as
+% an instance, the monoidal closed category Contraction.AtOne.CalculusProg of
+% the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules,
+% Contraction.AtOne.CalculusProg.rigidCategory and
+% Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of
+% (3), proof in the paper, and reading this category as Prog at 1, Theorem
+% thm:prog
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
@@ -790,11 +811,13 @@ test is $\mathrm{G}(R)$.
 % Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3)
 % that there is no map from the unit to L(I),
 % Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and
-% Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, at main
-% 01d262a2; by hand: (1), in (2) G(R) par B for interval types and the
-% equations for tight types, the rest of (3) and the closing sentence, proof
-% in the paper, and Prog at 1 as an instance, Theorem thm:prog and Lemma
-% interfaces:lem-scalars
+% Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, with Prog at
+% 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% (1), in (2) G(R) par B for interval types and the equations for tight types,
+% the rest of (3) and the closing sentence, proof in the paper, and reading
+% this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
 
 \begin{proof}
 (1) The interfaces of $A \otimes B$, $1$ and $A^*$ are $R \otimes S$, $I$
@@ -884,9 +907,12 @@ for $1 \le k \le n$, be \intv\ types.
 % Contraction.Logic.CompatibleType.low_parUnit,
 % Contraction.Logic.CompatibleType.up_parUnit,
 % Contraction.Logic.CompatibleType.isMap_up_intervalTensor and
-% Contraction.Logic.CompatibleType.isMap_low_intervalPar, at main 01d262a2; by
-% hand: (2) and the last sentence of (1), proof in the paper, and Prog at 1 as
-% an instance, Theorem thm:prog
+% Contraction.Logic.CompatibleType.isMap_low_intervalPar, with Prog at 1 as an
+% instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% (2) and the last sentence of (1), proof in the paper, and reading this
+% category as Prog at 1, Theorem thm:prog
 
 Both parts are read off Theorem~\ref{thm:interval-formulas}(1): (1) as
 $\tp$ and $\tm$ are monotone, and (2) by induction on the bracketing, as
@@ -1030,8 +1056,12 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 % Contraction.Logic.CompatibleType.isTight_parUnit; for Prog over any model of
 % the rules, the first sentence,
 % Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed and
-% Contraction.Logic.Prog.parUnit_eq_ival, at main 01d262a2; by hand: the rest,
-% proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.Prog.parUnit_eq_ival, with Prog at 1 as an instance, the
+% monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% the rest, proof in the paper, and reading this category as Prog at 1,
+% Theorem thm:prog
 
 The maps between the units are scalars, and
 Proposition~\ref{observation:units}(2)--(4) decides them: the identity is a map $\unitm

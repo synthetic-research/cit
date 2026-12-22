@@ -143,7 +143,7 @@ and $T \perp^{\rts} P$ when it has exactly one, whose configuration is
 the \emph{roots} of $P + T$: the plain terms of all its clauses, different
 clauses renamed apart. The indices of $(P + T)_R$ are the classes of its
 accepted interactions. The first two tests read only how many classes
-there are, and with weights a count becomes a number: the
+there are, and with weights a count becomes a total weight: the
 \emph{measurement} of graded series $\sigma$ and $\tau$ on $R$ is
 \begin{leftdisplay}
 \meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
@@ -629,8 +629,10 @@ and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 % Contraction.Logic.Focus.mapsTo_testClosure; at 1, in one set of symbols, for
 % a series that executes part of the interface of its input, the first
 % sentence, Contraction.AtOne.execution_transpose, and that f maps cl(U) into
-% a closed V when it maps U into V, Contraction.AtOne.polarOn_transfer, at
-% main 01d262a2; by hand: Prog at 1 as an instance, Theorem thm:prog
+% a closed V when it maps U into V, Contraction.AtOne.polarOn_transfer, with
+% Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
 
 By staging, both sides of the identity are the scalar $(u + f + y)_{R
 \cup S}$: transfer is staging seen through a focus, as
@@ -691,9 +693,12 @@ $R$, $S$ and $Q$.
 % Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1
 % and their polars as those of this theory, Contraction.AtOne.image_tensor,
 % Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and
-% Contraction.AtOne.image_polar_par, at main 01d262a2; by hand: that the par
-% preserves meets in (3), proof in the paper, and Prog at 1 as an instance,
-% Theorem thm:prog
+% Contraction.AtOne.image_polar_par, with Prog at 1 as an instance, the
+% braided monoidal category Contraction.AtOne.CalculusProg of the sorted series
+% at 1, Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% that the par preserves meets in (3), proof in the paper, and reading this
+% category as Prog at 1, Theorem thm:prog
 
 Stability is transfer (T$'$) along the morphisms $u \otimes
 \mathrm{id}_S \colon S \to R \otimes S$, which send a point $v$ to $u +
@@ -780,9 +785,11 @@ Let $(M, +, 0)$ be a commutative monoid and $\foc$ a predicate on $M$.
 % Contraction.Logic.MonoidFocus.nat_even_counterexample, (4)
 % Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of
 % a category with a focus and a scalar that absorbs on both sides, in place of
-% Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, at main
-% 01d262a2; by hand: Prog at 1 as an instance in (5), Theorem thm:prog and
-% Lemma interfaces:lem-scalars
+% Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, with Prog at
+% 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2; by hand: reading this category as Prog at 1 in (5), Theorem
+% thm:prog and Lemma interfaces:lem-scalars
 
 \begin{proof}
 (1) $0$ is absorbed, and if $c$ and $d$ are absorbed and $\foc(s)$, then
@@ -843,8 +850,11 @@ Fix a focus $\foc$.
 % Contraction.Logic.Focus.id_mem_polar_sums_iff and
 % Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4)
 % Contraction.Logic.Focus.absorbed_of_closed_under_sums and
-% Contraction.Logic.Focus.polar_sums_eq_empty, at main 01d262a2; by hand: Prog
-% at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars
+% Contraction.Logic.Focus.polar_sums_eq_empty, with Prog at 1 as an instance,
+% the category Contraction.AtOne.CalculusProg of the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, Theorem thm:prog and Lemma
+% interfaces:lem-scalars
 
 Each item unfolds the definitions on $I$, where $x \circ u = u + x$: for
 instance, $\pol(\foc)(c)$ says that $\foc(s + c)$ for every accepted $s$,
