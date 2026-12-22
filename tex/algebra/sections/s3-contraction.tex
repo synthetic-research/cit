@@ -4,7 +4,7 @@
 % Notation of this section, shared with [I]: the types and configurations of
 % a contraction system, their types, their groupoid, the averaged value, the
 % family groupoid, and the average over orientations of Section 3.5.
-% Observations print computed results.
+% Observations (declared in the preamble) print computed results.
 \providecommand{\Types}{\mathbb{T}}
 \providecommand{\Confs}{\mathbb{K}}
 \providecommand{\typ}{\operatorname{typ}}
@@ -12,10 +12,6 @@
 \providecommand{\val}{\operatorname{val}}
 \providecommand{\Fam}{\operatorname{Fam}}
 \providecommand{\Avg}{\operatorname{Avg}}
-\ifcsname observation\endcsname\else
-  \theoremstyle{plain}\newtheorem{observation}[theorem]{Observation}%
-  \theoremstyle{remark}
-\fi
 
 Which properties of contraction does the execution formula use? The
 configuration $K := [\sy b^+, \sy b^-, \sy e^+]$ has one pair on $\sy b$,
@@ -668,7 +664,15 @@ and (U) is the existence of principal unifiers. The proof of that fact
 uses only that unifiers compose and that principal ones exist, so it holds
 verbatim for unification modulo any equational theory in which every
 solvable finite set of equations has a principal unifier, a \emph{unitary}
-theory \cite{BaaderSnyder2001}. Contraction does not need terms at all.
+theory \cite{BaaderSnyder2001}. It is a fact about unifiers up to
+instance; a contraction of configurations up to variants needs, besides,
+a principal unifier that is unique up to renaming, or a choice of one.
+Modulo idempotency, $\sy f(x, x) = x$, the equation $x \eqd \sy f(x, y)$
+has the principal unifiers $\{y \mapsto x\}$ and
+$\{x \mapsto \sy f(x', y'), y \mapsto \sy f(x', y')\}$, each an instance
+of the other, which turn the rest $[\sy r^+(x)]$ into the two different
+configurations $[\sy r^+(x)]$ and $[\sy r^+(\sy f(x', y'))]$. Contraction
+does not need terms at all.
 
 \begin{example}[Relational contraction]\label{ex:contraction-relational}
 Let $\mathbb{S}$ be a commutative semiring without zero divisors, such as
@@ -816,15 +820,25 @@ contracting the pair on $\sy b$ afterwards identifies their results; if
 the pair on $\sy b$ is contracted first, the equation becomes
 $\sy f(x, y) \eqd \sy f(v, v)$, which has one (Appendix~\ref{app:proofs-contraction}).
 
+The failure is one of functoriality alone. Given (C1), axioms (C2) and
+(C4) say together that contraction, followed by transport, is a functor to
+vector spaces from the category whose objects are the finite sets of
+positions with their types, and whose morphisms are a matching followed by
+a bijection of the remaining positions that keeps types, composed by
+taking the union of the matchings; the functor sends a set of positions to
+the span of its configurations with those types. Commutative contraction
+keeps (C1)--(C3), so it is this functor that it fails to be.
+
 So staging, the residual form of the correspondence and the first law of
 contraction need (C4), while the correspondence with averaged values holds
 without it. \compI\ gives a system without terms that satisfies
 (C1)--(C3) and (R) and fails (C4): only matchings of at most one pair
 contract there (Proposition ``Each property is needed'' in \compI).
 
-Is commutativity to blame, or lists? Lists: no contraction of ranked lists
-modulo commutativity is staged once it agrees with unification, up to
-weights, on three simple kinds of pair.
+Is commutativity to blame, or lists? Lists, as long as a contraction
+weights only the minimal unifiers: no contraction of ranked lists modulo
+commutativity is staged once it agrees with unification on three simple
+kinds of pair, the third up to weights on its two minimal unifiers.
 
 \begin{remark}[No staged contraction on lists under the two-unifier rule (H1--H3)]\label{rem:contraction-lists}
 Take a linear contraction system with the types, configurations,
@@ -887,6 +901,16 @@ $\alpha = \beta$, a contradiction.
 % The concrete commutative contraction and mean satisfying H1--H3 are not proved in Lean;
 % the conditional instances are Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers
 % and Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean.
+
+The remark leaves two ways out. One records which occurrences a
+contraction identifies, on term graphs; the other stays with lists and
+gives a weight to a third unifier of $\sy f(x, y) \eqd \sy f(u, v)$, which
+is not minimal (Theorem~\ref{thm:contraction-permutation-lists} below).
+Weights that read the whole list open no third way under locality: a
+contraction of ranked lists modulo commutativity that sends each pair to
+a combination of residuals of unifiers, with (C3), (C4), (H1) and (H2),
+is the indicator rule of that theorem, whose third term (H3) excludes
+(Theorem~\ref{thm:contraction-indicator}).
 
 What do lists forget? Suppose that each identification of two occurrences
 of $\sy f$ records the order in which it matches their arguments. Then
@@ -1109,6 +1133,1308 @@ contraction are statements about ranked lists.
 \end{remark}
 % status: by hand, proof in the remark
 
+Associativity and commutativity have a staged contraction too, if lists
+carry a ground solution of their pairs, as term graphs carry their
+witnesses. Let $+$ be associative and commutative, without a unit, and
+call a list \emph{flat} when its arguments and plain terms are sums
+$x_1 + \dots + x_k$, $k \ge 1$, of variables; modulo these axioms a sum is
+the multiset of its variables. A vector $c \in \mathbb N^V$, for a finite
+set $V$ of variables, \emph{solves} a pair with the arguments $s$ and $t$
+when the numbers $c(x)$ of the variables $x$ of $s$, counted with their
+multiplicities, add up to those of $t$; for a finite set $S$ of such
+pairs, the vectors that solve all of them form a submonoid $H_S$ of
+$\mathbb N^V$. Fix a finite set $A$ of \emph{atoms}, constants that occur
+in no list. A ground sum of atoms is a nonzero vector of $\mathbb N^A$,
+its numbers of occurrences of the atoms, and an \emph{annotated list}
+$(K, \rho)$ is a flat list $K$ with such a vector $\rho(x)$ for each of
+its variables $x$, its \emph{annotation}. Read as a matrix
+$\rho \in \mathbb N^{V \times A}$, with a column for each atom, an
+annotation is a ground substitution, which solves a pair exactly when each
+column does. The configurations are the annotated lists up to variants,
+which rename the variables together with their annotations, with
+positions fixed and the types of commutative contraction; the product
+puts the variables of its factors apart. Without annotations, no
+contraction of flat lists that cancels common summands, agrees with
+unification on simpler pairs and has constant weights on the unifiers of
+$x + y \eqd u + v$ is staged (Remark~\ref{rem:contraction-ac-lists}
+below).
+
+\begin{definition}[Factorisations]\label{def:contraction-factorisations}
+Let $H$ be a submonoid of $\mathbb N^V$ and $\rho \in \mathbb N^{V \times
+A}$. The category $\operatorname{Fact}(H, \rho)$ has the objects
+$(Z, C, L)$ made of a finite set $Z$, a matrix $C \in \mathbb N^{V \times
+Z}$ whose columns lie in $H \setminus \{0\}$ and a matrix $L \in \mathbb
+N^{Z \times A}$ whose rows are nonzero, with $CL = \rho$, of which there
+are none unless the columns of $\rho$ lie in $H$; its morphisms
+$(Z, C, L) \to (Z', C', L')$ are the matrices $\tau \in \mathbb N^{Z'
+\times Z}$ with $C = C'\tau$ and $L' = \tau L$, composed as matrices. Let
+$n(h, g)$ be the number of morphisms $h \to g$. A \emph{weighting} gives
+each isomorphism class $[g]$ a number $w(g)$ such that
+\begin{leftdisplay}
+\sum_{[g]} w(g) \, n(h, g) = 1 \quad \text{for every object } h.
+\end{leftdisplay}
+For a finite set $S$ of pairs of flat lists, $\operatorname{Fact}(S,
+\rho) := \operatorname{Fact}(H_S, \rho)$. The \emph{factorisation
+contraction} of an annotated list $(K, \rho)$ along a matching $N$ of
+$K$, whose pairs have the variables $V_N$, is
+\begin{leftdisplay}
+\ctr{(K, \rho)}{N} := \sum_{[f]} w(f) \,
+  \bigl[(K'\theta_f, \; \lambda_f \cup \rho')\bigr],
+\end{leftdisplay}
+over the isomorphism classes of $\operatorname{Fact}(N, \rho_N)$, with its
+weighting $w$, where $\rho_N$ is $\rho$ on $V_N$, $K'$ is the list of the
+positions of $K$ outside $N$, and, for $f = (Z, C, L)$, $\theta_f$ sends
+each $x \in V_N$ to $\sum_{z \in Z} C(x, z) \, z$, with the elements of
+$Z$ as new variables, $\lambda_f$ annotates each $z \in Z$ with the row
+$L(z, \cdot)$, and $\rho'$ is $\rho$ on the other variables of $K$, both
+restricted to the variables of $K'\theta_f$.
+\end{definition}
+
+An object is a factorisation of the annotation through a unifier: the
+substitution $\theta_f$ unifies the pairs of $N$, as the columns of $C$
+solve them, and the ground values $\lambda_f$ of its new variables give
+$\theta_f\lambda_f = \rho_N$. A morphism $\tau \colon h \to g$ makes
+$\theta_h$ the instance of $\theta_g$ that sends each new variable $z'$ of
+$g$ to $\sum_z \tau(z', z) \, z$, and then $\lambda_g = \tau\lambda_h$: $g$
+is the more general of the two. A morphism has no zero row, as the rows of
+$L'$ are nonzero, and no zero column, as the columns of $C$ are nonzero;
+an endomorphism $\tau$ of $(Z, C, L)$ is a permutation, since $L = \tau L$,
+while the entries of $\tau L$ add up to more than those of $L$ unless each
+column of $\tau$ has a single nonzero entry, equal to $1$. So the
+existence of a morphism orders the isomorphism classes, of which there are
+finitely many, as $\rho$ bounds the entries of $C$ and $L$ and the size of
+$Z$; and as $n(h, h) = \lvert\Aut h\rvert \ge 1$, the matrix of the numbers
+$n(h, g)$ is triangular, and the weighting exists and is unique. The object
+whose columns are the nonzero columns of $\rho$, each with the row of its
+atom, has exactly one morphism to every object $(Z, C, L)$, the columns of
+$L$ at these atoms; so the weights add up to $1$. When the arguments of a
+pair are equal, or are a variable $x$ and a sum $t$ without $x$, every
+object has exactly one morphism to the object of the identity, or of
+$\{x \mapsto t\}$, with the annotation on the remaining variables, and the
+weighting is $1$ there and $0$ elsewhere: the pair contracts as in
+unification, as (H1) and (H2) of Remark~\ref{rem:contraction-lists} ask.
+Witnessed contraction (Definition~\ref{def:contraction-witnessed}) reads,
+besides the list, which occurrences an identification matches and in
+which order; factorisation contraction reads a ground solution, and
+weights its factorisations by the morphisms between them. Like witnessed
+contraction (Proposition~\ref{prop:contraction-witnessed}), it is staged.
+
+\begin{theorem}[Factorisation contraction is staged]%
+\label{thm:contraction-factorisations}
+For every finite set $A$ of atoms, annotated lists with factorisation
+contraction form a linear contraction system that satisfies
+\textup{(C1)}--\textup{(C4)}. With a unit $\sy o$, $x + \sy o = x$, the
+same holds when sums may be empty, the empty sum being $\sy o$, and
+annotations lie in $\mathbb N^A$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof composes a factorisation $f$ for a matching $N_1$ with one, $g$,
+for the pairs that a disjoint matching $N_2$ becomes through $\theta_f$,
+and shows that the products of their weights, added up over the pairs
+$(f, g)$ with the same composite, satisfy the equations of the weighting
+of $\operatorname{Fact}(N_1 \cup N_2, \rho)$: the morphisms from an object
+to a composite correspond to pairs of morphisms, one from its part on
+$N_1$ and one from what remains (Appendix~\ref{app:proofs-contraction}).
+It uses that the columns of $C$ and the rows of $L$ are nonzero, never
+that annotations are, which gives the case of a unit. The weights have a
+closed form.
+
+\begin{proposition}[Weights]\label{prop:contraction-factorisation-weights}
+For a submonoid $H$ of $\mathbb N^V$, there are unique integers $e_v$, for
+$v \in H \setminus \{0\}$, the \emph{Euler exponents} of $H$, with
+\begin{leftdisplay}
+\sum_{r \in H} X^r = \prod_{v \in H \setminus \{0\}} (1 - X^v)^{-e_v},
+\qquad X^r := \prod_{x \in V} X_x^{r(x)},
+\end{leftdisplay}
+in the power series in variables $X_x$, $x \in V$. The weighting of
+$\operatorname{Fact}(H, \rho)$ is
+\begin{leftdisplay}
+w(g) = \frac{1}{\lvert\Aut g\rvert} \prod_v (e_v)_{k_v(g)},
+\end{leftdisplay}
+where $k_v(g)$ is the number of columns of $g$ equal to $v$,
+$(e)_k := e (e - 1) \cdots (e - k + 1)$, and $\Aut g$ is the group of the
+permutations $\pi$ of $Z$ with $C\pi = C$ and $\pi L = L$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The \emph{Hilbert basis} $B$ of $H$, the set of its elements that are not
+sums of two nonzero elements, has $e_b = 1$ for $b \in B$, so an object
+with a nonzero weight has each element of $B$ as a column at most once, as
+$(1)_k = 0$ for $k \ge 2$. For the pair $x + y \eqd u + v$, let $c_{xu}$
+be the vector that is $1$ at $x$ and $u$ and $0$ elsewhere, and so on:
+$B$ is $\{c_{xu}, c_{xv}, c_{yu}, c_{yv}\}$, with the one relation
+$c_{xu} + c_{yv} = c_{xv} + c_{yu}$, and the Euler exponents are $1$ on
+$B$, $-1$ at $(1, 1, 1, 1)$ and $0$ elsewhere
+(Appendix~\ref{app:proofs-contraction}). With one atom and all four
+variables annotated $1$, the three objects have the columns $c_{xu}$ and
+$c_{yv}$, the columns $c_{xv}$ and $c_{yu}$, and the column
+$(1, 1, 1, 1)$, with the weights $1$, $1$ and $-1$: each of the two
+minimal unifiers counts the ground solution once, and the unifier that
+identifies all four variables, an instance of both, takes one count away,
+as $\theta_{12}$ does modulo commutativity
+(Theorem~\ref{thm:contraction-permutation-lists} below).
+
+Factorisation contraction does not reduce to the order of the
+factorisations. Let $w^{\le}$ be the function on the isomorphism classes
+of $\operatorname{Fact}(H, \rho)$ with $\sum_{g \ge h} w^{\le}(g) = 1$ for
+every object $h$, summed over the classes $g$ with a morphism $h \to g$:
+the weighting of the order alone, which is unique as the order is finite.
+Say that the two weightings \emph{agree} at $\rho$ when $w = w^{\le}$, that
+is, when $\sum_{g \ge h} w(g) = 1$ for every object $h$.
+
+\begin{proposition}[The order alone]\label{prop:contraction-order-only}
+For the pair $x + y \eqd u + u + v$, with one atom and the annotation
+$(x, y, u, v) = (5, 5, 4, 2)$, the object $g^*$ with the columns
+$(1, 2, 1, 1)$, $(2, 1, 1, 1)$ and $(2, 2, 2, 0)$, each with the row $1$,
+has $w(g^*) = -1$ and $w^{\le}(g^*) = 0$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Each column of $g^*$ has exactly two decompositions into two elements of
+the Hilbert basis, and the objects above $g^*$ with a nonzero weight keep
+or split each column; two ways of splitting all three give the same
+object, which $n(g^*, \cdot)$ counts twice and the order once
+(Appendix~\ref{app:proofs-contraction}). So weighting the factorisations
+by $w^{\le}$ gives another contraction, which differs at the residual of
+$g^*$ when each variable has one more literal, and it is not staged:
+
+\begin{observation}[The order alone is not staged]%
+\label{obs:contraction-order-only}
+The contraction that weights each factorisation by $w^{\le}$ in place of
+$w$ does not satisfy \textup{(C4)} on the list
+$[\sy a^+(p + q + y), \sy a^-(u + v), \sy b^+(u), \sy b^-(s + t)]$, with
+one more literal on each of $p$, $q$, $y$, $v$, $s$ and $t$, annotated
+with one atom by $p = q = y = 2$, $u = v = 3$, $s = 1$ and $t = 2$, either
+on the annotated lists or on the lists that they carry.
+\end{observation}
+% status: computed, brute force against the definitions on this list; not
+% among the checks of the checks appendix
+
+When do the two weightings agree? Let $H$ be finitely generated, as every
+$H_S$ is, with its Hilbert basis $B$. A \emph{decomposition} of $r \in H$
+is a $\gamma \in \mathbb N^B$ with $\sum_b \gamma(b) \, b = r$; call two
+of them \emph{adjacent} when they share an element of $B$, and let
+$m_r + 1$ be the number of classes of the equivalence that adjacency
+generates. Then $r$ is a \emph{Betti degree} when $m_r > 0$, and a
+\emph{minimal} one when no other Betti degree $r'$ has $r - r' \in H$;
+choosing one decomposition $\gamma_r$ of each, the \emph{minimal
+relations} are the vectors $\gamma - \gamma_r \in \mathbb Z^B$, for the
+other decompositions $\gamma$ of the minimal Betti degrees $r$. A
+submonoid $H$ is a \emph{free extension} of a submonoid $H'$ by
+$b_1, \dots, b_m \in H \setminus H'$ and $\beta \in \mathbb N^m$ when
+$r := \sum_i \beta_i b_i$ lies in $H'$ and each element of $H$ is
+$v' + \sum_i \nu_i b_i$ for exactly one $v' \in H'$ and one
+$\nu \in \mathbb N^m$ with $\nu \not\ge \beta$. Let $I_H$ be the kernel of
+the homomorphism $\field[x_b : b \in B] \to \field[X_x : x \in V]$ of
+polynomial rings that sends $x_b$ to $X^b$; then $H$ is a \emph{telescopic
+complete intersection} when $I_H$ is generated by binomials
+$x^{\beta_j} - x^{\alpha_j}$, $j = 1, \dots, c$, with
+$\alpha_j, \beta_j \in \mathbb N^B$, such that the supports of
+$\beta_1, \dots, \beta_c$ are pairwise disjoint and that of $\alpha_j$
+meets none of those of $\beta_j, \dots, \beta_c$.
+
+\begin{theorem}[Agreement]\label{thm:contraction-agreement}
+Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
+\begin{enumerate}
+\item If $H$ is a free extension of $H'$, and the two weightings agree at
+  every annotation for $H'$, they agree at every annotation for $H$. So
+  they agree at every annotation when $H$ is a telescopic complete
+  intersection.
+\item If $F$ is a \emph{face} of $H$, a submonoid that contains $u$ and
+  $v$ whenever $u, v \in H$ and $u + v \in F$, and the columns of $\rho$
+  lie in $F$, then $\operatorname{Fact}(F, \rho) =
+  \operatorname{Fact}(H, \rho)$.
+\item If the minimal relations of $H$ are linearly dependent, the two
+  weightings do not agree at some annotation with one atom.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The minimal relations lie in the lattice
+$\{\gamma \in \mathbb Z^B : \sum_b \gamma(b) \, b = 0\}$ of the relations
+between the elements of $B$, whose rank is $\lvert B\rvert$ minus the rank
+of $H$; so, by~(3), when the weightings agree at every annotation there
+are at most that many minimal relations. The solutions of
+$x + y \eqd u + v$ form a free extension of the free monoid on $c_{xv}$
+and $c_{yu}$ by $c_{xu}$ and $c_{yv}$, with $\beta = (1, 1)$, as each
+solution is $a c_{xv} + b c_{yu} + \nu_1 c_{xu} + \nu_2 c_{yv}$ for exactly
+one $(a, b, \nu_1, \nu_2)$ with $\nu_1 \nu_2 = 0$: the weightings agree
+there at every annotation. They do not for $x + y \eqd u + u + v$: the
+three columns of $g^*$ in Proposition~\ref{prop:contraction-order-only}
+are minimal Betti degrees, each with two decompositions into the five
+elements of $B$, and the minimal relation of the third is the difference
+of those of the first two, in a lattice of rank $2$. For
+$x + y \eqd w + \dots + w$, with $n \ge 3$ copies of $w$, $B$ consists of
+the $(i, n - i, 1)$, $0 \le i \le n$, and the solutions with $w = 2$ carry
+$\binom n2$ minimal relations, in a lattice of rank $n - 1$: they are
+dependent, and the weightings do not agree. By~(2), neither do they for
+the two pairs $x + y \eqd u + u$ and $u + v \eqd w + w$, whose solutions
+with $v = 0$ form a face, on which $u = 2w$ and $x + y = 4w$, as for
+$n = 4$: for instance not at $(x, y, u, v, w) = (15, 9, 12, 0, 6)$, with
+one atom.
+
+Call $H$ a \emph{complete intersection} when $I_H$ is generated by
+$\lvert B\rvert$ minus the rank of $H$ binomials, and \emph{normal} when an
+element of the group that it generates lies in $H$ as soon as a positive
+multiple of it does. Every $H_S$ is normal: a vector of $\mathbb Z^V$ with
+a positive multiple in $H_S$ has nonnegative entries and solves the pairs
+of $S$. A complete intersection need not agree. Let $H \subseteq \mathbb
+N$ be generated by $10$, $14$, $15$ and $21$, which form its Hilbert
+basis, as none of them is a sum of two nonzero elements of $H$. It is a
+complete intersection, as $I_H$ is generated by the three binomials
+\begin{leftdisplay}
+x_{10}^3 - x_{15}^2, \qquad x_{10}^2 x_{15} - x_{14} x_{21}, \qquad
+x_{14}^3 - x_{21}^2,
+\end{leftdisplay}
+of the degrees $30$, $35$ and $42$, while $\lvert B\rvert = 4$ and $H$ has
+rank $1$ (Appendix~\ref{app:proofs-contraction}). It is not normal: the
+group that it generates contains $1$, and $10 \cdot 1$ lies in $H$, but
+$1$ does not. With one atom, the matrix $C$ with the columns $66$, $78$
+and $72$ and the matrix $L$ with the rows $1$, $1$ and $2$ form an object
+$h$ of $\operatorname{Fact}(H, 288)$, as $66 = 10 + 4 \cdot 14$,
+$78 = 15 + 3 \cdot 21$ and $72 = 3 \cdot 10 + 3 \cdot 14$ lie in $H$, and
+$66 + 78 + 2 \cdot 72 = 288$.
+
+\begin{observation}[A complete intersection that is not normal]%
+\label{obs:contraction-not-normal}
+For this $H$ and this object $h$, $\sum_{g \ge h} w(g) = 0$; so the two
+weightings do not agree at the annotation $288$.
+\end{observation}
+% status: computed against the definitions; not among the checks of the
+% checks appendix
+
+By Theorem~\ref{thm:contraction-agreement}(1), $H$ is then not a
+telescopic complete intersection. Beyond the telescopic complete
+intersections, the monoids on which the two weightings agree are not
+known. They do not agree on every complete intersection, by the
+observation; whether they agree on every normal complete intersection,
+the case of flat lists, whose monoids $H_S$ are normal, is open.
+
+Can lists keep (C4) after all, by weighting more unifiers than the minimal
+ones, and modulo which theories? An \emph{equational theory} $E$ over a
+ranked signature is a set of equations between ranked terms, its
+\emph{axioms}, with the least congruence $=_E$ on ranked terms that holds
+every instance of an axiom under a substitution. A permutation theory is
+one, with the axioms $f(x_1, \dots, x_k) = f(x_{\pi(1)}, \dots,
+x_{\pi(k)})$ for $\pi \in G_f$; so is \emph{associativity} of a binary
+symbol $\cdot$, with the axiom $(x \cdot y) \cdot z = x \cdot (y \cdot z)$,
+under which a term is a word; so are its extensions by commutativity, by
+a unit and by \emph{idempotency}, $x \cdot x = x$; and so is idempotency of
+a binary symbol $\sy f$ alone, $\sy f(x, x) = x$, and commutativity of
+$\sy f$ with a unit $\sy e$, $\sy f(x, \sy e) = x$. Configurations are
+ranked lists up to variants modulo $E$,
+with positions fixed, as in commutative contraction. For a finite set $V$
+of variables, a \emph{unifier on $V$} of equations whose variables lie in
+$V$ is a substitution $\theta$ of ranked terms for the variables of $V$,
+with values taken modulo $E$, such that $s\theta =_E t\theta$ for each of
+the equations $s \eqd t$; its
+\emph{new variables} are those of the terms $x\theta$ for $x \in V$. The
+unifiers $\theta$ and $\theta\pi$, for an injective map $\pi$ from the new
+variables of $\theta$ to variables, are \emph{renamings} of each other. A
+unifier $\theta'$ is an \emph{instance} of $\theta$ when
+$\theta' =_E \theta\gamma$ on $V$ for a substitution $\gamma$, and the two
+are \emph{equivalent} when each is an instance of the other. A term is
+\emph{ground} when it has no variable, and $\Sol^V(s \eqd t)$ is the set
+of the ground unifiers of $s \eqd t$ on $V$, with values modulo $E$. For a
+unifier $\theta$ on $V$ and a ground substitution $\eta$ on $V$, let
+\begin{leftdisplay}
+\chi_\theta(\eta) := \bigl\lvert\{\gamma : \theta\gamma =_E \eta
+  \text{ on } V\}\bigr\rvert,
+\end{leftdisplay}
+over the ground substitutions $\gamma$ of the new variables of $\theta$,
+with values modulo $E$: the number of ways in which $\eta$ factors through
+$\theta$. Four conditions on $E$ make these counts behave:
+\begin{description}
+\item[\textup{(A1)}] infinitely many constants occur in no axiom;
+\item[\textup{(A2)}] $E$ is \emph{regular}: the two sides of each axiom
+  have the same variables;
+\item[\textup{(A3)}] ground matching is finite: for ranked terms
+  $t_1, \dots, t_n$ and ground terms $g_1, \dots, g_n$, finitely many
+  ground substitutions $\gamma$ of the variables of $t_1, \dots, t_n$,
+  with values modulo $E$, have $t_i\gamma =_E g_i$ for every $i$;
+\item[\textup{(A4)}] equivalent unifiers are renamings of each other.
+\end{description}
+By (A3), $\chi_\theta(\eta)$ is finite. Renamings have the same counts,
+and give the same configuration $[L\theta]$ for a list $L$ with its
+variables in $V$. Permutation theories satisfy (A2)--(A4), and (A1) when
+the signature has infinitely many constants
+(Appendix~\ref{app:proofs-contraction}). Associativity, alone or with a
+unit, and associativity with commutativity, with or without a unit,
+idempotency or both, satisfy (A2), as each axiom has the same variables on
+both sides, and (A3), as
+$t_i\gamma =_E g_i$ makes the value of each variable of $t_i$ a part of
+$g_i$, of which there are finitely many: a subword, a submultiset or a
+subset, or the unit.
+
+\begin{definition}[Substitution rules]\label{def:contraction-substitution}
+A \emph{substitution rule} modulo $E$ gives each equation $s \eqd t$
+between ranked terms, and each finite set $V$ of variables that holds
+their variables, a finite combination
+\begin{leftdisplay}
+R^V_{s,t} = \sum_\theta R^V_{s,t}(\theta) \, [\theta]
+\end{leftdisplay}
+of unifiers of $s \eqd t$ on $V$, up to renaming, with coefficients in
+$\field$, which depends on $s$ and $t$ only modulo $E$. It is invariant
+under renaming the variables of $V$, symmetric in $s$ and $t$, and
+\emph{independent of the rest}: for a set $W$ of variables disjoint from
+$V$, $R^{V \cup W}_{s,t}$ is $R^V_{s,t}$ with each unifier, its new
+variables taken outside $W$, extended by the identity on $W$. It contracts
+the configuration of a ranked list with its variables in $V$ along a pair
+whose literals have the arguments $s$ and $t$, with the list $L$ of the
+other positions, to
+\begin{leftdisplay}
+\sum_\theta R^V_{s,t}(\theta) \, [L\theta].
+\end{leftdisplay}
+The rule is \emph{staged} when, for every ranked list and every matching
+of it, contracting the pairs one at a time gives the same in every order;
+this common value is then the contraction along the matching, and (C4)
+holds, by Lemma~\ref{lem:contraction-pairs}. More generally, a linear
+contraction system with the types, configurations, transports and
+products of ranked lists modulo $E$ \emph{contracts by unifiers} when it
+contracts the configuration of each ranked list along each pair to a
+finite combination of the configurations $[L\theta]$, for unifiers
+$\theta$ of the equation of the pair on the variables of the list, with
+coefficients that may depend on the whole list. A staged substitution rule
+contracts by unifiers, with coefficients that depend on the equation
+alone, and it satisfies (C3), as it is independent of the rest. A
+substitution rule satisfies (H1) and (H2)
+of Remark~\ref{rem:contraction-lists} when $R^V_{x,t} = [\{x \mapsto
+t\}]$, for a variable $x$ and a ranked term $t$ without $x$, and
+$R^V_{x,x} = [\mathrm{id}]$. For a finite combination $R$ of unifiers on
+$V$, let $\chi_R := \sum_\theta R(\theta) \, \chi_\theta$. The theory $E$
+has \emph{property~\textup{(F)}} when, for every equation $s \eqd t$ and
+every $V$, the indicator function of $\Sol^V(s \eqd t)$ is $\chi_R$ for a
+finite combination $R$ of unifiers of $s \eqd t$ on $V$; when this $R$ is
+unique up to renaming, the \emph{indicator rule} takes it for
+$R^V_{s,t}$.
+\end{definition}
+
+Without (H1) and (H2) the question would be empty: the rule
+$R^V_{s,t} := [\mathrm{id}]$ when $s =_E t$, and $\zs$ otherwise, contracts
+a matching to the configuration of the rest when the arguments of each
+pair are equal modulo $E$, and to $\zs$ otherwise, and it satisfies
+(C1)--(C4), (U) and (R) for every theory. Remark~\ref{rem:contraction-lists}
+asks less of a contraction elsewhere, and more on the pair of (H3), whose
+weights it allows on the two minimal unifiers only.
+
+\begin{theorem}[The indicator rule]\label{thm:contraction-indicator}
+Let $E$ satisfy \textup{(A2)}. In \textup{(1)} and \textup{(2)}, let a
+contraction by unifiers modulo $E$ satisfy \textup{(C3)}, \textup{(C4)},
+\textup{(H1)} and \textup{(H2)}.
+\begin{enumerate}
+\item Take a ranked list made of pairs
+  $[\sy e_i^+(t_i), \sy e_i^-(g_i)]$, for $i = 1, \dots, n$, with ground
+  terms $g_i$, and of a list $L$ whose variables occur in
+  $t_1, \dots, t_n$. Its configuration contracts along these pairs to
+  $\sum_\rho [L\rho]$, over the ground substitutions $\rho$ of the
+  variables of $t_1, \dots, t_n$ with $t_i\rho =_E g_i$ for every $i$,
+  which are finitely many; so $E$ satisfies \textup{(A3)}.
+\item Let $s \eqd t$ be an equation, $V = \{x_1, \dots, x_n\}$ a finite
+  set of variables that holds those of $s$ and $t$, and $R$ the
+  combination of unifiers $\theta$ on $V$ whose coefficients are those of
+  the configurations $[\sy b_1^+(x_1\theta), \dots,
+  \sy b_n^+(x_n\theta)]$ in the contraction of
+  $[\sy a^+(s), \sy a^-(t), \sy b_1^+(x_1), \dots, \sy b_n^+(x_n)]$, with
+  distinct symbols $\sy a, \sy b_1, \dots, \sy b_n$, along its pair on
+  $\sy a$. Then $\chi_R$ is the indicator function of
+  $\Sol^V(s \eqd t)$; so $E$ has property~\textup{(F)}. When the
+  contraction is a staged substitution rule, $R = R^V_{s,t}$.
+\item If $E$ satisfies \textup{(A1)}--\textup{(A4)}, a contraction by
+  unifiers modulo $E$ with \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and
+  \textup{(H2)} exists exactly when $E$ has property~\textup{(F)}. It is
+  then unique, it is the indicator rule, and it satisfies
+  \textup{(C1)}--\textup{(C4)} and \textup{(R)}.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+So locality decides: the coefficients of a contraction by unifiers may
+read the whole list, yet with (C3), (C4), (H1) and (H2) they count
+solutions, and under (A1)--(A4) they are those of the indicator rule,
+which depend on the equation alone. The theorem uses
+(C3) and (C4), and not (C2); nor (C1), beyond what a contraction by
+unifiers gives at each pair, as a residual $[L\theta]$ has the types of
+$L$. A contraction is read through \emph{pins}: a pair
+$[\sy b^+(x), \sy b^-(g)]$, with a ground term $g$, substitutes $g$ for
+$x$ by (H1), and pins contract as~(1) says. In~(2), pin each variable
+$x_i$ to its value under a ground substitution $\eta$, with
+$\sy b_i^-(x_i\eta)$: these literals form a separate factor of the list,
+which the coefficients of the pair on $\sy a$ cannot read, by (C3).
+Contracting the pins first leaves a pair of ground terms, which contracts
+to $\emptyconf$ or to $\zs$ as $\eta$ solves the equation or not;
+contracting the pair on $\sy a$ first gives each unifier $\theta$ its
+coefficient in $R$, and the pins then count, by~(1), the ways in which
+$\eta$ factors through $\theta$. Staging equates the two. Under
+(A1)--(A4), fresh constants make the counts $\chi_\theta$ linearly
+independent, so the coefficients on the list of~(2) are those of the
+indicator rule. On any list, a \emph{half-pin} $\sy b^+(z)$ for each
+variable $z$ records the unifier in the residual, so that the same
+argument applies to the list with its half-pins, and deleting them
+afterwards gives the contraction of the list itself. The count of a
+composite of two unifiers adds up the counts of the second over the
+factorisations through the first, so the indicator rule is staged. The
+proofs are in Appendix~\ref{app:proofs-contraction}. They use (C3) for two
+kinds of factor only: lists of ground literals, such as pins, and a single
+literal $\sy f^-(w)$ whose symbol and variable occur nowhere else. So~(1)
+and~(2) need (C3) only for products with such factors, and so do the
+failures of Propositions~\ref{prop:contraction-associative}(1)
+and~\ref{prop:contraction-ac} below: modulo the theories of these
+propositions, no contraction by unifiers satisfies (C4), (H1), (H2) and
+this weak form of locality.
+
+Which theories have property~(F)? Those whose unification splits every
+equation into finitely many smaller cases, without new variables. The
+\emph{size} of an equation $s \eqd t$ is the number of occurrences of
+symbols and variables in $s$ and $t$. Call $E$ \emph{decomposable} when
+every equation $s \eqd t$ with $s \ne_E t$ that is not of the form
+$x \eqd u$ or $u \eqd x$, for a variable $x$ that does not occur in the
+term $u$, has finitely many finite sets $F_1, \dots, F_m$ of equations,
+$m \ge 0$, each equation smaller than $s \eqd t$ and with its variables
+among those of $s$ and $t$, such that a substitution unifies $s \eqd t$
+exactly when it unifies all the equations of some $F_j$. A unifier
+$\theta$ on $V$ is \emph{solved} when the variables of the terms
+$x\theta$, for $x \in V$, are variables $y \in V$ with $y\theta =_E y$;
+its new variables then lie in $V$.
+
+\begin{theorem}[Decomposable theories]\label{thm:contraction-decomposable}
+Let $E$ be regular and decomposable. For every finite set $S$ of
+equations with its variables in a finite set $V$, the indicator function
+of the set $\Sol^V(S)$ of the ground unifiers of $S$ on $V$ is $\chi_R$
+for a finite combination $R$, with integer coefficients, of solved
+unifiers of $S$ on $V$. In particular, $E$ has property~\textup{(F)}.
+\end{theorem}
+% status: by hand, proof in the paper; computed for idempotency and for
+% commutativity with a unit, check U1 of the checks appendix
+
+The proof is an induction that removes a trivial equation, eliminates a
+variable, or splits a largest equation by inclusion--exclusion over the
+sets $F_j$ (Appendix~\ref{app:proofs-contraction}). Permutation theories
+are decomposable: an equation $f(s_1, \dots, s_k) \eqd f(t_1, \dots,
+t_k)$ splits into one set $\{s_i \eqd t_{\pi(i)} : i \le k\}$ for each
+$\pi \in G_f$, while an equation between terms with different symbols, or
+an equation $x \eqd u$ in which the variable $x$ occurs in the term
+$u \ne_E x$, has no unifier, and splits into no set at all.
+
+\begin{theorem}[Lists modulo a permutation theory]%
+\label{thm:contraction-permutation-lists}
+Fix a permutation theory over a ranked signature with infinitely many
+constants. It satisfies \textup{(A1)}--\textup{(A4)}, and it has
+property~\textup{(F)}, with combinations that have integer coefficients
+and unifiers on $V$ whose new variables lie in $V$. So ranked lists modulo
+the theory have exactly one contraction by unifiers with \textup{(C3)},
+\textup{(C4)}, \textup{(H1)} and \textup{(H2)}, the indicator rule; it
+satisfies
+\textup{(C1)}--\textup{(C4)} and \textup{(R)}, and it satisfies
+\textup{(U)} exactly when every group $G_f$ is trivial. For a commutative
+$\sy f$ and four distinct variables, it contracts a pair with the
+arguments $\sy f(x, y)$ and $\sy f(u, v)$, with the list $L$ of the other
+positions, to
+\begin{leftdisplay}
+[L\theta_1] + [L\theta_2] - [L\theta_{12}], \qquad
+  \theta_{12} := \{x \mapsto u, y \mapsto u, v \mapsto u\},
+\end{leftdisplay}
+with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The weights are those of inclusion--exclusion. A ground substitution
+solves $\sy f(x, y) \eqd \sy f(u, v)$ when it solves $x \eqd u$ and
+$y \eqd v$, through $\theta_1$, or $x \eqd v$ and $y \eqd u$, through
+$\theta_2$; the solutions of both systems are counted twice, and
+$\theta_{12}$, a principal unifier of all four equations, takes one count
+away; in general,
+an equation $f(s_1, \dots, s_k) \eqd f(t_1, \dots, t_k)$ splits into one
+system $s_i \eqd t_{\pi(i)}$ for each $\pi \in G_f$, and inclusion--exclusion
+over the sets of these systems, by induction, gives the rule
+(Appendix~\ref{app:proofs-contraction}). Weights other than $\pm 1$ occur
+with more arguments. For a symbol $f$ of arity $3$ with the group $S_3$, the
+unifier that identifies the six variables of $f(x_1, x_2, x_3) \eqd
+f(y_1, y_2, y_3)$ has the weight $4$: a ground substitution that makes them
+all equal factors through it, through the six unifiers of the
+permutations, with the weight $1$, and through the nine unifiers of two
+permutations that agree at one place, with the weight $-1$; and
+$6 - 9 + 4 = 1$. On the configuration $C$ of
+Proposition~\ref{prop:contraction-commutative}, contracting $P$ first gives
+\begin{leftdisplay}
+&[\sy r^+(\sy g(u, v)), \sy b^+(u), \sy b^-(v)]
+  + [\sy r^+(\sy g(v, u)), \sy b^+(u), \sy b^-(v)]\\
+&\qquad - [\sy r^+(\sy g(u, u)), \sy b^+(u), \sy b^-(u)],
+\end{leftdisplay}
+and $Q$ then contracts each term to $[\sy r^+(\sy g(u, u))]$, which leaves
+$[\sy r^+(\sy g(u, u))]$; contracting $Q$ first gives
+$\sy f(x, y) \eqd \sy f(u, u)$, whose rule is $[\{x \mapsto u, y \mapsto
+u\}]$, and again $[\sy r^+(\sy g(u, u))]$. On $C_2$ of
+Remark~\ref{rem:contraction-lists}, contracting the pair on $\sy a$ first
+gives $T_1 + T_2 - T_{12}$ with $T_{12} := [\sy b^+(u), \sy b^-(u),
+\sy c^+(u), \sy c^-(u), \sy r^+(\sy g(u, u))]$, which contracts to
+$[\sy r^+(\sy g(u, u))]$ and cancels the contribution of $T_2$: what is left
+is $[\sy r^+(\sy g(u, v))]$, the value of the other order. So the indicator
+rule escapes Remark~\ref{rem:contraction-lists} only through (H3), by
+weighting $\theta_{12}$, which is not minimal, with $-1$. It is the
+counterpart on lists of witnessed contraction: both are staged modulo every
+permutation theory, witnessed contraction on term graphs, with weights that
+may all be positive, and the indicator rule on lists, with integer weights
+such as the weight $-1$ of $\theta_{12}$, and without (U) as soon as a
+group is not trivial. With
+it, the correspondence of
+Theorem~\ref{thm:contraction-correspondence} holds with global
+contractions, and staging adds multiplicities
+(Theorem~\ref{thm:multiplicities}), on lists modulo every permutation
+theory.
+
+Decomposable theories need not satisfy (A4), and then
+Theorem~\ref{thm:contraction-indicator}(3) does not apply as it stands.
+
+\begin{proposition}[Idempotency and commutativity with a unit]%
+\label{prop:contraction-idempotent}
+Let the ranked signature have infinitely many constants and a binary
+symbol $\sy f$, and let $E$ be idempotency of $\sy f$, or commutativity
+of $\sy f$ with a unit $\sy e$, the other symbols having no axiom. Then
+$E$ satisfies \textup{(A1)}--\textup{(A3)}, it is decomposable, and it
+fails \textup{(A4)}. For each equation $s \eqd t$ and each finite set $V$
+that holds its variables, exactly one finite combination of solved
+unifiers of $s \eqd t$ on $V$, up to renaming, has the indicator function
+of $\Sol^V(s \eqd t)$ as its count. Taking it for
+$R^V_{s,t}$ gives a staged substitution rule, which satisfies
+\textup{(C1)}--\textup{(C4)}, \textup{(H1)}, \textup{(H2)} and
+\textup{(R)}, and fails \textup{(U)}.
+\end{proposition}
+% status: by hand, proof in the paper; computed, check U1 of the checks
+% appendix
+
+Modulo idempotency, $\sy f(s_1, s_2) \eqd \sy f(t_1, t_2)$ splits into
+$\{s_1 \eqd t_1, s_2 \eqd t_2\}$, $\{s_1 \eqd s_2, s_1 \eqd \sy f(t_1,
+t_2)\}$ and $\{t_1 \eqd t_2, t_1 \eqd \sy f(s_1, s_2)\}$: either neither
+side collapses, and the arguments agree, or one side does. So the rule
+contracts a pair with the arguments $\sy f(x, y)$ and $\sy f(u, v)$, four
+distinct variables, with the list $L$ of the other positions, to
+\begin{leftdisplay}
+&[L\theta_1] + [L\{x \mapsto \sy f(u, v), y \mapsto \sy f(u, v)\}]
+  + [L\{u \mapsto \sy f(x, y), v \mapsto \sy f(x, y)\}]\\
+&\qquad - 2 \, [L\{x \mapsto u, y \mapsto u, v \mapsto u\}],
+\end{leftdisplay}
+with $\theta_1$ as in Remark~\ref{rem:contraction-lists}: the unifier
+that makes the four variables equal is the one of each union of two of the
+three sets, and of all three. Modulo commutativity with a unit, it
+contracts a pair with the arguments $\sy f(x, y)$ and a constant
+$\sy a \ne \sy e$ to $[L\{x \mapsto \sy a, y \mapsto \sy e\}] +
+[L\{x \mapsto \sy e, y \mapsto \sy a\}]$. Both theories fail (A4), as
+$\{x \mapsto y\}$ and $\{x \mapsto \sy f(y, z)\}$ on $\{x\}$ are
+instances of each other, through $z \mapsto y$ or through
+$z \mapsto \sy e$; so Theorem~\ref{thm:contraction-indicator}(3) does
+not apply, and the proposition shows only that no other combination of
+solved unifiers has the same counts. Commutativity with idempotency is
+decomposable too, with the two splittings of the permutations and the two
+of idempotency, and so has property~(F). The check U1 of
+Appendix~\ref{app:checks} computes both sides of
+Theorem~\ref{thm:contraction-decomposable} for the two theories of the
+proposition, on small sets of equations, and the independence of the
+combination from the order in which the equations are split.
+
+The counts decide all the same. Call $E$ \emph{count-faithful} when, for
+every finite set $V$ of variables, the only finite combination $R$ of
+substitutions on $V$, up to renaming, with $\chi_R(\eta) = 0$ for every
+ground substitution $\eta$ on $V$ is $R = 0$. Under (A1)--(A4) every
+theory is count-faithful, by Lemma~\ref{lem:contraction-cones} of
+Appendix~\ref{app:proofs-contraction}, and the proof of
+Theorem~\ref{thm:contraction-indicator}(3) uses (A1) and (A4) for nothing
+else. A \emph{left unit} $\sy e$ of $\sy f$ has
+the axiom $\sy f(\sy e, x) = x$ alone.
+
+\begin{theorem}[Idempotency and units]\label{thm:contraction-collapsing}
+\leavevmode
+\begin{enumerate}
+\item Theorem~\ref{thm:contraction-indicator}(3) holds for every theory
+  $E$ that satisfies \textup{(A2)} and \textup{(A3)} and is
+  count-faithful.
+\item Let the ranked signature have infinitely many constants and a
+  binary symbol $\sy f$, and let $E$ be idempotency of $\sy f$,
+  commutativity of $\sy f$ with idempotency, commutativity of $\sy f$
+  with a unit $\sy e$, or a left unit $\sy e$ of $\sy f$, the other
+  symbols having no axiom. Then $E$ satisfies \textup{(A1)}--\textup{(A3)},
+  it is decomposable and count-faithful, and it fails \textup{(A4)}.
+\end{enumerate}
+So, modulo each theory of~\textup{(2)}, ranked lists have exactly one
+contraction by unifiers with \textup{(C3)}, \textup{(C4)}, \textup{(H1)}
+and \textup{(H2)}: the indicator rule, whose coefficients are integers,
+on solved unifiers, and which satisfies \textup{(C1)}--\textup{(C4)} and
+\textup{(R)}.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Count-faithfulness is proved by sorting the factorisations of a ground
+substitution through a unifier by what collapses. With a unit, a
+factorisation sends some new variables to $\sy e$, and the others give a
+factorisation, in which nothing collapses, through the unifier with
+$\sy e$ substituted for the first, which has fewer new variables. With
+idempotency, it makes some occurrences of $\sy f$ in the unifier
+collapse, and inclusion--exclusion over the sets of these occurrences,
+with Theorem~\ref{thm:contraction-decomposable} for the equations that
+they impose, expresses the count through unifiers with fewer distinct
+subterms. In both cases the counts without collapse are independent, as
+in Lemma~\ref{lem:contraction-cones}, so the expansions are triangular
+(Appendix~\ref{app:proofs-contraction}).
+
+Associativity, with or without commutativity, fails property~(F), for two
+different reasons. Write $\sy c^n$ for the word of $n$ letters $\sy c$.
+
+\begin{proposition}[Associativity]\label{prop:contraction-associative}
+Let the ranked signature have an associative binary symbol $\cdot$ and
+otherwise only constants, infinitely many, so that terms modulo
+associativity are the nonempty words over variables and constants.
+\begin{enumerate}
+\item For a constant $\sy c$, the unifiers of $x \cdot \sy c \eqd \sy c
+  \cdot x$ on $\{x\}$ are the ground substitutions
+  $\{x \mapsto \sy c^n\}$ for $n \ge 1$, and also for $n = 0$, with
+  $\sy c^0 := \sy 1$, when $\cdot$ has a unit $\sy 1$, with
+  $x \cdot \sy 1 = \sy 1 \cdot x = x$. So neither theory has
+  property~\textup{(F)}, and modulo neither does a contraction by unifiers
+  satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}:
+  on the lists $D_m := [\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x),
+  \sy b^+(x), \sy b^-(\sy c^m)]$, they would give the residual of
+  $\{x \mapsto \sy c^m\}$ the coefficient $1$ in the contraction of
+  $[\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x), \sy b^+(x)]$ along
+  its pair, for every $m$.
+\item Every finite set of equations has a complete set of unifiers,
+  possibly infinite, through which every unifier factors in exactly one
+  way: through exactly one of its elements, with exactly one substitution.
+  This set is minimal, and unique up to renaming. So, on the ranked lists
+  that \emph{separate} substitutions, those on which two substitutions of
+  the variables that give all plain terms equal values are equal,
+  contracting the pairs of a matching $N$ one at a time, each to the sum
+  over this set for its equation, gives in every order the sum over this
+  set for $E(N)$, in which every configuration has the coefficient $0$
+  or~$1$. On such a list $C$, the contraction operator, extended term by
+  term to these sums, has powers with finite coefficients:
+  $\D_B^k [C] = k! \sum_N [\ctr{C}{N}]$, over the matchings $N$ on $B$ of
+  $C$ with $k$ pairs, where $\ctr{C}{N}$ is the sum over this set for
+  $E(N)$, and $e^{\D_B} [C] = \sum_N [\ctr{C}{N}]$, over all of them.
+\item Take rules on the ranked lists in which every variable occurs
+  exactly twice that contract each pair to a combination of the
+  configurations $[L\theta]$, for finitely many unifiers $\theta$ of its
+  equation that keep the list in this class, with coefficients that
+  depend only on the two arguments of the pair and on its symbol. None of
+  them is staged, satisfies \textup{(H1)}, and contracts each pair of two
+  equal ground terms to $\lambda$ times the configuration of the other
+  positions, for one constant $\lambda \ne 0$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The first reason is infinitely many ground solutions: a finite
+combination of ground unifiers counts finitely many points, and in $D_m$
+the pin on $\sy b$ is a separate factor, which the coefficients of the
+pair on $\sy a$ cannot read, by locality. The sum over the minimal
+complete sets survives as a formal infinite sum on lists that separate
+substitutions, such as those in which every variable is a plain term, and
+the operator and its exponential with it, by~(2); elsewhere it can give
+one configuration infinitely often, as
+$[\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x)]$ does. Not every formal
+sum carries the operator: $\D_{\sy a}$ sends the sum of the ground lists
+$[\sy a^+(\sy c^m), \sy a^-(\sy c^m), \sy r^+(\sy c)]$, for $m \ge 1$,
+to infinitely many terms $[\sy r^+(\sy c)]$. On lists in which every variable occurs
+at most once among the arguments of literals, the minimal complete sets
+are finite, and their sum is staged, but there no two pairs share a
+variable.
+
+In~(3), take $G := [\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot y),
+\sy e^+(x), \sy e^-(y)]$. The pair on $\sy e$ first gives the coefficient
+$W$ of $[\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x)]$, whose unifiers
+are ground and leave the configuration of the other positions. The pair
+on $\sy a$ first gives $1 + W'$, with $W'$ the coefficient of
+$[\sy e^+(\sy c \cdot w), \sy e^-(w \cdot \sy c)]$, once pins have forced
+the coefficient $1$ on the two minimal unifiers
+$\{x \mapsto \sy c, y \mapsto \sy c\}$ and
+$\{x \mapsto \sy c \cdot w, y \mapsto w \cdot \sy c\}$ of
+$x \cdot \sy c \eqd \sy c \cdot y$, and $0$ on its other unifiers.
+Exchanging the two sides of each pair, and the symbols $\sy a$ and
+$\sy e$, gives $W' = 1 + W$, so that $W = 2 + W$. With $W = W'$, the
+list $G$ alone gives $W = 1 + W$; free weights $\alpha$ and $\beta$ on the
+two minimal unifiers would give $W$ and $\alpha + \beta W'$, which could
+agree, but the pins leave no such freedom. Nor does the constant $\lambda$: multiplying the coefficient of
+each unifier by $\lambda^{d + 1}$, where $d$ is the change in the number
+of variables of the list, which in this class depends only on the pair and
+the unifier, keeps staging and (H1), and turns the coefficient $1$ of
+equal ground terms into $\lambda$. Coefficients that read the whole list,
+and coefficients of equal ground terms that depend on the terms, remain
+open in this class.
+
+Without locality, coefficients that read the whole list do not help
+either, as long as the unifiers of a pair substitute for the variables of
+the pair alone.
+
+\begin{theorem}[Associativity, with weights that read the list]%
+\label{thm:contraction-associative-list}
+Let the ranked signature be that of
+Proposition~\ref{prop:contraction-associative}, with or without the unit
+$\sy 1$, and take a linear contraction system with the types,
+configurations, transports and products of ranked lists modulo the theory
+that contracts the configuration of each ranked list along each pair, with
+the list $L$ of the other positions, to a finite combination of the
+configurations $[L\theta]$, for unifiers $\theta$ of the equation of the
+pair on the variables of its two literals, extended by the identity, with
+coefficients that may depend on the whole list. Then it does not satisfy
+\textup{(C4)}, \textup{(H1)} and \textup{(H2)}: for $m \ge 1$ and the list
+\begin{leftdisplay}
+K_m := [&\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x),
+  \sy b^+(y \cdot \sy c), \sy b^-(\sy c \cdot y), \sy e^+(x),
+  \sy e^-(y),\\
+  &\sy g^+(x), \sy g^-(\sy c^m), \sy h^+(y), \sy h^-(x \cdot \sy c)],
+\end{leftdisplay}
+these three would give the residual of $\{x \mapsto \sy c^n\}$ a nonzero
+coefficient in the contraction of $K_m$ along its pair on $\sy a$, for
+every $n \ge m$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof uses (C4), (H1) and (H2) on finitely many lists, and neither
+(C1)--(C3) nor any bound on how the coefficients depend on the list
+(Appendix~\ref{app:proofs-contraction}). Its mechanism is a shift: the
+pair on $\sy a$ has the infinitely many ground unifiers
+$\{x \mapsto \sy c^n\}$, and the term $x \cdot \sy c$ of the pair on
+$\sy h$ carries the $n$-th to the $(n + 1)$-th, which (C4) on the pairs
+on $\sy a$ and $\sy b$ turns into a recursion on the coefficients; the
+weight $1$ on every $\{x \mapsto \sy c^n\}$ satisfies every equation of
+the proof. The theorem settles substitution rules, with weights that read
+the list. It does not exclude linear contraction systems of other forms,
+contractions whose unifiers also substitute for other variables of the
+list, or infinite combinations, such as the sums over the minimal complete
+sets of Proposition~\ref{prop:contraction-associative}(2).
+
+\begin{proposition}[Associativity and commutativity]%
+\label{prop:contraction-ac}
+Let the ranked signature have an associative and commutative binary
+symbol $+$ and otherwise infinitely many constants, with or without a
+unit, a constant $\sy o$ with $x + \sy o = x$, and with or without
+idempotency, $x + x = x$. No finite combination $R$ of unifiers of
+$x + y \eqd u + v$ on $V := \{x, y, u, v\}$ has $\chi_R$ equal to the
+indicator function of $\Sol^V(x + y \eqd u + v)$. So none of these four
+theories has property~\textup{(F)}, and modulo none of them does a
+contraction by unifiers satisfy \textup{(C3)}, \textup{(C4)},
+\textup{(H1)} and \textup{(H2)}.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Here the reason is the shape of the solutions. Modulo these theories a
+ground term counts the occurrences of each constant, and a ground $\eta$
+solves $x + y \eqd u + v$ exactly when, for each constant, its four counts
+$(X, Y, U, V)$ lie in $H := \{X + Y = U + V\} \subseteq \mathbb{N}^4$; a
+unifier counts its factorisations constant by constant, through a map
+$\mathbb{N}^k \to \mathbb{N}^4$ given by its new variables. On many fresh
+constants, an argument with powers and a Vandermonde determinant forces
+$H$ to be the image of a single such map, bijectively, so that $H$ would be
+free; it is not, as $(1, 0, 1, 0) + (0, 1, 0, 1) = (1, 0, 0, 1) +
+(0, 1, 1, 0)$ in $H$ (Appendix~\ref{app:proofs-contraction}). With
+idempotency, a ground term is a set of constants, the counts become
+memberships, in $\{0, 1\}^4$, and $H$ has ten elements; the same argument
+would make $H$ the set of the values of a map from some $\{0, 1\}^k$, each
+taken once, which has $2^k$ elements. Nor do
+identifications alone suffice, as they did on term graphs for permutation
+theories: on
+\begin{leftdisplay}
+&[\sy a^+(x + y), \sy a^-(u + v), \sy b_1^+(x), \sy b_1^-(\sy k_1 +
+  \sy k_2), \sy b_2^+(y), \sy b_2^-(\sy k_3),\\
+&\qquad \sy b_3^+(u), \sy b_3^-(\sy k_1), \sy b_4^+(v),
+  \sy b_4^-(\sy k_2 + \sy k_3)],
+\end{leftdisplay}
+with constants $\sy k_1$, $\sy k_2$ and $\sy k_3$, the pins first give
+$\emptyconf$, by (H1), (H2) and staging, as in the proof of
+Theorem~\ref{thm:contraction-indicator}, while contracting the pair on
+$\sy a$ first by identifying $x$ with $u$ or with $v$, and $y$ with the
+other, makes a pin fail, and gives $\zs$ whatever the weights: the
+solution splits $x$ and $v$.
+
+Nor do constant weights on the unifiers of $x + y \eqd u + v$ give a
+staged contraction of flat lists without annotations. Without a unit, a
+unifier of flat lists sends variables to nonempty sums of variables. Call
+$xu$, $xv$, $yu$ and $yv$ the \emph{cells}, with the \emph{rows}
+$\{xu, xv\}$ and $\{yu, yv\}$ and the \emph{columns} $\{xu, yu\}$ and
+$\{xv, yv\}$. For each set $S$ of cells that meets both rows and both
+columns, of which there are seven, let $\theta_S$ send each of $x$, $y$,
+$u$ and $v$ to the sum of new variables $w_c$, one for each cell $c \in S$
+in its row or column. They form a complete set of unifiers
+(Appendix~\ref{app:proofs-contraction}), and
+$\theta_{\{xu, yv\}}$ and $\theta_{\{xv, yu\}}$ are renamings of
+$\{x \mapsto u, y \mapsto v\}$ and $\{x \mapsto v, y \mapsto u\}$.
+
+\begin{remark}[No staged contraction on flat lists]%
+\label{rem:contraction-ac-lists}
+Without a unit, take a linear contraction system with the flat lists up
+to variants as configurations, and the types, transports and products of
+commutative contraction, and suppose that the configuration of a flat list
+contracts along a pair of it, with the list $L$ of the other positions,
+\begin{description}
+\item[\textup{(H0)}] to $\zs$ when the arguments of the pair have no
+  unifier;
+\item[\textup{(H1)}] to $[L\{x \mapsto t\}]$ when they are a variable $x$
+  and a sum $t$ without $x$;
+\item[\textup{(H2)}] to $[L]$ when they are equal;
+\item[\textup{(H3$'$)}] to $\sum_S \alpha_S \, [L\theta_S]$ when they
+  are $x + y$ and $u + v$, with four distinct variables, where the
+  $\alpha_S \in \field$ are constants;
+\item[\textup{(H4)}] as the list with the arguments $s$ and $t$ in their
+  place, when they are $s + w$ and $t + w$, for sums $s$, $t$ and $w$.
+\end{description}
+Then \textup{(C4)} fails. Summing over the seven unifiers gives
+$\alpha_S = 1$, and their mean $\alpha_S = \frac17$; unification
+satisfies (H0), (H1) and (H2), and (H4) as sums cancel: $s + w$ and
+$t + w$ have the unifiers of $s$ and $t$. For the proof, suppose (C4), and
+let
+\begin{leftdisplay}
+C_2 := [\sy a^+(x + y), \sy a^-(u + v), \sy b^+(x), \sy b^-(u),
+  \sy c^+(y), \sy c^-(v), \sy r_1^+(u), \sy r_2^+(v)].
+\end{leftdisplay}
+Contracting the pair on $\sy b$ substitutes $u$ for $x$, by (H1); the pair
+on $\sy a$ then has the arguments $u + y$ and $u + v$, and contracting it
+substitutes $v$ for $y$, by (H4) and (H1), which gives
+\begin{leftdisplay}
+M_1 := [\sy c^+(v), \sy c^-(v), \sy r_1^+(u), \sy r_2^+(v)].
+\end{leftdisplay}
+Contracting the pair on $\sy a$ first gives
+$\sum_S \alpha_S \, [L\theta_S]$, by (H3$'$), where $L$ is the list of
+the other positions. In $L\theta_S$ the pair on $\sy b$ has the arguments
+$x\theta_S$ and $u\theta_S$; write $p$, $q$, $s$ and $t$ for the new
+variables of the cells $xu$, $xv$, $yu$ and $yv$. For $S = \{xu, yv\}$
+the two arguments are equal, and contracting the pair gives $M_1$ again,
+by (H2). For $\{xv, yu\}$ they are $q$ and $s$, and for
+$\{xu, xv, yu\}$, $\{xv, yu, yv\}$ and the four cells they are $p + q$
+and $p + s$, $q$ and $s$, and $p + q$ and $p + s$; contracting the pair
+gives, by (H1), and by (H4) and (H1) when the arguments share $p$,
+\begin{leftdisplay}
+M_2 &:= [\sy c^+(s), \sy c^-(s), \sy r_1^+(s), \sy r_2^+(s)],\\
+M_3 &:= [\sy c^+(s), \sy c^-(s), \sy r_1^+(p + s), \sy r_2^+(s)],\\
+M_6 &:= [\sy c^+(s + t), \sy c^-(s + t), \sy r_1^+(s),
+  \sy r_2^+(s + t)],\\
+M_7 &:= [\sy c^+(s + t), \sy c^-(s + t), \sy r_1^+(p + s),
+  \sy r_2^+(s + t)].
+\end{leftdisplay}
+For the two other sets the arguments are $p + q$ and $p$, or $p$ and
+$p + s$, which have no unifier without a unit, and contracting gives
+$\zs$, by (H0). The five lists $M_1$, $M_2$, $M_3$, $M_6$ and $M_7$ are
+not variants of each other: $M_2$ has one variable and $M_7$ three, and of
+the others $M_3$ has a sum at $\sy r_1$, $M_6$ at $\sy c$, and $M_1$ none.
+So (C4) forces $\alpha_{\{xu, yv\}} = 1$ and $\alpha_{\{xv, yu\}} = 0$.
+But the pair on $\sy a$ is also the pair of $x + y$ and $v + u$, which
+exchanges the roles of $u$ and $v$, and with them the cells $xu$ and
+$xv$, and $yu$ and $yv$; for this reading (H3$'$) gives
+$\sum_S \alpha_{S'} \, [L\theta_S]$, where $S'$ is $S$ with these cells
+exchanged. The seven lists $L\theta_S$ are not variants of each other, as
+$S$ is the set of the cells whose row and column have values that share a
+variable at the positions on $\sy b$ and $\sy c$; so
+$\alpha_{S'} = \alpha_S$, and $\alpha_{\{xv, yu\}} = \alpha_{\{xu, yv\}}$:
+a contradiction.
+\end{remark}
+% status: by hand, proof in the remark
+
+The remark compares lists up to renaming, as the configurations so far
+do, and so does Proposition~\ref{prop:contraction-ac}.
+Coefficients that read the whole list escape it, as the pairs on $\sy b$
+and $\sy c$ tell $u$ from $v$; on ranked lists with constants,
+Proposition~\ref{prop:contraction-ac} excludes them too, under (C3),
+through pins, but flat lists have no constants, and whether such
+coefficients make them staged is open (Section~\ref{sec:related}).
+Annotations are one way out. Comparing lists up to mutual instance is
+another,
+once $+$ has a unit: staged unification is a fact about unifiers up to
+instance (Section~\ref{contraction:instances}), and unification of sums of
+variables is then unitary.
+
+\begin{proposition}[A unit, up to mutual instance]%
+\label{prop:contraction-acu}
+Let $+$ have a unit $\sy o$, let the sums of flat lists be possibly
+empty, the empty sum being $\sy o$, and call a list $K'$ an
+\emph{instance} of $K$ when $K' = K\sigma$ for a substitution $\sigma$ of
+sums for variables, and $K$ and $K'$ \emph{equivalent} when each is an
+instance of the other.
+\begin{enumerate}
+\item The flat lists up to equivalence, with the types, transports and
+  products of commutative contraction, form a linear contraction system
+  that satisfies \textup{(C1)}--\textup{(C4)}, and \textup{(H1)},
+  \textup{(H2)} and \textup{(H4)} of
+  Remark~\ref{rem:contraction-ac-lists}, when a list $K$ contracts along
+  a matching $N$ to the class of $K'\theta_N$, where $K'$ is the list of
+  the positions outside $N$, and $\theta_N$ sends each variable $x$ of the
+  pairs of $N$ to $\sum_{b \in B} b(x) \, z_b$, over the Hilbert basis $B$
+  of $H_N$, with a new variable $z_b$ for each $b \in B$.
+\item Let there be infinitely many constants, and, for a unifier $\theta$
+  and a ground substitution $\eta$ on $V$, let $\iota_\theta(\eta)$ be
+  $1$ when $\chi_\theta(\eta) \ge 1$, that is, when $\eta$ is an instance
+  of $\theta$, and $0$ otherwise. The functions $\iota_\theta$ of pairwise
+  inequivalent unifiers on $V$ are linearly independent. Let $s \eqd t$ be
+  an equation with the constants $\sy k_1, \dots, \sy k_p$, read as a pair
+  of flat lists with them as more variables, and $H$, and $S_j$ for
+  $j \le p$, the sets of the vectors $n \in \mathbb N^V$ that solve it
+  when extended by $0$ at each $\sy k_i$, or by $1$ at $\sy k_j$ and $0$
+  at the others. Some finite combination
+  $\sum_\theta c_\theta \, \iota_\theta$ of unifiers of $s \eqd t$ on $V$
+  is the indicator function of $\Sol^V(s \eqd t)$ exactly when some $S_j$
+  is empty or the indicator function of each $S_j$ is a finite
+  combination of those of translates $m + H$, for $m \in \mathbb N^V$.
+\item No finite combination $\sum_\theta c_\theta \, \iota_\theta$ of
+  unifiers of $x + y \eqd u + v + \sy k$ on $V := \{x, y, u, v\}$ is the
+  indicator function of $\Sol^V$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Two lists are equivalent exactly when they have the same instances, and
+by~(1) the instances of a contraction are those of the rest under the
+unifiers of the pairs: $\theta_N$ is a principal unifier. Up to renaming,
+a unit does not help. In the list $C_2$ of
+Remark~\ref{rem:contraction-ac-lists}, with a unit, suppose (H1), (H2) and
+(H4), and that $x + y \eqd u + v$ contracts to $\alpha \, [L\theta]$ for
+its principal unifier $\theta := \theta_S$, with $S$ the four cells.
+Contracting the pair on $\sy b$ first gives $M_1$, as there, and the pair
+on $\sy a$ first gives $\alpha \, M_7$, by (H4) and (H1). The lists
+\begin{leftdisplay}
+M_1 = M_7\{p \mapsto u, s \mapsto \sy o, t \mapsto v\}, \qquad
+M_7 = M_1\{u \mapsto p + s, v \mapsto s + t\}
+\end{leftdisplay}
+are equivalent, but they are not variants, as they have two and three
+variables; so up to renaming (C4) fails for every $\alpha$, while up to
+equivalence $\alpha = 1$ is staged. With constants in the values but
+none in the pairs, $\theta_N$ still counts each ground solution once
+through $\iota$, as the numbers of occurrences of each constant form a
+vector of $H_N$. With a constant in the pair, (2) and (3) show that no
+finite combination of unifiers counts each solution of
+$x + y \eqd u + v + \sy k$ once through $\iota$: the indicator function
+of $S_1$, the set of the $n$ with $n(x) + n(y) = n(u) + n(v) + 1$, would be
+a finite combination of those of translates of $H$, which the generating
+function of $S_1$ forbids (Appendix~\ref{app:proofs-contraction}). Some
+equations with constants have such a combination although $H$ is not
+free. For $x + x \eqd y + z + \sy k + \sy k$, $H$ is the set of the $n$
+with $2n(x) = n(y) + n(z)$, whose Hilbert basis consists of $(1, 2, 0)$,
+$(1, 0, 2)$ and $(1, 1, 1)$, in the order $x$, $y$, $z$: a nonzero
+$n \in H$ has $n(x) \ge 1$ and $n(y) + n(z) = 2n(x) \ge 2$, so $n$ minus
+one of them lies in $H$, and the three, with $n(x) = 1$, are not sums of
+two nonzero elements. As $(1, 2, 0) + (1, 0, 2) = 2 \cdot (1, 1, 1)$, $H$
+is not free. But $S_1 = (1, 0, 0) + H$, as an element of $S_1$ has
+$n(x) \ge 1$; so, by the proof of~(2), the unifier
+$\{x \mapsto \sy k + p + q + r, y \mapsto p + p + r, z \mapsto q + q +
+r\}$ has the solutions as its instances. Whether staging forces the count
+by instances up to equivalence, as it forces $\chi_R$ up to renaming
+(Theorem~\ref{thm:contraction-indicator}), is open.
+
+\begin{remark}[Variable summands]\label{rem:contraction-summands}
+In the failures from Proposition~\ref{prop:contraction-associative} to
+Remark~\ref{rem:contraction-ac-lists}, the difficulty comes from variables
+that are summands or factors. Modulo
+associativity and commutativity, with or without a unit $\sy o$, say that
+a ranked list has no \emph{variable summand} when every sum in it,
+flattened to $s_1 + \dots + s_k$ with $k \ge 2$, has summands that are
+constants other than $\sy o$ or terms whose symbol is not $+$. Write such
+a sum as $+_k(s_1, \dots, s_k)$, with a symbol $+_k$ of arity $k$ and the
+group $S_k$ of all permutations of its arguments. Then these lists are
+ranked lists modulo a permutation theory, with the same equality: a
+substitution keeps the $k$ summands of each sum, since none of them is a
+variable, and two such terms are equal exactly when their summands are,
+in some order. A unifier that the induction of
+Theorem~\ref{thm:contraction-decomposable} builds for this theory
+substitutes instances of subterms of the equations, so its residuals have
+no variable summand either. So
+Theorem~\ref{thm:contraction-permutation-lists} and
+Proposition~\ref{prop:contraction-witnessed} apply to these lists, and
+the failures of Proposition~\ref{prop:contraction-ac} need a variable
+summand, such as those of $x + y \eqd u + v$. Likewise, modulo
+associativity, with or without a unit, the lists in which no factor of a
+product is a variable or the unit are ranked lists modulo the free theory
+of symbols $\cdot_k$ of arity $k \ge 2$, where staged unification is
+unitary.
+\end{remark}
+% status: by hand, proof in the remark
+
+Variable summands can be kept if each variable says whether it stands for
+one summand or for a sum. Modulo associativity and commutativity of $+$,
+with or without a unit $\sy o$, take the ranked lists whose arguments and
+plain terms are sums of variables and of constants other than $\sy o$,
+each variable being a \emph{single} variable, which stands for one
+summand, or a \emph{sum} variable, which stands for a sum, nonempty
+without a unit. Let $N$ be a matching of such a list $C$ whose pairs have
+no sum variable. A \emph{witness} for a pair is a bijection between the
+occurrences of summands in its two arguments. A family of witnesses, one
+for each pair of $N$, identifies the summands that it matches; it is
+\emph{valid} when no class of the equivalence on the variables and the
+occurrences of constants that these identifications generate holds two
+different constants. Its residual deletes the pairs and replaces each
+variable of the pairs by the constant of its class, or by a new single
+variable, one for each class without a constant. \emph{Single
+contraction} contracts
+$C$ along $N$ to the sum of these residuals over the valid families. For
+a sum variable $x$, let
+\begin{leftdisplay}
+\operatorname{Ex}_x [C] := \sum_{n \ge n_0} \frac{1}{n!} \,
+  [C\{x \mapsto x_1 + \dots + x_n\}],
+\end{leftdisplay}
+with new single variables $x_1, \dots, x_n$, and $n_0 = 1$ without a unit
+and $n_0 = 0$ with one. The \emph{lazy rule} contracts $C$ along any
+matching $N$ to the single contraction of $\operatorname{Ex}_{X_N} [C]$
+along $N$, where $\operatorname{Ex}_{X_N}$ expands, one after the other,
+the sum variables of the pairs of $N$: a combination that may be
+infinite, and is \emph{locally finite} when each configuration receives
+finitely many contributions. Let $U_N$ be the set of the sum variables of
+$C$ that occur in the pairs of $N$ and nowhere else, and $K_N$ the set of
+the $\delta \in \mathbb N^{U_N}$ with
+$\sum_{x \in U_N} \delta_x (\ell_P(x) - r_P(x)) = 0$ for each pair $P$ of
+$N$, where $\ell_P(x)$ and $r_P(x)$ count the occurrences of $x$ in the two
+arguments of $P$. Call $C$ \emph{lazy-finite} when $K_N = \{0\}$ for every
+matching $N$ of $C$; it is, for instance, when every sum variable occurs in
+a plain term.
+
+\begin{proposition}[Single and sum variables]%
+\label{prop:contraction-single-sum}
+\leavevmode
+\begin{enumerate}
+\item Write each argument and plain term with $k$ summands as
+  $+_k(s_1, \dots, s_k)$, with a symbol $+_k$ of arity $k$ and the group
+  $S_k$, for $k \ge 1$, and $k \ge 0$ with a unit. Single contraction is
+  then witnessed contraction for this permutation theory with constants,
+  with the weights $\lambda_f = \nu_f = 1$, once each residual is read as
+  a list: the residual of Definition~\ref{def:contraction-witnessed} has
+  one node for each class with a constant, shared by the occurrences of
+  the class, the list one node for each occurrence, and the contractions
+  that follow do not see the difference. So, on the lists without sum
+  variables, single contraction satisfies \textup{(C1)}--\textup{(C4)}
+  and \textup{(R)}; it contracts a pair of ground arguments to the number
+  of bijections between their summands that keep the constants, and so
+  fails \textup{(U)}: $[\sy a^+(\sy c + \sy c), \sy a^-(\sy c + \sy c)]$
+  contracts to $2 \, \emptyconf$.
+\item The lazy rule along $N$ is locally finite exactly when
+  $K_N = \{0\}$ or it is $\zs$. Lazy-finite lists are closed under
+  contraction, and on them every order of the pairs of every matching $N$
+  gives the lazy rule along $N$, coefficient by coefficient.
+\item For a sum variable $x$ that occurs in a list $L$, the lazy rule
+  contracts $[\sy a^+(x), \sy a^-(x)]$ followed by $L$ to
+  \begin{leftdisplay}
+  \sum_{n \ge n_0} \sum_{\mu \vdash n} \frac{1}{z_\mu} \,
+    \Bigl[L\Bigl\{x \mapsto \sum_k k \, (w_{k,1} + \dots +
+    w_{k,m_k})\Bigr\}\Bigr],
+  \end{leftdisplay}
+  over the partitions $\mu$ of $n$, with $m_k$ parts equal to $k$, new
+  single variables $w_{k,j}$, and $z_\mu := \prod_k k^{m_k} m_k!$.
+\item No linear contraction system on these lists that contracts each
+  pair with a ground argument as the lazy rule does, and the pair of
+  $[\sy a^+(z), \sy a^-(z)]$ followed by any list $L$, for a sum variable
+  $z$, to a finite combination $\sum_i r_i \, [L\theta_i]$ of
+  substitutions $\theta_i$ that does not depend on $L$, satisfies
+  \textup{(C4)} on the lists $[\sy a^+(z), \sy a^-(z), \sy e^+(z),
+  \sy e^-(\sy c^k)]$ for all $k \ge 1$, where $\sy c^k$ is the sum of $k$
+  copies of a constant $\sy c$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+So witnesses contract sums of single variables and constants in finite
+combinations, and sum variables are what makes them infinite. In~(3) the
+weights for
+each $n$ add up to $1$, as $n!/z_\mu$ permutations of $n$ letters have the
+cycles $\mu$; but (H2) holds only for single variables, and~(4) shows that
+no finite combination of unifiers, chosen without reading the rest of the
+list, can take the place of this sum. Outside lazy-finite lists the lazy
+rule is not locally finite, and its coefficients may still converge. On
+\begin{leftdisplay}
+K' := [\sy a^+(x + y), \sy a^-(u + v), \sy b^+(x), \sy b^-(u)],
+\end{leftdisplay}
+with four sum variables and without a unit, the pair on $\sy a$ gives
+$[\sy b^+(w_1 + \dots + w_r + w'_1 + \dots + w'_s), \sy b^-(w_1 + \dots +
+w_r + w''_1 + \dots + w''_t)]$, with single variables, the coefficient
+$e/(r! \, s! \, t!)$ if $s, t \ge 1$, and $(e - 1)/(r! \, s! \, t!)$
+otherwise, while contracting both pairs gives $\emptyconf$ an infinite
+coefficient (Appendix~\ref{app:proofs-contraction}).
+
+\begin{corollary}[Property (F) and the kinds of unification]%
+\label{cor:contraction-property-f}
+Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
+\begin{enumerate}
+\item If $E$ has property~\textup{(F)}, every equation has a finite
+  complete set of unifiers: those with a nonzero weight in its indicator
+  rule.
+\item If every equation has a finite complete set of unifiers through
+  which every unifier factors in exactly one way, $E$ has
+  property~\textup{(F)}, and its indicator rule is the sum over that set.
+  In the free theory, the set of one principal unifier gives, on ranked
+  lists, the contraction of Proposition~\ref{prop:contraction-stellar}(2).
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+So property~(F) lies between finite complete sets that factor every
+unifier in one way and finite complete sets, and the examples above
+separate it from both. Permutation theories have it, although no complete
+set of unifiers of $\sy f(x, y) \eqd \sy f(u, v)$ factors every unifier in
+one way: such a set holds unifiers equivalent to $\theta_1$ and to
+$\theta_2$, and the ground substitution with $x$, $y$, $u$ and $v$ all
+equal factors through both. Modulo associativity and commutativity,
+$x + y \eqd u + v$ has finite complete sets: with a unit, the single
+principal unifier
+\begin{leftdisplay}
+\{x \mapsto w_1 + w_2, \; y \mapsto w_3 + w_4, \; u \mapsto w_1 + w_3, \;
+  v \mapsto w_2 + w_4\},
+\end{leftdisplay}
+through which the ground substitution with $x$, $y$, $u$ and $v$ all equal
+to one constant factors in two ways, and in seven when $+$ is also
+idempotent, as the unifier stays principal; without a unit, seven
+unifiers (Appendix~\ref{app:proofs-contraction}). Yet no finite combination of its
+unifiers has the indicator count, by
+Proposition~\ref{prop:contraction-ac}. Associativity factors every unifier
+in one way, but through infinite sets. So neither a single principal
+unifier nor finite complete sets decide whether lists have a contraction
+by unifiers with (C3), (C4), (H1) and (H2); under (A1)--(A4),
+property~(F) does.
+
+Nor does property~(F) need decomposability. \emph{Left distributivity}
+$D_L$ has two binary symbols $+$ and $\cdot$, infinitely many constants,
+and the axiom $x \cdot (y + z) = x \cdot y + x \cdot z$.
+
+\begin{theorem}[Left distributivity]\label{thm:contraction-distributive}
+$D_L$ satisfies \textup{(A1)}--\textup{(A4)}. Every finite set of
+equations with a ground unifier on $V$ has a principal unifier $\sigma$ on
+$V$, through which every ground unifier on $V$ factors in exactly one way, so
+that $\chi_\sigma$ is the indicator function of these ground unifiers.
+So $D_L$ has property~\textup{(F)}, and its indicator rule contracts a
+pair whose equation has a ground unifier, with the list $L$ of the other
+positions, to $[L\sigma]$. $D_L$ is not decomposable: the only
+combination of unifiers of $x \cdot y \eqd u + v$ on $\{x, y, u, v\}$ with
+the indicator count is the single unifier
+\begin{leftdisplay}
+\{y \mapsto y_1 + y_2, \; u \mapsto x \cdot y_1, \;
+  v \mapsto x \cdot y_2\},
+\end{leftdisplay}
+and no renaming of it is solved.
+\end{theorem}
+% status: by hand, proof in the paper
+
+A procedure finds $\sigma$. It decomposes sums, compares products along
+their left factors, eliminates variables, and splits a variable at the
+end of a product into a sum of two new ones, to match a sum. Each step
+keeps the ground unifiers in bijection, and, following one ground unifier,
+the sizes of its values and of the equations decrease, so the procedure
+stops on every set of equations with a ground unifier, in every order of
+its steps (Appendix~\ref{app:proofs-contraction}). On equations without
+one it can run forever: on $x \cdot w \eqd w + u$ it splits $w$ into
+$w_1 + w_2$ and is left with $x \cdot w_1 \eqd w_1 + w_2$ and an
+elimination, in every order of its steps, while the occurs check never
+applies. A \emph{positional} occurs check stops it there: a variable at
+the end of a product cannot occur in the sum that the product must equal
+at a position reached through sums and right factors only, since the
+tree of the sums of its value would be a proper part of itself. Being
+sound, the check never applies to equations with a ground unifier: with or
+without it, the procedure stops on them with the principal unifier
+$\sigma$ of the theorem. Whether the procedure with the check stops on
+every set of equations is open (Section~\ref{sec:related}); when it works
+on the equation that it added last, single equations decide it.
+
+\begin{proposition}[Runs of the procedure]%
+\label{prop:contraction-distributive-runs}
+Let the procedure run with or without the positional occurs check.
+\begin{enumerate}
+\item In \emph{stack order}, each step takes the equation added last
+  among those left, and adds the equations that replace it after the
+  others. Every run in stack order stops on every finite set of equations
+  if and only if every run in stack order stops on every single equation.
+\item In every order, an infinite run is on equations without a ground
+  unifier; it splits infinitely often, and it has an infinite sequence
+  $e_0, e_1, \dots$ of split variables, each $e_{k+1}$ one of the two new
+  variables that replace $e_k$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+A step reads only the equation that it takes, and changes the others only
+by substituting into them, so in stack order a run on several equations
+begins with a run on the one added last; without splits, the number of
+variables and the size of the equations decrease
+(Appendix~\ref{app:proofs-contraction}).
+
+Under (A1)--(A4) the coefficients of indicator rules are rational, and
+their denominators come from symmetries. For a unifier $\theta$ on $V$, let $\kappa_\theta$
+send its new variables to distinct constants in no axiom and in no term
+$x\theta$, by (A1), and call $d_\theta := \chi_\theta(\theta\kappa_\theta)
+\ge 1$ its \emph{self-count}, which does not depend on the choice of the
+constants, as exchanging constants that occur in no axiom keeps equality
+modulo $E$; let $\Aut_E(\theta)$ be the group of the
+permutations $\pi$ of the new variables of $\theta$ with
+$\theta\pi =_E \theta$ on $V$. For a set $P$ of prime numbers, the theory
+$T_P$ has, for each $p \in P$, a symbol $\sy f_p$ of arity $p$ whose
+arguments may be rotated, with the axiom $\sy f_p(x_1, \dots, x_p) =
+\sy f_p(x_2, \dots, x_p, x_1)$, unary symbols $\sy k_p$ and $\sy l_p$, and
+the \emph{head test} $\sy k_p(\sy f_p(x_1, \dots, x_p)) = \sy l_p(\sy
+f_p(x_1, \dots, x_p))$; and it has infinitely many constants.
+
+\begin{proposition}[Denominators]\label{prop:contraction-denominators}
+Let $E$ satisfy \textup{(A1)}--\textup{(A4)}, and let $R$ be the
+indicator rule of an equation on $V$.
+\begin{enumerate}
+\item An element $\theta$ of the support of $R$ that is an instance of no
+  other element has $R(\theta) = 1/d_\theta$, and every coefficient of $R$
+  lies in $\mathbb Z[1/D]$, where $D$ is the product of the self-counts
+  of the elements of the support. In particular it is rational.
+\item If the two sides of each axiom have the same size, and each
+  variable and each constant occurs on both sides equally often, then
+  $d_\theta = \lvert\Aut_E(\theta)\rvert$. If, moreover, each term has a
+  normal form, which commutes with renaming the variables, such that two
+  terms are equal modulo $E$ exactly when their normal forms are equal up
+  to permutations of the arguments of each occurrence of each symbol $f$
+  by the elements of a group $G_f$, then every prime factor of $d_\theta$
+  divides the order of some $G_f$.
+\item $T_P$ satisfies \textup{(A1)}--\textup{(A4)} and has
+  property~\textup{(F)}, and the indicator rule of
+  $\sy k_p(x) \eqd \sy l_p(x)$ on $\{x\}$ is
+  \begin{leftdisplay}
+  \frac1p \, [\{x \mapsto \sy f_p(z_1, \dots, z_p)\}] +
+    \Bigl(1 - \frac1p\Bigr) \, [\{x \mapsto \sy f_p(z, \dots, z)\}].
+  \end{leftdisplay}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+In~(3), a ground value $\sy f_p(\sy a_1, \dots, \sy a_p)$ of $x$ whose
+arguments are not all equal factors through the first unifier in $p$
+ways, its rotations, which differ as $p$ is prime, and through the second
+in none; with all arguments equal, it factors once through each. So, for
+infinite $P$, the denominators of the coefficients of $T_P$ are
+unbounded, each prime $p \in P$ coming from the symbol $\sy f_p$; for a
+theory as in~(2) with finitely many symbols, every coefficient lies in
+$\mathbb Z[1/n]$, with $n$ the product of the orders of the groups $G_f$,
+by~(1). Commutativity with one head test, $T_{\{2\}}$, has the weights
+$\frac12$ and $\frac12$.
+
+\begin{remark}[Undecidable unification, left commutativity]%
+\label{rem:contraction-other-theories}
+Property~(F) does not make unification decidable. Take constants
+$\sy c_n$, for $n \ge 0$, a constant $\sy d$, infinitely many other
+constants and any other symbols, a set $K$ of natural numbers that is
+recursively enumerable and not recursive, and the axioms
+$\sy c_n = \sy d$ for $n \in K$. Two terms are equal exactly when they are
+equal after each $\sy c_n$ with $n \in K$ is replaced by $\sy d$, so
+unification is syntactic unification after this replacement: a solvable
+equation has a principal unifier, through which every ground unifier
+factors in exactly one way, and the theory satisfies (A1)--(A4) and has
+property~(F), with the weight $1$ on that unifier. Yet
+$\sy c_n \eqd \sy d$ is solvable, and $\sy c_n = \sy d$ holds, exactly
+when $n \in K$. Nor do head tests help beyond permutations. Modulo
+\emph{left commutativity} $x \cdot (y \cdot z) = y \cdot (x \cdot z)$,
+with unary symbols $\sy k$ and $\sy l$, the head test
+$\sy k(x \cdot y) = \sy l(x \cdot y)$ and infinitely many constants, no
+finite combination $R$ of unifiers of $\sy k(x) \eqd \sy l(x)$ on $\{x\}$
+has the indicator count. A ground value
+$\sy a_1 \cdot (\cdots (\sy a_n \cdot \sy b))$ of $x$, with distinct
+constants that occur in no term $x\theta$ for $\theta$ in the support of
+$R$, factors through an element $\theta$ of the support only if the
+factors of the product $x\theta$ take distinct values $\sy a_i$, so that
+they are distinct variables, and its end takes the product of the other
+$\sy a_i$ with the end $\sy b$, so that it is another variable: only if
+$\theta$ is $\theta_d := \{x \mapsto y_1 \cdot (\cdots (y_d \cdot w))\}$
+for some $d \ge 1$. It factors through $\theta_d$ in
+$(n)_d := n (n - 1) \cdots (n - d + 1)$ ways, as the factors of a product
+can be permuted. So the polynomial
+$\sum_d R(\theta_d) \, (n)_d$ in $n$ would be $1$ at every $n \ge 1$, and
+so at $n = 0$, where it vanishes. The weights $(-1)^{d + 1}/d!$ on all the
+$\theta_d$ give these counts, as $\sum_{d \ge 1} (-1)^{d + 1}
+\binom{n}{d} = 1$.
+\end{remark}
+% status: by hand, proof in the remark
+
 The two remaining separations are computed, by brute force against the
 operator on small configurations; each failure has a simple reason, given
 after the observation.
@@ -1170,10 +2496,16 @@ So the formula needs (C1)--(C3), staging needs (C1) and (C4), and the
 necessity of the exact conditions needs realisation, and, for the module
 law, a realisation of products; stellar resolution has
 them all, and (C4) and (U) are what its staged unification contributes.
-Modulo commutativity, ranked lists lose (C4); term graphs with witnessed
-contraction keep (C1)--(C4) and (R) modulo every permutation theory, and
-lose (U) as soon as $\lambda_f \ne 0$ for some symbol $f$ with a
-nontrivial group.
+Modulo commutativity, ranked lists lose (C4) when a contraction weights
+only the minimal unifiers, and keep it under the indicator rule, the only
+contraction by unifiers with locality that does, which has integer
+weights and loses (U); term graphs with witnessed contraction keep
+(C1)--(C4) and (R) modulo every permutation theory, and lose (U) as soon
+as $\lambda_f \ne 0$ for some symbol $f$ with a nontrivial group; lists
+keep (C4) modulo idempotency and modulo commutativity with a unit as
+well; and modulo associativity, with or without commutativity, no
+contraction by unifiers with locality agrees with unification on the
+pairs of (H1) and (H2).
 On programmes, where
 (C4) makes each coefficient a sum of residuals, the formula becomes the
 execution of the next section.

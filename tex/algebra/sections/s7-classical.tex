@@ -1040,10 +1040,258 @@ the derivative at $0$.
 \paragraph{Any sign.} A function $m \colon (0, 1) \to \mathbb{R}$ of any
 sign defines $\sm FG_m$ as well, when the sum over the circuits converges
 absolutely; the test must then ask for this, since the circuits come in no
-order. Without nonnegativity, superadditivity is lost, and with it the
-proof above. A bound at $0$ that decays as a power of $x$ takes its place.
+order. We say that $m$ \emph{passes the test} when, for the graphs $F$ and
+$G$ of Proposition~\ref{prop:goi-forced}, for every $k \ge 2$ and all
+weights $w_1, \dots, w_k$ in $(0, 1)$ with a sum $S$ less than $1$, the
+sum that defines $\sm FG_m$ converges absolutely and merging does not
+change it; as in the proof of Proposition~\ref{prop:goi-forced}, this is
+the identity
+\begin{leftdisplay}
+m(S) = \sum_{n \ge 1} \, \sum_{[i_1 \cdots i_n]} m(w_{i_1} \cdots w_{i_n}),
+\end{leftdisplay}
+with absolute convergence, the inner sum over the \emph{circuits} of length
+$n$, the primitive words of length $n$ up to rotation. Without
+nonnegativity, superadditivity is lost, and with it the proof above. What
+takes its place is linear algebra over the rationals: every function that
+passes the test is built from an additive function, it obeys a logarithmic
+law, and a bound on one side, on a set of positive measure, makes it a
+multiple of $-\log(1 - x)$.
 
-\begin{proposition}[Measurements of any sign]\label{prop:classical-signed}
+A function $A \colon \mathbb{R} \to \mathbb{R}$ is \emph{additive} when
+$A(x + y) = A(x) + A(y)$ for all $x$ and $y$; it is then linear over
+$\mathbb{Q}$: $A(qx) = q A(x)$ for every rational $q$. For an additive $A$,
+let
+\begin{leftdisplay}
+m_A(x) := \sum_{n \ge 1} \frac{A(x^n)}{n} \qquad (0 < x < 1),
+\end{leftdisplay}
+where the series converges; for $A(y) = cy$ it is $-c \log(1 - x)$. A
+\emph{word} of length $N$ over $\{1, \dots, k\}$ is a sequence
+$u = i_1 \cdots i_N$, and for weights $w_1, \dots, w_k$ its \emph{weight}
+is $w_u := w_{i_1} \cdots w_{i_N}$. An additive $A$ is \emph{summable}
+when, for every $k \ge 1$ and all positive weights $w_1, \dots, w_k$ with a
+sum $S < 1$,
+\begin{leftdisplay}
+\sum_{N \ge 1} \frac{1}{N} \sum_{\lvert u\rvert = N}
+  \lvert A(w_u)\rvert < \infty,
+\end{leftdisplay}
+the inner sum over the $k^N$ words of length $N$, whose weights add up to
+$S^N$. For $A(y) = cy$ the sum is $\lvert c\rvert \sum_N S^N/N$, which is
+finite. The M\"obius function $\mob$ of Definition~\ref{def:twisted} is
+the function on the integers $N \ge 1$ with $\sum_{d \mid N} \mob(d) = 1$
+for $N = 1$ and $0$ for $N \ge 2$.
+
+\begin{theorem}[The general solution]\label{thm:classical-general}
+\leavevmode
+\begin{enumerate}
+\item Let $m$ pass the test. For every $y \in (0, 1)$ the series
+  \begin{leftdisplay}
+  A_m(y) := \sum_{d \ge 1} \frac{\mob(d)}{d} \, m\bigl(y^d\bigr)
+  \end{leftdisplay}
+  converges absolutely; the function $A_m$ extends in exactly one way to
+  an additive function on $\mathbb{R}$, which is summable; and
+  $m = m_{A_m}$.
+\item Let $A$ be additive. If $A$ is summable, then $m_A(x)$ converges
+  absolutely for every $x \in (0, 1)$, and $m_A$ passes the test.
+  Conversely, if $m_A(x)$ converges for every $x \in (0, 1)$ and $m_A$
+  passes the test, then $A$ is summable. In both cases $A_{m_A} = A$.
+\end{enumerate}
+So $A \mapsto m_A$ is a linear bijection from the summable additive
+functions onto the functions that pass the test, with the inverse
+$m \mapsto A_m$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Summability is thus exactly what an additive function needs: one that is
+not summable gives no function that passes the test, even where its series
+converge. The proof (Appendix~\ref{app:proofs-classical}) first shows that
+the test forces exponential decay along words: doubling each edge of $G$
+puts at least $2^{N - 1}$ primitive words above each word of length $N$,
+and cutting words into blocks of two lengths spreads this gain over all
+lengths. M\"obius inversion then gives $A_m$. For weights with the
+sum $S$, let $\Psi(N)$ be $A_m(S^N)$ less the sum of $A_m(w_u)$ over the
+words $u$ of length $N$. The test and the inversion give
+$\sum_N \Psi(N)/N = 0$; the same for the weights of the words of length $d$
+gives $\sum_N \Psi(dN)/N = 0$ for every $d \ge 1$; and a second M\"obius
+inversion gives $\Psi(1) = 0$, that is, $A_m(S) = A_m(w_1) + \dots +
+A_m(w_k)$.
+
+Which additive functions are summable? Besides the multiples of the
+identity, the derivations, and every combination of their composites.
+
+\begin{remark}[Derivations]\label{rem:classical-derivation}
+A \emph{derivation} of $\mathbb{R}$ is a function
+$D \colon \mathbb{R} \to \mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and
+$D(xy) = x D(y) + y D(x)$. It vanishes on $\mathbb{Q}$, since it is
+additive and $D(1) = D(1 \cdot 1) = 2 D(1)$. Nonzero derivations exist
+under the axiom of choice: for a transcendence basis $T$ of $\mathbb{R}$
+over $\mathbb{Q}$ and $t \in T$, the derivative in $t$ on $\mathbb{Q}(T)$
+extends to $\mathbb{R}$, which is algebraic over $\mathbb{Q}(T)$
+\cite[Ch.~14]{Kuczma2009}. A derivation is summable: by the product rule,
+a word $u = i_1 \cdots i_N$ has $D(w_u) = w_u \sum_{r \le N}
+D(w_{i_r})/w_{i_r}$, so $\lvert D(w_u)\rvert \le K N w_u$ with
+$K := \max_j \lvert D(w_j)\rvert / w_j$, and the sum that defines
+summability is at most $K \sum_N S^N$. As $D(x^n) = n x^{n - 1} D(x)$,
+Theorem~\ref{thm:classical-general} gives that
+\begin{leftdisplay}
+m_D(x) = \sum_{n \ge 1} x^{n - 1} D(x) = \frac{D(x)}{1 - x}
+  \qquad (0 < x < 1)
+\end{leftdisplay}
+passes the test. For a nonzero $D$ it is not of the form $-c \log(1 - x)$,
+which vanishes at $\frac12$ only for $c = 0$: $m_D$ vanishes at $\frac12$,
+but not on all of $(0, 1)$, as $D$ is additive and not zero. We owe this
+example to an external review of an earlier version of this series.
+\end{remark}
+% status: by hand, proof in the remark
+
+\begin{corollary}[Polynomial generators]\label{cor:classical-polynomial}
+Let $A$ be additive, and suppose that for all positive weights
+$w_1, \dots, w_k$ the ratio $A(w^\alpha)/w^\alpha$, where
+$w^\alpha := w_1^{\alpha_1} \cdots w_k^{\alpha_k}$, is a polynomial in
+$\alpha \in \mathbb{N}^k$. Then $A$ is summable, and $m_A$ passes the test.
+This holds for every real linear combination of the identity and of
+composites $D_1 \circ \dots \circ D_r$ of derivations.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let the ratio have the degree $r$, so that $\lvert A(w^\alpha)\rvert \le
+K (1 + \lvert\alpha\rvert)^r w^\alpha$ for a constant $K$, where
+$\lvert\alpha\rvert := \alpha_1 + \dots + \alpha_k$. The words of length
+$N$ with $\alpha_j$ letters $j$ for each $j$ are
+$N!/(\alpha_1! \cdots \alpha_k!)$ in number, each of weight $w^\alpha$, so
+the sum that defines summability is at most
+$\sum_N K (1 + N)^r S^N/N$, which is finite as $S < 1$; and
+Theorem~\ref{thm:classical-general} applies. For a derivation $D$ and a
+real polynomial $Q$, the product rule gives
+\begin{leftdisplay}
+D\bigl(w^\alpha Q(\alpha)\bigr) = w^\alpha \Bigl(Q(\alpha) \sum_j
+  \alpha_j \, \frac{D(w_j)}{w_j} + Q^D(\alpha)\Bigr),
+\end{leftdisplay}
+where $Q^D$ applies $D$ to the coefficients of $Q$, since $D$ is additive
+and the monomials in $\alpha$ take integer values. So a derivation raises
+the degree of the ratio by at most $1$: a composite of $r$ derivations has
+a ratio of degree at most $r$, the identity has the ratio $1$, and a linear
+combination has the combination of the ratios.
+\end{proof}
+
+\begin{example}[A composite of derivations]\label{ex:classical-second-order}
+Let $D$ be a nonzero derivation and $A := D \circ D$. Then $A \ne 0$: the
+product rule gives $A(x^2) = 2 D(x)^2 + 2x A(x)$, so $A = 0$ would give
+$D(x)^2 = 0$ for every $x$. By Corollary~\ref{cor:classical-polynomial},
+$m_A$ passes the test, and as $A(x^n) = n(n - 1) x^{n - 2} D(x)^2 +
+n x^{n - 1} A(x)$,
+\begin{leftdisplay}
+m_A(x) = \frac{D(x)^2}{(1 - x)^2} + \frac{D(D(x))}{1 - x}
+  \qquad (0 < x < 1).
+\end{leftdisplay}
+It is not of the form $-c \log(1 - x) + D'(x)/(1 - x)$ for a real $c$ and
+a derivation $D'$, which are the functions $m_{A'}$ with
+$A' = c \, \mathrm{id} + D'$. Suppose it were. At $\frac12$, where every
+derivation vanishes, this gives $c = 0$, and then
+$D'(x) = D(D(x)) + D(x)^2/(1 - x)$ for $0 < x < 1$. For
+$0 < x < \frac12$, the point $x + \frac12$ has the same values of $D$, of
+$D \circ D$ and of $D'$, so
+$D(x)^2 \bigl(1/(\frac12 - x) - 1/(1 - x)\bigr) = 0$, and $D(x) = 0$. An
+additive function that vanishes on $(0, \frac12)$ vanishes everywhere, so
+$D = 0$, a contradiction. So the multiples of $-\log(1 - x)$ and the
+functions of Remark~\ref{rem:classical-derivation}, with their sums, are
+not all the functions that pass the test.
+\end{example}
+
+All of them share one law, which is the bridge to regularity.
+
+\begin{theorem}[The logarithmic law]\label{thm:classical-logarithmic}
+Every function $m$ that passes the test satisfies
+\begin{leftdisplay}
+m(a + b - ab) = m(a) + m(b) \qquad (0 < a, b < 1).
+\end{leftdisplay}
+Equivalently, there is exactly one additive
+$\Lambda \colon \mathbb{R} \to \mathbb{R}$ with
+$m(x) = \Lambda(-\log(1 - x))$ for $0 < x < 1$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The law says that $u \mapsto m(1 - u)$ turns products into sums, since
+$1 - (a + b - ab) = (1 - a)(1 - b)$, and $\Lambda(s) := m(1 - e^{-s})$
+for $s > 0$. It is a necessary condition, and the proof derives it from
+Theorem~\ref{thm:classical-general}, through the additive function
+$A := A_m$ (Appendix~\ref{app:proofs-classical}). Along a geometric
+sequence, $A(z a^p)$ decays geometrically, by the summability of $A$ for
+two weights; so $A$ adds up along geometric series, and
+$A(z (1 - a)^{-i}) = \sum_p \binom{i - 1 + p}{p} A(z a^p)$. With
+$c := b(1 - a)$, both sides of the law are then one double series,
+\begin{leftdisplay}
+\sum_{i, p} \binom{p + i}{i} \frac{A(c^i a^p)}{p + i},
+\end{leftdisplay}
+over the words in two letters of weights $a$ and $c$, with $p$ letters of
+weight $a$ and $i$ of weight $c$: summed by the length $p + i$, it is
+$m(a + c)$, by the binomial theorem; summed by $i$, it is $m(a) + m(b)$.
+Through $\Lambda$, a bound on $m$ becomes a bound on an additive function,
+and an additive function bounded on one side on an interval is linear.
+
+A set of reals is \emph{meagre} when it is a countable union of sets whose
+closures have no interior point, and it has the \emph{property of Baire}
+when it differs from an open set by a meagre set.
+
+\begin{theorem}[Regularity]\label{thm:classical-regularity}
+For a function $m$ that passes the test, the following are equivalent:
+\begin{enumerate}
+\item $m(x) = -c \log(1 - x)$ for $0 < x < 1$, for a real $c$;
+\item $m$ is bounded above, or bounded below, on a Lebesgue measurable set
+  of positive measure;
+\item $m$ is bounded above, or bounded below, on a set that has the
+  property of Baire and is not meagre;
+\item the restriction of $m$ to some Lebesgue measurable set of positive
+  measure is measurable.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+So a function that passes the test is a multiple of $-\log(1 - x)$ as soon
+as it is measurable on a set of positive measure, which is~(4), or bounded
+on one side near $0$, or monotone on an interval, or continuous at a
+point: each of the last three gives~(2) on an interval.
+
+\begin{proof}
+Condition~(1) gives the others, since $-c \log(1 - x)$ is continuous. If
+(4) holds on a set $E$, the sets $\{x \in E : m(x) \le n\}$ for
+$n \ge 1$ are measurable and cover $E$, so one of them has positive
+measure, and (2) holds. Suppose now (2) or (3), on a set $E$. As $-m$
+passes the test as well, we may assume that $m \le K$ on $E$. The map
+$\phi(x) := -\log(1 - x)$ is a homeomorphism from $(0, 1)$ onto
+$(0, \infty)$, continuously differentiable in both directions, and its
+inverse $s \mapsto 1 - e^{-s}$ has a derivative in $(0, 1)$; so $\phi$
+carries a measurable set to a measurable set that is not smaller, and a
+non-meagre set with the property of Baire to another one. By
+Theorem~\ref{thm:classical-logarithmic}, $\Lambda = m \circ \phi^{-1}$ on
+$(0, \infty)$, so $\Lambda \le K$ on $E' := \phi(E)$.
+
+The set $E' + E' := \{s + s' : s, s' \in E'\}$ contains an open interval
+$I$. Under~(2) this is the theorem of Steinhaus: for a bounded measurable
+set $E'' \subseteq E'$ of positive measure, the convolution of its
+indicator with itself, $h(t) := \lvert E'' \cap (t - E'')\rvert$, is
+continuous and nonnegative with the integral $\lvert E''\rvert^2 > 0$, so
+$h > 0$ on an open interval, and $h(t) > 0$ gives $t \in E'' + E''$.
+Under~(3) this is the theorem of Piccard: $E'$ differs from a nonempty
+open set by a meagre set, so $E'$ is comeagre in an open interval
+$J := (p - r, p + r)$; for $\lvert t - 2p\rvert < r$, the sets $E'$ and
+$t - E'$ are both comeagre in the nonempty open interval $J \cap (t - J)$,
+so they meet, by Baire's theorem, and $t \in E' + E'$.
+
+As $\Lambda$ is additive, $\Lambda \le 2K$ on $I$. The function
+$g(s) := \Lambda(s) - s \Lambda(1)$ is additive, vanishes on $\mathbb{Q}$
+and is bounded above on $I$. Every real $s$ has a rational $q$ with
+$s - q \in I$, and $g(s) = g(s - q)$, so $g$ is bounded above on
+$\mathbb{R}$; as $g(-s) = -g(s)$, it is bounded below as well; and
+$g(ns) = n g(s)$ for every integer $n$ then forces $g = 0$. So
+$\Lambda(s) = s \Lambda(1)$, and $m(x) = -c \log(1 - x)$ with
+$c := \Lambda(1)$.
+\end{proof}
+
+The theorem contains the measurements of any sign under a power bound at
+$0$.
+
+\begin{corollary}[Measurements of any sign]\label{prop:classical-signed}
 Let $m \colon (0, 1) \to \mathbb{R}$ be a function, and let $C \ge 0$,
 $\alpha > 0$ and $x_0 \in (0, 1)$ be such that
 \begin{leftdisplay}
@@ -1057,159 +1305,107 @@ $c \in \mathbb{R}$ with
 \begin{leftdisplay}
 m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 \end{leftdisplay}
-\end{proposition}
+\end{corollary}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Since $x^\alpha \le x^{\min(\alpha, 1)}$ for $x \le 1$, we may assume
-$\alpha \le 1$. We fix $x_1 \in (0, \frac12]$ with $x_1 \le x_0$ and
-$x_1^\alpha \le \frac14$.
-
-\emph{The defect.} For $a, b > 0$ with $a + b < 1$, the hypothesis for two
-edges reads $m(a + b) = \sum_{i + j \ge 1} L(i, j) \, m(a^i b^j)$, as
-above. The words $a$ and $b$ give the terms $m(a)$ and $m(b)$, and no
-other word in one letter is primitive, so the \emph{defect} of $m$ is
-\begin{leftdisplay}
-\delta(a, b) := m(a + b) - m(a) - m(b)
-  = \sum_{i, j \ge 1} L(i, j) \, m\bigl(a^i b^j\bigr).
-\end{leftdisplay}
-A primitive word of length $n$ has $n$ distinct rotations, and
-$\binom{n}{i}$ words have $i$ letters $a$ and $n - i$ letters $b$, so
-$n \, L(i, n - i) \le \binom{n}{i}$; and
-$\binom{n}{i} \le n \binom{n - 2}{i - 1}$ for $1 \le i \le n - 1$, since
-$i(n - i) \ge n - 1$. Suppose now that $\lvert m(y) \rvert \le K y^\beta$
-for $0 < y \le x_1$, with $K \ge 0$ and $\alpha \le \beta \le 1$. When
-$a + b \le x_1$, every $a^i b^j$ with $i, j \ge 1$ is at most $x_1$, and
-$a^\beta + b^\beta \le 2 x_1^\alpha \le \frac12$, so
-\begin{leftdisplay}
-\lvert \delta(a, b) \rvert
-  \le K \sum_{i, j \ge 1} \binom{i + j - 2}{i - 1} a^{\beta i} b^{\beta j}
-  = \frac{K (ab)^\beta}{1 - a^\beta - b^\beta}
-  \le 2K (ab)^\beta.
-\end{leftdisplay}
-
-\emph{Raising the exponent.} Under the same assumption, let
-$x \in (0, x_1]$, and let $r \ge 0$ be the integer with
-$x_1/2 < 2^r x \le x_1$. Since $m(2y) = 2m(y) + \delta(y, y)$ when
-$2y \le x_1$,
-\begin{leftdisplay}
-m(x) = 2^{-r} m(2^r x) - \sum_{s = 0}^{r - 1} 2^{-s - 1}
-  \delta(2^s x, 2^s x).
-\end{leftdisplay}
-The first term is at most $2^{-r} K x_1^\beta \le 2K x_1^{\beta - 1} x$ in
-absolute value, as $2^{-r} < 2x/x_1$, and the sum is at most
-$K x^{2\beta} \sum_{s < r} 2^{(2\beta - 1)s}$. If $2\beta < 1$, the last
-sum is bounded, and $\lvert m(x) \rvert \le K' x^{2\beta}$ for
-$0 < x \le x_1$, with a constant $K'$. If $2\beta = 1$, it is
-$r \le \log_2(x_1/x)$, and $\lvert m(x) \rvert \le K' x^{3/4}$. If
-$2\beta > 1$, it is at most $2^{(2\beta - 1)r}/(2^{2\beta - 1} - 1)$, with
-$2^r \le x_1/x$, and $\lvert m(x) \rvert \le K' x$. Starting from
-$\beta = \alpha$ and $K = C$, finitely many steps give a constant $K$ with
-$\lvert m(x) \rvert \le K x$ for $0 < x \le x_1$.
-
-\emph{The derivative at $0$.} By the bound on the defect with $\beta = 1$,
-$\lvert \delta(a, b) \rvert \le 2K ab$ when $a + b \le x_1$. As in the
-proof of Proposition~\ref{prop:goi-forced}, we compare $m(y')$ with
-$m(y)$ through multiples of $y'$. For $0 < y' < y \le x_1$, let
-$n := \lfloor y/y' \rfloor$ and $r := y - n y'$, so that $0 \le r < y'$.
-Adding $y'$ to itself $n$ times, and then $r$, gives
-\begin{leftdisplay}
-m(y) = n \, m(y') + \sum_{1 \le j < n} \delta(j y', y')
-  + m(r) + \delta(n y', r),
-\end{leftdisplay}
-where the last two terms are read as $0$ when $r = 0$. Since
-$\lvert \delta(j y', y') \rvert \le 2K j y'^2$, $\lvert m(r) \rvert \le K y'$
-and $\lvert \delta(n y', r) \rvert \le 2K y y'$, this gives
-$\lvert m(y) - n \, m(y') \rvert \le K y^2 + K y' + 2K y y'$; and
-$\lvert n/y - 1/y' \rvert = r/(y y') < 1/y$, so
-\begin{leftdisplay}
-\Bigl\lvert \frac{m(y)}{y} - \frac{m(y')}{y'} \Bigr\rvert
-  \le \frac{\lvert m(y) - n \, m(y') \rvert}{y}
-  + \lvert m(y') \rvert \Bigl\lvert \frac{n}{y} - \frac{1}{y'} \Bigr\rvert
-  \le K y + 2K y' + \frac{2K y'}{y}.
-\end{leftdisplay}
-Given $\varepsilon > 0$, fix $y$ with $K y < \varepsilon$: then $m(y')/y'$
-lies within $2\varepsilon$ of $m(y)/y$ for all small enough $y'$. So
-$m(y)/y$ satisfies Cauchy's criterion as $y \to 0$, and tends to a limit
-$c$.
-
-\emph{The logarithm.} This is the last step of the proof of
-Proposition~\ref{prop:goi-forced}, with absolute values. For
-$x \in (0, 1)$ and $k \ge \max(2, x/x_1)$, the hypothesis on $k$ edges of
-weight $x/k$ reads $m(x) = \sum_{n \ge 1} M_k(n) \, m((x/k)^n)$. The term
-of $n$ is at most $K x^n/n$ in absolute value, as $(x/k)^n \le x_1$ and
-$n M_k(n) \le k^n$, and it tends to $c x^n/n$ as $k \to \infty$, as
-$n M_k(n) k^{-n} \to 1$ and $m(y)/y \to c$. Tannery's theorem gives
-$m(x) = \sum_{n \ge 1} c x^n/n = -c \log(1 - x)$.
+The bound makes $m$ bounded on $(0, x_0]$, a set of positive measure, so
+Theorem~\ref{thm:classical-regularity} applies.
 \end{proof}
 
-Conversely, the functions $-c \log(1 - x)$ pass the test, with absolute
-convergence, by Proposition~\ref{prop:goi-forced} applied to
-$\lvert c \rvert$. The proof uses only two edges of any weights and $k$
-edges of equal weights, and it holds as it stands for functions with
-values in a real Banach space, with the norm in place of the absolute
-value; the conclusion is then $m(x) = -\log(1 - x) \, v$ for a vector $v$.
-Neither this proposition nor Proposition~\ref{prop:goi-forced} holds if
-the test is asked only of edges of equal weights, even for $m \ge 0$ with
-a linear bound. With $c(x) := 1$ for algebraic $x$ and $c(x) := 2$ for
-transcendental $x$, the function $m(x) := -c(x) \log(1 - x)$, which is
-not of the form $-c \log(1 - x)$ and satisfies $0 \le m(x) \le 4x$ for
-$x \le \frac12$, keeps the test on $k$ edges of weight $x/k$, for every
-$k \ge 2$ and $x \in (0, 1)$, which is $c(x)$ times the test for
-$-\log(1 - x)$, as $x/k$ and its powers are algebraic exactly when $x$ is;
-but it breaks the test
+Conversely, the functions $-c \log(1 - x)$ pass the test, by
+Proposition~\ref{prop:goi-forced} applied to $\lvert c\rvert$. In the same
+way, Theorem~\ref{thm:classical-regularity} gives the finite-valued case of
+Proposition~\ref{prop:goi-forced}: a function into $[0, \infty)$ that
+passes the test of that proposition passes ours, since its terms are
+nonnegative, and it is bounded below by $0$; so it is $-c \log(1 - x)$,
+with $c \ge 0$. Under a power bound, less of the test is needed. The proofs of
+Theorems~\ref{thm:classical-general} and~\ref{thm:classical-logarithmic}
+use the test on many edges of different weights; the second proof of the
+corollary, in Appendix~\ref{app:proofs-classical}, uses it only on two
+edges of any weights whose sum is at most some $x_1 > 0$, and on $k$ edges
+of equal weights. Equal weights alone are not enough: neither the corollary
+nor Proposition~\ref{prop:goi-forced} holds if the test is asked only of
+edges of equal weights, even for $m \ge 0$ with a linear bound. With
+$c(x) := 1$ for algebraic $x$ and $c(x) := 2$ for transcendental $x$, the
+function $m(x) := -c(x) \log(1 - x)$, which is not of the form
+$-c \log(1 - x)$ and satisfies $0 \le m(x) \le 4x$ for $x \le \frac12$,
+keeps the test on $k$ edges of weight $x/k$, for every $k \ge 2$ and
+$x \in (0, 1)$, which is $c(x)$ times the test for $-\log(1 - x)$, as $x/k$
+and its powers are algebraic exactly when $x$ is; but it breaks the test
 on two edges of the transcendental weights $t$ and $\frac1{10} - t$, for
 $0 < t < \frac1{10}$, since that test gives $m(\frac1{10}) \ge m(t) +
 m(\frac1{10} - t)$, as in the proof of Proposition~\ref{prop:goi-forced},
 while $m(t) + m(\frac1{10} - t) \ge 2t + 2(\frac1{10} - t) = \frac15 >
 \frac19 \ge -\log \frac9{10} = m(\frac1{10})$. Some regularity is needed,
-under the axiom of choice.
+under the axiom of choice, and the next example shows that a bound on a set
+that is not measurable is not enough.
 
-\begin{remark}[Derivations]\label{rem:classical-derivation}
-A \emph{derivation} of $\mathbb{R}$ is a function
-$D \colon \mathbb{R} \to \mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and
-$D(xy) = x D(y) + y D(x)$. It vanishes on $\mathbb{Q}$, since it is
-additive and $D(1) = D(1 \cdot 1) = 2 D(1)$. Nonzero derivations exist
-under the axiom of choice: for a transcendence basis $T$ of $\mathbb{R}$
-over $\mathbb{Q}$ and $t \in T$, the derivative in $t$ on $\mathbb{Q}(T)$
-extends to $\mathbb{R}$, which is algebraic over $\mathbb{Q}(T)$
-\cite[Ch.~14]{Kuczma2009}. For a nonzero derivation $D$, the function
-\begin{leftdisplay}
-m_D(x) := \frac{D(x)}{1 - x} \qquad (0 < x < 1)
-\end{leftdisplay}
-passes the test of Proposition~\ref{prop:classical-signed}, for every
-$k \ge 2$ and all weights, with absolute convergence. It is not of the
-form $-c \log(1 - x)$, which vanishes at $\frac12$ only for $c = 0$:
-$m_D$ vanishes at $\frac12$, but not on all of $(0, 1)$, as $D$ is
-additive and not zero.
+\begin{example}[Bounds on sets that are not measurable]%
+\label{ex:classical-sharp}
+Let $D$ be a nonzero derivation and $P := \{x \in (0, 1) : D(x) \le 0\}$,
+so that $m_D \le 0$ on $P$. Neither $P$ nor its complement $P'$ in
+$(0, 1)$ contains a measurable set of positive measure: on such a set
+$m_D$ would be bounded above, or bounded below by $0$, and
+Theorem~\ref{thm:classical-regularity} would make $m_D$ a multiple of
+$-\log(1 - x)$, which it is not (Remark~\ref{rem:classical-derivation}).
+So every measurable set that contains $P$ has the measure $1$, since its
+complement in $(0, 1)$ lies in $P'$: $P$ has full outer measure. Nor is
+$P$ meagre: otherwise $P'$ would be comeagre in $(0, 1)$, hence not
+meagre, by Baire's theorem, and with the property of Baire, and
+$m_D > 0$ on $P'$. So $m_D$ is bounded above on a set of full outer
+measure that is not meagre, and it is not a multiple of $-\log(1 - x)$: in
+Theorem~\ref{thm:classical-regularity}, the measurability, or the property
+of Baire, of the set cannot be dropped. Nor is $m_D$ bounded on one side
+near $0$, although it vanishes at every rational point.
+\end{example}
 
-To see that $m_D$ passes the test, let the $k$ edges have the weights
-$w_1, \dots, w_k$, with $S := w_1 + \dots + w_k < 1$, and let $w_\nu$ be
-the weight of a word $\nu$ and $n_j(\nu)$ its number of letters $j$. The
-identity $-\log(1 - S) = \sum_\nu \bigl(-\log(1 - w_\nu)\bigr)$, over the primitive
-words up to rotation, is the converse in Proposition~\ref{prop:goi-forced}.
-Both sides are power series in $w_1, \dots, w_k$ with nonnegative
-coefficients, and the point lies inside their domain of convergence, so
-the derivative in $w_j$ can be taken term by term:
-\begin{leftdisplay}
-\frac{1}{1 - S} = \sum_\nu \frac{n_j(\nu) \, w_\nu / w_j}{1 - w_\nu}.
-\end{leftdisplay}
-Multiply by $D(w_j)$ and sum over $j$. The left side becomes
-$D(S)/(1 - S) = m_D(S)$, and, since
-$D(w_\nu) = \sum_j n_j(\nu) (w_\nu / w_j) D(w_j)$ by the product rule, the
-right side becomes $\sum_\nu m_D(w_\nu)$. The same computation with
-$\lvert D(w_j) \rvert$ bounds $\sum_\nu \lvert m_D(w_\nu) \rvert$ by
-$\sum_j \lvert D(w_j) \rvert / (1 - S)$.
+Where can the values of a function that passes the test be free? Only at
+transcendental points.
 
-By Proposition~\ref{prop:classical-signed}, $m_D$ has no power bound at
-$0$; it is not even bounded near $0$, as an additive function bounded on
-an interval is linear, and a linear derivation is zero. We owe this
-example to an external review of an earlier version of this series.
+\begin{proposition}[Algebraic points]\label{prop:classical-algebraic}
+Let $m$ pass the test, and let $c := A_m(1)$. Then
+$m(x) = -c \log(1 - x)$ at every real algebraic number $x \in (0, 1)$, and
+$c = m(\frac12)/\log 2$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+On a real number field $K$, the additive function $A_m$ is linear over
+$\mathbb{Q}$, so it is a combination of the embeddings of $K$ into
+$\mathbb{C}$. For $y \in K$ with $0 < y < 1$, summability makes the power
+series $\sum_n A_m(y^n) t^n$ converge for $\lvert t\rvert < 1/y$, while an
+embedding $\sigma$ with a nonzero coefficient gives it a pole at
+$1/\sigma(y)$ when $y$ generates $K$; and some such $y$ has
+$\lvert\sigma(y)\rvert > 1$ for each $\sigma$ other than the inclusion.
+The proof is in Appendix~\ref{app:proofs-classical}. The functions of
+Remark~\ref{rem:classical-derivation} and
+Example~\ref{ex:classical-second-order} vanish at the algebraic numbers,
+as derivations do.
+
+\begin{remark}[Values in a Banach space]\label{rem:classical-banach}
+Let $m$ take its values in a real Banach space $\mathcal{B}$, and read the
+test with the norm in place of the absolute value.
+Theorems~\ref{thm:classical-general} and~\ref{thm:classical-logarithmic}
+hold as they stand, with $A_m$ and $\Lambda$ additive with values in
+$\mathcal{B}$, since their proofs use only sums that converge absolutely.
+Theorem~\ref{thm:classical-regularity} holds through functionals: if
+$\Phi$ is a set of continuous linear functionals that separates the points
+of $\mathcal{B}$, and for each $\varphi \in \Phi$ the real function
+$\varphi \circ m$ is bounded on one side on a measurable set of positive
+measure, which may depend on $\varphi$, then $m(x) = -\log(1 - x) \, v$
+for exactly one $v \in \mathcal{B}$. Indeed, each $\varphi \circ m$ passes
+the test, so it is $-c_\varphi \log(1 - x)$; so every $\varphi \in \Phi$
+takes the same value at all the vectors $m(x)/(-\log(1 - x))$, and these
+vectors are equal. This holds when the norm of $m$ is bounded on a
+measurable set of positive measure, and in particular under the power
+bound of Corollary~\ref{prop:classical-signed}, whose second proof gives
+the conclusion directly.
 \end{remark}
 % status: by hand, proof in the remark
 
-\paragraph{Length.} The proposition concerns measurements that read a
-circuit through its weight alone. What if a measurement may also read the
+\paragraph{Length.} Proposition~\ref{prop:goi-forced} and the theorems
+after it concern measurements that read a circuit through its weight
+alone. What if a measurement may also read the
 length of the circuit? An alternating circuit takes edges of $F$ and of
 $G$ in turn, so its length is even. A \emph{length-graded measurement} is
 a sequence $m = (m_n)_{n \ge 1}$ of series

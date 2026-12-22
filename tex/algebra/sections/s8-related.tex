@@ -90,9 +90,17 @@ in stages, first for one set and then for the image of the other, is
 elementary (\compI, Fact ``Staged unification''); it is what gives the
 axiom (C4), and unification modulo commutativity, where an equation can
 need several most general unifiers \cite{BaaderSnyder2001}, loses it on
-lists of terms with fixed arities, while on term graphs that record which
-occurrences are identified, and by which permutation, it keeps it at the
-cost of unitarity
+lists of terms with fixed arities when a contraction weights only those
+unifiers, while on term graphs that record which occurrences are
+identified, and by which permutation, it keeps it at the cost of
+unitarity. On lists, too, it keeps it at that cost once a contraction
+counts solutions, with the weight $-1$ on one unifier that is not most
+general for a commutative symbol; and with locality, a contraction of
+lists by unifiers must count solutions, even when its weights read the
+whole list. Modulo associativity, alone or with commutativity, no such
+contraction agrees with unification on simple pairs, whatever its weights,
+and modulo associativity none does without locality either, as long as
+the unifiers of a pair substitute for its own variables only
 (Section~\ref{contraction:separating}). Stochastic logic
 programs put probabilities on refutations \cite{Cussens2001}, and
 Mjolsness gives rule-based systems an operator semantics with
@@ -187,10 +195,15 @@ $[0, \infty)$ that passes the test, with no regularity assumed. We have not
 found this statement earlier, in the work on interaction graphs or in the
 literature on Witt's identity, necklaces and zeta functions of graphs that
 we searched. For power series it follows by comparing coefficients, so
-its content is that no regularity is assumed. For functions of any sign, a
-power bound at $0$ is enough (Proposition~\ref{prop:classical-signed}),
-and the axiom of choice gives other solutions without any bound
-(Remark~\ref{rem:classical-derivation}). Among the measurements that
+its content is that no regularity is assumed. For functions of any sign,
+those that pass the test are the series $\sum_n A(x^n)/n$ for the summable
+additive functions $A$ (Theorem~\ref{thm:classical-general}); a bound on
+one side, on a measurable set of positive measure, makes them multiples of
+$-\log(1 - x)$ (Theorem~\ref{thm:classical-regularity}), and, under the
+axiom of choice, derivations give others
+(Remark~\ref{rem:classical-derivation}), bounded on one side on a set of
+full outer measure (Example~\ref{ex:classical-sharp}). Among the
+measurements that
 also read the length of a circuit, merging keeps exactly the traces of
 power series in $\omega_{\widehat F} \omega_{\widehat G}$
 (Proposition~\ref{prop:classical-spectral}). On parallel edges, the
@@ -332,31 +345,130 @@ Several questions remain open.
   with variables, is finite (its Theorems ``The bridge'' and
   ``Finiteness''). Identities that apply the exponential or the logarithm
   to numbers beyond these remain open.
-\item \emph{Signed measurements.} Among real functions of any sign,
-  merging forces the logarithm under a power bound at $0$
-  (Proposition~\ref{prop:classical-signed}), and not without any
-  regularity (Remark~\ref{rem:classical-derivation}). Whether a weaker
-  condition is enough, such as a bound near $0$ that does not decay, or
-  measurability, is open: the proof uses the power to bound the defect
-  $m(a + b) - m(a) - m(b)$.
+\item \emph{Signed measurements.} Among real functions of any sign, those
+  that pass the test are the series $\sum_n A(x^n)/n$ for the summable
+  additive functions $A$ (Theorem~\ref{thm:classical-general}). They obey
+  the logarithmic law (Theorem~\ref{thm:classical-logarithmic}), and a
+  bound on one side, on a measurable set of positive measure or on a set
+  with the property of Baire that is not meagre, makes them multiples of
+  $-\log(1 - x)$ (Theorem~\ref{thm:classical-regularity}); so a bound near
+  $0$ is enough, without the decay $x^\alpha$ of
+  Corollary~\ref{prop:classical-signed}, and so is measurability. Three
+  questions remain. Is every summable additive $A$ with $A(1) = 0$ linear
+  over the real algebraic numbers, that is, $A(\beta x) = \beta A(x)$ for
+  all real $x$ and real algebraic $\beta$?
+  Proposition~\ref{prop:classical-algebraic} gives $A(\beta) = 0$, and
+  derivations and their composites have this property. Does the test on
+  two edges, of any weights, already give
+  Theorems~\ref{thm:classical-general}
+  and~\ref{thm:classical-logarithmic}? Their proofs use many edges; under a
+  power bound, two edges and equal weights are enough, by the second proof
+  of Corollary~\ref{prop:classical-signed}, and equal weights alone are
+  not.
+  And are the additive functions of
+  Corollary~\ref{cor:classical-polynomial}, whose ratios
+  $A(w^\alpha)/w^\alpha$ are polynomials, dense among the summable ones,
+  for pointwise convergence?
 \item \emph{Theories beyond permutations.} Witnessed contraction is staged
   modulo every permutation theory
   (Proposition~\ref{prop:contraction-witnessed}), and staged unification
-  holds verbatim modulo every unitary theory
-  (Section~\ref{contraction:instances}). Other theories are open. For an
-  associative symbol written $\cdot$, the pair of
-  $[\sy a^+(x \cdot \sy c), \sy a^-(\sy c \cdot x), \sy r^+(x)]$ has the
-  equation $x \cdot \sy c \eqd \sy c \cdot x$, whose unifiers are
-  $x \mapsto \sy c^n$ for $n \ge 1$, since the words that commute with
-  $\sy c$ are its powers; no two are instances of each other, so no finite
-  combination of residuals sums over a complete set of unifiers. Under
-  associativity and commutativity, with or without a unit, unifiers split
-  variables into sums: $x + y \eqd u + v$ has the unifier
-  $\{x \mapsto x_1 + x_2, y \mapsto x_3 + x_4, u \mapsto x_1 + x_3,
-  v \mapsto x_2 + x_4\}$, which is an instance of no unifier that maps
-  $x$, $y$, $u$ and $v$ to variables, so every complete set of unifiers
-  has one that maps a variable to a sum. Whether these theories have a
-  staged contraction, and on which configurations, is open.
+  holds verbatim modulo every unitary theory, for unifiers up to instance
+  (Section~\ref{contraction:instances}); a contraction of configurations
+  up to variants needs, besides, principal unifiers that are unique up to
+  renaming, which idempotency does not give. On lists, a contraction by
+  unifiers with locality, staging, (H1) and (H2) gives the theory
+  property~(F), even when its weights read the whole list, and locality
+  is needed only for products with ground literals and with one new
+  literal; when the counts of substitutions are independent, as under
+  (A1)--(A4), it is the indicator rule
+  (Theorems~\ref{thm:contraction-indicator}
+  and~\ref{thm:contraction-collapsing}). Decomposable theories have
+  property~(F) (Theorem~\ref{thm:contraction-decomposable}): permutation
+  theories (Theorem~\ref{thm:contraction-permutation-lists}), and
+  idempotency, with or without commutativity, commutativity with a unit
+  and a left unit, whose indicator rules, with integer weights, are the
+  only contractions by unifiers with locality and staging, although (A4)
+  fails (Proposition~\ref{prop:contraction-idempotent} and
+  Theorem~\ref{thm:contraction-collapsing}). Left distributivity has
+  property~(F) without being decomposable, with one principal unifier for
+  each solvable set of equations, which its procedure finds, with or
+  without the positional occurs check
+  (Theorem~\ref{thm:contraction-distributive}).
+  Under (A1)--(A4) the weights of indicator rules are rational; their
+  denominators divide powers of products of self-counts, whose primes,
+  for permutation theories with head tests, divide the orders of the
+  groups, so that infinitely many primes need infinitely many symbols
+  (Proposition~\ref{prop:contraction-denominators}). Property~(F) does
+  not make unification decidable, and left commutativity with a head
+  test does not have it (Remark~\ref{rem:contraction-other-theories}).
+  Associativity, alone or with commutativity, with or without a unit,
+  does not have property~(F), nor does associativity with commutativity
+  and idempotency, with or without a unit
+  (Propositions~\ref{prop:contraction-associative}
+  and~\ref{prop:contraction-ac}); modulo associativity, no contraction by
+  unifiers of the pair with staging, (H1) and (H2) exists, even with
+  weights that read the list
+  (Theorem~\ref{thm:contraction-associative-list}); and the failures need
+  variables as summands or factors
+  (Remark~\ref{rem:contraction-summands}). Modulo associativity and
+  commutativity, flat lists that carry a ground solution of their pairs
+  have a staged contraction, with or without a unit, which gives the
+  factorisations of the solution through unifiers the weights that the
+  numbers of morphisms between them fix
+  (Theorem~\ref{thm:contraction-factorisations}), in closed form
+  (Proposition~\ref{prop:contraction-factorisation-weights}).
+  Weighting by the order of the factorisations alone gives another
+  contraction, which is not staged
+  (Proposition~\ref{prop:contraction-order-only} and
+  Observation~\ref{obs:contraction-order-only}); the two weightings agree
+  when the solutions form a telescopic complete intersection, as those of
+  $x + y \eqd u + v$ do, and not when their minimal relations are
+  dependent (Theorem~\ref{thm:contraction-agreement}). Without that
+  solution, no contraction of flat lists that cancels common summands and
+  agrees with unification on simpler pairs is staged up to renaming:
+  without a unit, if it has constant weights on the unifiers of
+  $x + y \eqd u + v$ (Remark~\ref{rem:contraction-ac-lists}), and, with a
+  unit, if it contracts that pair by its principal unifier alone, with any
+  weight. With a unit, contraction by the principal unifier is staged up
+  to mutual instance, but with a constant no finite combination of
+  unifiers counts each solution of $x + y \eqd u + v + \sy k$ once by its
+  instances; Proposition~\ref{prop:contraction-acu} says which equations
+  with constants have such a combination. With single and sum variables,
+  witnesses contract sums, and the lazy rule is staged on lazy-finite
+  lists, coefficient by coefficient, but no finite combination of
+  unifiers that does not read the list replaces it for a sum variable
+  (Proposition~\ref{prop:contraction-single-sum}). Modulo
+  associativity, the formal sums over the minimal complete sets carry the
+  contraction operator and its exponential on the lists that separate
+  substitutions, with finite coefficients, but not on every formal sum;
+  and on the lists in which every variable occurs twice, no staged rule
+  with (H1) gives equal ground terms a constant weight other than $0$,
+  whatever its weights on finitely many unifiers
+  (Proposition~\ref{prop:contraction-associative}). Open remain
+  contractions without locality whose unifiers also substitute for other
+  variables of the list, or that are infinite combinations; rules for sum
+  variables with finite coefficients beyond lazy-finite lists, or with
+  weights that read the list; on flat lists, contractions whose weights
+  read the list, and, when the pairs contain constants, contractions that
+  read a ground solution; beyond the telescopic complete intersections,
+  for which monoids the two weightings of factorisations agree, as they
+  do not for some complete intersections that are not normal
+  (Observation~\ref{obs:contraction-not-normal}), and in particular
+  whether they agree for every normal complete intersection, the case of
+  the solutions of flat lists, which form normal monoids;
+  whether, with a unit and constants, staging up to mutual instance
+  forces the count by instances; whether, in stack order, the procedure
+  for left distributivity with the positional occurs check stops on every
+  single equation, which decides every set of equations
+  (Proposition~\ref{prop:contraction-distributive-runs}); whether every theory
+  with finitely many symbols and property~(F) has finitely many primes in
+  the denominators of its indicator rules; a finitely
+  axiomatised theory with property~(F) and decidable equality whose
+  unification is undecidable; on the lists in
+  which every variable occurs twice, weights of equal ground terms that
+  depend on the terms, and weights that read the whole list; and proofs
+  of Proposition~\ref{prop:laws} and Theorem~\ref{thm:multiplicities},
+  coefficient by coefficient, for the formal sums modulo associativity.
 \item \emph{Literature.} The dictionary with perturbative quantum field
   theory (Table~\ref{classical:tab-physics}) is a theorem in its first
   rows and a reading in the others. We have not compared the algebra with
