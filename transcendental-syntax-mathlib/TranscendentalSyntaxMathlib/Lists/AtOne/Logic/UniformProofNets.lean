@@ -20,7 +20,8 @@ hold for all proof nets.
 * **Proof nets are uniform** (`IsProofNet.linkingSeries_mem_uniformPoints`): Lemma 5.3 (LOG-048) for
   proof nets, at every focus and for every class of interpretations by tight types; `ProofNets`
   proves it for the linkings of proofs. The lemma's clause for mix nets needs Fleury and Retoré's
-  theorem, which is not formalised.
+  theorem, which `MixNets.lean` proves from the cherry lemma, a hypothesis there; the clause is
+  not stated here.
 * **Tight types at F_rec, for a formula** (`uniformPoints_tight_eq`): the theorem (LOG-154, being
   placed in Paper III (Logic) Section 5.6) for a formula with distinct leaves, with `c_0 = n` other
   than the record mark `m`: its uniform points at `F_rec` in the tight interpretations are exactly
