@@ -3936,9 +3936,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "ff3969ef731603ba",
+   "fingerprint": "64d29c8ebc178ba7",
    "proof_fingerprint": null,
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item \\emph{Without (P1).} Take $A = B = \\{\\sy c\\}$, $X = [\\sy c^+]$ with\n  the requirement $\\Req(\\{\\sy c^+, \\sy c^-\\})$, and $Y = [\\sy c^-]$. Then\n  $\\sy c^+$ is required relative to $\\Req(X)$ and cannot be linked in $X$,\n  so\n  $X_A = \\zs$ and $\\mu((X_A + Y)_B) = \\zs$, since $\\sy c^-$ is required\n  and cannot be linked either; while\n  $\\mu((X + Y)_{\\sy c}) = z^2 \\, \\emptyconf$.\n\\item \\emph{Without (P2), the module law fails.} Take $A = \\{\\sy c\\}$,\n  $X = [\\sy c^+]$, and $Y = [\\sy d]$ with the requirement\n  $\\Req(\\{\\sy c^-\\})$, where $\\sy d$ is a plain term. Then (P1) holds. The\n  literal $\\sy c^+$ has no partner in $X$, so it is not in $\\Req(X)$,\n  $X_A = X$, and $X_A + Y$ has two clauses; it lies in $\\Req(X + Y)$, so\n  $(X + Y)_A$ has the one clause $[\\sy d]$.\n\\item \\emph{Without (P2) on $A \\setminus B$, staging fails.} Take\n  $X = [\\sy c^+, \\sy e^+]$, $Y = [\\sy e^-, \\sy a]$ with the requirement\n  $\\Req(\\{\\sy e^-, \\sy c^-\\})$, $A = \\{\\sy c\\}$ and $B = \\{\\sy e\\}$. Then\n  $X_A = X$, and\n  $(X_A + Y)_B$ has the class with residual $[\\sy c^+, \\sy a]$, since\n  $\\sy c^+$ is not on $B$; while in $(X + Y)_{A \\cup B}$ the literal\n  $\\sy c^+$ is required and cannot be linked, so there is no class.\n\\end{enumerate}",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item \\emph{Without (P1).} Take $A = B = \\{\\sy c\\}$, $X = [\\sy c^+]$ with\n  the requirement $\\Req(\\{\\sy c^+, \\sy c^-\\})$, and $Y = [\\sy c^-]$. Then\n  $\\sy c^+$ is required relative to $\\Req(X)$ and cannot be linked in $X$,\n  so $X_A$ has no object, with the requirement $\\Req(X)$, and\n  $\\mu((X_A + Y)_B) = \\zs$, since $\\sy c^-$ lies in $\\Req(X)$ and cannot\n  be linked either; while\n  $\\mu((X + Y)_{\\sy c}) = z^2 \\, \\emptyconf$.\n\\item \\emph{Without (P2), the module law fails.} Take $A = \\{\\sy c\\}$,\n  $X = [\\sy c^+]$, and $Y = [\\sy d]$ with the requirement\n  $\\Req(\\{\\sy c^-\\})$, where $\\sy d$ is a plain term. Then (P1) holds. The\n  literal $\\sy c^+$ has no partner in $X$, so it is not in $\\Req(X)$,\n  $X_A = X$, and $X_A + Y$ has two clauses; it lies in $\\Req(X + Y)$, so\n  $(X + Y)_A$ has the one clause $[\\sy d]$.\n\\item \\emph{Without (P2) on $A \\setminus B$, staging fails.} Take\n  $X = [\\sy c^+, \\sy e^+]$, $Y = [\\sy e^-, \\sy a]$ with the requirement\n  $\\Req(\\{\\sy e^-, \\sy c^-\\})$, $A = \\{\\sy c\\}$ and $B = \\{\\sy e\\}$. Then\n  $X_A = X$, and\n  $(X_A + Y)_B$ has the class with residual $[\\sy c^+, \\sy a]$, since\n  $\\sy c^+$ is not on $B$; while in $(X + Y)_{A \\cup B}$ the literal\n  $\\sy c^+$ is required and cannot be linked, so there is no class.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4185,8 +4185,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 650,
-     "end_line": 698
+     "line": 652,
+     "end_line": 700
     }
    ],
    "cites": [],

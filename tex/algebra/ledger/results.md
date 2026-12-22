@@ -3598,7 +3598,7 @@ requirement: $\mu((X_A + Y)_B) = \mu((X + Y)_B)$.
 <a id="alg-066"></a>
 
 - Label `ex:privacy`; [sections/s5-composition.tex:1138–1162](../sections/s5-composition.tex#L1138); Section 5.7 (Weighted staging of programmes).
-- Fingerprint `ff3969ef731603ba`.
+- Fingerprint `64d29c8ebc178ba7`.
 
 ```latex
 \leavevmode
@@ -3606,9 +3606,9 @@ requirement: $\mu((X_A + Y)_B) = \mu((X + Y)_B)$.
 \item \emph{Without (P1).} Take $A = B = \{\sy c\}$, $X = [\sy c^+]$ with
   the requirement $\Req(\{\sy c^+, \sy c^-\})$, and $Y = [\sy c^-]$. Then
   $\sy c^+$ is required relative to $\Req(X)$ and cannot be linked in $X$,
-  so
-  $X_A = \zs$ and $\mu((X_A + Y)_B) = \zs$, since $\sy c^-$ is required
-  and cannot be linked either; while
+  so $X_A$ has no object, with the requirement $\Req(X)$, and
+  $\mu((X_A + Y)_B) = \zs$, since $\sy c^-$ lies in $\Req(X)$ and cannot
+  be linked either; while
   $\mu((X + Y)_{\sy c}) = z^2 \, \emptyconf$.
 \item \emph{Without (P2), the module law fails.} Take $A = \{\sy c\}$,
   $X = [\sy c^+]$, and $Y = [\sy d]$ with the requirement
@@ -3790,7 +3790,7 @@ weight $w^3 w_{\sy a}^2 w_{\sy d}$ directly.
 <a id="alg-071"></a>
 
 - Label `prop:forced`; [sections/s5-composition.tex:1449–1460](../sections/s5-composition.tex#L1449); Section 5.8 (Sets, counts and forced weights).
-- Proofs: [sections/app-proofs-composition.tex:650–698](../sections/app-proofs-composition.tex#L650).
+- Proofs: [sections/app-proofs-composition.tex:652–700](../sections/app-proofs-composition.tex#L652).
 - Status: by hand, proof in the paper; the controls of Appendix app:checks compute one instance: with each class counted once, the identity of C8 fails
 - Fingerprint `997d8afa70e424d0`, proofs `0b50c6188a0add1c`.
 

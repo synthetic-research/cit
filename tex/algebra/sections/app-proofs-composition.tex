@@ -579,16 +579,18 @@ The filter of Corollary~\ref{cor:filter} repairs parts~(2) and~(3) of
 Example~\ref{ex:privacy}, and cannot repair part~(1), which breaks (P1).
 In~(2), $R = \Req(X) \cup \Req(Y) = \Req(\{\sy c^+, \sy c^-\})$ requires
 the occurrence $\sy c^+$ of the one clause of $X_A$, so
-$\widetilde{X_A} = \zs$ and, with $B = \emptyset$,
+$\widetilde{X_A}$ has no object and, with $B = \emptyset$,
 $\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$.
 In~(3), $R$ contains $\Req(\{\sy c^-\})$, which requires $\sy c^+$, and
 the filter removes the one clause $[\sy c^+, \sy e^+]$ of $X_A$. Then
 $(\widetilde{X_A} + Y)_{\sy e}$ has no class, since $\sy e^-$ is required,
 lying in $\Req(X) = \Req(\{\sy c^+, \sy e^+\})$, and nothing links it:
-both sides are $\zs$. In~(1) the filter finds $X_A = \zs$ already, and
-$(\widetilde{X_A} + Y)_{\sy c} = \zs$ still differs from
-$z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$, and no filter
-on the first stage can supply it.
+both sides are $\zs$. In~(1) the filter finds that $X_A$ has no object
+already, and $\mu((\widetilde{X_A} + Y)_{\sy c}) = \zs$, since $\sy c^-$
+is required, lying in $\Req(X)$, which $\widetilde{X_A}$ keeps, and nothing
+links it; so the left side still differs from $z^2 \, \emptyconf$: the
+partner of $\sy c^+$ sits in $Y$, and no filter on the first stage can
+supply it.
 
 \subsubsection{The witness}\label{composition:app-witness}
 
