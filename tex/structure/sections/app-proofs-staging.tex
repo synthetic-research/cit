@@ -353,7 +353,7 @@ residuals as the two composites above, since forgetting marks is the
 identity on morphisms and on residuals. So $\chi$ is an isomorphism over
 $\Rk$ between them, the unit renamings are isomorphisms in the same way,
 as $U_{1_A}$ is the identity, and the coherence conditions hold as before.
-For a programme $X$ and $\selr := \Req(\ob(X))$, the equivalences of
+For a programme $X$ and $\selr := \Req(X)$, the equivalences of
 Theorem~\ref{thm:staging} with $W$ empty are these maps $\Theta$, with
 every mark of an expansion $1$ (proof of that theorem); this gives the
 statement for programmes.
@@ -373,18 +373,24 @@ groups up to isomorphism (Section~\ref{staging:sec:systems}); so
 equivalent programmes have the same residuals, counts and weights, and so
 do $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$.
 
-(2) By Lemma~\ref{lem:pruning}, removing expressions inert for $H$ from the
-supports changes no groupoid $\Int_{\Sym}(X + W)$, from which the
-residuals, counts and weights of $(X + W)_{\Sym}$ are read; so we may
-assume $\ob(X) = \ob(Y)$. If $X \apc Y$, the bijection of indices, with a
+(2) Let $\selr := \Req(X) \cup \Req(W)$. The labels of $X$ and of $Y$ are
+the same up to renaming, and $\Req(X)$ and $\Req(Y)$ agree at them; a label
+of $W$ is not a literal on $H$, as $W$ is free of $H$, and $\Req(X)$ and
+$\Req(Y)$ agree off $H$. So $\selr$ and $\Req(Y) \cup \Req(W)$ contain the
+same labels of $Y + W$, and an interaction over $Y + W$ is accepted on
+$\Sym$ relative to one exactly when it is relative to the other:
+$\Int_{\Sym}(Y + W) = \Int_{\Sym, \selr}(Y + W)$, while
+$\Int_{\Sym}(X + W) = \Int_{\Sym, \selr}(X + W)$. If $X \apc Y$, the
+bijection of indices, with a
 morphism of $\Rc$ from each labelled list of $X$ to the labelled list of
 $Y$ at the image index, is an isomorphism over $\Rc$ from $X$ to $Y$, as
 both have only identities; it need not keep weights or degrees. With the
 identity of $W$ it is an equivalence $X + W \to Y + W$ over $\Rc$, and
 Lemma~\ref{staging:lem:maps}(3), read through
-Lemma~\ref{staging:lem:stellar-reading} for the requirement
-$\Req(\ob(X) \cup \ob(W))$, gives an equivalence over $\Rc$ from
-$\Int_{\Sym}(X + W)$ to $\Int_{\Sym}(Y + W)$. It induces a bijection
+Lemma~\ref{staging:lem:stellar-reading} for the requirement $\selr$, gives
+an equivalence over $\Rc$ from $\Int_{\Sym, \selr}(X + W)$ to
+$\Int_{\Sym, \selr}(Y + W)$, that is, from $\Int_{\Sym}(X + W)$ to
+$\Int_{\Sym}(Y + W)$. It induces a bijection
 between the classes over each labelled list, so the counts and the
 residuals agree. If $X \aps Y$, let $\Gamma$ be an interaction over $X + W$
 accepted on $\Sym$. At each instance of $\Gamma$ that carries an index of
@@ -392,8 +398,9 @@ $X$, put an index of $Y$ whose labelled list is a variant of it, by a
 morphism $s_v$ of $\Rc$; keep the instances that carry objects of $W$, with
 $s_v$ the identity; and move the links along
 $(v, r) \mapsto (v, s_v(r))$. By Lemma~\ref{lem:transport}, the result is
-an interaction over $Y + W$ accepted on $\Sym$ relative to the same
-obligations, with a variant residual. So every residual of
+an interaction over $Y + W$ accepted on $\Sym$ relative to $\selr$, hence
+relative to $\Req(Y) \cup \Req(W)$, with a variant residual; and
+symmetrically from $Y$ to $X$. So every residual of
 $(X + W)_{\Sym}$ is one of $(Y + W)_{\Sym}$, and conversely.
 \end{proof}
 
@@ -483,11 +490,12 @@ is the number of the sets $A_i$ that contain $f$.
 
 (3) By (2) with $m := k 1_A$, the left-hand side is
 $\sum_{[\Delta]} k^{j(\Delta)} z^{n(\Delta)}/|\Aut(\Delta)|$, over the
-classes of $\Int_{A,O}(K)$ over $[\,]$, where $j(\Delta)$ is the number of
+classes of $\Int_{A,\selr}(K)$ over $[\,]$, where $j(\Delta)$ is the number
+of
 the free links of $\Delta$; all weights are $1$. Each instance of $K$ has
 two positions, with the labels $\ell$ and $\ell'[\nu]$, and no literal is
 complementary to itself; so a link joins a position of label $\ell$ to one
-of label $\ell'[\nu]$, and it is free, as neither label is in $\Req(O)$,
+of label $\ell'[\nu]$, and it is free, as neither label is in $\selr$,
 which is closed under renaming. An object over $[\,]$ links every position,
 so its links send each instance to the instance whose second position is
 linked to its first, a permutation, which is one cycle as the object is
@@ -635,8 +643,9 @@ contracting $[\sy c^+(\sy a), \sy c^-(x), \sy e^+(x)]$ along its pair on
 $\sy c$ gives $[\sy e^+(\sy a)]$, of the type $\sy e^+(\sy a)$, not
 $\sy e^+(x)$.
 
-\emph{The counts.} Let $O := \ob(X) = \{\sy c^-(x), \sy e^+(x),
-\sy c^+(\sy a), \sy e^-(\sy b)\}$. Every literal of $O$ is in $\Req(O)$, as
+\emph{The counts.} Let $O := \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a),
+\sy e^-(\sy b)\}$, the expressions of $X$, so that $\Req(X) = \Req(O)$.
+Every literal of $O$ is in $\Req(O)$, as
 $\sy c^-(x)$ and $\sy c^+(\sy a)$ are complementary, and so are
 $\sy e^+(x)$ and $\sy e^-(\sy b)$. In the first stage, an object with an
 instance of $[\sy c^-(x), \sy e^+(x)]$ or of $[\sy c^+(\sy a)]$ links its

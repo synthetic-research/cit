@@ -119,10 +119,11 @@ with the natural isomorphism $a^{\mathrm{out}}$.
 \begin{proof}[Proof of Theorem~\ref{thm:representation}]
 \emph{The functor.} By Lemma~\ref{lem:transport}, with the morphisms
 $\omega_v$, the interaction $\omega_*\Gamma$ is accepted on $|m|$ relative
-to $O$, as $\Gamma$ is, and the map of occurrences restricts to a morphism
+to $\selr$, as $\Gamma$ is, and the map of occurrences restricts to a
+morphism
 of $\Rc$ from $\res(\Gamma)$ to $\res(\omega_*\Gamma)$. The label of
 $p(x_v)$ at $\omega_v(r)$ is a renaming of the label of $K_v$ at $r$,
-since $\omega_v$ is a morphism of $\Rc$, and $\Req(O)$ is closed under
+since $\omega_v$ is a morphism of $\Rc$, and $\selr$ is closed under
 renaming; so a link of $\omega_*\Gamma$ is free exactly when the link of
 $\Gamma$ it is moved from is, on the same symbol, and the marks of $\Gamma$
 are stage marks on $\omega_*\Gamma$. Let
@@ -133,26 +134,26 @@ $(\phi, \xi)$ sends $(v, \omega_v(r))$ to
 $(\phi(v), \omega'_{\phi(v)}(g_v(r)))$: it is the occurrence map of
 $(\phi, g)$, read through the frames. So it carries the links of
 $\omega_*\Gamma$ onto those of $\omega'_*\Gamma'$, with their marks,
-$(\phi, \xi)$ is a morphism of $\Int_{m,O}(X)$, and the same identity makes
+$(\phi, \xi)$ is a morphism of $\Int_{m,\selr}(X)$, and the same identity makes
 the morphisms of residuals natural. $\Phi^m_X$ preserves composites and
 identities, componentwise.
 
 \emph{Fully faithful.} A morphism $(\phi, h) \colon \omega_*\Gamma \to
-\omega'_*\Gamma'$ of $\Int_{m,O}(X)$ determines
+\omega'_*\Gamma'$ of $\Int_{m,\selr}(X)$ determines
 $g_v := \omega'^{-1}_{\phi(v)}\, p(h_v)\, \omega_v$, the only choice that
 satisfies $(\dagger)$. The occurrence map of $(\phi, g)$ is that of
 $(\phi, h)$ read through the frames, so $(\phi, g)$ is an isomorphism of
 shapes that keeps the marks, and $((\phi, g), h)$ is the one morphism with
 the image $(\phi, h)$.
 
-\emph{Surjective on objects.} An object of $\Int_{m,O}(X)$, an interaction
+\emph{Surjective on objects.} An object of $\Int_{m,\selr}(X)$, an interaction
 $\Delta$ with the objects $x_v$ and its marks, is
 $\Phi^m_X(\Gamma, (x_v, \mathrm{id})_v)$, where $\Gamma$ has the
 instances, the links and the marks of $\Delta$ and the labelled lists
 $K_v := p(x_v)$; it is accepted by Lemma~\ref{lem:transport}, with
 identities.
 
-\emph{The rest.} $\Phi^m_Y(\Pol_{m,O}(G, a)(\Gamma, x))$ and
+\emph{The rest.} $\Phi^m_Y(\Pol_{m,\selr}(G, a)(\Gamma, x))$ and
 $G_*(\omega_*\Gamma)$ both have the instances of $\Gamma$, the objects
 $G(x_v)$, and the links of $\Gamma$ moved by
 $(v, r) \mapsto (v, a_{x_v}(\omega_v(r)))$, with their marks; both functors
@@ -204,7 +205,7 @@ $\Phi^{m+m'}_X$ moves the links of
 $\varepsilon(\Gamma, \delta, \psi)$ along them. On the right,
 $\Pol_{m'}(\Phi^m_X)$ moves the links of each $\delta_v$ along the frames
 and composes each $\psi_v$ with the natural isomorphism of $\Phi^m_X$,
-$(u, q) \mapsto (u, \omega_{(v,u)}(q))$; $\Phi^{m'}_{\Int_{m,O}(X)}$
+$(u, q) \mapsto (u, \omega_{(v,u)}(q))$; $\Phi^{m'}_{\Int_{m,\selr}(X)}$
 attaches the links of $\Gamma$ accordingly; and $\Expand$ glues. Both sides
 send the image of a morphism $(\zeta, \xi)$, with $\zeta$ as above, to the
 isomorphism with the bijection $(v, u) \mapsto (\phi(v), \phi_v(u))$ and
