@@ -618,11 +618,19 @@ Each kind of information is needed on some programme: staging fails if the
 two stages read different requirements (Proposition~\ref{prop:privacy}(3)),
 if a residual labels its values by themselves, or if the second stage
 forgets the groups (Proposition~\ref{prop:staging-witnesses}(1) and~(7)), and the weights must divide by
-the orders of the groups (Proposition~\ref{prop:weights-forced}). Whether
-the whole representation is the least that suffices is open. Under
-completeness the results above say exactly what contexts see, in their
-scope; under structural maximality the exact invariant for weights is
-open. Section~\ref{sec:conclusion} answers two questions on plain
+the orders of the groups (Proposition~\ref{prop:weights-forced}). The
+whole representation is not always the least that suffices: under
+completeness the labels drop out when every value is a literal
+(Lemma~\ref{context:lem-labels}), and under structural maximality the
+weights read the labels only up to forced equivalence
+(Theorem~\ref{context:thm-sm-weights}(1)). Under completeness the results
+above say exactly what contexts see, in their scope; under structural
+maximality Theorem~\ref{context:thm-sm-weights}(2) does so for the
+weights, when infinitely many symbols outside the private ones are fresh
+for both modules and the residual programmes have finite weights and
+finitely many classes in each degree. Beyond these scopes, which
+representation is the least that suffices is open.
+Section~\ref{sec:conclusion} answers two questions on plain
 programmes. Can two plain programmes that agree over every other list have,
 over one list, classes with the same character and weights but different
 groups? Not in the case that the question asks for, under either
