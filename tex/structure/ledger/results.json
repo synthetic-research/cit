@@ -845,7 +845,7 @@
    "label": "def:interaction",
    "file": "sections/s3-remember.tex",
    "line": 272,
-   "end_line": 289,
+   "end_line": 290,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -860,9 +860,9 @@
     "prop:embedding",
     "staging:lem:stellar-reading"
    ],
-   "fingerprint": "4090f0d7f1669bdc",
+   "fingerprint": "025159c29b0cb099",
    "proof_fingerprint": null,
-   "statement": "Let $X$ be a programme. An \\emph{interaction} $\\Gamma$ over $X$ is defined\nas over a plain programme (Definition~\\ref{calculus:interaction}), with an\nobject $x_v$ of $X$ at each instance $v$ in place of an index. An\noccurrence $o = (v, r)$ is a position $r$ of $p(x_v)$; its \\emph{value}\n$e_o$ is the value of $p(x_v)$ at $r$ with the variables renamed apart,\n$y \\mapsto y_v$, and its \\emph{label} $\\ell_o$ is the label of $p(x_v)$ at\n$r$. Links and their equations are as before, the equations read on\nvalues, and admissibility reads labels: a link $o \\lk{} o'$ is admissible\non $A$ when $\\ell_o \\dual \\ell_{o'}$ and $\\sym(\\ell_o) \\in A$. For a\nrequirement $\\selr$, an occurrence $o$ is \\emph{required} on $A$ relative\nto $\\selr$ when $\\ell_o \\in \\selr$ and $\\sym(\\ell_o) \\in A$, and $\\Gamma$\nis \\emph{complete} on $A$ relative to $\\selr$ when every occurrence\nrequired on $A$ relative to $\\selr$ is linked. It is \\emph{accepted} on $A$\nrelative to $\\selr$ when it is admissible on $A$, connected, solvable, and\ncomplete on $A$ relative to $\\selr$. Relative to a set of expressions $O$\nmeans relative to $\\Req(O)$.",
+   "statement": "Let $X$ be a programme. An \\emph{interaction} $\\Gamma$ over $X$ is defined\nas over a plain programme (Definition~\\ref{calculus:interaction}), with an\nobject $x_v$ of $X$ at each instance $v$ in place of an index. An\noccurrence $o = (v, r)$ is a position $r$ of $p(x_v)$; its \\emph{value}\n$e_o$ is the value of $p(x_v)$ at $r$ with the variables renamed apart,\n$y \\mapsto y_v$, and its \\emph{label} $\\ell_o$ is the label of $p(x_v)$ at\n$r$. Links and their equations are as before, the equations read on\nvalues, and admissibility reads labels: a link $o \\lk{} o'$ is admissible\non $A$ when $\\ell_o \\dual \\ell_{o'}$ and $\\sym(\\ell_o) \\in A$. For a\nrequirement $\\selr$, an occurrence $o$ is \\emph{required} on $A$ relative\nto $\\selr$ when $\\ell_o \\in \\selr$ and $\\sym(\\ell_o) \\in A$, and $\\Gamma$\nis \\emph{complete} on $A$ relative to $\\selr$ when every occurrence\nrequired on $A$ relative to $\\selr$ is linked. It is \\emph{accepted} on $A$\nrelative to $\\selr$ when it is admissible on $A$, connected, solvable, and\ncomplete on $A$ relative to $\\selr$. Relative to the expressions of a plain\nprogramme, or of a set $O$ of expressions, means relative to the\nrequirement that they present.",
    "checks": []
   },
   {
@@ -873,8 +873,8 @@
    "title": "Residuals",
    "label": "def:solvable",
    "file": "sections/s3-remember.tex",
-   "line": 297,
-   "end_line": 309,
+   "line": 298,
+   "end_line": 310,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -900,8 +900,8 @@
    "title": "The two completions",
    "label": "def:completion",
    "file": "sections/s3-remember.tex",
-   "line": 320,
-   "end_line": 331,
+   "line": 321,
+   "end_line": 332,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -933,8 +933,8 @@
    "title": null,
    "label": "prop:embedding",
    "file": "sections/s3-remember.tex",
-   "line": 348,
-   "end_line": 355,
+   "line": 349,
+   "end_line": 356,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -989,8 +989,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 364,
-     "end_line": 369
+     "line": 365,
+     "end_line": 370
     }
    ],
    "cites": [
@@ -1015,8 +1015,8 @@
    "title": "Isomorphisms",
    "label": "def:iso",
    "file": "sections/s3-remember.tex",
-   "line": 375,
-   "end_line": 386,
+   "line": 376,
+   "end_line": 387,
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1043,8 +1043,8 @@
    "title": "The interaction groupoid",
    "label": "def:groupoid",
    "file": "sections/s3-remember.tex",
-   "line": 399,
-   "end_line": 412,
+   "line": 400,
+   "end_line": 413,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1067,8 +1067,8 @@
    "title": "Transport",
    "label": "lem:transport",
    "file": "sections/s3-remember.tex",
-   "line": 419,
-   "end_line": 433,
+   "line": 420,
+   "end_line": 434,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1114,8 +1114,8 @@
    "title": "The residual functor",
    "label": "prop:groupoid",
    "file": "sections/s3-remember.tex",
-   "line": 446,
-   "end_line": 463,
+   "line": 447,
+   "end_line": 464,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "partly Lean",
@@ -1157,8 +1157,8 @@
    "title": "Execution",
    "label": "def:execution",
    "file": "sections/s3-remember.tex",
-   "line": 476,
-   "end_line": 491,
+   "line": 477,
+   "end_line": 492,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1185,8 +1185,8 @@
    "title": null,
    "label": "prop:execution-programme",
    "file": "sections/s3-remember.tex",
-   "line": 493,
-   "end_line": 496,
+   "line": 494,
+   "end_line": 497,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1195,8 +1195,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 499,
-     "end_line": 505
+     "line": 500,
+     "end_line": 506
     }
    ],
    "cites": [
@@ -1229,8 +1229,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/s3-remember.tex",
-   "line": 522,
-   "end_line": 528,
+   "line": 523,
+   "end_line": 529,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "Lean",
@@ -1283,8 +1283,8 @@
    "title": "Residuals never link",
    "label": "cor:exposed",
    "file": "sections/s3-remember.tex",
-   "line": 538,
-   "end_line": 548,
+   "line": 539,
+   "end_line": 549,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1293,8 +1293,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 551,
-     "end_line": 560
+     "line": 552,
+     "end_line": 561
     }
    ],
    "cites": [
@@ -1318,8 +1318,8 @@
    "title": "Equivalence over $\\Rc$",
    "label": "def:equivalence",
    "file": "sections/s3-remember.tex",
-   "line": 572,
-   "end_line": 577,
+   "line": 573,
+   "end_line": 578,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1346,8 +1346,8 @@
    "title": "Execution respects equivalence",
    "label": "lem:A2",
    "file": "sections/s3-remember.tex",
-   "line": 587,
-   "end_line": 593,
+   "line": 588,
+   "end_line": 594,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1396,8 +1396,8 @@
    "title": "Forgetting",
    "label": "def:forget",
    "file": "sections/s3-remember.tex",
-   "line": 610,
-   "end_line": 618,
+   "line": 611,
+   "end_line": 619,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1422,8 +1422,8 @@
    "title": "Equivalent obligations",
    "label": "prop:obligations-equivalent",
    "file": "sections/s3-remember.tex",
-   "line": 636,
-   "end_line": 655,
+   "line": 637,
+   "end_line": 656,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1432,8 +1432,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 658,
-     "end_line": 670
+     "line": 659,
+     "end_line": 671
     }
    ],
    "cites": [
@@ -1441,9 +1441,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "947de0afd2120571",
+   "fingerprint": "e8a67b9ca1a0a9c9",
    "proof_fingerprint": "4d4c728741dd685d",
-   "statement": "Let $O$ and $O'$ be sets of expressions and $A$ a set of symbols. The\nfollowing are equivalent.\n\\begin{enumerate}\n\\item $\\Req_A(O) = \\Req_A(O')$: the same literals on $A$ have a partner in\n  $O$ as in $O'$.\n\\item For every requirement $\\selr$, every programme $Y$ and every\n  interaction $\\Gamma$ over $Y$, $\\Gamma$ is accepted on $A$ relative to\n  $\\Req(O) \\cup \\selr$ exactly when it is accepted on $A$ relative to\n  $\\Req(O') \\cup \\selr$.\n\\item For every literal $\\ell$ on $A$, the interaction with one instance of\n  the list $[\\ell]$, labelled by itself, and no link is accepted on $A$\n  relative to $O \\cup \\{\\ell\\}$ exactly when it is accepted relative to\n  $O' \\cup \\{\\ell\\}$.\n\\end{enumerate}\nMoreover, adding to $O$ an instance of one of its elements does not change\n$\\Req_A(O)$, and replacing an element by a more general one, of which it is\nan instance, can only add required literals.",
+   "statement": "Let $O$ and $O'$ be sets of expressions and $A$ a set of symbols. The\nfollowing are equivalent.\n\\begin{enumerate}\n\\item $\\Req_A(O) = \\Req_A(O')$: the same literals on $A$ have a partner in\n  $O$ as in $O'$.\n\\item For every requirement $\\selr$, every programme $Y$ and every\n  interaction $\\Gamma$ over $Y$, $\\Gamma$ is accepted on $A$ relative to\n  $\\Req(O) \\cup \\selr$ exactly when it is accepted on $A$ relative to\n  $\\Req(O') \\cup \\selr$.\n\\item For every literal $\\ell$ on $A$, the interaction with one instance of\n  the list $[\\ell]$, labelled by itself, and no link is accepted on $A$\n  relative to $\\Req(O \\cup \\{\\ell\\})$ exactly when it is accepted relative\n  to $\\Req(O' \\cup \\{\\ell\\})$.\n\\end{enumerate}\nMoreover, adding to $O$ an instance of one of its elements does not change\n$\\Req_A(O)$, and replacing an element by a more general one, of which it is\nan instance, can only add required literals.",
    "checks": []
   },
   {
@@ -1454,8 +1454,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 689,
-   "end_line": 697,
+   "line": 690,
+   "end_line": 698,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "none",
@@ -1480,8 +1480,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 699,
-   "end_line": 707,
+   "line": 700,
+   "end_line": 708,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1521,8 +1521,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/s3-remember.tex",
-   "line": 715,
-   "end_line": 729,
+   "line": 716,
+   "end_line": 730,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
@@ -1567,8 +1567,8 @@
    "title": "Labels and requirements at work",
    "label": "ex:labels-at-work",
    "file": "sections/s3-remember.tex",
-   "line": 746,
-   "end_line": 792,
+   "line": 747,
+   "end_line": 793,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
@@ -8468,9 +8468,9 @@
    "cited_by": [
     "context:thm-connected"
    ],
-   "fingerprint": "68ff19dbf7ff7552",
+   "fingerprint": "ec608bdcea4e6662",
    "proof_fingerprint": "cf835d17640f74e0",
-   "statement": "Let $K$ be a list split into two parts $K_1$ and $K_2$ whose groups are\nabelian, $Z$ a groupoid over $\\Rc$ with degrees, finite in each degree,\nand $b$ a shape beside a programme $W$, relative to a set of expressions,\nwhose slots over variants of $K$ carry $K$, whose fibres $F_Z(L_v)$ are\nfinite, and in which every slot that carries $K$ and is linked at\npositions of both parts disconnects $b$ when it is cut alone into two\nslots, carrying $K_1$ and $K_2$. Then the term of $b$ in\nLemma~\\ref{context:lem-shapes} is\n\\begin{leftdisplay}\n  \\frac{1}{|\\Aut(b)|} \\sum_{(\\phi, g) \\in \\Aut(b)}\\\n  \\prod_{(v_1 \\cdots v_l)} f_{v_1}(g_{v_l} \\cdots g_{v_1}),\n\\end{leftdisplay}\nwhere $f_v$ is the average $\\tilde\\chi$ of $\\chi := \\chi_Z(K; \\cdot)(1)$\nwhen $v$ carries $K$, and $f_v := \\chi_Z(L_v; \\cdot)(1)$ otherwise.",
+   "statement": "Let $K$ be a list split into two parts $K_1$ and $K_2$ whose groups are\nabelian, $Z$ a groupoid over $\\Rc$ with degrees, finite in each degree,\nand $b$ a shape beside a programme $W$, relative to a requirement, whose\nslots over variants of $K$ carry $K$, whose fibres $F_Z(L_v)$ are\nfinite, and in which every slot that carries $K$ and is linked at\npositions of both parts disconnects $b$ when it is cut alone into two\nslots, carrying $K_1$ and $K_2$. Then the term of $b$ in\nLemma~\\ref{context:lem-shapes} is\n\\begin{leftdisplay}\n  \\frac{1}{|\\Aut(b)|} \\sum_{(\\phi, g) \\in \\Aut(b)}\\\n  \\prod_{(v_1 \\cdots v_l)} f_{v_1}(g_{v_l} \\cdots g_{v_1}),\n\\end{leftdisplay}\nwhere $f_v$ is the average $\\tilde\\chi$ of $\\chi := \\chi_Z(K; \\cdot)(1)$\nwhen $v$ carries $K$, and $f_v := \\chi_Z(L_v; \\cdot)(1)$ otherwise.",
    "checks": []
   },
   {
@@ -9513,7 +9513,7 @@
    ],
    "cited_by": [],
    "fingerprint": "f83b29964f54f5e8",
-   "proof_fingerprint": "669c7b703962d584",
+   "proof_fingerprint": "ff85b8c646441551",
    "statement": "In the setting of Proposition~\\ref{prop:H}, with the first stage on $A$\nand the second on $B \\supseteq A$, suppose that executing $P$ on $A$ only\nrenames, by a one-to-one map of variables, the unlinked literals whose\nsymbol lies in $B \\setminus A$ (\\emph{semantic separation}), and that every\nclause of $P$ has an instance in some interaction over $P$ accepted on $A$\n(\\emph{normalisation}). Each of\n\\begin{leftdisplay}\n&(P_A)^\\flat + Q \\qquad\\text{and}\\qquad r(P_A) + Q\n\\end{leftdisplay}\nhas one labelled list for each class of $\\Int_A(P)$ and one for each clause\nof $Q$, and the two have the same interactions accepted on $B$, with the\nsame isomorphisms and the same plain residuals. So\nProposition~\\ref{prop:H} gives\n\\begin{leftdisplay}\n&\\Res\\bigl(r((r(P_A) + Q)_B)\\bigr) = \\Res\\bigl(r((P + Q)_B)\\bigr),\n\\end{leftdisplay}\nthe conclusion of the Lean library's staging theorem.",
    "checks": []
   },
@@ -9761,7 +9761,7 @@
     "plain:ex-one-instance"
    ],
    "fingerprint": "770a10f3797407c2",
-   "proof_fingerprint": "c791fc78cd568e02",
+   "proof_fingerprint": "e7bc60a225a64119",
    "statement": "Let $X$ be as above and $\\gamma$ a completion.\n\\begin{enumerate}\n\\item For the block context $Q$ of a subgroup $P$, $(X + Q)^\\gamma_{\\Sym}$\n  has $\\frac{1}{|P|} \\sum_{h \\in P} \\chi_X(h)$ classes over its target.\n\\item For the parallel context $Q$, $(X + Q)^\\gamma_{\\Sym}$ has\n  \\begin{leftdisplay}\n    \\frac{1}{36} \\sum_{h \\in G} 2^{c(h)}\\, \\chi_X(h)^2\n  \\end{leftdisplay}\n  classes over $T_\\parallel$.\n\\end{enumerate}",
    "checks": []
   },
@@ -9858,7 +9858,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "8da3b5c49c6aef8b",
-   "proof_fingerprint": "2721fd9a12a06a2a",
+   "proof_fingerprint": "f5339ac9340f9080",
    "statement": "Let $X$ and $Y$ be as above.\n\\begin{enumerate}\n\\item $X \\cxc{\\emptyset} Y$ if and only if $\\chi_X = \\chi_Y$.\n\\item $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts for every\n  plain context $W$ if and only if $X$ and $Y$ satisfy the conditions~(3)\n  and~(4) of Theorem~\\ref{plain:thm-twists-generate}.\n\\item Let $m := n_C(X) - n_{C^*}(X)$, and $D_m := D$ if $m > 0$ and\n  $D_m := D^*$ if $m < 0$. Some $Y$ with $\\chi_Y \\ne \\chi_X$ has the same\n  counts as $X$ beside every plain context if and only if $m$ is even and\n  not $0$, and\n  \\begin{leftdisplay}\n    \\tfrac{|m|}{2} - n_{D_m}(X) \\le \\min\\bigl(\\lfloor n_{N_9}(X)/3\n    \\rfloor,\\ n_1(X)\\bigr).\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },

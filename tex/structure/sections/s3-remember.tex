@@ -160,7 +160,7 @@ $\ell$ and $o$ have a common ground instance $g$
 is a ground instance of $\ell$ complementary to $o$; and a literal with a
 ground instance in $\Req(O)$ lies in $\Req(O)$, by
 Fact~\ref{fact:descent}. Conversely every ground requirement is presented
-by a set of obligations (Theorem~\ref{thm:ground-instances}(4)). A plain
+by a set of expressions (Theorem~\ref{thm:ground-instances}(4)). A plain
 programme requires what its expressions require, so structural maximality
 on $A$ requires exactly the literals on $A$ with a partner in the
 programme.
@@ -284,8 +284,9 @@ to $\selr$ when $\ell_o \in \selr$ and $\sym(\ell_o) \in A$, and $\Gamma$
 is \emph{complete} on $A$ relative to $\selr$ when every occurrence
 required on $A$ relative to $\selr$ is linked. It is \emph{accepted} on $A$
 relative to $\selr$ when it is admissible on $A$, connected, solvable, and
-complete on $A$ relative to $\selr$. Relative to a set of expressions $O$
-means relative to $\Req(O)$.
+complete on $A$ relative to $\selr$. Relative to the expressions of a plain
+programme, or of a set $O$ of expressions, means relative to the
+requirement that they present.
 \end{definition}
 
 By \textup{(W1)}, each admissible link joins two literals as values, and
@@ -646,8 +647,8 @@ following are equivalent.
   $\Req(O') \cup \selr$.
 \item For every literal $\ell$ on $A$, the interaction with one instance of
   the list $[\ell]$, labelled by itself, and no link is accepted on $A$
-  relative to $O \cup \{\ell\}$ exactly when it is accepted relative to
-  $O' \cup \{\ell\}$.
+  relative to $\Req(O \cup \{\ell\})$ exactly when it is accepted relative
+  to $\Req(O' \cup \{\ell\})$.
 \end{enumerate}
 Moreover, adding to $O$ an instance of one of its elements does not change
 $\Req_A(O)$, and replacing an element by a more general one, of which it is
