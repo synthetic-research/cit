@@ -330,8 +330,9 @@ $\partial^2 / \partial\phi \partial\bar\phi = \frac12 (\partial_u^2 +
 So Wilson's effective action, integrating out in stages and Polchinski's
 equation are theorems for ground configurations. Requirement by whole
 symbols is the split of a field into a background and a fluctuation, as in
-the background-field method; requirement by obligations that are patterns
-with variables, read on labels, has no counterpart that we know.
+the background-field method; a requirement set that requires some
+literals of a symbol and not others, by their arguments, read on labels,
+has no counterpart that we know.
 
 Table~\ref{classical:tab-physics} lists what corresponds to what. In its
 first group of rows the correspondence is a theorem of this paper for
@@ -383,7 +384,7 @@ hidden parameters of a complete interaction & faces of a ribbon graph
   (matrix models); cycles of two symbols (tensor models)\\
 \midrule
 \multicolumn{2}{@{}l}{\emph{No known counterpart}}\\
-obligations that are patterns with variables & --\\
+requirement that selects literals by their arguments & --\\
 substitution with function symbols & --\\
 \bottomrule
 \end{tabular}
@@ -1773,8 +1774,7 @@ write $S_{B,R} := \log \E_{B,R}[e^S]$, and
 \E^\hbar_{B,R} := \cp_{B,R} \, e^{\hbar \D_B}, \qquad
   S^\hbar_{B,R} := \hbar \log \E^\hbar_{B,R}\bigl[e^{S/\hbar}\bigr],
 \end{leftdisplay}
-with $S^\hbar_{B,O} := S^\hbar_{B,\Req(O)}$ for a set of expressions $O$;
-under completeness on $\Alg$,
+and, under completeness on $\Alg$,
 $S^\hbar_B := \hbar \log \cp_B e^{\hbar \D_B} e^{S/\hbar}$. The
 \emph{cycle rank} of an interaction $\Gamma$ is its number of links minus
 its number of instances, plus one:
@@ -1800,16 +1800,16 @@ replacing $z$ by $z/\hbar$ would do the same only when every degree is
 $1$.
 
 \begin{proposition}[Loop expansion]\label{prop:loop-expansion}
-Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$
-a set of expressions. Then
+Let $X$ be a programme finite in each degree, $B$ a set of symbols and $R$
+a requirement set. Then
 \begin{leftdisplay}
-\mu(X)^\hbar_{B,O} = \sum_{[\Gamma]} \hbar^{b(\Gamma)} \,
+\mu(X)^\hbar_{B,R} = \sum_{[\Gamma]} \hbar^{b(\Gamma)} \,
   \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
   \res(\Gamma),
 \end{leftdisplay}
-summed over the classes of $\Igr_{B,O}(X)$. So
-$\mu(X)^\hbar_{B,\ob(X)} = \mu(X^\hbar_B)$. If the weights of $X$ lie in
-$\field[\hbar]$, so do the coefficients of $\mu(X)^\hbar_{B,O}$, and at
+summed over the classes of $\Igr_{B,R}(X)$. So
+$\mu(X)^\hbar_{B,\Req(X)} = \mu(X^\hbar_B)$. If the weights of $X$ lie in
+$\field[\hbar]$, so do the coefficients of $\mu(X)^\hbar_{B,R}$, and at
 $\hbar = 1$ the identity is Theorem~\ref{thm:correspondence}; if they lie
 in $\field$, the coefficient of $\hbar^b$ sums the classes of cycle rank
 $b$, and those of cycle rank $0$ are the classes whose link graph is a
@@ -1907,7 +1907,7 @@ keeps the configurations, labels and occurrences of a series, and with
 them the hypotheses of each law; by Lemma~\ref{lem:rescaling} each law for
 the loop-graded execution is $\Theta^{-1}$ applied to the same law for the
 rescaled series. In part~(2), $\Theta$ rescales the weight of each clause
-of $X$ and of $Y$, which keeps their clauses, labels and obligations, and
+of $X$ and of $Y$, which keeps their clauses, labels and requirements, and
 Theorem~\ref{thm:weighted-staging} applies to the rescaled programmes
 (Appendix~\ref{app:proofs-classical}).
 
