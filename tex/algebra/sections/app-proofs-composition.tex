@@ -13,16 +13,19 @@ contracted along it term by term.
 \subsubsection{Where the full regime comes from}\label{composition:app-regimes}
 
 \begin{proof}[Proof of Lemma~\ref{lem:regimes-source}]
-(1) Let $\{\ell, \ell'\}$ be an edge of $\Graph_B[L]$, and
-$\ell' = o[\theta]$ with $o \in O$. Then $\ell$ is complementary to
-$o[\theta]$, hence to $o$ by Fact~\ref{lem:descent}(1), and
-$\ell \in \Req(O)$. The same holds for $\ell'$, with the roles exchanged.
-(2) Relative to $O \cup L$, a label of $L$ on $B$ is required when it has a
-partner in $O$ or in $L$. A partner in $L$ is an edge of $\Graph_B[L]$; so
-in the full regime it adds nothing, and the two requirements agree.
-Conversely, if they agree, let $\{\ell, \ell'\}$ be an edge of
-$\Graph_B[L]$. Each end has a partner in $L$, the other end, so it is
-required relative to $O \cup L$, hence relative to $O$.
+(1) Let $\{\ell, \ell'\}$ be an edge of $\Graph_B[L]$. Its ends are
+complementary, so $\ell \in \Req(\{\ell'\}) \subseteq \Req(L) \subseteq R$,
+and $\ell' \in \Req(\{\ell\}) \subseteq R$ in the same way.
+(2) A label $\ell \in L$ has a partner $\ell' \in L$ on $B$ exactly when
+$\ell \in \Req_B(L)$, and then $\{\ell, \ell'\}$ is an edge of
+$\Graph_B[L]$, since complementary literals have the same symbol;
+conversely, each end of an edge has the other end as a partner in $L$. So
+the vertices of $\Graph_B[L]$ with an edge are the labels in
+$\Req_B(L) \cap L$, and $L$ is in the full regime exactly when they lie in
+$R$. Relative to $R \cup \Req(L)$, a label in $L$ that is a literal on $B$
+is required exactly when it lies in $R$ or in $\Req_B(L)$, so the
+inclusion says that adding $\Req(L)$ changes no requirement on $B$ of a
+label in $L$.
 \end{proof}
 
 \subsubsection{The operators of multiplicities}%
@@ -133,8 +136,8 @@ $\E_{(m + m', |m| \cup |m'|),R} = \E_{m + m',R}$.
 e^{(S_m)_{m'}} = \E_{m',R}\bigl[\E_{m,R}[e^S]\bigr] = \E_{m + m',R}[e^S]
   = e^{S_{m + m'}};
 \end{leftdisplay}
-take logarithms. Since $\E_{0,R}$ is the identity, $S_0 = S$. For an
-algebraic programme take $R = \Req(O)$; execution keeps $O$.
+take logarithms. Since $\E_{0,R}$ is the identity, $S_0 = S$. For the
+algebraic programme $(S, R)$, execution keeps $R$.
 (2) By induction on $n$, with~(1) and $S_A = S_{1_A}$; addition of
 multiplicities is commutative.
 (3) The multiplicity $1_A + 1_B$ has the support $A \cup B$, the value $2$
@@ -462,54 +465,55 @@ algebra homomorphism; it commutes with substitution, since
 $(f^s_\flat, t)[\theta] = (f^s_\flat, t[\theta])$; and contraction keeps
 labels, hence which positions are frozen. Let $K \in \Lam_L$ be a labelled
 configuration. An admissible pair of $K$ on $B$ has labels that form an
-edge of $\Graph_B[L]$; in the full regime both lie in $\Req(O)$, so both
+edge of $\Graph_B[L]$; in the full regime both lie in $R$, so both
 values stay literals, and the pair is solvable in $K$ exactly when it is a
-solvable pair on $B$ of $\Fr_O K$, with the same equation. Conversely, a
-solvable pair on $B$ of $\Fr_O K$ holds two literals, which were not
+solvable pair on $B$ of $\Fr_R K$, with the same equation. Conversely, a
+solvable pair on $B$ of $\Fr_R K$ holds two literals, which were not
 frozen; by (W1) their labels are literals $f^s(t')$ and $f^{\bar s}(u')$
 with $f \in B$, and they are complementary by Fact~\ref{lem:descent}(1),
 since the values unify. So the pairs that $\D_B$ contracts in $K$ and in
-$\Fr_O K$ are the same, both contractions apply the same unifier, and
-$\Fr_O(\ctr{K}{P}) = \ctr{(\Fr_O K)}{P}$. For the projection, which needs
+$\Fr_R K$ are the same, both contractions apply the same unifier, and
+$\Fr_R(\ctr{K}{P}) = \ctr{(\Fr_R K)}{P}$. For the projection, which needs
 no regime: an occurrence of $K$ is required on $B$ exactly when its label
-is a literal on $B$ with a partner in $O$, that is, by (W1), exactly when
-its value is a literal on $B$ that freezing keeps; so $\cp_{B,\Req(O)}$
-keeps $K$ exactly when $\Fr_O K$ has no literal on $B$. Since $\D_B$ maps
+is a literal on $B$ in $R$, that is, by (W1), exactly when
+its value is a literal on $B$ that freezing keeps; so $\cp_{B,R}$
+keeps $K$ exactly when $\Fr_R K$ has no literal on $B$. Since $\D_B$ maps
 $\Lam_L$ into itself, the first two identities give the third, and the
-last follows, since $\Fr_O$ commutes with the exponential and the
+last follows, since $\Fr_R$ commutes with the exponential and the
 logarithm.
 \end{proof}
 
 \subsubsection{A filter replaces (P2)}\label{composition:app-filter}
 
 \begin{proof}[Proof of Corollary~\ref{cor:filter}]
-Let $R := \Req(O)$ and $R_X := \Req(\ob(X))$; then $R_X \subseteq R$,
-since $\ob(X) \subseteq O$.
+Let $R := \Req(X) \cup \Req(Y)$ and $R_X := \Req(X)$, so that
+$R_X \subseteq R$.
 \begin{enumerate}
 \item \emph{Projections nest.} $\cp_{A,R} \, \cp_{A,R_X} = \cp_{A,R}$: a
   configuration that $\cp_{A,R}$ keeps has no occurrence on $A$ with its
   label in $R$, hence none with its label in $R_X$, and a configuration
   that $\cp_{A,R_X}$ kills is killed by $\cp_{A,R}$. So
-  $\cp_{A,R} \, \E_{A,\ob(X)} = \E_{A,O}$.
+  $\cp_{A,R} \, \E_{A,R_X} = \E_{A,R}$.
 \item \emph{The filter is a projection.} The series of $\widetilde{X_A}$
   keeps the terms of $\mu(X_A)$ whose configuration has no occurrence
-  required on $A$ relative to $O$, so it is $\cp_{A,R}\,\mu(X_A)$. The
+  required on $A$ relative to $R$, so it is $\cp_{A,R}\,\mu(X_A)$. The
   projection $\cp_{A,R}$ is an algebra homomorphism
   (Proposition~\ref{prop:closure}(1)), so it commutes with the logarithm,
   and by Theorem~\ref{thm:correspondence} and step~1,
   \begin{leftdisplay}
-  \mu(\widetilde{X_A}) &= \cp_{A,R} \log \E_{A,\ob(X)}\bigl[e^{\mu(X)}\bigr]
-    = \log \E_{A,O}\bigl[e^{\mu(X)}\bigr].
+  \mu(\widetilde{X_A}) &= \cp_{A,R} \log \E_{A,R_X}\bigl[e^{\mu(X)}\bigr]
+    = \log \E_{A,R}\bigl[e^{\mu(X)}\bigr].
   \end{leftdisplay}
-\item \emph{Obligations are data.} Let $X'$ be the programme $X$ with the
-  obligations $O$, which contain its labels. Then $X' + Y$ and $X + Y$ are
-  the same programme. Relative to $X'$, condition (P2) holds trivially,
-  since $\ob(X') \cup \ob(Y) = \ob(X')$, and (P1) is unchanged. By
-  Theorem~\ref{thm:correspondence}, $\mu(X'_A) = \log \E_{A,O}[e^{\mu(X)}]
-  = \mu(\widetilde{X_A})$. So $X'_A + Y$ and $\widetilde{X_A} + Y$ have the
-  same series and the same obligations $O$, and by
-  Corollary~\ref{cor:presentation} their executions on $B$ have the same
-  series. Theorem~\ref{thm:weighted-staging}, applied to $X'$ and $Y$,
+\item \emph{The requirement is data.} Let $X'$ be the programme $X$ with
+  the requirement $R$, which contains $\Req(X)$ and so keeps the
+  representation invariant. Then $X' + Y$ and $X + Y$ are the same
+  programme, with the requirement $R$. Relative to $X'$, condition (P2)
+  holds trivially, since $\Req(Y) \subseteq \Req(X')$, and (P1) is
+  unchanged. By Theorem~\ref{thm:correspondence},
+  $\mu(X'_A) = \log \E_{A,R}[e^{\mu(X)}] = \mu(\widetilde{X_A})$. So
+  $X'_A + Y$ and $\widetilde{X_A} + Y$ have the same series and the same
+  requirement $R$, and by Corollary~\ref{cor:presentation} their
+  executions on $B$ have the same series. Theorem~\ref{thm:weighted-staging}, applied to $X'$ and $Y$,
   gives
   \begin{leftdisplay}
   \mu\bigl((\widetilde{X_A} + Y)_B\bigr) &= \mu\bigl((X'_A + Y)_B\bigr)
@@ -523,14 +527,15 @@ since $\ob(X) \subseteq O$.
 \label{composition:app-privacy-sharp}
 
 \begin{proof}[Proof of Corollary~\ref{cor:privacy-sharp}]
-Let $O := \ob(X) \cup \ob(Y)$, $R := \Req(O)$ and
-$R_X := \Req(\ob(X)) \subseteq R$; let $L_X$ be the set of the labels of
-$X$, and $L \subseteq O$ that of $X + Y$. Let $N$ be the set of the labels
-in $L_X$ that are literals on $A$ and lie in $R \setminus R_X$. By (P2) on
-$A \setminus B$, every label in $N$ is a literal on $A \cap B$. No label in
-$N$ has a partner in $L$: a partner in $L_X \subseteq \ob(X)$ would put it
-in $R_X$, and a partner among the labels of $Y$ would be a literal on $A$,
-the label of an occurrence of $Y$ on $A$, which (P1) excludes.
+Let $R := \Req(X) \cup \Req(Y)$ and $R_X := \Req(X) \subseteq R$; let
+$L_X$ be the set of the labels of $X$, and $L$ that of $X + Y$. Let $N$ be
+the set of the labels in $L_X$ that are literals on $A$ and lie in
+$R \setminus R_X$, hence in $\Req(Y)$. By (P2) on $A \setminus B$, every
+label in $N$ is a literal on $A \cap B$. No label in $N$ has a partner in
+$L$: a partner in $L_X$ would put it in $\Req(L_X) \subseteq R_X$, by the
+representation invariant, and a partner among the labels of $Y$ would be
+a literal on $A$, the label of an occurrence of $Y$ on $A$, which (P1)
+excludes.
 
 Let $\mathcal{N}$ be the span of the configurations of $\Lam_L$ with an
 occurrence whose label lies in $N$. It is an ideal of $\Lam_L$, since
@@ -538,7 +543,7 @@ products keep occurrences and their labels. An occurrence with its label
 in $N$ lies in no admissible pair, so $\D_B$ maps $\mathcal{N}$ into
 itself; and it is required on $B$ relative to $R$, since its label lies
 in $R$ and is on $A \cap B \subseteq B$, so $\cp_{B,R}$ kills
-$\mathcal{N}$. Hence $\E_{B,O}$ kills $\series{\mathcal{N}}$.
+$\mathcal{N}$. Hence $\E_{B,R}$ kills $\series{\mathcal{N}}$.
 
 By Theorem~\ref{thm:correspondence} and
 Proposition~\ref{prop:expectation}, the configurations of $\mu(X_A)$ lie in
@@ -555,8 +560,8 @@ e^{\mu(X_A) + \mu(Y)} - e^{\mu(\widetilde{X_A}) + \mu(Y)}
   = e^{\mu(\widetilde{X_A}) + \mu(Y)} \bigl(e^u - 1\bigr)
   \in \series{\mathcal{N}},
 \end{leftdisplay}
-and $\E_{B,O}$ takes the same value on the two exponentials. Both
-$X_A + Y$ and $\widetilde{X_A} + Y$ have the obligations $O$, so by
+and $\E_{B,R}$ takes the same value on the two exponentials. Both
+$X_A + Y$ and $\widetilde{X_A} + Y$ have the requirement $R$, so by
 Theorem~\ref{thm:correspondence} their executions on $B$ have the same
 series. By Corollary~\ref{cor:filter},
 \begin{leftdisplay}
@@ -572,14 +577,15 @@ every $Y$, and $A \cup B = B$.
 
 The filter of Corollary~\ref{cor:filter} repairs parts~(2) and~(3) of
 Example~\ref{ex:privacy}, and cannot repair part~(1), which breaks (P1).
-In~(2), $O = \{\sy c^+, \sy d, \sy c^-\}$ requires the occurrence
-$\sy c^+$ of the one clause of $X_A$, so $\widetilde{X_A} = \zs$ and, with
-$B = \emptyset$, $\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$.
-In~(3), $O$ contains $\sy c^-$ and so requires $\sy c^+$, and the filter
-removes the one clause $[\sy c^+, \sy e^+]$ of $X_A$. Then
+In~(2), $R = \Req(X) \cup \Req(Y) = \Req(\{\sy c^+, \sy c^-\})$ requires
+the occurrence $\sy c^+$ of the one clause of $X_A$, so
+$\widetilde{X_A} = \zs$ and, with $B = \emptyset$,
+$\mu(\widetilde{X_A} + Y) = z [\sy d] = \mu((X + Y)_A)$.
+In~(3), $R$ contains $\Req(\{\sy c^-\})$, which requires $\sy c^+$, and
+the filter removes the one clause $[\sy c^+, \sy e^+]$ of $X_A$. Then
 $(\widetilde{X_A} + Y)_{\sy e}$ has no class, since $\sy e^-$ is required,
-its partner $\sy e^+$ being an obligation, and nothing links it: both
-sides are $\zs$. In~(1) the filter finds $X_A = \zs$ already, and
+lying in $\Req(X) = \Req(\{\sy c^+, \sy e^+\})$, and nothing links it:
+both sides are $\zs$. In~(1) the filter finds $X_A = \zs$ already, and
 $(\widetilde{X_A} + Y)_{\sy c} = \zs$ still differs from
 $z^2 \, \emptyconf$: the partner of $\sy c^+$ sits in $Y$, and no filter
 on the first stage can supply it.
@@ -651,8 +657,10 @@ $j$.
 $j \in J'$, with list $L_j = [e_1, \dots, e_l]$, let $L^\sharp_j$ replace
 the argument of each literal $e_p = f^s(t)$, and each plain term $e_p$, by
 a variable $y_p$, and append the plain term
-$(\sy h_j, (y_1, (y_2, \dots (y_l, \nil))))$, where the $y_p$ are distinct
-variables and the $\sy h_j$ distinct new constants. Let $X^\sharp$ be the
+$(g_j, (y_1, (y_2, \dots (y_l, \nil))))$, where the $y_p$ are distinct
+variables and the $g_j$ are distinct ground terms built from $\nil$ alone,
+such as $\nil$, $(\nil, \nil)$, $(\nil, (\nil, \nil))$, and so on. Let
+$X^\sharp$ be the
 weighted plain programme under completeness of the $L^\sharp_j$,
 $j \in J'$, with the degrees $1$ and the weights $w_j$. In an interaction
 over $X^\sharp$, the equations identify the variables $y_p$ of the two ends
