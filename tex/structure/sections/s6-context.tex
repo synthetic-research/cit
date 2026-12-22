@@ -184,9 +184,11 @@ $[\sy c^+]$ is linked to either instance of $[\sy c^-]$:
 The last two executions have the same plain residuals but not the same
 counts.
 \end{example}
-% status: Lean Examples.Three.listing, Examples.Pair.oneClass, for
-% structural maximality, with EveryLiteralHasPartner.accepted_iff for
-% closure, at main 8438f77d
+% status: partly Lean: the last two executions, Examples.Three.listing,
+% Examples.Pair.oneClass and Examples.readings, for structural maximality,
+% with EveryLiteralHasPartner.accepted_iff for closure, at main 8438f77d; by
+% hand: the programme [c^+(x), d(x)] + [c^-(a)], alone and beside [c^-(b)],
+% proof in the paper
 
 These are the sources' two ways of reading an execution. ES2022's
 Definition~2.27 forms a set, while its p.~17 asks for indexed families
@@ -525,10 +527,11 @@ symbols.
 Neither rigidity nor finiteness is assumed.
 \end{theorem}
 % status: partly Lean: for A in B and programmes whose clauses carry no
-% groups, (3) is Contraction.weightedExecution_union_hide with
+% groups, (3), with the degrees forgotten (each coefficient summed over all
+% degrees), is Contraction.weightedExecution_union_hide with
 % Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre
 % and Contraction.finsum_inv_autCard_symmetricClass, at main 8438f77d; by
-% hand: (1), (2) and the general case of (3), proof in the paper
+% hand: (1), (2), the grading of (3) and its general case, proof in the paper
 
 \begin{proof}
 (1) is Lemma~\ref{lem:orbit-stabiliser} with $J'$ all indices. In (3), the

@@ -916,7 +916,8 @@ instance outside $\Gr(S)$. So $t \notin \Hull(S)$ exactly when $t$ has a
 witness of polynomial size, and the question lies in $\mathrm{coNP}$.
 
 Deciding whether a propositional formula in disjunctive normal form is
-valid is $\mathrm{coNP}$-complete. Let $c_1 \vee \cdots \vee c_k$ be such a
+valid is $\mathrm{coNP}$-complete \cite[Thm.~1 and its proof,
+p.~152]{Cook1971}. Let $c_1 \vee \cdots \vee c_k$ be such a
 formula over the variables $X_1, \ldots, X_n$, without the conjuncts that
 contain a variable and its negation, and let $\Sym = \{\nil\}$. Let $t :=
 (x_1, (x_2, \ldots, (x_n, \nil) \ldots))$, with distinct variables, and let
@@ -1071,7 +1072,9 @@ $\Pi_2^{\mathrm{p}}$.
 Deciding whether $\forall \vec X\, \exists \vec Y\, \psi$ holds, for a
 propositional formula $\psi$ in conjunctive normal form over variables
 $\vec X = X_1, \ldots, X_a$ and $\vec Y = Y_1, \ldots, Y_b$, is
-$\Pi_2^{\mathrm{p}}$-complete; adding to $\vec X$ a variable that does not
+$\Pi_2^{\mathrm{p}}$-complete, a theorem of Stockmeyer and of Wrathall, in
+the form stated by Schaefer and Umans \cite[problem~L1,
+pp.~2--3]{SchaeferUmans2002}. Adding to $\vec X$ a variable that does not
 occur in $\psi$ changes nothing, so we may assume that $X_1$ does not occur
 in $\psi$. Let $\Sym = \{\nil\}$, let $c_1 \vee \cdots \vee c_k$ be the
 formula in disjunctive normal form equivalent to $\neg\psi$ whose

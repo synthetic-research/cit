@@ -6,7 +6,7 @@ of computed checks; this record describes them. Every check is evidence on
 finite examples, not a proof: each result it supports is proved in Paper I
 by hand or in Lean, or is stated there as an open question.
 
-The first two checks have their scripts and logs in the folder
+The first three checks have their scripts and logs in the folder
 `tex/structure/checks` of this repository. The other checks were made
 during the research behind the rewrite of Paper I; their scripts are not
 in the repository, and this record says what they computed. Results are
@@ -120,6 +120,10 @@ logs are `run-multiplicities-seed1.log`, `run-multiplicities-seed2.log`,
 #### What is not compared
 
 The comparisons of series concern formal sums, that is, sums of $w / |\operatorname{Aut}|$ over classes, not the classes or their automorphism groups one by one. The comparison of fibres counts the splittings of interactions with named instances, not the morphisms of the groupoids, and the equivalences of Theorem "Staging adds multiplicities" and their coherence are not tested. The programmes are small: three symbols, at most three clauses of at most three expressions, and at most three instances in a class. Their groups are trivial and every weight is $1$, so the groups of the first stage enter the second only through its weights. The checks are evidence on examples, not proofs.
+
+## The computed check of the room for cancellation
+
+Proposition "Room for cancellation" (`one-partner:room`) is proved by hand. For $K \le 8$ its proof computes $a_2(1), \ldots, a_2(8)$, $\beta_2(1), \ldots, \beta_2(8)$ and $\delta_{K,K}$ from recursions that it states, and compares $|\delta_{K,K}|$ with $2 a_2(K - 1)$. The script `room_for_cancellation.py`, in the same folder as the scripts above, recomputes each of these numbers from the same recursions, in exact integer arithmetic, compares each with the printed value, and raises an exception at the first mismatch. It also checks the recursions against the definitions for small arguments: the Witt exponents $\beta_r(N)$, for $r, N \le 8$, from their defining product, and $\mathrm{tr}_2(n)$, for $n \le 6$, by enumerating the pairs of permutations; the file `README.md` of that folder lists its 31 comparisons. Its one run, the command `python3 -I -B room_for_cancellation.py` with Python 3.14.0, took less than a second, and all 31 comparisons agree; its log is `run-room-for-cancellation.log`. The bound for $K \ge 9$, which the proof shows by induction, is not computed.
 
 
 ## Checks whose scripts are not in the repository

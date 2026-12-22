@@ -610,7 +610,8 @@ $\Int_B(Z^{J'})$ contained in the class of $\Gamma$. Hence $\mu(Z^{J'}_B) =
 % whose clauses carry no groups, with J' the indices of the residual
 % programme and A in B, Contraction.finsum_inv_autCard_symmetricClass,
 % Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre,
-% at main 8438f77d; by hand: the general statement, proof in the paper
+% at main 8438f77d; by hand: the last sentence, μ(Z^{J'}_B) = μ(Z_B), and the
+% general statement, proof in the paper
 
 \begin{proof}
 An interaction assigns an index to each instance, and its acceptance and
@@ -2856,20 +2857,25 @@ Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in
 Theorem~\ref{context:thm-split-lists}, with $K$ as above, $K_1$ and $K_2$
 without common symbol, every object of $Z_0$ over a variant of $K_1$ or of
 $K_2$, $Q_X = Q_Y$, and the symbols of $K$ outside $H$. Let $k \ge 1$ and
-$y \in \Gamma_k$, for the list $K_1$, and let the symbols of
-$W^\circ(y) + \Lambda$ lie outside $H$ and occur neither in $X$ nor in
-$Y$. Then the number of classes of $(X + W^\circ(y) + \Lambda)_{\Sym}$
-over its target, in each degree, is the reading of $W^\circ(y)$ for
-$\mathrm{res}_1 A$ in that degree. So $X$ and $Y$ have the same counts,
-refined by degree, over these targets, for all $k$ and $y$, exactly when
-$\mathrm{res}_1 A$ and $\mathrm{res}_1 B$ are related by a support twist;
+$y \in \Gamma_k$, for the list $K_1$, and let the symbols $\sy a_m$,
+$\sy c_m$ and $\sy m_C$ of $W^\circ(y) + \Lambda$ lie outside $H$ and be
+fresh for $X$ and for $Y$. Then the number of classes of
+$(X + W^\circ(y) + \Lambda)_{\Sym}$ over its target, in each degree, is the
+number of the classes, in that degree, of the connected pre-interactions
+over $\mathrm{res}_1 A + W^\circ(y)$ whose residuals are variants of the
+target of $W^\circ(y)$; when $K_1$ has one variable component, it is the
+reading of $W^\circ(y)$ for $\mathrm{res}_1 A$ in that degree if the link
+set $L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$
+have the same counts, refined by degree, over these targets, for all $k$,
+$y$ and choices of the positions $T_m$, exactly when $\mathrm{res}_1 A$ and
+$\mathrm{res}_1 B$ are related by a support twist;
 and likewise with the parts exchanged.
 \end{theorem}
 % status: by hand, proof in the paper
 
 \begin{proof}
 Let $W := W^\circ(y) + \Lambda$, with the target $T'$, and let $b$ be a
-shape beside $W$, relative to $\ob(X) \cup \ob(W)$, over $T'$, whose slots
+shape beside $W$, relative to $\Req(X) \cup \Req(W)$, over $T'$, whose slots
 carry variants of $K$, $K_1$ or $K_2$, the only lists with nonempty
 fibres. By Lemma~\ref{context:lem-leaves}, $b$ has $k$ slots over
 variants of $K$ or of $K_2$, the copies of the components of $K_2$ in them
@@ -2890,15 +2896,51 @@ the slots through $G_1 \times 1$. Conversely, an automorphism of the part
 of $b$ without the leaves and the positions on $K_2$ extends, uniquely, by
 moving the leaves with their slots. So removing the leaves and the
 positions on $K_2$ maps the shapes over $T'$, their isomorphisms and their
-automorphisms bijectively onto the pre-interactions over the target of
-$W^\circ(y)$ of $k$ slots carrying $K_1$ and the instances of the clauses
-of $W^\circ(y)$, with the holonomies read in $G_1 \times 1$. By
+automorphisms bijectively onto the connected pre-interactions over the
+target of $W^\circ(y)$ of $k$ slots carrying $K_1$ and the instances of
+the clauses of $W^\circ(y)$, with the holonomies read in $G_1 \times 1$. By
 Lemma~\ref{context:lem-shapes}, and as the character of
 $\mathrm{res}_1 A$ is $\chi_A(\langle \cdot, 1 \rangle; z)$, the number of
 classes over $T'$, in each degree, is the number of the classes of the
-interactions over $\mathrm{res}_1 A + W^\circ(y)$ whose residuals are
-variants of the target of $W^\circ(y)$, which is the reading of
-$W^\circ(y)$. By Theorem~\ref{context:thm-support-twists}, for
+connected pre-interactions over $\mathrm{res}_1 A + W^\circ(y)$ whose
+residuals are variants of the target of $W^\circ(y)$. By
+Lemma~\ref{context:lem-cover-contexts}(1), the link sets of the
+pre-interactions over the target form the orbit of $L_0$ under
+$\Gamma_k \times \Pi_W$; when $K_1$ has one variable component, $\Gamma_k$
+moves the copies of $K_1$ as wholes and keeps connectedness, so these
+pre-interactions are all connected when $L_0$ is, and none is otherwise.
+
+For the second sentence, let $L$ be the link set of a pre-interaction over
+the target, and let $(\beta, \pi) \in \Gamma_k \times \Pi_W$ map $L_0$ to
+$L$. Up to the renumbering $\pi$, $L$ is the link set $L_0$ of the
+ring-cover context of $y' := \beta y \beta^{-1}$ on the positions
+$\beta(t)$, which has the clauses of $W^\circ(y)$. In $L$, the links on
+$\sy a_m$ join the $m$ instances of $M^\circ_m$ in a ring, as in $L_0$, so
+they lie in one component, and $M_1$ has one instance; the instance $j$ of
+$M^\circ_m$ is linked to $y'^j \beta(t)$ for every $t \in T_m$, so it meets
+every orbit of length $m$ of $\langle y' \rangle$. So each component
+contains every orbit, and every instance, of each orbit length that it
+meets, and its set of copies is closed under the permutations by which
+$y'$ moves the copies of each component of $K_1$; restricting $y'$ to these
+$k_a$ copies gives $y'_a \in \Gamma_{k_a}$, whose ring-cover context has
+the component as its link set $L_0$. The components share no variable and
+are told apart by their symbols $\sy c_m$, and the residual of each is a
+variant of the part of the target on its symbols $\sy c_m$; conversely, for
+a partition so realised, connected pre-interactions over these parts, one
+for each, put together, form a pre-interaction over the target, as the
+parts share no variable. Hence the classes of the pre-interactions over
+the target are, for each partition of the orbit lengths that the
+components of such a pre-interaction realise, the tuples of the classes of
+the connected pre-interactions over the parts of the target, which are
+variants of the targets of the $W^\circ(y'_a)$ on the positions
+$\beta(t)$; the partitions realised and these parts do not depend on $A$,
+and $k_a < k$ when there are two parts or more. So the reading of
+$W^\circ(y)$, refined by degree, is the number of the first sentence plus a
+sum of products of such numbers for ring-cover contexts with fewer copies,
+the same sum for $\mathrm{res}_1 A$ and $\mathrm{res}_1 B$; by induction on
+$k$, equal counts for all $k$, $y$ and choices of the positions $T_m$ give
+equal readings for all $k$ and $y$, and conversely. By
+Theorem~\ref{context:thm-support-twists}, for
 $\mathrm{res}_1 A$ and $\mathrm{res}_1 B$ read as programmes over $K_1$
 with the requirement of their labels, and by its proof from (2) to (4),
 these readings agree
@@ -2939,14 +2981,15 @@ $K_2$ without common symbol.
 \item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$ and the
   symbols of $K$ outside $H$, let $G_2$ be trivial, as when $K_2$ is a
   single literal $\sy k^+(w)$, and let the classes of $A$ and $B$ have one
-  degree. The following are equivalent:
+  common degree. The following are equivalent:
   \begin{enumerate}
   \item[(i)] $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts for
     every programme $W$ free of $H$ whose objects have trivial groups;
   \item[(ii)] they have the same counts over the targets of the plain
-    contexts $W^\circ(y) + \Lambda$, for every $k \ge 1$ and
-    $y \in \Gamma_k$ for the list $K_1$, whose symbols lie outside $H$ and
-    occur neither in $X$ nor in $Y$;
+    contexts $W^\circ(y) + \Lambda$, for every $k \ge 1$,
+    $y \in \Gamma_k$ for the list $K_1$ and choice of the positions $T_m$,
+    whose symbols $\sy a_m$, $\sy c_m$ and $\sy m_C$ lie outside $H$ and
+    are fresh for $X$ and for $Y$;
   \item[(iii)] $A$ and $B$ are related by a support twist.
   \end{enumerate}
 \end{enumerate}
@@ -3023,13 +3066,14 @@ support twist of $A$ and $B$ is one of $\mathrm{res}_1 A$ and
 $\mathrm{res}_1 B$, whose characters are those of $A$ and $B$ read on
 $G_1$, and conversely: the components of $K_2$ have trivial groups, on
 which every $\tau^\kappa_l$ is the identity. (iii) implies (i) by (1), and
-(i) implies (ii). Suppose (ii). By Theorem~\ref{context:thm-leaf-contexts},
-whose hypotheses on $Z_0$ are those of (1), the counts over the targets of
-$W^\circ(y) + \Lambda$ are the readings of $W^\circ(y)$ for
-$\mathrm{res}_1 A$ and $\mathrm{res}_1 B$ at their one degree, and their
-equality for all $k$ and $y$ gives a support twist of $\mathrm{res}_1 A$
-and $\mathrm{res}_1 B$, hence of $A$ and $B$. When $K_2 = [\sy k^+(w)]$,
-$\Lambda$ is the clause $[\sy k^-(w'), \sy m(w')]$.
+(i) implies (ii). Suppose (ii). As the classes of $A$ and $B$ have one
+common degree, the classes over the target of $W^\circ(y) + \Lambda$, for
+given $k$ and $y$, all have one degree, the same for $X$ and $Y$; so (ii)
+gives the same counts, refined by degree, over these targets, and the
+second sentence of Theorem~\ref{context:thm-leaf-contexts}, whose
+hypotheses on $Z_0$ are those of (1), gives a support twist of
+$\mathrm{res}_1 A$ and $\mathrm{res}_1 B$, hence of $A$ and $B$. When
+$K_2 = [\sy k^+(w)]$, $\Lambda$ is the clause $[\sy k^-(w'), \sy m(w')]$.
 \end{proof}
 
 \begin{example}[Between the two averages]\label{context:ex-split-between}
@@ -3098,7 +3142,9 @@ weight $1$ and with trivial groups.
   for both; elsewhere it is $0$. But $A'$ and $B'$ are not related by a
   support twist, by Example~\ref{context:ex-support-twist}(3), as the
   position $\sy k^+(w_2)$ adds a component with the trivial group; and,
-  by Theorem~\ref{context:thm-leaf-contexts}, the counts over the target
+  by Theorem~\ref{context:thm-leaf-contexts}, as every copy of the
+  triangle lies in orbits of length $3$ of $y$, so that every
+  pre-interaction over the target is connected, the counts over the target
   of $W^\circ(y) + \Lambda$, with the element $y$ of
   Example~\ref{context:ex-support-twist}(3), its four copies, and the
   leaf $\Lambda = [\sy k^-(w'), \sy m(w')]$, are the readings $300404592$
