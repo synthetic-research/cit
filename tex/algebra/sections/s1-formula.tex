@@ -8,7 +8,7 @@ What is the weighted algebra of execution, and which of its laws are
 forced? We ask this of stellar resolution, the model of execution of
 Girard's transcendental syntax \cite{Girard2017TS1,Girard2016TS2} in the
 form given by Eng and Seiller \cite{EngSeiller2020,EngSeiller2022,Eng2023},
-with the obligations and labels of \compI. A programme is made of clauses,
+with the labels and requirements of \compI. A programme is made of clauses,
 which are lists of terms and signed literals. It is executed on a set of
 symbols by linking literals with the same symbol and opposite signs,
 solving the equations between their arguments by unification, and keeping
@@ -41,10 +41,11 @@ the equation $x \eqd \sy a$, whose solution $x \mapsto \sy a$ leaves the
   \sy c \text{ to } [\sy d(\sy a)].
 \end{leftdisplay}
 Which links must an execution form? As in \compI, a programme carries a
-set of expressions, its \emph{obligations}, and a literal on the executed
-symbols is \emph{required} when, as it was written, it has a partner among
-them; under \emph{completeness} every literal on the executed symbols is
-required. An \emph{interaction} is a set of instances with links between
+set of literals, its \emph{requirement}: for a plain programme, the
+literals with a partner among its expressions. A literal on the executed
+symbols is \emph{required} when, as it was written, it lies in the
+requirement; under \emph{completeness} the requirement is the set of all
+literals, and every literal on the executed symbols is required. An \emph{interaction} is a set of instances with links between
 their occurrences, distinct links disjoint. It is \emph{accepted} when it
 is connected, the equations of its links are solvable together, and every
 required occurrence is linked. Above, under completeness, an accepted
@@ -302,16 +303,17 @@ nontrivial group have a nonzero weight
 
 \paragraph{The execution formula (Section~\ref{sec:execution}).}
 For every programme $X$ finite in each degree, that is, with finitely many
-classes of clauses in each degree, every set of symbols $B$ and every set
-of obligations $O$, each coefficient of $\log \E_{B,\Req(O)}[e^{\mu(X)}]$ is
-the sum of the groupoid weights of the classes of accepted interactions
-relative to $O$ with that degree and residual; with $O = \ob(X)$,
+classes of clauses in each degree, every set of symbols $B$ and every
+requirement set $R$, each coefficient of $\log \E_{B,R}[e^{\mu(X)}]$ is the
+sum of the groupoid weights of the classes of accepted interactions
+relative to $R$ with that degree and residual; with $R = \Req(X)$, the
+requirement of $X$,
 \begin{leftdisplay}
 \mu(X_B) = \mu(X)_B
 \end{leftdisplay}
 (Theorem~\ref{thm:correspondence}). The series of the execution is the
 execution of the series, whatever the groups of the clauses, and it
-depends only on the series and the obligations of the programme
+depends only on the series and the requirement of the programme
 (Corollary~\ref{cor:presentation}). Execution can be run one pair at a
 time: $\Flow_\tau(S) := \log(e^{\tau \D_B} e^S)$ satisfies
 \begin{leftdisplay}
@@ -360,7 +362,7 @@ Corollary~\ref{cor:grounding-counts}).
 Read on cycle indices, with the plethystic exponential and logarithm and an
 expectation twisted by the symmetries, the formula becomes
 \begin{leftdisplay}
-Z(X_B) = \Log \Et_{B,\ob(X)}\bigl[\Exp Z(X)\bigr]
+Z(X_B) = \Log \Et_{B,\Req(X)}\bigl[\Exp Z(X)\bigr]
 \end{leftdisplay}
 for every programme finite in each degree (Corollary~\ref{thm:cycle-index}):
 it computes the characters of the executions, in the sense of \compI, and
@@ -430,8 +432,9 @@ What is new is the following.
   staged unification contributes exactly staging (C4) and unitarity, and
   staging
   is independent of locality.
-\item The requirement layer: labels and obligations make requirement
-  partial, read on the expressions as they were written; its edges are
+\item The requirement layer: labels and the requirement that a programme
+  carries make requirement partial, read on the expressions as they were
+  written; its edges are
   forced or free, and the laws hold under exact conditions, which
   realisation makes necessary.
 \item Grounding: it commutes with execution on sets, while on counts over
@@ -453,7 +456,7 @@ What is new is the following.
 \compI\ asks what execution must keep for executing in stages to give what
 executing at once gives. The residual programme suffices: for each class of
 accepted interactions it keeps the residual with its labels, the weight,
-the degree and the automorphism group, and it keeps the obligations.
+the degree and the automorphism group, and it keeps the requirement.
 \compI's principal result, the staging theorem, states staging as an
 equivalence of groupoids over the labelled lists that keeps weights. We
 take from \compI\ the calculus (Section~\ref{sec:configurations}), its
