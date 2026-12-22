@@ -47,11 +47,11 @@ this is Retoré's aggregate (C. Retoré, Réseaux et séquents ordonnés, thèse
   and their block graph is a cherry graph whose transversals are forests. A cherry that can be
   flipped there gives a par that can be flipped in the par graph.
 
-The cherry lemma (`CherryLemma`) is a hypothesis here, not proved. It follows from Yeo's theorem
-on edge-coloured graphs without properly coloured cycles, with one colour for each cherry, in the
-form that R. Di Guardia, O. Laurent, L. Tortora de Falco and L. Vaux Auclair prove by cusp
-minimization (Yeo's theorem for locally colored graphs: the path to sequentialization in linear
-logic, arXiv:2603.03262, 2026, Theorem 3.6).
+The cherry lemma (`CherryLemma`) is a hypothesis here. `FlippableCherries` proves it
+(`cherryLemma`) from Yeo's theorem on edge-coloured graphs without properly coloured cycles, with
+one colour for each cherry, in the form that R. Di Guardia, O. Laurent, L. Tortora de Falco and
+L. Vaux Auclair prove by cusp minimization (Yeo's theorem for locally colored graphs: the path to
+sequentialization in linear logic, arXiv:2603.03262, 2026, Theorem 3.6).
 
 Package declarations used: `Multigraph`, `Multigraph.Joins`, `Multigraph.Joined`,
 `Multigraph.eraseEdge`, `Multigraph.eraseEdge_edges`, `Multigraph.Joined.symm`,
@@ -114,7 +114,8 @@ end CherryGraph
 /-- **The cherry lemma**: in a cherry graph whose transversals are forests, if there is a cherry,
 some cherry can be flipped. It follows from Yeo's theorem with one colour for each cherry, in the
 form of Di Guardia, Laurent, Tortora de Falco and Vaux Auclair (arXiv:2603.03262, Theorem 3.6).
-It is not proved here; the theorems that need it take it as a hypothesis. -/
+`FlippableCherries` proves it (`cherryLemma`); `ParGraph.exists_flippable` here takes it as a
+hypothesis. -/
 def CherryLemma : Prop :=
   ∀ (V : Type u) (Q : Type w) [DecidableEq Q] (G : CherryGraph V Q),
     G.WellFormed → G.NoCycle → G.cherries.Nonempty → ∃ q ∈ G.cherries, G.Flippable q
@@ -549,7 +550,8 @@ and one of them leaves apart two vertices that the whole graph joins. Contract t
 premises lie in one block, one at a time; this keeps all the hypotheses. When none is left, there
 is a par, as otherwise the switching graphs would be the whole graph. The block graph is then a
 cherry graph whose transversals are forests, and a cherry that can be flipped there is a par that
-can be flipped. -/
+can be flipped. The cherry lemma is proved in `FlippableCherries` (`cherryLemma`), which imports
+this module. -/
 theorem exists_flippable (hC : CherryLemma.{u, w}) :
     ∀ (G : ParGraph V E Q), G.WellFormed → G.NoCycle →
       (∃ t x y, G.whole.Joined x y ∧ ¬ (G.graph G.pars t).Joined x y) →

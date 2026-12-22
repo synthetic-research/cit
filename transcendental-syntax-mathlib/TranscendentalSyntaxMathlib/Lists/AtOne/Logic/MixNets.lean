@@ -1,14 +1,15 @@
 import Mathlib.Data.List.Forall2
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.FlippableCherries
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NodeGraphs
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Sequentialization
 
 /-!
-# Fleury and Retoré's theorem, given the cherry lemma
+# Fleury and Retoré's theorem
 
 Paper III (Logic) at main 1bc4e5e9 cites Fleury and Retoré's theorem in Section 5, the paragraph
 "Formulas and proofs" (before Section 5.1), and uses it for the clause of Lemma 5.3 (LOG-048) on
 mix nets: every mix net is the linking of a proof with mix. This module proves it from the cherry
-lemma (`CherryLemma`), which is a hypothesis of the theorem here, not proved.
+lemma (`cherryLemma`, proved in `FlippableCherries`).
 
 * **Flipping a par into a tensor** (`Formula.flipAt`, `Formula.leaves_flipAt`,
   `Formula.distinctLeaves_flipAt`, `Formula.nodes_flipAt`, `Formula.leafPos_flipAt`,
@@ -22,17 +23,19 @@ lemma (`CherryLemma`), which is a hypothesis of the theorem here, not proved.
 * **The theorem** (`IsMixNet.proofLinking`), by induction on the number of pars. If the pairs
   connect the blocks of every switching, the net is a proof net, and sequentialization
   (`IsProofNet.proofLinking`) gives a proof without mix. Otherwise a switching graph of the par
-  graph leaves apart two nodes that the whole graph joins (`Formula.exists_not_joined`). Given the
-  cherry lemma, some par can then be flipped (`ParGraph.exists_flippable`); flipping it keeps a
-  mix net (`ParGraph.noCycle_flip_iff`, `Formula.isMixNet_iff`), with one par fewer.
+  graph leaves apart two nodes that the whole graph joins (`Formula.exists_not_joined`). By the
+  cherry lemma (`cherryLemma`), some par can then be flipped (`ParGraph.exists_flippable`);
+  flipping it keeps a mix net (`ParGraph.noCycle_flip_iff`, `Formula.isMixNet_iff`), with one par
+  fewer.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching` (from `Switchings`); `IsLinking`, `IsProofNet`, `IsMixNet`,
 `Switching.LinksConnect`, `ProofLinking` (from `Linkings`); `IsProofNet.proofLinking` (from
-`Sequentialization`); `CherryLemma`, `ParGraph`, `ParGraph.flip`, `ParGraph.noCycle_flip_iff`,
-`ParGraph.exists_flippable` (from `CherryGraphs`); `Formula.nodes`, `Formula.tensorEdges`,
-`Formula.parNodes`, `Formula.leafPos`, `Formula.parGraph`, `Formula.wellFormed_parGraph`,
-`Formula.exists_not_joined`, `Formula.isMixNet_iff`, `Switching.choice` (from `NodeGraphs`).
+`Sequentialization`); `ParGraph`, `ParGraph.flip`, `ParGraph.noCycle_flip_iff`,
+`ParGraph.exists_flippable` (from `CherryGraphs`); `cherryLemma` (from `FlippableCherries`);
+`Formula.nodes`, `Formula.tensorEdges`, `Formula.parNodes`, `Formula.leafPos`, `Formula.parGraph`,
+`Formula.wellFormed_parGraph`, `Formula.exists_not_joined`, `Formula.isMixNet_iff`,
+`Switching.choice` (from `NodeGraphs`).
 -/
 
 namespace Contraction.AtOne
@@ -249,12 +252,12 @@ end ProofLinking
 
 variable {Sym : Type u} [DecidableEq Sym] {Atom : Type v} {atom : Sym → Atom} {s : Sym → Sign}
 
-/-- **Fleury and Retoré's theorem, given the cherry lemma** (cited in Paper III at main 1bc4e5e9,
-Section 5, the paragraph "Formulas and proofs", and used for the clause of Lemma 5.3, LOG-048, on
-mix nets): every mix net is the linking of a proof with mix. The cherry lemma (`CherryLemma`) is
-a hypothesis. -/
-theorem IsMixNet.proofLinking (hC : CherryLemma.{0, 0}) {F : Formula Sym}
-    {L : Finset (Sym × Sym)} (h : IsMixNet atom s F L) : ProofLinking atom s true [F] L := by
+/-- **Fleury and Retoré's theorem** (cited in Paper III at main 1bc4e5e9, Section 5, the paragraph
+"Formulas and proofs", and used for the clause of Lemma 5.3, LOG-048, on mix nets): every mix net
+is the linking of a proof with mix. A par is made into a tensor by the cherry lemma
+(`cherryLemma`). -/
+theorem IsMixNet.proofLinking {F : Formula Sym} {L : Finset (Sym × Sym)}
+    (h : IsMixNet atom s F L) : ProofLinking atom s true [F] L := by
   obtain ⟨n, hn⟩ : ∃ n, F.parNodes.card = n := ⟨_, rfl⟩
   induction n using Nat.strong_induction_on generalizing F with
   | _ n ih =>
@@ -266,7 +269,7 @@ theorem IsMixNet.proofLinking (hC : CherryLemma.{0, 0}) {F : Formula Sym}
       have hL : ∀ p ∈ L, p.1 ∈ F.leaves ∧ p.2 ∈ F.leaves :=
         fun p hp => ⟨hLk.fst_mem p hp, hLk.snd_mem p hp⟩
       obtain ⟨x, y, hxy, hnxy⟩ := Formula.exists_not_joined hD hL hw
-      obtain ⟨q, hq, hfl⟩ := ParGraph.exists_flippable hC (F.parGraph L)
+      obtain ⟨q, hq, hfl⟩ := ParGraph.exists_flippable cherryLemma (F.parGraph L)
         (Formula.wellFormed_parGraph hL) hN ⟨w.choice, x, y, hxy, hnxy⟩
       have hN' : ((F.flipAt q).parGraph L).NoCycle := by
         rw [Formula.parGraph_flipAt hq]
