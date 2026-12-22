@@ -39,8 +39,8 @@ L^- &:= [\sy c^-(u_1), \dots, \sy c^-(u_d)],
 \end{leftdisplay}
 and let $X(L^+, L^-)$ be the plain programme with the two clauses $L^+$
 and $L^-$, under completeness: its lists are labelled by themselves, with
-degree and weight $1$, and its obligations are its expressions together
-with $f^+(x)$ and $f^-(x)$ for every symbol $f$. Write $N(L^+, L^-)$ for
+degree and weight $1$, and its requirement is the set of all literals.
+Write $N(L^+, L^-)$ for
 the coefficient of $z^2 \emptyconf$ in $\mu(X(L^+, L^-))_B$. A permutation
 $\beta$ of $\{1, \dots, d\}$ is \emph{solvable} when the equations $t_i
 \eqd u_{\beta(i)}$, for $1 \leq i \leq d$, with the variables of $L^-$
@@ -243,7 +243,7 @@ $\Rcat$''), and $\Gr(s)(\nu) := \rho_s^{-1} \nu$.
   morphisms $g \colon (x, \nu) \to (x', \nu')$ the morphisms
   $g \colon x \to x'$ of $X$ with $\Gr(p(g))(\nu) = \nu'$. It has the list
   $p(x)[\nu]$, the bijection $p(g)$, the weight $w(x)$, the degree $n(x)$
-  and the obligations $\ob(X)$.
+  and the requirement $\Req(X)$.
 \item The \emph{grounding} of a labelled configuration $K$ with a
   representative $L$ is the formal sum $K^\gr := \sum_{\nu} K_\nu$, where
   $K_\nu$ is the labelled configuration of $L[\nu]$, over
@@ -258,8 +258,9 @@ $e_r[\rho_s][\rho_s^{-1}\nu] = e_r[\nu]$, so $s$ is a morphism
 $L[\nu] \to L'[\Gr(s)(\nu)]$, and $\Gr$ is a functor from $\Rcat$ to sets.
 So $X^\gr$ is the groupoid of elements of $\Gr \circ p$, and a programme:
 a value $e[\nu]$ is an instance of $e$, hence of its label, so it
-satisfies (W1), and the labels are those of $X$. In a skeletal
-presentation $(L, O, w, G)$, the classes of $X^\gr$ over the index $j$ are
+satisfies (W1), and the labels are those of $X$, so the representation
+invariant holds. In a skeletal presentation $(L, R, w, G)$, the classes of
+$X^\gr$ over the index $j$ are
 the orbits of $G_j$ on $\Gr(L_j)$, with the stabilisers as groups. An
 element of the kernel of $p_j$ renames no variable, so it lies in every
 stabiliser: kernels survive grounding. The set $\Herb$ is infinite, and as
@@ -277,24 +278,23 @@ morphism, applied to the objects over each configuration: its fibre over
 $x$ is the set of the $\nu \in \Gr(p(x))$ for which $p(x)[\nu]$ represents
 that configuration.
 
-Labelling each list $p(x)[\nu]$ by itself instead, and adding these labels
-to the obligations, gives the \emph{grounding with ground labels}; $p(g)$
-is still a morphism, since it carries each ground value to the same value.
-The added obligations change no requirement: each is an instance of a
-label of $X$, which is an obligation of $X$ (\compI, Definition
-``Programmes''), and a literal complementary to an instance of a label is
-complementary to the label (Fact~\ref{lem:descent}(1)). Relative to
-obligations under which every literal has a partner, the two groundings
-have the same accepted interactions on every set of symbols $B$, the same
-isomorphisms, and residuals with the same values: having the same values,
-they have the same solvable matchings on $B$
-(Lemma~\ref{lem:labels-values}), an occurrence on $B$ is then required in
-both exactly when its value is a literal on $B$, and isomorphisms read
-only objects and links. Relative to fixed obligations the two groundings
-differ (Example~\ref{ex:ground-labels}).
+Labelling each list $p(x)[\nu]$ by itself instead, with the same
+requirement $\Req(X)$, gives the \emph{grounding with ground labels};
+$p(g)$ is still a morphism, since it carries each ground value to the same
+value. The representation invariant still holds: a literal complementary
+to an instance $\ell[\nu]$ of a label $\ell$ of $X$ is complementary to
+$\ell$ (Fact~\ref{lem:descent}(1)), so
+$\Req(\{\ell[\nu]\}) \subseteq \Req(\{\ell\}) \subseteq \Req(X)$. Under
+completeness, the two groundings have the same accepted interactions on
+every set of symbols $B$, the same isomorphisms, and residuals with the
+same values: having the same values, they have the same solvable matchings
+on $B$ (Lemma~\ref{lem:labels-values}), an occurrence on $B$ is then
+required in both exactly when its value is a literal on $B$, and
+isomorphisms read only objects and links. Relative to other requirement
+sets the two groundings can differ (Example~\ref{ex:ground-labels}).
 
 For the rest of this subsection, $X$ is a programme, $B$ a set of symbols
-and $O$ a set of expressions. For an interaction $\Gamma$ over $X$, let
+and $R$ a requirement set. For an interaction $\Gamma$ over $X$, let
 $\Var_\Gamma$ be the set of the variables $y_v$ of its values, and call
 the maps $\sigma \colon \Var_\Gamma \to \Herb$, read as substitutions, with
 $t[\sigma] = u[\sigma]$ for the equation $t \eqd u$ of each link, its
@@ -306,7 +306,7 @@ $h = (\phi, g) \colon \Gamma \to \Gamma'$ renames the variables by
 which carries the value at each occurrence $(v, r)$ to the value at its
 image $(\phi(v), p(g_v)(r))$, and so the equations of $\Gamma$ onto those
 of $\Gamma'$. Put $\Sol(h)(\sigma) := \rho_h^{-1} \sigma$. This makes
-$\Sol$ a functor from $\Int_{B,O}(X)$ to sets. Its \emph{groupoid of
+$\Sol$ a functor from $\Int_{B,R}(X)$ to sets. Its \emph{groupoid of
 elements} $\int \Sol$ has as objects the pairs $(\Gamma, \sigma)$ with
 $\sigma \in \Sol(\Gamma)$, and as morphisms $(\Gamma, \sigma) \to (\Gamma',
 \sigma')$ the isomorphisms $h$ with $\Sol(h)(\sigma) = \sigma'$; the
@@ -335,18 +335,18 @@ has exactly one lift $\alpha \colon a \to a'$ with $\pi(\alpha) = \gamma$;
 its \emph{fibre} over $c$ is then the set of the objects over $c$.
 
 \begin{theorem}[Grounding]\label{thm:grounding}
-Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
+Let $X$ be a programme, $B$ a set of symbols and $R$ a requirement set.
 \begin{enumerate}
-\item For every $\Gamma \in \Int_{B,O}(X)$ and $\sigma \in \Sol(\Gamma)$,
-  the interaction $\Gamma^\sigma$ is accepted on $B$ relative to $O$, and
+\item For every $\Gamma \in \Int_{B,R}(X)$ and $\sigma \in \Sol(\Gamma)$,
+  the interaction $\Gamma^\sigma$ is accepted on $B$ relative to $R$, and
   the functor that sends $(\Gamma, \sigma)$ to $\Gamma^\sigma$, and a
   morphism to the same isomorphism, read over $X^\gr$, is an isomorphism of
   groupoids
   \begin{leftdisplay}
-  \textstyle\int \Sol \;\cong\; \Int_{B,O}(X^\gr)
+  \textstyle\int \Sol \;\cong\; \Int_{B,R}(X^\gr)
   \end{leftdisplay}
   that keeps weights and degrees.
-\item So the classes of $\Int_{B,O}(X^\gr)$ over the class of $\Gamma$ are
+\item So the classes of $\Int_{B,R}(X^\gr)$ over the class of $\Gamma$ are
   the orbits of $\Aut\Gamma$ on $\Sol(\Gamma)$, and the class of
   $\Gamma^\sigma$ has the automorphism group $\Stab(\sigma)$.
 \item Let $\theta$ be a principal unifier of $E(\Gamma)$, with which we
@@ -361,20 +361,22 @@ Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
   transformation $\varepsilon \colon \Sol \Rightarrow \Gr \circ \res$, and
   the functor
   \begin{leftdisplay}
-  \textstyle\int \varepsilon \colon \Int_{B,O}(X^\gr) \cong \int \Sol
-    \longrightarrow \Int_{B,O}(X)^\gr, \qquad (\Gamma, \sigma) \longmapsto
+  \textstyle\int \varepsilon \colon \Int_{B,R}(X^\gr) \cong \int \Sol
+    \longrightarrow \Int_{B,R}(X)^\gr, \qquad (\Gamma, \sigma) \longmapsto
     \bigl(\Gamma, \varepsilon_\Gamma(\sigma)\bigr),
   \end{leftdisplay}
-  into the grounding of the programme $\Int_{B,O}(X)$ is a discrete
+  into the grounding of the programme $\Int_{B,R}(X)$ is a discrete
   fibration over $\Rcat$ that keeps weights and degrees, whose fibre over
   $(\Gamma, \nu')$ is in bijection with $\Herb^{\hid(\Gamma)}$. It is an
-  equivalence exactly when no object of $\Int_{B,O}(X)$ has a hidden
+  equivalence exactly when no object of $\Int_{B,R}(X)$ has a hidden
   parameter, and then an isomorphism. If $X$ is finite in each degree and
   some object has a hidden parameter, no equivalence over $\Rcat$ that
-  keeps degrees relates $\Int_{B,O}(X^\gr)$ and $\Int_{B,O}(X)^\gr$.
+  keeps degrees relates $\Int_{B,R}(X^\gr)$ and $\Int_{B,R}(X)^\gr$.
 \end{enumerate}
-When every literal has a partner in $O$, the same holds for the grounding
-with ground labels, whose residuals are labelled by their values.
+When $R$ is the set of all literals, the same holds when both groundings,
+of $X$ and of $\Int_{B,R}(X)$, carry ground labels; in~(3),
+$\res(\Gamma^\sigma)$ is then $\res(\Gamma)[\nu]$, labelled by its
+values.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -496,30 +498,30 @@ Corollary~\ref{cor:grounding-counts}(1).
 
 \begin{example}[Ground labels]\label{ex:ground-labels}
 Let $X$ be the programme with the one list $[\sy a^-(x)]$, labelled by
-itself, of degree and weight $1$, with the obligations $\sy a^-(x)$ and
-$\sy a^+(\nil)$, and let $B := \{\sy a\}$. The literal $\sy a^-(x)$ is
-required on $B$, since $x$ and $\nil$ have a common instance, and no link
-is admissible, since all the labels have the same sign. So no interaction
+itself, of degree and weight $1$, with the requirement
+$R := \Req(\{\sy a^-(x), \sy a^+(\nil)\})$, and let $B := \{\sy a\}$. The
+literal $\sy a^-(x)$ is required on $B$, since it is complementary to
+$\sy a^+(\nil)$, as $x$ and $\nil$ have a common instance; and no link is
+admissible, since all the labels have the same sign. So no interaction
 is complete: $X_B$ and its grounding are empty, and so is $(X^\gr)_B$, as
 Theorem~\ref{thm:grounding} says. In the grounding with ground labels, the
-clause $[\sy a^-(t)]$, for $t \in \Herb$, has the label $\sy a^-(t)$. Its
-only possible partner among the obligations is $\sy a^+(\nil)$, and it is
-complementary to it only when $t = \nil$, since ground terms have a common
-instance only when they are equal. For $t \neq \nil$ the interaction with
+clause $[\sy a^-(t)]$, for $t \in \Herb$, has the label $\sy a^-(t)$,
+which lies in $R$ only when it is complementary to $\sy a^+(\nil)$, that
+is, only when $t = \nil$, since ground terms have a common instance only
+when they are equal. For $t \neq \nil$ the interaction with
 one instance of this clause is connected, solvable and complete, with
 nothing to link. So the grounding with ground labels has an execution with
 infinitely many classes, with the residuals $[\sy a^-(t)]$, while the
-grounding of $X_B$ is empty. Requirement is closed under generalisation
-(Fact~\ref{lem:descent}(1)), not under instantiation, and ground labels
-instantiate the labels.
+grounding of $X_B$ is empty. The requirement $R$ contains the label
+$\sy a^-(x)$ but not its ground instances $\sy a^-(t)$ with $t \neq \nil$,
+and ground labels instantiate the labels.
 \end{example}
 
 \begin{example}[What the residual programme forgets]\label{ex:hidden}
-Let $O$ consist of $\sy a^+(\nil)$, $\sy a^-(\nil)$, and $f^+(x)$ and
-$f^-(x)$ for every symbol $f$. Let $X$ and $X'$ be the programmes with the
-obligations $O$ and, respectively, the lists $[\sy a^+(\nil)]$ and $[\sy
-a^-(\nil)]$, and the lists $[\sy a^+(y)]$ and $[\sy a^-(y')]$, labelled by
-themselves, of degree and weight $1$; let $B := \{\sy a\}$
+Let $X$ and $X'$ be the programmes under completeness with, respectively,
+the lists $[\sy a^+(\nil)]$ and $[\sy a^-(\nil)]$, and the lists
+$[\sy a^+(y)]$ and $[\sy a^-(y')]$, labelled by themselves, of degree and
+weight $1$; let $B := \{\sy a\}$
 (Figure~\ref{coefficients:fig-ground}). Each has one class on $B$: one
 instance of each list, linked, with the residual $\emptyconf$, the degree
 $2$, the weight $1$ and no automorphism but the identity. So $X$ and $X'$
@@ -589,8 +591,8 @@ by $g$ exactly when it is constant on the cycles of $g$.
 \begin{proposition}[Counts over a finite universe]%
 \label{coefficients:finite-universe}
 Let $X$ be a flat programme finite in each degree, $U$ a finite universe
-for $X$ with $q$ elements, $B$ a set of symbols and $O$ a set of
-expressions.
+for $X$ with $q$ elements, $B$ a set of symbols and $R$ a requirement
+set.
 \begin{enumerate}
 \item Theorem~\ref{thm:grounding}, Proposition~\ref{prop:hidden} and
   Corollary~\ref{cor:grounding-counts}(1) and~(3) hold with $U$, $q$,
@@ -598,10 +600,10 @@ expressions.
   $\lvert\Herb\rvert$, $\Gr$, $X^\gr$ and $\Sol$, except the last two
   sentences of Theorem~\ref{thm:grounding}(4), which hold when $q \geq 2$,
   and Corollary~\ref{cor:grounding-counts}(2), which holds when $q \geq 2$.
-\item For an object $\Gamma$ of $\Int_{B,O}(X)$ and a labelled list $K$,
+\item For an object $\Gamma$ of $\Int_{B,R}(X)$ and a labelled list $K$,
   let $\Gr_K(\Gamma)$ be the set of the $\nu' \in \Gr_U(\res(\Gamma))$
   for which $\res(\Gamma)[\nu']$ is a variant of $K$. The classes of
-  $\Int_{B,O}(X^{\gr,U})$ over the class of $\Gamma$ with residuals
+  $\Int_{B,R}(X^{\gr,U})$ over the class of $\Gamma$ with residuals
   variants of $K$ number
   \begin{leftdisplay}
   N_K(\Gamma) = \sum_{[\nu']} \Pol_{\Stab(\nu'),\, \Par(\Gamma) \setminus
@@ -613,18 +615,18 @@ expressions.
   number of these orbits exactly when every $\Stab(\nu')$ fixes every
   hidden parameter, and it equals the number of these orbits exactly when
   $\hid(\Gamma) = 0$ or $\Gr_K(\Gamma)$ is empty.
-\item In each degree $n$, $\Int_{B,O}(X^{\gr,U})$ has finitely many
+\item In each degree $n$, $\Int_{B,R}(X^{\gr,U})$ has finitely many
   classes, $T_n(q)$ of them, with the total weight $W_n(q)$, where
   \begin{leftdisplay}
   T_n(q) &:= \sum_{[\Gamma]} \Pol_{\Aut\Gamma,\, \Par(\Gamma)}(q), &
   W_n(q) &:= \sum_{[\Gamma]} \frac{w(\Gamma)\, q^{\lvert\Par(\Gamma)
     \rvert}}{\lvert\Aut\Gamma\rvert},
   \end{leftdisplay}
-  over the classes of $\Int_{B,O}(X)$ of degree $n$. These are polynomials
+  over the classes of $\Int_{B,R}(X)$ of degree $n$. These are polynomials
   in $q$, and their values at $q = 1$ are the number of classes of
-  $\Int_{B,O}(X)$ of degree $n$ and their total weight. If the values of
+  $\Int_{B,R}(X)$ of degree $n$ and their total weight. If the values of
   $X$ have no constant other than $\sy c$, then over $U = \{\sy c\}$ the
-  functor $\Int_{B,O}(X^{\gr,U}) \cong \int \Sol_U \to \Int_{B,O}(X)$ that
+  functor $\Int_{B,R}(X^{\gr,U}) \cong \int \Sol_U \to \Int_{B,R}(X)$ that
   forgets the solution is an isomorphism of groupoids that keeps weights
   and degrees.
 \end{enumerate}
@@ -715,13 +717,13 @@ Let $q \in \field$.
   \hid(C, N \cup N') = \hid(C, N) + \hid(\ctr{C}{N}, N').
   \end{leftdisplay}
 \item For a programme $X$ finite in each degree, a set of symbols $B$ and a
-  set of expressions $O$,
+  requirement set $R$,
   \begin{leftdisplay}
-  \log \E^{(q)}_{B,O}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
+  \log \E^{(q)}_{B,R}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
     q^{\hid(\Gamma)} \, \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \,
     z^{n(\Gamma)} \, \res(\Gamma),
   \end{leftdisplay}
-  over the classes of $\Int_{B,O}(X)$.
+  over the classes of $\Int_{B,R}(X)$.
 \item Let $U$ be a finite set of $q$ constants. The flat configurations
   with constants in $U$ span a subalgebra that the operators of
   $\Confs_q$ map into itself; on it $\gr_U$ is an algebra homomorphism, and
@@ -863,12 +865,12 @@ each degree. Its \emph{cycle index} is the average over the groups
 Z(Y) := \sum_{[y]} \frac{z^{n(y)}}{\lvert\Aut y\rvert} \sum_{g \in \Aut y}
   [p(y); p(g)] \;\in\; \series{\Zring}.
 \end{leftdisplay}
-For a programme with a skeletal presentation $(L, O, w, G)$ and for
-$\Int_{B,O}(X)$, read over $\Rcat$ by the residual functor, it is
+For a programme with a skeletal presentation $(L, R, w, G)$ and for
+$\Int_{B,R}(X)$, read over $\Rcat$ by the residual functor, it is
 \begin{leftdisplay}
 Z(X) &= \sum_j \frac{z^{n_j}}{\lvert G_j \rvert} \sum_{g \in G_j}
   [L_j; g], &
-Z\bigl(\Int_{B,O}(X)\bigr) &= \sum_{[\Gamma]}
+Z\bigl(\Int_{B,R}(X)\bigr) &= \sum_{[\Gamma]}
   \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert} \sum_{h \in \Aut\Gamma}
   [\res\Gamma; h],
 \end{leftdisplay}
@@ -939,7 +941,7 @@ over the solvable matchings $M$ on $B$ of $L$ that contain every occurrence
 required on $B$ relative to $R$ and satisfy $h M = M$, where $\ctr{L}{M}$
 is read as the labelled list of the positions outside the pairs of $M$
 (Definition~\ref{def:matching}), and $h_M$ restricts $h$ to them. We write
-$\Et_{B,O} := \Et_{B,\Req(O)}$, and $\Et_B$ under completeness.
+$\Et_B$ under completeness.
 \end{definition}
 
 The twisted expectation is well defined, and on the identity classes it is
@@ -992,38 +994,38 @@ gives the exponential of $\sum_l \psi_l Z(X) / l$
 with the symmetries of the clauses carried along.
 
 \begin{corollary}[Cycle-index form of execution]\label{thm:cycle-index}
-For a programme $X$ finite in each degree, a set of symbols $B$ and a set
-of expressions $O$,
+For a programme $X$ finite in each degree, a set of symbols $B$ and a
+requirement set $R$,
 \begin{leftdisplay}
-Z\bigl(\Int_{B,O}(X)\bigr) = \Log \Et_{B,O}\bigl[\Exp Z(X)\bigr].
+Z\bigl(\Int_{B,R}(X)\bigr) = \Log \Et_{B,R}\bigl[\Exp Z(X)\bigr].
 \end{leftdisplay}
-In particular $Z(X_B) = \Log \Et_{B,\ob(X)}[\Exp Z(X)]$, and under
+In particular $Z(X_B) = \Log \Et_{B,\Req(X)}[\Exp Z(X)]$, and under
 completeness $Z(X_B) = \Log \Et_B[\Exp Z(X)]$.
 \end{corollary}
 % status: by hand, proof in the paper; computed on ground lists, check Z1 of
 % Appendix app:checks
 
 \begin{proof}
-Let $\sel := (B, \Req(O))$, so that $\Int_\sel(X) = \Int_{B,O}(X)$
+Let $\sel := (B, R)$, so that $\Int_\sel(X) = \Int_{B,R}(X)$
 (\compI, Lemma ``The stellar reading''); it is finite in each degree, with
 degrees at least $1$ (Lemma~\ref{lem:valuation}(3)). By
-Lemma~\ref{lem:twisted-valuation}(1) for $\Int_{B,O}(X)$,~\compI's Theorem
+Lemma~\ref{lem:twisted-valuation}(1) for $\Int_{B,R}(X)$,~\compI's Theorem
 ``Families'' with Lemma~\ref{lem:twisted-valuation}(3),
 Lemma~\ref{lem:twisted-valuation}(2), and
 Lemma~\ref{lem:twisted-valuation}(1) for $X$,
 \begin{leftdisplay}
-\Exp Z\bigl(\Int_{B,O}(X)\bigr) &= Z\bigl(\Fam(\Int_\sel(X))\bigr) =
+\Exp Z\bigl(\Int_{B,R}(X)\bigr) &= Z\bigl(\Fam(\Int_\sel(X))\bigr) =
   Z\bigl(\Econf_\sel(\Fam(X))\bigr)\\
-  &= \Et_{B,O}\bigl[Z(\Fam(X))\bigr] = \Et_{B,O}\bigl[\Exp Z(X)\bigr].
+  &= \Et_{B,R}\bigl[Z(\Fam(X))\bigr] = \Et_{B,R}\bigl[\Exp Z(X)\bigr].
 \end{leftdisplay}
-$Z(\Int_{B,O}(X))$ has positive degree, so applying $\Log$ gives the
-formula (Lemma~\ref{lem:zring}). With $O = \ob(X)$ this is $Z(X_B)$; under
-completeness every literal lies in $\Req(\ob(X))$.
+$Z(\Int_{B,R}(X))$ has positive degree, so applying $\Log$ gives the
+formula (Lemma~\ref{lem:zring}). With $R = \Req(X)$ this is $Z(X_B)$;
+under completeness $\Req(X)$ is the set of all literals.
 \end{proof}
 
-This is the operator form $S_B = \log \E_{B,O}[e^S]$ of
+This is the operator form $S_B = \log \E_{B,R}[e^S]$ of
 Definition~\ref{def:execution}, with the exponential, the expectation and
-the logarithm replaced by $\Exp$, $\Et_{B,O}$ and $\Log$, read on the cycle
+the logarithm replaced by $\Exp$, $\Et_{B,R}$ and $\Log$, read on the cycle
 index instead of the series, and its proof is that of
 Theorem~\ref{thm:correspondence} read on inertia groupoids. By
 Proposition~\ref{coefficients:keeps}, it computes the characters of the
@@ -1071,14 +1073,14 @@ b^{-1}$, and $h$ is a symmetry of $L[\nu]$ when it fixes $\nu$.
 \begin{proposition}[Cycle-index form of grounding]%
 \label{coefficients:ground-cycle-index}
 Let $X$ be a flat programme finite in each degree, $U$ a finite universe
-for $X$ with $q$ elements, $B$ a set of symbols and $O$ a set of
-expressions. Then
+for $X$ with $q$ elements, $B$ a set of symbols and $R$ a requirement
+set. Then
 \begin{leftdisplay}
-Z\bigl(\Int_{B,O}(X^{\gr,U})\bigr) = \sum_{[\Gamma]}
+Z\bigl(\Int_{B,R}(X^{\gr,U})\bigr) = \sum_{[\Gamma]}
   \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert} \sum_{h \in \Aut\Gamma}
   q^{c(h)} \, [\res\Gamma; h]^{\gr,U},
 \end{leftdisplay}
-over the classes of $\Int_{B,O}(X)$, where $c(h)$ is the number of cycles
+over the classes of $\Int_{B,R}(X)$, where $c(h)$ is the number of cycles
 of $\mu_h$ on the hidden parameters of $\Gamma$.
 \end{proposition}
 % status: by hand, proof in the paper; also computed (function-free
@@ -1168,7 +1170,7 @@ $\mathfrak{S}_m$ has $m! / \lvert C(\beta) \rvert$ elements, so there are
 $m! \operatorname{p}(m)$ commuting pairs, where $\operatorname{p}(m)$ is
 the number of partitions of $m$, and
 \begin{leftdisplay}
-\Et_{\sy b, \ob(X)}\bigl[\Exp Z(X)\bigr] &= \sum_{m \geq 0}
+\Et_{\sy b, \Req(X)}\bigl[\Exp Z(X)\bigr] &= \sum_{m \geq 0}
   \operatorname{p}(m) \, z^m [\emptyconf; 1] = \prod_{k \geq 1}
   \frac{[\emptyconf; 1]}{1 - z^k}\\
   &= \Exp \sum_{k \geq 1} z^k [\emptyconf; 1].
@@ -1234,7 +1236,7 @@ the hidden parameters of its classes, which can be carried along.
 Let $X$ be a programme and $A$ and $B$ sets of symbols.
 \begin{enumerate}
 \item The functor $\int\varepsilon \colon (X^\gr)_A \to (X_A)^\gr$ of
-  Theorem~\ref{thm:grounding}(4), with $O = \ob(X)$, induces a functor
+  Theorem~\ref{thm:grounding}(4), with $R = \Req(X)$, induces a functor
   \begin{leftdisplay}
   \Int_B\bigl((X^\gr)_A\bigr) \longrightarrow \Int_B\bigl((X_A)^\gr\bigr)
   \end{leftdisplay}
@@ -1252,8 +1254,8 @@ Let $X$ be a programme and $A$ and $B$ sets of symbols.
   $X_A^+$ be the programme $X_A$ with each list $\res(\delta)$ extended by
   one new position for each hidden parameter $y$ of $\delta$, holding the
   value $y$ and labelled by a variable $x_0$ fixed once for all, on which
-  an isomorphism $h$ acts by $\mu_h$, and with $x_0$ added to the
-  obligations. Then $(X_A^+)^\gr$ is isomorphic to $(X^\gr)_A$, by an
+  an isomorphism $h$ acts by $\mu_h$, and with the requirement
+  $\Req(X)$. Then $(X_A^+)^\gr$ is isomorphic to $(X^\gr)_A$, by an
   isomorphism that keeps weights and degrees and deletes the new positions
   from the lists, and so are their executions on $B$, whose residuals
   differ only by the new positions.
@@ -1266,7 +1268,7 @@ Let $X$ be a programme and $A$ and $B$ sets of symbols.
 The fibre over $\Delta$ is the product of the fibres of $\int\varepsilon$ at
 its instances, since an interaction over $(X^\gr)_A$ with the instances and
 links of $\Delta$ is accepted exactly when $\Delta$ is: the two programmes
-have the same lists and obligations. In~(3) the new positions are never
+have the same lists and requirement. In~(3) the new positions are never
 linked or required, as their label is a term, and the grounding of $X_A^+$
 records the values of the hidden parameters as values of positions, which
 isomorphisms permute by $\mu_h$ (Appendix~\ref{app:proofs-coefficients}).
