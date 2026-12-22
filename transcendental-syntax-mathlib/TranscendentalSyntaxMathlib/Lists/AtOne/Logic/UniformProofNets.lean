@@ -29,11 +29,11 @@ hold for all proof nets.
   5.6), as an equivalence. The series of a proof net is a point of `F` in the free interpretation
   and in `A_#^d` with the spare clause, for any marks and spare term, as both interpretations are by
   tight types. Conversely, under the hypotheses of `isProofNet_twoInterpretations` (distinct leaves,
-  `n ≠ m`, marks without variables, other than `c_0`, that tell the atoms of the leaves apart, and a
-  spare term without variables other than `c_0` and the marks), these points are series of proof
-  nets. Marks of the paper's form `d_m = (c_0, t_m)` and a spare term that meet these hypotheses
-  exist for every formula. The corollary's last sentence, that no single interpretation by tight
-  types does this for every formula, is not formalised.
+  `n ≠ m`, marks `d` without variables, with `d α ≠ c_0`, that tell the atoms of the leaves apart,
+  and a spare term `b` without variables, with `b ≠ c_0` and `b ≠ d α` for every atom `α`), these
+  points are series of proof nets. Marks of the paper's form `d_m = (c_0, t_m)` and a spare term
+  that meet these hypotheses exist for every formula. The corollary's last sentence, that no single
+  interpretation by tight types does this for every formula, is not formalised.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`); `Term.vars`
 (from `Interactions.Renaming`). Package declarations used: `Formula`, `Formula.leaves`,
@@ -135,11 +135,11 @@ theorem IsProofNet.mem_points_twoInterpretations {m n o : Sym} {atom : Sym → A
       · exact spareInterpretation_mem m o _ _)
   exact ⟨hu.2 _ (Set.mem_insert _ _), hu.2 _ (Set.mem_insert_of_mem _ rfl)⟩
 
-/-- **The corollary "Two interpretations"** (label `proofs:cor:rec-count`, being placed in Paper
-III (Logic) Section 5.6), its first sentence: with marks `d` that tell the atoms of the leaves
-apart, terms without variables different from `c_0 = n`, and a term `b` without variables other
-than `c_0` and the marks, a series is the series of a proof net of `F` exactly when it is a point
-of `F` at `F_rec` in the free interpretation and in `A_#^d` with the spare clause. -/
+/-- **The corollary "Two interpretations"** (label `proofs:cor:rec-count`, being placed in Paper III
+(Logic) Section 5.6), its first sentence: with marks `d` that tell the atoms of the leaves apart,
+terms without variables with `d α ≠ c_0 = n`, and a term `b` without variables with `b ≠ c_0` and
+`b ≠ d α` for every atom `α`, a series is the series of a proof net of `F` exactly when it is a
+point of `F` at `F_rec` in the free interpretation and in `A_#^d` with the spare clause. -/
 theorem mem_points_twoInterpretations_iff {m n o : Sym} {atom : Sym → Atom} (y : ℕ)
     {F : Formula Sym} {d : Atom → Term Sym} (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
     (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)

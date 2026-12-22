@@ -519,13 +519,13 @@ theorem isProofNet_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → 
     (countPoint_of_points hn s hF hd (hu.2 _ hcount))
   exact ⟨L, isProofNet_freePoint y hn s hF hL (hu.2 _ hfree), rfl⟩
 
-/-- **The corollary "Two interpretations"** (label `proofs:cor:rec-count`, being placed in Paper
-III (Logic) Section 5.6), the direction that the theorem "Tight types at F_rec" (LOG-154) gives:
-let `d` be marks that tell the atoms of the leaves apart, terms without variables different from
-`c_0 = n`, and `b` a term without variables other than `c_0` and the marks. A series `u` that is
-a point of `F` at `F_rec` in the two interpretations, the free one, by `A_y` at every atom, and
-`A_#^d` with the spare clause, is the series of a proof net. The second interpretation makes `u`
-a count point (`countPoint_spare`), which is all that steps (e) and (f) use, and serves step (g)
+/-- **The corollary "Two interpretations"** (label `proofs:cor:rec-count`, being placed in Paper III
+(Logic) Section 5.6), the direction that the theorem "Tight types at F_rec" (LOG-154) gives: let `d`
+be marks that tell the atoms of the leaves apart, terms without variables with `d α ≠ c_0 = n`, and
+`b` a term without variables with `b ≠ c_0` and `b ≠ d α` for every atom `α`. A series `u` that is a
+point of `F` at `F_rec` in the two interpretations, the free one, by `A_y` at every atom, and
+`A_#^d` with the spare clause, is the series of a proof net. The second interpretation makes `u` a
+count point (`countPoint_spare`), which is all that steps (e) and (f) use, and serves step (g)
 itself. The first serves steps (b) to (d) and the correctness criterion. For the converse,
 `IsProofNet.proofLinking` gives a proof without mix to which the lemma "Proof nets are
 uniform" (`linkingSeries_mem_uniformPoints`, label `lem:nets-uniform`) applies: that is
