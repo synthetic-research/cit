@@ -611,14 +611,15 @@ and stubs that structural maximality needs are unnecessary.
 
 \paragraph{Under structural maximality: stubs.}
 Can a plain list make a literal required without ever being linked
-itself? For a set $S$ of expressions and a fresh symbol $g$, the
+itself? For a set $S$ of expressions and a symbol $g$, the
 \emph{stubs} of $S$ form the plain programme
 \begin{leftdisplay}
 &\Stub(S) := \bigl([e, g^+, g^+, g^-]\bigr)_{e \in S},
 \end{leftdisplay}
 each clause renamed apart, and a plain module $P$ has $\Stub(P) :=
-\Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal. With
-$g$ executed, no accepted interaction contains a stub, by the count of
+\Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal, with
+a symbol $g$ fresh for $P$. With $g$ executed, and no literal on $g$
+elsewhere, no accepted interaction contains a stub, by the count of
 Lemma~\ref{lem:stuck}, and a literal whose symbol is not $g$ is
 complementary to a literal of the stub of $e$ exactly when it is
 complementary to $e$. Stubs are Girard's catch-alls restricted to the
@@ -628,9 +629,9 @@ $X$, $X^\circ$ is $X$ with the requirement that its labels present
 
 \begin{theorem}[Stubs encode ground requirements]\label{thm:stubs}
 Let $X$ be a programme and $S$ a set of expressions such that the labels of
-$X$ and the expressions of $S$ together present $\Req(X)$, $g$ a symbol
-fresh for $X$ and for $S$, $W$ a programme free of $g$, and $B$ a set of
-symbols containing $g$. Then
+$X$ and the expressions of $S$ together present $\Req(X)$, $g$ a symbol of
+which $X$ is free, $W$ a programme free of $g$, and $B$ a set of symbols
+containing $g$. Then
 \begin{leftdisplay}
 &\Int_B\bigl(X^\circ + \Stub(S) + W\bigr) = \Int_B(X + W),
 \end{leftdisplay}
@@ -645,7 +646,8 @@ With $g$ not executed, the stub of a literal with no partner would be a
 class of its own: stubs encode the requirement for a final execution. A set
 $S$ as in the theorem exists exactly when $\Req(X)$ is ground
 (Theorem~\ref{thm:ground-instances}(4)), as $\Req(X)$ contains what the
-labels require. With stubs, a module is represented by a plain programme
+labels require, and any symbol of which $X$ and $W$ are free can serve as
+$g$. With stubs, a module is represented by a plain programme
 when its values are its labels, and by its labelled residuals otherwise.
 
 \begin{theorem}[Labelled and ground stubs]\label{thm:B2}\label{thm:B1}

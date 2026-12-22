@@ -2859,13 +2859,17 @@ without common symbol, every object of $Z_0$ over a variant of $K_1$ or of
 $K_2$, $Q_X = Q_Y$, and the symbols of $K$ outside $H$. Let $k \ge 1$ and
 $y \in \Gamma_k$, for the list $K_1$, and let the symbols $\sy a_m$,
 $\sy c_m$ and $\sy m_C$ of $W^\circ(y) + \Lambda$ lie outside $H$ and be
-fresh for $X$ and for $Y$. Then the number of classes of
-$(X + W^\circ(y) + \Lambda)_{\Sym}$ over its target, in each degree, is the
-number of the classes, in that degree, of the connected pre-interactions
-over $\mathrm{res}_1 A + W^\circ(y)$ whose residuals are variants of the
-target of $W^\circ(y)$; when $K_1$ has one variable component, it is the
-reading of $W^\circ(y)$ for $\mathrm{res}_1 A$ in that degree if the link
-set $L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$
+fresh for $X$ and for $Y$. Let $T'$ be the target of
+$W^\circ(y) + \Lambda$, and $|T'|$ the number of its terms, that of the
+target of $W^\circ(y)$ plus $k$ times the number of variable components of
+$K_2$. Then, for each $d$, the number of classes of
+$(X + W^\circ(y) + \Lambda)_{\Sym}$ over $T'$ of degree $d + |T'|$ is the
+number of the classes of the connected pre-interactions over
+$\mathrm{res}_1 A + W^\circ(y)$ whose residuals are variants of the target
+of $W^\circ(y)$ and whose instances of $\mathrm{res}_1 A$ have degrees
+adding up to $d$; when $K_1$ has one variable component, it is the reading
+of $W^\circ(y)$ for $\mathrm{res}_1 A$ in the degree $d$ if the link set
+$L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$
 have the same counts, refined by degree, over these targets, for all $k$,
 $y$ and choices of the positions $T_m$, exactly when $\mathrm{res}_1 A$ and
 $\mathrm{res}_1 B$ are related by a support twist;
@@ -2874,7 +2878,12 @@ and likewise with the parts exchanged.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Let $W := W^\circ(y) + \Lambda$, with the target $T'$, and let $b$ be a
+Let $W := W^\circ(y) + \Lambda$, with the target $T'$. Each clause of $W$
+has one plain term, its marker, and the symbols $\sy c_m$ and $\sy m_C$ of
+the markers occur in no list of $X$; so the residual of a class over $T'$
+is made of the markers of its instances of clauses of $W$, one in each, and
+such a class has $|T'|$ of these instances, each of degree $1$: its degree
+is $|T'|$ plus the sum of the degrees of its instances of $X$. Let $b$ be a
 shape beside $W$, relative to $\Req(X) \cup \Req(W)$, over $T'$, whose slots
 carry variants of $K$, $K_1$ or $K_2$, the only lists with nonempty
 fibres. By Lemma~\ref{context:lem-leaves}, $b$ has $k$ slots over
@@ -2899,11 +2908,14 @@ positions on $K_2$ maps the shapes over $T'$, their isomorphisms and their
 automorphisms bijectively onto the connected pre-interactions over the
 target of $W^\circ(y)$ of $k$ slots carrying $K_1$ and the instances of
 the clauses of $W^\circ(y)$, with the holonomies read in $G_1 \times 1$. By
-Lemma~\ref{context:lem-shapes}, and as the character of
-$\mathrm{res}_1 A$ is $\chi_A(\langle \cdot, 1 \rangle; z)$, the number of
-classes over $T'$, in each degree, is the number of the classes of the
-connected pre-interactions over $\mathrm{res}_1 A + W^\circ(y)$ whose
-residuals are variants of the target of $W^\circ(y)$. By
+Lemma~\ref{context:lem-shapes}, refined by the degrees of the objects at the
+slots, and as
+the character of $\mathrm{res}_1 A$ is $\chi_A(\langle \cdot, 1 \rangle; z)$,
+the number of classes over $T'$ of degree $d + |T'|$ is the number of the
+classes of the connected pre-interactions over
+$\mathrm{res}_1 A + W^\circ(y)$ whose residuals are variants of the target
+of $W^\circ(y)$ and whose instances of $\mathrm{res}_1 A$ have degrees
+adding up to $d$. By
 Lemma~\ref{context:lem-cover-contexts}(1), the link sets of the
 pre-interactions over the target form the orbit of $L_0$ under
 $\Gamma_k \times \Pi_W$; when $K_1$ has one variable component, $\Gamma_k$

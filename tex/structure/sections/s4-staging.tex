@@ -14,18 +14,19 @@ already show that the answer depends on $W$.
 \label{staging:ex:context}
 Let $X := [\sy c^+]$, and let $Y$ be the programme with the one clause
 $[\sy d]$, labelled by itself, where $\sy d$ is a term, and the requirement
-$\{\sy c^+\}$, which $\{\sy d, \sy c^-\}$ presents. Execute on $\sy c$ in
-two orders.
+that $\{\sy d, \sy c^-\}$ presents, which contains $\sy c^+$. Execute on
+$\sy c$ in two orders.
 \begin{itemize}
 \item \emph{First execute $X$ on $\sy c$, then add $Y$.} Relative to
-  $\Req(X) = \{\sy c^-\}$ the literal $\sy c^+$ is not required, and the
+  $\Req(X)$, whose literals all have the sign $-$, the literal $\sy c^+$
+  is not required, and the
   one accepted interaction is the
   instance of $[\sy c^+]$ alone: $X_{\sy c} \simeq X$. The programme
   $X_{\sy c} + Y$ has two classes of objects, over $[\sy c^+]$ and over
   $[\sy d]$.
 \item \emph{First add $Y$, then execute on $\sy c$.} Relative to
-  $\Req(X + Y) = \{\sy c^-, \sy c^+\}$ the literal $\sy c^+$ is required,
-  since $Y$ requires it, and no label is a partner of it. So no
+  $\Req(X + Y)$ the literal $\sy c^+$ is required, since $Y$ requires it,
+  and no label is a partner of it. So no
   accepted interaction contains $[\sy c^+]$, and $(X + Y)_{\sy c}$ has one
   class, over $[\sy d]$.
 \end{itemize}
@@ -33,7 +34,7 @@ two orders.
 
 Nothing was lost in the first stage: $X_{\sy c}$ is equivalent to $X$ over
 $\Rc$. The two orders disagree because $Y$ uses the symbol $\sy c$ that the
-first stage executed: its requirement $\{\sy c^+\}$ makes $\sy c^+$ required
+first stage executed: its requirement makes $\sy c^+$ required
 after the first stage has decided without it. So the condition for staging
 bears on how the two stages are put together, on the context and on the
 requirements of each stage, and not on what $X_{\sy c}$ keeps.
@@ -316,16 +317,16 @@ labelled by itself, and execute it twice on $\sy c$: once relative to the
 empty requirement, and once relative to the requirement $\{\sy c^+\}$.
 Count the classes over $[\,]$ with one instance of $K$ in all.
 \begin{itemize}
-\item \emph{First relative to $\emptyset$, then relative to
-  $\{\sy c^+\}$.} The first
+\item \emph{First relative to $\emptyset$, then relative to the
+  requirement $\{\sy c^+\}$.} The first
   stage has the lone instance of $K$, with the residual $K$, and the
   \emph{loop}, the instance of $K$ with its two positions linked, with the
   residual $[\,]$. In the second stage $\sy c^+$ is required, so the
   residual $K$ must be linked into a loop, and the residual $[\,]$ is
   accepted alone. There are two classes over $[\,]$: the loop formed in the
   first stage, and the loop formed in the second.
-\item \emph{First relative to $\{\sy c^+\}$, then relative to
-  $\emptyset$.} The first
+\item \emph{First relative to the requirement $\{\sy c^+\}$, then
+  relative to $\emptyset$.} The first
   stage must link $\sy c^+$, so it has only the loop, and the second stage
   accepts its residual alone. There is one class over $[\,]$.
 \end{itemize}
@@ -1284,8 +1285,9 @@ Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
   $(X + Y)_{A \cup B}$ has no class.
 \item The module law below needs \textup{(P2)}: for $X := [\sy c^+]$, the
   programme $Y$ with the clause $[\sy d]$, labelled by itself, and the
-  requirement $\{\sy c^+\}$, which $\{\sy d, \sy c^-\}$ presents, where
-  $\sy d$ is a term, and $A := \{\sy c\}$, $X_A + Y$ has two classes and
+  requirement that $\{\sy d, \sy c^-\}$ presents, which contains
+  $\sy c^+$, where $\sy d$ is a term, and $A := \{\sy c\}$, $X_A + Y$ has
+  two classes and
   $(X + Y)_A$ has one.
 \item Condition \textup{(P2)} on $A \setminus B$ is not necessary for
   given $X$ and $Y$. But whenever it fails, staging fails for programmes
@@ -1313,10 +1315,9 @@ $\Req(X) = \selr_1$. So Theorem~\ref{thm:staging}(i) applies to $X + Y$.
 (P2) gives (P2) on $A \setminus B$, and so does $A \subseteq B$, which makes
 $A \setminus B$ empty and $A \cup B = B$.
 
-(3) $X_A$ executes $X$ relative to $\Req(X) = \{\sy c^-, \sy e^-\}$, which
-contains no label of $X$, and no link is possible, so $X_A \simeq X$. In
-$(X_A + Y)_B$, relative to
-$\Req(X) \cup \Req(Y) = \{\sy c^-, \sy e^-, \sy e^+, \sy c^+\}$, the
+(3) $X_A$ executes $X$ relative to $\Req(X)$, whose literals all have the
+sign $-$, so that it contains no label of $X$, and no link is possible, so
+$X_A \simeq X$. In $(X_A + Y)_B$, relative to $\Req(X) \cup \Req(Y)$, the
 interaction linking $\sy e^+$ to $\sy e^-$ is accepted on $\{\sy e\}$: its
 unlinked $\sy c^+$ is not on $B$. Its plain residual is $[\sy c^+, \sy a]$.
 On $A \cup B$, the literal $\sy c^+$ is required, since

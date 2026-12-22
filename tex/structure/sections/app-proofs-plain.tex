@@ -475,15 +475,16 @@ labels, and the labels of $X$ and $S$ present $\Req(X)$, so
 \begin{leftdisplay}
 \Req(Z) &= \Req(\labels(X)) \cup \Req(S) \cup \Req(\{g^+, g^-\}) \cup
   \Req(W)\\
-&= \Req(X + W) \cup \{g^+, g^-\}.
+&= \Req(X + W) \cup \Req(\{g^+, g^-\}).
 \end{leftdisplay}
 Let $\Gamma$ be an interaction over $Z$ accepted on $B$, with $n$
 instances of stubs. Each occurrence of $g$ has its label, $g^+$ or $g^-$,
 in $\Req(Z)$, and $g \in B$, so it is linked, and only to an occurrence of
-$g$ with the opposite sign, which lies in a stub: as $g$ is fresh for $X$
-and $W$ is free of $g$, no label or value of $X$ or of $W$ is a literal on
-$g$, and as $g$ occurs in no expression of $S$, the stubs have no other
-literal on $g$. The $2n$ occurrences of $g^+$ and the $n$ of
+$g$ with the opposite sign, which lies in a stub: as $X$ and $W$ are free
+of $g$, no label or value of $X$ or of $W$ is a literal on $g$, and as
+$\Req(S) \subseteq \Req(X)$ and $X$ is free of $g$, no expression of $S$ is
+a literal on $g$, so the stubs have no other literal on $g$. The $2n$
+occurrences of $g^+$ and the $n$ of
 $g^-$ are thus paired one to one, so $n = 0$. An interaction over
 $X^\circ + W$ is one over $X + W$, with the same links and equations, and
 an unlinked occurrence, whose symbol is not $g$, is required relative to
