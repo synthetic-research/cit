@@ -20,18 +20,20 @@ hold for all proof nets.
   proves it for the linkings of proofs. The lemma's clause for mix nets needs Fleury and Retoré's
   theorem, which is not formalised.
 * **Tight types at F_rec, for a formula** (`uniformPoints_tight_eq`): the theorem (LOG-154, being
-  placed in Paper III (Logic) Section 5.6) for a formula with distinct leaves: its uniform points at
-  `F_rec` in the tight interpretations are exactly the series of its proof nets. The theorem's
-  statement for every sequent is not formalised.
+  placed in Paper III (Logic) Section 5.6) for a formula with distinct leaves, with `c_0 = n` other
+  than the record mark `m`: its uniform points at `F_rec` in the tight interpretations are exactly
+  the series of its proof nets. The theorem's statement for every sequent is not formalised.
 * **Two interpretations** (`IsProofNet.mem_points_twoInterpretations`,
   `mem_points_twoInterpretations_iff`, `exists_marks_spare`): the first sentence of the corollary
   "Two interpretations" (label `proofs:cor:rec-count`, being placed in Paper III (Logic) Section
   5.6), as an equivalence. The series of a proof net is a point of `F` in the free interpretation
-  and in `A_#^d` with the spare clause, as both are by tight types; with
-  `isProofNet_twoInterpretations`, these points are exactly the series of the proof nets. Marks of
-  the paper's form `d_m = (c_0, t_m)` and a spare term exist for every formula. The corollary's last
-  sentence, that no single interpretation by tight types does this for every formula, is not
-  formalised.
+  and in `A_#^d` with the spare clause, for any marks and spare term, as both interpretations are by
+  tight types. Conversely, under the hypotheses of `isProofNet_twoInterpretations` (distinct leaves,
+  `n ≠ m`, marks without variables, other than `c_0`, that tell the atoms of the leaves apart, and a
+  spare term without variables other than `c_0` and the marks), these points are series of proof
+  nets. Marks of the paper's form `d_m = (c_0, t_m)` and a spare term that meet these hypotheses
+  exist for every formula. The corollary's last sentence, that no single interpretation by tight
+  types does this for every formula, is not formalised.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`); `Term.vars`
 (from `Interactions.Renaming`). Package declarations used: `Formula`, `Formula.leaves`,
