@@ -1,115 +1,76 @@
-# Transcendental Syntax
+# Compositional Interaction Theory
 
-A Lean 4 library for transcendental syntax.
+**How can logic arise from interaction?** Following [Girard’s transcendental syntax](https://girard.perso.math.cnrs.fr/trsy1.pdf#page=4), we ask when the programmes that pass a formula’s tests are exactly its proofs.
 
-A programme is a family of clauses. Clauses interact by linking complementary literals and unifying their arguments. Executing a programme collects the results of its complete interactions.
+A wire carries a value unchanged. In [Eng and Seiller’s stellar resolution](https://arxiv.org/abs/2207.08465), its ends share a variable. In a [Boolean relation](docs/compositional-interaction.md#relations-and-tensors), the wire is the table of all pairs $(x,x)$. Joining two wires means solving a term equation in one model and matching table entries in the other.
 
-The library studies when execution can be divided into stages and what information is lost in doing so.
+Both operations satisfy the same four laws of *contraction*. These laws explain why execution can proceed in stages. The four manuscripts and Lean 4 library in this repository explore what else survives a change of model, how to count interactions and what it costs to recognise proofs.
 
-Stellar resolution (Eng and Seiller, 2022) serves as a reference calculus. Its definitions and their relationship to the library are studied in `Sources/`, and the statements of the sources that fail in `Audit/`.
+[Introduction to the theory](docs/compositional-interaction.md) · [Open problems](docs/compositional-interaction.md#open-problems)
 
-The library is written in plain mathematical language. Its core definitions can be read without knowing transcendental syntax: terms and substitution, literals and clauses, interactions between clauses, which interactions are complete, execution, and composition. The vocabulary of Girard and of Eng and Seiller appears only in `Sources/`, which states the sources' definitions in their own words, and in `Audit/`, which checks their statements. The calculus is general: any symbols, any terms, and programmes indexed by any type. Its correspondence target is the objective fragment of Eng and Seiller's 2022 paper (ES2022: *Multiplicative linear logic from a resolution-based tile system*, arXiv:2207.08465v1), where a ray is uncoloured, or a colour applied to uncoloured terms. The library depends on nothing beyond Lean itself. The design, its vocabulary and the decisions it records are in [`docs/reconstruction.md`](docs/reconstruction.md); [its §1](docs/reconstruction.md#1-aim-and-scope) records that transcendental syntax is the programme and stellar resolution its reference calculus, not its boundary.
+## Principal results
 
-## The objects
+Each result links to its hypotheses, proof references and related work. The results on proof recognition and computational resources concern the stellar model.
 
-- A **term** is a variable, a symbol, or a pair of terms; lists are notation for nested pairs. A **literal** `+f(t)` or `−f(t)` is a signed symbol applied to a term, and a **clause** is a list of terms and literals. A **programme** is a family of clauses, indexed by any type.
-- An **interaction** over a programme is a list of instances of its clauses and a list of links between their literals. It is admissible on a set of symbols A when its links are disjoint, join complementary literals whose symbol is in A, and connect its instances. It is **solvable** when the equations of its links have a common unifier, and its **resolvent** is what its unlinked items become under the principal one.
-- An interaction is **complete** when it links every literal its **completion** requires: none, every literal on A (**closure**), or every literal on A that has a complementary literal in the programme (**structural maximality**, ES2022's saturation).
-- The **execution** on A is the collection of isomorphism classes of the solvable, admissible and complete interactions, each with its resolvent. **Staging** executes some symbols first and the rest on the resolvents, and **expansion** and **contraction** relate staged and direct interactions.
+| Result | What it says | Why it matters |
+| --- | --- | --- |
+| [Contraction](docs/compositional-interaction.md#contraction-and-typed-matchings) | On a fixed family of configurations, contraction and the action of typed matchings determine each other. | This gives a first comparison with [Kaufmann and Ward’s Feynman categories](https://arxiv.org/abs/1312.1269) at the level of positions. |
+| [Execution in stages](docs/compositional-interaction.md#execution-in-stages) | Two stages of execution and one stage with links marked by their stage of origin give equivalent groupoids. | This preserves symmetries. With a fixed requirement, staging is substitution of polynomial functors. |
+| [Repeated execution](docs/compositional-interaction.md#when-repetition-matters) | With a fixed requirement and realisation, repetition changes the operator exactly when some allowed pair has two optional ends. | The same criterion applies to unification and tensor contraction. |
+| [Weighted execution](docs/compositional-interaction.md#counting-connected-interactions) | The execution formula counts connected interactions, dividing each weight by the number of symmetries. | For clauses without variables, complete pairing recovers [Wick’s theorem](docs/compositional-interaction.md#wicks-theorem-and-modular-operads) for complex Gaussian moments. |
+| [Geometry of interaction](docs/compositional-interaction.md#paths-cycles-and-the-determinant) | Merging parallel edges preserves [Seiller’s logarithmic circuit measurement](https://arxiv.org/abs/1205.6558). | Among finite-valued nonnegative functions of circuit weight, this invariance forces the logarithm up to scale. |
+| [Contextual equivalence](docs/compositional-interaction.md#what-contexts-can-distinguish) | Two programmes with nonisomorphic symmetry groups can agree in every context on residuals, counts and weights. | Execution can preserve more information than these observations recover. |
+| [The closed wire](docs/compositional-interaction.md#one-wire-and-all-formulas) | Suppose the empty list of weight one passes. Interval types recognise exactly the proof nets of unit-free multiplicative linear logic if and only if tests can isolate the identity wire. | For each alternative to the wire, it suffices to find a test the wire passes and the alternative fails. |
+| [Proof tests](docs/compositional-interaction.md#how-many-tests) | When only the empty list of weight one passes, finitely many tests recognise proof nets for each unit-free multiplicative sequent with equally many atomic and dual leaves. | Some types on a single symbol still need infinitely many tests. |
+| [Exponentials](docs/compositional-interaction.md#copying-and-its-limits) | The model interprets copying soundly. If at least one scalar passes, the unprovable sequent $\vdash\,?\alpha$ has a uniform point. | Passing in every interpretation no longer guarantees a proof. |
+| [Variable bounds](docs/compositional-interaction.md#the-variable-bound) | Composition preserves a bound of two variables per balanced binary clause. Three permit unbounded growth. | For each $D\ge 1$, a programme of $4D+3$ clauses can produce a clause with $2^D$ variables. |
+| [Computational complexity](docs/compositional-interaction.md#the-cost-of-deciding) | For finite programmes of balanced rules on one symbol, deciding whether any accepted interaction exists is PSPACE-complete at two variables per rule and EXPSPACE-complete at three. | The same jump occurs when deciding whether the total weight is finite. |
+| [Equality on points](docs/compositional-interaction.md#equality-on-points) | It is undecidable whether two finite programmes agree on every input point, even between two fixed compatible types. | A single input point and two possible outputs suffice for undecidability. |
 
-The table in [`docs/reconstruction.md`, §3](docs/reconstruction.md#3-vocabulary) maps the sources' words to these: a ray is a term, a star a clause, a constellation a programme, a colour a signed symbol, a diagram an interaction, and an actualisation a resolvent.
+## Manuscripts and sources
 
-## Layout
+*A Theory of Compositional Interaction* is a series of four working manuscripts by Rin Arakaki.
 
-The repository holds two Lake packages, the papers and their documents:
+1. **[I. Structure](tex/structure/)** develops contraction systems, groupoid-valued execution and contextual equivalence.
+2. **[II. Algebra](tex/algebra/)** derives the weighted execution formula and relates it to Gaussian moments, modular operads and determinants.
+3. **[III. Logic](tex/logic/)** constructs types from tests and asks when their uniform points are exactly proofs.
+4. **[IV. Resources](tex/resources/)** distinguishes representational rank, decision complexity and the number of tests needed to define a type.
 
-```
-transcendental-syntax/           the core package: the library TranscendentalSyntax, with no dependencies
-transcendental-syntax-mathlib/   the second package: the library TranscendentalSyntaxMathlib, on Mathlib and the core
-tex/                             the four papers of the series, their ledgers and their checks
-docs/                            the theory map, the vocabulary, the results map and the readings of the sources
-```
+Two companion studies cover [composition under structural maximality](tex/maximality-supplement/) and [the scope of statements in the stellar resolution literature](tex/sources-note/). See also the [readings of the primary sources](docs/README.md#readings-of-the-sources).
 
-The core library is `transcendental-syntax/TranscendentalSyntax.lean` and the folders below, inside `transcendental-syntax/` ([`docs/reconstruction.md`, §7](docs/reconstruction.md#7-the-final-layout)):
+These drafts have not undergone independent peer review. There is no approved PDF release yet. [Build the papers from TeX](tex/README.md) · [Releases](https://github.com/synthetic-research/transcendental-syntax/releases)
 
-```
-TranscendentalSyntax/
-  Terms/                 terms, lists as nested pairs, size
-    Unification/         substitution, unification and the certified unifier
-      Fuel/              the unifier with fuel, and the fuel it needs
-  Interactions/          signs, literals, clauses, interactions, isomorphism, resolvents
-  Execution/             completion, execution, observations, rigidity
-    Labelled/            clauses with labelled items, and their execution
-  Staging/               expansion, contraction, staging, and their counts
-    Labelled/            staging labelled execution: adequacy, coherence, fibres, rigidity
-  Ground/                ground probes, fresh constants and ground witnesses
-  Width/
-    Chains/              paths of clause copies, their closure, height and pruning
-    BinaryClauses/       interactions, executions and residuals of binary clauses
-    Patterns/            finite shapes, supports, alphabets and patterns
-    Scanner/             the scanner programme and its theorems
-    SplitScanner/        the split scanner programme and its theorems
-  Cycles/                cyclic words and the loop
-    ReverseProbes/       reverse ground probes and the cyclic words they read
-    Counters/            counters on cyclic words
-  Sources/               ES2022 in its own words, its MLL vehicles, the term bridge, the correspondence
-    Tests/               ES2022's tests: orthogonality, ⊥fin, ⊥1, ⊥R, covers, the trefoil
-  Examples/
-    Tools/               tools that compute the executions of small programmes
-    Staging/             counterexamples about staging
-    Execution/           examples of labelled execution and instantiation
-    Tests/               examples about tests and presentations
-    Encodings/           the list encoding
-  Audit/                 the statements of ES2022 and of Eng's thesis that fail, with their witnesses
-```
+## Formalisation and reproducibility
 
-A module may import modules of its own folder and of the folders its folder reaches by the permitted edges, which `.github/scripts/check_import_boundary.py` lists and CI checks. So no theory imports `Examples/` or `Audit/`, and `Cycles/` does not depend on `Width/`. Each module's header states what it proves and under which hypotheses. `Terms/Unification/` holds the certified unifier: `TotalExecutableUnifier.solve` returns, with no fuel, either a principal unifier with its certificate or a proof that there is none. `Sources/` relates ES2022's terms, diagrams and execution to the library's, and states ES2022's proof-structures, vehicles and tests for multiplicative linear logic.
+The [core Lean library](transcendental-syntax/README.md) covers terms, unification, interactions and staging. The [Mathlib-dependent library](transcendental-syntax-mathlib/README.md) covers contraction systems, weighted execution, observation and types. Both guides include build instructions.
 
-## Where the results are
+Formalisation is partial. Check the hypotheses and conclusion of each Lean declaration against the manuscript. The [computational checks](tex/README.md#computational-checks) provide separate evidence.
 
-- **The paper's results.** The paper *Compositionality and Information Loss in Transcendental Syntax*, on the branch `paper/compositionality`, cites the library's declarations at `b95839e9` as items F1–F50 and C1–C6 of its Appendix D, numbered as in the results map below. Its version at `347cc8c3`, titled *Compositionality and Information Loss in Stellar Resolution*, cited 50 declarations of the old library, F1–F50, by their names at the archive tag below; the results map and the scope audit compare the library with that version. [`docs/reconstruction.md`, §4.1](docs/reconstruction.md#41-the-papers-results) groups them and names the directory where each group's statements are proved again. What is rebuilt is their statements, not the declarations: one general theorem may replace several of them. The statements of ES2022 and Eng's thesis that fail belong to `Audit/`. Where a comment in the Lean files cites the paper by number, such as "Definition 4.3", or by label, such as `def:conditions`, it means the version at `347cc8c3`: the rewrite renumbered the paper and removed some of those labels.
-- **The closure results.** [`docs/reconstruction.md`, §4.2](docs/reconstruction.md#42-the-closure-results) lists six results about closure: structural maximality as closure on the required literals, staging under closure, counting under closure, the failure of ⊥R under staging, witness symmetry under closure, and the agreement of closure and structural maximality on ES2022's MLL vehicles and tests. They belong to `Execution/`, `Staging/` and `Sources/Tests/`, and the design records the failure of ⊥R, now in `Audit/RootsStaging` (§6, decision 4).
-- **The results map.** Every item F1–F50 and every closure result is proved. [`docs/results-map.md`](docs/results-map.md) has a row for each: the paper's statement, the modules that prove it, and their main declarations. [`docs/reconstruction.md`, §4.5](docs/reconstruction.md#45-beyond-the-appendix-and-what-is-not-proved) lists what is proved beyond the paper's appendix and what is not proved.
+## Contributing and licensing
 
-## The archive
+Mathematical critiques, corrections, counterexamples and related literature are welcome. See [Contributing](CONTRIBUTING.md).
 
-The tag [`pre-reconstruction`](https://github.com/synthetic-research/transcendental-syntax/tree/pre-reconstruction), on commit `5991ff9d`, keeps the repository as it was before the reconstruction: 946 modules in three libraries (`TranscendentalSyntax`, `Calibration` and `Experiments`), its documents, its ledgers and its research scripts. The paper's version at `347cc8c3` cites that commit, and everything proved there stays checkable there:
+Original research software is licensed under Apache-2.0 and original papers and exposition under CC BY 4.0. Copyright © 2026 Synthetic LLC. Third-party material is excluded. See the [licence notice](LICENSE.md) for the exact scope and terms.
 
-```sh
-git checkout pre-reconstruction
-lake build
+[Maintainer documentation](docs/maintainers/README.md).
+
+## Citation
+
+**Mathematical results.** Cite the published article or versioned preprint when available. For a draft, give the author, title, year, exact revision and permalink. Identify the theorem, section or page in that version.
+
+<details>
+<summary>BibTeX example for a working draft</summary>
+
+```bibtex
+@unpublished{arakaki-compositional-interaction-i,
+  author = {Arakaki, Rin},
+  title = {A Theory of Compositional Interaction I: Structure},
+  note = {Working draft, commit <full SHA>},
+  year = {<year of snapshot>},
+  url = {<permalink to the exact manuscript>}
+}
 ```
 
-The readings of the sources in [`docs/`](docs/README.md) link to the archive for the code and notes they cite.
+</details>
 
-## Build and check
-
-Install [Lean 4](https://lean-lang.org/) with elan, which selects the toolchain pinned in `transcendental-syntax/lean-toolchain` (Lean v4.37.0). Then build the core library from its folder:
-
-```sh
-cd transcendental-syntax
-lake build --wfail
-```
-
-With `--wfail`, any warning fails the build, including those of Lean's default linters and of its extra linter set (`linter.extra` in `transcendental-syntax/lakefile.toml`). CI runs the same build on every push and pull request, and these checks, here run from `transcendental-syntax/`:
-
-```sh
-# Every module is in a listed folder, imports only along the permitted edges, and is reachable from the root.
-python3 ../.github/scripts/test_check_import_boundary.py
-python3 ../.github/scripts/check_import_boundary.py
-# After the build: every project import is used, and the boundaries hold for the imports as Lean read them.
-lake env lean --run ../.github/scripts/CheckImports.lean --imports lean-imports.tsv
-python3 ../.github/scripts/check_import_boundary.py --lean-imports lean-imports.tsv
-# After the build: every declaration depends only on propext, Classical.choice and Quot.sound.
-lake env lean --run ../.github/scripts/CheckAxioms.lean
-```
-
-The axiom audit finds the modules in the source tree, so it also audits a module that the root does not import, and it fails on `sorry`, `native_decide` or any other axiom. CI also tests the audit: it plants a `sorry`, a `native_decide`, an axiom, a use of it and a use of that use in a new module, and requires the audit to report each of them. The boundary check reads each header itself, so that it can run before the build; after the build, it compares its reading with the imports that Lean read and checks the graph with Lean's, so no spelling of an import passes unchecked. An import needed for a reason the import check cannot see, such as notation, can be kept by ending its line with `-- import-check: keep`.
-
-The directory [`transcendental-syntax-mathlib/`](transcendental-syntax-mathlib/README.md) is a second Lake package, `transcendental-syntax-mathlib`, with the library `TranscendentalSyntaxMathlib` (namespace `Contraction`), which formalises the paper *Execution in Transcendental Syntax as an Algebra of Contraction*. It depends on Mathlib and on this library; this library does not depend on it. CI builds and checks it in a job of its own, with the same scripts pointed at it. Its README shows its folders and how they may import from each other and from this library.
-
-## Language convention
-
-Use UK English in explanatory text and documentation. Existing Lean identifiers, file paths, and external API names keep their spelling for compatibility.
-
-Use Greek Unicode identifiers for mathematical metavariables in Lean proofs and research notation (e.g. `μ`, `ν`, `σ`, `ρ`, `θ`, `ψ`, `η`, `ζ`; hypotheses `hμ`, `hν`). Keep descriptive declaration and public API names unchanged. ASCII transliterations in external identifiers are left intact for compatibility.
+**Research software.** Cite *Transcendental Syntax*, Rin Arakaki, hosted by Synthetic Research, with the exact version and permalink. See [CITATION.cff](CITATION.cff). For a formal result, include its fully qualified Lean declaration name at that revision. Cite the manuscript separately for its mathematics and credit the original literature where applicable.

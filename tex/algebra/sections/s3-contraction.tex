@@ -275,7 +275,9 @@ without labels, each term is obtained from $C_1$ and $C_2$ by binary
 resolution without factoring, the case of Robinson's resolution principle
 with one literal from each clause \cite{Robinson1965}.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: the cross-factor pair sum, under (C2), (C3) and infinitely many positions,
+% Contraction.LinearContractionSystem.fusionBracket_classContraction_single;
+% the comparison with unlabelled stellar binary resolution is by hand.
 
 \begin{proof}
 A pair on $B$ of $C_1 C_2$ lies in $C_1$, in $C_2$, or across. For $P$ in
@@ -316,8 +318,13 @@ Let $\Confs$ satisfy \textup{(C3)}.
 So $\D_B$ is a differential operator of order at most two in
 Grothendieck's sense, with $\D_B(1) = \zs$.
 \end{proposition}
-% status: by hand, proof in the paper; computed, check C5 of the checks
-% appendix, for stellar configurations without labels
+% status: Lean: under (C2), (C3) and infinitely many positions,
+% Contraction.LinearContractionSystem.classContraction_mul_mul,
+% Contraction.LinearContractionSystem.orderAtMostTwo_classContraction,
+% Contraction.LinearContractionSystem.orderAtMostTwo_coefficientwise_classContraction,
+% Contraction.fusionBracket_comm and Contraction.LinearContractionSystem.classContraction_one;
+% for the list model, Contraction.orderAtMostTwo_contraction_of_listSystem.
+% Computed, check C5 of the checks appendix, for stellar configurations without labels.
 
 The pairs of a product lie inside one factor or join two, and (C3)
 contracts inside a factor, which gives~(1); expanding the bracket with~(1)
@@ -798,7 +805,10 @@ $\cp_B := \cp_{B,\Types}$. The coefficients of $z^2 [\sy r^+(\sy g(u, u))]$
 in $(S_{\sy a})_{\sy b}$, in $(S_{\sy b})_{\sy a}$ and in
 $S_{\{\sy a, \sy b\}}$ are $2$, $1$ and $\frac32$.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: under the specified contraction rules,
+% Contraction.ListObstruction.contract_C₃_orders and
+% Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers;
+% the concrete system satisfying those rules and the series values are by hand.
 
 The equation $\sy f(x, y) \eqd \sy f(u, v)$ has two minimal unifiers,
 $\{x \mapsto u, y \mapsto v\}$ and $\{x \mapsto v, y \mapsto u\}$, and
@@ -816,7 +826,7 @@ Is commutativity to blame, or lists? Lists: no contraction of ranked lists
 modulo commutativity is staged once it agrees with unification, up to
 weights, on three simple kinds of pair.
 
-\begin{remark}[No staged contraction on lists]\label{rem:contraction-lists}
+\begin{remark}[No staged contraction on lists under the two-unifier rule (H1--H3)]\label{rem:contraction-lists}
 Take a linear contraction system with the types, configurations,
 transports and products of commutative contraction, and suppose that the
 configuration of a ranked list contracts along a pair of it, with the
@@ -832,7 +842,9 @@ list $L$ of the other positions,
   $\theta_2 := \{x \mapsto v, y \mapsto u\}$, and $\alpha, \beta \in
   \field$ are constants.
 \end{description}
-Then \textup{(C4)} fails. Commutative contraction satisfies (H1)--(H3)
+Then \textup{(C4)} fails. This obstruction requires (H3) to contain only
+the two minimal-unifier outcomes; it does not rule out a rule with an
+additional intersection term. Commutative contraction satisfies (H1)--(H3)
 with $\alpha = \beta = 1$, and so does the mean over its unifiers, with
 $\alpha = \beta = \frac12$. For the proof, let
 \begin{leftdisplay}
@@ -868,7 +880,13 @@ and gives $\alpha \, T_2 + \beta \, T_1$. As $T_1 \ne T_2$, since the pair
 on $\sy b$ has one variable in $T_1$ and two in $T_2$, this forces
 $\alpha = \beta$, a contradiction.
 \end{remark}
-% status: by hand, proof in the remark
+% status: partly Lean: the H1--H3 conditional obstruction for a commutative binary symbol
+% and at least seven positions, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged;
+% also for configuration-dependent weights,
+% Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes.
+% The concrete commutative contraction and mean satisfying H1--H3 are not proved in Lean;
+% the conditional instances are Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers
+% and Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean.
 
 What do lists forget? Suppose that each identification of two occurrences
 of $\sy f$ records the order in which it matches their arguments. Then
