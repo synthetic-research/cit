@@ -4,11 +4,12 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
 /-!
 # Linkings and proof nets
 
-Paper III (Logic) at main 1bc4e5e9, Section 5.1: the linkings of the leaves of a formula, the
-correctness criterion of proof nets and mix nets (before Definition 5.1), and the linkings given
-by proofs, on the switchings and blocks of `Switchings.lean`. These are the combinatorial parts of
-the proof of Lemma 5.3 (LOG-048, proof nets are uniform): they mention no interpretation and no
-series. `ProofNets.lean` gives the series of a linking and proves the lemma.
+Paper III (Logic) at main 1bc4e5e9, Section 5, the paragraph "Formulas and proofs" (before
+Section 5.1): the linkings of the leaves of a formula, the correctness criterion of proof nets and
+mix nets, and the linkings given by proofs, on the switchings and blocks of `Switchings.lean`.
+These are the combinatorial parts of the proof of Lemma 5.3 (LOG-048, proof nets are uniform):
+they mention no interpretation and no series. `ProofNets.lean` gives the series of a linking and
+proves the lemma.
 
 * **Linkings** (`IsLinking`): a linking pairs each leaf `α`, of the sign `+`, with a leaf `α*`, of
   the sign `-`, of the same atom.
@@ -47,9 +48,9 @@ variable {Atom : Type v}
 
 /-! ## Linkings -/
 
-/-- **A linking** of the leaves `X` (Paper III at main 1bc4e5e9, Section 5.1, before Definition
-5.1): pairs `(i, j)` of a leaf `i` of the sign `+`, a leaf `α`, and a leaf `j` of the sign `-`, a
-leaf `α*`, of the same atom, with each leaf of `X` in exactly one pair. -/
+/-- **A linking** of the leaves `X` (Paper III at main 1bc4e5e9, Section 5, the paragraph
+"Formulas and proofs"): pairs `(i, j)` of a leaf `i` of the sign `+`, a leaf `α`, and a leaf `j`
+of the sign `-`, a leaf `α*`, of the same atom, with each leaf of `X` in exactly one pair. -/
 structure IsLinking (atom : Sym → Atom) (s : Sym → Sign) (X : Finset Sym)
     (L : Finset (Sym × Sym)) : Prop where
   fst_mem : ∀ p ∈ L, p.1 ∈ X
@@ -86,16 +87,16 @@ def LinksAcyclic (w : Switching F) (L : Finset (Sym × Sym)) : Prop :=
 
 end Switching
 
-/-- **A proof net** (Paper III at main 1bc4e5e9, Section 5.1, before Definition 5.1): a linking
-of the distinct leaf occurrences of `F` whose switching graphs are trees, read on the blocks of
-the switchings. -/
+/-- **A proof net** (Paper III at main 1bc4e5e9, Section 5, the paragraph "Formulas and
+proofs"): a linking of the distinct leaf occurrences of `F` whose switching graphs are trees, read
+on the blocks of the switchings. -/
 def IsProofNet (atom : Sym → Atom) (s : Sym → Sign) (F : Formula Sym)
     (L : Finset (Sym × Sym)) : Prop :=
   F.DistinctLeaves ∧ IsLinking atom s F.leaves L ∧
     ∀ w : Switching F, w.LinksConnect L ∧ w.LinksAcyclic L
 
-/-- **A mix net** (Paper III at main 1bc4e5e9, Section 5.1, before Definition 5.1): a linking of
-the distinct leaf occurrences of `F` whose switching graphs are forests. -/
+/-- **A mix net** (Paper III at main 1bc4e5e9, Section 5, the paragraph "Formulas and proofs"):
+a linking of the distinct leaf occurrences of `F` whose switching graphs are forests. -/
 def IsMixNet (atom : Sym → Atom) (s : Sym → Sign) (F : Formula Sym)
     (L : Finset (Sym × Sym)) : Prop :=
   F.DistinctLeaves ∧ IsLinking atom s F.leaves L ∧ ∀ w : Switching F, w.LinksAcyclic L
@@ -180,10 +181,11 @@ end Sequent
 
 /-! ## Proofs and their linkings -/
 
-/-- **The linking of a proof** (Paper III at main 1bc4e5e9, Section 5.1): `ProofLinking atom s mix Γ
-L` says that `L` is the linking given by the axioms of a proof of the sequent `Γ`, built by the
-rules axiom, par, tensor, exchange and, if `mix` holds, mix. An axiom `⊢ α*, α` pairs a leaf `i`
-of the sign `+` with a leaf `j` of the sign `-` of the same atom. -/
+/-- **The linking of a proof** (Paper III at main 1bc4e5e9, Section 5, the paragraph "Formulas
+and proofs"): `ProofLinking atom s mix Γ L` says that `L` is the linking given by the axioms of a
+proof of the sequent `Γ`, built by the rules axiom, par, tensor, exchange and, if `mix` holds,
+mix. An axiom `⊢ α*, α` pairs a leaf `i` of the sign `+` with a leaf `j` of the sign `-` of the
+same atom. -/
 inductive ProofLinking (atom : Sym → Atom) (s : Sym → Sign) (mix : Bool) :
     List (Formula Sym) → Finset (Sym × Sym) → Prop
   | axiomRule {i j : Sym} : s i = .pos → s j = .neg → atom i = atom j →

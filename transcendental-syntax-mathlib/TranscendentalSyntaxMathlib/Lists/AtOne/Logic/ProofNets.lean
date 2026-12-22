@@ -5,11 +5,12 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
 /-!
 # Proof nets are uniform
 
-Paper III (Logic) at main 1bc4e5e9, Section 5.1: the series of linkings, and Lemma 5.3 (LOG-048,
-proof nets are uniform) for tight types, read on the series at 1 in one set of symbols, at any
-focus. The linkings themselves, the correctness criterion (before Definition 5.1) and the
-linkings given by proofs are combinatorial: they are in `Linkings.lean`, beside the switchings
-(`IsLinking`, `IsProofNet`, `IsMixNet`, `ProofLinking`, `ProofLinking.isLinking`).
+Paper III (Logic) at main 1bc4e5e9, Section 5, before Section 5.1: the series of linkings, from
+the paragraph "Formulas and proofs", and Lemma 5.3 (LOG-048, proof nets are uniform) for tight
+types, read on the series at 1 in one set of symbols, at any focus. The linkings themselves, the
+correctness criterion and the linkings given by proofs, from the same paragraph, are
+combinatorial: they are in `Linkings.lean`, beside the switchings (`IsLinking`, `IsProofNet`,
+`IsMixNet`, `ProofLinking`, `ProofLinking.isLinking`).
 
 * **The series of a linking** (`pairWire`, `linkingSeries`): the sum of the wires
   `[i^+(y), j^-(y)]` of its pairs.
