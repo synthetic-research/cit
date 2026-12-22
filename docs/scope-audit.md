@@ -705,6 +705,8 @@ Notation for this part:
 
 In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCounts`. They are finer than the paper's: labels are not renamed separately, and the obligations must be equal. In F45–F50 they occur only in conclusions.
 
+*Note, 2026-12-22.* In Paper I as restated on structure/requirements (PR #775), a programme carries a requirement in place of obligations, and of the two requirements the corresponding relations of I Def 4.30(2) (STR-073) ask only that they agree off H and at the labels. `SameClauses` and `SameCounts` still ask for equal obligations, so they are finer than Paper I's relations too, in both respects.
+
 ≡E and ≡N are `EnrichedObject.ContextEquivE` and `ContextEquivN`, and they match the paper's Definition 5.8, items 1 and 2, except for the size of their contexts. Their contexts are enriched objects of any index type in the universe, where the paper's are countable families with countable supports (Definition 5.1). So their relations may be finer than the paper's. The rewrite can adopt the library's definition, since every other result is stated for programmes of any index type.
 
 #### F45. The embedding of plain programmes

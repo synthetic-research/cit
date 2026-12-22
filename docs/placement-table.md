@@ -115,7 +115,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
 | Execution/Agreement | stays | [L] | core |  |
-| Execution/Completion | stays | [L] | core | theory map: completions as obligation sets (I14) |
+| Execution/Completion | stays | [L] | core | theory map: completions as requirements (I14) |
 | Execution/Covers | stays | [L] | core |  |
 | Execution/Degree | stays | [L] | core |  |
 | Execution/Execution | stays | [L] | core |  |

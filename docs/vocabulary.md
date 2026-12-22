@@ -6,6 +6,7 @@
 - **The seven choices of Section 6** are no longer asked. The essential vocabulary answers them by its four questions.
 - **Sections 1, 4, 5 and 7** record the earlier proposal's method and recommendations. They are kept as a record, not as recommendations.
 - **Starting point.** The inventory starts from the notions of the theory map (`docs/theory-map.md`). The owner accepted the map's Sections 2, 3 and 6 as the provisional baseline on 2026-12-16.
+- **2026-12-22.** Papers I to III were restated so that a programme carries a requirement, and "obligations" are only sets of expressions that present one (`docs/essential-vocabulary.md`, Section 7, item 3). The rows on requirements and obligations, presentations, Int_{A,R}, structural maximality, support and "presents", question 7, the obligation row of Section 8 and the finding on "free of A" follow the restatement.
 
 ## 1. How the vocabulary is designed
 
@@ -78,10 +79,10 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | labelled expressions, I Def 3.1 (STR-018) | **labelled expression**, with its **expression** and its **label** | "value" for the expression; I's gloss "original pattern" for the label | Lean `LabelledExpression {expr, label}`. |
 | programmes without labels: I Def 2.9, II's weighted plain programmes, III's programmes | **plain programme**; weights and degrees default to 1 | III's "programme"; Lean `Family` and #679's `Programme` | One Lean `PlainProgramme`, with its series `.series`. |
 | programmes, I Def 3.4 (STR-021) | **programme**; Aut x are its **symmetries** | core `EnrichedObject` ("enriched" means something else for categories) | F4 settles that the programme is the groupoid. |
-| obligations | **obligation** (question 7) | I's "support", the obligations that are not labels, is described as "the obligations that are not labels" | |
+| requirements and obligations, I Defs 3.2 and 3.4 (STR-019, STR-021) | a programme **carries** a **requirement**, a set of literals closed under renaming that contains what its labels require; a set of expressions **presents** the requirement of the literals complementary to one of its literals, and is then a set of **obligations** for it | the obligations of a programme, which Paper I replaced by its requirement (the owner's decision of 2026-12-16); I's "support", the obligations that are not labels, went with them | "Obligation" keeps only the second sense (question 7). Paper II says "requirement set" (II Def 2.10, ALG-011). |
 | weights and degrees | **weight**, **degree**, **series in z**, **the weight of a class** w/\|Aut\| | "graded series"; the verb "grade" becomes "count by degree"; "groupoid weight"; Lean `groupoidWeight`, `classWeight` | |
 | the series of a programme | **the series of X**, μ(X); μ is **weighted cardinality**; **series at 1**, **σ at 1** | "the value σ(1)" | Baez and Dolan's groupoid cardinality is named once. |
-| presentations | **skeletal programme**; **a skeleton of X**; X **presents** σ when its series is σ | "skeletal presentation" | IV's two appendix devices called "skeleton" are renamed. |
+| presentations | **skeletal programme**; **a skeleton of X**; X **presents** σ when its series is σ | "skeletal presentation" | IV's two appendix devices called "skeleton" are renamed. Since 2026-12-22 "presentation" means only a presentation of a programme, and Paper I keeps "skeletal presentation" (I Def 3.5, STR-022). |
 | clauses | **clause**: an entry of a programme. The clauses of a series are those of its plain programme. Otherwise say **monomial** and **coefficient** | I Def 6.19's "patterns" (STR-119), which are the possible clauses (Section 9) | Lean `Clause`, which is a list, becomes `List (Expression Symbol)`. |
 | where literals lie | **lies on R**; **off A** (has no literal on A) | II's "B-free"; I's "one-sided literal family", described as "has no bare term and lies on an interface" | Section 3, "free". |
 | the unification systems | **the labelled**, **plain** and **ground unification systems**; **forgetting labels**; **labelling by itself** | "stellar resolution" for the labelled system (Section 9) | Eng and Seiller's stellar resolution is named once, for the plain system. Never "system of equations". |
@@ -137,11 +138,11 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | what remains after the links are solved | **residual**, **plain residual** | Lean core `resolvent` becomes `plainResidual` | One sense (Section 3). |
 | residual programme | a qualifier phrase | | In 17 statements. |
 | isomorphism, automorphism, class | kept; a **class** is an equivalence class, of isomorphism unless the relation is named | III's "classes of foci" become **kinds of pole** | |
-| Int_{A,O}(X) | described: the execution relative to O | "interaction groupoid" | |
+| Int_{A,R}(X), I Def 3.12 (STR-029) | described: the execution relative to the requirement R | "interaction groupoid" | Until 2026-12-22, Int_{A,O}(X), relative to a set O of obligations. |
 | free action | described in the statement: "an automorphism that fixes one copy is the identity" | | I Lemma B.5 (STR-215) and III Lemma 2.3 (LOG-003) differ (Section 9): state them as one lemma. |
 | requirement | **requirement**, **required** | Lean "linkable" (48 names) becomes `Required` | |
 | every position on A is linked | **complete on A** | Lean `Completion.closed`; "under closure" in about 410 Lean comment lines; `closedEmbed` | Lean `Requirement.complete`, `completeEmbed`. |
-| structural maximality | **partner-complete** | "structurally maximal"; Lean `.maximal` | Every literal on A with a partner among the obligations is linked. |
+| structural maximality | **partner-complete** | "structurally maximal"; Lean `.maximal` | Every occurrence on A whose label lies in Req(X) is linked (I Defs 3.7 and 3.9, STR-024, STR-026). |
 | the choice between the two, I Def 3.9 (STR-026) | **the requirement** | "completion"; III's "requirement rule 𝒪" becomes "requirement 𝒪" | Lean `Completion` becomes `Requirement`. |
 | no requirement | described: the empty requirement | Lean `.all` becomes `.none` | Not a model of the laws (F5). |
 | an interaction that execution keeps | **accepted** | | Poles say **passes** (Section 3). |
@@ -285,7 +286,7 @@ Each word keeps one sense. The table says which, and what the other senses becom
 | rule | an inference rule of logic: the mix rule, the contraction rule | the rules of execution: **laws of execution**; IV's rules: **flows on a**; the regime rule: **the class's monoid**; F8a's "rule monoids": **flow monoids** |
 | frame | Paper I's frame (question 5) | IV's frames: **layer**; F5's frame: **system without symbols**; Lean `WeightedHiding.Frame`: described |
 | module | the **module law** | Paper I's modules: "programmes with private symbols"; Lean files stay "modules" in Lean's own sense |
-| support | the standard sense: where something is nonzero, as in \|m\| | the law: **the literal law**; Paper I's support of a programme: "the obligations that are not labels" |
+| support | the standard sense: where something is nonzero, as in \|m\| | the law: **the literal law** |
 | gluing | Hyland and Schalk's **double glueing**, named once | Γ[δ] and expansion: **insertion**; sums: **sum** |
 | cap | a clause that closes off one position (Papers I, III and IV) | III's cap_R and cup_R: **the counit and unit of the duality** |
 | renaming | renaming variables | symbols: **symbol map** |
@@ -311,7 +312,7 @@ Each word keeps one sense. The table says which, and what the other senses becom
 | plain | without labels: plain programme, plain residual, plain system, plain context | plain term: **bare term** (question 4) |
 | value | retired as a word of the theory | the expression of a labelled expression: **expression**; σ(1): **σ at 1**; averaged value: **averaged contraction** |
 | pattern | Paper I's derivation systems | I Def 6.19's patterns: **clauses** |
-| presents | a programme presents the series it has | a skeleton: **skeleton**; types: **finitely presented** stays |
+| presents | a programme presents the series it has; and, in the owner's vocabulary for the restatement of 2026-12-22, a set of expressions presents the requirement of the literals complementary to one of its literals (I Def 3.2, STR-019; II Def 2.10, ALG-011) | a skeleton: **skeleton**; types: **finitely presented** stays |
 | grade | retired | **degree**; graded series: **series in z** |
 | edge | an edge of a graph | II Def 7.3: **ground flow** |
 | flow | Paper IV's flows | II's contraction flow: **execution with parameters τ** |
@@ -394,6 +395,7 @@ Each choice comes with a recommendation; the counts are from the census, as uses
    - The dossier noted that the word can read backwards, since the obligations are the expressions that require, and the partners are what is required.
    - **Cost if renamed:** I 600 (124) and II 203 (51).
    - **Alternatives:** "demand"; "trigger"; or carrying the required literals R = Req(O) instead, as Paper II does, which changes Paper I's starting data.
+   - **Outcome.** The owner chose the last alternative later on 2026-12-16 (`docs/essential-vocabulary.md`, Section 7, item 3), and on 2026-12-22 Papers I to III were restated with it: a programme carries a requirement (I Def 3.4, STR-021). Paper I keeps "obligations" only for a set of expressions that presents a requirement (I Def 3.2, STR-019), and "presentation" only for a presentation of a programme (I Def 3.5, STR-022).
 
 ## 7. Names that wait for open questions
 
@@ -444,7 +446,7 @@ Uses in the four papers, with uses inside statements in parentheses, and Lean de
 | pattern → clause (I Def 6.19 only) | 79 (20) | 0 | 0 | 4 | 32, 142 |
 | closure (Lean's completeness) → complete | 3 | 0 | 46 (7) | 23 | 56, 333 |
 | residual (K/M only) → contraction | | II Def 2.3 and four places | | | `Matching.residual` |
-| staging, stage, obligation | no change if questions 3 and 7 keep them | | | | |
+| staging, stage, obligation | no change if questions 3 and 7 keep them; since 2026-12-22 "obligation" stays only for a set of expressions that presents a requirement | | | | |
 
 ## 9. Findings made on the way
 
@@ -456,7 +458,7 @@ Checked by hand unless marked as reported.
 - **The fusion bracket.** II Def 3.5 (ALG-017) defines {F, G}_B := D_B(FG) − D_B(F)G − F·D_B(G). So ½{F, G}_B is exactly the carré du champ of D_B. Paper II also calls the bracket "a derivation in each argument", the Leibniz sense that Section 3 rewords.
 - **The unmasked part is least for the finiteness order, not in a closure.** At the pole F_fin the empty point passes every test, so it lies in every closure.
 - **"Regime" has two unrelated senses:** II's covering and full regimes (85 uses), and IV's class of the scalar (32 uses).
-- **"Free of A" is exactly "no required literal on A".** A literal on A is required when it has a partner among the obligations, and every literal has partners. So Req_A(O) = ∅ exactly when no obligation is a literal on A, which is Paper I's definition.
+- **"Free of A" is exactly "no required literal on A".** Since 2026-12-22 this is Paper I's definition: X is free of A when Req_A(X), the set of the literals of its requirement on A, is empty (I Def 3.6, STR-023). For a set O of obligations it reads as before: a literal on A is required when it has a partner in O, and every literal has partners, so Req_A(O) = ∅ exactly when no literal of O is on A, which was Paper I's earlier definition. By the representation invariant, a programme free of A has no label on A (I, after Def 3.6).
 - **Lean drift:**
   - the header of `Terms/StagedUnification.lean` cites "Fact 2.16"; the result is I Fact 2.4;
   - core `Staging.Contraction` is Paper I's collapse, reported by two regions independently;
