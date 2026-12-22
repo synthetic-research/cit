@@ -918,9 +918,10 @@ be linked and nothing is required.
 Let $\sel = (\selm, \selq)$ be a selection of a contraction system that
 satisfies \textup{(C2)} and $C/\emptyset = C$, and let $Y$ be a groupoid
 over $\Rk$ that is \emph{inert} for $\sel$: no type of a configuration
-$C_y$ is in $\selq$, and no two types of configurations $C_y$ and
-$C_{y'}$, for objects $y$ and $y'$ that may be equal, are complementary
-with $\selm \ge 1$. Then
+$C_y$ is in $\selq$, and no type $\ell$ of a configuration $C_y$ is
+complementary to a type $\ell'$ of a configuration $C_{y'}$ with
+$\selm\{\ell, \ell'\} \ge 1$, for objects $y$ and $y'$ that may be equal
+and types $\ell$ and $\ell'$ that may be equal. Then
 \begin{leftdisplay}
 \iota_Y \colon Y \to \Int_\sel(Y), \qquad
 y \mapsto \bigl((y)_{v \in \{1\}}, \emptyset, \emptyset\bigr), \quad
@@ -1100,8 +1101,9 @@ $A \cap B$ whose types the first stage does not require can be formed in
 either stage, so it gets two marks; this is the example of
 Section~\ref{staging:sec:selections}. For sets of types $L$ and $\selr$ and
 a set of symbols $H$, we say that $L$ is \emph{covering} on $H$ relative to
-$\selr$ when every two complementary types in $L$ whose symbol lies in $H$
-include one in $\selr$; this is the covering regime of \compII's
+$\selr$ when every two complementary types in $L$ whose symbol lies in $H$,
+the two possibly one type complementary to itself, include one in $\selr$;
+this is the covering regime of \compII's
 Definition ``Contraction graph and regimes''.
 
 \begin{theorem}[The staging theorem]\label{thm:staging}
@@ -1716,6 +1718,22 @@ required, and it is a class by itself. Contexts are programmes, not only
 plain ones, so that the equivalences are congruences for sums: if $W$ and
 $W'$ are free of $H$, so is $W + W'$.
 
+\paragraph{The requirement of a context.}\label{staging:context-requirement}
+Beyond what its labels require, a context acts through its requirement only
+as a filter. For a programme $W$, let $W^\circ$ be $W$ with the requirement
+$\Req(\labels(W))$, which its labels present. The interactions over
+$X + W$ and over $X + W^\circ$ are the same, and an occurrence required
+beside $W$ and not beside $W^\circ$ has its label in $\Req(W)$. So an
+interaction is accepted on $\Sym$ beside $W$ exactly when it is accepted
+on $\Sym$ beside $W^\circ$ and no label of its residual lies in
+$\Req(W)$, since its unlinked occurrences are those of its residual. The
+classes of $(X + W)_{\Sym}$ are thus those of $(X + W^\circ)_{\Sym}$ whose
+residual has no label in $\Req(W)$, with the same residuals, groups,
+weights and degrees. As $W^\circ$ is free of $H$ when $W$ is, the relations
+of Definition~\ref{def:ctx-equiv}(1) do not change when the contexts are
+restricted to those whose requirement is presented by their labels, or to
+those whose requirement has a presentation.
+
 \begin{theorem}[The algebra of execution]\label{thm:algebra}
 Let $X$, $Y$ and $W$ be programmes, $A$, $B$ and $H$ sets of symbols, and
 let $\simeq^H_\bullet$ be any of $\cxs{H}$, $\cxc{H}$ and $\simeq^H_\mu$.
@@ -2089,7 +2107,8 @@ programme, $(X_A)_A \simeq X_A$ (Corollary~\ref{cor:laws}). With one
 requirement it depends again on covering. Say that $A$ is \emph{inert} in
 a groupoid $Y$ over $\Rk$ when $Y$ is inert for the selection
 $(A, \selr)$ (Lemma~\ref{staging:lem:lone}): no type of $Y$ on $A$ is in
-$\selr$, and no two types of $Y$ on $A$ are complementary.
+$\selr$, and no type of $Y$ on $A$ is complementary to a type of $Y$ on
+$A$, itself included.
 
 \begin{theorem}[Idempotence]\label{thm:idempotence}
 Let $L$ be a set of types and $A$ a set of symbols.
@@ -2113,7 +2132,7 @@ Let $L$ be a set of types and $A$ a set of symbols.
   $\Int_{(A, \selr)}(\Int_{(A, \selr)}(X))$ and $\Int_{(A, \selr)}(X)$; and
   none at all if neither of the two types at which covering fails is
   complementary to itself. In stellar resolution, for
-  $K = [\sy c^+, \sy c^-]$, $O = \emptyset$ and $A = \{\sy c\}$, the
+  $K = [\sy c^+, \sy c^-]$, $\selr = \emptyset$ and $A = \{\sy c\}$, the
   classes over $[\,]$ give the series $-\log(1 - z)$ for one execution and
   $-\log(1 - 2z)$ for two.
 \item Let the system satisfy \textup{(R$_L$)}, and let
@@ -2238,9 +2257,9 @@ calculus: \emph{one requirement} for the stages and the direct execution;
 no variable (Definition~\ref{def:interaction}); \emph{principal residuals},
 as every solvable set of equations has a principal unifier
 (Lemma~\ref{lem:principal-unique}); \emph{connectedness} of the accepted
-interactions; \emph{requirement by symbol}, as an execution on $H$ must link
-exactly the occurrences whose labels lie in $\Req_H(O)$, which have their
-symbols in $H$;
+interactions; \emph{requirement by symbol}, as an execution on $H$ relative
+to a requirement $\selr$ must link exactly the occurrences whose labels are
+literals of $\selr$ with their symbols in $H$;
 \emph{labels kept} by residuals (Definition~\ref{def:solvable});
 \emph{covering} on the symbols executed twice; and \emph{symmetries kept},
 as the second stage executes the first with all its isomorphisms. Three of
