@@ -25,8 +25,9 @@ The proof of sequentialization uses both steps. In `Sequentialization.lean`,
 `ParsingStage.exists_next` proves that one applies whenever the skeleton is not a leaf.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
-`Formula.DistinctLeaves`, `Switching`, `Switching.blocks`, `Switching.wellFormed`,
-`Switching.WellFormed.disjoint`, `Switching.WellFormed.nonempty` (from `Switchings`);
+`Formula.DistinctLeaves`, `Switching`, `Switching.blocks`, `Switching.biUnion_blocks`,
+`Switching.wellFormed`, `Switching.WellFormed.disjoint`, `Switching.WellFormed.nonempty`
+(from `Switchings`);
 `ProofLinking`, `ProofLinking.tensor`, `ProofLinking.par`, `ProofLinking.exchange`
 (from `Linkings`); `Formula.TensorStep`, `Formula.TensorStep.ne`, `Formula.TensorStep.leaves`,
 `Formula.TensorStep.distinctLeaves`, `Formula.TensorStep.subst`,
@@ -39,8 +40,7 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `Multigraph.mapVerts_verts`, `Multigraph.mapVerts_edges`, `Multigraph.mapVerts_ends`,
 `Multigraph.IsTree.congr`, `Multigraph.IsTree.mapVerts`, `Multigraph.IsTree.erasePendant`,
 `Multigraph.IsTree.merge` (from `Multigraphs`); `partOf`, `partOf_eq`, `incidence_verts`,
-`incidence_edges`, `incidence_ends`, `Switching.biUnion_blocks`, `ParsingStage`
-(from `ParsingStages`).
+`incidence_edges`, `incidence_ends`, `ParsingStage` (from `ParsingStages`).
 -/
 
 namespace Contraction.AtOne

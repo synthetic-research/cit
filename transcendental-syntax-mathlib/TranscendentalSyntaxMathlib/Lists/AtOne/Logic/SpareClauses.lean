@@ -624,8 +624,8 @@ theorem spareAux_empty (s : Sym → Sign) (κ : Sym → LeafKind Sym) (b : Term 
 
 /-- **The leaves of `A_#^d` with the spare clause**: the leaf parts of `A_#^d` (`countKind`),
 with the spare clause as the auxiliary clause at the leaves of `S`, which have the sign `-`,
-satisfy (L1) and (L2), when the marks and `b` are terms without variables, different from `n`,
-and `b` is no mark. -/
+satisfy (L1) and (L2), when the marks and `b` are terms without variables with `d α ≠ n`,
+`b ≠ n` and `b ≠ d α` for every atom `α`. -/
 theorem leafPart_spare {m n : Sym} (hn : n ≠ m) (s : Sym → Sign) {d : Atom → Term Sym}
     (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n) {b : Term Sym}
     (hb : b.vars = [] ∧ b ≠ .symbol n ∧ ∀ α, b ≠ d α) (atom : Sym → Atom) (k : Sym → ℕ)

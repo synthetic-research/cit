@@ -51,8 +51,8 @@ Package declarations used: `LeafLink`, `exists_leafLink`, `LeafLink.eq_point`,
 `indexConfiguration_of_some`, `exists_index_of_labelCount_pos`, `eq_of_labelCount_le_one`,
 `Configuration.literalCount_eq_countAt_out`, `Configuration.head_mem_heads`,
 `exists_getElem?_of_countAt_pos`, `countAt_pos_of_getElem?`, `literalAt_eq_true`,
-`LeafKind.IsSingle`, `pointAndAux_of_isSingle`, `mainClause_hypotheses`, `Switching.leftmost`
-(from `LeafLinks`); `recordsCount_blockTests`, `exists_accepted_mainClause`,
+`LeafKind.IsSingle`, `pointAndAux_of_isSingle`, `mainClause_hypotheses` (from `LeafLinks`);
+`Switching.leftmost` (from `Switchings`); `recordsCount_blockTests`, `exists_accepted_mainClause`,
 `points_shapeInterpretation`, `shapeInterpretation`, `shapeInterpretation_mem` (from
 `UniformRecords`); `uniformPoints`, `tightInterpretations` (from `Interpretations`); `kindMain`,
 `LeafKind.valid_single_var` (from `RecordedBlockTests`); `exists_two_of_two_le_countP` (from

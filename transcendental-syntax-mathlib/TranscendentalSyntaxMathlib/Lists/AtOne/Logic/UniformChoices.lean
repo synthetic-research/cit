@@ -37,14 +37,14 @@ Package declarations used: `Parts`, `partWeight`, `Choice`, `AcceptedChoice`,
 `acceptedChoice_of_fresh`, `prod_partWeight_of_fresh` (from `ChoiceInteractions`);
 `freeKind`, `LeafKind.IsVariable`, `LeafKind.IsVariable.isSingle`, `freshArguments_kindMain`,
 `Configuration.FreshArguments.prod`, `leafPartition_freePoint` (from `LeafPartition`);
-`LeafKind.IsSingle`, `pointAndAux_of_isSingle`, `mainClause_hypotheses`, `Switching.leftmost`
+`LeafKind.IsSingle`, `pointAndAux_of_isSingle`, `mainClause_hypotheses`
 (from `LeafLinks`); `recordsCount_blockTests`, `exists_accepted_mainClause`, `pointAndAux`,
 `mainClause`, `shapeInterpretation`, `shapeInterpretation_mem`, `points_shapeInterpretation`,
 `mem_points_kindGenerators`, `LeafKind.shapes`, `LeafKind.IsGenerated` (from `UniformRecords`); `uniformPoints`, `tightInterpretations` (from `Interpretations`); `kindMain`,
 `kindAux`, `kindGenerators`, `LeafKind.valid_single_var` (from `RecordedBlockTests`);
 `Formula.liesOn_of_mem_points` (from `BlockTests`); `Switching.root`,
-`Switching.root_mem_blocks`, `Switching.wellFormed`, `Switching.WellFormed.subset` (from
-`Switchings`);
+`Switching.root_mem_blocks`, `Switching.wellFormed`, `Switching.WellFormed.subset`,
+`Switching.leftmost` (from `Switchings`);
 `Configuration.RecordFree`, `Configuration.recordFree_mk`, `AvoidsItem` (from `Records`);
 `AtOne.Term.Within`, `AtOne.Term.Within.of_subst` (from `Prog/Symbols`). Core declarations used:
 `Interaction.Admissible`, `Interaction.resolvent`, `Interaction.unlinked`,

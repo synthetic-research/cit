@@ -1039,7 +1039,7 @@ variable {m n : Sym} {F : Formula Sym} {Atom : Type v} {o : Sym}
 
 /-- **Step (f), the classification and its converse, at the record focus**: for a count point `u`
 of `F` (`CountPoint`), with the marks `d`, terms without variables
-different from `c_0 = n`, whose clauses have one literal at each of their leaves (step (b)), form
+with `d α ≠ c_0 = n`, whose clauses have one literal at each of their leaves (step (b)), form
 a partition, and, when they have leaves, have exactly one leaf with the sign `-` (step (e)), and
 for any counts `k` of the shapes at the leaves with the sign `-` and any switching `w`:
 `Σ_hit ∏_r W(hit⁻¹(r); e_r) = 1`. -/

@@ -40,7 +40,8 @@ the proof (`ParsingStage.proofLinking`).
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`, `Switching`,
 `Switching.root`, `Switching.others`, `Switching.blocks`, `Switching.mem_blocks_of_mem_others`,
-`Switching.wellFormed`, `Switching.WellFormed.disjoint` (from `Switchings`); `IsProofNet`,
+`Switching.leftmost`, `Switching.wellFormed`, `Switching.WellFormed.disjoint`
+(from `Switchings`); `IsProofNet`,
 `ProofLinking` (from `Linkings`); `Formula.tensors`, `Formula.pars`, `Formula.Subterm`,
 `Formula.Subterm.exists_block`, `Formula.Subterm.leaves_subset`, `Formula.ReplaceAt.of_subterm`,
 `Formula.TensorStep`, `Formula.TensorStep.mem_leaves`, `Formula.TensorStep.ne`,
@@ -48,7 +49,7 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 (from `FormulaSteps`); `Multigraph.Joined`, `Multigraph.eraseEdge_edges`,
 `Multigraph.eraseEdge_ends`, `Multigraph.IsTree.bridge`, `Multigraph.IsTree.connected`
 (from `Multigraphs`); `partOf`, `partOf_eq`, `incidence`, `incidence_edges`, `incidence_ends`,
-`Switching.nonempty`, `ParsingStage`, `ParsingStage.distinctLeaves`, `ParsingStage.disjoint`,
+`ParsingStage`, `ParsingStage.distinctLeaves`, `ParsingStage.disjoint`,
 `ParsingStage.cover`, `ParsingStage.tree`, `ParsingStage.card_boxes`, `ParsingStage.proofLinking`,
 `IsProofNet.parsingStage` (from `ParsingStages`); `ParsingStage.tensorStep`, `ParsingStage.parStep`,
 `ParsingStage.mem_partOf_boxes`, `Switching.mem_partOf_blocks` (from `StageSteps`).
@@ -201,7 +202,7 @@ theorem exists_next (hσ : ParsingStage atom s F L S μ B link) (hS : ∀ c, S �
     obtain ⟨hbY, hY⟩ := hσ.mem_partOf_boxes (h.mem_leaves).2
     by_cases hXY : partOf B a = partOf B b
     · exfalso
-      obtain ⟨w⟩ := Switching.nonempty S
+      obtain ⟨w⟩ : Nonempty (Switching S) := ⟨Switching.leftmost S⟩
       obtain ⟨K, hK, haK, hbK⟩ := hab.exists_block w
       have hW := Switching.wellFormed w hD
       apply (hσ.tree w).bridge a (h.mem_leaves).1
