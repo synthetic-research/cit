@@ -40,23 +40,31 @@ hold for all proof nets.
   `n ≠ m`, marks `d` without variables, with `d α ≠ c_0`, that tell the atoms of the leaves apart,
   and a spare term `b` without variables, with `b ≠ c_0` and `b ≠ d α` for every atom `α`), these
   points are series of proof nets. Marks of the paper's form `d_m = (c_0, t_m)` and a spare term
-  that meet these hypotheses exist for every formula. The corollary's last sentence, that no single
-  interpretation by tight types does this for every formula, is not formalised.
+  that meet these hypotheses exist for every formula.
+* **One interpretation is not enough** (`not_isProofNet_leaf`, `CharacterisesProofs`,
+  `points_leaf_nonempty`, `not_characterisesProofs_leaf_and_leaf`,
+  `not_forall_characterisesProofs`): the corollary's last sentence, at every focus. A formula with
+  one leaf has no proof net, and in every interpretation by tight types `α` or `α*` has a point: a
+  generator of the type of the atom, relabelled, or, if it has none, the zero series, as every
+  series on the interface is then a test of the type. So no single interpretation characterises
+  the proofs of every formula, in the sense of the paragraph "One interpretation" (being placed in
+  Paper III (Logic) Section 5.6).
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`); `Term.vars`
 (from `Interactions.Renaming`). Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves` (from `Switchings`); `IsProofNet`, `ProofLinking`,
 `ProofLinking.axiomRule`, `ProofLinking.tensor`, `ProofLinking.par`, `Sequent.DistinctLeaves`,
-`Sequent.DistinctLeaves.perm` (from `Linkings`); `Sequent.par`, `Sequent.distinctLeaves_par`,
-`ProofLinking.sequentPar_iff`, `ProofLinking.exchange_iff` (from `ParInversion`);
-`linkingSeries`, `linkingSeries_mem_uniformPoints` (from `ProofNets`); `IsProofNet.proofLinking`
-(from `Sequentialization`); `isProofNet_of_proofLinking`, `isProofNet_tight`,
-`isProofNet_twoInterpretations` (from `UniformNets`); `Interpretation`, `leafGenerators`,
-`tightInterpretations`, `uniformPoints` (from `Interpretations`); `Formula.points`
-(from `BlockTests`); `RecAccepts` (from `AtomTests`); `shapeInterpretation`,
-`shapeInterpretation_mem` (from `UniformRecords`); `spareInterpretation`, `spareInterpretation_mem`
-(from `SpareClauses`); `markShape` (from `LeafFacts`); `exists_marks_injOn` (from `Wires`); `Series`
-(from `AtOne.Series`).
+`Sequent.DistinctLeaves.perm`, `IsLinking` (from `Linkings`); `Sequent.par`,
+`Sequent.distinctLeaves_par`, `ProofLinking.sequentPar_iff`, `ProofLinking.exchange_iff`
+(from `ParInversion`); `linkingSeries`, `linkingSeries_mem_uniformPoints` (from `ProofNets`);
+`IsProofNet.proofLinking` (from `Sequentialization`); `isProofNet_of_proofLinking`,
+`isProofNet_tight`, `isProofNet_twoInterpretations` (from `UniformNets`); `Interpretation`,
+`leafGenerators`, `tightInterpretations`, `uniformPoints`, `points_leaf_pos`, `points_leaf_neg`
+(from `Interpretations`); `subset_closureOn`, `Series.liesOn_zero` (from `InterfacePolars`);
+`Series.relabel` (from `AtOne.Relabelling`); `Formula.points` (from `BlockTests`); `RecAccepts`
+(from `AtomTests`); `shapeInterpretation`, `shapeInterpretation_mem` (from `UniformRecords`);
+`spareInterpretation`, `spareInterpretation_mem` (from `SpareClauses`); `markShape`
+(from `LeafFacts`); `exists_marks_injOn` (from `Wires`); `Series` (from `AtOne.Series`).
 -/
 
 namespace Contraction.AtOne
@@ -222,5 +230,76 @@ theorem exists_marks_spare (n : Sym) (atom : Sym → Atom) (F : Formula Sym) :
   · exact htinj _ (Finset.mem_image_of_mem atom ha) _ (Finset.mem_image_of_mem atom ha')
       (Term.pair.inj h).2
   · exact (ht α).2 (Term.pair.inj h).2.symm
+
+/-! ## One interpretation is not enough -/
+
+/-- **A formula with one leaf has no linking**, so no proof net: its leaf would be both ends of a
+pair, of the sign `+` and of the sign `-`. -/
+theorem not_isProofNet_leaf {atom : Sym → Atom} {s : Sym → Sign} (a : Sym)
+    (L : Finset (Sym × Sym)) : ¬ IsProofNet atom s (.leaf a) L := by
+  rintro ⟨-, hL, -⟩
+  obtain ⟨p, ⟨hp, -⟩, -⟩ := hL.existsUnique a (Finset.mem_singleton_self a)
+  have h₁ : p.1 = a := Finset.mem_singleton.1 (hL.fst_mem p hp)
+  have h₂ : p.2 = a := Finset.mem_singleton.1 (hL.snd_mem p hp)
+  have h := hL.sign_fst p hp
+  rw [h₁, ← h₂, hL.sign_snd p hp] at h
+  cases h
+
+/-- **An interpretation characterises the proofs of a formula** (Paper III (Logic), the paragraph
+"One interpretation", being placed in Section 5.6): the points of `F` in `I` are exactly the
+series of the proof nets of `F`, and so there are none if `F` has no proof net. -/
+def CharacterisesProofs (q : Series Sym → Prop) (o : Sym) (atom : Sym → Atom) (s : Sym → Sign)
+    (I : Interpretation Atom Sym) (F : Formula Sym) : Prop :=
+  F.points q s (leafGenerators q o atom s I) =
+    {u | ∃ L : Finset (Sym × Sym), IsProofNet atom s F L ∧ u = linkingSeries L}
+
+/-- **In an interpretation by tight types, `α` or `α*` has a point** (the corollary "Two
+interpretations", label `proofs:cor:rec-count`, its last sentence, being placed in Paper III
+(Logic) Section 5.6), at every focus. Let `a` and `b` be leaves of one atom, of the signs `+`
+and `-`. If the type of the atom has a generator `g`, then `g`, relabelled from `o` to `a`, is a
+point of the leaf `a`; if it has none, every series on the interface `o` is a test of the type,
+so the zero series is a point of the leaf `b`. -/
+theorem points_leaf_nonempty {q : Series Sym → Prop} {o : Sym} {atom : Sym → Atom}
+    {s : Sym → Sign} {I : Interpretation Atom Sym} (hI : I ∈ tightInterpretations o) {a b : Sym}
+    (ha : s a = .pos) (hb : s b = .neg) (hab : atom a = atom b) :
+    ((Formula.leaf a).points q s (leafGenerators q o atom s I)).Nonempty ∨
+      ((Formula.leaf b).points q s (leafGenerators q o atom s I)).Nonempty := by
+  rcases (I (atom a)).eq_empty_or_nonempty with hG | ⟨g, hg⟩
+  · refine .inr ⟨Series.relabel (Equiv.swap o b) 0, ?_⟩
+    rw [points_leaf_neg hI hb, ← hab, hG]
+    exact Set.mem_image_of_mem _ ⟨Series.liesOn_zero _, fun _ h => absurd h (Set.notMem_empty _)⟩
+  · refine .inl ⟨Series.relabel (Equiv.swap o a) g, ?_⟩
+    rw [points_leaf_pos hI ha]
+    exact Set.mem_image_of_mem _ (subset_closureOn (hI (atom a)) hg)
+
+/-- **No single interpretation by tight types characterises the proofs of `α` and of `α*`**
+(the corollary "Two interpretations", its last sentence), at every focus, so at `F_rec`: neither
+formula has a proof net, and one of them has a point. -/
+theorem not_characterisesProofs_leaf_and_leaf {q : Series Sym → Prop} {o : Sym}
+    {atom : Sym → Atom} {s : Sym → Sign} {I : Interpretation Atom Sym}
+    (hI : I ∈ tightInterpretations o) {a b : Sym} (ha : s a = .pos) (hb : s b = .neg)
+    (hab : atom a = atom b) :
+    ¬ (CharacterisesProofs q o atom s I (.leaf a) ∧
+      CharacterisesProofs q o atom s I (.leaf b)) := by
+  rintro ⟨hca, hcb⟩
+  rcases points_leaf_nonempty hI ha hb hab with ⟨u, hu⟩ | ⟨u, hu⟩
+  · rw [hca] at hu
+    obtain ⟨L, hL, -⟩ := hu
+    exact not_isProofNet_leaf a L hL
+  · rw [hcb] at hu
+    obtain ⟨L, hL, -⟩ := hu
+    exact not_isProofNet_leaf b L hL
+
+/-- **No single interpretation by tight types characterises the proofs of every formula** (the
+corollary "Two interpretations", its last sentence), at every focus, when the atom of a leaf `a`
+of the sign `+` has a leaf `b` of the sign `-`. With the corollary's first sentence
+(`mem_points_twoInterpretations_iff`, for a formula with distinct leaves), two interpretations
+together characterise the proofs of a formula at `F_rec`, while no single one characterises those of
+every formula. -/
+theorem not_forall_characterisesProofs {q : Series Sym → Prop} {o : Sym} {atom : Sym → Atom}
+    {s : Sym → Sign} {I : Interpretation Atom Sym} (hI : I ∈ tightInterpretations o) {a b : Sym}
+    (ha : s a = .pos) (hb : s b = .neg) (hab : atom a = atom b) :
+    ¬ ∀ F : Formula Sym, CharacterisesProofs q o atom s I F :=
+  fun h => not_characterisesProofs_leaf_and_leaf hI ha hb hab ⟨h _, h _⟩
 
 end Contraction.AtOne
