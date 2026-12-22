@@ -146,6 +146,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.CherryGraphs
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ChoiceInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Choices
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Forests
