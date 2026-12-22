@@ -56,8 +56,9 @@ of the one link at that leaf (`LeafLink.eq_point`). In the other direction, ever
 gives a proof without mix (`IsProofNet.proofLinking` in `Sequentialization.lean`). Applying
 `linkingSeries_mem_uniformPoints` in `ProofNets.lean` to that proof gives uniformity for tight
 types. This module states the direction from the two point memberships to a proof net.
-The converse for these two interpretations has yet to be stated separately. The claim that
-no single tight interpretation works for every formula remains unformalised.
+`UniformProofNets.lean` states the converse and the corollary as an equivalence
+(`IsProofNet.mem_points_twoInterpretations`, `mem_points_twoInterpretations_iff`). The claim
+that no single tight interpretation works for every formula remains unformalised.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`);
 `Term.vars` (from `Interactions.Renaming`); `Interaction`, `Interaction.literal`,
@@ -68,10 +69,10 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 `Execution.Trees`); `Interaction.Accepted`, `Interaction.Accepted.admissible`,
 `Completion.closed` (from `Execution.Completion`).
 Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pairWire_injective`
-(from `WireSums`); `IsLinking`, `pairWire`, `heads_pairWire`, `linkingSeries`,
-`Switching.Joined`, `Switching.LinksConnect`, `Switching.LinksAcyclic`, `IsProofNet`,
-`ProofLinking`, `ProofLinking.mem_leaves`, `linkingSeries_mem_uniformPoints` (from
-`ProofNets`); `Formula`,
+(from `WireSums`); `pairWire`, `heads_pairWire`, `linkingSeries`,
+`linkingSeries_mem_uniformPoints` (from `ProofNets`); `IsLinking`, `Switching.Joined`,
+`Switching.LinksConnect`, `Switching.LinksAcyclic`, `IsProofNet`, `ProofLinking`,
+`ProofLinking.mem_leaves` (from `Linkings`); `Formula`,
 `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
 `Switching.blocks`, `Switching.root`, `Switching.root_mem_blocks`, `Switching.wellFormed`,
 `Switching.WellFormed.subset`, `Switching.WellFormed.nonempty`, `Switching.WellFormed.disjoint`
@@ -518,17 +519,19 @@ theorem isProofNet_uniform {Cl : Set (Interpretation Atom Sym)} {atom : Sym → 
     (countPoint_of_points hn s hF hd (hu.2 _ hcount))
   exact ⟨L, isProofNet_freePoint y hn s hF hL (hu.2 _ hfree), rfl⟩
 
-/-- **The corollary "Two interpretations"** (label `proofs:cor:rec-count`, being placed in Paper
-III (Logic) Section 5.6), the direction that the theorem "Tight types at F_rec" (LOG-154) gives:
-let `d` be marks that tell the atoms of the leaves apart, terms without variables different from
-`c_0 = n`, and `b` a term without variables other than `c_0` and the marks. A series `u` that is
-a point of `F` at `F_rec` in the two interpretations, the free one, by `A_y` at every atom, and
-`A_#^d` with the spare clause, is the series of a proof net. The second interpretation makes `u`
-a count point (`countPoint_spare`), which is all that steps (e) and (f) use, and serves step (g)
+/-- **The corollary "Two interpretations"** (label `proofs:cor:rec-count`, being placed in Paper III
+(Logic) Section 5.6), the direction that the theorem "Tight types at F_rec" (LOG-154) gives: let `d`
+be marks that tell the atoms of the leaves apart, terms without variables with `d α ≠ c_0 = n`, and
+`b` a term without variables with `b ≠ c_0` and `b ≠ d α` for every atom `α`. A series `u` that is a
+point of `F` at `F_rec` in the two interpretations, the free one, by `A_y` at every atom, and
+`A_#^d` with the spare clause, is the series of a proof net. The second interpretation makes `u` a
+count point (`countPoint_spare`), which is all that steps (e) and (f) use, and serves step (g)
 itself. The first serves steps (b) to (d) and the correctness criterion. For the converse,
 `IsProofNet.proofLinking` gives a proof without mix to which the lemma "Proof nets are
-uniform" (`linkingSeries_mem_uniformPoints`, label `lem:nets-uniform`) applies.
-The claim that no single tight interpretation works for every formula remains unformalised. -/
+uniform" (`linkingSeries_mem_uniformPoints`, label `lem:nets-uniform`) applies: that is
+`IsProofNet.mem_points_twoInterpretations` in `UniformProofNets.lean`, with the corollary as an
+equivalence (`mem_points_twoInterpretations_iff`). The claim that no single tight interpretation
+works for every formula remains unformalised. -/
 theorem isProofNet_twoInterpretations {atom : Sym → Atom} (y : ℕ) {d : Atom → Term Sym}
     (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
     (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)
