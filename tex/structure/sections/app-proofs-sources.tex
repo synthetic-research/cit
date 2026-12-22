@@ -23,7 +23,7 @@ since a link of $\delta$ at $o$ would be a second link of $\delta'$ at $o$,
 and distinct links are disjoint. As $\delta'$ is admissible on $A$, the
 literal at $o$ has its symbol in $A$ and is complementary to the
 expression of $P$ at the other end of $L$. So it is required on $A$
-relative to $\ob(P)$, and $\delta$ is not complete.
+relative to $\Req(P)$, and $\delta$ is not complete.
 
 Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
 $o$ of $\delta$ holds a literal with its symbol in $A$ that is
@@ -228,8 +228,9 @@ requires every literal, and a substitution keeps the sign and the symbol of
 a literal and never turns a term into one; so an admissible solvable
 interaction links every literal exactly when its plain residual has no
 literal. Every interaction accepted under completeness is accepted under
-structural maximality, since $\ob(X^{\cp})$ contains $\ob(X)$
-(Definition~\ref{def:completion}), and the last claim follows.
+structural maximality, since $\Req(X^{\cp})$, the set of all literals,
+contains $\Req(X)$ (Definition~\ref{def:completion}), and the last claim
+follows.
 
 (2) By~(1), $\mathrm{ef}_A(P)$ has, up to reindexing and variants, the
 clauses of $r(P^{\cp}_A)$, in which $\sy k$ does not occur, and two plain
@@ -265,15 +266,16 @@ $\mathrm{pr}$ keeps are those of the interactions over $X$, connected,
 admissible on $B$ and solvable, that link every occurrence of a literal
 whose symbol lies in $B$ and that has a partner in
 $X + \mathrm{CA}_\Lambda$, that is, in $X$ or in $\Lambda$. On the other
-side, let $Y$ be the programme $X$ with the obligations
-$\labels(X) \cup \Lambda$, the expressions of $X$ together with $\Lambda$.
+side, let $Y$ be the programme $X$ with the requirement that
+$\labels(X) \cup \Lambda$, the expressions of $X$ together with $\Lambda$,
+presents; $g$ is fresh for $Y$ and for $\Lambda$.
 Theorem~\ref{thm:stubs}, applied to $Y$ with $S := \Lambda$, $W := \zs$ and
 the same $B$, says that the plain programme $X + \Stub(\Lambda)$, which is
-$Y$ with its obligations cut down to its labels and the stubs of $\Lambda$
-added, has on $B$ the same accepted interactions, isomorphisms and
-residuals as $Y$: the interactions over $X$, accepted on $B$ relative to
-$\ob(Y)$. A term is complementary to nothing, so completeness relative to
-$\ob(Y)$ is the condition above. So these are the classes of
+$Y^\circ$ with the stubs of $\Lambda$ added, has on $B$ the same accepted
+interactions, isomorphisms and residuals as $Y$: the interactions over $X$,
+accepted on $B$ relative to $\Req(Y)$. A term is complementary to nothing,
+so completeness relative to $\Req(Y)$ is the condition above. So these are
+the classes of
 $(X + \Stub(\Lambda))^{\sm}_B$, with their plain residuals.
 \end{proof}
 
