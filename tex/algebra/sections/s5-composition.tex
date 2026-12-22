@@ -181,10 +181,10 @@ since a context brings new labels: for $L = \{\sy a^+\}$ and
 $R = \emptyset$, in the full regime since $\Graph_{\sy a}[L]$ has no edge,
 the context $z [\lab{\sy a^-}{\sy a^-}]$, executed on $\sy a$, is left as
 it is relative to $\emptyset$, and becomes $\zs$ relative to
-$\Req(\{\sy a^+\}) = \{\sy a^-\}$, which requires its occurrence while
-nothing can link it. So a programme carries a requirement on all literals,
-which decides the requirement in every extension, and not only on its own
-labels.
+$\Req(\{\sy a^+\})$, which contains $\sy a^-$ and so requires its
+occurrence while nothing can link it. So a programme carries a
+requirement on all literals, which decides the requirement in every
+extension, and not only on its own labels.
 
 % ---------------------------------------------------------------------------
 \subsection{Staging adds multiplicities}\label{sec:multiplicities}
@@ -407,7 +407,7 @@ a unitary system,~(1) is its cardinality.
   \draw[ts arrow] (b3.east) -- (r3.west);
 \end{tikzpicture}
 \caption{Executing $S = z K$ of Example~\ref{composition:twice} twice on
-$\sy c$, relative to $O = \emptyset$, in degree $1$. The pair of $K$ is
+$\sy c$, relative to $R = \emptyset$, in degree $1$. The pair of $K$ is
 free, and either stage may link it; the mark on a link records the stage
 that formed it. The three outcomes give
 $(S_{\sy c})_{\sy c} = S_{2 \cdot 1_{\sy c}} = z K + 2 z \, \emptyconf$ in
@@ -1132,8 +1132,9 @@ across the programmes with the same requirements: whenever it fails at a
 label $\ell$ of $X$, the programme with the one clause $[\ell]$ and the
 requirement $\Req(X)$, beside the programme with no clause and the
 requirement $\Req(Y)$, stages wrongly (\compI, Proposition
-``Privacy''(5)). The examples below use plain programmes, some of them with
-a requirement larger than the one their expressions present.
+``Privacy''(5)). The examples below use programmes with the clauses of
+plain programmes, some of them with a requirement larger than the one
+their expressions present.
 
 \begin{example}[Privacy is needed]\label{ex:privacy}
 \leavevmode

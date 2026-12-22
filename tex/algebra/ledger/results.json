@@ -2273,8 +2273,8 @@
    "title": "Interactions and execution, after~\\compI",
    "label": "def:interaction",
    "file": "sections/s4-execution.tex",
-   "line": 378,
-   "end_line": 420,
+   "line": 380,
+   "end_line": 422,
    "section": "4.2",
    "section_title": "Programmes and interactions",
    "status_class": "none",
@@ -2299,8 +2299,8 @@
    "title": "Valuation",
    "label": "lem:valuation",
    "file": "sections/s4-execution.tex",
-   "line": 521,
-   "end_line": 549,
+   "line": 523,
+   "end_line": 551,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -2315,8 +2315,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 567,
-     "end_line": 580
+     "line": 569,
+     "end_line": 582
     },
     {
      "file": "sections/app-proofs-execution.tex",
@@ -2364,8 +2364,8 @@
    "title": "Correspondence",
    "label": "thm:correspondence",
    "file": "sections/s4-execution.tex",
-   "line": 605,
-   "end_line": 624,
+   "line": 607,
+   "end_line": 626,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -2380,8 +2380,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 632,
-     "end_line": 643
+     "line": 634,
+     "end_line": 645
     }
    ],
    "cites": [
@@ -2417,8 +2417,8 @@
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 653,
-   "end_line": 661,
+   "line": 655,
+   "end_line": 663,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -2433,8 +2433,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 666,
-     "end_line": 670
+     "line": 668,
+     "end_line": 672
     }
    ],
    "cites": [
@@ -2459,8 +2459,8 @@
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 680,
-   "end_line": 690,
+   "line": 682,
+   "end_line": 692,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2485,8 +2485,8 @@
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 692,
-   "end_line": 702,
+   "line": 694,
+   "end_line": 704,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2509,8 +2509,8 @@
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 704,
-   "end_line": 713,
+   "line": 706,
+   "end_line": 715,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2537,8 +2537,8 @@
    "title": "Absolute class sums and numbers",
    "label": "def:numbers",
    "file": "sections/s4-execution.tex",
-   "line": 719,
-   "end_line": 738,
+   "line": 721,
+   "end_line": 740,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2563,8 +2563,8 @@
    "title": "Absolute convergence",
    "label": "thm:absolute",
    "file": "sections/s4-execution.tex",
-   "line": 759,
-   "end_line": 779,
+   "line": 761,
+   "end_line": 781,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -2573,8 +2573,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 782,
-     "end_line": 808
+     "line": 784,
+     "end_line": 810
     }
    ],
    "cites": [
@@ -2598,8 +2598,8 @@
    "title": "Merging clauses",
    "label": "prop:merging-numbers",
    "file": "sections/s4-execution.tex",
-   "line": 823,
-   "end_line": 839,
+   "line": 825,
+   "end_line": 841,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -2608,8 +2608,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 842,
-     "end_line": 872
+     "line": 844,
+     "end_line": 874
     }
    ],
    "cites": [],
@@ -2631,8 +2631,8 @@
    "title": "Numbers depend on the grouping",
    "label": "ex:grouping",
    "file": "sections/s4-execution.tex",
-   "line": 877,
-   "end_line": 914,
+   "line": 879,
+   "end_line": 916,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2662,8 +2662,8 @@
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 940,
-   "end_line": 960,
+   "line": 942,
+   "end_line": 962,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -2741,8 +2741,8 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 1019,
-   "end_line": 1028,
+   "line": 1021,
+   "end_line": 1030,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -2792,8 +2792,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1039,
-     "end_line": 1045
+     "line": 1041,
+     "end_line": 1047
     }
    ],
    "cites": [
@@ -2814,8 +2814,8 @@
    "title": "One required position at a time",
    "label": "prop:required-position",
    "file": "sections/s4-execution.tex",
-   "line": 1073,
-   "end_line": 1102,
+   "line": 1075,
+   "end_line": 1104,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -2824,8 +2824,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1105,
-     "end_line": 1127
+     "line": 1107,
+     "end_line": 1129
     }
    ],
    "cites": [
@@ -2850,8 +2850,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1145,
-   "end_line": 1171,
+   "line": 1147,
+   "end_line": 1173,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -2876,8 +2876,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1178,
-   "end_line": 1191,
+   "line": 1180,
+   "end_line": 1193,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3926,8 +3926,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1138,
-   "end_line": 1162,
+   "line": 1139,
+   "end_line": 1163,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -3950,8 +3950,8 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1188,
-   "end_line": 1196,
+   "line": 1189,
+   "end_line": 1197,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -3966,8 +3966,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1202,
-     "end_line": 1208
+     "line": 1203,
+     "end_line": 1209
     }
    ],
    "cites": [],
@@ -3989,8 +3989,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1216,
-   "end_line": 1232,
+   "line": 1217,
+   "end_line": 1233,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -3999,8 +3999,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1235,
-     "end_line": 1262
+     "line": 1236,
+     "end_line": 1263
     }
    ],
    "cites": [
@@ -4024,8 +4024,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1267,
-   "end_line": 1284,
+   "line": 1268,
+   "end_line": 1285,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4051,8 +4051,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1292,
-   "end_line": 1302,
+   "line": 1293,
+   "end_line": 1303,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4072,8 +4072,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1309,
-     "end_line": 1313
+     "line": 1310,
+     "end_line": 1314
     }
    ],
    "cites": [
@@ -4096,8 +4096,8 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1335,
-   "end_line": 1346,
+   "line": 1336,
+   "end_line": 1347,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -4127,8 +4127,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1355,
-     "end_line": 1366
+     "line": 1356,
+     "end_line": 1367
     }
    ],
    "cites": [
@@ -4149,8 +4149,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1389,
-   "end_line": 1415,
+   "line": 1390,
+   "end_line": 1416,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -4176,8 +4176,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1449,
-   "end_line": 1460,
+   "line": 1450,
+   "end_line": 1461,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
