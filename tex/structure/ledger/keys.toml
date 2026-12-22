@@ -628,6 +628,7 @@ label = "rem:C2"
 
 [STR-208]
 label = "q:cycle"
+retired = "answered by thm:transparent and thm:transparency-undecidable; the remaining part is q:public-links"
 
 [STR-209]
 label = "prop:variables"
@@ -910,3 +911,84 @@ label = "context:ex-deeper-tree"
 
 [STR-358]
 label = "context:ex-two-components"
+
+[STR-300]
+label = "one-partner:prescribes"
+
+[STR-301]
+label = "one-partner:spines"
+
+[STR-302]
+label = "one-partner:exponential"
+
+[STR-303]
+label = "one-partner:summed"
+
+[STR-304]
+label = "one-partner:largest-rank"
+
+[STR-305]
+label = "one-partner:room"
+
+[STR-306]
+label = "one-partner:chains"
+
+[STR-307]
+label = "prop:hull-cost"
+
+[STR-308]
+label = "prop:whole-basis"
+
+[STR-309]
+label = "rem:small-bases"
+
+[STR-310]
+label = "rem:finite-descriptions"
+
+[STR-311]
+label = "prop:basis-cost"
+
+[STR-312]
+label = "thm:private-links"
+
+[STR-313]
+label = "prop:how-many-links"
+
+[STR-314]
+label = "def:transparent-wires"
+
+[STR-315]
+label = "thm:transparent"
+
+[STR-316]
+label = "lem:uncut"
+
+[STR-317]
+label = "lem:passages"
+
+[STR-318]
+label = "lem:generic-probes"
+
+[STR-319]
+label = "ex:equal-arguments"
+
+[STR-320]
+label = "rem:stubs-every-link"
+
+[STR-321]
+label = "prop:stubs-transparent"
+
+[STR-322]
+label = "prop:twin"
+
+[STR-323]
+label = "thm:transparency-undecidable"
+
+[STR-324]
+label = "q:public-links"
+
+[STR-325]
+label = "lem:signs"
+
+[STR-326]
+label = "lem:one-link"

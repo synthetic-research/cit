@@ -836,14 +836,16 @@ and the plain residuals when the link is a bridge of a class
 (Theorem~\ref{thm:C1prime}) or lies on a cycle of a class with an unlinked
 occurrence. Keeping eligibility does not repair competition: in the
 triple $\mathcal{A}^* := ([\sy c^-, \sy d], [\sy c^+] + [\sy c^-], G)$,
-sealing the middle part with stubs loses the plain residual $[\sy d]$. When
-every class that links the two literals of a live public link has no
-unlinked occurrence, and every such link lies on a cycle, a plain context
-separates some such links (the \emph{swap wire}), while the \emph{identity
-wire} $[\sy c^+, \sy c^-]$, executed with labels and support, keeps the
-plain residuals against every plain context in which $\sy c$ occurs only in
-the literals $\sy c^+$ and $\sy c^-$ (Appendix~\ref{app:limits}); in
-general, which outcome holds is open (Question~\ref{q:cycle}). So ``no
+sealing the middle part with stubs loses the plain residual $[\sy d]$.
+What is left on plain residuals is a live public link such that every
+class that links its two literals has no unlinked occurrence, and every
+such link lies on a cycle. Some of these links can be executed with labels
+and support: exactly those through which the module hands every argument
+on unchanged, as the \emph{transparent wire} $[\sy c^-(x), \sy c^+(x)]$
+does (Theorem~\ref{thm:transparent}). The \emph{identity wire} $[\sy c^+,
+\sy c^-]$ and the \emph{swap wire} cannot be: the first keeps the plain
+residuals only against plain contexts in which $\sy c$ occurs only in the
+literals $\sy c^+$ and $\sy c^-$ (Appendix~\ref{app:limits}). So ``no
 internal link left'' can only mean ``no private link left'', which is why
 a module is represented by its execution on its private symbols, $P_H$.
 
@@ -911,13 +913,77 @@ its labels carry the obligations that an instantiated plain list cannot
 carry, and~(2) is met by its obligations, by stubs, or by lists that lie in
 no class. The bound~(1) holds class by class: one link of $R$ can serve
 many classes. The gadget pays one private link for each labelled list with
-instantiated values in each class that uses it; that is its cost, not a
-proved lower bound. Stubs alone do not help (Appendix~\ref{app:limits}).
-The root cause is that complementarity depends only on the two literals:
-after instantiation, the obligation, fixed by the literal of the list, and
-the value, fixed by the unifier, diverge, and a plain programme records
-only values.
+instantiated values in each class that uses it. A private link is forced
+when the literals of the module on each public symbol have one sign
+(Theorem~\ref{thm:private-links}), but not one for each such list
+(Proposition~\ref{prop:how-many-links}). Stubs alone do not help
+(Appendix~\ref{app:limits}). The root cause is that complementarity
+depends only on the two literals: after instantiation, the obligation,
+fixed by the literal of the list, and the value, fixed by the unifier,
+diverge, and a plain programme records only values.
 % status: by hand, proof in the paper
+
+Under structural maximality, a plain programme $R$, over any symbols,
+fresh private ones included, \emph{represents $P$ on sets} when
+\begin{leftdisplay}
+&\Res\bigl(r((R + T)_{\Sym})\bigr) = \Res\bigl(r((P + T)_{\Sym})\bigr)
+\end{leftdisplay}
+for every plain context $T$ in which no private symbol of $R$ occurs; the
+private symbols of $R$ are its fresh ones and those of $H$, and the others
+are public. A \emph{link} of $R$ is a pair of positions in clauses of $R$
+that hold complementary literals. When $R$ represents $P$ on sets, the hypotheses of
+Proposition~\ref{prop:LB}(1) hold for every plain residual of $P_{\Sym}$
+that is instantiation-witnessed by a plain context in which no private
+symbol of $R$ occurs; call such a plain residual \emph{witnessed for $R$}.
+
+\begin{theorem}[Private links are forced]\label{thm:private-links}
+Under structural maximality, let $P$ be a plain module whose literals on
+each public symbol all have the same sign, as in $P^{\mathrm{int}}$, and
+$R$ a plain programme that represents $P$ on sets. Then $R$ has no link on
+a public symbol. So every class of $R_{\Sym}$ with a plain residual
+witnessed for $R$ has a link, and its links are on private symbols; and if
+$P_{\Sym}$ has a plain residual witnessed for $R$, then $R$ fails the
+observational normal form.
+\end{theorem}
+% status: by hand, proof in the paper
+
+So no plain programme with the observational normal form represents
+$P^{\mathrm{int}}$ on sets: the private link of its gadget is forced. Their
+number is another matter.
+
+\begin{proposition}[How many links]\label{prop:how-many-links}
+Under structural maximality:
+\begin{enumerate}
+\item if two distinct plain residuals of $P_{\Sym}$ with the same number
+  of entries are witnessed for $R$, and $R$ represents $P$ on sets, then
+  $R$ has at least two links;
+\item for a private symbol $\sy h$, a unary term constructor $\sy s$ and
+  constants $\sy 0$ and $\sy 1$, the plain module
+  \begin{leftdisplay}
+  &P^{\mathrm{ch}} := [\sy h^+(\sy 0)] + [\sy h^-(x), \sy h^+(\sy s(x))] +
+    [\sy h^-(y), \sy c^+(y)]
+  \end{leftdisplay}
+  has four links, and $P^{\mathrm{ch}}_{\Sym}$ has one class for each $k
+  \geq 0$, a path through $k$ instances of the middle clause, with the
+  plain residual $[\sy c^+(\sy s^k(\sy 0))]$, instantiation-witnessed by
+  $[\sy c^-(\sy 1)]$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The bound of~(1) is met: two copies of $P^{\mathrm{int}}$ with disjoint
+private symbols, the second with $\sy 1$ in place of $\sy 0$, have the
+plain residuals $[\sy c^+(\sy 0)]$ and $[\sy c^+(\sy 1)]$, both
+instantiation-witnessed by $[\sy c^-(\sy 2)]$, and they are represented on
+sets by $[\sy h^-(y), \sy c^+(y)] + [\sy h^+(\sy 0)] + [\sy h^+(\sy 1)]$,
+with two links (Appendix~\ref{app:limits}). By~(2), $P^{\mathrm{ch}}$,
+which represents itself, carries infinitely many instantiation-witnessed
+plain residuals on four links, and at least two are needed by~(1), while
+its gadget uses one private link for each of its infinitely many labelled
+lists. So no lower bound on the number of links grows with the number of
+instantiation-witnessed plain residuals. Whether $P^{\mathrm{ch}}$ needs
+two, three or four links, and which invariant of a module bounds the
+number from below, is open.
 
 \paragraph{Under completeness.}
 Completeness requires every literal of the executed symbols, whatever its
@@ -1021,13 +1087,96 @@ $\kappa$ is a class of $P^{\cp}_{\Sym}$ no caps are needed. Neither part
 covers a public link that is not live under completeness, so that every
 interaction that links $\ell$ to $m$ and is connected, solvable, admissible
 on $H \cup \{c\}$ and complete on $H$ leaves some literal on $c$ unlinked,
-and for which no interaction $\delta$ as in~(1) exists. The proof is in Appendix~\ref{app:limits}, which
+and for which no interaction $\delta$ as in~(1) exists. On sets, neither
+covers a live link whose classes that link $\ell$ to $m$ have no unlinked
+occurrence either; Theorem~\ref{thm:transparent} below settles those. The proof is in Appendix~\ref{app:limits}, which
 also checks what else survives: the triple $\mathcal{A}^*$, whose union
 has the plain residuals $\{[\sy d], \emptyconf\}$ against $\{\emptyconf\}$
 for the sealed side; the swap wire, separated as under structural
 maximality; and the identity wire, invisible on sets against contexts in
 which $\sy c$ occurs only as $\sy c^+$ and $\sy c^-$, now even for the
 sealed module, and separated on counts and weights by~(2).
+
+\paragraph{Transparent wires.}\label{sec:transparent-wires}
+Which public links can be executed on sets, then, against every plain
+context? Let $\lambda = (\ell, m)$ be a public link of $P$, $c :=
+\sym(\lambda)$, and $\gamma$ a completion. The \emph{private classes} of
+$P$ for $\gamma$ are the classes of $P^\gamma_H$, that is, of $P_H$ under
+structural maximality and of $P^{\cp}_H$ under completeness.
+
+\begin{definition}[Transparent wires]\label{def:transparent-wires}
+A \emph{transparent wire} on $c$ is a clause with exactly two entries,
+$c^-(x)$ and $c^+(x)$, for one variable $x$. The link $\lambda$ is
+\emph{transparent} for
+$\gamma$ when every private class of $P$ for $\gamma$ that has an
+occurrence of a literal of $\Lambda$ has a transparent wire as its plain
+residual. It is \emph{executable on sets} when, for every plain context $T$
+in which $h$ does not occur,
+\begin{leftdisplay}
+&\rowlabel{structural maximality} && \Res\bigl(r((P + T)_{\Sym})\bigr) =
+  \Res\bigl(r((P^{\lambda,\mathrm{lab}} + T)_{\Sym})\bigr),\\
+&\rowlabel{completeness} && \Res\bigl(r((P + T)^{\cp}_{\Sym})\bigr) =
+  \Res\bigl(r((P^\lambda + T)^{\cp}_{\Sym})\bigr);
+\end{leftdisplay}
+and, under structural maximality, \emph{executable on sets with stubs} when
+the first equality holds with $P^{\lambda,\mathrm{stub}}$ in place of
+$P^{\lambda,\mathrm{lab}}$, for every plain context $T$ in which neither
+$h$ nor $g$ occurs.
+\end{definition}
+
+By the paragraph after Definition~\ref{def:executed-links}, a
+representation scheme that is compositional on sets and executes $\lambda$
+with labels and support, or with stubs, makes it executable on sets, or
+with stubs; under completeness, so does one that executes $\lambda$.
+Conversely, if $\lambda$ is executable on sets, representing $P$ by
+$P^{\lambda,\mathrm{lab}}$ and every other module $Q$ by $Q_H$ gives a
+scheme that is compositional on sets (Appendix~\ref{app:representations})
+and executes $\lambda$ with labels and support; under completeness,
+representing $P$ and $P^\lambda$ by $P^{\lambda,\cp}$, and every other
+module $Q$ by $r(Q^{\cp}_H)$, gives one that executes $\lambda$
+(Theorem~\ref{thm:plain-private}).
+
+\begin{theorem}[Executing a live public link]\label{thm:transparent}
+Let $\lambda = (\ell, m)$ be a public link of $P$ and $c := \sym(\lambda)$.
+\begin{enumerate}
+\item \emph{Structural maximality.} If $\lambda$ is live, it is executable
+  on sets exactly when it is transparent.
+\item \emph{Completeness.} If $\lambda$ is live under completeness, it is
+  executable on sets exactly when it is transparent for completeness.
+\item In both cases, if $\lambda$ is executable on sets, then $\ell$ and
+  $m$ have variables as arguments, every literal of $P$ on $c$ lies in
+  $\Lambda$, and every class of $P^\gamma_{\Sym}$ with an occurrence of a
+  literal on $c$ is a cycle of interactions of private classes with
+  transparent wires as plain residuals, joined by links on $c$, and has
+  no unlinked occurrence.
+\item For either completion, live or not, $\lambda$ is executable on sets
+  if it is transparent, and, when every literal of $P$ on $c$ lies in
+  $\Lambda$, only if it is.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+So a representation scheme that is compositional on sets can execute a
+live public link with labels and support exactly when the module, entered
+at a literal of $\Lambda$ by a context, always leaves by one literal of the
+opposite sign, with nothing else left over, and hands the argument on
+unchanged and unconstrained. The proof (Appendix~\ref{app:limits}) replaces
+each passage of a context through the module by a direct link, and, for
+the converse, probes the module with the \emph{generic probes} $[c^+(z),
+\sy m(z)]$ and $[c^-(w), \sy n(w)]$, whose arguments are variables. The
+probes of Lemma~\ref{lem:probes}, which copy values of the module, are not
+enough: $[\sy c^-(\sy f(x)), \sy b^+(x)] + [\sy b^-(y), \sy c^+(\sy
+f(y))]$, with $\sy b$ private, hands on equal arguments, yet is separated
+by the generic probes and not by those
+(Example~\ref{ex:equal-arguments}). Transparency is not decidable: it
+encodes the correspondence problem, and stays undecidable when every class
+that links $\ell$ to $m$ is a cycle with no unlinked occurrence
+(Theorem~\ref{thm:transparency-undecidable}). With stubs it is necessary,
+and enough when every public literal of $P$ lies in $\Lambda$, but not in
+general, since the side with stubs executes every public link at once
+(Proposition~\ref{prop:stubs-transparent}). For links that are not live,
+it is enough but not always necessary
+(Proposition~\ref{prop:twin}).
 
 \paragraph{Symmetric boundaries.}\label{sec:symmetric}
 The symmetries are the last thing a plain programme cannot hold. Let
@@ -1135,7 +1284,8 @@ kind, which results show that each must be remembered?
   information does not replace it: labels and obligations do not undo
   competition (the example after Proposition~\ref{prop:H}), nor do stubs,
   labels and support when a public link is executed in advance
-  (Theorem~\ref{thm:C1star}), nor, under completeness, the plain
+  (Theorem~\ref{thm:C1star}), except on sets for a transparent link
+  (Theorem~\ref{thm:transparent}), nor, under completeness, the plain
   representation (Theorem~\ref{thm:caps}).
 \item[The requirement.] Under completeness nothing needs to be kept:
   values decide (Lemma~\ref{plain:values-decide}), staging by symbols gives
@@ -1151,7 +1301,9 @@ kind, which results show that each must be remembered?
   eligibility (Theorem~\ref{thm:C0}), and a plain programme that
   represents a module on sets needs a link in every class whose plain
   residual is instantiation-witnessed, and a partner for every literal that
-  has a partner in the module (Proposition~\ref{prop:LB}).
+  has a partner in the module (Proposition~\ref{prop:LB}), the link being
+  private when the module's literals on each public symbol have one sign
+  (Theorem~\ref{thm:private-links}).
 \item[The symmetries.] They are needed for counts and weights under both
   completions: \cond{rigid} cannot be dropped from
   Theorem~\ref{thm:closure}(3), and the weights are forced
@@ -1173,8 +1325,9 @@ Each result shows that one kind of information is needed on some
 programme. None shows that the full representation, with privacy as a
 condition and labels with obligations, groups and multiplicities as kept
 information, is minimal: that is open (Section~\ref{sec:conclusion}), and
-so are Question~\ref{q:cycle}, a bound on the number of distinct links in
-Proposition~\ref{prop:LB}(1), and the live links that
-Theorem~\ref{thm:caps} does not cover. Section~\ref{sec:sources} reads the
-sources' compositional statements in this light.
+so are Question~\ref{q:public-links}, on stubs and on links that are not
+live, and the least number of links of a plain representation, which need
+not grow with the number of instantiation-witnessed plain residuals
+(Proposition~\ref{prop:how-many-links}). Section~\ref{sec:sources} reads
+the sources' compositional statements in this light.
 % status: open
