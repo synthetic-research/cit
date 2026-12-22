@@ -665,6 +665,7 @@
     "proofs:prop:five-conditions",
     "proofs:thm:diagonal-classes",
     "proofs:thm:one-term-gap",
+    "proofs:prop:focus-hb",
     "proofs:lem:leaves-without-wires",
     "proofs:lem:budgets",
     "copying:prop-infinite"
@@ -2964,13 +2965,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6390,
-     "end_line": 6526
+     "line": 6645,
+     "end_line": 6781
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6552,
-     "end_line": 6570
+     "line": 6807,
+     "end_line": 6825
     }
    ],
    "cites": [
@@ -3089,6 +3090,7 @@
     "proofs:thm:diagonal-classes",
     "proofs:thm:one-term-gap",
     "proofs:rem:one-term-foci",
+    "proofs:prop:one-term-sufficient",
     "proofs:prop:scale-points"
    ],
    "fingerprint": "f8225ea0c0fc691f",
@@ -3176,6 +3178,7 @@
     "proofs:prop:five-conditions",
     "proofs:thm:one-term-gap",
     "proofs:rem:one-term-foci",
+    "proofs:prop:one-term-sufficient",
     "proofs:lem:symmetries",
     "proofs:prop:scale-points"
    ],
@@ -3721,6 +3724,7 @@
     "proofs:prop:five-conditions",
     "proofs:thm:diagonal-classes",
     "proofs:thm:one-term-gap",
+    "proofs:prop:focus-hb",
     "proofs:lem:levelled-register",
     "proofs:prop:levelled-undecided",
     "proofs:lem:registers",
@@ -4806,6 +4810,8 @@
     "proofs:thm:one-term-gap",
     "proofs:thm:one-term-anchor",
     "proofs:rem:one-term-foci",
+    "proofs:prop:one-term-products",
+    "proofs:prop:focus-hb",
     "proofs:lem:leaves-without-wires",
     "proofs:cor:wires-every-leaf",
     "proofs:cor:ground-designs",
@@ -4964,7 +4970,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "proofs:thm:one-term-gap"
+    "proofs:thm:one-term-gap",
+    "proofs:prop:one-term-sufficient"
    ],
    "fingerprint": "2b5d2e1f16fbfc13",
    "proof_fingerprint": "3db9e82b66002bd3",
@@ -4998,6 +5005,8 @@
    "cited_by": [
     "proofs:thm:one-term-gap",
     "proofs:rem:one-term-foci",
+    "proofs:prop:one-term-sufficient",
+    "proofs:prop:focus-hb",
     "proofs:prop:scale-points"
    ],
    "fingerprint": "89975df4522f0a80",
@@ -5043,7 +5052,10 @@
    "cited_by": [
     "proofs:cor:one-term",
     "proofs:thm:one-term-anchor",
-    "proofs:cor:gap-or-anchor"
+    "proofs:cor:gap-or-anchor",
+    "proofs:prop:one-term-products",
+    "proofs:prop:one-term-sufficient",
+    "proofs:prop:focus-hb"
    ],
    "fingerprint": "072b229ff72a1fe7",
    "proof_fingerprint": "6eed90b8e555384d",
@@ -5111,7 +5123,9 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "proofs:cor:gap-or-anchor"
+    "proofs:cor:gap-or-anchor",
+    "proofs:prop:one-term-products",
+    "proofs:prop:focus-hb"
    ],
    "fingerprint": "8883d5716c7d4624",
    "proof_fingerprint": "2cc8a31b38bd5d29",
@@ -5183,22 +5197,24 @@
     "proofs:thm:gain"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "proofs:prop:one-term-sufficient"
+   ],
    "fingerprint": "9591f56c9ed56e23",
    "proof_fingerprint": "843bb7ebe1f6dd58",
    "statement": "\\begin{enumerate}\n\\item At the focus $\\foc_Z$ that accepts exactly $\\zs$, the scalars\n  $\\lambda [\\nil]$ with $\\lambda > 0$, the $2^{-n} [\\sy e]$ with $n \\ge 0$\n  and the $t \\emptyconf + [\\sy e']$ with $t > 0$, both (N4) and (N5) fail:\n  $\\zs$ and every $\\gamma [\\nil]$ with $\\gamma > 0$ are uniform points of\n  $D^* \\tm D$.\n\\item Let $\\foc_{\\mathrm{ot}}$ accept exactly the scalars $\\lambda\n  [\\nil]$ for $\\lambda > 0$ and $t [\\sy e]$ for $0 < t \\le 1$, and\n  $\\foc^0_{\\mathrm{ot}}$ these scalars and $\\zs$; they are one-term foci\n  along $[\\nil]$ with neither a gap nor an anchor. A series $\\sum_{j, s}\n  \\sigma(w_j(s)) \\, w_j(s)$ with $\\lambda_j \\le 1$ at every leaf $j$ is a\n  uniform point of $D^* \\tm D$ at $\\foc^0_{\\mathrm{ot}}$, and at\n  $\\foc_{\\mathrm{ot}}$ exactly when $\\lambda_j(c) > 0$ for every leaf $j$\n  and every ground term $c$. So $\\theta \\pi$ is one at both, for $0 <\n  \\theta \\le 1$, and $\\zs$ is one at $\\foc^0_{\\mathrm{ot}}$, where (N5)\n  fails.\n\\item For a number $\\beta > 0$, let $T_\\beta$ multiply the weight of each\n  clause of a series by $\\beta^p$, where $p$ is the number of plain terms\n  of the clause, and let $T_\\beta(\\foc)$ accept the scalars $T_\\beta(s)$\n  for which $\\foc$ accepts $s$. Then $T_\\beta$ sends the uniform points of\n  $D^* \\tm D$ at $\\foc$ to those at $T_\\beta(\\foc)$, for \\tgt\\ types; it\n  fixes the clauses $w_j(s)$, and so $\\pi$ and every $\\pi_{c,\n  d}(\\lambda)$; and $T_\\beta(\\foc_{N, h}) = \\foc_{T_\\beta(N), \\beta h}$,\n  where $T_\\beta(N)$ has the anchor $T_\\beta(s^*)$ when $s^*$ is an anchor\n  of $N$. So $h$ only sets a scale.\n\\end{enumerate}",
    "checks": []
   },
   {
-   "id": "LOG-237",
-   "kind": "lemma",
-   "name": "Lemma",
+   "id": "LOG-327",
+   "kind": "proposition",
+   "name": "Proposition",
    "number": "5.63",
-   "title": "Symmetries",
-   "label": "proofs:lem:symmetries",
+   "title": "Products at one-term foci",
+   "label": "proofs:prop:one-term-products",
    "file": "sections/s5-proofs.tex",
-   "line": 3131,
-   "end_line": 3137,
+   "line": 3140,
+   "end_line": 3158,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5208,7 +5224,124 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 4260,
-     "end_line": 4312
+     "end_line": 4299
+    }
+   ],
+   "cites": [
+    "proofs:thm:one-term-gap",
+    "proofs:thm:gain",
+    "proofs:thm:one-term-anchor",
+    "proofs:lem:symmetries",
+    "proofs:lem:levelled-register"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:focus-hb"
+   ],
+   "fingerprint": "3d34d97b8164401f",
+   "proof_fingerprint": "2fc19390e05ab7fb",
+   "statement": "Let $\\foc$ be a one-term focus along $E_1$ with $N_\\foc(E_1)$ not empty,\nand consider \\tgt\\ types. Let $\\sigma$ be a uniform point of $D^* \\tm D$\nthat is a sum of clauses $w_j(s)$, and let $b_1 \\ne b_2$ be ground terms.\n\\begin{enumerate}\n\\item For all ground terms $a_1$ and $a_2$, the numbers $P_\\sigma(a_1,\n  a_2, b_1, b_2)$ and $P_\\sigma(b_1, b_2, a_1, a_2)$ lie in $\\Pi_\\foc$.\n\\item Let $c_1, \\dots, c_n$ be distinct ground terms, and $d_1, \\dots,\n  d_n$ ground terms with $d_i = c_i$ for every $i$, or with the $2 n$\n  terms $c_i$ and $d_i$ distinct; and let $\\alpha_1, \\dots, \\alpha_n > 0$\n  with $\\sum_i \\alpha_i = 1$. Then $\\sum_i \\alpha_i P_\\sigma(c_i, d_i,\n  b_1, b_2)$ and $\\sum_i \\alpha_i P_\\sigma(b_1, b_2, c_i, d_i)$ lie in\n  $\\Pi_\\foc$.\n\\item For every ground term $c$, each of the numbers $P := P_\\sigma(c, c,\n  b_1, b_2)$ and $P := P_\\sigma(b_1, b_2, c, c)$ is such that $\\foc$\n  accepts $\\sum_k P^k s_k$ whenever it accepts $\\sum_k s_k$, for all\n  scalars $s_1, \\dots, s_K$ with the weight $0$ on $E_1$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-328",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.64",
+   "title": "Small products",
+   "label": "proofs:prop:one-term-sufficient",
+   "file": "sections/s5-proofs.tex",
+   "line": 3172,
+   "end_line": 3184,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4301,
+     "end_line": 4347
+    }
+   ],
+   "cites": [
+    "proofs:thm:one-term-gap",
+    "thm:collapse",
+    "proofs:thm:diagonal-classes",
+    "proofs:lem:wires",
+    "proofs:rem:one-term-foci",
+    "proofs:lem:shifted"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "proofs:prop:focus-hb"
+   ],
+   "fingerprint": "e9ecbd5ca4356333",
+   "proof_fingerprint": "fc8002562de5c680",
+   "statement": "Let $\\foc$ be a one-term focus along $E_1$ without a gap and with\n$N_\\foc(E_1)$ not empty, and let $0 < \\kappa \\le 1$. For every $s^* \\in\nN_\\foc(E_1)$, let $\\foc$ accept every scalar other than $\\zs$ that lies\nbelow $\\kappa s^*$, coefficient by coefficient, and has a positive weight\non every configuration on which $s^*$ has one; and when $\\foc$ accepts\n$\\zs$, let it accept every scalar below $\\kappa s^*$. Let $\\sigma$ be a\nsum of clauses $w_j(s)$ with $\\lambda_j \\le 1$ at every leaf $j$ and\n$\\lambda_1 \\lambda_2 \\lambda_3 \\lambda_4 \\le \\kappa$, and, when $\\foc$\nrejects $\\zs$, with $\\lambda_j(c) > 0$ at every leaf $j$ and every ground\nterm $c$. Then $\\sigma$ is a uniform point of $D^* \\tm D$ for \\tgt\\\ntypes.",
+   "checks": []
+  },
+  {
+   "id": "LOG-329",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "5.65",
+   "title": "The focus $\\foc_{\\mathrm{hb}}$",
+   "label": "proofs:prop:focus-hb",
+   "file": "sections/s5-proofs.tex",
+   "line": 3206,
+   "end_line": 3230,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4349,
+     "end_line": 4510
+    }
+   ],
+   "cites": [
+    "proofs:thm:one-term-gap",
+    "proofs:thm:gain",
+    "proofs:prop:one-term-products",
+    "proofs:prop:one-term-sufficient",
+    "proofs:thm:one-term-anchor",
+    "proofs:lem:symmetries",
+    "interfaces:lem-scalars",
+    "lem:stars",
+    "proofs:lem:wires"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "c01abc369d4cd25f",
+   "proof_fingerprint": "d7ea6d1f0e774bac",
+   "statement": "The focus $\\foc_{\\mathrm{hb}}$ is a one-term focus along $[\\nil]$ with\nneither a gap nor an anchor, and it rejects $\\zs$. Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item A uniform point $\\sigma$ of $D^* \\tm D$ that is a sum of clauses\n  $w_j(s)$ is $\\pi$, or has $0 < P_\\sigma(a_1, a_2, b_1, b_2) \\le \\frac12$\n  for all ground terms $a_1$, $a_2$, $b_1$ and $b_2$ with $a_1 \\ne a_2$ or\n  $b_1 \\ne b_2$.\n\\item A sum $\\sigma$ of clauses $w_j(s)$ with $\\lambda_j \\le 1$ at every\n  leaf $j$, $\\lambda_1 \\lambda_2 \\lambda_3 \\lambda_4 \\le \\frac12$ and\n  $\\lambda_j(c) > 0$ at every leaf $j$ and every ground term $c$ is a\n  uniform point of $D^* \\tm D$.\n\\item As at $\\foc_{\\sy e/2}$, a series $\\sum_j \\theta_j w_j$, with\n  numbers $\\theta_1, \\dots, \\theta_4 \\ge 0$, is a uniform point of $D^*\n  \\tm D$ exactly when $0 < \\theta_j \\le 1$ at every leaf $j$ and the\n  product $\\theta_1 \\theta_2 \\theta_3 \\theta_4$ is at most $\\frac12$ or\n  equal to $1$.\n\\item The uniform points of $D^* \\tm D$ that are not sums of clauses\n  $w_j(s)$ are exactly the series of~(2) and~(3) of\n  Theorem~\\ref{proofs:thm:one-term-gap} with $\\rho > 0$.\n\\item For numbers $0 \\le \\lambda_d \\le \\frac12$, over the ground terms\n  $d$, with $\\sum_d \\lambda_d = 1$, the series $w_1 + w_2 + \\sum_d\n  \\lambda_d \\, w_3(d) + w_4$ is not a uniform point of $D^* \\tm D$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-237",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "5.66",
+   "title": "Symmetries",
+   "label": "proofs:lem:symmetries",
+   "file": "sections/s5-proofs.tex",
+   "line": 3264,
+   "end_line": 3270,
+   "section": "5.4",
+   "section_title": "The closed wire",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 4512,
+     "end_line": 4564
     }
    ],
    "cites": [
@@ -5222,6 +5355,8 @@
    "cited_by": [
     "proofs:thm:one-term-gap",
     "proofs:thm:one-term-anchor",
+    "proofs:prop:one-term-products",
+    "proofs:prop:focus-hb",
     "proofs:lem:leaves-without-wires",
     "proofs:prop:levelled-gap"
    ],
@@ -5234,12 +5369,12 @@
    "id": "LOG-238",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.64",
+   "number": "5.67",
    "title": "Leaves without wires",
    "label": "proofs:lem:leaves-without-wires",
    "file": "sections/s5-proofs.tex",
-   "line": 3147,
-   "end_line": 3161,
+   "line": 3280,
+   "end_line": 3294,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5248,8 +5383,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4314,
-     "end_line": 4352
+     "line": 4566,
+     "end_line": 4604
     }
    ],
    "cites": [
@@ -5272,12 +5407,12 @@
    "id": "LOG-239",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.65",
+   "number": "5.68",
    "title": "Wires at every leaf",
    "label": "proofs:cor:wires-every-leaf",
    "file": "sections/s5-proofs.tex",
-   "line": 3164,
-   "end_line": 3168,
+   "line": 3297,
+   "end_line": 3301,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5286,8 +5421,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4354,
-     "end_line": 4369
+     "line": 4606,
+     "end_line": 4621
     }
    ],
    "cites": [
@@ -5305,12 +5440,12 @@
    "id": "LOG-240",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.66",
+   "number": "5.69",
    "title": "Ground designs",
    "label": "proofs:cor:ground-designs",
    "file": "sections/s5-proofs.tex",
-   "line": 3178,
-   "end_line": 3186,
+   "line": 3311,
+   "end_line": 3319,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5319,8 +5454,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4354,
-     "end_line": 4369
+     "line": 4606,
+     "end_line": 4621
     }
    ],
    "cites": [
@@ -5343,12 +5478,12 @@
    "id": "LOG-241",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.67",
+   "number": "5.70",
    "title": "Scale factors give uniform points",
    "label": "proofs:prop:scale-points",
    "file": "sections/s5-proofs.tex",
-   "line": 3202,
-   "end_line": 3212,
+   "line": 3335,
+   "end_line": 3345,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5357,8 +5492,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4371,
-     "end_line": 4432
+     "line": 4623,
+     "end_line": 4684
     }
    ],
    "cites": [
@@ -5380,12 +5515,12 @@
    "id": "LOG-242",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.68",
+   "number": "5.71",
    "title": "A counting focus",
    "label": "proofs:rem:counting-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 3234,
-   "end_line": 3246,
+   "line": 3367,
+   "end_line": 3379,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5394,8 +5529,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4434,
-     "end_line": 4474
+     "line": 4686,
+     "end_line": 4726
     }
    ],
    "cites": [
@@ -5416,12 +5551,12 @@
    "id": "LOG-259",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.69",
+   "number": "5.72",
    "title": "A levelled register",
    "label": "proofs:lem:levelled-register",
    "file": "sections/s5-proofs.tex",
-   "line": 3263,
-   "end_line": 3272,
+   "line": 3396,
+   "end_line": 3406,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5430,8 +5565,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4476,
-     "end_line": 4543
+     "line": 4728,
+     "end_line": 4798
     }
    ],
    "cites": [
@@ -5442,24 +5577,25 @@
    "cites_sections": [],
    "cited_by": [
     "proofs:prop:five-conditions",
+    "proofs:prop:one-term-products",
     "proofs:thm:focus-lv",
     "proofs:prop:levelled-undecided"
    ],
-   "fingerprint": "b77823dd5d3746eb",
-   "proof_fingerprint": "795d22e29ff9e7fa",
-   "statement": "Let $\\foc$ meet the hypotheses of Theorem~\\ref{proofs:thm:gain}(4)\nand~\\textup{(N4)}, consider \\tgt\\ types, and let $\\sigma$ be a uniform\npoint of $D^* \\tm D$, $t$ a ground term, and $t_0 \\ne t_1$ ground terms.\nThen, for every levelled direction $(E, L)$, every number $0 \\le l \\le L$\nand all scalars $s_1, \\dots, s_K$ with the weight $0$ on $E$, $\\foc$\naccepts $l E + \\sum_k P^k s_k$ whenever it accepts $l E + \\sum_k s_k$,\nwhere $P := \\lambda_1(t) \\, \\lambda_2(t) \\, \\lambda_3(t_0) \\,\n\\lambda_4(t_1)$. So $P$ is $0$, $1$ or a levelled scale factor.",
+   "fingerprint": "fc497d87bdb04ad8",
+   "proof_fingerprint": "cf9b6cbed4a48a02",
+   "statement": "Let $\\foc$ meet the hypotheses of Theorem~\\ref{proofs:thm:gain}(4)\nand~\\textup{(N4)}, consider \\tgt\\ types, and let $\\sigma$ be a uniform\npoint of $D^* \\tm D$, $t$ a ground term, and $t_0 \\ne t_1$ ground terms.\nThen, for every levelled direction $(E, L)$, every number $0 \\le l \\le L$\nand all scalars $s_1, \\dots, s_K$ with the weight $0$ on $E$, $\\foc$\naccepts $l E + \\sum_k P^k s_k$ whenever it accepts $l E + \\sum_k s_k$,\nwhere $P := \\lambda_1(t) \\, \\lambda_2(t) \\, \\lambda_3(t_0) \\,\n\\lambda_4(t_1)$. So $P$ is $0$, $1$ or a levelled scale factor. The same\nholds without~\\textup{(N4)} when $\\sigma$ is a sum of clauses $w_j(s)$.",
    "checks": []
   },
   {
    "id": "LOG-320",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.70",
+   "number": "5.73",
    "title": "No levelled scale factor",
    "label": "proofs:cor:levelled-scale",
    "file": "sections/s5-proofs.tex",
-   "line": 3275,
-   "end_line": 3281,
+   "line": 3409,
+   "end_line": 3415,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5484,12 +5620,12 @@
    "id": "LOG-326",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.71",
+   "number": "5.74",
    "title": "The condition on $\\zs$",
    "label": "proofs:rem:levelled-zs",
    "file": "sections/s5-proofs.tex",
-   "line": 3302,
-   "end_line": 3310,
+   "line": 3436,
+   "end_line": 3444,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5498,8 +5634,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4545,
-     "end_line": 4568
+     "line": 4800,
+     "end_line": 4823
     }
    ],
    "cites": [
@@ -5519,12 +5655,12 @@
    "id": "LOG-321",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.72",
+   "number": "5.75",
    "title": "Levelled gaps",
    "label": "proofs:prop:levelled-gap",
    "file": "sections/s5-proofs.tex",
-   "line": 3315,
-   "end_line": 3321,
+   "line": 3449,
+   "end_line": 3455,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5533,8 +5669,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4570,
-     "end_line": 4605
+     "line": 4825,
+     "end_line": 4860
     }
    ],
    "cites": [
@@ -5556,12 +5692,12 @@
    "id": "LOG-322",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.73",
+   "number": "5.76",
    "title": "A focus decided along $\\emptyconf$",
    "label": "proofs:thm:focus-lv",
    "file": "sections/s5-proofs.tex",
-   "line": 3342,
-   "end_line": 3355,
+   "line": 3476,
+   "end_line": 3489,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5570,8 +5706,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4607,
-     "end_line": 4682
+     "line": 4862,
+     "end_line": 4937
     }
    ],
    "cites": [
@@ -5595,12 +5731,12 @@
    "id": "LOG-325",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.74",
+   "number": "5.77",
    "title": "A focus with levelled scale factors",
    "label": "proofs:prop:levelled-undecided",
    "file": "sections/s5-proofs.tex",
-   "line": 3371,
-   "end_line": 3379,
+   "line": 3505,
+   "end_line": 3513,
    "section": "5.4",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5609,8 +5745,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4684,
-     "end_line": 4748
+     "line": 4939,
+     "end_line": 5003
     }
    ],
    "cites": [
@@ -5630,12 +5766,12 @@
    "id": "LOG-197",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.75",
+   "number": "5.78",
    "title": "Registers",
    "label": "proofs:lem:registers",
    "file": "sections/s5-proofs.tex",
-   "line": 3569,
-   "end_line": 3585,
+   "line": 3703,
+   "end_line": 3719,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5644,8 +5780,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4762,
-     "end_line": 5163
+     "line": 5017,
+     "end_line": 5418
     }
    ],
    "cites": [
@@ -5667,12 +5803,12 @@
    "id": "LOG-252",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.76",
+   "number": "5.79",
    "title": "Fixed locks",
    "label": "proofs:rem:fixed-locks",
    "file": "sections/s5-proofs.tex",
-   "line": 3622,
-   "end_line": 3645,
+   "line": 3756,
+   "end_line": 3779,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5681,8 +5817,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5165,
-     "end_line": 5226
+     "line": 5420,
+     "end_line": 5481
     }
    ],
    "cites": [],
@@ -5697,12 +5833,12 @@
    "id": "LOG-196",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.77",
+   "number": "5.80",
    "title": "Shapes",
    "label": "proofs:lem:shape",
    "file": "sections/s5-proofs.tex",
-   "line": 3654,
-   "end_line": 3670,
+   "line": 3788,
+   "end_line": 3804,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5711,8 +5847,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5228,
-     "end_line": 5528
+     "line": 5483,
+     "end_line": 5783
     }
    ],
    "cites": [
@@ -5743,12 +5879,12 @@
    "id": "LOG-194",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.78",
+   "number": "5.81",
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3704,
-   "end_line": 3727,
+   "line": 3838,
+   "end_line": 3861,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5757,8 +5893,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5530,
-     "end_line": 5573
+     "line": 5785,
+     "end_line": 5828
     }
    ],
    "cites": [
@@ -5787,12 +5923,12 @@
    "id": "LOG-195",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.79",
+   "number": "5.82",
    "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 3739,
-   "end_line": 3770,
+   "line": 3873,
+   "end_line": 3904,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5801,8 +5937,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5575,
-     "end_line": 5659
+     "line": 5830,
+     "end_line": 5914
     }
    ],
    "cites": [
@@ -5824,12 +5960,12 @@
    "id": "LOG-198",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.80",
+   "number": "5.83",
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 3796,
-   "end_line": 3816,
+   "line": 3930,
+   "end_line": 3950,
    "section": "5.5",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -5838,8 +5974,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5661,
-     "end_line": 5693
+     "line": 5916,
+     "end_line": 5948
     }
    ],
    "cites": [
@@ -5856,12 +5992,12 @@
    "id": "LOG-243",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.81",
+   "number": "5.84",
    "title": "Shapes at $\\foc_{[1, \\infty)}$",
    "label": "proofs:lem:half-line-shape",
    "file": "sections/s5-proofs.tex",
-   "line": 3853,
-   "end_line": 3862,
+   "line": 3987,
+   "end_line": 3996,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5870,8 +6006,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5718,
-     "end_line": 5791
+     "line": 5973,
+     "end_line": 6046
     }
    ],
    "cites": [
@@ -5895,12 +6031,12 @@
    "id": "LOG-244",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.82",
+   "number": "5.85",
    "title": "Proof nets at $\\foc_{[1, \\infty)}$",
    "label": "proofs:thm:half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 3881,
-   "end_line": 3888,
+   "line": 4015,
+   "end_line": 4022,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5909,8 +6045,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5793,
-     "end_line": 5860
+     "line": 6048,
+     "end_line": 6115
     }
    ],
    "cites": [
@@ -5933,12 +6069,12 @@
    "id": "LOG-245",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.83",
+   "number": "5.86",
    "title": "Walk bound",
    "label": "proofs:lem:walk-bound",
    "file": "sections/s5-proofs.tex",
-   "line": 3922,
-   "end_line": 3932,
+   "line": 4056,
+   "end_line": 4066,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5947,8 +6083,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5862,
-     "end_line": 5899
+     "line": 6117,
+     "end_line": 6154
     }
    ],
    "cites": [
@@ -5968,12 +6104,12 @@
    "id": "LOG-246",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.84",
+   "number": "5.87",
    "title": "The shape is not enough",
    "label": "proofs:rem:walk-witness",
    "file": "sections/s5-proofs.tex",
-   "line": 3944,
-   "end_line": 3956,
+   "line": 4078,
+   "end_line": 4090,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -5982,8 +6118,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5901,
-     "end_line": 5947
+     "line": 6156,
+     "end_line": 6202
     }
    ],
    "cites": [
@@ -6003,12 +6139,12 @@
    "id": "LOG-247",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.85",
+   "number": "5.88",
    "title": "Linkable leaves",
    "label": "proofs:thm:linkable",
    "file": "sections/s5-proofs.tex",
-   "line": 3971,
-   "end_line": 3981,
+   "line": 4105,
+   "end_line": 4115,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6017,8 +6153,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5957,
-     "end_line": 5988
+     "line": 6212,
+     "end_line": 6243
     }
    ],
    "cites": [
@@ -6041,12 +6177,12 @@
    "id": "LOG-248",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.86",
+   "number": "5.89",
    "title": "Budgets",
    "label": "proofs:lem:budgets",
    "file": "sections/s5-proofs.tex",
-   "line": 4003,
-   "end_line": 4015,
+   "line": 4137,
+   "end_line": 4149,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6055,8 +6191,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5990,
-     "end_line": 6021
+     "line": 6245,
+     "end_line": 6276
     }
    ],
    "cites": [
@@ -6076,12 +6212,12 @@
    "id": "LOG-249",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.87",
+   "number": "5.90",
    "title": "True sets of leaves",
    "label": "proofs:cor:true-sets",
    "file": "sections/s5-proofs.tex",
-   "line": 4018,
-   "end_line": 4024,
+   "line": 4152,
+   "end_line": 4158,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6090,8 +6226,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6023,
-     "end_line": 6037
+     "line": 6278,
+     "end_line": 6292
     }
    ],
    "cites": [
@@ -6112,12 +6248,12 @@
    "id": "LOG-250",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.88",
+   "number": "5.91",
    "title": "Kill tests",
    "label": "proofs:lem:kill",
    "file": "sections/s5-proofs.tex",
-   "line": 4042,
-   "end_line": 4056,
+   "line": 4176,
+   "end_line": 4190,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6126,8 +6262,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6039,
-     "end_line": 6086
+     "line": 6294,
+     "end_line": 6341
     }
    ],
    "cites": [
@@ -6147,12 +6283,12 @@
    "id": "LOG-251",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.89",
+   "number": "5.92",
    "title": "$D^* \\tm D$ again",
    "label": "proofs:rem:d-half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 4065,
-   "end_line": 4080,
+   "line": 4199,
+   "end_line": 4214,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6176,12 +6312,12 @@
    "id": "LOG-253",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.90",
+   "number": "5.93",
    "title": "A formula with eight leaves",
    "label": "proofs:thm:frontier",
    "file": "sections/s5-proofs.tex",
-   "line": 4103,
-   "end_line": 4117,
+   "line": 4237,
+   "end_line": 4251,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6190,8 +6326,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6099,
-     "end_line": 6153
+     "line": 6354,
+     "end_line": 6408
     }
    ],
    "cites": [
@@ -6208,12 +6344,12 @@
    "id": "LOG-254",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.91",
+   "number": "5.94",
    "title": "Answers with yes",
    "label": "proofs:lem:positive-answers",
    "file": "sections/s5-proofs.tex",
-   "line": 4130,
-   "end_line": 4143,
+   "line": 4264,
+   "end_line": 4277,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6222,8 +6358,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6155,
-     "end_line": 6189
+     "line": 6410,
+     "end_line": 6444
     }
    ],
    "cites": [],
@@ -6238,12 +6374,12 @@
    "id": "LOG-255",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.92",
+   "number": "5.95",
    "title": "Three types that answer no",
    "label": "proofs:rem:answer-no",
    "file": "sections/s5-proofs.tex",
-   "line": 4149,
-   "end_line": 4158,
+   "line": 4283,
+   "end_line": 4292,
    "section": "5.6",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -6252,8 +6388,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6191,
-     "end_line": 6245
+     "line": 6446,
+     "end_line": 6500
     }
    ],
    "cites": [
@@ -6272,12 +6408,12 @@
    "id": "LOG-070",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.93",
+   "number": "5.96",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 4225,
-   "end_line": 4235,
+   "line": 4359,
+   "end_line": 4369,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -6286,8 +6422,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6249,
-     "end_line": 6291
+     "line": 6504,
+     "end_line": 6546
     }
    ],
    "cites": [
@@ -6309,12 +6445,12 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.94",
+   "number": "5.97",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 4270,
-   "end_line": 4284,
+   "line": 4404,
+   "end_line": 4418,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -6323,8 +6459,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6293,
-     "end_line": 6314
+     "line": 6548,
+     "end_line": 6569
     }
    ],
    "cites": [
@@ -6344,12 +6480,12 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.95",
+   "number": "5.98",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 4305,
-   "end_line": 4312,
+   "line": 4439,
+   "end_line": 4446,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -6358,8 +6494,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6316,
-     "end_line": 6334
+     "line": 6571,
+     "end_line": 6589
     }
    ],
    "cites": [
@@ -6381,12 +6517,12 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.96",
+   "number": "5.99",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 4320,
-   "end_line": 4327,
+   "line": 4454,
+   "end_line": 4461,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -6395,8 +6531,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6336,
-     "end_line": 6388
+     "line": 6591,
+     "end_line": 6643
     }
    ],
    "cites": [
@@ -6417,12 +6553,12 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.97",
+   "number": "5.100",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 4414,
-   "end_line": 4426,
+   "line": 4548,
+   "end_line": 4560,
    "section": "5.7",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -6431,8 +6567,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6528,
-     "end_line": 6550
+     "line": 6783,
+     "end_line": 6805
     }
    ],
    "cites": [

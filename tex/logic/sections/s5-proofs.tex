@@ -3119,6 +3119,139 @@ Theorem~\ref{proofs:thm:gain}(4)(b) at $\foc_{\mathrm{ot}}$, with the
 scalar $[\sy e]$, has the outcome $P [\sy e]$, so $P > 0$. Part~(3) holds
 as every plain term of an interaction passes to its residual.
 
+Without a gap and without an anchor, the twisted and the split registers
+still read products of the weights $\lambda_j(c)$, but only through the
+scalars $P s^*$ with $s^* \in N_\foc(E_1)$. Let $\Pi_\foc$ be the set of
+the numbers $0 < P \le 1$ such that $\foc$ accepts $P s^*$ for every $s^*
+\in N_\foc(E_1)$, together with $0$ when $\foc$ accepts $\zs$. For a
+series $\sigma$ and ground terms $a_1$, $a_2$, $b_1$ and $b_2$, let
+\begin{leftdisplay}
+&P_\sigma(a_1, a_2, b_1, b_2) := \lambda_1(a_1) \, \lambda_2(a_2) \,
+  \lambda_3(b_1) \, \lambda_4(b_2),
+\end{leftdisplay}
+the weight that $\sigma$ gives, by Lemma~\ref{proofs:lem:wires}, to a
+class with one link at each leaf of $D$ whose arguments are these terms.
+By Theorem~\ref{proofs:thm:gain}(4), every uniform point is $\rho E_1$
+plus a sum of clauses $w_j(s)$. For $\rho > 0$ the proof of
+Theorem~\ref{proofs:thm:one-term-anchor} needs no anchor (see
+Proposition~\ref{proofs:prop:focus-hb}(4) below); for $\rho = 0$ the
+products $P_\sigma$ are constrained as follows.
+
+\begin{proposition}[Products at one-term foci]\label{proofs:prop:one-term-products}
+Let $\foc$ be a one-term focus along $E_1$ with $N_\foc(E_1)$ not empty,
+and consider \tgt\ types. Let $\sigma$ be a uniform point of $D^* \tm D$
+that is a sum of clauses $w_j(s)$, and let $b_1 \ne b_2$ be ground terms.
+\begin{enumerate}
+\item For all ground terms $a_1$ and $a_2$, the numbers $P_\sigma(a_1,
+  a_2, b_1, b_2)$ and $P_\sigma(b_1, b_2, a_1, a_2)$ lie in $\Pi_\foc$.
+\item Let $c_1, \dots, c_n$ be distinct ground terms, and $d_1, \dots,
+  d_n$ ground terms with $d_i = c_i$ for every $i$, or with the $2 n$
+  terms $c_i$ and $d_i$ distinct; and let $\alpha_1, \dots, \alpha_n > 0$
+  with $\sum_i \alpha_i = 1$. Then $\sum_i \alpha_i P_\sigma(c_i, d_i,
+  b_1, b_2)$ and $\sum_i \alpha_i P_\sigma(b_1, b_2, c_i, d_i)$ lie in
+  $\Pi_\foc$.
+\item For every ground term $c$, each of the numbers $P := P_\sigma(c, c,
+  b_1, b_2)$ and $P := P_\sigma(b_1, b_2, c, c)$ is such that $\foc$
+  accepts $\sum_k P^k s_k$ whenever it accepts $\sum_k s_k$, for all
+  scalars $s_1, \dots, s_K$ with the weight $0$ on $E_1$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Part~(1) reads the twisted register of the proof of
+Theorem~\ref{proofs:thm:one-term-gap}, with $t_0 = 1$ and every $s^* \in
+N_\foc(E_1)$, in both orientations; part~(2) reads the split registers of
+the proof of Theorem~\ref{proofs:thm:one-term-anchor}, which use the
+anchor only as a scalar of $N_\foc(E_1)$; and part~(3) is
+Lemma~\ref{proofs:lem:levelled-register} along the levelled direction
+$(E_1, 0)$, in its form for sums of clauses $w_j(s)$, as one-term foci
+need not meet~(N4) (Corollary~\ref{proofs:cor:one-term}). Small products
+are also enough, when $\foc$ accepts the scalars below those of
+$N_\foc(E_1)$.
+
+\begin{proposition}[Small products]\label{proofs:prop:one-term-sufficient}
+Let $\foc$ be a one-term focus along $E_1$ without a gap and with
+$N_\foc(E_1)$ not empty, and let $0 < \kappa \le 1$. For every $s^* \in
+N_\foc(E_1)$, let $\foc$ accept every scalar other than $\zs$ that lies
+below $\kappa s^*$, coefficient by coefficient, and has a positive weight
+on every configuration on which $s^*$ has one; and when $\foc$ accepts
+$\zs$, let it accept every scalar below $\kappa s^*$. Let $\sigma$ be a
+sum of clauses $w_j(s)$ with $\lambda_j \le 1$ at every leaf $j$ and
+$\lambda_1 \lambda_2 \lambda_3 \lambda_4 \le \kappa$, and, when $\foc$
+rejects $\zs$, with $\lambda_j(c) > 0$ at every leaf $j$ and every ground
+term $c$. Then $\sigma$ is a uniform point of $D^* \tm D$ for \tgt\
+types.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) follows the converse in
+the proof of Theorem~\ref{proofs:thm:one-term-gap}. In an open
+interpretation, an outcome $o$ with $o(E_1) > 0$ becomes a multiple of
+$E_1$ with a weight at most $o(E_1)$. An outcome $o \in N_\foc(E_1)$ has
+the literal-free sum $\zs$, and each of its classes has a link at each
+leaf, by Steps~1 and~2 of the proof of
+Theorem~\ref{proofs:thm:diagonal-classes}, which use only~(a) to~(d) and
+not whether $\foc$ accepts $\zs$; so by Lemma~\ref{proofs:lem:wires} it
+becomes a scalar below $\kappa o$. When every $\lambda_j(c)$ is positive,
+every class keeps a positive weight, as in
+Remark~\ref{proofs:rem:one-term-foci}(2).
+
+At the following focus, with neither a gap nor an anchor, the two
+propositions decide the leaf scalings, and leave a family of series open
+between them. Let $\foc_{\mathrm{hb}}$ accept exactly the scalars $\lambda [\nil]$ for
+$\lambda > 0$, and $\lambda [\sy e]$ for $0 < \lambda \le \frac12$ and for
+$\lambda = 1$; it is $\foc_{\sy e/2}$ without the multiples of
+$\emptyconf$.
+
+\begin{proposition}[The focus $\foc_{\mathrm{hb}}$]\label{proofs:prop:focus-hb}
+The focus $\foc_{\mathrm{hb}}$ is a one-term focus along $[\nil]$ with
+neither a gap nor an anchor, and it rejects $\zs$. Consider \tgt\ types.
+\begin{enumerate}
+\item A uniform point $\sigma$ of $D^* \tm D$ that is a sum of clauses
+  $w_j(s)$ is $\pi$, or has $0 < P_\sigma(a_1, a_2, b_1, b_2) \le \frac12$
+  for all ground terms $a_1$, $a_2$, $b_1$ and $b_2$ with $a_1 \ne a_2$ or
+  $b_1 \ne b_2$.
+\item A sum $\sigma$ of clauses $w_j(s)$ with $\lambda_j \le 1$ at every
+  leaf $j$, $\lambda_1 \lambda_2 \lambda_3 \lambda_4 \le \frac12$ and
+  $\lambda_j(c) > 0$ at every leaf $j$ and every ground term $c$ is a
+  uniform point of $D^* \tm D$.
+\item As at $\foc_{\sy e/2}$, a series $\sum_j \theta_j w_j$, with
+  numbers $\theta_1, \dots, \theta_4 \ge 0$, is a uniform point of $D^*
+  \tm D$ exactly when $0 < \theta_j \le 1$ at every leaf $j$ and the
+  product $\theta_1 \theta_2 \theta_3 \theta_4$ is at most $\frac12$ or
+  equal to $1$.
+\item The uniform points of $D^* \tm D$ that are not sums of clauses
+  $w_j(s)$ are exactly the series of~(2) and~(3) of
+  Theorem~\ref{proofs:thm:one-term-gap} with $\rho > 0$.
+\item For numbers $0 \le \lambda_d \le \frac12$, over the ground terms
+  $d$, with $\sum_d \lambda_d = 1$, the series $w_1 + w_2 + \sum_d
+  \lambda_d \, w_3(d) + w_4$ is not a uniform point of $D^* \tm D$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Here $\Pi_{\foc_{\mathrm{hb}}} = (0, \frac12] \cup \{1\}$. In~(1), a
+product $1$ mixed in a split register with a product at most $\frac12$,
+with the weights $\frac34$ and $\frac14$, would give a number in $(\frac34,
+\frac78]$; so a product $1$ spreads to all pairs of terms, and then
+$\sigma = \pi$. Part~(2) is Proposition~\ref{proofs:prop:one-term-sufficient}
+with $\kappa = \frac12$, and~(3) follows from~(1) and~(2), as every
+product $P_\sigma$ of $\sum_j \theta_j w_j$ is $\theta_1 \theta_2 \theta_3
+\theta_4$. In~(4), the proof of Theorem~\ref{proofs:thm:one-term-anchor}
+uses the anchor only for $\rho = 0$, so~(4) holds at every one-term focus
+without a gap and with $N_\foc(E_1)$ not empty. When every $\lambda_d$ is
+positive, the series of~(5) has the products $P_\sigma(a_1, a_2, b_1, b_2)
+= \lambda_{b_1} \le \frac12$, so~(1) does not exclude it, and $\lambda_3 =
+1$, so~(2) does not apply. A register with a free variable in place of the
+terms $c$ and $d$ of the twisted register excludes its image under
+$\sigma^{(13)(24)}$, which has the clauses $\lambda_d \, w_1(d)$: the
+outcome $[\sy e]$ has two classes of weight $\frac12$, whose arguments at
+the leaf $1$ are a variable and a ground term $c$, and it becomes
+$\frac12 (1 + \lambda_c) [\sy e]$. Between~(1) and~(2) lie the sums of
+clauses $w_j(s)$ whose products $P_\sigma$ at pairs of distinct terms all
+lie in $(0, \frac12]$ while $\lambda_1 \lambda_2 \lambda_3 \lambda_4 >
+\frac12$; apart from~(5), these are open (Section~\ref{sec:open}).
+
 \paragraph{Leaves without wires.} Write $\sy a'_j$ for the symbol of the
 leaf of $D^*$ that dualises the leaf $j$ of $D$. For a series $\sigma$ on
 the interface of $D^* \tm D$, let $\sigma^{(12)}$ be $\sigma$ with $\sy
@@ -3268,7 +3401,8 @@ Then, for every levelled direction $(E, L)$, every number $0 \le l \le L$
 and all scalars $s_1, \dots, s_K$ with the weight $0$ on $E$, $\foc$
 accepts $l E + \sum_k P^k s_k$ whenever it accepts $l E + \sum_k s_k$,
 where $P := \lambda_1(t) \, \lambda_2(t) \, \lambda_3(t_0) \,
-\lambda_4(t_1)$. So $P$ is $0$, $1$ or a levelled scale factor.
+\lambda_4(t_1)$. So $P$ is $0$, $1$ or a levelled scale factor. The same
+holds without~\textup{(N4)} when $\sigma$ is a sum of clauses $w_j(s)$.
 \end{lemma}
 % status: by hand, proof in the paper
 

@@ -610,3 +610,12 @@ label = "proofs:prop:levelled-undecided"
 
 [LOG-326]
 label = "proofs:rem:levelled-zs"
+
+[LOG-327]
+label = "proofs:prop:one-term-products"
+
+[LOG-328]
+label = "proofs:prop:one-term-sufficient"
+
+[LOG-329]
+label = "proofs:prop:focus-hb"
