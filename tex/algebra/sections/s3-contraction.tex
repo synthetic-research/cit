@@ -206,7 +206,7 @@ $(\phi_V, \phi^F, N_\phi)$ of
 \item an injection $\phi^F \colon F_Y \to F_X$ that keeps types, with
   $\phi_V(\partial\phi^F(f)) = \partial f$ for every flag $f$ of $Y$;
 \item a set $N_\phi$ of disjoint pairs of flags of complementary types, the
-  \emph{ghost edges}, that covers $F_X \setminus \phi^F(F_Y)$, the two
+  \emph{ghost edges}, whose union is $F_X \setminus \phi^F(F_Y)$, the two
   flags of each pair having the same image under $\phi_V \circ \partial$.
 \end{itemize}
 Morphisms compose by $(\psi\phi)_V := \psi_V\phi_V$,
@@ -268,7 +268,9 @@ of basis are decompositions of objects \cite[Remark~1.2]{KaufmannWard2017}.
 \begin{enumerate}
 \item $(\mathbf{V}_{\Types}, \mathbf{G}_{\Types}, \imath)$ is a Feynman
   category. The subcategory $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ contains the
-  isomorphisms and is closed under composition and disjoint union.
+  isomorphisms and is closed under composition and disjoint union, and
+  $(\mathbf{V}_{\Types}, \mathbf{G}^{\mathrm{ctd}}_{\Types}, \imath)$ is a
+  Feynman category as well.
 \item Every morphism is the disjoint union of its one-comma generators, one
   over each vertex of its target, and a one-comma generator
   $\phi \colon X \to *_{(S,t)}$ factors as
