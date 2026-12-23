@@ -498,7 +498,7 @@ flowchart LR
 
   Only the inversion is one theorem: masking, I Thm 6.15, and I Thm 6.18 for derivation systems [paper]. The other two steps are proved separately in each instance (F6 corrects this sentence; see below):
   - I Thm 6.20 (STR-120), for weights;
-  - I Thm 6.33 (STR-133), for counts, the cancellative case, with its own triangular inversion;
+  - I Thm 6.38 (STR-133), for counts, the cancellative case, with its own triangular inversion;
   - IV Thms 4.8 and 4.12 (RES-026, RES-030), at foci, whose proofs apply I Thm 6.15;
   - the Lean normal forms at three foci, proved separately;
   - #674's boundary full abstraction for counters.
@@ -527,7 +527,7 @@ flowchart LR
   - II Def 5.21 states Paper I's (P1) and (P2) [paper].
   - (P1) is Prog's typing condition and (X2)'s side condition, which is exact [Lean: #679 `Series.staging_iff`].
   - (P2) holds automatically under completeness and can be localised to A ∖ B [paper: I Prop 4.24(1), II Cor 5.24].
-  - For A ⊆ B, (P1) relaxes to separation (I Thm 7.8, STR-400) [paper]: whenever separation fails, staging fails for programmes with the same requirements, as I Prop 4.24(5) shows for (P2).
+  - For A ⊆ B, (P1) relaxes to separation from X on A (I Thm 7.8, STR-400) [paper]: whenever separation fails, staging fails for programmes with the same requirements, as I Prop 4.24(5) shows for (P2).
 - **One obstruction:** I Thm 8.3 (STR-160), III Ex 2.12 (LOG-012) and II Ex 5.25(2) (ALG-066). II Cor 5.20 (ALG-061) explains it: structural maximality is completeness after a freezing computed from the whole programme [paper; the unification is hand].
 
 **I9. The trace and the wires law.**
@@ -581,7 +581,7 @@ flowchart LR
   - a bound for balanced rules with variables [paper: IV Thms 5.5 and 5.6];
   - exact through exterior powers [paper: IV Thm 5.9].
 - **Cycle rank at least 2** gives factorial growth [paper: III Lemma 6.8, Thm 6.9].
-- **Weights refined by cycle rank** (I Rem B.9, STR-239) determine, for each V and r, the number of minimal interactions with V instances and cycle rank r, and so decide when the closed classes of two plain programmes, finite in each degree, are equivalent. Tag splits read them off the weights alone: the closed classes of two plain programmes, finite in each degree, are equivalent exactly when every tag split of the two has the same weights in each degree (I Cor B.10, STR-240). On two classes of ground plain programmes the weights decide without splitting (I Prop B.15, STR-241), through two analytic lemmas: exponentially small functions (I Lemma B.16, STR-242) and a rigid function (I Lemma B.17, STR-243) [paper]. Tag splitting is a concrete probe for the observability of closed classes (I7): two such programmes with equal weights are told apart, if at all, by the weights of a tag split (I Cor B.10).
+- **Weights refined by cycle rank** (I Rem B.10, STR-239) determine, for each V and r, the number of minimal interactions with V instances and cycle rank r, and so decide when the closed classes of two plain programmes, finite in each degree, are equivalent. Tag splits read them off the weights alone: the closed classes of two plain programmes, finite in each degree, are equivalent exactly when every tag split of the two has the same weights in each degree (I Cor B.11, STR-240). On two classes of ground plain programmes the weights decide without splitting (I Prop B.21, STR-241), through two analytic lemmas: exponentially small functions (I Lemma B.22, STR-242) and a rigid function (I Lemma B.23, STR-243) [paper]. Tag splitting is a concrete probe for the observability of closed classes (I7): two such programmes with equal weights are told apart, if at all, by the weights of a tag split (I Cor B.11).
 - **Lean:**
   - the matrix law Σ tr(Ωᵏ)/k = −log det(1 − Ω) is in #674;
   - only finiteness is on main.
@@ -820,7 +820,7 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 - II Cor 4.8 (ALG-034);
 - III (X1).
 
-**The merging step** (I Lemma A.11, STR-401) [paper]. Merging the indices of a programme given by a skeletal presentation with trivial groups, along a map that adds their weights, keeps the groupoid weights beside every programme, degree by degree. It carries I Thm 6.9(2) (STR-109), Prop 6.25(1) (STR-124), Thm 6.28(2) (STR-253) and Lemma A.15 (STR-255).
+**The merging step** (I Lemma A.11, STR-401) [paper]. Merging the indices of a programme given by a skeletal presentation with trivial groups, along a map that keeps degrees and adds their weights, keeps the groupoid weight of every set of interactions closed under isomorphism and of its preimage, beside every programme, degree by degree. It carries I Thm 6.9(2) (STR-109), Prop 6.25(1) (STR-124), Thm 6.28(2) (STR-253) and Lemma A.15 (STR-255).
 
 **Lean:**
 - #679 `Programme.Presents.execution_eq`;

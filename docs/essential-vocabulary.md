@@ -486,7 +486,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - for every programme W with no literal of its requirement on H, the executions on Sym of X + W and of Y + W, under completeness, have the same series;
     - u_Z and u_V agree once every masked pattern is set to 0.
   - **Plain programmes suffice.** It is enough to take as W the empty programme, and one plain programme W_K for each nonempty class K of lists of literals not on H.
-- **I Thm 6.33 (STR-133), full abstraction for counts.** [checked]
+- **I Thm 6.38 (STR-133), full abstraction for counts.** [checked]
   - **Setting.** Let X and Y be programmes, H a set of symbols, and X′ and Y′ their executions on H under completeness.
   - **Hypotheses.**
     - X′ and Y′ are finite in each degree: each clause has finitely many symmetries, and there are finitely many classes of each degree. This holds when X and Y are finite in each degree.
@@ -496,7 +496,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
      - for every programme W with no literal of its requirement on H, X + W and Y + W, executed on Sym under completeness, have the same counts by degree: for each class and degree, the same number of classes of clauses;
      - X′ and Y′ have the same character with labels forgotten.
   2. Suppose moreover that the values are ground, and that infinitely many symbols outside H occur in none of them. Then plain programmes with no literal on H suffice as W.
-- **I Cor 6.34 (STR-134), counts and weights together.** [checked] Under the hypotheses of I Thm 6.33, the following are equivalent:
+- **I Cor 6.53 (STR-134), counts and weights together.** [checked] Under the hypotheses of I Thm 6.38, the following are equivalent:
   - X + W and Y + W have the same counts by degree and the same series, for every such W;
   - X′ and Y′, with labels forgotten, have the same character and the same series.
 

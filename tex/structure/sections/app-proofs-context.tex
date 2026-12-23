@@ -1102,7 +1102,7 @@ $v$ of $\Pat$, at their patterns $q_v$.
 \begin{proof}
 By Lemma~\ref{context:lem-closure}(1), with $Z := \Pat_u$ and the set of
 all literals as the requirement, the interactions over $\Pat_u + W$
-accepted on $\Sym$ under completeness correspond to the separated ones over
+accepted on $\Sym$ under completeness correspond to the sparse ones over
 $\Pat_u^* + W$, with the same degrees, residuals up to variants, weights
 and isomorphisms. An object $C$ of $\Pat_u^*$ is an interaction over
 $\Pat_u$, admissible on $\Sym$, connected and solvable; its values,
@@ -1116,8 +1116,8 @@ weight of $C$ becoming $w(C)/|\Aut(C)|$. For each $C$, fix a variant
 $s_C \colon r(C) \to L$ onto the list $L$ of $q_C$ in $\Pat_u$, a morphism
 of $\Rc$, both lists being labelled by themselves. Moving links along the
 $s_C$ keeps acceptance, residuals up to variants and degrees
-(Lemma~\ref{lem:transport}), and sends the separated interactions to the
-sparse ones and back. The objects
+(Lemma~\ref{lem:transport}), and sends the sparse interactions over
+$\Pat_u^* + W$ to those over $\Pat_{\hat u} + W$ and back. The objects
 with the pattern $q$ are the single instance of $q$, with a trivial
 automorphism group and the weight $u(q)$, and the derivations of $q$; so
 their weights add up to $\hat u(q)$, and
@@ -2092,19 +2092,19 @@ as before Theorem~\ref{context:thm-sm-counts}.
 
 \begin{lemma}[Linked closures]\label{context:lem-closure}
 Let $Z$ and $W$ be programmes and $\selr$ a requirement. Call an
-interaction over $Z^* + W$ \emph{separated} when none of its links joins
+interaction over $Z^* + W$ \emph{sparse} when none of its links joins
 two occurrences of instances of $Z^*$.
 \begin{enumerate}
 \item Replacing each instance of $Z^*$ by a copy of its interaction, with
   each link at one of its occurrences moved to the occurrence of the copy
   that this occurrence stands for, is an equivalence from the groupoid of
-  the separated interactions over $Z^* + W$ accepted on $\Sym$ relative to
+  the sparse interactions over $Z^* + W$ accepted on $\Sym$ relative to
   $\selr$ onto that of the interactions over $Z + W$ accepted on $\Sym$
   relative to $\selr$. It keeps the residuals, up to variants, the
   degrees and the weights.
 \item Let $Z = X_H$, $\Omega$ a set of public literals, $W$ a programme
   free of $H$ with the requirement $\Req(\Omega)$, and
-  $\selr := \Req(X) \cup \Req(\Omega)$. In a separated interaction over
+  $\selr := \Req(X) \cup \Req(\Omega)$. In a sparse interaction over
   $Z^* + W$ accepted on $\Sym$ relative to $\selr$, an occurrence is linked
   exactly when its label lies in $\selr$; a label of $Z^*$ lies there
   exactly when it is a public literal in
@@ -2123,7 +2123,7 @@ admissible on $\Sym$, connected and solvable, as its equations are among
 those of $\Gamma$: an object of $Z^*$. Replacing each component $\delta$ by
 one instance of $Z^*$ with the object $\delta$, and moving each other link
 at an occurrence of $\delta$ to the position of its residual that this
-occurrence is, gives a separated interaction $\bar\Gamma$, with the same
+occurrence is, gives a sparse interaction $\bar\Gamma$, with the same
 labels at the links, so admissible, and connected. The equations of
 $\Gamma$ are those of the components, $E_{\mathrm{in}}$, which share no
 variable, and the others, $E_{\mathrm{out}}$. By
@@ -2140,7 +2140,7 @@ link inside a component uses, with the same labels and the same other
 links, so $\bar\Gamma$ is complete relative to $\selr$ exactly when $\Gamma$
 is. Replacing each instance of $Z^*$ by a copy of its interaction inverts
 this, up to the names of the instances, and the same arguments, read
-backwards, show that the replacement of a separated accepted interaction is
+backwards, show that the replacement of a sparse accepted interaction is
 accepted, its components being the copies. An isomorphism of interactions
 over $Z + W$ maps instances of $Z$ to instances of $Z$ and links between
 them to such links, hence components to components, and is on each an
@@ -2149,7 +2149,7 @@ isomorphism of the collapsed interactions, and conversely. Degrees add and
 weights multiply, as the degree and the weight of an object of $Z^*$ are
 the sum and the product of those of its instances.
 
-(2) In a separated interaction, the partner of an occurrence of an
+(2) In a sparse interaction, the partner of an occurrence of an
 instance of $Z^*$ is an occurrence of $W$, and the partner of an
 occurrence of $W$ is an occurrence of $W$ or of $Z^*$, whose labels are
 labels of $Z$. The labels of linked occurrences are complementary, so a
@@ -4512,7 +4512,7 @@ set $\Omega$ of its literal labels, which are public; let
 $\selr := \Req(X) \cup \Req(\Omega)$. Corollary~\ref{cor:laws}(3) gives
 $(X + W)_{\Sym} \simeq (Z + W)_{\Sym}$, and
 Lemma~\ref{context:lem-closure}(1) identifies the classes of the latter,
-with their residuals and degrees, with those of the separated interactions
+with their residuals and degrees, with those of the sparse interactions
 over $Z^* + W$ accepted on $\Sym$ relative to $\selr$; likewise for $Y$ and
 $V$, relative to $\Req(Y) \cup \Req(\Omega)$. By
 Lemma~\ref{context:lem-closure}(2), when
@@ -4525,7 +4525,7 @@ $V^*$ over a list $K$.
 remark after Lemma~\ref{context:lem-linked}, applied to $Z^* + W$ with its
 full subgroupoid on the classes of $\mathcal{S}$, which is finite in each
 degree, and with the parts $Z^*$ and the classes of $W$, gives the number
-of the separated classes of degree $n$ over a list that meet exactly the
+of the sparse classes of degree $n$ over a list that meet exactly the
 classes $\mathcal{S}$ of $W$: a sum over the marked shapes $\Gamma$ of
 $\frac{1}{|\Aut_{\mathrm{lk}}(\Gamma)|} \sum_{(\phi, g)}$ of the
 coefficient of $z^n$ in a product over the cycles of $\phi$, whose factor
@@ -4561,7 +4561,7 @@ $T_\kappa$ is the plain programme with the clauses
 $[\opp{\ell_j}, \sy m_j(U_j)]$, $j \in J$; its target is the list of the
 terms $(\sy m_{\kappa(r)}(U_{\kappa(r)}[\sigma_r]) \mid \sy m_{\kappa(r)}(U_{\kappa(r)}))$,
 $r \in S$, followed by the positions of $K$ outside $S$. It is one of the
-plain contexts of (2). Let $\Gamma$ be a separated interaction over
+plain contexts of (2). Let $\Gamma$ be a sparse interaction over
 $Z^* + T_\kappa$, accepted on $\Sym$ relative to $\Req(X) \cup
 \Req(T_\kappa)$, with a residual that is a variant of the target. Each
 literal $\opp{\ell_j}$ has the partner $\ell_j$, a public label of $X$ or
@@ -4670,7 +4670,7 @@ $L^\tau$; its target $T$ consists of the $h$ markers and the positions of
 $K$ outside $C$, with their values and labels. Its literals $\opp{v_r}$
 have the partners $\ell_r$, labels of $Z$ or of $V$, so they lie in $Q_X$
 and are required, as are its literals on $\sy b$. Let $\Gamma$ be a
-separated interaction over $Z^* + W$, accepted on $\Sym$ relative to
+sparse interaction over $Z^* + W$, accepted on $\Sym$ relative to
 $\Req(X) \cup \Req(W)$, with a residual that is a variant of $T$. As in the
 proof of Lemma~\ref{context:lem-readings}(3), as only the instances of $W$
 carry $\sy c$, $\Gamma$ has $h$ instances of $W$, linked along $\sy b$ in

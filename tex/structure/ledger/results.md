@@ -142,31 +142,31 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-251](#str-251) | Definition 6.26 | Forced positions |  |  | [sections/s6-context.tex:1284](../sections/s6-context.tex#L1284) |
 | [STR-252](#str-252) | Proposition 6.27 | Forced positions are always linked | by hand |  | [sections/s6-context.tex:1311](../sections/s6-context.tex#L1311) |
 | [STR-253](#str-253) | Theorem 6.28 | Weights under structural maximality | by hand |  | [sections/s6-context.tex:1326](../sections/s6-context.tex#L1326) |
-| [STR-254](#str-254) | Proposition 6.29 | Finiteness is needed | by hand |  | [sections/s6-context.tex:1365](../sections/s6-context.tex#L1365) |
-| [STR-125](#str-125) | Definition 6.30 | Framed fibres and characters |  |  | [sections/s6-context.tex:1422](../sections/s6-context.tex#L1422) |
-| [STR-126](#str-126) | Lemma 6.31 |  | by hand |  | [sections/s6-context.tex:1450](../sections/s6-context.tex#L1450) |
-| [STR-127](#str-127) | Theorem 6.32 | Counts compose | by hand |  | [sections/s6-context.tex:1527](../sections/s6-context.tex#L1527) |
-| [STR-128](#str-128) | Corollary 6.33 | Factoring | by hand |  | [sections/s6-context.tex:1591](../sections/s6-context.tex#L1591) |
-| [STR-129](#str-129) | Proposition 6.34 | Cycle types do not suffice | by hand |  | [sections/s6-context.tex:1631](../sections/s6-context.tex#L1631) |
-| [STR-130](#str-130) | Corollary 6.35 | The Gassmann obstruction | by hand |  | [sections/s6-context.tex:1681](../sections/s6-context.tex#L1681) |
-| [STR-131](#str-131) | Example 6.36 | Sixteen positions |  |  | [sections/s6-context.tex:1752](../sections/s6-context.tex#L1752) |
-| [STR-132](#str-132) | Theorem 6.37 | Wheels | by hand |  | [sections/s6-context.tex:1799](../sections/s6-context.tex#L1799) |
-| [STR-133](#str-133) | Theorem 6.38 | Full abstraction for counts | by hand |  | [sections/s6-context.tex:1869](../sections/s6-context.tex#L1869) |
-| [STR-267](#str-267) | Proposition 6.39 | Unit twists | by hand |  | [sections/s6-context.tex:1975](../sections/s6-context.tex#L1975) |
-| [STR-277](#str-277) | Proposition 6.40 | When twists change nothing | by hand |  | [sections/s6-context.tex:1999](../sections/s6-context.tex#L1999) |
-| [STR-268](#str-268) | Theorem 6.41 | Contexts with groups see more | by hand |  | [sections/s6-context.tex:2024](../sections/s6-context.tex#L2024) |
-| [STR-270](#str-270) | Proposition 6.42 | Plain contexts see the semiregular part | by hand |  | [sections/s6-context.tex:2084](../sections/s6-context.tex#L2084) |
-| [STR-271](#str-271) | Example 6.43 | Plain contexts see more than the semiregular part |  |  | [sections/s6-context.tex:2110](../sections/s6-context.tex#L2110) |
-| [STR-293](#str-293) | Theorem 6.44 | Support twists | by hand |  | [sections/s6-context.tex:2245](../sections/s6-context.tex#L2245) |
-| [STR-295](#str-295) | Example 6.45 | Admissibility on the support | by hand |  | [sections/s6-context.tex:2310](../sections/s6-context.tex#L2310) |
-| [STR-294](#str-294) | Theorem 6.46 | Finitely many levels | by hand |  | [sections/s6-context.tex:2404](../sections/s6-context.tex#L2404) |
-| [STR-260](#str-260) | Definition 6.47 | Linked closure |  |  | [sections/s6-context.tex:2493](../sections/s6-context.tex#L2493) |
-| [STR-261](#str-261) | Theorem 6.48 | Counts under structural maximality | by hand |  | [sections/s6-context.tex:2511](../sections/s6-context.tex#L2511) |
-| [STR-262](#str-262) | Example 6.49 | A linked closure |  |  | [sections/s6-context.tex:2566](../sections/s6-context.tex#L2566) |
-| [STR-278](#str-278) | Lemma 6.50 | Labels at required positions | by hand |  | [sections/s6-context.tex:2604](../sections/s6-context.tex#L2604) |
-| [STR-279](#str-279) | Example 6.51 | Labels that do not follow values |  |  | [sections/s6-context.tex:2636](../sections/s6-context.tex#L2636) |
-| [STR-272](#str-272) | Proposition 6.52 | Narrow contexts | by hand |  | [sections/s6-context.tex:2692](../sections/s6-context.tex#L2692) |
-| [STR-134](#str-134) | Corollary 6.53 | Counts and weights together | by hand |  | [sections/s6-context.tex:2728](../sections/s6-context.tex#L2728) |
+| [STR-254](#str-254) | Proposition 6.29 | Finiteness is needed | by hand |  | [sections/s6-context.tex:1366](../sections/s6-context.tex#L1366) |
+| [STR-125](#str-125) | Definition 6.30 | Framed fibres and characters |  |  | [sections/s6-context.tex:1423](../sections/s6-context.tex#L1423) |
+| [STR-126](#str-126) | Lemma 6.31 |  | by hand |  | [sections/s6-context.tex:1451](../sections/s6-context.tex#L1451) |
+| [STR-127](#str-127) | Theorem 6.32 | Counts compose | by hand |  | [sections/s6-context.tex:1528](../sections/s6-context.tex#L1528) |
+| [STR-128](#str-128) | Corollary 6.33 | Factoring | by hand |  | [sections/s6-context.tex:1592](../sections/s6-context.tex#L1592) |
+| [STR-129](#str-129) | Proposition 6.34 | Cycle types do not suffice | by hand |  | [sections/s6-context.tex:1632](../sections/s6-context.tex#L1632) |
+| [STR-130](#str-130) | Corollary 6.35 | The Gassmann obstruction | by hand |  | [sections/s6-context.tex:1682](../sections/s6-context.tex#L1682) |
+| [STR-131](#str-131) | Example 6.36 | Sixteen positions |  |  | [sections/s6-context.tex:1753](../sections/s6-context.tex#L1753) |
+| [STR-132](#str-132) | Theorem 6.37 | Wheels | by hand |  | [sections/s6-context.tex:1800](../sections/s6-context.tex#L1800) |
+| [STR-133](#str-133) | Theorem 6.38 | Full abstraction for counts | by hand |  | [sections/s6-context.tex:1870](../sections/s6-context.tex#L1870) |
+| [STR-267](#str-267) | Proposition 6.39 | Unit twists | by hand |  | [sections/s6-context.tex:1976](../sections/s6-context.tex#L1976) |
+| [STR-277](#str-277) | Proposition 6.40 | When twists change nothing | by hand |  | [sections/s6-context.tex:2000](../sections/s6-context.tex#L2000) |
+| [STR-268](#str-268) | Theorem 6.41 | Contexts with groups see more | by hand |  | [sections/s6-context.tex:2025](../sections/s6-context.tex#L2025) |
+| [STR-270](#str-270) | Proposition 6.42 | Plain contexts see the semiregular part | by hand |  | [sections/s6-context.tex:2085](../sections/s6-context.tex#L2085) |
+| [STR-271](#str-271) | Example 6.43 | Plain contexts see more than the semiregular part |  |  | [sections/s6-context.tex:2111](../sections/s6-context.tex#L2111) |
+| [STR-293](#str-293) | Theorem 6.44 | Support twists | by hand |  | [sections/s6-context.tex:2246](../sections/s6-context.tex#L2246) |
+| [STR-295](#str-295) | Example 6.45 | Admissibility on the support | by hand |  | [sections/s6-context.tex:2311](../sections/s6-context.tex#L2311) |
+| [STR-294](#str-294) | Theorem 6.46 | Finitely many levels | by hand |  | [sections/s6-context.tex:2405](../sections/s6-context.tex#L2405) |
+| [STR-260](#str-260) | Definition 6.47 | Linked closure |  |  | [sections/s6-context.tex:2494](../sections/s6-context.tex#L2494) |
+| [STR-261](#str-261) | Theorem 6.48 | Counts under structural maximality | by hand |  | [sections/s6-context.tex:2512](../sections/s6-context.tex#L2512) |
+| [STR-262](#str-262) | Example 6.49 | A linked closure |  |  | [sections/s6-context.tex:2567](../sections/s6-context.tex#L2567) |
+| [STR-278](#str-278) | Lemma 6.50 | Labels at required positions | by hand |  | [sections/s6-context.tex:2605](../sections/s6-context.tex#L2605) |
+| [STR-279](#str-279) | Example 6.51 | Labels that do not follow values |  |  | [sections/s6-context.tex:2637](../sections/s6-context.tex#L2637) |
+| [STR-272](#str-272) | Proposition 6.52 | Narrow contexts | by hand |  | [sections/s6-context.tex:2693](../sections/s6-context.tex#L2693) |
+| [STR-134](#str-134) | Corollary 6.53 | Counts and weights together | by hand |  | [sections/s6-context.tex:2729](../sections/s6-context.tex#L2729) |
 | [STR-135](#str-135) | Example 7.1 | `The triple $\mathcal{A}$` | partly Lean | 3 | [sections/s7-plain.tex:18](../sections/s7-plain.tex#L18) |
 | [STR-136](#str-136) | Definition 7.2 | Plain staging |  |  | [sections/s7-plain.tex:59](../sections/s7-plain.tex#L59) |
 | [STR-137](#str-137) | Lemma 7.3 | A stuck list | Lean | 3 | [sections/s7-plain.tex:127](../sections/s7-plain.tex#L127) |
@@ -175,26 +175,26 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-140](#str-140) | Definition 7.6 | Blocks |  |  | [sections/s7-plain.tex:228](../sections/s7-plain.tex#L228) |
 | [STR-141](#str-141) | Example 7.7 | A faithful staging | by hand |  | [sections/s7-plain.tex:236](../sections/s7-plain.tex#L236) |
 | [STR-400](#str-400) | Theorem 7.8 | Separation | by hand |  | [sections/s7-plain.tex:260](../sections/s7-plain.tex#L260) |
-| [STR-142](#str-142) | Lemma 7.9 | What acceptance reads | by hand |  | [sections/s7-plain.tex:302](../sections/s7-plain.tex#L302) |
-| [STR-143](#str-143) | Theorem 7.10 | Plain staging under completeness | Lean | 5 | [sections/s7-plain.tex:359](../sections/s7-plain.tex#L359) |
-| [STR-144](#str-144) | Theorem 7.11 | Counting under completeness | Lean | 7 | [sections/s7-plain.tex:424](../sections/s7-plain.tex#L424) |
-| [STR-145](#str-145) | Corollary 7.12 | Tests under completeness | Lean | 4 | [sections/s7-plain.tex:470](../sections/s7-plain.tex#L470) |
-| [STR-146](#str-146) | Proposition 7.13 | Irredundance | partly Lean | 8 | [sections/s7-plain.tex:529](../sections/s7-plain.tex#L529) |
-| [STR-147](#str-147) | Proposition 7.14 | Executing part of a plain programme | partly Lean | 3 | [sections/s7-plain.tex:563](../sections/s7-plain.tex#L563) |
-| [STR-148](#str-148) | Theorem 7.15 | Execution on the private symbols composes | by hand |  | [sections/s7-plain.tex:641](../sections/s7-plain.tex#L641) |
-| [STR-149](#str-149) | Theorem 7.16 | Stubs encode ground requirements | by hand |  | [sections/s7-plain.tex:698](../sections/s7-plain.tex#L698) |
-| [STR-150](#str-150) | Theorem 7.17 | Labelled and ground stubs | by hand |  | [sections/s7-plain.tex:722](../sections/s7-plain.tex#L722) |
-| [STR-151](#str-151) | Definition 7.18 | Executed links |  |  | [sections/s7-plain.tex:782](../sections/s7-plain.tex#L782) |
-| [STR-152](#str-152) | Example 7.19 | Sealing a link | by hand |  | [sections/s7-plain.tex:825](../sections/s7-plain.tex#L825) |
-| [STR-153](#str-153) | Theorem 7.20 | Sealing without stubs loses eligibility | by hand |  | [sections/s7-plain.tex:892](../sections/s7-plain.tex#L892) |
-| [STR-154](#str-154) | Proposition 7.21 | Lower bounds for plain representations | by hand |  | [sections/s7-plain.tex:954](../sections/s7-plain.tex#L954) |
-| [STR-312](#str-312) | Theorem 7.22 | Private links are forced | by hand |  | [sections/s7-plain.tex:1025](../sections/s7-plain.tex#L1025) |
-| [STR-313](#str-313) | Proposition 7.23 | How many links | by hand |  | [sections/s7-plain.tex:1040](../sections/s7-plain.tex#L1040) |
-| [STR-155](#str-155) | Theorem 7.24 | Caps and marked caps | by hand |  | [sections/s7-plain.tex:1129](../sections/s7-plain.tex#L1129) |
-| [STR-314](#str-314) | Definition 7.25 | Transparent wires |  |  | [sections/s7-plain.tex:1193](../sections/s7-plain.tex#L1193) |
-| [STR-315](#str-315) | Theorem 7.26 | Executing a live public link | by hand |  | [sections/s7-plain.tex:1225](../sections/s7-plain.tex#L1225) |
-| [STR-156](#str-156) | Proposition 7.27 | A symmetric boundary | partly Lean | 1 | [sections/s7-plain.tex:1282](../sections/s7-plain.tex#L1282) |
-| [STR-157](#str-157) | Proposition 7.28 | Weights need cycles | by hand |  | [sections/s7-plain.tex:1325](../sections/s7-plain.tex#L1325) |
+| [STR-142](#str-142) | Lemma 7.9 | What acceptance reads | by hand |  | [sections/s7-plain.tex:303](../sections/s7-plain.tex#L303) |
+| [STR-143](#str-143) | Theorem 7.10 | Plain staging under completeness | Lean | 5 | [sections/s7-plain.tex:360](../sections/s7-plain.tex#L360) |
+| [STR-144](#str-144) | Theorem 7.11 | Counting under completeness | Lean | 7 | [sections/s7-plain.tex:425](../sections/s7-plain.tex#L425) |
+| [STR-145](#str-145) | Corollary 7.12 | Tests under completeness | Lean | 4 | [sections/s7-plain.tex:471](../sections/s7-plain.tex#L471) |
+| [STR-146](#str-146) | Proposition 7.13 | Irredundance | partly Lean | 8 | [sections/s7-plain.tex:530](../sections/s7-plain.tex#L530) |
+| [STR-147](#str-147) | Proposition 7.14 | Executing part of a plain programme | partly Lean | 3 | [sections/s7-plain.tex:564](../sections/s7-plain.tex#L564) |
+| [STR-148](#str-148) | Theorem 7.15 | Execution on the private symbols composes | by hand |  | [sections/s7-plain.tex:642](../sections/s7-plain.tex#L642) |
+| [STR-149](#str-149) | Theorem 7.16 | Stubs encode ground requirements | by hand |  | [sections/s7-plain.tex:699](../sections/s7-plain.tex#L699) |
+| [STR-150](#str-150) | Theorem 7.17 | Labelled and ground stubs | by hand |  | [sections/s7-plain.tex:723](../sections/s7-plain.tex#L723) |
+| [STR-151](#str-151) | Definition 7.18 | Executed links |  |  | [sections/s7-plain.tex:783](../sections/s7-plain.tex#L783) |
+| [STR-152](#str-152) | Example 7.19 | Sealing a link | by hand |  | [sections/s7-plain.tex:826](../sections/s7-plain.tex#L826) |
+| [STR-153](#str-153) | Theorem 7.20 | Sealing without stubs loses eligibility | by hand |  | [sections/s7-plain.tex:893](../sections/s7-plain.tex#L893) |
+| [STR-154](#str-154) | Proposition 7.21 | Lower bounds for plain representations | by hand |  | [sections/s7-plain.tex:955](../sections/s7-plain.tex#L955) |
+| [STR-312](#str-312) | Theorem 7.22 | Private links are forced | by hand |  | [sections/s7-plain.tex:1026](../sections/s7-plain.tex#L1026) |
+| [STR-313](#str-313) | Proposition 7.23 | How many links | by hand |  | [sections/s7-plain.tex:1041](../sections/s7-plain.tex#L1041) |
+| [STR-155](#str-155) | Theorem 7.24 | Caps and marked caps | by hand |  | [sections/s7-plain.tex:1130](../sections/s7-plain.tex#L1130) |
+| [STR-314](#str-314) | Definition 7.25 | Transparent wires |  |  | [sections/s7-plain.tex:1194](../sections/s7-plain.tex#L1194) |
+| [STR-315](#str-315) | Theorem 7.26 | Executing a live public link | by hand |  | [sections/s7-plain.tex:1226](../sections/s7-plain.tex#L1226) |
+| [STR-156](#str-156) | Proposition 7.27 | A symmetric boundary | partly Lean | 1 | [sections/s7-plain.tex:1283](../sections/s7-plain.tex#L1283) |
+| [STR-157](#str-157) | Proposition 7.28 | Weights need cycles | by hand |  | [sections/s7-plain.tex:1326](../sections/s7-plain.tex#L1326) |
 | [STR-158](#str-158) | Example 8.1 | A partner arrives |  |  | [sections/s8-sources.tex:16](../sections/s8-sources.tex#L16) |
 | [STR-159](#str-159) | Fact 8.2 | Structural maximality is maximality | Lean | 3 | [sections/s8-sources.tex:66](../sections/s8-sources.tex#L66) |
 | [STR-160](#str-160) | Theorem 8.3 | Structural maximality is not a functor | by hand |  | [sections/s8-sources.tex:115](../sections/s8-sources.tex#L115) |
@@ -208,13 +208,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-168](#str-168) | Corollary 8.11 | The ground case | Lean | 3 | [sections/s8-sources.tex:425](../sections/s8-sources.tex#L425) |
 | [STR-169](#str-169) | Proposition 8.12 | Every failure exhibits a mechanism | Lean | 5 | [sections/s8-sources.tex:463](../sections/s8-sources.tex#L463) |
 | [STR-170](#str-170) | Proposition 8.13 | Staging by symbols | Lean | 4 | [sections/s8-sources.tex:513](../sections/s8-sources.tex#L513) |
-| [STR-171](#str-171) | Theorem 9.1 | Subgroups of prime-power order | by hand |  | [sections/s9-conclusion.tex:184](../sections/s9-conclusion.tex#L184) |
-| [STR-172](#str-172) | Corollary 9.2 | Four ports | by hand |  | [sections/s9-conclusion.tex:211](../sections/s9-conclusion.tex#L211) |
-| [STR-173](#str-173) | Corollary 9.3 | Finitely many degrees | by hand |  | [sections/s9-conclusion.tex:232](../sections/s9-conclusion.tex#L232) |
-| [STR-174](#str-174) | Question 9.4 |  | other |  | [sections/s9-conclusion.tex:259](../sections/s9-conclusion.tex#L259) |
-| [STR-175](#str-175) | Proposition 9.5 | Rings | by hand |  | [sections/s9-conclusion.tex:272](../sections/s9-conclusion.tex#L272) |
-| [STR-176](#str-176) | Question 9.6 |  | open |  | [sections/s9-conclusion.tex:300](../sections/s9-conclusion.tex#L300) |
-| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:393](../sections/s9-conclusion.tex#L393) |
+| [STR-171](#str-171) | Theorem 9.1 | Subgroups of prime-power order | by hand |  | [sections/s9-conclusion.tex:185](../sections/s9-conclusion.tex#L185) |
+| [STR-172](#str-172) | Corollary 9.2 | Four ports | by hand |  | [sections/s9-conclusion.tex:212](../sections/s9-conclusion.tex#L212) |
+| [STR-173](#str-173) | Corollary 9.3 | Finitely many degrees | by hand |  | [sections/s9-conclusion.tex:233](../sections/s9-conclusion.tex#L233) |
+| [STR-174](#str-174) | Question 9.4 |  | other |  | [sections/s9-conclusion.tex:260](../sections/s9-conclusion.tex#L260) |
+| [STR-175](#str-175) | Proposition 9.5 | Rings | by hand |  | [sections/s9-conclusion.tex:273](../sections/s9-conclusion.tex#L273) |
+| [STR-176](#str-176) | Question 9.6 |  | open |  | [sections/s9-conclusion.tex:301](../sections/s9-conclusion.tex#L301) |
+| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:394](../sections/s9-conclusion.tex#L394) |
 | [STR-178](#str-178) | Lemma A.1 | Variables outside the equations | partly Lean | 2 | [sections/app-proofs-calculus.tex:110](../sections/app-proofs-calculus.tex#L110) |
 | [STR-179](#str-179) | Lemma A.2 | The requirement after execution | by hand |  | [sections/app-proofs-remember.tex:181](../sections/app-proofs-remember.tex#L181) |
 | [STR-180](#str-180) | Lemma A.3 |  | partly Lean | 2 | [sections/app-proofs-context.tex:121](../sections/app-proofs-context.tex#L121) |
@@ -4195,7 +4195,7 @@ In this setting:
 
 <a id="str-254"></a>
 
-- Label `context:prop-sm-limits`; [sections/s6-context.tex:1365–1377](../sections/s6-context.tex#L1365); Section 6.3 (Full abstraction for weights).
+- Label `context:prop-sm-limits`; [sections/s6-context.tex:1366–1378](../sections/s6-context.tex#L1366); Section 6.3 (Full abstraction for weights).
 - Proofs: [sections/app-proofs-context.tex:1684–1731](../sections/app-proofs-context.tex#L1684).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.28](#str-253), [Fact 2.6](#str-010), [Example 6.23](#str-123).
@@ -4219,7 +4219,7 @@ different pairs.
 
 <a id="str-125"></a>
 
-- Label `def:character`; [sections/s6-context.tex:1422–1439](../sections/s6-context.tex#L1422); Section 6.4 (Counts).
+- Label `def:character`; [sections/s6-context.tex:1423–1440](../sections/s6-context.tex#L1423); Section 6.4 (Counts).
 - Cited by: [Lemma 6.31](#str-126), [Corollary 6.35](#str-130), [Lemma A.17](#str-189), [Lemma A.25](#str-280).
 - Fingerprint `ca50df28b0f4dd91`.
 
@@ -4246,7 +4246,7 @@ $X$.
 
 <a id="str-126"></a>
 
-- Label `lem:cosets`; [sections/s6-context.tex:1450–1468](../sections/s6-context.tex#L1450); Section 6.4 (Counts).
+- Label `lem:cosets`; [sections/s6-context.tex:1451–1469](../sections/s6-context.tex#L1451); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:1735–1752](../sections/app-proofs-context.tex#L1735).
 - Status: by hand, proof in the paper
 - Cites: [Definition 6.30](#str-125).
@@ -4277,7 +4277,7 @@ $y^{\Aut_{\Rc}(K)}$ its conjugacy class.
 
 <a id="str-127"></a>
 
-- Label `thm:counts-compose`; [sections/s6-context.tex:1527–1541](../sections/s6-context.tex#L1527); Section 6.4 (Counts).
+- Label `thm:counts-compose`; [sections/s6-context.tex:1528–1542](../sections/s6-context.tex#L1528); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:1843–1967](../sections/app-proofs-context.tex#L1843).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.17](#str-189), [Lemma 5.16](#str-100).
@@ -4305,7 +4305,7 @@ which its holonomy starts.
 
 <a id="str-128"></a>
 
-- Label `cor:factoring`; [sections/s6-context.tex:1591–1612](../sections/s6-context.tex#L1591); Section 6.4 (Counts).
+- Label `cor:factoring`; [sections/s6-context.tex:1592–1613](../sections/s6-context.tex#L1592); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:2468–2504](../sections/app-proofs-context.tex#L2468).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.9](#str-026), [Proposition 3.16](#str-033), [Corollary 5.12](#str-096), [Lemma A.18](#str-190), [Corollary A.19](#str-191), [Lemma 6.31](#str-126).
@@ -4339,7 +4339,7 @@ Let $\gamma$ be a completion.
 
 <a id="str-129"></a>
 
-- Label `prop:cycle-types`; [sections/s6-context.tex:1631–1666](../sections/s6-context.tex#L1631); Section 6.4 (Counts).
+- Label `prop:cycle-types`; [sections/s6-context.tex:1632–1667](../sections/s6-context.tex#L1632); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:2508–2575](../sections/app-proofs-context.tex#L2508).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.31](#str-126), [Lemma A.10](#str-185).
@@ -4387,7 +4387,7 @@ where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
 
 <a id="str-130"></a>
 
-- Label `thm:gassmann`; [sections/s6-context.tex:1681–1701](../sections/s6-context.tex#L1681); Section 6.4 (Counts).
+- Label `thm:gassmann`; [sections/s6-context.tex:1682–1702](../sections/s6-context.tex#L1682); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:2579–2612](../sections/app-proofs-context.tex#L2579).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.20](#str-037), [Lemma A.10](#str-185), [Lemma 6.31](#str-126), [Definition 6.30](#str-125), [Corollary 6.33](#str-128), [Theorem 6.9](#str-109).
@@ -4420,7 +4420,7 @@ $X \simeq^H_\mu X'$ under that of (3).
 
 <a id="str-131"></a>
 
-- Label `ex:sixteen`; [sections/s6-context.tex:1752–1783](../sections/s6-context.tex#L1752); Section 6.4 (Counts).
+- Label `ex:sixteen`; [sections/s6-context.tex:1753–1784](../sections/s6-context.tex#L1753); Section 6.4 (Counts).
 - Cites: [Corollary 6.35](#str-130).
 - Cited by: [Theorem 6.37](#str-132), [Example A.34](#str-194).
 - Fingerprint `8f62914b3848ab4b`.
@@ -4462,7 +4462,7 @@ condition of Corollary~\ref{thm:gassmann}(3) cannot be dropped.
 
 <a id="str-132"></a>
 
-- Label `thm:wheels`; [sections/s6-context.tex:1799–1816](../sections/s6-context.tex#L1799); Section 6.4 (Counts).
+- Label `thm:wheels`; [sections/s6-context.tex:1800–1817](../sections/s6-context.tex#L1800); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:2616–2705](../sections/app-proofs-context.tex#L2616).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.35](#str-130), [Example 6.36](#str-131), [Lemma 6.31](#str-126).
@@ -4492,7 +4492,7 @@ $X^\rho \simeq^H_\mu X^{\rho'}$ exactly when $|G| = |G'|$.
 
 <a id="str-133"></a>
 
-- Label `thm:full-counts`; [sections/s6-context.tex:1869–1891](../sections/s6-context.tex#L1869); Section 6.4 (Counts).
+- Label `thm:full-counts`; [sections/s6-context.tex:1870–1892](../sections/s6-context.tex#L1870); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:3057–3156](../sections/app-proofs-context.tex#L3057).
 - Status: by hand, proof in the paper
 - Cites: [Corollary A.19](#str-191), [Corollary 4.25](#str-068), [Proposition 3.16](#str-033), [Lemma A.13](#str-187), [Corollary 6.33](#str-128), [Lemma A.18](#str-190), [Lemma A.20](#str-257), [Lemma A.28](#str-259), [Lemma A.27](#str-258), [Theorem 6.37](#str-132).
@@ -4527,7 +4527,7 @@ are when $X$ and $Y$ are (Corollary~\ref{cor:characters-executions}).
 
 <a id="str-267"></a>
 
-- Label `context:prop-twists`; [sections/s6-context.tex:1975–1990](../sections/s6-context.tex#L1975); Section 6.4 (Counts).
+- Label `context:prop-twists`; [sections/s6-context.tex:1976–1991](../sections/s6-context.tex#L1976); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:3188–3316](../sections/app-proofs-context.tex#L3188).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.33](#str-128), [Lemma 3.13](#str-030), [Lemma 6.31](#str-126), [Lemma A.29](#str-269).
@@ -4555,7 +4555,7 @@ refined by degree, for either completion $\gamma$.
 
 <a id="str-277"></a>
 
-- Label `context:prop-twist-condition`; [sections/s6-context.tex:1999–2012](../sections/s6-context.tex#L1999); Section 6.4 (Counts).
+- Label `context:prop-twist-condition`; [sections/s6-context.tex:2000–2013](../sections/s6-context.tex#L2000); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:3318–3337](../sections/app-proofs-context.tex#L3318).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267).
@@ -4579,7 +4579,7 @@ unit family $\kappa$.
 
 <a id="str-268"></a>
 
-- Label `context:thm-groups-see-more`; [sections/s6-context.tex:2024–2050](../sections/s6-context.tex#L2024); Section 6.4 (Counts).
+- Label `context:thm-groups-see-more`; [sections/s6-context.tex:2025–2051](../sections/s6-context.tex#L2025); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:3339–3402](../sections/app-proofs-context.tex#L3339).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Proposition 6.39](#str-267), [Theorem 6.9](#str-109), [Lemma A.28](#str-259).
@@ -4617,7 +4617,7 @@ Let $B$ be a set of symbols and $\gamma$ a completion.
 
 <a id="str-270"></a>
 
-- Label `context:prop-semiregular-part`; [sections/s6-context.tex:2084–2097](../sections/s6-context.tex#L2084); Section 6.4 (Counts).
+- Label `context:prop-semiregular-part`; [sections/s6-context.tex:2085–2098](../sections/s6-context.tex#L2085); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:3404–3492](../sections/app-proofs-context.tex#L3404).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Lemma A.28](#str-259), [Lemma A.20](#str-257), [Lemma A.27](#str-258).
@@ -4641,7 +4641,7 @@ semiregular subgroup.
 
 <a id="str-271"></a>
 
-- Label `context:ex-semiregular-part`; [sections/s6-context.tex:2110–2135](../sections/s6-context.tex#L2110); Section 6.4 (Counts).
+- Label `context:ex-semiregular-part`; [sections/s6-context.tex:2111–2136](../sections/s6-context.tex#L2111); Section 6.4 (Counts).
 - Fingerprint `a9308a0d513138db`.
 
 ```latex
@@ -4674,7 +4674,7 @@ and $(V + T)^{\cp}_{\Sym}$ has $1$.
 
 <a id="str-293"></a>
 
-- Label `context:thm-support-twists`; [sections/s6-context.tex:2245–2267](../sections/s6-context.tex#L2245); Section 6.4 (Counts).
+- Label `context:thm-support-twists`; [sections/s6-context.tex:2246–2268](../sections/s6-context.tex#L2246); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:3838–4049](../sections/app-proofs-context.tex#L3838).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267), [Lemma A.30](#str-296), [Lemma A.31](#str-297), [Lemma A.29](#str-269), [Corollary 6.33](#str-128).
@@ -4709,7 +4709,7 @@ programme $W$, every set $B$ of symbols and either completion $\gamma$.
 
 <a id="str-295"></a>
 
-- Label `context:ex-support-twist`; [sections/s6-context.tex:2310–2384](../sections/s6-context.tex#L2310); Section 6.4 (Counts).
+- Label `context:ex-support-twist`; [sections/s6-context.tex:2311–2385](../sections/s6-context.tex#L2311); Section 6.4 (Counts).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.41](#str-268).
 - Cites sections: `context:app-groups`, `context:app-abelian-lists`.
@@ -4794,7 +4794,7 @@ requirement. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
 
 <a id="str-294"></a>
 
-- Label `context:prop-levels`; [sections/s6-context.tex:2404–2434](../sections/s6-context.tex#L2404); Section 6.4 (Counts).
+- Label `context:prop-levels`; [sections/s6-context.tex:2405–2435](../sections/s6-context.tex#L2405); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4051–4271](../sections/app-proofs-context.tex#L4051).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.44](#str-293).
@@ -4836,7 +4836,7 @@ are levels named in (2), (4) or (5) suffice.
 
 <a id="str-260"></a>
 
-- Label `context:def-linked-closure`; [sections/s6-context.tex:2493–2500](../sections/s6-context.tex#L2493); Section 6.4 (Counts).
+- Label `context:def-linked-closure`; [sections/s6-context.tex:2494–2501](../sections/s6-context.tex#L2494); Section 6.4 (Counts).
 - Fingerprint `50af0f145afedbe3`.
 
 ```latex
@@ -4852,13 +4852,13 @@ solvable, with their residuals, degrees and isomorphisms.
 
 <a id="str-261"></a>
 
-- Label `context:thm-sm-counts`; [sections/s6-context.tex:2511–2541](../sections/s6-context.tex#L2511); Section 6.4 (Counts).
+- Label `context:thm-sm-counts`; [sections/s6-context.tex:2512–2542](../sections/s6-context.tex#L2512); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4505–4750](../sections/app-proofs-context.tex#L4505).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.25](#str-068), [Lemma A.21](#str-263), [Lemma A.20](#str-257), [Lemma A.24](#str-266), [Theorem 6.37](#str-132), [Lemma A.28](#str-259), [Lemma A.22](#str-264), [Lemma A.23](#str-265), [Theorem 6.38](#str-133).
 - Cites sections: `staging:context-requirement`, `context:app-full-counts`.
 - Cited by: [Proposition 6.52](#str-272).
-- Fingerprint `022182679e538518`, proofs `d20c327a97396066`.
+- Fingerprint `022182679e538518`, proofs `206b7f1192dc3845`.
 
 ```latex
 Let $X$, $Y$, $Z$ and $V$ be as above.
@@ -4895,7 +4895,7 @@ Let $X$, $Y$, $Z$ and $V$ be as above.
 
 <a id="str-262"></a>
 
-- Label `context:ex-linked-closure`; [sections/s6-context.tex:2566–2582](../sections/s6-context.tex#L2566); Section 6.4 (Counts).
+- Label `context:ex-linked-closure`; [sections/s6-context.tex:2567–2583](../sections/s6-context.tex#L2567); Section 6.4 (Counts).
 - Fingerprint `d42d842b42a69b69`.
 
 ```latex
@@ -4920,8 +4920,8 @@ none.
 
 <a id="str-278"></a>
 
-- Label `context:lem-required-labels`; [sections/s6-context.tex:2604–2614](../sections/s6-context.tex#L2604); Section 6.4 (Counts).
-- Proofs: [sections/s6-context.tex:2617–2630](../sections/s6-context.tex#L2617).
+- Label `context:lem-required-labels`; [sections/s6-context.tex:2605–2615](../sections/s6-context.tex#L2605); Section 6.4 (Counts).
+- Proofs: [sections/s6-context.tex:2618–2631](../sections/s6-context.tex#L2618).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Example 6.51](#str-279), [Lemma A.13](#str-187), [Example A.33](#str-193).
@@ -4942,7 +4942,7 @@ residual, up to variants.
 
 <a id="str-279"></a>
 
-- Label `context:ex-labels-values`; [sections/s6-context.tex:2636–2673](../sections/s6-context.tex#L2636); Section 6.4 (Counts).
+- Label `context:ex-labels-values`; [sections/s6-context.tex:2637–2674](../sections/s6-context.tex#L2637); Section 6.4 (Counts).
 - Cites: [Lemma 6.50](#str-278).
 - Fingerprint `ec4e8177a018075f`.
 
@@ -4988,7 +4988,7 @@ $Z^*$ and $V^*$ together.
 
 <a id="str-272"></a>
 
-- Label `context:prop-narrow`; [sections/s6-context.tex:2692–2707](../sections/s6-context.tex#L2692); Section 6.4 (Counts).
+- Label `context:prop-narrow`; [sections/s6-context.tex:2693–2708](../sections/s6-context.tex#L2693); Section 6.4 (Counts).
 - Proofs: [sections/app-proofs-context.tex:4752–4828](../sections/app-proofs-context.tex#L4752).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Theorem 6.48](#str-261), [Lemma A.24](#str-266).
@@ -5015,8 +5015,8 @@ Let $X$ and $Y$ be modules with private symbols $H$.
 
 <a id="str-134"></a>
 
-- Label `cor:counts-weights`; [sections/s6-context.tex:2728–2735](../sections/s6-context.tex#L2728); Section 6.5 (Counts and weights together).
-- Proofs: [sections/s6-context.tex:2738–2746](../sections/s6-context.tex#L2738).
+- Label `cor:counts-weights`; [sections/s6-context.tex:2729–2736](../sections/s6-context.tex#L2729); Section 6.5 (Counts and weights together).
+- Proofs: [sections/s6-context.tex:2739–2747](../sections/s6-context.tex#L2739).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Corollary 6.21](#str-121).
 - Fingerprint `1a9bfc3225c30120`, proofs `abea4ab6ce1a5d81`.
@@ -5196,13 +5196,13 @@ first stage on all symbols under completeness would strand $\sy e^+$.
 
 <a id="str-400"></a>
 
-- Label `plain:thm-separation`; [sections/s7-plain.tex:260–285](../sections/s7-plain.tex#L260); Section 7.2 (Under completeness).
+- Label `plain:thm-separation`; [sections/s7-plain.tex:260–286](../sections/s7-plain.tex#L260); Section 7.2 (Under completeness).
 - Proofs: [sections/app-proofs-plain.tex:15–76](../sections/app-proofs-plain.tex#L15).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.8](#str-108), [Fact 2.4](#str-008), [Proposition 3.16](#str-033), [Proposition 3.14](#str-031), [Corollary 3.18](#str-035), [Lemma 3.20](#str-037), [Lemma 3.13](#str-030).
 - Cites sections: `app:proofs-context`.
 - Cited by: [Proposition 7.5](#str-139), [Remark A.39](#str-199).
-- Fingerprint `0ab8131ef5c1f590`, proofs `ca5044100f974fb1`.
+- Fingerprint `a65cfb4d7207c9cc`, proofs `ca5044100f974fb1`.
 
 ```latex
 Let $X$ and $W$ be programmes and $A \subseteq B$ sets of symbols. Say that
@@ -5214,11 +5214,12 @@ $\Req(X)$ and has its symbol in $A$ is complementary to a label of $W$.
   faithful functor over $\Rc$ from $\Int_B(X_A + W)$ to $\Int_B(X + W)$,
   which keeps weights, degrees and residuals up to variants. No hypothesis
   on $W$ is needed.
-\item Expansion is an equivalence, with the quasi-inverse collapse, so
-  that $(X_A + W)_B \simeq (X + W)_B$, exactly when no interaction in
-  $\Int_B(X + W)$ has a link between an instance of $W$ and an occurrence
-  of an instance of $X$ whose label lies in $\Req(X)$ and has its symbol
-  in $A$. This holds when $W$ is separated from $X$ on $A$.
+\item Expansion is an equivalence, with the quasi-inverse collapse,
+  exactly when no interaction in $\Int_B(X + W)$ has a link between an
+  instance of $W$ and an occurrence of an instance of $X$ whose label
+  lies in $\Req(X)$ and has its symbol in $A$; then
+  $(X_A + W)_B \simeq (X + W)_B$. This holds when $W$ is separated from
+  $X$ on $A$.
 \item Whenever separation fails, staging fails for programmes with the
   same requirements: if it fails at a label $\ell$ of $X$ and a label $w$
   of $W$, let $X'$ have the one list $[\ell]$ and the requirement
@@ -5235,8 +5236,8 @@ $\Req(X)$ and has its symbol in $A$ is complementary to a label of $W$.
 
 <a id="str-142"></a>
 
-- Label `plain:values-decide`; [sections/s7-plain.tex:302–329](../sections/s7-plain.tex#L302); Section 7.2 (Under completeness).
-- Proofs: [sections/s7-plain.tex:332–357](../sections/s7-plain.tex#L332).
+- Label `plain:values-decide`; [sections/s7-plain.tex:303–330](../sections/s7-plain.tex#L303); Section 7.2 (Under completeness).
+- Proofs: [sections/s7-plain.tex:333–358](../sections/s7-plain.tex#L333).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.1](#str-018), [Fact 2.6](#str-010), [Definition 3.21](#str-038).
 - Cited by: [Proposition 7.5](#str-139), [Theorem 7.10](#str-143), [Theorem 7.15](#str-148), [Proposition A.38](#str-198), [Remark A.39](#str-199), [Proposition A.40](#str-200).
@@ -5275,8 +5276,8 @@ and $\selr$ a requirement.
 
 <a id="str-143"></a>
 
-- Label `thm:closure`; [sections/s7-plain.tex:359–375](../sections/s7-plain.tex#L359); Section 7.2 (Under completeness).
-- Proofs: [sections/s7-plain.tex:381–401](../sections/s7-plain.tex#L381).
+- Label `thm:closure`; [sections/s7-plain.tex:360–376](../sections/s7-plain.tex#L360); Section 7.2 (Under completeness).
+- Proofs: [sections/s7-plain.tex:382–402](../sections/s7-plain.tex#L382).
 - Status: Lean Staging.sameResolvents_twoStages_closed, Staging.sameResolvents_closed, Staging.sameCounts_closed, Staging.sameCounts_twoStages_closed, Staging.RigidSecondStage, at main 8438f77d
 - Lean: [`Staging.sameResolvents_twoStages_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L326), [`Staging.sameResolvents_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L200), [`Staging.sameCounts_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L194), [`Staging.sameCounts_twoStages_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L385), [`Staging.RigidSecondStage`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L346).
 - Cites: [Proposition 3.16](#str-033), [Lemma 7.9](#str-142), [Theorem 6.8](#str-108).
@@ -5305,8 +5306,8 @@ execution being under completeness.
 
 <a id="str-144"></a>
 
-- Label `thm:closure-counting`; [sections/s7-plain.tex:424–437](../sections/s7-plain.tex#L424); Section 7.2 (Under completeness).
-- Proofs: [sections/s7-plain.tex:444–458](../sections/s7-plain.tex#L444).
+- Label `thm:closure-counting`; [sections/s7-plain.tex:425–438](../sections/s7-plain.tex#L425); Section 7.2 (Under completeness).
+- Proofs: [sections/s7-plain.tex:445–459](../sections/s7-plain.tex#L445).
 - Status: Lean Staging.expandClosed_surjective, Staging.exists_list_of_expandClosed_eq, Staging.finiteClasses_iff_closed, Staging.oneClass_iff_closed, Staging.isTree_of_finiteClasses_closed, Staging.bijective_of_finiteClasses_closed, Staging.sameCounts_closed_of_finiteClasses, at main 8438f77d
 - Lean: [`Staging.expandClosed_surjective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L230), [`Staging.exists_list_of_expandClosed_eq`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L444), [`Staging.finiteClasses_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L244), [`Staging.oneClass_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L265), [`Staging.isTree_of_finiteClasses_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L183), [`Staging.bijective_of_finiteClasses_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L252), [`Staging.sameCounts_closed_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L218).
 - Cites: [Theorem 7.10](#str-143), [Theorem 6.8](#str-108), [Fact 3.17](#str-034), [Lemma A.3](#str-180).
@@ -5332,8 +5333,8 @@ Under completeness, let $A \subseteq B$, and assume \cond{private}.
 
 <a id="str-145"></a>
 
-- Label `cor:closure-tests`; [sections/s7-plain.tex:470–479](../sections/s7-plain.tex#L470); Section 7.2 (Under completeness).
-- Proofs: [sections/s7-plain.tex:485–490](../sections/s7-plain.tex#L485).
+- Label `cor:closure-tests`; [sections/s7-plain.tex:471–480](../sections/s7-plain.tex#L471); Section 7.2 (Under completeness).
+- Proofs: [sections/s7-plain.tex:486–491](../sections/s7-plain.tex#L486).
 - Status: Lean Orthogonal.finiteClasses_staged_iff_closed, Orthogonal.oneClass_staged_iff_closed, Orthogonal.finiteResolvents_staged_iff_closed, Orthogonal.oneResolvent_staged_iff_closed, at main 8438f77d
 - Lean: [`Orthogonal.finiteClasses_staged_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Staging.lean#L134), [`Orthogonal.oneClass_staged_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Staging.lean#L141), [`Orthogonal.finiteResolvents_staged_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Staging.lean#L159), [`Orthogonal.oneResolvent_staged_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Staging.lean#L167).
 - Cites: [Theorem 7.11](#str-144), [Theorem 7.10](#str-143).
@@ -5354,7 +5355,7 @@ on counts and on sets.
 
 <a id="str-146"></a>
 
-- Label `prop:irredundance`; [sections/s7-plain.tex:529–535](../sections/s7-plain.tex#L529); Section 7.3 (Under structural maximality).
+- Label `prop:irredundance`; [sections/s7-plain.tex:530–536](../sections/s7-plain.tex#L530); Section 7.3 (Under structural maximality).
 - Status: partly Lean: every row, the conditions hold and fail as the row says and the two executions differ at the plain residual or count that the row singles out, Examples.Irredundance.SeparatedFailsOnCounts.row, Examples.Irredundance.SeparatedFailsOnSets.row, Examples.Irredundance.FindsPartnersFailsByDropOut.row, Examples.Irredundance.BothFailByInstantiation.row, Examples.Irredundance.KeepsPartnersFails.row, Examples.Irredundance.FindsPartnersFails.row, Examples.Irredundance.RigidFails.row, Examples.Irredundance.RigidFails.not_sameCounts, at main 8438f77d; by hand: the full sets of the rows where only keeps partners or only finds partners fails, and the counts of [a, a, d] in the last row, proof in the paper
 - Lean: [`Examples.Irredundance.SeparatedFailsOnCounts.row`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L368), [`Examples.Irredundance.SeparatedFailsOnSets.row`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L457), [`Examples.Irredundance.FindsPartnersFailsByDropOut.row`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L605), [`Examples.Irredundance.BothFailByInstantiation.row`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L737), [`Examples.Irredundance.KeepsPartnersFails.row`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L979), [`Examples.Irredundance.FindsPartnersFails.row`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L1169), [`Examples.Irredundance.RigidFails.row`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L1279), [`Examples.Irredundance.RigidFails.not_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/Irredundance.lean#L1245).
 - Fingerprint `f62d95c7c2d61d1f`.
@@ -5371,8 +5372,8 @@ Under structural maximality on all symbols, each of the four conditions
 
 <a id="str-147"></a>
 
-- Label `prop:H`; [sections/s7-plain.tex:563–572](../sections/s7-plain.tex#L563); Section 7.3 (Under structural maximality).
-- Proofs: [sections/s7-plain.tex:579–584](../sections/s7-plain.tex#L579).
+- Label `prop:H`; [sections/s7-plain.tex:564–573](../sections/s7-plain.tex#L564); Section 7.3 (Under structural maximality).
+- Proofs: [sections/s7-plain.tex:580–585](../sections/s7-plain.tex#L580).
 - Status: partly Lean: the statements with the groups forgotten, Programme.hide_embed_sameClauses, Programme.hide_embed_sameCounts_of_rigidPub, Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by hand: the equivalence with the groups kept, proof in the paper
 - Lean: [`Programme.hide_embed_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/PreExecution.lean#L66), [`Programme.hide_embed_sameCounts_of_rigidPub`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean#L424), [`Programme.hide_embed_bijective_withResolvent`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean#L436).
 - Cites: [Theorem 4.23](#str-066), [Theorem 6.8](#str-108).
@@ -5394,7 +5395,7 @@ other hypothesis on $P$ is needed.
 
 <a id="str-148"></a>
 
-- Label `thm:plain-private`; [sections/s7-plain.tex:641–658](../sections/s7-plain.tex#L641); Section 7.4 (Plain representations).
+- Label `thm:plain-private`; [sections/s7-plain.tex:642–659](../sections/s7-plain.tex#L642); Section 7.4 (Plain representations).
 - Proofs: [sections/app-proofs-plain.tex:1422–1471](../sections/app-proofs-plain.tex#L1422).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.10](#str-143), [Theorem 7.11](#str-144), [Lemma 7.9](#str-142), [Lemma A.3](#str-180).
@@ -5423,7 +5424,7 @@ No finiteness is assumed for~(1), (2) and~(4).
 
 <a id="str-149"></a>
 
-- Label `thm:stubs`; [sections/s7-plain.tex:698–707](../sections/s7-plain.tex#L698); Section 7.4 (Plain representations).
+- Label `thm:stubs`; [sections/s7-plain.tex:699–708](../sections/s7-plain.tex#L699); Section 7.4 (Plain representations).
 - Proofs: [sections/app-proofs-plain.tex:478–498](../sections/app-proofs-plain.tex#L478).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 7.17](#str-150), [Proposition A.40](#str-200), [Proposition A.41](#str-201), [Corollary A.42](#str-202), [Theorem A.51](#str-204), [Lemma A.57](#str-318), [Proposition A.60](#str-321), [Proposition A.67](#str-210).
@@ -5444,7 +5445,7 @@ with the same objects, isomorphisms and residuals.
 
 <a id="str-150"></a>
 
-- Label `thm:B2`; [sections/s7-plain.tex:722–741](../sections/s7-plain.tex#L722); Section 7.4 (Plain representations).
+- Label `thm:B2`; [sections/s7-plain.tex:723–742](../sections/s7-plain.tex#L723); Section 7.4 (Plain representations).
 - Proofs: [sections/app-proofs-plain.tex:500–523](../sections/app-proofs-plain.tex#L500).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.25](#str-042), [Lemma 3.24](#str-041), [Theorem 7.16](#str-149), [Theorem 6.8](#str-108), [Fact 3.17](#str-034).
@@ -5476,7 +5477,7 @@ $P^{\mathrm{stub}} := r(P_H) + \Stub(P)$.
 
 <a id="str-151"></a>
 
-- Label `def:executed-links`; [sections/s7-plain.tex:782–810](../sections/s7-plain.tex#L782); Section 7.5 (Limits of plain representations).
+- Label `def:executed-links`; [sections/s7-plain.tex:783–811](../sections/s7-plain.tex#L783); Section 7.5 (Limits of plain representations).
 - Cited by: [Remark A.59](#str-320).
 - Fingerprint `e0c549871afde1ae`.
 
@@ -5514,7 +5515,7 @@ T)_{\Sym}$.
 
 <a id="str-152"></a>
 
-- Label `ex:sealing`; [sections/s7-plain.tex:825–838](../sections/s7-plain.tex#L825); Section 7.5 (Limits of plain representations).
+- Label `ex:sealing`; [sections/s7-plain.tex:826–839](../sections/s7-plain.tex#L826); Section 7.5 (Limits of plain representations).
 - Status: by hand, proof in the paper
 - Fingerprint `1deb2500238bebe7`.
 
@@ -5537,7 +5538,7 @@ $\emptyconf$, from two classes against one.
 
 <a id="str-153"></a>
 
-- Label `thm:C0`; [sections/s7-plain.tex:892–903](../sections/s7-plain.tex#L892); Section 7.5 (Limits of plain representations).
+- Label `thm:C0`; [sections/s7-plain.tex:893–904](../sections/s7-plain.tex#L893); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:1482–1515](../sections/app-proofs-plain.tex#L1482).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
@@ -5561,8 +5562,8 @@ structural maximality executes a public link.
 
 <a id="str-154"></a>
 
-- Label `prop:LB`; [sections/s7-plain.tex:954–973](../sections/s7-plain.tex#L954); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/s7-plain.tex:976–990](../sections/s7-plain.tex#L976).
+- Label `prop:LB`; [sections/s7-plain.tex:955–974](../sections/s7-plain.tex#L955); Section 7.5 (Limits of plain representations).
+- Proofs: [sections/s7-plain.tex:977–991](../sections/s7-plain.tex#L977).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition A.66](#str-209).
 - Fingerprint `6d76318fd579e883`, proofs `f8f87890315ed354`.
@@ -5592,7 +5593,7 @@ programme, over any symbols, fresh private ones included.
 
 <a id="str-312"></a>
 
-- Label `thm:private-links`; [sections/s7-plain.tex:1025–1033](../sections/s7-plain.tex#L1025); Section 7.5 (Limits of plain representations).
+- Label `thm:private-links`; [sections/s7-plain.tex:1026–1034](../sections/s7-plain.tex#L1026); Section 7.5 (Limits of plain representations).
 - Status: by hand, proof in the paper
 - Fingerprint `d9e06b117d63bf02`.
 
@@ -5610,7 +5611,7 @@ observational normal form.
 
 <a id="str-313"></a>
 
-- Label `prop:how-many-links`; [sections/s7-plain.tex:1040–1057](../sections/s7-plain.tex#L1040); Section 7.5 (Limits of plain representations).
+- Label `prop:how-many-links`; [sections/s7-plain.tex:1041–1058](../sections/s7-plain.tex#L1041); Section 7.5 (Limits of plain representations).
 - Status: by hand, proof in the paper
 - Fingerprint `ec5ead33059fb26f`.
 
@@ -5637,7 +5638,7 @@ Under structural maximality:
 
 <a id="str-155"></a>
 
-- Label `thm:caps`; [sections/s7-plain.tex:1129–1159](../sections/s7-plain.tex#L1129); Section 7.5 (Limits of plain representations).
+- Label `thm:caps`; [sections/s7-plain.tex:1130–1160](../sections/s7-plain.tex#L1130); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:2473–2539](../sections/app-proofs-plain.tex#L2473).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.50](#str-203), [Fact 2.6](#str-010), [Theorem A.53](#str-206).
@@ -5680,7 +5681,7 @@ Under completeness, let $\lambda = (\ell, m)$ be a public link of $P$, $c
 
 <a id="str-314"></a>
 
-- Label `def:transparent-wires`; [sections/s7-plain.tex:1193–1211](../sections/s7-plain.tex#L1193); Section 7.5 (Limits of plain representations).
+- Label `def:transparent-wires`; [sections/s7-plain.tex:1194–1212](../sections/s7-plain.tex#L1194); Section 7.5 (Limits of plain representations).
 - Fingerprint `cf0f6e9ab5d6b4ad`.
 
 ```latex
@@ -5707,7 +5708,7 @@ $h$ nor $g$ occurs.
 
 <a id="str-315"></a>
 
-- Label `thm:transparent`; [sections/s7-plain.tex:1225–1242](../sections/s7-plain.tex#L1225); Section 7.5 (Limits of plain representations).
+- Label `thm:transparent`; [sections/s7-plain.tex:1226–1243](../sections/s7-plain.tex#L1226); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:1862–1881](../sections/app-proofs-plain.tex#L1862), [sections/app-proofs-plain.tex:2080–2107](../sections/app-proofs-plain.tex#L2080).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.57](#str-318), [Theorem A.52](#str-205), [Theorem A.53](#str-206), [Theorem 7.24](#str-155), [Definition 7.6](#str-140), [Lemma A.56](#str-317).
@@ -5737,7 +5738,7 @@ Let $\lambda = (\ell, m)$ be a public link of $P$ and $c := \sym(\lambda)$.
 
 <a id="str-156"></a>
 
-- Label `prop:symmetric-boundary`; [sections/s7-plain.tex:1282–1305](../sections/s7-plain.tex#L1282); Section 7.5 (Limits of plain representations).
+- Label `prop:symmetric-boundary`; [sections/s7-plain.tex:1283–1306](../sections/s7-plain.tex#L1283); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:2573–2614](../sections/app-proofs-plain.tex#L2573).
 - Status: partly Lean: (1) under structural maximality, Examples.WitnessSymmetry.direct_maximal (F15), at main 8438f77d; by hand: the rest, proof in the paper
 - Lean: [`Examples.WitnessSymmetry.direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean#L869).
@@ -5772,8 +5773,8 @@ a$ and $\sy d$ do not occur.
 
 <a id="str-157"></a>
 
-- Label `prop:weights-need-cycles`; [sections/s7-plain.tex:1325–1336](../sections/s7-plain.tex#L1325); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/s7-plain.tex:1339–1352](../sections/s7-plain.tex#L1339).
+- Label `prop:weights-need-cycles`; [sections/s7-plain.tex:1326–1337](../sections/s7-plain.tex#L1326); Section 7.5 (Limits of plain representations).
+- Proofs: [sections/s7-plain.tex:1340–1353](../sections/s7-plain.tex#L1340).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.3](#str-180).
 - Fingerprint `406a5fd0a1aafb4f`, proofs `4f5f3a0ebfafdc59`.
@@ -6112,7 +6113,7 @@ occurrences, then
 
 <a id="str-171"></a>
 
-- Label `conclusion:p-subgroups`; [sections/s9-conclusion.tex:184–195](../sections/s9-conclusion.tex#L184); Section 9.2 (Minimality and full abstraction).
+- Label `conclusion:p-subgroups`; [sections/s9-conclusion.tex:185–196](../sections/s9-conclusion.tex#L185); Section 9.2 (Minimality and full abstraction).
 - Proofs: [sections/app-one-partner.tex:2265–2333](../sections/app-one-partner.tex#L2265).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.3](#str-180), [Lemma B.7](#str-217), [Lemma B.6](#str-216), [Lemma B.5](#str-215), [Lemma 2.3](#str-007).
@@ -6135,7 +6136,7 @@ of degree $n$.
 
 <a id="str-172"></a>
 
-- Label `conclusion:four-ports`; [sections/s9-conclusion.tex:211–219](../sections/s9-conclusion.tex#L211); Section 9.2 (Minimality and full abstraction).
+- Label `conclusion:four-ports`; [sections/s9-conclusion.tex:212–220](../sections/s9-conclusion.tex#L212); Section 9.2 (Minimality and full abstraction).
 - Proofs: [sections/app-one-partner.tex:2335–2348](../sections/app-one-partner.tex#L2335).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171), [Lemma B.5](#str-215).
@@ -6155,7 +6156,7 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree.
 
 <a id="str-173"></a>
 
-- Label `conclusion:finitely-many-degrees`; [sections/s9-conclusion.tex:232–241](../sections/s9-conclusion.tex#L232); Section 9.2 (Minimality and full abstraction).
+- Label `conclusion:finitely-many-degrees`; [sections/s9-conclusion.tex:233–242](../sections/s9-conclusion.tex#L233); Section 9.2 (Minimality and full abstraction).
 - Proofs: [sections/app-one-partner.tex:2350–2357](../sections/app-one-partner.tex#L2350).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171).
@@ -6175,7 +6176,7 @@ class of $Y^\gamma_H$ over $\emptyconf$ of degree $d$, and conversely.
 
 <a id="str-174"></a>
 
-- Label `q:closed`; [sections/s9-conclusion.tex:259–265](../sections/s9-conclusion.tex#L259); Section 9.2 (Minimality and full abstraction).
+- Label `q:closed`; [sections/s9-conclusion.tex:260–266](../sections/s9-conclusion.tex#L260); Section 9.2 (Minimality and full abstraction).
 - Status: answered yes (Proposition Rings), by hand, proof in the paper
 - Cited by: [Proposition 9.5](#str-175).
 - Fingerprint `d93dc653386f009e`.
@@ -6192,8 +6193,8 @@ are not equivalent as groupoids over $\Rc$ with weights and degrees?
 
 <a id="str-175"></a>
 
-- Label `conclusion:rings`; [sections/s9-conclusion.tex:272–277](../sections/s9-conclusion.tex#L272); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/s9-conclusion.tex:280–288](../sections/s9-conclusion.tex#L280).
+- Label `conclusion:rings`; [sections/s9-conclusion.tex:273–278](../sections/s9-conclusion.tex#L273); Section 9.2 (Minimality and full abstraction).
+- Proofs: [sections/s9-conclusion.tex:281–289](../sections/s9-conclusion.tex#L281).
 - Status: by hand, proof in the paper
 - Cites: [Example B.15](#str-220), [Question 9.4](#str-174).
 - Fingerprint `b3c3d413267d4423`, proofs `9f0fe63e4b672ec3`.
@@ -6209,7 +6210,7 @@ clauses.
 
 <a id="str-176"></a>
 
-- Label `q:closed-finite`; [sections/s9-conclusion.tex:300–302](../sections/s9-conclusion.tex#L300); Section 9.2 (Minimality and full abstraction).
+- Label `q:closed-finite`; [sections/s9-conclusion.tex:301–303](../sections/s9-conclusion.tex#L301); Section 9.2 (Minimality and full abstraction).
 - Status: open
 - Fingerprint `9654c199dfb6f390`.
 
@@ -6221,7 +6222,7 @@ Are there such programmes with finitely many clauses?
 
 <a id="str-177"></a>
 
-- Label `q:groups-plain`; [sections/s9-conclusion.tex:393–402](../sections/s9-conclusion.tex#L393); Section 9.2 (Minimality and full abstraction).
+- Label `q:groups-plain`; [sections/s9-conclusion.tex:394–403](../sections/s9-conclusion.tex#L394); Section 9.2 (Minimality and full abstraction).
 - Status: open
 - Cites: [Proposition 6.39](#str-267).
 - Fingerprint `a38c45887c0968f8`.
@@ -6636,7 +6637,7 @@ $\Gamma$ is.
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.21](#str-263), [Lemma A.13](#str-187), [Lemma 3.20](#str-037), [Lemma A.10](#str-185), [Lemma 3.13](#str-030), [Lemma A.11](#str-401).
 - Cited by: [Theorem 6.20](#str-120).
-- Fingerprint `02b6af8d5bbbdd60`, proofs `a644f717b72e95a7`.
+- Fingerprint `02b6af8d5bbbdd60`, proofs `17c1e4740bc0f393`.
 
 ```latex
 Let $u$ be a function from the patterns to $[0, \infty]$, and $W$ a
@@ -6801,23 +6802,23 @@ $\Sym$ these sets are the sets of literal positions.
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.4](#str-008), [Proposition 3.16](#str-033).
 - Cited by: [Theorem 6.48](#str-261), [Lemma A.15](#str-255).
-- Fingerprint `bd52f2676ff2c918`, proofs `fc565a19300bb1d6`.
+- Fingerprint `d7c4d0c8a1779f5b`, proofs `687a32169354defd`.
 
 ```latex
 Let $Z$ and $W$ be programmes and $\selr$ a requirement. Call an
-interaction over $Z^* + W$ \emph{separated} when none of its links joins
+interaction over $Z^* + W$ \emph{sparse} when none of its links joins
 two occurrences of instances of $Z^*$.
 \begin{enumerate}
 \item Replacing each instance of $Z^*$ by a copy of its interaction, with
   each link at one of its occurrences moved to the occurrence of the copy
   that this occurrence stands for, is an equivalence from the groupoid of
-  the separated interactions over $Z^* + W$ accepted on $\Sym$ relative to
+  the sparse interactions over $Z^* + W$ accepted on $\Sym$ relative to
   $\selr$ onto that of the interactions over $Z + W$ accepted on $\Sym$
   relative to $\selr$. It keeps the residuals, up to variants, the
   degrees and the weights.
 \item Let $Z = X_H$, $\Omega$ a set of public literals, $W$ a programme
   free of $H$ with the requirement $\Req(\Omega)$, and
-  $\selr := \Req(X) \cup \Req(\Omega)$. In a separated interaction over
+  $\selr := \Req(X) \cup \Req(\Omega)$. In a sparse interaction over
   $Z^* + W$ accepted on $\Sym$ relative to $\selr$, an occurrence is linked
   exactly when its label lies in $\selr$; a label of $Z^*$ lies there
   exactly when it is a public literal in
@@ -9422,9 +9423,9 @@ clauses carry no groups and whose requirements are presented, Lean checks
 these statements (Appendix~\ref{app:mechanisation}).
 ```
 
-### sections/s7-plain.tex:403
+### sections/s7-plain.tex:404
 
-- [sections/s7-plain.tex:403–417](../sections/s7-plain.tex#L403); Section A (Proofs).
+- [sections/s7-plain.tex:404–418](../sections/s7-plain.tex#L404); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `1619756b11293006`.
 
@@ -9446,9 +9447,9 @@ $Q$: competition when that literal also has a partner in $P$, and stranding
 otherwise.
 ```
 
-### sections/s7-plain.tex:513
+### sections/s7-plain.tex:514
 
-- [sections/s7-plain.tex:513–526](../sections/s7-plain.tex#L513); Section A (Proofs).
+- [sections/s7-plain.tex:514–527](../sections/s7-plain.tex#L514); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `db88cff2a0a5caea`.
 
@@ -9469,9 +9470,9 @@ d]$, since at once the first list of $P$ would need $x = \sy a$ and $x =
 Corollary~\ref{cor:surjection}). Each of them is needed among the four.
 ```
 
-### sections/s7-plain.tex:586
+### sections/s7-plain.tex:587
 
-- [sections/s7-plain.tex:586–608](../sections/s7-plain.tex#L586); Section A (Proofs).
+- [sections/s7-plain.tex:587–609](../sections/s7-plain.tex#L587); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `e4e55a2487024c6a`.
 
@@ -9501,9 +9502,9 @@ staging agrees with the direct execution on sets
 (Proposition~\ref{prop:redundancy}).
 ```
 
-### sections/s7-plain.tex:992
+### sections/s7-plain.tex:993
 
-- [sections/s7-plain.tex:992–1009](../sections/s7-plain.tex#L992); Section A (Proofs).
+- [sections/s7-plain.tex:993–1010](../sections/s7-plain.tex#L993); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `e9f6d833a8b80ef6`.
 
@@ -9528,9 +9529,9 @@ it requires, fixed by the literal of the list, and the value, fixed by the
 unifier, diverge, and a plain programme records only values.
 ```
 
-### sections/s7-plain.tex:1410
+### sections/s7-plain.tex:1411
 
-- [sections/s7-plain.tex:1410–1418](../sections/s7-plain.tex#L1410); Section A (Proofs).
+- [sections/s7-plain.tex:1411–1419](../sections/s7-plain.tex#L1411); Section A (Proofs).
 - Status: open
 - Fingerprint `4f5cfc38f180278b`.
 
