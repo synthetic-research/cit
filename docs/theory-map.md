@@ -253,7 +253,7 @@ Each table is ordered by weakest hypotheses.
   - the fusion bracket, a sum over the cross pairs;
   - Paper IV's principal product, along the chain matching of a sequence of flows.
 - **The operator and the bracket.** The contraction operator D_B and the fusion bracket: II Defs 3.3 and 3.5 (ALG-015, ALG-017).
-- **Selections** (I Def 4.7, STR-050) are a weight on each edge together with a set of required sorts. They form a monoid that is not commutative (I Lemma 4.9, STR-052). Sets of symbols, multiplicities (I Def 4.8, STR-051), Paper II's pairs (τ, B) (II Def 5.4, ALG-045) and #677's edge weights all map into it (I4).
+- **Selections** (I Def 4.7, STR-050) are a weight on each edge together with a set of required sorts. They form a monoid that is commutative exactly when no sort is complementary to any sort, including itself, so not in stellar resolution (I Lemma 4.9(2), STR-052). Sets of symbols, multiplicities (I Def 4.8, STR-051), Paper II's pairs (τ, B) (II Def 5.4, ALG-045) and #677's edge weights all map into it (I4).
 
 ### 2.5 Syntax: the unification model
 
