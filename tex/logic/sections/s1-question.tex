@@ -392,15 +392,28 @@ $\Fe$ they are closed under products in the configuration algebra. So at
 $\Fe$ the powers $d^k$, in the configuration algebra, of the series
 $d$ of the proofs of ${\vdash} {?\alpha}, {?\alpha^*}$ are pairwise
 distinct uniform points of this sequent, though all its proofs have the
-series $d$; and no lift characterises the
-proofs of the intuitionistic fragment, at any focus, nor, at the five
-foci, those with the nullary mix rule, in any kind
-(Theorem~\ref{thm:no-lift} and Proposition~\ref{copying:prop-fe}). Small
-sequents are characterised: in
+series $d$; and at the five foci no lift, in any kind, characterises
+the proofs with the nullary mix rule (Theorem~\ref{thm:no-lift} and
+Proposition~\ref{copying:prop-fe}). Small sequents are characterised: in
 \compat\ types at every focus, the uniform points of ${?\alpha^*} \tm
 \alpha$, ${?\alpha^*} \tm {!\alpha}$, ${?\alpha^*} \tm ({!\alpha} \tp
 {!\alpha})$ and ${?\alpha^*} \tm {?\alpha^*} \tm (\alpha \tp \alpha)$ are
 exactly the series of their proofs (Theorem~\ref{thm:small-sequents}).
+
+One sequent of the intuitionistic fragment defeats every lift, in each
+kind and at every focus. For every lift of our exponential to \compat,
+\intv\ or \tgt\ types, at every focus, the sequent ${!!\alpha} \vdash
+\alpha$ has a uniform point that is not the series of a proof, and at
+each focus and in each kind one series serves every lift
+(Theorem~\ref{copying:thm-one-sequent} and
+Corollary~\ref{copying:cor-intuitionistic}). The proofs of this sequent
+differ only in the weight of one clause $h$, which each weakened copy of
+${?\alpha^*}$ adds when it is derelicted
+(Lemma~\ref{copying:lem-depth-two}). In \intv\ and \tgt\ types, at a
+focus that absorbs no scalar but $\zs$, no point of ${!!A}$ has a literal
+that $h$ can meet, so the weight of $h$ changes no outcome on points
+(Theorem~\ref{copying:thm-empty-code}); at the other foci, an absorbed
+scalar acts on uniform points. These failures are for equality of series.
 
 The comonoids of the exponential are cofree relative to the comonoids of
 the cartesian subcategory, so that $\Kar(\Prog)$ is a new-Lafont category
@@ -480,8 +493,9 @@ structural maximality (Example~\ref{prop:wires}), the uniform points that
 are not proofs, the collapse theorem, the absence of best closings, of
 finite products and of cofree commutative comonoids over $\Prog$, point
 rigidity, and
-the failure of every lift of the exponential to \compat\ types to
-characterise the proofs of the intuitionistic fragment. Several of Eng
+the failure of every lift of the exponential, in each kind and at every
+focus, to characterise the proofs of the intuitionistic fragment, already
+on ${!!\alpha} \vdash \alpha$. Several of Eng
 and Seiller's
 typing statements \cite[\S6]{EngSeiller2022} fail as printed; the
 counterexamples are in a companion note \cite{SourcesNote}.

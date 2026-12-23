@@ -9578,6 +9578,8 @@
     "prop:relative-cofree",
     "prop:no-cofree",
     "thm:mell-sound",
+    "copying:thm-empty-code",
+    "copying:thm-closure-depth-two",
     "copying:thm-one-sequent",
     "copying:prop-fe"
    ],
@@ -10945,30 +10947,32 @@
     {
      "file": "sections/app-proofs-copying.tex",
      "line": 2459,
-     "end_line": 2596
+     "end_line": 2599
     }
    ],
    "cites": [
     "thm:exponential",
     "prop:units",
     "thm:intervals",
+    "thm:interval-formulas",
+    "lem:polars",
+    "lem:karoubi",
     "def:bundles",
     "lem:surviving",
     "copying:def-lift",
     "interfaces:lem-scalars",
     "lem:free-action",
-    "thm:interval-formulas",
-    "lem:polars",
     "def:absorbed"
    ],
    "cites_sections": [
-    "copying:packing"
+    "copying:packing",
+    "sec:polars"
    ],
    "cited_by": [
     "copying:thm-closure-depth-two"
    ],
    "fingerprint": "a3460f30f6f091f7",
-   "proof_fingerprint": "26d6f9e5b79daf2e",
+   "proof_fingerprint": "9ced2d99791c7b4f",
    "statement": "Fix a focus that absorbs no scalar other than $\\zs$, and a lift to \\intv\\\ntypes or to \\tgt\\ types. Let $A$ be a type of the kind, on any object of\n$\\Kar(\\Prog)$, and let $\\sy b$ be the packed symbol of ${!!A}$. Then no\nallowed point of ${!!A}$, and so no point of it, has a clause without\nliterals, or a literal whose argument unifies with $c_1$.",
    "checks": []
   },
@@ -10990,25 +10994,26 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2599,
-     "end_line": 2647
+     "line": 2602,
+     "end_line": 2652
     }
    ],
    "cites": [
     "copying:lem-depth-two",
     "thm:interval-formulas",
+    "thm:intervals",
+    "lem:karoubi",
     "lem:cappings-mult",
     "interfaces:rules",
     "copying:thm-empty-code",
-    "thm:mell-sound",
-    "thm:intervals"
+    "thm:mell-sound"
    ],
    "cites_sections": [],
    "cited_by": [
     "copying:thm-one-sequent"
    ],
    "fingerprint": "fae6a6f5c83535bd",
-   "proof_fingerprint": "4c39b9a535854d8a",
+   "proof_fingerprint": "30c9a93f4455b07e",
    "statement": "Fix a focus that absorbs no scalar other than $\\zs$, and a lift to \\intv\\\ntypes or to \\tgt\\ types. With $\\sy b$ and $\\der^{(2)}$ as in\nLemma~\\ref{copying:lem-depth-two} and $h = [\\sy b^-(c_1)]$, the series\n\\[\n  \\der^{(2)} + \\lambda h, \\qquad \\lambda \\in [-1, \\infty),\n\\]\nare pairwise distinct uniform points of ${!!\\alpha} \\vdash \\alpha$, and\nsuch a series is the series of a proof in MELL, with or without the\nnullary mix rule, exactly when $\\lambda \\in \\mathbb{N}$.",
    "checks": []
   },
@@ -11052,7 +11057,7 @@
     "copying:cor-intuitionistic"
    ],
    "fingerprint": "5557c047ed8498c9",
-   "proof_fingerprint": "57164e9e7072c64f",
+   "proof_fingerprint": "566f3fcd6b240e7d",
    "statement": "At every focus, and for every lift of the exponential to \\compat, \\intv\\\nor \\tgt\\ types, the sequent ${!!\\alpha} \\vdash \\alpha$ of intuitionistic\nMELL has a uniform point that is not the series of a proof in MELL, with\nor without the nullary mix rule. At each focus and in each kind, one\nseries serves every lift. With $\\sy b$, $\\der^{(2)}$ and $h = [\\sy\nb^-(c_1)]$ as in Theorem~\\ref{copying:thm-closure-depth-two}, it can be\ntaken to be\n\\begin{enumerate}\n\\item in \\compat\\ types, at every focus, $\\der^{(2)} + h_2^2$, with $h_2 =\n  [\\sy b^-(c_{(2)}(c_1, c_1))]$ as in Theorem~\\ref{thm:no-lift}(4);\n\\item in \\intv\\ and \\tgt\\ types, at every focus that is not absorbing,\n  $\\der^{(2)} - h$, the series $\\der^{(2)}$ without its clause $h$;\n\\item in \\intv\\ and \\tgt\\ types, at an absorbing focus, $\\der^{(2)} + c$,\n  for any scalar $c \\ne \\zs$ that the focus absorbs.\n\\end{enumerate}",
    "checks": []
   },
@@ -11108,8 +11113,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2650,
-     "end_line": 2873
+     "line": 2655,
+     "end_line": 2878
     }
    ],
    "cites": [
@@ -11146,8 +11151,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2876,
-     "end_line": 2933
+     "line": 2881,
+     "end_line": 2938
     }
    ],
    "cites": [
@@ -11181,8 +11186,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2936,
-     "end_line": 3091
+     "line": 2941,
+     "end_line": 3096
     }
    ],
    "cites": [
@@ -11369,8 +11374,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3094,
-     "end_line": 3185
+     "line": 3099,
+     "end_line": 3190
     }
    ],
    "cites": [
@@ -11486,8 +11491,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3188,
-     "end_line": 3299
+     "line": 3193,
+     "end_line": 3304
     }
    ],
    "cites": [],
@@ -11634,8 +11639,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3302,
-     "end_line": 3397
+     "line": 3307,
+     "end_line": 3402
     }
    ],
    "cites": [
@@ -11679,8 +11684,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3400,
-     "end_line": 3498
+     "line": 3405,
+     "end_line": 3503
     }
    ],
    "cites": [
@@ -11723,8 +11728,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3500,
-     "end_line": 3642
+     "line": 3505,
+     "end_line": 3647
     }
    ],
    "cites": [
@@ -11804,8 +11809,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3645,
-     "end_line": 3799
+     "line": 3650,
+     "end_line": 3804
     }
    ],
    "cites": [
@@ -11853,8 +11858,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3802,
-     "end_line": 3885
+     "line": 3807,
+     "end_line": 3890
     }
    ],
    "cites": [
@@ -11894,8 +11899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3888,
-     "end_line": 3932
+     "line": 3893,
+     "end_line": 3937
     }
    ],
    "cites": [
@@ -12064,8 +12069,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3935,
-     "end_line": 4010
+     "line": 3940,
+     "end_line": 4015
     }
    ],
    "cites": [
@@ -12101,8 +12106,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4013,
-     "end_line": 4153
+     "line": 4018,
+     "end_line": 4158
     }
    ],
    "cites": [
@@ -12140,8 +12145,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4156,
-     "end_line": 4222
+     "line": 4161,
+     "end_line": 4227
     }
    ],
    "cites": [
@@ -12175,8 +12180,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4225,
-     "end_line": 4270
+     "line": 4230,
+     "end_line": 4275
     }
    ],
    "cites": [
@@ -12209,8 +12214,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4273,
-     "end_line": 4381
+     "line": 4278,
+     "end_line": 4386
     }
    ],
    "cites": [
@@ -12274,8 +12279,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4384,
-     "end_line": 4607
+     "line": 4389,
+     "end_line": 4612
     }
    ],
    "cites": [
@@ -12313,8 +12318,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4610,
-     "end_line": 4677
+     "line": 4615,
+     "end_line": 4682
     }
    ],
    "cites": [

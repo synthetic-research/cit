@@ -2127,16 +2127,16 @@ Every lift has two such maps out of ${!!A}$: weakening, the empty series,
 which keeps the clauses without literals
 (Lemma~\ref{interfaces:lem-scalars}(4)), and $\weak_A \circ \der_{!A}$,
 which is $h$ on every object (Lemma~\ref{lem:surviving}(2)). So an
-allowed point $q$ has no clause without literals, and no clause all of
+allowed point $v$ has no clause without literals, and no clause all of
 whose literals have the argument $c_1$, as $h$ caps each of these
 literals and leaves the plain terms. Duplication excludes a clause of
-$q$ with a literal $\sy b^+(c_1)$ and $r - 1 \ge 1$ other literals. It
+$v$ with a literal $\sy b^+(c_1)$ and $r - 1 \ge 1$ other literals. It
 is $\dup = \varphi_2' + \varphi_2''$, for the idempotent $\varphi_2$ of
 the object of ${!!A}$, and it sends the literals of a clause to the two
 copies independently, as in Example~\ref{copying:ex-clause}: as
-$\varphi_2'' \circ q = q''$, moving one instance of the clause $[\sy
+$\varphi_2'' \circ v = v''$, moving one instance of the clause $[\sy
 b^-(c_1), \sy b''^{\,+}(c_1)]$ of $\varphi_2''$ to its counterpart in
-$\varphi_2'$ shows that $\dup \circ q$ has a clause $X$ with that literal
+$\varphi_2'$ shows that $\dup \circ v$ has a clause $X$ with that literal
 on $\sy b'$ and the others on $\sy b''$. The series
 \[
   s + [\sy b'^{\,-}(c_1), \sy b''^{\,-}(y_2), \dots, \sy b''^{\,-}(y_r)],
@@ -2145,7 +2145,7 @@ with distinct variables, meets every sum $p_1' + p_2''$ of allowed
 points in $s$: its first literal can meet only a literal $\sy
 b'^{\,+}(c_1)$ of a clause of $p_1'$, which has another literal, with
 another argument, that then finds no partner. Through $X$, it meets $\dup
-\circ q$ in $s + c$ with $c \ne \zs$. As the focus does not absorb $c$,
+\circ v$ in $s + c$ with $c \ne \zs$. As the focus does not absorb $c$,
 some accepted $s$ has $s + c$ rejected, and $\dup$ would not be a map.
 Lastly, the literals of the points of ${!!A}$ carry codes, and codes of
 different size lists do not unify, so an argument that unifies with
@@ -2219,8 +2219,8 @@ types, let $A = \ival{U}{U'}$ on $\{\sy a\}$ interpret $\alpha$, and let
 $(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$. By
 Lemma~\ref{interfaces:lem-scalars}(3), $(\der^{(2)} + c) \circ \varphi_2 =
 \der^{(2)} \circ \varphi_2 + c = \der^{(2)} + c$, so $\der^{(2)} + c$ is
-a morphism ${!!\{\sy a\}} \to \{\sy a\}$, and $(\der^{(2)} + c) \circ q =
-\der^{(2)} \circ q + c$ for every point $q$ of ${!!\{\sy a\}}$. As
+a morphism ${!!\{\sy a\}} \to \{\sy a\}$, and $(\der^{(2)} + c) \circ v =
+\der^{(2)} \circ v + c$ for every point $v$ of ${!!\{\sy a\}}$. As
 $\der^{(2)}$ is a map ${!!A} \to A$ (Theorem~\ref{thm:mell-sound}(1)), it
 sends the guaranteed points of ${!!A}$ into $U$ and the allowed points
 into $U'$ (Theorem~\ref{thm:intervals}(2), with
@@ -4106,10 +4106,14 @@ MELL, in any kind, as every accepted scalar is a uniform point of $\vdash
 {?\alpha}$, and at the five foci none characterises MELL with the
 nullary mix rule. In \compat\ types none characterises MELL at $\Fe$
 even on a provable sequent, nor its intuitionistic fragment at any
-focus, nor ${!!\alpha} \vdash \alpha$, whose proofs already have
-infinitely many series: the points of ${!A}$
+focus: the points of ${!A}$
 are rigid, outcomes along packings are multiplicative, and tests must
-absorb what weakening and duplication pull back. The lifts lie between a
+absorb what weakening and duplication pull back. In every kind and at
+every focus, ${!!\alpha} \vdash \alpha$, whose proofs already have
+infinitely many series, has for every lift a uniform point that is not
+the series of a proof, the same one for all lifts; in \intv\ and \tgt\
+types, at the foci that are not absorbing, no point of ${!!A}$ meets the
+clause in which these proofs differ. The lifts lie between a
 least one and the lift whose tests are all those that pass the points,
 which is the only one at the empty focus. For that lift, extraction gives
 an unprovable sequent a uniform point without any clause free of

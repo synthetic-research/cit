@@ -2467,24 +2467,26 @@ Theorem~\ref{thm:exponential}, $\der_{!\Psi} = \hat\varphi \circ
 on ${!!\Psi}$, $\weak = \zs$ and $\dup = \varphi_2' + \varphi_2''$, with
 the targets relabelled to $\sy b'$ and $\sy b''$. Let $V \le V'$ be the
 guaranteed and the allowed points of ${!!A}$, with $V = V'$ for \tgt\
-types. They are points of the object ${!!\Psi}$: each of them, $q$, is
+types. They are points of the object ${!!\Psi}$: each of them, $v$, is
 fixed by $\varphi_2$, and its literals are on $\sy b$, with the sign $+$.
 As the focus absorbs only $\zs$, the guaranteed and the allowed points of
 $\unitp$ are the scalars that satisfy $\operatorname{Stab}(\foc) =
-\eqto{\zs}$ (Proposition~\ref{prop:units}). A map sends allowed points
-to allowed points (Theorem~\ref{thm:intervals}(2)), so every map ${!!A}
-\to \unitp$ sends each point of $V'$ to $\zs$.
+\eqto{\zs}$ (Proposition~\ref{prop:units}). Theorems~\ref{thm:intervals}
+and~\ref{thm:interval-formulas} and Lemma~\ref{lem:polars} hold for the
+types on the objects of $\Kar(\Prog)$ (Lemma~\ref{lem:karoubi}(2)). A map
+sends allowed points to allowed points (Theorem~\ref{thm:intervals}(2)),
+so every map ${!!A} \to \unitp$ sends each point of $V'$ to $\zs$.
 
 \emph{Codes.} Each clause of $\varphi_2$, a packing on $\{\sy b_1\}$, has
 exactly one literal on its target, $\sy b^+(c_{(m)}(t))$ for some $m \ge
 0$ and terms $t = (t_1, \dots, t_m)$ (Definition~\ref{def:bundles}). A
-clause of $\varphi_2 \circ q$ has as literals such target literals, with
+clause of $\varphi_2 \circ v$ has as literals such target literals, with
 the unifier of its interaction applied, and a substitution sends
-$c_{(m)}(t)$ to $c_{(m)}(t')$ for some terms $t'$. As $q = \varphi_2
-\circ q$, every literal of a point $q$ of ${!!\Psi}$ is $\sy
+$c_{(m)}(t)$ to $c_{(m)}(t')$ for some terms $t'$. As $v = \varphi_2
+\circ v$, every literal of a point $v$ of ${!!\Psi}$ is $\sy
 b^+(c_{(m)}(t))$ for some $m$ and $t$. Codes of different size lists have
 no unifier (Section~\ref{copying:packing}), and $c_1 = c_{(0)}()$; so the
-argument of a literal of $q$ unifies with $c_1$ exactly when it is $c_1$.
+argument of a literal of $v$ unifies with $c_1$ exactly when it is $c_1$.
 
 \emph{The clause $h$.} By Lemma~\ref{lem:surviving}(2), $\zs \circ
 \der_{!\Psi}$ is the sum of the clauses of $\der_{!\Psi} = \hat\varphi
@@ -2506,34 +2508,34 @@ target; in $\varphi_2'$ and $\varphi_2''$ it is $[\sy b^-(c_1), \sy
 b'^{\,+}(c_1)]$ and $[\sy b^-(c_1), \sy b''^{\,+}(c_1)]$.
 
 \emph{(a) No clause without literals, and none whose literals all have
-the argument $c_1$.} Let $q$ satisfy $V'$. The maps $\weak \colon {!!A}
+the argument $c_1$.} Let $v$ satisfy $V'$. The maps $\weak \colon {!!A}
 \to \unitp$ and $\weak_A \circ \der_{!A} \colon {!!A} \to \unitp$ of the
 lift (Definition~\ref{copying:def-lift}, for the types ${!A}$ and $A$)
-send $q$ to $\zs$. The first gives $\lfree(q) = \zs \circ q = \zs$
+send $v$ to $\zs$. The first gives $\lfree(v) = \zs \circ v = \zs$
 (Lemma~\ref{interfaces:lem-scalars}(4)). For the second, let $E = [\sy
-b^+(c_1), \dots, \sy b^+(c_1), L]$ be a clause of $q$ with $j \ge 1$
+b^+(c_1), \dots, \sy b^+(c_1), L]$ be a clause of $v$ with $j \ge 1$
 literals, all with the argument $c_1$, and with the list $L$ of its plain
 terms. One instance of $E$ and $j$ instances of $h$, each linked to one
-literal of $E$, form an interaction of $q + h$ that is connected,
+literal of $E$, form an interaction of $v + h$ that is connected,
 complete on $\{\sy b\}$ and solvable, as $c_1$ is ground, with the
 residual $L$. Its group acts freely and fixes the only instance of $E$,
 so it is trivial (Lemma~\ref{lem:free-action}). Weights are nonnegative,
-so $(h \circ q)(L) \ge q(E)$; as $h \circ q = \zs$, $q(E) = 0$.
+so $(h \circ v)(L) \ge v(E)$; as $h \circ v = \zs$, $v(E) = 0$.
 
 \emph{(b) No clause with a literal $\sy b^+(c_1)$ and another literal.}
-Suppose that a point $q$ of $V'$ has a clause $E = [\sy b^+(c_1), \sy
-b^+(t_2), \dots, \sy b^+(t_r), L]$ with $r \ge 2$ and $q(E) > 0$, where
+Suppose that a point $v$ of $V'$ has a clause $E = [\sy b^+(c_1), \sy
+b^+(t_2), \dots, \sy b^+(t_r), L]$ with $r \ge 2$ and $v(E) > 0$, where
 $L$ lists the plain terms; some $t_i$ may be $c_1$.
 
-First, $\dup \circ q$ has the clause
+First, $\dup \circ v$ has the clause
 \[
   X := [\sy b'^{\,+}(c_1), \sy b''^{\,+}(t_2), \dots, \sy b''^{\,+}(t_r),
   L]
 \]
-with a positive weight. As $\varphi_2 \circ q = q$, $\varphi_2'' \circ q =
-q''$, the series $q$ relabelled to $\sy b''$; so some accepted interaction
-$\Gamma$ of $q + \varphi_2''$ on $\{\sy b\}$ has the residual $E''$ and
-the weight $w(\Gamma) > 0$. Its instances of clauses of $q$ need not be
+with a positive weight. As $\varphi_2 \circ v = v$, $\varphi_2'' \circ v =
+v''$, the series $v$ relabelled to $\sy b''$; so some accepted interaction
+$\Gamma$ of $v + \varphi_2''$ on $\{\sy b\}$ has the residual $E''$ and
+the weight $w(\Gamma) > 0$. Its instances of clauses of $v$ need not be
 instances of $E$. Its literals on $\sy b$ are all linked, so each literal
 of its residual is the target literal of an instance of $\varphi_2''$,
 with the unifier applied. Let $\gamma_0$ be the instance that gives the
@@ -2543,10 +2545,10 @@ $m = 0$, and $\gamma_0$ is an instance of $[\sy b^-(c_1), \sy
 b''^{\,+}(c_1)]$, by the paragraph on $h$. Give $\gamma_0$ the index of
 $[\sy b^-(c_1), \sy b'^{\,+}(c_1)]$ in $\varphi_2'$ instead, with the
 same positions. The links and the equations do not change, so the new
-interaction $\Gamma'$ of $q + \dup$ is accepted on $\{\sy b\}$, its
+interaction $\Gamma'$ of $v + \dup$ is accepted on $\{\sy b\}$, its
 weight is $w(\Gamma)$, as both clauses have the weight $1$, and its
 residual is $X$. Its group is finite (Lemma~\ref{lem:free-action}), so
-$(\dup \circ q)(X) > 0$.
+$(\dup \circ v)(X) > 0$.
 
 Next, let $Z := [\sy b'^{\,-}(c_1), \sy b''^{\,-}(y_2), \dots, \sy
 b''^{\,-}(y_r)]$, with distinct variables, and, for a scalar $s$, $z_s :=
@@ -2570,24 +2572,25 @@ $\lfree(p_1) = \lfree(p_2) = \zs$ by~(a). So $z_s$ meets $p_1' + p_2''$
 in $s$. By Theorem~\ref{thm:interval-formulas}(1) and
 Lemma~\ref{lem:polars}(4), the allowed points of ${!!A} \tp {!!A}$ are
 $(V \tp V') \vee (V' \tp V)$, the closure of the sums $p_1' + p_2''$ with
-one of $p_1$ and $p_2$ in $V$ and the other in $V'$; its tests are the
+one of $p_1$ and $p_2$ in $V$ and the other in $V'$, as $V \tp V' =
+\cl(V + V')$ (Section~\ref{sec:polars}); its tests are the
 polar of these sums (Theorem~\ref{thm:intervals}(1) and
 Lemma~\ref{lem:polars}(2)). As $V \le V'$, $z_s$ is a test of ${!!A}
 \tp {!!A}$ whenever $s$ is accepted.
 
-Lastly, $\dup \circ q$ is a point of the object ${!!\Psi} \otimes
+Lastly, $\dup \circ v$ is a point of the object ${!!\Psi} \otimes
 {!!\Psi}$, and $z_s$ meets it in $s + c$, where $c := Z \circ (\dup \circ
-q)$ does not depend on $s$. One instance of $X$ and one of $Z$, with
+v)$ does not depend on $s$. One instance of $X$ and one of $Z$, with
 $\sy b'^{\,+}(c_1)$ linked to $\sy b'^{\,-}(c_1)$ and each $\sy
 b''^{\,+}(t_i)$ to $\sy b''^{\,-}(y_i)$, form an accepted interaction:
 its equations are $c_1 \eqd c_1$ and the $y_i \eqd t_i$, with distinct
 variables $y_i$; its group is trivial, as each of its indices has one
-instance; and its weight is $(\dup \circ q)(X) > 0$. So $c \ne \zs$. The
+instance; and its weight is $(\dup \circ v)(X) > 0$. So $c \ne \zs$. The
 focus does not absorb $c$, so it accepts some $s$ and rejects $s + c$
-(Definition~\ref{def:absorbed}). For this $s$, $\dup \circ q$ fails the
+(Definition~\ref{def:absorbed}). For this $s$, $\dup \circ v$ fails the
 test $z_s$ of ${!!A} \tp {!!A}$, so it is not an allowed point of ${!!A}
 \tp {!!A}$. But $\dup \colon {!!A} \to {!!A} \tp {!!A}$ is a map
-(Definition~\ref{copying:def-lift}, for the type ${!A}$), and $q$ is an
+(Definition~\ref{copying:def-lift}, for the type ${!A}$), and $v$ is an
 allowed point of ${!!A}$.
 
 \emph{(c)} Let a clause of a point of $V'$ have a literal whose argument
@@ -2601,39 +2604,41 @@ holds for the points of ${!!A}$. \qed
 
 Let $\alpha$ be interpreted by a type $A$ of the kind on $\{\sy a\}$, let
 $(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$ and $f_\lambda := \der^{(2)} +
-\lambda h$, and let $d := \der^{(2)} - h$ be $\der^{(2)}$ without its
-clause $h$, which has the weight $1$ there
-(Lemma~\ref{copying:lem-depth-two}). So $f_\lambda = d + (1 + \lambda)
+\lambda h$, and let $f_{-1} = \der^{(2)} - h$ be $\der^{(2)}$ without
+its clause $h$, which has the weight $1$ there
+(Lemma~\ref{copying:lem-depth-two}). So $f_\lambda = f_{-1} + (1 + \lambda)
 h$, with $1 + \lambda \in [0, \infty)$. By
 Theorem~\ref{thm:interval-formulas}(2), the points of the type of $\vdash
-{??\alpha^*}, \alpha$ are the maps ${!!A} \to A$.
+{??\alpha^*}, \alpha$ are the maps ${!!A} \to A$; this theorem and
+Theorem~\ref{thm:intervals} hold for the types on the objects of
+$\Kar(\Prog)$ (Lemma~\ref{lem:karoubi}(2)).
 
 \emph{Morphisms.} The series $\der^{(2)} = \der_{\{\sy a\}} \circ
 \der_{!\{\sy a\}}$ and $h = \weak_{\{\sy a\}} \circ \der_{!\{\sy a\}}$
 are morphisms out of ${!!\{\sy a\}}$, so composing them with $\varphi_2$
 fixes them. Each clause of $\varphi_2$ has one literal on its target, so
 by Lemma~\ref{lem:cappings-mult} composing with $\varphi_2$ keeps sums
-and multiplication by weights in $[0, \infty]$. Hence $d \circ \varphi_2
-+ h = \der^{(2)} \circ \varphi_2 = \der^{(2)} = d + h$. At the
-configuration $h$, $d$ has the weight $0$ and $h$ the finite weight $1$,
-and at every other configuration $h$ has the weight $0$; so $d \circ
-\varphi_2 = d$. So $f_\lambda \circ \varphi_2 = d + (1 + \lambda) h =
+and multiplication by weights in $[0, \infty]$. Hence $f_{-1} \circ \varphi_2
++ h = \der^{(2)} \circ \varphi_2 = \der^{(2)} = f_{-1} + h$. At the
+configuration $h$, $f_{-1}$ has the weight $0$ and $h$ the finite weight $1$,
+and at every other configuration $h$ has the weight $0$; so $f_{-1} \circ
+\varphi_2 = f_{-1}$. So $f_\lambda \circ \varphi_2 = f_{-1} + (1 + \lambda) h =
 f_\lambda$, and $f_\lambda$, a series into the interface $\{\sy a\}$, is
 a morphism ${!!\{\sy a\}} \to \{\sy a\}$.
 
-\emph{Maps.} Let $q$ be an allowed point of ${!!A}$. Compute $f_\lambda
-\circ q$ with the programme that has one index for each clause of $q$ and
-of $d$, with its weight, and one more index, with the configuration $h$
+\emph{Maps.} Let $v$ be an allowed point of ${!!A}$. Compute $f_\lambda
+\circ v$ with the programme that has one index for each clause of $v$ and
+of $f_{-1}$, with its weight, and one more index, with the configuration $h$
 and the weight $1 + \lambda$ (Lemma~\ref{lem:at-one}(X1)). In an accepted
 interaction with an instance of that index, the only literal $\sy
 b^-(c_1)$ of the instance is linked to a literal of an instance of a
-clause of $q$, as only $q$ has literals on $\sy b$ with the sign $+$,
+clause of $v$, as only $v$ has literals on $\sy b$ with the sign $+$,
 and the argument of that literal unifies with $c_1$, which
 Theorem~\ref{copying:thm-empty-code} excludes. So the accepted
-interactions are those of $q + d$, with the same weights, groups and
-residuals, and $f_\lambda \circ q = d \circ q$ for every $\lambda \in
-[-1, \infty)$; in particular $f_\lambda \circ q = f_0 \circ q =
-\der^{(2)} \circ q$. As the series of a proof, $\der^{(2)}$ is a map ${!!A} \to A$
+interactions are those of $v + f_{-1}$, with the same weights, groups and
+residuals, and $f_\lambda \circ v = f_{-1} \circ v$ for every $\lambda \in
+[-1, \infty)$; in particular $f_\lambda \circ v = f_0 \circ v =
+\der^{(2)} \circ v$. As the series of a proof, $\der^{(2)}$ is a map ${!!A} \to A$
 (Theorem~\ref{thm:mell-sound}(1)), so it sends the guaranteed points of
 ${!!A}$ to guaranteed points of $A$ and the allowed points to allowed
 points (Theorem~\ref{thm:intervals}(2)). So does $f_\lambda$, which is
