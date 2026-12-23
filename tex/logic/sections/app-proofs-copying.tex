@@ -2596,6 +2596,57 @@ clause has another literal, which~(b) excludes. As $V \le V'$, the same
 holds for the points of ${!!A}$. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-closure-depth-two}}\label{copying:app-closure-depth-two}
+% ---------------------------------------------------------------------------
+
+Let $\alpha$ be interpreted by a type $A$ of the kind on $\{\sy a\}$, let
+$(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$ and $f_\lambda := \der^{(2)} +
+\lambda h$, and let $d := \der^{(2)} - h$ be $\der^{(2)}$ without its
+clause $h$, which has the weight $1$ there
+(Lemma~\ref{copying:lem-depth-two}). So $f_\lambda = d + (1 + \lambda)
+h$, with $1 + \lambda \in [0, \infty)$. By
+Theorem~\ref{thm:interval-formulas}(2), the points of the type of $\vdash
+{??\alpha^*}, \alpha$ are the maps ${!!A} \to A$.
+
+\emph{Morphisms.} The series $\der^{(2)} = \der_{\{\sy a\}} \circ
+\der_{!\{\sy a\}}$ and $h = \weak_{\{\sy a\}} \circ \der_{!\{\sy a\}}$
+are morphisms out of ${!!\{\sy a\}}$, so composing them with $\varphi_2$
+fixes them. Each clause of $\varphi_2$ has one literal on its target, so
+by Lemma~\ref{lem:cappings-mult} composing with $\varphi_2$ keeps sums
+and multiplication by weights in $[0, \infty]$. Hence $d \circ \varphi_2
++ h = \der^{(2)} \circ \varphi_2 = \der^{(2)} = d + h$. At the
+configuration $h$, $d$ has the weight $0$ and $h$ the finite weight $1$,
+and at every other configuration $h$ has the weight $0$; so $d \circ
+\varphi_2 = d$. So $f_\lambda \circ \varphi_2 = d + (1 + \lambda) h =
+f_\lambda$, and $f_\lambda$, a series into the interface $\{\sy a\}$, is
+a morphism ${!!\{\sy a\}} \to \{\sy a\}$.
+
+\emph{Maps.} Let $q$ be an allowed point of ${!!A}$. Compute $f_\lambda
+\circ q$ with the programme that has one index for each clause of $q$ and
+of $d$, with its weight, and one more index, with the configuration $h$
+and the weight $1 + \lambda$ (Lemma~\ref{lem:at-one}(X1)). In an accepted
+interaction with an instance of that index, the only literal $\sy
+b^-(c_1)$ of the instance is linked to a literal of an instance of a
+clause of $q$, as only $q$ has literals on $\sy b$ with the sign $+$,
+and the argument of that literal unifies with $c_1$, which
+Theorem~\ref{copying:thm-empty-code} excludes. So the accepted
+interactions are those of $q + d$, with the same weights, groups and
+residuals, and $f_\lambda \circ q = d \circ q$ for every $\lambda \in
+[-1, \infty)$; in particular $f_\lambda \circ q = f_0 \circ q =
+\der^{(2)} \circ q$. As the series of a proof, $\der^{(2)}$ is a map ${!!A} \to A$
+(Theorem~\ref{thm:mell-sound}(1)), so it sends the guaranteed points of
+${!!A}$ to guaranteed points of $A$ and the allowed points to allowed
+points (Theorem~\ref{thm:intervals}(2)). So does $f_\lambda$, which is
+therefore a map ${!!A} \to A$, by the same theorem. This holds in every
+interpretation, so $f_\lambda$ is a uniform point.
+
+\emph{Proofs.} The series $f_\lambda$ has the weight $1 + \lambda$ at
+$h$, so these series are pairwise distinct; by
+Lemma~\ref{copying:lem-depth-two}, $f_\lambda$ is the series of a proof
+in MELL, with or without the nullary mix rule, exactly when $\lambda \in
+\mathbb{N}$. A proof of intuitionistic MELL is one of MELL. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{copying:thm-bounded-depth-two}}\label{copying:app-bounded-depth-two}
 % ---------------------------------------------------------------------------
 

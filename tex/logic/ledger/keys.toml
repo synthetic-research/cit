@@ -829,3 +829,6 @@ label = "copying:thm-bounded-depth-two"
 
 [LOG-331]
 label = "copying:thm-empty-code"
+
+[LOG-332]
+label = "copying:thm-closure-depth-two"

@@ -2151,6 +2151,41 @@ Lastly, the literals of the points of ${!!A}$ carry codes, and codes of
 different size lists do not unify, so an argument that unifies with
 $c_1 = c_{(0)}()$ is $c_1$ (Appendix~\ref{copying:app-empty-code}).
 
+\begin{theorem}[The closure kinds at the foci that absorb only $\zs$]\label{copying:thm-closure-depth-two}
+Fix a focus that absorbs no scalar other than $\zs$, and a lift to \intv\
+types or to \tgt\ types. With $\sy b$ and $\der^{(2)}$ as in
+Lemma~\ref{copying:lem-depth-two} and $h = [\sy b^-(c_1)]$, the series
+\[
+  \der^{(2)} + \lambda h, \qquad \lambda \in [-1, \infty),
+\]
+are pairwise distinct uniform points of ${!!\alpha} \vdash \alpha$, and
+such a series is the series of a proof in MELL, with or without the
+nullary mix rule, exactly when $\lambda \in \mathbb{N}$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The clause $h$ has the weight $1$ in $\der^{(2)}$, so for $\lambda \in
+[-1, 0)$ the series is $\der^{(2)}$ with the weight $1 + \lambda$ at $h$;
+for $\lambda = -1$ it is $\der^{(2)}$ without this clause. By
+Theorem~\ref{copying:thm-empty-code}, no instance of $h$ finds a partner
+in an allowed point of ${!!A}$, so all these series send each allowed
+point where $\der^{(2)}$ sends it. As the series of a proof, $\der^{(2)}$
+is a map ${!!A} \to A$ in every interpretation
+(Theorem~\ref{thm:mell-sound}), and a morphism between \intv\ types is a
+map when it sends the points at both ends to points
+(Theorem~\ref{thm:intervals}(2)). The proof series are those with
+$\lambda \in \mathbb{N}$ (Lemma~\ref{copying:lem-depth-two}). Composing
+with the idempotent of ${!!\{\sy a\}}$ is linear only for weights in
+$[0, \infty]$ (Lemma~\ref{lem:cappings-mult}), so for $\lambda < 0$ the
+proof writes the series as $\der^{(2)} - h$ plus $(1 + \lambda) h$
+(Appendix~\ref{copying:app-closure-depth-two}). At $\Fe$, $\foc_+$,
+$\Fpow$ and $\Frec$, which absorb only $\zs$, \intv\ types characterise
+the proofs of unit-free multiplicative linear logic
+(Theorems~\ref{thm:later}(4) and~\ref{thm:closed-wire},
+Propositions~\ref{proofs:prop:wire}(2) and~\ref{proofs:prop:q-plus}, and
+Corollary~\ref{proofs:cor:rec}(1)); so there the failure comes from the
+exponential.
+
 Whatever the lift, \intv\ and \tgt\ types fail on ${!!\alpha} \vdash
 \alpha$ at the bounded foci. The proofs of
 Lemma~\ref{copying:lem-depth-two} differ only in the weight of one clause,
