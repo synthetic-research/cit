@@ -953,6 +953,81 @@ residual of $\iota_Y(y)$ is $C_y$ on the positions $(1, r)$, and its weight
 and degree are those of $y$. Every groupoid is inert for $(0, \emptyset)$.
 \end{proof}
 
+Which selections execute alike? Two selections \emph{agree on} a set of
+types $L$ when they give the same number of marks to every two
+complementary types in $L$ and require the same types of $L$. The
+\emph{support} of $\sel = (\selm, \selq)$ is
+$|\sel| := (\min(\selm, 1), \selq)$, with one mark on each pair that
+$\sel$ marks; $\sel$ is \emph{simple on} $L$ when it agrees with $|\sel|$
+on $L$, that is, when no two complementary types in $L$ have two marks or
+more. For a groupoid $X$ over $\Rk$, a \emph{marking} for $\sel$ of an
+object $\Delta$ of
+$\Int_{|\sel|}(X)$, whose marks are all $1$, gives each link $\lambda$ a
+mark in $\{1, \dots, \selm(\lambda)\}$; $\Delta$ has
+$N_\sel(\Delta) := \prod_\lambda \selm(\lambda)$ of them, and
+$(\Delta, c)$ is $\Delta$ with the marks $c$. \emph{Forgetting marks} is
+\begin{leftdisplay}
+U_\sel \colon \Int_\sel(X) \to \Int_{|\sel|}(X), \qquad
+(\Delta, c) \mapsto \Delta, \quad g \mapsto g.
+\end{leftdisplay}
+The groupoid $\Rk^L$, over $\Rk$ by its inclusion and with every weight and
+degree $1$, is \emph{generic}: every groupoid over $\Rk^L$ maps to it over
+$\Rk$ by its functor $p$.
+
+\begin{proposition}[Comparing selections]\label{staging:prop:compare}
+Let $\sel$ and $\sel'$ be selections of a contraction system that
+satisfies \textup{(C2)}, $L$ a set of types, and $X$ a groupoid over
+$\Rk^L$.
+\begin{enumerate}
+\item If $\sel$ and $\sel'$ agree on $L$, then
+  $\Int_\sel(X) = \Int_{\sel'}(X)$, with the same residuals, weights and
+  degrees.
+\item $U_\sel$ is a map over $\Rk$, with the identity bijections on
+  residuals, natural in $X$, that keeps weights and degrees; it is
+  faithful and surjective on objects. For an object $\Delta$ of
+  $\Int_{|\sel|}(X)$, the groupoid of the pairs of an object $\Gamma$ and
+  an isomorphism $\xi \colon U_\sel(\Gamma) \to \Delta$, with the morphisms
+  $\zeta \colon \Gamma \to \Gamma'$ such that
+  $\xi' \circ U_\sel(\zeta) = \xi$, is equivalent to the discrete groupoid
+  on the markings of $\Delta$, by moving the marks along $\xi$; and
+  $\sum_{[\Gamma]} 1/|\Aut(\Gamma)| = N_\sel(\Delta)/|\Aut(\Delta)|$, over
+  the classes with $U_\sel(\Gamma) \cong \Delta$.
+\item $U_\sel$ is an equivalence at $X$ exactly when it is an isomorphism,
+  exactly when $\selm(\lambda) \le 1$ for every link $\lambda$ of every
+  object of $\Int_{|\sel|}(X)$. It is an isomorphism at every groupoid over
+  $\Rk^L$ if it is one at $\Rk^L$, and both hold if $\sel$ is simple on
+  $L$. If the system satisfies \textup{(R$_L$)}, both hold only if $\sel$
+  is simple on $L$.
+\item If the system satisfies $C/\emptyset = C$ and \textup{(R0$_L$)}, and
+  $\sel$ and $\sel'$ require different types of $L$, there is a groupoid
+  $X$ over $\Rk^L$ with one object and one morphism for which no
+  equivalence over $\Rk$ relates $\Int_\sel(X)$ and $\Int_{\sel'}(X)$. If
+  the system satisfies \textup{(R$_L$)}, and $\sel$ and $\sel'$ give two
+  complementary types in $L$ the numbers of marks $k \ne k'$, there is such
+  an $X$, with its object of degree $1$, for which no such equivalence
+  keeps degrees; and none exists at all if $\min(k, k') \le 1$ and neither
+  type is complementary to itself.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Execution reads a selection only at the pairs that links join and at the
+types of positions, and the groupoids of (4) sit over the smallest
+configurations on which two selections differ. Every groupoid over $\Rk$
+lies over $\Rk^{\Types}$, so (2) and the first sentence of (3) hold for all
+of them. The proof is in Appendix~\ref{staging:app:staging}.
+
+So the executions determine the selection on the types that occur, and the
+composite of Definition~\ref{def:selection} is forced: in a contraction
+system that satisfies \textup{(C1)}--\textup{(C4)} and \textup{(R)}, as
+stellar resolution does, $\Int_{\sel''}(X) \simeq
+\Int_{\sel'}(\Int_\sel(X))$ over $\Rk$, keeping degrees, for every
+groupoid $X$ over $\Rk$ exactly when $\sel'' = \sel \cdot \sel'$, by
+Theorem~\ref{thm:marked-stage} and (4) for $L := \Types$; likewise
+$\Int_{\sel''}(X) \simeq X$ over $\Rk$, keeping degrees, for every
+groupoid $X$ over $\Rk$ exactly when $\sel'' = (0, \emptyset)$, by
+Lemma~\ref{staging:lem:lone} and (4).
+
 % ---------------------------------------------------------------------------
 \subsection{Corollaries for programmes}\label{staging:sec:programmes}
 % ---------------------------------------------------------------------------
@@ -1182,21 +1257,27 @@ that keeps weights and degrees.
 % the paper
 
 \begin{proof}
-\emph{The general form (i).} $\Theta$ is well defined: the composite
-selection gives a pair on $f$ the marks
-$[f \in A] + [\text{no end in } \selr_1 \cap \Types_A]\,[f \in B]$,
-which is at least $1$ exactly when $f \in A \cup B$, and requires
-$\selq''$; so forgetting the marks lands in
-$\Int_{(A \cup B, \selq'')}(X)$, with the same residuals, weights and
-degrees. Since $X$ lies over $\Rk^L$, only the types in $L$ occur. By (a),
-$\selq'' \cap L = \selr_2 \cap \Types_{A \cup B} \cap L$: the first stage
-requires on $A$ only types that $\selr_2$ requires, and on $A \setminus B$
-every type of $L$ that $\selr_2$ requires. By (b), a pair of types of $L$ on
-$A \cap B$ has an end in $\selr_1 \cap \Types_A$, so it gets $1 + 0$ marks;
-pairs on $A \setminus B$ and on $B \setminus A$ get $1$ mark. So the two
-executions of (i) are the same groupoid, every mark is $1$, forgetting the
-marks is an isomorphism, and $\Theta$ is an equivalence by
-Theorem~\ref{thm:marked-stage}.
+\emph{The general form.} Let $\sel := (A, \selr_1) \cdot (B, \selr_2)$
+and $\sel' := (A \cup B, \selr_2)$. By Definition~\ref{def:selection},
+$\sel$ requires $\selq''$ and gives a pair on $f$ the marks
+$[f \in A] + [\text{no end in } \selr_1 \cap \Types_A]\,[f \in B]$: one
+if $f \in A \cup B$, but two if $f \in A \cap B$ and the pair has no end
+in $\selr_1$, and none otherwise. So $|\sel| = (A \cup B, \selq'')$, and
+$\Theta = U_\sel \circ \Expand$ is a map over $\Rk$ that keeps weights and
+degrees (Theorem~\ref{thm:marked-stage},
+Proposition~\ref{staging:prop:compare}(2)). The selection $\sel'$ gives one
+mark to the pairs on $A \cup B$ and requires
+$\selr_2 \cap \Types_{A \cup B}$. On $B \setminus A$, $\sel$ and $\sel'$
+require the same types; on $A$, where $\sel$ requires $\selr_1 \cup
+\selr_2$ on $A \cap B$ and $\selr_1$ on $A \setminus B$, they require the
+same types of $L$ exactly when (a) holds. And $\sel$ gives no pair of types
+of $L$ two marks exactly when (b) holds.
+
+(i) By (a), $|\sel|$ and $\sel'$ agree on $L$, and by (b), $\sel$ is
+simple on $L$. So, by Proposition~\ref{staging:prop:compare}(1),
+$\Int_{|\sel|}(X) = \Int_{\sel'}(X)$ and $\Int_\sel(X) = \Int_{|\sel|}(X)$:
+every mark of an expansion is $1$, $U_\sel$ is the identity, and
+$\Theta = \Expand$ is an equivalence by Theorem~\ref{thm:marked-stage}.
 
 \emph{Programmes.} We prove the programme form for every programme $Y$ in
 place of $W$ that satisfies \textup{(P1)} relative to $A$ and \textup{(P2)}
@@ -1232,24 +1313,15 @@ bijection of its objects and execution respects equivalence
 selection $(\emptyset, \Req(X)) = (0, \emptyset)$, which keeps
 requirements.
 
-\emph{Necessity (ii).} If (a) fails, some type $\ell \in L$ lies in
-$\selr_1 \cap \Types_A$ and not in $\selr_2$, or in
-$\selr_2 \cap \Types_{A \setminus B}$ and not in $\selr_1$; let $X$ have
-one object, of degree $1$ and with only its identity, over a configuration
-on one position of type $\ell$. Over that configuration, one of the two
-executions has a class, the lone instance, and the other has none. If (b)
-fails at complementary $\ell, \ell' \in L$ on $A \cap B$, neither in
-$\selr_1$, let $X$ have one such object over a configuration $C$ on two
-positions of types $\ell$ and $\ell'$ that contracts along the pair, to
-$E_0$. In degree $1$, over $E_0$, the two-stage execution has two classes,
-the pair linked in the first stage or in the second, and the direct
-execution has one. If neither type is complementary to itself, each link
-over $E_0$ joins a position of type $\ell$ to one of type $\ell'$, so a
-class of the direct execution over $E_0$ is a directed cycle of $k$
-instances, whose rotations are automorphisms, and only $k = 1$ gives a
-trivial group; the two-stage execution has at least two classes over $E_0$
-with a trivial group, the two of degree $1$. The counts are in
-Appendix~\ref{staging:app:staging}.
+\emph{Necessity (ii).} Expansion and collapse relate the two-stage
+execution and $\Int_\sel(X)$ over $\Rk$, keeping degrees
+(Theorem~\ref{thm:marked-stage}); so an equivalence over $\Rk$ between the
+two-stage and the direct execution would give one between $\Int_\sel(X)$
+and $\Int_{\sel'}(X)$, keeping degrees if it does. If (a) fails, $\sel$ and
+$\sel'$ require different types of $L$; if (b) fails, they give two
+complementary types of $L$ the numbers of marks $2$ and $1$.
+Proposition~\ref{staging:prop:compare}(4) gives the groupoid $X$ in each
+case.
 \end{proof}
 
 The theorem never inspects $X$: expansion substitutes the recorded
@@ -1903,17 +1975,14 @@ So staging always composes once executions are indexed by multiplicities,
 and with one requirement it commutes, whether or not the labels are
 covering. What do the stage marks add? We write an object of
 $\Int_{(m, \selr)}(X)$ as $(\Delta, c)$, where $\Delta$ is its family with
-its matching and $c$ its marks. \emph{Forgetting stage marks},
+its matching and $c$ its marks. The support of $(m, \selr)$ is
+$(|m|, \selr)$: both give at least one mark to exactly the pairs on $|m|$, and
+both require $\selr \cap \Types_{|m|}$. \emph{Forgetting stage marks} is
+the map of Proposition~\ref{staging:prop:compare},
 \begin{leftdisplay}
-U_m \colon \Int_{(m, \selr)}(X) \to \Int_{(|m|, \selr)}(X), \qquad
-(\Delta, c) \mapsto \Delta,
+U_m := U_{(m, \selr)} \colon \Int_{(m, \selr)}(X) \to
+  \Int_{(|m|, \selr)}(X), \qquad (\Delta, c) \mapsto \Delta.
 \end{leftdisplay}
-keeps the morphisms; $\Delta$ is an object of the target, read with every
-mark $1$, since $(m, \selr)$ and $(|m|, \selr)$ give at least one mark to
-the same pairs, those on $|m|$, and require the same types,
-$\selr \cap \Types_{|m|}$. The groupoid $\Rk^L$, over $\Rk$ by its
-inclusion and with every weight and degree $1$, is \emph{generic}: every
-groupoid over $\Rk^L$ maps to it over $\Rk$ by its functor $p$.
 
 \begin{corollary}[Forgetting stage marks]\label{cor:forgetting-colours}
 Let $m$ be a multiplicity and $L$ a set of types.
@@ -1943,13 +2012,22 @@ Let $m$ be a multiplicity and $L$ a set of types.
 \end{corollary}
 % status: by hand, proof in the paper
 
-Forgetting loses exactly the choice of a mark on the free links whose
-symbols are executed at least twice: such a link has several stage marks,
-and no isomorphism over the identity of the interaction relates them. The
-loop of the example above, marked $1$ or $2$, is the witness that $U_m$ is
-not full. A map over $\Rk$ keeps types, so it carries a free link on $f$ to
-a free link on $f$; this is why the generic groupoid decides. The proof is
-in Appendix~\ref{staging:app:multiplicities}.
+\begin{proof}
+(1) and (2) are Proposition~\ref{staging:prop:compare}(2) and (3) for
+$\sel := (m, \selr)$, whose support is $(|m|, \selr)$: a forced pair has
+at most one mark, so a pair has two marks or more exactly when it is free
+and its symbol $f$ has $m_f \ge 2$, and $\sel$ is simple on $L$ exactly
+when $L$ is covering on $\{f : m_f \ge 2\}$ relative to $\selr$. (3) By
+Lemma~\ref{lem:selection-monoid}(3), $(A, \selr) \cdot (B, \selr) =
+(1_A + 1_B, \selr)$, whose support is $(A \cup B, \selr)$, and the set
+$\selq''$ of Theorem~\ref{thm:staging} is $\selr \cap \Types_{A \cup B}$;
+so forgetting the marks of expansion is $U_{1_A + 1_B} \circ \Expand$. The
+laws are the last paragraph of the proof of
+Proposition~\ref{prop:coherence} (Appendix~\ref{staging:app:coherence}).
+\end{proof}
+
+The loop of the example above, marked $1$ or $2$, is the witness that
+$U_m$ is not full.
 
 How many classes does a two-stage execution have? Count them with
 weights. For an object $\Delta$ of $\Int_{(|m|, \selr)}(X)$, let
@@ -1995,9 +2073,9 @@ Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
 \end{corollary}
 % status: by hand, proof in the paper
 
-The count in (1) is the orbit--stabiliser theorem: $\Aut(\Delta)$ permutes
-the $N_m(\Delta)$ choices of stage marks, and the classes in question are
-its orbits, each with the stabiliser as automorphism group. In (2),
+Item (1) is Proposition~\ref{staging:prop:compare}(2) for $(m, \selr)$,
+whose markings are the choices of stage marks, so that
+$N_{(m, \selr)}(\Delta) = N_m(\Delta)$. In (2),
 Theorem~\ref{thm:multiplicities} replaces the $n$ stages by one execution
 with the multiplicity $m$. In (3), the classes over $[\,]$ of one execution
 are the cycles of $j \ge 1$ instances of $K$, with the $j$ rotations as
@@ -2109,7 +2187,8 @@ groupoid of the factorisations of $\Delta$.
 As $\Theta_{A,B} = U_{1_A + 1_B} \circ \Expand$ and expansion is an
 equivalence, $\Fact(\Delta)$ is equivalent to the groupoid of the same
 pairs for $U_{1_A + 1_B}$, which is equivalent to the discrete groupoid of
-the choices of stage marks of $\Delta$. The proof is in
+the choices of stage marks of $\Delta$
+(Proposition~\ref{staging:prop:compare}(2)). The proof is in
 Appendix~\ref{staging:app:multiplicities}. So every execution on $A \cup B$
 is, in exactly one way up to unique isomorphism, an execution on $B$ whose
 links avoid $A$, over executions on $A$, and collapse computes it. The
@@ -2235,7 +2314,8 @@ uses.
 \toprule
 Result & Axioms used\\
 \midrule
-Lemma~\ref{staging:lem:maps}; Corollary~\ref{cor:forgetting-colours}(1),
+Lemma~\ref{staging:lem:maps}; Proposition~\ref{staging:prop:compare}(1)--(3),
+  but the last sentence of (3); Corollary~\ref{cor:forgetting-colours}(1),
   (2), but its last sentence & (C2)\\
 Lemma~\ref{staging:lem:lone}; Corollary~\ref{cor:sums};
   Theorem~\ref{thm:idempotence}(1) & (C2), $C/\emptyset = C$\\
@@ -2248,9 +2328,11 @@ Lemma~\ref{lem:stages}; Theorems~\ref{thm:marked-stage}
   and~\ref{thm:staging}(i); Proposition~\ref{prop:coherence}; the other
   results of Section~\ref{sec:multiplicities}, but those below &
   (C1)--(C4)\\
-Theorem~\ref{thm:staging}(ii) for (a); Theorem~\ref{thm:idempotence}(2),
-  its second half & (R0$_L$)\\
-Theorem~\ref{thm:staging}(ii) for (b);
+Proposition~\ref{staging:prop:compare}(4), its first sentence;
+  Theorem~\ref{thm:staging}(ii) for (a); Theorem~\ref{thm:idempotence}(2),
+  its second half & (R0$_L$), $C/\emptyset = C$\\
+Proposition~\ref{staging:prop:compare}, the last sentence of (3) and the
+  rest of (4); Theorem~\ref{thm:staging}(ii) for (b);
   Corollaries~\ref{cor:forgetting-colours}(2), its last sentence,
   and~\ref{cor:factorisation}(3), its second half;
   Theorems~\ref{thm:exactness}, (c) implies (a), and~\ref{thm:idempotence}(4),

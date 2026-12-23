@@ -306,13 +306,13 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - **Letters only:** E has no name. Paper II's "expectation" and the inventory's "linking operator" are not needed.
     - **Source:** II Defs 2.10, 3.3, 4.1 and 5.2, Lemma 5.3.
 23. **Staging.**
-    - **Role:** [C]: (C1) and (C4), with (C2) to pass to classes (I Thms 4.13 and 4.18; II Thm 5.6; the theory map, Section 2.3). The law for programmes has a general form with requirement sets (I Thm 4.23).
+    - **Role:** [C]: (C1) and (C4), with (C2) to pass to classes (I Thms 4.13 and 4.18; II Thm 5.6; the theory map, Section 2.3). The law for programmes has a general form with requirement sets (I Thm 4.24).
     - **Definition:** executing in stages.
     - Its law for programmes:
       - (X_A + W)_B ≃ (X + W)_{A∪B} when no literal of the requirement of W is on A;
       - in particular (X_A)_B ≃ X_{A∪B} and X_∅ ≃ X.
     - ≃ is **equivalence of programmes,** between programmes with the same requirement. It is an equivalence of groupoids, with a natural isomorphism of labelled lists, that keeps weights and degrees.
-    - For series with one fixed requirement, the law holds exactly under the covering condition on A ∩ B (II Cor 5.14). In general, staging adds multiplicities (I Thm 4.33; II Thm 5.6).
+    - For series with one fixed requirement, the law holds exactly under the covering condition on A ∩ B (II Cor 5.14). In general, staging adds multiplicities (I Thm 4.34; II Thm 5.6).
     - **Source:** I Def 3.19, Thm 4.23, Cor 4.25; II Cor 5.14.
 
 ### 2.5 Composition and observation
@@ -402,7 +402,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 
 ### 3.1 Paper I
 
-- **I Thm 4.23 (STR-066), the staging theorem.** [checked]
+- **I Thm 4.24 (STR-066), the staging theorem.** [checked]
   - **Setting.** Let X and W be programmes and A and B sets of symbols, with no literal of the requirement of W on A.
   - **Expansion.** *Expansion†* replaces each copy that carries an interaction δ of X_A by the copies of δ with its links, and keeps the copies that carry clauses of W. It is an equivalence of groupoids:
     - from the interactions over X_A + W accepted on B;
@@ -416,7 +416,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - **Neither condition can be dropped.**
     - If (a) fails and (R0_L) holds, some X with one clause and one isomorphism has no such equivalence.
     - If (b) fails and (R_L) holds, some such X of degree 1 has no equivalence that keeps degrees. It has none at all when neither of the two labels is its own partner, as for labelled lists.
-- **I Cor 4.25 (STR-068), the laws.** [checked] For programmes X, Y and W and sets of symbols A and B:
+- **I Cor 4.26 (STR-068), the laws.** [checked] For programmes X, Y and W and sets of symbols A and B:
   - (L1) (X_A)_B ≃ X_{A∪B} and X_∅ ≃ X.
   - (L2) (X + Y)_A ≃ X_A + Y when two conditions hold:
     - no label of Y is a literal on A;
@@ -426,7 +426,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - (3) (X_A + W)_B ≃ (X + W)_{A∪B} when no literal of the requirement of W is on A.
   - (4) (X + Y)_{A∪B} ≃ X_A + Y_B when no literal of the requirement of X is on B, and no literal of the requirement of Y is on A.
   - (5) (X_A)_A ≃ X_A and (X_A)_B ≃ (X_B)_A.
-- **I Cor 4.29 (STR-072), staging on sets.** [checked]
+- **I Cor 4.30 (STR-072), staging on sets.** [checked]
   - **Notation.**
     - Res(Y) is the set of the classes of the labelled lists of the clauses of Y.
     - Y^♭ is Y presented with one clause per class, with every group made trivial (I Def 3.21).
@@ -435,7 +435,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   2. Let H be a set of symbols and T a plain programme with no literal on H. Then Res(((P_H)^♭ + T)_Sym) = Res((P + T)_Sym). The same holds for any programme T with no literal of its requirement on H.
   3. Res(((P_H)^♭)_Sym) = Res(P_Sym).
   4. If no literal of P is on H′ and none of Q is on H, then (P + Q)_{H∪H′} ≃ P_H + Q_{H′}.
-- **I Thm 4.33 (STR-076), staging adds multiplicities.** [checked]
+- **I Thm 4.34 (STR-076), staging adds multiplicities.** [checked]
   - **Setting.**
     - Fix a contraction system with (C1)–(C4), and one requirement R for every execution below.
     - Let m and m′ be multiplicities (entry 19).
@@ -786,7 +786,7 @@ Each added word answers the four questions of Section 1.
     - (C1) and (C4) for staging;
     - (C3) for the module law;
     - (R) for necessity.
-  - **Combination: yes.** I Thm 4.23's general form, I Thm 4.33 and four of Paper II's eight results hold in systems without lists. Core words cannot say this.
+  - **Combination: yes.** I Thm 4.24's general form, I Thm 4.34 and four of Paper II's eight results hold in systems without lists. Core words cannot say this.
   - **Recognition: yes.** The contraction of indices in tensor calculus, Wick's theorem, and the contraction of modular operads.
 - **Placement.** Entries 11, 12 and 17 are the instance for lists, and entry 9's labels are the system's labels.
 
@@ -859,8 +859,8 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | X^♭ | that presentation with trivial groups | I Def 3.21 |
 | equivalence over R_c | equivalence of programmes | I Def 3.19 |
 | frame | isomorphism of labelled lists | I Def 6.30 |
-| privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.25; II Def 5.21 |
-| module, private symbols, context | a programme with a set H of symbols; a programme with no literal of its requirement on H | I Def 4.20 |
+| privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.26; II Def 5.21 |
+| module, private symbols, context | a programme with a set H of symbols; a programme with no literal of its requirement on H | I Def 4.21 |
 | requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.3 |
 | expectation | E_{B,R} | II Def 4.1 |
 | focus, outcome, orthogonal | predicate on scalars, x ∘ u, passes | III Def 3.2 |
@@ -885,17 +885,17 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 1. **The residual is the contraction.** I Section 2.4 proves it for plain programmes, and a contraction system defines it so (I Def 4.10). "Residual" can go.
 2. **Types are labels.** In Paper I's model the types of a contraction system are the labels up to renaming (I Lemma 4.5). For Paper II's lists without labels, they are the signed symbols f^s (II Prop 3.11).
 3. **The representation invariant puts programmes in the full regime.** When every label lies in O, the full regime holds for every B and Req(O) (II Lemma 5.3).
-   - This is why staging one programme, (X_A)_B ≃ X_{A∪B}, needs no condition on A and B (I Thm 4.32(iii)), while staging a series with a fixed requirement needs the covering condition (II Cor 5.14).
-   - A programme W added between the stages still needs a condition: no obligation of W may be a literal on A (entry 23; I Thm 4.23).
+   - This is why staging one programme, (X_A)_B ≃ X_{A∪B}, needs no condition on A and B (I Thm 4.33(iii)), while staging a series with a fixed requirement needs the covering condition (II Cor 5.14).
+   - A programme W added between the stages still needs a condition: no obligation of W may be a literal on A (entry 23; I Thm 4.24).
    - Since 2026-12-22 the invariant reads Req(labels) ⊆ Req(X), II Lemma 5.3 starts from Req(L) ⊆ R, and the condition is that no literal of the requirement of W be on A.
 4. **Obligations are read only through their requirement.**
    - Two sets of obligations act alike in every context exactly when they give the same requirement (I Prop 3.22). The requirement is determined by the ground instances of the literals of O (I Thm C.6).
    - Two definitions compare obligations themselves:
-     - equivalence of programmes asks for equal obligations (I Def 3.19). It is used in I Thm 4.23 and I Cors 4.25 and 4.29, and it asks more than any execution or context reads;
-     - the relations of I Def 4.30(2) compare obligations after inert expressions are removed. They are sufficient conditions for the contextual equivalences of I Def 4.30(1) (I Prop 4.31(2)), which are defined by observations.
+     - equivalence of programmes asks for equal obligations (I Def 3.19). It is used in I Thm 4.24 and I Cors 4.26 and 4.30, and it asks more than any execution or context reads;
+     - the relations of I Def 4.31(2) compare obligations after inert expressions are removed. They are sufficient conditions for the contextual equivalences of I Def 4.31(1) (I Prop 4.32(2)), which are defined by observations.
    - Comparing requirements would serve in both places. The census of every use (Section 7, item 3) confirms it: equal requirements suffice wherever equal obligations are used.
    - The core keeps obligations for programmes, as the presentation of a requirement, and a general requirement R, for Paper II's operators and Paper I's general form. Section 7 asks whether programmes should carry the requirement instead.
-   - **Carried out on 2026-12-22** (Section 7, item 3). Programmes carry a requirement, and the core says so (entries 14, 15, 19, 20 and 23). Equivalence of programmes asks for equal requirements (I Def 3.19), and the relations of I Def 4.30(2) ask the two requirements to agree off H and at the labels. "Obligations" is kept for a set of expressions that presents a requirement (I Def 3.2).
+   - **Carried out on 2026-12-22** (Section 7, item 3). Programmes carry a requirement, and the core says so (entries 14, 15, 19, 20 and 23). Equivalence of programmes asks for equal requirements (I Def 3.19), and the relations of I Def 4.31(2) ask the two requirements to agree off H and at the labels. "Obligations" is kept for a set of expressions that presents a requirement (I Def 3.2).
 5. **E_{B,R} is not idempotent outside the covering regime** (the example in entry 22).
 6. **Weights.** Execution multiplies weights and does not divide them (I Prop 3.14). The series divides by the number of symmetries (II Def 4.4), and symmetries that move no position count (I Ex 6.1).
 
@@ -946,7 +946,7 @@ The same reply asked for a check: does dropping the enlargement of the set of sy
 - Paper III's summary of Papers I and II, on logic/requirements (PR #773): its Section 1 says that each programme carries a requirement, and that for a fixed requirement staging is substitution of polynomial functors.
 - The Lean names are still to come: the library still speaks of obligations.
 
-Paper I now states two facts of the census that item 3 used. The hypothesis that the requirement is ground cannot be dropped from the gadget, for any plain programme (the paragraph after I Prop A.41, STR-201). Beyond what its labels require, a context's requirement acts only as a filter, so the relations of I Def 4.30(1) (STR-073) do not change when the contexts carry the requirement that their labels present (I Section 4, "The requirement of a context").
+Paper I now states two facts of the census that item 3 used. The hypothesis that the requirement is ground cannot be dropped from the gadget, for any plain programme (the paragraph after I Prop A.41, STR-201). Beyond what its labels require, a context's requirement acts only as a filter, so the relations of I Def 4.31(1) (STR-073) do not change when the contexts carry the requirement that their labels present (I Section 4, "The requirement of a context").
 
 In the words of the restatement, "obligations" means only a set of expressions that presents a requirement, and "presentation" only a presentation of a programme (I Def 3.5, STR-022). So the first decision's "Obligations are presentations of the requirements determined by their ground instances" is now said: a set of obligations presents a requirement, and the requirements so presented are exactly the ground ones.
 
@@ -977,7 +977,7 @@ In the words of the restatement, "obligations" means only a set of expressions t
      - Papers II and III, and the Lean library, need only a set of literals closed under renaming. Paper II already defines requirement sets that way (II Def 2.10).
      - Paper I needs ground requirements in exactly two results: I Thm 7.16 (stubs) and I Prop A.41 (the gadget). The gadget fails beyond ground requirements, for every plain gadget.
    - **The invariant is used only as Req(labels) ⊆ R,** and equal requirements suffice wherever equal obligations are used.
-   - **The requirements allowed for contexts change no contextual equivalence,** since I Def 4.30(1) compares labelled residuals and a context's extra requirement acts only as a filter on them.
+   - **The requirements allowed for contexts change no contextual equivalence,** since I Def 4.31(1) compares labelled residuals and a context's extra requirement acts only as a filter on them.
    - **Recommendation:** a programme carries a requirement R, a set of literals closed under renaming, with Req(labels) ⊆ R.
      - Obligations become presentations. A requirement has one exactly when it is ground (I Thm C.6), and those are exactly the requirements that stubs encode (I Thm 7.16).
      - The set of symbols is fixed once, because a requirement does not determine its extension to new symbols.

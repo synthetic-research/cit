@@ -197,7 +197,7 @@ The edges marked F4, F5 and F7 were dashed until those answers were checked (Sec
 
 Each table is ordered by weakest hypotheses.
 
-**From contraction systems** [paper: II's table of axioms, refined from #677's statements; I Prop 4.41 (STR-084) shows what each hypothesis is for]:
+**From contraction systems** [paper: II's table of axioms, refined from #677's statements; I Prop 4.42 (STR-084) shows what each hypothesis is for]:
 
 | Notion or law | Needs | Source |
 | --- | --- | --- |
@@ -297,10 +297,10 @@ Each table is ordered by weakest hypotheses.
 ### 2.8 Composition
 
 - **The one law.** Take the sum, then execute the shared symbols (I8).
-- **Modules and contexts:** I Def 4.20 (STR-063). A context for H is a programme free of H: its requirement has no literal on H (I Def 3.6, STR-023).
-- **Privacy:** I Prop 4.24 (STR-067) and II Def 5.21 (ALG-062).
+- **Modules and contexts:** I Def 4.21 (STR-063). A context for H is a programme free of H: its requirement has no literal on H (I Def 3.6, STR-023).
+- **Privacy:** I Prop 4.25 (STR-067) and II Def 5.21 (ALG-062).
 - **Separation:** I Thm 7.8 (STR-400) [paper]. W is separated from X on A when no label of X that lies in Req(X) and has its symbol in A is complementary to a label of W. For A ⊆ B it makes expansion an equivalence, (X_A + W)_B ≃ (X + W)_B; on plain programmes it is the condition "separated" of I Def 7.4 (STR-138) under structural maximality, and under completeness the premise of Maestracci's staging law by parts, that no literal of X on A has a partner in W.
-- **The requirement of a context.** Beyond what its labels require, a context's requirement acts only as a filter. With W° the context W with the requirement that its labels present, the classes of (X + W)_Sym are those of (X + W°)_Sym whose residual has no label in Req(W). So the relations of I Def 4.30(1) (STR-073) do not change when the contexts are restricted to those whose requirement is presented by their labels, or is ground (I Section 4, paragraph "The requirement of a context"). A programme's own requirement is another matter: the programme with no clause and the requirement of the renamings of f⁻(x), which is not ground, is told apart from every plain programme by one of the contexts [f⁻(y)] and [f⁻(s₀)], with s₀ ground (I, after Prop A.41, STR-201).
+- **The requirement of a context.** Beyond what its labels require, a context's requirement acts only as a filter. With W° the context W with the requirement that its labels present, the classes of (X + W)_Sym are those of (X + W°)_Sym whose residual has no label in Req(W). So the relations of I Def 4.31(1) (STR-073) do not change when the contexts are restricted to those whose requirement is presented by their labels, or is ground (I Section 4, paragraph "The requirement of a context"). A programme's own requirement is another matter: the programme with no clause and the requirement of the renamings of f⁻(x), which is not ground, is told apart from every plain programme by one of the contexts [f⁻(y)] and [f⁻(s₀)], with s₀ ground (I, after Prop A.41, STR-201).
 - **Prog and its trace:** III Def 2.7, Thm 2.8 and Prop 2.11 (LOG-007, LOG-008, LOG-011).
 
 ### 2.9 Observation
@@ -308,7 +308,7 @@ Each table is ordered by weakest hypotheses.
 - **Observation = reading ∘ outcome (I13).**
   - The outcome is the series obtained by closing with a context and executing the shared symbols (III Def 3.2, LOG-015).
   - The reading is what is kept: Paper I's readings (I Def 6.2, STR-102), a focus, or IV's erasure.
-- **Observational equivalence** is the syntactic congruence of the reading (I7). It appears as I Def 4.30 (STR-073) and before III Prop 3.13 (LOG-026).
+- **Observational equivalence** is the syntactic congruence of the reading (I7). It appears as I Def 4.31 (STR-073) and before III Prop 3.13 (LOG-026).
 - **Valuations:** μ, the cycle index Z, the character χ, and ground weights.
 - **Masking normal forms** (I Def 6.14, Thm 6.15) and full abstraction (I7, I10).
 - **Scalars and foci.** The scalars are III Lemma 2.13 (LOG-013); on the unit they form a phase space (I19). The foci are III Def 3.2 and Prop 3.12.
@@ -394,8 +394,8 @@ Each table is ordered by weakest hypotheses.
 - **The map.** A Paper III programme is Paper II's weighted plain programme. Each presents the series at 1 of μ of its programme with labels forgotten [paper: II Thm 4.7, II Cor 4.3, III (X1)]. III's executed programme, with one index per class and weight w/|Aut|, is the flattening of I Thm 6.9(1) [paper: II Rem 4.10, ALG-036].
 - **Witnesses that the notions differ:**
   - one object with ℤ/2 acting trivially and weight 1, against one object with the trivial group and weight ½: the series agree, but the programmes are not equivalent [paper: II Section 4.5];
-  - on counts, I Ex 4.28 and II Ex 5.29 (ALG-070);
-  - forgetting the groups breaks staging (I Prop 4.41(7), STR-084).
+  - on counts, I Ex 4.29 and II Ex 5.29 (ALG-070);
+  - forgetting the groups breaks staging (I Prop 4.42(7), STR-084).
 - **Verdict.** "Programme" names the groupoid (I Def 3.4); a family is a presentation; a series is a value. Execution closes on groupoids, with counts and groups, and on series, with weights. On families it closes only through their series.
 
 **I3. The execution ladder.**
@@ -443,11 +443,11 @@ flowchart LR
 
 **I4. Staging is one law.**
 *Derivation · proved · paper, hand, Lean · derive every level from two proofs.*
-- **The groupoid form** is I Thm 4.18 (STR-061), with coherence I Prop 4.26 (STR-069) [paper].
+- **The groupoid form** is I Thm 4.18 (STR-061), with coherence I Prop 4.27 (STR-069) [paper].
 - **The operator form** is "selections act": E_{σ′}E_σ = E_{σ·σ′} in any linear system with (C1) and (C4) [hand, checked in outline]. It is the computation of #677's `mul_locExp_mul_mul_locExp`.
 - **The pairs across Papers I and II:**
   - one configuration: I Thm 4.13 (STR-056) and II Thm 5.6 (ALG-047), both under (C1), (C2) and (C4);
-  - execution: I Thm 4.33 (STR-076) and II Cor 5.7 (ALG-048).
+  - execution: I Thm 4.34 (STR-076) and II Cor 5.7 (ALG-048).
 
   Paper II states both pairings, after Thm 5.6 and after Cor 5.7 [paper].
 - **Paper II's parameter pairs are selections** [hand, checked for whole-number τ]: s(τ, B) := (τ_f on free edges, [f ∈ B] on forced edges; required sorts R ∩ T_B) is a monoid map. Along it, II Thm 5.6 is the weighted cardinality of I Thm 4.13 for unitary systems. Field parameters follow by polynomiality in characteristic 0 [hand].
@@ -519,15 +519,15 @@ flowchart LR
 **I8. Composition: take the sum, then execute the shared symbols.**
 *Derivation · proved · paper, hand, Lean · derive: associativity is staging.*
 - **The levels** [paper]:
-  - groupoids: I Thm 4.32 (STR-075), Cor 4.25 (STR-068), Prop 4.24 (STR-067);
+  - groupoids: I Thm 4.33 (STR-075), Cor 4.25 (STR-068), Prop 4.24 (STR-067);
   - series: II Cors 5.13 and 5.14, Thm 5.22, Cors 5.26 and 5.27;
   - Prog: III Lemma 2.6 and Thm 2.8.
-- **Associativity in Prog is I Thm 4.32(iv) at 1** [hand]. Associativity is an instance of staging, and composition is a special case of staging, not its source.
+- **Associativity in Prog is I Thm 4.33(iv) at 1** [hand]. Associativity is an instance of staging, and composition is a special case of staging, not its source.
 - **Privacy is one condition.**
   - II Def 5.21 states Paper I's (P1) and (P2) [paper].
   - (P1) is Prog's typing condition and (X2)'s side condition, which is exact [Lean: #679 `Series.staging_iff`].
-  - (P2) holds automatically under completeness and can be localised to A ∖ B [paper: I Prop 4.24(1), II Cor 5.24].
-  - For A ⊆ B, (P1) relaxes to separation from X on A (I Thm 7.8, STR-400) [paper]: whenever separation fails, staging fails for programmes with the same requirements, as I Prop 4.24(5) shows for (P2).
+  - (P2) holds automatically under completeness and can be localised to A ∖ B [paper: I Prop 4.25(1), II Cor 5.24].
+  - For A ⊆ B, (P1) relaxes to separation from X on A (I Thm 7.8, STR-400) [paper]: whenever separation fails, staging fails for programmes with the same requirements, as I Prop 4.25(5) shows for (P2).
 - **One obstruction:** I Thm 8.3 (STR-160), III Ex 2.12 (LOG-012) and II Ex 5.25(2) (ALG-066). II Cor 5.20 (ALG-061) explains it: structural maximality is completeness after a freezing computed from the whole programme [paper; the unification is hand].
 
 **I9. The trace and the wires law.**
@@ -595,7 +595,7 @@ flowchart LR
 
 **I13. Observation and valuation.**
 *Representation · proved, with one map by hand · paper, hand · keep the bridge.*
-- **The map.** Paper III's outcome is Paper I's weight observation at z = 1, with labels forgotten [hand, from II Thm 4.7, III (X1) and I Cor 4.25(3)]. Paper I's weight equivalence implies Paper III's at every focus.
+- **The map.** Paper III's outcome is Paper I's weight observation at z = 1, with labels forgotten [hand, from II Thm 4.7, III (X1) and I Cor 4.26(3)]. Paper I's weight equivalence implies Paper III's at every focus.
 - **The converse fails three ways:**
   - degree, a loss forced in plain unification, where degrees cannot be kept in a compact closed category with finite coefficients (I3; F4);
   - labels;
@@ -717,21 +717,21 @@ flowchart LR
 
 **I29. The Lean contextual equivalences are coarser than Paper I's.**
 *Distinction · proved · hand (checked) · keep distinct.*
-- **The difference.** Lean's `ContextEquivE` and `ContextEquivN` compare plain residuals. I Def 4.30 compares labelled residuals up to variants.
+- **The difference.** Lean's `ContextEquivE` and `ContextEquivN` compare plain residuals. I Def 4.31 compares labelled residuals up to variants.
 - **Witness:** the labelled lists (d(a) | d(x)) and (d(a) | d(a)).
 - **Correction.** Paper I's status lines for Thm 4.32 and its appendix corollary now say so (d2e32359).
 
 **I30. Counts and weights.**
 *Distinction · proved · paper, hand · keep distinct.*
 - **Counts and weights see different invariants.** The programmes with one clause [ ] of degree and weight 1, and the groups ℤ/4 and ℤ/2 acting trivially, have the same cycle index, hence the same counts by degree, and the different series ¼z[ ] and ½z[ ] [paper: II Prop 6.17]. They have the same counts in every context, since execution acts on cycle indices (II Cor 6.20) [hand].
-- **Counts refined by degree differ from unrefined counts** [hand]: one clause [ ] of degree 1 against degree 2. So I Thm 4.32 and I Thm 6.38 concern different relations.
+- **Counts refined by degree differ from unrefined counts** [hand]: one clause [ ] of degree 1 against degree 2. So I Thm 4.33 and I Thm 6.38 concern different relations.
 - **Two quotients** [hand, in outline; F4]. On programmes with groups at 1, counts and weights give two compact closed quotients. Neither determines the other, and the two together are still not faithful.
 
 ## 4. Law hierarchy
 
 ### 4.1 Staging
 
-The general forms are the groupoid form (I Thm 4.18 with I Prop 4.26) and the operator form, "selections act" (I4). In the table, D means derived and S means proved separately.
+The general forms are the groupoid form (I Thm 4.18 with I Prop 4.27) and the operator form, "selections act" (I4). In the table, D means derived and S means proved separately.
 
 | Level | Statement | Paper | D or S | Lean |
 | --- | --- | --- | --- | --- |
@@ -739,12 +739,12 @@ The general forms are the groupoid form (I Thm 4.18 with I Prop 4.26) and the op
 | one configuration, groupoids | I Thm 4.13 | STR-056 | S, the base of Paper I | — |
 | one configuration, operators | II Thm 5.6 | ALG-047 | S; D for unitary systems through s(τ, B) | #677 |
 | execution, selections | I Thm 4.18, Prop 4.26 | STR-061, STR-069 | D from Thm 4.13 | — |
-| multiplicities | I Thm 4.33; II Cor 5.7 | STR-076, ALG-048 | D | #677 for II |
+| multiplicities | I Thm 4.34; II Cor 5.7 | STR-076, ALG-048 | D | #677 for II |
 | polynomials | I Thm 5.15 | STR-099 | D, Thm 4.33 carried along Φ | — |
-| programmes and contexts | I Thm 4.23, Prop 4.24, Cor 4.25, Thm 4.32 | STR-066 to STR-075 | D; the necessity in Thm 4.23(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
+| programmes and contexts | I Thm 4.24, Prop 4.24, Cor 4.25, Thm 4.32 | STR-066 to STR-075 | D; the necessity in Thm 4.23(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
 | series | II Cors 5.8, 5.13(3) and 5.16, Prop 5.17 | ALG-049 to ALG-058 | D | `Contraction.hide_hide_add` |
 | weights | I Thm 6.9(3); II Thm 5.22 | STR-109, ALG-063 | S (orbit–stabiliser; algebraic) | `weightedExecution_union_hide` |
-| sets and counts | I Cors 4.29 and 4.35, Thm 4.37, Thms 7.10, 7.11 and 7.15; II Cors 5.10 and 5.28 | | D | core `hide_hide_sameClauses` and companions |
+| sets and counts | I Cors 4.30 and 4.36, Thm 4.37, Thms 7.10, 7.11 and 7.15; II Cors 5.10 and 5.28 | | D | core `hide_hide_sameClauses` and companions |
 | flow | II Thm 4.12(1) | ALG-038 | S; derivable, since the flow is execution with no requirement | — |
 | at 1 | III Lemma 2.6 (X2); II Cor 5.26 | LOG-006, ALG-067 | S in III; D in II | #679 `Series.execution_staging` |
 | rules | axiom (X2) | | — | #678, the field `ExecutionRules.execute_add_execute` |
@@ -790,14 +790,14 @@ So the compact closed structure needs nothing from unification [Lean].
 
 ### 4.4 Exactness and idempotence
 
-**The law.** The tower of executions is exact exactly in the covering regime. The covering regime of II Def 5.2 (ALG-043) is the covering condition of I Thm 4.23.
+**The law.** The tower of executions is exact exactly in the covering regime. The covering regime of II Def 5.2 (ALG-043) is the covering condition of I Thm 4.24.
 
 **Exactness at three levels** [paper]:
-- I Thm 4.37 (STR-080);
+- I Thm 4.38 (STR-080);
 - II Cor 5.8(3) (ALG-049);
 - II Cor 5.14(3) (ALG-055).
 
-**Idempotence** [paper]: I Thm 4.39 (STR-082) and II Thm 5.12(1) (ALG-053).
+**Idempotence** [paper]: I Thm 4.40 (STR-082) and II Thm 5.12(1) (ALG-053).
 
 **Lean:** #677.
 
@@ -833,7 +833,7 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 **Adequacy: the outcome depends on the module only through its valuation** [paper]:
 - I Thm 6.9(2), for weights;
 - I Cor 6.33(2), for counts;
-- I Prop 4.31(2), for sets.
+- I Prop 4.32(2), for sets.
 
 The exception is grounding (I20).
 
@@ -900,7 +900,7 @@ This is I24. Observational equivalence contains the kernel of the retraction. Co
 | witnessed contraction on term graphs, any permutation theory | (C1)–(C4), (R) | (U): it holds only if λ_f = 0 for every symbol with a nontrivial group, and holds when moreover λ_f = 1 for the other symbols and ν_f = 1 | II Prop 3.17 (ALG-126); averaged, it is ordinary contraction on ranked lists, II Prop 3.18 (ALG-127) |
 | depth bound | (C1)–(C3) | (C4) | II Obs 3.20(1) |
 | rigid variables | (C1), (C2), (C4) | (C3) | II Obs 3.20(2) |
-| Paper I's five systems | various | one axiom each | I Prop 4.41 (STR-084) |
+| Paper I's five systems | various | one axiom each | I Prop 4.42 (STR-084) |
 | parity system | (C1)–(C4), (R) | (U) | hand, checked |
 | one-block system | (C1), (C2), (C4), (U), (R) | (C3) | hand, checked; the witness for the correction to II Section 3.5 at b27172f5 |
 | square system: dots, arrows and directed squares; a diagonal of a square contracts to both orientations of the other diagonal | (C1)–(C4), (R), coefficients in ℕ | (U); a lift over ℕ or ℤ | hand, checked (F2) |
@@ -916,7 +916,7 @@ Not new systems:
 | series at 1 | all the rules, the wires law included; also [ ] ≠ 0, the absorbing scalar and the vacuum | III Lemma 2.13; Lean #679, except item (5) |
 | graded series under completeness | all except the wires law | III Rem 2.10 |
 | the one-point model | all; every scalar equals the identity, so [ ] ≠ 0 does not follow from the rules | Lean #678 |
-| the vacuum model | all except the wires law | hand, checked; it is I Prop 4.41(5) at 1 (F5) |
+| the vacuum model | all except the wires law | hand, checked; it is I Prop 4.42(5) at 1 (F5) |
 | the labelled system at 1 | all except the wires law: every sort has a unit, but there is no wire | hand, checked (F5) |
 | sets of symbols, with execution the identity | all except support | hand, checked (F5) |
 | plain unification with pieces: contraction only along a forest of pairs between pieces, which then merge | all; every dimension is 0, against ∞·[ ] in plain unification | hand, checked (F5) |
@@ -976,7 +976,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | Family | Role | Significance | Mathematics | Lean | Papers (proposal) |
 | --- | --- | --- | --- | --- | --- |
 | contraction systems (I 4.2–4.6, II 3.1–3.5) | foundation | core | one definition: structural primary for groupoids, linear the generalisation (I1) | #677: core, once it has the unification instance | state once, with Paper I's systems as the unitary case |
-| systems that separate the axioms (I Prop 4.41, II Prop 3.14, Rem 3.15, Prop 3.17, Obs 3.20; parity, one-block) | obstruction | supporting | one table of systems against axioms, with witnesses (5.1) | examples | one table |
+| systems that separate the axioms (I Prop 4.42, II Prop 3.14, Rem 3.15, Prop 3.17, Obs 3.20; parity, one-block) | obstruction | supporting | one table of systems against axioms, with witnesses (5.1) | examples | one table |
 | staging (I Section 4, II Sections 5.2–5.3, III (X2)) | structural law | principal | two proofs, the groupoid and the operator form; the rest derived (4.1) | groupoid staging core, extended to programmes with groups; weighted staging derived | one law, with the levels as corollaries |
 | weighted cardinality and the correspondence (II Section 4, I Lemma 5.16, I Thm 6.9) | bridge | core | keep | — | keep |
 | the polynomial functor (I Section 5) | representation | core, possibly principal (F4) | the square with series is proved by hand (F4, checked); whether that makes the family principal is for the owner | missing | keep; add the square |
@@ -1063,7 +1063,7 @@ The core vocabulary (`docs/essential-vocabulary.md`), adopted provisionally for 
 - **Bridge:** IV Thm 5.5's title, and the transfer of I5. Candidate: "transfer" for the latter.
 - **Prog₀** against the pattern of Prog_k. Candidate: Prog_pf.
 - **Principal product:** it is not a product. Decided (the owner, 2026-12-16): "the composite of a chain" of binary clauses, Paper IV's flows, for future writing. Both views give it: the contraction along the chain, and composition in Prog (I21).
-- **Shared result titles.** "Staging adds multiplicities" names two levels: I Thm 4.33 is execution, and II Thm 5.6 is operators on one configuration (I4). Twelve titles are shared across the papers in all.
+- **Shared result titles.** "Staging adds multiplicities" names two levels: I Thm 4.34 is execution, and II Thm 5.6 is operators on one configuration (I4). Twelve titles are shared across the papers in all.
 
 **Two names, one object (unify).**
 - execute and hide (Lean);
