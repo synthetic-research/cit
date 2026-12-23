@@ -2488,7 +2488,7 @@ b^+(c_{(m)}(t))$ for some $m$ and $t$. Codes of different size lists have
 no unifier (Section~\ref{copying:packing}), and $c_1 = c_{(0)}()$; so the
 argument of a literal of $v$ unifies with $c_1$ exactly when it is $c_1$.
 
-\emph{The clause $h$.} By Lemma~\ref{lem:surviving}(2), $\zs \circ
+\emph{The clause $h_0$.} By Lemma~\ref{lem:surviving}(2), $\zs \circ
 \der_{!\Psi}$ is the sum of the clauses of $\der_{!\Psi} = \hat\varphi
 \circ \dec(\{\sy b_1\})$ without literals on its target $\sy b_1$. The
 literal of an instance of $\hat\varphi$ on that target stays unlinked, so
@@ -2498,7 +2498,7 @@ the sign $+$, so the interaction is one decoder clause without literals
 on $\sy b_1$, that of the size list $(0)$, with the weight $1$. So, on
 every object,
 \[
-  \weak_A \circ \der_{!A} = \zs \circ \der_{!\Psi} = [\sy b^-(c_1)] = h.
+  \weak_A \circ \der_{!A} = \zs \circ \der_{!\Psi} = [\sy b^-(c_1)] = h_0.
 \]
 The clauses of $\varphi_2$ whose target literal has the argument $c_1 =
 c_{(0)}()$ are the packings of the clauses of $\der_{!\Psi}$ without
@@ -2515,12 +2515,12 @@ send $v$ to $\zs$. The first gives $\lfree(v) = \zs \circ v = \zs$
 (Lemma~\ref{interfaces:lem-scalars}(4)). For the second, let $E = [\sy
 b^+(c_1), \dots, \sy b^+(c_1), L]$ be a clause of $v$ with $j \ge 1$
 literals, all with the argument $c_1$, and with the list $L$ of its plain
-terms. One instance of $E$ and $j$ instances of $h$, each linked to one
-literal of $E$, form an interaction of $v + h$ that is connected,
+terms. One instance of $E$ and $j$ instances of $h_0$, each linked to one
+literal of $E$, form an interaction of $v + h_0$ that is connected,
 complete on $\{\sy b\}$ and solvable, as $c_1$ is ground, with the
 residual $L$. Its group acts freely and fixes the only instance of $E$,
 so it is trivial (Lemma~\ref{lem:free-action}). Weights are nonnegative,
-so $(h \circ v)(L) \ge v(E)$; as $h \circ v = \zs$, $v(E) = 0$.
+so $(h_0 \circ v)(L) \ge v(E)$; as $h_0 \circ v = \zs$, $v(E) = 0$.
 
 \emph{(b) No clause with a literal $\sy b^+(c_1)$ and another literal.}
 Suppose that a point $v$ of $V'$ has a clause $E = [\sy b^+(c_1), \sy
@@ -2542,7 +2542,7 @@ with the unifier applied. Let $\gamma_0$ be the instance that gives the
 literal $\sy b''^{\,+}(c_1)$ chosen in $E''$: its target literal has an
 argument $c_{(m)}(t)$ with $c_{(m)}(t') = c_1$ for some terms $t'$, so
 $m = 0$, and $\gamma_0$ is an instance of $[\sy b^-(c_1), \sy
-b''^{\,+}(c_1)]$, by the paragraph on $h$. Give $\gamma_0$ the index of
+b''^{\,+}(c_1)]$, by the paragraph on $h_0$. Give $\gamma_0$ the index of
 $[\sy b^-(c_1), \sy b'^{\,+}(c_1)]$ in $\varphi_2'$ instead, with the
 same positions. The links and the equations do not change, so the new
 interaction $\Gamma'$ of $v + \dup$ is accepted on $\{\sy b\}$, its
@@ -2551,11 +2551,13 @@ residual is $X$. Its group is finite (Lemma~\ref{lem:free-action}), so
 $(\dup \circ v)(X) > 0$.
 
 Next, let $Z := [\sy b'^{\,-}(c_1), \sy b''^{\,-}(y_2), \dots, \sy
-b''^{\,-}(y_r)]$, with distinct variables, and, for a scalar $s$, $z_s :=
-(s + Z) \circ (\varphi_2' + \varphi_2'')$. It is a test of the object
-${!!\Psi} \otimes {!!\Psi} = (\{\sy b', \sy b''\}, \varphi_2' +
-\varphi_2'')$, and it meets each point $p$ of that object in $(s + Z)
-\circ p = Z \circ p + s$ (Lemma~\ref{interfaces:lem-scalars}(3)). Let
+b''^{\,-}(y_r)]$, with distinct variables, let $\varphi_2^{\otimes}$ be
+the idempotent of the object ${!!\Psi} \otimes {!!\Psi} = (\{\sy b', \sy
+b''\}, \varphi_2^{\otimes})$, the sum of the copies of $\varphi_2$ on
+$\{\sy b'\}$ and on $\{\sy b''\}$ (Lemma~\ref{lem:karoubi}(1)), and, for
+a scalar $s$, let $z_s := (s + Z) \circ \varphi_2^{\otimes}$. It is a
+test of this object, and it meets each point $p$ of the object in $(s +
+Z) \circ p = Z \circ p + s$ (Lemma~\ref{interfaces:lem-scalars}(3)). Let
 $p_1$ and $p_2$ satisfy $V'$; then $p_1' + p_2''$ is a point of the
 object. In an accepted interaction of $p_1' + p_2'' + Z$ on $\{\sy b', \sy
 b''\}$ with an instance of $Z$, the literal $\sy b'^{\,-}(c_1)$ of that
@@ -2579,15 +2581,17 @@ Lemma~\ref{lem:polars}(2)). As $V \le V'$, $z_s$ is a test of ${!!A}
 \tp {!!A}$ whenever $s$ is accepted.
 
 Lastly, $\dup \circ v$ is a point of the object ${!!\Psi} \otimes
-{!!\Psi}$, and $z_s$ meets it in $s + c$, where $c := Z \circ (\dup \circ
-v)$ does not depend on $s$. One instance of $X$ and one of $Z$, with
-$\sy b'^{\,+}(c_1)$ linked to $\sy b'^{\,-}(c_1)$ and each $\sy
-b''^{\,+}(t_i)$ to $\sy b''^{\,-}(y_i)$, form an accepted interaction:
-its equations are $c_1 \eqd c_1$ and the $y_i \eqd t_i$, with distinct
-variables $y_i$; its group is trivial, as each of its indices has one
-instance; and its weight is $(\dup \circ v)(X) > 0$. So $c \ne \zs$. The
-focus does not absorb $c$, so it accepts some $s$ and rejects $s + c$
-(Definition~\ref{def:absorbed}). For this $s$, $\dup \circ v$ fails the
+{!!\Psi}$, and $z_s$ meets it in $s + Z \circ (\dup \circ v)$, where the
+scalar $Z \circ (\dup \circ v)$ does not depend on $s$. One instance of
+$X$ and one of $Z$, with $\sy b'^{\,+}(c_1)$ linked to $\sy
+b'^{\,-}(c_1)$ and each $\sy b''^{\,+}(t_i)$ to $\sy b''^{\,-}(y_i)$,
+form an accepted interaction: its equations are $c_1 \eqd c_1$ and the
+$y_i \eqd t_i$, with distinct variables $y_i$; its group is trivial, as
+each of its indices has one instance; and its weight is $(\dup \circ
+v)(X) > 0$. So $Z \circ (\dup \circ v) \ne \zs$. The focus does not
+absorb this scalar, so it accepts some $s$ and rejects $s + Z \circ (\dup
+\circ v)$ (Definition~\ref{def:absorbed}). For this $s$, $\dup \circ v$
+fails the
 test $z_s$ of ${!!A} \tp {!!A}$, so it is not an allowed point of ${!!A}
 \tp {!!A}$. But $\dup \colon {!!A} \to {!!A} \tp {!!A}$ is a map
 (Definition~\ref{copying:def-lift}, for the type ${!A}$), and $v$ is an
@@ -2604,31 +2608,31 @@ holds for the points of ${!!A}$. \qed
 
 Let $\alpha$ be interpreted by a type $A$ of the kind on $\{\sy a\}$, let
 $(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$ and $f_\lambda := \der^{(2)} +
-\lambda h$, and let $f_{-1} = \der^{(2)} - h$ be $\der^{(2)}$ without
-its clause $h$, which has the weight $1$ there
+\lambda h_0$, and let $f_{-1} = \der^{(2)} - h_0$ be $\der^{(2)}$ without
+its clause $h_0$, which has the weight $1$ there
 (Lemma~\ref{copying:lem-depth-two}). So $f_\lambda = f_{-1} + (1 + \lambda)
-h$, with $1 + \lambda \in [0, \infty)$. By
+h_0$, with $1 + \lambda \in [0, \infty)$. By
 Theorem~\ref{thm:interval-formulas}(2), the points of the type of $\vdash
 {??\alpha^*}, \alpha$ are the maps ${!!A} \to A$; this theorem and
 Theorem~\ref{thm:intervals} hold for the types on the objects of
 $\Kar(\Prog)$ (Lemma~\ref{lem:karoubi}(2)).
 
 \emph{Morphisms.} The series $\der^{(2)} = \der_{\{\sy a\}} \circ
-\der_{!\{\sy a\}}$ and $h = \weak_{\{\sy a\}} \circ \der_{!\{\sy a\}}$
+\der_{!\{\sy a\}}$ and $h_0 = \weak_{\{\sy a\}} \circ \der_{!\{\sy a\}}$
 are morphisms out of ${!!\{\sy a\}}$, so composing them with $\varphi_2$
 fixes them. Each clause of $\varphi_2$ has one literal on its target, so
 by Lemma~\ref{lem:cappings-mult} composing with $\varphi_2$ keeps sums
 and multiplication by weights in $[0, \infty]$. Hence $f_{-1} \circ \varphi_2
-+ h = \der^{(2)} \circ \varphi_2 = \der^{(2)} = f_{-1} + h$. At the
-configuration $h$, $f_{-1}$ has the weight $0$ and $h$ the finite weight $1$,
-and at every other configuration $h$ has the weight $0$; so $f_{-1} \circ
-\varphi_2 = f_{-1}$. So $f_\lambda \circ \varphi_2 = f_{-1} + (1 + \lambda) h =
++ h_0 = \der^{(2)} \circ \varphi_2 = \der^{(2)} = f_{-1} + h_0$. At the
+configuration $h_0$, $f_{-1}$ has the weight $0$ and $h_0$ the finite weight $1$,
+and at every other configuration $h_0$ has the weight $0$; so $f_{-1} \circ
+\varphi_2 = f_{-1}$. So $f_\lambda \circ \varphi_2 = f_{-1} + (1 + \lambda) h_0 =
 f_\lambda$, and $f_\lambda$, a series into the interface $\{\sy a\}$, is
 a morphism ${!!\{\sy a\}} \to \{\sy a\}$.
 
 \emph{Maps.} Let $v$ be an allowed point of ${!!A}$. Compute $f_\lambda
 \circ v$ with the programme that has one index for each clause of $v$ and
-of $f_{-1}$, with its weight, and one more index, with the configuration $h$
+of $f_{-1}$, with its weight, and one more index, with the configuration $h_0$
 and the weight $1 + \lambda$ (Lemma~\ref{lem:at-one}(X1)). In an accepted
 interaction with an instance of that index, the only literal $\sy
 b^-(c_1)$ of the instance is linked to a literal of an instance of a
@@ -2646,7 +2650,7 @@ therefore a map ${!!A} \to A$, by the same theorem. This holds in every
 interpretation, so $f_\lambda$ is a uniform point.
 
 \emph{Proofs.} The series $f_\lambda$ has the weight $1 + \lambda$ at
-$h$, so these series are pairwise distinct; by
+$h_0$, so these series are pairwise distinct; by
 Lemma~\ref{copying:lem-depth-two}, $f_\lambda$ is the series of a proof
 in MELL, with or without the nullary mix rule, exactly when $\lambda \in
 \mathbb{N}$. A proof of intuitionistic MELL is one of MELL. \qed

@@ -2104,10 +2104,10 @@ and need not be such sums. In \compat\ types the points of ${!(A \ctp
 Whatever the lift, \intv\ and \tgt\ types fail on ${!!\alpha} \vdash
 \alpha$ too, at every focus. The proofs of
 Lemma~\ref{copying:lem-depth-two} differ only in the weight of the clause
-$h := [\sy b^-(c_1)]$ of $\der_{!\{\sy a\}}$, of the size list $(0)$. At
-a focus that absorbs a scalar $c \ne \zs$, adding $c$ to the series of a
-proof gives a uniform point. At every other focus, no point of ${!!A}$
-has a literal that $h$ can meet.
+$h_0 := [\sy b^-(c_1)]$ of $\der_{!\{\sy a\}}$, of the size list $(0)$. At
+a focus that absorbs a scalar $\sigma \ne \zs$, adding $\sigma$ to the series
+of a proof gives a uniform point. At every other focus, no point of ${!!A}$
+has a literal that $h_0$ can meet.
 
 \begin{theorem}[Points of ${!!A}$ avoid the code $c_1$]\label{copying:thm-empty-code}
 Fix a focus that absorbs no scalar other than $\zs$, and a lift to \intv\
@@ -2126,9 +2126,9 @@ a map into $\unitp$ sends every allowed point of its source to $\zs$.
 Every lift has two such maps out of ${!!A}$: weakening, the empty series,
 which keeps the clauses without literals
 (Lemma~\ref{interfaces:lem-scalars}(4)), and $\weak_A \circ \der_{!A}$,
-which is $h$ on every object (Lemma~\ref{lem:surviving}(2)). So an
+which is $h_0$ on every object (Lemma~\ref{lem:surviving}(2)). So an
 allowed point $v$ has no clause without literals, and no clause all of
-whose literals have the argument $c_1$, as $h$ caps each of these
+whose literals have the argument $c_1$, as $h_0$ caps each of these
 literals and leaves the plain terms. Duplication excludes a clause of
 $v$ with a literal $\sy b^+(c_1)$ and $r - 1 \ge 1$ other literals. It
 is $\dup = \varphi_2' + \varphi_2''$, for the idempotent $\varphi_2$ of
@@ -2137,16 +2137,18 @@ copies independently, as in Example~\ref{copying:ex-clause}: as
 $\varphi_2'' \circ v = v''$, moving one instance of the clause $[\sy
 b^-(c_1), \sy b''^{\,+}(c_1)]$ of $\varphi_2''$ to its counterpart in
 $\varphi_2'$ shows that $\dup \circ v$ has a clause $X$ with that literal
-on $\sy b'$ and the others on $\sy b''$. The series
+on $\sy b'$ and the others on $\sy b''$. With
 \[
-  s + [\sy b'^{\,-}(c_1), \sy b''^{\,-}(y_2), \dots, \sy b''^{\,-}(y_r)],
+  Z := [\sy b'^{\,-}(c_1), \sy b''^{\,-}(y_2), \dots, \sy b''^{\,-}(y_r)],
 \]
-with distinct variables, meets every sum $p_1' + p_2''$ of allowed
-points in $s$: its first literal can meet only a literal $\sy
-b'^{\,+}(c_1)$ of a clause of $p_1'$, which has another literal, with
-another argument, that then finds no partner. Through $X$, it meets $\dup
-\circ v$ in $s + c$ with $c \ne \zs$. As the focus does not absorb $c$,
-some accepted $s$ has $s + c$ rejected, and $\dup$ would not be a map.
+for distinct variables, the test $s + Z$ composed with the idempotent
+$\varphi_2^{\otimes}$ of the object of ${!!A} \tp {!!A}$ meets every sum
+$p_1' + p_2''$ of allowed points as $s + Z$ does, in $s$: the first
+literal of $Z$ can meet only a literal $\sy b'^{\,+}(c_1)$ of a clause of
+$p_1'$, which has another literal, with another argument, that then finds
+no partner. Through $X$, it meets $\dup \circ v$ in $s$ plus a scalar
+other than $\zs$. As the focus does not absorb that scalar, some accepted
+$s$ gives a rejected sum, and $\dup$ would not be a map.
 Lastly, the literals of the points of ${!!A}$ carry codes, and codes of
 different size lists do not unify, so an argument that unifies with
 $c_1 = c_{(0)}()$ is $c_1$ (Appendix~\ref{copying:app-empty-code}).
@@ -2154,9 +2156,9 @@ $c_1 = c_{(0)}()$ is $c_1$ (Appendix~\ref{copying:app-empty-code}).
 \begin{theorem}[The closure kinds at the foci that absorb only $\zs$]\label{copying:thm-closure-depth-two}
 Fix a focus that absorbs no scalar other than $\zs$, and a lift to \intv\
 types or to \tgt\ types. With $\sy b$ and $\der^{(2)}$ as in
-Lemma~\ref{copying:lem-depth-two} and $h = [\sy b^-(c_1)]$, the series
+Lemma~\ref{copying:lem-depth-two} and $h_0 = [\sy b^-(c_1)]$, the series
 \[
-  \der^{(2)} + \lambda h, \qquad \lambda \in [-1, \infty),
+  \der^{(2)} + \lambda h_0, \qquad \lambda \in [-1, \infty),
 \]
 are pairwise distinct uniform points of ${!!\alpha} \vdash \alpha$, and
 such a series is the series of a proof in MELL, with or without the
@@ -2164,10 +2166,10 @@ nullary mix rule, exactly when $\lambda \in \mathbb{N}$.
 \end{theorem}
 % status: by hand, proof in the paper
 
-The clause $h$ has the weight $1$ in $\der^{(2)}$, so for $\lambda \in
-[-1, 0)$ the series is $\der^{(2)}$ with the weight $1 + \lambda$ at $h$;
+The clause $h_0$ has the weight $1$ in $\der^{(2)}$, so for $\lambda \in
+[-1, 0)$ the series is $\der^{(2)}$ with the weight $1 + \lambda$ at $h_0$;
 for $\lambda = -1$ it is $\der^{(2)}$ without this clause. By
-Theorem~\ref{copying:thm-empty-code}, no instance of $h$ finds a partner
+Theorem~\ref{copying:thm-empty-code}, no instance of $h_0$ finds a partner
 in an allowed point of ${!!A}$, so all these series send each allowed
 point where $\der^{(2)}$ sends it. As the series of a proof, $\der^{(2)}$
 is a map ${!!A} \to A$ in every interpretation
@@ -2177,8 +2179,8 @@ map when it sends the points at both ends to points
 $\lambda \in \mathbb{N}$ (Lemma~\ref{copying:lem-depth-two}).
 Lemma~\ref{lem:cappings-mult} makes composing with the idempotent of
 ${!!\{\sy a\}}$ linear for weights in $[0, \infty]$, so for $\lambda <
-0$ the proof writes the series as $\der^{(2)} - h$ plus $(1 + \lambda)
-h$, two series with weights in $[0, \infty)$
+0$ the proof writes the series as $\der^{(2)} - h_0$ plus $(1 + \lambda)
+h_0$, two series with weights in $[0, \infty)$
 (Appendix~\ref{copying:app-closure-depth-two}). At $\Fe$, $\foc_+$,
 $\Fpow$ and $\Frec$, which absorb only $\zs$, \intv\ types characterise
 the proofs of unit-free multiplicative linear logic
@@ -2190,8 +2192,8 @@ series without plain terms (Theorem~\ref{proofs:thm:plain-free}), and the
 decoders, hence the series of the theorem, have no plain terms; so the
 same holds there among these series.
 
-At a focus that absorbs a scalar $c \ne \zs$, the clause $h$ may meet
-points of ${!!A}$, but $c$ itself acts on uniform points, as in
+At a focus that absorbs a scalar $\sigma \ne \zs$, the clause $h_0$ may meet
+points of ${!!A}$, but $\sigma$ itself acts on uniform points, as in
 Proposition~\ref{prop:absorbed-act}. So one sequent settles the question
 for every lift, in every kind and at every focus.
 
@@ -2200,16 +2202,16 @@ At every focus, and for every lift of the exponential to \compat, \intv\
 or \tgt\ types, the sequent ${!!\alpha} \vdash \alpha$ of intuitionistic
 MELL has a uniform point that is not the series of a proof in MELL, with
 or without the nullary mix rule. At each focus and in each kind, one
-series serves every lift. With $\sy b$, $\der^{(2)}$ and $h = [\sy
+series serves every lift. With $\sy b$, $\der^{(2)}$ and $h_0 = [\sy
 b^-(c_1)]$ as in Theorem~\ref{copying:thm-closure-depth-two}, it can be
 taken to be
 \begin{enumerate}
 \item in \compat\ types, at every focus, $\der^{(2)} + h_2^2$, with $h_2 =
   [\sy b^-(c_{(2)}(c_1, c_1))]$ as in Theorem~\ref{thm:no-lift}(4);
 \item in \intv\ and \tgt\ types, at every focus that is not absorbing,
-  $\der^{(2)} - h$, the series $\der^{(2)}$ without its clause $h$;
-\item in \intv\ and \tgt\ types, at an absorbing focus, $\der^{(2)} + c$,
-  for any scalar $c \ne \zs$ that the focus absorbs.
+  $\der^{(2)} - h_0$, the series $\der^{(2)}$ without its clause $h_0$;
+\item in \intv\ and \tgt\ types, at an absorbing focus, $\der^{(2)} + \sigma$,
+  for any scalar $\sigma \ne \zs$ that the focus absorbs.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -2221,29 +2223,29 @@ focus that is not absorbing absorbs no scalar other than $\zs$
 (Definition~\ref{def:absorbed}). For~(3), fix a lift to \intv\ or \tgt\
 types, let $A = \ival{U}{U'}$ on $\{\sy a\}$ interpret $\alpha$, and let
 $(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$. By
-Lemma~\ref{interfaces:lem-scalars}(3), $(\der^{(2)} + c) \circ \varphi_2 =
-\der^{(2)} \circ \varphi_2 + c = \der^{(2)} + c$, so $\der^{(2)} + c$ is
-a morphism ${!!\{\sy a\}} \to \{\sy a\}$, and $(\der^{(2)} + c) \circ v =
-\der^{(2)} \circ v + c$ for every point $v$ of ${!!\{\sy a\}}$. As
+Lemma~\ref{interfaces:lem-scalars}(3), $(\der^{(2)} + \sigma) \circ \varphi_2 =
+\der^{(2)} \circ \varphi_2 + \sigma = \der^{(2)} + \sigma$, so $\der^{(2)} + \sigma$ is
+a morphism ${!!\{\sy a\}} \to \{\sy a\}$, and $(\der^{(2)} + \sigma) \circ v =
+\der^{(2)} \circ v + \sigma$ for every point $v$ of ${!!\{\sy a\}}$. As
 $\der^{(2)}$ is a map ${!!A} \to A$ (Theorem~\ref{thm:mell-sound}(1)), it
 sends the guaranteed points of ${!!A}$ into $U$ and the allowed points
 into $U'$ (Theorem~\ref{thm:intervals}(2), with
 Lemma~\ref{lem:karoubi}(2)). Both predicates are closed, and absorbed
 scalars keep every closed predicate (the paragraph after
-Definition~\ref{def:absorbed}); so $\der^{(2)} + c$ sends these points
+Definition~\ref{def:absorbed}); so $\der^{(2)} + \sigma$ sends these points
 there too, and it is a map ${!!A} \to A$, by the same theorem. This holds
-in every interpretation, so $\der^{(2)} + c$ is a uniform point
+in every interpretation, so $\der^{(2)} + \sigma$ is a uniform point
 (Theorem~\ref{thm:interval-formulas}(2)). Each clause of $\der^{(2)}$ has
 a literal on $\sy b$ (Appendix~\ref{copying:app-depth-two}), and so has
-$h$. So the series $\der^{(2)} + k h$ of the proofs
+$h_0$. So the series $\der^{(2)} + k h_0$ of the proofs
 (Lemma~\ref{copying:lem-depth-two}) have the weight $0$ at each
-configuration without literals, while $\der^{(2)} + c$ has there the
-weight of $c$, which is positive at some configuration, as $c \ne \zs$.
+configuration without literals, while $\der^{(2)} + \sigma$ has there the
+weight of $\sigma$, which is positive at some configuration, as $\sigma \ne \zs$.
 \end{proof}
 
-In other words, an absorbed scalar $c$ is a map $\unitp \to \unitp$
+In other words, an absorbed scalar $\sigma$ is a map $\unitp \to \unitp$
 (Propositions~\ref{prop:units} and~\ref{observation:units}), and
-$\der^{(2)} + c$ is the tensor product of the maps $\der^{(2)}$ and $c$,
+$\der^{(2)} + \sigma$ is the tensor product of the maps $\der^{(2)}$ and $\sigma$,
 read through the unit isomorphisms, as the tensor product of $\Prog$ adds
 series. The series of~(1) and~(2) depend neither on the lift nor on the
 focus. Those of~(2), and all those of
@@ -2258,7 +2260,7 @@ types characterises intuitionistic MELL, nor MELL: already ${!!\alpha}
 \intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
 $\Fpow$ and $\Frec$ fall under Theorem~\ref{copying:thm-one-sequent}(2),
 and $\Ffin$, $\FGoI$, $\Fset$ and the empty focus under
-Theorem~\ref{copying:thm-one-sequent}(3), with $c = \emptyconf$.
+Theorem~\ref{copying:thm-one-sequent}(3), with $\sigma = \emptyconf$.
 \end{corollary}
 % status: by hand, proof in the paper
 
