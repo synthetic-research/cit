@@ -1410,6 +1410,384 @@ $\lfree(g') = \zs$ by~(2). The points $g$ and $g'$ differ. For tests,
 exchange the atom with its dual: $D$ with $\alpha$ and $\alpha^*$
 exchanged is $D$ with two leaves renamed. \qed
 
+\subsubsection{The proofs of Section~\ref{proofs:sec:cut}}\label{proofs:app-cut}
+
+Switching graphs leave out the pars that join the formulas of a sequent,
+as in Section~\ref{proofs:sec:cut}: these hang from one formula each, so
+leaving them out changes neither the cycles nor the components, nor the
+number of vertices minus the number of edges, as each par counts one of
+each.
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:steps}.}
+(1) A connective step keeps the leaves, the pairs and the cut pairs, as the
+$i$th leaf of $G \tp H$ is a leaf of $G$ or, after these, of $H$, and
+likewise for $G^* \tm H^*$; so it keeps the leaf graph. An axiom step at a
+cut with the leaves $l$ and $l'$, paired with $p$ and $p'$, removes the
+edge of the cut pair $\{l, l'\}$, which joins the distinct vertices $\{p,
+l\}$ and $\{l', p'\}$, and puts the vertex $\{p, p'\}$ in their place, with
+their other edges: it contracts an edge that is not a loop. This turns a
+path into a path with the same ends, which are leaves of $\Gamma$, and a
+cycle into a cycle, so $\nu^\circ$ and $c(\nu)$ do not change.
+
+(2) A connective step removes a cut, a tensor and a par, and adds two cuts;
+an axiom step removes a cut and two leaves. So each step lowers the number
+of nodes and leaves.
+
+(3) Let $\nu$ be normal. A cut between compound formulas would admit a
+connective step, so every cut is between an atom and its dual; it admits no
+axiom step, so it is a vicious circle, a loop of the leaf graph and so a
+cycle. Every other pair joins two leaves of $\Gamma$, and is a path. So
+$c(\nu)$ is the number of cuts, and the other pairs are those of
+$\nu^\circ$. By~(2), steps from $\nu$ reach a normal form, and by~(1)
+every normal form of $\nu$ has the linking $\nu^\circ$ beside $c(\nu)$
+vicious circles. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:steps-correct}.}
+Let $\nu'$ come from $\nu$ by a step. It suffices that a cycle in a
+switching graph of $\nu'$ gives one in a switching graph of $\nu$, and that
+the step keeps the number of vertices minus the number of edges of the
+switching graphs, as a forest is a tree exactly when this number is $1$.
+
+An axiom step removes the cut node $k$ and the leaves $l$ and $l'$, whose
+only edges are those of the path $p, l, k, l', p'$, and puts an edge from
+$p$ to $p'$ in place of this path; the switchings do not change. So each
+switching graph of $\nu'$ is that of $\nu$ with a path whose inner vertices
+have no other edge replaced by an edge: the cycles correspond, and there
+are three vertices and three edges fewer.
+
+A connective step at a cut $k$ between $T = G \tp H$ and $P = G^* \tm H^*$
+removes $k$, $T$ and $P$ with their edges, and adds a cut $k_G$ joined to
+the roots $g$ and $g^*$ of $G$ and $G^*$, and a cut $k_H$ joined to the
+roots $h$ and $h^*$ of $H$ and $H^*$. A switching of $\nu'$ and a choice of
+a premise for $P$ make a switching of $\nu$, and both switching graphs
+contain the graph $S$ left when the five nodes are removed. In the
+switching graph of $\nu$, $T$ is joined to $g$ and $h$, $k$ to $T$ and $P$,
+and $P$ to the chosen one of $g^*$ and $h^*$; so outside $S$ it has three
+vertices and five edges, and that of $\nu'$ two vertices and four edges.
+Let a switching graph of $\nu'$ have a cycle.
+\begin{itemize}
+\item If the cycle avoids $k_G$ and $k_H$, it lies in $S$.
+\item If it passes through $k_G$ only, it is the path $g, k_G, g^*$ and a
+  path in $S$ from $g^*$ to $g$; choosing $g^*$ for $P$, the latter and the
+  path $g, T, k, P, g^*$ form a cycle. Likewise through $k_H$ only.
+\item If it passes through both, it is made of the paths $g, k_G, g^*$ and
+  $h, k_H, h^*$ and of two disjoint paths in $S$ that join their ends, $g$
+  to one of $h$ and $h^*$ and $g^*$ to the other. If $g$ is joined to $h$,
+  that path and $h, T, g$ form a cycle. If $h$ is joined to $g^*$, then,
+  choosing $g^*$ for $P$, that path and $g^*, P, k, T, h$ form a cycle.
+\end{itemize}
+In each case a switching graph of $\nu$ has a cycle. Finally, a vicious
+circle with the leaves $l$ and $l'$ and the cut node $k$ puts the cycle
+$l, k, l'$, closed by the pair $\{l, l'\}$, in every switching graph. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:cut-execution}.}
+(1) The wires of $\sigma_\nu$ and the set $S_\nu$ satisfy the hypotheses of
+Lemma~\ref{interfaces:lem-wires}, with all weights $1$, and the graph of
+the lemma is the leaf graph. A path gives the wire of its two ends, with
+the sign $+$ at the end that is an atom, which is the wire of a pair of
+$\nu^\circ$ with the weight $1$, and each pair of $\nu^\circ$ comes from
+one path. A cycle gives $L(1) \, \emptyconf = \infty \cdot \emptyconf$. And
+every normal form of $\nu$ is $\nu^\circ$ beside $c(\nu)$ vicious circles
+(Lemma~\ref{proofs:lem:steps}(3)).
+
+(2) By Lemma~\ref{proofs:lem:steps-correct}, every normal form of a mix net
+is a mix net, and so has no vicious circle; so $c(\nu) = 0$, the normal
+form is $\nu^\circ$, and by~(1) the execution is its series. If $\nu$ is a
+proof net, so is $\nu^\circ$, by the same lemma.
+
+(3) Let $f$ and $g$ be the series of proof nets of $\vdash \Gamma, C$ and
+of $\vdash C^*, \Delta$. Their cut $\nu$ is a proof net, its series is $f
++ g$ and its execution $(f + g)_{R_C} = g \circ
+f$ (Section~\ref{proofs:sec:cut}); by~(2), this is the series of its normal
+form, a proof net of $\vdash \Gamma, \Delta$. The same argument applies to
+mix nets. \qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:cut-uniform}.}
+At a focus that accepts $\emptyconf$, with \compat\ types, and at $\Fe$,
+with \intv\ types, $f$ and $g$ are the series of proof nets
+(Theorem~\ref{thm:later}(3) and~(4)), unique as a series is the series of
+at most one linking. By Theorem~\ref{proofs:thm:cut-execution}(3), $g \circ
+f$ is the series of the normal form of their cut, a proof net of $\vdash
+\Gamma, \Delta$, and so a uniform point, by Theorem~\ref{thm:later}(3)
+and~(4) again. At $\Ffin$, $\FGoI$ and $\Fset$, with \tgt\ types, the
+uniform points that are series of linkings are the series of mix nets
+(Theorem~\ref{thm:later}(1)), and the same argument applies to mix nets.
+Finally, $[\sy a_1^-(y), \sy a_2^+(y), \nil]$ is a uniform point of
+$\alpha^* \tm \alpha$ at $\Fone$, with \tgt\ types
+(Theorem~\ref{thm:plain-terms}), and $\zs$ one of $D^* \tm D$ at $\Fone$
+and at $\Fe$, with \tgt\ types (Theorem~\ref{thm:later}(2)); neither is the
+series of a linking, as the first has a plain term and the second no
+clause. \qed
+
+\subsubsection{The proofs of Section~\ref{proofs:sec:linear}}\label{proofs:app-linear}
+
+Different nets get different symbols, except where a cut or a substitution
+shares them, and a series is identified with its relabellings along the
+leaves of one sequent (Definition~\ref{def:prog}). The identity law of
+Theorem~\ref{thm:prog} is used in this form: if the literals of a series
+$f$ on a set $S$ have the signs of an interface, and $\iota$ is a sum of
+wires, one for each symbol of $S$, each with one literal on $S$, of the
+opposite sign, then $(f + \iota)_S$ is $f$ with each symbol of $S$
+relabelled to the other symbol of its wire.
+
+\paragraph{Three equations.}
+Let $\iota_B$ be the series of an identity linking of $\vdash B^*, B$, and,
+for $\Gamma \vdash t : A \multimap B$ and $\Delta \vdash u : A$, let the
+leaves of the conclusion $A^* \tm B$ of $t$ share their symbols with those
+of the formula $A \tp B^*$ of the cut in $\nu_{t\,u}$; these form the set
+$R_{A^* \tm B}$, the union of the set $R_A$ of the symbols at $A^*$ and
+the set $R_B$ of those at $B$. Then
+\begin{leftdisplay}
+&\text{(E1)} \ \ \lb x \rb = \mathrm{id}, \qquad \text{(E2)} \ \ \lb
+  \lambda x.\, t \rb = \lb t \rb,\\
+&\text{(E3)} \ \ \lb t\,u \rb = (\lb t \rb + \lb u \rb + \iota_B)_{R_{A^*
+  \tm B}},
+\end{leftdisplay}
+where $\mathrm{id}$ is the identity of the interface of $A$, for $x : A$.
+(E1) holds as $\nu_x$ has no cut, and its pairs give the wires of this
+identity; (E2) as $\nu_{\lambda x.\, t}$ is $\nu_t$. For~(E3), the series
+of $\nu_{t\,u}$ is $\sigma_{\nu_t} + \sigma_{\nu_u} + \iota_B$, and its
+cut symbols are those of $\nu_t$, those of $\nu_u$ and $R_{A^* \tm B}$; so
+staging~(X2), with $\zs$ added, executes those of $\nu_t$ and $\nu_u$
+first, and independent parts~(X3) executes $\sigma_{\nu_t}$ and
+$\sigma_{\nu_u}$ on their own cut symbols separately, leaving $\iota_B$
+unchanged.
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:linear-terms}.}
+(1) By induction on $t$, $\nu_t$ is a proof net. An identity linking is the
+linking of a proof, so it is a proof net by Danos and Regnier's theorem
+\cite{DanosRegnier1989}, \cite[Thm.~22]{AcclavioMaieli2020}. Reading
+$\nu_t$ on $\vdash \Gamma^*, A^* \tm B$ adds a par, which keeps one premise
+in each switching: a vertex with one edge. In $\nu_{t\,u}$ a switching
+graph is made of switching graphs of $\nu_t$, of $\nu_u$ and of the
+identity linking, which are trees, of the tensor $A \tp B^*$, which joins
+the second and the third, and of the cut, which joins the result to the
+first; so it is a tree. Hence $\lb t \rb$ is the series of the normal form
+of $\nu_t$, a proof net, by Theorem~\ref{proofs:thm:cut-execution}(2).
+
+(2) By induction on $t$. If $t = x$, then $t[u/x] = u$, and $(\lb x \rb +
+\lb u \rb)_{R_A} = \lb u \rb$ by~(E1) and the identity law. If $t =
+\lambda y.\, s$, then $t[u/x] = \lambda y.\, s[u/x]$, and~(E2) reduces the
+claim to that for $s$. If $t = s\,v$, with $s$ of the type $C \multimap B$
+and $x$ in $s$, then $t[u/x] = s[u/x]\,v$; with $R := R_{C^* \tm B}$,
+(E3), the induction hypothesis and staging~(X2) twice give
+\begin{leftdisplay}
+\lb s[u/x]\,v \rb &= \bigl((\lb s \rb + \lb u \rb)_{R_A} + \lb v \rb +
+  \iota_B\bigr)_R = (\lb s \rb + \lb u \rb + \lb v \rb + \iota_B)_{R_A
+  \cup R}\\
+&= \bigl((\lb s \rb + \lb v \rb + \iota_B)_R + \lb u \rb\bigr)_{R_A} =
+  (\lb t \rb + \lb u \rb)_{R_A},
+\end{leftdisplay}
+as $\lb v \rb + \iota_B$ has no literal on $R_A$, and $\lb u \rb$ none on
+$R$. If $x$ is in $v$, the same computation applies, with the induction
+hypothesis for $v$. In $\Prog$, $(\lb t \rb + \lb u \rb)_{R_A}$ is $\lb t
+\rb$ composed with the tensor of $\lb u \rb$ and the identity of the
+interface of $\Gamma$, by staging and the identity law.
+
+(3) First, $\beta\eta$-equal terms have one series. By~(E2) and~(E3) the
+series of a term is computed from those of its immediate subterms, so it
+suffices to check the two laws. For $(\lambda x.\, s)\,u$, with $\Gamma,
+x : A \vdash s : B$, the formula $A^* \tm B$ of $\nu_{\lambda x.\, s}$ has
+the leaves of the formula $A^*$ of $x$ and of the conclusion $B$ of $s$, so
+by~(E3), (E2), staging and~(2),
+\begin{leftdisplay}
+\lb (\lambda x.\, s)\,u \rb &= (\lb s \rb + \lb u \rb + \iota_B)_{R_A \cup
+  R_B} = \bigl((\lb s \rb + \lb u \rb)_{R_A} + \iota_B\bigr)_{R_B}\\
+&= (\lb s[u/x] \rb + \iota_B)_{R_B},
+\end{leftdisplay}
+which is $\lb s[u/x] \rb$ by the identity law. For $\lambda x.\, t\,x$,
+with $t$ of the type $A \multimap B$, (E2), (E3) and~(E1) give $\lb
+\lambda x.\, t\,x \rb = (\lb t \rb + \mathrm{id} + \iota_B)_{R_A \cup
+R_B}$, which is $\lb t \rb$ by the identity law, on $R_A$ and then, by
+staging, on $R_B$.
+
+Conversely, let $\lb t \rb = \lb t' \rb$.
+
+\emph{Normal forms.} The size of a term, its number of variables,
+abstractions and applications, drops with each $\beta$-step:
+$|(\lambda x.\, s)\,u| = |s| + |u| + 2$, while $|s[u/x]| = |s| + |u| - 1$,
+as $x$ occurs once in $s$. So every term is $\beta$-equal to a
+$\beta$-normal one, without a subterm $(\lambda x.\, s)\,u$, and a
+$\beta$-normal term is $\lambda x_1. \dots \lambda x_k.\, h\,v_1 \dots v_m$
+for a variable $h$ and $\beta$-normal $v_j$, as the head of an application
+in it is not an abstraction. Let $\mathrm{ex}_\alpha(r) := r$ and
+$\mathrm{ex}_{C \multimap D}(r) := \lambda z.\, \mathrm{ex}_D(r\,
+\mathrm{ex}_C(z))$, for a new variable $z$; by induction on the type,
+$\mathrm{ex}_C(r) =_{\beta\eta} r$, as $\lambda z.\, r\,z = r$. Let
+$\mathrm{long}(\lambda x.\, s) := \lambda x.\, \mathrm{long}(s)$ and
+$\mathrm{long}(h\,v_1 \dots v_m) := \mathrm{ex}_D(h\,\mathrm{long}(v_1)
+\dots \mathrm{long}(v_m))$, for the type $D$ of $h\,v_1 \dots v_m$. By
+induction on $D$, $\mathrm{ex}_D(h\,a_1 \dots a_m)$ is $\eta$-long
+$\beta$-normal for every variable $h$ and $\eta$-long $\beta$-normal terms
+$a_j$, as $\mathrm{ex}_C(z)$ is, for the smaller type $C$; so, by induction
+on $s$, $\mathrm{long}(s)$ is $\eta$-long $\beta$-normal and
+$\beta\eta$-equal to $s$, for every $\beta$-normal $s$.
+
+\emph{The spine.} Let $h$ be a variable of the type $C_1 \multimap \dots
+\multimap C_m \multimap D$, whose formula in a sequent is the dual $C_1
+\tp (C_2 \tp \dots (C_m \tp D^*))$, and let $y_j : C_j$ be variables. By
+induction on $m$, with~(E3), (E1) and the identity law, $\lb h\,y_1 \dots
+y_m \rb$ is the series of the linking that pairs the leaves of each $C_j$
+in the formula of $h$ with those of the formula $C_j^*$ of $y_j$, and the
+leaves of $D^*$ in the formula of $h$ with those of the conclusion $D$,
+each by an identity linking. For terms $v_j : C_j$ with disjoint contexts,
+$m$ uses of~(2), staging and the identity law then show that $\lb h\,v_1
+\dots v_m \rb$ is the sum of the identity wires between $D^*$ and $D$ and
+of the series $\lb v_j \rb$, with the conclusion of each $v_j$ moved to the
+formula $C_j$ in the formula of $h$.
+
+\emph{One normal form.} Let $\hat t$ and $\hat t'$ be $\eta$-long
+$\beta$-normal terms of the typing $\Gamma \vdash B$ with one series; we
+show $\hat t = \hat t'$, up to the names of bound variables, by induction
+on size. Both are $\lambda x_1. \dots \lambda x_k.\, r$, with $k$ fixed by
+$B = A_1 \multimap \dots \multimap A_k \multimap \beta$ and a body $r$ of
+the atomic type $\beta$, and by~(E2) each has the series of its body, on
+$\vdash \Gamma^*, A_1^*, \dots, A_k^*, \beta$. Let $r = h\,v_1 \dots v_m$.
+By the spine, the leaf $\beta$ is paired with the last leaf of the formula
+of $h$, so the body of $\hat t'$ has the same head $h$, of the type $C_1
+\multimap \dots \multimap C_m \multimap \beta$, with $m$ arguments $v'_j$.
+Consider the graph whose vertices are the formulas of the variables other
+than $h$ and the formulas $C_1, \dots, C_m$ in the formula of $h$, and
+whose edges are the pairs between their leaves. By the spine, no pair joins
+the leaves of $C_j$ or of the variables of $v_j$ to those of another
+$C_{j'}$ or of its variables. And the vertices $C_j$ and the formulas of
+the variables of $v_j$ are connected: the normal form of $\nu_{v_j}$ is a
+proof net, by~(1), so its switching graphs are trees, and contracting the
+syntax tree of each of its formulas to a vertex leaves a connected graph,
+whose edges are the pairs. So the components of the graph are these sets,
+one for each $j$; they are the same for $\hat t'$, so $v_j$ and $v'_j$
+have one context, and their series, read off the pairs of the component,
+are equal. By induction $v_j = v'_j$ for each $j$, so $\hat t = \hat t'$.
+
+Finally, the $\eta$-long $\beta$-normal terms $\beta\eta$-equal to $t$ and
+to $t'$ have one series, by the first half, so they are equal, and $t
+=_{\beta\eta} t'$. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:polarised}.}
+By induction on the proof; the formulas of its premises are again outputs
+and inputs, as the subformulas of outputs and inputs are. An axiom $\vdash
+\alpha^*, \alpha$ has one output, and $x : \alpha \vdash x : \alpha$ has
+its series. A par rule ends with $G \tm H$, an output, as no input is a
+par; so $G = A^*$ is an input and $H$ an output. By induction $H$ is the
+only output of the premise $\vdash \Theta', A^*, H$, which has a term
+$\Gamma', x : A \vdash s : H$; so $\vdash \Theta', A^* \tm H$ has one
+output, and $\lambda x.\, s$ has the series of $s$, by~(E2), and the par
+rule keeps the linking. A tensor rule ends with $G \tp H$, an input, as no
+output is a tensor; so $G = C$ is an output and $H = D^*$ an input, for
+types $C$ and $D$, and $C \tp D^*$ is the dual of $C \multimap D$. The
+premise $\vdash \Theta_1, C$ has the output $C$, so $\Theta_1$ consists of
+inputs, and it has a term $\Gamma_1 \vdash u : C$; the premise $\vdash
+\Theta_2, D^*$ has one output $E$, in $\Theta_2$, and a term $\Gamma_2, y :
+D \vdash s : E$. So the conclusion has the one output $E$. With a new
+variable $h : C \multimap D$ for the formula $C \tp D^*$, the term
+$s[h\,u/y]$ has the series $(\lb s \rb + \lb h\,u \rb)_{R_D}$, by
+Theorem~\ref{proofs:thm:linear-terms}(2), where by the spine $\lb h\,u
+\rb$ is $\lb u \rb$, moved to the formula $C$ of $h$, plus the identity
+wires from the formula $D^*$ of $h$ to the conclusion $D$. By the identity
+law, this is $\lb s \rb$, with the formula $D^*$ of $y$ moved to that of
+$h$, plus $\lb u \rb$, moved to the formula $C$ of $h$: the series of the
+linking of the proof, which is the union of the linkings of its premises.
+\qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:linear-terms}.}
+Each $\lb t \rb$ is the series of a proof net, by
+Theorem~\ref{proofs:thm:linear-terms}(1), so it is a uniform point in~(1),
+by Theorem~\ref{thm:later}(3) and~(4), and in~(2), by
+Lemma~\ref{lem:nets-uniform}. Conversely, a proof net of $\vdash \Gamma^*,
+B$ is one of the formula $F := A_1^* \tm (\dots \tm (A_n^* \tm B))$, whose
+switching graphs differ only by pendant pars, and $F$ is the type $A_1
+\multimap \dots \multimap A_n \multimap B$. By Danos and Regnier's theorem
+\cite{DanosRegnier1989}, \cite[Thm.~22]{AcclavioMaieli2020}, the proof net
+is the linking of a proof of $\vdash F$ without the mix rule, so by
+Lemma~\ref{proofs:lem:polarised} there is a term $\vdash s : F$ whose
+series is that of the proof net. Then $t := s\,x_1 \dots x_n$ has the
+typing $\Gamma \vdash t : B$, and $\lb t \rb = \lb \lambda x_1. \dots
+\lambda x_n.\, s\,x_1 \dots x_n \rb = \lb s \rb$, by~(E2) and
+Theorem~\ref{proofs:thm:linear-terms}(3), as the abstraction is
+$\eta$-equal to $s$. In~(1) every uniform point is the series of a proof
+net (Theorem~\ref{thm:later}(3) and~(4)), so it is some $\lb t \rb$, and
+the equality of series is Theorem~\ref{proofs:thm:linear-terms}(3).
+
+In~(2) a uniform point that is the series of a linking is the series of a
+mix net (Theorem~\ref{thm:later}(1)), and every mix net of $\vdash
+\Gamma^*, B$ is a proof net. Indeed, a formula with $\ell$ leaves and $b$
+tensors gives a switching graph $\ell - b$ more vertices than edges, as it
+has $\ell - 1$ connectives and keeps both premise edges of each tensor and
+one of each par; and the pairs add one edge for each leaf $\alpha$. So a
+switching graph of a sequent with a linking has $\sum_F (\ell_F - b_F) -
+\sum_F a_F$ more vertices than edges, over its formulas $F$, with $\ell_F$
+leaves, $a_F$ of them atoms, and $b_F$ tensors; as there are as many atoms
+as duals among the leaves, this is $\sum_F (a_F - b_F)$. And $a_F - b_F$ is
+$1$ for an output and $0$ for an input, by induction on $F$, as a par adds
+the counts of its two sides and a tensor subtracts $1$ from their sum. For
+$\vdash \Gamma^*, B$ the number is $1$, so a switching graph that is a
+forest is a tree. \qed
+
+\paragraph{The tensor.}
+In the calculus of Benton, Bierman, de Paiva and Hyland
+\cite{BentonBiermanDePaivaHyland1993}, the terms $t \otimes u$ have the
+type $A \tp B$, for $t : A$ and $u : B$ with disjoint contexts, and the
+terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u$ the type
+$C$, for $t : A \tp B$ and $\Delta, y : A, z : B \vdash u : C$ with $\Delta$
+disjoint from the context of $t$. Let $\alpha$, $\beta$ and $\gamma$ be
+distinct atoms, let $g_0 : (\alpha \tp \beta) \multimap \gamma$ and $g_1 :
+\alpha \tp \beta$ be variables, and consider
+the terms $g_0\,g_1$ and $\mathrm{let}\ g_1\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ g_0\,(y \otimes z)$ of Section~\ref{proofs:sec:linear}.
+
+\emph{One series.} The nets of the two terms are proof nets, by the
+argument of part~(1) of Theorem~\ref{proofs:thm:linear-terms}: a tensor and
+a cut join two trees, and a par of two formulas of a sequent adds a vertex
+with one edge. Their sequent $\vdash (\alpha \tp \beta) \tp \gamma^*,
+\alpha^* \tm \beta^*, \gamma$ has, for each of the atoms $\alpha$, $\beta$
+and $\gamma$, one leaf that is the atom and one that is its dual, so it has
+exactly one linking; by Theorem~\ref{proofs:thm:cut-execution}(2), the
+execution of each net is the series of this linking. And the general
+$\eta$-law, with $w = g_0\,x$, gives $\mathrm{let}\ g_1\ \mathrm{be}\ y
+\otimes z\ \mathrm{in}\ g_0\,(y \otimes z) = g_0\,g_1$.
+
+\emph{A model.} Let $M$ be the monoid of the words in the letters
+$\mathtt{0}$ and $\mathtt{1}$, under concatenation, with the empty word
+$\varepsilon$. Interpret an atom by the set $M \times \{\bullet\}$, a type
+$A \tp B$ by the product of $M$ with the sets of $A$ and of $B$, and $A
+\multimap B$ by the set of all maps from the set of $A$ to that of $B$. A
+word $m$ acts on the sets of atoms and of tensors by concatenation on the
+left of the first component, $m \cdot (n, v) = (m n, v)$, and on maps
+pointwise, $(m \cdot f)(a) = m \cdot f(a)$; so $\varepsilon \cdot v = v$
+and $m \cdot (m' \cdot v) = (m m') \cdot v$. A term in a context denotes a
+map from the product of the sets of the types of its variables to the set
+of its type, not necessarily compatible with the action: a variable is a
+projection, abstraction and application are currying and evaluation, $t
+\otimes u$ is $(\varepsilon, (t, u))$, and $\mathrm{let}\ t\ \mathrm{be}\
+y \otimes z\ \mathrm{in}\ u$ is $m \cdot u(a, b)$ where $t$ is $(m, (a,
+b))$. Each construction acts on the values of the variables pointwise, so
+the denotation of a term is computed from those of its immediate subterms,
+and substituting a term for a variable substitutes its denotation. So an
+equation between denotations holds in every context, and the $\beta$-law
+and the $\eta$-law of $\multimap$ hold. So do the $\beta$-law of the
+tensor, as $\varepsilon \cdot v = v$, its local $\eta$-law, as $m \cdot
+(\varepsilon, (a, b)) = (m, (a, b))$, and, among the conversions of
+Benton, Bierman, de Paiva and Hyland
+\cite[Fig.~6]{BentonBiermanDePaivaHyland1993}, the two that involve only
+the tensor and linear implication,
+\begin{leftdisplay}
+&(\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u)\,v =
+  \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ (u\,v),\\
+&\mathrm{let}\ (\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+  u)\ \mathrm{be}\ y' \otimes z'\ \mathrm{in}\ v\\
+&\qquad = \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+  (\mathrm{let}\ u\ \mathrm{be}\ y' \otimes z'\ \mathrm{in}\ v),
+\end{leftdisplay}
+as the action on maps is pointwise and $m \cdot (m' \cdot v) = (m m')
+\cdot v$. Now give $g_1$ the value $(\mathtt{0}, ((\varepsilon, \bullet),
+(\varepsilon, \bullet)))$, and $g_0$ the map $(m, (a, b)) \mapsto
+(\mathtt{1} m, \bullet)$. Then $g_0\,g_1$ denotes $(\mathtt{10},
+\bullet)$, and $\mathrm{let}\ g_1\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+g_0\,(y \otimes z)$ denotes $\mathtt{0} \cdot g_0(\varepsilon, (a, b)) =
+(\mathtt{01}, \bullet)$, with $a = b = (\varepsilon, \bullet)$; so these
+laws do not equate the two terms, and the general $\eta$-law fails in the
+model.
+
 \subsubsection{The claims of Section~\ref{sec:linkings}}\label{proofs:app-linkings}
 
 Fix the interpretation by the predicates $H_\alpha$. The type of each leaf
