@@ -169,7 +169,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | privacy (P1), (P2) | kept | | |
 | narrow | described where used | | 5 uses. |
 | interface, dual, lies on | kept | | |
-| boundary, meaning interface | dropped | Paper I Prop 7.22; pr659; pr674 | |
+| boundary, meaning interface | dropped | Paper I Prop 7.27; pr659; pr674 | |
 | shared symbols | described: "the symbols of the middle interface" | | |
 | Prog, trace, compact closed | kept, with a gloss for compact closed | III's cup_R and cap_R become **the unit and counit of the duality** | "Cap" keeps one sense (Section 3). |
 | Prog⁺ | described: "the positive part" | | |
