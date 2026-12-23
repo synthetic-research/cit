@@ -1,0 +1,9 @@
+witness: 192 cases (h <= 8, 2h+1 <= m <= 2h+24), residual = M(m,h) in each: PASS
+exhaustive m=3 h=1: 11 flows, maximum 3 = M(m,h): PASS
+exhaustive m=5 h=1: 11 flows, maximum 3 = M(m,h): PASS
+exhaustive m=5 h=2: 75 flows, maximum 7 = M(m,h): PASS
+exhaustive m=7 h=2: 252 flows, maximum 7 = M(m,h): PASS
+exhaustive m=7 h=3: 708 flows, maximum 15 = M(m,h): PASS
+exhaustive m=9 h=3: 4424 flows, maximum 15 = M(m,h): PASS
+complete-tree threshold (h <= 14) and M(2h+1,h) = (h^3+5h+3)/3 (h <= 60): PASS
+M(15,4) = 31; the bound (1+m)h(h+1)/2+m of Theorem "Polynomial residuals" at (15,4) = 175

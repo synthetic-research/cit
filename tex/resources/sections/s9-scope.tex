@@ -153,9 +153,7 @@ which are partly in Lean. The computed checks of Appendix~\ref{app:checks}
 run the constructions of Sections~\ref{sec:flows},
 \ref{sec:composition}, \ref{sec:focus}, \ref{sec:automaton},
 \ref{sec:deciding} and~\ref{sec:fragments} on finitely many cases. They
-support the proofs and replace none of them. One statement rests on
-computation alone, a random search on the size of residuals at rank~$2$,
-and Section~\ref{rel:open} prints it as an observation.
+support the proofs and replace none of them.
 
 % ---------------------------------------------------------------------------
 \subsection{Related work}\label{rel:related}
@@ -444,26 +442,29 @@ what an observation of \compIII\ sees.
 
 \paragraph{Composition and rank.}
 \begin{itemize}
-\item \emph{The fastest growth of rank at rank $3$.} At rank at most $3$
-  the rank of a residual can grow faster than every polynomial in the bit
-  size $n$ of the programme: the scanner reaches $2^{\Theta((n/\log
-  n)^{1/3})}$ (Theorem~\ref{thm:scanner}), and without its ballast
-  $2^{\Theta((n/\log n)^{1/2})}$ (Section~\ref{sec:composition}). A
-  residual of balanced flows has linear arguments no higher than those of
-  the flows (Lemma~\ref{flows:balanced}), and an argument of height $h$
-  has at least $2h + 1$ nodes, so the rank is at most $2^{(n - 1)/2}$.
-  What is the fastest growth?
-\item \emph{The size of residuals at rank $2$.} At rank at most $2$, for
-  flows whose sides have at most $m$ nodes and height at most $h$, the
-  residuals have at most $(1 + m)h(h + 1)/2 + m$ nodes
-  (Theorem~\ref{thm:polynomial-residuals} and
-  Lemma~\ref{lem:pruning}(3)). How tight is this bound?
-  The following is an observation from a random search, not a theorem,
-  and its script is not among the checks of Appendix~\ref{app:checks}. In
-  $27{,}804$ random programmes of balanced flows of rank at most $2$, with
-  $m \le 15$ and $h \le 4$, all the residuals of all paths were computed,
-  and none had more than $27$ nodes, while the bound allows $175$ at $m =
-  15$ and $h = 4$.
+\item \emph{The constant in the growth of rank.} At rank at most $3$ the
+  largest rank of a residual grows as $2^{\Theta(\sqrt n)}$ in the bit size $n$ of
+  the programme: $\sqrt{n/228} - 2.04 < \log_2 R(n) \le \sqrt{n + 1} - 1$
+  (Corollary~\ref{comp:growth}). Does $\log_2 R(n)/\sqrt n$ converge, and
+  to what? The bounds place its limits inferior and superior between
+  $1/\sqrt{228}$ and $1$, and, counted in nodes instead of bits, between
+  $1/\sqrt{76}$ and $1$.
+\item \emph{Size-preserving flows.} For size-preserving flows of rank at
+  most $3$, $(n/48)^{1/3} - 2.92 < \log_2 R_{\mathrm{sp}}(n) \le \sqrt{n +
+  1} - 1$ (Corollary~\ref{comp:growth}). Is the exponent $1/3$, $1/2$, or
+  in between?
+\item \emph{Ranks above $3$.} For flows of rank at most $k$ with $N$ nodes
+  in all, Theorem~\ref{comp:branching} bounds $\log_2$ of the rank of a
+  residual by $\sqrt{(k - 1)N/2 + 1} - 1$. Is the factor $k - 1$ needed
+  for $k \ge 4$: do flows of rank at most $k$ reach $\log_2$ of the rank
+  at least $\gamma \sqrt{kN}$, for a constant $\gamma > 0$ that does not
+  depend on $k$?
+\item \emph{Residuals at rank $2$ taken whole.} At rank at most $2$,
+  Theorem~\ref{comp:residual-size} gives the largest size $M(m, h)$ of each
+  argument of a residual, and its witness uses $h(h + 1)/2$ flows. What is
+  the largest $\size{t} + \size{t'}$ of a residual $[\sy a^-(t), \sy
+  b^+(t')]$, and the largest size of an argument of a residual of a path
+  of a given length?
 \end{itemize}
 
 \paragraph{What a focus sees.}
