@@ -276,9 +276,10 @@ Each table is ordered by weakest hypotheses.
 ### 2.7 Interactions and execution
 
 - **Interactions, links, residuals and isomorphisms:** I Defs 2.10 to 2.13 and 3.7 to 3.12. Free action: I Lemma B.5 = III Lemma 2.3 (I16).
-- **Requirement and completions.** A programme carries its requirement. A set of expressions presents the requirement of the literals complementary to one of its literals, and is then a set of obligations for it (I Def 3.2, STR-019). A requirement is presented by a set of expressions exactly when it is ground (I Thm C.6(4), STR-228), and the ground requirements are exactly those that stubs encode (I Thm 7.15, STR-149). The two completions are two requirements: that of the programme, and the set of all literals (I Def 3.9, STR-026). "No requirement" is a selection, not a completion (I14).
+- **Requirement and completions.** A programme carries its requirement. A set of expressions presents the requirement of the literals complementary to one of its literals, and is then a set of obligations for it (I Def 3.2, STR-019). A requirement is presented by a set of expressions exactly when it is ground (I Thm C.6(4), STR-228), and the ground requirements are exactly those that stubs encode (I Thm 7.16, STR-149). The two completions are two requirements: that of the programme, and the set of all literals (I Def 3.9, STR-026). "No requirement" is a selection, not a completion (I14).
 - **Execution.**
   - Execution X_A = Int_A(X) is the groupoid of interactions accepted on A relative to Req(X) (I Def 3.15, STR-032). It is closed: X_A is again a programme, with the same requirement, Req(X_A) = Req(X) (I Prop 3.16, STR-033).
+  - Acceptance reads the labels only through the requirement, and values require only what their labels require; under completeness the values decide (I Lemma 7.9, STR-142) [paper]. So acceptance survives a change of labels and requirement that keeps the groupoid, the values and the action on positions and makes no unlinked occurrence required, with the same plain residual; it transfers both ways, with the residual, when requiredness is unchanged and the labels change only at required occurrences (I Lemma 6.50, STR-278) [paper].
   - For a selection σ, the groupoid Int_σ(X) (I Def 4.10, STR-053).
 - **The laws of execution:**
   - staging;
@@ -298,7 +299,8 @@ Each table is ordered by weakest hypotheses.
 - **The one law.** Take the sum, then execute the shared symbols (I8).
 - **Modules and contexts:** I Def 4.20 (STR-063). A context for H is a programme free of H: its requirement has no literal on H (I Def 3.6, STR-023).
 - **Privacy:** I Prop 4.24 (STR-067) and II Def 5.21 (ALG-062).
-- **The requirement of a context.** Beyond what its labels require, a context's requirement acts only as a filter. With W° the context W with the requirement that its labels present, the classes of (X + W)_Sym are those of (X + W°)_Sym whose residual has no label in Req(W). So the relations of I Def 4.30(1) (STR-073) do not change when the contexts are restricted to those whose requirement is presented by their labels, or is ground (I Section 4, paragraph "The requirement of a context"). A programme's own requirement is another matter: the programme with no clause and the requirement of the renamings of f⁻(x), which is not ground, is told apart from every plain programme by one of the contexts [f⁻(y)] and [f⁻(s₀)], with s₀ ground (I, after Prop A.58, STR-201).
+- **Separation:** I Thm 7.8 (STR-400) [paper]. W is separated from X on A when no label of X that lies in Req(X) and has its symbol in A is complementary to a label of W. For A ⊆ B it makes expansion an equivalence, (X_A + W)_B ≃ (X + W)_B; on plain programmes it is the condition "separated" of I Def 7.4 (STR-138) under structural maximality, and under completeness the premise of Maestracci's staging law by parts, that no literal of X on A has a partner in W.
+- **The requirement of a context.** Beyond what its labels require, a context's requirement acts only as a filter. With W° the context W with the requirement that its labels present, the classes of (X + W)_Sym are those of (X + W°)_Sym whose residual has no label in Req(W). So the relations of I Def 4.30(1) (STR-073) do not change when the contexts are restricted to those whose requirement is presented by their labels, or is ground (I Section 4, paragraph "The requirement of a context"). A programme's own requirement is another matter: the programme with no clause and the requirement of the renamings of f⁻(x), which is not ground, is told apart from every plain programme by one of the contexts [f⁻(y)] and [f⁻(s₀)], with s₀ ground (I, after Prop A.41, STR-201).
 - **Prog and its trace:** III Def 2.7, Thm 2.8 and Prop 2.11 (LOG-007, LOG-008, LOG-011).
 
 ### 2.9 Observation
@@ -525,6 +527,7 @@ flowchart LR
   - II Def 5.21 states Paper I's (P1) and (P2) [paper].
   - (P1) is Prog's typing condition and (X2)'s side condition, which is exact [Lean: #679 `Series.staging_iff`].
   - (P2) holds automatically under completeness and can be localised to A ∖ B [paper: I Prop 4.24(1), II Cor 5.24].
+  - For A ⊆ B, (P1) relaxes to separation (I Thm 7.8, STR-400) [paper]: whenever separation fails, staging fails for programmes with the same requirements, as I Prop 4.24(5) shows for (P2).
 - **One obstruction:** I Thm 8.3 (STR-160), III Ex 2.12 (LOG-012) and II Ex 5.25(2) (ALG-066). II Cor 5.20 (ALG-061) explains it: structural maximality is completeness after a freezing computed from the whole programme [paper; the unification is hand].
 
 **I9. The trace and the wires law.**
@@ -741,7 +744,7 @@ The general forms are the groupoid form (I Thm 4.18 with I Prop 4.26) and the op
 | programmes and contexts | I Thm 4.23, Prop 4.24, Cor 4.25, Thm 4.32 | STR-066 to STR-075 | D; the necessity in Thm 4.23(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
 | series | II Cors 5.8, 5.13(3) and 5.16, Prop 5.17 | ALG-049 to ALG-058 | D | `Contraction.hide_hide_add` |
 | weights | I Thm 6.9(3); II Thm 5.22 | STR-109, ALG-063 | S (orbit–stabiliser; algebraic) | `weightedExecution_union_hide` |
-| sets and counts | I Cors 4.29 and 4.35, Thm 4.37, Thms 7.9, 7.10 and 7.14; II Cors 5.10 and 5.28 | | D | core `hide_hide_sameClauses` and companions |
+| sets and counts | I Cors 4.29 and 4.35, Thm 4.37, Thms 7.10, 7.11 and 7.15; II Cors 5.10 and 5.28 | | D | core `hide_hide_sameClauses` and companions |
 | flow | II Thm 4.12(1) | ALG-038 | S; derivable, since the flow is execution with no requirement | — |
 | at 1 | III Lemma 2.6 (X2); II Cor 5.26 | LOG-006, ALG-067 | S in III; D in II | #679 `Series.execution_staging` |
 | rules | axiom (X2) | | — | #678, the field `ExecutionRules.execute_add_execute` |
@@ -816,6 +819,8 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 - I Thm 6.9(1) and (2);
 - II Cor 4.8 (ALG-034);
 - III (X1).
+
+**The merging step** (I Lemma A.11, STR-401) [paper]. Merging the indices of a programme given by a skeletal presentation with trivial groups, along a map that adds their weights, keeps the groupoid weights beside every programme, degree by degree. It carries I Thm 6.9(2) (STR-109), Prop 6.25(1) (STR-124), Thm 6.28(2) (STR-253) and Lemma A.15 (STR-255).
 
 **Lean:**
 - #679 `Programme.Presents.execution_eq`;

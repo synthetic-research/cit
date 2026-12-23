@@ -208,13 +208,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-168](#str-168) | Corollary 8.11 | The ground case | Lean | 3 | [sections/s8-sources.tex:425](../sections/s8-sources.tex#L425) |
 | [STR-169](#str-169) | Proposition 8.12 | Every failure exhibits a mechanism | Lean | 5 | [sections/s8-sources.tex:463](../sections/s8-sources.tex#L463) |
 | [STR-170](#str-170) | Proposition 8.13 | Staging by symbols | Lean | 4 | [sections/s8-sources.tex:513](../sections/s8-sources.tex#L513) |
-| [STR-171](#str-171) | Theorem 9.1 | Subgroups of prime-power order | by hand |  | [sections/s9-conclusion.tex:181](../sections/s9-conclusion.tex#L181) |
-| [STR-172](#str-172) | Corollary 9.2 | Four ports | by hand |  | [sections/s9-conclusion.tex:208](../sections/s9-conclusion.tex#L208) |
-| [STR-173](#str-173) | Corollary 9.3 | Finitely many degrees | by hand |  | [sections/s9-conclusion.tex:229](../sections/s9-conclusion.tex#L229) |
-| [STR-174](#str-174) | Question 9.4 |  | other |  | [sections/s9-conclusion.tex:256](../sections/s9-conclusion.tex#L256) |
-| [STR-175](#str-175) | Proposition 9.5 | Rings | by hand |  | [sections/s9-conclusion.tex:269](../sections/s9-conclusion.tex#L269) |
-| [STR-176](#str-176) | Question 9.6 |  | open |  | [sections/s9-conclusion.tex:297](../sections/s9-conclusion.tex#L297) |
-| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:390](../sections/s9-conclusion.tex#L390) |
+| [STR-171](#str-171) | Theorem 9.1 | Subgroups of prime-power order | by hand |  | [sections/s9-conclusion.tex:184](../sections/s9-conclusion.tex#L184) |
+| [STR-172](#str-172) | Corollary 9.2 | Four ports | by hand |  | [sections/s9-conclusion.tex:211](../sections/s9-conclusion.tex#L211) |
+| [STR-173](#str-173) | Corollary 9.3 | Finitely many degrees | by hand |  | [sections/s9-conclusion.tex:232](../sections/s9-conclusion.tex#L232) |
+| [STR-174](#str-174) | Question 9.4 |  | other |  | [sections/s9-conclusion.tex:259](../sections/s9-conclusion.tex#L259) |
+| [STR-175](#str-175) | Proposition 9.5 | Rings | by hand |  | [sections/s9-conclusion.tex:272](../sections/s9-conclusion.tex#L272) |
+| [STR-176](#str-176) | Question 9.6 |  | open |  | [sections/s9-conclusion.tex:300](../sections/s9-conclusion.tex#L300) |
+| [STR-177](#str-177) | Question 9.7 |  | open |  | [sections/s9-conclusion.tex:393](../sections/s9-conclusion.tex#L393) |
 | [STR-178](#str-178) | Lemma A.1 | Variables outside the equations | partly Lean | 2 | [sections/app-proofs-calculus.tex:110](../sections/app-proofs-calculus.tex#L110) |
 | [STR-179](#str-179) | Lemma A.2 | The requirement after execution | by hand |  | [sections/app-proofs-remember.tex:181](../sections/app-proofs-remember.tex#L181) |
 | [STR-180](#str-180) | Lemma A.3 |  | partly Lean | 2 | [sections/app-proofs-context.tex:121](../sections/app-proofs-context.tex#L121) |
@@ -6112,7 +6112,7 @@ occurrences, then
 
 <a id="str-171"></a>
 
-- Label `conclusion:p-subgroups`; [sections/s9-conclusion.tex:181–192](../sections/s9-conclusion.tex#L181); Section 9.2 (Minimality and full abstraction).
+- Label `conclusion:p-subgroups`; [sections/s9-conclusion.tex:184–195](../sections/s9-conclusion.tex#L184); Section 9.2 (Minimality and full abstraction).
 - Proofs: [sections/app-one-partner.tex:2265–2333](../sections/app-one-partner.tex#L2265).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.3](#str-180), [Lemma B.7](#str-217), [Lemma B.6](#str-216), [Lemma B.5](#str-215), [Lemma 2.3](#str-007).
@@ -6135,7 +6135,7 @@ of degree $n$.
 
 <a id="str-172"></a>
 
-- Label `conclusion:four-ports`; [sections/s9-conclusion.tex:208–216](../sections/s9-conclusion.tex#L208); Section 9.2 (Minimality and full abstraction).
+- Label `conclusion:four-ports`; [sections/s9-conclusion.tex:211–219](../sections/s9-conclusion.tex#L211); Section 9.2 (Minimality and full abstraction).
 - Proofs: [sections/app-one-partner.tex:2335–2348](../sections/app-one-partner.tex#L2335).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171), [Lemma B.5](#str-215).
@@ -6155,7 +6155,7 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree.
 
 <a id="str-173"></a>
 
-- Label `conclusion:finitely-many-degrees`; [sections/s9-conclusion.tex:229–238](../sections/s9-conclusion.tex#L229); Section 9.2 (Minimality and full abstraction).
+- Label `conclusion:finitely-many-degrees`; [sections/s9-conclusion.tex:232–241](../sections/s9-conclusion.tex#L232); Section 9.2 (Minimality and full abstraction).
 - Proofs: [sections/app-one-partner.tex:2350–2357](../sections/app-one-partner.tex#L2350).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 9.1](#str-171).
@@ -6175,7 +6175,7 @@ class of $Y^\gamma_H$ over $\emptyconf$ of degree $d$, and conversely.
 
 <a id="str-174"></a>
 
-- Label `q:closed`; [sections/s9-conclusion.tex:256–262](../sections/s9-conclusion.tex#L256); Section 9.2 (Minimality and full abstraction).
+- Label `q:closed`; [sections/s9-conclusion.tex:259–265](../sections/s9-conclusion.tex#L259); Section 9.2 (Minimality and full abstraction).
 - Status: answered yes (Proposition Rings), by hand, proof in the paper
 - Cited by: [Proposition 9.5](#str-175).
 - Fingerprint `d93dc653386f009e`.
@@ -6192,8 +6192,8 @@ are not equivalent as groupoids over $\Rc$ with weights and degrees?
 
 <a id="str-175"></a>
 
-- Label `conclusion:rings`; [sections/s9-conclusion.tex:269–274](../sections/s9-conclusion.tex#L269); Section 9.2 (Minimality and full abstraction).
-- Proofs: [sections/s9-conclusion.tex:277–285](../sections/s9-conclusion.tex#L277).
+- Label `conclusion:rings`; [sections/s9-conclusion.tex:272–277](../sections/s9-conclusion.tex#L272); Section 9.2 (Minimality and full abstraction).
+- Proofs: [sections/s9-conclusion.tex:280–288](../sections/s9-conclusion.tex#L280).
 - Status: by hand, proof in the paper
 - Cites: [Example B.15](#str-220), [Question 9.4](#str-174).
 - Fingerprint `b3c3d413267d4423`, proofs `9f0fe63e4b672ec3`.
@@ -6209,7 +6209,7 @@ clauses.
 
 <a id="str-176"></a>
 
-- Label `q:closed-finite`; [sections/s9-conclusion.tex:297–299](../sections/s9-conclusion.tex#L297); Section 9.2 (Minimality and full abstraction).
+- Label `q:closed-finite`; [sections/s9-conclusion.tex:300–302](../sections/s9-conclusion.tex#L300); Section 9.2 (Minimality and full abstraction).
 - Status: open
 - Fingerprint `9654c199dfb6f390`.
 
@@ -6221,7 +6221,7 @@ Are there such programmes with finitely many clauses?
 
 <a id="str-177"></a>
 
-- Label `q:groups-plain`; [sections/s9-conclusion.tex:390–399](../sections/s9-conclusion.tex#L390); Section 9.2 (Minimality and full abstraction).
+- Label `q:groups-plain`; [sections/s9-conclusion.tex:393–402](../sections/s9-conclusion.tex#L393); Section 9.2 (Minimality and full abstraction).
 - Status: open
 - Cites: [Proposition 6.39](#str-267).
 - Fingerprint `a38c45887c0968f8`.
