@@ -8,51 +8,51 @@ import TranscendentalSyntax.Execution.Labelled.Objects
 
 This module proves items (i), (iii), (v) and (vi) of the paper's Theorem `thm:algebra`: hiding
 twice (item (iii)) and the associativity of composition (item (v)), each in the reading `≈_set`
-(`EnrichedObject.SameClauses`), and in the reading `≈` (`EnrichedObject.SameCounts`) under
+(`Programme.SameClauses`), and in the reading `≈` (`Programme.SameCounts`) under
 rigidity, item (v) also against contexts, the idempotence of hiding (item (vi)) in the reading
 `≈`, and item (i) against contexts.
 
-* **Labels not required.** The labels of an object are *not required* on the symbols `A` when
+* **Labels not required.** The labels of a programme are *not required* on the symbols `A` when
   none of them is required on `A`: none with a symbol of `A` is complementary to an obligation
-  (`EnrichedObject.LabelsNotRequired`). The labels of a hiding `Hide_A(X)` are not required on
+  (`Programme.LabelsNotRequired`). The labels of a hiding `Hide_A(X)` are not required on
   `A`, since they are the labels of unlinked occurrences of complete representatives
-  (`EnrichedObject.labelsNotRequired_hide`), and so are those of `W ⊎ Hide_A(X)` when no symbol
-  of `A` occurs in `W` (`EnrichedObject.LabelsNotRequired.union`). So are those of the enriched
-  execution `Exh_P(Ψ)` of a module on `P` (`EnrichedObject.labelsNotRequired_ofModule`).
-* **Changing the selection.** Over an object whose labels are not required on `A`, no admissible
+  (`Programme.labelsNotRequired_hide`), and so are those of `W ⊎ Hide_A(X)` when no symbol
+  of `A` occurs in `W` (`Programme.LabelsNotRequired.union`). So are those of the
+  execution `Exh_P(Ψ)` of a module on `P` (`Programme.labelsNotRequired_ofModule`).
+* **Changing the selection.** Over a programme whose labels are not required on `A`, no admissible
   interaction links a symbol of `A`, and the interactions accepted on `A ∪ D` are those accepted
-  on `D` (`EnrichedObject.accepted_or_iff`). So hiding `A ∪ D` and hiding `D` give isomorphic
-  objects (`EnrichedObject.hide_or_isomorphic`).
+  on `D` (`Programme.accepted_or_iff`). So hiding `A ∪ D` and hiding `D` give isomorphic
+  programmes (`Programme.hide_or_isomorphic`).
 * **Hiding twice, on sets.** When no symbol of `A` occurs in `W`, `Hide_D(W ⊎ Hide_A(X))` and
-  `Hide_{A∪D}(W ⊎ X)` have the same clauses (`EnrichedObject.hide_union_hide_sameClauses`): by
+  `Hide_{A∪D}(W ⊎ X)` have the same clauses (`Programme.hide_union_hide_sameClauses`): by
   the change of selection and the map `q` of hiding adequacy on `A ∪ D`, which is onto and keeps
   labelled residuals (Theorem `thm:HA`, item 1). With `W` empty,
   `Hide_D(Hide_A(X)) ≈_set Hide_{A∪D}(X) ≈_set Hide_A(Hide_D(X))`
-  (`EnrichedObject.hide_hide_sameClauses`, `EnrichedObject.hide_or_sameClauses_hide_hide`).
+  (`Programme.hide_hide_sameClauses`, `Programme.hide_or_sameClauses_hide_hide`).
 * **Associativity of composition, on sets.** With `X ;_A Y := Hide_A(X ⊎ Y)`
-  (`EnrichedObject.compose`), when no symbol of `A` occurs in `Z` and none of `D` in `X`,
-  `(X ;_A Y) ;_D Z ≈_set X ;_A (Y ;_D Z)` (`EnrichedObject.compose_assoc_sameClauses`): both are
+  (`Programme.compose`), when no symbol of `A` occurs in `Z` and none of `D` in `X`,
+  `(X ;_A Y) ;_D Z ≈_set X ;_A (Y ;_D Z)` (`Programme.compose_assoc_sameClauses`): both are
   `≈_set` to `Hide_{A∪D}` of the union of the three, read along a bijection of indices.
 * **Counts under rigidity.** When every self-isomorphism of the representative of every class
   of `X` for `A` fixes its unlinked occurrences with a symbol of `D` (`Rig_pub(A, D)`), the map
-  `q` is injective (`EnrichedObject.expansionClass_injective_of_rigidPub`), so the relations of
-  hiding twice hold in the reading `≈` (`EnrichedObject.hide_union_hide_sameCounts`,
-  `EnrichedObject.hide_hide_sameCounts`), and so does associativity when `X ⊎ Y` satisfies
+  `q` is injective (`Programme.expansionClass_injective_of_rigidPub`), so the relations of
+  hiding twice hold in the reading `≈` (`Programme.hide_union_hide_sameCounts`,
+  `Programme.hide_hide_sameCounts`), and so does associativity when `X ⊎ Y` satisfies
   `Rig_pub(A, D)` and `Y ⊎ Z` satisfies `Rig_pub(D, A)`
-  (`EnrichedObject.compose_assoc_sameCounts`).
-* **Idempotence.** Over an object whose labels are not required on `A`, the accepted
+  (`Programme.compose_assoc_sameCounts`).
+* **Idempotence.** Over a programme whose labels are not required on `A`, the accepted
   interactions on `A` are the single instances, each a class of its own, with its clause as
-  residual up to variants. So `Y ≈ Hide_A(Y)` (`EnrichedObject.sameCounts_hide`), and in
+  residual up to variants. So `Y ≈ Hide_A(Y)` (`Programme.sameCounts_hide`), and in
   particular `Hide_A(Hide_A(X))` is isomorphic to `Hide_A(X)`, with the same extra obligations
-  (`EnrichedObject.hide_hide_self`), and `Hide_P(Exh_P(Ψ)) ≈ Exh_P(Ψ)`
-  (`EnrichedObject.hide_ofModule_sameCounts`).
+  (`Programme.hide_hide_self`), and `Hide_P(Exh_P(Ψ)) ≈ Exh_P(Ψ)`
+  (`Programme.hide_ofModule_sameCounts`).
 * **Against contexts.** Reindexing along a bijection keeps the counts against every context
-  (`EnrichedObject.contextEquivN_reindex`), so union is commutative, associative and unital
-  for `≡N` (`EnrichedObject.contextEquivN_union_comm`, `EnrichedObject.contextEquivN_union_assoc`,
-  `EnrichedObject.contextEquivN_empty_union`). Hiding symbols that the contexts avoid keeps the
-  resolvents (`EnrichedObject.contextEquivE_hide`, from Theorem `thm:HA`, item 1), so
+  (`Programme.contextEquivN_reindex`), so union is commutative, associative and unital
+  for `≡N` (`Programme.contextEquivN_union_comm`, `Programme.contextEquivN_union_assoc`,
+  `Programme.contextEquivN_empty_union`). Hiding symbols that the contexts avoid keeps the
+  resolvents (`Programme.contextEquivE_hide`, from Theorem `thm:HA`, item 1), so
   `(X ;_A Y) ;_D Z ≡E X ;_A (Y ;_D Z)` for `A ∪ D` under the hypotheses of item (v)
-  (`EnrichedObject.compose_assoc_contextEquivE`).
+  (`Programme.compose_assoc_contextEquivE`).
 
 Source: the paper's Theorem `thm:algebra`, items (i), (iii), (v) and (vi), and Proposition
 `prop:coherence`, its "in particular" clause on counts; the paper's appendix of Lean
@@ -75,19 +75,19 @@ universe u v
 
 variable {Symbol : Type v}
 
-namespace EnrichedObject
+namespace Programme
 
 variable {ι κ ζ : Type u}
 
 /-! ## Labels not required -/
 
-/-- The labels of an object are *not required* on the symbols `A` when none of them is required
+/-- The labels of a programme are *not required* on the symbols `A` when none of them is required
 on `A`: no label with a symbol of `A` is complementary to an obligation. -/
-def LabelsNotRequired (Y : EnrichedObject ι Symbol) (A : Symbol → Prop) : Prop :=
+def LabelsNotRequired (Y : Programme ι Symbol) (A : Symbol → Prop) : Prop :=
   ∀ b, Y.IsLabel b → ¬ Y.Required A b
 
-/-- The literal label at an occurrence is a label of the object. -/
-theorem isLabel_of_literal_labels {Y : EnrichedObject ι Symbol} {δ : Interaction ι}
+/-- The literal label at an occurrence is a label of the programme. -/
+theorem isLabel_of_literal_labels {Y : Programme ι Symbol} {δ : Interaction ι}
     {o : Occurrence} {b : Literal Symbol} (h : δ.literal Y.labels o = some b) : Y.IsLabel b := by
   obtain ⟨i, -, hi⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp h)
   exact ⟨i, List.mem_of_getElem? hi⟩
@@ -95,30 +95,31 @@ theorem isLabel_of_literal_labels {Y : EnrichedObject ι Symbol} {δ : Interacti
 variable [DecidableEq Symbol]
 
 /-- The labels of a hiding are labels of unlinked occurrences of the representatives. -/
-theorem exists_unlinked_of_isLabel_hide {X : EnrichedObject ι Symbol} {A : Symbol → Prop}
+theorem exists_unlinked_of_isLabel_hide {X : Programme ι Symbol} {A : Symbol → Prop}
     {b : Literal Symbol} (h : (X.hide A).IsLabel b) :
-    ∃ c u, u ∈ (EnrichedExecution.rep X A c).unlinked X.values ∧
-      (EnrichedExecution.rep X A c).item X.labels u = some (.literal b) := by
+    ∃ c u, u ∈ (ProgrammeExecution.rep X A c).unlinked X.values ∧
+      (ProgrammeExecution.rep X A c).item X.labels u = some (.literal b) := by
   obtain ⟨c, hc⟩ := h
-  have hc' : Item.literal b ∈ (X.residualWith (EnrichedExecution.rep X A c)
-      (((EnrichedExecution.rep X A c).unifier X.values).getD Term.var)).labels := hc
+  have hc' : Item.literal b ∈ (X.residualWith (ProgrammeExecution.rep X A c)
+      (((ProgrammeExecution.rep X A c).unifier X.values).getD Term.var)).labels := hc
   rw [labels_residualWith, List.mem_filterMap] at hc'
   obtain ⟨u, hu, hub⟩ := hc'
   exact ⟨c, u, hu, hub⟩
 
 /-- **The labels of `Hide_A(X)` are not required on `A`.** They are labels of unlinked
 occurrences of complete representatives, and hiding keeps the obligations. -/
-theorem labelsNotRequired_hide (X : EnrichedObject ι Symbol) (A : Symbol → Prop) :
+theorem labelsNotRequired_hide (X : Programme ι Symbol) (A : Symbol → Prop) :
     (X.hide A).LabelsNotRequired A := by
   rintro b hb ⟨hA, b', hb', hbb⟩
   obtain ⟨c, u, hu, hub⟩ := exists_unlinked_of_isLabel_hide hb
   exact (Interaction.mem_unlinked.mp hu).2
-    ((EnrichedExecution.rep_accepted X A c).complete u b (Interaction.literal_eq_some.mpr hub)
+    ((ProgrammeExecution.rep_accepted X A c).complete u b (Interaction.literal_eq_some.mpr hub)
       ⟨hA, b', obligation_hide.mp hb', hbb⟩)
 
 omit [DecidableEq Symbol] in
-/-- A union with an object in which no symbol of `A` occurs keeps its labels not required on `A`. -/
-theorem LabelsNotRequired.union {W : EnrichedObject κ Symbol} {Y : EnrichedObject ι Symbol}
+/-- A union with a programme in which no symbol of `A` occurs keeps its labels not required on
+`A`. -/
+theorem LabelsNotRequired.union {W : Programme κ Symbol} {Y : Programme ι Symbol}
     {A : Symbol → Prop} (hW : W.Avoids A) (hY : Y.LabelsNotRequired A) :
     (W.union Y).LabelsNotRequired A := by
   rintro b hb ⟨hA, b', hb', hbb⟩
@@ -130,7 +131,7 @@ theorem LabelsNotRequired.union {W : EnrichedObject κ Symbol} {Y : EnrichedObje
 
 /-! ## Changing the selection -/
 
-variable {Y : EnrichedObject ι Symbol} {A D : Symbol → Prop}
+variable {Y : Programme ι Symbol} {A D : Symbol → Prop}
 
 omit [DecidableEq Symbol] in
 theorem required_or_iff (hY : Y.LabelsNotRequired A) {b : Literal Symbol} (hb : Y.IsLabel b) :
@@ -142,7 +143,7 @@ theorem required_or_iff (hY : Y.LabelsNotRequired A) {b : Literal Symbol} (hb : 
     exact ⟨Or.inr hD, hrest⟩
 
 omit [DecidableEq Symbol] in
-/-- Over an object whose labels are not required on `A`, no admissible interaction links a symbol
+/-- Over a programme whose labels are not required on `A`, no admissible interaction links a symbol
 of `A`, so admissibility on `A ∪ D` is admissibility on `D`. -/
 theorem admissible_or_iff (hY : Y.LabelsNotRequired A) {δ : Interaction ι} :
     δ.Admissible Y.values (fun s => A s ∨ D s) ↔ δ.Admissible Y.values D := by
@@ -161,7 +162,7 @@ theorem admissible_or_iff (hY : Y.LabelsNotRequired A) {δ : Interaction ι} :
     exact ⟨a, a', ha, ha', Or.inr hD, haa⟩
 
 omit [DecidableEq Symbol] in
-/-- **Changing the selection.** Over an object whose labels are not required on `A`, an
+/-- **Changing the selection.** Over a programme whose labels are not required on `A`, an
 interaction is accepted on `A ∪ D` exactly when it is accepted on `D`. -/
 theorem accepted_or_iff (hY : Y.LabelsNotRequired A) {δ : Interaction ι} :
     Y.Accepted (fun s => A s ∨ D s) δ ↔ Y.Accepted D δ := by
@@ -177,26 +178,26 @@ theorem accepted_or_iff (hY : Y.LabelsNotRequired A) {δ : Interaction ι} :
 same, the residuals agree up to variants, and both take the obligations as extra obligations. -/
 theorem hide_isomorphic_of_accepted_iff {A' : Symbol → Prop}
     (h : ∀ δ, Y.Accepted A δ ↔ Y.Accepted A' δ) : (Y.hide A).Isomorphic (Y.hide A') := by
-  let f : EnrichedExecution Y A → EnrichedExecution Y A' :=
-    Quotient.lift (fun δ => EnrichedExecution.mk Y A' δ.1 ((h δ.1).mp δ.2))
+  let f : ProgrammeExecution Y A → ProgrammeExecution Y A' :=
+    Quotient.lift (fun δ => ProgrammeExecution.mk Y A' δ.1 ((h δ.1).mp δ.2))
       fun δ δ' (e : Interaction.Isomorphic δ.1 δ'.1) => Quotient.sound e
   have hf : ∀ δ (hδ : Y.Accepted A δ),
-      f (EnrichedExecution.mk Y A δ hδ) = EnrichedExecution.mk Y A' δ ((h δ).mp hδ) :=
+      f (ProgrammeExecution.mk Y A δ hδ) = ProgrammeExecution.mk Y A' δ ((h δ).mp hδ) :=
     fun _ _ => rfl
   refine ⟨f, fun c c' hcc => ?_, fun d => ?_, fun c => ?_, fun _ => Iff.rfl⟩
-  · obtain ⟨δ, hδ, rfl⟩ := EnrichedExecution.exists_mk Y A c
-    obtain ⟨δ', hδ', rfl⟩ := EnrichedExecution.exists_mk Y A c'
-    rw [hf, hf, EnrichedExecution.mk_eq_mk] at hcc
-    exact (EnrichedExecution.mk_eq_mk Y A).mpr hcc
-  · obtain ⟨δ, hδ, rfl⟩ := EnrichedExecution.exists_mk Y A' d
-    exact ⟨EnrichedExecution.mk Y A δ ((h δ).mpr hδ), hf _ _⟩
-  · obtain ⟨δ, hδ, rfl⟩ := EnrichedExecution.exists_mk Y A c
+  · obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y A c
+    obtain ⟨δ', hδ', rfl⟩ := ProgrammeExecution.exists_mk Y A c'
+    rw [hf, hf, ProgrammeExecution.mk_eq_mk] at hcc
+    exact (ProgrammeExecution.mk_eq_mk Y A).mpr hcc
+  · obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y A' d
+    exact ⟨ProgrammeExecution.mk Y A δ ((h δ).mpr hδ), hf _ _⟩
+  · obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y A c
     rw [hf]
-    exact (EnrichedExecution.residual_mk Y A δ hδ).symm.trans
-      (EnrichedExecution.residual_mk Y A' δ _)
+    exact (ProgrammeExecution.residual_mk Y A δ hδ).symm.trans
+      (ProgrammeExecution.residual_mk Y A' δ _)
 
-/-- Over an object whose labels are not required on `A`, hiding `A ∪ D` and hiding `D` give
-isomorphic objects. -/
+/-- Over a programme whose labels are not required on `A`, hiding `A ∪ D` and hiding `D` give
+isomorphic programmes. -/
 theorem hide_or_isomorphic (hY : Y.LabelsNotRequired A) (D : Symbol → Prop) :
     (Y.hide fun s => A s ∨ D s).Isomorphic (Y.hide D) :=
   hide_isomorphic_of_accepted_iff fun _ => accepted_or_iff hY
@@ -205,10 +206,10 @@ theorem hide_or_isomorphic (hY : Y.LabelsNotRequired A) (D : Symbol → Prop) :
 
 /-- **Hiding twice, with a context, on sets.** When no symbol of `A` occurs in `W`,
 `Hide_D(W ⊎ Hide_A(X))` and `Hide_{A∪D}(W ⊎ X)` have the same clauses. The classes of
-`W ⊎ Hide_A(X)` on `D` are its classes on `A ∪ D` (`EnrichedObject.hide_or_isomorphic`), and the
+`W ⊎ Hide_A(X)` on `D` are its classes on `A ∪ D` (`Programme.hide_or_isomorphic`), and the
 map `q` of hiding adequacy on `A ∪ D` sends them onto the classes of `W ⊎ X`, keeping labelled
 residuals (the paper's Theorem `thm:HA`, item 1). Hiding keeps the obligations. -/
-theorem hide_union_hide_sameClauses (X : EnrichedObject ι Symbol) {W : EnrichedObject κ Symbol}
+theorem hide_union_hide_sameClauses (X : Programme ι Symbol) {W : Programme κ Symbol}
     (hW : W.Avoids A) (D : Symbol → Prop) :
     ((W.union (X.hide A)).hide D).SameClauses ((W.union X).hide fun s => A s ∨ D s) := by
   have hiso := hide_or_isomorphic ((labelsNotRequired_hide X A).union hW) D
@@ -223,15 +224,15 @@ theorem hide_union_hide_sameClauses (X : EnrichedObject ι Symbol) {W : Enriched
   exact hiso.symm.sameCounts.sameClauses.trans hq
 
 omit [DecidableEq Symbol] in
-/-- No symbol occurs in the empty object. -/
-theorem avoids_empty (P : Symbol → Prop) : (empty : EnrichedObject PEmpty.{u + 1} Symbol).Avoids P := by
+/-- No symbol occurs in the empty programme. -/
+theorem avoids_empty (P : Symbol → Prop) : (empty : Programme PEmpty.{u + 1} Symbol).Avoids P := by
   rintro a (⟨e, -⟩ | h)
   · exact e.elim
   · exact h.elim
 
-/-- Hiding `∅ ⊎ Y` gives an object isomorphic to hiding `Y`. -/
-theorem hide_empty_union_isomorphic (Y : EnrichedObject ι Symbol) (A : Symbol → Prop) :
-    ((empty.union Y : EnrichedObject (PEmpty ⊕ ι) Symbol).hide A).Isomorphic (Y.hide A) := by
+/-- Hiding `∅ ⊎ Y` gives a programme isomorphic to hiding `Y`. -/
+theorem hide_empty_union_isomorphic (Y : Programme ι Symbol) (A : Symbol → Prop) :
+    ((empty.union Y : Programme (PEmpty ⊕ ι) Symbol).hide A).Isomorphic (Y.hide A) := by
   rw [empty_union Y]
   refine hide_reindex_isomorphic (g := Sum.inr) (fun _ => rfl) (fun s => ?_) A
   rcases s with e | i
@@ -241,7 +242,7 @@ theorem hide_empty_union_isomorphic (Y : EnrichedObject ι Symbol) (A : Symbol �
 /-- **Hiding twice, on sets** (the paper's Theorem `thm:algebra`, item (iii), and Proposition
 `prop:coherence`, on sets): `Hide_D(Hide_A(X))` and `Hide_{A∪D}(X)` have the same clauses, and
 the same obligations. `A` and `D` need not be disjoint. -/
-theorem hide_hide_sameClauses (X : EnrichedObject ι Symbol) (A D : Symbol → Prop) :
+theorem hide_hide_sameClauses (X : Programme ι Symbol) (A D : Symbol → Prop) :
     ((X.hide A).hide D).SameClauses (X.hide fun s => A s ∨ D s) :=
   (hide_empty_union_isomorphic (X.hide A) D).symm.sameCounts.sameClauses.trans
     ((hide_union_hide_sameClauses X (avoids_empty A) D).trans
@@ -249,7 +250,7 @@ theorem hide_hide_sameClauses (X : EnrichedObject ι Symbol) (A D : Symbol → P
 
 /-- **Hiding twice in the other order** (the paper's Theorem `thm:algebra`, item (iii)):
 `Hide_{A∪D}(X)` and `Hide_A(Hide_D(X))` have the same clauses. -/
-theorem hide_or_sameClauses_hide_hide (X : EnrichedObject ι Symbol) (A D : Symbol → Prop) :
+theorem hide_or_sameClauses_hide_hide (X : Programme ι Symbol) (A D : Symbol → Prop) :
     (X.hide fun s => A s ∨ D s).SameClauses ((X.hide D).hide A) := by
   have h : (fun s => A s ∨ D s) = fun s => D s ∨ A s := funext fun _ => propext Or.comm
   rw [h]
@@ -259,21 +260,21 @@ theorem hide_or_sameClauses_hide_hide (X : EnrichedObject ι Symbol) (A D : Symb
 
 /-- The *composition* `X ;_A Y := Hide_A(X ⊎ Y)` (the paper's Definition `def:hiding`,
 item 3). -/
-noncomputable def compose (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
-    (Y : EnrichedObject κ Symbol) : EnrichedObject (EnrichedExecution (X.union Y) A) Symbol :=
+noncomputable def compose (X : Programme ι Symbol) (A : Symbol → Prop)
+    (Y : Programme κ Symbol) : Programme (ProgrammeExecution (X.union Y) A) Symbol :=
   (X.union Y).hide A
 
 /-- The left side of associativity: `Hide_A(X ⊎ Y) ⊎ Z` swapped to `Z ⊎ Hide_A(X ⊎ Y)`. -/
-private theorem compose_compose_isomorphic (X : EnrichedObject ι Symbol)
-    (Y : EnrichedObject κ Symbol) (Z : EnrichedObject ζ Symbol) (A D : Symbol → Prop) :
+private theorem compose_compose_isomorphic (X : Programme ι Symbol)
+    (Y : Programme κ Symbol) (Z : Programme ζ Symbol) (A D : Symbol → Prop) :
     ((X.compose A Y).compose D Z).Isomorphic ((Z.union ((X.union Y).hide A)).hide D) := by
   show ((((X.union Y).hide A).union Z).hide D).Isomorphic _
   rw [union_comm ((X.union Y).hide A) Z]
   exact hide_reindex_isomorphic swap_swap swap_swap D
 
 /-- The two unions of associativity differ by a bijection of indices, and `A ∪ D = D ∪ A`. -/
-private theorem hide_union_union_isomorphic (X : EnrichedObject ι Symbol)
-    (Y : EnrichedObject κ Symbol) (Z : EnrichedObject ζ Symbol) (A D : Symbol → Prop) :
+private theorem hide_union_union_isomorphic (X : Programme ι Symbol)
+    (Y : Programme κ Symbol) (Z : Programme ζ Symbol) (A D : Symbol → Prop) :
     ((Z.union (X.union Y)).hide fun s => A s ∨ D s).Isomorphic
       ((X.union (Y.union Z)).hide fun s => D s ∨ A s) := by
   have hsel : (fun s => A s ∨ D s) = fun s => D s ∨ A s := funext fun _ => propext Or.comm
@@ -292,8 +293,8 @@ sets). When no symbol of `A` occurs in `Z` and none of `D` in `X`, `(X ;_A Y) ;_
 `X ;_A (Y ;_D Z)` have the same clauses. Both have the same clauses as `Hide_{A∪D}` of the
 union of the three, by hiding twice with a context, and the two unions differ by a bijection
 of indices. `A` and `D` need not be disjoint. -/
-theorem compose_assoc_sameClauses (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol)
-    (Z : EnrichedObject ζ Symbol) (hZ : Z.Avoids A) (hX : X.Avoids D) :
+theorem compose_assoc_sameClauses (X : Programme ι Symbol) (Y : Programme κ Symbol)
+    (Z : Programme ζ Symbol) (hZ : Z.Avoids A) (hX : X.Avoids D) :
     ((X.compose A Y).compose D Z).SameClauses (X.compose A (Y.compose D Z)) :=
   (compose_compose_isomorphic X Y Z A D).sameCounts.sameClauses.trans
     ((hide_union_hide_sameClauses (X.union Y) hZ D).trans
@@ -305,14 +306,14 @@ theorem compose_assoc_sameClauses (X : EnrichedObject ι Symbol) (Y : EnrichedOb
 omit [DecidableEq Symbol] in
 /-- `Rig_pub(A, D)` gives `Rig_pub(A, A ∪ D)`: the occurrences to fix are those with a symbol of
 `D` and none of `A` in both. -/
-theorem RigidPub.or_left {X : EnrichedObject ι Symbol} {D : Symbol → Prop}
+theorem RigidPub.or_left {X : Programme ι Symbol} {D : Symbol → Prop}
     (h : RigidPub X A D) : RigidPub X A fun s => A s ∨ D s :=
   fun c e u b hu hb hB hA => h c e u b hu hb (hB.resolve_left hA) hA
 
 /-- **Hiding twice with a context, on counts.** When no symbol of `A` occurs in `W` and `X`
 satisfies `Rig_pub(A, D)`, `Hide_D(W ⊎ Hide_A(X)) ≈ Hide_{A∪D}(W ⊎ X)`: the map `q` of hiding
 adequacy on `A ∪ D` is then injective (the paper's Theorem `thm:HA`, item 3). -/
-theorem hide_union_hide_sameCounts (X : EnrichedObject ι Symbol) {W : EnrichedObject κ Symbol}
+theorem hide_union_hide_sameCounts (X : Programme ι Symbol) {W : Programme κ Symbol}
     (hW : W.Avoids A) (D : Symbol → Prop) (hrig : RigidPub X A D) :
     ((W.union (X.hide A)).hide D).SameCounts ((W.union X).hide fun s => A s ∨ D s) := by
   have hiso := hide_or_isomorphic ((labelsNotRequired_hide X A).union hW) D
@@ -328,7 +329,7 @@ theorem hide_union_hide_sameCounts (X : EnrichedObject ι Symbol) {W : EnrichedO
 `prop:coherence`, "in particular"): when every self-isomorphism of the representative of every
 class of `X` for `A` fixes its unlinked occurrences with a symbol of `D`,
 `Hide_D(Hide_A(X)) ≈ Hide_{A∪D}(X)`. -/
-theorem hide_hide_sameCounts (X : EnrichedObject ι Symbol) (A D : Symbol → Prop)
+theorem hide_hide_sameCounts (X : Programme ι Symbol) (A D : Symbol → Prop)
     (hrig : RigidPub X A D) : ((X.hide A).hide D).SameCounts (X.hide fun s => A s ∨ D s) :=
   (hide_empty_union_isomorphic (X.hide A) D).symm.sameCounts.trans
     ((hide_union_hide_sameCounts X (avoids_empty A) D hrig).trans
@@ -337,8 +338,8 @@ theorem hide_hide_sameCounts (X : EnrichedObject ι Symbol) (A D : Symbol → Pr
 /-- **Associativity of composition, on counts** (the paper's Theorem `thm:algebra`, item (v)).
 When no symbol of `A` occurs in `Z` and none of `D` in `X`, `X ⊎ Y` satisfies `Rig_pub(A, D)`
 and `Y ⊎ Z` satisfies `Rig_pub(D, A)`, `(X ;_A Y) ;_D Z ≈ X ;_A (Y ;_D Z)`. -/
-theorem compose_assoc_sameCounts (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol)
-    (Z : EnrichedObject ζ Symbol) (hZ : Z.Avoids A) (hX : X.Avoids D)
+theorem compose_assoc_sameCounts (X : Programme ι Symbol) (Y : Programme κ Symbol)
+    (Z : Programme ζ Symbol) (hZ : Z.Avoids A) (hX : X.Avoids D)
     (hXY : RigidPub (X.union Y) A D) (hYZ : RigidPub (Y.union Z) D A) :
     ((X.compose A Y).compose D Z).SameCounts (X.compose A (Y.compose D Z)) :=
   (compose_compose_isomorphic X Y Z A D).sameCounts.trans
@@ -353,7 +354,7 @@ def single (i : ι) : Interaction ι :=
   ⟨[i], []⟩
 
 omit [DecidableEq Symbol] in
-/-- Over an object whose labels are not required on `A`, an admissible interaction on `A` has
+/-- Over a programme whose labels are not required on `A`, an admissible interaction on `A` has
 no link. -/
 theorem links_eq_nil (hY : Y.LabelsNotRequired A) {δ : Interaction ι}
     (h : δ.Admissible Y.values A) : δ.links = [] := by
@@ -379,7 +380,7 @@ theorem eq_of_reaches {δ : Interaction ι} (hl : δ.links = []) {n m : Nat}
       exact absurd hl' List.not_mem_nil
 
 omit [DecidableEq Symbol] in
-/-- Over an object whose labels are not required on `A`, an accepted interaction on `A` is a
+/-- Over a programme whose labels are not required on `A`, an accepted interaction on `A` is a
 single instance. -/
 theorem eq_single (hY : Y.LabelsNotRequired A) {δ : Interaction ι} (h : Y.Accepted A δ) :
     ∃ i, δ = single i := by
@@ -439,7 +440,7 @@ private theorem filterMap_range_getElem? {α β : Type _} (l : List α) (g : α 
   exact congrFun List.filterMap_eq_map l
 
 /-- The residual of a single instance is a variant of its clause. -/
-theorem residual_single_variant (Y : EnrichedObject ι Symbol) (i : ι) :
+theorem residual_single_variant (Y : Programme ι Symbol) (i : ι) :
     LabelledClause.Variant (Y.clauses i) (Y.residual (single i)) := by
   obtain ⟨μ, hμ⟩ := Interaction.solvable_iff_unifier.mp
     (⟨Term.var, fun _ he => absurd he (List.not_mem_nil)⟩ :
@@ -470,26 +471,26 @@ theorem residual_single_variant (Y : EnrichedObject ι Symbol) (i : ι) :
     simp [Term.subst, slot]
   rw [hback, LabelledClause.instantiate_var]
 
-/-- The class of a single instance, over an object whose labels are not required. -/
-noncomputable def singleClass (hY : Y.LabelsNotRequired A) (i : ι) : EnrichedExecution Y A :=
-  EnrichedExecution.mk Y A (single i) (accepted_single hY i)
+/-- The class of a single instance, over a programme whose labels are not required. -/
+noncomputable def singleClass (hY : Y.LabelsNotRequired A) (i : ι) : ProgrammeExecution Y A :=
+  ProgrammeExecution.mk Y A (single i) (accepted_single hY i)
 
-/-- **Hiding an object whose labels are not required.** Over an object `Y` whose labels are not
+/-- **Hiding a programme whose labels are not required.** Over a programme `Y` whose labels are not
 required on `A`, the classes on `A` are the single instances, one for each index, each with its
-clause as residual up to variants (`EnrichedObject.singleClass`). So `Y` and `Hide_A(Y)` have
+clause as residual up to variants (`Programme.singleClass`). So `Y` and `Hide_A(Y)` have
 the same counts: the labelled clauses correspond, and hiding keeps the obligations. -/
 theorem sameCounts_hide (hY : Y.LabelsNotRequired A) : Y.SameCounts (Y.hide A) := by
   refine ⟨singleClass hY, fun i j hij => ?_, fun c => ?_, fun i => ?_, fun _ => obligation_hide.symm⟩
-  · exact eq_of_isomorphic_single ((EnrichedExecution.mk_eq_mk Y A).mp hij)
-  · obtain ⟨δ, hδ, rfl⟩ := EnrichedExecution.exists_mk Y A c
+  · exact eq_of_isomorphic_single ((ProgrammeExecution.mk_eq_mk Y A).mp hij)
+  · obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y A c
     obtain ⟨i, rfl⟩ := eq_single hY hδ
     exact ⟨i, rfl⟩
-  · exact (residual_single_variant Y i).trans (EnrichedExecution.residual_mk Y A _ _)
+  · exact (residual_single_variant Y i).trans (ProgrammeExecution.residual_mk Y A _ _)
 
 /-- **Hiding twice is hiding once** (the paper's Theorem `thm:algebra`, item (vi), first
 relation): `Hide_A(Hide_A(X))` is isomorphic to `Hide_A(X)`, with the same extra obligations.
 It is not an equality, since hiding reads each residual off a representative. -/
-theorem hide_hide_self (X : EnrichedObject ι Symbol) (A : Symbol → Prop) :
+theorem hide_hide_self (X : Programme ι Symbol) (A : Symbol → Prop) :
     ((X.hide A).hide A).Isomorphic (X.hide A) := by
   obtain ⟨f, hinj, hsurj, hv, -⟩ := (sameCounts_hide (labelsNotRequired_hide X A)).symm
   exact ⟨f, hinj, hsurj, hv, fun _ => obligation_hide⟩
@@ -507,7 +508,7 @@ theorem exists_unlinked_of_isLabel_ofModule {Ψ : ι → Clause Symbol} {P : Sym
   obtain ⟨u, hu, hub⟩ := hc'
   exact ⟨c, u, hu, hub⟩
 
-/-- **No label of the enriched execution of a module is required** on its private symbols: a
+/-- **No label of the execution of a module is required** on its private symbols: a
 label with a private symbol labels an unlinked occurrence of a representative accepted under
 structural maximality, so it has no partner in `Ψ`, while the obligations are literals of `Ψ`,
 and the extra obligations have no private symbol. -/
@@ -530,14 +531,14 @@ theorem labelsNotRequired_ofModule (Ψ : ι → Clause Symbol) (P : Symbol → P
 
 /-- A context avoiding the larger selection avoids the smaller one, so `≡E` for `P` gives `≡E`
 for every selection containing `P`. -/
-theorem ContextEquivE.mono {X : EnrichedObject ι Symbol} {X' : EnrichedObject κ Symbol}
+theorem ContextEquivE.mono {X : Programme ι Symbol} {X' : Programme κ Symbol}
     {P Q : Symbol → Prop} (h : ContextEquivE P X X') (hPQ : ∀ s, P s → Q s) :
     ContextEquivE Q X X' :=
   fun ζ W hW => h ζ W (hW.mono hPQ)
 
 /-- **Reindexing along a bijection keeps the counts against every context**: `X.reindex f` and
 `X` are `≡N` for every selection. -/
-theorem contextEquivN_reindex {X : EnrichedObject κ Symbol} {f : ι → κ} {g : κ → ι}
+theorem contextEquivN_reindex {X : Programme κ Symbol} {f : ι → κ} {g : κ → ι}
     (hfg : ∀ k, f (g k) = k) (hgf : ∀ i, g (f i) = i) (P : Symbol → Prop) :
     ContextEquivN P (X.reindex f) X := by
   intro ζ W _
@@ -559,23 +560,23 @@ theorem contextEquivN_reindex {X : EnrichedObject κ Symbol} {f : ι → κ} {g 
 
 /-- **Union is commutative against every context** (the paper's Theorem `thm:algebra`, item
 (i)): `X ⊎ Y ≡N Y ⊎ X` for every selection. -/
-theorem contextEquivN_union_comm (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol)
+theorem contextEquivN_union_comm (X : Programme ι Symbol) (Y : Programme κ Symbol)
     (P : Symbol → Prop) : ContextEquivN P (X.union Y) (Y.union X) := by
   rw [union_comm X Y]
   exact contextEquivN_reindex swap_swap swap_swap P
 
 /-- **Union is associative against every context** (the paper's Theorem `thm:algebra`, item
 (i)): `(X ⊎ Y) ⊎ Z ≡N X ⊎ (Y ⊎ Z)` for every selection. -/
-theorem contextEquivN_union_assoc (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol)
-    (Z : EnrichedObject ζ Symbol) (P : Symbol → Prop) :
+theorem contextEquivN_union_assoc (X : Programme ι Symbol) (Y : Programme κ Symbol)
+    (Z : Programme ζ Symbol) (P : Symbol → Prop) :
     ContextEquivN P ((X.union Y).union Z) (X.union (Y.union Z)) := by
   rw [union_assoc X Y Z]
   exact contextEquivN_reindex sumAssoc_sumAssocInv sumAssocInv_sumAssoc P
 
-/-- **The empty object is a unit against every context** (the paper's Theorem `thm:algebra`,
+/-- **The empty programme is a unit against every context** (the paper's Theorem `thm:algebra`,
 item (i)): `∅ ⊎ X ≡N X` for every selection. -/
-theorem contextEquivN_empty_union (X : EnrichedObject ι Symbol) (P : Symbol → Prop) :
-    ContextEquivN P (empty.union X : EnrichedObject (PEmpty ⊕ ι) Symbol) X := by
+theorem contextEquivN_empty_union (X : Programme ι Symbol) (P : Symbol → Prop) :
+    ContextEquivN P (empty.union X : Programme (PEmpty ⊕ ι) Symbol) X := by
   rw [empty_union X]
   refine contextEquivN_reindex (g := Sum.inr) (fun _ => rfl) (fun s => ?_) P
   rcases s with e | i
@@ -585,7 +586,7 @@ theorem contextEquivN_empty_union (X : EnrichedObject ι Symbol) (P : Symbol →
 /-- Hiding symbols that every admissible context avoids keeps the resolvents against every
 context: `Hide_A(X) ≡E X` for every selection `P` containing `A` (the paper's Theorem `thm:HA`,
 item 1). -/
-theorem contextEquivE_hide (X : EnrichedObject ι Symbol) {A P : Symbol → Prop}
+theorem contextEquivE_hide (X : Programme ι Symbol) {A P : Symbol → Prop}
     (hAP : ∀ s, A s → P s) : ContextEquivE P (X.hide A) X :=
   fun _ _ hW => hiding_resolventsAgree (X := X) (B := fun _ => True) (fun _ _ => trivial)
     (hW.mono hAP)
@@ -594,8 +595,8 @@ theorem contextEquivE_hide (X : EnrichedObject ι Symbol) {A P : Symbol → Prop
 (v), the reading `≡E`). When no symbol of `A` occurs in `Z` and none of `D` in `X`,
 `(X ;_A Y) ;_D Z ≡E X ;_A (Y ;_D Z)` for `A ∪ D`: both are `≡E` to the union of the three,
 by hiding adequacy, the congruence of `≡E` for union and the algebra of union. -/
-theorem compose_assoc_contextEquivE (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol)
-    (Z : EnrichedObject ζ Symbol) (hZ : Z.Avoids A) (hX : X.Avoids D) :
+theorem compose_assoc_contextEquivE (X : Programme ι Symbol) (Y : Programme κ Symbol)
+    (Z : Programme ζ Symbol) (hZ : Z.Avoids A) (hX : X.Avoids D) :
     ContextEquivE (fun s => A s ∨ D s) ((X.compose A Y).compose D Z)
       (X.compose A (Y.compose D Z)) := by
   have hL : ContextEquivE (fun s => A s ∨ D s) ((X.compose A Y).compose D Z)
@@ -626,25 +627,25 @@ The names of three declarations above before the requirement vocabulary. The str
 results ledger and appendix of Lean declarations still cite them. -/
 
 omit [DecidableEq Symbol] in
-/-- The old name of `EnrichedObject.LabelsNotRequired`. -/
+/-- The old name of `Programme.LabelsNotRequired`. -/
 @[deprecated LabelsNotRequired (since := "2026-12-22")]
-abbrev LabelsUnlinkable (Y : EnrichedObject ι Symbol) (A : Symbol → Prop) : Prop :=
+abbrev LabelsUnlinkable (Y : Programme ι Symbol) (A : Symbol → Prop) : Prop :=
   Y.LabelsNotRequired A
 
-/-- The old name of `EnrichedObject.labelsNotRequired_hide`. -/
+/-- The old name of `Programme.labelsNotRequired_hide`. -/
 @[deprecated labelsNotRequired_hide (since := "2026-12-22")]
-theorem labelsUnlinkable_hide (X : EnrichedObject ι Symbol) (A : Symbol → Prop) :
+theorem labelsUnlinkable_hide (X : Programme ι Symbol) (A : Symbol → Prop) :
     (X.hide A).LabelsNotRequired A :=
   labelsNotRequired_hide X A
 
 omit [DecidableEq Symbol] in
-/-- The old name of `EnrichedObject.LabelsNotRequired.union`. -/
+/-- The old name of `Programme.LabelsNotRequired.union`. -/
 @[deprecated LabelsNotRequired.union (since := "2026-12-22")]
-theorem LabelsUnlinkable.union {W : EnrichedObject κ Symbol} {Y : EnrichedObject ι Symbol}
+theorem LabelsUnlinkable.union {W : Programme κ Symbol} {Y : Programme ι Symbol}
     {A : Symbol → Prop} (hW : W.Avoids A) (hY : Y.LabelsNotRequired A) :
     (W.union Y).LabelsNotRequired A :=
   LabelsNotRequired.union hW hY
 
-end EnrichedObject
+end Programme
 
 end TranscendentalSyntax
