@@ -1577,12 +1577,12 @@
     {
      "name": "LabelsAtWork.hidden",
      "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean",
-     "line": 65
+     "line": 67
     },
     {
      "name": "LabelsAtWork.class_eq_dClass",
      "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean",
-     "line": 207
+     "line": 208
     },
     {
      "name": "Examples.Eligibility.direct_maximal",
@@ -2634,22 +2634,22 @@
     {
      "name": "Programme.expansionClass_surjective",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 613
+     "line": 602
     },
     {
      "name": "Programme.hiding_resolventsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 642
+     "line": 631
     },
     {
      "name": "Programme.hiding_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 667
+     "line": 656
     },
     {
      "name": "Programme.hide_union_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 212
+     "line": 206
     },
     {
      "name": "Programme.embedding_union",
@@ -2664,7 +2664,7 @@
     {
      "name": "Programme.ofModule_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Union.lean",
-     "line": 600
+     "line": 632
     }
    ],
    "proofs": [
@@ -2768,37 +2768,37 @@
     {
      "name": "Programme.union_comm",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Objects.lean",
-     "line": 222
+     "line": 219
     },
     {
      "name": "Programme.hide_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 245
+     "line": 237
     },
     {
      "name": "Programme.hide_or_sameClauses_hide_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 253
+     "line": 245
     },
     {
      "name": "Programme.hide_hide_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 332
+     "line": 324
     },
     {
      "name": "Programme.compose_assoc_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 296
+     "line": 288
     },
     {
      "name": "Programme.compose_assoc_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 341
+     "line": 333
     },
     {
      "name": "Programme.hide_hide_self",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 493
+     "line": 486
     },
     {
      "name": "Programme.ContextEquivE.union",
@@ -2813,7 +2813,7 @@
     {
      "name": "Programme.compose_assoc_contextEquivE",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 598
+     "line": 592
     }
    ],
    "proofs": [
@@ -3933,32 +3933,32 @@
     {
      "name": "Programme.expansionClass_surjective",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 613
+     "line": 602
     },
     {
      "name": "Programme.hiding_resolventsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 642
+     "line": 631
     },
     {
      "name": "Programme.expansionClass_injectiveAt_iff",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 267
+     "line": 268
     },
     {
      "name": "Programme.injectiveOn_of_countsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 390
+     "line": 391
     },
     {
      "name": "Programme.countsAgree_of_injectiveOn",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 407
+     "line": 408
     },
     {
      "name": "Programme.hiding_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 314
+     "line": 315
     },
     {
      "name": "Programme.rigidPub_of_isTree",
@@ -6076,17 +6076,17 @@
     {
      "name": "Programme.hide_embed_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/PreExecution.lean",
-     "line": 64
+     "line": 66
     },
     {
      "name": "Programme.hide_embed_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 423
+     "line": 424
     },
     {
      "name": "Programme.hide_embed_bijective_withResolvent",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 435
+     "line": 436
     }
    ],
    "proofs": [
@@ -7630,12 +7630,12 @@
     {
      "name": "Programme.hiding_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 314
+     "line": 315
     },
     {
      "name": "Programme.injectiveOn_of_countsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 390
+     "line": 391
     },
     {
      "name": "Programme.embedding_union",
@@ -7678,32 +7678,32 @@
     {
      "name": "Programme.hide_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 245
+     "line": 237
     },
     {
      "name": "Programme.hide_or_sameClauses_hide_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 253
+     "line": 245
     },
     {
      "name": "Programme.hide_hide_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 332
+     "line": 324
     },
     {
      "name": "Programme.compose_assoc_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 296
+     "line": 288
     },
     {
      "name": "Programme.compose_assoc_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 341
+     "line": 333
     },
     {
      "name": "Programme.hide_hide_self",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 493
+     "line": 486
     },
     {
      "name": "Programme.ContextEquivE.hide_symbol",
@@ -7713,7 +7713,7 @@
     {
      "name": "Programme.ContextEquivN.hide_symbol",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 476
+     "line": 477
     }
    ],
    "proofs": [
@@ -12090,17 +12090,17 @@
     {
      "name": "Programme.labelsUnlinkable_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 637
+     "line": 631
     },
     {
      "name": "Programme.LabelsUnlinkable.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 644
+     "line": 638
     },
     {
      "name": "Programme.accepted_or_iff",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 167
+     "line": 161
     },
     {
      "name": "Contraction.accepted_union_hide_or_iff",

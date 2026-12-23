@@ -25,8 +25,8 @@ with their labels, and is onto, so the two executions have the same resolvents
   (`Programme.accepted_expand`). Admissibility and solvability come from the staged
   programme (`Staging.admissible_expand`, `Staging.solvable_expand_iff`). Completeness holds
   because each unlinked occurrence of the expansion is the image of an unlinked occurrence
-  (`Staging.perm_unlinked_expand`) with the same label, and hiding keeps the obligations
-  (`Programme.obligation_union_hide`).
+  (`Staging.perm_unlinked_expand`) with the same label, and hiding keeps the requirement
+  (`Programme.required_union_hide`).
 * **The map `q`.** Isomorphic interactions have isomorphic expansions
   (`Staging.Isomorphic.expand`), so expansion is a map of classes
   (`Programme.expansionClass`). The resolvent of the image of a class is a variant of the
@@ -46,10 +46,10 @@ in `W` serves the converse, contraction:
   occurs in `W`, each block is accepted by `X` for `A` (`Programme.accepted_blockOf`), so it
   lies in a class of `X` for `A`. Admissibility and solvability are those of
   `Staging.admissible_blockOf` and `Staging.solvable_blockOf`. Completeness relative to the
-  obligations of `X` is `Programme.complete_blockOf`: a label of a block complementary to
-  an obligation of `X` is linked in the interaction, and the link is inner, since its symbol is
+  requirement of `X` is `Programme.complete_blockOf`: a label of a block required by `X` on
+  `A` is linked in the interaction, and the link is inner, since its symbol is
   in `A` and `W` has no literal with that symbol.
-* **Back from expansions.** Completeness relative to the obligations is carried along
+* **Back from expansions.** Completeness relative to the requirement is carried along
   isomorphisms (`Programme.complete_of_iso`, `Programme.accepted_of_iso`). An
   interaction over `W ⊎ Hide_A(X)` that is admissible, and whose expansion is accepted over
   `W ⊎ X`, is accepted (`Programme.accepted_of_accepted_expand`): an unlinked occurrence
@@ -178,19 +178,10 @@ theorem values_union_eq_direct (W : Programme κ Symbol) :
     (W.union X).values = direct W.values X.values :=
   union_values
 
-/-- Hiding keeps the obligations, so the union with a context does too. -/
-theorem obligation_union_hide {W : Programme κ Symbol} {a : Literal Symbol} :
-    (W.union (X.hide A)).Obligation a ↔ (W.union X).Obligation a := by
-  rw [obligation_union, obligation_union, obligation_hide]
-
+/-- Hiding keeps the requirement, so the union with a context requires the same literals. -/
 theorem required_union_hide {W : Programme κ Symbol} {B : Symbol → Prop}
-    {a : Literal Symbol} : (W.union (X.hide A)).Required B a ↔ (W.union X).Required B a := by
-  unfold Required
-  constructor
-  · rintro ⟨hB, b, hb, hab⟩
-    exact ⟨hB, b, (obligation_union_hide X A).mp hb, hab⟩
-  · rintro ⟨hB, b, hb, hab⟩
-    exact ⟨hB, b, (obligation_union_hide X A).mpr hb, hab⟩
+    {a : Literal Symbol} : (W.union (X.hide A)).Required B a ↔ (W.union X).Required B a :=
+  Iff.rfl
 
 omit [DecidableEq Symbol] in
 /-- Each piece, the fixed representative of a class, has its links on existing instances. -/
@@ -243,8 +234,8 @@ theorem solvable_staged {W : Programme κ Symbol}
   exact hε.solvable
 
 /-- **Completeness is carried by expansion.** An unlinked occurrence of the expansion is the
-image of an unlinked occurrence of the interaction, with the same label, and the obligations
-of `W ⊎ Hide_A(X)` are those of `W ⊎ X`. -/
+image of an unlinked occurrence of the interaction, with the same label, and the requirement
+of `W ⊎ Hide_A(X)` is that of `W ⊎ X`. -/
 theorem complete_expand {W : Programme κ Symbol}
     {ε : Interaction (κ ⊕ ProgrammeExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε) :
     (W.union X).Complete B (expand X.values (ProgrammeExecution.rep X A) ε) := by
@@ -486,10 +477,10 @@ private theorem item_blockOf_of {W : Programme κ Symbol} {δ : Interaction (κ 
   rfl
 
 omit [DecidableEq Symbol] in
-/-- **Blocks are complete for the obligations of `X`** (the contraction step of the paper's
+/-- **Blocks are complete for the requirement of `X`** (the contraction step of the paper's
 proof of Theorem `thm:HA`). Let `δ` be accepted over `W ⊎ X` for `B ⊇ A`, with no symbol of
-`A` in `W`. A label of a block that is complementary to an obligation of `X`, with its symbol
-in `A`, is complementary to an obligation of `W ⊎ X`, so its occurrence is linked in `δ`. That
+`A` in `W`. A label of a block required by `X` on `A` is required by `W ⊎ X` on `B`, so its
+occurrence is linked in `δ`. That
 link has its symbol in `A`, so its other end is not in `W`, and the link is inner: the
 occurrence is linked in the block. -/
 theorem complete_blockOf (hAB : ∀ s, A s → B s) {W : Programme κ Symbol}
@@ -508,9 +499,7 @@ theorem complete_blockOf (hAB : ∀ s, A s → B s) {W : Programme κ Symbol}
     rw [item_blockOf_of W.labels X.labels hs hsm p] at ho
     rw [union_labels]
     exact ho
-  have hlink' : (W.union X).Required B a := by
-    obtain ⟨hA, c, hc, hac⟩ := hlink
-    exact ⟨hAB _ hA, c, obligation_union.mpr (Or.inr hc), hac⟩
+  have hlink' : (W.union X).Required B a := ⟨hAB _ hlink.1, Or.inr hlink.2⟩
   obtain ⟨l, hl, hol⟩ := Interaction.mem_endpoints.mp (hδ.complete _ a hoδ hlink')
   obtain ⟨σ, hσ⟩ := literal_values_of_labels hoδ
   rw [values_union_eq_direct] at hσ
@@ -538,7 +527,7 @@ theorem accepted_blockOf (hAB : ∀ s, A s → B s) {W : Programme κ Symbol}
 /-! ## Acceptance along isomorphisms, and back from expansions -/
 
 omit [DecidableEq Symbol] in
-/-- Completeness relative to the obligations is carried along an isomorphism. -/
+/-- Completeness relative to the requirement is carried along an isomorphism. -/
 theorem complete_of_iso {Y : Programme κ Symbol} {δ δ' : Interaction κ}
     (e : Interaction.Iso δ δ') (h : Y.Complete B δ) : Y.Complete B δ' := by
   intro o' a ha hlink

@@ -10,42 +10,39 @@ occurrence of a literal on `R` is linked. This is the core's completion `Complet
 (`TranscendentalSyntax.Interaction.Accepted P (· ∈ R) .closed`).
 
 The first paper executes its enriched objects, the core's *programmes*, relative to their
-obligations instead (`TranscendentalSyntax.Programme`, `TranscendentalSyntax.Programme.Accepted`):
+requirement instead (`TranscendentalSyntax.Programme`, `TranscendentalSyntax.Programme.Accepted`):
 an occurrence must be linked when its label is *required*, that is, on the selected symbols and
-complementary to an obligation (a label or an extra obligation). This module shows that
-Paper III's execution is the case where every literal is required.
+in the requirement. This module shows that Paper III's execution is the case where every literal
+is required, the completeness of Paper I (Definition `def:completion`).
 
-* **Requiring every literal** (`RequiresAll X A`): every literal on `A` is complementary to an
-  obligation of `X`. Then a literal is required exactly when it is on `A` (`required_iff`),
+* **Requiring every literal** (`RequiresAll X A`): every literal on `A` lies in the
+  requirement of `X`. Then a literal is required exactly when it is on `A` (`required_iff`),
   completeness relative to the requirement is completeness on `A` of the values
   (`complete_iff`), and an interaction is accepted by `X` exactly when it is accepted by its
   values under closure (`accepted_iff`). The two executions have the same classes
   (`executionEquiv`).
-* **A literal and its flip** (`Literal.flip`): the flip has the opposite sign and the same symbol
-  and argument, so it is complementary to the literal (`Literal.complementary_flip`). Hence a
-  core programme whose extra obligations contain every literal requires every literal
-  (`requiresAll_of_extraObligations`).
 * **The closed embedding** (`closedEmbed P`): each item of a plain programme labelled by itself,
-  as in the core's embedding `TranscendentalSyntax.Programme.embed`, but with every literal as an
-  extra obligation. Its values are the plain programme (`closedEmbed_values`), and its accepted
-  interactions on `A` are those of the plain programme under closure
+  as in the core's embedding `TranscendentalSyntax.Programme.embed`, but with every literal in
+  its requirement, Paper I's `P^cp`. Its values are the plain programme (`closedEmbed_values`),
+  and its accepted interactions on `A` are those of the plain programme under closure
   (`accepted_closedEmbed_iff`).
 * **Unions and hiding.** A core programme requires every literal as soon as one side of a union
-  does (`requiresAll_union_left`, `requiresAll_union_right`), and hiding keeps the obligations
+  does (`requiresAll_union_left`, `requiresAll_union_right`), and hiding keeps the requirement
   (`requiresAll_hide`).
 
-So a plain programme under completeness is a core programme with every literal as an
-obligation; with no extra obligation (the core's `TranscendentalSyntax.Programme.embed`) the same
-execution is structural maximality (`TranscendentalSyntax.Programme.accepted_embed`). The two
-completions of the first paper are one execution at the two extremes of the extra obligations.
+So a plain programme under completeness is a core programme that requires every literal; with
+the requirement that its literals present (the core's `TranscendentalSyntax.Programme.embed`)
+the same execution is structural maximality (`TranscendentalSyntax.Programme.accepted_embed`).
+The two completions of the first paper are one execution at the two extremes of the
+requirement.
 
-Core declarations used: `TranscendentalSyntax.Programme.Obligation`,
+Core declarations used: `TranscendentalSyntax.Programme.requirement`,
 `TranscendentalSyntax.Programme.Required`, `TranscendentalSyntax.Programme.Complete`,
 `TranscendentalSyntax.Programme.Accepted`, `ProgrammeExecution`,
 `TranscendentalSyntax.Programme.literal_labels_of_values`,
 `TranscendentalSyntax.Programme.literal_values_of_labels`,
-`TranscendentalSyntax.Programme.obligation_union`, `TranscendentalSyntax.Programme.obligation_hide`,
-`Execution`.
+`TranscendentalSyntax.Programme.requirement_union`,
+`TranscendentalSyntax.Programme.requirement_hide`, `Execution`.
 -/
 
 namespace Contraction.AtOne
@@ -56,30 +53,14 @@ universe u v
 
 variable {Symbol : Type v} {ι : Type u}
 
-/-! ## The flip of a literal -/
-
-/-- The *flip* of a literal: the opposite sign, the same symbol and the same argument. -/
-def Literal.flip (a : Literal Symbol) : Literal Symbol :=
-  ⟨a.sign.flip, a.symbol, a.arg⟩
-
-/-- A literal is complementary to its flip. -/
-theorem Literal.complementary_flip (a : Literal Symbol) : a.Complementary (Literal.flip a) :=
-  ⟨fun h => Sign.flip_ne a.sign h.symm, rfl, Term.var, Term.var, rfl⟩
-
 /-! ## Core programmes that require every literal -/
 
 /-- A core programme *requires every literal on `A`* when every literal whose symbol is in `A`
-is complementary to one of its obligations, that is, every literal on `A` is required. -/
+lies in its requirement. -/
 def RequiresAll (X : TranscendentalSyntax.Programme ι Symbol) (A : Symbol → Prop) : Prop :=
-  ∀ a : Literal Symbol, A a.symbol → ∃ b, X.Obligation b ∧ a.Complementary b
+  ∀ a : Literal Symbol, A a.symbol → X.requirement a
 
 variable {X : TranscendentalSyntax.Programme ι Symbol} {A : Symbol → Prop}
-
-/-- A core programme whose extra obligations contain every literal on `A` requires every
-literal on `A`. -/
-theorem requiresAll_of_extraObligations
-    (h : ∀ a : Literal Symbol, A a.symbol → X.extraObligations a) : RequiresAll X A :=
-  fun a ha => ⟨Literal.flip a, Or.inr (h (Literal.flip a) ha), Literal.complementary_flip a⟩
 
 /-- When every literal on `A` is required, a literal is required exactly when it is on `A`. -/
 theorem required_iff (h : RequiresAll X A) {a : Literal Symbol} : X.Required A a ↔ A a.symbol :=
@@ -126,21 +107,18 @@ theorem executionEquiv_symm_mk (h : RequiresAll X A) {δ : Interaction ι}
 
 /-- A union requires every literal on `A` when its left side does. -/
 theorem requiresAll_union_left {κ : Type u} {Y : TranscendentalSyntax.Programme κ Symbol}
-    (h : RequiresAll X A) : RequiresAll (X.union Y) A := fun a ha => by
-  obtain ⟨b, hb, hab⟩ := h a ha
-  exact ⟨b, TranscendentalSyntax.Programme.obligation_union.2 (Or.inl hb), hab⟩
+    (h : RequiresAll X A) : RequiresAll (X.union Y) A :=
+  fun a ha => TranscendentalSyntax.Programme.requirement_union.2 (Or.inl (h a ha))
 
 /-- A union requires every literal on `A` when its right side does. -/
 theorem requiresAll_union_right {κ : Type u} {W : TranscendentalSyntax.Programme κ Symbol}
-    (h : RequiresAll X A) : RequiresAll (W.union X) A := fun a ha => by
-  obtain ⟨b, hb, hab⟩ := h a ha
-  exact ⟨b, TranscendentalSyntax.Programme.obligation_union.2 (Or.inr hb), hab⟩
+    (h : RequiresAll X A) : RequiresAll (W.union X) A :=
+  fun a ha => TranscendentalSyntax.Programme.requirement_union.2 (Or.inr (h a ha))
 
-/-- Hiding keeps the obligations, so it keeps requiring every literal, on any symbols. -/
+/-- Hiding keeps the requirement, so it keeps requiring every literal, on any symbols. -/
 theorem requiresAll_hide [DecidableEq Symbol] {B : Symbol → Prop} (h : RequiresAll X A) :
-    RequiresAll (X.hide B) A := fun a ha => by
-  obtain ⟨b, hb, hab⟩ := h a ha
-  exact ⟨b, TranscendentalSyntax.Programme.obligation_hide.2 hb, hab⟩
+    RequiresAll (X.hide B) A :=
+  fun a ha => TranscendentalSyntax.Programme.requirement_hide.2 (h a ha)
 
 theorem RequiresAll.mono {A' : Symbol → Prop} (h : RequiresAll X A) (hA : ∀ s, A' s → A s) :
     RequiresAll X A' :=
@@ -149,10 +127,13 @@ theorem RequiresAll.mono {A' : Symbol → Prop} (h : RequiresAll X A) (hA : ∀ 
 /-! ## The closed embedding of a programme -/
 
 /-- The *closed embedding* of a plain programme: each item labelled by itself, as in the core's
-embedding `TranscendentalSyntax.Programme.embed`, and every literal as an extra obligation. -/
+embedding `TranscendentalSyntax.Programme.embed`, and every literal in its requirement (Paper I's
+`P^cp`, Definition `def:completion`). -/
 def closedEmbed (P : ι → Clause Symbol) : TranscendentalSyntax.Programme ι Symbol where
   clauses i := (P i).map LabelledItem.self
-  extraObligations _ := True
+  requirement _ := True
+  closedUnderRenaming _ _ _ h := h
+  representationInvariant _ _ _ := trivial
 
 theorem closedEmbed_values (P : ι → Clause Symbol) : (closedEmbed P).values = P := by
   funext i
@@ -167,7 +148,7 @@ theorem closedEmbed_labels (P : ι → Clause Symbol) : (closedEmbed P).labels =
 /-- The closed embedding requires every literal, on any symbols. -/
 theorem requiresAll_closedEmbed (P : ι → Clause Symbol) (A : Symbol → Prop) :
     RequiresAll (closedEmbed P) A :=
-  requiresAll_of_extraObligations fun _ _ => trivial
+  fun _ _ => trivial
 
 /-- **Paper III's interactions are those of the closed embedding.** An interaction is accepted
 by the closed embedding of `P` on `A` exactly when it is accepted by `P` on `A` under
