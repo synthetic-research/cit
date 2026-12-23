@@ -197,16 +197,16 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-158](#str-158) | Example 8.1 | A partner arrives |  |  | [sections/s8-sources.tex:16](../sections/s8-sources.tex#L16) |
 | [STR-159](#str-159) | Fact 8.2 | Structural maximality is maximality | Lean | 3 | [sections/s8-sources.tex:66](../sections/s8-sources.tex#L66) |
 | [STR-160](#str-160) | Theorem 8.3 | Structural maximality is not a functor | by hand |  | [sections/s8-sources.tex:115](../sections/s8-sources.tex#L115) |
-| [STR-161](#str-161) | Definition 8.4 | Plain expansion |  |  | [sections/s8-sources.tex:171](../sections/s8-sources.tex#L171) |
-| [STR-162](#str-162) | Theorem 8.5 | Expansion is a surjection | Lean | 5 | [sections/s8-sources.tex:221](../sections/s8-sources.tex#L221) |
-| [STR-163](#str-163) | Corollary 8.6 | Plain staging under structural maximality | Lean | 6 | [sections/s8-sources.tex:255](../sections/s8-sources.tex#L255) |
-| [STR-164](#str-164) | Proposition 8.7 | Counts, hypothesis by hypothesis | Lean | 13 | [sections/s8-sources.tex:305](../sections/s8-sources.tex#L305) |
-| [STR-165](#str-165) | Corollary 8.8 | Direction of failure | Lean | 4 | [sections/s8-sources.tex:345](../sections/s8-sources.tex#L345) |
-| [STR-166](#str-166) | Proposition 8.9 | Rigidity from finiteness | Lean | 4 | [sections/s8-sources.tex:370](../sections/s8-sources.tex#L370) |
-| [STR-167](#str-167) | Corollary 8.10 | The finite case | Lean | 2 | [sections/s8-sources.tex:386](../sections/s8-sources.tex#L386) |
-| [STR-168](#str-168) | Corollary 8.11 | The ground case | Lean | 3 | [sections/s8-sources.tex:417](../sections/s8-sources.tex#L417) |
-| [STR-169](#str-169) | Proposition 8.12 | Every failure exhibits a mechanism | Lean | 5 | [sections/s8-sources.tex:455](../sections/s8-sources.tex#L455) |
-| [STR-170](#str-170) | Proposition 8.13 | Staging by symbols | Lean | 4 | [sections/s8-sources.tex:505](../sections/s8-sources.tex#L505) |
+| [STR-161](#str-161) | Definition 8.4 | Plain expansion |  |  | [sections/s8-sources.tex:179](../sections/s8-sources.tex#L179) |
+| [STR-162](#str-162) | Theorem 8.5 | Expansion is a surjection | Lean | 5 | [sections/s8-sources.tex:229](../sections/s8-sources.tex#L229) |
+| [STR-163](#str-163) | Corollary 8.6 | Plain staging under structural maximality | Lean | 6 | [sections/s8-sources.tex:263](../sections/s8-sources.tex#L263) |
+| [STR-164](#str-164) | Proposition 8.7 | Counts, hypothesis by hypothesis | Lean | 13 | [sections/s8-sources.tex:313](../sections/s8-sources.tex#L313) |
+| [STR-165](#str-165) | Corollary 8.8 | Direction of failure | Lean | 4 | [sections/s8-sources.tex:353](../sections/s8-sources.tex#L353) |
+| [STR-166](#str-166) | Proposition 8.9 | Rigidity from finiteness | Lean | 4 | [sections/s8-sources.tex:378](../sections/s8-sources.tex#L378) |
+| [STR-167](#str-167) | Corollary 8.10 | The finite case | Lean | 2 | [sections/s8-sources.tex:394](../sections/s8-sources.tex#L394) |
+| [STR-168](#str-168) | Corollary 8.11 | The ground case | Lean | 3 | [sections/s8-sources.tex:425](../sections/s8-sources.tex#L425) |
+| [STR-169](#str-169) | Proposition 8.12 | Every failure exhibits a mechanism | Lean | 5 | [sections/s8-sources.tex:463](../sections/s8-sources.tex#L463) |
+| [STR-170](#str-170) | Proposition 8.13 | Staging by symbols | Lean | 4 | [sections/s8-sources.tex:513](../sections/s8-sources.tex#L513) |
 | [STR-171](#str-171) | Theorem 9.1 | Subgroups of prime-power order | by hand |  | [sections/s9-conclusion.tex:179](../sections/s9-conclusion.tex#L179) |
 | [STR-172](#str-172) | Corollary 9.2 | Four ports | by hand |  | [sections/s9-conclusion.tex:206](../sections/s9-conclusion.tex#L206) |
 | [STR-173](#str-173) | Corollary 9.3 | Finitely many degrees | by hand |  | [sections/s9-conclusion.tex:227](../sections/s9-conclusion.tex#L227) |
@@ -5802,7 +5802,7 @@ $Y \mapsto \Res(Y_A)$ is not monotone along $\Progsub$:
 
 <a id="str-161"></a>
 
-- Label `def:expansion`; [sections/s8-sources.tex:171–177](../sections/s8-sources.tex#L171); Section 8.3 (Staging by parts under structural maximality).
+- Label `def:expansion`; [sections/s8-sources.tex:179–185](../sections/s8-sources.tex#L179); Section 8.3 (Staging by parts under structural maximality).
 - Fingerprint `377f2b7f7ac3d614`.
 
 ```latex
@@ -5817,7 +5817,7 @@ occurrence of the copy that position $p$ of $r_\kappa$ comes from.
 
 <a id="str-162"></a>
 
-- Label `thm:surjection`; [sections/s8-sources.tex:221–234](../sections/s8-sources.tex#L221); Section 8.3 (Staging by parts under structural maximality).
+- Label `thm:surjection`; [sections/s8-sources.tex:229–242](../sections/s8-sources.tex#L229); Section 8.3 (Staging by parts under structural maximality).
 - Status: Lean Staging.expandMaximal, Staging.resolvent_expandMaximal, Staging.expandMaximal_surjective, Staging.expandMaximal_bijective, Staging.expandMaximal_injective, at main 8438f77d
 - Lean: [`Staging.expandMaximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L240), [`Staging.resolvent_expandMaximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L250), [`Staging.expandMaximal_surjective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L259), [`Staging.expandMaximal_bijective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Injectivity.lean#L747), [`Staging.expandMaximal_injective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Injectivity.lean#L736).
 - Cited by: [Corollary 8.6](#str-163).
@@ -5842,8 +5842,8 @@ bijection.
 
 <a id="str-163"></a>
 
-- Label `cor:surjection`; [sections/s8-sources.tex:255–268](../sections/s8-sources.tex#L255); Section 8.3 (Staging by parts under structural maximality).
-- Proofs: [sections/s8-sources.tex:275–282](../sections/s8-sources.tex#L275).
+- Label `cor:surjection`; [sections/s8-sources.tex:263–276](../sections/s8-sources.tex#L263); Section 8.3 (Staging by parts under structural maximality).
+- Proofs: [sections/s8-sources.tex:283–290](../sections/s8-sources.tex#L283).
 - Status: Lean Staging.sameResolvents_maximal, Staging.exists_surjective_with_maximal, Staging.exists_injective_with_maximal, Staging.exactlyWith_le_maximal, Staging.sameCounts_maximal, Staging.exists_bijective_with_maximal, at main 8438f77d
 - Lean: [`Staging.sameResolvents_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L272), [`Staging.exists_surjective_with_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L283), [`Staging.exists_injective_with_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L310), [`Staging.exactlyWith_le_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L325), [`Staging.sameCounts_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L333), [`Staging.exists_bijective_with_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L346).
 - Cites: [Theorem 8.5](#str-162).
@@ -5868,7 +5868,7 @@ configuration $C$. Then
 
 <a id="str-164"></a>
 
-- Label `prop:split`; [sections/s8-sources.tex:305–327](../sections/s8-sources.tex#L305); Section 8.3 (Staging by parts under structural maximality).
+- Label `prop:split`; [sections/s8-sources.tex:313–335](../sections/s8-sources.tex#L313); Section 8.3 (Staging by parts under structural maximality).
 - Status: Lean Staging.contractMaximal, Staging.contractMaximal_injective, Staging.exists_injective_contract_maximal, Staging.exactlyWith_le_separated, Staging.expandMaximal_eq_iff, Staging.exists_list_of_expandMaximal_eq, Staging.expandMaximal_injectiveAt_iff, Staging.exists_injective_expand_maximal, Staging.exactlyWith_le_expand_maximal, Staging.RigidAt.of_rigid, Staging.expandMaximal_injective, Staging.not_separated_of_count, Staging.count_failure_maximal, at main 8438f77d
 - Lean: [`Staging.contractMaximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L607), [`Staging.contractMaximal_injective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L626), [`Staging.exists_injective_contract_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L641), [`Staging.exactlyWith_le_separated`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L656), [`Staging.expandMaximal_eq_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L565), [`Staging.exists_list_of_expandMaximal_eq`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L580), [`Staging.expandMaximal_injectiveAt_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L594), [`Staging.exists_injective_expand_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L667), [`Staging.exactlyWith_le_expand_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L692), [`Staging.RigidAt.of_rigid`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Conditions.lean#L174), [`Staging.expandMaximal_injective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Injectivity.lean#L736), [`Staging.not_separated_of_count`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L704), [`Staging.count_failure_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L716).
 - Fingerprint `495688ed21d05b12`.
@@ -5901,7 +5901,7 @@ configuration.
 
 <a id="str-165"></a>
 
-- Label `cor:inclusions`; [sections/s8-sources.tex:345–350](../sections/s8-sources.tex#L345); Section 8.3 (Staging by parts under structural maximality).
+- Label `cor:inclusions`; [sections/s8-sources.tex:353–358](../sections/s8-sources.tex#L353); Section 8.3 (Staging by parts under structural maximality).
 - Proofs: [sections/app-proofs-sources.tex:49–53](../sections/app-proofs-sources.tex#L49).
 - Status: Lean Staging.not_separated_of_direct_only, Staging.not_keepsPartners_or_not_findsPartners_of_staged_only, Staging.exists_staged_of_separated, Staging.exists_direct_of_keepsPartners, at main 8438f77d
 - Lean: [`Staging.not_separated_of_direct_only`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L183), [`Staging.not_keepsPartners_or_not_findsPartners_of_staged_only`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L193), [`Staging.exists_staged_of_separated`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L147), [`Staging.exists_direct_of_keepsPartners`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L172).
@@ -5918,7 +5918,7 @@ $\Res(\St) \nsubseteq \Res(\Dir)$, then \cond{keeps partners} or
 
 <a id="str-166"></a>
 
-- Label `prop:rig-finite`; [sections/s8-sources.tex:370–378](../sections/s8-sources.tex#L370); Section 8.3 (Staging by parts under structural maximality).
+- Label `prop:rig-finite`; [sections/s8-sources.tex:378–386](../sections/s8-sources.tex#L378); Section 8.3 (Staging by parts under structural maximality).
 - Proofs: [sections/app-proofs-sources.tex:55–64](../sections/app-proofs-sources.tex#L55).
 - Status: Lean Staging.Rigid.of_finiteClasses, Staging.Rigid.of_finiteClasses_direct_maximal, Staging.Rigid.of_isTree, Staging.isTree_of_isTree_expand, at main 8438f77d
 - Lean: [`Staging.Rigid.of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L125), [`Staging.Rigid.of_finiteClasses_direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L156), [`Staging.Rigid.of_isTree`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L115), [`Staging.isTree_of_isTree_expand`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L89).
@@ -5940,8 +5940,8 @@ holds in each of the following cases:
 
 <a id="str-167"></a>
 
-- Label `cor:finite`; [sections/s8-sources.tex:386–390](../sections/s8-sources.tex#L386); Section 8.3 (Staging by parts under structural maximality).
-- Proofs: [sections/s8-sources.tex:394–397](../sections/s8-sources.tex#L394).
+- Label `cor:finite`; [sections/s8-sources.tex:394–398](../sections/s8-sources.tex#L394); Section 8.3 (Staging by parts under structural maximality).
+- Proofs: [sections/s8-sources.tex:402–405](../sections/s8-sources.tex#L402).
 - Status: Lean Staging.sameCounts_maximal_of_finiteClasses, Staging.exists_bijective_with_maximal_of_finiteClasses, at main 8438f77d
 - Lean: [`Staging.sameCounts_maximal_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L361), [`Staging.exists_bijective_with_maximal_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L376).
 - Cites: [Proposition 8.9](#str-166), [Corollary 8.6](#str-163).
@@ -5958,7 +5958,7 @@ $P_A$ or $(Q + P)_A$ has finitely many classes, then $\#(\Dir) = \#(\St)$.
 
 <a id="str-168"></a>
 
-- Label `cor:ground`; [sections/s8-sources.tex:417–431](../sections/s8-sources.tex#L417); Section 8.3 (Staging by parts under structural maximality).
+- Label `cor:ground`; [sections/s8-sources.tex:425–439](../sections/s8-sources.tex#L425); Section 8.3 (Staging by parts under structural maximality).
 - Proofs: [sections/app-proofs-sources.tex:66–98](../sections/app-proofs-sources.tex#L66).
 - Status: Lean Staging.Ground.sameResolvents, Staging.Ground.sameCounts, Staging.Ground.sameCounts_bracketings, at main 8438f77d
 - Lean: [`Staging.Ground.sameResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L223), [`Staging.Ground.sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L235), [`Staging.Ground.sameCounts_bracketings`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L258).
@@ -5985,7 +5985,7 @@ executions have the same counts: associativity holds up to presentation,
 
 <a id="str-169"></a>
 
-- Label `prop:classification`; [sections/s8-sources.tex:455–483](../sections/s8-sources.tex#L455); Section 8.3 (Staging by parts under structural maximality).
+- Label `prop:classification`; [sections/s8-sources.tex:463–491](../sections/s8-sources.tex#L463); Section 8.3 (Staging by parts under structural maximality).
 - Proofs: [sections/app-proofs-sources.tex:100–140](../sections/app-proofs-sources.tex#L100).
 - Status: Lean Staging.not_conditions_of_not_sameResolvents, Staging.exists_competition_of_not_separated, Staging.findsPartners_failure_cases, Staging.exists_instantiation_of_not_keepsPartners, Staging.exists_symmetry_of_not_sameCounts, at main 8438f77d
 - Lean: [`Staging.not_conditions_of_not_sameResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L278), [`Staging.exists_competition_of_not_separated`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L294), [`Staging.findsPartners_failure_cases`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L312), [`Staging.exists_instantiation_of_not_keepsPartners`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L359), [`Staging.exists_symmetry_of_not_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L382).
@@ -6026,7 +6026,7 @@ both have infinitely many classes.
 
 <a id="str-170"></a>
 
-- Label `prop:symbols`; [sections/s8-sources.tex:505–528](../sections/s8-sources.tex#L505); Section 8.3 (Staging by parts under structural maximality).
+- Label `prop:symbols`; [sections/s8-sources.tex:513–536](../sections/s8-sources.tex#L513); Section 8.3 (Staging by parts under structural maximality).
 - Status: Lean Staging.sameResolvents_twoStages, Staging.sameCounts_twoStages, Staging.KeepsPartnersInResolvents, Staging.RigidSecondStage, at main 8438f77d
 - Lean: [`Staging.sameResolvents_twoStages`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L309), [`Staging.sameCounts_twoStages`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L367), [`Staging.KeepsPartnersInResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L127), [`Staging.RigidSecondStage`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L346).
 - Fingerprint `8e7eeee6b00cd1f7`.
@@ -10085,9 +10085,9 @@ not grow with the number of instantiation-witnessed plain residuals
 the sources' compositional statements in this light.
 ```
 
-### sections/s8-sources.tex:399
+### sections/s8-sources.tex:407
 
-- [sections/s8-sources.tex:399–403](../sections/s8-sources.tex#L399); Section A (Proofs).
+- [sections/s8-sources.tex:407–411](../sections/s8-sources.tex#L407); Section A (Proofs).
 - Status: Lean Staging.finiteClasses_iff_maximal, Staging.bijective_of_finiteClasses_maximal, at main 8438f77d
 - Lean: [`Staging.finiteClasses_iff_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L391), [`Staging.bijective_of_finiteClasses_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L401).
 - Fingerprint `3d5404a5056458f5`.
@@ -10100,9 +10100,9 @@ expansion is a bijection. So witness symmetry needs infinitely many
 classes on both sides.
 ```
 
-### sections/s8-sources.tex:447
+### sections/s8-sources.tex:455
 
-- [sections/s8-sources.tex:447–448](../sections/s8-sources.tex#L447); Section A (Proofs).
+- [sections/s8-sources.tex:455–456](../sections/s8-sources.tex#L455); Section A (Proofs).
 - Status: Lean Staging.VariablesSeparated.sameResolvents, at main 8438f77d
 - Lean: [`Staging.VariablesSeparated.sameResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L213).
 - Fingerprint `582cb255c6237e7c`.
@@ -10112,9 +10112,9 @@ which, with \cond{separated} and \cond{in pieces}, gives
 $\Res(\Dir) = \Res(\St)$ \cite[\S8]{MaximalitySupplement}.
 ```
 
-### sections/s8-sources.tex:544
+### sections/s8-sources.tex:552
 
-- [sections/s8-sources.tex:544–560](../sections/s8-sources.tex#L544); Section A (Proofs).
+- [sections/s8-sources.tex:552–568](../sections/s8-sources.tex#L552); Section A (Proofs).
 - Status: Lean LocatedLinear.conditionsHold, LocatedLinear.bracketing, Staging.sameResolvents_bracketings_of_locatedLinear, Staging.sameCounts_bracketings_of_locatedLinear, Orthogonal.trefoil_finiteResolvents_of_locatedLinear, Orthogonal.trefoil_oneResolvent_of_locatedLinear, Orthogonal.trefoil_finiteClasses_of_locatedLinear, Orthogonal.trefoil_oneClass_of_locatedLinear, Orthogonal.adjunction_finiteResolvents_of_locatedLinear, Orthogonal.adjunction_oneResolvent_of_locatedLinear, Orthogonal.adjunction_finiteClasses_of_locatedLinear, Orthogonal.adjunction_oneClass_of_locatedLinear, Staging.AtMostOnePartner.separated, Located.keepsEachPartner, Located.everyClauseInClass, at main 8438f77d
 - Lean: [`LocatedLinear.conditionsHold`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L648), [`LocatedLinear.bracketing`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L660), [`Staging.sameResolvents_bracketings_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L679), [`Staging.sameCounts_bracketings_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L689), [`Orthogonal.trefoil_finiteResolvents_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L173), [`Orthogonal.trefoil_oneResolvent_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L180), [`Orthogonal.trefoil_finiteClasses_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L187), [`Orthogonal.trefoil_oneClass_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L195), [`Orthogonal.adjunction_finiteResolvents_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L203), [`Orthogonal.adjunction_oneResolvent_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L210), [`Orthogonal.adjunction_finiteClasses_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L217), [`Orthogonal.adjunction_oneClass_of_locatedLinear`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Tests/Trefoil.lean#L225), [`Staging.AtMostOnePartner.separated`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Associativity.lean#L146), [`Located.keepsEachPartner`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L318), [`Located.everyClauseInClass`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Locations.lean#L503).
 - Fingerprint `f9ebcf71b794084a`.
@@ -10139,9 +10139,9 @@ The instantiation example has at most one partner for each literal and
 still fails, because it is not located.
 ```
 
-### sections/s8-sources.tex:575
+### sections/s8-sources.tex:583
 
-- [sections/s8-sources.tex:575–586](../sections/s8-sources.tex#L575); Section A (Proofs).
+- [sections/s8-sources.tex:583–594](../sections/s8-sources.tex#L583); Section A (Proofs).
 - Status: by hand, proof in the supplement
 - Fingerprint `a8c483668fc80625`.
 
