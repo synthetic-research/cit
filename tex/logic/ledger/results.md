@@ -297,12 +297,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-133](#log-133) | Proposition 8.10 | Not Lafont before splitting | by hand |  | [sections/s8-configurations.tex:469](../sections/s8-configurations.tex#L469) |
 | [LOG-134](#log-134) | Proposition 8.11 | Infinite weights are forced | by hand |  | [sections/s8-configurations.tex:503](../sections/s8-configurations.tex#L503) |
 | [LOG-131](#log-131) | Remark 8.12 | The foci along the exponential | by hand |  | [sections/s8-configurations.tex:564](../sections/s8-configurations.tex#L564) |
-| [LOG-453](#log-453) | Definition 8.13 | `\Compat\ types over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:628](../sections/s8-configurations.tex#L628) |
+| [LOG-453](#log-453) | Definition 8.13 | `\Slack\ types over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:628](../sections/s8-configurations.tex#L628) |
 | [LOG-454](#log-454) | Definition 8.14 | `\Intv\ and \tgt\ types over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:644](../sections/s8-configurations.tex#L644) |
-| [LOG-455](#log-455) | Proposition 8.15 | `\Compat\ types over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:681](../sections/s8-configurations.tex#L681) |
+| [LOG-455](#log-455) | Proposition 8.15 | `\Slack\ types over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:681](../sections/s8-configurations.tex#L681) |
 | [LOG-456](#log-456) | Lemma 8.16 | `The \intv\ and \tgt\ types over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:704](../sections/s8-configurations.tex#L704) |
 | [LOG-457](#log-457) | Definition 8.17 | `Interpretations and lifts over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:754](../sections/s8-configurations.tex#L754) |
-| [LOG-458](#log-458) | Proposition 8.18 | `Lifts are comonads, and points of \compat\ types are rigid` | by hand |  | [sections/s8-configurations.tex:780](../sections/s8-configurations.tex#L780) |
+| [LOG-458](#log-458) | Proposition 8.18 | `Lifts are comonads, and points of \slack\ types are rigid` | by hand |  | [sections/s8-configurations.tex:780](../sections/s8-configurations.tex#L780) |
 | [LOG-459](#log-459) | Proposition 8.19 | `Least and greatest lifts of the \intv\ and \tgt\ kinds` | by hand |  | [sections/s8-configurations.tex:819](../sections/s8-configurations.tex#L819) |
 | [LOG-460](#log-460) | Theorem 8.20 | `MELL is sound over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:876](../sections/s8-configurations.tex#L876) |
 | [LOG-461](#log-461) | Theorem 8.21 | `MELL is sound in the \intv\ and \tgt\ types` | by hand |  | [sections/s8-configurations.tex:905](../sections/s8-configurations.tex#L905) |
@@ -8547,25 +8547,25 @@ $\widetilde{\Fe}$, as the polar of its tests is satisfied by every point of $R$
 in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 ```
 
-### LOG-453: Definition 8.13 (\Compat\ types over $\Kar(\Cfg)$)
+### LOG-453: Definition 8.13 (\Slack\ types over $\Kar(\Cfg)$)
 
 <a id="log-453"></a>
 
 - Label `cfg:def-types`; [sections/s8-configurations.tex:628–642](../sections/s8-configurations.tex#L628); Section 8.3 (Types).
 - Cites: [Definition 4.9](#log-036).
 - Cited by: [Definition 8.14](#log-454), [Definition 8.17](#log-457).
-- Fingerprint `7765f1cf904dd85f`.
+- Fingerprint `532f9828e1e08b7a`.
 
 ```latex
-Fix a focus $\foc$ on the scalars of $\Cfg$. For \compat\ types $A =
+Fix a focus $\foc$ on the scalars of $\Cfg$. For \slack\ types $A =
 (\Psi, U, X)$ and $B = (\Phi, V, Y)$ on objects of $\Kar(\Cfg)$, let
 \begin{leftdisplay}
-&A \ctp B := (\Psi \otimes \Phi,\ U \cdot V,\ \CatC(A, B^*)),\\
+&A \ctp B := (\Psi \otimes \Phi,\ U \cdot V,\ \CatS(A, B^*)),\\
 &A \ctm B := (A^* \ctp B^*)^*, \qquad \cunitp := ((I, \emptyconf),
   \eqto{\emptyconf}, \foc), \qquad \cunitm := (\cunitp)^*.
 \end{leftdisplay}
 Here $U \cdot V$ is satisfied by the products $u \cdot v$ with $U(u)$ and
-$V(v)$, and $\CatC(A, B^*)$ by the morphisms $z \colon \Psi \otimes \Phi
+$V(v)$, and $\CatS(A, B^*)$ by the morphisms $z \colon \Psi \otimes \Phi
 \to I$ that are maps $A \to B^*$, as in Definition~\ref{def:tensors}: $z
 \circ (u \otimes \mathrm{id})$ is a test of $B$ for every point $u$ of
 $A$, and $z \circ (\mathrm{id} \otimes v)$ a test of $A$ for every point
@@ -8594,20 +8594,20 @@ A \tp B := \clp(A \ctp B), \qquad \unitp := ((I, \emptyconf),
 \tgt\ types use the same tensor and unit.
 ```
 
-### LOG-455: Proposition 8.15 (\Compat\ types over $\Kar(\Cfg)$)
+### LOG-455: Proposition 8.15 (\Slack\ types over $\Kar(\Cfg)$)
 
 <a id="log-455"></a>
 
-- Label `cfg:prop-compatible`; [sections/s8-configurations.tex:681–697](../sections/s8-configurations.tex#L681); Section 8.3 (Types).
+- Label `cfg:prop-slack`; [sections/s8-configurations.tex:681–697](../sections/s8-configurations.tex#L681); Section 8.3 (Types).
 - Proofs: [sections/app-proofs-configurations.tex:824–893](../sections/app-proofs-configurations.tex#L824).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 8.18](#log-458), [Theorem 8.28](#log-468), [Lemma 8.31](#log-471), [Theorem 8.32](#log-472).
-- Fingerprint `fe94152996c58ad9`, proofs `afc13139ec93125a`.
+- Fingerprint `33d0ab17fa904133`, proofs `32a638fc7da2efc1`.
 
 ```latex
 \leavevmode
 \begin{enumerate}
-\item At every focus, the \compat\ types over $\Kar(\Cfg)$ and their maps
+\item At every focus, the \slack\ types over $\Kar(\Cfg)$ and their maps
   form a $*$-autonomous category with $\ctp$, $\cunitp$ and $A \mapsto
   A^*$, and the forgetful functor to $\Kar(\Cfg)$ is faithful and strict
   symmetric monoidal.
@@ -8672,12 +8672,12 @@ Fix a focus $\foc$, and \intv\ types $A = \ival{U}{U'}$ on $\Psi$ and $B
 - Cites: [Definition 5.1](#log-046), [Definition 7.24](#log-105), [Definition 8.13](#log-453), [Corollary 8.8](#log-451), [Theorem 7.11](#log-097), [Definition 8.14](#log-454), [Lemma 8.16](#log-456), [Theorem 7.29](#log-217).
 - Cites sections: `copying:mell`, `copying:positive`.
 - Cited by: [Theorem 8.40](#log-480).
-- Fingerprint `6f24b6604d00aadc`.
+- Fingerprint `ea1fecf9a7342f50`.
 
 ```latex
 Definitions~\ref{def:uniform} and~\ref{copying:def-lift} and the
 conventions of Section~\ref{copying:mell} apply over $\Kar(\Cfg)$, in
-\compat\ types. They use $\ctp$ and $\cunitp$ of
+\slack\ types. They use $\ctp$ and $\cunitp$ of
 Definition~\ref{cfg:def-types}, the exponential of
 Corollary~\ref{cfg:cor-free-exponential} in place of that of
 Theorem~\ref{thm:exponential}, and each atom on $(\{\sy a\}, e^{w_{\sy
@@ -8687,7 +8687,7 @@ renames the packed symbols of the cut formula in one premise to those in
 the other. These renamings fix all other symbols, so they carry types,
 maps and structure maps to types, maps and structure maps. An
 intuitionistic sequent $\Gamma \vdash C$ stands for $\vdash \Gamma^*, C$,
-as in Section~\ref{copying:positive}. For \compat\ types we write ${!A} =
+as in Section~\ref{copying:positive}. For \slack\ types we write ${!A} =
 ({!\Psi}, P_A, T_A)$: a lift chooses the predicates $P_A$ and $T_A$, with
 $P_A \le \pol(T_A)$; and ${?A} := ({!(A^*)})^*$. For a predicate $U$ on
 the points of $\Psi$, $U^!$ is satisfied by the promotions $u^!$ with
@@ -8700,7 +8700,7 @@ with fewer tests is smaller; in these kinds, a lift is smaller when its
 ends are larger.
 ```
 
-### LOG-458: Proposition 8.18 (Lifts are comonads, and points of \compat\ types are rigid)
+### LOG-458: Proposition 8.18 (Lifts are comonads, and points of \slack\ types are rigid)
 
 <a id="log-458"></a>
 
@@ -8710,7 +8710,7 @@ ends are larger.
 - Cites: [Corollary 8.8](#log-451), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456).
 - Cites sections: `cfg:app-polar-lift`.
 - Cited by: [Proposition 8.19](#log-459), [Proposition 8.23](#log-463), [Proposition 8.24](#log-464), [Theorem 8.25](#log-465), [Lemma 8.31](#log-471), [Theorem 8.32](#log-472), [Theorem 8.40](#log-480).
-- Fingerprint `4514f72a27fab928`, proofs `967fdbeb7fc3b0f3`.
+- Fingerprint `bc33db5592467175`, proofs `8eeaebfe31231aa0`.
 
 ```latex
 Fix a focus and a lift to a kind.
@@ -8718,10 +8718,10 @@ Fix a focus and a lift to a kind.
 \item The lift is a linear exponential comonad on the kind, which the
   functor that forgets the predicates carries to that of
   Corollary~\ref{cfg:cor-free-exponential}.
-\item For \compat\ types, the points of ${!A}$ are exactly the promotions
+\item For \slack\ types, the points of ${!A}$ are exactly the promotions
   of the points of $A$: $P_A = U^!$.
 \item At every focus each kind has a lift: the \emph{polar lift}, with
-  $T_A := \pol(U^!)$, to \compat\ types; $A \mapsto ({!\Psi},
+  $T_A := \pol(U^!)$, to \slack\ types; $A \mapsto ({!\Psi},
   \cl(U^!), \pol(U^!))$ to \tgt\ types; and $\ival{U}{U'} \mapsto
   \ival{\cl(U^!)}{\cl(U^!)}$ to \intv\ types.
 \end{enumerate}
@@ -8736,7 +8736,7 @@ Fix a focus and a lift to a kind.
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#log-452), [Proposition 8.18](#log-458), [Lemma 8.16](#log-456).
 - Cited by: [Theorem 8.40](#log-480).
-- Fingerprint `9e59b415f7f51db1`, proofs `e803e6c539e7285b`.
+- Fingerprint `656d57a6e795384c`, proofs `e803e6c539e7285b`.
 
 ```latex
 Fix a focus $\foc$, let $S := \operatorname{Stab}(\foc)$, and let $A =
@@ -8781,10 +8781,10 @@ be satisfied by the $x$ with $S(x_k)$ for every $k$.
   already for ${!\unitp}$, by~(5).
 \item At the empty focus, the polar lift is the only lift, in both kinds.
 \item At every focus of Table~\ref{copying:table-foci} and at the empty
-  focus, the points $\true^!$ that every lift to \compat\ types gives
+  focus, the points $\true^!$ that every lift to \slack\ types gives
   ${!A}$ for $A = ((I, \emptyconf), \true, \pol(\true))$
   (Proposition~\ref{cfg:prop-rigid}(2)) do not form a closed predicate;
-  so no lift to \compat\ types is a lift to \intv\ or \tgt\ types.
+  so no lift to \slack\ types is a lift to \intv\ or \tgt\ types.
 \end{enumerate}
 ```
 
@@ -8795,10 +8795,10 @@ be satisfied by the $x$ with $S(x_k)$ for every $k$.
 - Label `cfg:thm-sound`; [sections/s8-configurations.tex:876–899](../sections/s8-configurations.tex#L876); Section 8.4 (Lifts and soundness).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 8.21](#log-461), [Theorem 8.28](#log-468), [Proposition 8.29](#log-469), [Lemma 8.31](#log-471), [Theorem 8.32](#log-472), [Theorem 8.36](#log-476), [Theorem 8.40](#log-480), [Definition 8.42](#log-481).
-- Fingerprint `ae7fd06fbdb60738`.
+- Fingerprint `505745baac08b784`.
 
 ```latex
-Fix a focus and a lift, in \compat\ types over $\Kar(\Cfg)$.
+Fix a focus and a lift, in \slack\ types over $\Kar(\Cfg)$.
 \begin{enumerate}
 \item The series of every proof of a sequent of MELL is a uniform point
   of the sequent. It depends neither on the interpretation, nor on the
@@ -8864,7 +8864,7 @@ Fix a focus $\foc$ and a lift, in \intv\ or \tgt\ types over $\Kar(\Cfg)$.
 
 - Label `cfg:def-comparison`; [sections/s8-configurations.tex:948–972](../sections/s8-configurations.tex#L948); Section 8.4 (Lifts and soundness).
 - Cited by: [Remark 8.26](#log-466).
-- Fingerprint `22edad03208fa79e`.
+- Fingerprint `6e0d323dc3dff0fd`.
 
 ```latex
 Fix a focus $\foc$. A \emph{test comonoid} $\mathbf D = (D, \omega,
@@ -8880,7 +8880,7 @@ that
   \otimes \mathrm{id}))$ and $\Sigma(z \circ (\mathrm{id} \otimes \eta))$
   for every $\eta \in H$, then $\Sigma(z \circ \delta)$.
 \end{enumerate}
-For a \compat\ type $B = (\Phi, V, Y)$, a morphism $r \colon D \to \Phi$
+For a \slack\ type $B = (\Phi, V, Y)$, a morphism $r \colon D \to \Phi$
 is \emph{admissible} when $V(r \circ \eta)$ for every $\eta \in H$ and
 $\Sigma(y \circ r)$ for every $y$ with $Y(y)$. The \emph{comparison lift}
 of $\mathbf D$ is
@@ -8902,11 +8902,11 @@ $\Sigma(t \circ r^\sharp)$ for every admissible $r$.
 - Cites: [Proposition 8.18](#log-458).
 - Cites sections: `cfg:app-extensions`.
 - Cited by: [Proposition 8.24](#log-464), [Theorem 8.25](#log-465).
-- Fingerprint `a7d75909b56382ea`, proofs `53b8630348447e04`.
+- Fingerprint `45e3d18d338c4c4e`, proofs `903e8f92db224fbe`.
 
 ```latex
 For every test comonoid $\mathbf D$, $L_{\mathbf D}$ is a lift to
-\compat\ types. If $H$ is empty, it is the polar lift. If $H$ is not
+\slack\ types. If $H$ is empty, it is the polar lift. If $H$ is not
 empty and $\foc(\varphi \circ \eta)$ for every $\eta \in H$ and every
 $\varphi$ with $\Sigma(\varphi)$, then $\Sigma^\sharp_B \le \pol(V^!)$.
 ```
@@ -8920,10 +8920,10 @@ $\varphi$ with $\Sigma(\varphi)$, then $\Sigma^\sharp_B \le \pol(V^!)$.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.5](#log-129), [Proposition 8.18](#log-458), [Proposition 8.23](#log-463).
 - Cited by: [Example 8.27](#log-467).
-- Fingerprint `b93c0302867204c4`, proofs `88c2afdb7180a044`.
+- Fingerprint `7ac7eb60700a86e8`, proofs `34ae9e19a88a500f`.
 
 ```latex
-Fix a focus and consider the lifts to \compat\ types over $\Kar(\Cfg)$.
+Fix a focus and consider the lifts to \slack\ types over $\Kar(\Cfg)$.
 \begin{enumerate}
 \item For every nonempty family of lifts, giving each ${!A}$ the tests
   that satisfy $T_A$ for every lift of the family gives a lift, their
@@ -8951,11 +8951,11 @@ Fix a focus and consider the lifts to \compat\ types over $\Kar(\Cfg)$.
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.18](#log-458), [Corollary 8.8](#log-451), [Proposition 8.23](#log-463).
 - Cited by: [Remark 8.26](#log-466).
-- Fingerprint `eb5be5f0675f0c1c`, proofs `8e524e669e4ceba7`.
+- Fingerprint `4c492045aa91917d`, proofs `8e524e669e4ceba7`.
 
 ```latex
-Fix a focus and a lift $L$ to \compat\ types over $\Kar(\Cfg)$. For each
-\compat\ type $C = (\Phi_C, U_C, X_C)$, with $L(C) = ({!\Phi_C}, U_C^!,
+Fix a focus and a lift $L$ to \slack\ types over $\Kar(\Cfg)$. For each
+\slack\ type $C = (\Phi_C, U_C, X_C)$, with $L(C) = ({!\Phi_C}, U_C^!,
 T_C)$ (Proposition~\ref{cfg:prop-rigid}(2)), the comonoid $({!\Phi_C},
 \weak, \dup)$, with $H := U_C^!$, the points of $L(C)$, and $\Sigma :=
 T_C$, is a test comonoid, written $\mathbf L(C)$, and $L$ is the meet of
@@ -9053,10 +9053,10 @@ at every focus.
 - Cites: [Proposition 8.15](#log-455), [Theorem 8.20](#log-460), [Theorem 8.3](#log-127).
 - Cites sections: `def:nets`.
 - Cited by: [Proposition 8.29](#log-469).
-- Fingerprint `7b93ef1108e89644`, proofs `ed9db9b3c291d1db`.
+- Fingerprint `6d977f81101394ba`, proofs `27521dbb73036af6`.
 
 ```latex
-Consider \compat\ types over $\Kar(\Cfg)$ and unit-free multiplicative
+Consider \slack\ types over $\Kar(\Cfg)$ and unit-free multiplicative
 linear logic.
 \begin{enumerate}
 \item At every focus, the empty one included, let $\Gamma = {\vdash}
@@ -9088,7 +9088,7 @@ linear logic.
 - Proofs: [sections/s8-configurations.tex:1149–1166](../sections/s8-configurations.tex#L1149).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127), [Lemma 8.16](#log-456), [Theorem 8.21](#log-461), [Theorem 8.20](#log-460), [Theorem 8.28](#log-468).
-- Fingerprint `6f9e36f3ba5b7b1d`, proofs `f55cf57f6f7aae5a`.
+- Fingerprint `6f9e36f3ba5b7b1d`, proofs `bdd39af0b1db76ca`.
 
 ```latex
 At a convex focus, every closed predicate over $\Kar(\Cfg)$ is convex.
@@ -9135,7 +9135,7 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 - Cites: [Theorem 8.20](#log-460), [Theorem 8.32](#log-472), [Proposition 8.18](#log-458), [Lemma A.10](#log-484), [Proposition 8.15](#log-455), [Lemma 8.30](#log-470), [Remark 8.6](#log-450), [Proposition 8.34](#log-474), [Theorem 8.21](#log-461), [Lemma 8.16](#log-456).
 - Cites sections: `cfg:app-extensions`.
 - Cited by: [Theorem 8.32](#log-472).
-- Fingerprint `ea02d6743e9ff066`, proofs `ddde2e465ac55547`.
+- Fingerprint `ea02d6743e9ff066`, proofs `78bbcbdce8baeba9`.
 
 ```latex
 Let $j_1, \dots, j_n \ge 0$ and $k \ge 1$, and let $\alpha^{\otimes k}$
@@ -9157,10 +9157,10 @@ leaves to the atoms of the conclusion.
 - Cites: [Lemma 8.31](#log-471), [Theorem 8.20](#log-460), [Proposition 8.18](#log-458), [Lemma A.10](#log-484), [Proposition 8.15](#log-455), [Lemma 8.30](#log-470), [Remark 8.6](#log-450), [Proposition 8.34](#log-474), [Theorem 8.21](#log-461), [Lemma 8.16](#log-456).
 - Cites sections: `cfg:app-extensions`.
 - Cited by: [Lemma 8.31](#log-471), [Theorem 8.40](#log-480).
-- Fingerprint `40f2208d7f447f00`, proofs `ddde2e465ac55547`.
+- Fingerprint `ce385feed2d051d5`, proofs `78bbcbdce8baeba9`.
 
 ```latex
-Consider \compat\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
+Consider \slack\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
 \begin{enumerate}
 \item At every focus and for every lift, $Q_m$ is the only uniform point
   of ${!\alpha} \vdash \alpha^{\otimes m}$, and the series of each of its
@@ -9178,7 +9178,7 @@ Consider \compat\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
 
 - Label `cfg:rem-count-sharp`; [sections/s8-configurations.tex:1287–1297](../sections/s8-configurations.tex#L1287); Section 8.6 (Copies and the count lift).
 - Status: by hand, proof in the paper
-- Fingerprint `06b14e00f8cbcda2`.
+- Fingerprint `89f5a6e7170716a0`.
 
 ```latex
 At the focus $\eqto{\zs}$ and at the empty focus, $\frac12 (\der^{(2)}
@@ -9187,7 +9187,7 @@ for the count lift that is the series of no proof, as the $\der^{(2)}
 \cdot w^k$ have pairwise disjoint supports. It sends each $u_2$ to $u$. At $\eqto{\zs}$, for a test
 $x$ of $A$ and an admissible $r$, the reading $x \circ \frac12 (\der^{(2)} +
 \der^{(2)} \cdot w) \circ r^\sharp$ has the total $x \circ u = \zs$ for a point $u$,
-so all its grades are $\zs$. At the empty focus a \compat\ type has no
+so all its grades are $\zs$. At the empty focus a \slack\ type has no
 point or no test; if $A$ has no point, no family into ${!A}$ is
 admissible, and every test of ${!!A}$ is allowed.
 ```
@@ -9199,10 +9199,10 @@ admissible, and every test of ${!!A}$ is allowed.
 - Label `cfg:prop-no-points`; [sections/s8-configurations.tex:1305–1319](../sections/s8-configurations.tex#L1305); Section 8.6 (Copies and the count lift).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 8.31](#log-471), [Theorem 8.32](#log-472).
-- Fingerprint `f5095ade8445a385`.
+- Fingerprint `bce518034af4519b`.
 
 ```latex
-Consider \compat\ types over $\Kar(\Cfg)$.
+Consider \slack\ types over $\Kar(\Cfg)$.
 \begin{enumerate}
 \item At every focus and for every lift, ${!(\alpha \tp \beta)} \vdash
   {!\alpha} \tp {!\beta}$, $\alpha \vdash {!\alpha}$, $\alpha \vdash
@@ -9239,10 +9239,10 @@ of depth $d$.
 - Label `cfg:thm-four-lifts`; [sections/s8-configurations.tex:1369–1389](../sections/s8-configurations.tex#L1369); Section 8.7 (Every lift at once).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460).
-- Fingerprint `fecfa1f50d5ea4e0`.
+- Fingerprint `a9de8e6dfebc61e7`.
 
 ```latex
-Consider \compat\ types over $\Kar(\Cfg)$, at a focus that accepts
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
 $\lambda\emptyconf$ for some $0 < \lambda < \infty$, as every focus of
 Table~\ref{copying:table-foci} does, and a morphism $f \colon {!!A} \to
 {!A}$ of $\Kar(\Cfg)$. The following are equivalent:
@@ -9269,10 +9269,10 @@ Theorem~\ref{cfg:thm-sound}(3).
 
 - Label `cfg:thm-one-lift`; [sections/s8-configurations.tex:1409–1421](../sections/s8-configurations.tex#L1409); Section 8.7 (Every lift at once).
 - Status: by hand, proof in the paper
-- Fingerprint `1836e551c26573d3`.
+- Fingerprint `0a3efa0feecce494`.
 
 ```latex
-Consider \compat\ types over $\Kar(\Cfg)$, at a focus that accepts
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
 pairwise distinct scalars $c_{\mathbb{N}}$, $c_{\mathrm{cap}}$,
 $c_{\mathrm{tan}}$ and $c_{\mathrm{six}}$ other than $\zs$, with
 $c_{\mathrm{tan}}$ finite. Let $L_M$ be the meet of the comparison lifts
@@ -9291,10 +9291,10 @@ scalars.
 
 - Label `cfg:thm-single-lifts`; [sections/s8-configurations.tex:1438–1459](../sections/s8-configurations.tex#L1438); Section 8.7 (Every lift at once).
 - Status: by hand, proof in the paper
-- Fingerprint `8840b2629db6ad70`.
+- Fingerprint `f3df022e46b4af38`.
 
 ```latex
-Consider \compat\ types over $\Kar(\Cfg)$ and the sequent ${!!\alpha}
+Consider \slack\ types over $\Kar(\Cfg)$ and the sequent ${!!\alpha}
 \vdash {!\alpha}$. Say that a lift has \emph{zero-copy tests} when every
 test $t$ of every ${!A}$ with $c := t \circ J_0 \ne \zs$ has $(t - c
 \cdot \weak) \circ u^! = \zs$ for every point $u$ of $A$; $c \cdot
@@ -9322,10 +9322,10 @@ test $t$ of every ${!A}$ with $c := t \circ J_0 \ne \zs$ has $(t - c
 
 - Label `cfg:thm-deeper`; [sections/s8-configurations.tex:1468–1490](../sections/s8-configurations.tex#L1468); Section 8.7 (Every lift at once).
 - Status: by hand, proof in the paper
-- Fingerprint `a9a3c055cc0ef7ba`.
+- Fingerprint `dfae19ca73d63adb`.
 
 ```latex
-Consider \compat\ types over $\Kar(\Cfg)$, at a focus that accepts
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
 $\lambda\emptyconf$ for some $0 < \lambda < \infty$, and let $d \ge 3$.
 \begin{enumerate}
 \item The series $H_0 := \sum_m J_m \circ Q_{T_m}$ with $T_m := (\ell^m,
@@ -9470,10 +9470,10 @@ proof of a sequent is the series of a cut-free proof of it.
 - Label `cfg:thm-gustave`; [sections/s8-configurations.tex:1664–1684](../sections/s8-configurations.tex#L1664); Section 8.9 (The additives).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.41](#log-130), [Theorem 8.5](#log-129).
-- Fingerprint `e6379960b1928a6c`.
+- Fingerprint `bab9f67a26012e2c`.
 
 ```latex
-Fix any focus, the empty one included, and consider \compat\ types over
+Fix any focus, the empty one included, and consider \slack\ types over
 $\Kar(\Cfg)$, with the additives of
 Proposition~\ref{copying:prop-additives}. For atoms $\alpha$ and $\beta$,
 let $\gamma := \alpha^* \tp \beta^*$ and

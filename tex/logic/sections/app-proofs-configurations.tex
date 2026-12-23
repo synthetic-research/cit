@@ -821,7 +821,7 @@ $s^\sharp$ for the comonoid $(I, \emptyconf, \emptyconf)$
 $\emptyconf$; so its components are $s^{\otimes k} = s^k$. \qed
 
 % ---------------------------------------------------------------------------
-\subsubsection{Proof of Proposition~\ref{cfg:prop-compatible}}\label{cfg:app-compatible}
+\subsubsection{Proof of Proposition~\ref{cfg:prop-slack}}\label{cfg:app-slack}
 % ---------------------------------------------------------------------------
 
 Composition in $\Cfg$, $\E_S[Z \cdot Z']$, is symmetric in its two
@@ -831,7 +831,7 @@ points $u$, $v$ and a morphism $z \colon \Psi \otimes \Phi \to I$, $z \circ
 (u \cdot v) = (z \circ (u \otimes \mathrm{id})) \circ v = (z \circ
 (\mathrm{id} \otimes v)) \circ u$, by functoriality of the tensor.
 
-(1) \emph{Types.} $A \ctp B$ is a \compat\ type: a point $u \cdot v$ and a
+(1) \emph{Types.} $A \ctp B$ is a \slack\ type: a point $u \cdot v$ and a
 test $z$ meet in $(z \circ (u \otimes \mathrm{id})) \circ v$, a test of
 $B$ applied to a point of $B$. $\cunitp$ is one, as its point
 $\emptyconf$ meets a test $s$ in $s$. \emph{Maps.} For maps $f \colon A
@@ -1027,8 +1027,8 @@ proof, and the \emph{closure lemma}:
 \subsubsection{Proof of Proposition~\ref{cfg:prop-rigid}(3)}\label{cfg:app-polar-lift}
 % ---------------------------------------------------------------------------
 
-\emph{\Compat\ types.} The points of ${!A}$ are $U^!$ and its tests are
-$\pol(U^!)$, so ${!A}$ is a \compat\ type. By the facts above, each
+\emph{\Slack\ types.} The points of ${!A}$ are $U^!$ and its tests are
+$\pol(U^!)$, so ${!A}$ is a \slack\ type. By the facts above, each
 structure map and each ${!g}$ sends the points of its source to points of
 its target: for instance $\dup \circ u^! = u^! \cdot u^!$, a point of
 ${!A} \ctp {!A}$, and $\dig \circ u^! = (u^!)^!$, a point of ${!!A}$. For
@@ -1219,12 +1219,12 @@ $2$ is $\emptyconf$, not $\zs$. \qed
 % ---------------------------------------------------------------------------
 
 \emph{The series of a proof.} Each kind is $*$-autonomous
-(Proposition~\ref{cfg:prop-compatible}(1),
+(Proposition~\ref{cfg:prop-slack}(1),
 Lemma~\ref{cfg:lem-closure-kinds}(6)), and a lift is a linear exponential
 comonad on it (Proposition~\ref{cfg:prop-rigid}(1)). Such a category
 interprets each proof of a sequent by a map from the unit to the type of
 the sequent \cite[p.~36 and \S7.4]{Mellies2009}, and a map from the unit
-is a point (Proposition~\ref{cfg:prop-compatible}(4)), a guaranteed point
+is a point (Proposition~\ref{cfg:prop-slack}(4)), a guaranteed point
 in the \intv\ and \tgt\ kinds (Lemma~\ref{cfg:lem-closure-kinds}). The
 forgetful functor carries the structure of the kind and the lift to those
 of $\Kar(\Cfg)$ and its free exponential, and the renamings of packed
@@ -1253,9 +1253,9 @@ tensor of the two maps with $\mu \cdot \mathrm{id} \colon P \otimes Q \to
 P \parr Q$, where $\otimes$ and $\parr$ are the tensor and par of the
 kind; the induction goes through whenever $\mu \cdot \mathrm{id}$ is a
 map for all types $P$ and $Q$. At $\eqto{\lambda\emptyconf}$, in
-\compat\ types, this is Proposition~\ref{cfg:prop-compatible}(3) with
+\slack\ types, this is Proposition~\ref{cfg:prop-slack}(3) with
 $\mu = \lambda^{-1}\emptyconf$, and with the nullary rule read as
-$\lambda\emptyconf$ both rules are sound. At the empty focus, a \compat\
+$\lambda\emptyconf$ both rules are sound. At the empty focus, a \slack\
 type has no point or no test, as no scalar is accepted; if $u \cdot v$ is
 a point of $P \ctp Q$, then $P$ and $Q$ have no test, and $\mu \cdot u
 \cdot v$ is a map $P^* \to Q$, a point of $P \ctm Q$; if $x \cdot y$ is a
@@ -1281,11 +1281,11 @@ whose type, for types $A$ and $B$ of $\alpha$ and $\beta$, has as points
 the maps $A \otimes B \to A \parr B$. Each such map sends the point $u
 \cdot v$ of $A \otimes B$ to a point of $A \parr B$.
 
-In \compat\ types, with $A = ((\{\sy a\}, e^{w_{\sy a}}), \eqto{u}, X)$,
-$X$ satisfied by the $f \cdot t_{\sy a}$ with $\foc(f)$, a \compat\ type,
+In \slack\ types, with $A = ((\{\sy a\}, e^{w_{\sy a}}), \eqto{u}, X)$,
+$X$ satisfied by the $f \cdot t_{\sy a}$ with $\foc(f)$, a \slack\ type,
 and $B = ((\{\sy b\}, e^{w_{\sy b}}), \eqto{v}, \false)$, a point of $A
 \ctm B$ is a map $g \colon A^* \to B$
-(Proposition~\ref{cfg:prop-compatible}(4)), and $g \circ (f \cdot
+(Proposition~\ref{cfg:prop-slack}(4)), and $g \circ (f \cdot
 t_{\sy a}) = f \cdot w$, with $w := g \circ t_{\sy a}$, must be $v$ for
 every accepted $f$. If $s \cdot w = v$ for a scalar $s$ and a series $w$
 on $\{\sy b\}$, then $s = \sigma\emptyconf$ and $w = \sigma^{-1} v$ for
@@ -1349,7 +1349,7 @@ Theorem~\ref{cfg:thm-sound-closure}(4). \qed
 \subsubsection{Proof of Proposition~\ref{cfg:prop-comparison}}\label{cfg:app-comparison}
 % ---------------------------------------------------------------------------
 
-Write $L := L_{\mathbf D}$. Each ${!B}$ is a \compat\ type by its polar
+Write $L := L_{\mathbf D}$. Each ${!B}$ is a \slack\ type by its polar
 conjunct. The structure maps and the ${!g}$ send promotions of points to
 promotions of points, or to their products (\S\ref{cfg:app-extensions});
 this gives the point conditions, and the polar conjunct of each test
@@ -1404,7 +1404,7 @@ r^\sharp \circ \eta)$, and $r^\sharp \circ \eta = v^!$ by (C2). \qed
 (1) All lifts give ${!A}$ the points $U^!$
 (Proposition~\ref{cfg:prop-rigid}(2)), and the meet $M$ of a family
 $(L_i)$ gives it the tests satisfying every $T^i_A$; as $U^! \le
-\pol(T^i_A)$, ${M(A)}$ is a \compat\ type. The point conditions do not
+\pol(T^i_A)$, ${M(A)}$ is a \slack\ type. The point conditions do not
 depend on the lift. For the test conditions: a test of $A$ or of
 $\cunitp$ composed with $\der$ or $\weak$ satisfies each $T^i_A$; a test
 of $M(A')$ composed with ${!g}$ satisfies each $T^i_A$; a test of $M(A)
@@ -1419,7 +1419,7 @@ tests of a tensor $M(A) \ctp M(B)$ are those whose sections satisfy every
 $T^i$. The polar lift belongs to every family of all lifts, so the meet of
 all lifts exists.
 
-(2) $T_A \le \pol(P_A) = \pol(U^!)$, as ${!A}$ is a \compat\ type.
+(2) $T_A \le \pol(P_A) = \pol(U^!)$, as ${!A}$ is a \slack\ type.
 
 (3) Let $C = (\Phi, U, X)$. If $U$ holds of some point, $T_C \le
 \pol(U^!)$, which is $\false$ at the empty focus. If not, $L(C)$ has no
@@ -1530,7 +1530,7 @@ Each leaf $l$ of a sequent carries its own symbol $\sy a_l$; a leaf is
 \emph{positive} or \emph{negative} as it is an atom $\alpha$ or a dual
 atom $\alpha^*$. A \emph{leaf test} is a test of the atom's type at a positive leaf
 and a point of it at a negative leaf. By
-Proposition~\ref{cfg:prop-compatible}(1) and~(4), the tests of a par are
+Proposition~\ref{cfg:prop-slack}(1) and~(4), the tests of a par are
 the products of tests, the points of a tensor are the products of points,
 its tests are the maps from one factor to the dual of the other, and a
 series is a point of a sequent exactly when, for each component and all
@@ -1589,7 +1589,7 @@ e^{[\sy a^+(y)]}$ and $T := e^{-1} e^{[\sy a^-(y)]}$. A test
 $e^{[\sy a^-(t')]}$ meets $e^{[\sy a^+(t)]}$, when $t$ and $t'$ unify,
 through $n!$ bijections at size $n$, so in $\sum_n n! / (n!)^2 \,
 \emptyconf = e\emptyconf$; and $[\sy a^-(c_0)]^k$ meets $e^{[\sy
-a^+(c_0)]}$ in $\emptyconf$. So these are \compat\ types at
+a^+(c_0)]}$ in $\emptyconf$. So these are \slack\ types at
 $\eqto{\emptyconf}$:
 \begin{leftdisplay}
 &P_{\mathrm f} := (\{P\}, \{T\}), \quad P_0 := (\{e^{[\sy a^+(c_0)]}\},
@@ -1686,7 +1686,7 @@ $c = 1 - \chi$, by counting leaves, tensors and pars. So the uniform
 points at $\eqto{\lambda\emptyconf}$ are $\lambda^{1 - \chi}$ times those
 at $\eqto{\emptyconf}$.
 
-\emph{(2).} A type \compat\ at a focus is \compat\ at every larger one,
+\emph{(2).} A type \slack\ at a focus is \slack\ at every larger one,
 and maps do not depend on the focus, so the uniform points at a focus
 $\foc$ are among those at each $\eqto{s}$ with $\foc(s)$. Let $\foc$
 accept $\lambda\emptyconf$ and another scalar $s$; by~(3) a uniform $f$ is
@@ -1700,7 +1700,7 @@ Theorem~\ref{cfg:thm-sound}(4). Interpret every atom by the \emph{ladder}
 $\mathrm{Lad}_s := ((\{\sy a\}, e^{w_{\sy a}}), \{p_i\}, \{q_j\})$, with
 pairwise distinct ground terms $c_{ij}$, $i, j \in \mathbb{Z}$, $p_i :=
 \sum_j s^{[i > j]} [\sy a^+(c_{ij})]$ and $q_j := \sum_i s^{[i \le j]}
-[\sy a^-(c_{ij})]$; as $q_j \circ p_i = s$, it is \compat\ at $\eqto{s}$.
+[\sy a^-(c_{ij})]$; as $q_j \circ p_i = s$, it is \slack\ at $\eqto{s}$.
 Read the code $c_{ij}$ as the pair $(P, T) := (i, j)$ at a positive leaf
 and $(j + 1, i)$ at a negative one: a leaf point fixes $P$ and has the
 weight $s^{[P > T]}$ at each $T$, a leaf test fixes $T$ and has the weight
@@ -1749,7 +1749,7 @@ $\alpha^*$ is dual, and at the outputs $\alpha^* \tp \alpha^*$ and
 $\alpha \tp \alpha$, $c$ contains a factor $u_0 \cdot x_0 = \zs$. So
 $e^\pi + \sigma$ is uniform, and for $\sigma = \emptyconf$ it is no
 multiple of $e^\pi$, by its weights at $\emptyconf$ and at a wire.
-At the empty focus a \compat\ type has no point or no test, and each
+At the empty focus a \slack\ type has no point or no test, and each
 output of the sequent leaves a component with no tests among the tested
 ones; so every series is uniform. \qed
 
@@ -1878,7 +1878,7 @@ hypotheses of the children of each node by one: derelict each and
 contract them, or weaken one in for a node without children.
 
 \emph{Theorem~\ref{cfg:thm-count-depth}(1).} For every series $u$ on
-$\{\sy a\}$, the type $(A, \eqto{u}, \false)$ is \compat\ at every focus,
+$\{\sy a\}$, the type $(A, \eqto{u}, \false)$ is \slack\ at every focus,
 and its image under $d$ applications of a lift has the single point
 $u_d$ (Proposition~\ref{cfg:prop-rigid}(2)). So a uniform point $h$
 satisfies $h \circ u_d = u^{\otimes m}$, and Lemma~\ref{cfg:lem-wires}
@@ -1901,11 +1901,11 @@ A complete matching needs equal sizes, and is solvable only between equal
 ground terms, through $r!$ bijections; so $\nu_i \circ \varpi_j$ is
 $\emptyconf$ if $i = j$ and $\zs$ otherwise. With $\varpi := \sum_i \varpi_i$,
 the \emph{probe} $A_{\mathrm{pr}} := (A, \eqto{\varpi}, X)$, with $X$
-satisfied by the $c \cdot \nu_i$, is \compat. For a word $w \in \{0, \dots,
+satisfied by the $c \cdot \nu_i$, is \slack. For a word $w \in \{0, \dots,
 m\}^m$, $x_w := c \cdot (\nu_{w_1} \otimes \dots \otimes \nu_{w_m})$ is a test
 of $A_{\mathrm{pr}}^{\otimes m}$, in any bracketing, by induction: a
 section at the point $\varpi^{\otimes k}$ of a factor multiplies by the
-$\nu_{w_i} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-compatible}(1)).
+$\nu_{w_i} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-slack}(1)).
 
 \emph{Pieces.} A labelled tree is a tree with a label in $\{0, \dots,
 m\}$ on each leaf; its shape forgets the order of the lists. For the
@@ -2007,7 +2007,7 @@ u_2$ by~(C4); so $h = \sum_T J_T \circ Q_T \circ h = \sum_T J_T \circ Q_T
 \circ \dig = \dig$. (3) For an accepted $s$, $s \cdot \weak$ is a test of
 ${!(A^*)}$, as $\weak$ is a map to the unit
 (Theorems~\ref{cfg:thm-sound}(1) and~\ref{cfg:thm-sound-closure}(1)) and
-$s$ is a test of the unit (Proposition~\ref{cfg:prop-compatible}(2) and
+$s$ is a test of the unit (Proposition~\ref{cfg:prop-slack}(2) and
 Lemma~\ref{cfg:lem-closure-kinds}(3)); so it is a point of ${?A}$. A
 cut-free proof of ${\vdash} {?\alpha}$ would hold no formula but ${?\alpha}$
 and $\alpha$, so no axiom; and cut elimination \cite{Girard1987} leaves

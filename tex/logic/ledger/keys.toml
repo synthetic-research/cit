@@ -895,7 +895,7 @@ label = "cfg:def-types"
 label = "cfg:def-closure-types"
 
 [LOG-455]
-label = "cfg:prop-compatible"
+label = "cfg:prop-slack"
 
 [LOG-456]
 label = "cfg:lem-closure-kinds"

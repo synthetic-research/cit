@@ -366,7 +366,7 @@ series of $t[u/x]$ is that of $t$ executed with that of $u$ on the
 symbols of the type of $x$, and two terms of one typing have the same
 series exactly when they are $\beta\eta$-equal
 (Theorem~\ref{proofs:thm:linear-terms}); at every focus that accepts
-$\emptyconf$, with \compat\ types, and at $\Fe$, with \intv\ types, the
+$\emptyconf$, with \slack\ types, and at $\Fe$, with \intv\ types, the
 uniform points of the sequent of a typing are exactly the series of its
 terms (Corollary~\ref{proofs:cor:linear-terms}). With the tensor and
 without units, the three facts on series still hold, and
@@ -470,12 +470,12 @@ comonoid of Theorem~\ref{thm:exponential}, with an averaged decoder
 (Theorems~\ref{copying:thm-biproducts} and~\ref{copying:thm-lafont}).
 The types carry over, with a tensor built from products of points; at
 every focus the three kinds form $*$-autonomous categories
-(Proposition~\ref{cfg:prop-compatible} and
+(Proposition~\ref{cfg:prop-slack} and
 Lemma~\ref{cfg:lem-closure-kinds}), and MELL is sound in each kind, at
 every focus and for every lift (Theorems~\ref{cfg:thm-sound}
 and~\ref{cfg:thm-sound-closure}). So the question can be asked again
 (Section~\ref{sec:configurations}). For multiplicative linear logic
-without units, \compat\ types characterise the proof nets at every focus
+without units, \slack\ types characterise the proof nets at every focus
 that accepts an invertible scalar $\lambda\emptyconf$ and some other
 scalar, and the mix nets, each with a scalar factor fixed by the net, at
 the foci $\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). In
@@ -493,7 +493,7 @@ a predicate on its tests that respects its counit and comultiplication,
 gives a lift, which keeps the tests of ${!B}$ that pass this predicate
 after every admissible morphism from the comonoid to $B$, promoted
 (Proposition~\ref{cfg:prop-comparison}); and every lift is a meet of such
-lifts (Theorem~\ref{cfg:thm-every-lift}). In \compat\ types, the lift
+lifts (Theorem~\ref{cfg:thm-every-lift}). In \slack\ types, the lift
 that counts copies characterises ${!^d\alpha} \vdash \alpha^{\otimes m}$
 for all $d, m \ge 1$, at every focus that accepts a scalar other than
 $\zs$ (Theorem~\ref{cfg:thm-count-depth}). One lift at a time is not always
@@ -526,7 +526,7 @@ The additives come last. Over $\Kar(\Cfg)$ they are a product and a
 coproduct of types in each kind, and at every focus that rejects the
 empty series, $A \with B \ne A \oplus B$ for \tgt\ types $A$ and $B$
 whenever $A$ has a point and $B$ a test
-(Proposition~\ref{copying:prop-additives}). For \compat\ types they end
+(Proposition~\ref{copying:prop-additives}). For \slack\ types they end
 the question with a negative answer. Hughes and van Glabbeek give a proof
 structure of five linkings, built from Gustave's function, that satisfies
 the resolution and multiplicative conditions of their correctness
@@ -535,7 +535,7 @@ of any cut-free proof \cite[\S4.6.1, pp.~22--24]{HughesVanGlabbeek2005}.
 Its series sum to a uniform point of its sequent at every focus, and no
 positive weighting of them is the series of a proof, with or without
 cuts (Theorem~\ref{cfg:thm-gustave} and
-Lemma~\ref{cfg:lem-mall-cut}); so at no focus do \compat\ types
+Lemma~\ref{cfg:lem-mall-cut}); so at no focus do \slack\ types
 characterise the proofs of multiplicative additive linear logic without
 units. Whether
 \tgt\ types exclude this point at some focus is open
@@ -606,7 +606,7 @@ characterisation of ${!^d\alpha} \vdash \alpha^{\otimes m}$ by the lift
 that counts copies; the obstructions of each single lift on ${!!\alpha}
 \vdash {!\alpha}$ at a focus $\eqto{\lambda\emptyconf}$ and of the four
 lifts one exponential deeper; and the uniform point given by Gustave's
-function in \compat\ types. Several of Eng
+function in \slack\ types. Several of Eng
 and Seiller's
 typing statements \cite[\S6]{EngSeiller2022} fail as printed; the
 counterexamples are in a companion note \cite{SourcesNote}.

@@ -17,13 +17,13 @@ every lift (Theorems~\ref{cfg:thm-sound}
 and~\ref{cfg:thm-sound-closure}).
 
 The question of this paper then has new answers, all over $\Kar(\Cfg)$.
-For multiplicative linear logic without units, \compat\ types
+For multiplicative linear logic without units, \slack\ types
 characterise the proof nets at every focus that accepts an invertible
 scalar $\lambda\emptyconf$ and some other scalar, and the mix nets at the
 foci $\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). For the
 exponential, a lift is no longer one choice among unrelated ones: every
 lift is a meet of lifts read off commutative comonoids
-(Theorem~\ref{cfg:thm-every-lift}). In \compat\ types, the lift that
+(Theorem~\ref{cfg:thm-every-lift}). In \slack\ types, the lift that
 counts copies characterises ${!^d\alpha} \vdash \alpha^{\otimes m}$ for
 all $d$ and $m$ at every focus that accepts a scalar other than $\zs$
 (Theorem~\ref{cfg:thm-count-depth}). No lift alone characterises
@@ -38,7 +38,7 @@ characterises this sequent and every ${!^d\alpha} \vdash \alpha$
 suffice on ${!^d\alpha} \vdash {!\alpha}$
 (Theorem~\ref{cfg:thm-deeper}). The \intv\ and \tgt\ types fail for
 every lift at every focus (Theorem~\ref{cfg:thm-closure-kinds}). Lastly
-the additives: they are a product and a coproduct, and in \compat\ types
+the additives: they are a product and a coproduct, and in \slack\ types
 Gustave's function, which no proof of multiplicative additive linear
 logic has, is a uniform point at every focus
 (Theorem~\ref{cfg:thm-gustave}). Subsections~\ref{cfg:category}
@@ -625,16 +625,16 @@ Definition~\ref{def:tensors} gives the unit the point $\zs$, which meets
 every test in $\zs$; at a nonempty focus that rejects $\zs$ that unit is
 no type, so the tensor and the unit are defined anew.
 
-\begin{definition}[\Compat\ types over $\Kar(\Cfg)$]\label{cfg:def-types}
-Fix a focus $\foc$ on the scalars of $\Cfg$. For \compat\ types $A =
+\begin{definition}[\Slack\ types over $\Kar(\Cfg)$]\label{cfg:def-types}
+Fix a focus $\foc$ on the scalars of $\Cfg$. For \slack\ types $A =
 (\Psi, U, X)$ and $B = (\Phi, V, Y)$ on objects of $\Kar(\Cfg)$, let
 \begin{leftdisplay}
-&A \ctp B := (\Psi \otimes \Phi,\ U \cdot V,\ \CatC(A, B^*)),\\
+&A \ctp B := (\Psi \otimes \Phi,\ U \cdot V,\ \CatS(A, B^*)),\\
 &A \ctm B := (A^* \ctp B^*)^*, \qquad \cunitp := ((I, \emptyconf),
   \eqto{\emptyconf}, \foc), \qquad \cunitm := (\cunitp)^*.
 \end{leftdisplay}
 Here $U \cdot V$ is satisfied by the products $u \cdot v$ with $U(u)$ and
-$V(v)$, and $\CatC(A, B^*)$ by the morphisms $z \colon \Psi \otimes \Phi
+$V(v)$, and $\CatS(A, B^*)$ by the morphisms $z \colon \Psi \otimes \Phi
 \to I$ that are maps $A \to B^*$, as in Definition~\ref{def:tensors}: $z
 \circ (u \otimes \mathrm{id})$ is a test of $B$ for every point $u$ of
 $A$, and $z \circ (\mathrm{id} \otimes v)$ a test of $A$ for every point
@@ -678,10 +678,10 @@ Table~\ref{copying:table-foci} under multiplication.}
 \label{cfg:tab-stab}
 \end{table}
 
-\begin{proposition}[\Compat\ types over $\Kar(\Cfg)$]\label{cfg:prop-compatible}
+\begin{proposition}[\Slack\ types over $\Kar(\Cfg)$]\label{cfg:prop-slack}
 \leavevmode
 \begin{enumerate}
-\item At every focus, the \compat\ types over $\Kar(\Cfg)$ and their maps
+\item At every focus, the \slack\ types over $\Kar(\Cfg)$ and their maps
   form a $*$-autonomous category with $\ctp$, $\cunitp$ and $A \mapsto
   A^*$, and the forgetful functor to $\Kar(\Cfg)$ is faithful and strict
   symmetric monoidal.
@@ -754,7 +754,7 @@ Theorem~\ref{thm:exponential}.
 \begin{definition}[Interpretations and lifts over $\Kar(\Cfg)$]\label{cfg:def-lifts}
 Definitions~\ref{def:uniform} and~\ref{copying:def-lift} and the
 conventions of Section~\ref{copying:mell} apply over $\Kar(\Cfg)$, in
-\compat\ types. They use $\ctp$ and $\cunitp$ of
+\slack\ types. They use $\ctp$ and $\cunitp$ of
 Definition~\ref{cfg:def-types}, the exponential of
 Corollary~\ref{cfg:cor-free-exponential} in place of that of
 Theorem~\ref{thm:exponential}, and each atom on $(\{\sy a\}, e^{w_{\sy
@@ -764,7 +764,7 @@ renames the packed symbols of the cut formula in one premise to those in
 the other. These renamings fix all other symbols, so they carry types,
 maps and structure maps to types, maps and structure maps. An
 intuitionistic sequent $\Gamma \vdash C$ stands for $\vdash \Gamma^*, C$,
-as in Section~\ref{copying:positive}. For \compat\ types we write ${!A} =
+as in Section~\ref{copying:positive}. For \slack\ types we write ${!A} =
 ({!\Psi}, P_A, T_A)$: a lift chooses the predicates $P_A$ and $T_A$, with
 $P_A \le \pol(T_A)$; and ${?A} := ({!(A^*)})^*$. For a predicate $U$ on
 the points of $\Psi$, $U^!$ is satisfied by the promotions $u^!$ with
@@ -777,16 +777,16 @@ with fewer tests is smaller; in these kinds, a lift is smaller when its
 ends are larger.
 \end{definition}
 
-\begin{proposition}[Lifts are comonads, and points of \compat\ types are rigid]\label{cfg:prop-rigid}
+\begin{proposition}[Lifts are comonads, and points of \slack\ types are rigid]\label{cfg:prop-rigid}
 Fix a focus and a lift to a kind.
 \begin{enumerate}
 \item The lift is a linear exponential comonad on the kind, which the
   functor that forgets the predicates carries to that of
   Corollary~\ref{cfg:cor-free-exponential}.
-\item For \compat\ types, the points of ${!A}$ are exactly the promotions
+\item For \slack\ types, the points of ${!A}$ are exactly the promotions
   of the points of $A$: $P_A = U^!$.
 \item At every focus each kind has a lift: the \emph{polar lift}, with
-  $T_A := \pol(U^!)$, to \compat\ types; $A \mapsto ({!\Psi},
+  $T_A := \pol(U^!)$, to \slack\ types; $A \mapsto ({!\Psi},
   \cl(U^!), \pol(U^!))$ to \tgt\ types; and $\ival{U}{U'} \mapsto
   \ival{\cl(U^!)}{\cl(U^!)}$ to \intv\ types.
 \end{enumerate}
@@ -797,12 +797,12 @@ Fix a focus and a lift to a kind.
 (1) The equations of a linear exponential comonad hold in $\Kar(\Cfg)$
 (Corollary~\ref{cfg:cor-free-exponential}), and the forgetful functor is
 faithful and keeps the tensor and the unit
-(Proposition~\ref{cfg:prop-compatible}(1),
+(Proposition~\ref{cfg:prop-slack}(1),
 Lemma~\ref{cfg:lem-closure-kinds}(6)); the requirement that a morphism of
 coalgebras between free coalgebras be one of comonoids is an equation
 too. (2) The unit $\cunitp$ has the single point $\emptyconf$. A point
 $v$ of ${!A}$ is a map $\cunitp \to {!A}$
-(Proposition~\ref{cfg:prop-compatible}(4)); as $\weak$ and $\dup$ are
+(Proposition~\ref{cfg:prop-slack}(4)); as $\weak$ and $\dup$ are
 maps, $\weak \circ v = \emptyconf$ and $\dup \circ v = v_1 \cdot v_2$
 for points $v_1$ and $v_2$ of ${!A}$, and the counit laws give $v_1 = v
 = v_2$. So $v$ is a morphism of comonoids from $(I, \emptyconf,
@@ -859,10 +859,10 @@ be satisfied by the $x$ with $S(x_k)$ for every $k$.
   already for ${!\unitp}$, by~(5).
 \item At the empty focus, the polar lift is the only lift, in both kinds.
 \item At every focus of Table~\ref{copying:table-foci} and at the empty
-  focus, the points $\true^!$ that every lift to \compat\ types gives
+  focus, the points $\true^!$ that every lift to \slack\ types gives
   ${!A}$ for $A = ((I, \emptyconf), \true, \pol(\true))$
   (Proposition~\ref{cfg:prop-rigid}(2)) do not form a closed predicate;
-  so no lift to \compat\ types is a lift to \intv\ or \tgt\ types.
+  so no lift to \slack\ types is a lift to \intv\ or \tgt\ types.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -874,7 +874,7 @@ end; the closed form $P_A = \cl(U^!)$ holds for the polar lift but not for
 the least one.
 
 \begin{theorem}[MELL is sound over $\Kar(\Cfg)$]\label{cfg:thm-sound}
-Fix a focus and a lift, in \compat\ types over $\Kar(\Cfg)$.
+Fix a focus and a lift, in \slack\ types over $\Kar(\Cfg)$.
 \begin{enumerate}
 \item The series of every proof of a sequent of MELL is a uniform point
   of the sequent. It depends neither on the interpretation, nor on the
@@ -933,13 +933,13 @@ No cut elimination is used here either; the proof is in
 Appendix~\ref{cfg:app-sound}. In each of the three kinds, then, the
 binary mix rule has a sound reading exactly when there is a map from the
 unit of the par to the unit of the tensor, and then that map times the
-product is one: in \compat\ types only at the empty focus and at the
+product is one: in \slack\ types only at the empty focus and at the
 $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$
-(Proposition~\ref{cfg:prop-compatible}(3)); in the \intv\ and \tgt\
+(Proposition~\ref{cfg:prop-slack}(3)); in the \intv\ and \tgt\
 kinds wherever $\foc(\mu \cdot s \cdot t)$ for some $\mu$ and all
 accepted $s$ and $t$.
 
-In \compat\ types the points of ${!B}$ are fixed by
+In \slack\ types the points of ${!B}$ are fixed by
 Proposition~\ref{cfg:prop-rigid}(2), and a lift is its choice of tests.
 The lifts used below are all built in one way: a commutative comonoid
 $D$ stands in for ${!B}$, and the tests of ${!B}$ are those that every
@@ -959,7 +959,7 @@ that
   \otimes \mathrm{id}))$ and $\Sigma(z \circ (\mathrm{id} \otimes \eta))$
   for every $\eta \in H$, then $\Sigma(z \circ \delta)$.
 \end{enumerate}
-For a \compat\ type $B = (\Phi, V, Y)$, a morphism $r \colon D \to \Phi$
+For a \slack\ type $B = (\Phi, V, Y)$, a morphism $r \colon D \to \Phi$
 is \emph{admissible} when $V(r \circ \eta)$ for every $\eta \in H$ and
 $\Sigma(y \circ r)$ for every $y$ with $Y(y)$. The \emph{comparison lift}
 of $\mathbf D$ is
@@ -973,14 +973,14 @@ $\Sigma(t \circ r^\sharp)$ for every admissible $r$.
 
 \begin{proposition}[Comparison lifts are lifts]\label{cfg:prop-comparison}
 For every test comonoid $\mathbf D$, $L_{\mathbf D}$ is a lift to
-\compat\ types. If $H$ is empty, it is the polar lift. If $H$ is not
+\slack\ types. If $H$ is empty, it is the polar lift. If $H$ is not
 empty and $\foc(\varphi \circ \eta)$ for every $\eta \in H$ and every
 $\varphi$ with $\Sigma(\varphi)$, then $\Sigma^\sharp_B \le \pol(V^!)$.
 \end{proposition}
 % status: by hand, proof in the paper
 
 \begin{proposition}[Meets of lifts]\label{cfg:prop-meets}
-Fix a focus and consider the lifts to \compat\ types over $\Kar(\Cfg)$.
+Fix a focus and consider the lifts to \slack\ types over $\Kar(\Cfg)$.
 \begin{enumerate}
 \item For every nonempty family of lifts, giving each ${!A}$ the tests
   that satisfy $T_A$ for every lift of the family gives a lift, their
@@ -1005,8 +1005,8 @@ Theorem~\ref{copying:thm-lift-bounds}(2)--(4). Comparison lifts are not a
 special case: every lift is one, up to meets.
 
 \begin{theorem}[Every lift is a meet of comparison lifts]\label{cfg:thm-every-lift}
-Fix a focus and a lift $L$ to \compat\ types over $\Kar(\Cfg)$. For each
-\compat\ type $C = (\Phi_C, U_C, X_C)$, with $L(C) = ({!\Phi_C}, U_C^!,
+Fix a focus and a lift $L$ to \slack\ types over $\Kar(\Cfg)$. For each
+\slack\ type $C = (\Phi_C, U_C, X_C)$, with $L(C) = ({!\Phi_C}, U_C^!,
 T_C)$ (Proposition~\ref{cfg:prop-rigid}(2)), the comonoid $({!\Phi_C},
 \weak, \dup)$, with $H := U_C^!$, the points of $L(C)$, and $\Sigma :=
 T_C$, is a test comonoid, written $\mathbf L(C)$, and $L$ is the meet of
@@ -1091,7 +1091,7 @@ the series of each proof with the linking $\pi$
 (Theorem~\ref{cfg:thm-sound}).
 
 \begin{theorem}[Multiplicative linear logic over configurations]\label{cfg:thm-mll}
-Consider \compat\ types over $\Kar(\Cfg)$ and unit-free multiplicative
+Consider \slack\ types over $\Kar(\Cfg)$ and unit-free multiplicative
 linear logic.
 \begin{enumerate}
 \item At every focus, the empty one included, let $\Gamma = {\vdash}
@@ -1118,7 +1118,7 @@ linear logic.
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
-now a map (Proposition~\ref{cfg:prop-compatible}(3)), and the scale
+now a map (Proposition~\ref{cfg:prop-slack}(3)), and the scale
 $\lambda^{1 - \chi}$ is the one of Theorem~\ref{cfg:thm-sound}(3): two
 axioms and one binary mix give $\lambda^{-1} e^\pi$, with $\chi = 2$.
 The proof, in Appendix~\ref{cfg:app-mll}, reads every atom as a type
@@ -1157,7 +1157,7 @@ sequent are the points that satisfy one closed predicate for each
 interpretation. The series $e^{\pi_{\mathrm{id}}}$ and
 $e^{\pi_{\mathrm{sw}}}$ are uniform by
 Theorem~\ref{cfg:thm-sound-closure}(1). The series of every proof of
-MELL of the sequent is a uniform point in \compat\ types
+MELL of the sequent is a uniform point in \slack\ types
 (Theorem~\ref{cfg:thm-sound}(1)), hence one of the two by
 Theorem~\ref{cfg:thm-mll}(1), and their mean is neither. The five foci
 are convex, by Table~\ref{copying:table-foci}: $\widetilde{\Fe}$ accepts
@@ -1250,7 +1250,7 @@ leaves to the atoms of the conclusion.
 % status: by hand, proof in the paper
 
 \begin{theorem}[The count lift]\label{cfg:thm-count-depth}
-Consider \compat\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
+Consider \slack\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
 \begin{enumerate}
 \item At every focus and for every lift, $Q_m$ is the only uniform point
   of ${!\alpha} \vdash \alpha^{\otimes m}$, and the series of each of its
@@ -1291,7 +1291,7 @@ for the count lift that is the series of no proof, as the $\der^{(2)}
 \cdot w^k$ have pairwise disjoint supports. It sends each $u_2$ to $u$. At $\eqto{\zs}$, for a test
 $x$ of $A$ and an admissible $r$, the reading $x \circ \frac12 (\der^{(2)} +
 \der^{(2)} \cdot w) \circ r^\sharp$ has the total $x \circ u = \zs$ for a point $u$,
-so all its grades are $\zs$. At the empty focus a \compat\ type has no
+so all its grades are $\zs$. At the empty focus a \slack\ type has no
 point or no test; if $A$ has no point, no family into ${!A}$ is
 admissible, and every test of ${!!A}$ is allowed.
 \end{remark}
@@ -1303,7 +1303,7 @@ point when they have no proof, and the uniform point is forced when the
 proof is. Classical sequents differ.
 
 \begin{proposition}[Sequents without uniform points, and classical MELL]\label{cfg:prop-no-points}
-Consider \compat\ types over $\Kar(\Cfg)$.
+Consider \slack\ types over $\Kar(\Cfg)$.
 \begin{enumerate}
 \item At every focus and for every lift, ${!(\alpha \tp \beta)} \vdash
   {!\alpha} \tp {!\beta}$, $\alpha \vdash {!\alpha}$, $\alpha \vdash
@@ -1367,7 +1367,7 @@ Four comparison lifts of Example~\ref{cfg:ex-lifts} together recover
 these series.
 
 \begin{theorem}[Four lifts suffice]\label{cfg:thm-four-lifts}
-Consider \compat\ types over $\Kar(\Cfg)$, at a focus that accepts
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
 $\lambda\emptyconf$ for some $0 < \lambda < \infty$, as every focus of
 Table~\ref{copying:table-foci} does, and a morphism $f \colon {!!A} \to
 {!A}$ of $\Kar(\Cfg)$. The following are equivalent:
@@ -1407,7 +1407,7 @@ $\Sigma(\varphi)$ when $\varphi \circ \eta = c$. A
 scalar is \emph{finite} when its weights are.
 
 \begin{theorem}[One lift for each focus with four scalars]\label{cfg:thm-one-lift}
-Consider \compat\ types over $\Kar(\Cfg)$, at a focus that accepts
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
 pairwise distinct scalars $c_{\mathbb{N}}$, $c_{\mathrm{cap}}$,
 $c_{\mathrm{tan}}$ and $c_{\mathrm{six}}$ other than $\zs$, with
 $c_{\mathrm{tan}}$ finite. Let $L_M$ be the meet of the comparison lifts
@@ -1436,7 +1436,7 @@ accepts a single scalar, no lift characterises ${!!\alpha} \vdash
 {!\alpha}$.
 
 \begin{theorem}[Single lifts]\label{cfg:thm-single-lifts}
-Consider \compat\ types over $\Kar(\Cfg)$ and the sequent ${!!\alpha}
+Consider \slack\ types over $\Kar(\Cfg)$ and the sequent ${!!\alpha}
 \vdash {!\alpha}$. Say that a lift has \emph{zero-copy tests} when every
 test $t$ of every ${!A}$ with $c := t \circ J_0 \ne \zs$ has $(t - c
 \cdot \weak) \circ u^! = \zs$ for every point $u$ of $A$; $c \cdot
@@ -1466,7 +1466,7 @@ for a node of height $2$ with one leaf below it, and $E_q := (()^q)$ for
 a node of height~$2$ with $q$ empty lists.
 
 \begin{theorem}[Deeper exponentials]\label{cfg:thm-deeper}
-Consider \compat\ types over $\Kar(\Cfg)$, at a focus that accepts
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
 $\lambda\emptyconf$ for some $0 < \lambda < \infty$, and let $d \ge 3$.
 \begin{enumerate}
 \item The series $H_0 := \sum_m J_m \circ Q_{T_m}$ with $T_m := (\ell^m,
@@ -1541,7 +1541,7 @@ the \intv\ and \tgt\ kinds fail through the clause $h_0$ of
 $\der^{(2)}$ or through an absorbed scalar
 (Theorem~\ref{copying:thm-one-sequent}(2) and~(3)); over $\Kar(\Cfg)$
 they fail through the scalars that keep the focus, or through the copy
-counts, which the count lift reads in \compat\ types and these kinds
+counts, which the count lift reads in \slack\ types and these kinds
 average.
 
 % ---------------------------------------------------------------------------
@@ -1550,7 +1550,7 @@ average.
 
 The additives come last. They use the biproducts of
 Theorem~\ref{copying:thm-biproducts}, they separate the three kinds of
-type, and in \compat\ types they meet an obstruction that involves no
+type, and in \slack\ types they meet an obstruction that involves no
 exponential, and so no lift.
 
 For the biproduct of Theorem~\ref{copying:thm-biproducts}, a point $w$
@@ -1662,7 +1662,7 @@ Table~2]{CockettSeely2001}. The proof is in
 Appendix~\ref{cfg:app-gustave}.
 
 \begin{theorem}[Gustave's function]\label{cfg:thm-gustave}
-Fix any focus, the empty one included, and consider \compat\ types over
+Fix any focus, the empty one included, and consider \slack\ types over
 $\Kar(\Cfg)$, with the additives of
 Proposition~\ref{copying:prop-additives}. For atoms $\alpha$ and $\beta$,
 let $\gamma := \alpha^* \tp \beta^*$ and
@@ -1704,7 +1704,7 @@ and observes that in coherent spaces with totality its clique corresponds
 to no proof, as a proof ends with one of six $\oplus$-rules and the
 clique needs all six \cite[\S5.5.4, p.~16]{Girard1999Meaning};
 Theorem~\ref{cfg:thm-gustave} is the counterpart of this observation in
-\compat\ types over $\Kar(\Cfg)$, and its item~(2) has the same proof.
+\slack\ types over $\Kar(\Cfg)$, and its item~(2) has the same proof.
 Ehrhard's hypercoherences exclude the function \cite[p.~17]{Girard1999Meaning}.
 Compare also Schalk and Steele's remark that the construction of Hyland
 and Tan alone cannot produce fully complete models of multiplicative
@@ -1722,11 +1722,11 @@ gives a compact closed category $\Cfg$ on the same series, into which the
 exponential of series carries $\Prog$; there the empty series is a zero
 morphism. After splitting idempotents it has finite biproducts and a free
 exponential, and its types are those of the earlier sections with a
-tensor that multiplies points. Over it, \compat\ types form a
+tensor that multiplies points. Over it, \slack\ types form a
 $*$-autonomous category, the cofree comonoids form a linear exponential
 comonad, and MELL is sound for every lift, in all three kinds; at a focus
 $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, so are both mix rules
-in \compat\ types, the binary one read as $\lambda^{-1}$ times the
+in \slack\ types, the binary one read as $\lambda^{-1}$ times the
 product, and no other multiple of the product. Scalars now act on a focus
 by multiplication, and the scalars that keep a focus decide what the
 \intv\ and \tgt\ types can see. Every lift is a meet of comparison lifts,
@@ -1740,7 +1740,7 @@ one lift built from the same four does at every focus of
 Table~\ref{copying:table-foci} but $\widetilde{\Fe}$; one exponential
 deeper, the four lifts no longer suffice. The \intv\ and \tgt\ types fail at every focus, through the
 scalars that keep the focus or through the copy counts. The additives are
-a product and a coproduct, and in \compat\ types the five linkings of
+a product and a coproduct, and in \slack\ types the five linkings of
 Gustave's function sum to a uniform point that no proof has, at every
 focus. Infinite weights remain forced. Table~\ref{cfg:tab-settings}
 collects what is proved, setting by setting.
@@ -1759,18 +1759,18 @@ each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform 
 \multicolumn{3}{@{}l}{over $\Kar(\Cfg)$, with the free exponential}\\
 \addlinespace
 each kind, every focus & MELL & the series of every proof is a uniform point, for every lift (Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure})\\
-\compat; a focus with an invertible scalar and another & MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
-\compat; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
-\compat; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
-\compat; $\eqto{\zs}$, empty focus & ${!!\alpha} \vdash \alpha$ & the count lift has a uniform point that is no proof (Remark~\ref{cfg:rem-count-sharp})\\
-\compat; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & every lift has a uniform point that is no proof (Theorem~\ref{cfg:thm-single-lifts}(2))\\
-\compat; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & uniform for all lifts, or for four of them, exactly when the series of a proof (Theorem~\ref{cfg:thm-four-lifts})\\
-\compat; every focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ & ${!!\alpha} \vdash {!\alpha}$, ${!^d\alpha} \vdash \alpha$ & one lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-one-lift})\\
-\compat; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!^d\alpha} \vdash {!\alpha}$, $d \ge 3$ & uniform points that are no proof for the four lifts, and for single grades with the tangent and six-grade lifts (Theorem~\ref{cfg:thm-deeper})\\
+\slack; a focus with an invertible scalar and another & MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
+\slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
+\slack; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
+\slack; $\eqto{\zs}$, empty focus & ${!!\alpha} \vdash \alpha$ & the count lift has a uniform point that is no proof (Remark~\ref{cfg:rem-count-sharp})\\
+\slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & every lift has a uniform point that is no proof (Theorem~\ref{cfg:thm-single-lifts}(2))\\
+\slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & uniform for all lifts, or for four of them, exactly when the series of a proof (Theorem~\ref{cfg:thm-four-lifts})\\
+\slack; every focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ & ${!!\alpha} \vdash {!\alpha}$, ${!^d\alpha} \vdash \alpha$ & one lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-one-lift})\\
+\slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!^d\alpha} \vdash {!\alpha}$, $d \ge 3$ & uniform points that are no proof for the four lifts, and for single grades with the tangent and six-grade lifts (Theorem~\ref{cfg:thm-deeper})\\
 each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no proof, for every lift (Proposition~\ref{cfg:prop-no-points}(3))\\
 \intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
 \intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\
-\compat; every focus & ${\vdash} F_1, F_2, F_3$ & a uniform point that no proof with additives has (Theorem~\ref{cfg:thm-gustave})\\
+\slack; every focus & ${\vdash} F_1, F_2, F_3$ & a uniform point that no proof with additives has (Theorem~\ref{cfg:thm-gustave})\\
 \bottomrule
 \end{tabularx}
 \caption{What is proved about uniform points and proofs, by base
