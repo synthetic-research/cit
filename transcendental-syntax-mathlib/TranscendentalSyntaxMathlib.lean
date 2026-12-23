@@ -150,6 +150,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.CherryGraphs
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ChoiceInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Choices
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.FlippableCherries
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Foci
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Forests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.FormulaSteps
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.HalfWires
