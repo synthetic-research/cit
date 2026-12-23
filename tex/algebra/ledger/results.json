@@ -360,8 +360,8 @@
    "title": "Linear contraction systems",
    "label": "def:contraction-system-linear",
    "file": "sections/s3-contraction.tex",
-   "line": 41,
-   "end_line": 85,
+   "line": 37,
+   "end_line": 81,
    "section": "3.1",
    "section_title": "Linear contraction systems",
    "status_class": "none",
@@ -384,8 +384,8 @@
    "title": "Pair by pair",
    "label": "lem:contraction-pairs",
    "file": "sections/s3-contraction.tex",
-   "line": 105,
-   "end_line": 110,
+   "line": 104,
+   "end_line": 109,
    "section": "3.1",
    "section_title": "Linear contraction systems",
    "status_class": "Lean",
@@ -400,8 +400,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 114,
-     "end_line": 123
+     "line": 113,
+     "end_line": 122
     }
    ],
    "cites": [],
@@ -409,7 +409,9 @@
    "cited_by": [
     "prop:matching",
     "thm:contraction-correspondence",
-    "prop:contraction-commutative"
+    "prop:contraction-commutative",
+    "def:contraction-substitution",
+    "thm:contraction-indicator"
    ],
    "fingerprint": "8eae9fad12a3cd17",
    "proof_fingerprint": "4a76dfa3e3d46d4d",
@@ -417,16 +419,134 @@
    "checks": []
   },
   {
-   "id": "ALG-015",
+   "id": "ALG-140",
    "kind": "definition",
    "name": "Definition",
    "number": "3.3",
+   "title": "Feynman categories and ops, after Kaufmann and Ward",
+   "label": "def:feynman-category",
+   "file": "sections/s3-contraction.tex",
+   "line": 164,
+   "end_line": 191,
+   "section": "3.2",
+   "section_title": "The axioms as a Feynman category",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "lem:typed-graphs"
+   ],
+   "fingerprint": "c23c46f53b8021a6",
+   "proof_fingerprint": null,
+   "statement": "Let $\\mathcal V$ be a groupoid, $\\mathcal F$ a symmetric monoidal category\nand $\\imath \\colon \\mathcal V \\to \\mathcal F$ a functor, with its\nextension $\\imath^\\otimes \\colon \\mathcal V^\\otimes \\to \\mathcal F$ to the\nfree symmetric monoidal category on $\\mathcal V$. The triple\n$(\\mathcal V, \\mathcal F, \\imath)$ is a \\emph{Feynman category}\n\\cite[Def.~1.1]{KaufmannWard2017} when\n\\begin{enumerate}\n\\item $\\imath^\\otimes$ induces an equivalence of symmetric monoidal\n  categories between $\\mathcal V^\\otimes$ and the groupoid\n  $\\operatorname{Iso}(\\mathcal F)$ of the isomorphisms of $\\mathcal F$;\n\\item $\\imath^\\otimes$ induces an equivalence of symmetric monoidal\n  categories between $\\operatorname{Iso}(\\mathcal F \\downarrow\n  \\mathcal V)^\\otimes$ and $\\operatorname{Iso}(\\mathcal F \\downarrow\n  \\mathcal F)$: up to isomorphism, a morphism into\n  $\\imath(*_1) \\otimes \\cdots \\otimes \\imath(*_n)$ is a tensor product of\n  morphisms $X_j \\to \\imath(*_j)$, in one way up to unique isomorphism;\n\\item for every object $*$ of $\\mathcal V$, the comma category\n  $(\\mathcal F \\downarrow *)$ is equivalent to a small category.\n\\end{enumerate}\nThe morphisms $X \\to \\imath(*)$ are the \\emph{one-comma generators}, and\ntheir source may be the monoidal unit\n\\cite[Remark~1.4]{KaufmannWard2017}. For a symmetric monoidal category\n$\\mathcal C$, an \\emph{op} over $(\\mathcal V, \\mathcal F, \\imath)$ in\n$\\mathcal C$ is a strong symmetric monoidal functor\n$\\mathcal F \\to \\mathcal C$ \\cite[Def.~1.5]{KaufmannWard2017}.",
+   "checks": []
+  },
+  {
+   "id": "ALG-141",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "3.4",
+   "title": "Typed graphs",
+   "label": "def:typed-graphs",
+   "file": "sections/s3-contraction.tex",
+   "line": 196,
+   "end_line": 236,
+   "section": "3.2",
+   "section_title": "The axioms as a Feynman category",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "10a23c7b068d5afe",
+   "proof_fingerprint": null,
+   "statement": "The category $\\mathbf{G}_{\\Types}$ has as objects the finite families\n$X = (S_v, t_v)_{v \\in V_X}$ of typed sets, indexed by its\n\\emph{vertices}; its \\emph{flags} are the elements of\n$F_X := \\bigsqcup_v S_v$, each with its type $t_X(f)$ and its vertex\n$\\partial f$. A morphism $\\phi \\colon X \\to Y$ is a triple\n$(\\phi_V, \\phi^F, N_\\phi)$ of\n\\begin{itemize}\n\\item a map $\\phi_V \\colon V_X \\to V_Y$ whose image contains every vertex\n  of $Y$ that has a flag;\n\\item an injection $\\phi^F \\colon F_Y \\to F_X$ that keeps types, with\n  $\\phi_V(\\partial\\phi^F(f)) = \\partial f$ for every flag $f$ of $Y$;\n\\item a set $N_\\phi$ of disjoint pairs of flags of complementary types, the\n  \\emph{ghost edges}, whose union is $F_X \\setminus \\phi^F(F_Y)$, the two\n  flags of each pair having the same image under $\\phi_V \\circ \\partial$.\n\\end{itemize}\nMorphisms compose by $(\\psi\\phi)_V := \\psi_V\\phi_V$,\n$(\\psi\\phi)^F := \\phi^F\\psi^F$ and\n$N_{\\psi\\phi} := N_\\phi \\cup \\phi^F(N_\\psi)$, with the identities\n$(\\mathrm{id}, \\mathrm{id}, \\emptyset)$; disjoint union of families and of\nmorphisms is the monoidal product, with the empty family as unit. The\ngroupoid $\\mathbf{V}_{\\Types}$ has the typed sets as objects and the\nbijections that keep types as morphisms, and $\\imath$ sends $(S, t)$ to\nthe family $*_{(S,t)}$ of one vertex, and a bijection $s$ to the\n\\emph{transport} $\\mathsf{t}_s := (\\mathrm{id}, s^{-1}, \\emptyset)$. Two\nother kinds of morphism carry the operations:\n\\begin{itemize}\n\\item for a family $X$, the \\emph{merger}\n  $\\mathsf{m}_X \\colon X \\to *_{(F_X, t_X)}$, with $\\phi^F$ the identity\n  and no ghost edge; for $X = \\emptyset$ it is the \\emph{unit}\n  $\\mathsf{m}_\\emptyset \\colon \\emptyset \\to *_{(\\emptyset, \\emptyset)}$;\n\\item for a typed set $(S, t)$ and a set $N$ of disjoint pairs of\n  elements of $S$ of complementary types, the \\emph{loop contraction}\n  $\\mathsf{c}_N \\colon *_{(S,t)} \\to *_{(S \\setminus \\bigcup N, t|)}$, with\n  $\\phi^F$ the inclusion and the ghost edges $N$.\n\\end{itemize}\nThe \\emph{ghost graph} of $\\phi$ over a vertex $w$ of $Y$ has the vertices\n$\\phi_V^{-1}(w)$ and the ghost edges whose flags lie at them, and\n$\\mathbf{G}^{\\mathrm{ctd}}_{\\Types}$ is the subcategory of the morphisms all\nof whose ghost graphs are connected or empty.",
+   "checks": []
+  },
+  {
+   "id": "ALG-142",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "3.5",
+   "title": "Typed graphs form a Feynman category",
+   "label": "lem:typed-graphs",
+   "file": "sections/s3-contraction.tex",
+   "line": 266,
+   "end_line": 293,
+   "section": "3.2",
+   "section_title": "The axioms as a Feynman category",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 60,
+     "end_line": 151
+    }
+   ],
+   "cites": [
+    "def:feynman-category"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:feynman"
+   ],
+   "fingerprint": "86f718c84f1025c7",
+   "proof_fingerprint": "65613e451df1cc5f",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $(\\mathbf{V}_{\\Types}, \\mathbf{G}_{\\Types}, \\imath)$ is a Feynman\n  category. The subcategory $\\mathbf{G}^{\\mathrm{ctd}}_{\\Types}$ contains the\n  isomorphisms and is closed under composition and disjoint union, and\n  $(\\mathbf{V}_{\\Types}, \\mathbf{G}^{\\mathrm{ctd}}_{\\Types}, \\imath)$ is a\n  Feynman category as well.\n\\item Every morphism is the disjoint union of its one-comma generators, one\n  over each vertex of its target, and a one-comma generator\n  $\\phi \\colon X \\to *_{(S,t)}$ factors as\n  \\begin{leftdisplay}\n  \\phi = \\mathsf{t}_\\rho \\circ \\mathsf{c}_{N_\\phi} \\circ \\mathsf{m}_X,\n  \\end{leftdisplay}\n  where $\\rho \\colon \\phi^F(S) \\to S$ is the inverse of $\\phi^F$.\n\\item Whenever both sides are defined,\n  \\begin{leftdisplay}\n  &\\mathsf{c}_{sN} \\circ \\mathsf{t}_s = \\mathsf{t}_{s|} \\circ \\mathsf{c}_N,\n  \\qquad\n  \\mathsf{c}_N \\circ \\mathsf{m} = \\mathsf{m} \\circ (\\mathsf{c}_N \\sqcup\n    \\mathrm{id}),\\\\\n  &\\mathsf{c}_{N'} \\circ \\mathsf{c}_N = \\mathsf{c}_{N \\cup N'}, \\qquad\n  \\mathsf{c}_\\emptyset = \\mathrm{id},\n  \\end{leftdisplay}\n  where $\\mathsf{m}$ is the merger of two vertices and, in the second\n  relation, $N$ pairs flags of the first.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-143",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.6",
+   "title": "Contraction systems are ops",
+   "label": "thm:feynman",
+   "file": "sections/s3-contraction.tex",
+   "line": 296,
+   "end_line": 319,
+   "section": "3.2",
+   "section_title": "The axioms as a Feynman category",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 153,
+     "end_line": 238
+    }
+   ],
+   "cites": [
+    "lem:typed-graphs"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:coherence-not-locality"
+   ],
+   "fingerprint": "7e714fe3e7f3d884",
+   "proof_fingerprint": "2d399b34a639854f",
+   "statement": "Let $\\Types$ be a set of types with a complementarity $\\dual$.\n\\begin{enumerate}\n\\item A linear contraction system $\\Confs$ with the types $\\Types$ that\n  satisfies \\textup{(C1)}--\\textup{(C4)} defines a based op $O_{\\Confs}$ over\n  $\\mathbf{G}_{\\Types}$ in $\\mathbf{Lin}_{\\field}$. Its value at $*_{(S,t)}$ is\n  the set $\\Confs[S, t]$ of the configurations on $S$ with the types $t$;\n  it sends $\\mathsf{t}_s$ to the transport $s_*$, the merger of two\n  vertices to the product, $\\mathsf{m}_\\emptyset$ to $\\emptyconf$ and\n  $\\mathsf{c}_N$ to the contraction $C \\mapsto \\ctr{C}{N}$.\n\\item Conversely, a based op $O$ over $\\mathbf{G}_{\\Types}$ in\n  $\\mathbf{Lin}_{\\field}$ and a symbol map define a linear contraction\n  system $\\Confs_{O}$, with the configurations\n  $\\Confs_{O}[S] := \\bigsqcup_t O(*_{(S,t)})$ and the contraction\n  $\\ctr{C}{N} := O(\\mathsf{c}_N)(C)$ along each matching $N$, that\n  satisfies \\textup{(C1)}--\\textup{(C4)}; and $O_{\\Confs_{O}} \\iso O$, and\n  $\\Confs_{O_{\\Confs}} = \\Confs$ for the symbol map of $\\Confs$. These\n  identities compare contractions along matchings only, and the values of\n  a morphism only at the configurations with the types of its source: no\n  others are defined.\n\\item The system $\\Confs$ satisfies \\textup{(U)} exactly when $O_{\\Confs}$\n  takes its values in $\\mathbf{Par}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-015",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "3.7",
    "title": "Contraction operator",
    "label": "def:contraction",
    "file": "sections/s3-contraction.tex",
-   "line": 153,
-   "end_line": 167,
-   "section": "3.2",
+   "line": 360,
+   "end_line": 374,
+   "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "none",
    "status": null,
@@ -446,13 +566,13 @@
    "id": "ALG-016",
    "kind": "example",
    "name": "Example",
-   "number": "3.4",
+   "number": "3.8",
    "title": "Contractions",
    "label": "ex:contractions",
    "file": "sections/s3-contraction.tex",
-   "line": 189,
-   "end_line": 208,
-   "section": "3.2",
+   "line": 396,
+   "end_line": 415,
+   "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "none",
    "status": null,
@@ -470,13 +590,13 @@
    "id": "ALG-017",
    "kind": "definition",
    "name": "Definition",
-   "number": "3.5",
+   "number": "3.9",
    "title": "Fusion bracket",
    "label": "def:fusion",
    "file": "sections/s3-contraction.tex",
-   "line": 263,
-   "end_line": 268,
-   "section": "3.2",
+   "line": 470,
+   "end_line": 475,
+   "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "none",
    "status": null,
@@ -484,7 +604,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cor:wilson-polchinski"
+   ],
    "fingerprint": "3c59c6330a110a53",
    "proof_fingerprint": null,
    "statement": "The \\emph{fusion bracket} of $F, G \\in \\series{\\Lam(\\Confs)}$ is\n\\begin{leftdisplay}\n\\fus{F}{G}_B := \\D_B(F G) - \\D_B(F) \\, G - F \\, \\D_B(G).\n\\end{leftdisplay}",
@@ -494,13 +616,13 @@
    "id": "ALG-018",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.6",
+   "number": "3.10",
    "title": "Fusion is binary resolution",
    "label": "prop:fusion",
    "file": "sections/s3-contraction.tex",
-   "line": 270,
-   "end_line": 277,
-   "section": "3.2",
+   "line": 477,
+   "end_line": 484,
+   "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "partly Lean",
    "status": "partly Lean: the cross-factor pair sum, under (C2), (C3) and infinitely many positions, Contraction.LinearContractionSystem.fusionBracket_classContraction_single; the comparison with unlabelled stellar binary resolution is by hand.",
@@ -514,8 +636,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 282,
-     "end_line": 290
+     "line": 489,
+     "end_line": 497
     }
    ],
    "cites": [],
@@ -532,13 +654,13 @@
    "id": "ALG-019",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.7",
+   "number": "3.11",
    "title": "Contraction is of order two",
    "label": "prop:order-two",
    "file": "sections/s3-contraction.tex",
-   "line": 299,
-   "end_line": 320,
-   "section": "3.2",
+   "line": 506,
+   "end_line": 527,
+   "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "Lean",
    "status": "Lean: under (C2), (C3) and infinitely many positions, Contraction.LinearContractionSystem.classContraction_mul_mul, Contraction.LinearContractionSystem.orderAtMostTwo_classContraction, Contraction.LinearContractionSystem.orderAtMostTwo_coefficientwise_classContraction, Contraction.fusionBracket_comm and Contraction.LinearContractionSystem.classContraction_one; for the list model, Contraction.orderAtMostTwo_contraction_of_listSystem. Computed, check C5 of the checks appendix, for stellar configurations without labels.",
@@ -577,8 +699,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 60,
-     "end_line": 88
+     "line": 303,
+     "end_line": 331
     }
    ],
    "cites": [
@@ -586,22 +708,48 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "522032dbff7dfc48",
+   "fingerprint": "678b0a3cc0889ebd",
    "proof_fingerprint": "00e2c336a5d1cbb7",
-   "statement": "Let $\\Confs$ satisfy \\textup{(C3)}.\n\\begin{enumerate}\n\\item For configurations $C_1$, $C_2$ and $C_3$, the pairs of\n  $C_1 C_2 C_3$ lie inside one factor or join two, and\n  \\begin{leftdisplay}\n  \\D_B(C_1 C_2 C_3) &= \\D_B(C_1) C_2 C_3 + C_1 \\D_B(C_2) C_3\n    + C_1 C_2 \\D_B(C_3)\\\\\n  &\\quad + \\fus{C_1}{C_2}_B C_3 + \\fus{C_1}{C_3}_B C_2\n    + \\fus{C_2}{C_3}_B C_1,\n  \\end{leftdisplay}\n  writing $C$ for $[C]$.\n\\item The fusion bracket is symmetric and a derivation in each argument:\n  for $F, G, H \\in \\series{\\Lam(\\Confs)}$,\n  \\begin{leftdisplay}\n  \\fus{F}{G}_B = \\fus{G}{F}_B, \\qquad\n  \\fus{F}{G H}_B = \\fus{F}{G}_B H + G \\fus{F}{H}_B.\n  \\end{leftdisplay}\n\\end{enumerate}\nSo $\\D_B$ is a differential operator of order at most two in\nGrothendieck's sense, with $\\D_B(1) = \\zs$.",
+   "statement": "Let $\\Confs$ satisfy \\textup{(C3)}.\n\\begin{enumerate}\n\\item For configurations $C_1$, $C_2$ and $C_3$, the pairs of\n  $C_1 C_2 C_3$ lie inside one factor or join two, and\n  \\begin{leftdisplay}\n  \\D_B(C_1 C_2 C_3) &= \\D_B(C_1) C_2 C_3 + C_1 \\D_B(C_2) C_3\n    + C_1 C_2 \\D_B(C_3)\\\\\n  &\\quad + \\fus{C_1}{C_2}_B C_3 + \\fus{C_1}{C_3}_B C_2\n    + \\fus{C_2}{C_3}_B C_1,\n  \\end{leftdisplay}\n  writing $C$ for $[C]$.\n\\item The fusion bracket is symmetric and a derivation in each argument:\n  for $F, G, H \\in \\series{\\Lam(\\Confs)}$,\n  \\begin{leftdisplay}\n  \\fus{F}{G}_B = \\fus{G}{F}_B, \\qquad\n  \\fus{F}{G H}_B = \\fus{F}{G}_B H + G \\fus{F}{H}_B.\n  \\end{leftdisplay}\n\\end{enumerate}\nSo $\\D_B$ is a differential operator of order at most two in\nGrothendieck's sense.",
+   "checks": []
+  },
+  {
+   "id": "ALG-144",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "3.12",
+   "title": "Order two without square zero",
+   "label": "rem:master-equation",
+   "file": "sections/s3-contraction.tex",
+   "line": 540,
+   "end_line": 555,
+   "section": "3.3",
+   "section_title": "Contraction and fusion",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [
+    "execution:flow"
+   ],
+   "cited_by": [],
+   "fingerprint": "47a5e5bce3cae4a0",
+   "proof_fingerprint": null,
+   "statement": "In stellar resolution the operator $\\D_B$ does not square to zero. On\n$[\\sy b^+, \\sy b^-, \\sy b^+, \\sy b^-]$, each of the four pairs on $\\sy b$ leaves\n$[\\sy b^+, \\sy b^-]$, whose one pair leaves $\\emptyconf$, so\n\\begin{leftdisplay}\n\\D_{\\sy b}^2 \\, [\\sy b^+, \\sy b^-, \\sy b^+, \\sy b^-] = 4 \\, \\emptyconf.\n\\end{leftdisplay}\nUnder (C3), the stationary points of the contraction flow of\nSection~\\ref{execution:flow}, the series $F \\in z\\series{\\Lam(\\Confs)}$\nwith $\\D_B F + \\frac12 \\fus{F}{F}_B = 0$, are by~\\eqref{lem:exp-derivative}\nthe $F$ with $\\D_B(e^F) = 0$, since $e^F$ is invertible. Their equation\nhas the form of the master equation that Kaufmann and Ward list for\nmodular operads, $d(-) + \\frac12 [-, -] + \\Delta(-) = 0$, with $d = 0$\n\\cite[Table~3]{KaufmannWard2017}; there the bracket is odd, and here the\nfusion bracket is symmetric.",
    "checks": []
   },
   {
    "id": "ALG-020",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.8",
+   "number": "3.13",
    "title": "Laws of contraction",
    "label": "prop:laws",
    "file": "sections/s3-contraction.tex",
-   "line": 336,
-   "end_line": 350,
-   "section": "3.2",
+   "line": 561,
+   "end_line": 575,
+   "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "partly Lean",
    "status": "partly Lean: stellar resolution without labels, Contraction.contraction_comm (1), Contraction.closure_comp_contraction (2, completeness) and Contraction.contraction_mul_of_mem_free (3, the first identity), at main 5614c167; by hand: the rest, proof in the paper; computed, check C5 of the checks appendix, without labels",
@@ -625,8 +773,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 90,
-     "end_line": 104
+     "line": 333,
+     "end_line": 347
     }
    ],
    "cites": [],
@@ -643,13 +791,13 @@
    "id": "ALG-021",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.9",
+   "number": "3.14",
    "title": "Matching identity",
    "label": "prop:matching",
    "file": "sections/s3-contraction.tex",
-   "line": 374,
-   "end_line": 388,
-   "section": "3.2",
+   "line": 599,
+   "end_line": 613,
+   "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "partly Lean",
    "status": "partly Lean: stellar resolution without labels, Contraction.contraction_pow_ofFamily and Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: the rest, proof in the paper; computed indirectly, through checks C1 to C3 and L1 of the checks appendix",
@@ -668,8 +816,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 395,
-     "end_line": 404
+     "line": 620,
+     "end_line": 629
     }
    ],
    "cites": [
@@ -678,8 +826,10 @@
    "cites_sections": [],
    "cited_by": [
     "thm:contraction-correspondence",
+    "prop:coherence-not-locality",
     "prop:contraction-commutative",
     "prop:expectation",
+    "prop:required-position",
     "prop:flow-interactions"
    ],
    "fingerprint": "75d3839925771032",
@@ -691,13 +841,13 @@
    "id": "ALG-022",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "3.10",
+   "number": "3.15",
    "title": "Contraction correspondence",
    "label": "thm:contraction-correspondence",
    "file": "sections/s3-contraction.tex",
-   "line": 446,
-   "end_line": 463,
-   "section": "3.3",
+   "line": 671,
+   "end_line": 688,
+   "section": "3.4",
    "section_title": "The correspondence and the axioms",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -705,8 +855,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 466,
-     "end_line": 546
+     "line": 691,
+     "end_line": 771
     }
    ],
    "cites": [
@@ -715,8 +865,11 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "prop:coherence-not-locality",
     "ex:contraction-relational",
-    "prop:contraction-commutative"
+    "prop:contraction-commutative",
+    "thm:hidden-weights",
+    "thm:faces"
    ],
    "fingerprint": "24472ea742c780d0",
    "proof_fingerprint": "ddde0d1f99ab32c9",
@@ -724,16 +877,50 @@
    "checks": []
   },
   {
+   "id": "ALG-145",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.16",
+   "title": "Coherence does not give locality",
+   "label": "prop:coherence-not-locality",
+   "file": "sections/s3-contraction.tex",
+   "line": 792,
+   "end_line": 829,
+   "section": "3.4",
+   "section_title": "The correspondence and the axioms",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 240,
+     "end_line": 301
+    }
+   ],
+   "cites": [
+    "thm:feynman",
+    "thm:contraction-correspondence",
+    "prop:matching"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "a1313388844f2fe9",
+   "proof_fingerprint": "463477bc59167e4d",
+   "statement": "Let $\\Types := \\{\\sy a^+, \\sy a^-, \\sy e\\}$, where $\\sy a^+ \\dual \\sy a^-$\nis the only complementary pair, with the symbol $\\sy a$. Let\n$\\Confs_{\\sy{e}}$ have one configuration on each typed set,\n$\\Confs_{\\sy{e}}[S] := \\{t \\colon S \\to \\Types\\}$, written as the list of\nits types, with the transports and the types of typed sets and their union\nas product; for a matching $N$ of $t$, with $S' := S \\setminus \\bigcup N$,\nlet\n\\begin{leftdisplay}\n\\ctr{t}{N} := \\begin{cases}\n  \\zs & \\text{if } N \\ne \\emptyset,\\ S' \\ne \\emptyset \\text{ and }\n    t(S') = \\{\\sy e\\},\\\\\n  t|_{S'} & \\text{otherwise.}\n\\end{cases}\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item $\\Confs_{\\sy{e}}$ satisfies \\textup{(C1)}, \\textup{(C2)},\n  \\textup{(C4)}, \\textup{(U)} and \\textup{(R)}, but not \\textup{(C3)}: for\n  the pair $N$ of $[\\sy a^+, \\sy a^-]$,\n  $\\ctr{([\\sy a^+, \\sy a^-] \\, [\\sy e])}{N} = \\zs$, while\n  $(\\ctr{[\\sy a^+, \\sy a^-]}{N}) \\, [\\sy e] = [\\sy e]$.\n\\item The construction of Theorem~\\ref{thm:feynman}(1), restricted to\n  $\\mathbf{G}^{\\mathrm{ctd}}_{\\Types}$, is an op over\n  $\\mathbf{G}^{\\mathrm{ctd}}_{\\Types}$.\n\\item Theorem~\\ref{thm:contraction-correspondence} fails for\n  $\\Confs_{\\sy{e}}$. For the groupoid $X$ of the two configurations\n  $[\\sy a^+, \\sy a^-]$ and $[\\sy e]$, with weights and degrees $1$, so that\n  $\\mu(X) = z[\\sy a^+, \\sy a^-] + z[\\sy e]$, and for $x := [\\sy e]$,\n  \\begin{leftdisplay}\n  \\cp_{\\sy a, \\Types} \\, e^{\\D_{\\sy a}} e^{\\mu(X)} = e^{zx}\n    + \\frac{z}{1 - z},\n  \\end{leftdisplay}\n  while the right side of the theorem is $zx - \\log(1 - z)$, whose\n  exponential is $e^{zx}/(1 - z)$. In degree $2$ the logarithm of the left\n  side has the coefficient $\\frac12 - x$, and the right side $\\frac12$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "ALG-023",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.11",
+   "number": "3.17",
    "title": "Stellar resolution",
    "label": "prop:contraction-stellar",
    "file": "sections/s3-contraction.tex",
-   "line": 602,
-   "end_line": 621,
-   "section": "3.4",
+   "line": 881,
+   "end_line": 900,
+   "section": "3.5",
    "section_title": "Instances",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; (1) cites [I] Lemma \"Stellar resolution is a contraction system\"",
@@ -741,8 +928,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 106,
-     "end_line": 119
+     "line": 349,
+     "end_line": 362
     }
    ],
    "cites": [
@@ -752,7 +939,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "prop:contraction-averages"
+    "prop:contraction-averages",
+    "cor:contraction-property-f"
    ],
    "fingerprint": "d9756302b77bcfb4",
    "proof_fingerprint": "ec47bbf6a9650a9d",
@@ -763,13 +951,13 @@
    "id": "ALG-024",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.12",
+   "number": "3.18",
    "title": "Forgetting the labels",
    "label": "prop:forget",
    "file": "sections/s3-contraction.tex",
-   "line": 632,
-   "end_line": 639,
-   "section": "3.4",
+   "line": 911,
+   "end_line": 918,
+   "section": "3.5",
    "section_title": "Instances",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; computed, check L6 of the checks appendix (with freezing)",
@@ -777,8 +965,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 643,
-     "end_line": 649
+     "line": 922,
+     "end_line": 928
     }
    ],
    "cites": [
@@ -799,13 +987,13 @@
    "id": "ALG-025",
    "kind": "example",
    "name": "Example",
-   "number": "3.13",
+   "number": "3.19",
    "title": "Relational contraction",
    "label": "ex:contraction-relational",
    "file": "sections/s3-contraction.tex",
-   "line": 673,
-   "end_line": 730,
-   "section": "3.4",
+   "line": 960,
+   "end_line": 1017,
+   "section": "3.5",
    "section_title": "Instances",
    "status_class": "none",
    "status": null,
@@ -825,13 +1013,13 @@
    "id": "ALG-026",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.14",
+   "number": "3.20",
    "title": "Commutative unification fails staging",
    "label": "prop:contraction-commutative",
    "file": "sections/s3-contraction.tex",
-   "line": 788,
-   "end_line": 807,
-   "section": "3.5",
+   "line": 1075,
+   "end_line": 1094,
+   "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
    "status": "partly Lean: under the specified contraction rules, Contraction.ListObstruction.contract_C₃_orders and Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers; the concrete system satisfying those rules and the series values are by hand.",
@@ -850,8 +1038,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 121,
-     "end_line": 168
+     "line": 364,
+     "end_line": 411
     }
    ],
    "cites": [
@@ -872,13 +1060,13 @@
    "id": "ALG-124",
    "kind": "remark",
    "name": "Remark",
-   "number": "3.15",
+   "number": "3.21",
    "title": "No staged contraction on lists under the two-unifier rule (H1--H3)",
    "label": "rem:contraction-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 829,
-   "end_line": 882,
-   "section": "3.5",
+   "line": 1126,
+   "end_line": 1179,
+   "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
    "status": "partly Lean: the H1--H3 conditional obstruction for a commutative binary symbol and at least seven positions, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged; also for configuration-dependent weights, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes. The concrete commutative contraction and mean satisfying H1--H3 are not proved in Lean; the conditional instances are Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers and Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean.",
@@ -908,7 +1096,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "rem:contraction-ranked"
+    "rem:contraction-ranked",
+    "def:contraction-substitution",
+    "thm:contraction-permutation-lists"
    ],
    "fingerprint": "c0d1b4ae2a85f99a",
    "proof_fingerprint": null,
@@ -919,13 +1109,13 @@
    "id": "ALG-125",
    "kind": "definition",
    "name": "Definition",
-   "number": "3.16",
+   "number": "3.22",
    "title": "Witnessed contraction",
    "label": "def:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 938,
-   "end_line": 975,
-   "section": "3.5",
+   "line": 1245,
+   "end_line": 1282,
+   "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
    "status": null,
@@ -933,7 +1123,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "prop:contraction-single-sum"
+   ],
    "fingerprint": "924dc65ec4f2f441",
    "proof_fingerprint": null,
    "statement": "Let $C$ be a term graph on $S$. An \\emph{oriented congruence} $Y$ of $C$\nis an equivalence relation $\\equiv_Y$ on its nodes with a \\emph{witness}\n$\\omega_{nn'} \\in G_f$ for every two $f$-nodes $n \\equiv_Y n'$, such that\n\\begin{description}\n\\item[\\textup{(O1)}] the $f$-nodes of a class all have the same symbol\n  $f$;\n\\item[\\textup{(O2)}] $\\omega_{nn}$ is the identity, and\n  $\\omega_{nn''} = \\omega_{n'n''} \\, \\omega_{nn'}$ when\n  $n \\equiv_Y n' \\equiv_Y n''$;\n\\item[\\textup{(O3)}] $n_i \\equiv_Y n'_{\\omega_{nn'}(i)}$ for every $i$,\n  when $n \\equiv_Y n'$;\n\\item[\\textup{(O4)}] no class is its own descendant, where the\n  \\emph{children} of a class are the classes of the children of its\n  $f$-nodes.\n\\end{description}\nThe \\emph{quotient} $C_Y$ is the term graph on $S$ whose nodes are the\nclasses $[n]$, with the roots $[\\operatorname{root}(r)]$: a class with an\n$f$-node $n$, an \\emph{$f$-class}, is an $f$-node with the children\n$[n_1], \\dots, [n_{k_f}]$, and the other classes are variable nodes. Write\n$Y \\le Y'$ when ${\\equiv_Y} \\subseteq {\\equiv_{Y'}}$ with the same\nwitnesses. For a matching $N$ of $C$, $Y$ \\emph{solves} $N$ when\n$\\operatorname{root}(r) \\equiv_Y \\operatorname{root}(r')$ for each pair\n$\\{r, r'\\}$ of $N$, and is \\emph{minimal} for $N$ when it solves $N$ and\nno other oriented congruence $Y' \\le Y$ does. Its \\emph{residual}\n$\\res_Y$ is the part of $C_Y$ on the positions $S \\setminus \\bigcup N$,\nwith the classes that are reachable from their roots. For each symbol\n$f$, $Y$ \\emph{merges} $m_f(Y)$, the number of $f$-nodes of $C$ less the\nnumber of $f$-classes, and \\emph{discards} $d_f(Y)$, the number of\n$f$-classes outside $\\res_Y$. For weights $\\lambda_f, \\nu_f \\in \\field$,\none of each for each symbol $f$, \\emph{witnessed contraction} is\n\\begin{leftdisplay}\n\\ctr{C}{N} := \\sum_Y \\prod_f \\lambda_f^{m_f(Y)} \\, \\nu_f^{d_f(Y)} \\,\n  \\res_Y,\n\\end{leftdisplay}\nsummed over the oriented congruences $Y$ minimal for $N$, with\n$0^0 := 1$.",
@@ -943,13 +1135,13 @@
    "id": "ALG-126",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.17",
+   "number": "3.23",
    "title": "Witnessed contraction is staged",
    "label": "prop:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 994,
-   "end_line": 1002,
-   "section": "3.5",
+   "line": 1301,
+   "end_line": 1309,
+   "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -957,8 +1149,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 302,
-     "end_line": 439
+     "line": 545,
+     "end_line": 682
     }
    ],
    "cites": [
@@ -968,7 +1160,9 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "prop:contraction-averages"
+    "prop:contraction-averages",
+    "rem:contraction-summands",
+    "prop:contraction-single-sum"
    ],
    "fingerprint": "fee421d206900189",
    "proof_fingerprint": "bfe2e6083f82e55c",
@@ -979,13 +1173,13 @@
    "id": "ALG-127",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "3.18",
+   "number": "3.24",
    "title": "Witnessed contraction averages orientations",
    "label": "prop:contraction-averages",
    "file": "sections/s3-contraction.tex",
-   "line": 1036,
-   "end_line": 1061,
-   "section": "3.5",
+   "line": 1343,
+   "end_line": 1368,
+   "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -993,8 +1187,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 441,
-     "end_line": 540
+     "line": 684,
+     "end_line": 783
     }
    ],
    "cites": [
@@ -1016,13 +1210,13 @@
    "id": "ALG-131",
    "kind": "remark",
    "name": "Remark",
-   "number": "3.19",
+   "number": "3.25",
    "title": "Ranked lists and pairs",
    "label": "rem:contraction-ranked",
    "file": "sections/s3-contraction.tex",
-   "line": 1079,
-   "end_line": 1109,
-   "section": "3.5",
+   "line": 1386,
+   "end_line": 1416,
+   "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
    "status": "by hand, proof in the remark",
@@ -1038,6 +1232,827 @@
    "fingerprint": "e8e20762ce80a8f6",
    "proof_fingerprint": null,
    "statement": "Lists are compared with term graphs only when they are ranked. In the\ncalculus of pairs, the list\n\\begin{leftdisplay}\n[\\sy a^+(\\sy f(x, y)), \\sy a^-((u, v)), \\sy r^+(u)]\n\\end{leftdisplay}\ncontracts along its pair on $\\sy a$ to $[\\sy r^+(\\sy f)]$, with the\nprincipal unifier $\\{u \\mapsto \\sy f, v \\mapsto (x, (y, \\nil))\\}$. It is\nranked over no signature: its argument $(u, v)$ is a pair whose first\ncomponent is a variable, while a ranked term that is a pair has a symbol\nthere. Over a ranked signature in which $\\sy f$ is binary, with pairs\nread as the nodes of one more binary symbol $\\sy p$, the list becomes\nthe ranked list $[\\sy a^+(\\sy f(x, y)), \\sy a^-(\\sy p(u, v)),\n\\sy r^+(u)]$, whose term graph has an $\\sy f$-node and a $\\sy p$-node as\nthe roots of the pair on $\\sy a$. Since (O1) lets no oriented congruence\nidentify them, the witnessed contraction of that term graph along the\npair is $\\zs$, and so is the contraction of the ranked list. The calculus\nof pairs is itself a free theory, over the signature with the symbols as\nconstants and one more binary symbol for the pair: read with a node for\neach variable and one for each occurrence of a constant or of a pair, its\nlists are exactly the term graphs of that theory whose shared nodes are\nvariable nodes, unification is the same on both sides, and the proof of\nProposition~\\ref{prop:contraction-averages}(2) applies to this reading\ntoo, with pair nodes unfolded to pairs. There, however, $\\sy f(t, t')$\nis the tuple $(\\sy f, (t, (t', \\nil)))$, made of three pair nodes, and\ncommutativity exchanges children of two different nodes instead of\npermuting the children of one: it is not a permutation theory over that\nsignature. So Proposition~\\ref{prop:contraction-commutative},\nRemark~\\ref{rem:contraction-lists} and their comparison with witnessed\ncontraction are statements about ranked lists.",
+   "checks": []
+  },
+  {
+   "id": "ALG-210",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "3.26",
+   "title": "Factorisations",
+   "label": "def:contraction-factorisations",
+   "file": "sections/s3-contraction.tex",
+   "line": 1445,
+   "end_line": 1474,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "9defd5ae8e7e401b",
+   "proof_fingerprint": null,
+   "statement": "Let $H$ be a submonoid of $\\mathbb N^V$ and $\\rho \\in \\mathbb N^{V \\times\nA}$. The category $\\operatorname{Fact}(H, \\rho)$ has the objects\n$(Z, C, L)$ made of a finite set $Z$, a matrix $C \\in \\mathbb N^{V \\times\nZ}$ whose columns lie in $H \\setminus \\{0\\}$ and a matrix $L \\in \\mathbb\nN^{Z \\times A}$ whose rows are nonzero, with $CL = \\rho$, of which there\nare none unless the columns of $\\rho$ lie in $H$; its morphisms\n$(Z, C, L) \\to (Z', C', L')$ are the matrices $\\tau \\in \\mathbb N^{Z'\n\\times Z}$ with $C = C'\\tau$ and $L' = \\tau L$, composed as matrices. Let\n$n(h, g)$ be the number of morphisms $h \\to g$. A \\emph{weighting} gives\neach isomorphism class $[g]$ a number $w(g)$ such that\n\\begin{leftdisplay}\n\\sum_{[g]} w(g) \\, n(h, g) = 1 \\quad \\text{for every object } h.\n\\end{leftdisplay}\nFor a finite set $S$ of pairs of flat lists, $\\operatorname{Fact}(S,\n\\rho) := \\operatorname{Fact}(H_S, \\rho)$. The \\emph{factorisation\ncontraction} of an annotated list $(K, \\rho)$ along a matching $N$ of\n$K$, whose pairs have the variables $V_N$, is\n\\begin{leftdisplay}\n\\ctr{(K, \\rho)}{N} := \\sum_{[f]} w(f) \\,\n  \\bigl[(K'\\theta_f, \\; \\lambda_f \\cup \\rho')\\bigr],\n\\end{leftdisplay}\nover the isomorphism classes of $\\operatorname{Fact}(N, \\rho_N)$, with its\nweighting $w$, where $\\rho_N$ is $\\rho$ on $V_N$, $K'$ is the list of the\npositions of $K$ outside $N$, and, for $f = (Z, C, L)$, $\\theta_f$ sends\neach $x \\in V_N$ to $\\sum_{z \\in Z} C(x, z) \\, z$, with the elements of\n$Z$ as new variables, $\\lambda_f$ annotates each $z \\in Z$ with the row\n$L(z, \\cdot)$, and $\\rho'$ is $\\rho$ on the other variables of $K$, both\nrestricted to the variables of $K'\\theta_f$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-211",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.27",
+   "title": "Factorisation contraction is staged",
+   "label": "thm:contraction-factorisations",
+   "file": "sections/s3-contraction.tex",
+   "line": 1505,
+   "end_line": 1512,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 794,
+     "end_line": 900
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "0be19f17ac5524bc",
+   "proof_fingerprint": "13a9f229b505f838",
+   "statement": "For every finite set $A$ of atoms, annotated lists with factorisation\ncontraction form a linear contraction system that satisfies\n\\textup{(C1)}--\\textup{(C4)}. With a unit $\\sy o$, $x + \\sy o = x$, the\nsame holds when sums may be empty, the empty sum being $\\sy o$, and\nannotations lie in $\\mathbb N^A$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-212",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.28",
+   "title": "Weights",
+   "label": "prop:contraction-factorisation-weights",
+   "file": "sections/s3-contraction.tex",
+   "line": 1526,
+   "end_line": 1541,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 902,
+     "end_line": 974
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:contraction-order-only",
+    "thm:contraction-agreement"
+   ],
+   "fingerprint": "a00c6b12b0bc7b6d",
+   "proof_fingerprint": "3034f412ff904a50",
+   "statement": "For a submonoid $H$ of $\\mathbb N^V$, there are unique integers $e_v$, for\n$v \\in H \\setminus \\{0\\}$, the \\emph{Euler exponents} of $H$, with\n\\begin{leftdisplay}\n\\sum_{r \\in H} X^r = \\prod_{v \\in H \\setminus \\{0\\}} (1 - X^v)^{-e_v},\n\\qquad X^r := \\prod_{x \\in V} X_x^{r(x)},\n\\end{leftdisplay}\nin the power series in variables $X_x$, $x \\in V$. The weighting of\n$\\operatorname{Fact}(H, \\rho)$ is\n\\begin{leftdisplay}\nw(g) = \\frac{1}{\\lvert\\Aut g\\rvert} \\prod_v (e_v)_{k_v(g)},\n\\end{leftdisplay}\nwhere $k_v(g)$ is the number of columns of $g$ equal to $v$,\n$(e)_k := e (e - 1) \\cdots (e - k + 1)$, and $\\Aut g$ is the group of the\npermutations $\\pi$ of $Z$ with $C\\pi = C$ and $\\pi L = L$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-213",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.29",
+   "title": "The order alone",
+   "label": "prop:contraction-order-only",
+   "file": "sections/s3-contraction.tex",
+   "line": 1569,
+   "end_line": 1574,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 976,
+     "end_line": 1017
+    }
+   ],
+   "cites": [
+    "prop:contraction-factorisation-weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "618e7895dbabb299",
+   "proof_fingerprint": "c2f6ac8368482268",
+   "statement": "For the pair $x + y \\eqd u + u + v$, with one atom and the annotation\n$(x, y, u, v) = (5, 5, 4, 2)$, the object $g^*$ with the columns\n$(1, 2, 1, 1)$, $(2, 1, 1, 1)$ and $(2, 2, 2, 0)$, each with the row $1$,\nhas $w(g^*) = -1$ and $w^{\\le}(g^*) = 0$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-218",
+   "kind": "observation",
+   "name": "Observation",
+   "number": "3.30",
+   "title": "The order alone is not staged",
+   "label": "obs:contraction-order-only",
+   "file": "sections/s3-contraction.tex",
+   "line": 1585,
+   "end_line": 1593,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "other",
+   "status": "computed, brute force against the definitions on this list; not among the checks of the checks appendix",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "2d7dfec68195a953",
+   "proof_fingerprint": null,
+   "statement": "The contraction that weights each factorisation by $w^{\\le}$ in place of\n$w$ does not satisfy \\textup{(C4)} on the list\n$[\\sy a^+(p + q + y), \\sy a^-(u + v), \\sy b^+(u), \\sy b^-(s + t)]$, with\none more literal on each of $p$, $q$, $y$, $v$, $s$ and $t$, annotated\nwith one atom by $p = q = y = 2$, $u = v = 3$, $s = 1$ and $t = 2$, either\non the annotated lists or on the lists that they carry.",
+   "checks": []
+  },
+  {
+   "id": "ALG-214",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.31",
+   "title": "Agreement",
+   "label": "thm:contraction-agreement",
+   "file": "sections/s3-contraction.tex",
+   "line": 1620,
+   "end_line": 1634,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1019,
+     "end_line": 1204
+    }
+   ],
+   "cites": [
+    "prop:contraction-factorisation-weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "3ed44543198ba4da",
+   "proof_fingerprint": "32e573957a54854f",
+   "statement": "Let $H$ be a finitely generated submonoid of $\\mathbb N^V$.\n\\begin{enumerate}\n\\item If $H$ is a free extension of $H'$, and the two weightings agree at\n  every annotation for $H'$, they agree at every annotation for $H$. So\n  they agree at every annotation when $H$ is a telescopic complete\n  intersection.\n\\item If $F$ is a \\emph{face} of $H$, a submonoid that contains $u$ and\n  $v$ whenever $u, v \\in H$ and $u + v \\in F$, and the columns of $\\rho$\n  lie in $F$, then $\\operatorname{Fact}(F, \\rho) =\n  \\operatorname{Fact}(H, \\rho)$.\n\\item If the minimal relations of $H$ are linearly dependent, the two\n  weightings do not agree at some annotation with one atom.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-219",
+   "kind": "observation",
+   "name": "Observation",
+   "number": "3.32",
+   "title": "A complete intersection that is not normal",
+   "label": "obs:contraction-not-normal",
+   "file": "sections/s3-contraction.tex",
+   "line": 1682,
+   "end_line": 1686,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "other",
+   "status": "computed against the definitions; not among the checks of the checks appendix",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1179b66bbfc1f8ee",
+   "proof_fingerprint": null,
+   "statement": "For this $H$ and this object $h$, $\\sum_{g \\ge h} w(g) = 0$; so the two\nweightings do not agree at the annotation $288$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-191",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "3.33",
+   "title": "Substitution rules",
+   "label": "def:contraction-substitution",
+   "file": "sections/s3-contraction.tex",
+   "line": 1753,
+   "end_line": 1794,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "lem:contraction-pairs",
+    "rem:contraction-lists"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ba402e6ec29dcf2c",
+   "proof_fingerprint": null,
+   "statement": "A \\emph{substitution rule} modulo $E$ gives each equation $s \\eqd t$\nbetween ranked terms, and each finite set $V$ of variables that holds\ntheir variables, a finite combination\n\\begin{leftdisplay}\nR^V_{s,t} = \\sum_\\theta R^V_{s,t}(\\theta) \\, [\\theta]\n\\end{leftdisplay}\nof unifiers of $s \\eqd t$ on $V$, up to renaming, with coefficients in\n$\\field$, which depends on $s$ and $t$ only modulo $E$. It is invariant\nunder renaming the variables of $V$, symmetric in $s$ and $t$, and\n\\emph{independent of the rest}: for a set $W$ of variables disjoint from\n$V$, $R^{V \\cup W}_{s,t}$ is $R^V_{s,t}$ with each unifier, its new\nvariables taken outside $W$, extended by the identity on $W$. It contracts\nthe configuration of a ranked list with its variables in $V$ along a pair\nwhose literals have the arguments $s$ and $t$, with the list $L$ of the\nother positions, to\n\\begin{leftdisplay}\n\\sum_\\theta R^V_{s,t}(\\theta) \\, [L\\theta].\n\\end{leftdisplay}\nThe rule is \\emph{staged} when, for every ranked list and every matching\nof it, contracting the pairs one at a time gives the same in every order;\nthis common value is then the contraction along the matching, and (C4)\nholds, by Lemma~\\ref{lem:contraction-pairs}. More generally, a linear\ncontraction system with the types, configurations, transports and\nproducts of ranked lists modulo $E$ \\emph{contracts by unifiers} when it\ncontracts the configuration of each ranked list along each pair to a\nfinite combination of the configurations $[L\\theta]$, for unifiers\n$\\theta$ of the equation of the pair on the variables of the list, with\ncoefficients that may depend on the whole list. A staged substitution rule\ncontracts by unifiers, with coefficients that depend on the equation\nalone, and it satisfies (C3), as it is independent of the rest. A\nsubstitution rule satisfies (H1) and (H2)\nof Remark~\\ref{rem:contraction-lists} when $R^V_{x,t} = [\\{x \\mapsto\nt\\}]$, for a variable $x$ and a ranked term $t$ without $x$, and\n$R^V_{x,x} = [\\mathrm{id}]$. For a finite combination $R$ of unifiers on\n$V$, let $\\chi_R := \\sum_\\theta R(\\theta) \\, \\chi_\\theta$. The theory $E$\nhas \\emph{property~\\textup{(F)}} when, for every equation $s \\eqd t$ and\nevery $V$, the indicator function of $\\Sol^V(s \\eqd t)$ is $\\chi_R$ for a\nfinite combination $R$ of unifiers of $s \\eqd t$ on $V$; when this $R$ is\nunique up to renaming, the \\emph{indicator rule} takes it for\n$R^V_{s,t}$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-192",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.34",
+   "title": "The indicator rule",
+   "label": "thm:contraction-indicator",
+   "file": "sections/s3-contraction.tex",
+   "line": 1804,
+   "end_line": 1832,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1361,
+     "end_line": 1501
+    }
+   ],
+   "cites": [
+    "lem:contraction-pinning",
+    "lem:contraction-half-pins",
+    "lem:contraction-cones",
+    "lem:contraction-compose",
+    "lem:contraction-pairs"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-permutation-lists",
+    "prop:contraction-idempotent",
+    "thm:contraction-collapsing",
+    "prop:contraction-associative",
+    "prop:contraction-ac"
+   ],
+   "fingerprint": "d8d085d0f3659a78",
+   "proof_fingerprint": "46f862556a4f3104",
+   "statement": "Let $E$ satisfy \\textup{(A2)}. In \\textup{(1)} and \\textup{(2)}, let the\nset $\\Sym$ of symbols be infinite, and let a contraction by unifiers modulo\n$E$ satisfy \\textup{(C3)}, \\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}.\n\\begin{enumerate}\n\\item Take a ranked list made of pairs\n  $[\\sy e_i^+(t_i), \\sy e_i^-(g_i)]$, for $i = 1, \\dots, n$, with ground\n  terms $g_i$, and of a list $L$ whose variables occur in\n  $t_1, \\dots, t_n$. Its configuration contracts along these pairs to\n  $\\sum_\\rho [L\\rho]$, over the ground substitutions $\\rho$ of the\n  variables of $t_1, \\dots, t_n$ with $t_i\\rho =_E g_i$ for every $i$,\n  which are finitely many; so $E$ satisfies \\textup{(A3)}.\n\\item Let $s \\eqd t$ be an equation, $V = \\{x_1, \\dots, x_n\\}$ a finite\n  set of variables that holds those of $s$ and $t$, and $R$ the\n  combination of unifiers $\\theta$ on $V$ whose coefficients are those of\n  the configurations $[\\sy b_1^+(x_1\\theta), \\dots,\n  \\sy b_n^+(x_n\\theta)]$ in the contraction of\n  $[\\sy a^+(s), \\sy a^-(t), \\sy b_1^+(x_1), \\dots, \\sy b_n^+(x_n)]$, with\n  distinct symbols $\\sy a, \\sy b_1, \\dots, \\sy b_n$, along its pair on\n  $\\sy a$. Then $\\chi_R$ is the indicator function of\n  $\\Sol^V(s \\eqd t)$; so $E$ has property~\\textup{(F)}. When the\n  contraction is a staged substitution rule, $R = R^V_{s,t}$.\n\\item If $E$ satisfies \\textup{(A1)}--\\textup{(A4)}, a contraction by\n  unifiers modulo $E$ with \\textup{(C3)}, \\textup{(C4)}, \\textup{(H1)} and\n  \\textup{(H2)} exists exactly when $E$ has property~\\textup{(F)}. It is\n  then unique, it is the indicator rule, and it satisfies\n  \\textup{(C1)}--\\textup{(C4)} and \\textup{(R)}.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-200",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.35",
+   "title": "Decomposable theories",
+   "label": "thm:contraction-decomposable",
+   "file": "sections/s3-contraction.tex",
+   "line": 1887,
+   "end_line": 1893,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed for idempotency and for commutativity with a unit, check U1 of the checks appendix",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1503,
+     "end_line": 1545
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-permutation-lists",
+    "prop:contraction-idempotent",
+    "thm:contraction-collapsing",
+    "rem:contraction-summands",
+    "thm:contraction-distributive",
+    "prop:contraction-denominators"
+   ],
+   "fingerprint": "e144b5bb079fbbf4",
+   "proof_fingerprint": "90d5c3a4f15a1214",
+   "statement": "Let $E$ be regular and decomposable. For every finite set $S$ of\nequations with its variables in a finite set $V$, the indicator function\nof the set $\\Sol^V(S)$ of the ground unifiers of $S$ on $V$ is $\\chi_R$\nfor a finite combination $R$, with integer coefficients, of solved\nunifiers of $S$ on $V$. In particular, $E$ has property~\\textup{(F)}.",
+   "checks": []
+  },
+  {
+   "id": "ALG-193",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.36",
+   "title": "Lists modulo a permutation theory",
+   "label": "thm:contraction-permutation-lists",
+   "file": "sections/s3-contraction.tex",
+   "line": 1906,
+   "end_line": 1925,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1547,
+     "end_line": 1608
+    }
+   ],
+   "cites": [
+    "rem:contraction-lists",
+    "thm:contraction-decomposable",
+    "thm:contraction-indicator"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "rem:contraction-summands"
+   ],
+   "fingerprint": "82313b93113bf3ca",
+   "proof_fingerprint": "12fe23c82f430d95",
+   "statement": "Fix a permutation theory over a ranked signature with infinitely many\nconstants. It satisfies \\textup{(A1)}--\\textup{(A4)}, and it has\nproperty~\\textup{(F)}, with combinations that have integer coefficients\nand unifiers on $V$ whose new variables lie in $V$. So ranked lists modulo\nthe theory have exactly one contraction by unifiers with \\textup{(C3)},\n\\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}, the indicator rule; it\nsatisfies\n\\textup{(C1)}--\\textup{(C4)} and \\textup{(R)}, and it satisfies\n\\textup{(U)} exactly when every group $G_f$ is trivial. For a commutative\n$\\sy f$ and four distinct variables, it contracts a pair with the\narguments $\\sy f(x, y)$ and $\\sy f(u, v)$, with the list $L$ of the other\npositions, to\n\\begin{leftdisplay}\n[L\\theta_1] + [L\\theta_2] - [L\\theta_{12}], \\qquad\n  \\theta_{12} := \\{x \\mapsto u, y \\mapsto u, v \\mapsto u\\},\n\\end{leftdisplay}\nwith $\\theta_1$ and $\\theta_2$ as in Remark~\\ref{rem:contraction-lists}.",
+   "checks": []
+  },
+  {
+   "id": "ALG-201",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.37",
+   "title": "Idempotency and commutativity with a unit",
+   "label": "prop:contraction-idempotent",
+   "file": "sections/s3-contraction.tex",
+   "line": 1976,
+   "end_line": 1989,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, check U1 of the checks appendix",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1610,
+     "end_line": 1700
+    }
+   ],
+   "cites": [
+    "lem:contraction-cones",
+    "thm:contraction-decomposable",
+    "thm:contraction-indicator"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-collapsing"
+   ],
+   "fingerprint": "84f83f7560ef659e",
+   "proof_fingerprint": "c772d0f2600eb727",
+   "statement": "Let the ranked signature have infinitely many constants and a binary\nsymbol $\\sy f$, and let $E$ be idempotency of $\\sy f$, or commutativity\nof $\\sy f$ with a unit $\\sy e$, the other symbols having no axiom. Then\n$E$ satisfies \\textup{(A1)}--\\textup{(A3)}, it is decomposable, and it\nfails \\textup{(A4)}. For each equation $s \\eqd t$ and each finite set $V$\nthat holds its variables, exactly one finite combination of solved\nunifiers of $s \\eqd t$ on $V$, up to renaming, has the indicator function\nof $\\Sol^V(s \\eqd t)$ as its count. Taking it for\n$R^V_{s,t}$ gives a staged substitution rule, which satisfies\n\\textup{(C1)}--\\textup{(C4)}, \\textup{(H1)}, \\textup{(H2)} and\n\\textup{(R)}, and fails \\textup{(U)}.",
+   "checks": []
+  },
+  {
+   "id": "ALG-204",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.38",
+   "title": "Idempotency and units",
+   "label": "thm:contraction-collapsing",
+   "file": "sections/s3-contraction.tex",
+   "line": 2033,
+   "end_line": 2051,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1702,
+     "end_line": 1830
+    }
+   ],
+   "cites": [
+    "thm:contraction-indicator",
+    "lem:contraction-cones",
+    "lem:contraction-pinning",
+    "lem:contraction-compose",
+    "prop:contraction-idempotent",
+    "thm:contraction-decomposable"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "553a167d63d0f4a5",
+   "proof_fingerprint": "7db685aee8cad594",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item When the set $\\Sym$ of symbols is infinite,\n  Theorem~\\ref{thm:contraction-indicator}(3) holds for every theory $E$\n  that satisfies \\textup{(A2)} and \\textup{(A3)} and is count-faithful.\n\\item Let the ranked signature have infinitely many constants and a\n  binary symbol $\\sy f$, and let $E$ be idempotency of $\\sy f$,\n  commutativity of $\\sy f$ with idempotency, commutativity of $\\sy f$\n  with a unit $\\sy e$, or a left unit $\\sy e$ of $\\sy f$, the other\n  symbols having no axiom. Then $E$ satisfies \\textup{(A1)}--\\textup{(A3)},\n  it is decomposable and count-faithful, and it fails \\textup{(A4)}.\n\\end{enumerate}\nSo, modulo each theory of~\\textup{(2)}, ranked lists have exactly one\ncontraction by unifiers with \\textup{(C3)}, \\textup{(C4)}, \\textup{(H1)}\nand \\textup{(H2)}: the indicator rule, whose coefficients are integers,\non solved unifiers, and which satisfies \\textup{(C1)}--\\textup{(C4)} and\n\\textup{(R)}.",
+   "checks": []
+  },
+  {
+   "id": "ALG-194",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.39",
+   "title": "Associativity",
+   "label": "prop:contraction-associative",
+   "file": "sections/s3-contraction.tex",
+   "line": 2070,
+   "end_line": 2110,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1832,
+     "end_line": 1990
+    }
+   ],
+   "cites": [
+    "thm:contraction-indicator",
+    "lem:contraction-pinning",
+    "lem:contraction-cones"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-associative-list",
+    "rem:contraction-summands"
+   ],
+   "fingerprint": "335c2c2306b0ee86",
+   "proof_fingerprint": "73219a5e855b38be",
+   "statement": "Let the ranked signature have an associative binary symbol $\\cdot$ and\notherwise only constants, infinitely many, so that terms modulo\nassociativity are the nonempty words over variables and constants.\n\\begin{enumerate}\n\\item For a constant $\\sy c$, the unifiers of $x \\cdot \\sy c \\eqd \\sy c\n  \\cdot x$ on $\\{x\\}$ are the ground substitutions\n  $\\{x \\mapsto \\sy c^n\\}$ for $n \\ge 1$, and also for $n = 0$, with\n  $\\sy c^0 := \\sy 1$, when $\\cdot$ has a unit $\\sy 1$, with\n  $x \\cdot \\sy 1 = \\sy 1 \\cdot x = x$. So neither theory has\n  property~\\textup{(F)}, and modulo neither does a contraction by unifiers\n  satisfy \\textup{(C3)}, \\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}:\n  on the lists $D_m := [\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x),\n  \\sy b^+(x), \\sy b^-(\\sy c^m)]$, they would give the residual of\n  $\\{x \\mapsto \\sy c^m\\}$ the coefficient $1$ in the contraction of\n  $[\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x), \\sy b^+(x)]$ along\n  its pair, for every $m$.\n\\item Every finite set of equations has a complete set of unifiers,\n  possibly infinite, through which every unifier factors in exactly one\n  way: through exactly one of its elements, with exactly one substitution.\n  This set is minimal, and unique up to renaming. So, on the ranked lists\n  that \\emph{separate} substitutions, those on which two substitutions of\n  the variables that give all plain terms equal values are equal,\n  contracting the pairs of a matching $N$ one at a time, each to the sum\n  over this set for its equation, gives in every order the sum over this\n  set for $E(N)$, in which every configuration has the coefficient $0$\n  or~$1$. On such a list $C$, the contraction operator, extended term by\n  term to these sums, has powers with finite coefficients:\n  $\\D_B^k [C] = k! \\sum_N [\\ctr{C}{N}]$, over the matchings $N$ on $B$ of\n  $C$ with $k$ pairs, where $\\ctr{C}{N}$ is the sum over this set for\n  $E(N)$, and $e^{\\D_B} [C] = \\sum_N [\\ctr{C}{N}]$, over all of them.\n\\item Take rules on the ranked lists in which every variable occurs\n  exactly twice that contract each pair to a combination of the\n  configurations $[L\\theta]$, for finitely many unifiers $\\theta$ of its\n  equation that keep the list in this class, with coefficients that\n  depend only on the two arguments of the pair and on its symbol. None of\n  them is staged, satisfies \\textup{(H1)}, and contracts each pair of two\n  equal ground terms to $\\lambda$ times the configuration of the other\n  positions, for one constant $\\lambda \\ne 0$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-205",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.40",
+   "title": "Associativity, with weights that read the list",
+   "label": "thm:contraction-associative-list",
+   "file": "sections/s3-contraction.tex",
+   "line": 2155,
+   "end_line": 2176,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1992,
+     "end_line": 2055
+    }
+   ],
+   "cites": [
+    "prop:contraction-associative",
+    "lem:contraction-pinning"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "23a04fa6793ffba8",
+   "proof_fingerprint": "1f7bed8d3107a89c",
+   "statement": "Let the ranked signature be that of\nProposition~\\ref{prop:contraction-associative}, with or without the unit\n$\\sy 1$, and take a linear contraction system with the types,\nconfigurations, transports and products of ranked lists modulo the theory\nthat contracts the configuration of each ranked list along each pair, with\nthe list $L$ of the other positions, to a finite combination of the\nconfigurations $[L\\theta]$, for unifiers $\\theta$ of the equation of the\npair on the variables of its two literals, extended by the identity, with\ncoefficients that may depend on the whole list. Then it does not satisfy\n\\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}: for $m \\ge 1$ and the list\n\\begin{leftdisplay}\nK_m := [&\\sy a^+(x \\cdot \\sy c), \\sy a^-(\\sy c \\cdot x),\n  \\sy b^+(y \\cdot \\sy c), \\sy b^-(\\sy c \\cdot y), \\sy e^+(x),\n  \\sy e^-(y),\\\\\n  &\\sy g^+(x), \\sy g^-(\\sy c^m), \\sy h^+(y), \\sy h^-(x \\cdot \\sy c)],\n\\end{leftdisplay}\nthese three would give the residual of $\\{x \\mapsto \\sy c^n\\}$ a nonzero\ncoefficient in the contraction of $K_m$ along its pair on $\\sy a$, for\nevery $n \\ge m$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-195",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.41",
+   "title": "Associativity and commutativity",
+   "label": "prop:contraction-ac",
+   "file": "sections/s3-contraction.tex",
+   "line": 2193,
+   "end_line": 2204,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 2057,
+     "end_line": 2151
+    }
+   ],
+   "cites": [
+    "thm:contraction-indicator"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "rem:contraction-summands"
+   ],
+   "fingerprint": "c5c56c5df861aadf",
+   "proof_fingerprint": "c9dc13e212e64ffc",
+   "statement": "Let the ranked signature have an associative and commutative binary\nsymbol $+$ and otherwise infinitely many constants, with or without a\nunit, a constant $\\sy o$ with $x + \\sy o = x$, and with or without\nidempotency, $x + x = x$. No finite combination $R$ of unifiers of\n$x + y \\eqd u + v$ on $V := \\{x, y, u, v\\}$ has $\\chi_R$ equal to the\nindicator function of $\\Sol^V(x + y \\eqd u + v)$. So none of these four\ntheories has property~\\textup{(F)}, and modulo none of them does a\ncontraction by unifiers satisfy \\textup{(C3)}, \\textup{(C4)},\n\\textup{(H1)} and \\textup{(H2)}.",
+   "checks": []
+  },
+  {
+   "id": "ALG-215",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "3.42",
+   "title": "No staged contraction on flat lists",
+   "label": "rem:contraction-ac-lists",
+   "file": "sections/s3-contraction.tex",
+   "line": 2249,
+   "end_line": 2315,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:contraction-acu",
+    "rem:contraction-summands"
+   ],
+   "fingerprint": "42fc89040aed183e",
+   "proof_fingerprint": null,
+   "statement": "Without a unit, take a linear contraction system with the flat lists up\nto variants as configurations, and the types, transports and products of\ncommutative contraction, and suppose that the configuration of a flat list\ncontracts along a pair of it, with the list $L$ of the other positions,\n\\begin{description}\n\\item[\\textup{(H0)}] to $\\zs$ when the arguments of the pair have no\n  unifier;\n\\item[\\textup{(H1)}] to $[L\\{x \\mapsto t\\}]$ when they are a variable $x$\n  and a sum $t$ without $x$;\n\\item[\\textup{(H2)}] to $[L]$ when they are equal;\n\\item[\\textup{(H3$'$)}] to $\\sum_S \\alpha_S \\, [L\\theta_S]$ when they\n  are $x + y$ and $u + v$, with four distinct variables, where the\n  $\\alpha_S \\in \\field$ are constants;\n\\item[\\textup{(H4)}] as the list with the arguments $s$ and $t$ in their\n  place, when they are $s + w$ and $t + w$, for sums $s$, $t$ and $w$.\n\\end{description}\nThen \\textup{(C4)} fails. Summing over the seven unifiers gives\n$\\alpha_S = 1$, and their mean $\\alpha_S = \\frac17$; unification\nsatisfies (H0), (H1) and (H2), and (H4) as sums cancel: $s + w$ and\n$t + w$ have the unifiers of $s$ and $t$. For the proof, suppose (C4), and\nlet\n\\begin{leftdisplay}\nC_2 := [\\sy a^+(x + y), \\sy a^-(u + v), \\sy b^+(x), \\sy b^-(u),\n  \\sy c^+(y), \\sy c^-(v), \\sy r_1^+(u), \\sy r_2^+(v)].\n\\end{leftdisplay}\nContracting the pair on $\\sy b$ substitutes $u$ for $x$, by (H1); the pair\non $\\sy a$ then has the arguments $u + y$ and $u + v$, and contracting it\nsubstitutes $v$ for $y$, by (H4) and (H1), which gives\n\\begin{leftdisplay}\nM_1 := [\\sy c^+(v), \\sy c^-(v), \\sy r_1^+(u), \\sy r_2^+(v)].\n\\end{leftdisplay}\nContracting the pair on $\\sy a$ first gives\n$\\sum_S \\alpha_S \\, [L\\theta_S]$, by (H3$'$), where $L$ is the list of\nthe other positions. In $L\\theta_S$ the pair on $\\sy b$ has the arguments\n$x\\theta_S$ and $u\\theta_S$; write $p$, $q$, $s$ and $t$ for the new\nvariables of the cells $xu$, $xv$, $yu$ and $yv$. For $S = \\{xu, yv\\}$\nthe two arguments are equal, and contracting the pair gives $M_1$ again,\nby (H2). For $\\{xv, yu\\}$ they are $q$ and $s$, and for\n$\\{xu, xv, yu\\}$, $\\{xv, yu, yv\\}$ and the four cells they are $p + q$\nand $p + s$, $q$ and $s$, and $p + q$ and $p + s$; contracting the pair\ngives, by (H1), and by (H4) and (H1) when the arguments share $p$,\n\\begin{leftdisplay}\nM_2 &:= [\\sy c^+(s), \\sy c^-(s), \\sy r_1^+(s), \\sy r_2^+(s)],\\\\\nM_3 &:= [\\sy c^+(s), \\sy c^-(s), \\sy r_1^+(p + s), \\sy r_2^+(s)],\\\\\nM_6 &:= [\\sy c^+(s + t), \\sy c^-(s + t), \\sy r_1^+(s),\n  \\sy r_2^+(s + t)],\\\\\nM_7 &:= [\\sy c^+(s + t), \\sy c^-(s + t), \\sy r_1^+(p + s),\n  \\sy r_2^+(s + t)].\n\\end{leftdisplay}\nFor the two other sets the arguments are $p + q$ and $p$, or $p$ and\n$p + s$, which have no unifier without a unit, and contracting gives\n$\\zs$, by (H0). The five lists $M_1$, $M_2$, $M_3$, $M_6$ and $M_7$ are\nnot variants of each other: $M_2$ has one variable and $M_7$ three, and of\nthe others $M_3$ has a sum at $\\sy r_1$, $M_6$ at $\\sy c$, and $M_1$ none.\nSo (C4) forces $\\alpha_{\\{xu, yv\\}} = 1$ and $\\alpha_{\\{xv, yu\\}} = 0$.\nBut the pair on $\\sy a$ is also the pair of $x + y$ and $v + u$, which\nexchanges the roles of $u$ and $v$, and with them the cells $xu$ and\n$xv$, and $yu$ and $yv$; for this reading (H3$'$) gives\n$\\sum_S \\alpha_{S'} \\, [L\\theta_S]$, where $S'$ is $S$ with these cells\nexchanged. The seven lists $L\\theta_S$ are not variants of each other, as\n$S$ is the set of the cells whose row and column have values that share a\nvariable at the positions on $\\sy b$ and $\\sy c$; so\n$\\alpha_{S'} = \\alpha_S$, and $\\alpha_{\\{xv, yu\\}} = \\alpha_{\\{xu, yv\\}}$:\na contradiction.",
+   "checks": []
+  },
+  {
+   "id": "ALG-216",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.43",
+   "title": "A unit, up to mutual instance",
+   "label": "prop:contraction-acu",
+   "file": "sections/s3-contraction.tex",
+   "line": 2331,
+   "end_line": 2366,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 2153,
+     "end_line": 2302
+    }
+   ],
+   "cites": [
+    "rem:contraction-ac-lists"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "34982ca3286f3548",
+   "proof_fingerprint": "b925744aabc7d50e",
+   "statement": "Let $+$ have a unit $\\sy o$, let the sums of flat lists be possibly\nempty, the empty sum being $\\sy o$, and call a list $K'$ an\n\\emph{instance} of $K$ when $K' = K\\sigma$ for a substitution $\\sigma$ of\nsums for variables, and $K$ and $K'$ \\emph{equivalent} when each is an\ninstance of the other.\n\\begin{enumerate}\n\\item The flat lists up to equivalence, with the types, transports and\n  products of commutative contraction, form a linear contraction system\n  that satisfies \\textup{(C1)}--\\textup{(C4)}, and \\textup{(H1)},\n  \\textup{(H2)} and \\textup{(H4)} of\n  Remark~\\ref{rem:contraction-ac-lists}, when a list $K$ contracts along\n  a matching $N$ to the class of $K'\\theta_N$, where $K'$ is the list of\n  the positions outside $N$, and $\\theta_N$ sends each variable $x$ of the\n  pairs of $N$ to $\\sum_{b \\in B} b(x) \\, z_b$, over the Hilbert basis $B$\n  of $H_N$, with a new variable $z_b$ for each $b \\in B$.\n\\item Let there be infinitely many constants, and, for a unifier $\\theta$\n  and a ground substitution $\\eta$ on $V$, let $\\iota_\\theta(\\eta)$ be\n  $1$ when $\\chi_\\theta(\\eta) \\ge 1$, that is, when $\\eta$ is an instance\n  of $\\theta$, and $0$ otherwise. The functions $\\iota_\\theta$ of pairwise\n  inequivalent unifiers on $V$ are linearly independent. Let $s \\eqd t$ be\n  an equation with the constants $\\sy k_1, \\dots, \\sy k_p$, read as a pair\n  of flat lists with them as more variables, and $H$, and $S_j$ for\n  $j \\le p$, the sets of the vectors $n \\in \\mathbb N^V$ that solve it\n  when extended by $0$ at each $\\sy k_i$, or by $1$ at $\\sy k_j$ and $0$\n  at the others. Some finite combination\n  $\\sum_\\theta c_\\theta \\, \\iota_\\theta$ of unifiers of $s \\eqd t$ on $V$\n  is the indicator function of $\\Sol^V(s \\eqd t)$ exactly when some $S_j$\n  is empty or the indicator function of each $S_j$ is a finite\n  combination of those of translates $m + H$, for $m \\in \\mathbb N^V$.\n\\item No finite combination $\\sum_\\theta c_\\theta \\, \\iota_\\theta$ of\n  unifiers of $x + y \\eqd u + v + \\sy k$ on $V := \\{x, y, u, v\\}$ is the\n  indicator function of $\\Sol^V$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-202",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "3.44",
+   "title": "Variable summands",
+   "label": "rem:contraction-summands",
+   "file": "sections/s3-contraction.tex",
+   "line": 2407,
+   "end_line": 2432,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "prop:contraction-associative",
+    "rem:contraction-ac-lists",
+    "thm:contraction-decomposable",
+    "thm:contraction-permutation-lists",
+    "prop:contraction-witnessed",
+    "prop:contraction-ac"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "7424f10d160ce10e",
+   "proof_fingerprint": null,
+   "statement": "In the failures from Proposition~\\ref{prop:contraction-associative} to\nRemark~\\ref{rem:contraction-ac-lists}, the difficulty comes from variables\nthat are summands or factors. Modulo\nassociativity and commutativity, with or without a unit $\\sy o$, say that\na ranked list has no \\emph{variable summand} when every sum in it,\nflattened to $s_1 + \\dots + s_k$ with $k \\ge 2$, has summands that are\nconstants other than $\\sy o$ or terms whose symbol is not $+$. Write such\na sum as $+_k(s_1, \\dots, s_k)$, with a symbol $+_k$ of arity $k$ and the\ngroup $S_k$ of all permutations of its arguments. Then these lists are\nranked lists modulo a permutation theory, with the same equality: a\nsubstitution keeps the $k$ summands of each sum, since none of them is a\nvariable, and two such terms are equal exactly when their summands are,\nin some order. A unifier that the induction of\nTheorem~\\ref{thm:contraction-decomposable} builds for this theory\nsubstitutes instances of subterms of the equations, so its residuals have\nno variable summand either. So\nTheorem~\\ref{thm:contraction-permutation-lists} and\nProposition~\\ref{prop:contraction-witnessed} apply to these lists, and\nthe failures of Proposition~\\ref{prop:contraction-ac} need a variable\nsummand, such as those of $x + y \\eqd u + v$. Likewise, modulo\nassociativity, with or without a unit, the lists in which no factor of a\nproduct is a variable or the unit are ranked lists modulo the free theory\nof symbols $\\cdot_k$ of arity $k \\ge 2$, where staged unification is\nunitary.",
+   "checks": []
+  },
+  {
+   "id": "ALG-206",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.45",
+   "title": "Single and sum variables",
+   "label": "prop:contraction-single-sum",
+   "file": "sections/s3-contraction.tex",
+   "line": 2472,
+   "end_line": 2512,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 2328,
+     "end_line": 2467
+    }
+   ],
+   "cites": [
+    "def:contraction-witnessed",
+    "prop:contraction-witnessed"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "014091835ddd14a3",
+   "proof_fingerprint": "d9887ea515165d56",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Write each argument and plain term with $k$ summands as\n  $+_k(s_1, \\dots, s_k)$, with a symbol $+_k$ of arity $k$ and the group\n  $S_k$, for $k \\ge 1$, and $k \\ge 0$ with a unit. Single contraction is\n  then witnessed contraction for this permutation theory with constants,\n  with the weights $\\lambda_f = \\nu_f = 1$, once each residual is read as\n  a list: the residual of Definition~\\ref{def:contraction-witnessed} has\n  one node for each class with a constant, shared by the occurrences of\n  the class, the list one node for each occurrence, and the contractions\n  that follow do not see the difference. So, for matchings whose pairs\n  contain no sum variable, single contraction satisfies\n  \\textup{(C1)}--\\textup{(C4)} and \\textup{(R)}; it contracts a pair of ground arguments to the number\n  of bijections between their summands that keep the constants, and so\n  fails \\textup{(U)}: $[\\sy a^+(\\sy c + \\sy c), \\sy a^-(\\sy c + \\sy c)]$\n  contracts to $2 \\, \\emptyconf$.\n\\item The lazy rule along $N$ is locally finite exactly when\n  $K_N = \\{0\\}$ or it is $\\zs$. Lazy-finite lists are closed under\n  contraction, and on them every order of the pairs of every matching $N$\n  gives the lazy rule along $N$, coefficient by coefficient.\n\\item For a sum variable $x$ that occurs in a list $L$, the lazy rule\n  contracts $[\\sy a^+(x), \\sy a^-(x)]$ followed by $L$ to\n  \\begin{leftdisplay}\n  \\sum_{n \\ge n_0} \\sum_{\\mu \\vdash n} \\frac{1}{z_\\mu} \\,\n    \\Bigl[L\\Bigl\\{x \\mapsto \\sum_k k \\, (w_{k,1} + \\dots +\n    w_{k,m_k})\\Bigr\\}\\Bigr],\n  \\end{leftdisplay}\n  over the partitions $\\mu$ of $n$, with $m_k$ parts equal to $k$, new\n  single variables $w_{k,j}$, and $z_\\mu := \\prod_k k^{m_k} m_k!$.\n\\item No linear contraction system on these lists that contracts each\n  pair with a ground argument as the lazy rule does, and the pair of\n  $[\\sy a^+(z), \\sy a^-(z)]$ followed by any list $L$, for a sum variable\n  $z$, to a finite combination $\\sum_i r_i \\, [L\\theta_i]$ of\n  substitutions $\\theta_i$ that does not depend on $L$, satisfies\n  \\textup{(C4)} on the lists $[\\sy a^+(z), \\sy a^-(z), \\sy e^+(z),\n  \\sy e^-(\\sy c^k)]$ for all $k \\ge 1$, where $\\sy c^k$ is the sum of $k$\n  copies of a constant $\\sy c$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-196",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "3.46",
+   "title": "Property (F) and the kinds of unification",
+   "label": "cor:contraction-property-f",
+   "file": "sections/s3-contraction.tex",
+   "line": 2533,
+   "end_line": 2546,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 2469,
+     "end_line": 2491
+    }
+   ],
+   "cites": [
+    "prop:contraction-stellar",
+    "lem:contraction-cones"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "68b5ae752e08e1b9",
+   "proof_fingerprint": "d06550ce71285470",
+   "statement": "Let $E$ satisfy \\textup{(A1)}--\\textup{(A4)}.\n\\begin{enumerate}\n\\item If $E$ has property~\\textup{(F)}, every equation has a finite\n  complete set of unifiers: those with a nonzero weight in its indicator\n  rule.\n\\item If every equation has a finite complete set of unifiers through\n  which every unifier factors in exactly one way, $E$ has\n  property~\\textup{(F)}, and its indicator rule is the sum over that set.\n  In the free theory, the set of one principal unifier gives, on ranked\n  lists, the contraction of Proposition~\\ref{prop:contraction-stellar}(2).\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-207",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "3.47",
+   "title": "Left distributivity",
+   "label": "thm:contraction-distributive",
+   "file": "sections/s3-contraction.tex",
+   "line": 2577,
+   "end_line": 2592,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 2493,
+     "end_line": 2608
+    }
+   ],
+   "cites": [
+    "lem:contraction-cones",
+    "thm:contraction-decomposable"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "93c28ab1ffef5946",
+   "proof_fingerprint": "718230f8038654a9",
+   "statement": "$D_L$ satisfies \\textup{(A1)}--\\textup{(A4)}. Every finite set of\nequations with a ground unifier on $V$ has a principal unifier $\\sigma$ on\n$V$, through which every ground unifier on $V$ factors in exactly one way, so\nthat $\\chi_\\sigma$ is the indicator function of these ground unifiers.\nSo $D_L$ has property~\\textup{(F)}, and its indicator rule contracts a\npair whose equation has a ground unifier, with the list $L$ of the other\npositions, to $[L\\sigma]$. $D_L$ is not decomposable: the only\ncombination of unifiers of $x \\cdot y \\eqd u + v$ on $\\{x, y, u, v\\}$ with\nthe indicator count is the single unifier\n\\begin{leftdisplay}\n\\{y \\mapsto y_1 + y_2, \\; u \\mapsto x \\cdot y_1, \\;\n  v \\mapsto x \\cdot y_2\\},\n\\end{leftdisplay}\nand no renaming of it is solved.",
+   "checks": []
+  },
+  {
+   "id": "ALG-217",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.48",
+   "title": "Runs of the procedure",
+   "label": "prop:contraction-distributive-runs",
+   "file": "sections/s3-contraction.tex",
+   "line": 2635,
+   "end_line": 2648,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 2610,
+     "end_line": 2641
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "b97f5e6f3089eb99",
+   "proof_fingerprint": "fea8123a14f0343b",
+   "statement": "Let the procedure run with or without the positional occurs check.\n\\begin{enumerate}\n\\item In \\emph{stack order}, each step takes the equation added last\n  among those left, and adds the equations that replace it after the\n  others. Every run in stack order stops on every finite set of equations\n  if and only if every run in stack order stops on every single equation.\n\\item In every order, an infinite run is on equations without a ground\n  unifier; it splits infinitely often, and it has an infinite sequence\n  $e_0, e_1, \\dots$ of split variables, each $e_{k+1}$ one of the two new\n  variables that replace $e_k$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-208",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "3.49",
+   "title": "Denominators",
+   "label": "prop:contraction-denominators",
+   "file": "sections/s3-contraction.tex",
+   "line": 2672,
+   "end_line": 2696,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 2643,
+     "end_line": 2734
+    }
+   ],
+   "cites": [
+    "lem:contraction-cones",
+    "thm:contraction-decomposable",
+    "lem:contraction-compose"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "94fcbc8863921ff6",
+   "proof_fingerprint": "5de20837db6b0201",
+   "statement": "Let $E$ satisfy \\textup{(A1)}--\\textup{(A4)}, and let $R$ be the\nindicator rule of an equation on $V$.\n\\begin{enumerate}\n\\item An element $\\theta$ of the support of $R$ that is an instance of no\n  other element has $R(\\theta) = 1/d_\\theta$, and every coefficient of $R$\n  lies in $\\mathbb Z[1/D]$, where $D$ is the product of the self-counts\n  of the elements of the support. In particular it is rational.\n\\item If the two sides of each axiom have the same size, and each\n  variable and each constant occurs on both sides equally often, then\n  $d_\\theta = \\lvert\\Aut_E(\\theta)\\rvert$. If, moreover, each term has a\n  normal form, which commutes with renaming the variables, such that two\n  terms are equal modulo $E$ exactly when their normal forms are equal up\n  to permutations of the arguments of each occurrence of each symbol $f$\n  by the elements of a group $G_f$, then every prime factor of $d_\\theta$\n  divides the order of some $G_f$.\n\\item $T_P$ satisfies \\textup{(A1)}--\\textup{(A4)} and has\n  property~\\textup{(F)}, and the indicator rule of\n  $\\sy k_p(x) \\eqd \\sy l_p(x)$ on $\\{x\\}$ is\n  \\begin{leftdisplay}\n  \\frac1p \\, [\\{x \\mapsto \\sy f_p(z_1, \\dots, z_p)\\}] +\n    \\Bigl(1 - \\frac1p\\Bigr) \\, [\\{x \\mapsto \\sy f_p(z, \\dots, z)\\}].\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-209",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "3.50",
+   "title": "Undecidable unification, left commutativity",
+   "label": "rem:contraction-other-theories",
+   "file": "sections/s3-contraction.tex",
+   "line": 2710,
+   "end_line": 2747,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1e29314245f8a831",
+   "proof_fingerprint": null,
+   "statement": "Property~(F) does not make unification decidable. Take constants\n$\\sy c_n$, for $n \\ge 0$, a constant $\\sy d$, infinitely many other\nconstants and any other symbols, a set $K$ of natural numbers that is\nrecursively enumerable and not recursive, and the axioms\n$\\sy c_n = \\sy d$ for $n \\in K$. Two terms are equal exactly when they are\nequal after each $\\sy c_n$ with $n \\in K$ is replaced by $\\sy d$, so\nunification is syntactic unification after this replacement: a solvable\nequation has a principal unifier, through which every ground unifier\nfactors in exactly one way, and the theory satisfies (A1)--(A4) and has\nproperty~(F), with the weight $1$ on that unifier. Yet\n$\\sy c_n \\eqd \\sy d$ is solvable, and $\\sy c_n = \\sy d$ holds, exactly\nwhen $n \\in K$. Nor do head tests help beyond permutations. Modulo\n\\emph{left commutativity} $x \\cdot (y \\cdot z) = y \\cdot (x \\cdot z)$,\nwith unary symbols $\\sy k$ and $\\sy l$, the head test\n$\\sy k(x \\cdot y) = \\sy l(x \\cdot y)$ and infinitely many constants, no\nfinite combination $R$ of unifiers of $\\sy k(x) \\eqd \\sy l(x)$ on $\\{x\\}$\nhas the indicator count. A ground value\n$\\sy a_1 \\cdot (\\cdots (\\sy a_n \\cdot \\sy b))$ of $x$, with distinct\nconstants that occur in no term $x\\theta$ for $\\theta$ in the support of\n$R$, factors through an element $\\theta$ of the support only if the\nfactors of the product $x\\theta$ take distinct values $\\sy a_i$, so that\nthey are distinct variables, and its end takes the product of the other\n$\\sy a_i$ with the end $\\sy b$, so that it is another variable: only if\n$\\theta$ is $\\theta_d := \\{x \\mapsto y_1 \\cdot (\\cdots (y_d \\cdot w))\\}$\nfor some $d \\ge 1$. It factors through $\\theta_d$ in\n$(n)_d := n (n - 1) \\cdots (n - d + 1)$ ways, as the factors of a product\ncan be permuted. So the polynomial\n$\\sum_d R(\\theta_d) \\, (n)_d$ in $n$ would be $1$ at every $n \\ge 1$, and\nso at $n = 0$, where it vanishes. The weights $(-1)^{d + 1}/d!$ on all the\n$\\theta_d$ give these counts, as $\\sum_{d \\ge 1} (-1)^{d + 1}\n\\binom{n}{d} = 1$, and no other weights do, as $(n)_d = 0$ for $d > n$\nand $(n)_n = n!$. They give the count $1$ at a product exactly when some\nfactor occurs in it once, and $\\frac12$ at $\\sy a \\cdot (\\sy a \\cdot\n\\sy b)$; so no combination of the $\\theta_d$, even an infinite one, has\nthe indicator count.",
+   "checks": []
+  },
+  {
+   "id": "ALG-220",
+   "kind": "observation",
+   "name": "Observation",
+   "number": "3.51",
+   "title": "Further separating instances",
+   "label": "obs:contraction-separating",
+   "file": "sections/s3-contraction.tex",
+   "line": 2754,
+   "end_line": 2768,
+   "section": "3.6",
+   "section_title": "Separating instances",
+   "status_class": "other",
+   "status": "computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "thm:multiplicities"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4918a7e9442e5f72",
+   "proof_fingerprint": null,
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Unification with a bound on the depth of terms, in which a\n  contraction that would create a term deeper than the bound is $0$,\n  satisfies \\textup{(C1)}--\\textup{(C3)} and fails \\textup{(C4)}.\n\\item Unification with rigid variables, which are never renamed apart, so\n  that the product juxtaposes lists as they are and a contraction applies\n  its unifier to the whole list, satisfies \\textup{(C1)}, \\textup{(C2)} and\n  \\textup{(C4)} and fails \\textup{(C3)}. So staging adds multiplicities\n  there (Theorem~\\ref{thm:multiplicities}), while the correspondence fails\n  in degree $3$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -1159,7 +2174,8 @@
    "cited_by": [
     "thm:tower",
     "cor:independent",
-    "cor:staging"
+    "cor:staging",
+    "thm:faces"
    ],
    "fingerprint": "b7d9a3ba63346661",
    "proof_fingerprint": "d0238fa09b21be12",
@@ -1167,15 +2183,74 @@
    "checks": []
   },
   {
+   "id": "ALG-146",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.4",
+   "title": "The disc of an execution",
+   "label": "prop:disc",
+   "file": "sections/s4-execution.tex",
+   "line": 228,
+   "end_line": 247,
+   "section": "4.1",
+   "section_title": "Expectation and execution",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-execution.tex",
+     "line": 250,
+     "end_line": 267
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:grouping",
+    "cor:det-numbers"
+   ],
+   "fingerprint": "4c67b21606aafa2c",
+   "proof_fingerprint": "1dae0b7bb70b98f3",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $S \\in z\\series{\\Lam}$, $B$ a set of\nsymbols, $R$ a requirement set and $\\chi$ a character of $\\Lam$. Let\n$e := \\chi(\\E_{B,R}[e^S])$ and $s := \\chi(\\log \\E_{B,R}[e^S]) = \\log e$, with\nthe radii of convergence $R_e$ and $R_s$, and let $\\rho_0$ be the least\nmodulus of a zero of $e$ in the disc $\\lvert x \\rvert < R_e$, or $R_e$ if\nthere is none.\n\\begin{enumerate}\n\\item $R_e \\ge R_s$, and $R_s = \\rho_0$.\n\\item For $\\lvert x \\rvert < R_s$, $e(x) = e^{s(x)}$, and $s(x)$ is the\n  logarithm of $e(x)$ continued along the segment from $0$ to $x$. If\n  the coefficients of $s$ are real, then $e(x) > 0$ and\n  $s(x) = \\ln e(x)$ for real $x$ with $\\lvert x \\rvert < R_s$.\n\\item At a point $x$ with $\\lvert x \\rvert = R_s$ at which both series\n  converge, $e(x) = e^{s(x)}$.\n\\item If the coefficients of $s$ are nonnegative, then $R_e = R_s$ and $e$\n  has no zero in its disc.\n\\end{enumerate}\nThe same holds on $\\Alg$, under completeness.",
+   "checks": []
+  },
+  {
+   "id": "ALG-147",
+   "kind": "example",
+   "name": "Example",
+   "number": "4.5",
+   "title": "A zero inside the disc",
+   "label": "ex:zero-in-disc",
+   "file": "sections/s4-execution.tex",
+   "line": 275,
+   "end_line": 302,
+   "section": "4.1",
+   "section_title": "Expectation and execution",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:grouping"
+   ],
+   "fingerprint": "f653cf0727ade6b7",
+   "proof_fingerprint": null,
+   "statement": "Under completeness on $\\sy a$, execute\n\\begin{leftdisplay}\nS := z \\bigl([\\sy a^-(y), \\sy a^+(y)]\n  - \\tfrac12 \\, [\\sy a^-(\\nil), \\sy a^+(\\nil)]\n  - \\tfrac12 \\, [\\sy a^-(\\sy c), \\sy a^+(\\sy c)]\\bigr).\n\\end{leftdisplay}\nIn $n$ copies, a complete matching on $\\sy a$ links the $\\sy a^+$ of each\ncopy to the $\\sy a^-$ of one copy: as in the example that opens this\nsection, it is a permutation of the copies. Along a cycle of the\npermutation the equations identify all the arguments, so the matching is\nsolvable exactly when no cycle passes both a copy of the second clause and\none of the third, and the residual is $\\emptyconf$. By the exponential\nformula, as in that example, the logarithm keeps the single cycles, each\nsequence of $k$ clauses with the weight $1/k$ times the product of its\nweights. The sequences of $k$ clauses that do not use both of the last two\nhave, by inclusion and exclusion, the total weight\n$(1 - \\frac12)^k + (1 - \\frac12)^k - 1$. So $S_{\\sy a} = s \\, \\emptyconf$\nand $\\E_{\\sy a}[e^S] = e \\, \\emptyconf$, with\n\\begin{leftdisplay}\ns = \\sum_{k \\ge 1} \\frac{2^{1-k} - 1}{k} \\, z^k\n  = \\log \\frac{1 - z}{(1 - z/2)^2}, \\qquad\ne = \\frac{1 - z}{(1 - z/2)^2}.\n\\end{leftdisplay}\nHere $R_e = 2$, while $e(1) = 0$ and $R_s = 1$. For real $x$ with\n$1 < x < 2$, $e(x) < 0$, and continuing $s$ along a path that passes the\nzero above or below gives $\\ln\\lvert e(x)\\rvert \\pm i\\pi$.",
+   "checks": []
+  },
+  {
    "id": "ALG-030",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.4",
+   "number": "4.6",
    "title": "Programmes",
    "label": "def:programme",
    "file": "sections/s4-execution.tex",
-   "line": 225,
-   "end_line": 242,
+   "line": 320,
+   "end_line": 337,
    "section": "4.2",
    "section_title": "Programmes and interactions",
    "status_class": "none",
@@ -1196,12 +2271,12 @@
    "id": "ALG-031",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.5",
+   "number": "4.7",
    "title": "Interactions and execution, after~\\compI",
    "label": "def:interaction",
    "file": "sections/s4-execution.tex",
-   "line": 271,
-   "end_line": 312,
+   "line": 366,
+   "end_line": 407,
    "section": "4.2",
    "section_title": "Programmes and interactions",
    "status_class": "none",
@@ -1210,7 +2285,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "def:numbers"
+   ],
    "fingerprint": "4b50e563e676a6b4",
    "proof_fingerprint": null,
    "statement": "Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.\n\\begin{enumerate}\n\\item An \\emph{interaction} $\\Gamma$ over $X$ has a finite nonempty set\n  $V_\\Gamma$ of \\emph{instances}, an object $x_v$ of $X$ at each instance\n  $v$, and a set $M_\\Gamma$ of \\emph{links}, disjoint sets of two\n  \\emph{occurrences} $o = (v, r)$, $r$ a position of $p(x_v)$, with the\n  \\emph{value} $e_o$ there, its variables $y$ renamed $y_v$, and the\n  \\emph{label} $\\ell_o$ there. A link between the values $f^s(t)$ and\n  $f^{\\bar s}(u)$ gives the equation $t \\eqd u$, and $E(\\Gamma)$ is the\n  set of these equations.\n\\item $\\Gamma$ is \\emph{admissible on $B$} when $\\ell_o \\dual \\ell_{o'}$\n  and $\\sym(\\ell_o) \\in B$ for every link $\\{o, o'\\}$; \\emph{connected}\n  when every two instances are joined by a path of links; \\emph{solvable}\n  when $E(\\Gamma)$ has a unifier; \\emph{complete on $B$ relative to $O$}\n  when every occurrence $o$ with $\\ell_o \\in \\Req_B(O)$ is linked; and\n  \\emph{accepted on $B$ relative to $O$} when it is all four.\n\\item A solvable $\\Gamma$ has the \\emph{residual} $\\res(\\Gamma)$, the\n  labelled list of its unlinked occurrences $o$, with the values\n  $e_o[\\theta_\\Gamma]$ under a principal unifier $\\theta_\\Gamma$ of\n  $E(\\Gamma)$ and the labels $\\ell_o$; and every $\\Gamma$ has the\n  \\emph{weight} $w(\\Gamma) := \\prod_{v} w(x_v)$ and the \\emph{degree}\n  $n(\\Gamma) := \\sum_{v} n(x_v)$.\n\\item An \\emph{isomorphism} $(\\phi, g) \\colon \\Gamma \\to \\Gamma'$ is a\n  bijection $\\phi \\colon V_\\Gamma \\to V_{\\Gamma'}$ with a morphism\n  $g_v \\colon x_v \\to x'_{\\phi(v)}$ of $X$ at each instance, whose\n  \\emph{occurrence map} $(v, r) \\mapsto (\\phi(v), p(g_v)(r))$ carries the\n  links of $\\Gamma$ onto those of $\\Gamma'$. A \\emph{class} is an\n  isomorphism class, and\n  $\\Aut\\Gamma$ is the group of the isomorphisms of $\\Gamma$ onto itself.\n\\item The \\emph{interaction groupoid} $\\Int_{B,O}(X)$ has the interactions\n  accepted on $B$ relative to $O$ as objects and their isomorphisms as\n  morphisms, and $\\Int_B(X) := \\Int_{B, \\ob(X)}(X)$. The \\emph{execution}\n  of $X$ on $B$ is the programme $X_B := \\Int_B(X)$, with the functor\n  $\\res$, the weights $w(\\Gamma)$, the degrees $n(\\Gamma)$ and the\n  obligations $\\ob(X)$. A skeletal presentation of $X_B$, with one\n  interaction $\\delta_\\kappa$ in each class $\\kappa$, is a \\emph{residual\n  programme}. The \\emph{groupoid weight} of $\\Gamma$ is\n  $w(\\Gamma) / \\lvert\\Aut\\Gamma\\rvert$.\n\\end{enumerate}",
@@ -1220,12 +2297,12 @@
    "id": "ALG-032",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "4.6",
+   "number": "4.8",
    "title": "Valuation",
    "label": "lem:valuation",
    "file": "sections/s4-execution.tex",
-   "line": 408,
-   "end_line": 436,
+   "line": 505,
+   "end_line": 533,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -1240,8 +2317,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 452,
-     "end_line": 465
+     "line": 551,
+     "end_line": 564
     },
     {
      "file": "sections/app-proofs-execution.tex",
@@ -1285,12 +2362,12 @@
    "id": "ALG-033",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.7",
+   "number": "4.9",
    "title": "Correspondence",
    "label": "thm:correspondence",
    "file": "sections/s4-execution.tex",
-   "line": 490,
-   "end_line": 509,
+   "line": 589,
+   "end_line": 608,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -1305,8 +2382,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 517,
-     "end_line": 528
+     "line": 616,
+     "end_line": 627
     }
    ],
    "cites": [
@@ -1315,6 +2392,7 @@
    "cites_sections": [],
    "cited_by": [
     "cor:presentation",
+    "thm:absolute",
     "cor:structural-closure",
     "thm:weighted-staging",
     "cor:filter",
@@ -1324,6 +2402,7 @@
     "cor:has-class",
     "cor:has-class-undecidable",
     "cor:grounding-counts",
+    "thm:hidden-weights",
     "prop:loop-expansion",
     "cor:loop-staging"
    ],
@@ -1336,12 +2415,12 @@
    "id": "ALG-034",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.8",
+   "number": "4.10",
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 538,
-   "end_line": 546,
+   "line": 637,
+   "end_line": 645,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -1356,8 +2435,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 551,
-     "end_line": 555
+     "line": 650,
+     "end_line": 654
     }
    ],
    "cites": [
@@ -1366,6 +2445,7 @@
    "cites_sections": [],
    "cited_by": [
     "cor:filter",
+    "cor:at-one-complex",
     "ex:witness"
    ],
    "fingerprint": "d5410e0f27e1347e",
@@ -1377,12 +2457,12 @@
    "id": "ALG-035",
    "kind": "remark",
    "name": "Remark",
-   "number": "4.9",
+   "number": "4.11",
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 565,
-   "end_line": 575,
+   "line": 664,
+   "end_line": 674,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -1403,12 +2483,12 @@
    "id": "ALG-036",
    "kind": "remark",
    "name": "Remark",
-   "number": "4.10",
+   "number": "4.12",
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 577,
-   "end_line": 587,
+   "line": 676,
+   "end_line": 686,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -1427,12 +2507,12 @@
    "id": "ALG-037",
    "kind": "remark",
    "name": "Remark",
-   "number": "4.11",
+   "number": "4.13",
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 589,
-   "end_line": 598,
+   "line": 688,
+   "end_line": 697,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -1452,15 +2532,140 @@
    "checks": []
   },
   {
+   "id": "ALG-148",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "4.14",
+   "title": "Absolute class sums and numbers",
+   "label": "def:numbers",
+   "file": "sections/s4-execution.tex",
+   "line": 703,
+   "end_line": 722,
+   "section": "4.3",
+   "section_title": "Each coefficient counts interactions",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "def:interaction"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "36645794d26f6603",
+   "proof_fingerprint": null,
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, and write $\\ell^1(\\Lam)$ for the complex\ncombinations $a = \\sum_K a_K K$ of labelled configurations with\n$\\lVert a \\rVert := \\sum_K \\lvert a_K \\rvert < \\infty$. For a programme $Y$\nand $r \\ge 0$, the \\emph{absolute class sum} of $Y$ at $r$ is\n\\begin{leftdisplay}\nA(Y, r) := \\sum_{[y]} \\frac{\\lvert w(y) \\rvert}{\\lvert \\Aut y \\rvert} \\,\n  r^{n(y)} \\;\\in\\; [0, \\infty],\n\\end{leftdisplay}\nsummed over the classes of objects; when $A(Y, r) < \\infty$ and\n$\\lvert x \\rvert \\le r$, the \\emph{number} of $Y$ at $x$ is\n\\begin{leftdisplay}\n\\mu_x(Y) := \\sum_{[y]} \\frac{w(y)}{\\lvert \\Aut y \\rvert} \\, x^{n(y)} \\,\n  p(y) \\;\\in\\; \\ell^1(\\Lam).\n\\end{leftdisplay}\nFor a programme $X$, a set of symbols $B$ and a set of expressions $O$,\nboth are taken for the interaction groupoid $\\Int_{B,O}(X)$, with the\nresiduals, weights and degrees of Definition~\\ref{def:interaction}: the\n\\emph{number of the execution} at $x$ is $\\mu_x(\\Int_{B,O}(X))$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-149",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "4.15",
+   "title": "Absolute convergence",
+   "label": "thm:absolute",
+   "file": "sections/s4-execution.tex",
+   "line": 743,
+   "end_line": 763,
+   "section": "4.3",
+   "section_title": "Each coefficient counts interactions",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-execution.tex",
+     "line": 766,
+     "end_line": 792
+    }
+   ],
+   "cites": [
+    "thm:correspondence"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:grouping",
+    "cor:at-one-complex"
+   ],
+   "fingerprint": "c814ccceb15abce2",
+   "proof_fingerprint": "03cd5dc7632abd72",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $X$ a programme finite in each degree,\n$B$ a set of symbols, $O$ a set of expressions and $r > 0$ with\n$A := A(\\Int_{B,O}(X), r) < \\infty$. Write\n$\\log \\E_{B,O}[e^{\\mu(X)}] = \\sum_n S_n z^n$ and\n$\\E_{B,O}[e^{\\mu(X)}] = \\sum_n E_n z^n$. Then for every $x$ with\n$\\lvert x \\rvert \\le r$:\n\\begin{enumerate}\n\\item the series $S(x) := \\sum_n S_n x^n$ converges absolutely in\n  $\\ell^1(\\Lam)$, its sum is the number $\\mu_x(\\Int_{B,O}(X))$, and\n  $\\lVert S(x) \\rVert \\le A$;\n\\item $E(x) := \\sum_n E_n x^n$ converges absolutely in $\\ell^1(\\Lam)$, and\n  $E(x) = \\exp S(x)$, the exponential of the Banach algebra\n  $\\ell^1(\\Lam)$, with $\\lVert E(x) \\rVert \\le e^A$;\n\\item for every character $\\chi$ of $\\Lam$ with $\\lvert \\chi(K) \\rvert \\le\n  1$ for all labelled configurations $K$, such as the augmentation and the\n  closed part, $\\chi(E(x)) = e^{\\chi(S(x))} \\ne 0$, and $\\chi(S(x))$ is\n  the logarithm of $\\chi(E(x))$ continued along the segment from $0$ to\n  $x$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-150",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.16",
+   "title": "Merging clauses",
+   "label": "prop:merging-numbers",
+   "file": "sections/s4-execution.tex",
+   "line": 807,
+   "end_line": 823,
+   "section": "4.3",
+   "section_title": "Each coefficient counts interactions",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-execution.tex",
+     "line": 826,
+     "end_line": 856
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:grouping",
+    "cor:at-one-complex"
+   ],
+   "fingerprint": "efb08a5214ca5a95",
+   "proof_fingerprint": "a94405f214c3d215",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $B$ a set of symbols and $O$ a set of\nexpressions. Let $X$ and $X'$ be programmes with trivial groups, presented\nby the labelled lists $L_j$, weights $w_j$ and degrees $n_j$ of their\nindices $j \\in J$, and $L'_k$, $w'_k$ and $n'_k$ for $k \\in J'$. Let\n$\\phi \\colon J \\to J'$ be a map with morphisms\n$\\beta_j \\colon L'_{\\phi(j)} \\to L_j$ of $\\Rcat$, such that\n$w'_k = \\sum_{\\phi(j) = k} w_j$ for each $k$, the sum converging\nabsolutely. If $A(\\Int_{B,O}(X), 1) < \\infty$, then\n\\begin{leftdisplay}\nA(\\Int_{B,O}(X'), 1) \\le A(\\Int_{B,O}(X), 1), \\qquad\n\\mu_1(\\Int_{B,O}(X')) = \\mu_1(\\Int_{B,O}(X)).\n\\end{leftdisplay}\nIf moreover $n_j = n'_{\\phi(j)}$ for all $j$, the same holds at every $x$\nwith $\\lvert x \\rvert \\le r$, for $r$ with\n$A(\\Int_{B,O}(X), r) < \\infty$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-151",
+   "kind": "example",
+   "name": "Example",
+   "number": "4.17",
+   "title": "Numbers depend on the grouping",
+   "label": "ex:grouping",
+   "file": "sections/s4-execution.tex",
+   "line": 861,
+   "end_line": 898,
+   "section": "4.3",
+   "section_title": "Each coefficient counts interactions",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "ex:zero-in-disc",
+    "prop:disc",
+    "thm:absolute",
+    "prop:merging-numbers"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:collapse-stage"
+   ],
+   "fingerprint": "7d78f8ce56cb3e9e",
+   "proof_fingerprint": null,
+   "statement": "Under completeness on $\\sy b$, let $X$ have, for each $n \\ge 1$, the\nclause $[\\sy b^+, \\sy b^-]$ of degree $n$ with the weight\n$c_n := -(2\\pi i)^n / n!$, so that $\\mu(X) = c(z) \\, [\\sy b^+, \\sy b^-]$ with\n$c(z) := \\sum_n c_n z^n = 1 - e^{2\\pi i z}$. As in\nExample~\\ref{ex:zero-in-disc}, the classes are the cycles of $k$\ninstances, with the residual $\\emptyconf$, and the sequences of $k$\nclauses contribute $1/k$ times the products of their weights, so\n\\begin{leftdisplay}\n\\log \\E_{\\sy b}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{k \\ge 1} \\frac{c(z)^k}{k}\n  \\, \\emptyconf = -2\\pi i z \\, \\emptyconf, \\qquad\n\\E_{\\sy b}\\bigl[e^{\\mu(X)}\\bigr] = e^{-2\\pi i z} \\, \\emptyconf.\n\\end{leftdisplay}\n\\begin{enumerate}\n\\item Summed by degree, the classes give $-2\\pi i$ at $z = 1$: the logarithm\n  of $1$ continued along the segment, as in Proposition~\\ref{prop:disc}, and\n  not its principal logarithm $0$.\n\\item Summed by the number $k$ of instances, they give $0$: for each $k$\n  the sum converges absolutely, since $\\sum_n \\lvert c_n \\rvert =\n  e^{2\\pi} - 1$, and equals $c(1)^k / k = 0$.\n\\item Merging all the clauses into one, $[\\sy b^+, \\sy b^-]$ with the\n  weight $\\sum_n c_n = c(1) = 0$, gives the number $0$.\n\\end{enumerate}\nThe absolute class sum is $\\sum_k (e^{2\\pi r} - 1)^k / k = -\\log(2 -\ne^{2\\pi r})$ for $r < \\log 2 / (2\\pi) \\approx 0.11$, and infinite for\n$r \\ge \\log 2 / (2\\pi)$, where its terms are at least $1/k$,\nso Theorem~\\ref{thm:absolute} and Proposition~\\ref{prop:merging-numbers}\napply only below that radius. If instead the weights $c_n$ are real, the\ntwo groupings agree where both converge: at a real $x$ with\n$\\lvert x \\rvert < R_s$, $\\sum_n \\lvert c_n \\rvert \\, \\lvert x \\rvert^n <\n\\infty$ and $\\lvert c(x) \\rvert < 1$, the identity $e(z) (1 - c(z)) = 1$\nof functions holds up to $z = x$, so by Proposition~\\ref{prop:disc}(2) both\nare $-\\ln(1 - c(x))$. And even where Theorem~\\ref{thm:absolute} applies,\nthe number is the continued logarithm, not the principal one: the clause\n$\\emptyconf$ of degree $1$ with the weight $4i$ has the number $4i$ at\n$1$, since its only classes are single instances, while $e^{4i}$ has the\nprincipal logarithm $(4 - 2\\pi) i$.",
+   "checks": []
+  },
+  {
    "id": "ALG-038",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.12",
+   "number": "4.18",
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 619,
-   "end_line": 639,
+   "line": 924,
+   "end_line": 944,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -1521,6 +2726,8 @@
    "cites_sections": [],
    "cited_by": [
     "cor:recursion",
+    "prop:flow-interactions",
+    "cor:wilson-polchinski",
     "prop:loop-expansion"
    ],
    "fingerprint": "3b8dedd96d4a6ae0",
@@ -1532,12 +2739,12 @@
    "id": "ALG-039",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.13",
+   "number": "4.19",
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 683,
-   "end_line": 692,
+   "line": 1003,
+   "end_line": 1012,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -1587,32 +2794,66 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 703,
-     "end_line": 709
+     "line": 1023,
+     "end_line": 1029
     }
    ],
    "cites": [
     "thm:flow"
    ],
    "cites_sections": [],
-   "cited_by": [
-    "prop:flow-interactions"
-   ],
+   "cited_by": [],
    "fingerprint": "d6527cb2c3e3fdb5",
-   "proof_fingerprint": "f585c69bd83eade1",
+   "proof_fingerprint": "d6ea6a36bf268561",
    "statement": "For a fixed $B$, write $\\Flow_\\tau(S) = \\sum_{k \\geq 0} \\tau^k\n\\Flow^{(k)}$. Then $\\Flow^{(0)} = S$,\n\\begin{leftdisplay}\n(k + 1) \\, \\Flow^{(k + 1)} &= \\D_B \\Flow^{(k)}\n  + \\tfrac12 \\sum_{i + j = k} \\fus{\\Flow^{(i)}}{\\Flow^{(j)}}_B,\\\\\n\\log \\E_{B,R}\\bigl[e^S\\bigr] &= \\cp_{B,R} \\sum_{k \\geq 0} \\Flow^{(k)},\n\\end{leftdisplay}\nwhere in each degree in $z$ only finitely many $\\Flow^{(k)}$ are nonzero.",
+   "checks": []
+  },
+  {
+   "id": "ALG-152",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.20",
+   "title": "One required position at a time",
+   "label": "prop:required-position",
+   "file": "sections/s4-execution.tex",
+   "line": 1057,
+   "end_line": 1086,
+   "section": "4.4",
+   "section_title": "The flow that adds one link at a time",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s4-execution.tex",
+     "line": 1089,
+     "end_line": 1111
+    }
+   ],
+   "cites": [
+    "prop:matching"
+   ],
+   "cites_sections": [
+    "contraction:operators"
+   ],
+   "cited_by": [
+    "ex:matrix-moments"
+   ],
+   "fingerprint": "e918e02b24adfc4e",
+   "proof_fingerprint": "8229b318c0e0494f",
+   "statement": "Let $\\Confs$ be a linear contraction system that satisfies \\textup{(C1)},\n\\textup{(C2)} and \\textup{(C4)}, $B$ a set of symbols, $R$ a set of\ntypes, and $C$ a configuration with a position $r$ whose type lies in\n$R \\cap \\Types_B$.\n\\begin{enumerate}\n\\item Summing over the positions $r'$ of $C$ such that $\\{r, r'\\}$ is a\n  pair on $B$,\n  \\begin{leftdisplay}\n  \\cp_{B,R} \\, e^{\\D_B} [C] = \\sum_{r'} \\cp_{B,R} \\, e^{\\D_B}\n    [\\ctr{C}{\\{r, r'\\}}].\n  \\end{leftdisplay}\n\\item If $\\Confs$ also satisfies \\textup{(C3)}, then for every\n  $x \\in \\Lam(\\Confs)$\n  \\begin{leftdisplay}\n  \\cp_{B,R} \\, e^{\\D_B}\\bigl([C] \\, x\\bigr) = \\sum_{r'} \\cp_{B,R} \\,\n    e^{\\D_B}\\bigl([\\ctr{C}{\\{r, r'\\}}] \\, x\\bigr) + \\cp_{B,R} \\,\n    e^{\\D_B} \\fus{C}{x}_r,\n  \\end{leftdisplay}\n  with the \\emph{fusion bracket at $r$},\n  $\\fus{C}{[K]}_r := \\sum_{r''} [\\ctr{(C K)}{\\{r, r''\\}}]$ over the\n  positions $r''$ of $K$ such that $\\{r, r''\\}$ is a pair on $B$, extended\n  linearly. It is a derivation, so for $S \\in z\\series{\\Lam(\\Confs)}$ the\n  same holds coefficientwise with $x := e^S$ and\n  $\\fus{C}{e^S}_r = \\fus{C}{S}_r \\, e^S$.\n\\end{enumerate}\nIn stellar resolution, $\\cp_{B,R} \\, e^{\\D_B}$ is the expectation\n$\\E_{B,R}$, and $r$ is an occurrence required on $B$ relative to $R$.",
    "checks": []
   },
   {
    "id": "ALG-040",
    "kind": "example",
    "name": "Example",
-   "number": "4.14",
+   "number": "4.21",
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 731,
-   "end_line": 757,
+   "line": 1129,
+   "end_line": 1155,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -1633,12 +2874,12 @@
    "id": "ALG-041",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.15",
+   "number": "4.22",
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 764,
-   "end_line": 777,
+   "line": 1162,
+   "end_line": 1175,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -1654,14 +2895,14 @@
    "cites": [
     "prop:matching",
     "lem:valuation",
-    "cor:recursion"
+    "thm:flow"
    ],
    "cites_sections": [],
    "cited_by": [
     "prop:loop-expansion"
    ],
    "fingerprint": "c2fbbee4e88d3054",
-   "proof_fingerprint": "0d1a595bd7e92f80",
+   "proof_fingerprint": "530ddf05f8b6aaa2",
    "statement": "Let $X$ be a programme finite in each degree, $B$ a set of symbols and\n$\\tau$ a formal parameter. The flow on $B$ is\n\\begin{leftdisplay}\n\\Flow_\\tau(\\mu(X)) = \\sum_{[\\Gamma]} \\tau^{\\lvert M_\\Gamma \\rvert} \\,\n  \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n  \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of the connected, solvable interactions over $X$\nadmissible on $B$, complete or not, which are the classes of\n$\\Int_{B,\\emptyset}(X)$. So $\\Flow^{(k)}$ sums those with $k$ links,\nwhatever the obligations, and $\\cp_{B,\\Req(O)} \\Flow_{1_B}(\\mu(X))$ keeps\nthose complete on $B$ relative to $O$.",
    "checks": []
   },
@@ -1902,8 +3143,10 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "obs:contraction-separating",
     "cor:multiplicities",
-    "cor:staging-monoid"
+    "cor:staging-monoid",
+    "cor:wilson-polchinski"
    ],
    "fingerprint": "8e01042aa7f42c96",
    "proof_fingerprint": "e63fb50330b3ecbb",
@@ -2734,7 +3977,8 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "rem:infinite"
+    "rem:infinite",
+    "cor:at-one-complex"
    ],
    "fingerprint": "46f7d228465edb20",
    "proof_fingerprint": "00c3c56f320f7cf0",
@@ -2742,15 +3986,77 @@
    "checks": []
   },
   {
-   "id": "ALG-068",
+   "id": "ALG-153",
    "kind": "corollary",
    "name": "Corollary",
    "number": "5.27",
+   "title": "At one, with complex weights",
+   "label": "cor:at-one-complex",
+   "file": "sections/s5-composition.tex",
+   "line": 1201,
+   "end_line": 1217,
+   "section": "5.7",
+   "section_title": "Weighted staging of programmes",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s5-composition.tex",
+     "line": 1220,
+     "end_line": 1247
+    }
+   ],
+   "cites": [
+    "cor:at-one",
+    "cor:presentation",
+    "thm:absolute",
+    "prop:merging-numbers"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "f83aa7854b9c76af",
+   "proof_fingerprint": "232f764a3836a564",
+   "statement": "Let $\\field = \\mathbb{C}$, and let $X$, $Y$, $A$ and $B$ be as in\nCorollary~\\ref{cor:at-one}, with complex weights, such that\n$A(\\Int_{A \\cup B}(\\lvert X \\rvert + \\lvert Y \\rvert), 1) < \\infty$.\n\\begin{enumerate}\n\\item For every labelled configuration $K$, $\\mu_K((X_A + Y)_B)$ and\n  $\\mu_K((X + Y)_{A \\cup B})$ converge absolutely and are equal; so the\n  numbers at $1$ of the two executions are equal.\n\\item Let $X$ and $Y$ also have trivial groups and be finite in each\n  degree, with $A(\\Int_A(X), 1) < \\infty$. Let $\\hat X_A$ have trivial\n  groups, the obligations $\\ob(X)$ and, for each labelled configuration $K$\n  of a term of $\\mu(X_A)$, one clause with a list of configuration $K$, the\n  weight $\\mu_K(X_A)$ and the degree $1$. Then $(\\hat X_A + Y)_B$ has a\n  finite absolute class sum at $1$, and its number at $1$ is that of\n  $(X + Y)_{A \\cup B}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-154",
+   "kind": "example",
+   "name": "Example",
+   "number": "5.28",
+   "title": "Collapsing a stage",
+   "label": "ex:collapse-stage",
+   "file": "sections/s5-composition.tex",
+   "line": 1252,
+   "end_line": 1269,
+   "section": "5.7",
+   "section_title": "Weighted staging of programmes",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "ex:grouping",
+    "cor:closure-staging"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "14167df951ff79c4",
+   "proof_fingerprint": null,
+   "statement": "Under completeness, let $X$ have the clauses $P_m := [\\sy b^-, \\sy a^+]$\nof degree $2m - 1$ with the weights $\\tilde c_{2m} := -(2\\pi i)^m / m!$,\nfor $m \\ge 1$, and $Q := [\\sy a^-, \\sy b^+]$ of degree $1$ with the weight\n$1$. Its classes on $\\sy a$ are the pairs of one $P_m$ and one $Q$, linked\non $\\sy a$, so $\\mu(X_{\\sy a}) = \\tilde c(z) \\, [\\sy b^-, \\sy b^+]$ with\n$\\tilde c(z) := \\sum_m \\tilde c_{2m} z^{2m} = 1 - e^{2\\pi i z^2}$; and\n$\\sum_m \\lvert \\tilde c_{2m} \\rvert = e^{2\\pi} - 1$, so\n$A(\\Int_{\\sy a}(X), 1)$ is finite. As in Example~\\ref{ex:grouping},\n$\\mu((X_{\\sy a})_{\\sy b}) = -\\log(1 - \\tilde c(z)) \\, \\emptyconf =\n-2\\pi i z^2 \\, \\emptyconf$, which is $\\mu(X_{\\{\\sy a, \\sy b\\}})$ by\nCorollary~\\ref{cor:closure-staging}, with the value $-2\\pi i$ at $z = 1$.\nCollapsing the first stage gives the one clause $[\\sy b^-, \\sy b^+]$ with\nthe weight $\\tilde c(1) = 0$, whose execution on $\\sy b$ is $\\zs$. The\nabsolute class sum of $X_{\\{\\sy a, \\sy b\\}}$ is\n$-\\log(2 - e^{2\\pi r^2})$ for $r^2 < \\log 2 / (2\\pi)$, and infinite at\n$r = 1$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-068",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.29",
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1201,
-   "end_line": 1211,
+   "line": 1277,
+   "end_line": 1287,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -2770,15 +4076,17 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1218,
-     "end_line": 1222
+     "line": 1294,
+     "end_line": 1298
     }
    ],
    "cites": [
     "thm:weighted-staging"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "ex:collapse-stage"
+   ],
    "fingerprint": "15f9caa8652d011f",
    "proof_fingerprint": "59f0cfbbe45dd4b0",
    "statement": "Let $X$ and $Y$ be weighted plain programmes under completeness, finite in\neach degree, and $A$ and $B$ sets of symbols, with no literal of $Y$ on\n$A$. Then\n\\begin{leftdisplay}\n&\\mu\\bigl((X_A + Y)_B\\bigr) = \\mu\\bigl((X + Y)_{A \\cup B}\\bigr),\n  \\qquad\n  \\mu\\bigl((X_A)_B\\bigr) = \\mu\\bigl(X_{A \\cup B}\\bigr).\n\\end{leftdisplay}",
@@ -2788,12 +4096,12 @@
    "id": "ALG-069",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.28",
+   "number": "5.30",
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1244,
-   "end_line": 1255,
+   "line": 1320,
+   "end_line": 1331,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -2823,8 +4131,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1264,
-     "end_line": 1275
+     "line": 1340,
+     "end_line": 1351
     }
    ],
    "cites": [
@@ -2841,12 +4149,12 @@
    "id": "ALG-070",
    "kind": "example",
    "name": "Example",
-   "number": "5.29",
+   "number": "5.31",
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1298,
-   "end_line": 1324,
+   "line": 1374,
+   "end_line": 1400,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -2868,12 +4176,12 @@
    "id": "ALG-071",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.30",
+   "number": "5.32",
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1358,
-   "end_line": 1369,
+   "line": 1434,
+   "end_line": 1445,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -3325,15 +4633,52 @@
    "checks": []
   },
   {
+   "id": "ALG-155",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "6.14",
+   "title": "Counting hidden parameters",
+   "label": "thm:hidden-weights",
+   "file": "sections/s6-coefficients.tex",
+   "line": 709,
+   "end_line": 739,
+   "section": "6.2",
+   "section_title": "Grounding",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-coefficients.tex",
+     "line": 471,
+     "end_line": 550
+    }
+   ],
+   "cites": [
+    "thm:contraction-correspondence",
+    "thm:correspondence"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:faces",
+    "ex:matrix-moments",
+    "prop:tensor-faces"
+   ],
+   "fingerprint": "a4b6fbd3527e9ce1",
+   "proof_fingerprint": "b8892bb0b2706fcf",
+   "statement": "Let $q \\in \\field$.\n\\begin{enumerate}\n\\item $\\Confs_q$ satisfies \\textup{(C1)}--\\textup{(C4)}, and \\textup{(U)}\n  exactly when $q = 0$ or $q = 1$. For disjoint sets of pairs $N$ and $N'$\n  with $N \\cup N'$ a solvable matching of $C$,\n  \\begin{leftdisplay}\n  \\hid(C, N \\cup N') = \\hid(C, N) + \\hid(\\ctr{C}{N}, N').\n  \\end{leftdisplay}\n\\item For a programme $X$ finite in each degree, a set of symbols $B$ and a\n  set of expressions $O$,\n  \\begin{leftdisplay}\n  \\log \\E^{(q)}_{B,O}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{[\\Gamma]}\n    q^{\\hid(\\Gamma)} \\, \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\,\n    z^{n(\\Gamma)} \\, \\res(\\Gamma),\n  \\end{leftdisplay}\n  over the classes of $\\Int_{B,O}(X)$.\n\\item Let $U$ be a finite set of $q$ constants. The flat configurations\n  with constants in $U$ span a subalgebra that the operators of\n  $\\Confs_q$ map into itself; on it $\\gr_U$ is an algebra homomorphism, and\n  for every matching $N$ of such a $C$,\n  \\begin{leftdisplay}\n  \\gr_U(\\ctr{C}{_q N}) = \\sum_\\nu \\ctr{C[\\nu]}{N},\n  \\end{leftdisplay}\n  read in stellar resolution on the right. So $\\gr_U$ carries $\\D^{(q)}_\\Phi$\n  to $\\D_\\Phi$ and commutes with $\\cp_{B,R}$, and it carries the\n  expectations, the flow, the fusion bracket and the execution of\n  $\\Confs_q$ to those of stellar resolution: for instance\n  $\\gr_U(\\log \\E^{(q)}_{B,R}[e^S]) = \\log \\E_{B,R}[e^{\\gr_U(S)}]$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "ALG-085",
    "kind": "remark",
    "name": "Remark",
-   "number": "6.14",
+   "number": "6.15",
    "title": "Truncations",
    "label": "coefficients:rem-truncations",
    "file": "sections/s6-coefficients.tex",
-   "line": 675,
-   "end_line": 698,
+   "line": 756,
+   "end_line": 779,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -3354,12 +4699,12 @@
    "id": "ALG-086",
    "kind": "definition",
    "name": "Definition",
-   "number": "6.15",
+   "number": "6.16",
    "title": "The cycle-index ring",
    "label": "def:twisted",
    "file": "sections/s6-coefficients.tex",
-   "line": 735,
-   "end_line": 764,
+   "line": 816,
+   "end_line": 845,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -3378,12 +4723,12 @@
    "id": "ALG-087",
    "kind": "definition",
    "name": "Definition",
-   "number": "6.16",
+   "number": "6.17",
    "title": "Cycle index and character",
    "label": "def:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 779,
-   "end_line": 805,
+   "line": 860,
+   "end_line": 886,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -3404,12 +4749,12 @@
    "id": "ALG-088",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.17",
+   "number": "6.18",
    "title": "What the cycle index keeps",
    "label": "coefficients:keeps",
    "file": "sections/s6-coefficients.tex",
-   "line": 818,
-   "end_line": 835,
+   "line": 899,
+   "end_line": 916,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -3418,8 +4763,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 515,
-     "end_line": 545
+     "line": 596,
+     "end_line": 626
     }
    ],
    "cites": [],
@@ -3434,12 +4779,12 @@
    "id": "ALG-089",
    "kind": "definition",
    "name": "Definition",
-   "number": "6.18",
+   "number": "6.19",
    "title": "Twisted expectation",
    "label": "def:twisted-expectation",
    "file": "sections/s6-coefficients.tex",
-   "line": 851,
-   "end_line": 863,
+   "line": 932,
+   "end_line": 944,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -3462,12 +4807,12 @@
    "id": "ALG-090",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "6.19",
+   "number": "6.20",
    "title": "Valuation with symmetries",
    "label": "lem:twisted-valuation",
    "file": "sections/s6-coefficients.tex",
-   "line": 878,
-   "end_line": 896,
+   "line": 959,
+   "end_line": 977,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -3476,8 +4821,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 547,
-     "end_line": 619
+     "line": 628,
+     "end_line": 700
     }
    ],
    "cites": [
@@ -3501,12 +4846,12 @@
    "id": "ALG-091",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "6.20",
+   "number": "6.21",
    "title": "Cycle-index form of execution",
    "label": "thm:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 914,
-   "end_line": 922,
+   "line": 995,
+   "end_line": 1003,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -3515,8 +4860,8 @@
    "proofs": [
     {
      "file": "sections/s6-coefficients.tex",
-     "line": 926,
-     "end_line": 942
+     "line": 1007,
+     "end_line": 1023
     }
    ],
    "cites": [
@@ -3537,12 +4882,12 @@
    "id": "ALG-092",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.21",
+   "number": "6.22",
    "title": "Cycle-index form of grounding",
    "label": "coefficients:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 991,
-   "end_line": 1003,
+   "line": 1072,
+   "end_line": 1084,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -3551,8 +4896,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 635,
-     "end_line": 667
+     "line": 716,
+     "end_line": 748
     }
    ],
    "cites": [
@@ -3572,12 +4917,12 @@
    "id": "ALG-093",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.22",
+   "number": "6.23",
    "title": "Ground clauses",
    "label": "prop:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1020,
-   "end_line": 1039,
+   "line": 1101,
+   "end_line": 1120,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -3586,8 +4931,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 669,
-     "end_line": 692
+     "line": 750,
+     "end_line": 773
     }
    ],
    "cites": [
@@ -3604,12 +4949,12 @@
    "id": "ALG-094",
    "kind": "example",
    "name": "Example",
-   "number": "6.23",
+   "number": "6.24",
    "title": "The $k$-cycles",
    "label": "ex:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1074,
-   "end_line": 1101,
+   "line": 1155,
+   "end_line": 1182,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -3633,12 +4978,12 @@
    "id": "ALG-095",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "6.24",
+   "number": "6.25",
    "title": "Grounding after a stage",
    "label": "coefficients:after-stage",
    "file": "sections/s6-coefficients.tex",
-   "line": 1153,
-   "end_line": 1181,
+   "line": 1234,
+   "end_line": 1262,
    "section": "6.4",
    "section_title": "Why count up to unification",
    "status_class": "by hand",
@@ -3647,8 +4992,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 696,
-     "end_line": 769
+     "line": 777,
+     "end_line": 850
     }
    ],
    "cites": [
@@ -3671,8 +5016,8 @@
    "title": null,
    "label": "prop:goi-ground",
    "file": "sections/s7-classical.tex",
-   "line": 99,
-   "end_line": 115,
+   "line": 100,
+   "end_line": 116,
    "section": "7.1",
    "section_title": "Ground configurations: Wick's theorem",
    "status_class": "by hand",
@@ -3681,8 +5026,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 118,
-     "end_line": 134
+     "line": 119,
+     "end_line": 135
     }
    ],
    "cites": [
@@ -3693,6 +5038,7 @@
    ],
    "cited_by": [
     "thm:goi-wick",
+    "cor:wilson-polchinski",
     "lem:goi-cycles-paths"
    ],
    "fingerprint": "9e40d328497d8fa4",
@@ -3708,8 +5054,8 @@
    "title": "Wick",
    "label": "thm:goi-wick",
    "file": "sections/s7-classical.tex",
-   "line": 136,
-   "end_line": 163,
+   "line": 137,
+   "end_line": 164,
    "section": "7.1",
    "section_title": "Ground configurations: Wick's theorem",
    "status_class": "by hand",
@@ -3718,8 +5064,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 166,
-     "end_line": 179
+     "line": 167,
+     "end_line": 180
     }
    ],
    "cites": [
@@ -3728,22 +5074,89 @@
     "prop:expectation"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "ex:matrix-moments"
+   ],
    "fingerprint": "c917420e1da57bfd",
    "proof_fingerprint": "38da21fc098a97c7",
    "statement": "On $\\series{\\Alg_\\gr}$, the expectation is the formal Gaussian expectation\n\\begin{leftdisplay}\n\\E_A[S] = \\Bigl(\\exp\\Bigl(\\sum_{\\lambda \\text{ on } A}\n  \\frac{\\partial^2}{\\partial\\phi_\\lambda \\, \\partial\\bar\\phi_\\lambda}\n  \\Bigr) S\\Bigr)\n  \\Big|_{\\phi_\\lambda = \\bar\\phi_\\lambda = 0 \\ (\\lambda \\text{ on } A)}.\n\\end{leftdisplay}\nFor a finite set $U$ of locations on $A$ and a ground configuration $K$\nwith no literal on $A$,\n\\begin{leftdisplay}\n\\E_A\\Bigl[K \\prod_{\\lambda \\in U} \\phi_\\lambda^{a_\\lambda}\n  \\bar\\phi_\\lambda^{\\bar a_\\lambda}\\Bigr]\n  = K \\prod_{\\lambda \\in U} \\delta_{a_\\lambda \\bar a_\\lambda} \\,\n  a_\\lambda!.\n\\end{leftdisplay}\nIf $\\field \\subseteq \\mathbb{C}$, then for $S \\in \\Alg_\\gr$ whose\nlocations on $A$ lie in $U$, integrating coefficientwise in the other\nindeterminates,\n\\begin{leftdisplay}\n\\E_A[S] = \\int_{\\mathbb{C}^U} S \\big|_{\\bar\\phi_\\lambda =\n  \\overline{\\phi_\\lambda}\\ (\\lambda \\in U)} \\; d\\mathcal{N}_U(\\phi),\n\\end{leftdisplay}\nwhere under $\\mathcal{N}_U$ the $\\phi_\\lambda$ are independent standard\ncomplex Gaussian variables: $\\int \\phi_\\lambda \\overline{\\phi_{\\lambda'}}\n\\, d\\mathcal{N}_U = \\delta_{\\lambda\\lambda'}$ and $\\int \\phi_\\lambda\n\\phi_{\\lambda'} \\, d\\mathcal{N}_U = 0$.",
    "checks": []
   },
   {
+   "id": "ALG-156",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.3",
+   "title": "Requirement by whole symbols",
+   "label": "thm:background",
+   "file": "sections/s7-classical.tex",
+   "line": 220,
+   "end_line": 231,
+   "section": "7.1",
+   "section_title": "Ground configurations: Wick's theorem",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 234,
+     "end_line": 249
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "c8dd7c36ac11fbe0",
+   "proof_fingerprint": "980d16e062484f27",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $A \\subseteq B$ sets of symbols and\n$\\tau$ a parameter vector with $\\tau_f \\ge 0$ for $f \\notin A$. For\n$F \\in \\Alg_\\gr$, integrating coefficientwise in the other indeterminates\nover the locations of $F$,\n\\begin{leftdisplay}\n\\E_{(\\tau,B),R_A}[F] = \\Bigl(\\int F(\\phi + \\zeta) \\,\n  d\\mathcal{N}_{C_\\tau}(\\zeta)\\Bigr)\\Big|_{\\phi_\\lambda = \\bar\\phi_\\lambda\n  = 0\\ (\\lambda \\text{ on } A)},\n\\end{leftdisplay}\nand the same holds coefficientwise on $\\series{\\Alg_\\gr}$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-157",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.4",
+   "title": "Effective actions, stages and Polchinski's equation",
+   "label": "cor:wilson-polchinski",
+   "file": "sections/s7-classical.tex",
+   "line": 251,
+   "end_line": 300,
+   "section": "7.1",
+   "section_title": "Ground configurations: Wick's theorem",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 303,
+     "end_line": 328
+    }
+   ],
+   "cites": [
+    "thm:multiplicities",
+    "thm:flow",
+    "prop:goi-ground",
+    "def:fusion"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "bc1e038266152d8e",
+   "proof_fingerprint": "77ab8bd932724740",
+   "statement": "Let $\\field$, $A \\subseteq B$ and $\\tau$ be as in the theorem, and\n$S \\in z\\series{\\Alg_\\gr}$. Integrals and logarithms are taken\ncoefficientwise in $z$.\n\\begin{enumerate}\n\\item The execution is\n  \\begin{leftdisplay}\n  S_{(\\tau,B),R_A} &:= \\log \\E_{(\\tau,B),R_A}[e^S]\\\\\n    &= \\log \\Bigl(\\int\n    e^{S(\\phi + \\zeta)} \\, d\\mathcal{N}_{C_\\tau}(\\zeta)\\Bigr)\n    \\Big|_{\\phi_\\lambda = \\bar\\phi_\\lambda = 0\\ (\\lambda \\text{ on } A)}.\n  \\end{leftdisplay}\n  For\n  $\\tau = 0$ and $B = A$ this is $S_A$: the fields on $A$ are integrated\n  out and the others kept, as in Wilson's effective action. For $\\tau \\ne\n  0$ each field off $A$ is split into a background $\\phi_\\lambda$ and a\n  fluctuation $\\zeta_\\lambda$ of variance $\\tau_f$, and only the\n  fluctuation is integrated.\n\\item For $A \\subseteq B \\cap B'$ and $\\tau'$ also nonnegative off $A$,\n  the staging law $\\E_{(\\tau',B'),R_A} \\E_{(\\tau,B),R_A} =\n  \\E_{(\\tau + \\tau', B \\cup B'),R_A}$ of\n  Theorem~\\ref{thm:multiplicities} is, off $A$, the convolution\n  $\\mathcal{N}_{C_\\tau} * \\mathcal{N}_{C_{\\tau'}} =\n  \\mathcal{N}_{C_{\\tau + \\tau'}}$ of Gaussian laws, and on $A$ the\n  evaluation at $0$ after the first stage: integrating out in stages.\n\\item For $A = \\emptyset$, where every edge is free and nothing is\n  required, $\\E_{(\\tau,B),\\emptyset} = e^{\\D_\\tau}$, and the contraction\n  flow of Theorem~\\ref{thm:flow} is $\\Flow_\\tau(S) = \\log \\int\n  e^{S(\\phi + \\zeta)} \\, d\\mathcal{N}_{C_\\tau}(\\zeta)$. Along a\n  differentiable path $t \\mapsto \\tau(t)$ of nonnegative vectors,\n  \\begin{leftdisplay}\n  \\frac{d}{dt} \\Flow_{\\tau(t)}(S) &= \\sum_f \\dot\\tau_f \\,\n    \\bigl(\\D_{\\{f\\}} \\Flow + \\tfrac12 \\fus{\\Flow}{\\Flow}_{\\{f\\}}\\bigr)\\\\\n    &= \\sum_\\lambda \\dot c_\\lambda \\, \\Bigl(\n    \\frac{\\partial^2 \\Flow}{\\partial\\phi_\\lambda \\partial\\bar\\phi_\\lambda}\n    + \\frac{\\partial \\Flow}{\\partial\\phi_\\lambda}\n      \\frac{\\partial \\Flow}{\\partial\\bar\\phi_\\lambda}\\Bigr),\n  \\end{leftdisplay}\n  with $\\Flow := \\Flow_{\\tau(t)}(S)$. In the real coordinates\n  $\\phi_\\lambda = (u_\\lambda + i v_\\lambda)/\\sqrt 2$, $V := -\\Flow$\n  satisfies $\\partial_t V = \\frac12 \\Delta_{\\dot C} V - \\frac12\n  (\\nabla V)^2_{\\dot C}$, where $\\Delta_{\\dot C}$ and\n  $(\\nabla V)^2_{\\dot C}$ weight the two coordinates of $\\lambda$ by\n  $\\dot c_\\lambda$; for $c_\\lambda(t) = t$ this is the form\n  $\\partial_t V = \\frac12 \\Delta V - \\frac12 (\\nabla V)^2$ of Polchinski's\n  equation \\cite{Polchinski1984}\n  \\cite[Prop.~3.4]{BauerschmidtBodineauDagallier2024}.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "ALG-098",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.3",
+   "number": "7.5",
    "title": "Edges",
    "label": "def:goi-edges",
    "file": "sections/s7-classical.tex",
-   "line": 271,
-   "end_line": 290,
+   "line": 418,
+   "end_line": 437,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -3764,12 +5177,12 @@
    "id": "ALG-099",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.4",
+   "number": "7.6",
    "title": "Determinant and execution formula",
    "label": "thm:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 297,
-   "end_line": 310,
+   "line": 444,
+   "end_line": 457,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -3790,6 +5203,7 @@
     "sec:classical"
    ],
    "cited_by": [
+    "cor:det-numbers",
     "thm:goi-execution",
     "cor:goi-det",
     "cor:goi-loops"
@@ -3803,12 +5217,12 @@
    "id": "ALG-100",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.5",
+   "number": "7.7",
    "title": null,
    "label": "lem:goi-cycles-paths",
    "file": "sections/s7-classical.tex",
-   "line": 321,
-   "end_line": 341,
+   "line": 468,
+   "end_line": 488,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -3827,6 +5241,7 @@
    "cites_sections": [],
    "cited_by": [
     "thm:goi-det",
+    "cor:det-numbers",
     "thm:goi-execution",
     "prop:goi-forced",
     "lem:classical-trace",
@@ -3841,12 +5256,12 @@
    "id": "ALG-101",
    "kind": "example",
    "name": "Example",
-   "number": "7.6",
+   "number": "7.8",
    "title": "A two-cycle",
    "label": "ex:goi-loop",
    "file": "sections/s7-classical.tex",
-   "line": 358,
-   "end_line": 374,
+   "line": 505,
+   "end_line": 521,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -3862,15 +5277,49 @@
    "checks": []
   },
   {
+   "id": "ALG-158",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.9",
+   "title": "The determinant as numbers",
+   "label": "cor:det-numbers",
+   "file": "sections/s7-classical.tex",
+   "line": 570,
+   "end_line": 594,
+   "section": "7.2",
+   "section_title": "Edges: determinants",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 597,
+     "end_line": 622
+    }
+   ],
+   "cites": [
+    "prop:disc",
+    "lem:goi-cycles-paths",
+    "thm:goi-det"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "3f9c31bb5b4ac2da",
+   "proof_fingerprint": "77270d930cb738fd",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $S$ a finite series of edges with\n$\\Omega = z\\omega$, and $A$ a set of symbols. Let\n$s := -\\log\\det(1 - z\\omega_{AA})$ be the coefficient of $\\emptyconf$ in\n$S_A$, and $e := \\det(1 - z\\omega_{AA})^{-1}$ that in $\\E_A[e^S]$.\n\\begin{enumerate}\n\\item $R_s = R_e = 1/\\rho(\\omega_{AA})$, infinite when\n  $\\rho(\\omega_{AA}) = 0$, and $e$ has no zero.\n\\item The absolute class sum of the execution at $r$ is finite exactly\n  when $r < 1/\\rho(\\lvert\\omega_{AA}\\rvert)$, and\n  $\\rho(\\omega_{AA}) \\le \\rho(\\lvert\\omega_{AA}\\rvert)$: for\n  $1/\\rho(\\lvert\\omega_{AA}\\rvert) \\le \\lvert x \\rvert <\n  1/\\rho(\\omega_{AA})$, Proposition~\\ref{prop:disc} gives the number\n  $s(x)$, while the classes are not absolutely summable.\n\\item The coefficients of the edges in $S_A$ are rational functions of $z$,\n  and $s$ continues along every path that avoids the points $1/\\mu$ for the\n  eigenvalues $\\mu \\ne 0$ of $\\omega_{AA}$; once around $1/\\mu$ it changes\n  by $\\pm 2\\pi i \\, m_\\mu$, where $m_\\mu$ is the multiplicity of $\\mu$. For\n  real $\\omega$ and real $x > 0$ with $\\det(1 - x\\omega_{AA}) \\ne 0$,\n  continuing $s$ along the real axis, past each of these points on the same\n  side, gives $-\\ln\\lvert\\det(1 - x\\omega_{AA})\\rvert \\mp i\\pi m$, where $m$\n  is the number of eigenvalues of $\\omega_{AA}$ in $(1/x, \\infty)$, counted\n  with multiplicity.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "ALG-102",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.7",
+   "number": "7.10",
    "title": "Interaction graphs",
    "label": "def:goi-seiller",
    "file": "sections/s7-classical.tex",
-   "line": 486,
-   "end_line": 529,
+   "line": 697,
+   "end_line": 740,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -3891,12 +5340,12 @@
    "id": "ALG-103",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.8",
+   "number": "7.11",
    "title": "Graded graphs",
    "label": "def:goi-graded",
    "file": "sections/s7-classical.tex",
-   "line": 538,
-   "end_line": 549,
+   "line": 749,
+   "end_line": 760,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -3919,12 +5368,12 @@
    "id": "ALG-104",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.9",
+   "number": "7.12",
    "title": "Encoding",
    "label": "def:goi-encoding",
    "file": "sections/s7-classical.tex",
-   "line": 572,
-   "end_line": 603,
+   "line": 783,
+   "end_line": 814,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -3945,12 +5394,12 @@
    "id": "ALG-105",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.10",
+   "number": "7.13",
    "title": null,
    "label": "lem:goi-junctions",
    "file": "sections/s7-classical.tex",
-   "line": 649,
-   "end_line": 666,
+   "line": 860,
+   "end_line": 877,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -3977,12 +5426,12 @@
    "id": "ALG-106",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.11",
+   "number": "7.14",
    "title": "Graph execution and measurement",
    "label": "thm:goi-execution",
    "file": "sections/s7-classical.tex",
-   "line": 674,
-   "end_line": 685,
+   "line": 885,
+   "end_line": 896,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -4015,12 +5464,12 @@
    "id": "ALG-107",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.12",
+   "number": "7.15",
    "title": "Merging",
    "label": "cor:goi-merging",
    "file": "sections/s7-classical.tex",
-   "line": 726,
-   "end_line": 732,
+   "line": 937,
+   "end_line": 943,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -4029,8 +5478,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 735,
-     "end_line": 741
+     "line": 946,
+     "end_line": 952
     }
    ],
    "cites": [
@@ -4050,12 +5499,12 @@
    "id": "ALG-108",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.13",
+   "number": "7.16",
    "title": "Trefoil and associativity",
    "label": "thm:goi-trefoil",
    "file": "sections/s7-classical.tex",
-   "line": 749,
-   "end_line": 772,
+   "line": 960,
+   "end_line": 983,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -4064,8 +5513,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 776,
-     "end_line": 796
+     "line": 987,
+     "end_line": 1007
     }
    ],
    "cites": [
@@ -4088,12 +5537,12 @@
    "id": "ALG-109",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.14",
+   "number": "7.17",
    "title": "Adjunction",
    "label": "cor:goi-adjunction",
    "file": "sections/s7-classical.tex",
-   "line": 807,
-   "end_line": 815,
+   "line": 1018,
+   "end_line": 1026,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -4102,8 +5551,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 818,
-     "end_line": 825
+     "line": 1029,
+     "end_line": 1036
     }
    ],
    "cites": [
@@ -4120,12 +5569,12 @@
    "id": "ALG-110",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.15",
+   "number": "7.18",
    "title": "The determinant",
    "label": "cor:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 836,
-   "end_line": 848,
+   "line": 1047,
+   "end_line": 1059,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -4156,12 +5605,12 @@
    "id": "ALG-111",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.16",
+   "number": "7.19",
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 941,
-   "end_line": 955,
+   "line": 1152,
+   "end_line": 1166,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -4170,8 +5619,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 958,
-     "end_line": 1032
+     "line": 1169,
+     "end_line": 1243
     }
    ],
    "cites": [
@@ -4180,8 +5629,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "prop:classical-signed",
-    "rem:classical-derivation"
+    "prop:classical-signed"
    ],
    "fingerprint": "3f7076dc6e4c1478",
    "proof_fingerprint": "afcac69436ed01c5",
@@ -4189,76 +5637,15 @@
    "checks": []
   },
   {
-   "id": "ALG-122",
-   "kind": "proposition",
-   "name": "Proposition",
-   "number": "7.17",
-   "title": "Measurements of any sign",
-   "label": "prop:classical-signed",
+   "id": "ALG-180",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.20",
+   "title": "The general solution",
+   "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1046,
-   "end_line": 1060,
-   "section": "7.4",
-   "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
-   "proofs": [
-    {
-     "file": "sections/s7-classical.tex",
-     "line": 1063,
-     "end_line": 1144
-    }
-   ],
-   "cites": [
-    "prop:goi-forced"
-   ],
-   "cites_sections": [],
-   "cited_by": [
-    "rem:classical-derivation"
-   ],
-   "fingerprint": "8e09335e1f1a01f1",
-   "proof_fingerprint": "2be120fc7e0615bb",
-   "statement": "Let $m \\colon (0, 1) \\to \\mathbb{R}$ be a function, and let $C \\ge 0$,\n$\\alpha > 0$ and $x_0 \\in (0, 1)$ be such that\n\\begin{leftdisplay}\n\\lvert m(x) \\rvert \\le C x^\\alpha \\qquad (0 < x \\le x_0).\n\\end{leftdisplay}\nSuppose that, for the graphs $F$ and $G$ of\nProposition~\\ref{prop:goi-forced}, for every $k \\ge 2$ and all weights in\n$(0, 1)$ with a sum less than $1$, the sum that defines $\\sm FG_m$\nconverges absolutely and merging does not change it. Then there is\n$c \\in \\mathbb{R}$ with\n\\begin{leftdisplay}\nm(x) = -c \\log(1 - x) \\qquad (0 < x < 1).\n\\end{leftdisplay}",
-   "checks": []
-  },
-  {
-   "id": "ALG-123",
-   "kind": "remark",
-   "name": "Remark",
-   "number": "7.18",
-   "title": "Derivations",
-   "label": "rem:classical-derivation",
-   "file": "sections/s7-classical.tex",
-   "line": 1168,
-   "end_line": 1208,
-   "section": "7.4",
-   "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the remark",
-   "lean": [],
-   "proofs": [],
-   "cites": [
-    "prop:classical-signed",
-    "prop:goi-forced"
-   ],
-   "cites_sections": [],
-   "cited_by": [],
-   "fingerprint": "68655e8f1ffea076",
-   "proof_fingerprint": null,
-   "statement": "A \\emph{derivation} of $\\mathbb{R}$ is a function\n$D \\colon \\mathbb{R} \\to \\mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and\n$D(xy) = x D(y) + y D(x)$. It vanishes on $\\mathbb{Q}$, since it is\nadditive and $D(1) = D(1 \\cdot 1) = 2 D(1)$. Nonzero derivations exist\nunder the axiom of choice: for a transcendence basis $T$ of $\\mathbb{R}$\nover $\\mathbb{Q}$ and $t \\in T$, the derivative in $t$ on $\\mathbb{Q}(T)$\nextends to $\\mathbb{R}$, which is algebraic over $\\mathbb{Q}(T)$\n\\cite[Ch.~14]{Kuczma2009}. For a nonzero derivation $D$, the function\n\\begin{leftdisplay}\nm_D(x) := \\frac{D(x)}{1 - x} \\qquad (0 < x < 1)\n\\end{leftdisplay}\npasses the test of Proposition~\\ref{prop:classical-signed}, for every\n$k \\ge 2$ and all weights, with absolute convergence. It is not of the\nform $-c \\log(1 - x)$, which vanishes at $\\frac12$ only for $c = 0$:\n$m_D$ vanishes at $\\frac12$, but not on all of $(0, 1)$, as $D$ is\nadditive and not zero.\n\nTo see that $m_D$ passes the test, let the $k$ edges have the weights\n$w_1, \\dots, w_k$, with $S := w_1 + \\dots + w_k < 1$, and let $w_\\nu$ be\nthe weight of a word $\\nu$ and $n_j(\\nu)$ its number of letters $j$. The\nidentity $-\\log(1 - S) = \\sum_\\nu \\bigl(-\\log(1 - w_\\nu)\\bigr)$, over the primitive\nwords up to rotation, is the converse in Proposition~\\ref{prop:goi-forced}.\nBoth sides are power series in $w_1, \\dots, w_k$ with nonnegative\ncoefficients, and the point lies inside their domain of convergence, so\nthe derivative in $w_j$ can be taken term by term:\n\\begin{leftdisplay}\n\\frac{1}{1 - S} = \\sum_\\nu \\frac{n_j(\\nu) \\, w_\\nu / w_j}{1 - w_\\nu}.\n\\end{leftdisplay}\nMultiply by $D(w_j)$ and sum over $j$. The left side becomes\n$D(S)/(1 - S) = m_D(S)$, and, since\n$D(w_\\nu) = \\sum_j n_j(\\nu) (w_\\nu / w_j) D(w_j)$ by the product rule, the\nright side becomes $\\sum_\\nu m_D(w_\\nu)$. The same computation with\n$\\lvert D(w_j) \\rvert$ bounds $\\sum_\\nu \\lvert m_D(w_\\nu) \\rvert$ by\n$\\sum_j \\lvert D(w_j) \\rvert / (1 - S)$.\n\nBy Proposition~\\ref{prop:classical-signed}, $m_D$ has no power bound at\n$0$; it is not even bounded near $0$, as an additive function bounded on\nan interval is linear, and a linear derivation is zero. We owe this\nexample to an external review of an earlier version of this series.",
-   "checks": []
-  },
-  {
-   "id": "ALG-112",
-   "kind": "lemma",
-   "name": "Lemma",
-   "number": "7.19",
-   "title": "Traces and circuits",
-   "label": "lem:classical-trace",
-   "file": "sections/s7-classical.tex",
-   "line": 1243,
-   "end_line": 1251,
+   "line": 1294,
+   "end_line": 1312,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -4267,8 +5654,338 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 193,
-     "end_line": 211
+     "line": 323,
+     "end_line": 412
+    }
+   ],
+   "cites": [
+    "lem:classical-inversion"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "rem:classical-derivation",
+    "cor:classical-polynomial",
+    "thm:classical-logarithmic",
+    "prop:classical-algebraic",
+    "rem:classical-banach"
+   ],
+   "fingerprint": "ce1d9e53cfc9b65c",
+   "proof_fingerprint": "bff6585b866869f0",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Let $m$ pass the test. For every $y \\in (0, 1)$ the series\n  \\begin{leftdisplay}\n  A_m(y) := \\sum_{d \\ge 1} \\frac{\\mob(d)}{d} \\, m\\bigl(y^d\\bigr)\n  \\end{leftdisplay}\n  converges absolutely; the function $A_m$ extends in exactly one way to\n  an additive function on $\\mathbb{R}$, which is summable; and\n  $m = m_{A_m}$.\n\\item Let $A$ be additive. If $A$ is summable, then $m_A(x)$ converges\n  absolutely for every $x \\in (0, 1)$, and $m_A$ passes the test.\n  Conversely, if $m_A(x)$ converges for every $x \\in (0, 1)$ and $m_A$\n  passes the test, then $A$ is summable. In both cases $A_{m_A} = A$.\n\\end{enumerate}\nSo $A \\mapsto m_A$ is a linear bijection from the summable additive\nfunctions onto the functions that pass the test, with the inverse\n$m \\mapsto A_m$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-123",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "7.21",
+   "title": "Derivations",
+   "label": "rem:classical-derivation",
+   "file": "sections/s7-classical.tex",
+   "line": 1332,
+   "end_line": 1354,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "thm:classical-general"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:classical-second-order",
+    "ex:classical-sharp"
+   ],
+   "fingerprint": "c7c853d5f4f82c72",
+   "proof_fingerprint": null,
+   "statement": "A \\emph{derivation} of $\\mathbb{R}$ is a function\n$D \\colon \\mathbb{R} \\to \\mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and\n$D(xy) = x D(y) + y D(x)$. It vanishes on $\\mathbb{Q}$, since it is\nadditive and $D(1) = D(1 \\cdot 1) = 2 D(1)$. Nonzero derivations exist\nunder the axiom of choice: for a transcendence basis $T$ of $\\mathbb{R}$\nover $\\mathbb{Q}$ and $t \\in T$, the derivative in $t$ on $\\mathbb{Q}(T)$\nextends to $\\mathbb{R}$, which is algebraic over $\\mathbb{Q}(T)$\n\\cite[Ch.~14]{Kuczma2009}. A derivation is summable: by the product rule,\na word $u = i_1 \\cdots i_N$ has $D(w_u) = w_u \\sum_{r \\le N}\nD(w_{i_r})/w_{i_r}$, so $\\lvert D(w_u)\\rvert \\le K N w_u$ with\n$K := \\max_j \\lvert D(w_j)\\rvert / w_j$, and the sum that defines\nsummability is at most $K \\sum_N S^N$. As $D(x^n) = n x^{n - 1} D(x)$,\nTheorem~\\ref{thm:classical-general} gives that\n\\begin{leftdisplay}\nm_D(x) = \\sum_{n \\ge 1} x^{n - 1} D(x) = \\frac{D(x)}{1 - x}\n  \\qquad (0 < x < 1)\n\\end{leftdisplay}\npasses the test. For a nonzero $D$ it is not of the form $-c \\log(1 - x)$,\nwhich vanishes at $\\frac12$ only for $c = 0$: $m_D$ vanishes at $\\frac12$,\nbut not on all of $(0, 1)$, as $D$ is additive and not zero. We owe this\nexample to an external review of an earlier version of this series.",
+   "checks": []
+  },
+  {
+   "id": "ALG-183",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.22",
+   "title": "Polynomial generators",
+   "label": "cor:classical-polynomial",
+   "file": "sections/s7-classical.tex",
+   "line": 1357,
+   "end_line": 1364,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 1367,
+     "end_line": 1386
+    }
+   ],
+   "cites": [
+    "thm:classical-general"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "ex:classical-second-order"
+   ],
+   "fingerprint": "8cb968ed5e8e2541",
+   "proof_fingerprint": "b294cd4d278337b0",
+   "statement": "Let $A$ be additive, and suppose that for all positive weights\n$w_1, \\dots, w_k$ the ratio $A(w^\\alpha)/w^\\alpha$, where\n$w^\\alpha := w_1^{\\alpha_1} \\cdots w_k^{\\alpha_k}$, is a polynomial in\n$\\alpha \\in \\mathbb{N}^k$. Then $A$ is summable, and $m_A$ passes the test.\nThis holds for every real linear combination of the identity and of\ncomposites $D_1 \\circ \\dots \\circ D_r$ of derivations.",
+   "checks": []
+  },
+  {
+   "id": "ALG-184",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.23",
+   "title": "A composite of derivations",
+   "label": "ex:classical-second-order",
+   "file": "sections/s7-classical.tex",
+   "line": 1388,
+   "end_line": 1410,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "cor:classical-polynomial",
+    "rem:classical-derivation"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ea744d8ddec486dc",
+   "proof_fingerprint": null,
+   "statement": "Let $D$ be a nonzero derivation and $A := D \\circ D$. Then $A \\ne 0$: the\nproduct rule gives $A(x^2) = 2 D(x)^2 + 2x A(x)$, so $A = 0$ would give\n$D(x)^2 = 0$ for every $x$. By Corollary~\\ref{cor:classical-polynomial},\n$m_A$ passes the test, and as $A(x^n) = n(n - 1) x^{n - 2} D(x)^2 +\nn x^{n - 1} A(x)$,\n\\begin{leftdisplay}\nm_A(x) = \\frac{D(x)^2}{(1 - x)^2} + \\frac{D(D(x))}{1 - x}\n  \\qquad (0 < x < 1).\n\\end{leftdisplay}\nIt is not of the form $-c \\log(1 - x) + D'(x)/(1 - x)$ for a real $c$ and\na derivation $D'$, which are the functions $m_{A'}$ with\n$A' = c \\, \\mathrm{id} + D'$. Suppose it were. At $\\frac12$, where every\nderivation vanishes, this gives $c = 0$, and then\n$D'(x) = D(D(x)) + D(x)^2/(1 - x)$ for $0 < x < 1$. For\n$0 < x < \\frac12$, the point $x + \\frac12$ has the same values of $D$, of\n$D \\circ D$ and of $D'$, so\n$D(x)^2 \\bigl(1/(\\frac12 - x) - 1/(1 - x)\\bigr) = 0$, and $D(x) = 0$. An\nadditive function that vanishes on $(0, \\frac12)$ vanishes everywhere, so\n$D = 0$, a contradiction. So the multiples of $-\\log(1 - x)$ and the\nfunctions of Remark~\\ref{rem:classical-derivation}, with their sums, are\nnot all the functions that pass the test.",
+   "checks": []
+  },
+  {
+   "id": "ALG-181",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.24",
+   "title": "The logarithmic law",
+   "label": "thm:classical-logarithmic",
+   "file": "sections/s7-classical.tex",
+   "line": 1414,
+   "end_line": 1422,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-classical.tex",
+     "line": 414,
+     "end_line": 476
+    }
+   ],
+   "cites": [
+    "thm:classical-general",
+    "lem:classical-inversion"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:classical-regularity",
+    "rem:classical-banach"
+   ],
+   "fingerprint": "c0fea0d14c431c46",
+   "proof_fingerprint": "e561c4f284f13c33",
+   "statement": "Every function $m$ that passes the test satisfies\n\\begin{leftdisplay}\nm(a + b - ab) = m(a) + m(b) \\qquad (0 < a, b < 1).\n\\end{leftdisplay}\nEquivalently, there is exactly one additive\n$\\Lambda \\colon \\mathbb{R} \\to \\mathbb{R}$ with\n$m(x) = \\Lambda(-\\log(1 - x))$ for $0 < x < 1$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-182",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.25",
+   "title": "Regularity",
+   "label": "thm:classical-regularity",
+   "file": "sections/s7-classical.tex",
+   "line": 1447,
+   "end_line": 1458,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 1466,
+     "end_line": 1500
+    }
+   ],
+   "cites": [
+    "thm:classical-logarithmic"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "prop:classical-signed",
+    "ex:classical-sharp",
+    "rem:classical-banach"
+   ],
+   "fingerprint": "a0b9d99633075b56",
+   "proof_fingerprint": "466fa73a1394e582",
+   "statement": "For a function $m$ that passes the test, the following are equivalent:\n\\begin{enumerate}\n\\item $m(x) = -c \\log(1 - x)$ for $0 < x < 1$, for a real $c$;\n\\item $m$ is bounded above, or bounded below, on a Lebesgue measurable set\n  of positive measure;\n\\item $m$ is bounded above, or bounded below, on a set that has the\n  property of Baire and is not meagre;\n\\item the restriction of $m$ to some Lebesgue measurable set of positive\n  measure is measurable.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-122",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.26",
+   "title": "Measurements of any sign",
+   "label": "prop:classical-signed",
+   "file": "sections/s7-classical.tex",
+   "line": 1505,
+   "end_line": 1519,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 1522,
+     "end_line": 1525
+    },
+    {
+     "file": "sections/app-proofs-classical.tex",
+     "line": 486,
+     "end_line": 567
+    }
+   ],
+   "cites": [
+    "prop:goi-forced",
+    "thm:classical-regularity"
+   ],
+   "cites_sections": [
+    "sec:classical-forced"
+   ],
+   "cited_by": [
+    "rem:classical-banach"
+   ],
+   "fingerprint": "8e09335e1f1a01f1",
+   "proof_fingerprint": "c3788cdd002ed51d",
+   "statement": "Let $m \\colon (0, 1) \\to \\mathbb{R}$ be a function, and let $C \\ge 0$,\n$\\alpha > 0$ and $x_0 \\in (0, 1)$ be such that\n\\begin{leftdisplay}\n\\lvert m(x) \\rvert \\le C x^\\alpha \\qquad (0 < x \\le x_0).\n\\end{leftdisplay}\nSuppose that, for the graphs $F$ and $G$ of\nProposition~\\ref{prop:goi-forced}, for every $k \\ge 2$ and all weights in\n$(0, 1)$ with a sum less than $1$, the sum that defines $\\sm FG_m$\nconverges absolutely and merging does not change it. Then there is\n$c \\in \\mathbb{R}$ with\n\\begin{leftdisplay}\nm(x) = -c \\log(1 - x) \\qquad (0 < x < 1).\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "ALG-185",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.27",
+   "title": "Bounds on sets that are not measurable",
+   "label": "ex:classical-sharp",
+   "file": "sections/s7-classical.tex",
+   "line": 1555,
+   "end_line": 1572,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "thm:classical-regularity",
+    "rem:classical-derivation"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "8b388b5eb4bb7ce2",
+   "proof_fingerprint": null,
+   "statement": "Let $D$ be a nonzero derivation and $P := \\{x \\in (0, 1) : D(x) \\le 0\\}$,\nso that $m_D \\le 0$ on $P$. Neither $P$ nor its complement $P'$ in\n$(0, 1)$ contains a measurable set of positive measure: on such a set\n$m_D$ would be bounded above, or bounded below by $0$, and\nTheorem~\\ref{thm:classical-regularity} would make $m_D$ a multiple of\n$-\\log(1 - x)$, which it is not (Remark~\\ref{rem:classical-derivation}).\nSo every measurable set that contains $P$ has the measure $1$, since its\ncomplement in $(0, 1)$ lies in $P'$: $P$ has full outer measure. Nor is\n$P$ meagre: otherwise $P'$ would be comeagre in $(0, 1)$, hence not\nmeagre, by Baire's theorem, and with the property of Baire, and\n$m_D > 0$ on $P'$. So $m_D$ is bounded above on a set of full outer\nmeasure that is not meagre, and it is not a multiple of $-\\log(1 - x)$: in\nTheorem~\\ref{thm:classical-regularity}, the measurability, or the property\nof Baire, of the set cannot be dropped. Nor is $m_D$ bounded on one side\nnear $0$, although it vanishes at every rational point.",
+   "checks": []
+  },
+  {
+   "id": "ALG-186",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.28",
+   "title": "Algebraic points",
+   "label": "prop:classical-algebraic",
+   "file": "sections/s7-classical.tex",
+   "line": 1577,
+   "end_line": 1581,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-classical.tex",
+     "line": 569,
+     "end_line": 616
+    }
+   ],
+   "cites": [
+    "thm:classical-general"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "591dfd85ed9ce08a",
+   "proof_fingerprint": "e2a54dd7a2c1bf85",
+   "statement": "Let $m$ pass the test, and let $c := A_m(1)$. Then\n$m(x) = -c \\log(1 - x)$ at every real algebraic number $x \\in (0, 1)$, and\n$c = m(\\frac12)/\\log 2$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-187",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "7.29",
+   "title": "Values in a Banach space",
+   "label": "rem:classical-banach",
+   "file": "sections/s7-classical.tex",
+   "line": 1596,
+   "end_line": 1614,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "thm:classical-general",
+    "thm:classical-logarithmic",
+    "thm:classical-regularity",
+    "prop:classical-signed"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "7f50bab0cfaa7aae",
+   "proof_fingerprint": null,
+   "statement": "Let $m$ take its values in a real Banach space $\\mathcal{B}$, and read the\ntest with the norm in place of the absolute value.\nTheorems~\\ref{thm:classical-general} and~\\ref{thm:classical-logarithmic}\nhold as they stand, with $A_m$ and $\\Lambda$ additive with values in\n$\\mathcal{B}$, since their proofs use only sums that converge absolutely.\nTheorem~\\ref{thm:classical-regularity} holds through functionals: if\n$\\Phi$ is a set of continuous linear functionals that separates the points\nof $\\mathcal{B}$, and for each $\\varphi \\in \\Phi$ the real function\n$\\varphi \\circ m$ is bounded on one side on a measurable set of positive\nmeasure, which may depend on $\\varphi$, then $m(x) = -\\log(1 - x) \\, v$\nfor exactly one $v \\in \\mathcal{B}$. Indeed, each $\\varphi \\circ m$ passes\nthe test, so it is $-c_\\varphi \\log(1 - x)$; so every $\\varphi \\in \\Phi$\ntakes the same value at all the vectors $m(x)/(-\\log(1 - x))$, and these\nvectors are equal. This holds when the norm of $m$ is bounded on a\nmeasurable set of positive measure, and in particular under the power\nbound of Corollary~\\ref{prop:classical-signed}, whose second proof gives\nthe conclusion directly.",
+   "checks": []
+  },
+  {
+   "id": "ALG-112",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.30",
+   "title": "Traces and circuits",
+   "label": "lem:classical-trace",
+   "file": "sections/s7-classical.tex",
+   "line": 1650,
+   "end_line": 1658,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-classical.tex",
+     "line": 618,
+     "end_line": 636
     }
    ],
    "cites": [
@@ -4287,12 +6004,12 @@
    "id": "ALG-113",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.20",
+   "number": "7.31",
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1261,
-   "end_line": 1279,
+   "line": 1668,
+   "end_line": 1686,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -4301,8 +6018,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 213,
-     "end_line": 255
+     "line": 638,
+     "end_line": 680
     }
    ],
    "cites": [
@@ -4320,12 +6037,12 @@
    "id": "ALG-114",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.21",
+   "number": "7.32",
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1362,
-   "end_line": 1380,
+   "line": 1769,
+   "end_line": 1787,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -4347,12 +6064,12 @@
    "id": "ALG-115",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.22",
+   "number": "7.33",
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1395,
-   "end_line": 1410,
+   "line": 1802,
+   "end_line": 1817,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4361,8 +6078,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 257,
-     "end_line": 284
+     "line": 682,
+     "end_line": 709
     }
    ],
    "cites": [
@@ -4375,6 +6092,7 @@
    "cites_sections": [],
    "cited_by": [
     "cor:loop-staging",
+    "thm:faces",
     "cor:goi-loops"
    ],
    "fingerprint": "596c344604660348",
@@ -4386,12 +6104,12 @@
    "id": "ALG-116",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.23",
+   "number": "7.34",
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 1459,
-   "end_line": 1470,
+   "line": 1866,
+   "end_line": 1877,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4400,8 +6118,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 286,
-     "end_line": 307
+     "line": 711,
+     "end_line": 732
     }
    ],
    "cites": [],
@@ -4419,12 +6137,12 @@
    "id": "ALG-117",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.24",
+   "number": "7.35",
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 1480,
-   "end_line": 1495,
+   "line": 1887,
+   "end_line": 1902,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4433,8 +6151,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 309,
-     "end_line": 353
+     "line": 734,
+     "end_line": 778
     }
    ],
    "cites": [
@@ -4457,15 +6175,15 @@
    "checks": []
   },
   {
-   "id": "ALG-118",
-   "kind": "corollary",
-   "name": "Corollary",
-   "number": "7.25",
-   "title": "Tree level and one loop",
-   "label": "cor:goi-loops",
+   "id": "ALG-159",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.36",
+   "title": "Faces",
+   "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 1541,
-   "end_line": 1553,
+   "line": 1968,
+   "end_line": 1988,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -4474,8 +6192,103 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1556,
-     "end_line": 1564
+     "line": 1991,
+     "end_line": 2015
+    }
+   ],
+   "cites": [
+    "thm:hidden-weights",
+    "thm:contraction-correspondence",
+    "prop:loop-expansion",
+    "cor:closure-forgets"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "3fd5422cfd928417",
+   "proof_fingerprint": "cfabf357096ade37",
+   "statement": "Let $X$ be a weighted plain programme under completeness whose lists are\n$V_k$'s, with weights in $\\field$.\n\\begin{enumerate}\n\\item Every interaction $\\Gamma$ over $X$ complete on $\\sy m$ is solvable,\n  with the residual $\\emptyconf$ and $\\hid(\\Gamma) = F(\\Gamma)$.\n\\item For a finite set $U$ of $N$ constants and $S := \\mu(X)$,\n  \\begin{leftdisplay}\n  \\gr_U(S)^\\hbar_{\\sy m} = \\sum_{[\\Gamma]} \\hbar^{b(\\Gamma)} \\,\n    N^{F(\\Gamma)} \\, \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\,\n    z^{n(\\Gamma)} \\, \\emptyconf,\n  \\end{leftdisplay}\n  over the classes of $\\Int_{\\sy m}(X)$; and when $N \\ge 1$, at\n  $\\hbar = 1/N$,\n  \\begin{leftdisplay}\n  \\log \\cp_{\\sy m} e^{\\D_{\\sy m}/N} e^{N \\gr_U(S)} = \\sum_{[\\Gamma]}\n    N^{2 - 2g(\\Gamma)} \\, \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\,\n    z^{n(\\Gamma)} \\, \\emptyconf.\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-160",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.37",
+   "title": "Moments",
+   "label": "ex:matrix-moments",
+   "file": "sections/s7-classical.tex",
+   "line": 2022,
+   "end_line": 2050,
+   "section": "7.5",
+   "section_title": "The loop expansion",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "prop:required-position",
+    "thm:hidden-weights",
+    "thm:goi-wick"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "c436d8d2a1a65cd7",
+   "proof_fingerprint": null,
+   "statement": "In $\\Confs_N$, under completeness on $\\sy m$, contract the first literal\n$\\sy m^+(x_1, y_1)$ of $V_k$ with each $\\sy m^-(x_{j+1}, y_j)$. For $j = 1$\nand for $j = k$ the result is $V_{k-1}$, with one hidden parameter, $y_1$\nor $x_1$; for $1 < j < k$ it is $V_{j-1} V_{k-j}$, with none; and for\n$k = 1$ it is $\\emptyconf$, with two. With $V_0 := N \\emptyconf$,\nProposition~\\ref{prop:required-position}(1) gives\n$\\E^{(N)}_{\\sy m}[V_k] = \\sum_{a=0}^{k-1} \\E^{(N)}_{\\sy m}[V_a V_{k-1-a}]$.\nContracting the same literal with one of the $b$ occurrences of\n$\\sy m^-$ of another factor $V_b$ joins the two cycles into $V_{a+b-1}$,\nwith no hidden parameter, so\n\\begin{leftdisplay}\n\\E^{(N)}_{\\sy m}[V_a V_b] = \\sum_{c=0}^{a-1} \\E^{(N)}_{\\sy m}[V_c\n  V_{a-1-c} V_b] + b \\, \\E^{(N)}_{\\sy m}[V_{a+b-1}].\n\\end{leftdisplay}\nBy Theorems~\\ref{thm:hidden-weights}(3) and~\\ref{thm:goi-wick}, $\\gr_U$\nturns these into the moments of $W := M M^\\dagger$ for a matrix $M$ with\nindependent standard complex Gaussian entries, with $\\trace W^0 = N$ and\n$\\int$ the integral against the law of $M$:\n\\begin{leftdisplay}\n&\\textstyle\\int \\trace W = N^2, \\qquad \\int \\trace W^2 = 2N^3, \\qquad\n  \\int (\\trace W)^2 = N^4 + N^2,\\\\\n&\\textstyle\\int \\trace W^3 = 5N^4 + N^2, \\qquad\n  \\int \\trace W \\, \\trace W^2 = 2N^5 + 4N^3,\\\\\n&\\textstyle\\int \\trace W^4 = 14N^5 + 10N^3,\n\\end{leftdisplay}\neach by the recursion from the previous ones; for instance\n$\\int \\trace W^4 = 2N \\int \\trace W^3 + 2 \\int \\trace W \\, \\trace W^2$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-161",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.38",
+   "title": "Tensor models",
+   "label": "prop:tensor-faces",
+   "file": "sections/s7-classical.tex",
+   "line": 2055,
+   "end_line": 2078,
+   "section": "7.5",
+   "section_title": "The loop expansion",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 2081,
+     "end_line": 2093
+    }
+   ],
+   "cites": [
+    "thm:hidden-weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "cd5ce0f49793dff9",
+   "proof_fingerprint": "9a1d73de7ca24910",
+   "statement": "Let $D \\ge 2$, let $\\sy t_0, \\dots, \\sy t_D$ be distinct symbols,\n$A := \\{\\sy t_0, \\dots, \\sy t_D\\}$, and let $a_{cd} = a_{dc}$ and\n$b_{cd} = b_{dc}$ be variables indexed by the pairs $\\{c, d\\}$ of\n$\\{0, \\dots, D\\}$. Let\n\\begin{leftdisplay}\nP := \\bigl[\\sy t_c^+\\bigl((a_{cd})_{d \\ne c}\\bigr)\\bigr]_{c = 0}^D,\n  \\qquad\nQ := \\bigl[\\sy t_c^-\\bigl((b_{cd})_{d \\ne c}\\bigr)\\bigr]_{c = 0}^D,\n\\end{leftdisplay}\neach argument the tuple of the $D$ variables in increasing order of $d$,\nand let $X$ be a weighted plain programme under completeness with the\nlists $P$ and $Q$. An interaction $\\Gamma$ over $X$ complete on $A$ is a\nbipartite graph on copies of $P$ and of $Q$ in which every instance has\nexactly one link on each $\\sy t_c$; it is solvable, with the residual\n$\\emptyconf$, and\n\\begin{leftdisplay}\n\\hid(\\Gamma) = \\sum_{c < d} F_{cd}(\\Gamma),\n\\end{leftdisplay}\nwhere $F_{cd}(\\Gamma)$ is the number of cycles of $\\Gamma$ whose links\nalternate between $\\sy t_c$ and $\\sy t_d$. So over $N$ constants each class\ncarries the factor $N^{\\sum_{c<d} F_{cd}(\\Gamma)}$\n(Theorem~\\ref{thm:hidden-weights}).",
+   "checks": []
+  },
+  {
+   "id": "ALG-118",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.39",
+   "title": "Tree level and one loop",
+   "label": "cor:goi-loops",
+   "file": "sections/s7-classical.tex",
+   "line": 2098,
+   "end_line": 2110,
+   "section": "7.5",
+   "section_title": "The loop expansion",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 2113,
+     "end_line": 2121
     }
    ],
    "cites": [
@@ -4499,8 +6312,8 @@
    "title": "Meets",
    "label": "lem:contraction-meets",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 181,
-   "end_line": 186,
+   "line": 424,
+   "end_line": 429,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -4509,8 +6322,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 189,
-     "end_line": 203
+     "line": 432,
+     "end_line": 446
     }
    ],
    "cites": [],
@@ -4531,8 +6344,8 @@
    "title": "Discreteness",
    "label": "lem:contraction-discrete",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 205,
-   "end_line": 210,
+   "line": 448,
+   "end_line": 453,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -4541,8 +6354,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 213,
-     "end_line": 219
+     "line": 456,
+     "end_line": 462
     }
    ],
    "cites": [],
@@ -4563,8 +6376,8 @@
    "title": "Above a quotient",
    "label": "lem:contraction-quotient",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 221,
-   "end_line": 237,
+   "line": 464,
+   "end_line": 480,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -4573,8 +6386,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 240,
-     "end_line": 300
+     "line": 483,
+     "end_line": 543
     }
    ],
    "cites": [],
@@ -4588,15 +6401,157 @@
    "checks": []
   },
   {
-   "id": "ALG-119",
+   "id": "ALG-197",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.4",
+   "title": "Cone counts are independent",
+   "label": "lem:contraction-cones",
+   "file": "sections/app-proofs-contraction.tex",
+   "line": 1244,
+   "end_line": 1249,
+   "section": "A.1",
+   "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1252,
+     "end_line": 1272
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-indicator",
+    "prop:contraction-idempotent",
+    "thm:contraction-collapsing",
+    "prop:contraction-associative",
+    "cor:contraction-property-f",
+    "thm:contraction-distributive",
+    "prop:contraction-denominators"
+   ],
+   "fingerprint": "69fdecb21ee4d80b",
+   "proof_fingerprint": "ab3009adf0572632",
+   "statement": "Let $E$ satisfy \\textup{(A1)}--\\textup{(A4)}, and let $R$ be a finite\ncombination of substitutions on a finite set $V$ of variables, up to\nrenaming. If $\\chi_R(\\eta) = 0$ for every ground substitution $\\eta$ on\n$V$, then $R = 0$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-198",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.5",
+   "title": "Composition",
+   "label": "lem:contraction-compose",
+   "file": "sections/app-proofs-contraction.tex",
+   "line": 1274,
+   "end_line": 1283,
+   "section": "A.1",
+   "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1286,
+     "end_line": 1297
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-indicator",
+    "thm:contraction-collapsing",
+    "prop:contraction-denominators"
+   ],
+   "fingerprint": "848110d3b0fa670c",
+   "proof_fingerprint": "898d6aa9f8776d27",
+   "statement": "Let $E$ satisfy \\textup{(A2)} and \\textup{(A3)}, let $\\rho$ be a\nsubstitution on a finite set $V$ of variables, and $\\sigma$ a substitution\non the set of the new variables of $\\rho$. Then $\\rho\\sigma$ has the new\nvariables of $\\sigma$, and, for every ground substitution $\\eta$ on $V$,\n\\begin{leftdisplay}\n\\chi_{\\rho\\sigma}(\\eta) = \\sum_\\gamma \\chi_\\sigma(\\gamma),\n\\end{leftdisplay}\nover the factorisations $\\gamma$ of $\\eta$ through $\\rho$.",
+   "checks": []
+  },
+  {
+   "id": "ALG-199",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.6",
+   "title": "Pinning",
+   "label": "lem:contraction-pinning",
+   "file": "sections/app-proofs-contraction.tex",
+   "line": 1299,
+   "end_line": 1306,
+   "section": "A.1",
+   "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1309,
+     "end_line": 1319
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-indicator",
+    "thm:contraction-collapsing",
+    "prop:contraction-associative",
+    "thm:contraction-associative-list",
+    "lem:contraction-half-pins"
+   ],
+   "fingerprint": "e968d87d8b9d51fc",
+   "proof_fingerprint": "c198e2097f870eda",
+   "statement": "Let the set $\\Sym$ of symbols be infinite, and let a contraction by\nunifiers modulo $E$ satisfy \\textup{(C4)}, \\textup{(H1)} and\n\\textup{(H2)}. Take a ranked list, a pair $P$ of it\nwhose literals have ground arguments $g$ and $g'$, and the list $L$ of its\nother positions. Then the configuration of the list contracts along $P$\nto $[L]$ if $g =_E g'$, and to $\\zs$ otherwise.",
+   "checks": []
+  },
+  {
+   "id": "ALG-203",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.7",
+   "title": "Half-pins",
+   "label": "lem:contraction-half-pins",
+   "file": "sections/app-proofs-contraction.tex",
+   "line": 1321,
+   "end_line": 1337,
+   "section": "A.1",
+   "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-contraction.tex",
+     "line": 1340,
+     "end_line": 1359
+    }
+   ],
+   "cites": [
+    "lem:contraction-pinning"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:contraction-indicator"
+   ],
+   "fingerprint": "a6dc52e42c3761de",
+   "proof_fingerprint": "d32d95f9ed4ff6ba",
+   "statement": "Let a contraction by unifiers modulo $E$ satisfy \\textup{(C3)},\n\\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}. Let $N$ be a matching of a\nranked list $C$, $z$ a variable of $C$, $\\sy f$ a symbol that does not\noccur in $C$, and $C_z$ the list $C$ followed by the \\emph{half-pin}\n$\\sy f^+(z)$; and let $\\delta$ delete the position of $\\sy f^+$ from each\nconfiguration, linearly.\n\\begin{enumerate}\n\\item $\\ctr{C}{N} = \\delta(\\ctr{C_z}{N})$.\n\\item If the set $\\Sym$ of symbols is infinite, and the argument of\n  $\\sy f^+$ is ground in every configuration of $\\ctr{C_z}{N}$, then, for\n  every ground term $\\kappa$,\n  $\\ctr{C\\{z \\mapsto \\kappa\\}}{N}$ is the image under $\\delta$ of the part\n  of $\\ctr{C_z}{N}$ made of the configurations in which that argument is\n  $\\kappa$, modulo $E$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "ALG-119",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.8",
    "title": "The cycle-index ring",
    "label": "lem:zring",
    "file": "sections/app-proofs-coefficients.tex",
-   "line": 475,
-   "end_line": 481,
+   "line": 556,
+   "end_line": 562,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:coefficients}",
    "status_class": "by hand",
@@ -4605,13 +6560,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 484,
-     "end_line": 513
+     "line": 565,
+     "end_line": 594
     },
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 621,
-     "end_line": 633
+     "line": 702,
+     "end_line": 714
     }
    ],
    "cites": [],
@@ -4629,7 +6584,7 @@
    "id": "ALG-120",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.5",
+   "number": "A.9",
    "title": null,
    "label": "lem:goi-graded",
    "file": "sections/app-proofs-classical.tex",
@@ -4664,7 +6619,7 @@
    "id": "ALG-121",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.6",
+   "number": "A.10",
    "title": null,
    "label": "lem:goi-inherited",
    "file": "sections/app-proofs-classical.tex",
@@ -4691,21 +6646,110 @@
    "proof_fingerprint": "c3b663296a079a31",
    "statement": "For an encoding of a set $\\mathfrak{D}$ without triple vertices, distinct\n$F, G, H \\in \\mathfrak{D}$, and the inherited encoding of\n$\\mathfrak{D}_{FG}$, we have $A_{(F \\exe G) H} = A_{FH} \\cup A_{GH}$, and\n$\\enc H$ is the same in both encodings.",
    "checks": []
+  },
+  {
+   "id": "ALG-188",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.11",
+   "title": "Doubling",
+   "label": "lem:classical-doubling",
+   "file": "sections/app-proofs-classical.tex",
+   "line": 216,
+   "end_line": 223,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:classical}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-classical.tex",
+     "line": 226,
+     "end_line": 244
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "lem:classical-decay"
+   ],
+   "fingerprint": "64a47283a053e3da",
+   "proof_fingerprint": "a4a6f6169873b092",
+   "statement": "Let $m$ pass the test, and let $w_1, \\dots, w_k$ be positive weights,\n$k \\ge 1$, with $2(w_1 + \\dots + w_k) < 1$. Then\n\\begin{leftdisplay}\n\\sum_{N \\ge 1} \\frac{2^{N - 1}}{N} \\sum_{\\lvert u\\rvert = N}\n  \\lvert m(w_u)\\rvert < \\infty.\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "ALG-189",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.12",
+   "title": "Exponential decay",
+   "label": "lem:classical-decay",
+   "file": "sections/app-proofs-classical.tex",
+   "line": 246,
+   "end_line": 253,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:classical}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-classical.tex",
+     "line": 256,
+     "end_line": 281
+    }
+   ],
+   "cites": [
+    "lem:classical-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "lem:classical-inversion"
+   ],
+   "fingerprint": "028a0cc765e5f190",
+   "proof_fingerprint": "3f4b944425bb574d",
+   "statement": "Let $m$ pass the test, and let $w_1, \\dots, w_k$ be positive weights,\n$k \\ge 1$, with a sum $S < 1$. There is $\\rho > 1$ with\n\\begin{leftdisplay}\n\\sum_{M \\ge 1} \\rho^M \\sum_{\\lvert u\\rvert = M} \\lvert m(w_u)\\rvert\n  < \\infty.\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "ALG-190",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.13",
+   "title": "Inversion",
+   "label": "lem:classical-inversion",
+   "file": "sections/app-proofs-classical.tex",
+   "line": 283,
+   "end_line": 294,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:classical}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-classical.tex",
+     "line": 297,
+     "end_line": 321
+    }
+   ],
+   "cites": [
+    "lem:classical-decay"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:classical-general",
+    "thm:classical-logarithmic"
+   ],
+   "fingerprint": "623b4894126f0010",
+   "proof_fingerprint": "53939ce110284921",
+   "statement": "Let $m$ pass the test.\n\\begin{enumerate}\n\\item For every $y \\in (0, 1)$, the series that defines $A_m(y)$ converges\n  absolutely, and $m(y) = \\sum_{n \\ge 1} A_m(y^n)/n$, with absolute\n  convergence.\n\\item For all positive weights $w_1, \\dots, w_k$, $k \\ge 1$, with a sum\n  less than $1$, there is $\\rho' > 1$ with\n  $\\sum_{M \\ge 1} \\rho'^M \\sum_{\\lvert u\\rvert = M} \\lvert A_m(w_u)\\rvert\n  < \\infty$.\n\\end{enumerate}",
+   "checks": []
   }
  ],
  "claims_in_prose": [
-  {
-   "file": "sections/s3-contraction.tex",
-   "line": 1131,
-   "end_line": 1130,
-   "section": "A",
-   "section_title": "Proofs",
-   "status_class": "other",
-   "status": "computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text",
-   "lean": [],
-   "fingerprint": "e3b0c44298fc1c14",
-   "statement": ""
-  },
   {
    "file": "sections/s5-composition.tex",
    "line": 1033,
@@ -4726,8 +6770,8 @@
   },
   {
    "file": "sections/s6-coefficients.tex",
-   "line": 973,
-   "end_line": 972,
+   "line": 1054,
+   "end_line": 1053,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -4738,8 +6782,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 1517,
-   "end_line": 1535,
+   "line": 1924,
+   "end_line": 1942,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

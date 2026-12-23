@@ -904,7 +904,7 @@ theorem findsPartners : FindsPartners Ψ' Ψ (Execution.rep Ψ all .maximal) all
     plusEB_minusEB.symm⟩
 
 /-- Every literal of `Ψ` with a complementary literal in `Ψ` is the first item of its clause. -/
-theorem linkableAt (δ : Interaction First) : LinkableAt (fun _ => 0) Ψ all δ := by
+theorem requiredAt (δ : Interaction First) : RequiredAt (fun _ => 0) Ψ all δ := by
   intro i _ k a hk _ hpart
   rcases literal_Ψ hk with ⟨-, rfl, -⟩ | ⟨-, -, rfl⟩ | ⟨-, rfl, -⟩ | ⟨-, -, rfl⟩
   · rfl
@@ -916,7 +916,7 @@ theorem linkableAt (δ : Interaction First) : LinkableAt (fun _ => 0) Ψ all δ 
 `[+e(b)]` alone. -/
 theorem finiteClasses : Execution.FiniteClasses Ψ all .maximal := by
   refine ⟨[linkCA, single .eb], fun δ h => ?_⟩
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (single_not_accepted (k := 0) rfl ⟨trivial, hasPartner_minusCX⟩)
@@ -1099,7 +1099,7 @@ theorem not_findsPartners : ¬ FindsPartners Ψ' Ψ (Execution.rep Ψ all .maxim
   rcases literal_Ψ' hy with ⟨-, -, rfl⟩ | ⟨-, -, rfl⟩ <;> exact absurd rfl hc.1
 
 /-- Every literal of `Ψ` with a complementary literal in `Ψ` is the first item of its clause. -/
-theorem linkableAt (δ : Interaction First) : LinkableAt (fun _ => 0) Ψ all δ := by
+theorem requiredAt (δ : Interaction First) : RequiredAt (fun _ => 0) Ψ all δ := by
   intro i _ k a hk _ hpart
   rcases literal_Ψ hk with ⟨-, rfl, -⟩ | ⟨-, -, rfl⟩ | ⟨-, rfl, -⟩
   · rfl
@@ -1110,7 +1110,7 @@ theorem linkableAt (δ : Interaction First) : LinkableAt (fun _ => 0) Ψ all δ 
 `−c(X)` to `+c(a)`. -/
 theorem finiteClasses : Execution.FiniteClasses Ψ all .maximal := by
   refine ⟨[pair .ce .ca 0 0], fun δ h => ?_⟩
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (single_not_accepted (k := 0) rfl ⟨trivial, hasPartner_minusCX⟩)

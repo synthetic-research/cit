@@ -154,8 +154,17 @@ Fix a focus $\foc$ and an interface $R$.
 % Contraction.Logic.TightType.closedAllTestsAdjunction,
 % Contraction.Logic.TightType.closedAllPointsAdjunction,
 % Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff and
-% Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff, at main
-% d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog and Lemma
+% Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff; for Prog
+% over any model of the rules, with a scalar that absorbs every scalar in
+% place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and
+% Contraction.Logic.Prog.isInterval_allPoints_iff, and (3)
+% Contraction.Logic.Prog.intervalAllTestsAdjunction,
+% Contraction.Logic.Prog.intervalAllPointsAdjunction,
+% Contraction.Logic.Prog.tightAllTestsAdjunction and
+% Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an
+% instance, the category Contraction.AtOne.CalculusProg of the sorted series at
+% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, Theorem thm:prog and Lemma
 % interfaces:lem-scalars
 
 \begin{proof}
@@ -255,8 +264,16 @@ Fix a focus and an interface $R$.
 % Contraction.Logic.CompatibleType.isTight_ival_self,
 % Contraction.Logic.CompatibleType.IsTight.ival_eq,
 % Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests and
-% Contraction.Logic.CompatibleType.isMap_iff_of_isTight, at main d26d58cd; by
-% hand: Prog at 1 as an instance, with the dual type on R* in (3), Theorem
+% Contraction.Logic.CompatibleType.isMap_iff_of_isTight; for Prog over any
+% model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and
+% Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4)
+% Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of
+% symbols, the tight type of the points and tests of (4),
+% Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points
+% and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an
+% instance, the category Contraction.AtOne.CalculusProg of the sorted series at
+% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, with the dual type on R* in (3), Theorem
 % thm:prog
 
 \begin{proof}
@@ -333,8 +350,10 @@ isomorphism of categories
 % Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful and
 % Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective, with
 % Contraction.Logic.IntervalType.toArrow and
-% Contraction.Logic.IntervalType.toArrowFullyFaithful, at main d26d58cd; by
-% hand: Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.IntervalType.toArrowFullyFaithful, with Prog at 1 as an
+% instance, the category Contraction.AtOne.CalculusProg of the sorted series at
+% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, Theorem thm:prog
 
 \begin{proof}
 By Theorem~\ref{thm:intervals}(4), $\mathrm{id}_R$ is a map $\ival{U}{U}
@@ -395,8 +414,10 @@ on objects, and let both act on maps as the identity on series.
 % Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff,
 % Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff,
 % Contraction.Logic.CompatibleType.closePointsIntervalAdjunction and
-% Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, at main
-% d26d58cd; by hand: Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, with Prog at 1
+% as an instance, the category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
 
 \begin{proof}
 (1) As $U \le \pol(X)$ and $\pol(X)$ is closed, $\cl(U) \le \pol(X)$, so
@@ -447,7 +468,18 @@ points and on the tests of every interface
   \end{enumerate}
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, (1) and (2) for a category
+% with a focus at which false is closed on the points and the tests of every
+% object, Contraction.Logic.CompatibleType.exists_greatest_of_reflection,
+% Contraction.Logic.CompatibleType.exists_greatest_of_coreflection,
+% Contraction.Logic.CompatibleType.isTestClosed_iUnion_of_isRightAdjoint and
+% Contraction.Logic.CompatibleType.isClosed_iUnion_of_isLeftAdjoint; and
+% (3)(a), Contraction.Logic.CompatibleType.no_adjoint_of_not_isAbsorbing and
+% Contraction.Logic.Prog.no_adjoint_of_not_isAbsorbing, at Fe, F1, Fplus and
+% Fpow, Contraction.Logic.Prog.fourFoci, at Frec,
+% Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_union_not_closed; (3)(b) and (3)(c) are not
+% in Lean, at main 01d262a2
 
 The proof (Appendix~\ref{app:no-closing}) shows first that a reflection
 $\eta \colon (R, \false, Y) \to FA$ into $\CatI$ is an isomorphism of
@@ -505,8 +537,11 @@ $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 % Contraction.Logic.IntervalType.upAdjunction and
 % Contraction.Logic.IntervalType.lowAdjunction, with identities as units and
 % counits, and the duals, Contraction.Logic.CompatibleType.low_dual and
-% Contraction.Logic.CompatibleType.up_dual, at main d26d58cd; by hand: Prog at
-% 1 as an instance, with the dual type on R*, Theorem thm:prog
+% Contraction.Logic.CompatibleType.up_dual, with Prog at 1 as an instance, the
+% category Contraction.AtOne.CalculusProg of the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, with the dual type on R*, Theorem
+% thm:prog
 
 \begin{proof}
 Under the isomorphism $\CatI \cong \CatE$ of
@@ -575,6 +610,11 @@ Here $A \tp B$ is an \intv\ type, as the tests of $A \ctp B$ are closed
 So the points of $A \ctp B$ are the sums $u + v$ alone, and its tests are
 the maps $A \to B^*$, as $B^* = (S^*, Y, V)$. The units of the par are
 $\cunitm = (I, \foc, \eqto{\zs})$ and $\unitm = (I, \foc, \pol(\foc))$.
+As $\foc = \pol\eqto{\zs}$ (Proposition~\ref{observation:units}(1)), the
+points of $\unitp$ are the closure of $\eqto{\zs}$, for the identity
+$\zs = \mathrm{id}_I$, and those of $\unitm$ are its polar, as in
+Haghverdi and Scott's typed geometry of interaction
+\cite[\S6.2.1]{HaghverdiScott2010}.
 
 \begin{proposition}[The \compat\ tensor]\label{prop:compatible-maps}
 Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \compat\
@@ -612,8 +652,12 @@ types.
 % Contraction.Logic.CompatibleType.isMap_curry_iff, (3) up to the right
 % unitor, Contraction.Logic.CompatibleType.tensorUnitIso, and in (4) the
 % tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.tensor
-% and Contraction.Logic.CompatibleType.IsMap.par, at main d26d58cd; by hand:
-% the rest of (4), proof in the paper, and Prog at 1 as an instance, Theorem
+% and Contraction.Logic.CompatibleType.IsMap.par, with Prog at 1 as an
+% instance, the monoidal closed category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules,
+% Contraction.AtOne.CalculusProg.rigidCategory and
+% Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of
+% (4), proof in the paper, and reading this category as Prog at 1, Theorem
 % thm:prog
 
 \begin{proof}
@@ -689,9 +733,19 @@ types.
 % Contraction.Logic.CompatibleType.isTight_intervalTensor and
 % Contraction.Logic.CompatibleType.isTight_intervalPar, currying,
 % Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor, and its
-% last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff, at
-% main d26d58cd; by hand: the rest of (3), proof in the paper, and Prog at 1
-% as an instance, Theorem thm:prog
+% last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff; for
+% Prog over any model of the rules, (1)
+% Contraction.Logic.Prog.intervalTensor_eq_ival and
+% Contraction.Logic.Prog.intervalPar_eq_ival, (2)
+% Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal
+% closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed
+% and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as
+% an instance, the monoidal closed category Contraction.AtOne.CalculusProg of
+% the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules,
+% Contraction.AtOne.CalculusProg.rigidCategory and
+% Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of
+% (3), proof in the paper, and reading this category as Prog at 1, Theorem
+% thm:prog
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
@@ -762,11 +816,13 @@ test is $\mathrm{G}(R)$.
 % Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3)
 % that there is no map from the unit to L(I),
 % Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and
-% Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, at main
-% d26d58cd; by hand: (1), in (2) G(R) par B for interval types and the
-% equations for tight types, the rest of (3) and the closing sentence, proof
-% in the paper, and Prog at 1 as an instance, Theorem thm:prog and Lemma
-% interfaces:lem-scalars
+% Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, with Prog at
+% 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% (1), in (2) G(R) par B for interval types and the equations for tight types,
+% the rest of (3) and the closing sentence, proof in the paper, and reading
+% this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
 
 \begin{proof}
 (1) The interfaces of $A \otimes B$, $1$ and $A^*$ are $R \otimes S$, $I$
@@ -856,9 +912,12 @@ for $1 \le k \le n$, be \intv\ types.
 % Contraction.Logic.CompatibleType.low_parUnit,
 % Contraction.Logic.CompatibleType.up_parUnit,
 % Contraction.Logic.CompatibleType.isMap_up_intervalTensor and
-% Contraction.Logic.CompatibleType.isMap_low_intervalPar, at main d26d58cd; by
-% hand: (2) and the last sentence of (1), proof in the paper, and Prog at 1 as
-% an instance, Theorem thm:prog
+% Contraction.Logic.CompatibleType.isMap_low_intervalPar, with Prog at 1 as an
+% instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% (2) and the last sentence of (1), proof in the paper, and reading this
+% category as Prog at 1, Theorem thm:prog
 
 Both parts are read off Theorem~\ref{thm:interval-formulas}(1): (1) as
 $\tp$ and $\tm$ are monotone, and (2) by induction on the bracketing, as
@@ -937,8 +996,10 @@ parts
 \end{leftdisplay}
 Finiteness survives placing two independent tests side by side, and
 uniqueness does not: $1 + 1 = 2$. In linear logic, placing two proofs side
-by side is the mix rule. So $\Ffin$ should allow mix and $\Fone$ should
-not. On $I$ the units are decided by the scalars: $\foc =
+by side is the mix rule, which, with the units and cut, amounts to a map
+$\unitm \to \unitp$ \cite[\S6 and Lemma~6.1]{CockettSeely1997}. So
+$\Ffin$ should allow mix and $\Fone$ should not. On $I$ the units are
+decided by the scalars: $\foc =
 \pol\eqto{\zs}$, the polar of $\foc$ is the predicate
 $\operatorname{Stab}(\foc)$ of the scalars that $\foc$ absorbs, and the
 polar of $\operatorname{Stab}(\foc)$ is $\foc$
@@ -956,10 +1017,43 @@ $\eqto{\zs}$. So, among the five foci, $\unitp$ is the \compat\ unit
 $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 \begin{enumerate}
 \item at $\Ffin$, $\unitp = \unitm$, so the identity is a map $\unitm \to
-  \unitp$, as the mix rule asks;
+  \unitp$, as the mix rule asks, and an isomorphism, as in an isoMIX
+  category \cite[Lemma~6.6]{CockettSeely1997};
 \item at $\Fone$ and at $\Fe$, there is no map $\unitm \to \unitp$;
 \item at $\FGoI$ and at $\Fset$, $\unitp \ne \unitm$, and $\mathrm{id}_I =
-  \zs$ is a map $\unitm \to \unitp$.
+  \zs$ is a map $\unitm \to \unitp$;
+\item if $\foc$ accepts a scalar other than $\zs$ and absorbs only $\zs$,
+  then $\unitm = (I, \foc, \eqto{\zs})$, and for \tgt\ types $A$ and $B$:
+  the tests of $\unitm \tp B$ are the series $x$ with $x \circ v = \zs$
+  for every point $v$ of $B$; $\unitm \tp \unitm$ has no test, so every
+  scalar is a point of it, and $\unitp \tm \unitp$ has no point. Let $A$
+  be on the interface $\{\sy a\}$, and let $w := [\sy a_1^-(y), \sy
+  a_2^+(y)]$ be the wire on the interface of $A^* \tm A$, whose copies of
+  $\sy a$ are $\sy a_1$ and $\sy a_2$. If $x \circ w = \zs$, then $x \circ q
+  = \zs$ for every series $q$ of \emph{bundles} $[\sy a_1^-(t_1), \sy
+  a_2^+(t_1), \dots, \sy a_1^-(t_k), \sy a_2^+(t_k), E]$, with $k \ge 1$,
+  terms $t_i$ and a configuration $E$ without literals. So $s + q$ is a
+  point of $\unitm \tp (A^* \tm A)$ for every scalar $s$ that $\foc$
+  accepts and every such series $q$; for instance $s + \mu w$, for every
+  $\mu \in [0, \infty]$;
+\item if $\foc$ accepts a scalar other than $\zs$ and absorbs only $\zs$,
+  then for every \tgt\ type $B$ the points of $\unitp \tm B$ are the
+  series $p$ with $x \circ p = \zs$ for every test $x$ of $B$; so $\unitp
+  \tm B$ has a point exactly when $\zs$ is one, and none when some test of
+  $B$ has a literal-free part other than $\zs$. If moreover $\foc$ stacks
+  on a shift set along a configuration $E_0$ without literals that holds
+  a positive number, or accepts only scalars with finite weights, isolates
+  such an $E_0$ and adds along $E_0$ with a gain from some level
+  (Section~\ref{sec:every-formula}), then for every unit-free formula
+  $\Phi$ some interpretation by \tgt\ types leaves $\unitp \tm \Phi$
+  without a point; so $\unitp \tm \Phi$ has no uniform point;
+\item at $\foc_+$, the series that are points of $\unitm \tp (A^* \tm A)$
+  for every \tgt\ type $A$ on $\{\sy a\}$ are exactly the series $s + q$,
+  for the scalars $s$ that $\foc_+$ accepts and the series $q$ whose
+  clauses all have literals and that meet in $\zs$ every test of $\unitm
+  \tp (A^* \tm A)$, for every such $A$. So $w$ is not one of them. The
+  series $q$ include every series of bundles, by~(4), and not $[\sy
+  a_1^-(c), \sy a_2^+(d)]$ for distinct ground terms $c$ and $d$.
 \end{enumerate}
 \end{proposition}
 % status: partly Lean: for a monoidal category with a focus in place of Prog,
@@ -967,8 +1061,15 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 % Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed,
 % Contraction.Logic.CompatibleType.isTight_intervalUnit,
 % Contraction.Logic.CompatibleType.parUnit_eq_ival and
-% Contraction.Logic.CompatibleType.isTight_parUnit, at main d26d58cd; by hand:
-% the rest, proof in the paper, and Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.CompatibleType.isTight_parUnit; for Prog over any model of
+% the rules, the first sentence,
+% Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed and
+% Contraction.Logic.Prog.parUnit_eq_ival, with Prog at 1 as an instance, the
+% monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% the rest, proof in the paper, and reading this category as Prog at 1,
+% Theorem thm:prog
 
 The maps between the units are scalars, and
 Proposition~\ref{observation:units}(2)--(4) decides them: the identity is a map $\unitm
@@ -977,7 +1078,15 @@ accepts; and at a focus that absorbs only $\zs$ and accepts a scalar other
 than $\zs$ there is no map $\unitm \to \unitp$ at all, since weights are
 nonnegative. The proof (Appendix~\ref{app:units}) computes
 $\operatorname{Stab}(\foc)$ at the five foci and applies these facts. So
-finiteness and uniqueness differ as the measurement suggested. Neither
+finiteness and uniqueness differ as the measurement suggested. Parts~(4)
+and~(6) put a unit next to an atom: the formula $\unitm \tp (\alpha^* \tm
+\alpha)$, whose only proof uses the mix rule on the empty sequent, has a
+continuum of series that are points in every interpretation, the $s +
+\mu w$, and at $\foc_+$ the series $w$ of its proof is not one of them;
+so no notion of net with countably many nets of each formula matches
+them. Part~(5) puts the other unit next to any unit-free formula $\Phi$:
+at the foci of Section~\ref{sec:every-formula}, among them $\foc_+$,
+$\unitp \tm \Phi$ has no uniform point at all. Neither
 makes the \tgt\ types compact closed, although $\Prog$ is.
 
 \begin{proposition}[Not compact closed]\label{prop:not-compact}

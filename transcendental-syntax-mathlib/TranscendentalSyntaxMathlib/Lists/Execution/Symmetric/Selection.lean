@@ -11,9 +11,9 @@ accepted interactions over `X + W` taken on `A ∪ B`: it is Theorem 6.33 with `
 `W.union (X.hide A)` and its `X + W` is `W.union X`.
 
 * **Changing the selection** (`accepted_union_hide_or_iff`). When `W` is free of `A`, the
-  interactions over `X ∖ A + W` accepted on `A ∪ B` are those accepted on `B`: `X ∖ A + W` has
-  unlinkable labels on `A` (the core's `EnrichedObject.labelsUnlinkable_hide` and
-  `EnrichedObject.LabelsUnlinkable.union`), and over such an object the core's
+  interactions over `X ∖ A + W` accepted on `A ∪ B` are those accepted on `B`: no label of
+  `X ∖ A + W` is required on `A` (the core's `EnrichedObject.labelsNotRequired_hide` and
+  `EnrichedObject.LabelsNotRequired.union`), and over such an object the core's
   `EnrichedObject.accepted_or_iff` changes the selection. The expansion `E(π, g)` is the same over
   `B` and over `A ∪ B` (`acceptedExpansion_or`), and the expansions of the accepted interactions
   on `B` are accepted over `X + W` on `A ∪ B` (`accepted_expand_or`).
@@ -31,8 +31,8 @@ accepted interactions over `X + W` taken on `A ∪ B`: it is Theorem 6.33 with `
 With `A ⊆ B`, the selections `A ∪ B` and `B` have the same symbols, and these are the
 statements of `TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy`.
 
-Core declarations used: `EnrichedObject.accepted_or_iff`, `EnrichedObject.labelsUnlinkable_hide`,
-`EnrichedObject.LabelsUnlinkable.union`, `EnrichedObject.accepted_expand`,
+Core declarations used: `EnrichedObject.accepted_or_iff`, `EnrichedObject.labelsNotRequired_hide`,
+`EnrichedObject.LabelsNotRequired.union`, `EnrichedObject.accepted_expand`,
 `EnrichedExecution.residual_values`. Package declarations used (from
 `TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy`): `SymmetricIso.acceptedExpansion`,
 `SymmetricIso.acceptedExpansion_bijective`, `SymmetricIso.residual_variant`, `SymmetricClass`,
@@ -54,12 +54,12 @@ variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : EnrichedOb
   {δ₁ δ₂ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)}
 
 /-- **Changing the selection over `X ∖ A + W`.** When `W` is free of `A`, an interaction over
-`X ∖ A + W` is accepted on `A ∪ B` exactly when it is accepted on `B`, as `X ∖ A + W` has
-unlinkable labels on `A`. -/
+`X ∖ A + W` is accepted on `A ∪ B` exactly when it is accepted on `B`, as no label of
+`X ∖ A + W` is required on `A`. -/
 theorem accepted_union_hide_or_iff (hW : W.Avoids A)
     {δ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)} :
     (W.union (X.hide A)).Accepted (fun s => A s ∨ B s) δ ↔ (W.union (X.hide A)).Accepted B δ :=
-  EnrichedObject.accepted_or_iff ((EnrichedObject.labelsUnlinkable_hide X A).union hW)
+  EnrichedObject.accepted_or_iff ((EnrichedObject.labelsNotRequired_hide X A).union hW)
 
 /-- The expansions of the accepted interactions over `X ∖ A + W` on `B` are accepted over
 `X + W` on `A ∪ B`, when `W` is free of `A`. -/

@@ -8,7 +8,7 @@ import TranscendentalSyntax.Interactions.Variants
 # Enriched objects and their execution
 
 Section 5 of the paper (branch `paper/compositionality`) executes *enriched objects*: clauses
-whose items carry labels, with a support of literals that oblige. This module states its
+whose items carry labels, with extra obligations, a set of literals. This module states its
 definitions in the library's terms, for the paper's items F45 to F50, and proves the facts
 they rest on.
 
@@ -17,19 +17,19 @@ they rest on.
   paper's (W1), which is part of the structure (`LabelledItem`). A labelled clause is a list of
   them (`LabelledClause`). Labelled clauses are compared as *variants*: the values substituted
   jointly, the labels kept, and the items permuted (`LabelledClause.Variant`).
-* **Enriched objects** (`def:enriched`, item 3): a family of labelled clauses and a support, a
-  set of literals (`EnrichedObject`). The obligations are the literal labels and the support
-  (`EnrichedObject.Obligation`).
+* **Enriched objects** (`def:enriched`, item 3): a family of labelled clauses and its extra
+  obligations, a set of literals (`EnrichedObject`). The obligations are the literal labels and
+  the extra obligations (`EnrichedObject.Obligation`).
 * **Execution** (`def:enriched-execution`). An interaction over an enriched object is an
   interaction over its values, admissible on the values: each link joins two complementary
   literals. The paper reads edges on labels; for solvable interactions the two readings agree
   (`EnrichedObject.admissible_labels_iff`), because the equation of a link between
   complementary labels whose values are not complementary has no solution
   (`Interaction.complementary_of_solvable`). An interaction is *complete* when every occurrence
-  whose label is *linkable*, with its symbol selected and complementary to an obligation, is
-  linked (`EnrichedObject.Complete`): the paper's saturation relative to the obligations. The
-  execution is the quotient of the accepted interactions by isomorphism
-  (`EnrichedExecution`), on the pattern of `Execution`.
+  whose label is *required*, with its symbol selected and complementary to an obligation
+  (`EnrichedObject.Required`), is linked (`EnrichedObject.Complete`): the paper's saturation
+  relative to the obligations. The execution is the quotient of the accepted interactions by
+  isomorphism (`EnrichedExecution`), on the pattern of `Execution`.
 * **Residuals.** The residual of an interaction is its resolvent as values, with the labels of
   its unlinked occurrences kept (`EnrichedObject.residual`, `EnrichedObject.residual_values`).
   Isomorphic solvable interactions have variant residuals (`EnrichedObject.residual_variant`):
@@ -41,9 +41,10 @@ they rest on.
   `ι(P)` labels each item by itself (`EnrichedObject.embed`). The union puts two families side
   by side (`EnrichedObject.union`), and the embedding commutes with it
   (`EnrichedObject.embed_union`). Hiding the symbols `A` keeps one labelled clause for each
-  class, the residual of its representative, and takes the obligations as its support
-  (`EnrichedObject.hide`), so it keeps the obligations (`EnrichedObject.obligation_hide`). The
-  enriched execution `Exh_P(Ψ)` of a module is `EnrichedObject.ofModule`.
+  class, the residual of its representative, and takes all the obligations as its extra
+  obligations (`EnrichedObject.hide`), so it keeps the obligations
+  (`EnrichedObject.obligation_hide`). The enriched execution `Exh_P(Ψ)` of a module is
+  `EnrichedObject.ofModule`.
 * **Contexts and readings** (`def:ctx-equiv`). An admissible context for the
   private symbols `P` has no obligation with a symbol in `P` (`EnrichedObject.Avoids`), hence
   no such value (`EnrichedObject.Avoids.not_mem_values`). Two executions have the same
@@ -52,18 +53,18 @@ they rest on.
   equivalences `≡E` and `≡N` are `EnrichedObject.ContextEquivE` and
   `EnrichedObject.ContextEquivN`. Isomorphic enriched objects (`EnrichedObject.Isomorphic`,
   item 3) have a bijection of indices carrying each labelled clause to a variant, and equal
-  supports.
+  extra obligations.
 
 The paper's Proposition `prop:embedding` (F45) is proved in `Execution/Labelled/Embedding`,
 and its Proposition `prop:union` in `Execution/Labelled/Union`.
 
-**Deviations from the paper.** The support is a set of literals, not of rays up to renaming:
-a term obliges nothing, which is the paper's inertness of uncoloured templates, and
-complementarity does not depend on names, so no quotient is needed. Labels are never renamed:
-each keeps the variables of the item it came from and is read only through complementarity
-and instances. So residuals are compared as variants with equal labels, which refines the
-paper's isomorphism of labelled stars (`def:ctx-equiv`, item 3). Links are read on values,
-as above.
+**Deviations from the paper.** The obligations that are not labels are a set of literals, not
+of rays up to renaming: a term requires nothing, which is the paper's inertness of uncoloured
+templates, and complementarity does not depend on names, so no quotient is needed. Labels are
+never renamed: each keeps the variables of the item it came from and is read only through
+complementarity and instances. So residuals are compared as variants with equal labels, which
+refines the paper's isomorphism of labelled stars (`def:ctx-equiv`, item 3). Links are read on
+values, as above.
 -/
 
 namespace TranscendentalSyntax
@@ -245,18 +246,19 @@ end LabelledClause
 
 /-! ## Enriched objects -/
 
-/-- An *enriched object*: a family of labelled clauses and a *support*, a set of literals.
-Its *obligations* are the literal labels of its clauses together with its support.
+/-- An *enriched object*: a family of labelled clauses and its *extra obligations*, a set of
+literals. Its *obligations* are the literal labels of its clauses together with its extra
+obligations. They present the object's requirement (`EnrichedObject.Required`).
 
-In the paper (Definition `def:enriched`, item 3) the support is a set of rays up to renaming,
-its templates. Here it is a set of literals: a template that is a term is complementary to
-nothing, so it obliges nothing (the paper's inert uncoloured templates). Complementarity is
-invariant under renaming, so the support needs no quotient by renaming. -/
+In the paper (Definition `def:enriched`, item 3) the obligations that are not labels are a set
+of rays up to renaming, its templates. Here they are a set of literals: a template that is a
+term is complementary to nothing, so it requires nothing (the paper's inert uncoloured
+templates). Complementarity is invariant under renaming, so no quotient by renaming is needed. -/
 structure EnrichedObject (ι : Type u) (Symbol : Type v) where
   /-- The labelled clauses. -/
   clauses : ι → LabelledClause Symbol
-  /-- The support: literals that oblige, in addition to the labels. -/
-  support : Literal Symbol → Prop
+  /-- The extra obligations: the obligations beyond the labels, a set of literals. -/
+  extraObligations : Literal Symbol → Prop
 
 namespace EnrichedObject
 
@@ -275,13 +277,14 @@ def labels : ι → Clause Symbol :=
 def IsLabel (a : Literal Symbol) : Prop :=
   ∃ i, Item.literal a ∈ X.labels i
 
-/-- The obligations: the literal labels and the support. -/
+/-- The obligations: the literal labels and the extra obligations. -/
 def Obligation (a : Literal Symbol) : Prop :=
-  X.IsLabel a ∨ X.support a
+  X.IsLabel a ∨ X.extraObligations a
 
-/-- A literal is *linkable* on the symbols `A` when its symbol is in `A` and it is
-complementary to an obligation. -/
-def Linkable (A : Symbol → Prop) (a : Literal Symbol) : Prop :=
+/-- A literal is *required* on the symbols `A` when its symbol is in `A` and it is
+complementary to an obligation. The literals required on `A` are the object's requirement on
+`A`, which its obligations present. -/
+def Required (A : Symbol → Prop) (a : Literal Symbol) : Prop :=
   A a.symbol ∧ ∃ b, X.Obligation b ∧ a.Complementary b
 
 /-- The labelled item at an occurrence of an interaction over the values, if the occurrence
@@ -399,12 +402,12 @@ theorem admissible_labels_iff {δ : Interaction ι} (hs : δ.Solvable X.values) 
 
 /-! ## Completeness and acceptance -/
 
-/-- **Enriched completeness** on the symbols `A`: every occurrence whose label is linkable is
-linked. A label is linkable when its symbol is in `A` and it is complementary to an
+/-- **Enriched completeness** on the symbols `A`: every occurrence whose label is required is
+linked. A label is required when its symbol is in `A` and it is complementary to an
 obligation. In the paper this is saturation relative to the obligations (Definition
 `def:enriched-execution`). -/
 def Complete (X : EnrichedObject ι Symbol) (A : Symbol → Prop) (δ : Interaction ι) : Prop :=
-  ∀ o a, δ.literal X.labels o = some a → X.Linkable A a → o ∈ δ.endpoints
+  ∀ o a, δ.literal X.labels o = some a → X.Required A a → o ∈ δ.endpoints
 
 /-- The interactions the execution of an enriched object keeps: admissible on `A` and
 solvable on the values, and complete. -/
@@ -612,18 +615,18 @@ namespace EnrichedObject
 variable {ι κ : Type u}
 
 theorem ext {X Y : EnrichedObject ι Symbol} (hc : X.clauses = Y.clauses)
-    (hs : X.support = Y.support) : X = Y := by
+    (hs : X.extraObligations = Y.extraObligations) : X = Y := by
   cases X
   cases Y
   cases hc
   cases hs
   rfl
 
-/-- The *embedding* `ι(P)` of a programme: each item labelled by itself, and an empty support
-(Definition `def:enriched`, item 4). -/
+/-- The *embedding* `ι(P)` of a programme: each item labelled by itself, and no extra
+obligation (Definition `def:enriched`, item 4). -/
 def embed (P : ι → Clause Symbol) : EnrichedObject ι Symbol where
   clauses i := (P i).map LabelledItem.self
-  support _ := False
+  extraObligations _ := False
 
 theorem embed_values (P : ι → Clause Symbol) : (embed P).values = P := by
   funext i
@@ -641,11 +644,11 @@ theorem obligation_embed {P : ι → Clause Symbol} {a : Literal Symbol} :
   exact ⟨fun h => h.elim id fun h' => (h' : False).elim, Or.inl⟩
 
 /-- The *union* of two enriched objects: the two families side by side, and the union of the
-supports (Definition `def:enriched`, item 4). -/
+extra obligations (Definition `def:enriched`, item 4). -/
 def union (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol) :
     EnrichedObject (ι ⊕ κ) Symbol where
   clauses := Sum.elim X.clauses Y.clauses
-  support a := X.support a ∨ Y.support a
+  extraObligations a := X.extraObligations a ∨ Y.extraObligations a
 
 variable {X : EnrichedObject ι Symbol} {Y : EnrichedObject κ Symbol}
 
@@ -674,7 +677,7 @@ theorem obligation_union {a : Literal Symbol} :
     (X.union Y).Obligation a ↔ X.Obligation a ∨ Y.Obligation a := by
   unfold Obligation
   rw [isLabel_union]
-  show (X.IsLabel a ∨ Y.IsLabel a) ∨ (X.support a ∨ Y.support a) ↔ _
+  show (X.IsLabel a ∨ Y.IsLabel a) ∨ (X.extraObligations a ∨ Y.extraObligations a) ↔ _
   constructor
   · rintro ((h | h) | (h | h))
     · exact Or.inl (Or.inl h)
@@ -697,13 +700,13 @@ theorem embed_union (P : ι → Clause Symbol) (Q : κ → Clause Symbol) :
     simp [embed, union]
 
 /-- **Hiding** the symbols `A` (Definition `def:hiding`, item 1): one labelled clause for each
-class of the execution on `A`, the residual of its representative, and as support all the
-obligations of the object. Labels are kept and values updated, so the obligations do not
-change (`obligation_hide`). -/
+class of the execution on `A`, the residual of its representative, and as extra obligations
+all the obligations of the object. Labels are kept and values updated, so the obligations do
+not change (`obligation_hide`). -/
 noncomputable def hide [DecidableEq Symbol] (X : EnrichedObject ι Symbol) (A : Symbol → Prop) :
     EnrichedObject (EnrichedExecution X A) Symbol where
   clauses := EnrichedExecution.residual X A
-  support := X.Obligation
+  extraObligations := X.Obligation
 
 /-- The labels of a hiding are labels of the object. -/
 theorem isLabel_of_isLabel_hide [DecidableEq Symbol] {A : Symbol → Prop} {a : Literal Symbol}
@@ -721,17 +724,17 @@ theorem obligation_hide [DecidableEq Symbol] {A : Symbol → Prop} {a : Literal 
 /-- The *enriched execution* `Exh_P(Ψ)` of a module `Ψ` with private symbols `P` (Definition
 `def:hiding`, item 2): one labelled clause for each class of `Ψ` on `P` under structural
 maximality, its resolvent with the items of `Ψ` at its unlinked occurrences as labels; and as
-support the literals of `Ψ` whose symbol is public, whether or not their clauses lie in a
-class. -/
+extra obligations the literals of `Ψ` whose symbol is public, whether or not their clauses lie
+in a class. -/
 noncomputable def ofModule [DecidableEq Symbol] (Ψ : ι → Clause Symbol) (P : Symbol → Prop) :
     EnrichedObject (Execution Ψ P .maximal) Symbol where
   clauses c := (embed Ψ).residual (Execution.rep Ψ P .maximal c)
-  support a := ¬ P a.symbol ∧ ∃ i, Item.literal a ∈ Ψ i
+  extraObligations a := ¬ P a.symbol ∧ ∃ i, Item.literal a ∈ Ψ i
 
 /-! ## Admissible contexts and the readings -/
 
 /-- An enriched object *avoids* the symbols `P` when no obligation has its symbol in `P`: no
-label and no literal of the support. Its values then have none either
+label and no extra obligation. Its values then have none either
 (`Avoids.not_mem_values`). An *admissible context* for the private symbols `P` is an
 enriched object that avoids `P` (Definition `def:ctx-equiv`, item 1). -/
 def Avoids (W : EnrichedObject κ Symbol) (P : Symbol → Prop) : Prop :=
@@ -753,13 +756,13 @@ theorem Avoids.mono {W : EnrichedObject κ Symbol} {P Q : Symbol → Prop} (h : 
   fun a ha hq => h a ha (hQ _ hq)
 
 /-- Two enriched objects are *isomorphic* when a bijection of their indices carries each
-labelled clause to a variant, and their supports are equal. This is the paper's `X ≈ Y`
-(Definition `def:ctx-equiv`, item 3) with equal supports, where the paper allows them to
-differ by inert literals, and with labels kept rather than renamed. -/
+labelled clause to a variant, and their extra obligations are equal. This is the paper's
+`X ≈ Y` (Definition `def:ctx-equiv`, item 3) with equal extra obligations, where the paper
+allows them to differ by inert literals, and with labels kept rather than renamed. -/
 def Isomorphic (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol) : Prop :=
   ∃ f : ι → κ, Function.Injective f ∧ Function.Surjective f ∧
     (∀ i, LabelledClause.Variant (X.clauses i) (Y.clauses (f i))) ∧
-    ∀ a, X.support a ↔ Y.support a
+    ∀ a, X.extraObligations a ↔ Y.extraObligations a
 
 end EnrichedObject
 

@@ -1192,6 +1192,82 @@ weights and automorphism groups up to isomorphism, so the two sums of
 groupoid weights, of nonnegative terms, are equal.
 \end{proof}
 
+With complex weights the same holds where the classes are absolutely
+summable (Definition~\ref{def:numbers}), and the first stage can then be
+replaced by its numbers. For complex weights, $\mu_K(Z)$ is the same sum,
+when it converges absolutely; for an execution with a finite absolute
+class sum at $1$, it is the coefficient of $K$ in the number at $1$.
+
+\begin{corollary}[At one, with complex weights]\label{cor:at-one-complex}
+Let $\field = \mathbb{C}$, and let $X$, $Y$, $A$ and $B$ be as in
+Corollary~\ref{cor:at-one}, with complex weights, such that
+$A(\Int_{A \cup B}(\lvert X \rvert + \lvert Y \rvert), 1) < \infty$.
+\begin{enumerate}
+\item For every labelled configuration $K$, $\mu_K((X_A + Y)_B)$ and
+  $\mu_K((X + Y)_{A \cup B})$ converge absolutely and are equal; so the
+  numbers at $1$ of the two executions are equal.
+\item Let $X$ and $Y$ also have trivial groups and be finite in each
+  degree, with $A(\Int_A(X), 1) < \infty$. Let $\hat X_A$ have trivial
+  groups, the obligations $\ob(X)$ and, for each labelled configuration $K$
+  of a term of $\mu(X_A)$, one clause with a list of configuration $K$, the
+  weight $\mu_K(X_A)$ and the degree $1$. Then $(\hat X_A + Y)_B$ has a
+  finite absolute class sum at $1$, and its number at $1$ is that of
+  $(X + Y)_{A \cup B}$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The equivalence of the proof of Corollary~\ref{cor:at-one} does not
+depend on the weights, and keeps them. Applied to $\lvert X \rvert$ and
+$\lvert Y \rvert$, with $\lvert X \rvert_A = \lvert X_A \rvert$, it shows
+that $A(\Int_B(X_A + Y), 1) = A(\Int_{A \cup B}(\lvert X \rvert +
+\lvert Y \rvert), 1)$ is finite; applied to $X$ and $Y$, it gives a
+bijection of the classes with residual $K$ that keeps the groupoid
+weights, so the two absolutely convergent sums are equal. (2) Let
+$\tilde X$ have trivial groups, the obligations $\ob(X)$ and, for each
+term $s_{n,K} z^n K$ of $\mu(X_A)$, one clause with a list of
+configuration $K$, the weight $s_{n,K}$ and the degree $n$; define
+$\tilde X'$ in the same way from $\mu(\lvert X \rvert_A)$, whose
+coefficients $s'_{n,K}$ satisfy $\lvert s_{n,K} \rvert \le s'_{n,K}$. By
+Corollary~\ref{cor:presentation}, $(\tilde X + Y)_B$ and $(X_A + Y)_B$
+have the same series, and so have $(\tilde X' + \lvert Y \rvert)_B$ and
+$(\lvert X \rvert_A + \lvert Y \rvert)_B$. Since the weight of a class is
+a product over its instances, $A(\Int_B(\tilde X + Y), 1) \le
+A(\Int_B(\tilde X' + \lvert Y \rvert), 1)$, and the latter, of a
+programme with nonnegative weights, is the augmentation of its series at
+$1$, which is $A(\Int_B(\lvert X \rvert_A + \lvert Y \rvert), 1)$, finite
+by~(1). So both $(\tilde X + Y)_B$ and $(X_A + Y)_B$ have finite absolute
+class sums at $1$, and by Theorem~\ref{thm:absolute}(1) their numbers at
+$1$ are the sum of the coefficients of their common series. Finally,
+$\hat X_A$ merges the clauses of $\tilde X$ with the same configuration,
+with $\sum_n \lvert s_{n,K} \rvert \le A(\Int_A(X), 1)$, and
+Proposition~\ref{prop:merging-numbers} applies to $\tilde X + Y$ and
+$\hat X_A + Y$; conclude by~(1).
+\end{proof}
+
+The finite absolute class sum is needed even when the first stage is
+absolutely summable.
+
+\begin{example}[Collapsing a stage]\label{ex:collapse-stage}
+Under completeness, let $X$ have the clauses $P_m := [\sy b^-, \sy a^+]$
+of degree $2m - 1$ with the weights $\tilde c_{2m} := -(2\pi i)^m / m!$,
+for $m \ge 1$, and $Q := [\sy a^-, \sy b^+]$ of degree $1$ with the weight
+$1$. Its classes on $\sy a$ are the pairs of one $P_m$ and one $Q$, linked
+on $\sy a$, so $\mu(X_{\sy a}) = \tilde c(z) \, [\sy b^-, \sy b^+]$ with
+$\tilde c(z) := \sum_m \tilde c_{2m} z^{2m} = 1 - e^{2\pi i z^2}$; and
+$\sum_m \lvert \tilde c_{2m} \rvert = e^{2\pi} - 1$, so
+$A(\Int_{\sy a}(X), 1)$ is finite. As in Example~\ref{ex:grouping},
+$\mu((X_{\sy a})_{\sy b}) = -\log(1 - \tilde c(z)) \, \emptyconf =
+-2\pi i z^2 \, \emptyconf$, which is $\mu(X_{\{\sy a, \sy b\}})$ by
+Corollary~\ref{cor:closure-staging}, with the value $-2\pi i$ at $z = 1$.
+Collapsing the first stage gives the one clause $[\sy b^-, \sy b^+]$ with
+the weight $\tilde c(1) = 0$, whose execution on $\sy b$ is $\zs$. The
+absolute class sum of $X_{\{\sy a, \sy b\}}$ is
+$-\log(2 - e^{2\pi r^2})$ for $r^2 < \log 2 / (2\pi)$, and infinite at
+$r = 1$.
+\end{example}
+
 Recall that a weighted plain programme has trivial groups and its lists
 labelled by themselves, with any weights and degrees, and that it is under
 completeness when its obligations require every literal

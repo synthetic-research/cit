@@ -1,0 +1,10 @@
+x + y + xy | match: True | expected match: True
+x + 2y^2 | match: True | expected match: True
+x + y^3/3 + xy | match: True | expected match: True
+x + x y^2 (cycle-type b-hubs) | match: True | expected match: True
+x^2 + y^2 + xy + x + y | match: True | expected match: True
+x + y + x^2 y | match: True | expected match: True
+x + y^2/2 + x y^3/5 (fan + b-hub) | match: True | expected match: True
+CONTROL x + y + x^2 y^2 (rank-2 classes) | match: False | expected match: False
+   direct : ['1', '1', '5/2', '37/6', '433/24', '7601/120', '152101/720', '917633/1008']
+   species: ['1', '1', '1/2', '25/6', '121/24', '361/120', '25321/720', '213361/5040']

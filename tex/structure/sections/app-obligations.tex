@@ -1017,8 +1017,12 @@ $m_C$.
 
 Corollary~\ref{cor:basis}(3) gives the basis of $O$ on $A$. The term
 $m'_\pi$ is $m_C$ for the lean overlay $C$ with a $D_1$ leaf at $\pi$ and
-leaves $Z$ at the other children of the proper prefixes of $\pi$; the
-$m'_\pi$ are not variants of each other, as they have different nodes.
+leaves $Z$ at the other children of the proper prefixes of $\pi$. The
+$m'_\pi$ are not variants of each other: a renaming keeps the nodes at
+which each variable occurs, and the variable $x$ of the left part of
+$m'_\pi$ occurs at one other node only, the node $\pi$ of
+$\mathrm{at}_\pi(x)$, which is the left part of the right part of
+$m'_\pi$ for every $\pi$.
 \end{proof}
 
 \begin{proof}[Proof of Remark~\ref{rem:small-bases}]

@@ -468,6 +468,87 @@ one element, so the functor that forgets it is bijective on objects, and,
 as $\Sol_U(h)$ maps the one element to the one element, on morphisms.
 \end{proof}
 
+\begin{proof}[Proof of Theorem~\ref{thm:hidden-weights} (Counting hidden parameters)]
+(1) Transports, products and labels are those of stellar resolution, which
+satisfies (C1)--(C4) (\compI, Lemma ``Stellar resolution is a contraction
+system''); a transport renames positions and keeps $\hid$, which gives
+(C1) and (C2). For (C3), let $N$ be a solvable matching of $C$, let $C'$ be
+renamed apart from $C$, and let $\theta$ be a principal unifier of the
+equations $F$ of $N$, whose variables are variables of $C$. By \compI's
+Lemma ``Variables outside the equations'', $\theta$ sends the variables of
+$C'$, and those of $C$ that are not in $F$, injectively to variables, none
+of which occurs in a term $x[\theta]$ with $x$ a variable of $F$. The
+images of the variables of $C'$ are the variables of the values of $C'$ in
+the residual $(\ctr{C}{N}) \, C'$, read with $\theta$, and they occur in
+no term $y[\theta]$ with $y$ a variable of $C$; so
+$\hid(C C', N) = \hid(C, N)$, and (C3) of
+stellar resolution gives (C3). For (C4), $\hid(C, \emptyset) = 0$, since
+the identity is a principal unifier of the empty set of equations. For the
+identity, let
+$\theta$ be a principal unifier of the equations of $N$, $V_1$ the set of
+the variables of the values of $\ctr{C}{N}$, read with $\theta$, and
+$H_1 := \Par(C, N) \setminus V_1$. The equations of $N'$ in $\ctr{C}{N}$
+are $F[\theta]$, for the equations $F$ of $N'$ in $C$, and their variables
+lie in $V_1$. Let $\rho$ be a principal unifier of $F[\theta]$. By \compI's
+Fact ``Staged unification''(2), $\theta\rho$ is a principal unifier of the
+equations of $N \cup N'$, with which
+$\ctr{C}{(N \cup N')} = \ctr{(\ctr{C}{N})}{N'}$ is read. So
+$\Par(C, N \cup N')$ is the set of the variables of the terms $p[\rho]$
+with $p \in V_1 \cup H_1 = \Par(C, N)$. The variables of $H_1$ are not in
+$F[\theta]$, so by the same lemma $\rho$ sends them injectively to
+variables, which are not images of the other variables outside
+$F[\theta]$ and occur in no $p[\rho]$ with $p$ in $F[\theta]$. Hence
+$\Par(C, N \cup N')$ is the disjoint union of $\Par(\ctr{C}{N}, N')$, the
+variables of the $p[\rho]$ with $p \in V_1$, and of $H_1[\rho]$, which has
+$\lvert H_1 \rvert$ elements; and $\Par_{\res}(C, N \cup N') =
+\Par_{\res}(\ctr{C}{N}, N')$ lies in the first part. This is the identity,
+and with (C4) of stellar resolution it gives
+$\ctr{(\ctr{C}{_q N})}{_q N'} = \ctr{C}{_q (N \cup N')}$; when $N$ is
+solvable and $N \cup N'$ is not, both sides are $\zs$, by the same Fact.
+A contraction is $\zs$ or $q^{\hid}$ times one configuration, which gives
+(U) for $q = 0$ and $q = 1$; for other $q$, the contraction of
+$[\sy a^+(x), \sy a^-(y)]$, labelled by itself, along its pair is
+$q \, \emptyconf$, with the one hidden parameter $y$.
+
+(2) Theorem~\ref{thm:contraction-correspondence} applies to $\Confs_q$,
+by~(1). For stellar resolution it gives Theorem~\ref{thm:correspondence}:
+the classes of the connected interactions of $X$ on $B$, complete for
+$\Req(O)$, whose matching is solvable are the classes of
+$\Int_{B,O}(X)$, with the values $\res(\Gamma)$, and the others have the
+value $\zs$. In $\Confs_q$ each value gains the factor
+$q^{\hid(C_F, N)} = q^{\hid(\Gamma)}$.
+
+(3) The equation of a pair on $f$ of a flat configuration joins two
+variables or constants, or two tuples of $k_f$ of them, and so splits into
+equations between variables and constants. Identifying the variables that
+these equations join, sending each class that contains a constant to that
+constant and every other class to one of its variables, is a principal
+unifier when no class contains two constants, and there is no unifier
+otherwise; by \compI's Lemma ``Principal unifiers'' every principal unifier
+$\theta$ then sends each variable to a variable or to a constant of $C$.
+So contractions, products and transports keep the flat configurations
+with constants in $U$. A variant of $C$ permutes the substitutions $\nu$,
+so $\gr_U$ is well defined; the variables of a product are those of its
+factors, renamed apart, so $\gr_U$ is multiplicative, and
+$\gr_U(\emptyconf) = \emptyconf$. For a matching $N$ of $C$, a
+substitution $\nu$ into $U$ makes $N$ solvable in $C[\nu]$ exactly when
+it unifies the equations of $N$, and then $\ctr{C[\nu]}{N}$ is $C[\nu]$
+without the positions of $N$. If $N$ is not solvable, both sides of the
+identity vanish. Otherwise, every such unifier is $\theta\kappa$, and
+$\kappa$ sends each $p \in \Par(C, N)$, which is a term $y[\theta]$, into
+$U$; conversely $\theta\nu'$ sends the variables of $C$ into $U$ for every
+$\nu' \colon \Par(C, N) \to U$, and distinct $\nu'$ give distinct
+substitutions. For $\nu = \theta\nu'$, $C[\nu]$ without the positions of
+$N$ is $(\ctr{C}{N})[\nu']$, which depends only on the restriction of
+$\nu'$ to $\Par_{\res}(C, N)$; so the right side is
+$q^{\hid(C, N)} \, \gr_U(\ctr{C}{N})$. Summing over the pairs whose types
+form an edge of $\Phi$, which are the same in $C$ and in $C[\nu]$, gives
+$\gr_U \D^{(q)}_\Phi = \D_\Phi \gr_U$; and $\gr_U$ keeps labels, hence the
+required occurrences, so it commutes with $\cp_{B,R}$. As a homomorphism
+that keeps the degree in $z$, it commutes with exponentials, logarithms and
+the fusion bracket, coefficientwise.
+\end{proof}
+
 \paragraph{The cycle-index form.} We prove the results of
 Section~\ref{sec:cycle-index}, with its notation, and the facts on the
 cycle-index ring stated after Definition~\ref{def:twisted}.

@@ -4812,8 +4812,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3990,
-     "end_line": 4026
+     "line": 3989,
+     "end_line": 4025
     }
    ],
    "cites": [
@@ -4858,8 +4858,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4030,
-     "end_line": 4097
+     "line": 4029,
+     "end_line": 4096
     }
    ],
    "cites": [
@@ -4893,8 +4893,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4101,
-     "end_line": 4134
+     "line": 4100,
+     "end_line": 4133
     }
    ],
    "cites": [
@@ -4962,8 +4962,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4138,
-     "end_line": 4227
+     "line": 4137,
+     "end_line": 4226
     }
    ],
    "cites": [
@@ -4999,8 +4999,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4554,
-     "end_line": 4652
+     "line": 4571,
+     "end_line": 4670
     }
    ],
    "cites": [
@@ -5025,7 +5025,7 @@
     "context:prop-forgetting-stage"
    ],
    "fingerprint": "908a65c708d7cb85",
-   "proof_fingerprint": "04f0342ebf17a0d8",
+   "proof_fingerprint": "0c6a0cc5341c33c0",
    "statement": "Let $X$ and $Y$ be modules with private symbols $H$ such that\n$Z := X^{\\cp}_H$ and $V := Y^{\\cp}_H$ are finite in each degree, as they\nare when $X$ and $Y$ are (Corollary~\\ref{cor:characters-executions}).\n\\begin{enumerate}\n\\item If the values of $Z$ and $V$ are literals, then\n  $X \\simeq^{H,\\cp}_\\# Y$ if and only if $Z$ and $V$ have the same\n  character with labels forgotten.\n\\item If these values are moreover ground, and infinitely many symbols\n  outside $H$ occur in no labelled list of $Z$ or $V$, the same holds with\n  plain contexts in place of programmes free of $H$.\n\\item Suppose that the values of $Z$ and $V$ are literals or plain terms,\n  that $Z$ and $V$ have semiregular framed images, and that two symbols\n  $\\sy b$ and $\\sy c$ outside $H$ occur in no labelled list of $Z$ or $V$.\n  Then the following are equivalent: $X \\simeq^{H,\\cp}_\\# Y$;\n  $(X + T)^{\\cp}_{\\Sym}$ and $(Y + T)^{\\cp}_{\\Sym}$ have the same counts,\n  refined by degree, for every plain context $T$ for $H$; and\n  $\\chi N_{Z'}(n, K, K^\\ell; y) = \\chi N_{V'}(n, K, K^\\ell; y)$ for all\n  $n$, $K$ and $y$. When the values are literals, the symbol $\\sy c$ is\n  not needed, and the last condition says that $Z$ and $V$ have the same\n  character with labels forgotten.\n\\end{enumerate}",
    "checks": []
   },
@@ -5047,8 +5047,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4684,
-     "end_line": 4812
+     "line": 4702,
+     "end_line": 4830
     }
    ],
    "cites": [
@@ -5088,8 +5088,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4814,
-     "end_line": 4833
+     "line": 4832,
+     "end_line": 4851
     }
    ],
    "cites": [
@@ -5120,8 +5120,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4835,
-     "end_line": 4898
+     "line": 4853,
+     "end_line": 4916
     }
    ],
    "cites": [
@@ -5158,8 +5158,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4900,
-     "end_line": 4988
+     "line": 4918,
+     "end_line": 5006
     }
    ],
    "cites": [
@@ -5217,8 +5217,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5334,
-     "end_line": 5545
+     "line": 5352,
+     "end_line": 5563
     }
    ],
    "cites": [
@@ -5289,8 +5289,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5547,
-     "end_line": 5767
+     "line": 5565,
+     "end_line": 5785
     }
    ],
    "cites": [
@@ -5345,8 +5345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6000,
-     "end_line": 6247
+     "line": 6018,
+     "end_line": 6265
     }
    ],
    "cites": [
@@ -5479,8 +5479,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6249,
-     "end_line": 6325
+     "line": 6267,
+     "end_line": 6343
     }
    ],
    "cites": [
@@ -5730,6 +5730,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "thm:transparent",
     "rem:B2prime",
     "lem:passages"
    ],
@@ -6126,8 +6127,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1304,
-     "end_line": 1359
+     "line": 1305,
+     "end_line": 1360
     }
    ],
    "cites": [
@@ -6286,8 +6287,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1370,
-     "end_line": 1403
+     "line": 1371,
+     "end_line": 1404
     }
    ],
    "cites": [
@@ -6310,8 +6311,8 @@
    "title": "Lower bounds for plain representations",
    "label": "prop:LB",
    "file": "sections/s7-plain.tex",
-   "line": 882,
-   "end_line": 901,
+   "line": 883,
+   "end_line": 902,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6320,8 +6321,8 @@
    "proofs": [
     {
      "file": "sections/s7-plain.tex",
-     "line": 904,
-     "end_line": 918
+     "line": 905,
+     "end_line": 919
     }
    ],
    "cites": [],
@@ -6342,8 +6343,8 @@
    "title": "Private links are forced",
    "label": "thm:private-links",
    "file": "sections/s7-plain.tex",
-   "line": 953,
-   "end_line": 961,
+   "line": 954,
+   "end_line": 962,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6366,8 +6367,8 @@
    "title": "How many links",
    "label": "prop:how-many-links",
    "file": "sections/s7-plain.tex",
-   "line": 968,
-   "end_line": 985,
+   "line": 969,
+   "end_line": 986,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6390,8 +6391,8 @@
    "title": "Caps and marked caps",
    "label": "thm:caps",
    "file": "sections/s7-plain.tex",
-   "line": 1057,
-   "end_line": 1087,
+   "line": 1058,
+   "end_line": 1088,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6400,8 +6401,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2359,
-     "end_line": 2425
+     "line": 2362,
+     "end_line": 2428
     }
    ],
    "cites": [
@@ -6411,6 +6412,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "thm:transparent",
     "lem:generic-probes",
     "prop:twin",
     "q:public-links"
@@ -6428,8 +6430,8 @@
    "title": "Transparent wires",
    "label": "def:transparent-wires",
    "file": "sections/s7-plain.tex",
-   "line": 1121,
-   "end_line": 1139,
+   "line": 1122,
+   "end_line": 1140,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "none",
@@ -6452,8 +6454,8 @@
    "title": "Executing a live public link",
    "label": "thm:transparent",
    "file": "sections/s7-plain.tex",
-   "line": 1153,
-   "end_line": 1170,
+   "line": 1154,
+   "end_line": 1171,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6462,11 +6464,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1750,
-     "end_line": 1769
+     "line": 1751,
+     "end_line": 1770
+    },
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 1969,
+     "end_line": 1996
     }
    ],
-   "cites": [],
+   "cites": [
+    "lem:generic-probes",
+    "thm:C1prime",
+    "thm:C1star",
+    "thm:caps",
+    "def:blocks",
+    "lem:passages"
+   ],
    "cites_sections": [],
    "cited_by": [
     "ex:equal-arguments",
@@ -6474,7 +6488,7 @@
     "thm:transparency-undecidable"
    ],
    "fingerprint": "d613839a873da603",
-   "proof_fingerprint": "986df8daa003c827",
+   "proof_fingerprint": "69fa465aeababcf4",
    "statement": "Let $\\lambda = (\\ell, m)$ be a public link of $P$ and $c := \\sym(\\lambda)$.\n\\begin{enumerate}\n\\item \\emph{Structural maximality.} If $\\lambda$ is live, it is executable\n  on sets exactly when it is transparent.\n\\item \\emph{Completeness.} If $\\lambda$ is live under completeness, it is\n  executable on sets exactly when it is transparent for completeness.\n\\item In both cases, if $\\lambda$ is executable on sets, then $\\ell$ and\n  $m$ have variables as arguments, every literal of $P$ on $c$ lies in\n  $\\Lambda$, and every class of $P^\\gamma_{\\Sym}$ with an occurrence of a\n  literal on $c$ is a cycle of interactions of private classes with\n  transparent wires as plain residuals, joined by links on $c$, and has\n  no unlinked occurrence.\n\\item For either completion, live or not, $\\lambda$ is executable on sets\n  if it is transparent, and, when every literal of $P$ on $c$ lies in\n  $\\Lambda$, only if it is.\n\\end{enumerate}",
    "checks": []
   },
@@ -6486,8 +6500,8 @@
    "title": "A symmetric boundary",
    "label": "prop:symmetric-boundary",
    "file": "sections/s7-plain.tex",
-   "line": 1210,
-   "end_line": 1233,
+   "line": 1211,
+   "end_line": 1234,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "partly Lean",
@@ -6502,8 +6516,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2459,
-     "end_line": 2500
+     "line": 2462,
+     "end_line": 2503
     }
    ],
    "cites": [
@@ -6525,8 +6539,8 @@
    "title": "Weights need cycles",
    "label": "prop:weights-need-cycles",
    "file": "sections/s7-plain.tex",
-   "line": 1253,
-   "end_line": 1264,
+   "line": 1254,
+   "end_line": 1265,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6535,8 +6549,8 @@
    "proofs": [
     {
      "file": "sections/s7-plain.tex",
-     "line": 1267,
-     "end_line": 1280
+     "line": 1268,
+     "end_line": 1281
     }
    ],
    "cites": [
@@ -8561,7 +8575,7 @@
     {
      "file": "sections/app-proofs-context.tex",
      "line": 2883,
-     "end_line": 2964
+     "end_line": 2963
     }
    ],
    "cites": [
@@ -8591,8 +8605,8 @@
    "title": "Plain contexts on split lists",
    "label": "context:thm-split-plain",
    "file": "sections/app-proofs-context.tex",
-   "line": 2966,
-   "end_line": 3011,
+   "line": 2965,
+   "end_line": 3010,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8601,8 +8615,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3014,
-     "end_line": 3092
+     "line": 3013,
+     "end_line": 3091
     }
    ],
    "cites": [
@@ -8632,8 +8646,8 @@
    "title": "Between the two averages",
    "label": "context:ex-split-between",
    "file": "sections/app-proofs-context.tex",
-   "line": 3094,
-   "end_line": 3168,
+   "line": 3093,
+   "end_line": 3167,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8665,8 +8679,8 @@
    "title": "Averages without twists",
    "label": "context:ex-averages-twists",
    "file": "sections/app-proofs-context.tex",
-   "line": 3188,
-   "end_line": 3224,
+   "line": 3187,
+   "end_line": 3223,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8693,8 +8707,8 @@
    "title": "Whole copies",
    "label": "context:lem-whole-copies",
    "file": "sections/app-proofs-context.tex",
-   "line": 3235,
-   "end_line": 3242,
+   "line": 3234,
+   "end_line": 3241,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8703,8 +8717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3245,
-     "end_line": 3255
+     "line": 3244,
+     "end_line": 3254
     }
    ],
    "cites": [
@@ -8728,8 +8742,8 @@
    "title": "The connected case",
    "label": "context:thm-connected",
    "file": "sections/app-proofs-context.tex",
-   "line": 3278,
-   "end_line": 3295,
+   "line": 3277,
+   "end_line": 3294,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8738,8 +8752,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3298,
-     "end_line": 3478
+     "line": 3297,
+     "end_line": 3477
     }
    ],
    "cites": [
@@ -8769,8 +8783,8 @@
    "title": "A deeper tree",
    "label": "context:ex-deeper-tree",
    "file": "sections/app-proofs-context.tex",
-   "line": 3485,
-   "end_line": 3561,
+   "line": 3484,
+   "end_line": 3560,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8799,8 +8813,8 @@
    "title": "Two components on each part",
    "label": "context:ex-two-components",
    "file": "sections/app-proofs-context.tex",
-   "line": 3569,
-   "end_line": 3625,
+   "line": 3568,
+   "end_line": 3624,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8830,8 +8844,8 @@
    "title": "Block contexts",
    "label": "context:lem-block-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 3649,
-   "end_line": 3660,
+   "line": 3648,
+   "end_line": 3659,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8840,8 +8854,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3663,
-     "end_line": 3711
+     "line": 3662,
+     "end_line": 3710
     }
    ],
    "cites": [
@@ -8865,8 +8879,8 @@
    "title": "Two triangles",
    "label": "context:cor-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3717,
-   "end_line": 3732,
+   "line": 3716,
+   "end_line": 3731,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8875,8 +8889,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3735,
-     "end_line": 3751
+     "line": 3734,
+     "end_line": 3750
     }
    ],
    "cites": [
@@ -8901,8 +8915,8 @@
    "title": "Two triangles",
    "label": "context:thm-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3758,
-   "end_line": 3778,
+   "line": 3757,
+   "end_line": 3777,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8911,8 +8925,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3781,
-     "end_line": 3815
+     "line": 3780,
+     "end_line": 3814
     }
    ],
    "cites": [
@@ -8939,8 +8953,8 @@
    "title": "Attaching relays",
    "label": "context:lem-relay-attach",
    "file": "sections/app-proofs-context.tex",
-   "line": 3835,
-   "end_line": 3842,
+   "line": 3834,
+   "end_line": 3841,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8949,8 +8963,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3845,
-     "end_line": 3872
+     "line": 3844,
+     "end_line": 3871
     }
    ],
    "cites": [
@@ -8974,8 +8988,8 @@
    "title": "Subdividing links",
    "label": "context:lem-relay-subdivide",
    "file": "sections/app-proofs-context.tex",
-   "line": 3874,
-   "end_line": 3878,
+   "line": 3873,
+   "end_line": 3877,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8984,8 +8998,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3881,
-     "end_line": 3891
+     "line": 3880,
+     "end_line": 3890
     }
    ],
    "cites": [],
@@ -9006,8 +9020,8 @@
    "title": "Relays",
    "label": "context:thm-relays",
    "file": "sections/app-proofs-context.tex",
-   "line": 3893,
-   "end_line": 3899,
+   "line": 3892,
+   "end_line": 3898,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9016,8 +9030,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3902,
-     "end_line": 3934
+     "line": 3901,
+     "end_line": 3933
     }
    ],
    "cites": [
@@ -9041,8 +9055,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 4289,
-   "end_line": 4313,
+   "line": 4288,
+   "end_line": 4312,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9051,8 +9065,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4316,
-     "end_line": 4372
+     "line": 4315,
+     "end_line": 4371
     }
    ],
    "cites": [],
@@ -9074,8 +9088,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 4429,
-   "end_line": 4453,
+   "line": 4436,
+   "end_line": 4461,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9084,8 +9098,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4456,
-     "end_line": 4552
+     "line": 4464,
+     "end_line": 4569
     }
    ],
    "cites": [
@@ -9101,9 +9115,9 @@
     "context:thm-split-lists",
     "plain:cor-twists-decide"
    ],
-   "fingerprint": "03d6189d616f60b2",
-   "proof_fingerprint": "856f8eaa48cc0a8b",
-   "statement": "Let $L$ be a list with $L^\\ell$ nonempty, whose literals are not on $H$,\nand $Q$ one of the following contexts, with the target $T$, the degree $d$\nand the group $C$, where the symbols $\\sy b_l$, $\\sy c_l$, $\\sy b$ and\n$\\sy c$ lie outside $H$ and occur neither in $L$ nor in any list of $U$:\n\\begin{enumerate}\n\\item if $L^\\tau$ is empty, the probe $T^{L,C}$, for a cyclic subgroup $C$\n  of $\\Aut_{\\Rc}(L)$, with $T := L^{\\mathrm{m}}$ and $d := 1$;\n\\item if $L$ is ground, the wheel $W^\\lambda_L$, for a conjugacy class\n  $\\lambda$ of $\\Aut_{\\Rc}(L)$, with $T := R_\\lambda$, $d := d_\\lambda$ and\n  $C := \\mathrm{Rot}_\\lambda$;\n\\item the wheel $W^{L,y}$, with $T := T_{L,y}$, $d := h$ and $C := \\langle\n  y \\rangle$.\n\\end{enumerate}\nLet $P(n)$ be the number of the classes of $(U + Q)^{\\cp}_{\\Sym}$ of degree\n$n + d$ over $T$, and $P_{<}(n)$ the number of those whose instances of $U$\nall have degrees less than $n$. Then\n\\begin{leftdisplay}\n  P(n) = P_{<}(n) + \\frac{1}{|C|} \\sum_{c \\in C}\\ \\sum_{D \\in\n    \\mathcal{D}(L),\\ cD = D} \\chi E_U(n, L_D; c|_{L_D}),\n\\end{leftdisplay}\nwhere $c|_{L_D}$ is the element that $c$ induces on $L_D$, and $P_{<}(n)$\nis determined by $Q$ and the characters of $U$ at the sets of literal\npositions in degrees less than $n$.",
+   "fingerprint": "1a96168721fbe927",
+   "proof_fingerprint": "bfe36b9471b0eb2d",
+   "statement": "Let $L$ be a list with $L^\\ell$ nonempty, whose literals are not on $H$,\nand $Q$ one of the following contexts, with the target $T$, the degree $d$\nand the group $C$, where the symbols $\\sy b_l$, $\\sy c_l$, $\\sy b$ and\n$\\sy c$ lie outside $H$ and occur neither in $L$ nor in any list of $U$:\n\\begin{enumerate}\n\\item if $L^\\tau$ is empty, the probe $T^{L,C}$, for a cyclic subgroup $C$\n  of $\\Aut_{\\Rc}(L)$, with $T := L^{\\mathrm{m}}$ and $d := 1$;\n\\item if $L$ is ground, the wheel $W^\\lambda_L$, for a conjugacy class\n  $\\lambda$ of $\\Aut_{\\Rc}(L)$, with $T := R_\\lambda$, $d := d_\\lambda$ and\n  $C := \\mathrm{Rot}_\\lambda$;\n\\item the wheel $W^{L,y}$, with $T := T_{L,y}$, $d := h$ and $C := \\langle\n  y \\rangle$.\n\\end{enumerate}\nLet $P(n)$ be the number of the classes of $(U + Q)^{\\cp}_{\\Sym}$ of degree\n$n + d$ over $T$, and $P_{<}(n)$ the number of those whose instances of $U$\nall have degrees less than $n$. Then\n\\begin{leftdisplay}\n  P(n) = P_{<}(n) + \\frac{1}{|C|} \\sum_{c \\in C}\\ \\sum_{D \\in\n    \\mathcal{D}_Q(L),\\ cD = D} \\chi E_U(n, L_D; c|_{L_D}),\n\\end{leftdisplay}\nwhere $\\mathcal{D}_Q(L)$ is $\\mathcal{D}(L)$ in (1) and (3) and\n$\\mathcal{D}_\\lambda(L)$ in (2), $c|_{L_D}$ is the element that $c$\ninduces on $L_D$, and $P_{<}(n)$ is determined by $Q$ and the characters\nof $U$ at the sets of literal positions in degrees less than $n$.",
    "checks": []
   },
   {
@@ -9114,8 +9128,8 @@
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 4659,
-   "end_line": 4669,
+   "line": 4677,
+   "end_line": 4687,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9124,8 +9138,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4672,
-     "end_line": 4682
+     "line": 4690,
+     "end_line": 4700
     }
    ],
    "cites": [],
@@ -9148,8 +9162,8 @@
    "title": "Cover contexts",
    "label": "context:lem-cover-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 5093,
-   "end_line": 5126,
+   "line": 5111,
+   "end_line": 5144,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9158,8 +9172,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5129,
-     "end_line": 5241
+     "line": 5147,
+     "end_line": 5259
     }
    ],
    "cites": [
@@ -9186,8 +9200,8 @@
    "title": "Unit sums",
    "label": "context:lem-unit-sums",
    "file": "sections/app-proofs-context.tex",
-   "line": 5243,
-   "end_line": 5284,
+   "line": 5261,
+   "end_line": 5302,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9196,8 +9210,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5287,
-     "end_line": 5332
+     "line": 5305,
+     "end_line": 5350
     }
    ],
    "cites": [
@@ -9220,8 +9234,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 6330,
-   "end_line": 6348,
+   "line": 6348,
+   "end_line": 6366,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9246,8 +9260,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 6351,
-   "end_line": 6382,
+   "line": 6369,
+   "end_line": 6400,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -9256,8 +9270,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6384,
-     "end_line": 6420
+     "line": 6402,
+     "end_line": 6438
     }
    ],
    "cites": [
@@ -9283,8 +9297,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 6422,
-   "end_line": 6436,
+   "line": 6440,
+   "end_line": 6454,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -9872,8 +9886,8 @@
    "title": "Probes",
    "label": "lem:probes",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1384,
-   "end_line": 1403,
+   "line": 1385,
+   "end_line": 1404,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9882,8 +9896,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1406,
-     "end_line": 1424
+     "line": 1407,
+     "end_line": 1425
     }
    ],
    "cites": [
@@ -9910,8 +9924,8 @@
    "title": "Counts",
    "label": "thm:C1",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1426,
-   "end_line": 1435,
+   "line": 1427,
+   "end_line": 1436,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9920,8 +9934,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1438,
-     "end_line": 1485
+     "line": 1439,
+     "end_line": 1486
     }
    ],
    "cites": [
@@ -9949,8 +9963,8 @@
    "title": "Plain residuals, with or without stubs",
    "label": "thm:C1prime",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1487,
-   "end_line": 1502,
+   "line": 1488,
+   "end_line": 1503,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9959,8 +9973,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1505,
-     "end_line": 1528
+     "line": 1506,
+     "end_line": 1529
     }
    ],
    "cites": [
@@ -9971,6 +9985,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "thm:transparent",
     "thm:C1star",
     "prop:stubs-transparent"
    ],
@@ -9987,8 +10002,8 @@
    "title": "Counts without finiteness",
    "label": "thm:C1star",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1545,
-   "end_line": 1565,
+   "line": 1546,
+   "end_line": 1566,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9997,8 +10012,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1568,
-     "end_line": 1631
+     "line": 1569,
+     "end_line": 1632
     }
    ],
    "cites": [
@@ -10010,6 +10025,7 @@
    "cites_sections": [],
    "cited_by": [
     "thm:caps",
+    "thm:transparent",
     "prop:stubs-transparent"
    ],
    "fingerprint": "0c2a12818c315687",
@@ -10025,8 +10041,8 @@
    "title": "One-sided contexts",
    "label": "rem:C2",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1633,
-   "end_line": 1650,
+   "line": 1634,
+   "end_line": 1651,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10035,8 +10051,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1653,
-     "end_line": 1680
+     "line": 1654,
+     "end_line": 1681
     }
    ],
    "cites": [],
@@ -10055,8 +10071,8 @@
    "title": "Uncut interactions",
    "label": "lem:uncut",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1761,
-   "end_line": 1769,
+   "line": 1762,
+   "end_line": 1770,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10065,8 +10081,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1772,
-     "end_line": 1803
+     "line": 1773,
+     "end_line": 1804
     }
    ],
    "cites": [
@@ -10093,8 +10109,8 @@
    "title": "Passages",
    "label": "lem:passages",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1810,
-   "end_line": 1822,
+   "line": 1811,
+   "end_line": 1823,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10103,8 +10119,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1825,
-     "end_line": 1849
+     "line": 1826,
+     "end_line": 1850
     }
    ],
    "cites": [
@@ -10113,7 +10129,9 @@
     "fact:staged-unification"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:transparent"
+   ],
    "fingerprint": "cd0f4745c1974685",
    "proof_fingerprint": "3f2dc260b8e1534b",
    "statement": "Let $\\lambda$ be transparent for $\\gamma$, $T$ a plain context in which\n$h$ does not occur, and $D$ a passage of an interaction $G \\in U(T)$.\nThen $D$ consists of blocks $\\beta_1, \\ldots, \\beta_k$ of $G$\n(Definition~\\ref{def:blocks}, with $A := H$), $k \\geq 1$, each an\ninteraction of a private class with a transparent wire as plain residual.\nThe occurrence of $\\beta_i$ on $c$ of sign $+$ that is unlinked in\n$\\beta_i$ is linked to that of $\\beta_{i+1}$ of sign $-$; the one of\n$\\beta_1$ of sign $-$ and the one of $\\beta_k$ of sign $+$ are linked to\noccurrences in $T$-instances; and no other link of $G$ leaves $D$. Under a\nprincipal unifier of the equations of $D$, the values at these last two\noccurrences are $c^-(x)$ and $c^+(x)$ for one variable $x$.",
@@ -10127,8 +10145,8 @@
    "title": "Generic probes",
    "label": "lem:generic-probes",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1883,
-   "end_line": 1894,
+   "line": 1884,
+   "end_line": 1895,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10137,8 +10155,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1897,
-     "end_line": 1966
+     "line": 1898,
+     "end_line": 1967
     }
    ],
    "cites": [
@@ -10150,6 +10168,7 @@
    ],
    "cites_sections": [],
    "cited_by": [
+    "thm:transparent",
     "prop:stubs-transparent",
     "prop:twin"
    ],
@@ -10166,8 +10185,8 @@
    "title": "Equal arguments are not enough",
    "label": "ex:equal-arguments",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1995,
-   "end_line": 2016,
+   "line": 1998,
+   "end_line": 2019,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10193,8 +10212,8 @@
    "title": "Stubs execute every public link",
    "label": "rem:stubs-every-link",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2020,
-   "end_line": 2029,
+   "line": 2023,
+   "end_line": 2032,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10221,8 +10240,8 @@
    "title": "Transparency with stubs",
    "label": "prop:stubs-transparent",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2032,
-   "end_line": 2043,
+   "line": 2035,
+   "end_line": 2046,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10231,8 +10250,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2046,
-     "end_line": 2083
+     "line": 2049,
+     "end_line": 2086
     }
    ],
    "cites": [
@@ -10260,8 +10279,8 @@
    "title": "A dead link with a twin",
    "label": "prop:twin",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2086,
-   "end_line": 2101,
+   "line": 2089,
+   "end_line": 2104,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10270,8 +10289,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2104,
-     "end_line": 2142
+     "line": 2107,
+     "end_line": 2145
     }
    ],
    "cites": [
@@ -10298,8 +10317,8 @@
    "title": "Transparency is undecidable",
    "label": "thm:transparency-undecidable",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2153,
-   "end_line": 2170,
+   "line": 2156,
+   "end_line": 2173,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10308,8 +10327,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2174,
-     "end_line": 2241
+     "line": 2177,
+     "end_line": 2244
     }
    ],
    "cites": [
@@ -10332,8 +10351,8 @@
    "title": null,
    "label": "q:public-links",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2243,
-   "end_line": 2256,
+   "line": 2246,
+   "end_line": 2259,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
@@ -10360,8 +10379,8 @@
    "title": "Signs",
    "label": "lem:signs",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2264,
-   "end_line": 2267,
+   "line": 2267,
+   "end_line": 2270,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10370,8 +10389,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2270,
-     "end_line": 2282
+     "line": 2273,
+     "end_line": 2285
     }
    ],
    "cites": [],
@@ -10390,8 +10409,8 @@
    "title": "One link",
    "label": "lem:one-link",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2292,
-   "end_line": 2302,
+   "line": 2295,
+   "end_line": 2305,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10400,8 +10419,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2305,
-     "end_line": 2315
+     "line": 2308,
+     "end_line": 2318
     }
    ],
    "cites": [],
@@ -10420,8 +10439,8 @@
    "title": null,
    "label": "prop:variables",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2503,
-   "end_line": 2517,
+   "line": 2506,
+   "end_line": 2520,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -10430,8 +10449,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2520,
-     "end_line": 2533
+     "line": 2523,
+     "end_line": 2536
     }
    ],
    "cites": [
@@ -11814,7 +11833,7 @@
     {
      "file": "sections/app-obligations.tex",
      "line": 942,
-     "end_line": 1022
+     "end_line": 1026
     }
    ],
    "cites": [
@@ -11827,7 +11846,7 @@
     "rem:finite-descriptions"
    ],
    "fingerprint": "bab67262ef82b1c6",
-   "proof_fingerprint": "d001c8d4691e650d",
+   "proof_fingerprint": "e35ebd3cf09addfd",
    "statement": "Let $\\Sym = \\{\\nil\\}$. Up to variants, the most general terms of\n$\\Hull(W)$ are the two terms of $W$ and the terms $(x, (C\\langle 1\n\\rangle, C\\langle 2 \\rangle))$ for the lean overlays $C$. So, for $O :=\n\\{\\nil^+(t) : t \\in W\\}$ and $A := \\{\\nil\\}$, the basis $\\Basis_A(O)$ is\ninfinite: it contains $\\nil^+(m'_\\pi)$ for every word $\\pi$ over $\\{1,\n2\\}$, where $m'_\\pi := (x, (\\mathrm{at}_\\pi(x), \\mathrm{at}_\\pi(\\nil)))$,\nand $\\mathrm{at}_\\pi(x)$ and $\\mathrm{at}_\\pi(\\nil)$ have the same\nvariables off $\\pi$.",
    "checks": []
   },
@@ -11849,8 +11868,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1024,
-     "end_line": 1061
+     "line": 1028,
+     "end_line": 1065
     }
    ],
    "cites": [
@@ -11951,8 +11970,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1063,
-     "end_line": 1104
+     "line": 1067,
+     "end_line": 1108
     }
    ],
    "cites": [
@@ -12071,12 +12090,12 @@
     {
      "name": "EnrichedObject.labelsUnlinkable_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 111
+     "line": 636
     },
     {
      "name": "EnrichedObject.LabelsUnlinkable.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 121
+     "line": 643
     },
     {
      "name": "EnrichedObject.accepted_or_iff",
@@ -12130,8 +12149,8 @@
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 920,
-   "end_line": 937,
+   "line": 921,
+   "end_line": 938,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -12142,8 +12161,8 @@
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 1338,
-   "end_line": 1346,
+   "line": 1339,
+   "end_line": 1347,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "open",
@@ -12308,19 +12327,19 @@
   {
    "file": "sections/app-proofs-plain.tex",
    "line": 1271,
-   "end_line": 1286,
+   "end_line": 1287,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
    "status": "open",
    "lean": [],
-   "fingerprint": "fd628f8a0a998f4e",
-   "statement": "Call $X$ \\emph{decided} when no programme $Y$ as above with\n$\\chi_Y \\ne \\chi_X$ has the same counts as $X$ beside every plain context.\nSo $X$ with one class, with the group $C$, is decided, although\n$\\chi_X(1, 1) = 3$ and $\\chi_X(1, 5) = 0$, and so is $X$ with two such\nclasses; the module $Z_1$ of Theorem~\\ref{context:thm-groups-see-more},\nwith $m = 2$ and $n_D = 1$, is not, its partner being $Z_2$; and $Z_3$ of\nExample~\\ref{plain:ex-one-instance}, with $m = 3$, is decided. Whether a\nmodule is decided depends on how many of its classes have each framed\nimage, not only on which framed images occur. Plain contexts decide\n$\\cxc{H}$, or its counterpart under completeness, in the scopes of\nTheorem~\\ref{thm:full-counts}(2), (3),\nTheorem~\\ref{context:thm-sm-counts}(2), (4) and\nTheorem~\\ref{context:thm-two-triangles}, and on the list of\nTheorem~\\ref{context:thm-groups-see-more} exactly for the decided modules;\nwhether they decide it in general is open\n(Question~\\ref{q:groups-plain})."
+   "fingerprint": "3e351c5039b515e5",
+   "statement": "Call $X$ \\emph{decided} when no programme $Y$ as above with\n$\\chi_Y \\ne \\chi_X$ has the same counts as $X$ beside every plain context.\nSo $X$ with one class, with the group $C$, is decided, although\n$\\chi_X(1, 1) = 3$ and $\\chi_X(1, 5) = 0$, and so is $X$ with two such\nclasses; the module $Z_1$ of Theorem~\\ref{context:thm-groups-see-more},\nwith $m = 2$ and $n_D = 1$, is not, its partner being $Z_2$; and $Z_3$ of\nExample~\\ref{plain:ex-one-instance}, with $m = 3$, is decided. Whether a\nmodule is decided depends on how many of its classes have each framed\nimage, not only on which framed images occur. Plain contexts decide\n$\\cxc{H}$, or its counterpart under completeness, in the scopes of\nTheorem~\\ref{thm:full-counts}(2), (3),\nTheorem~\\ref{context:thm-sm-counts}(2), (4) and\nTheorem~\\ref{context:thm-two-triangles}, and on the list of\nTheorem~\\ref{context:thm-groups-see-more} exactly for the decided modules,\nso not in general. Which relation between the characters the counts beside\nthe contexts with trivial groups decide is open\n(Question~\\ref{q:groups-plain})."
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1739,
-   "end_line": 1747,
+   "line": 1740,
+   "end_line": 1748,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -12331,8 +12350,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 2535,
-   "end_line": 2543,
+   "line": 2538,
+   "end_line": 2546,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",

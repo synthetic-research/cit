@@ -24,7 +24,7 @@ configurations.
   that accept the same interactions give the same execution; if no list has a literal on `R`,
   the sets `R ∪ S` and `S` accept the same interactions. So `σ_{R ∪ S} = σ_S` when `σ` has no
   literal on `R`.
-* **Enriched objects that oblige every literal** (`valuesProgramme`,
+* **Enriched objects that require every literal** (`valuesProgramme`,
   `execution_valuesProgramme`): the execution of the values of such an object, with weights, is
   the sum over its enriched classes, through the bijection `executionEquiv`.
 * **Hiding on configurations** (`tsum_resolvent_union_hide`): the package's
@@ -33,10 +33,10 @@ configurations.
   what their image weighs (`tsum_groupoidWeight_fibre`), and keep resolvents up to variants
   (the core's `EnrichedObject.resolvent_expansionClass`).
 * **Staging** (`Series.execution_staging`). Take `X` the programme of `σ` with every literal as
-  an obligation (`Series.closedObject`) and `W` the clauses of `τ` with no support
+  an obligation (`Series.closedObject`) and `W` the clauses of `τ` with no extra obligation
   (`Series.clauseObject`), which avoids `R` when `τ` has no literal on `R`
   (`Series.clauseObject_avoids`). The values of `W ⊎ Hide_R(X)` with the hidden weights present
-  `τ + σ_R` (`Series.series_hidden`), and those of `W ⊎ X` present `τ + σ`. Both unions oblige
+  `τ + σ_R` (`Series.series_hidden`), and those of `W ⊎ X` present `τ + σ`. Both unions require
   every literal, so by (X1), the reading above and the hiding on configurations, `(σ_R + τ)` and
   `(σ + τ)` execute alike on `R ∪ S`; and `σ_R + τ` has no literal on `R`, so its execution on
   `R ∪ S` is that on `S`.
@@ -283,7 +283,7 @@ theorem series_sumIndex (P : Programme Symbol (I ⊕ J)) :
 
 end Programme
 
-/-! ## Enriched objects that oblige every literal -/
+/-! ## Enriched objects that require every literal -/
 
 section Enriched
 
@@ -293,10 +293,10 @@ variable {Symbol : Type v} [DecidableEq Symbol] {ι : Type u}
 abbrev valuesProgramme (Y : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞) : Programme Symbol ι :=
   ⟨Y.values, w⟩
 
-/-- **The execution of an object that obliges every literal** is the sum over its enriched
+/-- **The execution of an object that requires every literal** is the sum over its enriched
 classes: Paper III's execution of its values, read on the first paper's enriched classes. -/
 theorem execution_valuesProgramme {Y : EnrichedObject ι Symbol} {A : Set Symbol}
-    (h : ObligesAll Y (· ∈ A)) (w : ι → ℝ≥0∞) (D : Configuration Symbol) :
+    (h : RequiresAll Y (· ∈ A)) (w : ι → ℝ≥0∞) (D : Configuration Symbol) :
     (valuesProgramme Y w).execution A D =
       ∑' κ : {κ : EnrichedExecution Y (· ∈ A) //
           Configuration.mk (EnrichedExecution.resolvent Y (· ∈ A) κ) = D},
@@ -388,8 +388,8 @@ noncomputable def closedObject (σ : Series Symbol) :
     EnrichedObject (Configuration Symbol) Symbol :=
   closedEmbed σ.programme.clause
 
-/-- The clauses of a series as an enriched object with no support: its obligations are its
-literals. -/
+/-- The clauses of a series as an enriched object with no extra obligation: its obligations are
+its literals. -/
 noncomputable def clauseObject (σ : Series Symbol) :
     EnrichedObject {E : Configuration Symbol // σ E ≠ 0} Symbol :=
   EnrichedObject.embed σ.clauseProgramme.clause
@@ -427,7 +427,7 @@ theorem series_hidden (σ : Series Symbol) (R : Set Symbol) :
     (valuesProgramme (σ.closedObject.hide (· ∈ R))
       (hiddenWeight σ.closedObject σ (· ∈ R))).series = σ.execution R := by
   funext E
-  have hX : ObligesAll σ.closedObject (· ∈ R) := obligesAll_closedEmbed _ _
+  have hX : RequiresAll σ.closedObject (· ∈ R) := requiresAll_closedEmbed _ _
   have hprog : valuesProgramme σ.closedObject σ = σ.programme := by
     simp only [valuesProgramme, closedObject, closedEmbed_values]
     rfl
@@ -446,10 +446,10 @@ theorem series_hidden (σ : Series Symbol) (R : Set Symbol) :
 theorem execution_staging (σ τ : Series Symbol) {R S : Set Symbol} (hτ : τ.NoLiteralOn R) :
     (σ.execution R + τ).execution S = (σ + τ).execution (R ∪ S) := by
   have hAB : ∀ s, s ∈ R → s ∈ R ∪ S := fun _ hs => Or.inl hs
-  have hU : ObligesAll (τ.clauseObject.union σ.closedObject) (· ∈ R ∪ S) :=
-    obligesAll_union_right (obligesAll_closedEmbed _ _)
-  have hH : ObligesAll (τ.clauseObject.union (σ.closedObject.hide (· ∈ R))) (· ∈ R ∪ S) :=
-    obligesAll_union_right (obligesAll_hide (obligesAll_closedEmbed _ _))
+  have hU : RequiresAll (τ.clauseObject.union σ.closedObject) (· ∈ R ∪ S) :=
+    requiresAll_union_right (requiresAll_closedEmbed _ _)
+  have hH : RequiresAll (τ.clauseObject.union (σ.closedObject.hide (· ∈ R))) (· ∈ R ∪ S) :=
+    requiresAll_union_right (requiresAll_hide (requiresAll_closedEmbed _ _))
   have hsU : (valuesProgramme (τ.clauseObject.union σ.closedObject)
       (Sum.elim τ.clauseProgramme.weight σ)).series = σ + τ := by
     rw [Programme.series_sumIndex, add_comm]

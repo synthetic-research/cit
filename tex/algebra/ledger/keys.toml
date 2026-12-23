@@ -397,3 +397,192 @@ label = "lem:contraction-quotient"
 
 [ALG-131]
 label = "rem:contraction-ranked"
+
+[ALG-180]
+label = "thm:classical-general"
+
+[ALG-181]
+label = "thm:classical-logarithmic"
+
+[ALG-182]
+label = "thm:classical-regularity"
+
+[ALG-183]
+label = "cor:classical-polynomial"
+
+[ALG-184]
+label = "ex:classical-second-order"
+
+[ALG-185]
+label = "ex:classical-sharp"
+
+[ALG-186]
+label = "prop:classical-algebraic"
+
+[ALG-187]
+label = "rem:classical-banach"
+
+[ALG-188]
+label = "lem:classical-doubling"
+
+[ALG-189]
+label = "lem:classical-decay"
+
+[ALG-190]
+label = "lem:classical-inversion"
+
+[ALG-191]
+label = "def:contraction-substitution"
+
+[ALG-192]
+label = "thm:contraction-indicator"
+
+[ALG-193]
+label = "thm:contraction-permutation-lists"
+
+[ALG-194]
+label = "prop:contraction-associative"
+
+[ALG-195]
+label = "prop:contraction-ac"
+
+[ALG-196]
+label = "cor:contraction-property-f"
+
+[ALG-197]
+label = "lem:contraction-cones"
+
+[ALG-198]
+label = "lem:contraction-compose"
+
+[ALG-199]
+label = "lem:contraction-pinning"
+
+[ALG-200]
+label = "thm:contraction-decomposable"
+
+[ALG-201]
+label = "prop:contraction-idempotent"
+
+[ALG-202]
+label = "rem:contraction-summands"
+
+[ALG-203]
+label = "lem:contraction-half-pins"
+
+[ALG-204]
+label = "thm:contraction-collapsing"
+
+[ALG-205]
+label = "thm:contraction-associative-list"
+
+[ALG-206]
+label = "prop:contraction-single-sum"
+
+[ALG-207]
+label = "thm:contraction-distributive"
+
+[ALG-208]
+label = "prop:contraction-denominators"
+
+[ALG-209]
+label = "rem:contraction-other-theories"
+
+[ALG-210]
+label = "def:contraction-factorisations"
+
+[ALG-211]
+label = "thm:contraction-factorisations"
+
+[ALG-212]
+label = "prop:contraction-factorisation-weights"
+
+[ALG-213]
+label = "prop:contraction-order-only"
+
+[ALG-214]
+label = "thm:contraction-agreement"
+
+[ALG-215]
+label = "rem:contraction-ac-lists"
+
+[ALG-216]
+label = "prop:contraction-acu"
+
+[ALG-217]
+label = "prop:contraction-distributive-runs"
+
+[ALG-218]
+label = "obs:contraction-order-only"
+
+[ALG-219]
+label = "obs:contraction-not-normal"
+
+[ALG-220]
+label = "obs:contraction-separating"
+
+[ALG-140]
+label = "def:feynman-category"
+
+[ALG-141]
+label = "def:typed-graphs"
+
+[ALG-142]
+label = "lem:typed-graphs"
+
+[ALG-143]
+label = "thm:feynman"
+
+[ALG-144]
+label = "rem:master-equation"
+
+[ALG-145]
+label = "prop:coherence-not-locality"
+
+[ALG-146]
+label = "prop:disc"
+
+[ALG-147]
+label = "ex:zero-in-disc"
+
+[ALG-148]
+label = "def:numbers"
+
+[ALG-149]
+label = "thm:absolute"
+
+[ALG-150]
+label = "prop:merging-numbers"
+
+[ALG-151]
+label = "ex:grouping"
+
+[ALG-152]
+label = "prop:required-position"
+
+[ALG-153]
+label = "cor:at-one-complex"
+
+[ALG-154]
+label = "ex:collapse-stage"
+
+[ALG-155]
+label = "thm:hidden-weights"
+
+[ALG-156]
+label = "thm:background"
+
+[ALG-157]
+label = "cor:wilson-polchinski"
+
+[ALG-158]
+label = "cor:det-numbers"
+
+[ALG-159]
+label = "thm:faces"
+
+[ALG-160]
+label = "ex:matrix-moments"
+
+[ALG-161]
+label = "prop:tensor-faces"
