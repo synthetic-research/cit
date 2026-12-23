@@ -128,7 +128,7 @@ $$
 
 To see why the restriction matters, take $A$ to consist only of $a$ and leave $B$ empty. Suppose $X$ supplies a single output on $a$ that nothing requires. A context's requirement can contain that output without the context supplying a complementary input in a clause. Executing on $a$ before adding the context keeps the output. Adding the context first makes the output compulsory to link and impossible to use.
 
-[I, labels and the requirement](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s3-remember.tex#L125-L160) · [A context that uses the first stage](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L13-L38) · [I, Theorem 4.23](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1093-L1155)
+[I, labels and the requirement](https://github.com/synthetic-research/transcendental-syntax/blob/4183ee317a90b89de07af886f82f630c1dcf3477/tex/structure/sections/s3-remember.tex#L128-L168) · [A context that uses the first stage](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L13-L38) · [I, Theorem 4.23](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1093-L1155)
 
 ### When repetition matters
 
@@ -510,7 +510,7 @@ Fix the private symbols $H$ with infinitely many symbols outside $H$. Suppose tw
 
 For weights, the plain contexts already suffice under the local finiteness and literal hypotheses of [the full abstraction theorem](#what-contexts-can-distinguish). An answer would tell us whether the extra symmetries available to an enriched context ever give it more power to distinguish programmes by counts and weights together.
 
-[I, plain programmes](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s3-remember.tex#L234-L244) · [I, Question 9.7 and special cases](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s9-conclusion.tex#L329-L353)
+[I, plain programmes](https://github.com/synthetic-research/transcendental-syntax/blob/4183ee317a90b89de07af886f82f630c1dcf3477/tex/structure/sections/s3-remember.tex#L243-L254) · [I, Question 9.7 and special cases](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s9-conclusion.tex#L329-L353)
 
 ---
 
