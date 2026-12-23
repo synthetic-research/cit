@@ -458,7 +458,7 @@ flowchart LR
 - **Paper II already states both matrix formulas of #674** for its series of edges (II Thm 7.4, ALG-099) [paper]:
   - S_A = −log det(1 − Ω_AA)·[ ] + Σ Ω^∂ [λ⁻, λ′⁺];
   - Ω^∂ = Ω_∂∂ + Ω_∂A(1 − Ω_AA)⁻¹Ω_A∂.
-- **The transfer.** Send a counter rule to the edge between its control states, with coefficient w·x^charge·z^degree, over K(x₁, …, x_d). This gives a series of edges in the sense of II Def 7.3, since II asks only for a field of characteristic 0.
+- **The transfer.** Send a counter rule to the edge between its control states, with coefficient w·x^charge·z^degree, over K(x₁, …, x_d). This gives a series of edges in the sense of II Def 7.5, since II asks only for a field of characteristic 0.
 - **Three levels:**
 
   | Level | Object | Keeps | Loses |
@@ -883,7 +883,7 @@ IV claims no theorem linking the lines, and there is none (F8b, answered in Sect
 This is I24. Observational equivalence contains the kernel of the retraction. Consequences:
 - III Thm 5.5;
 - IV Prop 4.13;
-- the cone description at F_set (IV Thm 8.10).
+- the cone description at F_set (IV Thm 8.13).
 
 ## 5. Model map
 
@@ -1000,10 +1000,10 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | complexity (IV Section 6) | decision procedures | principal | keep | — | keep, as a principal result of Paper IV |
 | fragments (IV Section 7) | decision procedures | supporting | keep; uniform height holds exactly when (H) holds and the least heights of the connected matchings of cycle rank 1 are bounded (IV Prop 7.15, RES-120), and one repeated context has eventually periodic solvability with bounded heights (IV Prop 7.16, RES-121) | — | keep |
 | observational order (IV Thm 4.17, RES-035; IV Prop 4.18; IV Thm 4.19, RES-037) | characterisation | core | keep: the order at each focus on finite flat points, and the chain of flow orders with witnesses that the converses fail; rectangle weights (4) do not give the order (3), since a tape test separates a pair that satisfies (4) (IV Prop 4.24, RES-124), and (3) and (4) agree in the rectangular cases (IV Cor 4.22, RES-123), through rectangular anchors (IV Thm 4.21, RES-122) | — | keep |
-| finite presentations under tensor (IV Thm 8.6, RES-091) | presentation resources | core | keep: at F_set the finitely presented tight types form a \*-autonomous full subcategory, and a tensor of types with test numbers m and n needs at most mn + m + n tests, a bound that is attained; finite bases alone are not closed under duals, since a formula stands for a finitely based type under every interpretation of its atoms by finitely based tight types exactly when no atom occurs dualised in it (IV Prop 8.9, RES-119); at the other four foci a tensor of two of them can fail to be finitely based | — | keep |
-| the order at F_set (IV Thm 8.10, RES-094) | characterisation | core | keep: the order is read from count cones | — | keep |
-| test bases at F_set (IV Thm 8.12, RES-096) | presentation resources | core | keep: with no weight at [ ], a point's closed predicate is finitely based exactly when its rank at F_set is 0; with a positive weight there, the rank does not decide | — | keep |
-| undecidable point equality (IV Thm 8.14, RES-098) | obstruction | principal | keep: point equality of maps given by finite programmes with weights 1 is undecidable, through two-counter machines | — | keep |
+| finite presentations under tensor (IV Thm 8.7, RES-091) | presentation resources | core | keep: at F_set the finitely presented tight types form a \*-autonomous full subcategory, and a tensor of types with test numbers m and n needs at most mn + m + n tests, a bound that is attained; finite bases alone are not closed under duals, since a formula stands for a finitely based type under every interpretation of its atoms by finitely based tight types exactly when no atom occurs dualised in it (IV Prop 8.10, RES-119); at the other four foci a tensor of two of them can fail to be finitely based | — | keep |
+| the order at F_set (IV Thm 8.13, RES-094) | characterisation | core | keep: the order is read from count cones | — | keep |
+| test bases at F_set (IV Thm 8.15, RES-096) | presentation resources | core | keep: with no weight at [ ], a point's closed predicate is finitely based exactly when its rank at F_set is 0; with a positive weight there, the rank does not decide | — | keep |
+| undecidable point equality (IV Thm 8.37, RES-098) | obstruction | principal | keep: point equality of maps given by finite programmes with weights 1 is undecidable, through two-counter machines | — | keep |
 | the rest of IV Section 8 (test bases) | presentation resources | core | keep | — | keep |
 | the counter transfer and boundary full abstraction (#673, #674) | bridge and characterisation | core | results to keep (I5, I7) | extract: the matrix modules are general and are the missing Lean half of II Thm 7.4; the counter results follow | IV Section 5.6, or I Section 6 |
 | one obstruction (I Thm 8.3, III Ex 2.12, II Ex 5.25) | obstruction | supporting | one family, explained by II Cor 5.20 | — | one family |

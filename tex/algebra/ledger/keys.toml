@@ -431,6 +431,12 @@ label = "lem:classical-decay"
 [ALG-190]
 label = "lem:classical-inversion"
 
+[ALG-320]
+label = "thm:classical-countable"
+
+[ALG-321]
+label = "rem:classical-continuum"
+
 [ALG-191]
 label = "def:contraction-substitution"
 
@@ -516,7 +522,7 @@ label = "prop:contraction-distributive-runs"
 label = "obs:contraction-order-only"
 
 [ALG-219]
-label = "obs:contraction-not-normal"
+label = "cor:contraction-not-normal"
 
 [ALG-220]
 label = "obs:contraction-separating"
@@ -607,3 +613,24 @@ label = "lem:contraction-disjoint-supports"
 
 [ALG-227]
 label = "lem:contraction-rank-two-basis"
+
+[ALG-300]
+label = "thm:contraction-gluings"
+
+[ALG-301]
+label = "lem:contraction-free-side"
+
+[ALG-302]
+label = "lem:contraction-gluing-object"
+
+[ALG-303]
+label = "lem:contraction-one-relation"
+
+[ALG-304]
+label = "cor:contraction-few-generators"
+
+[ALG-305]
+label = "lem:contraction-collisions"
+
+[ALG-306]
+label = "prop:contraction-independent-relations"

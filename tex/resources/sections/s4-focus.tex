@@ -273,23 +273,39 @@ them in the residual.}
 \label{focus:fig-cycle}
 \end{figure}
 
-\begin{proposition}[Reverse probes]\label{focus:reverse-probe}
-Let $u$ be a finite flat point, $(t, t')$ a ground pair, $\lambda \in (0,
-\infty)$, and $L$ a finite list of ground plain terms, possibly empty. The
-test $x := \lambda\, [\sy a^+(t), \sy b^-(t'), L]$ has the outcome
-\begin{leftdisplay}
-x \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1} \frac{(\lambda\,
-  \gw{u}(t, t'))^n}{n}\, [L^n],
-\end{leftdisplay}
-where $[L^n]$ is the configuration whose items are $n$ copies of those of
-$L$. In particular, for $L$ empty,
-\begin{leftdisplay}
-x \circ u = \begin{cases}
-\bigl(u(\emptyconf) - \log(1 - \lambda\, \gw{u}(t, t'))\bigr)\, \emptyconf &
-  \text{if } \lambda\, \gw{u}(t, t') < 1,\\
-\infty\, \emptyconf & \text{otherwise.}
-\end{cases}
-\end{leftdisplay}
+\begin{proposition}[Cycle tests and reverse probes]\label{focus:reverse-probe}
+Let $u$ be a finite flat point.
+\begin{enumerate}
+\item Let $x$ be a test of $R$ each of whose clauses other than
+  $\emptyconf$ has one literal $\sy a^+$, one literal $\sy b^-$, and
+  otherwise plain terms. For a \emph{word} $\omega = (X_1, F_1) \cdots
+  (X_n, F_n)$, $n \ge 1$, of clauses $X_j \ne \emptyconf$ of $x$ and flows
+  $F_j$ of $u$, let its \emph{cycle} $\Gamma_\omega$ link new instances of
+  them so that $F_j$ meets the literal $\sy a^+$ of $X_j$ and the literal
+  $\sy b^-$ of $X_{j+1}$, indices modulo $n$. Then
+  \begin{leftdisplay}
+  x \circ u_{\fl} = x(\emptyconf)\, \emptyconf + \sum_{n \ge 1} \frac1n
+    \sum_\omega \prod_{j=1}^{n} x(X_j)\, u(F_j)\, \res(\Gamma_\omega),
+  \end{leftdisplay}
+  over the words $\omega$ of length $n$ whose cycle is solvable.
+  \proofsitemlabel{focus:cycle-tests}
+\item Let $(t, t')$ be a ground pair, $\lambda \in (0, \infty)$, and $L$ a
+  finite list of ground plain terms, possibly empty. The test $x :=
+  \lambda\, [\sy a^+(t), \sy b^-(t'), L]$ has the outcome
+  \begin{leftdisplay}
+  x \circ u = u(\emptyconf)\, \emptyconf + \sum_{n \ge 1} \frac{(\lambda\,
+    \gw{u}(t, t'))^n}{n}\, [L^n],
+  \end{leftdisplay}
+  where $[L^n]$ is the configuration whose items are $n$ copies of those
+  of $L$. In particular, for $L$ empty,
+  \begin{leftdisplay}
+  x \circ u = \begin{cases}
+  \bigl(u(\emptyconf) - \log(1 - \lambda\, \gw{u}(t, t'))\bigr)\,
+    \emptyconf & \text{if } \lambda\, \gw{u}(t, t') < 1,\\
+  \infty\, \emptyconf & \text{otherwise.}
+  \end{cases}
+  \end{leftdisplay}
+\end{enumerate}
 \end{proposition}
 % status: partly Lean: groupoidWeight_cycle (the weight of a class of
 % cycles), scalarSum_eq_series and weightedExecution_probe_offset (the
@@ -298,39 +314,37 @@ x \circ u = \begin{cases}
 % paper, including the plain terms L
 
 \begin{proof}
-Compute $x \circ u = (u + x)_R$ with the programme of the clauses of $u$
-and of $x$ (\compIII, Lemma ``Three rules'', (X1)). The clause
-$\emptyconf$ of $u$ has no literal, so it forms an accepted interaction
-alone, of weight $u(\emptyconf)$ and residual $\emptyconf$, and no other
-connected interaction contains it. Every other accepted interaction is
-connected and links all its literals, and each link joins a flow instance
-to a probe instance. So each flow instance has its literal $\sy b^+$ linked
-to the literal $\sy b^-$ of a probe instance, whose literal $\sy a^+$ is
-linked to the literal $\sy a^-$ of a flow instance, and so on: the
-interaction is a cycle of $n \ge 1$ flow instances, of indices $i_1, \dots,
-i_n$ in the order of the cycle, alternating with $n$ probe instances. The
-equations at the instance of the flow $i_j$ are $t_{i_j} \eqd t$ and
-$t'_{i_j} \eqd t'$, in its own variables, so the cycle is solvable exactly
-when $(t, t')$ is an instance of every flow that it uses. Its residual is
-then $[L^n]$, the plain terms of its probe instances.
+(1) Compute with the programme of the flows of $u$ and the clauses of $x$
+(\compIII, Lemma ``Three rules'', (X1)). The clause $\emptyconf$ of $x$
+forms an accepted interaction alone, of weight $x(\emptyconf)$ and
+residual $\emptyconf$, and lies in no other connected one. Every other
+accepted interaction is connected and links all its literals, each link
+joining a flow instance to a test instance; as each instance has one
+literal with the symbol $\sy a$ and one with $\sy b$, it is a cycle, which,
+read from a test instance, is $\Gamma_\omega$ for a word $\omega$. Its
+weight is $\prod_j x(X_j)\, u(F_j)$, and its residual is made of the plain
+terms of its test instances. An isomorphism of cycles that sends the
+$j$-th test instance to the $j'$-th sends, following the links, each next
+instance to the next one; so it is a rotation by $j' - j$, and it keeps the
+indices exactly when the two words agree after that rotation. So the
+classes with $n$ test instances correspond to the words of length $n$ up
+to rotation, and the automorphisms of $\Gamma_\omega$ to the rotations that
+fix $\omega$, which keep solvability, weight and residual; the
+orbit-stabiliser theorem gives the formula. All terms lie in $[0,
+\infty]$, so it holds with infinite weights and infinitely many clauses.
 
-An isomorphism of cycles that sends the $j$-th flow instance to the
-$j'$-th sends, following the links at the positions of $\sy b^+$ and of
-$\sy a^+$, each next instance to the next instance; so it is a rotation by
-$j' - j$, and it keeps the indices exactly when the two words $i_1 \cdots
-i_n$ agree after that rotation. Hence the classes of cycles with $n$ flow
-instances correspond to the words up to rotation, and the automorphisms of
-a cycle to the rotations that fix its word. By the orbit-stabiliser
-theorem, summing $w(\Gamma)/|\Aut\Gamma|$ over these classes amounts to
-summing $w(\Gamma)/n$ over the words. With $J$ the set of the indices $i$
-of the flows of which $(t, t')$ is an instance,
+(2) The clause $\emptyconf$ of $u$ forms an accepted interaction alone, so
+$x \circ u = u(\emptyconf)\, \emptyconf + x \circ u_{\fl}$, and~(1)
+applies. As $t$ and $t'$ are ground, the cycle of a word of flows $F_1
+\cdots F_n$ is solvable exactly when $(t, t')$ is an instance of every
+$F_j$, and its residual is then $[L^n]$. With $J$ the set of the indices
+$i$ of the flows of which $(t, t')$ is an instance, the words of length $n$
+contribute
 \begin{leftdisplay}
-\sum_{[\Gamma]} \frac{w(\Gamma)}{|\Aut\Gamma|} = \frac{1}{n}
-  \sum_{i_1, \dots, i_n \in J} \prod_{j=1}^{n} \lambda\, w_{i_j} =
-  \frac{1}{n} \Bigl(\lambda \sum_{i \in J} w_i\Bigr)^{n} =
+\frac{1}{n} \sum_{i_1, \dots, i_n \in J} \prod_{j=1}^{n} \lambda\,
+  w_{i_j} = \frac{1}{n} \Bigl(\lambda \sum_{i \in J} w_i\Bigr)^{n} =
   \frac{(\lambda\, \gw{u}(t, t'))^n}{n}.
 \end{leftdisplay}
-All terms lie in $[0, \infty]$, so this holds with infinite weights too.
 For $L$ empty all residuals are $\emptyconf$, and the sum of these terms
 over $n \ge 1$ is $-\log(1 - \lambda\, \gw{u}(t, t'))$ when $\lambda\,
 \gw{u}(t, t') < 1$, and $\infty$ otherwise.
@@ -800,8 +814,8 @@ normal form of the flow part in the regime's monoid.}
 \end{table}
 
 The rule explains each row. That the rows give everything a focus sees,
-and nothing more, is the next theorem, whose converse direction still
-needs the probes.
+and nothing more, is the next theorem; its converse direction needs the
+probes, through the order at a focus of Section~\ref{focus:order-sec}.
 
 \begin{theorem}[Transport]\label{thm:transport}
 Let $u$ and $v$ be finite flat points of $R$, with weights in $[0, \infty]$
@@ -832,67 +846,12 @@ $\pol_\foc\eqto{u} = \pol_\foc\eqto{v}$ by \compIII, Lemma ``Polars''(2);
 conversely, closures are polars of polars. And $\pol_\foc\eqto{u}$ is
 satisfied exactly by the tests that $u$ passes.
 
-\emph{(3) implies (2).} By Lemma~\ref{focus:masking} and
-Theorem~\ref{thm:normal-form}(1), $N(u)$ determines the contributions
-$\Phi_x(u)$ and $\Phi_{\er x}(u)$ of every test $x$, and $\gr(u)$. By
-Lemma~\ref{focus:marked-support}(2), $\gr(u)$ determines whether these
-contributions are positive, and whether $x \circ u_{\fl}$ has a clause
-other than $\emptyconf$. A test passes $u$ exactly when the contribution
-lies in $\Delta_\foc(u(\emptyconf))$ and, at $\Fe$ and $\Fset$, the
-support condition holds. In the trivial monoid no test passes. In the
-Booleans, whether the contribution lies in $\Delta_\foc(u(\emptyconf))$
-depends only on whether it is positive, by the regime rule, so the verdict
-depends only on the regime and on $\gr(u)$. In $[0, \infty]$ it depends on
-the regime and on $N(u)$.
-
-\emph{(2) implies (3).} The separating tests are scalars, reverse probes
-and marked tests. A scalar test $r\, \emptyconf$, with $r \in [0, \infty]$
-and $0\, \emptyconf$ the empty test $\zs$, contributes $\Phi_{r
-\emptyconf}(u) = r$, and its outcome has no other clause; so it passes $u$
-exactly when $r \in \Delta_\foc(u(\emptyconf))$. Hence $u$ and $v$ are in
-the same regime, with the same monoid. By
-Proposition~\ref{focus:reverse-probe} and the rule (X3) again,
-\begin{leftdisplay}
-\Phi_{\lambda [\sy a^+(t), \sy b^-(t')] + r \emptyconf}(u) &= r + \sum_{n
-  \ge 1} \frac{(\lambda\, \gw{u}(t, t'))^n}{n},\\
-\bigl(\mathrm{mk}_{t, t'} + \emptyconf\bigr) \circ u_{\fl} &= \emptyconf +
-  \sum_{n \ge 1} \frac{\gw{u}(t, t')^n}{n}\, [\sy c^n].
-\end{leftdisplay}
-Suppose that $u$ and $v$ pass the same tests at $\foc$. In the trivial
-monoid there is nothing more to show.
-
-\emph{The monoid $[0, \infty]$ at $\Ffin$ and $\FGoI$,} where
-$u(\emptyconf)$ and $v(\emptyconf)$ are finite, and
-$\Delta_\foc(u(\emptyconf))$ contains $[1, \infty)$ and not $\infty$: the
-probe with $r = 1$ passes exactly when $\lambda\, \gw{u}(t, t') < 1$. As
-$\lambda$ ranges over $(0, \infty)$, this determines $\gw{u}(t, t')$; so
-$\gw{u} = \gw{v}$, and $N(u) = N(v)$ by Theorem~\ref{thm:normal-form}(2).
-
-\emph{The monoid $[0, \infty]$ at $\Fone$ and $\Fe$,} where $s :=
-u(\emptyconf) = v(\emptyconf) < 1$, as the regime is the class $\{s\}$.
-Suppose that $\gw{u}(t, t') < \gw{v}(t, t')$ for a ground pair. Choose
-$\lambda$ so small that $-\log(1 - \lambda\, \gw{u}(t, t')) \le 1 - s$,
-and let
-\begin{leftdisplay}
-r := 1 - s + \log\bigl(1 - \lambda\, \gw{u}(t, t')\bigr) \ge 0.
-\end{leftdisplay}
-The probe with this $r$ has the outcome $\emptyconf$ against $u$, so it
-passes, and it fails against $v$, since
-\begin{leftdisplay}
-\sum_{n \ge 1} \frac{(\lambda\, \gw{v}(t, t'))^n}{n} > \sum_{n \ge 1}
-  \frac{(\lambda\, \gw{u}(t, t'))^n}{n}.
-\end{leftdisplay}
-With $u$ and $v$ exchanged, $\gw{u} = \gw{v}$, and $N(u) = N(v)$. The
-coefficient $r$ is a real number, in general irrational, which \compIII\
-allows. At $\Fe$ these tests have no plain term, so against a finite flat
-point their outcomes are multiples of $\emptyconf$, and they pass $\Fe$
-exactly when they pass $\Fone$.
-
-\emph{The Booleans.} At $\Fone$ and $\Fe$ with $u(\emptyconf) =
-v(\emptyconf) = 1$, the probe with $\lambda = 1$ and $r = 0$ passes exactly
-when $\gw{u}(t, t') = 0$. At $\Fset$, the test $\mathrm{mk}_{t, t'} +
-\emptyconf$ passes exactly when $\gw{u}(t, t') = 0$. Either way $\gr(u) =
-\gr(v)$.
+\emph{(2) and (3).} Condition~(2) says that $u \le_\foc v$ and $v
+\le_\foc u$, for the order at a focus of Section~\ref{focus:order-sec}.
+Theorem~\ref{thm:order}, whose proof does not use the present theorem,
+reads each of these from the scalars, the ground weights, the ground
+relations and the flow order; taken both ways, it gives~(3), and
+conversely, as shown after it.
 
 \emph{The two foci.} The table gives $\Fone$ and $\Fe$ the same normal
 form, so the same equivalence. Against $u$ with $u(\emptyconf) = 0$, the
@@ -1086,8 +1045,9 @@ and the infinite set of symbols of \compIII.
 % status: by hand, proof in the paper
 
 The proof, in Appendix~\ref{app:proofs-focus}, reads each order from the
-five verdicts, with the separating tests of the proof of
-Theorem~\ref{thm:transport}. That the conditions suffice rests on the two
+five verdicts, with scalar tests, reverse probes and marked tests to
+separate; below one, the scalar of a separating test is a real number, in
+general irrational, which \compIII\ allows. That the conditions suffice rests on the two
 lemmas above and on Lemma~\ref{focus:marked-support}, by which an inclusion
 $\gr(u) \subseteq \gr(v)$ transfers the positivity of a coefficient from
 $u$ to $v$, and the absence of other clauses from $v$ to $u$.
@@ -1099,27 +1059,37 @@ N(v)$: adding to $u$ the flows of weight $\infty$ of $v$ gives back $v$,
 up to masking. If $v$ has no flow of weight $\infty$, this says $N(u) =
 N(v)$, and $u$ lies below $v$ only when it is equivalent to it.
 
-Taking the order both ways gives back Table~\ref{focus:table}. The points
-that pass no test are above all others, and form the regimes of the
-trivial monoid; the other cases follow. At $\Ffin$, $u \sqsubseteq v
+\begin{proof}[Proof of Theorem~\ref{thm:transport}, (2) and (3)]
+Condition~(2) says that $u \le_\foc v$ and $v \le_\foc u$, so taking
+Theorem~\ref{thm:order} both ways gives back Table~\ref{focus:table}.
+The points that pass no test lie above all others, and they are those in
+the regimes of the trivial monoid; so (2) holds between two of them, and
+between one of them and no other point. For the other points the scalars
+come first: at $\FGoI$, if one of $u(\emptyconf)$ and $v(\emptyconf)$
+lies in $(0, \infty)$, so does the other; at $\Fone$ and $\Fe$, the order
+both ways gives $u(\emptyconf) = v(\emptyconf)$; and at $\Fset$,
+$u(\emptyconf) > 0$ exactly when $v(\emptyconf) > 0$. So $u$ and $v$ are
+in the same regime. Then the data. At $\Ffin$, $u \sqsubseteq v
 \sqsubseteq u$ says $N(u) = N(v)$: one direction is
 Lemma~\ref{focus:masking}; for the other, if $\gw{v}(t, t') < \gw{u}(t,
 t')$, a reverse probe with $\lambda\, \gw{v}(t, t') < 1 \le \lambda\,
 \gw{u}(t, t')$ has a finite contribution against $v$ and an infinite one
-against $u$, so $\gw{u} = \gw{v}$, and Theorem~\ref{thm:normal-form}(2)
-applies. At $\FGoI$ the conditions on the scalars, taken both ways, say
-that both are in $(0, \infty)$ or both are $0$, and the flow order both
-ways gives $N(u) = N(v)$, with which the condition on ground pairs holds
-both ways. At
-$\Fone$ and $\Fe$ at one, the order both ways gives $\gr(u) = \gr(v)$;
-below one, it gives $u(\emptyconf) = v(\emptyconf)$ and equal ground
+against $u$ (Proposition~\ref{focus:reverse-probe}), so $\gw{u} =
+\gw{v}$, and Theorem~\ref{thm:normal-form}(2) applies. At $\FGoI$ the
+flow order both ways gives $N(u) = N(v)$ in the same way, and then the
+condition on ground pairs holds both ways, as $\gw{u} = \gw{v}$ by
+Theorem~\ref{thm:normal-form}(1). At $\Fone$ and $\Fe$ at one, the order
+both ways gives $\gr(u) = \gr(v)$; below one, it gives equal ground
 weights wherever one of them is finite, so everywhere, and $N(u) = N(v)$.
-At $\Fset$ it gives $\gr(u) = \gr(v)$, with $u(\emptyconf) > 0$ exactly
-when $v(\emptyconf) > 0$. The order itself is not an inclusion of data.
+At $\Fset$ it gives $\gr(u) = \gr(v)$. Conversely, in each regime the same
+datum gives the conditions of Theorem~\ref{thm:order} both ways, by
+Lemma~\ref{focus:masking} and Theorem~\ref{thm:normal-form}(1).
+\end{proof}
 
-\paragraph{Weight $\infty$ in the order.}
-At $\FGoI$, the empty point $\zs$ lies below $v := \infty\, [\sy a^-(\sy
-c), \sy b^+(\sy c)]$, although $\gr(\zs)$ is empty. Every accepted
+\paragraph{Weight $\infty$ in the order.} The order itself is not an
+inclusion of data. At $\FGoI$, the empty point $\zs$ lies below $v :=
+\infty\, [\sy a^-(\sy c), \sy b^+(\sy c)]$, although $\gr(\zs)$ is
+empty. Every accepted
 interaction of $v_{\fl} + x$ that uses the flow has the weight $\infty$, so
 a test $x$ without plain terms passes $v$ only if there is none, and then
 its contribution is its own scalar $x(\emptyconf) \in (0, \infty)$, and it
@@ -1184,17 +1154,15 @@ Let $w$ be a finite flat point, $(t, t')$ a rectangle and $\lambda \in (0,
 % status: by hand, proof in the paper
 
 \begin{proof}
-As for Proposition~\ref{focus:reverse-probe}, with $L$ empty, the accepted
-interactions of $w_{\fl}$ and the probe are cycles in which $n \ge 1$ flow
-instances alternate with $n$ probe instances, the classes
-correspond to the words $i_1 \cdots i_n$ of flows up to rotation, and the
-automorphisms to the rotations that fix the word. One step changes. The
-flow instance between two consecutive probe instances meets the term $t$
-of one of them and the term $t'$ of the other; as $t$ and $t'$ share no
-variable, the equations of different flow instances share no variable. So
-the cycle is solvable exactly when the flow of each instance has a common
-instance with $[\sy a^-(t), \sy b^+(t')]$, and the sum over the words of
-length $n$ is $(\lambda\, \gw{w}(t, t'))^n/n$.
+By Proposition~\ref{focus:cycle-tests}, as the probe $x$ has one clause
+and no plain term, $\Phi_x(w)$ is the sum over $n \ge 1$ of $\lambda^n/n$
+times the sum of the products $w(F_1) \cdots w(F_n)$ over the words of
+flows of $w$ whose cycle is solvable. The flow instance $F_j$ meets the
+term $t$ of the $j$-th probe instance and the term $t'$ of the next one;
+as $t$ and $t'$ share no variable, the equations of different flow
+instances share no variable. So the cycle is solvable exactly when each
+$F_j$ has a common instance with $[\sy a^-(t), \sy b^+(t')]$, and the sum
+over the words of length $n$ is $(\lambda\, \gw{w}(t, t'))^n/n$.
 \end{proof}
 
 \begin{proposition}[Pattern probes]\label{focus:pattern-probe}
@@ -1209,11 +1177,8 @@ with the sum $W$, and $\lambda W < 1$, then
 % status: by hand, proof in the paper
 
 \begin{proof}
-As in the proof of Proposition~\ref{focus:rectangle-probe}, the accepted
-interactions are cycles in which $n \ge 1$ flow instances alternate with
-$n$ probe instances, the classes correspond to the words of flows up to
-rotation, and the automorphisms to the rotations that fix the word. So,
-with Lemma~\ref{focus:masking} and the orbit-stabiliser theorem,
+By Lemma~\ref{focus:masking} and Proposition~\ref{focus:cycle-tests},
+applied to $N(w)$,
 \begin{leftdisplay}
 \Phi_x(w) = \sum_{n \ge 1} \frac{\lambda^n}{n}\, W_n,
 \end{leftdisplay}
@@ -2060,13 +2025,16 @@ and only the sets generated by one slot that $G_B$ cannot hold alone are
 left to pay for, at most $\omega$ of them, as in that proof. On a cycle
 that passes all its slots in one direction only the first kind of
 segment occurs, and the splitting of a cycle by the directions of its
-slots, after Proposition~\ref{focus:tape}, doubles $\omega$ on the
-others. By (3), the pairs of the remark after Proposition~\ref{focus:tape}
-satisfy the straight condition, so that (1) gives their constant $1 + 2
-\omega r$ again, and $1 + \omega r$ on the cycles that pass all their
-slots in one direction, at $r = 1$ too. The proof gives a little more: on
-a cycle with given flows in its bridges, $\omega$ can be replaced by the
-largest number of slots of that cycle that are pairwise in conflict, and,
+slots doubles $\omega$ on the others, as in the remark on rectangular
+$G_B$ above (Appendix~\ref{app:proofs-focus}, ``One-sided pairs in the
+second case'', \emph{Splitting by orientation}). By (3), the pairs of
+that remark, in which a term of $F_1$ lies below the term of $G_B$ on
+its side, satisfy the straight condition, so that (1) gives their
+constant $1 + 2 \omega r$ again, and $1 + \omega r$ on the cycles that
+pass all their slots in one direction, at $r = 1$ too. The proof gives a
+little more: on a cycle with given flows in its bridges, $\omega$ can be
+replaced by the largest number of slots of that cycle that are pairwise
+in conflict, and,
 in the constant $1 + 2 \omega r$ of (1), by the largest such number over
 the cycles that pass all their slots in one direction.
 

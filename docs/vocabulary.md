@@ -115,7 +115,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | D_B | **contraction operator** | | Lean `contraction` becomes `contractionOperator`. |
 | {F, G}_B, II Def 3.5 (ALG-017) | **fusion bracket** | | ½{F, G}_B is exactly the carré du champ of D_B (Section 9), which is named once. |
 | selections | **selection**, **multiplicity**, **support** \|m\|, **marks**, **parameter vector**, **edge weight** | free and forced pairs and links become **optional** and **forced**; "forced support" becomes **the executed symbols** | Always "edge weight", never "weight" alone. |
-| the graph on sorts, II Def 5.2 (ALG-043) | **complementarity graph on B** | "contraction graph"; II Def 7.3's "edges" become **ground flows** | Missing from the map. |
+| the graph on sorts, II Def 5.2 (ALG-043) | **complementarity graph on B** | "contraction graph"; II Def 7.5's "edges" become **ground flows** | Missing from the map. |
 | the projections | **requirement projection**; the **completeness projection** cp_B is its case | Lean `closure`, `closureHom`, `closureMap` (now `completenessProjection`); `Free`, `ListFree`, `IsFreeSeries` and pr679's `Configuration.Free` (now named for "off B"); #677 `project` (now `requirementProjection`) | Missing from the map. |
 | E_{B,R} and E_σ | **linking operator** E (question 6) | "expectation", except "conditional expectation" under the full condition and "Gaussian expectation" on ground configurations | Lean `expectation` becomes `linkingOperator`; main `hide` becomes `execute`. |
 | II's two regimes | **covering condition**, **full condition** | "covering regime", "full regime" | Paper I's "L is covering on A" is the same condition. |
@@ -287,7 +287,8 @@ Each word keeps one sense. The table says which, and what the other senses becom
 | frame | Paper I's frame (question 5) | IV's frames: **layer**; F5's frame: **system without symbols**; Lean `WeightedHiding.Frame`: described |
 | module | the **module law** | Paper I's modules: "programmes with private symbols"; Lean files stay "modules" in Lean's own sense |
 | support | the standard sense: where something is nonzero, as in \|m\| | the law: **the literal law** |
-| gluing | Hyland and Schalk's **double glueing**, named once | Γ[δ] and expansion: **insertion**; sums: **sum** |
+| gluing | Hyland and Schalk's **double glueing**, named once | Γ[δ] and expansion: **insertion**; sums: **sum**; sums of monoids over one element: **sum over d** |
+| sum over d | H is the **sum** of H₁ and H₂ **over d** when the Hilbert basis of H splits into two nonempty sets that generate H₁ and H₂, d ≠ 0 lies in both, and the groups of H₁ and H₂ meet in ℤd (II Section 3.6, the prose definition before Thm 3.35 (ALG-300)) | gluing (García Sánchez, Ojeda and Rosales), named once |
 | cap | a clause that closes off one position (Papers I, III and IV) | III's cap_R and cup_R: **the counit and unit of the duality** |
 | renaming | renaming variables | symbols: **symbol map** |
 | normal form | the result of normalisation, in the sources | masking: **unmasked part**; IV's N_φ: **unmasked part at φ**; the others are described |
@@ -314,7 +315,7 @@ Each word keeps one sense. The table says which, and what the other senses becom
 | pattern | Paper I's derivation systems | I Def 6.19's patterns: **clauses** |
 | presents | a programme presents the series it has; and, in the owner's vocabulary for the restatement of 2026-12-22, a set of expressions presents the requirement of the literals complementary to one of its literals (I Def 3.2, STR-019; II Def 2.10, ALG-011) | a skeleton: **skeleton**; types: **finitely presented** stays |
 | grade | retired | **degree**; graded series: **series in z** |
-| edge | an edge of a graph | II Def 7.3: **ground flow** |
+| edge | an edge of a graph | II Def 7.5: **ground flow** |
 | flow | Paper IV's flows | II's contraction flow: **execution with parameters τ** |
 | expectation | only where exact: "conditional expectation" under the full condition, "Gaussian expectation" on ground configurations | E: **linking operator** (question 6) |
 | hidden | retired | Section 2.5 |

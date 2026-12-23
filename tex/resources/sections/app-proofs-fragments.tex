@@ -605,8 +605,8 @@ negative and one positive occurrence on $R$; with the routes, paths and
 words of Section~\ref{frag:sec-two-positions}, a path is the path of the
 word of its indices, and a cycle the matching of a closed route. We show
 that, under (H), the flow of every route has shallow arguments, and that
-every argument of a path or of a cycle has, under a principal unifier, a
-shallow value.
+the terms $B_1[\sigma]$ of Lemma~\ref{frag:lem-word-heights}, which the
+links of a path carry under a principal unifier, are shallow.
 
 \emph{Flows of routes.} The flow of one step has shallow arguments. Let
 $E_\rho = [\sy b^-(A), \sy b^+(B)]$ have shallow arguments, let the step of
@@ -639,26 +639,17 @@ b^+(D[\sigma])]$.
   shallow.
 \end{itemize}
 
-\emph{Values.} Let a route $\rho$ be cut into two routes, $\rho_1$ and
-$\rho_2$, with flows $[\sy b^-(A_1), \sy b^+(B_1)]$ and $[\sy b^-(A_2), \sy
-b^+(B_2)]$ on different variables. Under a principal unifier of the path of
-$\rho$, the two arguments of the link between the two parts take the value
-$B_1[\sigma]$, for a principal unifier $\sigma$ of $B_1 \eqd A_2$, by staged
-unification. This value is $A_2$ when $B_1$ is a variable, $B_1$ when $A_2$
-is one, and otherwise shallow as in the third case above. In the matching of
-a closed route, each argument takes, under a principal unifier, the common
-value of the two arguments of the flow of a rotation of the route, which
-closes (proof of Proposition~\ref{frag:prop-route-flows}(1)): when one of
-them is a variable $x$, the other is $x$ or does not contain $x$, by
-Lemma~\ref{frag:lem-no-nesting}, and the value is the other one; otherwise
-the value is shallow as in the third case.
-
-So, under (H), every matching has a principal unifier under which all the
-arguments of its instances on $R$ are shallow, and sending its remaining
-variables to $\nil$ gives a ground unifier within height $h$. So (H)
-implies $\Hd{h}$; the converse holds by definition; and no smaller bound
-can serve, as an argument of height $h$ counts in a matching of one
-instance.
+\emph{Values.} Let $w_1 w_2$ be a word made of two words, and let the
+flows of $w_1$ and of $w_2$ be $[\sy b^-(A_1), \sy b^+(B_1)]$ and $[\sy
+b^-(A_2), \sy b^+(B_2)]$, on different variables, and $\sigma$ a
+principal unifier of $B_1 \eqd A_2$.
+The term $B_1[\sigma]$ is $A_2$ when $B_1$ is a variable, $B_1$ when $A_2$
+is one, and otherwise shallow as in the third case above. So, under (H),
+the flows of the words are defined, and their arguments and these terms
+are shallow, of height at most $h$ once their variables are sent to
+$\nil$. By Lemma~\ref{frag:lem-word-heights}, (H) implies $\Hd{h}$; the
+converse holds by definition; and no smaller bound can serve, as an
+argument of height $h$ counts in a matching of one instance.
 
 To decide (H), compute the triples of the first step, the flow and the
 last step of the routes, up to renaming: start with the steps, and extend
@@ -1199,29 +1190,19 @@ $\max(\hgt(a), \hgt(a')) - e$, as a class below a pair holds a node of $a$
 or $a'$, and the value of $a$ has height at most $\max(\hgt(a),
 \hgt(a'))$.
 
-By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about
-the tree matchings, and a connected one is a single instance or a path, as
-each instance has two occurrences on $R$. Read a path as a word $w = j_1
-\cdots j_n$, as in the proof of Theorem~\ref{frag:thm-graded-cost}(2).
-Under a principal unifier of its equations, the first and the last
-occurrence carry $L_w$ and $R_w$, and the two occurrences of the link
-after the $i$-th instance carry, up to renaming, $R_{w_1}[\sigma]$, where
-$w_1 := j_1 \cdots j_i$, $w_2 := j_{i+1} \cdots j_n$, and $\sigma$ is a
-principal unifier of $R_{w_1} \eqd L_{w_2}$, renamed apart, by staged
-unification (\compI, Fact ``Staged unification''). These two arguments
-belong to shift-graded flows, by Lemma~\ref{frag:lem-shift-graded}(1), so
-every variable of each has one depth, and by the paragraph above
-$R_{w_1}[\sigma]$ has height at most $M$. Sending the remaining variables
-to $\nil$ changes no height. So every matching has a ground unifier under
-which every argument has height at most $M$, and $P$ satisfies $\Hd{M}$,
-hence $\Hd{h + c\nu}$. Conversely, under any ground unifier of the path of
-a word whose flow has an argument of height $M$, the first or the last
-occurrence carries an instance of that argument; so $\Hd{d}$ fails for $d
-< M$. As $\Hd{d}$ implies (H), $P$ satisfies (H) exactly when it
-satisfies $\Hd{h + c\nu}$, which is decidable by
-Proposition~\ref{frag:prop-fixed-height}(2). This is also row 15 of
-Theorem~\ref{thm:fragments}: whether $P$ is shift-graded is read off its
-arguments.
+Let $w_1 w_2$ be a word made of two words. The right argument of the flow
+of $w_1$ and the left argument of that of $w_2$, renamed apart, belong to
+shift-graded flows, by Lemma~\ref{frag:lem-shift-graded}(1), so every
+variable of each has one depth, and by the paragraph above the term
+$B_1[\sigma]$ of Lemma~\ref{frag:lem-word-heights} has height at most
+$M$; sending its variables to $\nil$ changes no height. So $P$ satisfies
+$\Hd{M}$, by that lemma, hence $\Hd{h + c\nu}$; and, by the
+same lemma, $\Hd{d}$ fails for $d < M$, as an argument of height $M$ of the
+flow of a word keeps its height when its variables are sent to $\nil$. As
+$\Hd{d}$ implies (H), $P$ satisfies (H) exactly when it satisfies $\Hd{h +
+c\nu}$, which is decidable by Proposition~\ref{frag:prop-fixed-height}(2).
+This is also row 15 of Theorem~\ref{thm:fragments}: whether $P$ is
+shift-graded is read off its arguments.
 \end{proof}
 
 \begin{proof}[Proof of the claim after Theorem~\ref{frag:thm-shift-graded}]
@@ -2653,6 +2634,35 @@ Write $1 := [\sy b^-(y), \sy b^+(y)]$ for the flow that changes nothing,
 and products of flows one after the other, $E E'$ for the principal
 product of $E$ and $E'$, renamed apart.
 
+\begin{lemma}[Heights along words]\label{frag:lem-word-heights}
+Let $P$ be a one-symbol programme on $R$, and $d \ge 0$. Then $P$
+satisfies $\Hd{d}$ on $R$ exactly when the flow of every word is defined
+and its arguments have height at most $d$ once their variables are sent
+to $\nil$, and so has the term $B_1[\sigma]$ for every word $w_1 w_2$
+made of two words, with flows $[\sy b^-(A_1), \sy b^+(B_1)]$ and
+$[\sy b^-(A_2), \sy b^+(B_2)]$ renamed apart, and a principal unifier
+$\sigma$ of $B_1 \eqd A_2$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about
+the tree matchings, and a matching has a ground unifier within height $d$
+when each of its connected components, which share no variable, has one. A
+connected tree matching is a single instance of an index without positions
+on $R$, or the path of a word (proof of
+Proposition~\ref{frag:prop-route-flows}(3)), which is solvable exactly when
+the flow of the word is defined. Under a principal unifier of the path of
+a word, its two free occurrences carry the arguments of its flow; a link of
+the path splits the word into two words $w_1 w_2$, and, by staged
+unification (\compI, Fact ``Staged unification''), the two occurrences of
+that link carry $B_1[\sigma]$, up to
+renaming (Section~\ref{frag:sec-two-positions}). Every ground unifier is an
+instance of the principal one: it puts ground terms at the places of the
+variables, which lowers no height. So sending the variables to $\nil$ gives
+every argument its least height.
+\end{proof}
+
 \begin{proof}[Proof of Proposition~\ref{frag:prop-route-flows}]
 (1) Let $P$ satisfy $\Hd{d}$. The path of a closed route is a tree
 matching, so it has a ground unifier within height $d$, which is an
@@ -3192,23 +3202,16 @@ many, by (1); without the swap, they are the products over the flows of
 $P$, and (1) gives this at once.
 
 Let $m$ be the largest size of an argument of these flows, and let $P$
-satisfy (H). By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{2m - 1}$
-asks only about the tree matchings, which are single instances and paths
-of words, read in one direction, as each index has two positions on $R$.
-The arguments of an instance have size at most $m$. In the path of a word
-$w$, whose flow is defined under (H), a principal unifier gives the first
-and the last occurrence the arguments of the flow of $w$, and the two
-occurrences of a link, by staged unification (\compI, Fact ``Staged
-unification''), the value of the equation between the right argument of
-the flow of the part of $w$ before the link and the left argument of the
-flow of the part after it, renamed apart; as in the proof of
-Proposition~\ref{frag:prop-route-flows}(1), that value has height less
-than $2m$. Sending the remaining variables to $\nil$, every tree matching
-has a ground unifier within height $2m - 1$. So (H) implies $\Hd{2m -
-1}$, which implies (H). The flows of the words are computed by closing the
-set of the flows of the indices under principal products, which stops as
-they are finitely many; so $m$ is computed from $P$, and
-Proposition~\ref{frag:prop-fixed-height}(2) decides $\Hd{2m - 1}$.
+satisfy (H). Then the flow of every word is defined, and its arguments have
+height less than $m$; the terms $B_1[\sigma]$ of
+Lemma~\ref{frag:lem-word-heights}, whose equations have at most $2m$
+nodes, have height less than $2m$ once their variables are sent to $\nil$,
+as in the proof of Proposition~\ref{frag:prop-route-flows}(1). So (H)
+implies $\Hd{2m - 1}$, by that lemma, which implies (H). The flows of the
+words are computed by closing the set of the flows of the indices under
+principal products, which stops as they are finitely many; so $m$ is
+computed from $P$, and Proposition~\ref{frag:prop-fixed-height}(2) decides
+$\Hd{2m - 1}$.
 
 (3) By (1), the products over $\{K_0, K_1\}$, which are the flows of the
 words of $K := K_0 + K_1$, are finitely many, $N$ say. Let $f + S$ satisfy
@@ -4080,6 +4083,67 @@ misses is $o$, as $\hat\pi^{-1}(o) = c$, and $o$ holds a token after every
 letter $f$; so (3) needs $c \in \Lambda$.
 \end{proof}
 
+\begin{lemma}[Lineage]\label{frag:lem-lineage}
+Let $f$ be as in Lemma~\ref{frag:lem-live-set}, with no relay, and let a
+walk of $G(f + S)$, from a vertex reached by a word $w$, follow a word $z$
+with $J \ge 1$ jumps, at the letters $\alpha_1 < \dots < \alpha_J$ of $w
+z$. Let $\kappa_0$ be the token that it follows first, $\kappa_j$ the token
+that receives its $j$-th jump, and $\nu_j$ the letter of $w z$ that made
+$\kappa_j$.
+\begin{enumerate}
+\item Then $c, e \in \Lambda$ and $\nu_J < \dots < \nu_1 < \nu_0$; and
+  right after $\nu_0$ the tokens $\kappa_0, \dots, \kappa_J$ lie at
+  different slots $z_0 = o, z_1, \dots, z_J$ of $\Lambda \setminus
+  \{o'_\Lambda\}$.
+\item For $j < J$, the letters after $\nu_0$ and before $\alpha_{j+1}$
+  spare $z_j$ and $z_{j+1}$, act on them as an element $g_j$ of
+  $G_\Lambda$, and carry them to $e$ and $c$; so $(z_j, z_{j+1})$ is ready.
+\item Let $\approx$ be a relation on $\Lambda$ such that $e \approx c$, and
+  $g(x) \approx g(y)$ exactly when $x \approx y$, for all $g \in G_\Lambda$
+  and $x, y \in \Lambda$. Then $z_j \approx z_{j+1}$ for every $j < J$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $P := f + S$. By Step 0 of the proof of
+Proposition~\ref{frag:prop-one-check}, which does not use (C), the edges of
+weight $1$ of $G(P)$ are the jumps. Tokens never merge, as $\hat\pi$ is one
+to one and the token at $e$ is cleared; so each token is made by one letter
+$f$, and a word $y$ moves a token at $x$ to $\hat y(x)$ when it spares $x$,
+and clears it otherwise.
+
+(1) Just before $\alpha_j$, $\kappa_{j-1}$ is at $e$ and $\kappa_j$ at $c$, and
+$\alpha_j$ clears $\kappa_{j-1}$; so $c, e \in \Lambda$, by
+Lemma~\ref{frag:lem-live-set}(1). Then $\nu_0$ is a letter of $w$, $\nu_j <
+\alpha_j$, and $\kappa_j$ is not cleared from $\nu_j$ until $\alpha_{j+1}$,
+or until the end for $j = J$. Suppose that $\nu_{j-1} < \nu_j$ for some
+$j$, and let $y_1$ and $y_2$ be the words of the letters strictly between
+$\nu_{j-1}$ and $\nu_j$, and strictly between $\nu_j$ and $\alpha_j$. Right
+after $\nu_{j-1}$, $\kappa_{j-1}$ is at $o$, and it is not cleared before
+$\alpha_j$, where it is at $e$; so $y_1 f y_2$ spares $o$ and carries it to
+$e$. As $\nu_j$ makes a token, $c$ holds none then, so $\hat y_1(o) \ne c$.
+Right after $\nu_j$, $\kappa_j$ is at $o$, and $y_2$ spares it and carries
+it to $c$. So $y_1 f y_2$ is a relay, which is excluded; hence $\nu_J <
+\dots < \nu_0$, as a letter makes at most one token. Right after $\nu_0$,
+every $\kappa_j$ has been made, and none has been cleared, as $\alpha_{j+1}
+\ge \alpha_1 > \nu_0$; they are different, as $\kappa_i$ is cleared at
+$\alpha_{i+1} \le \alpha_j$ for $i < j$, while $\kappa_j$ is there right
+after $\alpha_j$; and $\kappa_0$, just made, is at $o$. By
+Lemma~\ref{frag:lem-live-set}(3), they lie at different slots of $\Lambda
+\setminus \{o'_\Lambda\}$.
+
+(2) Neither $\kappa_j$ nor $\kappa_{j+1}$ is cleared after $\nu_0$ and
+before $\alpha_{j+1}$, where $\kappa_j$ is at $e$ and $\kappa_{j+1}$ at
+$c$; so the letters in between spare $z_j$ and $z_{j+1}$ and carry them to
+$e$ and $c$. Both tokens stay in $\Lambda$, by
+Lemma~\ref{frag:lem-live-set}(1), where a letter $f$ moves them by
+$\hat\pi_\Lambda$, as neither is then at $e$, and a letter $S$ by $\sigma$;
+so these letters act on them as an element $g_j$ of $G_\Lambda$.
+
+(3) As $g_j(z_j) = e \approx c = g_j(z_{j+1})$, $z_j \approx z_{j+1}$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{frag:thm-one-check-decided}]
 Let $P := f + S$. By Step 0 of the proof of
 Proposition~\ref{frag:prop-one-check}, which does not use (C), the edges of
@@ -4092,48 +4156,21 @@ Theorem~\ref{frag:thm-doubling} applies to $P$: it satisfies (H) exactly
 when it satisfies $\UH$, exactly when the weights of the walks of $G(P)$
 are bounded, and then $L$ is $1$ plus the largest of them.
 
-\emph{A relay violates (H).} Let $z f z'$ be a relay, and run the word $f (z
-f z' f)^R$ from the empty set of tokens. After the first letter a token
-sits at $o$; let a walk of $G(P)$ start there. Along $z f z'$, the token
-that it follows is spared and reaches $e$; at the middle letter it is at
-$\hat z(o) \ne c$, so the token that this letter puts at $o$ is another
-one, which $z'$ spares and carries to $c$. So the last letter $f$ makes a
-jump, and the walk is at $o$ again, right after a letter $f$. As the three
-conditions on a relay concern the slots alone, this repeats in each lap,
-and the walk takes $R$ edges of weight $1$. So the weights of the walks are
-unbounded, and $P$ violates (H).
+\emph{A relay violates (H).} This is
+Proposition~\ref{frag:prop-relay-sums} for $q = 1$: the relays from $f$ to
+$f$ are those of $f$, so a relay is a loop of the relay graph, a cycle of
+one edge. Its proof does not use this theorem.
 
-\emph{Without relays.} Let a walk of $G(P)$ start at a vertex reached by a
-word $w$ and follow a word $z$, with $J \ge 1$ jumps, at the letters
-$\alpha_1 < \dots < \alpha_J$ of $w z$, numbered from the first. Let
-$\kappa_0$ be the token that it follows first, and $\kappa_j$ the token
-that receives its $j$-th jump; $\kappa_{j-1}$ is at $e$ just before
-$\alpha_j$, makes that jump and is cleared, and $\kappa_j$ is at $c$ then.
-Let $\nu_j$ be the letter that made $\kappa_j$. Then $\nu_0$ is a letter of
-$w$, $\nu_j < \alpha_j$, and $\kappa_j$ is not cleared from $\nu_j$ until
-$\alpha_{j+1}$, or until the end for $j = J$. Suppose that $\nu_{j-1} <
-\nu_j$ for some $j$, and let $z_1$ and $z_2$ be the words of the letters
-strictly between $\nu_{j-1}$ and $\nu_j$, and strictly between $\nu_j$ and
-$\alpha_j$. Right after $\nu_{j-1}$, $\kappa_{j-1}$ is at $o$, and it is not
-cleared before $\alpha_j$, where it is at $e$; so $z_1 f z_2$ spares $o$ and
-carries it to $e$. As $\nu_j$ makes a token, $c$ holds none then, so $\hat
-z_1(o) \ne c$. Right after $\nu_j$, $\kappa_j$ is at $o$, and $z_2$ spares
-it and carries it to $c$. So $z_1 f z_2$ is a relay. So, without relays,
-$\nu_J < \dots < \nu_1 < \nu_0$, as a letter makes at most one token. Right
-after $\nu_0$, every $\kappa_j$ has been made, and none has been cleared, as
-$\alpha_{j+1} \ge \alpha_1 > \nu_0$; and they are different, as $\kappa_i$
-is cleared at $\alpha_{i+1} \le \alpha_j$ for $i < j$, while $\kappa_j$ is
-there right after $\alpha_j$. A jump needs tokens at $c$ and at $e$, so $c,
-e \in \Lambda$ by Lemma~\ref{frag:lem-live-set}(1); and by
-Lemma~\ref{frag:lem-live-set}(3), right after the letter $\nu_0$ the $J + 1$
-tokens lie at different slots of $\Lambda \setminus \{o'_\Lambda\}$. So $J
-\le \lvert\Lambda\rvert - 2$: the weights of the walks are bounded, $P$
-satisfies (H), and $L \le \lvert\Lambda\rvert - 1$. This proves (1), and
-(3) under (H).
+\emph{Without relays.} By Lemma~\ref{frag:lem-lineage}(1), a walk of $G(P)$
+with $J \ge 1$ jumps has, at one time, $J + 1$ tokens at different slots of
+$\Lambda \setminus \{o'_\Lambda\}$; so $J \le \lvert\Lambda\rvert - 2$: the
+weights of the walks are bounded, $P$ satisfies (H), and $L \le
+\lvert\Lambda\rvert - 1$. This proves (1), and (3) under (H).
 
 (3) If $c \notin \Lambda$ or $e \notin \Lambda$, then $c$ or $e$ never holds
 a token, by Lemma~\ref{frag:lem-live-set}(1), so $G(P)$ has no jump, and $f$
-has no relay, by the first part of the proof. As $f$ puts a token at $o$,
+has no relay, as a relay makes a jump (proof of
+Proposition~\ref{frag:prop-relay-sums}). As $f$ puts a token at $o$,
 $G(P)$ has vertices, and $L = 1$. In all cases $L \le \lvert\Lambda\rvert -
 1$ under (H), as $\lvert\Lambda\rvert \ge 2$, so by
 Corollary~\ref{frag:cor-check-double} the least $d$ is at most $r + L + 1
@@ -4199,17 +4236,14 @@ $\tau(o'_\Lambda) = \tau(\hat\pi_\Lambda(e)) = \hat\pi_\Lambda(\tau(e)) =
 (1) A relay would give, by Corollary~\ref{frag:cor-one-check-pairs}, a
 ready pair $(s, o)$ with $s \in \Lambda \setminus \{o, o'_\Lambda\}$; then
 $o = \tau(s)$, so $s = o'_\Lambda$, a contradiction. So $f + S$ satisfies
-(H) and $\UH$, by Theorem~\ref{frag:thm-one-check-decided}(1). Take a walk
-with $J \ge 1$ jumps, with the tokens $\kappa_j$ and the letters $\nu_j$ and
-$\alpha_j$ of the proof of that theorem, and let $s_j$ be the slot of
-$\kappa_j$ right after $\nu_0$, so $s_0 = o$. For $j < J$, the letters after
-$\nu_0$ and before $\alpha_{j+1}$ spare $s_j$ and $s_{j+1}$ and carry them to
-$e$ and $c$, as neither token is cleared before $\alpha_{j+1}$, where
-$\kappa_j$ is at $e$ and $\kappa_{j+1}$ at $c$; so $(s_j, s_{j+1})$ is
-ready, and $s_{j+1} = \tau(s_j)$. So $s_j = \tau^j(o)$ for $j \le J$. These
-slots are different, and none is $o'_\Lambda = \tau^{n_\tau - 1}(o)$, by
-Lemma~\ref{frag:lem-live-set}(3); as the orbit of $o$ under $\tau$ has
-$n_\tau$ slots, $J \le n_\tau - 2$. So $L \le n_\tau - 1$.
+(H) and $\UH$, by Theorem~\ref{frag:thm-one-check-decided}(1). The relation
+$x \approx y$ when $y = \tau(x)$ has $e \approx c$ and is kept by
+$G_\Lambda$, which commutes with $\tau$; so, by
+Lemma~\ref{frag:lem-lineage}(1) and~(3), a walk with $J \ge 1$ jumps has
+its tokens, at one time, at the different slots $z_j = \tau^j(o)$, $j \le
+J$, none of which is $o'_\Lambda = \tau^{n_\tau - 1}(o)$. As the orbit of
+$o$ under $\tau$ has $n_\tau$ slots, $J \le n_\tau - 2$. So $L \le n_\tau
+- 1$.
 
 (2) If $n_\tau = \lvert\Lambda\rvert$, every slot is $\tau^j(o)$ for some
 $j$, and each $g \in G_\Lambda$, with $g(o) = \tau^j(o)$, has $g(\tau^i(o)) =
@@ -4279,20 +4313,14 @@ Corollary~\ref{frag:cor-functional}(3) gives $L = 1 + \min(3, 4) = 4$.
 By Lemma~\ref{frag:lem-live-set}(2), $G_\Lambda$ sends $e$ to every slot of
 $\Lambda$, and an element of $G_\Lambda$ maps the block of $e$ onto the
 block of its image; so all the blocks have $b$ slots, and $b \le
-\lvert\Lambda\rvert/2$ when there are two blocks or more. Let $P := f + S$.
-By (H) and Theorem~\ref{frag:thm-one-check-decided}(1), $f$ has no relay;
-so, in the notation of the proof of that theorem, a walk of $G(P)$ with $J
-\ge 1$ jumps has its tokens $\kappa_0, \dots, \kappa_J$ at different slots
-$z_0, \dots, z_J$ of $\Lambda \setminus \{o'_\Lambda\}$ right after the
-letter $\nu_0$, with $z_0 = o$. For $j < J$, the letters after $\nu_0$ and
-before $\alpha_{j+1}$ spare $z_j$ and $z_{j+1}$ and carry them to $e$ and
-$c$, as $\kappa_j$ and $\kappa_{j+1}$ are not cleared before
-$\alpha_{j+1}$, where $\kappa_j$ is at $e$ and $\kappa_{j+1}$ at $c$. These
-letters act on the two slots as an element $g$ of $G_\Lambda$: a letter $f$
-as $\hat\pi_\Lambda$, as neither slot is then at $e$, and a letter $S$ as
-$\sigma$. As $g(z_j) = e$ and $g(z_{j+1}) = c$ lie in one block, and $g$
-permutes the blocks, $z_j$ and $z_{j+1}$ lie in one block. So $z_0, \dots,
-z_J$ all lie in the block $B$ of $o$. The element $\hat\pi_\Lambda$ maps
+\lvert\Lambda\rvert/2$ when there are two blocks or more. By (H) and
+Theorem~\ref{frag:thm-one-check-decided}(1), $f$ has no relay. The relation
+$x \approx y$ when $x$ and $y$ lie in one block has $e \approx c$ and is
+kept by $G_\Lambda$, which permutes the blocks; so, by
+Lemma~\ref{frag:lem-lineage}(1) and~(3), a walk of $G(f + S)$ with $J \ge
+1$ jumps has its tokens, right after the letter that made the first, at
+different slots $z_0 = o, z_1, \dots, z_J$ of $\Lambda \setminus
+\{o'_\Lambda\}$, all in the block $B$ of $o$. The element $\hat\pi_\Lambda$ maps
 the block of $c$ and $e$ onto the block that holds $\hat\pi_\Lambda(c) = o$,
 so $B$ also holds $\hat\pi_\Lambda(e) = o'_\Lambda$, which differs from $o$
 and holds none of the tokens, by Lemma~\ref{frag:lem-live-set}(3). So $J +
@@ -4348,8 +4376,8 @@ $\hat\pi_\Lambda$ and $\sigma$ and sends $e$ to $c$: $f$ is functional,
 and $\delta = \tau$.
 
 (3) By (1), $f + S$ satisfies (H), so $f$ has no relay
-(Theorem~\ref{frag:thm-one-check-decided}(1)). As in the proof of
-Proposition~\ref{frag:prop-check-blocks}, a walk with $J \ge 1$ jumps has
+(Theorem~\ref{frag:thm-one-check-decided}(1)); by
+Lemma~\ref{frag:lem-lineage}(1) and~(2), a walk with $J \ge 1$ jumps has
 its tokens at different slots $z_0 = o, z_1, \dots, z_J$ right after the
 letter that made the first, and each pair $(z_j, z_{j+1})$ is ready. The
 ready pairs of slots of $\Lambda$ lie in $W$, so they form the graph of
@@ -4385,8 +4413,8 @@ pairs of slots of $\Lambda$.
 
 (1) For $J = 0$, the tuple $(o)$ is a lineage start, as $o \ne
 o'_\Lambda$ by Lemma~\ref{frag:lem-live-set}(3). Let $J \ge 1$. By (H) and
-Theorem~\ref{frag:thm-one-check-decided}(1), $f$ has no relay; so, in the
-notation of the proof of that theorem, the walk follows the tokens
+Theorem~\ref{frag:thm-one-check-decided}(1), $f$ has no relay; so, by
+Lemma~\ref{frag:lem-lineage}(1), the walk follows the tokens
 $\kappa_0, \dots, \kappa_J$, made by the letters $\nu_J < \dots < \nu_0$,
 and right after $\nu_0$ they lie at different slots $z_0 = o, z_1, \dots,
 z_J$ of $\Lambda \setminus \{o'_\Lambda\}$. Each $\kappa_j$ is not cleared
@@ -4525,8 +4553,8 @@ steps below reach every slot from $o$; then $f + S$ satisfies (H) by
 Proposition~\ref{frag:prop-ready-injective}(1), once $W$ is shown to be the
 graph of a partial injection, and $L$ is $1$ plus the largest number of
 jumps of a walk of $G(f + S)$, by Theorem~\ref{frag:thm-doubling}(2). We
-use the notation of the proof of
-Theorem~\ref{frag:thm-one-check-decided} for a walk with $J \ge 1$ jumps.
+use the notation of Lemma~\ref{frag:lem-lineage} for a walk with $J \ge 1$
+jumps.
 
 (1) From $o = u_1$, $\hat\pi_\Lambda$ reaches $u_2, \dots, u_{2k} = e$,
 and $\sigma$ gives $u_0 = \bar u_{k+1}$ and $v_j = \bar u_j$ for odd $j$.
