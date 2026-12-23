@@ -1016,6 +1016,83 @@ $\sum_{g \ge h} w(g) = \sum_g w(g) \, n(h, g) = 1$. Hence $w^{\le} = w$
 strictly above $g^*$, and $w^{\le}(g^*) = 1 - (0 - w(g^*)) = 0$.
 \end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{prop:contraction-one-atom} (One atom)]
+Let $h = (Z, C, L)$ be an object of $\operatorname{Fact}(H, \rho)$. Every
+entry of $L$ is at most an entry of $\rho$: the column of $C$ at $z$ is
+nonzero, say $C(x, z) \ge 1$, so that
+$\rho(x, a) = \sum_{z'} C(x, z') L(z', a) \ge L(z, a)$. So the entries of
+$L$ are smaller than $M$. The entries $\sum_a L(z, a) M^{i(a)}$ of
+$L\varphi$ are positive, as the rows of $L$ are nonzero, and
+$C(L\varphi) = \rho\varphi$; so $\Phi h$ is an object of
+$\operatorname{Fact}(H, \rho\varphi)$. A morphism $\tau \colon h \to g$,
+with $g = (Z', C', L')$, has $C = C'\tau$ and $L' = \tau L$, so
+$L'\varphi = \tau(L\varphi)$, and $\tau$ is a morphism
+$\Phi h \to \Phi g$. Identities and composites are kept, as they are the
+same matrices, and distinct morphisms stay distinct: $\Phi$ is a faithful
+functor.
+
+\emph{Full.} Let $\tau \colon \Phi h \to \Phi g$, so that $C = C'\tau$ and
+$L'\varphi = \tau(L\varphi) = (\tau L)\varphi$. As
+$C'(\tau L) = CL = \rho$ and the columns of $C'$ are nonzero, every entry
+of $\tau L$ is at most an entry of $\rho$, as above, and so smaller than
+$M$, as are the entries of $L'$. So the entries of a row of $\tau L$, and
+those of the same row of $L'$, are the digits of the same number in base
+$M$, the entry of $(\tau L)\varphi = L'\varphi$ in that row, the digit
+at $a$ being the coefficient of $M^{i(a)}$; as these digits are unique,
+$\tau L = L'$, and $\tau$ is a morphism $h \to g$.
+
+\emph{Classes.} If $\Phi h$ and $\Phi g$ are isomorphic, the isomorphism
+and its inverse are morphisms $h \to g$ and $g \to h$, by fullness, whose
+composites are the identities; so $h$ and $g$ are isomorphic.
+
+\emph{Upward.} Let $\tau \colon \Phi h \to g'$, with
+$g' = (Z', C', L'')$, so that $C = C'\tau$ and $L'' = \tau(L\varphi)$.
+Then $g := (Z', C', \tau L)$ is an object of
+$\operatorname{Fact}(H, \rho)$: the columns of $C'$ lie in
+$H \setminus \{0\}$, $C'(\tau L) = CL = \rho$, and a zero row of $\tau L$
+would give a zero entry of $(\tau L)\varphi = L''$. And $\Phi g = g'$.
+
+\emph{Weightings.} So the classes of $\operatorname{Fact}(H,
+\rho\varphi)$ above $\Phi h$ are the classes of the $\Phi g$ with
+$g \ge h$, each the image of one class $[g]$, and
+$n(\Phi h, \Phi g) = n(h, g)$. The equation of the weighting of
+$\operatorname{Fact}(H, \rho\varphi)$ at $\Phi h$ thus reads
+$\sum_{[g]} w(\Phi g) \, n(h, g) = 1$, which is the equation of the
+weighting of $\operatorname{Fact}(H, \rho)$ at $h$ with $w(\Phi g)$ in
+place of $w(g)$; as that weighting is unique, $w(\Phi g) = w(g)$.
+Likewise the equation of $w^{\le}$ at $\Phi h$ reads
+$\sum_{g \ge h} w^{\le}(\Phi g) = 1$, so $w^{\le}(\Phi g) = w^{\le}(g)$;
+and $\sum_{g' \ge \Phi h} w(g') = \sum_{g \ge h} w(\Phi g) =
+\sum_{g \ge h} w(g)$. If the weightings agree at $\rho\varphi$, the
+left-hand side is $1$ for every $h$, so they agree at $\rho$.
+\end{proof}
+
+For the example after Proposition~\ref{prop:contraction-one-atom}, let
+$H$ be the monoid of the solutions of $x + y \eqd u + u + v$, written as
+$(x, y, u, v)$, and $\rho$ the annotation with two atoms $a$ and $b$, in
+this order, and the columns $\rho_a = (1, 1, 0, 2)$ and
+$\rho_b = (1, 1, 1, 0)$. As $CL = \rho$, a column of an object times any
+entry of its row is at most the column of $\rho$ at that atom, entry by
+entry. The elements of $H$ at most $\rho_b$ are $0$ and $\rho_b$, as
+$u = 0$ forces $x = y = 0$, and $2\rho_b$ is not at most $\rho_b$; those
+at most $\rho_a$ are $0$, $(1, 0, 0, 1)$, $(0, 1, 0, 1)$ and $\rho_a$, and
+twice a nonzero one is never at most $\rho_a$. So exactly one column has
+a nonzero entry at $b$ in its row, the column $\rho_b$ with the row
+$(0, 1)$, as $\rho_b$ is not at most $\rho_a$, and the other columns have
+the entry $1$ at $a$ and add up to $\rho_a$. The objects are thus, up to
+isomorphism, $h_1$, with the columns $\rho_a$ and $\rho_b$ and the rows
+$(1, 0)$ and $(0, 1)$, and $h_2$, with the columns $(1, 0, 0, 1)$,
+$(0, 1, 0, 1)$ and $\rho_b$ and the rows $(1, 0)$, $(1, 0)$ and $(0, 1)$.
+Their columns are distinct, so neither has a nontrivial automorphism.
+There is exactly one morphism $h_1 \to h_2$, as $\rho_a$ is a natural
+combination of the columns of $h_2$ only as the sum of the first two,
+$\rho_b$ only as the third, and the rows match; and none $h_2 \to h_1$, as
+$(1, 0, 0, 1)$ is no natural combination of $\rho_a$ and $\rho_b$. So
+$w(h_2) = 1$ and $w(h_1) = 1 - 1 = 0$, and $w^{\le}$ takes the same
+values: the weightings agree at $\rho$. With $M = 4$,
+$\rho\varphi = \rho_a + 4\rho_b = (5, 5, 4, 2)$, where they do not agree,
+by Proposition~\ref{prop:contraction-order-only}.
+
 \begin{proof}[Proof of Theorem~\ref{thm:contraction-agreement} (Agreement)]
 Write $e^H$ for the Euler exponents of $H$. The weightings agree at
 $\rho$ exactly when $\sum_{g \ge h} w(g) = 1$ for every object $h$ of

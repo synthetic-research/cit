@@ -592,3 +592,6 @@ label = "prop:contraction-iterated-free"
 
 [ALG-222]
 label = "cor:contraction-normal-ci"
+
+[ALG-223]
+label = "prop:contraction-one-atom"

@@ -1645,6 +1645,40 @@ multiple of it does. Every $H_S$ is normal: a vector of $\mathbb Z^V$ with
 a positive multiple in $H_S$ has nonnegative entries and solves the pairs
 of $S$.
 
+Agreement can be tested at annotations with one atom.
+
+\begin{proposition}[One atom]\label{prop:contraction-one-atom}
+Let $H$ be a submonoid of $\mathbb N^V$ and $\rho \in \mathbb N^{V \times
+A}$. Let $M$ be a positive integer larger than every entry of $\rho$,
+number the atoms by a bijection $a \mapsto i(a)$ of $A$ onto
+$\{0, \dots, \lvert A\rvert - 1\}$, and let $\varphi \in \mathbb N^A$
+have the entries $\varphi_a := M^{i(a)}$. Then
+$\Phi(Z, C, L) := (Z, C, L\varphi)$, with $\Phi\tau := \tau$ on
+morphisms, is a fully faithful functor $\Phi$ from
+$\operatorname{Fact}(H, \rho)$ to $\operatorname{Fact}(H, \rho\varphi)$,
+where the annotation $\rho\varphi$ has one atom; it is injective on
+isomorphism classes, and every object $g'$ with $g' \ge \Phi h$ for an
+object $h$ is $\Phi g$ for an object $g$. So, for all objects $g$ and
+$h$ of $\operatorname{Fact}(H, \rho)$, $w(\Phi g) = w(g)$,
+$w^{\le}(\Phi g) = w^{\le}(g)$ and
+$\sum_{g' \ge \Phi h} w(g') = \sum_{g' \ge h} w(g')$, each side in its
+own category: the two weightings agree at $\rho$ when they agree at
+$\rho\varphi$, and they agree at every annotation as soon as they agree
+at every annotation with one atom.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The witnesses of Proposition~\ref{prop:contraction-order-only}, of
+Theorem~\ref{thm:contraction-agreement}(3) below and of
+Observation~\ref{obs:contraction-not-normal} have one atom, and the
+proposition explains why one atom loses nothing. Agreement at $\rho$ does
+not give agreement at $\rho\varphi$: for the pair $x + y \eqd u + u + v$,
+the two weightings agree at the annotation with two atoms whose columns
+are $(1, 1, 0, 2)$ and $(1, 1, 1, 0)$, in this order, but not at
+$(5, 5, 4, 2)$, which is $\rho\varphi$ for $M = 4$, by
+Proposition~\ref{prop:contraction-order-only}
+(Appendix~\ref{app:proofs-contraction}).
+
 \begin{theorem}[Agreement]\label{thm:contraction-agreement}
 Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
 \begin{enumerate}
