@@ -130,7 +130,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-068](#alg-068) | Corollary 5.29 | Weighted staging under completeness | partly Lean | 2 | [sections/s5-composition.tex:1294](../sections/s5-composition.tex#L1294) |
 | [ALG-069](#alg-069) | Corollary 5.30 | Staging on sets | partly Lean | 4 | [sections/s5-composition.tex:1337](../sections/s5-composition.tex#L1337) |
 | [ALG-070](#alg-070) | Example 5.31 | Executing twice |  |  | [sections/s5-composition.tex:1391](../sections/s5-composition.tex#L1391) |
-| [ALG-071](#alg-071) | Proposition 5.32 | Presentation invariance forces the weights | by hand |  | [sections/s5-composition.tex:1451](../sections/s5-composition.tex#L1451) |
+| [ALG-071](#alg-071) | Proposition 5.32 | Presentation invariance forces the weights | by hand |  | [sections/s5-composition.tex:1452](../sections/s5-composition.tex#L1452) |
 | [ALG-072](#alg-072) | Lemma 6.1 | Two clauses | by hand |  | [sections/s6-coefficients.tex:49](../sections/s6-coefficients.tex#L49) |
 | [ALG-073](#alg-073) | Lemma 6.2 | Lists that count colourings | by hand |  | [sections/s6-coefficients.tex:82](../sections/s6-coefficients.tex#L82) |
 | [ALG-074](#alg-074) | Theorem 6.3 | Computing a coefficient | by hand |  | [sections/s6-coefficients.tex:116](../sections/s6-coefficients.tex#L116) |
@@ -3760,9 +3760,9 @@ residuals of the accepted interactions over $X$ on $B$.
 
 <a id="alg-070"></a>
 
-- Label `ex:witness`; [sections/s5-composition.tex:1391–1417](../sections/s5-composition.tex#L1391); Section 5.8 (Sets, counts and forced weights).
+- Label `ex:witness`; [sections/s5-composition.tex:1391–1418](../sections/s5-composition.tex#L1391); Section 5.8 (Sets, counts and forced weights).
 - Cites: [Example 1.1](#alg-001), [Corollary 4.10](#alg-034).
-- Fingerprint `d0bd6fb035530a26`.
+- Fingerprint `ebcc3a3a540972e8`.
 
 ```latex
 Give the clauses $K = [\sy b^+, \sy b^-, \sy e^+]$,
@@ -3771,7 +3771,8 @@ Example~\ref{formula:cycle} the weights $w$, $w_{\sy a}$ and $w_{\sy d}$,
 and follow the residual $[\sy a, \sy d]$. Read the second stage over the
 programme that presents the series of the first stage with trivial groups,
 one clause for each class of the first stage with its groupoid weight as
-weight (Corollary~\ref{cor:presentation}):
+weight, and carries the requirement of the first stage, here completeness
+(Corollary~\ref{cor:presentation}):
 \begin{leftdisplay}
 &\text{directly:} && \text{one class, a cycle of two copies of } K
   \text{ capped by } C_{\sy a} \text{ and } C_{\sy d},\\
@@ -3796,7 +3797,7 @@ weight $w^3 w_{\sy a}^2 w_{\sy d}$ directly.
 
 <a id="alg-071"></a>
 
-- Label `prop:forced`; [sections/s5-composition.tex:1451–1462](../sections/s5-composition.tex#L1451); Section 5.8 (Sets, counts and forced weights).
+- Label `prop:forced`; [sections/s5-composition.tex:1452–1463](../sections/s5-composition.tex#L1452); Section 5.8 (Sets, counts and forced weights).
 - Proofs: [sections/app-proofs-composition.tex:652–700](../sections/app-proofs-composition.tex#L652).
 - Status: by hand, proof in the paper; the controls of Appendix app:checks compute one instance: with each class counted once, the identity of C8 fails
 - Fingerprint `997d8afa70e424d0`, proofs `0b50c6188a0add1c`.
@@ -4414,7 +4415,7 @@ $\chi_X(n, K; h)$ is the number of the elements that $h$ fixes.
 - Label `coefficients:keeps`; [sections/s6-coefficients.tex:901–918](../sections/s6-coefficients.tex#L901); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:603–633](../sections/app-proofs-coefficients.tex#L603).
 - Status: by hand, proof in the paper
-- Fingerprint `52765b59f0dc1064`, proofs `c0af1f97abd1a13c`.
+- Fingerprint `52765b59f0dc1064`, proofs `0e9cf8bb43d33892`.
 
 ```latex
 Let $X$ be a programme finite in each degree, $K$ a labelled list, $n \geq
