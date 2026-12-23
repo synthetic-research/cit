@@ -624,7 +624,7 @@ flowchart LR
 *Equivalence · proved, with one question open · Lean · unify: retire the duplicates.*
 - **Two interaction types,** joined by a four-module bridge [Lean: `ofSequence`, `residual_ofSequence`, `Contraction.executionEquiv`].
 - **Four encodings of the isomorphism groupoid.**
-- **Three Lean types for the programme:** `EnrichedObject`, `Contraction.Family` and #679's `Programme`.
+- **Three Lean types for the programme:** `TranscendentalSyntax.Programme`, `Contraction.Family` and #679's `Programme`.
 - **Open (Q17).** Do any core proofs use the values of `Interaction.Iso` outside the instance ranges?
 
 **I18. Types are formal concept analysis together with double gluing.**
