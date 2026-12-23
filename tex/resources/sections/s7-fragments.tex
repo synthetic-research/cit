@@ -1700,10 +1700,11 @@ value of $d$ comes out of this argument.
 % status: by hand, proof in the paper
 
 How large is $d = h + c\nu$? With $k$ indices with a position on $R$ and
-$s$ symbols in the arguments on $R$, $\nu \le k\, (8(s + 2^h))^{2^h}$:
+$s$ symbols in the arguments on $R$, $\nu \le k\, (4(s + 2^h))^{2^h}$:
 the shapes of the terms of height at most $h$, made of pairs, are fewer
-than $4^{2^h}$, as their number $T_h$ satisfies $T_0 = 1$ and $T_h = 1 +
-T_{h-1}^2$, so that $T_h < 2^{2^h}$; such a term has at most $2^h$ leaves,
+than $2^{2^h}$, as their number $T_h$ satisfies $T_0 = 1$ and $T_h = 1 +
+T_{h-1}^2$, so that $T_h < 2^{2^h}$ by induction; such a term has at most
+$2^h$ leaves,
 each a symbol or one of at most $2^h$ variables, up to renaming; and $Y$ is
 one of at most $2^{2^h}$ sets. No bound in $h$, $c$ and the number of variables of each clause alone exists, as the following programmes show.
 
