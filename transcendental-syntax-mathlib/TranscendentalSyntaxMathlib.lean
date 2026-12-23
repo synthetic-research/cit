@@ -184,6 +184,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformChoices
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformNets
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformProofNets
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformRecords
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Walks
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
