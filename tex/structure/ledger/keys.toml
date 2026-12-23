@@ -1019,3 +1019,6 @@ label = "plain:thm-separation"
 
 [STR-401]
 label = "context:lem-merging"
+
+[STR-402]
+label = "staging:prop:compare"
