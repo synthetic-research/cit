@@ -10,9 +10,9 @@ Paper III (Logic) at main ade8d9eb: Lemma 5.3 (LOG-048, Section 5, the paragraph
 points", before Section 5.1), "Proof nets are uniform", for proof nets and for mix nets, for
 tight types, on the series at 1 in one set of symbols. `UniformProofs` proves the lemma for the
 linkings of proofs (`linkingSeries_mem_uniformPoints`), with the mix rule when the focus accepts
-sums; here each net is the linking of a proof. The module needs neither the record focus nor the
-proof of Theorem 5.112, "Tight types at F_rec" (LOG-154), whose converse direction uses the
-lemma for proof nets (`uniformPoints_tight_eq` in `UniformProofNets`).
+sums; this module applies it to nets, each the linking of a proof. It needs neither the record
+focus nor the proof of Theorem 5.112, "Tight types at F_rec" (LOG-154), whose direction from
+proof nets to uniform points uses this lemma (`uniformPoints_tight_eq` in `UniformProofNets`).
 
 * **Proof nets and mix nets are uniform** (`IsProofNet.linkingSeries_mem_uniformPoints`,
   `IsMixNet.linkingSeries_mem_uniformPoints`): Lemma 5.3 for proof nets, at every focus and for
