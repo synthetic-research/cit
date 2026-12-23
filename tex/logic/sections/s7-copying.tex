@@ -2160,15 +2160,16 @@ Lemma~\ref{copying:lem-depth-two} and $h_0 = [\sy b^-(c_1)]$, the series
 \[
   \der^{(2)} + \lambda h_0, \qquad \lambda \in [-1, \infty),
 \]
-are pairwise distinct uniform points of ${!!\alpha} \vdash \alpha$, and
-such a series is the series of a proof in MELL, with or without the
-nullary mix rule, exactly when $\lambda \in \mathbb{N}$.
+that is, $\der^{(2)}$ with the weight $1 + \lambda$ at $h_0$, are
+pairwise distinct uniform points of ${!!\alpha} \vdash \alpha$, and such
+a series is the series of a proof in MELL, with or without the nullary
+mix rule, exactly when $\lambda \in \mathbb{N}$.
 \end{theorem}
 % status: by hand, proof in the paper
 
-The clause $h_0$ has the weight $1$ in $\der^{(2)}$, so for $\lambda \in
-[-1, 0)$ the series is $\der^{(2)}$ with the weight $1 + \lambda$ at $h_0$;
-for $\lambda = -1$ it is $\der^{(2)}$ without this clause. By
+The clause $h_0$ has the weight $1$ in $\der^{(2)}$
+(Lemma~\ref{copying:lem-depth-two}), so for $\lambda = -1$ the series is
+$\der^{(2)}$ without this clause. By
 Theorem~\ref{copying:thm-empty-code}, no instance of $h_0$ finds a partner
 in an allowed point of ${!!A}$, so all these series send each allowed
 point where $\der^{(2)}$ sends it. As the series of a proof, $\der^{(2)}$
@@ -2191,6 +2192,47 @@ exponential. At $\Fone$, \intv\ types characterise these proofs among the
 series without plain terms (Theorem~\ref{proofs:thm:plain-free}), and the
 decoders, hence the series of the theorem, have no plain terms; so the
 same holds there among these series.
+
+\begin{remark}[The focus in Theorem~\ref{copying:thm-closure-depth-two}]\label{copying:rem-closure-focus}
+Theorem~\ref{copying:thm-closure-depth-two} needs its hypothesis on the
+focus. At every focus, if $\der^{(2)} + \lambda h_0$, for some $\lambda
+\in [-1, \infty)$, is a uniform point of ${!!\alpha} \vdash \alpha$ for a
+lift to \intv\ or \tgt\ types, then $(1 + \lambda) \sigma$ is absorbed for
+every absorbed scalar $\sigma$. So at the focus that accepts exactly the
+scalars $n \emptyconf$ for the integers $n \ge 1$, which absorbs exactly
+the $n \emptyconf$ for $n \in \mathbb{N}$, no such series with $1 +
+\lambda \notin \mathbb{N}$ is a uniform point, for any of these lifts.
+
+To see it, interpret $\alpha$ by the \tgt\ type $A :=
+\ival{\cl\eqto{\zs}}{\cl\eqto{\zs}}$ on $\{\sy a\}$, which is also an
+\intv\ type (Theorem~\ref{thm:intervals}(4)). A scalar $\sigma$, read as a
+point of $\{\sy a\}$, meets each test $x$ in $\lfree(x) + \sigma$
+(Lemma~\ref{interfaces:lem-scalars}(4)), and each scalar $s$ is a test,
+with $\lfree(s) = s$; so the points of $A$ without literals are the
+absorbed scalars. These are also the points of $\unitp$
+(Proposition~\ref{prop:units}), and $\zs \circ s = s$ for each of them,
+as $\mathrm{id}_I = \zs$ (Theorem~\ref{thm:prog} and
+Lemma~\ref{interfaces:lem-scalars}(3)); so $\zs$ is a map $\unitp \to A$
+(Theorem~\ref{thm:intervals}(2)). Then $\pk(\zs) = {!\zs} \circ m_I$,
+which is $\zs$, is a map $\unitp \to {!A}$
+(Definition~\ref{copying:def-lift} and Theorem~\ref{thm:exponential}(2)),
+and so is $\zs + \sigma = \sigma$ for an absorbed scalar $\sigma$: adding
+a scalar keeps morphisms of $\Kar(\Prog)$, $(\zs + \sigma) \circ s = \zs
+\circ s + \sigma$ (Lemma~\ref{interfaces:lem-scalars}(3)), and absorbed
+scalars keep closed predicates (the paragraph after
+Definition~\ref{def:absorbed}). So $\pk(\sigma) = {!\sigma} \circ m_I$ is
+a map $\unitp \to {!!A}$, hence a point of ${!!A}$, its composite with the
+point $\zs = \mathrm{id}_I$ of $\unitp$: the clauses of $\sigma$, each with
+the literal $\sy b^+(c_1)$ added. Each clause of $\der^{(2)} + \lambda
+h_0$ has one literal on $\sy b$, and only $h_0$, with the weight $1 +
+\lambda$, has one that unifies with $c_1$
+(Appendix~\ref{copying:app-depth-two}); so $(\der^{(2)} + \lambda h_0)
+\circ \pk(\sigma) = (1 + \lambda) \sigma$. A uniform point is a map
+${!!A} \to A$ (Theorem~\ref{thm:interval-formulas}(2) and
+Lemma~\ref{lem:karoubi}(2)), so this is a point of $A$ without literals,
+an absorbed scalar.
+\end{remark}
+% status: by hand, proof in the paper
 
 At a focus that absorbs a scalar $\sigma \ne \zs$, the clause $h_0$ may meet
 points of ${!!A}$, but $\sigma$ itself acts on uniform points, as in
@@ -2251,7 +2293,12 @@ series. The series of~(1) and~(2) depend neither on the lift nor on the
 focus. Those of~(2), and all those of
 Theorem~\ref{copying:thm-closure-depth-two}, send every allowed point of
 ${!!A}$ where $\der^{(2)}$ sends it, by the proof of that theorem: they
-differ from the series of a proof as series, not on points.
+differ from the series of a proof as series, not on points. With the
+binary and the nullary mix rules, the binary rule read as the sum of
+series as in Theorem~\ref{thm:no-lift}(5), mixing the proof of series
+$\der^{(2)}$ with $l$ proofs of the empty sequent gives the series
+$\der^{(2)} + l\, m_0$, for every $l \in \mathbb{N}$; so part~(3) then
+needs $\sigma \ne l\, m_0$ for every $l \in \mathbb{N}$.
 
 \begin{corollary}[Intuitionistic MELL at every focus]\label{copying:cor-intuitionistic}
 At every focus, no lift of the exponential to \compat, \intv\ or \tgt\
@@ -2279,7 +2326,9 @@ So the bounded foci are covered too: a bounded focus that accepts some
 scalar is not absorbing (Proposition~\ref{prop:classes}(2)), so it falls
 under Theorem~\ref{copying:thm-one-sequent}(2); the empty focus falls
 under part~(3). The foci $\foc_+$, $\Fpow$ and $\Frec$, where the wire is
-closed and the focus is neither bounded nor absorbing, fall under
+closed (Propositions~\ref{proofs:prop:wire}(2) and~\ref{proofs:prop:q-plus},
+Theorem~\ref{proofs:thm:rec-wire}) and the focus is neither bounded nor
+absorbing, fall under
 part~(2) because they are not absorbing; the closed wire plays no part.
 
 In \compat\ types, small sequents are characterised, at every focus. The single-point
@@ -3850,7 +3899,7 @@ Which foci of this paper does this concern? Those of
 Table~\ref{observation:table} carry over along the exponential.
 
 \begin{remark}[The foci along the exponential]\label{copying:rem-foci}
-For each of the seven foci $\foc$ of Table~\ref{observation:table}, the
+For each of the eight foci $\foc$ of Table~\ref{observation:table}, the
 focus $\tilde\foc$ of Table~\ref{copying:table-foci} accepts $e^s$ exactly
 when $\foc$ accepts $s$. The augmentation is multiplicative,
 $\aug(\sigma \cdot \sigma') = \aug(\sigma) \, \aug(\sigma')$, so
@@ -3860,7 +3909,8 @@ $s(\emptyconf)^k$, so $e^s(\emptyconf) = e^{s(\emptyconf)}$; and $e^s(E)
 $\emptyconf$ only if $s$ is. These facts give the rows of $\Fone$,
 $\Ffin$, $\FGoI$ and $\Fset$, and the other rows follow from
 Theorem~\ref{copying:thm-cfg}(4), as an exponential with finite weights
-determines its exponent. So, for a point $u$ and a test $x$ of an
+determines its exponent, and $e^s$ has finite weights only if $s$ has.
+So, for a point $u$ and a test $x$ of an
 interface $R$, $\foc((u + x)_R)$ holds exactly when $\tilde\foc(e^x \circ
 e^u)$ does, as $e^x \circ e^u = e^{(u + x)_R}$; and the exponential
 carries a \compat\ type $(R, U, X)$ at $\foc$ to the \compat\ type $(R,
@@ -3891,12 +3941,14 @@ $\FGoI$ & $1 < Z(\emptyconf) < \infty$\\
 $\Fset$ & $Z = \lambda \emptyconf$, $\lambda \in (1, \infty]$\\
 $\foc_+$ & $Z = e^{n \emptyconf}$, $n \ge 1$, or $Z = e^{[\nil]}$\\
 $\Fpow$ & $Z = e^{2^n \emptyconf}$, $n \ge 0$\\
+$\Frec$ & $Z = e^{K + \rec(K)}$, $K$ record-free\\
 \bottomrule
 \end{tabular}
 \caption{Foci on the scalars of $\Cfg$: $\tilde\foc$ accepts the
 exponential $e^s$ of a scalar $s$ exactly when the focus $\foc$ of
 Table~\ref{observation:table} accepts $s$
-(Remark~\ref{copying:rem-foci}); $n$ is an integer. Some of these foci
+(Remark~\ref{copying:rem-foci}); $n$ is an integer, and $K$ a
+configuration without literals. Some of these foci
 also accept scalars that are not exponentials, $\zs$ for
 $\widetilde{\Ffin}$ among them.}
 \label{copying:table-foci}

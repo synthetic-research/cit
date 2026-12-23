@@ -839,3 +839,6 @@ label = "copying:thm-one-sequent"
 
 [LOG-334]
 label = "copying:cor-intuitionistic"
+
+[LOG-335]
+label = "copying:rem-closure-focus"
