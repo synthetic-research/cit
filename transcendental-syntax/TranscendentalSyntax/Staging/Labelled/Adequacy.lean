@@ -183,9 +183,9 @@ theorem obligation_union_hide {W : EnrichedObject κ Symbol} {a : Literal Symbol
     (W.union (X.hide A)).Obligation a ↔ (W.union X).Obligation a := by
   rw [obligation_union, obligation_union, obligation_hide]
 
-theorem linkable_union_hide {W : EnrichedObject κ Symbol} {B : Symbol → Prop}
-    {a : Literal Symbol} : (W.union (X.hide A)).Linkable B a ↔ (W.union X).Linkable B a := by
-  unfold Linkable
+theorem required_union_hide {W : EnrichedObject κ Symbol} {B : Symbol → Prop}
+    {a : Literal Symbol} : (W.union (X.hide A)).Required B a ↔ (W.union X).Required B a := by
+  unfold Required
   constructor
   · rintro ⟨hB, b, hb, hab⟩
     exact ⟨hB, b, (obligation_union_hide X A).mp hb, hab⟩
@@ -271,7 +271,7 @@ theorem complete_expand {W : EnrichedObject κ Symbol}
   rw [hitem] at hz'
   cases hz'
   exact hnot (hε.complete o a (Interaction.literal_eq_some.mpr hz)
-    ((linkable_union_hide X A).mpr hlink))
+    ((required_union_hide X A).mpr hlink))
 
 /-- **Expansion preserves acceptance.** For `A ⊆ B`, the expansion of an accepted interaction
 over `W ⊎ Hide_A(X)` is accepted over `W ⊎ X`. -/
@@ -508,7 +508,7 @@ theorem complete_blockOf (hAB : ∀ s, A s → B s) {W : EnrichedObject κ Symbo
     rw [item_blockOf_of W.labels X.labels hs hsm p] at ho
     rw [union_labels]
     exact ho
-  have hlink' : (W.union X).Linkable B a := by
+  have hlink' : (W.union X).Required B a := by
     obtain ⟨hA, c, hc, hac⟩ := hlink
     exact ⟨hAB _ hA, c, obligation_union.mpr (Or.inr hc), hac⟩
   obtain ⟨l, hl, hol⟩ := Interaction.mem_endpoints.mp (hδ.complete _ a hoδ hlink')
@@ -579,7 +579,7 @@ theorem complete_of_complete_expand {W : EnrichedObject κ Symbol}
     (List.mem_map.mpr ⟨o, hun, rfl⟩)
   have hlab := item_labels_image hitem
   exact (Interaction.mem_unlinked.mp hun').2
-    (h _ a (Interaction.literal_eq_some.mpr hlab) ((linkable_union_hide X A).mp hlink))
+    (h _ a (Interaction.literal_eq_some.mpr hlab) ((required_union_hide X A).mp hlink))
 
 /-- **Acceptance comes back from the expansion.** An interaction over `W ⊎ Hide_A(X)`,
 admissible on `B`, whose expansion is accepted over `W ⊎ X`, is accepted. -/
