@@ -157,7 +157,8 @@ $u$ without literals fit every $c_k$, with the residual $E$. Hence:
 The outcome $\emptyconf$ of items~(2) and~(3) passes $\Fone$, $\Fe$ and
 $\Fset$.
 
-\subsubsection{Proof of Proposition~\ref{types:prop-tensor}}%
+\subsubsection{Proofs of Lemma~\ref{types:lem-transparent} and
+Proposition~\ref{types:prop-tensor}}%
 \label{types:app-tensor}
 
 Fix the focus. Every scalar lies on every interface, so the scalar
@@ -166,6 +167,39 @@ lies on $(R \otimes S)^* = R^* \otimes S^*$ and is also a test of $R
 \otimes S$: its tensor $y \otimes \zs = y + \zs = y$ with the zero test of
 $S$ (\compIII, Theorem ``A compact closed category''). Likewise a point
 $u$ of $R$ is the point $u + \zs$ of $R \otimes S$.
+
+\emph{Proof of Lemma~\ref{types:lem-transparent}.} The literals of a
+series on $S$, or on $S^*$, have one sign at each symbol, so no link joins
+two of them. So independent parts~(X3) give, for a test $z$ of $R$, read
+on $R \otimes S$, points $u$ of $R$ and $q$ of $S$, and a test $y$ of $S$,
+\begin{leftdisplay}
+z \circ (u + q) &= z \circ u + \lfree(q), & (z + y) \circ u &= z \circ u
+  + \lfree(y),
+\end{leftdisplay}
+with $u$ read on $R \otimes S$ in the second. For a morphism $f \colon R
+\to R \otimes S$ and a test $z$ of $R \otimes S$, $(z \circ f) \circ u = z
+\circ (f \circ u)$ (\compIII, Lemma ``Transfer''); so if a point $u$ of
+$R$ satisfies $X$ exactly when $f \circ u$ satisfies a closed predicate
+$Z$, the tests $z \circ f$, for $z$ in a test basis of $Z$, form a test
+basis of $X$, and $\tn_\foc(X) \le \tn_\foc(Z)$.
+
+(1) Let $f := \mathrm{id}_R \otimes p$, which sends $u$ to $u + p$
+(\compIII, Theorem ``A compact closed category'', and~(X3)). If $X(u)$,
+then $u + p$ satisfies $X + Y$, and so it satisfies $X \tp Y = \cl(X +
+Y)$. If not, some test $z$
+with $\pol(X)(z)$ fails $u$, as $X = \pol(\pol(X))$. It meets a sum $u' +
+q$, with $X(u')$ and $Y(q)$, in $z \circ u' + \lfree(q)$, which is
+accepted, as $q$ is absorbed; so $z$ satisfies $\pol(X + Y) = \pol(X \tp
+Y)$ (\compIII, Lemma ``Polars''(2)). It meets $u + p$ in $z \circ u +
+\lfree(p) = z \circ u$, which fails; so $u + p$ does not satisfy $X \tp
+Y$.
+
+(2) Let $f := \mathrm{id}_R \otimes \zs$, which sends $u$ to $u$, read on
+$R \otimes S$. The points of $X \tm Y = \pol(\pol(X) + \pol(Y))$ are those
+that pass every sum $z + y$ with $\pol(X)(z)$ and $\pol(Y)(y)$, and such a
+sum meets $u$ in $z \circ u + \lfree(y)$. If $X(u)$, this is accepted, as
+$y$ is absorbed. If not, some $z$ with $\pol(X)(z)$ fails $u$, and $z + s$
+meets $u$ in $z \circ u$, which fails. \qed
 
 \emph{Step 1: the literal-free part of a point of $V$.} For a point $v$ of
 $S$, all the literals of $v$ have the sign $+$, so no link joins two of
@@ -193,43 +227,11 @@ $\emptyconf$ add, and a number in $(0, \infty)$ plus one in $[0, \infty)$
 lies in $(0, \infty)$; at $\Fone$ and $\Fe$ nothing is added; and at
 $\Fset$, $\lambda_s \emptyconf + \lambda' \emptyconf = (\lambda_s +
 \lambda') \emptyconf$ with $\lambda_s + \lambda' \in (0, \infty]$ when
-$\lambda_s \in (0, \infty]$.
+$\lambda_s \in (0, \infty]$. So every point of $V$ is absorbed, and the
+point $\zs$ of $V$ has $\lfree(\zs) = \zs$; Lemma~\ref{types:lem-transparent}(1)
+gives $\tn_\foc(U) \le \tn_\foc(W)$.
 
-\emph{Step 2: the tests of $U$ are tests of $W$.} Let $y$ be a test of $R$
-with $\pol(U)(y)$, and let $U(u')$ and $V(v)$. The series $u' + y$ has no
-literal on $S$, and $v$ none on $R$, so independent parts~(X3) give
-\begin{leftdisplay}
-y \circ (u' + v) &= (u' + y + v)_{R \cup S} = (u' + y)_R + v_S = y \circ
-  u' + \lfree(v),
-\end{leftdisplay}
-with $y$ read as a test of $R \otimes S$. The outcome $y \circ u'$ passes,
-so $y \circ (u' + v)$ passes, by Step~1. So $y$ satisfies $\pol(U + V)$,
-which is $\pol(\cl(U + V)) = \pol(W)$ (\compIII, Lemma ``Polars''(2)).
-
-\emph{Step 3: $f$ sends exactly the points of $U$ into $W$.} Let $f :=
-\mathrm{id}_R \otimes \zs \colon R \to R \otimes S$, the series
-$\mathrm{id}_R + \zs = \mathrm{id}_R$; for a point $u$ of $R$, $f \circ u$
-is $u$, read as the point $u + \zs$ of $R \otimes S$ (\compIII, Theorem
-``A compact closed category''). If $U(u)$, then $u + \zs$ is a sum with
-$U(u)$ and $V(\zs)$, and it satisfies $\cl(U + V) = W$. If $U(u)$ fails,
-then, as $U = \pol(\pol(U))$, some test $y$ with $\pol(U)(y)$ fails $u$.
-By Step~2, $y$ satisfies $\pol(W)$; and $y \circ (u + \zs) = y \circ u +
-\lfree(\zs) = y \circ u$, by the computation of Step~2 with $v := \zs$,
-fails. So $u + \zs$ does not satisfy $\pol(\pol(W))$, and not $W$, as $W
-\le \cl(W)$. Hence, for every point $u$ of $R$,
-\begin{leftdisplay}
-U(u) &\iff W(f \circ u).
-\end{leftdisplay}
-
-\emph{Step 4: transfer.} Let $X$ be a test basis of $W$, and $X'$ the set
-of the tests $y \circ f$ of $R$, for $y$ in $X$; it has at most the
-cardinality of $X$. For a point $u$ of $R$ and a test $y$ of $R \otimes
-S$, $(y \circ f) \circ u = y \circ (f \circ u)$ (\compIII, Lemma
-``Transfer''). So $u$ satisfies $\pol(X')$ exactly when $f \circ u$
-satisfies $\pol(X) = W$, that is, by Step~3, exactly when $U(u)$. So $X'$
-is a test basis of $U$, and $\tn_\foc(U) \le \tn_\foc(W)$.
-
-\emph{Step 5: the formula.} With $\alpha$ interpreted by $\ival{U}{U}$ and
+\emph{Step 2: the formula.} With $\alpha$ interpreted by $\ival{U}{U}$ and
 $\beta$ by $\ival{V}{V}$, both \tgt\ as $U$ and $V$ are closed
 (\compIII, Theorem ``Interval representation''(4)), the leaves of $\alpha
 \tp \beta$ stand for these types at the symbols $\sy a$ and $\sy b$, and
@@ -581,73 +583,36 @@ of $w$ in Case~II. So $w$ fails the lift, against the choice of $w$.
 Hence $w$ passes every test of $\pol(W)$, and $W(w)$: the at most $mn +
 2m + 2n$ tests form a test basis of $W$.
 
-\emph{Three merges.} In the main case $m, n \ge 1$, as an empty $X$
+\emph{One merge.} In the main case $m, n \ge 1$, as an empty $X$
 would make $U$ true and so $\pol(U)$ false, since an impossible point
 passes no test. Let $L_i$ and $L'_j$ be the marked lifts of $x_i$ and of
 $y_j$, and $M_{ij}$ the lift of $x_i$ and $y_j$ without plain terms. As
-in admissibility,
+in admissibility, $D(L_i) = D(x_i) \oplus C_S$ and $C(L_i) = D(L_i) \cup
+\{0\}$. Let $L^\circ_i$ be $L_i$ without its clause $\emptyconf$; it has
+the cones of $L_i$, no weight at $\emptyconf$, and no clause without
+literals. Read on $R \otimes S$, the test $x_i$ has the cones $C(x_i)
+\oplus 0$ and $D(x_i) \oplus 0$, where $0$ is the zero vector on $S$. As
+$D(x_i)$ is closed under sums and under adding vectors of $C(x_i)$, and $0
+\in C_S$, the set $D(L_i)$ contains $D(x_i) \oplus 0$, and adding a vector
+of $D(x_i) \oplus 0$ or of $C(x_i) \oplus 0$ to a vector of $D(L_i)$ gives
+one of $D(L_i)$; so, by the cones of sums,
 \begin{leftdisplay}
-&D(L_i) = D(x_i) \oplus C_S, \qquad C(L_i) = D(L_i) \cup \{0\},\\
-&D(M_{ij}) = \emptyset, \qquad C(M_{ij}) = C(x_i) \oplus C(y_j),
+D(x_i + L^\circ_i) &= D(L_i), & C(x_i + L^\circ_i) &= \bigl(C(x_i)
+  \oplus 0\bigr) \cup D(L_i),
 \end{leftdisplay}
-and likewise for $L'_j$; these tests are not impossible and have the
-weight $1$ at $\emptyconf$. Read on $R \otimes S$, the test $x_i$ has the
-cones $C(x_i) \oplus 0$ and $D(x_i) \oplus 0$, where $0$ is the zero
-vector on $S$. Recall that a cone $D$ is closed under adding vectors of
-the cone $C$ of the same series, so that $D(x_i) + C(x_i) = D(x_i)$.
-\begin{enumerate}
-\item[(M1)] By the cones of sums, $D(L_i + M_{ij}) = D(L_i) + C(M_{ij}) =
-  (D(x_i) + C(x_i)) \oplus (C_S + C(y_j)) = D(L_i)$, and $C(L_i +
-  M_{ij}) = C(L_i) \cup C(M_{ij})$, as $C(L_i) + C(M_{ij})$ is the union
-  of $C(M_{ij})$ and $D(L_i) + C(M_{ij}) = D(L_i)$. The sum is not
-  impossible and has the weight $2$ at $\emptyconf$. So, by
-  Lemma~\ref{types:lem-verdict}, a point passes $L_i + M_{ij}$ exactly
-  when it passes $L_i$ and $M_{ij}$. The same holds for $L'_j + M_{ij}$.
-\item[(M2)] If $x_i(\emptyconf) > 0$, a point $w$ that passes $L_i$ and
-  some $M_{ij}$ passes $x_i$, by Lemma~\ref{types:lem-verdict}: neither $w$
-  nor $x_i$ is impossible; $C(w)$ misses $D(L_i)$, which contains $D(x_i)
-  \oplus 0$; $D(w)$ misses $C(M_{ij})$, which contains $C(x_i) \oplus 0$; and
-  $x_i(\emptyconf) > 0$. The same holds for $y_j$.
-\item[(M3)] If $x_i(\emptyconf) = 0$, let $L^\circ_i$ be $L_i$ without
-  its clause $\emptyconf$; it has the cones of $L_i$. By the cones of
-  sums, as $D(x_i) \oplus 0 \subseteq D(L_i)$ and $C(x_i) + D(x_i) =
-  D(x_i)$, the test $x_i + L^\circ_i$ has
-  \begin{leftdisplay}
-  D(x_i + L^\circ_i) &= D(L_i), & C(x_i + L^\circ_i) &= \bigl(C(x_i)
-    \oplus 0\bigr) \cup D(L_i),
-  \end{leftdisplay}
-  and no weight at $\emptyconf$. By Lemma~\ref{types:lem-verdict}, to
-  pass $x_i + L^\circ_i$, and to pass both $x_i$ and $L_i$, a point $w$
-  must not be impossible and must have a cone $C(w)$ that misses
-  $D(L_i)$, and so $D(x_i) \oplus 0$. Under these conditions, $D(w)$
-  misses $C(x_i + L^\circ_i)$ exactly when it misses $C(x_i) \oplus 0$
-  and $C(L_i)$, and $C(w)$ meets $C(x_i + L^\circ_i)$ outside $0$
-  exactly when it meets $C(x_i) \oplus 0$ there. So a point passes $x_i
-  + L^\circ_i$ exactly when it passes $x_i$ and $L_i$. The same holds
-  for $y_j$.
-\end{enumerate}
-
-\emph{Counting.} Each step below keeps the polar of the set of tests.
-For $m, n \ge 2$, replace by its sum each of the pairs
-\begin{leftdisplay}
-&L_1 \text{ and } M_{12}, \qquad L_i \text{ and } M_{i1} \text{ for } 2
-  \le i \le m,\\
-&L'_1 \text{ and } M_{11}, \qquad L'_j \text{ and } M_{2j} \text{ for } 2
-  \le j \le n,
-\end{leftdisplay}
-by~(M1); these $m + n$ tests $M_{ij}$ are distinct. Then drop each $x_i$
-and each $y_j$ with a positive weight at $\emptyconf$, by~(M2), as a
-point that passes the remaining tests passes $L_i$ and $M_{i1}$, and
-$L'_j$ and $M_{1j}$, by~(M1). What remains is $mn$ tests, the $M_{ij}$
-with or without a marked lift added, and at most $m + n$ tests $x_i$ and
-$y_j$. For $m = 1$, replace $L'_j$ and $M_{1j}$ by their sum for each
-$j$, and drop each $y_j$ with a positive weight at $\emptyconf$, as
-before; then drop $x_1$ by~(M2) if $x_1(\emptyconf) > 0$, and otherwise
-replace $x_1$ and $L_1$ by $x_1 + L^\circ_1$, by~(M3). What remains is
-$n$ sums, one test for $x_1$ and $L_1$, and at most $n$ tests $y_j$, so
-at most $2n + 1 = mn + m + n$ tests. The case $n = 1$ is the same, with
-the roles of $R$ and $S$ exchanged. Hence $\tn_{\Fset}(W) \le mn + m +
-n$.
+and $x_i + L^\circ_i$ is not impossible and has the weight
+$x_i(\emptyconf)$ at $\emptyconf$. By Lemma~\ref{types:lem-verdict}, to
+pass $x_i + L^\circ_i$, and to pass both $x_i$ and $L_i$, whose weight
+$1$ at $\emptyconf$ settles its last condition, a point $w$ must not be
+impossible, and $C(w)$ must miss $D(L_i)$, and so $D(x_i) \oplus 0$.
+Under these conditions $D(w)$ misses $C(x_i + L^\circ_i)$ exactly when it
+misses $C(x_i) \oplus 0$ and $C(L_i)$, and $C(w)$ meets $C(x_i +
+L^\circ_i)$ outside $0$ exactly when it meets $C(x_i) \oplus 0$ there;
+with $w(\emptyconf) > 0$ or $x_i(\emptyconf) > 0$ as the alternative on
+both sides, a point passes $x_i + L^\circ_i$ exactly when it passes $x_i$
+and $L_i$. The same holds for $y_j + L'^\circ_j$. So the $mn + m + n$
+tests $x_i + L^\circ_i$, $y_j + L'^\circ_j$ and $M_{ij}$ have the polar of
+the $mn + 2m + 2n$ tests above, and $\tn_{\Fset}(W) \le mn + m + n$.
 
 \emph{The bound is attained.} Let $m, n \ge 1$, and let $R$, $S$, the
 ground terms $c_i$ and $d_j$, the tests $x_i$ and $y_j$, the vectors $e_i$
@@ -842,94 +807,8 @@ without literals of the test meet it. So $V$ is the polar of the two
 tests, $\ival{V}{V}$ is finitely presented, and its points have no
 literals.
 
-\emph{Step 3: the tests of the tensor.} Let $W := U \tp V$; by stability,
-$\pol(W) = \pol(\{p_j + \beta \emptyconf : j = 0, 1, 2\})$. The points
-used below have their literals on $\sy a$, with arguments among $c_0$,
-$c_1$ and $c_2$, so a clause of a test with a literal on $\sy b$ meets
-none of them. For a clause $E$ of a test whose literals are on $\sy a$,
-an \emph{assignment} gives each literal of $E$ one of $c_0$, $c_1$ and
-$c_2$, such that one substitution maps each argument to the term it is
-given. In an accepted interaction with such a point, each instance of $E$
-has the assignment read from the ground literals it is linked to, and an
-isomorphism, which keeps positions and the clauses of the point, keeps
-it. So the test can be replaced by the sum, over the clauses $E$ and
-their assignments, of the ground clause of the assignment with the
-weight of $E$: the classes and their groups do not change. At $\Fone$ we
-erase plain terms. At $\Fe$, a clause with a plain term and an
-assignment would meet $p_j$, whose three coordinates have positive
-weights, in a class with a plain term in its residual; so a test of $W$
-has none. Thus a test $T$ of $W$ acts on these points as a test
-polynomial $Q_T$, with a constant term $\kappa_T$. Against $p_j + \beta
-\emptyconf$ it gives $\beta + s_j + Q_T(g_j) = 1$, so $Q_T(g_j) = t_j$,
-and the columns of the monomials of $Q_T$, with the column $v(1)$ for
-$\kappa_T$, weighted by the coefficients, add up to $\lambda v(16)$. The
-functional
-\begin{leftdisplay}
-\Lambda(a_0, a_1, a_2) &:= 256\, a_0 - 32\, a_1 + a_2, \qquad \Lambda(v(z))
-  = (z - 16)^2,
-\end{leftdisplay}
-vanishes at $\lambda v(16)$, is $225$ at $v(1)$, and is nonnegative on
-every column; as each coordinate of the sum is finite, $\Lambda$ may be
-applied term by term, and every term vanishes. So $\kappa_T = 0$, and
-every monomial of $Q_T$ with a nonzero coefficient has $\epsilon = 1$: it
-is $X$, $Y$ or $Z^4$. Their coefficients $x$, $y$ and $z$ satisfy $x + y
-+ z = 1$, as $Z^4$ takes the value $d_j^4 = t_j$. Conversely every such
-triple gives a test of $W$.
-
-\emph{Step 4: realising polynomials.} For polynomials $F$ and $H$ in $X$
-and $Y$ with nonnegative finite coefficients and $F(0, 0) = 0$, let $w(F,
-H)$ be the point that gives the clause of $i$ literals $\sy a^+(c_0)$ and
-$k$ literals $\sy a^+(c_1)$ the coefficient of $X^i Y^k$ in $F$, and the
-same clause with one more literal $\sy a^+(c_2)$ the coefficient of $X^i
-Y^k$ in $H$. Against the test $x X + y Y + z Z^4$, a clause from $F$ is
-the centre of a star of leaves $X$ and $Y$; a clause from $H$ is linked,
-through its one literal on $c_2$, to an instance of $Z^4$, which is linked
-to four such clauses, each with its leaves, and to nothing else. These
-trees have trivial groups, and summing over the clauses at each
-position, the test meets $w(F, H)$ in
-\begin{leftdisplay}
-\bigl(F(x, y) + z\, H(x, y)^4\bigr) \emptyconf.
-\end{leftdisplay}
-By Step~3 this holds for every test of $W$.
-
-\emph{Step 5: exact identities.} Let $h_j := (\frac{1}{4})_j / j!$, the
-coefficients of $(1 - t)^{-1/4}$, with the rising factorial $(\frac14)_j$
-and $(\frac14)_0 := 1$; let $H_N(t) := \sum_{j=0}^{N} h_j t^j$ and $F_N(t)
-:= 1 - (1 - t) H_N(t)^4$, for $N \ge 1$. From $(j + 1) h_{j+1} = (j +
-\frac14) h_j$,
-\begin{leftdisplay}
-(1 - t) H_N'(t) - \tfrac14 H_N(t) &= -\bigl(N + \tfrac14\bigr) h_N
-  t^N,\\
-F_N'(t) &= (4N + 1)\, h_N t^N H_N(t)^3.
-\end{leftdisplay}
-All the coefficients of $H_N^3$ of degrees $0$ to $3N$ are positive, and
-$F_N(0) = 0$; so $F_N$ has nonnegative coefficients, positive exactly in
-the degrees $N + 1$ to $4N + 1$. By Step~4, with $t := x + y$ and $z = 1
-- t$, the point $w(F_N(X + Y), H_N(X + Y))$ meets every test of $W$ in
-$(F_N(t) + (1 - t) H_N(t)^4) \emptyconf = \emptyconf$, so it satisfies
-$W$.
-
-\emph{Step 6: no finite test basis.} Let $T_1, \dots, T_p$ be tests of
-$W$, with the triples $(x_i, y_i, z_i)$. Let $r$ be the number of the
-pairs $(x_i, y_i) \ne (0, 0)$, choose $N$ with $N + 1 \ge 2r$, and let
-\begin{leftdisplay}
-J(X, Y) &:= (X + Y)^{N + 1 - 2r} \prod_{(x_i, y_i) \ne (0, 0)} (y_i X -
-  x_i Y)^2,
-\end{leftdisplay}
-a nonzero homogeneous polynomial of degree $N + 1$, nonnegative for
-nonnegative arguments, which vanishes at every pair $(x_i, y_i)$. It is
-positive at some $(x, y)$ with $x, y > 0$ and $x + y < 1$, off the
-finitely many lines on which it vanishes. Every monomial of degree $N + 1$
-has a positive coefficient in $F_N(X + Y)$, so $F := F_N(X + Y) +
-\epsilon J$ has nonnegative coefficients for a small $\epsilon > 0$. The
-point $w(F, H_N(X + Y))$ meets each $T_i$ in $\emptyconf$, and the test $x
-X + y Y + (1 - x - y) Z^4$ of $W$ in $(1 + \epsilon J(x, y))
-\emptyconf$, which fails. So $\pol(\{T_1, \dots, T_p\}) \ne W$. This
-covers $p = 0$, with $J = (X + Y)^{N + 1}$.
-
-\emph{Literals on both atoms.} The points of $V$ have no literals. The
-argument runs again with a literal on $\sy b$, in Steps~2$'$ to~6$'$. Let
-$c$ be a ground term and
+\emph{Literals on both atoms.} The points of $V$ have no literals. Let $c$
+be a ground term and
 \begin{leftdisplay}
 q &:= \tfrac14\, \emptyconf + [\sy b^+(c)],
 \end{leftdisplay}
@@ -953,68 +832,120 @@ argument other than $c$, and linked literal by literal to the clause of
 $y_\infty$ with the same arguments in the same order, it gives a class of
 the weight $\infty$. At $\Fe$ a marked clause of this kind would leave a
 residual other than $\emptyconf$ against $y_\mu$; at $\Fone$ we erase.
-Let $W_m$ be the total weight of the clauses $[\sy b^+(c)^m]$ of $u$, or
-of its erasure. Against $y_\mu$, the classes with literals are one such
-clause with an instance of $[\sy b^-(c)]$ at each of its $m$ literals,
-with trivial groups, so the reading is $\frac34 - \mu + \frac14 + \sum_m
-W_m \mu^m$. It is $1$ at $\mu_1$ and at $\mu_2$, so $g(\mu) := \sum_m W_m
-\mu^{m-1}$ takes the value $1$ twice; as $g$ is strictly increasing on
-$(0, \frac34]$ when some $W_m$ with $m \ge 2$ is positive, $W_m = 0$ for
-$m \ge 2$ and $W_1 = 1$. So $u = q$ at $\Fe$, and the erasure of $u$ is
+Let $\omega_m$ be the total weight of the clauses $[\sy b^+(c)^m]$ of $u$,
+or of its erasure. Against $y_\mu$, the classes with literals are one
+such clause with an instance of $[\sy b^-(c)]$ at each of its $m$
+literals, with trivial groups, so the reading is $\frac34 - \mu + \frac14
++ \sum_m \omega_m \mu^m$. It is $1$ at $\mu_1$ and at $\mu_2$, so $g(\mu)
+:= \sum_m \omega_m \mu^{m-1}$ takes the value $1$ twice; as $g$ is
+strictly increasing on $(0, \frac34]$ when some $\omega_m$ with $m \ge 2$
+is positive, $\omega_m = 0$ for $m \ge 2$ and $\omega_1 = 1$. So $u = q$
+at $\Fe$, and the erasure of $u$ is
 $q$ at $\Fone$; every such point passes every test that $q$ passes, by
 Lemma~\ref{lem:erasure}(3). So $V'$ is the polar of the four tests,
 $\ival{V'}{V'}$ is finitely presented, and every point of $V'$ has a
 literal, as every point of $U$ has.
 
-\emph{Step 3$'$: the tests of the tensor.} Let $W' := U \tp V'$, so that
-$\pol(W') = \pol(\{p_j + q : j = 0, 1, 2\})$. Replace a test by the sum
-of the ground clauses of its assignments, as in Step~3, where a literal on
-$\sy b$ is now given the term $c$; at $\Fe$ a marked clause with an
-assignment meets $p_j + q$, all of whose coordinates have positive
-weights, in a class with a plain term in its residual. So a test $T$ of
-$W'$ acts on the points used below as a polynomial $\tilde Q_T$ in $X$,
-$Y$, $Z$ and a fourth variable $B$, for the literal $\sy b^-(c)$, with a
-constant term $\kappa_T$. Against $p_j + q$ each class with literals has
-one instance of a clause of $T$, every other instance being linked to
-it, with the clauses $[\sy b^+(c)]$ of the weight $1$ at its literals
-$B$, so $\tilde Q_T(g_j, 1) = t_j$. The monomial $X^i Y^k
-Z^l B^m$ takes at the three points the column $\lambda^\epsilon
-v(16^\epsilon)$, with $\epsilon = i + k + l/4$ as before, and the
-functional $\Lambda$ of Step~3 removes every monomial with $\epsilon \ne
-1$, among them $\kappa_T$ and the powers of $B$. So
+\emph{Step 3: the tests of the tensor.} The rest of the argument treats
+$V$ and $V'$ together. For $b \in \{0, 1\}$ let $q_b := \frac14\,
+\emptyconf + b\, [\sy b^+(c)]$, so that $V = \cl\eqto{q_0}$ and $V' =
+\cl\eqto{q_1}$, and let $W_b := U \tp \cl\eqto{q_b}$; by stability,
+$\pol(W_b) = \pol(\{p_j + q_b : j = 0, 1, 2\})$. The points used below
+have their literals on $\sy a$, with arguments among $c_0$, $c_1$ and
+$c_2$, and, when $b = 1$, on $\sy b$, with the argument $c$; when $b =
+0$, a clause of a test with a literal on $\sy b$ meets none of them, and
+we leave such clauses out. For a clause $E$ of a test, an
+\emph{assignment} gives each literal of $E$ on $\sy a$ one of $c_0$, $c_1$
+and $c_2$, and each literal on $\sy b$ the term $c$, such that one
+substitution maps each argument to the term it is given. In an accepted
+interaction with such a point, each instance of $E$ has the assignment
+read from the ground literals it is linked to, and an isomorphism, which
+keeps positions and the clauses of the point, keeps it. So the test can
+be replaced by the sum, over the clauses $E$ and their assignments, of
+the ground clause of the assignment with the weight of $E$: the classes
+and their groups do not change. At $\Fone$ we erase plain terms. At
+$\Fe$, a clause with a plain term and an assignment would meet $p_j +
+q_b$, all of whose coordinates have positive weights, in a class with a
+plain term in its residual; so a test of $W_b$ has none. Thus a test $T$
+of $W_b$ acts on these points as a polynomial $Q_T$ in $X$, $Y$, $Z$ and,
+when $b = 1$, a fourth variable $B$, for the literal $\sy b^-(c)$, with a
+constant term $\kappa_T$. Against $p_j + q_b$ each class with literals has
+one instance of a clause of $T$, every other instance being linked to it,
+with the clauses $[\sy b^+(c)]$ of the weight $1$ at its literals $B$; so
+$\beta + s_j + Q_T(g_j, b) = 1$, that is, $Q_T(g_j, b) = t_j$, where $b$
+is read for $B$. The monomial $X^i Y^k Z^l B^m$ takes at the three points
+the column $\lambda^\epsilon v(16^\epsilon)$, with $\epsilon := i + k +
+l/4$ as in Step~1, and the columns of the monomials of $Q_T$, with the
+column $v(1)$ for $\kappa_T$, weighted by the coefficients, add up to
+$\lambda v(16)$. The functional
 \begin{leftdisplay}
-\tilde Q_T &= \sum_{m \ge 0} (x_m X + y_m Y + z_m Z^4) B^m,
+\Lambda(a_0, a_1, a_2) &:= 256\, a_0 - 32\, a_1 + a_2, \qquad \Lambda(v(z))
+  = (z - 16)^2,
 \end{leftdisplay}
-and the totals $\tilde x := \sum_m x_m$, $\tilde y$ and $\tilde z$
-satisfy $\tilde x + \tilde y + \tilde z = 1$. Conversely, the test $x X
-+ y Y + (1 - x - y) Z^4$ of Step~3, for $x, y \ge 0$ with $x + y \le 1$,
-meets $p_j + q$ in $s_j + \frac14 + t_j = 1$, so it is a test of $W'$.
+vanishes at $\lambda v(16)$, is $225$ at $v(1)$, and is nonnegative on
+every column; as each coordinate of the sum is finite, $\Lambda$ may be
+applied term by term, and every term vanishes. So $\kappa_T = 0$, and
+every monomial of $Q_T$ with a nonzero coefficient has $\epsilon = 1$: it
+is $X B^m$, $Y B^m$ or $Z^4 B^m$, with $m = 0$ when $b = 0$. The totals
+$x$, $y$ and $z$ of their coefficients satisfy $x + y + z = 1$, as $Z^4$
+takes the value $d_j^4 = t_j$. Conversely, the test $x X + y Y + (1 - x -
+y) Z^4$, for $x, y \ge 0$ with $x + y \le 1$, meets $p_j + q_b$ in $\beta
++ s_j + t_j = 1$, so it is a test of $W_b$.
 
-\emph{Step 4$'$: readings.} Against $w(F, H) + q$, the classes are the
-trees of Step~4, with a clause $[\sy b^+(c)]$ of the weight $1$ at each
-literal $B$, and trivial groups. The leaves at the literals $\sy
-a^+(c_0)$ of a clause of the point add up to $\tilde x$ each, those at
-$\sy a^+(c_1)$ to $\tilde y$, and a clause $Z^4 B^m$ with its four
-clauses of $H$ to $z_m H(\tilde x, \tilde y)^4$. So $T$ meets $w(F, H) +
-q$ in
+\emph{Step 4: realising polynomials.} For polynomials $F$ and $H$ in $X$
+and $Y$ with nonnegative finite coefficients and $F(0, 0) = 0$, let $w(F,
+H)$ be the point that gives the clause of $i$ literals $\sy a^+(c_0)$ and
+$k$ literals $\sy a^+(c_1)$ the coefficient of $X^i Y^k$ in $F$, and the
+same clause with one more literal $\sy a^+(c_2)$ the coefficient of $X^i
+Y^k$ in $H$. Against a test $T$ of $W_b$, read as in Step~3, a clause of
+$w(F, H)$ from $F$ is linked, at each of its literals, to an instance of
+a clause $X B^m$ or $Y B^m$, its leaves; a clause from $H$ is linked,
+through its one literal on $c_2$, to an instance of a clause $Z^4 B^m$,
+which is linked
+to four such clauses, each with its leaves, and to nothing else; and each
+literal $B$ is linked to a clause $[\sy b^+(c)]$ of $q_1$, of the weight
+$1$. These trees have trivial groups, and summing over the clauses at each
+position, $T$ meets $w(F, H) + q_b$ in
 \begin{leftdisplay}
-\bigl(\tfrac14 + F(\tilde x, \tilde y) + \tilde z\, H(\tilde x, \tilde
-  y)^4\bigr) \emptyconf.
+\bigl(\tfrac14 + F(x, y) + z\, H(x, y)^4\bigr) \emptyconf.
 \end{leftdisplay}
 
-\emph{Step 5$'$: a point of the tensor.} With $t := \tilde x + \tilde y$,
-the point $w(\frac34 F_N(X + Y), (\frac34)^{1/4} H_N(X + Y)) + q$ meets
-every test of $W'$ in $(\frac14 + \frac34 (F_N(t) + (1 - t) H_N(t)^4))
-\emptyconf = \emptyconf$, so it satisfies $W'$.
+\emph{Step 5: exact identities.} Let $h_j := (\frac{1}{4})_j / j!$, the
+coefficients of $(1 - t)^{-1/4}$, with the rising factorial $(\frac14)_j$
+and $(\frac14)_0 := 1$; let $H_N(t) := \sum_{j=0}^{N} h_j t^j$ and $F_N(t)
+:= 1 - (1 - t) H_N(t)^4$, for $N \ge 1$. From $(j + 1) h_{j+1} = (j +
+\frac14) h_j$,
+\begin{leftdisplay}
+(1 - t) H_N'(t) - \tfrac14 H_N(t) &= -\bigl(N + \tfrac14\bigr) h_N
+  t^N,\\
+F_N'(t) &= (4N + 1)\, h_N t^N H_N(t)^3.
+\end{leftdisplay}
+All the coefficients of $H_N^3$ of degrees $0$ to $3N$ are positive, and
+$F_N(0) = 0$; so $F_N$ has nonnegative coefficients, positive exactly in
+the degrees $N + 1$ to $4N + 1$. By Step~4, with $t := x + y$ and $z = 1
+- t$, the point $w(\frac34 F_N(X + Y), (\frac34)^{1/4} H_N(X + Y)) + q_b$
+meets every test of $W_b$ in $(\frac14 + \frac34 (F_N(t) + (1 - t)
+H_N(t)^4)) \emptyconf = \emptyconf$, so it satisfies $W_b$.
 
-\emph{Step 6$'$: no finite test basis.} Given tests $T_1, \dots, T_p$ of
-$W'$, take $J$ as in Step~6 for the pairs $(\tilde x_i, \tilde y_i)$, and
-$F := \frac34 F_N(X + Y) + \epsilon J$ with a small $\epsilon > 0$. The
-point $w(F, (\frac34)^{1/4} H_N(X + Y)) + q$ meets each $T_i$ in
-$\emptyconf$, and the test $x X + y Y + (1 - x - y) Z^4$ of $W'$ in $(1 +
-\epsilon J(x, y)) \emptyconf$, which fails where $J(x, y) > 0$. So $W'$
-has no finite test basis, while every point of $U$ and of $V'$ has a
-literal. \qed
+\emph{Step 6: no finite test basis.} Let $T_1, \dots, T_p$ be tests of
+$W_b$, with the triples $(x_i, y_i, z_i)$. Let $r$ be the number of the
+pairs $(x_i, y_i) \ne (0, 0)$, choose $N$ with $N + 1 \ge 2r$, and let
+\begin{leftdisplay}
+J(X, Y) &:= (X + Y)^{N + 1 - 2r} \prod_{(x_i, y_i) \ne (0, 0)} (y_i X -
+  x_i Y)^2,
+\end{leftdisplay}
+a nonzero homogeneous polynomial of degree $N + 1$, nonnegative for
+nonnegative arguments, which vanishes at every pair $(x_i, y_i)$. It is
+positive at some $(x, y)$ with $x, y > 0$ and $x + y < 1$, off the
+finitely many lines on which it vanishes. Every monomial of degree $N + 1$
+has a positive coefficient in $F_N(X + Y)$, so $F := \frac34 F_N(X + Y) +
+\epsilon J$ has nonnegative coefficients for a small $\epsilon > 0$. The
+point $w(F, (\frac34)^{1/4} H_N(X + Y)) + q_b$ meets each $T_i$ in
+$\emptyconf$, and the test $x X + y Y + (1 - x - y) Z^4$ of $W_b$ in $(1 +
+\epsilon J(x, y)) \emptyconf$, which fails. So $\pol(\{T_1, \dots, T_p\})
+\ne W_b$. This covers $p = 0$, with $J = (X + Y)^{N + 1}$. So neither
+$U \tp V$ nor $U \tp V'$ is finitely based, while every point of $U$ and
+of $V'$ has a literal. \qed
 
 \subsubsection{Proof of Proposition~\ref{types:prop-dual-atoms}}%
 \label{types:app-dual-atoms}
@@ -1096,32 +1027,12 @@ scalar-free on both sides.
 
 \emph{Step 3: transparent factors.} Let $X$ and $Y$ be closed predicates
 on the points of disjoint interfaces $R$ and $S$, with $Y$ scalar-free on
-both sides, and let $Z$ be $X \tp Y$ or $X \tm Y$. We find a morphism $f
-\colon R \to R \otimes S$ such that a point $u$ of $R$ satisfies $X$
-exactly when $f \circ u$ satisfies $Z$. Then, for a test basis $B$ of
-$Z$, the tests $z \circ f$, for $z \in B$, form a test basis of $X$, by
-transfer, as in Step~4 of Appendix~\ref{types:app-tensor}; so
-$\tn_{\Fset}(X) \le \tn_{\Fset}(Z)$.
-
-For $Z = X \tp Y$, let $p$ be a scalar-free point that satisfies $Y$, and
-$f := \mathrm{id}_R \otimes p$, which sends a point $u$ to $u + p$
-(\compIII, Section ``Polars and closure''). If $X(u)$, then $u + p$
-satisfies $X + Y$, and so $Z$. If not, some test $x$ with $\pol(X)(x)$
-fails $u$, as $X = \pol(\pol(X))$. Read $x$ as a test of $R \otimes S$,
-its sum with the zero test of $S$. It meets a sum $u' + q$, with $X(u')$
-and $Y(q)$, in $x \circ u' + \lfree(q)$, which is accepted, as
-$\lfree(q)$ is a multiple of $\emptyconf$; so $x$ satisfies $\pol(X + Y)
-= \pol(Z)$. It meets $u + p$ in $x \circ u + \lfree(p) = x \circ u$,
-which fails; so $u + p$ does not satisfy $Z$.
-
-For $Z = X \tm Y$, let $s$ be a scalar-free test that satisfies
-$\pol(Y)$, and $f := \mathrm{id}_R \otimes \zs$, which sends $u$ to $u$,
-read as a point of $R \otimes S$. The points of $Z$ are those that pass
-every sum $x + y$ with $\pol(X)(x)$ and $\pol(Y)(y)$, and such a sum
-meets $u$ in $x \circ u + \lfree(y)$. If $X(u)$, this is accepted, as
-$\lfree(y)$ is a multiple of $\emptyconf$. If not, some $x$ with
-$\pol(X)(x)$ fails $u$, and $x + s$ meets $u$ in $x \circ u$, which
-fails; so $u$ does not satisfy $Z$.
+both sides. By Step~2, no point that satisfies $Y$ and no test that
+satisfies $\pol(Y)$ is impossible, so their literal-free parts are
+multiples of $\emptyconf$, which are absorbed at $\Fset$. So
+Lemma~\ref{types:lem-transparent}, with a scalar-free point of $Y$ in~(1)
+and a scalar-free test of $\pol(Y)$ in~(2), gives $\tn_{\Fset}(X) \le
+\tn_{\Fset}(X \tp Y)$ and $\tn_{\Fset}(X) \le \tn_{\Fset}(X \tm Y)$.
 
 \emph{Step 4: the formula.} In an interpretation by \tgt\ types, every
 subformula $\psi$ stands for a \tgt\ type $\ival{Y_\psi}{Y_\psi}$ on the
@@ -1402,41 +1313,64 @@ ground point clause with the count vector $\gamma$, without and with the
 plain term $\nil$, all of the weight $1$.
 
 \begin{lemma}[Covering conditions]\label{types:lem-covering}
-Let $v$ be a finite flat point with $v(\emptyconf) > 0$, and $K := C(v)$.
-A set $X$ of tests has $\pol(X) = \cl\eqto{v}$ exactly when:
+Let $v$ be a finite flat point, $K := C(v)$, and, for $e = (t, t') \in
+\gr(v)$, let $\rho_e$ be the set of the nonnegative rational multiples of
+$e_{\sy a, t} + e_{\sy b, t'}$. A set $X$ of tests has $\pol(X) =
+\cl\eqto{v}$ exactly when:
 \begin{enumerate}
 \item[(R0)] no test of $X$ is impossible, and $D(x) \cap K = \emptyset$
-  for each $x \in X$;
+  for each $x \in X$, and, when $v(\emptyconf) = 0$, $x(\emptyconf) > 0$
+  or $C(x) \cap K \ne \{0\}$;
 \item[(R1)] each integral vector outside $K$ lies in $D(x)$ for some $x
   \in X$;
-\item[(R2)] some $x \in X$ has $x(\emptyconf) = 0$ and $C(x) \cap K =
-  \{0\}$;
+\item[(R2)] when $v(\emptyconf) > 0$, some $x \in X$ has $x(\emptyconf) =
+  0$ and $C(x) \cap K = \{0\}$; when $v(\emptyconf) = 0$, for each $e \in
+  \gr(v)$ some $x_e \in X$ has $x_e(\emptyconf) = 0$ and $C(x_e) \cap K =
+  \rho_e$;
 \item[(R3)] each integral vector of $K$ other than $0$ lies in $C(x)$ for
   some $x \in X$.
 \end{enumerate}
-If moreover $X$ is finite, some $x^+ \in X$ has $D(x^+)$ disjoint from
-the linear span of $K$.
+The tests $x_e$ are distinct, so a test basis has at least $|\gr(v)|$
+tests when $v(\emptyconf) = 0$. If moreover $X$ is finite, some $x^+ \in
+X$ has $D(x^+)$ disjoint from the linear span of $K$.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-By Theorem~\ref{types:order-fset}, $\cl\eqto{v}$ is the set of the points
-$u$ that are not impossible and have $u(\emptyconf) > 0$, $D(u) =
-\emptyset$ and $C(u) \subseteq K$; and, by
-Lemma~\ref{types:lem-verdict}, a test passes $v$ exactly when it is not
-impossible and its cone $D$ misses $K$. Let $\pol(X) = \cl\eqto{v}$. The
-tests of $X$ pass $v$, which is~(R0). For integral $\gamma \notin K$, the
-point $q_\gamma$ is not in $\cl\eqto{v}$, so a test $x \in X$ fails it;
-as $q_\gamma$ is not impossible, $D(q_\gamma)$ is empty and
+By Theorem~\ref{types:order-fset}, as $D(v)$ is empty, $\cl\eqto{v}$ is
+the set of the points $u$ that are not impossible and have $D(u) =
+\emptyset$, $C(u) \subseteq K$, and $u(\emptyconf) > 0$ or, when
+$v(\emptyconf) = 0$, $K \subseteq C(u)$; and, by
+Lemma~\ref{types:lem-verdict}, a test passes $v$ exactly when it meets
+the conditions of~(R0). Let $\pol(X) = \cl\eqto{v}$. The tests of $X$
+pass $v$, which is~(R0). For integral $\gamma \notin K$, the point
+$q_\gamma$ is not in $\cl\eqto{v}$, so a test $x \in X$ fails it; as
+$q_\gamma$ is not impossible, $D(q_\gamma)$ is empty and
 $q_\gamma(\emptyconf) > 0$, Lemma~\ref{types:lem-verdict} gives $\gamma
-\in D(x)$, which is~(R1). The flow part $v_{\fl}$ is not in
-$\cl\eqto{v}$, so some $x \in X$ fails it; as $D(v_{\fl})$ is empty and
-$C(v_{\fl}) \cap D(x) = K \cap D(x) = \emptyset$, the failure is that
-$x(\emptyconf) = 0$ and $C(x) \cap K = \{0\}$, which is~(R2). For
-integral $\gamma \in K$ other than $0$, the point $m_\gamma$ is not in
-$\cl\eqto{v}$, so some $x \in X$ fails it; as $C(m_\gamma) \cap D(x)
-\subseteq K \cap D(x) = \emptyset$, the failure is that $D(m_\gamma)$,
-the positive multiples of $\gamma$, meets $C(x)$, which is~(R3).
+\in D(x)$, which is~(R1). When $v(\emptyconf) > 0$, the flow part
+$v_{\fl}$ is not in $\cl\eqto{v}$, so some $x \in X$ fails it; as
+$D(v_{\fl})$ is empty and $C(v_{\fl}) \cap D(x) = K \cap D(x) =
+\emptyset$, the failure is that $x(\emptyconf) = 0$ and $C(x) \cap K =
+\{0\}$. When $v(\emptyconf) = 0$, let $e = (t, t') \in \gr(v)$, and let
+$u_e$ be the point with one ground clause without plain terms, of the
+weight $1$ and with the count vector $\gamma$, for each integral vector
+$\gamma$ of $K$ outside $\rho_e$, and nothing else. As $K$ is the cone
+generated by the vectors $e_{\sy a, s} + e_{\sy b, s'}$ with $(s, s') \in
+\gr(v)$, and a sum of nonnegative vectors has its summands inside its
+support, a vector of $K$ with its nonzero entries at $(\sy a, t)$ and
+$(\sy b, t')$ lies in $\rho_e$; so $e_{\sy a, t} + e_{\sy b, t'}$ is not a
+sum of vectors of $K$ outside $\rho_e$, nor in $C(u_e)$, and $u_e$, with
+nothing at $\emptyconf$, is not in $\cl\eqto{v}$. Some $x \in
+X$ fails it; as $D(u_e)$ is empty and $C(u_e) \cap D(x) \subseteq K \cap
+D(x) = \emptyset$, the failure is that $x(\emptyconf) = 0$ and $C(x) \cap
+C(u_e) = \{0\}$. A rational vector of $C(x) \cap K$ outside $\rho_e$ has
+an integral multiple in $C(u_e)$; so $C(x) \cap K \subseteq \rho_e$, with
+equality by~(R0). This is~(R2), and distinct pairs $e$ give distinct
+sets $\rho_e$. For integral $\gamma \in K$ other than $0$, the point
+$m_\gamma$ is not in $\cl\eqto{v}$, so some $x \in X$ fails it; as
+$C(m_\gamma) \cap D(x) \subseteq K \cap D(x) = \emptyset$, the failure is
+that $D(m_\gamma)$, the positive multiples of $\gamma$, meets $C(x)$,
+which is~(R3).
 
 Conversely, let $X$ satisfy (R0) to (R3). Its tests pass $v$, so they
 pass every point of $\cl\eqto{v}$. Let $u \notin \cl\eqto{v}$ be not
@@ -1444,8 +1378,12 @@ impossible. If $C(u)$ has a vector outside $K$, a multiple of it is
 integral and lies in some $D(x)$, by~(R1), and $u$ fails $x$. If $C(u)
 \subseteq K$ and $D(u)$ has a vector, a multiple of it is integral, other
 than $0$ and in $K$, so it lies in some $C(x)$, by~(R3), and $u$ fails
-$x$. Otherwise $u(\emptyconf) = 0$, and $u$ fails the test of~(R2), as
-$C(u) \cap C(x) \subseteq K \cap C(x) = \{0\}$.
+$x$. Otherwise $u(\emptyconf) = 0$. When $v(\emptyconf) > 0$, $u$ fails
+the test of~(R2), as $C(u) \cap C(x) \subseteq K \cap C(x) = \{0\}$. When
+$v(\emptyconf) = 0$, $K \not\subseteq C(u)$, so some $e_{\sy a, t} +
+e_{\sy b, t'}$ with $e = (t, t') \in \gr(v)$ is not in the cone $C(u)$,
+which meets $\rho_e$ only in $0$; and $u$ fails $x_e$, as $C(u) \cap
+C(x_e) \subseteq C(u) \cap \rho_e = \{0\}$.
 
 Let $X$ be finite. For a finite set $W$ of coordinates, let $K_W$ be the
 set of the vectors of $K$ with their nonzero entries in $W$; it is the
@@ -2596,6 +2534,148 @@ $E$ is feasible in $E'$, as its row-blockers and column-blockers within
 $E'$ are ones within $E$.
 \end{proof}
 
+\emph{Chain bases.} The upper bounds below come from one construction.
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3). We may assume that
+every index $i \le m$ and $j \le n$ lies in a pair of $E$: the others do
+not occur in $v$, and dropping them changes neither $v$ nor
+$\cl\eqto{v}$. Let the components of $E$ have the sets $E_k$ of pairs,
+the rows $I_k$ and the columns $J_k$, and call a pair $(i, j) \notin E$
+with $i \in I_k$ and $j \in J_k$ for some $k$ a \emph{gap}. Let
+$\Lambda_\pm$ be the halves for the map that records the entries outside
+$K$ and, for each $k$, the difference of the sums at the coordinates of
+$\sy a$ of $I_k$ and of $\sy b$ of $J_k$, and let
+\begin{leftdisplay}
+x_+ &:= \sum_{\gamma \in \Lambda_+} \infty\, [\gamma], & x_- &:=
+  \sum_{\gamma \in \Lambda_-} \infty\, [\gamma] + \varphi \sum_k \sum_{i
+  \in I_k,\, j \in J_k} [\sy a^+(c_i), \sy b^-(d_j)],
+\end{leftdisplay}
+with $\varphi \sum_{(i, j) \in E} w_{ij} < 1$, so that $x_-$ probes the
+gaps too. A \emph{placement} divides $E$ into feasible sets $B_1, \dots,
+B_p$, and gives the \emph{lift} $\infty\, [\sy a^+(c_i), \sy
+b^-(d_j)]$ of each gap $(i, j)$ to one of the tests $x_{B_1}, \dots,
+x_{B_p}$ of the proof of Theorem~\ref{types:thm-joint-critical}, to $x_+$,
+or to one of $q$ further tests made of such lifts only. A \emph{chain} of
+one of these tests is a sequence of flows $f_{i_1 j_1}, \dots, f_{i_n
+j_n}$ of $v$, $n \ge 2$, with the lifts of the gaps $(i_2, j_1), \dots,
+(i_n, j_{n-1})$ given to that test; it \emph{closes up} when the lift of
+$(i_1, j_n)$ is given to it too.
+
+\begin{lemma}[Chain bases]\label{types:lem-chain-bases}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with a placement.
+\begin{enumerate}
+\item The test $x_+$ with its lifts, or a test of lifts only, passes $v$
+  exactly when none of its chains closes up; a test $x_B$ with its lifts
+  passes $v$ exactly when, moreover, none of its chains runs from a row
+  $i_1$ of $B$ to a column $j_n$ of $B$.
+\item If these tests pass $v$, they form a test basis of $\cl\eqto{v}$,
+  of $2 + p + q$ tests.
+\item The test $x_+$ with its lifts, or a test of lifts only, passes $v$
+  if there are numbers $\nu_i$ on the rows and $\nu'_j$ on the columns with
+  $\nu_i <
+  \nu'_j$ for every $(i, j) \in E$ and $\nu'_j < \nu_i$ for every gap $(i,
+  j)$ lifted in the test. A test $x_B$ with its lifts passes $v$ if there
+  are numbers with $\nu_i \le \nu'_j$ for every $(i, j) \in E$, $\nu'_j <
+  \nu_i$ for every gap $(i, j)$ lifted in it, $\nu_i \ge 0$ at the rows of
+  $B$ and $\nu'_j \le 0$ at its columns.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) In a class of $v + x_B$ with lifts, follow from a lift its literal
+$\sy b^-$ to a flow, and the literal $\sy a^-$ of that flow to a literal
+$\sy a^+$, of a lift, which continues the chain backwards, or of a clause
+of $x_B$, at a row of $B$; and forwards from its literal $\sy a^+$ in the
+same way. As each lift has one literal of each symbol, the chain either
+closes up or runs from a row of $B$ to a column of $B$. Conversely,
+instances of the flows and lifts of a chain that closes up form a class,
+and so do those of a chain from a row of $B$ to a column of $B$ with the
+clauses of one literal of $x_B$ at its two ends (at a hub, its clause with
+$l = 1$); either has the weight $\infty$. Without lifts, the classes are
+those of $v + x_B$, and $x_B$ passes $v$. For $x_+$ with lifts, the
+clauses of $\Lambda_+$ enter no class, by the halves, as the flows and the
+lifts have their count vectors in the cone of the halves; so for $x_+$, as
+for a test of lifts only, following the literals in the same way shows
+that a class with a lift is a chain that closes up.
+
+(2) The test $x_-$ passes $v$: by the halves, its clauses of the weight
+$\infty$ do not enter the classes of $v + x_-$, as the probes have their
+count vectors in the cone of the halves; and by
+Lemma~\ref{types:lem-all-pairs}, as the components have disjoint
+coordinates, $L_{x_-}(v) = -\sum_k \log(1 - \varphi \sum_{(i, j) \in E_k}
+w_{ij}) < \infty$. Let $Y$ be the set of the points described in
+Theorem~\ref{types:thm-bases-fin}(3); every point of $Y$ is in
+$\cl\eqto{v}$, by Lemma~\ref{types:lem-weights}(1). Let $u$ pass the
+tests. Then
+$\aug(\lfree(u)) < \infty$, and, by the halves, every ground instance of a
+clause of $\er\, u$ with literals and a nonzero weight has its count
+vector in the cone of the halves, and so its coordinates in the finite
+set $K$; so the clause is ground. If it has two literals of $\sy a$ or
+more, its count vector is the sum of at least two count vectors of pairs
+inside the rectangles $I_k \times J_k$, and
+Lemma~\ref{types:lem-weights}(4), with the probes of $x_-$, gives
+$L_{x_-}(u) = \infty$. So it is a flow $f_{ij}$ inside a rectangle. At a
+gap, the lift of $(i, j)$ and $f_{ij}$ form a class of the weight
+$\infty$; so $(i, j) \in E$, and the test $x_{B_t}$ with $(i, j) \in
+B_t$, critical at $(i, j)$, bounds the total weight of these flows by
+$w_{ij}$, by Lemma~\ref{types:lem-weights}(1), as its lifts only add
+classes. So $u \in Y$, and the polar
+of the tests
+lies in $Y \subseteq \cl\eqto{v}$, which lies in it as the tests pass
+$v$.
+
+(3) Along a chain of $x_+$ or of a test of lifts only, the numbers
+$\nu_{i_1} < \nu'_{j_1} < \nu_{i_2} < \dots < \nu'_{j_n}$ increase
+strictly, and a lift of $(i_1, j_n)$ would need $\nu'_{j_n} < \nu_{i_1}$.
+Along a chain of $x_B$ they do not decrease and grow at each lift, of
+which it has one at least, so that the chain neither closes up nor runs
+from a row of $B$, where $\nu_i \ge 0$, to a column of $B$, where $\nu'_j
+\le 0$.
+\end{proof}
+
+\begin{lemma}[Line covers]\label{types:lem-line-covers}
+Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), and let $\tau(F)$
+be the least number of rows and columns that hold every pair of a set $F$
+of pairs. Then
+\begin{leftdisplay}
+\tn_{\Ffin}(\cl\eqto{v}) &\le 2 + \max_k \tau(E_k) \le 2 + \tau(E).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For each $k$ choose rows $I'_k \subseteq I_k$ and columns $J'_k \subseteq
+J_k$ that hold every pair of $E_k$, with $|I'_k| + |J'_k| = \tau(E_k)$,
+and number these lines $\ell_{k, 1}, \dots, \ell_{k, \tau(E_k)}$. For $t
+\le p := \max_k \tau(E_k)$, let $B_t$ be the set of the pairs of each
+$E_k$ that lie on $\ell_{k, t}$ and on no earlier line; these sets divide
+$E$. A row-blocker or a column-blocker of a pair of $E_k$ lies in $E_k$,
+so the blockers in $B_t$ of a pair of $B_t \cap E_k$ lie on $\ell_{k,
+t}$, with that pair; on a row they are not row-blockers, and on a column
+not column-blockers. So $B_t$ is feasible.
+Give a gap $(i, j)$ of $E_k$ to the test $x_{B_t}$ with $\ell_{k, t}$ the
+row $i$ if $i \in I'_k$; otherwise to the one with $\ell_{k, t}$ the column
+$j$ if $j \in J'_k$; and otherwise to $x_+$. A lift of a gap of $E_k$ and
+a flow that shares a row or a column with it lie in the rows and the
+columns of $E_k$, so a chain stays in one component; we check
+Lemma~\ref{types:lem-chain-bases}(1) there. A lift $(i_2, j_1)$ of $x_+$
+has $i_2 \notin I'_k$ and $j_1 \notin J'_k$; the flow $f_{i_1 j_1}$ then
+has $i_1 \in I'_k$, as the lines hold $E_k$, and the flow $f_{i_2 j_2}$
+has $j_2 \in J'_k$, so no lift of $x_+$ follows it; so a chain has one
+lift, and closing up would need the lift of $(i_1, j_2)$, with $i_1 \notin
+I'_k$. The lifts of $x_{B_t}$ in $E_k$ with $\ell_{k, t}$ the row $r$ are
+the gaps $(r, j)$; a chain $f_{i_1 j_1}$, $(r, j_1)$, $f_{r j_2}$ stops
+there, as $(r, j_2) \in E$, and it closes up, or starts at a row of
+$B_t$, which within $E_k$ is $r$, only if $i_1 = r$, which would put $(r,
+j_1)$ in $E$. The lifts of $x_{B_t}$ in $E_k$ with $\ell_{k, t}$ the column
+$c$ are the gaps $(i, c)$ with $i \notin I'_k$; a chain $f_{i_1 c}$, $(i_2,
+c)$, $f_{i_2 j_2}$ has $j_2 \in J'_k$, as $i_2 \notin I'_k$; a further lift
+would need $j_2 = c$, and so would closing up, or ending at a column of
+$B_t$, which within $E_k$ is $c$; each would put $(i_2, c)$ in $E$. So all
+the tests pass $v$, with $q = 0$, and Lemma~\ref{types:lem-chain-bases}(2)
+gives $2 + p$ tests. Finally $\tau(E_k) \le \tau(E)$.
+\end{proof}
+
 \emph{Proof of Theorem~\ref{types:thm-bases-fin}.} (1) We argue at
 $\Ffin$; at $\FGoI$ the argument is the same, with the changes listed in
 Lemma~\ref{types:lem-weights}, the tests $\emptyconf + \infty\, [\sy
@@ -2745,43 +2825,14 @@ $\cl\eqto{v} = Y$.
 We may now assume that every index $i \le m$ and $j \le n$ lies in a pair
 of $E$: the others do not occur in $v$, and dropping them changes neither
 $v$ nor $\cl\eqto{v}$, nor $\max_k \min(m_k, n_k)$, as $E$ is nonempty.
-Let every component of $E$ be complete, the $k$-th with the set $E_k$ of
-pairs, the rows $I_k$, the columns $J_k$, $m_k := |I_k|$ and $n_k :=
-|J_k|$. A vector on $K$ is a sum of count vectors of pairs of $E$ exactly
-when, for every $k$, its entries at the coordinates of $\sy a$ of the rows
-of $I_k$ and at those of $\sy b$ of the columns of $J_k$ have the same
-sum, matching its literals one by one within each component. These
-vectors form the cone $K'$ of the halves for the map $L$ that records the
-entries outside $K$ and, for each $k$, the difference of these two sums.
-Let
-\begin{leftdisplay}
-x_\pm &:= \sum_{\gamma \in \Lambda_\pm} \infty\, [\gamma] + \varphi \sum_k
-  \sum_{i \in I_k,\, j \in J_k} [\sy a^+(c_i), \sy b^-(d_j)],
-\end{leftdisplay}
-and, for $1 \le r \le \max_k \min(m_k, n_k)$, let $y_r := x_S$, the test
-of the proof of Theorem~\ref{types:thm-joint-critical}, for the set $S$ of
-the pairs of the $r$-th row of each $E_k$ with $r \le m_k \le n_k$ and of
-the $r$-th column of each $E_k$ with $r \le n_k < m_k$. This $S$ is
-feasible, as a row or a column is, and a pair of $S$ has no blocker in
-another component. By the halves, the clauses of the weight $\infty$ do
-not enter the classes of $v + x_\pm$, as the probes have their count
-vectors in $K'$; and by Lemma~\ref{types:lem-all-pairs}, as the components
-have disjoint coordinates, $L_{x_\pm}(v) = -\sum_k \log(1 - \varphi
-\sum_{(i, j) \in E_k} w_{ij}) < \infty$. So these $2 + \max_k \min(m_k,
-n_k)$ tests pass $v$. Let $u$ pass them. Then $\aug(\lfree(u)) < \infty$,
-and, by the halves, every ground instance of a clause of $\er\, u$ with
-literals and a nonzero weight has its count vector in $K'$, and so its
-coordinates in the finite set $K$; so the clause is ground. If it has two
-literals of $\sy a$ or more, its count vector is the sum of at least two
-count vectors of pairs inside components, and
-Lemma~\ref{types:lem-weights}(4), with the probes of $x_+$, gives
-$L_{x_+}(u) = \infty$. So the clauses with literals of $\er\, u$ are flows
-$f_{ij}$ with $(i, j) \in E$, and the tests $y_r$, each critical at the
-pairs of its set $S$, bound their weights by the $w_{ij}$, by
-Lemma~\ref{types:lem-weights}(1): $u \in Y$. So $\tn_{\Ffin}(\cl\eqto{v})
-\le 2 + \max_k \min(m_k, n_k)$. For the lower bound, let $(i, j)$ lie in
-a component $E_k$ with the greatest $\min(m_k, n_k)$. Then $R_{ij} = E_k$,
-whose cover number is $\min(m_k, n_k)$ by
+Let every component of $E$ be complete, the $k$-th with the set $E_k$ of pairs, the rows $I_k$,
+the columns $J_k$, $m_k := |I_k|$ and $n_k := |J_k|$. Fewer than
+$\min(m_k, n_k)$ rows and columns leave out a row $i$ and a column $j$ of
+the $k$-th component, and so its pair $(i, j)$; so $\tau(E_k) = \min(m_k,
+n_k)$, and Lemma~\ref{types:lem-line-covers} gives
+$\tn_{\Ffin}(\cl\eqto{v}) \le 2 + \max_k \min(m_k, n_k)$. For the lower
+bound, let $(i, j)$ lie in a component $E_k$ with the greatest $\min(m_k,
+n_k)$. Then $R_{ij} = E_k$, whose cover number is $\min(m_k, n_k)$ by
 Corollary~\ref{types:cor-feasible}(2), and
 Proposition~\ref{types:prop-lower-bound}(1) gives $\tn_{\Ffin}(\cl\eqto{v})
 \ge 2 + \min(m_k, n_k)$.
@@ -2826,54 +2877,8 @@ would have ground instances with the count vectors $k\, e_{\sy a, c}$
 and $l\, e_{\sy b, d}$, and then $kl\, (e_{\sy a, c} + e_{\sy b, d})$
 would be a nonzero vector of $C(x) \cap C(F)$. \qed
 
-\emph{Proof of Proposition~\ref{types:prop-small-relations}.} We first
-build test bases for every $v$ as in
-Theorem~\ref{types:thm-bases-fin}(3). We may assume that every index $i
-\le m$ and $j \le n$ lies in a pair of $E$: the others do not occur in
-$v$, and dropping them changes neither $v$ nor $\cl\eqto{v}$, nor
-$\mathrm{lb}(E)$. Let the components of $E$ have the
-sets $E_k$ of pairs, the rows $I_k$ and the columns $J_k$, and call a pair
-$(i, j) \notin E$ with $i \in I_k$ and $j \in J_k$ for some $k$ a
-\emph{gap}. Let $\Lambda_\pm$ be the halves for the map that records the
-entries outside $K$ and, for each $k$, the difference of the sums at the
-coordinates of $\sy a$ of $I_k$ and of $\sy b$ of $J_k$, and let
-\begin{leftdisplay}
-x_+ &:= \sum_{\gamma \in \Lambda_+} \infty\, [\gamma], & x_- &:=
-  \sum_{\gamma \in \Lambda_-} \infty\, [\gamma] + \varphi \sum_k \sum_{i
-  \in I_k,\, j \in J_k} [\sy a^+(c_i), \sy b^-(d_j)],
-\end{leftdisplay}
-with $\varphi \sum_{(i, j) \in E} w_{ij} < 1$, so that $x_-$ probes the
-gaps too. Let $E$ be divided into feasible sets $B_1, \dots, B_p$, and add
-the \emph{lift} $\infty\, [\sy a^+(c_i), \sy b^-(d_j)]$ of each gap $(i,
-j)$ to one of the tests $x_{B_1}, \dots, x_{B_p}$ of the proof of
-Theorem~\ref{types:thm-joint-critical}, to $x_+$, or to one of $q$ further
-tests made of such lifts only. A \emph{chain} is a sequence of flows
-$f_{i_1 j_1}, \dots, f_{i_n j_n}$ of $v$, $n \ge 2$, and lifts of the gaps
-$(i_2, j_1), \dots, (i_n, j_{n-1})$; it \emph{closes up} when the lift of
-$(i_1, j_n)$ is there too. A test $x_B$ with the lifts of a set $D$ of
-gaps passes $v$ exactly when no chain of lifts of $D$ runs from a row of
-$B$ to a column of $B$, $i_1$ being a row and $j_n$ a column of $B$, and
-none closes up; $x_+$ with lifts, or a test of lifts only, passes $v$
-exactly when no chain of its lifts closes up.
-Indeed, in a class of $v + x_B$ with lifts, follow from a lift its literal
-$\sy b^-$ to a flow, and the literal $\sy a^-$ of that flow to a literal
-$\sy a^+$, of a lift, which continues the chain backwards, or of a clause
-of $x_B$, at a row of $B$; and forwards from its literal $\sy a^+$ in the
-same way. As each lift has one literal of each symbol, the chain either
-closes up or runs from a row of $B$ to a column of $B$. Conversely,
-instances of the flows and lifts of a chain that closes up form a class,
-and so do those of a chain from a row of $B$ to a column of $B$ with the
-clauses of one literal of $x_B$ at its two ends (at a hub, its clause with
-$l = 1$); either has the weight $\infty$.
-Without lifts, the classes are those of $v + x_B$, and $x_B$ passes $v$.
-For $x_+$ with lifts, the clauses of $\Lambda_+$ enter no class, by the
-halves, as the lifts of the gaps have their count vectors in the cone of
-the halves; and $x_-$ passes $v$, as in the proof of
-Theorem~\ref{types:thm-bases-fin}(3). A point $u$ that passes all these
-tests has, by the halves and the probes of $x_-$, as in that proof, only
-flows $f_{ij}$ inside components as clauses with literals; the lifts
-remove those of the gaps, and the tests $x_{B_t}$ bound the weights of the
-others. So these $2 + p + q$ tests form a test basis of $\cl\eqto{v}$.
+\emph{Proof of Proposition~\ref{types:prop-small-relations}.} The upper
+bounds come from Lemma~\ref{types:lem-chain-bases}, with its notation.
 
 (1) The lower bounds are Proposition~\ref{types:prop-lower-bound}(1),
 with the values of $\mathrm{lb}(E)$ that the script
@@ -2881,23 +2886,14 @@ with the values of $\mathrm{lb}(E)$ that the script
 relations, and $\mathrm{lb}(E) = 4$ for the six named. The script
 \texttt{upper\_bound.py} searches, for each relation, the divisions of $E$
 into $\mathrm{cov}(E)$ feasible sets and the ways to give the gaps to the
-tests, for the least $q$, with the criterion above read as paths and
-cycles of a directed graph. The least $2 + \mathrm{cov}(E) + q$ is
-$\mathrm{lb}(E)$ for $29$ of the $35$ relations and $5$ for the six
-others. For the octagon it is $6$, while three feasible sets give five
-tests, by~(2).
+tests, for the least $q$, with the criterion of
+Lemma~\ref{types:lem-chain-bases}(1) read as paths and cycles of a
+directed graph. The least $2 + \mathrm{cov}(E) + q$ is $\mathrm{lb}(E)$
+for $29$ of the $35$ relations and $5$ for the six others. For the octagon
+it is $6$, while three feasible sets give five tests, by~(2).
 
-(2) Here and below we check the criterion for $x_+$ and for a test of
-lifts only with numbers $\nu_i$ on the rows and $\nu'_j$ on the columns
-such that $\nu_i < \nu'_j$ for every $(i, j) \in E$ and $\nu'_j <
-\nu_i$ for every gap $(i, j)$ lifted in the test: these numbers increase
-strictly along each chain of the test, which therefore does not close up.
-For a test $x_B$ with lifts it suffices that $\nu_i \le \nu'_j$ for every
-$(i, j) \in E$, $\nu'_j < \nu_i$ for every gap $(i, j)$ lifted in it,
-$\nu_i \ge 0$ at the rows of $B$ and $\nu'_j \le 0$ at its columns: along
-a chain the numbers do not decrease and grow at each lift, of which it
-has one at least, so that the chain neither closes up nor runs from a row
-of $B$, where $\nu_i \ge 0$, to a column of $B$, where $\nu'_j \le 0$.
+(2) Here and below we check the criterion with the numbers $\nu_i$ and
+$\nu'_j$ of Lemma~\ref{types:lem-chain-bases}(3).
 
 Let $E$ be a path or a cycle. Its pair $(2, 1)$ has the row-blocker $(1,
 1)$ and the column-blocker $(2, 2)$ in $E$, so $E$ is not feasible and
@@ -3081,60 +3077,30 @@ that do not meet $E$ do not occur in $v$, and the rows among them only add
 zeros at the end of $\lambda$; so let every row and every column meet $E$.
 If $(i, j) \in E$ and the row $i'$ has at least as many pairs as the row
 $i$, then $N(c_i) \subseteq N(c_{i'})$, as the rows are nested, so $(i',
-j) \in E$. Number the rows so that the row $k$ has $\lambda_k$ pairs, and
-let $f(\lambda) :=
-\min_{r \ge 0} (r + \lambda_{r + 1})$ for every sequence $\lambda_1 \ge
-\lambda_2 \ge \dots$ of numbers, with $\lambda_k := 0$ beyond its end;
-zeros at its end do not change $f(\lambda)$. Every row holds the columns
-of $N(c_m)$, so $E$ is connected, and the gaps are the pairs outside $E$
-in its rows and its columns.
+j) \in E$. Number the rows so that the row $k$ has $\lambda_k$ pairs. The
+row $1$ is full, and so is each column $q \in N(c_m)$, as $N(c_m)
+\subseteq N(c_i)$ for every row $i$; so $(1, q)$ is universal. Let $\tau$
+be as in Lemma~\ref{types:lem-line-covers}; as shown after the theorem,
+$\tau(E) = \min_r (r + \lambda_{r + 1})$.
 
-The rows $1$ to $r$, and for each column $j \in N(c_{r + 1})$ the pairs of
-the column $j$ in the rows $r + 1$ to $m$ (none when $r = m$), are $r +
-\lambda_{r + 1}$ sets
-within one row or one column, so feasible; they cover $E$, as $N(c_i)
-\subseteq N(c_{r + 1})$ for $i > r$. So $\mathrm{cov}(E) \le f(\lambda)$.
+A set within one row or one column is feasible, so $\mathrm{cov}(E) \le
+\tau(E)$. Conversely, we show $\mathrm{cov}(E) \ge \tau(E)$ by induction
+on the number of pairs, leaving out at each step the rows and the columns
+that do not meet the relation, with $\mathrm{cov}(\emptyset) = 0 =
+\tau(\emptyset)$. The relations $E_1$, less the row $1$, and $E^q$, less
+the column $q$, again have nested rows, and the row $1$, or the column
+$q$, with a least cover of either by rows and columns covers $E$. By
+Lemma~\ref{types:lem-cover-numbers}(3) and the induction,
+$\mathrm{cov}(E) \ge 1 + \min(\tau(E_1), \tau(E^q)) \ge \tau(E)$.
 
-Conversely, we show $\mathrm{cov}(E) \ge f(\lambda)$ by induction on the
-number of pairs, leaving out at each step the rows that do not meet the
-relation, with $\mathrm{cov}(\emptyset) = 0 = f(0)$. The row $1$ is
-full, and so is each column $q \in N(c_m)$, as $N(c_m) \subseteq N(c_i)$
-for every row $i$; so $(1, q)$ is universal. The relations $E_1$, less the
-row $1$, and $E^q$, less the column $q$, again have nested rows, with
-$\lambda_2, \lambda_3, \dots$ and $\lambda_1 - 1, \dots, \lambda_m - 1$
-pairs. By Lemma~\ref{types:lem-cover-numbers}(3) and the induction,
-$\mathrm{cov}(E) \ge 1 + \min(f(\lambda_2, \lambda_3, \dots),
-f(\lambda_1 - 1, \dots, \lambda_m - 1))$. Here
-\begin{leftdisplay}
-1 + f(\lambda_2, \lambda_3, \dots) &= \min_{r \ge 1}\, (r + \lambda_{r +
-  1}),\\
-1 + f(\lambda_1 - 1, \dots, \lambda_m - 1) &= \min\bigl(\min_{r < m}\, (r
-  + \lambda_{r + 1}),\ m + 1\bigr),
-\end{leftdisplay}
-and both are at least $f(\lambda)$, which is at most $m + \lambda_{m + 1}
-= m$. So $\mathrm{cov}(E) = f(\lambda)$.
-
-As the row $1$ and the column $q$ are full, $R_{1q} = E$, and its cover
-number within $E$ is $\mathrm{cov}(E)$, by
-Lemma~\ref{types:lem-cover-numbers}(1); so $\mathrm{lb}(E) \ge 2 +
-\mathrm{cov}(E)$, and $\mathrm{lb}(E) = 2 + \mathrm{cov}(E)$ by
-Proposition~\ref{types:prop-lower-bound}(1), which also gives
-$\tn_{\Ffin}(\cl\eqto{v}) \ge \mathrm{lb}(E)$.
-
-For the upper bound take the construction in the proof of
-Proposition~\ref{types:prop-small-relations}, with the
-$\mathrm{cov}(E)$ sets above for an $r$ with $r + \lambda_{r + 1} =
-\mathrm{cov}(E)$, each pair kept in one of them
-(Corollary~\ref{types:cor-feasible}(1)), and every gap lifted in $x_+$.
-For a column $j$ let $\rho_j$ be the least number of pairs in a row of
-the column $j$; by the first paragraph, $(i, j) \in E$ exactly when the
-row $i$ has at least $\rho_j$ pairs. With $\nu_i := -2\lambda_i$ and
-$\nu'_j := 1 - 2\rho_j$, the difference $\nu'_j - \nu_i = 2(\lambda_i -
-\rho_j) + 1$ is at least $1$ on $E$ and at most $-1$ on the gaps. So no
-chain of the lifts of $x_+$ closes up: along a chain of flows and lifts
-the rows have fewer and fewer pairs. With $x_-$
-these are $2 + \mathrm{cov}(E)$ tests. For the staircase, $\lambda = (n, n
-- 1, \dots, 1)$ and $f(\lambda) = n$. \qed
+As $(1, q)$ is universal, $R_{1q} = E$, and its cover number within $E$ is
+$\mathrm{cov}(E)$, by Lemma~\ref{types:lem-cover-numbers}(1); so
+$\mathrm{lb}(E) \ge 2 + \mathrm{cov}(E)$, and $\mathrm{lb}(E) = 2 +
+\mathrm{cov}(E)$ by Proposition~\ref{types:prop-lower-bound}(1), which
+also gives $\tn_{\Ffin}(\cl\eqto{v}) \ge \mathrm{lb}(E)$; and
+Lemma~\ref{types:lem-line-covers} gives $\tn_{\Ffin}(\cl\eqto{v}) \le 2 +
+\tau(E) = 2 + \mathrm{cov}(E)$. For the staircase, $\lambda = (n, n - 1,
+\dots, 1)$ and every $r + \lambda_{r + 1}$ is $n$. \qed
 
 \emph{Proof of Proposition~\ref{types:prop-seven-tests}.} Let $(p, q) \in
 E$ with $\mathrm{cov}(R_{pq}) = \mathrm{lb}(E) - 2 \ge 5$, and $R :=
@@ -3168,24 +3134,9 @@ have the cover number $4$, so $\mathrm{cov}(T_5') \ge 5$, by
 Lemma~\ref{types:lem-cover-numbers}(3), and $\mathrm{cov}(T_5') = 5$
 by~(2) of that lemma. So $\mathrm{lb}(T_5') = 2 + \mathrm{cov}(R_{55}) =
 7$, and the test number is at least $7$, by
-Proposition~\ref{types:prop-lower-bound}(1). For seven tests
-take the construction in the proof of
-Proposition~\ref{types:prop-small-relations} with the five rows $B_1,
-\dots, B_5$ of $T_5'$ as the feasible sets. Its ten gaps are the pairs
-$(1, j)$ with $j \le 4$, and $(2, 1)$, $(2, 3)$, $(3, 1)$, $(3, 4)$, $(4,
-1)$ and $(4, 2)$. Give the lifts of $(1, 3)$ and $(2, 3)$ to $x_{B_2}$,
-those of $(1, 1)$, $(1, 4)$, $(2, 1)$, $(3, 1)$, $(3, 4)$ and $(4, 1)$ to
-$x_{B_3}$, and those of $(1, 2)$ and $(4, 2)$ to $x_{B_4}$. The numbers
-\begin{leftdisplay}
-&x_{B_2}: & \nu &= (0, 0, -1, -1, -1), & \nu' &= (0, 0, -1, 0, 0),\\
-&x_{B_3}: & \nu &= (0, -1, 0, -1, -2), & \nu' &= (-2, 0, 0, -1, 0),\\
-&x_{B_4}: & \nu &= (0, -1, -1, 0, -1), & \nu' &= (0, -1, 0, 0, 0),
-\end{leftdisplay}
-on the rows and on the columns $1$ to $5$, satisfy the conditions for a
-test $x_B$ with lifts in the proof of
-Proposition~\ref{types:prop-small-relations}(2), as one checks pair by
-pair. With $x_{B_1}$, $x_{B_5}$, $x_+$ and $x_-$ these are seven tests.
-\qed
+Proposition~\ref{types:prop-lower-bound}(1); and at most $7$, by
+Lemma~\ref{types:lem-line-covers}, as the row $5$, the column $5$ and the
+rows $2$ to $4$ hold every pair of $T_5'$. \qed
 
 The assignment number of Proposition~\ref{types:prop-assignments} can
 exceed $\mathrm{lb}(E)$, and can fall short of $2 + \mathrm{cov}(E)$.
@@ -3258,8 +3209,8 @@ row-blocker.
 So $\mathrm{lb}_2(E) \ge 5$, and $\tn_{\Ffin}(\cl\eqto{v}) \ge 5$ by
 Proposition~\ref{types:prop-assignments}.
 
-For five tests take the construction in the proof of
-Proposition~\ref{types:prop-small-relations} with the sets $B_1$, $B_2$
+For five tests take Lemma~\ref{types:lem-chain-bases} with the sets
+$B_1$, $B_2$
 and $B_3$. The nine gaps are $(1, 4)$, $(2, 2)$, $(2, 3)$, $(3, 2)$, $(3,
 3)$, $(3, 4)$, $(4, 1)$, $(4, 3)$ and $(4, 4)$. Give the lifts of $(1,
 4)$ and $(3, 4)$ to $x_{B_1}$, those of $(2, 3)$ and $(3, 3)$ to
@@ -3271,9 +3222,9 @@ $x_{B_2}$, those of $(2, 2)$ and $(3, 2)$ to $x_{B_3}$, and those of $(4,
 &x_{B_3}: & \nu &= (-1, 0, 0, -1), & \nu' &= (0, -1, 0, 0),\\
 &x_+: & \nu &= (0, 0, 0, 2), & \nu' &= (1, 3, 1, 1),
 \end{leftdisplay}
-on the rows and on the columns $1$ to $4$, satisfy the conditions in the
-proof of Proposition~\ref{types:prop-small-relations}(2), as one checks
-pair by pair. With $x_-$ these are five tests.
+on the rows and on the columns $1$ to $4$, satisfy, as one checks pair
+by pair, the conditions of Lemma~\ref{types:lem-chain-bases}(3). With
+$x_-$ these are five tests.
 
 (2) Number the pairs around the cycle, $e_{2i - 1} := (i, i)$ and $e_{2i}
 := (i + 1, i)$, with the indices modulo $2n$. Two consecutive pairs share
@@ -3662,8 +3613,8 @@ and $E$ is not feasible and is the union of the feasible sets $\{11, 12,
 13\}$ and $\{21, 24, 32, 43\}$. So $\mathrm{lb}(E) = 2 + \mathrm{cov}(E) =
 4$.
 
-\emph{Five tests.} Take the construction in the proof of
-Proposition~\ref{types:prop-small-relations} with these two feasible sets,
+\emph{Five tests.} Take Lemma~\ref{types:lem-chain-bases} with these two
+feasible sets,
 the lifts of the gaps $14, 31, 33, 34, 41, 44$ in $x_+$, and one further
 test with the lifts of $22, 23, 42$. The tests $x_B$ carry no lifts. Order
 the literals as $\sy a_2, \sy b_4, \sy a_1, \sy b_1, \sy a_4, \sy b_3, \sy
@@ -3916,7 +3867,8 @@ the weight of the clauses of $x$ without literals, where $\rho_k \in [0,
 only finitely many $\rho_k$ are nonzero. If $U_g = \pol(T)$, then $g$
 passes every $x \in T$, so all its $\rho_k$ are finite and $2 g$ passes
 $x$ too; but $2 g \notin U_g$, as its clauses $[\sy a^+(c)]$ have the
-total weight $2 > 1$ (Appendix~\ref{types:app-presentations}, Step~1).
+total weight $2 > 1$ (Appendix~\ref{types:app-presentations}, ``Step 1:
+the atom'', (iii)).
 \qed
 
 \emph{Proof of Theorem~\ref{types:thm-bases-one}.} (1) Let $x$ be a test
@@ -3977,10 +3929,8 @@ of $E$: the others do not occur in $v$, and dropping them changes neither
 $v$ nor $\cl_{\Fone}\eqto{v}$, and does not raise $\min(m, n)$. Let the
 components of $E$ have the sets $E_k$ of pairs, the rows
 $I_k$ and the columns $J_k$, and let $W_k := \sum_{(i, j) \in E_k}
-w_{ij}$. Let $\Lambda_\pm$ be the halves of the proof of
-Theorem~\ref{types:thm-bases-fin}(3) for the relation whose components
-are the rectangles $I_k \times J_k$, as in the proof of
-Proposition~\ref{types:prop-small-relations}; let $\varphi > 0$ with
+w_{ij}$. Let $\Lambda_\pm$ be the halves defined before
+Lemma~\ref{types:lem-chain-bases}; let $\varphi > 0$ with
 $\varphi W_k < 1$ for every $k$ and $P := -\sum_k \log(1 - \varphi W_k) <
 1 - s$; let $m \le n$, the other case being the same with columns, $n_i
 := |N(c_i)|$, $c > 0$ with $c n \pi^2/6 < 1 - s$, and
@@ -4021,7 +3971,8 @@ Let $u$ pass the tests at $\Fone$. By the halves, the count vectors of
 the ground instances of the clauses of $\er\, u$ with literals and
 nonzero weights are not in $\Lambda_-$, so no class of $u + x'_-$ has an
 instance of a clause of the weight $\infty$, and $x'_-$ gives
-$\aug(\lfree(u)) = s$. As in Theorem~\ref{types:thm-bases-fin}(3), the
+$\aug(\lfree(u)) = s$. As in the proof of
+Lemma~\ref{types:lem-chain-bases}(2), the
 halves and the probes of $x'_+$ leave only clauses $f_{c_i d_j}$ with $i
 \in I_k$ and $j \in J_k$ for some $k$, of the total weights $w'_{ij}$.
 Then $y'_i$ meets $u$ in the augmentation $1 - c n_i \pi^2/6 + c \sum_{j
