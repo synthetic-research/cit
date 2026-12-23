@@ -323,11 +323,11 @@ theorem finite_probe_classWeight [DecidableEq Symbol]
     (w : I → ℝ≥0) (v : J → ℝ≥0)
     (h : ∀ s t, GroundTerm s → GroundTerm t → ∀ q : ℚ, 0 < q →
       (weightedExecution
-        (EnrichedObject.embed (QuantitativeCycle.ProbeProgramme a b P s t))
+        (Programme.embed (QuantitativeCycle.ProbeProgramme a b P s t))
         (fun i => i.elim (ENNReal.ofReal (q : ℝ)) (fun j => (w j : ℝ≥0∞)))
         (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) [] < ∞ ↔
        weightedExecution
-        (EnrichedObject.embed (QuantitativeCycle.ProbeProgramme a b Q s t))
+        (Programme.embed (QuantitativeCycle.ProbeProgramme a b Q s t))
         (fun i => i.elim (ENNReal.ofReal (q : ℝ)) (fun j => (v j : ℝ≥0∞)))
         (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) [] < ∞)) :
     ∀ p : GroundProbe.Pair Symbol,
@@ -709,7 +709,7 @@ def OffsetProbeFinite [DecidableEq Symbol] {I K : Type u}
     (w : I → ℝ≥0∞) (c : K → ℝ≥0∞)
     (s t : Term Symbol) (q : ℚ) : Prop :=
   weightedExecution
-    (EnrichedObject.embed (Sum.elim (QuantitativeCycle.ProbeProgramme a b P s t)
+    (Programme.embed (Sum.elim (QuantitativeCycle.ProbeProgramme a b P s t)
       (QuantitativeCycle.EmptyProgramme K Symbol)))
     (Sum.elim (fun i => i.elim (ENNReal.ofReal (q : ℝ)) w) c)
     (fun z => TranscendentalSyntax.QuantitativeCycle.probeSelection a b z ∨ False) [] < ∞

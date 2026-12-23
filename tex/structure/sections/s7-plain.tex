@@ -2,7 +2,7 @@
 \section{Plain residuals and their limits}\label{sec:plain}\label{sec:loss}
 
 What does a first stage lose when it hands on only its plain residuals?
-The residual programme $X_A$ keeps labels, obligations and groups
+The residual programme $X_A$ keeps labels, the requirement and groups
 (Section~\ref{sec:remember}), and with them staging is exact beside every
 context free of $A$ (Theorem~\ref{thm:staging}). The sources keep less.
 They execute a plain programme $P$ on $A$ and feed back the plain programme
@@ -138,7 +138,8 @@ of $K$.
 Let an accepted interaction have $n \ge 1$ instances of $K$. Each of its
 occurrences with symbol $\sy c$ is required: under completeness because
 $\sy c \in A$, and under structural maximality because $\sy c^+$ and $\sy
-c^-$ are complementary expressions of $K$, hence obligations. So each is
+c^-$ are complementary expressions of $K$, so that each lies in
+$\Req(P)$. So each is
 linked, to an occurrence with symbol $\sy c$ and the opposite sign, which
 lies in an instance of $K$. Distinct links are disjoint, so the $2n$
 occurrences of $\sy c^+$ and the $n$ of $\sy c^-$ are paired one to one,
@@ -313,10 +314,10 @@ execution being under completeness.
 
 \begin{proof}
 Let $Y$ be a skeletal presentation of $P^{\cp}_A$, with the
-representatives $\delta_\kappa$. Its obligations are those of $P^{\cp}$
-(Proposition~\ref{prop:execution-programme}), so they contain every
-literal $f^s(x)$, and every execution over $Y^\flat$ and a plain programme
-is under completeness. As $r(Y^\flat) = r(P^{\cp}_A)$,
+representatives $\delta_\kappa$. Its requirement is that of $P^{\cp}$
+(Proposition~\ref{prop:execution-programme}), the set of all literals, so
+every execution over $Y^\flat$ and a plain programme is under
+completeness. As $r(Y^\flat) = r(P^{\cp}_A)$,
 Lemma~\ref{plain:values-decide} makes the staged interactions over $Q +
 r(P^{\cp}_A)$ the interactions over $Y^\flat + Q$, with the same
 isomorphisms and plain residuals. Under \cond{private} the plain programme
@@ -444,9 +445,10 @@ itself changes with the first stage.
 \label{sec:the-conditions}
 % ---------------------------------------------------------------------------
 
-Under structural maximality a literal is required when it has a partner
-among the obligations, for a plain programme its own expressions, and the
-second stage recomputes this from the values of $r(P_A)$. Privacy no longer
+Under structural maximality a literal is required when it lies in the
+requirement, for a plain programme the one its own expressions present, and
+the second stage recomputes this from the values of $r(P_A)$. Privacy no
+longer
 suffices. Take the instantiation of Example~\ref{ex:eligibility}, $P = [\sy
 c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ and $Q = [\sy e^-(\sy b)] + [\sy
 d]$, with the first stage on $\{\sy c\}$, which is private to $P$, and the
@@ -488,7 +490,8 @@ conditions quantify over all classes and literals of $P$, including those
 that occur in no staged class, and the two sides can agree when a condition
 fails, even with its mechanism present (Remark~\ref{rem:coincidence}).
 
-Labels and obligations make every condition on $P$ unnecessary. Read with
+Labels and the requirement make every condition on $P$ unnecessary. Read
+with
 the rest as a second programme, staging with the residual programme is a
 partial pre-execution lemma.
 
@@ -503,9 +506,9 @@ and the counts of the last two agree if $\rigpub{A}{B}$ holds for $P$. No
 other hypothesis on $P$ is needed.
 \end{proposition}
 % status: partly Lean: the statements with the groups forgotten,
-% EnrichedObject.hide_embed_sameClauses,
-% EnrichedObject.hide_embed_sameCounts_of_rigidPub,
-% EnrichedObject.hide_embed_bijective_withResolvent, at main 8438f77d; by
+% Programme.hide_embed_sameClauses,
+% Programme.hide_embed_sameCounts_of_rigidPub,
+% Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by
 % hand: the equivalence with the groups kept, proof in the paper
 
 \begin{proof}
@@ -520,7 +523,8 @@ Theorem~\ref{thm:closure}(2), under the same hypothesis, and an analogue of
 ES2022's Lemma~3.17, which fails as printed for plain execution
 \cite{SourcesNote}: the law is recovered by changing what execution keeps,
 not by strengthening its hypotheses. The hypothesis on $Q$ cannot be
-dropped, since labels and obligations do not undo competition: for $P :=
+dropped, since labels and the requirement do not undo competition: for
+$P :=
 [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$, both stages on $\{\sy
 b\}$, the plain residual $[\sy d]$ of the direct execution is lost
 (Appendix~\ref{plain:app-maximality}). When $Q$ uses the symbols executed
@@ -530,14 +534,15 @@ groups forgotten agrees with the direct execution on sets under
 (Remark~\ref{rem:B2prime}). The Lean library (Appendix~\ref{app:mechanisation})
 proves plain staging by parts under two hypotheses of its own: semantic
 separation, which rules out instantiation, and normalisation, which rules
-out drop-out. Under them labels and obligations are redundant, and plain
+out drop-out. Under them labels and the requirement are redundant, and
+plain
 staging agrees with the direct execution on sets
 (Proposition~\ref{prop:redundancy}).
 % status: by hand, proof in the paper
 
 So under structural maximality the requirement must be remembered:
-plainly, through conditions on $P$, or through the labels and obligations
-of the residual programme. Can a plain programme remember it?
+plainly, through conditions on $P$, or through the labels and the
+requirement of the residual programme. Can a plain programme remember it?
 
 % ---------------------------------------------------------------------------
 \subsection{Plain representations}\label{plain:representations}%
@@ -548,7 +553,7 @@ A plain module $P$ with private symbols $H$ is executed against contexts
 free of $H$ (Definition~\ref{def:contexts}). A \emph{representation scheme}
 assigns to each plain module a representation that is executed against
 contexts in its place; the residual programme $P_H$, which keeps the labels
-and obligations, is one. Appendix~\ref{app:representations} states four
+and the requirement, is one. Appendix~\ref{app:representations} states four
 criteria for a scheme, normal form, projection, economy and
 compositionality, and checks them for $P_H$. We use one form of the first,
 the \emph{observational normal form}: no accepted interaction over the
@@ -601,28 +606,31 @@ closed classes, and both weights over $\emptyconf$ are infinite
 h^-]$ with $H = \{\sy h\}$, the cycles of $k$ instances weigh $1/k$ and
 their clauses $\emptyconf$ weigh $1$ each, and both sums are infinite.
 Under completeness, then, the plain residuals of the execution on the
-private symbols are a plain representation, and the labels, obligations
+private symbols are a plain representation, and the labels, requirement
 and stubs that structural maximality needs are unnecessary.
 
 \paragraph{Under structural maximality: stubs.}
 Can a plain list make a literal required without ever being linked
-itself? For a set $S$ of expressions and a fresh symbol $g$, the
+itself? For a set $S$ of expressions and a symbol $g$, the
 \emph{stubs} of $S$ form the plain programme
 \begin{leftdisplay}
 &\Stub(S) := \bigl([e, g^+, g^+, g^-]\bigr)_{e \in S},
 \end{leftdisplay}
 each clause renamed apart, and a plain module $P$ has $\Stub(P) :=
-\Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal. With
-$g$ executed, no accepted interaction contains a stub, by the count of
+\Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal, with
+a symbol $g$ fresh for $P$. With $g$ executed, and no literal on $g$
+elsewhere, no accepted interaction contains a stub, by the count of
 Lemma~\ref{lem:stuck}, and a literal whose symbol is not $g$ is
 complementary to a literal of the stub of $e$ exactly when it is
 complementary to $e$. Stubs are Girard's catch-alls restricted to the
 module's own public literals (Section~\ref{sec:sources}). For a programme
-$X$, let $X^\circ$ be $X$ with its labels as its only obligations.
+$X$, $X^\circ$ is $X$ with the requirement that its labels present
+(Section~\ref{staging:context-requirement}).
 
-\begin{theorem}[Stubs encode the obligations]\label{thm:stubs}
-Let $X$ be a programme whose obligations are its labels and a set $S$ of
-expressions, $W$ a programme free of $g$, and $B$ a set of symbols
+\begin{theorem}[Stubs encode ground requirements]\label{thm:stubs}
+Let $X$ be a programme and $S$ a set of expressions such that the labels of
+$X$ and the expressions of $S$ together present $\Req(X)$, $g$ a symbol of
+which $X$ is free, $W$ a programme free of $g$, and $B$ a set of symbols
 containing $g$. Then
 \begin{leftdisplay}
 &\Int_B\bigl(X^\circ + \Stub(S) + W\bigr) = \Int_B(X + W),
@@ -635,9 +643,13 @@ The proof (Appendix~\ref{app:representations}) uses only these two facts:
 no accepted interaction contains a stub, and, outside the symbol $g$, the
 stubs make required exactly what the expressions of $S$ make required.
 With $g$ not executed, the stub of a literal with no partner would be a
-class of its own: stubs encode the obligations for a final execution. With
-them, a module is represented by a plain programme when its values are its
-labels, and by its labelled residuals otherwise.
+class of its own: stubs encode the requirement for a final execution. A set
+$S$ as in the theorem exists exactly when $\Req(X)$ is ground
+(Theorem~\ref{thm:ground-instances}(4)), as $\Req(X)$ contains what the
+labels require, and any symbol of which $X$ and $W$ are free can serve as
+$g$. With stubs, a module with a ground requirement is represented by a
+plain programme when its values are its labels, and by its labelled
+residuals otherwise.
 
 \begin{theorem}[Labelled and ground stubs]\label{thm:B2}\label{thm:B1}
 Under structural maximality, let $P$ be a plain module with private
@@ -646,7 +658,8 @@ symbols $H$, and
 &P^{\mathrm{lab}} := \bigl((P_H)^\flat\bigr)^\circ + \Stub(P),
 \end{leftdisplay}
 the labelled residuals of the classes of $\Int_H(P)$, with trivial groups
-and their labels as their only obligations, together with the stubs. For
+and the requirement that their labels present, together with the stubs.
+For
 every programme $T$ free of $H$ and of $g$, in particular every narrow
 plain context,
 \begin{leftdisplay}
@@ -660,16 +673,17 @@ $P^{\mathrm{stub}} := r(P_H) + \Stub(P)$.
 \end{theorem}
 % status: by hand, proof in the paper
 
-The proof prunes the obligations of $(P_H)^\flat$ to its labels and the
-public literals of $P$, which changes no interaction against a programme
-free of $H$ (Proposition~\ref{prop:private-execution} and
+The proof gives $(P_H)^\flat$ the requirement that its labels and the
+public literals of $P$ present, a pruning of $\Req(P)$ for $H$, which
+changes no interaction against a programme free of $H$
+(Proposition~\ref{prop:private-execution} and
 Lemma~\ref{lem:pruning}). Theorem~\ref{thm:stubs} then replaces the public
 literals by stubs, and forgetting the groups keeps the residuals, and the
 counts when the private classes are trees
 (Theorem~\ref{thm:forgetting}). For a ground module each value is its
 label.
 
-The obligations are needed even when each value is its own label, because
+The requirement is needed even when each value is its own label, because
 of drop-out (Example~\ref{ex:labels-at-work}). When each value that is a
 public literal is a renaming of its label, the plain residuals with stubs,
 $P^{\mathrm{stub}}$, suffice against every programme free of $H$ and $g$
@@ -710,8 +724,9 @@ arguments kept, and
 &P^{\lambda,\mathrm{stub}} := r\bigl((P^\lambda)_{\Sym}\bigr) + \Stub(P),
 \end{leftdisplay}
 and let $P^{\lambda,\mathrm{lab}}$ be $(P^\lambda)_{H \cup \{h\}}$ with its
-groups forgotten and with its labels and the public literals of $P$ as its
-obligations. For a completion $\gamma$, a representation scheme $I$ is
+groups forgotten and with the requirement that its labels and the public
+literals of $P$ present. For a completion $\gamma$, a representation scheme
+$I$ is
 \emph{compositional on sets}, \emph{on counts} or \emph{on weights} for
 $\gamma$ when, for every plain module $P$ and every plain context $T$,
 executing $I(P)$ against $T$ under $\gamma$ gives the plain residuals, the
@@ -719,7 +734,7 @@ numbers of classes over each plain residual, or the weights over each plain
 residual, of $(P + T)^\gamma_{\Sym}$. It \emph{executes} $\lambda$ when
 $I(P) = I(P^\lambda)$, \emph{executes it with stubs} when $I(P) =
 I(P^{\lambda,\mathrm{stub}})$, and \emph{executes it with labels and
-support} when, for every plain context $T$, executing $I(P)$ against $T$
+requirement} when, for every plain context $T$, executing $I(P)$ against $T$
 gives the plain residuals and the counts of $(P^{\lambda,\mathrm{lab}} +
 T)_{\Sym}$.
 \end{definition}
@@ -831,19 +846,22 @@ them, with a fresh constant $f$ to record where a probe went, show it: in
 the union a probe can take the place of one end of $\lambda$, while on the
 executed sides it can only meet the other probe (Lemma~\ref{lem:probes}).
 So executing a live public link changes the number of classes that contain
-$f$, with stubs and with labels and support (Theorem~\ref{thm:C1star}),
+$f$, with stubs and with labels and requirement (Theorem~\ref{thm:C1star}),
 and the plain residuals when the link is a bridge of a class
 (Theorem~\ref{thm:C1prime}) or lies on a cycle of a class with an unlinked
 occurrence. Keeping eligibility does not repair competition: in the
 triple $\mathcal{A}^* := ([\sy c^-, \sy d], [\sy c^+] + [\sy c^-], G)$,
-sealing the middle part with stubs loses the plain residual $[\sy d]$. When
-every class that links the two literals of a live public link has no
-unlinked occurrence, and every such link lies on a cycle, a plain context
-separates some such links (the \emph{swap wire}), while the \emph{identity
-wire} $[\sy c^+, \sy c^-]$, executed with labels and support, keeps the
-plain residuals against every plain context in which $\sy c$ occurs only in
-the literals $\sy c^+$ and $\sy c^-$ (Appendix~\ref{app:limits}); in
-general, which outcome holds is open (Question~\ref{q:cycle}). So ``no
+sealing the middle part with stubs loses the plain residual $[\sy d]$.
+What is left on plain residuals is a live public link such that every
+class that links its two literals has no unlinked occurrence, and every
+such link lies on a cycle. Some of these links can be executed with labels
+and requirement: exactly those through which the module hands every argument
+on unchanged, as the \emph{transparent wire} $[\sy c^-(x), \sy c^+(x)]$
+does (Theorem~\ref{thm:transparent}). The \emph{identity wire} $[\sy c^+,
+\sy c^-]$ and the \emph{swap wire} cannot be: the first keeps the plain
+residuals against every plain context in which $\sy c$ occurs only in the
+literals $\sy c^+$ and $\sy c^-$, but not against every plain context
+(Appendix~\ref{app:limits}). So ``no
 internal link left'' can only mean ``no private link left'', which is why
 a module is represented by its execution on its private symbols, $P_H$.
 
@@ -907,17 +925,81 @@ one, an unlinked occurrence whose value were a renaming of $\ell$ would
 have an expression complementary to that partner
 (Fact~\ref{fact:descent}), and would be required. Both bounds cover plain
 programmes only. The residual programme $P_H$ needs no such link, because
-its labels carry the obligations that an instantiated plain list cannot
-carry, and~(2) is met by its obligations, by stubs, or by lists that lie in
-no class. The bound~(1) holds class by class: one link of $R$ can serve
+its labels carry what an instantiated plain list cannot carry, and~(2) is
+met by its requirement, by stubs, or by lists that lie in no class.
+The bound~(1) holds class by class: one link of $R$ can serve
 many classes. The gadget pays one private link for each labelled list with
-instantiated values in each class that uses it; that is its cost, not a
-proved lower bound. Stubs alone do not help (Appendix~\ref{app:limits}).
-The root cause is that complementarity depends only on the two literals:
-after instantiation, the obligation, fixed by the literal of the list, and
-the value, fixed by the unifier, diverge, and a plain programme records
-only values.
+instantiated values in each class that uses it. A private link is forced
+when the literals of the module on each public symbol have one sign
+(Theorem~\ref{thm:private-links}), but not one for each such list
+(Proposition~\ref{prop:how-many-links}). Stubs alone do not help
+(Appendix~\ref{app:limits}). The root cause is that complementarity
+depends only on the two literals: after instantiation, the label and what
+it requires, fixed by the literal of the list, and the value, fixed by the
+unifier, diverge, and a plain programme records only values.
 % status: by hand, proof in the paper
+
+Under structural maximality, a plain programme $R$, over any symbols,
+fresh private ones included, \emph{represents $P$ on sets} when
+\begin{leftdisplay}
+&\Res\bigl(r((R + T)_{\Sym})\bigr) = \Res\bigl(r((P + T)_{\Sym})\bigr)
+\end{leftdisplay}
+for every plain context $T$ in which no private symbol of $R$ occurs; the
+private symbols of $R$ are its fresh ones and those of $H$, and the others
+are public. A \emph{link} of $R$ is a pair of positions in clauses of $R$
+that hold complementary literals. When $R$ represents $P$ on sets, the hypotheses of
+Proposition~\ref{prop:LB}(1) hold for every plain residual of $P_{\Sym}$
+that is instantiation-witnessed by a plain context in which no private
+symbol of $R$ occurs; call such a plain residual \emph{witnessed for $R$}.
+
+\begin{theorem}[Private links are forced]\label{thm:private-links}
+Under structural maximality, let $P$ be a plain module whose literals on
+each public symbol all have the same sign, as in $P^{\mathrm{int}}$, and
+$R$ a plain programme that represents $P$ on sets. Then $R$ has no link on
+a public symbol. So every class of $R_{\Sym}$ with a plain residual
+witnessed for $R$ has a link, and its links are on private symbols; and if
+$P_{\Sym}$ has a plain residual witnessed for $R$, then $R$ fails the
+observational normal form.
+\end{theorem}
+% status: by hand, proof in the paper
+
+So no plain programme with the observational normal form represents
+$P^{\mathrm{int}}$ on sets: the private link of its gadget is forced. Their
+number is another matter.
+
+\begin{proposition}[How many links]\label{prop:how-many-links}
+Under structural maximality:
+\begin{enumerate}
+\item if two distinct plain residuals of $P_{\Sym}$ with the same number
+  of entries are witnessed for $R$, and $R$ represents $P$ on sets, then
+  $R$ has at least two links;
+\item for a private symbol $\sy h$, a unary term constructor $\sy s$ and
+  constants $\sy 0$ and $\sy 1$, the plain module
+  \begin{leftdisplay}
+  &P^{\mathrm{ch}} := [\sy h^+(\sy 0)] + [\sy h^-(x), \sy h^+(\sy s(x))] +
+    [\sy h^-(y), \sy c^+(y)]
+  \end{leftdisplay}
+  has four links, and $P^{\mathrm{ch}}_{\Sym}$ has one class for each $k
+  \geq 0$, a path through $k$ instances of the middle clause, with the
+  plain residual $[\sy c^+(\sy s^k(\sy 0))]$, instantiation-witnessed by
+  $[\sy c^-(\sy 1)]$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The bound of~(1) is met: two copies of $P^{\mathrm{int}}$ with disjoint
+private symbols, the second with $\sy 1$ in place of $\sy 0$, have the
+plain residuals $[\sy c^+(\sy 0)]$ and $[\sy c^+(\sy 1)]$, both
+instantiation-witnessed by $[\sy c^-(\sy 2)]$, and they are represented on
+sets by $[\sy h^-(y), \sy c^+(y)] + [\sy h^+(\sy 0)] + [\sy h^+(\sy 1)]$,
+with two links (Appendix~\ref{app:limits}). By~(2), $P^{\mathrm{ch}}$,
+which represents itself, carries infinitely many instantiation-witnessed
+plain residuals on four links, and at least two are needed by~(1), while
+its gadget uses one private link for each of its infinitely many labelled
+lists. So no lower bound on the number of links grows with the number of
+instantiation-witnessed plain residuals. Whether $P^{\mathrm{ch}}$ needs
+two, three or four links, and which invariant of a module bounds the
+number from below, is open.
 
 \paragraph{Under completeness.}
 Completeness requires every literal of the executed symbols, whatever its
@@ -963,7 +1045,7 @@ representation
 \begin{leftdisplay}
 &P^{\lambda,\cp} := r\bigl((P^\lambda)^{\cp}_{H \cup \{h\}}\bigr);
 \end{leftdisplay}
-the sides with stubs and with labels and support reduce to
+the sides with stubs and with labels and requirement reduce to
 $P^{\lambda,\cp}$, since stubs are dead and values decide
 (Lemma~\ref{plain:values-decide}). A probe now meets a class that may
 leave public literals unlinked, and these must be linked too. A \emph{cap}
@@ -1021,13 +1103,96 @@ $\kappa$ is a class of $P^{\cp}_{\Sym}$ no caps are needed. Neither part
 covers a public link that is not live under completeness, so that every
 interaction that links $\ell$ to $m$ and is connected, solvable, admissible
 on $H \cup \{c\}$ and complete on $H$ leaves some literal on $c$ unlinked,
-and for which no interaction $\delta$ as in~(1) exists. The proof is in Appendix~\ref{app:limits}, which
+and for which no interaction $\delta$ as in~(1) exists. On sets, neither
+covers a live link whose classes that link $\ell$ to $m$ have no unlinked
+occurrence either; Theorem~\ref{thm:transparent} below settles those. The proof is in Appendix~\ref{app:limits}, which
 also checks what else survives: the triple $\mathcal{A}^*$, whose union
 has the plain residuals $\{[\sy d], \emptyconf\}$ against $\{\emptyconf\}$
 for the sealed side; the swap wire, separated as under structural
 maximality; and the identity wire, invisible on sets against contexts in
 which $\sy c$ occurs only as $\sy c^+$ and $\sy c^-$, now even for the
 sealed module, and separated on counts and weights by~(2).
+
+\paragraph{Transparent wires.}\label{sec:transparent-wires}
+Which public links can be executed on sets, then, against every plain
+context? Let $\lambda = (\ell, m)$ be a public link of $P$, $c :=
+\sym(\lambda)$, and $\gamma$ a completion. The \emph{private classes} of
+$P$ for $\gamma$ are the classes of $P^\gamma_H$, that is, of $P_H$ under
+structural maximality and of $P^{\cp}_H$ under completeness.
+
+\begin{definition}[Transparent wires]\label{def:transparent-wires}
+A \emph{transparent wire} on $c$ is a clause with exactly two entries,
+$c^-(x)$ and $c^+(x)$, for one variable $x$. The link $\lambda$ is
+\emph{transparent} for
+$\gamma$ when every private class of $P$ for $\gamma$ that has an
+occurrence of a literal of $\Lambda$ has a transparent wire as its plain
+residual. It is \emph{executable on sets} when, for every plain context $T$
+in which $h$ does not occur,
+\begin{leftdisplay}
+&\rowlabel{structural maximality} && \Res\bigl(r((P + T)_{\Sym})\bigr) =
+  \Res\bigl(r((P^{\lambda,\mathrm{lab}} + T)_{\Sym})\bigr),\\
+&\rowlabel{completeness} && \Res\bigl(r((P + T)^{\cp}_{\Sym})\bigr) =
+  \Res\bigl(r((P^\lambda + T)^{\cp}_{\Sym})\bigr);
+\end{leftdisplay}
+and, under structural maximality, \emph{executable on sets with stubs} when
+the first equality holds with $P^{\lambda,\mathrm{stub}}$ in place of
+$P^{\lambda,\mathrm{lab}}$, for every plain context $T$ in which neither
+$h$ nor $g$ occurs.
+\end{definition}
+
+By the paragraph after Definition~\ref{def:executed-links}, a
+representation scheme that is compositional on sets and executes $\lambda$
+with labels and requirement, or with stubs, makes it executable on sets, or
+with stubs; under completeness, so does one that executes $\lambda$.
+Conversely, if $\lambda$ is executable on sets, representing $P$ by
+$P^{\lambda,\mathrm{lab}}$ and every other module $Q$ by $Q_H$ gives a
+scheme that is compositional on sets (Appendix~\ref{app:representations})
+and executes $\lambda$ with labels and requirement; under completeness,
+representing $P$ and $P^\lambda$ by $P^{\lambda,\cp}$, and every other
+module $Q$ by $r(Q^{\cp}_H)$, gives one that executes $\lambda$
+(Theorem~\ref{thm:plain-private}).
+
+\begin{theorem}[Executing a live public link]\label{thm:transparent}
+Let $\lambda = (\ell, m)$ be a public link of $P$ and $c := \sym(\lambda)$.
+\begin{enumerate}
+\item \emph{Structural maximality.} If $\lambda$ is live, it is executable
+  on sets exactly when it is transparent.
+\item \emph{Completeness.} If $\lambda$ is live under completeness, it is
+  executable on sets exactly when it is transparent for completeness.
+\item In both cases, if $\lambda$ is executable on sets, then $\ell$ and
+  $m$ have variables as arguments, every literal of $P$ on $c$ lies in
+  $\Lambda$, and every class of $P^\gamma_{\Sym}$ with an occurrence of a
+  literal on $c$ is a cycle of interactions of private classes with
+  transparent wires as plain residuals, joined by links on $c$, and has
+  no unlinked occurrence.
+\item For either completion, live or not, $\lambda$ is executable on sets
+  if it is transparent, and, when every literal of $P$ on $c$ lies in
+  $\Lambda$, only if it is.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+So a representation scheme that is compositional on sets can execute a
+live public link with labels and requirement exactly when the module, entered
+at a literal of $\Lambda$ by a context, always leaves by one literal of the
+opposite sign, with nothing else left over, and hands the argument on
+unchanged and unconstrained. The proof (Appendix~\ref{app:limits}) replaces
+each passage of a context through the module by a direct link, and, for
+the converse, probes the module with the \emph{generic probes} $[c^+(z),
+\sy m(z)]$ and $[c^-(w), \sy n(w)]$, whose arguments are variables. The
+probes of Lemma~\ref{lem:probes}, which copy values of the module, are not
+enough: $[\sy c^-(\sy f(x)), \sy b^+(x)] + [\sy b^-(y), \sy c^+(\sy
+f(y))]$, with $\sy b$ private, hands on equal arguments, yet is separated
+by the generic probes and not by those
+(Example~\ref{ex:equal-arguments}). Transparency is not decidable: it
+encodes the correspondence problem, and stays undecidable when every class
+that links $\ell$ to $m$ is a cycle with no unlinked occurrence
+(Theorem~\ref{thm:transparency-undecidable}). With stubs it is necessary,
+and enough when every public literal of $P$ lies in $\Lambda$, but not in
+general, since the side with stubs executes every public link at once
+(Proposition~\ref{prop:stubs-transparent}). For links that are not live,
+it is enough but not always necessary
+(Proposition~\ref{prop:twin}).
 
 \paragraph{Symmetric boundaries.}\label{sec:symmetric}
 The symmetries are the last thing a plain programme cannot hold. Let
@@ -1132,10 +1297,11 @@ kind, which results show that each must be remembered?
 \item[Partners in the rest.] Lost by competition and stranding, they are
   restored by privacy, a condition on how the programme is split
   (Theorem~\ref{thm:closure}(2) and Proposition~\ref{prop:H}). Kept
-  information does not replace it: labels and obligations do not undo
+  information does not replace it: labels and the requirement do not undo
   competition (the example after Proposition~\ref{prop:H}), nor do stubs,
-  labels and support when a public link is executed in advance
-  (Theorem~\ref{thm:C1star}), nor, under completeness, the plain
+  labels and requirement when a public link is executed in advance
+  (Theorem~\ref{thm:C1star}), except on sets for a transparent link
+  (Theorem~\ref{thm:transparent}), nor, under completeness, the plain
   representation (Theorem~\ref{thm:caps}).
 \item[The requirement.] Under completeness nothing needs to be kept:
   values decide (Lemma~\ref{plain:values-decide}), staging by symbols gives
@@ -1144,14 +1310,16 @@ kind, which results show that each must be remembered?
   on the private symbols represent a module
   (Theorem~\ref{thm:plain-private}); \compII's algebraic execution forgets
   the labels for the same reason. Under structural maximality it must be
-  kept, as labels with obligations, or plainly
+  kept, as labels with a requirement, or plainly
   through conditions, stubs and links: the conditions \cond{keeps
   partners} and \cond{finds partners} are irredundant
   (Proposition~\ref{prop:irredundance}), sealing a public link loses
   eligibility (Theorem~\ref{thm:C0}), and a plain programme that
   represents a module on sets needs a link in every class whose plain
   residual is instantiation-witnessed, and a partner for every literal that
-  has a partner in the module (Proposition~\ref{prop:LB}).
+  has a partner in the module (Proposition~\ref{prop:LB}), the link being
+  private when the module's literals on each public symbol have one sign
+  (Theorem~\ref{thm:private-links}).
 \item[The symmetries.] They are needed for counts and weights under both
   completions: \cond{rigid} cannot be dropped from
   Theorem~\ref{thm:closure}(3), and the weights are forced
@@ -1163,16 +1331,19 @@ kind, which results show that each must be remembered?
   where the residual programme with its groups needs none. For counts, the
   characters of Section~\ref{sec:context} can replace the groups, and they
   compose; that the character with labels forgotten is exactly what
-  contexts see through counts is proved only under completeness, on
-  one-sided literal families finite in each degree
-  (Theorem~\ref{thm:full-counts}).
+  contexts see through counts is proved under completeness, on residual
+  programmes with literal values, finite in each degree
+  (Theorem~\ref{thm:full-counts}); under structural maximality contexts
+  see instead the totals of the linked closures, in the scopes of
+  Theorem~\ref{context:thm-sm-counts}.
 \end{description}
 Each result shows that one kind of information is needed on some
 programme. None shows that the full representation, with privacy as a
-condition and labels with obligations, groups and multiplicities as kept
+condition and labels with a requirement, groups and multiplicities as kept
 information, is minimal: that is open (Section~\ref{sec:conclusion}), and
-so are Question~\ref{q:cycle}, a bound on the number of distinct links in
-Proposition~\ref{prop:LB}(1), and the live links that
-Theorem~\ref{thm:caps} does not cover. Section~\ref{sec:sources} reads the
-sources' compositional statements in this light.
+so are Question~\ref{q:public-links}, on stubs and on links that are not
+live, and the least number of links of a plain representation, which need
+not grow with the number of instantiation-witnessed plain residuals
+(Proposition~\ref{prop:how-many-links}). Section~\ref{sec:sources} reads
+the sources' compositional statements in this light.
 % status: open

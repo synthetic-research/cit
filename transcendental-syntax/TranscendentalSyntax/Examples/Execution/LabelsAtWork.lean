@@ -1,25 +1,25 @@
 import TranscendentalSyntax.Execution.Labelled.Embedding
 
 /-!
-# Labels at work: a context against an enriched execution
+# Labels at work: a context against the execution of a module
 
 This module computes the paper's Example `ex:enriched`, item 1 (F48): the label of an exposed
 value keeps it from being executed alone.
 
-The module is `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]`, with `c` private and `e` public. Its enriched
-execution `Exh_P(Ψ)` has one labelled clause, `[(+e(a) | +e(X))]`: the value `+e(a)` labelled by
-the literal `+e(X)` it instantiates, and the support `{+e(X)}` (`EnrichedLabels.hidden`). The
-context is `T = [-e(b)] ⊎ [d]`, where `d` is a term (`EnrichedLabels.context`). All symbols are
-selected in the final execution.
+The module is `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]`, with `c` private and `e` public. Its execution
+`Exh_P(Ψ)` has one labelled clause, `[(+e(a) | +e(X))]`: the value `+e(a)` labelled by
+the literal `+e(X)` it instantiates, and the extra obligations `{+e(X)}`
+(`LabelsAtWork.hidden`). The context is `T = [-e(b)] ⊎ [d]`, where `d` is a term
+(`LabelsAtWork.context`). All symbols are selected in the final execution.
 
 * **Only `[d]`.** An interaction of `Exh_P(Ψ) ⊎ ι(T)` is accepted exactly when it is the single
-  instance of `[d]` (`EnrichedLabels.accepted_iff`). A link would join `+e(a)` and `-e(b)`,
+  instance of `[d]` (`LabelsAtWork.accepted_iff`). A link would join `+e(a)` and `-e(b)`,
   whose arguments do not unify; without links, an interaction has one instance; alone, the label
   `+e(X)` and the literal `-e(b)` are each complementary to an obligation, so each must be
-  linked. So the execution has one class (`EnrichedLabels.class_eq_dClass`), and its residual is
-  `[d]` (`EnrichedLabels.residual_dClass`).
+  linked. So the execution has one class (`LabelsAtWork.class_eq_dClass`), and its residual is
+  `[d]` (`LabelsAtWork.residual_dClass`).
 * **Labels matter.** With the label forgotten, the single instance of `[+e(a)]` is accepted
-  against the context (`EnrichedLabels.plain_value_accepted`): `+e(a)` is complementary to no
+  against the context (`LabelsAtWork.plain_value_accepted`): `+e(a)` is complementary to no
   literal of the union. This is the class `[+e(a)]` that plain staging keeps, where the paper
   notes that plain staging gives `{[+e(a)], [-e(b)], [d]}`.
 
@@ -32,7 +32,7 @@ clauses over that module's symbols, by `Examples.Eligibility.direct_maximal` and
 
 namespace TranscendentalSyntax
 
-namespace EnrichedLabels
+namespace LabelsAtWork
 
 /-- The symbols of the example: `c` and `e` head literals, and `a`, `b` and `d` are
 constants. -/
@@ -60,11 +60,11 @@ def exposed : LabelledItem Sym where
   label := .literal eX
   isInstance := ⟨fun _ => .symbol .a, rfl⟩
 
-/-- The enriched execution `Exh_P(Ψ)` of `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]` for `P = {c}`, as the
-paper computes it: the one labelled clause `[(+e(a) | +e(X))]` and the support `{+e(X)}`. -/
-def hidden : EnrichedObject Unit Sym where
+/-- The execution `Exh_P(Ψ)` of `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]` for `P = {c}`, as the
+paper computes it: one labelled clause `[(+e(a) | +e(X))]`, and extra obligations `{+e(X)}`. -/
+def hidden : Programme Unit Sym where
   clauses _ := [exposed]
-  support x := x = eX
+  extraObligations x := x = eX
 
 /-- The context `T = [-e(b)] ⊎ [d]`, where `d` is a term. -/
 def context : Bool → Clause Sym
@@ -72,8 +72,8 @@ def context : Bool → Clause Sym
   | true => [.term (.symbol .d)]
 
 /-- The union `Exh_P(Ψ) ⊎ ι(T)`. -/
-def object : EnrichedObject (Unit ⊕ Bool) Sym :=
-  hidden.union (EnrichedObject.embed context)
+def object : Programme (Unit ⊕ Bool) Sym :=
+  hidden.union (Programme.embed context)
 
 /-- The interaction with one instance, of `[d]`, and no link. -/
 def dInteraction : Interaction (Unit ⊕ Bool) := ⟨[.inr true], []⟩
@@ -202,20 +202,20 @@ theorem accepted_iff {δ : Interaction (Unit ⊕ Bool)} :
 theorem dAccepted : object.Accepted (fun _ => True) dInteraction :=
   accepted_iff.mpr rfl
 
-/-- **Only `[d]`** (the paper's Example `ex:enriched`, item 1). The enriched execution of
+/-- **Only `[d]`** (the paper's Example `ex:enriched`, item 1). The execution of
 `Exh_P(Ψ) ⊎ ι(T)`, with all symbols selected, has one class: that of `[d]` alone. -/
-theorem class_eq_dClass (κ : EnrichedExecution object (fun _ => True)) :
-    κ = EnrichedExecution.mk object _ dInteraction dAccepted := by
-  obtain ⟨δ, hδ, rfl⟩ := EnrichedExecution.exists_mk object _ κ
+theorem class_eq_dClass (κ : ProgrammeExecution object (fun _ => True)) :
+    κ = ProgrammeExecution.mk object _ dInteraction dAccepted := by
+  obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk object _ κ
   have h := accepted_iff.mp hδ
   subst h
   rfl
 
 /-- The residual of the one class is `[d]`. -/
-theorem residual_dClass (κ : EnrichedExecution object (fun _ => True)) :
-    EnrichedExecution.residual object _ κ = [LabelledItem.self (.term (.symbol .d))] := by
-  have h := accepted_iff.mp (EnrichedExecution.rep_accepted object _ κ)
-  unfold EnrichedExecution.residual EnrichedObject.residual
+theorem residual_dClass (κ : ProgrammeExecution object (fun _ => True)) :
+    ProgrammeExecution.residual object _ κ = [LabelledItem.self (.term (.symbol .d))] := by
+  have h := accepted_iff.mp (ProgrammeExecution.rep_accepted object _ κ)
+  unfold ProgrammeExecution.residual Programme.residual
   rw [h]
   rfl
 
@@ -230,7 +230,7 @@ def eAInteraction : Interaction (Unit ⊕ Bool) := ⟨[.inl ()], []⟩
 against the context: `+e(a)` is complementary to no literal of the union. -/
 theorem plain_value_accepted :
     eAInteraction.Accepted plainProgramme (fun _ => True) .maximal := by
-  refine EnrichedObject.accepted_embed.mp ⟨⟨by simp [eAInteraction], by simp [eAInteraction],
+  refine Programme.accepted_embed.mp ⟨⟨by simp [eAInteraction], by simp [eAInteraction],
     by simp [eAInteraction, Interaction.endpoints], ?_⟩, ⟨Term.var, ?_⟩, ?_⟩
   · intro n hn
     have : n = 0 := by simpa [eAInteraction] using hn
@@ -247,10 +247,10 @@ theorem plain_value_accepted :
     subst hs'
     have hxa : x = eA := by
       have := List.mem_of_getElem? hx
-      simpa [EnrichedObject.embed_labels, plainProgramme] using this
+      simpa [Programme.embed_labels, plainProgramme] using this
     subst hxa
     obtain ⟨-, y, hy, hc⟩ := hlink
-    rw [EnrichedObject.obligation_embed] at hy
+    rw [Programme.obligation_embed] at hy
     obtain ⟨t, ht⟩ := hy
     have hy' : y = eA ∨ y = eB := by
       rcases t with u | _ | _
@@ -264,6 +264,6 @@ theorem plain_value_accepted :
     · obtain ⟨-, -, ρ, τ, he⟩ := hc
       simp [eA, eB] at he
 
-end EnrichedLabels
+end LabelsAtWork
 
 end TranscendentalSyntax

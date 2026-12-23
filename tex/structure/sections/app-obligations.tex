@@ -2,14 +2,17 @@
 \section{Obligations up to their requirement}\label{app:obligations}
 
 When do two sets of obligations act alike in every context? Exactly when
-they require the same literals on the symbols executed
-(Proposition~\ref{prop:obligations-equivalent}). Whether they do can depend
-on the symbols available: $\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
+they present requirements with the same literals on the symbols executed
+(Proposition~\ref{prop:obligations-equivalent}). Whether they do can
+depend on the set of symbols: when it contains a symbol $\sy b$,
+$\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
 $\{\sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z))\}$ does not, while over
 the symbols $\nil$ and $\sy a$ alone the two require the same literals
-(Example~\ref{ex:fresh-needed}(2)). This appendix describes the sets that
-require the same literals by normal forms, and decides the question over a
-finite set of symbols.
+(Example~\ref{ex:fresh-needed}(2)). This appendix describes the sets of
+obligations for one requirement by normal forms, decides the question over
+a finite set of symbols, and shows that a requirement is presented by a
+set of expressions exactly when it is ground
+(Theorem~\ref{thm:ground-instances}(4)).
 
 Two sets of expressions $O$ and $O'$ are \emph{equivalent on} a set of
 symbols $A$ when $\Req_A(O) = \Req_A(O')$. A literal is complementary only
@@ -20,8 +23,8 @@ Appendix~\ref{obligations:proofs}.
 
 \subsection{Normal forms}\label{sec:normal-forms}
 
-Which sets of obligations require the same literals? Adding an instance of
-an obligation changes nothing
+Which sets of obligations present the same requirement? Adding an instance
+of an obligation changes nothing
 (Proposition~\ref{prop:obligations-equivalent}), so a set of obligations is
 equivalent to its most general literals, and when enough symbols are left
 over these form a normal form.
@@ -102,6 +105,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{theorem}
 % status: by hand, proof in the paper
 
+Theorem~\ref{thm:inclusion}(2) is proved with fresh symbols, as Apt and
+Gabbrielli prove a theorem of Maher on logic programs over infinitely many
+constants \cite[Thm.~4.3, p.~79]{AptGabbrielli1994}.
+
 \begin{theorem}[Most general obligations]\label{thm:most-general}
 Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \begin{enumerate}
@@ -126,7 +133,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{theorem}
 % status: by hand, proof in the paper
 
-Without enough fresh symbols, Theorem~\ref{thm:most-general}(2) can fail,
+By Theorem~\ref{thm:most-general}(1), $\Max_A(O)$ is subsumption free, in
+the words of Maher and Ramakrishnan
+\cite[Def.~5.5, p.~80]{AptGabbrielli1994}. Without enough fresh symbols,
+Theorem~\ref{thm:most-general}(2) can fail,
 and so can~(3) without its restriction to sets with enough fresh symbols,
 even for finite sets over a finite set of symbols
 (Example~\ref{ex:fresh-needed}). For all sets and every set of symbols, the
@@ -150,9 +160,19 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \item $O$ and $O'$ are equivalent on $A$ exactly when
   $\Gr(O_{f^s}) = \Gr(O'_{f^s})$ for every symbol $f \in A$ and every sign
   $s$.
+\item A requirement is presented by a set of expressions exactly when it
+  is ground. A ground requirement $\selr$ is presented by the set of the
+  literals $f^s(g)$ such that $f^{\bar s}(g)$ is a ground literal of
+  $\selr$.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
+
+Item~(1) is part of Reynolds's description of unification through ground
+instances \cite[Thm.~8, p.~145]{Reynolds1970}, and (3) says that, for
+finite sets over a finite set of symbols, equivalence on $A$ is the
+equivalence of atomic representations of Herbrand models, each signed
+symbol read as a predicate \cite[p.~14, Lemma~1]{Pichler2006}.
 
 So the class of $O$ on $A$ is given by the sets $\Gr(O_{f^s})$, one for each
 symbol $f \in A$ and each sign $s$. Each class has a largest set of
@@ -173,7 +193,10 @@ and the \emph{basis} of $O$ on $A$ is $\Basis_A(O) := \Max(\Hull_A(O))$.
 
 Since $\Req(O \cup \{\ell\}) = \Req(O) \cup \Req(\{\ell\})$, the hull of
 $O$ on $A$ is the set of the literals on $A$ whose addition to $O$ changes
-no requirement.
+no requirement. Over a finite set of symbols, membership in the hull of a
+finite set of terms is the atomic H-subsumption problem
+\cite[p.~14]{Pichler2006}, and the negation of the complement problem
+\cite[Ex.~1.15, p.~45]{ComonEtAl2008}.
 
 \begin{proposition}[The hull]\label{prop:hull}
 Let $O$ be a set of expressions and $A$ a set of symbols.
@@ -212,8 +235,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 So each class has one basis, up to variants, over every set of symbols, and
 under the hypothesis of~(4) the basis consists of the most general literals
-of $O$ on $A$. Without fresh symbols, the most general literals of a set
-can miss the basis.
+of $O$ on $A$. For a finite set over infinitely many symbols, (4) also
+follows from Maher's theorem \cite[Thm.~4.3, p.~79]{AptGabbrielli1994}.
+Without fresh symbols, the most general literals of a set can miss the
+basis.
 
 \begin{example}[Fresh symbols are needed]\label{ex:fresh-needed}
 Let $\sy a$ be a symbol and $A$ a set of symbols that contains it.
@@ -246,14 +271,19 @@ Let $\sy a$ be a symbol and $A$ a set of symbols that contains it.
   which contains no variant of $\sy a^+(x)$. So
   Theorem~\ref{thm:most-general}(2) fails for these two sets, in which both
   symbols occur in arguments, and~(3), without its restriction, fails for
-  $\{ \sy a^+(x) \}$. With a third symbol $\sy b$, the literal
-  $\sy a^-(\sy b)$ is required by $\{ \sy a^+(x) \}$ and not by $O'$.
+  $\{ \sy a^+(x) \}$. Over a set of symbols with a third symbol $\sy b$, the
+  literal $\sy a^-(\sy b)$ is required by $\{ \sy a^+(x) \}$ and not by
+  $O'$.
 \end{enumerate}
 In both cases the two sets have the hull
 $\{ \sy a^+(t) : t \text{ a term} \}$ on $A$, and the basis
 $\{ \sy a^+(x) \}$.
 \end{example}
 % status: by hand, proof in the paper
+
+Example~\ref{ex:fresh-needed}(2) is, with pairs, an example of Falaschi,
+Levi, Martelli and Palamidessi from logic programming
+\cite[Ex.~4.2, p.~78]{AptGabbrielli1994}.
 
 \subsection{A finite set of symbols}\label{sec:finite-symbols}
 
@@ -296,7 +326,10 @@ of a term of $S$.
 Every ground instance of $t$ is an instance of a term of $U$; conversely,
 when a term of $U$ is an instance of no term of $S$, a ground instance of
 it built from terms of distinct depths lies outside $\Gr(S)$
-(Lemma~\ref{lem:separating}).
+(Lemma~\ref{lem:separating}). Theorem~\ref{thm:deciding-hull} is the depth
+bound of Ferm\"uller and Leitsch's procedure, as Pichler recalls it
+\cite[pp.~14--15]{Pichler2006}: once every variable lies deeper than the
+terms of $S$, membership in the hull comes down to instance checks.
 
 \begin{corollary}[Deciding equivalence]\label{cor:deciding-equivalence}
 Let $\Sym$ be finite, $O$ and $O'$ finite sets of expressions, and $A$ a set
@@ -322,8 +355,34 @@ renamed apart from $\vec x$. The ground terms are the finite trees over a
 finite set of function symbols: the symbols, as constants, and the pairing.
 The first-order theory of finite trees over a finite set of symbols is
 decidable \cite[Thm.~5, p.~74]{ComonKirchner2001}.
-Theorem~\ref{thm:deciding-hull} gives an explicit procedure. The basis can
-be computed when the arguments are linear.
+Theorem~\ref{thm:deciding-hull} gives an explicit procedure. No procedure
+takes polynomial time unless $\mathrm{P} = \mathrm{NP}$, even over one
+symbol. Here $\Sym$, a finite set, is part of the input, and terms are
+written out as trees, so that the size of a term is its number of nodes.
+
+\begin{proposition}[The cost of the hull]\label{prop:hull-cost}
+\leavevmode
+\begin{enumerate}
+\item Deciding, for a finite set of terms $S$ and a term $t$, whether $t
+  \in \Hull(S)$ is $\mathrm{coNP}$-complete, and $\mathrm{coNP}$-hard
+  already when $\Sym = \{\nil\}$ and the terms of $S$ are linear.
+\item Deciding, for finite sets of expressions $O$ and $O'$ and a set of
+  symbols $A$, whether $O$ and $O'$ are equivalent on $A$ is
+  $\mathrm{coNP}$-complete, and $\mathrm{coNP}$-hard already when $\Sym =
+  \{\nil\}$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; known for each fixed Sym (Pichler
+% 2006, Theorem 1, over every Herbrand universe with at least two elements)
+
+Both problems are known to be $\mathrm{coNP}$-complete over every Herbrand
+universe with at least two elements \cite[Thm.~1, p.~15]{Pichler2006},
+such as our ground terms over a fixed $\Sym$, under the names recalled at
+the end of this subsection; our proof is a self-contained check, with
+$\Sym$ part of the input.
+The hardness comes from the validity of propositional formulas in
+disjunctive normal form, read on lists in which $\nil$ stands for true and
+a pair for false. The basis can be computed when the arguments are linear.
 
 \begin{proposition}[Linear arguments]\label{prop:linear}
 Let $\Sym$ be finite, and $S$ a finite nonempty set of linear terms whose
@@ -368,6 +427,90 @@ finite.
 \end{example}
 % status: by hand, proof in the paper
 
+A smaller set has an infinite basis, which can be described in full. Let
+$\Sym = \{\nil\}$ and
+\begin{leftdisplay}
+&W := \{ ((v_1, v_2), v_3),\ (w, (u, u)) \},
+\end{leftdisplay}
+two terms of depth $2$ over one symbol, against the five terms of depth $3$
+over two symbols of Example~\ref{ex:infinite-basis}. A ground term lies in
+$\Gr(W)$ exactly when it is a pair whose left part is a pair or whose
+right part is a pair of two equal terms. An \emph{overlay} is a finite
+binary tree whose leaves are labelled $D_1$, $D_2$ or $Z$; it is
+\emph{lean} when it has a leaf labelled $D_1$ or $D_2$, a \emph{$D$ leaf},
+and every node of it that is not a leaf has a $D$ leaf below it. For an
+overlay $C$ and a variable $x$, let $C\langle 1 \rangle$ be the term with
+the nodes of $C$ that holds a pair at each node that is not a leaf, $x$ at
+the leaves $D_1$, $\nil$ at the leaves $D_2$, and distinct variables other
+than $x$ at the leaves $Z$; and let $C\langle 2 \rangle$ be the same with
+$\nil$ at the leaves $D_1$ and $x$ at the leaves $D_2$.
+
+\begin{proposition}[A basis described in full]\label{prop:whole-basis}
+Let $\Sym = \{\nil\}$. Up to variants, the most general terms of
+$\Hull(W)$ are the two terms of $W$ and the terms $(x, (C\langle 1
+\rangle, C\langle 2 \rangle))$ for the lean overlays $C$. So, for $O :=
+\{\nil^+(t) : t \in W\}$ and $A := \{\nil\}$, the basis $\Basis_A(O)$ is
+infinite: it contains $\nil^+(m'_\pi)$ for every word $\pi$ over $\{1,
+2\}$, where $m'_\pi := (x, (\mathrm{at}_\pi(x), \mathrm{at}_\pi(\nil)))$,
+and $\mathrm{at}_\pi(x)$ and $\mathrm{at}_\pi(\nil)$ have the same
+variables off $\pi$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The term $m'_\pi$ comes from the lean overlay with one $D_1$ leaf, at
+$\pi$, and $Z$ leaves elsewhere. No set of terms with an infinite basis is
+smaller than $W$.
+
+\begin{remark}[Small sets have finite bases]\label{rem:small-bases}
+Let $\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest
+depth $d$. If $S = \{u\}$, then $\Max(\Hull(S))$ is $\{u\}$ up to variants,
+which for Reynolds's vocabulary follows at once from his Theorem~8
+\cite[p.~145]{Reynolds1970}.
+If $d \leq 1$, every most general term of $\Hull(S)$ has depth at most $2$,
+so $\Max(\Hull(S))$ is finite. If the terms of $S$ are linear,
+$\Max(\Hull(S))$ is finite, by Proposition~\ref{prop:linear}. So a set of
+terms with an infinite basis has at least two terms, of depth at least
+$2$, not all linear, as $W$ has, over one symbol.
+\end{remark}
+% status: by hand, proof in the paper
+
+Nor does an infinite basis have the finite descriptions that serve for
+sets of terms closed under instances: implicit generalisations
+\cite[Def.~4, p.~18]{Pichler2006} and constrained terms
+\cite[\S1.5.4]{Comon1991}, which describe sets of ground terms, read here
+on all instances.
+
+\begin{remark}[Finite descriptions]\label{rem:finite-descriptions}
+For a term $t$ let $\mathrm{Inst}(t)$ be the set of its instances, ground
+or not. No finite union of sets $\mathrm{Inst}(t) \setminus
+(\mathrm{Inst}(t_1) \cup \cdots \cup \mathrm{Inst}(t_k))$ is, up to
+variants, an infinite set of terms no two of which are instances of each
+other without being variants; and neither is a finite union of sets $\{
+t[\theta] : \theta \text{ solves } \varphi \}$, for a term $t$ and a finite
+conjunction $\varphi$ of disequations $\forall \vec y\ (s \neq s')$, where
+$\theta$ solves $\forall \vec y\ (s \neq s')$ when $s[\theta][\vec y :=
+\vec r] \neq s'[\theta][\vec y := \vec r]$ for all terms $\vec r$, the
+variables $\vec y$ renamed apart from $\theta$. So neither describes the
+basis of $W$, or any infinite basis.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A set $\mathrm{Inst}(t) \setminus \bigcup_j \mathrm{Inst}(t_j)$ that is
+not empty contains $t$, since $t \in \mathrm{Inst}(t_j)$ would give
+$\mathrm{Inst}(t) \subseteq \mathrm{Inst}(t_j)$. A set $\{ t[\theta] :
+\theta \text{ solves } \varphi \}$ that is not empty contains $t$, as the
+solutions are closed under generalisation: if $\theta$ is $\theta'$
+followed by $\sigma$, and $s[\theta'][\vec y := \vec r] = s'[\theta'][\vec
+y := \vec r]$, then applying $\sigma$ gives $s[\theta][\vec y := \vec r\,']
+= s'[\theta][\vec y := \vec r\,']$ with $\vec r\,' := \vec r[\sigma]$. In
+both cases every term of the set is an instance of $t$. So if the union is
+a set of terms no two of which are instances of each other without being
+variants, each of its parts lies in the variants of its $t$, and the union
+is finite up to variants. The most general terms of a set are such a set,
+and the basis of $W$ is infinite by Proposition~\ref{prop:whole-basis}.
+\end{proof}
+
 Membership in the basis is nevertheless decidable. The \emph{immediate
 generalisations} of a term $m$ are the terms obtained from $m$ in one of
 three ways, with a variable $z$ that does not occur in $m$:
@@ -389,16 +532,70 @@ to variants.
 \end{proposition}
 % status: by hand, proof in the paper
 
+Up to variants, the immediate generalisations of $m$ are the terms that
+cover $m$, those strictly more general than $m$ with no term strictly
+between \cite[p.~141 and Thm.~6, p.~143]{Reynolds1970}.
+
+Deciding membership in the basis is harder than deciding the hull: it
+sits on the second level of the polynomial hierarchy.
+
+\begin{proposition}[The cost of the basis]\label{prop:basis-cost}
+Deciding, for a finite set of terms $S$ and a term $m$, whether $m$ is most
+general in $\Hull(S)$ is $\Pi_2^{\mathrm{p}}$-complete, and
+$\Pi_2^{\mathrm{p}}$-hard already when $\Sym = \{\nil\}$ and $m$ and the
+terms of $S$ are linear.
+\end{proposition}
+% status: by hand, proof in the paper
+
 So the basis of a finite set of obligations over a finite set of symbols is
-a decidable set, finite and computable when the arguments are linear, and
-possibly infinite otherwise.
+a decidable set, though deciding it is $\Pi_2^{\mathrm{p}}$-complete; it is
+finite and computable when the arguments are linear, and possibly infinite
+otherwise, as for $W$, whose whole basis
+Proposition~\ref{prop:whole-basis} describes.
+
+\paragraph{Classical counterparts.}
+Much of this appendix says in our words what is known about terms read
+through their ground instances, a reading common in the work on
+complements and disunification \cite[\S1.5.4]{Comon1991}. Classes of
+literals up to renaming are elements of Reynolds's lattice of atomic
+formulas, whose meet unifies variants renamed apart
+\cite[p.~138]{Reynolds1970}, and in logic programming the s-semantics
+takes its values in sets of atoms up to variants
+\cite[p.~77, note~1]{AptGabbrielli1994}. A set of ground literals is a
+Herbrand interpretation of the symbols with their signs, and a ground
+requirement is determined by its ground literals
+(Theorem~\ref{thm:ground-instances}(4)): it reads them existentially, a
+literal being required when one of its ground instances is, while the hull
+reads the ground literals of $O$ universally. Whether a term lies in the
+hull of a finite set of terms is what Ferm\"uller and Leitsch call the
+atomic H-subsumption problem, and whether two finite sets of obligations
+are equivalent is the equivalence of the atomic representations of
+Herbrand models that they introduced. Pichler states both problems
+$\mathrm{coNP}$-complete over every Herbrand universe with at least two
+elements, from the reductions between these problems and the membership in
+$\mathrm{coNP}$ that Gottlob and he showed, and the hardness shown by
+Kunen, by Kapur, Narendran, Rosenkrantz and Zhang, and by Kuper, McAloon,
+Palem and Perry \cite[pp.~14--15, and Thm.~1]{Pichler2006}. So
+Proposition~\ref{prop:hull-cost} is known for each fixed $\Sym$, except
+possibly its restriction to linear terms. Membership in the hull is also
+the negation of the complement problem, which Lassez and Marriott decided
+for linear terms \cite[Ex.~1.15, p.~45, and p.~49]{ComonEtAl2008}. We have
+not found in this literature the basis over a finite set of symbols, which
+can be infinite
+(Example~\ref{ex:infinite-basis}, Proposition~\ref{prop:whole-basis}) and
+whose membership problem is $\Pi_2^{\mathrm{p}}$-complete
+(Proposition~\ref{prop:basis-cost}), nor the stubs of
+Theorem~\ref{thm:stubs}, which restrict Girard's catch-alls
+(Section~\ref{sec:sources}).
 
 \subsection{Proofs}\label{obligations:proofs}
 
 The proofs of Theorem~\ref{thm:deciding-hull} and
 Example~\ref{ex:infinite-basis} separate distinct terms by ground instances
 built from the terms $\nil_n$ of depth $n$, with $\nil_0 := \nil$ and
-$\nil_{n+1} := (\nil_n, \nil)$.
+$\nil_{n+1} := (\nil_n, \nil)$, as Reynolds separates instances by ground
+terms of distinct depths in the proof of his Theorem~8
+\cite[p.~145]{Reynolds1970}.
 
 \begin{lemma}[Separating instances]\label{lem:separating}
 Let $(s_k, s'_k)$, for $k = 1, \dots, K$, be pairs of distinct terms, let
@@ -529,6 +726,15 @@ require the same literals on $A$, by (2). Conversely, a ground term $g$ has
 $\Gr(g) = \{g\}$, so by (2) the literal $f^{\bar s}(g)$ lies in $\Req(O)$
 exactly when $g \in \Gr(O_{f^s})$: for $f \in A$, $\Req_A(O)$ determines
 $\Gr(O_{f^s})$.
+(4) Every requirement $\Req(O)$ is ground
+(Section~\ref{remember:requirements}, after
+Definition~\ref{def:requirement}). Conversely, let $\selr$ be ground, and
+$O$ the set of the literals $f^s(g)$ such that $f^{\bar s}(g)$ is a ground
+literal of $\selr$. By (1), and since a ground term is its only ground
+instance, a literal $\ell = f^{\bar s}(u)$ lies in $\Req(O)$ exactly when
+$f^{\bar s}(g) \in \selr$ for some ground instance $g$ of $u$, that is,
+when some ground instance of $\ell$ lies in $\selr$; as $\selr$ is ground,
+this holds exactly when $\ell \in \selr$. So $\Req(O) = \selr$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:hull}]
@@ -754,4 +960,226 @@ when $S$ is nonempty, and trivially when $S$ is empty, whose hull is empty.
 By Corollary~\ref{cor:basis}(3), a literal $f^s(m)$ lies in $\Basis_A(O)$
 up to variants exactly when $f \in A$ and $m$ is most general in
 $\Hull(O_{f^s})$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:hull-cost}]
+(1) Say that a term $t^*$ and a term $u$ \emph{clash} when they hold
+different symbols, or a symbol and a pair, at a node of both. Call an
+instance $t^*$ of $t$ a \emph{witness} when every $u \in S$ clashes with
+$t^*$, or else $t^*$ holds what $u$ holds at every node where $u$ holds a
+symbol or a pair, and is not an instance of $u$. Whether an instance of $t$
+is a witness is checked in polynomial time. A witness has a ground
+instance outside $\Gr(S)$: for each $u \in S$ that does not clash with
+$t^*$, $u$ holds one variable at two nodes $p$ and $q$ of $t^*$ with
+$t^*|_p \neq t^*|_q$, and the substitution of Lemma~\ref{lem:separating}
+for these pairs gives a ground instance of $t^*$ that is an instance of no
+$u \in S$, as in the proof of Theorem~\ref{thm:deciding-hull}.
+
+Conversely, let $t \notin \Hull(S)$. Start with $t^* := t$, and, while some
+$u \in S$ does not clash with $t^*$ and holds a symbol or a pair at a node
+where $t^*$ holds a variable $x$, replace $x$ everywhere in $t^*$ by a
+symbol or by a pair of two new variables, choosing one that keeps a ground
+instance of $t^*$ outside $\Gr(S)$; one does, as every ground instance of
+$t^*$ is an instance of one of the choices. Each step makes $t^*$ hold a
+symbol or a pair at a node where a term of $S$ holds one, and later steps
+keep that, so there are at most $\sum_{u \in S} |u|$ steps, where $|u|$ is
+the size of $u$. A step adds at most two nodes for each occurrence of $x$,
+and the new variables have as many occurrences as $x$; so no variable has
+more occurrences than a variable of $t$, and $|t^*| \leq |t|\, (1 +
+2\sum_{u \in S} |u|)$. When the steps stop, $t^*$ is a witness: a term $u
+\in S$ that does not clash with $t^*$ holds no symbol or pair at a node
+where $t^*$ holds a variable, nor below one, as it would hold a pair
+there; and $t^*$ is an instance of no $u \in S$, as it has a ground
+instance outside $\Gr(S)$. So $t \notin \Hull(S)$ exactly when $t$ has a
+witness of polynomial size, and the question lies in $\mathrm{coNP}$.
+
+Deciding whether a propositional formula in disjunctive normal form is
+valid is $\mathrm{coNP}$-complete \cite[Thm.~1 and its proof,
+p.~152]{Cook1971}. Let $c_1 \vee \cdots \vee c_k$ be such a
+formula over the variables $X_1, \ldots, X_n$, without the conjuncts that
+contain a variable and its negation, and let $\Sym = \{\nil\}$. Let $t :=
+(x_1, (x_2, \ldots, (x_n, \nil) \ldots))$, with distinct variables, and let
+$u_j$ be the same list with, at the place $i$, $\nil$ if $X_i$ occurs in
+$c_j$, a pair $(y, y')$ of new variables if $\neg X_i$ occurs in $c_j$, and
+a new variable otherwise. The ground instances of $t$ are the lists of $n$
+ground terms, each $\nil$ or a pair. Reading $\nil$ as true and a pair as
+false, such a list is an instance of $u_j$ exactly when its truth values
+satisfy $c_j$. So $t \in \Hull(\{u_1, \ldots, u_k\})$ exactly when the
+formula is valid, and the $u_j$ are linear.
+
+(2) By the reduction at the start of Section~\ref{sec:finite-symbols}, $O$
+and $O'$ are not equivalent on $A$ exactly when, for some $f \in A$ and
+some sign $s$, a term of $O_{f^s}$ lies outside $\Hull(O'_{f^s})$, or a
+term of $O'_{f^s}$ outside $\Hull(O_{f^s})$; a witness shows it. And $t \in
+\Hull(S)$ exactly when $\{\nil^+(u) : u \in S\} \cup \{\nil^+(t)\}$ and
+$\{\nil^+(u) : u \in S\}$ are equivalent on $\{\nil\}$, by
+Theorem~\ref{thm:ground-instances}(3); so~(1) gives the hardness.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:whole-basis}]
+Every ground term is $\nil$ or a pair. A ground term lies in $\Gr(((v_1,
+v_2), v_3))$ exactly when it is a pair whose left part is a pair, and in
+$\Gr((w, (u, u)))$ exactly when it is a pair whose right part is a pair of
+two equal terms. For a lean overlay $C$, let $m_C := (x, (C\langle 1
+\rangle, C\langle 2 \rangle))$; at each $D$ leaf, one of $C\langle 1
+\rangle$ and $C\langle 2 \rangle$ holds $x$ and the other $\nil$. We use
+Proposition~\ref{prop:basis-membership}, and ground substitutions that send
+every variable not named to $\nil$.
+
+\emph{The terms $m_C$ are most general in $\Hull(W)$.} Let $\sigma$ be
+ground. If $x[\sigma]$ is a pair, $m_C[\sigma]$ is an instance of $((v_1,
+v_2), v_3)$; if $x[\sigma] = \nil$, then $C\langle 1 \rangle[\sigma] =
+C\langle 2 \rangle[\sigma]$, and $m_C[\sigma]$ is an instance of $(w, (u,
+u))$. So $m_C \in \Hull(W)$. Each immediate generalisation $g$ of $m_C$
+has a ground instance whose left part is $\nil$ and whose right part is a
+pair of two different terms, outside $\Gr(W)$:
+\begin{enumerate}
+\item The variable $x$ lies at the node $1$ and at each $D$ leaf, in one of
+  the two copies. If $g$ replaces $x$ by $z$ at the node $1$ but not at
+  some $D$ leaf, send $z$ to $\nil$ and $x$ to $(\nil, \nil)$; if $g$ keeps
+  $x$ at the node $1$ and replaces it by $z$ at some $D$ leaf, send $x$ to
+  $\nil$ and $z$ to $(\nil, \nil)$. Either way the two copies differ at
+  that leaf, one holding $(\nil, \nil)$ and the other $\nil$. A variable
+  at a leaf $Z$ lies at that leaf in both copies; if $g$ replaces it by $z$
+  in one copy, send $x$ to $\nil$ and $z$ to $(\nil, \nil)$.
+\item The symbol $\nil$ lies at the $D$ leaves, in one copy each; if $g$
+  replaces it by $z$ at some of them, send $x$ to $\nil$ and $z$ to $(\nil,
+  \nil)$.
+\item A pair of two distinct variables in $m_C$ lies at a node of $C$ whose
+  two children are leaves. As $C$ is lean, one of them is a $D$ leaf, so
+  one of the two variables is $x$, which also lies at the node $1$; so $g$
+  is not of the third kind.
+\end{enumerate}
+
+\emph{The terms of $W$ are most general in $\Hull(W)$.} The only immediate
+generalisation of $((v_1, v_2), v_3)$ is $(z, v_3)$, which has the
+instance $(\nil, \nil)$, outside $\Gr(W)$. Those of $(w, (u, u))$ replace
+one $u$ by a new variable $u'$, and sending $u'$ to $(\nil, \nil)$ gives an
+instance outside $\Gr(W)$.
+
+\emph{There are no others.} Let $m$ be most general in $\Hull(W)$. It is
+neither $\nil$ nor a variable, which has the instance $\nil$; so $m = (A,
+B)$. If $A$ is a pair, $m$ is an instance of $((v_1, v_2), v_3)$, hence a
+variant of it. If $A = \nil$, every ground instance of $m$ is an instance
+of $(w, (u, u))$: then $B$ is a pair $(G_1, G_2)$ with $G_1[\sigma] =
+G_2[\sigma]$ for every ground $\sigma$, so $G_1 = G_2$ by
+Lemma~\ref{lem:separating}, and $m$ is an instance of $(w, (u, u))$ that
+is not a variant of it, against its generality. So $A$ is a variable $x$.
+The ground instances of $m$ that send $x$ to a pair lie in $\Gr(W)$, and
+those that send $x$ to $\nil$ lie in $\Gr(W)$ exactly when their right
+part is a pair of two equal terms. So, by Lemma~\ref{lem:separating}, $m
+\in \Hull(W)$ exactly when $B = (B_1, B_2)$ with $B_1[x := \nil] = B_2[x
+:= \nil]$. Then $B_1$ and $B_2$ have the same nodes, and hold pairs at the
+same nodes; at a leaf, both hold one variable other than $x$, or each
+holds $x$ or $\nil$. So $(B_1, B_2)$ comes from a binary tree $C$ whose
+leaves are labelled $(x, x)$, $(x, \nil)$, $(\nil, x)$, $(\nil, \nil)$ or
+$(y, y)$, for variables $y \neq x$. Each of the following changes gives a
+term of $\Hull(W)$, by the same criterion, of which $m$ is an instance and
+which is not a variant of $m$; so none applies:
+\begin{itemize}
+\item replacing the two $\nil$ of a leaf $(\nil, \nil)$, or the two $x$
+  of a leaf $(x, x)$, by one new variable;
+\item replacing $y$ by a new variable at one leaf $(y, y)$, when $y$ lies
+  at two leaves;
+\item replacing by one new variable the two subterms, which are equal, at
+  a node of $C$ that is not a leaf and has no leaf $(x, \nil)$ or $(\nil,
+  x)$ below it.
+\end{itemize}
+So the leaves of $C$ are $(x, \nil)$, $(\nil, x)$, and $(y, y)$ with
+distinct variables $y$, and every node that is not a leaf has a leaf $(x,
+\nil)$ or $(\nil, x)$ below it. If $C$ has no such leaf, it is one leaf
+$(y, y)$, and $m$ is a variant of $(w, (u, u))$. Otherwise $C$, with the
+labels $D_1$, $D_2$ and $Z$, is a lean overlay, and $m$ is a variant of
+$m_C$.
+
+Corollary~\ref{cor:basis}(3) gives the basis of $O$ on $A$. The term
+$m'_\pi$ is $m_C$ for the lean overlay $C$ with a $D_1$ leaf at $\pi$ and
+leaves $Z$ at the other children of the proper prefixes of $\pi$. The
+$m'_\pi$ are not variants of each other: a renaming keeps the nodes at
+which each variable occurs, and the variable $x$ of the left part of
+$m'_\pi$ occurs at one other node only, the node $\pi$ of
+$\mathrm{at}_\pi(x)$, which is the left part of the right part of
+$m'_\pi$ for every $\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:small-bases}]
+Let $S = \{u\}$ and $t \in \Hull(S)$. At a node $p$ of $t$ where $u$ holds
+a symbol or a pair, $t$ holds the same: if $t$ held a variable $x$ there,
+the ground instance of $t$ that sends $x$ to $\nil$ or to $(\nil, \nil)$,
+whichever $u$ does not hold at $p$, and the other variables to $\nil$,
+would not be an instance of $u$; and if $t$ held something else, no
+instance of $t$ would be. And $u$ holds no symbol or pair below a node
+where $t$ holds a variable, since it would hold a pair there. So if $t$
+were not an instance of $u$, then $u$ would hold one variable at two nodes
+$p$ and $q$ of $t$ with $t|_p \neq t|_q$, and the substitution of
+Lemma~\ref{lem:separating} for $(t|_p, t|_q)$ would give a ground instance
+of $t$ that is not an instance of $u$. So $\Hull(S)$ is the set of the
+instances of $u$, and its most general terms are the variants of $u$.
+
+Let $d \leq 1$. Each term of $S$ is a variable, a symbol, or a pair of two
+variables or symbols. So whether a ground term lies in $\Gr(S)$ depends
+only on its \emph{profile}: the term itself if it is a symbol, and, for a
+pair $(g_1, g_2)$, which symbols $g_1$ and $g_2$ are, if they are symbols,
+and whether $g_1 = g_2$. And if a pair of two different pairs lies in
+$\Gr(S)$, so does every pair of two pairs, as only a variable or a pair of
+two distinct variables has such an instance. Let $m \in \Hull(S)$ have the
+depth $3$ or more, so that $m = (A, B)$, and let $m'$ be $m$ with each of
+$A$ and $B$ that is a pair replaced by a pair of two new variables, the
+same pair for both if $A = B$. Then $m$ is an instance of $m'$, which has a
+smaller depth and is not a variant of $m$. Every ground instance of $m'$
+has the profile of a ground instance of $m$, or is a pair of two pairs
+while a ground instance of $m$ is a pair of two different pairs. Indeed, if
+$A$ and $B$ are pairs, the ground instances of $m'$ are pairs of two pairs,
+equal if $A = B$, and if $A \neq B$ some ground instance of $m$ is a pair
+of two different pairs, by Lemma~\ref{lem:separating}. Otherwise one of
+them, say $A$, has depth $2$ or more. If $B$ is a symbol, the ground
+instances of $m$ and $m'$ have the same profiles; if $B$ is a variable,
+sending it in $m$ to each symbol, and to $(\nil, \nil)$, of depth $1$,
+gives the profiles of the ground instances of $m'$, or a pair of two
+different pairs. So $m' \in \Hull(S)$, and $m$ is not most general. Hence
+the most general terms of $\Hull(S)$ have depth at most $2$, and they are
+finitely many up to variants, as $\Sym$ is finite.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:basis-cost}]
+By Proposition~\ref{prop:basis-membership}, $m$ is most general in
+$\Hull(S)$ exactly when $m \in \Hull(S)$, a question in $\mathrm{coNP}$
+(Proposition~\ref{prop:hull-cost}), and every immediate generalisation of
+$m$ lies outside $\Hull(S)$. An immediate generalisation is given by a
+choice of polynomial size, and lies outside $\Hull(S)$ exactly when it has
+a witness of polynomial size, as in the proof of
+Proposition~\ref{prop:hull-cost}. So the question lies in
+$\Pi_2^{\mathrm{p}}$.
+
+Deciding whether $\forall \vec X\, \exists \vec Y\, \psi$ holds, for a
+propositional formula $\psi$ in conjunctive normal form over variables
+$\vec X = X_1, \ldots, X_a$ and $\vec Y = Y_1, \ldots, Y_b$, is
+$\Pi_2^{\mathrm{p}}$-complete, a theorem of Stockmeyer and of Wrathall, in
+the form stated by Schaefer and Umans \cite[problem~L1,
+pp.~2--3]{SchaeferUmans2002}. Adding to $\vec X$ a variable that does not
+occur in $\psi$ changes nothing, so we may assume that $X_1$ does not occur
+in $\psi$. Let $\Sym = \{\nil\}$, let $c_1 \vee \cdots \vee c_k$ be the
+formula in disjunctive normal form equivalent to $\neg\psi$ whose
+conjuncts negate the clauses of $\psi$, without those that contain a
+variable and its negation, and let $u_j$ be the list of $a + b$ places
+built from $c_j$ as in the proof of Proposition~\ref{prop:hull-cost}, with
+the places of $\vec X$ first. Let $m$ be the list of $a + b$ places that
+holds $\nil$ at the places of $\vec X$ and distinct variables at those of
+$\vec Y$, and $S := \{u_1, \ldots, u_k, m\}$; these terms are linear, and
+$m \in \Hull(S)$. As $m$ is linear and has no pair of two variables, its
+immediate generalisations replace $\nil$ by a new variable $z$ at a
+nonempty set $Q$ of the nodes that hold it. If $Q$ contains the node of
+the $\nil$ that ends the list, sending $z$ to $(\nil, \nil)$ gives a ground
+instance that holds a pair where every term of $S$ holds $\nil$, outside
+$\Gr(S)$. Otherwise $Q$ is a nonempty set of places of $\vec X$. Ground
+instances that send $z$ to $\nil$ are instances of $m$; those that send
+$z$ to a pair are not, and read, with $\nil$ as true and a pair as false,
+as the values $A_Q$ of $\vec X$, false on $Q$ and true elsewhere, and some
+values of $\vec Y$, all of which occur; such an instance lies in $\Gr(S)$
+exactly when these values satisfy $\neg\psi$. So the generalisation lies
+outside $\Hull(S)$ exactly when $\exists \vec Y\, \psi(A_Q, \vec Y)$.
+Hence $m$ is most general in $\Hull(S)$ exactly when $\exists \vec Y\,
+\psi(\vec X, \vec Y)$ for every value of $\vec X$ but the one that is true
+everywhere; as $X_1$ does not occur in $\psi$, this holds exactly when
+$\forall \vec X\, \exists \vec Y\, \psi$.
 \end{proof}

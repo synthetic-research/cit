@@ -44,23 +44,23 @@ theorem tsum_eq_of_masked_differences {K : Type*} (f g : K → ℝ≥0∞)
     by_contra hk
     exact h ⟨k,hk⟩
 
-/-- On a fixed enriched programme, weight deletion preserves an
+/-- On a fixed programme, weight deletion preserves an
 actual measured coefficient if every changed contribution has an
 infinite retained witness in that same labelled residual fibre. -/
 theorem weightedExecution_eq_of_masked_differences {I : Type*}
-    [DecidableEq Symbol] (X : EnrichedObject I Symbol)
+    [DecidableEq Symbol] (X : Programme I Symbol)
     (w v : I → ℝ≥0∞) (B : Symbol → Prop) (R : LabelledClause Symbol)
-    (hle : ∀ k : {k : EnrichedExecution X B //
-      LabelledClause.Variant (EnrichedExecution.residual X B k) R},
-      groupoidWeight v (EnrichedExecution.rep X B k.val) ≤
-        groupoidWeight w (EnrichedExecution.rep X B k.val))
-    (hmask : ∀ k : {k : EnrichedExecution X B //
-      LabelledClause.Variant (EnrichedExecution.residual X B k) R},
-      groupoidWeight w (EnrichedExecution.rep X B k.val) ≠
-        groupoidWeight v (EnrichedExecution.rep X B k.val) →
-      ∃ j : {j : EnrichedExecution X B //
-        LabelledClause.Variant (EnrichedExecution.residual X B j) R},
-        groupoidWeight v (EnrichedExecution.rep X B j.val) = ∞) :
+    (hle : ∀ k : {k : ProgrammeExecution X B //
+      LabelledClause.Variant (ProgrammeExecution.residual X B k) R},
+      groupoidWeight v (ProgrammeExecution.rep X B k.val) ≤
+        groupoidWeight w (ProgrammeExecution.rep X B k.val))
+    (hmask : ∀ k : {k : ProgrammeExecution X B //
+      LabelledClause.Variant (ProgrammeExecution.residual X B k) R},
+      groupoidWeight w (ProgrammeExecution.rep X B k.val) ≠
+        groupoidWeight v (ProgrammeExecution.rep X B k.val) →
+      ∃ j : {j : ProgrammeExecution X B //
+        LabelledClause.Variant (ProgrammeExecution.residual X B j) R},
+        groupoidWeight v (ProgrammeExecution.rep X B j.val) = ∞) :
     weightedExecution X w B R = weightedExecution X v B R := by
   unfold weightedExecution
   exact tsum_eq_of_masked_differences _ _ hle hmask
@@ -214,11 +214,11 @@ theorem LocalAgreement.accepted_scalar [DecidableEq Symbol]
     {ρ τ : Nat → Term Symbol} (h : LocalAgreement δ P γ Q ρ τ)
     (hl : γ.links = δ.links) (hn : γ.instances.length = δ.instances.length)
     (hs : FiniteUnification.Solves (δ.equations P) ρ)
-    {A : Symbol → Prop} (ha : (EnrichedObject.embed P).Accepted A δ)
-    (he : (EnrichedObject.embed P).residual δ = []) :
-    (EnrichedObject.embed Q).Accepted A γ ∧ (EnrichedObject.embed Q).residual γ = [] := by
-  have hP := EnrichedObject.accepted_embed.mp ha
-  have hr := EnrichedObject.residual_embed_values (P := P) δ
+    {A : Symbol → Prop} (ha : (Programme.embed P).Accepted A δ)
+    (he : (Programme.embed P).residual δ = []) :
+    (Programme.embed Q).Accepted A γ ∧ (Programme.embed Q).residual γ = [] := by
+  have hP := Programme.accepted_embed.mp ha
+  have hr := Programme.residual_embed_values (P := P) δ
   rw [he] at hr
   have hnil : δ.resolvent P = [] := by simpa [LabelledClause.values] using hr.symm
   have hall := resolvent_nil_iff_all_linked.mp hnil
@@ -230,10 +230,10 @@ theorem LocalAgreement.accepted_scalar [DecidableEq Symbol]
     intro o a ho _
     exact hall' o (Interaction.mem_occurrences_of_item_eq_some (Interaction.literal_eq_some.mp ho))
   have hnil' : γ.resolvent Q = [] := resolvent_nil_iff_all_linked.mpr hall'
-  have hv := EnrichedObject.residual_embed_values (P := Q) γ
+  have hv := Programme.residual_embed_values (P := Q) γ
   rw [hnil'] at hv
-  refine ⟨EnrichedObject.accepted_embed.mpr hacc,?_⟩
-  cases hR : (EnrichedObject.embed Q).residual γ with
+  refine ⟨Programme.accepted_embed.mpr hacc,?_⟩
+  cases hR : (Programme.embed Q).residual γ with
   | nil => rfl
   | cons x xs => simp [hR,LabelledClause.values] at hv
 
@@ -335,12 +335,12 @@ theorem reindex_ordered_scalar [DecidableEq Symbol]
     (P : I → Clause Symbol) (e : I → I)
     (σ : I → Nat → Term Symbol) (hcover : ∀ i, (P (e i)).subst (σ i) = P i)
     (A : Symbol → Prop) (δ : Interaction I)
-    (ha : (EnrichedObject.embed P).Accepted A δ)
-    (he : (EnrichedObject.embed P).residual δ = []) :
-    (EnrichedObject.embed P).Accepted A (δ.reindex e) ∧
-      (EnrichedObject.embed P).residual (δ.reindex e) = [] := by
+    (ha : (Programme.embed P).Accepted A δ)
+    (he : (Programme.embed P).residual δ = []) :
+    (Programme.embed P).Accepted A (δ.reindex e) ∧
+      (Programme.embed P).residual (δ.reindex e) = [] := by
   let γ := δ.reindex e
-  obtain ⟨ρ,hρ⟩ := (EnrichedObject.accepted_embed.mp ha).solvable
+  obtain ⟨ρ,hρ⟩ := (Programme.accepted_embed.mp ha).solvable
   let σ' : Nat → Nat → Term Symbol := fun n => (δ.instances[n]?).elim Term.var σ
   have hn : γ.instances.length = δ.instances.length := by simp [γ]
   have hc : ∀ n i j, δ.instances[n]? = some i →
@@ -365,8 +365,8 @@ theorem scalar_weightedExecution_masked [DecidableEq Symbol]
     (hcover : ∀ i, w i ≠ 0 → w i ≠ v i →
       ∃ j, v j = ∞ ∧ ∃ σ : Nat → Term Symbol, (P j).subst σ = P i)
     (A : Symbol → Prop) :
-    weightedExecution (EnrichedObject.embed P) w A [] =
-      weightedExecution (EnrichedObject.embed P) v A [] := by
+    weightedExecution (Programme.embed P) w A [] =
+      weightedExecution (Programme.embed P) v A [] := by
   classical
   apply weightedExecution_eq_of_masked_differences
   · intro k
@@ -374,13 +374,13 @@ theorem scalar_weightedExecution_masked [DecidableEq Symbol]
     rw [div_eq_mul_inv,div_eq_mul_inv]
     exact mul_le_mul' (list_weight_mono w v hle _) le_rfl
   · intro k hk
-    let X := EnrichedObject.embed P
-    let δ := EnrichedExecution.rep X A k.val
-    have ha : X.Accepted A δ := EnrichedExecution.rep_accepted X A k.val
+    let X := Programme.embed P
+    let δ := ProgrammeExecution.rep X A k.val
+    have ha : X.Accepted A δ := ProgrammeExecution.rep_accepted X A k.val
     have he : X.residual δ = [] := by
       obtain ⟨ρ,hρ⟩ := k.property.1
       have hl := hρ.length_eq
-      simpa [X,δ,EnrichedExecution.residual,LabelledClause.instantiate] using hl
+      simpa [X,δ,ProgrammeExecution.residual,LabelledClause.instantiate] using hl
     have hneq : groupoidWeight w δ ≠ groupoidWeight v δ := hk
     have hpos : interactionWeight w δ ≠ 0 := by
       intro hz
@@ -438,9 +438,9 @@ theorem scalar_weightedExecution_masked [DecidableEq Symbol]
       unfold groupoidWeight interactionWeight
       rw [list_weight_top v γ.instances hvn hvt]
       exact ENNReal.top_div_of_ne_top (ENNReal.natCast_ne_top _)
-    let j := EnrichedExecution.mk X A γ hg
-    have hj : LabelledClause.Variant (EnrichedExecution.residual X A j) [] := by
-      have hr := EnrichedExecution.residual_mk X A γ hg
+    let j := ProgrammeExecution.mk X A γ hg
+    have hj : LabelledClause.Variant (ProgrammeExecution.residual X A j) [] := by
+      have hr := ProgrammeExecution.residual_mk X A γ hg
       rw [hgR] at hr
       exact hr.symm
     refine ⟨⟨j,hj⟩,?_⟩
@@ -516,10 +516,10 @@ theorem contextual_flow_deletion [DecidableEq Symbol]
     (a b : Symbol) (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
     (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
       (Sum.elim w c) A [] =
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
       (Sum.elim (retainedFlowWeight P w) c) A [] := by
   classical
   apply scalar_weightedExecution_masked
@@ -557,19 +557,19 @@ variable {I : Type u} [DecidableEq Symbol]
 variable (P Q : I → Clause Symbol) (A : Symbol → Prop)
 
 abbrev ScalarClass (P : I → Clause Symbol) (A : Symbol → Prop) :=
-  {c : EnrichedExecution (EnrichedObject.embed P) A //
-    LabelledClause.Variant (EnrichedExecution.residual (EnrichedObject.embed P) A c) []}
+  {c : ProgrammeExecution (Programme.embed P) A //
+    LabelledClause.Variant (ProgrammeExecution.residual (Programme.embed P) A c) []}
 
 /-- On the same instance list and links, ordered generalization
 transfers scalar acceptance. -/
 theorem ordered_scalar_transfer
     (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
-    (δ : Interaction I) (ha : (EnrichedObject.embed P).Accepted A δ)
-    (hr : (EnrichedObject.embed P).residual δ = []) :
-    (EnrichedObject.embed Q).Accepted A δ ∧
-      (EnrichedObject.embed Q).residual δ = [] := by
+    (δ : Interaction I) (ha : (Programme.embed P).Accepted A δ)
+    (hr : (Programme.embed P).residual δ = []) :
+    (Programme.embed Q).Accepted A δ ∧
+      (Programme.embed Q).residual δ = [] := by
   classical
-  obtain ⟨ρ,hρ⟩ := (EnrichedObject.accepted_embed.mp ha).solvable
+  obtain ⟨ρ,hρ⟩ := (Programme.accepted_embed.mp ha).solvable
   let σ : I → Nat → Term Symbol := fun i => Classical.choose (h i)
   let σ' : Nat → Nat → Term Symbol := fun n => (δ.instances[n]?).elim Term.var σ
   have hc : ∀ n i j, δ.instances[n]? = some i →
@@ -583,42 +583,42 @@ theorem ordered_scalar_transfer
   exact ht.accepted_scalar rfl rfl hρ ha hr
 
 noncomputable def scalarRep (c : ScalarClass P A) : Interaction I :=
-  EnrichedExecution.rep (EnrichedObject.embed P) A c.val
+  ProgrammeExecution.rep (Programme.embed P) A c.val
 
 theorem scalarRep_nil (c : ScalarClass P A) :
-    (EnrichedObject.embed P).residual (scalarRep P A c) = [] :=
+    (Programme.embed P).residual (scalarRep P A c) = [] :=
   (labelled_variant_empty_iff _).mp c.property
 
 /-- Use an accepted scalar interaction as a member of its actual
 scalar execution fibre. -/
 noncomputable def scalarMk (δ : Interaction I)
-    (ha : (EnrichedObject.embed P).Accepted A δ)
-    (hr : (EnrichedObject.embed P).residual δ = []) : ScalarClass P A :=
-  ⟨EnrichedExecution.mk _ A δ ha, by
-    have h := EnrichedExecution.residual_mk (EnrichedObject.embed P) A δ ha
+    (ha : (Programme.embed P).Accepted A δ)
+    (hr : (Programme.embed P).residual δ = []) : ScalarClass P A :=
+  ⟨ProgrammeExecution.mk _ A δ ha, by
+    have h := ProgrammeExecution.residual_mk (Programme.embed P) A δ ha
     rw [hr] at h
     exact h.symm⟩
 
 theorem scalarMk_rep (c : ScalarClass P A) :
     scalarMk P A (scalarRep P A c)
-      (EnrichedExecution.rep_accepted _ A c.val) (scalarRep_nil P A c) = c := by
+      (ProgrammeExecution.rep_accepted _ A c.val) (scalarRep_nil P A c) = c := by
   apply Subtype.ext
-  exact EnrichedExecution.mk_rep _ A c.val
+  exact ProgrammeExecution.mk_rep _ A c.val
 
 noncomputable def scalarTransfer
     (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
     (c : ScalarClass P A) : ScalarClass Q A :=
   scalarMk Q A (scalarRep P A c)
-    (ordered_scalar_transfer P Q A h _ (EnrichedExecution.rep_accepted _ A c.val)
+    (ordered_scalar_transfer P Q A h _ (ProgrammeExecution.rep_accepted _ A c.val)
       (scalarRep_nil P A c)).1
-    (ordered_scalar_transfer P Q A h _ (EnrichedExecution.rep_accepted _ A c.val)
+    (ordered_scalar_transfer P Q A h _ (ProgrammeExecution.rep_accepted _ A c.val)
       (scalarRep_nil P A c)).2
 
 theorem scalarTransfer_iso
     (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
     (c : ScalarClass P A) :
     (scalarRep P A c).Isomorphic (scalarRep Q A (scalarTransfer P Q A h c)) :=
-  EnrichedExecution.isomorphic_rep _ A _ _
+  ProgrammeExecution.isomorphic_rep _ A _ _
 
 /-- Mutual ordered instances yield inverse maps on the scalar
 quotient. The representative choices do not affect the result. -/
@@ -628,10 +628,10 @@ theorem scalarTransfer_inverse
     (c : ScalarClass P A) :
     scalarTransfer Q P A h' (scalarTransfer P Q A h c) = c := by
   apply Subtype.ext
-  change EnrichedExecution.mk (EnrichedObject.embed P) A
+  change ProgrammeExecution.mk (Programme.embed P) A
     (scalarRep Q A (scalarTransfer P Q A h c)) _ = c.val
-  rw [← EnrichedExecution.mk_rep (EnrichedObject.embed P) A c.val]
-  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  rw [← ProgrammeExecution.mk_rep (Programme.embed P) A c.val]
+  apply (ProgrammeExecution.mk_eq_mk _ A).mpr
   exact (scalarTransfer_iso P Q A h c).symm
 
 noncomputable def scalarVariantEquiv
@@ -649,8 +649,8 @@ theorem scalar_weightedExecution_ordered_variants
     (h : ∀ i, ∃ σ : Nat → Term Symbol, (Q i).subst σ = P i)
     (h' : ∀ i, ∃ σ : Nat → Term Symbol, (P i).subst σ = Q i)
     (w : I → ℝ≥0∞) :
-    weightedExecution (EnrichedObject.embed P) w A [] =
-      weightedExecution (EnrichedObject.embed Q) w A [] := by
+    weightedExecution (Programme.embed P) w A [] =
+      weightedExecution (Programme.embed Q) w A [] := by
   let E := scalarVariantEquiv P Q A h h'
   change (∑' c : ScalarClass P A, groupoidWeight w (scalarRep P A c)) =
     ∑' c : ScalarClass Q A, groupoidWeight w (scalarRep Q A c)
@@ -691,10 +691,10 @@ theorem contextual_pair_representatives [DecidableEq Symbol]
     (w : I → ℝ≥0∞) (C : K → Clause Symbol) (c : K → ℝ≥0∞)
     (A : Symbol → Prop) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
       (Sum.elim w c) A [] =
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b
         (pairRepresentative (P i)).1 (pairRepresentative (P i)).2) C))
       (Sum.elim w c) A [] := by
   apply scalar_weightedExecution_ordered_variants
@@ -728,34 +728,34 @@ variable (A : Symbol → Prop)
 /-- Scalar acceptance and emptiness transfer in both directions for
 exact reindexing, even when the index map is not surjective. -/
 theorem scalar_reindex_iff (he : ∀ i, Q (e i) = P i) (δ : Interaction I) :
-    ((EnrichedObject.embed P).Accepted A δ ∧ (EnrichedObject.embed P).residual δ = []) ↔
-    ((EnrichedObject.embed Q).Accepted A (δ.reindex e) ∧
-      (EnrichedObject.embed Q).residual (δ.reindex e) = []) := by
-  have hR : (EnrichedObject.embed P).residual δ = [] ↔
-      (EnrichedObject.embed Q).residual (δ.reindex e) = [] := by
+    ((Programme.embed P).Accepted A δ ∧ (Programme.embed P).residual δ = []) ↔
+    ((Programme.embed Q).Accepted A (δ.reindex e) ∧
+      (Programme.embed Q).residual (δ.reindex e) = []) := by
+  have hR : (Programme.embed P).residual δ = [] ↔
+      (Programme.embed Q).residual (δ.reindex e) = [] := by
     rw [← labelled_values_nil_iff,← labelled_values_nil_iff,
-      EnrichedObject.residual_embed_values,EnrichedObject.residual_embed_values,
+      Programme.residual_embed_values,Programme.residual_embed_values,
       Interaction.resolvent_reindex he]
-  have hp : δ.resolvent P = [] ↔ (EnrichedObject.embed P).residual δ = [] := by
-    rw [← labelled_values_nil_iff,EnrichedObject.residual_embed_values]
+  have hp : δ.resolvent P = [] ↔ (Programme.embed P).residual δ = [] := by
+    rw [← labelled_values_nil_iff,Programme.residual_embed_values]
   have hq : (δ.reindex e).resolvent Q = [] ↔
-      (EnrichedObject.embed Q).residual (δ.reindex e) = [] := by
-    rw [← labelled_values_nil_iff,EnrichedObject.residual_embed_values]
+      (Programme.embed Q).residual (δ.reindex e) = [] := by
+    rw [← labelled_values_nil_iff,Programme.residual_embed_values]
   have ha := Interaction.admissible_reindex_iff he A δ
   have hs := Interaction.solvable_reindex_iff he δ
   constructor
   · rintro ⟨h,hr⟩
-    have h' := EnrichedObject.accepted_embed.mp h
+    have h' := Programme.accepted_embed.mp h
     have hr' := hR.mp hr
-    refine ⟨EnrichedObject.accepted_embed.mpr ⟨ha.mpr h'.admissible,
+    refine ⟨Programme.accepted_embed.mpr ⟨ha.mpr h'.admissible,
       hs.mpr h'.solvable,?_⟩,hr'⟩
     intro o l ho _
     exact (resolvent_nil_iff_all_linked.mp (hq.mpr hr')) o
       (Interaction.mem_occurrences_of_item_eq_some (Interaction.literal_eq_some.mp ho))
   · rintro ⟨h,hr⟩
-    have h' := EnrichedObject.accepted_embed.mp h
+    have h' := Programme.accepted_embed.mp h
     have hr' := hR.mpr hr
-    refine ⟨EnrichedObject.accepted_embed.mpr ⟨ha.mp h'.admissible,
+    refine ⟨Programme.accepted_embed.mpr ⟨ha.mp h'.admissible,
       hs.mp h'.solvable,?_⟩,hr'⟩
     intro o l ho _
     exact (resolvent_nil_iff_all_linked.mp (hp.mpr hr')) o
@@ -765,14 +765,14 @@ noncomputable def scalarEmbed (he : ∀ i, Q (e i) = P i) (c : ScalarClass P A) 
     ScalarClass Q A :=
   scalarMk Q A ((scalarRep P A c).reindex e)
     ((scalar_reindex_iff e P Q A he _).mp
-      ⟨EnrichedExecution.rep_accepted _ A c.val,scalarRep_nil P A c⟩).1
+      ⟨ProgrammeExecution.rep_accepted _ A c.val,scalarRep_nil P A c⟩).1
     ((scalar_reindex_iff e P Q A he _).mp
-      ⟨EnrichedExecution.rep_accepted _ A c.val,scalarRep_nil P A c⟩).2
+      ⟨ProgrammeExecution.rep_accepted _ A c.val,scalarRep_nil P A c⟩).2
 
 theorem scalarEmbed_iso (he : ∀ i, Q (e i) = P i) (c : ScalarClass P A) :
     ((scalarRep P A c).reindex e).Isomorphic
       (scalarRep Q A (scalarEmbed e P Q A he c)) :=
-  EnrichedExecution.isomorphic_rep _ A _ _
+  ProgrammeExecution.isomorphic_rep _ A _ _
 
 /-- Injective reindexing reflects core isomorphisms. -/
 theorem reindex_reflect_iso (hinj : Function.Injective e) {δ γ : Interaction I}
@@ -803,8 +803,8 @@ theorem scalarEmbed_injective (he : ∀ i, Q (e i) = P i)
         (scalarRep Q A (scalarEmbed e P Q A he d)) by rw [h]; exact Interaction.Isomorphic.refl _).trans
       (scalarEmbed_iso e P Q A he d).symm)
   apply Subtype.ext
-  rw [← EnrichedExecution.mk_rep _ A c.val,← EnrichedExecution.mk_rep _ A d.val]
-  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  rw [← ProgrammeExecution.mk_rep _ A c.val,← ProgrammeExecution.mk_rep _ A d.val]
+  apply (ProgrammeExecution.mk_eq_mk _ A).mpr
   exact reindex_reflect_iso e hinj hi
 
 /-- Any interaction all of whose labels are in the image can be
@@ -836,17 +836,17 @@ theorem scalarEmbed_range (he : ∀ i, Q (e i) = P i) (d : ScalarClass Q A)
   obtain ⟨γ,hγ⟩ := exists_reindex_of_mem_range e (scalarRep Q A d) h
   have hg := (scalar_reindex_iff e P Q A he γ).mpr (by
     rw [hγ]
-    exact ⟨EnrichedExecution.rep_accepted _ A d.val,scalarRep_nil Q A d⟩)
+    exact ⟨ProgrammeExecution.rep_accepted _ A d.val,scalarRep_nil Q A d⟩)
   let c := scalarMk P A γ hg.1 hg.2
   refine ⟨c,?_⟩
   have hi : γ.Isomorphic (scalarRep P A c) :=
-    EnrichedExecution.isomorphic_rep _ A _ _
+    ProgrammeExecution.isomorphic_rep _ A _ _
   have hi' := (hi.reindex e).trans (scalarEmbed_iso e P Q A he c)
   rw [hγ] at hi'
   apply Subtype.ext
-  rw [← EnrichedExecution.mk_rep _ A (scalarEmbed e P Q A he c).val,
-    ← EnrichedExecution.mk_rep _ A d.val]
-  exact (EnrichedExecution.mk_eq_mk _ A).mpr hi'.symm
+  rw [← ProgrammeExecution.mk_rep _ A (scalarEmbed e P Q A he c).val,
+    ← ProgrammeExecution.mk_rep _ A d.val]
+  exact (ProgrammeExecution.mk_eq_mk _ A).mpr hi'.symm
 
 /-- Adjoining arbitrary zero-weight clauses does not affect any
 scalar observation. Unlike general maximal acceptance, scalar
@@ -854,8 +854,8 @@ acceptance does not depend on the availability of unused partners. -/
 theorem scalar_weightedExecution_zero_extension
     (he : ∀ i, Q (e i) = P i) (hinj : Function.Injective e)
     (w : J → ℝ≥0∞) (hz : ∀ j ∉ Set.range e, w j = 0) :
-    weightedExecution (EnrichedObject.embed P) (w ∘ e) A [] =
-      weightedExecution (EnrichedObject.embed Q) w A [] := by
+    weightedExecution (Programme.embed P) (w ∘ e) A [] =
+      weightedExecution (Programme.embed Q) w A [] := by
   classical
   let F := scalarEmbed e P Q A he
   let g (d : ScalarClass Q A) := groupoidWeight w (scalarRep Q A d)
@@ -933,8 +933,8 @@ theorem contextual_aggregate [DecidableEq Symbol]
     (w : I → ℝ≥0∞) (C : K → Clause Symbol) (c : K → ℝ≥0∞)
     (A : Symbol → Prop) :
     let _ := Classical.decEq J
-    weightedExecution (EnrichedObject.embed (Sum.elim P C)) (Sum.elim w c) A [] =
-      weightedExecution (EnrichedObject.embed (Sum.elim Q C))
+    weightedExecution (Programme.embed (Sum.elim P C)) (Sum.elim w c) A [] =
+      weightedExecution (Programme.embed (Sum.elim Q C))
         (Sum.elim (fun j => ∑ i ∈ Finset.univ.filter (fun i => e i = j), w i) c) A [] := by
   classical
   let E : I ⊕ K → J ⊕ K := contextIndexMap e
@@ -1021,10 +1021,10 @@ theorem contextual_aggregate_support
     (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
     let S := representativeSupport (fun i => pack (P i))
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
       (Sum.elim w c) A [] =
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun s : ↥S => GroundProbe.flowClause a b
+      (Programme.embed (Sum.elim (fun s : ↥S => GroundProbe.flowClause a b
         (unpackPair s.val).1 (unpackPair s.val).2) C))
       (Sum.elim (fun s : ↥S => aggregate (fun i => pack (P i)) w s.val) c) A [] := by
   classical
@@ -1044,8 +1044,8 @@ theorem contextual_aggregate_support
       (unpackPair (representative (pack (P i)))).2 = L i
     rw [← pack_pairRepresentative (P i),unpack_pack]
   have h := contextual_aggregate (I := I) (J := ↥S) (K := K) e he L R hR w C c A
-  change weightedExecution (EnrichedObject.embed (Sum.elim L C)) (Sum.elim w c) A [] =
-    weightedExecution (EnrichedObject.embed (Sum.elim R C))
+  change weightedExecution (Programme.embed (Sum.elim L C)) (Sum.elim w c) A [] =
+    weightedExecution (Programme.embed (Sum.elim R C))
       (Sum.elim (fun s : ↥S => aggregate (fun i => pack (P i)) w s.val) c) A []
   rw [h]
   congr 1
@@ -1070,10 +1070,10 @@ theorem contextual_common_support
     (T : Finset (Term Symbol))
     (hT : representativeSupport (fun i => pack (P i)) ⊆ T) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
       (Sum.elim w c) A [] =
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun s : ↥T => GroundProbe.flowClause a b
+      (Programme.embed (Sum.elim (fun s : ↥T => GroundProbe.flowClause a b
         (unpackPair s.val).1 (unpackPair s.val).2) C))
       (Sum.elim (fun s : ↥T => aggregate (fun i => pack (P i)) w s.val) c) A [] := by
   classical
@@ -1127,10 +1127,10 @@ theorem contextual_normal_support
     (hpack : ∀ s ∈ T, pack (unpackPair s) = s)
     (hfix : ∀ s ∈ T, representative s = s) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
       (Sum.elim w c) A [] =
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun s : ↥T => GroundProbe.flowClause a b
+      (Programme.embed (Sum.elim (fun s : ↥T => GroundProbe.flowClause a b
         (unpackPair s.val).1 (unpackPair s.val).2) C))
       (Sum.elim (fun s : ↥T => indexedNormal (fun i => pack (P i)) w s.val) c) A [] := by
   classical
@@ -1172,10 +1172,10 @@ theorem contextual_normal_adequacy
       indexedNormal (fun j => pack (Q j)) v s)
     (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+      (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
       (Sum.elim w c) A [] =
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (fun j => GroundProbe.flowClause a b (Q j).1 (Q j).2) C))
+      (Programme.embed (Sum.elim (fun j => GroundProbe.flowClause a b (Q j).1 (Q j).2) C))
       (Sum.elim v c) A [] := by
   classical
   let T := representativeSupport (fun i => pack (P i)) ∪

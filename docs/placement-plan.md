@@ -154,13 +154,18 @@ flowchart BT
     Algebra
     Analysis
     ContractionSystems --> Algebra
+    FeynmanCategories --> ContractionSystems
     ExecutionRules
     Types
     Connections
+    Graphs
+    ProofNets --> Graphs
     Lists --> Algebra
     Lists --> Analysis
+    Lists -->|"AtOne/Logic only"| ProofNets
   end
   ExecutionRules -->|"Sign only"| Interactions
+  ProofNets -->|"Sign only"| Interactions
   Lists --> core
   Lists -->|"I1"| ContractionSystems
   Lists -->|"I2, AtOne/Prog only"| ExecutionRules
@@ -222,35 +227,48 @@ This is a graph, not an order of folders. An order would let every folder import
 | Algebra/Matrix/Boundary | Algebra/Matrix |
 | Analysis | Mathlib |
 | ContractionSystems | Algebra |
+| FeynmanCategories | ContractionSystems |
 | ExecutionRules | the core module `Interactions/Sign`, and nothing else of the core |
 | Types | Mathlib |
 | Connections | ExecutionRules, Types (for I3) |
+| Graphs | Mathlib |
+| ProofNets | Graphs; the core module `Interactions/Sign`, and nothing else of the core |
 | Lists/ConfigurationAlgebra | ContractionSystems; core Interactions |
 | Lists/Families | Lists/ConfigurationAlgebra, Lists/Execution/Weighted |
 | Lists/Execution/Weighted | Analysis; core Staging/Labelled |
 | Lists/Execution/Symmetric | Lists/Execution/Weighted |
 | Lists/AtOne | Lists/ConfigurationAlgebra, Lists/Execution/Weighted; core Ground |
 | Lists/AtOne/Prog | Lists/AtOne, ExecutionRules (I2) |
+| Lists/AtOne/Logic | Lists/AtOne/Prog, Connections, ProofNets |
 | Lists/Observation | Lists/Cycles/ReverseProbes; core Width/SplitScanner |
 | Lists/Cycles | Lists/Translation, Algebra/Matrix; core Cycles |
 | Lists/Cycles/ReverseProbes | Lists/Execution/Weighted; core Cycles/ReverseProbes |
 | Lists/Cycles/Counters | Lists/Cycles, Algebra/Matrix/Boundary; core Cycles/Counters |
 | Lists/Translation | Lists/Execution/Weighted, Lists/Families |
+| Unification | core Terms/Unification |
+| Width | core Width/Chains, core Width/Patterns, Unification |
 
-The connection I1 added the edge Lists/ConfigurationAlgebra → ContractionSystems, through which the folder also reaches Algebra, so its row no longer lists Algebra. The connection I2 added the folder Lists/AtOne/Prog, with the edges Lists/AtOne/Prog → Lists/AtOne and Lists/AtOne/Prog → ExecutionRules, in place of the planned edge Lists/AtOne → ExecutionRules: the instance and its Prog need more than two modules, and Lists/AtOne itself keeps not reaching the abstract rules.
+The connection I1 added the edge Lists/ConfigurationAlgebra → ContractionSystems, through which the folder also reaches Algebra, so its row no longer lists Algebra. The connection I2 added the folder Lists/AtOne/Prog, with the edges Lists/AtOne/Prog → Lists/AtOne and Lists/AtOne/Prog → ExecutionRules, in place of the planned edge Lists/AtOne → ExecutionRules: the instance and its Prog need more than two modules, and Lists/AtOne itself keeps not reaching the abstract rules. The folder Lists/AtOne/Logic, with the edges Lists/AtOne/Logic → Lists/AtOne/Prog and Lists/AtOne/Logic → Connections, holds Paper III's logic on the series at 1: it takes the general results on Prog with a focus (Connections), such as the records and the focus F_rec, on the scalars of the series at 1. Neither Lists/AtOne/Prog nor Connections reaches it.
+
+The folders Graphs and ProofNets were split from Lists/AtOne/Logic on 2026-12-23, with the edges ProofNets → Graphs, ProofNets → the core module `Interactions/Sign` and Lists/AtOne/Logic → ProofNets. Graphs holds generic finite multigraphs, their walks, forests and splitting vertices, and the cherry lemma; ProofNets holds the formulas, switchings, linkings, proof nets, parsing, sequentialization and mix nets. Neither mentions a series or an interpretation, so neither needs the list model; Lists/AtOne/Logic interprets their formulas and linkings on the series at 1.
+
+The folder FeynmanCategories was added after the move, for the restricted flattened typed-matching correspondence towards T5 of Paper II Section 3; the full Feynman-category comparison on families of corollas is not formalised, with the one edge FeynmanCategories → ContractionSystems, through which it also reaches Algebra.
 
 The edge Lists/Families → Lists/Execution/Weighted was not computed from the imports: the owner decided it on 2026-12-16, for step 4's one type of interactions (Section 9). The theory of families is restated on the core's type of interactions, whose isomorphisms on the instances (`InstanceIso`) live in Lists/Execution/Weighted. That folder reaches only Analysis and the core, so the edge makes no cycle.
 
 What the graph guarantees, checked on the computed graph:
 - **The abstract folders never import the list model or the core's term language.**
   - ContractionSystems reaches only Algebra.
+  - FeynmanCategories reaches only ContractionSystems and Algebra.
   - ExecutionRules reaches only the module holding `Sign`.
-  - Types, Algebra, Algebra/Matrix and Analysis reach nothing but Mathlib.
+  - Types, Algebra, Algebra/Matrix, Analysis and Graphs reach nothing but Mathlib.
+  - ProofNets reaches only Graphs and the module holding `Sign`.
   - So the abstract theory of contraction systems does not depend on unification.
 - **Neither ExecutionRules nor Types imports the other.** Their connection lives in Connections/, which imports both.
 - **No theory imports Examples or Audit.** No folder outside them reaches them.
 - **The theory of cycles does not depend on width.** `Cycles/` reaches only Execution, Interactions and Terms.
 - **Inside Lists/,** Paper III's model (`Lists/AtOne/`) does not reach Paper IV's observation.
+- **`Width/` extends the core's `Width/Chains/` and `Width/Patterns/`.** It reaches those folders, with what they reach in the core (`Width/BinaryClauses`, `Ground`, `Execution`, `Interactions`, `Terms/Unification` and `Terms`), and the independent `Unification/` folder for principal-unifier height bounds. `Unification/` reaches only core terms and finite unification, not the execution or width model. The edge to `Width/Patterns` serves the finiteness of graded products, through `finite_variants` and `principal_over`. Like `Lists/`, it works on the core's terms, so the first guarantee above is about the folders outside both.
 
 ## 6. Small code moves before the relocation
 
@@ -330,7 +348,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 - **I2. Series at 1 satisfy the rules of execution.** An instance of `ExecutionRules` for #679's series. It needs head symbols separate from the symbols inside terms, because the rules relabel the symbols of literals only.
 - **I3. Prog carries types.** Prog with a chosen predicate on scalars is an instance of #680's structure. The instance lives in `Connections/`, which imports both theories, so neither theory imports the other.
 - **One type of interactions.** Each package has its own type of interactions, `Interaction`, with its own `Interaction.Iso` and `Interaction.Solvable`, and `Lists/Translation` translates between them. Unifying them comes before the namespaces are merged (Section 3), and it retires the bridge (below).
-- **One type for one programme.** Three Lean types present the same programme: `EnrichedObject` (`Execution/Labelled/`), `Family` (`Lists/Families/`) and #679's `Programme` (`Lists/AtOne/`). Theory map I17.
+- **One type for one programme.** Three Lean types present the same programme: `TranscendentalSyntax.Programme` (`Execution/Labelled/`), `Family` (`Lists/Families/`) and #679's `Programme` (`Lists/AtOne/`). Theory map I17.
 - **#659's programmes with groups,** extracted.
 
 **Two retirements need the owner's word, each on its own:**
