@@ -27,11 +27,11 @@ The library formalises the calculus of Sections "The calculus" and "Execution th
 
 ### Names
 
-The declarations keep the library's spelling, which uses other words for some notions. The library's general objects are programmes whose groups are trivial; they carry no weights and no degrees, which no residual and no count reads, and the package gives weights beside a programme. The dictionary follows.
+The declarations keep the library's spelling, which uses other words for some notions. The library's general objects are programmes whose groups are trivial and whose requirements are presented; they carry no weights and no degrees, which no residual and no count reads, and the package gives weights beside a programme. The dictionary follows.
 
 - `Item`: an expression. `Clause`: a list of expressions.
 
-- `EnrichedObject`: a programme whose groups are trivial, given by a family of labelled lists, indexed by any type, and its support, a set of literals. Its obligations, `EnrichedObject.Obligation`, are the literals among its labels and its support; plain terms, which no requirement reads, are left out.
+- `EnrichedObject`: a programme whose groups are trivial and whose requirement is presented, given by a family of labelled lists, indexed by any type, and its support, a set of literals. Its obligations, `EnrichedObject.Obligation`, are the literals among its labels and its support; plain terms, which no requirement reads, are left out. Its requirement is the one that its obligations present, its labels and its support.
 
 - `EnrichedObject.embed`: a plain programme read as a programme, each expression labelled by itself and the support empty, so that its obligations are its literals. The text writes it as the plain programme itself.
 

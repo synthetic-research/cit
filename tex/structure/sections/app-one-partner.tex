@@ -5,7 +5,7 @@ When do the weights that a context sees determine a residual programme?
 On ground plain programmes with finitely many clauses in which every
 private literal has exactly one partner, they do: the residual programme is
 a sum of covers of a graph, and one plain context, which caps every public
-literal, reads it back up to its obligations, given enough symbols that
+literal, reads it back up to its requirement, given enough symbols that
 the programmes do not use (Theorem~\ref{thm:one-partner}).
 Without finitely many clauses they need not (Example~\ref{one-partner:rings}).
 
@@ -59,21 +59,22 @@ $C$ of $\Pi_X$ and a transitive $(\operatorname{rk} C)$-set $\Omega$ on
 $\{1, \ldots, n\}$, for some $n \geq 1$, whose morphisms are the morphisms
 of $(\operatorname{rk} C)$-sets between objects with the same component,
 with $p(C, \Omega) := N(C)^{\Omega}$, the weight $1$, the degree
-$|\Omega|\, V_C$, and the obligations $\ob(X)$. Hence
+$|\Omega|\, V_C$, and the requirement $\Req(X)$. Hence
 \begin{leftdisplay}
 &\mu(X_H) = \sum_C \sum_{n \geq 1}
   u_{\operatorname{rk} C}(n)\, z^{n V_C}\, N(C)^n.
 \end{leftdisplay}
 Moreover $u_0(n)$ is $1$ for $n = 1$ and $0$ otherwise, $u_1(n) = 1/n$, and
 $(n!)^{m-1}/n \leq u_m(n) \leq (n!)^{m-1}$ for $m \geq 1$. Under
-completeness the same holds, with the obligations of $X^{\cp}$.
+completeness the same holds, with the requirement of $X^{\cp}$.
 \end{proposition}
 % status: by hand, proof in the paper
 
 \begin{proof}
-\emph{Accepted interactions.} The partner of a private position carries an
-obligation complementary to its label, so every private occurrence is
-required on $H$, under structural maximality as under completeness; no
+\emph{Accepted interactions.} The expression at the partner of a private
+position is complementary to its label, which so lies in $\Req(X)$; so
+every private occurrence is required on $H$, under structural maximality
+as under completeness; no
 public occurrence is required on $H$. A link of an interaction admissible
 on $H$ joins occurrences with complementary labels and a symbol in $H$, so
 it joins an occurrence at a private position $(i, r)$ to one at the partner
@@ -146,7 +147,7 @@ $\Rc$. By the two previous steps it is fully faithful, and it is
 essentially surjective, since $\Gamma$ is isomorphic to the image of
 $(C, \Omega)$ for $\Omega$ a copy of its base fibre on
 $\{1, \ldots, |V_{i_C}|\}$. It keeps weights, all $1$, and degrees, as
-$|\Omega|\, V_C$ instances of degree $1$; the obligations are $\ob(X)$ on
+$|\Omega|\, V_C$ instances of degree $1$; the requirement is $\Req(X)$ on
 both sides.
 
 \emph{Weights.} The permutations of $\{1, \ldots, n\}$ act on the
@@ -186,14 +187,14 @@ $\mu(Z) = \mu(Z')$.
 
 \begin{proof}
 \emph{Requirement.} In $Z + W_{\mathrm{cap}}$, every literal label
-$f^s(t)$ of $Z$ has the partner $f^{\bar s}(x)$ among the obligations of
-$W_{\mathrm{cap}}$, and so does every port; so, under either completion,
-every literal label is required. Terms, the markers among them, are
-neither required nor linked. So acceptance does not depend on the
-obligations of $Z$: replacing them by $O := \ob(Z) \cup \ob(Z')$ changes
-no interaction groupoid of $Y + W_{\mathrm{cap}}$ on $\Sym$ for $\gamma$,
-for $Y$ the restriction of $Z$ to some of its indices, and likewise for
-$Z'$.
+$f^s(t)$ of $Z$ lies in $\Req(W_{\mathrm{cap}})$, through the expression
+$f^{\bar s}(x)$ of a cap, and so does every port; so, under either
+completion, every literal label is required. Terms, the markers among
+them, are neither required nor linked. So acceptance does not depend on the
+requirement of $Z$: replacing it by $\selr := \Req(Z) \cup \Req(Z')$
+changes no interaction groupoid of $Y + W_{\mathrm{cap}}$ on $\Sym$ for
+$\gamma$, for $Y$ the restriction of $Z$ to some of its indices, and
+likewise for $Z'$.
 
 \emph{Degrees.} Each cap instance of an accepted interaction $\Gamma$
 leaves exactly one marker in its residual, so the number $c$ of markers is
@@ -203,7 +204,8 @@ a class of $Z$-degree $n \geq 1$ has either one instance of $Z$, of degree
 $n$, or several, each of degree less than $n$.
 
 \emph{Several instances.} Let $Z_{<n}$ be the restriction of $Z$ to its
-indices of degree less than $n$, with the obligations $O$. The classes of
+indices of degree less than $n$, with the requirement $\selr$. The classes
+of
 $Z$-degree $n$ with several instances of $Z$ are the classes of
 $(Z_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$ of $Z$-degree $n$, with the
 same groups, weights and residuals.
@@ -236,7 +238,7 @@ to the weights, the sum running over all self-matchings of $L$.
 indices $j$ of degree $n$, a finite formal sum of labelled configurations,
 so that $\mu(Z) = \sum_n z^n S_n(Z)$. We show that
 $S_n(Z) = S_n(Z')$ by induction on $n$. If it holds below $n$, then
-$\mu(Z_{<n}) = \mu(Z'_{<n})$, the obligations are $O$ on both sides, and
+$\mu(Z_{<n}) = \mu(Z'_{<n})$, the requirement is $\selr$ on both sides, and
 Theorem~\ref{thm:weights}, for presentations with the same weights and
 with its set $H$ empty, gives the same weights to
 $(Z_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
@@ -267,7 +269,7 @@ contradiction.
 Let $\gamma$ be a completion, and $X$ and $Y$ plain programmes with
 finitely many clauses and ground expressions, both one-partner on $H$. Let
 $F$ be the set of the symbols of their public literals, and suppose that
-at least $2|F|$ symbols outside $H$ occur in neither programme; build
+at least $2|F|$ symbols outside $H$ are fresh for both programmes; build
 $W_{\mathrm{cap}}$ with such symbols as marker symbols. If
 $(X + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
 $(Y + W_{\mathrm{cap}})^\gamma_{\Sym}$ have the same weights, in particular
@@ -279,8 +281,8 @@ equivalence that keeps weights and degrees.
 \end{theorem}
 % status: by hand, proof in the paper
 
-The obligations are not compared: an equivalence over $\Rc$ also needs
-$\ob(X^\gamma) = \ob(Y^\gamma)$.
+The requirements are not compared: an equivalence of programmes over $\Rc$
+also needs $\Req(X^\gamma) = \Req(Y^\gamma)$.
 
 \begin{proof}
 $W_{\mathrm{cap}}$ is a plain context for $H$, and by contextual staging
@@ -925,8 +927,8 @@ operations change the $b_n$ in a controlled way.
 Let $H$ be a set of symbols, and $X$ and $Y$ plain programmes whose closed
 classes are finitely many in each degree.
 \begin{enumerate}
-\item \emph{Spines.} Let $\sy s \in H$ be a symbol that occurs in neither
-  programme, and let $X^{\mathrm{sp}}$ be $X$ with the two literals $\sy
+\item \emph{Spines.} Let $\sy s \in H$ be a symbol fresh for both
+  programmes, and let $X^{\mathrm{sp}}$ be $X$ with the two literals $\sy
   s^+$ and $\sy s^-$ added to each clause, and likewise $Y^{\mathrm{sp}}$.
   Then $b_n^{\mathrm{sp}}(t) = n!\, t^n\, b_n(t)$ for every $n$. So the
   closed classes of $X^{\mathrm{sp}}$ and $Y^{\mathrm{sp}}$ have the same

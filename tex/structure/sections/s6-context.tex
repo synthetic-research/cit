@@ -274,7 +274,7 @@ $(Y^\flat)_{\sy e}$ has two classes over $[\sy a, \sy d]$
 over $[\sy a, \sy a, \sy d]$, one for each position of the clause
 $[\sy e^+, \sy e^+, \sy e^+]$ of $\delta_3$ capped by $[\sy e^-, \sy d]$,
 where $X_{\{\sy b, \sy e\}}$ has one. So forgetting the groups does not
-commute with execution, even with the labels and the obligations kept. In
+commute with execution, even with the labels and the requirement kept. In
 the other order nothing is lost: the classes of $\Int_{\sy e}(X)$ are
 trees, and executing $\sy e$ first agrees on counts with executing both,
 with the groups forgotten or not (Theorem~\ref{thm:forgetting}(3) below).
@@ -401,15 +401,17 @@ In the setting above:
 No finiteness is assumed for (1).
 \end{theorem}
 % status: partly Lean: for A in B and programmes whose clauses carry no
-% groups, EnrichedObject.expansionClass_surjective,
+% groups and whose requirements are presented,
+% EnrichedObject.expansionClass_surjective,
 % EnrichedObject.hiding_resolventsAgree,
 % EnrichedObject.expansionClass_injectiveAt_iff,
 % EnrichedObject.injectiveOn_of_countsAgree,
 % EnrichedObject.countsAgree_of_injectiveOn,
 % EnrichedObject.hiding_sameCounts_of_rigidPub,
 % EnrichedObject.rigidPub_of_isTree, EnrichedObject.rigidPub_of_finiteClasses,
-% at main 8438f77d; by hand: the general case, the counts from injectivity
-% over the residuals with finitely many direct classes, and the necessity of
+% at main 8438f77d; by hand: the general case, including clauses with groups
+% and requirements that are not presented, the counts from injectivity over
+% the residuals with finitely many direct classes, and the necessity of
 % rigid_pub(A, B), proof in the paper
 
 The proof (Appendix~\ref{context:app-forgetting}) rests on one
@@ -467,7 +469,7 @@ into orbits of $G'$, and multiplies the total by $|G|/|G'|$, however the
 orbits split.
 
 The classes of interactions are such orbits. For a programme $Z$ with a
-skeletal presentation $(L, O, w, G)$ and a set $J'$ of its indices, let
+skeletal presentation $(L, \selr, w, G)$ and a set $J'$ of its indices, let
 $Z^{J'}$ be $Z$ with the groups $G_j$, $j \in J'$, made trivial and their
 weights divided by $|G_j|$. Over $Z$ and over $Z^{J'}$ the interactions are
 the same, accepted under the same conditions. An isomorphism keeps the
@@ -486,15 +488,15 @@ $\mu(Z^{J'}_B) = \mu(Z_B)$ for every set of symbols $B$
 Appendix~\ref{context:app-orbit-stabiliser}). When $J'$ is the set of all
 indices, $Z^{J'}$ is
 \begin{leftdisplay}
-  Z' := \bigl(L, O, (w_j / |G_j|)_j, 1\bigr),
+  Z' := \bigl(L, \selr, (w_j / |G_j|)_j, 1\bigr),
 \end{leftdisplay}
 with trivial groups and the groupoid weights as weights, so that
 $\mu(Z') = \mu(Z)$. Conversely, the series $\mu(Z)$ is read as a programme
-with the obligations $\ob(Z)$: it has, for each degree $n$ and each labelled
-configuration $K$ with a nonzero coefficient $c$ at $z^n K$, one index with
-a labelled list of $K$, the weight $c$, the degree $n$ and the trivial
-group. Its series is $\mu(Z)$ again, and its obligations contain its
-labels, since these are labels of $Z$.
+with the requirement $\Req(Z)$: it has, for each degree $n$ and each
+labelled configuration $K$ with a nonzero coefficient $c$ at $z^n K$, one
+index with a labelled list of $K$, the weight $c$, the degree $n$ and the
+trivial group. Its series is $\mu(Z)$ again, and its requirement contains
+what its labels require, since these are renamings of labels of $Z$.
 
 \begin{theorem}[Weights]\label{thm:weights}
 Let $Z$ be a programme with a skeletal presentation, and $B$ a set of
@@ -503,8 +505,9 @@ symbols.
 \item \emph{The groups as weights.} $\mu(Z_B) = \mu(Z'_B)$.
 \item \emph{Presentations.} Let $H$ be a set of symbols, and $Z^{(1)}$
   and $Z^{(2)}$ programmes with skeletal presentations such that
-  $\mu(Z^{(1)}) = \mu(Z^{(2)})$ and their obligations agree once the
-  expressions inert for $H$ are removed. Then $(Z^{(1)} + W)_B$ and
+  $\mu(Z^{(1)}) = \mu(Z^{(2)})$, and such that $\Req(Z^{(1)})$ and
+  $\Req(Z^{(2)})$ agree off $H$ and at the labels of their indices of
+  nonzero weight. Then $(Z^{(1)} + W)_B$ and
   $(Z^{(2)} + W)_B$ have the same weights for every $W$ free of $H$. In
   particular $\mu((\mu(Z) + W)_B) = \mu((Z + W)_B)$ for every programme $W$,
   with $\mu(Z)$ read as a programme.
@@ -526,11 +529,13 @@ symbols.
 Neither rigidity nor finiteness is assumed.
 \end{theorem}
 % status: partly Lean: for A in B and programmes whose clauses carry no
-% groups, (3), with the degrees forgotten (each coefficient summed over all
-% degrees), is Contraction.weightedExecution_union_hide with
+% groups and whose requirements are presented, (3), with the degrees
+% forgotten (each coefficient summed over all degrees), is
+% Contraction.weightedExecution_union_hide with
 % Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre
 % and Contraction.finsum_inv_autCard_symmetricClass, at main 8438f77d; by
-% hand: (1), (2), the grading of (3) and its general case, proof in the paper
+% hand: (1), (2), the grading of (3) and its general case, including clauses
+% with groups and requirements that are not presented, proof in the paper
 
 \begin{proof}
 (1) is Lemma~\ref{lem:orbit-stabiliser} with $J'$ all indices. In (3), the
@@ -539,8 +544,8 @@ since $Y^{J'} + W$ has the classes of $Y^\flat + W$. By the same lemma,
 $\mu((Y' + W)_B) = \mu((Y + W)_B)$, and the equivalence $\mathcal{E}$ over
 $\Rc$ keeps weights, automorphism groups up to isomorphism, degrees, and
 residuals up to variants. Part~(2) is proved in
-Appendix~\ref{context:app-weights}: once Lemma~\ref{lem:pruning} has
-removed the inert expressions and the groups are made trivial, the classes
+Appendix~\ref{context:app-weights}: once Lemma~\ref{lem:pruning} has given
+both programmes one requirement and the groups are made trivial, the classes
 over $Z^{(1)} + W$ above the class of an interaction $\bar\Gamma$ over
 $\mu(Z^{(1)}) + W$ are the orbits of $\Aut(\bar\Gamma)$ on the choices of
 an index above each of its instances, and their groupoid weights add up to
@@ -671,8 +676,8 @@ of that programme? A clause can be invisible.
 
 \begin{example}[A masked clause]\label{context:ex-masked}
 In this example a number before a clause is its weight; otherwise a clause
-is read as in a plain programme, labelled by itself, of degree $1$, with
-its expressions as obligations. Let $H := \{\sy k\}$ and
+is read as in a plain programme, labelled by itself and of degree $1$, and
+a programme requires what its expressions require. Let $H := \{\sy k\}$ and
 \begin{leftdisplay}
   X_1 &:= \infty\,[\sy f^+(\sy a), \sy h^+(\sy c)]
     + \infty\,[\sy h^-(\sy c), \sy g^+(\sy b)],\\
@@ -958,8 +963,9 @@ Definition~\ref{def:ctx-equiv}. Let $Z$ and $V$ be skeletal presentations of
 $X^{\cp}_H$ and $Y^{\cp}_H$, the \emph{residual programmes}. As
 $(X + W)^{\cp} = X^{\cp} + W$, the staging theorem gives the weights of
 $(X + W)^{\cp}_{\Sym}$ as those of $(Z + W)_{\Sym}$, an execution under
-completeness, since the obligations of $Z$ are those of $X^{\cp}$
-(Proposition~\ref{prop:execution-programme}). Under completeness every
+completeness, since the requirement of $Z$ is that of $X^{\cp}$, the set of
+all literals (Proposition~\ref{prop:execution-programme}). Under
+completeness every
 literal on $H$ is required, so no value of $Z$ is a literal on $H$. We
 assume that every value of $Z$ and of $V$ is a literal.
 
@@ -969,8 +975,9 @@ morphism $K \to K'$ of $\Rc$ is also one from $K^{\mathrm{v}}$ to
 $K'^{\mathrm{v}}$, since the renaming that carries the values renames each
 value on its own; so $K \mapsto K^{\mathrm{v}}$ is a functor from $\Rc$ to
 itself. For a programme $Z$, let $Z^{\mathrm{v}}$ be $Z$ with each $p(z)$
-replaced by $p(z)^{\mathrm{v}}$ and the values of $Z$ added to its
-obligations. Under completeness every occurrence whose label is a literal
+replaced by $p(z)^{\mathrm{v}}$ and what the values of $Z$ require added
+to its requirement. Under completeness every occurrence whose label is a
+literal
 is required, and for solvable interactions admissibility reads only the
 values (Fact~\ref{fact:descent}); so, when the values of $Z$ are literals,
 $Z$ and $Z^{\mathrm{v}}$ accept the same interactions beside every
@@ -986,8 +993,9 @@ configuration $K$ of literals, with $(n', K') \pord (n, K)$ when $n' < n$,
 or $n' = n$ and $K'$ has more positions than $K$. For a function $u$ from
 the patterns to $[0, \infty]$, the programme $\Pat_u$ has one index for
 each pattern $(n, K)$, with a list of $K$ labelled by itself, the weight
-$u(n, K)$, the degree $n$ and the trivial group, and every literal as an
-obligation. A \emph{derivation} of $(n, K)$ is a class of interactions
+$u(n, K)$, the degree $n$ and the trivial group, and the set of all
+literals as its requirement. A \emph{derivation} of $(n, K)$ is a class of
+interactions
 $\Delta$ over $\Pat_u$, which do not depend on $u$, with at least one
 link, admissible on $\Sym$, connected and solvable, of degree $n$, whose
 plain residual is a variant of $K$. Its sources are the patterns of its
@@ -1145,8 +1153,9 @@ Let $H := \emptyset$, and for $k \ge 1$ let $L_k$ be the list of $k$
 literals $\sy h^+(\sy c)$ followed by $k$ literals $\sy h^-(\sy c)$. For a
 set $S$ of positive integers, let $X_S$ be the programme with one index for
 each $k \in S$, with the list $L_k$ labelled by itself, the weight
-$\infty$, the degree $1$ and the trivial group, and with its expressions as
-obligations. Nothing links on $\emptyset$, so $X_S$ is its own residual
+$\infty$, the degree $1$ and the trivial group, and with the requirement
+that its expressions present. Nothing links on $\emptyset$, so $X_S$ is its
+own residual
 programme, with $u_{X_S}(1, L_k) = \infty$ for $k \in S$ and the value $0$
 at every other pattern. A link joins an $\sy h^+(\sy c)$ to an
 $\sy h^-(\sy c)$, so the plain residuals of the interactions over
@@ -1177,15 +1186,15 @@ Theorem~\ref{thm:full-weights}(1).
 % status: by hand, proof in the paper
 
 \paragraph{Under structural maximality.}
-Without completeness the labels no longer drop out, since a context
-requires a literal only if its obligations have a partner for it; what the
-weights see is then known only on either side of a gap. In this paragraph
+Without completeness the labels no longer drop out, since a label is
+required only when it lies in the requirement; what the weights see is then
+known only on either side of a gap. In this paragraph
 $Z$ and $V$ are skeletal presentations of $X_H$ and $Y_H$, executed under
 structural maximality, and $X \simeq^H_\mu Y$ is the relation of
 Definition~\ref{def:ctx-equiv}. A
 position of $Z$ is \emph{public} when its value is a literal not on $H$,
 and then its label is a literal with the same symbol and sign. Let $R_X$
-be the set of the literals not on $H$ required by $\ob(X)$, and call a
+be the set of the literals of $\Req(X)$ not on $H$, and call a
 public position \emph{starred} when its label lies in $R_X$. Two labelled
 lists are \emph{$R_X$-equivalent} when a bijection of their positions
 carries their values by one renaming and each label to a renaming of the
@@ -1202,7 +1211,7 @@ In this setting:
 \item If $R_X = R_Y$ and $\mu_\star(Z) = \mu_\star(V)$, then
   $X \simeq^H_\mu Y$.
 \item Suppose that $X \simeq^H_\mu Y$, and that some symbol outside $H$
-  occurs in neither $X$ nor $Y$. Then $R_X = R_Y$; and if no two values of
+  is fresh for $X$ and for $Y$. Then $R_X = R_Y$; and if no two values of
   $Z$ are complementary, nor two of $V$, then $\mu(Z^{\mathrm{pv}}) =
   \mu(V^{\mathrm{pv}})$.
 \item Under the hypotheses of (2) on symbols and values, if $Z$ and $V$ are
@@ -1214,7 +1223,7 @@ In this setting:
 
 A starred position is required beside every context, so it is always
 linked, and its label never shows; for solvable interactions admissibility
-reads only values. That is (1). For (2), with $\sy u$ the unused symbol,
+reads only values. That is (1). For (2), with $\sy u$ the fresh symbol,
 the context $[m, \sy u^+]$ alone is accepted exactly when the literal $m$,
 not on $H$, is not in $R_X$, and a probe as in
 Theorem~\ref{thm:full-weights}, with
@@ -1243,14 +1252,15 @@ $[\sy h^+(\sy a)] + [\sy h^-(x), \sy f^+(x)]$ have the same $R$ and the
 same series with public labels replaced by values, and the empty context
 separates them (Appendix~\ref{context:app-sm-weights}). The last two
 clauses of $Y$, and those of $G$, take part in no accepted interaction:
-they only add obligations.
+they only add to the requirement.
 
 The first witness shows what decides. Its unstarred label
 $\sy f^+(x, \sy b)$ generalises the value $\sy f^+(\sy a, \sy b)$ of the
 starred position. That position is always linked, to an occurrence of the
-context whose label, an obligation of the context, is complementary to
-$\sy f^+(\sy a, \sy b)$, hence to $\sy f^+(x, \sy b)$; so the unstarred
-position is then required too, and linked, and its label never shows. In
+context whose label is complementary to $\sy f^+(\sy a, \sy b)$, hence to
+$\sy f^+(x, \sy b)$; as the context requires what its labels require, the
+unstarred position is then required too, and linked, and its label never
+shows. In
 the second witness no position is starred, and nothing forces the label
 $\sy f^+(x)$ to be linked.
 
@@ -1301,8 +1311,8 @@ In this setting, let $W$ be a context for $H$.
 In this setting:
 \begin{enumerate}
 \item If $R_X = R_Y$ and $\mu^F(Z) = \mu^F(V)$, then $X \simeq^H_\mu Y$.
-\item Suppose that infinitely many symbols outside $H$ occur in neither
-  $X$ nor $Y$, and that $Z$ and $V$ have finite weights and finitely many
+\item Suppose that infinitely many symbols outside $H$ are fresh for $X$
+  and for $Y$, and that $Z$ and $V$ have finite weights and finitely many
   classes in each degree. Then $X \simeq^H_\mu Y$ if and only if
   $R_X = R_Y$ and $\mu^F(Z) = \mu^F(V)$; and both hold as soon as
   $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$ have the same weights for every
@@ -1323,12 +1333,12 @@ links along forced equivalences keeps acceptance, and the orbit counting
 of Theorem~\ref{thm:weights}(2) applies. For (2), the plain probe of a
 forced form caps the forced positions of one instance by ground literals,
 complementary to its values with their variables replaced by distinct
-unused symbols, each with a marker. Beside it, the weight over the markers
+fresh symbols, each with a marker. Beside it, the weight over the markers
 and the free positions is a sum over the forced forms of the residuals of
 connected interactions over $Z$, each at least as general as the probed
 form, with a positive coefficient at that form itself; inverting this
 triangular system in each degree, and then the classes with links by
-induction on the degree, gives $\mu^F(Z)$. Distinct unused symbols are
+induction on the degree, gives $\mu^F(Z)$. Distinct fresh symbols are
 needed here, and not distinct terms built on one of them, since a label
 can generalise a ground instance of a value without generalising the
 value: $\sy f^+((x, y))$ generalises $\sy f^+(\sy u(\nil))$, which is
@@ -1350,7 +1360,7 @@ different pairs.
 \end{proposition}
 % status: by hand, proof in the paper
 
-For the first class, take $H := \emptyset$, the obligations
+For the first class, take $H := \emptyset$, the requirement presented by
 $\sy f^+(\sy a, y)$, $\sy f^+(x, \sy b)$ and $\sy f^-(\sy a, \sy c)$
 throughout, and the programmes $T$ and $K$ with one index of weight $1$,
 over $[(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y))]$, whose position is
@@ -1361,8 +1371,8 @@ $T$ can always be replaced by one of $K$, while the empty context
 separates $T$ from $K$. For the second, the programmes of
 Example~\ref{context:ex-one-degree} serve under structural maximality. So, under structural maximality, the weights are known exactly
 when the residual programmes have finite weights and finitely many classes
-in each degree, given infinitely many unused symbols. Beyond these, the
-exact invariant is open, and it is not of this kind; whether fewer unused
+in each degree, given infinitely many fresh symbols. Beyond these, the
+exact invariant is open, and it is not of this kind; whether fewer fresh
 symbols suffice is open too.
 
 % ---------------------------------------------------------------------------
@@ -1529,19 +1539,20 @@ with its degrees multiplied by $l$. The factor $|C(y)|$ counts the
 morphisms $\psi \colon K \to \polout(b)$ that turn $\polout(\beta)$ into
 $y$.
 
-Execution is an instance. The polynomial $\Pol_{A,O}$ of execution
+Execution is an instance. The polynomial $\Pol_{A,\selr}$ of execution
 (Definition~\ref{def:polynomial-execution}) is locally finite, its shapes
 are the interactions over the generic programme and its leaves their
 instances, and the holonomy of an automorphism $(\phi, g)$ around a cycle
 $(v_1 \cdots v_l)$ of $\phi$ is the product $g_{v_l} \cdots g_{v_1}$ of its
 components around the cycle. So, for $X$ with degrees and finite in each
-degree, $\Int_{A,O}(X)$ is finite in each degree, and its character is
+degree, $\Int_{A,\selr}(X)$ is finite in each degree, and its character is
 given by the formula of Theorem~\ref{thm:counts-compose}, the sum running
 over the classes of shapes with a residual over $K$ and over their
 automorphisms (Corollary~\ref{cor:characters-executions}, in
 Appendix~\ref{context:app-characters-executions}). The character of $X_A$
-is the case $O = \ob(X)$, and that of $X^{\cp}_A$ the case
-$O = O_{\cp}$ (Corollary~\ref{cor:executions}). For the elements of the
+is the case $\selr = \Req(X)$, and that of $X^{\cp}_A$ the case
+$\selr = \selr_{\cp}$ (Corollary~\ref{cor:executions}). For the elements of
+the
 groups $\prod_j G_j \wr \mathfrak{S}_{t_j}$ of the index counts, this
 holonomy is the classical cycle product of an element of a wreath product.
 
@@ -1566,9 +1577,9 @@ Let $\gamma$ be a completion.
 \item Let $X$ and $W^{(1)}, W^{(2)}, \ldots$ be programmes finite in each
   degree, $A_1, A_2, \ldots$ sets of symbols, $Y^{(0)} := X$ and
   $Y^{(k)} := (Y^{(k-1)} + W^{(k)})^\gamma_{A_k}$. Then each $Y^{(k)}$ is
-  finite in each degree, and its character and its obligations are
-  determined by $\chi_X$, $\ob(X)$, the $W^{(i)}$ and the $A_i$; under
-  completeness its character does not depend on $\ob(X)$. So are its
+  finite in each degree, and its character and its requirement are
+  determined by $\chi_X$, $\Req(X)$, the $W^{(i)}$ and the $A_i$; under
+  completeness its character does not depend on $\Req(X)$. So are its
   residuals and its counts, refined by degree: the number of its classes of
   degree $n$ over $K$ is
   \begin{leftdisplay}
@@ -1577,15 +1588,15 @@ Let $\gamma$ be a completion.
   \end{leftdisplay}
 \item Let $X$ and $X'$ be programmes finite in each degree with
   $\chi_X = \chi_{X'}$, and, under structural maximality,
-  $\ob(X) = \ob(X')$. Then for every programme $W$, finite in each degree
+  $\Req(X) = \Req(X')$. Then for every programme $W$, finite in each degree
   or not, and every set of symbols $B$, $(X + W)^\gamma_B$ and
   $(X' + W)^\gamma_B$ have the same counts, refined by degree.
 \end{enumerate}
 \end{corollary}
 % status: by hand, proof in the paper
 
-In (1), each $Y^{(k)}$ is an execution relative to obligations that
-$\ob(X)$, the $W^{(i)}$ and the completion determine, and characters are
+In (1), each $Y^{(k)}$ is an execution relative to a requirement that
+$\Req(X)$, the $W^{(i)}$ and the completion determine, and characters are
 additive and compose; the classes of degree $n$ over $K$ are the orbits of
 $\Aut_{\Rc}(K)$ on the framed fibre (Lemma~\ref{lem:cosets}), and
 Burnside's lemma counts them. Part~(2) follows from (1) by inclusion and
@@ -1593,7 +1604,7 @@ exclusion over the finite sets of classes of $W$ that an interaction meets
 (Appendix~\ref{context:app-factoring}).
 
 So counts compose through the character: two programmes with the same
-character, and under structural maximality the same obligations, have the
+character, and under structural maximality the same requirement, have the
 same counts beside every context, and after any number of stages beside
 contexts finite in each degree. The character is coarser than the groups.
 The cycle types of the framed images, the classes of the group of all
@@ -1609,7 +1620,8 @@ labelled by itself. $\Aut_{\Rc}(K)$ is the dihedral group of order $8$ of
 the permutations of positions that keep the blocks $\{1, 2\}$ and
 $\{3, 4\}$ or exchange them. For $i = 1, 2$, let $Z^{(i)}$ be the programme
 with one index, the labelled list $K$, weight and degree $1$, the
-obligations $\{\sy c^+(x)\}$, and the group $H_i$ acting by inclusion,
+requirement presented by $\{\sy c^+(x)\}$, and the group $H_i$ acting by
+inclusion,
 where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
 \begin{enumerate}
 \item On every set of symbols and under either completion, the executions
@@ -1652,7 +1664,7 @@ group replaced by one whose framed image is Gassmann equivalent.
 \begin{corollary}[The Gassmann obstruction]\label{thm:gassmann}
 Let $X$ and $X'$ be programmes with skeletal presentations that differ only
 at one index $j_0$: they have the same indices, labelled lists,
-obligations and degrees, the same weights and groups at the other indices,
+requirement and degrees, the same weights and groups at the other indices,
 and at $j_0$ the labelled list $L$ with the groups $G$ and $G'$, acting
 through $\rho \colon G \to \Aut_{\Rc}(L)$ and
 $\rho' \colon G' \to \Aut_{\Rc}(L)$, and the weights $w$ and $w'$. Let $W$
@@ -1708,11 +1720,11 @@ Do contexts see the whole character? The staging theorem is
 \emph{adequacy}: replacing a first stage by its residual programme changes
 nothing that a context free of the symbols executed first observes, on
 residuals, counts and weights alike (Corollary~\ref{cor:laws}(3)). It shows
-that labels, obligations and groups suffice, not that they are needed.
+that labels, requirements and groups suffice, not that they are needed.
 \emph{Full abstraction} asks for an equivalence of programmes, read on the
 programmes themselves, that holds exactly when no context tells them
-apart. Equivalence over $\Rc$ is not one: it keeps the obligations, and
-removing inert obligations changes no observation
+apart. Equivalence over $\Rc$ is not one: it keeps the requirement, and
+replacing the requirement by a pruning changes no observation
 (Lemma~\ref{lem:pruning}); and by Corollary~\ref{thm:gassmann} contexts see
 the group of a clause, through residuals and counts, only up to Gassmann
 equivalence of its framed image, and through weights only in the ratio
@@ -1725,7 +1737,7 @@ $d$ positions; every permutation of them is an automorphism in $\Rc$, so
 $\Aut_{\Rc}(L_d) = \mathfrak{S}_d$. For a finite group $G$ and a
 homomorphism $\rho \colon G \to \mathfrak{S}_d$, let $X^\rho$ be the
 programme with one index, the labelled list $L_d$, the group $G$ acting
-through $\rho$, weight and degree $1$, and the obligations
+through $\rho$, weight and degree $1$, and the requirement presented by
 $\{\sy e^+(\sy a)\}$. No two of its labels are complementary and none is
 required, so on every set of symbols $H$ its accepted interactions are its
 instances alone, $(X^\rho)_H \simeq X^\rho$, and its series is
@@ -1832,8 +1844,9 @@ for $y \in H_S$ with a representative $\hat y$: the number of orbits of
 $N_S$ on the framed fibre that $y$ fixes. At the set of all positions it is
 $\chi_X$; at the empty set, the number of classes of degree $n$ over $K$.
 For a programme $Z$, let $Z'$ be $Z$ with the label of each position whose
-value is a literal replaced by that value, and these values added to its
-obligations; when all the values are literals, $Z' = Z^{\mathrm{v}}$.
+value is a literal replaced by that value, and what these values require
+added to its requirement; when all the values are literals,
+$Z' = Z^{\mathrm{v}}$.
 
 \begin{theorem}[Full abstraction for counts]\label{thm:full-counts}
 Let $X$ and $Y$ be modules with private symbols $H$ such that
@@ -1867,7 +1880,7 @@ Step~1). So, for plain modules under completeness whose residual values are
 literals, plain contexts see everything that contexts see of the counts, as
 soon as one public symbol occurs in no residual. Neither groundness nor
 semiregularity is needed for modules with no private symbol, the same
-obligations and finitely many classes, all over one list, labelled by
+requirement and finitely many classes, all over one list, labelled by
 itself, whose values are literals with one sign for each symbol and which
 has one variable component: there too plain contexts see the whole
 character (Theorem~\ref{context:thm-support-twists}, with modules read as
@@ -1970,7 +1983,7 @@ and the \emph{twist} of $h$ at a length $l \ge 1$ is
 \end{leftdisplay}
 
 \begin{proposition}[Unit twists]\label{context:prop-twists}
-Let $Z_1$ and $Z_2$ be programmes with the same obligations, finite in each
+Let $Z_1$ and $Z_2$ be programmes with the same requirement, finite in each
 degree, whose objects lie over $K$ and have degree $1$, and let $\kappa$ be
 a unit family with
 \begin{leftdisplay}
@@ -1978,8 +1991,9 @@ a unit family with
   \quad \text{for every } l \ge 1 \text{ and } h \in G.
 \end{leftdisplay}
 Let $W$ be a programme whose objects have trivial groups, $B$ a set of
-symbols, and $O$ a set of expressions. Then the interactions over
-$Z_1 + W$ and over $Z_2 + W$ accepted on $B$ relative to $O$ have, in each
+symbols, and $\selr$ a requirement. Then the interactions over
+$Z_1 + W$ and over $Z_2 + W$ accepted on $B$ relative to $\selr$ have, in
+each
 degree, equally many classes over each list. In particular
 $(Z_1 + W)^\gamma_B$ and $(Z_2 + W)^\gamma_B$ have the same counts,
 refined by degree, for either completion $\gamma$.
@@ -2030,7 +2044,7 @@ $D^* := \langle (1, 4) \rangle$. Let $Z_1$ be the programme with the
 skeletal presentation with three indices, each with the list $K$, weight
 and degree $1$, and the groups $C$, $C$ and $D$, acting through the
 inclusion, and $Z_2$ likewise with $C^*$, $C^*$ and $D^*$, both with the
-obligations $\sy p^+(x, y)$ and $\sy q^+(x, y)$.
+requirement presented by $\sy p^+(x, y)$ and $\sy q^+(x, y)$.
 Let $B$ be a set of symbols and $\gamma$ a completion.
 \begin{enumerate}
 \item For every programme $W$ whose objects have trivial groups, in
@@ -2049,7 +2063,7 @@ Let $B$ be a set of symbols and $\gamma$ a completion.
 Read $Z_1$ and $Z_2$ as modules with no private symbol, $H := \emptyset$.
 Every programme is then a context for them, and the programmes
 $(Z_i)^{\cp}_{\emptyset}$ of Theorem~\ref{thm:full-counts} are the $Z_i$
-with the obligations of $Z_i^{\cp}$, as no link is admissible on
+with the requirement of $Z_i^{\cp}$, as no link is admissible on
 $\emptyset$. So $Z_1$ and $Z_2$ have the same counts and weights beside
 every plain context, under either completion, and different counts beside
 a context whose object carries a group. Their values are literals that are
@@ -2111,7 +2125,7 @@ positions and fixes the first, so only $1$ generates a semiregular
 subgroup. Let $Z$ have the skeletal presentation with two indices, each
 with the list $K$, weight and degree $1$, and the group $\{1, s\}$, and $V$
 the one with one index, with the list $K$, weight and degree $1$, and the
-trivial group, both with the obligations $\sy f^+(\sy a)$ and
+trivial group, both with the requirement presented by $\sy f^+(\sy a)$ and
 $\sy g^+(\sy a)$; read them as modules with $H := \emptyset$. The framed
 fibre of an index with the group $\{1, s\}$ has one element, and that of
 an index with the trivial group two, which $s$ exchanges; so
@@ -2239,12 +2253,12 @@ they are plain contexts (Definition~\ref{def:contexts}).
 
 \begin{theorem}[Support twists]\label{context:thm-support-twists}
 Let $K$ be as above, and let $X$ and $Y$ be programmes with the same
-obligations and finitely many classes, all over $K$. The following are
+requirement and finitely many classes, all over $K$. The following are
 equivalent:
 \begin{enumerate}
 \item for every programme $W$ whose objects have trivial groups, every set
-  $B$ of symbols and every set $O$ of expressions, the interactions over
-  $X + W$ and over $Y + W$ accepted on $B$ relative to $O$ have, in each
+  $B$ of symbols and every requirement $\selr$, the interactions over
+  $X + W$ and over $Y + W$ accepted on $B$ relative to $\selr$ have, in each
   degree, equally many classes over each list;
 \item for a completion $\gamma$, $(X + W)^\gamma_{\Sym}$ and
   $(Y + W)^\gamma_{\Sym}$ have the same counts, refined by degree, for
@@ -2319,7 +2333,7 @@ $D$, $C^*$ and $D^*$ as in Theorem~\ref{context:thm-groups-see-more}, let
 $X$ have three classes over $K$, of degree $1$, with the framed images
 $0 \times C$, $0 \times C$ and $0 \times D$, and $Y$ likewise with
 $0 \times C^*$, $0 \times C^*$ and $0 \times D^*$, with the same
-obligations. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
+requirement. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
 [h \in 0 \times D])\, z$, and $\chi_Y$ likewise with $C^*$ and $D^*$.
 \begin{enumerate}
 \item $B_1(X) = \{0\}$, every unit family is admissible at $(l, 0)$, and
@@ -2352,7 +2366,7 @@ obligations. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
   semiregularly, and let $X_9$ and $Y_9$ have one class each over
   $L_1 + L_2$, of degree $1$, with the framed images
   $\langle (1, 3) \rangle$ and $\langle (1, 6) \rangle$, and the same
-  obligations. The twist $\tau^\kappa_l$ maps $(t, 3t)$, $t$ prime to $3$,
+  requirement. The twist $\tau^\kappa_l$ maps $(t, 3t)$, $t$ prime to $3$,
   to $(t k_{9l}, 3t k_{3l})$, which lies in $\langle (1, 6) \rangle$ when
   $k_{3l} \equiv -k_{9l} \pmod 3$, and maps the other elements $(3u, 0)$
   to $(3u k_{3l}, 0)$, in both groups; so a unit family with
@@ -2459,7 +2473,7 @@ On three directed cycles of the lengths $3$, $9$ and $27$, with distinct
 symbols, the programme with two classes of degree $1$ whose framed images
 are $\langle (1, 1, 1) \rangle$ and $\langle (0, 2, 1) \rangle$ and the
 one whose framed images are $\langle (2, 1, 1) \rangle$ and
-$\langle (0, 2, 1) \rangle$, with the same obligations, are not related by
+$\langle (0, 2, 1) \rangle$, with the same requirement, are not related by
 a twist, as the levels $1$ and $3$ already show; every
 ring-cover context whose orbit lengths divide $27$ confuses them, and one
 with an orbit of $81$ positions separates them, as does a cover context
@@ -2471,12 +2485,15 @@ Under structural maximality the requirement depends on the context, and a
 residual programme may keep complementary labels, which a context can then
 link. Let $X$ and $Y$ be modules with private symbols $H$ such that
 $Z := X_H$ and $V := Y_H$ are finite in each degree. Let $Q_X$ be the set of
-the public literals with a partner among the obligations of $X$, and, for a
-labelled list $K$ and a set $\Omega$ of public literals, let
-$S_\Omega(K)$ be the set of the positions of $K$ whose labels lie in
-$Q_X \cup \Req(\Omega)$: beside a context whose literal obligations are
-$\Omega$, these are the positions of an instance over $K$ that must be
-linked, and every automorphism of $K$ maps them onto themselves. Counts may
+the public literals of $\Req(X)$, and, for a labelled list $K$ and a set
+$\Omega$ of public literals, let $S_\Omega(K)$ be the set of the positions
+of $K$ whose labels lie in $Q_X \cup \Req(\Omega)$: beside a context with
+the requirement $\Req(\Omega)$, these are the positions of an instance over
+$K$ that must be linked, and every automorphism of $K$ maps them onto
+themselves. Such contexts suffice: beside a context, the classes are those
+beside the same context with the requirement that its labels present,
+whose residual has no label in its requirement
+(Section~\ref{staging:context-requirement}). Counts may
 be infinite here, and we sum over the degrees: the \emph{total}
 \begin{leftdisplay}
   \Phi_Z(K, S; y) := \sum_{n \ge 1} \chi N_Z(n, K, S; y) \in [0, \infty]
@@ -2491,7 +2508,8 @@ sees what $Z$ forms with itself.
 \begin{definition}[Linked closure]\label{context:def-linked-closure}
 The \emph{linked closure} of a programme $Z$ is the programme
 $Z^* := \Int_{\Sym, \emptyset}(Z)$, the execution of $Z$ on all symbols
-relative to no obligation, with the obligations of $Z$. Its objects are the
+relative to the empty requirement, with the requirement of $Z$. Its objects
+are the
 interactions over $Z$ that are admissible on $\Sym$, connected and
 solvable, with their residuals, degrees and isomorphisms.
 \end{definition}
@@ -2520,7 +2538,7 @@ Let $X$, $Y$, $Z$ and $V$ be as above.
   symbols outside $H$ occur in no list of $Z$ or of $V$. Then
   $X \cxc{H} Y$ if and only if $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$ have
   the same counts for every plain context $T$ for $H$ whose literals have
-  the symbols of literals among the obligations of $X$ or of $Y$, and if
+  the symbols of literals of $\Req(X)$ or of $\Req(Y)$, and if
   and only if the condition of (1) holds.
 \item The first two hypotheses of (2) hold when every public literal
   position of every list of $Z$ and of $V$ has a ground label, whatever
@@ -2542,7 +2560,7 @@ Let $X$, $Y$, $Z$ and $V$ be as above.
 % status: by hand, proof in the paper
 
 In (1), the linked positions of an instance of $Z^*$ over $K$ beside a
-context with the literal obligations $\Omega$ are exactly $S_\Omega(K)$,
+context with the requirement $\Req(\Omega)$ are exactly $S_\Omega(K)$,
 and Lemma~\ref{context:lem-linked}, shape by shape and summed over degrees,
 gives the counts from the totals at these sets. In (2), let $\kappa$ map
 $S_\Omega(K)$ to a set of types, giving one type only to positions with
@@ -2605,11 +2623,12 @@ required.
 
 \begin{lemma}[Labels at required positions]%
 \label{context:lem-required-labels}
-Let $A$ be a set of symbols, $O$ a set of expressions, and $\Gamma$ and
+Let $A$ be a set of symbols, $\selr$ a requirement, and $\Gamma$ and
 $\Gamma'$ interactions, over two programmes, with the same instances,
 occurrences, links and values, whose labels differ only at occurrences
-whose labels in $\Gamma$ and in $\Gamma'$ both lie in $\Req_A(O)$. Then
-$\Gamma$ is accepted on $A$ relative to $O$ exactly when $\Gamma'$ is, and
+whose labels in $\Gamma$ and in $\Gamma'$ are both literals on $A$ in
+$\selr$. Then $\Gamma$ is accepted on $A$ relative to $\selr$ exactly when
+$\Gamma'$ is, and
 then the two have the same residual, up to variants.
 \end{lemma}
 % status: by hand, proof in the paper
@@ -2635,7 +2654,7 @@ give the labels back.
 
 \begin{example}[Labels that do not follow values]%
 \label{context:ex-labels-values}
-Let $H := \emptyset$, and let $X$ and $Y$ have the obligations
+Let $H := \emptyset$, and let $X$ and $Y$ have the requirement presented by
 $\sy f^+(\sy a)$, $\sy f^+(x)$ and $\sy f^-(\sy a)$, and one object each, of
 degree $1$ and with a trivial group, $X$ over $L_1$ and $Y$ over $L_2$,
 where
@@ -2650,9 +2669,10 @@ complementary, so $Z^* \simeq Z \simeq X$ and $V^* \simeq V \simeq Y$; the
 groups are trivial, the totals finite, and the hypotheses of (4) other than
 the condition on labels hold. That condition fails in $Y$ alone: the two
 positions of $L_2$ carry one value under two labels that are not variants.
-Beside a programme $W$, let $O := \ob(X) \cup \ob(W)$. All the labels of
-$X$ and of $Y$ have the partner $\sy f^-(\sy a)$ in $O$, so they lie in
-$\Req(O)$; and the interactions over $X + W$ and over $Y + W$ that have the
+Beside a programme $W$, all the labels of $X$ and of $Y$ lie in
+$\selr := \Req(X) \cup \Req(W)$, as they are complementary to
+$\sy f^-(\sy a)$; and the interactions over $X + W$ and over $Y + W$ that
+have the
 same instances, links and values differ in their labels only at the
 second position of an instance of $X$ or of $Y$. By
 Lemma~\ref{context:lem-required-labels}, they are accepted on $\Sym$
@@ -2663,7 +2683,7 @@ $L_1$, so, with $S$ the set of both positions,
 \begin{leftdisplay}
   \Phi_{Z^*}(L_1, S; 1) = 2 \neq 0 = \Phi_{V^*}(L_1, S; 1).
 \end{leftdisplay}
-With the same obligations and one position, $X$ over
+With the same requirement and one position, $X$ over
 $[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ and $Y$ over
 $[(\sy f^+(\sy a) \mid \sy f^+(x))]$, the labels follow the values in each
 module but not in the two together, $X \cxc{\emptyset} Y$ again, and the
@@ -2689,7 +2709,8 @@ separately; when, moreover, the list is labelled by itself, its values are
 literals on public symbols, no two of them complementary, the parts have
 no common symbol, the other objects with symbols of both parts are
 finitely many and lie over variants of the list, and infinitely many
-public symbols are unused, they see exactly this average, through sums of
+public symbols are fresh for both modules, they see exactly this average,
+through sums of
 two probes, one on each part (Theorem~\ref{context:thm-split-lists}).
 With infinitely many objects over both parts, contexts with trivial groups
 see less: under the conditions of Theorem~\ref{context:thm-split-plain},
@@ -2726,7 +2747,7 @@ nowhere else, the spokes $\sy b$ and $\sy b_l$. A plain context is narrow
 for a plain module when its literals use only public symbols of literals of
 the module (Definition~\ref{def:contexts}). For modules $X$ and $Y$, call a
 plain context \emph{narrow} when each of its literals has the symbol of a
-literal among the obligations of $X$ or of $Y$, a public symbol; its plain
+literal of $\Req(X)$ or of $\Req(Y)$, a public symbol; its plain
 terms, and the constants inside its literals, are free. A spoke can then be
 coded by such a symbol $f$, with the spoke's own symbol as a constant:
 $\sy b^s(t)$ becomes $f^s((\sy b, t))$.
@@ -2738,10 +2759,10 @@ Let $X$ and $Y$ be modules with private symbols $H$.
   place of plain contexts, and so does Theorem~\ref{thm:full-counts}(3)
   when the labelled lists of $Z$, and those of $V$, with $Z$ and $V$ as
   there, form one-sided literal families.
-\item Suppose that some public symbol $f$ is the symbol of a literal among
-  the obligations of $X$ or of $Y$, and that no obligation of $X$ or of
-  $Y$ with the symbol $f$ has an argument that is a variable, or a pair
-  whose first component is a variable. Then
+\item Suppose that some public symbol $f$ is the symbol of a literal of
+  $\Req(X)$ or of $\Req(Y)$, and that no label of $X$ or of $Y$ with the
+  symbol $f$ has an argument that is a variable, or a pair whose first
+  component is a variable. Then
   Theorem~\ref{thm:full-counts}(3) and
   Theorem~\ref{context:thm-sm-counts}(4) hold with narrow plain contexts in
   place of plain contexts.
@@ -2792,7 +2813,7 @@ weight $1$ and of weight $2$, with $H$ empty, have the same character and
 different weights, and two such clauses of weight $1$ against one of
 weight $2$ have the same weights and different counts. The pair identifies
 programmes that equivalence over $\Rc$ separates. It forgets the labels at
-literal positions and the obligations, and of the classes over each list
+literal positions and the requirement, and of the classes over each list
 in each degree it keeps only the sum of the permutation characters on the
 cosets of their framed images (Lemma~\ref{lem:cosets}) and the sum of
 their ratios $w/|G|$. So it identifies, for instance, weights redistributed
@@ -2801,9 +2822,9 @@ replaced by one whose framed image is Gassmann equivalent, with $w/|G|$
 kept.
 
 Under structural maximality these identifications are forced as well: a
-label that every context requires, its value kept, and obligations that
-require the same literals once the expressions inert for the private
-symbols are pruned (Example~\ref{ex:invisible-label}); redistributed
+label that every context requires, its value kept, and requirements that
+agree off the private symbols and at the labels
+(Example~\ref{ex:invisible-label}); redistributed
 weights (Example~\ref{ex:redistributed-weights}), both in
 Appendix~\ref{context:app-identifications}; and Gassmann equivalent groups
 (Example~\ref{ex:sixteen}). Section~\ref{sec:full-weights} adds one more,
@@ -2824,7 +2845,7 @@ under its hypotheses: the set $Q_X$, and the totals of the linked closure
 at the sets of positions that contexts can make required. On ground plain
 programmes with finitely many clauses in which every private literal has
 exactly one partner, given enough symbols outside $H$, the weights in one
-plain context determine the residual programme up to its obligations
+plain context determine the residual programme up to its requirement
 (Theorem~\ref{thm:one-partner}). Beyond these cases the problem is open,
 for counts and for weights (Section~\ref{sec:conclusion}).
 
@@ -2851,7 +2872,7 @@ total number of classes; tests $\perp^{\mathrm{fin}}$, $\perp^1$ &
   the labelled residuals, one for each class: $(X_A)^\flat$, for $X$
   and $W$ with trivial groups & & Corollary~\ref{cor:tests} \\
 counts over each residual & the character $\chi_{X_A}$, and the
-  obligations under structural maximality, for $X$ finite in each degree &
+  requirement under structural maximality, for $X$ finite in each degree &
   valuation: the weights, the kernels of the actions, and the framed
   images beyond the sum of their permutation characters; observation: the
   labels, exactly, under completeness with literal values; under
@@ -2894,13 +2915,14 @@ contexts finite in each degree (Corollary~\ref{cor:factoring}). What
 contexts see is known only within the scopes of the full abstraction
 theorems above: with plain terms as values, contexts see less than the
 character (Remark~\ref{rem:terms}), and under structural maximality the
-weights are known exactly only on saturated programmes
-(Proposition~\ref{context:prop-sm-weights}). Whether the data of each row
+counts are known exactly within the scopes of
+Theorem~\ref{context:thm-sm-counts}(2) and~(4), and the weights within the
+scope of Theorem~\ref{context:thm-sm-weights}(2). Whether the data of each row
 is the least that suffices is open in general
 (Section~\ref{sec:conclusion}).
 
 The sources feed back another representation, the plain residual
 programme $r(X_A)$, which keeps the values alone, one clause for each
-class. It forgets labels, obligations, weights and groups at once.
+class. It forgets labels, the requirement, weights and groups at once.
 Section~\ref{sec:plain} asks what it loses, mechanism by mechanism, and
 when it suffices.

@@ -66,7 +66,7 @@ removed.
 \begin{fact}[Structural maximality is maximality]\label{fact:maximality}
 Let $P$ be a plain programme, $A$ a set of symbols and $\delta$ a connected
 interaction over $P$, admissible on $A$. Then $\delta$ is complete on $A$
-relative to $\ob(P)$ exactly when no connected interaction over $P$,
+relative to $\Req(P)$ exactly when no connected interaction over $P$,
 admissible on $A$, extends $\delta$ strictly.
 \end{fact}
 % status: Lean Interaction.complete_maximal_iff,
@@ -103,13 +103,13 @@ source of instantiation (Example~\ref{ex:eligibility}(3)).
 % ---------------------------------------------------------------------------
 
 Is execution under structural maximality functorial in the programme? It
-executes each programme relative to its own obligations,
-$X_A \simeq \Pol_{A, \ob(X)}(X)$ (Corollary~\ref{cor:executions}), and the
-obligations grow with the programme. Let $\Progsub$ be the category whose
+executes each programme relative to its own requirement,
+$X_A \simeq \Pol_{A, \Req(X)}(X)$ (Corollary~\ref{cor:executions}), and the
+requirement grows with the programme. Let $\Progsub$ be the category whose
 objects are the programmes and whose morphisms $X \to Y$ are the inclusions
 of $X$ in $Y$ as a full subgroupoid with no morphism to the rest of $Y$,
 with $p$, the weights and the degrees restricted, and
-$\ob(X) \subseteq \ob(Y)$. Up to isomorphism these are the inclusions
+$\Req(X) \subseteq \Req(Y)$. Up to isomorphism these are the inclusions
 $X \to X + W$.
 
 \begin{theorem}[Structural maximality is not a functor]\label{thm:not-functor}
@@ -136,13 +136,21 @@ functor of any of the four kinds would assign one to the inclusion
 $X \to X + W$.
 \end{proof}
 
-The obligations act contravariantly: more obligations accept fewer
-interactions, and structural maximality takes the obligations of the
-programme, which grow along $\Progsub$; what remains is a functor into
-partial maps \cite[\S3]{MaximalitySupplement}. Functoriality returns along
+The requirement acts contravariantly: a larger requirement accepts fewer
+interactions, and structural maximality takes the requirement of the
+programme, which grows along $\Progsub$. What remains is a functor into
+partial maps. For $X \to Y$ in $\Progsub$, the interactions over $X$
+accepted on $A$ relative to $\Req(Y)$ form a full subgroupoid
+$D(X, Y) := \Pol_{A, \Req(Y)}(X)$ of $\Pol_{A, \Req(X)}(X)$, as
+$\Req(X) \subseteq \Req(Y)$, and of $\Pol_{A, \Req(Y)}(Y)$; it is the
+domain of a partial map from the first to the second that is the identity
+on it. For $X \to Y \to Z$, an interaction accepted relative to $\Req(Z)$
+is accepted relative to $\Req(Y)$, so $D(X, Y) \cap D(Y, Z) = D(X, Z)$,
+and the partial maps compose. The supplement gives this argument with
+obligations \cite[\S3]{MaximalitySupplement}. Functoriality returns along
 the inclusions $X \to X + W$ with $W$ free of $A$, or satisfying (P1) and
 (P2) relative to $X$ and $A$, by the module law (Corollary~\ref{cor:laws}),
-and for fixed obligations (Lemma~\ref{lem:extension}), which is how
+and for a fixed requirement (Lemma~\ref{lem:extension}), which is how
 Section~\ref{sec:polynomial} makes execution polynomial.
 
 % ---------------------------------------------------------------------------
@@ -684,7 +692,8 @@ Invisible stars and residual programmes repair different defects. By
 Girard's account, invisible stars supply partners, and his three ways of
 eliminating two pairs of colours then agree on normal forms but not on
 strong normalisation \cite[pp.~6--7]{Girard2024Wo}; residual programmes
-keep labels, obligations and groups, and our execution needs no finiteness.
+keep labels, the requirement and groups, and our execution needs no
+finiteness.
 His normal forms are sets, and his strong normalisation excludes our
 solvable cycles, while trees are rigid (Lemma~\ref{lem:rigidity}); so
 witness symmetry cannot arise for him. Lost eligibility can:
@@ -781,6 +790,6 @@ know what the whole will require, and feeding back plain residuals
 composes only under conditions that the printed premises do not state.
 Completeness removes this obstacle, since it requires every literal on the
 executed symbols whatever the programme; under structural maximality,
-labels with obligations carry the requirement along
+residual programmes carry the requirement along with the labels
 (Section~\ref{sec:remember}). The losses of partners and of symmetries
 remain under both completions, and privacy and groups answer them.

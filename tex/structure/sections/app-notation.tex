@@ -155,8 +155,13 @@ $K = (K_r)_r$, $L$ & labelled lists; $[e_1, \dots, e_n]$ is labelled by
 $\labels(K)$ & the set of the labels of $K$ & Def.~\ref{def:labelled} \\
 $O$, $O'$ & sets of expressions, as obligations &
   Def.~\ref{def:requirement} \\
-$\Req(O)$; $\Req_A(O)$ & the literals with a partner in $O$; those whose
-  symbol lies in $A$ & Def.~\ref{def:requirement} \\
+$\Req(O)$; $\Req_A(O)$ & the literals with a partner in $O$, the
+  requirement that $O$ presents; those whose symbol lies in $A$ &
+  Def.~\ref{def:requirement} \\
+$\selr$; $\selr_{\cp}$ & a requirement, a set of literals closed under
+  renaming, \emph{ground} when it holds a literal exactly when it holds a
+  ground instance of it; the set of all literals &
+  Def.~\ref{def:requirement}, Def.~\ref{def:completion} \\
 $\Rc$; $s \colon K \to K'$ & the groupoid of labelled lists; a morphism, a
   bijection of positions through which $K'$ reads as a variant of $K$ &
   Def.~\ref{def:R} \\
@@ -170,32 +175,34 @@ $p$; $p(x)$; $p(g)$ & the functor of a programme to $\Rc$; the labelled
   Def.~\ref{def:programme} \\
 $w(x)$; $n(x)$ & the weight, a nonnegative real number or $\infty$; the
   degree, a positive integer & Def.~\ref{def:programme} \\
-$\ob(X)$ & the obligations of $X$, expressions up to renaming that include
-  every label; the others form the \emph{support} &
+$\Req(X)$ & the requirement of $X$, which contains
+  $\Req(\labels(X))$, what its labels require &
   Def.~\ref{def:programme} \\
-$(L, O, w, G)$ & a skeletal presentation: labelled lists $L_j$ for
-  $j \in J$, obligations $O$, weights $w_j$, degrees $n_j$, and finite
-  groups $G_j$ acting through $p_j \colon G_j \to \Aut_{\Rc}(L_j)$ &
+$(L, \selr, w, G)$ & a skeletal presentation: labelled lists $L_j$ for
+  $j \in J$, the requirement $\selr$, weights $w_j$, degrees $n_j$, and
+  finite groups $G_j$ acting through $p_j \colon G_j \to \Aut_{\Rc}(L_j)$ &
   Def.~\ref{def:presentation} \\
-$X + Y$; $\zs$ & the sum, a disjoint union with the obligations united; the
-  empty programme. $X$ is \emph{free of} $A$ when none of its obligations
-  is a literal on $A$ & Def.~\ref{def:clauses} \\
+$X + Y$; $\zs$ & the sum, a disjoint union with the requirements united;
+  the empty programme. $X$ is \emph{free of} $A$ when no literal of
+  $\Req(X)$ is on $A$; $X$ \emph{uses} the symbols of its values, of its
+  labels and of the literals of $\Req(X)$, and the others are \emph{fresh}
+  for $X$ & Def.~\ref{def:clauses} \\
 $x_v$; $e_o$; $\ell_o$ & the object at the instance $v$; the value and the
   label at the occurrence $o$ & Def.~\ref{def:interaction} \\
 $\res(\Gamma)$; $r(\Gamma)$ & the residual, the unlinked occurrences with
   their values under $\theta_\Gamma$ and their labels; its list of values
   & Def.~\ref{def:solvable} \\
-$X^{\cp}$; $X^{\sm}$; $\gamma$ & $X$ with every $f^s(x)$ added to its
-  obligations, for completeness; $X$ itself, for structural maximality; a
+$X^{\cp}$; $X^{\sm}$; $\gamma$ & $X$ with the requirement $\selr_{\cp}$,
+  for completeness; $X$ itself, for structural maximality; a
   completion & Def.~\ref{def:completion} \\
 $(\phi, g) \colon \Gamma \to \Gamma'$ & an isomorphism of interactions: a
   bijection $\phi$ of instances with morphisms
   $g_v \colon x_v \to x'_{\phi(v)}$ that carry the links onto the links &
   Def.~\ref{def:iso} \\
-$\Int_{A,O}(X)$; $\Int_A(X)$; $\Int^\gamma_A(X)$ & the interaction groupoid,
-  of the interactions accepted on $A$ relative to $O$; with $O = \ob(X)$;
-  with $X^\gamma$ in place of $X$. Without $A$: all symbols &
-  Def.~\ref{def:groupoid} \\
+$\Int_{A,\selr}(X)$; $\Int_A(X)$; $\Int^\gamma_A(X)$ & the interaction
+  groupoid, of the interactions accepted on $A$ relative to $\selr$; with
+  $\selr = \Req(X)$; with $X^\gamma$ in place of $X$. Without $A$: all
+  symbols & Def.~\ref{def:groupoid} \\
 $\pz$; $\Aut(\Gamma)$ & the set of classes, as $\pz \Int_A(X)$; the
   automorphism group & Def.~\ref{def:groupoid} \\
 $\hat s$ & the map of occurrences $(v, r) \mapsto (\phi(v), s_v(r))$ &
@@ -209,8 +216,8 @@ $\kappa$; $\delta_\kappa$ & a class; the interaction that a skeletal
   Def.~\ref{def:execution} \\
 $(G, a)$; $X \simeq Y$ & an equivalence over $\Rc$: an equivalence of
   groupoids $G$ with a natural isomorphism
-  $a \colon p_X \Rightarrow p_Y \circ G$, keeping weights, degrees and
-  obligations; there is one & Def.~\ref{def:equivalence} \\
+  $a \colon p_X \Rightarrow p_Y \circ G$, keeping weights and degrees,
+  with $\Req(X) = \Req(Y)$; there is one & Def.~\ref{def:equivalence} \\
 $G_*$ & the map that $(G, a)$ induces on interaction groupoids &
   Lem.~\ref{lem:A2} \\
 $X^\flat$; $r(X)$ & $X$ with its groups forgotten; the plain programme of
@@ -284,8 +291,9 @@ $\Fam(X)$; $(x_v)_{v \in V}$ & the groupoid of the finite families of
 $\Int_\sel(X)$ & the execution of the selection $\sel$: the nonempty
   families with a matching that connects them &
   Def.~\ref{def:two-groupoids} \\
-$\Int_{m,O}(X)$ & $\Int_{(m, \Req(O))}(X)$: the interactions accepted on
-  $|m|$ relative to $O$, with stage marks & Sec.~\ref{staging:sec:three} \\
+$\Int_{m,\selr}(X)$ & $\Int_{(m, \selr)}(X)$: the interactions accepted on
+  $|m|$ relative to $\selr$, with stage marks &
+  Sec.~\ref{staging:sec:three} \\
 $\Merge$; $\eta_Y$ & merging the two stages of one configuration,
   $\Econf_{\sel'}(\Econf_\sel(Y)) \to \Econf_{\sel \cdot \sel'}(Y)$; the
   isomorphism $Y \to \Econf_{(0, \emptyset)}(Y)$ &
@@ -317,8 +325,8 @@ $H$; $W$; $T$ & the private symbols of a module, the others being
   uses only terms and the public symbols of literals of $P$ &
   Def.~\ref{def:contexts} \\
 \textup{(P1)}, \textup{(P2)} & the privacy of $Y$ relative to $X$ and $A$:
-  no label of $Y$ is a literal on $A$, and every label of $X$ on $A$
-  complementary to an obligation of $Y$ is complementary to one of $X$;
+  no label of $Y$ is a literal on $A$, and every label of $X$ on $A$ that
+  lies in $\Req(Y)$ lies in $\Req(X)$;
   \textup{(P2)} \emph{on} $A \setminus B$ asks this of the labels of $X$
   on $A \setminus B$ only & Sec.~\ref{staging:sec:programmes},
   Prop.~\ref{prop:privacy} \\
@@ -327,7 +335,8 @@ $\Theta$; $\selq''$ & forgetting the marks of expansion,
   \Int_{(A \cup B, \selq'')}(X)$; the required types
   $(\selr_1 \cap \Types_A) \cup (\selr_2 \cap \Types_B)$. A set of types
   $L$ is \emph{covering} on $H$ relative to $\selr$ when every two
-  complementary types of $L$ on $H$ include one in $\selr$ &
+  complementary types of $L$ on $H$, possibly one type complementary to
+  itself, include one in $\selr$ &
   Sec.~\ref{sec:staging-theorem}, Thm.~\ref{thm:staging} \\
 $E_0$ & in the necessity proofs, the configuration on no position to
   which a configuration on two positions contracts & Thm.~\ref{thm:staging}
@@ -347,11 +356,12 @@ $X \cxs{H} Y$; $X \cxc{H} Y$; $X \simeq^H_\mu Y$ & $(X + W)_{\Sym}$ and
   $(Y + W)_{\Sym}$ have the same residuals, counts, weights, for every $W$
   free of $H$ & Def.~\ref{def:ctx-equiv} \\
 $\simeq^H_\bullet$ & any of the three & Thm.~\ref{thm:algebra} \\
-$X \aps Y$; $X \apc Y$ & for skeletal presentations with trivial groups,
-  after removing expressions of their supports inert for $H$: the same
-  obligations, and every labelled list of each a variant of one of the
-  other; the same obligations, and a bijection of indices that carries
-  each labelled list to a variant & Def.~\ref{def:ctx-equiv} \\
+$X \aps Y$; $X \apc Y$ & for skeletal presentations with trivial groups
+  whose requirements agree off $H$ and at their labels: every labelled
+  list of each a variant of one of the other; a bijection of indices that
+  carries each labelled list to a variant & Def.~\ref{def:ctx-equiv} \\
+$W^\circ$ & $W$ with the requirement $\Req(\labels(W))$ that its labels
+  present & Sec.~\ref{staging:context-requirement} \\
 $(\mathbb{N}^{\Sym}, +, 0)$ & the monoid of the multiplicities, which acts
   on groupoids over $\Rk$ by $m \mapsto \Int_{(m, \selr)}$ &
   Thm.~\ref{thm:multiplicities} \\
@@ -417,21 +427,23 @@ $\Rc$, generic; $K_v$ & the generic programme, $\Rc$ over itself by the
   identity; the labelled list at an instance $v$ of an interaction over it.
   The \emph{lone instance} of $x$ has one instance and no link &
   Sec.~\ref{sec:polynomial-execution} \\
-$\Sh_{m,O}$; $\Lf_{m,O}$; $(\phi, g)_v$ & the shapes, the interactions over
-  the generic programme accepted on $|m|$ relative to $O$, with stage
+$\Sh_{m,\selr}$; $\Lf_{m,\selr}$; $(\phi, g)_v$ & the shapes, the
+  interactions over the generic programme accepted on $|m|$ relative to
+  $\selr$, with stage
   marks; their leaves, the pairs $(\Gamma, v)$; a morphism of leaves &
   Def.~\ref{def:polynomial-execution} \\
-$\Pol_{m,O}$; $\Pol_{m,O}(X)$; $\Pol_{A,O}$ & the polynomial of execution
-  with the multiplicity $m$ relative to $O$; its extension at $X$;
-  $\Pol_{1_A, O}$, with the shapes $\Sh_{A,O}$ &
+$\Pol_{m,\selr}$; $\Pol_{m,\selr}(X)$; $\Pol_{A,\selr}$ & the polynomial
+  of execution with the multiplicity $m$ relative to $\selr$; its extension
+  at $X$; $\Pol_{1_A, \selr}$, with the shapes $\Sh_{A,\selr}$ &
   Def.~\ref{def:polynomial-execution} \\
-$\Pol^{\cp}_A$; $O_{\cp}$ & $\Pol_{A, O_{\cp}}$; the literals $f^+(x)$ and
-  $f^-(x)$, for all symbols $f$ & Def.~\ref{def:polynomial-execution} \\
+$\Pol^{\cp}_A$ & $\Pol_{A, \selr_{\cp}}$, relative to the set of all
+  literals & Def.~\ref{def:polynomial-execution} \\
 $\Phi^m_X$; $\Phi_X$; $\omega_*\Gamma$ & the equivalence
-  $\Pol_{m,O}(X) \to \Int_{m,O}(X)$; $\Phi^{1_A}_X$; $\Gamma$ with its links
+  $\Pol_{m,\selr}(X) \to \Int_{m,\selr}(X)$; $\Phi^{1_A}_X$; $\Gamma$ with
+  its links
   moved along the frames & Thm.~\ref{thm:representation} \\
-$\Pol_m$, $\Pol_A$; $\Sh_m$; $M_{m,m'}$ & $\Pol_{m,O}$ and $\Pol_{A,O}$ for
-  a fixed $O$; the shapes of $\Pol_m$;
+$\Pol_m$, $\Pol_A$; $\Sh_m$; $M_{m,m'}$ & $\Pol_{m,\selr}$ and
+  $\Pol_{A,\selr}$ for a fixed $\selr$; the shapes of $\Pol_m$;
   the shapes $\Pol_{m'}(\Sh_m)$ of $\Pol_{m'} \circ \Pol_m$, the triples
   $(\Gamma, \delta, \psi)$ & Sec.~\ref{sec:substitution} \\
 $\varepsilon$; $\hat\varepsilon$; $\varepsilon_{m,m'}$ & the expansion of
@@ -494,7 +506,7 @@ $G$, $S$; $\mathcal{O}$; $\mathrm{Stab}$ & a finite group acting on a
 $Z^{J'}$; $t_j$ & $Z$ with the groups $G_j$, $j \in J'$, made trivial and
   their weights divided by $|G_j|$; the index counts, the number of
   instances of $j$ & Sec.~\ref{sec:weights} \\
-$Z'$ & $(L, O, (w_j / |G_j|)_j, 1)$: the groups made weights &
+$Z'$ & $(L, \selr, (w_j / |G_j|)_j, 1)$: the groups made weights &
   Sec.~\ref{sec:weights} \\
 $\varpi(\delta)$; $f$ & a weight given to each class $\delta$; a function
   of the order of its group, with $f(1) = 1$, as in
@@ -530,7 +542,8 @@ $X \simeq^{H,\cp}_\mu Y$; $Z$, $V$ & $(X + W)^{\cp}_{\Sym}$ and
   skeletal presentations of $X^{\cp}_H$ and $Y^{\cp}_H$ &
   Sec.~\ref{sec:full-weights} \\
 $K^{\mathrm{v}}$; $Z^{\mathrm{v}}$ & $K$ with its values as labels; $Z$
-  with each $p(z)$ so replaced and its values added to its obligations.
+  with each $p(z)$ so replaced and what its values require added to its
+  requirement.
   The series $\mu(Z^{\mathrm{v}})$ is that of $Z$ \emph{with labels
   forgotten} & Sec.~\ref{sec:full-weights} \\
 $(n, K)$; $\Pat_u$; $u_Z$ & a pattern, a degree and a configuration of
@@ -544,7 +557,7 @@ $W_K$; $m_{f,s}(t)$; $\varepsilon_+$, $\varepsilon_-$; $M(K)$ & the probe,
   Sec.~\ref{sec:full-weights} \\
 $R_X$; $\mu_\star(Z)$; $Z^{\mathrm{pv}}$ & under structural maximality,
   with $Z$ and $V$ presenting $X_H$ and $Y_H$: the literals not on $H$
-  required by $\ob(X)$, the labels of the \emph{starred} public positions;
+  of $\Req(X)$, the labels of the \emph{starred} public positions;
   $\mu(Z)$ with each labelled configuration replaced by its class, a label
   in $R_X$ going to any label in $R_X$; $Z$ with the label of each public
   position replaced by its value. $Z$ is \emph{saturated} when every public
@@ -624,10 +637,10 @@ $E$; $p^b$; $J$, $J'$; $d(E)$ & for abelian groups $A_i$, the exponent
   the others; the degree that bounds the levels in general &
   Thm.~\ref{context:prop-levels} \\
 $Z^*$; $\Phi_Z(K, S; y)$; $Q_X$; $S_\Omega(K)$ & the linked closure, the
-  execution of $Z$ on all symbols relative to no obligation; the total of
-  the characters at $S$ over all degrees; the public literals with a
-  partner among the obligations of $X$; the positions of $K$ whose labels
-  lie in $Q_X$ or are required by $\Omega$ &
+  execution of $Z$ on all symbols relative to the empty requirement; the
+  total of the characters at $S$ over all degrees; the public literals of
+  $\Req(X)$; the positions of $K$ whose labels lie in $Q_X$ or in
+  $\Req(\Omega)$ &
   Def.~\ref{context:def-linked-closure} \\
 $M_{L,G}$; $B_{L,G}$ & the block gadget of a labelled list with a
   semiregular group of automorphisms; its block of markers &
@@ -710,8 +723,8 @@ $\Stub(S)$; $g$ & the stubs $[e, g^+, g^+, g^-]$ of the expressions $e$
   of $S$; their symbol; $\Stub(P)$ stubs the public literals of $P$, with
   $g$ fresh for $P$
   & Sec.~\ref{plain:representations} \\
-$X^\circ$ & $X$ with its labels as its only obligations &
-  Sec.~\ref{plain:representations} \\
+$X^\circ$ & $X$ with the requirement that its labels present &
+  Sec.~\ref{staging:context-requirement} \\
 $P^{\mathrm{lab}}$; $P^{\mathrm{stub}}$ & $((P_H)^\flat)^\circ + \Stub(P)$;
   $r(P_H) + \Stub(P)$ & Thm.~\ref{thm:B2} \\
 $\lambda = (\ell, m)$; $\Lambda$ & a link of $P$, a pair of complementary
@@ -722,8 +735,8 @@ $P^\lambda$; $h$ & $P$ with the symbols of $\Lambda$ replaced by $h$; a
   fresh private symbol & Def.~\ref{def:executed-links} \\
 $P^{\lambda,\mathrm{stub}}$; $P^{\lambda,\mathrm{lab}}$ &
   $r((P^\lambda)_{\Sym}) + \Stub(P)$; $(P^\lambda)_{H \cup \{h\}}$ with its
-  groups forgotten, and its labels and the public literals of $P$ as its
-  obligations & Def.~\ref{def:executed-links} \\
+  groups forgotten, and the requirement that its labels and the public
+  literals of $P$ present & Def.~\ref{def:executed-links} \\
 $I$; $I(P)$ & a representation scheme; the representation of $P$ &
   Sec.~\ref{plain:representations}, Def.~\ref{def:executed-links} \\
 $m'$, $\ell'$; $\ell_\delta$, $m_\delta$ & the probes: $m'$ a fresh copy
@@ -797,8 +810,9 @@ $\mathcal{M}$; $\Lambda(\Gamma)$; $F(\Gamma, \xi)$ & the stage marks
   allowed on $\Delta$; the links on $A \cap B$ formed in the second stage
   of $\Gamma$; their image under $\xi$, a subset of $\fr(\Delta)$ &
   App.~\ref{staging:app:multiplicities} \\
-$\Gad(X)$; $N_C$, $M_C$; $V_C$; $h_C$ & the gadget: the stubs of the
-  support, with the lists $N_C$ and $M_C$ for each labelled list $C$ whose
+$\Gad(X)$; $N_C$, $M_C$; $V_C$; $h_C$ & the gadget, for a ground
+  requirement: the stubs of a set $S$ that presents it with the labels,
+  with the lists $N_C$ and $M_C$ for each labelled list $C$ whose
   values are not all renamings of its labels; the list of the values of
   every other $C$; the fresh symbol of $C$ & Prop.~\ref{prop:gadget} \\
 $\Pi_X$; $V_C$, $E_C$; $\operatorname{rk} C$; $N(C)$ & the partner graph

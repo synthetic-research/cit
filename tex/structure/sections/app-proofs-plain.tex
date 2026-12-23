@@ -99,7 +99,8 @@ ES2022's Theorem~4.31.
 \begin{proof}
 An unlinked occurrence is required under completeness on $A$ when it holds
 a literal on $A$, and under structural maximality when it holds a literal
-on $A$ complementary to an obligation, here an expression of $P$. So every
+on $A$ of the requirement, here one complementary to an expression of $P$.
+So every
 occurrence required under structural maximality is required under
 completeness, which gives the first statement. Under the hypothesis, every
 literal on $A$ of $P$ is complementary to an expression of $P$, and the two
@@ -246,10 +247,11 @@ Then
 \end{leftdisplay}
 At once, the $\sy b^+$ of $P$ is linked to either $\sy b^-$, and the term
 $\sy d$ is never required. The first stage links the two lists of $P$, so
-$P_{\sy b}$ has one empty labelled list, with the obligations $\sy b^+$ and
-$\sy b^-$. Against it, the literal $\sy b^-$ of $Q$ is complementary to the
-obligation $\sy b^+$, hence required, and has no partner among the labels,
-so no accepted interaction contains $Q$.
+$P_{\sy b}$ has one empty labelled list, with the requirement that
+$\sy b^+$ and $\sy b^-$ present. Against it, the literal $\sy b^-$ of $Q$
+lies in that requirement, being complementary to $\sy b^+$, hence is
+required, and has no partner among the labels, so no accepted interaction
+contains $Q$.
 
 \begin{proposition}[Redundancy under the hypotheses of the Lean library]%
 \label{prop:redundancy}
@@ -291,34 +293,38 @@ occurrences with a symbol in $B$ have complementary labels on both sides,
 and the two programmes have the same interactions admissible on $B$.
 Equations read values, which are the same, so solvability and plain
 residuals agree; both programmes have trivial groups and the same indices,
-so they have the same isomorphisms. The obligations are the expressions of
-$P$ and of $Q$ on the side of $(P_A)^\flat$, since execution keeps
-obligations (Proposition~\ref{prop:execution-programme}), and the values of
-$r(P_A)$ and the expressions of $Q$ on the plain side. An unlinked
-occurrence with its symbol in $A$ is required on neither side: its label is
-complementary to no obligation, as above. Every literal $\ell$ of $P$ with
+so they have the same isomorphisms. The requirement is the one that the
+expressions of $P$ and of $Q$ present on the side of $(P_A)^\flat$, since
+execution keeps the requirement
+(Proposition~\ref{prop:execution-programme}), and the one that the values
+of $r(P_A)$ and the expressions of $Q$ present on the plain side. An
+unlinked occurrence with its symbol in $A$ is required on neither side: its
+label lies in neither requirement, as above. Every literal $\ell$ of $P$
+with
 its symbol in $B \setminus A$ lies, by normalisation, at an instance of
 some $\delta_\kappa$, where its occurrence is unlinked, since every link of
 an interaction admissible on $A$ has its symbol in $A$; so a renaming of
 $\ell$ is a value of $r(P_A)$, by semantic separation. Conversely, every
 value with its symbol in $B \setminus A$ is a renaming of a literal of $P$.
-So the obligations with their symbol in $B \setminus A$ agree up to
-renaming, and an unlinked occurrence is required on one side exactly when
-it is on the other. By Proposition~\ref{prop:embedding}, the execution of
+So the expressions with their symbol in $B \setminus A$ of the two sets
+of obligations agree up to renaming, the two requirements agree on
+$B \setminus A$, and an unlinked occurrence is required on one side exactly
+when it is on the other. By Proposition~\ref{prop:embedding}, the execution
+of
 the plain side is the plain execution of Section~\ref{sec:calculus}, the
 one that the Lean library uses.
 \end{proof}
 
 Semantic separation thus makes the labels redundant, as it rules out
-instantiation, and normalisation makes the support redundant, as it rules
-out drop-out.
+instantiation, and normalisation makes the requirement beyond the labels
+redundant, as it rules out drop-out.
 
 \begin{remark}[Staging by parts with labels]\label{rem:B2prime}
 Let the first stage execute every symbol of $P$, and let $Z := (Q +
 (P_{\Sym})^\flat)_{\Sym}$, the labelled staged execution of $Q + P$. Then
 $\Res(Z) = \Res((Q + P)_{\Sym})$ under \cond{separated} alone, and $\#(Z) =
-\#((Q + P)_{\Sym})$ under \cond{separated} and \cond{rigid}: labels and
-obligations remove lost eligibility, and competition remains.
+\#((Q + P)_{\Sym})$ under \cond{separated} and \cond{rigid}: labels and the
+requirement remove lost eligibility, and competition remains.
 \end{remark}
 % status: by hand, proof in the paper
 
@@ -327,7 +333,7 @@ Let $Y$ be a skeletal presentation of $P_{\Sym}$, with a representative
 $\delta_\kappa$ of each class $\kappa$ of $\Int_{\Sym}(P)$. Then
 $(P_{\Sym})^\flat = Y^\flat$ has the labelled list $\res(\delta_\kappa)$ for
 each $\kappa$, with the expressions of $P$ at the unlinked occurrences of
-$\delta_\kappa$ as labels, and its obligations are the expressions of $P$
+$\delta_\kappa$ as labels, and its requirement is $\Req(P)$
 (Proposition~\ref{prop:private-execution}); and $Z = (Q +
 Y^\flat)_{\Sym}$. No link of an interaction over $Y^\flat + Q$ joins two
 residual instances, or two positions of one: their labels are expressions
@@ -342,8 +348,8 @@ Proposition~\ref{prop:inclusion}, the result $\Delta$ is an interaction
 over $P + Q$, connected, admissible on $\Sym$ and solvable, with a residual
 that is a variant of that of $\Gamma$
 (Fact~\ref{fact:staged-unification}). Its unlinked occurrences are those of
-$\Gamma$, with the same labels, and the obligations $\ob(Y^\flat + Q)$, the
-expressions of $P$ and of $Q$, are $\ob(P + Q)$; so $\Delta$ is complete.
+$\Gamma$, with the same labels, and $\Req(Y^\flat + Q) = \Req(P) \cup
+\Req(Q) = \Req(P + Q)$; so $\Delta$ is complete.
 An isomorphism of interactions over $Y^\flat + Q$ keeps the index of each
 instance, since the groups are trivial, and so induces one between the
 expansions. This gives a map from the classes of $Z$ to those of $(Q +
@@ -387,8 +393,9 @@ to a literal of $Q$ or of $P$, and would be required in $\Gamma$. So under
 residuals up to variants. \cond{separated} cannot be dropped, since
 competition remains: for the triple $\mathcal{A}^*$, with $P = [\sy c^+] +
 [\sy c^-] + G$ and $Q = [\sy c^-, \sy d]$, $\Res(Z) = \Res(\emptyconf + G)$,
-since $\sy c^-$ is complementary to the obligation $\sy c^+$ and has no
-partner among the labels, while $\Res((Q + P)_{\Sym}) = \Res([\sy d] +
+since $\sy c^-$ lies in the requirement, being complementary to the
+expression $\sy c^+$ of $P$, and has no partner among the labels, while
+$\Res((Q + P)_{\Sym}) = \Res([\sy d] +
 \emptyconf + G)$.
 \end{proof}
 
@@ -402,7 +409,7 @@ symbols $H$, a representation $I(P)$, with a sum with contexts and an
 execution with no context. We ask of it:
 \begin{description}
 \item[Normal form:] no link remains between two private literals of
-  $I(P)$, and $I$ is idempotent up to redundant obligations;
+  $I(P)$, and $I$ is idempotent up to a pruning of the requirement;
 \item[Projection:] executing $I(P)$ with no context agrees with
   $P_{\Sym}$;
 \item[Economy:] $I(P)$ depends only on the part of $P_{\Sym}$ with no
@@ -424,18 +431,18 @@ and~\ref{cor:sets}); with the groups forgotten, it meets both on sets, and
 on counts under rigidity (Theorem~\ref{thm:forgetting}). It meets economy
 as far as that criterion goes: the private classes with no unlinked public
 occurrence are classes of $P_{\Sym}$, the others are recorded by their
-residuals, and of the obligations only the public literals act; the terms
-and the private literals that are not labels are inert and may be pruned
+residuals, and of the requirement only the public literals and what the
+labels require act; the rest may be pruned
 (Proposition~\ref{prop:private-execution}).
 
 Taken literally, the normal form fails for the stub encodings: a stub
 contains private literals that are required. What matters about a stub is
 that it occurs in no accepted interaction. So the normal form splits into
-two forms. Its \emph{structural} form, for a programme, is that no private label is
-complementary to an obligation; it holds for $P_H$, since a label of $P_H$
+two forms. Its \emph{structural} form, for a programme, is that no private
+label lies in its requirement; it holds for $P_H$, since a label of $P_H$
 on $H$ sits at an unlinked occurrence of an interaction complete on $H$
-relative to the expressions of $P$, and so is complementary to none of
-them, and it gives idempotence,
+relative to $\Req(P)$, and so is complementary to no expression of $P$,
+and it gives idempotence,
 $(P_H)_H \simeq P_H$ (Corollary~\ref{cor:laws}). Its
 \emph{observational} form is the observational normal form of
 Section~\ref{plain:representations}: no accepted interaction over the
@@ -448,8 +455,8 @@ residual instances. Their labels are expressions of $P$ at unlinked
 occurrences of classes of $P$ on $H$, and such a label, a literal on $H$,
 is complementary to no expression of $P$, or its occurrence would have
 been required; so no such link exists. The same holds over $(P_H)^\flat + W$,
-which has the same labels; obligations create no link, since links read
-labels. In the two stub encodings, against a context free of $g$, no
+which has the same labels; the requirement creates no link, since links
+read labels. In the two stub encodings, against a context free of $g$, no
 accepted interaction contains a stub (Theorem~\ref{thm:stubs}), so no link
 is on $g$, and the other labelled lists are those of $(P_H)^\flat$, with
 their labels or, for a ground module, with their values, which are their
@@ -464,29 +471,36 @@ fails the observational normal form as soon as some class uses one.
 
 \paragraph{Proof of Theorem~\ref{thm:stubs}.}
 Let $Z := X^\circ + \Stub(S) + W$. The expressions of a stub are its
-labels, so up to renaming $\ob(Z) = \ob(X + W) \cup \{g^+, g^-\}$. Let
-$\Gamma$ be an interaction over $Z$ accepted on $B$, with $n$ instances of
-stubs. Each occurrence of $g$ is complementary to the obligation $g^+$ or
-$g^-$, so it is linked, and only to an occurrence of $g$ with the opposite
-sign, which lies in a stub: no label of $X$ or of $W$ is a literal on $g$,
-as their labels are among their obligations and $X$ and $W$ are free of
-$g$, and no expression of $S$ is one, as $S$ is part of $\ob(X)$. The $2n$
-occurrences of $g^+$ and the $n$ of $g^-$ are thus paired one to one, so
-$n = 0$. An interaction over
+labels, and the labels of $X$ and $S$ present $\Req(X)$, so
+\begin{leftdisplay}
+\Req(Z) &= \Req(\labels(X)) \cup \Req(S) \cup \Req(\{g^+, g^-\}) \cup
+  \Req(W)\\
+&= \Req(X + W) \cup \Req(\{g^+, g^-\}).
+\end{leftdisplay}
+Let $\Gamma$ be an interaction over $Z$ accepted on $B$, with $n$
+instances of stubs. Each occurrence of $g$ has its label, $g^+$ or $g^-$,
+in $\Req(Z)$, and $g \in B$, so it is linked, and only to an occurrence of
+$g$ with the opposite sign, which lies in a stub: as $X$ and $W$ are free
+of $g$, no label or value of $X$ or of $W$ is a literal on $g$, and as
+$\Req(S) \subseteq \Req(X)$ and $X$ is free of $g$, no expression of $S$ is
+a literal on $g$, so the stubs have no other literal on $g$. The $2n$
+occurrences of $g^+$ and the $n$ of
+$g^-$ are thus paired one to one, so $n = 0$. An interaction over
 $X^\circ + W$ is one over $X + W$, with the same links and equations, and
 an unlinked occurrence, whose symbol is not $g$, is required relative to
-$\ob(Z)$ exactly when it is required relative to $\ob(X + W)$. So the two
+$\Req(Z)$ exactly when it is required relative to $\Req(X + W)$. So the two
 groupoids have the same objects and isomorphisms, and the same residuals.
 
 \paragraph{Proof of Theorem~\ref{thm:B2}.}
 Let $\Lambda := \lit_{\Sym \setminus H}(P)$, so that $\Stub(P) =
 \Stub(\Lambda)$. A narrow plain context has no private literal and uses no
 fresh symbol, so it is free of $H$ and of $g$. Let $Y$ be $(P_H)^\flat$
-with its obligations pruned to its labels and $\Lambda$. By
-Proposition~\ref{prop:private-execution} the pruned expressions are inert
-for $H$, and $T$ is free of $H$, so by Lemma~\ref{lem:pruning}
-$\Int_{\Sym}(Y + T) = \Int_{\Sym}((P_H)^\flat + T)$, up to the obligations.
-The obligations of $Y$ are $\labels(Y) \cup \Lambda$, so
+with the requirement that its labels and $\Lambda$ present, a pruning of
+$\Req(P)$ for $H$ (Proposition~\ref{prop:private-execution}). As $T$ is
+free of $H$, Lemma~\ref{lem:pruning} gives
+$\Int_{\Sym}(Y + T) = \Int_{\Sym}((P_H)^\flat + T)$, up to the
+requirements. The labels of $Y$ and $\Lambda$ present $\Req(Y)$, and $g$,
+fresh for $P$, is fresh for $Y$ and for $\Lambda$, so
 Theorem~\ref{thm:stubs}, with $X := Y$, $S := \Lambda$, $W := T$ and $B :=
 \Sym$, gives $\Int_{\Sym}(P^{\mathrm{lab}} + T) = \Int_{\Sym}(Y + T)$, with
 the same residuals; note that $Y^\circ = ((P_H)^\flat)^\circ$. By
@@ -499,19 +513,19 @@ when $\Int_H(P)$ has finitely many classes, each is a tree
 expression of $P$, so the value at each unlinked occurrence of a class of
 $\Int_H(P)$ is the expression of $P$ there, which is its label. So
 $P^{\mathrm{lab}}$ is the plain programme $P^{\mathrm{stub}}$, each
-expression labelled by itself, with its expressions as obligations, up to
-degrees, which residuals and counts do not read.
+expression labelled by itself, with the requirement that its expressions
+present, up to degrees, which residuals and counts do not read.
 
 \paragraph{Two facts.}
 For a plain module $P$ with private symbols $H$, a skeletal presentation of
 $P_H$ chooses a representative $\delta_\kappa$ of each class $\kappa$ of
 $\Int_H(P)$, and has the labelled list $\res(\delta_\kappa)$: the values at
 the unlinked occurrences of $\delta_\kappa$ under its principal unifier
-$\theta_\kappa$, labelled by the expressions of $P$ there. Its obligations
-are the expressions of $P$; those that are terms or private literals are
-labels of $P_H$ or inert in it for $H$
+$\theta_\kappa$, labelled by the expressions of $P$ there. Its requirement
+is $\Req(P)$, and the one that its labels and the public literals of $P$
+present is a pruning of it for $H$
 (Proposition~\ref{prop:private-execution}). The programme $(P_H)^\flat$ has
-the same labelled lists and obligations, with trivial groups. Two facts
+the same labelled lists and requirement, with trivial groups. Two facts
 recur. In a class of a plain programme $P$ on a set of symbols $A$, the
 expression at an unlinked occurrence, when it is a literal $\ell$ with its
 symbol in $A$, has no partner in $P$, by structural maximality. And by
@@ -525,8 +539,9 @@ Let $P$ be a plain module with private symbols $H$, and suppose that every
 value of $P_H$ that is a public literal is a renaming of its label. Let $V$
 be the programme with one labelled list for each class $\kappa$ of
 $\Int_H(P)$, the plain residual $r(\delta_\kappa)$ labelled by itself, with
-trivial groups, weights and degrees $1$, and with its expressions and the
-expressions of $P$ as obligations. Then, for every programme $W$ free of $H$
+trivial groups, weights and degrees $1$, and with the requirement that its
+expressions and the expressions of $P$ present. Then, for every programme
+$W$ free of $H$
 and every set of symbols $B$, the groupoids $\Int_B(V + W)$ and
 $\Int_B((P_H)^\flat + W)$ have the same objects and the same isomorphisms,
 and each object has the same plain residual in both. Hence, for every
@@ -550,20 +565,21 @@ class of $P$ on $H$, so $e'$ is complementary to no literal of $P$. The
 labels of $(P_H)^\flat$ are expressions of $P$, and those of $V$ are values,
 which are instances of expressions of $P$. Hence, by
 Fact~\ref{fact:descent}, neither $e'$ nor its value is complementary to an
-expression of $P$ or to a label of either programme; and no label or
-obligation of $W$ is a literal on $H$, since $W$ is free of $H$. So private
-positions are complementary to no label and to no obligation on either
-side, and terms never are. At a public position, label and value are
+expression of $P$ or to a label of either programme; and no label of $W$
+and no literal of $\Req(W)$ is on $H$, since $W$ is free of $H$. So the
+labels at private positions are complementary to no label on either side,
+and lie in neither requirement, and terms never do. At a public position,
+label and value are
 renamings of each other, so they are complementary to the same literals.
 Hence the same pairs of occurrences have complementary labels, and the two
 programmes have the same interactions with $W$, admissible on the same sets
 of symbols. Equations read values, which are the same, so solvability and
-plain residuals agree. The obligations are
+plain residuals agree. The requirements are
 \begin{leftdisplay}
-&\ob(P) \cup \ob(W) \qquad\text{and}\qquad \ob(P) \cup \{\text{the values of
-  } V\} \cup \ob(W),
+&\Req(P) \cup \Req(W) \qquad\text{and}\\
+&\Req(P) \cup \Req(\{\text{the values of } V\}) \cup \Req(W),
 \end{leftdisplay}
-since the expressions of $P$ are the obligations of $P_H$
+since $\Req(P_H) = \Req(P)$
 (Proposition~\ref{prop:private-execution}). A literal complementary to a
 value is complementary to the expression of $P$ of which it is an instance,
 by Fact~\ref{fact:descent}, so the values add no required literal; labels at
@@ -581,29 +597,36 @@ holds for $P$, $((P_H)^\flat + W)_{\Sym}$ and $(P + W)_{\Sym}$ have the
 same counts (Theorem~\ref{thm:forgetting}(2) and~(3)), and so do their
 plain residuals.
 
-For stubs, prune first. Let $\Lambda := \lit_{\Sym \setminus H}(P)$. An
-expression of $P$ that is a term is inert in $V$ for $H$, and so is one that
-is a private literal $o$: a value of $V$ complementary to $o$ would, by
-Fact~\ref{fact:descent}, have as its label in $(P_H)^\flat$ an expression of
-$P$, at an unlinked occurrence of a class on $H$, complementary to $o$, and
-that occurrence would be required. By Lemma~\ref{lem:pruning}, the programme
-$V'$, which is $V$ with its obligations pruned to its labels and $\Lambda$,
-has the same interaction groupoids as $V$ against every programme free of
-$H$, up to the obligations. Theorem~\ref{thm:stubs}, with $X := V'$, $S :=
-\Lambda$ and $B := \Sym$, gives $\Int_{\Sym}(V'^\circ + \Stub(\Lambda) + W)
-= \Int_{\Sym}(V' + W)$ for every $W$ free of $g$, with the same residuals.
-And $V'^\circ + \Stub(\Lambda)$ is the plain programme $r(P_H) +
-\Stub(P)$: the labelled lists of $V'^\circ$ are the plain residuals of the
-classes, each labelled by itself, and its obligations are their
-expressions.
+For stubs, prune first. Let $\Lambda := \lit_{\Sym \setminus H}(P)$, and
+$\selr'$ the requirement that the labels of $V$, its values, and $\Lambda$
+present. It is a pruning of $\Req(V)$ for $H$. It contains what the labels
+require, and agrees with $\Req(V)$ off $H$, where both are presented by the
+public values of $V$ and $\Lambda$, as every public literal of $P$ lies in
+$\Lambda$. At a private label $e$ of $V$, a value: $e$ is complementary to
+no value of $V$, as shown above, and to no private literal $o$ of $P$,
+since $o$ would then, by Fact~\ref{fact:descent}, be complementary to the
+label of $e$ in $(P_H)^\flat$, an expression of $P$ at an unlinked
+occurrence of a class on $H$, and that occurrence would be required; so $e$
+lies in neither $\selr'$ nor $\Req(V)$. By Lemma~\ref{lem:pruning}, the
+programme $V'$, which is $V$ with the requirement $\selr'$, has the same
+interaction groupoids as $V$ against every programme free of $H$, up to the
+requirements. Theorem~\ref{thm:stubs}, with $X := V'$, $S := \Lambda$ and
+$B := \Sym$, $g$ being fresh for $V'$ and for $\Lambda$, gives
+$\Int_{\Sym}(V'^\circ + \Stub(\Lambda) + W) = \Int_{\Sym}(V' + W)$ for
+every $W$ free of $g$, with the same residuals. And
+$V'^\circ + \Stub(\Lambda)$ is the plain programme $r(P_H) + \Stub(P)$:
+the labelled lists of $V'^\circ$ are the plain residuals of the classes,
+each labelled by itself, and its requirement is the one that their
+expressions present.
 \end{proof}
 
 \paragraph{Labels and sharing.}
 Each label is taken up to renaming on its own, so two labels of a labelled
 list share no variable, even when the expressions of the module that they
 come from did. This loses nothing. Every operation of the calculus reads a
-label only through complementarity with a label or an obligation renamed
-apart, through its sign and symbol, by copying it, or up to its own
+label only through complementarity with a label renamed apart, through
+membership in a requirement, which is closed under renaming, through its
+sign and symbol, by copying it, or up to its own
 renaming, as condition \textup{(W1)} and variants of residuals do; so
 labels taken independently up to renaming suffice for every operation,
 repeated execution and sums included. The sharing between the expressions of a list
@@ -611,13 +634,13 @@ lives in its values, which every principal unifier updates. Conditions that
 inspect the variables shared inside a list, such as \cond{variables
 separated} of the supplement~\cite{MaximalitySupplement}, do not
 survive this, and must be read on values. The definitions that read labels
-are those of the requirement and of admissibility, which compare a label
-with a label or an obligation renamed apart
+are those of the requirement and of admissibility, which ask whether a
+label lies in the requirement or is complementary to a label renamed apart
 (Definitions~\ref{def:requirement} and~\ref{def:interaction}), of the
 morphisms of $\Rc$, which read each label up to its own renaming
 (Definition~\ref{def:R}), of residuals, which copy labels
-(Definition~\ref{def:solvable}), and of inert obligations, which compare
-them with obligations (Definition~\ref{def:inert}).
+(Definition~\ref{def:solvable}), and of prunings, which compare
+requirements at the labels (Definition~\ref{def:pruning}).
 
 \paragraph{The gadget.}
 For a labelled list $C$ whose labels $e'_1, \ldots, e'_n$ have values $e_1,
@@ -632,13 +655,16 @@ substitution with $e''_i[\sigma] = e_i$ for every $i$, which exists by
 For any other labelled list $C$, let $V_C$ be the plain list of its values.
 
 \begin{proposition}[The gadget]\label{prop:gadget}
-Let $X$ be a programme with a skeletal presentation whose groups are
-trivial, with labelled lists $L$, and $S$ its support. Let $\Gad(X)$ be the
+Let $X$ be a programme with a ground requirement and a skeletal
+presentation whose groups are trivial, with labelled lists $L$, and $S$ a
+set of expressions such that the labels of $X$ and $S$ together present
+$\Req(X)$ (Theorem~\ref{thm:ground-instances}(4)). Let $\Gad(X)$ be the
 plain programme of $\Stub(S)$ and of the following lists: for each labelled
 list $C$ of $L$ whose values are not all renamings of their labels, $N_C$
-and $M_C$, with a fresh symbol $h_C$, different for different $C$; for
-every other labelled list $C$ of $L$, $V_C$. Then, for every programme $W$
-free of the symbols $h_C$ and $g$, there is a bijection
+and $M_C$, with a symbol $h_C$, different for different $C$; for every
+other labelled list $C$ of $L$, $V_C$; the symbols $h_C$ and the symbol
+$g$ of the stubs are distinct and fresh for $X$ and for $S$. Then, for
+every programme $W$ free of the symbols $h_C$ and $g$, there is a bijection
 \begin{leftdisplay}
 &\pz \Int_{\Sym}(X + W) \longrightarrow \pz \Int_{\Sym}(\Gad(X) + W)
 \end{leftdisplay}
@@ -649,8 +675,10 @@ contains a link on $h_C$.
 
 \begin{proof}
 Let $Y$ be the programme with the lists $N_C$, $M_C$ and $V_C$, each
-expression labelled by itself, with trivial groups and the obligations
-$\labels(Y) \cup S$. Then $Y^\circ + \Stub(S)$ is $\Gad(X)$, and by
+expression labelled by itself, with trivial groups and the requirement that
+$\labels(Y) \cup S$ presents. Then $Y^\circ + \Stub(S)$ is $\Gad(X)$; the
+symbols of $Y$ are those of $X$ and of $S$ and the $h_C$, so $g$ is fresh
+for $Y$ and for $S$, and by
 Theorem~\ref{thm:stubs}, applied to $Y$, $S$ and $W$ with $B := \Sym$, the
 groupoids $\Int_{\Sym}(\Gad(X) + W)$ and $\Int_{\Sym}(Y + W)$ have the same
 objects, isomorphisms and residuals; so it suffices to compare $Y + W$ with
@@ -658,8 +686,9 @@ $X + W$.
 
 \emph{Pairing.} Let $\delta$ be an interaction over $Y + W$ accepted on
 $\Sym$. Once renamed apart, $h_C^+(\bar x)$ and $h_C^-(\bar x[\sigma])$ are
-complementary, and both are labels, hence obligations, of $Y$; so each of
-these occurrences is required and is linked in $\delta$. An occurrence with
+complementary, and both are labels of $Y$, so both lie in $\Req(Y)$; so
+each of these occurrences is required and is linked in $\delta$. An
+occurrence with
 symbol $h_C$ can only be linked to one with the same symbol and the
 opposite sign, and, as the $h_C$ are fresh and distinct and $W$ is free of
 them, those are the occurrences of the instances of $M_C$, or of $N_C$. So
@@ -697,20 +726,36 @@ agree up to a renaming.
 \emph{Completeness.} Every occurrence with symbol $h_C$ is linked, so
 $\delta$ and its merge have the same unlinked occurrences, with labels
 $e''_p$ or values of a list $V_C$, which are renamings of labels of $X$, or
-labels of $W$. The obligations of $Y + W$ are those of $X + W$ up to
-renaming, together with literals with symbol $h_C$, which are complementary
-only to literals with symbol $h_C$. So an unlinked occurrence is required in
-one exactly when it is in the other. With the pairing, merging and
+labels of $W$. The labels of $Y$ other than its literals on the $h_C$ are
+renamings of labels of $X$, so $\Req(Y + W)$ is
+$\Req(\labels(X) \cup S) \cup \Req(W) = \Req(X + W)$ together with
+literals with the symbols $h_C$. So an unlinked occurrence, whose symbol is
+not an $h_C$, is required in one exactly when it is in the other. With the
+pairing, merging and
 solvability, this gives the bijection of classes; the residuals of
 corresponding classes are variants, since their values agree up to a
 renaming and their labels at corresponding occurrences are renamings of
 each other.
 \end{proof}
 
+The hypothesis that $\Req(X)$ is ground cannot be dropped, for this
+gadget or for any other plain programme. Let $X$ be the programme with no
+object and the requirement of the renamings of $f^-(x)$, which is not
+ground, and $G$ a plain programme. Beside $X$, no interaction over the
+context $[f^-(y)]$ is accepted, as its literal is required and has no
+partner. If $G$ has no literal $f^+(s)$, the lone instance of $[f^-(y)]$
+is accepted beside $G$. If $G$ has a literal $f^+(s)$, let $s_0$ be a
+ground instance of $s$: beside $X$, the lone instance of $[f^-(s_0)]$ is a
+class, with the residual $[f^-(s_0)]$; beside $G$, every position with the
+label $f^-(s_0)$ is required, as $f^-(s_0)$ is complementary to
+$f^+(s)$, so no class has that residual. Both contexts are free of every
+symbol other than $f$.
+
 \begin{corollary}[Plain contexts suffice]\label{cor:plain-contexts}
 Let $H$ be a set of symbols, and $X$ and $Y$ programmes. Suppose that for
-every context $W$ for $H$ there are symbols outside $H$ that occur in none
-of $X$, $Y$ and $W$, as many as $\Gad(W^\flat)$ needs. Then
+every context $W$ for $H$ there are symbols outside $H$, fresh for $X$,
+for $Y$ and for $W$, as many as $\Gad((W^\circ)^\flat)$ needs with
+$S := \emptyset$. Then
 \begin{leftdisplay}
 &X \cxs{H} Y \iff \Res\bigl((X + T)_{\Sym}\bigr) = \Res\bigl((Y +
   T)_{\Sym}\bigr) \text{ for every plain context } T.
@@ -723,18 +768,24 @@ the same counts for every plain context $W$.
 
 \begin{proof}
 Plain contexts are contexts with trivial groups, which gives one direction
-of each statement. Conversely, let $W$ be a context for $H$. Sums and
+of each statement. Conversely, let $W$ be a context for $H$. The classes of
+$(X + W)_{\Sym}$ are those of $(X + W^\circ)_{\Sym}$ whose residual has no
+label in $\Req(W)$, with the same residuals and groups, and likewise for
+$Y$ (Section~\ref{staging:context-requirement}); $W^\circ$ is a context for
+$H$, with the groups of $W$. So we may take $W = W^\circ$, whose
+requirement its labels present. Sums and
 execution respect equivalence over $\Rc$ (Lemma~\ref{lem:A2}), so we may
 take $W$ on a skeletal presentation. The programmes $X + W$ and $X +
 W^\flat$ then have the same objects and labelled lists, so the interactions over them are the same, accepted under the same
 conditions and with the same residuals; only their isomorphisms differ. So
 $\Res((X + W)_{\Sym}) = \Res((X + W^\flat)_{\Sym})$, and likewise for $Y$;
-and $W^\flat$, which has the obligations of $W$, is a context for $H$ with
+and $W^\flat$, which has the requirement of $W$, is a context for $H$ with
 trivial groups. For counts, $W = W^\flat$ by hypothesis. Build
-$\Gad(W^\flat)$ with symbols outside $H$ that occur in none of $X$, $Y$ and
-$W$. The literals of $\Gad(W^\flat)$ are renamings of labels of $W$, values
-of $W$, which have the symbols of their labels, obligations of $W$, and
-literals with the new symbols; none of them is a literal on $H$, so
+$\Gad(W^\flat)$, with $S := \emptyset$, as the labels of $W^\flat$ present
+its requirement, and with symbols outside $H$ fresh for $X$, for $Y$ and
+for $W$. The literals of $\Gad(W^\flat)$ are renamings of labels of $W$,
+values of $W$, which have the symbols of their labels, and literals with
+the new symbols; none of them is a literal on $H$, so
 $\Gad(W^\flat)$ is a plain context. By Proposition~\ref{prop:gadget}, with
 $W^\flat$ in the role of $X$ and $X$, then $Y$, in that of $W$, and since
 sums commute (Theorem~\ref{thm:algebra}), the classes of $(X +
@@ -777,8 +828,9 @@ indices, the group of each $j \in J$ acting on the positions of its list
 $L_j$ through a semiregular subgroup $G_j$ of $\Aut_{\Rc}(L_j)$. Let $W'$
 have the same presentation, except that each $j \in J$ carries the block
 gadget of $(L_j, G_j)$, with symbols of its own that occur in no other
-list, the trivial group, and the weight and degree $1$; its obligations are
-those of $W$ and the labels of the gadgets. Let $X$ be a programme, $\gamma$
+list, the trivial group, and the weight and degree $1$; its requirement is
+$\Req(W)$ with what the labels of the gadgets require. Let $X$ be a
+programme, $\gamma$
 a completion, and $R$ a labelled list, none of which contains these
 symbols. For each family $(n_j)_{j \in J}$ with finitely many nonzero
 terms, the classes of $(X + W)^\gamma_{\Sym}$ over $R$ with exactly $n_j$
@@ -795,7 +847,8 @@ Fix $j \in J$ and write $L$, $G$, $M$ for $L_j$, $G_j$ and its gadget.
 Every literal on a $\sy b_i$ is required: under completeness every literal
 is, and under structural maximality $\sy b_i^+(V, \Xi, z)$ and
 $\sy b_i^-(V[\nu_{g_i}^{-1}], g_i^{-1} \star \Xi, z)$ are complementary
-obligations of $W'$. Only the instances of $M$ carry these literals, so the
+labels of $W'$, so both lie in $\Req(W')$. Only the instances of $M$ carry
+these literals, so the
 links on the $\sy b_i$ join each $\sy b_i^+$ of an instance of $M$ to a
 $\sy b_i^-$ of an instance of $M$. Call a connected component of the graph
 of these links a \emph{cluster}. A link from the $\sy b_i^+$ of $u$ to the
@@ -833,10 +886,10 @@ is $L_{o_l}[\nu_a] = L_{a(o_l)}$ with the variables of $u_0$, the value of
 an instance of $j$ at $a(o_l)$; and its label, the label of $L$ at $o_l$,
 is a renaming of that at $a(o_l)$, as $a \in \Aut_{\Rc}(L)$. The other
 links are kept. Admissibility and requirement read the labels, which are
-kept up to renaming; the obligations of $W'$ beyond those of $W$ are the
-labels of the gadgets, whose literals on the $\sy b_i$ are complementary
-only to literals on the $\sy b_i$, and whose other labels are labels of
-$W$. Eliminating the variables of the instances of $M$ other than $u_0$
+kept up to renaming; $\Req(W')$ adds to $\Req(W)$ only literals on the
+$\sy b_i$, as the other labels of the gadgets are labels of $W$, whose
+requirement contains what they require, or terms. Eliminating the variables
+of the instances of $M$ other than $u_0$
 through the equations on the $\sy b_i$ leaves the equations of the merged
 interaction, so the two are solvable together, and the residual of $\delta$
 is that of the merged interaction followed by the blocks, as the markers
@@ -864,8 +917,8 @@ and change no class. So merging is a bijection on classes.
 \label{plain:cor-semiregular-contexts}
 Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $\gamma$ a
 completion. Let $W$ be a context for $H$ whose framed images are
-semiregular, and suppose that there are symbols outside $H$ that occur in
-none of $X$, $Y$ and $W$, as many as the block gadgets of $W$ need. If
+semiregular, and suppose that there are symbols outside $H$, fresh for $X$,
+for $Y$ and for $W$, as many as the block gadgets of $W$ need. If
 $(X + T)^\gamma_{\Sym}$ and $(Y + T)^\gamma_{\Sym}$ have the same counts for
 every context $T$ for $H$ whose groups are trivial, then so do
 $(X + W)^\gamma_{\Sym}$ and $(Y + W)^\gamma_{\Sym}$. Under structural
@@ -881,7 +934,7 @@ the actions on the positions change no class, so we may take trivial the
 groups of the indices whose framed image is trivial, and let $J$ be the
 set of the others. The programme $W'$ of
 Proposition~\ref{plain:prop-semiregular-contexts}, built with symbols
-outside $H$ that occur in none of $X$, $Y$ and $W$, has trivial groups, and
+outside $H$ fresh for $X$, for $Y$ and for $W$, has trivial groups, and
 it is a context for $H$, as its new literals are on these symbols. A
 residual of $X + W$ or of $Y + W$ contains none of them, so, by the
 proposition, the number of classes of $(X + W)^\gamma_{\Sym}$ over a list
@@ -890,7 +943,7 @@ $(X + W')^\gamma_{\Sym}$ over $R$ followed by the blocks, and likewise for
 $Y$; the terms agree by hypothesis, hence the sums. Under structural
 maximality, Corollary~\ref{cor:plain-contexts} gives the hypothesis from
 plain contexts. Under completeness every literal is required, whatever the
-obligations, and the counts do not read weights or degrees; when the lists
+requirements, and the counts do not read weights or degrees; when the lists
 of $W$ are labelled by themselves, so are those of $W'$, which then has the
 accepted interactions, isomorphisms and residuals of the plain programme
 of its lists.
@@ -912,7 +965,7 @@ $\sy q^+(w_j, w_{j+1})$, and let $N_9 := \mathbb{Z}/3 \times \langle 2
 \rangle$, of order $9$. Call \emph{critical} the four elements $(1, 1)$,
 $(2, 5)$, $(1, 5)$ and $(2, 1)$, whose components have the orders $3$ and
 $6$; the first two generate $C$, the last two $C^*$. In this paragraph $X$
-and $Y$ are programmes with the same obligations and finitely many classes,
+and $Y$ are programmes with the same requirement and finitely many classes,
 all over $K$ and of degree $1$, and $\chi_X := \chi_X(1, K; \cdot)$. A
 permutation character takes one value at the elements that generate one
 subgroup, so $\chi_X$ is known on the critical elements from
@@ -965,8 +1018,8 @@ In both cases the target has no literal, so every literal of an
 interaction over it is linked; the literals of the context are negative,
 and those of $X$ positive, so each link joins a literal of the context to
 one of $X$, and all the links are admissible, the labels of $X$ being
-those of $K$ up to renaming. Completeness then holds relative to every set
-of expressions, so the classes are the same for both completions.
+those of $K$ up to renaming. Completeness then holds relative to every
+requirement, so the classes are the same for both completions.
 
 (1) An interaction over the target has an instance of $X$, as the
 literals of the clauses are linked, and that instance carries an object
@@ -1093,8 +1146,9 @@ module, cannot be dropped from the eleven.
 \begin{example}[One instance does not suffice]\label{plain:ex-one-instance}
 Let $Z_3$ have four classes over $K$, of degree $1$, with the groups $D$,
 $C$, $C$ and $C$ acting through the inclusion, and $Z_4$ likewise with
-$D^*$, $C$, $C^*$ and $C^*$, both with the obligations $\sy p^+(x, y)$ and
-$\sy q^+(x, y)$. An object with the group $S$ contributes $18/|S|$ at the
+$D^*$, $C$, $C^*$ and $C^*$, both with the requirement presented by
+$\sy p^+(x, y)$ and $\sy q^+(x, y)$. An object with the group $S$
+contributes $18/|S|$ at the
 elements of $S$ (Lemma~\ref{lem:cosets}), so both characters are $15$ at
 $(0, 0)$, $9$ at $(2, 2)$, $(1, 4)$ and $(0, 3)$, $6$ at $(1, 2)$ and
 $(2, 4)$, and $0$ at the other elements that are not critical; at
@@ -1143,7 +1197,7 @@ Let $X$ and $Y$ be as above.
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) Equal characters and equal obligations give equal counts beside every
+(1) Equal characters and equal requirements give equal counts beside every
 context (Corollary~\ref{cor:factoring}(2)). Conversely, let $P$ be a
 cyclic subgroup of $G$. Beside the probe $T^{K,P}$ of
 Lemma~\ref{context:lem-readings}(1), the classes over $K^{\mathrm{m}}$
@@ -1152,7 +1206,7 @@ the proof of Theorem~\ref{context:thm-groups-see-more}(3), with $X$ in
 place of $Z_i$ and $P$ in place of $C$; and under structural maximality
 too, as $K^{\mathrm{m}}$ has no literal, so that every literal of an
 interaction over it is linked, and completeness holds relative to every
-set of expressions. By induction on $|P|$, as in the proof of
+requirement. By induction on $|P|$, as in the proof of
 Theorem~\ref{plain:thm-twists-generate}, these numbers give $\chi_X$ at
 the generators of every cyclic subgroup, that is, everywhere.
 
@@ -1366,7 +1420,7 @@ every literal of $\Lambda$ has a partner in $P$, hence is required and
 linked, so the expression at an unlinked occurrence of an accepted
 interaction over $P$ is not in $\Lambda$, and over $P^\lambda$ does not
 have the symbol $h$; it is not required, and by~(2) it is complementary to
-no probe either, so the added obligations require nothing new. Under
+no probe either, so it stays unrequired when the probes are added. Under
 completeness the requirement does not depend on the programme.
 \end{proof}
 
@@ -1497,7 +1551,7 @@ Lemma~\ref{lem:probes} for $\delta_\kappa$, a fresh constant $f$ and $T :=
 \begin{leftdisplay}
 &\rowlabel{with stubs} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
   \#\bigl(r((P^{\lambda,\mathrm{stub}} + T)_{\Sym})\bigr),\\
-&\rowlabel{labels and support} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
+&\rowlabel{labels and requirement} && \#\bigl(r((P + T)_{\Sym})\bigr) \neq
   \#\bigl(r((P^{\lambda,\mathrm{lab}} + T)_{\Sym})\bigr).
 \end{leftdisplay}
 More precisely, at least two classes of $(P + T)_{\Sym}$ contain $f$, and
@@ -1505,7 +1559,7 @@ exactly one on each executed side does, with plain residual $[f]$. If
 $\lambda$ lies on a cycle of $\delta_\kappa$ and $\delta_\kappa$ has an
 unlinked occurrence, the plain residuals differ as well. Hence no
 representation scheme that is compositional on counts executes a live
-public link, with stubs or with labels and support, and none that is
+public link, with stubs or with labels and requirement, and none that is
 compositional on sets does so for a link on a cycle of a class with an
 unlinked occurrence. The conclusions of Theorem~\ref{thm:C1prime} also hold
 with $P^{\lambda,\mathrm{lab}}$ in place of $P^{\lambda,\mathrm{stub}}$.
@@ -1531,12 +1585,13 @@ contains $[m', f]$ is the pair of $[m', f]$ linked to $[\ell']$. It is
 solvable, and complete since its only unlinked expression is the term $f$.
 So exactly one class contains $f$, with the plain residual $[f]$.
 
-\emph{The side with labels and support.} The labels of
+\emph{The side with labels and requirement.} The labels of
 $P^{\lambda,\mathrm{lab}}$ are expressions of $P^\lambda$, so none is
 complementary to a probe (Lemma~\ref{lem:probes}(2)), and neither is any of
 its values, an instance of its label (Fact~\ref{fact:descent}); its
-obligations contain $\ell$ and $m$. So the label of $m'$, which is $m'$
-itself, is complementary to an obligation, hence $m'$ is required, and it
+requirement contains what $\ell$ and $m$ require. So the label of $m'$,
+which is $m'$ itself, lies in it, as $m' \dual \ell$, hence $m'$ is
+required, and it
 can be linked only to $\ell'$; as before, exactly one class contains $f$,
 with the plain residual $[f]$.
 
@@ -1571,7 +1626,8 @@ another expression. For Theorem~\ref{thm:C1prime} with
 $P^{\lambda,\mathrm{lab}}$, where $\lambda$ is a bridge of $\delta_\kappa$,
 take $T := [m', f]$: the union has the class of $\delta_\ell$ with $[m', f]$
 linked to it, as above, whose plain residual contains $f$, while on the
-executed side $m'$ is required, by $\ell$ among the obligations, and has no
+executed side $m'$ is required, as $\ell$ helps present the requirement,
+and has no
 partner, so no plain residual contains $f$.
 \end{proof}
 
@@ -1635,18 +1691,19 @@ the two wires below are not transparent, and show what a restriction on
 the contexts changes.
 
 \emph{The identity wire is executed invisibly on sets, with labels and
-support.} Let $P := [\sy c^+, \sy c^-]$, with $\sy c$ public, and $\lambda$
+requirement.} Let $P := [\sy c^+, \sy c^-]$, with $\sy c$ public, and $\lambda$
 the pair of its two literals. The classes of $P_{\Sym}$ are the cycles of
 wires, with plain residual $\emptyconf$, and $P^{\lambda,\mathrm{lab}}$ has
-an empty labelled list for each of them and the obligations $\sy c^+$ and
-$\sy c^-$. Let $T$ be a plain context in which $\sy c$ occurs only in the
+an empty labelled list for each of them and the requirement that
+$\sy c^+$ and $\sy c^-$ present. Let $T$ be a plain context in which
+$\sy c$ occurs only in the
 literals $\sy c^+$ and $\sy c^-$. In the union every literal of a wire is
 required, so in an accepted interaction the wires form cycles, which are
 classes by themselves, with the plain residual $\emptyconf$, or chains that
 join a literal $\sy c^-$ of the context to a literal $\sy c^+$ of the
-context. Against $P^{\lambda,\mathrm{lab}}$, the obligations $\sy c^+$ and
-$\sy c^-$ make the literals $\sy c^+$ and $\sy c^-$ of the context
-required, hence linked, and only to each other, directly. Replacing each
+context. Against $P^{\lambda,\mathrm{lab}}$, its requirement makes the
+literals $\sy c^+$ and $\sy c^-$ of the context required, hence linked,
+and only to each other, directly. Replacing each
 chain by a direct link maps the classes of the union that contain
 instances of clauses of $T$ onto those of the other side, and every class
 of the other side is itself a class of the union, with chains of length
@@ -1685,10 +1742,10 @@ has, for odd $k$, the plain residual $[\sy m(z_1, z_2), \sy n(z_2, z_1)]$.
 On the executed sides, $\Lambda$ consists of the two literals with the
 symbol $\sy c$, every class of $P^\lambda$ is a cycle and leaves an empty
 list, and the literals of $T$, required through the stubs or the
-obligations, can only be linked to each other, which gives $z_3 = z_1$ and
+requirement, can only be linked to each other, which gives $z_3 = z_1$ and
 $z_4 = z_2$ and the plain residual $[\sy m(z_1, z_2), \sy n(z_1, z_2)]$
 only. The two are not variants, so the swap wire cannot be executed on
-sets, with stubs or with labels and support.
+sets, with stubs or with labels and requirement.
 % status: by hand, proof in the paper
 
 \paragraph{Proof of Theorem~\ref{thm:transparent}.}
@@ -1714,8 +1771,9 @@ uncut interaction in $U(T)$.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Let $X$ be the programme $P^\lambda$ with its expressions and the literals
-of $\Lambda$ as obligations. Giving the symbol $h$ to the occurrences of
+Let $X$ be the programme $P^\lambda$ with the requirement that its
+expressions and the literals of $\Lambda$ present. Giving the symbol $h$ to
+the occurrences of
 literals of $\Lambda$ maps the uncut interactions over $P + T$ one to one
 onto the interactions over $P^\lambda + T$, with the same instances,
 links, equations and values: in an uncut interaction a literal of
@@ -1725,21 +1783,22 @@ keeps acceptance on $\Sym$. Under completeness every literal is required
 on both sides. Under structural maximality, an occurrence of a literal of
 $\Lambda$ is required in $P + T$, having a partner in $\Lambda$, and its
 image in $X + T$, having a partner on $h$; any other occurrence holds an
-expression without the symbol $h$, whose partners among the expressions of
-$P + T$ are its partners among the expressions and obligations of $X + T$,
-since the obligations put the literals of $\Lambda$ back. So the uncut
+expression without the symbol $h$, which lies in $\Req(P + T)$ exactly
+when it lies in $\Req(X + T)$, since the requirement of $X$ puts back what
+the literals of $\Lambda$ require. So the uncut
 interactions in $U(T)$ have the plain residuals of $(X + T)_{\Sym}$ under
 structural maximality, and of $(P^\lambda + T)^{\cp}_{\Sym}$ under
 completeness. It remains to see that $P^{\lambda,\mathrm{lab}} + T$ has
-the plain residuals of $X + T$. The obligations of $X$ that are not
-expressions of $P^\lambda$ have the symbol $c$, so they change no
-requirement on $H \cup \{h\}$, and the residual programme of $X$ on $H
-\cup \{h\}$ is that of $P^\lambda$ with more obligations. As in the proof
-of Theorem~\ref{thm:B2}, pruning its obligations to its labels, the public
-literals of $P^\lambda$ and the literals of $\Lambda$, that is, to its
-labels and the public literals of $P$, changes no interaction against $T$
-(Proposition~\ref{prop:private-execution} and Lemma~\ref{lem:pruning}),
-and forgetting its groups keeps the plain residuals
+the plain residuals of $X + T$. What $\Req(X)$ adds to $\Req(P^\lambda)$
+has the symbol $c$, so it changes no requirement on $H \cup \{h\}$, and the
+residual programme of $X$ on $H \cup \{h\}$ is that of $P^\lambda$ with a
+larger requirement. As in the proof of Theorem~\ref{thm:B2}, the
+requirement that its labels, the public literals of $P^\lambda$ and the
+literals of $\Lambda$ present, that is, its labels and the public literals
+of $P$, is a pruning of it for $H \cup \{h\}$, which changes no interaction
+against $T$ (Proposition~\ref{prop:private-execution} and
+Lemma~\ref{lem:pruning}), and forgetting its groups keeps the plain
+residuals
 (Theorem~\ref{thm:forgetting}(1)); the result is
 $P^{\lambda,\mathrm{lab}}$.
 \end{proof}
@@ -2107,9 +2166,9 @@ stated by Finkel \cite[Thm.~3.1, p.~7]{Finkel2011}.
 \item For either completion, the finite plain modules with a public link,
   live for that completion, that is not executable on sets can be listed
   by an algorithm.
-\item When $P$ has no private literal, or each clause of $P$ has at most
-  one, transparency is decidable, and so, for live links, is
-  executability on sets.
+\item When a finite plain module $P$ has no private literal, or each clause
+  of $P$ has at most one, transparency is decidable, and so, for live
+  links, is executability on sets.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper; it uses the undecidability of the
@@ -2294,8 +2353,8 @@ plain residuals $[\sy c^+(\sy 0)]$ and $[\sy c^+(\sy 1)]$ are both
 instantiation-witnessed by $[\sy c^-(\sy 2)]$. The residual programmes of
 $P_2$ on its private symbols and of $R_2$ on $\{\sy h\}$ both have two
 labelled lists, with the label $\sy c^+(y)$ and the values $\sy c^+(\sy 0)$
-and $\sy c^+(\sy 1)$, and trivial groups; their obligations differ only in
-private literals that are not labels, which may be pruned
+and $\sy c^+(\sy 1)$, and trivial groups; both requirements may be pruned
+to the one that $\sy c^+(y)$ presents
 (Proposition~\ref{prop:private-execution}). By the compositionality of the
 residual programme (Appendix~\ref{app:representations}), $R_2$ represents
 $P_2$ on sets, with its two links.
@@ -2383,9 +2442,9 @@ constant $\sy d$.
 \emptyset$, so that $P^\lambda = [h^+, h^-]$ and $P^{\lambda,\cp}$ has one
 clause $\emptyconf$ for each cycle of wires. Against a plain context $T$ in
 which $\sy c$ occurs only in the literals $\sy c^+$ and $\sy c^-$, the
-argument above for the side with labels and support applies to the sealed
+argument above for the side with labels and requirement applies to the sealed
 module, completeness now requiring the literals of $T$ that the
-obligations required there: so the union, $P^\lambda + T$ and
+requirement required there: so the union, $P^\lambda + T$ and
 $P^{\lambda,\cp} + T$ have the same plain residuals. On counts and
 weights, the class of the loop, one wire whose $\sy c^+$ is linked to its
 own $\sy c^-$, is a class of $P^{\cp}_{\{\sy c\}}$ with no unlinked
@@ -2413,7 +2472,7 @@ exchanged by the rotation of the cycle; so there is one class.
 (2) Exchange the clauses $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$ of $T$
 in every interaction over $R + T$. They have the same literal and differ in
 a plain term, which enters no equation, is required under no completion,
-and leaves the obligations of $R + T$ unchanged; so the exchange carries
+and leaves the requirement of $R + T$ unchanged; so the exchange carries
 accepted interactions to accepted interactions, isomorphic ones to
 isomorphic ones, and the plain residual $[\sy a, \sy d]$ to $[\sy d, \sy
 a]$, the same configuration. It is an involution on the classes over $[\sy

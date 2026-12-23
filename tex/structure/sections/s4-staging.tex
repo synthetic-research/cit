@@ -13,18 +13,20 @@ already show that the answer depends on $W$.
 \begin{example}[A context that uses the first stage]%
 \label{staging:ex:context}
 Let $X := [\sy c^+]$, and let $Y$ be the programme with the one clause
-$[\sy d]$, labelled by itself, where $\sy d$ is a term, and the obligations
-$\{\sy d, \sy c^-\}$. Execute on $\sy c$ in two orders.
+$[\sy d]$, labelled by itself, where $\sy d$ is a term, and the requirement
+that $\{\sy d, \sy c^-\}$ presents, which contains $\sy c^+$. Execute on
+$\sy c$ in two orders.
 \begin{itemize}
 \item \emph{First execute $X$ on $\sy c$, then add $Y$.} Relative to
-  $\ob(X) = \{\sy c^+\}$ nothing is complementary to $\sy c^+$, so
-  $\sy c^+$ is not required, and the one accepted interaction is the
+  $\Req(X)$, whose literals all have the sign $-$, the literal $\sy c^+$
+  is not required, and the
+  one accepted interaction is the
   instance of $[\sy c^+]$ alone: $X_{\sy c} \simeq X$. The programme
   $X_{\sy c} + Y$ has two classes of objects, over $[\sy c^+]$ and over
   $[\sy d]$.
 \item \emph{First add $Y$, then execute on $\sy c$.} Relative to
-  $\{\sy c^+, \sy d, \sy c^-\}$ the literal $\sy c^+$ is required, since
-  $\sy c^-$ is an obligation, and no label is a partner of it. So no
+  $\Req(X + Y)$ the literal $\sy c^+$ is required, since $Y$ requires it,
+  and no label is a partner of it. So no
   accepted interaction contains $[\sy c^+]$, and $(X + Y)_{\sy c}$ has one
   class, over $[\sy d]$.
 \end{itemize}
@@ -32,7 +34,7 @@ $\{\sy d, \sy c^-\}$. Execute on $\sy c$ in two orders.
 
 Nothing was lost in the first stage: $X_{\sy c}$ is equivalent to $X$ over
 $\Rc$. The two orders disagree because $Y$ uses the symbol $\sy c$ that the
-first stage executed: its obligation $\sy c^-$ makes $\sy c^+$ required
+first stage executed: its requirement makes $\sy c^+$ required
 after the first stage has decided without it. So the condition for staging
 bears on how the two stages are put together, on the context and on the
 requirements of each stage, and not on what $X_{\sy c}$ keeps.
@@ -278,9 +280,9 @@ Since $E$ is full, faithful and surjective on objects, groupoids over $\Rc$
 with their maps, equivalences and isomorphisms of maps are the same as
 those over $\Rk$, through $E$. In the stellar instance we therefore write
 $\Rc$ for $\Rk$, and a programme is a groupoid over $\Rc$ with degrees at
-least $1$ and obligations; the equivalences over $\Rc$ of
+least $1$ and a requirement; the equivalences over $\Rc$ of
 Definition~\ref{def:equivalence} are the equivalences over $\Rc$ that keep
-weights, degrees and obligations.
+weights, degrees and requirements.
 
 \begin{remark}[Pair by pair]\label{staging:rem:pairs}
 Given (C1), axiom (C4) says that contractions along disjoint single pairs
@@ -307,23 +309,24 @@ setting.
 % ---------------------------------------------------------------------------
 
 Which links may a stage form, and which positions must it link? Executing
-on a set of symbols $A$ relative to a set of expressions $O$ answers both:
-a link may join two complementary labels on $A$, and a position must be
-linked when its label is in $\Req_A(O)$. Two stages may answer differently,
-and then their order matters. Let $K := [\sy c^+, \sy c^-]$, labelled by
-itself, and execute it twice on $\sy c$: once relative to
-$O_1 := \emptyset$, which requires nothing, and once relative to
-$O_2 := \{\sy c^-\}$, which requires $\sy c^+$. Count the classes over
-$[\,]$ with one instance of $K$ in all.
+on a set of symbols $A$ relative to a requirement $\selr$ answers both: a
+link may join two complementary labels on $A$, and a position must be
+linked when its label is in $\selr$ and on $A$. Two stages may answer
+differently, and then their order matters. Let $K := [\sy c^+, \sy c^-]$,
+labelled by itself, and execute it twice on $\sy c$: once relative to the
+empty requirement, and once relative to the requirement $\{\sy c^+\}$.
+Count the classes over $[\,]$ with one instance of $K$ in all.
 \begin{itemize}
-\item \emph{First relative to $O_1$, then relative to $O_2$.} The first
+\item \emph{First relative to $\emptyset$, then relative to the
+  requirement $\{\sy c^+\}$.} The first
   stage has the lone instance of $K$, with the residual $K$, and the
   \emph{loop}, the instance of $K$ with its two positions linked, with the
   residual $[\,]$. In the second stage $\sy c^+$ is required, so the
   residual $K$ must be linked into a loop, and the residual $[\,]$ is
   accepted alone. There are two classes over $[\,]$: the loop formed in the
   first stage, and the loop formed in the second.
-\item \emph{First relative to $O_2$, then relative to $O_1$.} The first
+\item \emph{First relative to the requirement $\{\sy c^+\}$, then
+  relative to $\emptyset$.} The first
   stage must link $\sy c^+$, so it has only the loop, and the second stage
   accepts its residual alone. There is one class over $[\,]$.
 \end{itemize}
@@ -363,8 +366,9 @@ carries one of $k$ marks, which isomorphisms keep. A position whose type
 the first stage requires is linked in the first stage, so no link of the
 second stage has an end in $\selq$: this is why the composite adds the
 marks of $\sel'$ only to the pairs with no end in $\selq$. In stellar
-resolution the execution on $A$ relative to $O$ is the execution of the
-selection $(A, \Req(O))$ (Lemma~\ref{staging:lem:stellar-reading} below).
+resolution the execution on $A$ relative to a requirement $\selr$ is the
+execution of the selection $(A, \selr)$
+(Lemma~\ref{staging:lem:stellar-reading} below).
 
 Executing on $A$ and then on $B$ executes the symbols of $A \cap B$ twice.
 How often is each symbol executed? A multiplicity says it.
@@ -390,11 +394,11 @@ $1, \dots, m_f$, and a forced link the one mark $1$.
 
 For a set of symbols, $(1_A, \selr) = (A, \selr)$: both give every pair the
 mark $[\sym(\ell) \in A]$. Since a forced link has one possible mark,
-stage marks amount to a mark on each free link. A pair of labels of a
-programme $X$ is forced relative to $\Req(\ob(X))$, since each of its
-labels is complementary to the other, an obligation of $X$; so
-multiplicities change nothing for a programme executed relative to its own
-obligations (Remark~\ref{rem:multiplicity-scope}).
+stage marks amount to a mark on each free link. A pair of complementary
+labels of a programme $X$ is forced relative to $\Req(X)$, since each label
+lies in what the other requires, hence in $\Req(X)$ by the representation
+invariant; so multiplicities change nothing for a programme executed
+relative to its own requirement (Remark~\ref{rem:multiplicity-scope}).
 
 \begin{lemma}[Selections form a monoid]\label{lem:selection-monoid}
 \leavevmode
@@ -423,10 +427,10 @@ $\selm_1 + [\text{no end in } \selq_1]\, \selm_2 + [\text{no end in }
 $[\text{no end in } \selq_1]$ and $[\text{no end in } \selq_2]$ is
 $[\text{no end in } \selq_1 \cup \selq_2]$; and $(0, \emptyset)$ adds no
 mark and requires nothing, on either side. (2) In stellar resolution, let
-$\sel_1 := (\{\sy c\}, \Req(O_1))$ and
-$\sel_2 := (\{\sy c\}, \Req(O_2))$, with $O_1 = \emptyset$ and
-$O_2 = \{\sy c^-\}$ as in the example above, so that $\sel_1$ requires
-nothing and $\sel_2$ requires $\sy c^+$. Then $\sel_1 \cdot \sel_2$ gives
+$\sel_1 := (\{\sy c\}, \emptyset)$ and
+$\sel_2 := (\{\sy c\}, \{\sy c^+\})$, the selections of the example above,
+so that $\sel_1$ requires nothing and $\sel_2$ requires $\sy c^+$. Then
+$\sel_1 \cdot \sel_2$ gives
 the pair $\{\sy c^+, \sy c^-\}$ the marks $1 + 1 = 2$, and
 $\sel_2 \cdot \sel_1$ gives it $1 + 0 = 1$. (3) Both sides require
 $\selr \cap \Types_{|m| \cup |m'|}$, as $|m + m'| = |m| \cup |m'|$. A free
@@ -529,28 +533,30 @@ Appendix~\ref{staging:app:maps}.
 \begin{lemma}[The stellar reading]\label{staging:lem:stellar-reading}
 In stellar resolution, let $X$ be a groupoid over $\Rc$, such as a
 programme, with interactions over $X$ as in
-Definition~\ref{def:interaction}; let $A$ be a set of symbols and $O$ a set
-of expressions. Reading an object
-$((x_v)_{v \in V}, N, c)$ of $\Int_{(A, \Req(O))}(X)$ as the interaction
+Definition~\ref{def:interaction}; let $A$ be a set of symbols and $\selr$ a
+requirement. Reading an object
+$((x_v)_{v \in V}, N, c)$ of $\Int_{(A, \selr)}(X)$ as the interaction
 over $X$ with the instances $V$, the object $x_v$ at each instance $v$ and
-the links $N$ is a bijection onto the objects of $\Int_{A,O}(X)$; the two
+the links $N$ is a bijection onto the objects of $\Int_{A,\selr}(X)$; the
+two
 groupoids have the same morphisms, $E$ carries the residual of
 Definition~\ref{def:solvable} to the residual above, and weights and
 degrees agree. So
 \begin{leftdisplay}
-\Int_{(A, \Req(O))}(X) = \Int_{A,O}(X), \qquad
-X_A = \Int_{(A, \Req(\ob(X)))}(X).
+\Int_{(A, \selr)}(X) = \Int_{A,\selr}(X), \qquad
+X_A = \Int_{(A, \Req(X))}(X).
 \end{leftdisplay}
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-The selection $(A, \Req(O))$ gives a pair of complementary labels one mark
+The selection $(A, \selr)$ gives a pair of complementary labels one mark
 if their symbol is in $A$ and none otherwise, and it requires
-$\Req(O) \cap \Types_A = \Req_A(O)$ (Definition~\ref{def:requirement}). So
+$\selr \cap \Types_A$, the literals of $\selr$ on $A$. So
 $N$ is a set of disjoint links between complementary labels on $A$, that
 is, the links of an interaction admissible on $A$, each with the one mark
-$1$; completeness is completeness on $A$ relative to $O$; the values of the
+$1$; completeness is completeness on $A$ relative to $\selr$; the values of
+the
 product are those of the $p(x_v)$ with their variables renamed apart, as
 for the occurrences of Definition~\ref{def:interaction}, so solvability is
 the solvability of the equations of the links; and connectedness is the
@@ -563,8 +569,8 @@ Proposition~\ref{prop:groupoid}(3).
 \end{proof}
 
 For a multiplicity $m$ we write
-$\Int_{m,O}(X) := \Int_{(m, \Req(O))}(X)$. By the same reading, its
-objects are the interactions over $X$ accepted on $|m|$ relative to $O$,
+$\Int_{m,\selr}(X) := \Int_{(m, \selr)}(X)$. By the same reading, its
+objects are the interactions over $X$ accepted on $|m|$ relative to $\selr$,
 each with stage marks (Definition~\ref{def:multiplicities}), and its
 morphisms are the isomorphisms of interactions that keep stage marks.
 
@@ -866,8 +872,8 @@ satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
   instance $j$ renamed $\{j\} \times V_j$ and each $\Gamma_j$ replaced by
   its copy with each instance $v$ renamed $(j, v)$.
 \end{enumerate}
-No covering condition, no fixed set of obligations and no condition on a
-context is assumed.
+No covering condition, no fixed requirement and no condition on a context
+is assumed.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -913,9 +919,10 @@ be linked and nothing is required.
 Let $\sel = (\selm, \selq)$ be a selection of a contraction system that
 satisfies \textup{(C2)} and $C/\emptyset = C$, and let $Y$ be a groupoid
 over $\Rk$ that is \emph{inert} for $\sel$: no type of a configuration
-$C_y$ is in $\selq$, and no two types of configurations $C_y$ and
-$C_{y'}$, for objects $y$ and $y'$ that may be equal, are complementary
-with $\selm \ge 1$. Then
+$C_y$ is in $\selq$, and no type $\ell$ of a configuration $C_y$ is
+complementary to a type $\ell'$ of a configuration $C_{y'}$ with
+$\selm\{\ell, \ell'\} \ge 1$, for objects $y$ and $y'$ that may be equal
+and types $\ell$ and $\ell'$ that may be equal. Then
 \begin{leftdisplay}
 \iota_Y \colon Y \to \Int_\sel(Y), \qquad
 y \mapsto \bigl((y)_{v \in \{1\}}, \emptyset, \emptyset\bigr), \quad
@@ -944,10 +951,10 @@ and degree are those of $y$. Every groupoid is inert for $(0, \emptyset)$.
 \subsection{Corollaries for programmes}\label{staging:sec:programmes}
 % ---------------------------------------------------------------------------
 
-Recall that a programme is free of a set of symbols $A$ when none of its
-obligations is a literal with its symbol in $A$
-(Definition~\ref{def:clauses}); by the representation invariant, none of
-its labels or values is then a literal on $A$ either. The programme $Y$ of
+Recall that a programme is free of a set of symbols $A$ when its
+requirement has no literal on $A$ (Definition~\ref{def:clauses}); by the
+representation invariant, none of its labels or values is then a literal
+on $A$ either. The programme $Y$ of
 Example~\ref{staging:ex:context} is not free of $\{\sy c\}$.
 
 \begin{definition}[Modules and contexts]\label{def:contexts}
@@ -955,8 +962,9 @@ A \emph{module} is a programme $X$ with a set $H$ of symbols, its
 \emph{private} symbols; every other symbol is \emph{public}, and a literal
 is private or public as its symbol is. A \emph{context} for $H$ is a
 programme free of $H$. A \emph{plain context} is a plain programme with no
-private literal; it is a context, since its obligations are its
-expressions. It may use any public symbol, fresh ones included, and terms.
+private literal; it is a context, since the literals that it requires have
+the symbols of its literals. It may use any public symbol, fresh ones
+included, and terms.
 A plain context $T$ is \emph{narrow} for a plain module $P$ when it uses
 only terms and literals whose symbols are public symbols of literals of
 $P$.
@@ -976,16 +984,15 @@ conditions keep $Y$ out of the way of the execution on $A$. Together they
 are the \emph{privacy} of $Y$ relative to $X$ and $A$:
 \begin{description}
 \item[\textup{(P1)}] no label of $Y$ is a literal with its symbol in $A$;
-\item[\textup{(P2)}] every label of $X$ on $A$ that is complementary to an
-  obligation of $Y$ is complementary to an obligation of $X$.
+\item[\textup{(P2)}] every label of $X$ on $A$ that lies in $\Req(Y)$ lies
+  in $\Req(X)$.
 \end{description}
 (P1) says that $Y$ has no occurrence that a link on $A$ could use, and (P2)
-that the obligations of $Y$ add no requirement on $A$ to the labels of $X$.
-A context for $A$ satisfies both: its labels are among its obligations, and
-a literal on $A$ is complementary only to literals on $A$. In
-Example~\ref{staging:ex:context}, (P1) holds, since the label of $Y$ is a
-term, and (P2) fails: the label $\sy c^+$ of $X$ is complementary to the
-obligation $\sy c^-$ of $Y$ and to no obligation of $X$. Privacy is a
+that the requirement of $Y$ adds no requirement on $A$ to the labels of
+$X$. A context for $A$ satisfies both: its requirement has no literal on
+$A$, and so neither have its labels. In Example~\ref{staging:ex:context},
+(P1) holds, since the label of $Y$ is a term, and (P2) fails: the label
+$\sy c^+$ of $X$ lies in $\Req(Y)$ and not in $\Req(X)$. Privacy is a
 condition on how $X$, $Y$ and the two selections are put together, not
 information that the first stage could keep: in
 Example~\ref{staging:ex:context}, $X_{\sy c} \simeq X$ keeps all there is.
@@ -1004,8 +1011,8 @@ Let $\sel = (\selm, \selq)$ be a selection of a contraction system that
 satisfies \textup{(C1)}, and $Y$ a groupoid over $\Rk$. No position of the
 residual of an object of $\Econf_\sel(Y)$, or of $\Int_\sel(Y)$, has its
 type in $\selq$. In particular, in stellar resolution, if $o$ is a
-survivor on $A$ of $\Gamma \in \Int_{A,O}(X)$, then no element of $O$ is
-complementary to $\ell_o$, and if $O \supseteq \ob(X)$, no label of $X$ is
+survivor on $A$ of $\Gamma \in \Int_{A,\selr}(X)$, then
+$\ell_o \notin \selr$, and if $\selr \supseteq \Req(X)$, no label of $X$ is
 complementary to $\ell_o$.
 \end{lemma}
 % status: by hand, proof in the paper
@@ -1013,10 +1020,10 @@ complementary to $\ell_o$.
 \begin{proof}
 The positions of the residual are the positions outside the pairs, which
 keep their types by (C1), and by completeness none of these has its type in
-$\selq$. In stellar resolution $\selq = \Req_A(O)$
-(Lemma~\ref{staging:lem:stellar-reading}), and $\ell_o$, whose symbol is
-in $A$, is not in it. The labels of $X$ are obligations of $X$, by the
-representation invariant.
+$\selq$. In stellar resolution $\selq$ is the set of the literals of
+$\selr$ on $A$ (Lemma~\ref{staging:lem:stellar-reading}), and $\ell_o$,
+whose symbol is in $A$, is not in it. A label of $X$ complementary to
+$\ell_o$ would put $\ell_o$ in $\Req(X)$, by the representation invariant.
 \end{proof}
 
 So survivors never link. Let $X$ and $W$ be programmes, with $W$ free of
@@ -1028,10 +1035,10 @@ of a survivor has the symbol of $\ell$, so it is again a label of $X_A$,
 hence of $X$ (Proposition~\ref{prop:execution-programme}), which
 Lemma~\ref{lem:inert} excludes. As a link of an admissible interaction
 joins complementary labels, no interaction over $X_A + W$ that is
-admissible on a set of symbols has a link on $A$. And none of these labels is required relative to
-$\ob(X_A + W) = \ob(X) \cup \ob(W)$: an obligation complementary to $\ell$
-is a literal on $A$, none is in $\ob(W)$, and Lemma~\ref{lem:inert}
-excludes $\ob(X)$. Hence, for every set of symbols $B$, an interaction over
+admissible on a set of symbols has a link on $A$. And none of these labels
+is required relative to $\Req(X_A + W) = \Req(X) \cup \Req(W)$: they are
+literals on $A$, $\Req(W)$ has none, and Lemma~\ref{lem:inert} excludes
+$\Req(X)$. Hence, for every set of symbols $B$, an interaction over
 $X_A + W$ is admissible on $A \cup B$ exactly when it is admissible on $B$,
 it has the same required occurrences on both, and connectedness,
 solvability and isomorphisms do not depend on the set of symbols:
@@ -1039,12 +1046,14 @@ solvability and isomorphisms do not depend on the set of symbols:
 \Int_B(X_A + W) &= \Int_{A \cup B}(X_A + W),
 \end{leftdisplay}
 with the same objects and the same isomorphisms. For programmes whose
-clauses carry no groups, Lean checks these statements
-(Appendix~\ref{app:mechanisation}).
-% status: partly Lean: for programmes whose clauses carry no groups,
-% EnrichedObject.labelsUnlinkable_hide, EnrichedObject.LabelsUnlinkable.union,
-% EnrichedObject.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at
-% main 8438f77d; by hand: the general case, in the paragraph above
+clauses carry no groups and whose requirements are presented, Lean checks
+these statements (Appendix~\ref{app:mechanisation}).
+% status: partly Lean: for programmes whose clauses carry no groups and whose
+% requirements are presented, EnrichedObject.labelsUnlinkable_hide,
+% EnrichedObject.LabelsUnlinkable.union, EnrichedObject.accepted_or_iff,
+% Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the
+% general case, including clauses with groups and requirements that are not
+% presented, in the paragraph above
 
 So the residuals of an execution on $A$ cannot link with each other on $A$,
 and a context free of $A$ can neither link them on $A$ nor require them: a
@@ -1064,8 +1073,8 @@ $\iota_W$ (Lemma~\ref{staging:lem:lone}) is an equivalence over $\Rk$
 \Int_\sel(X) + W \simeq \Int_\sel(X + W)
 \end{leftdisplay}
 that keeps weights and degrees. In stellar resolution this holds for the
-selection $(A, \Req(O))$, for every set of expressions $O$, whenever no
-label of $W$ is a literal on $A$.
+selection $(A, \selr)$, for every requirement $\selr$, whenever no label of
+$W$ is a literal on $A$.
 \end{corollary}
 % status: by hand, proof in the paper
 
@@ -1078,7 +1087,8 @@ object with no such instance is an object of $\Int_\sel(X)$, under the same
 conditions. No morphism joins the two kinds, since morphisms carry objects
 of $X$ to objects of $X$, and $W$ is inert for $\sel$, so
 Lemma~\ref{staging:lem:lone} applies to it. In stellar resolution a type of
-$W$ is a label of $W$; it is not on $A$, so it is not in $\Req_A(O)$, and a
+$W$ is a label of $W$; it is not on $A$, so it is not in
+$\selr \cap \Types_A$, and a
 pair with it has its symbol, outside $A$, and no mark.
 \end{proof}
 
@@ -1094,8 +1104,9 @@ $A \cap B$ whose types the first stage does not require can be formed in
 either stage, so it gets two marks; this is the example of
 Section~\ref{staging:sec:selections}. For sets of types $L$ and $\selr$ and
 a set of symbols $H$, we say that $L$ is \emph{covering} on $H$ relative to
-$\selr$ when every two complementary types in $L$ whose symbol lies in $H$
-include one in $\selr$; this is the covering regime of \compII's
+$\selr$ when every two complementary types in $L$ whose symbol lies in $H$,
+the two possibly one type complementary to itself, include one in $\selr$;
+this is the covering regime of \compII's
 Definition ``Contraction graph and regimes''.
 
 \begin{theorem}[The staging theorem]\label{thm:staging}
@@ -1157,10 +1168,12 @@ that keeps weights and degrees.
 % Contraction.exists_accepted_iso_expand,
 % Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids,
 % Contraction.SymmetricClass.expansionEquivOr, at main 8438f77d (programmes
-% whose clauses carry no groups; acceptedExpansion_bijective, residual_variant
-% and exists_accepted_iso_expand for A in B); by hand: that expansion keeps
-% weights and degrees, collapse as its quasi-inverse, the general case, the
-% general form (i) and (ii), proof in the paper
+% whose clauses carry no groups and whose requirements are presented;
+% acceptedExpansion_bijective, residual_variant and exists_accepted_iso_expand
+% for A in B); by hand: that expansion keeps weights and degrees, collapse as
+% its quasi-inverse, the general case, including clauses with groups and
+% requirements that are not presented, the general form (i) and (ii), proof in
+% the paper
 
 \begin{proof}
 \emph{The general form (i).} $\Theta$ is well defined: the composite
@@ -1179,34 +1192,33 @@ executions of (i) are the same groupoid, every mark is $1$, forgetting the
 marks is an isomorphism, and $\Theta$ is an equivalence by
 Theorem~\ref{thm:marked-stage}.
 
-\emph{Programmes.} Let $\selr_1 := \Req(\ob(X))$,
-$\selr_2 := \Req(\ob(X) \cup \ob(W))$, and $L$ the set of the labels of
+\emph{Programmes.} Let $\selr_1 := \Req(X)$,
+$\selr_2 := \Req(X) \cup \Req(W)$, and $L$ the set of the labels of
 $X$ and $W$; then $X + W$ lies over $\Rk^L$. Since $W$ is free of $A$, no
 label of $W$ is a literal on $A$, so by Corollary~\ref{cor:sums} and
 Lemma~\ref{staging:lem:stellar-reading},
 $X_A + W \simeq \Int_{(A, \selr_1)}(X + W)$ over $\Rc$, keeping weights
-and degrees. As $\ob(X_A + W) = \ob(X) \cup \ob(W)$, the same lemma and
+and degrees. As $\Req(X_A + W) = \Req(X) \cup \Req(W)$, the same lemma and
 Lemma~\ref{staging:lem:maps}(3) give
 $\Int_B(X_A + W) = \Int_{(B, \selr_2)}(X_A + W) \simeq
 \Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X + W))$. Conditions (a) and (b)
-hold. The requirement of a union is the union of the requirements
-(Definition~\ref{def:requirement}), so $\selr_1 \subseteq \selr_2$; and no
-literal on $A$ is complementary to an obligation of $W$, which would be a
-literal on $A$, so $\selr_2 \cap \Types_A = \selr_1 \cap \Types_A$. Two
-complementary labels on $A$ are labels of $X$, as $W$ has none on $A$, and
-each is complementary to the other, an obligation of $X$; so both lie in
-$\selr_1$. By (i), $\Theta$ is an equivalence onto
+hold. Clearly $\selr_1 \subseteq \selr_2$; and $\Req(W)$ has no literal
+on $A$, as $W$ is free of $A$, so
+$\selr_2 \cap \Types_A = \selr_1 \cap \Types_A$. Two complementary labels
+on $A$ are labels of $X$, as $W$ has none on $A$, and each lies in what the
+other requires, hence in $\Req(X)$ by the representation invariant; so both
+lie in $\selr_1$. By (i), $\Theta$ is an equivalence onto
 $\Int_{(A \cup B, \selr_2)}(X + W) = \Int_{A \cup B}(X + W)$. The composite
 of these equivalences is the expansion of the statement, up to renaming the
 lone instance $(v, 1)$ of an object of $W$ to $v$, and its quasi-inverse is
 collapse (Theorem~\ref{thm:marked-stage}(3)): with every mark $1$, the
-pairs of the first stage are the links on $A$. The obligations of
-$(X_A + W)_B$ and of $(X + W)_{A \cup B}$ are both $\ob(X) \cup \ob(W)$.
+pairs of the first stage are the links on $A$. The requirements of
+$(X_A + W)_B$ and of $(X + W)_{A \cup B}$ are both $\Req(X) \cup \Req(W)$.
 The second equivalence is the case of the empty programme $W = \zs$, since
 $X_A + \zs$ is $X_A$ up to the canonical bijection of its objects and
 execution respects equivalence (Lemma~\ref{lem:A2}); the third is
 Lemma~\ref{staging:lem:lone} for the selection
-$(\emptyset, \Req(\ob(X))) = (0, \emptyset)$, which keeps obligations.
+$(\emptyset, \Req(X)) = (0, \emptyset)$, which keeps requirements.
 
 \emph{Necessity (ii).} If (a) fails, some type $\ell \in L$ lies in
 $\selr_1 \cap \Types_A$ and not in $\selr_2$, or in
@@ -1244,12 +1256,12 @@ $\Aut(\Gamma) \cong \Aut(\Expand(\Gamma))$ for each $\Gamma$.
 Figure~\ref{fig:twice} shows an expansion and a collapse.
 
 What does the theorem use about $W$? Conditions (a) and (b) for
-$\selr_1 = \Req(\ob(X))$ and $\selr_2 = \Req(\ob(X) \cup \ob(W))$, and that
-$W$ stays aside in the first stage. Condition (b) and staying aside need
-only that no label of $W$ is on $A$, which is (P1). Of (a), the inclusion
+$\selr_1 = \Req(X)$ and $\selr_2 = \Req(X) \cup \Req(W)$, and that $W$
+stays aside in the first stage. Condition (b) and staying aside need only
+that no label of $W$ is on $A$, which is (P1). Of (a), the inclusion
 $\selr_1 \subseteq \selr_2$ always holds; the other inclusion asks that the
-labels of $X$ on $A \setminus B$ that the obligations of $W$ require be
-required by those of $X$, which is (P2) on $A \setminus B$. A survivor on
+labels of $X$ on $A \setminus B$ that $W$ requires be required by $X$,
+which is (P2) on $A \setminus B$. A survivor on
 $A \cap B$ that $W$ requires is required again by the second stage, whose
 symbols contain its symbol. So the theorem holds beside every programme
 with (P1) and with (P2) on $A \setminus B$.
@@ -1259,31 +1271,35 @@ Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
 \begin{enumerate}
 \item Let $Y$ satisfy \textup{(P1)} relative to $A$, and \textup{(P2)} on
   $A \setminus B$: every label of $X$ on
-  $A \setminus B$ that is complementary to an obligation of $Y$ is
-  complementary to an obligation of $X$. Then expansion is an equivalence
+  $A \setminus B$ that lies in $\Req(Y)$ lies in $\Req(X)$. Then expansion
+  is an equivalence
   over $\Rc$ from $\Int_B(X_A + Y)$ onto $\Int_{A \cup B}(X + Y)$ that
   keeps weights and degrees, with the quasi-inverse collapse, so
   $(X_A + Y)_B \simeq (X + Y)_{A \cup B}$; here $X_A$ is executed relative
-  to $\ob(X)$ alone.
+  to $\Req(X)$ alone.
 \item In particular the conclusion of (1) holds when $Y$ satisfies
   \textup{(P1)} and \textup{(P2)}, and when $Y$ satisfies \textup{(P1)}
   and $A \subseteq B$, in which case $(X_A + Y)_B \simeq (X + Y)_B$.
 \item Without $A \subseteq B$, \textup{(P1)} alone does not suffice: for
   $X := [\sy c^+, \sy e^+]$, the programme $Y$ with the clause
-  $[\sy e^-, \sy a]$, labelled by itself, and the obligations
-  $\{\sy e^-, \sy a, \sy c^-\}$, $A := \{\sy c\}$ and $B := \{\sy e\}$,
+  $[\sy e^-, \sy a]$, labelled by itself, and the requirement that
+  $\{\sy e^-, \sy a, \sy c^-\}$ presents, $A := \{\sy c\}$ and
+  $B := \{\sy e\}$,
   $(X_A + Y)_B$ has a class with the plain residual $[\sy c^+, \sy a]$, and
   $(X + Y)_{A \cup B}$ has no class.
 \item The module law below needs \textup{(P2)}: for $X := [\sy c^+]$, the
   programme $Y$ with the clause $[\sy d]$, labelled by itself, and the
-  obligations $\{\sy d, \sy c^-\}$, where $\sy d$ is a term, and
-  $A := \{\sy c\}$, $X_A + Y$ has two classes and $(X + Y)_A$ has one.
+  requirement that $\{\sy d, \sy c^-\}$ presents, which contains
+  $\sy c^+$, where $\sy d$ is a term, and $A := \{\sy c\}$, $X_A + Y$ has
+  two classes and
+  $(X + Y)_A$ has one.
 \item Condition \textup{(P2)} on $A \setminus B$ is not necessary for
-  given $X$ and $Y$. But whenever it fails, staging fails for programmes with the same
-  obligations: if it fails at a label $\ell$ of $X$, let $X'$ be the
-  programme with the one clause $[\ell]$, labelled by itself, and the
-  obligations $\ob(X)$, and $Y'$ the programme with no clause and the
-  obligations $\ob(Y)$. Then $Y'$ satisfies \textup{(P1)} relative to $X'$
+  given $X$ and $Y$. But whenever it fails, staging fails for programmes
+  with the same requirements: if it fails at a label $\ell$ of $X$, let
+  $X'$ be the programme with the one clause $[\ell]$, labelled by itself,
+  and the requirement $\Req(X)$, and $Y'$ the programme with no clause and
+  the requirement $\Req(Y)$. Then $Y'$ satisfies \textup{(P1)} relative to
+  $X'$
   and $A$, and over $[\ell]$, $(X'_A + Y')_B$ has a class and
   $(X' + Y')_{A \cup B}$ has none.
 \end{enumerate}
@@ -1291,54 +1307,54 @@ Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) Let $\selr_1 := \Req(\ob(X))$, $\selr_2 := \Req(\ob(X) \cup \ob(Y))$
-and $L$ the set of the labels of $X$ and $Y$. By (P1) no label of $Y$ is on
-$A$, so, as in the proof of Theorem~\ref{thm:staging},
+(1) Let $\selr_1 := \Req(X)$, $\selr_2 := \Req(X) \cup \Req(Y)$ and $L$
+the set of the labels of $X$ and $Y$. By (P1) no label of $Y$ is on $A$,
+so, as in the proof of Theorem~\ref{thm:staging},
 $\Int_B(X_A + Y) \simeq \Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X + Y))$,
 and (b) holds. For (a), $\selr_1 \subseteq \selr_2$; and a label on
-$A \setminus B$ in $\selr_2$ is a label of $X$, by (P1), complementary to an
-obligation of $X$ or of $Y$, hence, by (P2) on $A \setminus B$, to one
-of $X$: it
-lies in $\selr_1$. So Theorem~\ref{thm:staging}(i) applies to $X + Y$. (2)
+$A \setminus B$ in $\selr_2$ is a label of $X$, by (P1), that lies in
+$\Req(X)$ or in $\Req(Y)$, hence, by (P2) on $A \setminus B$, in
+$\Req(X) = \selr_1$. So Theorem~\ref{thm:staging}(i) applies to $X + Y$.
+(2)
 (P2) gives (P2) on $A \setminus B$, and so does $A \subseteq B$, which makes
 $A \setminus B$ empty and $A \cup B = B$.
 
-(3) $X_A$ executes $X$ relative to $\{\sy c^+, \sy e^+\}$, which requires
-no label of $X$, and no link is possible, so $X_A \simeq X$. In $(X_A + Y)_B$,
-relative to $\{\sy c^+, \sy e^+, \sy e^-, \sy a, \sy c^-\}$, the
+(3) $X_A$ executes $X$ relative to $\Req(X)$, whose literals all have the
+sign $-$, so that it contains no label of $X$, and no link is possible, so
+$X_A \simeq X$. In $(X_A + Y)_B$, relative to $\Req(X) \cup \Req(Y)$, the
 interaction linking $\sy e^+$ to $\sy e^-$ is accepted on $\{\sy e\}$: its
 unlinked $\sy c^+$ is not on $B$. Its plain residual is $[\sy c^+, \sy a]$.
 On $A \cup B$, the literal $\sy c^+$ is required, since
-$\sy c^- \in \ob(Y)$, and no label $\sy c^-$ exists, so no accepted
+$\sy c^+ \in \Req(Y)$, and no label $\sy c^-$ exists, so no accepted
 interaction contains $X$; and $Y$ alone leaves its required $\sy e^-$
-unlinked. Here (P2) fails on $A \setminus B = \{\sy c\}$: $\sy c^+$ is
-complementary to the obligation $\sy c^-$ of $Y$ and to no obligation of
-$X$.
+unlinked. Here (P2) fails on $A \setminus B = \{\sy c\}$: $\sy c^+$ lies in
+$\Req(Y)$ and not in $\Req(X)$.
 
 (4) This is Example~\ref{staging:ex:context}, where (P1) holds and (P2)
 fails; here $B = \emptyset$, and $(X_A + Y)_\emptyset \simeq X_A + Y$.
 
 (5) For $A := \{\sy c, \sy g\}$, $B := \emptyset$,
-$X := [\sy c^+, \sy g^+]$ with the obligations
-$\{\sy c^+, \sy g^+, \sy g^-\}$, and $Y$ with no clause and the
-obligation $\sy c^-$, (P1) holds and (P2) on $A \setminus B$ fails at $\sy c^+$,
-which is complementary to $\sy c^-$ and to no obligation of $X$. Yet both
-sides are empty: relative to $\ob(X)$, and to $\ob(X) \cup \ob(Y)$, the
-label $\sy g^+$ is required, and no label is a partner of it. For $X'$ and
-$Y'$: the label $\ell$ is on $A \setminus B$, it is not required relative
-to $\ob(X)$, and no two instances of $[\ell]$ can be linked, as $\ell$ is
-not complementary to itself; so the lone instance of $[\ell]$ is the one
-class of $X'_A$, and it stays a class on $B$ relative to
-$\ob(X) \cup \ob(Y)$, as its symbol is not in $B$. On $A \cup B$, $\ell$
-is required, being complementary to an obligation of $Y$, and no label of
-$X' + Y'$ is a partner of it, so $(X' + Y')_{A \cup B}$ has no class.
+$X := [\sy c^+, \sy g^+]$ with the requirement that
+$\{\sy c^+, \sy g^+, \sy g^-\}$ presents, and $Y$ with no clause and the
+requirement $\{\sy c^+\}$, (P1) holds and (P2) on $A \setminus B$ fails at
+$\sy c^+$, which lies in $\Req(Y)$ and not in $\Req(X)$. Yet both sides are
+empty: relative to $\Req(X)$, and to $\Req(X) \cup \Req(Y)$, the label
+$\sy g^+$ is required, and no label is a partner of it. For $X'$ and $Y'$:
+the label $\ell$ is on $A \setminus B$, it does not lie in $\Req(X)$, and
+no two instances of $[\ell]$ can be linked, as $\ell$ is not complementary
+to itself; so the lone instance of $[\ell]$ is the one class of $X'_A$,
+and it stays a class on $B$ relative to $\Req(X) \cup \Req(Y)$, as its
+symbol is not in $B$. On $A \cup B$, $\ell$ is required, as it lies in
+$\Req(Y)$, and no label of $X' + Y'$ is a partner of it, so
+$(X' + Y')_{A \cup B}$ has no class.
 \end{proof}
 
 The representation invariant enters in two places: a context free of $A$
 has no label on $A$, which is (P1), and two complementary labels on $A$ are
-both required, which is condition (b). Executions relative to a fixed set
-of obligations, $\Int_{A,O}$ with $O$ not containing the labels, need not
-compose: (b) can fail. Section~\ref{sec:multiplicities} says what the
+both required, which is condition (b). Executions relative to a fixed
+requirement, $\Int_{A,\selr}$ with $\selr$ not containing what the labels
+require, need not compose: (b) can fail. Section~\ref{sec:multiplicities}
+says what the
 two-stage execution is then.
 
 \paragraph{The laws.}
@@ -1373,7 +1389,7 @@ Lemma~\ref{lem:A2} and the commutativity of sums,
   &\simeq (Y + X_A)_B \simeq Y_B + X_A \simeq X_A + Y_B,
 \end{leftdisplay}
 since $Y$ is free of $A$, and $X_A$ is free of $B$, as
-$\ob(X_A) = \ob(X)$. (5) follows from (L1), since $A \cup A = A$ and
+$\Req(X_A) = \Req(X)$. (5) follows from (L1), since $A \cup A = A$ and
 $A \cup B = B \cup A$.
 \end{proof}
 
@@ -1458,9 +1474,10 @@ $Y$ a skeletal presentation of $X_A$.
 % Contraction.SymmetricClass.residual_expansionEquivOr,
 % Contraction.autMulEquiv,
 % Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d,
-% for programmes whose groups are trivial, and in (2) and (3) for A in B; by
-% hand: programmes with groups, and (2) and (3) for other A and B, proof in
-% the paper
+% for programmes whose groups are trivial and whose requirements are
+% presented, and in (2) and (3) for A in B; by hand: programmes with groups,
+% programmes whose requirements are not presented, and (2) and (3) for other
+% A and B, proof in the paper
 
 \begin{proof}
 Every object of $X_A$ is isomorphic to a representative, and the
@@ -1471,7 +1488,7 @@ elsewhere, carries it by the isomorphism $(\mathrm{id}, h)$ onto an
 interaction over $Y + W$; and the isomorphisms in $\Int_B(X_A + W)$ between
 interactions over $Y + W$ are the isomorphisms over $Y + W$. Acceptance is
 the same, since $Y$ and $X_A$ have the same labelled lists up to
-isomorphism and the same obligations. So $\Int_B(Y + W)$ is a full
+isomorphism and the same requirement. So $\Int_B(Y + W)$ is a full
 subgroupoid of $\Int_B(X_A + W)$ that meets every class, and the inclusion
 is an equivalence. Composed with Theorem~\ref{thm:staging}, it gives (1)
 and (2), as an equivalence of groupoids does. For (3), $Y$ and $Y^\flat$
@@ -1499,7 +1516,7 @@ X &:= [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d],
 with $\sy a$ and $\sy d$ constants used as terms, and follow the plain
 residual $[\sy a, \sy d]$.
 \begin{itemize}
-\item \emph{On $\sy b$, then on $\sy e$.} Relative to $\ob(X)$, both
+\item \emph{On $\sy b$, then on $\sy e$.} Relative to $\Req(X)$, both
   literals on $\sy b$ are required, so an accepted interaction on $\sy b$
   that contains $[\sy b^+, \sy b^-, \sy e^+]$ links both at every instance
   and, being connected, is a cycle $\delta_k$ of $k \ge 1$ instances, the
@@ -1629,22 +1646,25 @@ programmes.
   $(P + Q)_{H \cup H'} \simeq P_H + Q_{H'}$.
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: (1) for A in B and X with trivial groups,
-% EnrichedObject.expansionClass_surjective,
+% status: partly Lean: (1) for X and W whose requirements are presented, for A
+% in B and X with trivial groups, EnrichedObject.expansionClass_surjective,
 % EnrichedObject.hiding_resolventsAgree, EnrichedObject.hiding_sameClauses,
 % and for all A and B, EnrichedObject.hide_union_hide_sameClauses; (2) and
 % (3), the same with EnrichedObject.embedding_union and
-% EnrichedObject.embedding; (4) for the pruned programmes,
-% EnrichedObject.ofModule_union, at main 8438f77d; by hand: the rest, proof
-% in the paper
+% EnrichedObject.embedding, in (2) for programmes in place of T whose
+% requirements are presented; (4) for the pruned programmes,
+% EnrichedObject.ofModule_union, at main 8438f77d; by hand: the rest,
+% including requirements that are not presented in (1) and in (2), proof in
+% the paper
 
 \begin{proof}
 (1) Take $X_A$ on a skeletal presentation (Lemma~\ref{lem:A2}); its
 residuals are those of $(X_A)^\flat$ by the remark above, and those of
 $(X + W)_{A \cup B}$ by Theorem~\ref{thm:staging}. (2) is (1) with $X = P$,
 $A = H$, $B = \Sym$ and $W = T$, a plain context being free of $H$. (3) is
-(2) with $T$ empty. (4) $P$ is free of $H'$, since its obligations are its
-expressions, and $Q$ is free of $H$; so this is
+(2) with $T$ empty. (4) $P$ is free of $H'$, since the literals that it
+requires have the symbols of its literals, and $Q$ is free of $H$; so this
+is
 Corollary~\ref{cor:laws}(4).
 \end{proof}
 
@@ -1665,19 +1685,20 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
   $X \simeq^H_{\mu} Y$ when they have the same weights, for every $W$ free
   of $H$.
 \item Let $X$ and $Y$ be skeletal presentations with trivial groups.
-  $X \apc Y$ when, after some expressions of their supports that are inert
-  for $H$ are removed, $X$ and $Y$ have the same obligations and a
-  bijection of their indices carries each labelled list of $X$ to a variant
-  of the labelled list of $Y$ at the image index. $X \aps Y$ when, after
-  such a removal, they have the same obligations and every labelled list
-  of each is a variant of a labelled list of the other.
+  $X \apc Y$ when $\Req(X)$ and $\Req(Y)$ agree off $H$ and at the labels
+  of $X$ and $Y$, and a bijection of their indices carries each labelled
+  list of $X$ to a variant of the labelled list of $Y$ at the image index.
+  $X \aps Y$ when $\Req(X)$ and $\Req(Y)$ agree off $H$ and at the labels
+  of $X$ and $Y$, and every labelled list of each is a variant of a
+  labelled list of the other.
 \end{enumerate}
 \end{definition}
 
 So $X \cxc{H} Y$ compares the numbers of classes over each residual, and
 $X \simeq^H_{\mu} Y$ the sums of their groupoid weights, against every
-context that does not use $H$. Through inertness
-(Definition~\ref{def:inert}), $\apc$ and $\aps$ depend on $H$.
+context that does not use $H$. Through the agreement of the requirements
+off $H$ (as in Definition~\ref{def:pruning}), $\apc$ and $\aps$ depend on
+$H$.
 
 \begin{proposition}[The same clauses]\label{prop:same-clauses}
 Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
@@ -1692,19 +1713,37 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 
 An equivalence over $\Rc$ induces a bijection of classes that carries each
 labelled list to a variant and keeps the weights and the automorphism
-groups, and execution respects it; this gives (1). For (2), pruning
-(Lemma~\ref{lem:pruning}) reduces to equal obligations, and then the
-bijection of indices, or the variants, can be transported through every
-interaction by Lemma~\ref{lem:transport}. The proof is in
-Appendix~\ref{staging:app:same-clauses}. Contexts must be free of $H$. For
-$H = \{\sy c\}$, let $X$ be the programme with no clause and the obligation
-$\sy c^+$, and $Y := \zs$ the empty programme. Then $X \apc Y$, since
-$\sy c^+$ is inert in a programme with no label. Yet the plain programme
+groups, and execution respects it; this gives (1). For (2), beside a
+context free of $H$ the two requirements agree at every label that can
+occur, as in Lemma~\ref{lem:pruning}, so one requirement serves both
+sides, and then the bijection of indices, or the variants, can be
+transported through every interaction by Lemma~\ref{lem:transport}. The
+proof is in Appendix~\ref{staging:app:same-clauses}. Contexts must be free
+of $H$. For $H = \{\sy c\}$, let $X$ be the programme with no clause and
+the requirement $\{\sy c^-\}$, and $Y := \zs$ the empty programme. Then
+$X \apc Y$, since the two requirements agree off $\sy c$ and neither
+programme has a label. Yet the plain programme
 $[\sy c^-]$, which is not free of $H$, separates them: beside $X$ its label
 $\sy c^-$ is required, and it lies in no class; beside $Y$ it is not
 required, and it is a class by itself. Contexts are programmes, not only
 plain ones, so that the equivalences are congruences for sums: if $W$ and
 $W'$ are free of $H$, so is $W + W'$.
+
+\paragraph{The requirement of a context.}\label{staging:context-requirement}
+Beyond what its labels require, a context acts through its requirement only
+as a filter. For a programme $W$, let $W^\circ$ be $W$ with the requirement
+$\Req(\labels(W))$, which its labels present. The interactions over
+$X + W$ and over $X + W^\circ$ are the same, and an occurrence required
+beside $W$ and not beside $W^\circ$ has its label in $\Req(W)$. So an
+interaction is accepted on $\Sym$ beside $W$ exactly when it is accepted
+on $\Sym$ beside $W^\circ$ and no label of its residual lies in
+$\Req(W)$, since its unlinked occurrences are those of its residual. The
+classes of $(X + W)_{\Sym}$ are thus those of $(X + W^\circ)_{\Sym}$ whose
+residual has no label in $\Req(W)$, with the same residuals, groups,
+weights and degrees. As $W^\circ$ is free of $H$ when $W$ is, the relations
+of Definition~\ref{def:ctx-equiv}(1) do not change when the contexts are
+restricted to those whose requirement is presented by their labels, or to
+those whose requirement is ground.
 
 \begin{theorem}[The algebra of execution]\label{thm:algebra}
 Let $X$, $Y$ and $W$ be programmes, $A$, $B$ and $H$ sets of symbols, and
@@ -1725,14 +1764,15 @@ let $\simeq^H_\bullet$ be any of $\cxs{H}$, $\cxc{H}$ and $\simeq^H_\mu$.
 \item[\textup{(v)}] \emph{Idempotence.} $(X_A)_A \simeq X_A$.
 \item[\textup{(vi)}] \emph{Modules.} For a plain module $P$ with private
   symbols $H$ and a public symbol $f$, $(P_H)_f \simeq P_{H \cup \{f\}}$,
-  and after pruning the expressions inert for $H \cup \{f\}$ the
-  obligations of both are their labels and the public literals of $P$ whose
-  symbol is not $f$.
+  and the requirement of both, $\Req(P)$, has as a pruning for
+  $H \cup \{f\}$ the requirement presented by their labels and the public
+  literals of $P$ whose symbol is not $f$.
 \end{enumerate}
 No rigidity and no finiteness is assumed.
 \end{theorem}
-% status: partly Lean: with the groups forgotten, on sets, and on counts
-% under rigidity, EnrichedObject.union_comm,
+% status: partly Lean: for programmes whose requirements are presented, with
+% the groups forgotten, on sets, and on counts under rigidity,
+% EnrichedObject.union_comm,
 % EnrichedObject.hide_hide_sameClauses,
 % EnrichedObject.hide_or_sameClauses_hide_hide,
 % EnrichedObject.hide_hide_sameCounts, EnrichedObject.compose_assoc_sameClauses,
@@ -1741,7 +1781,8 @@ No rigidity and no finiteness is assumed.
 % and are coarser than those of (ii) and (iv),
 % EnrichedObject.ContextEquivE.union, EnrichedObject.ContextEquivE.hide_symbol,
 % EnrichedObject.compose_assoc_contextEquivE; at main 8438f77d; by hand: the
-% equivalences of the theorem, with labels and groups kept, proof in the paper
+% equivalences of the theorem, with labels and groups kept, also for
+% requirements that are not presented, proof in the paper
 
 \begin{proof}
 (i) holds by reindexing the objects. (ii) If $W'$ is free of $H$, then so
@@ -1760,14 +1801,16 @@ reordering,
 \bigl(X + (Y + W)_B\bigr)_A &\simeq \bigl((Y + W)_B + X\bigr)_A \simeq
 (Y + W + X)_{B \cup A}.
 \end{leftdisplay}
-(vi) The equivalence is (L1). The obligations of both are the expressions
-of $P$ (Proposition~\ref{prop:private-execution}), and $P_H$ is well formed
-for $H$: no label of $P_H$ on $H$ is complementary to an obligation of
-$P_H$ (Appendix~\ref{proofs-calculus:after}). So by
-Lemma~\ref{lem:support-after-execution} every expression of $P$ that is a
-term, or a literal on $H \cup \{f\}$, is a label of $(P_H)_f$ or inert in
-it for $H \cup \{f\}$; Lemma~\ref{lem:pruning} removes the inert ones. The
-same holds for $P_{H \cup \{f\}}$, by
+(vi) The equivalence is (L1). The requirement of both is $\Req(P)$
+(Propositions~\ref{prop:execution-programme}
+and~\ref{prop:private-execution}), and $P_H$ is well formed for $H$: no
+label of $P_H$ on $H$ lies in $\Req(P)$ (Appendix~\ref{proofs-calculus:after}).
+So by Lemma~\ref{lem:requirement-after-execution} the literals of $\Req(P)$
+off $H \cup \{f\}$, with what the labels of $(P_H)_f$ require, form a
+pruning of $\Req(P)$ for $H \cup \{f\}$. These literals are
+$\Req(\lit_{\Sym \setminus (H \cup \{f\})}(P))$, as in the proof of
+Proposition~\ref{prop:private-execution}, so the pruning is the requirement
+of the statement. The same holds for $P_{H \cup \{f\}}$, by
 Proposition~\ref{prop:private-execution} with $H \cup \{f\}$.
 \end{proof}
 
@@ -1792,7 +1835,8 @@ not apply? Fix one set of required types $\selr$ for both stages and for
 the direct execution. Condition (a) of Theorem~\ref{thm:staging} then
 holds, and only covering can fail. In the example of
 Section~\ref{staging:sec:selections}, executed twice on $\sy c$ relative
-to $O_1 = \emptyset$, the loop of $K = [\sy c^+, \sy c^-]$ is formed in the
+to the empty requirement, the loop of $K = [\sy c^+, \sy c^-]$ is formed in
+the
 first stage or in the second: two classes over $[\,]$ with one instance of
 $K$, against one when $\sy c$ is executed once. The symbol $\sy c$ is
 executed twice, and a link on it whose types are not required can be formed
@@ -1801,8 +1845,8 @@ is executed; a multiplicity does, and the stage mark of a free link records
 the execution that formed it (Definition~\ref{def:multiplicities}).
 Throughout this subsection, $\selr$ is a fixed set of types of a
 contraction system that satisfies (C1)--(C4), and free and forced are
-relative to $\selr$. In stellar resolution $\selr = \Req(O)$, and
-$\Int_{(m, \selr)}(X)$ is $\Int_{m,O}(X)$.
+relative to $\selr$. In stellar resolution $\selr$ is a requirement, and
+$\Int_{(m, \selr)}(X)$ is $\Int_{m,\selr}(X)$.
 
 \begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
 Let $m$ and $m'$ be multiplicities. For every groupoid $X$ over $\Rk$, the
@@ -1835,8 +1879,8 @@ weight and degree $1$:
   execution with the multiplicity $n 1_A$.
 \end{enumerate}
 No covering condition is assumed. In stellar resolution,
-$\Int_{m',O}(\Int_{m,O}(X)) \simeq \Int_{m+m',O}(X)$ for every set of
-expressions $O$ and every groupoid $X$ over $\Rc$.
+$\Int_{m',\selr}(\Int_{m,\selr}(X)) \simeq \Int_{m+m',\selr}(X)$ for every
+requirement $\selr$ and every groupoid $X$ over $\Rc$.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -1938,10 +1982,10 @@ Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
   over $C$ of degree $d$: each class counts once for each way of assigning
   its free links to stages that execute their symbols.
 \item In stellar resolution, let $\ell$ and $\ell'$ be complementary
-  literals on a symbol of $A$, neither in $\Req(O)$, let $\nu$ rename the
+  literals on a symbol of $A$, neither in $\selr$, let $\nu$ rename the
   variables of $\ell'$ apart from those of $\ell$, and let $K$ be the plain
   programme with the one clause $[\ell, \ell'[\nu]]$. After $k \ge 1$
-  executions of $K$ on $A$ relative to $O$, the classes over $[\,]$ give
+  executions of $K$ on $A$ relative to $\selr$, the classes over $[\,]$ give
   \begin{leftdisplay}
   \sum_{[\kappa]} \frac{z^{n(\kappa)}}{|\Aut(\kappa)|} = -\log(1 - kz).
   \end{leftdisplay}
@@ -2007,8 +2051,8 @@ conditions:
 \end{enumerate}
 Then (a) implies (b), and (b) and (c) are equivalent. If the system
 satisfies \textup{(R$_L$)}, (c) implies (a). In stellar resolution, for a
-set of expressions $O$ and a set $L$ of expressions closed under renaming,
-the three conditions are equivalent, with $\selr = \Req(O)$.
+requirement $\selr$ and a set $L$ of expressions closed under renaming, the
+three conditions are equivalent.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -2027,7 +2071,7 @@ Not every groupoid decides: $\Theta_{A,B}$ is an equivalence at the empty
 groupoid whatever $L$ is. If
 $\selr$ contains every type on $A \cap B$, as under completeness, (a) holds
 for every $L$, and staging with one requirement is exact at every groupoid
-over $\Rk$. For a programme executed relative to its own obligations, (a)
+over $\Rk$. For a programme executed relative to its own requirement, (a)
 holds by the representation invariant; this is how the staging theorem
 used it.
 
@@ -2076,7 +2120,8 @@ programme, $(X_A)_A \simeq X_A$ (Corollary~\ref{cor:laws}). With one
 requirement it depends again on covering. Say that $A$ is \emph{inert} in
 a groupoid $Y$ over $\Rk$ when $Y$ is inert for the selection
 $(A, \selr)$ (Lemma~\ref{staging:lem:lone}): no type of $Y$ on $A$ is in
-$\selr$, and no two types of $Y$ on $A$ are complementary.
+$\selr$, and no type of $Y$ on $A$ is complementary to a type of $Y$ on
+$A$, itself included.
 
 \begin{theorem}[Idempotence]\label{thm:idempotence}
 Let $L$ be a set of types and $A$ a set of symbols.
@@ -2100,7 +2145,7 @@ Let $L$ be a set of types and $A$ a set of symbols.
   $\Int_{(A, \selr)}(\Int_{(A, \selr)}(X))$ and $\Int_{(A, \selr)}(X)$; and
   none at all if neither of the two types at which covering fails is
   complementary to itself. In stellar resolution, for
-  $K = [\sy c^+, \sy c^-]$, $O = \emptyset$ and $A = \{\sy c\}$, the
+  $K = [\sy c^+, \sy c^-]$, $\selr = \emptyset$ and $A = \{\sy c\}$, the
   classes over $[\,]$ give the series $-\log(1 - z)$ for one execution and
   $-\log(1 - 2z)$ for two.
 \item Let the system satisfy \textup{(R$_L$)}, and let
@@ -2136,12 +2181,13 @@ $A$.
 
 \begin{remark}[Where multiplicities matter]\label{rem:multiplicity-scope}
 Only a free link can have more than one stage mark, and a programme
-executed relative to its own obligations has no free link. Let a set of expressions $O$ contain every
-label of a groupoid $X$ over $\Rc$, as the representation invariant
-ensures for $O = \ob(X) \cup \ob(W)$ at $X + W$, the setting of
-Theorem~\ref{thm:staging}, and let $\selr = \Req(O)$. Two complementary
-labels of $X$ are each complementary to the other, an element of $O$, so
-both are in $\selr$, and every link over $X$ is forced. Under completeness
+executed relative to its own requirement has no free link. Let a
+requirement $\selr$ contain what the labels of a groupoid $X$ over $\Rc$
+require, as the representation invariant ensures for
+$\selr = \Req(X) \cup \Req(W)$ at $X + W$, the setting of
+Theorem~\ref{thm:staging}. Two complementary labels of $X$ each lie in what
+the other requires, so both are in $\selr$, and every link over $X$ is
+forced. Under completeness
 every literal is required, and again every link is forced. In both cases the labels are covering on every set
 of symbols, every $U_m$ is an isomorphism
 (Corollary~\ref{cor:forgetting-colours}(2)), and
@@ -2224,9 +2270,9 @@ calculus: \emph{one requirement} for the stages and the direct execution;
 no variable (Definition~\ref{def:interaction}); \emph{principal residuals},
 as every solvable set of equations has a principal unifier
 (Lemma~\ref{lem:principal-unique}); \emph{connectedness} of the accepted
-interactions; \emph{requirement by symbol}, as an execution on $H$ must link
-exactly the occurrences whose labels lie in $\Req_H(O)$, which have their
-symbols in $H$;
+interactions; \emph{requirement by symbol}, as an execution on $H$ relative
+to a requirement $\selr$ must link exactly the occurrences whose labels are
+literals of $\selr$ with their symbols in $H$;
 \emph{labels kept} by residuals (Definition~\ref{def:solvable});
 \emph{covering} on the symbols executed twice; and \emph{symmetries kept},
 as the second stage executes the first with all its isomorphisms. Three of
@@ -2255,7 +2301,7 @@ In (5), staging holds where realisation makes it fail. Every list is
 labelled by itself and every programme is plain; $\sy a$, $\sy b$ and
 $\sy d$ are distinct constants; $\sy g$ is a symbol other than $\sy a$ and
 $\sy b$; under \emph{completeness} the requirement is the set of all
-literals, as for the obligations $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
+literals, presented by $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
 (Definition~\ref{def:completion}).
 \begin{enumerate}
 \item \emph{Without \textup{(C1)}: labels become values.} Change: in
@@ -2264,7 +2310,7 @@ literals, as for the obligations $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
   value; (C2), (C3) and (C4) still hold, the last when $(C/N)/N'$ is read
   as undefined if $N'$ is not a matching of $C/N$. Let
   $X := [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^-(\sy b)]$,
-  with the requirement $\Req(\ob(X))$, $A := \{\sy c\}$ and
+  with the requirement $\Req(X)$, $A := \{\sy c\}$ and
   $B := \{\sy e\}$. The two-stage execution has one class, over
   $[\sy e^+(\sy a)]$, with no link in the second stage, and the direct
   execution is empty.
@@ -2329,13 +2375,13 @@ literals, as for the obligations $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
   \item Change: the second stage executes $(X_A)^\flat$, a skeletal
     presentation of the first stage with every group trivial. Let
     $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-,
-    \sy d]$, with the requirement $\Req(\ob(X))$, $A := \{\sy b\}$ and
+    \sy d]$, with the requirement $\Req(X)$, $A := \{\sy b\}$ and
     $B := \{\sy e\}$. Over $[\sy a, \sy d]$, the two-stage execution has two
     classes, and the direct execution one.
   \item Change: the second stage executes a skeletal presentation of $X_A$
     in which each group is replaced by its image in the automorphism
     group, in $\Rc$, of its residual. Let $X := [\sy c^+, \sy c^-]$, with
-    the requirement $\Req(\ob(X))$, $A := \{\sy c\}$ and
+    the requirement $\Req(X)$, $A := \{\sy c\}$ and
     $B := \emptyset$. Both executions have infinitely many classes over
     $[\,]$; in the two-stage execution every class has a trivial group, and
     in the direct execution only one does.

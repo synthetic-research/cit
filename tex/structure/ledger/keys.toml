@@ -123,7 +123,7 @@ label = "def:forget"
 label = "prop:obligations-equivalent"
 
 [STR-040]
-label = "def:inert"
+label = "def:pruning"
 
 [STR-041]
 label = "lem:pruning"
@@ -258,7 +258,7 @@ label = "rem:multiplicity-scope"
 label = "prop:staging-witnesses"
 
 [STR-085]
-label = "ex:fixed-obligations"
+label = "ex:fixed-requirement"
 
 [STR-086]
 label = "def:over"
@@ -540,7 +540,7 @@ label = "q:groups-plain"
 label = "proofs-calculus:outside"
 
 [STR-179]
-label = "lem:support-after-execution"
+label = "lem:requirement-after-execution"
 
 [STR-180]
 label = "lem:rigidity"
@@ -784,7 +784,7 @@ label = "context:lem-closed-sets"
 label = "context:lem-averaging"
 
 [STR-266]
-label = "context:lem-obligations-seen"
+label = "context:lem-requirements-seen"
 
 [STR-267]
 label = "context:prop-twists"

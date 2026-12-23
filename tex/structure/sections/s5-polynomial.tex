@@ -6,14 +6,14 @@
 Section~\ref{sec:staging} stages executions by expansion and collapse, and
 both act in the same way on every programme. Is execution itself one
 construction, applied to every programme alike? And what becomes of
-staging when the obligations are fixed in advance, instead of being those
-of the programme executed? One list already shows what changes.
+staging when the requirement is fixed in advance, instead of being that of
+the programme executed? One list already shows what changes.
 
-\begin{example}[Fixed obligations]\label{ex:fixed-obligations}
+\begin{example}[A fixed requirement]\label{ex:fixed-requirement}
 Let $K := [\sy c^+, \sy c^-]$, labelled by itself, and take the
 interactions over the plain programme with the one clause $K$ that are
-accepted on $\sy c$ relative to the empty set of expressions, so that
-nothing is required. Count the classes that contain one instance of $K$ in
+accepted on $\sy c$ relative to the empty requirement, so that nothing is
+required. Count the classes that contain one instance of $K$ in
 all (Figure~\ref{polynomial:fig:fixed}).
 \begin{itemize}
 \item \emph{Once on $\sy c$.} There are two: $K$ alone, with the residual
@@ -57,9 +57,9 @@ the loop.
 \draw[ts arrow] ($(bb.south)+(0,-0.08)$) -- ($(b2.north)+(0,0.25)$);
 \draw[ts arrow] ($(cb.south)+(0,-0.08)$) -- ($(c2.north)+(0,0.95)$);
 \end{tikzpicture}
-\caption{The classes of Example~\ref{ex:fixed-obligations} with one
-instance of $K = [\sy c^+, \sy c^-]$ in all, relative to the empty set of
-expressions. Top: executed twice on $\sy c$. A dashed box is an instance of
+\caption{The classes of Example~\ref{ex:fixed-requirement} with one
+instance of $K = [\sy c^+, \sy c^-]$ in all, relative to the empty
+requirement. Top: executed twice on $\sy c$. A dashed box is an instance of
 the second stage, carrying an interaction of the first; a link inside a box
 was made in the first stage, and a link that leaves its box in the second.
 The left and the right expand to the same interaction. Bottom: executed
@@ -72,16 +72,17 @@ class to the class below it (Theorem~\ref{thm:multiplicities}).}
 
 The third two-stage class is the new one: its second stage links two
 literals that its first stage left unlinked. Such literals are never
-required relative to the obligations of their own stage, since the first
-stage is complete; and relative to obligations that contain those of the
+required relative to the requirement of their own stage, since the first
+stage is complete; and relative to a requirement that contains that of the
 programme, no two of them have complementary labels, so the second stage
-cannot link them (Corollary~\ref{cor:exposed}). Relative to the empty set,
-the unlinked $\sy c^+$ and $\sy c^-$ of $K$ alone are partners that nothing
-requires, and the second stage may link them. With the obligations
-$\{\sy c^+, \sy c^-\}$ instead, both literals are required, every accepted
-interaction is a cycle with the residual $[\,]$, and on both routes the
-loop is the one class with one instance of $K$. Staging survives fixed
-obligations once each link records the execution that formed it: with the
+cannot link them (Corollary~\ref{cor:exposed}). Relative to the empty
+requirement, the unlinked $\sy c^+$ and $\sy c^-$ of $K$ alone are partners
+that nothing requires, and the second stage may link them. With the
+requirement $\{\sy c^+, \sy c^-\}$ instead, both literals are required,
+every accepted interaction is a cycle with the residual $[\,]$, and on both
+routes the loop is the one class with one instance of $K$. Staging survives
+a fixed requirement once each link records the execution that formed it:
+with the
 multiplicity $2$ on $\sy c$, the loop formed first and the loop formed
 second are two classes, with the stage marks $1$ and $2$
 (Figure~\ref{polynomial:fig:fixed}, bottom).
@@ -131,7 +132,7 @@ Let $I$ be a groupoid.
 \end{definition}
 
 A programme is a groupoid over $\Rc$ with finite hom-sets, weights, degrees
-and obligations, and the equivalences over $\Rc$ of
+and a requirement, and the equivalences over $\Rc$ of
 Definition~\ref{def:equivalence} are the equivalences over $\Rc$ in the
 present sense that keep them. Groupoids over $I$ and their maps form
 Kock's homotopy slice over $I$ \cite[\S\S2.1--2.2]{Kock2012}.
@@ -389,13 +390,14 @@ and~\ref{def:groupoid}), stage marks (Definition~\ref{def:multiplicities}),
 Lemma~\ref{lem:transport} and the residual functor
 (Proposition~\ref{prop:groupoid}), apart from the finiteness of hom-sets,
 use of a programme only its groupoid and its functor to $\Rc$. We use them
-for every groupoid $X$ over $\Rc$: $\Int_{A,O}(X)$ is the groupoid of the
-interactions over $X$ accepted on $A$ relative to $O$, over $\Rc$ by
-$\res$, and likewise $\Int_{m,O}(X)$, with stage marks, for a multiplicity
+for every groupoid $X$ over $\Rc$ and every requirement $\selr$:
+$\Int_{A,\selr}(X)$ is the groupoid of the interactions over $X$ accepted on
+$A$ relative to $\selr$, over $\Rc$ by
+$\res$, and likewise $\Int_{m,\selr}(X)$, with stage marks, for a multiplicity
 function $m$. When $X$ has weights and degrees, equal on isomorphic
 objects, as a programme has, so do its interactions, by the formulas of
 Proposition~\ref{prop:groupoid}(3). A map $(G, a) \colon X \to Y$ over $\Rc$ induces a map
-$G_* \colon \Int_{A,O}(X) \to \Int_{A,O}(Y)$ over $\Rc$, given by the
+$G_* \colon \Int_{A,\selr}(X) \to \Int_{A,\selr}(Y)$ over $\Rc$, given by the
 formulas of Lemma~\ref{lem:A2}: $G_*\Gamma$ has the instances of $\Gamma$,
 the objects $G(x_v)$, and the links of $\Gamma$ moved by
 $(v, r) \mapsto (v, a_{x_v}(r))$, and $G_*(\phi, g) := (\phi, (G
@@ -403,7 +405,7 @@ g_v)_v)$. The first part of the proof of Lemma~\ref{lem:A2} uses only that
 $(G, a)$ is a map over $\Rc$; it shows that $G_*$ is a functor and a map
 over $\Rc$, whose natural isomorphism is the restriction of the same map
 of occurrences. As $a$ keeps labels up to renaming, $G_*$ carries each
-stage mark with its link, and it acts on $\Int_{m,O}$ as well.
+stage mark with its link, and it acts on $\Int_{m,\selr}$ as well.
 
 The \emph{lone instance} of an object $x$ is the interaction with one
 instance, carrying $x$, and no link. The \emph{generic programme} is $\Rc$,
@@ -412,54 +414,55 @@ labelled list $K_v$ at each instance $v$.
 
 \begin{definition}[The polynomial of execution]%
 \label{def:polynomial-execution}
-Let $m$ be a multiplicity function and $O$ a set of expressions.
+Let $m$ be a multiplicity function and $\selr$ a requirement.
 \begin{enumerate}
-\item The groupoid of \emph{shapes} is $\Sh_{m,O} := \Int_{m,O}(\Rc)$: the
-  interactions over the generic programme accepted on $|m|$ relative to
-  $O$, with their stage marks.
-\item The groupoid $\Lf_{m,O}$ of \emph{leaves} has as objects the pairs
+\item The groupoid of \emph{shapes} is $\Sh_{m,\selr} := \Int_{m,\selr}(\Rc)$:
+  the interactions over the generic programme accepted on $|m|$ relative
+  to $\selr$, with their stage marks.
+\item The groupoid $\Lf_{m,\selr}$ of \emph{leaves} has as objects the pairs
   $(\Gamma, v)$ of a shape and one of its instances, and one morphism
   $(\phi, g)_v \colon (\Gamma, v) \to (\Gamma', \phi(v))$ for each
   isomorphism $(\phi, g) \colon \Gamma \to \Gamma'$ of shapes and instance
   $v$, composed as the isomorphisms are.
 \item The \emph{polynomial of execution} with the multiplicity $m$ relative
-  to $O$ is
+  to $\selr$ is
   \begin{leftdisplay}
-  \Pol_{m,O} := \bigl( \Rc \xleftarrow{\;\polin\;} \Lf_{m,O}
-    \xrightarrow{\;\polsh\;} \Sh_{m,O} \xrightarrow{\;\res\;} \Rc \bigr),
+  \Pol_{m,\selr} := \bigl( \Rc \xleftarrow{\;\polin\;} \Lf_{m,\selr}
+    \xrightarrow{\;\polsh\;} \Sh_{m,\selr} \xrightarrow{\;\res\;} \Rc \bigr),
   \end{leftdisplay}
   where $\polsh$ forgets the instance, $\polin(\Gamma, v) := K_v$ and
-  $\polin((\phi, g)_v) := g_v$. We write $\Pol_{m,O}(X)$ for its extension
-  $\Ext_{\Pol_{m,O}}(X)$.
-\item For a set of symbols $A$, $\Pol_{A,O} := \Pol_{1_A,O}$ and
-  $\Sh_{A,O} := \Sh_{1_A,O}$, where $1_A$ is $1$ on $A$ and $0$ elsewhere.
+  $\polin((\phi, g)_v) := g_v$. We write $\Pol_{m,\selr}(X)$ for its extension
+  $\Ext_{\Pol_{m,\selr}}(X)$.
+\item For a set of symbols $A$, $\Pol_{A,\selr} := \Pol_{1_A,\selr}$ and
+  $\Sh_{A,\selr} := \Sh_{1_A,\selr}$, where $1_A$ is $1$ on $A$ and $0$ elsewhere.
 \item When $X$ has weights and degrees, an object
-  $(\Gamma, (x_v, \omega_v)_v)$ of $\Pol_{m,O}(X)$ has the weight
+  $(\Gamma, (x_v, \omega_v)_v)$ of $\Pol_{m,\selr}(X)$ has the weight
   $\prod_v w(x_v)$ and the degree $\sum_v n(x_v)$.
-\item Under completeness, $\Pol^{\cp}_A := \Pol_{A, O_{\cp}}$, where
-  $O_{\cp}$ is the set of the literals $f^+(x)$ and $f^-(x)$, for all
-  symbols $f$ and a variable $x$.
+\item Under completeness, $\Pol^{\cp}_A := \Pol_{A, \selr_{\cp}}$, where
+  $\selr_{\cp}$ is the set of all literals
+  (Definition~\ref{def:completion}).
 \end{enumerate}
 \end{definition}
 
 For $m = 1_A$ every stage mark is $1$: each interaction accepted on $A$ has
 exactly one choice of stage marks, which every isomorphism keeps, and
-forgetting it identifies $\Int_{1_A,O}(X)$ with $\Int_{A,O}(X)$. So the
-shapes of $\Pol_{A,O}$ are the interactions over the generic programme
-accepted on $A$ relative to $O$. The functor $\polsh$ is a finite covering:
+forgetting it identifies $\Int_{1_A,\selr}(X)$ with $\Int_{A,\selr}(X)$. So the
+shapes of $\Pol_{A,\selr}$ are the interactions over the generic programme
+accepted on $A$ relative to $\selr$. The functor $\polsh$ is a finite
+covering:
 the leaves of a shape are its instances, finitely many, and $(\phi, g)_v$
 is the one morphism over $(\phi, g)$ with source $(\Gamma, v)$; and
 $\polin$ is a functor, as isomorphisms compose by
-$(g'_{\phi(v)}\, g_v)_v$. So $\Pol_{m,O}$ is a polynomial from $\Rc$ to
+$(g'_{\phi(v)}\, g_v)_v$. So $\Pol_{m,\selr}$ is a polynomial from $\Rc$ to
 $\Rc$. Its shapes are the interactions accepted over the generic programme,
 its leaves are their instances, the input of a leaf is the labelled list
 of its instance, and the output of a shape is its residual.
 
 \begin{theorem}[Execution is a polynomial functor]\label{thm:representation}
-Let $m$ be a multiplicity function and $O$ a set of expressions. For every
+Let $m$ be a multiplicity function and $\selr$ a requirement. For every
 groupoid $X$ over $\Rc$, the functor
 \begin{leftdisplay}
-\Phi^m_X \colon \Pol_{m,O}(X) \to \Int_{m,O}(X)
+\Phi^m_X \colon \Pol_{m,\selr}(X) \to \Int_{m,\selr}(X)
 \end{leftdisplay}
 that sends $(\Gamma, (x_v, \omega_v)_v)$ to the interaction
 $\omega_*\Gamma$ with the instances of $\Gamma$, the objects $x_v$, and the
@@ -471,11 +474,11 @@ $\res(\Gamma) \to \res(\omega_*\Gamma)$ is the restriction of the same map
 of occurrences. It is natural: for every map $(G, a) \colon X \to Y$ over
 $\Rc$,
 \begin{leftdisplay}
-\Phi^m_Y \circ \Pol_{m,O}(G, a) = G_* \circ \Phi^m_X
+\Phi^m_Y \circ \Pol_{m,\selr}(G, a) = G_* \circ \Phi^m_X
 \end{leftdisplay}
 as maps over $\Rc$. If $X$ has weights and degrees, $\Phi^m_X$ keeps them.
 At the generic programme, $\Phi^m_{\Rc} \circ \eta = \mathrm{Id}$
-for the equivalence $\eta \colon \Sh_{m,O} \to \Pol_{m,O}(\Rc)$ of
+for the equivalence $\eta \colon \Sh_{m,\selr} \to \Pol_{m,\selr}(\Rc)$ of
 Lemma~\ref{lem:extension}(2).
 \end{theorem}
 % status: by hand, proof in the paper
@@ -494,8 +497,8 @@ execution beyond Lemma~\ref{lem:transport}, which is the stellar form of
 the axiom (C2), naturality, of Section~\ref{sec:staging}. We write
 $\Phi_X$ for $\Phi^{1_A}_X$.
 
-So execution relative to a fixed set of obligations is the polynomial
-functor $\Pol_{m,O}$, and its groupoid of shapes is, up to the equivalence
+So execution relative to a fixed requirement is the polynomial
+functor $\Pol_{m,\selr}$, and its groupoid of shapes is, up to the equivalence
 $\eta$, its value at the generic programme. An interaction over $X$ is read
 as a shape whose leaves carry objects of $X$, each with an isomorphism from
 the labelled list of the leaf; the weight is a product and the degree a sum
@@ -504,9 +507,9 @@ over the leaves.
 \begin{corollary}[Executions as values]\label{cor:executions}
 Let $X$ be a programme and $A$ a set of symbols.
 \begin{enumerate}
-\item $X_A \simeq \Pol_{A, \ob(X)}(X)$ over $\Rc$, keeping weights and
+\item $X_A \simeq \Pol_{A, \Req(X)}(X)$ over $\Rc$, keeping weights and
   degrees: structural maximality evaluates, at each programme, the
-  polynomial of its own obligations.
+  polynomial of its own requirement.
 \item $X^{\cp}_A \simeq \Pol^{\cp}_A(X)$ over $\Rc$, keeping weights and
   degrees: under completeness, the executions on $A$ of all programmes are
   the values of one polynomial functor.
@@ -515,34 +518,31 @@ Let $X$ be a programme and $A$ a set of symbols.
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) As groupoids over $\Rc$, $X_A = \Int_{A, \ob(X)}(X)$
+(1) As groupoids over $\Rc$, $X_A = \Int_{A, \Req(X)}(X)$
 (Definition~\ref{def:execution}); apply Theorem~\ref{thm:representation}.
-(2) Acceptance reads $O$ only through $\Req_A(O)$. Every literal $f^+(t)$
-is complementary to $f^-(x)$, and $f^-(t)$ to $f^+(x)$, so
-$\Req_A(\ob(X^{\cp})) = \Req_A(O_{\cp})$ is the set of all literals on $A$;
-and $X^{\cp}$ has the groupoid of $X$. So
-$X^{\cp}_A = \Int_{A, O_{\cp}}(X)$ as groupoids over $\Rc$, and
-Theorem~\ref{thm:representation} applies.
+(2) The requirement of $X^{\cp}$ is $\selr_{\cp}$, and $X^{\cp}$ has the
+groupoid of $X$. So $X^{\cp}_A = \Int_{A, \selr_{\cp}}(X)$ as groupoids
+over $\Rc$, and Theorem~\ref{thm:representation} applies.
 \end{proof}
 
 A part free of the symbols executed sits beside the execution unchanged.
 
-\begin{proposition}[Sums for fixed obligations]\label{prop:sums}
-Let $X$ and $W$ be groupoids over $\Rc$, $A$ a set of symbols and $O$ a set
-of expressions, and suppose that no label of $W$ is a literal with its
-symbol in $A$. Then the inclusion of $\Int_{A,O}(X)$, together with the
+\begin{proposition}[Sums for a fixed requirement]\label{prop:sums}
+Let $X$ and $W$ be groupoids over $\Rc$, $A$ a set of symbols and $\selr$ a
+requirement, and suppose that no label of $W$ is a literal with its
+symbol in $A$. Then the inclusion of $\Int_{A,\selr}(X)$, together with the
 lone instances of the objects of $W$, is an equivalence over $\Rc$
 \begin{leftdisplay}
-\Int_{A,O}(X) + W \simeq \Int_{A,O}(X + W),
+\Int_{A,\selr}(X) + W \simeq \Int_{A,\selr}(X + W),
 \end{leftdisplay}
 which keeps weights and degrees when $X$ and $W$ have them. So
-$\Pol_{A,O}(X + W) \simeq \Pol_{A,O}(X) + W$ over $\Rc$.
+$\Pol_{A,\selr}(X + W) \simeq \Pol_{A,\selr}(X) + W$ over $\Rc$.
 \end{proposition}
 % status: by hand, proof in the paper
 
 \begin{proof}
 This is Corollary~\ref{cor:sums} for the selection of $A$ with the
-requirement $\Req(O)$, read in stellar resolution
+requirement $\selr$, read in stellar resolution
 (Lemma~\ref{lem:stellar-system}): a type of $W$ is a label of $W$, which
 is not on $A$, so it is neither required on $A$ nor an end of a link
 admissible on $A$. The last statement follows by
@@ -551,23 +551,24 @@ Theorem~\ref{thm:representation}.
 
 An accepted interaction that meets an instance carrying an object of $W$
 has no link there, as no label of $W$ is on $A$; being connected, it is
-that instance alone. For programmes, with $O := \ob(X) \cup \ob(W)$, this
-is the module law (L2) of Corollary~\ref{cor:laws} once $O$ is replaced by
-$\ob(X)$ in $\Int_{A,O}(X)$. Condition (P1) is the hypothesis here, and
-(P2) is what makes that replacement change nothing. For a fixed set of
-obligations, (P1) suffices.
+that instance alone. For programmes, with
+$\selr := \Req(X) \cup \Req(W)$, this is the module law (L2) of
+Corollary~\ref{cor:laws} once $\selr$ is replaced by $\Req(X)$ in
+$\Int_{A,\selr}(X)$. Condition (P1) is the hypothesis here, and (P2) is what
+makes that replacement change nothing. For a fixed requirement, (P1)
+suffices.
 
 % ---------------------------------------------------------------------------
 \subsection{Staging is substitution of polynomials}\label{sec:substitution}
 % ---------------------------------------------------------------------------
 
-Fix a set of expressions $O$ and multiplicity functions $m$ and $m'$, and
-write $\Pol_m$ for $\Pol_{m,O}$ and $\Sh_m$ for its shapes. Executing with
+Fix a requirement $\selr$ and multiplicity functions $m$ and $m'$, and
+write $\Pol_m$ for $\Pol_{m,\selr}$ and $\Sh_m$ for its shapes. Executing with
 $m$ and then with $m'$ is executing once with $m + m'$: by
 Theorem~\ref{thm:multiplicities}, which is Theorem~\ref{thm:marked-stage}
 for multiplicity functions, expansion
 \begin{leftdisplay}
-\Expand \colon \Int_{m',O}(\Int_{m,O}(X)) \to \Int_{m+m',O}(X)
+\Expand \colon \Int_{m',\selr}(\Int_{m,\selr}(X)) \to \Int_{m+m',\selr}(X)
 \end{leftdisplay}
 is an equivalence over $\Rc$ that keeps weights and degrees. What is its
 polynomial form? By Lemma~\ref{lem:substitution}, $\Pol_{m'}(\Pol_m(X))$
@@ -578,7 +579,7 @@ $v$ carry shapes $\delta_v$ for $m$, with isomorphisms
 $\psi_v \colon K_v \to \res(\delta_v)$. Its leaves are the pairs $(v, u)$
 with $u$ an instance of $\delta_v$. By Theorem~\ref{thm:representation} at
 the groupoid $\Sh_m$ over $\Rc$,
-$\Phi^{m'}_{\Sh_m} \colon M_{m,m'} \to \Int_{m',O}(\Sh_m)$ is an
+$\Phi^{m'}_{\Sh_m} \colon M_{m,m'} \to \Int_{m',\selr}(\Sh_m)$ is an
 equivalence: up to it, the shapes of the substitution are the interactions
 over shapes, and expansion makes them shapes for $m + m'$.
 
@@ -620,7 +621,7 @@ the morphisms $g^v_u$.
 
 \begin{theorem}[Staging is substitution of polynomials]%
 \label{thm:substitution}
-Let $O$ be a set of expressions and $m$ and $m'$ multiplicity functions.
+Let $\selr$ be a requirement and $m$ and $m'$ multiplicity functions.
 \begin{enumerate}
 \item The expansion morphism $\varepsilon_{m,m'}$ is a cartesian morphism
   of polynomials, and the expansion of shapes $\varepsilon$ is an
@@ -631,13 +632,13 @@ Let $O$ be a set of expressions and $m$ and $m'$ multiplicity functions.
   representations it is expansion:
   \begin{leftdisplay}
   \Phi^{m+m'}_X \circ \Theta^{m,m'}_X = \Expand \circ
-    \Phi^{m'}_{\Int_{m,O}(X)} \circ \Pol_{m'}(\Phi^m_X)
+    \Phi^{m'}_{\Int_{m,\selr}(X)} \circ \Pol_{m'}(\Phi^m_X)
   \end{leftdisplay}
   as maps over $\Rc$.
 \end{enumerate}
-So $\Pol_{m',O} \circ \Pol_{m,O} \simeq \Pol_{m+m',O}$, by a cartesian
-morphism whose functor on shapes is an equivalence, for every set of
-obligations $O$.
+So $\Pol_{m',\selr} \circ \Pol_{m,\selr} \simeq \Pol_{m+m',\selr}$, by a cartesian
+morphism whose functor on shapes is an equivalence, for every requirement
+$\selr$.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -656,7 +657,7 @@ $\Theta^{m,m'}_X$ is a map over $\Rc$, natural in $X$. The formula is
 checked in Appendix~\ref{polynomial:app:substitution}: both sides glue the
 same instances, objects, links and marks. On its right-hand side,
 $\Pol_{m'}(\Phi^m_X)$ is an equivalence over $\Rc$ by
-Lemma~\ref{lem:extension}(1), $\Phi^{m'}_{\Int_{m,O}(X)}$ is one by
+Lemma~\ref{lem:extension}(1), $\Phi^{m'}_{\Int_{m,\selr}(X)}$ is one by
 Theorem~\ref{thm:representation}, and $\Expand$ is one by
 Theorem~\ref{thm:multiplicities}; and $\Phi^{m+m'}_X$ is an equivalence by
 Theorem~\ref{thm:representation}. A functor whose composite with an
@@ -673,18 +674,19 @@ An outer link on $A$ joins two literals that the first stage left unlinked,
 which are not required, so it is free. So the links marked $2$ are the
 links on $A \cap B$ made in the second stage. An isomorphism keeps marks, so the
 shapes with every mark $1$ form a union of components, which forgetting the
-marks carries isomorphically onto $\Sh_{A \cup B,O}$, each interaction
+marks carries isomorphically onto $\Sh_{A \cup B,\selr}$, each interaction
 accepted on $A \cup B$ having exactly one such marking. By
 Theorem~\ref{thm:substitution}(2) and Lemma~\ref{lem:extension}(3),
-$\Pol_B(\Pol_A(X))$ is therefore equivalent to the sum of $\Pol_{A \cup B,O}(X)$ and of the extension over the shapes
+$\Pol_B(\Pol_A(X))$ is therefore equivalent to the sum of $\Pol_{A \cup B,\selr}(X)$ and of the extension over the shapes
 with a mark $2$, such as the loop formed in the second stage of
-Example~\ref{ex:fixed-obligations}. That second summand is empty for every
+Example~\ref{ex:fixed-requirement}. That second summand is empty for every
 $X$ exactly when no shape has a free link on $A \cap B$, that is, when every
 two complementary literals with their symbol in $A \cap B$ include one in
-$\Req(O)$, which is the condition of the exactness theorem
+$\selr$, which is the condition of the exactness theorem
 (Theorem~\ref{thm:exactness}) for all labels at once.
 Under completeness every literal is required, and
-$\Pol^{\cp}_B \circ \Pol^{\cp}_A \simeq \Pol^{\cp}_{A \cup B}$. Whatever $O$
+$\Pol^{\cp}_B \circ \Pol^{\cp}_A \simeq \Pol^{\cp}_{A \cup B}$. Whatever
+$\selr$
 is, $1_A + 1_B = 1_B + 1_A$ gives $\Pol_B(\Pol_A(X)) \simeq
 \Pol_A(\Pol_B(X))$, naturally in $X$, and $n$ executions on $A$ are one
 execution with the multiplicity $n 1_A$.
@@ -799,12 +801,13 @@ groupoids, and weights those of the groupoids themselves, and one lemma
 serves both valuations.
 
 Execution is thus one construction, applied to every programme alike: for
-fixed obligations it is the polynomial functor $\Pol_{m,O}$, whose shapes
+a fixed requirement it is the polynomial functor $\Pol_{m,\selr}$, whose
+shapes
 are its value at the generic programme
 (Theorem~\ref{thm:representation}), and staging is substitution of these
 polynomials once each link records its stage
 (Theorem~\ref{thm:substitution}). Structural maximality evaluates, at each
-programme, the polynomial of its own obligations
+programme, the polynomial of its own requirement
 (Corollary~\ref{cor:executions}). What a context can see of an execution
 is the question of Section~\ref{sec:context}; two of its observations, the
 weights and the counts, are cardinalities in the sense of this section, of
