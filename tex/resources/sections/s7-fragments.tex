@@ -1738,6 +1738,35 @@ Theorem~\ref{frag:thm-shift-graded}(2).
 \end{example}
 % status: by hand, proof in the paper
 
+Nor is there a bound polynomial in $h$ and the number of all the
+variables, already with nine clauses and $c = 1$.
+
+\begin{proposition}[Counters]\label{frag:prop-counters}
+For every $n \ge 1$ there is a shift-graded one-symbol programme $\Pi_n$
+on $\{\sy b\}$ with nine clauses, of height $h = n + 6$, with $c = 1$, six
+symbols and at most $2n + 23$ variables in each clause, that satisfies
+\textup{(H)} on $\{\sy b\}$ and whose least $d$ is at least $2^{2^n - 1}
++ n + 4 = 2^{2^{h-6} - 1} + h - 2$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The programme $\Pi_n$ (Appendix~\ref{frag:app-graded}) counts in binary.
+Its arguments carry a chain below $n + 3$ pairs and two tapes of $2^n$
+cells, each cell a term of height $2$. A round of clauses reads the number
+on the first tape, cell by cell, and writes the next number on the second;
+a clause of shift $-1$ then makes the second tape the first, starts a new
+second tape, and takes one pair off the chain. The chain passes unchanged
+through every read that finds the letter written in the cell, so along the
+word that counts from $0$ to $2^{2^n - 1} - 1$ it loses $2^{2^n - 1} - 1$
+pairs, and the left argument of the flow of that word is at least that
+tall. A cycle of rounds would have to count back to where it began, so
+some read in it finds another letter or a cell never written, which frees
+the chain; so every matching is solvable. As $c \le h$, the bound $h +
+c\nu$ is at most doubly exponential in $h$ when the numbers $k$ of clauses
+and $s$ of symbols are bounded; so, for the shift-graded programmes with
+boundedly many clauses and symbols, the largest least $d$ at the height
+$h$ is doubly exponential in $h$.
+
 
 How tall must the cycles be? For $h, v \ge 0$, let $\mathcal{C}(h, v)$ be
 the set of the one-symbol programmes $[\sy b^-(t_1), \sy b^+(t'_1)] + [\sy

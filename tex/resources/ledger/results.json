@@ -4559,48 +4559,48 @@
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1337,
-     "end_line": 1376
+     "line": 1506,
+     "end_line": 1545
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1382,
-     "end_line": 1459
+     "line": 1551,
+     "end_line": 1628
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1465,
-     "end_line": 1546
+     "line": 1634,
+     "end_line": 1715
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1591,
-     "end_line": 1639
+     "line": 1760,
+     "end_line": 1808
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1645,
-     "end_line": 1726
+     "line": 1814,
+     "end_line": 1895
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1754,
-     "end_line": 1795
+     "line": 1923,
+     "end_line": 1964
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1797,
-     "end_line": 1813
+     "line": 1966,
+     "end_line": 1982
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2145,
-     "end_line": 2183
+     "line": 2314,
+     "end_line": 2352
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5247,
-     "end_line": 5281
+     "line": 5416,
+     "end_line": 5450
     }
    ],
    "cites": [
@@ -4723,6 +4723,7 @@
    "cited_by": [
     "thm:fragments",
     "frag:thm-shift-graded",
+    "frag:prop-counters",
     "frag:thm-doubling"
    ],
    "fingerprint": "d80da1ce3fa43996",
@@ -4748,8 +4749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1819,
-     "end_line": 1886
+     "line": 1988,
+     "end_line": 2055
     }
    ],
    "cites": [
@@ -4782,8 +4783,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1888,
-     "end_line": 1903
+     "line": 2057,
+     "end_line": 2072
     }
    ],
    "cites": [
@@ -4814,8 +4815,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1974,
-     "end_line": 2074
+     "line": 2143,
+     "end_line": 2243
     }
    ],
    "cites": [
@@ -4853,8 +4854,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2076,
-     "end_line": 2143
+     "line": 2245,
+     "end_line": 2312
     }
    ],
    "cites": [],
@@ -4883,8 +4884,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2193,
-     "end_line": 2277
+     "line": 2362,
+     "end_line": 2446
     }
    ],
    "cites": [
@@ -4932,8 +4933,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2279,
-     "end_line": 2328
+     "line": 2448,
+     "end_line": 2497
     }
    ],
    "cites": [
@@ -4967,8 +4968,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2330,
-     "end_line": 2348
+     "line": 2499,
+     "end_line": 2517
     }
    ],
    "cites": [
@@ -5003,8 +5004,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2350,
-     "end_line": 2404
+     "line": 2519,
+     "end_line": 2573
     }
    ],
    "cites": [
@@ -5038,8 +5039,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2406,
-     "end_line": 2439
+     "line": 2575,
+     "end_line": 2608
     }
    ],
    "cites": [
@@ -5074,8 +5075,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2441,
-     "end_line": 2495
+     "line": 2610,
+     "end_line": 2664
     }
    ],
    "cites": [
@@ -5170,7 +5171,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "frag:ex-chains"
+    "frag:ex-chains",
+    "frag:prop-counters"
    ],
    "fingerprint": "1a90f38c3605664c",
    "proof_fingerprint": "1e4baaf05897bec4",
@@ -5204,15 +5206,15 @@
    "checks": []
   },
   {
-   "id": "RES-136",
+   "id": "RES-256",
    "kind": "proposition",
    "name": "Proposition",
    "number": "7.28",
-   "title": "Ring heights of two clauses",
-   "label": "frag:prop-ring-heights",
+   "title": "Counters",
+   "label": "frag:prop-counters",
    "file": "sections/s7-fragments.tex",
-   "line": 1751,
-   "end_line": 1766,
+   "line": 1744,
+   "end_line": 1750,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5221,8 +5223,43 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2497,
-     "end_line": 2571
+     "line": 1256,
+     "end_line": 1423
+    }
+   ],
+   "cites": [
+    "frag:thm-graded-cost",
+    "frag:thm-shift-graded"
+   ],
+   "cites_sections": [
+    "frag:sec-two-positions"
+   ],
+   "cited_by": [],
+   "fingerprint": "37ea6ea64f0450cf",
+   "proof_fingerprint": "e937ff42ddf85b70",
+   "statement": "For every $n \\ge 1$ there is a shift-graded one-symbol programme $\\Pi_n$\non $\\{\\sy b\\}$ with nine clauses, of height $h = n + 6$, with $c = 1$, six\nsymbols and at most $2n + 23$ variables in each clause, that satisfies\n\\textup{(H)} on $\\{\\sy b\\}$ and whose least $d$ is at least $2^{2^n - 1}\n+ n + 4 = 2^{2^{h-6} - 1} + h - 2$.",
+   "checks": []
+  },
+  {
+   "id": "RES-136",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.29",
+   "title": "Ring heights of two clauses",
+   "label": "frag:prop-ring-heights",
+   "file": "sections/s7-fragments.tex",
+   "line": 1780,
+   "end_line": 1795,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2666,
+     "end_line": 2740
     }
    ],
    "cites": [
@@ -5243,12 +5280,12 @@
    "id": "RES-133",
    "kind": "example",
    "name": "Example",
-   "number": "7.29",
+   "number": "7.30",
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 1811,
-   "end_line": 1830,
+   "line": 1840,
+   "end_line": 1859,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5257,8 +5294,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2598,
-     "end_line": 2636
+     "line": 2767,
+     "end_line": 2805
     }
    ],
    "cites": [
@@ -5275,12 +5312,12 @@
    "id": "RES-144",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.30",
+   "number": "7.31",
    "title": "Slots",
    "label": "frag:thm-slots",
    "file": "sections/s7-fragments.tex",
-   "line": 1889,
-   "end_line": 1909,
+   "line": 1918,
+   "end_line": 1938,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5289,8 +5326,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2641,
-     "end_line": 2761
+     "line": 2810,
+     "end_line": 2930
     }
    ],
    "cites": [
@@ -5311,12 +5348,12 @@
    "id": "RES-145",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.31",
+   "number": "7.32",
    "title": "Levels",
    "label": "frag:lem-levels",
    "file": "sections/s7-fragments.tex",
-   "line": 1971,
-   "end_line": 1978,
+   "line": 2000,
+   "end_line": 2007,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5325,13 +5362,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2763,
-     "end_line": 2779
+     "line": 2932,
+     "end_line": 2948
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2781,
-     "end_line": 2807
+     "line": 2950,
+     "end_line": 2976
     }
    ],
    "cites": [
@@ -5358,12 +5395,12 @@
    "id": "RES-146",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.32",
+   "number": "7.33",
    "title": "Doubling machines",
    "label": "frag:thm-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 2010,
-   "end_line": 2028,
+   "line": 2039,
+   "end_line": 2057,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5372,8 +5409,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2809,
-     "end_line": 3068
+     "line": 2978,
+     "end_line": 3237
     }
    ],
    "cites": [
@@ -5412,12 +5449,12 @@
    "id": "RES-147",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.33",
+   "number": "7.34",
    "title": "Check-and-double flows",
    "label": "frag:cor-check-double",
    "file": "sections/s7-fragments.tex",
-   "line": 2091,
-   "end_line": 2101,
+   "line": 2120,
+   "end_line": 2130,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5426,8 +5463,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3070,
-     "end_line": 3097
+     "line": 3239,
+     "end_line": 3266
     }
    ],
    "cites": [
@@ -5452,12 +5489,12 @@
    "id": "RES-151",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.34",
+   "number": "7.35",
    "title": "Pumping from $0$",
    "label": "frag:prop-pumping-zero",
    "file": "sections/s7-fragments.tex",
-   "line": 2137,
-   "end_line": 2141,
+   "line": 2166,
+   "end_line": 2170,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5466,8 +5503,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3099,
-     "end_line": 3150
+     "line": 3268,
+     "end_line": 3319
     }
    ],
    "cites": [
@@ -5485,12 +5522,12 @@
    "id": "RES-152",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.35",
+   "number": "7.36",
    "title": "Deciding (H) with checks",
    "label": "frag:thm-check-double-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 2162,
-   "end_line": 2173,
+   "line": 2191,
+   "end_line": 2202,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5499,8 +5536,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3152,
-     "end_line": 3321
+     "line": 3321,
+     "end_line": 3490
     }
    ],
    "cites": [
@@ -5518,12 +5555,12 @@
    "id": "RES-148",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.36",
+   "number": "7.37",
    "title": "The conveyor",
    "label": "frag:prop-conveyor",
    "file": "sections/s7-fragments.tex",
-   "line": 2212,
-   "end_line": 2217,
+   "line": 2241,
+   "end_line": 2246,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5532,8 +5569,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3323,
-     "end_line": 3352
+     "line": 3492,
+     "end_line": 3521
     }
    ],
    "cites": [
@@ -5551,12 +5588,12 @@
    "id": "RES-237",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.37",
+   "number": "7.38",
    "title": "One check commuting with the swap",
    "label": "frag:prop-one-check",
    "file": "sections/s7-fragments.tex",
-   "line": 2253,
-   "end_line": 2263,
+   "line": 2282,
+   "end_line": 2292,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5565,8 +5602,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3354,
-     "end_line": 3522
+     "line": 3523,
+     "end_line": 3691
     }
    ],
    "cites": [
@@ -5593,12 +5630,12 @@
    "id": "RES-238",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.38",
+   "number": "7.39",
    "title": "Least uniform height of one check",
    "label": "frag:cor-one-check-height",
    "file": "sections/s7-fragments.tex",
-   "line": 2284,
-   "end_line": 2288,
+   "line": 2313,
+   "end_line": 2317,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5607,8 +5644,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3524,
-     "end_line": 3542
+     "line": 3693,
+     "end_line": 3711
     }
    ],
    "cites": [
@@ -5630,12 +5667,12 @@
    "id": "RES-239",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.39",
+   "number": "7.40",
    "title": "Twisted registers",
    "label": "frag:cor-twisted",
    "file": "sections/s7-fragments.tex",
-   "line": 2304,
-   "end_line": 2309,
+   "line": 2333,
+   "end_line": 2338,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5644,8 +5681,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3544,
-     "end_line": 3558
+     "line": 3713,
+     "end_line": 3727
     }
    ],
    "cites": [
@@ -5666,12 +5703,12 @@
    "id": "RES-240",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.40",
+   "number": "7.41",
    "title": "Who reaches $m + 1$",
    "label": "frag:cor-reaching-top",
    "file": "sections/s7-fragments.tex",
-   "line": 2321,
-   "end_line": 2326,
+   "line": 2350,
+   "end_line": 2355,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5680,8 +5717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3560,
-     "end_line": 3584
+     "line": 3729,
+     "end_line": 3753
     }
    ],
    "cites": [
@@ -5699,12 +5736,12 @@
    "id": "RES-242",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.41",
+   "number": "7.42",
    "title": "Live set",
    "label": "frag:lem-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 2385,
-   "end_line": 2399,
+   "line": 2414,
+   "end_line": 2428,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5713,8 +5750,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3586,
-     "end_line": 3618
+     "line": 3755,
+     "end_line": 3787
     }
    ],
    "cites": [
@@ -5738,12 +5775,12 @@
    "id": "RES-243",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.42",
+   "number": "7.43",
    "title": "One check, decided",
    "label": "frag:thm-one-check-decided",
    "file": "sections/s7-fragments.tex",
-   "line": 2411,
-   "end_line": 2424,
+   "line": 2440,
+   "end_line": 2453,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5752,8 +5789,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3620,
-     "end_line": 3692
+     "line": 3789,
+     "end_line": 3861
     }
    ],
    "cites": [
@@ -5782,12 +5819,12 @@
    "id": "RES-244",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.43",
+   "number": "7.44",
    "title": "Ready pairs",
    "label": "frag:cor-one-check-pairs",
    "file": "sections/s7-fragments.tex",
-   "line": 2446,
-   "end_line": 2452,
+   "line": 2475,
+   "end_line": 2481,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5796,8 +5833,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3694,
-     "end_line": 3711
+     "line": 3863,
+     "end_line": 3880
     }
    ],
    "cites": [
@@ -5821,12 +5858,12 @@
    "id": "RES-245",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.44",
+   "number": "7.45",
    "title": "Functional flows",
    "label": "frag:cor-functional",
    "file": "sections/s7-fragments.tex",
-   "line": 2469,
-   "end_line": 2488,
+   "line": 2498,
+   "end_line": 2517,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5835,8 +5872,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3713,
-     "end_line": 3792
+     "line": 3882,
+     "end_line": 3961
     }
    ],
    "cites": [
@@ -5859,12 +5896,12 @@
    "id": "RES-246",
    "kind": "example",
    "name": "Example",
-   "number": "7.45",
+   "number": "7.46",
    "title": "A dead lane",
    "label": "frag:ex-dead-lane",
    "file": "sections/s7-fragments.tex",
-   "line": 2505,
-   "end_line": 2521,
+   "line": 2534,
+   "end_line": 2550,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5873,8 +5910,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3794,
-     "end_line": 3813
+     "line": 3963,
+     "end_line": 3982
     }
    ],
    "cites": [
@@ -5893,12 +5930,12 @@
    "id": "RES-249",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.46",
+   "number": "7.47",
    "title": "Block systems through the check",
    "label": "frag:prop-check-blocks",
    "file": "sections/s7-fragments.tex",
-   "line": 2540,
-   "end_line": 2549,
+   "line": 2569,
+   "end_line": 2578,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5907,8 +5944,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3815,
-     "end_line": 3840
+     "line": 3984,
+     "end_line": 4009
     }
    ],
    "cites": [
@@ -5931,12 +5968,12 @@
    "id": "RES-250",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.47",
+   "number": "7.48",
    "title": "Ready pairs that form a partial injection",
    "label": "frag:prop-ready-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 2563,
-   "end_line": 2574,
+   "line": 2592,
+   "end_line": 2603,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5945,8 +5982,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3842,
-     "end_line": 3910
+     "line": 4011,
+     "end_line": 4079
     }
    ],
    "cites": [
@@ -5970,12 +6007,12 @@
    "id": "RES-255",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.48",
+   "number": "7.49",
    "title": "Lineage starts",
    "label": "frag:prop-lineage-starts",
    "file": "sections/s7-fragments.tex",
-   "line": 2598,
-   "end_line": 2619,
+   "line": 2627,
+   "end_line": 2648,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5984,8 +6021,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3912,
-     "end_line": 3990
+     "line": 4081,
+     "end_line": 4159
     }
    ],
    "cites": [
@@ -6006,12 +6043,12 @@
    "id": "RES-251",
    "kind": "example",
    "name": "Example",
-   "number": "7.49",
+   "number": "7.50",
    "title": "Ready pairs that do not form a partial injection",
    "label": "frag:ex-pairs-not-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 2642,
-   "end_line": 2666,
+   "line": 2671,
+   "end_line": 2695,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6020,8 +6057,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3992,
-     "end_line": 4036
+     "line": 4161,
+     "end_line": 4205
     }
    ],
    "cites": [
@@ -6041,12 +6078,12 @@
    "id": "RES-252",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.50",
+   "number": "7.51",
    "title": "Prescribed live sets",
    "label": "frag:lem-prescribed-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 2675,
-   "end_line": 2685,
+   "line": 2704,
+   "end_line": 2714,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6055,8 +6092,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4038,
-     "end_line": 4057
+     "line": 4207,
+     "end_line": 4226
     }
    ],
    "cites": [],
@@ -6074,12 +6111,12 @@
    "id": "RES-253",
    "kind": "example",
    "name": "Example",
-   "number": "7.51",
+   "number": "7.52",
    "title": "Levels that grow",
    "label": "frag:ex-levels-grow",
    "file": "sections/s7-fragments.tex",
-   "line": 2688,
-   "end_line": 2715,
+   "line": 2717,
+   "end_line": 2744,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6088,8 +6125,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4059,
-     "end_line": 4263
+     "line": 4228,
+     "end_line": 4432
     }
    ],
    "cites": [
@@ -6111,12 +6148,12 @@
    "id": "RES-254",
    "kind": "example",
    "name": "Example",
-   "number": "7.52",
+   "number": "7.53",
    "title": "Outside both cases",
    "label": "frag:ex-outside-cases",
    "file": "sections/s7-fragments.tex",
-   "line": 2718,
-   "end_line": 2736,
+   "line": 2747,
+   "end_line": 2765,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6125,8 +6162,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4265,
-     "end_line": 4365
+     "line": 4434,
+     "end_line": 4534
     }
    ],
    "cites": [
@@ -6148,12 +6185,12 @@
    "id": "RES-247",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.53",
+   "number": "7.54",
    "title": "Relays of sums",
    "label": "frag:prop-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2775,
-   "end_line": 2778,
+   "line": 2804,
+   "end_line": 2807,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6162,8 +6199,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4367,
-     "end_line": 4392
+     "line": 4536,
+     "end_line": 4561
     }
    ],
    "cites": [
@@ -6181,12 +6218,12 @@
    "id": "RES-248",
    "kind": "example",
    "name": "Example",
-   "number": "7.54",
+   "number": "7.55",
    "title": "Relays do not decide sums",
    "label": "frag:ex-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2786,
-   "end_line": 2809,
+   "line": 2815,
+   "end_line": 2838,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6195,8 +6232,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4394,
-     "end_line": 4454
+     "line": 4563,
+     "end_line": 4623
     }
    ],
    "cites": [
@@ -6217,12 +6254,12 @@
    "id": "RES-153",
    "kind": "example",
    "name": "Example",
-   "number": "7.55",
+   "number": "7.56",
    "title": "Sums of check-and-double flows",
    "label": "frag:ex-check-double-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2815,
-   "end_line": 2847,
+   "line": 2844,
+   "end_line": 2876,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6231,8 +6268,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4456,
-     "end_line": 4486
+     "line": 4625,
+     "end_line": 4655
     }
    ],
    "cites": [
@@ -6253,12 +6290,12 @@
    "id": "RES-157",
    "kind": "example",
    "name": "Example",
-   "number": "7.56",
+   "number": "7.57",
    "title": "A level $7$ at depth $2$",
    "label": "frag:ex-level-seven",
    "file": "sections/s7-fragments.tex",
-   "line": 2852,
-   "end_line": 2876,
+   "line": 2881,
+   "end_line": 2905,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6267,8 +6304,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4488,
-     "end_line": 4511
+     "line": 4657,
+     "end_line": 4680
     }
    ],
    "cites": [
@@ -6288,12 +6325,12 @@
    "id": "RES-236",
    "kind": "example",
    "name": "Example",
-   "number": "7.57",
+   "number": "7.58",
    "title": "A level $9$ at depth $2$",
    "label": "frag:ex-level-nine",
    "file": "sections/s7-fragments.tex",
-   "line": 2881,
-   "end_line": 2916,
+   "line": 2910,
+   "end_line": 2945,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6302,8 +6339,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4513,
-     "end_line": 4539
+     "line": 4682,
+     "end_line": 4708
     }
    ],
    "cites": [
@@ -6323,12 +6360,12 @@
    "id": "RES-149",
    "kind": "example",
    "name": "Example",
-   "number": "7.58",
+   "number": "7.59",
    "title": "Halving",
    "label": "frag:ex-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2921,
-   "end_line": 2926,
+   "line": 2950,
+   "end_line": 2955,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6349,12 +6386,12 @@
    "id": "RES-150",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.59",
+   "number": "7.60",
    "title": "Halving slots",
    "label": "frag:prop-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2955,
-   "end_line": 2974,
+   "line": 2984,
+   "end_line": 3003,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6376,12 +6413,12 @@
    "id": "RES-154",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.60",
+   "number": "7.61",
    "title": "Gated laps",
    "label": "frag:lem-gated-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3023,
-   "end_line": 3039,
+   "line": 3052,
+   "end_line": 3068,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6390,8 +6427,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4616,
-     "end_line": 4672
+     "line": 4785,
+     "end_line": 4841
     }
    ],
    "cites": [
@@ -6413,12 +6450,12 @@
    "id": "RES-158",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.61",
+   "number": "7.62",
    "title": "Surplus",
    "label": "frag:lem-surplus",
    "file": "sections/s7-fragments.tex",
-   "line": 3065,
-   "end_line": 3075,
+   "line": 3094,
+   "end_line": 3104,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6427,8 +6464,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4674,
-     "end_line": 4687
+     "line": 4843,
+     "end_line": 4856
     }
    ],
    "cites": [],
@@ -6447,12 +6484,12 @@
    "id": "RES-159",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.62",
+   "number": "7.63",
    "title": "Laps at fixed points",
    "label": "frag:lem-fixed-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3085,
-   "end_line": 3097,
+   "line": 3114,
+   "end_line": 3126,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6461,8 +6498,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4689,
-     "end_line": 4739
+     "line": 4858,
+     "end_line": 4908
     }
    ],
    "cites": [
@@ -6482,12 +6519,12 @@
    "id": "RES-230",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.63",
+   "number": "7.64",
    "title": "Ring criterion",
    "label": "frag:thm-ring-criterion",
    "file": "sections/s7-fragments.tex",
-   "line": 3117,
-   "end_line": 3127,
+   "line": 3146,
+   "end_line": 3156,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6496,8 +6533,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4741,
-     "end_line": 4833
+     "line": 4910,
+     "end_line": 5002
     }
    ],
    "cites": [
@@ -6517,12 +6554,12 @@
    "id": "RES-231",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.64",
+   "number": "7.65",
    "title": "Doubling machines with halving",
    "label": "frag:thm-halving-machines",
    "file": "sections/s7-fragments.tex",
-   "line": 3167,
-   "end_line": 3175,
+   "line": 3196,
+   "end_line": 3204,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6531,8 +6568,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5010,
-     "end_line": 5074
+     "line": 5179,
+     "end_line": 5243
     }
    ],
    "cites": [
@@ -6559,12 +6596,12 @@
    "id": "RES-233",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.65",
+   "number": "7.66",
    "title": "Levels under (H)",
    "label": "frag:thm-level-bound",
    "file": "sections/s7-fragments.tex",
-   "line": 3218,
-   "end_line": 3222,
+   "line": 3247,
+   "end_line": 3251,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6573,8 +6610,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5076,
-     "end_line": 5088
+     "line": 5245,
+     "end_line": 5257
     }
    ],
    "cites": [
@@ -6593,12 +6630,12 @@
    "id": "RES-234",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.66",
+   "number": "7.67",
    "title": "Deciding (H) on doubling machines",
    "label": "frag:cor-deciding-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 3235,
-   "end_line": 3248,
+   "line": 3264,
+   "end_line": 3277,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6607,8 +6644,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5090,
-     "end_line": 5112
+     "line": 5259,
+     "end_line": 5281
     }
    ],
    "cites": [
@@ -6628,12 +6665,12 @@
    "id": "RES-235",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.67",
+   "number": "7.68",
    "title": "Doubling machines without negative cycles",
    "label": "frag:thm-no-negative-cycle",
    "file": "sections/s7-fragments.tex",
-   "line": 3265,
-   "end_line": 3279,
+   "line": 3294,
+   "end_line": 3308,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6642,8 +6679,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5114,
-     "end_line": 5172
+     "line": 5283,
+     "end_line": 5341
     }
    ],
    "cites": [
@@ -6666,12 +6703,12 @@
    "id": "RES-241",
    "kind": "example",
    "name": "Example",
-   "number": "7.68",
+   "number": "7.69",
    "title": "A pop at exponential level",
    "label": "frag:ex-pop",
    "file": "sections/s7-fragments.tex",
-   "line": 3304,
-   "end_line": 3342,
+   "line": 3333,
+   "end_line": 3371,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6680,8 +6717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5174,
-     "end_line": 5245
+     "line": 5343,
+     "end_line": 5414
     }
    ],
    "cites": [
@@ -6701,12 +6738,12 @@
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.69",
+   "number": "7.70",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 3380,
-   "end_line": 3407,
+   "line": 3409,
+   "end_line": 3436,
    "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -6715,23 +6752,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5287,
-     "end_line": 5322
+     "line": 5456,
+     "end_line": 5491
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5324,
-     "end_line": 5343
+     "line": 5493,
+     "end_line": 5512
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5345,
-     "end_line": 5383
+     "line": 5514,
+     "end_line": 5552
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5385,
-     "end_line": 5413
+     "line": 5554,
+     "end_line": 5582
     }
    ],
    "cites": [
@@ -8969,8 +9006,8 @@
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 1275,
-   "end_line": 1283,
+   "line": 1444,
+   "end_line": 1452,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -8979,8 +9016,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1286,
-     "end_line": 1313
+     "line": 1455,
+     "end_line": 1482
     }
    ],
    "cites": [],
@@ -9001,8 +9038,8 @@
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 1559,
-   "end_line": 1562,
+   "line": 1728,
+   "end_line": 1731,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9011,13 +9048,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1565,
-     "end_line": 1581
+     "line": 1734,
+     "end_line": 1750
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4541,
-     "end_line": 4614
+     "line": 4710,
+     "end_line": 4783
     }
    ],
    "cites": [
@@ -9046,8 +9083,8 @@
    "title": "Greedy records",
    "label": "frag:lem-greedy-records",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 4856,
-   "end_line": 4862,
+   "line": 5025,
+   "end_line": 5031,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9056,8 +9093,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4865,
-     "end_line": 4879
+     "line": 5034,
+     "end_line": 5048
     }
    ],
    "cites": [
@@ -9080,8 +9117,8 @@
    "title": "Monotone runs",
    "label": "frag:lem-monotone-runs",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 4881,
-   "end_line": 4886,
+   "line": 5050,
+   "end_line": 5055,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9090,8 +9127,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4889,
-     "end_line": 4906
+     "line": 5058,
+     "end_line": 5075
     }
    ],
    "cites": [
@@ -9112,8 +9149,8 @@
    "title": "Bounded walks",
    "label": "frag:lem-bounded-walks",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 4908,
-   "end_line": 4912,
+   "line": 5077,
+   "end_line": 5081,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9122,8 +9159,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4915,
-     "end_line": 5008
+     "line": 5084,
+     "end_line": 5177
     }
    ],
    "cites": [
@@ -9672,8 +9709,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1800,
-   "end_line": 1808,
+   "line": 1829,
+   "end_line": 1837,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

@@ -1253,6 +1253,175 @@ $\UH$ for $P$. So (H) implies $\UH$ on these programmes, and
 Proposition~\ref{frag:prop-fixed-height}(3) decides (H) on them.
 \end{proof}
 
+\begin{proof}[Proof of Proposition~\ref{frag:prop-counters}]
+Take the cells, the tapes, the head $\mathrm{hd}$, the map $\mathrm{inc}$,
+the terms $H_D(t)$ and $R_D(t')$ and the tape $X_{\sy o}$ of the proof of
+Theorem~\ref{frag:thm-graded-cost}(3), for the given $n$ and for $g := 2$,
+with slots for three letters $0$, $1$ and $\#$ and one slot left over;
+only the moves $0$ and $1$ occur, and where two tapes occur in one
+argument, their terms $H_D$ and $R_D$ have different variables $y_\beta$.
+Let $\mathrm{ch}(\kappa)$ be the term $\kappa$ below $n + 3$ pairs with the
+symbol $\sy o$ on their right, and
+\begin{leftdisplay}
+\mathrm{Fr}_2(q, \kappa, T, N) := ((q, \mathrm{ch}(\kappa)), (T, (N, \sy
+  o))),
+\end{leftdisplay}
+whose \emph{chain} $\kappa$ and the components of the slots of the contents
+of its \emph{first tape} $T$ lie at the depth $n + 5$, and those of its
+\emph{second tape} $N$ at the depth $n + 6$. With the symbols $\sy f$, $\sy
+s$, $\sy p_1$, $\sy p_0$, $\sy l$ and $\sy o$, the programme $\Pi_n$ on
+$\{\sy b\}$ has the following nine clauses, each with its own variables:
+\begin{itemize}
+\item \emph{format}, $[\sy b^-(\mathrm{Fr}_2(\sy f, y, H_1(z'), z)),\ \sy
+  b^+(\mathrm{Fr}_2(\sy f, y, R_1(W_0), z))]$;
+\item \emph{mark}, $[\sy b^-(\mathrm{Fr}_2(\sy f, y, H_0(z'), z)),\ \sy
+  b^+(\mathrm{Fr}_2(\sy s, y, R_0(W_\#), z))]$;
+\item \emph{start},
+  \begin{leftdisplay}
+  &[\sy b^-(\mathrm{Fr}_2(\sy s, y, H_1(\mathrm{Rd}_\#(y, y')),
+    H_1(z'))),\\
+  &\qquad \sy b^+(\mathrm{Fr}_2(\sy p_1, y', R_1(W_\#),
+    R_1(W_\#)))];
+  \end{leftdisplay}
+\item the four \emph{digit clauses}
+  \begin{leftdisplay}
+  &[\sy b^-(\mathrm{Fr}_2(q, y, H_1(\mathrm{Rd}_\sigma(y, y')),
+    H_1(z'))),\\
+  &\qquad \sy b^+(\mathrm{Fr}_2(q', y', R_1(W_\sigma),
+    R_1(W_\rho)))],
+  \end{leftdisplay}
+  for $(q, \sigma)$ each of $(\sy p_1, 1)$, $(\sy p_1, 0)$, $(\sy p_0,
+  0)$ and $(\sy p_0, 1)$, with $(q', \rho)$ in the same order $(\sy p_1,
+  0)$, $(\sy p_0, 1)$, $(\sy p_0, 0)$ and $(\sy p_0, 1)$; each reads
+  $\sigma$ and writes $\rho$;
+\item \emph{end}, $[\sy b^-(\mathrm{Fr}_2(\sy p_0, y,
+  H_0(\mathrm{Rd}_\#(y, y')), z)),\ \sy b^+(\mathrm{Fr}_2(\sy l, y',
+  R_0(W_\#), z))]$;
+\item \emph{lift}, $[\sy b^-(\mathrm{Fr}_2(\sy l, (y, \sy o), z, z')),\
+  \sy b^+(\mathrm{Fr}_2(\sy s, y, z', z''))]$.
+\end{itemize}
+Start, the digit clauses and end \emph{read} the letter of their cell
+$\mathrm{Rd}$, on the first tape. Within each argument, each variable has
+all its places at one depth; in each clause but lift, a variable of both
+arguments has the same depth in both: $y'$ at $n + 5$, the variables
+$y_\beta$ at $2 + \lvert\beta\rvert$ or $3 + \lvert\beta\rvert$, $y$ at $n
++ 5$ in format and mark, and $z$ at $3$ in format, mark and end. In lift,
+$y$ and $z'$ lie at
+the depths $n + 6$ and $3$ on the left and $n + 5$ and $2$ on the right. So
+$\Pi_n$ is shift-graded, with the shift $-1$ for lift and $0$ for the
+other clauses, $c = 1$ and $h = n + 6$; start and the digit clauses have
+$2n + 23$ variables each, format and mark $n + 10$, end $n + 16$ and lift
+$4$.
+
+\emph{Words.} Every argument is $\mathrm{Fr}_2(q, \dots)$ for a state $q$
+among the first five symbols. When the positive argument of an index $i$
+and the negative argument of an index $j$ carry the same state $q$, both
+are instances of $\mathrm{Fr}_2(q, \kappa_0, X_{\sy o}, X_{\sy o})$, with
+$\kappa_0 := (\sy o, \sy o)$ if $q = \sy l$ and $\kappa_0 := \sy o$
+otherwise. So $j$ may follow $i$ exactly when their states agree, and the
+states go from $\sy f$ to $\sy f$ by format, from $\sy f$ to $\sy s$ by
+mark, from $\sy s$ to $\sy p_1$ by start, from $\sy p_1$ to $\sy p_1$ and
+to $\sy p_0$ and from $\sy p_0$ to $\sy p_0$ by the digit clauses, from
+$\sy p_0$ to $\sy l$ by end, and from $\sy l$ to $\sy s$ by lift.
+
+\emph{Solutions.} Each instance has two occurrences on $\{\sy b\}$, so the
+graph of a matching is made of paths and cycles, and the matching is
+solvable when each of them is. As in the proof of
+Theorem~\ref{frag:thm-graded-cost}(2), a path is the path of a word, and a
+cycle, read in one direction, is the matching of a closed route
+(Section~\ref{frag:sec-two-positions}). As in the proof of
+Theorem~\ref{frag:thm-graded-cost}(3), the path of a word $j_1 \cdots
+j_\ell$ is solvable exactly when there are ground terms $u_0, \dots,
+u_\ell$ such that each pair $(u_{i-1}, u_i)$ is an instance of the two
+arguments of $j_i$, and the matching of a closed route exactly when there
+are such terms with $u_\ell = u_0$. Then $u_i = \mathrm{Fr}_2(q_i,
+\kappa_i, T_i, N_i)$. Format and mark keep the chain and the second tape;
+every clause but lift moves the first tape and writes on it as in that
+proof, and a clause that reads $\sigma$ asks for $(\kappa_{i-1},
+\kappa_i)$ at the slot for $\sigma$ of the content at the head of
+$T_{i-1}$; start and the digit clauses also move the second tape by
+$\mathrm{inc}$ and write on it in the same way, and end keeps it; lift
+asks for $\kappa_{i-1} = (\kappa_i, \sy o)$ and $T_i = N_{i-1}$, and leaves
+$N_i$ free. A content
+is \emph{written} by the instance that wrote it, with a letter, or is
+\emph{new}, a content of $u_0$ for a word or of the value of $z''$ in a
+lift. A read is \emph{right} when the content read was written with the
+letter read; then $\kappa_i = \kappa_{i-1}$, as in that proof. Each
+content is read at most once, as a read replaces it and lift drops the
+first tape.
+
+\emph{Paths.} Let $w = j_1 \cdots j_\ell$ be a word. Put $\kappa_\ell :=
+\sy o$ and, going back, $\kappa_{i-1} := (\kappa_i, \sy o)$ when $j_i$ is
+lift and $\kappa_{i-1} := \kappa_i$ otherwise. Give each new content and
+each cell written the cell with $(\sy o, \sy o)$ at every slot, except that
+a content read at $j_i$, with the letter $\sigma$, gets $(\kappa_i,
+\kappa_i)$ at the slot for $\sigma$, which a cell written with $\sigma$
+allows. As each content is read at most once, this is consistent, and with
+tapes that have a cell at each address of length $n$ it gives terms $u_0,
+\dots, u_\ell$ as needed. So the path of every word is solvable.
+
+\emph{Cycles without lift.} The states have no cycles other than the loops
+at $\sy f$, $\sy p_1$ and $\sy p_0$ and the cycles through $\sy l$, as $\sy
+f$ is not reached from $\sy s$. A closed route without lift therefore stays
+at one state $q$, with format instances only, or digit clauses that read
+$1$ at $\sy p_1$, or digit clauses at $\sy p_0$. Each of these clauses has
+the pair of $\mathrm{Fr}_2(q, \sy o, X_{\sy o}, X_{\sy o})$ and
+$\mathrm{Fr}_2(q, \sy o, X_{\sy o}, X_{\sy o})$ as an instance of its two
+arguments, which solves the matching.
+
+\emph{Cycles through lift.} A closed route through lift is a cyclic
+sequence of \emph{rounds}, each made of start, digit clauses, end and
+lift. Call them $\rho_1, \dots, \rho_r$, with the indices modulo $r$, and
+let $\rho_t$ have $b_t \ge 1$ digit clauses. Every content of the route is
+written by one of its instances or is new in a lift, as lift drops the
+first tape and makes a new second one. If some read of the route, at the
+instance $j_{i^*}$, is not right, the matching is solvable: put
+$\kappa_{i^* - 1} := \sy o$, go back around the route from there as for
+paths until $\kappa_{i^*}$ is set, and give the contents as for paths,
+except that the content read at $j_{i^*}$ gets $(\kappa_{i^* - 1},
+\kappa_{i^*})$ at the slot read, which is free as the read is not right.
+
+Let now every read be right. The second tape of $\rho_t$ is new after the
+lift before $\rho_t$, and each of the $b_t + 1$ instances of start and of
+digit clauses in $\rho_t$ moves it by $\mathrm{inc}$, writing a cell at
+$\mathrm{inc}(\mathrm{hd})$ in place of the content at its head. Of the
+cells written on it, only the one written by start is written with $\#$,
+and end and lift leave it in place; after the $b_t$ digit clauses it lies at
+$\mathrm{inc}^{b_t + 1}(\mathrm{hd})$ if $b_t < 2^n$, and it has been
+replaced otherwise. The start of $\rho_{t+1}$ reads $\#$ right at the head
+of its first tape, which is the second tape of $\rho_t$; so $b_t + 1 =
+2^n$. So every round has $2^n - 1$ digit clauses, and the second tape of
+$\rho_t$ ends with the cell written by its $i$-th digit clause at
+$\mathrm{inc}^{-i}(\mathrm{hd})$; the start of $\rho_{t+1}$ moves that tape
+by $\mathrm{inc}$, so the $i$-th digit clause of $\rho_{t+1}$ reads the
+cell written by the $i$-th digit clause of $\rho_t$. Let $v_t$ be the
+number whose binary digits, the lowest first, are the letters that the
+digit clauses of $\rho_t$ write on the second tape. The digit clauses of
+$\rho_{t+1}$ read the digits of $v_t$ right; at $\sy p_1$ they turn each
+digit $1$ into $0$ until they turn a $0$ into $1$ and pass to $\sy p_0$,
+where they copy the digits, and end needs $\sy p_0$; so they write the
+digits of $v_t + 1$, and $v_{t+1} = v_t + 1$. Around the route this gives
+$v_t = v_t + r$, which is impossible. So some read is not right, and the
+matching is solvable. Hence every matching of $\Pi_n$ is solvable, and
+$\Pi_n$ satisfies (H) on $\{\sy b\}$.
+
+\emph{The least $d$.} Let $m := 2^{2^n - 1} - 1$, and let $w$ be the word
+of $2^n$ format instances, mark, and $m$ rounds, the $t$-th of which has
+the $2^n - 1$ digit clauses that read the digits of $t - 1$ and write
+those of $t$; it is a word, as $t - 1 < m$ has a digit $0$ among its $2^n
+- 1$ digits. As $\mathrm{inc}$ is one cycle of length $2^n$, the format
+instances write $0$ in every content of the first tape, and mark replaces
+the content at its head with one written with $\#$; so the reads of the
+first round are right, and, as above, each later round reads right the
+number that the round before wrote. In every unifier of the path of $w$,
+then, the chain keeps its value at format, at mark and at each read, and
+loses one pair at each lift; so the chain of the first instance is that of
+the last below $m$ pairs with $\sy o$ on their right, and the left argument
+of the flow of $w$ has height at least $n + 5 + m$. By
+Theorem~\ref{frag:thm-shift-graded}(2), the least $d$ is at least $n + 5 +
+m = 2^{2^n - 1} + n + 4$.
+\end{proof}
+
 % ---------------------------------------------------------------------------
 \subsubsection{Row 5: pure terms}\label{frag:app-factor}
 % ---------------------------------------------------------------------------

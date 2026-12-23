@@ -560,6 +560,9 @@ label = "frag:ex-outside-cases"
 [RES-255]
 label = "frag:prop-lineage-starts"
 
+[RES-256]
+label = "frag:prop-counters"
+
 [RES-160]
 label = "focus:pattern-probe"
 

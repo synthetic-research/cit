@@ -919,11 +919,18 @@ narrows.
   answer yes for all of these?
   For shift-graded programmes, the least $d$ is the largest height of an
   argument of the flow of a word, at most $h + c\nu$
-  (Theorem~\ref{frag:thm-shift-graded}), and no bound in $h$, $c$ and the
+  (Theorem~\ref{frag:thm-shift-graded}); no bound in $h$, $c$ and the
   number of variables of each clause alone exists
-  (Example~\ref{frag:ex-chains}). Is there one polynomial in $h$ and the
-  number of all the variables, and a computable $d$ for the programmes with
-  at most two positions per index whose steps have shift-graded flows? On the
+  (Example~\ref{frag:ex-chains}), nor one polynomial in $h$ and the number
+  of all the variables, as nine clauses of height $h$ can need a least $d$
+  doubly exponential in $h$ (Proposition~\ref{frag:prop-counters}). For
+  the programmes with at most two positions per index whose steps have
+  shift-graded flows, (H) implies $\UH$
+  (Section~\ref{frag:sec-two-positions}), so the search of
+  Proposition~\ref{frag:prop-fixed-height}(3) decides (H), and when (H)
+  holds the least $d$ is found by testing $\Hd{0}, \Hd{1}, \dots$; is
+  there an explicit $d$ for them, as $h + c\nu$ is for one-symbol
+  programmes? On the
   two-clause programmes of height at most $h$ with at most $v$ variables in
   each clause, the least heights of the matchings whose graphs are cycles
   are bounded exactly when (H) implies $\UH$ there, their least upper bound
