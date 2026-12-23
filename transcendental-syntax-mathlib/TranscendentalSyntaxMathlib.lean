@@ -182,6 +182,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafFacts
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafPartition
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NegativeLeaves
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
@@ -189,6 +190,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShapeTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ShiftSystems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SlotInteractions
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Slots
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SpareClauses

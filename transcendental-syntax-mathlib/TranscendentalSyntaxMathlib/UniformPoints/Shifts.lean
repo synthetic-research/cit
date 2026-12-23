@@ -33,10 +33,16 @@ condition on them is the one that the proofs use.
   `(x + t) + (y + l)` is a sum of tests; and `x + y + κ` is a shiftable test of their tensor, as it
   meets a sum `u + v` of points in `(u + x)_R + (v + y)_{R'} + κ ∈ K_L + K_L + κ ⊆ K_L`, by
   independent parts. Only `K_L + K_L + κ ⊆ K_L` is used.
+* **Shift sets** (`IsShiftSet`, `StacksOn`, `ShiftSystem.ofStacksOn`), (H1) of the targets of
+  Theorem 5.84 at the foci of cases (1) and (3) of Lemma 5.83: a shift set, read on its scalars
+  `j E_0`, is a nonempty set `Θ` of accepted scalars closed under sums; it tolerates
+  `L_Θ = acceptedWith q Θ`, and the focus stacks on it when `L_Θ + L_Θ ⊆ L_Θ`. Then `L_Θ` and the
+  gain `0` form a unital shift system, as `K_Θ ⊆ L_Θ` (`IsShiftSet.acceptedWith_subset`).
 
-Package declarations used: `OneSetExecution`, `IsScalar`, `IsScalar.liesOn`,
-`IsScalar.noLiteralOn`, `LiesOn`, `LiesOn.add`, `LiesOn.mono`, `LiesOn.noLiteralOn`,
-`NoLiteralOn.add`, `flipSigns`, `execute_add_of_noLiteralOn'`, `isScalar_execute_add` (from
+Package declarations used: `OneSetExecution`, `IsScalar`, `IsScalar.add`, `isScalar_zero`,
+`IsScalar.liesOn`, `IsScalar.noLiteralOn`, `LiesOn`, `LiesOn.add`, `LiesOn.mono`,
+`LiesOn.noLiteralOn`, `NoLiteralOn.add`, `flipSigns`, `execute_add_of_noLiteralOn'`,
+`isScalar_execute_add` (from
 `Execution.lean`); `polarOn`, `closureOn`, `IsTight`, `IsTight.liesOn_points`,
 `IsTight.liesOn_tests`, `subset_closureOn`, `liesOn_of_mem_add` (from `Polars.lean`).
 -/
@@ -188,5 +194,70 @@ theorem Shiftable.tensor {t : Sym → Sign} {R R' : Set Sym} (hRR' : Disjoint R 
     execute_add_of_noLiteralOn' _ _ (S.isScalar_gain.noLiteralOn _),
     execute_union R R' _ _ hRR' hux hvy]
   exact S.add_add_mem _ (hx.meet S hA hu) _ (hy.meet S hB hv)
+
+/-! ## Shift sets -/
+
+section ShiftSets
+
+variable (q) in
+/-- **A shift set** of the focus `q` (Paper III at main c907da17, Section 5.5, the paragraph
+"Directions", before Lemma 5.81 (LOG-197); along `[ ]` in Section 5.4, before Lemma 5.16
+(LOG-183)), read on its scalars: a nonempty set `Θ` of scalars, closed under sums, each accepted
+by the focus. In Paper III, `Θ` is a set of numbers `j` along a configuration `E_0` without
+literals, and its scalars are the `j E_0`. The scalars that `Θ` tolerates, `L_Θ`, are those `l`
+with `q(l + j E_0)` for every `j ∈ Θ`: here `acceptedWith q Θ`. -/
+structure IsShiftSet (Θ : Set Ser) : Prop where
+  nonempty : Θ.Nonempty
+  isScalar : ∀ θ ∈ Θ, IsScalar θ
+  add_mem : ∀ θ ∈ Θ, ∀ θ' ∈ Θ, θ + θ' ∈ Θ
+  accepts : ∀ θ ∈ Θ, q θ
+
+variable (q) in
+/-- The focus **stacks** on `Θ` when the scalars that `Θ` tolerates are closed under sums,
+`L_Θ + L_Θ ⊆ L_Θ` (Paper III at main c907da17, Section 5.5, the paragraph "Directions"). -/
+def StacksOn (Θ : Set Ser) : Prop :=
+  ∀ l ∈ acceptedWith q Θ, ∀ l' ∈ acceptedWith q Θ, l + l' ∈ acceptedWith q Θ
+
+/-- `0` is tolerated by every set of accepted scalars. -/
+theorem zero_mem_acceptedWith {Θ : Set Ser} (h : ∀ θ ∈ Θ, q θ) : (0 : Ser) ∈ acceptedWith q Θ :=
+  ⟨isScalar_zero, fun θ hθ => by rw [zero_add]; exact h θ hθ⟩
+
+/-- A shift set tolerates its own scalars: `L_Θ` holds the `j E_0` for `j ∈ Θ`. -/
+theorem IsShiftSet.subset_acceptedWith {Θ : Set Ser} (hΘ : IsShiftSet q Θ) :
+    Θ ⊆ acceptedWith q Θ :=
+  fun θ hθ => ⟨hΘ.isScalar θ hθ, fun θ' hθ' => hΘ.accepts _ (hΘ.add_mem θ hθ θ' hθ')⟩
+
+/-- `K_Θ ⊆ L_Θ` (Paper III at main c907da17, the appendix proof of Lemma 5.83 (LOG-196)): a scalar
+accepted with every tolerated scalar added is accepted with every `j E_0` added. -/
+theorem IsShiftSet.acceptedWith_subset {Θ : Set Ser} (hΘ : IsShiftSet q Θ) :
+    acceptedWith q (acceptedWith q Θ) ⊆ acceptedWith q Θ :=
+  fun _ hc => ⟨hc.1, fun θ hθ => hc.2 θ (hΘ.subset_acceptedWith hθ)⟩
+
+/-- **(H1) at a focus that stacks on a shift set** (the targets of Theorem 5.84 (LOG-194); Paper
+III at main c907da17, the appendix proof of Lemma 5.83 (LOG-196), cases (1) and (3)): the scalars
+that the shift set tolerates and the gain `0` form a shift system, as `K_Θ ⊆ L_Θ` and
+`L_Θ + L_Θ ⊆ L_Θ` give `K_Θ + K_Θ ⊆ K_Θ`. -/
+def ShiftSystem.ofStacksOn {Θ : Set Ser} (hΘ : IsShiftSet q Θ) (h : StacksOn q Θ) :
+    ShiftSystem q where
+  tolerated := acceptedWith q Θ
+  gain := 0
+  nonempty := ⟨0, zero_mem_acceptedWith hΘ.accepts⟩
+  isScalar_tolerated _ hl := hl.1
+  isScalar_gain := isScalar_zero
+  add_add_mem c hc c' hc' := by
+    rw [add_zero]
+    refine ⟨hc.1.add hc'.1, fun l hl => ?_⟩
+    rw [add_assoc]
+    exact hc.2 _ (h _ (hΘ.acceptedWith_subset hc') _ hl)
+
+theorem ShiftSystem.ofStacksOn_tolerated {Θ : Set Ser} (hΘ : IsShiftSet q Θ) (h : StacksOn q Θ) :
+    (ShiftSystem.ofStacksOn hΘ h).tolerated = acceptedWith q Θ :=
+  rfl
+
+theorem ShiftSystem.ofStacksOn_unital {Θ : Set Ser} (hΘ : IsShiftSet q Θ) (h : StacksOn q Θ) :
+    (ShiftSystem.ofStacksOn hΘ h).Unital :=
+  rfl
+
+end ShiftSets
 
 end Contraction.UniformPoints
