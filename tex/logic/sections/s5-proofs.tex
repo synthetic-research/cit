@@ -1437,7 +1437,8 @@ linking with a vicious circle is not a mix net.
 \end{lemma}
 % status: by hand, proof in the paper
 
-For proof nets the first sentence is Girard's
+For proof nets, the first sentence of
+Lemma~\ref{proofs:lem:steps-correct} is Girard's
 \cite[Prop.~1]{Girard2017ProofNets}, whose proof notes that the two leaves
 of an axiom step do not form a pair, as otherwise there would be a cycle.
 Both proofs are in Appendix~\ref{proofs:app-cut}: a connective step does
@@ -1644,8 +1645,9 @@ net only when it is $\vdash \alpha^*, \alpha$, the sequent of $x : \alpha
 those of~(5) among the series without plain terms.
 
 \paragraph{The tensor.}
-With the tensor, the types gain $A \tp B$, and the terms gain pairs $t
-\otimes u$ and $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u$
+With the tensor, the types gain $A \tp B$, and the terms gain the pairs $t
+\otimes u$ and the terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ u$ of Benton, Bierman, de Paiva and Hyland
 \cite{BentonBiermanDePaivaHyland1993}. The nets of terms extend to them: a
 tensor joins the conclusions of $\nu_t$ and $\nu_u$, and a
 $\mathrm{let}$ cuts the conclusion $A \tp B$ of $\nu_t$ against the par of
@@ -1697,7 +1699,8 @@ such as $\Ffin$ and $\FGoI$, it is not one, for any \tgt\ type $A$
 (Proposition~\ref{prop:not-compact}): the wire, read as a test, passes
 every sum of a point of $A^*$ and a point of $A$, because it is a map $A
 \to A$, and it meets the wire itself in $\infty \cdot \emptyconf$, through
-the cycles of every length. Longer cycles need another test. In $(\alpha
+the cycles of every length (Lemma~\ref{interfaces:lem-wires}). Longer
+cycles need another test. In $(\alpha
 \tp \beta) \tm (\alpha^* \tp \beta^*)$, the linking that pairs $\alpha$
 with $\alpha^*$ and $\beta$ with $\beta^*$ is not a mix net either
 (Figure~\ref{fig:traps}(a)). A test that follows its cycle joins the leaves

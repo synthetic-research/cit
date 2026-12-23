@@ -1495,15 +1495,16 @@ is a mix net, and so has no vicious circle; so $c(\nu) = 0$, the normal
 form is $\nu^\circ$, and by~(1) the execution is its series. If $\nu$ is a
 proof net, so is $\nu^\circ$, by the same lemma.
 
-(3) Let $f$ and $g$ be the series of proof nets $\lambda_1$ of $\vdash
-\Gamma, C$ and $\lambda_2$ of $\vdash C^*, \Delta$. Their cut $\nu$ is a
-proof net, its series is $f + g$ and its execution $(f + g)_{R_C} = g \circ
+(3) Let $f$ and $g$ be the series of proof nets of $\vdash \Gamma, C$ and
+of $\vdash C^*, \Delta$. Their cut $\nu$ is a proof net, its series is $f
++ g$ and its execution $(f + g)_{R_C} = g \circ
 f$ (Section~\ref{proofs:sec:cut}); by~(2), this is the series of its normal
 form, a proof net of $\vdash \Gamma, \Delta$. The same argument applies to
 mix nets. \qed
 
 \paragraph{Proof of Remark~\ref{proofs:rem:cut-uniform}.}
-At the first two foci and kinds, $f$ and $g$ are the series of proof nets
+At a focus that accepts $\emptyconf$, with \compat\ types, and at $\Fe$,
+with \intv\ types, $f$ and $g$ are the series of proof nets
 (Theorem~\ref{thm:later}(3) and~(4)), unique as a series is the series of
 at most one linking. By Theorem~\ref{proofs:thm:cut-execution}(3), $g \circ
 f$ is the series of the normal form of their cut, a proof net of $\vdash
@@ -1723,11 +1724,12 @@ $\vdash \Gamma^*, B$ the number is $1$, so a switching graph that is a
 forest is a tree. \qed
 
 \paragraph{The tensor.}
-The terms $t \otimes u$ have the type $A \tp B$, for $t : A$ and $u : B$
-with disjoint contexts, and the terms $\mathrm{let}\ t\ \mathrm{be}\ y
-\otimes z\ \mathrm{in}\ u$ the type $C$, for $t : A \tp B$ and $\Delta, y :
-A, z : B \vdash u : C$ with $\Delta$ disjoint from the context of $t$
-\cite{BentonBiermanDePaivaHyland1993}. Let $g_0 : (\alpha \tp \beta)
+In the calculus of Benton, Bierman, de Paiva and Hyland
+\cite{BentonBiermanDePaivaHyland1993}, the terms $t \otimes u$ have the
+type $A \tp B$, for $t : A$ and $u : B$ with disjoint contexts, and the
+terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u$ the type
+$C$, for $t : A \tp B$ and $\Delta, y : A, z : B \vdash u : C$ with $\Delta$
+disjoint from the context of $t$. Let $g_0 : (\alpha \tp \beta)
 \multimap \gamma$ and $g_1 : \alpha \tp \beta$ be variables, and consider
 the terms $g_0\,g_1$ and $\mathrm{let}\ g_1\ \mathrm{be}\ y \otimes z\
 \mathrm{in}\ g_0\,(y \otimes z)$ of Section~\ref{proofs:sec:linear}.
@@ -1763,9 +1765,10 @@ and substituting a term for a variable substitutes its denotation. So an
 equation between denotations holds in every context, and the $\beta$-law
 and the $\eta$-law of $\multimap$ hold. So do the $\beta$-law of the
 tensor, as $\varepsilon \cdot v = v$, its local $\eta$-law, as $m \cdot
-(\varepsilon, (a, b)) = (m, (a, b))$, and the two conversions of Benton,
-Bierman, de Paiva and Hyland's Figure~6 that involve only the tensor and
-linear implication \cite[Fig.~6]{BentonBiermanDePaivaHyland1993},
+(\varepsilon, (a, b)) = (m, (a, b))$, and, among the conversions of
+Benton, Bierman, de Paiva and Hyland
+\cite[Fig.~6]{BentonBiermanDePaivaHyland1993}, the two that involve only
+the tensor and linear implication,
 \begin{leftdisplay}
 &(\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u)\,v =
   \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ (u\,v),\\
