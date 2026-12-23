@@ -638,7 +638,8 @@ programmes.
   cycles of 2n pairs with 3 <= n <= 40, the staircases T_1 to T_12 and
   the 923 relations with nested rows within six rows and six columns
   (the r longest rows, for a best r, and the other pairs column by
-  column, with every gap in x_+), T_5' of `types:prop-seven-tests` (its
+  column, with every gap in x_+; for the staircases also their n rows,
+  with every gap in x_+), T_5' of `types:prop-seven-tests` (its
   five rows, with the gaps in the tests of the rows 2 to 4), the tree Y_7 of
   `types:prop-assignment-numbers`(1), the relation of
   `types:thm-spider` and the tree of nine pairs that contains it: the

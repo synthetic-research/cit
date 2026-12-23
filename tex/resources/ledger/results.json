@@ -7078,7 +7078,7 @@
     {
      "file": "sections/app-proofs-types.tex",
      "line": 241,
-     "end_line": 945
+     "end_line": 946
     }
    ],
    "cites": [
@@ -7097,7 +7097,7 @@
     "types:prop-dual-atoms"
    ],
    "fingerprint": "b032b56fc2fa6eb8",
-   "proof_fingerprint": "78ffc6fd822e5a3b",
+   "proof_fingerprint": "2d852b031e018f5b",
    "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$, with $R = \\{\\sy a\\}$ and $S = \\{\\sy b\\}$,\n  both with the sign $+$, some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At each of these foci, both types have\n  points with literals; at $\\Fone$ and $\\Fe$, every point of either type\n  has one.\n\\end{enumerate}",
    "checks": []
   },
@@ -7195,8 +7195,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 947,
-     "end_line": 1055
+     "line": 948,
+     "end_line": 1056
     }
    ],
    "cites": [
@@ -7233,8 +7233,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1057,
-     "end_line": 1159
+     "line": 1058,
+     "end_line": 1160
     }
    ],
    "cites": [
@@ -7299,8 +7299,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1161,
-     "end_line": 1202
+     "line": 1162,
+     "end_line": 1203
     }
    ],
    "cites": [
@@ -7380,8 +7380,8 @@
     },
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1204,
-     "end_line": 1295
+     "line": 1205,
+     "end_line": 1296
     }
    ],
    "cites": [
@@ -8000,8 +8000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 4179,
-     "end_line": 4240
+     "line": 4180,
+     "end_line": 4241
     }
    ],
    "cites": [],
@@ -9430,8 +9430,8 @@
    "title": "Propagation",
    "label": "types:lem-propagation",
    "file": "sections/app-proofs-types.tex",
-   "line": 1082,
-   "end_line": 1089,
+   "line": 1083,
+   "end_line": 1090,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9440,8 +9440,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1092,
-     "end_line": 1114
+     "line": 1093,
+     "end_line": 1115
     }
    ],
    "cites": [
@@ -9462,8 +9462,8 @@
    "title": "Covering conditions",
    "label": "types:lem-covering",
    "file": "sections/app-proofs-types.tex",
-   "line": 1312,
-   "end_line": 1333,
+   "line": 1313,
+   "end_line": 1334,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9472,8 +9472,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1336,
-     "end_line": 1410
+     "line": 1337,
+     "end_line": 1411
     }
    ],
    "cites": [
@@ -9497,8 +9497,8 @@
    "title": "Transport cones",
    "label": "types:lem-transport",
    "file": "sections/app-proofs-types.tex",
-   "line": 1412,
-   "end_line": 1437,
+   "line": 1413,
+   "end_line": 1438,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9507,8 +9507,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1440,
-     "end_line": 1501
+     "line": 1441,
+     "end_line": 1502
     }
    ],
    "cites": [],
@@ -9527,8 +9527,8 @@
    "title": "Weights",
    "label": "types:lem-weights",
    "file": "sections/app-proofs-types.tex",
-   "line": 1808,
-   "end_line": 1851,
+   "line": 1809,
+   "end_line": 1852,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9537,8 +9537,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1854,
-     "end_line": 1929
+     "line": 1855,
+     "end_line": 1930
     }
    ],
    "cites": [
@@ -9564,8 +9564,8 @@
    "title": "All pairs",
    "label": "types:lem-all-pairs",
    "file": "sections/app-proofs-types.tex",
-   "line": 1933,
-   "end_line": 1950,
+   "line": 1934,
+   "end_line": 1951,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9574,8 +9574,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1953,
-     "end_line": 1965
+     "line": 1954,
+     "end_line": 1966
     }
    ],
    "cites": [],
@@ -9597,8 +9597,8 @@
    "title": "Rank one",
    "label": "types:lem-rank-one",
    "file": "sections/app-proofs-types.tex",
-   "line": 2026,
-   "end_line": 2052,
+   "line": 2027,
+   "end_line": 2053,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9607,8 +9607,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2055,
-     "end_line": 2114
+     "line": 2056,
+     "end_line": 2115
     }
    ],
    "cites": [
@@ -9632,8 +9632,8 @@
    "title": "Surgery",
    "label": "types:lem-surgery",
    "file": "sections/app-proofs-types.tex",
-   "line": 2134,
-   "end_line": 2144,
+   "line": 2135,
+   "end_line": 2145,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9642,8 +9642,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2147,
-     "end_line": 2178
+     "line": 2148,
+     "end_line": 2179
     }
    ],
    "cites": [],
@@ -9664,8 +9664,8 @@
    "title": "Hub side",
    "label": "types:lem-hub-side",
    "file": "sections/app-proofs-types.tex",
-   "line": 2180,
-   "end_line": 2205,
+   "line": 2181,
+   "end_line": 2206,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9674,8 +9674,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2208,
-     "end_line": 2270
+     "line": 2209,
+     "end_line": 2271
     }
    ],
    "cites": [
@@ -9700,8 +9700,8 @@
    "title": "Assignments",
    "label": "types:prop-assignments",
    "file": "sections/app-proofs-types.tex",
-   "line": 2471,
-   "end_line": 2492,
+   "line": 2472,
+   "end_line": 2493,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9710,8 +9710,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2495,
-     "end_line": 2532
+     "line": 2496,
+     "end_line": 2533
     }
    ],
    "cites": [
@@ -9739,8 +9739,8 @@
    "title": "Chain bases",
    "label": "types:lem-chain-bases",
    "file": "sections/app-proofs-types.tex",
-   "line": 2560,
-   "end_line": 2578,
+   "line": 2561,
+   "end_line": 2579,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9749,8 +9749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2581,
-     "end_line": 2631
+     "line": 2582,
+     "end_line": 2632
     }
    ],
    "cites": [
@@ -9776,8 +9776,8 @@
    "title": "Line covers",
    "label": "types:lem-line-covers",
    "file": "sections/app-proofs-types.tex",
-   "line": 2633,
-   "end_line": 2640,
+   "line": 2634,
+   "end_line": 2641,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9786,8 +9786,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2643,
-     "end_line": 2674
+     "line": 2644,
+     "end_line": 2675
     }
    ],
    "cites": [
@@ -9809,8 +9809,8 @@
    "title": "Cover numbers",
    "label": "types:lem-cover-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 2946,
-   "end_line": 2972,
+   "line": 2947,
+   "end_line": 2973,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9819,8 +9819,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2975,
-     "end_line": 3070
+     "line": 2976,
+     "end_line": 3071
     }
    ],
    "cites": [
@@ -9841,8 +9841,8 @@
    "title": "Assignment numbers",
    "label": "types:prop-assignment-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 3141,
-   "end_line": 3154,
+   "line": 3142,
+   "end_line": 3155,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9851,8 +9851,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3157,
-     "end_line": 3266
+     "line": 3158,
+     "end_line": 3267
     }
    ],
    "cites": [
@@ -9876,8 +9876,8 @@
    "title": "The Heawood relation",
    "label": "types:rem-heawood",
    "file": "sections/app-proofs-types.tex",
-   "line": 3283,
-   "end_line": 3303,
+   "line": 3284,
+   "end_line": 3304,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9904,8 +9904,8 @@
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
-   "line": 3353,
-   "end_line": 3388,
+   "line": 3354,
+   "end_line": 3389,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9914,8 +9914,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3391,
-     "end_line": 3519
+     "line": 3392,
+     "end_line": 3520
     }
    ],
    "cites": [
@@ -9941,8 +9941,8 @@
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
-   "line": 3521,
-   "end_line": 3544,
+   "line": 3522,
+   "end_line": 3545,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9951,8 +9951,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3547,
-     "end_line": 3588
+     "line": 3548,
+     "end_line": 3589
     }
    ],
    "cites": [
@@ -10065,8 +10065,8 @@
   },
   {
    "file": "sections/app-proofs-types.tex",
-   "line": 3268,
-   "end_line": 3279,
+   "line": 3269,
+   "end_line": 3280,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "other",

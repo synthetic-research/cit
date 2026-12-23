@@ -269,22 +269,22 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-156](#res-156) | Lemma A.37 | Monotone runs | by hand |  | [sections/app-proofs-fragments.tex:5372](../sections/app-proofs-fragments.tex#L5372) |
 | [RES-232](#res-232) | Lemma A.38 | Bounded walks | by hand |  | [sections/app-proofs-fragments.tex:5399](../sections/app-proofs-fragments.tex#L5399) |
 | [RES-118](#res-118) | Lemma A.39 | Extension | by hand |  | [sections/app-proofs-types.tex:506](../sections/app-proofs-types.tex#L506) |
-| [RES-191](#res-191) | Lemma A.40 | Propagation | by hand |  | [sections/app-proofs-types.tex:1082](../sections/app-proofs-types.tex#L1082) |
-| [RES-192](#res-192) | Lemma A.41 | Covering conditions | by hand |  | [sections/app-proofs-types.tex:1312](../sections/app-proofs-types.tex#L1312) |
-| [RES-193](#res-193) | Lemma A.42 | Transport cones | by hand |  | [sections/app-proofs-types.tex:1412](../sections/app-proofs-types.tex#L1412) |
-| [RES-194](#res-194) | Lemma A.43 | Weights | by hand |  | [sections/app-proofs-types.tex:1808](../sections/app-proofs-types.tex#L1808) |
-| [RES-203](#res-203) | Lemma A.44 | All pairs | by hand |  | [sections/app-proofs-types.tex:1933](../sections/app-proofs-types.tex#L1933) |
-| [RES-204](#res-204) | Lemma A.45 | Rank one | by hand |  | [sections/app-proofs-types.tex:2026](../sections/app-proofs-types.tex#L2026) |
-| [RES-205](#res-205) | Lemma A.46 | Surgery | by hand |  | [sections/app-proofs-types.tex:2134](../sections/app-proofs-types.tex#L2134) |
-| [RES-206](#res-206) | Lemma A.47 | Hub side | by hand |  | [sections/app-proofs-types.tex:2180](../sections/app-proofs-types.tex#L2180) |
-| [RES-263](#res-263) | Proposition A.48 | Assignments | by hand |  | [sections/app-proofs-types.tex:2471](../sections/app-proofs-types.tex#L2471) |
-| [RES-305](#res-305) | Lemma A.49 | Chain bases | by hand |  | [sections/app-proofs-types.tex:2560](../sections/app-proofs-types.tex#L2560) |
-| [RES-306](#res-306) | Lemma A.50 | Line covers | by hand |  | [sections/app-proofs-types.tex:2633](../sections/app-proofs-types.tex#L2633) |
-| [RES-262](#res-262) | Lemma A.51 | Cover numbers | by hand |  | [sections/app-proofs-types.tex:2946](../sections/app-proofs-types.tex#L2946) |
-| [RES-264](#res-264) | Proposition A.52 | Assignment numbers | by hand |  | [sections/app-proofs-types.tex:3141](../sections/app-proofs-types.tex#L3141) |
-| [RES-265](#res-265) | Remark A.53 | The Heawood relation | by hand |  | [sections/app-proofs-types.tex:3283](../sections/app-proofs-types.tex#L3283) |
-| [RES-208](#res-208) | Lemma A.54 | Survival | by hand |  | [sections/app-proofs-types.tex:3353](../sections/app-proofs-types.tex#L3353) |
-| [RES-209](#res-209) | Lemma A.55 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:3521](../sections/app-proofs-types.tex#L3521) |
+| [RES-191](#res-191) | Lemma A.40 | Propagation | by hand |  | [sections/app-proofs-types.tex:1083](../sections/app-proofs-types.tex#L1083) |
+| [RES-192](#res-192) | Lemma A.41 | Covering conditions | by hand |  | [sections/app-proofs-types.tex:1313](../sections/app-proofs-types.tex#L1313) |
+| [RES-193](#res-193) | Lemma A.42 | Transport cones | by hand |  | [sections/app-proofs-types.tex:1413](../sections/app-proofs-types.tex#L1413) |
+| [RES-194](#res-194) | Lemma A.43 | Weights | by hand |  | [sections/app-proofs-types.tex:1809](../sections/app-proofs-types.tex#L1809) |
+| [RES-203](#res-203) | Lemma A.44 | All pairs | by hand |  | [sections/app-proofs-types.tex:1934](../sections/app-proofs-types.tex#L1934) |
+| [RES-204](#res-204) | Lemma A.45 | Rank one | by hand |  | [sections/app-proofs-types.tex:2027](../sections/app-proofs-types.tex#L2027) |
+| [RES-205](#res-205) | Lemma A.46 | Surgery | by hand |  | [sections/app-proofs-types.tex:2135](../sections/app-proofs-types.tex#L2135) |
+| [RES-206](#res-206) | Lemma A.47 | Hub side | by hand |  | [sections/app-proofs-types.tex:2181](../sections/app-proofs-types.tex#L2181) |
+| [RES-263](#res-263) | Proposition A.48 | Assignments | by hand |  | [sections/app-proofs-types.tex:2472](../sections/app-proofs-types.tex#L2472) |
+| [RES-305](#res-305) | Lemma A.49 | Chain bases | by hand |  | [sections/app-proofs-types.tex:2561](../sections/app-proofs-types.tex#L2561) |
+| [RES-306](#res-306) | Lemma A.50 | Line covers | by hand |  | [sections/app-proofs-types.tex:2634](../sections/app-proofs-types.tex#L2634) |
+| [RES-262](#res-262) | Lemma A.51 | Cover numbers | by hand |  | [sections/app-proofs-types.tex:2947](../sections/app-proofs-types.tex#L2947) |
+| [RES-264](#res-264) | Proposition A.52 | Assignment numbers | by hand |  | [sections/app-proofs-types.tex:3142](../sections/app-proofs-types.tex#L3142) |
+| [RES-265](#res-265) | Remark A.53 | The Heawood relation | by hand |  | [sections/app-proofs-types.tex:3284](../sections/app-proofs-types.tex#L3284) |
+| [RES-208](#res-208) | Lemma A.54 | Survival | by hand |  | [sections/app-proofs-types.tex:3354](../sections/app-proofs-types.tex#L3354) |
+| [RES-209](#res-209) | Lemma A.55 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:3522](../sections/app-proofs-types.tex#L3522) |
 
 ## Entries
 
@@ -5817,12 +5817,12 @@ points of disjoint interfaces $R$ and $S$.
 <a id="res-091"></a>
 
 - Label `thm:finite-presentations`; [sections/s8-types.tex:433–456](../sections/s8-types.tex#L433); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/app-proofs-types.tex:241–945](../sections/app-proofs-types.tex#L241).
+- Proofs: [sections/app-proofs-types.tex:241–946](../sections/app-proofs-types.tex#L241).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.4](#res-089), [Lemma 4.1](#res-019), [Lemma 8.9](#res-093), [Lemma 8.8](#res-092), [Lemma A.39](#res-118).
 - Cites sections: `types:app-tensor`, `types:sec-presentations`, `sec:types`.
 - Cited by: [Proposition 8.10](#res-119).
-- Fingerprint `b032b56fc2fa6eb8`, proofs `78ffc6fd822e5a3b`.
+- Fingerprint `b032b56fc2fa6eb8`, proofs `2d852b031e018f5b`.
 
 ```latex
 Work as in Theorem~\ref{thm:infinite-bases}, and let $R$ and $S$ be
@@ -5891,7 +5891,7 @@ $p(\emptyconf) > 0$, or $x(\emptyconf) > 0$, or $C(p) \cap C(x) \ne
 <a id="res-119"></a>
 
 - Label `types:prop-dual-atoms`; [sections/s8-types.tex:696–704](../sections/s8-types.tex#L696); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/app-proofs-types.tex:947–1055](../sections/app-proofs-types.tex#L947).
+- Proofs: [sections/app-proofs-types.tex:948–1056](../sections/app-proofs-types.tex#L948).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093), [Lemma 8.6](#res-302), [Theorem 8.7](#res-091).
 - Cites sections: `types:app-tensor`, `types:sec-bases`, `types:sec-tensors`.
@@ -5912,7 +5912,7 @@ exactly when no atom occurs dualised in it.
 <a id="res-180"></a>
 
 - Label `types:prop-units`; [sections/s8-types.tex:748–757](../sections/s8-types.tex#L748); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/app-proofs-types.tex:1057–1159](../sections/app-proofs-types.tex#L1057).
+- Proofs: [sections/app-proofs-types.tex:1058–1160](../sections/app-proofs-types.tex#L1058).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.14](#res-095), [Lemma 8.9](#res-093), [Theorem 8.13](#res-094).
 - Cites sections: `types:app-dual-atoms`.
@@ -5958,7 +5958,7 @@ so $\tn_\foc(U \tp V) \le \tn_\foc(U) + \tn_\foc(V) + 1$.
 <a id="res-094"></a>
 
 - Label `types:order-fset`; [sections/s8-types.tex:843–862](../sections/s8-types.tex#L843); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/app-proofs-types.tex:1161–1202](../sections/app-proofs-types.tex#L1161).
+- Proofs: [sections/app-proofs-types.tex:1162–1203](../sections/app-proofs-types.tex#L1162).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093).
 - Cites sections: `sec:focus`.
@@ -6011,7 +6011,7 @@ $\tn_{\Fset}(\cl\eqto{v}) \ge m$.
 <a id="res-096"></a>
 
 - Label `types:thm-bases-fset`; [sections/s8-types.tex:930–950](../sections/s8-types.tex#L930); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:953–963](../sections/s8-types.tex#L953), [sections/app-proofs-types.tex:1204–1295](../sections/app-proofs-types.tex#L1204).
+- Proofs: [sections/s8-types.tex:953–963](../sections/s8-types.tex#L953), [sections/app-proofs-types.tex:1205–1296](../sections/app-proofs-types.tex#L1205).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.41](#res-192), [Theorem 8.13](#res-094), [Lemma 8.9](#res-093), [Theorem 8.18](#res-183), [Lemma 8.14](#res-095).
 - Cites sections: `sec:focus`, `types:app-weight-at-empty`, `types:sec-bases-fset`.
@@ -6608,7 +6608,7 @@ Fix one of the five foci.
 <a id="res-098"></a>
 
 - Label `types:undecidable-equality`; [sections/s8-types.tex:1980–2001](../sections/s8-types.tex#L1980); Section 8.10 (Undecidable point equality).
-- Proofs: [sections/app-proofs-types.tex:4179–4240](../sections/app-proofs-types.tex#L4179).
+- Proofs: [sections/app-proofs-types.tex:4180–4241](../sections/app-proofs-types.tex#L4180).
 - Status: by hand, proof in the paper
 - Fingerprint `97d9d280f6dac78a`, proofs `840560a068f82a67`.
 
@@ -7461,8 +7461,8 @@ tests $y_j$.
 
 <a id="res-191"></a>
 
-- Label `types:lem-propagation`; [sections/app-proofs-types.tex:1082–1089](../sections/app-proofs-types.tex#L1082); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1092–1114](../sections/app-proofs-types.tex#L1092).
+- Label `types:lem-propagation`; [sections/app-proofs-types.tex:1083–1090](../sections/app-proofs-types.tex#L1083); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1093–1115](../sections/app-proofs-types.tex#L1093).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093).
 - Fingerprint `69dc279d681447b5`, proofs `bdef05197c79e420`.
@@ -7480,8 +7480,8 @@ same vectors on the coordinates of $S$ as $\mathcal{C}(X)$.
 
 <a id="res-192"></a>
 
-- Label `types:lem-covering`; [sections/app-proofs-types.tex:1312–1333](../sections/app-proofs-types.tex#L1312); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1336–1410](../sections/app-proofs-types.tex#L1336).
+- Label `types:lem-covering`; [sections/app-proofs-types.tex:1313–1334](../sections/app-proofs-types.tex#L1313); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1337–1411](../sections/app-proofs-types.tex#L1337).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.13](#res-094), [Lemma 8.9](#res-093).
 - Cited by: [Theorem 8.15](#res-096).
@@ -7514,8 +7514,8 @@ X$ has $D(x^+)$ disjoint from the linear span of $K$.
 
 <a id="res-193"></a>
 
-- Label `types:lem-transport`; [sections/app-proofs-types.tex:1412–1437](../sections/app-proofs-types.tex#L1412); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1440–1501](../sections/app-proofs-types.tex#L1440).
+- Label `types:lem-transport`; [sections/app-proofs-types.tex:1413–1438](../sections/app-proofs-types.tex#L1413); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1441–1502](../sections/app-proofs-types.tex#L1441).
 - Status: by hand, proof in the paper
 - Fingerprint `03d635b9c8ee3800`, proofs `0b75c30c9ecd0750`.
 
@@ -7550,8 +7550,8 @@ $S$ of vertices.
 
 <a id="res-194"></a>
 
-- Label `types:lem-weights`; [sections/app-proofs-types.tex:1808–1851](../sections/app-proofs-types.tex#L1808); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1854–1929](../sections/app-proofs-types.tex#L1854).
+- Label `types:lem-weights`; [sections/app-proofs-types.tex:1809–1852](../sections/app-proofs-types.tex#L1809); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1855–1930](../sections/app-proofs-types.tex#L1855).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.21](#res-186), [Lemma 2.9](#res-010).
 - Cited by: [Proposition A.48](#res-263), [Lemma A.49](#res-305), [Lemma A.54](#res-208).
@@ -7606,8 +7606,8 @@ $\emptyconf + w f_{cd}$, at which the weight at $\emptyconf$ is positive.
 
 <a id="res-203"></a>
 
-- Label `types:lem-all-pairs`; [sections/app-proofs-types.tex:1933–1950](../sections/app-proofs-types.tex#L1933); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1953–1965](../sections/app-proofs-types.tex#L1953).
+- Label `types:lem-all-pairs`; [sections/app-proofs-types.tex:1934–1951](../sections/app-proofs-types.tex#L1934); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1954–1966](../sections/app-proofs-types.tex#L1954).
 - Status: by hand, proof in the paper
 - Cited by: [Remark 8.16](#res-202), [Lemma A.49](#res-305).
 - Fingerprint `4d60af216ad8999a`, proofs `ee0ac10b4aeab945`.
@@ -7635,8 +7635,8 @@ $Z(\sum_{p, q} w_{pq}\, \alpha_p \beta_q, \varphi A B) = \sum_{n \ge 0}
 
 <a id="res-204"></a>
 
-- Label `types:lem-rank-one`; [sections/app-proofs-types.tex:2026–2052](../sections/app-proofs-types.tex#L2026); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2055–2114](../sections/app-proofs-types.tex#L2055).
+- Label `types:lem-rank-one`; [sections/app-proofs-types.tex:2027–2053](../sections/app-proofs-types.tex#L2027); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2056–2115](../sections/app-proofs-types.tex#L2056).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: species_check.py
 - Cites: [Lemma 8.21](#res-186).
 - Cited by: [Lemma A.47](#res-206), [Lemma A.54](#res-208).
@@ -7674,8 +7674,8 @@ $[0, \infty)$, and $\Psi$, $\xi$, $\eta$ and $J$ as above.
 
 <a id="res-205"></a>
 
-- Label `types:lem-surgery`; [sections/app-proofs-types.tex:2134–2144](../sections/app-proofs-types.tex#L2134); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2147–2178](../sections/app-proofs-types.tex#L2147).
+- Label `types:lem-surgery`; [sections/app-proofs-types.tex:2135–2145](../sections/app-proofs-types.tex#L2135); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2148–2179](../sections/app-proofs-types.tex#L2148).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma A.47](#res-206).
 - Fingerprint `3d9b0b3927496438`, proofs `7a229471c4455452`.
@@ -7696,8 +7696,8 @@ Let $x$ pass $v$ at $\Ffin$.
 
 <a id="res-206"></a>
 
-- Label `types:lem-hub-side`; [sections/app-proofs-types.tex:2180–2205](../sections/app-proofs-types.tex#L2180); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2208–2270](../sections/app-proofs-types.tex#L2208).
+- Label `types:lem-hub-side`; [sections/app-proofs-types.tex:2181–2206](../sections/app-proofs-types.tex#L2181); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2209–2271](../sections/app-proofs-types.tex#L2209).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.31](#res-200), [Lemma A.45](#res-204), [Lemma A.46](#res-205).
 - Cited by: [Lemma A.54](#res-208).
@@ -7734,8 +7734,8 @@ for a column $j'$ let $K_{j'}$ be the same at $\sy b^-(d_{j'})$.
 
 <a id="res-263"></a>
 
-- Label `types:prop-assignments`; [sections/app-proofs-types.tex:2471–2492](../sections/app-proofs-types.tex#L2471); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2495–2532](../sections/app-proofs-types.tex#L2495).
+- Label `types:prop-assignments`; [sections/app-proofs-types.tex:2472–2493](../sections/app-proofs-types.tex#L2472); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2496–2533](../sections/app-proofs-types.tex#L2496).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py
 - Cites: [Theorem 8.22](#res-187), [Proposition 8.25](#res-198), [Lemma A.43](#res-194), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197).
 - Cited by: [Proposition A.52](#res-264), [Remark A.53](#res-265).
@@ -7768,8 +7768,8 @@ and $\mathrm{lb}_2(E') \le \mathrm{lb}_2(E)$ for every nonempty $E'
 
 <a id="res-305"></a>
 
-- Label `types:lem-chain-bases`; [sections/app-proofs-types.tex:2560–2578](../sections/app-proofs-types.tex#L2560); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2581–2631](../sections/app-proofs-types.tex#L2581).
+- Label `types:lem-chain-bases`; [sections/app-proofs-types.tex:2561–2579](../sections/app-proofs-types.tex#L2561); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2582–2632](../sections/app-proofs-types.tex#L2582).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187), [Lemma A.44](#res-203), [Lemma A.43](#res-194).
 - Cited by: [Lemma A.50](#res-306), [Proposition A.52](#res-264).
@@ -7799,8 +7799,8 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with a placement.
 
 <a id="res-306"></a>
 
-- Label `types:lem-line-covers`; [sections/app-proofs-types.tex:2633–2640](../sections/app-proofs-types.tex#L2633); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2643–2674](../sections/app-proofs-types.tex#L2643).
+- Label `types:lem-line-covers`; [sections/app-proofs-types.tex:2634–2641](../sections/app-proofs-types.tex#L2634); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2644–2675](../sections/app-proofs-types.tex#L2644).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187), [Lemma A.49](#res-305).
 - Fingerprint `4451ab31669faccd`, proofs `80f14bef1f618580`.
@@ -7818,8 +7818,8 @@ of pairs. Then
 
 <a id="res-262"></a>
 
-- Label `types:lem-cover-numbers`; [sections/app-proofs-types.tex:2946–2972](../sections/app-proofs-types.tex#L2946); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2975–3070](../sections/app-proofs-types.tex#L2975).
+- Label `types:lem-cover-numbers`; [sections/app-proofs-types.tex:2947–2973](../sections/app-proofs-types.tex#L2947); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2976–3071](../sections/app-proofs-types.tex#L2976).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py
 - Cites: [Corollary 8.24](#res-197).
 - Fingerprint `11e1d3f0594d1311`, proofs `4fd6b320cbaea6cc`.
@@ -7856,8 +7856,8 @@ Let $E$ be a finite nonempty set of pairs, with $m$ rows and $n$ columns.
 
 <a id="res-264"></a>
 
-- Label `types:prop-assignment-numbers`; [sections/app-proofs-types.tex:3141–3154](../sections/app-proofs-types.tex#L3141); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3157–3266](../sections/app-proofs-types.tex#L3157).
+- Label `types:prop-assignment-numbers`; [sections/app-proofs-types.tex:3142–3155](../sections/app-proofs-types.tex#L3142); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3158–3267](../sections/app-proofs-types.tex#L3158).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py, designs.py
 - Cites: [Theorem 8.22](#res-187), [Proposition 8.26](#res-199), [Proposition A.48](#res-263), [Lemma A.49](#res-305).
 - Fingerprint `4e90d755017dab03`, proofs `7bbf84e470b56325`.
@@ -7880,7 +7880,7 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
 
 <a id="res-265"></a>
 
-- Label `types:rem-heawood`; [sections/app-proofs-types.tex:3283–3303](../sections/app-proofs-types.tex#L3283); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Label `types:rem-heawood`; [sections/app-proofs-types.tex:3284–3304](../sections/app-proofs-types.tex#L3284); Section A.7 (Proofs for Section~\ref{sec:types}).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py; lb(H) = 4 and the lower bound 5 by hand, cov(H) = 4, lb2(H) = 6 and the lower bound 6 by the script only
 - Cites: [Theorem 8.29](#res-207), [Proposition 8.25](#res-198), [Proposition A.48](#res-263).
 - Fingerprint `79eb1bbcd225074c`.
@@ -7911,8 +7911,8 @@ is at least $6$, two above $\mathrm{lb}(H)$. Its exact value is open.
 
 <a id="res-208"></a>
 
-- Label `types:lem-survival`; [sections/app-proofs-types.tex:3353–3388](../sections/app-proofs-types.tex#L3353); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3391–3519](../sections/app-proofs-types.tex#L3391).
+- Label `types:lem-survival`; [sections/app-proofs-types.tex:3354–3389](../sections/app-proofs-types.tex#L3354); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3392–3520](../sections/app-proofs-types.tex#L3392).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.43](#res-194), [Lemma A.45](#res-204), [Theorem 8.23](#res-196), [Lemma A.47](#res-206).
 - Cited by: [Lemma A.55](#res-209).
@@ -7959,8 +7959,8 @@ columns, and $S$ and $K$ exchanged.
 
 <a id="res-209"></a>
 
-- Label `types:lem-sealed`; [sections/app-proofs-types.tex:3521–3544](../sections/app-proofs-types.tex#L3521); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3547–3588](../sections/app-proofs-types.tex#L3547).
+- Label `types:lem-sealed`; [sections/app-proofs-types.tex:3522–3545](../sections/app-proofs-types.tex#L3522); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3548–3589](../sections/app-proofs-types.tex#L3548).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.54](#res-208).
 - Fingerprint `df0ccb983ed27c75`, proofs `57f6b6e389db6af6`.
@@ -8152,9 +8152,9 @@ lines of the Fano plane, with $21$ pairs and $\mathrm{lb}(E) = 4$, a
 complete search finds it to be $6 = 2 + \mathrm{cov}(E)$.
 ```
 
-### sections/app-proofs-types.tex:3268
+### sections/app-proofs-types.tex:3269
 
-- [sections/app-proofs-types.tex:3268–3279](../sections/app-proofs-types.tex#L3268); Section A.7 (Proofs for Section~\ref{sec:types}).
+- [sections/app-proofs-types.tex:3269–3280](../sections/app-proofs-types.tex#L3269); Section A.7 (Proofs for Section~\ref{sec:types}).
 - Status: computed, Appendix \ref{app:checks}: assignments.py, exclusion.py, census.py; the assignment number of the relation of nine pairs by the script only
 - Fingerprint `2dee50b1867cdf42`.
 
