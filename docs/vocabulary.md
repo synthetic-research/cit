@@ -287,7 +287,8 @@ Each word keeps one sense. The table says which, and what the other senses becom
 | frame | Paper I's frame (question 5) | IV's frames: **layer**; F5's frame: **system without symbols**; Lean `WeightedHiding.Frame`: described |
 | module | the **module law** | Paper I's modules: "programmes with private symbols"; Lean files stay "modules" in Lean's own sense |
 | support | the standard sense: where something is nonzero, as in \|m\| | the law: **the literal law** |
-| gluing | Hyland and Schalk's **double glueing**, named once | Γ[δ] and expansion: **insertion**; sums: **sum** |
+| gluing | Hyland and Schalk's **double glueing**, named once | Γ[δ] and expansion: **insertion**; sums: **sum**; sums of monoids over one element: **sum over d** |
+| sum over d | H is the **sum** of H₁ and H₂ **over d** when the Hilbert basis of H splits into two nonempty sets that generate H₁ and H₂, d ≠ 0 lies in both, and the groups of H₁ and H₂ meet in ℤd (II Section 3.6, the prose definition before Thm 3.35 (ALG-300)) | gluing (García Sánchez, Ojeda and Rosales), named once |
 | cap | a clause that closes off one position (Papers I, III and IV) | III's cap_R and cup_R: **the counit and unit of the duality** |
 | renaming | renaming variables | symbols: **symbol map** |
 | normal form | the result of normalisation, in the sources | masking: **unmasked part**; IV's N_φ: **unmasked part at φ**; the others are described |
