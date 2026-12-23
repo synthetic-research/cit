@@ -288,54 +288,54 @@ variable (A : Symbol → Prop)
 
 include he hs in
 theorem coarse_accepted (δ : Interaction I)
-    (h : (EnrichedObject.embed P).Accepted A δ) :
-    (EnrichedObject.embed Q).Accepted A (δ.reindex e) :=
-  EnrichedObject.accepted_embed.mpr
+    (h : (Programme.embed P).Accepted A δ) :
+    (Programme.embed Q).Accepted A (δ.reindex e) :=
+  Programme.accepted_embed.mpr
     ((Interaction.accepted_reindex_iff he hs A .maximal δ).mpr
-      (EnrichedObject.accepted_embed.mp h))
+      (Programme.accepted_embed.mp h))
 
 include he hs in
 /-- Forget the refined source labels on the actual execution
 quotient. Surjectivity preserves the maximal partner condition. -/
 def coarseClass :
-    EnrichedExecution (EnrichedObject.embed P) A →
-      EnrichedExecution (EnrichedObject.embed Q) A :=
+    ProgrammeExecution (Programme.embed P) A →
+      ProgrammeExecution (Programme.embed Q) A :=
   Quotient.lift
-    (fun x => EnrichedExecution.mk _ A (x.val.reindex e)
+    (fun x => ProgrammeExecution.mk _ A (x.val.reindex e)
       (coarse_accepted e P Q he hs A x.val x.property))
-    (fun _ _ h => (EnrichedExecution.mk_eq_mk _ A).mpr
+    (fun _ _ h => (ProgrammeExecution.mk_eq_mk _ A).mpr
       (Interaction.Isomorphic.reindex e h))
 
 theorem coarseClass_mk (δ : Interaction I)
-    (h : (EnrichedObject.embed P).Accepted A δ) :
-    coarseClass e P Q he hs A (EnrichedExecution.mk _ A δ h) =
-      EnrichedExecution.mk _ A (δ.reindex e)
+    (h : (Programme.embed P).Accepted A δ) :
+    coarseClass e P Q he hs A (ProgrammeExecution.mk _ A δ h) =
+      ProgrammeExecution.mk _ A (δ.reindex e)
         (coarse_accepted e P Q he hs A δ h) := rfl
 
-variable (Γ : Interaction J) (hΓ : (EnrichedObject.embed Q).Accepted A Γ)
+variable (Γ : Interaction J) (hΓ : (Programme.embed Q).Accepted A Γ)
 
 include he hs hΓ in
 theorem colour_accepted (f : Colouring e Γ) :
-    (EnrichedObject.embed P).Accepted A (colourInteraction e Γ f) := by
-  apply EnrichedObject.accepted_embed.mpr
+    (Programme.embed P).Accepted A (colourInteraction e Γ f) := by
+  apply Programme.accepted_embed.mpr
   apply (Interaction.accepted_reindex_iff he hs A .maximal (colourInteraction e Γ f)).mp
   rw [colour_reindex e Γ f]
-  exact EnrichedObject.accepted_embed.mp hΓ
+  exact Programme.accepted_embed.mp hΓ
 
 include he hs hΓ in
 /-- Assigning colours at all vertices gives an actual refined class
 over the chosen coarse interaction. -/
 def colourClass (f : Colouring e Γ) :
-    EnrichedExecution (EnrichedObject.embed P) A :=
-  EnrichedExecution.mk _ A (colourInteraction e Γ f)
+    ProgrammeExecution (Programme.embed P) A :=
+  ProgrammeExecution.mk _ A (colourInteraction e Γ f)
     (colour_accepted e P Q he hs A Γ hΓ f)
 
 theorem coarse_colourClass (f : Colouring e Γ) :
     coarseClass e P Q he hs A (colourClass e P Q he hs A Γ hΓ f) =
-      EnrichedExecution.mk _ A Γ hΓ := by
+      ProgrammeExecution.mk _ A Γ hΓ := by
   unfold colourClass
   rw [coarseClass_mk]
-  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  apply (ProgrammeExecution.mk_eq_mk _ A).mpr
   rw [colour_reindex e Γ f]
   exact Interaction.Isomorphic.refl Γ
 
@@ -345,11 +345,11 @@ theorem colourClass_eq_iff (f g : Colouring e Γ) :
     colourClass e P Q he hs A Γ hΓ g = colourClass e P Q he hs A Γ hΓ f ↔
       g ∈ MulAction.orbit (InstanceIso Γ Γ) f := by
   unfold colourClass
-  rw [EnrichedExecution.mk_eq_mk,colour_orbit_iff]
+  rw [ProgrammeExecution.mk_eq_mk,colour_orbit_iff]
   have hf := linksAtInstances_of_admissible
-    (EnrichedObject.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ f)).admissible
+    (Programme.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ f)).admissible
   have hg := linksAtInstances_of_admissible
-    (EnrichedObject.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ g)).admissible
+    (Programme.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ g)).admissible
   exact ⟨fun h => (isomorphic_iff_nonempty_instanceIso hf hg).mp h.symm,
     fun h => ((isomorphic_iff_nonempty_instanceIso hf hg).mpr h).symm⟩
 
@@ -357,30 +357,30 @@ theorem colourClass_eq_iff (f g : Colouring e Γ) :
 /-- The colour map covers the entire fibre of the actual quotient
 map, not just a subset of conveniently represented interactions. -/
 theorem colourClass_surjective_fibre
-    (c : EnrichedExecution (EnrichedObject.embed P) A)
-    (hc : coarseClass e P Q he hs A c = EnrichedExecution.mk _ A Γ hΓ) :
+    (c : ProgrammeExecution (Programme.embed P) A)
+    (hc : coarseClass e P Q he hs A c = ProgrammeExecution.mk _ A Γ hΓ) :
     ∃ f : Colouring e Γ, colourClass e P Q he hs A Γ hΓ f = c := by
-  obtain ⟨δ,hδ,rfl⟩ := EnrichedExecution.exists_mk _ A c
+  obtain ⟨δ,hδ,rfl⟩ := ProgrammeExecution.exists_mk _ A c
   rw [coarseClass_mk] at hc
-  have hiso := (EnrichedExecution.mk_eq_mk _ A).mp hc
+  have hiso := (ProgrammeExecution.mk_eq_mk _ A).mp hc
   obtain ⟨h⟩ := hiso.symm
   obtain ⟨f,⟨g⟩⟩ := exists_colour_of_reindex_iso e Γ δ (InstanceIso.ofIso h)
   refine ⟨f,?_⟩
   unfold colourClass
-  apply (EnrichedExecution.mk_eq_mk _ A).mpr
+  apply (ProgrammeExecution.mk_eq_mk _ A).mpr
   exact ⟨g.toIso
     (linksAtInstances_of_admissible
-      (EnrichedObject.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ f)).admissible)
-    (linksAtInstances_of_admissible (EnrichedObject.accepted_embed.mp hδ).admissible)⟩
+      (Programme.accepted_embed.mp (colour_accepted e P Q he hs A Γ hΓ f)).admissible)
+    (linksAtInstances_of_admissible (Programme.accepted_embed.mp hδ).admissible)⟩
 
 /-- The image of the finite colouring space is exactly the quotient
 fibre. In particular the fibre is finite whenever source-index fibres
 are finite, even if the whole source family is infinite. -/
 theorem colourClass_image_eq_fibre [Fintype (Colouring e Γ)]
-    [DecidableEq (EnrichedExecution (EnrichedObject.embed P) A)] :
+    [DecidableEq (ProgrammeExecution (Programme.embed P) A)] :
     (↑(Finset.univ.image (colourClass e P Q he hs A Γ hΓ)) :
-      Set (EnrichedExecution (EnrichedObject.embed P) A)) =
-    {c | coarseClass e P Q he hs A c = EnrichedExecution.mk _ A Γ hΓ} := by
+      Set (ProgrammeExecution (Programme.embed P) A)) =
+    {c | coarseClass e P Q he hs A c = ProgrammeExecution.mk _ A Γ hΓ} := by
   classical
   ext c
   simp only [Finset.mem_coe,Finset.mem_image,Finset.mem_univ,true_and,Set.mem_ofPred_eq]
@@ -394,10 +394,10 @@ theorem colourClass_image_eq_fibre [Fintype (Colouring e Γ)]
 from the actual coarse quotient map and its colour stabilizers. -/
 theorem colourClass_card_fibre [Fintype (Colouring e Γ)]
     (f : Colouring e Γ) :
-    letI := Classical.decEq (EnrichedExecution (EnrichedObject.embed P) A)
+    letI := Classical.decEq (ProgrammeExecution (Programme.embed P) A)
     (Finset.univ.filter (fun g =>
       colourClass e P Q he hs A Γ hΓ g = colourClass e P Q he hs A Γ hΓ f)).card *
-      InstanceIso.autCard (EnrichedExecution.rep _ A
+      InstanceIso.autCard (ProgrammeExecution.rep _ A
         (colourClass e P Q he hs A Γ hΓ f)) = InstanceIso.autCard Γ := by
   classical
   let F := Finset.univ.filter (fun g =>
@@ -407,15 +407,15 @@ theorem colourClass_card_fibre [Fintype (Colouring e Γ)]
     simp only [F,Finset.mem_coe,Finset.mem_filter,Finset.mem_univ,true_and]
     exact colourClass_eq_iff e P Q he hs A Γ hΓ f g
   have hacc := colour_accepted e P Q he hs A Γ hΓ f
-  have hrep := EnrichedExecution.rep_accepted (EnrichedObject.embed P) A
+  have hrep := ProgrammeExecution.rep_accepted (Programme.embed P) A
     (colourClass e P Q he hs A Γ hΓ f)
-  have hiso := EnrichedExecution.isomorphic_rep (EnrichedObject.embed P) A
+  have hiso := ProgrammeExecution.isomorphic_rep (Programme.embed P) A
     (colourInteraction e Γ f) hacc
   have hcard := InstanceIso.autCard_eq_of_isomorphic
-    (linksAtInstances_of_admissible (EnrichedObject.accepted_embed.mp hacc).admissible)
-    (linksAtInstances_of_admissible (EnrichedObject.accepted_embed.mp hrep).admissible)
+    (linksAtInstances_of_admissible (Programme.accepted_embed.mp hacc).admissible)
+    (linksAtInstances_of_admissible (Programme.accepted_embed.mp hrep).admissible)
     hiso
-  change F.card * InstanceIso.autCard (EnrichedExecution.rep _ A
+  change F.card * InstanceIso.autCard (ProgrammeExecution.rep _ A
     (colourClass e P Q he hs A Γ hΓ f)) = _
   rw [hcard,← Set.ncard_coe_finset,hF]
   exact colour_orbit_card e Γ f
@@ -432,23 +432,23 @@ equals its groupoid weight with aggregated coefficients. The
 finite image is the entire coarse fibre by colourClass_image_eq_fibre. -/
 theorem colourClass_weighted_sum
     [∀ j : J, Fintype {i : I // e i = j}] (w : I → ℝ≥0∞) :
-    letI := Classical.decEq (EnrichedExecution (EnrichedObject.embed P) A)
+    letI := Classical.decEq (ProgrammeExecution (Programme.embed P) A)
     groupoidWeight (coarseWeight e w) Γ =
       ∑ c ∈ Finset.univ.image (colourClass e P Q he hs A Γ hΓ),
-        groupoidWeight w (EnrichedExecution.rep _ A c) := by
+        groupoidWeight w (ProgrammeExecution.rep _ A c) := by
   classical
   let c := colourClass e P Q he hs A Γ hΓ
-  let W (k : EnrichedExecution (EnrichedObject.embed P) A) :=
-    interactionWeight w (EnrichedExecution.rep _ A k)
-  let a (k : EnrichedExecution (EnrichedObject.embed P) A) :=
-    InstanceIso.autCard (EnrichedExecution.rep _ A k)
+  let W (k : ProgrammeExecution (Programme.embed P) A) :=
+    interactionWeight w (ProgrammeExecution.rep _ A k)
+  let a (k : ProgrammeExecution (Programme.embed P) A) :=
+    InstanceIso.autCard (ProgrammeExecution.rep _ A k)
   have hw (f : Colouring e Γ) : W (c f) =
       ∏ n : Fin Γ.instances.length, w (f n).val := by
     have ha := colour_accepted e P Q he hs A Γ hΓ f
-    have hi := EnrichedExecution.isomorphic_rep (EnrichedObject.embed P) A
+    have hi := ProgrammeExecution.isomorphic_rep (Programme.embed P) A
       (colourInteraction e Γ f) ha
     obtain ⟨g⟩ := hi
-    change interactionWeight w (EnrichedExecution.rep _ A (EnrichedExecution.mk _ A (colourInteraction e Γ f) ha)) = _
+    change interactionWeight w (ProgrammeExecution.rep _ A (ProgrammeExecution.mk _ A (colourInteraction e Γ f) ha)) = _
     rw [interactionWeight_eq (InstanceIso.ofIso g)]
     unfold interactionWeight
     rw [← Fin.prod_univ_fun_getElem]
@@ -485,23 +485,23 @@ theorem labelled_variant_empty_iff (R : LabelledClause Symbol) :
 
 /-- Exact ordered reindexing preserves the scalar residual fibre. -/
 theorem coarseClass_scalar_iff [DecidableEq Symbol]
-    (c : EnrichedExecution (EnrichedObject.embed P) A) :
+    (c : ProgrammeExecution (Programme.embed P) A) :
     LabelledClause.Variant
-      (EnrichedExecution.residual (EnrichedObject.embed P) A c) [] ↔
+      (ProgrammeExecution.residual (Programme.embed P) A c) [] ↔
     LabelledClause.Variant
-      (EnrichedExecution.residual (EnrichedObject.embed Q) A
+      (ProgrammeExecution.residual (Programme.embed Q) A
         (coarseClass e P Q he hs A c)) [] := by
-  obtain ⟨δ,hδ,rfl⟩ := EnrichedExecution.exists_mk _ A c
+  obtain ⟨δ,hδ,rfl⟩ := ProgrammeExecution.exists_mk _ A c
   rw [coarseClass_mk]
-  have h₁ := EnrichedExecution.residual_mk (EnrichedObject.embed P) A δ hδ
-  have h₂ := EnrichedExecution.residual_mk (EnrichedObject.embed Q) A
+  have h₁ := ProgrammeExecution.residual_mk (Programme.embed P) A δ hδ
+  have h₂ := ProgrammeExecution.residual_mk (Programme.embed Q) A
     (δ.reindex e) (coarse_accepted e P Q he hs A δ hδ)
   have hbare : (δ.reindex e).resolvent Q = δ.resolvent P :=
     Interaction.resolvent_reindex he δ
-  have hv₁ := EnrichedObject.residual_embed_values (P := P) δ
-  have hv₂ := EnrichedObject.residual_embed_values (P := Q) (δ.reindex e)
-  have heq : (EnrichedObject.embed P).residual δ = [] ↔
-      (EnrichedObject.embed Q).residual (δ.reindex e) = [] := by
+  have hv₁ := Programme.residual_embed_values (P := P) δ
+  have hv₂ := Programme.residual_embed_values (P := Q) (δ.reindex e)
+  have heq : (Programme.embed P).residual δ = [] ↔
+      (Programme.embed Q).residual (δ.reindex e) = [] := by
     rw [← labelled_values_nil_iff,← labelled_values_nil_iff,hv₁,hv₂,hbare]
   constructor
   · intro h
@@ -519,34 +519,34 @@ theorem coarseClass_scalar_iff [DecidableEq Symbol]
 coarse fibre. This is a change of indexing, not a convergence claim. -/
 theorem coarseClass_tsum_fibre
     [∀ j : J, Fintype {i : I // e i = j}] (w : I → ℝ≥0∞)
-    (d : EnrichedExecution (EnrichedObject.embed Q) A) :
-    (∑' c : {c : EnrichedExecution (EnrichedObject.embed P) A //
+    (d : ProgrammeExecution (Programme.embed Q) A) :
+    (∑' c : {c : ProgrammeExecution (Programme.embed P) A //
       coarseClass e P Q he hs A c = d},
-      groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
-      groupoidWeight (coarseWeight e w) (EnrichedExecution.rep _ A d) := by
+      groupoidWeight w (ProgrammeExecution.rep _ A c.val)) =
+      groupoidWeight (coarseWeight e w) (ProgrammeExecution.rep _ A d) := by
   classical
-  let Γ := EnrichedExecution.rep (EnrichedObject.embed Q) A d
-  let hΓ := EnrichedExecution.rep_accepted (EnrichedObject.embed Q) A d
+  let Γ := ProgrammeExecution.rep (Programme.embed Q) A d
+  let hΓ := ProgrammeExecution.rep_accepted (Programme.embed Q) A d
   let F := Finset.univ.image (colourClass e P Q he hs A Γ hΓ)
-  have hF : (↑F : Set (EnrichedExecution (EnrichedObject.embed P) A)) =
+  have hF : (↑F : Set (ProgrammeExecution (Programme.embed P) A)) =
       {c | coarseClass e P Q he hs A c = d} := by
     have h := colourClass_image_eq_fibre e P Q he hs A Γ hΓ
-    rw [EnrichedExecution.mk_rep] at h
+    rw [ProgrammeExecution.mk_rep] at h
     exact h
-  calc (∑' c : {c : EnrichedExecution (EnrichedObject.embed P) A //
+  calc (∑' c : {c : ProgrammeExecution (Programme.embed P) A //
         coarseClass e P Q he hs A c = d},
-        groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
-      ∑' c : {c // c ∈ F}, groupoidWeight w (EnrichedExecution.rep _ A c.val) :=
+        groupoidWeight w (ProgrammeExecution.rep _ A c.val)) =
+      ∑' c : {c // c ∈ F}, groupoidWeight w (ProgrammeExecution.rep _ A c.val) :=
         by
           change (∑' c : ({c | coarseClass e P Q he hs A c = d} :
-            Set (EnrichedExecution (EnrichedObject.embed P) A)),
-              groupoidWeight w (EnrichedExecution.rep _ A c.val)) =
-            ∑' c : (↑F : Set (EnrichedExecution (EnrichedObject.embed P) A)),
-              groupoidWeight w (EnrichedExecution.rep _ A c.val)
+            Set (ProgrammeExecution (Programme.embed P) A)),
+              groupoidWeight w (ProgrammeExecution.rep _ A c.val)) =
+            ∑' c : (↑F : Set (ProgrammeExecution (Programme.embed P) A)),
+              groupoidWeight w (ProgrammeExecution.rep _ A c.val)
           rw [hF]
-    _ = ∑ c ∈ F, groupoidWeight w (EnrichedExecution.rep _ A c) := by
+    _ = ∑ c ∈ F, groupoidWeight w (ProgrammeExecution.rep _ A c) := by
       rw [tsum_fintype]
-      simpa only [Finset.univ_eq_attach] using (Finset.sum_attach F (fun c => groupoidWeight w (EnrichedExecution.rep _ A c)))
+      simpa only [Finset.univ_eq_attach] using (Finset.sum_attach F (fun c => groupoidWeight w (ProgrammeExecution.rep _ A c)))
     _ = groupoidWeight (coarseWeight e w) Γ :=
       (colourClass_weighted_sum e P Q he hs A Γ hΓ w).symm
 
@@ -556,24 +556,24 @@ ordered clauses with finite source-index fibres. Infinite execution
 sums, zero coefficients and infinite coefficients are all allowed. -/
 theorem scalar_weightedExecution_aggregate [DecidableEq Symbol]
     [∀ j : J, Fintype {i : I // e i = j}] (w : I → ℝ≥0∞) :
-    weightedExecution (EnrichedObject.embed P) w A [] =
-      weightedExecution (EnrichedObject.embed Q) (coarseWeight e w) A [] := by
+    weightedExecution (Programme.embed P) w A [] =
+      weightedExecution (Programme.embed Q) (coarseWeight e w) A [] := by
   rw [weightedExecution_eq_tsum,weightedExecution_eq_tsum,
     ← (Equiv.sigmaFiberEquiv (coarseClass e P Q he hs A)).tsum_eq,
     tsum_sigma']
   refine tsum_congr fun d => ?_
   simp only [Equiv.sigmaFiberEquiv_apply]
   by_cases hd : LabelledClause.Variant
-      (EnrichedExecution.residual (EnrichedObject.embed Q) A d) []
+      (ProgrammeExecution.residual (Programme.embed Q) A d) []
   · rw [Set.indicator_of_mem (s := {d | LabelledClause.Variant
-        (EnrichedExecution.residual (EnrichedObject.embed Q) A d) []}) hd,
+        (ProgrammeExecution.residual (Programme.embed Q) A d) []}) hd,
       ← coarseClass_tsum_fibre e P Q he hs A w d]
     refine tsum_congr fun c => Set.indicator_of_mem ?_ _
     have h := coarseClass_scalar_iff e P Q he hs A c.val
     rw [c.property] at h
     exact h.mpr hd
   · rw [Set.indicator_of_notMem (s := {d | LabelledClause.Variant
-        (EnrichedExecution.residual (EnrichedObject.embed Q) A d) []}) hd]
+        (ProgrammeExecution.residual (Programme.embed Q) A d) []}) hd]
     refine tsum_eq_zero_iff.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
     have h := coarseClass_scalar_iff e P Q he hs A c.val
     rw [c.property] at h

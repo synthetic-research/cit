@@ -1,20 +1,20 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
-import TranscendentalSyntax.Execution.Labelled.Enriched
+import TranscendentalSyntax.Execution.Labelled.Programmes
 
 /-!
 # Weights and the weighted execution
 
-The first paper at f4bcd4dd, Definition 6.26, items 1 and 2 (weighted objects and executions), on
-the core's enriched objects (`TranscendentalSyntax.EnrichedObject`, the first paper's
-Definition 6.1) and their executions (`TranscendentalSyntax.EnrichedExecution`, its
+The first paper at f4bcd4dd, Definition 6.26, items 1 and 2 (weighted programmes and executions),
+on the core's programmes (`TranscendentalSyntax.Programme`, the first paper's
+Definition 6.1) and their executions (`TranscendentalSyntax.ProgrammeExecution`, its
 Definition 6.2: the classes `Cl_B(X)`, each read on the representative the execution fixes,
-`EnrichedExecution.rep`, with the residual `EnrichedExecution.residual`).
+`ProgrammeExecution.rep`, with the residual `ProgrammeExecution.residual`).
 
-* **Weights.** A weighted enriched object is an enriched object `X` indexed by `ι` with a weight
+* **Weights.** A weighted programme is a programme `X` indexed by `ι` with a weight
   `w i ∈ [0, ∞]` for each index, `w : ι → ℝ≥0∞`; in `ℝ≥0∞`, `0 · ∞ = 0`. The weights are kept
-  beside the object. The combination `W.union X` (the paper's `X + W`, indexed by `κ ⊕ ι`) puts
+  beside the programme. The combination `W.union X` (the paper's `X + W`, indexed by `κ ⊕ ι`) puts
   the weights side by side, `Sum.elim wW wX`.
 * **The weight of an interaction** (`interactionWeight`): `w(δ)`, the product of the weights of
   the indices of its instances. **Its groupoid weight** (`groupoidWeight`):
@@ -99,53 +99,53 @@ section Executions
 
 variable {Symbol : Type v} [DecidableEq Symbol] {ι : Type u}
 
-/-- **The weighted execution** of a weighted enriched object (Definition 6.26, item 1): at a
+/-- **The weighted execution** of a weighted programme (Definition 6.26, item 1): at a
 labelled clause `R`, the sum in `[0, ∞]` of the groupoid weights of the representatives of the
 classes `κ ∈ Cl_B(X)` whose residual is a variant of `R`. -/
-noncomputable def weightedExecution (X : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞)
+noncomputable def weightedExecution (X : Programme ι Symbol) (w : ι → ℝ≥0∞)
     (B : Symbol → Prop) (R : LabelledClause Symbol) : ℝ≥0∞ :=
-  ∑' κ : {κ : EnrichedExecution X B //
-      LabelledClause.Variant (EnrichedExecution.residual X B κ) R},
-    groupoidWeight w (EnrichedExecution.rep X B κ)
+  ∑' κ : {κ : ProgrammeExecution X B //
+      LabelledClause.Variant (ProgrammeExecution.residual X B κ) R},
+    groupoidWeight w (ProgrammeExecution.rep X B κ)
 
 /-- **The weighted execution depends on the labelled clause only up to variants** (Definition
 6.26, item 1). -/
-theorem weightedExecution_congr (X : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞)
+theorem weightedExecution_congr (X : Programme ι Symbol) (w : ι → ℝ≥0∞)
     (B : Symbol → Prop) {R R' : LabelledClause Symbol} (h : LabelledClause.Variant R R') :
     weightedExecution X w B R = weightedExecution X w B R' :=
   (Equiv.subtypeEquivRight
-    (p := fun κ => LabelledClause.Variant (EnrichedExecution.residual X B κ) R)
-    (q := fun κ => LabelledClause.Variant (EnrichedExecution.residual X B κ) R')
+    (p := fun κ => LabelledClause.Variant (ProgrammeExecution.residual X B κ) R)
+    (q := fun κ => LabelledClause.Variant (ProgrammeExecution.residual X B κ) R')
     fun _ => ⟨fun hκ => hκ.trans h, fun hκ => hκ.trans h.symm⟩).tsum_eq
-      (fun κ => groupoidWeight w (EnrichedExecution.rep X B κ.1))
+      (fun κ => groupoidWeight w (ProgrammeExecution.rep X B κ.1))
 
 /-- The weighted execution as a sum over all classes, of the indicator of the classes whose
 residual is a variant of `R`. -/
-theorem weightedExecution_eq_tsum (X : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞)
+theorem weightedExecution_eq_tsum (X : Programme ι Symbol) (w : ι → ℝ≥0∞)
     (B : Symbol → Prop) (R : LabelledClause Symbol) :
     weightedExecution X w B R = ∑' κ, {κ | LabelledClause.Variant
-      (EnrichedExecution.residual X B κ) R}.indicator
-        (fun κ => groupoidWeight w (EnrichedExecution.rep X B κ)) κ :=
-  tsum_subtype {κ | LabelledClause.Variant (EnrichedExecution.residual X B κ) R}
-    (fun κ => groupoidWeight w (EnrichedExecution.rep X B κ))
+      (ProgrammeExecution.residual X B κ) R}.indicator
+        (fun κ => groupoidWeight w (ProgrammeExecution.rep X B κ)) κ :=
+  tsum_subtype {κ | LabelledClause.Variant (ProgrammeExecution.residual X B κ) R}
+    (fun κ => groupoidWeight w (ProgrammeExecution.rep X B κ))
 
 omit [DecidableEq Symbol] in
 /-- The groupoid weight of the representative of a class is that of every accepted interaction in
 the class. -/
-theorem groupoidWeight_rep_mk (X : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞) (A : Symbol → Prop)
+theorem groupoidWeight_rep_mk (X : Programme ι Symbol) (w : ι → ℝ≥0∞) (A : Symbol → Prop)
     {δ : TranscendentalSyntax.Interaction ι} (h : X.Accepted A δ) :
-    groupoidWeight w (EnrichedExecution.rep X A (EnrichedExecution.mk X A δ h)) =
+    groupoidWeight w (ProgrammeExecution.rep X A (ProgrammeExecution.mk X A δ h)) =
       groupoidWeight w δ :=
   groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible h.admissible)
-    (linksAtInstances_of_admissible (EnrichedExecution.rep_accepted X A _).admissible)
-    (EnrichedExecution.isomorphic_rep X A δ h)
+    (linksAtInstances_of_admissible (ProgrammeExecution.rep_accepted X A _).admissible)
+    (ProgrammeExecution.isomorphic_rep X A δ h)
 
 omit [DecidableEq Symbol] in
 /-- **The weights of the weighted hiding** (Definition 6.26, item 2): the hiding `X.hide A` has
 the clause `res_κ` at each class `κ ∈ Cl_A(X)`, and the weight `μ(δ_κ)` there. -/
-noncomputable def hiddenWeight (X : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞) (A : Symbol → Prop) :
-    EnrichedExecution X A → ℝ≥0∞ :=
-  fun κ => groupoidWeight w (EnrichedExecution.rep X A κ)
+noncomputable def hiddenWeight (X : Programme ι Symbol) (w : ι → ℝ≥0∞) (A : Symbol → Prop) :
+    ProgrammeExecution X A → ℝ≥0∞ :=
+  fun κ => groupoidWeight w (ProgrammeExecution.rep X A κ)
 
 end Executions
 
