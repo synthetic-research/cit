@@ -156,7 +156,7 @@ flowchart TD
   PFOC["Prog with a chosen focus<br/>III Def 3.2"]
   TYP["Types: concepts and intervals<br/>III Def 4.1"]
   MSK["Normal forms at foci<br/>IV Defs 4.7, 4.11"]
-  FA["Full abstraction<br/>I Thms 6.20, 6.33; IV Thms 4.8, 4.12"]
+  FA["Full abstraction<br/>I Thms 6.20, 6.38; IV Thms 4.8, 4.12"]
   RES["Width and rank at a focus<br/>IV Defs 2.3, 4.22"]
 
   UNI -->|instance of| CS
@@ -186,7 +186,7 @@ flowchart TD
 
 The edges show mathematical necessity, not closeness of subject:
 - I Thm 6.20 is derived from nonlinear masking;
-- I Thm 6.33 uses a triangular inversion of its own, so it has no edge to masking;
+- I Thm 6.38 uses a triangular inversion of its own, so it has no edge to masking;
 - IV Thms 4.8 and 4.12 depend on Paper IV's normal forms.
 
 The edges into models are in Section 5, and the ladder of levels is drawn in I3.
@@ -724,7 +724,7 @@ flowchart LR
 **I30. Counts and weights.**
 *Distinction · proved · paper, hand · keep distinct.*
 - **Counts and weights see different invariants.** The programmes with one clause [ ] of degree and weight 1, and the groups ℤ/4 and ℤ/2 acting trivially, have the same cycle index, hence the same counts by degree, and the different series ¼z[ ] and ½z[ ] [paper: II Prop 6.17]. They have the same counts in every context, since execution acts on cycle indices (II Cor 6.20) [hand].
-- **Counts refined by degree differ from unrefined counts** [hand]: one clause [ ] of degree 1 against degree 2. So I Thm 4.32 and I Thm 6.33 concern different relations.
+- **Counts refined by degree differ from unrefined counts** [hand]: one clause [ ] of degree 1 against degree 2. So I Thm 4.32 and I Thm 6.38 concern different relations.
 - **Two quotients** [hand, in outline; F4]. On programmes with groups at 1, counts and weights give two compact closed quotients. Neither determines the other, and the two together are still not faithful.
 
 ## 4. Law hierarchy
@@ -832,7 +832,7 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 
 **Adequacy: the outcome depends on the module only through its valuation** [paper]:
 - I Thm 6.9(2), for weights;
-- I Cor 6.28(2), for counts;
+- I Cor 6.33(2), for counts;
 - I Prop 4.31(2), for sets.
 
 The exception is grounding (I20).
@@ -986,7 +986,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | the flow (II Section 4.4) | special case of staging, plus the flow equation | supporting | derive from staging | — | keep as a corollary |
 | regimes, exact conditions and freezing (II Sections 5.4–5.6) | where the operators are conditional expectations | supporting | keep | #677 | keep |
 | masking and derivation systems (I Section 6.2; IV Thms 4.8 and 4.12) | the inversion method | core | two theorems: linear masking with the monoid as a parameter, and nonlinear masking over semirings under F7's conditions (I10) | linear masking for every monoid cancellative up to absorption; nonlinear masking fits a commutative semiring with a predicate for cancellation up to absorption (F7) | state them before any interaction |
-| full abstraction (I Sections 6.3–6.4; IV Section 4; #674) | characterisation | principal | results to keep; F6 gives one theorem of which all five are instances | the normal forms at three foci; #674's; the triangular inversion generalises #674's induction (F6) | keep: Thms 6.20 and 6.33 and Cor 6.34 central; Cors 6.21 and 6.22 and Prop 6.24 supporting; Cor 6.30, Ex 6.31 and Thm 6.32 as obstructions |
+| full abstraction (I Sections 6.3–6.4; IV Section 4; #674) | characterisation | principal | results to keep; F6 gives one theorem of which all five are instances | the normal forms at three foci; #674's; the triangular inversion generalises #674's induction (F6) | keep: Thms 6.20 and 6.38 and Cor 6.53 central; Cors 6.21 and 6.22 and Prop 6.25 supporting; Cor 6.35, Ex 6.36 and Thm 6.37 as obstructions |
 | observation (III Section 3) | phase space on the unit, focussed orthogonality elsewhere | core | keep | — | keep |
 | types, general part (III Def 4.1 to Prop 4.13; #680) | structure over a category with a focus | core | state once over any category with a focus | #680: core; apply it at Prog | state once |
 | types, Prog-specific (III Thm 4.7, Props 4.16 to 4.18 and examples) | model | supporting | model and examples | — | examples |
@@ -1153,7 +1153,7 @@ Building the map raised eight questions about the foundations. Each comes from a
     - The hypothesis holds up to equivalence: Prog is equivalent, not isomorphic, to the Int construction on its one-sided part, with execution as the trace.
     - The value of a closed loop depends on the system: ∞·[ ] in plain unification, and 0 when contraction may not close a cycle (5.2).
 - **F6. Can full abstraction be one theorem,** with the class of contexts and the reading as parameters (I7)?
-  - **Answered: yes** (record on #681, checked). One theorem with four hypotheses: adequacy, rerouting, separation and inversion. Rerouting and inversion are shared theorems; adequacy and separation are specific to each model. I Thms 6.20 and 6.33, IV Thms 4.8 and 4.12, and #674's theorem are instances (I7).
+  - **Answered: yes** (record on #681, checked). One theorem with four hypotheses: adequacy, rerouting, separation and inversion. Rerouting and inversion are shared theorems; adequacy and separation are specific to each model. I Thms 6.20 and 6.38, IV Thms 4.8 and 4.12, and #674's theorem are instances (I7).
 - **F7. Are masking and foci one structure?** Masking is absorption at a one-point focus (I10), the scalars on the unit form a phase space (I19), and tight types are concepts (I18). Also: the algebraic hypotheses of nonlinear masking, and whether the Boolean rows of I10 follow from I Thm 6.18.
   - **Answered** (record on #681, checked).
     - Not one structure: they compose. Pointwise, masking is absorption at a one-point focus. A value focus reads through weighted cardinality, then a quotient of [0, ∞] in which masking is exact, then masking there. The only single structure is the polarity built from the transform, which says nothing new.

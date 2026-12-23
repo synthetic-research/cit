@@ -491,7 +491,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - **Hypotheses.**
     - X′ and Y′ are finite in each degree: each clause has finitely many symmetries, and there are finitely many classes of each degree. This holds when X and Y are finite in each degree.
     - The values of their labelled lists are literals, with one sign for each symbol across X′ and Y′.
-  - **The character.** The *character†* of such a programme Z takes a degree n, a labelled list K and an isomorphism y from K to itself (I Def 6.25). Consider the pairs (x, ψ) of a clause x of degree n and an isomorphism ψ : K → p(x), up to the isomorphisms of Z. The character counts the classes of such pairs that y fixes.
+  - **The character.** The *character†* of such a programme Z takes a degree n, a labelled list K and an isomorphism y from K to itself (I Def 6.30). Consider the pairs (x, ψ) of a clause x of degree n and an isomorphism ψ : K → p(x), up to the isomorphisms of Z. The character counts the classes of such pairs that y fixes.
   1. The following are equivalent:
      - for every programme W with no literal of its requirement on H, X + W and Y + W, executed on Sym under completeness, have the same counts by degree: for each class and degree, the same number of classes of clauses;
      - X′ and Y′ have the same character with labels forgotten.
@@ -858,7 +858,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | residual programme | the execution, presented with one clause per class | I Def 3.15 |
 | X^♭ | that presentation with trivial groups | I Def 3.21 |
 | equivalence over R_c | equivalence of programmes | I Def 3.19 |
-| frame | isomorphism of labelled lists | I Def 6.25 |
+| frame | isomorphism of labelled lists | I Def 6.30 |
 | privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.25; II Def 5.21 |
 | module, private symbols, context | a programme with a set H of symbols; a programme with no literal of its requirement on H | I Def 4.20 |
 | requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.3 |
