@@ -476,6 +476,9 @@ label = "focus:other-flows"
 [RES-297]
 label = "focus:any-flow"
 
+[RES-298]
+label = "focus:permuted"
+
 [RES-210]
 label = "comp:codes"
 

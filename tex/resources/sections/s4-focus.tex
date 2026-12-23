@@ -2665,13 +2665,15 @@ which $s_2$ sets to $\sy d$, with $U_k$ and $V_l$ meeting exactly when $k
 \le l$; and no such list of pairs of sets is longer. For $p = q = h$, the
 skeleton constant is at least $\binom{2h}{h} \ge 4^h/(2h + 1)$, while the
 exponents of (2) and (8) are at most $7 h^2 + 2$, and the number $c :=
-M(s_1, s_1) + M(s_2, s_2) + M(s_1, s_2)$ is $(29 h^2 - h)/2$. With the
-next proposition, the supremum of the skeleton constants at $a = b = g$
-of the pairs of (10) with $c \le C$ has a logarithm to the base $2$ between
-$(\sqrt{8/29} - o(1)) \sqrt C$, where $\sqrt{8/29} > 0.525$, and $5\, (1
-+ \sqrt{1 + C}) \log_2 (1 + C) + 2$, as $C$ grows: it grows faster than
-every polynomial in $C$, and slower than $2^{\epsilon C}$ for every
-$\epsilon > 0$.
+M(s_1, s_1) + M(s_2, s_2) + M(s_1, s_2)$ is $(29 h^2 - h)/2$. So, as $C$
+grows, the supremum of the skeleton constants at $a = b = g$ of the pairs
+of (1) with $G_A = (y, y)$, linear terms $s_1$ and $s_2$, and $c \le C$
+has a logarithm to the base $2$ of at least $(\sqrt{8/29} - o(1)) \sqrt
+C$, where $\sqrt{8/29} > 0.525$. Over the pairs of (10) with $G_A = (y,
+y)$ and linear terms, the next proposition and
+Proposition~\ref{focus:permuted} give this logarithm the order $\sqrt C
+\log C$: the supremum grows faster than every polynomial in $C$, and
+slower than $2^{\epsilon C}$ for every $\epsilon > 0$.
 
 \begin{proposition}[Counting the clashes]\label{focus:clash-count}
 Let $s_1$ and $s_2$ be linear terms, $L$ the number of the occurrences of
@@ -2847,6 +2849,59 @@ two such vectors on every arc, and for a pair and $\sy e$ at one place on
 a loop. So the first part of $K_<$ is reached by (2) at every $e$, and
 the second by (3) at $e = a + b - g$, where $g + e = a + b$. The proofs
 are in Appendix~\ref{app:proofs-focus}.
+
+At $a = b = g$, the same shape, with $h$ distinct symbols in the place of
+the list of $\sy c$ and $\sy d$, gives the growth of the skeleton
+constants of the pairs of Theorem~\ref{focus:diagonal}(10) with $G_A =
+(y, y)$ and linear terms, in the number $c$ of
+Proposition~\ref{focus:clash-count}.
+
+\begin{proposition}[Permuted symbols]\label{focus:permuted}
+In the setting of Theorem~\ref{focus:diagonal}, let $h \ge 1$, let $\sy
+e, \sy d_1, \dots, \sy d_h$ be distinct symbols, let $Z(w)$ be the tuple
+of the symbols $\sy d_1, \dots, \sy d_h$ and then $w$, and let
+\begin{leftdisplay}
+s_1 &:= (((u_1, u_2), y), w_1), & s_2 &:= ((\sy e, \sy e), Z(w_2)),\\
+q &:= ((\sy e, \sy e), Z(w_3)), & q' &:= (((p_1, p_2), w'), Z(w_4)),
+\end{leftdisplay}
+$F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.
+\begin{enumerate}
+\item The terms $s_1$, $s_2$, $q$ and $q'$ are linear, $G_B$ is
+  rectangular, and $u$ and $v$ satisfy condition (4) of
+  Theorem~\ref{focus:flow-chain}; so they satisfy the hypotheses of
+  Theorem~\ref{focus:diagonal}(10), and not those of its part (1). For
+  these terms, the number $c$ of Proposition~\ref{focus:clash-count} is
+  $4h^2 + 19h + 19$.
+  \proofsitemlabel{focus:permuted-1}
+\item For $1 \le n \le h!$, a test has a skeleton $S$ made of one cycle
+  of $n$ test instances with $\#_u(S) = a^n + n\, a^{n-1} b$ and $\#_v(S)
+  = g^n$. So, at $a = b = g$, the skeleton constant of the pair is at
+  least $h! + 1$.
+  \proofsitemlabel{focus:permuted-2}
+\item As $C$ grows, the supremum of the skeleton constants at $a = b = g$
+  of the pairs of Theorem~\ref{focus:diagonal}(10) with $G_A = (y, y)$,
+  linear terms $s_1$ and $s_2$, and $c \le C$ has a logarithm to the base
+  $2$ between $(\frac14 - o(1)) \sqrt C \log_2 C$ and $5\, (1 + \sqrt{1 +
+  C}) \log_2 (1 + C) + 2$; so this logarithm has the order $\sqrt C \log
+  C$.
+  \proofsitemlabel{focus:permuted-3}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The flow $F_2$ asks the variables of a message, in the order of a
+permutation of $1, \dots, h$, to be $\sy d_1, \dots, \sy d_h$, which two
+distinct permutations contradict, so that a cycle of $h!$ slots holds
+$F_2$ at most once; and, as in Theorem~\ref{focus:reach-below}, $G_B$
+asks for two such permutations on every arc, and for a pair and $\sy e$
+at one place on a loop. These pairs are not pairs of
+Theorem~\ref{focus:diagonal}(1); over those, the pairs with binomial
+counts after that theorem give the logarithm at least a multiple of
+$\sqrt C$, and its order is open. So is
+the order of growth of the least constants with which $v$ dominates $u$,
+rather than the skeleton constants, over either class
+(Section~\ref{sec:scope}). The proof is in
+Appendix~\ref{app:proofs-focus}.
 
 % ---------------------------------------------------------------------------
 \subsection{Deciding the flow order}\label{focus:deciding-flow}

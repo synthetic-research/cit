@@ -1591,6 +1591,7 @@
     "focus:one-clause",
     "focus:diagonal",
     "focus:reach-below",
+    "focus:permuted",
     "focus:deciding",
     "focus:swap",
     "focus:trees",
@@ -2517,7 +2518,8 @@
     "focus:overloaded",
     "focus:clash-count",
     "focus:reach-below",
-    "focus:least-below"
+    "focus:least-below",
+    "focus:permuted"
    ],
    "fingerprint": "fa11b023522082d2",
    "proof_fingerprint": "b2394158e85fc608",
@@ -2532,8 +2534,8 @@
    "title": "Counting the clashes",
    "label": "focus:clash-count",
    "file": "sections/s4-focus.tex",
-   "line": 2676,
-   "end_line": 2685,
+   "line": 2678,
+   "end_line": 2687,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2551,7 +2553,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:diagonal"
+    "focus:diagonal",
+    "focus:permuted"
    ],
    "fingerprint": "e88ae2f247ea2315",
    "proof_fingerprint": "1b5f4372ddac74cd",
@@ -2566,8 +2569,8 @@
    "title": "Reaching $K_<$",
    "label": "focus:reach-below",
    "file": "sections/s4-focus.tex",
-   "line": 2801,
-   "end_line": 2826,
+   "line": 2803,
+   "end_line": 2828,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2588,7 +2591,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:least-below"
+    "focus:least-below",
+    "focus:permuted"
    ],
    "fingerprint": "abf20a5e34e4da2c",
    "proof_fingerprint": "ee97491cdcb238f4",
@@ -2603,8 +2607,8 @@
    "title": "The least constant below $g$",
    "label": "focus:least-below",
    "file": "sections/s4-focus.tex",
-   "line": 2829,
-   "end_line": 2840,
+   "line": 2831,
+   "end_line": 2842,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2631,15 +2635,51 @@
    "checks": []
   },
   {
-   "id": "RES-167",
+   "id": "RES-298",
    "kind": "proposition",
    "name": "Proposition",
    "number": "4.46",
+   "title": "Permuted symbols",
+   "label": "focus:permuted",
+   "file": "sections/s4-focus.tex",
+   "line": 2859,
+   "end_line": 2889,
+   "section": "4.8",
+   "section_title": "The flow order",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-focus.tex",
+     "line": 4445,
+     "end_line": 4516
+    }
+   ],
+   "cites": [
+    "focus:diagonal",
+    "focus:flow-chain",
+    "focus:clash-count",
+    "focus:reach-below",
+    "focus:linear-meet"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5b4e7f66db388f76",
+   "proof_fingerprint": "879e19b4f28816cb",
+   "statement": "In the setting of Theorem~\\ref{focus:diagonal}, let $h \\ge 1$, let $\\sy\ne, \\sy d_1, \\dots, \\sy d_h$ be distinct symbols, let $Z(w)$ be the tuple\nof the symbols $\\sy d_1, \\dots, \\sy d_h$ and then $w$, and let\n\\begin{leftdisplay}\ns_1 &:= (((u_1, u_2), y), w_1), & s_2 &:= ((\\sy e, \\sy e), Z(w_2)),\\\\\nq &:= ((\\sy e, \\sy e), Z(w_3)), & q' &:= (((p_1, p_2), w'), Z(w_4)),\n\\end{leftdisplay}\n$F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.\n\\begin{enumerate}\n\\item The terms $s_1$, $s_2$, $q$ and $q'$ are linear, $G_B$ is\n  rectangular, and $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}; so they satisfy the hypotheses of\n  Theorem~\\ref{focus:diagonal}(10), and not those of its part (1). For\n  these terms, the number $c$ of Proposition~\\ref{focus:clash-count} is\n  $4h^2 + 19h + 19$.\n\n\\item For $1 \\le n \\le h!$, a test has a skeleton $S$ made of one cycle\n  of $n$ test instances with $\\#_u(S) = a^n + n\\, a^{n-1} b$ and $\\#_v(S)\n  = g^n$. So, at $a = b = g$, the skeleton constant of the pair is at\n  least $h! + 1$.\n\n\\item As $C$ grows, the supremum of the skeleton constants at $a = b = g$\n  of the pairs of Theorem~\\ref{focus:diagonal}(10) with $G_A = (y, y)$,\n  linear terms $s_1$ and $s_2$, and $c \\le C$ has a logarithm to the base\n  $2$ between $(\\frac14 - o(1)) \\sqrt C \\log_2 C$ and $5\\, (1 + \\sqrt{1 +\n  C}) \\log_2 (1 + C) + 2$; so this logarithm has the order $\\sqrt C \\log\n  C$.\n\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-167",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.47",
    "title": "Separation problems",
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
-   "line": 2869,
-   "end_line": 2891,
+   "line": 2924,
+   "end_line": 2946,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2648,8 +2688,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4497,
-     "end_line": 4545
+     "line": 4570,
+     "end_line": 4618
     }
    ],
    "cites": [
@@ -2670,12 +2710,12 @@
    "id": "RES-168",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.47",
+   "number": "4.48",
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 2894,
-   "end_line": 2933,
+   "line": 2949,
+   "end_line": 2988,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2684,8 +2724,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4621,
-     "end_line": 4676
+     "line": 4694,
+     "end_line": 4749
     }
    ],
    "cites": [
@@ -2705,12 +2745,12 @@
    "id": "RES-172",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.48",
+   "number": "4.49",
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 2966,
-   "end_line": 3017,
+   "line": 3021,
+   "end_line": 3072,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2719,8 +2759,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4678,
-     "end_line": 4863
+     "line": 4751,
+     "end_line": 4936
     }
    ],
    "cites": [
@@ -2740,12 +2780,12 @@
    "id": "RES-177",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.49",
+   "number": "4.50",
    "title": "Heights with fixed variables",
    "label": "focus:sep-heights",
    "file": "sections/s4-focus.tex",
-   "line": 3044,
-   "end_line": 3066,
+   "line": 3099,
+   "end_line": 3121,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2754,8 +2794,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4896,
-     "end_line": 4972
+     "line": 4969,
+     "end_line": 5045
     }
    ],
    "cites": [
@@ -2773,12 +2813,12 @@
    "id": "RES-173",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.50",
+   "number": "4.51",
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 3105,
-   "end_line": 3115,
+   "line": 3160,
+   "end_line": 3170,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2787,8 +2827,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4974,
-     "end_line": 4995
+     "line": 5047,
+     "end_line": 5068
     }
    ],
    "cites": [
@@ -2805,12 +2845,12 @@
    "id": "RES-040",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.51",
+   "number": "4.52",
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3134,
-   "end_line": 3143,
+   "line": 3189,
+   "end_line": 3198,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -2829,12 +2869,12 @@
    "id": "RES-041",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.52",
+   "number": "4.53",
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3150,
-   "end_line": 3172,
+   "line": 3205,
+   "end_line": 3227,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2843,8 +2883,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3181,
-     "end_line": 3194
+     "line": 3236,
+     "end_line": 3249
     }
    ],
    "cites": [
@@ -2866,12 +2906,12 @@
    "id": "RES-042",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.53",
+   "number": "4.54",
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 3198,
-   "end_line": 3206,
+   "line": 3253,
+   "end_line": 3261,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2880,8 +2920,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3212,
-     "end_line": 3225
+     "line": 3267,
+     "end_line": 3280
     }
    ],
    "cites": [
@@ -2900,12 +2940,12 @@
    "id": "RES-043",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.54",
+   "number": "4.55",
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 3238,
-   "end_line": 3260,
+   "line": 3293,
+   "end_line": 3315,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2914,8 +2954,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3270,
-     "end_line": 3281
+     "line": 3325,
+     "end_line": 3336
     }
    ],
    "cites": [
@@ -6251,8 +6291,8 @@
    "title": "Meeting a linear term",
    "label": "focus:linear-meet",
    "file": "sections/app-proofs-focus.tex",
-   "line": 4449,
-   "end_line": 4454,
+   "line": 4522,
+   "end_line": 4527,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -6261,8 +6301,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4457,
-     "end_line": 4495
+     "line": 4530,
+     "end_line": 4568
     }
    ],
    "cites": [],
@@ -6273,6 +6313,7 @@
     "focus:diagonal",
     "focus:reach-below",
     "focus:least-below",
+    "focus:permuted",
     "focus:separation",
     "focus:linear-positives",
     "focus:sep-heights",

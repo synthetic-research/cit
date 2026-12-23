@@ -4442,6 +4442,79 @@ $(\frac9{10})^7 \cdot \frac{49}{10} = \frac{234365481}{100000000}$, while
 $(\frac75)^r/((\frac75)^r - \frac{2r}5)$ is largest at $r = 3$, where it
 is $\frac{343}{193} < 2$; so $K_<$ is the first number, and $3^2 \ge 8$.
 
+\paragraph{Proposition~\ref{focus:permuted}.}
+(1) The terms $s_1$, $s_2$, $q$ and $q'$ are those of
+Theorem~\ref{focus:reach-below} with $Z$ in the place of $Y$. The proof of
+its part (1) applies, with $\sy d_1, \dots, \sy d_h$ in the place of $\sy
+c$ and $\sy d$, as it uses of a tuple $Y(w)$ only that it is a pair in
+which only the variable $w$ occurs, once, and whose other subterms are
+symbols other than $\sy e$, or pairs whose first term is one. So the four
+terms are linear, $G_B$ is rectangular, the hypothesis of
+Theorem~\ref{focus:diagonal}(1) fails, with the flows in either order,
+and (4) holds.
+
+For $c$: the term $s_1$ has no symbol, and two linear terms without
+symbols, renamed apart, have a common instance, by
+Lemma~\ref{focus:linear-meet}; so $M(s_1, s_1) = 0$. The term $s_2$ has
+$h + 2$ occurrences of symbols, $\sy e$ twice and $\sy d_1, \dots, \sy
+d_h$, one variable, and $h + 2$ addresses at which it has a pair, with
+the subterms $s_2$, $(\sy e, \sy e)$ and the $h$ tuples $(\sy d_i, \dots,
+\sy d_h, w_2)$. Two of these pairs at distinct addresses have no common
+instance, as their first terms are two distinct ones of $(\sy e, \sy e)$,
+$\sy e$, $\sy d_1, \dots, \sy d_h$. So $M(s_2, s_2)$ counts $2\, (h +
+2)^2$ pairs of addresses of a symbol and of a pair, in either order, $4h
++ h\, (h - 1)$ pairs of addresses of two different symbols, and $(h +
+2)(h + 1)$ pairs of distinct addresses of pairs: $M(s_2, s_2) = 4h^2 + 14h
++ 10$. In $M(s_1, s_2)$, the address of a variable, in either term,
+counts against nothing, and each of the three pairs of $s_1$ counts
+against the $h + 2$ symbols of $s_2$. Against the $h + 2$ pairs of $s_2$:
+the term $s_1$ counts against all of them, as its first term $((u_1, u_2),
+y)$ faces $(\sy e, \sy e)$, $\sy e$ or some $\sy d_i$, with none of which
+it has a common instance; its first term counts against all of them but
+$s_2$, as $(u_1, u_2)$ faces $\sy e$ or some $\sy d_i$ in the others,
+while in $s_2$ it faces $(\sy e, \sy e)$, and $y$ faces the tuple
+$Z(w_2)$; and $(u_1, u_2)$ counts against none. So $M(s_1, s_2) = 3\, (h +
+2) + (h + 2) + (h + 1) = 5h + 9$, and $c = 4h^2 + 19h + 19$.
+
+(2) Take variables $y_1, \dots, y_h$ and $z_1, \dots, z_n$, and distinct
+permutations $\sigma_1, \dots, \sigma_n$ of $1, \dots, h$; let $T$ be a
+tuple of all these variables, $Y_k$ the tuple $(y_{\sigma_k(1)}, \dots,
+y_{\sigma_k(h)})$ followed by $T$, and $m_k := ((z_k, z_k), Y_k)$. Let the
+instance $k$ of the cycle, for $k$ modulo $n$, be the clause $[\sy
+b^-(m_{k-1}), \sy a^+(m_k)]$, and the slot $k$ join its literal $\sy a^+$
+to the literal $\sy b^-$ of the instance $k + 1$. As in the proof of
+Theorem~\ref{focus:reach-below}(2), with flows of $N(u)$ and $G_A$ in all
+the slots, the equations come to $m_k \eqd s[\rho_k]$, for the flow $(s,
+s)$ in the slot $k$, in one copy of the variables. The flow $F_1$ in the
+slot $k$ asks $z_k$ to be a pair, and $F_2$ asks $z_k$ to be $\sy e$ and,
+for each $i$, $y_{\sigma_k(i)}$ to be $\sy d_i$. For slots $k \ne l$, some
+$j$ has $\sigma_k^{-1}(j) \ne \sigma_l^{-1}(j)$, and $F_2$ in both slots
+asks $y_j$ to be two distinct symbols; otherwise the equations have a
+solution, as distinct slots ask for distinct variables $z_k$. So the
+fillings by $N(u)$ that work are those with $F_2$ in at most one slot,
+and $\#_u(S) = a^n + n\, a^{n-1} b$. With $G_B$ on a nonempty set of slots
+and $G_A$ elsewhere, the equations fall into one system for each arc from
+a slot $k$ of the set to the next one, $l$, with one copy of the
+variables, which asks $m_k$ to be an instance of $q'$ and $m_l$ one of
+$q$, as in that proof: for $l \ne k$, $y_{\sigma_k(i)}$ and
+$y_{\sigma_l(i)}$ are asked to be $\sy d_i$, for each $i$, which fails as
+above, and for $l = k$, $z_k$ is asked to be a pair and $\sy e$. So only
+$G_A$ in all the slots works, and $\#_v(S) = g^n$, at every $e$. At $a =
+b = g$ and $n = h!$, the ratio is $h! + 1$, which bounds the skeleton
+constant from below, by the remark in the paragraph ``one cycle''.
+
+(3) For $C \ge 42$, let $h$ be the largest integer with $4h^2 + 19h + 19
+\le C$. By (1) and (2), the pair of the proposition for this $h$ is one of
+these pairs, with a skeleton constant at least $h! + 1$ at $a = b = g$. As
+$4x^2 + 19x + 19 < 4\, (x + \frac{19}8)^2$ and $4\, (h + 1)^2 + 19\, (h +
+1) + 19 > C$, $h > \sqrt C/2 - \frac{27}8$; and $h! \ge (h/3)^h$, by
+induction on $h$, as $(1 + 1/h)^h < 3$. So $\log_2 h! \ge h \log_2 (h/3)$,
+which is $(\frac14 - o(1)) \sqrt C \log_2 C$. Conversely, at $a = b = g$, where
+$t = 1$, the constant of Theorem~\ref{focus:diagonal}(10) is $1 + 2\omega
+\le 4\omega$, as $\omega \ge 1$, and Proposition~\ref{focus:clash-count}
+bounds $\log_2 \omega$ by $5\, (1 + \sqrt{1 + c}) \log_2 (1 + c)$, which
+grows with $c$.
+
 \paragraph{Meeting a linear term.}
 Two terms \emph{clash} at an address of both when one of them has a
 symbol there and the other a different symbol or a pair.
