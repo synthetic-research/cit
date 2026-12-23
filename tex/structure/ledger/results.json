@@ -4812,8 +4812,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3990,
-     "end_line": 4026
+     "line": 3992,
+     "end_line": 4028
     }
    ],
    "cites": [
@@ -4858,8 +4858,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4030,
-     "end_line": 4097
+     "line": 4032,
+     "end_line": 4099
     }
    ],
    "cites": [
@@ -4893,8 +4893,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4101,
-     "end_line": 4134
+     "line": 4103,
+     "end_line": 4136
     }
    ],
    "cites": [
@@ -4962,8 +4962,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4138,
-     "end_line": 4227
+     "line": 4140,
+     "end_line": 4229
     }
    ],
    "cites": [
@@ -4999,8 +4999,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4579,
-     "end_line": 4678
+     "line": 4581,
+     "end_line": 4680
     }
    ],
    "cites": [
@@ -5047,8 +5047,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4710,
-     "end_line": 4838
+     "line": 4712,
+     "end_line": 4840
     }
    ],
    "cites": [
@@ -5088,8 +5088,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4840,
-     "end_line": 4859
+     "line": 4842,
+     "end_line": 4861
     }
    ],
    "cites": [
@@ -5120,8 +5120,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4861,
-     "end_line": 4924
+     "line": 4863,
+     "end_line": 4926
     }
    ],
    "cites": [
@@ -5158,8 +5158,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4926,
-     "end_line": 5014
+     "line": 4928,
+     "end_line": 5016
     }
    ],
    "cites": [
@@ -5217,8 +5217,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5360,
-     "end_line": 5571
+     "line": 5362,
+     "end_line": 5573
     }
    ],
    "cites": [
@@ -5289,8 +5289,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5573,
-     "end_line": 5793
+     "line": 5575,
+     "end_line": 5795
     }
    ],
    "cites": [
@@ -5345,8 +5345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6026,
-     "end_line": 6273
+     "line": 6028,
+     "end_line": 6275
     }
    ],
    "cites": [
@@ -5479,8 +5479,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6275,
-     "end_line": 6351
+     "line": 6277,
+     "end_line": 6353
     }
    ],
    "cites": [
@@ -8606,7 +8606,7 @@
    "label": "context:thm-split-plain",
    "file": "sections/app-proofs-context.tex",
    "line": 2966,
-   "end_line": 3011,
+   "end_line": 3012,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8615,8 +8615,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3014,
-     "end_line": 3092
+     "line": 3015,
+     "end_line": 3094
     }
    ],
    "cites": [
@@ -8633,9 +8633,9 @@
     "context:ex-deeper-tree",
     "context:ex-two-components"
    ],
-   "fingerprint": "793db253b3731bc6",
-   "proof_fingerprint": "884de47ce5905696",
-   "statement": "Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in\nTheorem~\\ref{context:thm-split-lists}, with $K$ as above and $K_1$ and\n$K_2$ without common symbol.\n\\begin{enumerate}\n\\item Suppose that every object of $Z_0$ lies over a variant of $K_1$ or\n  of $K_2$, that $F_{Z_0}(K_1)$ and $F_{Z_0}(K_2)$ are infinite, that\n  $Q_X = Q_Y$ and that $\\chi_A(1) = \\chi_B(1)$, as a support twist\n  ensures. Let $W$ be a programme free of $H$, and $K'$ a labelled\n  list. If some shape beside $W$, relative to $\\Req(X) \\cup \\Req(W)$, over\n  $K'$ and with a term for $Z^*$ that is not $0$, has a slot over a\n  variant of $K_1$ or of $K_2$, then $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have infinitely many classes over $K'$; otherwise their\n  numbers of classes over $K'$ are those of the interactions over $A + W$\n  and over $B + W$, accepted on $\\Sym$ relative to $\\Req(X) \\cup \\Req(W)$,\n  whose residuals are variants of $K'$. So, if $A$ and $B$ are related by\n  a support twist, $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same\n  counts for every programme $W$ free of $H$ whose objects have trivial\n  groups.\n\\item Suppose that the symbols of $K$ lie outside $H$, that every object\n  of $Z^*$ whose list has symbols of both parts lies over a variant of\n  $K$, finitely many of them in $Z_0$, and that infinitely many symbols\n  outside $H$ are fresh for $X$ and for $Y$. If $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have the same counts for the plain contexts\n  $W = W^\\circ_1(t_1) + W^\\circ_2(t_2)$, $t_1 \\in G_1$ and\n  $t_2 \\in G_2$, sums of ring-cover contexts of $K_1$ and of $K_2$ with\n  one copy, built with symbols outside $H$ fresh for $X$ and for $Y$,\n  distinct for the two parts, then\n  $U^{\\mathrm{spl}}_{\\chi_A} = U^{\\mathrm{spl}}_{\\chi_B}$.\n\\item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$ and the\n  symbols of $K$ outside $H$, let $G_2$ be trivial, as when $K_2$ is a\n  single literal $\\sy k^+(w)$, and let the classes of $A$ and $B$ have one\n  common degree. The following are equivalent:\n  \\begin{enumerate}\n  \\item[(i)] $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts for\n    every programme $W$ free of $H$ whose objects have trivial groups;\n  \\item[(ii)] they have the same counts over the targets of the plain\n    contexts $W^\\circ(y) + \\Lambda$, for every $k \\ge 1$,\n    $y \\in \\Gamma_k$ for the list $K_1$ and choice of the positions $T_m$,\n    whose symbols $\\sy a_m$, $\\sy c_m$ and $\\sy m_C$ lie outside $H$ and\n    are fresh for $X$ and for $Y$;\n  \\item[(iii)] $A$ and $B$ are related by a support twist.\n  \\end{enumerate}\n\\end{enumerate}",
+   "fingerprint": "e3e9dda7909fa4ed",
+   "proof_fingerprint": "f003ec6badcb9452",
+   "statement": "Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in\nTheorem~\\ref{context:thm-split-lists}, with $K$ as above and $K_1$ and\n$K_2$ without common symbol.\n\\begin{enumerate}\n\\item Suppose that every object of $Z_0$ lies over a variant of $K_1$ or\n  of $K_2$, that $F_{Z_0}(K_1)$ and $F_{Z_0}(K_2)$ are infinite, that\n  $Q_X = Q_Y$ and that $\\chi_A(1) = \\chi_B(1)$, as a support twist\n  ensures. Let $W$ be a programme free of $H$, and $K'$ a labelled\n  list. If some shape beside $W$, relative to $\\Req(X) \\cup \\Req(W)$, over\n  $K'$ and with a term for $Z^*$ that is not $0$, has a slot over a\n  variant of $K_1$ or of $K_2$, then $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have infinitely many classes over $K'$; otherwise their\n  numbers of classes over $K'$ are those of the interactions over $A + W$\n  and over $B + W$, accepted on $\\Sym$ relative to $\\Req(X) \\cup \\Req(W)$,\n  whose residuals are variants of $K'$. So, if $A$ and $B$ are related by\n  a support twist, $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same\n  counts for every programme $W$ free of $H$ whose objects have trivial\n  groups.\n\\item Suppose that the symbols of $K$ lie outside $H$, that every object\n  of $Z^*$ whose list has symbols of both parts lies over a variant of\n  $K$, finitely many of them in $Z_0$, and that infinitely many symbols\n  outside $H$ are fresh for $X$ and for $Y$. If $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have the same counts for the plain contexts\n  $W = W^\\circ_1(t_1) + W^\\circ_2(t_2)$, $t_1 \\in G_1$ and\n  $t_2 \\in G_2$, sums of ring-cover contexts of $K_1$ and of $K_2$ with\n  one copy, built with symbols outside $H$ fresh for $X$ and for $Y$,\n  distinct for the two parts, then\n  $U^{\\mathrm{spl}}_{\\chi_A} = U^{\\mathrm{spl}}_{\\chi_B}$.\n\\item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$, the\n  symbols of $K$ outside $H$ and infinitely many symbols outside $H$\n  fresh for $X$ and for $Y$, let $G_2$ be trivial, as when $K_2$ is a\n  single literal $\\sy k^+(w)$, and let the classes of $A$ and $B$ have one\n  common degree. The following are equivalent:\n  \\begin{enumerate}\n  \\item[(i)] $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts for\n    every programme $W$ free of $H$ whose objects have trivial groups;\n  \\item[(ii)] they have the same counts over the targets of the plain\n    contexts $W^\\circ(y) + \\Lambda$, for every $k \\ge 1$,\n    $y \\in \\Gamma_k$ for the list $K_1$ and choice of the positions $T_m$,\n    whose symbols $\\sy a_m$, $\\sy c_m$ and $\\sy m_C$ lie outside $H$ and\n    are fresh for $X$ and for $Y$;\n  \\item[(iii)] $A$ and $B$ are related by a support twist.\n  \\end{enumerate}\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -8646,8 +8646,8 @@
    "title": "Between the two averages",
    "label": "context:ex-split-between",
    "file": "sections/app-proofs-context.tex",
-   "line": 3094,
-   "end_line": 3168,
+   "line": 3096,
+   "end_line": 3170,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8679,8 +8679,8 @@
    "title": "Averages without twists",
    "label": "context:ex-averages-twists",
    "file": "sections/app-proofs-context.tex",
-   "line": 3188,
-   "end_line": 3224,
+   "line": 3190,
+   "end_line": 3226,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8707,8 +8707,8 @@
    "title": "Whole copies",
    "label": "context:lem-whole-copies",
    "file": "sections/app-proofs-context.tex",
-   "line": 3235,
-   "end_line": 3242,
+   "line": 3237,
+   "end_line": 3244,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8717,8 +8717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3245,
-     "end_line": 3255
+     "line": 3247,
+     "end_line": 3257
     }
    ],
    "cites": [
@@ -8742,8 +8742,8 @@
    "title": "The connected case",
    "label": "context:thm-connected",
    "file": "sections/app-proofs-context.tex",
-   "line": 3278,
-   "end_line": 3295,
+   "line": 3280,
+   "end_line": 3297,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8752,8 +8752,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3298,
-     "end_line": 3478
+     "line": 3300,
+     "end_line": 3480
     }
    ],
    "cites": [
@@ -8783,8 +8783,8 @@
    "title": "A deeper tree",
    "label": "context:ex-deeper-tree",
    "file": "sections/app-proofs-context.tex",
-   "line": 3485,
-   "end_line": 3561,
+   "line": 3487,
+   "end_line": 3563,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8813,8 +8813,8 @@
    "title": "Two components on each part",
    "label": "context:ex-two-components",
    "file": "sections/app-proofs-context.tex",
-   "line": 3569,
-   "end_line": 3625,
+   "line": 3571,
+   "end_line": 3627,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8844,8 +8844,8 @@
    "title": "Block contexts",
    "label": "context:lem-block-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 3649,
-   "end_line": 3660,
+   "line": 3651,
+   "end_line": 3662,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8854,8 +8854,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3663,
-     "end_line": 3711
+     "line": 3665,
+     "end_line": 3713
     }
    ],
    "cites": [
@@ -8879,8 +8879,8 @@
    "title": "Two triangles",
    "label": "context:cor-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3717,
-   "end_line": 3732,
+   "line": 3719,
+   "end_line": 3734,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8889,8 +8889,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3735,
-     "end_line": 3751
+     "line": 3737,
+     "end_line": 3753
     }
    ],
    "cites": [
@@ -8915,8 +8915,8 @@
    "title": "Two triangles",
    "label": "context:thm-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3758,
-   "end_line": 3778,
+   "line": 3760,
+   "end_line": 3780,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8925,8 +8925,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3781,
-     "end_line": 3815
+     "line": 3783,
+     "end_line": 3817
     }
    ],
    "cites": [
@@ -8953,8 +8953,8 @@
    "title": "Attaching relays",
    "label": "context:lem-relay-attach",
    "file": "sections/app-proofs-context.tex",
-   "line": 3835,
-   "end_line": 3842,
+   "line": 3837,
+   "end_line": 3844,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8963,8 +8963,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3845,
-     "end_line": 3872
+     "line": 3847,
+     "end_line": 3874
     }
    ],
    "cites": [
@@ -8988,8 +8988,8 @@
    "title": "Subdividing links",
    "label": "context:lem-relay-subdivide",
    "file": "sections/app-proofs-context.tex",
-   "line": 3874,
-   "end_line": 3878,
+   "line": 3876,
+   "end_line": 3880,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8998,8 +8998,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3881,
-     "end_line": 3891
+     "line": 3883,
+     "end_line": 3893
     }
    ],
    "cites": [],
@@ -9020,8 +9020,8 @@
    "title": "Relays",
    "label": "context:thm-relays",
    "file": "sections/app-proofs-context.tex",
-   "line": 3893,
-   "end_line": 3899,
+   "line": 3895,
+   "end_line": 3901,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9030,8 +9030,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3902,
-     "end_line": 3934
+     "line": 3904,
+     "end_line": 3936
     }
    ],
    "cites": [
@@ -9055,8 +9055,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 4289,
-   "end_line": 4313,
+   "line": 4291,
+   "end_line": 4315,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9065,8 +9065,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4316,
-     "end_line": 4372
+     "line": 4318,
+     "end_line": 4374
     }
    ],
    "cites": [],
@@ -9088,8 +9088,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 4437,
-   "end_line": 4464,
+   "line": 4439,
+   "end_line": 4466,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9098,8 +9098,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4467,
-     "end_line": 4577
+     "line": 4469,
+     "end_line": 4579
     }
    ],
    "cites": [
@@ -9128,8 +9128,8 @@
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 4685,
-   "end_line": 4695,
+   "line": 4687,
+   "end_line": 4697,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9138,8 +9138,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4698,
-     "end_line": 4708
+     "line": 4700,
+     "end_line": 4710
     }
    ],
    "cites": [],
@@ -9162,8 +9162,8 @@
    "title": "Cover contexts",
    "label": "context:lem-cover-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 5119,
-   "end_line": 5152,
+   "line": 5121,
+   "end_line": 5154,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9172,8 +9172,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5155,
-     "end_line": 5267
+     "line": 5157,
+     "end_line": 5269
     }
    ],
    "cites": [
@@ -9200,8 +9200,8 @@
    "title": "Unit sums",
    "label": "context:lem-unit-sums",
    "file": "sections/app-proofs-context.tex",
-   "line": 5269,
-   "end_line": 5310,
+   "line": 5271,
+   "end_line": 5312,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9210,8 +9210,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5313,
-     "end_line": 5358
+     "line": 5315,
+     "end_line": 5360
     }
    ],
    "cites": [
@@ -9234,8 +9234,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 6356,
-   "end_line": 6374,
+   "line": 6358,
+   "end_line": 6376,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9260,8 +9260,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 6377,
-   "end_line": 6408,
+   "line": 6379,
+   "end_line": 6410,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -9270,8 +9270,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6410,
-     "end_line": 6446
+     "line": 6412,
+     "end_line": 6448
     }
    ],
    "cites": [
@@ -9297,8 +9297,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 6448,
-   "end_line": 6462,
+   "line": 6450,
+   "end_line": 6464,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
