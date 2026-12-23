@@ -878,3 +878,108 @@ label = "proofs:cor:unit-conservative"
 
 [LOG-432]
 label = "proofs:rem:unit-terms"
+
+[LOG-450]
+label = "cfg:rem-countable-biproduct"
+
+[LOG-451]
+label = "cfg:cor-free-exponential"
+
+[LOG-452]
+label = "cfg:lem-exp-unit"
+
+[LOG-453]
+label = "cfg:def-types"
+
+[LOG-454]
+label = "cfg:def-closure-types"
+
+[LOG-455]
+label = "cfg:prop-compatible"
+
+[LOG-456]
+label = "cfg:lem-closure-kinds"
+
+[LOG-457]
+label = "cfg:def-lifts"
+
+[LOG-458]
+label = "cfg:prop-rigid"
+
+[LOG-459]
+label = "cfg:prop-closure-lifts"
+
+[LOG-460]
+label = "cfg:thm-sound"
+
+[LOG-461]
+label = "cfg:thm-sound-closure"
+
+[LOG-462]
+label = "cfg:def-comparison"
+
+[LOG-463]
+label = "cfg:prop-comparison"
+
+[LOG-464]
+label = "cfg:prop-meets"
+
+[LOG-465]
+label = "cfg:thm-every-lift"
+
+[LOG-466]
+label = "cfg:rem-ksu"
+
+[LOG-467]
+label = "cfg:ex-lifts"
+
+[LOG-468]
+label = "cfg:thm-mll"
+
+[LOG-469]
+label = "cfg:prop-convex"
+
+[LOG-470]
+label = "cfg:lem-merging"
+
+[LOG-471]
+label = "cfg:lem-tensor-proofs"
+
+[LOG-472]
+label = "cfg:thm-count-depth"
+
+[LOG-473]
+label = "cfg:rem-count-sharp"
+
+[LOG-474]
+label = "cfg:prop-no-points"
+
+[LOG-475]
+label = "cfg:lem-promotion-proofs"
+
+[LOG-476]
+label = "cfg:thm-four-lifts"
+
+[LOG-477]
+label = "cfg:thm-one-lift"
+
+[LOG-478]
+label = "cfg:thm-single-lifts"
+
+[LOG-479]
+label = "cfg:thm-deeper"
+
+[LOG-480]
+label = "cfg:thm-closure-kinds"
+
+[LOG-481]
+label = "cfg:def-mall-series"
+
+[LOG-482]
+label = "cfg:lem-mall-cut"
+
+[LOG-483]
+label = "cfg:thm-gustave"
+
+[LOG-484]
+label = "cfg:lem-wires"

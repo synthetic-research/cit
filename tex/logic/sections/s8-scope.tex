@@ -24,10 +24,12 @@ symbols must be executed on them first. Within this setting, the paper
 treats the multiplicatives, with their units, and one exponential. The
 additives need another composition of the same series and new objects:
 they appear over the Karoubi envelope of the category $\Cfg$ of
-Section~\ref{sec:configurations}, which composes the configurations
-of two series whole. Its characterisations of proofs concern unit-free
-multiplicative linear logic and, for the exponential, a few small
-sequents.
+Section~\ref{sec:configurations}, which composes the configurations of
+two series whole and has a free exponential. There MELL is sound for
+every lift, in all three kinds, and the characterisations of proofs
+concern unit-free multiplicative linear logic, the sequents
+${!^d\alpha} \vdash \alpha^{\otimes m}$ and ${!!\alpha} \vdash
+{!\alpha}$; the additives give an obstruction.
 
 \paragraph{What is proved, and where.}
 Which kind of type characterises the proofs of unit-free multiplicative
@@ -65,9 +67,25 @@ how the focus treats the scalars (Section~\ref{sec:observation}): an
 absorbed scalar acts on the uniform points of \intv\ and \tgt\ types
 (Proposition~\ref{prop:absorbed-act}), boundedness collapses $D^* \tm D$
 in \tgt\ types, and the empty focus, which accepts no scalar, collapses it
-in all three kinds (Proposition~\ref{proofs:prop:empty-focus}).
+in all three kinds (Proposition~\ref{proofs:prop:empty-focus}). For
+linear $\lambda$-terms with the tensor and without units, the series of a
+term is the series of a proof net, substitution is execution, and two
+terms of one typing have one series exactly when they are
+$\beta\eta$-equal, which is decidable in polynomial time
+(Theorem~\ref{proofs:thm:tensor-terms}); the unit adds no equations
+(Corollary~\ref{proofs:cor:unit-conservative}), but with it two terms
+that are not equal can have one series
+(Remark~\ref{proofs:rem:unit-terms}). Over $\Kar(\Cfg)$, \compat\ types
+characterise the proof nets at every focus that accepts an invertible
+scalar $\lambda\emptyconf$ and some other scalar, and the mix nets, each
+with a scalar factor fixed by the net, at the foci
+$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}); at the five
+convex foci of Table~\ref{copying:table-foci} the uniform points of
+\intv\ and \tgt\ types form convex sets, and these kinds do not
+characterise the proofs there (Proposition~\ref{cfg:prop-convex}).
 
-For the exponential, MELL is sound in all three kinds over $\Kar(\Prog)$,
+Over $\Kar(\Prog)$, with the exponential of
+Theorem~\ref{thm:exponential}, MELL is sound in all three kinds,
 at every focus and for every lift (Theorem~\ref{thm:mell-sound}), and
 small sequents are characterised in \compat\ types at every focus
 (Theorem~\ref{thm:small-sequents}). No kind characterises MELL at any
@@ -126,6 +144,29 @@ $JQN$ for a comonad $Q$ on $\Kar(\Kc)$
 packing that keeps parts~(1) and~(4) of Lemma~\ref{lem:packing} gives the
 same exponential, up to isomorphism
 (Theorem~\ref{copying:thm-other-packings}).
+
+Over $\Kar(\Cfg)$, with its free exponential, MELL is sound in all three
+kinds for every lift (Theorems~\ref{cfg:thm-sound}
+and~\ref{cfg:thm-sound-closure}), and the answers differ. In \compat\
+types, the count lift characterises every ${!^d\alpha} \vdash
+\alpha^{\otimes m}$ at every focus that accepts a scalar other than
+$\zs$ (Theorem~\ref{cfg:thm-count-depth}). On ${!!\alpha} \vdash
+{!\alpha}$, no lift alone characterises the proofs at a focus
+$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-single-lifts}); at
+every focus that accepts an invertible multiple of $\emptyconf$, the
+series that are uniform for every lift, or for four of them, are exactly
+the series of its proofs (Theorem~\ref{cfg:thm-four-lifts}); and at every
+focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ one lift
+characterises this sequent and every ${!^d\alpha} \vdash \alpha$
+(Theorem~\ref{cfg:thm-one-lift}). For $d \ge 3$ the four lifts do not
+suffice on ${!^d\alpha} \vdash {!\alpha}$
+(Theorem~\ref{cfg:thm-deeper}). In each kind no lift characterises
+classical MELL at a focus that accepts a scalar
+(Proposition~\ref{cfg:prop-no-points}(3)), and in \intv\ and \tgt\
+types none characterises intuitionistic MELL at any focus
+(Theorem~\ref{cfg:thm-closure-kinds}). With the additives, \compat\
+types have, at every focus, a uniform point that no proof has, given by
+Gustave's function (Theorem~\ref{cfg:thm-gustave}).
 
 The values of the measurement are computed under (H) only
 (Section~\ref{sec:values}), while its growth is described for all finite
@@ -378,9 +419,13 @@ double glueing.
 Section~\ref{sec:copying} follows Melli\`es's account of the categorical
 semantics of linear logic \cite{Mellies2009}. A $*$-autonomous category
 with a linear exponential comonad interprets the proofs of MELL
-\cite[p.~36 and \S7.4]{Mellies2009}; a linear--non-linear adjunction gives such a
-comonad \cite[p.~140]{Mellies2009}, for which a cartesian category of
-comonoids suffices \cite[p.~163]{Mellies2009}; and if the induced functor
+\cite[p.~36 and \S7.4]{Mellies2009}; a linear--non-linear adjunction,
+between a category $\mathbf M$ and a symmetric monoidal closed category,
+gives such a comonad \cite[p.~140]{Mellies2009}; $\mathbf M$ need only be
+cartesian for soundness \cite[p.~163]{Mellies2009}, and every Lafont
+category gives one, with $\mathbf M$ its cartesian category of
+commutative comonoids \cite[Cor.~18, p.~124; Prop.~23,
+p.~144]{Mellies2009}; and if the induced functor
 to the commutative comonoids is full and faithful, the adjunction defines
 a Lafont category in the extended sense \cite[p.~177]{Mellies2009}.
 Geoffroy, Tasson and Walch characterise, through finitary approximants,
@@ -400,7 +445,9 @@ reciprocal and the tensor distributes over the equalisers and the limit
 that build it \cite[Lemma~1.5, Remark~1.9 and
 Theorem~1.24]{Hamano2026}; $\Kar(\Prog)$ has no free exponential
 (Proposition~\ref{prop:no-cofree}), while $\Kar(\Cfg)$ has one
-(Theorem~\ref{copying:thm-lafont}), and
+(Theorem~\ref{copying:thm-lafont}), whose cofree commutative comonoids
+lift to \intv\ and \tgt\ types as their least lift
+(Proposition~\ref{cfg:prop-closure-lifts}(3)); over $\Kar(\Prog)$,
 Theorem~\ref{thm:exponential-types} lifts the exponential of
 Theorem~\ref{thm:exponential} instead. Fully complete models of linear logic with
 exponentials exist elsewhere: Melli\`es's asynchronous games for
@@ -409,6 +456,29 @@ repetitions for a polarised MELL \cite{BasaldellaFaggian2011}. The line of
 stellar resolution has no result on MELL to compare with: Eng and Seiller
 treat multiplicative linear logic with and without the mix rule
 \cite{EngSeiller2022}.
+
+Characterisations of provability, proofs or definable terms by
+invariance usually quantify over the interpretations of the atoms, each
+connective being lifted in one fixed way: L\"auchli's invariant elements
+and Blute and Scott's uniform dinatural transformations
+\cite[Thm.~4.4 and p.~103]{BluteScott1996}, and dinaturality and
+parametricity, under which definable terms are invariant
+\cite{BFSS1990,GSS1992} and which characterise them at positive types
+\cite[Thm.~7.1]{Pistone2019}. Kripke logical relations vary the worlds,
+and with them the lift of the function type (Plotkin's theorem, as Blute
+and Scott report it \cite[p.~113]{BluteScott1996}; Jung and Tiuryn's
+lemma as in \cite[Lemma~5]{Fiore2022}). Pre-logical and lax logical
+relations, and Katsumata's weak logical predicates, quantify over the
+lifts of the function type or of sums in cartesian calculi
+\cite[Prop.~5.8]{HonsellSannella2002},
+\cite[Def.~3.1]{PlotkinPowerSannellaTennent2000},
+\cite[Thm.~6]{Katsumata2008}; Katsumata's theorem is the closest in shape
+to Theorem~\ref{cfg:thm-four-lifts}, as one lift of sums does not
+suffice and all of them do. In classical realizability the quantifier
+ranges over poles \cite[p.~6]{Krivine2003}. In
+Section~\ref{sec:configurations} it ranges over the lifts of the
+exponential, with its weakening and contraction maps; we know of no
+precedent.
 
 % ---------------------------------------------------------------------------
 \subsection{Open problems}\label{sec:open}
@@ -864,12 +934,15 @@ uniform points characterise?
 \paragraph{Exponentials.}
 Does some kind of type with an exponential characterise the proofs of
 MELL, as \compat\ types characterise those of unit-free multiplicative
-linear logic? Not with the exponential of Theorem~\ref{thm:exponential},
-whatever the tests: no lift characterises MELL at any focus, and no lift
+linear logic? Not with the exponential of Theorem~\ref{thm:exponential}
+over $\Kar(\Prog)$, whatever the tests: no lift characterises MELL at any focus, and no lift
 to any of the three kinds characterises intuitionistic MELL at any focus,
 already on ${!!\alpha} \vdash \alpha$ (Section~\ref{sec:scope},
 Theorems~\ref{thm:no-lift} and~\ref{copying:thm-one-sequent}, and
-Corollary~\ref{copying:cor-intuitionistic}). The
+Corollary~\ref{copying:cor-intuitionistic}). With the free exponential
+of $\Kar(\Cfg)$ the answer changes on some sequents
+(Section~\ref{sec:configurations}), and the questions that remain there
+are listed under ``The additives''. Over $\Kar(\Prog)$ the
 counterexamples have six sources: weakening makes every accepted scalar a
 uniform point of $\vdash {?\alpha}$; the product of series gives the
 powers $d^k$ at $\Fe$; a code of three slots on both sides of $\vdash
@@ -1066,22 +1139,41 @@ objects. Composing the configurations of two series whole gives the
 compact closed category $\Cfg$, to which the exponential of series
 carries $\Prog$; the empty series is a zero morphism there, but no two
 interfaces have a product. Its Karoubi envelope has finite biproducts, and
-there the \tgt\ types have a product $A \with B$ and a coproduct $A
-\oplus B$; at every focus that rejects the empty series, $A \with B \ne A
-\oplus B$ whenever $A$ has a point and $B$ a test
+there the types of each kind have a product $A \with B$ and a coproduct
+$A \oplus B$; at every focus that rejects the empty series, $A \with B
+\ne A \oplus B$ for \tgt\ types whenever $A$ has a point and $B$ a test
 (Theorem~\ref{copying:thm-biproducts} and
 Proposition~\ref{copying:prop-additives}). Neither change suffices alone.
-Infinite weights stay (Proposition~\ref{copying:prop-infinite}). Three
-questions remain. Do the \tgt\ types over $\Kar(\Cfg)$, with these
-additives and an exponential lifted from Theorem~\ref{copying:thm-lafont},
-model classical linear logic, and at which foci do they characterise its
-proofs? How do the types over $\Prog$ of this paper relate to those over
-$\Kar(\Cfg)$? The exponential of series carries \compat\ types at a focus
-$\foc$, and their maps, to \compat\ types and maps at the focus
-$\tilde\foc$ of Remark~\ref{copying:rem-foci}, but not \tgt\ types to
-\tgt\ types, and it is not faithful
-(Theorem~\ref{copying:thm-cfg}(4)); which weights would make it faithful?
-And has the collapse theorem (Theorem~\ref{thm:collapse}), whose proof
-uses that scalars act on morphisms by addition
-(Lemma~\ref{interfaces:lem-scalars}(3)), an analogue over $\Kar(\Cfg)$,
-where they act by multiplication?
+Infinite weights stay (Proposition~\ref{copying:prop-infinite}). Over
+$\Kar(\Cfg)$, MELL is sound in all three kinds for every lift
+(Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure}); no lift
+characterises classical MELL in any kind at a focus that accepts a
+scalar (Proposition~\ref{cfg:prop-no-points}(3)), nor intuitionistic MELL
+in \intv\ or \tgt\ types at any focus
+(Theorem~\ref{cfg:thm-closure-kinds}); at the five convex foci these two
+kinds do not characterise the proofs of multiplicative linear logic
+either (Proposition~\ref{cfg:prop-convex}); and in \compat\ types
+Gustave's function gives a uniform point that no proof has
+(Theorem~\ref{cfg:thm-gustave}). Several questions remain. Do all lifts
+together characterise intuitionistic MELL in \compat\ types at a focus
+that accepts an invertible multiple of $\emptyconf$? They do on
+${!!\alpha} \vdash {!\alpha}$ and on the sequents ${!^d\alpha} \vdash
+\alpha^{\otimes m}$ (Theorems~\ref{cfg:thm-four-lifts}
+and~\ref{cfg:thm-count-depth}); on ${!!!\alpha} \vdash {!\alpha}$ the
+four lifts of Theorem~\ref{cfg:thm-four-lifts} no longer suffice
+(Theorem~\ref{cfg:thm-deeper}), and whether all lifts do, there and on
+${!!\alpha} \vdash {!!\alpha}$, is open. Do \intv\ or \tgt\ types
+characterise the proofs of multiplicative linear logic at
+$\widetilde{\foc_+}$, $\widetilde{\Fpow}$ or $\widetilde{\Frec}$, and do
+\tgt\ types exclude Gustave's function at some focus, such as
+$\widetilde{\foc_+}$? Are the series of the proofs of MELL with both mix
+rules invariant under cut elimination over $\Kar(\Cfg)$? How do the types
+over $\Prog$ of this paper relate to those over $\Kar(\Cfg)$? The
+exponential of series carries \compat\ types at a focus $\foc$, and
+their maps, to \compat\ types and maps at the focus $\tilde\foc$ of
+Remark~\ref{copying:rem-foci}, but not \tgt\ types to \tgt\ types, and
+it is not faithful (Theorem~\ref{copying:thm-cfg}(4)); which weights
+would make it faithful? And has the collapse theorem
+(Theorem~\ref{thm:collapse}), whose proof uses that scalars act on
+morphisms by addition (Lemma~\ref{interfaces:lem-scalars}(3)), an
+analogue over $\Kar(\Cfg)$, where they act by multiplication?

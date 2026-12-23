@@ -2388,7 +2388,8 @@
     "lem:karoubi",
     "prop:no-products",
     "prop:no-cofree",
-    "copying:rem-foci"
+    "copying:rem-foci",
+    "cfg:lem-closure-kinds"
    ],
    "fingerprint": "8a136e8e7ef5d506",
    "proof_fingerprint": "eae9345c0c757c04",
@@ -2933,6 +2934,8 @@
     "copying:lem-unit-conclusion",
     "copying:thm-unit-conclusion",
     "copying:thm-linear-hypothesis",
+    "cfg:def-types",
+    "cfg:def-closure-types",
     "copying:prop-additives"
    ],
    "fingerprint": "e22e73555b7d3541",
@@ -3669,7 +3672,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cfg:def-lifts"
+   ],
    "fingerprint": "c12aa4dd5f277d23",
    "proof_fingerprint": null,
    "statement": "Fix a focus and one of the three kinds: \\compat, \\intv\\ or \\tgt\\ types.\nAn \\emph{interpretation} assigns to each atom a type of this kind on the\ninterface $\\{\\sy a\\}$ with the sign $+$. A leaf $\\alpha$ then stands for\nthe type of $\\alpha$, and a leaf $\\alpha^*$ for its dual, with $\\sy a$\nrelabelled to the symbol of the leaf; a formula stands for the type that\nthe connectives of this kind build from its leaves. A \\emph{uniform point}\nof a formula is a series that is a point of its type in every\ninterpretation.",
@@ -10312,13 +10317,15 @@
     "copying:def-lift",
     "thm:point-rigidity",
     "copying:lem-depth-two",
+    "thm:no-lift",
     "copying:thm-empty-code",
     "copying:rem-closure-focus",
     "copying:thm-one-sequent",
     "copying:cor-intuitionistic",
     "copying:prop-fe",
     "copying:thm-other-packings",
-    "copying:thm-lafont"
+    "copying:thm-lafont",
+    "cfg:def-lifts"
    ],
    "fingerprint": "0e7002f9ebe069af",
    "proof_fingerprint": "388280cfb31eb1e5",
@@ -10373,8 +10380,8 @@
    "title": "No exponential with ${!I} \\iso I$",
    "label": "prop:unit-exponential",
    "file": "sections/s7-copying.tex",
-   "line": 575,
-   "end_line": 594,
+   "line": 576,
+   "end_line": 595,
    "section": "7.4",
    "section_title": "An exponential after splitting",
    "status_class": "by hand",
@@ -10383,8 +10390,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 597,
-     "end_line": 628
+     "line": 598,
+     "end_line": 629
     },
     {
      "file": "sections/app-proofs-copying.tex",
@@ -10419,8 +10426,8 @@
    "title": "The unit in $\\Prog$",
    "label": "copying:rem-unit-prog",
    "file": "sections/s7-copying.tex",
-   "line": 638,
-   "end_line": 657,
+   "line": 639,
+   "end_line": 658,
    "section": "7.4",
    "section_title": "An exponential after splitting",
    "status_class": "by hand",
@@ -10443,8 +10450,8 @@
    "title": "Exponential types",
    "label": "thm:exponential-types",
    "file": "sections/s7-copying.tex",
-   "line": 687,
-   "end_line": 701,
+   "line": 688,
+   "end_line": 702,
    "section": "7.4",
    "section_title": "An exponential after splitting",
    "status_class": "by hand",
@@ -10493,8 +10500,8 @@
    "title": "The exponential is not cofree",
    "label": "prop:not-cofree",
    "file": "sections/s7-copying.tex",
-   "line": 758,
-   "end_line": 777,
+   "line": 759,
+   "end_line": 778,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -10503,8 +10510,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 780,
-     "end_line": 797
+     "line": 781,
+     "end_line": 798
     },
     {
      "file": "sections/app-proofs-copying.tex",
@@ -10537,8 +10544,8 @@
    "title": "Cofree relative to the cartesian comonoids",
    "label": "prop:relative-cofree",
    "file": "sections/s7-copying.tex",
-   "line": 804,
-   "end_line": 824,
+   "line": 805,
+   "end_line": 825,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -10577,8 +10584,8 @@
    "title": "The exponential is terminal",
    "label": "copying:thm-terminal",
    "file": "sections/s7-copying.tex",
-   "line": 866,
-   "end_line": 872,
+   "line": 867,
+   "end_line": 873,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -10587,8 +10594,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 875,
-     "end_line": 900
+     "line": 876,
+     "end_line": 901
     }
    ],
    "cites": [
@@ -10612,12 +10619,12 @@
    "title": "Comonads from the cartesian side",
    "label": "copying:thm-jqn",
    "file": "sections/s7-copying.tex",
-   "line": 902,
-   "end_line": 915,
+   "line": 903,
+   "end_line": 916,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; (1) uses the passage from a linear--non-linear adjunction to a linear exponential comonad (cited: Benton 1994, Mellies 2009 pp. 140 and 163)",
+   "status": "by hand, proof in the paper; (1) uses the passage from a linear--non-linear adjunction to a linear exponential comonad (cited: Benton 1994, Mellies 2009 Def. 21, p. 140)",
    "lean": [],
    "proofs": [
     {
@@ -10638,7 +10645,7 @@
     "copying:rem-second-exponential"
    ],
    "fingerprint": "d6b24c1ee6cce14d",
-   "proof_fingerprint": "1848f0e42db43841",
+   "proof_fingerprint": "c69ae83528c1320d",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item For every comonad $Q$ on $\\Kar(\\Kc)$ that preserves finite\n  products, $JQN$ is a linear exponential comonad in\n  $\\mathbf{LEC}_{\\mathbf{M}}$, whose comonoids are the $\\bar J(QN\\Psi)$.\n\\item Every $L$ in $\\mathbf{LEC}_{\\mathbf{M}}$ is isomorphic, as a comonad,\n  to $JQN$ for some comonad $Q$ on $\\Kar(\\Kc)$ that preserves finite\n  products, by an isomorphism whose components are isomorphisms of\n  comonoids $(L\\Psi, \\weak^L_\\Psi, \\dup^L_\\Psi) \\iso \\bar J(QN\\Psi)$.\n\\end{enumerate}\nSo $\\mathbf{LEC}_{\\mathbf{M}}$ consists, up to these isomorphisms, of\nthe comonads $JQN$ with $Q$ preserving finite products.",
    "checks": []
   },
@@ -10650,8 +10657,8 @@
    "title": "Exponentials from monoids",
    "label": "copying:prop-retract",
    "file": "sections/s7-copying.tex",
-   "line": 938,
-   "end_line": 966,
+   "line": 939,
+   "end_line": 967,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -10660,8 +10667,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 969,
-     "end_line": 1020
+     "line": 970,
+     "end_line": 1021
     }
    ],
    "cites": [
@@ -10687,8 +10694,8 @@
    "title": "A second linear exponential comonad",
    "label": "copying:rem-second-exponential",
    "file": "sections/s7-copying.tex",
-   "line": 1025,
-   "end_line": 1041,
+   "line": 1026,
+   "end_line": 1042,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -10726,8 +10733,8 @@
    "title": "No cofree comonoids",
    "label": "prop:no-cofree",
    "file": "sections/s7-copying.tex",
-   "line": 1081,
-   "end_line": 1097,
+   "line": 1082,
+   "end_line": 1098,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -10763,8 +10770,8 @@
    "title": "Natural lifts",
    "label": "rem:natural-lifts",
    "file": "sections/s7-copying.tex",
-   "line": 1129,
-   "end_line": 1147,
+   "line": 1130,
+   "end_line": 1148,
    "section": "7.5",
    "section_title": "Not cofree",
    "status_class": "by hand",
@@ -10787,8 +10794,8 @@
    "title": "Lifts",
    "label": "copying:def-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1168,
-   "end_line": 1184,
+   "line": 1169,
+   "end_line": 1185,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "none",
@@ -10803,7 +10810,8 @@
     "copying:thm-lift-bounds",
     "copying:thm-cone-lift",
     "copying:thm-empty-code",
-    "copying:rem-closure-focus"
+    "copying:rem-closure-focus",
+    "cfg:def-lifts"
    ],
    "fingerprint": "a945587c87007c62",
    "proof_fingerprint": null,
@@ -10818,8 +10826,8 @@
    "title": "Cappings, second part",
    "label": "lem:cappings-mult",
    "file": "sections/s7-copying.tex",
-   "line": 1206,
-   "end_line": 1217,
+   "line": 1207,
+   "end_line": 1218,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10864,8 +10872,8 @@
    "title": "Point rigidity",
    "label": "thm:point-rigidity",
    "file": "sections/s7-copying.tex",
-   "line": 1233,
-   "end_line": 1237,
+   "line": 1234,
+   "end_line": 1238,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10874,8 +10882,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1240,
-     "end_line": 1261
+     "line": 1241,
+     "end_line": 1262
     }
    ],
    "cites": [
@@ -10907,8 +10915,8 @@
    "title": "Forced tests",
    "label": "copying:forced",
    "file": "sections/s7-copying.tex",
-   "line": 1267,
-   "end_line": 1285,
+   "line": 1268,
+   "end_line": 1286,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10946,8 +10954,8 @@
    "title": "Tests that no lift has",
    "label": "copying:ex-generated",
    "file": "sections/s7-copying.tex",
-   "line": 1319,
-   "end_line": 1333,
+   "line": 1320,
+   "end_line": 1334,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "none",
@@ -10974,8 +10982,8 @@
    "title": "Least and greatest lifts",
    "label": "copying:thm-lift-bounds",
    "file": "sections/s7-copying.tex",
-   "line": 1339,
-   "end_line": 1351,
+   "line": 1340,
+   "end_line": 1352,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10984,8 +10992,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1354,
-     "end_line": 1394
+     "line": 1355,
+     "end_line": 1395
     }
    ],
    "cites": [
@@ -10998,7 +11006,8 @@
    "cites_sections": [],
    "cited_by": [
     "copying:thm-cone-lift",
-    "copying:thm-domination"
+    "copying:thm-domination",
+    "cfg:def-lifts"
    ],
    "fingerprint": "2d339b70e48c97ad",
    "proof_fingerprint": "f04d9ae4eac15699",
@@ -11013,8 +11022,8 @@
    "title": "The cone lift",
    "label": "copying:thm-cone-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1428,
-   "end_line": 1448,
+   "line": 1429,
+   "end_line": 1449,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -11056,8 +11065,8 @@
    "title": "Domination, finite cones, supports and marked pinning",
    "label": "copying:thm-domination",
    "file": "sections/s7-copying.tex",
-   "line": 1523,
-   "end_line": 1569,
+   "line": 1524,
+   "end_line": 1570,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -11094,8 +11103,8 @@
    "title": "The least lift at one test",
    "label": "copying:thm-least-single",
    "file": "sections/s7-copying.tex",
-   "line": 1605,
-   "end_line": 1619,
+   "line": 1606,
+   "end_line": 1620,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -11126,8 +11135,8 @@
    "title": "MELL is sound",
    "label": "thm:mell-sound",
    "file": "sections/s7-copying.tex",
-   "line": 1680,
-   "end_line": 1692,
+   "line": 1684,
+   "end_line": 1696,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11136,8 +11145,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1695,
-     "end_line": 1714
+     "line": 1699,
+     "end_line": 1718
     }
    ],
    "cites": [
@@ -11168,8 +11177,8 @@
    "title": "Proofs of ${!!\\alpha} \\vdash \\alpha$",
    "label": "copying:lem-depth-two",
    "file": "sections/s7-copying.tex",
-   "line": 1722,
-   "end_line": 1736,
+   "line": 1726,
+   "end_line": 1740,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11212,8 +11221,8 @@
    "title": "No compatible lift characterises MELL or its intuitionistic fragment",
    "label": "thm:no-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1755,
-   "end_line": 1815,
+   "line": 1759,
+   "end_line": 1819,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11227,6 +11236,7 @@
     }
    ],
    "cites": [
+    "thm:exponential",
     "thm:exponential-types",
     "copying:lem-depth-two",
     "interfaces:rules",
@@ -11248,9 +11258,9 @@
     "copying:thm-unit-conclusion",
     "copying:cor-other-packings"
    ],
-   "fingerprint": "9c7a680c15a12675",
+   "fingerprint": "518c7ec37c27dea0",
    "proof_fingerprint": "aa88650dc0c76fae",
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Fix a kind, a lift, and a focus that accepts some scalar. Every\n  accepted scalar is a uniform point of $\\vdash {?\\alpha}$, which has no\n  proof in MELL. With the nullary mix rule read as $m_0$, every proof of\n  $\\vdash {?\\alpha}$ has the series $m_0$. So, in each kind, MELL with\n  this rule is characterised only if $m_0$ is the only accepted scalar.\n\\item In \\compat\\ types, let $d$ be the series of the proof of $\\vdash\n  {?\\alpha}, {?\\alpha^*}$ by an axiom and two derelictions, and $d^k$ its\n  powers for the product of series. At $\\Fe$ for every lift, and at every\n  focus closed under the product for the lift of\n  Theorem~\\ref{thm:exponential-types}, the series $d^k$, for $k \\ge 1$,\n  are pairwise distinct uniform points of $\\vdash {?\\alpha},\n  {?\\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and\n  with the nullary mix rule the series $d$ or $m_0$. So at $\\Fe$ no lift\n  to \\compat\\ types characterises MELL, with or without this rule, and\n  with~(1), at none of the five foci does a lift to \\compat\\ types\n  characterise MELL with the nullary mix rule. For $k \\ge 2$, no $d^k$ is\n  even point-equal, in every interpretation, to a series $k' d + m$ with\n  $k' \\in \\mathbb{N}$ and $m$ a scalar; nor is $\\frac12 (d + d^2)$, a\n  uniform point for the lift of Theorem~\\ref{thm:exponential-types} at\n  the five foci.\n\\item In \\compat\\ types, at every focus, for every lift, the sequent\n  ${!(\\alpha \\tp \\beta)} \\vdash \\alpha \\tp \\beta$ of intuitionistic MELL,\n  that is $\\vdash {?(\\alpha^* \\tm \\beta^*)}, \\alpha \\tp \\beta$, has the\n  pairwise distinct uniform points\n  \\[\n    \\dec(\\{\\sy a_1, \\sy a_2\\}) + \\lambda \\, h^2, \\qquad \\lambda \\in [0,\n    \\infty),\n  \\]\n  where $\\sy a_1$ and $\\sy a_2$ are the symbols of $\\alpha$ and $\\beta$,\n  $\\sy b$ is the packed symbol, $c := c_{(1, 1)}(\\nil, \\nil)$ is the\n  ground code of the size list $(1, 1)$, and $h := [\\sy b^-(c)]$. Every\n  proof of the sequent in intuitionistic MELL has the series $\\dec(\\{\\sy\n  a_1, \\sy a_2\\})$.\n\\item In \\compat\\ types, at every focus, for every lift, with $\\sy b$ and\n  $\\der^{(2)}$ as in Lemma~\\ref{copying:lem-depth-two} and $h_2 := [\\sy\n  b^-(c_{(2)}(c_1, c_1))]$, the series\n  \\[\n    \\der^{(2)} + \\lambda \\, h_2^2, \\qquad \\lambda \\in [0, \\infty),\n  \\]\n  are pairwise distinct uniform points of ${!!\\alpha} \\vdash \\alpha$,\n  that is $\\vdash {??\\alpha^*}, \\alpha$; and $\\der_{!\\{\\sy a\\}} + \\lambda\n  h_2^2$ and ${!\\der_{\\{\\sy a\\}}} + \\lambda h_2^2$ are uniform points of\n  ${!!\\alpha} \\vdash {!\\alpha}$. For $\\lambda > 0$, none of these series\n  is the series of a proof in MELL, with or without the nullary mix rule.\n\\item In \\compat\\ types, at $\\Ffin$, $\\Fone$ and $\\Fe$, for every lift,\n  let $y_i := [\\sy b_i^-(c_{(3)}(\\nil, \\nil, \\nil))]$ for $i = 1, 2$, with\n  $\\sy b_1$ and $\\sy b_2$ the packed symbols of ${?\\alpha}$ and\n  ${?\\alpha^*}$. The series $d + \\lambda y_1^2 y_2^2$, $\\lambda \\in (0,\n  \\infty)$, are uniform points\n  of $\\vdash {?\\alpha}, {?\\alpha^*}$, pairwise distinct on points, and none\n  of them is point-equal, in every interpretation, to a series $k d + m$\n  with $k \\in \\mathbb{N}$ and $m$ a scalar. The cut-free proofs of this\n  sequent with the binary and the nullary mix rules, the binary rule read\n  as the sum of series, have the series $k d + l m_0$, $k, l \\in\n  \\mathbb{N}$. So at these foci no lift characterises $\\vdash {?\\alpha},\n  {?\\alpha^*}$ in the point quotient, with or without the mix rules.\n\\end{enumerate}",
+   "statement": "Over $\\Kar(\\Prog)$, with the exponential of Theorem~\\ref{thm:exponential}:\n\\begin{enumerate}\n\\item Fix a kind, a lift, and a focus that accepts some scalar. Every\n  accepted scalar is a uniform point of $\\vdash {?\\alpha}$, which has no\n  proof in MELL. With the nullary mix rule read as $m_0$, every proof of\n  $\\vdash {?\\alpha}$ has the series $m_0$. So, in each kind, MELL with\n  this rule is characterised only if $m_0$ is the only accepted scalar.\n\\item In \\compat\\ types, let $d$ be the series of the proof of $\\vdash\n  {?\\alpha}, {?\\alpha^*}$ by an axiom and two derelictions, and $d^k$ its\n  powers for the product of series. At $\\Fe$ for every lift, and at every\n  focus closed under the product for the lift of\n  Theorem~\\ref{thm:exponential-types}, the series $d^k$, for $k \\ge 1$,\n  are pairwise distinct uniform points of $\\vdash {?\\alpha},\n  {?\\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and\n  with the nullary mix rule the series $d$ or $m_0$. So at $\\Fe$ no lift\n  to \\compat\\ types characterises MELL, with or without this rule, and\n  with~(1), at none of the five foci does a lift to \\compat\\ types\n  characterise MELL with the nullary mix rule. For $k \\ge 2$, no $d^k$ is\n  even point-equal, in every interpretation, to a series $k' d + m$ with\n  $k' \\in \\mathbb{N}$ and $m$ a scalar; nor is $\\frac12 (d + d^2)$, a\n  uniform point for the lift of Theorem~\\ref{thm:exponential-types} at\n  the five foci.\n\\item In \\compat\\ types, at every focus, for every lift, the sequent\n  ${!(\\alpha \\tp \\beta)} \\vdash \\alpha \\tp \\beta$ of intuitionistic MELL,\n  that is $\\vdash {?(\\alpha^* \\tm \\beta^*)}, \\alpha \\tp \\beta$, has the\n  pairwise distinct uniform points\n  \\[\n    \\dec(\\{\\sy a_1, \\sy a_2\\}) + \\lambda \\, h^2, \\qquad \\lambda \\in [0,\n    \\infty),\n  \\]\n  where $\\sy a_1$ and $\\sy a_2$ are the symbols of $\\alpha$ and $\\beta$,\n  $\\sy b$ is the packed symbol, $c := c_{(1, 1)}(\\nil, \\nil)$ is the\n  ground code of the size list $(1, 1)$, and $h := [\\sy b^-(c)]$. Every\n  proof of the sequent in intuitionistic MELL has the series $\\dec(\\{\\sy\n  a_1, \\sy a_2\\})$.\n\\item In \\compat\\ types, at every focus, for every lift, with $\\sy b$ and\n  $\\der^{(2)}$ as in Lemma~\\ref{copying:lem-depth-two} and $h_2 := [\\sy\n  b^-(c_{(2)}(c_1, c_1))]$, the series\n  \\[\n    \\der^{(2)} + \\lambda \\, h_2^2, \\qquad \\lambda \\in [0, \\infty),\n  \\]\n  are pairwise distinct uniform points of ${!!\\alpha} \\vdash \\alpha$,\n  that is $\\vdash {??\\alpha^*}, \\alpha$; and $\\der_{!\\{\\sy a\\}} + \\lambda\n  h_2^2$ and ${!\\der_{\\{\\sy a\\}}} + \\lambda h_2^2$ are uniform points of\n  ${!!\\alpha} \\vdash {!\\alpha}$. For $\\lambda > 0$, none of these series\n  is the series of a proof in MELL, with or without the nullary mix rule.\n\\item In \\compat\\ types, at $\\Ffin$, $\\Fone$ and $\\Fe$, for every lift,\n  let $y_i := [\\sy b_i^-(c_{(3)}(\\nil, \\nil, \\nil))]$ for $i = 1, 2$, with\n  $\\sy b_1$ and $\\sy b_2$ the packed symbols of ${?\\alpha}$ and\n  ${?\\alpha^*}$. The series $d + \\lambda y_1^2 y_2^2$, $\\lambda \\in (0,\n  \\infty)$, are uniform points\n  of $\\vdash {?\\alpha}, {?\\alpha^*}$, pairwise distinct on points, and none\n  of them is point-equal, in every interpretation, to a series $k d + m$\n  with $k \\in \\mathbb{N}$ and $m$ a scalar. The cut-free proofs of this\n  sequent with the binary and the nullary mix rules, the binary rule read\n  as the sum of series, have the series $k d + l m_0$, $k, l \\in\n  \\mathbb{N}$. So at these foci no lift characterises $\\vdash {?\\alpha},\n  {?\\alpha^*}$ in the point quotient, with or without the mix rules.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -11261,8 +11271,8 @@
    "title": "Removals",
    "label": "copying:prop-removals",
    "file": "sections/s7-copying.tex",
-   "line": 1883,
-   "end_line": 1899,
+   "line": 1887,
+   "end_line": 1903,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11271,8 +11281,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1902,
-     "end_line": 1944
+     "line": 1906,
+     "end_line": 1948
     }
    ],
    "cites": [
@@ -11295,8 +11305,8 @@
    "title": "Extraction",
    "label": "copying:prop-closed-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1966,
-   "end_line": 1985,
+   "line": 1970,
+   "end_line": 1989,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11336,8 +11346,8 @@
    "title": "Extraction in the closure kinds",
    "label": "copying:prop-extraction-closure",
    "file": "sections/s7-copying.tex",
-   "line": 2021,
-   "end_line": 2044,
+   "line": 2025,
+   "end_line": 2048,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11346,8 +11356,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2047,
-     "end_line": 2095
+     "line": 2051,
+     "end_line": 2099
     }
    ],
    "cites": [
@@ -11371,8 +11381,8 @@
    "title": "Points of ${!!A}$ avoid the code $c_1$",
    "label": "copying:thm-empty-code",
    "file": "sections/s7-copying.tex",
-   "line": 2114,
-   "end_line": 2120,
+   "line": 2118,
+   "end_line": 2124,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11419,8 +11429,8 @@
    "title": "The closure kinds at the foci that absorb only $\\zs$",
    "label": "copying:thm-closure-depth-two",
    "file": "sections/s7-copying.tex",
-   "line": 2158,
-   "end_line": 2169,
+   "line": 2162,
+   "end_line": 2173,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11461,8 +11471,8 @@
    "title": "The focus in Theorem~\\ref{copying:thm-closure-depth-two}",
    "label": "copying:rem-closure-focus",
    "file": "sections/s7-copying.tex",
-   "line": 2198,
-   "end_line": 2236,
+   "line": 2202,
+   "end_line": 2240,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11498,8 +11508,8 @@
    "title": "One sequent for every lift",
    "label": "copying:thm-one-sequent",
    "file": "sections/s7-copying.tex",
-   "line": 2244,
-   "end_line": 2261,
+   "line": 2248,
+   "end_line": 2265,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11508,8 +11518,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2264,
-     "end_line": 2289
+     "line": 2268,
+     "end_line": 2293
     }
    ],
    "cites": [
@@ -11543,8 +11553,8 @@
    "title": "Intuitionistic MELL at every focus",
    "label": "copying:cor-intuitionistic",
    "file": "sections/s7-copying.tex",
-   "line": 2306,
-   "end_line": 2315,
+   "line": 2310,
+   "end_line": 2319,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11553,8 +11563,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2318,
-     "end_line": 2327
+     "line": 2322,
+     "end_line": 2331
     }
    ],
    "cites": [
@@ -11578,8 +11588,8 @@
    "title": "Small sequents",
    "label": "thm:small-sequents",
    "file": "sections/s7-copying.tex",
-   "line": 2347,
-   "end_line": 2367,
+   "line": 2351,
+   "end_line": 2371,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11616,8 +11626,8 @@
    "title": "MELL at $\\Fe$",
    "label": "copying:prop-fe",
    "file": "sections/s7-copying.tex",
-   "line": 2395,
-   "end_line": 2408,
+   "line": 2399,
+   "end_line": 2412,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -11651,8 +11661,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 2455,
-   "end_line": 2486,
+   "line": 2459,
+   "end_line": 2490,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -11692,8 +11702,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s7-copying.tex",
-   "line": 2504,
-   "end_line": 2526,
+   "line": 2508,
+   "end_line": 2530,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "cited",
@@ -11718,8 +11728,8 @@
    "title": "Exponentials determined by points",
    "label": "copying:thm-point-determined",
    "file": "sections/s7-copying.tex",
-   "line": 2537,
-   "end_line": 2557,
+   "line": 2541,
+   "end_line": 2561,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -11728,8 +11738,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2560,
-     "end_line": 2580
+     "line": 2564,
+     "end_line": 2584
     }
    ],
    "cites": [],
@@ -11748,8 +11758,8 @@
    "title": "The point quotient is not faithful",
    "label": "copying:cor-point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 2585,
-   "end_line": 2595,
+   "line": 2589,
+   "end_line": 2599,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -11774,8 +11784,8 @@
    "title": "Positive sequents and selections",
    "label": "copying:def-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2640,
-   "end_line": 2678,
+   "line": 2644,
+   "end_line": 2682,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -11798,8 +11808,8 @@
    "title": "Points of positive formulas",
    "label": "copying:lem-positive-points",
    "file": "sections/s7-copying.tex",
-   "line": 2684,
-   "end_line": 2695,
+   "line": 2688,
+   "end_line": 2699,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11808,8 +11818,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2698,
-     "end_line": 2712
+     "line": 2702,
+     "end_line": 2716
     }
    ],
    "cites": [
@@ -11839,8 +11849,8 @@
    "title": "Uniform maps select",
    "label": "copying:lem-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2714,
-   "end_line": 2724,
+   "line": 2718,
+   "end_line": 2728,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11878,8 +11888,8 @@
    "title": "Balanced selections",
    "label": "copying:prop-balanced",
    "file": "sections/s7-copying.tex",
-   "line": 2742,
-   "end_line": 2746,
+   "line": 2746,
+   "end_line": 2750,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11888,8 +11898,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2749,
-     "end_line": 2776
+     "line": 2753,
+     "end_line": 2780
     }
    ],
    "cites": [
@@ -11917,8 +11927,8 @@
    "title": "Proofs act by their axioms",
    "label": "copying:lem-proof-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2784,
-   "end_line": 2789,
+   "line": 2788,
+   "end_line": 2793,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11927,8 +11937,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2792,
-     "end_line": 2815
+     "line": 2796,
+     "end_line": 2819
     }
    ],
    "cites": [
@@ -11956,8 +11966,8 @@
    "title": "Access",
    "label": "copying:prop-access",
    "file": "sections/s7-copying.tex",
-   "line": 2823,
-   "end_line": 2833,
+   "line": 2827,
+   "end_line": 2837,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11992,8 +12002,8 @@
    "title": "Sequents without mixed boxes",
    "label": "copying:thm-unmixed",
    "file": "sections/s7-copying.tex",
-   "line": 2851,
-   "end_line": 2856,
+   "line": 2855,
+   "end_line": 2860,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12002,8 +12012,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2859,
-     "end_line": 2870
+     "line": 2863,
+     "end_line": 2874
     }
    ],
    "cites": [
@@ -12032,8 +12042,8 @@
    "title": "The uniform classes of a positive sequent",
    "label": "copying:thm-positive-classes",
    "file": "sections/s7-copying.tex",
-   "line": 2881,
-   "end_line": 2893,
+   "line": 2885,
+   "end_line": 2897,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12042,8 +12052,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2896,
-     "end_line": 2941
+     "line": 2900,
+     "end_line": 2945
     }
    ],
    "cites": [
@@ -12075,8 +12085,8 @@
    "title": "Three positive sequents",
    "label": "copying:ex-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2943,
-   "end_line": 2965,
+   "line": 2947,
+   "end_line": 2969,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -12104,8 +12114,8 @@
    "title": "Positive sequents below the cone lift",
    "label": "copying:thm-positive-below-cone",
    "file": "sections/s7-copying.tex",
-   "line": 2970,
-   "end_line": 2979,
+   "line": 2974,
+   "end_line": 2983,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12149,8 +12159,8 @@
    "title": "The point quotient is not complete",
    "label": "copying:prop-not-complete",
    "file": "sections/s7-copying.tex",
-   "line": 3015,
-   "end_line": 3053,
+   "line": 3019,
+   "end_line": 3057,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12193,8 +12203,8 @@
    "title": "Hypotheses with an atomic conclusion",
    "label": "copying:thm-fresh-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3101,
-   "end_line": 3144,
+   "line": 3105,
+   "end_line": 3148,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12236,8 +12246,8 @@
    "title": "Hypotheses with the unit as conclusion",
    "label": "copying:lem-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3186,
-   "end_line": 3201,
+   "line": 3190,
+   "end_line": 3205,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12246,8 +12256,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3204,
-     "end_line": 3222
+     "line": 3208,
+     "end_line": 3226
     }
    ],
    "cites": [
@@ -12274,8 +12284,8 @@
    "title": "The unit as conclusion",
    "label": "copying:thm-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3224,
-   "end_line": 3253,
+   "line": 3228,
+   "end_line": 3257,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12323,8 +12333,8 @@
    "title": "Iterated hypotheses",
    "label": "copying:thm-iterated",
    "file": "sections/s7-copying.tex",
-   "line": 3353,
-   "end_line": 3383,
+   "line": 3357,
+   "end_line": 3387,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12364,8 +12374,8 @@
    "title": "The linear hypothesis",
    "label": "copying:thm-linear-hypothesis",
    "file": "sections/s7-copying.tex",
-   "line": 3412,
-   "end_line": 3422,
+   "line": 3416,
+   "end_line": 3426,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12401,8 +12411,8 @@
    "title": "A shared conclusion atom",
    "label": "copying:prop-shared-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3444,
-   "end_line": 3453,
+   "line": 3448,
+   "end_line": 3457,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12411,8 +12421,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3456,
-     "end_line": 3476
+     "line": 3460,
+     "end_line": 3480
     }
    ],
    "cites": [
@@ -12436,8 +12446,8 @@
    "title": "Other packings",
    "label": "copying:thm-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3495,
-   "end_line": 3524,
+   "line": 3499,
+   "end_line": 3528,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -12446,8 +12456,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3527,
-     "end_line": 3555
+     "line": 3531,
+     "end_line": 3559
     }
    ],
    "cites": [
@@ -12471,8 +12481,8 @@
    "title": "What a change of packing keeps",
    "label": "copying:cor-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3557,
-   "end_line": 3571,
+   "line": 3561,
+   "end_line": 3575,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -12481,8 +12491,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3574,
-     "end_line": 3584
+     "line": 3578,
+     "end_line": 3588
     }
    ],
    "cites": [
@@ -12506,14 +12516,14 @@
    "id": "LOG-125",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.69",
+   "number": "8.1",
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
-   "file": "sections/s7-copying.tex",
-   "line": 3641,
-   "end_line": 3651,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 82,
+   "end_line": 92,
+   "section": "8.1",
+   "section_title": "The category",
    "status_class": "none",
    "status": null,
    "lean": [],
@@ -12530,22 +12540,22 @@
    "id": "LOG-126",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.70",
+   "number": "8.2",
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
-   "file": "sections/s7-copying.tex",
-   "line": 3665,
-   "end_line": 3670,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 106,
+   "end_line": 111,
+   "section": "8.1",
+   "section_title": "The category",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-copying.tex",
-     "line": 3944,
-     "end_line": 4019
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 7,
+     "end_line": 82
     }
    ],
    "cites": [
@@ -12567,22 +12577,22 @@
    "id": "LOG-127",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.71",
+   "number": "8.3",
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
-   "file": "sections/s7-copying.tex",
-   "line": 3687,
-   "end_line": 3711,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 128,
+   "end_line": 152,
+   "section": "8.1",
+   "section_title": "The category",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-copying.tex",
-     "line": 4022,
-     "end_line": 4162
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 85,
+     "end_line": 225
     }
    ],
    "cites": [
@@ -12593,9 +12603,14 @@
    "cited_by": [
     "copying:prop-cfg-products",
     "copying:thm-biproducts",
-    "copying:rem-foci",
+    "cfg:rem-countable-biproduct",
     "copying:thm-lafont",
-    "copying:prop-infinite"
+    "cfg:lem-exp-unit",
+    "copying:prop-infinite",
+    "copying:rem-foci",
+    "cfg:lem-closure-kinds",
+    "cfg:thm-mll",
+    "cfg:prop-convex"
    ],
    "fingerprint": "b9fa1c1556a111e0",
    "proof_fingerprint": "665cda05d509a27a",
@@ -12606,22 +12621,22 @@
    "id": "LOG-128",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.72",
+   "number": "8.4",
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
-   "file": "sections/s7-copying.tex",
-   "line": 3758,
-   "end_line": 3769,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 199,
+   "end_line": 210,
+   "section": "8.1",
+   "section_title": "The category",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-copying.tex",
-     "line": 4165,
-     "end_line": 4231
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 228,
+     "end_line": 294
     }
    ],
    "cites": [
@@ -12641,22 +12656,22 @@
    "id": "LOG-129",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.73",
+   "number": "8.5",
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
-   "file": "sections/s7-copying.tex",
-   "line": 3799,
-   "end_line": 3821,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 245,
+   "end_line": 267,
+   "section": "8.2",
+   "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-copying.tex",
-     "line": 4234,
-     "end_line": 4279
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 297,
+     "end_line": 342
     }
    ],
    "cites": [
@@ -12664,7 +12679,10 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "copying:prop-additives"
+    "cfg:prop-meets",
+    "cfg:ex-lifts",
+    "copying:prop-additives",
+    "cfg:thm-gustave"
    ],
    "fingerprint": "56a158219fc90b6e",
    "proof_fingerprint": "596687b9191833eb",
@@ -12672,90 +12690,62 @@
    "checks": []
   },
   {
-   "id": "LOG-130",
-   "kind": "proposition",
-   "name": "Proposition",
-   "number": "7.74",
-   "title": "Distinct additives",
-   "label": "copying:prop-additives",
-   "file": "sections/s7-copying.tex",
-   "line": 3853,
-   "end_line": 3884,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "id": "LOG-450",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.6",
+   "title": "Countable biproducts of the unit",
+   "label": "cfg:rem-countable-biproduct",
+   "file": "sections/s8-configurations.tex",
+   "line": 285,
+   "end_line": 299,
+   "section": "8.2",
+   "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-copying.tex",
-     "line": 4282,
-     "end_line": 4390
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 345,
+     "end_line": 366
     }
    ],
    "cites": [
-    "def:tensors",
-    "copying:thm-biproducts",
-    "lem:polars",
-    "lem:transfer"
+    "copying:thm-cfg"
    ],
    "cites_sections": [],
    "cited_by": [
-    "copying:rem-foci"
+    "cfg:lem-exp-unit",
+    "cfg:ex-lifts",
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth"
    ],
-   "fingerprint": "65841d78f7ea2296",
-   "proof_fingerprint": "d3f867d73888327e",
-   "statement": "Fix a focus $\\foc$ on the scalars of $\\Cfg$. For types $A = (\\Psi, U, X)$\nand $B = (\\Phi, V, Y)$ on objects of $\\Kar(\\Cfg)$, let\n\\begin{leftdisplay}\n&A \\with B := \\bigl(\\Psi \\oplus \\Phi,\\ U \\times V,\\ (X \\circ \\pi_1) \\orp\n  (Y \\circ \\pi_2)\\bigr),\\\\\n&A \\oplus B := \\bigl(\\Psi \\oplus \\Phi,\\ (\\iota_1 \\circ U) \\orp (\\iota_2\n  \\circ V),\\ X \\times Y\\bigr)\n\\end{leftdisplay}\nfor \\compat\\ types, and replace the predicate built with ``or'' by its\nclosure for \\intv\\ and \\tgt\\ types.\n\\begin{enumerate}\n\\item In each of the three kinds, $A \\with B$ is a product of $A$ and $B$,\n  with the projections $\\pi_1$ and $\\pi_2$, and $A \\oplus B$ is a\n  coproduct, with the injections $\\iota_1$ and $\\iota_2$.\n\\item For \\tgt\\ types, the points of $A \\oplus B$ are the points $w$ of\n  $\\Psi \\oplus \\Phi$ with $\\foc(x \\circ \\pi_1 \\circ w + y \\circ \\pi_2\n  \\circ w)$ for every test $x$ of $A$ and $y$ of $B$. So $A \\with B = A\n  \\oplus B$ for all \\tgt\\ types $A$ and $B$ exactly when $\\foc$ accepts\n  $\\zs$, and accepts $s + s'$ whenever it accepts $s$ and $s'$. If $\\foc$\n  rejects $\\zs$, then $A \\with B \\ne A \\oplus B$ whenever $A$ has a point\n  and $B$ a test.\n\\item At the focus $\\eqto{\\emptyconf}$, the type $\\unitp := ((I,\n  \\emptyconf), \\pol(\\foc), \\foc)$, read as in\n  Definition~\\ref{def:tensors}, is $((I, \\emptyconf), \\eqto{\\emptyconf},\n  \\eqto{\\emptyconf})$, and it is \\tgt.\n  The only point of $\\unitp \\with \\unitp$ is $[\\sy t^+(c_0)] + [\\sy\n  t^+(c_1)]$, and the points of $\\unitp \\oplus \\unitp$ are the series\n  $\\lambda \\, [\\sy t^+(c_0)] + (1 - \\lambda) \\, [\\sy t^+(c_1)]$ with\n  $\\lambda \\in [0, 1]$.\n\\end{enumerate}",
-   "checks": []
-  },
-  {
-   "id": "LOG-131",
-   "kind": "remark",
-   "name": "Remark",
-   "number": "7.75",
-   "title": "The foci along the exponential",
-   "label": "copying:rem-foci",
-   "file": "sections/s7-copying.tex",
-   "line": 3905,
-   "end_line": 3932,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
-   "proofs": [],
-   "cites": [
-    "copying:thm-cfg",
-    "copying:prop-additives",
-    "thm:adjoints"
-   ],
-   "cites_sections": [],
-   "cited_by": [],
-   "fingerprint": "892c7abdc7666208",
-   "proof_fingerprint": null,
-   "statement": "For each of the eight foci $\\foc$ of Table~\\ref{observation:table}, the\nfocus $\\tilde\\foc$ of Table~\\ref{copying:table-foci} accepts $e^s$ exactly\nwhen $\\foc$ accepts $s$. The augmentation is multiplicative,\n$\\aug(\\sigma \\cdot \\sigma') = \\aug(\\sigma) \\, \\aug(\\sigma')$, so\n$\\aug(e^s) = e^{\\aug(s)}$; the weight of $\\emptyconf$ in $s^k$ is\n$s(\\emptyconf)^k$, so $e^s(\\emptyconf) = e^{s(\\emptyconf)}$; and $e^s(E)\n\\ge s(E)$ for every configuration $E$, so $e^s$ is a multiple of\n$\\emptyconf$ only if $s$ is. These facts give the rows of $\\Fone$,\n$\\Ffin$, $\\FGoI$ and $\\Fset$, and the other rows follow from\nTheorem~\\ref{copying:thm-cfg}(4), as an exponential with finite weights\ndetermines its exponent, and $e^s$ has finite weights only if $s$ has.\nSo, for a point $u$ and a test $x$ of an\ninterface $R$, $\\foc((u + x)_R)$ holds exactly when $\\tilde\\foc(e^x \\circ\ne^u)$ does, as $e^x \\circ e^u = e^{(u + x)_R}$; and the exponential\ncarries a \\compat\\ type $(R, U, X)$ at $\\foc$ to the \\compat\\ type $(R,\ne^U, e^X)$ at $\\tilde\\foc$, where $e^U$ is satisfied by the $e^u$ with\n$U(u)$, and the maps of the one to maps of the other. Every $\\tilde\\foc$\nbut $\\widetilde{\\Ffin}$ rejects $\\zs$, so there the additives of \\tgt\\ types\nneed not coincide: $A \\with B \\ne A \\oplus B$ whenever $A$ has a point and\n$B$ a test (Proposition~\\ref{copying:prop-additives}(2)); $\\widetilde{\\Ffin}$\naccepts $\\zs$ and the sums of accepted scalars, and there $A \\with B = A\n\\oplus B$. The exponential does not keep tightness: at $\\Fe$, $\\mathrm{G}(R) =\n(R, \\true, \\false)$ is \\tgt\\ over $\\Prog$ (Theorem~\\ref{thm:adjoints}(1)),\nwhile its image, with the points $e^u$ and no test, is not \\tgt\\ at\n$\\widetilde{\\Fe}$, as the polar of its tests is satisfied by every point of $R$\nin $\\Cfg$, $\\zs$ included, and $\\zs$ is no exponential.",
+   "fingerprint": "b1ee47c86a934588",
+   "proof_fingerprint": "9ee59c65fd1305d6",
+   "statement": "For a symbol $\\sy t$ and pairwise distinct ground terms $\\tau_0, \\tau_1,\n\\dots$, let $e_i := [\\sy t^+(\\tau_i)] \\colon I \\to \\{\\sy t\\}$, $p_i :=\n[\\sy t^-(\\tau_i)] \\colon \\{\\sy t\\} \\to I$ and $\\varphi := \\sum_i [\\sy\nt^-(\\tau_i), \\sy t'^{\\,+}(\\tau_i)]$. Then $p_i \\circ e_j$ is $\\emptyconf$\nfor $i = j$ and $\\zs$ otherwise, $\\varphi = \\sum_i e_i \\circ p_i$ is an\nidempotent, and $D_{\\mathbb{N}} := (\\{\\sy t\\}, \\varphi)$, with the $e_i$\nand the $p_i$, is a biproduct of countably many copies of $(I,\n\\emptyconf)$: for every object $X$, every family of morphisms $f_i \\colon\n(I, \\emptyconf) \\to X$ is $(f \\circ e_i)_i$ for exactly one $f \\colon\nD_{\\mathbb{N}} \\to X$, namely $\\sum_i f_i \\circ p_i$, and every family\n$g_i \\colon X \\to (I, \\emptyconf)$ is $(p_i \\circ g)_i$ for exactly one\n$g \\colon X \\to D_{\\mathbb{N}}$, namely $\\sum_i e_i \\circ g_i$. With\nfinitely many terms $\\tau_i$ the same holds for finite biproducts.",
    "checks": []
   },
   {
    "id": "LOG-132",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.76",
+   "number": "8.7",
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
-   "file": "sections/s7-copying.tex",
-   "line": 3995,
-   "end_line": 4029,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 336,
+   "end_line": 380,
+   "section": "8.2",
+   "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-copying.tex",
-     "line": 4393,
-     "end_line": 4616
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 369,
+     "end_line": 609
     }
    ],
    "cites": [
@@ -12768,33 +12758,108 @@
     "copying:packing"
    ],
    "cited_by": [
+    "cfg:cor-free-exponential",
     "copying:prop-cfg-lafont"
    ],
-   "fingerprint": "7f95a353899d2364",
-   "proof_fingerprint": "ffdae3a75b8a5b5d",
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item For every interface $R$, the comonoid $(R, \\emptyconf,\n  e^{\\Delta_R})$, with the morphism $\\chi_1 \\colon R \\to (R, \\chi_1)$, is\n  a cofree commutative comonoid on $(R, \\chi_1)$ in $\\Kar(\\Cfg)$: for\n  every commutative comonoid $(\\Phi, \\omega, \\delta)$ of $\\Kar(\\Cfg)$ and\n  every morphism $f \\colon \\Phi \\to (R, \\chi_1)$, the only morphism of\n  comonoids $g \\colon (\\Phi, \\omega, \\delta) \\to (R, \\emptyconf,\n  e^{\\Delta_R})$ with $\\chi_1 \\circ g = f$ is\n  \\begin{leftdisplay}\n  f^\\sharp := \\textstyle\\sum_{n \\ge 0} \\frac{1}{n!} \\, \\mu_R^{(n)} \\circ\n    f^{\\otimes n} \\circ \\delta^{(n)}.\n  \\end{leftdisplay}\n  For $(\\Phi, \\omega, \\delta) = (Q, \\emptyconf, e^{\\Delta_Q})$,\n  $f^\\sharp = e^f$; so the morphisms of comonoids from $(Q, \\emptyconf,\n  e^{\\Delta_Q})$ to $(R, \\emptyconf, e^{\\Delta_R})$ are the exponentials\n  of the morphisms $Q \\to R$ of $\\Prog$ with one output.\n\\item For every interface $R$, $\\adec(R) \\circ \\enc(R) = \\mathrm{id}_R$\n  and $\\enc(R) \\circ \\adec(R) = \\symm(R)$. So every object $(R, \\varphi)$\n  of $\\Kar(\\Cfg)$ is a retract of $(\\{\\sy b\\}, \\chi_1)$.\n\\item In a symmetric monoidal category in which idempotents split, a\n  retract of an object with a cofree commutative comonoid has one. So\n  every object of $\\Kar(\\Cfg)$ has a cofree commutative comonoid, and\n  $\\Kar(\\Cfg)$ is a Lafont category.\n\\item The cofree commutative comonoid on an interface $R$, with the\n  morphism $\\adec(R)$ to $R$, is\n  \\begin{leftdisplay}\n  \\bigl((\\{\\sy b\\}, e^{\\symm(R)}),\\ \\emptyconf,\\ e^{\\dup}\\bigr),\n  \\end{leftdisplay}\n  the image under the exponential of the comonoid $({!R}, \\weak, \\dup)$\n  of Theorem~\\ref{thm:exponential}, with $\\adec(R)$ in place of $\\der =\n  \\dec(R)$.\n\\end{enumerate}",
+   "fingerprint": "02909f78ddb5fed4",
+   "proof_fingerprint": "45c569681e78b2c0",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item For every interface $R$, the comonoid $(R, \\emptyconf,\n  e^{\\Delta_R})$, with the morphism $\\chi_1 \\colon R \\to (R, \\chi_1)$, is\n  a cofree commutative comonoid on $(R, \\chi_1)$ in $\\Kar(\\Cfg)$: for\n  every commutative comonoid $(\\Phi, \\omega, \\delta)$ of $\\Kar(\\Cfg)$ and\n  every morphism $f \\colon \\Phi \\to (R, \\chi_1)$, the only morphism of\n  comonoids $g \\colon (\\Phi, \\omega, \\delta) \\to (R, \\emptyconf,\n  e^{\\Delta_R})$ with $\\chi_1 \\circ g = f$ is\n  \\begin{leftdisplay}\n  f^\\sharp := \\textstyle\\sum_{n \\ge 0} \\frac{1}{n!} \\, \\mu_R^{(n)} \\circ\n    f^{\\otimes n} \\circ \\delta^{(n)}.\n  \\end{leftdisplay}\n  For $(\\Phi, \\omega, \\delta) = (Q, \\emptyconf, e^{\\Delta_Q})$,\n  $f^\\sharp = e^f$; so the morphisms of comonoids from $(Q, \\emptyconf,\n  e^{\\Delta_Q})$ to $(R, \\emptyconf, e^{\\Delta_R})$ are the exponentials\n  of the morphisms $Q \\to R$ of $\\Prog$ with one output.\n\\item For every interface $R$, $\\adec(R) \\circ \\enc(R) = \\mathrm{id}_R$\n  and $\\enc(R) \\circ \\adec(R) = \\symm(R)$. So every object $(R, \\varphi)$\n  of $\\Kar(\\Cfg)$ is a retract of $(\\{\\sy b\\}, \\chi_1)$.\n\\item In a symmetric monoidal category in which idempotents split, a\n  retract of an object with a cofree commutative comonoid has one. So\n  every object of $\\Kar(\\Cfg)$ has a cofree commutative comonoid, and\n  $\\Kar(\\Cfg)$ is a Lafont category.\n\\item The cofree commutative comonoid on an interface $R$, with the\n  morphism $\\adec(R)$ to $R$, is\n  \\begin{leftdisplay}\n  \\bigl((\\{\\sy b\\}, e^{\\symm(R)}),\\ \\emptyconf,\\ e^{\\dup}\\bigr),\n  \\end{leftdisplay}\n  the image under the exponential of the comonoid $({!R}, \\weak, \\dup)$\n  of Theorem~\\ref{thm:exponential}, with $\\adec(R)$ in place of $\\der =\n  \\dec(R)$.\n\\item On every object $(R, \\varphi)$ of $\\Kar(\\Cfg)$, with $\\theta :=\n  \\enc(R) \\circ \\varphi \\circ \\adec(R)$, the cofree commutative comonoid,\n  with the morphism $\\varphi \\circ \\adec(R)$ to $(R, \\varphi)$, is\n  \\begin{leftdisplay}\n  \\bigl((\\{\\sy b\\}, e^{\\theta}),\\ \\emptyconf,\\ e^{\\theta'} \\cdot\n    e^{\\theta''}\\bigr),\n  \\end{leftdisplay}\n  where $\\theta'$ and $\\theta''$ are $\\theta$ with its output relabelled\n  to the two copies $\\sy b'$ and $\\sy b''$ of $\\sy b$. For $\\varphi =\n  \\mathrm{id}_R$ this is~(4).\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-451",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "8.8",
+   "title": "The free exponential",
+   "label": "cfg:cor-free-exponential",
+   "file": "sections/s8-configurations.tex",
+   "line": 409,
+   "end_line": 426,
+   "section": "8.2",
+   "section_title": "Biproducts and the free exponential",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 682,
+     "end_line": 773
+    }
+   ],
+   "cites": [
+    "copying:thm-lafont"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-exp-unit",
+    "cfg:def-lifts",
+    "cfg:prop-rigid",
+    "cfg:thm-every-lift"
+   ],
+   "fingerprint": "e843d8f6e6d7a4a9",
+   "proof_fingerprint": "a13dcafd7482e7c6",
+   "statement": "Let a symmetric monoidal category have, on every object $\\Psi$, a cofree\ncommutative comonoid $({!\\Psi}, w, \\Delta)$ with $d \\colon {!\\Psi} \\to\n\\Psi$; for a morphism $f$ into $\\Psi$ out of a commutative comonoid, let\n$f^\\sharp$ be the morphism of comonoids with $d \\circ f^\\sharp = f$. Put\n${!f} := (f \\circ d)^\\sharp$, $\\dig := \\mathrm{id}^\\sharp$, $m_I :=\n\\mathrm{id}_I^\\sharp$ and $m := (d \\otimes d)^\\sharp$. Then $(!, d, \\dig,\nm)$, with $w$ and $\\Delta$, is a linear exponential comonad. In\n$\\Kar(\\Cfg)$ we use the comonoids of\nTheorem~\\ref{copying:thm-lafont}(5), and write $\\der$, $\\weak$ and $\\dup$\nfor $d$, $w$ and $\\Delta$. The \\emph{promotion} of a point $u$ of $(R,\n\\varphi)$ is\n\\begin{leftdisplay}\nu^! := {!u} \\circ m_I = u^\\sharp = e^{\\enc(R) \\circ u},\n\\end{leftdisplay}\nand $\\der \\circ u^! = u$, $\\weak \\circ u^! = \\emptyconf$ and $\\dup \\circ\nu^! = u^! \\otimes u^!$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-452",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.9",
+   "title": "The exponential of the unit",
+   "label": "cfg:lem-exp-unit",
+   "file": "sections/s8-configurations.tex",
+   "line": 432,
+   "end_line": 451,
+   "section": "8.2",
+   "section_title": "Biproducts and the free exponential",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 776,
+     "end_line": 821
+    }
+   ],
+   "cites": [
+    "cfg:rem-countable-biproduct",
+    "copying:thm-cfg",
+    "cfg:cor-free-exponential"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:prop-closure-lifts",
+    "cfg:ex-lifts"
+   ],
+   "fingerprint": "4ef66581e441d2fd",
+   "proof_fingerprint": "37ebfd160b3b2cff",
+   "statement": "With $D_{\\mathbb{N}}$, the $e_k$ and the $p_k$ of\nRemark~\\ref{cfg:rem-countable-biproduct}, let\n\\begin{leftdisplay}\n\\omega_{\\mathbb{N}} := p_0, \\qquad \\delta_{\\mathbb{N}} := \\textstyle\\sum_{k, l \\ge 0}\n  (e_k \\otimes e_l) \\circ p_{k + l}, \\qquad d_{\\mathbb{N}} := p_1.\n\\end{leftdisplay}\nThen $(D_{\\mathbb{N}}, \\omega_{\\mathbb{N}}, \\delta_{\\mathbb{N}})$, with $d_{\\mathbb{N}}$, is a cofree\ncommutative comonoid on $(I, \\emptyconf)$. So, up to the unique\nisomorphism of comonoids that keeps the derelictions, a point $x$ of\n${!(I, \\emptyconf)}$ is a sequence $(x_k)_{k \\ge 0}$ of scalars, $x =\n\\sum_k e_k \\circ x_k$; a test $y$ meets it in $y \\circ x = \\sum_k y_k\n\\cdot x_k$, where $y_k := y \\circ e_k$; and\n\\begin{leftdisplay}\n&\\weak \\circ x = x_0, \\qquad \\der \\circ x = x_1,\\\\\n&(p_k \\otimes p_l) \\circ \\dup \\circ x = x_{k + l}, \\qquad s^! = (s^k)_{k\n  \\ge 0},\n\\end{leftdisplay}\nfor every scalar $s$, with $s^0 = \\emptyconf$.",
    "checks": []
   },
   {
    "id": "LOG-133",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.77",
+   "number": "8.10",
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
-   "file": "sections/s7-copying.tex",
-   "line": 4068,
-   "end_line": 4072,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 469,
+   "end_line": 473,
+   "section": "8.2",
+   "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-copying.tex",
-     "line": 4619,
-     "end_line": 4686
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 612,
+     "end_line": 679
     }
    ],
    "cites": [
@@ -12812,22 +12877,22 @@
    "id": "LOG-134",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.78",
+   "number": "8.11",
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
-   "file": "sections/s7-copying.tex",
-   "line": 4102,
-   "end_line": 4117,
-   "section": "7.12",
-   "section_title": "Products and cofree comonoids after exponentiation",
+   "file": "sections/s8-configurations.tex",
+   "line": 503,
+   "end_line": 518,
+   "section": "8.2",
+   "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
    "proofs": [
     {
-     "file": "sections/s7-copying.tex",
-     "line": 4120,
-     "end_line": 4142
+     "file": "sections/s8-configurations.tex",
+     "line": 521,
+     "end_line": 543
     }
    ],
    "cites": [
@@ -12841,6 +12906,1074 @@
    "fingerprint": "5417cbda24ff7a88",
    "proof_fingerprint": "c500512090802191",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item In $\\Cfg$, $\\dim R := \\mathrm{cap}_R \\circ \\swap \\circ\n  \\mathrm{cup}_R = \\infty \\cdot \\emptyconf$ for $R \\ne I$. For $R = \\{\\sy\n  a\\}$, the weight of $\\emptyconf$ in it is the sum, over $n \\ge 0$ and\n  the $(n!)^2$ complete matchings on $\\{\\sy a, \\sy a'\\}$ of $W^n W'^n$, of\n  the weights $1/(n!)^2$, where $W$ and $W'$ are the two wires of\n  Example~\\ref{rem:dimension}.\n\\item Let the weights lie instead in a partial commutative monoid $M$\n  that contains $[0, \\infty)$, with the usual sums of its finite\n  families. If the family of these weights is summable in $M$, its sum\n  $s$ satisfies $s = 1 + s$, the sum in $M$ of the family $(1, s)$; so $s\n  \\notin [0, \\infty)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-131",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.12",
+   "title": "The foci along the exponential",
+   "label": "copying:rem-foci",
+   "file": "sections/s8-configurations.tex",
+   "line": 564,
+   "end_line": 591,
+   "section": "8.3",
+   "section_title": "Types",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "copying:thm-cfg",
+    "copying:prop-additives",
+    "thm:adjoints"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "892c7abdc7666208",
+   "proof_fingerprint": null,
+   "statement": "For each of the eight foci $\\foc$ of Table~\\ref{observation:table}, the\nfocus $\\tilde\\foc$ of Table~\\ref{copying:table-foci} accepts $e^s$ exactly\nwhen $\\foc$ accepts $s$. The augmentation is multiplicative,\n$\\aug(\\sigma \\cdot \\sigma') = \\aug(\\sigma) \\, \\aug(\\sigma')$, so\n$\\aug(e^s) = e^{\\aug(s)}$; the weight of $\\emptyconf$ in $s^k$ is\n$s(\\emptyconf)^k$, so $e^s(\\emptyconf) = e^{s(\\emptyconf)}$; and $e^s(E)\n\\ge s(E)$ for every configuration $E$, so $e^s$ is a multiple of\n$\\emptyconf$ only if $s$ is. These facts give the rows of $\\Fone$,\n$\\Ffin$, $\\FGoI$ and $\\Fset$, and the other rows follow from\nTheorem~\\ref{copying:thm-cfg}(4), as an exponential with finite weights\ndetermines its exponent, and $e^s$ has finite weights only if $s$ has.\nSo, for a point $u$ and a test $x$ of an\ninterface $R$, $\\foc((u + x)_R)$ holds exactly when $\\tilde\\foc(e^x \\circ\ne^u)$ does, as $e^x \\circ e^u = e^{(u + x)_R}$; and the exponential\ncarries a \\compat\\ type $(R, U, X)$ at $\\foc$ to the \\compat\\ type $(R,\ne^U, e^X)$ at $\\tilde\\foc$, where $e^U$ is satisfied by the $e^u$ with\n$U(u)$, and the maps of the one to maps of the other. Every $\\tilde\\foc$\nbut $\\widetilde{\\Ffin}$ rejects $\\zs$, so there the additives of \\tgt\\ types\nneed not coincide: $A \\with B \\ne A \\oplus B$ whenever $A$ has a point and\n$B$ a test (Proposition~\\ref{copying:prop-additives}(2)); $\\widetilde{\\Ffin}$\naccepts $\\zs$ and the sums of accepted scalars, and there $A \\with B = A\n\\oplus B$. The exponential does not keep tightness: at $\\Fe$, $\\mathrm{G}(R) =\n(R, \\true, \\false)$ is \\tgt\\ over $\\Prog$ (Theorem~\\ref{thm:adjoints}(1)),\nwhile its image, with the points $e^u$ and no test, is not \\tgt\\ at\n$\\widetilde{\\Fe}$, as the polar of its tests is satisfied by every point of $R$\nin $\\Cfg$, $\\zs$ included, and $\\zs$ is no exponential.",
+   "checks": []
+  },
+  {
+   "id": "LOG-453",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.13",
+   "title": "\\Compat\\ types over $\\Kar(\\Cfg)$",
+   "label": "cfg:def-types",
+   "file": "sections/s8-configurations.tex",
+   "line": 628,
+   "end_line": 642,
+   "section": "8.3",
+   "section_title": "Types",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "def:tensors"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:def-closure-types",
+    "cfg:def-lifts"
+   ],
+   "fingerprint": "7765f1cf904dd85f",
+   "proof_fingerprint": null,
+   "statement": "Fix a focus $\\foc$ on the scalars of $\\Cfg$. For \\compat\\ types $A =\n(\\Psi, U, X)$ and $B = (\\Phi, V, Y)$ on objects of $\\Kar(\\Cfg)$, let\n\\begin{leftdisplay}\n&A \\ctp B := (\\Psi \\otimes \\Phi,\\ U \\cdot V,\\ \\CatC(A, B^*)),\\\\\n&A \\ctm B := (A^* \\ctp B^*)^*, \\qquad \\cunitp := ((I, \\emptyconf),\n  \\eqto{\\emptyconf}, \\foc), \\qquad \\cunitm := (\\cunitp)^*.\n\\end{leftdisplay}\nHere $U \\cdot V$ is satisfied by the products $u \\cdot v$ with $U(u)$ and\n$V(v)$, and $\\CatC(A, B^*)$ by the morphisms $z \\colon \\Psi \\otimes \\Phi\n\\to I$ that are maps $A \\to B^*$, as in Definition~\\ref{def:tensors}: $z\n\\circ (u \\otimes \\mathrm{id})$ is a test of $B$ for every point $u$ of\n$A$, and $z \\circ (\\mathrm{id} \\otimes v)$ a test of $A$ for every point\n$v$ of $B$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-454",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.14",
+   "title": "\\Intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
+   "label": "cfg:def-closure-types",
+   "file": "sections/s8-configurations.tex",
+   "line": 644,
+   "end_line": 655,
+   "section": "8.3",
+   "section_title": "Types",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "def:tensors",
+    "cfg:def-types"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:def-lifts"
+   ],
+   "fingerprint": "c371f7569c8dde48",
+   "proof_fingerprint": null,
+   "statement": "Fix a focus $\\foc$, and let $\\operatorname{Stab}(\\foc)$ be satisfied by\nthe scalars $c$ with $\\foc(c \\cdot s)$ whenever $\\foc(s)$. The clauses of\nDefinition~\\ref{def:tensors} for \\intv\\ types apply over $\\Kar(\\Cfg)$,\nwith $\\ctp$ of Definition~\\ref{cfg:def-types} and the object $(I,\n\\emptyconf)$:\n\\begin{leftdisplay}\nA \\tp B := \\clp(A \\ctp B), \\qquad \\unitp := ((I, \\emptyconf),\n  \\pol(\\foc), \\foc);\n\\end{leftdisplay}\n\\tgt\\ types use the same tensor and unit.",
+   "checks": []
+  },
+  {
+   "id": "LOG-455",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.15",
+   "title": "\\Compat\\ types over $\\Kar(\\Cfg)$",
+   "label": "cfg:prop-compatible",
+   "file": "sections/s8-configurations.tex",
+   "line": 681,
+   "end_line": 697,
+   "section": "8.3",
+   "section_title": "Types",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 824,
+     "end_line": 893
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:prop-rigid",
+    "cfg:thm-mll",
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth"
+   ],
+   "fingerprint": "fe94152996c58ad9",
+   "proof_fingerprint": "afc13139ec93125a",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item At every focus, the \\compat\\ types over $\\Kar(\\Cfg)$ and their maps\n  form a $*$-autonomous category with $\\ctp$, $\\cunitp$ and $A \\mapsto\n  A^*$, and the forgetful functor to $\\Kar(\\Cfg)$ is faithful and strict\n  symmetric monoidal.\n\\item A scalar $s$ is a map $\\cunitp \\to \\cunitm$ exactly when $\\foc(s)$.\n\\item At the focus $\\eqto{c}$, $c = \\lambda\\emptyconf$ with $0 < \\lambda <\n  \\infty$, $c^{-1} := \\lambda^{-1}\\emptyconf$ is the only map $\\cunitm \\to\n  \\cunitp$, and $c^{-1} \\cdot \\mathrm{id}$ is a map $A \\ctp B \\to A \\ctm B$\n  for all $A$ and $B$.\n\\item The maps $\\cunitp \\to C$ are the points of $C$, and the maps $C \\to\n  \\cunitm$ are its tests; so the points of $A \\ctm B$ are the maps $A^*\n  \\to B$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-456",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.16",
+   "title": "The \\intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
+   "label": "cfg:lem-closure-kinds",
+   "file": "sections/s8-configurations.tex",
+   "line": 704,
+   "end_line": 733,
+   "section": "8.3",
+   "section_title": "Types",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 896,
+     "end_line": 972
+    }
+   ],
+   "cites": [
+    "thm:adjoints",
+    "copying:thm-cfg"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:def-lifts",
+    "cfg:prop-rigid",
+    "cfg:prop-closure-lifts",
+    "cfg:prop-convex",
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth",
+    "cfg:thm-closure-kinds"
+   ],
+   "fingerprint": "42d24c806f3cd260",
+   "proof_fingerprint": "2938c680de857f19",
+   "statement": "Fix a focus $\\foc$, and \\intv\\ types $A = \\ival{U}{U'}$ on $\\Psi$ and $B\n= \\ival{V}{V'}$ on $\\Phi$ over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item Transfer holds: a morphism $f$ is a map $A \\to B$ exactly when it\n  sends $U$ into $V$ and $U'$ into $V'$; and $\\cl(\\cl U \\cdot \\cl V) =\n  \\cl(U \\cdot V)$.\n\\item $A \\tp B = \\ival{\\cl(U \\cdot V)}{\\cl(U \\cdot V' \\orp U' \\cdot\n  V)}$, whose tests are $\\pol(U \\cdot V') \\wedge \\pol(U' \\cdot V)$; the\n  tensor of two maps is a map.\n\\item $\\pol(\\foc) = \\operatorname{Stab}(\\foc)$ and $\\pol(\\operatorname{Stab}(\\foc)) = \\foc$, so $\\unitp =\n  \\ival{\\operatorname{Stab}(\\foc)}{\\operatorname{Stab}(\\foc)}$ is \\tgt,\n  and a map into $\\unitp$ sends both ends into\n  $\\operatorname{Stab}(\\foc)$.\n\\item For every $c$ with $\\operatorname{Stab}(\\foc)(c)$, $c \\cdot\n  \\mathrm{id}$ is a map $A \\to A$.\n\\item Every test meets the point $\\zs$ in $\\zs$, so $\\zs$ passes every\n  test exactly when $\\foc(\\zs)$; $\\zs$ takes the place of the scalar\n  $s_\\infty$ of Theorem~\\ref{thm:adjoints}(1).\n\\item The \\intv\\ types over $\\Kar(\\Cfg)$ and their maps form a\n  $*$-autonomous category, with $\\tp$, $\\unitp$ and $A \\mapsto A^* =\n  \\ival{\\pol U'}{\\pol U}$, and the \\tgt\\ types a full $*$-autonomous\n  subcategory; the functor that forgets the predicates preserves tensors,\n  unit, duals and structure isomorphisms. For an \\intv\\ type $C =\n  \\ival{W}{W'}$ on $\\Theta$, a morphism $f \\colon \\Psi \\otimes \\Phi \\to\n  \\Theta^*$ is a map $A \\tp B \\to C^*$ exactly when the test of $\\Psi\n  \\otimes \\Phi \\otimes \\Theta$ that it curries to passes $U \\cdot V \\cdot\n  W'$, $U \\cdot V' \\cdot W$ and $U' \\cdot V \\cdot W$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-457",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.17",
+   "title": "Interpretations and lifts over $\\Kar(\\Cfg)$",
+   "label": "cfg:def-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 754,
+   "end_line": 778,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "def:uniform",
+    "copying:def-lift",
+    "cfg:def-types",
+    "cfg:cor-free-exponential",
+    "thm:exponential",
+    "cfg:def-closure-types",
+    "cfg:lem-closure-kinds",
+    "copying:thm-lift-bounds"
+   ],
+   "cites_sections": [
+    "copying:mell",
+    "copying:positive"
+   ],
+   "cited_by": [
+    "cfg:thm-closure-kinds"
+   ],
+   "fingerprint": "6f24b6604d00aadc",
+   "proof_fingerprint": null,
+   "statement": "Definitions~\\ref{def:uniform} and~\\ref{copying:def-lift} and the\nconventions of Section~\\ref{copying:mell} apply over $\\Kar(\\Cfg)$, in\n\\compat\\ types. They use $\\ctp$ and $\\cunitp$ of\nDefinition~\\ref{cfg:def-types}, the exponential of\nCorollary~\\ref{cfg:cor-free-exponential} in place of that of\nTheorem~\\ref{thm:exponential}, and each atom on $(\\{\\sy a\\}, e^{w_{\\sy\na}})$. At an occurrence with packed symbol $\\sy b'$, the type is the\nimage of ${!A}$ under the renaming $\\sy b \\mapsto \\sy b'$. A cut first\nrenames the packed symbols of the cut formula in one premise to those in\nthe other. These renamings fix all other symbols, so they carry types,\nmaps and structure maps to types, maps and structure maps. An\nintuitionistic sequent $\\Gamma \\vdash C$ stands for $\\vdash \\Gamma^*, C$,\nas in Section~\\ref{copying:positive}. For \\compat\\ types we write ${!A} =\n({!\\Psi}, P_A, T_A)$: a lift chooses the predicates $P_A$ and $T_A$, with\n$P_A \\le \\pol(T_A)$; and ${?A} := ({!(A^*)})^*$. For a predicate $U$ on\nthe points of $\\Psi$, $U^!$ is satisfied by the promotions $u^!$ with\n$U(u)$. Definition~\\ref{copying:def-lift} applies verbatim to \\intv\\ and\n\\tgt\\ types over $\\Kar(\\Cfg)$, with the tensor and unit of\nDefinition~\\ref{cfg:def-closure-types}, which make these kinds\n$*$-autonomous (Lemma~\\ref{cfg:lem-closure-kinds}(6)); we write ${!A} =\n\\ival{P_A}{Q_A}$. As in Theorem~\\ref{copying:thm-lift-bounds}, a lift\nwith fewer tests is smaller; in these kinds, a lift is smaller when its\nends are larger.",
+   "checks": []
+  },
+  {
+   "id": "LOG-458",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.18",
+   "title": "Lifts are comonads, and points of \\compat\\ types are rigid",
+   "label": "cfg:prop-rigid",
+   "file": "sections/s8-configurations.tex",
+   "line": 780,
+   "end_line": 793,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-configurations.tex",
+     "line": 796,
+     "end_line": 813
+    },
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1027,
+     "end_line": 1060
+    }
+   ],
+   "cites": [
+    "cfg:cor-free-exponential",
+    "cfg:prop-compatible",
+    "cfg:lem-closure-kinds"
+   ],
+   "cites_sections": [
+    "cfg:app-polar-lift"
+   ],
+   "cited_by": [
+    "cfg:prop-closure-lifts",
+    "cfg:prop-comparison",
+    "cfg:prop-meets",
+    "cfg:thm-every-lift",
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth",
+    "cfg:thm-closure-kinds"
+   ],
+   "fingerprint": "4514f72a27fab928",
+   "proof_fingerprint": "967fdbeb7fc3b0f3",
+   "statement": "Fix a focus and a lift to a kind.\n\\begin{enumerate}\n\\item The lift is a linear exponential comonad on the kind, which the\n  functor that forgets the predicates carries to that of\n  Corollary~\\ref{cfg:cor-free-exponential}.\n\\item For \\compat\\ types, the points of ${!A}$ are exactly the promotions\n  of the points of $A$: $P_A = U^!$.\n\\item At every focus each kind has a lift: the \\emph{polar lift}, with\n  $T_A := \\pol(U^!)$, to \\compat\\ types; $A \\mapsto ({!\\Psi},\n  \\cl(U^!), \\pol(U^!))$ to \\tgt\\ types; and $\\ival{U}{U'} \\mapsto\n  \\ival{\\cl(U^!)}{\\cl(U^!)}$ to \\intv\\ types.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-459",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.19",
+   "title": "Least and greatest lifts of the \\intv\\ and \\tgt\\ kinds",
+   "label": "cfg:prop-closure-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 819,
+   "end_line": 867,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1063,
+     "end_line": 1215
+    }
+   ],
+   "cites": [
+    "cfg:lem-exp-unit",
+    "cfg:prop-rigid",
+    "cfg:lem-closure-kinds"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-closure-kinds"
+   ],
+   "fingerprint": "9e59b415f7f51db1",
+   "proof_fingerprint": "e803e6c539e7285b",
+   "statement": "Fix a focus $\\foc$, let $S := \\operatorname{Stab}(\\foc)$, and let $A =\n\\ival{U}{U'}$ be an \\intv\\ type on $\\Psi$. Read the points of ${!I}$ in\nthe coordinates of Lemma~\\ref{cfg:lem-exp-unit}, and let $S^{\\mathbb{N}}$\nbe satisfied by the $x$ with $S(x_k)$ for every $k$.\n\\begin{enumerate}\n\\item For every lift to \\intv\\ types, $\\cl(U^!) \\le P_A \\le Q_A$; $\\weak\n  \\circ P_A \\le S$, $\\der \\circ P_A \\le U$ and $\\dup \\circ P_A \\le\n  \\cl(P_A \\cdot P_A)$; and $\\weak \\circ Q_A \\le S$, $\\der \\circ Q_A \\le\n  U'$ and $\\dup \\circ Q_A \\le \\cl(P_A \\cdot Q_A \\orp Q_A \\cdot P_A)$.\n\\item Every lift is monotone in the ends: if $A_1 = \\ival{U_1}{U'_1}$ and\n  $A_2 = \\ival{U_2}{U'_2}$ are on $\\Psi$, with $U_1 \\le U_2$ and $U'_1 \\le\n  U'_2$, then $P_{A_1} \\le P_{A_2}$ and $Q_{A_1} \\le Q_{A_2}$.\n\\item Let $L_A$ be the greatest closed predicate $P$ on the points of\n  ${!\\Psi}$ with $\\weak \\circ P \\le S$, $\\der \\circ P \\le U$ and $\\dup\n  \\circ P \\le \\cl(P \\cdot P)$, and $M_A$ the greatest closed $Q$ with\n  $\\weak \\circ Q \\le S$, $\\der \\circ Q \\le U'$ and $\\dup \\circ Q \\le\n  \\cl(L_A \\cdot Q \\orp Q \\cdot L_A)$. Then $A \\mapsto \\ival{L_A}{M_A}$ is\n  a lift, the \\emph{least lift}: every lift has $P_A \\le L_A$ and $Q_A\n  \\le M_A$. Each $\\ival{L_A}{M_A}$ is the cofree commutative comonoid on\n  $A$ in \\intv\\ types; for \\tgt\\ $A$, $M_A = L_A$, and the least lift\n  restricts to the cofree comonoids of \\tgt\\ types.\n\\item The polar lift of Proposition~\\ref{cfg:prop-rigid}(3) is the\n  greatest lift, in both kinds.\n\\item At every focus, every lift has $\\cl(S^!) \\le P_{\\unitp} \\le\n  L_{\\unitp} \\le S^{\\mathbb{N}}$. At $\\widetilde{\\Fe}$,\n  $\\widetilde{\\Fone}$, $\\widetilde{\\Fset}$, $\\widetilde{\\foc_+}$,\n  $\\widetilde{\\Fpow}$, $\\widetilde{\\Frec}$, every\n  $\\eqto{\\lambda\\emptyconf}$ with $0 < \\lambda < \\infty$, and the empty\n  focus, $\\cl(S^!) = S^{\\mathbb{N}}$, so every lift gives ${!\\unitp} =\n  \\ival{\\cl(S^!)}{\\cl(S^!)}$. At $\\widetilde{\\Ffin}$ and\n  $\\widetilde{\\FGoI}$, $L_{\\unitp} = S^{\\mathbb{N}}$ differs from\n  $\\cl(S^!)$.\n\\item The least and the polar lift differ in \\intv\\ types at every focus\n  of Table~\\ref{copying:table-foci} and at every\n  $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$. Except at\n  $\\widetilde{\\Ffin}$ and $\\widetilde{\\FGoI}$, for $A = \\ival{S}{\\true}$\n  on $(I, \\emptyconf)$, $M_A$ is satisfied by the points $x$ of ${!I}$\n  with $S(\\weak \\circ x)$, among them $e_0$, which $\\cl(S^!)$ rejects. At\n  $\\widetilde{\\Ffin}$ and $\\widetilde{\\FGoI}$ they differ in both kinds\n  already for ${!\\unitp}$, by~(5).\n\\item At the empty focus, the polar lift is the only lift, in both kinds.\n\\item At every focus of Table~\\ref{copying:table-foci} and at the empty\n  focus, the points $\\true^!$ that every lift to \\compat\\ types gives\n  ${!A}$ for $A = ((I, \\emptyconf), \\true, \\pol(\\true))$\n  (Proposition~\\ref{cfg:prop-rigid}(2)) do not form a closed predicate;\n  so no lift to \\compat\\ types is a lift to \\intv\\ or \\tgt\\ types.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-460",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.20",
+   "title": "MELL is sound over $\\Kar(\\Cfg)$",
+   "label": "cfg:thm-sound",
+   "file": "sections/s8-configurations.tex",
+   "line": 876,
+   "end_line": 899,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-sound-closure",
+    "cfg:thm-mll",
+    "cfg:prop-convex",
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth",
+    "cfg:thm-four-lifts",
+    "cfg:thm-closure-kinds",
+    "cfg:def-mall-series"
+   ],
+   "fingerprint": "ae7fd06fbdb60738",
+   "proof_fingerprint": null,
+   "statement": "Fix a focus and a lift, in \\compat\\ types over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item The series of every proof of a sequent of MELL is a uniform point\n  of the sequent. It depends neither on the interpretation, nor on the\n  focus, nor on the lift.\n\\item With the nullary mix rule read as a scalar $m_0$, (1) holds at\n  every focus that accepts $m_0$.\n\\item At the focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$,\n  read the nullary mix rule as $\\lambda\\emptyconf$ and the binary rule as\n  $\\lambda^{-1}$ times the product of the series of its premises. Then\n  the series of every proof with both rules is a uniform point, the same\n  in every interpretation and for every lift. No other multiple of the\n  product reads the binary rule soundly.\n\\item At a focus that accepts two scalars, or a single scalar other than\n  the $\\lambda\\emptyconf$ with $0 < \\lambda < \\infty$, no reading of the\n  binary mix rule is sound: interpreting $\\alpha$ by $((\\{\\sy a\\},\n  e^{w_{\\sy a}}), \\eqto{u}, X)$, with $u = [\\sy a^+(\\nil)]$ and $X$\n  satisfied by the $f \\cdot [\\sy a^-(\\nil)]$ with $\\foc(f)$, and $\\beta$\n  by $((\\{\\sy b\\}, e^{w_{\\sy b}}), \\eqto{[\\sy b^+(\\nil)]}, \\false)$, the\n  sequent ${\\vdash} \\alpha^*, \\alpha, \\beta^*, \\beta$ has no point. At\n  the empty focus every multiple of the product reads it soundly.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-461",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.21",
+   "title": "MELL is sound in the \\intv\\ and \\tgt\\ types",
+   "label": "cfg:thm-sound-closure",
+   "file": "sections/s8-configurations.tex",
+   "line": 905,
+   "end_line": 929,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "cfg:thm-sound"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:prop-convex",
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth",
+    "cfg:thm-closure-kinds"
+   ],
+   "fingerprint": "84d89c6bb6795ac0",
+   "proof_fingerprint": null,
+   "statement": "Fix a focus $\\foc$ and a lift, in \\intv\\ or \\tgt\\ types over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item The series of every proof of MELL, that of\n  Theorem~\\ref{cfg:thm-sound}, is a uniform point of its sequent.\n\\item With the nullary mix rule read as $m_0$, (1) holds exactly when\n  $\\foc(m_0)$.\n\\item With the binary mix rule read as $\\mu$ times the product, (1) holds\n  exactly when $\\foc(\\mu \\cdot s \\cdot t)$ whenever $\\foc(s)$ and\n  $\\foc(t)$, that is, when $\\mu$ is a map $\\unitm \\to \\unitp$: at\n  $\\eqto{\\lambda\\emptyconf}$ for $\\mu = \\lambda^{-1}\\emptyconf$ only; at\n  $\\widetilde{\\Fone}$ when $\\aug(\\mu) = e^{-1}$; at $\\widetilde{\\Ffin}$\n  when $\\aug(\\mu) < \\infty$; at $\\widetilde{\\FGoI}$ when $1 \\le\n  \\mu(\\emptyconf) < \\infty$; at $\\widetilde{\\Fset}$ when $\\mu =\n  \\kappa\\emptyconf$, $\\kappa \\in [1, \\infty]$; at $\\widetilde{\\foc_+}$,\n  $\\widetilde{\\Fpow}$ and $\\widetilde{\\Frec}$ never. Where no $\\mu$ is\n  such a map, as at these three foci, no reading of the binary mix rule\n  is sound: with $\\alpha$ interpreted by $\\ival{\\cl(\\eqto{u})}{\\cl(\\eqto{u})}$\n  on $(\\{\\sy a\\}, e^{w_{\\sy a}})$, $u = [\\sy a^+(\\nil)]$, and $\\beta$ by\n  its copy on $\\sy b$, the sequent ${\\vdash} \\alpha^*, \\alpha, \\beta^*,\n  \\beta$ has no point.\n\\item With both mix rules, read as in~(2) and~(3), (1) holds exactly when\n  $\\foc(m_0)$ and $\\mu$ is a map $\\unitm \\to \\unitp$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-462",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.22",
+   "title": "Test comonoids and comparison lifts",
+   "label": "cfg:def-comparison",
+   "file": "sections/s8-configurations.tex",
+   "line": 948,
+   "end_line": 972,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:rem-ksu"
+   ],
+   "fingerprint": "22edad03208fa79e",
+   "proof_fingerprint": null,
+   "statement": "Fix a focus $\\foc$. A \\emph{test comonoid} $\\mathbf D = (D, \\omega,\n\\delta, H, \\Sigma)$ is a commutative comonoid $(D, \\omega, \\delta)$ of\n$\\Kar(\\Cfg)$, a set $H$ of group-like points of $D$, that is, points\n$\\eta$ with $\\delta \\circ \\eta = \\eta \\otimes \\eta$ and $\\omega \\circ\n\\eta = \\emptyconf$, and a predicate $\\Sigma$ on the tests of $D$ such\nthat\n\\begin{enumerate}\n\\item[(T1)] $\\Sigma(s \\cdot \\omega)$ for every scalar $s$ with\n  $\\foc(s)$;\n\\item[(T2)] for every test $z$ of $D \\otimes D$, if $\\Sigma(z \\circ (\\eta\n  \\otimes \\mathrm{id}))$ and $\\Sigma(z \\circ (\\mathrm{id} \\otimes \\eta))$\n  for every $\\eta \\in H$, then $\\Sigma(z \\circ \\delta)$.\n\\end{enumerate}\nFor a \\compat\\ type $B = (\\Phi, V, Y)$, a morphism $r \\colon D \\to \\Phi$\nis \\emph{admissible} when $V(r \\circ \\eta)$ for every $\\eta \\in H$ and\n$\\Sigma(y \\circ r)$ for every $y$ with $Y(y)$. The \\emph{comparison lift}\nof $\\mathbf D$ is\n\\begin{leftdisplay}\n&L_{\\mathbf D}(B) := \\bigl({!\\Phi},\\ V^!,\\ \\pol(V^!) \\wedge\n  \\Sigma^\\sharp_B\\bigr),\n\\end{leftdisplay}\nwhere $\\Sigma^\\sharp_B$ is satisfied by the tests $t$ of ${!\\Phi}$ with\n$\\Sigma(t \\circ r^\\sharp)$ for every admissible $r$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-463",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.23",
+   "title": "Comparison lifts are lifts",
+   "label": "cfg:prop-comparison",
+   "file": "sections/s8-configurations.tex",
+   "line": 974,
+   "end_line": 979,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1349,
+     "end_line": 1398
+    }
+   ],
+   "cites": [
+    "cfg:prop-rigid"
+   ],
+   "cites_sections": [
+    "cfg:app-extensions"
+   ],
+   "cited_by": [
+    "cfg:prop-meets",
+    "cfg:thm-every-lift"
+   ],
+   "fingerprint": "a7d75909b56382ea",
+   "proof_fingerprint": "53b8630348447e04",
+   "statement": "For every test comonoid $\\mathbf D$, $L_{\\mathbf D}$ is a lift to\n\\compat\\ types. If $H$ is empty, it is the polar lift. If $H$ is not\nempty and $\\foc(\\varphi \\circ \\eta)$ for every $\\eta \\in H$ and every\n$\\varphi$ with $\\Sigma(\\varphi)$, then $\\Sigma^\\sharp_B \\le \\pol(V^!)$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-464",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.24",
+   "title": "Meets of lifts",
+   "label": "cfg:prop-meets",
+   "file": "sections/s8-configurations.tex",
+   "line": 982,
+   "end_line": 1000,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1401,
+     "end_line": 1452
+    }
+   ],
+   "cites": [
+    "copying:thm-biproducts",
+    "cfg:prop-rigid",
+    "cfg:prop-comparison"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:ex-lifts"
+   ],
+   "fingerprint": "b93c0302867204c4",
+   "proof_fingerprint": "88c2afdb7180a044",
+   "statement": "Fix a focus and consider the lifts to \\compat\\ types over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item For every nonempty family of lifts, giving each ${!A}$ the tests\n  that satisfy $T_A$ for every lift of the family gives a lift, their\n  \\emph{meet}. The meet of all lifts is the \\emph{least lift}.\n\\item The polar lift is the greatest lift: every lift has $T_A \\le\n  \\pol(U^!)$.\n\\item At the empty focus, the polar lift is the only lift.\n\\item For test comonoids $\\mathbf D_1$ and $\\mathbf D_2$, let $D := D_1\n  \\oplus D_2$ (Theorem~\\ref{copying:thm-biproducts}), with injections\n  $i_k$ and projections $p_k$, counit $\\omega_1 \\circ p_1 + \\omega_2\n  \\circ p_2$, comultiplication $\\sum_k (i_k \\otimes i_k) \\circ \\delta_k\n  \\circ p_k$, the group-like points $i_k \\circ \\eta$ with $\\eta \\in H_k$,\n  and the tests $x$ with $\\Sigma_1(x \\circ i_1)$ and $\\Sigma_2(x \\circ\n  i_2)$. This is a test comonoid, and its comparison lift is the meet of\n  $L_{\\mathbf D_1}$ and $L_{\\mathbf D_2}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-465",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.25",
+   "title": "Every lift is a meet of comparison lifts",
+   "label": "cfg:thm-every-lift",
+   "file": "sections/s8-configurations.tex",
+   "line": 1007,
+   "end_line": 1016,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1455,
+     "end_line": 1474
+    }
+   ],
+   "cites": [
+    "cfg:prop-rigid",
+    "cfg:cor-free-exponential",
+    "cfg:prop-comparison"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:rem-ksu"
+   ],
+   "fingerprint": "eb5be5f0675f0c1c",
+   "proof_fingerprint": "8e524e669e4ceba7",
+   "statement": "Fix a focus and a lift $L$ to \\compat\\ types over $\\Kar(\\Cfg)$. For each\n\\compat\\ type $C = (\\Phi_C, U_C, X_C)$, with $L(C) = ({!\\Phi_C}, U_C^!,\nT_C)$ (Proposition~\\ref{cfg:prop-rigid}(2)), the comonoid $({!\\Phi_C},\n\\weak, \\dup)$, with $H := U_C^!$, the points of $L(C)$, and $\\Sigma :=\nT_C$, is a test comonoid, written $\\mathbf L(C)$, and $L$ is the meet of\nthe comparison lifts $L_{\\mathbf L(C)}$: for every type $B$, a test of\n${!\\Phi_B}$ satisfies $T_B$ exactly when it satisfies the tests of\n$L_{\\mathbf L(C)}(B)$ for every $C$, and already for $C = B$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-466",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.26",
+   "title": "Liftings of monads",
+   "label": "cfg:rem-ksu",
+   "file": "sections/s8-configurations.tex",
+   "line": 1019,
+   "end_line": 1033,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "cfg:thm-every-lift",
+    "cfg:def-comparison"
+   ],
+   "cites_sections": [
+    "cfg:app-every-lift"
+   ],
+   "cited_by": [],
+   "fingerprint": "7fb5af07077ca464",
+   "proof_fingerprint": null,
+   "statement": "Theorem~\\ref{cfg:thm-every-lift} is the counterpart, for lifts of the\nexponential, of a theorem of Katsumata, Sato and Uustalu: a lifting of a\nmonad along a posetal fibration is the meet of the liftings whose single\nparameter is its own value at one object, and at that object this lifting\ngives the value back \\cite[Thms.~8.5 and~8.6; see also\nThm.~3.7]{KatsumataSatoUustalu2018}. The proof in\nAppendix~\\ref{cfg:app-every-lift} is theirs, read for the comonad ${!}$,\nwith the extension $r^\\sharp = {!r} \\circ \\dig$ in place of the Kleisli\nextension; they treat comonads only through duality\n\\cite[\\S5]{KatsumataSatoUustalu2018}. A lifting of a comonad need not\nmake $\\weak$, $\\dup$, $m_I$ and $m$ maps; conditions (T1) and (T2) of\nDefinition~\\ref{cfg:def-comparison} make a comparison lift do so, and\n$\\mathbf L(C)$ satisfies them because $L$ makes $\\weak$ and $\\dup$ maps.",
+   "checks": []
+  },
+  {
+   "id": "LOG-467",
+   "kind": "example",
+   "name": "Example",
+   "number": "8.27",
+   "title": "The lifts of this section",
+   "label": "cfg:ex-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 1035,
+   "end_line": 1077,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1477,
+     "end_line": 1523
+    }
+   ],
+   "cites": [
+    "copying:thm-biproducts",
+    "cfg:rem-countable-biproduct",
+    "cfg:lem-exp-unit",
+    "cfg:prop-meets"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "5e03e2ac96fe1609",
+   "proof_fingerprint": "018a13b5d06cfb45",
+   "statement": "Each lift used below is a comparison lift or a meet of comparison lifts,\nat every focus.\n\\begin{enumerate}\n\\item \\emph{Graded lifts}. For a countable commutative monoid $G$, let\n  $D_G := \\bigoplus_{g \\in G} (I, \\emptyconf)$\n  (Theorem~\\ref{copying:thm-biproducts} and\n  Remark~\\ref{cfg:rem-countable-biproduct}), with injections $e_g$,\n  projections $p_g$, $\\delta := \\sum_k \\sum_{i + j = k} (e_i \\otimes\n  e_j) \\circ p_k$, $\\omega := p_0$ and $H := \\{\\eta\\}$, $\\eta := \\sum_g\n  e_g$. The \\emph{single-grade} predicate holds of a test $x$ when\n  $\\foc(x \\circ e_g)$ for one $g$ and $x \\circ e_g = \\zs$ for the others.\n  It gives with $G = \\mathbb{N}$, where $D_{\\mathbb{N}}$ is the free\n  exponential of the unit (Lemma~\\ref{cfg:lem-exp-unit}) and $\\eta =\n  \\emptyconf^!$, the \\emph{count lift} $L_{\\mathbb{N}}$, and with $\\{0, 1,\n  2\\}$ and addition capped at $2$ the \\emph{capped lift}; the\n  \\emph{six-grade lift} takes $G = \\{0, 1\\} \\times \\{0, 1, 2\\}$, the\n  maximum on the first coordinate and capped addition on the second, and\n  the tests $x$ with $\\foc(x \\circ \\eta)$ such that, if $x \\circ e_{(0,0)}\n  \\ne \\zs$ and $x \\circ e_g \\ne \\zs$ for some $g$ with a positive second\n  coordinate, then $x \\circ e_g \\ne \\zs$ for some $g$ with second\n  coordinate $2$. Every such $G$ gives a lift, of \\emph{single grades on\n  $G$}; $\\{0, 1\\}$ with the maximum gives the \\emph{max lift}, and\n  $\\mathbb{Z}/2$ the \\emph{parity lift}.\n\\item The \\emph{tangent lift}: $D := (I, \\emptyconf) \\oplus (I,\n  \\emptyconf)$ with injections $\\eta$ and $\\xi$, $\\omega := p_\\eta$,\n  $\\delta := (\\eta \\otimes \\eta) \\circ p_\\eta + (\\xi \\otimes \\eta + \\eta\n  \\otimes \\xi) \\circ p_\\xi$, $H := \\{\\eta\\}$, and the tests $x$ with\n  $\\foc(x \\circ \\eta)$ and $x \\circ \\xi \\in \\mathbb{N} \\cdot (x \\circ\n  \\eta)$.\n\\item \\emph{Shape lifts}: $D_{\\mathbb{N}}$ as in~(1), and, for a family\n  $\\mathcal S$ of subsets of $\\mathbb{N} \\times \\mathrm{Conf}$, where\n  $\\mathrm{Conf}$ is the set of configurations without literals, closed\n  under subsets and under fibrewise sums $S \\oplus S' := \\{(n + n', K) :\n  (n, K) \\in S, (n', K) \\in S'\\}$ and containing $\\{0\\} \\times\n  \\operatorname{supp}(s)$ for every accepted $s$, the tests $x$ whose\n  \\emph{support} $\\{(n, K) : (x \\circ e_n)(K) \\ne 0\\}$ is in $\\mathcal\n  S$. All subsets give the polar lift; the sets with one first coordinate\n  give the count lift of~(1).\n\\item \\emph{Meets}: the least lift, and the meet of the count, capped,\n  tangent and six-grade lifts.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-468",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.28",
+   "title": "Multiplicative linear logic over configurations",
+   "label": "cfg:thm-mll",
+   "file": "sections/s8-configurations.tex",
+   "line": 1093,
+   "end_line": 1116,
+   "section": "8.5",
+   "section_title": "Multiplicative linear logic",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1526,
+     "end_line": 1754
+    }
+   ],
+   "cites": [
+    "cfg:prop-compatible",
+    "cfg:thm-sound",
+    "copying:thm-cfg"
+   ],
+   "cites_sections": [
+    "def:nets"
+   ],
+   "cited_by": [
+    "cfg:prop-convex"
+   ],
+   "fingerprint": "7b93ef1108e89644",
+   "proof_fingerprint": "ed9db9b3c291d1db",
+   "statement": "Consider \\compat\\ types over $\\Kar(\\Cfg)$ and unit-free multiplicative\nlinear logic.\n\\begin{enumerate}\n\\item At every focus, the empty one included, let $\\Gamma = {\\vdash}\n  \\ell_1, \\dots, \\ell_n, G$, where the $\\ell_i$ are literals, $G$ is a\n  tensor of literals $m_1, \\dots, m_n$, and the occurrences of each atom\n  among the $\\ell_i$ have one sign and those among the $m_j$ the other.\n  The uniform points of $\\Gamma$ are exactly the series of its proof\n  nets. In particular $e^w$ is the only uniform point of ${\\vdash}\n  \\alpha^*, \\alpha$.\n\\item At a focus that accepts an invertible scalar $\\lambda\\emptyconf$,\n  $0 < \\lambda < \\infty$, and some other scalar, the uniform points of\n  every sequent are exactly the series of its proof nets.\n\\item At the focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, the\n  uniform points of a sequent are exactly the series $\\lambda^{1 - \\chi}\n  e^\\pi$, for $\\pi$ a mix net, where $\\chi$ is the number of axiom links\n  of $\\pi$ minus the number of tensors of the sequent.\n\\item At the focus $\\eqto{\\zs}$ and at the empty focus, the uniform\n  points of ${\\vdash} \\alpha^*, \\alpha, \\alpha^* \\tp \\alpha^*, \\alpha \\tp\n  \\alpha$ include series that are no multiple of the series of a proof\n  net.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-469",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.29",
+   "title": "Convex foci",
+   "label": "cfg:prop-convex",
+   "file": "sections/s8-configurations.tex",
+   "line": 1136,
+   "end_line": 1146,
+   "section": "8.5",
+   "section_title": "Multiplicative linear logic",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-configurations.tex",
+     "line": 1149,
+     "end_line": 1166
+    }
+   ],
+   "cites": [
+    "copying:thm-cfg",
+    "cfg:lem-closure-kinds",
+    "cfg:thm-sound-closure",
+    "cfg:thm-sound",
+    "cfg:thm-mll"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "6f9e36f3ba5b7b1d",
+   "proof_fingerprint": "f55cf57f6f7aae5a",
+   "statement": "At a convex focus, every closed predicate over $\\Kar(\\Cfg)$ is convex.\nSo, in the \\intv\\ and \\tgt\\ kinds, the maps between two types, and the\nuniform points of each sequent of MELL for each lift, form convex sets.\nAt $\\widetilde{\\Fe}$, $\\widetilde{\\Fone}$, $\\widetilde{\\Ffin}$,\n$\\widetilde{\\FGoI}$ and $\\widetilde{\\Fset}$, the series $\\tfrac12\ne^{\\pi_{\\mathrm{id}}} + \\tfrac12 e^{\\pi_{\\mathrm{sw}}}$ of the two proof\nnets $\\pi_{\\mathrm{id}}$ and $\\pi_{\\mathrm{sw}}$ of $\\alpha \\tp \\alpha\n\\vdash \\alpha \\tp \\alpha$ is a uniform point in both kinds, and is the\nseries of no proof of MELL.",
+   "checks": []
+  },
+  {
+   "id": "LOG-470",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.30",
+   "title": "Merging copies",
+   "label": "cfg:lem-merging",
+   "file": "sections/s8-configurations.tex",
+   "line": 1202,
+   "end_line": 1214,
+   "section": "8.6",
+   "section_title": "Copies and the count lift",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth"
+   ],
+   "fingerprint": "5edb2c4edbaf91f4",
+   "proof_fingerprint": null,
+   "statement": "For every object $B$ of $\\Kar(\\Cfg)$ there are morphisms $J^B_n \\colon\nB^{\\otimes n} \\to {!B}$, $n \\ge 0$, invariant under the symmetries of\n$B^{\\otimes n}$, with\n\\begin{leftdisplay}\n&\\textstyle\\sum_{n \\ge 0} J^B_n \\circ Q^B_n = \\mathrm{id}_{!B}, \\qquad\n  Q^B_n \\circ J^B_n = P_n, \\qquad Q^B_n \\circ J^B_j = \\zs \\quad (n \\ne\n  j).\n\\end{leftdisplay}\nSo $u^! = \\sum_n J^B_n \\circ u^{\\otimes n}$ for every point $u$ of $B$,\nand ${!f} \\circ J^B_n = J^C_n \\circ f^{\\otimes n}$ for every morphism $f\n\\colon B \\to C$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-471",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.31",
+   "title": "Proofs with tensor conclusions",
+   "label": "cfg:lem-tensor-proofs",
+   "file": "sections/s8-configurations.tex",
+   "line": 1241,
+   "end_line": 1249,
+   "section": "8.6",
+   "section_title": "Copies and the count lift",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1858,
+     "end_line": 2014
+    }
+   ],
+   "cites": [
+    "cfg:thm-sound",
+    "cfg:thm-count-depth",
+    "cfg:prop-rigid",
+    "cfg:lem-wires",
+    "cfg:prop-compatible",
+    "cfg:lem-merging",
+    "cfg:rem-countable-biproduct",
+    "cfg:prop-no-points",
+    "cfg:thm-sound-closure",
+    "cfg:lem-closure-kinds"
+   ],
+   "cites_sections": [
+    "cfg:app-extensions"
+   ],
+   "cited_by": [
+    "cfg:thm-count-depth"
+   ],
+   "fingerprint": "ea02d6743e9ff066",
+   "proof_fingerprint": "ddde2e465ac55547",
+   "statement": "Let $j_1, \\dots, j_n \\ge 0$ and $k \\ge 1$, and let $\\alpha^{\\otimes k}$\nbe a tensor of $k$ occurrences of $\\alpha$, in any bracketing. The series\nof the cut-free proofs of ${!^{j_1}\\alpha}, \\dots, {!^{j_n}\\alpha} \\vdash\n\\alpha^{\\otimes k}$ in intuitionistic MELL are exactly the morphisms\n$\\sigma \\circ (Q_{T_1} \\otimes \\dots \\otimes Q_{T_n})$, for trees $T_i$\nof depth $j_i$ with $k$ leaves in all and a bijection $\\sigma$ from their\nleaves to the atoms of the conclusion.",
+   "checks": []
+  },
+  {
+   "id": "LOG-472",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.32",
+   "title": "The count lift",
+   "label": "cfg:thm-count-depth",
+   "file": "sections/s8-configurations.tex",
+   "line": 1252,
+   "end_line": 1263,
+   "section": "8.6",
+   "section_title": "Copies and the count lift",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1858,
+     "end_line": 2014
+    }
+   ],
+   "cites": [
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-sound",
+    "cfg:prop-rigid",
+    "cfg:lem-wires",
+    "cfg:prop-compatible",
+    "cfg:lem-merging",
+    "cfg:rem-countable-biproduct",
+    "cfg:prop-no-points",
+    "cfg:thm-sound-closure",
+    "cfg:lem-closure-kinds"
+   ],
+   "cites_sections": [
+    "cfg:app-extensions"
+   ],
+   "cited_by": [
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-closure-kinds"
+   ],
+   "fingerprint": "40f2208d7f447f00",
+   "proof_fingerprint": "ddde2e465ac55547",
+   "statement": "Consider \\compat\\ types over $\\Kar(\\Cfg)$, and $d, m \\ge 1$.\n\\begin{enumerate}\n\\item At every focus and for every lift, $Q_m$ is the only uniform point\n  of ${!\\alpha} \\vdash \\alpha^{\\otimes m}$, and the series of each of its\n  proofs.\n\\item At every focus that accepts a scalar other than $\\zs$, the uniform\n  points of ${!^d\\alpha} \\vdash \\alpha^{\\otimes m}$ for the count lift\n  are exactly the series $\\sigma \\circ Q_T$ of its cut-free proofs, for\n  the trees $T$ of depth $d$ with $m$ leaves.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-473",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.33",
+   "title": "Sharpness",
+   "label": "cfg:rem-count-sharp",
+   "file": "sections/s8-configurations.tex",
+   "line": 1287,
+   "end_line": 1297,
+   "section": "8.6",
+   "section_title": "Copies and the count lift",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "06b14e00f8cbcda2",
+   "proof_fingerprint": null,
+   "statement": "At the focus $\\eqto{\\zs}$ and at the empty focus, $\\frac12 (\\der^{(2)}\n+ \\der^{(2)} \\cdot w)$ is a uniform point of ${!!\\alpha} \\vdash \\alpha$\nfor the count lift that is the series of no proof, as the $\\der^{(2)}\n\\cdot w^k$ have pairwise disjoint supports. It sends each $u_2$ to $u$. At $\\eqto{\\zs}$, for a test\n$x$ of $A$ and an admissible $r$, the reading $x \\circ \\frac12 (\\der^{(2)} +\n\\der^{(2)} \\cdot w) \\circ r^\\sharp$ has the total $x \\circ u = \\zs$ for a point $u$,\nso all its grades are $\\zs$. At the empty focus a \\compat\\ type has no\npoint or no test; if $A$ has no point, no family into ${!A}$ is\nadmissible, and every test of ${!!A}$ is allowed.",
+   "checks": []
+  },
+  {
+   "id": "LOG-474",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.34",
+   "title": "Sequents without uniform points, and classical MELL",
+   "label": "cfg:prop-no-points",
+   "file": "sections/s8-configurations.tex",
+   "line": 1305,
+   "end_line": 1319,
+   "section": "8.6",
+   "section_title": "Copies and the count lift",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth"
+   ],
+   "fingerprint": "f5095ade8445a385",
+   "proof_fingerprint": null,
+   "statement": "Consider \\compat\\ types over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item At every focus and for every lift, ${!(\\alpha \\tp \\beta)} \\vdash\n  {!\\alpha} \\tp {!\\beta}$, $\\alpha \\vdash {!\\alpha}$, $\\alpha \\vdash\n  {!!\\alpha}$, $\\alpha \\vdash \\unitp$, ${\\vdash} \\alpha$, ${\\vdash}\n  {!\\alpha}$ and ${\\vdash} {!!\\alpha}$ have no uniform point, and no\n  proof.\n\\item At every focus and for every lift, $\\dig$ is the only uniform point\n  of ${!\\alpha} \\vdash {!!\\alpha}$.\n\\item In each of the three kinds, at every focus that accepts some\n  scalar, and for every lift, ${\\vdash} {?\\alpha}$ has a uniform point,\n  and no proof.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-475",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.35",
+   "title": "Proofs with an exponential conclusion",
+   "label": "cfg:lem-promotion-proofs",
+   "file": "sections/s8-configurations.tex",
+   "line": 1346,
+   "end_line": 1351,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "c1ec0a26dfad59f6",
+   "proof_fingerprint": null,
+   "statement": "Let $d \\ge 1$. The series of the cut-free proofs of ${!^d\\alpha} \\vdash\n{!\\alpha}$ in intuitionistic MELL with atomic axioms are exactly the\nmorphisms $\\sum_n J_n \\circ Q_{S[n \\cdot C]}$, for the templates $(S, C)$\nof depth $d$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-476",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.36",
+   "title": "Four lifts suffice",
+   "label": "cfg:thm-four-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 1369,
+   "end_line": 1389,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "cfg:thm-sound"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "fecfa1f50d5ea4e0",
+   "proof_fingerprint": null,
+   "statement": "Consider \\compat\\ types over $\\Kar(\\Cfg)$, at a focus that accepts\n$\\lambda\\emptyconf$ for some $0 < \\lambda < \\infty$, as every focus of\nTable~\\ref{copying:table-foci} does, and a morphism $f \\colon {!!A} \\to\n{!A}$ of $\\Kar(\\Cfg)$. The following are equivalent:\n\\begin{enumerate}\n\\item $f$ is a uniform point of ${!!\\alpha} \\vdash {!\\alpha}$ for every\n  lift;\n\\item $f$ is a uniform point of ${!!\\alpha} \\vdash {!\\alpha}$ for each of\n  the count, the capped, the tangent and the six-grade lifts;\n\\item $f$ is one of the $P_{i,j}$ and $Q_{i,j}$;\n\\item $f$ is the series of a cut-free proof of ${!!\\alpha} \\vdash\n  {!\\alpha}$ in intuitionistic MELL;\n\\item $f$ is the series of a proof of ${!!\\alpha} \\vdash {!\\alpha}$ in\n  MELL.\n\\end{enumerate}\nAt a focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, they are also\nequivalent to: $f$ is\nthe series of a proof in MELL with both mix rules, read as in\nTheorem~\\ref{cfg:thm-sound}(3).",
+   "checks": []
+  },
+  {
+   "id": "LOG-477",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.37",
+   "title": "One lift for each focus with four scalars",
+   "label": "cfg:thm-one-lift",
+   "file": "sections/s8-configurations.tex",
+   "line": 1409,
+   "end_line": 1421,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1836e551c26573d3",
+   "proof_fingerprint": null,
+   "statement": "Consider \\compat\\ types over $\\Kar(\\Cfg)$, at a focus that accepts\npairwise distinct scalars $c_{\\mathbb{N}}$, $c_{\\mathrm{cap}}$,\n$c_{\\mathrm{tan}}$ and $c_{\\mathrm{six}}$ other than $\\zs$, with\n$c_{\\mathrm{tan}}$ finite. Let $L_M$ be the meet of the comparison lifts\nof $\\mathbf D_X^{[c_X]}$, for the test comonoids $\\mathbf D_X$ of the\ncount, capped, tangent and six-grade lifts. Then $L_M$ is a lift; the\nuniform points of ${!!\\alpha} \\vdash {!\\alpha}$ for $L_M$ are exactly the\n$P_{i,j}$ and $Q_{i,j}$; and for every $d \\ge 1$, those of ${!^d\\alpha}\n\\vdash \\alpha$ are exactly the series of its proofs. Every focus of\nTable~\\ref{copying:table-foci} other than $\\widetilde{\\Fe}$ accepts such\nscalars.",
+   "checks": []
+  },
+  {
+   "id": "LOG-478",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.38",
+   "title": "Single lifts",
+   "label": "cfg:thm-single-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 1438,
+   "end_line": 1459,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "8840b2629db6ad70",
+   "proof_fingerprint": null,
+   "statement": "Consider \\compat\\ types over $\\Kar(\\Cfg)$ and the sequent ${!!\\alpha}\n\\vdash {!\\alpha}$. Say that a lift has \\emph{zero-copy tests} when every\ntest $t$ of every ${!A}$ with $c := t \\circ J_0 \\ne \\zs$ has $(t - c\n\\cdot \\weak) \\circ u^! = \\zs$ for every point $u$ of $A$; $c \\cdot\n\\weak$ is the part of $t$ without literals.\n\\begin{enumerate}\n\\item At every focus, for every lift with zero-copy tests, among them the\n  count, the capped and the least lift, and for all $j, k, l \\ge 0$, the\n  series\n  \\begin{leftdisplay}\n  f_{j;k,l} := \\textstyle\\sum_n J_n \\circ Q_{T_n}, \\qquad T_0 :=\n    (()^j), \\quad T_n := ((\\bullet)^n, ()^{kn + l}) \\ (n \\ge 1),\n  \\end{leftdisplay}\n  is a uniform point; for $j \\ne l$ it is the series of no proof.\n\\item At a focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, every\n  lift has a uniform point that is the series of no proof.\n\\item At every focus that accepts a finite scalar other than $\\zs$,\n  $\\frac12 (P_{0,0} + P_{0,2})$ is a uniform point for the tangent lift\n  and the series of no proof.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-479",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.39",
+   "title": "Deeper exponentials",
+   "label": "cfg:thm-deeper",
+   "file": "sections/s8-configurations.tex",
+   "line": 1468,
+   "end_line": 1490,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "a9a3c055cc0ef7ba",
+   "proof_fingerprint": null,
+   "statement": "Consider \\compat\\ types over $\\Kar(\\Cfg)$, at a focus that accepts\n$\\lambda\\emptyconf$ for some $0 < \\lambda < \\infty$, and let $d \\ge 3$.\n\\begin{enumerate}\n\\item The series $H_0 := \\sum_m J_m \\circ Q_{T_m}$ with $T_m := (\\ell^m,\n  E_4, E_4)$ for even $m$ and $T_m := (\\ell^m, E_3, E_5)$ for odd $m$ is a\n  uniform point of ${!!!\\alpha} \\vdash {!\\alpha}$ for each of the count,\n  capped, tangent and six-grade lifts, and the series of no proof.\n\\item The series $D'' := \\sum_m J_m \\circ Q_{D_m}$ with\n  \\begin{leftdisplay}\n  &D_0 := (E_7), \\qquad D_m := (\\ell^m, E_7, E_{3 + m}, E_3^{2m - 1})\n    \\quad (m \\ge 1),\n  \\end{leftdisplay}\n  is a uniform point of ${!!!\\alpha} \\vdash {!\\alpha}$ for the tangent lift,\n  the six-grade lift and every lift of single grades on a countable\n  commutative monoid, and the series of no proof.\n\\item The series $f_3 := \\sum_m J_m \\circ Q_{(\\ell^m, E_{\\lfloor m/2\n  \\rfloor}, E_{\\lceil m/2 \\rceil})}$, a uniform point of ${!!!\\alpha}\n  \\vdash {!\\alpha}$ for the count lift, is not one for the capped lift.\n\\end{enumerate}\nComposed with $d - 3$ derelictions, $H_0$ and $D''$ are such points of\n${!^d\\alpha} \\vdash {!\\alpha}$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-480",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.40",
+   "title": "The exponential in the \\intv\\ and \\tgt\\ types",
+   "label": "cfg:thm-closure-kinds",
+   "file": "sections/s8-configurations.tex",
+   "line": 1517,
+   "end_line": 1536,
+   "section": "8.8",
+   "section_title": "The \\intv\\ and \\tgt\\ kinds",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2363,
+     "end_line": 2402
+    }
+   ],
+   "cites": [
+    "cfg:def-lifts",
+    "cfg:prop-rigid",
+    "cfg:prop-closure-lifts",
+    "cfg:thm-sound-closure",
+    "cfg:lem-closure-kinds",
+    "cfg:thm-sound",
+    "cfg:thm-count-depth"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "bd965b45c4fc0480",
+   "proof_fingerprint": "7c96c238ef222e0f",
+   "statement": "Consider \\intv\\ or \\tgt\\ types over $\\Kar(\\Cfg)$, a focus $\\foc$, and a\nlift (Definition~\\ref{cfg:def-lifts}; lifts exist at every focus,\nPropositions~\\ref{cfg:prop-rigid}(3) and~\\ref{cfg:prop-closure-lifts},\nand MELL is sound for each, Theorem~\\ref{cfg:thm-sound-closure}).\n\\begin{enumerate}\n\\item If $\\operatorname{Stab}(\\foc)$ accepts a scalar $c \\ne\n  \\emptyconf$, then $c \\cdot \\mathrm{id}$ is a uniform point of $\\alpha\n  \\vdash \\alpha$ that is not the series of a proof; this happens at every\n  focus of Table~\\ref{cfg:tab-stab} other than $\\widetilde{\\Fe}$,\n  $\\widetilde{\\foc_+}$, $\\widetilde{\\Fpow}$ and $\\widetilde{\\Frec}$, and\n  at the empty focus.\n\\item If $\\operatorname{Stab}(\\foc) = \\eqto{\\emptyconf}$, then, for\n  weights $\\lambda_k$, $\\der^{(2)} \\cdot \\sum_k \\lambda_k w^k$ is a\n  uniform point of ${!!\\alpha} \\vdash \\alpha$ exactly when $\\sum_k\n  \\lambda_k = 1$; and then $\\sum_k \\lambda_k P_{0,k}$ is a uniform point\n  of ${!!\\alpha} \\vdash {!\\alpha}$.\n\\item So no lift characterises intuitionistic MELL at any focus.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-130",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.41",
+   "title": "Distinct additives",
+   "label": "copying:prop-additives",
+   "file": "sections/s8-configurations.tex",
+   "line": 1567,
+   "end_line": 1598,
+   "section": "8.9",
+   "section_title": "The additives",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2405,
+     "end_line": 2513
+    }
+   ],
+   "cites": [
+    "def:tensors",
+    "copying:thm-biproducts",
+    "lem:polars",
+    "lem:transfer"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "copying:rem-foci",
+    "cfg:def-mall-series",
+    "cfg:thm-gustave"
+   ],
+   "fingerprint": "65841d78f7ea2296",
+   "proof_fingerprint": "d3f867d73888327e",
+   "statement": "Fix a focus $\\foc$ on the scalars of $\\Cfg$. For types $A = (\\Psi, U, X)$\nand $B = (\\Phi, V, Y)$ on objects of $\\Kar(\\Cfg)$, let\n\\begin{leftdisplay}\n&A \\with B := \\bigl(\\Psi \\oplus \\Phi,\\ U \\times V,\\ (X \\circ \\pi_1) \\orp\n  (Y \\circ \\pi_2)\\bigr),\\\\\n&A \\oplus B := \\bigl(\\Psi \\oplus \\Phi,\\ (\\iota_1 \\circ U) \\orp (\\iota_2\n  \\circ V),\\ X \\times Y\\bigr)\n\\end{leftdisplay}\nfor \\compat\\ types, and replace the predicate built with ``or'' by its\nclosure for \\intv\\ and \\tgt\\ types.\n\\begin{enumerate}\n\\item In each of the three kinds, $A \\with B$ is a product of $A$ and $B$,\n  with the projections $\\pi_1$ and $\\pi_2$, and $A \\oplus B$ is a\n  coproduct, with the injections $\\iota_1$ and $\\iota_2$.\n\\item For \\tgt\\ types, the points of $A \\oplus B$ are the points $w$ of\n  $\\Psi \\oplus \\Phi$ with $\\foc(x \\circ \\pi_1 \\circ w + y \\circ \\pi_2\n  \\circ w)$ for every test $x$ of $A$ and $y$ of $B$. So $A \\with B = A\n  \\oplus B$ for all \\tgt\\ types $A$ and $B$ exactly when $\\foc$ accepts\n  $\\zs$, and accepts $s + s'$ whenever it accepts $s$ and $s'$. If $\\foc$\n  rejects $\\zs$, then $A \\with B \\ne A \\oplus B$ whenever $A$ has a point\n  and $B$ a test.\n\\item At the focus $\\eqto{\\emptyconf}$, the type $\\unitp := ((I,\n  \\emptyconf), \\pol(\\foc), \\foc)$, read as in\n  Definition~\\ref{def:tensors}, is $((I, \\emptyconf), \\eqto{\\emptyconf},\n  \\eqto{\\emptyconf})$, and it is \\tgt.\n  The only point of $\\unitp \\with \\unitp$ is $[\\sy t^+(c_0)] + [\\sy\n  t^+(c_1)]$, and the points of $\\unitp \\oplus \\unitp$ are the series\n  $\\lambda \\, [\\sy t^+(c_0)] + (1 - \\lambda) \\, [\\sy t^+(c_1)]$ with\n  $\\lambda \\in [0, 1]$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-481",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.42",
+   "title": "Series of proofs with additives",
+   "label": "cfg:def-mall-series",
+   "file": "sections/s8-configurations.tex",
+   "line": 1630,
+   "end_line": 1645,
+   "section": "8.9",
+   "section_title": "The additives",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "copying:prop-additives",
+    "cfg:thm-sound"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "f10e4c50f3059a7f",
+   "proof_fingerprint": null,
+   "statement": "Over $\\Kar(\\Cfg)$, with the additives of\nProposition~\\ref{copying:prop-additives}, the series of a proof of\nmultiplicative additive linear logic without the additive units is read\nas in Theorem~\\ref{cfg:thm-sound} for its multiplicative rules and cuts;\nthe rule for $A \\with B$ sends the series $f$ and $g$ of its premises to\n$(\\mathrm{id} \\otimes \\iota_1) \\circ f + (\\mathrm{id} \\otimes \\iota_2)\n\\circ g$, and the rule for the $k$-th summand of $A_1 \\oplus A_2$ sends\n$f$ to $(\\mathrm{id} \\otimes \\iota_k) \\circ f$. A formula $C_1 \\with\nC_2$ or $C_1 \\oplus C_2$ lies on the biproduct of the objects of $C_1$\nand $C_2$, and a cut on a formula $C$ composes through the isomorphism\n$\\theta_C$ from the object of $C^*$ to the dual of the object of $C$\ngiven by $\\theta_C \\circ \\iota_k = \\pi_k^* \\circ \\theta_{C_k}$ for\nthese two connectives, $\\theta_{C_1 \\tp C_2} = \\theta_{C_1 \\tm C_2} =\n\\theta_{C_1} \\otimes \\theta_{C_2}$, and the identity on atoms.",
+   "checks": []
+  },
+  {
+   "id": "LOG-482",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.43",
+   "title": "Cut elimination with additives",
+   "label": "cfg:lem-mall-cut",
+   "file": "sections/s8-configurations.tex",
+   "line": 1647,
+   "end_line": 1652,
+   "section": "8.9",
+   "section_title": "The additives",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "0d7b4b0cca356648",
+   "proof_fingerprint": null,
+   "statement": "In every compact closed category with finite biproducts, this reading\ndoes not change under the steps of cut elimination for multiplicative\nadditive linear logic without the additive units; so the series of every\nproof of a sequent is the series of a cut-free proof of it.",
+   "checks": []
+  },
+  {
+   "id": "LOG-483",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.44",
+   "title": "Gustave's function",
+   "label": "cfg:thm-gustave",
+   "file": "sections/s8-configurations.tex",
+   "line": 1664,
+   "end_line": 1684,
+   "section": "8.9",
+   "section_title": "The additives",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "copying:prop-additives",
+    "copying:thm-biproducts"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e6379960b1928a6c",
+   "proof_fingerprint": null,
+   "statement": "Fix any focus, the empty one included, and consider \\compat\\ types over\n$\\Kar(\\Cfg)$, with the additives of\nProposition~\\ref{copying:prop-additives}. For atoms $\\alpha$ and $\\beta$,\nlet $\\gamma := \\alpha^* \\tp \\beta^*$ and\n\\begin{leftdisplay}\n&F_1 := (\\alpha \\with \\beta) \\oplus \\gamma, \\qquad F_2 := (\\beta \\with\n  \\gamma) \\oplus \\alpha, \\qquad F_3 := (\\gamma \\with \\alpha) \\oplus \\beta.\n\\end{leftdisplay}\nFor each of the five linkings $\\ell$ of ${\\vdash} F_1, F_2, F_3$ that\nHughes and van Glabbeek associate with Gustave's function, let $e^\\ell$\nbe the tensor of the identities of its two axiom links, followed by the\ninjections of Theorem~\\ref{copying:thm-biproducts} into the summands and\narguments that contain its leaves, and let $f := \\sum_\\ell e^\\ell$.\n\\begin{enumerate}\n\\item $f$ is a uniform point of ${\\vdash} F_1, F_2, F_3$.\n\\item For every choice of weights $\\mu_\\ell > 0$, $\\sum_\\ell \\mu_\\ell\n  e^\\ell$ is not the series of a proof of the sequent in multiplicative\n  additive linear logic.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -13132,13 +14265,46 @@
    "proof_fingerprint": "fac7a937a2f28028",
    "statement": "Let $\\mathcal{X}$ and $\\mathcal{Y}$ be sets, $H \\colon \\mathcal{X} \\times\n\\mathcal{Y} \\to [0, \\infty]$, and $\\Theta(g)(K) := \\sum_{E \\in\n\\mathcal{X}} g(E) \\, H(E, K)$ for $g \\colon \\mathcal{X} \\to [0, \\infty]$\nand $K \\in \\mathcal{Y}$, with $0 \\cdot \\infty = 0$. If $\\Theta$ is a\nbijection onto the functions $\\mathcal{Y} \\to [0, \\infty]$, then for each\n$K \\in \\mathcal{Y}$ exactly one $E \\in \\mathcal{X}$ has $H(E, K) \\ne 0$.",
    "checks": []
+  },
+  {
+   "id": "LOG-484",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.10",
+   "title": "Points force wires",
+   "label": "cfg:lem-wires",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 1808,
+   "end_line": 1816,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1819,
+     "end_line": 1855
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth"
+   ],
+   "fingerprint": "7f41c2e417cd4516",
+   "proof_fingerprint": "ef52ebfe00510297",
+   "statement": "Let $d, m \\ge 0$, and let $g \\colon B_d \\to A^{\\otimes m}$ be a morphism\nof $\\Kar(\\Cfg)$ with $g \\circ u_d = u^{\\otimes m}$ for every series $u$\non $\\{\\sy a\\}$. Then $g \\circ J_T = \\zs$ for every tree $T$ of depth $d$\nwith $|T| \\ne m$, and $S := \\sum_{|T| = m} g \\circ J_T$ satisfies $S \\circ\nP_m = P_m$. So $g \\circ J_T \\le m! \\, P_m$: each configuration of $g \\circ\nJ_T$ is a product of wires, each joining a leaf of $T$ to the output\nthat one bijection assigns to it.",
+   "checks": []
   }
  ],
  "claims_in_prose": [
   {
    "file": "sections/s8-scope.tex",
-   "line": 202,
-   "end_line": 244,
+   "line": 243,
+   "end_line": 285,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",

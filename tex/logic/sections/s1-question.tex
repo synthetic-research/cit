@@ -10,8 +10,9 @@ together; the connectives of linear logic act on types, and a proof of a
 formula should be a programme of its type. Which series are proofs? With
 types built from execution and testing, does the type of a formula contain
 exactly the series of its proofs? This paper answers the question for
-multiplicative linear logic without units, and asks it again once
-exponentials are added.
+multiplicative linear logic without units and for linear
+$\lambda$-terms with implication, and asks it again for the exponentials
+and, last, for the additives.
 
 We ask it of stellar resolution, the form that Eng and Seiller give to
 transcendental syntax \cite{EngSeiller2020,EngSeiller2022,Eng2023}, with
@@ -319,10 +320,9 @@ products in $\Prog$ itself, the exponential and its comonoids, and the
 decidability of tests are properties of the calculus, not of a focus.
 
 % ---------------------------------------------------------------------------
-\subsection{Deciding a test, copying and discarding}\label{question:further}
+\subsection{Deciding a test}\label{question:further}
 % ---------------------------------------------------------------------------
 
-\paragraph{What a test can decide.}
 At $\Ffin$ and at $\Fone$, whether a point passes a test depends on one
 value in $[0, \infty]$, the \emph{measurement}: the total weight of the
 classes of accepted
@@ -351,6 +351,32 @@ already for clauses of at most two literals, all on one symbol, with
 weights $1$: finiteness is $\Sigma^0_2$-complete, and uniqueness is
 complete for the differences of recursively enumerable sets
 (Proposition~\ref{prop:undecidable}).
+
+% ---------------------------------------------------------------------------
+\subsection{Terms, copying and the additives}\label{question:terms}
+% ---------------------------------------------------------------------------
+
+\paragraph{Linear $\lambda$-terms.}
+In intuitionistic linear logic proofs are terms of the linear
+$\lambda$-calculus, and a cut is a substitution. Cut elimination in a
+proof net is execution of its series
+(Theorem~\ref{proofs:thm:cut-execution}), and so is substitution. With
+implication alone, the series of a term is the series of a proof net, the
+series of $t[u/x]$ is that of $t$ executed with that of $u$ on the
+symbols of the type of $x$, and two terms of one typing have the same
+series exactly when they are $\beta\eta$-equal
+(Theorem~\ref{proofs:thm:linear-terms}); at every focus that accepts
+$\emptyconf$, with \compat\ types, and at $\Fe$, with \intv\ types, the
+uniform points of the sequent of a typing are exactly the series of its
+terms (Corollary~\ref{proofs:cor:linear-terms}). With the tensor and
+without units, the three facts on series still hold, and
+$\beta\eta$-equality is decidable in polynomial time
+(Theorem~\ref{proofs:thm:tensor-terms}); the unit adds no equations
+(Corollary~\ref{proofs:cor:unit-conservative}), but with it two terms
+that are not equal can have one series
+(Remark~\ref{proofs:rem:unit-terms}). At $\Fe$, with \tgt\ types,
+whether the uniform points of the sequent of a typing are the series of
+its terms is open in general (Section~\ref{sec:open}).
 
 \paragraph{Copying and discarding.}
 When can a series be copied and discarded coherently, as the exponentials
@@ -432,18 +458,88 @@ of \compat, \intv\ and \tgt\ types at any focus
 
 Both obstructions come from the obstacle above, which lies in
 execution, not in the series. Composing the configurations of two series
-whole, connected or not, gives
-another compact closed category $\Cfg$ on the same series, in which the
-empty series is a zero morphism; the exponential of series is a strict
-symmetric monoidal functor from $\Prog$ to $\Cfg$, so it carries
-execution to this composition (Theorem~\ref{copying:thm-cfg}). $\Cfg$
-still has no products of interfaces and is not a Lafont category. Its
-Karoubi envelope has finite biproducts, at every focus that rejects the
-empty series the additives of its \tgt\ types need not coincide, as $A
-\with B \ne A \oplus B$ whenever $A$ has a point and $B$ a test, and it is a
-Lafont category, in which the cofree commutative comonoid on an interface
-is the exponential of the comonoid of Theorem~\ref{thm:exponential}, with
-an averaged decoder (Section~\ref{sec:configurations}).
+whole, connected or not, gives another compact closed category $\Cfg$ on
+the same series, in which the empty series is a zero morphism; the
+exponential of series is a strict symmetric monoidal functor from $\Prog$
+to $\Cfg$, so it carries execution to this composition
+(Theorem~\ref{copying:thm-cfg}). $\Cfg$ still has no products of
+interfaces and is not a Lafont category, but its Karoubi envelope
+$\Kar(\Cfg)$ has finite biproducts and is a Lafont category, in which
+the cofree commutative comonoid on an interface is the exponential of the
+comonoid of Theorem~\ref{thm:exponential}, with an averaged decoder
+(Theorems~\ref{copying:thm-biproducts} and~\ref{copying:thm-lafont}).
+The types carry over, with a tensor built from products of points; at
+every focus the three kinds form $*$-autonomous categories
+(Proposition~\ref{cfg:prop-compatible} and
+Lemma~\ref{cfg:lem-closure-kinds}), and MELL is sound in each kind, at
+every focus and for every lift (Theorems~\ref{cfg:thm-sound}
+and~\ref{cfg:thm-sound-closure}). So the question can be asked again
+(Section~\ref{sec:configurations}). For multiplicative linear logic
+without units, \compat\ types characterise the proof nets at every focus
+that accepts an invertible scalar $\lambda\emptyconf$ and some other
+scalar, and the mix nets, each with a scalar factor fixed by the net, at
+the foci $\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). In
+\intv\ and \tgt\ types, at the five convex foci of
+Table~\ref{copying:table-foci}, the mean of the series of the two proof
+nets of $\alpha \tp \alpha \vdash \alpha \tp \alpha$ is a uniform point
+that is the series of no proof (Proposition~\ref{cfg:prop-convex}).
+
+For the exponential, the proofs of ${!!\alpha} \vdash \alpha$ no longer
+differ in the weight of one clause, as over $\Kar(\Prog)$, but in the
+number of copies of the hypothesis that they use, which their series
+show (Section~\ref{cfg:counts}); and a lift can count copies. Each
+commutative comonoid of $\Kar(\Cfg)$, with a set of group-like points and
+a predicate on its tests that respects its counit and comultiplication,
+gives a lift, which keeps the tests of ${!B}$ that pass this predicate
+after every admissible morphism from the comonoid to $B$, promoted
+(Proposition~\ref{cfg:prop-comparison}); and every lift is a meet of such
+lifts (Theorem~\ref{cfg:thm-every-lift}). In \compat\ types, the lift
+that counts copies characterises ${!^d\alpha} \vdash \alpha^{\otimes m}$
+for all $d, m \ge 1$, at every focus that accepts a scalar other than
+$\zs$ (Theorem~\ref{cfg:thm-count-depth}). One lift at a time is not always
+enough: at a focus $\eqto{\lambda\emptyconf}$, each lift gives
+${!!\alpha} \vdash {!\alpha}$ a uniform point that is not the series of
+a proof (Theorem~\ref{cfg:thm-single-lifts}). All lifts together are: at
+every focus that accepts an invertible multiple of $\emptyconf$, the
+series that are uniform on ${!!\alpha} \vdash {!\alpha}$ for every lift
+are exactly the series of its proofs, and the count, capped, tangent and
+six-grade lifts already single them out
+(Theorem~\ref{cfg:thm-four-lifts}); and at every focus of
+Table~\ref{copying:table-foci} but $\widetilde{\Fe}$, one lift built from
+these four characterises this sequent and every ${!^d\alpha} \vdash
+\alpha$ (Theorem~\ref{cfg:thm-one-lift}). One exponential deeper, on
+${!^d\alpha} \vdash {!\alpha}$ for $d \ge 3$, the four lifts no longer
+suffice (Theorem~\ref{cfg:thm-deeper}). Over $\Kar(\Prog)$ all lifts
+together fail already on ${!!\alpha} \vdash \alpha$
+(Theorem~\ref{copying:thm-one-sequent}). We know of no earlier
+characterisation that quantifies over the lifts of an exponential; the
+closest in shape is Katsumata's theorem on weak logical predicates, in
+which one lift of sums does not suffice and all of them do
+\cite[Thm.~6]{Katsumata2008}. In \intv\ and \tgt\
+types no lift characterises intuitionistic MELL at any focus: a scalar
+that keeps the focus acts on uniform points, or, where only $\emptyconf$
+keeps it, the copy counts of the proofs of ${!!\alpha} \vdash \alpha$
+can be mixed (Theorem~\ref{cfg:thm-closure-kinds}).
+
+\paragraph{The additives.}
+The additives come last. Over $\Kar(\Cfg)$ they are a product and a
+coproduct of types in each kind, and at every focus that rejects the
+empty series, $A \with B \ne A \oplus B$ for \tgt\ types $A$ and $B$
+whenever $A$ has a point and $B$ a test
+(Proposition~\ref{copying:prop-additives}). For \compat\ types they end
+the question with a negative answer. Hughes and van Glabbeek give a proof
+structure of five linkings, built from Gustave's function, that satisfies
+the resolution and multiplicative conditions of their correctness
+criterion but not its toggling condition, and so is not the translation
+of any cut-free proof \cite[\S4.6.1, pp.~22--24]{HughesVanGlabbeek2005}.
+Its series sum to a uniform point of its sequent at every focus, and no
+positive weighting of them is the series of a proof, with or without
+cuts (Theorem~\ref{cfg:thm-gustave} and
+Lemma~\ref{cfg:lem-mall-cut}); so at no focus do \compat\ types
+characterise the proofs of multiplicative additive linear logic without
+units. Whether
+\tgt\ types exclude this point at some focus is open
+(Section~\ref{sec:open}).
 
 % ---------------------------------------------------------------------------
 \subsection{Classical, adapted and new}\label{question:classical}
@@ -469,8 +565,8 @@ and the $*$-autonomy of \compat\ types is theirs
 both closed. That $\Prog$ is $\mathrm{Int}$ of its traced positive part
 applies Joyal, Street and Verity's construction. The exponential comes
 from a linear--non-linear adjunction in Benton's original sense, with a
-cartesian closed category \cite{Benton1994}, \cite[pp.~140
-and~163]{Mellies2009}. Reading orthogonality as a condition on one
+cartesian closed category \cite{Benton1994}, \cite[Def.~21,
+p.~140]{Mellies2009}. Reading orthogonality as a condition on one
 measurement of an interaction is the approach of Seiller's interaction
 graphs, where orthogonality asks the measurement to be neither $0$ nor
 $\infty$ \cite{Seiller2012IGM}; here the measurement is the total weight
@@ -502,7 +598,15 @@ the failure of every lift of the exponential of
 Theorem~\ref{thm:exponential} over $\Kar(\Prog)$, in each kind and at
 every focus, to characterise the proofs of the intuitionistic fragment,
 already
-on ${!!\alpha} \vdash \alpha$. Several of Eng
+on ${!!\alpha} \vdash \alpha$. Over $\Kar(\Cfg)$, new are the
+characterisation of the proofs of ${!!\alpha} \vdash {!\alpha}$ by all
+lifts at once, by four, and, at all foci of
+Table~\ref{copying:table-foci} but $\widetilde{\Fe}$, by one; the
+characterisation of ${!^d\alpha} \vdash \alpha^{\otimes m}$ by the lift
+that counts copies; the obstructions of each single lift on ${!!\alpha}
+\vdash {!\alpha}$ at a focus $\eqto{\lambda\emptyconf}$ and of the four
+lifts one exponential deeper; and the uniform point given by Gustave's
+function in \compat\ types. Several of Eng
 and Seiller's
 typing statements \cite[\S6]{EngSeiller2022} fail as printed; the
 counterexamples are in a companion note \cite{SourcesNote}.
