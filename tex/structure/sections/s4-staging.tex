@@ -960,7 +960,8 @@ complementary types in $L$ and require the same types of $L$. The
 $|\sel| := (\min(\selm, 1), \selq)$, with one mark on each pair that
 $\sel$ marks; $\sel$ is \emph{simple on} $L$ when it agrees with $|\sel|$
 on $L$, that is, when no two complementary types in $L$ have two marks or
-more. A \emph{marking} for $\sel$ of an object $\Delta$ of
+more. For a groupoid $X$ over $\Rk$, a \emph{marking} for $\sel$ of an
+object $\Delta$ of
 $\Int_{|\sel|}(X)$, whose marks are all $1$, gives each link $\lambda$ a
 mark in $\{1, \dots, \selm(\lambda)\}$; $\Delta$ has
 $N_\sel(\Delta) := \prod_\lambda \selm(\lambda)$ of them, and
@@ -1023,8 +1024,9 @@ stellar resolution does, $\Int_{\sel''}(X) \simeq
 \Int_{\sel'}(\Int_\sel(X))$ over $\Rk$, keeping degrees, for every
 groupoid $X$ over $\Rk$ exactly when $\sel'' = \sel \cdot \sel'$, by
 Theorem~\ref{thm:marked-stage} and (4) for $L := \Types$; likewise
-$\Int_{\sel''}(X) \simeq X$ for every $X$ exactly when
-$\sel'' = (0, \emptyset)$, by Lemma~\ref{staging:lem:lone} and (4).
+$\Int_{\sel''}(X) \simeq X$ over $\Rk$, keeping degrees, for every
+groupoid $X$ over $\Rk$ exactly when $\sel'' = (0, \emptyset)$, by
+Lemma~\ref{staging:lem:lone} and (4).
 
 % ---------------------------------------------------------------------------
 \subsection{Corollaries for programmes}\label{staging:sec:programmes}
@@ -1974,7 +1976,7 @@ and with one requirement it commutes, whether or not the labels are
 covering. What do the stage marks add? We write an object of
 $\Int_{(m, \selr)}(X)$ as $(\Delta, c)$, where $\Delta$ is its family with
 its matching and $c$ its marks. The support of $(m, \selr)$ is
-$(|m|, \selr)$: both give at least one mark to the pairs on $|m|$, and
+$(|m|, \selr)$: both give at least one mark to exactly the pairs on $|m|$, and
 both require $\selr \cap \Types_{|m|}$. \emph{Forgetting stage marks} is
 the map of Proposition~\ref{staging:prop:compare},
 \begin{leftdisplay}
@@ -2328,7 +2330,7 @@ Lemma~\ref{lem:stages}; Theorems~\ref{thm:marked-stage}
   (C1)--(C4)\\
 Proposition~\ref{staging:prop:compare}(4), its first sentence;
   Theorem~\ref{thm:staging}(ii) for (a); Theorem~\ref{thm:idempotence}(2),
-  its second half & (R0$_L$)\\
+  its second half & (R0$_L$), $C/\emptyset = C$\\
 Proposition~\ref{staging:prop:compare}, the last sentence of (3) and the
   rest of (4); Theorem~\ref{thm:staging}(ii) for (b);
   Corollaries~\ref{cor:forgetting-colours}(2), its last sentence,
