@@ -1755,8 +1755,9 @@ Theorem~\ref{frag:thm-shift-graded}(2), the unification at each of its
 links keeps the values within the heights of the arguments of the flows
 of routes. When the argument at an end of a path is graded, a second
 literal, on a new symbol and with a fresh variable as its argument, gives
-its index a step whose flow is disjoint and of shift $0$, and changes no
-matching; this gives (3). In general, the two ends meet the arguments of
+its index two steps, whose flows are disjoint and of shift~$0$, and keeps
+the links and the equations of every matching; with the paths of routes,
+this gives (3). In general, the two ends meet the arguments of
 the flow of the route in one unification of four terms of height at most
 $h + c\nu^-$, whose values are no higher than the number $4(2^{h + c\nu^-}
 - 1)$ of pairs that these terms can hold; this gives (2), in which a
@@ -1775,13 +1776,13 @@ place of $\nu$.
 % status: by hand, proof in the paper
 
 How large are $h + c\nu$ and $h + c\nu^-$? With $k$ indices with a
-position on $R$ and $s$ symbols in the arguments on $R$, $\nu \le k\,
-(4(s + 2^h))^{2^h}$: the shapes of the terms of height at most $h$, made
+position on $R$ and $\ell$ symbols in the arguments on $R$, $\nu \le k\,
+(4(\ell + 2^h))^{2^h}$: the shapes of the terms of height at most $h$, made
 of pairs, are fewer than $2^{2^h}$, as their number $T_h$ satisfies $T_0 =
 1$ and $T_h = 1 + T_{h-1}^2$, so that $T_h < 2^{2^h}$ by induction; such a
 term has at most $2^h$ leaves, each a symbol or one of at most $2^h$
 variables, up to renaming; and $Y$ is one of at most $2^{2^h}$ sets. In
-the same way, $\nu^- \le k^-\, (4(s + 2^h))^{2^h}$, for the number $k^-$
+the same way, $\nu^- \le k^-\, (4(\ell + 2^h))^{2^h}$, for the number $k^-$
 of the steps whose flows have a negative shift.
 
 The ends of the paths can need the exponential of
@@ -1848,7 +1849,8 @@ So, among the programmes of Theorem~\ref{frag:thm-shift-graded-steps} of
 height $h \ge 3$ with $c = 0$ that satisfy (H), the largest least $d$ lies
 between $h + 2^{h-2}$ and $h + 2^{h+2} - 4$; and part (3) of the theorem
 needs its hypothesis, as the argument $C$ of the index with one position
-is not graded. In the height alone, no step is needed. Let $T$ and $T'$
+is not graded. A least $d$ exponential in the height alone needs no step.
+Let $T$ and $T'$
 be the terms made of pairs down to the depth $r$ that hold $y_i$ and
 $(y_{i+1}, \sy o)$ at $\pi_i$, for $i < m - 1$, and $y_{m-1}$ and $(\sy o,
 \sy o)$ at $\pi_{m-1}$. In the programme $[\sy a^+((y, y))] + [\sy
@@ -1914,7 +1916,7 @@ tall. A cycle of rounds would have to count back to where it began, so
 some read in it finds another letter or a cell never written, which frees
 the chain; so every matching is solvable. As $c \le h$, the bound $h +
 c\nu$ is at most doubly exponential in $h$ when the numbers $k$ of clauses
-and $s$ of symbols are bounded; so, for the shift-graded programmes with
+and $\ell$ of symbols are bounded; so, for the shift-graded programmes with
 boundedly many clauses and symbols, the largest least $d$ at the height
 $h$ is doubly exponential in $h$. For the programmes of
 Theorem~\ref{frag:thm-shift-graded-steps} with boundedly many steps and
