@@ -11362,8 +11362,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 649,
-     "end_line": 675
+     "line": 627,
+     "end_line": 653
     }
    ],
    "cites": [],
@@ -11421,8 +11421,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 677,
-     "end_line": 697
+     "line": 655,
+     "end_line": 675
     }
    ],
    "cites": [
@@ -11456,8 +11456,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 699,
-     "end_line": 737
+     "line": 677,
+     "end_line": 715
     }
    ],
    "cites": [
@@ -11492,8 +11492,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 739,
-     "end_line": 760
+     "line": 717,
+     "end_line": 738
     }
    ],
    "cites": [
@@ -11555,8 +11555,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 762,
-     "end_line": 782
+     "line": 740,
+     "end_line": 760
     }
    ],
    "cites": [
@@ -11589,8 +11589,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 784,
-     "end_line": 816
+     "line": 762,
+     "end_line": 794
     }
    ],
    "cites": [
@@ -11656,8 +11656,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 818,
-     "end_line": 851
+     "line": 796,
+     "end_line": 829
     }
    ],
    "cites": [
@@ -11719,14 +11719,14 @@
    "end_line": 374,
    "section": "C.2",
    "section_title": "A finite set of symbols",
-   "status_class": "cited",
-   "status": "cited, Pichler 2006, Theorem 1, over every Herbrand universe with at least two elements; by hand: with Sym part of the input, and the hardness for linear terms in (1), proof in the paper",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; known for each fixed Sym (Pichler 2006, Theorem 1, over every Herbrand universe with at least two elements)",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 987,
-     "end_line": 1039
+     "line": 965,
+     "end_line": 1017
     }
    ],
    "cites": [
@@ -11753,8 +11753,8 @@
    "title": "Linear arguments",
    "label": "prop:linear",
    "file": "sections/app-obligations.tex",
-   "line": 388,
-   "end_line": 394,
+   "line": 387,
+   "end_line": 393,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11763,8 +11763,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 853,
-     "end_line": 877
+     "line": 831,
+     "end_line": 855
     }
    ],
    "cites": [
@@ -11789,8 +11789,8 @@
    "title": "An infinite basis",
    "label": "ex:infinite-basis",
    "file": "sections/app-obligations.tex",
-   "line": 406,
-   "end_line": 428,
+   "line": 405,
+   "end_line": 427,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11799,8 +11799,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 879,
-     "end_line": 948
+     "line": 857,
+     "end_line": 926
     }
    ],
    "cites": [
@@ -11822,8 +11822,8 @@
    "title": "A basis described in full",
    "label": "prop:whole-basis",
    "file": "sections/app-obligations.tex",
-   "line": 449,
-   "end_line": 458,
+   "line": 448,
+   "end_line": 457,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11832,8 +11832,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1041,
-     "end_line": 1125
+     "line": 1019,
+     "end_line": 1103
     }
    ],
    "cites": [
@@ -11858,8 +11858,8 @@
    "title": "Small sets have finite bases",
    "label": "rem:small-bases",
    "file": "sections/app-obligations.tex",
-   "line": 465,
-   "end_line": 475,
+   "line": 464,
+   "end_line": 474,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11868,8 +11868,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1127,
-     "end_line": 1164
+     "line": 1105,
+     "end_line": 1142
     }
    ],
    "cites": [
@@ -11891,8 +11891,8 @@
    "title": "Finite descriptions",
    "label": "rem:finite-descriptions",
    "file": "sections/app-obligations.tex",
-   "line": 484,
-   "end_line": 496,
+   "line": 483,
+   "end_line": 495,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11901,8 +11901,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 499,
-     "end_line": 513
+     "line": 498,
+     "end_line": 512
     }
    ],
    "cites": [
@@ -11923,8 +11923,8 @@
    "title": "Membership in the basis",
    "label": "prop:basis-membership",
    "file": "sections/app-obligations.tex",
-   "line": 527,
-   "end_line": 533,
+   "line": 526,
+   "end_line": 532,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11933,8 +11933,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 950,
-     "end_line": 985
+     "line": 928,
+     "end_line": 963
     }
    ],
    "cites": [
@@ -11960,8 +11960,8 @@
    "title": "The cost of the basis",
    "label": "prop:basis-cost",
    "file": "sections/app-obligations.tex",
-   "line": 543,
-   "end_line": 548,
+   "line": 542,
+   "end_line": 547,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11970,8 +11970,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1166,
-     "end_line": 1207
+     "line": 1144,
+     "end_line": 1185
     }
    ],
    "cites": [
@@ -11993,8 +11993,8 @@
    "title": "Separating instances",
    "label": "lem:separating",
    "file": "sections/app-obligations.tex",
-   "line": 622,
-   "end_line": 628,
+   "line": 600,
+   "end_line": 606,
    "section": "C.3",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -12003,8 +12003,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 631,
-     "end_line": 647
+     "line": 609,
+     "end_line": 625
     }
    ],
    "cites": [],
