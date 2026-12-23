@@ -566,7 +566,7 @@ both programmes one requirement and the groups are made trivial, the classes
 over $Z^{(1)} + W$ above the class of an interaction $\bar\Gamma$ over
 $\mu(Z^{(1)}) + W$ are the orbits of $\Aut(\bar\Gamma)$ on the choices of
 an index above each of its instances, and their groupoid weights add up to
-that of $\bar\Gamma$.
+that of $\bar\Gamma$ (Lemma~\ref{context:lem-merging}).
 \end{proof}
 
 So execution keeps one structure at three levels: the residuals
@@ -2603,13 +2603,14 @@ required.
 
 \begin{lemma}[Labels at required positions]%
 \label{context:lem-required-labels}
-Let $A$ be a set of symbols, $\selr$ a requirement, and $\Gamma$ and
-$\Gamma'$ interactions, over two programmes, with the same instances,
-occurrences, links and values, whose labels differ only at occurrences
-whose labels in $\Gamma$ and in $\Gamma'$ are both literals on $A$ in
-$\selr$. Then $\Gamma$ is accepted on $A$ relative to $\selr$ exactly when
-$\Gamma'$ is, and
-then the two have the same residual, up to variants.
+Let $A$ be a set of symbols, $\selr$ and $\selr'$ requirements, and
+$\Gamma$ and $\Gamma'$ interactions, over two programmes, with the same
+instances, occurrences, links and values, such that an occurrence is
+required on $A$ in $\Gamma$ relative to $\selr$ exactly when it is in
+$\Gamma'$ relative to $\selr'$, and the labels differ only at occurrences
+so required. Then $\Gamma$ is accepted on $A$ relative to $\selr$ exactly
+when $\Gamma'$ is relative to $\selr'$, and then the two have the same
+residual, up to variants.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -2621,11 +2622,11 @@ lies in $A$, and they are complementary, as its equation is solvable. Its
 labels in $\Gamma'$ have these values as instances, by \textup{(W1)}, so
 they are complementary too (Fact~\ref{fact:descent}), and $\Gamma'$ is
 admissible on $A$. An occurrence required in $\Gamma'$ is required in
-$\Gamma$, by the hypothesis where the labels differ, so it is linked, and
-$\Gamma'$ is complete. The unlinked occurrences are the same in both, with
-the same values under one principal unifier, and with the same labels, as
-an occurrence at which the labels differ is required, hence linked.
-Exchanging $\Gamma$ and $\Gamma'$ gives the converse.
+$\Gamma$, so it is linked, and $\Gamma'$ is complete. The unlinked
+occurrences are the same in both, with the same values under one principal
+unifier, and with the same labels, as an occurrence at which the labels
+differ is required, hence linked. Exchanging $\Gamma$ and $\Gamma'$ gives
+the converse.
 \end{proof}
 
 So the labels at the positions that every context requires are invisible:

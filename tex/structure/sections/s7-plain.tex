@@ -208,7 +208,8 @@ class with the same plain residual: $\Res(\St) \subseteq \Res(\Dir)$.
 % status: Lean Staging.exists_variant_direct_closed, at main 8438f77d
 
 The proof (Appendix~\ref{plain:app-completeness}) \emph{expands} a staged
-interaction $\varepsilon$: each instance of a clause $r_\kappa$ becomes a
+interaction $\varepsilon$, as Theorem~\ref{plain:thm-separation}(1) below
+does for every programme: each instance of a clause $r_\kappa$ becomes a
 copy of $\delta_\kappa$, with its variables renamed apart, and each link of
 $\varepsilon$ at a position of $r_\kappa$ is attached to the unlinked
 occurrence of the copy that the position comes from. Complementarity
@@ -250,44 +251,108 @@ first stage on all symbols under completeness would strand $\sy e^+$.
 \end{example}
 % status: by hand, proof in the paper
 
-Under \cond{private}, every block of a direct interaction is an
-interaction that the first stage accepts: a literal on $A$ of a
-$P$-instance is linked, since the direct interaction is complete on $B
-\supseteq A$, and to a $P$-instance, since no literal of $Q$ is on $A$.
-Replacing each block by an instance of the clause of its class
-\emph{collapses} the direct interaction to a staged one. This is the
-staging of Section~\ref{sec:staging}, read with the labels forgotten; and
-under completeness the labels decide nothing.
+Replacing each block of a direct interaction by an instance of the clause
+of its class \emph{collapses} it to a staged one, once every block is an
+interaction that the first stage accepts. For programmes in general, the
+next theorem says when every block is accepted, and so when collapse
+inverts expansion; one condition on labels and the requirement suffices.
 
-\begin{lemma}[Values decide under completeness]\label{plain:values-decide}
-Let $Z$ be a programme and $B$ a set of symbols. An interaction $\Gamma$
-over $Z$ is accepted on $B$ under completeness exactly when it is
-connected and solvable, every link joins two occurrences whose values are
-literals with one symbol in $B$ and opposite signs, and every occurrence
-whose value is a literal on $B$ is linked. In particular, if $Z$ is given
-by a skeletal presentation with trivial groups, then for every programme
-$W$ the groupoids $\Int^{\cp}_B(Z + W)$ and $\Int^{\cp}_B(r(Z) + W)$ have
-the same objects and the same isomorphisms, and each object has the same
-plain residual in both.
+\begin{theorem}[Separation]\label{plain:thm-separation}
+Let $X$ and $W$ be programmes and $A \subseteq B$ sets of symbols. Say that
+$W$ is \emph{separated from $X$ on $A$} when no label of $X$ that lies in
+$\Req(X)$ and has its symbol in $A$ is complementary to a label of $W$.
+\begin{enumerate}
+\item Expansion, which replaces each instance that carries an interaction
+  $\delta$ of $X_A$ by the instances of $\delta$, with its links, is a fully
+  faithful functor over $\Rc$ from $\Int_B(X_A + W)$ to $\Int_B(X + W)$,
+  which keeps weights, degrees and residuals up to variants. No hypothesis
+  on $W$ is needed.
+\item Expansion is an equivalence, with the quasi-inverse collapse, so
+  that $(X_A + W)_B \simeq (X + W)_B$, exactly when no interaction in
+  $\Int_B(X + W)$ has a link between an instance of $W$ and an occurrence
+  of an instance of $X$ whose label lies in $\Req(X)$ and has its symbol
+  in $A$. This holds when $W$ is separated from $X$ on $A$.
+\item Whenever separation fails, staging fails for programmes with the
+  same requirements: if it fails at a label $\ell$ of $X$ and a label $w$
+  of $W$, let $X'$ have the one list $[\ell]$ and the requirement
+  $\Req(X)$, and $W'$ the one list $[w]$ and the requirement $\Req(W)$,
+  each list labelled by itself. Then $(X' + W')_B$ has a class, and
+  $(X'_A + W')_B$ has none.
+\item Under the condition of~(2), parts~(1) and~(2) of
+  Theorem~\ref{thm:forgetting} hold for $X$, $W$, $A$ and $B$, with this
+  expansion.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The theorem extends Proposition~\ref{prop:privacy}(2) for $A \subseteq B$,
+which asks that no label of the rest be a literal on $A$, to separated
+rests. On plain programmes, each completion reads separation in its own
+way. Under structural maximality a label of $P$ on $A$ in $\Req(P)$ is a
+literal of $P$ on $A$ with a partner in $P$, so $Q$ is separated from $P$
+on $A$ exactly when \cond{separated} holds. Under completeness every
+literal of $P$ on $A$ lies in the requirement, so $Q$ is separated from
+$P^{\cp}$ on $A$ exactly when no literal of $P$ on $A$ has a partner in
+$Q$. One condition thus excludes competition under structural maximality,
+and competition and stranding under completeness, and \cond{private}
+implies it under both. Of $X$, separation reads only the labels and the
+requirement. Acceptance itself reads the labels only through the
+requirement, and under completeness they decide nothing.
+
+\begin{lemma}[What acceptance reads]\label{plain:values-decide}
+Let $\Gamma$ be an interaction over a programme $Z$, $B$ a set of symbols
+and $\selr$ a requirement.
+\begin{enumerate}
+\item If $\Gamma$ is solvable, it is admissible on $B$ exactly when every
+  link joins two occurrences whose values are literals with one symbol in
+  $B$ and opposite signs. So $\Gamma$ is accepted on $B$ relative to
+  $\selr$ exactly when it is connected and solvable, its links join such
+  values, and every occurrence whose label is a literal of $\selr$ with
+  its symbol in $B$ is linked: labels act only through the requirement.
+\item Let $Z'$ be a programme with the same groupoid, the same values and
+  the same action on positions as $Z$, and $\selr'$ a requirement. Then
+  $\Gamma$ is an interaction over $Z'$, with the same isomorphisms and the
+  same plain residual. If every unlinked occurrence of $\Gamma$ whose label in $Z'$ is
+  a literal of $\selr'$ on $B$ has its label in $Z$ in $\selr$, and $\Gamma$
+  is accepted on $B$ over $Z$ relative to $\selr$, then it is accepted on
+  $B$ over $Z'$ relative to $\selr'$.
+\item A literal complementary to a value is complementary to its label; so
+  the values of labelled expressions require only literals that their
+  labels require.
+\item \emph{Values decide under completeness:} an occurrence is required
+  on $B$ exactly when its value is a literal on $B$. In particular, if $Z$
+  is given by a skeletal presentation with trivial groups, then for every
+  programme $W$ the groupoids $\Int^{\cp}_B(Z + W)$ and
+  $\Int^{\cp}_B(r(Z) + W)$ have the same objects and the same isomorphisms,
+  and each object has the same plain residual in both.
+\end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
 A value is an instance of its label (\textup{(W1)} of
-Definition~\ref{def:labelled}), so the two have the same sign and
-symbol. Under completeness an occurrence is required on $B$ exactly
-when its label is a literal on $B$ (Definition~\ref{def:completion}), that
-is, when its value is. If $\Gamma$ is admissible on $B$, its links join
-labels, hence values, with one symbol in $B$ and opposite signs.
-Conversely, if $\Gamma$ is solvable and its links join such values, a
-unifier of its equations makes the two arguments of each link equal, so
-the two values are complementary, and so are their labels, since
-complementarity descends from instances (Fact~\ref{fact:descent}); so
-$\Gamma$ is admissible on $B$. This gives the description, which reads
-only values. The programmes $Z$ and $r(Z)$ have the same indices, the same
-values and only identities as morphisms (Definition~\ref{def:forget}), so
-the interactions over $Z + W$ and over $r(Z) + W$ are the same, accepted
-together, with the same isomorphisms and the same plain residuals.
+Definition~\ref{def:labelled}), so the two have the same sign and symbol.
+(1) If $\Gamma$ is admissible on $B$, its links join labels, hence values,
+with one symbol in $B$ and opposite signs. Conversely, if $\Gamma$ is
+solvable and its links join such values, a unifier of its equations makes
+the two arguments of each link equal, so the two values are complementary,
+and so are their labels, since complementarity descends from instances
+(Fact~\ref{fact:descent}). Of the rest of acceptance, connectedness and
+solvability do not read labels, and completeness reads them through
+$\selr$. (2) The interactions over $Z$ and over $Z'$ are the same data,
+with the same equations, which read values, and the same isomorphisms,
+which read the groupoid and its action on positions; by~(1), completeness
+is all that can differ. Let an unlinked occurrence of $\Gamma$ be
+required on $B$ over $Z'$ relative to $\selr'$. By the hypothesis, its
+label in $Z$ lies in $\selr$, and it has the symbol of the value, as does
+its label in $Z'$, which is on $B$; so the occurrence would be required on
+$B$ over $Z$, yet it is unlinked. So over $Z'$ completeness asks for no
+link that $\Gamma$ lacks. (3) is Fact~\ref{fact:descent}. (4) Under
+completeness an occurrence is required on $B$ exactly when its label is a
+literal on $B$, that is, when its value is. The programmes $Z$ and $r(Z)$ have the same indices, the same values
+and only identities as morphisms (Definition~\ref{def:forget}), and under
+completeness the same requirement, the set of all literals; so~(2),
+applied both ways, gives the last claim.
 \end{proof}
 
 \begin{theorem}[Plain staging under completeness]\label{thm:closure}
@@ -318,7 +383,7 @@ representatives $\delta_\kappa$. Its requirement is that of $P^{\cp}$
 (Proposition~\ref{prop:execution-programme}), the set of all literals, so
 every execution over $Y^\flat$ and a plain programme is under
 completeness. As $r(Y^\flat) = r(P^{\cp}_A)$,
-Lemma~\ref{plain:values-decide} makes the staged interactions over $Q +
+Lemma~\ref{plain:values-decide}(4) makes the staged interactions over $Q +
 r(P^{\cp}_A)$ the interactions over $Y^\flat + Q$, with the same
 isomorphisms and plain residuals. Under \cond{private} the plain programme
 $Q$ is free of $A$. Theorem~\ref{thm:forgetting}(1), with $X := P^{\cp}$
@@ -336,20 +401,19 @@ of~(3) for staging by symbols is \cond{rigid} with $Q = \zs$.
 
 No hypothesis can be dropped. Without \cond{private}, competition and
 stranding make the two sides of~(2) differ on sets
-(Examples~\ref{ex:competition} and~\ref{ex:stranding}). Without the
-rigidity of~(3), witness symmetry makes them differ on counts, by parts
+(Examples~\ref{ex:competition} and~\ref{ex:stranding}). Without the rigidity
+of~(3), witness symmetry makes them differ on counts, by parts
 (Example~\ref{ex:symmetry}) and by symbols~\cite{SourcesNote}; Lean proves
 these failures under completeness. On sets, it suffices that no literal of
 $P$ on $A$ has a partner in $Q$, which is the premise of the staging law by
 parts of Maestracci's thesis \cite[p.~143]{Maestracci2025}, whose
-saturation is our completeness (Section~\ref{sec:sources}). Indeed, under
-that premise every link on $A$ joins two $P$-instances or two
-$Q$-instances, so renaming the symbol $f$ of every literal of $Q$ on $A$ to
-a fresh symbol $f'$, one for each $f$, and adding the symbols $f'$ to $B$,
-changes neither side, and makes \cond{private} hold. So, under
-completeness, a plain residual that staging by parts loses needs a literal
-of $P$ on $A$ with a partner in $Q$: competition when that literal also
-has a partner in $P$, and stranding otherwise.
+saturation is our completeness (Section~\ref{sec:sources}). That premise
+says that $Q$ is separated from $P^{\cp}$ on $A$, so the proof of~(2) runs
+with Theorem~\ref{plain:thm-separation}(4) in place of
+Theorem~\ref{thm:forgetting}(1). So, under completeness, a plain residual
+that staging by parts loses needs a literal of $P$ on $A$ with a partner in
+$Q$: competition when that literal also has a partner in $P$, and stranding
+otherwise.
 % status: by hand, proof in the paper
 
 \paragraph{Counting.}
@@ -527,11 +591,14 @@ dropped, since labels and the requirement do not undo competition: for
 $P :=
 [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$, both stages on $\{\sy
 b\}$, the plain residual $[\sy d]$ of the direct execution is lost
-(Appendix~\ref{plain:app-maximality}). When $Q$ uses the symbols executed
-first, with both stages on all symbols, the residual programme with its
-groups forgotten agrees with the direct execution on sets under
-\cond{separated} alone, and on counts with \cond{rigid} as well
-(Remark~\ref{rem:B2prime}). The Lean library (Appendix~\ref{app:mechanisation})
+(Appendix~\ref{plain:app-maximality}). It can be weakened to
+\cond{separated}, for every $A \subseteq B$: then $Q$ is separated from $P$
+on $A$, so that $(P_A + Q)_B \simeq (P + Q)_B$
+(Theorem~\ref{plain:thm-separation}), the residual programme with its
+groups forgotten agrees with the direct execution on sets, and on counts
+with \cond{rigid} as well, and every direct plain residual is a staged one,
+with at least as many staged classes over it (Remark~\ref{rem:B2prime}).
+The Lean library (Appendix~\ref{app:mechanisation})
 proves plain staging by parts under two hypotheses of its own: semantic
 separation, which rules out instantiation, and normalisation, which rules
 out drop-out. Under them labels and the requirement are redundant, and
@@ -562,7 +629,7 @@ plain representations below, and fails for the module itself as soon as
 one of its classes has a private link, which is then executed again.
 
 \paragraph{Under completeness.}
-Values decide (Lemma~\ref{plain:values-decide}), so the plain residuals of
+Values decide (Lemma~\ref{plain:values-decide}(4)), so the plain residuals of
 the execution on the private symbols should suffice. They do, on sets, and
 on counts and weights under the rigidity of Theorem~\ref{thm:closure}(3).
 A clause of a plain programme weighs $1$, so a class weighs the inverse of
@@ -1049,7 +1116,7 @@ representation
 \end{leftdisplay}
 the sides with stubs and with labels and requirement reduce to
 $P^{\lambda,\cp}$, since stubs are dead and values decide
-(Lemma~\ref{plain:values-decide}). A probe now meets a class that may
+(Lemma~\ref{plain:values-decide}(4)). A probe now meets a class that may
 leave public literals unlinked, and these must be linked too. A \emph{cap}
 of an unlinked occurrence $o$ whose value is the literal $v$ is the clause
 $[v']$, $v'$ a fresh copy of $\opp{v}$, and a \emph{marked cap} is $[v',
@@ -1306,7 +1373,7 @@ kind, which results show that each must be remembered?
   (Theorem~\ref{thm:transparent}), nor, under completeness, the plain
   representation (Theorem~\ref{thm:caps}).
 \item[The requirement.] Under completeness nothing needs to be kept:
-  values decide (Lemma~\ref{plain:values-decide}), staging by symbols gives
+  values decide (Lemma~\ref{plain:values-decide}(4)), staging by symbols gives
   the right plain residuals for every programme
   (Theorem~\ref{thm:closure}(1)), and the plain residuals of the execution
   on the private symbols represent a module
