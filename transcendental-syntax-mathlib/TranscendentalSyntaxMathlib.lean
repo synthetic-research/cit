@@ -97,6 +97,7 @@ import TranscendentalSyntaxMathlib.Graphs.Forests
 import TranscendentalSyntaxMathlib.Graphs.Multigraphs
 import TranscendentalSyntaxMathlib.Graphs.SplittingVertices
 import TranscendentalSyntaxMathlib.Graphs.Walks
+import TranscendentalSyntaxMathlib.ProofNets.Cycles
 import TranscendentalSyntaxMathlib.ProofNets.FormulaSteps
 import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.ProofNets.MixNets
@@ -111,6 +112,7 @@ import TranscendentalSyntaxMathlib.UniformPoints.Formulas
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
 import TranscendentalSyntaxMathlib.UniformPoints.Shifts
 import TranscendentalSyntaxMathlib.UniformPoints.Soundness
+import TranscendentalSyntaxMathlib.UniformPoints.Traps
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Algebra
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CommutativeConfiguration
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Components
