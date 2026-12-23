@@ -3,7 +3,8 @@
 % lemma "Block contexts", which Paper I keeps, and two passages of its
 % Section 6.4, at the starts of Sections 2 and 3. The run-in headings of the
 % appendix have become section titles, and the cross-references are changed:
-% results of Paper I are cited as [I] with their names.
+% results of Paper I are cited as [I] with their names. The proposition
+% "Relays and values" at the end of Section 6 is new as well.
 
 % ---------------------------------------------------------------------------
 \section{Counts summed over degrees}\label{sum:summed}
@@ -119,7 +120,8 @@ degree, beside a programme give equal counts beside it, the results below
 that conclude something other than equal counts from equal counts beside
 all contexts, or beside some, hold with counts refined by degree in their
 hypotheses: Theorem~\ref{context:thm-split-lists}(2),
-Proposition~\ref{context:prop-finite-probes},
+Propositions~\ref{context:prop-finite-probes}
+and~\ref{context:prop-relay-values},
 Theorem~\ref{context:thm-split-plain}(2), the implications to~(iii) in
 Theorem~\ref{context:thm-split-plain}(3), to~(4) in
 Theorem~\ref{context:thm-connected} and to~(3) in
@@ -1677,28 +1679,127 @@ are finite, equal characters; so the terms of
 \end{proof}
 
 The converse holds only in part. Let $X \cxcs{H} Y$. Then $Q_X = Q_Y$, by
-\compI, Lemma~``Requirements are seen''. Suppose that every object of
-$Z^{\mathrm{m}}$ or of $V^{\mathrm{m}}$ with no position on $\sy f$ has
-the empty list, that the hypotheses of \compI, Theorem~``Counts under
-structural maximality''(4) hold with $Z^0$ and $V^0$ in place of $Z^*$ and
+\compI, Lemma~``Requirements are seen''; and when $Z^0$ and $V^0$ have
+finitely many classes over each list and a symbol outside $H$ is fresh for
+$X$ and for $Y$, every list that carries an object of $Z^{\mathrm{m}}$ has
+the values of a list that carries an object of $V^{\mathrm{m}}$, up to
+variants, and conversely (Proposition~\ref{context:prop-relay-values}).
+Suppose moreover that every object of $Z^{\mathrm{m}}$ or of
+$V^{\mathrm{m}}$ with no position on $\sy f$ has the empty list, that the
+hypotheses of \compI, Theorem~``Counts under structural maximality''(4)
+hold with $Z^0$ and $V^0$ in place of $Z^*$ and
 $V^*$, and that $Z^0$ and $V^0$ have finitely many classes over each list.
 Then the induction of its proof, summed over the degrees, which the
-finiteness of the totals allows, and run over the lists with no position
-on $\sy f$, which are all the lists of $Z^0$ and of $V^0$,
-gives $\Phi_{Z^0}(K, S; \cdot) = \Phi_{V^0}(K, S; \cdot)$ at the pairs
-$(K, S)$ of (4): a wheel for such a list
-has no literal on $\sy f$, so no slot beside it has a position on $\sy f$,
-which would need a partner in the wheel, and no slot carries the empty
-list, which nothing could link. And when $Z^0$ and $V^0$ have finitely
-many classes over each list, the lists that carry objects of
-$Z^{\mathrm{m}}$ and of $V^{\mathrm{m}}$ have the same values, up to
-variants: for a list $L$, the context with one clause for each position,
-made of the value there with its sign changed and a term on a fresh marker
-symbol with the variables of that value, has infinitely many classes beside
-$X$ exactly when the list of an object of $Z^{\mathrm{m}}$ has the values
-of $L$, up to variants. Whether the lists must also agree outside $Q_X$,
-labels included, is open; so is the converse when an object of
-$Z^{\mathrm{m}}$ with no position on $\sy f$ has a nonempty list, as such
-objects can mask a list: $[\sy f^+(\sy a), \sy g^+(\sy b)]$, linked
-through $k$ relays to $[\sy f^-(\sy a), \sy h^+(\sy c)]$, gives infinitely
-many classes over $[\sy g^+(\sy b), \sy h^+(\sy c)]$.
+finiteness of the totals allows, and run over the nonempty lists with no
+position on $\sy f$, which are all the nonempty lists of $Z^0$ and of
+$V^0$, gives $\Phi_{Z^0}(K, S; \cdot) = \Phi_{V^0}(K, S; \cdot)$ at the
+pairs $(K, S)$ of (4) with $K$ nonempty. Indeed, a wheel for such a list
+has no literal on $\sy f$, so no slot beside it has a position on
+$\sy f$, which would need a partner in the wheel; and no slot carries the
+empty list, as such a slot has no occurrence, so that, by connectedness,
+it would be the whole shape, with the empty residual, while the target,
+made of the positions of $K$ outside the closed set and, when that set is
+not empty, of the markers of the wheel, is not empty, as $K$ is not.
+Whether the lists of $Z^{\mathrm{m}}$ and of $V^{\mathrm{m}}$ must also
+agree outside $Q_X$, labels included, is open; so is the converse when an
+object of $Z^{\mathrm{m}}$ with no position on $\sy f$ has a nonempty
+list, as such objects can mask a list:
+$[\sy f^+(\sy a), \sy g^+(\sy b)]$, linked through $k$ relays to
+$[\sy f^-(\sy a), \sy h^+(\sy c)]$, gives infinitely many classes over
+$[\sy g^+(\sy b), \sy h^+(\sy c)]$.
+
+\begin{proposition}[Relays and values]\label{context:prop-relay-values}
+Let $\sy f$ be a public symbol such that $Z$ and $V$ have objects over the
+relay on $\sy f$, and let $X \cxcs{H} Y$. Suppose that $Z^0$ and $V^0$
+have finitely many classes over each list, and that a symbol $\sy m$
+outside $H$ is fresh for $X$ and for $Y$. Then every list that carries an
+object of $Z^{\mathrm{m}}$ has the values of a list that carries an object
+of $V^{\mathrm{m}}$, up to variants, and conversely.
+\end{proposition}
+% status: by hand, proof in the supplement
+
+\begin{proof}
+By symmetry it suffices to treat a list $L$ that carries an object of
+$Z^{\mathrm{m}}$. Let $P$ be the set of the positions of $L$ whose values
+are public literals, with the value $\sy f_p^{s_p}(t_p)$ at $p \in P$; the
+values at the other positions are terms or literals on $H$. Number the
+positions of $L$ from $1$, and let $c_1 := \nil$ and
+$c_{p + 1} := (\nil, c_p)$, ground terms that differ for different $p$.
+Let $C_L$ be the plain programme with, for each $p \in P$, the clause
+\begin{leftdisplay}
+  [\sy f_p^{\bar s_p}(x_p),\ \sy m(c_p, x_p)],
+\end{leftdisplay}
+with distinct variables $x_p$, and $T_L$ the labelled list of the
+labelled expressions $(\sy m(c_p, t_p) \mid \sy m(c_p, x_p))$, $p \in P$,
+followed by the positions of $L$ outside $P$, with their values and labels.
+The literals of $C_L$ are public, so it is a plain context for $H$. Neither $\sy m$ nor a
+term on it occurs in a list of $Z^*$ or of $V^*$, as $\sy m$ is fresh for
+$X$ and for $Y$. Let $\selr := \Req(X) \cup \Req(C_L)$ and
+$\selr' := \Req(Y) \cup \Req(C_L)$.
+
+\emph{Beside $X$.} Let $b$ be the shape beside $C_L$ with one slot, which
+carries $L$, and one instance of each clause of $C_L$, whose literal is
+linked to the occurrence of the slot at $p$. These links join
+complementary labels, as the label at $p$ is a literal on $\sy f_p$ of the
+sign $s_p$, of which $\sy f_p^{s_p}(t_p)$ is an instance, and $x_p$ is a
+variable. The equations $x_p \eqd t_p$ bind the variables of $C_L$ and
+leave those of $L$ free, so $b$ is solvable, with a residual that is a
+variant of $T_L$, and it is connected. Its unlinked occurrences are the
+markers, which are terms, and the positions of $L$ outside $P$, whose
+labels are not public literals; so none of their labels lies in $\selr$
+(Remark~\ref{sum:rem-acceptance}), and $b$ is accepted relative to
+$\selr$. If $L$ has a position on $\sy f$, the number of \compI,
+Lemma~``Shapes beside a context'' for $Z^*$, at the classes of $C_L$ and
+the residual $T_L$, is infinite, by Lemma~\ref{context:lem-relay-attach}.
+Otherwise the object of $Z^{\mathrm{m}}$ over $L$ has a link between two
+literals on $\sy f$, the fibre $F_{Z^*}(L)$ is infinite by
+Lemma~\ref{context:lem-relay-subdivide}, and so is the term of $b$. Either
+way, by the remark after \compI, Lemma~``Shapes beside a context'',
+$(X + C_L)_{\Sym}$ has infinitely many classes over $T_L$.
+
+\emph{Beside $Y$.} As $X \cxcs{H} Y$ and $C_L$ is free of $H$,
+$(Y + C_L)_{\Sym}$ has infinitely many classes over $T_L$ too. Let $b$ be a
+shape beside $C_L$, accepted relative to $\selr'$, whose residual is a
+variant of $T_L$ and whose slots carry lists of objects of $V^*$. The
+values on $\sy m$ in its residual are then the markers of its instances of
+$C_L$, which are never linked, and the positions of $T_L$ with values on
+$\sy m$ are its markers; a renaming keeps the ground first components
+$c_p$, which are distinct, so $b$ has exactly one instance of each clause
+of $C_L$. The literal of each of these instances is linked: unlinked, it
+would stand in the residual as a public literal, while the values of $T_L$
+other than its markers are terms or literals on $H$. An instance of $C_L$
+has one literal, so two instances linked to each other form a component
+of $b$, which is connected; then $b$ has these two instances and no slot.
+Otherwise each literal of $C_L$ in $b$ is linked to an occurrence of a
+slot, a slot is linked only to instances of $C_L$, which have no other
+link, and $b$ has an instance; so $b$ has exactly one slot, which carries a
+list $L'$. The occurrences of the slot linked to $C_L$ are its public
+literal positions: a term or a literal on $H$ is not complementary to a
+literal of $C_L$, and a public literal position left unlinked would stand
+in the residual as a public literal. Write $\pi(q) \in P$ for the clause
+linked at such a position $q$; then $\pi$ is a bijection onto $P$. The
+label at $q$ is complementary to
+$\sy f_{\pi(q)}^{\bar s_{\pi(q)}}(x_{\pi(q)})$, so the value at $q$ is $\sy f_{\pi(q)}^{s_{\pi(q)}}(u_q)$ for a term $u_q$.
+The equations $x_{\pi(q)} \eqd u_q$ bind the variables of $C_L$ and leave
+those of $L'$ free, so the residual of $b$ is made of the markers, with the
+values $\sy m(c_{\pi(q)}, u_q)$ and the labels $\sy m(c_{\pi(q)},
+x_{\pi(q)})$, and of the unlinked positions of $L'$, with their values and
+labels. A renaming that carries it to $T_L$, through a
+bijection of the positions, keeps the $c_p$, so it carries each $u_q$ to
+$t_{\pi(q)}$, and the values at the unlinked positions of $L'$ to the
+values of $L$ at the positions outside $P$. It therefore carries the value
+of $L'$ at each position to the value of $L$ at its image, under $\pi$ or
+under that bijection: $L'$ has the values of $L$, up to variants.
+
+Up to isomorphism there are finitely many such shapes: the shapes with no
+slot have two instances of $C_L$; and in a shape with one slot, the values
+of $L'$ are those of $L$ up to variants, through one of finitely many
+bijections, the label at each position is, up to renaming, one of the
+finitely many expressions of which the value there is an instance, and the
+links are given by $\pi$. A shape with no slot has the term $1$, and $C_L$
+has finitely many classes. So, by the remark after \compI,
+Lemma~``Shapes beside a context'', some shape with one slot, which carries
+a list $L'$ with the values of $L$ up to variants, has an infinite term:
+$F_{V^*}(L')$ is infinite. As $V^0$ has finitely many classes over $L'$,
+$V^{\mathrm{m}}$ has an object over $L'$.
+\end{proof}
