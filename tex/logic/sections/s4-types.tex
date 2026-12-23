@@ -610,6 +610,11 @@ Here $A \tp B$ is an \intv\ type, as the tests of $A \ctp B$ are closed
 So the points of $A \ctp B$ are the sums $u + v$ alone, and its tests are
 the maps $A \to B^*$, as $B^* = (S^*, Y, V)$. The units of the par are
 $\cunitm = (I, \foc, \eqto{\zs})$ and $\unitm = (I, \foc, \pol(\foc))$.
+As $\foc = \pol\eqto{\zs}$ (Proposition~\ref{observation:units}(1)), the
+points of $\unitp$ are the closure of $\eqto{\zs}$, for the identity
+$\zs = \mathrm{id}_I$, and those of $\unitm$ are its polar, as in
+Haghverdi and Scott's typed geometry of interaction
+\cite[\S6.2.1]{HaghverdiScott2010}.
 
 \begin{proposition}[The \compat\ tensor]\label{prop:compatible-maps}
 Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \compat\
@@ -991,8 +996,10 @@ parts
 \end{leftdisplay}
 Finiteness survives placing two independent tests side by side, and
 uniqueness does not: $1 + 1 = 2$. In linear logic, placing two proofs side
-by side is the mix rule. So $\Ffin$ should allow mix and $\Fone$ should
-not. On $I$ the units are decided by the scalars: $\foc =
+by side is the mix rule, which, with the units and cut, amounts to a map
+$\unitm \to \unitp$ \cite[\S6 and Lemma~6.1]{CockettSeely1997}. So
+$\Ffin$ should allow mix and $\Fone$ should not. On $I$ the units are
+decided by the scalars: $\foc =
 \pol\eqto{\zs}$, the polar of $\foc$ is the predicate
 $\operatorname{Stab}(\foc)$ of the scalars that $\foc$ absorbs, and the
 polar of $\operatorname{Stab}(\foc)$ is $\foc$
@@ -1010,7 +1017,8 @@ $\eqto{\zs}$. So, among the five foci, $\unitp$ is the \compat\ unit
 $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 \begin{enumerate}
 \item at $\Ffin$, $\unitp = \unitm$, so the identity is a map $\unitm \to
-  \unitp$, as the mix rule asks;
+  \unitp$, as the mix rule asks, and an isomorphism, as in an isoMIX
+  category \cite[Lemma~6.6]{CockettSeely1997};
 \item at $\Fone$ and at $\Fe$, there is no map $\unitm \to \unitp$;
 \item at $\FGoI$ and at $\Fset$, $\unitp \ne \unitm$, and $\mathrm{id}_I =
   \zs$ is a map $\unitm \to \unitp$;
