@@ -549,8 +549,8 @@ narrows.
   of $P$ and in $\log B(n)$, and a bound $B(n) = 2^{n^{O(1)}}$ would make
   deciding (H) PSPACE-complete on all doubling machines, with the
   hardness of Theorem~\ref{frag:thm-doubling}(3). Without halving slots,
-  Theorem~\ref{frag:thm-doubling} gives such a bound, $n 2^{n-2}$, and
-  these equivalences already; so only the machines whose arrow graph has a
+  Theorem~\ref{frag:thm-doubling} gives such a bound, $n 2^n$, which the
+  count after it lowers to $n 2^{n-2}$, and these equivalences already; so only the machines whose arrow graph has a
   cycle of negative weight need it. For a single
   check-and-double flow $f$ with one check that drops no slot, $f + S$
   satisfies (H) exactly when $f$ has no relay, which a search decides in
@@ -685,8 +685,9 @@ narrows.
   $R$ (Proposition~\ref{frag:prop-ring-heights}). In rows $13$ and $14$ the
   bound is $h$. On all these programmes, $D(1, v) = 1$, while $D(h, h + 1)
   \ge 2h - 1$ (Example~\ref{frag:ex-tall-rings}), $D(h, 2^{h-1}) \ge
-  2^{h-1} + h - 2$, and $D(h, 2^h) \ge 4h - 2$ for every $h \ge 2$, by a
-  computation for $h = 2$, $3$ and $4$. Is $D(2, 8)$ finite?
+  2^{h-1} + h - 2$, and $D(h, 2^h) \ge 4h - 2$ for every $h \ge 2$: for
+  $h \ge 5$ by the bound before, as $2^{h-1} + h - 2 \ge 4h - 2$ there,
+  and for $h = 2$, $3$ and $4$ by a computation. Is $D(2, 8)$ finite?
 \item \emph{Bindings beyond pure terms.} Row 7 of
   Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
   variable to a ground term or to a term with one variable, and that no two
