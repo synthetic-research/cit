@@ -100,20 +100,18 @@ Each of the four steps of the formula is one operation of the algebra.
 For a set of symbols $B$ and a requirement set $R$, the \emph{expectation}
 on $\series{\Lam}$ is
 \begin{leftdisplay}
-\E_{B,R}[F] &:= \cp_{B,R} \, e^{\D_B} F, &
-\E_{B,O} &:= \E_{B,\Req(O)},
+\E_{B,R}[F] := \cp_{B,R} \, e^{\D_B} F,
 \end{leftdisplay}
-for a set of obligations $O$, and $\E_B := \cp_B \, e^{\D_B}$ under
-completeness, on $\series{\Lam}$ and on $\series{\Alg}$. An
-\emph{algebraic programme} is a pair $(S, O)$ of a series
-$S \in z\series{\Lam}$ and a set of obligations $O$. Its \emph{execution}
-on $B$ is the algebraic programme
+and $\E_B := \cp_B \, e^{\D_B}$ under completeness, on $\series{\Lam}$ and
+on $\series{\Alg}$. An \emph{algebraic programme} is a pair $(S, R)$ of a
+series $S \in z\series{\Lam}$ and a requirement set $R$. Its
+\emph{execution} on $B$ is the algebraic programme
 \begin{leftdisplay}
-(S, O)_B := \bigl(\log \E_{B,O}\bigl[e^S\bigr], \; O\bigr).
+(S, R)_B := \bigl(\log \E_{B,R}\bigl[e^S\bigr], \; R\bigr).
 \end{leftdisplay}
-When $O$ is fixed we write $S_B := \log \E_{B,O}[e^S]$, and under
+When $R$ is fixed we write $S_B := \log \E_{B,R}[e^S]$, and under
 completeness $S_B := \log \E_B[e^S]$, also for $S \in z\series{\Alg}$.
-Algebraic programmes add by $(S, O) + (T, O') := (S + T, O \cup O')$.
+Algebraic programmes add by $(S, R) + (T, R') := (S + T, R \cup R')$.
 \end{definition}
 
 Read from the inside: $e^S$ takes any number of copies of each clause, $k$
@@ -124,7 +122,7 @@ link every required occurrence; and the logarithm keeps the connected ones
 (Theorem~\ref{thm:correspondence}). The last step is about the interactions
 behind the configurations: on configurations themselves, the logarithm does
 not select connected ones (Remark~\ref{rem:flattening}). Execution keeps
-the obligations, and $S_B = \log \E_{B,O}[e^S]$ is a definition, not a
+the requirement, and $S_B = \log \E_{B,R}[e^S]$ is a definition, not a
 law; the laws of composition are the subject of
 Section~\ref{sec:composition}.
 
@@ -175,7 +173,8 @@ when $M$ contains every literal on $B$.
 \end{proof}
 
 Requirement is read on labels, and contraction keeps them, so the
-proposition needs no hypothesis relating the labels to the obligations.
+proposition needs no hypothesis relating the labels to the requirement
+set.
 When the labels are forgotten, completeness is what remains.
 
 \begin{corollary}[Completeness forgets labels]\label{cor:closure-forgets}
@@ -203,8 +202,9 @@ $\Forget \circ \iota$ the identity.
 So the unlabelled algebra $\Alg$ with its execution under completeness is
 the image of $\Lam$ under completeness. The statements below are made on
 $\Lam$, and their forms under completeness on $\Alg$ follow by this
-corollary; where a statement is proved in Lean, it is the form under
-completeness on $\Alg$.
+corollary; where a statement is proved in Lean, in whole or in part, its
+status in the list of results in the folder \texttt{tex/algebra/ledger} of
+the repository~\cite{TSRepo} gives the form that Lean proves.
 
 \paragraph{Numbers.} These are identities between formal series in $z$.
 Which numbers do they give? Let $\field \subseteq \mathbb{C}$. A
@@ -307,7 +307,8 @@ zero above or below gives $\ln\lvert e(x)\rvert \pm i\pi$.
 
 Which objects of~\compI\ do the coefficients count? A programme there is a
 collection of labelled clauses, each with a weight, a degree and a group of
-symmetries, together with a set of obligations. The groups record how a
+symmetries, together with a requirement set: the literals that an
+execution must link where they occur. The groups record how a
 clause may be turned round: they arise when the output of one execution is
 kept for the next, as the automorphisms of its interactions. We use the
 definitions and names of~\compI, with one change: here a weight lies in the
@@ -323,23 +324,34 @@ A \emph{programme} $X$ is a programme of~\compI\ (Definition
 whose hom-sets are finite; a functor $p \colon X \to \Rcat$, which gives
 each object $x$ a labelled list $p(x)$ and each morphism a bijection of
 positions; a \emph{weight} $w(x) \in \field$ and a \emph{degree}
-$n(x) \geq 1$ for each object, equal on isomorphic objects; and a set
-$\ob(X)$ of \emph{obligations} that contains every label of every $p(x)$.
-It is \emph{finite in each degree} when it has finitely many classes of
-objects of each degree, and its \emph{series} is then
+$n(x) \geq 1$ for each object, equal on isomorphic objects; and a
+requirement set $\Req(X)$, its \emph{requirement}, that contains every
+literal with a partner among its labels:
+\begin{leftdisplay}
+\Req\bigl(\labels(X)\bigr) \subseteq \Req(X),
+\end{leftdisplay}
+where $\labels(X)$ is the set of the labels of the $p(x)$. This condition
+is the \emph{representation invariant}. The programme is \emph{finite in
+each degree} when it has finitely many classes of objects of each degree,
+and its \emph{series} is then
 \begin{leftdisplay}
 \mu(X) := \sum_{[x]} \frac{w(x)}{\lvert \Aut x \rvert} \, z^{n(x)} \, p(x)
   \;\in\; z\series{\Lam},
 \end{leftdisplay}
 summed over the classes of objects, with $p(x)$ read as its labelled
 configuration. The \emph{sum} $X + Y$ and the empty programme $\zs$ are
-those of~\compI\ (Definition ``Plain programmes as programmes, sums'').
+those of~\compI\ (Definition ``Plain programmes as programmes, sums''):
+$X + Y$ is the disjoint union, with
+$\Req(X + Y) := \Req(X) \cup \Req(Y)$, and $\zs$ has no object and the
+empty requirement.
 \end{definition}
 
 The series does not depend on the choice of the objects in the classes,
-and $\mu(X + Y) = \mu(X) + \mu(Y)$. In a skeletal presentation
-$(L, O, w, G)$ (\compI, Definition ``Presentations'') with one index in
-each class, $\mu(X) = \sum_j (w_j / \lvert G_j \rvert) \, z^{n_j} K_j$,
+and $\mu(X + Y) = \mu(X) + \mu(Y)$; the sum keeps the invariant, since
+$\Req(\labels(X + Y)) = \Req(\labels(X)) \cup \Req(\labels(Y))$. In a
+skeletal presentation $(L, R, w, G)$ (\compI, Definition
+``Presentations''), with $R$ the requirement and one index in each class,
+$\mu(X) = \sum_j (w_j / \lvert G_j \rvert) \, z^{n_j} K_j$,
 where $K_j$ is the configuration of $L_j$. The homomorphism
 $p_j \colon G_j \to \Aut_{\Rcat}(L_j)$ need not be injective: an element
 of $G_j$ may move no position, and it still counts in $\lvert G_j \rvert$
@@ -348,16 +360,19 @@ of $G_j$ may move no position, and it still counts in $\lvert G_j \rvert$
 Every series $S \in z\series{\Lam}$ is the series of a programme with
 trivial groups: take one index for each clause $(n, K)$ of $S$, with a
 representative of $K$, the degree $n$ and the weight $s_{n, K}$, and the
-labels of $S$ as obligations. A \emph{weighted plain programme} has
-trivial groups, lists labelled by themselves, any weights in $\field$ and
-any degrees, and its expressions as obligations; with weights and degrees
-$1$ it is a plain programme of~\compI. A programme is \emph{under
-completeness} when every literal has a partner among its obligations, as
-$X^{\cp}$ has (\compI, Definition ``The two completions''); then every
-occurrence on the executed symbols is required, and by
-Corollary~\ref{cor:closure-forgets}, forgetting the labels of the execution
-of a weighted plain programme gives the execution of its series under
-completeness in $\Alg$.
+requirement presented by the labels of $S$, the least one that keeps the
+invariant. A \emph{weighted plain programme} has trivial groups, lists
+labelled by themselves, any weights in $\field$ and any degrees, and the
+requirement presented by its expressions; with weights and degrees $1$ it
+is a plain programme of~\compI. A programme is \emph{under completeness}
+when its requirement is the set of all literals, as for the programme
+$X^{\cp}$ of \compI\ (Definition ``The two completions''), which is $X$
+with every literal required. Then every occurrence on the executed symbols
+is required, and by Corollary~\ref{cor:closure-forgets}, for a weighted
+plain programme $X$, forgetting the labels of the execution of $X^{\cp}$
+gives the execution of its series under completeness in $\Alg$. For a
+weighted plain programme $X$, ``$X$ under completeness'' means $X^{\cp}$,
+its clauses with the requirement of all literals.
 
 The interactions are those of~\compI\ (Definitions ``Interactions over
 programmes'', ``Residuals'', ``Isomorphisms'', ``The interaction
@@ -365,7 +380,7 @@ groupoid'' and ``Execution''); we recall the words.
 
 \begin{definition}[Interactions and execution, after~\compI]%
 \label{def:interaction}\label{def:residual-programme}
-Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
+Let $X$ be a programme, $B$ a set of symbols and $R$ a requirement set.
 \begin{enumerate}
 \item An \emph{interaction} $\Gamma$ over $X$ has a finite nonempty set
   $V_\Gamma$ of \emph{instances}, an object $x_v$ of $X$ at each instance
@@ -378,9 +393,10 @@ Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
 \item $\Gamma$ is \emph{admissible on $B$} when $\ell_o \dual \ell_{o'}$
   and $\sym(\ell_o) \in B$ for every link $\{o, o'\}$; \emph{connected}
   when every two instances are joined by a path of links; \emph{solvable}
-  when $E(\Gamma)$ has a unifier; \emph{complete on $B$ relative to $O$}
-  when every occurrence $o$ with $\ell_o \in \Req_B(O)$ is linked; and
-  \emph{accepted on $B$ relative to $O$} when it is all four.
+  when $E(\Gamma)$ has a unifier; \emph{complete on $B$ relative to $R$}
+  when every occurrence $o$ whose label $\ell_o$ is a literal on $B$ in
+  $R$ is linked; and \emph{accepted on $B$ relative to $R$} when it is all
+  four.
 \item A solvable $\Gamma$ has the \emph{residual} $\res(\Gamma)$, the
   labelled list of its unlinked occurrences $o$, with the values
   $e_o[\theta_\Gamma]$ under a principal unifier $\theta_\Gamma$ of
@@ -394,12 +410,12 @@ Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
   links of $\Gamma$ onto those of $\Gamma'$. A \emph{class} is an
   isomorphism class, and
   $\Aut\Gamma$ is the group of the isomorphisms of $\Gamma$ onto itself.
-\item The \emph{interaction groupoid} $\Int_{B,O}(X)$ has the interactions
-  accepted on $B$ relative to $O$ as objects and their isomorphisms as
-  morphisms, and $\Int_B(X) := \Int_{B, \ob(X)}(X)$. The \emph{execution}
+\item The \emph{interaction groupoid} $\Int_{B,R}(X)$ has the interactions
+  accepted on $B$ relative to $R$ as objects and their isomorphisms as
+  morphisms, and $\Int_B(X) := \Int_{B, \Req(X)}(X)$. The \emph{execution}
   of $X$ on $B$ is the programme $X_B := \Int_B(X)$, with the functor
   $\res$, the weights $w(\Gamma)$, the degrees $n(\Gamma)$ and the
-  obligations $\ob(X)$. A skeletal presentation of $X_B$, with one
+  requirement $\Req(X)$. A skeletal presentation of $X_B$, with one
   interaction $\delta_\kappa$ in each class $\kappa$, is a \emph{residual
   programme}. The \emph{groupoid weight} of $\Gamma$ is
   $w(\Gamma) / \lvert\Aut\Gamma\rvert$.
@@ -408,12 +424,15 @@ Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.
 
 Loops, links between two occurrences of one instance, and parallel links
 are allowed. By~\compI\ (Lemma ``Transport'' and Proposition ``The residual
-functor''), $\Int_{B,O}(X)$ is a groupoid with finite hom-sets, closed
+functor''), $\Int_{B,R}(X)$ is a groupoid with finite hom-sets, closed
 under isomorphism; the residual is a functor to $\Rcat$, defined up to
 variants, which sends an isomorphism to the restriction of its occurrence
 map, so that $\Aut\Gamma$ acts on the positions of $\res(\Gamma)$; and
-weights and degrees are constant on classes. So $X_B$ is a programme with
-$\ob(X_B) = \ob(X)$. The weights of~\compI\ lie in $[0, \infty]$; its
+weights and degrees are constant on classes. The labels of the residuals
+are labels of $X$, so $X_B$ is a programme with $\Req(X_B) = \Req(X)$; so
+is $\Int_{B,R}(X)$, for every requirement set $R$, with the residuals,
+weights and degrees above and the requirement $\Req(X)$. The weights
+of~\compI\ lie in $[0, \infty]$; its
 constructions and proofs read them only through products over instances
 and through equalities, so they hold verbatim for weights in $\field$, and
 we use them, and its results on contraction systems below, in this form.
@@ -499,7 +518,7 @@ lie in $R$. So, by Proposition~\ref{prop:expectation} and~\compI's Lemma
 ``The stellar reading'', which also keeps residuals, weights and degrees,
 \begin{leftdisplay}
 \E_{(B, R)} = \E_{B,R}, \qquad
-\Int_{(B, \Req(O))}(X) = \Int_{B,O}(X).
+\Int_{(B, R)}(X) = \Int_{B,R}(X).
 \end{leftdisplay}
 
 \begin{lemma}[Valuation]\label{lem:valuation}
@@ -581,26 +600,26 @@ the class equation they contribute $1$ in all. So, as~\compI\ observes
 after its Definition ``Observations'', the weights and the counts of a
 programme are the cardinalities of $X$ and of its inertia groupoid
 $\Lambda X$. The counts of an execution are not determined by the series
-and the obligations of the programme (\compI, Proposition ``Counts and
+and the requirement of the programme (\compI, Proposition ``Counts and
 weights are independent''); Section~\ref{sec:cycle-index} computes them by
 the same three steps, in a ring that keeps each symmetry with its action
 on positions.
 
 \begin{theorem}[Correspondence]\label{thm:correspondence}
-Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$
-a set of expressions. Then
+Let $X$ be a programme finite in each degree, $B$ a set of symbols and $R$
+a requirement set. Then
 \begin{leftdisplay}
-\log \E_{B,O}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
+\log \E_{B,R}\bigl[e^{\mu(X)}\bigr] = \sum_{[\Gamma]}
   \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
   \res(\Gamma),
 \end{leftdisplay}
-summed over the classes of $\Int_{B,O}(X)$. In particular, with
-$O = \ob(X)$, the square
+summed over the classes of $\Int_{B,R}(X)$. In particular, with
+$R = \Req(X)$, the square
 \[
 \begin{tikzcd}[column sep=7em, row sep=2.6em]
 X \arrow[r, mapsto, "\text{execute on } B"] \arrow[d, mapsto, "\mu"']
   & X_B \arrow[d, mapsto, "\mu"] \\
-\mu(X) \arrow[r, mapsto, "{\log \E_{B,\ob(X)}[e^{(\cdot)}]}"']
+\mu(X) \arrow[r, mapsto, "{\log \E_{B,\Req(X)}[e^{(\cdot)}]}"']
   & \mu(X_B) = \mu(X)_B
 \end{tikzcd}
 \]
@@ -610,33 +629,33 @@ commutes: the series of the execution is the execution of the series.
 % trivial groups and their own clauses as labels,
 % Contraction.Family.hide_programme, at main 5614c167, by the labelled
 % exponential formula in place of the count of components; by hand: labelled
-% programmes with groups and every set of obligations, proof in the paper;
+% programmes with groups and every requirement set, proof in the paper;
 % computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
 
 \begin{proof}
 Stellar resolution is a contraction system that satisfies (C1)--(C4)
 (\compI, Lemma ``Stellar resolution is a contraction system''), and $X$ has
-degrees at least $1$. For the selection $\sel := (B, \Req(O))$,
+degrees at least $1$. For the selection $\sel := (B, R)$,
 Lemma~\ref{lem:valuation}(3) and the two equalities above give
 \begin{leftdisplay}
-\log \E_{B,O}\bigl[e^{\mu(X)}\bigr] = \log \E_\sel\bigl[e^{\mu(X)}\bigr]
-  = \mu\bigl(\Int_\sel(X)\bigr) = \mu\bigl(\Int_{B,O}(X)\bigr),
+\log \E_{B,R}\bigl[e^{\mu(X)}\bigr] = \log \E_\sel\bigl[e^{\mu(X)}\bigr]
+  = \mu\bigl(\Int_\sel(X)\bigr) = \mu\bigl(\Int_{B,R}(X)\bigr),
 \end{leftdisplay}
-which is the formula. With $O = \ob(X)$ the right side is $\mu(X_B)$, and
-$X_B$ has the obligations of $X$.
+which is the formula. With $R = \Req(X)$ the right side is $\mu(X_B)$, and
+$X_B$ has the requirement of $X$.
 \end{proof}
 
-The theorem needs no condition relating the labels to $O$: requirement is
+The theorem needs no condition relating the labels to $R$: requirement is
 read on labels, and contraction keeps them. The other route to it is
 Theorem~\ref{thm:contraction-correspondence} for the configuration algebra,
 where (C4) makes the value of each class its residual, and the orbit count
 of Lemma~\ref{lem:valuation}(2) brings in the groups and the weights. A
 first consequence is that the series of an execution depends on a
-programme only through its series and its obligations.
+programme only through its series and its requirement.
 
 \begin{corollary}[Presentation invariance]\label{cor:presentation}
 Let $X$ and $Y$ be programmes finite in each degree with
-$\mu(X) = \mu(Y)$ and $\ob(X) = \ob(Y)$. Then $\mu(X_B) = \mu(Y_B)$ for
+$\mu(X) = \mu(Y)$ and $\Req(X) = \Req(Y)$. Then $\mu(X_B) = \mu(Y_B)$ for
 every set of symbols $B$. In particular, listing a clause twice, with
 weights $w_1$ and $w_2$, is the same as listing it once with weight
 $w_1 + w_2$; a clause can be replaced by a variant; and a clause with
@@ -649,8 +668,8 @@ $w / \lvert G \rvert$.
 
 \begin{proof}
 By Theorem~\ref{thm:correspondence}, $\mu(X_B) = \log
-\E_{B,\ob(X)}[e^{\mu(X)}]$, which depends only on $\mu(X)$ and $\ob(X)$.
-The three changes keep both.
+\E_{B,\Req(X)}[e^{\mu(X)}]$, which depends only on $\mu(X)$ and
+$\Req(X)$. The three changes keep both.
 \end{proof}
 
 Presentation invariance is not visible in the definition of execution:
@@ -665,7 +684,7 @@ theorem.
 The group of a clause of $X_B$ is kept as a group, with its action, and
 not only as the permutations of positions it induces. In the example that
 opens this section, the plain programme $X = [\sy b^+, \sy b^-]$ requires both
-of its literals on $\sy b$, since each has a partner among its obligations,
+of its literals on $\sy b$, since each has a partner among its expressions,
 and the classes of $\Int_{\sy b}(X)$ are the $k$-cycles: each has the empty
 residual and the rotation group of order $k$, which acts trivially on the
 positions of $\emptyconf$. The theorem gives $\mu(X_{\sy b}) = -\log(1 - z) \,
@@ -715,10 +734,10 @@ $\lvert x \rvert \le r$, the \emph{number} of $Y$ at $x$ is
 \mu_x(Y) := \sum_{[y]} \frac{w(y)}{\lvert \Aut y \rvert} \, x^{n(y)} \,
   p(y) \;\in\; \ell^1(\Lam).
 \end{leftdisplay}
-For a programme $X$, a set of symbols $B$ and a set of expressions $O$,
-both are taken for the interaction groupoid $\Int_{B,O}(X)$, with the
+For a programme $X$, a set of symbols $B$ and a requirement set $R$,
+both are taken for the interaction groupoid $\Int_{B,R}(X)$, with the
 residuals, weights and degrees of Definition~\ref{def:interaction}: the
-\emph{number of the execution} at $x$ is $\mu_x(\Int_{B,O}(X))$.
+\emph{number of the execution} at $x$ is $\mu_x(\Int_{B,R}(X))$.
 \end{definition}
 
 The sum $\mu_x(Y)$ converges absolutely, so it does not depend on the order
@@ -734,22 +753,22 @@ of $\lvert X \rvert$, the programme $X$ with the weights
 $\lvert w(x) \rvert$, which are real but need not lie in $\field$. When
 $X$ is finite in each degree, it is therefore the augmentation of a series
 that Theorem~\ref{thm:correspondence} computes over $\mathbb{R}$, evaluated
-at $r$: $A(\Int_{B,O}(X), r) = \aug(\log
-\E_{B,O}[e^{\mu(\lvert X \rvert)}])(r)$, where, for a series $F$ whose
+at $r$: $A(\Int_{B,R}(X), r) = \aug(\log
+\E_{B,R}[e^{\mu(\lvert X \rvert)}])(r)$, where, for a series $F$ whose
 coefficients are nonnegative real numbers, $\aug(F)(r) := \sum_n
 \aug(F_n) \, r^n \in [0, \infty]$, as at $r = 1$ in
 Definition~\ref{def:series}.
 
 \begin{theorem}[Absolute convergence]\label{thm:absolute}
 Let $\field \subseteq \mathbb{C}$, $X$ a programme finite in each degree,
-$B$ a set of symbols, $O$ a set of expressions and $r > 0$ with
-$A := A(\Int_{B,O}(X), r) < \infty$. Write
-$\log \E_{B,O}[e^{\mu(X)}] = \sum_n S_n z^n$ and
-$\E_{B,O}[e^{\mu(X)}] = \sum_n E_n z^n$. Then for every $x$ with
+$B$ a set of symbols, $R$ a requirement set and $r > 0$ with
+$A := A(\Int_{B,R}(X), r) < \infty$. Write
+$\log \E_{B,R}[e^{\mu(X)}] = \sum_n S_n z^n$ and
+$\E_{B,R}[e^{\mu(X)}] = \sum_n E_n z^n$. Then for every $x$ with
 $\lvert x \rvert \le r$:
 \begin{enumerate}
 \item the series $S(x) := \sum_n S_n x^n$ converges absolutely in
-  $\ell^1(\Lam)$, its sum is the number $\mu_x(\Int_{B,O}(X))$, and
+  $\ell^1(\Lam)$, its sum is the number $\mu_x(\Int_{B,R}(X))$, and
   $\lVert S(x) \rVert \le A$;
 \item $E(x) := \sum_n E_n x^n$ converges absolutely in $\ell^1(\Lam)$, and
   $E(x) = \exp S(x)$, the exponential of the Banach algebra
@@ -768,7 +787,7 @@ $\lvert x \rvert \le r$:
 the classes of degree $n$, of their groupoid weights times their
 residuals, so $\sum_n \lVert S_n \rVert \, \lvert x \rvert^n
 \le A$, and grouping the absolutely summable family of the classes by
-degree gives $\mu_x(\Int_{B,O}(X)) = S(x)$. (2) Let $\ell^1_r$ be the
+degree gives $\mu_x(\Int_{B,R}(X)) = S(x)$. (2) Let $\ell^1_r$ be the
 series $F = \sum_n F_n z^n$ with $F_n \in \ell^1(\Lam)$ and
 $\lVert F \rVert_r := \sum_n \lVert F_n \rVert \, r^n < \infty$. With the
 product of series it is a commutative Banach algebra, since
@@ -805,21 +824,21 @@ Corollary~\ref{cor:presentation}: merging clauses keeps the numbers at
 $1$, even when it merges infinitely many clauses of different degrees.
 
 \begin{proposition}[Merging clauses]\label{prop:merging-numbers}
-Let $\field \subseteq \mathbb{C}$, $B$ a set of symbols and $O$ a set of
-expressions. Let $X$ and $X'$ be programmes with trivial groups, presented
+Let $\field \subseteq \mathbb{C}$, $B$ a set of symbols and $R$ a
+requirement set. Let $X$ and $X'$ be programmes with trivial groups, presented
 by the labelled lists $L_j$, weights $w_j$ and degrees $n_j$ of their
 indices $j \in J$, and $L'_k$, $w'_k$ and $n'_k$ for $k \in J'$. Let
 $\phi \colon J \to J'$ be a map with morphisms
 $\beta_j \colon L'_{\phi(j)} \to L_j$ of $\Rcat$, such that
 $w'_k = \sum_{\phi(j) = k} w_j$ for each $k$, the sum converging
-absolutely. If $A(\Int_{B,O}(X), 1) < \infty$, then
+absolutely. If $A(\Int_{B,R}(X), 1) < \infty$, then
 \begin{leftdisplay}
-A(\Int_{B,O}(X'), 1) \le A(\Int_{B,O}(X), 1), \qquad
-\mu_1(\Int_{B,O}(X')) = \mu_1(\Int_{B,O}(X)).
+A(\Int_{B,R}(X'), 1) \le A(\Int_{B,R}(X), 1), \qquad
+\mu_1(\Int_{B,R}(X')) = \mu_1(\Int_{B,R}(X)).
 \end{leftdisplay}
 If moreover $n_j = n'_{\phi(j)}$ for all $j$, the same holds at every $x$
 with $\lvert x \rvert \le r$, for $r$ with
-$A(\Int_{B,O}(X), r) < \infty$.
+$A(\Int_{B,R}(X), r) < \infty$.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -830,7 +849,7 @@ indices $\phi(j_v)$, and each link $\{(v, r), (v', r')\}$ carried to
 $\{(v, \beta_{j_v}^{-1}(r)), (v', \beta_{j_{v'}}^{-1}(r'))\}$. The values at
 corresponding occurrences are variants, with the same labels, so the
 equations are the same up to a renaming of variables: $\Gamma$ is accepted
-on $B$ relative to $O$ exactly when $\Phi(\Gamma)$ is, with the same
+on $B$ relative to $R$ exactly when $\Phi(\Gamma)$ is, with the same
 residual configuration. For an accepted $\Gamma'$ over $X'$, with indices
 $k_v$, the \emph{lifts} $\Gamma$ with $\Phi(\Gamma) = \Gamma'$ are the
 choices $(j_v)_v \in Y := \prod_v \phi^{-1}(k_v)$. An isomorphism between
@@ -1170,8 +1189,8 @@ $\tau$ a formal parameter. The flow on $B$ is
 summed over the classes of the connected, solvable interactions over $X$
 admissible on $B$, complete or not, which are the classes of
 $\Int_{B,\emptyset}(X)$. So $\Flow^{(k)}$ sums those with $k$ links,
-whatever the obligations, and $\cp_{B,\Req(O)} \Flow_{1_B}(\mu(X))$ keeps
-those complete on $B$ relative to $O$.
+whatever the requirement, and $\cp_{B,R} \Flow_{1_B}(\mu(X))$ keeps
+those complete on $B$ relative to a requirement set $R$.
 \end{proposition}
 % status: by hand, proof in the paper; computed under completeness, for the
 % value at 1 only, checks C3 and C6 of Appendix app:checks

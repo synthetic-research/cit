@@ -145,8 +145,9 @@ a formal integral, and show that the equations of the
 multiplicative-exponential fragment of linear logic hold there
 \cite{BlutePanangaden2010}. Requirement by whole symbols splits a field
 into a background and a fluctuation (Theorem~\ref{thm:background});
-requirement by obligations with variables, read on labels, has no
-counterpart in this literature that we know.
+a requirement set that requires some literals of a symbol and not others,
+by their arguments, read on labels, has no counterpart in this literature
+that we know.
 
 \paragraph{Modular operads.}
 On cycle indices the execution formula has the shape of Getzler and
@@ -223,7 +224,7 @@ also read the length of a circuit, merging keeps exactly the traces of
 power series in $\omega_{\widehat F} \omega_{\widehat G}$
 (Proposition~\ref{prop:classical-spectral}). On parallel edges, the
 invariance is Witt's identity \cite{Witt1937}; on two edges of equal
-weight, it is the cyclotomic identity of Metropolis and Rota
+weight, it is the two-letter case of the cyclotomic identity
 \cite{MetropolisRota1983}. On graphs, the adjunction and the trefoil
 property, equalities of measurements, hold for every measurement
 \cite[Thm~15 and the remark after Def.~14]{Seiller2012IGM},
@@ -265,8 +266,9 @@ interaction. What is new is narrower.
   semiring, satisfies the axioms with no terms
   (Section~\ref{contraction:separating} and
   Example~\ref{ex:contraction-relational}).
-\item \emph{The requirement layer.} Labels and obligations make
-  requirement partial, read on the expressions as they were written; the
+\item \emph{The requirement layer.} Labels and the requirement that a
+  programme carries make requirement partial, read on the expressions as
+  they were written; the
   edges of the contraction graph are forced or free, and the laws of
   staging hold under exact conditions, which are necessary under (R)
   (Theorem~\ref{thm:classification}). Getzler and Kapranov's formula has
@@ -322,8 +324,8 @@ of the calculus is an operation of the algebra:
 \item when every literal on the executed symbols is required, forgetting
   the labels leaves execution under completeness
   (Corollary~\ref{cor:closure-forgets}), and in the full regime, freezing
-  the occurrences with no partner among the obligations turns execution
-  relative to the obligations into execution under completeness
+  the occurrences whose labels are not required turns execution relative
+  to a requirement set into execution under completeness
   (Proposition~\ref{prop:uncolouring}).
 \end{itemize}
 
@@ -342,9 +344,8 @@ exact conditions necessary (Theorem~\ref{thm:classification}). The conditions on
 the two stages are settled as well: \compI's staging theorem, in its
 general form, states them for groupoids over every contraction system
 that satisfies (C1)--(C4), and shows that, under realisation, neither can
-be dropped; for programmes that bring their own
-obligations, its Proposition ``Privacy'' needs (P2) only on $A \setminus
-B$, and Corollary~\ref{cor:privacy-sharp} is the weighted form.
+be dropped; for programmes that carry their own requirement, its
+Proposition ``Privacy'' needs (P2) only on $A \setminus B$, and Corollary~\ref{cor:privacy-sharp} is the weighted form.
 
 Several questions remain open.
 \begin{itemize}
@@ -399,7 +400,12 @@ Several questions remain open.
   And are the additive functions of
   Corollary~\ref{cor:classical-polynomial}, whose ratios
   $A(w^\alpha)/w^\alpha$ are polynomials, dense among the summable ones,
-  for pointwise convergence?
+  for pointwise convergence? For a bound $r \ge 1$ on the degrees of the
+  ratios, the functions of Corollary~\ref{cor:classical-polynomial} are
+  exactly the maps that agree on every finite set with a combination of
+  the identity and of composites of at most $r$ derivations, by a theorem
+  of Kiss and Laczkovich \cite[Theorem~1.1]{KissLaczkovich2018}, as noted
+  after the corollary.
 \item \emph{Theories beyond permutations.} Witnessed contraction is staged
   modulo every permutation theory
   (Proposition~\ref{prop:contraction-witnessed}), and staged unification
@@ -525,8 +531,8 @@ Several questions remain open.
   \cite{KaufmannWard2017} (Theorem~\ref{thm:feynman}). Open are whether the
   staging laws are themselves compositions in a Feynman category; matrix
   models with self-adjoint or real symmetric matrices, where a symbol
-  would be its own partner; a counterpart of requirement by obligations
-  with variables; bounds on the power of $N$ for interactions with a
+  would be its own partner; a counterpart of requirement sets that select
+  literals by their arguments; bounds on the power of $N$ for interactions with a
   nonempty residual; and an odd version, with a contraction operator of
   square zero.
 \end{itemize}
