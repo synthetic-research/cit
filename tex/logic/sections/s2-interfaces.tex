@@ -568,6 +568,50 @@ cover has $d$ rotations, and $\sum_{d \ge 1} 1/d = \infty$.}
 \label{interfaces:fig-dimension}
 \end{figure}
 
+\paragraph{Sums of wires.}
+Example~\ref{rem:dimension} executes two wires that close a cycle, and the
+zigzag identities in the proof of Theorem~\ref{thm:prog} execute wires
+that form paths. Every sum of wires executes in the same way, one
+component at a time, and Section~\ref{proofs:sec:cut} reads cut
+elimination off it. Let $W$ be a finite set of wires $[\sy a^+(y), \sy
+b^-(y)]$, whose two symbols may be equal, and $R$ a set of symbols each of
+which occurs in exactly two literals of the wires of $W$, with opposite
+signs. The \emph{graph} of $W$ on $R$ has the wires as vertices and an
+edge for each symbol of $R$, between the wires of its two literals, a loop
+if both lie in one wire. A wire has two literals, so the components are
+\emph{paths}, a single wire included, and \emph{cycles}, a loop and two
+wires joined twice included. Each edge joins a positive literal to a
+negative one, so the two literals of a path $P$ that are not on $R$ are a
+negative one at one end and a positive one at the other, and $w_P$ is the
+wire made of them.
+
+\begin{lemma}[Executing wires]\label{interfaces:lem-wires}
+Let $W$ and $R$ be as above, with a weight $\omega_w \in [0, \infty]$ for
+each wire $w$, and let $\omega_P$ and $\omega_Z$ be the products of the
+weights of the wires of a path $P$ and of a cycle $Z$, with $0 \cdot
+\infty = 0$. Then
+\begin{leftdisplay}
+\Bigl(\sum_{w \in W} \omega_w \, w\Bigr)_R = \sum_P \omega_P \, w_P +
+  \sum_Z L(\omega_Z) \, \emptyconf, \qquad L(\omega) := \sum_{d \ge 1}
+  \frac{\omega^d}{d},
+\end{leftdisplay}
+over the paths $P$ and the cycles $Z$ of the graph of $W$ on $R$. So
+$L(\omega) = -\log(1 - \omega)$ for $\omega < 1$, and $L(\omega) = \infty$
+for $\omega \ge 1$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+An accepted interaction uses the wires of one component, each the same
+number $d$ of times. A path allows only $d = 1$, and gives one wire, as in
+the identity law; a cycle has, for each $d \ge 1$, one class, its $d$-fold
+cover, with $d$ automorphisms (Appendix~\ref{interfaces:app-wires}).
+Example~\ref{rem:dimension} is the cycle of two wires of weight $1$. With
+the grading, a path $P$ of wires of degree $1$ has the degree $|P|$, its
+number of wires, and the $d$-fold cover of a cycle $Z$ the degree $d|Z|$,
+so that for finite weights the graded execution is $\sum_P \omega_P
+z^{|P|} w_P - \sum_Z \log(1 - \omega_Z z^{|Z|}) \, \emptyconf$: composing
+wires adds their degrees (Remark~\ref{rem:why-one}).
+
 \begin{remark}[Why at one, and why signs]\label{rem:why-one}
 With the grading, each wire used adds $1$ to the degree: in
 $z\series{\Alg}$, $(f + \mathrm{id}_S)_S$ is $f$ relabelled, with the
