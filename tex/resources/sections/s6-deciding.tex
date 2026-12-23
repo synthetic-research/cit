@@ -267,31 +267,27 @@ decided without computing an eigenvalue? Signs of determinants suffice.
 
 \begin{lemma}[A sign test]\label{dec:det-test}
 Let $\Omega$ be a square matrix with nonnegative real entries, indexed by
-a finite set $K$, and for $v$ in $K$ let $(1 - \Omega)_v$ be the matrix
-$1 - \Omega$ with its column $v$ replaced by the vector $\mathbf 1$ of
-ones. Then $\specrad(\Omega) < 1$ exactly when $\det(1 - \Omega) > 0$ and
-$\det(1 - \Omega)_v > 0$ for every $v$ in $K$.
+a finite set $K$ in a fixed order. Then $\specrad(\Omega) < 1$ exactly
+when the leading principal minors of $1 - \Omega$ are positive.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-If $\specrad(\Omega) < 1$, the vector $\psi := \sum_{e \ge 0} \Omega^e
-\mathbf 1$ has entries at least $1$ and solves $(1 - \Omega)\psi = \mathbf
-1$, and $\det(1 - \Omega) = e^{-c(\Omega)} > 0$, by \compIII, Lemma
-``Nonnegative matrices''. By Cramer's rule, $\psi(v) = \det(1 - \Omega)_v /
-\det(1 - \Omega)$, so every $\det(1 - \Omega)_v$ is positive. Conversely,
-if all these determinants are positive, $1 - \Omega$ is invertible, the
-solution $\psi$ of $(1 - \Omega)\psi = \mathbf 1$ has the positive entries
-$\psi(v) = \det(1 - \Omega)_v / \det(1 - \Omega)$, and each entry of
-$\Omega\psi = \psi - \mathbf 1$ is smaller than the same entry of $\psi$;
-so $\specrad(\Omega) < 1$, by the same lemma.
+Gaussian elimination on $1 - \Omega$ in this order, without exchanging
+rows, adds to rows multiples of rows above them, which keeps the leading
+principal minors. After $k - 1$ steps with nonzero pivots $\pi_1, \dots,
+\pi_{k-1}$, the leading block of size $k$ is triangular, so the $k$-th
+leading principal minor is $\pi_1 \cdots \pi_k$. Hence the minors are
+positive exactly when the elimination meets only positive pivots, that
+is, by Lemma~\ref{dec:pivots} below, when $\specrad(\Omega) < 1$.
 \end{proof}
 
-With rational entries, multiplying these matrices by a common denominator
-of the entries of $\Omega$, a positive integer, gives integer matrices
-whose determinants have the same signs. When $K$ is exponentially large,
-$\Omega_K$ cannot be written down, but its entries can be computed one at a
-time, and the signs of the determinants are still decided in small space.
+With rational entries, multiplying $1 - \Omega$ by a common denominator
+of the entries of $\Omega$, a positive integer, gives an integer matrix
+whose leading principal minors have the same signs. When $K$ is
+exponentially large, $\Omega_K$ cannot be written down, but its entries
+can be computed one at a time, and the signs of the determinants are
+still decided in small space.
 
 \begin{lemma}[A succinct sign test]\label{dec:succinct}
 Let $n \ge 1$, and let $K$ be a set of codes of at most $n$ bits, with a
@@ -599,9 +595,12 @@ rows, meets only positive pivots exactly when $\specrad(\Omega) < 1$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-Pivots are quotients of leading principal minors, so the lemma is part of
+Pivots are quotients of leading principal minors, which is how
+Lemma~\ref{dec:det-test} follows from this lemma. Both lemmas are part of
 the theory of M-matrices of Fiedler and Pt\'ak \cite[Theorem~(4,3),
-$8^\circ$, $9^\circ$ and~$11^\circ$]{FiedlerPtak1962}; the proof in
+$7^\circ$, $8^\circ$ and~$9^\circ$]{FiedlerPtak1962}, since $1 -
+\specrad(\Omega)$ is a real eigenvalue of $1 - \Omega$ by the
+Perron--Frobenius theorem; the proof in
 Appendix~\ref{app:proofs-deciding} follows one step of the elimination.
 Eliminating the stack tree from the leaves up gives, for each shape, a
 square matrix indexed by the control states, computed from the matrices of

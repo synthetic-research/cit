@@ -1224,7 +1224,7 @@ Theorem~\ref{thm:fragments}: whether $P$ is shift-graded is read off its
 arguments.
 \end{proof}
 
-\begin{proof}[Proof of the two claims after Theorem~\ref{frag:thm-shift-graded}]
+\begin{proof}[Proof of the claim after Theorem~\ref{frag:thm-shift-graded}]
 \emph{Weighted depths.} Fix two integers $w_L \ge 1$ and $w_R \ge 1$, and
 let the weighted
 depth of a place be the sum of $w_L$ over the left steps and $w_R$ over the
@@ -1240,17 +1240,311 @@ $-n$ puts a common variable at a weighted depth of at least $n$, so at a
 depth of at least $n / \max(w_L, w_R)$, and the weighted bound $h + c\nu$
 bounds the heights by $(h + c\nu) / \min(w_L, w_R)$; a uniform height
 follows as in (1).
+\end{proof}
 
-\emph{Two positions per index.} Let each index have at most two positions
-on $R$, let the flow of each step be shift-graded, and let $P$ satisfy (H).
-The flow of a route is the principal product of the flows of its steps, so
-it is shift-graded by Lemma~\ref{frag:lem-shift-graded}(1). In the proof
-of Proposition~\ref{frag:prop-route-flows}(4), the hypothesis is applied
-only to the programmes $P_B$, whose clauses are flows of routes of $P$ and
-which satisfy (H); so they are shift-graded, and satisfy $\UH$ by
-Theorem~\ref{frag:thm-shift-graded}(1). The rest of that proof gives
-$\UH$ for $P$. So (H) implies $\UH$ on these programmes, and
-Proposition~\ref{frag:prop-fixed-height}(3) decides (H) on them.
+\begin{proof}[Proof of Theorem~\ref{frag:thm-shift-graded-steps}]
+Write $e := h + c\nu^-$. For a step $s = (r, r')$ let $s^\vee := (r', r)$,
+and for a route $\rho = s_1 \cdots s_n$ let $\rho^\vee := s_n^\vee \cdots
+s_1^\vee$. For a route $\rho$ whose flow is defined, write $L_\rho$ and
+$R_\rho$ for the left and the right argument of $E_\rho$, and $Y_\rho$ for
+the set of their common variables; the \emph{state} of $\rho$ is the
+triple $(R_\rho, Y_\rho, s)$, up to renaming, where $s$ is the last step
+of $\rho$. The arguments of the flows of the steps are arguments on $R$,
+of height at most $h$, and the symbols of the flows of the routes occur in
+them, as Robinson's algorithm \cite{Robinson1965} builds a principal
+unifier from subterms of the equations, and the other principal unifiers
+differ from it by renamings (\compI, Lemma ``Principal unifiers'').
+
+\emph{Routes read backwards.} As $r \dual r'$ exactly when $r' \dual r$,
+$\rho^\vee$ is a route. Its path has the instances and the links of the
+path of $\rho$, in the opposite order, and its first and last free
+occurrences are the last and the first of the path of $\rho$. So
+$E_{\rho^\vee}$ is defined exactly when $E_\rho$ is, and it is then
+$E_\rho$ with its two arguments exchanged, up to renaming:
+$L_{\rho^\vee} = R_\rho$ and $R_{\rho^\vee} = L_\rho$.
+
+\emph{States.} Let $\rho s$ be a route, with $s = (r, r')$. Then
+$E_{\rho s}$, the principal product of $E_\rho$ and $E_s$
+(Lemma~\ref{flows:stages}), is defined exactly when $E_\rho$ is and
+$R_\rho$ and $t_r$, renamed apart, unify; let $\theta$ be a principal
+unifier. Then $R_{\rho s} = t_{r'}[\theta]$ and $L_{\rho s} =
+L_\rho[\theta]$, and a variable of $L_\rho$ that is not in $R_\rho$ lies
+outside the equation, so $\theta$ sends it to a variable that occurs in
+no other value of $\theta$ (\compI, Lemma ``Variables outside the
+equations''), and not in $t_{r'}[\theta]$. So $Y_{\rho s}$ is the set of
+the variables of $t_{r'}[\theta]$ that occur in some $x[\theta]$ with $x
+\in Y_\rho$; whether $E_{\rho s}$ is defined, and the state of $\rho s$,
+depend only on the state of $\rho$ and on $s$; and whether $\rho s$ is a
+route depends only on the last step of $\rho$ and on $s$.
+
+\emph{Record lows.} Let $\rho = s_1 \cdots s_n$ be a route whose flow is
+defined and not disjoint. By Proposition~\ref{frag:prop-disjoint}(1), the
+flows of its parts $s_{i+1} \cdots s_l$ are not disjoint, so by
+Lemma~\ref{frag:lem-shift-graded}(1) such a part has the shift $\lambda_l
+- \lambda_i$, where $\lambda_0 := 0$ and $\lambda_i := \frsh(E_{s_1}) +
+\dots + \frsh(E_{s_i})$. Call $i \ge 1$ a \emph{record low} of $\rho$
+when $\lambda_i < \lambda_{i'}$ for all $i' < i$. At a record low $i$,
+each part $s_{i'} \cdots s_i$ with $1 \le i' \le i$ has the negative shift
+$\lambda_i - \lambda_{i'-1}$, so by Lemma~\ref{frag:lem-shift-graded}(3),
+applied to $E_{s_1}, \dots, E_{s_i}$, the right argument of the flow of
+$s_1 \cdots s_i$ has height at most $h$; and the flow of its last step
+$s_i$ is not disjoint and has the negative shift $\lambda_i -
+\lambda_{i-1}$. So the state of $s_1 \cdots s_i$ is one of the $\nu^-$
+triples of the statement. The least of $\lambda_0, \dots, \lambda_i$ is
+below the least of $\lambda_0, \dots, \lambda_{i-1}$ only when $i$ is a
+record low, and then by at most $c$, as $\lambda_i = \lambda_{i-1} +
+\frsh(E_{s_i}) \ge \lambda_{i-1} - c$.
+
+(1) Let the flow of every closed route of $P$ that is defined close, and
+let $\rho = s_1 \cdots s_n$ be a route whose flow is defined and not
+disjoint. Suppose that two record lows $i < i'$ of $\rho$ give $u := s_1
+\cdots s_i$ and $u v$, with $v := s_{i+1} \cdots s_{i'}$, one state. The
+two states have the last step $s_i = s_{i'}$, and $s_{i+1}$ may follow
+$s_i$; so $u v^n$ is a route for every $n \ge 1$, $v$ is a closed route,
+and, by induction on $n$ and the paragraph on states, the flow of $u v^n$
+is defined and $u v^n$ has the state of $u$. The set $Y$ of that state is
+not empty, as the flow of $u v$ is a part of that of $\rho$ and so is not
+disjoint. So the flow of $u v^n$ is not disjoint, and by
+Proposition~\ref{frag:prop-disjoint}(1) and
+Lemma~\ref{frag:lem-shift-graded}(1), the flow of $v^n$ is not disjoint
+and has the shift $n (\lambda_{i'} - \lambda_i) \le -n$. A common variable
+of its two arguments sits in the right one at its depth $p$ in the left
+one plus that shift, so $p \ge n$, and the left argument of the flow of
+$v^n$ has height at least $n$, for every $n$. But the flow of $v$ is
+defined, as a part of that of $u v$, so it closes, and by
+Proposition~\ref{frag:prop-route-flows}(2) the flows of the routes $v^n$
+are finitely many, up to renaming. So the record lows of $\rho$ have
+different states, and they are at most $\nu^-$ in number; as the least of
+$\lambda_0, \dots, \lambda_i$ starts at $\lambda_0 = 0$ and falls only at
+record lows, each time by at most $c$, $\lambda_i \ge -c\nu^-$ for all
+$i$.
+
+Now let $\rho = s_1 \cdots s_n$ be any route whose flow is defined. Each
+prefix $s_1 \cdots s_i$ of $\rho$ whose flow is not disjoint is a route as
+above, and by Lemma~\ref{frag:lem-shift-graded}(1) its flow has the shift
+$\lambda_i \ge -c\nu^-$; so by Lemma~\ref{frag:lem-shift-graded}(2),
+$\hgt(L_\rho) \le h + c\nu^- = e$. The flow of $\rho^\vee$ is defined too,
+so $\hgt(R_\rho) = \hgt(L_{\rho^\vee}) \le e$. So the flows of the routes
+have arguments of height at most $e$ whose symbols occur in the arguments
+on $R$, and they are finitely many, up to renaming.
+
+\emph{Paths of routes.} Let the path of a route $\rho = s_1 \cdots s_n$ be
+solvable, so that $E_\rho$ is defined. As each of its instances has two
+occurrences on $R$, its occurrences are the first and the last free
+occurrence and the two occurrences of each link. Under a principal
+unifier, the first and the last free occurrence carry $L_\rho$ and
+$R_\rho$, and the two occurrences of the link after the $i$-th instance
+carry, up to renaming, $R_{\rho_1}[\sigma]$, where $\rho_1 := s_1 \cdots
+s_i$, $\rho_2 := s_{i+1} \cdots s_n$, and $\sigma$ is a principal unifier
+of $R_{\rho_1} \eqd L_{\rho_2}$, renamed apart, by staged unification
+(\compI, Fact ``Staged unification''). These two arguments belong to
+shift-graded flows, by Lemma~\ref{frag:lem-shift-graded}(1), so every
+variable of each has one depth; by the paragraph ``Unification at one
+depth'' in the proof of Theorem~\ref{frag:thm-shift-graded},
+$R_{\rho_1}[\sigma]$ has height at most $\max(\hgt(R_{\rho_1}),
+\hgt(L_{\rho_2}))$. So, if the arguments of the flows of the routes of $P$
+have height at most $M$, every argument of the path has height at most $M$
+under a principal unifier.
+
+(3) Let $P$ satisfy (H). The matching of every closed route is then
+solvable, so the flow of every closed route is defined and closes; the
+path of every route is solvable, so the flow of every route is defined;
+and by (1) the arguments of these flows have height at most $e$.
+
+First let no index have exactly one position on $R$, and let $M$ be the
+largest height of an argument of the flow of a route, or $0$ if there is
+no route. By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks
+only about the tree matchings, and a connected one is a single instance or
+a path, as each instance has at most two occurrences on $R$. An instance
+of an index with no position on $R$ has no argument on $R$. Each other
+index has two positions on $R$, so a path of its instances, or a single
+one, is the path of a route: each instance is entered at the occurrence
+of its link to the instance before, or at its free occurrence, and left
+at the other, and links join partners. By the paragraph on paths of
+routes, the path has a principal unifier under which every argument has
+height at most $M$, and sending the remaining variables to $\nil$ changes
+no height. So $P$ satisfies $\Hd{M}$, and $M \le e$. Conversely, a
+ground unifier of the path of a route is a principal unifier followed by a
+substitution, under which the first and the last occurrence carry
+instances of the two arguments of the flow of the route; so $\Hd{d}$ fails
+for $d < M$, and $M$ is the least $d$.
+
+Now let the argument on $R$ of each index with exactly one position on $R$
+have all the places of each of its variables at one depth. Let $\sy g$ be
+a symbol that occurs nowhere in $P$, which exists as $P$ is finite and the
+set of symbols is infinite, and $z$ a variable that occurs in no clause of
+$P$. Let $P'$ be $P$ with the literal $\sy g^+(z)$ added to the clause of
+each index with exactly one position on $R$, and $R' := R \cup \{\sy g\}$.
+No literal of $P'$ has the symbol $\sy g$ and the negative sign, so the
+new positions have no partners, and the matchings of $P'$ on $R'$ are
+those of $P$ on $R$, with the same links and equations; an instance of an
+index with one position on $R$ only gains an unlinked occurrence, whose
+argument is a variable of no equation. So $P'$ satisfies (H) on $R'$,
+and, as that variable may receive $\nil$, it satisfies $\Hd{d}$ on $R'$
+exactly when $P$ satisfies $\Hd{d}$ on $R$, for every $d$. In $P'$, each
+index has at most two positions on $R'$, and none has exactly one. The
+new steps have the flows $[\sy a^-(t_r), \sy a^+(z)]$ and $[\sy a^-(z),
+\sy a^+(t_r)]$, for the position $r$ on $R$ of their index, which are
+disjoint and have arguments with all the places of each variable at one
+depth, so they are shift-graded, of shift $0$. So $P'$ satisfies the
+hypotheses of the theorem, with the numbers $h$, $c$ and $\nu^-$ of $P$,
+as the new arguments are variables and the new steps have disjoint
+flows. By the case above, $P'$ satisfies $\Hd{e}$ on $R'$, and so $P$
+satisfies $\Hd{e}$ on $R$.
+
+(2) Let $P$ satisfy (H). A matching whose graph is a cycle links both
+occurrences on $R$ of each of its instances, so their indices have two
+positions on $R$. Let $P_2$ be the programme of the indices of $P$ with
+two positions on $R$. Its matchings are matchings of $P$, so it satisfies
+(H) on $R$; its steps are steps of $P$, and its numbers $h$, $c$ and
+$\nu^-$ are at most those of $P$; and none of its indices has exactly one
+position on $R$. So by (3) it satisfies $\Hd{e}$ on $R$, and every
+matching of $P$ whose graph is a cycle, being one of $P_2$, has a ground
+unifier within height $e$.
+
+Now let $d := e + 2^{e + 2} - 4 = e + 4(2^e - 1)$. By
+Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about the
+tree matchings. A connected one is a single instance, whose arguments have
+height at most $h$, or a path. The inner instances of a path have both
+their occurrences on $R$ linked, so they have two positions on $R$; so a
+path consists of the path $\Gamma_0$ of a route $\rho$, possibly empty,
+and of at most two instances $\gamma$ and $\gamma'$ of indices with one
+position on $R$, one linked to the first free occurrence of $\Gamma_0$
+and one to its last, or to each other when $\rho$ is empty. Let $t$ and
+$t'$ be their arguments on $R$. If $\rho$ is not empty, let $\theta_0$ be
+a tidy principal unifier of $\Gamma_0$ (\compIII, Fact ``Tidy
+unifiers''). By (1) and the paragraph on paths of routes, every argument
+of $\Gamma_0$ has height at most $e$ under $\theta_0$, and the first and
+the last free occurrence carry $L_\rho$ and $R_\rho$, renamed together,
+so that their common variables stay common. Let $\Sigma$ be the set of the
+equations $L_\rho \eqd t$ and $R_\rho \eqd t'$ of the links to $\gamma$
+and $\gamma'$ that the path has. By the fact ``Cutting links'' of
+Appendix~\ref{frag:app-cycle-rank}, applied with $\Gamma_1 := \{\gamma\}$
+and $\Gamma_2 := \{\gamma'\}$, which have no equations and the identity as
+their tidy principal unifier, $\Sigma$ has a unifier, and $\theta_0\sigma$
+is a principal unifier of the path for a tidy principal unifier $\sigma$
+of $\Sigma$. If $\rho$ is empty, let $\theta_0$ be the identity, $\Sigma
+:= \{t \eqd t'\}$, the equation of the one link, and $\sigma$ a tidy
+principal unifier of it. The proof of Lemma~\ref{frag:lem-cells} applies
+to $\Sigma$, as in the fact ``Heights after one unification'': the cell
+graph of $\Sigma$ has no cycle, and $\hgt(y[\sigma])$, for a variable $y$
+of $\Sigma$, is at most the number of edges of a walk through different
+cells of it. Each edge of such a walk leaves a cell that holds a pair, so
+the walk has at most as many edges as the terms of $\Sigma$ hold pairs:
+at most four terms, of height at most $e$, with at most $2^e - 1$ pairs
+each. So $\hgt(y[\sigma]) \le 4(2^e - 1)$. As $\sigma$ fixes the other
+variables, each argument of the path, which is $q[\theta_0]$ under
+$\theta_0$ for an argument $q$ of $\Gamma_0$, of height at most $e$, or
+$t$ or $t'$, of height at most $h$, has height at most $e + 4(2^e - 1) =
+d$ under $\theta_0\sigma$. Sending the remaining variables to $\nil$
+changes no height, so $P$ satisfies $\Hd{d}$. As $\Hd{d}$ implies (H), $P$
+satisfies (H) exactly when it satisfies $\Hd{d}$; and $d$ is computed from
+$P$, as the steps, the shifts of their flows and the triples counted by
+$\nu^-$ are, so this is decidable by
+Proposition~\ref{frag:prop-fixed-height}(2).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{frag:prop-endpoint-height}]
+\emph{The combs.} Let $p$, $q$ and $t_1, \dots, t_r$ be terms. By
+induction on $r$, $t_j$ sits at the address $1^{r-j}2$ in
+$\operatorname{lc}(p; t_1, \dots, t_r)$ and at $2^{r-j}1$ in
+$\operatorname{rc}(q; t_1, \dots, t_r)$, and $p$ at $1^r = \pi_0$ in the
+first and $q$ at $2^r = \pi_{m-1}$ in the second. Each $i$ with $1 \le i
+\le m - 1$ is $2^{r-j}(2g + 1)$ for exactly one $j$ with $1 \le j \le r$
+and one $g$ with $0 \le g < 2^{j-1}$, and then $i - 1 = (2^{r-j} - 1) +
+2^{r-j+1}g$; so $\pi_i = 1^{r-j}2\pi'$ and $\pi_{i-1} = 2^{r-j}1\pi'$,
+where $\pi'$ is the address of $j - 1$ letters that writes $g$ in the
+same way. So $\operatorname{lc}(p; t_1, \dots, t_r)|_{\pi_i}$ and
+$\operatorname{rc}(q; t_1, \dots, t_r)|_{\pi_{i-1}}$ are both
+$t_j|_{\pi'}$, and one is defined exactly when the other is.
+
+\emph{Shape.} A comb of $p$ and $t_1, \dots, t_j$ has the size $\size{p}
++ \size{t_1} + \dots + \size{t_j} + j$. So $\size{A} = \size{A'} = 2r +
+3$, $\size{Z} = 2r - 1$, $\size{B} = \size{B'} = 1 + (r - 1) + (2r - 1) +
+r = 4r - 1$, $\size{U} = \size{U'} = 6r + 5$ and $\size{C} = 5$, so that
+$\size{P_h} = 12r + 15 = 12h - 9$. In $U$, where $A$ sits at the address
+$1$ and $B$ at $21$, the variable $y_j$ sits at the depth $r - j + 2$;
+$z_j$ and $z'_j$ at $r - j + 3$; $y'$ at $r + 2$; and $y$ at $r + 2$, both
+in $A$ and in $Z$, which sits at the address $2$ of $B$. In $U'$, where
+$A'$ sits at $1$ and $B'$ at $21$, each of $y_j$, $z_j$, $z'_j$ and $y$
+has one place, at its depth in $U$, as $Z$ sits at the address $1$ of
+$B'$. No node of $U$ or $U'$ lies below the depth $r + 2$, which the
+symbols of $(y, \sy o)$ and of $(\sy o, \sy o)$ reach; so $\hgt(U) =
+\hgt(U') = r + 2 = h$, and as $\hgt(C) = 2$, $\hgt(P_h) = h$. So the flows
+$[\sy a^-(U), \sy a^+(U')]$ and $[\sy a^-(U'), \sy a^+(U)]$ of the two steps
+are shift-graded, not disjoint, and of shift $0$; and the index of $C$ has
+one position and no step. So $c = 0$.
+
+\emph{Partners and connected matchings.} The positive positions, those of
+$C$ and of $U'$, are partners of the negative one, that of $U$, as the
+solutions below show, and no two positions of one sign are partners.
+Orient each link from its positive occurrence to its negative one. Then an
+instance of the second index has at most one link into it, at $U$, and
+one out of it, at $U'$, and an instance of $[\sy a^+(C)]$ has no link into
+it. So a connected matching is a single instance; a chain of $n \ge 1$
+instances of the second index, each linked at $U'$ to the $U$ of the next,
+alone or after an instance of $[\sy a^+(C)]$ linked to the $U$ of its
+first instance; or a cycle of $n \ge 1$ instances of the second index,
+each linked at $U'$ to the $U$ of the next, and the last to the first.
+
+\emph{The lower bound.} Take a ground unifier of the chain of $m$
+instances of the second index after an instance of $[\sy a^+(C)]$. For $0
+\le t < m$, let $A_t$, $A'_t$, $B_t$, $B'_t$ and $w_t$ be the values of
+$A$, $A'$, $B$, $B'$ and $y$ in the $(t + 1)$-th instance of the second
+index, and $X$ the value of $y_0$. The link from the instance of $[\sy
+a^+(C)]$ gives $A_0 = B_0 = X$, and the link from the instance $t + 1$ to
+the next gives $A_{t+1} = A'_t$ and $B_{t+1} = B'_t$. The terms $A_t$ and
+$A'_t$ are the left and the right comb of the values of $y_1, \dots, y_r$,
+with $(w_t, \sy o)$ and $(\sy o, \sy o)$ in the place of $p$, and $B_t$
+and $B'_t$ are combs of common terms too; so, by the paragraph on combs,
+for $i \le m - 2$, with $t \le m - 2$ in the first two columns and $t \le
+m - 1$ in the third,
+\begin{leftdisplay}
+A_{t+1}|_{\pi_i} &= A_t|_{\pi_{i+1}}, & A_{t+1}|_{\pi_{m-1}} &= (\sy o,
+  \sy o), & A_t|_{\pi_0} &= (w_t, \sy o),\\
+B_{t+1}|_{\pi_i} &= B_t|_{\pi_{i+1}}, & B_{t+1}|_{\pi_{m-1}} &= \sy o, &
+  B_t|_{\pi_1} &= w_t,
+\end{leftdisplay}
+where in the first column one side is defined exactly when the other is;
+the last equation holds as $\pi_1 = 2 1^{r-1}$, and $Z$, at the address
+$2$ of $B$, holds $y$ at $1^{r-1}$. By the first column, $X|_{\pi_t} =
+A_0|_{\pi_t} = A_t|_{\pi_0} = (w_t, \sy o)$ for $t \le m - 1$, and $w_t =
+B_t|_{\pi_1} = B_0|_{\pi_{t+1}} = X|_{\pi_{t+1}}$ for $t \le m - 2$, while
+$w_{m-1} = B_{m-1}|_{\pi_1} = B_1|_{\pi_{m-1}} = \sy o$. So $X|_{\pi_t} =
+(X|_{\pi_{t+1}}, \sy o)$ for $t \le m - 2$, and $X|_{\pi_{m-1}} = (\sy o,
+\sy o)$, so that $X|_{\pi_0}$ has height $m$. It sits in the value $(X,
+(X, \sy o))$ of $C$ at the address $21\pi_0$, of depth $r + 2 = h$; so
+that argument has height at least $h + m$, and $P_h$ does not satisfy
+$\Hd{d}$ for $d < h + m$.
+
+\emph{The upper bound.} Let $Y_i := \sy o$ for $i \ge m$, and $Y_i :=
+(Y_{i+1}, \sy o)$ for $0 \le i < m$, so that $\hgt(Y_i) = \max(m - i,
+0)$. For $t \ge 0$, let $A_t$ and $B_t$ be the terms made of pairs down to
+the depth $r$ that hold at $\pi_i$, for $0 \le i < m$, the term $Y_{t+i}$
+if $t + i < m$ and $(\sy o, \sy o)$ otherwise, and the term $Y_{t+i}$,
+respectively. Let $\theta_t$ send $y$ to $Y_{t+1}$, $y'$ to $Y_t$, and
+each of $y_j$, $z_j$ and $z'_j$ to the subterm of $A_t$ or $B_t$ at its
+address in $A$ or $B$. Then $A[\theta_t] = A_t$, as $A_t|_{\pi_0} =
+(Y_{t+1}, \sy o)$, and $B[\theta_t] = B_t$, as $B_t|_{\pi_0} = Y_t$ and
+$B_t|_{\pi_1} = Y_{t+1}$. By the paragraph on combs, $A'[\theta_t]$ and
+$B'[\theta_t]$ are made of pairs down to the depth $r$, and hold at
+$\pi_i$ what $A_t$ and $B_t$ hold at $\pi_{i+1}$, for $i \le m - 2$, and
+$(\sy o, \sy o)$ and $\sy o$ at $\pi_{m-1}$, which is what $A_{t+1}$ and
+$B_{t+1}$ hold at $\pi_i$; so $A'[\theta_t] = A_{t+1}$ and $B'[\theta_t] =
+B_{t+1}$. With $U_t := (A_t, (B_t, \sy o))$, this gives $U[\theta_t] =
+U_t$ and $U'[\theta_t] = U_{t+1}$, and $\hgt(U_t) = h + \max(m - t, 0)$.
+As $A_0 = B_0$, $U_0$ is the value of $C$ when $y_0$ receives $A_0$. So
+$y_0 \mapsto A_0$ and $\theta_0, \dots, \theta_{n-1}$, on the instances in
+their order, solve the chain of $n$ instances of the second index after
+an instance of $[\sy a^+(C)]$, for every $n \ge 1$, within the height $h +
+m$. For $t \ge m$, $A_t$ holds only $(\sy o, \sy o)$ and $B_t$ only $\sy
+o$, so $U_t = U_m$, and $\theta_m$, on every instance, solves the chains
+and the cycles of the second index alone within the height $h$; and
+$\theta_m$ and $y_0 \mapsto \sy o$ solve the single instances. These
+solutions also show the partners claimed above. A matching is solvable
+when its connected parts are, as they have no common variable, so $P_h$
+satisfies (H); and by Proposition~\ref{frag:prop-fixed-height}(1) it
+satisfies $\Hd{h + m}$. So its least $d$ is $h + m = h + 2^{h-2}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{frag:prop-counters}]
