@@ -823,3 +823,6 @@ label = "proofs:prop:one-term-sufficient"
 
 [LOG-329]
 label = "proofs:prop:focus-hb"
+
+[LOG-330]
+label = "copying:thm-bounded-depth-two"

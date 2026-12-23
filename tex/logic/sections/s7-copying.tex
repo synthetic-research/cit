@@ -2101,6 +2101,42 @@ packings of all guaranteed points of $A \tp {!B}$, which form a closure,
 and need not be such sums. In \compat\ types the points of ${!(A \ctp
 {!B})}$ are exactly the packings $\pk(v + \pk(w))$, by point rigidity.
 
+Whatever the lift, \intv\ and \tgt\ types fail on ${!!\alpha} \vdash
+\alpha$ at the bounded foci. The proofs of
+Lemma~\ref{copying:lem-depth-two} differ only in the weight of one clause,
+and the outcomes that a bounded focus accepts cannot grow with that
+weight.
+
+\begin{theorem}[The closure kinds at bounded foci]\label{copying:thm-bounded-depth-two}
+Fix a bounded focus and a lift to \intv\ types or to \tgt\ types. With
+$\sy b$ and $\der^{(2)}$ as in Lemma~\ref{copying:lem-depth-two}, the
+series
+\[
+  \der^{(2)} + \lambda \, [\sy b^-(c_1)], \qquad \lambda \in [0, \infty),
+\]
+are pairwise distinct uniform points of ${!!\alpha} \vdash \alpha$, and
+only those with $\lambda \in \mathbb{N}$ are series of proofs in MELL,
+with or without the nullary mix rule. So at a bounded focus, such as
+$\Fone$ and $\Fe$, no lift to \intv\ or \tgt\ types characterises
+intuitionistic MELL.
+\end{theorem}
+% status: by hand, proof in the paper
+
+For $\lambda \in \mathbb{N}$ these are the series of proofs, hence maps
+${!!A} \to A$ in every interpretation (Theorem~\ref{thm:mell-sound}).
+Against a point of ${!!A}$ and a test of $A$, the outcome of the series
+with the factor $\lambda$ is a power series in $\lambda$ with scalar
+coefficients, as an interaction may use the clause $[\sy b^-(c_1)]$ any
+number of times. A bounded focus accepts it for every $\lambda \in
+\mathbb{N}$ only if the coefficients of the positive powers vanish, and
+then it accepts it for every $\lambda$; as the points and the tests of
+these kinds form closed predicates, each series is a map
+(Appendix~\ref{copying:app-bounded-depth-two}). At $\Fe$, \intv\ types
+characterise the proofs of unit-free multiplicative linear logic
+(Theorem~\ref{thm:later}(4)), and \tgt\ types those of $\alpha^* \tm
+\alpha$ (Corollary~\ref{cor:compare}(3)); so there the failure comes
+from the exponential.
+
 In \compat\ types, small sequents are characterised, at every focus. The single-point
 interpretations $A_u := (\{\sy a\}, \eqto{u}, \false)$, by point
 rigidity, force a uniform point $f$ of $\vdash {?\alpha^*}, \alpha$ to

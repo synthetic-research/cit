@@ -89,8 +89,11 @@ no lift characterises intuitionistic MELL, already on $\alpha \vdash
 \alpha$, at every focus where the wire is not closed
 (Section~\ref{sec:closed-wire}), so at four of the five foci
 (Propositions~\ref{prop:absorbed-act} and~\ref{proofs:prop:lowering},
-Theorem~\ref{thm:plain-terms}); where the wire is closed, $\Fe$ among
-them (Proposition~\ref{proofs:prop:wire}), we have not decided it.
+Theorem~\ref{thm:plain-terms}), nor, on ${!!\alpha} \vdash \alpha$, at
+any bounded focus, $\Fe$ among them
+(Theorem~\ref{copying:thm-bounded-depth-two}); so at none of the five
+foci. Where the wire is closed and the focus is not bounded, as at
+$\Fpow$, $\foc_+$ and $\Frec$, we have not decided it.
 Identifying the maps that agree on points makes the exponential
 idempotent and identifies the series of distinct proofs
 (Corollary~\ref{copying:cor-point-quotient}), and it does not give
@@ -811,10 +814,12 @@ uniform points characterise?
 Does some kind of type with an exponential characterise the proofs of
 MELL, as \compat\ types characterise those of unit-free multiplicative
 linear logic? Not with the exponential of Theorem~\ref{thm:exponential},
-whatever the tests: no lift characterises MELL at any focus, and no lift
-to \compat\ types characterises intuitionistic MELL at any focus
-(Section~\ref{sec:scope} and Theorem~\ref{thm:no-lift}). The
-counterexamples have five sources: weakening makes every accepted scalar a
+whatever the tests: no lift characterises MELL at any focus, no lift
+to \compat\ types characterises intuitionistic MELL at any focus, and no
+lift to \intv\ or \tgt\ types characterises it at any of the five foci
+(Section~\ref{sec:scope} and Theorems~\ref{thm:no-lift}
+and~\ref{copying:thm-bounded-depth-two}). The
+counterexamples have six sources: weakening makes every accepted scalar a
 uniform point of $\vdash {?\alpha}$; the product of series gives the
 powers $d^k$ at $\Fe$; a code of three slots on both sides of $\vdash
 {?\alpha}, {?\alpha^*}$, which a point and a test of one \compat\ type
@@ -822,9 +827,12 @@ cannot both fill at $\Ffin$, $\Fone$ and $\Fe$
 (Theorem~\ref{thm:no-lift}(5)); inaccessible codes, of the size list
 $(1, 1)$ or,
 with one atom, at depth two, carry the additions that rigid points force
-on tests (Section~\ref{copying:lifts}); and, for the lift of
+on tests (Section~\ref{copying:lifts}); for the lift of
 Theorem~\ref{thm:exponential-types}, extraction gives an unprovable
-sequent a uniform point (Proposition~\ref{copying:prop-closed-lift}).
+sequent a uniform point (Proposition~\ref{copying:prop-closed-lift}); and
+in \intv\ and \tgt\ types a bounded focus does not see the weight of the
+clause in which the proofs of ${!!\alpha} \vdash \alpha$ differ
+(Theorem~\ref{copying:thm-bounded-depth-two}).
 Does a condition that excludes the accepted scalars restore completeness?
 Not as a condition on the focus: the empty focus accepts no scalar, and
 unit-free multiplicative linear logic collapses there
@@ -939,8 +947,11 @@ it is also open whether the convex combinations of
 Proposition~\ref{copying:prop-closed-lift}(3) are maps. Open as well is,
 for \intv\ and \tgt\ types, whose exponentials take closures of
 packings, whether a lift characterises intuitionistic MELL at a focus
-where the wire is closed, $\Fe$ among the five; at the other foci none
-does, already on $\alpha \vdash \alpha$ (Section~\ref{sec:closed-wire}).
+that is not bounded and where the wire is closed, such as $\Fpow$,
+$\foc_+$ and $\Frec$; none of the five foci is such a focus. At the other
+foci no lift does: where the wire is not closed already on $\alpha \vdash
+\alpha$ (Section~\ref{sec:closed-wire}), and at the bounded foci on
+${!!\alpha} \vdash \alpha$ (Theorem~\ref{copying:thm-bounded-depth-two}).
 In these kinds extraction is a map at none of the five foci
 (Proposition~\ref{copying:prop-extraction-closure}).
 
