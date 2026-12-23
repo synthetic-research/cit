@@ -3925,9 +3925,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "56e1350f483a8b5b",
+   "fingerprint": "16c90d816de625a1",
    "proof_fingerprint": null,
-   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item The \\emph{graph} $G(v)$ has the coordinates of $R$ as vertices, and\n  an edge between $(\\sy a, t)$ and $(\\sy b, t')$ for each $(t, t') \\in\n  \\gr(v)$; it is bipartite, with the coordinates of $\\sy a$ on one side\n  and those of $\\sy b$ on the other. For a bipartite graph $G$ of this\n  kind, $K_G$, the \\emph{edge cone} \\cite{ValenciaVillarreal2005} of\n  $G$, is the cone of the finite sums $\\sum_e \\lambda_e (e_x + e_y)$, with\n  rationals $\\lambda_e \\ge 0$, over its edges $e = xy$. So $C(v) =\n  K_{G(v)}$.\n\\item A \\emph{component} is a connected component with an edge. It is\n  \\emph{complete} when each of its vertices on one side is joined to each\n  on the other. \\emph{Twins} are vertices on the same side with the same\n  neighbours. The \\emph{twin quotient} $Q(C)$ of a component $C$ has the\n  classes of twins of $C$ as vertices, two of them joined when their\n  members are.\n\\item For a finite connected bipartite graph $F$ with an edge, $K_F$\n  spans the space of the vectors on its vertices whose entries on the two\n  sides have equal sums, as the edges of a spanning tree give independent\n  vectors, and it is a polyhedral cone there. Let $r(F)$ be the number of\n  its facets that are not of the form $K_F \\cap \\{y \\mid y(w) = 0\\}$ for\n  a vertex $w$, its \\emph{coordinate facets}. For a finite graph, $r$ is\n  the sum over its components.\n\\item The point $v$ satisfies \\emph{condition~(F)} when $G(v)$ has\n  finitely many components that are not complete, and each of them has\n  finitely many classes of twins. Then $R(v)$ is the sum of the numbers\n  $r(Q(C))$ over these components $C$.\n\\end{enumerate}",
+   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item The \\emph{graph} $G(v)$ has the coordinates of $R$ as vertices, and\n  an edge between $(\\sy a, t)$ and $(\\sy b, t')$ for each $(t, t') \\in\n  \\gr(v)$; it is bipartite, with the coordinates of $\\sy a$ on one side\n  and those of $\\sy b$ on the other. For a bipartite graph $G$ of this\n  kind, $K_G$ is the cone of the finite sums $\\sum_e \\lambda_e (e_x +\n  e_y)$, with rationals $\\lambda_e \\ge 0$, over its edges $e = xy$; for a\n  finite $G$, it is the set of the rational points of the edge cone\n  \\cite{ValenciaVillarreal2005} of $G$. So $C(v) = K_{G(v)}$.\n\\item A \\emph{component} is a connected component with an edge. It is\n  \\emph{complete} when each of its vertices on one side is joined to each\n  on the other. \\emph{Twins} are vertices on the same side with the same\n  neighbours. The \\emph{twin quotient} $Q(C)$ of a component $C$ has the\n  classes of twins of $C$ as vertices, two of them joined when their\n  members are.\n\\item For a finite connected bipartite graph $F$ with an edge, $K_F$\n  spans the space of the vectors on its vertices whose entries on the two\n  sides have equal sums, as the edges of a spanning tree give independent\n  vectors, and it is a polyhedral cone there. Let $r(F)$ be the number of\n  its facets that are not of the form $K_F \\cap \\{y \\mid y(w) = 0\\}$ for\n  a vertex $w$, its \\emph{coordinate facets}. For a finite graph, $r$ is\n  the sum over its components.\n\\item The point $v$ satisfies \\emph{condition~(F)} when $G(v)$ has\n  finitely many components that are not complete, and each of them has\n  finitely many classes of twins. Then $R(v)$ is the sum of the numbers\n  $r(Q(C))$ over these components $C$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4474,8 +4474,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 4215,
-     "end_line": 4276
+     "line": 4231,
+     "end_line": 4292
     }
    ],
    "cites": [],
@@ -5688,8 +5688,8 @@
    "title": "Cover numbers",
    "label": "types:lem-cover-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 2947,
-   "end_line": 2973,
+   "line": 2953,
+   "end_line": 2979,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5698,8 +5698,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2976,
-     "end_line": 3071
+     "line": 2982,
+     "end_line": 3077
     }
    ],
    "cites": [
@@ -5720,8 +5720,8 @@
    "title": "Assignment numbers",
    "label": "types:prop-assignment-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 3187,
-   "end_line": 3200,
+   "line": 3193,
+   "end_line": 3206,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5730,8 +5730,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3203,
-     "end_line": 3312
+     "line": 3209,
+     "end_line": 3318
     }
    ],
    "cites": [
@@ -5754,8 +5754,8 @@
    "title": "The Heawood relation",
    "label": "types:rem-heawood",
    "file": "sections/app-proofs-types.tex",
-   "line": 3329,
-   "end_line": 3349,
+   "line": 3335,
+   "end_line": 3355,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5782,8 +5782,8 @@
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
-   "line": 3399,
-   "end_line": 3434,
+   "line": 3405,
+   "end_line": 3440,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5792,8 +5792,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3437,
-     "end_line": 3565
+     "line": 3443,
+     "end_line": 3571
     }
    ],
    "cites": [
@@ -5819,8 +5819,8 @@
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
-   "line": 3567,
-   "end_line": 3590,
+   "line": 3573,
+   "end_line": 3596,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -5829,8 +5829,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3593,
-     "end_line": 3634
+     "line": 3599,
+     "end_line": 3640
     }
    ],
    "cites": [
@@ -5883,8 +5883,8 @@
   },
   {
    "file": "sections/app-proofs-types.tex",
-   "line": 3314,
-   "end_line": 3325,
+   "line": 3320,
+   "end_line": 3331,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "other",

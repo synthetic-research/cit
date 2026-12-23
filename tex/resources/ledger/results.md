@@ -174,11 +174,11 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-205](#res-205) | Lemma A.32 | Surgery | by hand |  | [sections/app-proofs-types.tex:2199](../sections/app-proofs-types.tex#L2199) |
 | [RES-206](#res-206) | Lemma A.33 | Hub side | by hand |  | [sections/app-proofs-types.tex:2245](../sections/app-proofs-types.tex#L2245) |
 | [RES-263](#res-263) | Proposition A.34 | Assignments | by hand |  | [sections/app-proofs-types.tex:2536](../sections/app-proofs-types.tex#L2536) |
-| [RES-262](#res-262) | Lemma A.35 | Cover numbers | by hand |  | [sections/app-proofs-types.tex:2947](../sections/app-proofs-types.tex#L2947) |
-| [RES-264](#res-264) | Proposition A.36 | Assignment numbers | by hand |  | [sections/app-proofs-types.tex:3187](../sections/app-proofs-types.tex#L3187) |
-| [RES-265](#res-265) | Remark A.37 | The Heawood relation | by hand |  | [sections/app-proofs-types.tex:3329](../sections/app-proofs-types.tex#L3329) |
-| [RES-208](#res-208) | Lemma A.38 | Survival | by hand |  | [sections/app-proofs-types.tex:3399](../sections/app-proofs-types.tex#L3399) |
-| [RES-209](#res-209) | Lemma A.39 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:3567](../sections/app-proofs-types.tex#L3567) |
+| [RES-262](#res-262) | Lemma A.35 | Cover numbers | by hand |  | [sections/app-proofs-types.tex:2953](../sections/app-proofs-types.tex#L2953) |
+| [RES-264](#res-264) | Proposition A.36 | Assignment numbers | by hand |  | [sections/app-proofs-types.tex:3193](../sections/app-proofs-types.tex#L3193) |
+| [RES-265](#res-265) | Remark A.37 | The Heawood relation | by hand |  | [sections/app-proofs-types.tex:3335](../sections/app-proofs-types.tex#L3335) |
+| [RES-208](#res-208) | Lemma A.38 | Survival | by hand |  | [sections/app-proofs-types.tex:3405](../sections/app-proofs-types.tex#L3405) |
+| [RES-209](#res-209) | Lemma A.39 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:3573](../sections/app-proofs-types.tex#L3573) |
 
 ## Entries
 
@@ -3186,7 +3186,7 @@ from below. Whether $\cl_{\Ffin}\eqto{v_2}$ is finitely based is open.
 <a id="res-182"></a>
 
 - Label `types:def-graph`; [sections/s8-types.tex:1017–1046](../sections/s8-types.tex#L1017); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Fingerprint `56e1350f483a8b5b`.
+- Fingerprint `16c90d816de625a1`.
 
 ```latex
 Let $v$ be a finite flat point of $R$.
@@ -3195,10 +3195,10 @@ Let $v$ be a finite flat point of $R$.
   an edge between $(\sy a, t)$ and $(\sy b, t')$ for each $(t, t') \in
   \gr(v)$; it is bipartite, with the coordinates of $\sy a$ on one side
   and those of $\sy b$ on the other. For a bipartite graph $G$ of this
-  kind, $K_G$, the \emph{edge cone} \cite{ValenciaVillarreal2005} of
-  $G$, is the cone of the finite sums $\sum_e \lambda_e (e_x + e_y)$, with
-  rationals $\lambda_e \ge 0$, over its edges $e = xy$. So $C(v) =
-  K_{G(v)}$.
+  kind, $K_G$ is the cone of the finite sums $\sum_e \lambda_e (e_x +
+  e_y)$, with rationals $\lambda_e \ge 0$, over its edges $e = xy$; for a
+  finite $G$, it is the set of the rational points of the edge cone
+  \cite{ValenciaVillarreal2005} of $G$. So $C(v) = K_{G(v)}$.
 \item A \emph{component} is a connected component with an edge. It is
   \emph{complete} when each of its vertices on one side is joined to each
   on the other. \emph{Twins} are vertices on the same side with the same
@@ -3715,7 +3715,7 @@ Fix one of the five foci.
 <a id="res-098"></a>
 
 - Label `types:undecidable-equality`; [sections/s8-types.tex:1976–1997](../sections/s8-types.tex#L1976); Section 8.10 (Undecidable point equality).
-- Proofs: [sections/app-proofs-types.tex:4215–4276](../sections/app-proofs-types.tex#L4215).
+- Proofs: [sections/app-proofs-types.tex:4231–4292](../sections/app-proofs-types.tex#L4231).
 - Status: by hand, proof in the paper
 - Fingerprint `97d9d280f6dac78a`, proofs `840560a068f82a67`.
 
@@ -4555,8 +4555,8 @@ and $\mathrm{lb}_2(E') \le \mathrm{lb}_2(E)$ for every nonempty $E'
 
 <a id="res-262"></a>
 
-- Label `types:lem-cover-numbers`; [sections/app-proofs-types.tex:2947–2973](../sections/app-proofs-types.tex#L2947); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2976–3071](../sections/app-proofs-types.tex#L2976).
+- Label `types:lem-cover-numbers`; [sections/app-proofs-types.tex:2953–2979](../sections/app-proofs-types.tex#L2953); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2982–3077](../sections/app-proofs-types.tex#L2982).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py
 - Cites: [Corollary 8.23](#res-197).
 - Fingerprint `11e1d3f0594d1311`, proofs `4fd6b320cbaea6cc`.
@@ -4593,8 +4593,8 @@ Let $E$ be a finite nonempty set of pairs, with $m$ rows and $n$ columns.
 
 <a id="res-264"></a>
 
-- Label `types:prop-assignment-numbers`; [sections/app-proofs-types.tex:3187–3200](../sections/app-proofs-types.tex#L3187); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3203–3312](../sections/app-proofs-types.tex#L3203).
+- Label `types:prop-assignment-numbers`; [sections/app-proofs-types.tex:3193–3206](../sections/app-proofs-types.tex#L3193); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3209–3318](../sections/app-proofs-types.tex#L3209).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py, designs.py
 - Cites: [Theorem 8.21](#res-187), [Proposition 8.25](#res-199), [Proposition A.34](#res-263).
 - Fingerprint `4e90d755017dab03`, proofs `f93435c9a3b75a94`.
@@ -4617,7 +4617,7 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
 
 <a id="res-265"></a>
 
-- Label `types:rem-heawood`; [sections/app-proofs-types.tex:3329–3349](../sections/app-proofs-types.tex#L3329); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Label `types:rem-heawood`; [sections/app-proofs-types.tex:3335–3355](../sections/app-proofs-types.tex#L3335); Section A.7 (Proofs for Section~\ref{sec:types}).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py; lb(H) = 4 and the lower bound 5 by hand, cov(H) = 4, lb2(H) = 6 and the lower bound 6 by the script only
 - Cites: [Theorem 8.28](#res-207), [Proposition 8.24](#res-198), [Proposition A.34](#res-263).
 - Fingerprint `79eb1bbcd225074c`.
@@ -4648,8 +4648,8 @@ is at least $6$, two above $\mathrm{lb}(H)$. Its exact value is open.
 
 <a id="res-208"></a>
 
-- Label `types:lem-survival`; [sections/app-proofs-types.tex:3399–3434](../sections/app-proofs-types.tex#L3399); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3437–3565](../sections/app-proofs-types.tex#L3437).
+- Label `types:lem-survival`; [sections/app-proofs-types.tex:3405–3440](../sections/app-proofs-types.tex#L3405); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3443–3571](../sections/app-proofs-types.tex#L3443).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.29](#res-194), [Lemma A.31](#res-204), [Theorem 8.22](#res-196), [Lemma A.33](#res-206).
 - Cited by: [Lemma A.39](#res-209).
@@ -4696,8 +4696,8 @@ columns, and $S$ and $K$ exchanged.
 
 <a id="res-209"></a>
 
-- Label `types:lem-sealed`; [sections/app-proofs-types.tex:3567–3590](../sections/app-proofs-types.tex#L3567); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3593–3634](../sections/app-proofs-types.tex#L3593).
+- Label `types:lem-sealed`; [sections/app-proofs-types.tex:3573–3596](../sections/app-proofs-types.tex#L3573); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3599–3640](../sections/app-proofs-types.tex#L3599).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.38](#res-208).
 - Fingerprint `df0ccb983ed27c75`, proofs `57f6b6e389db6af6`.
@@ -4786,9 +4786,9 @@ lines of the Fano plane, with $21$ pairs and $\mathrm{lb}(E) = 4$, a
 complete search finds it to be $6 = 2 + \mathrm{cov}(E)$.
 ```
 
-### sections/app-proofs-types.tex:3314
+### sections/app-proofs-types.tex:3320
 
-- [sections/app-proofs-types.tex:3314–3325](../sections/app-proofs-types.tex#L3314); Section A.7 (Proofs for Section~\ref{sec:types}).
+- [sections/app-proofs-types.tex:3320–3331](../sections/app-proofs-types.tex#L3320); Section A.7 (Proofs for Section~\ref{sec:types}).
 - Status: computed, Appendix \ref{app:checks}: assignments.py, exclusion.py, census.py; the assignment number of the relation of nine pairs by the script only
 - Fingerprint `2dee50b1867cdf42`.
 

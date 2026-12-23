@@ -2742,8 +2742,11 @@ $E'$ has one literal of each symbol: it is a flow $f_{ij}$ with $(i, j)
 by the $w_{ij}$, by Lemma~\ref{types:lem-weights}(1). So $u \in Y$, and
 $\cl\eqto{v} = Y$.
 
-Let now every component of $E$ be complete, the $k$-th with the set $E_k$
-of pairs, the rows $I_k$, the columns $J_k$, $m_k := |I_k|$ and $n_k :=
+We may now assume that every index $i \le m$ and $j \le n$ lies in a pair
+of $E$: the others do not occur in $v$, and dropping them changes neither
+$v$ nor $\cl\eqto{v}$, nor $\max_k \min(m_k, n_k)$, as $E$ is nonempty.
+Let every component of $E$ be complete, the $k$-th with the set $E_k$ of
+pairs, the rows $I_k$, the columns $J_k$, $m_k := |I_k|$ and $n_k :=
 |J_k|$. A vector on $K$ is a sum of count vectors of pairs of $E$ exactly
 when, for every $k$, its entries at the coordinates of $\sy a$ of the rows
 of $I_k$ and at those of $\sy b$ of the columns of $J_k$ have the same
@@ -2825,7 +2828,10 @@ would be a nonzero vector of $C(x) \cap C(F)$. \qed
 
 \emph{Proof of Proposition~\ref{types:prop-small-relations}.} We first
 build test bases for every $v$ as in
-Theorem~\ref{types:thm-bases-fin}(3). Let the components of $E$ have the
+Theorem~\ref{types:thm-bases-fin}(3). We may assume that every index $i
+\le m$ and $j \le n$ lies in a pair of $E$: the others do not occur in
+$v$, and dropping them changes neither $v$ nor $\cl\eqto{v}$, nor
+$\mathrm{lb}(E)$. Let the components of $E$ have the
 sets $E_k$ of pairs, the rows $I_k$ and the columns $J_k$, and call a pair
 $(i, j) \notin E$ with $i \in I_k$ and $j \in J_k$ for some $k$ a
 \emph{gap}. Let $\Lambda_\pm$ be the halves for the map that records the
@@ -3966,7 +3972,10 @@ plain terms in the residual of the class of one of its instances and one
 instance of the probe of $C$. So $u$ has no plain terms, and $u = \er\,
 u = v$. With~(1), the test number is $2$ at both foci.
 
-(3) Let the components of $E$ have the sets $E_k$ of pairs, the rows
+(3) We may assume that every index $i \le m$ and $j \le n$ lies in a pair
+of $E$: the others do not occur in $v$, and dropping them changes neither
+$v$ nor $\cl_{\Fone}\eqto{v}$, and does not raise $\min(m, n)$. Let the
+components of $E$ have the sets $E_k$ of pairs, the rows
 $I_k$ and the columns $J_k$, and let $W_k := \sum_{(i, j) \in E_k}
 w_{ij}$. Let $\Lambda_\pm$ be the halves of the proof of
 Theorem~\ref{types:thm-bases-fin}(3) for the relation whose components
@@ -3989,9 +3998,16 @@ y'_i &:= \Bigl(1 - s - \frac{c n_i \pi^2}{6}\Bigr)\, \emptyconf + [\sy
 They meet $v$ in the augmentation $1$. The probes of $x'_+$, like the
 flows of $v$, lie inside the rectangles, so their count vectors are in
 the cone of the halves, and no clause of the weight $\infty$ enters a
-class of $v + x'_\pm$; as the rectangles have disjoint coordinates and
-$x'_+$ probes every pair of each, Lemma~\ref{types:lem-all-pairs} gives
-$L_{x'_+}(v) = P$, as in Theorem~\ref{types:thm-bases-fin}(3). The
+class of $v + x'_\pm$. So $L_{x'_+}(v) = \log Z$, for the sum $Z$ of
+Lemma~\ref{types:lem-pairing} for the flows of $v$ and the probes of
+$x'_+$. As the rectangles have disjoint coordinates, the series of these
+flows and probes are sums of series in the variables of single
+rectangles, so the exponentials in $Z$ and the factorials $M!$ are
+products over the rectangles, and $Z = \prod_k Z_k$, where $Z_k$ is the
+same sum for the flows and the probes of the $k$-th rectangle alone. As
+$x'_+$ probes every pair of this rectangle,
+Lemma~\ref{types:lem-all-pairs} gives $Z_k = 1/(1 - \varphi W_k)$, as
+$\varphi W_k < 1$; so $L_{x'_+}(v) = \sum_k \log Z_k = P$. The
 classes of $v + y'_i$ are fans, as in
 Theorem~\ref{types:thm-bases-fin}(2): one instance of a clause $[\sy
 b^-(d_j)^l]$ with $j \in N(c_i)$, $l$ instances of $f_{c_i d_j}$ and $l$
