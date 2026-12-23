@@ -3577,7 +3577,13 @@ with its dual. A copy of ${?(\alpha^* \tm {?\beta^*})}$ that is derelicted
 gives an occurrence of $\alpha^*$, which no axiom can pair, as $\alpha$
 occurs nowhere; so every copy is weakened, and then the $\beta$ of
 ${!\beta}$ meets no $\beta^*$. So the sequent has no cut-free proof, and by
-cut elimination no proof. Below the cone lift, by~(3), a uniform map would
+cut elimination no proof. Cut elimination for MELL \cite{Girard1987}
+extends to the units: a cut between the proof of $\vdash 1$ and the rule
+that adds $1^*$ is replaced by the premise of that rule, and a cut on
+another formula commutes with that rule as with the other rules with one
+premise. It extends to the mix rules as in the proof of
+Theorem~\ref{thm:no-lift} (Appendix~\ref{copying:app-no-lift}). Below the
+cone lift, by~(3), a uniform map would
 give a proof of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$, which has none
 (Example~\ref{copying:ex-positive}(2)); so $f_{\mathrm{ex}}$ is not a
 uniform map, and the lift has no extraction maps.

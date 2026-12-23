@@ -10781,6 +10781,7 @@
     "scope:point-quotient",
     "copying:prop-not-complete",
     "copying:thm-fresh-conclusion",
+    "copying:thm-unit-conclusion",
     "copying:cor-other-packings"
    ],
    "fingerprint": "9c7a680c15a12675",
@@ -11613,7 +11614,7 @@
     {
      "file": "sections/app-proofs-copying.tex",
      "line": 3454,
-     "end_line": 3602
+     "end_line": 3608
     }
    ],
    "cites": [
@@ -11628,16 +11629,18 @@
     "interfaces:lem-scalars",
     "interfaces:rules",
     "prop:compatible-maps",
+    "thm:no-lift",
     "copying:ex-positive",
     "copying:lem-proof-selection"
    ],
    "cites_sections": [
     "copying:app-positive-below-cone",
-    "copying:app-cone-lift"
+    "copying:app-cone-lift",
+    "copying:app-no-lift"
    ],
    "cited_by": [],
    "fingerprint": "b792eeec9eca50d7",
-   "proof_fingerprint": "ec55bdd74e7e8a13",
+   "proof_fingerprint": "ccebbd72013a479e",
    "statement": "Fix a focus that accepts some scalar, and a lift to \\compat\\ types. Let\n$\\Gamma$ and $E$ be positive, and $H := {!E} \\multimap 1$.\n\\begin{enumerate}\n\\item Any two uniform maps of $\\Gamma, H \\vdash 1$ are point-equal in\n  every interpretation. If $\\Gamma \\vdash {!E}$ has a proof in MELL, then\n  $\\Gamma, H \\vdash 1$ has a proof in MELL with units, and its series is a\n  uniform map.\n\\item If no box of $\\Gamma$ is mixed, then $\\Gamma, H \\vdash 1$ has a\n  uniform map only if $\\Gamma \\vdash {!E}$ has a proof in MELL.\n\\item If $T_C \\le T^{\\mathrm{cone}}_C$ for every \\compat\\ type $C$, then\n  likewise $\\Gamma, H \\vdash 1$ has a uniform map only if $\\Gamma \\vdash\n  {!E}$ has a proof in MELL.\n\\item Let $\\Gamma := {!(\\alpha \\tp {!\\beta})}$ and $E := \\beta$. If the\n  lift has extraction maps, then $f_{\\mathrm{ex}} := \\mathrm{ev} \\circ\n  (\\mathrm{id}_H \\otimes \\mathrm{ex})$, with the evaluation $\\mathrm{ev}\n  \\colon H \\ctp {!E} \\to \\cunitp$, is a uniform map of $\\Gamma, H \\vdash\n  1$, a sequent without proof in MELL with units, with or without the mix\n  rules. If $T_C \\le T^{\\mathrm{cone}}_C$ for every $C$, the sequent has\n  no uniform map; so no lift below the cone lift has extraction maps.\n\\item If $T_C \\le T^{\\mathrm{cone}}_C$ for every $C$, every uniform map\n  of $\\Gamma \\vdash {!E}$ is point-equal, in every interpretation, to the\n  series of a cut-free proof in MELL. So the point quotient characterises\n  $\\Gamma \\vdash {!E}$, and ${!(\\alpha \\tp {!\\beta})} \\vdash {!\\beta}$ has\n  no uniform map.\n\\end{enumerate}\nSo under the hypotheses of~(2) or of~(3), the point quotient characterises\n$\\Gamma, H \\vdash 1$: every uniform map is point-equal, in every\ninterpretation, to the series of a proof in MELL with units.",
    "checks": []
   },
@@ -11659,8 +11662,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3605,
-     "end_line": 3688
+     "line": 3611,
+     "end_line": 3694
     }
    ],
    "cites": [
@@ -11700,8 +11703,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3691,
-     "end_line": 3735
+     "line": 3697,
+     "end_line": 3741
     }
    ],
    "cites": [
@@ -11870,8 +11873,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3738,
-     "end_line": 3813
+     "line": 3744,
+     "end_line": 3819
     }
    ],
    "cites": [
@@ -11907,8 +11910,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3816,
-     "end_line": 3956
+     "line": 3822,
+     "end_line": 3962
     }
    ],
    "cites": [
@@ -11946,8 +11949,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3959,
-     "end_line": 4025
+     "line": 3965,
+     "end_line": 4031
     }
    ],
    "cites": [
@@ -11981,8 +11984,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4028,
-     "end_line": 4073
+     "line": 4034,
+     "end_line": 4079
     }
    ],
    "cites": [
@@ -12015,8 +12018,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4076,
-     "end_line": 4184
+     "line": 4082,
+     "end_line": 4190
     }
    ],
    "cites": [
@@ -12080,8 +12083,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4187,
-     "end_line": 4410
+     "line": 4193,
+     "end_line": 4416
     }
    ],
    "cites": [
@@ -12119,8 +12122,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4413,
-     "end_line": 4480
+     "line": 4419,
+     "end_line": 4486
     }
    ],
    "cites": [

@@ -6739,7 +6739,7 @@ the weight $1 + k$.
 - Proofs: [sections/app-proofs-copying.tex:2014–2332](../sections/app-proofs-copying.tex#L2014).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.15](#log-100), [Lemma 7.34](#log-203), [Lemma 2.6](#log-006), [Theorem 7.33](#log-110), [Definition 4.9](#log-036), [Proposition 4.10](#log-037), [Lemma 7.10](#log-096), [Lemma 7.25](#log-106), [Proposition 7.27](#log-108).
-- Cited by: [Corollary 5.126](#log-151), [Proposition 7.40](#log-113), [Proposition 7.41](#log-114), [Proposition 7.55](#log-207), [Theorem 7.56](#log-229), [Corollary 7.63](#log-222).
+- Cited by: [Corollary 5.126](#log-151), [Proposition 7.40](#log-113), [Proposition 7.41](#log-114), [Proposition 7.55](#log-207), [Theorem 7.56](#log-229), [Theorem 7.58](#log-291), [Corollary 7.63](#log-222).
 - Fingerprint `9c7a680c15a12675`, proofs `a89dc5cca6e2ca24`.
 
 ```latex
@@ -7478,11 +7478,11 @@ that ${!E}$ has the object $(\{\sy b\}, \hat\varphi_E)$, and $H := {!E}
 <a id="log-291"></a>
 
 - Label `copying:thm-unit-conclusion`; [sections/s7-copying.tex:2990–3019](../sections/s7-copying.tex#L2990); Section 7.9 (Positive sequents).
-- Proofs: [sections/app-proofs-copying.tex:3454–3602](../sections/app-proofs-copying.tex#L3454).
+- Proofs: [sections/app-proofs-copying.tex:3454–3608](../sections/app-proofs-copying.tex#L3454).
 - Status: by hand, proof in the paper
-- Cites: [Theorem 7.33](#log-110), [Lemma 7.57](#log-290), [Lemma 7.47](#log-210), [Proposition 7.48](#log-211), [Proposition 7.50](#log-213), [Theorem 7.51](#log-214), [Lemma 7.46](#log-209), [Definition 4.9](#log-036), [Lemma 2.13](#log-013), [Lemma 2.6](#log-006), [Proposition 4.10](#log-037), [Example 7.53](#log-216), [Lemma 7.49](#log-212).
-- Cites sections: `copying:app-positive-below-cone`, `copying:app-cone-lift`.
-- Fingerprint `b792eeec9eca50d7`, proofs `ec55bdd74e7e8a13`.
+- Cites: [Theorem 7.33](#log-110), [Lemma 7.57](#log-290), [Lemma 7.47](#log-210), [Proposition 7.48](#log-211), [Proposition 7.50](#log-213), [Theorem 7.51](#log-214), [Lemma 7.46](#log-209), [Definition 4.9](#log-036), [Lemma 2.13](#log-013), [Lemma 2.6](#log-006), [Proposition 4.10](#log-037), [Theorem 7.35](#log-111), [Example 7.53](#log-216), [Lemma 7.49](#log-212).
+- Cites sections: `copying:app-positive-below-cone`, `copying:app-cone-lift`, `copying:app-no-lift`.
+- Fingerprint `b792eeec9eca50d7`, proofs `ccebbd72013a479e`.
 
 ```latex
 Fix a focus that accepts some scalar, and a lift to \compat\ types. Let
@@ -7520,7 +7520,7 @@ interpretation, to the series of a proof in MELL with units.
 <a id="log-292"></a>
 
 - Label `copying:thm-iterated`; [sections/s7-copying.tex:3119–3149](../sections/s7-copying.tex#L3119); Section 7.10 (Conclusions that share atoms).
-- Proofs: [sections/app-proofs-copying.tex:3605–3688](../sections/app-proofs-copying.tex#L3605).
+- Proofs: [sections/app-proofs-copying.tex:3611–3694](../sections/app-proofs-copying.tex#L3611).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.15](#log-100), [Lemma 2.6](#log-006), [Lemma 7.10](#log-096), [Theorem 7.26](#log-107).
 - Cites sections: `copying:app-cone-lift`, `copying:app-fresh-conclusion`, `sec:at-one`.
@@ -7564,7 +7564,7 @@ $\mathrm{ap}^n_\phi$.
 <a id="log-293"></a>
 
 - Label `copying:thm-linear-hypothesis`; [sections/s7-copying.tex:3178–3188](../sections/s7-copying.tex#L3178); Section 7.10 (Conclusions that share atoms).
-- Proofs: [sections/app-proofs-copying.tex:3691–3735](../sections/app-proofs-copying.tex#L3691).
+- Proofs: [sections/app-proofs-copying.tex:3697–3741](../sections/app-proofs-copying.tex#L3697).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.59](#log-292), [Lemma 2.13](#log-013), [Theorem 7.26](#log-107), [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Lemma 7.10](#log-096).
 - Fingerprint `c375985ef1a5bec4`, proofs `139c9e22a06c9855`.
@@ -7695,7 +7695,7 @@ $e^f$ of $\Cfg$.
 <a id="log-126"></a>
 
 - Label `copying:lem-exp-formula`; [sections/s7-copying.tex:3431–3436](../sections/s7-copying.tex#L3431); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/app-proofs-copying.tex:3738–3813](../sections/app-proofs-copying.tex#L3738).
+- Proofs: [sections/app-proofs-copying.tex:3744–3819](../sections/app-proofs-copying.tex#L3744).
 - Status: by hand, proof in the paper
 - Cites: [Definition 2.2](#log-002), [Fact 2.1](#log-001), [Definition 2.5](#log-005).
 - Cited by: [Theorem 7.66](#log-127), [Proposition 7.73](#log-134).
@@ -7713,7 +7713,7 @@ For every series $\sigma$ and every set of symbols $S$,
 <a id="log-127"></a>
 
 - Label `copying:thm-cfg`; [sections/s7-copying.tex:3453–3477](../sections/s7-copying.tex#L3453); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/app-proofs-copying.tex:3816–3956](../sections/app-proofs-copying.tex#L3816).
+- Proofs: [sections/app-proofs-copying.tex:3822–3962](../sections/app-proofs-copying.tex#L3822).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.65](#log-126), [Theorem 2.8](#log-008).
 - Cited by: [Proposition 7.67](#log-128), [Theorem 7.68](#log-129), [Remark 7.70](#log-131), [Theorem 7.71](#log-132), [Proposition 7.73](#log-134).
@@ -7750,7 +7750,7 @@ For every series $\sigma$ and every set of symbols $S$,
 <a id="log-128"></a>
 
 - Label `copying:prop-cfg-products`; [sections/s7-copying.tex:3524–3535](../sections/s7-copying.tex#L3524); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/app-proofs-copying.tex:3959–4025](../sections/app-proofs-copying.tex#L3959).
+- Proofs: [sections/app-proofs-copying.tex:3965–4031](../sections/app-proofs-copying.tex#L3965).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.5](#log-091), [Theorem 7.66](#log-127).
 - Cited by: [Proposition 7.72](#log-133).
@@ -7774,7 +7774,7 @@ For every series $\sigma$ and every set of symbols $S$,
 <a id="log-129"></a>
 
 - Label `copying:thm-biproducts`; [sections/s7-copying.tex:3565–3587](../sections/s7-copying.tex#L3565); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/app-proofs-copying.tex:4028–4073](../sections/app-proofs-copying.tex#L4028).
+- Proofs: [sections/app-proofs-copying.tex:4034–4079](../sections/app-proofs-copying.tex#L4034).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.66](#log-127).
 - Cited by: [Proposition 7.69](#log-130).
@@ -7809,7 +7809,7 @@ So $\Kar(\Cfg)$ has finite biproducts.
 <a id="log-130"></a>
 
 - Label `copying:prop-additives`; [sections/s7-copying.tex:3619–3650](../sections/s7-copying.tex#L3619); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/app-proofs-copying.tex:4076–4184](../sections/app-proofs-copying.tex#L4076).
+- Proofs: [sections/app-proofs-copying.tex:4082–4190](../sections/app-proofs-copying.tex#L4082).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 7.68](#log-129), [Lemma 3.9](#log-017), [Lemma 3.10](#log-018).
 - Cited by: [Remark 7.70](#log-131).
@@ -7890,7 +7890,7 @@ in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 <a id="log-132"></a>
 
 - Label `copying:thm-lafont`; [sections/s7-copying.tex:3758–3792](../sections/s7-copying.tex#L3758); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/app-proofs-copying.tex:4187–4410](../sections/app-proofs-copying.tex#L4187).
+- Proofs: [sections/app-proofs-copying.tex:4193–4416](../sections/app-proofs-copying.tex#L4193).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.66](#log-127), [Lemma 7.7](#log-093), [Lemma 7.10](#log-096).
 - Cites sections: `copying:packing`.
@@ -7938,7 +7938,7 @@ in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 <a id="log-133"></a>
 
 - Label `copying:prop-cfg-lafont`; [sections/s7-copying.tex:3831–3835](../sections/s7-copying.tex#L3831); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/app-proofs-copying.tex:4413–4480](../sections/app-proofs-copying.tex#L4413).
+- Proofs: [sections/app-proofs-copying.tex:4419–4486](../sections/app-proofs-copying.tex#L4419).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.71](#log-132), [Proposition 7.67](#log-128).
 - Fingerprint `ac16f4df1cca240e`, proofs `f6ca672d21523da3`.
