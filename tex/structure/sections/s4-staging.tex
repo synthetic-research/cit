@@ -405,7 +405,8 @@ relative to its own requirement (Remark~\ref{rem:multiplicity-scope}).
 \begin{enumerate}
 \item The selections form a monoid under composition, whose unit
   $(0, \emptyset)$ has no mark and no required type.
-\item The monoid is not commutative.
+\item The monoid is commutative exactly when no two types are
+  complementary; so it is not commutative in stellar resolution.
 \item For every set of types $\selr$, $m \mapsto (m, \selr)$ is a monoid
   map from the multiplicities under addition:
   \begin{leftdisplay}
@@ -426,13 +427,16 @@ $\selm_1 + [\text{no end in } \selq_1]\, \selm_2 + [\text{no end in }
 \selq_1 \cup \selq_2]\, \selm_3$, since the product of
 $[\text{no end in } \selq_1]$ and $[\text{no end in } \selq_2]$ is
 $[\text{no end in } \selq_1 \cup \selq_2]$; and $(0, \emptyset)$ adds no
-mark and requires nothing, on either side. (2) In stellar resolution, let
-$\sel_1 := (\{\sy c\}, \emptyset)$ and
-$\sel_2 := (\{\sy c\}, \{\sy c^+\})$, the selections of the example above,
-so that $\sel_1$ requires nothing and $\sel_2$ requires $\sy c^+$. Then
-$\sel_1 \cdot \sel_2$ gives
-the pair $\{\sy c^+, \sy c^-\}$ the marks $1 + 1 = 2$, and
-$\sel_2 \cdot \sel_1$ gives it $1 + 0 = 1$. (3) Both sides require
+mark and requires nothing, on either side. (2) If no two types are
+complementary, a selection is its set of required types, and the composite
+is their union. Otherwise let $\ell$ and $\ell'$ be complementary, let
+$\selm$ give the pair $\{\ell, \ell'\}$ one mark and every other pair none,
+and let $\sel_1 := (\selm, \emptyset)$ and $\sel_2 := (\selm, \{\ell\})$.
+Then $\sel_1 \cdot \sel_2$ gives $\{\ell, \ell'\}$ the marks $1 + 1 = 2$,
+and $\sel_2 \cdot \sel_1$ gives it $1 + 0 = 1$. In stellar resolution the
+selections $(\{\sy c\}, \emptyset)$ and $(\{\sy c\}, \{\sy c^+\})$ of the
+example above do the same at the pair $\{\sy c^+, \sy c^-\}$. (3) Both
+sides require
 $\selr \cap \Types_{|m| \cup |m'|}$, as $|m + m'| = |m| \cup |m'|$. A free
 pair has no end in $\selr$, so it gets $m_f + m'_f$ marks on both sides. A
 forced pair on $f$ gets $1$ mark on the left if $f \in |m|$, since then its
@@ -1192,33 +1196,39 @@ executions of (i) are the same groupoid, every mark is $1$, forgetting the
 marks is an isomorphism, and $\Theta$ is an equivalence by
 Theorem~\ref{thm:marked-stage}.
 
-\emph{Programmes.} Let $\selr_1 := \Req(X)$,
-$\selr_2 := \Req(X) \cup \Req(W)$, and $L$ the set of the labels of
-$X$ and $W$; then $X + W$ lies over $\Rk^L$. Since $W$ is free of $A$, no
-label of $W$ is a literal on $A$, so by Corollary~\ref{cor:sums} and
+\emph{Programmes.} We prove the programme form for every programme $Y$ in
+place of $W$ that satisfies \textup{(P1)} relative to $A$ and \textup{(P2)}
+on $A \setminus B$: every label of $X$ on $A \setminus B$ that lies in
+$\Req(Y)$ lies in $\Req(X)$. A programme free of $A$ satisfies both: its
+requirement has no literal on $A$, and so, by the representation invariant,
+neither have its labels. Let $\selr_1 := \Req(X)$,
+$\selr_2 := \Req(X) \cup \Req(Y)$, and $L$ the set of the labels of $X$
+and $Y$; then $X + Y$ lies over $\Rk^L$. By \textup{(P1)}, no label of $Y$
+is a literal on $A$, so by Corollary~\ref{cor:sums} and
 Lemma~\ref{staging:lem:stellar-reading},
-$X_A + W \simeq \Int_{(A, \selr_1)}(X + W)$ over $\Rc$, keeping weights
-and degrees. As $\Req(X_A + W) = \Req(X) \cup \Req(W)$, the same lemma and
+$X_A + Y \simeq \Int_{(A, \selr_1)}(X + Y)$ over $\Rc$, keeping weights
+and degrees. As $\Req(X_A + Y) = \Req(X) \cup \Req(Y)$, the same lemma and
 Lemma~\ref{staging:lem:maps}(3) give
-$\Int_B(X_A + W) = \Int_{(B, \selr_2)}(X_A + W) \simeq
-\Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X + W))$. Conditions (a) and (b)
-hold. Clearly $\selr_1 \subseteq \selr_2$; and $\Req(W)$ has no literal
-on $A$, as $W$ is free of $A$, so
-$\selr_2 \cap \Types_A = \selr_1 \cap \Types_A$. Two complementary labels
-on $A$ are labels of $X$, as $W$ has none on $A$, and each lies in what the
-other requires, hence in $\Req(X)$ by the representation invariant; so both
-lie in $\selr_1$. By (i), $\Theta$ is an equivalence onto
-$\Int_{(A \cup B, \selr_2)}(X + W) = \Int_{A \cup B}(X + W)$. The composite
-of these equivalences is the expansion of the statement, up to renaming the
-lone instance $(v, 1)$ of an object of $W$ to $v$, and its quasi-inverse is
-collapse (Theorem~\ref{thm:marked-stage}(3)): with every mark $1$, the
-pairs of the first stage are the links on $A$. The requirements of
-$(X_A + W)_B$ and of $(X + W)_{A \cup B}$ are both $\Req(X) \cup \Req(W)$.
-The second equivalence is the case of the empty programme $W = \zs$, since
-$X_A + \zs$ is $X_A$ up to the canonical bijection of its objects and
-execution respects equivalence (Lemma~\ref{lem:A2}); the third is
-Lemma~\ref{staging:lem:lone} for the selection
-$(\emptyset, \Req(X)) = (0, \emptyset)$, which keeps requirements.
+$\Int_B(X_A + Y) = \Int_{(B, \selr_2)}(X_A + Y) \simeq
+\Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X + Y))$. Conditions (a) and (b)
+hold. Clearly $\selr_1 \subseteq \selr_2$; and a label on $A \setminus B$
+in $\selr_2$ is a label of $X$, by \textup{(P1)}, that lies in $\Req(X)$ or
+in $\Req(Y)$, hence in $\Req(X)$, by \textup{(P2)} on $A \setminus B$. Two
+complementary labels on $A$ are labels of $X$, by \textup{(P1)}, and each
+lies in what the other requires, hence in $\Req(X)$ by the representation
+invariant; so both lie in $\selr_1$. By (i), $\Theta$ is an equivalence
+onto $\Int_{(A \cup B, \selr_2)}(X + Y) = \Int_{A \cup B}(X + Y)$. The
+composite of these equivalences is the expansion of the statement, up to
+renaming the lone instance $(v, 1)$ of an object of $Y$ to $v$, and its
+quasi-inverse is collapse (Theorem~\ref{thm:marked-stage}(3)): with every
+mark $1$, the pairs of the first stage are the links on $A$. The
+requirements of $(X_A + Y)_B$ and of $(X + Y)_{A \cup B}$ are both
+$\Req(X) \cup \Req(Y)$. The second equivalence is the case of the empty
+programme $Y = \zs$, since $X_A + \zs$ is $X_A$ up to the canonical
+bijection of its objects and execution respects equivalence
+(Lemma~\ref{lem:A2}); the third is Lemma~\ref{staging:lem:lone} for the
+selection $(\emptyset, \Req(X)) = (0, \emptyset)$, which keeps
+requirements.
 
 \emph{Necessity (ii).} If (a) fails, some type $\ell \in L$ lies in
 $\selr_1 \cap \Types_A$ and not in $\selr_2$, or in
@@ -1255,16 +1265,11 @@ which keeps residuals up to variants, with
 $\Aut(\Gamma) \cong \Aut(\Expand(\Gamma))$ for each $\Gamma$.
 Figure~\ref{fig:twice} shows an expansion and a collapse.
 
-What does the theorem use about $W$? Conditions (a) and (b) for
-$\selr_1 = \Req(X)$ and $\selr_2 = \Req(X) \cup \Req(W)$, and that $W$
-stays aside in the first stage. Condition (b) and staying aside need only
-that no label of $W$ is on $A$, which is (P1). Of (a), the inclusion
-$\selr_1 \subseteq \selr_2$ always holds; the other inclusion asks that the
-labels of $X$ on $A \setminus B$ that $W$ requires be required by $X$,
-which is (P2) on $A \setminus B$. A survivor on
-$A \cap B$ that $W$ requires is required again by the second stage, whose
-symbols contain its symbol. So the theorem holds beside every programme
-with (P1) and with (P2) on $A \setminus B$.
+What does the theorem use about $W$? Only (P1), which keeps $W$ aside in
+the first stage and gives condition (b), and (P2) on $A \setminus B$,
+which with (P1) gives condition (a): the proof above holds beside every
+programme with both. A survivor on $A \cap B$ that $W$ requires is required
+again by the second stage, whose symbols contain its symbol.
 
 \begin{proposition}[Privacy]\label{prop:privacy}
 Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
@@ -1307,17 +1312,9 @@ Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) Let $\selr_1 := \Req(X)$, $\selr_2 := \Req(X) \cup \Req(Y)$ and $L$
-the set of the labels of $X$ and $Y$. By (P1) no label of $Y$ is on $A$,
-so, as in the proof of Theorem~\ref{thm:staging},
-$\Int_B(X_A + Y) \simeq \Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X + Y))$,
-and (b) holds. For (a), $\selr_1 \subseteq \selr_2$; and a label on
-$A \setminus B$ in $\selr_2$ is a label of $X$, by (P1), that lies in
-$\Req(X)$ or in $\Req(Y)$, hence, by (P2) on $A \setminus B$, in
-$\Req(X) = \selr_1$. So Theorem~\ref{thm:staging}(i) applies to $X + Y$.
-(2)
-(P2) gives (P2) on $A \setminus B$, and so does $A \subseteq B$, which makes
-$A \setminus B$ empty and $A \cup B = B$.
+(1) is what the proof of Theorem~\ref{thm:staging} shows, with $Y$ in
+place of $W$. (2) (P2) gives (P2) on $A \setminus B$, and so does
+$A \subseteq B$, which makes $A \setminus B$ empty and $A \cup B = B$.
 
 (3) $X_A$ executes $X$ relative to $\Req(X)$, whose literals all have the
 sign $-$, so that it contains no label of $X$, and no link is possible, so
