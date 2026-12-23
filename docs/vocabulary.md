@@ -7,6 +7,7 @@
 - **Sections 1, 4, 5 and 7** record the earlier proposal's method and recommendations. They are kept as a record, not as recommendations.
 - **Starting point.** The inventory starts from the notions of the theory map (`docs/theory-map.md`). The owner accepted the map's Sections 2, 3 and 6 as the provisional baseline on 2026-12-16.
 - **2026-12-22.** Papers I to III were restated so that a programme carries a requirement, and "obligations" are only sets of expressions that present one (`docs/essential-vocabulary.md`, Section 7, item 3). The rows on requirements and obligations, presentations, Int_{A,R}, structural maximality, support and "presents", question 7, the obligation row of Section 8 and the finding on "free of A" follow the restatement.
+- **2026-12-23.** The owner renamed compatible types to slack types: the three kinds of type are slack, interval and tight. The row on (R, U, X) in Section 2.4 follows.
 
 ## 1. How the vocabulary is designed
 
@@ -28,8 +29,8 @@ Otherwise it is described where it is used. A device used inside one proof is no
   - plain words, not the jargon of older sources;
   - lists, not sets, at the foundations;
   - every word on the owner's list of unclear words (2026-12-13) is either replaced or kept with a plain gloss for its first use (Section 5);
-  - the owner's decisions on record: hiding is renamed (2026-12-12), and the specification the owner approved writes execution X_A; the notation +, ×, ⊗⁺ and ⊗⁻ (2026-12-13).
-- **Not decided by the owner** (corrected 2026-12-16). "Configuration", "contraction" for a pair inside one configuration, "fusion" for joining two, and "compatible type" are current usage, not decisions. The owner's rule of 2026-12-11, that new names win when they collide with older ones, does not choose them, and "compatible type" was recorded only as a candidate.
+  - the owner's decisions on record: hiding is renamed (2026-12-12), and the specification the owner approved writes execution X_A; the notation +, ×, ⊗⁺ and ⊗⁻ (2026-12-13); slack, interval and tight types (2026-12-23).
+- **Not decided by the owner** (corrected 2026-12-16). "Configuration", "contraction" for a pair inside one configuration, "fusion" for joining two, and "compatible type" are current usage, not decisions. The owner's rule of 2026-12-11, that new names win when they collide with older ones, does not choose them, and "compatible type" was recorded only as a candidate; the owner renamed it "slack type" on 2026-12-23.
 - **The map's:**
   - one word, one sense, across the four papers and Lean;
   - two names for one object are unified; one name for different objects is split;
@@ -203,7 +204,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | indistinguishability | **observational equivalence**, qualified by the reading and the contexts | "contextual equivalence", I Def 4.30 (STR-073); Lean `FocusEquivalent` | Lean `ObservationallyEquivalent`. The syntactic congruence is named once. |
 | keeping part of an outcome | **reading**: on sets, on counts, on weights, by a pole, by erasure; **observation** = reading after outcome; **measurement**; **augmentation** | I Def 6.2 (STR-102) "Observations" becomes "Readings"; II's "Observation" environment becomes "Finding"; I Lemma 4.12 (STR-055) "The stellar reading" becomes **the stellar translation** | |
 | readings that commute with execution | **weighted cardinality** μ, **cycle index**, **character**, **ground weight**; **valuation** and **the valuation law** | | "Valuation" in F6's wide sense: any V the observation factors through. |
-| (R, U, X) with U ⊥ X | **compatible type** (current usage); **map** of types | "slack" | Hyland and Schalk's "slack", "double glueing" and Wille's "preconcept" [recalled] are named once. |
+| (R, U, X) with U ⊥ X | **slack type** (the owner's decision, 2026-12-23); **map** of types | "compatible type" (renamed 2026-12-23) | The name is Hyland and Schalk's. "Double glueing" and Wille's "preconcept" [recalled] are named once. |
 | both sides closed | **interval type** ⟨U, U′⟩; **guarantees**, **allows**; **lower and upper endpoints** | "ends" of an interval | |
 | each side forced by the other | **tight type** | | "Formal concept" is named once, at the Lean identity. |
 | swapping points and tests | **dual** | | |
@@ -257,7 +258,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | ζ = exp ϖ | **zeta function**; **Hall's count**; **the log-determinant formula** | the map's "covering law" | Bowen and Lanford are named once [recalled]. |
 | counters | **counter**, in the automata sense only; **binary counter** | | |
 | charge | **charge**, for one flow and for a word alike | Lean `displacement` | With F8a, the ℤ^d case of the net voltage. |
-| control compatibility | **closed walk** in the control graph | Lean `ControlCompatible` | Lean `IsClosedWalk`. "Compatible" stays with types. |
+| control compatibility | **closed walk** in the control graph | Lean `ControlCompatible` | Lean `IsClosedWalk`. "Compatible" stays with the condition U ⊥ X of types. |
 | IV Def 6.2 (RES-058) | **input of width k**; **Width_k** | "instance of rank k"; Rank_k | |
 | IV Section 7 | **interaction on R**; **tree interaction**; **cover** | IV's "matching" and "tree matching"; the "covering" of Γ; Prop 7.13 "Contraction" becomes "Bounded components" | Fragment, cell, clash, round and decoration stay local words. |
 | hidden | **executed symbols**, IV's S; **scalar part**, #674's hidden scalar; **private states**; **internal variables**, II's hidden parameters | "hidden" | RES proposed "closed part" for #674's scalar; "closed" stays with closure. |

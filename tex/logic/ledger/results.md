@@ -47,7 +47,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-025](#log-025) | Proposition 3.17 | Three classes of foci | by hand | 19 | [sections/s3-observation.tex:942](../sections/s3-observation.tex#L942) |
 | [LOG-026](#log-026) | Proposition 3.18 | Observational equivalence of scalars | by hand | 4 | [sections/s3-observation.tex:1024](../sections/s3-observation.tex#L1024) |
 | [LOG-027](#log-027) | Proposition 3.19 | Closed predicates at the five foci | by hand | 11 | [sections/s3-observation.tex:1066](../sections/s3-observation.tex#L1066) |
-| [LOG-028](#log-028) | Definition 4.1 | Compatible, interval and tight types |  |  | [sections/s4-types.tex:35](../sections/s4-types.tex#L35) |
+| [LOG-028](#log-028) | Definition 4.1 | Slack, interval and tight types |  |  | [sections/s4-types.tex:35](../sections/s4-types.tex#L35) |
 | [LOG-029](#log-029) | Theorem 4.2 | Adjoints | partly Lean | 38 | [sections/s4-types.tex:92](../sections/s4-types.tex#L92) |
 | [LOG-030](#log-030) | Theorem 4.3 | Interval representation | partly Lean | 18 | [sections/s4-types.tex:237](../sections/s4-types.tex#L237) |
 | [LOG-031](#log-031) | Example 4.4 | An interval on one symbol |  |  | [sections/s4-types.tex:300](../sections/s4-types.tex#L300) |
@@ -56,12 +56,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-034](#log-034) | Theorem 4.7 | No best closing | by hand | 9 | [sections/s4-types.tex:439](../sections/s4-types.tex#L439) |
 | [LOG-035](#log-035) | Theorem 4.8 | The ends are adjoints | partly Lean | 8 | [sections/s4-types.tex:529](../sections/s4-types.tex#L529) |
 | [LOG-036](#log-036) | Definition 4.9 | Tensors |  |  | [sections/s4-types.tex:588](../sections/s4-types.tex#L588) |
-| [LOG-037](#log-037) | Proposition 4.10 | `The \compat\ tensor` | partly Lean | 12 | [sections/s4-types.tex:619](../sections/s4-types.tex#L619) |
+| [LOG-037](#log-037) | Proposition 4.10 | `The \slack\ tensor` | partly Lean | 12 | [sections/s4-types.tex:619](../sections/s4-types.tex#L619) |
 | [LOG-038](#log-038) | Theorem 4.11 | Interval formulas | partly Lean | 23 | [sections/s4-types.tex:691](../sections/s4-types.tex#L691) |
 | [LOG-039](#log-039) | Corollary 4.12 | The adjoints and the tensor | partly Lean | 10 | [sections/s4-types.tex:781](../sections/s4-types.tex#L781) |
 | [LOG-040](#log-040) | Proposition 4.13 | The ends of a tensor | partly Lean | 11 | [sections/s4-types.tex:884](../sections/s4-types.tex#L884) |
 | [LOG-041](#log-041) | Example 4.14 | The comparisons need not be invertible |  |  | [sections/s4-types.tex:936](../sections/s4-types.tex#L936) |
-| [LOG-042](#log-042) | Example 4.15 | The compatible tensor does not descend |  |  | [sections/s4-types.tex:968](../sections/s4-types.tex#L968) |
+| [LOG-042](#log-042) | Example 4.15 | The slack tensor does not descend |  |  | [sections/s4-types.tex:968](../sections/s4-types.tex#L968) |
 | [LOG-043](#log-043) | Proposition 4.16 | Units | partly Lean | 9 | [sections/s4-types.tex:1008](../sections/s4-types.tex#L1008) |
 | [LOG-044](#log-044) | Proposition 4.17 | Not compact closed | by hand |  | [sections/s4-types.tex:1092](../sections/s4-types.tex#L1092) |
 | [LOG-045](#log-045) | Proposition 4.18 | Partitions | by hand |  | [sections/s4-types.tex:1135](../sections/s4-types.tex#L1135) |
@@ -251,7 +251,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-228](#log-228) | Theorem 7.32 | The least lift at one test | by hand |  | [sections/s7-copying.tex:1606](../sections/s7-copying.tex#L1606) |
 | [LOG-110](#log-110) | Theorem 7.33 | MELL is sound | by hand |  | [sections/s7-copying.tex:1684](../sections/s7-copying.tex#L1684) |
 | [LOG-203](#log-203) | Lemma 7.34 | `Proofs of ${!!\alpha} \vdash \alpha$` | by hand |  | [sections/s7-copying.tex:1726](../sections/s7-copying.tex#L1726) |
-| [LOG-111](#log-111) | Theorem 7.35 | No compatible lift characterises MELL or its intuitionistic fragment | by hand |  | [sections/s7-copying.tex:1759](../sections/s7-copying.tex#L1759) |
+| [LOG-111](#log-111) | Theorem 7.35 | No slack lift characterises MELL or its intuitionistic fragment | by hand |  | [sections/s7-copying.tex:1759](../sections/s7-copying.tex#L1759) |
 | [LOG-227](#log-227) | Proposition 7.36 | Removals | by hand |  | [sections/s7-copying.tex:1887](../sections/s7-copying.tex#L1887) |
 | [LOG-204](#log-204) | Proposition 7.37 | Extraction | by hand |  | [sections/s7-copying.tex:1970](../sections/s7-copying.tex#L1970) |
 | [LOG-223](#log-223) | Proposition 7.38 | Extraction in the closure kinds | by hand |  | [sections/s7-copying.tex:2025](../sections/s7-copying.tex#L2025) |
@@ -1321,18 +1321,18 @@ Fix a focus $\foc$.
 \end{enumerate}
 ```
 
-### LOG-028: Definition 4.1 (Compatible, interval and tight types)
+### LOG-028: Definition 4.1 (Slack, interval and tight types)
 
 <a id="log-028"></a>
 
-- Label `def:types`; [sections/s4-types.tex:35–51](../sections/s4-types.tex#L35); Section 4.1 (Compatible types and their maps).
+- Label `def:types`; [sections/s4-types.tex:35–51](../sections/s4-types.tex#L35); Section 4.1 (Slack types and their maps).
 - Cited by: [Proposition 7.4](#log-090), [Theorem 7.29](#log-217).
-- Fingerprint `d895b171a0c4f9b7`.
+- Fingerprint `f0c3ff147cfa73d3`.
 
 ```latex
 Fix a focus.
 \begin{enumerate}
-\item A \emph{\compat\ type} $A = (R, U, X)$ is an interface $R$ with a
+\item A \emph{\slack\ type} $A = (R, U, X)$ is an interface $R$ with a
   predicate $U$ on its points and a predicate $X$ on its tests such that
   every point satisfying $U$ passes every test satisfying $X$: $U \le
   \pol(X)$, or equivalently $X \le \pol(U)$.
@@ -1342,8 +1342,8 @@ Fix a focus.
   with $f \circ U \le V$ and $Y \circ f \le X$.
 \item The \emph{dual} of $A$ is $A^* := (R^*, X, U)$.
 \end{enumerate}
-We write $\CatC$, $\CatI$ and $\CatT$ for the categories of \compat,
-\intv\ and \tgt\ types with these maps, and $\CatC(A, B)$ for the
+We write $\CatS$, $\CatI$ and $\CatT$ for the categories of \slack,
+\intv\ and \tgt\ types with these maps, and $\CatS(A, B)$ for the
 predicate on the morphisms $R \to S$ that says that $f$ is a map.
 ```
 
@@ -1351,19 +1351,19 @@ predicate on the morphisms $R \to S$ that says that $f$ is a map.
 
 <a id="log-029"></a>
 
-- Label `thm:adjoints`; [sections/s4-types.tex:92–122](../sections/s4-types.tex#L92); Section 4.1 (Compatible types and their maps).
+- Label `thm:adjoints`; [sections/s4-types.tex:92–122](../sections/s4-types.tex#L92); Section 4.1 (Slack types and their maps).
 - Proofs: [sections/s4-types.tex:170–216](../sections/s4-types.tex#L170).
-- Status: partly Lean: for a category with a focus in place of Prog, with the condition that false is closed, on the points or on the tests, in place of the rejection of s_infinity, (1) Contraction.Logic.CompatibleType.allTests_isInterval_iff, Contraction.Logic.CompatibleType.allPoints_isInterval_iff, Contraction.Logic.CompatibleType.isTight_allTests and Contraction.Logic.CompatibleType.isTight_allPoints, and, for a scalar that absorbs on both sides in place of s_infinity and an interface with a point and a test, Contraction.Logic.CompatibleType.allTests_isInterval_iff_of_absorbing and Contraction.Logic.CompatibleType.allPoints_isInterval_iff_of_absorbing, (2) Contraction.Logic.CompatibleType.isMap_allTests and Contraction.Logic.CompatibleType.isMap_allPoints, (3) Contraction.Logic.CompatibleType.allTestsAdjunction, Contraction.Logic.CompatibleType.allPointsAdjunction, Contraction.Logic.IntervalType.allTestsAdjunction, Contraction.Logic.IntervalType.allPointsAdjunction, Contraction.Logic.TightType.allTestsAdjunction, Contraction.Logic.TightType.allPointsAdjunction, Contraction.Logic.CompatibleType.forget_preservesLimits, Contraction.Logic.CompatibleType.forget_preservesColimits, Contraction.Logic.IntervalType.forget_preservesLimits, Contraction.Logic.IntervalType.forget_preservesColimits, Contraction.Logic.TightType.forget_preservesLimits and Contraction.Logic.TightType.forget_preservesColimits, and (4) Contraction.Logic.CompatibleType.isTight_closedAllTests, Contraction.Logic.CompatibleType.isTight_closedAllPoints, Contraction.Logic.CompatibleType.isMap_closedAllTests, Contraction.Logic.CompatibleType.isMap_closedAllPoints, Contraction.Logic.IntervalType.closedAllTestsAdjunction, Contraction.Logic.IntervalType.closedAllPointsAdjunction, Contraction.Logic.TightType.closedAllTestsAdjunction, Contraction.Logic.TightType.closedAllPointsAdjunction, Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff and Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff; for Prog over any model of the rules, with a scalar that absorbs every scalar in place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and Contraction.Logic.Prog.isInterval_allPoints_iff, and (3) Contraction.Logic.Prog.intervalAllTestsAdjunction, Contraction.Logic.Prog.intervalAllPointsAdjunction, Contraction.Logic.Prog.tightAllTestsAdjunction and Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
-- Lean: [`Contraction.Logic.CompatibleType.allTests_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L220), [`Contraction.Logic.CompatibleType.allPoints_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L226), [`Contraction.Logic.CompatibleType.isTight_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L231), [`Contraction.Logic.CompatibleType.isTight_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L236), [`Contraction.Logic.CompatibleType.allTests_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L250), [`Contraction.Logic.CompatibleType.allPoints_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L263), [`Contraction.Logic.CompatibleType.isMap_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L274), [`Contraction.Logic.CompatibleType.isMap_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L279), [`Contraction.Logic.CompatibleType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L300), [`Contraction.Logic.CompatibleType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L313), [`Contraction.Logic.IntervalType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L512), [`Contraction.Logic.IntervalType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L517), [`Contraction.Logic.TightType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L553), [`Contraction.Logic.TightType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L558), [`Contraction.Logic.CompatibleType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L340), [`Contraction.Logic.CompatibleType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L344), [`Contraction.Logic.IntervalType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L535), [`Contraction.Logic.IntervalType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L540), [`Contraction.Logic.TightType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L573), [`Contraction.Logic.TightType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L578), [`Contraction.Logic.CompatibleType.isTight_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L403), [`Contraction.Logic.CompatibleType.isTight_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L408), [`Contraction.Logic.CompatibleType.isMap_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L415), [`Contraction.Logic.CompatibleType.isMap_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L421), [`Contraction.Logic.IntervalType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L521), [`Contraction.Logic.IntervalType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L526), [`Contraction.Logic.TightType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L562), [`Contraction.Logic.TightType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L566), [`Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L489), [`Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L496), [`Contraction.Logic.Prog.isInterval_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L139), [`Contraction.Logic.Prog.isInterval_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L145), [`Contraction.Logic.Prog.intervalAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L182), [`Contraction.Logic.Prog.intervalAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L188), [`Contraction.Logic.Prog.tightAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L194), [`Contraction.Logic.Prog.tightAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L200), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Status: partly Lean: for a category with a focus in place of Prog, with the condition that false is closed, on the points or on the tests, in place of the rejection of s_infinity, (1) Contraction.Logic.SlackType.allTests_isInterval_iff, Contraction.Logic.SlackType.allPoints_isInterval_iff, Contraction.Logic.SlackType.isTight_allTests and Contraction.Logic.SlackType.isTight_allPoints, and, for a scalar that absorbs on both sides in place of s_infinity and an interface with a point and a test, Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing and Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing, (2) Contraction.Logic.SlackType.isMap_allTests and Contraction.Logic.SlackType.isMap_allPoints, (3) Contraction.Logic.SlackType.allTestsAdjunction, Contraction.Logic.SlackType.allPointsAdjunction, Contraction.Logic.IntervalType.allTestsAdjunction, Contraction.Logic.IntervalType.allPointsAdjunction, Contraction.Logic.TightType.allTestsAdjunction, Contraction.Logic.TightType.allPointsAdjunction, Contraction.Logic.SlackType.forget_preservesLimits, Contraction.Logic.SlackType.forget_preservesColimits, Contraction.Logic.IntervalType.forget_preservesLimits, Contraction.Logic.IntervalType.forget_preservesColimits, Contraction.Logic.TightType.forget_preservesLimits and Contraction.Logic.TightType.forget_preservesColimits, and (4) Contraction.Logic.SlackType.isTight_closedAllTests, Contraction.Logic.SlackType.isTight_closedAllPoints, Contraction.Logic.SlackType.isMap_closedAllTests, Contraction.Logic.SlackType.isMap_closedAllPoints, Contraction.Logic.IntervalType.closedAllTestsAdjunction, Contraction.Logic.IntervalType.closedAllPointsAdjunction, Contraction.Logic.TightType.closedAllTestsAdjunction, Contraction.Logic.TightType.closedAllPointsAdjunction, Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff and Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff; for Prog over any model of the rules, with a scalar that absorbs every scalar in place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and Contraction.Logic.Prog.isInterval_allPoints_iff, and (3) Contraction.Logic.Prog.intervalAllTestsAdjunction, Contraction.Logic.Prog.intervalAllPointsAdjunction, Contraction.Logic.Prog.tightAllTestsAdjunction and Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
+- Lean: [`Contraction.Logic.SlackType.allTests_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L220), [`Contraction.Logic.SlackType.allPoints_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L226), [`Contraction.Logic.SlackType.isTight_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L231), [`Contraction.Logic.SlackType.isTight_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L236), [`Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L250), [`Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L263), [`Contraction.Logic.SlackType.isMap_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L274), [`Contraction.Logic.SlackType.isMap_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L279), [`Contraction.Logic.SlackType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L300), [`Contraction.Logic.SlackType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L313), [`Contraction.Logic.IntervalType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L512), [`Contraction.Logic.IntervalType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L517), [`Contraction.Logic.TightType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L553), [`Contraction.Logic.TightType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L558), [`Contraction.Logic.SlackType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L340), [`Contraction.Logic.SlackType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L344), [`Contraction.Logic.IntervalType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L535), [`Contraction.Logic.IntervalType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L540), [`Contraction.Logic.TightType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L573), [`Contraction.Logic.TightType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L578), [`Contraction.Logic.SlackType.isTight_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L403), [`Contraction.Logic.SlackType.isTight_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L408), [`Contraction.Logic.SlackType.isMap_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L415), [`Contraction.Logic.SlackType.isMap_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L421), [`Contraction.Logic.IntervalType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L521), [`Contraction.Logic.IntervalType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L526), [`Contraction.Logic.TightType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L562), [`Contraction.Logic.TightType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L566), [`Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L489), [`Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L496), [`Contraction.Logic.Prog.isInterval_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L139), [`Contraction.Logic.Prog.isInterval_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L145), [`Contraction.Logic.Prog.intervalAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L182), [`Contraction.Logic.Prog.intervalAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L188), [`Contraction.Logic.Prog.tightAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L194), [`Contraction.Logic.Prog.tightAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L200), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Proposition 3.14](#log-022), [Lemma 3.9](#log-017), [Proposition 3.19](#log-027), [Theorem 4.3](#log-030), [Lemma 3.10](#log-018).
 - Cites sections: `sec:interfaces`.
 - Cited by: [Corollary 4.12](#log-039), [Proposition 5.9](#log-053), [Corollary 5.28](#log-056), [Lemma 7.3](#log-089), [Proposition 7.4](#log-090), [Proposition 7.22](#log-103), [Remark 8.12](#log-131), [Lemma 8.16](#log-456).
-- Fingerprint `8a136e8e7ef5d506`, proofs `eae9345c0c757c04`.
+- Fingerprint `9890280703d0dab2`, proofs `eae9345c0c757c04`.
 
 ```latex
 Fix a focus $\foc$ and an interface $R$.
 \begin{enumerate}
-\item $\mathrm{L}(R)$ and $\mathrm{G}(R)$ are \compat\ types. They are
+\item $\mathrm{L}(R)$ and $\mathrm{G}(R)$ are \slack\ types. They are
   \intv\ types exactly when $\foc$ rejects $s_\infty$, that is, when
   $\foc$ satisfies (U0) (Proposition~\ref{prop:fatal}), and then they are
   \tgt.
@@ -1371,7 +1371,7 @@ Fix a focus $\foc$ and an interface $R$.
   a map $\mathrm{L}(R) \to B$, and every morphism $S \to R$ is a map $B
   \to \mathrm{G}(R)$.
 \item Hence $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, with
-  identities of $\Prog$ as units and counits, for \compat\ types, and, if
+  identities of $\Prog$ as units and counits, for \slack\ types, and, if
   $\foc$ rejects $s_\infty$, for \intv\ types and for \tgt\ types. In each
   case $\mathrm{U}$ is faithful, and it preserves every limit and every
   colimit that exists.
@@ -1398,8 +1398,8 @@ Fix a focus $\foc$ and an interface $R$.
 
 - Label `thm:intervals`; [sections/s4-types.tex:237–255](../sections/s4-types.tex#L237); Section 4.2 (Interval types).
 - Proofs: [sections/s4-types.tex:279–292](../sections/s4-types.tex#L279).
-- Status: partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category in (3), (1) Contraction.Logic.CompatibleType.isInterval_ival, Contraction.Logic.CompatibleType.testPolar_tests_ival, Contraction.Logic.CompatibleType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.CompatibleType.isMap_ival_iff, (3) Contraction.Logic.CompatibleType.dual_ival, and (4) Contraction.Logic.CompatibleType.isTight_ival_self, Contraction.Logic.CompatibleType.IsTight.ival_eq, Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.CompatibleType.isMap_iff_of_isTight; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4) Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of symbols, the tight type of the points and tests of (4), Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, with the dual type on R* in (3), Theorem thm:prog
-- Lean: [`Contraction.Logic.CompatibleType.isInterval_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L77), [`Contraction.Logic.CompatibleType.testPolar_tests_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L81), [`Contraction.Logic.CompatibleType.IsInterval.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L104), [`Contraction.Logic.IntervalType.equivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L179), [`Contraction.Logic.CompatibleType.isMap_ival_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L111), [`Contraction.Logic.CompatibleType.dual_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L164), [`Contraction.Logic.CompatibleType.isTight_ival_self`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L129), [`Contraction.Logic.CompatibleType.IsTight.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L134), [`Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L150), [`Contraction.Logic.CompatibleType.isMap_iff_of_isTight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L164), [`Contraction.Logic.Prog.intervalTypeEquivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L208), [`Contraction.Logic.Prog.intervalTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L215), [`Contraction.Logic.Prog.tightTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L221), [`Contraction.AtOne.tightTypeOf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L289), [`Contraction.AtOne.image_tightTypeOf_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L395), [`Contraction.AtOne.image_tightTypeOf_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L402), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Status: partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category in (3), (1) Contraction.Logic.SlackType.isInterval_ival, Contraction.Logic.SlackType.testPolar_tests_ival, Contraction.Logic.SlackType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.SlackType.isMap_ival_iff, (3) Contraction.Logic.SlackType.dual_ival, and (4) Contraction.Logic.SlackType.isTight_ival_self, Contraction.Logic.SlackType.IsTight.ival_eq, Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.SlackType.isMap_iff_of_isTight; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4) Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of symbols, the tight type of the points and tests of (4), Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, with the dual type on R* in (3), Theorem thm:prog
+- Lean: [`Contraction.Logic.SlackType.isInterval_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L77), [`Contraction.Logic.SlackType.testPolar_tests_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L81), [`Contraction.Logic.SlackType.IsInterval.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L104), [`Contraction.Logic.IntervalType.equivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L179), [`Contraction.Logic.SlackType.isMap_ival_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L111), [`Contraction.Logic.SlackType.dual_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L164), [`Contraction.Logic.SlackType.isTight_ival_self`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L129), [`Contraction.Logic.SlackType.IsTight.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L134), [`Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L150), [`Contraction.Logic.SlackType.isMap_iff_of_isTight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L164), [`Contraction.Logic.Prog.intervalTypeEquivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L208), [`Contraction.Logic.Prog.intervalTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L215), [`Contraction.Logic.Prog.tightTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L221), [`Contraction.AtOne.tightTypeOf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L289), [`Contraction.AtOne.image_tightTypeOf_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L395), [`Contraction.AtOne.image_tightTypeOf_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L402), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.10](#log-018).
 - Cited by: [Theorem 4.2](#log-029), [Proposition 4.5](#log-032), [Theorem 4.8](#log-035), [Theorem 4.11](#log-038), [Corollary 4.12](#log-039), [Proposition 4.13](#log-040), [Proposition 4.16](#log-043), [Theorem 5.10](#log-054), [Lemma 5.12](#log-055), [Proposition 5.22](#log-172), [Corollary 5.28](#log-056), [Lemma 5.67](#log-256), [Lemma 5.80](#log-237), [Proposition 5.121](#log-148), [Remark 5.126](#log-150), [Proposition 5.127](#log-160), [Lemma 5.128](#log-161), [Lemma 7.3](#log-089), [Proposition 7.4](#log-090), [Proposition 7.38](#log-223), [Theorem 7.39](#log-331), [Theorem 7.40](#log-332), [Remark 7.41](#log-335), [Theorem 7.42](#log-333).
 - Fingerprint `4f8582e8d15a3e00`, proofs `e57b9e88ad4c6d3f`.
@@ -1471,23 +1471,23 @@ isomorphism of categories
 
 - Label `prop:closing`; [sections/s4-types.tex:390–404](../sections/s4-types.tex#L390); Section 4.3 (Universal approximations).
 - Proofs: [sections/s4-types.tex:422–433](../sections/s4-types.tex#L422).
-- Status: partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.CompatibleType.closePoints, Contraction.Logic.CompatibleType.closePointsAdjunction, Contraction.Logic.CompatibleType.closePointsAdjunction_unit_app and Contraction.Logic.CompatibleType.isMap_closePointsObj_iff, (2) Contraction.Logic.CompatibleType.closeTests, Contraction.Logic.CompatibleType.closeTestsAdjunction, Contraction.Logic.CompatibleType.closeTestsAdjunction_counit_app and Contraction.Logic.CompatibleType.isMap_closeTestsObj_iff, and (3) Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff, Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff, Contraction.Logic.CompatibleType.closePointsIntervalAdjunction and Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.CompatibleType.closePoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L103), [`Contraction.Logic.CompatibleType.closePointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L118), [`Contraction.Logic.CompatibleType.closePointsAdjunction_unit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L144), [`Contraction.Logic.CompatibleType.isMap_closePointsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L87), [`Contraction.Logic.CompatibleType.closeTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L111), [`Contraction.Logic.CompatibleType.closeTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L132), [`Contraction.Logic.CompatibleType.closeTestsAdjunction_counit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L148), [`Contraction.Logic.CompatibleType.isMap_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L94), [`Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L210), [`Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L226), [`Contraction.Logic.CompatibleType.closePointsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L170), [`Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L186), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Status: partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.SlackType.closePoints, Contraction.Logic.SlackType.closePointsAdjunction, Contraction.Logic.SlackType.closePointsAdjunction_unit_app and Contraction.Logic.SlackType.isMap_closePointsObj_iff, (2) Contraction.Logic.SlackType.closeTests, Contraction.Logic.SlackType.closeTestsAdjunction, Contraction.Logic.SlackType.closeTestsAdjunction_counit_app and Contraction.Logic.SlackType.isMap_closeTestsObj_iff, and (3) Contraction.Logic.SlackType.isMap_id_closePointsObj_closeTestsObj_iff, Contraction.Logic.SlackType.isMap_closePointsObj_closeTestsObj_id_iff, Contraction.Logic.SlackType.closePointsIntervalAdjunction and Contraction.Logic.SlackType.closeTestsIntervalAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
+- Lean: [`Contraction.Logic.SlackType.closePoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L103), [`Contraction.Logic.SlackType.closePointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L118), [`Contraction.Logic.SlackType.closePointsAdjunction_unit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L144), [`Contraction.Logic.SlackType.isMap_closePointsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L87), [`Contraction.Logic.SlackType.closeTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L111), [`Contraction.Logic.SlackType.closeTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L132), [`Contraction.Logic.SlackType.closeTestsAdjunction_counit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L148), [`Contraction.Logic.SlackType.isMap_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L94), [`Contraction.Logic.SlackType.isMap_id_closePointsObj_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L210), [`Contraction.Logic.SlackType.isMap_closePointsObj_closeTestsObj_id_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L226), [`Contraction.Logic.SlackType.closePointsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L170), [`Contraction.Logic.SlackType.closeTestsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L186), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.10](#log-018).
 - Cited by: [Lemma 7.3](#log-089).
-- Fingerprint `e0fa7b48ffd31d88`, proofs `34afd4d357d57da3`.
+- Fingerprint `9c95ff4519c985e0`, proofs `7d127ce7ae9093fa`.
 
 ```latex
 \leavevmode
 \begin{enumerate}
-\item $\clp$ is a functor $\CatC \to \CatCp$, left adjoint to the
-  inclusion: $\CatC(\clp A, B) = \CatC(A, B)$ for every $B$ with closed
+\item $\clp$ is a functor $\CatS \to \CatSp$, left adjoint to the
+  inclusion: $\CatS(\clp A,\allowbreak B) = \CatS(A, B)$ for every $B$ with closed
   points, and the unit is $\mathrm{id}_R \colon A \to \clp A$.
-\item $\clt$ is a functor $\CatC \to \CatCt$, right adjoint to the
-  inclusion: $\CatC(A, \clt B) = \CatC(A, B)$ for every $A$ with closed
+\item $\clt$ is a functor $\CatS \to \CatSt$, right adjoint to the
+  inclusion: $\CatS(A,\allowbreak \clt B) = \CatS(A, B)$ for every $A$ with closed
   tests, and the counit is $\mathrm{id}_S \colon \clt B \to B$.
-\item $\clp$ restricts to a reflection of $\CatCt$ onto $\CatI$, and
-  $\clt$ to a coreflection of $\CatCp$ onto $\CatI$. The identity is a map
+\item $\clp$ restricts to a reflection of $\CatSt$ onto $\CatI$, and
+  $\clt$ to a coreflection of $\CatSp$ onto $\CatI$. The identity is a map
   $A \to \clp \clt A$ exactly when the tests of $A$ are closed, and a map
   $\clp \clt A \to A$ exactly when its points are.
 \end{enumerate}
@@ -1499,28 +1499,28 @@ isomorphism of categories
 
 - Label `thm:no-closing`; [sections/s4-types.tex:439–470](../sections/s4-types.tex#L439); Section 4.3 (Universal approximations).
 - Proofs: [sections/app-proofs-types.tex:4–119](../sections/app-proofs-types.tex#L4).
-- Status: by hand, proof in the paper; also Lean, (1) and (2) for a category with a focus at which false is closed on the points and the tests of every object, Contraction.Logic.CompatibleType.exists_greatest_of_reflection, Contraction.Logic.CompatibleType.exists_greatest_of_coreflection, Contraction.Logic.CompatibleType.isTestClosed_iUnion_of_isRightAdjoint and Contraction.Logic.CompatibleType.isClosed_iUnion_of_isLeftAdjoint; and (3)(a), Contraction.Logic.CompatibleType.no_adjoint_of_not_isAbsorbing and Contraction.Logic.Prog.no_adjoint_of_not_isAbsorbing, at Fe, F1, Fplus and Fpow, Contraction.Logic.Prog.fourFoci, at Frec, Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1, Contraction.AtOne.recFocusAtOne_union_not_closed; (3)(b) and (3)(c) are not in Lean, at main 01d262a2
-- Lean: [`Contraction.Logic.CompatibleType.exists_greatest_of_reflection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L148), [`Contraction.Logic.CompatibleType.exists_greatest_of_coreflection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L188), [`Contraction.Logic.CompatibleType.isTestClosed_iUnion_of_isRightAdjoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L230), [`Contraction.Logic.CompatibleType.isClosed_iUnion_of_isLeftAdjoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L241), [`Contraction.Logic.CompatibleType.no_adjoint_of_not_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L278), [`Contraction.Logic.Prog.no_adjoint_of_not_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L330), [`Contraction.Logic.Prog.fourFoci`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L694), [`Contraction.Logic.Prog.recFocus_union_not_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/RecordingFocus.lean#L358), [`Contraction.AtOne.recFocusAtOne_union_not_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Records.lean#L528).
+- Status: by hand, proof in the paper; also Lean, (1) and (2) for a category with a focus at which false is closed on the points and the tests of every object, Contraction.Logic.SlackType.exists_greatest_of_reflection, Contraction.Logic.SlackType.exists_greatest_of_coreflection, Contraction.Logic.SlackType.isTestClosed_iUnion_of_isRightAdjoint and Contraction.Logic.SlackType.isClosed_iUnion_of_isLeftAdjoint; and (3)(a), Contraction.Logic.SlackType.no_adjoint_of_not_isAbsorbing and Contraction.Logic.Prog.no_adjoint_of_not_isAbsorbing, at Fe, F1, Fplus and Fpow, Contraction.Logic.Prog.fourFoci, at Frec, Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1, Contraction.AtOne.recFocusAtOne_union_not_closed; (3)(b) and (3)(c) are not in Lean, at main 01d262a2
+- Lean: [`Contraction.Logic.SlackType.exists_greatest_of_reflection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L148), [`Contraction.Logic.SlackType.exists_greatest_of_coreflection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L188), [`Contraction.Logic.SlackType.isTestClosed_iUnion_of_isRightAdjoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L230), [`Contraction.Logic.SlackType.isClosed_iUnion_of_isLeftAdjoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L241), [`Contraction.Logic.SlackType.no_adjoint_of_not_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L278), [`Contraction.Logic.Prog.no_adjoint_of_not_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/NoBestClosing.lean#L330), [`Contraction.Logic.Prog.fourFoci`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L694), [`Contraction.Logic.Prog.recFocus_union_not_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/RecordingFocus.lean#L358), [`Contraction.AtOne.recFocusAtOne_union_not_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Records.lean#L528).
 - Cites: [Proposition 3.19](#log-027), [Definition 3.12](#log-020), [Proposition 3.17](#log-025), [Lemma 3.9](#log-017).
-- Fingerprint `07ff38fbdbb9c525`, proofs `36ba2bef6cb9127b`.
+- Fingerprint `e272c9ea4a1023b5`, proofs `36ba2bef6cb9127b`.
 
 ```latex
 Fix a focus that rejects $s_\infty$, so that $\false$ is closed on the
 points and on the tests of every interface
 (Proposition~\ref{prop:closed-scalars}(1)).
 \begin{enumerate}
-\item If a \compat\ type $(R, \false, Y)$ has a reflection into $\CatI$,
+\item If a \slack\ type $(R, \false, Y)$ has a reflection into $\CatI$,
   then there is a largest closed predicate below $Y$.
-\item If the inclusion $\CatI \to \CatC$ has a left or a right adjoint,
+\item If the inclusion $\CatI \to \CatS$ has a left or a right adjoint,
   then, on every interface, ``$Y_i$ for some $i$'' is closed for every
   family of closed predicates $Y_i$ on the tests, and likewise on the
   points.
 \item At each of the five foci, and at every focus that rejects $\zs$ and
   is not absorbing (Definition~\ref{def:absorbed}), some interface $R$ has
   closed predicates $Y_0$ and $Y_1$ on its tests such that $Y :=$ ``$Y_0
-  \orp Y_1$'' is not closed. So the \compat\ type $(R, \false, Y)$ has no
+  \orp Y_1$'' is not closed. So the \slack\ type $(R, \false, Y)$ has no
   reflection into $\CatI$, $(R^*, Y, \false)$ has no coreflection, and the
-  inclusion $\CatI \to \CatC$ has neither a left nor a right adjoint. With
+  inclusion $\CatI \to \CatS$ has neither a left nor a right adjoint. With
   $E^k_n$ the configuration of $n$ literals $\sy a^+(c_k)$, for $c_0 =
   \nil$ and $c_1 = (\nil, \nil)$, one can take:
   \begin{enumerate}
@@ -1543,8 +1543,8 @@ points and on the tests of every interface
 
 - Label `thm:ends`; [sections/s4-types.tex:529–533](../sections/s4-types.tex#L529); Section 4.3 (Universal approximations).
 - Proofs: [sections/s4-types.tex:546–564](../sections/s4-types.tex#L546).
-- Status: partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category, Contraction.Logic.IntervalType.low, Contraction.Logic.IntervalType.up, Contraction.Logic.IntervalType.upAdjunction and Contraction.Logic.IntervalType.lowAdjunction, with identities as units and counits, and the duals, Contraction.Logic.CompatibleType.low_dual and Contraction.Logic.CompatibleType.up_dual, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, with the dual type on R*, Theorem thm:prog
-- Lean: [`Contraction.Logic.IntervalType.low`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L275), [`Contraction.Logic.IntervalType.up`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L281), [`Contraction.Logic.IntervalType.upAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L309), [`Contraction.Logic.IntervalType.lowAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L295), [`Contraction.Logic.CompatibleType.low_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L174), [`Contraction.Logic.CompatibleType.up_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L183), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Status: partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category, Contraction.Logic.IntervalType.low, Contraction.Logic.IntervalType.up, Contraction.Logic.IntervalType.upAdjunction and Contraction.Logic.IntervalType.lowAdjunction, with identities as units and counits, and the duals, Contraction.Logic.SlackType.low_dual and Contraction.Logic.SlackType.up_dual, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, with the dual type on R*, Theorem thm:prog
+- Lean: [`Contraction.Logic.IntervalType.low`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L275), [`Contraction.Logic.IntervalType.up`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L281), [`Contraction.Logic.IntervalType.upAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L309), [`Contraction.Logic.IntervalType.lowAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L295), [`Contraction.Logic.SlackType.low_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L174), [`Contraction.Logic.SlackType.up_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L183), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Proposition 4.5](#log-032), [Theorem 4.3](#log-030).
 - Fingerprint `8d144874f6da1293`, proofs `3d0b8c59341c052f`.
 
@@ -1561,17 +1561,17 @@ $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 - Label `def:tensors`; [sections/s4-types.tex:588–608](../sections/s4-types.tex#L588); Section 4.4 (Tensor and par).
 - Cites: [Theorem 4.11](#log-038).
 - Cited by: [Corollary 4.12](#log-039), [Lemma 5.3](#log-048), [Lemma 5.41](#log-059), [Lemma 5.51](#log-065), [Theorem 5.52](#log-066), [Proposition 5.54](#log-176), [Lemma 5.122](#log-153), [Proposition 7.27](#log-108), [Theorem 7.30](#log-224), [Theorem 7.35](#log-111), [Proposition 7.37](#log-204), [Proposition 7.46](#log-114), [Lemma 7.51](#log-209), [Theorem 7.59](#log-225), [Lemma 7.62](#log-290), [Theorem 7.63](#log-291), [Theorem 7.65](#log-293), [Definition 8.13](#log-453), [Definition 8.14](#log-454), [Proposition 8.41](#log-130).
-- Fingerprint `e22e73555b7d3541`.
+- Fingerprint `cc619b54aa26a115`.
 
 ```latex
-For \compat\ types $A = (R, U, X)$ and $B = (S, V, Y)$, read a test $z$ of
+For \slack\ types $A = (R, U, X)$ and $B = (S, V, Y)$, read a test $z$ of
 $R \otimes S$ as a morphism $R \to S^*$, and a point $v$ of $S$ as a test
 of $S^*$; let
 \begin{leftdisplay}
-&A \ctp B := \bigl(R \otimes S,\ U + V,\ \CatC(A, B^*)\bigr),\\
-&\CatC(A, B^*)(z) := \bigl((u : \Point(R)) \to U(u) \to Y(z \circ
+&A \ctp B := \bigl(R \otimes S,\ U + V,\ \CatS(A, B^*)\bigr),\\
+&\CatS(A, B^*)(z) := \bigl((u : \Point(R)) \to U(u) \to Y(z \circ
   u)\bigr)\\
-&\hphantom{\CatC(A, B^*)(z) := {}} \text{and } \bigl((v : \Point(S)) \to
+&\hphantom{\CatS(A, B^*)(z) := {}} \text{and } \bigl((v : \Point(S)) \to
   V(v) \to X(v \circ z)\bigr),\\
 &A \ctm B := (A^* \ctp B^*)^*, \qquad \cunitp := (I, \eqto{\zs}, \foc),
   \qquad \cunitm := (\cunitp)^*.
@@ -1585,26 +1585,26 @@ Here $A \tp B$ is an \intv\ type, as the tests of $A \ctp B$ are closed
 (Theorem~\ref{thm:interval-formulas}(1)).
 ```
 
-### LOG-037: Proposition 4.10 (The \compat\ tensor)
+### LOG-037: Proposition 4.10 (The \slack\ tensor)
 
 <a id="log-037"></a>
 
-- Label `prop:compatible-maps`; [sections/s4-types.tex:619–645](../sections/s4-types.tex#L619); Section 4.4 (Tensor and par).
+- Label `prop:slack-maps`; [sections/s4-types.tex:619–645](../sections/s4-types.tex#L619); Section 4.4 (Tensor and par).
 - Proofs: [sections/s4-types.tex:663–679](../sections/s4-types.tex#L663), [sections/app-proofs-types.tex:121–152](../sections/app-proofs-types.tex#L121), [sections/app-proofs-types.tex:154–216](../sections/app-proofs-types.tex#L154).
-- Status: partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.CompatibleType.linearHom, (1) Contraction.Logic.CompatibleType.tensor and Contraction.Logic.CompatibleType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.CompatibleType.isMap_tensor_iff and Contraction.Logic.CompatibleType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.CompatibleType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.tensor and Contraction.Logic.CompatibleType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of (4), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.CompatibleType.linearHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L112), [`Contraction.Logic.CompatibleType.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L379), [`Contraction.Logic.CompatibleType.mem_linearHom_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L128), [`Contraction.Logic.CompatibleType.isMap_tensor_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L140), [`Contraction.Logic.CompatibleType.isMap_curry_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L159), [`Contraction.Logic.CompatibleType.tensorUnitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L453), [`Contraction.Logic.CompatibleType.IsMap.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L416), [`Contraction.Logic.CompatibleType.IsMap.par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L128), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262).
+- Status: partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of (4), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
+- Lean: [`Contraction.Logic.SlackType.linearHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L112), [`Contraction.Logic.SlackType.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L379), [`Contraction.Logic.SlackType.mem_linearHom_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L128), [`Contraction.Logic.SlackType.isMap_tensor_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L140), [`Contraction.Logic.SlackType.isMap_curry_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L159), [`Contraction.Logic.SlackType.tensorUnitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L453), [`Contraction.Logic.SlackType.IsMap.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L416), [`Contraction.Logic.SlackType.IsMap.par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L128), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262).
 - Cites: [Lemma 2.6](#log-006).
-- Cites sections: `app:currying`, `app:compatible-star`, `sec:compatible`.
+- Cites sections: `app:currying`, `app:slack-star`, `sec:slack`.
 - Cited by: [Corollary 4.12](#log-039), [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Proposition 5.9](#log-053), [Lemma 7.3](#log-089), [Theorem 7.35](#log-111), [Proposition 7.37](#log-204), [Theorem 7.44](#log-112), [Proposition 7.46](#log-114), [Proposition 7.60](#log-207), [Theorem 7.61](#log-229), [Lemma 7.62](#log-290), [Theorem 7.63](#log-291), [Theorem 7.65](#log-293).
-- Fingerprint `24fb197823c57672`, proofs `3548934398dfdfeb`.
+- Fingerprint `6c582b3b7ffb1ec7`, proofs `8ce72b4d42c4439c`.
 
 ```latex
-Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \compat\
+Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \slack\
 types.
 \begin{enumerate}
-\item $A \ctp B$ is a \compat\ type, and $A^* \ctm B = (R^* \otimes S,\
-  \CatC(A, B),\ U + Y)$: its points are the maps $A \to B$.
-\item \emph{Currying.} $\CatC(A \ctp B, C) = \CatC(A, B^* \ctm C)$, as
+\item $A \ctp B$ is a \slack\ type, and $A^* \ctm B = (R^* \otimes S,\
+  \CatS(A, B),\ U + Y)$: its points are the maps $A \to B$.
+\item \emph{Currying.} $\CatS(A \ctp B, C) = \CatS(A, B^* \ctm C)$, as
   predicates on the series on $R^* \otimes S^* \otimes Q$: a series $f$
   satisfies them exactly when
   \begin{leftdisplay}
@@ -1618,7 +1618,7 @@ types.
   for points $u$ of $R$ and $v$ of $S$ and tests $z$ of $Q$, each
   condition with its own quantifiers.
 \item \emph{Unit.} $A \ctp \cunitp = A$.
-\item \emph{Structure.} $\CatC$ is $*$-autonomous, with the tensor $\ctp$,
+\item \emph{Structure.} $\CatS$ is $*$-autonomous, with the tensor $\ctp$,
   the dual $A \mapsto A^*$ and the unit $\cunitp$. On maps $f \colon A \to
   A'$ and $g \colon B \to B'$ the tensor and the par act as $f + g$, and
   the forgetful functor to $\Prog$ preserves the structure. The internal
@@ -1632,8 +1632,8 @@ types.
 
 - Label `thm:interval-formulas`; [sections/s4-types.tex:691–718](../sections/s4-types.tex#L691); Section 4.4 (Tensor and par).
 - Proofs: [sections/app-proofs-types.tex:218–296](../sections/app-proofs-types.tex#L218).
-- Status: partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.CompatibleType.tensorTests_eq, Contraction.Logic.CompatibleType.isTestClosed_tensorTests, Contraction.Logic.CompatibleType.intervalTensor_eq_ival, Contraction.Logic.CompatibleType.intervalPar_eq_ival, Contraction.Logic.CompatibleType.intervalUnit_eq_ival and Contraction.Logic.CompatibleType.parUnit_eq_ival, (2) Contraction.Logic.CompatibleType.setOf_isMap_eq, Contraction.Logic.CompatibleType.linearHom_points_eq and Contraction.Logic.CompatibleType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.intervalTensor and Contraction.Logic.CompatibleType.IsMap.intervalPar, of tight types, Contraction.Logic.CompatibleType.isTight_intervalTensor and Contraction.Logic.CompatibleType.isTight_intervalPar, currying, Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTensor_eq_ival and Contraction.Logic.Prog.intervalPar_eq_ival, (2) Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of (3), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.CompatibleType.tensorTests_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L488), [`Contraction.Logic.CompatibleType.isTestClosed_tensorTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L498), [`Contraction.Logic.CompatibleType.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L511), [`Contraction.Logic.CompatibleType.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L191), [`Contraction.Logic.CompatibleType.intervalUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L524), [`Contraction.Logic.CompatibleType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.CompatibleType.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L189), [`Contraction.Logic.CompatibleType.linearHom_points_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L216), [`Contraction.Logic.CompatibleType.isInterval_intervalHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L229), [`Contraction.Logic.CompatibleType.IsMap.intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L434), [`Contraction.Logic.CompatibleType.IsMap.intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L145), [`Contraction.Logic.CompatibleType.isTight_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L631), [`Contraction.Logic.CompatibleType.isTight_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L217), [`Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L239), [`Contraction.Logic.CompatibleType.isMap_intervalUnit_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L537), [`Contraction.Logic.Prog.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L230), [`Contraction.Logic.Prog.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L241), [`Contraction.Logic.Prog.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L270), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262), [`Contraction.Logic.Prog.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L279), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188).
+- Status: partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq, Contraction.Logic.SlackType.isTestClosed_tensorTests, Contraction.Logic.SlackType.intervalTensor_eq_ival, Contraction.Logic.SlackType.intervalPar_eq_ival, Contraction.Logic.SlackType.intervalUnit_eq_ival and Contraction.Logic.SlackType.parUnit_eq_ival, (2) Contraction.Logic.SlackType.setOf_isMap_eq, Contraction.Logic.SlackType.linearHom_points_eq and Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.intervalTensor and Contraction.Logic.SlackType.IsMap.intervalPar, of tight types, Contraction.Logic.SlackType.isTight_intervalTensor and Contraction.Logic.SlackType.isTight_intervalPar, currying, Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.SlackType.isMap_intervalUnit_iff; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTensor_eq_ival and Contraction.Logic.Prog.intervalPar_eq_ival, (2) Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of (3), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
+- Lean: [`Contraction.Logic.SlackType.tensorTests_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L488), [`Contraction.Logic.SlackType.isTestClosed_tensorTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L498), [`Contraction.Logic.SlackType.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L511), [`Contraction.Logic.SlackType.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L191), [`Contraction.Logic.SlackType.intervalUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L524), [`Contraction.Logic.SlackType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.SlackType.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L189), [`Contraction.Logic.SlackType.linearHom_points_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L216), [`Contraction.Logic.SlackType.isInterval_intervalHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L229), [`Contraction.Logic.SlackType.IsMap.intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L434), [`Contraction.Logic.SlackType.IsMap.intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L145), [`Contraction.Logic.SlackType.isTight_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L631), [`Contraction.Logic.SlackType.isTight_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L217), [`Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L239), [`Contraction.Logic.SlackType.isMap_intervalUnit_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L537), [`Contraction.Logic.Prog.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L230), [`Contraction.Logic.Prog.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L241), [`Contraction.Logic.Prog.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L270), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262), [`Contraction.Logic.Prog.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L279), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188).
 - Cites: [Lemma 3.9](#log-017), [Theorem 4.3](#log-030), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Proposition 4.13](#log-040).
 - Cited by: [Definition 4.9](#log-036), [Corollary 4.12](#log-039), [Proposition 4.13](#log-040), [Example 4.15](#log-042), [Proposition 4.17](#log-044), [Proposition 5.2](#log-047), [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Proposition 5.9](#log-053), [Theorem 5.10](#log-054), [Lemma 5.12](#log-055), [Proposition 5.21](#log-171), [Proposition 5.22](#log-172), [Theorem 5.24](#log-184), [Corollary 5.28](#log-056), [Theorem 5.52](#log-066), [Theorem 5.56](#log-067), [Proposition 5.58](#log-069), [Lemma 5.67](#log-256), [Lemma 5.80](#log-237), [Remark 5.101](#log-246), [Lemma 5.103](#log-248), [Lemma 5.117](#log-167), [Proposition 5.121](#log-148), [Lemma 5.122](#log-153), [Remark 5.126](#log-150), [Proposition 5.127](#log-160), [Theorem 5.130](#log-168), [Proposition 5.133](#log-169), [Lemma 7.3](#log-089), [Theorem 7.15](#log-100), [Proposition 7.22](#log-103), [Proposition 7.38](#log-223), [Theorem 7.39](#log-331), [Theorem 7.40](#log-332), [Remark 7.41](#log-335), [Theorem 7.42](#log-333).
 - Fingerprint `562a07e74ac49d46`, proofs `83a27eb5099da2ee`.
@@ -1673,11 +1673,11 @@ types.
 
 - Label `cor:adjoints-tensor`; [sections/s4-types.tex:781–807](../sections/s4-types.tex#L781); Section 4.4 (Tensor and par).
 - Proofs: [sections/s4-types.tex:827–874](../sections/s4-types.tex#L827).
-- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) for compatible types and, except G(R) par B, for interval types, Contraction.Logic.CompatibleType.allTests_tensor, Contraction.Logic.CompatibleType.allTests_intervalTensor, Contraction.Logic.CompatibleType.closedAllTests_intervalTensor, Contraction.Logic.CompatibleType.par_allPoints and Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: (1), in (2) G(R) par B for interval types and the equations for tight types, the rest of (3) and the closing sentence, proof in the paper, and reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
-- Lean: [`Contraction.Logic.CompatibleType.allTests_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L559), [`Contraction.Logic.CompatibleType.allTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L569), [`Contraction.Logic.CompatibleType.closedAllTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L586), [`Contraction.Logic.CompatibleType.par_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L279), [`Contraction.Logic.CompatibleType.intervalPar_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L288), [`Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L607), [`Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L614), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
+- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) for slack types and, except G(R) par B, for interval types, Contraction.Logic.SlackType.allTests_tensor, Contraction.Logic.SlackType.allTests_intervalTensor, Contraction.Logic.SlackType.closedAllTests_intervalTensor, Contraction.Logic.SlackType.par_allPoints and Contraction.Logic.SlackType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests and Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: (1), in (2) G(R) par B for interval types and the equations for tight types, the rest of (3) and the closing sentence, proof in the paper, and reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
+- Lean: [`Contraction.Logic.SlackType.allTests_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L559), [`Contraction.Logic.SlackType.allTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L569), [`Contraction.Logic.SlackType.closedAllTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L586), [`Contraction.Logic.SlackType.par_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L279), [`Contraction.Logic.SlackType.intervalPar_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L288), [`Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L607), [`Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L614), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
 - Cites: [Definition 4.9](#log-036), [Proposition 4.10](#log-037), [Theorem 4.11](#log-038), [Theorem 4.2](#log-029), [Lemma 2.6](#log-006), [Lemma 3.9](#log-017), [Theorem 4.3](#log-030).
 - Cited by: [Proposition 4.17](#log-044), [Corollary 5.28](#log-056).
-- Fingerprint `284101a512c1adc5`, proofs `350d1f9a1d5afd7e`.
+- Fingerprint `cdb76dfff3945d20`, proofs `c8b2edee3c194b48`.
 
 ```latex
 Fix a focus and one of the three kinds; write $\otimes$ and $\parr$ for
@@ -1687,7 +1687,7 @@ the tensor and the par of the kind, and $1$ for the unit of its tensor.
   duals: $\mathrm{U}(A \otimes B) = \mathrm{U}A \otimes \mathrm{U}B$,
   $\mathrm{U}1 = I$ and $\mathrm{U}(A^*) = (\mathrm{U}A)^*$, and
   $\mathrm{U}$ sends the structure maps of the kind to those of $\Prog$.
-\item Let the kind be \compat, or let the focus reject $s_\infty$. For
+\item Let the kind be \slack, or let the focus reject $s_\infty$. For
   every type $B$ on $S$,
   \begin{leftdisplay}
   &\mathrm{L}(R) \otimes B = \mathrm{L}(R \otimes S), \qquad
@@ -1713,8 +1713,8 @@ test is $\mathrm{G}(R)$.
 
 - Label `prop:ends-tensor`; [sections/s4-types.tex:884–905](../sections/s4-types.tex#L884); Section 4.4 (Tensor and par).
 - Proofs: [sections/app-proofs-types.tex:298–319](../sections/app-proofs-types.tex#L298).
-- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, (1) without its last sentence, Contraction.Logic.CompatibleType.low_intervalTensor, Contraction.Logic.CompatibleType.up_intervalPar, Contraction.Logic.CompatibleType.low_intervalUnit, Contraction.Logic.CompatibleType.up_intervalUnit, Contraction.Logic.CompatibleType.low_parUnit, Contraction.Logic.CompatibleType.up_parUnit, Contraction.Logic.CompatibleType.isMap_up_intervalTensor and Contraction.Logic.CompatibleType.isMap_low_intervalPar, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: (2) and the last sentence of (1), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.CompatibleType.low_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L638), [`Contraction.Logic.CompatibleType.up_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L226), [`Contraction.Logic.CompatibleType.low_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L255), [`Contraction.Logic.CompatibleType.up_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L260), [`Contraction.Logic.CompatibleType.low_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L267), [`Contraction.Logic.CompatibleType.up_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L271), [`Contraction.Logic.CompatibleType.isMap_up_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L657), [`Contraction.Logic.CompatibleType.isMap_low_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L239), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
+- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, (1) without its last sentence, Contraction.Logic.SlackType.low_intervalTensor, Contraction.Logic.SlackType.up_intervalPar, Contraction.Logic.SlackType.low_intervalUnit, Contraction.Logic.SlackType.up_intervalUnit, Contraction.Logic.SlackType.low_parUnit, Contraction.Logic.SlackType.up_parUnit, Contraction.Logic.SlackType.isMap_up_intervalTensor and Contraction.Logic.SlackType.isMap_low_intervalPar, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: (2) and the last sentence of (1), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
+- Lean: [`Contraction.Logic.SlackType.low_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L638), [`Contraction.Logic.SlackType.up_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L226), [`Contraction.Logic.SlackType.low_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L255), [`Contraction.Logic.SlackType.up_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L260), [`Contraction.Logic.SlackType.low_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L267), [`Contraction.Logic.SlackType.up_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L271), [`Contraction.Logic.SlackType.isMap_up_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L657), [`Contraction.Logic.SlackType.isMap_low_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L239), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
 - Cites: [Theorem 4.11](#log-038), [Proposition 3.11](#log-019), [Theorem 4.3](#log-030).
 - Cited by: [Theorem 4.11](#log-038).
 - Fingerprint `675015abae2d7742`, proofs `77d59eb8ae44e013`.
@@ -1778,7 +1778,7 @@ for $1 \le k \le n$, be \intv\ types.
 \end{enumerate}
 ```
 
-### LOG-042: Example 4.15 (The compatible tensor does not descend)
+### LOG-042: Example 4.15 (The slack tensor does not descend)
 
 <a id="log-042"></a>
 
@@ -1809,12 +1809,12 @@ satisfies $\true$ and not $\Fone$.
 
 - Label `prop:units`; [sections/s4-types.tex:1008–1058](../sections/s4-types.tex#L1008); Section 4.5 (Units, mix and partitions).
 - Proofs: [sections/app-proofs-types.tex:321–475](../sections/app-proofs-types.tex#L321).
-- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, the first sentence, Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed, Contraction.Logic.CompatibleType.isTight_intervalUnit, Contraction.Logic.CompatibleType.parUnit_eq_ival and Contraction.Logic.CompatibleType.isTight_parUnit; for Prog over any model of the rules, the first sentence, Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed and Contraction.Logic.Prog.parUnit_eq_ival, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: the rest, proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L687), [`Contraction.Logic.CompatibleType.isTight_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L531), [`Contraction.Logic.CompatibleType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.CompatibleType.isTight_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L697), [`Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L251), [`Contraction.Logic.Prog.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L256), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
+- Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, the first sentence, Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed, Contraction.Logic.SlackType.isTight_intervalUnit, Contraction.Logic.SlackType.parUnit_eq_ival and Contraction.Logic.SlackType.isTight_parUnit; for Prog over any model of the rules, the first sentence, Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed and Contraction.Logic.Prog.parUnit_eq_ival, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: the rest, proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
+- Lean: [`Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L687), [`Contraction.Logic.SlackType.isTight_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L531), [`Contraction.Logic.SlackType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.SlackType.isTight_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L697), [`Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L251), [`Contraction.Logic.Prog.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L256), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
 - Cites: [Proposition 3.19](#log-027), [Proposition 3.15](#log-023), [Theorem 4.3](#log-030), [Lemma 2.14](#log-013), [Lemma 5.3](#log-048), [Lemma 5.94](#log-196), [Lemma 5.39](#log-057).
 - Cites sections: `sec:every-formula`, `proofs:app-every-formula`.
 - Cited by: [Proposition 4.17](#log-044), [Proposition 5.134](#log-156), [Theorem 7.39](#log-331), [Remark 7.41](#log-335).
-- Fingerprint `8fa61ee5ec11e46a`, proofs `6732121546385e13`.
+- Fingerprint `9fa61b99a2f71f8b`, proofs `6732121546385e13`.
 
 ```latex
 At every focus $\foc$, the units of \intv\ and \tgt\ types are
@@ -1824,7 +1824,7 @@ At every focus $\foc$, the units of \intv\ and \tgt\ types are
 \end{leftdisplay}
 At $\Ffin$, $\Fone$, $\FGoI$, $\Fset$ and $\Fe$, the predicate
 $\operatorname{Stab}(\foc)$ is $\Ffin$, $\eqto{\zs}$, $\Gg$, $\Mm$ and
-$\eqto{\zs}$. So, among the five foci, $\unitp$ is the \compat\ unit
+$\eqto{\zs}$. So, among the five foci, $\unitp$ is the \slack\ unit
 $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 \begin{enumerate}
 \item at $\Ffin$, $\unitp = \unitm$, so the identity is a map $\unitm \to
@@ -1933,10 +1933,10 @@ $\Ffin$ exactly when it is a forest.
 
 - Label `def:uniform`; [sections/s5-proofs.tex:109–118](../sections/s5-proofs.tex#L109); Section 5 (Proofs as uniform points).
 - Cited by: [Definition 8.17](#log-457).
-- Fingerprint `c12aa4dd5f277d23`.
+- Fingerprint `4189e3a1f83d64f3`.
 
 ```latex
-Fix a focus and one of the three kinds: \compat, \intv\ or \tgt\ types.
+Fix a focus and one of the three kinds: \slack, \intv\ or \tgt\ types.
 An \emph{interpretation} assigns to each atom a type of this kind on the
 interface $\{\sy a\}$ with the sign $+$. A leaf $\alpha$ then stands for
 the type of $\alpha$, and a leaf $\alpha^*$ for its dual, with $\sy a$
@@ -1981,7 +1981,7 @@ Fix a focus.
 - Cites: [Theorem 4.11](#log-038), [Proposition 5.2](#log-047), [Proposition 4.10](#log-037), [Definition 4.9](#log-036).
 - Cites sections: `app:nets-uniform`.
 - Cited by: [Proposition 4.16](#log-043), [Theorem 5.5](#log-050), [Proposition 5.6](#log-051), [Theorem 5.7](#log-052), [Corollary 5.28](#log-056), [Corollary 5.36](#log-408), [Theorem 5.47](#log-189), [Theorem 5.52](#log-066), [Theorem 5.56](#log-067), [Proposition 5.58](#log-069), [Corollary 5.61](#log-180), [Theorem 5.66](#log-193), [Theorem 5.72](#log-258), [Theorem 5.95](#log-194), [Lemma 5.122](#log-153), [Theorem 5.123](#log-154), [Corollary 5.124](#log-155), [Theorem 5.130](#log-168), [Proposition 5.138](#log-166).
-- Fingerprint `71478ef80cf1ab6d`, proofs `77ae0d41b8ea338b`.
+- Fingerprint `71478ef80cf1ab6d`, proofs `335168b5f4462b1e`.
 
 ```latex
 At every focus, the series of a proof net of a formula is a uniform point
@@ -2055,9 +2055,9 @@ of these series is the series of a linking.
 - Status: by hand, proof in the paper; also Lean, for the direction of (1) from mix nets only: for tight types, on the series at 1 in one set of symbols, for formulas with distinct leaves, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts and TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts; the converse of (1), and (2) to (6), are not in Lean, at main c907da17; and Lean, combinatorially, the facts (i) to (iii) on blocks and cycles of the proof of (1), which the trap of Lemma 5.94 (LOG-196) also uses, TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles, TranscendentalSyntax.ProofNets.CycleData.not_splits_par, TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits, TranscendentalSyntax.ProofNets.CycleData.eq_of_splits, TranscendentalSyntax.ProofNets.CycleData.straddles_union_left and TranscendentalSyntax.ProofNets.CycleData.straddles_union_right
 - Lean: [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L95), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L104), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L113), [`ProofNets.CycleData.eq_of_straddles`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L355), [`ProofNets.CycleData.not_splits_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L370), [`ProofNets.CycleData.not_straddles_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L448), [`ProofNets.CycleData.eq_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L471), [`ProofNets.CycleData.straddles_union_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L420), [`ProofNets.CycleData.straddles_union_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L433).
 - Cites: [Proposition 5.9](#log-053), [Theorem 5.10](#log-054), [Lemma 5.3](#log-048), [Lemma 2.3](#log-003), [Proposition 4.10](#log-037), [Theorem 4.11](#log-038), [Lemma 5.41](#log-059), [Proposition 5.44](#log-062), [Theorem 5.52](#log-066), [Proposition 3.11](#log-019), [Lemma 5.39](#log-057), [Lemma 5.111](#log-071), [Fact 2.1](#log-001), [Corollary 5.114](#log-074).
-- Cites sections: `proofs:app-compatible`.
+- Cites sections: `proofs:app-slack`.
 - Cited by: [Remark 5.8](#log-401), [Corollary 5.28](#log-056), [Corollary 5.36](#log-408), [Corollary 5.42](#log-060), [Remark 5.43](#log-061), [Lemma 5.51](#log-065), [Theorem 5.52](#log-066), [Proposition 5.54](#log-176), [Theorem 5.56](#log-067), [Corollary 5.57](#log-068), [Lemma 5.94](#log-196), [Theorem 5.110](#log-070), [Corollary 5.119](#log-147), [Theorem 5.123](#log-154).
-- Fingerprint `7953d70351a3773b`, proofs `660526c8a91a073a`.
+- Fingerprint `cdf6b1962c507ba0`, proofs `7009dfc36c69fa02`.
 
 ```latex
 \leavevmode
@@ -2069,7 +2069,7 @@ of these series is the series of a linking.
   \tgt\ types, every series on the interface of $D^* \tm D$ is a uniform
   point.
 \item At every focus that accepts
-  $\emptyconf$, with \compat\ types, the uniform points of a formula are
+  $\emptyconf$, with \slack\ types, the uniform points of a formula are
   exactly the series of its proof nets.
 \item At $\Fe$, with \intv\ types, the
   uniform points of a formula are exactly the series of its proof nets.
@@ -2091,10 +2091,10 @@ of these series is the series of a linking.
 - Proofs: [sections/app-proofs-proofs.tex:1505–1520](../sections/app-proofs-proofs.tex#L1505).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.7](#log-052), [Theorem 5.5](#log-050), [Theorem 5.32](#log-405).
-- Fingerprint `14fcdd17029765ec`, proofs `72e94dd831703187`.
+- Fingerprint `de778dc6b6c47da2`, proofs `200a2d5739ff7290`.
 
 ```latex
-At a focus that accepts $\emptyconf$, with \compat\ types, and at $\Fe$,
+At a focus that accepts $\emptyconf$, with \slack\ types, and at $\Fe$,
 with \intv\ types, let $f$ be a uniform point of $\vdash \Gamma, C$ and $g$
 one of $\vdash C^*, \Delta$. Then $f$ and $g$ are the series of unique
 proof nets, and their composite
@@ -2121,7 +2121,7 @@ linkings, such as $[\sy a_1^-(y), \sy a_2^+(y), \nil]$ at $\Fone$
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 3.19](#log-027), [Theorem 4.2](#log-029), [Proposition 4.10](#log-037).
 - Cited by: [Theorem 5.7](#log-052), [Remark 5.43](#log-061), [Corollary 5.59](#log-178).
-- Fingerprint `857a472b4fee0750`, proofs `b12b3c17e772f8cf`.
+- Fingerprint `857a472b4fee0750`, proofs `1e4285ec6e17058e`.
 
 ```latex
 Let $\foc$ accept no scalar. In each of the three kinds and in every
@@ -2852,13 +2852,13 @@ series of the linking of the proof.
 - Proofs: [sections/app-proofs-proofs.tex:2093–2125](../sections/app-proofs-proofs.tex#L2093).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.34](#log-430), [Theorem 5.7](#log-052), [Lemma 5.3](#log-048), [Lemma 5.35](#log-407).
-- Fingerprint `6195deb1967ae755`, proofs `7c8e84c34636f997`.
+- Fingerprint `ecb097a982b21988`, proofs `7c8e84c34636f997`.
 
 ```latex
 Let $A_1, \dots, A_n$ and $B$ be types, and $\Gamma = x_1 : A_1, \dots,
 x_n : A_n$.
 \begin{enumerate}
-\item At a focus that accepts $\emptyconf$, with \compat\ types, and at
+\item At a focus that accepts $\emptyconf$, with \slack\ types, and at
   $\Fe$, with \intv\ types, the uniform points of $\vdash \Gamma^*, B$ are
   exactly the series $\lb t \rb$ of the terms $\Gamma \vdash t : B$, and
   two of these are equal exactly when the terms are $\beta\eta$-equal.
@@ -2977,7 +2977,7 @@ is not the series of a linking.
 
 <a id="log-059"></a>
 
-- Label `lem:block-tests`; [sections/s5-proofs.tex:2230–2240](../sections/s5-proofs.tex#L2230); Section 5.5 (Compatible types).
+- Label `lem:block-tests`; [sections/s5-proofs.tex:2230–2240](../sections/s5-proofs.tex#L2230); Section 5.5 (Slack types).
 - Proofs: [sections/app-proofs-proofs.tex:2398–2433](../sections/app-proofs-proofs.tex#L2398).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.39](#log-057), [Definition 4.9](#log-036).
@@ -3000,16 +3000,16 @@ the block tests of a switching of $F$.
 
 <a id="log-060"></a>
 
-- Label `rem:slack-closed`; [sections/s5-proofs.tex:2314–2321](../sections/s5-proofs.tex#L2314); Section 5.5 (Compatible types).
+- Label `rem:slack-closed`; [sections/s5-proofs.tex:2314–2321](../sections/s5-proofs.tex#L2314); Section 5.5 (Slack types).
 - Proofs: [sections/s5-proofs.tex:2324–2339](../sections/s5-proofs.tex#L2324).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.7](#log-052).
 - Cited by: [Theorem 5.52](#log-066), [Theorem 5.110](#log-070).
-- Fingerprint `d753099b2841e0d2`, proofs `21cbc8de9f57941a`.
+- Fingerprint `5ded9b3aabd4cb9e`, proofs `21cbc8de9f57941a`.
 
 ```latex
 Let $F$ be a formula with $k$ different atoms, and let the focus accept
-$\emptyconf$. With \compat\ types, a series is a point of $F$ in the $8 +
+$\emptyconf$. With \slack\ types, a series is a point of $F$ in the $8 +
 k$ interpretations of the proof of Theorem~\ref{thm:later}(3) exactly when
 it is the series of a proof net of $F$. With binary codes, $8 + \lceil
 \log_2 k \rceil$ interpretations suffice, and with different ground terms
@@ -3020,15 +3020,15 @@ for different atoms, eight.
 
 <a id="log-061"></a>
 
-- Label `rem:slack`; [sections/s5-proofs.tex:2344–2451](../sections/s5-proofs.tex#L2344); Section 5.5 (Compatible types).
+- Label `rem:slack`; [sections/s5-proofs.tex:2344–2451](../sections/s5-proofs.tex#L2344); Section 5.5 (Slack types).
 - Status: cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Abramsky and Jagadeesan Thm 1; Blute and Scott Thm 10.3; Devarajan, Hughes, Plotkin and Pratt Thms 9.25, 10.8 and 10.9; Ragot, Seiller and Tortora de Falco Thm 88
 - Cites: [Theorem 5.7](#log-052), [Proposition 5.4](#log-049), [Proposition 5.40](#log-058), [Theorem 5.5](#log-050), [Proposition 5.9](#log-053), [Proposition 3.17](#log-025), [Theorem 5.10](#log-054), [Corollary 5.59](#log-178), [Lemma 5.94](#log-196), [Theorem 5.95](#log-194), [Theorem 5.66](#log-193), [Theorem 5.32](#log-405), [Proposition 7.4](#log-090), [Lemma 5.112](#log-072), [Lemma 5.41](#log-059), [Theorem 5.52](#log-066).
 - Cites sections: `sec:closed-proofs`, `proofs:sec:cut`.
 - Cited by: [Corollary 5.59](#log-178).
-- Fingerprint `d30f53f061f0b3f3`.
+- Fingerprint `23291aabfb7227f9`.
 
 ```latex
-\Compat\ types are chosen: a point of an atom is whatever the
+\Slack\ types are chosen: a point of an atom is whatever the
 interpretation says it is, and nothing is generated by tests. So they are
 not the behaviours of Girard and of Eng and Seiller, which are closed
 predicates. As long as the focus accepts $\emptyconf$, it hardly matters
@@ -3328,9 +3328,9 @@ $\{\sy a_i\}$.
 - Proofs: [sections/app-proofs-proofs.tex:2987–3049](../sections/app-proofs-proofs.tex#L2987).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.7](#log-052), [Lemma 5.41](#log-059), [Definition 4.9](#log-036), [Lemma 3.10](#log-018), [Proposition 3.11](#log-019), [Lemma 5.50](#log-064).
-- Cites sections: `proofs:app-compatible`.
+- Cites sections: `proofs:app-slack`.
 - Cited by: [Theorem 5.52](#log-066), [Proposition 5.54](#log-176), [Theorem 5.56](#log-067), [Lemma 5.122](#log-153).
-- Fingerprint `a49548322703181c`, proofs `dd1efd5a9c72bad1`.
+- Fingerprint `a49548322703181c`, proofs `845dc78ba078171d`.
 
 ```latex
 Let $\foc$ accept $\emptyconf$. Interpret each atom $\alpha$ by the \intv\
@@ -3361,9 +3361,9 @@ interpretation with the connectives of \intv\ types.
 - Proofs: [sections/s5-proofs.tex:2817–2824](../sections/s5-proofs.tex#L2817), [sections/app-proofs-proofs.tex:3051–3076](../sections/app-proofs-proofs.tex#L3051).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.42](#log-060), [Proposition 5.2](#log-047), [Lemma 5.50](#log-064), [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Lemma 5.41](#log-059), [Lemma 5.51](#log-065), [Definition 4.9](#log-036), [Theorem 4.11](#log-038).
-- Cites sections: `proofs:app-compatible`.
+- Cites sections: `proofs:app-slack`.
 - Cited by: [Theorem 5.7](#log-052), [Remark 5.43](#log-061), [Theorem 5.47](#log-189), [Proposition 5.48](#log-174), [Proposition 5.58](#log-069), [Corollary 5.59](#log-178), [Corollary 5.119](#log-147).
-- Fingerprint `e6cf8e0b1ba7ebaf`, proofs `deb30d3f5810a51b`.
+- Fingerprint `e6cf8e0b1ba7ebaf`, proofs `78ffeb583b6c389c`.
 
 ```latex
 Let $\foc$ accept $\emptyconf$. The following are equivalent.
@@ -3433,9 +3433,9 @@ At $\Fe$, on the points of $\{\sy a\}$ with the sign $+$:
 - Proofs: [sections/app-proofs-proofs.tex:3186–3414](../sections/app-proofs-proofs.tex#L3186).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.53](#log-175), [Lemma 2.3](#log-003), [Proposition 5.44](#log-062), [Theorem 5.7](#log-052), [Lemma 5.51](#log-065), [Lemma 5.41](#log-059), [Definition 4.9](#log-036).
-- Cites sections: `proofs:app-compatible`.
+- Cites sections: `proofs:app-slack`.
 - Cited by: [Remark 5.55](#log-177).
-- Fingerprint `b480e0ab8762d909`, proofs `b7b87002008b5c5b`.
+- Fingerprint `b480e0ab8762d909`, proofs `b8fd7d90d94f7316`.
 
 ```latex
 At $\Fe$, interpret each atom $\alpha$ by the \intv\ type $(\{\sy a\},
@@ -4933,8 +4933,8 @@ from these types removes it.
 - Proofs: [sections/app-proofs-proofs.tex:7573–7615](../sections/app-proofs-proofs.tex#L7573).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008), [Theorem 5.7](#log-052), [Lemma 5.41](#log-059), [Corollary 5.42](#log-060).
-- Cites sections: `proofs:app-compatible`.
-- Fingerprint `f023a13b42807b71`, proofs `c9daa07424578585`.
+- Cites sections: `proofs:app-slack`.
+- Fingerprint `f023a13b42807b71`, proofs `b5f79b39f0827273`.
 
 ```latex
 Let $F$ be a formula.
@@ -5131,12 +5131,12 @@ the predicate $\eqto{w}$ is closed.
 - Proofs: [sections/s5-proofs.tex:5631–5638](../sections/s5-proofs.tex#L5631).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.52](#log-066), [Theorem 5.7](#log-052), [Theorem 5.115](#log-145).
-- Fingerprint `21b99a0ee3dce7ea`, proofs `31f99aa36d8943d1`.
+- Fingerprint `e731a595528d3214`, proofs `6632a0aa1a37b31e`.
 
 ```latex
 At $\Frec$:
 \begin{enumerate}
-\item with \compat\ types and with \intv\ types, the uniform points of every
+\item with \slack\ types and with \intv\ types, the uniform points of every
   formula are exactly the series of its proof nets, and the finitely many
   interpretations by \intv\ types of Theorem~\ref{thm:closed-wire} single
   them out;
@@ -5224,9 +5224,9 @@ At $\Frec$:
 - Status: by hand, proof in the paper; also Lean, (1) and (2), on the series at 1 in one set of symbols, for formulas with distinct leaves, at any focus and for any leaf parts with the two facts of the proof, Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor, and at the record focus with the leaf parts of the paper, Contraction.AtOne.recordedBlockTests_mem_tests and Contraction.AtOne.recordedBlockTests_execution_mem; the last paragraph, for any tests of the tensors, is not stated, at main 01d262a2
 - Lean: [`Contraction.AtOne.blockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1086), [`Contraction.AtOne.execution_mem_block`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1094), [`Contraction.AtOne.execution_mem_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1104), [`Contraction.AtOne.recordedBlockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordedBlockTests.lean#L374), [`Contraction.AtOne.recordedBlockTests_execution_mem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordedBlockTests.lean#L386).
 - Cites: [Proposition 3.11](#log-019), [Lemma 5.120](#log-152), [Lemma 5.39](#log-057), [Lemma 2.6](#log-006), [Lemma 5.51](#log-065), [Definition 4.9](#log-036), [Lemma 3.10](#log-018), [Theorem 4.11](#log-038), [Lemma 5.3](#log-048).
-- Cites sections: `proofs:app-compatible`.
+- Cites sections: `proofs:app-slack`.
 - Cited by: [Theorem 5.123](#log-154), [Proposition 5.133](#log-169), [Proposition 5.134](#log-156), [Remark 5.139](#log-158).
-- Fingerprint `3f7928b57b5122e4`, proofs `1bd22e40848a499f`.
+- Fingerprint `3f7928b57b5122e4`, proofs `0d67bbd544fde377`.
 
 ```latex
 In such an interpretation, fix a switching of $F$, a leaf part at each
@@ -5251,9 +5251,9 @@ the tensors $T_b$, one for each block of a switching, is a test of $F$; so
 - Status: by hand, proof in the paper; also Lean, both directions, at the record focus on the series at 1: for formulas with distinct leaves, Contraction.AtOne.uniformPoints_tight_eq; for sequents with distinct leaves, each read as the par of its formulas in any order, Contraction.AtOne.uniformPoints_tight_eq_sequent and Contraction.AtOne.uniformPoints_tight_sequentPar_perm; sequentialization, which the proof takes from the literature, is TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872
 - Lean: [`Contraction.AtOne.uniformPoints_tight_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L78), [`Contraction.AtOne.uniformPoints_tight_eq_sequent`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L105), [`Contraction.AtOne.uniformPoints_tight_sequentPar_perm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L119), [`ProofNets.IsProofNet.proofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Sequentialization.lean#L314).
 - Cites: [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Corollary 5.124](#log-155), [Lemma 5.122](#log-153), [Lemma 5.120](#log-152), [Lemma 2.3](#log-003).
-- Cites sections: `proofs:app-compatible`, `sec:slack-proofs`, `proofs:sec:rec`.
+- Cites sections: `proofs:app-slack`, `sec:slack-proofs`, `proofs:sec:rec`.
 - Cited by: [Corollary 5.124](#log-155), [Corollary 5.125](#log-149), [Remark 5.126](#log-150), [Corollary 5.135](#log-157), [Proposition 5.136](#log-165), [Remark 5.139](#log-158).
-- Fingerprint `524198d75cb77fcd`, proofs `09c84f3c7407b828`.
+- Fingerprint `524198d75cb77fcd`, proofs `a287d5b9d57830f2`.
 
 ```latex
 At $\Frec$, with \tgt\ types, the uniform points of every formula, and so
@@ -5546,12 +5546,12 @@ atoms of Proposition~\ref{proofs:prop:rec-tensors}:
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Proposition 4.16](#log-043), [Proposition 3.15](#log-023), [Lemma 5.122](#log-153).
 - Cited by: [Corollary 5.135](#log-157), [Proposition 5.136](#log-165), [Corollary 5.137](#log-151).
-- Fingerprint `bca4f913ee93df8c`, proofs `7f9455e90bfc5f15`.
+- Fingerprint `a377d7ca4bc6bf5d`, proofs `7f9455e90bfc5f15`.
 
 ```latex
 At $\Frec$, with \intv\ and with \tgt\ types:
 \begin{enumerate}
-\item $\unitp = (I, \eqto{\zs}, \Frec)$, the \compat\ unit $\cunitp$, and
+\item $\unitp = (I, \eqto{\zs}, \Frec)$, the \slack\ unit $\cunitp$, and
   $\unitm = (I, \Frec, \eqto{\zs})$; and $\unitm \tp \unitm = \top' := (I,
   \true, \false)$ and $\unitp \tm \unitp = 0' := (I, \false, \true)$;
 \item on these four types, $\tp$ has the unit $\unitp$ and the absorbing
@@ -6183,7 +6183,7 @@ Let $f \colon R \to S$ and $g \colon S \to Q$ be morphisms of $\Prog$.
 - Cites: [Lemma 3.9](#log-017), [Lemma 3.10](#log-018), [Proposition 3.11](#log-019), [Proposition 4.6](#log-033), [Proposition 4.10](#log-037), [Theorem 4.3](#log-030), [Theorem 4.11](#log-038), [Theorem 4.2](#log-029), [Theorem 2.8](#log-008).
 - Cites sections: `sec:observation`, `sec:types`, `copying:app-no-products`.
 - Cited by: [Proposition 7.4](#log-090), [Lemma 7.7](#log-093), [Proposition 7.12](#log-098), [Proposition 7.13](#log-099), [Theorem 7.15](#log-100), [Proposition 7.16](#log-101), [Proposition 7.17](#log-102), [Proposition 7.22](#log-103), [Theorem 7.33](#log-110), [Theorem 7.39](#log-331), [Theorem 7.40](#log-332), [Remark 7.41](#log-335), [Theorem 7.42](#log-333), [Proposition 7.45](#log-113).
-- Fingerprint `326445f4c90e5bac`, proofs `2156d52ca0d1a609`.
+- Fingerprint `684b0eef27bb11a4`, proofs `6108fa07d8e1e2da`.
 
 ```latex
 \leavevmode
@@ -6198,12 +6198,12 @@ Let $f \colon R \to S$ and $g \colon S \to Q$ be morphisms of $\Prog$.
   and~\ref{sec:types} apply to the objects of $\Kar(\Prog)$, with these
   points and tests, and Lemmas~\ref{lem:polars} and~\ref{lem:transfer},
   Propositions~\ref{prop:lattice}, \ref{prop:closing}
-  and~\ref{prop:compatible-maps}, and Theorems~\ref{thm:intervals}
-  and~\ref{thm:interval-formulas} hold for them. So the \compat, \intv\
+  and~\ref{prop:slack-maps}, and Theorems~\ref{thm:intervals}
+  and~\ref{thm:interval-formulas} hold for them. So the \slack, \intv\
   and \tgt\ types on the objects of $\Kar(\Prog)$ form $*$-autonomous
-  categories $\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
+  categories $\CatS(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
   $\CatT(\Kar(\Prog))$; the types on interfaces form full subcategories,
-  on which their structure is that of $\CatC$, $\CatI$ and $\CatT$.
+  on which their structure is that of $\CatS$, $\CatI$ and $\CatT$.
 \item At every focus, the forgetful functor $\mathrm{U}$ from the types of each
   kind has a left and a right adjoint, as in Theorem~\ref{thm:adjoints}.
   For objects $\Psi$ of $\Kar(\Prog)$, let
@@ -6213,7 +6213,7 @@ Let $f \colon R \to S$ and $g \colon S \to Q$ be morphisms of $\Prog$.
   &\mathrm{L}'(\Psi) := (\Psi, \cl(\false), \true), &&\mathrm{G}'(\Psi) := (\Psi, \true,
     \cl(\false)).
   \end{leftdisplay}
-  On \compat\ types the adjoints are $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, and on \intv\
+  On \slack\ types the adjoints are $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, and on \intv\
   and \tgt\ types they are $\mathrm{L}' \dashv \mathrm{U} \dashv \mathrm{G}'$
   (Theorem~\ref{thm:adjoints}(4)). These are $\mathrm{L}$ and $\mathrm{G}$ exactly when the
   focus rejects $s_\infty$; at a focus that accepts $s_\infty$, neither
@@ -6230,7 +6230,7 @@ Let $f \colon R \to S$ and $g \colon S \to Q$ be morphisms of $\Prog$.
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.2](#log-088), [Lemma 7.3](#log-089), [Theorem 4.2](#log-029), [Definition 4.1](#log-028), [Theorem 4.3](#log-030).
 - Cited by: [Remark 5.43](#log-061), [Proposition 7.5](#log-091).
-- Fingerprint `43ba88e0c295c66d`, proofs `c3be2daabada3501`.
+- Fingerprint `d0e740d28b469da8`, proofs `4738580b4bcafecc`.
 
 ```latex
 \leavevmode
@@ -6238,7 +6238,7 @@ Let $f \colon R \to S$ and $g \colon S \to Q$ be morphisms of $\Prog$.
 \item $\Prog$ has no terminal object, and no two interfaces have a
   product. $\Kar(\Prog)$ has no terminal object, and its unit $(I, \zs)$
   has no product with itself.
-\item Take the \compat, the \intv\ or the \tgt\ types, at any focus,
+\item Take the \slack, the \intv\ or the \tgt\ types, at any focus,
   over $\Prog$ or over $\Kar(\Prog)$. Their category has no terminal
   object. Over $\Prog$ no two types have a product in it, and over
   $\Kar(\Prog)$ no two types on the unit have a product in it.
@@ -6526,7 +6526,7 @@ not covered.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Lemma 7.10](#log-096), [Lemma 3.10](#log-018), [Theorem 4.11](#log-038), [Proposition 3.11](#log-019), [Lemma 7.2](#log-088), [Lemma 7.7](#log-093), [Lemma 7.3](#log-089).
 - Cited by: [Theorem 7.29](#log-217), [Theorem 7.30](#log-224), [Theorem 7.35](#log-111), [Proposition 7.37](#log-204), [Proposition 7.38](#log-223), [Lemma 7.54](#log-212), [Theorem 7.57](#log-215), [Proposition 7.60](#log-207), [Theorem 7.61](#log-229), [Theorem 7.64](#log-292).
-- Fingerprint `8f56751105cee09b`, proofs `2e74a4579b392ccc`.
+- Fingerprint `1203084c8df514f8`, proofs `3c119d2a0df33738`.
 
 ```latex
 Fix a focus. For a type $A$ on an object $(R, \varphi)$ of
@@ -6535,10 +6535,10 @@ $\Kar(\Prog)$, let ${!A}$ be the type on ${!(R, \varphi)}$
 &{!A} := \bigl\langle \cl(\pk_R(U)), \cl(\pk_R(U)) \bigr\rangle &&\text{if
   } A = \ival{U}{U'} \text{ is \intv\ or \tgt},\\
 &{!A} := \bigl({!(R, \varphi)}, \pk_R(U), \pol(\pk_R(U))\bigr) &&\text{if
-  } A = ((R, \varphi), U, X) \text{ is \compat}.
+  } A = ((R, \varphi), U, X) \text{ is \slack}.
 \end{leftdisplay}
 With the structure maps of Theorem~\ref{thm:exponential}, $!$ is a
-linear exponential comonad on $\CatC(\Kar(\Prog))$, on
+linear exponential comonad on $\CatS(\Kar(\Prog))$, on
 $\CatI(\Kar(\Prog))$ and on $\CatT(\Kar(\Prog))$, and the forgetful
 functors to $\Kar(\Prog)$ preserve it. So each of these categories is a
 $*$-autonomous category with a linear exponential comonad.
@@ -6732,7 +6732,7 @@ $\mathbf{LEC}_{\mathbf{M}}$, are not unique up to isomorphism.
 - Proofs: [sections/app-proofs-copying.tex:1127–1225](../sections/app-proofs-copying.tex#L1127).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.16](#log-101), [Lemma 2.3](#log-003), [Lemma 7.2](#log-088), [Lemma 7.3](#log-089), [Theorem 4.2](#log-029), [Theorem 4.11](#log-038).
-- Fingerprint `fef9ec87587fadec`, proofs `058bc1cf3c0b685d`.
+- Fingerprint `856e876e9acec8c1`, proofs `90271aa16189a11c`.
 
 ```latex
 Let $\sy a$, $\drp$, $\cpy$ and $\mathbb{A}$ be as in
@@ -6743,7 +6743,7 @@ Proposition~\ref{prop:not-cofree}.
   universal property already fails for the unit comonoid $((I, \zs), \zs,
   \zs)$ and for $\mathbb{A}$. So neither $\Prog$ nor $\Kar(\Prog)$ is a
   Lafont category.
-\item Take the \compat, the \intv\ or the \tgt\ types, at any focus, over
+\item Take the \slack, the \intv\ or the \tgt\ types, at any focus, over
   $\Prog$ or over $\Kar(\Prog)$. For every type $\Psi$, no commutative
   comonoid with a map to $\Psi$ is cofree on $\Psi$: the universal
   property already fails for the comonoids $(\mathrm{L}(I), \zs, \zs)$ and
@@ -6787,7 +6787,7 @@ alone.
 - Label `copying:def-lift`; [sections/s7-copying.tex:1169–1185](../sections/s7-copying.tex#L1169); Section 7.6 (Lifts).
 - Cites: [Theorem 7.11](#log-097).
 - Cited by: [Theorem 7.29](#log-217), [Theorem 7.30](#log-224), [Theorem 7.39](#log-331), [Remark 7.41](#log-335), [Definition 8.17](#log-457).
-- Fingerprint `a945587c87007c62`.
+- Fingerprint `c18a6bf73a4d5c0e`.
 
 ```latex
 Fix a focus and a kind. A \emph{lift} of the exponential to the kind
@@ -6802,7 +6802,7 @@ structure maps of Theorem~\ref{thm:exponential} are maps
   \tp B)},
 \end{leftdisplay}
 where $\tp$ and $\unitp$ are the tensor and the unit of the kind, read as
-$\ctp$ and $\cunitp$ for \compat\ types. For \compat\ types, ${!A} =
+$\ctp$ and $\cunitp$ for \slack\ types. For \slack\ types, ${!A} =
 ({!\Psi}, P_A, T_A)$, and a lift chooses the predicates $P_A$ and $T_A$,
 with $P_A \le \pol(T_A)$. We write ${?A} := ({!(A^*)})^*$.
 ```
@@ -6840,10 +6840,10 @@ multiplication by weights in $[0, \infty]$. And it is multiplicative:
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Proposition 7.17](#log-102), [Lemma 7.10](#log-096).
 - Cited by: [Theorem 7.29](#log-217), [Theorem 7.30](#log-224), [Proposition 7.46](#log-114), [Lemma 7.51](#log-209), [Lemma 7.62](#log-290), [Theorem 7.64](#log-292), [Theorem 7.65](#log-293), [Corollary 7.68](#log-222).
-- Fingerprint `1544d893d9563817`, proofs `7ee9a7f4c0a1380b`.
+- Fingerprint `d686e41f0062be83`, proofs `7ee9a7f4c0a1380b`.
 
 ```latex
-Fix a focus and a lift to \compat\ types. For every \compat\ type $A$ on
+Fix a focus and a lift to \slack\ types. For every \slack\ type $A$ on
 $(R, \varphi)$, with the points $U$, the points of ${!A}$ are exactly the
 packings of the points of $A$: $P_A = \pk_R(U)$.
 ```
@@ -6857,10 +6857,10 @@ packings of the points of $A$: $P_A = \pk_R(U)$.
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Lemma 5.39](#log-057), [Lemma 7.25](#log-106).
 - Cited by: [Example 7.28](#log-109), [Theorem 7.29](#log-217), [Theorem 7.35](#log-111), [Corollary 7.68](#log-222).
-- Fingerprint `4af38f8c155ec86a`, proofs `c8c72c921178db1a`.
+- Fingerprint `6b37881f1288c1fb`, proofs `5d3283f660698e2f`.
 
 ```latex
-Fix a lift to \compat\ types, and a \compat\ type $A$ on an object
+Fix a lift to \slack\ types, and a \slack\ type $A$ on an object
 $\Psi$.
 \begin{enumerate}
 \item \emph{Forced additions,} at every focus. Every accepted scalar
@@ -6869,7 +6869,7 @@ $\Psi$.
   then $T_A(t + h \cdot k)$. If $A$ has no point, every test of ${!\Psi}$
   satisfies $T_A$.
 \item \emph{Products,} at $\Fe$. $T_A(\emptyconf)$, and $T_A(x \cdot y)$
-  whenever $T_A(x)$ and $T_A(y)$. For \compat\ types $B$ and $C$, the
+  whenever $T_A(x)$ and $T_A(y)$. For \slack\ types $B$ and $C$, the
   maps ${!B} \to {?C}$ are closed under the product.
 \item \emph{Padding,} at every focus. If $T_A(t)$, $w \in [0, \infty)$,
   and $k$ and $W$ are tests of ${!\Psi}$ such that $k$ has finite
@@ -6913,12 +6913,12 @@ weakening and dereliction force, belongs to no lift.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.15](#log-100), [Definition 4.1](#log-028), [Definition 7.24](#log-105), [Theorem 7.26](#log-107), [Proposition 7.27](#log-108).
 - Cited by: [Theorem 7.30](#log-224), [Theorem 7.31](#log-226), [Definition 8.17](#log-457).
-- Fingerprint `2d339b70e48c97ad`, proofs `f04d9ae4eac15699`.
+- Fingerprint `a88c696a303bbb50`, proofs `29bacd4edbeecfd6`.
 
 ```latex
-Fix a focus, and consider the lifts to \compat\ types.
+Fix a focus, and consider the lifts to \slack\ types.
 \begin{enumerate}
-\item Every lift is monotone in the tests: for \compat\ types $A = (\Psi,
+\item Every lift is monotone in the tests: for \slack\ types $A = (\Psi,
   U, X)$ and $A' = (\Psi, U, X')$ with $X \le X'$, $T_A \le T_{A'}$.
 \item For every nonempty family of lifts, giving each ${!A}$ the tests
   that satisfy $T_A$ for every lift of the family gives a lift, their
@@ -6938,14 +6938,14 @@ Fix a focus, and consider the lifts to \compat\ types.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.26](#log-107), [Definition 7.24](#log-105), [Theorem 7.15](#log-100), [Lemma 7.10](#log-096), [Lemma 7.25](#log-106), [Definition 4.9](#log-036), [Theorem 7.29](#log-217), [Lemma 2.14](#log-013), [Example 7.28](#log-109).
 - Cited by: [Theorem 7.31](#log-226), [Theorem 7.59](#log-225).
-- Fingerprint `7372a889e25cff29`, proofs `f60dc68355a75931`.
+- Fingerprint `31af628025922252`, proofs `2085ca60801001d4`.
 
 ```latex
 Fix a focus.
 \begin{enumerate}
-\item $T^{\mathrm{cone}}$ and $T^{\mathbb{N}}$ are lifts to \compat\
+\item $T^{\mathrm{cone}}$ and $T^{\mathbb{N}}$ are lifts to \slack\
   types. So the least lift has $T_C \le T^{\mathbb{N}}_C \le
-  T^{\mathrm{cone}}_C$ for every \compat\ type $C$.
+  T^{\mathrm{cone}}_C$ for every \slack\ type $C$.
 \item Let $A_0 := (\{\sy a\}, \eqto{\zs}, \false)$. The least lift,
   $T^{\mathbb{N}}$ and $T^{\mathrm{cone}}$ give ${!A_0}$ the tests $t$ of
   ${!\{\sy a\}}$ with $\foc(\lfree(t))$ that have no clause with exactly
@@ -6971,14 +6971,14 @@ Fix a focus.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.30](#log-224), [Lemma 7.10](#log-096), [Theorem 7.29](#log-217), [Lemma 7.25](#log-106).
 - Cited by: [Theorem 7.32](#log-228), [Proposition 7.36](#log-227).
-- Fingerprint `84886ab14afd1d9e`, proofs `ef026b7faa9a5b4e`.
+- Fingerprint `97cd63c89071f547`, proofs `ef026b7faa9a5b4e`.
 
 ```latex
 Fix a focus.
 \begin{enumerate}
 \item $T^{\mathrm{D}}$, $T^{\mathrm{D}\pm}$, $T^{\mathbb{N},
   \mathrm{fin}}$, $T^{\mathrm{Mk}}$ and $T^{\mathrm{U}}$ are lifts to
-  \compat\ types, with $T^{\mathrm{D}\pm} \le T^{\mathrm{D}}$ and
+  \slack\ types, with $T^{\mathrm{D}\pm} \le T^{\mathrm{D}}$ and
   $T^{\mathrm{Mk}}, T^{\mathrm{U}} \le T^{\mathbb{N}, \mathrm{fin}} \le
   T^{\mathbb{N}}$.
 \item Let $t$ be a test of ${!C}$ under the least lift, and $p$ a point of
@@ -6991,7 +6991,7 @@ Fix a focus.
 \item At $\Ffin$, $\FGoI$ and $\Fset$, let $\lambda \in (0, \infty)$,
   $u$ and $x$ be as in Theorem~\ref{copying:thm-cone-lift}(3), $u^\lambda
   := u + \lambda \emptyconf$ and $A_1^\lambda := (\{\sy a\},
-  \eqto{u^\lambda}, \eqto{x})$, a \compat\ type as $x \circ u^\lambda = (1
+  \eqto{u^\lambda}, \eqto{x})$, a \slack\ type as $x \circ u^\lambda = (1
   + \lambda) \emptyconf$. Let $B := (A_1^\lambda)^*$, with $\sy b$ the packed symbol of
   ${!B}$, $h_0 := [\sy b^-(c_1)]$ and $h_m := [\sy b^-(c_{(m)}(\nil, \dots,
   \nil))]$ for $m \ge 1$. Then $u \circ \der$ satisfies
@@ -7012,7 +7012,7 @@ Fix a focus.
   lift.
 \item At $\Fset$, let $A_3 := (\{\sy a\}, \eqto{u_3}, \eqto{x_3})$,
   with the point $u_3 := [\sy a^+(\nil)]^3$ and the test $x_3 := [\sy
-  a^-(\nil)]^3$, a \compat\ type as $x_3 \circ u_3 = \infty \emptyconf$,
+  a^-(\nil)]^3$, a \slack\ type as $x_3 \circ u_3 = \infty \emptyconf$,
   and let $h_3$ be as in~(3), on the packed symbol of ${!A_3}$. The clause $h_3$ has the
   weight $6$ in $x_3 \circ \der$, and $t_- := x_3 \circ \der - 6 h_3$
   satisfies $T^{\mathrm{D}\pm}_{A_3}$, $T^{\mathbb{N}, \mathrm{fin}}_{A_3}$
@@ -7056,7 +7056,7 @@ ${!\Psi}$, with $\Psi$ the object of $B$. The following are equivalent.
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.3](#log-089).
 - Cited by: [Corollary 5.135](#log-157), [Corollary 5.137](#log-151), [Theorem 7.35](#log-111), [Theorem 7.40](#log-332), [Theorem 7.42](#log-333), [Theorem 7.44](#log-112), [Theorem 7.57](#log-215), [Theorem 7.59](#log-225), [Theorem 7.63](#log-291).
-- Fingerprint `cf700779fee38d32`, proofs `7020c245c6d52d5b`.
+- Fingerprint `cf700779fee38d32`, proofs `d836cf6fb427e9af`.
 
 ```latex
 \leavevmode
@@ -7100,7 +7100,7 @@ and these series are pairwise distinct: the clause $[\sy b^-(c_1)]$ has
 the weight $1 + k$.
 ```
 
-### LOG-111: Theorem 7.35 (No compatible lift characterises MELL or its intuitionistic fragment)
+### LOG-111: Theorem 7.35 (No slack lift characterises MELL or its intuitionistic fragment)
 
 <a id="log-111"></a>
 
@@ -7109,7 +7109,7 @@ the weight $1 + k$.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.15](#log-100), [Lemma 7.34](#log-203), [Lemma 2.6](#log-006), [Theorem 7.33](#log-110), [Definition 4.9](#log-036), [Proposition 4.10](#log-037), [Lemma 7.10](#log-096), [Lemma 7.25](#log-106), [Proposition 7.27](#log-108).
 - Cited by: [Corollary 5.137](#log-151), [Theorem 7.42](#log-333), [Proposition 7.45](#log-113), [Proposition 7.46](#log-114), [Proposition 7.60](#log-207), [Theorem 7.61](#log-229), [Theorem 7.63](#log-291), [Corollary 7.68](#log-222).
-- Fingerprint `518c7ec37c27dea0`, proofs `aa88650dc0c76fae`.
+- Fingerprint `c18e437cf8bafafe`, proofs `84ed2e8ae596d12c`.
 
 ```latex
 Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}:
@@ -7119,7 +7119,7 @@ Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}:
   proof in MELL. With the nullary mix rule read as $m_0$, every proof of
   $\vdash {?\alpha}$ has the series $m_0$. So, in each kind, MELL with
   this rule is characterised only if $m_0$ is the only accepted scalar.
-\item In \compat\ types, let $d$ be the series of the proof of $\vdash
+\item In \slack\ types, let $d$ be the series of the proof of $\vdash
   {?\alpha}, {?\alpha^*}$ by an axiom and two derelictions, and $d^k$ its
   powers for the product of series. At $\Fe$ for every lift, and at every
   focus closed under the product for the lift of
@@ -7127,14 +7127,14 @@ Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}:
   are pairwise distinct uniform points of $\vdash {?\alpha},
   {?\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and
   with the nullary mix rule the series $d$ or $m_0$. So at $\Fe$ no lift
-  to \compat\ types characterises MELL, with or without this rule, and
-  with~(1), at none of the five foci does a lift to \compat\ types
+  to \slack\ types characterises MELL, with or without this rule, and
+  with~(1), at none of the five foci does a lift to \slack\ types
   characterise MELL with the nullary mix rule. For $k \ge 2$, no $d^k$ is
   even point-equal, in every interpretation, to a series $k' d + m$ with
   $k' \in \mathbb{N}$ and $m$ a scalar; nor is $\frac12 (d + d^2)$, a
   uniform point for the lift of Theorem~\ref{thm:exponential-types} at
   the five foci.
-\item In \compat\ types, at every focus, for every lift, the sequent
+\item In \slack\ types, at every focus, for every lift, the sequent
   ${!(\alpha \tp \beta)} \vdash \alpha \tp \beta$ of intuitionistic MELL,
   that is $\vdash {?(\alpha^* \tm \beta^*)}, \alpha \tp \beta$, has the
   pairwise distinct uniform points
@@ -7147,7 +7147,7 @@ Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}:
   ground code of the size list $(1, 1)$, and $h := [\sy b^-(c)]$. Every
   proof of the sequent in intuitionistic MELL has the series $\dec(\{\sy
   a_1, \sy a_2\})$.
-\item In \compat\ types, at every focus, for every lift, with $\sy b$ and
+\item In \slack\ types, at every focus, for every lift, with $\sy b$ and
   $\der^{(2)}$ as in Lemma~\ref{copying:lem-depth-two} and $h_2 := [\sy
   b^-(c_{(2)}(c_1, c_1))]$, the series
   \[
@@ -7158,7 +7158,7 @@ Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}:
   h_2^2$ and ${!\der_{\{\sy a\}}} + \lambda h_2^2$ are uniform points of
   ${!!\alpha} \vdash {!\alpha}$. For $\lambda > 0$, none of these series
   is the series of a proof in MELL, with or without the nullary mix rule.
-\item In \compat\ types, at $\Ffin$, $\Fone$ and $\Fe$, for every lift,
+\item In \slack\ types, at the foci $\Ffin$, $\Fone$ and $\Fe$, for every lift,
   let $y_i := [\sy b_i^-(c_{(3)}(\nil, \nil, \nil))]$ for $i = 1, 2$, with
   $\sy b_1$ and $\sy b_2$ the packed symbols of ${?\alpha}$ and
   ${?\alpha^*}$. The series $d + \lambda y_1^2 y_2^2$, $\lambda \in (0,
@@ -7181,12 +7181,12 @@ Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}:
 - Proofs: [sections/s7-copying.tex:1906–1948](../sections/s7-copying.tex#L1906).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.25](#log-106), [Theorem 7.31](#log-226), [Lemma 7.10](#log-096).
-- Fingerprint `5cd3f42a6c2b0ab9`, proofs `63426bd9e6b4d52e`.
+- Fingerprint `fa7b9cb4abe211c2`, proofs `63426bd9e6b4d52e`.
 
 ```latex
-Take the least lift to \compat\ types.
+Take the least lift to \slack\ types.
 \begin{enumerate}
-\item At every focus, let $A = (\Psi, \eqto{u}, X)$ be a \compat\ type
+\item At every focus, let $A = (\Psi, \eqto{u}, X)$ be a \slack\ type
   with the single point $u$, $x$ a test of $A$, and $E$ a configuration
   with $\lfree(u)(E) > 0$ and $(x \circ u)(E) < \infty$. For $\theta \in
   (0, 1]$, the test $u \circ \der_{A^*} - \theta \, \lfree(u)$ of
@@ -7210,10 +7210,10 @@ Take the least lift to \compat\ types.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.15](#log-100), [Definition 4.9](#log-036), [Lemma 7.10](#log-096), [Proposition 4.10](#log-037), [Lemma 7.25](#log-106), [Lemma 7.34](#log-203).
 - Cited by: [Proposition 7.60](#log-207), [Theorem 7.61](#log-229), [Corollary 7.68](#log-222).
-- Fingerprint `b4d0560a9becae6a`, proofs `23316a7c965d310e`.
+- Fingerprint `b55dffc5611d02c2`, proofs `237a59bc3160136e`.
 
 ```latex
-Take the lift of Theorem~\ref{thm:exponential-types} to \compat\ types,
+Take the lift of Theorem~\ref{thm:exponential-types} to \slack\ types,
 at any focus.
 \begin{enumerate}
 \item If each clause of $\varphi$ and each clause of $\psi$ has exactly
@@ -7372,11 +7372,11 @@ an absorbed scalar.
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.40](#log-332), [Theorem 7.35](#log-111), [Definition 3.12](#log-020), [Lemma 2.14](#log-013), [Theorem 7.33](#log-110), [Theorem 4.3](#log-030), [Lemma 7.3](#log-089), [Theorem 4.11](#log-038), [Lemma 7.34](#log-203).
 - Cites sections: `copying:app-depth-two`.
 - Cited by: [Corollary 7.43](#log-334).
-- Fingerprint `f9c9f0cab32f4d2d`, proofs `c3ef614cd0dae608`.
+- Fingerprint `ce0b761358f09c76`, proofs `c3ef614cd0dae608`.
 
 ```latex
 Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential},
-at every focus, and for every lift of this exponential to \compat, \intv\
+at every focus, and for every lift of this exponential to \slack, \intv\
 or \tgt\ types, the sequent ${!!\alpha} \vdash \alpha$ of intuitionistic
 MELL has a uniform point that is not the series of a proof in MELL, with
 or without the nullary mix rule. At each focus and in each kind, one
@@ -7384,7 +7384,7 @@ series serves every lift. With $\sy b$, $\der^{(2)}$ and $h_0 = [\sy
 b^-(c_1)]$ as in Theorem~\ref{copying:thm-closure-depth-two}, it can be
 taken to be
 \begin{enumerate}
-\item in \compat\ types, at every focus, $\der^{(2)} + h_2^2$, with $h_2 =
+\item in \slack\ types, at every focus, $\der^{(2)} + h_2^2$, with $h_2 =
   [\sy b^-(c_{(2)}(c_1, c_1))]$ as in Theorem~\ref{thm:no-lift}(4);
 \item in \intv\ and \tgt\ types, at every focus that is not absorbing,
   $\der^{(2)} - h_0$, the series $\der^{(2)}$ without its clause $h_0$;
@@ -7401,11 +7401,11 @@ taken to be
 - Proofs: [sections/s7-copying.tex:2322–2331](../sections/s7-copying.tex#L2322).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.42](#log-333), [Proposition 3.17](#log-025), [Definition 3.12](#log-020).
-- Fingerprint `63fcfd41656310e9`, proofs `a18bc573f95109f8`.
+- Fingerprint `662756595e0b0494`, proofs `a18bc573f95109f8`.
 
 ```latex
 Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential},
-at every focus, no lift of this exponential to \compat, \intv\ or \tgt\
+at every focus, no lift of this exponential to \slack, \intv\ or \tgt\
 types characterises intuitionistic MELL, nor MELL: already ${!!\alpha}
 \vdash \alpha$ has a uniform point that is not the series of a proof. In
 \intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
@@ -7423,10 +7423,10 @@ Theorem~\ref{copying:thm-one-sequent}(3), with $\sigma = \emptyconf$.
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.25](#log-106), [Theorem 7.33](#log-110), [Proposition 4.10](#log-037), [Lemma 5.39](#log-057), [Lemma 7.2](#log-088).
 - Cited by: [Proposition 7.45](#log-113).
-- Fingerprint `5bdbf034a55a735f`, proofs `64bca543f7a6eacc`.
+- Fingerprint `d383e0aba24a7763`, proofs `97d2ff2025fa67c4`.
 
 ```latex
-Fix a focus, which may accept no scalar, and a lift to \compat\ types.
+Fix a focus, which may accept no scalar, and a lift to \slack\ types.
 For each of the sequents
 \begin{leftdisplay}
 &\text{(i)} \ \vdash {?\alpha^*}, \alpha, &&\text{(ii)} \ \vdash
@@ -7455,7 +7455,7 @@ b_1^-(c_1)]$.
 - Proofs: [sections/app-proofs-copying.tex:2885–2942](../sections/app-proofs-copying.tex#L2885).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.35](#log-111), [Lemma 7.3](#log-089), [Theorem 7.44](#log-112).
-- Fingerprint `5cf5f8eb671ea59c`, proofs `e3be1e3d6637f881`.
+- Fingerprint `be9b9ff7bead165a`, proofs `891ef0fdb44a7546`.
 
 ```latex
 Take the focus $\Fe$, and any lift.
@@ -7463,7 +7463,7 @@ Take the focus $\Fe$, and any lift.
 \item In each kind, the only uniform point of $\vdash {?\alpha}$ is
   $\emptyconf$.
 \item In each kind, ${?A} \tp {?B}$ has no test, for all types $A$ and
-  $B$. In \compat\ types, the only uniform point of $\vdash {?\alpha} \tp
+  $B$. In \slack\ types, the only uniform point of $\vdash {?\alpha} \tp
   {?\beta}$ is $2 \emptyconf$; in \intv\ and \tgt\ types, every point of
   its object is one.
 \end{enumerate}
@@ -7481,26 +7481,26 @@ $\vdash {?\alpha}$ has the series $\emptyconf$, and every proof of $\vdash
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Theorem 7.26](#log-107), [Lemma 7.10](#log-096), [Theorem 7.35](#log-111), [Lemma 7.25](#log-106), [Lemma 7.2](#log-088), [Lemma 5.39](#log-057).
 - Cites sections: `copying:packing`.
-- Fingerprint `e37637675d5d4d52`, proofs `1b85c7401e580100`.
+- Fingerprint `81e5ca0dc5a32f9d`, proofs `7424e874d8945f63`.
 
 ```latex
-Fix a focus and a lift to \compat\ types.
+Fix a focus and a lift to \slack\ types.
 \begin{enumerate}
-\item Point equality is a congruence for composition, for the \compat\
-  tensor and for the exponential. So the \compat\ types and the classes of
-  point-equal maps form a symmetric monoidal category $\CatC_{\mathrm{pt}}$,
+\item Point equality is a congruence for composition, for the \slack\
+  tensor and for the exponential. So the \slack\ types and the classes of
+  point-equal maps form a symmetric monoidal category $\CatS_{\mathrm{pt}}$,
   \emph{the point quotient}, to which the exponential and its structure
   maps descend, with their equations.
 \item Currying does not descend. For every $\lambda \in (0, \infty)$ and
-  every interpretation of $\alpha$ and $\beta$ by \compat\ types $A$ and
+  every interpretation of $\alpha$ and $\beta$ by \slack\ types $A$ and
   $B$, the maps $\dec(R)$ and $\dec(R) + \lambda h^2$ from ${!(A \ctp
   B)}$ to $A \ctp B$ are point-equal, while their names, the same series
   read as maps from $\cunitp$ to the type of $\vdash {?(\alpha^* \tm
-  \beta^*)}, \alpha \tp \beta$ (Proposition~\ref{prop:compatible-maps}(1)),
+  \beta^*)}, \alpha \tp \beta$ (Proposition~\ref{prop:slack-maps}(1)),
   are not.
 \item Restricting to codes is functorial only with codes that no packing
   of a point of the type uses. For distinct ground terms $t_1, \dots, t_4$, let $A$, $B$ and $C$
-  be the \compat\ types without tests on $\{\sy a_1\}$, $\{\sy a_2\}$ and
+  be the \slack\ types without tests on $\{\sy a_1\}$, $\{\sy a_2\}$ and
   $\{\sy a_3\}$, with the signs $+$, whose points are $[\sy a_1^+(t_1)]$
   and $[\sy a_1^+(t_2)]$; $\zs$ and $[\sy a_2^+(t_4)]$; and $\zs$ and
   $[\sy a_3^+(t_3)]$. Then
@@ -7523,14 +7523,14 @@ Fix a focus and a lift to \compat\ types.
 - Label `scope:separated`; [sections/s7-copying.tex:2508–2530](../sections/s7-copying.tex#L2508); Section 7.8 (Maps that agree on points).
 - Status: cited, Day's reflection theorem (Day 1972); the two facts on points by hand above; coherence of the extended exponential not claimed
 - Cited by: [Proposition 7.60](#log-207).
-- Fingerprint `0928a5f880b836e1`.
+- Fingerprint `da9c1ec9dd927b3f`.
 
 ```latex
-Currying can be restored over $\CatC_{\mathrm{pt}}$, at the price of the
-tests. The category $\CatC_{\mathrm{pt}}$ is well pointed: a class of maps
+Currying can be restored over $\CatS_{\mathrm{pt}}$, at the price of the
+tests. The category $\CatS_{\mathrm{pt}}$ is well pointed: a class of maps
 $A \to B$ is determined by its composites with the points of $A$, which
 are the maps from $\cunitp$ to $A$. Call a presheaf $P$ on
-$\CatC_{\mathrm{pt}}$ \emph{separated} when, for every type $C$, an element
+$\CatS_{\mathrm{pt}}$ \emph{separated} when, for every type $C$, an element
 of $P(C)$ is determined by its restrictions along the points of $C$. As
 every point of $A \ctp B$ is a sum of points of $A$ and of $B$, every
 element of a Day convolution $P \star Q$ at $\cunitp$ is the image of a
@@ -7541,7 +7541,7 @@ each $P(C)$ by agreement along the points of $C$ is functorial, as $h
 \circ u'$ is a point of $C$ for every map $h \colon C' \to C$ and every
 point $u'$ of $C'$. So by Day's reflection theorem \cite{Day1972} they
 form a symmetric monoidal closed category, into which the Yoneda
-embedding carries $\CatC_{\mathrm{pt}}$ fully faithfully and strong
+embedding carries $\CatS_{\mathrm{pt}}$ fully faithfully and strong
 monoidally. Its function type identifies $\dec(R)$ with $\dec(R) +
 \lambda h^2$, as its elements at $\cunitp$ are classes of point-equal
 maps. The exponential extends to presheaves as a left Kan extension along
@@ -7587,11 +7587,11 @@ for every $k \in \mathbb{N}$, up to the unitors.
 - Label `copying:cor-point-quotient`; [sections/s7-copying.tex:2589–2599](../sections/s7-copying.tex#L2589); Section 7.8 (Maps that agree on points).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.34](#log-203).
-- Fingerprint `77901a055abd9767`.
+- Fingerprint `11fce9911acff1b8`.
 
 ```latex
-Fix a focus and a lift to \compat\ types. In $\CatC_{\mathrm{pt}}$, the
-exponential is idempotent: for every \compat\ type $A$, $\der_{!A} =
+Fix a focus and a lift to \slack\ types. In $\CatS_{\mathrm{pt}}$, the
+exponential is idempotent: for every \slack\ type $A$, $\der_{!A} =
 {!\der_A}$, and $\dig_A$ is an isomorphism with the inverse $\der_{!A}$.
 The quotient identifies the series of distinct proofs: the series
 $\der_{!\{\sy a\}}$ and ${!\der_{\{\sy a\}}}$ of two proofs of
@@ -7681,12 +7681,12 @@ Let $D$ be a positive formula.
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.51](#log-209), [Lemma 2.6](#log-006).
 - Cited by: [Proposition 7.53](#log-211), [Theorem 7.56](#log-214), [Theorem 7.57](#log-215), [Theorem 7.59](#log-225), [Theorem 7.63](#log-291).
-- Fingerprint `23845bd2aff748fd`, proofs `60e4e2914ac84097`.
+- Fingerprint `5befedc41015cc73`, proofs `70834dd630367d88`.
 
 ```latex
 Let $\Gamma \vdash C$ be a positive sequent, and $f \colon \Gamma \to C$ a
 morphism of $\Kar(\Prog)$ between their objects that sends points to
-points in every interpretation by \compat\ types without tests. Then
+points in every interpretation by \slack\ types without tests. Then
 exactly one selection $\chi$ has
 \[
   f \circ \Gamma[u] = C[u \circ \chi] \qquad \text{for every family } u.
@@ -7838,11 +7838,11 @@ Take a lift with extraction maps.
 - Cites: [Theorem 7.30](#log-224), [Lemma 7.52](#log-210), [Lemma 7.51](#log-209), [Lemma 7.25](#log-106), [Definition 4.9](#log-036), [Proposition 7.53](#log-211), [Proposition 7.55](#log-213), [Lemma 7.54](#log-212), [Theorem 7.57](#log-215), [Theorem 7.33](#log-110).
 - Cites sections: `copying:app-cone-lift`.
 - Cited by: [Theorem 7.61](#log-229).
-- Fingerprint `47ab4ed1c461d684`, proofs `59742861e527eca1`.
+- Fingerprint `772ddc40ca00b6a4`, proofs `4f70fcfe3dfde4a0`.
 
 ```latex
 Fix a focus that accepts $\emptyconf$, and a lift with $T_C \le
-T^{\mathrm{cone}}_C$ for every \compat\ type $C$, such as the least lift
+T^{\mathrm{cone}}_C$ for every \slack\ type $C$, such as the least lift
 (Theorem~\ref{copying:thm-cone-lift}). Then the selection of every uniform
 map of a positive sequent has access. So sending a uniform map to its
 selection gives a bijection from its classes, up to point equality in
@@ -7861,27 +7861,27 @@ sequent; and the lift has no extraction maps.
 - Cites: [Theorem 7.35](#log-111), [Theorem 7.15](#log-100), [Proposition 7.37](#log-204), [Proposition 4.10](#log-037), [Lemma 7.10](#log-096), [Lemma 7.34](#log-203), [Remark 7.47](#log-115).
 - Cites sections: `scope:app-point-quotient`.
 - Cited by: [Theorem 7.61](#log-229), [Proposition 7.66](#log-294), [Corollary 7.68](#log-222).
-- Fingerprint `5c425a8bf470422c`, proofs `4965c6ccbbfb1d77`.
+- Fingerprint `58cf4a68b064c17b`, proofs `af979fad5a37f09d`.
 
 ```latex
-Fix a focus and a lift to \compat\ types.
+Fix a focus and a lift to \slack\ types.
 \begin{enumerate}
 \item The sequent $\vdash {!({?(\alpha^* \tm \beta^*)} \tm (\alpha \tp
   \beta))}$ of intuitionistic MELL has the uniform points $\pk(\dec(R) +
   \lambda h^2)$, $\lambda \in [0, \infty)$, with $R$ and $h$ as in
   Theorem~\ref{thm:no-lift}(3). They are pairwise distinct, also in
-  $\CatC_{\mathrm{pt}}$, while every proof of the sequent has the series
+  $\CatS_{\mathrm{pt}}$, while every proof of the sequent has the series
   $\pk(\dec(R))$. Likewise, $\vdash {!({??\alpha^*} \tm \alpha)}$ has the
   uniform points $\pk(\der^{(2)} + \lambda h_2^2)$, with $\der^{(2)}$ and
   $h_2$ as in Theorem~\ref{thm:no-lift}(4), and its proofs in MELL, with
   or without the nullary mix rule, have the series $\pk(\der^{(2)} + k
   [\sy b^-(c_1)])$, $k \in \mathbb{N}$.
-\item For \compat\ types $X$ and $Y$, the map
+\item For \slack\ types $X$ and $Y$, the map
   \begin{leftdisplay}
   &\mathrm{back} := m \circ (\mathrm{id}_{!X} \otimes \dig_Y) \colon {!X}
     \ctp {!Y} \to {!(X \ctp {!Y})}
   \end{leftdisplay}
-  is an isomorphism in $\CatC_{\mathrm{pt}}$ if and only if some map $f
+  is an isomorphism in $\CatS_{\mathrm{pt}}$ if and only if some map $f
   \colon {!(X \ctp {!Y})} \to {!Y}$ acts on points as the extraction, $f
   \circ \pk(u + \pk(v)) = \pk(v)$ for all points $u$ of $X$ and $v$ of
   $Y$; the inverse is then $\mathrm{forth} := \bigl({!(\mathrm{id}_X
@@ -7895,11 +7895,11 @@ Fix a focus and a lift to \compat\ types.
   \circ \mathrm{ex}$ of the positive sequent ${!(\alpha \tp {!\alpha})}
   \vdash \alpha$ is point-equal to the series of no proof in MELL, with or
   without the nullary mix rule, when $\alpha$ is interpreted by the
-  \compat\ type without tests on $\{\sy a\}$, with the sign $+$, whose
+  \slack\ type without tests on $\{\sy a\}$, with the sign $+$, whose
   points are $\zs$ and $[\sy a^+(\nil)]$.
-\item The separated presheaves over $\CatC_{\mathrm{pt}}$, which interpret
+\item The separated presheaves over $\CatS_{\mathrm{pt}}$, which interpret
   positive formulas by representable presheaves, characterise a positive
-  sequent if and only if $\CatC_{\mathrm{pt}}$ does.
+  sequent if and only if $\CatS_{\mathrm{pt}}$ does.
 \end{enumerate}
 ```
 
@@ -7913,10 +7913,10 @@ Fix a focus and a lift to \compat\ types.
 - Cites: [Proposition 4.10](#log-037), [Theorem 7.35](#log-111), [Theorem 7.15](#log-100), [Lemma 7.51](#log-209), [Lemma 7.25](#log-106), [Proposition 7.60](#log-207), [Theorem 7.59](#log-225), [Proposition 7.37](#log-204).
 - Cites sections: `sec:at-one`.
 - Cited by: [Proposition 7.66](#log-294).
-- Fingerprint `59f36543da760769`, proofs `81e60493620eb0a7`.
+- Fingerprint `e9ad9a749069aae8`, proofs `60ba5c8b166e4580`.
 
 ```latex
-Fix a focus and a lift to \compat\ types. Let $\Gamma$ be a list of
+Fix a focus and a lift to \slack\ types. Let $\Gamma$ be a list of
 formulas, $E$ a formula with the object $(Q, \varphi_E)$, so that ${!E}$
 has the object $(\{\sy b\}, \hat\varphi_E)$, and $\gamma$ an atom, with
 the symbol $\sy s$, that occurs in neither; let $H := {!E} \multimap
@@ -7925,7 +7925,7 @@ renamed to $\sy s$, and $r$ the renaming of $\sy s$ to $\sy b$. For a
 series $q$ from $\Gamma$ to ${!E}$, let $f_q := \mathrm{ev} \circ
 (\mathrm{id}_H \otimes q)$, with the evaluation $\mathrm{ev} \colon H \ctp
 {!E} \to \gamma$ of the $*$-autonomous structure
-(Proposition~\ref{prop:compatible-maps}(4)); for a series $f$ from
+(Proposition~\ref{prop:slack-maps}(4)); for a series $f$ from
 $\Gamma$ and $H$ to $\gamma$, let $g_f := \hat\varphi_E \circ r(f \circ
 (\mathrm{id} \otimes \rho))$. So $f_q \circ (w + \phi) = \phi \circ (q
 \circ w)$ and $g_f \circ w = \hat\varphi_E \circ r(f \circ (w + \rho))$.
@@ -7969,10 +7969,10 @@ $\Gamma$ and $H$ to $\gamma$, let $g_f := \hat\varphi_E \circ r(f \circ
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Lemma 2.6](#log-006), [Definition 4.9](#log-036), [Proposition 4.10](#log-037), [Theorem 7.26](#log-107).
 - Cited by: [Theorem 7.63](#log-291).
-- Fingerprint `a440210baa347aa8`, proofs `a967d7c41ee9d4df`.
+- Fingerprint `4d5f7c20be978251`, proofs `8215c231cdd5a427`.
 
 ```latex
-Fix a focus, a lift to \compat\ types and an interpretation. Let $\Gamma$
+Fix a focus, a lift to \slack\ types and an interpretation. Let $\Gamma$
 be a list of formulas, $E$ a formula with the object $(Q, \varphi_E)$, so
 that ${!E}$ has the object $(\{\sy b\}, \hat\varphi_E)$, and $H := {!E}
 \multimap 1$.
@@ -7997,10 +7997,10 @@ that ${!E}$ has the object $(\{\sy b\}, \hat\varphi_E)$, and $H := {!E}
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.33](#log-110), [Lemma 7.62](#log-290), [Lemma 7.52](#log-210), [Proposition 7.53](#log-211), [Proposition 7.55](#log-213), [Theorem 7.56](#log-214), [Lemma 7.51](#log-209), [Definition 4.9](#log-036), [Lemma 2.14](#log-013), [Lemma 2.6](#log-006), [Proposition 4.10](#log-037), [Theorem 7.35](#log-111), [Example 7.58](#log-216), [Lemma 7.54](#log-212).
 - Cites sections: `copying:app-positive-below-cone`, `copying:app-cone-lift`, `copying:app-no-lift`.
-- Fingerprint `b792eeec9eca50d7`, proofs `ccebbd72013a479e`.
+- Fingerprint `e5b4ebbced2cdc19`, proofs `ad72b5854afb7b73`.
 
 ```latex
-Fix a focus that accepts some scalar, and a lift to \compat\ types. Let
+Fix a focus that accepts some scalar, and a lift to \slack\ types. Let
 $\Gamma$ and $E$ be positive, and $H := {!E} \multimap 1$.
 \begin{enumerate}
 \item Any two uniform maps of $\Gamma, H \vdash 1$ are point-equal in
@@ -8009,7 +8009,7 @@ $\Gamma$ and $E$ be positive, and $H := {!E} \multimap 1$.
   uniform map.
 \item If no box of $\Gamma$ is mixed, then $\Gamma, H \vdash 1$ has a
   uniform map only if $\Gamma \vdash {!E}$ has a proof in MELL.
-\item If $T_C \le T^{\mathrm{cone}}_C$ for every \compat\ type $C$, then
+\item If $T_C \le T^{\mathrm{cone}}_C$ for every \slack\ type $C$, then
   likewise $\Gamma, H \vdash 1$ has a uniform map only if $\Gamma \vdash
   {!E}$ has a proof in MELL.
 \item Let $\Gamma := {!(\alpha \tp {!\beta})}$ and $E := \beta$. If the
@@ -8082,7 +8082,7 @@ $\mathrm{ap}^n_\phi$.
 - Proofs: [sections/app-proofs-copying.tex:3897–3941](../sections/app-proofs-copying.tex#L3897).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.64](#log-292), [Lemma 2.14](#log-013), [Theorem 7.26](#log-107), [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Lemma 7.10](#log-096).
-- Fingerprint `c375985ef1a5bec4`, proofs `139c9e22a06c9855`.
+- Fingerprint `c375985ef1a5bec4`, proofs `5348c4a2c173badd`.
 
 ```latex
 Every uniform map $f$ of ${!\alpha} \multimap \alpha, {!\alpha} \vdash
@@ -8127,7 +8127,7 @@ $f_{q_0}$. So the point quotient does not characterise $H \vdash \alpha$.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Lemma 7.10](#log-096).
 - Cited by: [Corollary 7.68](#log-222).
-- Fingerprint `88b1aac037de25dc`, proofs `9501e37c5edda4a0`.
+- Fingerprint `54e81ddb4dde0405`, proofs `9501e37c5edda4a0`.
 
 ```latex
 For each interface $R$, with its symbols in a fixed order, let $\{\sy d\}$
@@ -8154,7 +8154,7 @@ for all $f \in \Prog(S, R)$ and $g \in \Kc(Q, S)$.
 \item In each kind, $\iota$ gives a bijection between the lifts of
   ${!^\flat}$ and those of $!$: ${!^\flat A}$ is the type on
   ${!^\flat\Psi}$ that makes $\iota$ an isomorphism ${!^\flat A} \to
-  {!A}$; for \compat\ types, its points are the $\iota^{-1} \circ p$ and
+  {!A}$; for \slack\ types, its points are the $\iota^{-1} \circ p$ and
   its tests the $x \circ \iota$, for the points $p$ and the tests $x$ of
   ${!A}$.
 \end{enumerate}
@@ -8516,7 +8516,7 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 - Label `copying:rem-foci`; [sections/s8-configurations.tex:564–591](../sections/s8-configurations.tex#L564); Section 8.3 (Types).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127), [Proposition 8.41](#log-130), [Theorem 4.2](#log-029).
-- Fingerprint `892c7abdc7666208`.
+- Fingerprint `c85fc2044c5e4942`.
 
 ```latex
 For each of the eight foci $\foc$ of Table~\ref{observation:table}, the
@@ -8533,7 +8533,7 @@ determines its exponent, and $e^s$ has finite weights only if $s$ has.
 So, for a point $u$ and a test $x$ of an
 interface $R$, $\foc((u + x)_R)$ holds exactly when $\tilde\foc(e^x \circ
 e^u)$ does, as $e^x \circ e^u = e^{(u + x)_R}$; and the exponential
-carries a \compat\ type $(R, U, X)$ at $\foc$ to the \compat\ type $(R,
+carries a \slack\ type $(R, U, X)$ at $\foc$ to the \slack\ type $(R,
 e^U, e^X)$ at $\tilde\foc$, where $e^U$ is satisfied by the $e^u$ with
 $U(u)$, and the maps of the one to maps of the other. Every $\tilde\foc$
 but $\widetilde{\Ffin}$ rejects $\zs$, so there the additives of \tgt\ types
@@ -9388,7 +9388,7 @@ and MELL is sound for each, Theorem~\ref{cfg:thm-sound-closure}).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 8.5](#log-129), [Lemma 3.9](#log-017), [Lemma 3.10](#log-018).
 - Cited by: [Remark 8.12](#log-131), [Definition 8.42](#log-481), [Theorem 8.44](#log-483).
-- Fingerprint `65841d78f7ea2296`, proofs `d3f867d73888327e`.
+- Fingerprint `c57736a8784fd878`, proofs `f659f5d27c9e9924`.
 
 ```latex
 Fix a focus $\foc$ on the scalars of $\Cfg$. For types $A = (\Psi, U, X)$
@@ -9399,7 +9399,7 @@ and $B = (\Phi, V, Y)$ on objects of $\Kar(\Cfg)$, let
 &A \oplus B := \bigl(\Psi \oplus \Phi,\ (\iota_1 \circ U) \orp (\iota_2
   \circ V),\ X \times Y\bigr)
 \end{leftdisplay}
-for \compat\ types, and replace the predicate built with ``or'' by its
+for \slack\ types, and replace the predicate built with ``or'' by its
 closure for \intv\ and \tgt\ types.
 \begin{enumerate}
 \item In each of the three kinds, $A \with B$ is a product of $A$ and $B$,

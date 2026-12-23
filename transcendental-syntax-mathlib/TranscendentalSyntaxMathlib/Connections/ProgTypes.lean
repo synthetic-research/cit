@@ -51,13 +51,13 @@ interface are used, not the vacuum, Lemma 2.13(4).
 It uses the core's `TranscendentalSyntax.Sign` through `Prog`, and of this package: `Prog`,
 `Prog.Hom`, `Prog.unit`, `Prog.Hom.addScalar`, `Prog.addScalar_comp`, `Prog.comp_addScalar`,
 `Prog.scalar_comp_comm`, `Prog.id_unit_series` and `ExecutionRules.liesOn_zero`
-(`ExecutionRules/`); `Focus`, `CompatibleType`, `IntervalType`, `TightType` and their theorems
+(`ExecutionRules/`); `Focus`, `SlackType`, `IntervalType`, `TightType` and their theorems
 named above (`Types/`).
 -/
 
 namespace Contraction.Logic
 
-open CategoryTheory MonoidalCategory MonoidalClosed Set ExecutionRules CompatibleType
+open CategoryTheory MonoidalCategory MonoidalClosed Set ExecutionRules SlackType
 open Function (Embedding)
 
 universe u v
@@ -227,34 +227,34 @@ variable {q}
 
 /-- **Theorem 4.11(1)** (Paper III (Logic) at main bf83d994, LOG-038) for `Prog`:
 `A ⊗ B = ⟨U ⊗ V, (U ⊗ V') ∨ (U' ⊗ V)⟩`, with `U' = pol(X)` and `V' = pol(Y)`. -/
-theorem intervalTensor_eq_ival {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+theorem intervalTensor_eq_ival {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) :
     intervalTensor A B = ival q (q.tensor A.points B.points)
       (q.closure (q.tensor A.points (q.testPolar B.tests) ∪
         q.tensor (q.testPolar A.tests) B.points))
       ((q.tensor_mono subset_rfl B.compatible).trans
         ((subset_union_left).trans (q.subset_closure _))) :=
-  CompatibleType.intervalTensor_eq_ival hX hY
+  SlackType.intervalTensor_eq_ival hX hY
 
 /-- **Theorem 4.11(1)** for the par in `Prog`: `A ⅋ B = ⟨(U ⅋ V') ∧ (U' ⅋ V), U' ⅋ V'⟩` for interval
 types `A = ⟨U, U'⟩` and `B = ⟨V, V'⟩`. -/
-theorem intervalPar_eq_ival {A B : CompatibleType q} (hA : IsInterval q A)
+theorem intervalPar_eq_ival {A B : SlackType q} (hA : IsInterval q A)
     (hB : IsInterval q B) :
     intervalPar A B =
       ival q (q.par A.points (q.testPolar B.tests) ∩ q.par (q.testPolar A.tests) B.points)
         (q.par (q.testPolar A.tests) (q.testPolar B.tests))
         (inter_subset_left.trans (q.par_mono A.compatible subset_rfl)) :=
-  CompatibleType.intervalPar_eq_ival hA hB
+  SlackType.intervalPar_eq_ival hA hB
 
 /-- **Proposition 4.16** (Paper III (Logic) at main bf83d994, LOG-043), first sentence, for
 `Prog`: the unit of interval and tight types is `⟨Stab(q), Stab(q)⟩` at every focus. -/
 theorem intervalUnit_eq_ival_absorbed :
     intervalUnit q = ival q q.absorbed q.absorbed subset_rfl :=
-  CompatibleType.intervalUnit_eq_ival_absorbed
+  SlackType.intervalUnit_eq_ival_absorbed
 
 /-- **Proposition 4.16**, first sentence, for `Prog`: the unit of the par is `⟨q, q⟩`. -/
 theorem parUnit_eq_ival : parUnit q = ival q q.accepted q.accepted subset_rfl :=
-  CompatibleType.parUnit_eq_ival
+  SlackType.parUnit_eq_ival
 
 /-- `Prog` is monoidal closed, by its left duals: the internal hom from `R` to `S` is `ᘁR ⊗ S`
 (Paper III's `R* ⊗ S`, Theorem 2.8, LOG-008). -/
@@ -267,20 +267,20 @@ attribute [local instance] monoidalClosed
 /-- **Theorem 4.11(2)** (Paper III (Logic) at main bf83d994, LOG-038) for `Prog`: the maps
 `A ⟶ B` from a type with closed tests `X` to one with closed points `V` are the closed predicate
 `pol(U + pol(V)) ∧ pol(pol(X) + Y)` on the points of `R* ⊗ S`. -/
-theorem setOf_isMap_eq {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+theorem setOf_isMap_eq {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hV : q.IsClosed B.points) :
     {g : 𝟙_ (Prog Series) ⟶ (ihom A.interface).obj B.interface | IsMap A B (pointHom g)} =
       q.testPolar (image2 evalTest A.points (q.polar B.points) ∪
         image2 evalTest (q.testPolar A.tests) B.tests) :=
-  CompatibleType.setOf_isMap_eq hX hV
+  SlackType.setOf_isMap_eq hX hV
 
 /-- **Theorem 4.11(3)** for `Prog`, currying for interval types: `I(A ⊗ B, D) = I(B, A ⊸ D)`
 through `curry`, when `B` has closed tests and `D` closed points. -/
-theorem isMap_curry_iff_intervalTensor {A B D : CompatibleType q}
+theorem isMap_curry_iff_intervalTensor {A B D : SlackType q}
     (hY : q.IsTestClosed B.tests) (hW : q.IsClosed D.points)
     (f : A.interface ⊗ B.interface ⟶ D.interface) :
     IsMap B (intervalHom A D) (curry f) ↔ IsMap (intervalTensor A B) D f :=
-  CompatibleType.isMap_curry_iff_intervalTensor hY hW f
+  SlackType.isMap_curry_iff_intervalTensor hY hW f
 
 end Prog
 

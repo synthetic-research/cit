@@ -34,7 +34,7 @@ ${!^d\alpha} \vdash \alpha^{\otimes m}$ and ${!!\alpha} \vdash
 \paragraph{What is proved, and where.}
 Which kind of type characterises the proofs of unit-free multiplicative
 linear logic depends on the focus, and Table~\ref{tab:recovers} records
-where. \Compat\ types characterise them at every focus that accepts
+where. \Slack\ types characterise them at every focus that accepts
 $\emptyconf$, so at each of the five foci (Theorem~\ref{thm:later}(3)).
 At a focus that accepts $\emptyconf$, \intv\ types characterise them
 exactly when the wire is closed (Theorem~\ref{thm:closed-wire}): among the
@@ -87,15 +87,15 @@ characterise the proofs there (Proposition~\ref{cfg:prop-convex}).
 Over $\Kar(\Prog)$, with the exponential of
 Theorem~\ref{thm:exponential}, MELL is sound in all three kinds,
 at every focus and for every lift (Theorem~\ref{thm:mell-sound}), and
-small sequents are characterised in \compat\ types at every focus
+small sequents are characterised in \slack\ types at every focus
 (Theorem~\ref{thm:small-sequents}). No kind characterises MELL at any
 focus, for any lift: at a focus that accepts some scalar by
 Theorem~\ref{thm:no-lift}(1), and at the empty focus because unit-free
 multiplicative linear logic already collapses there
 (Proposition~\ref{proofs:prop:empty-focus}). At $\Ffin$, $\Fone$ and
-$\Fe$, no lift to \compat\ types characterises it even in the quotient
+$\Fe$, no lift to \slack\ types characterises it even in the quotient
 by point equality, as the classical sequent $\vdash {?\alpha},
-{?\alpha^*}$ shows (Theorem~\ref{thm:no-lift}(5)). No lift to \compat\ types
+{?\alpha^*}$ shows (Theorem~\ref{thm:no-lift}(5)). No lift to \slack\ types
 characterises intuitionistic MELL at any focus
 (Theorem~\ref{thm:no-lift}(3)); for the lift of
 Theorem~\ref{thm:exponential-types}, an unprovable sequent of
@@ -872,7 +872,7 @@ Once each series records its roots, a focus gives it, and every category
 that gives it by a focus, and keeps the sums, the wires and the transposes
 of $\Prog$, records them (Section~\ref{observation:recording});
 in $\Prog$ this focus is $\Frec$, at which all three kinds characterise
-the proofs of every formula: \compat\ types by
+the proofs of every formula: \slack\ types by
 Theorem~\ref{thm:later}(3), \intv\ types by
 Corollary~\ref{proofs:cor:rec}(1), and \tgt\ types by
 Theorem~\ref{proofs:thm:rec-tight}. Read directly, among genuine series,
@@ -933,7 +933,7 @@ uniform points characterise?
 
 \paragraph{Exponentials.}
 Does some kind of type with an exponential characterise the proofs of
-MELL, as \compat\ types characterise those of unit-free multiplicative
+MELL, as \slack\ types characterise those of unit-free multiplicative
 linear logic? Not with the exponential of Theorem~\ref{thm:exponential}
 over $\Kar(\Prog)$, whatever the tests: no lift characterises MELL at any focus, and no lift
 to any of the three kinds characterises intuitionistic MELL at any focus,
@@ -946,7 +946,7 @@ are listed under ``The additives''. Over $\Kar(\Prog)$ the
 counterexamples have six sources: weakening makes every accepted scalar a
 uniform point of $\vdash {?\alpha}$; the product of series gives the
 powers $d^k$ at $\Fe$; a code of three slots on both sides of $\vdash
-{?\alpha}, {?\alpha^*}$, which a point and a test of one \compat\ type
+{?\alpha}, {?\alpha^*}$, which a point and a test of one \slack\ type
 cannot both fill at $\Ffin$, $\Fone$ and $\Fe$
 (Theorem~\ref{thm:no-lift}(5)); inaccessible codes, of the size list
 $(1, 1)$ or,
@@ -965,7 +965,7 @@ unit-free multiplicative linear logic collapses there
 (Proposition~\ref{proofs:prop:empty-focus}). Nor does excluding the
 clauses without literals from the uniform points: at $\Fe$ the powers
 $d^k$ of Theorem~\ref{thm:no-lift}(2) have none, nor, at $\Ffin$,
-$\Fone$ and $\Fe$ and for every lift to \compat\ types, do the series
+$\Fone$ and $\Fe$ and for every lift to \slack\ types, do the series
 of Theorem~\ref{thm:no-lift}(5); and at every focus extraction has
 none. Nor does identifying the maps that agree on points:
 the point quotient makes the exponential idempotent and identifies the
@@ -1152,10 +1152,10 @@ scalar (Proposition~\ref{cfg:prop-no-points}(3)), nor intuitionistic MELL
 in \intv\ or \tgt\ types at any focus
 (Theorem~\ref{cfg:thm-closure-kinds}); at the five convex foci these two
 kinds do not characterise the proofs of multiplicative linear logic
-either (Proposition~\ref{cfg:prop-convex}); and in \compat\ types
+either (Proposition~\ref{cfg:prop-convex}); and in \slack\ types
 Gustave's function gives a uniform point that no proof has
 (Theorem~\ref{cfg:thm-gustave}). Several questions remain. Do all lifts
-together characterise intuitionistic MELL in \compat\ types at a focus
+together characterise intuitionistic MELL in \slack\ types at a focus
 that accepts an invertible multiple of $\emptyconf$? They do on
 ${!!\alpha} \vdash {!\alpha}$ and on the sequents ${!^d\alpha} \vdash
 \alpha^{\otimes m}$ (Theorems~\ref{cfg:thm-four-lifts}
@@ -1169,8 +1169,8 @@ $\widetilde{\foc_+}$, $\widetilde{\Fpow}$ or $\widetilde{\Frec}$, and do
 $\widetilde{\foc_+}$? Are the series of the proofs of MELL with both mix
 rules invariant under cut elimination over $\Kar(\Cfg)$? How do the types
 over $\Prog$ of this paper relate to those over $\Kar(\Cfg)$? The
-exponential of series carries \compat\ types at a focus $\foc$, and
-their maps, to \compat\ types and maps at the focus $\tilde\foc$ of
+exponential of series carries \slack\ types at a focus $\foc$, and
+their maps, to \slack\ types and maps at the focus $\tilde\foc$ of
 Remark~\ref{copying:rem-foci}, but not \tgt\ types to \tgt\ types, and
 it is not faithful (Theorem~\ref{copying:thm-cfg}(4)); which weights
 would make it faithful? And has the collapse theorem
