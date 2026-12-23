@@ -23,7 +23,9 @@ an observation, and the test number. It relates two of them in one case.
 At $\Fset$, the principal predicate of a finite flat point with no weight
 at $\emptyconf$ has a finite test basis exactly when its rank at $\Fset$
 is $0$, while with a positive weight at $\emptyconf$ the rank does not
-decide (Theorem~\ref{types:thm-bases-fset}). The paper claims no other
+decide (Theorem~\ref{types:thm-bases-fset}), and a condition on the
+components of a graph read from the point does
+(Theorem~\ref{types:thm-weight-at-empty}). The paper claims no other
 relation between the three.
 
 \paragraph{The hypotheses, section by section.} Each theorem states its
@@ -107,11 +109,23 @@ section as follows.
   weight~$1$. The presentations of Theorem~\ref{thm:finite-presentations}
   are finite sets of series, and some of the series that its proofs use
   have infinitely many clauses or the weight $\infty$; the theorem says
-  nothing about presentations by finite programmes. At $\Fset$ the order
+  nothing about presentations by finite programmes, and its atom at
+  $\Ffin$ has none (Proposition~\ref{types:prop-finite-programmes}). At
+  $\Fset$ the order
   of principal predicates is read from count cones for all points
   (Theorem~\ref{types:order-fset}), while the test bases of
-  Theorem~\ref{types:thm-bases-fset} and the meets of
-  Proposition~\ref{types:prop-operations}(4) concern finite flat points.
+  Theorems~\ref{types:thm-bases-fset}
+  and~\ref{types:thm-weight-at-empty}, those of
+  Section~\ref{types:sec-bases-other} and the meets of
+  Proposition~\ref{types:prop-operations}(4) concern principal predicates
+  of finite flat points; Section~\ref{types:sec-bases-other} treats
+  scalars, the weight $1$ at $\emptyconf$, one flow, and ground relations,
+  whose test numbers at $\Ffin$ it settles when their components are
+  complete or their rows are nested, for $29$ of the $35$ relations with
+  at most three rows and three columns, for three trees and for one more
+  relation of $15$ pairs, and, with computed steps, for the cycles and
+  the paths of at least six pairs. Proposition~\ref{types:prop-constants}
+  concerns one closed predicate, given by sixteen tests, at $\Fe$.
   Point equality is undecidable between two fixed compatible types, for
   maps given by finite programmes with weights~$1$
   (Theorem~\ref{types:undecidable-equality}).
@@ -535,48 +549,119 @@ narrows.
 \paragraph{The resources of a type.} The question of \compIII\ on finite
 tests for \tgt\ types is answered for the tensor, with two-sided
 presentations, by Theorem~\ref{thm:finite-presentations}: yes at $\Fset$,
-and no at the other four foci. These problems remain.
+and no at the other four foci, also when the points of both types have
+literals. With one-sided presentations at $\Fset$,
+Propositions~\ref{types:prop-dual-atoms} and~\ref{types:prop-units}
+answer it formula by formula, with units as without: a formula stands for
+a finitely based type under every interpretation of its atoms by finitely
+based \tgt\ types exactly when no atom occurs dualised in it. For
+principal predicates of finite flat points,
+Theorems~\ref{types:thm-bases-fset} and~\ref{types:thm-weight-at-empty}
+give the test numbers at $\Fset$, where they count cones, and
+Section~\ref{types:sec-bases-other} gives them at the other foci for
+scalars and for the weight $1$ at $\emptyconf$, for one flow at $\Ffin$
+and $\FGoI$, for one ground pair at $\Fone$ and $\Fe$, and for ground
+relations at $\Ffin$ whose components are complete or whose rows are
+nested, where the weights enter through critical tests and the count
+does not depend on their values; for every ground relation $E$ it gives
+the lower bounds $\mathrm{lb}(E) \le \mathrm{lb}_2(E)$, which $29$ of the
+$35$ relations with at most three rows and three columns reach, and which
+a tree of seven pairs misses
+(Theorem~\ref{types:thm-spider}), and it shows that deleting pairs never
+raises the test number (Proposition~\ref{types:prop-lower-bound}(2)).
+These problems remain.
 \begin{itemize}
 \item \emph{Which types are finitely based.}
   Theorems~\ref{thm:infinite-bases} and~\ref{thm:finite-presentations}
-  give \tgt\ types that are not finitely based, and
-  Theorem~\ref{types:thm-bases-fset} characterises the finitely based
-  principal predicates of finite flat points with no weight at
-  $\emptyconf$, at $\Fset$. Which \tgt\ types are finitely based, in
-  general, and can it be decided?
-\item \emph{Finite bases with a weight at $\emptyconf$.} At $\Fset$, which
-  finite flat points $v$ with $v(\emptyconf) > 0$ have a finitely based
-  principal predicate? The ground ones have, and at rank $1$ both answers
-  occur (Theorem~\ref{types:thm-bases-fset}).
-\item \emph{Test numbers at the other foci.} At $\Ffin$, $\FGoI$, $\Fone$
-  and $\Fe$, which principal predicates of finite flat points are finitely
-  based, and with how many tests? The answers at $\Fset$ read count cones,
-  and only $\Fset$ depends on supports alone (Section~\ref{sec:focus}).
+  give \tgt\ types that are not finitely based. Which \tgt\ types are
+  finitely based, in general, and can it be decided? For the principal
+  predicate of a finite flat point with a positive weight at $\emptyconf$
+  at $\Fset$, or with the weight $1$ at $\emptyconf$ at $\Fone$ and $\Fe$,
+  the answer is condition~(F) of Definition~\ref{types:def-graph}. Can
+  (F) be decided? Proposition~\ref{types:prop-condition-f} decides it for
+  one flow and for points none of whose flows has a variable in both
+  arguments, and gives a sufficient condition for its failure.
+\item \emph{Test numbers at the other foci.} At $\Ffin$, what is the
+  test number of a point $v$ of Theorem~\ref{types:thm-bases-fin}(3)? It
+  is at least $\mathrm{lb}(E)$
+  (Proposition~\ref{types:prop-lower-bound}(1)) and at least the
+  assignment number $\mathrm{lb}_2(E)$, which lies between
+  $\mathrm{lb}(E)$ and $2 + \mathrm{cov}(E)$
+  (Proposition~\ref{types:prop-assignments}), so that the lower bound
+  known is $\max(\mathrm{lb}(E), \mathrm{lb}_2(E)) = \mathrm{lb}_2(E)$; it
+  never grows when pairs are deleted
+  (Proposition~\ref{types:prop-lower-bound}(2)); and it can exceed both
+  $\mathrm{lb}_2(E)$ and $2 + \mathrm{cov}(E)$
+  (Theorem~\ref{types:thm-spider}). It is $2 + \mathrm{cov}(E)$ when the
+  rows are nested (Theorem~\ref{types:thm-ferrers}), $n + 2$ on the
+  staircase $T_n$. With computed steps, it is $5$ on the cycles and on the
+  paths of at least six pairs (Proposition~\ref{types:prop-small-relations}
+  and the computed values after Theorem~\ref{types:thm-spider}). On the
+  connected relations with at most seven pairs it is $\mathrm{lb}(E)$ or
+  $\mathrm{lb}(E) + 1$, and the computed values leave $22$ of them between
+  $4$ and $5$, the smallest a path and a tree of five pairs. Is the test
+  number always at least $2 + \mathrm{cov}(E)$? It is whenever
+  $\mathrm{lb}_2(E) = 2 + \mathrm{cov}(E)$: when $\mathrm{lb}(E) = 2 +
+  \mathrm{cov}(E)$, as when $\mathrm{cov}(E) \le 2$ and when the rows are
+  nested, and on the tree $Y_7$, where $\mathrm{lb}(E) = 4$
+  (Proposition~\ref{types:prop-assignment-numbers}(1)); and it is on the
+  relations with at most seven pairs. On the cycles with odd $n$ the
+  assignment number is $4 < 2 + \mathrm{cov}(E)$
+  (Proposition~\ref{types:prop-assignment-numbers}(2)), so the assignment
+  bound cannot decide them; the computed exclusions do. Is the test number
+  always at most $3 + \mathrm{cov}(E)$? Is there a closed
+  formula for the test number? Wherever it is known here, it is the
+  larger of $2 + \mathrm{cov}(E)$ and, when $E$ contains, up to the order
+  of the rows and of the columns, a path of six pairs, the relation of
+  Theorem~\ref{types:thm-spider}, or the transpose of one of them, the
+  number $5$. For
+  the relation of Theorem~\ref{types:thm-spider} with the pairs $(3, 4)$
+  and $(4, 4)$ added, this would give $5$; its test number is at least $5$
+  by Theorem~\ref{types:thm-spider}, and the construction of
+  Proposition~\ref{types:prop-small-relations} has six tests, so it is $5$
+  or $6$. What is the test number of the relation $H$ of the Fano plane
+  (Remark~\ref{types:rem-heawood})? It is at least $5$ by hand, and at
+  least $\mathrm{lb}_2(H) = 6$ by a complete search; its exact value is
+  open. Do all trees take at most five tests? Their cover numbers are at
+  most $3$, and it suffices to decide the complete trees $U_{d, h}$
+  (Lemma~\ref{types:lem-trees}). Which is the least number of pairs of a
+  relation with the test number $7$? It is at most $15$: the staircase
+  $T_5$ and the relation $T_5'$ have $15$ pairs and the test number $7$,
+  and they are the only relations of $15$ pairs with $\mathrm{lb}(E) \ge
+  7$ (Proposition~\ref{types:prop-seven-tests}); a relation with fewer
+  pairs and the test number $7$ would have a test number above
+  $\mathrm{lb}(E)$.
+  Is the principal
+  predicate of a finite flat point with several flows that are not ground
+  finitely based at $\Ffin$, beginning with the point $v_2$ of
+  Theorem~\ref{types:thm-bases-fset}(3)
+  (Remark~\ref{types:rem-v2-fin}), and at $\FGoI$ when it has a positive
+  weight at $\emptyconf$? At $\Fone$ and $\Fe$ the test
+  numbers of complete bipartite ground points are open, between $2$ and,
+  at $\Fone$, $\min(m, n) + 2$ (Theorem~\ref{types:thm-bases-one}); so
+  are those of one flow that is not ground, between $2$ and $3$ at
+  $\Fone$ and at least $2$ at $\Fe$, those of points with several flows
+  that are not ground, at all four foci, and those of ground points with
+  several flows at $\FGoI$.
 \item \emph{Presentations by finite programmes.} Some of the series in the
   proof of Theorem~\ref{thm:finite-presentations} have infinitely many
   clauses: the test that defines the first atom at $\Ffin$ and $\FGoI$,
   the lifts at $\Fset$, and one of the tests that define the first type
-  at $\Fone$ and $\Fe$. Does the theorem hold for presentations by finite
-  programmes?
-\item \emph{One-sided presentations with units at $\Fset$.} Interpret the
-  atoms by finitely based \tgt\ types that need not be finitely
-  generated. For the formulas of \compIII, which have no units,
-  Proposition~\ref{types:prop-dual-atoms} answers which formulas stand
-  for finitely based types under every such interpretation: those in
-  which no atom occurs dualised. Add the units $\unitp$ and $\unitm$ as
-  leaves. They are finitely based, so a formula with units in which no
-  atom occurs dualised still stands for a finitely based type. Which
-  formulas with units in which an atom occurs dualised do? The proof of
-  the proposition uses, at each tensor between a dualised atom and the
-  root, a scalar-free point of the other factor, and at each par a
-  scalar-free test. The points of $\unitp$ include $\zs$, but its tests
-  are the scalars $\lambda \emptyconf$ with $\lambda > 0$, none of them
-  scalar-free; for $\unitm$ it is the other way round. The smallest open
-  cases are $\alpha^* \tm \unitp$ and $\alpha^* \tp \unitm$.
-\item \emph{Literals on both atoms.} At $\Fone$ and $\Fe$ the second type
-  in Theorem~\ref{thm:finite-presentations}(2) has only points without
-  literals. Is there a tensor of two finitely presented \tgt\ types whose
-  points have literals that is not finitely based, at these foci?
+  at $\Fone$ and $\Fe$. At $\Ffin$ the first cannot be avoided: no test
+  with finitely many clauses is critical at a ground pair
+  (Proposition~\ref{types:prop-bounded-clauses}), so the principal
+  predicates of Theorem~\ref{types:thm-bases-fin}(3) have no finite test
+  basis of finite programmes, though a countable one when the symbols are
+  countable, and the atom is the polar of no set of finite programmes
+  (Proposition~\ref{types:prop-finite-programmes}). Does the theorem hold
+  for presentations by finite programmes, with other atoms? With points
+  that are not ground, unification can remove the cycles of a class and
+  keep its trees, and whether a test with finitely many clauses can then
+  be critical is open. Tests with infinitely many clauses cannot
+  always be avoided: at $\Fe$, the closed predicate of
+  Proposition~\ref{types:prop-constants}, given by sixteen tests of the
+  shape of the tests of a par, has no finite test basis whose tests have
+  finitely many clauses. Which closed predicates have one?
 \end{itemize}
 
 \paragraph{The closed wire.} At a focus that accepts $\emptyconf$,
@@ -602,6 +687,50 @@ that single out the proofs are then built from tests of the parts
   predicates of points and of tests?
 \item \emph{Tight types.} Tight types can single out the proofs only at a
   focus that is neither bounded nor absorbing, in the terms of \compIII.
-  Do they at some such focus, for instance at $\{2^n \emptyconf : n \ge
-  0\}$?
+  At such a focus, let $D := (\alpha \tp \alpha^*) \tp (\beta \tp
+  \beta^*)$. The points of $D^* \tm D$ are the tests of $D \tp D^*$,
+  which form the polar of the sums of a point and a test of $D$; so if
+  $D$ has no point or no test under every tight interpretation of its
+  atoms, every series is a uniform point of $D^* \tm D$, and tight types
+  do not single out its proofs. By staging, transfer and stability
+  (\compIII), $D$ has a point and a test under some tight interpretation
+  exactly when some tight type $A$ with a point and a test carries maps
+  $m \colon A \tp A \to A$ and $n \colon A^* \tp A^* \to A^*$, as tests
+  of $D$ and such pairs of maps are built from each other by plugging in
+  points and tests. Does such a type exist at some focus that is neither
+  bounded nor absorbing, for instance at $\{2^n \emptyconf : n \ge 0\}$?
+  At that focus, clauses with two literals stand in the way of the
+  natural candidates. Fix distinct ground terms $c_1, c_2, c_3$, let $G$
+  be the set of the points $p_3 \emptyconf + \sum_i p_i [\sy a^+(c_i)]$
+  with $p_1 + p_3 = 2^s$ for an integer $s \ge 0$, $p_2 = p_1 - 1 \ge 0$
+  and $p_3 \ge 0$, and $F$ the set of the tests $x_2 \emptyconf + \sum_i
+  x_i [\sy a^-(c_i)]$ with $x_1 + x_2 = 2^j = x_3 + 1$ for an integer $j
+  \ge 0$ and $x_1, x_2 \ge 0$. A test of $F$ meets a point of $G$ in
+  $2^{s + j} \emptyconf$, and the products $(p_1 + p_3)(p'_1 + p'_3)$ and
+  $2 (x_1 + x_2)(x'_1 + x'_2)$ lead to series with one literal on each
+  input that send sums of two points of $G$ into $G$ and of two tests of
+  $F$ into $F$. But the polar of $G$ also contains the tests
+  \begin{leftdisplay}
+  &[\sy a^-(c_1), \sy a^-(c_1)] + [\sy a^-(c_1), \sy a^-(c_3)] \\
+  &\qquad + [\sy a^-(c_3), \sy a^-(c_3)] + [\sy a^-(c_2), \sy a^-(c_3)], \\
+  &[\sy a^-(c_2), \sy a^-(c_2)] + [\sy a^-(c_3), \sy a^-(c_3)] \\
+  &\qquad + 2\, [\sy a^-(c_2), \sy a^-(c_3)] + \textstyle\sum_i [\sy
+    a^-(c_i)],
+  \end{leftdisplay}
+  which meet a point of $G$ in $(p_1 + p_3)^2 \emptyconf = 4^s
+  \emptyconf$, and the polar of $F$ contains the point $[\sy a^+(c_1),
+  \sy a^+(c_1)] + [\sy a^+(c_1), \sy a^+(c_2)] + [\sy a^+(c_2), \sy
+  a^+(c_3)]$, which meets a test of $F$ in $(x_1 + x_2)^2 \emptyconf$.
+  This point meets the first of these tests in $\infty \emptyconf$: the
+  cycles that alternate $d$ instances of $[\sy a^-(c_1), \sy a^-(c_1)]$
+  and of $[\sy a^+(c_1), \sy a^+(c_1)]$ have the weight at least $1/d$, as
+  an automorphism is fixed by the image of one instance. So the \tgt\
+  type with the points $\cl(G)$ is not the one with the tests $\cl(F)$.
+  On the first, no series with a clause $[\sy a_1^+(c_i), \sy a_2^+(c_j),
+  \sy a^-(c_k)]$ of a weight $\nu > 0$, reading the two inputs on copies
+  $\sy a_1$ and $\sy a_2$ of $\sy a$, is a map $n$: with tests among
+  these two that have the clauses $[\sy a^-(c_i), \sy a^-(c_i)]$ and
+  $[\sy a^-(c_j), \sy a^-(c_j)]$ on the two inputs, and a point of $G$,
+  the cycles through $2d$ instances of that clause have the weight at
+  least $(\nu p_k)^{2d}/(2d)$, and $p_k$ is unbounded on $G$.
 \end{itemize}

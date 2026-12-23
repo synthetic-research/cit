@@ -395,7 +395,8 @@
    "cited_by": [
     "focus:rerouting",
     "focus:marked-support",
-    "focus:replacement"
+    "focus:replacement",
+    "types:lem-weights"
    ],
    "fingerprint": "507f5c1643a76226",
    "proof_fingerprint": "c05d6cd112232d39",
@@ -3553,7 +3554,7 @@
     {
      "file": "sections/app-proofs-types.tex",
      "line": 240,
-     "end_line": 928
+     "end_line": 1017
     }
    ],
    "cites": [
@@ -3571,9 +3572,9 @@
    "cited_by": [
     "types:prop-dual-atoms"
    ],
-   "fingerprint": "bd37b528751ac0d0",
-   "proof_fingerprint": "25eb412c629cf557",
-   "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$, with $R = \\{\\sy a\\}$ and $S = \\{\\sy b\\}$,\n  both with the sign $+$, some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At $\\Ffin$ and $\\FGoI$, the points of\n  both types have literals; at $\\Fone$ and $\\Fe$, those of the second\n  have none.\n\\end{enumerate}",
+   "fingerprint": "b032b56fc2fa6eb8",
+   "proof_fingerprint": "e9942da8e1710348",
+   "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$, with $R = \\{\\sy a\\}$ and $S = \\{\\sy b\\}$,\n  both with the sign $+$, some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At each of these foci, both types have\n  points with literals; at $\\Fone$ and $\\Fe$, every point of either type\n  has one.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3639,11 +3640,14 @@
    "cited_by": [
     "thm:finite-presentations",
     "types:prop-dual-atoms",
+    "types:prop-units",
     "types:order-fset",
     "types:lem-pairwise",
     "types:thm-bases-fset",
     "types:prop-operations",
-    "types:lem-extension"
+    "types:lem-extension",
+    "types:lem-propagation",
+    "types:lem-covering"
    ],
    "fingerprint": "e216f848e936615c",
    "proof_fingerprint": "ef9622e66adf0f13",
@@ -3658,8 +3662,8 @@
    "title": "Dual atoms",
    "label": "types:prop-dual-atoms",
    "file": "sections/s8-types.tex",
-   "line": 675,
-   "end_line": 683,
+   "line": 691,
+   "end_line": 699,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -3668,8 +3672,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 930,
-     "end_line": 1058
+     "line": 1019,
+     "end_line": 1147
     }
    ],
    "cites": [
@@ -3688,15 +3692,81 @@
    "checks": []
   },
   {
+   "id": "RES-180",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.10",
+   "title": "Dual atoms with units",
+   "label": "types:prop-units",
+   "file": "sections/s8-types.tex",
+   "line": 744,
+   "end_line": 753,
+   "section": "8.4",
+   "section_title": "Finite presentations under tensor",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1149,
+     "end_line": 1251
+    }
+   ],
+   "cites": [
+    "types:lem-pairwise",
+    "types:lem-verdict",
+    "types:order-fset"
+   ],
+   "cites_sections": [
+    "types:app-dual-atoms"
+   ],
+   "cited_by": [],
+   "fingerprint": "f62dd640f5ac1b38",
+   "proof_fingerprint": "a3cf9655d495ab3e",
+   "statement": "At $\\Fset$, let $\\sy f$ be a symbol, let $\\tau := [\\sy a^-(y), \\sy\na^-(\\sy f(y))]$, a test of $\\{\\sy a\\}$ with the sign $+$, and interpret\nevery atom by the \\tgt\\ type $\\ival{\\pol\\eqto{\\tau}}{\\pol\\eqto{\\tau}}$,\nwhich has the test basis $\\{\\tau\\}$. Then a formula with units stands for\na finitely based type exactly when no atom occurs dualised in it. So, with\nunits as without, a formula stands for a finitely based type under every\ninterpretation of its atoms by finitely based \\tgt\\ types exactly when no\natom occurs dualised in it.",
+   "checks": []
+  },
+  {
+   "id": "RES-181",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.11",
+   "title": "Sums of points",
+   "label": "types:lem-sums",
+   "file": "sections/s8-types.tex",
+   "line": 764,
+   "end_line": 777,
+   "section": "8.4",
+   "section_title": "Finite presentations under tensor",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-types.tex",
+     "line": 780,
+     "end_line": 796
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "f3b98dabcc1bf180",
+   "proof_fingerprint": "a0b12174b8525bd8",
+   "statement": "At $\\Fone$ or at $\\Fe$, let $U = \\pol(X)$ and $V = \\pol(Y)$ be closed\npredicates on the points of disjoint interfaces $R$ and $S$, such that no\npoint satisfying $U$ or $V$ has a clause without literals and with a\nnonzero weight. Let $z$ be a test of $R \\otimes S$ that passes every sum\n$u + v$ of a point $u$ of $U$ and a point $v$ of $V$, and such that for\neach such sum and each clause $E$ with literals on both $R$ and $S$, the\nseries $u + v + E + z$ has an accepted interaction on $R \\otimes S$ of\nnonzero weight that contains $E$. Then\n\\begin{leftdisplay}\nU \\tp V &= \\{u + v \\mid U(u),\\ V(v)\\} = \\pol(X \\cup Y \\cup \\{z\\}),\n\\end{leftdisplay}\nso $\\tn_\\foc(U \\tp V) \\le \\tn_\\foc(U) + \\tn_\\foc(V) + 1$.",
+   "checks": []
+  },
+  {
    "id": "RES-094",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.10",
+   "number": "8.12",
    "title": "The order at $\\Fset$",
    "label": "types:order-fset",
    "file": "sections/s8-types.tex",
-   "line": 752,
-   "end_line": 771,
+   "line": 839,
+   "end_line": 858,
    "section": "8.5",
    "section_title": "The order at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3705,8 +3775,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1060,
-     "end_line": 1101
+     "line": 1253,
+     "end_line": 1294
     }
    ],
    "cites": [
@@ -3716,9 +3786,11 @@
     "sec:focus"
    ],
    "cited_by": [
+    "types:prop-units",
     "types:lem-pairwise",
     "types:thm-bases-fset",
-    "types:prop-operations"
+    "types:prop-operations",
+    "types:lem-covering"
    ],
    "fingerprint": "daf004f8de11abcd",
    "proof_fingerprint": "2fdddf2284938c0e",
@@ -3729,12 +3801,12 @@
    "id": "RES-095",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.11",
-   "title": null,
+   "number": "8.13",
+   "title": "Pairwise families",
    "label": "types:lem-pairwise",
    "file": "sections/s8-types.tex",
-   "line": 808,
-   "end_line": 813,
+   "line": 900,
+   "end_line": 907,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3743,33 +3815,34 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 816,
-     "end_line": 827
+     "line": 910,
+     "end_line": 924
     }
    ],
    "cites": [
-    "types:order-fset",
-    "types:lem-verdict"
+    "types:lem-verdict",
+    "types:order-fset"
    ],
    "cites_sections": [],
    "cited_by": [
+    "types:prop-units",
     "types:thm-bases-fset"
    ],
-   "fingerprint": "a0d28349501503ad",
-   "proof_fingerprint": "a0731f69cebd7bc8",
-   "statement": "At $\\Fset$, let $v$ be a point of $R$ that is not impossible, and let\n$\\gamma_1, \\dots, \\gamma_m$ be integral vectors outside $C(v)$ with\n$\\gamma_i + \\gamma_j \\in C(v)$ for all $i \\ne j$. Then\n$\\tn_{\\Fset}(\\cl\\eqto{v}) \\ge m$.",
+   "fingerprint": "b8048ad332e47d37",
+   "proof_fingerprint": "29448a3b703fbf2d",
+   "statement": "At $\\Fset$, let $Z$ be a closed predicate on the points of $R$, and let\n$\\gamma_1, \\dots, \\gamma_m$ be integral vectors that form a pairwise family\nfor $\\mathcal{C}(Z)$. Then $\\tn_{\\Fset}(Z) \\ge m$. If $v$ is a point of\n$R$ that is not impossible, $\\mathcal{C}(\\cl\\eqto{v}) = C(v)$; so a\npairwise family for $C(v)$ of $m$ integral vectors gives\n$\\tn_{\\Fset}(\\cl\\eqto{v}) \\ge m$.",
    "checks": []
   },
   {
    "id": "RES-096",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.12",
+   "number": "8.14",
    "title": "Test bases at $\\Fset$",
    "label": "types:thm-bases-fset",
    "file": "sections/s8-types.tex",
-   "line": 829,
-   "end_line": 848,
+   "line": 926,
+   "end_line": 945,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -3778,19 +3851,21 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 851,
-     "end_line": 869
+     "line": 948,
+     "end_line": 966
     },
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1103,
-     "end_line": 1185
+     "line": 1296,
+     "end_line": 1387
     }
    ],
    "cites": [
     "types:lem-verdict",
     "types:lem-balancing",
     "types:order-fset",
+    "types:lem-covering",
+    "types:thm-weight-at-empty",
     "types:lem-pairwise"
    ],
    "cites_sections": [
@@ -3798,22 +3873,564 @@
     "types:sec-bases-fset"
    ],
    "cited_by": [],
-   "fingerprint": "7bfa82cc71590528",
-   "proof_fingerprint": "9ef1ffb2c9218aa9",
-   "statement": "At $\\Fset$, let $v$ be a finite flat point of the interface $R$ of\nSection~\\ref{sec:focus}.\n\\begin{enumerate}\n\\item If $v$ is ground, $\\cl\\eqto{v}$ is finitely based.\n\\item If $v(\\emptyconf) = 0$ and $v$ is not ground, $\\cl\\eqto{v}$ is not\n  finitely based. So for $v(\\emptyconf) = 0$, $\\cl\\eqto{v}$ is finitely\n  based exactly when it is the closed predicate of a ground finite flat\n  point, that is, when its rank at $\\Fset$ is $0$.\n\\item If $v(\\emptyconf) > 0$, the rank does not decide. Let $\\sy f$ be a\n  symbol, and\n  \\begin{leftdisplay}\n  v_1 &:= \\emptyconf + [\\sy a^-(y), \\sy b^+(y)], & v_2 &:= v_1 + [\\sy\n    a^-(y), \\sy b^+(\\sy f(y))],\n  \\end{leftdisplay}\n  both of rank $1$. Then $2 \\le \\tn_{\\Fset}(\\cl\\eqto{v_1}) \\le 4$, while\n  $\\cl\\eqto{v_2}$ is not finitely based; its test number is $\\aleph_0$\n  when the set of symbols is countable.\n\\end{enumerate}",
+   "fingerprint": "1f075d46e4449183",
+   "proof_fingerprint": "cfa2df38955bde09",
+   "statement": "At $\\Fset$, let $v$ be a finite flat point of the interface $R$ of\nSection~\\ref{sec:focus}.\n\\begin{enumerate}\n\\item If $v$ is ground, $\\cl\\eqto{v}$ is finitely based.\n\\item If $v(\\emptyconf) = 0$ and $v$ is not ground, $\\cl\\eqto{v}$ is not\n  finitely based. So for $v(\\emptyconf) = 0$, $\\cl\\eqto{v}$ is finitely\n  based exactly when it is the closed predicate of a ground finite flat\n  point, that is, when its rank at $\\Fset$ is $0$.\n\\item If $v(\\emptyconf) > 0$, the rank does not decide. Let $\\sy f$ be a\n  symbol, and\n  \\begin{leftdisplay}\n  v_1 &:= \\emptyconf + [\\sy a^-(y), \\sy b^+(y)], & v_2 &:= v_1 + [\\sy\n    a^-(y), \\sy b^+(\\sy f(y))],\n  \\end{leftdisplay}\n  both of rank $1$. Then $\\tn_{\\Fset}(\\cl\\eqto{v_1}) = 2$, while\n  $\\cl\\eqto{v_2}$ is not finitely based; its test number is $\\aleph_0$\n  when the set of symbols is countable.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-202",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.15",
+   "title": "The point $v_2$ at $\\Ffin$",
+   "label": "types:rem-v2-fin",
+   "file": "sections/s8-types.tex",
+   "line": 981,
+   "end_line": 1004,
+   "section": "8.6",
+   "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:lem-all-pairs"
+   ],
+   "cites_sections": [
+    "types:app-bases-fset"
+   ],
+   "cited_by": [],
+   "fingerprint": "7109ee7ce032aa56",
+   "proof_fingerprint": null,
+   "statement": "At $\\Ffin$ these vectors need one test only. Let $t_n := \\sy f^n(c)$ for\n$n \\ge 0$, $\\epsilon \\in (0, 1)$, and\n\\begin{leftdisplay}\nx_P &:= \\sum_{p, q \\ge 0} \\epsilon\\, 2^{-p-q-2}\\, [\\sy a^+(t_p), \\sy\n  b^-(t_q)].\n\\end{leftdisplay}\nEvery clause of $v_2$ and of $x_P$ with literals has two of them, so a\nclass of $v_2 + x_P$ with literals is a cycle. After a clause of $x_P$ at\n$(p, q)$ comes an instance of a flow of $v_2$ from $t_q$ or from\n$t_{q-1}$, and then a clause of $x_P$ at $(q, q')$ or $(q - 1, q')$. The\nmatrix $T$ of these steps, indexed by the pairs $(p, q)$, has row sums at\nmost $\\epsilon$, and the entries of its column at $(p, q)$ are at most\n$\\epsilon\\, 2^{-p-q-2}$; so $\\operatorname{tr}(T^n) \\le \\epsilon^n$, the\nclasses with $n$ clauses of $x_P$ weigh at most $\\operatorname{tr}(T^n)$\nin all, and $x_P$ passes $v_2$. Yet, by Lemma~\\ref{types:lem-all-pairs},\nwith $\\varphi$ the least weight of the clauses of $x_P$ at the\ncoordinates of the clause, $x_P$ fails every point with a ground clause\nof nonzero weight whose literals are $k \\ge 2$ literals of the forms $\\sy\na^-(t_p)$ and $k$ of the forms $\\sy b^+(t_q)$; among these are the\nclauses with the count vectors $\\gamma^{(i)}$ by which\nAppendix~\\ref{types:app-bases-fset} bounds $\\tn_{\\Fset}(\\cl\\eqto{v_2})$\nfrom below. Whether $\\cl_{\\Ffin}\\eqto{v_2}$ is finitely based is open.",
+   "checks": []
+  },
+  {
+   "id": "RES-182",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.16",
+   "title": "The graph of a point",
+   "label": "types:def-graph",
+   "file": "sections/s8-types.tex",
+   "line": 1017,
+   "end_line": 1046,
+   "section": "8.6",
+   "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "16c90d816de625a1",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item The \\emph{graph} $G(v)$ has the coordinates of $R$ as vertices, and\n  an edge between $(\\sy a, t)$ and $(\\sy b, t')$ for each $(t, t') \\in\n  \\gr(v)$; it is bipartite, with the coordinates of $\\sy a$ on one side\n  and those of $\\sy b$ on the other. For a bipartite graph $G$ of this\n  kind, $K_G$ is the cone of the finite sums $\\sum_e \\lambda_e (e_x +\n  e_y)$, with rationals $\\lambda_e \\ge 0$, over its edges $e = xy$; for a\n  finite $G$, it is the set of the rational points of the edge cone\n  \\cite{ValenciaVillarreal2005} of $G$. So $C(v) = K_{G(v)}$.\n\\item A \\emph{component} is a connected component with an edge. It is\n  \\emph{complete} when each of its vertices on one side is joined to each\n  on the other. \\emph{Twins} are vertices on the same side with the same\n  neighbours. The \\emph{twin quotient} $Q(C)$ of a component $C$ has the\n  classes of twins of $C$ as vertices, two of them joined when their\n  members are.\n\\item For a finite connected bipartite graph $F$ with an edge, $K_F$\n  spans the space of the vectors on its vertices whose entries on the two\n  sides have equal sums, as the edges of a spanning tree give independent\n  vectors, and it is a polyhedral cone there. Let $r(F)$ be the number of\n  its facets that are not of the form $K_F \\cap \\{y \\mid y(w) = 0\\}$ for\n  a vertex $w$, its \\emph{coordinate facets}. For a finite graph, $r$ is\n  the sum over its components.\n\\item The point $v$ satisfies \\emph{condition~(F)} when $G(v)$ has\n  finitely many components that are not complete, and each of them has\n  finitely many classes of twins. Then $R(v)$ is the sum of the numbers\n  $r(Q(C))$ over these components $C$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-183",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.17",
+   "title": "Finite bases with a weight at $\\emptyconf$",
+   "label": "types:thm-weight-at-empty",
+   "file": "sections/s8-types.tex",
+   "line": 1048,
+   "end_line": 1061,
+   "section": "8.6",
+   "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:thm-bases-fset"
+   ],
+   "fingerprint": "f1daad9d2ab118f0",
+   "proof_fingerprint": null,
+   "statement": "At $\\Fset$, let $v$ be a finite flat point of $R$ with $v(\\emptyconf) >\n0$.\n\\begin{enumerate}\n\\item If $v$ has no flow, $\\tn_{\\Fset}(\\cl\\eqto{v}) = 1$.\n\\item If $v$ has a flow and satisfies~(F), then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(\\cl\\eqto{v}) &= \\max\\bigl(2,\\ R(v) + 1\\bigr).\n  \\end{leftdisplay}\n\\item If $v$ does not satisfy~(F), $\\cl\\eqto{v}$ is not finitely based;\n  its test number is $\\aleph_0$ when the set of symbols is countable.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-184",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.18",
+   "title": "Reading condition~(F)",
+   "label": "types:prop-condition-f",
+   "file": "sections/s8-types.tex",
+   "line": 1083,
+   "end_line": 1105,
+   "section": "8.6",
+   "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e6e530a836721e95",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item A component of $G(v)$ is complete exactly when it has no induced\n  path with four vertices, and every vertex of a component that is not\n  complete lies on one. So $v$ satisfies~(F) exactly when the vertices\n  on induced paths with four vertices fall into finitely many classes of\n  twins.\n\\item If $v$ has one flow $[\\sy a^-(s), \\sy b^+(s')]$, then $(t, t') \\in\n  \\gr(v)$ exactly when $t = s[\\theta]$ and $t' = s'[\\theta']$ with\n  $\\theta$ and $\\theta'$ equal on the variables common to $s$ and $s'$;\n  so the components of $G(v)$ are complete, $v$ satisfies~(F), and $R(v)\n  = 0$.\n\\item If no flow of $v$ has a variable in both of its arguments, $v$\n  satisfies~(F), and $R(v)$ can be computed from the flows of $v$.\n\\item Let $(p, p')$ be an instance of a flow of $v$, and $\\rho$ a renaming\n  of the variables of $p'$ apart from those of $p$. If $(p, p'[\\rho])$ is\n  an instance of no flow of $v$, and the vertex $(\\sy a, p[\\theta])$, for\n  a substitution $\\theta$ of distinct new symbols for the variables of\n  $p$, lies on an induced path with four vertices, then $v$ does not\n  satisfy~(F).\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-185",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.19",
+   "title": "Scalars and the weight $1$",
+   "label": "types:prop-exact-foci",
+   "file": "sections/s8-types.tex",
+   "line": 1149,
+   "end_line": 1170,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "fa1f086a5f4eb1e6",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item At $\\Fone$ and at $\\Fe$: if $v(\\emptyconf) > 1$, then\n  $\\tn_\\foc(\\cl\\eqto{v}) = 0$. If $v(\\emptyconf) = 1$, then\n  $\\cl\\eqto{v}$ is the set of the points $u$ with $C(u) \\subseteq C(v)$\n  whose clauses without literals have the total weight $1$, at $\\Fone$,\n  or are $\\emptyconf$ alone, with the weight $1$, at $\\Fe$; and\n  \\begin{leftdisplay}\n  \\tn_\\foc(\\cl\\eqto{v}) &= \\kappa\\bigl(C(v)\\bigr)\n  \\end{leftdisplay}\n  when $\\kappa(C(v))$ is finite,\n  which is $1$ if $v$ has no flow and $\\max(2, R(v))$ if $v$ has a flow\n  and satisfies~(F); if $v$ does not satisfy~(F), $\\cl\\eqto{v}$ is not\n  finitely based. If $v = s \\emptyconf$ with $s < 1$, then\n  $\\tn_\\foc(\\cl\\eqto{v}) = 1$.\n\\item At $\\Ffin$ and at $\\FGoI$: if $v = s \\emptyconf$, then\n  $\\tn_\\foc(\\cl\\eqto{v})$ is $1$ for $s < \\infty$ and $0$ for $s =\n  \\infty$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-186",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.20",
+   "title": "Pairing",
+   "label": "types:lem-pairing",
+   "file": "sections/s8-types.tex",
+   "line": 1198,
+   "end_line": 1207,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-weights",
+    "types:lem-rank-one"
+   ],
+   "fingerprint": "fe18d3f69e27cabd",
+   "proof_fingerprint": null,
+   "statement": "Let $u$ be a point of $R$ whose clauses with literals are ground, with\ncoordinates in a finite set $K$, and let $x$ be a test of $R$. Then\n\\begin{leftdisplay}\n\\aug(x \\circ u) &= \\aug\\bigl(\\lfree(x)\\bigr) + \\aug\\bigl(\\lfree(u)\\bigr)\n  + \\log Z\\bigl(P(\\er\\, u), T_K(\\er\\, x)\\bigr),\\\\\n(x \\circ u)(\\emptyconf) &= x(\\emptyconf) + u(\\emptyconf) + \\log\n  Z\\bigl(P(\\pf\\, u), T_K(\\pf\\, x)\\bigr).\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "RES-187",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.21",
+   "title": "Test bases at $\\Ffin$ and $\\FGoI$",
+   "label": "types:thm-bases-fin",
+   "file": "sections/s8-types.tex",
+   "line": 1232,
+   "end_line": 1268,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:thm-joint-critical",
+    "types:prop-lower-bound",
+    "types:prop-small-relations",
+    "types:thm-ferrers",
+    "types:prop-seven-tests",
+    "types:thm-spider",
+    "types:lem-trees",
+    "types:prop-finite-programmes",
+    "types:thm-bases-one",
+    "types:prop-assignments",
+    "types:prop-assignment-numbers"
+   ],
+   "fingerprint": "dc78776b290cbba3",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be a finite flat point of $R$.\n\\begin{enumerate}\n\\item If $v(\\emptyconf) < \\infty$ and some ground pair has a ground weight\n  in $(0, \\infty)$, then $\\tn_\\foc(\\cl\\eqto{v}) \\ge 3$ at $\\Ffin$ and at\n  $\\FGoI$.\n\\item Let $v = s \\emptyconf + w_0 F$, with one flow $F$, $s < \\infty$ and\n  $w_0 \\in (0, \\infty)$. At $\\Ffin$, $\\cl\\eqto{v}$ is the set of the\n  points $u$ with $\\aug(\\lfree(u)) < \\infty$ whose clauses with literals\n  and nonzero weights are, after erasure, flows that are instances of $F$,\n  with the total weight at most $w_0$; and $\\tn_{\\Ffin}(\\cl\\eqto{v}) =\n  3$. At $\\FGoI$, $\\tn_{\\FGoI}(\\cl\\eqto{v}) = 3$ when $s > 0$, and when $s\n  = 0$ and $F$ is ground; when $s = 0$ and $F$ is not ground,\n  $\\cl_{\\FGoI}\\eqto{v}$ is not finitely based, by~(4).\n\\item Let $c_1, \\dots, c_m$ be distinct ground terms, and so $d_1, \\dots,\n  d_n$, let $E$ be a nonempty set of pairs $(i, j)$ with $i \\le m$ and $j\n  \\le n$, let $w_{ij} \\in (0, \\infty)$ for $(i, j) \\in E$ and $s \\in [0,\n  \\infty)$, and let $v := s \\emptyconf + \\sum_{(i, j) \\in E} w_{ij}\n  f_{c_i d_j}$. At $\\Ffin$, $\\cl\\eqto{v}$ is the set of the points $u$\n  with $\\aug(\\lfree(u)) < \\infty$ whose clauses with literals and nonzero\n  weights are, after erasure, flows $f_{c_i d_j}$ with $(i, j) \\in E$, of\n  the total weights at most $w_{ij}$. Read $E$ as a graph on the indices\n  $i$ and $j$; if each of its components $E_k$ holds every pair\n  of its $m_k$ indices $i$ and $n_k$ indices $j$, then\n  \\begin{leftdisplay}\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) &= 2 + \\max_k \\min(m_k, n_k),\n  \\end{leftdisplay}\n  whatever the weights; with all $mn$ pairs, $\\min(m, n) + 2$.\n\\item At $\\FGoI$, if $v(\\emptyconf) = 0$ and infinitely many ground pairs\n  have ground weights in $(0, \\infty)$, then $\\cl\\eqto{v}$ is not finitely\n  based.\n\\item If $v(\\emptyconf) = \\infty$, then $\\tn_\\foc(\\cl\\eqto{v}) = 0$ at\n  both foci. At $\\Ffin$, for a flow $F$ and $s < \\infty$, the point $s\n  \\emptyconf + \\infty\\, F$ has the test number $2$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-196",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.22",
+   "title": "Joint criticality",
+   "label": "types:thm-joint-critical",
+   "file": "sections/s8-types.tex",
+   "line": 1310,
+   "end_line": 1314,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignments",
+    "types:lem-survival"
+   ],
+   "fingerprint": "bb227099467bc603",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), and $S \\subseteq\nE$. Some test that passes $v$ at $\\Ffin$ is critical at $(c_i, d_j)$ for\nevery $(i, j) \\in S$ exactly when $S$ is feasible.",
+   "checks": []
+  },
+  {
+   "id": "RES-197",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "8.23",
+   "title": "Feasible sets",
+   "label": "types:cor-feasible",
+   "file": "sections/s8-types.tex",
+   "line": 1332,
+   "end_line": 1351,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignments",
+    "types:lem-cover-numbers"
+   ],
+   "fingerprint": "6ef8bafc99647fb3",
+   "proof_fingerprint": null,
+   "statement": "Let $E$ be a finite set of pairs.\n\\begin{enumerate}\n\\item Every subset of a feasible set is feasible. The minimal sets that\n  are not feasible are the pairs $\\{(i, j), (i', j')\\}$ with $i \\ne i'$, $j\n  \\ne j'$ and $(i, j'), (i', j) \\in E$, the opposite corners of a\n  rectangle of $E$, and the sets of three pairs, no two of them opposite\n  corners of a rectangle of $E$, one of which has a row-blocker and a\n  column-blocker among the other two. Among the latter are the sets $\\{(i,\n  j), (i', j), (i, j')\\}$ with $(i', j') \\notin E$, and the sets $\\{(i_1,\n  j_1), (i_2, j_2), (i_3, j_3)\\}$ in three rows and three columns with\n  $(i_2, j_1), (i_3, j_2) \\in E$, $(i_1, j_2), (i_2, j_3) \\notin E$, and\n  $(i_1, j_3)$ or $(i_3, j_1)$ outside $E$, such as three alternate pairs\n  of a \\emph{hexagon} $\\{(i_1, j_1), (i_2, j_1), (i_2, j_2), (i_3, j_2),\n  (i_3, j_3), (i_1, j_3)\\}$.\n\\item A feasible set inside a complete component of $E$ lies in one row\n  or in one column; so a complete component with $m'$ rows and $n'$\n  columns has the cover number $\\min(m', n')$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-198",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.24",
+   "title": "Lower bounds",
+   "label": "types:prop-lower-bound",
+   "file": "sections/s8-types.tex",
+   "line": 1357,
+   "end_line": 1372,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignments",
+    "types:rem-heawood"
+   ],
+   "fingerprint": "e772d34671e60a52",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $(i, j) \\in E$, and $X$ a finite test basis of $\\cl\\eqto{v}$ at\n  $\\Ffin$. Then $X$ holds a source killer for $c_i$ and a sink killer for\n  $d_j$, which differ and are critical at no pair of $R_{ij}$, and at\n  least $\\mathrm{cov}(R_{ij})$ other tests that are critical at pairs of\n  $R_{ij}$. So $\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge \\mathrm{lb}(E)$. Always\n  $\\mathrm{lb}(E) \\le 2 + \\mathrm{cov}(E)$. If $E$ is not feasible,\n  $\\mathrm{lb}(E) \\ge 4$; so $\\tn_{\\Ffin}(\\cl\\eqto{v}) \\ge 2 +\n  \\mathrm{cov}(E)$ when $\\mathrm{cov}(E) \\le 2$.\n\\item \\emph{Deleting pairs.} Let $E' \\subseteq E$ be nonempty, and $v' :=\n  s \\emptyconf + \\sum_{(i, j) \\in E'} w_{ij} f_{c_i d_j}$. Then\n  $\\tn_{\\Ffin}(\\cl\\eqto{v'}) \\le \\tn_{\\Ffin}(\\cl\\eqto{v})$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-199",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.25",
+   "title": "Small relations, paths and cycles",
+   "label": "types:prop-small-relations",
+   "file": "sections/s8-types.tex",
+   "line": 1406,
+   "end_line": 1431,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: feasible_cov.py, upper_bound.py, designs.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignment-numbers"
+   ],
+   "fingerprint": "301804dd233d7ea2",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $m, n \\le 3$, with every row and every column meeting $E$. Up to\n  permutations of the rows and of the columns there are $35$ such\n  relations $E$. For $29$ of them, $\\tn_{\\Ffin}(\\cl\\eqto{v}) =\n  \\mathrm{lb}(E)$. For the other six, $4 = \\mathrm{lb}(E) \\le\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$: the hexagon, a path, two trees and two\n  relations with a rectangle,\n  \\begin{leftdisplay}\n  &\\{(1, 2), (1, 3), (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (3, 1)\\}, \\qquad \\{(1, 1), (1, 3),\n    (2, 1), (2, 2), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 1)\\},\\\\\n  &\\{(1, 1), (1, 3), (2, 1), (2, 2), (3, 1), (3, 2)\\}.\n  \\end{leftdisplay}\n\\item Let $E$ be a \\emph{path}, the first $2n - 1$ or $2n$ terms of the\n  sequence $(1, 1)$, $(2, 1)$, $(2, 2)$, $(3, 2)$, $(3, 3)$, \\dots, with\n  $n \\ge 2$, or a \\emph{cycle}, the pairs $(i, i)$ and $(i + 1, i)$ for $1 \\le i\n  \\le n$, with $n \\ge 3$ and the row $n + 1$ read as the row $1$: the\n  hexagon for $n = 3$, the \\emph{octagon} for $n = 4$. Then $4 =\n  \\mathrm{lb}(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}) \\le 5$; for the paths with\n  $n = 2$, which lie in~(1), the test number is $4$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-260",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.26",
+   "title": "Ferrers relations",
+   "label": "types:thm-ferrers",
+   "file": "sections/s8-types.tex",
+   "line": 1448,
+   "end_line": 1461,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: staircase.py, designs.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "40d95be0046b7b64",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with nested rows:\n$N(c_i) \\subseteq N(c_{i'})$ or $N(c_{i'}) \\subseteq N(c_i)$ for any two\nrows $i$ and $i'$. Let $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_m$ be\nthe numbers of pairs of $E$ in its rows, in decreasing order, and\n$\\lambda_{m + 1} := 0$. Then, whatever the weights,\n\\begin{leftdisplay}\n\\mathrm{cov}(E) &= \\min_{0 \\le r \\le m}\\, (r + \\lambda_{r + 1}), &\n  \\tn_{\\Ffin}(\\cl\\eqto{v}) &= \\mathrm{lb}(E) = 2 + \\mathrm{cov}(E).\n\\end{leftdisplay}\nIn particular the \\emph{staircase} $T_n := \\{(i, j) : i, j \\le n,\\ i + j\n\\ge n + 1\\}$, of $n(n + 1)/2$ pairs, has $\\mathrm{cov}(T_n) = n$ and the\ntest number $n + 2$.",
+   "checks": []
+  },
+  {
+   "id": "RES-261",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.27",
+   "title": "Seven tests",
+   "label": "types:prop-seven-tests",
+   "file": "sections/s8-types.tex",
+   "line": 1490,
+   "end_line": 1501,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py, designs.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "17afe8a74a60d913",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $\\mathrm{lb}(E)\n\\ge 7$. Then $E$ has at least $15$ pairs. If it has $15$, then, up to the\norder of the rows and of the columns, $E$ is the staircase $T_5$ or\n\\begin{leftdisplay}\nT_5' := \\{(i, 5), (5, i) : i \\le 5\\} \\cup \\{(2, 2), (3, 2), (3, 3), (4, 3),\n  (4, 4), (2, 4)\\},\n\\end{leftdisplay}\nwhich has a hexagon in the rows and the columns $2$ to $4$, where $T_5$\nhas the six pairs $(i, j)$ with $2 \\le i, j \\le 4$ and $i + j \\ge 6$. Both\nhave the test number $7$, whatever the weights.",
+   "checks": []
+  },
+  {
+   "id": "RES-207",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.28",
+   "title": "The spider",
+   "label": "types:thm-spider",
+   "file": "sections/s8-types.tex",
+   "line": 1515,
+   "end_line": 1527,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: exclusion.py, designs.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:rem-heawood"
+   ],
+   "fingerprint": "0ba0cd57186f5624",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $m = n = 4$\nand\n\\begin{leftdisplay}\nE &= \\{(1, 1), (1, 2), (1, 3), (2, 1), (2, 4), (3, 2), (4, 3)\\},\n\\end{leftdisplay}\nthe tree whose row $1$ carries legs of three, two and two pairs. Then\n$\\mathrm{lb}(E) = 2 + \\mathrm{cov}(E) = 4$, and $\\tn_{\\Ffin}(\\cl\\eqto{v})\n= 5$ whatever the weights. The same holds for the tree $E \\cup \\{(1, 5),\n(1, 6)\\}$ of nine pairs, with $m = 4$ and $n = 6$; and every relation that\ncontains $E$, up to the order of the rows and of the columns, has the test\nnumber at least $5$.",
+   "checks": []
+  },
+  {
+   "id": "RES-266",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.29",
+   "title": "Trees have small covers",
+   "label": "types:lem-trees",
+   "file": "sections/s8-types.tex",
+   "line": 1610,
+   "end_line": 1622,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "ba84ef2c952acd38",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with $E$ a\n\\emph{tree}: read as edges between its rows and its columns, the pairs of\n$E$ connect the rows and the columns that they meet, and close no cycle.\nThen $\\mathrm{cov}(E) \\le 3$ and\n$\\mathrm{lb}(E) \\le 4$. For $d, h \\ge 1$, let $U_{d, h}$ be the tree with\na row as its \\emph{root} in which every row and every column at a distance\nless than $h$ from the root has $d$ neighbours further from the root, and\nthose at the distance $h$ have none. Then $E$ is contained in some $U_{d,\nh}$, up to the order of the rows and of the columns; so every tree has the\ntest number at most $5$, whatever the weights, if and only if every $U_{d,\nh}$ has.",
+   "checks": []
+  },
+  {
+   "id": "RES-200",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.30",
+   "title": "Tests with bounded clauses",
+   "label": "types:prop-bounded-clauses",
+   "file": "sections/s8-types.tex",
+   "line": 1638,
+   "end_line": 1646,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-hub-side"
+   ],
+   "fingerprint": "f1dd9f69468ed44b",
+   "proof_fingerprint": null,
+   "statement": "Let $(c, d)$ be a ground pair, $w \\in (0, \\infty)$, and $x$ a test whose\nground instances on the coordinates $(\\sy a, c)$ and $(\\sy b, d)$ have\nboundedly many literals, as when $x$ has finitely many clauses. If $x$\npasses $w f_{cd}$ at $\\Ffin$, it passes $(w + \\epsilon) f_{cd}$ for some\n$\\epsilon > 0$; so $x$ is not critical at $(c, d)$, and a test with\nfinitely many clauses is critical at no ground pair.",
+   "checks": []
+  },
+  {
+   "id": "RES-201",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.31",
+   "title": "Finite programmes",
+   "label": "types:prop-finite-programmes",
+   "file": "sections/s8-types.tex",
+   "line": 1649,
+   "end_line": 1658,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [
+    "types:sec-presentations"
+   ],
+   "cited_by": [],
+   "fingerprint": "7c2afbe26fb1d21e",
+   "proof_fingerprint": null,
+   "statement": "Let tests be finite programmes.\n\\begin{enumerate}\n\\item For $v$ as in Theorem~\\ref{types:thm-bases-fin}(3), no finite set of\n  finite programmes is a test basis of $\\cl\\eqto{v}$ at $\\Ffin$; when the\n  set of symbols is countable, a countable set of them is.\n\\item No set $T$ of finite programmes has $\\pol(T) = U_g$ at $\\Ffin$, for\n  the set $U_g$ of Section~\\ref{types:sec-presentations}.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-188",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.32",
+   "title": "Test bases at $\\Fone$ and $\\Fe$",
+   "label": "types:thm-bases-one",
+   "file": "sections/s8-types.tex",
+   "line": 1672,
+   "end_line": 1686,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-bases-fin"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "97595fa1c7cd4580",
+   "proof_fingerprint": null,
+   "statement": "Let $v$ be a finite flat point of $R$ with $s := v(\\emptyconf) < 1$.\n\\begin{enumerate}\n\\item If some ground pair has a ground weight in $(0, \\infty)$, then\n  $\\tn_\\foc(\\cl\\eqto{v}) \\ge 2$ at $\\Fone$ and at $\\Fe$.\n\\item If $v = s \\emptyconf + w_0 f_{cd}$ for a ground pair $(c, d)$ and\n  $w_0 \\in (0, \\infty)$, then $\\tn_\\foc(\\cl\\eqto{v}) = 2$ at both foci;\n  $\\cl_{\\Fone}\\eqto{v}$ is the set of the points whose erasure is $v$, and\n  $\\cl_{\\Fe}\\eqto{v} = \\eqto{v}$.\n\\item For $v$ as in Theorem~\\ref{types:thm-bases-fin}(3), with $s < 1$,\n  $\\tn_{\\Fone}(\\cl\\eqto{v}) \\le \\min(m, n) + 2$.\n\\item If $v = s \\emptyconf + w_0 F$ with one flow $F$ and $w_0 \\in (0,\n  \\infty)$, then $\\tn_{\\Fone}(\\cl\\eqto{v}) \\le 3$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-189",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.33",
+   "title": "One variable",
+   "label": "types:prop-one-variable",
+   "file": "sections/s8-types.tex",
+   "line": 1704,
+   "end_line": 1713,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-types.tex",
+     "line": 1716,
+     "end_line": 1754
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "183f5d89d41e5625",
+   "proof_fingerprint": "37b92f25958af88b",
+   "statement": "At $\\Fe$, the one-point predicate of $[\\sy a^+(y)]$ is closed, and its\ntest number is $2$: for $0 < p < \\frac13$, the two tests\n\\begin{leftdisplay}\nx_1 &:= (1 - p)\\, \\emptyconf + p\\, [\\sy a^-(y_1), \\sy a^-(y_2), \\sy\n  a^-(y_3)], \\\\ x_2 &:= \\tfrac12\\, [\\sy a^-(c_0)] + \\tfrac12\\, [\\sy\n  a^-(c_1)]\n\\end{leftdisplay}\ndefine it, and no single test does.",
+   "checks": []
+  },
+  {
+   "id": "RES-190",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.34",
+   "title": "Infinitely many symbols",
+   "label": "types:prop-constants",
+   "file": "sections/s8-types.tex",
+   "line": 1780,
+   "end_line": 1784,
+   "section": "8.7",
+   "section_title": "Test bases at the other foci",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "e2d261b0aa9b1ddd",
+   "proof_fingerprint": null,
+   "statement": "At $\\Fe$, every finite test basis of $\\pol(G)$ contains a test in which\ninfinitely many symbols occur, so a test with infinitely many clauses.",
    "checks": []
   },
   {
    "id": "RES-097",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.13",
+   "number": "8.35",
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 893,
-   "end_line": 922,
-   "section": "8.7",
+   "line": 1806,
+   "end_line": 1835,
+   "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -3821,8 +4438,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 925,
-     "end_line": 949
+     "line": 1838,
+     "end_line": 1862
     }
    ],
    "cites": [
@@ -3843,13 +4460,13 @@
    "id": "RES-098",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.14",
+   "number": "8.36",
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1063,
-   "end_line": 1084,
-   "section": "8.9",
+   "line": 1976,
+   "end_line": 1997,
+   "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -3857,8 +4474,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1232,
-     "end_line": 1293
+     "line": 4231,
+     "end_line": 4292
     }
    ],
    "cites": [],
@@ -4755,6 +5372,476 @@
    "proof_fingerprint": "ff29d842d06d0dc8",
    "statement": "Let $\\gamma \\ne 0$ be an integral vector on $R$.\n\\begin{enumerate}\n\\item If $u_0 + P_\\gamma$ does not satisfy $U$, then $\\gamma + \\kappa \\in\n  D(x_i)$ for some $i$ and some $\\kappa \\in C(u_0)$.\n\\item If $u_0 + P_\\gamma$ satisfies $U$ and $u_0 + P^{\\nil}_\\gamma$ does\n  not, then $\\gamma + \\kappa \\in C(x_i)$ for some $i$ and some $\\kappa \\in\n  C(u_0)$.\n\\end{enumerate}\nThe same holds on $S$, with $v_0$, $P'_\\eta$, $P'^{\\nil}_\\eta$ and the\ntests $y_j$.",
    "checks": []
+  },
+  {
+   "id": "RES-191",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.26",
+   "title": "Propagation",
+   "label": "types:lem-propagation",
+   "file": "sections/app-proofs-types.tex",
+   "line": 1174,
+   "end_line": 1181,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1184,
+     "end_line": 1206
+    }
+   ],
+   "cites": [
+    "types:lem-verdict"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "69dc279d681447b5",
+   "proof_fingerprint": "bdef05197c79e420",
+   "statement": "At $\\Fset$, let $X$ and $Y$ be proper closed predicates on the points of\ndisjoint interfaces $S$ and $S'$, where $S'$ may be empty, and read vectors\non the coordinates of $S$ as vectors on those of $S \\otimes S'$ that\nvanish on the coordinates of $S'$. Then $X \\tp Y$ and $X \\tm Y$ are\nproper, and $\\mathcal{C}(X \\tp Y)$ and $\\mathcal{C}(X \\tm Y)$ contain the\nsame vectors on the coordinates of $S$ as $\\mathcal{C}(X)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-192",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.27",
+   "title": "Covering conditions",
+   "label": "types:lem-covering",
+   "file": "sections/app-proofs-types.tex",
+   "line": 1404,
+   "end_line": 1419,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1422,
+     "end_line": 1475
+    }
+   ],
+   "cites": [
+    "types:order-fset",
+    "types:lem-verdict"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:thm-bases-fset"
+   ],
+   "fingerprint": "2050919e01e23858",
+   "proof_fingerprint": "b755650b5b64363c",
+   "statement": "Let $v$ be a finite flat point with $v(\\emptyconf) > 0$, and $K := C(v)$.\nA set $X$ of tests has $\\pol(X) = \\cl\\eqto{v}$ exactly when:\n\\begin{enumerate}\n\\item[(R0)] no test of $X$ is impossible, and $D(x) \\cap K = \\emptyset$\n  for each $x \\in X$;\n\\item[(R1)] each integral vector outside $K$ lies in $D(x)$ for some $x\n  \\in X$;\n\\item[(R2)] some $x \\in X$ has $x(\\emptyconf) = 0$ and $C(x) \\cap K =\n  \\{0\\}$;\n\\item[(R3)] each integral vector of $K$ other than $0$ lies in $C(x)$ for\n  some $x \\in X$.\n\\end{enumerate}\nIf moreover $X$ is finite, some $x^+ \\in X$ has $D(x^+)$ disjoint from\nthe linear span of $K$.",
+   "checks": []
+  },
+  {
+   "id": "RES-193",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.28",
+   "title": "Transport cones",
+   "label": "types:lem-transport",
+   "file": "sections/app-proofs-types.tex",
+   "line": 1477,
+   "end_line": 1502,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1505,
+     "end_line": 1566
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "03d635b9c8ee3800",
+   "proof_fingerprint": "0b75c30c9ecd0750",
+   "statement": "Let $F$ be a finite connected bipartite graph with an edge, with the\nsides $A$ and $B$, and write $N(S)$ for the set of the neighbours of a set\n$S$ of vertices.\n\\begin{enumerate}\n\\item $K_F$ is the set of the nonnegative rational vectors $y$ on the\n  vertices of $F$ with $y(A) = y(B)$ and $y(N(S)) \\ge y(S)$ for every $S\n  \\subseteq A$; so every facet of $K_F$ is a coordinate facet or of the\n  form $K_F \\cap \\{y \\mid y(N(S)) = y(S)\\}$.\n\\item Every vertex of $F$ lies on an edge whose vector lies in a given\n  facet that is not a coordinate facet.\n\\item If the facets that are not coordinate facets are given by the sets\n  $S_1, \\dots, S_r \\subseteq A$, as in~(1), then $N(a) = \\bigcap_{q\n  \\colon a \\in S_q} N(S_q)$ for every $a \\in A$, where an empty\n  intersection is $B$. So $A$, and likewise $B$, has at most $2^{r(F)}$\n  classes of twins.\n\\item Let $G$ be a finite bipartite graph whose components $F_1, \\dots,\n  F_k$ all have edges. Then $K_G$ has a pairwise family of $r(F_1) +\n  \\dots + r(F_k)$ integral vectors in its span.\n\\item Let $C$ be a component of $G(v)$ with finitely many classes of\n  twins, and $\\mathrm{agg}$ the map that adds the entries of a vector over\n  each class. A nonnegative vector $\\gamma$ on the vertices of $C$ lies in\n  $K_C$ exactly when $\\mathrm{agg}(\\gamma)$ lies in $K_{Q(C)}$; and one\n  vertex from each class gives an induced copy of $Q(C)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-194",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.29",
+   "title": "Weights",
+   "label": "types:lem-weights",
+   "file": "sections/app-proofs-types.tex",
+   "line": 1873,
+   "end_line": 1916,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 1919,
+     "end_line": 1994
+    }
+   ],
+   "cites": [
+    "types:lem-pairing",
+    "flows:replace"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignments",
+    "types:lem-survival"
+   ],
+   "fingerprint": "1b63887a0b42c49e",
+   "proof_fingerprint": "c7bd2d701e55fba1",
+   "statement": "Let $x$ be a test of $R$.\n\\begin{enumerate}\n\\item \\emph{Monotonicity.} Let $u$ and $v$ be points without plain terms\n  whose clauses with literals are flows, and write $u = u(\\emptyconf)\\,\n  \\emptyconf + \\sum_{i=1}^k u_i E_i$ with flows $E_i$ that need not be\n  distinct. If each $E_i$ is an instance of a flow $F_i$ of $v$, and for\n  each flow $F$ of $v$ the weights $u_i$ with $F_i = F$ add up to at most\n  $v(F)$, then $L_x(u) \\le L_x(v)$ and $L^0_x(u) \\le L^0_x(v)$.\n\\end{enumerate}\nIn (2) and (3), $(c, d)$ is a ground pair, $\\alpha$ and $\\beta$ are the\nvariables of $(\\sy a, c)$ and $(\\sy b, d)$, $T := T_{\\{(\\sy a, c), (\\sy b,\nd)\\}}(\\er\\, x) = \\sum_{k, l} \\rho_{kl}\\, \\alpha^k \\beta^l$, and $w \\in (0,\n\\infty)$.\n\\begin{enumerate}\n\\setcounter{enumi}{1}\n\\item \\emph{Killers.} The test $x$ fails $t\\, [\\sy a^-(c)]$ at $\\Ffin$\n  exactly when $\\aug(\\lfree(x)) = \\infty$ or $\\sum_k \\rho_{k0}\\, t^k =\n  \\infty$. Let $x$ pass at $\\Ffin$ a point $\\sum_{q \\in Q} w_q f_q$, for a\n  finite set $Q$ of ground pairs and weights $w_q \\in (0, \\infty)$, and\n  fail $t\\, [\\sy a^-(c)]$ for every $t > 0$. Then no clause $E$ of $\\er\\,\n  x$ with $x(E) > 0$ has a ground instance whose count vector $\\gamma$ has\n  $j \\ge 1$ more literals of $\\sy b$ than of $\\sy a$ and makes $\\gamma + j\\,\n  e_{\\sy a, c}$ a sum of count vectors of pairs of $Q$.\n\\item \\emph{One ground pair.} If $x$ passes $w f_{cd}$ at $\\Ffin$ and\n  $\\rho_{kl} = 0$ whenever $l > k$, then $\\rho_{kk} = 0$ for $k \\ge 2$,\n  $r_x(N) = \\rho_{11}^N$, $\\rho_{11} w < 1$, and $x$ passes $w' f_{cd}$\n  for every $w' < 1/\\rho_{11}$. No test that passes $w f_{cd}$ at\n  $\\Ffin$ fails both $t\\, [\\sy a^-(c)]$ and $t\\, [\\sy b^+(d)]$ for every\n  $t > 0$.\n\\item \\emph{Many literals.} Let $P$ and $T'$ be power series as in\n  Lemma~\\ref{types:lem-pairing}, and $\\gamma$ the count vector of a ground\n  clause with $k \\ge 2$ literals of $\\sy a$ and $k$ of $\\sy b$ that is the\n  sum of the count vectors of $k$ ground pairs. If $P$ has a coefficient\n  $\\tau > 0$ at $m^\\gamma$, and $T'$ a coefficient at least $\\varphi > 0$\n  at the monomial of each of these pairs, then $Z(P, T') = Z(T', P) =\n  \\infty$.\n\\end{enumerate}\nParts (2) and (3) also hold with the roles of $(\\sy a, c)$ and $(\\sy b,\nd)$ exchanged, and at $\\FGoI$ with $\\pf$ for $\\er$, $x(\\emptyconf)$ for\n$\\aug(\\lfree(x))$, and the points $\\emptyconf + t\\, [\\sy a^-(c)]$,\n$\\emptyconf + t\\, [\\sy b^+(d)]$, $\\emptyconf + \\sum_q w_q f_q$ and\n$\\emptyconf + w f_{cd}$, at which the weight at $\\emptyconf$ is positive.",
+   "checks": []
+  },
+  {
+   "id": "RES-203",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.30",
+   "title": "All pairs",
+   "label": "types:lem-all-pairs",
+   "file": "sections/app-proofs-types.tex",
+   "line": 1998,
+   "end_line": 2015,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2018,
+     "end_line": 2030
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:rem-v2-fin"
+   ],
+   "fingerprint": "4d60af216ad8999a",
+   "proof_fingerprint": "ee0ac10b4aeab945",
+   "statement": "For natural numbers $r_1, \\dots, r_a$ and $c_1, \\dots, c_b$ with the same\nsum $n$,\n\\begin{leftdisplay}\n\\sum_{\\nu} \\prod_{p, q} \\frac{1}{\\nu_{pq}!} &= \\frac{n!}{\\prod_p r_p!\\,\n  \\prod_q c_q!},\n\\end{leftdisplay}\nover the $a \\times b$ matrices $\\nu$ of natural numbers with the row sums\n$r_p$ and the column sums $c_q$. Let $\\alpha_1, \\dots, \\alpha_a$ and\n$\\beta_1, \\dots, \\beta_b$ be the variables of coordinates of $\\sy a$ and\nof $\\sy b$, $A := \\sum_p \\alpha_p$, $B := \\sum_q \\beta_q$ and $\\varphi >\n0$. Then $M!\\, [m^M]\\, e^{\\varphi A B} = \\varphi^n n!$ for the vector $M$\nwith the entries $r_p$ and $c_q$. If a power series $P$ has a coefficient\n$\\tau > 0$ at a monomial of these variables of degree $k \\ge 2$ in the\n$\\alpha_p$ and $k$ in the $\\beta_q$, then $Z(P, \\varphi A B) = \\infty$; and\n$Z(\\sum_{p, q} w_{pq}\\, \\alpha_p \\beta_q, \\varphi A B) = \\sum_{n \\ge 0}\n(\\varphi \\sum_{p, q} w_{pq})^n$ for $w_{pq} \\in [0, \\infty)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-204",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.31",
+   "title": "Rank one",
+   "label": "types:lem-rank-one",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2091,
+   "end_line": 2117,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: species_check.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2120,
+     "end_line": 2179
+    }
+   ],
+   "cites": [
+    "types:lem-pairing"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-hub-side",
+    "types:lem-survival"
+   ],
+   "fingerprint": "018b1e49882fa4e7",
+   "proof_fingerprint": "9b6d913ad8e4eebc",
+   "statement": "Let $H$ be a power series in $\\alpha$ and $\\beta$ with coefficients in\n$[0, \\infty)$, and $\\Psi$, $\\xi$, $\\eta$ and $J$ as above.\n\\begin{enumerate}\n\\item \\emph{Decomposition.} If every class has cycle rank at most $1$,\n  then, for every $u \\ge 0$,\n  \\begin{leftdisplay}\n  \\log \\Psi(u) &= C_0(u) + C_1(u), & C_0 &:= H(\\xi, \\eta) - \\frac{\\xi\n    \\eta}{u}, & C_1 &:= \\sum_{n \\ge 1} \\frac{\\operatorname{tr}(J^n)}{2n},\n  \\end{leftdisplay}\n  where $C_0$ and $C_1$, the total weights of the classes without cycles\n  and with one cycle, are power series in $u$ with nonnegative\n  coefficients.\n\\item \\emph{Blow-up.} Let $G$ be a map whose $d$ coordinates are power\n  series in $d$ variables with nonnegative coefficients, and $z(u)$ the\n  least solution of $z = u\\, G(z)$, finite for $u < r$. Let the set $I$ of\n  the $k$ with $z_k(u) \\to \\infty$ as $u$ rises to $r$ be nonempty, and,\n  for $k \\in I$, let the sum $G^0_k$ of the monomials of $G_k$ without the\n  variables of $I$ stay bounded along $z(u)$. Then $\\liminf_{u \\to r}\n  \\varrho(u\\, DG(z(u))) \\ge 1$. If $G = (\\partial_\\beta H, \\partial_\\alpha\n  H)$ and every class has cycle rank at most~$1$, then $\\Psi(r) = \\infty$.\n\\item \\emph{Continuation.} Let every class have cycle rank at most $1$,\n  $\\Psi(w) < \\infty$, $(\\xi(w), \\eta(w))$ finite, and $H$ convergent on a\n  neighbourhood of it. Then the radii of convergence of $\\xi$ and $\\eta$\n  exceed $w$, and $\\Psi(w') < \\infty$ for some $w' > w$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-205",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.32",
+   "title": "Surgery",
+   "label": "types:lem-surgery",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2199,
+   "end_line": 2209,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2212,
+     "end_line": 2243
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-hub-side"
+   ],
+   "fingerprint": "3d9b0b3927496438",
+   "proof_fingerprint": "7a229471c4455452",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$.\n\\begin{enumerate}\n\\item No type $(k, l)$ with $k \\ge 2$ and $l \\ge 2$ is productive at a\n  pair of $E$.\n\\item There are no pairs $(i_1, j_1)$ and $(i_2, j_2)$ of $E$, possibly\n  equal, with $(i_1, j_2) \\in E$, such that a type $(k, l)$ with $k \\ge 4$\n  and $l \\le 1$ is productive at $(i_1, j_1)$ and a type $(k', l')$ with\n  $k' \\le 1$ and $l' \\ge 4$ is productive at $(i_2, j_2)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-206",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.33",
+   "title": "Hub side",
+   "label": "types:lem-hub-side",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2245,
+   "end_line": 2270,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2273,
+     "end_line": 2335
+    }
+   ],
+   "cites": [
+    "types:prop-bounded-clauses",
+    "types:lem-rank-one",
+    "types:lem-surgery"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-survival"
+   ],
+   "fingerprint": "2fb2d67227f80689",
+   "proof_fingerprint": "8b6e66a0c0aedf74",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$. For a row $i'$ let $S_{i'}$ be the total\nweight of the planted trees at $\\sy a^+(c_{i'})$ built from all the flows\nof $v$ and all the ground instances on $K$ of clauses of $\\er\\, x$, and\nfor a column $j'$ let $K_{j'}$ be the same at $\\sy b^-(d_{j'})$.\n\\begin{enumerate}\n\\item If a type $(k', l')$ with $k' \\le 1$ and $l' \\ge 4$ is productive at\n  $e' = (i', j') \\in E$, then $S_{e'}(w_{i'j'}) > 0$ and $S_{i'} > 0$. If\n  a type with $k' \\ge 4$ and $l' \\le 1$ is, then $K_{e'}(w_{i'j'}) > 0$\n  and $K_{j'} > 0$.\n\\item Let $x$ be critical at $e = (i, j) \\in E$. The productive types at\n  $e$ are unbounded in $l$ or in $k$, and not in both; the \\emph{hub\n  side} of $e$ is $\\sy b$ in the first case and $\\sy a$ in the second. If\n  it is $\\sy b$, the sum of the productive terms of $H_e$ is $B_0(\\beta) +\n  \\alpha B_1(\\beta) + P(\\alpha, \\beta)$, where every monomial of the\n  polynomial $P$ has the degree $2$ or $3$ in $\\alpha$ and at most $1$ in\n  $\\beta$; the least radius of convergence $R_e$ of $B_0$ and $B_1$ is\n  finite; and $\\eta_e(w_{ij}) = R_e$. If it is $\\sy a$, the same holds\n  with $\\sy a$ and $\\sy b$, $\\alpha$ and $\\beta$, and $\\xi_e$ and\n  $\\eta_e$ exchanged.\n\\item Let $x$ be critical at $e = (i, j)$. If the hub side of $e$ is $\\sy\n  b$, then $S_{i'} = 0$ for every row $i' \\ne i$ with $(i', j) \\in E$; if\n  it is $\\sy a$, then $K_{j'} = 0$ for every column $j' \\ne j$ with $(i,\n  j') \\in E$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-263",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.34",
+   "title": "Assignments",
+   "label": "types:prop-assignments",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2536,
+   "end_line": 2557,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: assignments.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2560,
+     "end_line": 2597
+    }
+   ],
+   "cites": [
+    "types:thm-bases-fin",
+    "types:prop-lower-bound",
+    "types:lem-weights",
+    "types:thm-joint-critical",
+    "types:cor-feasible"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-assignment-numbers",
+    "types:rem-heawood"
+   ],
+   "fingerprint": "52f90a8f9f0cca2f",
+   "proof_fingerprint": "afa368efcf5be08f",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3). An\n\\emph{assignment} of $E$ on $m$ tests gives each row $i$ a test $A_i$,\neach column $j$ a test $B_j$ and each pair $e \\in E$ a test $t_e$, among\n$m$ tests, so that\n\\begin{enumerate}\n\\item $A_i \\ne B_j$ for every $(i, j) \\in E$;\n\\item for every $(i', j') \\in E$, $t_{(i', j')} \\ne A_i$ for every row $i\n  \\in N(d_{j'})$, and $t_{(i', j')} \\ne B_j$ for every column $j \\in\n  N(c_{i'})$;\n\\item for each test, the pairs $e$ with $t_e$ equal to it form a feasible\n  set.\n\\end{enumerate}\nLet the \\emph{assignment number} $\\mathrm{lb}_2(E)$ be the least $m$ for\nwhich $E$ has an assignment on $m$ tests. Then\n\\begin{leftdisplay}\n\\mathrm{lb}(E) &\\le \\mathrm{lb}_2(E) \\le \\tn_{\\Ffin}(\\cl\\eqto{v}), &\n  \\mathrm{lb}_2(E) &\\le 2 + \\mathrm{cov}(E),\n\\end{leftdisplay}\nand $\\mathrm{lb}_2(E') \\le \\mathrm{lb}_2(E)$ for every nonempty $E'\n\\subseteq E$.",
+   "checks": []
+  },
+  {
+   "id": "RES-262",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.35",
+   "title": "Cover numbers",
+   "label": "types:lem-cover-numbers",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2953,
+   "end_line": 2979,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2982,
+     "end_line": 3077
+    }
+   ],
+   "cites": [
+    "types:cor-feasible"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "11e1d3f0594d1311",
+   "proof_fingerprint": "4fd6b320cbaea6cc",
+   "statement": "Let $E$ be a finite nonempty set of pairs, with $m$ rows and $n$ columns.\n\\begin{enumerate}\n\\item Let $F \\subseteq E$. A subset of $F$ that is feasible in $E$ is\n  feasible in $F$, and $\\mathrm{cov}(F) \\le \\mathrm{cov}(E)$. When $F$ is\n  the set of the pairs of $E$ in some rows and some columns, as $R_{ij}$,\n  a component of $E$, or $E$ less a row or a column, a subset of $F$ is\n  feasible in $F$ exactly when it is feasible in $E$.\n\\item $\\mathrm{cov}(E) \\le \\min(m, n)$. Deleting a row or a column lowers\n  $\\mathrm{cov}(E)$ by $1$ at most. The cover number of $E$ is the largest\n  of those of its components, and its transpose has the same.\n\\item Let $(p, q) \\in E$ be \\emph{universal}: $(p, j) \\in E$ and $(i, q)\n  \\in E$ for every column $j$ and every row $i$. Then every feasible set\n  that holds $(p, q)$ lies in the row $p$ or in the column $q$, and\n  $\\mathrm{cov}(E) \\ge 1 + \\min(\\mathrm{cov}(E_p), \\mathrm{cov}(E^q))$,\n  where $E_p$ and $E^q$ are $E$ less its row $p$ and less its column $q$,\n  and $\\mathrm{cov}(\\emptyset) := 0$.\n\\item If $E$ is connected and $\\mathrm{cov}(E) \\ge 3$, then $E$ has at\n  least six pairs, and if it has six it is, up to the order of the rows\n  and of the columns, the hexagon or the staircase $T_3$. A feasible\n  subset of the hexagon has at most two pairs. The hexagon and $T_3$ have\n  the cover number $3$.\n\\item Let $Q := \\{(2, 2), (3, 2), (3, 3), (4, 3), (4, 4), (2, 4)\\}$, a\n  hexagon in the rows and the columns $2$ to $4$. The relation $G :=\n  \\{(5, 1), (5, 2), (5, 3), (5, 4)\\} \\cup Q$ has $\\mathrm{cov}(G) = 4$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-264",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "A.36",
+   "title": "Assignment numbers",
+   "label": "types:prop-assignment-numbers",
+   "file": "sections/app-proofs-types.tex",
+   "line": 3193,
+   "end_line": 3206,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: assignments.py, designs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 3209,
+     "end_line": 3318
+    }
+   ],
+   "cites": [
+    "types:thm-bases-fin",
+    "types:prop-small-relations",
+    "types:prop-assignments"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4e90d755017dab03",
+   "proof_fingerprint": "f93435c9a3b75a94",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $E$ be the tree $Y_7 = \\{(1, 1), (1, 2), (1, 3), (2, 1), (2,\n  4), (3, 1), (4, 2)\\}$. Then $\\mathrm{lb}(E) = 4$, $\\mathrm{cov}(E) =\n  3$, and $\\mathrm{lb}_2(E) = \\tn_{\\Ffin}(\\cl\\eqto{v}) = 5$, whatever the\n  weights.\n\\item Let $E$ be a cycle of Proposition~\\ref{types:prop-small-relations}(2),\n  with $n \\ge 3$. A feasible set has at most $n$ pairs, and $n$ only when\n  $n$ is even. So $\\mathrm{cov}(E)$ is $2$ for even $n$ and $3$ for odd\n  $n$, while $\\mathrm{lb}_2(E) = \\mathrm{lb}(E) = 4$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-265",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "A.37",
+   "title": "The Heawood relation",
+   "label": "types:rem-heawood",
+   "file": "sections/app-proofs-types.tex",
+   "line": 3335,
+   "end_line": 3355,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: assignments.py; lb(H) = 4 and the lower bound 5 by hand, cov(H) = 4, lb2(H) = 6 and the lower bound 6 by the script only",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "types:thm-spider",
+    "types:prop-lower-bound",
+    "types:prop-assignments"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "79eb1bbcd225074c",
+   "proof_fingerprint": null,
+   "statement": "Let $H := \\{(i, k) : i, k \\le 7,\\ i - k \\equiv 0, 1 \\text{ or } 3 \\pmod\n7\\}$, the relation of the points and the lines of the Fano plane, with\n$21$ pairs, three in each row and in each column; read as a graph, it is\nthe Heawood graph. As the differences of $0$, $1$ and $3$ modulo $7$ are\n$1$ to $6$, each once, any two rows of $H$ share exactly one column, and\nany two columns one row. So $H$ holds no rectangle, and each $R_{pq}$ is\nthe union of the row $p$ and the column $q$, two feasible sets; it is not\nfeasible itself, as $(p, q)$ has a row-blocker and a column-blocker in\nit, and $\\mathrm{lb}(H) = 4$. The relation $H$ holds the three paths $(1, 1), (2, 1), (2, 2)$ and\n$(1, 7), (3, 7), (3, 2)$ and $(1, 5), (5, 5), (5, 2)$ from the row $1$ to\nthe column $2$, which form, up to the order of the rows and of the\ncolumns, the relation of Theorem~\\ref{types:thm-spider} with the pairs\n$(3, 4)$ and $(4, 4)$; so its test number is at least $5$, by that\ntheorem and Proposition~\\ref{types:prop-lower-bound}(2). A complete\nsearch on the rules of Proposition~\\ref{types:prop-assignments}, by the\nscript \\texttt{assignments.py} in about two seconds, finds\n$\\mathrm{cov}(H) = 4$ and no assignment on four or on five tests; so\n$\\mathrm{lb}_2(H) = 6 = 2 + \\mathrm{cov}(H)$, and the test number of $H$\nis at least $6$, two above $\\mathrm{lb}(H)$. Its exact value is open.",
+   "checks": []
+  },
+  {
+   "id": "RES-208",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.38",
+   "title": "Survival",
+   "label": "types:lem-survival",
+   "file": "sections/app-proofs-types.tex",
+   "line": 3405,
+   "end_line": 3440,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 3443,
+     "end_line": 3571
+    }
+   ],
+   "cites": [
+    "types:lem-weights",
+    "types:lem-rank-one",
+    "types:thm-joint-critical",
+    "types:lem-hub-side"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-sealed"
+   ],
+   "fingerprint": "f4857ece9c50484b",
+   "proof_fingerprint": "d98f2ecdf0b68ff6",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$.\n\\begin{enumerate}\n\\item \\emph{Forbidden literals.} No piece has open literals that are all\n  forbidden.\n\\item \\emph{Critical pairs.} If $x$ is critical at $(i, j) \\in E$, a piece\n  has $\\sy a^+(c_i)$ as its only open literal and a piece has $\\sy\n  b^-(d_j)$.\n\\item \\emph{Schemes.} If a clause $\\delta$ has a scheme at $x$, then $x$\n  does not kill $\\delta$.\n\\item \\emph{Saturation.} Let $x$ be critical at $e = (i, j)$ and at $e' =\n  (i', j')$ in $E$. If $i' \\ne i$ and $(i', j) \\in E$, the hub side of $e$\n  is $\\sy a$; if $j' \\ne j$ and $(i, j') \\in E$, it is $\\sy b$. If the\n  hub side of $e$ is $\\sy b$, then $S_i = S_e(w_{ij}) > 0$, every planted\n  tree at $\\sy a^+(c_i)$ of nonzero weight is a \\emph{corner tree} of $e$,\n  whose literals are $\\sy a^+(c_i)$ and $\\sy b^-(d_j)$ and whose edges are\n  instances of $f_{ij}$, and $S_{i''} = 0$ for $i'' \\in N(d_j) \\setminus\n  \\{i\\}$.\n\\item \\emph{Two pairs in a line.} If $x$ is critical at $(i, j)$ and $(i,\n  j')$ with $j \\ne j'$, both have the hub side $\\sy b$, $S_i = \\sigma_i$,\n  and $K_j, K_{j'} > 0$.\n\\item \\emph{Dead rows.} Let $\\delta$ have a literal $\\sy a^-(c_p)$ with\n  $S_p = 0$, and let the dual of every literal of $\\delta$ be closable.\n  Let each of these duals that is not closable by trees be a literal $\\sy\n  a^+(c_r)$ with $S_r = 0$ or with $x$ critical at a pair $(r, j)$ of the\n  hub side $\\sy b$, or a literal $\\sy b^-(d_c)$ with $K_c = 0$ or with $x$\n  critical at a pair $(i, c)$ of the hub side $\\sy a$ and $i \\ne p$. Then\n  $x$ does not kill $\\delta$.\n\\item \\emph{Gaps.} Let $(p, q) \\notin E$. If $x$ is critical at a pair\n  $(i, q)$ of the hub side $\\sy a$ and $\\sy a^+(c_p)$ is closable, or at a\n  pair $(p, j)$ of the hub side $\\sy b$ and $\\sy b^-(d_q)$ is closable,\n  then $x$ does not kill $f_{pq}$.\n\\end{enumerate}\nItems (4) to (7) also hold with $\\sy a$ and $\\sy b$, the rows and the\ncolumns, and $S$ and $K$ exchanged.",
+   "checks": []
+  },
+  {
+   "id": "RES-209",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.39",
+   "title": "Sealed tests",
+   "label": "types:lem-sealed",
+   "file": "sections/app-proofs-types.tex",
+   "line": 3573,
+   "end_line": 3596,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 3599,
+     "end_line": 3640
+    }
+   ],
+   "cites": [
+    "types:lem-survival"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "df0ccb983ed27c75",
+   "proof_fingerprint": "57f6b6e389db6af6",
+   "statement": "Let $x$ pass $v$ at $\\Ffin$, and let every literal $\\sy b^-(d_j)$, or\nevery literal $\\sy a^+(c_i)$, be forbidden for $x$: $x$ is \\emph{sealed}.\nLet $P := \\{(i, j) : \\varphi_{ij} > 0\\}$, and for rationals $h_i$ and\n$h'_j$ let $h(i, j) := h_i + h'_j$ and let $h(\\delta)$ be the sum of $h_i$\nover the literals $\\sy a^-(c_i)$ of $\\delta$ and of $h'_j$ over its literals\n$\\sy b^+(d_j)$.\n\\begin{enumerate}\n\\item Every class of $v + \\er\\, x$ whose vertices have nonzero weights is\n  a cycle of probes and edges, at pairs\n  $(i, j)$ with $\\varphi_{ij} < \\infty$.\n\\item Call a kill of $\\delta$ by $x$ \\emph{weak} when every class of\n  $t\\delta + \\er\\, x$ of nonzero weight has only probes as vertices, at\n  pairs with $\\varphi_{ij} < \\infty$, and \\emph{strong} otherwise. For every\n  finite set $Q$ of clauses that $x$ kills strongly there is an $h$ with\n  $h \\le 0$ on $E$, $h \\ge 0$ on $P$, and $h(\\gamma) > 0$ for $\\gamma \\in\n  Q$.\n\\item If $x$ kills $\\delta$ weakly, the literals $\\sy a^-(c_i)$ of $\\delta$\n  can be matched one to one with its literals $\\sy b^+(d_j)$, each match at a\n  pair $(i, j) \\in P$; for $h$ as in~(2), $h \\ge 0$ at these pairs, and $h\n  = 0$ at those in $E$. Every kill of a flow $f_{pq}$ with $(p, q) \\notin\n  E$ is strong.\n\\end{enumerate}",
+   "checks": []
   }
  ],
  "claims_in_prose": [
@@ -4769,6 +5856,42 @@
    "lean": [],
    "fingerprint": "e3b0c44298fc1c14",
    "statement": ""
+  },
+  {
+   "file": "sections/s8-types.tex",
+   "line": 1569,
+   "end_line": 1587,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "other",
+   "status": "computed, Appendix \\ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program; the values for paths and cycles from these exclusions with Propositions types:prop-lower-bound(2) and types:prop-small-relations(2); the value for Y_7 also by hand (Proposition types:prop-assignment-numbers(1))",
+   "lean": [],
+   "fingerprint": "feee990ca4871b36",
+   "statement": "the rules of the proof of Proposition~\\ref{types:prop-lower-bound}(1)\nleave no placement at all on four tests, and its test number $5$ is also\nproved by hand (Proposition~\\ref{types:prop-assignment-numbers}(1)). On\nthe remaining $22$, among them the path, the trees and the relations with a\nrectangle of Proposition~\\ref{types:prop-small-relations}(1), the program\nleaves a placement open, and the test number is $4$ or $5$. So the path\nof six pairs already needs more than $\\mathrm{lb}(E) = 2 +\n\\mathrm{cov}(E) = 4$ tests; and the test number is at least $2 +\n\\mathrm{cov}(E)$ on all $68$ relations, by\nProposition~\\ref{types:prop-lower-bound}(1) where $\\mathrm{cov}(E) \\le 2$,\nand where $\\mathrm{cov}(E) = 3$ as $\\mathrm{lb}(E) \\ge 5$ or the program\nexcludes four tests. For the octagon it excludes every placement on four\ntests, so the test number of the octagon is $5$, by\nProposition~\\ref{types:prop-small-relations}(2). By\nProposition~\\ref{types:prop-lower-bound}(2), the lower bound $5$ passes\nfrom these relations to every relation that contains one of them: every\npath of at least six pairs and every cycle of\nProposition~\\ref{types:prop-small-relations}(2) has the test number $5$,\nas it is the hexagon or contains the path of six pairs."
+  },
+  {
+   "file": "sections/s8-types.tex",
+   "line": 1595,
+   "end_line": 1602,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "other",
+   "status": "computed, Appendix \\ref{app:checks}: assignments.py; the values for Y_7 and the cycles, and lb(E) for the relation of the Fano plane, by hand (Proposition types:prop-assignment-numbers and Remark types:rem-heawood)",
+   "lean": [],
+   "fingerprint": "6b1ad83b4f82cfcb",
+   "statement": "The assignment number accounts for some of these exclusions and reaches\nbeyond them (Proposition~\\ref{types:prop-assignment-numbers} and\nRemark~\\ref{types:rem-heawood}). It is $5 = 2 + \\mathrm{cov}(E)$ on $Y_7$,\nwhere $\\mathrm{lb}(E) = 4$. It is $4 = \\mathrm{lb}(E)$ on every cycle, also\nfor odd $n$, where $2 + \\mathrm{cov}(E) = 5$; so for these cycles the value\n$5$ rests on the exclusions above. On the relation of the points and the\nlines of the Fano plane, with $21$ pairs and $\\mathrm{lb}(E) = 4$, a\ncomplete search finds it to be $6 = 2 + \\mathrm{cov}(E)$."
+  },
+  {
+   "file": "sections/app-proofs-types.tex",
+   "line": 3320,
+   "end_line": 3331,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "other",
+   "status": "computed, Appendix \\ref{app:checks}: assignments.py, exclusion.py, census.py; the assignment number of the relation of nine pairs by the script only",
+   "lean": [],
+   "fingerprint": "2dee50b1867cdf42",
+   "statement": "For odd $n$, the hexagon included, the assignment number of the cycle is\n$4 < 5 = 2 + \\mathrm{cov}(E)$: there the rules of\nProposition~\\ref{types:prop-assignments} cannot show that the test number\nreaches $2 + \\mathrm{cov}(E)$. It does reach it, by the exclusions\ncomputed in Section~\\ref{types:sec-bases-other}, as the cycle is the\nhexagon or contains the path of six pairs. For the relation of\nTheorem~\\ref{types:thm-spider} with the pairs $(3, 4)$ and $(4, 4)$\nadded, three paths of three pairs from the row $1$ to the column $4$, a\ncomplete search finds the assignment number $5 = 2 + \\mathrm{cov}(E)$,\nwhere $\\mathrm{lb}(E) = 4$; its test number is at least $5$ already by\nTheorem~\\ref{types:thm-spider} and\nProposition~\\ref{types:prop-lower-bound}(2)."
   }
  ],
  "proofs_in_prose": []
