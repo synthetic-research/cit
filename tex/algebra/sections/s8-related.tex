@@ -10,8 +10,8 @@ ground literals of opposite signs, it is the geometry of interaction
 of Getzler and Kapranov's formula for modular operads. Eng and Seiller,
 who make Girard's transcendental syntax precise
 \cite{EngSeiller2020,EngSeiller2022}, state laws of composition, such as
-their confluence theorem \cite[Thm~3.18]{EngSeiller2022}, but without
-weights.
+their confluence theorem \cite[Thm~3.18]{EngSeiller2022}, discussed
+below, but without weights.
 
 % ---------------------------------------------------------------------------
 \subsection{Related work}\label{related:work}
@@ -467,11 +467,12 @@ Several questions remain open.
   $x + y \eqd u + v$ do, or a complete intersection, as they form a
   normal monoid, and not when their minimal relations are dependent
   (Theorem~\ref{thm:contraction-agreement} and
-  Corollary~\ref{cor:contraction-normal-ci}); on the gluings of two
-  one-relation monoids, the monoids with at most three elements in their
-  Hilbert bases and the complete intersections with four that, in rank
-  $2$, are gluings of two complete intersections, they agree exactly when
-  the monoid is an iterated free extension
+  Corollary~\ref{cor:contraction-normal-ci}); on the sums of two
+  one-relation monoids over one element, the monoids with at most three
+  elements in their Hilbert bases and the complete intersections with four
+  that, in rank $2$, are sums of two complete intersections over one
+  element, they agree exactly when the monoid is an iterated free
+  extension
   (Theorem~\ref{thm:contraction-gluings} and
   Corollary~\ref{cor:contraction-few-generators}). Without that
   solution, no contraction of flat lists that cancels common summands and
@@ -501,13 +502,18 @@ Several questions remain open.
   weights that read the list; on flat lists, contractions whose weights
   read the list, and, when the pairs contain constants, contractions that
   read a ground solution; whether the two weightings of factorisations
-  agree only on the iterated free extensions, which is undecided for the
+  agree only on the iterated free extensions, which the results of
+  Section~\ref{contraction:separating} leave undecided, in general, for the
   complete intersections that are not obtained by free extensions from a
-  free monoid or from a gluing of two one-relation monoids, and for the
-  monoids that are not complete intersections and are not obtained by
-  free extensions from a monoid whose minimal relations are linearly
-  dependent, such as $\langle 6, 9, 11, 13\rangle$, on which they do not
-  agree (Proposition~\ref{prop:contraction-independent-relations});
+  free monoid or from a sum of two one-relation monoids over one element,
+  and for the monoids that are not complete intersections and are not
+  obtained by free extensions from a monoid whose minimal relations are
+  linearly dependent (of the latter,
+  Proposition~\ref{prop:contraction-independent-relations} decides
+  $\langle 6, 9, 11, 13\rangle$, on which they do not agree, and so, by
+  Theorem~\ref{thm:contraction-agreement}(1) and (2), does every monoid
+  obtained from it by free extensions or with a face isomorphic to such a
+  monoid);
   whether, with a unit and constants, staging up to mutual instance
   forces the count by instances; whether, in stack order, the procedure
   for left distributivity with its positional occurs check, which reads
@@ -562,8 +568,9 @@ Several questions remain open.
   $\Gamma_2$ with fewer minimal generators, under conditions on the
   integers $a_1$ and $a_2$ \cite[Proposition~9]{Delorme1976}; Watanabe's
   passage is the case $\Gamma_2 = \mathbb N$. Delorme's passage is the
-  gluing of $a_1\Gamma_1$ and $a_2\Gamma_2$ by $a_1a_2$, and it does not
-  always keep the two weightings in agreement: for
+  sum of $a_1\Gamma_1$ and $a_2\Gamma_2$ over $a_1a_2$
+  (Section~\ref{contraction:separating}), and it does not always keep the
+  two weightings in agreement: for
   $\Gamma_1 = \langle m_1, m_2\rangle$ and
   $\Gamma_2 = \langle m_3, m_4\rangle$, they agree on
   $a_1\Gamma_1 + a_2\Gamma_2$ exactly when $m_1$ or $m_2$ divides $a_2$,
@@ -573,22 +580,22 @@ Several questions remain open.
   extension, on which they agree, it gives
   $4\langle 2, 3\rangle + 9\langle 2, 3\rangle$, on which they agree, and
   $5\langle 2, 3\rangle + 7\langle 2, 3\rangle$, the monoid of
-  Corollary~\ref{obs:contraction-not-normal}, on which they do not. In
+  Corollary~\ref{cor:contraction-not-normal}, on which they do not. In
   general, a free extension of $H'$ by $b_1, \dots, b_m$ and $\beta$ in
   which $r = \sum_i \beta_i b_i$ is not in the Hilbert basis of $H'$ is
-  the gluing of $H'$ and the free monoid on $b_1, \dots, b_m$ by $r$, in
-  the sense of Garc\'{\i}a S\'anchez, Ojeda and Rosales
-  \cite[Section~1]{GarciaSanchezOjedaRosales2012}, and every gluing of
-  $H'$ and a free monoid by an element $r$ is such a free extension
+  the sum of $H'$ and the free monoid on $b_1, \dots, b_m$ over $r$, the
+  construction of Garc\'{\i}a S\'anchez, Ojeda and Rosales
+  \cite[Section~1]{GarciaSanchezOjedaRosales2012}, and every sum of $H'$
+  and a free monoid over an element $r$ is such a free extension
   (Lemma~\ref{lem:contraction-free-side}).
   Every iterated free extension has a chain whose steps add elements of
   $B$ (Proposition~\ref{prop:contraction-iterated-free}), in which each
   $r$, a sum of at least two elements of $B$, is then not in the Hilbert
   basis of the smaller monoid: the iterated free extensions are the
-  monoids obtained from a free monoid by gluing on free monoids, one at a
-  time.
+  monoids obtained from a free monoid by adding free monoids, one at a
+  time, each over one element.
   Among them are the monoids with a single Betti degree $d$, which are
-  glued in this way by $d$ at every step
+  summed in this way over $d$ at every step
   \cite[Theorem~6, Corollary~10]{GarciaSanchezOjedaRosales2012}. In the
   simplicial case, where the cone of $H$ has as many facets as its
   dimension, Watanabe's classification of the finite abelian groups whose

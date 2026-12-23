@@ -516,7 +516,7 @@ label = "prop:contraction-distributive-runs"
 label = "obs:contraction-order-only"
 
 [ALG-219]
-label = "obs:contraction-not-normal"
+label = "cor:contraction-not-normal"
 
 [ALG-220]
 label = "obs:contraction-separating"
