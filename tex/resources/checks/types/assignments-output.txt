@@ -1,0 +1,30 @@
+Y_7: 7 pairs, cov 3, lb 4
+    no assignment on 4 tests (145 search nodes for the tests of the rows and columns)
+    lb2 = 5 (an assignment found and checked)
+spider: 7 pairs, cov 2, lb 4
+    lb2 = 4 (an assignment found and checked)
+spider + 34, 44: 9 pairs, cov 3, lb 4
+    no assignment on 4 tests (106 search nodes for the tests of the rows and columns)
+    lb2 = 5 (an assignment found and checked)
+path of six pairs: 6 pairs, cov 2, lb 4
+    lb2 = 4 (an assignment found and checked)
+cycle, n = 3: 6 pairs, cov 3, lb 4
+    lb2 = 4 (an assignment found and checked)
+cycle, n = 4: 8 pairs, cov 2, lb 4
+    lb2 = 4 (an assignment found and checked)
+cycle, n = 5: 10 pairs, cov 3, lb 4
+    lb2 = 4 (an assignment found and checked)
+cycle, n = 6: 12 pairs, cov 2, lb 4
+    lb2 = 4 (an assignment found and checked)
+cycle, n = 7: 14 pairs, cov 3, lb 4
+    lb2 = 4 (an assignment found and checked)
+cycle, n = 8: 16 pairs, cov 2, lb 4
+    lb2 = 4 (an assignment found and checked)
+Heawood relation: 21 pairs, two columns share exactly one row; cov 4 (no division into 3 feasible sets), lb 4
+    holds the pairs 11 21 22, 17 37 32, 15 55 52: three paths from the row 1 to the column 2
+    no assignment on 4 tests (1838 search nodes for the tests of the rows and columns)
+    no assignment on 5 tests (94463 search nodes for the tests of the rows and columns)
+    lb2 = 6 (an assignment found and checked)
+controls: plain enumeration on 4 tests finds no assignment for Y_7 and for the spider + 34, 44, and some for the spider
+controls: without rule (2) Y_7 has an assignment on 3 tests; without rule (3) the hexagon has one on 3 tests, and with it none
+all checks passed

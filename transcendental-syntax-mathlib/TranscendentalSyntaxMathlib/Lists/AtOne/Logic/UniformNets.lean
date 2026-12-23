@@ -57,8 +57,9 @@ gives a proof without mix (`IsProofNet.proofLinking` in `Sequentialization.lean`
 `linkingSeries_mem_uniformPoints` in `ProofNets.lean` to that proof gives uniformity for tight
 types. This module states the direction from the two point memberships to a proof net.
 `UniformProofNets.lean` states the converse and the corollary as an equivalence
-(`IsProofNet.mem_points_twoInterpretations`, `mem_points_twoInterpretations_iff`). The claim
-that no single tight interpretation works for every formula remains unformalised.
+(`IsProofNet.mem_points_twoInterpretations`, `mem_points_twoInterpretations_iff`). That no
+single tight interpretation works for every formula is `not_forall_characterisesProofs` in
+`UniformProofNets.lean`.
 
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`);
 `Term.vars` (from `Interactions.Renaming`); `Interaction`, `Interaction.literal`,
@@ -530,8 +531,8 @@ itself. The first serves steps (b) to (d) and the correctness criterion. For the
 `IsProofNet.proofLinking` gives a proof without mix to which the lemma "Proof nets are
 uniform" (`linkingSeries_mem_uniformPoints`, label `lem:nets-uniform`) applies: that is
 `IsProofNet.mem_points_twoInterpretations` in `UniformProofNets.lean`, with the corollary as an
-equivalence (`mem_points_twoInterpretations_iff`). The claim that no single tight interpretation
-works for every formula remains unformalised. -/
+equivalence (`mem_points_twoInterpretations_iff`). That no single tight interpretation works for
+every formula is `not_forall_characterisesProofs` in `UniformProofNets.lean`. -/
 theorem isProofNet_twoInterpretations {atom : Sym → Atom} (y : ℕ) {d : Atom → Term Sym}
     (hd : ∀ α, (d α).vars = [] ∧ d α ≠ .symbol n)
     (hdinj : ∀ a ∈ F.leaves, ∀ b ∈ F.leaves, d (atom a) = d (atom b) → atom a = atom b)
