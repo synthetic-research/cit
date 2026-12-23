@@ -11,19 +11,19 @@ sentence on duals of Theorem 4.8 are about the dual type of Definition 4.1(4); t
 `TranscendentalSyntaxMathlib.Types.Duals`.
 
 For a focus `q : Focus I K` in a category `C` (`TranscendentalSyntaxMathlib.Types.Polars`):
-* `CompatibleType.ival q U U' h`: the interval `⟨U, U'⟩ := (R, U, pol(U'))`, for `U ≤ U'`.
-* Theorem 4.3(1): `CompatibleType.isInterval_ival`, `CompatibleType.testPolar_tests_ival`,
-  `CompatibleType.IsInterval.ival_eq` (only closed tests are needed:
-  `CompatibleType.ival_eq_of_isTestClosed`), and the bijection itself, over all interfaces at
+* `SlackType.ival q U U' h`: the interval `⟨U, U'⟩ := (R, U, pol(U'))`, for `U ≤ U'`.
+* Theorem 4.3(1): `SlackType.isInterval_ival`, `SlackType.testPolar_tests_ival`,
+  `SlackType.IsInterval.ival_eq` (only closed tests are needed:
+  `SlackType.ival_eq_of_isTestClosed`), and the bijection itself, over all interfaces at
   once, `IntervalType.equivPairs`. In the lattice of formal concepts of `TranscendentalSyntaxMathlib.Types.Polars`
   the interval types on `R` are the intervals `c ≤ d` of that lattice
   (`IntervalType.equivConcepts`) and the tight types are its elements
   (`TightType.equivConcepts`).
-* Theorem 4.3(2): `CompatibleType.isMap_ival_iff`, and `CompatibleType.isMap_iff_testPolar` for
+* Theorem 4.3(2): `SlackType.isMap_ival_iff`, and `SlackType.isMap_iff_testPolar` for
   types with closed tests. Only the second interval needs closed allowed points.
-* Theorem 4.3(4): `CompatibleType.isTight_ival_self`, `CompatibleType.IsTight.ival_eq`,
-  `CompatibleType.IsTight.up_eq`, `CompatibleType.mapsTo_points_iff_mapsTo_tests`,
-  `CompatibleType.isMap_iff_of_isTight`.
+* Theorem 4.3(4): `SlackType.isTight_ival_self`, `SlackType.IsTight.ival_eq`,
+  `SlackType.IsTight.up_eq`, `SlackType.mapsTo_points_iff_mapsTo_tests`,
+  `SlackType.isMap_iff_of_isTight`.
 * The ends `IntervalType.low` (`low⟨U, U'⟩ = ⟨U, U⟩`) and `IntervalType.up`
   (`up⟨U, U'⟩ = ⟨U', U'⟩`, here `(R, pol(X), X)`, equal to it by `IntervalType.up_obj_eq_ival`)
   as functors `I ⥤ T`.
@@ -51,7 +51,7 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] {I K : C}
 
-namespace CompatibleType
+namespace SlackType
 
 variable {q : Focus I K}
 
@@ -60,7 +60,7 @@ variable {q : Focus I K}
 variable (q) in
 /-- The interval `⟨U, U'⟩ := (R, U, pol(U'))` (Paper III at 964c2c6a, Theorem 4.3(1), LOG-030),
 with the guaranteed points `U` and the allowed points `U'`, for `U ≤ U'`. -/
-def ival {R : C} (U U' : Set (I ⟶ R)) (h : U ⊆ U') : CompatibleType q :=
+def ival {R : C} (U U' : Set (I ⟶ R)) (h : U ⊆ U') : SlackType q :=
   ⟨R, U, q.polar U', h.trans (q.subset_closure U')⟩
 
 section ival
@@ -88,20 +88,20 @@ points. -/
 theorem ival_congr {R : C} {U U' V V' : Set (I ⟶ R)} {h : U ⊆ U'} {h' : V ⊆ V'} (hUV : U = V)
     (hpol : q.polar U' = q.polar V') : ival q U U' h = ival q V V' h' := by
   subst hUV
-  change (⟨R, U, q.polar U', _⟩ : CompatibleType q) = ⟨R, U, q.polar V', _⟩
+  change (⟨R, U, q.polar U', _⟩ : SlackType q) = ⟨R, U, q.polar V', _⟩
   congr 1
 
-/-- A compatible type with closed tests `X` is the interval of its points `U` and its allowed
+/-- A slack type with closed tests `X` is the interval of its points `U` and its allowed
 points `pol(X)`. -/
-theorem ival_eq_of_isTestClosed {A : CompatibleType q} (hX : q.IsTestClosed A.tests) :
+theorem ival_eq_of_isTestClosed {A : SlackType q} (hX : q.IsTestClosed A.tests) :
     ival q A.points (q.testPolar A.tests) A.compatible = A := by
   obtain ⟨R, U, X, hc⟩ := A
-  change (⟨R, U, q.testClosure X, _⟩ : CompatibleType q) = ⟨R, U, X, hc⟩
+  change (⟨R, U, q.testClosure X, _⟩ : SlackType q) = ⟨R, U, X, hc⟩
   congr
 
 /-- **Theorem 4.3(1)** (Paper III at 964c2c6a, LOG-030): an interval type is the interval of its
 guaranteed points `U` and its allowed points `pol(X)`. -/
-theorem IsInterval.ival_eq {A : CompatibleType q} (hA : IsInterval q A) :
+theorem IsInterval.ival_eq {A : SlackType q} (hA : IsInterval q A) :
     ival q A.points (q.testPolar A.tests) A.compatible = A :=
   ival_eq_of_isTestClosed hA.2
 
@@ -118,7 +118,7 @@ theorem isMap_ival_iff {R S : C} {U U' : Set (I ⟶ R)} {V V' : Set (I ⟶ S)} (
 /-- **Theorem 4.3(2)**, for types `A` and `B` by their sides: when the tests of `A` are closed, a
 morphism is a map `A ⟶ B` exactly when it sends the guaranteed points `U` into `V` and the allowed
 points `pol(X)` into `pol(Y)`. -/
-theorem isMap_iff_testPolar {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+theorem isMap_iff_testPolar {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (f : A.interface ⟶ B.interface) :
     IsMap A B f ↔ MapsTo (· ≫ f) A.points B.points ∧
       MapsTo (· ≫ f) (q.testPolar A.tests) (q.testPolar B.tests) := by
@@ -131,15 +131,15 @@ theorem isTight_ival_self {R : C} {U : Set (I ⟶ R)} (hU : q.IsClosed U) :
   ⟨hU.symm, rfl⟩
 
 /-- **Theorem 4.3(4)**: the tight types are the intervals `⟨U, U⟩`. -/
-theorem IsTight.ival_eq {A : CompatibleType q} (hA : IsTight q A) :
+theorem IsTight.ival_eq {A : SlackType q} (hA : IsTight q A) :
     ival q A.points A.points subset_rfl = A := by
   obtain ⟨R, U, X, hc⟩ := A
-  change (⟨R, U, q.polar U, _⟩ : CompatibleType q) = ⟨R, U, X, hc⟩
+  change (⟨R, U, q.polar U, _⟩ : SlackType q) = ⟨R, U, X, hc⟩
   congr
   exact hA.2.symm
 
 /-- A tight type is its upper end: `up A = ⟨pol(X), pol(X)⟩ = A`. -/
-theorem IsTight.up_eq {A : CompatibleType q} (hA : IsTight q A) :
+theorem IsTight.up_eq {A : SlackType q} (hA : IsTight q A) :
     ival q (q.testPolar A.tests) (q.testPolar A.tests) subset_rfl = A := by
   rw [← hA.1]
   exact hA.ival_eq
@@ -147,27 +147,27 @@ theorem IsTight.up_eq {A : CompatibleType q} (hA : IsTight q A) :
 /-- **Theorem 4.3(4)**: between tight types, a morphism meets the point condition exactly when it
 meets the test condition. Of `A`, only `X = pol(U)` is used, and of `B`, `Y = pol(V)` and `V`
 closed. -/
-theorem mapsTo_points_iff_mapsTo_tests {A B : CompatibleType q} (hA : IsTight q A)
+theorem mapsTo_points_iff_mapsTo_tests {A B : SlackType q} (hA : IsTight q A)
     (hB : IsTight q B) (f : A.interface ⟶ B.interface) :
     MapsTo (· ≫ f) A.points B.points ↔ MapsTo (f ≫ ·) B.tests A.tests := by
   rw [hA.2, hB.2, ← q.mapsTo_testPolar_iff f, ← Focus.closure_eq_testPolar,
     (isTight_le_isInterval B hB).1]
 
-/-- From a tight type `T` into any compatible type `A`, a morphism that meets the point condition
+/-- From a tight type `T` into any slack type `A`, a morphism that meets the point condition
 is a map (Theorem 4.8). -/
-theorem isMap_of_isTight_of_mapsTo {T A : CompatibleType q} (hT : IsTight q T)
+theorem isMap_of_isTight_of_mapsTo {T A : SlackType q} (hT : IsTight q T)
     (f : T.interface ⟶ A.interface) (hf : MapsTo (· ≫ f) T.points A.points) : IsMap T A f :=
   ⟨hf, by rw [hT.2]; exact (q.mapsTo_testPolar_iff f).1 (hf.mono_right A.compatible)⟩
 
 /-- **Theorem 4.3(4)**: between tight types, the maps are the morphisms that meet the point
 condition. -/
-theorem isMap_iff_of_isTight {A B : CompatibleType q} (hA : IsTight q A) (hB : IsTight q B)
+theorem isMap_iff_of_isTight {A B : SlackType q} (hA : IsTight q A) (hB : IsTight q B)
     (f : A.interface ⟶ B.interface) : IsMap A B f ↔ MapsTo (· ≫ f) A.points B.points :=
   ⟨And.left, fun h => ⟨h, (mapsTo_points_iff_mapsTo_tests hA hB f).1 h⟩⟩
 
-end CompatibleType
+end SlackType
 
-open CompatibleType
+open SlackType
 
 namespace IntervalType
 
@@ -403,8 +403,8 @@ theorem toArrow_obj_injective : Function.Injective (toArrow q).obj := by
   have h₀ := congrArg (fun g : Arrow (TightType q) => g.left.obj) h
   have h₁ := congrArg (fun g : Arrow (TightType q) => g.right.obj) h
   simp only [toArrow_obj, Arrow.mk_left, Arrow.mk_right, lowObj_obj] at h₀ h₁
-  obtain ⟨hRS, hUV, -⟩ := CompatibleType.mk.inj h₀
-  obtain ⟨-, -, hXY⟩ := CompatibleType.mk.inj h₁
+  obtain ⟨hRS, hUV, -⟩ := SlackType.mk.inj h₀
+  obtain ⟨-, -, hXY⟩ := SlackType.mk.inj h₁
   subst hRS
   cases eq_of_heq hUV
   cases eq_of_heq hXY

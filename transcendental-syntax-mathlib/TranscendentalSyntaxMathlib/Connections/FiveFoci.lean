@@ -55,7 +55,7 @@ scalar `s_∞` (`Prog.exists_infinity`) and zero-sum-free scalars (`Prog.eq_id_o
   (Example 4.4) (`Prog.sevenFoci`, from `Prog.isClosed_empty_focusOf` and
   `Prog.isInterval_not_isTight_focusOf`);
 * at `F_e`, `F_1`, `F_+` and `F_pow`, `{ζ} ∪ q` has the closure `true` and is not closed
-  (Proposition 3.14(3)), and the inclusion of the interval types into the compatible types has
+  (Proposition 3.14(3)), and the inclusion of the interval types into the slack types has
   neither a left nor a right adjoint (Theorem 4.7(3)(a)) (`Prog.fourFoci`, from
   `Prog.not_isClosed_union_focusOf` and `Prog.no_adjoint_focusOf`).
 
@@ -580,7 +580,7 @@ theorem absorbed_focusOf_eq_id_iff (φ : Series (PEmpty.{u + 1} ⊕ PEmpty.{u + 
 
 section Weighted
 
-open CompatibleType
+open SlackType
 
 variable {W : Type w} (φ : Series (PEmpty.{u + 1} ⊕ PEmpty.{u + 1}) ≃+ (W → ℝ≥0∞))
 
@@ -651,7 +651,7 @@ theorem not_isClosed_union_focusOf [Nonempty W] (P : MonoidFocus (W → ℝ≥0�
     (fun h => Weights.not_isAbsorbing_of_absorbed_eq hP ((isAbsorbing_focusOf_iff φ P).1 h))
 
 /-- **Theorem 4.7(3)(a)** (LOG-034) for `Prog`: at a focus that rejects `ζ` and absorbs only `ζ`,
-the inclusion of the interval types into the compatible types has neither a left nor a right
+the inclusion of the interval types into the slack types has neither a left nor a right
 adjoint. -/
 theorem no_adjoint_focusOf [Nonempty W] (P : MonoidFocus (W → ℝ≥0∞)) (hP0 : ¬ P 0)
     (hP : P.absorbed = {0}) :
@@ -689,7 +689,7 @@ theorem sevenFoci {e nil : W} (hne : nil ≠ e) :
 
 /-- **Proposition 3.14(3)** and **Theorem 4.7(3)(a)** at `F_e`, `F_1`, `F_+` and `F_pow`, for
 `Prog`: `{ζ} ∪ q` has the closure `true` and is closed neither on the points nor on the tests of
-`I`, and the inclusion of the interval types into the compatible types has neither a left nor a
+`I`, and the inclusion of the interval types into the slack types has neither a left nor a
 right adjoint. -/
 theorem fourFoci {e nil : W} (hne : nil ≠ e) :
     ∀ P ∈ ({Weights.eFocus e, Weights.oneFocus, Weights.plusFocus e nil, Weights.powFocus e} :

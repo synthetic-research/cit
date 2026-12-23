@@ -107,7 +107,7 @@ A proof gives a point in every interpretation; we ask the converse of the
 series that do.
 
 \begin{definition}[Uniform points]\label{def:uniform}
-Fix a focus and one of the three kinds: \compat, \intv\ or \tgt\ types.
+Fix a focus and one of the three kinds: \slack, \intv\ or \tgt\ types.
 An \emph{interpretation} assigns to each atom a type of this kind on the
 interface $\{\sy a\}$ with the sign $+$. A leaf $\alpha$ then stands for
 the type of $\alpha$, and a leaf $\alpha^*$ for its dual, with $\sy a$
@@ -309,7 +309,7 @@ the switchings of formulas.
   \tgt\ types, every series on the interface of $D^* \tm D$ is a uniform
   point.
 \item\proofsitemlabel{thm:slack-proofs} At every focus that accepts
-  $\emptyconf$, with \compat\ types, the uniform points of a formula are
+  $\emptyconf$, with \slack\ types, the uniform points of a formula are
   exactly the series of its proof nets.
 \item\proofsitemlabel{thm:closed-proofs} At $\Fe$, with \intv\ types, the
   uniform points of a formula are exactly the series of its proof nets.
@@ -355,7 +355,7 @@ their cut (Theorem~\ref{proofs:thm:cut-execution}), so where the uniform
 points are the series of proof nets, they compose.
 
 \begin{remark}[Cuts of uniform points]\label{proofs:rem:cut-uniform}
-At a focus that accepts $\emptyconf$, with \compat\ types, and at $\Fe$,
+At a focus that accepts $\emptyconf$, with \slack\ types, and at $\Fe$,
 with \intv\ types, let $f$ be a uniform point of $\vdash \Gamma, C$ and $g$
 one of $\vdash C^*, \Delta$. Then $f$ and $g$ are the series of unique
 proof nets, and their composite
@@ -394,7 +394,7 @@ $D^* \tm D$ is a uniform point.
 
 \begin{proof}
 A point and a test of one type would meet in a scalar that $\foc$
-accepts. So each type has no point or no test. In the \compat\ kind, the
+accepts. So each type has no point or no test. In the \slack\ kind, the
 points of $A \ctp A^*$ are the sums of a point and a test of $A$, and
 there are none. In the \intv\ and \tgt\ kinds, both ends of $A \tp A^*$
 are joins of predicates $\cl(K + \pol(K'))$, where $K \le K'$ are ends of
@@ -405,12 +405,12 @@ $\cl(\false) = \false$, as $\foc$ rejects $s_\infty$
 (Proposition~\ref{prop:closed-scalars}). So $A \tp A^*$ has no point, and
 neither has $D$, a tensor with this factor. In the \intv\ and \tgt\ kinds
 $D$ is therefore $\ival{\false}{\false} = \mathrm{L}(R_D)$, where $R_D$ is
-its interface. In the \compat\ kind its tests are the maps from $A \ctp
+its interface. In the \slack\ kind its tests are the maps from $A \ctp
 A^*$, which has no point, to the dual of $B \ctp B^*$, whose tests are the
 points of $B \ctp B^*$, of which there are none; so every series is a
 test, and $D = \mathrm{L}(R_D)$ again. Every morphism $R_D \to R_D$ is a
 map $\mathrm{L}(R_D) \to D$ (Theorem~\ref{thm:adjoints}), and the maps $D
-\to D$ are the points of $D^* \tm D$ (Proposition~\ref{prop:compatible-maps},
+\to D$ are the points of $D^* \tm D$ (Proposition~\ref{prop:slack-maps},
 Theorem~\ref{thm:interval-formulas}).
 \end{proof}
 
@@ -1741,7 +1741,7 @@ series of the linking of the proof.
 Let $A_1, \dots, A_n$ and $B$ be types, and $\Gamma = x_1 : A_1, \dots,
 x_n : A_n$.
 \begin{enumerate}
-\item At a focus that accepts $\emptyconf$, with \compat\ types, and at
+\item At a focus that accepts $\emptyconf$, with \slack\ types, and at
   $\Fe$, with \intv\ types, the uniform points of $\vdash \Gamma^*, B$ are
   exactly the series $\lb t \rb$ of the terms $\Gamma \vdash t : B$, and
   two of these are equal exactly when the terms are $\beta\eta$-equal.
@@ -2174,13 +2174,13 @@ clauses over $j \ge 1$, with the weights $2^{-j}$ or $\lambda^{-j}$, are
 tests that the images fail (Appendix~\ref{proofs:app-beyond}).
 
 % ===========================================================================
-\subsection{Compatible types}\label{sec:slack-proofs}
+\subsection{Slack types}\label{sec:slack-proofs}
 % ===========================================================================
 
 The points of an \intv\ or \tgt\ type form a closed predicate, which
 contains, with a point, every series that passes all the tests that the
 point passes; the series of Section~\ref{sec:beyond-linkings} were found in
-this way. \Compat\ types close nothing: an interpretation chooses the
+this way. \Slack\ types close nothing: an interpretation chooses the
 points and the tests of each atom, and the points of $A \ctp B$ are only
 the sums of points. Do they characterise the proofs?
 
@@ -2188,9 +2188,9 @@ Take $\alpha^* \tm \alpha$ once more, and interpret $\alpha$ by
 \begin{leftdisplay}
 &A := \bigl(\{\sy a\},\ \eqto{[\sy a^+(y)]},\ \eqto{[\sy a^-(y)]}\bigr),
 \end{leftdisplay}
-a \compat\ type at every focus that accepts $\emptyconf$, as $[\sy a^-(y)]$
+a \slack\ type at every focus that accepts $\emptyconf$, as $[\sy a^-(y)]$
 meets $[\sy a^+(y)]$ in $\emptyconf$. The points of $A^* \ctm A$ are the
-maps $A \to A$ (Proposition~\ref{prop:compatible-maps}(1)), the series $f$
+maps $A \to A$ (Proposition~\ref{prop:slack-maps}(1)), the series $f$
 with
 \begin{leftdisplay}
 &f \circ [\sy a_1^+(y)] = [\sy a_2^+(y)], \qquad [\sy a_2^-(y)] \circ f =
@@ -2213,12 +2213,12 @@ general formula, tests built from the switchings take the place of $[\sy
 a^-(y)]$.
 
 \paragraph{Unary interpretations and block tests.} A \emph{unary}
-interpretation assigns to each atom $\alpha$ a \compat\ type $(\{\sy a\},
+interpretation assigns to each atom $\alpha$ a \slack\ type $(\{\sy a\},
 U_\alpha, X_\alpha)$ in which the points satisfying $U_\alpha$ are single
 literals $[\sy a^+(t)]$, the tests satisfying $X_\alpha$ are single
 literals $[\sy a^-(t')]$, there is at least one of each, and each such $t$
 unifies with each such $t'$, renamed apart. Then every test of $\alpha$
-meets every point in $\emptyconf$, so this is a \compat\ type at every
+meets every point in $\emptyconf$, so this is a \slack\ type at every
 focus that accepts $\emptyconf$. The \emph{free} interpretation gives every
 atom the point $[\sy a^+(y)]$ and the test $[\sy a^-(y)]$ alone. Given a
 switching of a formula and a test $\tau^i$ of each leaf $i$, a single
@@ -2240,7 +2240,7 @@ the block tests of a switching of $F$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{proofs:app-compatible}) is an induction on $F$
+The proof (Appendix~\ref{proofs:app-slack}) is an induction on $F$
 that rests on one computation. Let $v^i$ be a point of each leaf $i$ of a
 set $b$, and $E$ a configuration without literals at these leaves. By
 Lemma~\ref{lem:stars}, executing these leaves in $\sum_{i \in b} v^i +
@@ -2255,9 +2255,9 @@ block.
 \begin{proof}[Proof of Theorem~\ref{thm:later}(3)]
 The series of a proof net is a uniform point, at every focus: the
 induction of Lemma~\ref{lem:nets-uniform}, without the mix rule, goes
-through for \compat\ types, with Proposition~\ref{prop:compatible-maps} in
+through for \slack\ types, with Proposition~\ref{prop:slack-maps} in
 place of Theorem~\ref{thm:interval-formulas} and with the functoriality of
-$\ctp$ (Appendix~\ref{proofs:app-compatible}).
+$\ctp$ (Appendix~\ref{proofs:app-slack}).
 
 Conversely, let $u$ be a uniform point of a formula $F$. In a unary
 interpretation, take a switching, a test $\tau^i$ of each leaf, and the
@@ -2267,7 +2267,7 @@ tests, as the signs at a leaf are opposite. By
 Lemma~\ref{lem:block-tests}(3), the execution is $\emptyconf$: there is an
 accepted interaction, the accepted interactions have the total weight $1$,
 and each has the residual $\emptyconf$. Five steps follow
-(Appendix~\ref{proofs:app-compatible}).
+(Appendix~\ref{proofs:app-slack}).
 \begin{enumerate}
 \item[(a)] \emph{An accepted interaction is a tree, with one instance of
   each block test.} Removing the instances of one block test leaves pieces
@@ -2313,7 +2313,7 @@ uses few interpretations.
 
 \begin{corollary}[Finitely many interpretations]\label{rem:slack-closed}
 Let $F$ be a formula with $k$ different atoms, and let the focus accept
-$\emptyconf$. With \compat\ types, a series is a point of $F$ in the $8 +
+$\emptyconf$. With \slack\ types, a series is a point of $F$ in the $8 +
 k$ interpretations of the proof of Theorem~\ref{thm:later}(3) exactly when
 it is the series of a proof net of $F$. With binary codes, $8 + \lceil
 \log_2 k \rceil$ interpretations suffice, and with different ground terms
@@ -2342,7 +2342,7 @@ How much does the kind of type matter, and how much the focus? The classes
 of foci (Proposition~\ref{prop:classes}) sort the answers.
 
 \begin{remark}[Kinds and foci]\label{rem:slack}
-\Compat\ types are chosen: a point of an atom is whatever the
+\Slack\ types are chosen: a point of an atom is whatever the
 interpretation says it is, and nothing is generated by tests. So they are
 not the behaviours of Girard and of Eng and Seiller, which are closed
 predicates. As long as the focus accepts $\emptyconf$, it hardly matters
@@ -2781,7 +2781,7 @@ interpretation with the connectives of \intv\ types.
 
 The proof (Appendix~\ref{proofs:app-closed-wire}) follows that of
 Lemma~\ref{lem:block-tests}. The \intv\ connectives differ from the
-\compat\ ones only in the points of a tensor and the tests of a par, which
+\slack\ ones only in the points of a tensor and the tests of a par, which
 are the closures of the sums. Each step that executes a sum of points of
 the leaves of a block becomes a morphism that sends $\Sigma_b$ into a
 closed predicate, and transfer extends it to $\cl(\Sigma_b)$; at the root
@@ -4385,7 +4385,7 @@ without plain terms.
 \toprule
  & $\Ffin$, $\FGoI$, $\Fset$ & $\Fone$ & $\Fe$\\
 \midrule
-\compat & proof nets (\ref{thm:later}(3)) & proof nets (\ref{thm:later}(3))
+\slack & proof nets (\ref{thm:later}(3)) & proof nets (\ref{thm:later}(3))
   & proof nets (\ref{thm:later}(3))\\
 \intv & among linkings, the mix nets (\ref{cor:compare}(1)); other series
   too (\ref{prop:beyond-linkings}) & proof nets among the series without
@@ -5230,7 +5230,7 @@ identity law (Theorem~\ref{thm:prog}), $h \circ u$ is the execution of the
 leaves outside $b$ in $u + \sum_{b' \ne b} \tau^{b'}$, on the copy, and we
 let the predicate $\Sigma_b$ of Lemma~\ref{lem:closed-block-tests} stand on
 the copy too. In step~(e) of the proof of Theorem~\ref{thm:later}(3)
-(Appendix~\ref{proofs:app-compatible}), let $f_F$ be the morphism made
+(Appendix~\ref{proofs:app-slack}), let $f_F$ be the morphism made
 of a copy of the map $f$ at each leaf $\alpha$ and a copy of the map $g$
 at each leaf $\alpha^*$, so that $f_F \circ u$ is the point $u'$ of that
 step. Let $H_F$ be the set of the morphisms $h$, for the unary ones among
@@ -5257,7 +5257,7 @@ Let $F$ be a formula.
 % status: by hand, proof in the paper
 
 The proof (Appendix~\ref{proofs:app-finite}) reads the proof of
-Theorem~\ref{thm:later}(3). A proof net is a uniform point with \compat\
+Theorem~\ref{thm:later}(3). A proof net is a uniform point with \slack\
 types, so each $h$ sends it into $\Sigma_b$
 (Lemma~\ref{lem:block-tests}(2)), and each $p$ in $\Phi_h$ then sends it
 to $w$. Conversely, each $p \circ h$ sends a point that passes the tests to
@@ -5618,7 +5618,7 @@ likewise $T_6$ leaves one literal on $\sy a_2$: $E = w$.
 \begin{corollary}[Proofs at $\Frec$]\label{proofs:cor:rec}
 At $\Frec$:
 \begin{enumerate}
-\item with \compat\ types and with \intv\ types, the uniform points of every
+\item with \slack\ types and with \intv\ types, the uniform points of every
   formula are exactly the series of its proof nets, and the finitely many
   interpretations by \intv\ types of Theorem~\ref{thm:closed-wire} single
   them out;
@@ -5629,7 +5629,7 @@ At $\Frec$:
 % status: by hand, proof in the paper
 
 \begin{proof}
-$\Frec$ accepts $\emptyconf$. So~(1) for \compat\ types is
+$\Frec$ accepts $\emptyconf$. So~(1) for \slack\ types is
 Theorem~\ref{thm:later}(3); and Theorem~\ref{thm:closed-wire}, whose
 condition~(iii) holds by Theorem~\ref{proofs:thm:rec-wire}, gives~(1) for
 \intv\ types, by~(i) and its last sentence. (2) The series $\pi$ of a
@@ -6250,7 +6250,7 @@ do not survive, except through the unit laws.
 \begin{proposition}[The constants at $\Frec$]\label{proofs:prop:rec-constants}
 At $\Frec$, with \intv\ and with \tgt\ types:
 \begin{enumerate}
-\item $\unitp = (I, \eqto{\zs}, \Frec)$, the \compat\ unit $\cunitp$, and
+\item $\unitp = (I, \eqto{\zs}, \Frec)$, the \slack\ unit $\cunitp$, and
   $\unitm = (I, \Frec, \eqto{\zs})$; and $\unitm \tp \unitm = \top' := (I,
   \true, \false)$ and $\unitp \tm \unitp = 0' := (I, \false, \true)$;
 \item on these four types, $\tp$ has the unit $\unitp$ and the absorbing

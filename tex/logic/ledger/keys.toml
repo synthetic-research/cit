@@ -114,7 +114,7 @@ label = "thm:ends"
 label = "def:tensors"
 
 [LOG-037]
-label = "prop:compatible-maps"
+label = "prop:slack-maps"
 
 [LOG-038]
 label = "thm:interval-formulas"

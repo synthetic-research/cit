@@ -36,7 +36,7 @@ scalar exactly when it is `δ_K + rec(K)` for a configuration `K` without litera
 records (`recFocusAtOne_iff`), Paper III's definition. Proposition F holds for it: it absorbs only
 `ζ`; `false` is closed on the points and tests of every interface, so `(I, false, false)` is an
 interval type and not a tight one; `{ζ} ∪ q` is not closed and the inclusion of the interval types
-into the compatible types has no adjoint; and it is neither bounded nor absorbing, the third class
+into the slack types has no adjoint; and it is neither bounded nor absorbing, the third class
 of Proposition 3.12(3) (`recFocusAtOne_absorbed`, `recFocusAtOne_empty_closed`,
 `recFocusAtOne_union_not_closed`, `recFocusAtOne_classes`).
 
@@ -514,23 +514,23 @@ theorem recFocusAtOne_empty_closed (m : Sym) :
     (∀ R : CalculusProg Sym,
       (recFocusAtOne m).IsClosed (∅ : Set (𝟙_ (CalculusProg Sym) ⟶ R)) ∧
         (recFocusAtOne m).IsTestClosed (∅ : Set (R ⟶ 𝟙_ (CalculusProg Sym)))) ∧
-      CompatibleType.IsInterval (recFocusAtOne m)
-        (CompatibleType.ofTests (recFocusAtOne m) (𝟙_ (CalculusProg Sym)) ∅) ∧
-      ¬ CompatibleType.IsTight (recFocusAtOne m)
-        (CompatibleType.ofTests (recFocusAtOne m) (𝟙_ (CalculusProg Sym)) ∅) :=
+      SlackType.IsInterval (recFocusAtOne m)
+        (SlackType.ofTests (recFocusAtOne m) (𝟙_ (CalculusProg Sym)) ∅) ∧
+      ¬ SlackType.IsTight (recFocusAtOne m)
+        (SlackType.ofTests (recFocusAtOne m) (𝟙_ (CalculusProg Sym)) ∅) :=
   Prog.recFocus_empty_closed scalarWeights (recording m)
 
 open Classical in
 /-- **Proposition 3.14(3)** (LOG-027) and **Theorem 4.7(3)(a)** (LOG-034) at `F_rec` on Prog
 at 1: `{ζ} ∪ q` has the closure `true` and is closed neither on the points nor on the tests of
-`I`, and the inclusion of the interval types into the compatible types has neither a left nor a
+`I`, and the inclusion of the interval types into the slack types has neither a left nor a
 right adjoint. -/
 theorem recFocusAtOne_union_not_closed (m : Sym) :
     ((recFocusAtOne m).closure ({𝟙 _} ∪ (recFocusAtOne m).accepted) = Set.univ ∧
       ¬ (recFocusAtOne m).IsClosed ({𝟙 _} ∪ (recFocusAtOne m).accepted) ∧
       ¬ (recFocusAtOne m).IsTestClosed ({𝟙 _} ∪ (recFocusAtOne m).accepted)) ∧
-      ¬ (CompatibleType.IsInterval (recFocusAtOne m)).ι.IsRightAdjoint ∧
-      ¬ (CompatibleType.IsInterval (recFocusAtOne m)).ι.IsLeftAdjoint :=
+      ¬ (SlackType.IsInterval (recFocusAtOne m)).ι.IsRightAdjoint ∧
+      ¬ (SlackType.IsInterval (recFocusAtOne m)).ι.IsLeftAdjoint :=
   Prog.recFocus_union_not_closed scalarWeights (recording m)
 
 end Contraction.AtOne

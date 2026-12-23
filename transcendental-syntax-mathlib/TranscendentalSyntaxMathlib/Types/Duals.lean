@@ -17,12 +17,12 @@ structure is needed only to bring `A*` back into the types over `C`.
 
 * `Focus.op q`, with `Focus.polar_op_image` and `Focus.testPolar_op_image`: the polars of `Cᵒᵖ`
   are those of `C`, exchanged.
-* `CompatibleType.dual A`, and `CompatibleType.isMap_dual_iff`: `f` is a map `A ⟶ B` exactly when
-  `f.op` is a map `B* ⟶ A*`; `CompatibleType.dualFunctor`, contravariant.
-* `CompatibleType.isInterval_dual_iff`, `CompatibleType.isTight_dual_iff`: the dual keeps the
+* `SlackType.dual A`, and `SlackType.isMap_dual_iff`: `f` is a map `A ⟶ B` exactly when
+  `f.op` is a map `B* ⟶ A*`; `SlackType.dualFunctor`, contravariant.
+* `SlackType.isInterval_dual_iff`, `SlackType.isTight_dual_iff`: the dual keeps the
   kind.
-* Theorem 4.3(3): `CompatibleType.dual_ival`.
-* Theorem 4.8, sentence on duals: `CompatibleType.low_dual` and `CompatibleType.up_dual`.
+* Theorem 4.3(3): `SlackType.dual_ival`.
+* Theorem 4.8, sentence on duals: `SlackType.low_dual` and `SlackType.up_dual`.
 
 It uses `Contraction.Logic.Focus` with its polars (`TranscendentalSyntaxMathlib.Types.Polars`), the types of
 `TranscendentalSyntaxMathlib.Types.Types` and the intervals of `TranscendentalSyntaxMathlib.Types.Intervals`, and no declaration
@@ -100,29 +100,29 @@ theorem isTestClosed_op_image_iff (U : Set (I ⟶ R)) :
 
 end Focus
 
-namespace CompatibleType
+namespace SlackType
 
 variable {q : Focus I K}
 
 /-- The dual `A* := (R*, X, U)` (Paper III at 964c2c6a, Definition 4.1(4), LOG-028), over `Cᵒᵖ`:
 its points are the tests of `A` and its tests are the points of `A`. -/
-def dual (A : CompatibleType q) : CompatibleType q.op :=
+def dual (A : SlackType q) : SlackType q.op :=
   ⟨Opposite.op A.interface, Quiver.Hom.op '' A.tests, Quiver.Hom.op '' A.points, by
     rw [q.testPolar_op_image]
     exact image_mono A.tests_subset_polar⟩
 
-@[simp] theorem dual_interface (A : CompatibleType q) :
+@[simp] theorem dual_interface (A : SlackType q) :
     (dual A).interface = Opposite.op A.interface := rfl
 
-@[simp] theorem dual_points (A : CompatibleType q) :
+@[simp] theorem dual_points (A : SlackType q) :
     (dual A).points = Quiver.Hom.op '' A.tests := rfl
 
-@[simp] theorem dual_tests (A : CompatibleType q) :
+@[simp] theorem dual_tests (A : SlackType q) :
     (dual A).tests = Quiver.Hom.op '' A.points := rfl
 
 /-- The paragraph after Definition 4.1 (Paper III at 964c2c6a): a morphism `f` is a map `A ⟶ B`
 exactly when it is a map `B* ⟶ A*`, the two conditions being exchanged. -/
-theorem isMap_dual_iff {A B : CompatibleType q} (f : A.interface ⟶ B.interface) :
+theorem isMap_dual_iff {A B : SlackType q} (f : A.interface ⟶ B.interface) :
     IsMap (dual B) (dual A) f.op ↔ IsMap A B f := by
   refine ⟨fun h => ⟨fun u hu => ?_, fun y hy => ?_⟩, fun h => ⟨?_, ?_⟩⟩
   · have h' : f.op ≫ u.op ∈ Quiver.Hom.op '' B.points := h.2 (mem_image_of_mem Quiver.Hom.op hu)
@@ -143,16 +143,16 @@ theorem isMap_dual_iff {A B : CompatibleType q} (f : A.interface ⟶ B.interface
 variable (q) in
 /-- The dual as a contravariant functor, acting on maps as the identity on series. -/
 @[simps obj]
-def dualFunctor : (CompatibleType q)ᵒᵖ ⥤ CompatibleType q.op where
+def dualFunctor : (SlackType q)ᵒᵖ ⥤ SlackType q.op where
   obj A := dual A.unop
   map f := Hom.mk' f.unop.hom.op ((isMap_dual_iff _).2 f.unop.isMap)
 
 /-- The dual of an interval type is an interval type, and conversely. -/
-theorem isInterval_dual_iff {A : CompatibleType q} : IsInterval q.op (dual A) ↔ IsInterval q A :=
+theorem isInterval_dual_iff {A : SlackType q} : IsInterval q.op (dual A) ↔ IsInterval q A :=
   (and_congr (q.isClosed_op_image_iff _) (q.isTestClosed_op_image_iff _)).trans and_comm
 
 /-- The dual of a tight type is a tight type, and conversely. -/
-theorem isTight_dual_iff {A : CompatibleType q} : IsTight q.op (dual A) ↔ IsTight q A := by
+theorem isTight_dual_iff {A : SlackType q} : IsTight q.op (dual A) ↔ IsTight q A := by
   change Quiver.Hom.op '' A.tests = q.op.testPolar (Quiver.Hom.op '' A.points) ∧
       Quiver.Hom.op '' A.points = q.op.polar (Quiver.Hom.op '' A.tests) ↔ _
   rw [q.testPolar_op_image, q.polar_op_image, image_op_injective.eq_iff,
@@ -164,30 +164,30 @@ closed `U`. -/
 theorem dual_ival {R : C} {U U' : Set (I ⟶ R)} (h : U ⊆ U') (hU : q.IsClosed U) :
     dual (ival q U U' h) = ival q.op (Quiver.Hom.op '' q.polar U')
       (Quiver.Hom.op '' q.polar U) (image_mono (q.polar_anti h)) := by
-  change (⟨_, _, Quiver.Hom.op '' U, _⟩ : CompatibleType q.op) =
+  change (⟨_, _, Quiver.Hom.op '' U, _⟩ : SlackType q.op) =
     ⟨_, _, q.op.polar (Quiver.Hom.op '' q.polar U), _⟩
   congr 1
   rw [q.polar_op_image, ← Focus.closure_eq_testPolar, hU]
 
 /-- **Theorem 4.8**, sentence on duals (Paper III at 964c2c6a, LOG-035): `low(A*) = (up A)*`,
 where `up A = (R, pol(X), X)`. -/
-theorem low_dual (A : CompatibleType q) :
+theorem low_dual (A : SlackType q) :
     ival q.op (dual A).points (dual A).points subset_rfl =
       dual ⟨A.interface, q.testPolar A.tests, A.tests, subset_rfl⟩ := by
-  change (⟨_, _, q.op.polar (Quiver.Hom.op '' A.tests), _⟩ : CompatibleType q.op) =
+  change (⟨_, _, q.op.polar (Quiver.Hom.op '' A.tests), _⟩ : SlackType q.op) =
     ⟨_, _, Quiver.Hom.op '' q.testPolar A.tests, _⟩
   congr 1
   exact q.polar_op_image _
 
 /-- **Theorem 4.8**, sentence on duals: `up(A*) = (low A)*`, where `low A = ⟨U, U⟩`. -/
-theorem up_dual (A : CompatibleType q) :
+theorem up_dual (A : SlackType q) :
     (⟨Opposite.op A.interface, q.op.testPolar (dual A).tests, (dual A).tests, subset_rfl⟩ :
-      CompatibleType q.op) = dual (ival q A.points A.points subset_rfl) := by
-  change (⟨_, q.op.testPolar (Quiver.Hom.op '' A.points), _, _⟩ : CompatibleType q.op) =
+      SlackType q.op) = dual (ival q A.points A.points subset_rfl) := by
+  change (⟨_, q.op.testPolar (Quiver.Hom.op '' A.points), _, _⟩ : SlackType q.op) =
     ⟨_, Quiver.Hom.op '' q.polar A.points, _, _⟩
   congr 1
   exact q.testPolar_op_image _
 
-end CompatibleType
+end SlackType
 
 end Contraction.Logic
