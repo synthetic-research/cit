@@ -10,7 +10,7 @@ first part `Ψ : ι → Clause Symbol` is executed first, the rest
 standing for an interaction `rep k` over `Ψ`; for an execution, `K` is the type of
 its classes and `rep` picks the representative of each class
 (`Execution.rep`). Keeping `K` and `rep` arbitrary lets other first stages, such
-as the enriched executions of hiding, use the same construction.
+as the classes of `ProgrammeExecution` in hiding, use the same construction.
 
 * The **staged programme** `staged Ψ' Ψ rep : ι' ⊕ K → Clause Symbol` is the rest
   together with the resolvent of each piece.

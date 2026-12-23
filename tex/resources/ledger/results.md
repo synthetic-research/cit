@@ -646,7 +646,7 @@ the ballast.
 
 - Label `comp:split`; [sections/s3-composition.tex:316–327](../sections/s3-composition.tex#L316); Section 3.3 (The scanner).
 - Proofs: [sections/s3-composition.tex:335–354](../sections/s3-composition.tex#L335).
-- Status: partly Lean: split_scanner_weighted_unique (one class), split_scanner_enriched_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper
+- Status: partly Lean: split_scanner_weighted_unique (one class), split_scanner_programme_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper
 - Cites: [Theorem 3.3](#res-013).
 - Cited by: [Proposition 4.6](#res-024), [Theorem 4.28](#res-043).
 - Fingerprint `88ddac7f4132cb99`, proofs `f68ce8f978ff2f74`.
@@ -1470,7 +1470,7 @@ foci.
 
 - Label `thm:scanner-closures`; [sections/s4-focus.tex:1591–1613](../sections/s4-focus.tex#L1591); Section 4.9 (Rank at a focus).
 - Proofs: [sections/s4-focus.tex:1623–1634](../sections/s4-focus.tex#L1623).
-- Status: partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_enriched_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
+- Status: partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_programme_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
 - Cites: [Proposition 3.5](#res-015), [Theorem 3.3](#res-013), [Theorem 4.26](#res-041).
 - Fingerprint `98e7f4c011c092ca`, proofs `9b1348b13bb2fa3b`.
 

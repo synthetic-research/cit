@@ -355,11 +355,11 @@ residual is the expression of $P$ there, and the plain residual is the list
 of the values.
 \end{proposition}
 % status: partly Lean: the agreement with the library's execution of plain
-% programmes, EnrichedObject.embedding, EnrichedObject.embedding_union,
-% EnrichedObject.accepted_embed, EnrichedObject.complete_embed,
-% EnrichedObject.embedClass, EnrichedObject.embedClassInv,
-% EnrichedObject.resolvent_embedClass, EnrichedObject.residual_embed_values,
-% EnrichedObject.residual_embed_labels, at main 8438f77d; by hand: the
+% programmes, Programme.embedding, Programme.embedding_union,
+% Programme.accepted_embed, Programme.complete_embed,
+% Programme.embedClass, Programme.embedClassInv,
+% Programme.resolvent_embedClass, Programme.residual_embed_values,
+% Programme.residual_embed_labels, at main 8438f77d; by hand: the
 % statement, which restates the definitions, proof in the paper
 
 \begin{proof}
@@ -728,7 +728,7 @@ symbol is not in $H$,
 is a pruning of $\Req(P)$ for $H$, and by Lemma~\ref{lem:pruning} it may
 replace $\Req(P)$ beside every programme free of $H$.
 \end{proposition}
-% status: partly Lean: the labelled lists (EnrichedObject.embedding and
+% status: partly Lean: the labelled lists (Programme.embedding and
 % the declarations of Proposition prop:embedding), at main 8438f77d; by
 % hand: the requirement and its pruning, proof in the paper
 
@@ -793,8 +793,8 @@ Section~\ref{sec:problem}.
 \end{example}
 % status: partly Lean: item 1 for the pruned form of P_c, with the
 % requirement presented by {e^+(x)}, given as computed here by hand
-% (EnrichedLabels.hidden): [d] is the only class against T
-% (EnrichedLabels.class_eq_dClass), and r((P + T)_S) = [d]
+% (LabelsAtWork.hidden): [d] is the only class against T
+% (LabelsAtWork.class_eq_dClass), and r((P + T)_S) = [d]
 % (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the
 % computation of P_c and its pruning, and item 2, proof in the paper
 

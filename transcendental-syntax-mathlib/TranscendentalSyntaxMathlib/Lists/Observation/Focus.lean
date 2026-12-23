@@ -34,7 +34,7 @@ noncomputable def contextualScalar (a b : Symbol)
     (P : I → GroundProbe.Pair Symbol) (w : I → ℝ≥0∞)
     (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop) : ℝ≥0∞ :=
   weightedExecution
-    (EnrichedObject.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
+    (Programme.embed (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C))
     (Sum.elim w c) A []
 
 /-- Source scalars do not interact with any context, and their
@@ -44,7 +44,7 @@ theorem contextualScalar_with_offset {L : Type u}
     (C : K → Clause Symbol) (c : K → ℝ≥0∞) (A : Symbol → Prop)
     (d : L → ℝ≥0∞) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim
+      (Programme.embed (Sum.elim
         (Sum.elim (fun i => GroundProbe.flowClause a b (P i).1 (P i).2) C)
         (QuantitativeCycle.EmptyProgramme L Symbol)))
       (Sum.elim (Sum.elim w c) d) A [] =
@@ -72,7 +72,7 @@ theorem contextualScalar_reverse_probe
     contextualScalar a b P w
       (fun _ : PUnit.{u+1} => GroundProbe.flowClause b a t s) (fun _ => q)
       (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) =
-    weightedExecution (EnrichedObject.embed (QuantitativeCycle.ProbeProgramme a b P s t))
+    weightedExecution (Programme.embed (QuantitativeCycle.ProbeProgramme a b P s t))
       (fun i => i.elim q w)
       (TranscendentalSyntax.QuantitativeCycle.probeSelection a b) [] := by
   let e : I ⊕ PUnit.{u+1} → Option I := Sum.elim some (fun _ => none)
@@ -170,7 +170,7 @@ its nonempty clauses have occurrences, but no link is selectable. -/
 theorem forward_scalar_false (a b : Symbol) (P : I → GroundProbe.Pair Symbol)
     (w : I → ℝ≥0∞) :
     weightedExecution
-      (EnrichedObject.embed (fun i => GroundProbe.flowClause a b (P i).1 (P i).2))
+      (Programme.embed (fun i => GroundProbe.flowClause a b (P i).1 (P i).2))
       w (fun _ => False) [] = 0 := by
   let F : I → Clause Symbol := fun i => GroundProbe.flowClause a b (P i).1 (P i).2
   change (∑' c : ScalarClass F (fun _ => False),
@@ -178,9 +178,9 @@ theorem forward_scalar_false (a b : Symbol) (P : I → GroundProbe.Pair Symbol)
   apply tsum_eq_zero_iff.2
   intro c
   let δ := scalarRep F (fun _ => False) c
-  have ha := EnrichedObject.accepted_embed.mp
-    (EnrichedExecution.rep_accepted (EnrichedObject.embed F) (fun _ => False) c.val)
-  have hr := EnrichedObject.residual_embed_values (P := F) δ
+  have ha := Programme.accepted_embed.mp
+    (ProgrammeExecution.rep_accepted (Programme.embed F) (fun _ => False) c.val)
+  have hr := Programme.residual_embed_values (P := F) δ
   rw [scalarRep_nil F (fun _ => False) c] at hr
   have hn : δ.resolvent F = [] := by simpa [LabelledClause.values] using hr.symm
   have hlinks : δ.links = [] := by
@@ -508,8 +508,8 @@ weights are zero. Infinite values cause no exception. -/
 theorem scalar_zero_of_weight_support
     {H : Type u} (F : H → Clause Symbol) (w v : H → ℝ≥0∞)
     (h : ∀ i, w i = 0 ↔ v i = 0) (A : Symbol → Prop) :
-    weightedExecution (EnrichedObject.embed F) w A [] = 0 ↔
-      weightedExecution (EnrichedObject.embed F) v A [] = 0 := by
+    weightedExecution (Programme.embed F) w A [] = 0 ↔
+      weightedExecution (Programme.embed F) v A [] = 0 := by
   change (∑' k : ScalarClass F A, groupoidWeight w (scalarRep F A k)) = 0 ↔
     (∑' k : ScalarClass F A, groupoidWeight v (scalarRep F A k)) = 0
   rw [tsum_eq_zero_iff,tsum_eq_zero_iff]
