@@ -143,7 +143,7 @@ and $T \perp^{\rts} P$ when it has exactly one, whose configuration is
 the \emph{roots} of $P + T$: the plain terms of all its clauses, different
 clauses renamed apart. The indices of $(P + T)_R$ are the classes of its
 accepted interactions. The first two tests read only how many classes
-there are, and with weights a count becomes a number: the
+there are, and with weights a count becomes a total weight: the
 \emph{measurement} of graded series $\sigma$ and $\tau$ on $R$ is
 \begin{leftdisplay}
 \meas{R}{\sigma}{\tau} := \aug\bigl((\sigma + \tau)_R\bigr),
@@ -256,7 +256,320 @@ of $R$: as $u \circ \zs = u$, it says that $u \perp_R x$ exactly when $\zs
 outcome, so no focus gives it, and no family of relations that agrees
 with it on the two pairs above moves along morphisms. The constructions of
 this section and the next move predicates along morphisms
-(Lemma~\ref{lem:transfer}), so they are not available for it.
+(Lemma~\ref{lem:transfer}), so they are not available for it as it
+stands. The next subsection shows what is: the test is given by a focus
+once each series records its roots, and every category that gives it by a
+focus records them.
+
+% ---------------------------------------------------------------------------
+\subsection{Recording the roots}\label{observation:recording}
+% ---------------------------------------------------------------------------
+
+The third test asks for more than the outcome: it compares the outcome
+with the roots of the sum before execution. On series whose weights count
+copies of clauses, the test is an equation between the two
+(Lemma~\ref{observation:lem-roots}), and even there it does not move along
+morphisms (Proposition~\ref{observation:prop-direct}). Keeping the roots
+beside each morphism gives a compact closed category in which a focus
+gives the test (Theorem~\ref{observation:thm-recording}); every category
+that gives it by a focus, and keeps the sums, the wires and the
+transposes of $\Prog$, must compute these roots
+(Theorem~\ref{observation:thm-forced}); and $\Prog$ itself can keep them,
+as clauses on a reserved symbol that one focus reads
+(Theorem~\ref{observation:thm-rec}).
+
+A series is \emph{genuine} when it has finitely many clauses and its
+weights are integers. A genuine series $\sigma$ is presented by the
+programme with $\sigma(E)$ indices of each configuration $E$, of degree
+and weight $1$, and we read it as this programme: for a genuine point $u$
+and a genuine test $x$ of $R$, $x \perp^{\rts} u$ means $T \perp^{\rts} P$
+for the programmes $P$ of $u$ and $T$ of $x$. Write $\Lz$ for the
+configurations without literals; under the product they form a
+commutative monoid with the unit $\emptyconf$, as configurations are lists
+up to permutations. For a clause $E$, let $\pt(E)$, in $\Lz$, be the
+configuration of its plain terms, and for a genuine series $\sigma$ let
+\begin{leftdisplay}
+\rts(\sigma) := \prod_E \pt(E)^{\sigma(E)},
+\end{leftdisplay}
+the plain terms of all its clauses, each clause $E$ taken $\sigma(E)$
+times, the copies renamed apart. So $\rts(\sigma + \tau) = \rts(\sigma)
+\, \rts(\tau)$, $\rts(\zs) = \emptyconf$, and a sum of wires has the
+roots $\emptyconf$. As with the outcome $[\sy r(c_0)]$ above, a
+configuration also stands for the series with the weight $1$ at it.
+
+\begin{lemma}[The third test on series]\label{observation:lem-roots}
+For a genuine point $u$ and a genuine test $x$ of $R$,
+\begin{leftdisplay}
+x \perp^{\rts} u \iff x \circ u = \rts(u) \, \rts(x).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Proposition~\ref{prop:tests}, $x \perp^{\rts} u$ exactly when $(\mu(P)
++ \mu(T))_R(1)$ is the roots of $P + T$, with the weight $1$. Here
+$\mu(P)(1) = u$ and $\mu(T)(1) = x$, and execution commutes with taking
+values at $1$ (Lemma~\ref{interfaces:rules}, (X1)), so $(\mu(P) +
+\mu(T))_R(1) = (u + x)_R = x \circ u$. The clauses of $P + T$ are the
+$u(E)$ indices of each clause $E$ of $u$ and the $x(F)$ indices of each
+clause $F$ of $x$, so their roots are $\rts(u) \, \rts(x)$.
+\end{proof}
+
+Three consequences show how the test reads. First, $x \circ u$ is then
+one configuration with the weight $1$, so $x \perp^{\rts} u$ implies $u
+\perp x$ at $\Fone$; for genuine series without plain terms, whose
+residuals are all $\emptyconf$ and whose roots are $\emptyconf$, the third
+test is $u \perp x$ at $\Fone$, and at $\Fe$. Second, on $I$, where $x
+\circ u = u + x$ and the weights are integers, the test holds exactly when
+one of $u$ and $x$ is $\zs$ and the other is one configuration $K$
+without literals, as then $\rts(K) = K$. In particular $\zs \perp^{\rts}
+\zs$ fails, although $\zs = \mathrm{id}_I$. Third, the test does not ask
+that each clause be used once: the test $x := [\sy a^-(y), \sy a^-(c_0)]$
+meets the point $u := [\sy a^+(c_0)]$ of $\{\sy a\}$ in one capping
+(Lemma~\ref{lem:stars}), with two instances of the clause of $u$, the
+residual $\emptyconf$ and the weight $1$; so $x \circ u = \emptyconf =
+\rts(u) \, \rts(x)$, and $x \perp^{\rts} u$.
+
+The test concerns three things at once, a point, a test and the roots of
+both, and composition does not keep the third.
+
+\begin{proposition}[The third test does not move along morphisms]\label{observation:prop-direct}
+Let $R := \{\sy a\}$ and $S := \{\sy b\}$, with the sign $+$, and let
+\begin{leftdisplay}
+u := [\sy a^+(c_0)], \qquad v := [\sy b^+(c_0)], \qquad z := [\sy a^-(y),
+  \sy b^-(y), \sy r(y)],
+\end{leftdisplay}
+so that $z$ is a test of $R \otimes S$. Then the test $(u + z)_R$ of $S$
+passes $v$, and the test $(v + z)_S$ of $R$ passes $u$, for
+$\perp^{\rts}$; but $z \perp^{\rts} u + v$ fails.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Each execution below has one accepted interaction, up to isomorphism: it
+links each literal on the executed symbols of $z$, or of what is left of
+$z$, to the literal of $u$ or of $v$ with that symbol. Its equations set
+$y$ to $c_0$ or are trivial, and it has the weight $1$, as it has one
+instance of each index (Lemma~\ref{lem:free-action}). So $(u + z)_R =
+[\sy b^-(c_0), \sy r(c_0)]$, which meets $v$ in $[\sy r(c_0)] = \rts(v)
+\, \rts\bigl((u + z)_R\bigr)$; likewise $(v + z)_S = [\sy a^-(c_0), \sy
+r(c_0)]$ meets $u$ in $[\sy r(c_0)] = \rts(u) \, \rts\bigl((v +
+z)_S\bigr)$. But $z \circ (u + v) = [\sy r(c_0)]$, while $\rts(u + v) \,
+\rts(z) = [\sy r(y)]$, which has a variable and is not a variant of $[\sy
+r(c_0)]$. Lemma~\ref{observation:lem-roots} concludes.
+\end{proof}
+
+So the test cannot stand in place of a focus in the constructions of
+Section~\ref{sec:types}. With it, Definition~\ref{def:tensors} would make
+$z$ a test of the tensor of the types $(R, \eqto{u}, X)$ and $(S,
+\eqto{v}, Y)$, where $X$ and $Y$ are the tests that pass $u$ and $v$, and
+$u + v$ a point of it, although they do not pass each other; at every
+focus the tensor is compatible
+(Proposition~\ref{prop:compatible-maps}(1)).
+
+A focus must therefore see more than the outcome of a composite: the
+roots of the sum before execution. Keeping them beside each morphism does
+it. Let $\mathbf{B}\Lz$ be the category with one object whose morphisms
+are the configurations in $\Lz$, composed by the product, with the
+identity $\emptyconf$. The \emph{recording category} $\Progr := \Prog
+\times \mathbf{B}\Lz$ has the interfaces as objects, the morphisms $(f,
+K)$ of a morphism $f$ of $\Prog$ and $K$ in $\Lz$, and
+\begin{leftdisplay}
+(g, L) \circ (f, K) := (g \circ f,\ K L), \qquad (f, K) \otimes (g, L) :=
+  (f + g,\ K L),
+\end{leftdisplay}
+with the structure maps $(w, \emptyconf)$ for the structure maps $w$ of
+$\Prog$. Its scalars are the pairs $(s, K)$ of a scalar $s$ of $\Prog$
+and $K$ in $\Lz$. Genuine series are encoded by $\iota(\sigma) :=
+(\sigma, \rts(\sigma))$, and the focus $\Frts$ on the scalars of $\Progr$
+accepts $(s, K)$ when $s = K$.
+
+\begin{theorem}[The recording category]\label{observation:thm-recording}
+\leavevmode
+\begin{enumerate}
+\item $\Progr$ is a compact closed category, and its projections to
+  $\Prog$ and to $\mathbf{B}\Lz$ are strict symmetric monoidal functors
+  that preserve duals.
+\item For a genuine point $u$ and a genuine test $x$ of $R$, $\iota(x)
+  \circ \iota(u) = \bigl(x \circ u,\ \rts(u) \, \rts(x)\bigr)$; so $x
+  \perp^{\rts} u$ exactly when $\Frts\bigl(\iota(x) \circ
+  \iota(u)\bigr)$.
+\item $\iota$ preserves sums, identities, symmetries and transposes. For
+  genuine $f$ and $g$, $\iota(f + g) = \iota(f) \otimes \iota(g)$ when $f$
+  and $g$ lie on disjoint interfaces; $\iota(w) = (w, \emptyconf)$ for the
+  structure maps $w$; $\iota(w \circ f \circ w') = \iota(w) \circ \iota(f)
+  \circ \iota(w')$ for identities and symmetries $w$ and $w'$; and, for
+  $f \colon R \to S$ and a genuine point $v$ of $S^*$, with their
+  transposes $\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*}) \colon R
+  \otimes S^* \to I$ and $\mathrm{cap}_S \circ (\mathrm{id}_S + v) \colon
+  S \to I$,
+  \begin{leftdisplay}
+  &\iota\bigl(\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*})\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(f + \mathrm{id}_{S^*}),\\
+  &\iota\bigl(\mathrm{cap}_S \circ (\mathrm{id}_S + v)\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(\mathrm{id}_S + v).
+  \end{leftdisplay}
+  It does not preserve composition: on $R = \{\sy a\}$, for the point $u =
+  [\sy a^+(y), \sy r(y)]$ and the test $x = [\sy a^-(c_0)]$ of
+  Section~\ref{sec:measurement},
+  \begin{leftdisplay}
+  \iota(x) \circ \iota(u) = \bigl([\sy r(c_0)],\ [\sy r(y)]\bigr) \ne
+    \bigl([\sy r(c_0)],\ [\sy r(c_0)]\bigr) = \iota(x \circ u).
+  \end{leftdisplay}
+  Nor does it preserve composition with every structure map, and this is
+  the same failure. Let $x' := [\sy b^-(c_0)]$ be $x$ read as a point of
+  $R^*$ on a copy $\sy b$ of $\sy a$. The cap $\mathrm{cap}_R = [\sy
+  a^-(z), \sy b^+(z)]$ links the two literals of the genuine point $u + x'$
+  of $R \otimes R^*$, and $\mathrm{cap}_R \circ (u + x') = \mathrm{cap}_R
+  \circ (\mathrm{id}_R + x') \circ u = x \circ u$; so
+  \begin{leftdisplay}
+  \iota(\mathrm{cap}_R) \circ \iota(u + x') = \iota(x) \circ \iota(u) \ne
+    \iota(x \circ u) = \iota\bigl(\mathrm{cap}_R \circ (u + x')\bigr).
+  \end{leftdisplay}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{observation:app-recording}) uses that $\Lz$ is
+commutative: then $\mathbf{B}\Lz$ is a strict symmetric monoidal category,
+with the product as its tensor, and it is compact closed, so the product
+$\Progr$ is too. So the test is a focus on the scalars of $\Progr$, read on
+encodings that do not preserve composition. Is that forced? It is. Let
+$C$ be a compact closed category whose tensor is strictly associative and
+unital, with an object $\widetilde R$ for each interface $R$, such that
+$\widetilde{R \otimes S} = \widetilde R \otimes \widetilde S$,
+$\widetilde I = I$ and $\widetilde{R^*} = (\widetilde R)^*$. Let $\iota$
+send each genuine series of $\Prog(R, S)$ to a morphism $\widetilde R \to
+\widetilde S$ of $C$, and let $F$ be a predicate on the scalars of $C$,
+such that
+\begin{enumerate}
+\item[(E1)] $\iota(f + g) = \iota(f) \otimes \iota(g)$ for $f$ and $g$ on
+  disjoint interfaces;
+\item[(E2)] $\iota$ sends the identities, symmetries, cups and caps of
+  $\Prog$, and $\zs = \mathrm{id}_I$, to those of $C$; $\iota(w \circ f
+  \circ w') = \iota(w) \circ \iota(f) \circ \iota(w')$ for genuine $f$ and
+  identities or symmetries $w$ and $w'$; and $\iota$ preserves transposes,
+  \begin{leftdisplay}
+  &\iota\bigl(\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*})\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(f + \mathrm{id}_{S^*}),\\
+  &\iota\bigl(\mathrm{cap}_S \circ (\mathrm{id}_S + v)\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(\mathrm{id}_S + v),
+  \end{leftdisplay}
+  for genuine $f \colon R \to S$ and genuine points $v$ of $S^*$;
+\item[(E3)] $F\bigl(\iota(x) \circ \iota(u)\bigr)$ exactly when $x
+  \perp^{\rts} u$, for every genuine point $u$ and genuine test $x$ of
+  every interface.
+\end{enumerate}
+We take $C$ strict, with the objects $\widetilde R$ respecting tensors and
+duals on the nose, so that (E1) and (E2) are equations between morphisms;
+for a host that is not strict they are read up to the canonical
+isomorphisms. By Theorem~\ref{observation:thm-recording}, $\Progr$ with
+$\iota$ and $\Frts$ is such a category. (E2) asks $\iota$ to commute only
+with composition by identities and symmetries and with transposes, and it
+could not ask this of composition by every structure map: for the point
+$u + x'$ of Theorem~\ref{observation:thm-recording}(3), whose two
+literals $\mathrm{cap}_R$ links, (E1), (E2) and the functoriality of the
+tensor of $C$ give $\iota(\mathrm{cap}_R) \circ \iota(u + x') = \iota(x) \circ
+\iota(u)$, which is not $\iota(\mathrm{cap}_R \circ (u + x')) = \iota(x
+\circ u)$, by Theorem~\ref{observation:thm-forced}(1).
+
+\begin{theorem}[Recording is forced]\label{observation:thm-forced}
+Under \textup{(E1)}--\textup{(E3)}:
+\begin{enumerate}
+\item $\iota$ does not preserve composition: for the point $u$ and the
+  test $x$ of Section~\ref{sec:measurement}, $\iota(x) \circ \iota(u) \ne
+  \iota(x \circ u)$, although $x \circ u$ is genuine;
+\item for genuine $u \colon I \to R$, $f \colon R \to S$ and $y \colon S
+  \to I$,
+  \begin{leftdisplay}
+  F\bigl(\iota(y) \circ \iota(f) \circ \iota(u)\bigr) \iff y \circ f
+    \circ u = \rts(u) \, \rts(f) \, \rts(y).
+  \end{leftdisplay}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+By~(2), whether $\iota(f) \circ \iota(u)$ passes the encoded test
+$\iota(y)$ depends on $\rts(u) \, \rts(f)$, not only on $f \circ u$:
+every such category computes on composites what $\Progr$ computes, the
+outcome together with the roots of the sum before execution. The sentence
+``no focus gives it'' of Section~\ref{sec:measurement} is the case $C =
+\Prog$, with $\iota$ the inclusion, which satisfies (E1) and (E2) and
+preserves composition. The proof (Appendix~\ref{observation:app-recording})
+folds the test $y$ into a point of $S^*$ and $f$ into a test of $R \otimes
+S^*$; staging, the transposes of (E2) and the functoriality of the tensor
+of $C$ then give~(2), which uses one cap and no symmetry. Part~(1) uses
+only (E3) and $\iota(\zs) = \mathrm{id}_I$, with the test $\zs$ of $I$,
+so it holds in every category and at every focus.
+
+The records can also be kept inside $\Prog$, as clauses that take part in
+no link. Fix a symbol $\ksym \ne \nil$, the \emph{record symbol}, and call
+a series or a configuration \emph{record-free} when $\ksym$ occurs in none
+of its clauses. A configuration $K$ in $\Lz$ has \emph{components}: join
+two of its positions when their terms share a variable, and take the
+configurations of the connected parts. They are determined up to
+variants, and $K$ is their product; so $\Lz$ is the free commutative
+monoid on the \emph{connected} configurations without literals, those
+with one component, up to variants (\compII, Proposition ``Polynomial
+algebras''). For a configuration $c = [t_1, \dots,
+t_n]$ let $c^{\ksym} := [\ksym(t_1), \dots, \ksym(t_n)]$, and for $K$ in
+$\Lz$ with the components $c_1, \dots, c_k$ let
+\begin{leftdisplay}
+&\rec(K) := c_1^{\ksym} + \dots + c_k^{\ksym}, \qquad a_K := K + \rec(K),
+  \qquad \hat\sigma := \sigma + \rec\bigl(\rts(\sigma)\bigr),\\
+&\Frec(s) := (K : \Lz) \times (K \text{ is record-free and } s = a_K).
+\end{leftdisplay}
+The \emph{record} $\rec(K)$ is a scalar whose clauses contain $\ksym$,
+with integer weights; for instance $\rec([\nil, \nil]) = 2\,[\ksym(\nil)]$
+and $\rec([\sy r(y), \sy r(y')]) = 2\,[\ksym(\sy r(y))]$, while the
+configuration $[\sy r(y), \sy r(y)]$ is connected and $\rec([\sy r(y), \sy
+r(y)]) = [\ksym(\sy r(y)), \ksym(\sy r(y))]$. The series $\hat\sigma$ is
+the \emph{recorded series}
+of a genuine series $\sigma$, and $\Frec$, a predicate on the scalars, is
+a focus. Write $\Progr_0$ for the morphisms $(f, K)$ of $\Progr$ with $f$
+and $K$ record-free.
+
+\begin{theorem}[Recording inside $\Prog$]\label{observation:thm-rec}
+\leavevmode
+\begin{enumerate}
+\item Execution keeps series record-free, so $\Progr_0$ is a compact
+  closed subcategory of $\Progr$; and $\rec$ is an injective monoid map
+  from the record-free configurations in $\Lz$, under the product, to the
+  scalars, under the sum.
+\item $\mathrm{Rec}(f, K) := f + \rec(K)$ is a faithful strict symmetric
+  monoidal functor $\Progr_0 \to \Prog$, from record-free morphisms to
+  series that may contain $\ksym$, that sends structure maps to
+  structure maps, and $\Frts(s, K) \iff \Frec\bigl(\mathrm{Rec}(s,
+  K)\bigr)$ for the scalars $(s, K)$ of $\Progr_0$.
+\item For a genuine record-free point $u$ and test $x$ of $R$,
+  \begin{leftdisplay}
+  \hat x \circ \hat u = x \circ u + \rec\bigl(\rts(u) \, \rts(x)\bigr),
+    \qquad x \perp^{\rts} u \iff \Frec(\hat x \circ \hat u).
+  \end{leftdisplay}
+\item On record-free scalars, $\Frec$ is $\Fe$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{observation:app-recording}) rests on two facts: a
+principal unifier of record-free equations introduces no $\ksym$, and a
+scalar added to a morphism passes through composition
+(Lemma~\ref{interfaces:lem-scalars}(3)). So three readings of the third
+test must be kept apart. No focus gives it on the points themselves
+(Section~\ref{sec:measurement}). The focus $\Frec$ gives it on the
+recorded series, reading $\hat x \circ \hat u$ in place of $x \circ u$;
+and for record-free series without plain terms, such as the series of
+the proof nets of Section~\ref{sec:proofs}, recording changes nothing,
+$\hat\sigma = \sigma$. And recording is forced: like $\iota$, the encoding
+$\sigma \mapsto \hat\sigma = \mathrm{Rec}(\iota(\sigma))$ does not
+preserve composition, as $\hat x \circ \hat u = [\sy r(c_0)] + [\ksym(\sy
+r(y))]$ for the point $u$ and the test $x$ of
+Section~\ref{sec:measurement}, while $\widehat{x \circ u} = [\sy r(c_0)]
++ [\ksym(\sy r(c_0))]$; what is a functor is $\mathrm{Rec}$, which keeps a
+record beside a morphism. As $\Frec$ is a focus, the constructions of the
+rest of the paper apply to it: Proposition~\ref{prop:classes} places it in
+the third class of foci, and Section~\ref{proofs:sec:rec} studies its
+types.
 
 % ---------------------------------------------------------------------------
 \subsection{Polars and closure}\label{sec:polars}
@@ -308,8 +621,14 @@ tests.
 % Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects,
 % Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot,
 % Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and
-% Contraction.Logic.Focus.polar_iInter, at main d26d58cd; by hand: Prog at 1
-% as an instance, Theorem thm:prog
+% Contraction.Logic.Focus.polar_iInter; at 1, in one set of symbols, (2),
+% Contraction.AtOne.polarOn_closureOn, with the closure idempotent,
+% Contraction.AtOne.closureOn_closureOn, and the polars and closures of Prog
+% at 1 as those of this theory, Contraction.AtOne.image_polar,
+% Contraction.AtOne.image_testPolar, Contraction.AtOne.image_closure and
+% Contraction.AtOne.image_testClosure, with Prog at 1 as an instance, the
+% category Contraction.AtOne.CalculusProg of the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2
 
 These are the facts of any Galois connection (Appendix~\ref{app:polars}).
 A join can be larger than the ``or'' of its arguments
@@ -344,8 +663,13 @@ and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 % Contraction.Logic.Focus.mapsTo_testPolar_iff_closure and
 % Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure, and the last
 % sentence, Contraction.Logic.Focus.mapsTo_closure and
-% Contraction.Logic.Focus.mapsTo_testClosure, at main d26d58cd; by hand: Prog
-% at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.Focus.mapsTo_testClosure; at 1, in one set of symbols, for
+% a series that executes part of the interface of its input, the first
+% sentence, Contraction.AtOne.execution_transpose, and that f maps cl(U) into
+% a closed V when it maps U into V, Contraction.AtOne.polarOn_transfer, with
+% Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the
+% sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
 
 By staging, both sides of the identity are the scalar $(u + f + y)_{R
 \cup S}$: transfer is staging seen through a focus, as
@@ -401,9 +725,17 @@ $R$, $S$ and $Q$.
 % Contraction.Logic.Focus.tensor_closure_iUnion_right and
 % Contraction.Logic.Focus.tensor_mono, and that the par is monotone,
 % Contraction.Logic.Focus.par_mono; and (4)
-% Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par,
-% at main d26d58cd; by hand: that the par preserves meets in (3), proof in the
-% paper, and Prog at 1 as an instance, Theorem thm:prog
+% Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par;
+% at 1, in one set of symbols, (1), stability, on disjoint interfaces,
+% Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1
+% and their polars as those of this theory, Contraction.AtOne.image_tensor,
+% Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and
+% Contraction.AtOne.image_polar_par, with Prog at 1 as an instance, the
+% braided monoidal category Contraction.AtOne.CalculusProg of the sorted series
+% at 1, Contraction.AtOne.SortedSeries.executionRules and
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
+% that the par preserves meets in (3), proof in the paper, and reading this
+% category as Prog at 1, Theorem thm:prog
 
 Stability is transfer (T$'$) along the morphisms $u \otimes
 \mathrm{id}_S \colon S \to R \otimes S$, which send a point $v$ to $u +
@@ -490,9 +822,11 @@ Let $(M, +, 0)$ be a commutative monoid and $\foc$ a predicate on $M$.
 % Contraction.Logic.MonoidFocus.nat_even_counterexample, (4)
 % Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of
 % a category with a focus and a scalar that absorbs on both sides, in place of
-% Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, at main
-% d26d58cd; by hand: Prog at 1 as an instance in (5), Theorem thm:prog and
-% Lemma interfaces:lem-scalars
+% Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, with Prog at
+% 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted
+% series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
+% 01d262a2; by hand: reading this category as Prog at 1 in (5), Theorem
+% thm:prog and Lemma interfaces:lem-scalars
 
 \begin{proof}
 (1) $0$ is absorbed, and if $c$ and $d$ are absorbed and $\foc(s)$, then
@@ -553,8 +887,11 @@ Fix a focus $\foc$.
 % Contraction.Logic.Focus.id_mem_polar_sums_iff and
 % Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4)
 % Contraction.Logic.Focus.absorbed_of_closed_under_sums and
-% Contraction.Logic.Focus.polar_sums_eq_empty, at main d26d58cd; by hand: Prog
-% at 1 as an instance, Theorem thm:prog and Lemma interfaces:lem-scalars
+% Contraction.Logic.Focus.polar_sums_eq_empty, with Prog at 1 as an instance,
+% the category Contraction.AtOne.CalculusProg of the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
+% reading this category as Prog at 1, Theorem thm:prog and Lemma
+% interfaces:lem-scalars
 
 Each item unfolds the definitions on $I$, where $x \circ u = u + x$: for
 instance, $\pol(\foc)(c)$ says that $\foc(s + c)$ for every accepted $s$,
@@ -587,8 +924,9 @@ M_E(\foc) := \sup \{t(E) : \foc(t)\} < \infty, \qquad \text{with } \sup
 \end{leftdisplay}
 \end{definition}
 
-Besides the five foci, two more serve as witnesses in the third class
-below. They are predicates on the scalars, hence foci:
+Besides the five foci and the focus $\Frec$ of
+Section~\ref{observation:recording}, two more serve as witnesses in the
+third class below. They are predicates on the scalars, hence foci:
 \begin{leftdisplay}
 &\foc_+(s) := (s = n \emptyconf \text{ for an integer } n \ge 1) \orp (s
   = [\nil]),\\
@@ -610,11 +948,34 @@ Two predicates on the scalars describe what $\FGoI$ and $\Fset$ absorb:
   empty focus $\false$, which accepts none, is both. So the foci that
   accept some scalar fall into three disjoint classes: the \emph{bounded}
   foci, the \emph{absorbing} foci, and those that are neither.
-\item The five foci, $\foc_+$ and $\Fpow$ absorb the
+\item The five foci, $\foc_+$, $\Fpow$ and $\Frec$ absorb the
   scalars, and lie in the classes, of Table~\ref{observation:table}.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, on the scalars as weights in
+% [0, infinity] on the configurations without literals, (1)
+% Contraction.Logic.Weights.rejects_top_of_not_isAbsorbing, (2)
+% Contraction.Logic.Weights.not_isBounded_of_isAbsorbing,
+% Contraction.Logic.Weights.isBounded_false and
+% Contraction.Logic.Weights.isAbsorbing_false, and (3) at the five foci, Fplus
+% and Fpow, Contraction.Logic.Weights.absorbed_finFocus,
+% Contraction.Logic.Weights.absorbed_oneFocus,
+% Contraction.Logic.Weights.absorbed_eFocus,
+% Contraction.Logic.Weights.absorbed_goiFocus,
+% Contraction.Logic.Weights.absorbed_setFocus,
+% Contraction.Logic.Weights.absorbed_plusFocus,
+% Contraction.Logic.Weights.absorbed_powFocus and
+% Contraction.Logic.Weights.classes, and at Frec,
+% Contraction.Logic.Weights.absorbed_recFocus,
+% Contraction.Logic.Weights.not_isBounded_recFocus and
+% Contraction.Logic.Weights.recFocus_classes, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_absorbed and
+% Contraction.AtOne.recFocusAtOne_classes; and (1) for a category with a
+% focus, when s_infinity is not the zero series,
+% Contraction.Logic.Focus.not_and_satisfiesU0_of_not_isAbsorbing, and for Prog
+% over any model of the rules,
+% Contraction.Logic.Prog.not_and_satisfiesU0_of_not_isAbsorbing, at main
+% 01d262a2
 
 \begin{table}[ht]
 \centering
@@ -632,10 +993,13 @@ $\foc_+$ & $s = n \emptyconf$, $n \ge 1$, or $s = [\nil]$ & $\eqto{\zs}$ &
   neither\\
 $\Fpow$ & $s = 2^n \emptyconf$, $n \ge 0$ &
   $\eqto{\zs}$ & neither\\
+$\Frec$ & $s = K + \rec(K)$, $K$ record-free & $\eqto{\zs}$ &
+  neither\\
 \bottomrule
 \end{tabular}
-\caption{Seven foci, the scalars that each absorbs, and their classes
-(Proposition~\ref{prop:classes}); $n$ is an integer.}
+\caption{Eight foci, the scalars that each absorbs, and their classes
+(Proposition~\ref{prop:classes}); $n$ is an integer, and $K$ a
+configuration without literals.}
 \label{observation:table}
 \end{table}
 
@@ -672,7 +1036,12 @@ Fix a focus $\foc$.
   w$ for every scalar $c$ and fatal $w$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, for a category with a focus,
+% without commutativity, (1) Contraction.Logic.Focus.ObsEquiv.comp, in (2)
+% that it is the largest congruence,
+% Contraction.Logic.Focus.isCongruence_obsEquiv and
+% Contraction.Logic.Focus.IsCongruence.obsEquiv, and (3)
+% Contraction.Logic.Focus.mem_fatal_of_closure_eq_univ, at main 01d262a2
 
 \begin{proof}
 (1) A test $y$ passes $f \circ u$ exactly when $y \circ f$ passes $u$
@@ -711,8 +1080,8 @@ are made of classes. At the five foci they can all be listed.
   the fatal class, with the polar $\false$. The closed predicates are
   $\true$ and the meets of the polars of the classes.
 \item At every focus that rejects $\zs$ and absorbs no scalar other than
-  $\zs$, such as $\Fe$, $\Fone$, $\foc_+$ and
-  $\Fpow$, the closed predicates $\eqto{\zs}$ and
+  $\zs$, such as $\Fe$, $\Fone$, $\foc_+$, $\Fpow$ and $\Frec$, the
+  closed predicates $\eqto{\zs}$ and
   $\foc$ on $I$ have the join $\true$, and ``$\eqto{\zs} \orp \foc$'' is
   not closed.
 \item At $\Ffin$, $\FGoI$ and $\Fset$, the closed predicates on $I$ form a
@@ -720,7 +1089,22 @@ are made of classes. At the five foci they can all be listed.
   closed predicates $U_i$ on $I$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, (1) for Prog over any model
+% of the rules and a scalar that absorbs every scalar,
+% Contraction.Logic.Prog.tfae_isClosed_empty, at the five foci, Fplus and
+% Fpow, Contraction.Logic.Prog.sevenFoci, at Frec,
+% Contraction.Logic.Prog.recFocus_empty_closed, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_empty_closed; in (2) the first claim, over
+% commuting scalars,
+% Contraction.Logic.Focus.isClosed_iff_isTestClosed_of_comm; and (3) over
+% commuting, zero-sum-free and nontrivial scalars,
+% Contraction.Logic.Focus.closure_union_eq_univ,
+% Contraction.Logic.Focus.not_isClosed_union and
+% Contraction.Logic.Prog.not_isClosed_union, at Fe, F1, Fplus and Fpow,
+% Contraction.Logic.Prog.fourFoci, at Frec,
+% Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1,
+% Contraction.AtOne.recFocusAtOne_union_not_closed; the rest of (2), with the
+% table observation:table-closed, and (4) are not in Lean, at main 01d262a2
 
 \begin{table}[ht]
 \centering

@@ -1,0 +1,5 @@
+pairs {11,12,13,21,24,32,43}, m = 3: 0 placements, excluded; reasons []
+pairs {11,12,13,21,24,32,43}, m = 4: 8 placements, excluded; reasons [('potentials', 8), ('survivor', 24)]
+all placements on 3 and on 4 tests excluded
+control: {11,12,13,21,24,32,43}, m = 5: 5292 placements, open at placement 0
+control: the hexagon, m = 5: 125 placements, open at placement 0

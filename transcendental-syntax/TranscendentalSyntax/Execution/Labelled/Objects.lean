@@ -12,7 +12,7 @@ with the empty object as unit, up to reindexing.
   labelled clause to a variant, and the two objects have the same obligations. Both are
   equivalences (`refl`, `symm`, `trans`), and the same counts give the same clauses
   (`EnrichedObject.SameCounts.sameClauses`). An isomorphism (`EnrichedObject.Isomorphic`), whose
-  supports are equal, gives the same counts (`EnrichedObject.Isomorphic.sameCounts`).
+  extra obligations are equal, gives the same counts (`EnrichedObject.Isomorphic.sameCounts`).
 * **Union.** `EnrichedObject.union_comm`, `EnrichedObject.union_assoc`,
   `EnrichedObject.empty_union` and `EnrichedObject.union_empty` write `X ⊎ Y`, `(X ⊎ Y) ⊎ Z`,
   `∅ ⊎ X` and `X ⊎ ∅` as reindexings, along bijections, of `Y ⊎ X`, `X ⊎ (Y ⊎ Z)` and `X`.
@@ -170,8 +170,8 @@ theorem trans (h : X.Isomorphic Y) (h' : Y.Isomorphic Z) : X.Isomorphic Z := by
   obtain ⟨i, rfl⟩ := hsurj j
   exact ⟨i, rfl⟩
 
-/-- Isomorphic objects have the same counts: equal supports and labels carried to variants give
-the same obligations. -/
+/-- Isomorphic objects have the same counts: equal extra obligations and labels carried to
+variants give the same obligations. -/
 theorem sameCounts (h : X.Isomorphic Y) : X.SameCounts Y := by
   obtain ⟨f, hinj, hsurj, hv, hs⟩ := h
   refine ⟨f, hinj, hsurj, hv, fun a => ?_⟩
@@ -192,10 +192,10 @@ end Isomorphic
 
 /-! ## The algebra of union -/
 
-/-- The *empty* enriched object: no clauses and an empty support, the unit of union. -/
+/-- The *empty* enriched object: no clauses and no extra obligation, the unit of union. -/
 def empty : EnrichedObject PEmpty.{u + 1} Symbol where
   clauses := PEmpty.elim
-  support _ := False
+  extraObligations _ := False
 
 /-- The bijection `(ι ⊕ κ) ⊕ ζ → ι ⊕ (κ ⊕ ζ)` that regroups a union of three. -/
 def sumAssoc : (ι ⊕ κ) ⊕ ζ → ι ⊕ (κ ⊕ ζ) :=

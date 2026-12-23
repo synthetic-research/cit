@@ -9,8 +9,8 @@ every programme `P` and symbols `A`, the execution of `ι(P)` on `A` and the exe
 of the residuals are their templates, and, since `ι(Ψ ⊎ T) = ι(Ψ) ⊎ ι(T)`, the execution of
 `ι(Ψ) ⊎ ι(T)` is that of `Ψ ⊎ T`.
 
-* Linkability in `ι(P)` is the requirement of structural maximality
-  (`EnrichedObject.linkable_embed`), so completeness is structural maximality
+* The requirement of `ι(P)` is the requirement of structural maximality
+  (`EnrichedObject.required_embed`), so completeness is structural maximality
   (`EnrichedObject.complete_embed`), and the accepted interactions are the same
   (`EnrichedObject.accepted_embed`).
 * The classes are in bijection by the identity on interactions, for every object equal to
@@ -38,10 +38,10 @@ namespace EnrichedObject
 
 variable {ι κ : Type u}
 
-/-- In `ι(P)`, a literal is linkable on `A` exactly when structural maximality requires it. -/
-theorem linkable_embed {P : ι → Clause Symbol} {A : Symbol → Prop} {a : Literal Symbol} :
-    (embed P).Linkable A a ↔ Completion.maximal.Requires P A a := by
-  unfold Linkable Completion.Requires HasPartner
+/-- In `ι(P)`, a literal is required on `A` exactly when structural maximality requires it. -/
+theorem required_embed {P : ι → Clause Symbol} {A : Symbol → Prop} {a : Literal Symbol} :
+    (embed P).Required A a ↔ Completion.maximal.Requires P A a := by
+  unfold Required Completion.Requires HasPartner
   simp only [obligation_embed]
   constructor
   · rintro ⟨hA, b, ⟨i, hb⟩, hab⟩
@@ -55,7 +55,7 @@ theorem complete_embed {P : ι → Clause Symbol} {A : Symbol → Prop} {δ : In
     (embed P).Complete A δ ↔ δ.Complete P A .maximal := by
   unfold Complete Interaction.Complete
   rw [embed_labels]
-  simp only [linkable_embed]
+  simp only [required_embed]
 
 /-- **The interactions of `ι(P)`.** An interaction is accepted over `ι(P)` exactly when it is
 accepted over `P` with structural maximality. -/

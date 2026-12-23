@@ -1,0 +1,7 @@
+connected relations with 1..6 pairs: [1, 1, 2, 4, 7, 17]
+cover number 3 or more: only the hexagon and T_3, with six pairs and the cover number 3; 24 trees, each with the cover number at most 2
+hexagon: no feasible set of three pairs or more
+G = {51, 52, 53, 54} with the hexagon: cov 4, and cov 4 for its transpose
+T_5': 15 pairs, cov 5, R_55 = T_5', lb 7; T_5: cov 5, lb 7
+trees: 15 complete trees U_{d,h} (up to 120 pairs) and 300 random trees: the three classes of levels modulo 3 are feasible, and each R_ij is a row and a column
+all checks passed

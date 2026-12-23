@@ -82,7 +82,7 @@ def P : Idx → Clause Sym
 theorem ground (i : Idx) (ρ : Nat → Term Sym) : (P i).subst ρ = P i := by
   cases i <;> rfl
 
-theorem linkableAt (δ : Interaction Idx) : LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt (δ : Interaction Idx) : RequiredAt (fun _ => 0) P all δ := by
   intro i _ k a hk _ _
   cases k with
   | zero => rfl
@@ -98,7 +98,7 @@ theorem accepted : (pair Idx.x Idx.y 0 0).Accepted P all .maximal :=
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     δ.Isomorphic (pair Idx.x Idx.y 0 0) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (single_not_accepted (k := 0) rfl (requires_lit (s := .c) (by decide)
@@ -158,7 +158,7 @@ def P : Idx → Clause Sym
 theorem ground (i : Idx) (ρ : Nat → Term Sym) : (P i).subst ρ = P i := by
   cases i <;> rfl
 
-theorem linkableAt (δ : Interaction Idx) : LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt (δ : Interaction Idx) : RequiredAt (fun _ => 0) P all δ := by
   intro i _ k a hk _ _
   cases k with
   | zero => rfl
@@ -191,7 +191,7 @@ theorem accepted_pair {j : Idx} (hj : P j = [neg .c]) :
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · exfalso
     cases i
@@ -320,7 +320,7 @@ theorem noPartner_G {k : Nat} {a : Literal Sym} (hk : G[k]? = some (.literal a))
   rcases k with _ | _ | k <;> simp [G, pos] at hk <;> subst hk <;>
     exact not_hasPartner lits mem_lits (by decide)
 
-theorem linkableAt (δ : Interaction Idx) : LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt (δ : Interaction Idx) : RequiredAt (fun _ => 0) P all δ := by
   intro i _ k a hk _ hpart
   cases k with
   | zero => rfl
@@ -373,7 +373,7 @@ theorem accepted (k : Cls) : (classes k).Accepted P all .maximal := by
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (single_not_accepted (k := 0) rfl (requires_lit (s := .c) (by decide)
@@ -456,7 +456,7 @@ theorem noPartner_G {k : Nat} {a : Literal Sym} (hk : G[k]? = some (.literal a))
   rcases k with _ | _ | k <;> simp [G, pos] at hk <;> subst hk <;>
     exact not_hasPartner lits mem_lits (by decide)
 
-theorem linkableAt (δ : Interaction Idx) : LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt (δ : Interaction Idx) : RequiredAt (fun _ => 0) P all δ := by
   intro i _ k a hk _ hpart
   cases k with
   | zero => rfl
@@ -495,7 +495,7 @@ theorem accepted (k : Cls) : (classes k).Accepted P all .maximal := by
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (single_not_accepted (k := 0) rfl (requires_lit (s := .c) (by decide)
@@ -586,7 +586,7 @@ def res : Cls → Clause Sym
 theorem exhaustive (δ : Interaction (Unit ⊕ Right.Cls)) (h : δ.Accepted Q all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
   rcases h.admissible.single_or_pair (fun _ => 0)
-      (linkableAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
+      (requiredAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · rcases i with ⟨⟩ | k
     · exact ⟨.lone, ⟨Iso.refl _⟩⟩
@@ -703,7 +703,7 @@ def classes : Cls → Interaction (Unit ⊕ Three.Cls)
 theorem exhaustive (δ : Interaction (Unit ⊕ Three.Cls)) (h : δ.Accepted Q all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
   rcases h.admissible.single_or_pair (fun _ => 0)
-      (linkableAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
+      (requiredAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · rcases i with ⟨⟩ | k
     · exact ⟨.inert, ⟨Iso.refl _⟩⟩

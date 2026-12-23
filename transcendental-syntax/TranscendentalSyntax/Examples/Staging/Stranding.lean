@@ -100,7 +100,7 @@ theorem closed_not_complete : ¬ (single ()).Complete P onlyC .closed :=
 /-- **No class under closure on `c`**: `+c` must be linked, and it has no partner in `Ψ`. -/
 theorem closed_not_accepted (δ : Interaction Unit) : ¬ δ.Accepted P onlyC .closed := by
   intro h
-  rcases h.admissible.single_or_pair (fun _ => 0) (linkableAt_of_no_partner _ noPartner) with
+  rcases h.admissible.single_or_pair (fun _ => 0) (requiredAt_of_no_partner _ noPartner) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     exact closed_not_complete h.complete
@@ -171,7 +171,7 @@ theorem noPartner (i : Unit ⊕ Empty) (k : Nat) (a : Literal Sym)
 /-- **No class**: `−c` must be linked, and it has no partner. -/
 theorem not_accepted (δ : Interaction (Unit ⊕ Empty)) : ¬ δ.Accepted Q onlyC .closed := by
   intro h
-  rcases h.admissible.single_or_pair (fun _ => 0) (linkableAt_of_no_partner _ noPartner) with
+  rcases h.admissible.single_or_pair (fun _ => 0) (requiredAt_of_no_partner _ noPartner) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · rcases i with ⟨⟩ | e
     · exact absurd h (single_not_accepted (k := 0) (a := lit .neg .c) rfl rfl)

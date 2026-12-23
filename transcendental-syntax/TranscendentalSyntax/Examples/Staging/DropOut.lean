@@ -101,8 +101,8 @@ theorem not_mem_k {δ : Interaction Idx} (h : δ.Accepted P all .maximal) : Idx.
   fun hk => stuckClause_not_mem_instances_maximal (by decide) trivial
     (only_k fun i => by cases i <;> simp [P]) h.admissible h.complete _ hk rfl
 
-theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
-    LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
+    RequiredAt (fun _ => 0) P all δ := by
   intro i hi k a hka _ hpart
   cases i
   · rcases k with _ | k
@@ -114,7 +114,7 @@ theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
 /-- Every accepted interaction is `G` alone. -/
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     δ.Isomorphic (single .g) := by
-  rcases h.admissible.single_or_pair _ (linkableAt (not_mem_k h)) with
+  rcases h.admissible.single_or_pair _ (requiredAt (not_mem_k h)) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (single_not_accepted (k := 0) rfl (requires_lit (s := .e) (by decide)
@@ -167,8 +167,8 @@ theorem not_mem_k {δ : Interaction Idx} (h : δ.Accepted P all .maximal) : Idx.
   fun hk => stuckClause_not_mem_instances_maximal (by decide) trivial
     (only_k fun i => by cases i <;> simp [P]) h.admissible h.complete _ hk rfl
 
-theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
-    LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
+    RequiredAt (fun _ => 0) P all δ := by
   intro i hi k a hka _ hpart
   cases i
   · exact absurd hi hk
@@ -177,7 +177,7 @@ theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
 /-- Every accepted interaction is `G` alone. -/
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     δ.Isomorphic (single .g) := by
-  rcases h.admissible.single_or_pair _ (linkableAt (not_mem_k h)) with
+  rcases h.admissible.single_or_pair _ (requiredAt (not_mem_k h)) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     · exact absurd (List.mem_singleton_self _) (not_mem_k h)
@@ -254,7 +254,7 @@ theorem accepted (k : Cls) : (classes k).Accepted Q all .maximal := by
 theorem exhaustive (δ : Interaction (Unit ⊕ Unit)) (h : δ.Accepted Q all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
   rcases h.admissible.single_or_pair (fun _ => 0)
-      (linkableAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
+      (requiredAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i with
     | inl u => exact ⟨.lone, ⟨Iso.refl _⟩⟩
@@ -331,8 +331,8 @@ theorem not_mem_k {δ : Interaction Idx} (h : δ.Accepted P all .maximal) : Idx.
   fun hk => stuckClause_not_mem_instances_maximal (by decide) trivial
     (only_k fun i => by cases i <;> simp [P]) h.admissible h.complete _ hk rfl
 
-theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
-    LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
+    RequiredAt (fun _ => 0) P all δ := by
   intro i hi k a hka _ _
   cases i
   · rcases k with _ | k
@@ -343,7 +343,7 @@ theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
 /-- **No class**: `[−e]` needs the `+e` of `K`, which is stuck. -/
 theorem not_accepted (δ : Interaction Idx) : ¬ δ.Accepted P all .maximal := by
   intro h
-  rcases h.admissible.single_or_pair _ (linkableAt (not_mem_k h)) with
+  rcases h.admissible.single_or_pair _ (requiredAt (not_mem_k h)) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     · exact single_not_accepted (k := 0) rfl (requires_lit (s := .e) (by decide)
