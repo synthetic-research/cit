@@ -1663,82 +1663,17 @@ Finally, the $\eta$-long $\beta$-normal terms $\beta\eta$-equal to $t$ and
 to $t'$ have one series, by the first half, so they are equal, and $t
 =_{\beta\eta} t'$. \qed
 
-\paragraph{Proof of Lemma~\ref{proofs:lem:polarised}.}
-By induction on the proof; the formulas of its premises are again outputs
-and inputs, as the subformulas of outputs and inputs are. An axiom $\vdash
-\alpha^*, \alpha$ has one output, and $x : \alpha \vdash x : \alpha$ has
-its series. A par rule ends with $G \tm H$, an output, as no input is a
-par; so $G = A^*$ is an input and $H$ an output. By induction $H$ is the
-only output of the premise $\vdash \Theta', A^*, H$, which has a term
-$\Gamma', x : A \vdash s : H$; so $\vdash \Theta', A^* \tm H$ has one
-output, and $\lambda x.\, s$ has the series of $s$, by~(E2), and the par
-rule keeps the linking. A tensor rule ends with $G \tp H$, an input, as no
-output is a tensor; so $G = C$ is an output and $H = D^*$ an input, for
-types $C$ and $D$, and $C \tp D^*$ is the dual of $C \multimap D$. The
-premise $\vdash \Theta_1, C$ has the output $C$, so $\Theta_1$ consists of
-inputs, and it has a term $\Gamma_1 \vdash u : C$; the premise $\vdash
-\Theta_2, D^*$ has one output $E$, in $\Theta_2$, and a term $\Gamma_2, y :
-D \vdash s : E$. So the conclusion has the one output $E$. With a new
-variable $h : C \multimap D$ for the formula $C \tp D^*$, the term
-$s[h\,u/y]$ has the series $(\lb s \rb + \lb h\,u \rb)_{R_D}$, by
-Theorem~\ref{proofs:thm:linear-terms}(2), where by the spine $\lb h\,u
-\rb$ is $\lb u \rb$, moved to the formula $C$ of $h$, plus the identity
-wires from the formula $D^*$ of $h$ to the conclusion $D$. By the identity
-law, this is $\lb s \rb$, with the formula $D^*$ of $y$ moved to that of
-$h$, plus $\lb u \rb$, moved to the formula $C$ of $h$: the series of the
-linking of the proof, which is the union of the linkings of its premises.
-\qed
-
-\paragraph{Proof of Corollary~\ref{proofs:cor:linear-terms}.}
-Each $\lb t \rb$ is the series of a proof net, by
-Theorem~\ref{proofs:thm:linear-terms}(1), so it is a uniform point in~(1),
-by Theorem~\ref{thm:later}(3) and~(4), and in~(2), by
-Lemma~\ref{lem:nets-uniform}. Conversely, a proof net of $\vdash \Gamma^*,
-B$ is one of the formula $F := A_1^* \tm (\dots \tm (A_n^* \tm B))$, whose
-switching graphs differ only by pendant pars, and $F$ is the type $A_1
-\multimap \dots \multimap A_n \multimap B$. By Danos and Regnier's theorem
-\cite{DanosRegnier1989}, \cite[Thm.~22]{AcclavioMaieli2020}, the proof net
-is the linking of a proof of $\vdash F$ without the mix rule, so by
-Lemma~\ref{proofs:lem:polarised} there is a term $\vdash s : F$ whose
-series is that of the proof net. Then $t := s\,x_1 \dots x_n$ has the
-typing $\Gamma \vdash t : B$, and $\lb t \rb = \lb \lambda x_1. \dots
-\lambda x_n.\, s\,x_1 \dots x_n \rb = \lb s \rb$, by~(E2) and
-Theorem~\ref{proofs:thm:linear-terms}(3), as the abstraction is
-$\eta$-equal to $s$. In~(1) every uniform point is the series of a proof
-net (Theorem~\ref{thm:later}(3) and~(4)), so it is some $\lb t \rb$, and
-the equality of series is Theorem~\ref{proofs:thm:linear-terms}(3).
-
-In~(2) a uniform point that is the series of a linking is the series of a
-mix net (Theorem~\ref{thm:later}(1)), and every mix net of $\vdash
-\Gamma^*, B$ is a proof net. Indeed, a formula with $\ell$ leaves and $b$
-tensors gives a switching graph $\ell - b$ more vertices than edges, as it
-has $\ell - 1$ connectives and keeps both premise edges of each tensor and
-one of each par; and the pairs add one edge for each leaf $\alpha$. So a
-switching graph of a sequent with a linking has $\sum_F (\ell_F - b_F) -
-\sum_F a_F$ more vertices than edges, over its formulas $F$, with $\ell_F$
-leaves, $a_F$ of them atoms, and $b_F$ tensors; as there are as many atoms
-as duals among the leaves, this is $\sum_F (a_F - b_F)$. And $a_F - b_F$ is
-$1$ for an output and $0$ for an input, by induction on $F$, as a par adds
-the counts of its two sides and a tensor subtracts $1$ from their sum. For
-$\vdash \Gamma^*, B$ the number is $1$, so a switching graph that is a
-forest is a tree. \qed
-
 \paragraph{The tensor.}
-In the calculus of Benton, Bierman, de Paiva and Hyland
-\cite{BentonBiermanDePaivaHyland1993}, the terms $t \otimes u$ have the
-type $A \tp B$, for $t : A$ and $u : B$ with disjoint contexts, and the
-terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u$ the type
-$C$, for $t : A \tp B$ and $\Delta, y : A, z : B \vdash u : C$ with $\Delta$
-disjoint from the context of $t$. Let $\alpha$, $\beta$ and $\gamma$ be
-distinct atoms, let $g_0 : (\alpha \tp \beta) \multimap \gamma$ and $g_1 :
-\alpha \tp \beta$ be variables, and consider
-the terms $g_0\,g_1$ and $\mathrm{let}\ g_1\ \mathrm{be}\ y \otimes z\
-\mathrm{in}\ g_0\,(y \otimes z)$ of Section~\ref{proofs:sec:linear}.
+Let $\alpha$, $\beta$ and $\gamma$ be distinct atoms, let $g_0 : (\alpha
+\tp \beta) \multimap \gamma$ and $g_1 : \alpha \tp \beta$ be variables, and
+consider the terms $g_0\,g_1$ and $\mathrm{let}\ g_1\ \mathrm{be}\ y
+\otimes z\ \mathrm{in}\ g_0\,(y \otimes z)$ of
+Section~\ref{proofs:sec:linear}, typed by the rules given there.
 
-\emph{One series.} The nets of the two terms are proof nets, by the
-argument of part~(1) of Theorem~\ref{proofs:thm:linear-terms}: a tensor and
-a cut join two trees, and a par of two formulas of a sequent adds a vertex
-with one edge. Their sequent $\vdash (\alpha \tp \beta) \tp \gamma^*,
+\emph{One series.} The nets of the two terms are proof nets, by
+Theorem~\ref{proofs:thm:tensor-terms}(1), proved below: a tensor and a cut
+join two trees, and a par of two formulas of a sequent adds a vertex with
+one edge. Their sequent $\vdash (\alpha \tp \beta) \tp \gamma^*,
 \alpha^* \tm \beta^*, \gamma$ has, for each of the atoms $\alpha$, $\beta$
 and $\gamma$, one leaf that is the atom and one that is its dual, so it has
 exactly one linking; by Theorem~\ref{proofs:thm:cut-execution}(2), the
@@ -1787,6 +1722,506 @@ g_0\,(y \otimes z)$ denotes $\mathtt{0} \cdot g_0(\varepsilon, (a, b)) =
 (\mathtt{01}, \bullet)$, with $a = b = (\varepsilon, \bullet)$; so these
 laws do not equate the two terms, and the general $\eta$-law fails in the
 model.
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:tensor-terms}: (1), (2) and the first half of~(3).}
+For $\Gamma \vdash t : A$ and $\Delta \vdash u : B$, and for $\Gamma
+\vdash t : A \tp B$ and $\Delta, y : A, z : B \vdash u : C$, with $\Gamma$
+and $\Delta$ disjoint, let the leaves of the conclusion $A \tp B$ of $t$,
+in the second case, share their symbols with those of the formulas $A^*$
+of $y$ and $B^*$ of $z$, and let $R_{A \tp B}$ be the set of these
+symbols. As the leaves of $A \tp B$ are those of $A$ followed by those of
+$B$, it is the union of the set $R_A$ of the symbols at $A^*$ and the set
+$R_B$ of those at $B^*$. Then
+\begin{leftdisplay}
+&\text{(E4)} \ \ \lb t \otimes u \rb = \lb t \rb + \lb u \rb,\\
+&\text{(E5)} \ \ \lb \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
+  \mathrm{in}\ u \rb = (\lb t \rb + \lb u \rb)_{R_{A \tp B}}.
+\end{leftdisplay}
+For~(E4), the series of $\nu_{t \otimes u}$ is $\sigma_{\nu_t} +
+\sigma_{\nu_u}$, and its cut symbols are those of $\nu_t$ and those of
+$\nu_u$, which independent parts~(X3) executes separately. For~(E5), the
+cut symbols are these and $R_{A \tp B}$, and staging~(X2), with $\zs$
+added, and independent parts~(X3) give the claim, as for~(E3).
+
+(1) By induction on $t$, as for Theorem~\ref{proofs:thm:linear-terms}(1),
+with two more cases. A switching graph of $\nu_{t \otimes u}$ is made of
+switching graphs of $\nu_t$ and of $\nu_u$, which are trees, and of the
+tensor, which joins them. In the net of a $\mathrm{let}$, the par of the
+formulas $A^*$ and $B^*$ adds to a switching graph of $\nu_u$ a vertex
+with one edge, and the cut joins the result to a switching graph of
+$\nu_t$. So every switching graph is a tree, and $\lb t \rb$ is the series
+of the normal form $\nu_t^\circ$ of $\nu_t$, a proof net, by
+Theorem~\ref{proofs:thm:cut-execution}(2).
+
+(2) By induction on $t$, as for Theorem~\ref{proofs:thm:linear-terms}(2),
+with two more cases. If $t = s \otimes v$ with $x$ in $s$, then (E4), the
+induction hypothesis and staging~(X2) give $\lb s[u/x] \otimes v \rb =
+(\lb s \rb + \lb u \rb)_{R_A} + \lb v \rb = (\lb t \rb + \lb u
+\rb)_{R_A}$, as $\lb v \rb$ has no literal on $R_A$; and likewise if $x$
+is in $v$. If $t = \mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+v$, with $s$ of the type $C \tp D$, then (E5), the induction hypothesis
+and staging twice give the claim by the computation for $s\,v$, with $R :=
+R_{C \tp D}$ and without $\iota_B$, whether $x$ is in $s$ or in $v$.
+
+(3) First, $\beta\eta$-equal terms have one series. By~(E2) to~(E5) the
+series of a term is computed from those of its immediate subterms, so it
+suffices to check the four laws. Those of linear implication hold by the
+computations in the proof of Theorem~\ref{proofs:thm:linear-terms}(3),
+which use only~(E1) to~(E3), (2), staging and the identity law. For the
+$\beta$-law of the tensor, with $t : A$ and $u : B$, (E5), (E4),
+staging and~(2) twice give
+\begin{leftdisplay}
+\lb \mathrm{let}\ t \otimes u\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w
+  \rb &= (\lb t \rb + \lb u \rb + \lb w \rb)_{R_A \cup R_B}\\
+&= \bigl((\lb w \rb + \lb t \rb)_{R_A} + \lb u \rb\bigr)_{R_B}\\
+&= (\lb w[t/y] \rb + \lb u \rb)_{R_B} = \lb w[t/y][u/z] \rb,
+\end{leftdisplay}
+as $\lb u \rb$ has no literal on $R_A$; and $w[t/y][u/z] = w[t/y, u/z]$.
+For the general $\eta$-law, let $\lb t \rb$ and $\lb w \rb$ share the set
+$S$ of symbols between the conclusion of $t$ and the formula $A^* \tm B^*$
+of $x$, so that $\lb w[t/x] \rb = (\lb t \rb + \lb w \rb)_S$, by~(2), and
+let $\rho$ exchange the symbols of $S$ with new ones, for the formulas
+$A^*$ of $y$ and $B^*$ of $z$. As $\lb y \otimes z \rb = \lb y \rb + \lb z
+\rb$ is a sum of identity wires, (2) and the identity law give $\lb w[y
+\otimes z/x] \rb = \rho\lb w \rb$, so by~(E5) the left side of the law has
+the series $(\rho\lb t \rb + \rho\lb w \rb)_{\rho(S)}$. By relabelling,
+$(\rho\sigma)_{\rho(S)} = \rho(\sigma_S)$, this is $\rho\bigl((\lb t \rb +
+\lb w \rb)_S\bigr) = (\lb t \rb + \lb w \rb)_S$, as the execution removes
+the symbols that $\rho$ moves. \qed
+
+\paragraph{Proof of Lemma~\ref{proofs:lem:polarised}.}
+By induction on the proof; the formulas of its premises are again outputs
+and inputs, as the subformulas of outputs and inputs are. An axiom $\vdash
+\alpha^*, \alpha$ has one output, and $x : \alpha \vdash x : \alpha$ has
+its series. A par rule ends with $G \tm H$. If it is an output, $G = A^*$
+is an input and $H$ an output. By induction $H$ is the only output of the
+premise $\vdash \Theta', A^*, H$, which has a term $\Gamma', x : A \vdash
+s : H$; so $\vdash \Theta', A^* \tm H$ has one output, and $\lambda x.\,
+s$ has the series of $s$, by~(E2), and the par rule keeps the linking. If
+$G \tm H$ is an input, $G = A^*$ and $H = B^*$ are inputs, and $G \tm H$
+is the dual of $A \tp B$. The premise $\vdash \Theta', A^*, B^*$ has one
+output $E$, in $\Theta'$, and a term $\Gamma', y : A, z : B \vdash s : E$;
+so the conclusion has the one output $E$. With a new variable $x : A \tp
+B$ for the formula $A^* \tm B^*$, the term $\mathrm{let}\ x\ \mathrm{be}\
+y \otimes z\ \mathrm{in}\ s$ has the series $(\lb x \rb + \lb s
+\rb)_{R_{A \tp B}}$, by~(E5), which by the identity law is $\lb s \rb$
+with the formulas $A^*$ of $y$ and $B^*$ of $z$ moved to the formula of
+$x$; and the par rule keeps the linking.
+
+A tensor rule ends with $G \tp H$. If it is an output, $G = C$ and $H = D$
+are outputs, for types $C$ and $D$. The premises $\vdash \Theta_1, C$ and
+$\vdash \Theta_2, D$ have the outputs $C$ and $D$, so $\Theta_1$ and
+$\Theta_2$ consist of inputs, and they have terms $\Gamma_1 \vdash u_1 :
+C$ and $\Gamma_2 \vdash u_2 : D$; so the conclusion has the one output $C
+\tp D$, and $u_1 \otimes u_2$ has the series $\lb u_1 \rb + \lb u_2 \rb$,
+by~(E4), that of the union of the linkings of the premises. If $G \tp H$
+is an input, $G = C$ is an output and $H = D^*$ an input, for types $C$
+and $D$, and $C \tp D^*$ is the dual of $C \multimap D$. The premise
+$\vdash \Theta_1, C$ has the output $C$, so $\Theta_1$ consists of inputs,
+and it has a term $\Gamma_1 \vdash u : C$; the premise $\vdash \Theta_2,
+D^*$ has one output $E$, in $\Theta_2$, and a term $\Gamma_2, y : D
+\vdash s : E$. So the conclusion has the one output $E$. With a new
+variable $h : C \multimap D$ for the formula $C \tp D^*$, the term
+$s[h\,u/y]$ has the series $(\lb s \rb + \lb h\,u \rb)_{R_D}$, by
+Theorem~\ref{proofs:thm:tensor-terms}(2), where by the spine, whose proof
+holds for terms with the tensor, $\lb h\,u \rb$ is $\lb u \rb$, moved to
+the formula $C$ of $h$, plus the identity wires from the formula $D^*$ of
+$h$ to the conclusion $D$. By the identity law, this is $\lb s \rb$, with
+the formula $D^*$ of $y$ moved to that of $h$, plus $\lb u \rb$, moved to
+the formula $C$ of $h$: the series of the linking of the proof, which is
+the union of the linkings of its premises. \qed
+
+\paragraph{Proof of Theorem~\ref{proofs:thm:tensor-terms}: the second half of~(3).}
+By~(1), $\lb t \rb$ is the series of the linking $\nu_t^\circ$, which we
+call the \emph{linking} of $t$. As a series is the series of at most one
+linking, $\lb t \rb = \lb t' \rb$ exactly when $t$ and $t'$ have one
+linking, and by the first half of~(3) $\beta\eta$-equal terms do. We show
+that terms of one typing with one linking are $\beta\eta$-equal. Bound
+variables are taken distinct from each other and from the free ones, and
+$\beta\eta$-equality is closed under substitution: if $s =_{\beta\eta}
+s'$, then $s[r/x] =_{\beta\eta} (\lambda x.\, s)\,r =_{\beta\eta}
+(\lambda x.\, s')\,r =_{\beta\eta} s'[r/x]$.
+
+\emph{Floating.} Let $C$ be a term with a hole that binds neither $y$,
+$z$ nor the free variables of $s$, and in which $y$ and $z$ are not free.
+Then
+\begin{leftdisplay}
+&C[\mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w]
+  =_{\beta\eta} \mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+  C[w].
+\end{leftdisplay}
+Indeed, let $W := C[\mathrm{let}\ v\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ w]$, for a new variable $v$. By the general $\eta$-law,
+$\mathrm{let}\ s\ \mathrm{be}\ y' \otimes z'\ \mathrm{in}\ W[y' \otimes
+z'/v]$ equals $W[s/v]$, the left side, as $C$ binds no free variable of
+$s$; and $W[y' \otimes z'/v] =_{\beta\eta} C[w[y'/y, z'/z]] = C[w][y'/y,
+z'/z]$, by the $\beta$-law of the tensor, as $y$ and $z$ are not free in
+$C$. Renaming $y'$ and $z'$ to $y$ and $z$ gives the right side. A
+\emph{block} is a sequence of prefixes $\mathrm{let}\ s_j\ \mathrm{be}\
+y_j \otimes z_j\ \mathrm{in}$, for $j = 1, \dots, k$. Floating its
+$\mathrm{let}$s one at a time, the first first, moves it out of $C$, when
+$C$ binds no variable of the block and none of the $y_j$ and $z_j$ is free
+in $C$.
+
+\emph{Sequent terms.} The proof of Lemma~\ref{proofs:lem:polarised} reads a
+proof without the mix rule of a sequent of outputs and inputs as a term;
+we call these terms \emph{sequent terms}. They are built by five rules,
+one for each kind of rule of the proof: (a)~the axiom gives $x : \alpha
+\vdash x : \alpha$, for an atom $\alpha$; (b)~a par on an output gives
+$\lambda x.\, s$; (c)~a par on an input gives $\mathrm{let}\ x\
+\mathrm{be}\ y \otimes z\ \mathrm{in}\ s$, for a variable $x$; (d)~a
+tensor on an output gives $u_1 \otimes u_2$; and (e)~a tensor on an input,
+with the formula $C \tp D^*$ of a variable $h : C \multimap D$, gives
+$s[h\,u/y]$, for sequent terms $\Gamma_1 \vdash u : C$ and $\Gamma_2, y :
+D \vdash s : E$. A sequent term is meant with the rules that build it,
+which form a proof, so that it has a last rule. By
+Lemma~\ref{proofs:lem:polarised}, the linking of the term is that of the
+proof, a proof net by~(1), which is the union of the linkings of the
+premises of the last rule.
+
+\emph{Splitting.} As in Section~\ref{proofs:sec:cut}, the switching graphs
+of a linking of a list $\Theta$ of formulas are drawn without the pars
+that join the formulas, which hang from one formula each; so a proof net
+of $\Theta$ is a linking whose switching graphs, made of the syntax trees
+of the formulas of $\Theta$ and of an edge for each pair, are trees. For a
+formula $F = G \tp H$ of $\Theta$, let $\Theta_F$ be $\Theta$ with $F$
+replaced by $G$ and $H$. Then $F$ \emph{splits} a linking $\pi$ of
+$\Theta$ when $\Theta_F$ is the union of two lists $\Theta_1 \ni G$ and
+$\Theta_2 \ni H$, its \emph{halves}, such that no pair of $\pi$ joins a
+leaf of $\Theta_1$ to one of $\Theta_2$, and the restrictions of $\pi$ to
+$\Theta_1$ and to $\Theta_2$ are proof nets; the leaves of each half form
+a \emph{side}. If the last rule of a sequent term is~(d) or~(e), its
+formula splits the linking of the term, with the formulas of the two
+premises as halves. Let $\pi$ be a proof net of $\Theta$.
+\begin{itemize}
+\item[(S1)] If $F$ splits $\pi$, then $\Theta_1$ is the list of the
+  formulas of $\Theta_F$ that pairs of $\pi$ join to $G$, through a chain
+  of formulas each with a pair to the next: a switching graph of the
+  restriction of $\pi$ to $\Theta_1$ is connected and passes from one
+  formula to another only along a pair, and no pair leaves $\Theta_1$. So
+  the halves are unique.
+\item[(S2)] Let $G' \tm H'$ be a formula of $\Theta$, and $\Theta'$ the
+  list $\Theta$ with it replaced by $G'$ and $H'$. Then $\pi$ is a proof
+  net of $\Theta'$, as a switching graph of $\Theta'$, with the root of
+  $G' \tm H'$ and its edge to $G'$ added, is a switching graph of $\Theta$
+  in which that root has one edge. So, applied to the half that contains
+  $G' \tm H'$, this shows that a formula $F$ that splits $\pi$ on $\Theta$
+  splits it on $\Theta'$.
+\item[(S3)] Let $F \ne F'$ be formulas that split $\pi$, with $F'$ in the
+  half $\Theta_a$ of the splitting by $F$. Then $F'$ splits the
+  restriction of $\pi$ to $\Theta_a$. Indeed, let $M_1$ and $M_2$ be the
+  halves of the splitting by $F'$, with $F$ in $M_j$, and let $i \ne j$.
+  By~(S1), pairs join the formulas of $M_i$ to the premise of $F'$ in
+  $M_i$, so, with that premise replaced by $F'$, they join them to $F'$
+  in $\Theta_F$; as no pair leaves $\Theta_a$, they lie in $\Theta_a$, and
+  $M_i$ is part of the list $\Theta_a$ with $F'$ replaced by its premises.
+  Let $R$ be the list of its other formulas. Each of them is a formula of
+  $M_j$, or the premise of $F$ in $\Theta_a$, whose leaves are leaves of
+  $F$, in $M_j$; so no pair joins $M_i$ to $R$, and the leaves of $R$ are
+  paired among themselves, as those of $\Theta_a$ and those of $M_i$ are.
+  A switching graph of the restriction to $\Theta_a$ is made of one,
+  $S_i$, of the restriction to $M_i$, which is a tree, one, $S_R$, of the
+  restriction to $R$, and the root of $F'$ with its two edges, one into
+  $S_i$ and one into $S_R$. It is a tree, and no other edge joins $S_i$ to
+  $S_R$, so removing the root of $F'$ leaves two trees, $S_i$ and $S_R$.
+  Hence the restriction to $R$ is a proof net, and $M_i$ and $R$ are the
+  halves of a splitting of the restriction to $\Theta_a$ by $F'$.
+\item[(S4)] If $F$ splits $\pi$, each formula of $\Theta_F$ has all its
+  leaves on one side, and no pair joins the two sides. So if a sequent
+  term $a$ has its pairs among those of $\pi$, and the formulas of its
+  sequent inside formulas of $\Theta_F$, then all the leaves of its
+  sequent lie on one side, as its linking is a proof net, whose switching
+  graphs are connected, so that chains of pairs join any two formulas of
+  its sequent; on the side of $G$ if its sequent contains $G$.
+\end{itemize}
+
+\emph{Expansion and cuts.} Extend the terms $\mathrm{ex}_A(r)$ of the
+proof of Theorem~\ref{proofs:thm:linear-terms}(3) by
+$\mathrm{ex}_{C \tp D}(r) := \mathrm{let}\ r\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ \mathrm{ex}_C(y) \otimes \mathrm{ex}_D(z)$, for new variables
+$y$ and $z$. By induction on $A$, $\mathrm{ex}_A(r) =
+\mathrm{ex}_A(x)[r/x]$; $\mathrm{ex}_A(x)$ is a sequent term for every
+variable $x : A$, by~(e) and~(b), and by~(d) and~(c); and
+$\mathrm{ex}_A(x) =_{\beta\eta} x$, by the $\eta$-law of linear
+implication and the general $\eta$-law of the tensor with $w = x$.
+
+If $\Gamma \vdash s : A$ and $\Delta, x : A \vdash w : C$ are sequent
+terms, with $\Gamma$ and $\Delta$ disjoint, then $w[s/x]$ is
+$\beta\eta$-equal to a sequent term. We argue by induction on the number
+of connectives of $A$, and then on the number of rules of the proofs of $s$
+and $w$. If $w$ is $x$, then $w[s/x] = s$; if $s$ is a variable, $w[s/x]$
+is $w$ renamed. If the last rule of $w$ is not~(c) or~(e) on $x$, the
+substitution enters the premise that contains $x$, as in $\lambda y.\,
+(w'[s/x])$ or $w'[h\,(u[s/x])/y]$; that premise is $\beta\eta$-equal to a
+sequent term, by induction, and the same rule applies. Otherwise, if the
+last rule of $s$ is~(c), $s = \mathrm{let}\ v\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ s'$, then floating, with $C := w[-/x]$, gives $w[s/x]
+=_{\beta\eta} \mathrm{let}\ v\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+w[s'/x]$; if it is~(e), $s = s'[h\,u/y]$, then $w[s/x] =
+(w[s'/x])[h\,u/y]$; in both cases induction applies to $w[s'/x]$, and then
+the same rule. Otherwise the last rule of $s$ is~(b) or~(d), on $A$. If $A
+= A_1 \multimap A_2$, then $s = \lambda y.\, s'$, $w = w'[x\,u/v]$ and
+$w[s/x] =_{\beta\eta} w'[s'[u/y]/v]$; induction applies to $s'[u/y]$, a
+cut on $A_1$, and then to $w'[q/v]$, a cut on $A_2$, for the sequent term
+$q$ that it gives. If $A = A_1 \tp A_2$, then $s = s_1 \otimes s_2$, $w =
+\mathrm{let}\ x\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w'$ and $w[s/x]
+=_{\beta\eta} w'[s_1/y][s_2/z]$, a cut on $A_1$ and then one on $A_2$.
+
+So every term is $\beta\eta$-equal to a sequent term, by induction: $x
+=_{\beta\eta} \mathrm{ex}_A(x)$; $\lambda x.\, t$ and $t \otimes u$ by~(b)
+and~(d); for sequent terms $t$ and $u$ and a new variable $f : A \multimap
+B$, $t\,u = (f\,u)[t/f] =_{\beta\eta} (\mathrm{ex}_B(v)[f\,u/v])[t/f]$, a
+cut against a sequent term, by~(e); and $\mathrm{let}\ s\ \mathrm{be}\ y
+\otimes z\ \mathrm{in}\ t = (\mathrm{let}\ v\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ t)[s/v]$, a cut against a sequent term, by~(c).
+
+\emph{Inversion.} Call a typing $\Delta \vdash P$ \emph{inverted} when $P$
+is not an implication and no variable of $\Delta$ has the type of a
+tensor. Replacing $\Gamma \vdash A \multimap B$ with $\Gamma, x : A \vdash
+B$, and $\Gamma, x : A \tp B \vdash C$ with $\Gamma, y : A, z : B \vdash
+C$, as long as one can, turns a typing $S$ into an inverted typing
+$\mathrm{Inv}(S)$ with the same leaves; each step replaces a formula $G'
+\tm H'$ with $G'$ and $H'$, so the formulas of $\mathrm{Inv}(S)$ lie inside
+those of $S$. Correspondingly, a term $t$ of $S$ is $\beta\eta$-equal to
+$I[t'']$ for a term $t''$ of $\mathrm{Inv}(S)$ with the linking of $t$,
+where $I$ is the context of the matching abstractions and
+$\mathrm{let}$s: $t =_{\beta\eta} \lambda x.\, t\,x$, and $t
+=_{\beta\eta} \mathrm{let}\ x\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ t[y
+\otimes z/x]$ by the general $\eta$-law, while $\lb t\,x \rb$ and $\lb t[y
+\otimes z/x] \rb$ are $\lb t \rb$ with its leaves moved, by the identity
+law. And $t''$ is $\beta\eta$-equal to a sequent term $t'$, with the same
+linking, so $t =_{\beta\eta} I[t']$, and $I[t']$ is a sequent term,
+by~(b) and~(c).
+
+\emph{The key lemma.} Let $S = \Delta \vdash P$ be inverted, $t$ a sequent
+term of $S$ with the linking $\pi$, and $F = G \tp H$ a formula of $\Theta
+:= \Delta^*, P$ that splits $\pi$. Then $t =_{\beta\eta} F(a, b)$ for
+sequent terms $a$ and $b$, where $F(a, b) := a \otimes b$ if $F = P$, and
+$F(a, b) := b[h\,a/z]$ if $F$ is the formula $C \tp D^*$ of a variable $h
+: C \multimap D$; $F(a, b)$ is then a sequent term whose last rule is at
+$F$.
+
+We argue by induction on the number of connectives of $S$. As $S$ is
+inverted, the formulas $G \tp H$ of $\Theta$ are $P$, if it is a tensor,
+and those of the variables whose types are implications, and the last rule
+of $t$ is~(a), (d) or~(e); it is not~(a), as $F$ exists. If it is at $F$,
+there is nothing to prove. In the two other cases the formulas of the
+sequents of the terms $a$ and $b$ that induction gives lie inside formulas
+of $\Theta_F$, as inversion takes formulas inside formulas and leaves $F$
+alone, and their pairs are pairs of $\pi$; so, by~(S4), the leaves of the
+sequent of $a$ lie on the side of $G$, and those of $b$ on that of $H$.
+
+Case~1: $t = t_1 \otimes t_2$, with $P = P_1 \tp P_2$ and $t_i$ a sequent
+term of $S_i = \Delta_i \vdash P_i$, and $F$ is the formula of $h : C
+\multimap D$ in $\Delta_1$, say. As $P$ splits $\pi$, with the formulas of
+$S_1$ and of $S_2$ as halves, $F$ splits the linking of $t_1$, by~(S3).
+By inversion, $t_1 =_{\beta\eta} I[t_1']$ for a sequent term $t_1'$ of
+$\mathrm{Inv}(S_1)$ with the same linking, which $F$ splits, by~(S2); by
+induction, $t_1' =_{\beta\eta} b[h\,a/z]$ for sequent terms $a$ and $b$.
+The goal of $\mathrm{Inv}(S_1)$ is in the sequent of $b$ and inside $P$,
+a formula of $\Theta_F$, so $P$ lies on the side of $D^*$; so do the
+formulas of the variables that $I$ binds, which lie inside $P$, as
+$\Delta_1$ has no variable of the type of a tensor. So none of these
+variables is free in $a$, and $I[b[h\,a/z]] = I[b][h\,a/z]$, with $I[b]$ a
+sequent term. Hence $t =_{\beta\eta} (I[b] \otimes t_2)[h\,a/z] = F(a,
+I[b] \otimes t_2)$.
+
+Case~2: $t = w[g\,r/z']$ for a variable $g : C' \multimap D'$ whose
+formula is not $F$, and sequent terms $r$ of $S_r = \Delta_r \vdash C'$
+and $w$ of $S_w = \Delta_w, z' : D' \vdash P$. The formula of $g$ splits
+$\pi$, with the formulas of $S_r$ and of $S_w$ as halves, and $F$ lies in
+one of them, whose linking it splits, by~(S3). If $F$ lies in the half of
+$S_r$, it is the formula of a variable $h$ of $\Delta_r$, and as in
+Case~1, $r =_{\beta\eta} I[b][h\,a/z]$ for sequent terms $a$ and $b$: the
+goal of $\mathrm{Inv}(S_r)$ and the formulas of the variables that $I$
+binds lie inside $C'$, so inside the formula of $g$, a formula of
+$\Theta_F$, which the goal puts on the side of $D^*$. Then $t
+=_{\beta\eta} (w[g\,I[b]/z'])[h\,a/z] = F(a, w[g\,I[b]/z'])$.
+
+If $F$ lies in the half of $S_w$, inversion decomposes only $z'$, so $w
+=_{\beta\eta} I[w']$ for a block $I$ whose first $\mathrm{let}$, if any,
+decomposes $z'$, and by~(S2) and induction $w' =_{\beta\eta} F(a, b)$ for
+sequent terms $a$ and $b$. If $I$ is empty, $z'$ is free in exactly one
+of $a$ and $b$, and the substitution $[g\,r/z']$ enters it, which stays a
+sequent term, by~(e). Otherwise $t =_{\beta\eta} K[F(a, b)]$ for the block
+$K := I[g\,r/z']$, whose first $\mathrm{let}$ decomposes $g\,r$. The
+formula of $g$ lies on one side, and so do the formulas of the variables
+that $K$ binds and does not decompose, which lie inside it; as these
+variables are free in $F(a, b)$, they are all free in the premise $c$, $a$
+or $b$, on that side, and none is free in the other. Floating moves $K$
+onto $c$: $K[a \otimes b]$ is $\beta\eta$-equal to $K[a] \otimes b$ or to
+$a \otimes K[b]$, and $K[b[h\,a/z]]$ is $\beta\eta$-equal to $b[h\,K[a]/z]$
+or equal to $K[b][h\,a/z]$, with the contexts $[-] \otimes b$, $a \otimes
+[-]$ and $b[h\,[-]/z]$, which bind no variable of $K$ and in which no
+variable of $K$ is free. And $K[c] = I[c][g\,r/z']$ is a sequent term,
+by~(c) and~(e).
+
+\emph{Induction.} Let $t$ and $t'$ be terms of a typing $S$ with one
+linking; we show $t =_{\beta\eta} t'$ by induction on the number of
+connectives of $S$. If $S$ is $\Gamma \vdash A \multimap B$, then $t
+=_{\beta\eta} \lambda x.\, t\,x$ and $t' =_{\beta\eta} \lambda x.\,
+t'\,x$, where $t\,x$ and $t'\,x$ have one linking, by the identity law,
+and a typing with one connective less, so $t\,x =_{\beta\eta} t'\,x$ by
+induction. If a variable $x$ of $S$ has the type $A \tp B$, then likewise
+$t =_{\beta\eta} \mathrm{let}\ x\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+t[y \otimes z/x]$, and the same for $t'$. If $S$ is inverted, $t$ and $t'$
+are $\beta\eta$-equal to sequent terms $\hat t$ and $\hat t'$ with one
+linking $\pi$. If $\hat t'$ is $x$, of the typing $x : \alpha \vdash
+\alpha$, so is $\hat t$, as no other rule gives this typing. Otherwise the
+last rule of $\hat t'$ is~(d) or~(e), at a formula $F$ that splits $\pi$,
+and $\hat t' = F(a', b')$. By the key lemma, $\hat t =_{\beta\eta} F(a,
+b)$ for sequent terms $a$ and $b$; as $F(a, b)$ has the linking $\pi$, $F$
+splits $\pi$ with the formulas of the sequents of $a$ and $b$ as halves,
+which by~(S1) are those of $a'$ and $b'$. So $a$ and $a'$ have one typing
+and one linking, the restriction of $\pi$, and so have $b$ and $b'$, up
+to the name of $z$. By induction $a =_{\beta\eta} a'$ and $b
+=_{\beta\eta} b'$, so $t =_{\beta\eta} F(a, b) =_{\beta\eta} F(a', b')
+=_{\beta\eta} t'$.
+
+\emph{Decision.} By induction on a subterm of $t$, each leaf of its type
+comes from the type of a variable that occurs in it or that it binds by an
+abstraction, and each variable gives at most two copies of its type in
+this way. So the types of the occurrences of variables and of the
+applications in $t$, which have half as many leaves as $\nu_t$, have
+together polynomially many leaves in the size of $t$ with the types of its
+variables. The alternating paths of $\nu_t$, which give $\nu_t^\circ$
+(Theorem~\ref{proofs:thm:cut-execution}(1)), are followed in time linear
+in its size. So $\nu_t^\circ$, and whether $\nu_t^\circ =
+\nu_{t'}^\circ$, are computed in polynomial time. \qed
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:linear-terms}.}
+Each $\lb t \rb$ is the series of a proof net, by
+Theorem~\ref{proofs:thm:tensor-terms}(1), so it is a uniform point in~(1),
+by Theorem~\ref{thm:later}(3) and~(4), and in~(2), by
+Lemma~\ref{lem:nets-uniform}. Conversely, a proof net of $\vdash \Gamma^*,
+B$ is one of the formula $F := A_1^* \tm (\dots \tm (A_n^* \tm B))$, whose
+switching graphs differ only by pendant pars, and $F$ is the type $A_1
+\multimap \dots \multimap A_n \multimap B$. By Danos and Regnier's theorem
+\cite{DanosRegnier1989}, \cite[Thm.~22]{AcclavioMaieli2020}, the proof net
+is the linking of a proof of $\vdash F$ without the mix rule, so by
+Lemma~\ref{proofs:lem:polarised} there is a term $\vdash s : F$ whose
+series is that of the proof net. Then $t := s\,x_1 \dots x_n$ has the
+typing $\Gamma \vdash t : B$, and $\lb t \rb = \lb \lambda x_1. \dots
+\lambda x_n.\, s\,x_1 \dots x_n \rb = \lb s \rb$, by~(E2) and
+Theorem~\ref{proofs:thm:tensor-terms}(3), as the abstraction is
+$\eta$-equal to $s$. In~(1) every uniform point is the series of a proof
+net (Theorem~\ref{thm:later}(3) and~(4)), so it is some $\lb t \rb$, and
+the equality of series is Theorem~\ref{proofs:thm:tensor-terms}(3).
+
+In~(2) a uniform point that is the series of a linking is the series of a
+mix net (Theorem~\ref{thm:later}(1)), and every mix net of $\vdash
+\Gamma^*, B$ is a proof net. Indeed, a formula with $\ell$ leaves and $b$
+tensors gives a switching graph $\ell - b$ more vertices than edges, as it
+has $\ell - 1$ connectives and keeps both premise edges of each tensor and
+one of each par; and the pairs add one edge for each leaf $\alpha$. So a
+switching graph of a sequent with a linking has $\sum_F (\ell_F - b_F) -
+\sum_F a_F$ more vertices than edges, over its formulas $F$, with $\ell_F$
+leaves, $a_F$ of them atoms, and $b_F$ tensors; as there are as many atoms
+as duals among the leaves, this is $\sum_F (a_F - b_F)$. And $a_F - b_F$ is
+$1$ for an output and $0$ for an input, by induction on $F$, as a par adds
+the counts of its two sides and a tensor subtracts $1$ from their sum. For
+$\vdash \Gamma^*, B$ the number is $1$, so a switching graph that is a
+forest is a tree. \qed
+
+\paragraph{Series with the unit.}
+With the unit, the series of a term is defined by~(E1) to~(E5) and the
+two equations of Section~\ref{proofs:sec:linear} for $\ast$ and its
+$\mathrm{let}$, by induction on the term; on terms without the unit it is
+the series of their nets. Substitution is still execution: in the
+induction of Theorem~\ref{proofs:thm:tensor-terms}(2), a term
+$\mathrm{let}\ s\ \mathrm{be}\ \ast\ \mathrm{in}\ v$, whose series is $\lb
+s \rb + \lb v \rb$, is treated as $s \otimes v$ is. The laws of
+$\beta\eta$-equality keep the series, by the computations of the first
+half of Theorem~\ref{proofs:thm:tensor-terms}(3), which use only~(2),
+(E1) to~(E5), staging and the identity law; and so do those of the unit.
+Indeed $\lb \mathrm{let}\ \ast\ \mathrm{be}\ \ast\ \mathrm{in}\ u \rb =
+\zs + \lb u \rb = \lb u \rb$; and as the formula $\unitm$ of $x$ has no
+leaf, (2) executes on the empty set, so $\lb w[\ast/x] \rb = \lb w \rb$
+and $\lb w[t/x] \rb = \lb w \rb + \lb t \rb$, and both sides of the
+$\eta$-law have the series $\lb t \rb + \lb w \rb$.
+
+\paragraph{Proof of Corollary~\ref{proofs:cor:unit-conservative}.}
+The series of a term is computed from those of its immediate subterms,
+and each law of $\beta\eta$-equality and of the unit keeps it, so two
+terms that are equal modulo these laws have one series. For terms without
+the unit it is the series of their nets, and
+Theorem~\ref{proofs:thm:tensor-terms}(3) shows that they are
+$\beta\eta$-equal. \qed
+
+\paragraph{Proof of Remark~\ref{proofs:rem:unit-terms}.}
+\emph{One series.} The formula $\unitp$ has no leaf, so $\vdash T^*, T$
+has two leaves, the atom $\alpha$ in $T^*$ and its dual in $T$, and one
+linking. The series of the two terms are computed by~(E1) to~(E3), with
+$\iota_{\unitp} = \zs$, and in each execution a wire meets a wire along
+one symbol, which by the identity law gives a wire. So $k\,x$ and
+$\lambda k.\, k\,x$ have the wire that joins the leaves of $k$ and of $x$;
+$f\,(\lambda k.\, k\,x)$ and $\lambda x.\, f\,(\lambda k.\, k\,x)$ the one
+that joins those of $f$ and of $x$; $g\,(\lambda x.\, f\,(\lambda k.\,
+k\,x))$ the one that joins those of $f$ and of $g$, as does $f\,g$; and
+both terms the one that joins the leaf of $f$ to that of the conclusion,
+which is the leaf of $g$.
+
+\emph{Pointed sets.} A pointed set is a set with an element $0$. Read
+$\alpha$ as $\{0, 1, 2\}$, $\unitp$ as $\{0, 1\}$, $C \tp D$ as the set
+of the pairs $(c, d)$ of nonzero elements of the sets of $C$ and of $D$,
+with $0$ added, and $C \multimap D$ as the set of the maps from the set of
+$C$ to that of $D$ that send $0$ to $0$, with the constant map $0$ as $0$.
+A term $x_1 : A_1, \dots, x_n : A_n \vdash t : C$ denotes a function $\lb
+t \rb_{\mathrm{p}}$ from the product of the sets of the $A_i$ to the set
+of $C$: a variable is a projection; abstraction and application are
+currying and evaluation; $t \otimes u$ is $(\lb t \rb_{\mathrm{p}}, \lb u
+\rb_{\mathrm{p}})$ when both are nonzero, and $0$ otherwise;
+$\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u$ is $\lb u
+\rb_{\mathrm{p}}$ at $y = c$ and $z = d$ when $\lb t \rb_{\mathrm{p}} =
+(c, d)$, and $0$ when $\lb t \rb_{\mathrm{p}} = 0$; $\ast$ is $1$; and
+$\mathrm{let}\ t\ \mathrm{be}\ \ast\ \mathrm{in}\ u$ is $\lb u
+\rb_{\mathrm{p}}$ when $\lb t \rb_{\mathrm{p}} = 1$, and $0$ when $\lb t
+\rb_{\mathrm{p}} = 0$. By induction, each of these functions is $0$ as
+soon as one of its arguments is, so currying gives maps that send $0$ to
+$0$; and substituting a term for a variable substitutes its denotation.
+So the laws hold: those of linear implication by currying; the $\beta$-law
+of the tensor by definition when $\lb t \rb_{\mathrm{p}}$ and $\lb u
+\rb_{\mathrm{p}}$ are nonzero, and as both sides are $0$ otherwise; its
+general $\eta$-law, as both sides are $\lb w \rb_{\mathrm{p}}$ at $x =
+\lb t \rb_{\mathrm{p}}$, which is $0$ when $\lb t \rb_{\mathrm{p}}$ is;
+and those of the unit in the same way. As the denotation of a term is
+computed from those of its immediate subterms, terms that are equal modulo
+the laws have one denotation.
+
+Now $\lambda g.\, f\,g$ denotes the identity of the set of $T$, and
+$\lambda g.\, g\,(\lambda x.\, f\,(\lambda k.\, k\,x))$ the map that sends
+$\varphi$ to $G \mapsto G(\varphi \circ \delta)$, where $\delta(x) := (k
+\mapsto k(x))$. Read a map to $\{0, 1\}$ as the set of the nonzero
+elements that it sends to $1$. Then the set of $\alpha \multimap \unitp$
+is that of the subsets of $\{1, 2\}$, with $0 = \emptyset$, the set of
+$(\alpha \multimap \unitp) \multimap \unitp$ has $2^3$ elements, and that
+of $T$ has $2^7 = 128$. Let $G$ be the element of $(\alpha \multimap
+\unitp) \multimap \unitp$ that sends only $\{1, 2\}$ to $1$, and $\varphi$
+the element of $T$ that sends only $G$ to $1$. Then $G$ is not
+$\delta(x)$ for any $x$, as $\delta(1)$ sends $\{1\}$ to $1$, $\delta(2)$
+sends $\{2\}$ to $1$, and $\delta(0) = 0$; so $\varphi \circ \delta = 0$,
+and the second term sends $\varphi$ to a map that sends $G$ to $G(0) =
+0$, while the first sends $\varphi$ to $\varphi$, which sends $G$ to $1$.
+
+\emph{The maps $d$ and $e$.} With $d$ and $e$ as in the remark,
+\begin{leftdisplay}
+&d[e/k] = \lambda G.\, G\,(\lambda x.\, f\,(\lambda k'.\, k'\,x)),\\
+&e[d/f] = \lambda x.\, (\lambda G.\, G\,k)\,(\lambda k'.\, k'\,x)
+  =_{\beta\eta} \lambda x.\, (\lambda k'.\, k'\,x)\,k\\
+&\qquad =_{\beta\eta} \lambda x.\, k\,x =_{\beta\eta} k,
+\end{leftdisplay}
+and $d[e/k]$ is the second term up to the names of bound variables.
+When terms are read as maps so that substitution is composition and the
+laws hold, $e[d/f]$ reads as $d$ followed by $e$, which is therefore the
+identity, and $d[e/k]$ as $e$ followed by $d$, an idempotent; so if $d$
+is invertible, $e$ is its inverse, and the second term reads as the
+identity, as the first, $\eta$-equal to $f$, does. This is so for the
+series: substitution is execution, by
+Theorem~\ref{proofs:thm:tensor-terms}(2), which holds with the unit, and
+execution is composition in $\Prog$; the laws keep the series; and the
+series of $d$ and of $e$ are the wires that join the two leaves of their
+sequents, which compose to identities either way, by the identity law. In
+pointed sets $d$ is not invertible, as the two terms differ there. \qed
 
 \subsubsection{The claims of Section~\ref{sec:linkings}}\label{proofs:app-linkings}
 

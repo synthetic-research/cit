@@ -869,3 +869,12 @@ label = "proofs:lem:polarised"
 
 [LOG-408]
 label = "proofs:cor:linear-terms"
+
+[LOG-430]
+label = "proofs:thm:tensor-terms"
+
+[LOG-431]
+label = "proofs:cor:unit-conservative"
+
+[LOG-432]
+label = "proofs:rem:unit-terms"
