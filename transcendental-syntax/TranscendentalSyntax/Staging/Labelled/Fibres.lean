@@ -8,54 +8,54 @@ import TranscendentalSyntax.Staging.Labelled.Rigidity
 
 This module proves items 2 and 3 of the paper's Theorem `thm:HA` (hiding adequacy, F46) on
 counts, and their consequences: the counts of Proposition `prop:H` (F50) and the congruence of
-`≡N` for hiding (Theorem `thm:algebra`, item (ii), F47). Fix an enriched object `X`, selections
-`A ⊆ B` and a context `W`. The map `q` of hiding adequacy (`EnrichedObject.expansionClass`) is
+`≡N` for hiding (Theorem `thm:algebra`, item (ii), F47). Fix a programme `X`, selections
+`A ⊆ B` and a context `W`. The map `q` of hiding adequacy (`Programme.expansionClass`) is
 the expansion of the staging whose pieces are the fixed representatives of the classes of `X`
 for `A` (`Staging/Labelled/Adequacy.lean`), so the fibres of expansion
 (`Staging/Fibres.lean`) apply to it once two facts about the pieces are proved.
 
-* **The pieces.** The representatives are exposed (`EnrichedObject.exposedPieces_rep`): an
+* **The pieces.** The representatives are exposed (`Programme.exposedPieces_rep`): an
   unlinked occurrence with a symbol of `A` has no partner among the values of `X`, since its
-  label would be complementary to the label of the partner, an obligation of `X`, and the
-  representative is complete. Distinct classes have representatives that are not isomorphic
-  (`EnrichedObject.eq_of_isomorphic_rep`).
+  label would be complementary to the label of the partner, so required by the representation
+  invariant, and the representative is complete. Distinct classes have representatives that are
+  not isomorphic (`Programme.eq_of_isomorphic_rep`).
 * **Reattachments.** A reattachment of an accepted interaction over `W ⊎ Hide_A(X)` is accepted
-  (`EnrichedObject.accepted_reattach_hide`). Admissibility and solvability are those of the
+  (`Programme.accepted_reattach_hide`). Admissibility and solvability are those of the
   staged programme (`Staging.admissible_reattach`, `Staging.solvable_reattach`). A reattachment
-  keeps the label at each occurrence (`EnrichedObject.item_labels_reattachOccurrence`): a
+  keeps the label at each occurrence (`Programme.item_labels_reattachOccurrence`): a
   self-isomorphism of a representative carries each unlinked occurrence to one with the same
-  label, so completeness relative to the obligations is kept.
+  label, so completeness relative to the requirement is kept.
 * **Item 2, the fibres.** The classes with the same image under `q` as the class of `ε` are the
-  classes of the reattachments of `ε` (`EnrichedObject.expansionClass_eq_iff`), and there are
-  finitely many (`EnrichedObject.exists_list_of_expansionClass_eq`). So `q` is injective at `ε`
+  classes of the reattachments of `ε` (`Programme.expansionClass_eq_iff`), and there are
+  finitely many (`Programme.exists_list_of_expansionClass_eq`). So `q` is injective at `ε`
   exactly when every reattachment of `ε` is isomorphic to `ε`
-  (`EnrichedObject.expansionClass_injectiveAt_iff`, with `Staging.RigidAt`), and injective when
-  this holds at every accepted interaction (`EnrichedObject.expansionClass_injective_of_rigidAt`).
+  (`Programme.expansionClass_injectiveAt_iff`, with `Staging.RigidAt`), and injective when
+  this holds at every accepted interaction (`Programme.expansionClass_injective_of_rigidAt`).
   None of these needs `W` to avoid `A`.
 * **Item 2, counts.** If the two executions have the same counts, then `q` is injective on the
   classes whose resolvent is a variant of `η`, for every clause `η` that finitely many classes
-  of `W ⊎ X` have up to variants (`EnrichedObject.injectiveOn_of_countsAgree`): `q` maps them
+  of `W ⊎ X` have up to variants (`Programme.injectiveOn_of_countsAgree`): `q` maps them
   onto the classes of `W ⊎ X` with that resolvent, a set with as many elements. Conversely, if
   `q` is injective on the classes of each resolvent, the executions have the same counts
-  (`EnrichedObject.countsAgree_of_injectiveOn`).
+  (`Programme.countsAgree_of_injectiveOn`).
 * **Item 3, sufficiency.** When no symbol of `A` occurs in `W`, `Rig_pub(A, B)` gives exact
-  rigidity at every accepted interaction (`EnrichedObject.rigidAt_of_rigidPub`), so `q` is
-  injective (`EnrichedObject.expansionClass_injective_of_rigidPub`), and the two executions have
-  the same counts (`EnrichedObject.hiding_sameCounts_of_rigidPub`,
-  `EnrichedObject.hiding_countsAgree_of_rigidPub`). This is the case when every class of `X`
+  rigidity at every accepted interaction (`Programme.rigidAt_of_rigidPub`), so `q` is
+  injective (`Programme.expansionClass_injective_of_rigidPub`), and the two executions have
+  the same counts (`Programme.hiding_sameCounts_of_rigidPub`,
+  `Programme.hiding_countsAgree_of_rigidPub`). This is the case when every class of `X`
   for `A` is a tree, in particular when there are finitely many
-  (`EnrichedObject.expansionClass_injective_of_isTree`,
-  `EnrichedObject.expansionClass_injective_of_finiteClasses`). With every symbol selected,
+  (`Programme.expansionClass_injective_of_isTree`,
+  `Programme.expansionClass_injective_of_finiteClasses`). With every symbol selected,
   `Rig_pub(A, B)` for every `B` makes `Hide_A(X)` and `X` `≡N` for `A`
-  (`EnrichedObject.hide_contextEquivN`).
+  (`Programme.hide_contextEquivN`).
 * **Proposition `prop:H`, counts.** When no literal of `Φ'` has a symbol in `B`, under
   `Rig_pub(B, A ∪ B)` for `ι(Φ)`, the executions of `ι(Φ') ⊎ Hide_B(ι(Φ))` and `Φ' ⊎ Φ` on
-  `A ∪ B` have the same counts (`EnrichedObject.hide_embed_sameCounts_of_rigidPub`), and for
+  `A ∪ B` have the same counts (`Programme.hide_embed_sameCounts_of_rigidPub`), and for
   each clause `η` the classes with a resolvent that is a variant of `η` are in bijection
-  (`EnrichedObject.hide_embed_bijective_withResolvent`).
+  (`Programme.hide_embed_bijective_withResolvent`).
 * **Congruence of `≡N` for hiding.** If `X ≡N Y` for `P`, and `X` and `Y` both satisfy
   `Rig_pub(A, C)` with `C` all symbols, then `Hide_A(X) ≡N Hide_A(Y)` for `P ∪ A`
-  (`EnrichedObject.ContextEquivN.hide`; for one symbol, `EnrichedObject.ContextEquivN.hide_symbol`).
+  (`Programme.ContextEquivN.hide`; for one symbol, `Programme.ContextEquivN.hide_symbol`).
 
 Sources: the paper's Theorem `thm:HA` (F46), items 2 and 3, with its proof's paragraphs
 *Fibres* ("A reattachment `δ'^α` is a correct saturated diagram with the same residual: `α_v`
@@ -81,29 +81,30 @@ namespace TranscendentalSyntax
 
 universe u v
 
-namespace EnrichedObject
+namespace Programme
 
 open Staging
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : EnrichedObject ι Symbol}
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : Programme ι Symbol}
   {A : Symbol → Prop}
 
 /-! ## The pieces of hiding -/
 
 omit [DecidableEq Symbol] in
 /-- Distinct classes have representatives that are not isomorphic. -/
-theorem eq_of_isomorphic_rep (c c' : EnrichedExecution X A)
-    (h : Interaction.Isomorphic (EnrichedExecution.rep X A c) (EnrichedExecution.rep X A c')) :
+theorem eq_of_isomorphic_rep (c c' : ProgrammeExecution X A)
+    (h : Interaction.Isomorphic (ProgrammeExecution.rep X A c) (ProgrammeExecution.rep X A c')) :
     c = c' := by
-  rw [← EnrichedExecution.mk_rep X A c, ← EnrichedExecution.mk_rep X A c']
-  exact (EnrichedExecution.mk_eq_mk X A).mpr h
+  rw [← ProgrammeExecution.mk_rep X A c, ← ProgrammeExecution.mk_rep X A c']
+  exact (ProgrammeExecution.mk_eq_mk X A).mpr h
 
 omit [DecidableEq Symbol] in
 /-- **The representatives are exposed pieces.** An unlinked occurrence of a representative
 with a symbol of `A` has no partner among the values of `X`: its label would be complementary
-to the label of the partner, an obligation of `X`, and the representative is complete. -/
-theorem exposedPieces_rep : ExposedPieces X.values (EnrichedExecution.rep X A) A where
-  admissible c := (EnrichedExecution.rep_accepted X A c).admissible
+to the label of the partner, so required by the representation invariant, and the
+representative is complete. -/
+theorem exposedPieces_rep : ExposedPieces X.values (ProgrammeExecution.rep X A) A where
+  admissible c := (ProgrammeExecution.rep_accepted X A c).admissible
   no_partner c u r hu hr hA := by
     rintro ⟨i, k, b, hb, hrb⟩
     obtain ⟨r₀, σ, hr₀, rfl⟩ := literal_labels_of_values hr
@@ -112,28 +113,28 @@ theorem exposedPieces_rep : ExposedPieces X.values (EnrichedExecution.rep X A) A
       exact hb
     obtain ⟨l, hl, hlv⟩ := Option.map_eq_some_iff.mp hb'
     obtain ⟨b₀, τ, hlb, rfl⟩ := LabelledItem.label_of_value hlv
-    have hob : X.Obligation b₀ := by
-      refine Or.inl ⟨i, ?_⟩
+    have hob : X.IsLabel b₀ := by
+      refine ⟨i, ?_⟩
       show Item.literal b₀ ∈ (X.clauses i).map LabelledItem.label
       rw [← hlb]
       exact List.mem_map.mpr ⟨l, List.mem_of_getElem? hl, rfl⟩
     exact (Interaction.mem_unlinked.mp hu).2
-      ((EnrichedExecution.rep_accepted X A c).complete u r₀ hr₀
-        ⟨hA, b₀, hob, Literal.Complementary.of_subst hrb⟩)
+      ((ProgrammeExecution.rep_accepted X A c).complete u r₀ hr₀
+        ⟨hA, requirement_of_isLabel hob (Literal.Complementary.of_subst hrb)⟩)
 
 /-! ## Reattachments of interactions over `W ⊎ Hide_A(X)` -/
 
-variable {W : EnrichedObject κ Symbol} {B : Symbol → Prop}
+variable {W : Programme κ Symbol} {B : Symbol → Prop}
 
 /-- **A reattachment keeps labels.** At an instance of a class, position `p` of the residual
 holds the label of the `p`-th unlinked occurrence of the representative, and the position a
 self-isomorphism moves it to holds the label of the image of that occurrence, which is the
 same. -/
-theorem item_labels_reattachOccurrence (ε : Interaction (κ ⊕ EnrichedExecution X A))
-    (α : Nat → ∀ c, Interaction.Iso (EnrichedExecution.rep X A c) (EnrichedExecution.rep X A c))
+theorem item_labels_reattachOccurrence (ε : Interaction (κ ⊕ ProgrammeExecution X A))
+    (α : Nat → ∀ c, Interaction.Iso (ProgrammeExecution.rep X A c) (ProgrammeExecution.rep X A c))
     (o : Occurrence) :
     ε.item (W.union (X.hide A)).labels
-        (reattachOccurrence X.values (EnrichedExecution.rep X A) ε α o) =
+        (reattachOccurrence X.values (ProgrammeExecution.rep X A) ε α o) =
       ε.item (W.union (X.hide A)).labels o := by
   obtain ⟨n, p⟩ := o
   cases hs : ε.instances[n]? with
@@ -144,10 +145,10 @@ theorem item_labels_reattachOccurrence (ε : Interaction (κ ⊕ EnrichedExecuti
       | inr c =>
           rw [reattachOccurrence_inr hs, Interaction.item_eq_bind, Interaction.item_eq_bind]
           simp only [hs, Option.bind_some]
-          show (X.residualWith (EnrichedExecution.rep X A c) _).labels[_]? =
-            (X.residualWith (EnrichedExecution.rep X A c) _).labels[p]?
+          show (X.residualWith (ProgrammeExecution.rep X A c) _).labels[_]? =
+            (X.residualWith (ProgrammeExecution.rep X A c) _).labels[p]?
           rw [getElem?_labels_residualWith, getElem?_labels_residualWith]
-          cases hu : ((EnrichedExecution.rep X A c).unlinked X.values)[p]? with
+          cases hu : ((ProgrammeExecution.rep X A c).unlinked X.values)[p]? with
           | none => rw [movePosition_of_none (α n c) hu, hu]
           | some u =>
               rw [getElem?_movePosition (α n c) hu, Option.bind_some, Option.bind_some]
@@ -158,19 +159,19 @@ theorem item_labels_reattachOccurrence (ε : Interaction (κ ⊕ EnrichedExecuti
 `W ⊎ Hide_A(X)` is accepted: admissible and solvable as over the staged programme, and complete
 because it keeps labels, so each unlinked occurrence of the reattachment is the image of an
 unlinked occurrence of the interaction with the same label. -/
-theorem accepted_reattach_hide {ε : Interaction (κ ⊕ EnrichedExecution X A)}
+theorem accepted_reattach_hide {ε : Interaction (κ ⊕ ProgrammeExecution X A)}
     (hε : (W.union (X.hide A)).Accepted B ε)
-    (α : Nat → ∀ c, Interaction.Iso (EnrichedExecution.rep X A c) (EnrichedExecution.rep X A c)) :
-    (W.union (X.hide A)).Accepted B (reattach X.values (EnrichedExecution.rep X A) ε α) := by
-  have hsol : ∀ c, (EnrichedExecution.rep X A c).Solvable X.values :=
-    fun c => (EnrichedExecution.rep_accepted X A c).solvable
+    (α : Nat → ∀ c, Interaction.Iso (ProgrammeExecution.rep X A c) (ProgrammeExecution.rep X A c)) :
+    (W.union (X.hide A)).Accepted B (reattach X.values (ProgrammeExecution.rep X A) ε α) := by
+  have hsol : ∀ c, (ProgrammeExecution.rep X A c).Solvable X.values :=
+    fun c => (ProgrammeExecution.rep_accepted X A c).solvable
   refine ⟨?_, ?_, fun o a ha hl => ?_⟩
   · rw [values_union_hide]
     exact admissible_reattach hsol (admissible_staged hε) α
   · rw [values_union_hide]
     exact solvable_reattach hsol (solvable_staged hε) α
   · have h₀ : ε.literal (W.union (X.hide A)).labels
-        (reattachOccurrence X.values (EnrichedExecution.rep X A) ε (fun n c => (α n c).symm) o) =
+        (reattachOccurrence X.values (ProgrammeExecution.rep X A) ε (fun n c => (α n c).symm) o) =
           some a := by
       unfold Interaction.literal
       rw [item_labels_reattachOccurrence]
@@ -183,35 +184,36 @@ theorem accepted_reattach_hide {ε : Interaction (κ ⊕ EnrichedExecution X A)}
 /-- The class of a reattachment has the same image under `q` as the class of the
 interaction: the two expansions are isomorphic. -/
 theorem expansionClass_reattach (hAB : ∀ s, A s → B s)
-    {ε : Interaction (κ ⊕ EnrichedExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε)
-    (α : Nat → ∀ c, Interaction.Iso (EnrichedExecution.rep X A c) (EnrichedExecution.rep X A c)) :
-    expansionClass X A W B hAB (EnrichedExecution.mk _ B
-        (reattach X.values (EnrichedExecution.rep X A) ε α) (accepted_reattach_hide hε α)) =
-      expansionClass X A W B hAB (EnrichedExecution.mk _ B ε hε) := by
+    {ε : Interaction (κ ⊕ ProgrammeExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε)
+    (α : Nat → ∀ c, Interaction.Iso (ProgrammeExecution.rep X A c) (ProgrammeExecution.rep X A c)) :
+    expansionClass X A W B hAB (ProgrammeExecution.mk _ B
+        (reattach X.values (ProgrammeExecution.rep X A) ε α) (accepted_reattach_hide hε α)) =
+      expansionClass X A W B hAB (ProgrammeExecution.mk _ B ε hε) := by
   rw [expansionClass_mk, expansionClass_mk]
-  exact (EnrichedExecution.mk_eq_mk _ B).mpr
+  exact (ProgrammeExecution.mk_eq_mk _ B).mpr
     (isomorphic_expand_reattach (admissible_staged hε)
-      (fun c => (EnrichedExecution.rep_accepted X A c).admissible) α).symm
+      (fun c => (ProgrammeExecution.rep_accepted X A c).admissible) α).symm
 
 /-- **The fibres of `q`** (the paper's Theorem `thm:HA`, item 2). The classes with the same
 image under `q` as the class of `ε` are the classes of the reattachments of `ε`. -/
 theorem expansionClass_eq_iff (hAB : ∀ s, A s → B s)
-    {ε : Interaction (κ ⊕ EnrichedExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε)
-    (c : EnrichedExecution (W.union (X.hide A)) B) :
-    expansionClass X A W B hAB c = expansionClass X A W B hAB (EnrichedExecution.mk _ B ε hε) ↔
-      ∃ α : Nat → ∀ c, Interaction.Iso (EnrichedExecution.rep X A c) (EnrichedExecution.rep X A c),
-        c = EnrichedExecution.mk _ B (reattach X.values (EnrichedExecution.rep X A) ε α)
+    {ε : Interaction (κ ⊕ ProgrammeExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε)
+    (c : ProgrammeExecution (W.union (X.hide A)) B) :
+    expansionClass X A W B hAB c = expansionClass X A W B hAB (ProgrammeExecution.mk _ B ε hε) ↔
+      ∃ α : Nat → ∀ c,
+          Interaction.Iso (ProgrammeExecution.rep X A c) (ProgrammeExecution.rep X A c),
+        c = ProgrammeExecution.mk _ B (reattach X.values (ProgrammeExecution.rep X A) ε α)
           (accepted_reattach_hide hε α) := by
-  have hsol : ∀ c, (EnrichedExecution.rep X A c).Solvable X.values :=
-    fun c => (EnrichedExecution.rep_accepted X A c).solvable
+  have hsol : ∀ c, (ProgrammeExecution.rep X A c).Solvable X.values :=
+    fun c => (ProgrammeExecution.rep_accepted X A c).solvable
   constructor
-  · obtain ⟨ε₂, hε₂, rfl⟩ := EnrichedExecution.exists_mk _ B c
+  · obtain ⟨ε₂, hε₂, rfl⟩ := ProgrammeExecution.exists_mk _ B c
     intro h
-    rw [expansionClass_mk, expansionClass_mk, EnrichedExecution.mk_eq_mk] at h
+    rw [expansionClass_mk, expansionClass_mk, ProgrammeExecution.mk_eq_mk] at h
     obtain ⟨e⟩ := h.symm
     exact ⟨pieceRestrictions exposedPieces_rep hAB (admissible_staged hε) (admissible_staged hε₂)
         eq_of_isomorphic_rep e,
-      (EnrichedExecution.mk_eq_mk _ B).mpr (isomorphic_reattach_pieceRestrictions
+      (ProgrammeExecution.mk_eq_mk _ B).mpr (isomorphic_reattach_pieceRestrictions
         exposedPieces_rep hsol hAB (admissible_staged hε) (admissible_staged hε₂)
         eq_of_isomorphic_rep e).symm⟩
   · rintro ⟨α, rfl⟩
@@ -221,19 +223,19 @@ theorem expansionClass_eq_iff (hAB : ∀ s, A s → B s)
 classes have the same image under `q` as the class of `ε`. A reattachment moves each link end
 to one of finitely many positions at the same instance. -/
 theorem exists_list_of_expansionClass_eq (hAB : ∀ s, A s → B s)
-    {ε : Interaction (κ ⊕ EnrichedExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε) :
-    ∃ L : List (EnrichedExecution (W.union (X.hide A)) B), ∀ c,
-      expansionClass X A W B hAB c = expansionClass X A W B hAB (EnrichedExecution.mk _ B ε hε) →
+    {ε : Interaction (κ ⊕ ProgrammeExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε) :
+    ∃ L : List (ProgrammeExecution (W.union (X.hide A)) B), ∀ c,
+      expansionClass X A W B hAB c = expansionClass X A W B hAB (ProgrammeExecution.mk _ B ε hε) →
         c ∈ L := by
   classical
   let b : Occurrence → Nat := fun o => o.pos + 1 +
     (ε.instances[o.inst]?).elim 0 (Sum.elim (fun _ => 0)
-      fun k => ((EnrichedExecution.rep X A k).unlinked X.values).length)
+      fun k => ((ProgrammeExecution.rep X A k).unlinked X.values).length)
   refine ⟨(linkMoves b ε.links).filterMap fun ls =>
     if h : (W.union (X.hide A)).Accepted B ⟨ε.instances, ls⟩ then
-      some (EnrichedExecution.mk _ B _ h) else none, fun c hc => ?_⟩
+      some (ProgrammeExecution.mk _ B _ h) else none, fun c hc => ?_⟩
   obtain ⟨α, rfl⟩ := (expansionClass_eq_iff hAB hε c).mp hc
-  have hb : ∀ o, (reattachOccurrence X.values (EnrichedExecution.rep X A) ε α o).pos < b o := by
+  have hb : ∀ o, (reattachOccurrence X.values (ProgrammeExecution.rep X A) ε α o).pos < b o := by
     intro o
     obtain ⟨n, p⟩ := o
     cases hs : ε.instances[n]? with
@@ -252,11 +254,11 @@ theorem exists_list_of_expansionClass_eq (hAB : ∀ s, A s → B s)
             have := movePosition_lt (Ψ := X.values) (α n k) p
             simp only [b, hs, Option.elim, Sum.elim_inr]
             omega
-  refine List.mem_filterMap.mpr ⟨(reattach X.values (EnrichedExecution.rep X A) ε α).links,
-    map_mem_linkMoves b (reattachOccurrence X.values (EnrichedExecution.rep X A) ε α)
+  refine List.mem_filterMap.mpr ⟨(reattach X.values (ProgrammeExecution.rep X A) ε α).links,
+    map_mem_linkMoves b (reattachOccurrence X.values (ProgrammeExecution.rep X A) ε α)
       (fun o => ⟨reattachOccurrence_inst o, hb o⟩) ε.links, ?_⟩
   have hacc : (W.union (X.hide A)).Accepted B
-      ⟨ε.instances, (reattach X.values (EnrichedExecution.rep X A) ε α).links⟩ :=
+      ⟨ε.instances, (reattach X.values (ProgrammeExecution.rep X A) ε α).links⟩ :=
     accepted_reattach_hide hε α
   rw [dite_eq_left hacc]
   rfl
@@ -264,33 +266,33 @@ theorem exists_list_of_expansionClass_eq (hAB : ∀ s, A s → B s)
 /-- **Injectivity at `ε`** (the paper's Theorem `thm:HA`, item 2): `q` is injective at the
 class of `ε` exactly when every reattachment of `ε` is isomorphic to `ε` (`Rig^exact`). -/
 theorem expansionClass_injectiveAt_iff (hAB : ∀ s, A s → B s)
-    {ε : Interaction (κ ⊕ EnrichedExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε) :
+    {ε : Interaction (κ ⊕ ProgrammeExecution X A)} (hε : (W.union (X.hide A)).Accepted B ε) :
     (∀ c, expansionClass X A W B hAB c =
-        expansionClass X A W B hAB (EnrichedExecution.mk _ B ε hε) →
-          c = EnrichedExecution.mk _ B ε hε) ↔
-      RigidAt X.values (EnrichedExecution.rep X A) ε := by
+        expansionClass X A W B hAB (ProgrammeExecution.mk _ B ε hε) →
+          c = ProgrammeExecution.mk _ B ε hε) ↔
+      RigidAt X.values (ProgrammeExecution.rep X A) ε := by
   constructor
   · intro h α
-    exact (EnrichedExecution.mk_eq_mk _ B).mp (h _ (expansionClass_reattach hAB hε α))
+    exact (ProgrammeExecution.mk_eq_mk _ B).mp (h _ (expansionClass_reattach hAB hε α))
   · intro hrig c hc
     obtain ⟨α, rfl⟩ := (expansionClass_eq_iff hAB hε c).mp hc
-    exact (EnrichedExecution.mk_eq_mk _ B).mpr (hrig α)
+    exact (ProgrammeExecution.mk_eq_mk _ B).mpr (hrig α)
 
 /-- `q` is injective when `Rig^exact` holds at every accepted interaction over
 `W ⊎ Hide_A(X)`. -/
 theorem expansionClass_injective_of_rigidAt (hAB : ∀ s, A s → B s)
-    (hrig : ∀ ε : Interaction (κ ⊕ EnrichedExecution X A), (W.union (X.hide A)).Accepted B ε →
-      RigidAt X.values (EnrichedExecution.rep X A) ε) :
+    (hrig : ∀ ε : Interaction (κ ⊕ ProgrammeExecution X A), (W.union (X.hide A)).Accepted B ε →
+      RigidAt X.values (ProgrammeExecution.rep X A) ε) :
     Function.Injective (expansionClass X A W B hAB) := by
   intro c₁ c₂ h
-  obtain ⟨ε, hε, rfl⟩ := EnrichedExecution.exists_mk _ B c₂
+  obtain ⟨ε, hε, rfl⟩ := ProgrammeExecution.exists_mk _ B c₂
   exact (expansionClass_injectiveAt_iff hAB hε).mpr (hrig ε hε) c₁ h
 
 /-! ## Rigidity -/
 
 /-- **`Rig_pub(A, B)` makes `q` injective** (the paper's Theorem `thm:HA`, item 3,
 sufficiency). When no symbol of `A` occurs in `W`, `Rig_pub(A, B)` gives `Rig^exact` at every
-accepted interaction (`EnrichedObject.rigidAt_of_rigidPub`). -/
+accepted interaction (`Programme.rigidAt_of_rigidPub`). -/
 theorem expansionClass_injective_of_rigidPub (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     (hrig : RigidPub X A B) : Function.Injective (expansionClass X A W B hAB) :=
   expansionClass_injective_of_rigidAt hAB fun _ hε => rigidAt_of_rigidPub hW hrig hε
@@ -298,7 +300,7 @@ theorem expansionClass_injective_of_rigidPub (hAB : ∀ s, A s → B s) (hW : W.
 /-- When every class of `X` for `A` is a tree, `q` is injective (the paper's Theorem `thm:HA`,
 item 3). -/
 theorem expansionClass_injective_of_isTree (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
-    (h : ∀ c, (EnrichedExecution.rep X A c).IsTree) :
+    (h : ∀ c, (ProgrammeExecution.rep X A c).IsTree) :
     Function.Injective (expansionClass X A W B hAB) :=
   expansionClass_injective_of_rigidPub hAB hW (rigidPub_of_isTree h B)
 
@@ -312,8 +314,8 @@ theorem expansionClass_injective_of_finiteClasses (hAB : ∀ s, A s → B s) (hW
 `A` occurs in `W`, `Ex_B(W ⊎ Hide_A(X)) ≃_# Ex_B(W ⊎ X)`. -/
 theorem hiding_sameCounts_of_rigidPub (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     (hrig : RigidPub X A B) :
-    Readings.SameCounts (EnrichedExecution.resolvent (W.union (X.hide A)) B)
-      (EnrichedExecution.resolvent (W.union X) B) :=
+    Readings.SameCounts (ProgrammeExecution.resolvent (W.union (X.hide A)) B)
+      (ProgrammeExecution.resolvent (W.union X) B) :=
   hiding_sameCounts_of_injective hAB hW (expansionClass_injective_of_rigidPub hAB hW hrig)
 
 /-- The counts under `Rig_pub(A, B)`, clause by clause: for every clause `η`, the classes of the
@@ -326,8 +328,8 @@ theorem hiding_countsAgree_of_rigidPub (hAB : ∀ s, A s → B s) (hW : W.Avoids
 
 /-- `q` on the classes whose resolvent is a variant of `η`. -/
 noncomputable def expansionClassWith (hAB : ∀ s, A s → B s) (η : Clause Symbol) :
-    EnrichedExecution.WithResolvent (W.union (X.hide A)) B η →
-      EnrichedExecution.WithResolvent (W.union X) B η :=
+    ProgrammeExecution.WithResolvent (W.union (X.hide A)) B η →
+      ProgrammeExecution.WithResolvent (W.union X) B η :=
   fun c => ⟨expansionClass X A W B hAB c.1, (resolvent_expansionClass hAB c.1).trans c.2⟩
 
 theorem expansionClassWith_surjective (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
@@ -388,14 +390,14 @@ variant of `η`, for every clause `η` that finitely many classes of `W ⊎ X` h
 classes `q` is onto the classes of `W ⊎ X` with that resolvent, which are as many. -/
 theorem injectiveOn_of_countsAgree (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     (h : CountsAgree (W.union (X.hide A)) B (W.union X) B) (η : Clause Symbol)
-    (hfin : ∃ L : List (EnrichedExecution (W.union X) B), ∀ d,
-      Clause.Variant (EnrichedExecution.resolvent (W.union X) B d) η → d ∈ L) :
+    (hfin : ∃ L : List (ProgrammeExecution (W.union X) B), ∀ d,
+      Clause.Variant (ProgrammeExecution.resolvent (W.union X) B d) η → d ∈ L) :
     Function.Injective (expansionClassWith (X := X) (W := W) hAB η) := by
   classical
   obtain ⟨f, hf, hfs⟩ := h η
   obtain ⟨L, hL⟩ := hfin
   refine injective_of_surjective_of_bijective hf hfs (expansionClassWith_surjective hAB hW η)
-    ⟨L.filterMap fun d => if hd : Clause.Variant (EnrichedExecution.resolvent _ B d) η then
+    ⟨L.filterMap fun d => if hd : Clause.Variant (ProgrammeExecution.resolvent _ B d) η then
       some ⟨d, hd⟩ else none, fun d => List.mem_filterMap.mpr ⟨d.1, hL d.1 d.2, ?_⟩⟩
   rw [dite_eq_left d.2]
   rfl
@@ -408,11 +410,11 @@ theorem countsAgree_of_injectiveOn (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     CountsAgree (W.union (X.hide A)) B (W.union X) B :=
   fun η => ⟨expansionClassWith hAB η, h η, expansionClassWith_surjective hAB hW η⟩
 
-end EnrichedObject
+end Programme
 
 /-! ## Proposition `prop:H` on counts, and the congruence of `≡N` for hiding -/
 
-namespace EnrichedObject
+namespace Programme
 
 variable {Symbol : Type v} [DecidableEq Symbol] {ι ι' κ : Type u}
 
@@ -423,18 +425,18 @@ theorem hide_embed_sameCounts_of_rigidPub (Φ' : κ → Clause Symbol) (Φ : ι 
     (A B : Symbol → Prop) (h : ∀ k a, Item.literal a ∈ Φ' k → ¬ B a.symbol)
     (hrig : RigidPub (embed Φ) B fun s => A s ∨ B s) :
     Readings.SameCounts
-      (EnrichedExecution.resolvent ((embed Φ').union ((embed Φ).hide B)) fun s => A s ∨ B s)
+      (ProgrammeExecution.resolvent ((embed Φ').union ((embed Φ).hide B)) fun s => A s ∨ B s)
       (Execution.resolvent (Sum.elim Φ' Φ) (fun s => A s ∨ B s) .maximal) :=
   hide_embed_sameCounts_of_injective Φ' Φ A B h
     (expansionClass_injective_of_rigidPub _ (avoids_embed h) hrig)
 
 /-- **Proposition `prop:H`, counts, clause by clause**: under the hypotheses of
-`EnrichedObject.hide_embed_sameCounts_of_rigidPub`, for every clause `η`, the classes of the
+`Programme.hide_embed_sameCounts_of_rigidPub`, for every clause `η`, the classes of the
 two executions whose resolvent is a variant of `η` are in bijection. -/
 theorem hide_embed_bijective_withResolvent (Φ' : κ → Clause Symbol) (Φ : ι → Clause Symbol)
     (A B : Symbol → Prop) (h : ∀ k a, Item.literal a ∈ Φ' k → ¬ B a.symbol)
     (hrig : RigidPub (embed Φ) B fun s => A s ∨ B s) (η : Clause Symbol) :
-    ∃ f : EnrichedExecution.WithResolvent ((embed Φ').union ((embed Φ).hide B))
+    ∃ f : ProgrammeExecution.WithResolvent ((embed Φ').union ((embed Φ).hide B))
           (fun s => A s ∨ B s) η →
         {κ : Execution (Sum.elim Φ' Φ) (fun s => A s ∨ B s) .maximal //
           Clause.Variant (Execution.resolvent (Sum.elim Φ' Φ) (fun s => A s ∨ B s) .maximal κ) η},
@@ -450,7 +452,7 @@ theorem hide_embed_bijective_withResolvent (Φ' : κ → Clause Symbol) (Φ : ι
 /-- **`Rig_pub(A, C)` gives `≡N`** (the paper's Theorem `thm:HA`, item 3): when `X` satisfies
 `Rig_pub(A, C)` with `C` all symbols, `Hide_A(X) ≡N X` for `A`: against every context with no
 symbol of `A`, with every symbol selected, the two executions have the same counts. -/
-theorem hide_contextEquivN (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
+theorem hide_contextEquivN (X : Programme ι Symbol) (A : Symbol → Prop)
     (hrig : RigidPub X A fun _ => True) : ContextEquivN A (X.hide A) X :=
   fun _ _ hW => hiding_countsAgree_of_rigidPub (fun _ _ => trivial) hW hrig
 
@@ -459,8 +461,8 @@ theorem hide_contextEquivN (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
 symbols, then `Hide_A(X) ≡N Hide_A(Y)` for `P ∪ A`. Against a context `W` with no symbol of
 `P ∪ A`, the execution of `W ⊎ Hide_A(X)` has the counts of `W ⊎ X` by hiding adequacy under
 rigidity, which has those of `W ⊎ Y` by hypothesis, which has those of `W ⊎ Hide_A(Y)`. -/
-theorem ContextEquivN.hide {P : Symbol → Prop} {X : EnrichedObject ι Symbol}
-    {Y : EnrichedObject ι' Symbol} (h : ContextEquivN P X Y) (A : Symbol → Prop)
+theorem ContextEquivN.hide {P : Symbol → Prop} {X : Programme ι Symbol}
+    {Y : Programme ι' Symbol} (h : ContextEquivN P X Y) (A : Symbol → Prop)
     (hX : RigidPub X A fun _ => True) (hY : RigidPub Y A fun _ => True) :
     ContextEquivN (fun s => P s ∨ A s) (X.hide A) (Y.hide A) := by
   intro κ W hW
@@ -472,12 +474,12 @@ theorem ContextEquivN.hide {P : Symbol → Prop} {X : EnrichedObject ι Symbol}
 /-- The congruence of `≡N` for hiding one symbol `c`, as the paper states it: if `X ≡N Y` for
 `P`, and `X` and `Y` both satisfy `Rig_pub({c}, C)` with `C` all symbols, then
 `Hide_c(X) ≡N Hide_c(Y)` for `P ∪ {c}`. -/
-theorem ContextEquivN.hide_symbol {P : Symbol → Prop} {X : EnrichedObject ι Symbol}
-    {Y : EnrichedObject ι' Symbol} (h : ContextEquivN P X Y) (c : Symbol)
+theorem ContextEquivN.hide_symbol {P : Symbol → Prop} {X : Programme ι Symbol}
+    {Y : Programme ι' Symbol} (h : ContextEquivN P X Y) (c : Symbol)
     (hX : RigidPub X (· = c) fun _ => True) (hY : RigidPub Y (· = c) fun _ => True) :
     ContextEquivN (fun s => P s ∨ s = c) (X.hide (· = c)) (Y.hide (· = c)) :=
   h.hide (· = c) hX hY
 
-end EnrichedObject
+end Programme
 
 end TranscendentalSyntax

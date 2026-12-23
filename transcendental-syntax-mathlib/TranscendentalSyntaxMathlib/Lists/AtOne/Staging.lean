@@ -10,31 +10,32 @@ import TranscendentalSyntax.Staging.Labelled.Coherence
 Paper III at 964c2c6a, Lemma 2.6 (LOG-006), rule (X2) at 1, *staging*: `σ_∅ = σ`, and
 `(σ_R + τ)_S = (σ + τ)_{R ∪ S}` when `τ` has no literal on `R`. The proof works in `[0, ∞]`
 directly: it is the first paper's weighted hiding adequacy (the package's
-`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy`, the first paper's Theorem 6.27) for enriched objects with
-every literal as an obligation (`TranscendentalSyntaxMathlib.Lists.AtOne.Completeness`), read on
+`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy`, the first paper's Theorem 6.27) for core programmes that
+require every literal (`TranscendentalSyntaxMathlib.Lists.AtOne.Completeness`), read on
 configurations.
 
 * **No symbol** (`Programme.execution_empty`, `Series.execution_empty`). On no symbol an
   accepted interaction has no link, so it is a single instance (the core's
-  `EnrichedObject.single`); its only automorphism is the identity (`autCard_single`) and its
-  resolvent is a variant of its list (`resolvent_single_variant`). So `P_∅` is the series that
-  `P` presents, and `σ_∅ = σ`.
+  `TranscendentalSyntax.Programme.single`); its only automorphism is the identity
+  (`autCard_single`) and its resolvent is a variant of its list (`resolvent_single_variant`). So
+  `P_∅` is the series that `P` presents, and `σ_∅ = σ`.
 * **Symbols without literals** (`Programme.execution_congr`,
   `Programme.execution_union_of_listFree`, `Series.execution_union_of_noLiteralOn`). Two sets
   that accept the same interactions give the same execution; if no list has a literal on `R`,
   the sets `R ∪ S` and `S` accept the same interactions. So `σ_{R ∪ S} = σ_S` when `σ` has no
   literal on `R`.
-* **Enriched objects that require every literal** (`valuesProgramme`,
-  `execution_valuesProgramme`): the execution of the values of such an object, with weights, is
-  the sum over its enriched classes, through the bijection `executionEquiv`.
+* **Core programmes that require every literal** (`valuesProgramme`,
+  `execution_valuesProgramme`): the execution of the values of such a core programme, with
+  weights, is the sum over its classes, through the bijection `executionEquiv`.
 * **Hiding on configurations** (`tsum_resolvent_union_hide`): the package's
   `weightedExecution_union_hide` with configurations of resolvents in place of labelled
-  residuals, by the same proof: the fibres of the core's `EnrichedObject.expansionClass` weigh
-  what their image weighs (`tsum_groupoidWeight_fibre`), and keep resolvents up to variants
-  (the core's `EnrichedObject.resolvent_expansionClass`).
-* **Staging** (`Series.execution_staging`). Take `X` the programme of `σ` with every literal as
-  an obligation (`Series.closedObject`) and `W` the clauses of `τ` with no extra obligation
-  (`Series.clauseObject`), which avoids `R` when `τ` has no literal on `R`
+  residuals, by the same proof: the fibres of the core's
+  `TranscendentalSyntax.Programme.expansionClass` weigh what their image weighs
+  (`tsum_groupoidWeight_fibre`), and keep resolvents up to variants (the core's
+  `TranscendentalSyntax.Programme.resolvent_expansionClass`).
+* **Staging** (`Series.execution_staging`). Take `X` the programme of `σ` that requires every
+  literal (`Series.closedObject`) and `W` the clauses of `τ` with the requirement that their
+  literals present (`Series.clauseObject`), which avoids `R` when `τ` has no literal on `R`
   (`Series.clauseObject_avoids`). The values of `W ⊎ Hide_R(X)` with the hidden weights present
   `τ + σ_R` (`Series.series_hidden`), and those of `W ⊎ X` present `τ + σ`. Both unions require
   every literal, so by (X1), the reading above and the hiding on configurations, `(σ_R + τ)` and
@@ -44,12 +45,15 @@ configurations.
   exactly when `τ` has no literal on `R`. At `σ = 0` and `S = ∅` it reads `0_R + τ = τ_R`, and
   `τ_R` has no literal on `R` (`Series.execution_noLiteralOn`).
 
-Core declarations used: `EnrichedObject.single`, `EnrichedObject.eq_of_reaches`,
-`EnrichedObject.eq_of_isomorphic_single`, `EnrichedObject.residual_single_variant`,
-`EnrichedObject.embed`, `EnrichedObject.obligation_embed`, `EnrichedObject.union`,
-`EnrichedObject.hide`, `EnrichedObject.expansionClass`, `EnrichedObject.expansionClass_surjective`,
-`EnrichedObject.resolvent_expansionClass`, `EnrichedExecution.resolvent_mk`,
-`EnrichedExecution.residual_values`. Package declarations used: `tsum_groupoidWeight_fibre`,
+Core declarations used: `TranscendentalSyntax.Programme.single`,
+`TranscendentalSyntax.Programme.eq_of_reaches`,
+`TranscendentalSyntax.Programme.eq_of_isomorphic_single`,
+`TranscendentalSyntax.Programme.residual_single_variant`, `TranscendentalSyntax.Programme.embed`,
+`TranscendentalSyntax.Programme.requirement_embed`, `TranscendentalSyntax.Programme.union`,
+`TranscendentalSyntax.Programme.hide`, `TranscendentalSyntax.Programme.expansionClass`,
+`TranscendentalSyntax.Programme.expansionClass_surjective`,
+`TranscendentalSyntax.Programme.resolvent_expansionClass`, `ProgrammeExecution.resolvent_mk`,
+`ProgrammeExecution.residual_values`. Package declarations used: `tsum_groupoidWeight_fibre`,
 `hiddenWeight`, `groupoidWeight_rep_mk`, `InstanceIso.autCard`.
 -/
 
@@ -159,7 +163,8 @@ theorem links_eq_nil_of_accepted_empty {P : I → Clause Symbol} {δ : Interacti
 omit [DecidableEq Symbol] in
 /-- On no symbol, the accepted interactions are the single instances. -/
 theorem eq_single_of_accepted_empty {P : I → Clause Symbol} {δ : Interaction I}
-    (h : δ.Accepted P (· ∈ (∅ : Set Symbol)) .closed) : ∃ i, δ = EnrichedObject.single i := by
+    (h : δ.Accepted P (· ∈ (∅ : Set Symbol)) .closed) :
+    ∃ i, δ = TranscendentalSyntax.Programme.single i := by
   have hl := links_eq_nil_of_accepted_empty h
   obtain ⟨insts, links⟩ := δ
   simp only at hl
@@ -171,19 +176,20 @@ theorem eq_single_of_accepted_empty {P : I → Clause Symbol} {δ : Interaction 
     | nil => exact ⟨i, rfl⟩
     | cons j rest =>
       exfalso
-      have h1 := EnrichedObject.eq_of_reaches rfl (h.admissible.connected 1 (by simp))
+      have h1 :=
+        TranscendentalSyntax.Programme.eq_of_reaches rfl (h.admissible.connected 1 (by simp))
       exact absurd h1 Nat.one_ne_zero
 
 omit [DecidableEq Symbol] in
 /-- On no symbol, every single instance is accepted. -/
 theorem accepted_single_empty (P : I → Clause Symbol) (i : I) :
-    (EnrichedObject.single i).Accepted P (· ∈ (∅ : Set Symbol)) .closed where
+    (TranscendentalSyntax.Programme.single i).Accepted P (· ∈ (∅ : Set Symbol)) .closed where
   admissible :=
     { nonempty := List.cons_ne_nil _ _
       complementary := fun _ hl => absurd hl List.not_mem_nil
       disjoint := List.nodup_nil
       connected := fun n hn => by
-        have : n = 0 := by simpa [EnrichedObject.single] using hn
+        have : n = 0 := by simpa [TranscendentalSyntax.Programme.single] using hn
         rw [this]
         exact Interaction.Reaches.refl 0 }
   solvable := ⟨Term.var, fun _ he => absurd he List.not_mem_nil⟩
@@ -191,43 +197,48 @@ theorem accepted_single_empty (P : I → Clause Symbol) (i : I) :
 
 /-- The resolvent of a single instance is a variant of its list. -/
 theorem resolvent_single_variant (P : I → Clause Symbol) (i : I) :
-    Clause.Variant (P i) ((EnrichedObject.single i).resolvent P) := by
-  have h := (EnrichedObject.residual_single_variant (EnrichedObject.embed P) i).values
-  have hv : ((EnrichedObject.embed P).clauses i).values = P i :=
-    congrFun (EnrichedObject.embed_values P) i
-  rw [hv, EnrichedObject.residual_values, EnrichedObject.embed_values] at h
+    Clause.Variant (P i) ((TranscendentalSyntax.Programme.single i).resolvent P) := by
+  have h := (TranscendentalSyntax.Programme.residual_single_variant
+    (TranscendentalSyntax.Programme.embed P) i).values
+  have hv : ((TranscendentalSyntax.Programme.embed P).clauses i).values = P i :=
+    congrFun (TranscendentalSyntax.Programme.embed_values P) i
+  rw [hv, TranscendentalSyntax.Programme.residual_values,
+    TranscendentalSyntax.Programme.embed_values] at h
   exact h
 
 omit [DecidableEq Symbol] in
 /-- A single instance has only the identity as automorphism. -/
 theorem autCard_single (i : I) :
-    InstanceIso.autCard (EnrichedObject.single i : Interaction I) = 1 := by
+    InstanceIso.autCard (TranscendentalSyntax.Programme.single i : Interaction I) = 1 := by
   rw [InstanceIso.autCard, Nat.card_eq_one_iff_unique]
   refine ⟨⟨fun f g => InstanceIso.ext (Equiv.ext fun n => Fin.ext ?_)⟩, ⟨InstanceIso.refl _⟩⟩
   have h1 := (f.toEquiv n).2
   have h2 := (g.toEquiv n).2
-  simp only [EnrichedObject.single, List.length_cons, List.length_nil] at h1 h2
+  simp only [TranscendentalSyntax.Programme.single, List.length_cons, List.length_nil] at h1 h2
   omega
 
 omit [DecidableEq Symbol] in
 /-- The weight of a single instance is the weight of its index. -/
 theorem groupoidWeight_single (w : I → ℝ≥0∞) (i : I) :
-    groupoidWeight w (EnrichedObject.single i) = w i := by
+    groupoidWeight w (TranscendentalSyntax.Programme.single i) = w i := by
   rw [groupoidWeight, autCard_single, interactionWeight]
-  simp [EnrichedObject.single]
+  simp [TranscendentalSyntax.Programme.single]
 
 /-- On no symbol, the classes are the indices. -/
 noncomputable def emptyClassEquiv (P : I → Clause Symbol) :
     I ≃ Execution P (· ∈ (∅ : Set Symbol)) .closed :=
   Equiv.ofBijective
-    (fun i => Execution.mk P _ .closed (EnrichedObject.single i) (accepted_single_empty P i))
-    ⟨fun _ _ hij => EnrichedObject.eq_of_isomorphic_single ((Execution.mk_eq_mk_iff _ _).1 hij),
+    (fun i => Execution.mk P _ .closed (TranscendentalSyntax.Programme.single i)
+      (accepted_single_empty P i))
+    ⟨fun _ _ hij => TranscendentalSyntax.Programme.eq_of_isomorphic_single
+        ((Execution.mk_eq_mk_iff _ _).1 hij),
       fun κ => by
         induction κ using Quotient.inductionOn with
         | h δ =>
           obtain ⟨i, hi⟩ := eq_single_of_accepted_empty δ.2
-          exact ⟨i, Quotient.sound (show Interaction.Isomorphic (EnrichedObject.single i) δ.1 by
-            rw [hi]; exact Interaction.Isomorphic.refl _)⟩⟩
+          exact ⟨i, Quotient.sound
+            (show Interaction.Isomorphic (TranscendentalSyntax.Programme.single i) δ.1 by
+              rw [hi]; exact Interaction.Isomorphic.refl _)⟩⟩
 
 /-- **Execution on no symbol** gives back the series a programme presents. -/
 theorem Programme.execution_empty (P : Programme Symbol I) : P.execution ∅ = P.series := by
@@ -283,58 +294,60 @@ theorem series_sumIndex (P : Programme Symbol (I ⊕ J)) :
 
 end Programme
 
-/-! ## Enriched objects that require every literal -/
+/-! ## Core programmes that require every literal -/
 
-section Enriched
+section Programmes
 
 variable {Symbol : Type v} [DecidableEq Symbol] {ι : Type u}
 
-/-- The programme of the values of an enriched object, with weights. -/
-abbrev valuesProgramme (Y : EnrichedObject ι Symbol) (w : ι → ℝ≥0∞) : Programme Symbol ι :=
+/-- The programme at 1 of the values of a core programme, with weights. -/
+abbrev valuesProgramme (Y : TranscendentalSyntax.Programme ι Symbol) (w : ι → ℝ≥0∞) :
+    Programme Symbol ι :=
   ⟨Y.values, w⟩
 
-/-- **The execution of an object that requires every literal** is the sum over its enriched
-classes: Paper III's execution of its values, read on the first paper's enriched classes. -/
-theorem execution_valuesProgramme {Y : EnrichedObject ι Symbol} {A : Set Symbol}
+/-- **The execution of a core programme that requires every literal** is the sum over its
+classes: Paper III's execution of its values, read on the first paper's classes. -/
+theorem execution_valuesProgramme {Y : TranscendentalSyntax.Programme ι Symbol} {A : Set Symbol}
     (h : RequiresAll Y (· ∈ A)) (w : ι → ℝ≥0∞) (D : Configuration Symbol) :
     (valuesProgramme Y w).execution A D =
-      ∑' κ : {κ : EnrichedExecution Y (· ∈ A) //
-          Configuration.mk (EnrichedExecution.resolvent Y (· ∈ A) κ) = D},
-        groupoidWeight w (EnrichedExecution.rep Y (· ∈ A) κ.1) := by
+      ∑' κ : {κ : ProgrammeExecution Y (· ∈ A) //
+          Configuration.mk (ProgrammeExecution.resolvent Y (· ∈ A) κ) = D},
+        groupoidWeight w (ProgrammeExecution.rep Y (· ∈ A) κ.1) := by
   have hres : ∀ κ, (valuesProgramme Y w).residual A (executionEquiv h κ) =
-      Configuration.mk (EnrichedExecution.resolvent Y (· ∈ A) κ) := by
+      Configuration.mk (ProgrammeExecution.resolvent Y (· ∈ A) κ) := by
     intro κ
     induction κ using Quotient.inductionOn with
     | h δ =>
       exact (Programme.residual_mk (P := valuesProgramme Y w) ((accepted_iff h).1 δ.2)).trans
-        (mk_eq_mk_of_clauseVariant (EnrichedExecution.resolvent_mk Y _ δ.1 δ.2))
+        (mk_eq_mk_of_clauseVariant (ProgrammeExecution.resolvent_mk Y _ δ.1 δ.2))
   have hwt : ∀ κ, (valuesProgramme Y w).classWeight A (executionEquiv h κ) =
-      groupoidWeight w (EnrichedExecution.rep Y (· ∈ A) κ) := by
+      groupoidWeight w (ProgrammeExecution.rep Y (· ∈ A) κ) := by
     intro κ
     induction κ using Quotient.inductionOn with
     | h δ =>
       exact (Programme.classWeight_mk (P := valuesProgramme Y w) ((accepted_iff h).1 δ.2)).trans
         (groupoidWeight_rep_mk Y w _ δ.2).symm
   let f := (executionEquiv h).subtypeEquiv
-    (p := fun κ => Configuration.mk (EnrichedExecution.resolvent Y (· ∈ A) κ) = D)
+    (p := fun κ => Configuration.mk (ProgrammeExecution.resolvent Y (· ∈ A) κ) = D)
     (q := fun κ => (valuesProgramme Y w).residual A κ = D) fun κ => by rw [hres]
   calc (valuesProgramme Y w).execution A D
       = ∑' κ : {κ // (valuesProgramme Y w).residual A κ = D},
           (valuesProgramme Y w).classWeight A κ := rfl
-    _ = ∑' κ : {κ : EnrichedExecution Y (· ∈ A) //
-          Configuration.mk (EnrichedExecution.resolvent Y (· ∈ A) κ) = D},
+    _ = ∑' κ : {κ : ProgrammeExecution Y (· ∈ A) //
+          Configuration.mk (ProgrammeExecution.resolvent Y (· ∈ A) κ) = D},
           (valuesProgramme Y w).classWeight A (f κ) :=
         (f.tsum_eq fun κ => (valuesProgramme Y w).classWeight A κ.1).symm
     _ = _ := tsum_congr fun κ => hwt κ.1
 
-end Enriched
+end Programmes
 
 /-! ## Hiding on configurations -/
 
 section Hiding
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : EnrichedObject ι Symbol}
-  {W : EnrichedObject κ Symbol} {A B : Symbol → Prop}
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u}
+  {X : TranscendentalSyntax.Programme ι Symbol} {W : TranscendentalSyntax.Programme κ Symbol}
+  {A B : Symbol → Prop}
 
 /-- **Weighted hiding adequacy on configurations**: the package's
 `weightedExecution_union_hide`, with the configurations of resolvents in place of labelled
@@ -342,36 +355,38 @@ residuals. When `W` avoids `A ⊆ B`, the classes of `W ⊎ Hide_A(X)` and of `W
 resolvents of the configuration `D` weigh the same. -/
 theorem tsum_resolvent_union_hide (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     (wX : ι → ℝ≥0∞) (wW : κ → ℝ≥0∞) (D : Configuration Symbol) :
-    ∑' c : {c : EnrichedExecution (W.union (X.hide A)) B //
-        Configuration.mk (EnrichedExecution.resolvent _ B c) = D},
-      groupoidWeight (Sum.elim wW (hiddenWeight X wX A)) (EnrichedExecution.rep _ B c.1) =
-    ∑' d : {d : EnrichedExecution (W.union X) B //
-        Configuration.mk (EnrichedExecution.resolvent _ B d) = D},
-      groupoidWeight (Sum.elim wW wX) (EnrichedExecution.rep _ B d.1) := by
-  have e₁ := tsum_subtype {c : EnrichedExecution (W.union (X.hide A)) B |
-      Configuration.mk (EnrichedExecution.resolvent _ B c) = D}
-    (fun c => groupoidWeight (Sum.elim wW (hiddenWeight X wX A)) (EnrichedExecution.rep _ B c))
-  have e₂ := tsum_subtype {d : EnrichedExecution (W.union X) B |
-      Configuration.mk (EnrichedExecution.resolvent _ B d) = D}
-    (fun d => groupoidWeight (Sum.elim wW wX) (EnrichedExecution.rep _ B d))
+    ∑' c : {c : ProgrammeExecution (W.union (X.hide A)) B //
+        Configuration.mk (ProgrammeExecution.resolvent _ B c) = D},
+      groupoidWeight (Sum.elim wW (hiddenWeight X wX A)) (ProgrammeExecution.rep _ B c.1) =
+    ∑' d : {d : ProgrammeExecution (W.union X) B //
+        Configuration.mk (ProgrammeExecution.resolvent _ B d) = D},
+      groupoidWeight (Sum.elim wW wX) (ProgrammeExecution.rep _ B d.1) := by
+  have e₁ := tsum_subtype {c : ProgrammeExecution (W.union (X.hide A)) B |
+      Configuration.mk (ProgrammeExecution.resolvent _ B c) = D}
+    (fun c => groupoidWeight (Sum.elim wW (hiddenWeight X wX A)) (ProgrammeExecution.rep _ B c))
+  have e₂ := tsum_subtype {d : ProgrammeExecution (W.union X) B |
+      Configuration.mk (ProgrammeExecution.resolvent _ B d) = D}
+    (fun d => groupoidWeight (Sum.elim wW wX) (ProgrammeExecution.rep _ B d))
   refine e₁.trans (Eq.trans ?_ e₂.symm)
-  rw [← (Equiv.sigmaFiberEquiv (EnrichedObject.expansionClass X A W B hAB)).tsum_eq,
+  rw [← (Equiv.sigmaFiberEquiv (TranscendentalSyntax.Programme.expansionClass X A W B hAB)).tsum_eq,
     tsum_sigma']
   refine tsum_congr fun d => ?_
   simp only [Equiv.sigmaFiberEquiv_apply]
-  obtain ⟨c₀, hc₀⟩ := EnrichedObject.expansionClass_surjective hAB hW d
-  by_cases hd : Configuration.mk (EnrichedExecution.resolvent (W.union X) B d) = D
-  · rw [Set.indicator_of_mem (s := {d : EnrichedExecution (W.union X) B |
-      Configuration.mk (EnrichedExecution.resolvent _ B d) = D}) hd,
+  obtain ⟨c₀, hc₀⟩ := TranscendentalSyntax.Programme.expansionClass_surjective hAB hW d
+  by_cases hd : Configuration.mk (ProgrammeExecution.resolvent (W.union X) B d) = D
+  · rw [Set.indicator_of_mem (s := {d : ProgrammeExecution (W.union X) B |
+      Configuration.mk (ProgrammeExecution.resolvent _ B d) = D}) hd,
       ← tsum_groupoidWeight_fibre hAB wX wW hc₀]
     refine tsum_congr fun c => Set.indicator_of_mem ?_ _
-    have h1 := mk_eq_mk_of_clauseVariant (EnrichedObject.resolvent_expansionClass hAB c.1)
+    have h1 :=
+      mk_eq_mk_of_clauseVariant (TranscendentalSyntax.Programme.resolvent_expansionClass hAB c.1)
     rw [c.2] at h1
     exact h1.symm.trans hd
-  · rw [Set.indicator_of_notMem (s := {d : EnrichedExecution (W.union X) B |
-      Configuration.mk (EnrichedExecution.resolvent _ B d) = D}) hd]
+  · rw [Set.indicator_of_notMem (s := {d : ProgrammeExecution (W.union X) B |
+      Configuration.mk (ProgrammeExecution.resolvent _ B d) = D}) hd]
     refine tsum_eq_zero_iff.2 fun c => Set.indicator_of_notMem (fun hc => hd ?_) _
-    have h1 := mk_eq_mk_of_clauseVariant (EnrichedObject.resolvent_expansionClass hAB c.1)
+    have h1 :=
+      mk_eq_mk_of_clauseVariant (TranscendentalSyntax.Programme.resolvent_expansionClass hAB c.1)
     rw [c.2] at h1
     exact h1.trans hc
 
@@ -383,32 +398,33 @@ namespace Series
 
 variable {Symbol : Type u} [DecidableEq Symbol]
 
-/-- The programme of a series as an enriched object with every literal as an obligation. -/
+/-- The programme of a series as a core programme that requires every literal. -/
 noncomputable def closedObject (σ : Series Symbol) :
-    EnrichedObject (Configuration Symbol) Symbol :=
+    TranscendentalSyntax.Programme (Configuration Symbol) Symbol :=
   closedEmbed σ.programme.clause
 
-/-- The clauses of a series as an enriched object with no extra obligation: its obligations are
-its literals. -/
+/-- The clauses of a series as a core programme, with the requirement that its literals
+present. -/
 noncomputable def clauseObject (σ : Series Symbol) :
-    EnrichedObject {E : Configuration Symbol // σ E ≠ 0} Symbol :=
-  EnrichedObject.embed σ.clauseProgramme.clause
+    TranscendentalSyntax.Programme {E : Configuration Symbol // σ E ≠ 0} Symbol :=
+  TranscendentalSyntax.Programme.embed σ.clauseProgramme.clause
 
 omit [DecidableEq Symbol] in
 /-- The clauses of a series with no literal on `R` avoid `R`. -/
 theorem clauseObject_avoids {σ : Series Symbol} {R : Set Symbol} (h : σ.NoLiteralOn R) :
     σ.clauseObject.Avoids (· ∈ R) := by
   intro a ha hR
-  obtain ⟨E, hE⟩ := EnrichedObject.obligation_embed.1 ha
+  obtain ⟨b, ⟨E, hE⟩, hab⟩ := TranscendentalSyntax.Programme.requirement_embed.1 ha
   have hfree := h E.1 E.2
   rw [← Configuration.mk_out E.1, Configuration.free_mk] at hfree
+  rw [hab.2.1] at hR
   exact hfree _ hE hR
 
 omit [DecidableEq Symbol] in
 theorem series_clauseObject (σ : Series Symbol) :
     (valuesProgramme σ.clauseObject σ.clauseProgramme.weight).series = σ := by
   have : valuesProgramme σ.clauseObject σ.clauseProgramme.weight = σ.clauseProgramme := by
-    simp only [valuesProgramme, clauseObject, EnrichedObject.embed_values]
+    simp only [valuesProgramme, clauseObject, TranscendentalSyntax.Programme.embed_values]
   rw [this]
   exact σ.clauseProgramme_presents
 
@@ -421,8 +437,8 @@ theorem series_closedObject (σ : Series Symbol) :
   rw [this]
   exact σ.programme_presents
 
-/-- **The hidden object presents the execution.** The values of `Hide_R(X)`, with the weights
-`w(Γ)/|Aut Γ|` of the classes, present `σ_R`. -/
+/-- **The hidden core programme presents the execution.** The values of `Hide_R(X)`, with the
+weights `w(Γ)/|Aut Γ|` of the classes, present `σ_R`. -/
 theorem series_hidden (σ : Series Symbol) (R : Set Symbol) :
     (valuesProgramme (σ.closedObject.hide (· ∈ R))
       (hiddenWeight σ.closedObject σ (· ∈ R))).series = σ.execution R := by
@@ -434,11 +450,11 @@ theorem series_hidden (σ : Series Symbol) (R : Set Symbol) :
   rw [execution, ← hprog, execution_valuesProgramme hX]
   exact (Equiv.subtypeEquivRight
     (p := fun κ => Configuration.mk ((σ.closedObject.hide (· ∈ R)).values κ) = E)
-    (q := fun κ => Configuration.mk (EnrichedExecution.resolvent σ.closedObject (· ∈ R) κ) = E)
+    (q := fun κ => Configuration.mk (ProgrammeExecution.resolvent σ.closedObject (· ∈ R) κ) = E)
     fun κ => by
       rw [show (σ.closedObject.hide (· ∈ R)).values κ =
-          EnrichedExecution.resolvent σ.closedObject (· ∈ R) κ from
-        EnrichedExecution.residual_values _ _ κ]).tsum_eq
+          ProgrammeExecution.resolvent σ.closedObject (· ∈ R) κ from
+        ProgrammeExecution.residual_values _ _ κ]).tsum_eq
     (fun κ => hiddenWeight σ.closedObject σ (· ∈ R) κ.1)
 
 /-- **Staging** (Paper III at 964c2c6a, Lemma 2.6 (LOG-006), rule (X2) at 1):

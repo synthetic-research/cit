@@ -27,7 +27,7 @@ lists the literal positions in the opposite order. -/
 theorem scanner_public_canonical (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
     (A : ResourceScanner.Sym → Prop) :
-    weightedExecution (EnrichedObject.embed (Sum.elim (scannerPublicValues D) C))
+    weightedExecution (Programme.embed (Sum.elim (scannerPublicValues D) C))
       (Sum.elim (scannerPublicWeights D w α) c) A [] =
     contextualScalar .a .b (scannerResidualPairs D) (scannerPublicWeights D w α) C c A := by
   unfold contextualScalar
@@ -41,9 +41,9 @@ theorem scanner_hidden_canonical (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
     (A : ResourceScanner.Sym → Prop) :
     weightedExecution
-      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+      (((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
         ((scannerObject D).hide ResourceScanner.Split.selected)).union
-        (EnrichedObject.embed C))
+        (Programme.embed C))
       (Sum.elim (Sum.elim (fun _ => α)
         (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c) A [] =
     contextualScalar .a .b (scannerResidualPairs D) (scannerPublicWeights D w α) C c A :=
@@ -53,11 +53,11 @@ theorem scanner_source_canonical (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
     (A : ResourceScanner.Sym → Prop)
     (hA : ∀ s, ResourceScanner.Split.selected s → A s)
-    (hW : ((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
-      (EnrichedObject.embed C)).Avoids ResourceScanner.Split.selected) :
+    (hW : ((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
+      (Programme.embed C)).Avoids ResourceScanner.Split.selected) :
     weightedExecution
-      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
-        (EnrichedObject.embed C)).union (scannerObject D))
+      (((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
+        (Programme.embed C)).union (scannerObject D))
       (Sum.elim (Sum.elim (fun _ => α) c) w) A [] =
     contextualScalar .a .b (scannerResidualPairs D) (scannerPublicWeights D w α) C c A :=
   (scanner_source_scalar_exact D w α C c A hA hW).trans
@@ -91,9 +91,9 @@ theorem scanner_hidden_presentation_rank_lower_bound {J : Type} [Fintype J]
     (h : ∀ (L : Type) (C : L → Clause ResourceScanner.Sym)
         (c : L → ℝ≥0∞) (A : ResourceScanner.Sym → Prop),
       focus.observes (weightedExecution
-        (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+        (((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
           ((scannerObject D).hide ResourceScanner.Split.selected)).union
-          (EnrichedObject.embed C))
+          (Programme.embed C))
         (Sum.elim (Sum.elim (fun _ => α)
           (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c) A []) ↔
       focus.observes (contextualScalar .a .b Q v C c A + q)) :
@@ -184,9 +184,9 @@ theorem scanner_operands_scalar_exact {K : Type} (D : Nat)
     (wF : ScannerFIndex D → ℝ≥0∞) (wG : ScannerGIndex D → ℝ≥0∞)
     (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
     (A : ResourceScanner.Sym → Prop) :
-    weightedExecution (EnrichedObject.embed (Sum.elim C (scannerOperandProgramme D)))
+    weightedExecution (Programme.embed (Sum.elim C (scannerOperandProgramme D)))
       (Sum.elim c (Sum.elim wF wG)) A [] =
-    weightedExecution (EnrichedObject.embed (Sum.elim C
+    weightedExecution (Programme.embed (Sum.elim C
       (ResourceInteraction.programme (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))))
       (Sum.elim c (scannerOperandWeights D wF wG)) A [] := by
   let e := Equiv.sumCongr (Equiv.refl K) (scannerOperandEquiv D)
@@ -216,10 +216,10 @@ theorem scanner_operands_canonical {K : Type} (D : Nat)
     (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
     (A : ResourceScanner.Sym → Prop)
     (hA : ∀ s, ResourceScanner.Split.selected s → A s)
-    (hW : ((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
-      (EnrichedObject.embed C)).Avoids ResourceScanner.Split.selected) :
+    (hW : ((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
+      (Programme.embed C)).Avoids ResourceScanner.Split.selected) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (Sum.elim (fun _ : Unit => scannerBroadClause D) C)
+      (Programme.embed (Sum.elim (Sum.elim (fun _ : Unit => scannerBroadClause D) C)
         (scannerOperandProgramme D)))
       (Sum.elim (Sum.elim (fun _ => α) c) (Sum.elim wF wG)) A [] =
     contextualScalar .a .b (scannerResidualPairs D)
@@ -228,7 +228,7 @@ theorem scanner_operands_canonical {K : Type} (D : Nat)
     (Sum.elim (fun _ : Unit => scannerBroadClause D) C) (Sum.elim (fun _ => α) c) A
   have hs := scanner_source_canonical D (scannerOperandWeights D wF wG) α C c A hA hW
   unfold scannerObject at hs
-  rw [← EnrichedObject.embed_union,← EnrichedObject.embed_union] at hs
+  rw [← Programme.embed_union,← Programme.embed_union] at hs
   exact he.trans hs
 
 theorem scanner_operandWeights_positive_finite (D : Nat)

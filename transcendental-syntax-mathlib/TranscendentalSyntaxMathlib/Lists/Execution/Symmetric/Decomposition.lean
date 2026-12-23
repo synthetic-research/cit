@@ -24,12 +24,12 @@ interaction whose block contains it (`Staging.copyOf`).
 * **For hiding** (`same_expand_hide_iff`). Let `ε` be admissible over `W ⊎ Hide_A(X)` on `B`
   (`W.union (X.hide A)`, the paper's `X ∖ A + W`). Read as an interaction over the staged
   programme whose pieces are the representatives of the classes of `X` on `A`
-  (`EnrichedObject.values_union_hide`), it satisfies the decomposition lemma, since the
-  representatives are exposed (`EnrichedObject.exposedPieces_rep`).
+  (`Programme.values_union_hide`), it satisfies the decomposition lemma, since the
+  representatives are exposed (`Programme.exposedPieces_rep`).
 * **The units are the `A`-components** (`inner_iff_of_avoids`, `inner_expand_iff`). The paper's
   `A`-components keep the links whose labels have their symbol in `A`; a label and its value have
   the same symbol (the paper's (W1)), and links are read here on values. When `W` is free of `A`
-  (`EnrichedObject.Avoids`), a link of an interaction over `W ⊎ X` admissible on `B` has its
+  (`Programme.Avoids`), a link of an interaction over `W ⊎ X` admissible on `B` has its
   symbol in `A` exactly when it is inner, by the core's `Staging.inner_of_link`. For `A ⊆ B` the
   expansion of `ε` is admissible on `B` (`Staging.admissible_expand`), so its units are its
   `A`-components, and the decomposition lemma for hiding is the paper's statement.
@@ -37,9 +37,9 @@ interaction whose block contains it (`Staging.copyOf`).
 Core declarations used: `Staging.copyOf_eq_of_same`, `Staging.same_of_copy`,
 `Staging.copyOf_offset_add`, `Staging.exists_block`, `Staging.same_inl_iff`,
 `Staging.getElem?_expand_inl`, `Staging.inner_of_link`, `Staging.literal_direct_eq_some`,
-`Staging.admissible_expand`, `EnrichedObject.values_union_hide`,
-`EnrichedObject.values_union_eq_direct`, `EnrichedObject.exposedPieces_rep`,
-`EnrichedObject.Avoids.not_mem_values`.
+`Staging.admissible_expand`, `Programme.values_union_hide`,
+`Programme.values_union_eq_direct`, `Programme.exposedPieces_rep`,
+`Programme.Avoids.not_mem_values`.
 -/
 
 namespace Contraction
@@ -100,8 +100,8 @@ end Staged
 
 section Hiding
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : EnrichedObject ι Symbol}
-  {A B : Symbol → Prop} {W : EnrichedObject κ Symbol}
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : Programme ι Symbol}
+  {A B : Symbol → Prop} {W : Programme κ Symbol}
 
 /-- **The decomposition lemma for hiding** (the first paper at 0a8a6b16, the step *Fullness* of
 the proof of Theorem 6.33). For an interaction `ε` over `X ∖ A + W` admissible on `B`, two
@@ -109,14 +109,14 @@ instances of its expansion lie in one unit exactly when they lie in one copy; th
 clauses of `W` are units on their own (`same_expand_inl_iff`). With `A ⊆ B` and `W` free of `A`,
 the units are the paper's `A`-components (`inner_expand_iff`). -/
 theorem same_expand_hide_iff
-    {ε : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)}
+    {ε : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)}
     (hε : ε.Admissible (W.union (X.hide A)).values B) {N M : Nat}
-    (hN : N < (expand X.values (EnrichedExecution.rep X A) ε).instances.length)
-    (hM : M < (expand X.values (EnrichedExecution.rep X A) ε).instances.length) :
-    Same W.values X.values A (expand X.values (EnrichedExecution.rep X A) ε) N M ↔
-      copyOf (EnrichedExecution.rep X A) ε N = copyOf (EnrichedExecution.rep X A) ε M := by
-  rw [EnrichedObject.values_union_hide] at hε
-  exact same_expand_iff hε EnrichedObject.exposedPieces_rep hN hM
+    (hN : N < (expand X.values (ProgrammeExecution.rep X A) ε).instances.length)
+    (hM : M < (expand X.values (ProgrammeExecution.rep X A) ε).instances.length) :
+    Same W.values X.values A (expand X.values (ProgrammeExecution.rep X A) ε) N M ↔
+      copyOf (ProgrammeExecution.rep X A) ε N = copyOf (ProgrammeExecution.rep X A) ε M := by
+  rw [Programme.values_union_hide] at hε
+  exact same_expand_iff hε Programme.exposedPieces_rep hN hM
 
 omit [DecidableEq Symbol] in
 /-- When `W` is free of `A`, a link of an interaction over `W ⊎ X` admissible on `B` is inner
@@ -126,7 +126,7 @@ theorem inner_iff_of_avoids (hW : W.Avoids A) {δ : TranscendentalSyntax.Interac
     (hδ : δ.Admissible (W.union X).values B) {l : Link} (hl : l ∈ δ.links) :
     Inner W.values X.values A δ l ↔
       ∃ a, δ.literal (W.union X).values l.1 = some a ∧ A a.symbol := by
-  rw [EnrichedObject.values_union_eq_direct] at hδ ⊢
+  rw [Programme.values_union_eq_direct] at hδ ⊢
   refine ⟨fun h => h.2.2, fun ⟨a, ha, hA⟩ => ?_⟩
   have hnotW : ∀ (o' : Occurrence) (b : Literal Symbol) (j : κ),
       δ.instances[o'.inst]? = some (.inl j) → (W.values j)[o'.pos]? = some (.literal b) →
@@ -143,16 +143,16 @@ theorem inner_iff_of_avoids (hW : W.Avoids A) {δ : TranscendentalSyntax.Interac
 of the expansion of an interaction over `X ∖ A + W` admissible on `B` is inner exactly when its
 symbol is in `A`. -/
 theorem inner_expand_iff (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
-    {ε : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)}
+    {ε : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)}
     (hε : ε.Admissible (W.union (X.hide A)).values B) {l : Link}
-    (hl : l ∈ (expand X.values (EnrichedExecution.rep X A) ε).links) :
-    Inner W.values X.values A (expand X.values (EnrichedExecution.rep X A) ε) l ↔
-      ∃ a, (expand X.values (EnrichedExecution.rep X A) ε).literal (W.union X).values l.1 =
+    (hl : l ∈ (expand X.values (ProgrammeExecution.rep X A) ε).links) :
+    Inner W.values X.values A (expand X.values (ProgrammeExecution.rep X A) ε) l ↔
+      ∃ a, (expand X.values (ProgrammeExecution.rep X A) ε).literal (W.union X).values l.1 =
         some a ∧ A a.symbol := by
-  rw [EnrichedObject.values_union_hide] at hε
+  rw [Programme.values_union_hide] at hε
   refine inner_iff_of_avoids (B := B) hW ?_ hl
-  rw [EnrichedObject.values_union_eq_direct]
-  exact admissible_expand hAB hε fun c => (EnrichedExecution.rep_accepted X A c).admissible
+  rw [Programme.values_union_eq_direct]
+  exact admissible_expand hAB hε fun c => (ProgrammeExecution.rep_accepted X A c).admissible
 
 end Hiding
 

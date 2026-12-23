@@ -1,4 +1,4 @@
-import TranscendentalSyntax.Execution.Labelled.Enriched
+import TranscendentalSyntax.Execution.Labelled.Programmes
 import TranscendentalSyntax.Execution.Reindexing
 import TranscendentalSyntax.Execution.Invariance
 
@@ -6,8 +6,8 @@ import TranscendentalSyntax.Execution.Invariance
 # Union with disjoint private symbols
 
 This module proves that two modules whose private symbols stay inside them can be hidden
-separately: the enriched execution of their union is the union of their enriched executions
-(`EnrichedObject.ofModule_union`).
+separately: the execution of their union, as a programme, is the union of their executions
+(`Programme.ofModule_union`).
 
 * **An interaction lies in one module.** Each link of an admissible interaction over the union,
   on the union of the private symbols, joins two literals with a private symbol, and the
@@ -15,21 +15,21 @@ separately: the enriched execution of their union is the union of their enriched
   instances of one module, and a connected interaction has all its instances in one module.
   Its acceptance over the union is its acceptance over that module, since the other module
   holds no partner for a private literal.
-* **A bijection of classes.** `EnrichedObject.unionClass` sends a class of either module to the
-  class of the union it gives. It is injective (`EnrichedObject.unionClass_injective`): an
+* **A bijection of classes.** `Programme.unionClass` sends a class of either module to the
+  class of the union it gives. It is injective (`Programme.unionClass_injective`): an
   isomorphism keeps the clause of each instance, so it relates two interactions of the same
   module, and it is then an isomorphism over that module. It is surjective
-  (`EnrichedObject.unionClass_surjective`), because each accepted interaction lies in one
+  (`Programme.unionClass_surjective`), because each accepted interaction lies in one
   module.
-* **Residuals and extra obligations.** The labelled clause of each class is a variant of the
-  labelled clause of its image (`EnrichedObject.ofModule_union_clauses`), and the extra
-  obligations are equal (`EnrichedObject.ofModule_union_extraObligations`).
+* **Residuals and requirements.** The labelled clause of each class is a variant of the
+  labelled clause of its image (`Programme.ofModule_union_clauses`), so the two have the same
+  labels, and the requirements are equal (`Programme.ofModule_union_requirement`).
 
-* **Reindexing.** Along a bijection of indices, the classes of the reindexed object and of the
-  object are in bijection, with the same resolvents (`EnrichedObject.countsAgree_reindex`).
+* **Reindexing.** Along a bijection of indices, the classes of the reindexed programme and of the
+  programme are in bijection, with the same resolvents (`Programme.countsAgree_reindex`).
 
-The conclusion is stated with `EnrichedObject.Isomorphic`: a bijection of the indices carrying
-each labelled clause to a variant, with equal extra obligations.
+The conclusion is stated with `Programme.Isomorphic`: a bijection of the indices carrying
+each labelled clause to a variant, with equal requirements.
 
 Source: the paper's Proposition `prop:union` (Section 5), which the paper proves by hand; its
 appendix of Lean declarations has no item for it. The bijection along a reindexing serves the
@@ -41,9 +41,9 @@ Deviations from the paper's statement:
   occurs in `Ψ₁`, and none of `P₁` in `Ψ₂`. Only the last two are assumed here, read on the
   symbols of literals (`h₁` and `h₂`); together they give disjointness on every symbol that
   occurs in a literal of the union.
-* The paper's equality is read as `EnrichedObject.Isomorphic`, which is finer than the paper's
+* The paper's equality is read as `Programme.Isomorphic`, which is finer than the paper's
   `≈` (Definition `def:ctx-equiv`, item 3): the labels are kept rather than renamed, and the
-  extra obligations are equal rather than equal up to inert literals.
+  requirements are equal, where the paper compares obligations up to inert literals.
 -/
 
 namespace TranscendentalSyntax
@@ -161,24 +161,31 @@ private theorem accepted_reindex {A B : Symbol → Prop}
 
 end Interaction
 
-namespace EnrichedObject
+namespace Programme
 
 variable {ι κ : Type u}
 
-/-- The object over the indices `ι` that reads the clauses of `X` along `f`, with the same
-extra obligations. -/
-def reindex (X : EnrichedObject κ Symbol) (f : ι → κ) : EnrichedObject ι Symbol where
+/-- The programme over the indices `ι` that reads the clauses of `X` along `f`, with the same
+requirement. -/
+def reindex (X : Programme κ Symbol) (f : ι → κ) : Programme ι Symbol where
   clauses i := X.clauses (f i)
-  extraObligations := X.extraObligations
+  requirement := X.requirement
+  closedUnderRenaming := X.closedUnderRenaming
+  representationInvariant i := X.representationInvariant (f i)
 
-private theorem labelledAt_reindex (X : EnrichedObject κ Symbol) (f : ι → κ) (δ : Interaction ι)
+/-- Reindexing keeps the requirement. -/
+theorem requirement_reindex {X : Programme κ Symbol} {f : ι → κ} {a : Literal Symbol} :
+    (X.reindex f).requirement a ↔ X.requirement a :=
+  Iff.rfl
+
+private theorem labelledAt_reindex (X : Programme κ Symbol) (f : ι → κ) (δ : Interaction ι)
     (o : Occurrence) : X.labelledAt (δ.reindex f) o = (X.reindex f).labelledAt δ o := by
   unfold labelledAt
   rw [Interaction.getElem?_reindex]
   cases δ.instances[o.inst]? <;> rfl
 
-/-- The residual of a reindexed interaction is the residual over the reindexed object. -/
-private theorem residual_reindex [DecidableEq Symbol] (X : EnrichedObject κ Symbol) (f : ι → κ)
+/-- The residual of a reindexed interaction is the residual over the reindexed programme. -/
+private theorem residual_reindex [DecidableEq Symbol] (X : Programme κ Symbol) (f : ι → κ)
     (δ : Interaction ι) : X.residual (δ.reindex f) = (X.reindex f).residual δ := by
   unfold residual residualWith
   rw [Interaction.unifier_reindex (P := (X.reindex f).values) (Q := X.values) (fun _ => rfl) δ,
@@ -187,38 +194,26 @@ private theorem residual_reindex [DecidableEq Symbol] (X : EnrichedObject κ Sym
   funext o
   rw [labelledAt_reindex]
 
-theorem embed_reindex (P : κ → Clause Symbol) (f : ι → κ) :
-    (embed P).reindex f = embed (fun i => P (f i)) :=
-  rfl
+/-- A reindexed embedding has the residuals of the embedding of the reindexed plain programme,
+since residuals read only the labelled clauses. The two programmes may differ in their
+requirements when `f` is not onto. -/
+theorem residual_embed_reindex [DecidableEq Symbol] (P : κ → Clause Symbol) (f : ι → κ)
+    (δ : Interaction ι) : ((embed P).reindex f).residual δ = (embed fun i => P (f i)).residual δ :=
+  residual_congr rfl δ
 
-end EnrichedObject
+end Programme
 
 /-! ## Classes along a bijection of indices -/
 
-namespace EnrichedObject
+namespace Programme
 
-variable {ι κ : Type u} {X : EnrichedObject κ Symbol} {f : ι → κ} {g : κ → ι}
+variable {ι κ : Type u} {X : Programme κ Symbol} {f : ι → κ} {g : κ → ι}
 
-/-- Along a map of indices onto the indices of `X`, reindexing keeps the obligations. -/
-theorem obligation_reindex (hfg : ∀ k, f (g k) = k) {a : Literal Symbol} :
-    (X.reindex f).Obligation a ↔ X.Obligation a := by
-  constructor
-  · rintro (⟨i, hi⟩ | hs)
-    · exact Or.inl ⟨f i, hi⟩
-    · exact Or.inr hs
-  · rintro (⟨k, hk⟩ | hs)
-    · refine Or.inl ⟨g k, ?_⟩
-      show Item.literal a ∈ (X.clauses (f (g k))).labels
-      rw [hfg]
-      exact hk
-    · exact Or.inr hs
-
-/-- Along a bijection of indices, an interaction is accepted over the reindexed object exactly
-when its reindexing is accepted over the object. -/
-private theorem accepted_reindex_iff (hfg : ∀ k, f (g k) = k) {A : Symbol → Prop}
-    {δ : Interaction ι} : (X.reindex f).Accepted A δ ↔ X.Accepted A (δ.reindex f) := by
-  have hlink : ∀ a, (X.reindex f).Required A a ↔ X.Required A a := fun a =>
-    and_congr_right fun _ => exists_congr fun _ => and_congr_left fun _ => obligation_reindex hfg
+/-- Along a map of indices, an interaction is accepted over the reindexed programme exactly when
+its reindexing is accepted over the programme, since reindexing keeps the requirement. -/
+private theorem accepted_reindex_iff {A : Symbol → Prop} {δ : Interaction ι} :
+    (X.reindex f).Accepted A δ ↔ X.Accepted A (δ.reindex f) := by
+  have hlink : ∀ a, (X.reindex f).Required A a ↔ X.Required A a := fun _ => Iff.rfl
   have hadm := Interaction.admissible_reindex_iff (P := (X.reindex f).values) (Q := X.values)
     (e := f) (fun _ => rfl) A δ
   have hsol := Interaction.solvable_reindex_iff (P := (X.reindex f).values) (Q := X.values)
@@ -234,35 +229,35 @@ private theorem accepted_reindex_iff (hfg : ∀ k, f (g k) = k) {A : Symbol → 
     refine ⟨hadm.mp h.admissible, hsol.mp h.solvable, fun o a ha hl => ?_⟩
     exact h.complete o a (by rw [hlab]; exact ha) ((hlink a).mp hl)
 
-/-- The class map along a bijection of indices: the class of an interaction over
-`X.reindex f` goes to the class of its reindexing over `X`. -/
-def reindexClass (hfg : ∀ k, f (g k) = k) (A : Symbol → Prop) :
-    EnrichedExecution (X.reindex f) A → EnrichedExecution X A :=
+/-- The class map along a map of indices: the class of an interaction over `X.reindex f` goes
+to the class of its reindexing over `X`. -/
+def reindexClass (A : Symbol → Prop) :
+    ProgrammeExecution (X.reindex f) A → ProgrammeExecution X A :=
   Quotient.lift
-    (fun δ => EnrichedExecution.mk X A (δ.1.reindex f) ((accepted_reindex_iff hfg).mp δ.2))
+    (fun δ => ProgrammeExecution.mk X A (δ.1.reindex f) (accepted_reindex_iff.mp δ.2))
     (fun δ δ' (h : Interaction.Isomorphic δ.1 δ'.1) =>
       Quotient.sound (show Interaction.Isomorphic _ _ from h.elim fun e => ⟨e.reindex f⟩))
 
-private theorem reindexClass_mk (hfg : ∀ k, f (g k) = k) {A : Symbol → Prop}
+private theorem reindexClass_mk {A : Symbol → Prop}
     (δ : Interaction ι) (h : (X.reindex f).Accepted A δ) :
-    reindexClass hfg A (EnrichedExecution.mk _ A δ h) =
-      EnrichedExecution.mk X A (δ.reindex f) ((accepted_reindex_iff hfg).mp h) :=
+    reindexClass A (ProgrammeExecution.mk _ A δ h) =
+      ProgrammeExecution.mk X A (δ.reindex f) (accepted_reindex_iff.mp h) :=
   rfl
 
-theorem reindexClass_injective (hfg : ∀ k, f (g k) = k) (hgf : ∀ i, g (f i) = i)
-    (A : Symbol → Prop) : Function.Injective (reindexClass (X := X) hfg A) := by
+theorem reindexClass_injective (hgf : ∀ i, g (f i) = i)
+    (A : Symbol → Prop) : Function.Injective (reindexClass (X := X) (f := f) A) := by
   intro c c' hcc
-  obtain ⟨δ, h, rfl⟩ := EnrichedExecution.exists_mk _ A c
-  obtain ⟨δ', h', rfl⟩ := EnrichedExecution.exists_mk _ A c'
-  rw [reindexClass_mk, reindexClass_mk, EnrichedExecution.mk_eq_mk] at hcc
-  refine (EnrichedExecution.mk_eq_mk _ A).mpr (hcc.elim fun e => ⟨Interaction.Iso.ofReindex ?_ e⟩)
+  obtain ⟨δ, h, rfl⟩ := ProgrammeExecution.exists_mk _ A c
+  obtain ⟨δ', h', rfl⟩ := ProgrammeExecution.exists_mk _ A c'
+  rw [reindexClass_mk, reindexClass_mk, ProgrammeExecution.mk_eq_mk] at hcc
+  refine (ProgrammeExecution.mk_eq_mk _ A).mpr (hcc.elim fun e => ⟨Interaction.Iso.ofReindex ?_ e⟩)
   intro a b hab
   rw [← hgf a, ← hgf b, hab]
 
 theorem reindexClass_surjective (hfg : ∀ k, f (g k) = k) (A : Symbol → Prop) :
-    Function.Surjective (reindexClass (X := X) hfg A) := by
+    Function.Surjective (reindexClass (X := X) (f := f) A) := by
   intro d
-  obtain ⟨δ, h, rfl⟩ := EnrichedExecution.exists_mk X A d
+  obtain ⟨δ, h, rfl⟩ := ProgrammeExecution.exists_mk X A d
   have hδ : (δ.reindex g).reindex f = δ := by
     cases δ with
     | mk instances links =>
@@ -270,31 +265,31 @@ theorem reindexClass_surjective (hfg : ∀ k, f (g k) = k) (A : Symbol → Prop)
         rw [List.map_map]
         congr 1
         exact (List.map_congr_left fun k _ => hfg k).trans (List.map_id instances)
-  refine ⟨EnrichedExecution.mk _ A (δ.reindex g)
-    ((accepted_reindex_iff hfg).mpr (by rw [hδ]; exact h)), ?_⟩
+  refine ⟨ProgrammeExecution.mk _ A (δ.reindex g)
+    (accepted_reindex_iff.mpr (by rw [hδ]; exact h)), ?_⟩
   rw [reindexClass_mk]
-  refine (EnrichedExecution.mk_eq_mk X A).mpr ?_
+  refine (ProgrammeExecution.mk_eq_mk X A).mpr ?_
   rw [hδ]
   exact Interaction.Isomorphic.refl δ
 
-theorem resolvent_reindexClass [DecidableEq Symbol] (hfg : ∀ k, f (g k) = k)
-    {A : Symbol → Prop} (c : EnrichedExecution (X.reindex f) A) :
-    Clause.Variant (EnrichedExecution.resolvent (X.reindex f) A c)
-      (EnrichedExecution.resolvent X A (reindexClass hfg A c)) := by
-  obtain ⟨δ, h, rfl⟩ := EnrichedExecution.exists_mk _ A c
-  have h1 := EnrichedExecution.resolvent_mk (X.reindex f) A δ h
-  have h2 := EnrichedExecution.resolvent_mk X A (δ.reindex f) ((accepted_reindex_iff hfg).mp h)
+theorem resolvent_reindexClass [DecidableEq Symbol]
+    {A : Symbol → Prop} (c : ProgrammeExecution (X.reindex f) A) :
+    Clause.Variant (ProgrammeExecution.resolvent (X.reindex f) A c)
+      (ProgrammeExecution.resolvent X A (reindexClass A c)) := by
+  obtain ⟨δ, h, rfl⟩ := ProgrammeExecution.exists_mk _ A c
+  have h1 := ProgrammeExecution.resolvent_mk (X.reindex f) A δ h
+  have h2 := ProgrammeExecution.resolvent_mk X A (δ.reindex f) (accepted_reindex_iff.mp h)
   rw [← residual_values, residual_reindex, residual_values] at h2
   exact h1.symm.trans h2
 
 /-- Reindexing keeps the residual of each class, up to variants. -/
-theorem residual_reindexClass [DecidableEq Symbol] (hfg : ∀ k, f (g k) = k)
-    {A : Symbol → Prop} (c : EnrichedExecution (X.reindex f) A) :
-    LabelledClause.Variant (EnrichedExecution.residual (X.reindex f) A c)
-      (EnrichedExecution.residual X A (reindexClass hfg A c)) := by
-  obtain ⟨δ, h, rfl⟩ := EnrichedExecution.exists_mk _ A c
-  have h1 := EnrichedExecution.residual_mk (X.reindex f) A δ h
-  have h2 := EnrichedExecution.residual_mk X A (δ.reindex f) ((accepted_reindex_iff hfg).mp h)
+theorem residual_reindexClass [DecidableEq Symbol]
+    {A : Symbol → Prop} (c : ProgrammeExecution (X.reindex f) A) :
+    LabelledClause.Variant (ProgrammeExecution.residual (X.reindex f) A c)
+      (ProgrammeExecution.residual X A (reindexClass A c)) := by
+  obtain ⟨δ, h, rfl⟩ := ProgrammeExecution.exists_mk _ A c
+  have h1 := ProgrammeExecution.residual_mk (X.reindex f) A δ h
+  have h2 := ProgrammeExecution.residual_mk X A (δ.reindex f) (accepted_reindex_iff.mp h)
   rw [residual_reindex] at h2
   exact h1.symm.trans h2
 
@@ -304,19 +299,19 @@ permutation and renaming. -/
 theorem countsAgree_reindex [DecidableEq Symbol] (hfg : ∀ k, f (g k) = k)
     (hgf : ∀ i, g (f i) = i) (A : Symbol → Prop) : CountsAgree (X.reindex f) A X A := by
   intro η
-  refine ⟨fun c => ⟨reindexClass hfg A c.1, (resolvent_reindexClass hfg c.1).symm.trans c.2⟩,
-    fun c c' h => Subtype.ext (reindexClass_injective hfg hgf A (congrArg Subtype.val h)),
+  refine ⟨fun c => ⟨reindexClass A c.1, (resolvent_reindexClass c.1).symm.trans c.2⟩,
+    fun c c' h => Subtype.ext (reindexClass_injective hgf A (congrArg Subtype.val h)),
     fun d => ?_⟩
   obtain ⟨c, hc⟩ := reindexClass_surjective hfg A d.1
-  have hv := resolvent_reindexClass hfg c
+  have hv := resolvent_reindexClass c
   rw [hc] at hv
   exact ⟨⟨c, hv.trans d.2⟩, Subtype.ext hc⟩
 
-end EnrichedObject
+end Programme
 
 /-! ## Union with disjoint private symbols -/
 
-namespace EnrichedObject
+namespace Programme
 
 variable {ι₁ ι₂ : Type u} {Ψ₁ : ι₁ → Clause Symbol} {Ψ₂ : ι₂ → Clause Symbol}
   {P₁ P₂ : Symbol → Prop}
@@ -563,39 +558,76 @@ theorem ofModule_union_clauses [DecidableEq Symbol]
       obtain ⟨δ, hδ, rfl⟩ := exists_execution_mk c
       have h1 := (ofModule_clauses_mk hδ).symm
       have h2 := ofModule_clauses_mk ((accepted_union_inl h₁ h₂).mpr hδ)
-      rw [residual_reindex, embed_reindex] at h2
+      rw [residual_reindex, residual_embed_reindex] at h2
       rw [unionClass_inl]
       exact h1.trans h2
   | inr c =>
       obtain ⟨δ, hδ, rfl⟩ := exists_execution_mk c
       have h1 := (ofModule_clauses_mk hδ).symm
       have h2 := ofModule_clauses_mk ((accepted_union_inr h₁ h₂).mpr hδ)
-      rw [residual_reindex, embed_reindex] at h2
+      rw [residual_reindex, residual_embed_reindex] at h2
       rw [unionClass_inr]
       exact h1.trans h2
 
-theorem ofModule_union_extraObligations [DecidableEq Symbol]
+/-- The union of the two executions has the labels of the execution of the union: the labelled
+clauses correspond by `unionClass`, as variants. -/
+theorem ofModule_union_isLabel [DecidableEq Symbol]
     (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
-    (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) (a : Literal Symbol) :
-    ((ofModule Ψ₁ P₁).union (ofModule Ψ₂ P₂)).extraObligations a ↔
-      (ofModule (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s)).extraObligations a := by
-  show (¬ P₁ a.symbol ∧ ∃ i, Item.literal a ∈ Ψ₁ i) ∨ (¬ P₂ a.symbol ∧ ∃ j, Item.literal a ∈ Ψ₂ j) ↔
-    ¬ (P₁ a.symbol ∨ P₂ a.symbol) ∧ ∃ s, Item.literal a ∈ Sum.elim Ψ₁ Ψ₂ s
+    (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) {b : Literal Symbol} :
+    ((ofModule Ψ₁ P₁).union (ofModule Ψ₂ P₂)).IsLabel b ↔
+      (ofModule (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s)).IsLabel b := by
+  constructor
+  · rintro ⟨s, hs⟩
+    exact ⟨unionClass h₁ h₂ s, (ofModule_union_clauses h₁ h₂ s).1.labels.subset hs⟩
+  · rintro ⟨d, hd⟩
+    obtain ⟨s, rfl⟩ := unionClass_surjective h₁ h₂ d
+    exact ⟨s, (ofModule_union_clauses h₁ h₂ s).2.labels.subset hd⟩
+
+/-- A literal of one module with a symbol public in it is a literal of the union with a symbol
+public in both, and conversely, since no literal of one module has a symbol private to the
+other. -/
+private theorem ofModule_union_public
+    (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
+    (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) {b : Literal Symbol} :
+    (¬ P₁ b.symbol ∧ ∃ i, Item.literal b ∈ Ψ₁ i) ∨ (¬ P₂ b.symbol ∧ ∃ j, Item.literal b ∈ Ψ₂ j) ↔
+      ¬ (P₁ b.symbol ∨ P₂ b.symbol) ∧ ∃ s, Item.literal b ∈ Sum.elim Ψ₁ Ψ₂ s := by
   constructor
   · rintro (⟨hP, i, hi⟩ | ⟨hP, j, hj⟩)
-    · exact ⟨fun h => h.elim hP (h₁ i a hi), .inl i, hi⟩
-    · exact ⟨fun h => h.elim (h₂ j a hj) hP, .inr j, hj⟩
+    · exact ⟨fun h => h.elim hP (h₁ i b hi), .inl i, hi⟩
+    · exact ⟨fun h => h.elim (h₂ j b hj) hP, .inr j, hj⟩
   · rintro ⟨hP, s, hs⟩
     cases s with
     | inl i => exact Or.inl ⟨fun h => hP (Or.inl h), i, hs⟩
     | inr j => exact Or.inr ⟨fun h => hP (Or.inr h), j, hs⟩
 
+/-- The union of the two executions has the requirement of the execution of the union: both are
+presented by the same labels and the same public literals. -/
+theorem ofModule_union_requirement [DecidableEq Symbol]
+    (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
+    (h₂ : ∀ j a, Item.literal a ∈ Ψ₂ j → ¬ P₁ a.symbol) (a : Literal Symbol) :
+    ((ofModule Ψ₁ P₁).union (ofModule Ψ₂ P₂)).requirement a ↔
+      (ofModule (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s)).requirement a := by
+  rw [requirement_union, requirement_ofModule, requirement_ofModule, requirement_ofModule]
+  constructor
+  · rintro (⟨b, hb | hb, hab⟩ | ⟨b, hb | hb, hab⟩)
+    · exact ⟨b, Or.inl ((ofModule_union_isLabel h₁ h₂).mp (isLabel_union.mpr (Or.inl hb))), hab⟩
+    · exact ⟨b, Or.inr ((ofModule_union_public h₁ h₂).mp (Or.inl hb)), hab⟩
+    · exact ⟨b, Or.inl ((ofModule_union_isLabel h₁ h₂).mp (isLabel_union.mpr (Or.inr hb))), hab⟩
+    · exact ⟨b, Or.inr ((ofModule_union_public h₁ h₂).mp (Or.inr hb)), hab⟩
+  · rintro ⟨b, hb | hb, hab⟩
+    · rcases isLabel_union.mp ((ofModule_union_isLabel h₁ h₂).mpr hb) with hb' | hb'
+      · exact Or.inl ⟨b, Or.inl hb', hab⟩
+      · exact Or.inr ⟨b, Or.inl hb', hab⟩
+    · rcases (ofModule_union_public h₁ h₂).mpr hb with hb' | hb'
+      · exact Or.inl ⟨b, Or.inr hb', hab⟩
+      · exact Or.inr ⟨b, Or.inr hb', hab⟩
+
 /-- **Union with disjoint private symbols (the paper's Proposition `prop:union`).** Let `Ψ₁`
 and `Ψ₂` be modules with private symbols `P₁` and `P₂`, such that no literal of `Ψ₁` has a
-symbol in `P₂` and no literal of `Ψ₂` has a symbol in `P₁`. Then the enriched execution of the
-union on `P₁ ∪ P₂` is the union of the enriched executions: a bijection of classes
+symbol in `P₂` and no literal of `Ψ₂` has a symbol in `P₁`. Then the execution of the
+union on `P₁ ∪ P₂`, as a programme, is the union of the executions: a bijection of classes
 (`unionClass`) carries each labelled clause of the union of the two to a variant of the
-labelled clause of the union's class, and the extra obligations are equal. The public links,
+labelled clause of the union's class, and the requirements are equal. The public links,
 inside each module and between the two, are not executed. -/
 theorem ofModule_union [DecidableEq Symbol]
     (h₁ : ∀ i a, Item.literal a ∈ Ψ₁ i → ¬ P₂ a.symbol)
@@ -603,8 +635,8 @@ theorem ofModule_union [DecidableEq Symbol]
     Isomorphic ((ofModule Ψ₁ P₁).union (ofModule Ψ₂ P₂))
       (ofModule (Sum.elim Ψ₁ Ψ₂) (fun s => P₁ s ∨ P₂ s)) :=
   ⟨unionClass h₁ h₂, unionClass_injective h₁ h₂, unionClass_surjective h₁ h₂,
-    ofModule_union_clauses h₁ h₂, ofModule_union_extraObligations h₁ h₂⟩
+    ofModule_union_clauses h₁ h₂, ofModule_union_requirement h₁ h₂⟩
 
-end EnrichedObject
+end Programme
 
 end TranscendentalSyntax

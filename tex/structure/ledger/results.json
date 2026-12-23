@@ -937,50 +937,50 @@
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: the agreement with the library's execution of plain programmes, EnrichedObject.embedding, EnrichedObject.embedding_union, EnrichedObject.accepted_embed, EnrichedObject.complete_embed, EnrichedObject.embedClass, EnrichedObject.embedClassInv, EnrichedObject.resolvent_embedClass, EnrichedObject.residual_embed_values, EnrichedObject.residual_embed_labels, at main 8438f77d; by hand: the statement, which restates the definitions, proof in the paper",
+   "status": "partly Lean: the agreement with the library's execution of plain programmes, Programme.embedding, Programme.embedding_union, Programme.accepted_embed, Programme.complete_embed, Programme.embedClass, Programme.embedClassInv, Programme.resolvent_embedClass, Programme.residual_embed_values, Programme.residual_embed_labels, at main 8438f77d; by hand: the statement, which restates the definitions, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.embedding",
+     "name": "Programme.embedding",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     },
     {
-     "name": "EnrichedObject.embedding_union",
+     "name": "Programme.embedding_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     },
     {
-     "name": "EnrichedObject.accepted_embed",
+     "name": "Programme.accepted_embed",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 62
     },
     {
-     "name": "EnrichedObject.complete_embed",
+     "name": "Programme.complete_embed",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 54
     },
     {
-     "name": "EnrichedObject.embedClass",
+     "name": "Programme.embedClass",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 102
     },
     {
-     "name": "EnrichedObject.embedClassInv",
+     "name": "Programme.embedClassInv",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 108
     },
     {
-     "name": "EnrichedObject.resolvent_embedClass",
+     "name": "Programme.resolvent_embedClass",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 131
     },
     {
-     "name": "EnrichedObject.residual_embed_values",
+     "name": "Programme.residual_embed_values",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 78
     },
     {
-     "name": "EnrichedObject.residual_embed_labels",
+     "name": "Programme.residual_embed_labels",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 84
     }
@@ -1523,10 +1523,10 @@
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: the labelled lists (EnrichedObject.embedding and the declarations of Proposition prop:embedding), at main 8438f77d; by hand: the requirement and its pruning, proof in the paper",
+   "status": "partly Lean: the labelled lists (Programme.embedding and the declarations of Proposition prop:embedding), at main 8438f77d; by hand: the requirement and its pruning, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.embedding",
+     "name": "Programme.embedding",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     }
@@ -1569,17 +1569,17 @@
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: item 1 for the pruned form of P_c, with the requirement presented by {e^+(x)}, given as computed here by hand (EnrichedLabels.hidden): [d] is the only class against T (EnrichedLabels.class_eq_dClass), and r((P + T)_S) = [d] (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the computation of P_c and its pruning, and item 2, proof in the paper",
+   "status": "partly Lean: item 1 for the pruned form of P_c, with the requirement presented by {e^+(x)}, given as computed here by hand (LabelsAtWork.hidden): [d] is the only class against T (LabelsAtWork.class_eq_dClass), and r((P + T)_S) = [d] (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the computation of P_c and its pruning, and item 2, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedLabels.hidden",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean",
-     "line": 65
+     "name": "LabelsAtWork.hidden",
+     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean",
+     "line": 67
     },
     {
-     "name": "EnrichedLabels.class_eq_dClass",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean",
-     "line": 207
+     "name": "LabelsAtWork.class_eq_dClass",
+     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean",
+     "line": 208
     },
     {
      "name": "Examples.Eligibility.direct_maximal",
@@ -2625,42 +2625,42 @@
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) for X and W whose requirements are presented, for A in B and X with trivial groups, EnrichedObject.expansionClass_surjective, EnrichedObject.hiding_resolventsAgree, EnrichedObject.hiding_sameClauses, and for all A and B, EnrichedObject.hide_union_hide_sameClauses; (2) and (3), the same with EnrichedObject.embedding_union and EnrichedObject.embedding, in (2) for programmes in place of T whose requirements are presented; (4) for the pruned programmes, EnrichedObject.ofModule_union, at main 8438f77d; by hand: the rest, including requirements that are not presented in (1) and in (2), proof in the paper",
+   "status": "partly Lean: (1) for X and W whose requirements are presented, for A in B and X with trivial groups, Programme.expansionClass_surjective, Programme.hiding_resolventsAgree, Programme.hiding_sameClauses, and for all A and B, Programme.hide_union_hide_sameClauses; (2) and (3), the same with Programme.embedding_union and Programme.embedding, in (2) for programmes in place of T whose requirements are presented; (4) for the pruned programmes, Programme.ofModule_union, at main 8438f77d; by hand: the rest, including requirements that are not presented in (1) and in (2), proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.expansionClass_surjective",
+     "name": "Programme.expansionClass_surjective",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 613
+     "line": 602
     },
     {
-     "name": "EnrichedObject.hiding_resolventsAgree",
+     "name": "Programme.hiding_resolventsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 642
+     "line": 631
     },
     {
-     "name": "EnrichedObject.hiding_sameClauses",
+     "name": "Programme.hiding_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 667
+     "line": 656
     },
     {
-     "name": "EnrichedObject.hide_union_hide_sameClauses",
+     "name": "Programme.hide_union_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 211
+     "line": 206
     },
     {
-     "name": "EnrichedObject.embedding_union",
+     "name": "Programme.embedding_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     },
     {
-     "name": "EnrichedObject.embedding",
+     "name": "Programme.embedding",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     },
     {
-     "name": "EnrichedObject.ofModule_union",
+     "name": "Programme.ofModule_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Union.lean",
-     "line": 600
+     "line": 632
     }
    ],
    "proofs": [
@@ -2759,57 +2759,57 @@
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose requirements are presented, with the groups forgotten, on sets, and on counts under rigidity, EnrichedObject.union_comm, EnrichedObject.hide_hide_sameClauses, EnrichedObject.hide_or_sameClauses_hide_hide, EnrichedObject.hide_hide_sameCounts, EnrichedObject.compose_assoc_sameClauses, EnrichedObject.compose_assoc_sameCounts, EnrichedObject.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of (ii) and (iv), EnrichedObject.ContextEquivE.union, EnrichedObject.ContextEquivE.hide_symbol, EnrichedObject.compose_assoc_contextEquivE; at main 8438f77d; by hand: the equivalences of the theorem, with labels and groups kept, also for requirements that are not presented, proof in the paper",
+   "status": "partly Lean: for programmes whose requirements are presented, with the groups forgotten, on sets, and on counts under rigidity, Programme.union_comm, Programme.hide_hide_sameClauses, Programme.hide_or_sameClauses_hide_hide, Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses, Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of (ii) and (iv), Programme.ContextEquivE.union, Programme.ContextEquivE.hide_symbol, Programme.compose_assoc_contextEquivE; at main 8438f77d; by hand: the equivalences of the theorem, with labels and groups kept, also for requirements that are not presented, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.union_comm",
+     "name": "Programme.union_comm",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Objects.lean",
-     "line": 222
+     "line": 219
     },
     {
-     "name": "EnrichedObject.hide_hide_sameClauses",
+     "name": "Programme.hide_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 244
+     "line": 237
     },
     {
-     "name": "EnrichedObject.hide_or_sameClauses_hide_hide",
+     "name": "Programme.hide_or_sameClauses_hide_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 252
+     "line": 245
     },
     {
-     "name": "EnrichedObject.hide_hide_sameCounts",
+     "name": "Programme.hide_hide_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 331
+     "line": 324
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameClauses",
+     "name": "Programme.compose_assoc_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 295
+     "line": 288
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameCounts",
+     "name": "Programme.compose_assoc_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 340
+     "line": 333
     },
     {
-     "name": "EnrichedObject.hide_hide_self",
+     "name": "Programme.hide_hide_self",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 492
+     "line": 486
     },
     {
-     "name": "EnrichedObject.ContextEquivE.union",
+     "name": "Programme.ContextEquivE.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 154
     },
     {
-     "name": "EnrichedObject.ContextEquivE.hide_symbol",
+     "name": "Programme.ContextEquivE.hide_symbol",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 179
     },
     {
-     "name": "EnrichedObject.compose_assoc_contextEquivE",
+     "name": "Programme.compose_assoc_contextEquivE",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 597
+     "line": 592
     }
    ],
    "proofs": [
@@ -3925,45 +3925,45 @@
    "section": "6.1",
    "section_title": "Observations",
    "status_class": "partly Lean",
-   "status": "partly Lean: for A in B and programmes whose clauses carry no groups and whose requirements are presented, EnrichedObject.expansionClass_surjective, EnrichedObject.hiding_resolventsAgree, EnrichedObject.expansionClass_injectiveAt_iff, EnrichedObject.injectiveOn_of_countsAgree, EnrichedObject.countsAgree_of_injectiveOn, EnrichedObject.hiding_sameCounts_of_rigidPub, EnrichedObject.rigidPub_of_isTree, EnrichedObject.rigidPub_of_finiteClasses, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the counts from injectivity over the residuals with finitely many direct classes, summed over degrees and degree by degree, and the necessity of rigid_pub(A, B), proof in the paper",
+   "status": "partly Lean: for A in B and programmes whose clauses carry no groups and whose requirements are presented, Programme.expansionClass_surjective, Programme.hiding_resolventsAgree, Programme.expansionClass_injectiveAt_iff, Programme.injectiveOn_of_countsAgree, Programme.countsAgree_of_injectiveOn, Programme.hiding_sameCounts_of_rigidPub, Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the counts from injectivity over the residuals with finitely many direct classes, summed over degrees and degree by degree, and the necessity of rigid_pub(A, B), proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.expansionClass_surjective",
+     "name": "Programme.expansionClass_surjective",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 613
+     "line": 602
     },
     {
-     "name": "EnrichedObject.hiding_resolventsAgree",
+     "name": "Programme.hiding_resolventsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
-     "line": 642
+     "line": 631
     },
     {
-     "name": "EnrichedObject.expansionClass_injectiveAt_iff",
+     "name": "Programme.expansionClass_injectiveAt_iff",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 266
+     "line": 268
     },
     {
-     "name": "EnrichedObject.injectiveOn_of_countsAgree",
+     "name": "Programme.injectiveOn_of_countsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 389
+     "line": 391
     },
     {
-     "name": "EnrichedObject.countsAgree_of_injectiveOn",
+     "name": "Programme.countsAgree_of_injectiveOn",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 406
+     "line": 408
     },
     {
-     "name": "EnrichedObject.hiding_sameCounts_of_rigidPub",
+     "name": "Programme.hiding_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 313
+     "line": 315
     },
     {
-     "name": "EnrichedObject.rigidPub_of_isTree",
+     "name": "Programme.rigidPub_of_isTree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Rigidity.lean",
      "line": 190
     },
     {
-     "name": "EnrichedObject.rigidPub_of_finiteClasses",
+     "name": "Programme.rigidPub_of_finiteClasses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Rigidity.lean",
      "line": 273
     }
@@ -6055,22 +6055,22 @@
    "section": "7.3",
    "section_title": "Under structural maximality",
    "status_class": "partly Lean",
-   "status": "partly Lean: the statements with the groups forgotten, EnrichedObject.hide_embed_sameClauses, EnrichedObject.hide_embed_sameCounts_of_rigidPub, EnrichedObject.hide_embed_bijective_withResolvent, at main 8438f77d; by hand: the equivalence with the groups kept, proof in the paper",
+   "status": "partly Lean: the statements with the groups forgotten, Programme.hide_embed_sameClauses, Programme.hide_embed_sameCounts_of_rigidPub, Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by hand: the equivalence with the groups kept, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.hide_embed_sameClauses",
+     "name": "Programme.hide_embed_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/PreExecution.lean",
-     "line": 64
+     "line": 66
     },
     {
-     "name": "EnrichedObject.hide_embed_sameCounts_of_rigidPub",
+     "name": "Programme.hide_embed_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 422
+     "line": 424
     },
     {
-     "name": "EnrichedObject.hide_embed_bijective_withResolvent",
+     "name": "Programme.hide_embed_bijective_withResolvent",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 434
+     "line": 436
     }
    ],
    "proofs": [
@@ -7610,20 +7610,20 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
-   "status": "partly Lean: for plain contexts on counts under rigid_pub(H, S), EnrichedObject.hiding_sameCounts_of_rigidPub, EnrichedObject.injectiveOn_of_countsAgree, with EnrichedObject.embedding_union, at main 8438f77d; by hand: the rest, proof in the paper",
+   "status": "partly Lean: for plain contexts on counts under rigid_pub(H, S), Programme.hiding_sameCounts_of_rigidPub, Programme.injectiveOn_of_countsAgree, with Programme.embedding_union, at main 8438f77d; by hand: the rest, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.hiding_sameCounts_of_rigidPub",
+     "name": "Programme.hiding_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 313
+     "line": 315
     },
     {
-     "name": "EnrichedObject.injectiveOn_of_countsAgree",
+     "name": "Programme.injectiveOn_of_countsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 389
+     "line": 391
     },
     {
-     "name": "EnrichedObject.embedding_union",
+     "name": "Programme.embedding_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     }
@@ -7658,47 +7658,47 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, EnrichedObject.hide_hide_sameClauses, EnrichedObject.hide_or_sameClauses_hide_hide, EnrichedObject.hide_hide_sameCounts, EnrichedObject.compose_assoc_sameClauses, EnrichedObject.compose_assoc_sameCounts, EnrichedObject.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of the corollary, EnrichedObject.ContextEquivE.hide_symbol, EnrichedObject.ContextEquivN.hide_symbol; at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the contextual equivalences with labels kept, and the criterion in (i), proof in the paper",
+   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, Programme.hide_hide_sameClauses, Programme.hide_or_sameClauses_hide_hide, Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses, Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of the corollary, Programme.ContextEquivE.hide_symbol, Programme.ContextEquivN.hide_symbol; at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the contextual equivalences with labels kept, and the criterion in (i), proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.hide_hide_sameClauses",
+     "name": "Programme.hide_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 244
+     "line": 237
     },
     {
-     "name": "EnrichedObject.hide_or_sameClauses_hide_hide",
+     "name": "Programme.hide_or_sameClauses_hide_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 252
+     "line": 245
     },
     {
-     "name": "EnrichedObject.hide_hide_sameCounts",
+     "name": "Programme.hide_hide_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 331
+     "line": 324
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameClauses",
+     "name": "Programme.compose_assoc_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 295
+     "line": 288
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameCounts",
+     "name": "Programme.compose_assoc_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 340
+     "line": 333
     },
     {
-     "name": "EnrichedObject.hide_hide_self",
+     "name": "Programme.hide_hide_self",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 492
+     "line": 486
     },
     {
-     "name": "EnrichedObject.ContextEquivE.hide_symbol",
+     "name": "Programme.ContextEquivE.hide_symbol",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 179
     },
     {
-     "name": "EnrichedObject.ContextEquivN.hide_symbol",
+     "name": "Programme.ContextEquivN.hide_symbol",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 475
+     "line": 477
     }
    ],
    "proofs": [
@@ -11454,22 +11454,22 @@
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, EnrichedObject.labelsUnlinkable_hide, EnrichedObject.LabelsUnlinkable.union, EnrichedObject.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, in the paragraph above",
+   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, Programme.labelsUnlinkable_hide, Programme.LabelsUnlinkable.union, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, in the paragraph above",
    "lean": [
     {
-     "name": "EnrichedObject.labelsUnlinkable_hide",
+     "name": "Programme.labelsUnlinkable_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 636
+     "line": 631
     },
     {
-     "name": "EnrichedObject.LabelsUnlinkable.union",
+     "name": "Programme.LabelsUnlinkable.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 643
+     "line": 638
     },
     {
-     "name": "EnrichedObject.accepted_or_iff",
+     "name": "Programme.accepted_or_iff",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 166
+     "line": 161
     },
     {
      "name": "Contraction.accepted_union_hide_or_iff",

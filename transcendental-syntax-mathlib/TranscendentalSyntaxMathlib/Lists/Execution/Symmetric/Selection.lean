@@ -12,9 +12,9 @@ accepted interactions over `X + W` taken on `A ∪ B`: it is Theorem 6.33 with `
 
 * **Changing the selection** (`accepted_union_hide_or_iff`). When `W` is free of `A`, the
   interactions over `X ∖ A + W` accepted on `A ∪ B` are those accepted on `B`: no label of
-  `X ∖ A + W` is required on `A` (the core's `EnrichedObject.labelsNotRequired_hide` and
-  `EnrichedObject.LabelsNotRequired.union`), and over such an object the core's
-  `EnrichedObject.accepted_or_iff` changes the selection. The expansion `E(π, g)` is the same over
+  `X ∖ A + W` is required on `A` (the core's `Programme.labelsNotRequired_hide` and
+  `Programme.LabelsNotRequired.union`), and over such a programme the core's
+  `Programme.accepted_or_iff` changes the selection. The expansion `E(π, g)` is the same over
   `B` and over `A ∪ B` (`acceptedExpansion_or`), and the expansions of the accepted interactions
   on `B` are accepted over `X + W` on `A ∪ B` (`accepted_expand_or`).
 * **The bijection on isomorphisms** (`SymmetricIso.acceptedExpansion_bijective_of_avoids`). For
@@ -31,9 +31,9 @@ accepted interactions over `X + W` taken on `A ∪ B`: it is Theorem 6.33 with `
 With `A ⊆ B`, the selections `A ∪ B` and `B` have the same symbols, and these are the
 statements of `TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy`.
 
-Core declarations used: `EnrichedObject.accepted_or_iff`, `EnrichedObject.labelsNotRequired_hide`,
-`EnrichedObject.LabelsNotRequired.union`, `EnrichedObject.accepted_expand`,
-`EnrichedExecution.residual_values`. Package declarations used (from
+Core declarations used: `Programme.accepted_or_iff`, `Programme.labelsNotRequired_hide`,
+`Programme.LabelsNotRequired.union`, `Programme.accepted_expand`,
+`ProgrammeExecution.residual_values`. Package declarations used (from
 `TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy`): `SymmetricIso.acceptedExpansion`,
 `SymmetricIso.acceptedExpansion_bijective`, `SymmetricIso.residual_variant`, `SymmetricClass`,
 `symmetricSetoid`, `SymmetricClass.mk`, `SymmetricClass.exists_mk`,
@@ -49,30 +49,30 @@ universe u v
 
 section Selection
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : EnrichedObject ι Symbol}
-  {A : Symbol → Prop} {W : EnrichedObject κ Symbol} {B : Symbol → Prop}
-  {δ₁ δ₂ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)}
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : Programme ι Symbol}
+  {A : Symbol → Prop} {W : Programme κ Symbol} {B : Symbol → Prop}
+  {δ₁ δ₂ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)}
 
 /-- **Changing the selection over `X ∖ A + W`.** When `W` is free of `A`, an interaction over
 `X ∖ A + W` is accepted on `A ∪ B` exactly when it is accepted on `B`, as no label of
 `X ∖ A + W` is required on `A`. -/
 theorem accepted_union_hide_or_iff (hW : W.Avoids A)
-    {δ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)} :
+    {δ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)} :
     (W.union (X.hide A)).Accepted (fun s => A s ∨ B s) δ ↔ (W.union (X.hide A)).Accepted B δ :=
-  EnrichedObject.accepted_or_iff ((EnrichedObject.labelsNotRequired_hide X A).union hW)
+  Programme.accepted_or_iff ((Programme.labelsNotRequired_hide X A).union hW)
 
 /-- The expansions of the accepted interactions over `X ∖ A + W` on `B` are accepted over
 `X + W` on `A ∪ B`, when `W` is free of `A`. -/
 theorem accepted_expand_or (hW : W.Avoids A) (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
-    (W.union X).Accepted (fun s => A s ∨ B s) (expand X.values (EnrichedExecution.rep X A) δ₁) :=
-  EnrichedObject.accepted_expand (fun _ => Or.inl) ((accepted_union_hide_or_iff hW).2 h₁)
+    (W.union X).Accepted (fun s => A s ∨ B s) (expand X.values (ProgrammeExecution.rep X A) δ₁) :=
+  Programme.accepted_expand (fun _ => Or.inl) ((accepted_union_hide_or_iff hW).2 h₁)
 
 namespace SymmetricIso
 
 /-- The expansion `E(π, g)` is the same over `B` and over `A ∪ B`. -/
 theorem acceptedExpansion_or (hW : W.Avoids A) (h₁ : (W.union (X.hide A)).Accepted B δ₁)
     (h₂ : (W.union (X.hide A)).Accepted B δ₂)
-    (f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂) :
+    (f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂) :
     f.acceptedExpansion ((accepted_union_hide_or_iff hW).2 h₁)
       ((accepted_union_hide_or_iff hW).2 h₂) = f.acceptedExpansion h₁ h₂ :=
   rfl
@@ -82,7 +82,7 @@ is free of `A`, for accepted `δ₁` and `δ₂` over `X ∖ A + W` on `B`, `E` 
 symmetric isomorphisms `δ₁ → δ₂` onto the isomorphisms `exp(δ₁) → exp(δ₂)`. -/
 theorem acceptedExpansion_bijective_of_avoids (hW : W.Avoids A)
     (h₁ : (W.union (X.hide A)).Accepted B δ₁) (h₂ : (W.union (X.hide A)).Accepted B δ₂) :
-    Function.Bijective (fun f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂ =>
+    Function.Bijective (fun f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂ =>
       f.acceptedExpansion h₁ h₂) :=
   acceptedExpansion_bijective (fun _ => Or.inl) ((accepted_union_hide_or_iff hW).2 h₁)
     ((accepted_union_hide_or_iff hW).2 h₂)
@@ -91,7 +91,7 @@ theorem acceptedExpansion_bijective_of_avoids (hW : W.Avoids A)
 residuals, when `W` is free of `A`. -/
 theorem residual_variant_of_avoids (hW : W.Avoids A) (h₁ : (W.union (X.hide A)).Accepted B δ₁)
     (h₂ : (W.union (X.hide A)).Accepted B δ₂)
-    (f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂) :
+    (f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂) :
     LabelledClause.Variant ((W.union (X.hide A)).residual δ₁)
       ((W.union (X.hide A)).residual δ₂) :=
   residual_variant (fun _ => Or.inl) ((accepted_union_hide_or_iff hW).2 h₁)
@@ -115,13 +115,13 @@ theorem orEquiv_mk (hW : W.Avoids A) (h₁ : (W.union (X.hide A)).Accepted B δ�
 of `A`, expansion induces a bijection from the symmetric classes over `X ∖ A + W` on `B` onto
 the classes of `X + W` on `A ∪ B`. -/
 noncomputable def expansionEquivOr (hW : W.Avoids A) :
-    SymmetricClass X A W B ≃ EnrichedExecution (W.union X) (fun s => A s ∨ B s) :=
+    SymmetricClass X A W B ≃ ProgrammeExecution (W.union X) (fun s => A s ∨ B s) :=
   (orEquiv hW).trans (expansionEquiv (fun _ => Or.inl) hW)
 
 theorem expansionEquivOr_mk (hW : W.Avoids A) (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
     expansionEquivOr hW (mk δ₁ h₁) =
-      EnrichedExecution.mk (W.union X) (fun s => A s ∨ B s)
-        (expand X.values (EnrichedExecution.rep X A) δ₁) (accepted_expand_or hW h₁) :=
+      ProgrammeExecution.mk (W.union X) (fun s => A s ∨ B s)
+        (expand X.values (ProgrammeExecution.rep X A) δ₁) (accepted_expand_or hW h₁) :=
   rfl
 
 /-- The residual of a symmetric class on `B` is that of each of its interactions, up to
@@ -129,14 +129,14 @@ variants, when `W` is free of `A`. -/
 theorem residual_mk_of_avoids (hW : W.Avoids A) (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
     LabelledClause.Variant ((W.union (X.hide A)).residual δ₁) (residual (mk δ₁ h₁)) := by
   obtain ⟨f⟩ := Quotient.mk_out (s := symmetricSetoid X A W B) (⟨δ₁, h₁⟩ :
-    {δ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A) //
+    {δ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A) //
       (W.union (X.hide A)).Accepted B δ})
   exact (SymmetricIso.residual_variant_of_avoids hW (Quotient.out (mk δ₁ h₁)).2 h₁ f).symm
 
 /-- **The bijection keeps residuals up to variants**, without `A ⊆ B`. -/
 theorem residual_expansionEquivOr (hW : W.Avoids A) (s : SymmetricClass X A W B) :
     LabelledClause.Variant
-      (EnrichedExecution.residual (W.union X) (fun s => A s ∨ B s) (expansionEquivOr hW s))
+      (ProgrammeExecution.residual (W.union X) (fun s => A s ∨ B s) (expansionEquivOr hW s))
       (residual s) := by
   obtain ⟨δ, h, rfl⟩ := exists_mk s
   exact (residual_expansionClass (fun _ => Or.inl) (orEquiv hW (mk δ h))).trans
@@ -148,10 +148,10 @@ classes over `X ∖ A + W` on `B` whose resolvent is a variant of `η` are in bi
 classes of `X + W` on `A ∪ B` whose resolvent is a variant of `η`. -/
 noncomputable def withResolventEquivOr (hW : W.Avoids A) (η : Clause Symbol) :
     {s : SymmetricClass X A W B // Clause.Variant (resolvent s) η} ≃
-      EnrichedExecution.WithResolvent (W.union X) (fun s => A s ∨ B s) η :=
+      ProgrammeExecution.WithResolvent (W.union X) (fun s => A s ∨ B s) η :=
   (expansionEquivOr hW).subtypeEquiv fun s => by
     have h := (residual_expansionEquivOr hW s).values
-    rw [EnrichedExecution.residual_values] at h
+    rw [ProgrammeExecution.residual_values] at h
     exact ⟨fun h' => h.trans h', fun h' => h.symm.trans h'⟩
 
 end SymmetricClass

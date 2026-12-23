@@ -1049,8 +1049,8 @@ with the same objects and the same isomorphisms. For programmes whose
 clauses carry no groups and whose requirements are presented, Lean checks
 these statements (Appendix~\ref{app:mechanisation}).
 % status: partly Lean: for programmes whose clauses carry no groups and whose
-% requirements are presented, EnrichedObject.labelsUnlinkable_hide,
-% EnrichedObject.LabelsUnlinkable.union, EnrichedObject.accepted_or_iff,
+% requirements are presented, Programme.labelsUnlinkable_hide,
+% Programme.LabelsUnlinkable.union, Programme.accepted_or_iff,
 % Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the
 % general case, including clauses with groups and requirements that are not
 % presented, in the paragraph above
@@ -1647,13 +1647,13 @@ programmes.
 \end{enumerate}
 \end{corollary}
 % status: partly Lean: (1) for X and W whose requirements are presented, for A
-% in B and X with trivial groups, EnrichedObject.expansionClass_surjective,
-% EnrichedObject.hiding_resolventsAgree, EnrichedObject.hiding_sameClauses,
-% and for all A and B, EnrichedObject.hide_union_hide_sameClauses; (2) and
-% (3), the same with EnrichedObject.embedding_union and
-% EnrichedObject.embedding, in (2) for programmes in place of T whose
+% in B and X with trivial groups, Programme.expansionClass_surjective,
+% Programme.hiding_resolventsAgree, Programme.hiding_sameClauses,
+% and for all A and B, Programme.hide_union_hide_sameClauses; (2) and
+% (3), the same with Programme.embedding_union and
+% Programme.embedding, in (2) for programmes in place of T whose
 % requirements are presented; (4) for the pruned programmes,
-% EnrichedObject.ofModule_union, at main 8438f77d; by hand: the rest,
+% Programme.ofModule_union, at main 8438f77d; by hand: the rest,
 % including requirements that are not presented in (1) and in (2), proof in
 % the paper
 
@@ -1775,15 +1775,15 @@ No rigidity and no finiteness is assumed.
 \end{theorem}
 % status: partly Lean: for programmes whose requirements are presented, with
 % the groups forgotten, on sets, and on counts under rigidity,
-% EnrichedObject.union_comm,
-% EnrichedObject.hide_hide_sameClauses,
-% EnrichedObject.hide_or_sameClauses_hide_hide,
-% EnrichedObject.hide_hide_sameCounts, EnrichedObject.compose_assoc_sameClauses,
-% EnrichedObject.compose_assoc_sameCounts, EnrichedObject.hide_hide_self; for
+% Programme.union_comm,
+% Programme.hide_hide_sameClauses,
+% Programme.hide_or_sameClauses_hide_hide,
+% Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses,
+% Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for
 % the contextual equivalences read on plain residuals, which forget the labels
 % and are coarser than those of (ii) and (iv),
-% EnrichedObject.ContextEquivE.union, EnrichedObject.ContextEquivE.hide_symbol,
-% EnrichedObject.compose_assoc_contextEquivE; at main 8438f77d; by hand: the
+% Programme.ContextEquivE.union, Programme.ContextEquivE.hide_symbol,
+% Programme.compose_assoc_contextEquivE; at main 8438f77d; by hand: the
 % equivalences of the theorem, with labels and groups kept, also for
 % requirements that are not presented, proof in the paper
 

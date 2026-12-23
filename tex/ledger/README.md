@@ -97,6 +97,11 @@ must exist in `transcendental-syntax/TranscendentalSyntax/` or in
 lists it without it. A declaration whose name starts with `_root_.` is read with the rest of that
 name, outside the namespaces around it.
 
+A status comment therefore gives the current names of its declarations, as `check`
+requires. The commit after "at main" records where the result was proved: a later
+rename changes the name in the comment and keeps the commit, so at that commit the
+declaration may have an older name.
+
 ## Ids and check records
 
 Ids are the paper's prefix and a number, such as `STR-120`. They are never
