@@ -332,6 +332,10 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(package_reach("ProofNets"),
                          {"ProofNets", "Graphs", "core:Interactions/Sign"})
         self.assertLessEqual({"ProofNets", "Graphs"}, package_reach("Lists/AtOne/Logic"))
+        # The uniform points of formulas over any model of execution in one set of symbols reach
+        # the proof nets, for their formulas, linkings and proofs, and nothing of the list model.
+        self.assertEqual(package_reach("UniformPoints"),
+                         {"UniformPoints", "ProofNets", "Graphs", "core:Interactions/Sign"})
 
 
 class LeanImportsTest(unittest.TestCase):

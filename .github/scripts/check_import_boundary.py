@@ -95,6 +95,7 @@ PACKAGE_FOLDERS = {
     "Connections": ["ExecutionRules", "Types"],
     "Graphs": [],
     "ProofNets": ["Graphs", "core:Interactions/Sign"],
+    "UniformPoints": ["ProofNets"],
     "Lists/ConfigurationAlgebra": ["ContractionSystems", "core:Interactions"],
     "Lists/Families": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted"],
     "Lists/Execution/Weighted": ["Analysis", "core:Staging/Labelled"],
