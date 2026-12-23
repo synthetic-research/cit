@@ -243,10 +243,63 @@ $(t, t')$; $\sy c$, $\sy d$, $\sy k$; $\sy f(t)$, $\sy h(t)$ & in a point,
   the terms $(\sy f, t)$ and $(\sy h, t)$ & Sec.~\ref{focus:flow-order} \\
 $\pi(F, G)$; $F$, $G$ & a transport plan from $u$ to $v$; flows of $N(u)$
   and of $N(v)$ & Sec.~\ref{focus:flow-order} \\
-$(t, t')$; $\gw{u}(t, t')$ & a \emph{rectangle}, two terms with no common
-  variable; the weight of $u$ on it & Sec.~\ref{focus:flow-order} \\
-$x_\lambda$ & the test $\lambda [\sy a^+(y), \sy b^-(\sy f(y))]$ &
+$(t, t')$; $\gw{u}(t, t')$ & a \emph{pattern}, a pair of terms, and a
+  \emph{rectangle} when they have no common variable; the weight of $u$ on
+  it, that of the flows of $u$ with a common instance with it &
+  Sec.~\ref{focus:flow-order} \\
+$x_\lambda$ & the test $\lambda [\sy a^+(y), \sy b^-(\sy f(y))]$; in the
+  proofs of Theorems~\ref{focus:patterns} and~\ref{focus:least-constant},
+  the pattern probe $\lambda [\sy a^+(t), \sy b^-(t')]$ &
   Prop.~\ref{focus:constant-factor} \\
+$V$; $C$; $\kappa$ & the flows of $N(v)$ that are not rectangular and lie
+  above no rectangular flow of $N(u)$ of finite weight; $W_1/w_1 +
+  W_2/w_2$; the fraction of the weights of the other flows of $N(v)$ up
+  to which a $\kappa$-plan may load them & Thm.~\ref{focus:anchors} \\
+$u_0$ & the part of $N(u)$ made of its unanchored flows of finite weight
+  & Prop.~\ref{focus:linear-bound} \\
+$\rho$ & the pattern ratio, the supremum of $\gw{u}/\gw{v}$ on the
+  patterns & Sec.~\ref{focus:flow-order} \\
+$F_1$, $F_2$; $G_A$, $G_B$; $f_1$, $f_2$; $w_A$, $w_B$ & in an
+  overloaded pair, the flows of $N(u)$ and of $N(v)$ and their weights &
+  Sec.~\ref{focus:flow-order} \\
+$q_S$, $\lambda_S$; $\omega$ & the numbers of the distinct subterms and
+  of the leaves of the values of the shared variables of $G_A$;
+  $(6\lambda_S + 3)\, q_S^{\lambda_S}$, in Theorems~\ref{focus:overloaded}(6)
+  and~\ref{focus:segments} & Thm.~\ref{focus:overloaded} \\
+$f_w$; $\lambda_v$ & $\lambda \mapsto \Phi_{\lambda x}(w) - \lambda\,
+  x(\emptyconf)$; the edge of the domain of $f_v$ &
+  Prop.~\ref{focus:scaled} \\
+$u \sqsubseteq_{\mathbb{Q}} v$ & the flow order for the rational tests,
+  whose weights are rational numbers or $\infty$ &
+  Sec.~\ref{focus:flow-order} \\
+$X^+$, $B_k$; $\beta_k$; $u_\alpha$ & clauses that move one cell forward
+  and $k$ cells back; $k^k/(k + 1)^{k+1}$; the point $u$ with $a = b =
+  \alpha$ & Thm.~\ref{focus:bulk} \\
+$R_e$, $L_e$; $E_R$, $E_L$ & flows that move a cell with the content $e$;
+  flows that keep the content of a top cell & Prop.~\ref{focus:one-clause}
+  \\
+$M(P, P')$; $\mathrm N(M)$ & the number of the pairs of addresses of
+  terms of $P$ and of $P'$ whose subterms, renamed apart, have no common
+  instance; $\mathrm N(0) = 1$, $\mathrm N(M) = 1 + M\, (1 + \mathrm N(M -
+  1))$ & Sec.~\ref{focus:flow-order} \\
+$A(s, s')$ & for linear terms, the product of the numbers $1 + D$ over the
+  occurrences of symbols, where $D$ counts the pairs of $M(s, s')$
+  charged to the occurrence; at most $2^{M(s, s')}$ &
+  Sec.~\ref{focus:flow-order} \\
+$\omega$ & $A(s_1, s_1)^2\, A(s_2, s_2)^2\, A(s_1, s_2)$, in
+  Theorem~\ref{focus:diagonal}(10) and Proposition~\ref{focus:clash-count}
+  & Thm.~\ref{focus:diagonal} \\
+$K_{\mathrm{loop}}$ & $\max_{r \ge 1} (a + b)^r/((g + e)^r - r\, e\,
+  g^{r-1})$ & Thm.~\ref{focus:diagonal} \\
+$t$, $\bar t$; $\xi$ & $\min(a, b)/g$, $\max(a, b)/g$; $(a + b - g)/g$ &
+  Thm.~\ref{focus:diagonal} \\
+$K_<$; $K_=$; $T_d$ & the constants of Theorem~\ref{focus:diagonal}(7)
+  below $g$ and at $\max(a, b) = g$, and the terms whose largest is $K_=$
+  & Thm.~\ref{focus:diagonal} \\
+$W$ & the supremum of the realised exclusion numbers of the cycles, at
+  $a = b = g$ & Sec.~\ref{focus:flow-order} \\
+$(s_1, \dots, s_M)$; $(A_j, B_j)$ & a tuple; the pairs of a separation
+  problem with fixed variables & Sec.~\ref{focus:deciding-flow} \\
 $\rk_\foc(U)$ & the least rank of a finite flat point $v$ with
   $\cl_\foc\eqto{v} = U$ & Def.~\ref{def:rank-focus} \\
 $E_{\mathrm{broad}}$; $u_D$ & a flow of rank $1$ of which
