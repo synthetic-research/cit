@@ -366,36 +366,36 @@ theorem maximal_closed_of_partners {F : H → Clause Symbol} {A : Symbol → Pro
 
 /-- Conditional weighted-hiding quotient uniqueness. The explicit
 partner hypothesis is not discharged by a closed execution theorem. -/
-theorem split_scanner_enriched_subsingleton (D : Nat)
+theorem split_scanner_programme_subsingleton (D : Nat)
     (hp : ∀ (i : ResourceScanner.Split.SplitSource D) (k : Nat) a,
       (ResourceInteraction.programme Subtype.val i)[k]? = some (Item.literal a) →
       ResourceScanner.Split.selected a.symbol →
         HasPartner (ResourceInteraction.programme Subtype.val :
           ResourceScanner.Split.SplitSource D → Clause ResourceScanner.Sym) a) :
-    Subsingleton (EnrichedExecution
-      (EnrichedObject.embed (ResourceInteraction.programme
+    Subsingleton (ProgrammeExecution
+      (Programme.embed (ResourceInteraction.programme
         (Subtype.val : ResourceScanner.Split.SplitSource D → Flow ResourceScanner.Sym)))
       ResourceScanner.Split.selected) := by
   constructor
   intro c c'
   let P := ResourceInteraction.programme
     (Subtype.val : ResourceScanner.Split.SplitSource D → Flow ResourceScanner.Sym)
-  let X := EnrichedObject.embed P
+  let X := Programme.embed P
   let A := ResourceScanner.Split.selected
-  let δ := EnrichedExecution.rep X A c
-  let γ := EnrichedExecution.rep X A c'
-  have ha := EnrichedExecution.rep_accepted X A c
-  have hb := EnrichedExecution.rep_accepted X A c'
+  let δ := ProgrammeExecution.rep X A c
+  let γ := ProgrammeExecution.rep X A c'
+  have ha := ProgrammeExecution.rep_accepted X A c
+  have hb := ProgrammeExecution.rep_accepted X A c'
   have hδ : δ.Accepted P A .closed :=
-    (maximal_closed_of_partners hp δ).mp (EnrichedObject.accepted_embed.mp ha)
+    (maximal_closed_of_partners hp δ).mp (Programme.accepted_embed.mp ha)
   have hγ : γ.Accepted P A .closed :=
-    (maximal_closed_of_partners hp γ).mp (EnrichedObject.accepted_embed.mp hb)
+    (maximal_closed_of_partners hp γ).mp (Programme.accepted_embed.mp hb)
   have hi := (isomorphic_iff_nonempty_instanceIso
     (linksAtInstances_of_admissible hδ.admissible)
     (linksAtInstances_of_admissible hγ.admissible)).mpr
       (split_scanner_unique_iso D δ γ hδ hγ)
-  exact (EnrichedExecution.mk_rep X A c).symm.trans
-    ((EnrichedExecution.mk_eq_mk X A).mpr hi |>.trans (EnrichedExecution.mk_rep X A c'))
+  exact (ProgrammeExecution.mk_rep X A c).symm.trans
+    ((ProgrammeExecution.mk_eq_mk X A).mpr hi |>.trans (ProgrammeExecution.mk_rep X A c'))
 
 
 /-! ## Exactly one class under completeness, and its weight (Proposition 3.5, RES-015) -/
@@ -538,28 +538,28 @@ theorem split_scanner_maximal_iff_closed (D : Nat) (δ : Interaction (SplitSourc
 
 open ResourceScanner.Split in
 theorem split_scanner_weighted_subsingleton (D : Nat) :
-    Subsingleton (EnrichedExecution
-      (EnrichedObject.embed (ResourceInteraction.programme
+    Subsingleton (ProgrammeExecution
+      (Programme.embed (ResourceInteraction.programme
         (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) ResourceScanner.Split.selected) :=
-  split_scanner_enriched_subsingleton D (split_scanner_partners D)
+  split_scanner_programme_subsingleton D (split_scanner_partners D)
 
 
 open ResourceScanner.Split in
 /-- A public symbolic run supplies an actual accepted class.
-Combined with uniqueness, this gives exactly one enriched class. -/
+Combined with uniqueness, this gives exactly one class of the embedded programme's execution. -/
 theorem split_scanner_weighted_unique (D : Nat) :
-    ∃ c : EnrichedExecution
-      (EnrichedObject.embed (ResourceInteraction.programme
+    ∃ c : ProgrammeExecution
+      (Programme.embed (ResourceInteraction.programme
         (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) ResourceScanner.Split.selected,
       ∀ c', c' = c := by
   obtain ⟨δ,d,x,ρ,ho,ha,hc,hs,hl,hr⟩ :=
     split_word_witness D _ _ (public_symbolic D)
   let P := ResourceInteraction.programme
     (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
-  let X := EnrichedObject.embed P
+  let X := Programme.embed P
   have hm : X.Accepted ResourceScanner.Split.selected δ :=
-    EnrichedObject.accepted_embed.mpr ((split_scanner_maximal_iff_closed D δ).mpr ha)
-  exact ⟨EnrichedExecution.mk X ResourceScanner.Split.selected δ hm,
+    Programme.accepted_embed.mpr ((split_scanner_maximal_iff_closed D δ).mpr ha)
+  exact ⟨ProgrammeExecution.mk X ResourceScanner.Split.selected δ hm,
     fun c' => (split_scanner_weighted_subsingleton D).allEq c' _⟩
 
 open ResourceScanner.Split in
@@ -567,18 +567,18 @@ open ResourceScanner.Split in
 representative's source weights, with no symmetry denominator. -/
 theorem split_scanner_hiddenWeight_product (D : Nat)
     (w : SplitSource D → ℝ≥0∞)
-    (c : EnrichedExecution
-      (EnrichedObject.embed (ResourceInteraction.programme
+    (c : ProgrammeExecution
+      (Programme.embed (ResourceInteraction.programme
         (Subtype.val : SplitSource D → Flow ResourceScanner.Sym))) ResourceScanner.Split.selected) :
     hiddenWeight _ w ResourceScanner.Split.selected c =
-      interactionWeight w (EnrichedExecution.rep _ ResourceScanner.Split.selected c) := by
+      interactionWeight w (ProgrammeExecution.rep _ ResourceScanner.Split.selected c) := by
   let P := ResourceInteraction.programme
     (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
-  let X := EnrichedObject.embed P
-  let δ := EnrichedExecution.rep X ResourceScanner.Split.selected c
+  let X := Programme.embed P
+  let δ := ProgrammeExecution.rep X ResourceScanner.Split.selected c
   have ha : δ.Accepted P ResourceScanner.Split.selected .closed :=
     (split_scanner_maximal_iff_closed D δ).mp
-      (EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted X ResourceScanner.Split.selected c))
+      (Programme.accepted_embed.mp (ProgrammeExecution.rep_accepted X ResourceScanner.Split.selected c))
   exact split_scanner_groupoidWeight D δ ha w
 
 
@@ -587,7 +587,7 @@ theorem split_scanner_hiddenWeight_product (D : Nat)
 open ResourceScanner.Split in
 /-- The public symbolic witness and principal factorization identify
 the actual ordinary resolvent up to mutual substitution. Labels
-of the enriched residual are not identified with its values. -/
+of the labelled residual are not identified with its values. -/
 theorem split_scanner_principal_values (D : Nat)
     (δ : Interaction (SplitSource D))
     (ha : δ.Accepted (ResourceInteraction.programme Subtype.val)
@@ -639,28 +639,28 @@ theorem split_scanner_principal_values (D : Nat)
   exact ⟨(iso.resolvent_variant P).1.trans hγ,hforward⟩
 
 open ResourceScanner.Split in
-/-- The values of the enriched residual are the specialized scanner
+/-- The values of the labelled residual are the specialized scanner
 pattern, up to clause variants. This is a value projection only. -/
-theorem split_scanner_enriched_principal_values (D : Nat)
-    (c : EnrichedExecution
-      (EnrichedObject.embed (ResourceInteraction.programme
+theorem split_scanner_programme_principal_values (D : Nat)
+    (c : ProgrammeExecution
+      (Programme.embed (ResourceInteraction.programme
         (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)))
       ResourceScanner.Split.selected) :
-    Clause.Variant (EnrichedExecution.residual
-      (EnrichedObject.embed (ResourceInteraction.programme
+    Clause.Variant (ProgrammeExecution.residual
+      (Programme.embed (ResourceInteraction.programme
         (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)))
       ResourceScanner.Split.selected c).values
       (GroundProbe.flowClause .a .b (template D .enter) (template D .done)) := by
   let P := ResourceInteraction.programme
     (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
-  let X := EnrichedObject.embed P
+  let X := Programme.embed P
   let A := ResourceScanner.Split.selected
-  let δ := EnrichedExecution.rep X A c
+  let δ := ProgrammeExecution.rep X A c
   have ha : δ.Accepted P A .closed :=
     (split_scanner_maximal_iff_closed D δ).mp
-      (EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted X A c))
+      (Programme.accepted_embed.mp (ProgrammeExecution.rep_accepted X A c))
   change Clause.Variant ((X.residual δ).values) _
-  rw [EnrichedObject.residual_embed_values]
+  rw [Programme.residual_embed_values]
   exact split_scanner_principal_values D δ ha
 
 end ScannerAutomorphisms
@@ -673,21 +673,21 @@ Lemma 4.1, *Erasure*, of Paper IV, which erases plain terms.
 
 This deliberately does not assert equivalence of nonempty labelled
 residuals. An empty residual forces every occurrence to be linked,
-so completeness becomes independent of the labels and support.
+so completeness becomes independent of the labels and extra obligations.
 -/
 section ScalarErasure
 universe u
 variable {H : Type u} [DecidableEq Symbol]
-variable (X Y : EnrichedObject H Symbol) (A : Symbol → Prop)
+variable (X Y : Programme H Symbol) (A : Symbol → Prop)
 
-theorem enriched_scalar_iff (δ : Interaction H) :
+theorem programme_scalar_iff (δ : Interaction H) :
     (X.Accepted A δ ∧ X.residual δ = []) ↔
       (δ.Admissible X.values A ∧ δ.Solvable X.values ∧
         δ.resolvent X.values = []) := by
   constructor
   · rintro ⟨ha,hr⟩
     exact ⟨ha.admissible,ha.solvable,by
-      rw [← EnrichedObject.residual_values,hr]; rfl⟩
+      rw [← Programme.residual_values,hr]; rfl⟩
   · rintro ⟨ha,hs,hr⟩
     refine ⟨⟨ha,hs,?_⟩,?_⟩
     · intro o a ho _
@@ -696,81 +696,81 @@ theorem enriched_scalar_iff (δ : Interaction H) :
         (Interaction.mem_occurrences_iff.mpr
           ⟨_,Interaction.literal_eq_some.mp hσ⟩)
     · apply (labelled_values_nil_iff _).mp
-      rw [EnrichedObject.residual_values,hr]
+      rw [Programme.residual_values,hr]
 
-theorem enriched_scalar_transfer (he : X.values = Y.values) (δ : Interaction H) :
+theorem programme_scalar_transfer (he : X.values = Y.values) (δ : Interaction H) :
     (X.Accepted A δ ∧ X.residual δ = []) ↔
       (Y.Accepted A δ ∧ Y.residual δ = []) := by
-  rw [enriched_scalar_iff X A δ,enriched_scalar_iff Y A δ,he]
+  rw [programme_scalar_iff X A δ,programme_scalar_iff Y A δ,he]
 
-abbrev EnrichedScalarClass :=
-  {c : EnrichedExecution X A //
-    LabelledClause.Variant (EnrichedExecution.residual X A c) []}
+abbrev ProgrammeScalarClass :=
+  {c : ProgrammeExecution X A //
+    LabelledClause.Variant (ProgrammeExecution.residual X A c) []}
 
-noncomputable def enrichedScalarRep (c : EnrichedScalarClass X A) : Interaction H :=
-  EnrichedExecution.rep X A c.val
+noncomputable def programmeScalarRep (c : ProgrammeScalarClass X A) : Interaction H :=
+  ProgrammeExecution.rep X A c.val
 
-theorem enrichedScalarRep_nil (c : EnrichedScalarClass X A) :
-    X.residual (enrichedScalarRep X A c) = [] :=
+theorem programmeScalarRep_nil (c : ProgrammeScalarClass X A) :
+    X.residual (programmeScalarRep X A c) = [] :=
   (labelled_variant_empty_iff _).mp c.property
 
-noncomputable def enrichedScalarMk (δ : Interaction H)
+noncomputable def programmeScalarMk (δ : Interaction H)
     (ha : X.Accepted A δ) (hr : X.residual δ = []) :
-    EnrichedScalarClass X A :=
-  ⟨EnrichedExecution.mk X A δ ha,by
-    have h := EnrichedExecution.residual_mk X A δ ha
+    ProgrammeScalarClass X A :=
+  ⟨ProgrammeExecution.mk X A δ ha,by
+    have h := ProgrammeExecution.residual_mk X A δ ha
     rw [hr] at h
     exact h.symm⟩
 
-noncomputable def enrichedScalarTransfer (he : X.values = Y.values)
-    (c : EnrichedScalarClass X A) : EnrichedScalarClass Y A :=
-  enrichedScalarMk Y A (enrichedScalarRep X A c)
-    ((enriched_scalar_transfer X Y A he _).mp
-      ⟨EnrichedExecution.rep_accepted X A c.val,enrichedScalarRep_nil X A c⟩).1
-    ((enriched_scalar_transfer X Y A he _).mp
-      ⟨EnrichedExecution.rep_accepted X A c.val,enrichedScalarRep_nil X A c⟩).2
+noncomputable def programmeScalarTransfer (he : X.values = Y.values)
+    (c : ProgrammeScalarClass X A) : ProgrammeScalarClass Y A :=
+  programmeScalarMk Y A (programmeScalarRep X A c)
+    ((programme_scalar_transfer X Y A he _).mp
+      ⟨ProgrammeExecution.rep_accepted X A c.val,programmeScalarRep_nil X A c⟩).1
+    ((programme_scalar_transfer X Y A he _).mp
+      ⟨ProgrammeExecution.rep_accepted X A c.val,programmeScalarRep_nil X A c⟩).2
 
-theorem enrichedScalarTransfer_iso (he : X.values = Y.values)
-    (c : EnrichedScalarClass X A) :
-    (enrichedScalarRep X A c).Isomorphic
-      (enrichedScalarRep Y A (enrichedScalarTransfer X Y A he c)) :=
-  EnrichedExecution.isomorphic_rep Y A _ _
+theorem programmeScalarTransfer_iso (he : X.values = Y.values)
+    (c : ProgrammeScalarClass X A) :
+    (programmeScalarRep X A c).Isomorphic
+      (programmeScalarRep Y A (programmeScalarTransfer X Y A he c)) :=
+  ProgrammeExecution.isomorphic_rep Y A _ _
 
-theorem enrichedScalarTransfer_inverse (he : X.values = Y.values)
-    (c : EnrichedScalarClass X A) :
-    enrichedScalarTransfer Y X A he.symm (enrichedScalarTransfer X Y A he c) = c := by
+theorem programmeScalarTransfer_inverse (he : X.values = Y.values)
+    (c : ProgrammeScalarClass X A) :
+    programmeScalarTransfer Y X A he.symm (programmeScalarTransfer X Y A he c) = c := by
   apply Subtype.ext
-  change EnrichedExecution.mk X A
-    (enrichedScalarRep Y A (enrichedScalarTransfer X Y A he c)) _ = c.val
-  rw [← EnrichedExecution.mk_rep X A c.val]
-  apply (EnrichedExecution.mk_eq_mk X A).mpr
-  exact (enrichedScalarTransfer_iso X Y A he c).symm
+  change ProgrammeExecution.mk X A
+    (programmeScalarRep Y A (programmeScalarTransfer X Y A he c)) _ = c.val
+  rw [← ProgrammeExecution.mk_rep X A c.val]
+  apply (ProgrammeExecution.mk_eq_mk X A).mpr
+  exact (programmeScalarTransfer_iso X Y A he c).symm
 
-noncomputable def enrichedScalarEquiv (he : X.values = Y.values) :
-    EnrichedScalarClass X A ≃ EnrichedScalarClass Y A where
-  toFun := enrichedScalarTransfer X Y A he
-  invFun := enrichedScalarTransfer Y X A he.symm
-  left_inv := enrichedScalarTransfer_inverse X Y A he
-  right_inv := enrichedScalarTransfer_inverse Y X A he.symm
+noncomputable def programmeScalarEquiv (he : X.values = Y.values) :
+    ProgrammeScalarClass X A ≃ ProgrammeScalarClass Y A where
+  toFun := programmeScalarTransfer X Y A he
+  invFun := programmeScalarTransfer Y X A he.symm
+  left_inv := programmeScalarTransfer_inverse X Y A he
+  right_inv := programmeScalarTransfer_inverse Y X A he.symm
 
 /-- Exact equality of scalar measurements for arbitrary weights,
 contexts and selections when the indexed values agree. -/
 theorem scalar_weightedExecution_values (he : X.values = Y.values)
     (w : H → ℝ≥0∞) :
     weightedExecution X w A [] = weightedExecution Y w A [] := by
-  let E := enrichedScalarEquiv X Y A he
-  change (∑' c : EnrichedScalarClass X A, groupoidWeight w (enrichedScalarRep X A c)) =
-    ∑' c : EnrichedScalarClass Y A, groupoidWeight w (enrichedScalarRep Y A c)
-  rw [← E.tsum_eq (fun c => groupoidWeight w (enrichedScalarRep Y A c))]
+  let E := programmeScalarEquiv X Y A he
+  change (∑' c : ProgrammeScalarClass X A, groupoidWeight w (programmeScalarRep X A c)) =
+    ∑' c : ProgrammeScalarClass Y A, groupoidWeight w (programmeScalarRep Y A c)
+  rw [← E.tsum_eq (fun c => groupoidWeight w (programmeScalarRep Y A c))]
   apply tsum_congr
   intro c
-  obtain ⟨g⟩ := enrichedScalarTransfer_iso X Y A he c
+  obtain ⟨g⟩ := programmeScalarTransfer_iso X Y A he c
   exact (groupoidWeight_eq (InstanceIso.ofIso g)).symm
 
 theorem scalar_weightedExecution_erase (w : H → ℝ≥0∞) :
     weightedExecution X w A [] =
-      weightedExecution (EnrichedObject.embed X.values) w A [] :=
-  scalar_weightedExecution_values X _ A (EnrichedObject.embed_values _).symm w
+      weightedExecution (Programme.embed X.values) w A [] :=
+  scalar_weightedExecution_values X _ A (Programme.embed_values _).symm w
 
 end ScalarErasure
 
@@ -782,11 +782,11 @@ open ResourceInteraction ResourceScanner ResourceScanner.Split
 universe u
 variable {K : Type}
 
-def scannerObject (D : Nat) : EnrichedObject (SplitSource D) ResourceScanner.Sym :=
-  EnrichedObject.embed (ResourceInteraction.programme Subtype.val)
+def scannerObject (D : Nat) : Programme (SplitSource D) ResourceScanner.Sym :=
+  Programme.embed (ResourceInteraction.programme Subtype.val)
 
 abbrev ScannerClass (D : Nat) :=
-  EnrichedExecution (scannerObject D) ResourceScanner.Split.selected
+  ProgrammeExecution (scannerObject D) ResourceScanner.Split.selected
 
 noncomputable def scannerClass (D : Nat) : ScannerClass D :=
   Classical.choose (split_scanner_weighted_unique D)
@@ -809,7 +809,7 @@ theorem scannerWeight_positive_finite (D : Nat) (w : SplitSource D → ℝ≥0�
     (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
     scannerWeight D w ≠ 0 ∧ scannerWeight D w < ∞ := by
   have he : scannerWeight D w =
-      interactionWeight w (EnrichedExecution.rep (scannerObject D)
+      interactionWeight w (ProgrammeExecution.rep (scannerObject D)
         ResourceScanner.Split.selected (scannerClass D)) :=
     split_scanner_hiddenWeight_product D w (scannerClass D)
   rw [he]
@@ -835,7 +835,7 @@ theorem scannerPublicValues_variant (D : Nat) (i : Bool) :
         (scannerResidualPairs D i).2) := by
   cases i with
   | false => exact Clause.Variant.refl _
-  | true => exact split_scanner_enriched_principal_values D (scannerClass D)
+  | true => exact split_scanner_programme_principal_values D (scannerClass D)
 
 theorem scannerPublicWeights_positive_finite (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (α : ℝ≥0∞) (ha : α ≠ 0) (hb : α < ∞)
@@ -854,16 +854,16 @@ theorem scanner_public_scalar_exact (D : Nat) (w : SplitSource D → ℝ≥0∞)
     (α : ℝ≥0∞) (C : K → Clause ResourceScanner.Sym) (c : K → ℝ≥0∞)
     (A : ResourceScanner.Sym → Prop) :
     weightedExecution
-      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+      (((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
         ((scannerObject D).hide ResourceScanner.Split.selected)).union
-        (EnrichedObject.embed C))
+        (Programme.embed C))
       (Sum.elim (Sum.elim (fun _ => α)
         (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c) A [] =
-    weightedExecution (EnrichedObject.embed (Sum.elim (scannerPublicValues D) C))
+    weightedExecution (Programme.embed (Sum.elim (scannerPublicValues D) C))
       (Sum.elim (scannerPublicWeights D w α) c) A [] := by
-  let X := ((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
+  let X := ((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
     ((scannerObject D).hide ResourceScanner.Split.selected)).union
-    (EnrichedObject.embed C)
+    (Programme.embed C)
   let V : (Unit ⊕ ScannerClass D) ⊕ K → ℝ≥0∞ :=
     Sum.elim (Sum.elim (fun _ => α)
       (hiddenWeight (scannerObject D) w ResourceScanner.Split.selected)) c
@@ -886,8 +886,8 @@ theorem scanner_public_scalar_exact (D : Nat) (w : SplitSource D → ℝ≥0∞)
   have he : ∀ i, X.values (e i) = Sum.elim (scannerPublicValues D) C i := by
     intro i
     rcases i with i | k
-    · cases i <;> simp [X,e,EnrichedObject.union_values,EnrichedObject.embed_values,scannerPublicValues]
-    · simp [X,e,EnrichedObject.union_values,EnrichedObject.embed_values]
+    · cases i <;> simp [X,e,Programme.union_values,Programme.embed_values,scannerPublicValues]
+    · simp [X,e,Programme.union_values,Programme.embed_values]
   have hw : V ∘ e = Sum.elim (scannerPublicWeights D w α) c := by
     funext i
     rcases i with i | k
@@ -909,16 +909,16 @@ theorem scanner_source_scalar_exact {L : Type} (D : Nat)
     (C : L → Clause ResourceScanner.Sym) (c : L → ℝ≥0∞)
     (A : ResourceScanner.Sym → Prop)
     (hA : ∀ s, ResourceScanner.Split.selected s → A s)
-    (hW : ((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
-      (EnrichedObject.embed C)).Avoids ResourceScanner.Split.selected) :
+    (hW : ((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
+      (Programme.embed C)).Avoids ResourceScanner.Split.selected) :
     weightedExecution
-      (((EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
-        (EnrichedObject.embed C)).union (scannerObject D))
+      (((Programme.embed (fun _ : Unit => scannerBroadClause D)).union
+        (Programme.embed C)).union (scannerObject D))
       (Sum.elim (Sum.elim (fun _ => α) c) w) A [] =
-    weightedExecution (EnrichedObject.embed (Sum.elim (scannerPublicValues D) C))
+    weightedExecution (Programme.embed (Sum.elim (scannerPublicValues D) C))
       (Sum.elim (scannerPublicWeights D w α) c) A [] := by
-  let W := (EnrichedObject.embed (fun _ : Unit => scannerBroadClause D)).union
-    (EnrichedObject.embed C)
+  let W := (Programme.embed (fun _ : Unit => scannerBroadClause D)).union
+    (Programme.embed C)
   let X := W.union ((scannerObject D).hide ResourceScanner.Split.selected)
   let V : (Unit ⊕ L) ⊕ ScannerClass D → ℝ≥0∞ :=
     Sum.elim (Sum.elim (fun _ => α) c)
@@ -944,9 +944,9 @@ theorem scanner_source_scalar_exact {L : Type} (D : Nat)
   have he : ∀ i, X.values (e i) = Sum.elim (scannerPublicValues D) C i := by
     intro i
     rcases i with i | k
-    · cases i <;> simp [X,W,e,EnrichedObject.union_values,EnrichedObject.embed_values,
+    · cases i <;> simp [X,W,e,Programme.union_values,Programme.embed_values,
         scannerPublicValues]
-    · simp [X,W,e,EnrichedObject.union_values,EnrichedObject.embed_values]
+    · simp [X,W,e,Programme.union_values,Programme.embed_values]
   have hw : V ∘ e = Sum.elim (scannerPublicWeights D w α) c := by
     funext i
     rcases i with i | k
@@ -1022,10 +1022,10 @@ correspondence, including arbitrary permutations of clause items. -/
 noncomputable def scalarRename (c : ScalarClass P A) : ScalarClass Q A := by
   let δ := scalarRep P A c
   let F := Execution.Correspondence.ofRenaming R A .maximal
-  have ha := EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted _ A c.val)
+  have ha := Programme.accepted_embed.mp (ProgrammeExecution.rep_accepted _ A c.val)
   have hb := F.accepted_toFun δ ha
   have hn : δ.resolvent P = [] := by
-    rw [← EnrichedObject.residual_embed_values,scalarRep_nil P A c]
+    rw [← Programme.residual_embed_values,scalarRep_nil P A c]
     rfl
   have hv := F.resolvent_toFun δ ha
   rw [hn] at hv
@@ -1033,36 +1033,36 @@ noncomputable def scalarRename (c : ScalarClass P A) : ScalarClass Q A := by
     obtain ⟨σ,hσ⟩ := hv.1
     have hl := hσ.length_eq
     simpa [Clause.subst] using hl
-  exact scalarMk Q A (F.toFun δ) (EnrichedObject.accepted_embed.mpr hb)
-    ((labelled_values_nil_iff _).mp (by rw [EnrichedObject.residual_embed_values,hr]))
+  exact scalarMk Q A (F.toFun δ) (Programme.accepted_embed.mpr hb)
+    ((labelled_values_nil_iff _).mp (by rw [Programme.residual_embed_values,hr]))
 
 theorem scalarRename_iso (c : ScalarClass P A) :
     ((scalarRep P A c).movePositions (Interaction.Renamings.pos R)).Isomorphic
       (scalarRep Q A (scalarRename R c)) :=
-  EnrichedExecution.isomorphic_rep _ A _ _
+  ProgrammeExecution.isomorphic_rep _ A _ _
 
 theorem scalarRename_inverse (c : ScalarClass P A) :
     scalarRename (fun i => (R i).symm) (scalarRename R c) = c := by
   let F := Execution.Correspondence.ofRenaming R A .maximal
   let δ := scalarRep P A c
   let γ := scalarRep Q A (scalarRename R c)
-  have ha := EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted _ A c.val)
-  have hb := EnrichedObject.accepted_embed.mp
-    (EnrichedExecution.rep_accepted _ A (scalarRename R c).val)
+  have ha := Programme.accepted_embed.mp (ProgrammeExecution.rep_accepted _ A c.val)
+  have hb := Programme.accepted_embed.mp
+    (ProgrammeExecution.rep_accepted _ A (scalarRename R c).val)
   have hi : (F.toFun δ).Isomorphic γ := scalarRename_iso R c
   have h := F.isomorphic_invFun _ _ (F.accepted_toFun δ ha) hb hi
   have he : (F.invFun γ).Isomorphic δ := h.symm.trans (F.invFun_toFun δ ha)
   apply Subtype.ext
-  change EnrichedExecution.mk (EnrichedObject.embed P) A (F.invFun γ) _ = c.val
-  rw [← EnrichedExecution.mk_rep (EnrichedObject.embed P) A c.val]
-  exact (EnrichedExecution.mk_eq_mk _ A).mpr he
+  change ProgrammeExecution.mk (Programme.embed P) A (F.invFun γ) _ = c.val
+  rw [← ProgrammeExecution.mk_rep (Programme.embed P) A c.val]
+  exact (ProgrammeExecution.mk_eq_mk _ A).mpr he
 
 include R in
 /-- A clause variant, including literal permutations, preserves
 the complete scalar sum, not only the existence of scalar classes. -/
 theorem scalar_weightedExecution_renamings (w : H → ℝ≥0∞) :
-    weightedExecution (EnrichedObject.embed P) w A [] =
-      weightedExecution (EnrichedObject.embed Q) w A [] := by
+    weightedExecution (Programme.embed P) w A [] =
+      weightedExecution (Programme.embed Q) w A [] := by
   let E : ScalarClass P A ≃ ScalarClass Q A :=
     { toFun := scalarRename R
       invFun := scalarRename (fun i => (R i).symm)
@@ -1079,14 +1079,14 @@ theorem scalar_weightedExecution_renamings (w : H → ℝ≥0∞) :
   apply tsum_congr
   intro c
   obtain ⟨g⟩ := scalarRename_iso R c
-  have ha := EnrichedObject.accepted_embed.mp (EnrichedExecution.rep_accepted _ A c.val)
+  have ha := Programme.accepted_embed.mp (ProgrammeExecution.rep_accepted _ A c.val)
   exact ((groupoidWeight_eq (InstanceIso.ofIso g)).trans
     (movePositions_groupoidWeight R w ha.admissible)).symm
 
 theorem scalar_weightedExecution_variants (hv : ∀ i, Clause.Variant (P i) (Q i))
     (w : H → ℝ≥0∞) :
-    weightedExecution (EnrichedObject.embed P) w A [] =
-      weightedExecution (EnrichedObject.embed Q) w A [] :=
+    weightedExecution (Programme.embed P) w A [] =
+      weightedExecution (Programme.embed Q) w A [] :=
   scalar_weightedExecution_renamings (fun i => Classical.choice (hv i).renaming) w
 
 end WeightedVariants

@@ -1,0 +1,12 @@
+graphs: 35 with lb == ub2: 29
+  open: lb 4 ub2 5 shape 3 x 3 E [(0, 0), (0, 1), (0, 2), (1, 1), (2, 0)]
+  open: lb 4 ub2 5 shape 3 x 3 E [(0, 0), (0, 2), (1, 0), (1, 1), (2, 0)]
+  open: lb 4 ub2 5 shape 3 x 3 E [(0, 1), (0, 2), (1, 0), (1, 1), (2, 0)]
+  open: lb 4 ub2 5 shape 3 x 3 E [(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 0)]
+  open: lb 4 ub2 5 shape 3 x 3 E [(0, 0), (0, 2), (1, 0), (1, 1), (2, 0), (2, 1)]
+  open: lb 4 ub2 5 shape 3 x 3 E [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)]
+P5 (4 edges) lb 4 ub2 4
+P6 (5 edges) lb 4 ub2 5
+P7 (6 edges) lb 4 ub2 5
+C6 lb 4 ub2 5
+C8 lb 4 ub2 6

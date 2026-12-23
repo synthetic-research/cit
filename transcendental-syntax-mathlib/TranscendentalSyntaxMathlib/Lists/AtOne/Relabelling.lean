@@ -21,13 +21,29 @@ equations, unifiers and isomorphisms of interactions, so `(ρσ)_{ρ(R)} = ρ(σ
   (`accepted_relabel_iff`).
 * **Execution commutes with relabelling** (`Programme.execution_relabel`,
   `Series.execution_relabel`): `(ρσ)_{ρ(R)} = ρ(σ_R)`.
+* **Heads, products and configurations without literals** (`Configuration.heads_relabel`,
+  `Configuration.relabel_congr`, `Configuration.relabel_of_free`, `Configuration.relabel_mul`,
+  through `Configuration.head_relabelItem`, `Configuration.listHeads_relabelClause` and
+  `Configuration.varOf_relabelClause`): the heads of a relabelled configuration are its heads
+  relabelled; the relabelling depends only on the symbols of the heads; a configuration without
+  literals is fixed; and relabelling is multiplicative.
+* **Relabelling series** (`Series.relabel_apply`, `Series.relabel_add`, `Series.relabel_zero`,
+  `Series.relabel_sum`, `Series.relabel_relabel`, `Series.relabel_symm_relabel`,
+  `Series.relabel_relabel_symm`): it is additive, and relabelling along `e` and then `e'` is
+  relabelling along their composite. A relabelled series lies on the relabelled heads
+  (`Series.relabelHeads`, `Series.LiesOn.relabel`); a relabelling that fixes the symbols of the
+  heads of a series fixes it, and two that agree there relabel it alike (`Series.relabel_eq_self`,
+  `Series.relabel_congr`); series without literals are fixed (`Series.relabel_of_isScalar`).
+  The types of Paper III Section 5 use these facts (`Logic/Interpretations.lean`).
 
 Core declarations used: `GroundSemantics.relabelItem`, `GroundSemantics.relabelClause`,
 `GroundSemantics.relabel`, `GroundSemantics.relabelItem_subst`, `Interaction.item`,
 `Interaction.literal`, `Interaction.argument`, `Interaction.equations`,
 `Interaction.unifier_congr`, `Interaction.resolventWith`,
 `Interaction.occurrences`, `Interaction.unlinked`. Package declarations used: `Configuration`,
-`Variant`.
+`Variant`, `Configuration.ind`, `Configuration.heads`, `Configuration.heads_mk`, `listHeads`,
+`Item.head`, `Configuration.Free`, `Configuration.free_iff_heads`, `Configuration.exists_apart`,
+`Configuration.mk_mul_mk_of_apart`, `Apart`, `VarOf`, `Series.LiesOn`, `Series.NoLiteralOn`.
 -/
 
 namespace Contraction.AtOne
@@ -143,6 +159,78 @@ theorem Configuration.relabel_eq_iff (e : Symbol ≃ Symbol) {E D : Configuratio
     fun h => by rw [h, Configuration.relabel_relabel_symm]⟩
 
 end Configurations
+
+/-! ## Heads, products and configurations without literals -/
+
+namespace Configuration
+
+variable {Sym : Type u}
+
+theorem head_relabelItem (ρ : Sym → Sym) (x : Item Sym) :
+    Item.head (relabelItem ρ x) = (Item.head x).map fun p => (p.1, ρ p.2) := by
+  cases x <;> rfl
+
+theorem listHeads_relabelClause (ρ : Sym → Sym) (L : Clause Sym) :
+    listHeads (relabelClause ρ L) = (fun p => (p.1, ρ p.2)) '' listHeads L := by
+  ext p
+  simp only [listHeads, relabelClause, List.mem_map, Set.mem_ofPred_eq, Set.mem_image]
+  constructor
+  · rintro ⟨_, ⟨x, hx, rfl⟩, hp⟩
+    rw [head_relabelItem] at hp
+    obtain ⟨p', hp', rfl⟩ := Option.map_eq_some_iff.1 hp
+    exact ⟨p', ⟨x, hx, hp'⟩, rfl⟩
+  · rintro ⟨p', ⟨x, hx, hp'⟩, rfl⟩
+    exact ⟨_, ⟨x, hx, rfl⟩, by rw [head_relabelItem, hp']; rfl⟩
+
+/-- The heads of a relabelled configuration are its heads, relabelled. -/
+theorem heads_relabel (ρ : Sym → Sym) (E : Configuration Sym) :
+    (E.relabel ρ).heads = (fun p => (p.1, ρ p.2)) '' E.heads := by
+  induction E using Configuration.ind with
+  | h L => rw [relabel_mk, heads_mk, heads_mk, listHeads_relabelClause]
+
+/-- A relabelling depends only on the symbols of the heads. -/
+theorem relabel_congr {ρ ρ' : Sym → Sym} {E : Configuration Sym}
+    (h : ∀ p ∈ E.heads, ρ p.2 = ρ' p.2) : E.relabel ρ = E.relabel ρ' := by
+  induction E using Configuration.ind with
+  | h L =>
+    rw [relabel_mk, relabel_mk]
+    congr 1
+    refine List.map_congr_left fun x hx => ?_
+    cases x with
+    | term t => rfl
+    | literal a =>
+      show Item.literal { a with symbol := ρ a.symbol } = Item.literal { a with symbol := ρ' a.symbol }
+      rw [h (a.sign, a.symbol) (by rw [heads_mk]; exact ⟨_, hx, rfl⟩)]
+
+/-- A configuration without literals is fixed by every relabelling. -/
+theorem relabel_of_free {E : Configuration Sym} (h : E.Free Set.univ) (ρ : Sym → Sym) :
+    E.relabel ρ = E := by
+  have h' : E.relabel ρ = E.relabel id :=
+    relabel_congr fun p hp => absurd (Set.mem_univ p.2) (free_iff_heads.1 h p hp)
+  rw [h', relabel_id]
+
+theorem varOf_relabelClause (ρ : Sym → Sym) {x : ℕ} {L : Clause Sym} :
+    VarOf x (relabelClause ρ L) ↔ VarOf x L := by
+  simp only [VarOf, relabelClause, List.mem_map]
+  constructor
+  · rintro ⟨_, ⟨y, hy, rfl⟩, hx⟩
+    exact ⟨y, hy, by cases y <;> exact hx⟩
+  · rintro ⟨y, hy, hx⟩
+    exact ⟨_, ⟨y, hy, rfl⟩, by cases y <;> exact hx⟩
+
+/-- Relabelling is multiplicative. -/
+theorem relabel_mul (ρ : Sym → Sym) (C D : Configuration Sym) :
+    (C * D).relabel ρ = C.relabel ρ * D.relabel ρ := by
+  induction C using Configuration.ind with | h L => ?_
+  induction D using Configuration.ind with | h L' => ?_
+  obtain ⟨L'', hL'', hap⟩ := exists_apart L' L
+  have hap' : Apart (relabelClause ρ L) (relabelClause ρ L'') := fun x hx hx' =>
+    hap x ((varOf_relabelClause ρ).1 hx) ((varOf_relabelClause ρ).1 hx')
+  rw [← hL'', mk_mul_mk_of_apart hap, relabel_mk, relabel_mk, relabel_mk,
+    mk_mul_mk_of_apart hap', relabelClause, List.map_append]
+  rfl
+
+end Configuration
 
 end Contraction
 
@@ -324,5 +412,101 @@ theorem Series.execution_relabel {Symbol : Type u} [DecidableEq Symbol] (e : Sym
       σ.programme_presents]
   rw [← hp.execution_eq, Programme.execution_relabel]
   rfl
+
+/-! ## Relabelling series: sums, composition, heads and scalars -/
+
+namespace Series
+
+variable {Sym : Type u}
+
+theorem relabel_apply (e : Sym ≃ Sym) (σ : Series Sym) (D : Configuration Sym) :
+    σ.relabel e D = σ (D.relabel e.symm) :=
+  rfl
+
+theorem relabel_add (e : Sym ≃ Sym) (σ τ : Series Sym) :
+    (σ + τ).relabel e = σ.relabel e + τ.relabel e :=
+  rfl
+
+theorem relabel_zero (e : Sym ≃ Sym) : (0 : Series Sym).relabel e = 0 :=
+  rfl
+
+theorem relabel_sum {ι : Type*} (e : Sym ≃ Sym) (b : Finset ι) (f : ι → Series Sym) :
+    (∑ i ∈ b, f i).relabel e = ∑ i ∈ b, (f i).relabel e := by
+  funext D
+  simp only [relabel_apply, Finset.sum_apply]
+
+theorem relabel_relabel (e e' : Sym ≃ Sym) (σ : Series Sym) :
+    (σ.relabel e).relabel e' = σ.relabel (e.trans e') := by
+  funext D
+  rw [relabel_apply, relabel_apply, relabel_apply, Configuration.relabel_relabel]
+  rfl
+
+theorem relabel_symm_relabel (e : Sym ≃ Sym) (σ : Series Sym) :
+    (σ.relabel e).relabel e.symm = σ := by
+  funext D
+  rw [relabel_apply, relabel_apply, Equiv.symm_symm, Configuration.relabel_symm_relabel]
+
+theorem relabel_relabel_symm (e : Sym ≃ Sym) (σ : Series Sym) :
+    (σ.relabel e.symm).relabel e = σ := by
+  funext D
+  rw [relabel_apply, relabel_apply, Equiv.symm_symm, Configuration.relabel_relabel_symm]
+
+/-- The relabelled signed symbols. -/
+def relabelHeads (e : Sym ≃ Sym) (H : Set (Sign × Sym)) : Set (Sign × Sym) :=
+  (fun p => (p.1, e p.2)) '' H
+
+/-- A relabelled series lies on the relabelled signed symbols. -/
+theorem LiesOn.relabel {σ : Series Sym} {H : Set (Sign × Sym)} (h : σ.LiesOn H) (e : Sym ≃ Sym) :
+    (σ.relabel e).LiesOn (relabelHeads e H) := by
+  intro D hD
+  have h' := h _ hD
+  have hD' : D = (D.relabel e.symm).relabel e := (Configuration.relabel_symm_relabel e.symm D).symm
+  rw [hD', Configuration.heads_relabel]
+  exact Set.image_mono h'
+
+/-- A relabelling fixes a series whose clauses have their heads on symbols that it fixes. -/
+theorem relabel_eq_self {σ : Series Sym} {H : Set (Sign × Sym)} (h : σ.LiesOn H) {e : Sym ≃ Sym}
+    (he : ∀ p ∈ H, e p.2 = p.2) : σ.relabel e = σ := by
+  have hfix : ∀ {f : Sym ≃ Sym}, (∀ p ∈ H, f p.2 = p.2) → ∀ D, σ D ≠ 0 → D.relabel f = D := by
+    intro f hf D hD
+    rw [Configuration.relabel_congr (ρ' := id) fun p hp => hf p (h D hD hp),
+      Configuration.relabel_id]
+  have he' : ∀ p ∈ H, e.symm p.2 = p.2 := fun p hp => by
+    conv_lhs => rw [← he p hp]
+    exact e.symm_apply_apply _
+  funext D
+  rw [relabel_apply]
+  by_cases hD : σ D = 0
+  · rw [hD]
+    by_contra hne
+    have h1 := hfix he (D.relabel e.symm) hne
+    rw [Configuration.relabel_relabel_symm] at h1
+    rw [← h1] at hne
+    exact hne hD
+  · rw [hfix he' D hD]
+
+/-- **A relabelling depends only on the symbols of the literals**: two bijections that agree on
+the symbols of the heads relabel a series alike. -/
+theorem relabel_congr {σ : Series Sym} {H : Set (Sign × Sym)} (h : σ.LiesOn H) {e e' : Sym ≃ Sym}
+    (he : ∀ p ∈ H, e p.2 = e' p.2) : σ.relabel e = σ.relabel e' := by
+  have h1 : σ.relabel (e.trans e'.symm) = σ :=
+    relabel_eq_self h fun p hp => by
+      show e'.symm (e p.2) = p.2
+      rw [he p hp, Equiv.symm_apply_apply]
+  calc σ.relabel e = ((σ.relabel (e.trans e'.symm)).relabel e') := by
+        rw [relabel_relabel]
+        congr 1
+        ext a
+        simp
+    _ = σ.relabel e' := by rw [h1]
+
+/-- **Scalars are fixed by relabelling**: a series without literals is its own relabelling. -/
+theorem relabel_of_isScalar {σ : Series Sym} (h : σ.NoLiteralOn Set.univ) (e : Sym ≃ Sym) :
+    σ.relabel e = σ :=
+  relabel_eq_self (H := ∅) (fun E hE => fun p hp =>
+    absurd (Set.mem_univ p.2) (Configuration.free_iff_heads.1 (h E hE) p hp))
+    fun _ hp => hp.elim
+
+end Series
 
 end Contraction.AtOne

@@ -37,9 +37,10 @@ $\emptyconf$, so at each of the five foci (Theorem~\ref{thm:later}(3)).
 At a focus that accepts $\emptyconf$, \intv\ types characterise them
 exactly when the wire is closed (Theorem~\ref{thm:closed-wire}): among the
 five foci at $\Fe$ only (Theorem~\ref{thm:later}(4) and
-Proposition~\ref{proofs:prop:wire}), and also at the foci $\Fpow$ and
-$\foc_+$ of Section~\ref{sec:observation}
-(Propositions~\ref{proofs:prop:wire}(2) and~\ref{proofs:prop:q-plus}). At
+Proposition~\ref{proofs:prop:wire}), and also at the foci $\Fpow$,
+$\foc_+$ and $\Frec$ of Section~\ref{sec:observation}
+(Propositions~\ref{proofs:prop:wire}(2) and~\ref{proofs:prop:q-plus} and
+Corollary~\ref{proofs:cor:rec}(1)). At
 $\Fone$ they characterise them among the series without plain terms
 (Theorem~\ref{proofs:thm:plain-free}), and not with plain terms
 (Theorem~\ref{thm:plain-terms}). At $\Ffin$, $\FGoI$ and $\Fset$, \intv\
@@ -53,7 +54,13 @@ terms, those of Theorem~\ref{thm:later}(5); at $\Fe$, $\alpha^* \tm
 (Corollary~\ref{cor:compare}(3)). But at every bounded focus that accepts
 a scalar other than $\zs$, such as $\Fone$ and $\Fe$, every series on the
 interface of $D^* \tm D$ is a uniform point in \tgt\ types
-(Theorem~\ref{thm:collapse}(2)). Most of these differences are read off
+(Theorem~\ref{thm:collapse}(2)). In the third class, \tgt\ types
+characterise the proofs of every unit-free formula at $\foc_+$, at the
+other foci that Theorem~\ref{proofs:thm:every-formula}(3) and
+Corollary~\ref{proofs:cor:every-formula} cover, and at $\Frec$
+(Theorem~\ref{proofs:thm:rec-tight}); at some foci of the class they
+fail (Corollary~\ref{proofs:cor:third-class}(2)), and at $\Fpow$ it is
+open. Most of these differences are read off
 how the focus treats the scalars (Section~\ref{sec:observation}): an
 absorbed scalar acts on the uniform points of \intv\ and \tgt\ types
 (Proposition~\ref{prop:absorbed-act}), boundedness collapses $D^* \tm D$
@@ -78,7 +85,12 @@ characterises intuitionistic MELL at any focus
 the lift of Theorem~\ref{thm:exponential-types}, an unprovable sequent of
 intuitionistic MELL has a uniform point
 (Proposition~\ref{copying:prop-closed-lift}). For \intv\ and \tgt\ types
-we have not decided whether a lift characterises intuitionistic MELL.
+no lift characterises intuitionistic MELL, already on $\alpha \vdash
+\alpha$, at every focus where the wire is not closed
+(Section~\ref{sec:closed-wire}), so at four of the five foci
+(Propositions~\ref{prop:absorbed-act} and~\ref{proofs:prop:lowering},
+Theorem~\ref{thm:plain-terms}); where the wire is closed, $\Fe$ among
+them (Proposition~\ref{proofs:prop:wire}), we have not decided it.
 Identifying the maps that agree on points makes the exponential
 idempotent and identifies the series of distinct proofs
 (Corollary~\ref{copying:cor-point-quotient}), and it does not give
@@ -184,12 +196,50 @@ every family of series that satisfies the rules of execution; and parts of
 the results of Sections~\ref{sec:observation} and~\ref{sec:types} on
 polars, closed predicates and types, for a category with a focus in place
 of $\Prog$. That the series at~$1$ form such a family, so that $\Prog$
-at~$1$ is an instance, is proved by hand only. The other results are
-proved by hand only, and the computed checks of
+at~$1$ is an instance, is proved in Lean as well. So are eight results of
+Section~\ref{sec:proofs}, on the series at~$1$: Lemma~\ref{lem:stars},
+Theorem~\ref{proofs:thm:rec-tight} and
+Corollary~\ref{proofs:cor:rec-count} in full, and in part
+Proposition~\ref{prop:uniform}, its part~(1) for \tgt\ types,
+Lemma~\ref{lem:nets-uniform}, for \tgt\ types and with its clause on
+mix nets at every focus that accepts sums,
+Theorem~\ref{thm:later}, the direction of its part~(1) from mix nets,
+Lemma~\ref{proofs:lem:rec-count}, its parts~(1) and~(2) and
+part of~(3), and Lemma~\ref{proofs:lem:rec-blocks}, its parts~(1)
+and~(2). Lean also proves the abstract theorem behind
+Theorem~\ref{proofs:thm:every-formula}, as a conditional statement: over
+every model of the rules of execution in one set of symbols, at every
+focus, and for interpretations by \tgt\ types in which a test of a
+leaf~$\alpha^*$, executed together with the wire from that leaf to a
+leaf~$\alpha$, gives a point of~$\alpha$, its parts~(1) to~(3) follow
+from a shift system and from three hypotheses, on shapes, traps and
+registers. For every shift system, Lean also proves the claims~(N)
+and~(O) of the proof of Lemma~\ref{proofs:lem:shape}, which make the trap
+test shiftable, for every trap whose clauses~$\delta^i$ meet, in scalars
+that the focus accepts with every tolerated scalar added, every two series
+on~$\iota_i$ and on~$o_i$ that the shiftable tests of these leaves meet in
+such scalars. That, for each linking that is not a mix net, some such trap
+rejects the series of the linking plus every scalar that the hypothesis
+on shapes allows is the hypothesis on traps. The series at~$1$ in one set of symbols are such a model,
+and at the foci of part~(3) Lean proves that they carry a shift system and
+that there the third class is the condition that the abstract theorem
+puts in its place. The instance is not in Lean: that the interpretations
+of the model are the \tgt\ types of~$\Prog$, and the three hypotheses at
+the foci, which Lemmas~\ref{proofs:lem:registers}
+and~\ref{proofs:lem:shape} prove by hand; nor is part~(4). The other
+results are proved by hand only, and the computed checks of
 Appendix~\ref{app:checks} test some of them on examples.
 % status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
 % Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and
-% Contraction.tidy_unique, at main 8438f77d
+% Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance,
+% for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules,
+% Contraction.AtOne.CalculusProg.symmetricCategory and
+% Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols,
+% Contraction.AtOne.CalculusProg.homEquiv and
+% Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and eight
+% results of Section 5, with the Lean names that their own statuses give;
+% and the abstract theorem behind Theorem 5.84, with the Lean names that
+% the status of Theorem 5.84 gives
 
 % ---------------------------------------------------------------------------
 \subsection{Related work}\label{sec:related}
@@ -300,9 +350,11 @@ finite products would already be biproducts \cite[Thm.~1]{Houston2008},
 as they are in $\Kar(\Cfg)$ (Theorem~\ref{copying:thm-biproducts}).
 Theorem~\ref{thm:exponential-types} lifts the exponential to types, with
 generators that play the part of Hyland and Schalk's linear distribution
-\cite{HylandSchalk2003}. Hamano lifts the free exponential through Hyland
-and Schalk's double glueing when the orthogonality is reciprocal
-\cite{Hamano2026}; $\Kar(\Prog)$ has no free exponential
+\cite{HylandSchalk2003}. Hamano lifts the free exponential to Hyland and
+Schalk's tight orthogonality category when the orthogonality is
+reciprocal and the tensor distributes over the equalisers and the limit
+that build it \cite[Lemma~1.5, Remark~1.9 and
+Theorem~1.24]{Hamano2026}; $\Kar(\Prog)$ has no free exponential
 (Proposition~\ref{prop:no-cofree}), while $\Kar(\Cfg)$ has one
 (Theorem~\ref{copying:thm-lafont}), and
 Theorem~\ref{thm:exponential-types} lifts the exponential of
@@ -322,38 +374,322 @@ Each problem is a question, followed by what is known about it.
 
 \paragraph{Tight types in the third class.}
 At which foci do \tgt\ types characterise the proofs of unit-free
-multiplicative linear logic? Only at a focus of the third class, neither
-bounded nor absorbing (Remark~\ref{rem:slack}), at which the wire is
-closed (Theorem~\ref{thm:closed-wire}, (v) $\Rightarrow$ (iii)); $\Fpow$
-and $\foc_+$ are such foci (Propositions~\ref{proofs:prop:wire}(2)
-and~\ref{proofs:prop:q-plus}). At such a focus, if it accepts a scalar
-other than $\zs$, as these two do, an interpretation that excludes some
-series from the type of $D^* \tm D$ has both atoms lossy and not
-degenerate (Theorem~\ref{thm:collapse}(1)). At $\foc_+$ the question is
-open for $D^* \tm D$. Let $\pi$ be the series of the proof net of $D^*
-\tm D$ that pairs each leaf of $D^*$ with the leaf of $D$ that it
-dualises, and call $D$ \emph{nil-free} in an interpretation when no test
-of $D$ meets a point of $D$ in $[\nil]$. For each integer $n \ge 1$, the
-series $\pi + n \emptyconf$ is a uniform point exactly when $D$ is
-nil-free in every \tgt\ interpretation (Lemma~\ref{proofs:lem:shifted}
-and the remark after it). Is it? This decides the family $\pi + n
-\emptyconf$ only: whether $\lambda \pi$ is a uniform point for some
-$\lambda \ne 1$ is a separate open question.
+multiplicative linear logic? Only at foci of the third class at which the
+wire is closed, some atom carries products and no scalar is a uniform
+point of $D^* \tm D$: (N1) to~(N3) of
+Corollary~\ref{proofs:cor:third-class}, and (N4) and~(N5) of
+Section~\ref{sec:closed-proofs}. At such a focus an interpretation that
+excludes some series from the type of $D^* \tm D$ has both atoms lossy and
+not degenerate (Theorem~\ref{thm:collapse}(1)). Not every focus of the
+class will do: at $\foc_{\mathrm b}$ and at $\Fpow^\aug$ the wire is open;
+$\foc_\ge$ and $\foc_{\mathrm{sw}}$ meet (N1) to~(N3) but not (N4)
+(Proposition~\ref{proofs:prop:ge-sw}), and at $\foc_{\mathrm{sw}}$ the
+uniform points of $D^* \tm D$ are known exactly
+(Corollary~\ref{proofs:cor:one-term}); at $\foc_{\sy e}$, (N1) to~(N4)
+hold and $\zs$ is a uniform point; and at $\foc_{\sy e/2}$ the five
+conditions hold, and a series $\sum_j \theta_j w_j$ is a uniform point
+exactly when every $\theta_j$ lies in $(0, 1]$ and $\theta_1 \theta_2
+\theta_3 \theta_4$ is at most $\frac12$ or equal to $1$, so that $\pi$ is
+not the only one (Proposition~\ref{proofs:prop:five-conditions}). $\foc_+$ meets the five
+conditions, and $\Fpow$ meets (N1) and~(N2).
+
+The third class is enough at the foci that stack on a gapped shift set:
+there \tgt\ types characterise the proofs of
+every unit-free formula exactly when the focus lies in the third class,
+and $\alpha^* \tm \alpha$ alone decides
+(Theorem~\ref{proofs:thm:every-formula}). So it is at the foci that isolate
+a configuration $E_0 \ne \emptyconf$ and stack on a shift set along it,
+such as $\foc_+^{\mathrm{sw}}$, which has no shift set along $\emptyconf$
+and adds along $\emptyconf$ with no gain (Lemma~\ref{proofs:lem:shape}(3) and
+Corollary~\ref{proofs:cor:every-formula}(4)); and at the foci that
+isolate a configuration, add along it with a gain from some level and
+accept multiples of it that take no interval of values, such as
+$\foc^\theta$ for every $\theta > 0$, which has no shift set when $\theta$
+is not an integer, and the focus that accepts exactly $[\nil]$ and the
+scalars $\lambda \emptyconf$ for $\lambda = \frac12 + n$ and $\lambda = 5
++ n$, with the integers $n \ge 0$, whose accepted multiples of
+$\emptyconf$ do not form an arithmetic progression
+(Lemma~\ref{proofs:lem:shape}(2) and
+Corollary~\ref{proofs:cor:every-formula}(5) and~(6)). The integral foci, $\foc_+$
+among them, $\foc_{1/2}$ and $\foc_{\mathrm{dy}}$ stack on such a shift
+set (Corollary~\ref{proofs:cor:every-formula} and
+Remark~\ref{proofs:rem:tame-foci}); so at $\foc_+$ \tgt\ types
+characterise the proofs of unit-free multiplicative linear logic. The
+units are not recovered there: the points of $\unitm$ are all the
+accepted scalars (Proposition~\ref{prop:units}), so $\unitm$, which has
+no proof, has infinitely many uniform points (two in Chu spaces over
+$\{0, 1\}$ \cite[Rem.~6.2]{DevarajanHughesPlotkinPratt2026}); where a
+unit is neutral it
+does no harm, as $\foc_+$ absorbs only $\zs$, so that $\unitp \tp A$ and
+$\unitm \tm A$ have the points and the tests of $A$. Next to an atom a unit
+does harm: $\unitm \tp (\alpha^* \tm \alpha)$ has among its uniform
+points $s + \mu w$, for the accepted scalars $s$ and $\mu \in [0,
+\infty]$, and at $\foc_+$ not $w$ (Proposition~\ref{prop:units}(4)
+and~(6)); and next to
+any unit-free formula $\Phi$, $\unitp \tm \Phi$ has no uniform point
+(Proposition~\ref{prop:units}(5)).
+
+For $D^* \tm D$ one design reaches every accepted scalar at the foci that
+isolate a configuration and add along it with a gain from some level
+(Proposition~\ref{proofs:prop:register-design}), and when the accepted
+multiples of that configuration take no interval of values above some
+level, $\pi$ is the only uniform point exactly in the third class
+(Theorem~\ref{proofs:thm:gain}(1)). Otherwise they include a half-line.
+Then a gain still decides $D^* \tm D$ at the foci that isolate
+$\emptyconf$ (Theorem~\ref{proofs:thm:gain}(2) and~(3)); along a
+configuration other than $\emptyconf$, every uniform point is a multiple
+of it plus wires that keep their term, with a total weight at most $1$ at
+each leaf, and $\pi$ is the only one under~(N4) when the accepted
+multiples of some isolated configuration form a half-line with a gap
+below it, or when the focus rejects $\zs$ and has no scale factor
+(Theorem~\ref{proofs:thm:gain}(4)). In the second case the condition on
+$\zs$ can give way to designs whose atoms use one ground term, one with a
+rejected literal-free sum for each term
+(Corollary~\ref{proofs:cor:ground-designs}), as at $\foc_{\mathrm{ct}}$,
+which accepts $\zs$ (Remark~\ref{proofs:rem:counting-focus}); and
+under~(N4) and~(N5) every uniform point has wires at every leaf
+(Corollary~\ref{proofs:cor:wires-every-leaf}). Both conditions of
+Theorem~\ref{proofs:thm:gain}(4) extend to the levelled directions, pairs
+$(E, L)$ of a configuration $E$ without literals, possibly $\emptyconf$,
+whose accepted multiples include a half-line, and a level $L$ above which
+every accepted weight on $E$ comes with a multiple of $E$: under~(N4),
+$\pi$ is the only uniform point when the focus rejects some positive
+multiple of $E$ below that half-line, whether
+the focus accepts $\zs$ or not (Proposition~\ref{proofs:prop:levelled-gap}),
+or when the focus has no levelled scale factor and rejects $\zs$, or
+meets the condition of Corollary~\ref{proofs:cor:ground-designs}
+(Corollary~\ref{proofs:cor:levelled-scale}); without one of these two,
+$\foc_{\sy e}$ and $\foc_{\sy e\sy e'}$ have no levelled scale factor and
+$\zs$ as a uniform point (Remark~\ref{proofs:rem:levelled-zs}). The
+second condition decides
+$\foc_{\mathrm{lv}}$, which has scale factors, and which no other
+condition above decides (Theorem~\ref{proofs:thm:focus-lv}).
+Conversely, where every
+literal-free sum lies on a configuration that the focus isolates and of
+which it accepts every positive multiple, a scale factor $\theta$ makes
+$\theta \pi$ a uniform point
+(Proposition~\ref{proofs:prop:scale-points}). At the foci $\foc_{N, h}$,
+which accept a set $N$ of scalars on configurations with at most one
+plain term and the scalars $\lambda [\nil]$ with $\lambda \ge h$, and at
+every one-term focus along a configuration $E_1$, no class of an outcome
+whose residual is not $E_1$ is diagonal
+(Theorem~\ref{proofs:thm:diagonal-classes}). At $\foc_{N, h}$, as at
+$\foc_{\mathrm{sw}}$, the uniform points of $D^* \tm D$ are $\pi$, the
+series $\rho [\nil]$ with $\rho \ge h$ plus wires that keep their term,
+with a total weight at most $1$ at each leaf and none at some leaf, and
+the series $\rho [\nil] + \pi_{c, d}(\lambda)$
+(Corollary~\ref{proofs:cor:one-term}); the gap below $h$ decides this,
+whether $N$ has an anchor or not. At every one-term focus that accepts
+a scalar other than $\zs$ with the weight $0$ on $E_1$ and has a gap or
+an anchor, the uniform points have the same form, with the multiples of
+$E_1$ from $\rho$ on accepted, and they include the series with $\rho =
+0$ exactly when the focus accepts $\zs$ and has no gap
+(Theorems~\ref{proofs:thm:one-term-gap}
+and~\ref{proofs:thm:one-term-anchor} and
+Corollary~\ref{proofs:cor:gap-or-anchor}). At the foci that accept all positive
+multiples of two or more configurations and bounded sets $T_E$ of
+multiples of the others, and nothing else, $\pi$ is the only uniform
+point exactly when the ratios $\varepsilon_E / \tau_E$ have the
+infimum $0$ (Proposition~\ref{proofs:prop:five-conditions}(3)). The literal-free
+sums of $D$ decide which scalars are uniform points
+(Theorem~\ref{proofs:thm:scalar-points}), and at the foci of
+Theorem~\ref{proofs:thm:gain}(2), (N4) alone decides $D^* \tm D$. At $\foc_+$, $D$ is still not nil-free in an interpretation
+whose atoms are generated by three and by five points
+(Proposition~\ref{proofs:prop:not-nil-free}), while an atom generated by
+one point or by one test makes it nil-free
+(Proposition~\ref{proofs:prop:nil-carrying}). At $\Fpow$, an
+interpretation in which $D$ is not degenerate needs atoms whose
+predicates have unbounded literal-free parts and no series with a
+constant outcome (Proposition~\ref{proofs:prop:pow-atoms}), and no set of
+points or of tests of such an atom has heavy loops and unbounded
+literal-free parts (Theorem~\ref{proofs:thm:heavy-loops}). Nor can such
+an atom have outcomes of degree~$2$ and of rank one with a slice of
+positive diagonal that holds a test, if the polynomial $\hat h$ of the
+slice takes a value at most $0$ on its Zariski closure
+(Proposition~\ref{proofs:prop:zero-criterion}). What remains
+open is the following.
+\begin{itemize}
+\item Which conditions decide, at a focus of the third class, whether
+  $\pi$ is the only uniform point of $D^* \tm D$? (N1) to~(N5) do not
+  (Proposition~\ref{proofs:prop:five-conditions}): at $\foc_{\sy e/2}$ a
+  series $\sum_j \theta_j w_j$ is a uniform point exactly when every
+  $\theta_j$ lies in $(0, 1]$ and $\theta_1 \theta_2 \theta_3 \theta_4$ is
+  at most $\frac12$ or equal to $1$, because every interaction with the
+  residual $[\sy e]$ passes through all four leaves, and the register
+  along $[\nil]$ reads the product. The third class alone
+  decides at the foci that stack on a gapped shift set and at those of
+  Lemma~\ref{proofs:lem:shape}(2) and~(3), among them those of
+  Theorem~\ref{proofs:thm:gain}(1). Theorem~\ref{proofs:thm:gain}(4)
+  answers it along a configuration with a half-line under its
+  conditions, Proposition~\ref{proofs:prop:levelled-gap} and
+  Corollary~\ref{proofs:cor:levelled-scale} along a levelled direction,
+  and Proposition~\ref{proofs:prop:five-conditions}(3)
+  answers it at the foci that accept all positive multiples of two or
+  more configurations and bounded sets of multiples of the others. At a
+  focus of Theorem~\ref{proofs:thm:gain}(4) that accepts $\zs$, meets~(N4)
+  and~(N5) and has no scale factor, a uniform point other than $\pi$ has
+  $\lambda_j(t) = 0$ at some leaf $j$ for some ground term $t$, and the
+  focus then accepts the literal-free sum of every design whose atoms use
+  only the term $t$ (Lemma~\ref{proofs:lem:leaves-without-wires}); can
+  this happen? Where every literal-free sum lies on a configuration that
+  the focus isolates and of which it accepts every positive multiple, the
+  absence of a scale factor is
+  necessary for $\pi$ to be alone
+  (Proposition~\ref{proofs:prop:scale-points}); it is not necessary in
+  general, as $\pi$ is the only uniform point at $\foc_{\mathrm{lv}}$,
+  which has scale factors (Theorem~\ref{proofs:thm:focus-lv}). Nor are the
+  conditions along the levelled directions: at $\foc^{\sy
+  e'}_{\mathrm{lv}}$, $\pi$ is the only uniform point, though it has
+  levelled scale factors and no gap along a levelled direction
+  (Proposition~\ref{proofs:prop:levelled-undecided}).
+\item Which series $\sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ are uniform
+  points of $D^* \tm D$ at a one-term focus that accepts a scalar other
+  than $\zs$ with the weight $0$ on $E_1$ and has neither a gap nor an
+  anchor? With a gap or an anchor, they are $\pi$ and, when the focus
+  accepts $\zs$ and has no gap, the series of
+  Theorem~\ref{proofs:thm:one-term-gap}(2) and~(3) with $\rho = 0$
+  (Corollary~\ref{proofs:cor:gap-or-anchor}). With neither, $\theta \pi$
+  can be one for $0 < \theta < 1$, and at the two foci of
+  Remark~\ref{proofs:rem:one-term-foci}(2) the remark finds them all; the
+  uniform points with $\rho > 0$ are as with an anchor
+  (Proposition~\ref{proofs:prop:focus-hb}(4)). In general, the products
+  $P_\sigma(a_1, a_2, b_1, b_2)$ of such a uniform point with $a_1 \ne
+  a_2$ or $b_1 \ne b_2$, and their mixtures in split registers, lie in
+  $\Pi_\foc$ (Proposition~\ref{proofs:prop:one-term-products}); and
+  products at most $\kappa$ suffice when the focus accepts the scalars
+  below $\kappa s^*$ for $s^* \in N_\foc(E_1)$
+  (Proposition~\ref{proofs:prop:one-term-sufficient}). At
+  $\foc_{\mathrm{hb}}$, which has neither a gap nor an anchor, the two
+  conditions decide the leaf scalings $\sum_j \theta_j w_j$, with the
+  answer of $\foc_{\sy e/2}$. They leave open the series $w_1 + w_2 +
+  \sum_d \lambda_d \, w_3(d) + w_4$ with every $\lambda_d$ in $(0,
+  \frac12]$ and $\sum_d \lambda_d = 1$, which a register with a free
+  variable excludes (Proposition~\ref{proofs:prop:focus-hb}). Still open
+  there are the other sums of clauses $w_j(s)$, other than $\pi$, whose
+  products $P_\sigma(a_1, a_2, b_1, b_2)$ with $a_1 \ne a_2$ or $b_1 \ne
+  b_2$ all lie in $(0, \frac12]$, with $\lambda_j \le 1$ at every leaf
+  and $\lambda_1 \lambda_2 \lambda_3 \lambda_4 > \frac12$.
+\item At the focus that accepts exactly the scalars $\lambda \emptyconf$
+  and $\lambda [\nil]$ for $\lambda \ge 1$, do \tgt\ types characterise
+  the proofs of every unit-free formula? It isolates $\emptyconf$ and
+  $[\nil]$, stacks on the shift set $[1, \infty)$ along both, and absorbs
+  only $\zs$; so among the series $r + \lambda$, for a scalar $r$ and a
+  mix net $\lambda$, only the series of the proof nets are uniform points
+  (Theorem~\ref{proofs:thm:every-formula}(1) and~(2)). But its accepted
+  multiples of $\emptyconf$ and of $[\nil]$ take intervals of values, so
+  the shape lemma does not apply. This focus is $\foc_{[1, \infty)}$.
+  There every uniform point is a sum of wires that keep their term, with
+  a weight at most $1$ at each leaf, and it is the series of a proof net
+  exactly when every leaf has a weight at least $1$ at every ground term
+  (Lemma~\ref{proofs:lem:half-line-shape} and
+  Theorem~\ref{proofs:thm:half-line}). Every linkable leaf has such a
+  weight (Theorem~\ref{proofs:thm:linkable}), so the answer is yes for the
+  formulas whose leaves of atoms are all linkable and whose atoms have as
+  many leaves as their duals, and for $D^* \tm D$,
+  where $\pi$ is the only uniform point (Theorem~\ref{proofs:thm:gain}(4)
+  and Remark~\ref{proofs:rem:d-half-line}). Does every leaf of every
+  formula have a weight at least $1$ at every ground term? The walk tests,
+  the budgets and the
+  kill tests of Section~\ref{sec:half-line} give lower bounds on sums of
+  weights and remove wires; whether they always suffice is open. With
+  eight leaves the question is open too. The formula $\Phi$ of
+  Theorem~\ref{proofs:thm:frontier} has no proof net, and the series $u$
+  of a proof net of a part of it is a uniform point exactly when no
+  \tgt\ type answers Question~Z with yes; the types of these tests answer
+  it with no (Remark~\ref{proofs:rem:answer-no}), and a yes needs a test
+  of $A \tp A$ and a point of $A \tm A$ that both join the two copies
+  (Lemma~\ref{proofs:lem:positive-answers}). Does some \tgt\ type at
+  $\foc_{[1, \infty)}$ answer Question~Z with yes?
+\item At the foci of Lemma~\ref{proofs:lem:registers}(2), the
+  interpretation of the atoms depends on the formula through its number
+  of tensors. One interpretation serves every formula when the locks can
+  be fixed once for all, which happens exactly when $\rho + Y_\infty
+  \subseteq S_\foc(E_0)$ for some number $\rho$, for instance when the
+  accepted multiples of $E_0$ are integer multiples of one number
+  (Remark~\ref{proofs:rem:fixed-locks}). At $\foc_{\sqrt 2}$ they cannot
+  be fixed. Does some other interpretation serve every formula there, or
+  is the dependence on the formula needed?
+\item At a focus of the third class that accepts only scalars with finite
+  weights, isolates $\emptyconf$ and accepts multiples of $\emptyconf$
+  that take no interval of values, do \tgt\ types characterise the proofs
+  of every unit-free formula, or of $D^* \tm D$, when the focus stacks on
+  no shift set and adds with no gain from any level? The shape lemma, the
+  register lemma, Lemma~\ref{proofs:lem:reach} and
+  Proposition~\ref{proofs:prop:register-design} each need one or the
+  other. The focus that accepts exactly $[\nil]$ and the scalars $\lambda
+  \emptyconf$ for $\lambda = \frac12 + n$ and $\lambda = \frac13 + n$,
+  with the integers $n \ge 0$, is one: twice such a number is not one of
+  them, and a gain $\kappa$ would need $1 + \kappa$ and $\frac23 + \kappa$
+  to have the fractional parts $\frac12$ or $\frac13$.
+\item Which series are uniform points at $\foc_\ge$? The scalars $r
+  \emptyconf$ with $r \ge 1$ are uniform points of $D^* \tm D$
+  (Proposition~\ref{proofs:prop:ge-sw}), so the shape lemma fails there.
+  But $\foc_\ge$ stacks on the shift set $[1, \infty)$ and is not
+  absorbing, so among the series $r + \lambda$, for a scalar $r$ and a mix
+  net $\lambda$, only the series of the proof nets are uniform points
+  (Theorem~\ref{proofs:thm:every-formula}(1) and~(2)).
+\item At such a focus, is $D$ at least not degenerate in some
+  interpretation? At the focus that accepts exactly the scalars $\lambda
+  \emptyconf$ for $\lambda = \frac12$ and the prime numbers $\lambda$, the
+  numbers $\lambda$ hold no infinite arithmetic progression, which a shift
+  set and a gain from some level would each give.
+\item At $\Fpow$, does some \tgt\ type that is not degenerate have maps
+  $m$ and $n$ as in Proposition~\ref{proofs:prop:products}(1)(iii)? The
+  atoms $A_1$ and $A_2$ of Theorem~\ref{proofs:thm:heavy-loops}(3) each
+  have one of the two maps and not the other. Is $D$ degenerate in every
+  \tgt\ interpretation at $\Fpow$, so that every series is a uniform
+  point of $D^* \tm D$ there (Proposition~\ref{proofs:prop:products}(2))?
+  The closure of $\eqto{\pi}$ there is $\eqto{\pi}$
+  (Corollary~\ref{proofs:cor:pow-closure}), so the question lies in the
+  interpretations, not in the closure. Do \tgt\ types characterise the
+  proofs of every formula at $\Fpow$?
+\item At $\Fpow$, is every \tgt\ type with outcomes of degree~$2$ at two
+  ground terms and of rank one lossless, so that $D(A, B)$ and $D(B, A)$
+  are degenerate for every \tgt\ type $B$ when $A$ is such a type? Is it
+  at least when some point $u$ and some test $x$ have matrices $S_u$ and
+  $Q_x$ with positive diagonals? Proposition~\ref{proofs:prop:zero-criterion}
+  settles the types with a slice of positive diagonal that holds a test,
+  at whose Zariski closure $\hat h$ takes a value at most $0$, and it uses
+  no map of the type. What of the outcomes of degree~$2$ that are not of
+  rank one, and of those at more ground terms?
+\item At the focus that accepts exactly the scalars $\lambda \emptyconf$
+  for $\lambda \ge 1$ and $2^n [\nil]$ for the integers $n \ge 0$, which
+  accepts powers of $2$ along $[\nil]$ as $\Fpow$ does along
+  $\emptyconf$, do the results and the questions above on $\Fpow$ carry
+  over, with the weights of $[\nil]$ in place of those of $\emptyconf$?
+\end{itemize}
 
 \paragraph{The closed wire.}
-Which foci close the wire? Among the five foci only $\Fe$
-(Proposition~\ref{proofs:prop:wire}); also $\Fpow$ and $\foc_+$; and at
-$\Fone$ it is closed among the series without plain terms. The next test
-cases are other bounded foci that, like $\Fe$, are not determined by the
-augmentation. Is
-every predicate that is closed at $\Fe$ cut out by probes? The predicates
-of Lemma~\ref{proofs:lem:cut-out} are; a test case is the closure of the
-predicate satisfied by the single point $[\sy a^+(y), \sy a^+(y)]$, whose
-two literals share their variable. Where the wire is closed, are the
-\intv\ types of the interpretations of Theorem~\ref{thm:closed-wire}
-finitely based, that is, are their ends the polars of finitely many
-tests? Five of the six predicates of Lemma~\ref{proofs:lem:cut-out} are
-cut out by finitely many probes with finitely many clauses.
+Which foci close the wire? Among the five foci only $\Fe$, and also
+$\Fpow$, $\foc_+$ and $\Frec$ (Propositions~\ref{proofs:prop:wire}
+and~\ref{proofs:prop:q-plus} and Theorem~\ref{proofs:thm:rec-wire}); at
+$\Fone$ it is closed among the series
+without plain terms. At the foci determined by a weight, three
+obstructions decide: the absorbed scalars, the products $w \rho$ and the
+multiples $\theta w$ (Theorem~\ref{proofs:thm:weight-foci}); so the
+bounded focus determined by the weight $1 + |E|$ with $J = \{1\}$ closes
+the wire. At other foci they do not decide: at $\foc_{\mathrm b}$ the
+bundle $w + \mu w^2$ lies in the closure of the wire, and no absorbed
+scalar or product does (Proposition~\ref{proofs:prop:open-wire}). Which
+criterion decides at every focus? It must see bundles of wires.
+
+Is every predicate that is closed at $\Fe$ cut out by probes? The
+predicates of Lemma~\ref{proofs:lem:cut-out} are; a test case is the
+closure of the predicate satisfied by the single point $[\sy a^+(y), \sy
+a^+(y)]$, whose two literals share their variable. Finite bases are known
+in part. In the free interpretation the \intv\ types of every formula are
+finitely based and finitely generated, at $\Fe$ and at $\Fpow$
+(Proposition~\ref{proofs:prop:free-bases} and
+Remark~\ref{proofs:rem:pow-bases}). The first predicate of
+Lemma~\ref{proofs:lem:cut-out} has the test number $2$, and the sixth,
+which the probes cut out only with infinitely many clauses, is the polar
+of seven tests with at most four clauses each
+(Proposition~\ref{proofs:prop:one-symbol}). Open are finite bases at
+$\foc_+$, where no finite set of scalars reduces the question to $\Fe$,
+and in the other interpretations of Theorem~\ref{thm:closed-wire}; the
+test numbers of the other predicates of Lemma~\ref{proofs:lem:cut-out};
+and whether the bases of Proposition~\ref{proofs:prop:free-bases} are the
+smallest.
 
 \paragraph{Finite tests for \tgt\ types.}
 When are the points $U$ of a \tgt\ type $\ival{U}{U}$ the polar $\pol(X)$
@@ -404,12 +740,72 @@ loops and simple cycles, (H) is decidable and implies such a bound.
 Whether (H) itself is decidable stays open.
 
 \paragraph{The test $\perp^{\rts}$.}
-What do the three kinds of type become for the test $\perp^{\rts}$? No
-focus gives it, as it separates two points that meet a test in the same
-outcome (Section~\ref{sec:measurement}); so the constructions of
-Sections~\ref{sec:observation} and~\ref{sec:types}, which move predicates
-along morphisms by transfer, do not apply to it as they stand. Is there a
-category whose scalars record the roots?
+No focus gives the test $\perp^{\rts}$ on series, as it separates two
+points that meet a test in the same outcome
+(Section~\ref{sec:measurement}), and read directly on genuine series it
+does not move along morphisms (Proposition~\ref{observation:prop-direct}).
+Once each series records its roots, a focus gives it, and every category
+that gives it by a focus, and keeps the sums, the wires and the transposes
+of $\Prog$, records them (Section~\ref{observation:recording});
+in $\Prog$ this focus is $\Frec$, at which all three kinds characterise
+the proofs of every formula: \compat\ types by
+Theorem~\ref{thm:later}(3), \intv\ types by
+Corollary~\ref{proofs:cor:rec}(1), and \tgt\ types by
+Theorem~\ref{proofs:thm:rec-tight}. Read directly, among genuine series,
+polars and closure can still be
+taken, and they close the wire (Proposition~\ref{proofs:prop:genuine-wire}).
+Do they give, without records, types that characterise the proofs of every
+formula? The connectives of Section~\ref{sec:types} do not apply as they
+stand, as the tensor of Definition~\ref{def:tensors} is then not
+compatible (Section~\ref{observation:recording}); so the question asks
+first for a tensor of such types.
+
+\paragraph{Records and \tgt\ types.}
+At $\Frec$, two \tgt\ interpretations characterise the proofs of every
+formula, and no single one does (Corollary~\ref{proofs:cor:rec-count}).
+One interpretation needs rigid types, which exist
+(Propositions~\ref{proofs:prop:rec-one} and~\ref{proofs:prop:rec-rigid}),
+but rigidity is not enough: at every focus no single interpretation
+characterises a formula with a proof net and a mixed tensor cluster, nor
+$(X^* \tm X)^* \tm (X^* \tm X)$, nor the formula $F_3$ with six leaves,
+and at the record foci none characterises a formula with a cluster with two
+arguments $\alpha$ and one with two arguments $\alpha^*$
+(Theorem~\ref{proofs:thm:rec-misses}). The paired atoms characterise the
+formulas $(\beta_1 \tp \dots \tp \beta_n)^* \tm (\gamma_1 \tp \dots \tp
+\gamma_m)$ in which no atom occurs more often among the $\gamma_i$ than
+among the $\beta_j$, the paired atom or its turned type every formula with
+one atom, a proof net, at most four leaves and no mixed cluster, and every
+rigid type the block formulas
+(Propositions~\ref{proofs:prop:rec-tensors}
+and~\ref{proofs:prop:rec-small}). Which formulas does one interpretation
+characterise? The class lies between these families and the formulas that
+satisfy the necessary conditions above. At $\Fconv$ and at every
+$\Frec^\Lambda$, the same types settle the same formulas and those with
+one atom and at most two leaves, and at $\Fconv$ they exclude the convex
+combinations of the proof nets of $(\alpha^{\tp n})^* \tm \alpha^{\tp n}$
+(Proposition~\ref{proofs:prop:rec-foci}); sums of wires are closed at all
+three foci (Corollary~\ref{proofs:cor:rec-wires}). Do \tgt\ types
+characterise the proofs of every formula at the record foci other than
+$\Frec$: at $\Fconv$, where the recorded block tests fail, and at the
+foci $\Frec^\Lambda$ with $\Lambda \ne \{1\}$, among them $\Frec^{\{1,
+2\}}$, where they fail too? Are the uniform points of $F_3$ at $\Fconv$
+its proof nets? Under $A_y$, and under every type with an anchored point
+or test, every series is a point of $F_3$ at $\Fconv$
+(Remark~\ref{proofs:rem:record-foci}). At $\Frec^{(0, \infty)}$, the
+anchored atom excludes the
+reweighted proof nets of every formula with a switching
+whose blocks have at most one leaf $\beta^*$, or at most one leaf $\beta$
+(Remark~\ref{proofs:rem:record-foci}); are the reweighted proof nets of
+the other formulas, such as $F_3$, excluded too? The
+units do not survive at $\Frec$: the constant formulas take four values
+(Proposition~\ref{proofs:prop:rec-constants}), and their uniform points are
+not the series of their proofs, although the unit laws keep the
+characterisation (Corollary~\ref{proofs:cor:rec-unit-laws}), and the
+sequents of constants with uniform points are those provable with the
+nullary mix rule and contraction
+(Proposition~\ref{proofs:prop:rec-unit-sequents}). Contraction is unsound
+with atoms; is there a calculus with constants and atoms whose proofs the
+uniform points characterise?
 
 \paragraph{Exponentials.}
 Does some kind of type with an exponential characterise the proofs of

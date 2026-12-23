@@ -5,7 +5,7 @@ This audit compares each result the library proves for the paper with the paper'
 - **What was compared.** The library at `b7524a9c` and the paper *Compositionality and Information Loss in Stellar Resolution*, `tex/compositionality/main.tex` on the branch `paper/compositionality` at `347cc8c3`, with its numbers as compiled. The comparison is with the paper's statement, not with the old library's declaration that its appendix cites.
 - **How.** Each Lean statement was read from its elaborated type, and each paper statement from the source through its label. Every entry was checked against both.
 - **Names.** Modules are paths under `TranscendentalSyntax/`, without `.lean`. Declaration names omit the prefix `TranscendentalSyntax.`; inside an entry, a name may omit the namespace given just before it.
-- **Notation.** ≃_E and ≃_# are the paper's comparisons of two executions, the same resolvents and the same counts (`Execution.SameResolvents`, `Execution.SameCounts`). ≡E and ≡N, the paper's ≡_E and ≡_#, are the contextual equivalences of hiding (`EnrichedObject.ContextEquivE`, `EnrichedObject.ContextEquivN`). U is the direct execution and S the staged one.
+- **Notation.** ≃_E and ≃_# are the paper's comparisons of two executions, the same resolvents and the same counts (`Execution.SameResolvents`, `Execution.SameCounts`). ≡E and ≡N, the paper's ≡_E and ≡_#, are the contextual equivalences of hiding (`Programme.ContextEquivE`, `Programme.ContextEquivN`). U is the direct execution and S the staged one.
 - **⊥R.** The library renames the roots of different clauses apart (`reconstruction.md`, §6, decision 12). The paper's ⊥R results were checked in the old library, which joined them as printed. Every ⊥R counterexample of the audit has ground terms, so it holds in both readings, and each has its twin for the roots as printed next to it.
 - **What the verdicts measure.** A verdict compares the library's statement with the paper's. It is not a measure of how much is formalised, and several verdicts carry a qualification (F9, for one, is narrower on the cycles). The Evidence column says what is not in Lean. 35 of the 56 entries are entirely in Lean. In 9 more, only the reading of a source is by hand: that a Lean statement says what the source says. In the other 12, part of the mathematics is argued by hand. Results of the paper with no Lean counterpart, such as those of Section 6, are not entries.
 
@@ -87,7 +87,7 @@ Each entry has these fields:
 
 1. **The walk reading of the thesis's §64.7.** The design note (§4.5) said the walk reading is not in Lean. `ES2022.SharedRayIn` uses walks of at least one edge, so `ES2022.NoSharedRays` is that reading. The note also called the conditions of F26 and F27 surrogates; they are proved to give the premises.
 2. **One selection under structural maximality.** The design note (§4.5) and the results map said that staging holds for both completions with the first-stage symbols inside the second-stage ones. That is true for closure and for the generic lemmas. Under structural maximality, every result on executions uses one selection for both stages, as the paper does: the expansion of a complete interaction is complete only when the second-stage symbols lie inside the first-stage ones (`Staging.complete_expand_maximal`).
-3. **Example 5.9.** The design note (§4.5) and `Examples/Execution/EnrichedLabels` said that Ex(Ψ ⊎ T) = {[d]} is not proved. `Examples.Eligibility.direct_maximal` proves it for the same clauses.
+3. **Example 5.9.** The design note (§4.5) and `Examples/Execution/LabelsAtWork` said that Ex(Ψ ⊎ T) = {[d]} is not proved. `Examples.Eligibility.direct_maximal` proves it for the same clauses.
 4. **A missing lemma.** The header of `Cycles/Cycle` cited `cycleAt_unit`, which does not exist. The equation holds by definition.
 5. **Pointers.** The headers of `Staging/Counting`, `Staging/FiniteCase` and `Staging/Surjection` said that a result is "not proved here" without saying where it is proved. They now point to `Staging/FiniteCase`, `Staging/Fibres` and `Staging/Injectivity`.
 6. **Notation.** `Staging/Classification`, `Examples/Tools/Listing` and `Examples/Staging/Competition` wrote ≡E and ≡N for the paper's ≃_E and ≃_#, and `Staging/Classification` wrote ≢E and ≢N for its ≄_E and ≄_#. In the paper (as ≡_E and ≡_#) and in the labelled modules (`Execution/Labelled/`, `Staging/Labelled/`), ≡E and ≡N are the contextual equivalences. The quotations of Corollary 4.17 and Example 3.4 are now verbatim, with the paper's (H2′); the library writes that condition (H2), and `Staging/Instantiation` now says so.
@@ -703,15 +703,17 @@ Notation for this part:
 
 ### F45–F50: hiding
 
-In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCounts`. They are finer than the paper's: labels are not renamed separately, and the obligations must be equal. In F45–F50 they occur only in conclusions.
+In this part, "≈_set" and "≈" are `Programme.SameClauses` and `SameCounts`. They are finer than the paper's: labels are not renamed separately, and the obligations must be equal. In F45–F50 they occur only in conclusions.
 
-≡E and ≡N are `EnrichedObject.ContextEquivE` and `ContextEquivN`, and they match the paper's Definition 5.8, items 1 and 2, except for the size of their contexts. Their contexts are enriched objects of any index type in the universe, where the paper's are countable families with countable supports (Definition 5.1). So their relations may be finer than the paper's. The rewrite can adopt the library's definition, since every other result is stated for programmes of any index type.
+*Note, 2026-12-22.* In Paper I as restated on structure/requirements (PR #775), a programme carries a requirement in place of obligations, and of the two requirements the corresponding relations of I Def 4.30(2) (STR-073) ask only that they agree off H and at the labels. `SameClauses` and `SameCounts` still ask for equal obligations, so they are finer than Paper I's relations too, in both respects.
+
+≡E and ≡N are `Programme.ContextEquivE` and `ContextEquivN`, and they match the paper's Definition 5.8, items 1 and 2, except for the size of their contexts. Their contexts are enriched objects of any index type in the universe, where the paper's are countable families with countable supports (Definition 5.1). So their relations may be finer than the paper's. The rewrite can adopt the library's definition, since every other result is stated for programmes of any index type.
 
 #### F45. The embedding of plain programmes
 - **Paper.** Proposition 5.3: for every constellation Φ and selection B, Ex_B(ι(Φ)) and Ex_B(Φ) have the same diagrams, classes and residual values, and the labels of the residuals are their templates. Also Ex(ι(Ψ) ⊎ ι(T)) = Ex(Ψ ⊎ T).
 - **Lean.**
-  - `EnrichedObject.embedding`: hiding's acceptance on `embed P` is acceptance under structural maximality, and the classes correspond with variant resolvents.
-  - `accepted_embed`, `complete_embed`, `linkable_embed`.
+  - `Programme.embedding`: hiding's acceptance on `embed P` is acceptance under structural maximality, and the classes correspond with variant resolvents.
+  - `accepted_embed`, `complete_embed`, `required_embed`.
   - `residual_embed_values` and `residual_embed_labels`.
   - `embed_union`, `embedding_union`, `embed_union_sameCounts`.
 - **Hypotheses.** None.
@@ -727,7 +729,7 @@ In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCoun
   2. the fibres are the classes of the reattachments, finitely many; q is injective at a class exactly when (Rig^exact) holds there; and ≃_# holds exactly when q is injective over every η for which U_η is finite;
   3. Rig_pub(A, B) holds exactly when q is injective for every such W, and it holds for trees and for finite Cl_A(X).
 - **Lean.**
-  - Item 1: `EnrichedObject.expansionClass`, `expansionClass_surjective`, `hiding_resolventsAgree`, `hiding_sameClauses`.
+  - Item 1: `Programme.expansionClass`, `expansionClass_surjective`, `hiding_resolventsAgree`, `hiding_sameClauses`.
   - Item 2: `expansionClass_eq_iff`, `exists_list_of_expansionClass_eq`, `expansionClass_injectiveAt_iff`. Also `injectiveOn_of_countsAgree` (≃_# gives injectivity over each η with finitely many classes) and `countsAgree_of_injectiveOn` (injectivity over every η gives ≃_#).
   - Item 3: `expansionClass_injective_of_rigidPub`, `hiding_sameCounts_of_rigidPub`, `rigidPub_of_isTree`, `rigidPub_of_finiteClasses`.
 - **Hypotheses.** A ⊆ B and `W.Avoids A`, as in the paper. Neither countability nor closure under op is needed.
@@ -740,7 +742,7 @@ In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCoun
 #### F47. ≡E and ≡N are congruences
 - **Paper.** Theorem 5.22(ii): for private colours P, ≡E and ≡N are congruences for union with objects free of P. If X ≡E Y for P, then Hide_c(X) ≡E Hide_c(Y) for P ∪ {c}; the same holds for ≡N when X and Y satisfy Rig_pub({c}, C). Whether ≡N is a congruence for hiding without rigidity is left open.
 - **Lean.**
-  - `EnrichedObject.ContextEquivE.union`, `ContextEquivN.union`.
+  - `Programme.ContextEquivE.union`, `ContextEquivN.union`.
   - `ContextEquivE.hide` and `ContextEquivN.hide`, for hiding any selection A, with `hide_symbol` the case of one symbol. `ContextEquivN.hide` assumes `RigidPub A all` for both objects.
 - **Hypotheses.** None beyond the paper's.
 - **Completion.** Hiding's acceptance, every symbol selected.
@@ -752,7 +754,7 @@ In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCoun
 #### F48. Example 5.9(1)
 - **Paper.** Ψ = [−c(X), +e(X)] ⊎ [+c(a)] with c private, and T = [−e(b)] ⊎ [d]. Exh_P(Ψ) is the labelled star [(+e(a) | +e(X))] with support {+e(X)}, and Ex(Exh_P(Ψ) ⊎ ι(T)) = {[d]} = Ex(Ψ ⊎ T), where plain staging gives {[+e(a)], [−e(b)], [d]}.
 - **Lean.**
-  - `EnrichedLabels.accepted_iff`, `class_eq_dClass`, `residual_dClass`: against ι(T), the only class is [d].
+  - `LabelsAtWork.accepted_iff`, `class_eq_dClass`, `residual_dClass`: against ι(T), the only class is [d].
   - `plain_value_accepted`: without the label, [+e(a)] is accepted.
   - Ex(Ψ ⊎ T) = {[d]} is `Examples.Eligibility.direct_maximal`, with `resolvent_direct_d`, for the same programmes, with T first in the union. The plain staged classes are `staged_maximal`.
 - **Hypotheses.** None.
@@ -765,7 +767,7 @@ In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCoun
 #### F49. Hiding twice
 - **Paper.** Remark 5.25, on sets: Hide_D ∘ Hide_A and Hide_{A∪D} are ≡E, and ≡E is a congruence for hiding.
 - **Lean.**
-  - `EnrichedObject.hide_hide_resolventsAgree` and `hide_hide_contextEquivE`.
+  - `Programme.hide_hide_resolventsAgree` and `hide_hide_contextEquivE`.
   - The congruence is F47's `ContextEquivE.hide`.
   - Beyond the remark: `hide_hide_sameClauses`, `hide_union_hide_sameClauses` (≈_set), and `hide_hide_sameCounts` (≈, under `RigidPub`).
 - **Hypotheses.** None. A and D need not be disjoint.
@@ -777,7 +779,7 @@ In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCoun
 
 #### F50. Hiding on plain programmes
 - **Paper.** Proposition 5.19: for objective Φ and Φ′, disjoint op-closed A and B, and no ray of Φ′ with a colour in B, Ex_{A∪B}(Hide_B(ι(Φ)) ⊎ ι(Φ′)) ≃_E Ex_{A∪B}(Φ ⊎ Φ′), and ≃_# under Rig_pub(B, A ∪ B).
-- **Lean.** `EnrichedObject.hide_embed_sameClauses`; `hide_embed_sameCounts_of_injective`, `hide_embed_sameCounts_of_rigidPub`; `hide_embed_bijective_withResolvent`, a bijection for each resolvent; `avoids_embed`.
+- **Lean.** `Programme.hide_embed_sameClauses`; `hide_embed_sameCounts_of_injective`, `hide_embed_sameCounts_of_rigidPub`; `hide_embed_bijective_withResolvent`, a bijection for each resolvent; `avoids_embed`.
 - **Hypotheses.** None beyond the paper's. A and B need not be disjoint.
 - **Completion.** Hiding's acceptance, against structural maximality.
 - **Observation.** Sets of resolvents, and counts for each resolvent.

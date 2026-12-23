@@ -511,3 +511,315 @@ label = "copying:prop-shared-conclusion"
 
 [LOG-295]
 label = "decide:cor-borel"
+
+[LOG-140]
+label = "observation:lem-roots"
+
+[LOG-141]
+label = "observation:prop-direct"
+
+[LOG-142]
+label = "observation:thm-recording"
+
+[LOG-143]
+label = "observation:thm-forced"
+
+[LOG-144]
+label = "observation:thm-rec"
+
+[LOG-145]
+label = "proofs:thm:rec-wire"
+
+[LOG-146]
+label = "proofs:prop:genuine-wire"
+
+[LOG-147]
+label = "proofs:cor:rec"
+
+[LOG-148]
+label = "proofs:prop:rec-atom"
+
+[LOG-149]
+label = "proofs:thm:rec-d"
+
+[LOG-150]
+label = "proofs:rem:gauge"
+
+[LOG-151]
+label = "proofs:cor:rec-units"
+
+[LOG-152]
+label = "proofs:lem:rec-count"
+
+[LOG-153]
+label = "proofs:lem:rec-blocks"
+
+[LOG-154]
+label = "proofs:thm:rec-tight"
+
+[LOG-155]
+label = "proofs:cor:rec-count"
+
+[LOG-156]
+label = "proofs:prop:rec-constants"
+
+[LOG-157]
+label = "proofs:cor:rec-unit-laws"
+
+[LOG-158]
+label = "proofs:rem:record-foci"
+
+[LOG-159]
+label = "proofs:cor:rec-wires"
+
+[LOG-160]
+label = "proofs:prop:rec-one"
+
+[LOG-161]
+label = "proofs:lem:rec-maps"
+
+[LOG-162]
+label = "proofs:cor:rec-not-rigid"
+
+[LOG-163]
+label = "proofs:prop:rec-rigid"
+
+[LOG-164]
+label = "proofs:prop:rec-tensors"
+
+[LOG-165]
+label = "proofs:prop:rec-unit-sequents"
+
+[LOG-166]
+label = "proofs:prop:rec-foci"
+
+[LOG-167]
+label = "proofs:lem:rec-reweight"
+
+[LOG-168]
+label = "proofs:thm:rec-misses"
+
+[LOG-169]
+label = "proofs:prop:rec-small"
+
+[LOG-170]
+label = "proofs:prop:nil-free"
+
+[LOG-171]
+label = "proofs:prop:scaled"
+
+[LOG-172]
+label = "proofs:prop:products"
+
+[LOG-173]
+label = "proofs:thm:weight-foci"
+
+[LOG-174]
+label = "proofs:prop:open-wire"
+
+[LOG-175]
+label = "proofs:prop:one-symbol"
+
+[LOG-176]
+label = "proofs:prop:free-bases"
+
+[LOG-177]
+label = "proofs:rem:pow-bases"
+
+[LOG-178]
+label = "proofs:cor:third-class"
+
+[LOG-179]
+label = "proofs:prop:not-nil-free"
+
+[LOG-180]
+label = "proofs:cor:identity-alone"
+
+[LOG-181]
+label = "proofs:prop:pow-atoms"
+
+[LOG-182]
+label = "proofs:prop:orbit-design"
+
+[LOG-183]
+label = "proofs:lem:reach"
+
+[LOG-184]
+label = "proofs:thm:heavy-loops"
+
+[LOG-185]
+label = "proofs:thm:d-uniform"
+
+[LOG-186]
+label = "proofs:rem:family-foci"
+
+[LOG-187]
+label = "proofs:rem:bounded-configurations"
+
+[LOG-188]
+label = "proofs:prop:nil-carrying"
+
+[LOG-189]
+label = "proofs:thm:wire-gapped"
+
+[LOG-190]
+label = "proofs:thm:scalar-points"
+
+[LOG-191]
+label = "proofs:prop:ge-sw"
+
+[LOG-192]
+label = "proofs:prop:register-design"
+
+[LOG-193]
+label = "proofs:thm:gain"
+
+[LOG-194]
+label = "proofs:thm:every-formula"
+
+[LOG-195]
+label = "proofs:cor:every-formula"
+
+[LOG-196]
+label = "proofs:lem:shape"
+
+[LOG-197]
+label = "proofs:lem:registers"
+
+[LOG-198]
+label = "proofs:rem:tame-foci"
+
+[LOG-199]
+label = "proofs:cor:pow-closure"
+
+[LOG-200]
+label = "proofs:prop:five-conditions"
+
+[LOG-230]
+label = "proofs:lem:plain-free-maps"
+
+[LOG-231]
+label = "proofs:lem:glue"
+
+[LOG-232]
+label = "proofs:lem:fake"
+
+[LOG-233]
+label = "proofs:thm:diagonal-classes"
+
+[LOG-234]
+label = "proofs:lem:wires"
+
+[LOG-235]
+label = "proofs:cor:one-term"
+
+[LOG-236]
+label = "proofs:rem:one-term-foci"
+
+[LOG-237]
+label = "proofs:lem:symmetries"
+
+[LOG-238]
+label = "proofs:lem:leaves-without-wires"
+
+[LOG-239]
+label = "proofs:cor:wires-every-leaf"
+
+[LOG-240]
+label = "proofs:cor:ground-designs"
+
+[LOG-241]
+label = "proofs:prop:scale-points"
+
+[LOG-242]
+label = "proofs:rem:counting-focus"
+
+[LOG-243]
+label = "proofs:lem:half-line-shape"
+
+[LOG-244]
+label = "proofs:thm:half-line"
+
+[LOG-245]
+label = "proofs:lem:walk-bound"
+
+[LOG-246]
+label = "proofs:rem:walk-witness"
+
+[LOG-247]
+label = "proofs:thm:linkable"
+
+[LOG-248]
+label = "proofs:lem:budgets"
+
+[LOG-249]
+label = "proofs:cor:true-sets"
+
+[LOG-250]
+label = "proofs:lem:kill"
+
+[LOG-251]
+label = "proofs:rem:d-half-line"
+
+[LOG-252]
+label = "proofs:rem:fixed-locks"
+
+[LOG-253]
+label = "proofs:thm:frontier"
+
+[LOG-254]
+label = "proofs:lem:positive-answers"
+
+[LOG-255]
+label = "proofs:rem:answer-no"
+
+[LOG-256]
+label = "proofs:lem:composites"
+
+[LOG-257]
+label = "proofs:cor:powers"
+
+[LOG-258]
+label = "proofs:thm:one-term-gap"
+
+[LOG-259]
+label = "proofs:lem:levelled-register"
+
+[LOG-260]
+label = "proofs:lem:degree-two"
+
+[LOG-261]
+label = "proofs:lem:lower-bound"
+
+[LOG-262]
+label = "proofs:prop:zero-criterion"
+
+[LOG-320]
+label = "proofs:cor:levelled-scale"
+
+[LOG-321]
+label = "proofs:prop:levelled-gap"
+
+[LOG-322]
+label = "proofs:thm:focus-lv"
+
+[LOG-323]
+label = "proofs:thm:one-term-anchor"
+
+[LOG-324]
+label = "proofs:cor:gap-or-anchor"
+
+[LOG-325]
+label = "proofs:prop:levelled-undecided"
+
+[LOG-326]
+label = "proofs:rem:levelled-zs"
+
+[LOG-327]
+label = "proofs:prop:one-term-products"
+
+[LOG-328]
+label = "proofs:prop:one-term-sufficient"
+
+[LOG-329]
+label = "proofs:prop:focus-hb"

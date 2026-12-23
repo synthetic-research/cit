@@ -16,8 +16,9 @@ substitutions that are the identity on other variables.
 (1) Complementarity and symbols are unchanged by renaming each literal, so
 a link of $\Gamma$ is admissible on $A$ exactly when its image is. The
 links correspond, and so do the instances they join, so $\Gamma$ is
-connected exactly when $\Gamma'$ is. $\Req_A(O)$ is closed under renaming,
-so $o$ is required on $A$ relative to $O$ exactly when $o'$ is, and $o$ is
+connected exactly when $\Gamma'$ is. A requirement is closed under
+renaming, so $o$ is required on $A$ relative to $\selr$ exactly when $o'$
+is, and $o$ is
 linked exactly when $o'$ is; so completeness transfers. Finally $\rho$
 carries the equation of each link of $\Gamma$ to the equation of its image,
 so $E(\Gamma)[\rho] = E(\Gamma')$. If $\tau'$ unifies $E(\Gamma')$, then
@@ -62,7 +63,8 @@ is associative because it is so in each component. The inverse of
 $(\phi, g)$ is $(\phi^{-1}, (g^{-1}_{\phi^{-1}(v')})_{v'})$, whose
 occurrence map is the inverse bijection. There are finitely many bijections
 between two finite sets of instances, and each hom-set of $X$ is finite, so
-each hom-set of $\Int_{A,O}(X)$ is finite. Lemma~\ref{lem:transport}, with
+each hom-set of $\Int_{A,\selr}(X)$ is finite. Lemma~\ref{lem:transport},
+with
 $s_v := p(g_v)$, shows that an isomorphism carries accepted interactions to
 accepted ones.
 
@@ -86,7 +88,7 @@ isomorphism.
 \emph{The functor.} For an interaction $\Gamma$ over $X$, let $G_*\Gamma$
 have the same instances, the objects $G(x_v)$, and as links the images of
 the links of $\Gamma$ under $(v, r) \mapsto (v, a_{x_v}(r))$. By
-Lemma~\ref{lem:transport}, $G_*\Gamma$ is accepted on $A$ relative to $O$
+Lemma~\ref{lem:transport}, $G_*\Gamma$ is accepted on $A$ relative to $\selr$
 exactly when $\Gamma$ is, and the same map gives a morphism
 $\hat a_\Gamma \colon \res(\Gamma) \to \res(G_*\Gamma)$ of $\Rc$. For an
 isomorphism $(\phi, g)$ let $G_*(\phi, g) := (\phi, (G g_v)_v)$. By
@@ -119,81 +121,102 @@ occurrence map $(v, r) \mapsto (v, p_Y(k_v)(r))$ carries the links of
 $G_*\Gamma$, the images of those of $\Gamma$ under $a$, onto those of
 $\Delta$.
 
-With $O = \ob(X) = \ob(Y)$, this gives $X_A \simeq Y_A$.
+With $\selr = \Req(X) = \Req(Y)$, this gives $X_A \simeq Y_A$.
 \end{proof}
 
-\subsubsection{The support after execution}\label{proofs-calculus:after}
+\subsubsection{The requirement after execution}\label{proofs-calculus:after}
 
 \begin{proof}[Proof of Lemma~\ref{lem:pruning}]
-Obligations act only through complementarity with the label of an
-occurrence. Labels never change: an execution keeps them, and a sum adds
-only labels of programmes free of $H'$. A plain term is complementary to
-nothing. A literal whose symbol is in $H'$ can only be complementary to a
-label with that symbol, hence to a label of $X$, and an inert expression is
-complementary to none of them.
+The programmes $X' + W$ and $X + W$ have the same objects, labelled lists,
+morphisms, weights and degrees, so they have the same interactions, with
+the same links, equations, isomorphisms and residuals; admissibility,
+connectedness and solvability do not read the requirement. Completeness
+reads it only at the labels of occurrences: an occurrence is required on
+$B$ relative to $\selr' \cup \Req(W)$, or to $\Req(X) \cup \Req(W)$, when
+its label lies in that set and its symbol in $B$. A label of $X$ lies in
+$\selr'$ exactly when it lies in $\Req(X)$. A label of $W$ is not a literal
+on $H'$, since $W$ is free of $H'$ (Section~\ref{sec:programmes}), so it
+too lies in $\selr'$ exactly when it lies in $\Req(X)$. So the same
+occurrences are required on both sides, and
+$\Int_B(X' + W) = \Int_B(X + W)$.
+
+The requirement $\selr' \cup \Req(W)$ of $X' + W$ contains what the labels
+of $X + W$ require, and by the argument above it agrees with
+$\Req(X) \cup \Req(W)$ off $H'$ and at the labels of $X + W$; so $X' + W$ is
+a pruning of $X + W$ for $H'$. With $W := \zs$, the first part shows that
+$X'_B$ is $X_B$ with the requirement $\selr'$, up to the canonical
+isomorphisms $X' + \zs \cong X'$ and $X + \zs \cong X$. The labels of
+$X_B$ are
+labels of $X$ (Proposition~\ref{prop:execution-programme}), so $\selr'$
+contains what they require and agrees with $\Req(X_B) = \Req(X)$ at them;
+so $X'_B$ is a pruning of $X_B$ for $H'$. The last statement follows by
+induction on the number of sums and executions.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:private-execution}]
 The labelled lists are those of Proposition~\ref{prop:embedding}, and the
-obligations are those of $P$ by
-Proposition~\ref{prop:execution-programme}. A plain term that is not a
-label is inert. Let $o$
-be an expression of $P$ that is a literal on $H$. A label of $P_H$ with its
-symbol in $H$ is the expression at an unlinked occurrence of an interaction
-complete relative to the expressions of $P$, so it is complementary to no
-expression of $P$, and to $o$ in particular. A label with its symbol
-outside $H$ has another symbol than $o$. So no label is complementary to
-$o$, and $o$ is inert unless it is a label.
+requirement is $\Req(P)$ by Proposition~\ref{prop:execution-programme}. A
+label of $P_H$ with its symbol in $H$ is the expression at an unlinked
+occurrence of an interaction complete on $H$ relative to $\Req(P)$, so it
+does not lie in $\Req(P)$. A literal has a partner in $P$ with its symbol
+outside $H$ exactly when it has one in $\lit_{\Sym \setminus H}(P)$, so
+$\Req_{\Sym \setminus H}(P) = \Req(\lit_{\Sym \setminus H}(P))$, which
+gives the displayed equality. Let $\selr'$ be the requirement displayed. It
+contains what the labels of $P_H$ require, and it is contained in
+$\Req(P)$, since the labels of $P_H$ are expressions of $P$. It contains
+$\Req_{\Sym \setminus H}(P)$, so it agrees with $\Req(P)$ off $H$. A label
+of $P_H$ on $H$ lies in neither: not in $\Req(P)$, as shown, and so not in
+$\selr' \subseteq \Req(P)$. So $\selr'$ is a pruning of $\Req(P)$ for $H$.
 \end{proof}
 
 For a set of symbols $H$, a programme $X$ is \emph{well formed} for $H$
-when no label of $X$ whose symbol is in $H$ is complementary to an
-obligation of $X$. By Proposition~\ref{prop:private-execution}, $P_H$ and
-$(P_H)^\flat$ are well formed for $H$: their labels on $H$ are expressions
-at unlinked occurrences of interactions complete relative to the
-expressions of $P$, which are their obligations.
+when no label of $X$ whose symbol is in $H$ lies in $\Req(X)$. Then the
+literals of $\Req(X)$ off $H$, together with $\Req(\labels(X))$, form a
+pruning of $\Req(X)$ for $H$: this requirement contains $\Req(\labels(X))$
+and is contained in $\Req(X)$, it agrees with $\Req(X)$ off $H$, and a
+label of $X$ on $H$ lies in neither. By
+Proposition~\ref{prop:private-execution}, $P_H$ and $(P_H)^\flat$ are well
+formed for $H$.
 
-\begin{lemma}[The support after execution]%
-\label{lem:support-after-execution}
+\begin{lemma}[The requirement after execution]%
+\label{lem:requirement-after-execution}
 Let $X$ be well formed for $H$, and let $f$ be a symbol not in $H$. Then
-$X_f$ is well formed for $H \cup \{f\}$, and every obligation of $X$ that
-is not a label of $X_f$ and is a plain term, or a literal with its symbol
-in $H \cup \{f\}$, is inert in $X_f$ for $H \cup \{f\}$. The same holds for
-$(X_f)^\flat$, which has the labels and the obligations of $X_f$.
+$X_f$ is well formed for $H \cup \{f\}$. So the literals of $\Req(X)$ off
+$H \cup \{f\}$, together with $\Req(\labels(X_f))$, form a pruning of
+$\Req(X_f)$ for $H \cup \{f\}$. The same holds for $(X_f)^\flat$, which has
+the labels and the requirement of $X_f$.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Execution keeps the obligations, and every label of $X_f$ is a label of $X$
+Execution keeps the requirement, and every label of $X_f$ is a label of $X$
 (Proposition~\ref{prop:execution-programme}). A label of $X_f$ with its
-symbol in $H$ is a label of $X$ on $H$, so it is complementary to no
-obligation, since $X$ is well formed. A label with the symbol $f$ is the
-label at an unlinked occurrence of an interaction on $f$ that is complete
-relative to $\ob(X)$, so it is complementary to no obligation either. So
-$X_f$ is well formed for $H \cup \{f\}$. Now let $e$ be an obligation of
-$X$ that is not a label of $X_f$. If $e$ is a plain term, it is inert. If
-$e$ is a literal with its symbol in $H \cup \{f\}$, a label complementary
-to $e$ would have the same symbol, hence lie on $H \cup \{f\}$, and we have
-just shown that no such label is complementary to an obligation. So $e$ is
-inert.
+symbol in $H$ is a label of $X$ on $H$, so it does not lie in $\Req(X)$,
+since $X$ is well formed. A label with the symbol $f$ is the label at an
+unlinked occurrence of an interaction on $f$ that is complete relative to
+$\Req(X)$, so it does not lie in $\Req(X)$ either. So $X_f$ is well formed
+for $H \cup \{f\}$, and the rest is the remark above, for $X_f$ and
+$H \cup \{f\}$.
 \end{proof}
 
-So the support grows with every sum and execution, but what an execution
-adds is inert and may be pruned (Lemma~\ref{lem:pruning}). The literals
-with the symbol $f$ act during the execution on $f$, where they oblige the
-literals with the symbol $f$, and never afterwards. For example, let
+So the requirement grows with every sum, and an execution keeps it whole;
+but after an execution on $f$, the literals on $f$ that no remaining label
+requires may be pruned (Lemma~\ref{lem:pruning}). The literals with the
+symbol $f$ act during the execution on $f$, where they make occurrences on
+$f$ required, and never afterwards. For example, let
 \begin{leftdisplay}
 P = [\sy a^-, \sy a^+, \sy a^+, \sy c^+] + [\sy c^-, \sy n],
 \end{leftdisplay}
 with $\sy n$ a constant. On $\sy a$ the first clause drops out, as in
 Lemma~\ref{lem:stuck}, so $P_{\sy a}$ has the one labelled list
-$[\sy c^-, \sy n]$, and its obligations, the expressions of $P$, contain
-$\sy c^+$; of its support, $\sy a^-$ and $\sy a^+$ are inert for $\sy a$.
-Executing on $\sy c$ then gives no class: the label $\sy c^-$ is
-complementary to the obligation $\sy c^+$, and no clause has a literal
+$[\sy c^-, \sy n]$, and its requirement, presented by the expressions of
+$P$, contains $\sy c^-$, which $\sy c^+$ requires; its literals on
+$\sy a$ may be pruned for $\sy a$. Executing on $\sy c$ then gives no
+class: the label $\sy c^-$ is required, and no clause has a literal
 $\sy c^+$. This agrees with $P_{\{\sy a, \sy c\}}$, which has no class
 because an interaction with $[\sy c^-, \sy n]$ must contain the stuck
-clause. Both keep the expressions of $P$ as obligations, all inert for
-$\{\sy a, \sy c\}$ once no label remains. Without the obligation $\sy c^+$,
-executing on $\sy c$ would keep $[\sy c^-, \sy n]$.
+clause. Both keep the requirement of $P$, and with no label left, all its
+literals on $\{\sy a, \sy c\}$ may be pruned. If the requirement of
+$P_{\sy a}$ did not contain $\sy c^-$, executing on $\sy c$ would keep
+$[\sy c^-, \sy n]$.
 % status: by hand, proof in the paper

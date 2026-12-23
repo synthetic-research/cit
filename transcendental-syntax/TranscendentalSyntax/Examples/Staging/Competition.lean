@@ -81,7 +81,7 @@ def P : Idx → Clause Sym
 theorem ground (i : Idx) (ρ : Nat → Term Sym) : (P i).subst ρ = P i := by
   cases i <;> rfl
 
-theorem linkableAt (δ : Interaction Idx) : LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt (δ : Interaction Idx) : RequiredAt (fun _ => 0) P all δ := by
   intro i _ k a hk _ _
   cases k with
   | zero => rfl
@@ -127,7 +127,7 @@ theorem accepted (k : Cls) : (classes k).Accepted P all .maximal := by
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · exfalso
     cases i
@@ -203,7 +203,7 @@ theorem ground (i : Pair.Idx ⊕ Unit) (ρ : Nat → Term Sym) : (Q i).subst ρ 
   | inl i => cases i <;> rfl
   | inr u => rfl
 
-theorem linkableAt (δ : Interaction (Pair.Idx ⊕ Unit)) : LinkableAt (fun _ => 0) Q all δ := by
+theorem requiredAt (δ : Interaction (Pair.Idx ⊕ Unit)) : RequiredAt (fun _ => 0) Q all δ := by
   intro i _ k a hk _ _
   cases k with
   | zero => rfl
@@ -235,7 +235,7 @@ theorem accepted (k : Cls) : (classes k).Accepted Q all .maximal := by
 
 theorem exhaustive (δ : Interaction (Pair.Idx ⊕ Unit)) (h : δ.Accepted Q all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · cases i with
     | inl i =>
@@ -385,7 +385,7 @@ theorem head (i : Idx) {k : Nat} {a : Literal Sym} (hk : (P i)[k]? = some (.lite
   · cases i <;> simp [P, const] at hk
   · cases i <;> simp [P] at hk
 
-theorem linkableAt (δ : Interaction Idx) : LinkableAt (fun _ => 0) P all δ :=
+theorem requiredAt (δ : Interaction Idx) : RequiredAt (fun _ => 0) P all δ :=
   fun i _ _ _ hk _ _ => head i hk
 
 /-- The four classes: each `+c` linked to each `−c`. -/
@@ -419,7 +419,7 @@ theorem accepted (k : Cls) : (classes k).Accepted P all .maximal := by
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     ∃ k, δ.Isomorphic (classes k) := by
-  rcases h.admissible.single_or_pair _ (linkableAt δ) with
+  rcases h.admissible.single_or_pair _ (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · exfalso
     cases i

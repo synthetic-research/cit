@@ -7,7 +7,7 @@ paper lists them in one table, and the record
 `tex/algebra/record/computed-checks.md` describes them. Until December 2026
 this folder was `tex/algebra-of-execution/checks`, beside the previous
 version of the paper, whose Appendix A described them.
-They need Python 3 and its standard library only. There are four groups:
+They need Python 3 and its standard library only. There are five groups:
 
 - the checks C0 to C9 compute under completeness, on the algebra of
   configurations, for weighted plain programmes under completeness;
@@ -17,7 +17,11 @@ They need Python 3 and its standard library only. There are four groups:
   are fixed in every stage, for staging with multiplicities (Theorem
   "Staging adds multiplicities" of the paper);
 - the check Z1 computes cycle indices, for programmes with ground lists and
-  groups (the cycle-index form of execution).
+  groups (the cycle-index form of execution);
+- the check U1 computes, modulo idempotency and modulo commutativity with a
+  unit, the combinations of unifiers that count the solutions of equations
+  (the theorem "Decomposable theories" and the proposition "Idempotency and
+  commutativity with a unit").
 
 The code, its comments and the tables it prints keep the names of an
 earlier draft of the paper: *closure* is completeness, an *item* is an
@@ -48,6 +52,9 @@ Run them from this folder:
     python3 -I -B cycleindex.py 1 60 3           the check Z1: seed 1, 60 cases, degree 3
     python3 -I -B cycleindex.py 3 300 4          the same, seed 3, 300 cases, degree 4
     python3 -I -B cycleindex.py 4 100 5          the same, seed 4, 100 cases, degree 5
+    python3 -I -B decomposable.py I 3 600        the check U1 modulo idempotency: seed 3, 600 systems
+    python3 -I -B decomposable.py CU 3 300       the same modulo commutativity with a unit: seed 3,
+                                                 300 systems
 
 The random generators have fixed seeds, so every run gives the same cases.
 
@@ -71,6 +78,8 @@ The random generators have fixed seeds, so every run gives the same cases.
 | `multiplicities_mutants.py` | the check M4: staging commutes, the prediction holds, and two wrong predictions fail |
 | `multiplicities_forced.py` | the check M4 with an obligation on the shared symbol c, so that forced links on c are common |
 | `cycleindex.py` | the check Z1, self-contained: programmes with ground lists and groups; the cycle index of the accepted interactions, from their classes and automorphism groups, against Log, the pairing, the projection and Exp applied to the cycle index of the programme |
+| `decomposable.py` | the check U1, self-contained: terms modulo idempotency of a binary symbol `f`, or modulo commutativity of `f` with the unit `e`, beside a free binary and a free unary symbol; the recursion of the proof of the theorem "Decomposable theories", which turns a system of equations into an integer combination of solved unifiers; the count of every ground substitution with values in a finite universe through these unifiers, against the indicator of its solutions; and the order check, which splits the equations of a system in every order; it raises an exception on any mismatch and on any dependence on the order |
+| `decomposable-output.txt` | the recorded output of the two runs of the check U1 listed under "Runs" |
 
 `tsalg.py` and `interactions.py` do not import each other; each imports only
 `canonical`, `rename`, `substitute` and `unify` from `terms.py`. Likewise
@@ -82,7 +91,9 @@ neither of them, nor the unification of `terms.py`. `multiplicities.py`
 imports none of the other files; `multiplicities_mutants.py` imports it, and
 `multiplicities_forced.py` imports both. `cycleindex.py` imports none of the
 other files; its two sides share only the polynomial arithmetic and the map
-from a list with a symmetry to its monomial.
+from a list with a symmetry to its monomial. `decomposable.py` imports none
+of the other files; its two sides share only the normal forms of terms and
+substitution.
 
 ## Reading of the definitions
 
@@ -126,6 +137,24 @@ from a list with a symmetry to its monomial.
   for each element, so a kernel of order 2 lists each permutation twice.
   The monomial of a list with a symmetry has one factor p[e,l] for each
   cycle of length l on positions holding e.
+- In the check U1 a term is in normal form when no subterm is `f(t, t)`,
+  modulo idempotency, or when no argument of `f` is `e` and the two
+  arguments of `f` are in a fixed order, modulo commutativity with a unit.
+  The recursion takes the first equation of a system, in a fixed order of
+  the equations: it drops it when it holds, eliminates a variable that does
+  not occur on the other side, fails, or splits the equation into the
+  finite sets of smaller equations of the proof of the proposition
+  "Idempotency and commutativity with a unit", by inclusion-exclusion over
+  the sets of these sets. Its unifiers are solved, so a ground substitution
+  factors through each of them in at most one way. A combination is
+  compared with the solutions on every ground substitution of the variables
+  with values in a universe U of ground normal forms: a, b, f(a, b),
+  g(a, b), h(a), f(f(a, b), a) and g(a, a), and also e modulo
+  commutativity with a unit, so 7 and 8 terms. The order check takes every
+  system of at least two equations that the recursion reached, splits each
+  of its equations first in turn, and compares the combinations. The
+  comments of `decomposable.py` call a solved unifier, up to renaming, an
+  *NV form*.
 
 ## Runs
 
@@ -377,3 +406,54 @@ mutants of the algebra side fails, as it should in some.
     [b+, b-] on b, degrees 1..5, without and with a kernel: 2 of 2 agree with one class in each degree
     seed 4, 100 cases, degrees 1..5: 100 agree, 0 differ; 36 with no class; 5745 classes, 5583 with a nontrivial group, 5504 whose group acts with a kernel on the residual
     mutants that fail: no factor l in 25 cases, exp and log in 22 cases; 30.4 s
+
+### U1
+
+`decomposable.py I 3 600` (29.2 s) and `decomposable.py CU 3 300` (4 min
+33 s). Each run prints the size of the universe U, then the combinations of
+three named equations, f(x, y) = f(u, v), x = f(x, y) and f(x, y) = a, each
+unifier given by its values on the variables. The next line counts the
+random systems and the ground substitutions compared, with the mismatches,
+the systems whose combination is not a single unifier with the coefficient
+1, those with a negative coefficient, and the largest number of unifiers in
+a combination; the last line is the order check. The file
+`decomposable-output.txt` holds the same two outputs.
+
+`decomposable.py I 3 600`:
+
+    theory I seed 3 universe size 7
+    NAMED I ((('f', ('v', 'x'), ('v', 'y')), ('f', ('v', 'u'), ('v', 'v'))),) on ('x', 'y', 'u', 'v') ->
+        1 [('x', ('f', ('v', 'w0'), ('v', 'w1'))), ('y', ('f', ('v', 'w0'), ('v', 'w1'))), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+        -2 [('x', ('v', 'w0')), ('y', ('v', 'w0')), ('u', ('v', 'w0')), ('v', ('v', 'w0'))]
+        1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('f', ('v', 'w0'), ('v', 'w1'))), ('v', ('f', ('v', 'w0'), ('v', 'w1')))]
+        1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+    NAMED I ((('v', 'x'), ('f', ('v', 'x'), ('v', 'y'))),) on ('x', 'y') ->
+        1 [('x', ('v', 'w0')), ('y', ('v', 'w0'))]
+    NAMED I ((('f', ('v', 'x'), ('v', 'y')), ('c', 'a')),) on ('x', 'y') ->
+        1 [('x', ('c', 'a')), ('y', ('c', 'a'))]
+    systems 600 ground substitutions 467754 mismatches 0 non-unitary 17 with negative coefficient 11 max support 4
+    order check: systems with >= 2 equations reached 29918 order-dependent 0
+
+`decomposable.py CU 3 300`:
+
+    theory CU seed 3 universe size 8
+    NAMED CU ((('f', ('v', 'x'), ('v', 'y')), ('f', ('v', 'u'), ('v', 'v'))),) on ('x', 'y', 'u', 'v') ->
+        4 [('x', ('c', 'e')), ('y', ('c', 'e')), ('u', ('c', 'e')), ('v', ('c', 'e'))]
+        1 [('x', ('c', 'e')), ('y', ('f', ('v', 'w0'), ('v', 'w1'))), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+        -2 [('x', ('c', 'e')), ('y', ('v', 'w0')), ('u', ('c', 'e')), ('v', ('v', 'w0'))]
+        -2 [('x', ('c', 'e')), ('y', ('v', 'w0')), ('u', ('v', 'w0')), ('v', ('c', 'e'))]
+        1 [('x', ('f', ('v', 'w0'), ('v', 'w1'))), ('y', ('c', 'e')), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+        -2 [('x', ('v', 'w0')), ('y', ('c', 'e')), ('u', ('c', 'e')), ('v', ('v', 'w0'))]
+        -2 [('x', ('v', 'w0')), ('y', ('c', 'e')), ('u', ('v', 'w0')), ('v', ('c', 'e'))]
+        -1 [('x', ('v', 'w0')), ('y', ('v', 'w0')), ('u', ('v', 'w0')), ('v', ('v', 'w0'))]
+        1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('c', 'e')), ('v', ('f', ('v', 'w0'), ('v', 'w1')))]
+        1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('f', ('v', 'w0'), ('v', 'w1'))), ('v', ('c', 'e'))]
+        1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+        1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('v', 'w1')), ('v', ('v', 'w0'))]
+    NAMED CU ((('v', 'x'), ('f', ('v', 'x'), ('v', 'y'))),) on ('x', 'y') ->
+        1 [('x', ('v', 'w0')), ('y', ('c', 'e'))]
+    NAMED CU ((('f', ('v', 'x'), ('v', 'y')), ('c', 'a')),) on ('x', 'y') ->
+        1 [('x', ('c', 'a')), ('y', ('c', 'e'))]
+        1 [('x', ('c', 'e')), ('y', ('c', 'a'))]
+    systems 300 ground substitutions 375808 mismatches 0 non-unitary 29 with negative coefficient 11 max support 13
+    order check: systems with >= 2 equations reached 33553 order-dependent 0

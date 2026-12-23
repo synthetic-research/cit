@@ -4,7 +4,7 @@ These scripts check results of *A Theory of Compositional Interaction I:
 Structure* by enumeration. They need Python 3 and its standard library
 only. The paper's appendix "Mechanisation and computed checks" lists them,
 and the record `../record/computed-checks.md` describes them, with the
-other computed checks of the paper. There are two sets:
+other computed checks of the paper. There are three sets:
 
 - `staging_check.py`, `staging_targeted.py` and `staging_mutations.py`
   compute both sides of the staging theorem,
@@ -19,6 +19,13 @@ other computed checks of the paper. There are two sets:
   record describes them, and the section
   [Staging with multiplicities](#staging-with-multiplicities) below says
   how to run them.
+- `room_for_cancellation.py`, alone, recomputes the numbers in the proof of
+  Proposition "Room for cancellation" from the recursions that the proof
+  states, compares each with the printed value, and checks the recursions
+  against the definitions for small arguments. The section "The computed
+  check of the room for cancellation" of the record describes it, and the
+  section [Room for cancellation](#room-for-cancellation) below says how to
+  run it.
 
 ## The staging theorem
 
@@ -227,3 +234,68 @@ A u B.
 The checks are evidence on examples, not proofs: they compare formal sums,
 not classes and automorphism groups one by one, and count the splittings of
 interactions with named instances, not the morphisms of the groupoids.
+
+## Room for cancellation
+
+Run the third set from this folder:
+
+    python3 -I -B room_for_cancellation.py
+
+It takes no arguments and draws nothing at random. Its arithmetic is exact,
+on Python's integers, and every comparison raises an exception when its two
+sides differ, so a mismatch ends the run with a traceback and a nonzero
+exit status.
+
+### Files
+
+| file | contents |
+| --- | --- |
+| `room_for_cancellation.py` | the values printed in the proof of Proposition "Room for cancellation" (`one-partner:room`); part 1, the numbers of the proof from its recursions; part 2, the recursions against the definitions |
+| `run-room-for-cancellation.log` | the output of the recorded run |
+
+The comparisons of part 1, each with the values printed in the proof:
+
+1. a_2(1), ..., a_2(8), from a_2(n) = n n! - sum_{k=1}^{n-1} (n-k)! a_2(k);
+2. beta_2(1), ..., beta_2(8), from
+   N beta_2(N) = a_2(N) - sum_{d | N, d < N} d beta_2(d), each division
+   checked to be exact;
+3. delta_{K,K} for K = 2, ..., 8, from the definition in the statement,
+   delta_{1,1} = -1, delta_{1,2} = 1 and
+   delta_{K,K} = - sum_{V | K, V < K} sum_{r >= 2} delta_{V,r} beta_r(K/V),
+   with beta_2 from comparison 2 and beta_r(2) = 2^(r-1) - 1, the two
+   sources that the proof gives; the script stops if any other Witt
+   exponent is needed. Then
+   delta_{K,K} = -beta_2(K) at K = 2, 3, 5, 7; delta_{4,4}, delta_{6,6} and
+   delta_{8,8}, both from the definition and from the three displays of the
+   proof as printed; the lists of |delta_{K,K}| and of 2 a_2(K - 1) for
+   K = 2, ..., 8; and the bounds |delta_{1,1}| <= n_{1,1} = 2,
+   |delta_{1,2}| <= n_{1,2} = 1 and |delta_{K,K}| <= 2 a_2(K - 1), with
+   n_{1,1} and n_{1,2} as the proof quotes them from Lemma "Minimal
+   interactions of the largest rank".
+
+The comparisons of part 2:
+
+4. the Witt exponents beta_r(N), for r, N = 1, ..., 8, from their definition,
+   sum_{n >= 0} (n!)^(r-1) z^n = prod_{N >= 1} (1 - z^N)^(-beta_r(N)),
+   solved coefficient by coefficient: beta_2 against comparison 2,
+   sum_{N | n} N beta_2(N) against a_2(n) of comparison 1, beta_r(2)
+   against 2^(r-1) - 1, beta_r(1) = 1, and beta_1(N) = 0 for N >= 2;
+5. the display of the statement,
+   sum_{V | K} sum_{r >= 1} delta_{V,r} beta_r(K/V) = 0, for K = 1, ..., 8,
+   with the Witt exponents of 4;
+6. tr_2(n), the number of pairs of permutations of {1, ..., n} that act
+   transitively, for n = 1, ..., 6, by enumeration of all pairs, and
+   tr_2(n)/(n - 1)! against a_2(n) of comparison 1.
+
+### Recorded run
+
+The run below was made with these files and Python 3.14.0, and its output
+is kept in the log, whose last line, added by the shell that ran the
+command, gives its exit status and its time in whole seconds.
+
+| run | command | result | seconds | log |
+| --- | --- | --- | --- | --- |
+| the proposition | `room_for_cancellation.py` | 31 comparisons, all agree; tr_2(1), ..., tr_2(6) = 1, 3, 26, 426, 11064, 413640 | 0 | `run-room-for-cancellation.log` |
+
+The check recomputes the numbers of the proof for K <= 8 only. The bound
+for K >= 9, which the proof shows by induction, is not computed.

@@ -11,29 +11,29 @@ that concerns the hidden classes: the condition `Rig_pub(A, B)` makes every reat
 accepted interaction over `W ⊎ Hide_A(X)` equal to the interaction, and it holds when every
 class of `X` for `A` is a tree, in particular when there are finitely many classes.
 
-* **`Rig_pub(A, B)`** (`EnrichedObject.RigidPub`): every self-isomorphism of the representative
+* **`Rig_pub(A, B)`** (`Programme.RigidPub`): every self-isomorphism of the representative
   of every class of `X` for `A` fixes each of its unlinked occurrences whose label has a symbol
   of `B` and none of `A`. An isomorphism keeps positions, so fixing an occurrence is fixing its
   instance.
-* **Links at residuals** (`EnrichedObject.exists_port_of_mem_endpoints`). When no symbol of `A`
+* **Links at residuals** (`Programme.exists_port_of_mem_endpoints`). When no symbol of `A`
   occurs in `W`, a link end at an instance of a class `c` in an accepted interaction over
   `W ⊎ Hide_A(X)` is at the place of an unlinked occurrence of the representative of `c` whose
   label has a symbol of `B` and none of `A`. Its symbol is in `B` because the interaction is
   admissible on `B`. A symbol of `A` would make the label complementary to the label at the
   other end of the link, an obligation of `W ⊎ X` with a symbol of `A`, so an obligation of `X`;
   the representative, complete, would then link the occurrence.
-* **Exact rigidity** (`EnrichedObject.rigidAt_of_rigidPub`). Under `Rig_pub(A, B)`, every
+* **Exact rigidity** (`Programme.rigidAt_of_rigidPub`). Under `Rig_pub(A, B)`, every
   accepted interaction over `W ⊎ Hide_A(X)` satisfies `Staging.RigidAt` for the staging with the
   representatives as pieces: a reattachment moves only link ends, which sit at occurrences the
   self-isomorphisms fix, so it is the interaction itself.
-* **Trees** (`EnrichedObject.rigidPub_of_isTree`). When the representative of every class is a
+* **Trees** (`Programme.rigidPub_of_isTree`). When the representative of every class is a
   tree, `Rig_pub(A, B)` holds for every `B`, since a tree has no self-isomorphism other than the
   identity (`Interaction.Iso.toFun_eq_self_of_isTree`).
-* **Finitely many classes** (`EnrichedObject.rigidPub_of_finiteClasses`). Covers of an accepted
-  interaction along a link that is not a bridge are accepted (`EnrichedObject.Accepted.cover`),
+* **Finitely many classes** (`Programme.rigidPub_of_finiteClasses`). Covers of an accepted
+  interaction along a link that is not a bridge are accepted (`Programme.Accepted.cover`),
   for completeness relative to the obligations as for every completion, and covers of different
   degrees are not isomorphic. So finitely many classes make every accepted interaction a tree
-  (`EnrichedObject.isTree_of_finiteClasses`).
+  (`Programme.isTree_of_finiteClasses`).
 
 Sources: the paper's Definition `def:rigidity` (`Rig_pub(A, B)`; `Rig^exact`, which is
 `Staging.RigidAt` with the representatives of the classes as pieces) and Theorem `thm:HA`,
@@ -56,7 +56,7 @@ namespace TranscendentalSyntax
 
 universe u v
 
-namespace EnrichedObject
+namespace Programme
 
 open Staging
 
@@ -64,26 +64,26 @@ variable {Symbol : Type v} {ι κ : Type u}
 
 section Definitions
 
-variable (X : EnrichedObject ι Symbol) (A : Symbol → Prop)
+variable (X : Programme ι Symbol) (A : Symbol → Prop)
 
 /-- **`Rig_pub(A, B)`** (the paper's Definition `def:rigidity`): every self-isomorphism of the
 representative of every class of `X` for `A` fixes each of its unlinked occurrences whose label
 has a symbol of `B` and none of `A`. -/
 def RigidPub (B : Symbol → Prop) : Prop :=
-  ∀ (c : EnrichedExecution X A)
-    (e : Interaction.Iso (EnrichedExecution.rep X A c) (EnrichedExecution.rep X A c))
-    (u : Occurrence) (b : Literal Symbol), u ∈ (EnrichedExecution.rep X A c).unlinked X.values →
-    (EnrichedExecution.rep X A c).literal X.labels u = some b → B b.symbol → ¬ A b.symbol →
+  ∀ (c : ProgrammeExecution X A)
+    (e : Interaction.Iso (ProgrammeExecution.rep X A c) (ProgrammeExecution.rep X A c))
+    (u : Occurrence) (b : Literal Symbol), u ∈ (ProgrammeExecution.rep X A c).unlinked X.values →
+    (ProgrammeExecution.rep X A c).literal X.labels u = some b → B b.symbol → ¬ A b.symbol →
     e.toFun u.inst = u.inst
 
 /-- The classes of `X` for `A` are *finitely many*: a list of interactions represents every
-class, as `FiniteClasses` says for programmes. -/
+class, as `FiniteClasses` says for plain programmes. -/
 def FiniteClasses : Prop :=
   ∃ L : List (Interaction ι), ∀ δ, X.Accepted A δ → ∃ δ' ∈ L, Interaction.Isomorphic δ δ'
 
 end Definitions
 
-variable {X : EnrichedObject ι Symbol} {A : Symbol → Prop}
+variable {X : Programme ι Symbol} {A : Symbol → Prop}
 
 /-! ## Links at residuals, and exact rigidity -/
 
@@ -111,12 +111,12 @@ variable [DecidableEq Symbol]
 /-- **Links at residuals.** In an accepted interaction over `W ⊎ Hide_A(X)`, when no symbol of
 `A` occurs in `W`, a link end at an instance of a class `c` is at the place of an unlinked
 occurrence of the representative of `c` whose label has a symbol of `B` and none of `A`. -/
-theorem exists_port_of_mem_endpoints {W : EnrichedObject κ Symbol} {B : Symbol → Prop}
-    (hW : W.Avoids A) {ε : Interaction (κ ⊕ EnrichedExecution X A)}
+theorem exists_port_of_mem_endpoints {W : Programme κ Symbol} {B : Symbol → Prop}
+    (hW : W.Avoids A) {ε : Interaction (κ ⊕ ProgrammeExecution X A)}
     (hε : (W.union (X.hide A)).Accepted B ε) {o : Occurrence} (ho : o ∈ ε.endpoints)
-    {c : EnrichedExecution X A} (hc : ε.instances[o.inst]? = some (.inr c)) :
-    ∃ u b, ((EnrichedExecution.rep X A c).unlinked X.values)[o.pos]? = some u ∧
-      (EnrichedExecution.rep X A c).literal X.labels u = some b ∧ B b.symbol ∧
+    {c : ProgrammeExecution X A} (hc : ε.instances[o.inst]? = some (.inr c)) :
+    ∃ u b, ((ProgrammeExecution.rep X A c).unlinked X.values)[o.pos]? = some u ∧
+      (ProgrammeExecution.rep X A c).literal X.labels u = some b ∧ B b.symbol ∧
         ¬ A b.symbol := by
   have hends : ∃ o' a a', ε.literal (W.union (X.hide A)).values o = some a ∧
       ε.literal (W.union (X.hide A)).values o' = some a' ∧ B a.symbol ∧ a.Complementary a' := by
@@ -129,13 +129,13 @@ theorem exists_port_of_mem_endpoints {W : EnrichedObject κ Symbol} {B : Symbol 
   obtain ⟨b, σ, hb, rfl⟩ := literal_labels_of_values ha
   obtain ⟨b', σ', hb', rfl⟩ := literal_labels_of_values ha'
   have hbb : b.Complementary b' := Literal.Complementary.of_subst haa
-  obtain ⟨u, hu, hub⟩ : ∃ u, ((EnrichedExecution.rep X A c).unlinked X.values)[o.pos]? = some u ∧
-      (EnrichedExecution.rep X A c).item X.labels u = some (.literal b) := by
+  obtain ⟨u, hu, hub⟩ : ∃ u, ((ProgrammeExecution.rep X A c).unlinked X.values)[o.pos]? = some u ∧
+      (ProgrammeExecution.rep X A c).item X.labels u = some (.literal b) := by
     obtain ⟨s, hs, hx⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp hb)
     rw [hc] at hs
     cases hs
-    have hl : (X.residualWith (EnrichedExecution.rep X A c)
-        (((EnrichedExecution.rep X A c).unifier X.values).getD Term.var)).labels[o.pos]? =
+    have hl : (X.residualWith (ProgrammeExecution.rep X A c)
+        (((ProgrammeExecution.rep X A c).unifier X.values).getD Term.var)).labels[o.pos]? =
         some (.literal b) := hx
     rw [getElem?_labels_residualWith] at hl
     exact Option.bind_eq_some_iff.mp hl
@@ -147,19 +147,19 @@ theorem exists_port_of_mem_endpoints {W : EnrichedObject κ Symbol} {B : Symbol 
     · exact absurd (by rw [← hbb.2.1]; exact hA) (hW b' hWb)
     · exact hXb
   exact (Interaction.mem_unlinked.mp (List.mem_of_getElem? hu)).2
-    ((EnrichedExecution.rep_accepted X A c).complete u b (Interaction.literal_eq_some.mpr hub)
+    ((ProgrammeExecution.rep_accepted X A c).complete u b (Interaction.literal_eq_some.mpr hub)
       ⟨hA, b', hob, hbb⟩)
 
 /-- **`Rig_pub(A, B)` gives exact rigidity** (the paper's Theorem `thm:HA`, item 3, the step of
 sufficiency on reattachments). When no symbol of `A` occurs in `W`, every reattachment of an
 accepted interaction over `W ⊎ Hide_A(X)` is the interaction itself. -/
-theorem rigidAt_of_rigidPub {W : EnrichedObject κ Symbol} {B : Symbol → Prop} (hW : W.Avoids A)
-    (hrig : RigidPub X A B) {ε : Interaction (κ ⊕ EnrichedExecution X A)}
+theorem rigidAt_of_rigidPub {W : Programme κ Symbol} {B : Symbol → Prop} (hW : W.Avoids A)
+    (hrig : RigidPub X A B) {ε : Interaction (κ ⊕ ProgrammeExecution X A)}
     (hε : (W.union (X.hide A)).Accepted B ε) :
-    RigidAt X.values (EnrichedExecution.rep X A) ε := by
+    RigidAt X.values (ProgrammeExecution.rep X A) ε := by
   intro α
   have hfix : ∀ o ∈ ε.endpoints,
-      reattachOccurrence X.values (EnrichedExecution.rep X A) ε α o = o := by
+      reattachOccurrence X.values (ProgrammeExecution.rep X A) ε α o = o := by
     intro o ho
     unfold reattachOccurrence
     split
@@ -169,13 +169,13 @@ theorem rigidAt_of_rigidPub {W : EnrichedObject κ Symbol} {B : Symbol → Prop}
         (hrig c (α o.inst c) u b (List.mem_of_getElem? hu) hb hB hA)]
     · rfl
   have hlinks : ε.links.map (fun l =>
-      (reattachOccurrence X.values (EnrichedExecution.rep X A) ε α l.1,
-        reattachOccurrence X.values (EnrichedExecution.rep X A) ε α l.2)) = ε.links := by
+      (reattachOccurrence X.values (ProgrammeExecution.rep X A) ε α l.1,
+        reattachOccurrence X.values (ProgrammeExecution.rep X A) ε α l.2)) = ε.links := by
     refine (List.map_congr_left (g := id) fun l hl => ?_).trans (List.map_id ε.links)
     show (_, _) = l
     rw [hfix l.1 (Interaction.mem_endpoints.mpr ⟨l, hl, Or.inl rfl⟩),
       hfix l.2 (Interaction.mem_endpoints.mpr ⟨l, hl, Or.inr rfl⟩)]
-  have hre : reattach X.values (EnrichedExecution.rep X A) ε α = ε := by
+  have hre : reattach X.values (ProgrammeExecution.rep X A) ε α = ε := by
     show Interaction.mk ε.instances _ = ε
     rw [hlinks]
   rw [hre]
@@ -187,15 +187,15 @@ end Residuals
 
 /-- **Trees are rigid** (the paper's Theorem `thm:HA`, item 3): when the representative of every
 class of `X` for `A` is a tree, `Rig_pub(A, B)` holds for every `B`. -/
-theorem rigidPub_of_isTree (h : ∀ c, (EnrichedExecution.rep X A c).IsTree) (B : Symbol → Prop) :
+theorem rigidPub_of_isTree (h : ∀ c, (ProgrammeExecution.rep X A c).IsTree) (B : Symbol → Prop) :
     RigidPub X A B := by
   intro c e u b hu _ _ _
-  exact Interaction.Iso.toFun_eq_self_of_isTree (EnrichedExecution.rep_accepted X A c).admissible
+  exact Interaction.Iso.toFun_eq_self_of_isTree (ProgrammeExecution.rep_accepted X A c).admissible
     (h c) e u.inst (Interaction.inst_lt_of_mem_unlinked hu)
 
 /-- **Covers keep completeness relative to the obligations**: an occurrence of a cover holds
 the label of the corresponding occurrence, whose link has a copy at it. This is the argument of
-`Interaction.cover_complete`, with linkability in place of a completion. -/
+`Interaction.cover_complete`, with the programme's requirement in place of a completion. -/
 theorem complete_cover {δ : Interaction ι} {l₀ : Link} {n : Nat} (hcomp : X.Complete A δ) :
     X.Complete A (δ.cover l₀ n) := by
   rintro ⟨i, p⟩ a ho hlink
@@ -272,8 +272,8 @@ theorem isTree_of_finiteClasses (h : FiniteClasses X A) {δ : Interaction ι}
 item 3). -/
 theorem rigidPub_of_finiteClasses (h : FiniteClasses X A) (B : Symbol → Prop) :
     RigidPub X A B :=
-  rigidPub_of_isTree (fun c => isTree_of_finiteClasses h (EnrichedExecution.rep_accepted X A c)) B
+  rigidPub_of_isTree (fun c => isTree_of_finiteClasses h (ProgrammeExecution.rep_accepted X A c)) B
 
-end EnrichedObject
+end Programme
 
 end TranscendentalSyntax
