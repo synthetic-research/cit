@@ -1143,8 +1143,9 @@ in two variables \cite{Witt1937}, in the form
 \begin{leftdisplay}
 \prod_{i + j \ge 1} \bigl(1 - a^i b^j\bigr)^{L(i, j)} = 1 - a - b,
 \end{leftdisplay}
-whose case $a = b$ is the cyclotomic identity of Metropolis and Rota
-\cite{MetropolisRota1983}. For $m(x) = x$ they differ: the word $ab$ gives
+whose case $a = b$ is the two-letter case of the cyclotomic identity
+\cite{MetropolisRota1983}, \cite[p.~2]{Moree2005}. For $m(x) = x$ they
+differ: the word $ab$ gives
 the term $ab$ on the left, and the right is $a + b$. Which functions pass
 this test? Every term is nonnegative, so the test makes $m$
 superadditive, and the proof below turns superadditivity into the
@@ -1338,7 +1339,8 @@ additive and $D(1) = D(1 \cdot 1) = 2 D(1)$. Nonzero derivations exist
 under the axiom of choice: for a transcendence basis $T$ of $\mathbb{R}$
 over $\mathbb{Q}$ and $t \in T$, the derivative in $t$ on $\mathbb{Q}(T)$
 extends to $\mathbb{R}$, which is algebraic over $\mathbb{Q}(T)$
-\cite[Ch.~14]{Kuczma2009}. A derivation is summable: by the product rule,
+\cite[Ch.~14]{Kuczma2009}, \cite[Theorems~2.2.1 and~2.2.2]{Gselmann2019}.
+A derivation is summable: by the product rule,
 a word $u = i_1 \cdots i_N$ has $D(w_u) = w_u \sum_{r \le N}
 D(w_{i_r})/w_{i_r}$, so $\lvert D(w_u)\rvert \le K N w_u$ with
 $K := \max_j \lvert D(w_j)\rvert / w_j$, and the sum that defines
@@ -1385,6 +1387,47 @@ the degree of the ratio by at most $1$: a composite of $r$ derivations has
 a ratio of degree at most $r$, the identity has the ratio $1$, and a linear
 combination has the combination of the ratios.
 \end{proof}
+
+For an integer $r \ge 1$, the maps $A$ of
+Corollary~\ref{cor:classical-polynomial} whose ratios have degree at most
+$r$, for all positive weights, are exactly the maps $A(1)\,\mathrm{id} +
+D$ with $D$ a derivation of order at most $r$ in the sense of Kiss and
+Laczkovich \cite[Section~1]{KissLaczkovich2018}: $D$ is additive, and
+$D(xy) - x D(y) - y D(x)$ is, in each variable, a derivation of order at
+most $r - 1$, the derivation of order $0$ being the zero map. Indeed, $A$
+is odd, so the ratio $p(x) := A(x)/x$ is even and depends only on
+$\lvert x\rvert$. For nonzero reals $x, g_1, \dots, g_{r + 1}$, take the
+$k := r + 2$ weights $w_i := \lvert g_i\rvert$ for $i \le r + 1$ and
+$w_k := \lvert x\rvert$, and let $e_1, \dots, e_k$ be the unit vectors of
+$\mathbb{N}^k$; as $p$ is even, every $S \subseteq \{1, \dots, r + 1\}$
+gives
+\begin{leftdisplay}
+p\Bigl(x \prod_{i \in S} g_i\Bigr) = q\Bigl(e_k + \sum_{i \in S} e_i\Bigr),
+  \qquad q(\alpha) := A(w^\alpha)/w^\alpha.
+\end{leftdisplay}
+Summing over $S$ with the signs $(-1)^{r + 1 - \lvert S\rvert}$, the mixed
+difference of $p$ in the directions $g_1, \dots, g_{r + 1}$ at $x$, on the
+multiplicative semigroup of the nonzero reals, is the mixed difference of
+$q$ in the directions $e_1, \dots, e_{r + 1}$ at $e_k$. As $q$ is a
+polynomial of degree at most $r$, each of its monomials misses one of
+$\alpha_1, \dots, \alpha_{r + 1}$ and is killed by the difference in that
+direction; so the difference vanishes, and $p$ is a generalized polynomial
+of degree at most $r$ on that semigroup \cite[Section~1]{KissLaczkovich2018}.
+Conversely, as $\alpha \mapsto w^\alpha$ turns sums into products, a
+generalized polynomial of degree at most $r$, composed with it, has
+vanishing mixed differences of order $r + 1$ on $\mathbb{N}^k$, so it is a
+polynomial of degree at most $r$ by Newton's forward-difference formula.
+Now $A - A(1)\,\mathrm{id}$ is additive, vanishes at $1$, and has the
+ratio $p - A(1)$, a generalized polynomial of degree at most $r$ exactly
+when $p$ is one, so the theorem of Kiss and Laczkovich
+\cite[Theorem~1.1, (i)$\Leftrightarrow$(iii)]{KissLaczkovich2018} applies
+to it. In these terms, the last sentence of the corollary, that a
+composite of $r$ derivations has ratios of degree at most $r$, is one of
+their lemmas \cite[Lemma~2.4]{KissLaczkovich2018}; and by the same theorem
+\cite[Theorem~1.1, (ii)]{KissLaczkovich2018}, the maps $A$ above are
+exactly those that agree on every finite set with $A(1)\,\mathrm{id}$ plus
+a sum of composites of at most $r$ derivations, a sum that may depend on
+the set.
 
 \begin{example}[A composite of derivations]\label{ex:classical-second-order}
 Let $D$ be a nonzero derivation and $A := D \circ D$. Then $A \ne 0$: the
@@ -1592,7 +1635,7 @@ $\lvert\sigma(y)\rvert > 1$ for each $\sigma$ other than the inclusion.
 The proof is in Appendix~\ref{app:proofs-classical}. The functions of
 Remark~\ref{rem:classical-derivation} and
 Example~\ref{ex:classical-second-order} vanish at the algebraic numbers,
-as derivations do.
+as derivations do \cite[Lemma~2.1.3]{Gselmann2019}.
 
 \begin{remark}[Values in a Banach space]\label{rem:classical-banach}
 Let $m$ take its values in a real Banach space $\mathcal{B}$, and read the

@@ -5604,8 +5604,8 @@
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 1153,
-   "end_line": 1167,
+   "line": 1154,
+   "end_line": 1168,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5614,8 +5614,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1170,
-     "end_line": 1244
+     "line": 1171,
+     "end_line": 1245
     }
    ],
    "cites": [
@@ -5639,8 +5639,8 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1295,
-   "end_line": 1313,
+   "line": 1296,
+   "end_line": 1314,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5677,8 +5677,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1333,
-   "end_line": 1355,
+   "line": 1334,
+   "end_line": 1357,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5693,9 +5693,9 @@
     "ex:classical-second-order",
     "ex:classical-sharp"
    ],
-   "fingerprint": "c7c853d5f4f82c72",
+   "fingerprint": "80eaf48258e4adbe",
    "proof_fingerprint": null,
-   "statement": "A \\emph{derivation} of $\\mathbb{R}$ is a function\n$D \\colon \\mathbb{R} \\to \\mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and\n$D(xy) = x D(y) + y D(x)$. It vanishes on $\\mathbb{Q}$, since it is\nadditive and $D(1) = D(1 \\cdot 1) = 2 D(1)$. Nonzero derivations exist\nunder the axiom of choice: for a transcendence basis $T$ of $\\mathbb{R}$\nover $\\mathbb{Q}$ and $t \\in T$, the derivative in $t$ on $\\mathbb{Q}(T)$\nextends to $\\mathbb{R}$, which is algebraic over $\\mathbb{Q}(T)$\n\\cite[Ch.~14]{Kuczma2009}. A derivation is summable: by the product rule,\na word $u = i_1 \\cdots i_N$ has $D(w_u) = w_u \\sum_{r \\le N}\nD(w_{i_r})/w_{i_r}$, so $\\lvert D(w_u)\\rvert \\le K N w_u$ with\n$K := \\max_j \\lvert D(w_j)\\rvert / w_j$, and the sum that defines\nsummability is at most $K \\sum_N S^N$. As $D(x^n) = n x^{n - 1} D(x)$,\nTheorem~\\ref{thm:classical-general} gives that\n\\begin{leftdisplay}\nm_D(x) = \\sum_{n \\ge 1} x^{n - 1} D(x) = \\frac{D(x)}{1 - x}\n  \\qquad (0 < x < 1)\n\\end{leftdisplay}\npasses the test. For a nonzero $D$ it is not of the form $-c \\log(1 - x)$,\nwhich vanishes at $\\frac12$ only for $c = 0$: $m_D$ vanishes at $\\frac12$,\nbut not on all of $(0, 1)$, as $D$ is additive and not zero. We owe this\nexample to an external review of an earlier version of this series.",
+   "statement": "A \\emph{derivation} of $\\mathbb{R}$ is a function\n$D \\colon \\mathbb{R} \\to \\mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and\n$D(xy) = x D(y) + y D(x)$. It vanishes on $\\mathbb{Q}$, since it is\nadditive and $D(1) = D(1 \\cdot 1) = 2 D(1)$. Nonzero derivations exist\nunder the axiom of choice: for a transcendence basis $T$ of $\\mathbb{R}$\nover $\\mathbb{Q}$ and $t \\in T$, the derivative in $t$ on $\\mathbb{Q}(T)$\nextends to $\\mathbb{R}$, which is algebraic over $\\mathbb{Q}(T)$\n\\cite[Ch.~14]{Kuczma2009}, \\cite[Theorems~2.2.1 and~2.2.2]{Gselmann2019}.\nA derivation is summable: by the product rule,\na word $u = i_1 \\cdots i_N$ has $D(w_u) = w_u \\sum_{r \\le N}\nD(w_{i_r})/w_{i_r}$, so $\\lvert D(w_u)\\rvert \\le K N w_u$ with\n$K := \\max_j \\lvert D(w_j)\\rvert / w_j$, and the sum that defines\nsummability is at most $K \\sum_N S^N$. As $D(x^n) = n x^{n - 1} D(x)$,\nTheorem~\\ref{thm:classical-general} gives that\n\\begin{leftdisplay}\nm_D(x) = \\sum_{n \\ge 1} x^{n - 1} D(x) = \\frac{D(x)}{1 - x}\n  \\qquad (0 < x < 1)\n\\end{leftdisplay}\npasses the test. For a nonzero $D$ it is not of the form $-c \\log(1 - x)$,\nwhich vanishes at $\\frac12$ only for $c = 0$: $m_D$ vanishes at $\\frac12$,\nbut not on all of $(0, 1)$, as $D$ is additive and not zero. We owe this\nexample to an external review of an earlier version of this series.",
    "checks": []
   },
   {
@@ -5706,8 +5706,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1358,
-   "end_line": 1365,
+   "line": 1360,
+   "end_line": 1367,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5716,8 +5716,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1368,
-     "end_line": 1387
+     "line": 1370,
+     "end_line": 1389
     }
    ],
    "cites": [
@@ -5740,8 +5740,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1389,
-   "end_line": 1411,
+   "line": 1432,
+   "end_line": 1454,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -5767,8 +5767,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1415,
-   "end_line": 1423,
+   "line": 1458,
+   "end_line": 1466,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5803,8 +5803,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1448,
-   "end_line": 1459,
+   "line": 1491,
+   "end_line": 1502,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5813,8 +5813,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1467,
-     "end_line": 1501
+     "line": 1510,
+     "end_line": 1544
     }
    ],
    "cites": [
@@ -5839,8 +5839,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1506,
-   "end_line": 1520,
+   "line": 1549,
+   "end_line": 1563,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5849,8 +5849,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1523,
-     "end_line": 1526
+     "line": 1566,
+     "end_line": 1569
     },
     {
      "file": "sections/app-proofs-classical.tex",
@@ -5881,8 +5881,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1556,
-   "end_line": 1573,
+   "line": 1599,
+   "end_line": 1616,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -5908,8 +5908,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1578,
-   "end_line": 1582,
+   "line": 1621,
+   "end_line": 1625,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5940,8 +5940,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 1597,
-   "end_line": 1615,
+   "line": 1640,
+   "end_line": 1658,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5969,8 +5969,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1651,
-   "end_line": 1659,
+   "line": 1694,
+   "end_line": 1702,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6003,8 +6003,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1669,
-   "end_line": 1687,
+   "line": 1712,
+   "end_line": 1730,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6036,8 +6036,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1770,
-   "end_line": 1787,
+   "line": 1813,
+   "end_line": 1830,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6063,8 +6063,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1802,
-   "end_line": 1817,
+   "line": 1845,
+   "end_line": 1860,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6103,8 +6103,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 1866,
-   "end_line": 1877,
+   "line": 1909,
+   "end_line": 1920,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6136,8 +6136,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 1887,
-   "end_line": 1902,
+   "line": 1930,
+   "end_line": 1945,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6177,8 +6177,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 1968,
-   "end_line": 1988,
+   "line": 2011,
+   "end_line": 2031,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6187,8 +6187,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1991,
-     "end_line": 2015
+     "line": 2034,
+     "end_line": 2058
     }
    ],
    "cites": [
@@ -6212,8 +6212,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2022,
-   "end_line": 2050,
+   "line": 2065,
+   "end_line": 2093,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6240,8 +6240,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2055,
-   "end_line": 2078,
+   "line": 2098,
+   "end_line": 2121,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6250,8 +6250,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2081,
-     "end_line": 2093
+     "line": 2124,
+     "end_line": 2136
     }
    ],
    "cites": [
@@ -6272,8 +6272,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2098,
-   "end_line": 2110,
+   "line": 2141,
+   "end_line": 2153,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6282,8 +6282,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2113,
-     "end_line": 2121
+     "line": 2156,
+     "end_line": 2164
     }
    ],
    "cites": [
@@ -6777,8 +6777,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 1924,
-   "end_line": 1942,
+   "line": 1967,
+   "end_line": 1985,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
