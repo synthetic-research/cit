@@ -764,6 +764,37 @@ p^{r-1}$ have distinct degrees, so $n_{V,r}(X) = n_{V,r}(Y)$ for $r \geq
 1$, and then for $r = 0$, by the count of the trivial groups.
 \end{proof}
 
+So the closed classes of a programme are fixed by its minimal interactions,
+and a programme has no other way to act on them.
+
+\begin{remark}[What a programme prescribes]\label{one-partner:prescribes}
+Let $X$ be a plain programme and $H$ a set of symbols. The closed
+connected interactions over $X$ accepted on $H$ are exactly the finite
+connected closed interactions that cover a minimal interaction over $X$
+accepted on $H$, and they are closed under quotients: if $\delta$ is one of
+them and $S$ is a group of automorphisms of $\delta$, then $\delta/S$ is
+one of them. So a programme cannot accept a closed interaction and refuse
+its quotients by its symmetries. For instance, if two instances of one
+clause, joined by links that the exchange of the two instances permutes,
+form an accepted closed interaction, then so does one instance of that
+clause with each of these links folded into a link between two of its own
+occurrences.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The first statement is Proposition~\ref{prop:closed-classes}(1): every
+closed connected accepted interaction covers a minimal one, which is
+accepted, and every finite connected closed interaction that covers an
+accepted minimal one is accepted. As $\delta$ is connected, every group of
+its automorphisms fixes no instance other than through the identity and
+exchanges the ends of no link (Lemma~\ref{one-partner:free}), so
+$\delta/S$ is connected and accepted (Lemma~\ref{one-partner:quotient}(1)),
+and closed, as its unlinked occurrences come from those of $\delta$
+(Lemma~\ref{one-partner:quotient}(2)). In the example the exchange is an
+automorphism, and the quotient by it has one instance.
+\end{proof}
+
 A closed class $\delta$ has $V(\delta)$ instances, its degree, and
 $E(\delta)$ links. Counting each closed class with a second variable $t$,
 raised to $E(\delta) - V(\delta)$, refines the weights so that they
@@ -869,6 +900,96 @@ splits. Conversely, the coefficient of $z^V$ in $\Psi(cz, c)$ is $c^V$
 times the coefficient of $z^V$ in $\Psi(z, t)$ at $t = c$, a polynomial in
 $t$ and $t^{-1}$; two such polynomials that agree at every integer $c \geq
 1$ are equal, and Remark~\ref{one-partner:rank-weights} applies.
+\end{proof}
+
+The refined weights can also be read from labelled interactions. For a
+plain programme $X$ whose closed classes are finitely many in each degree,
+let $b_n(t)$ be the sum of $t^{E - n}$ over the closed interactions over
+$X$ with the instances $1, \ldots, n$, connected or not, whose connected
+components are accepted on $H$, where $E$ is the number of links; and
+$b_0(t) := 1$. A closed class $\delta$ of degree $n$ has
+$n!/|\Aut(\delta)|$ members with the instances $1, \ldots, n$, and $E - n$
+adds up over components; so, sorting the interactions by the component of
+the instance $1$, as in the proof of
+Proposition~\ref{prop:closed-classes}(3),
+\begin{leftdisplay}
+&\sum_{n \geq 0} b_n(t)\, \frac{z^n}{n!} = \exp \Psi(z, t).
+\end{leftdisplay}
+So the weights of the closed classes and the numbers $b_n(1)$ determine
+each other, and so do $\Psi$ and the polynomials $b_n(t)$. Over a ground
+programme, every closed interaction whose links join complementary
+literals on $H$ is solvable, so its components are accepted. Two
+operations change the $b_n$ in a controlled way.
+
+\begin{remark}[Spines and splittings]\label{one-partner:spines}
+Let $H$ be a set of symbols, and $X$ and $Y$ plain programmes whose closed
+classes are finitely many in each degree.
+\begin{enumerate}
+\item \emph{Spines.} Let $\sy s \in H$ be a symbol that occurs in neither
+  programme, and let $X^{\mathrm{sp}}$ be $X$ with the two literals $\sy
+  s^+$ and $\sy s^-$ added to each clause, and likewise $Y^{\mathrm{sp}}$.
+  Then $b_n^{\mathrm{sp}}(t) = n!\, t^n\, b_n(t)$ for every $n$. So the
+  closed classes of $X^{\mathrm{sp}}$ and $Y^{\mathrm{sp}}$ have the same
+  weights in each degree, have the same weights refined by rank, or are
+  equivalent as groupoids over $\Rc$ with weights and degrees, exactly when
+  those of $X$ and $Y$ do, or are; and $X^{\mathrm{sp}}$ has finitely many
+  clauses when $X$ has. For instance, $[\sy a^+, \sy a^-]$ with a spine is
+  $[\sy a^+, \sy a^-, \sy s^+, \sy s^-]$.
+\item \emph{Splittings.} The \emph{splitting} of a clause $C = [\ell_1,
+  \ldots, \ell_d]$ of $X$ at $i$, for $1 \leq i < d$, replaces $C$ by the
+  two clauses $[\ell_1, \ldots, \ell_i, \sy w^+(v)]$ and $[\sy w^-(v),
+  \ell_{i+1}, \ldots, \ell_d]$, where $\sy w$ is a symbol that occurs
+  nowhere else, added to $H$, and $v := (x_1, (x_2, \ldots (x_k, \nil)
+  \ldots))$ lists the variables $x_1, \ldots, x_k$ of $C$. It gives a
+  bijection from the closed classes of $X$ onto those of the new programme
+  that keeps groups and adds one instance and one link for each instance
+  of $C$. If every clause $C$ of $X$ lists an even number $d_C \geq 2$ of
+  literals on $H$, and each is split $j\,(d_C/2 - 1)$ times, for an integer
+  $j \geq 0$, through splittings of $C$ and of the clauses that replace it,
+  the new programme has the weights refined by rank $\Psi(z, z^j t)$, and
+  so the weights $\Psi(z, z^j)$.
+\end{enumerate}
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As $\sy s$ occurs only in the added literals, each instance of a
+clause of $X^{\mathrm{sp}}$ has one occurrence of $\sy s^+$ and one of
+$\sy s^-$, and a closed interaction over $X^{\mathrm{sp}}$ with the
+instances $1, \ldots, n$ is a closed interaction over $X$ with these
+instances, connected or not, together with a permutation $\pi$ of $\{1,
+\ldots, n\}$, which links the $\sy s^+$ of each instance $v$ to the $\sy
+s^-$ of $\pi(v)$. A link on $\sy s$ joins two complementary ground literals
+and adds the equation $\nil \eqd \nil$. The instances have disjoint
+variables, so the equations of a connected component are solvable exactly
+when those of each component of its part over $X$ are; so its components
+are accepted on $H$ exactly when those of the part over $X$ are. The new
+interaction has $n$ more links, which gives $b_n^{\mathrm{sp}}(t) = n!\,
+t^n\, b_n(t)$. So the $b_n(1)$, or the $b_n(t)$, of $X^{\mathrm{sp}}$ and
+$Y^{\mathrm{sp}}$ agree exactly when those of $X$ and $Y$ do, and the
+display above and Remark~\ref{one-partner:rank-weights} give the
+statements on weights and on equivalence.
+
+(2) In a closed interaction over the new programme, the occurrence of $\sy
+w^+(v)$ of each instance of the first new clause is linked, and only to an
+occurrence of $\sy w^-(v)$, at an instance of the second, and conversely;
+so the links on $\sy w$ pair the instances of the two new clauses.
+Replacing each linked pair by one instance of $C$, with the occurrences of
+the pair other than the two on $\sy w$ and the same other links, gives a
+closed interaction over $X$, and splitting each instance of $C$ goes back.
+The link on $\sy w$ adds the equations $x_{v'} \eqd x_{v''}$ between the
+copies of each variable $x$ of $C$ at the two instances $v'$ and $v''$ of
+the pair, so a substitution unifies the equations of the new interaction
+exactly when, with $x_{v''}$ replaced by $x_{v'}$, it unifies those of the
+contracted one. The two literals on $\sy w$ are complementary, the other
+links join the same literals as before, and connectedness is kept. So the
+accepted closed interactions correspond, and so do their isomorphisms,
+which keep clauses. A closed interaction $\delta$ links every occurrence,
+so its instances have $2E(\delta)$ literals in all; with every clause
+split as stated, the new interaction has $V(\delta) + j\,(E(\delta) -
+V(\delta))$ instances and as many more links, so $E - V$ is kept, and
+$z^{V} t^{E - V}$ becomes $z^{V} (z^j t)^{E - V}$ in the definition of
+$\Psi$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -1011,6 +1132,108 @@ $c'_{V_0 N} = c_{V_0 N}$. So the minimal interactions of $Y$ have rank at
 most $1$, and~(3b) applies.
 \end{proof}
 
+In~(3d) the programme $X$ has at most exponentially many minimal
+interactions of each size, and the proof shows that $Y$ cannot have more.
+When both sides have at most exponentially many, the weights always decide.
+
+\begin{proposition}[Exponentially many minimal interactions]%
+\label{one-partner:exponential}
+Let $\gamma$, $H$, $X$ and $Y$ be as in
+Proposition~\ref{prop:weights-decide}.
+\begin{enumerate}
+\item If $X$ has $s$ clauses, each with at most $d$ positions, then
+  \begin{leftdisplay}
+  &n_{V,r} \leq s\, (1 + s d^2)^{2V}\, (Vd)^{2r} \qquad (V \geq 1,\ r
+    \geq 0).
+  \end{leftdisplay}
+  So if, moreover, the minimal interactions of $X$ accepted on $H$ have
+  rank at most $R$, then for constants $A$ and $B$, $X$ has at most $A B^V$
+  minimal interactions with $V$ instances accepted on $H$, for every $V$.
+\item Suppose that the clauses of $X$ and of $Y$ have at most $d$ positions
+  each, and that, for constants $A$ and $B$, each of the two programmes has
+  at most $A B^V$ minimal interactions with $V$ instances accepted on $H$,
+  for every $V$. If their closed classes have the same weights in each
+  degree, they are equivalent as groupoids over $\Rc$ with weights and
+  degrees.
+\item If $X$ and $Y$ have finitely many clauses, and their closed classes
+  have the same weights in each degree and are not equivalent, then one of
+  them, say $X$, has, for all constants $A$ and $B$, more than $A B^V$
+  minimal interactions with $V$ instances accepted on $H$ for some $V$; and
+  the ranks of the minimal interactions of $X$ accepted on $H$ are
+  unbounded.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) A minimal interaction with $V$ instances and rank $r$ is connected and
+has $V - 1 + r$ links. A spanning tree of it, with its clauses and
+positions, is described by a depth-first walk from one of its instances,
+as in the proof of Proposition~\ref{prop:weights-decide}(3d), in at most
+$s\, (1 + s d^2)^{2V}$ ways, and each of its $r$ other links joins two of
+its at most $Vd$ occurrences. Isomorphic interactions may have several
+descriptions, but distinct classes have distinct ones, which gives the
+bound. If the ranks are at most $R$, summing over $r \leq R$ gives at most
+$(R + 1)\, s\, (1 + s d^2)^{2V} (Vd)^{2R}$, which is at most $A B^V$ for
+suitable constants.
+
+(2) By Proposition~\ref{prop:weights-decide}(1), $n_{V,0} = n'_{V,0}$ for
+every $V$, and, with $\delta_{V,r} := n_{V,r} - n'_{V,r}$,
+\begin{leftdisplay}
+&\sum_{V \mid K}\ \sum_{r \geq 1} \delta_{V,r}\, \beta_r(K/V) = 0
+  \qquad (K \geq 1).
+\end{leftdisplay}
+A closed connected interaction with $V$ instances has at most $dV/2$ links,
+so its rank $r$ satisfies $r - 1 \leq dV/2$; and $\sum_r |\delta_{V,r}|
+\leq 2 A B^V$. By the proof of Proposition~\ref{prop:weights-decide}(3d),
+$\beta_r(N) \geq 0$ for $r \geq 2$, so $N \beta_r(N) \leq a_r(N) \leq N
+(N!)^{r - 1}$ and $\beta_r(N) \leq (N!)^{r-1}$; for a prime $p$, $p
+\beta_r(p) = a_r(p) - 1 \geq (p!)^{r - 1} - 1$; and $\beta_1(N) = 0$ for $N
+\geq 2$.
+
+Suppose that $\delta_{V_1, r_1} \neq 0$ for some $V_1$ and some $r_1 \geq
+2$. Among the pairs $(V, r)$ with $V \mid V_1$, $r \geq 2$ and
+$\delta_{V,r} \neq 0$, finitely many by the bound on ranks, choose
+$(V_0, r_0)$ with the largest ratio $(r - 1)/V$, and with the least $V$
+among those. Every other such pair $(V, r)$ with $V \mid V_0$ has $(r -
+1)/V < (r_0 - 1)/V_0$ if $V < V_0$, and $r < r_0$ if $V = V_0$; in both
+cases, as $V_0/V$ is an integer, $(r - 1)\, V_0/V \leq r_0 - 2$.
+
+Let $p > V_0$ be a prime, and $K := V_0 p$, whose divisors are the $V$ and
+the $Vp$ for $V \mid V_0$. In the display at $K$:
+\begin{itemize}
+\item the term at $(V_0, r_0)$ has the modulus at least $\beta_{r_0}(p)
+  \geq ((p!)^{r_0 - 1} - 1)/p$;
+\item a term at another $(V, r)$ with $V \mid V_0$ and $r \geq 2$ has, with
+  $m := V_0/V$ and as $(mp)! \leq m^{mp} (p!)^m$, the factor
+  \begin{leftdisplay}
+  &\beta_r(mp) \leq ((mp)!)^{r - 1} \leq \bigl(m^{m(r-1)}\bigr)^p\,
+    (p!)^{m(r - 1)} \leq V_0^{r_0 p}\, (p!)^{r_0 - 2},
+  \end{leftdisplay}
+  and these terms are finitely many, each with $|\delta_{V,r}| \leq 2 A
+  B^{V_0}$, so that they total at most $A_1 B_1^p\, (p!)^{r_0 - 2}$ for
+  constants $A_1$ and $B_1$;
+\item the terms at rank $1$ and $V \mid V_0$ vanish, as $\beta_1(mp) = 0$;
+\item the terms at $Vp$, for $V \mid V_0$, have ranks with $r - 1 \leq d
+  V_0 p/2$, so that $\beta_r(V_0/V) \leq (V_0!)^{d V_0 p/2}$; as the
+  $|\delta_{Vp,r}|$ total at most $2 A B^{V_0 p}$ for each $V$, these
+  terms total at most $A_2 B_2^p$ for constants $A_2$ and $B_2$.
+\end{itemize}
+Hence $((p!)^{r_0 - 1} - 1)/p \leq A_1 B_1^p (p!)^{r_0 - 2} + A_2 B_2^p$,
+and, dividing by $(p!)^{r_0 - 2}$, $(p! - 1)/p \leq A_1 B_1^p + A_2 B_2^p$
+for every prime $p > V_0$, which fails for large $p$. So $\delta_{V,r} = 0$
+for every $r \geq 2$. The display at $K$ then reads $\delta_{K,1} = 0$, as
+$\beta_1(N)$ is $1$ for $N = 1$ and $0$ otherwise. So all the numbers
+agree, and Proposition~\ref{prop:closed-classes}(4) concludes.
+
+(3) If each of $X$ and $Y$ had at most $A B^V$ minimal interactions with
+$V$ instances accepted on $H$, for constants $A$ and $B$ that serve for
+both, then~(2), with $d$ the largest number of positions of their clauses,
+would make their closed classes equivalent. So one of them has no such
+bound, and by~(1) its minimal interactions accepted on $H$ have unbounded
+rank.
+\end{proof}
+
 \begin{example}[Rings]\label{one-partner:rings}
 Let $H := \{\sy k\}$, let $\sy a$, $\sy b$ and $\sy c_{N,i,j}$ be distinct
 constants, and
@@ -1052,6 +1275,67 @@ pairs of permutations of two elements other than two identities, each
 with a group of order $2$; on the side of $X$, the ring of one clause gives
 its cycle of two instances, with a group of order $2$, and the ring of two
 clauses its minimal interaction, with a trivial group.
+\end{proof}
+
+The common weights of $X_H$ and $Y_H$ are the coefficients of $S_2(z) =
+\log E(z)$, with $E(z) := \sum_{n \geq 0} n!\, z^n$, a series that
+converges only at $z = 0$. Summing it gives numbers, and they cannot tell
+$X$ and $Y$ apart either.
+
+\begin{remark}[Summed weights]\label{one-partner:summed}
+Write $S_2(z) = \sum_{n \geq 1} u_2(n)\, z^n$, and let $\hat S(\zeta) :=
+\sum_{n \geq 1} u_2(n)\, \zeta^{n-1}/(n-1)!$ be its \emph{Borel transform}.
+It continues analytically along the negative real half-line, with
+$\hat S(-s) \geq 0$ for $s \geq 0$, and for every $x > 0$
+\begin{leftdisplay}
+&-\int_0^\infty e^{-s/x}\, \hat S(-s)\, ds = \log \int_0^\infty
+  \frac{e^{-t}}{1 + xt}\, dt.
+\end{leftdisplay}
+The left side is the \emph{Borel sum} of $S_2$ at $-x$: for a single term
+$z^n$, with the transform $\zeta^{n-1}/(n-1)!$, it gives $(-x)^n$. At $x
+= 1$ the sum is the logarithm of $\int_0^\infty e^{-t}/(1 + t)\, dt$. As
+$X_H$ and $Y_H$ have the same weights, they have the same Borel sums, and
+so does every summation of the series: a number computed from the weights
+alone cannot separate the two programmes.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $F := E - 1 = \sum_{n \geq 1} n!\, z^n$, whose Borel transform, by the
+same rule, is $\sum_{n \geq 1} n\, \zeta^{n-1} = (1 - \zeta)^{-2}$ for
+$|\zeta| < 1$. The Borel transform of a product of two series without
+constant term is the convolution $(\varphi * \psi)(\zeta) := \int_0^\zeta
+\varphi(\sigma)\, \psi(\zeta - \sigma)\, d\sigma$ of their transforms, as
+$\zeta^a/a! * \zeta^b/b! = \zeta^{a+b+1}/(a+b+1)!$. As $S_2 = \log(1 + F)
+= \sum_{k \geq 1} (-1)^{k+1} F^k/k$, the series $\sum_{k \geq 1} (-1)^{k+1}
+\varphi^{*k}/k$, with $\varphi(\zeta) := (1 - \zeta)^{-2}$ and $\varphi^{*k}$
+the convolution of $k$ copies of $\varphi$, is $\hat S$ near $0$. Where
+$\operatorname{Re} \zeta < 1/2$, $|\varphi(\zeta)| \leq 4$, so convolving
+along the segment from $0$ to $\zeta$ gives $|\varphi^{*k}(\zeta)| \leq
+4^k |\zeta|^{k-1}/(k-1)!$; so the series converges locally uniformly on
+that half-plane, which continues $\hat S$ there. With $\tilde\psi(s) :=
+\psi(-s)$, the substitution $\sigma \mapsto -\sigma$ gives $(\psi_1 *
+\psi_2)(-s) = -(\tilde\psi_1 * \tilde\psi_2)(s)$, so
+\begin{leftdisplay}
+&\hat S(-s) = \sum_{k \geq 1} \frac{f^{*k}(s)}{k}, \qquad f(s) := (1 +
+  s)^{-2}.
+\end{leftdisplay}
+On $[0, \infty)$, $0 \leq f \leq 1$, so $0 \leq f^{*k}(s) \leq
+s^{k-1}/(k-1)!$, and $\hat S(-s) \geq 0$. The Laplace integral of a
+convolution is the product of the Laplace integrals, and all the terms are
+nonnegative, so
+\begin{leftdisplay}
+&\int_0^\infty e^{-s/x}\, \hat S(-s)\, ds = \sum_{k \geq 1} \frac{a^k}{k},
+  \qquad a := \int_0^\infty e^{-s/x}\, f(s)\, ds.
+\end{leftdisplay}
+Integrating by parts, and then with $s = xt$,
+\begin{leftdisplay}
+&a = 1 - \frac{1}{x} \int_0^\infty \frac{e^{-s/x}}{1 + s}\, ds = 1 -
+  \int_0^\infty \frac{e^{-t}}{1 + xt}\, dt,
+\end{leftdisplay}
+which lies in $(0, 1)$. So the series converges, and $-\sum_k a^k/k =
+\log(1 - a)$ is the right side of the display. For the term $z^n$, $-\int_0^\infty
+e^{-s/x} (-s)^{n-1}/(n-1)!\, ds = (-1)^n x^n$.
 \end{proof}
 
 \begin{example}[Infinite weights]\label{one-partner:infinite-weights}
@@ -1102,9 +1386,194 @@ finitely many minimal interactions, one for each component of its partner
 graph whose positions are all private (Proposition~\ref{prop:covers}).
 The weights still decide two classes of programmes with finitely many
 clauses, in which a programme can have infinitely many minimal
-interactions (Proposition~\ref{one-partner:two-classes}).
+interactions (Proposition~\ref{one-partner:two-classes}), and every pair
+of programmes with finitely many clauses whose minimal interactions have
+bounded rank (Proposition~\ref{one-partner:exponential}). For instance, let
+$\sy a$, $\sy b$ and $\sy c$ be symbols that do not occur in $X$, added to
+$H$, and
+\begin{leftdisplay}
+&X' := X + [\sy a^+, \sy a^-, \sy b^+, \sy b^-] + [\sy c^+, \sy c^-].
+\end{leftdisplay}
+No literal of one of the three parts is complementary to a literal of
+another, so the minimal interactions of $X'$ are the cycles of $X$, of
+rank $1$, infinitely many, and two with one instance, of ranks $2$ and $1$.
+So Proposition~\ref{prop:weights-decide}(3b)--(3d) and
+Proposition~\ref{one-partner:two-classes} do not apply to $X'$, which is
+not ground and has two ranks at one size, while
+Proposition~\ref{one-partner:exponential}(1) and~(2) decide it against
+every programme with finitely many clauses whose minimal interactions have
+bounded rank.
 \end{remark}
 % status: by hand, proof in the paper
+
+\paragraph{Growth alone does not decide.}
+By Proposition~\ref{one-partner:exponential}(3), two programmes with
+finitely many clauses whose closed classes have the same weights without
+being equivalent need, on one side, more than exponentially many minimal
+interactions. Programmes with finitely many clauses can have that many.
+Let $\sy a$ and $\sy b$ be distinct symbols of $H$, and
+\begin{leftdisplay}
+&Q := [\sy a^+, \sy a^-, \sy b^+, \sy b^-], \qquad W := [\sy a^+, \sy
+  a^-].
+\end{leftdisplay}
+A connected closed interaction in which some clause has exactly one
+instance is minimal: a covering map from it to a connected closed
+interaction keeps clauses and has fibres of one size, as in the proof of
+Proposition~\ref{prop:closed-classes}(2), so it is bijective on instances,
+hence an isomorphism.
+
+\begin{lemma}[Minimal interactions of the largest rank]%
+\label{one-partner:largest-rank}
+For $V \geq 2$, the minimal interactions over $Q + W$ accepted on $H$ with $V$ instances have rank at most $V$, and exactly
+$a_2(V - 1)$ of them have rank $V$, each with a trivial group. Over the
+programme $Q + W + W$, with two indices that carry $W$, exactly $2 a_2(V -
+1)$ have $V$ instances and rank $V$; with one instance, two have rank $1$
+and one has rank $2$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\delta$ be a closed connected interaction over $Q + W$ with $q$
+instances of $Q$ and $w$ of $W$. It has $2q + w$ links and $V := q + w$
+instances, so its rank is $q + 1$. If $w = 0$, then $\delta$ covers the
+interaction of one instance of $Q$ whose literal $\sy a^+$ is linked to its
+$\sy a^-$ and $\sy b^+$ to $\sy b^-$, by the map that sends every instance
+to that one, so $\delta$ is minimal only if $V = 1$. So for $V \geq 2$ a
+minimal $\delta$ has $w \geq 1$ and rank at most $V$, with equality
+exactly when $w = 1$. Then $\delta$ is minimal, as $W$ has one instance,
+and its group is trivial, as an automorphism fixes that instance
+(Lemma~\ref{one-partner:free}); and it is accepted on $H$, being ground,
+closed and admissible.
+
+To count these $\delta$, call the instance of $W$ $0$ and those of $Q$ $1,
+\ldots, q$, with $q = V - 1 \geq 1$. Then $\delta$ is given by a
+permutation $\sigma$ of $\{0, \ldots, q\}$, which links the $\sy a^+$ of
+each instance $v$ to the $\sy a^-$ of $\sigma(v)$, and a permutation
+$\tau$ of $\{1, \ldots, q\}$, which does the same on $\sy b$. It is
+connected exactly when $\sigma$ and $\tau$, with $\tau(0) := 0$, generate a
+transitive group, and then $\sigma(0) \neq 0$. Taking $0$ out of its cycle
+of $\sigma$, that is, setting $\sigma'(v_0) := \sigma(0)$ for $v_0 :=
+\sigma^{-1}(0)$ and $\sigma'(v) := \sigma(v)$ for the other $v \neq 0$, is
+a bijection from the pairs $(\sigma, \tau)$ with $\sigma(0) \neq 0$ onto
+the triples $(\sigma', \tau, v_0)$ of two permutations of $\{1, \ldots,
+q\}$ and an element $v_0$ of that set; and $\sigma$ and $\tau$ act
+transitively on $\{0, \ldots, q\}$ exactly when $\sigma'$ and $\tau$ act
+transitively on $\{1, \ldots, q\}$, as the cycles of $\sigma$ are those of
+$\sigma'$ with $0$ put back after $v_0$. So there are $q\,
+\mathrm{tr}_2(q)$ such pairs. The $q!$ renumberings of the instances of
+$Q$ act on them freely, as the groups are trivial, and their orbits are
+the isomorphism classes; so there are $q\, \mathrm{tr}_2(q)/q! = q\,
+u_2(q) = a_2(q)$ classes. Over $Q + W + W$ the instance of $W$ has one of
+two indices, which doubles the count. With one instance, the minimal
+interactions are the loops of the two indices that carry $W$, of rank $1$,
+and the instance of $Q$ with its two links, of rank $2$.
+\end{proof}
+
+These counts leave room for a nonzero solution of the equations of
+Proposition~\ref{prop:weights-decide}(1).
+
+\begin{proposition}[Room for cancellation]\label{one-partner:room}
+Let $\delta_{1,1} := -1$, $\delta_{1,2} := 1$,
+\begin{leftdisplay}
+&\delta_{K,K} := -\sum_{V \mid K,\ V < K}\ \sum_{r \geq 2} \delta_{V,r}\,
+  \beta_r(K/V) \qquad (K \geq 2),
+\end{leftdisplay}
+and $\delta_{V,r} := 0$ for every other pair of $V \geq 1$ and $r \geq 0$.
+Then
+\begin{leftdisplay}
+&\sum_{V \mid K}\ \sum_{r \geq 1} \delta_{V,r}\, \beta_r(K/V) = 0 \qquad
+  (K \geq 1),
+\end{leftdisplay}
+and $|\delta_{V,r}| \leq n_{V,r}$ for all $V$ and $r$, where $n_{V,r}$
+counts the minimal interactions over $Q + W + W$ accepted on $H$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+At $K = 1$ the display reads $\delta_{1,1} + \delta_{1,2} = 0$, as
+$\beta_r(1) = 1$. At $K \geq 2$, its terms with $V = K$ reduce to
+$\delta_{K,K}\, \beta_K(1) = \delta_{K,K}$, those of rank $1$ with $V < K$
+vanish, as $\beta_1(N) = 0$ for $N \geq 2$, and the others make up the sum
+that defines $\delta_{K,K}$; so the display holds.
+
+By Lemma~\ref{one-partner:largest-rank}, $n_{1,1} = 2$, $n_{1,2} = 1$ and
+$n_{K,K} = 2a_2(K - 1)$ for $K \geq 2$; as $\delta$ vanishes elsewhere,
+it suffices that $|\delta_{K,K}| \leq 2a_2(K - 1)$ for $K \geq 2$. The
+proof of Proposition~\ref{prop:closed-classes}(3), for $r = 2$ and with
+$\mathrm{tr}_2(k) = (k - 1)!\, a_2(k)$, gives $(n!)^2 = \sum_{k = 1}^n
+\binom{n-1}{k-1} (k-1)!\, a_2(k)\, ((n - k)!)^2$, that is,
+\begin{leftdisplay}
+&a_2(n) = n \cdot n! - \sum_{k = 1}^{n - 1} (n - k)!\, a_2(k) \qquad (n
+  \geq 1).
+\end{leftdisplay}
+This recursion, then $N \beta_2(N) = a_2(N) - \sum_{d \mid N,\, d < N} d\,
+\beta_2(d)$, give
+\begin{leftdisplay}
+&a_2(1), \ldots, a_2(8) = 1, 3, 13, 71, 461, 3447, 29093, 273343,\\
+&\beta_2(1), \ldots, \beta_2(8) = 1, 1, 4, 17, 92, 572, 4156, 34159;
+\end{leftdisplay}
+and the coefficient of $z^2$ in the definition of the Witt exponents gives
+$\beta_r(2) = 2^{r-1} - 1$. So $\delta_{K,K} =
+-\beta_2(K)$ at the primes $K = 2, 3, 5, 7$, and
+\begin{leftdisplay}
+\delta_{4,4} &= -\bigl(\beta_2(4) + \delta_{2,2}\, \beta_2(2)\bigr) =
+  -16,\\
+\delta_{6,6} &= -\bigl(\beta_2(6) + \delta_{2,2}\, \beta_2(3) +
+  \delta_{3,3}\, \beta_3(2)\bigr) = -556,\\
+\delta_{8,8} &= -\bigl(\beta_2(8) + \delta_{2,2}\, \beta_2(4) +
+  \delta_{4,4}\, \beta_4(2)\bigr) = -34030.
+\end{leftdisplay}
+For $K = 2, \ldots, 8$, the values $|\delta_{K,K}| = 1, 4, 16, 92, 556,
+4156, 34030$ are at most $2a_2(K - 1) = 2, 6, 26, 142, 922, 6894, 58186$.
+
+Let $K \geq 9$, and suppose the bound for $2 \leq V < K$. As $\beta_r(N)
+\geq 0$ for $r \geq 2$, by the proof of
+Proposition~\ref{prop:weights-decide}(3d),
+\begin{leftdisplay}
+&|\delta_{K,K}| \leq \beta_2(K) + \sum_{V \mid K,\ 2 \leq V \leq K/2}
+  |\delta_{V,V}|\, \beta_V(K/V),
+\end{leftdisplay}
+and $\beta_2(K) \leq a_2(K)/K \leq K!$. In a term of the sum, let $m :=
+K/V \geq 2$, and let $N$ be the number of partitions of $K$ points into $V$
+blocks of $m$ points, so that $V!\, (m!)^{V - 1} = K!/(m!\, N)$. Then
+$|\delta_{V,V}| \leq 2a_2(V - 1) < 2V!$ and $\beta_V(m) \leq (m!)^{V-1}$,
+so the term is less than $2K!/(m!\, N)$. Choosing the blocks one at a
+time, each with the least point left,
+\begin{leftdisplay}
+&N = \prod_{i = 1}^V \binom{im - 1}{m - 1} \geq \prod_{i = 2}^V (im - 1)
+  \geq V!\, (m - 1)^{V - 1}.
+\end{leftdisplay}
+So $m!\, N \geq K^2/2$: if $m = 2$, then $V \geq 5$ and $m!\, N \geq 2V!
+\geq 2V^2$; if $V = 2$, then $m \geq 5$ and $m!\, N \geq 2(m - 1)\, m!
+\geq 2m^2$; otherwise $V, m \geq 3$, $V!\, 2^{V-1} \geq V^2$ and $m! \geq
+m^2/2$. Each term is therefore less than $4K!/K^2 = 4(K - 1)!/K$, and, as
+the sum has fewer than $K/2$ terms, it is less than $2(K - 1)!$. On the
+other side, the recursion, with $a_2(k) \leq k \cdot k!$ and $(n - k)!\,
+k! \leq 2(n - 2)!$ for $2 \leq k \leq n - 2$, gives at $n = K - 1$, the
+terms $k = 1$ and $k = K - 2$ totalling at most $(K - 2)! + (K - 2)\, (K -
+2)! = (K - 1)!$,
+\begin{leftdisplay}
+a_2(K - 1) &\geq (K - 1)\, (K - 1)! - (K - 1)! - 2(K - 3)! \sum_{k =
+  2}^{K - 3} k\\
+  &\geq K! - 2(K - 1)! - K^2\, (K - 3)!.
+\end{leftdisplay}
+So $|\delta_{K,K}| < K! + 2(K - 1)! \leq 2a_2(K - 1)$, as $6(K - 1)! + 2K^2
+(K - 3)! \leq K!$, that is, $6/K + 2K/((K - 1)(K - 2)) \leq 1$, which holds
+for $K \geq 9$.
+\end{proof}
+
+By Proposition~\ref{prop:weights-decide}(1), the counts of two programmes
+whose closed classes have the same weights differ by an array $n_{V,r} -
+n'_{V,r}$ that vanishes at rank $0$ and solves the display of
+Proposition~\ref{one-partner:room}; when both programmes have finitely
+many clauses, so has their sum $Z$, and the array is bounded in modulus by
+the counts of $Z$, since a minimal interaction of either programme is a
+minimal interaction over $Z$. Proposition~\ref{one-partner:room} gives a
+nonzero array with both properties. So the equations, together with a
+bound by the counts of a programme with finitely many clauses, cannot show
+that two such programmes with the same weights are equivalent: that needs
+to know which arrays are differences of the counts of two programmes with
+finitely many clauses.
 
 \paragraph{Two classes of finite programmes.}
 The two classes are ground. Two ground literals are complementary when
@@ -1112,7 +1581,26 @@ they have the same symbol, opposite signs and equal arguments
 (Definition~\ref{def:one-partner}). An \emph{atom} on $H$ is a pair $a =
 (f, t)$ of a symbol $f \in H$ and a ground term $t$, with the two literals
 $a^+ := f^+(t)$ and $a^- := f^-(t)$; so the complementary pairs of ground
-literals on $H$ are the pairs $a^+$, $a^-$.
+literals on $H$ are the pairs $a^+$, $a^-$. For a ground programme $X$
+with finitely many clauses, let $\Lambda_{uv}$ be the number of its
+clauses that list exactly two literals, $u^-$ and $v^+$, for atoms $u$ and
+$v$ on $H$, so that $\Lambda$ is a square matrix indexed by the atoms of
+$X$, and
+\begin{leftdisplay}
+&\Xi := (I - z\Lambda)^{-1} = \sum_{m \geq 0} z^m \Lambda^m,
+\end{leftdisplay}
+whose entries are rational functions of $z$ and power series with
+nonnegative integer coefficients. For atoms $u_1$, $u_2$, $v_1$ and $v_2$
+of $X$, not necessarily distinct, let
+\begin{leftdisplay}
+&g := \Xi_{u_1 v_1}\, \Xi_{u_2 v_2}, \qquad h := \Xi_{u_1 v_2}\, \Xi_{u_2
+  v_1}.
+\end{leftdisplay}
+If $X$ has a clause that lists the four literals $u_1^+$, $u_2^+$,
+$v_1^-$ and $v_2^-$, it is \emph{near-diagonal} when $g \neq h$ and $g$
+and $h$ are nonzero with the same lowest term: the same least exponent of
+$z$ with a nonzero coefficient, and the same coefficient there. Exchanging
+$u_1$ and $u_2$ exchanges $g$ and $h$, so this depends only on the clause.
 
 \begin{proposition}[Two classes where the weights decide]%
 \label{one-partner:two-classes}
@@ -1122,34 +1610,48 @@ classes.
 \begin{enumerate}
 \item For an atom $a$ on $H$, each clause of the programme lists $a^+$ and
   $a^-$, each $j$ times for some $j \geq 0$.
-\item For two distinct atoms $a$ and $b$ on $H$, each clause of the
-  programme is empty, or lists two literals $u^-$ and $v^+$ of atoms $u$
-  and $v$ on $H$, or lists the four literals $a^+$, $a^-$, $b^+$ and
-  $b^-$.
+\item For atoms $u_1$, $u_2$, $v_1$ and $v_2$ on $H$, not necessarily
+  distinct, each clause of the programme is empty, or lists two literals
+  $u^-$ and $v^+$ of atoms $u$ and $v$ on $H$, or lists the four literals
+  $u_1^+$, $u_2^+$, $v_1^-$ and $v_2^-$; and the programme is not
+  near-diagonal.
 \end{enumerate}
 If the closed classes of $X^\gamma_H$ and $Y^\gamma_H$ have the same
 weights in each degree, they are equivalent as groupoids over $\Rc$ with
 weights and degrees. In the first class, $X$ and $Y$ then have, for each
-$j$, the same number of clauses with $2j$ literals.
+$j$, the same number of clauses with $2j$ literals. In the second, the
+clauses with four literals of $X$ and of $Y$ may differ.
 \end{proposition}
 % status: by hand, proof in the paper
 
-A connected closed interaction in which some clause has exactly one
-instance is minimal: a covering map from it to a connected closed
-interaction keeps clauses and has fibres of one size, as in the proof of
-Proposition~\ref{prop:closed-classes}(2), so it is bijective on instances,
-hence an isomorphism. Let $C$ be the clause $[a^+, a^+, a^-, a^-]$ in the
-first class and $[a^+, a^-, b^+, b^-]$ in the second, and $C' := [a^+,
-a^-]$. Link the second positive literal of each instance of $C$ to its
-second negative literal, and the other literals, one $a^+$ and one $a^-$ at
-each instance, around a cycle through all the instances: this gives a
-closed connected interaction accepted on $H$, which, with $q$ instances of
-$C$ among its $V$ instances, has $V + q$ links and the rank $q + 1$. With
-one instance of $C$, or with one of $C'$, it is minimal; so $C + C'$ has,
-in each size $V \geq 3$, minimal interactions of rank $2$ and of rank $V$,
-and Proposition~\ref{prop:weights-decide}(3b)--(3d) does not settle it.
-The second class also contains the programme $Y$ of
-Example~\ref{one-partner:rings}.
+Let $C$ be the clause $[a^+, a^+, a^-, a^-]$ in the first class and $[a^+,
+a^-, b^+, b^-]$, with $a \neq b$, in the second, and $C' := [a^+, a^-]$.
+Link the second positive literal of each instance of $C$ to its second
+negative literal, and the other literals, one $a^+$ and one $a^-$ at each
+instance, around a cycle through all the instances: this gives a closed
+connected interaction accepted on $H$, which, with $q$ instances of $C$
+among its $V$ instances, has $V + q$ links and the rank $q + 1$. With one
+instance of $C$, or with one of $C'$, it is minimal; so $C + C'$ has, in
+each size $V \geq 3$, minimal interactions of rank $2$ and of rank $V$, in
+the second class exactly $a_2(V - 1)$ of the latter, by the proof of
+Lemma~\ref{one-partner:largest-rank}, which holds for any two distinct
+atoms; and neither
+Proposition~\ref{prop:weights-decide}(3b)--(3d) nor
+Proposition~\ref{one-partner:exponential} settles it. The second class
+contains the programme $Y$ of Example~\ref{one-partner:rings}, with $u_1 =
+v_1 = a$ and $u_2 = v_2 = b$, where $g(0) = 1$ and $h(0) = 0$; and every
+programme whose clause with four literals repeats a literal, where $g =
+h$, among them the programmes of the first class whose clauses have at
+most four literals. It leaves out the near-diagonal programmes, such as,
+for distinct atoms $a$, $b$, $c$, $d$ and $e$ on $H$,
+\begin{leftdisplay}
+&[a^+, b^+, a^-, c^-] + [b^-, a^+] + [a^-, c^+] + [b^-, d^+] + [d^-, e^+]
+  + [e^-, c^+],
+\end{leftdisplay}
+with $u_1 = v_1 = a$, $u_2 = b$ and $v_2 = c$: the clauses with two
+literals lead from $a$ to $c$, and from $b$ to $a$, and from $b$ to $c$
+through $a$ or through $d$ and $e$, so $g = 1 \cdot (z^2 + z^3)$ and $h = z
+\cdot z$.
 
 The proof uses two lemmas from analysis. The first says that a function
 cannot be too small on a half-plane without vanishing.
@@ -1328,22 +1830,81 @@ $\theta_K = 0$, and then $|K| = 1$. Hence $w_2 = w_1$, $F_2 = F_1$,
 $\sigma = 1$ and $\rho = e^\varphi$.
 \end{proof}
 
+The proof counts the closed interactions of the second class along the
+chains of instances with two literals.
+
+\begin{lemma}[Chains]\label{one-partner:chains}
+Let $H$ be a set of symbols and $X$ a ground plain programme with finitely
+many clauses, each empty, or listing two literals $u^-$ and $v^+$ of atoms
+on $H$, or listing the four literals $u_1^+$, $u_2^+$, $v_1^-$ and $v_2^-$,
+for fixed atoms $u_1$, $u_2$, $v_1$ and $v_2$ on $H$; let $k_0$ and $k$ be
+the numbers of its clauses with no and with four literals, $\Lambda$, $g$
+and $h$ as before Proposition~\ref{one-partner:two-classes}, and
+\begin{leftdisplay}
+&\chi := \det(I - z\Lambda)^{-1}, \qquad a := kzg, \qquad b := kzh,
+  \qquad P := a + b, \qquad R := ab,\\
+&T_q := \sum_{j = 0}^q \binom{q}{j}^2 a^{q - j} b^j \qquad (q \geq 0).
+\end{leftdisplay}
+Then $T_q = \sum_{i} \binom{q}{2i} \binom{2i}{i} R^i P^{q - 2i}$, $P^q
+\leq T_q \leq 2^q P^q$ coefficient by coefficient, and
+\begin{leftdisplay}
+&\exp\Psi(z, t) = e^{k_0 z/t}\, \chi \sum_{q \geq 0} q!\, t^q\, T_q.
+\end{leftdisplay}
+So $k_0$, $\chi$, $P$ and $R$ determine $\Psi$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Use the $b_n(t)$ of the paragraph before
+Remark~\ref{one-partner:spines}. In an interaction counted by $b_n(t)$,
+follow the link from a literal $u^+$ to a literal $u^-$, and, if that
+belongs to a clause with the two literals $u^-$ and $v^+$, go on from
+$v^+$. So the instances with two literals form cycles, and chains from a
+positive literal of an instance with four literals to a negative literal
+of one. A chain from $u^+$ to $v^-$ through $m$ instances passes the atoms
+$u = w_0, w_1, \ldots, w_m = v$, so it has $(\Lambda^m)_{uv}$ choices of
+clauses. Sorting the instances $1, \ldots, n$ into the empty ones, those
+on cycles and the others, and multiplying exponential generating
+functions gives the display. Indeed, an empty instance has $k_0$ choices
+of clause, no link, and the factor $t^{-1}$. A cycle through $m$ instances
+has $m$ links, $(m - 1)!$ cyclic orders and $\operatorname{tr}(\Lambda^m)$
+choices of clauses, so the sets of cycles give $\exp\sum_{m \geq 1}
+\operatorname{tr}(\Lambda^m)\, z^m/m = \chi$, as triangularising $\Lambda$
+shows. An ordered chain of $m$ instances from $u^+$ to $v^-$ gives $z^m
+(\Lambda^m)_{uv}$, so the chains from $u^+$ to $v^-$ give $\Xi_{uv}$.
+Finally, $q$ instances with four literals, with $k$ choices of clause
+each, have $q$ occurrences at each of the four positions of the clause,
+whether or not its atoms coincide. A bijection from the $2q$ positive
+occurrences to the $2q$ negative ones that sends $j$ occurrences at the
+first position to the fourth position sends the other $q - j$ to the
+third, and so $j$ occurrences at the second position to the third and $q
+- j$ to the fourth; there are $\binom{q}{j}^4 (j!)^2 ((q - j)!)^2 =
+(q!)^2 \binom{q}{j}^2$ of them, and the chains along one of them give
+$\Xi_{u_1 v_1}^{q - j}\, \Xi_{u_1 v_2}^j\, \Xi_{u_2 v_1}^j\, \Xi_{u_2
+v_2}^{q - j} = g^{q - j} h^j$. These parts have $q$ more links than
+instances, and $(kz)^q/q! \cdot (q!)^2\, t^q \sum_j \binom{q}{j}^2 g^{q -
+j} h^j = q!\, t^q\, T_q$.
+
+For indeterminates $\alpha$ and $\beta$, the constant term in $\omega$ of
+\begin{leftdisplay}
+&(\alpha + \beta\omega)^q (\alpha + \beta/\omega)^q = \bigl(\alpha^2 +
+  \beta^2 + \alpha\beta(\omega + 1/\omega)\bigr)^q
+\end{leftdisplay}
+is $\sum_j \binom{q}{j}^2 \alpha^{2(q-j)} \beta^{2j}$, and also $\sum_i
+\binom{q}{2i} \binom{2i}{i} (\alpha\beta)^{2i} (\alpha^2 + \beta^2)^{q -
+2i}$; with $\alpha^2 = a$ and $\beta^2 = b$ this is the first identity, of
+polynomials in $a$ and $b$.
+As $a$ and $b$ have nonnegative coefficients and $1 \leq \binom{q}{j}
+\leq 2^q$, comparing $T_q$ with $P^q = \sum_j \binom{q}{j} a^{q-j} b^j$
+gives the bounds.
+\end{proof}
+
 \paragraph{Proof of Proposition~\ref{one-partner:two-classes}.}
 The programmes have finitely many clauses, so their closed classes are
-finitely many in each degree. For a ground programme $X$, let $b_n(t)$ be
-the sum of $t^{E - n}$ over the closed interactions over $X$ with the
-instances $1, \ldots, n$, connected or not, whose links join complementary
-literals on $H$, where $E$ is the number of links; and $b_0(t) := 1$. Such
-an interaction is solvable, as $X$ is ground, so its connected components
-are accepted on $H$ and represent closed classes; and a closed class
-$\delta$ of degree $n$ has $n!/|\Aut(\delta)|$ members with the instances
-$1, \ldots, n$. Sorting the interactions by the component of the instance
-$1$, as in the proof of Proposition~\ref{prop:closed-classes}(3),
-\begin{leftdisplay}
-&\sum_{n \geq 0} b_n(t)\, \frac{z^n}{n!} = \exp \Psi(z, t).
-\end{leftdisplay}
-So the weights of the closed classes determine $b_n(1)$ for every $n$, and
-the $b_n(t)$ determine $\Psi$. Primes mark the quantities of $Y$.
+finitely many in each degree, and we use the $b_n(t)$ of the paragraph
+before Remark~\ref{one-partner:spines}: the weights of the closed classes
+determine $b_n(1)$ for every $n$, and the $b_n(t)$ determine $\Psi$.
+Primes mark the quantities of $Y$.
 
 \emph{The first class: counting.} Let $a$ be the atom of the clauses of
 $X$, $k_j$ the number of its clauses with $j$ literals $a^+$, and $P(x) :=
@@ -1421,199 +1982,276 @@ $\hat P'$ and with $F(u) := e^{p_1/u} u^{-s_0}$, give
 against $\vartheta_n = \vartheta'_n$. So $P = P'$: for each $j$, $X$ and
 $Y$ have the same number $k_j$ of clauses with $2j$ literals.
 
-\emph{The second class: counting.} Let $k$ and $k_0$ be the numbers of
-clauses of $X$ with four and with no literals, and, for atoms $u$ and $v$
-of $X$, let $\Lambda_{uv}$ be the number of its clauses with two literals
-$u^-$ and $v^+$, so that $\Lambda$ is a square matrix indexed by the atoms
-of $X$. If $k = 0$, every instance has $0$ or $2$ literals, so a closed
-connected interaction is an empty instance or a cycle, of rank $0$ or $1$,
-and Proposition~\ref{prop:weights-decide}(3d) applies; likewise if $k' =
-0$. So let $k \geq 1$, with the atoms $a$ and $b$. In an interaction
-counted by $b_n(t)$, follow the link from a literal $u^+$ to a literal
-$u^-$, and, if that belongs to a clause with the two literals $u^-$ and
-$v^+$, go on from $v^+$. So the instances with two literals form cycles,
-and chains from a positive literal of an instance with four literals to a
-negative literal of one. A chain from $u^+$ to $v^-$ through $m$ instances
-passes the atoms $u = u_0, u_1, \ldots, u_m = v$, so it has
-$(\Lambda^m)_{uv}$ choices of clauses. Let
+\emph{The second class: counting.} Let $k_0$, $k$, $\Lambda$, $\chi$, $g$,
+$h$, $a$, $b$, $P$, $R$ and $T_q$ be as in Lemma~\ref{one-partner:chains},
+for the atoms $u_1$, $u_2$, $v_1$ and $v_2$ of the class; they are rational
+functions of $z$, analytic at $0$, and $\chi - 1$, $a$, $b$, $P$, $R$ and
+the $T_q$ have nonnegative coefficients. A closed connected interaction of
+rank $0$ is a tree whose instances have $0$, $2$ or $4$ literals, so it has
+no leaf and is one empty instance; by
+Proposition~\ref{prop:weights-decide}(1), $k_0 = k'_0$. So, by
+Lemma~\ref{one-partner:chains}, the series
 \begin{leftdisplay}
-&\Xi := (I - z\Lambda)^{-1} = \sum_{m \geq 0} z^m \Lambda^m, \qquad \chi
-  := \det(I - z\Lambda)^{-1},\\
-&g := \Xi_{aa}\Xi_{bb}, \qquad h := \Xi_{ab}\Xi_{ba}, \qquad \Theta_q(g,
-  h) := \sum_{j = 0}^q \binom{q}{j}^2 g^{q - j} h^j.
+&\mathcal{B}(z) := e^{-k_0 z} \exp\Psi(z, 1) = \chi \sum_{q \geq 0} q!\,
+  T_q,
 \end{leftdisplay}
-Sorting the instances $1, \ldots, n$ into the empty ones, those on cycles
-and the others, and multiplying exponential generating functions,
-\begin{leftdisplay}
-&\exp\Psi(z, t) = e^{k_0 z/t}\, \chi \sum_{q \geq 0} q!\, (kzt)^q\,
-  \Theta_q(g, h).
-\end{leftdisplay}
-Indeed, an empty instance has $k_0$ choices of clause and no link. A cycle
-through $m$ instances has $m$ links, $(m - 1)!$ cyclic orders and
-$\operatorname{tr}(\Lambda^m)$ choices of clauses, so the sets of cycles
-give $\exp\sum_{m \geq 1} \operatorname{tr}(\Lambda^m)\, z^m/m = \chi$, as
-triangularising $\Lambda$ shows. An ordered chain of $m$ instances from
-$u^+$ to $v^-$ gives $z^m (\Lambda^m)_{uv}$, so the chains from $u^+$ to
-$v^-$ give $\Xi_{uv}$. Finally, $q$ instances with four literals, with $k$
-choices of clause each, have $q$ literals $a^+$, $q$ literals $b^+$ and as
-many negative ones; a bijection from the positive to the negative ones that
-sends $j$ literals $a^+$ to literals $b^-$ also sends $j$ literals $b^+$ to
-literals $a^-$; there are $(q!)^2 \binom{q}{j}^2$ such bijections, the
-chains along them give $\Xi_{aa}^{q-j}\Xi_{ab}^j\Xi_{ba}^j\Xi_{bb}^{q-j} =
-g^{q-j}h^j$, and these parts have $q$ more links than instances.
+with the coefficients $\mathcal{B}_n$, is the same for $X$ and $Y$; and it
+suffices to show that $\chi = \chi'$, $P = P'$ and $R = R'$, as
+Lemma~\ref{one-partner:chains} then gives $\Psi = \Psi'$, and
+Remark~\ref{one-partner:rank-weights} concludes.
 
-\emph{The second class: a kernel.} As $g(0) = 1$ and $h = z^2
-\Lambda_{ab}\Lambda_{ba} + O(z^3)$, the series
+\emph{The second class: orders.} If $P = 0$, then $a = b = 0$, $T_q = 0$
+for $q \geq 1$, and $\mathcal{B} = \chi$, whose coefficients are at most
+$C c^n$ for constants $C$ and $c$, as $\chi$ is analytic at $0$. Otherwise
+let $m \geq 1$ be the order of $P$, the least exponent of $z$ with a
+nonzero coefficient, and $\gamma \geq 1$ that coefficient. As $T_q \geq
+P^q$ and $\chi \geq 1$ coefficient by coefficient, $\mathcal{B}_{mq} \geq
+q!\, \gamma^q \geq q!$. As $T_q \leq 2^q P^q$, $T_q$ has no term below
+$z^{mq}$; choosing $r > 0$ with $\chi$ and $P$ analytic on $|z| \leq r$
+and $2P(r) \leq 1$, and bounding each coefficient of a series with
+nonnegative coefficients by its value at $r$ divided by the power of $r$,
 \begin{leftdisplay}
-&\Delta := (g - h)^{-1}, \qquad U := (g + h)\, \Delta^2, \qquad Q := gh\,
-  \Delta^4,\\
-&\chi_0 := \chi\, \Delta, \qquad w := Q/(kz)^2
+&\mathcal{B}_n \leq \sum_{q \leq n/m} q!\, \chi(r)\, \bigl(2P(r)\bigr)^q\,
+  r^{-n} \leq \bigl(\lfloor n/m \rfloor + 1\bigr)!\, \chi(r)\, r^{-n}.
 \end{leftdisplay}
-are rational functions of $z$, analytic at $0$, with $\Delta(0) = U(0) =
-\chi_0(0) = 1$, $Q(0) = 0$ and $w(0) = \Lambda_{ab}\Lambda_{ba}/k^2 \geq
-0$; and $U^2 - 4Q = \Delta^2$. For indeterminates $\alpha$ and $\beta$,
-the constant term in $\omega$ of $(\alpha + \beta\omega)^q (\alpha +
-\beta/\omega)^q = (\alpha^2 + \beta^2 + \alpha\beta(\omega + 1/\omega))^q$
-shows that $\Theta_q(\alpha^2, \beta^2) = \sum_i \binom{q}{2i}
-\binom{2i}{i} (\alpha\beta)^{2i} (\alpha^2 + \beta^2)^{q - 2i}$; so
-$\Theta_q(g, h) = \sum_i \binom{q}{2i} \binom{2i}{i} (gh)^i (g + h)^{q -
-2i}$, an identity of polynomials in $g$ and $h$, and, by the binomial
-series $\sum_m \binom{2i + m}{m} x^m = (1 - x)^{-2i-1}$ and
-$\sum_i \binom{2i}{i} x^i = (1 - 4x)^{-1/2}$,
-\begin{leftdisplay}
-\sum_{q \geq 0} \Theta_q(g, h)\, y^q
-  &= \sum_{i \geq 0} \binom{2i}{i} (gh y^2)^i \bigl(1 - (g + h)y
-  \bigr)^{-2i-1}\\
-  &= \bigl((1 - (g + h)y)^2 - 4gh y^2\bigr)^{-1/2} = \Delta\, \bigl((U -
-  y)^2 - 4Q\bigr)^{-1/2},
-\end{leftdisplay}
-as series in $y$, the powers $-1/2$ having the constant terms $1$ and
-$\Delta^{-1}$. Let
-\begin{leftdisplay}
-&\mathcal{K}(z, y) := \sum_{j \geq 0} \binom{2j}{j}\, Q^j\, (U -
-  y)^{-2j-1} = \sum_{q \geq 0} \mathcal{K}_q(z)\, y^q,
-\end{leftdisplay}
-which squares to $((U - y)^2 - 4Q)^{-1}$ and has the constant term
-$U^{-1}(1 - 4Q/U^2)^{-1/2} = \Delta^{-1}$. So $\chi\sum_q \Theta_q(g, h)\,
-y^q = \chi_0 \mathcal{K}$, and
-\begin{leftdisplay}
-&\exp\Psi(z, t) = e^{k_0 z/t}\, \chi_0 \sum_{q \geq 0} q!\, (kzt)^q\,
-  \mathcal{K}_q(z).
-\end{leftdisplay}
-Hence $k_0$, $k$, $\chi_0$, $U$ and $Q$ determine $\Psi$.
+So $P = 0$ exactly when $P' = 0$, and then $\chi = \mathcal{B} = \chi'$ and
+$R = 0 = R'$. Otherwise $m = m'$: if, say, $m < m'$, then $\mathcal{B}_{mq} \geq
+q!$, while $\mathcal{B}'_{mq} \leq (\lfloor mq/m' \rfloor + 1)!\,
+\chi'(r')\, r'^{-mq}$, and $q!/(\lfloor mq/m' \rfloor + 1)! \geq (\lceil
+q/(m + 1) \rceil - 1)!$ grows faster than every exponential in $q$.
 
-\emph{The second class: a Laplace integral.} Suppose now that the closed
-classes have the same weights. A closed connected interaction of rank $0$
-is a tree whose instances have $0$, $2$ or $4$ literals, so it has no leaf
-and is one empty instance; by Proposition~\ref{prop:weights-decide}(1),
-$k_0 = k'_0$. So the formal series $\mathcal{B}(z) := e^{-k_0 z}
-\exp\Psi(z, 1) = \chi_0 \sum_q q!\, (kz)^q \mathcal{K}_q$, with the
-coefficients $\mathcal{B}_n$, is the same for $X$ and $Y$. Let
-$\varepsilon := \frac12 \sin(\pi/8)$, and choose $r_0 \in (0, 1)$ such
-that, on the disc $|z| \leq r_0$, $\chi_0$, $U$ and $Q$ have no pole,
-$|\chi_0 - 1| \leq 1/2$, $|U - 1| \leq \varepsilon/8$ and $|Q| \leq
-\varepsilon^2/64$, for $X$ and for $Y$; so $|\chi_0| \leq 3/2$ there.
-Where $|z| < r_0$ and $|y - 1| > \varepsilon/2$, $|U - y| > 3\varepsilon/8$
-and $4|Q|/|U - y|^2 < 4/9$, so the series $\mathcal{K}$ converges to an
-analytic function, of modulus at most $5/\varepsilon$, as $\binom{2j}{j}
-\leq 4^j$; by Cauchy's estimates on the circle $|y| = 1/2$,
-$|\mathcal{K}_q(z)| \leq (5/\varepsilon) 2^q$. A half-line $e^{i\psi}[0,
-\infty)$ with $\pi/8 \leq \psi \leq 15\pi/8$ lies at distance at least
-$2\varepsilon$ from $1$. For $z$ in the \emph{sector} of the $z$ with $0 <
-|z| < r_0/4$ and $\pi/8 \leq \arg z \leq 15\pi/8$, let
+\emph{The second class: a kernel.} Let $P \neq 0$, so that $P' \neq 0$
+and $m = m'$. As $a$ and $b$ have
+nonnegative coefficients, neither has a term below $z^m$, so $P = z^m p$
+and $R = z^{2m} \rho$ for rational functions $p$ and $\rho$, analytic at
+$0$, with $p(0) = \gamma$. Let $\alpha_0$ and $\beta_0$ be the coefficients
+of $z^m$ in $a$ and $b$, so that $\alpha_0 + \beta_0 = \gamma$ and
+$\rho(0) = \alpha_0 \beta_0$, and let $D := (a - b)^2$. By
+Lemma~\ref{one-partner:chains} and the binomial series $\sum_j \binom{2i +
+j}{j} x^j = (1 - x)^{-2i-1}$ and $\sum_i \binom{2i}{i} x^i = (1 -
+4x)^{-1/2}$, as series in $y$,
 \begin{leftdisplay}
-&\mathcal{A}(z) := \chi_0(z) \int_0^\infty e^{-s}\, \mathcal{K}(z, kzs)\,
-  ds,
+&\sum_{q \geq 0} T_q\, y^q = \sum_{i \geq 0} \binom{2i}{i} (R y^2)^i (1 -
+  P y)^{-2i-1} = \bigl((1 - P y)^2 - 4R y^2\bigr)^{-1/2}.
 \end{leftdisplay}
-which is analytic inside the sector. For $y$ on the half-line of $z$,
-Taylor's formula along the segment $[0, y]$, with Cauchy's estimates
-$|\partial_y^N \mathcal{K}| \leq N!\, (5/\varepsilon)\, \varepsilon^{-N}$
-on the half-line, gives $|\mathcal{K}(z, y) - \sum_{q < N}
-\mathcal{K}_q(z)\, y^q| \leq (5/\varepsilon) (|y|/\varepsilon)^N$. As
-$\int_0^\infty s^N e^{-s}\, ds = N!$, $\mathcal{A}$ differs from $T_N :=
-\chi_0 \sum_{q < N} q!\, (kz)^q \mathcal{K}_q$ by at most $\frac32
-(5/\varepsilon)\, N!\, (k|z|/\varepsilon)^N$ on the sector. And $T_N$ is
-analytic on $|z| < r_0$, its coefficients of $z^n$ for $n < N$ are the
-$\mathcal{B}_n$, and on $|z| \leq r_0/2$ it is at most $\frac32
-(5/\varepsilon)\, N!\, (1 + kr_0)^N$ in modulus; by Cauchy's estimates, it
-differs from $\sum_{n < N} \mathcal{B}_n z^n$ by at most $3
-(5/\varepsilon)\, N!\, (1 + kr_0)^N (2|z|/r_0)^N$ when $|z| \leq r_0/4$.
-So, for constants $C$ and $c_1$ that serve for $X$ and $Y$,
+With $y = \tau/z^m$, this says that $\kappa_q := T_q/z^{mq}$, a rational
+function analytic at $0$, is the coefficient of $\tau^q$ in $Q_z(\tau)^{-1/2}$,
+where
 \begin{leftdisplay}
-&\Bigl|\mathcal{A}(z) - \sum_{n < N} \mathcal{B}_n z^n\Bigr| \leq C\,
-  c_1^N N!\, |z|^N \qquad (N \geq 0,\ z \text{ in the sector}).
+&Q_z(\tau) := (1 - p\tau)^2 - 4\rho\tau^2 = 1 - 2p\tau + (D/z^{2m})\,
+  \tau^2.
 \end{leftdisplay}
-With $N := \lfloor 1/(e c_1|z|) \rfloor$ and $N! \leq N^N$,
-$|\mathcal{A}(z) - \mathcal{A}'(z)| \leq 2C (N c_1|z|)^N \leq 2Ce\,
-e^{-1/(e c_1|z|)}$ on the sector. For $\operatorname{Re}\zeta > 4/r_0$, the
-point $-1/\zeta$ lies inside the sector, with $\pi/2 < \arg(-1/\zeta) <
-3\pi/2$; so Lemma~\ref{one-partner:exp-small}, applied to $\Phi(\zeta) :=
-\mathcal{A}(-1/\zeta) - \mathcal{A}'(-1/\zeta)$ on the half-plane
-$\operatorname{Re}\zeta \geq 4/r_0 + 1$, where $|\Phi(\zeta)| \leq 2Ce\,
-e^{-|\zeta|/(e c_1)}$, gives $\mathcal{A} =
-\mathcal{A}'$ near the negative real half-line, and hence inside the whole
-sector, by analytic continuation.
+At $z = 0$, $Q_0(\tau) = (1 - (\sqrt{\alpha_0} + \sqrt{\beta_0})^2 \tau)
+(1 - (\sqrt{\alpha_0} - \sqrt{\beta_0})^2 \tau)$. If $g = h$, then $a = b$,
+$D = 0$, and $Q_z$ has the one zero $1/(2p(z))$, which tends to
+$1/(2\gamma)$ as $z \to 0$. If $g \neq h$, then, as the programme is not
+near-diagonal, $a$ and $b$ are not both nonzero with the same lowest term,
+so $\alpha_0 \neq \beta_0$; then $D$ has the order $2m$, the
+coefficient $D/z^{2m}$ of $\tau^2$ is $(\alpha_0 - \beta_0)^2 \neq 0$ at
+$z = 0$, and the two zeros of $Q_z$ tend to the positive numbers
+$(\sqrt{\alpha_0} \pm \sqrt{\beta_0})^{-2}$. Choose $c_1 > 0$ and $r_0 \in
+(0, 1)$, for $X$ and for $Y$, such that on the disc $|z| \leq r_0$ the
+functions $\chi$, $a$ and $b$ have no pole, $|p| \geq \gamma/2$, and, if
+$g \neq h$, $a - b$ vanishes only at $0$ and $|D/z^{2m}| \geq (\alpha_0 -
+\beta_0)^2/2$; and such that the zeros of $Q_z$ lie in the closed region
+$\Omega_c$ of the $\tau$ with $|\arg\tau| \leq \pi/16$ and $|\tau| \geq
+c_1$. Its complement $\Omega$ contains the segment from $0$ to each of its
+points, so $\kappa(z,
+\tau) := Q_z(\tau)^{-1/2}$, with $\kappa(z, 0) = 1$, is analytic on
+$\Omega$, and equals $\sum_q \kappa_q(z)\, \tau^q$ for $|\tau| < c_1$. Let
+$\varepsilon := \frac12 c_1 \sin(\pi/16)$; every point of a half-line
+$e^{i\psi}[0, \infty)$ with $\pi/8 \leq |\psi| \leq \pi$ lies at distance
+at least $\varepsilon$ from $\Omega_c$. As $Q_z$ is a coefficient of
+modulus at least $\gamma$ or $(\alpha_0 - \beta_0)^2/2$ times one or two
+factors $\tau - \tau_i$ with $\tau_i \in \Omega_c$, there is a constant $M$
+with $|\kappa(z, \tau)| \leq M$ whenever $|z| \leq r_0$ and $\tau$ lies at
+distance at least $\varepsilon/2$ from $\Omega_c$. By Cauchy's estimates on
+the circle $|\tau| = c_1/2$, $|\kappa_q(z)| \leq M (2/c_1)^q$; shrinking
+$r_0$ so that $2r_0^m \leq c_1$, $|T_q(z)| = |\kappa_q(z)\, z^{mq}| \leq
+M$ on $|z| \leq r_0$.
 
-\emph{The second class: the jump.} With $y = kzs$, $\mathcal{A}(z)$ is
-$\chi_0(z)/(kz)$ times the integral of $e^{-y/(kz)} \mathcal{K}(z, y)$ along
-the half-line of $z$. For $\pi/8 \leq \psi \leq 15\pi/8$, let
-$\mathcal{A}_\psi(z)$ be the same integral along $e^{i\psi}[0, \infty)$, an
-analytic function where $0 < |z| < r_0/4$ and $|\arg z - \psi| < \pi/2$. By
-Cauchy's theorem, $\mathcal{A}_\psi(z) = \mathcal{A}(z)$ for the $z$ in the
-sector with $|\arg z - \psi| < \pi/2$, both arguments taken in $[\pi/8,
-15\pi/8]$: no point with $|y - 1| \leq \varepsilon/2$ lies between the two
-half-lines,
-and $e^{-y/(kz)}$ decays between them. So $\mathcal{A}_{\pi/4}$ continues
-$\mathcal{A}$ across the positive real half-line from above, and
-$\mathcal{A}_{7\pi/4}$ from below, and both agree for $X$ and $Y$, by
+\emph{The second class: a Laplace integral.} Let $S$ be the sector of the
+$z$ with $0 < |z| < r_0/4$ and $\pi/(8m) \leq \arg z \leq 15\pi/(8m)$, and
+$\bar S$ its mirror image under complex conjugation. For $z \in S \cup \bar
+S$, the half-line $z^m [0, \infty)$ has an argument $\psi$ with $\pi/8 \leq
+|\psi| \leq \pi$, and
+\begin{leftdisplay}
+&\mathcal{A}(z) := \chi(z) \int_0^\infty e^{-s}\, \kappa(z, z^m s)\, ds
+\end{leftdisplay}
+is analytic inside $S \cup \bar S$. For $\tau$ on that half-line, the
+circles of radius $\varepsilon/2$ about the points of the segment $[0,
+\tau]$ lie where $|\kappa| \leq M$, so Cauchy's estimates give
+$|\partial_\tau^N \kappa| \leq N!\, M\, (2/\varepsilon)^N$ on the segment,
+and Taylor's formula gives $|\kappa(z, \tau) - \sum_{q < N} \kappa_q(z)\,
+\tau^q| \leq M (2|\tau|/\varepsilon)^N$. As $\int_0^\infty s^N e^{-s}\, ds
+= N!$, $\mathcal{A}(z)$ differs from $\mathcal{T}_N := \chi \sum_{q < N}
+q!\, T_q$ by at most $\chi_{\max} M\, N!\, (2|z|^m/\varepsilon)^N$, where
+$\chi_{\max}$ bounds $|\chi|$ on $|z| \leq r_0$. And $\mathcal{T}_N$ is
+analytic on $|z| \leq r_0$, of modulus at most $\chi_{\max} M\, N!$ there,
+and its coefficients of $z^n$ for $n < mN$ are the $\mathcal{B}_n$; by
+Cauchy's estimates on the circle $|z| = r_0/2$, it differs from $\sum_{n <
+mN} \mathcal{B}_n z^n$ by at most $2\chi_{\max} M\, N!\, (2|z|/r_0)^{mN}$
+when $|z| \leq r_0/4$. So, for constants $C$ and $c$ that serve for $X$ and
+$Y$,
+\begin{leftdisplay}
+&\Bigl|\mathcal{A}(z) - \sum_{n < mN} \mathcal{B}_n z^n\Bigr| \leq C\, c^N
+  N!\, |z|^{mN} \qquad (N \geq 0,\ z \in S \cup \bar S).
+\end{leftdisplay}
+With $N := \lfloor 1/(e c|z|^m) \rfloor$ and $N! \leq N^N$,
+$|\mathcal{A}(z) - \mathcal{A}'(z)| \leq 2C (N c|z|^m)^N \leq 2Ce\,
+e^{-1/(e c|z|^m)}$. For $\operatorname{Re}\zeta > 0$, let $z(\zeta)$ be the
+point with $z(\zeta)^m = -1/\zeta$ and $\pi/(2m) < \arg z(\zeta) <
+3\pi/(2m)$, an analytic function of $\zeta$, which lies inside $S$ when
+$\operatorname{Re}\zeta \geq (4/r_0)^m + 1$. So
+Lemma~\ref{one-partner:exp-small}, applied to $\Phi(\zeta) :=
+\mathcal{A}(z(\zeta)) - \mathcal{A}'(z(\zeta))$ on that half-plane, where
+$|\Phi(\zeta)| \leq 2Ce\, e^{-|\zeta|/(e c)}$, gives $\mathcal{A} =
+\mathcal{A}'$ near the half-line $\arg z = \pi/m$, and hence inside $S$, by
+analytic continuation. The series involved have real coefficients, so
+$\mathcal{A}(\bar z)$ is the conjugate of $\mathcal{A}(z)$, and
+$\mathcal{A} = \mathcal{A}'$ inside $\bar S$ as well.
+
+\emph{The second class: the jump.} With $\tau = z^m s$, $\mathcal{A}(z)$ is
+$\chi(z)\, z^{-m}$ times the integral of $e^{-\tau/z^m} \kappa(z, \tau)$
+along the half-line $z^m [0, \infty)$. For $\psi = \pm\pi/4$, let
+$\mathcal{A}_\psi(z)$ be the same expression with the integral along
+$e^{i\psi}[0, \infty)$, an analytic function where $0 < |z| < r_0/4$ and
+$|m \arg z - \psi| < \pi/2$. By Cauchy's theorem, $\mathcal{A}_{\pi/4}(z)
+= \mathcal{A}(z)$ for the $z \in S$ with $m \arg z < 3\pi/4$: no point of
+$\Omega_c$ lies between the two half-lines, where $\kappa$ is bounded and
+the exponential decays. So $\mathcal{A}_{\pi/4}$ continues $\mathcal{A}$
+from $S$ across the positive real half-line, and likewise
+$\mathcal{A}_{-\pi/4}$ from $\bar S$, and both agree for $X$ and $Y$, by
 analytic continuation. For $0 < x < r_0/4$, the difference
 \begin{leftdisplay}
-&J(x) := \mathcal{A}_{\pi/4}(x) - \mathcal{A}_{7\pi/4}(x)
+&J(x) := \mathcal{A}_{\pi/4}(x) - \mathcal{A}_{-\pi/4}(x)
 \end{leftdisplay}
-is $\chi_0(x)/(kx)$ times the integral of $e^{-y/(kx)}\mathcal{K}(x, y)$
-out along the half-line of argument $\pi/4$ and back along that of
-argument $-\pi/4$, a clockwise path. By Cauchy's theorem, the path can be
-replaced by the clockwise circle $|y - U(x)| = \varepsilon$, which encloses
-the points with $|y - 1| \leq \varepsilon/2$. On that circle the series
-$\mathcal{K}$ converges uniformly, and the clockwise integral of
-$e^{-y/(kx)} (U - y)^{-2j-1}$ is $2\pi i\, e^{-U/(kx)} (kx)^{-2j}/(2j)!$,
-by residues; as $\binom{2j}{j}/(2j)! = 1/(j!)^2$,
-\begin{leftdisplay}
-&J(x) = \frac{2\pi i\, \chi_0(x)}{kx}\, e^{-U(x)/(kx)}\, f(w(x)),
-\end{leftdisplay}
-with $f$ as in Lemma~\ref{one-partner:rigid}, and $J = J'$.
+is $\chi(x)$ times the integral of $e^{-s} G(s)$, where $G(s) := \kappa(x,
+x^m s)$, out along the half-line of argument $\pi/4$ and back along that of
+argument $-\pi/4$, a path that goes clockwise around the $s$ with $x^m s \in
+\Omega_c$. Here $P$, $R$, $D$ and $\chi$, at $x$, are real, with $P > 0$ and
+$R \geq 0$, and $G(s)^{-2} = 1 - 2Ps + Ds^2$.
 
-\emph{The second class: rigidity.} Let $\lambda_{ab} := \Lambda_{aa} +
-\Lambda_{bb}$. As $g = 1 + \lambda_{ab} z + O(z^2)$ and $h = O(z^2)$, $U =
-1 - \lambda_{ab} z + O(z^2)$, and, as $x \to 0$ with $x > 0$,
+If $g \neq h$, then $D > 0$, and, with $\varphi := P/D$ and $\omega :=
+R/D^2 \geq 0$, $1 - 2Ps + Ds^2 = D\, ((s - \varphi)^2 - 4\omega)$, whose
+zeros $s_\pm := \varphi \pm 2\sqrt\omega$ are real; they lie in
+$x^{-m}\Omega_c$, with the segment between them. Off that segment $G$
+continues analytically, as a loop around the segment changes the signs of
+both $(s - s_-)^{1/2}$ and $(s - s_+)^{1/2}$; and the path can be replaced
+by a clockwise circle $|s - \varphi| = r$ with $r > 2\sqrt\omega$, as the
+exponential decays between the two half-lines. Outside the disc $|s - \varphi| \leq
+2\sqrt\omega$,
 \begin{leftdisplay}
-&\frac{kx}{2\pi i}\, e^{1/(kx)}\, J(x) = \chi_0(x)\, e^{(1 - U(x))/(kx)}
-  f(w(x)) \to e^{\lambda_{ab}/k} f(w(0)),
+&G(s) = -D^{-1/2} F(s), \qquad F(s) := \sum_{j \geq 0} \binom{2j}{j}\,
+  \omega^j (s - \varphi)^{-2j-1},
 \end{leftdisplay}
-which is positive, as $w(0) \geq 0$. If $k < k'$, then $J(x)/J'(x)$ would
-tend to $0$, and if $k > k'$, then $J'(x)/J(x)$ would; so $k = k'$. Then $J
-= J'$ reads $\rho\, e^{-\varphi} f(w) = f(w')$ on $(0, r_0/4)$, with the
-rational functions $\rho := \chi_0/\chi'_0$ and $\varphi := (U - U')/(kz)$,
-which are analytic at $0$, with $\rho(0) = 1$ and $\varphi(0) =
-(\lambda'_{ab} - \lambda_{ab})/k$, a real number. By
-Lemma~\ref{one-partner:rigid}, as $f(w(0)) \geq 1$, either $w$ and $w'$ are
-not constant, $w = w'$ and $\rho = e^\varphi$ is constant, hence $\rho =
-1$ and $\varphi = 0$, as $\varphi(0)$ is real; or $w$ and $w'$ are
-constant, $\varphi$ and $\rho$ are constant, and $\rho = \rho(0) = 1$. In
-the second case $\chi_0 = \chi'_0$, and, as $\chi = 1 +
-(\operatorname{tr}\Lambda) z + O(z^2)$ and $\Delta = 1 - \lambda_{ab} z +
-O(z^2)$,
+with $D^{1/2} > 0$, as the two sides have equal squares and are positive
+for large negative $s$, where $G$ continues $G(0) = 1$ through positive
+values. The clockwise integral of $e^{-s} (s - \varphi)^{-2j-1}$ is $-2\pi
+i\, e^{-\varphi}/(2j)!$, by residues; as $\binom{2j}{j}/(2j)! = 1/(j!)^2$,
 \begin{leftdisplay}
-&\chi_0 = 1 + (\operatorname{tr}\Lambda - \lambda_{ab})\, z + O(z^2).
+&J(x) = 2\pi i\, \chi(x)\, D(x)^{-1/2}\, e^{-\varphi(x)}\, f(\omega(x)),
 \end{leftdisplay}
-A closed class of degree $1$ is one instance with its literals linked among
-themselves, with a trivial group, so the weight in degree $1$ is $k_0 + k +
-\operatorname{tr}\Lambda$; as $k_0 = k'_0$ and $k = k'$, this gives
-$\operatorname{tr}\Lambda = \operatorname{tr}\Lambda'$, then $\lambda_{ab} =
-\lambda'_{ab}$, and $\varphi = \varphi(0) = 0$; and $f(w) = f(w')$ gives $w
-= w'$, as $f$ is increasing on $[0, \infty)$. In both cases $\chi_0 =
-\chi'_0$, $U = U'$ and $Q = Q'$, so $\Psi = \Psi'$ by the closed form
-above, and Remark~\ref{one-partner:rank-weights} concludes.
+with $f$ as in Lemma~\ref{one-partner:rigid}. If $g = h$, then $G(s) = (1 -
+2Ps)^{-1/2}$, analytic off the half-line $[s_0, \infty)$ with $s_0 :=
+1/(2P)$, where its values from above and from below are $\pm i\, (2Ps -
+1)^{-1/2}$; flattening the path onto that half-line,
+\begin{leftdisplay}
+&J(x) = 2i\, \chi(x) \int_{s_0}^\infty \frac{e^{-s}\, ds}{\sqrt{2Ps - 1}}
+  = 2i\sqrt\pi\, \chi(x)\, \bigl(2P(x)\bigr)^{-1/2}\, e^{-1/(2P(x))}.
+\end{leftdisplay}
+
+\emph{The second class: rigidity.} Primes mark the quantities of $Y$, and
+$J = J'$ on $(0, r_0/4)$. When $g \neq h$, $a - b$ has no zero on $(0,
+r_0/4)$; let $\sqrt D$ be the one of $a - b$ and $b - a$ that is positive
+there. Then $\chi/\sqrt D$, $\varphi = P/D$ and $\omega = R/D^2$ are
+rational functions without poles on $(0, r_0/4)$, $\varphi$ has a pole of
+order $m$ at $0$, and $\varphi^2 - 4\omega = 1/D$.
+
+\emph{Case $g \neq h$ and $g' \neq h'$.} Then $J = J'$ reads $\sigma\,
+e^{-(\varphi - \varphi')} f(\omega) = f(\omega')$, with the rational
+function $\sigma := (\chi/\sqrt D)/(\chi'/\sqrt{D'})$. By
+Lemma~\ref{one-partner:rigid}(1), $\omega$ and $\omega'$ are both constant
+or both not. If they are not, Lemma~\ref{one-partner:rigid}(3) gives
+$\omega = \omega'$, a real constant $c := \varphi - \varphi'$, and
+$\chi'/\sqrt{D'} = e^{-c} \chi/\sqrt D$. Then the series $F$ of $Y$ at $s$
+is that of $X$ at $s + c$, so $\chi'(x)\, G'(s) = e^{-c} \chi(x)\, G(s +
+c)$, and $\mathcal{A}'_{\pi/4}(x)$ is $\chi(x)$ times the integral of
+$e^{-u} G(u)$ along the half-line $c + e^{i\pi/4}[0, \infty)$; once $x$ is
+so small that $s_- > |c|$, Cauchy's theorem moves that half-line to
+$e^{i\pi/4}[0, \infty)$, and
+\begin{leftdisplay}
+&\mathcal{A}_{\pi/4}(x) - \mathcal{A}'_{\pi/4}(x) = \chi(x) \int_0^c
+  e^{-u}\, G(u)\, du.
+\end{leftdisplay}
+The left side is $0$, while the right side tends to $1 - e^{-c}$ as $x \to
+0$, since $\chi(x) \to 1$, and $G \to 1$ uniformly between $0$ and $c$ as
+$P(x)$ and $D(x)$ tend to $0$; so $c = 0$. If $\omega$ and $\omega'$ are
+constant, then $\omega \geq 0$, $f(\omega) \geq 1$, and
+Lemma~\ref{one-partner:rigid}(2) gives constants $c := \varphi - \varphi'$
+and $\lambda > 0$ with $\chi'/\sqrt{D'} = \lambda\, \chi/\sqrt D$. On the
+half-line $\arg z = \pi/m$, where $z^m < 0$, $z^m \varphi(z)$ tends to
+$\gamma/(\alpha_0 - \beta_0)^2 > 0$ as $z \to 0$, so $\varphi(z)$ tends to
+infinity within the left half-plane. For such $z$, $\kappa(z, z^m s) =
+-D^{-1/2} F(s)$ for $s \geq 0$, with $D^{-1/2} := 1/\sqrt D$ and $F$ as
+above at $z$: the two sides are analytic near $[0, \infty)$, have equal
+squares, and agree at $s = 0$, where $F(0) = -\varphi^{-1} (1 -
+4\omega/\varphi^2)^{-1/2} = -\varphi^{-1} P/\sqrt D = -\sqrt D$, as $1 -
+4\omega/\varphi^2 = (a - b)^2/P^2$ and $\sqrt D/P$ is close to $|\alpha_0 -
+\beta_0|/\gamma > 0$. So $\mathcal{A} = -(\chi/\sqrt D)\, L_\omega(\varphi)$
+there, with
+\begin{leftdisplay}
+L_\omega(\varphi) &:= \int_0^\infty e^{-s} \sum_{j \geq 0}
+  \binom{2j}{j}\, \omega^j (s - \varphi)^{-2j-1}\, ds\\
+  &= -\frac{1}{\varphi} - \frac{1}{\varphi^2} - \frac{2 +
+  2\omega}{\varphi^3} + O\bigl(|\varphi|^{-4}\bigr)
+\end{leftdisplay}
+as $\varphi$ tends to infinity in the left half-plane, where $|s - \varphi|
+\geq |\varphi|$: the term $j = 0$ gives $-\sum_{n < 3} n!/\varphi^{n+1} +
+O(|\varphi|^{-4})$, the term $j = 1$ gives $-2\omega/\varphi^3 +
+O(|\varphi|^{-4})$, and the others $O(|\varphi|^{-5})$. Now $\mathcal{A} =
+\mathcal{A}'$ gives $L_\omega(\varphi) = \lambda\, L_{\omega'}(\varphi -
+c)$, whose right side is $-\lambda/\varphi - \lambda (1 + c)/\varphi^2 -
+\lambda (2 + 2c + c^2 + 2\omega')/\varphi^3 + O(|\varphi|^{-4})$; comparing
+the coefficients of $1/\varphi$, $1/\varphi^2$ and $1/\varphi^3$ in turn,
+$\lambda = 1$, $c = 0$ and $\omega = \omega'$. In both cases, $\varphi =
+\varphi'$, $\omega = \omega'$ and $\chi/\sqrt D = \chi'/\sqrt{D'}$. Then $D
+= 1/(\varphi^2 - 4\omega) = D'$, so $\sqrt D = \sqrt{D'}$ and $\chi =
+\chi'$, and $P = \varphi D = P'$ and $R = \omega D^2 = R'$.
+
+\emph{Case $g = h$ and $g' = h'$.} Squaring $J = J'$ and dividing by $-2\pi$
+gives $\sigma\, e^{-\phi} f(0) = f(0)$ on $(0, r_0/4)$, with the rational
+functions $\sigma := \chi^2 P'/(\chi'^2 P)$ and $\phi := 1/P - 1/P'$; by
+Lemma~\ref{one-partner:rigid}(2), $\phi$ and $\sigma = e^{\phi}$ are
+constant. As $1/P - 1/P'$ is constant and $m \geq 1$, the coefficients of
+$z^{-m}$ agree, $1/\gamma = 1/\gamma'$; so $\sigma$, which tends to
+$\gamma'/\gamma$ as $z \to 0$, is $1$, and $\phi = 0$. Hence $P = P'$,
+$\chi^2 = \chi'^2$, so $\chi = \chi'$, as both are $1$ at $0$, and $R =
+P^2/4 = R'$, as $a = b$ and $a' = b'$.
+
+\emph{Case $g = h$ and $g' \neq h'$, or the other way round.} Exchanging
+$X$ and $Y$ if needed, let it be the first. Squaring $J = J'$ gives
+\begin{leftdisplay}
+&f(\omega')^2 = \frac{\chi^2 D'}{2\pi P\, \chi'^2}\, e^{2\varphi' - 1/P}
+\end{leftdisplay}
+on $(0, r_0/4)$, and, by analytic continuation, off the finitely many poles
+of the rational functions involved. If $\omega'$ were not constant, $f
+\circ \omega'$ would have infinitely many zeros, as in the proof of
+Lemma~\ref{one-partner:rigid}, while the right side has finitely many. So
+$\omega'$ is a constant, $\omega' \geq 0$ and $f(\omega') \geq 1$, and
+Lemma~\ref{one-partner:rigid}(2), applied to $\sigma\, e^{-\phi} f(0) =
+f(0)$ with $\sigma := \chi^2 D'/(2\pi P \chi'^2 f(\omega')^2)$ and $\phi :=
+1/P - 2\varphi'$, shows that $\phi$ is a constant $c$ and $\sigma$ a
+nonzero constant. But then
+\begin{leftdisplay}
+&\sigma = \frac{\chi^2\, (2\varphi' + c)}{2\pi \chi'^2 f(\omega')^2\,
+  (\varphi'^2 - 4\omega')}
+\end{leftdisplay}
+tends to $0$ as $z \to 0$, as $\varphi'$ has a pole at $0$: a
+contradiction. So this case does not occur.
+
+In each case $\chi = \chi'$, $P = P'$ and $R = R'$, which concludes the
+proof.
 
 % ---------------------------------------------------------------------------
 \subsection{Subgroups of prime-power order}\label{one-partner:groups}
