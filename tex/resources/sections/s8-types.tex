@@ -292,25 +292,37 @@ a$ and $\sy b$ at its two leaves, stand for the \tgt\ type $\ival{W}{W}$.
 \end{proposition}
 % status: by hand, proof in the paper
 
-The idea is to pull a test basis back along the morphism $f :=
-\mathrm{id}_R \otimes \zs \colon R \to R \otimes S$, which sends a point
-$u$ of $R$ to $u + \zs$, that is $u$ read as a point of $R \otimes S$. The
-proof rests on one fact: $f$ sends into $W$ exactly the points of $U$. If
-$U(u)$, then $u + \zs$ is in $W$, as $\zs$ satisfies $V$. Conversely, a
-test $y$ of $R$ that fails $u$ and that every point of $U$ passes can be
-read as a test of $R \otimes S$, the tensor of $y$ with the zero test of
-$S$. It meets a sum $u' + v$, with $U(u')$ and $V(v)$, in $y \circ u' +
-\lfree(v)$, by independent parts, where $\lfree(v)$ is the literal-free
-part of $v$ (\compIII, Lemma ``Scalars of $\Prog$''(4)). The scalar $\lfree(v)$ does not change
-the verdict: the test $\emptyconf$ of $S$ passes $\zs$, so it passes $v$,
-and this makes $\lfree(v)$ of finite augmentation at $\Ffin$, of finite
-coefficient of $\emptyconf$ at $\FGoI$, zero at $\Fone$ and $\Fe$, and a
-multiple of $\emptyconf$ at $\Fset$. Each of these can be added to an
-outcome that the focus accepts, and the sum is accepted. So $y$ passes the
-sums, and hence the points of $W$ (\compIII, Lemma ``Polars''(2)), but it
-meets $u + \zs$ in $y \circ u$, which fails. A test basis of $W$ then
-gives one of $U$, of at most the same cardinality, by transfer (\compIII,
-Lemma ``Transfer''). The details are in Appendix~\ref{types:app-tensor}.
+The proposition is an instance of one fact. Call a series $q$
+\emph{absorbed} when adding its literal-free part $\lfree(q)$ (\compIII,
+Lemma ``Scalars of $\Prog$''(4)) to an outcome that the focus accepts
+gives an outcome that it accepts.
+
+\begin{lemma}[Transparent factors]\label{types:lem-transparent}
+Fix one of the five foci, and let $X$ and $Y$ be closed predicates on the
+points of disjoint interfaces $R$ and $S$.
+\begin{enumerate}
+\item If a point $p$ with $\lfree(p) = \zs$ satisfies $Y$, and every point
+  that satisfies $Y$ is absorbed, then $\tn_\foc(X) \le \tn_\foc(X \tp
+  Y)$.
+\item If a test $s$ with $\lfree(s) = \zs$ satisfies $\pol(Y)$, and every
+  test that satisfies $\pol(Y)$ is absorbed, then $\tn_\foc(X) \le
+  \tn_\foc(X \tm Y)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The morphism $\mathrm{id}_R \otimes p$ in~(1), or $\mathrm{id}_R \otimes
+\zs$ in~(2), sends into the compound exactly the points of $X$: by
+independent parts the factor on $S$ adds to each outcome only a
+literal-free part, which is absorbed, and which vanishes for $p$ and for
+$s$. So it pulls a test basis of the compound back to one of $X$, by
+transfer (\compIII, Lemma ``Transfer''). Proposition~\ref{types:prop-tensor}
+is~(1) with $Y := V$ and $p := \zs$: the test $\emptyconf$ of $S$ passes
+$\zs$, so it passes every point $v$ of $V$, and this makes $\lfree(v)$ of
+finite augmentation at $\Ffin$, of finite coefficient of $\emptyconf$ at
+$\FGoI$, zero at $\Fone$ and $\Fe$, and a multiple of $\emptyconf$ at
+$\Fset$, each of which is absorbed. The proofs are in
+Appendix~\ref{types:app-tensor}.
 
 \paragraph{The par keeps finite test bases.} The proposition bounds the
 test number of a tensor from below. The par is bounded from above, at
@@ -552,7 +564,7 @@ integral vectors $(\gamma, \eta) \ne (0, 0)$ in a region:
   over } (\gamma, \eta) \in C(x_i) \times C(y_j).
 \end{leftdisplay}
 With the tests $x_i$ and $y_j$, read on $R \otimes S$, these are at most
-$mn + 2m + 2n$ tests, and three merges below bring them down to $mn + m +
+$mn + 2m + 2n$ tests, and one merge below brings them down to $mn + m +
 n$. When one of $U$, $V$, $\pol(U)$ and $\pol(V)$ is
 false, the tensor is true or false, and the appendix checks the bound
 directly. Otherwise each of these tests passes the sums $u + v$ of points
@@ -572,27 +584,20 @@ pure parts of $w$, into the region of one lift. A star of $N$ copies of
 its instances of clauses of $w$, of background clauses of $w$, and of one
 clause of that lift then makes $w$ fail the lift.
 
-\paragraph{Three merges.} The cones of a sum of two tests are read from
+\paragraph{One merge.} The cones of a sum of two tests are read from
 those of its terms: $C(z + z') = C(z) + C(z')$, and $D(z + z')$ is the
 union of $D(z) + C(z')$ and $C(z) + D(z')$, where the sum of two sets of
 vectors is the set of the sums of a vector of the first and one of the
-second. Let $L_i$ be the marked lift of $x_i$, and $M_{ij}$ the lift of
-$x_i$ and $y_j$ without plain terms. As $D(x_i) + C(x_i) = D(x_i)$, the
-sum $L_i + M_{ij}$ has the cone $D$ of $L_i$ and the union of their cones
-$C$; so, by Lemma~\ref{types:lem-verdict}, it passes exactly the points
-that pass $L_i$ and $M_{ij}$, and likewise for the marked lift of $y_j$
-and $M_{ij}$. A test $x_i$ with a positive weight at $\emptyconf$ passes
-every point that passes $L_i$ and some $M_{ij}$, as the cone $D$ of $L_i$
-and the cone $C$ of $M_{ij}$ contain those of $x_i$. And when $x_i$ has no
-weight at $\emptyconf$, the sum of $x_i$ and of $L_i$ without its
-$\emptyconf$ passes exactly the points that pass $x_i$ and $L_i$. So, for
-$m, n \ge 2$, the marked lift of each $x_i$ is added to a test $M_{ij}$
-and that of each $y_j$ to a test $M_{ij}$, all distinct, and the tests
-$x_i$ and $y_j$ with a weight at $\emptyconf$ are dropped; for $m = 1$,
-the marked lift of each $y_j$ is added to $M_{1j}$, the tests $y_j$ with a
-weight at $\emptyconf$ are dropped, and $x_1$ is dropped or added to $L_1$
-without its $\emptyconf$; likewise for $n = 1$. In each case at most $mn +
-m + n$ tests remain (Appendix~\ref{types:app-presentations}).
+second. Let $L_i$ be the marked lift of $x_i$, and $L^\circ_i$ the same
+without its clause $\emptyconf$. The cone $D$ of $L_i$ contains that of
+$x_i$ and is closed under adding vectors of $C(x_i)$; so the test $x_i +
+L^\circ_i$ has the cone $D$ of $L_i$, and as cone $C$ the union of
+$C(x_i)$ and the cone $D$ of $L_i$. By Lemma~\ref{types:lem-verdict},
+whatever the weight of $x_i$ at $\emptyconf$, it passes exactly the points
+that pass $x_i$ and $L_i$; and likewise for $y_j$ and its marked lift. So
+the $mn + m + n$ tests $x_i + L^\circ_i$, the corresponding tests for the
+$y_j$, and the lifts without plain terms define the tensor
+(Appendix~\ref{types:app-presentations}).
 
 \paragraph{The bound is attained.} Let $R := \{\sy a\}$ and $S := \{\sy
 b\}$, with the sign $+$, let $c_1, \dots, c_m$ and $d_1, \dots, d_n$ be
@@ -717,12 +722,11 @@ a \tgt\ type \emph{scalar-free on both sides} when one of its points and
 one of its tests are scalar-free. The types $A$ and $A^*$ are scalar-free
 on both sides, with the point $[\sy a^+(s)]$ and the test $t$, or the
 other way round, and so are the tensor and the par of two such types, by
-independent parts. Such a factor is transparent: the morphism that adds
-one of its scalar-free points, in a tensor, or the zero series, in a par,
-sends exactly the points of the other factor to points of the compound,
-and so pulls a test basis of the compound back to one of that factor, as
-in Proposition~\ref{types:prop-tensor}. So the test number does not
-decrease on the way from a leaf $\alpha^*$ to the root.
+independent parts. Such a factor is transparent: its points and tests are
+not impossible, so their literal-free parts are multiples of
+$\emptyconf$, which $\Fset$ absorbs, and Lemma~\ref{types:lem-transparent}
+applies. So the test number does not decrease on the way from a leaf
+$\alpha^*$ to the root.
 
 \emph{Units.} Add the units $\unitp$ and $\unitm$ as leaves. At $\Fset$
 the points of $\unitp$ are the scalars $\lambda \emptyconf$ with $\lambda
@@ -928,7 +932,8 @@ At $\Fset$, let $v$ be a finite flat point of the interface $R$ of
 Section~\ref{sec:focus}.
 \begin{enumerate}
 \item If $v$ is ground, $\cl\eqto{v}$ is finitely based.
-\item If $v(\emptyconf) = 0$ and $v$ is not ground, $\cl\eqto{v}$ is not
+\item If $v(\emptyconf) = 0$, every test basis of $\cl\eqto{v}$ has at
+  least $|\gr(v)|$ tests; so if $v$ is not ground, $\cl\eqto{v}$ is not
   finitely based. So for $v(\emptyconf) = 0$, $\cl\eqto{v}$ is finitely
   based exactly when it is the closed predicate of a ground finite flat
   point, that is, when its rank at $\Fset$ is $0$.
@@ -946,23 +951,15 @@ Section~\ref{sec:focus}.
 % status: by hand, proof in the paper
 
 \begin{proof}[Proof of~(2)]
-Let $X$ be a finite set of tests with $\pol(X) = \cl\eqto{v}$. Each $x \in
-X$ passes $v$. If $x(\emptyconf) = 0$, then, as $v(\emptyconf) = 0$,
-Lemmas~\ref{types:lem-verdict} and~\ref{types:lem-balancing} give an
-accepted interaction of $v + x$ with a literal and a nonzero weight;
-ground it, and collect the ground pairs of its instances of flows of $v$.
-Let $u$ be the finite flat point with one flow of the weight $1$ for each
-pair collected for some $x \in X$, and nothing at $\emptyconf$. Then
-$\gr(u)$ is a finite part of $\gr(v)$, and each $x \in X$ passes $u$ by
-Lemma~\ref{types:lem-verdict}: $x$ is not impossible, $D(u)$ is empty,
-$C(u) \cap D(x) \subseteq C(v) \cap D(x) = \emptyset$, and, when
-$x(\emptyconf) = 0$, the grounded interaction gives a nonzero vector of
-$C(u) \cap C(x)$.
-But $\gr(v)$ is infinite, as a flow with a variable has infinitely many
-ground instances, so $u \not\le v$ by Theorem~\ref{types:order-fset}(2),
-while $u$ satisfies $\pol(X)$. A finite flat point with the closed
-predicate $\cl\eqto{v}$ has the same ground relation, again by
-Theorem~\ref{types:order-fset}, and so is not ground.
+By Lemma~\ref{types:lem-covering}, in
+Appendix~\ref{types:app-weight-at-empty}, a test basis of $\cl\eqto{v}$
+has, for each pair $e = (t, t')$ of $\gr(v)$, a test with nothing at
+$\emptyconf$ whose cone $C$ meets $C(v)$ in the multiples of $e_{\sy a, t}
++ e_{\sy b, t'}$, and these tests are distinct. A flow with a variable has
+infinitely many ground instances, so $\gr(v)$ is infinite when $v$ is not
+ground. A finite flat point with the closed predicate $\cl\eqto{v}$ has
+the same ground relation, by Theorem~\ref{types:order-fset}, and so is
+not ground.
 \end{proof}
 
 The other parts are proved in Appendix~\ref{types:app-bases-fset}. A
@@ -1436,7 +1433,8 @@ are Proposition~\ref{types:prop-lower-bound}(1), and the upper bounds come
 from one test of Theorem~\ref{types:thm-joint-critical} for each set of a
 division of $E$ into feasible sets, the two halves, and lifts of the
 pairs inside components that are not in $E$, placed so that no chain of
-flows and lifts closes up or joins two ends of a test. For~(1) a program
+flows and lifts closes up or joins two ends of a test
+(Lemma~\ref{types:lem-chain-bases}). For~(1) a program
 searches the placements with $\mathrm{cov}(E)$ feasible sets, and the six
 relations are where it finds none at $\mathrm{lb}(E)$; the search covers
 these relations only, and only these constructions. In the hexagon,
@@ -1459,27 +1457,31 @@ In particular the \emph{staircase} $T_n := \{(i, j) : i, j \le n,\ i + j
 \ge n + 1\}$, of $n(n + 1)/2$ pairs, has $\mathrm{cov}(T_n) = n$ and the
 test number $n + 2$.
 \end{theorem}
-% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: staircase.py, designs.py
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: staircase.py (the cover
+% numbers and lb(E)), designs.py (test bases of 2 + cov(E) tests other than that of the proof, with
+% every gap in x_+)
 
-The proof is in Appendix~\ref{types:app-bases-other}. The longest row and
-the longest column are full, and every feasible set through their common
-pair lies in that row or in that column; deleting either leaves the rows
-nested, and an induction gives the lower bound on $\mathrm{cov}(E)$. The
-$r$ longest rows, with the pairs of the other rows column by column, give
-the upper bound. At that common pair $R_{ij} = E$, so $\mathrm{lb}(E) = 2
-+ \mathrm{cov}(E)$, and the construction of
-Proposition~\ref{types:prop-small-relations} with these sets meets it, as
-all the lifts fit in $x_+$: along a chain of flows and lifts the rows get
-strictly shorter. The value $\mu := \min_r (r + \lambda_{r + 1})$ is
-the least number of rows and columns that cover $E$ and the
-largest number of pairs of $E$ in distinct rows and columns: number the
-rows by decreasing length and the columns so that the row $i$ holds the
-columns $1, \dots, \lambda_i$; then the rows $1, \dots, r$ and the
-columns $1, \dots, \lambda_{r + 1}$ cover $E$; for $i \le \mu$, where
-$\mu \le m$ by the term $r = m$, the term $r = i - 1$ gives $\lambda_i \ge
-\mu + 1 - i$, so the $\mu$ pairs $(i, \mu + 1 - i)$ lie in $E$, in
-distinct rows and columns; and a row or a column holds at most one pair
-of any set of pairs in distinct rows and columns. With one component,
+The proof is in Appendix~\ref{types:app-bases-other}. The value $\mu :=
+\min_r (r + \lambda_{r + 1})$ is the least number $\tau(E)$ of rows and
+columns that cover $E$ and the largest number of pairs of $E$ in distinct
+rows and columns: number the rows by decreasing length and the columns so
+that the row $i$ holds the columns $1, \dots, \lambda_i$; then the rows
+$1, \dots, r$ and the columns $1, \dots, \lambda_{r + 1}$ cover $E$; for
+$i \le \mu$, where $\mu \le m$ by the term $r = m$, the term $r = i - 1$
+gives $\lambda_i \ge \mu + 1 - i$, so the $\mu$ pairs $(i, \mu + 1 - i)$
+lie in $E$, in distinct rows and columns; and a row or a column holds at
+most one pair of any set of pairs in distinct rows and columns. For every
+relation, a set within one row or one column is feasible, so
+$\mathrm{cov}(E) \le \tau(E)$; and $2 + \tau(E)$ tests suffice: the two
+halves, and one test for the pairs on each line of a least cover, with
+the lifts of the gaps placed by the lines
+(Lemma~\ref{types:lem-line-covers}). When the rows are nested, the
+longest row and the longest column are full, and every feasible set
+through their common pair lies in that row or in that column; deleting
+either leaves the rows nested and lowers $\tau(E)$ by $1$ at most, and an
+induction gives $\mathrm{cov}(E) \ge \tau(E)$. At that common pair
+$R_{ij} = E$, so $\mathrm{lb}(E) = 2 + \mathrm{cov}(E) = 2 + \tau(E)$,
+and the two bounds meet. With one component,
 the complete relations of
 Theorem~\ref{types:thm-bases-fin}(3) are the case $\lambda_1 = \lambda_m$,
 and the staircases are the other extreme. So $T_5$, with $15$ pairs, has
@@ -1499,7 +1501,9 @@ which has a hexagon in the rows and the columns $2$ to $4$, where $T_5$
 has the six pairs $(i, j)$ with $2 \le i, j \le 4$ and $i + j \ge 6$. Both
 have the test number $7$, whatever the weights.
 \end{proposition}
-% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py, designs.py
+% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py (the cover
+% numbers and lb(E) of T_5 and T_5'), designs.py (a test basis of seven tests for T_5', its five
+% rows, other than that of the proof)
 
 The proof is in Appendix~\ref{types:app-bases-other}. Let
 $\mathrm{cov}(R_{pq}) \ge 5$. The row $p$ and the column $q$ of $R_{pq}$
@@ -1507,8 +1511,8 @@ are full, so each has at least five pairs; deleting both leaves pairs
 whose cover number is at least $3$, and a connected relation with the
 cover number $3$ has at least six pairs, the hexagon and $T_3$ being the
 only ones with six (Lemma~\ref{types:lem-cover-numbers}). In $T_5'$ the
-five rows are feasible sets, and the ten gaps fit in the tests of the
-rows $2$, $3$ and $4$. A relation with fewer than $15$ pairs and the test
+row $5$, the column $5$ and the rows $2$ to $4$ hold every pair, so seven
+tests suffice. A relation with fewer than $15$ pairs and the test
 number $7$, if there is one, therefore has a test number above
 $\mathrm{lb}(E)$.
 
