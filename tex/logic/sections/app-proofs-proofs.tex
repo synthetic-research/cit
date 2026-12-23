@@ -1548,7 +1548,7 @@ where $\mathrm{id}$ is the identity of the interface of $A$, for $x : A$.
 identity; (E2) as $\nu_{\lambda x.\, t}$ is $\nu_t$. For~(E3), the series
 of $\nu_{t\,u}$ is $\sigma_{\nu_t} + \sigma_{\nu_u} + \iota_B$, and its
 cut symbols are those of $\nu_t$, those of $\nu_u$ and $R_{A^* \tm B}$; so
-staging~(X2), with nothing added, executes those of $\nu_t$ and $\nu_u$
+staging~(X2), with $\zs$ added, executes those of $\nu_t$ and $\nu_u$
 first, and independent parts~(X3) executes $\sigma_{\nu_t}$ and
 $\sigma_{\nu_u}$ on their own cut symbols separately, leaving $\iota_B$
 unchanged.
@@ -1729,8 +1729,9 @@ In the calculus of Benton, Bierman, de Paiva and Hyland
 type $A \tp B$, for $t : A$ and $u : B$ with disjoint contexts, and the
 terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u$ the type
 $C$, for $t : A \tp B$ and $\Delta, y : A, z : B \vdash u : C$ with $\Delta$
-disjoint from the context of $t$. Let $g_0 : (\alpha \tp \beta)
-\multimap \gamma$ and $g_1 : \alpha \tp \beta$ be variables, and consider
+disjoint from the context of $t$. Let $\alpha$, $\beta$ and $\gamma$ be
+distinct atoms, let $g_0 : (\alpha \tp \beta) \multimap \gamma$ and $g_1 :
+\alpha \tp \beta$ be variables, and consider
 the terms $g_0\,g_1$ and $\mathrm{let}\ g_1\ \mathrm{be}\ y \otimes z\
 \mathrm{in}\ g_0\,(y \otimes z)$ of Section~\ref{proofs:sec:linear}.
 

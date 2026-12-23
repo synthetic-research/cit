@@ -48,8 +48,9 @@ degree, so wires can be identities only at $z = 1$. Composing wires with
 wires in a loop forms cycles of every length, whose total weight is
 infinite, so if composition is to be always defined, weights must be
 allowed to be $\infty$. And a wire passes every literal on only because
-execution links every literal on the executed symbols: under the structural
-maximality of the sources, inserting a wire changes what execution counts.
+execution links every literal on the executed symbols: under Eng and
+Seiller's structural maximality, inserting a wire changes what execution
+counts.
 What comes out is a compact closed category $\Prog$, whose objects, the
 interfaces, are finite sets of symbols with one sign each, whose morphisms
 are series at $z = 1$, and whose composition executes the interface that
@@ -571,8 +572,9 @@ cover has $d$ rotations, and $\sum_{d \ge 1} 1/d = \infty$.}
 \paragraph{Sums of wires.}
 Example~\ref{rem:dimension} executes two wires that close a cycle, and the
 zigzag identities in the proof of Theorem~\ref{thm:prog} execute wires
-that form paths. Every sum of wires executes in the same way, one
-component at a time, and Section~\ref{proofs:sec:cut} reads cut
+that form paths. Every sum of wires in which each executed symbol occurs
+in exactly two literals, with opposite signs, executes in the same way,
+one component at a time, and Section~\ref{proofs:sec:cut} reads cut
 elimination off it. Let $W$ be a finite set of wires $[\sy a^+(y), \sy
 b^-(y)]$, whose two symbols may be equal, and $R$ a set of symbols each of
 which occurs in exactly two literals of the wires of $W$, with opposite
@@ -714,8 +716,8 @@ total, because weights lie in $[0, \infty]$ and infinite ones are allowed.
 
 Why are the wires identities? In the proof of Theorem~\ref{thm:prog}, every
 literal of a morphism on the interface meets a wire, because execution
-requires every literal on the executed symbols to be linked. The sources
-require less. Eng and Seiller's saturation \cite[Def.~2.19]{EngSeiller2022},
+requires every literal on the executed symbols to be linked. Eng and
+Seiller require less. Their saturation \cite[Def.~2.19]{EngSeiller2022},
 which \compI\ calls \emph{structural maximality}, requires a literal on the
 executed symbols only when it has a partner among the literals of the
 clauses of the programme; completeness and structural maximality are the

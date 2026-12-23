@@ -88,7 +88,8 @@ no lift characterises intuitionistic MELL, already on $\alpha \vdash
 (Section~\ref{sec:closed-wire}), so at four of the five foci
 (Propositions~\ref{prop:absorbed-act} and~\ref{proofs:prop:lowering},
 Theorem~\ref{thm:plain-terms}). One sequent settles all three kinds at
-every focus: for every lift, ${!!\alpha} \vdash \alpha$, whose proofs
+every focus, over $\Kar(\Prog)$, with the exponential of
+Theorem~\ref{thm:exponential}: for every lift, ${!!\alpha} \vdash \alpha$, whose proofs
 have infinitely many series, has a uniform point that is not the series of
 a proof, and at each focus and in each kind one series serves every lift
 (Lemma~\ref{copying:lem-depth-two}, Theorem~\ref{copying:thm-one-sequent}
@@ -285,10 +286,10 @@ the termination of cut elimination as the nilpotency of their product
 \cite[p.~38]{Girard1995Synsem}.
 Eng and Seiller prove that executing the translation of a proof net of
 multiplicative linear logic with the mix rule gives the translation of
-the axioms of its normal form \cite[Thm.~4.19]{EngSeiller2022}; their
-lemma for a cut against an axiom assumes that the cut does not join the
-two ends of the axiom \cite[Lemma~4.18]{EngSeiller2022}, which
-correctness ensures.
+the axioms of its normal form \cite[Thm.~4.19]{EngSeiller2022}; the
+case of their proof for a cut against an axiom assumes that the cut does
+not join the two ends of the axiom \cite[proof of
+Lemma~4.18]{EngSeiller2022}, which correctness ensures.
 Theorem~\ref{proofs:thm:cut-execution} needs no such assumption: an
 alternating path gives the wire of its ends, which is the entry of the
 execution formula at these leaves, and each alternating cycle, which
@@ -302,10 +303,10 @@ the weight $-\log \det(1 - M) = \sum_Z L(\omega_Z)$ in the execution
 $]0, 1]$, and his measurement adds $-\log(1 - \omega)$ over the
 primitive alternating cycles up to rotation \cite[Defs.~1, 6, 9
 and~14]{Seiller2012IGM}. When each wire of weight $\omega$ in $]0, 1]$
-is encoded by two directed edges of weight $\omega$, with the cut
-identified as in his Definition~53 \cite{Seiller2012IGM}, both
-orientations of a cycle $Z$ are
-such cycles, and the measurement gives $2L(\omega_Z)$, twice the weight
+is encoded by two directed edges of weight $\omega$ between its two
+literals, and each executed symbol by two directed edges of weight $1$
+between its two literals, as Girard's operator for the cuts, both
+orientations of a cycle $Z$ are such cycles, and the measurement gives $2L(\omega_Z)$, twice the weight
 here, where the signs orient the links; with his own axiom graphs, of
 weight $1$ \cite[Prop.~30]{Seiller2012IGM}, both values are $\infty$.
 
@@ -763,9 +764,11 @@ $\alpha^* \tm \unitp$ and $\alpha^* \tp \unitm$.
 \paragraph{Linear terms.}
 At $\Fe$, with \tgt\ types, are the uniform points of every sequent
 $\vdash \Gamma^*, B$ of types exactly the series of the terms $\Gamma
-\vdash t : B$? Theorem~\ref{thm:later}(6) answers this when all the
-types are atoms (Section~\ref{proofs:sec:linear}), and the formula of
-Theorem~\ref{thm:later}(2) is not of this form.
+\vdash t : B$? Theorem~\ref{thm:later}(6) answers this when $\Gamma$
+is nonempty and all the types are atoms
+(Section~\ref{proofs:sec:linear}), and the formula $D^* \tm D$ of
+Theorem~\ref{thm:later}(2) is not of this form, as $D$ is neither a type
+nor the dual of one.
 
 \paragraph{Deciding (H).}
 Whether the measurement is finite and whether it is $1$ are decidable

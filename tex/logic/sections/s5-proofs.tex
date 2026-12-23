@@ -344,7 +344,8 @@ a case of Theorem~\ref{thm:closed-wire}, and (5) and~(6) in
 Section~\ref{sec:finite-tests}.
 
 \paragraph{Cuts.}
-Proof nets compose by cut, and series by execution. Read in $\Prog$, a
+Proof nets compose by cut (Section~\ref{proofs:sec:cut}), and series
+by execution. Read in $\Prog$, a
 series on the interface of $\vdash \Gamma, C$ is a morphism from the dual
 of the interface of $\Gamma$ to the interface of $C$, and a series on that
 of $\vdash C^*, \Delta$ a morphism from the interface of $C$ to that of
@@ -371,6 +372,7 @@ linkings, such as $[\sy a_1^-(y), \sy a_2^+(y), \nil]$ at $\Fone$
 (Theorem~\ref{thm:plain-terms}) and $\zs$ on $\vdash D^*, D$
 (Theorem~\ref{thm:later}(2)).
 \end{remark}
+% status: by hand, proof in the paper
 
 The proof is in Appendix~\ref{proofs:app-cut}: Theorem~\ref{thm:later}
 makes $f$ and $g$ the series of proof nets, or mix nets, their cut is
@@ -1332,8 +1334,9 @@ $\nu$ is $(\sigma_\nu)_{S_\nu}$, a series on the interface of $\vdash
 
 A linking is a linking with no cut, and its execution is its series. The
 \emph{cut} of a linking with cuts of $\vdash \Gamma, C$ and one of $\vdash
-C^*, \Delta$ is the linking with cuts of $\vdash \Gamma, \Delta$ made of
-both and of a cut between $C$ and $C^*$. In its switching graphs the cut
+C^*, \Delta$, with $\Gamma$ and $\Delta$ not both empty, is the linking
+with cuts of $\vdash \Gamma, \Delta$ made of both and of a cut between $C$
+and $C^*$. In its switching graphs the cut
 joins a switching graph of each, so the cut of two proof nets is a proof
 net, and the cut of two mix nets is a mix net. The cut pairs of the new cut
 carry the symbols of $R_C$, so the cut of two linkings with the series $f$
@@ -1357,7 +1360,8 @@ cycles. A cut $\alpha \tp \alpha^*$ whose two leaves form a pair is a
 \emph{vicious circle}, a loop of the leaf graph.
 
 \paragraph{Cut elimination.}
-Girard eliminates the cuts of a proof net by two kinds of steps
+Girard eliminates the cuts of a multiplicative proof net by two kinds
+of steps
 \cite[Def.~14]{Girard2017ProofNets}, which apply to every linking with
 cuts:
 \begin{itemize}
@@ -1473,8 +1477,8 @@ weights $1$, as $L(1) = \infty$, together with
 Lemma~\ref{proofs:lem:steps}; (2) follows by
 Lemma~\ref{proofs:lem:steps-correct}, and~(3) is~(2) for the cut of the two
 proof nets (Appendix~\ref{proofs:app-cut}). Hughes presents the free
-$*$-autonomous categories by linkings composed along paths
-\cite[p.~1]{Hughes2012}; by~(1), execution composes the series of linkings
+$*$-autonomous categories by linkings, modulo a rewiring at the units,
+composed along paths \cite[p.~1]{Hughes2012}; by~(1), execution composes the series of linkings
 in the same way, with a scalar for each closed path.
 
 \paragraph{What correctness does.}
@@ -1658,8 +1662,9 @@ the tensor takes a general form,
   = w[t/x],
 \end{leftdisplay}
 for every term $w$ in which $x$ occurs once, and its local case, $w = x$,
-does not suffice. For variables $g_0 : (\alpha \tp \beta) \multimap
-\gamma$ and $g_1 : \alpha \tp \beta$, the terms
+does not suffice. For distinct atoms $\alpha$, $\beta$ and $\gamma$, and
+variables $g_0 : (\alpha \tp \beta) \multimap \gamma$ and $g_1 : \alpha
+\tp \beta$, the terms
 \begin{leftdisplay}
 &g_0\,g_1 \qquad \text{and} \qquad \mathrm{let}\ g_1\ \mathrm{be}\ y
   \otimes z\ \mathrm{in}\ g_0\,(y \otimes z)
@@ -1669,10 +1674,12 @@ their nets are proof nets, and their sequent $\vdash (\alpha \tp \beta)
 \tp \gamma^*, \alpha^* \tm \beta^*, \gamma$ has exactly one linking. But
 the $\beta$-laws, the $\eta$-law of linear implication and the local
 $\eta$-law of the tensor do not equate them, even with the two conversions
-that move a $\mathrm{let}$ out of an application and out of another
-$\mathrm{let}$ \cite[Fig.~6]{BentonBiermanDePaivaHyland1993}: a model in
-which words act on the types tells them apart
-(Appendix~\ref{proofs:app-linear}). Without units, we expect two terms of
+that move a $\mathrm{let}$ out of the function of an application and out
+of the term that another $\mathrm{let}$ decomposes
+\cite[Fig.~6]{BentonBiermanDePaivaHyland1993}: a model in which words act
+on the types tells them apart (Appendix~\ref{proofs:app-linear}). The
+stronger rules that their cut elimination gives
+\cite[\S5.3]{BentonBiermanDePaivaHyland1993} do equate them. Without units, we expect two terms of
 one typing to have one series exactly when they are equal modulo the
 $\beta$-laws, the $\eta$-law of linear implication and the general
 $\eta$-law of the tensor, but we do not prove this here.
@@ -2216,12 +2223,13 @@ without plain terms (Theorem~\ref{thm:later}(5)), and for each such sequent
 seven interpretations suffice, by \tgt\ types whose points are the
 closure of one or two points.
 
-Abramsky and Jagadeesan split full completeness in two: every morphism is
-the denotation of a proof, which asks the functor from the free category
-to be full, and of a unique cut-free proof, which asks it to be faithful
+Abramsky and Jagadeesan define full completeness as fullness: every
+morphism is the denotation of a proof, which asks the functor from the
+free category to be full; one may even ask, they add, for a unique
+cut-free such proof, which asks the functor to be faithful
 \cite[p.~4]{AbramskyJagadeesan1994}. Theorem~\ref{thm:later}(3) and~(4)
-are the first half, read for uniform points. The second holds at every
-focus and in every kind: a series is the series of at most one linking,
+are fullness, read for uniform points. Faithfulness holds at every focus
+and in every kind: a series is the series of at most one linking,
 and the series of the composite of two proof nets by cut elimination is the
 composite of their series (Theorem~\ref{proofs:thm:cut-execution}(3)), so
 series are a faithful functor from the proof nets to $\Prog$
