@@ -6156,7 +6156,7 @@
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
    "line": 1697,
-   "end_line": 1743,
+   "end_line": 1745,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6169,9 +6169,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "df017487134f5556",
+   "fingerprint": "d72ba37dfaf94524",
    "proof_fingerprint": null,
-   "statement": "In the countable test the family of edges is arbitrary, and the family on\nwhich $m_D$ fails depends on $D$. Fixed families can replace the countable\ntest, but only continuum many, as many as there are real numbers. Say that\na set $\\mathcal{W}$ of finite or countable families of weights, each as in\nthe countable test, \\emph{forces the determinant} when every function that\npasses the test, and satisfies the identity of the countable test, with\nabsolute convergence, on each family of $\\mathcal{W}$, is of the form\n$-c \\log(1 - x)$. The proof of Theorem~\\ref{thm:classical-countable} uses\none family for each $x \\in (0, 1)$, of positive rational weights with the\nsum $x$, and these continuum many families force the determinant. Under\nthe axiom of choice, no set of fewer than continuum many families does.\n\nIndeed, let $\\mathcal{W}$ have fewer than continuum many families, and let\n$E$ be the set of the sums and the circuit weights of its families. Each\nfamily has countably many circuits, so $E$, a union of fewer than\ncontinuum many countable sets, has fewer than continuum many elements. By\nZorn's lemma, $E$ has a maximal subset $B$ that is algebraically\nindependent over $\\mathbb{Q}$, and every element of $E$ is algebraic over\n$\\mathbb{Q}(B)$, since a set algebraically independent over $\\mathbb{Q}$\nstays so when an element transcendental over the field it generates is\nadded. In the same way, $B$ lies in a maximal subset $T$ of $\\mathbb{R}$\nthat is algebraically independent over $\\mathbb{Q}$, a transcendence basis\nof $\\mathbb{R}$ over $\\mathbb{Q}$: every real number is algebraic over\n$\\mathbb{Q}(T)$. Each element of $\\mathbb{Q}(T)$ is a quotient of\npolynomials with rational coefficients in finitely many elements of $T$,\nand each real number is one of the finitely many roots of a nonzero\npolynomial over $\\mathbb{Q}(T)$; so if $T$ had fewer than continuum many\nelements, so would $\\mathbb{Q}(T)$, and so would $\\mathbb{R}$. Hence some\n$t \\in T$ lies outside $B$. As in Remark~\\ref{rem:classical-derivation},\nthe derivative in $t$ on $\\mathbb{Q}(T)$ extends to a derivation $D$ of\n$\\mathbb{R}$; then $D(t) = 1$, and $D$ vanishes on $\\mathbb{Q}(B)$, as\n$B \\subseteq T \\setminus \\{t\\}$. A derivation that vanishes on a subfield\n$K$ of $\\mathbb{R}$ vanishes at every $y$ algebraic over $K$: if\n$p = \\sum_{j \\le n} a_j X^j$ is the minimal polynomial of $y$ over $K$,\nthen $D(a_j) = 0$ and $D(y^j) = j y^{j - 1} D(y)$ for $j \\ge 1$, so\n\\begin{leftdisplay}\n0 = D\\bigl(p(y)\\bigr) = \\sum_{j = 1}^n j \\, a_j \\, y^{j - 1} D(y)\n  = p'(y) \\, D(y),\n\\end{leftdisplay}\nand $p'(y) \\ne 0$ by the minimality of $p$, as $p'$ has the degree $n - 1$\nand the leading coefficient $n \\ne 0$. So $D$ vanishes on $E$, and\n$m_D(x) = D(x)/(1 - x)$ vanishes at the sum and at every circuit weight of\neach family of $\\mathcal{W}$: on each of them, both sides of the identity\nare $0$. Yet $m_D$ passes the test and is not of the form\n$-c \\log(1 - x)$ (Remark~\\ref{rem:classical-derivation}).",
+   "statement": "In the countable test the family of edges is arbitrary, and the family on\nwhich $m_D$ fails depends on $D$. Fixed families can replace the countable\ntest, but, under the axiom of choice, only if there are continuum many of\nthem, as many as there are real numbers. Say that a set $\\mathcal{W}$ of\nfinite or countable families of weights, each as in the countable test,\n\\emph{forces the determinant} when every function that passes the test,\nand satisfies the identity of the countable test, with absolute\nconvergence, on each family of $\\mathcal{W}$, is of the form\n$-c \\log(1 - x)$. The proof of Theorem~\\ref{thm:classical-countable} uses\none family for each $x \\in (0, 1)$, of positive rational weights with the\nsum $x$, and these continuum many families force the determinant. Under\nthe axiom of choice, no set of fewer than continuum many families does.\n\nIndeed, let $\\mathcal{W}$ have fewer than continuum many families, and let\n$E$ be the set of the sums and the circuit weights of its families. Each\nfamily has countably many circuits, so $E$, a union of fewer than\ncontinuum many countable sets, has fewer than continuum many elements. By\nZorn's lemma, $E$ has a maximal subset $B$ that is algebraically\nindependent over $\\mathbb{Q}$, and every element of $E$ is algebraic over\n$\\mathbb{Q}(B)$, since a set algebraically independent over $\\mathbb{Q}$\nstays so when an element transcendental over the field it generates is\nadded. In the same way, $B$ lies in a maximal subset $T$ of $\\mathbb{R}$\nthat is algebraically independent over $\\mathbb{Q}$, a transcendence basis\nof $\\mathbb{R}$ over $\\mathbb{Q}$: every real number is algebraic over\n$\\mathbb{Q}(T)$. Each element of $\\mathbb{Q}(T)$ is a quotient of\npolynomials with rational coefficients in finitely many elements of $T$,\nand each real number is one of the finitely many roots of a nonzero\npolynomial over $\\mathbb{Q}(T)$; so if $T$ had fewer than continuum many\nelements, so would $\\mathbb{Q}(T)$, and so would $\\mathbb{R}$. Hence $T$\nhas continuum many elements, $B \\subseteq E$ has fewer, and some $t \\in T$\nlies outside $B$. As in Remark~\\ref{rem:classical-derivation},\nthe derivative in $t$ on $\\mathbb{Q}(T)$ extends to a derivation $D$ of\n$\\mathbb{R}$; then $D(t) = 1$, and $D$ vanishes on $\\mathbb{Q}(B)$, as\n$B \\subseteq T \\setminus \\{t\\}$. A derivation that vanishes on a subfield\n$K$ of $\\mathbb{R}$ vanishes at every $y$ algebraic over $K$: if\n$p = \\sum_{j \\le n} a_j X^j$ is the minimal polynomial of $y$ over $K$,\nthen $D(a_j) = 0$ and $D(y^j) = j y^{j - 1} D(y)$ for $j \\ge 1$, so\n\\begin{leftdisplay}\n0 = D\\bigl(p(y)\\bigr) = \\sum_{j = 1}^n j \\, a_j \\, y^{j - 1} D(y)\n  = p'(y) \\, D(y),\n\\end{leftdisplay}\nand $p'(y) \\ne 0$ by the minimality of $p$, as $p'$ has the degree $n - 1$\nand the leading coefficient $n \\ne 0$. So $D$ vanishes on $E$, and\n$m_D(x) = D(x)/(1 - x)$ vanishes at the sum and at every circuit weight of\neach family of $\\mathcal{W}$: on each of them, both sides of the identity\nare $0$. Yet $m_D$ passes the test and is not of the form\n$-c \\log(1 - x)$ (Remark~\\ref{rem:classical-derivation}).",
    "checks": []
   },
   {
@@ -6182,8 +6182,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 1746,
-   "end_line": 1764,
+   "line": 1748,
+   "end_line": 1766,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6211,8 +6211,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1800,
-   "end_line": 1808,
+   "line": 1802,
+   "end_line": 1810,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6245,8 +6245,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1818,
-   "end_line": 1836,
+   "line": 1820,
+   "end_line": 1838,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6280,8 +6280,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1919,
-   "end_line": 1936,
+   "line": 1921,
+   "end_line": 1938,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6307,8 +6307,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1951,
-   "end_line": 1966,
+   "line": 1953,
+   "end_line": 1968,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6347,8 +6347,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2015,
-   "end_line": 2026,
+   "line": 2017,
+   "end_line": 2028,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6380,8 +6380,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2036,
-   "end_line": 2051,
+   "line": 2038,
+   "end_line": 2053,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6421,8 +6421,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2117,
-   "end_line": 2137,
+   "line": 2119,
+   "end_line": 2139,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6431,8 +6431,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2140,
-     "end_line": 2164
+     "line": 2142,
+     "end_line": 2166
     }
    ],
    "cites": [
@@ -6456,8 +6456,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2171,
-   "end_line": 2199,
+   "line": 2173,
+   "end_line": 2201,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6484,8 +6484,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2204,
-   "end_line": 2227,
+   "line": 2206,
+   "end_line": 2229,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6494,8 +6494,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2230,
-     "end_line": 2242
+     "line": 2232,
+     "end_line": 2244
     }
    ],
    "cites": [
@@ -6516,8 +6516,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2247,
-   "end_line": 2259,
+   "line": 2249,
+   "end_line": 2261,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6526,8 +6526,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2262,
-     "end_line": 2270
+     "line": 2264,
+     "end_line": 2272
     }
    ],
    "cites": [
@@ -7087,8 +7087,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2073,
-   "end_line": 2091,
+   "line": 2075,
+   "end_line": 2093,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
