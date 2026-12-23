@@ -8,11 +8,11 @@ with the empty programme as unit, up to reindexing.
 
 * **Same clauses, same counts.** `Programme.SameClauses X Y`: each labelled clause of
   either programme is a variant of a labelled clause of the other, and the two programmes have the
-  same obligations. `Programme.SameCounts X Y`: a bijection of the indices carries each
-  labelled clause to a variant, and the two programmes have the same obligations. Both are
-  equivalences (`refl`, `symm`, `trans`), and the same counts give the same clauses
-  (`Programme.SameCounts.sameClauses`). An isomorphism (`Programme.Isomorphic`), whose
-  extra obligations are equal, gives the same counts (`Programme.Isomorphic.sameCounts`).
+  same requirement (`Programme.SameRequirement`). `Programme.SameCounts X Y`: a bijection of the
+  indices carries each labelled clause to a variant, and the two programmes have the same
+  requirement. Both are equivalences (`refl`, `symm`, `trans`), and the same counts give the
+  same clauses (`Programme.SameCounts.sameClauses`). An isomorphism (`Programme.Isomorphic`),
+  whose requirements are equal, gives the same counts (`Programme.Isomorphic.sameCounts`).
 * **Union.** `Programme.union_comm`, `Programme.union_assoc`,
   `Programme.empty_union` and `Programme.union_empty` write `X ⊎ Y`, `(X ⊎ Y) ⊎ Z`,
   `∅ ⊎ X` and `X ⊎ ∅` as reindexings, along bijections, of `Y ⊎ X`, `X ⊎ (Y ⊎ Z)` and `X`.
@@ -22,14 +22,15 @@ with the empty programme as unit, up to reindexing.
   `Programme.isomorphic_empty_union`, `Programme.isomorphic_union_empty`).
 * **Hiding along a bijection of indices.** Hiding a reindexing along a bijection gives an
   programme isomorphic to the hiding (`Programme.hide_reindex_isomorphic`): the classes
-  correspond by reindexing, with variant residuals, and the obligations are the same.
+  correspond by reindexing, with variant residuals, and the requirement is the same.
 
 Source: the paper's Definition `def:ctx-equiv`, item 3: `SameClauses` is its `≈_set` and
 `SameCounts` its `≈`; and its Theorem `thm:algebra`, item (i), which its appendix of Lean
 declarations does not list. Deviations: the paper's isomorphism of labelled stars may rename
 each label; here labels are kept, as in `LabelledClause.Variant`. The paper asks for the same
-obligations up to templates that are inert for the private symbols; here the obligations are
-the same. Both relations are therefore finer than the paper's.
+obligations up to templates that are inert for the private symbols, and Paper I (Definition
+`def:ctx-equiv`, item 2) for requirements that agree off the private symbols and at the labels;
+here the requirements are equal. Both relations are therefore finer than the paper's.
 -/
 
 namespace TranscendentalSyntax
@@ -44,23 +45,23 @@ variable {ι κ ζ : Type u}
 
 /-! ## Same clauses and same counts -/
 
-/-- Two programmes have the *same obligations*. -/
-def SameObligations (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
-  ∀ a, X.Obligation a ↔ Y.Obligation a
+/-- Two programmes have the *same requirement*. -/
+def SameRequirement (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
+  ∀ a, X.requirement a ↔ Y.requirement a
 
 /-- The *same clauses* (the paper's `≈_set`, Definition `def:ctx-equiv`, item 3): each labelled
 clause of either programme is a variant of a labelled clause of the other, and the programmes have
-the same obligations. -/
+the same requirement. -/
 def SameClauses (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
   (∀ i, ∃ j, LabelledClause.Variant (X.clauses i) (Y.clauses j)) ∧
-    (∀ j, ∃ i, LabelledClause.Variant (X.clauses i) (Y.clauses j)) ∧ X.SameObligations Y
+    (∀ j, ∃ i, LabelledClause.Variant (X.clauses i) (Y.clauses j)) ∧ X.SameRequirement Y
 
 /-- The *same counts* (the paper's `≈`, Definition `def:ctx-equiv`, item 3): a bijection of the
 indices carries each labelled clause to a variant, and the programmes have the same
-obligations. -/
+requirement. -/
 def SameCounts (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
   ∃ f : ι → κ, Function.Injective f ∧ Function.Surjective f ∧
-    (∀ i, LabelledClause.Variant (X.clauses i) (Y.clauses (f i))) ∧ X.SameObligations Y
+    (∀ i, LabelledClause.Variant (X.clauses i) (Y.clauses (f i))) ∧ X.SameRequirement Y
 
 variable {X : Programme ι Symbol} {Y : Programme κ Symbol}
   {Z : Programme ζ Symbol}
@@ -73,24 +74,24 @@ theorem isLabel_of_variant (h : ∀ i, ∃ j, LabelledClause.Variant (X.clauses 
   obtain ⟨j, hj⟩ := h i
   exact ⟨j, hj.1.labels.subset hi⟩
 
-namespace SameObligations
+namespace SameRequirement
 
-theorem refl (X : Programme ι Symbol) : X.SameObligations X :=
+theorem refl (X : Programme ι Symbol) : X.SameRequirement X :=
   fun _ => Iff.rfl
 
-theorem symm (h : X.SameObligations Y) : Y.SameObligations X :=
+theorem symm (h : X.SameRequirement Y) : Y.SameRequirement X :=
   fun a => (h a).symm
 
-theorem trans (h : X.SameObligations Y) (h' : Y.SameObligations Z) : X.SameObligations Z :=
+theorem trans (h : X.SameRequirement Y) (h' : Y.SameRequirement Z) : X.SameRequirement Z :=
   fun a => (h a).trans (h' a)
 
-end SameObligations
+end SameRequirement
 
 namespace SameClauses
 
 theorem refl (X : Programme ι Symbol) : X.SameClauses X :=
   ⟨fun i => ⟨i, LabelledClause.Variant.refl _⟩, fun i => ⟨i, LabelledClause.Variant.refl _⟩,
-    SameObligations.refl X⟩
+    SameRequirement.refl X⟩
 
 theorem symm (h : X.SameClauses Y) : Y.SameClauses X :=
   ⟨fun j => (h.2.1 j).imp fun _ hv => hv.symm, fun i => (h.1 i).imp fun _ hv => hv.symm,
@@ -111,7 +112,7 @@ namespace SameCounts
 
 theorem refl (X : Programme ι Symbol) : X.SameCounts X :=
   ⟨id, fun _ _ h => h, fun i => ⟨i, rfl⟩, fun _ => LabelledClause.Variant.refl _,
-    SameObligations.refl X⟩
+    SameRequirement.refl X⟩
 
 theorem symm (h : X.SameCounts Y) : Y.SameCounts X := by
   obtain ⟨f, hinj, hsurj, hv, ho⟩ := h
@@ -170,16 +171,10 @@ theorem trans (h : X.Isomorphic Y) (h' : Y.Isomorphic Z) : X.Isomorphic Z := by
   obtain ⟨i, rfl⟩ := hsurj j
   exact ⟨i, rfl⟩
 
-/-- Isomorphic programmes have the same counts: equal extra obligations and labels carried to
-variants give the same obligations. -/
-theorem sameCounts (h : X.Isomorphic Y) : X.SameCounts Y := by
-  obtain ⟨f, hinj, hsurj, hv, hs⟩ := h
-  refine ⟨f, hinj, hsurj, hv, fun a => ?_⟩
-  have hXY : ∀ i, ∃ j, LabelledClause.Variant (X.clauses i) (Y.clauses j) := fun i => ⟨f i, hv i⟩
-  have hYX : ∀ j, ∃ i, LabelledClause.Variant (Y.clauses j) (X.clauses i) := fun j => by
-    obtain ⟨i, rfl⟩ := hsurj j
-    exact ⟨i, (hv i).symm⟩
-  exact or_congr ⟨isLabel_of_variant hXY, isLabel_of_variant hYX⟩ (hs a)
+/-- Isomorphic programmes have the same counts: the bijection carries each labelled clause to
+a variant, and the requirements are equal. -/
+theorem sameCounts (h : X.Isomorphic Y) : X.SameCounts Y :=
+  h
 
 /-- Reindexing along a bijection gives an isomorphic programme. -/
 theorem reindex {X : Programme κ Symbol} {f : ι → κ} {g : κ → ι} (hfg : ∀ k, f (g k) = k)
@@ -192,10 +187,12 @@ end Isomorphic
 
 /-! ## The algebra of union -/
 
-/-- The *empty* programme: no clauses and no extra obligation, the unit of union. -/
+/-- The *empty* programme: no clauses and the empty requirement, the unit of union. -/
 def empty : Programme PEmpty.{u + 1} Symbol where
   clauses := PEmpty.elim
-  extraObligations _ := False
+  requirement _ := False
+  closedUnderRenaming _ _ _ h := h
+  representationInvariant i := i.elim
 
 /-- The bijection `(ι ⊕ κ) ⊕ ζ → ι ⊕ (κ ⊕ ζ)` that regroups a union of three. -/
 def sumAssoc : (ι ⊕ κ) ⊕ ζ → ι ⊕ (κ ⊕ ζ) :=
@@ -287,12 +284,12 @@ theorem isomorphic_union_empty :
 /-- **Hiding along a bijection of indices.** Hiding `X.reindex f`, for a bijection `f`, gives an
 programme isomorphic to `Hide_A(X)`: the classes correspond by reindexing
 (`Programme.reindexClass`), with variant residuals, and reindexing keeps the
-obligations. -/
+requirement. -/
 theorem hide_reindex_isomorphic [DecidableEq Symbol] {X : Programme κ Symbol} {f : ι → κ}
     {g : κ → ι} (hfg : ∀ k, f (g k) = k) (hgf : ∀ i, g (f i) = i) (A : Symbol → Prop) :
     ((X.reindex f).hide A).Isomorphic (X.hide A) :=
-  ⟨reindexClass hfg A, reindexClass_injective hfg hgf A, reindexClass_surjective hfg A,
-    residual_reindexClass hfg, fun _ => obligation_reindex hfg⟩
+  ⟨reindexClass A, reindexClass_injective hgf A, reindexClass_surjective hfg A,
+    residual_reindexClass, fun _ => Iff.rfl⟩
 
 end Programme
 
