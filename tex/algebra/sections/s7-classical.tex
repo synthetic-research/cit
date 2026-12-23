@@ -1065,7 +1065,8 @@ Encoded, the block of $\enc F + \enc G$ on the cut has the two blocks
 $z \omega_{\widehat F}$ and $z \omega_{\widehat G}$, restricted to the
 shared vertices, off the diagonal; a Schur complement and
 $\det(1 - M N) = \det(1 - N M)$ turn Theorem~\ref{thm:goi-execution} into
-the formula (Appendix~\ref{app:proofs-classical}).
+the formula. The proof (Appendix~\ref{app:proofs-classical}) reads it more
+directly, as a trace (Proposition~\ref{prop:classical-spectral}).
 Table~\ref{classical:tab-goi} collects the dictionary.
 
 \begin{table}[tbp]
@@ -1268,7 +1269,7 @@ nonnegativity, superadditivity is lost, and with it the proof above. What
 takes its place is linear algebra over the rationals: every function that
 passes the test is built from an additive function, it obeys a logarithmic
 law, and a bound on one side, on a set of positive measure, makes it a
-multiple of $-\log(1 - x)$.
+multiple of $-\log(1 - x)$, as does merging on countably many edges.
 
 A function $A \colon \mathbb{R} \to \mathbb{R}$ is \emph{additive} when
 $A(x + y) = A(x) + A(y)$ for all $x$ and $y$; it is then linear over
@@ -1337,7 +1338,9 @@ $D \colon \mathbb{R} \to \mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and
 $D(xy) = x D(y) + y D(x)$. It vanishes on $\mathbb{Q}$, since it is
 additive and $D(1) = D(1 \cdot 1) = 2 D(1)$. Nonzero derivations exist
 under the axiom of choice: for a transcendence basis $T$ of $\mathbb{R}$
-over $\mathbb{Q}$ and $t \in T$, the derivative in $t$ on $\mathbb{Q}(T)$
+over $\mathbb{Q}$, a maximal subset of $\mathbb{R}$ algebraically
+independent over $\mathbb{Q}$, and $t \in T$, the derivative in $t$ on
+$\mathbb{Q}(T)$
 extends to $\mathbb{R}$, which is algebraic over $\mathbb{Q}(T)$
 \cite[Ch.~14]{Kuczma2009}, \cite[Theorems~2.2.1 and~2.2.2]{Gselmann2019}.
 A derivation is summable: by the product rule,
@@ -1637,6 +1640,116 @@ Remark~\ref{rem:classical-derivation} and
 Example~\ref{ex:classical-second-order} vanish at the algebraic numbers,
 as derivations do \cite[Lemma~2.1.3]{Gselmann2019}.
 
+\paragraph{Countably many edges.} A graph may have countably many edges
+(Definition~\ref{def:goi-seiller}(1)), and so may the graph $G$ of
+Proposition~\ref{prop:goi-forced}. A function $m \colon (0, 1) \to
+\mathbb{R}$ \emph{passes the countable test} when, for $F$ as there and
+every $G$ with a finite or countable family of at least two edges
+$(e_i)_{i \in I}$ from $v$ to $v'$, of weights $w_i \in (0, 1)$ with a sum
+$S < 1$, the sum that defines $\sm FG_m$ converges absolutely and merging
+does not change it:
+\begin{leftdisplay}
+m(S) = \sum_\nu m(w_\nu),
+\end{leftdisplay}
+the sum over the circuits $\nu$, the primitive words over $I$ up to
+rotation, with $w_\nu$ the product of the weights of the letters of $\nu$.
+On countably many edges no point is left free:
+Theorem~\ref{thm:classical-countable} fixes $m$ everywhere, up to the
+factor $c$.
+
+\begin{theorem}[Countable merging forces the determinant]%
+\label{thm:classical-countable}
+A function $m \colon (0, 1) \to \mathbb{R}$ passes the countable test if
+and only if there is $c \in \mathbb{R}$ with
+\begin{leftdisplay}
+m(x) = -c \log(1 - x) \qquad (0 < x < 1).
+\end{leftdisplay}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For $m(x) = -c \log(1 - x)$ every term has the sign of $c$, and
+Corollary~\ref{cor:goi-merging} at $z = 1$ gives the identity for finitely
+or countably many edges, as in the proof of
+Proposition~\ref{prop:goi-forced}. Conversely, let $m$ pass the countable
+test. Then it passes the test, and $m = m_A$ for the additive function
+$A := A_m$ (Theorem~\ref{thm:classical-general}), which is linear over
+$\mathbb{Q}$: at a rational $q \in (0, 1)$, $A(q^n) = q^n A(1)$, and
+$m(q) = -c \log(1 - q)$ with $c := A(1)$. Given $x \in (0, 1)$, take
+rationals $0 < r_1 < r_2 < \cdots$ with the limit $x$, and the weights
+$w_1 := r_1$ and $w_i := r_i - r_{i - 1}$ for $i \ge 2$: countably many
+positive rationals with the sum $x$. Every circuit has a rational weight,
+so the countable test and the identity for $-c \log(1 - x)$ give
+\begin{leftdisplay}
+m(x) = \sum_\nu -c \log(1 - w_\nu) = -c \log(1 - x).
+\end{leftdisplay}
+\end{proof}
+
+The proof uses only Theorem~\ref{thm:classical-general}(1) and sums that
+converge absolutely, so it holds for values in a real Banach space, read
+as in Remark~\ref{rem:classical-banach}, with $m(x) = -\log(1 - x) \, v$.
+With Corollary~\ref{prop:classical-signed}, a function passes the countable
+test exactly when it passes the test and $m(x)/x$ is bounded near $0$.
+For $m$ of any sign, the countable families are needed, under the axiom of
+choice: for a derivation $D \ne 0$, which exists under that axiom
+(Remark~\ref{rem:classical-derivation}), the function $m_D$ of that remark
+passes the test, and $D(S) \ne 0$ for some $S \in (0, 1)$, as $D$ is
+additive and vanishes on $\mathbb{Q}$; on countably many positive rational
+weights with the sum $S$, every circuit has a rational weight, where $m_D$
+vanishes, so the sum over the circuits is $0$, while after merging the
+measurement is $m_D(S) \ne 0$.
+
+\begin{remark}[Continuum many families]\label{rem:classical-continuum}
+In the countable test the family of edges is arbitrary, and the family on
+which $m_D$ fails depends on $D$. Fixed families can replace the countable
+test, but, under the axiom of choice, only if there are continuum many of
+them, as many as there are real numbers. Say that a set $\mathcal{W}$ of
+finite or countable families of weights, each as in the countable test,
+\emph{forces the determinant} when every function that passes the test,
+and satisfies the identity of the countable test, with absolute
+convergence, on each family of $\mathcal{W}$, is of the form
+$-c \log(1 - x)$. The proof of Theorem~\ref{thm:classical-countable} uses
+one family for each $x \in (0, 1)$, of positive rational weights with the
+sum $x$, and these continuum many families force the determinant. Under
+the axiom of choice, no set of fewer than continuum many families does.
+
+Indeed, let $\mathcal{W}$ have fewer than continuum many families, and let
+$E$ be the set of the sums and the circuit weights of its families. Each
+family has countably many circuits, so $E$, a union of fewer than
+continuum many countable sets, has fewer than continuum many elements. By
+Zorn's lemma, $E$ has a maximal subset $B$ that is algebraically
+independent over $\mathbb{Q}$, and every element of $E$ is algebraic over
+$\mathbb{Q}(B)$, since a set algebraically independent over $\mathbb{Q}$
+stays so when an element transcendental over the field it generates is
+added. In the same way, $B$ lies in a maximal subset $T$ of $\mathbb{R}$
+that is algebraically independent over $\mathbb{Q}$, a transcendence basis
+of $\mathbb{R}$ over $\mathbb{Q}$: every real number is algebraic over
+$\mathbb{Q}(T)$. Each element of $\mathbb{Q}(T)$ is a quotient of
+polynomials with rational coefficients in finitely many elements of $T$,
+and each real number is one of the finitely many roots of a nonzero
+polynomial over $\mathbb{Q}(T)$; so if $T$ had fewer than continuum many
+elements, so would $\mathbb{Q}(T)$, and so would $\mathbb{R}$. Hence $T$
+has continuum many elements, $B \subseteq E$ has fewer, and some $t \in T$
+lies outside $B$. As in Remark~\ref{rem:classical-derivation},
+the derivative in $t$ on $\mathbb{Q}(T)$ extends to a derivation $D$ of
+$\mathbb{R}$; then $D(t) = 1$, and $D$ vanishes on $\mathbb{Q}(B)$, as
+$B \subseteq T \setminus \{t\}$. A derivation that vanishes on a subfield
+$K$ of $\mathbb{R}$ vanishes at every $y$ algebraic over $K$: if
+$p = \sum_{j \le n} a_j X^j$ is the minimal polynomial of $y$ over $K$,
+then $D(a_j) = 0$ and $D(y^j) = j y^{j - 1} D(y)$ for $j \ge 1$, so
+\begin{leftdisplay}
+0 = D\bigl(p(y)\bigr) = \sum_{j = 1}^n j \, a_j \, y^{j - 1} D(y)
+  = p'(y) \, D(y),
+\end{leftdisplay}
+and $p'(y) \ne 0$ by the minimality of $p$, as $p'$ has the degree $n - 1$
+and the leading coefficient $n \ne 0$. So $D$ vanishes on $E$, and
+$m_D(x) = D(x)/(1 - x)$ vanishes at the sum and at every circuit weight of
+each family of $\mathcal{W}$: on each of them, both sides of the identity
+are $0$. Yet $m_D$ passes the test and is not of the form
+$-c \log(1 - x)$ (Remark~\ref{rem:classical-derivation}).
+\end{remark}
+% status: by hand, proof in the remark
+
 \begin{remark}[Values in a Banach space]\label{rem:classical-banach}
 Let $m$ take its values in a real Banach space $\mathcal{B}$, and read the
 test with the norm in place of the absolute value.
@@ -1808,7 +1921,7 @@ requirement sets are arbitrary, except in Corollary~\ref{cor:goi-loops},
 which is under completeness on $\Alg$ as the rest of the section. We take
 the weights in the field $\field(\!(\hbar)\!)$ of formal Laurent series
 over $\field$, which has characteristic $0$, so
-Sections~\ref{sec:configurations} to~\ref{sec:composition} apply over it.
+Sections~\ref{sec:configurations} to~\ref{sec:coefficients} apply over it.
 
 \begin{definition}[Loop-graded execution]\label{def:loop-graded}
 For a set of symbols $B$, a requirement set $R$ and $S \in z\series{\Lam}$,
@@ -2174,8 +2287,9 @@ configurations of two literals of opposite signs, it computes the
 determinant and the execution formula of the geometry of interaction, and
 Seiller's associativity, trefoil property and adjunction are instances of
 staging; merging parallel edges forces the determinant, with no
-regularity assumed, and the loop grading separates the execution formula,
-at tree level, from the determinant, at one loop. Requirement by whole
+regularity assumed, among nonnegative measurements, and among all real
+ones on countably many edges; the loop grading separates the execution
+formula, at tree level, from the determinant, at one loop. Requirement by whole
 symbols splits a field into a background and a fluctuation
 (Theorem~\ref{thm:background}). With variables and constants alone, over
 a finite universe, execution is the same integration with indices:

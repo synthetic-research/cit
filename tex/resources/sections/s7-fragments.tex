@@ -1699,26 +1699,179 @@ $w_R$ levels below its parent, for fixed integers $w_L, w_R \ge 1$; so
 Lemma~\ref{frag:lem-shift-graded} and Theorem~\ref{frag:thm-shift-graded}
 hold, without the value of $d$, for the programmes that are shift-graded
 for weighted depths, with heights and shifts measured in these weights.
-They also reach other shapes. Let each index have at most two positions on
-$R$, and let the flow of each step be shift-graded. Then \textup{(H)}
-implies $\UH$ on $R$, and the search of
-Proposition~\ref{frag:prop-fixed-height}(3) decides \textup{(H)}. Indeed,
-the flows of routes are principal products of flows of steps, which are
-shift-graded by Lemma~\ref{frag:lem-shift-graded}(1); and the proof of
-Proposition~\ref{frag:prop-route-flows}(4) applies its hypothesis only to
-one-symbol programmes whose clauses are flows of routes of $P$ and which
-satisfy (H), to which Theorem~\ref{frag:thm-shift-graded} applies. No
-value of $d$ comes out of this argument.
 % status: by hand, proof in the paper
 
-How large is $d = h + c\nu$? With $k$ indices with a position on $R$ and
-$s$ symbols in the arguments on $R$, $\nu \le k\, (4(s + 2^h))^{2^h}$:
-the shapes of the terms of height at most $h$, made of pairs, are fewer
-than $2^{2^h}$, as their number $T_h$ satisfies $T_0 = 1$ and $T_h = 1 +
-T_{h-1}^2$, so that $T_h < 2^{2^h}$ by induction; such a term has at most
-$2^h$ leaves,
-each a symbol or one of at most $2^h$ variables, up to renaming; and $Y$ is
-one of at most $2^{2^h}$ sets. No bound in $h$, $c$ and the number of variables of each clause alone exists, as the following programmes show.
+The lows of the shifts also bound the routes of other programmes. Let each
+index have at most two positions on $R$, and let the flow of each step be
+shift-graded. The flows of the routes are principal products of the flows
+of the steps, so they are shift-graded
+(Lemma~\ref{frag:lem-shift-graded}(1)), and a route read backwards is a
+route, whose flow has the two arguments exchanged. What is new is the end
+of a path: an instance of an index with one position on $R$ can end a
+path without being the instance of a step, and its argument meets the
+flow of the route only in the equation of one link.
+
+\begin{theorem}[Shift-graded steps]\label{frag:thm-shift-graded-steps}
+Let $P$ be a finite programme over the infinite set of symbols of
+\compIII, whatever its weights, and $R$ a set of symbols such that each
+index has at most two positions on $R$ and the flow of each step is
+shift-graded. Let $h := \hgt(P)$, let $c$ be the largest of the numbers
+$\lvert \frsh(E_s) \rvert$ over the steps $s$ whose flows $E_s$ are not
+disjoint, or $0$ if there is none, and let $\nu^-$ be the number of the
+triples $(u, Y, s)$ of a term $u$ of height at most $h$ whose symbols
+occur in the arguments on $R$, a set $Y$ of variables of $u$, and a step
+$s$ whose flow is not disjoint and has a negative shift, counted up to
+renamings of the variables.
+\begin{enumerate}
+\item If the flow of every closed route of $P$ that is defined closes, as
+  when $P$ satisfies \textup{(H)} on $R$, the flow of every route of $P$
+  that is defined has arguments of height at most $h + c\nu^-$, and these
+  flows are finitely many, up to renaming.
+\item If $P$ satisfies \textup{(H)} on $R$, every matching whose graph is
+  a cycle has a ground unifier within height $h + c\nu^-$, and $P$
+  satisfies $\Hd{d}$ on $R$ for $d := h + c\nu^- + 2^{h + c\nu^- + 2} -
+  4$. So $P$ satisfies \textup{(H)} on $R$ exactly when it satisfies
+  $\Hd{d}$, and whether it does is decidable.
+\item Let $P$ satisfy \textup{(H)} on $R$. If the argument on $R$ of each
+  index with exactly one position on $R$ has all the places of each of its
+  variables at one depth, then $P$ satisfies $\Hd{h + c\nu^-}$ on $R$. If
+  no index has exactly one position on $R$, the least $d$ such that $P$
+  satisfies $\Hd{d}$ on $R$ is the largest height of an argument of the
+  flow of a route, or $0$ if there is none.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-graded}) runs that of
+Theorem~\ref{frag:thm-shift-graded} on routes. The state of a route is the
+right argument of its flow, the set of the variables that the left
+argument shares, and its last step. At a record low of the shifts, the last step has a
+negative shift, so the state is one of $\nu^-$ triples, and two record
+lows in one state would give a closed route whose powers have flows of
+unbounded height. This bounds the left arguments, and the right ones are
+the left arguments of the routes read backwards. A path of instances with
+two positions on $R$ is the path of a route, and, as for
+Theorem~\ref{frag:thm-shift-graded}(2), the unification at each of its
+links keeps the values within the heights of the arguments of the flows
+of routes. When the argument at an end of a path is graded, a second
+literal, on a new symbol and with a fresh variable as its argument, gives
+its index two steps, whose flows are disjoint and of shift~$0$, and keeps
+the links and the equations of every matching; with the paths of routes,
+this gives (3). In general, the two ends meet the arguments of
+the flow of the route in one unification of four terms of height at most
+$h + c\nu^-$, whose values are no higher than the number $4(2^{h + c\nu^-}
+- 1)$ of pairs that these terms can hold; this gives (2), in which a
+matching whose graph is a cycle uses only indices with two positions on
+$R$, to which (3) applies.
+
+On a one-symbol programme, the two steps of an index $j$ have the flow
+$E_j$ and the flow $E_j$ read backwards, with its two arguments
+exchanged; so the flows of the steps are shift-graded exactly when the
+programme is, and at most one of the two steps of $j$ has a negative
+shift. The routes are the words and the words read backwards, and no
+index has exactly one position on $R$. So
+Theorem~\ref{frag:thm-shift-graded-steps} contains
+Theorem~\ref{frag:thm-shift-graded}, with the number $\nu^- \le \nu$ in
+place of $\nu$.
+% status: by hand, proof in the paper
+
+How large are $h + c\nu$ and $h + c\nu^-$? With $k$ indices with a
+position on $R$ and $\ell$ symbols in the arguments on $R$, $\nu \le k\,
+(4(\ell + 2^h))^{2^h}$: the shapes of the terms of height at most $h$, made
+of pairs, are fewer than $2^{2^h}$, as their number $T_h$ satisfies $T_0 =
+1$ and $T_h = 1 + T_{h-1}^2$, so that $T_h < 2^{2^h}$ by induction; such a
+term has at most $2^h$ leaves, each a symbol or one of at most $2^h$
+variables, up to renaming; and $Y$ is one of at most $2^{2^h}$ sets. In
+the same way, $\nu^- \le k^-\, (4(\ell + 2^h))^{2^h}$, for the number $k^-$
+of the steps whose flows have a negative shift.
+
+The ends of the paths can need the exponential of
+Theorem~\ref{frag:thm-shift-graded-steps}(2), already at shift $0$, where
+$h + c\nu^- = h$. An end can start two registers with one term; one clause
+then moves the contents of each register one cell along, and asks that
+the first cell of the one be the pair of the second cell of the other and
+a symbol, so that the starting term holds a chain of pairs. Fix $h \ge 3$, and let $r := h - 2$
+and $m := 2^r$. For $0 \le i < m$, let $\pi_i$ be the address of $r$
+letters that writes $i$ in binary, the lowest digit first, with the letter
+$1$ for the digit $0$ and $2$ for the digit $1$; so $\pi_0 = 1^r$ and
+$\pi_{m-1} = 2^r$. For terms $p$ and $t_1, t_2, \dots$, the \emph{left
+comb} $\operatorname{lc}(p; t_1, \dots, t_j)$ and the \emph{right comb}
+$\operatorname{rc}(p; t_1, \dots, t_j)$ are $p$ when $j = 0$, and, for $j
+\ge 1$,
+\begin{leftdisplay}
+\operatorname{lc}(p; t_1, \dots, t_j) &:= (\operatorname{lc}(p; t_1,
+  \dots, t_{j-1}), t_j),\\
+\operatorname{rc}(p; t_1, \dots, t_j) &:= (t_j, \operatorname{rc}(p;
+  t_1, \dots, t_{j-1})).
+\end{leftdisplay}
+With $r$ terms $t_1, \dots, t_r$, the left comb holds $p$ at $\pi_0$ and
+the right comb at $\pi_{m-1}$; and, for $i \le m - 2$, the right comb holds
+at $\pi_i$ what the left comb holds at $\pi_{i+1}$, as $\pi_{i+1}$ and
+$\pi_i$ begin with $1^{r-j}2$ and $2^{r-j}1$ for one $j$, the addresses
+of $t_j$ in the two combs, and go on alike
+(Appendix~\ref{frag:app-graded}). With different variables $y_0$, $y$,
+$y'$, $y_1, \dots, y_r$, $z_1, \dots, z_{r-1}$ and $z'_1, \dots,
+z'_{r-1}$, and $Z := \operatorname{lc}(y; z'_1, \dots, z'_{r-1})$, let
+\begin{leftdisplay}
+A &:= \operatorname{lc}((y, \sy o); y_1, \dots, y_r), & A' &:=
+  \operatorname{rc}((\sy o, \sy o); y_1, \dots, y_r),\\
+B &:= \operatorname{lc}(y'; z_1, \dots, z_{r-1}, Z), & B' &:=
+  \operatorname{rc}(\sy o; z_1, \dots, z_{r-1}, Z),\\
+U &:= (A, (B, \sy o)), & U' &:= (A', (B', \sy o)),
+\end{leftdisplay}
+let $C := (y_0, (y_0, \sy o))$, and let $P_h := [\sy a^+(C)] + [\sy
+a^-(U), \sy a^+(U')]$ on $\{\sy a\}$.
+
+\begin{proposition}[An endpoint of exponential height]\label{frag:prop-endpoint-height}
+Let $h \ge 3$. The programme $P_h$ has height $h$ and size $\size{P_h} =
+12h - 9$; the flows of its two steps are shift-graded, of shift $0$, so
+that $c = 0$ and $h + c\nu^- = h$ in
+Theorem~\ref{frag:thm-shift-graded-steps}; it satisfies \textup{(H)} on
+$\{\sy a\}$, and the least $d$ such that it satisfies $\Hd{d}$ on $\{\sy
+a\}$ is $h + 2^{h-2}$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{frag:app-graded}) reads $A$ and $B$ as registers
+whose cells are their subterms at $\pi_0, \dots, \pi_{m-1}$. The index
+with two positions moves each register one cell down, from $\pi_{i+1}$ to
+$\pi_i$, writes $(\sy o, \sy o)$ and $\sy o$ into the last cells, and asks
+that the first cell of $A$ be the pair of the second cell of $B$ and $\sy
+o$. The index of $C$ starts both registers with one term $X$; along a path
+of $m$ instances of the other index after it, the cells of $X$ then
+satisfy $X|_{\pi_t} = (X|_{\pi_{t+1}}, \sy o)$ for $t \le m - 2$ and
+$X|_{\pi_{m-1}} = (\sy o, \sy o)$, so that $X|_{\pi_0}$ has height $m$.
+After $m$ instances both registers hold only $(\sy o, \sy o)$ and $\sy o$,
+which every later instance keeps, and the paths and the cycles of the
+second index alone are solved within $h$.
+
+So, among the programmes of Theorem~\ref{frag:thm-shift-graded-steps} of
+height $h \ge 3$ with $c = 0$ that satisfy (H), the largest least $d$ lies
+between $h + 2^{h-2}$ and $h + 2^{h+2} - 4$; and part (3) of the theorem
+needs its hypothesis, as the argument $C$ of the index with one position
+is not graded. A least $d$ exponential in the height alone needs no step.
+Let $T$ and $T'$
+be the terms made of pairs down to the depth $r$ that hold $y_i$ and
+$(y_{i+1}, \sy o)$ at $\pi_i$, for $i < m - 1$, and $y_{m-1}$ and $(\sy o,
+\sy o)$ at $\pi_{m-1}$. In the programme $[\sy a^+((y, y))] + [\sy
+a^-((T, T'))]$ on $\{\sy a\}$, of height $h$, each index has one position,
+so a connected matching is a single instance or two linked ones; the
+equation of a link asks for $y_i \eqd (y_{i+1}, \sy o)$ and $y_{m-1} \eqd
+(\sy o, \sy o)$, which are solvable, so the programme satisfies (H).
+Under a solution, $y_0$ receives a term of height $m$ at the depth $h -
+1$, and both arguments become $(X, X)$, where $X$, the value of $T$ and of
+$T'$, has height $h - 2 + m$; so the least $d$ is $h - 1 + 2^{h-2}$. But
+when each index has at most one position on $R$, a connected matching has
+at most one link, and, when it is solvable, its least height is at most
+the number of pairs in its arguments, as its cell graph has no cycle and
+each edge of it leaves a cell that holds a pair
+(Lemma~\ref{frag:lem-cells}); so, under (H), the least $d$ is then at
+most $\size{P}$, while $P_h$ has a least $d$ exponential in its size.
+% status: by hand, proof in the paper
+
+On one-symbol programmes, where no index has exactly one position on $R$,
+no bound on the least $d$ in $h$, $c$ and the number of variables of each
+clause alone exists, as the following programmes show.
 
 \begin{example}[Chains]\label{frag:ex-chains}
 For $k \ge 1$ and different symbols $\sy q_1, \dots, \sy q_{k+1}$ and $\sy
@@ -1763,9 +1916,14 @@ tall. A cycle of rounds would have to count back to where it began, so
 some read in it finds another letter or a cell never written, which frees
 the chain; so every matching is solvable. As $c \le h$, the bound $h +
 c\nu$ is at most doubly exponential in $h$ when the numbers $k$ of clauses
-and $s$ of symbols are bounded; so, for the shift-graded programmes with
+and $\ell$ of symbols are bounded; so, for the shift-graded programmes with
 boundedly many clauses and symbols, the largest least $d$ at the height
-$h$ is doubly exponential in $h$.
+$h$ is doubly exponential in $h$. For the programmes of
+Theorem~\ref{frag:thm-shift-graded-steps} with boundedly many steps and
+symbols, $h + c\nu^-$ is likewise at most doubly exponential in $h$, and
+the $d$ of its part (2) at most triply exponential; whether an index with
+one position on $R$ can make the least $d$ triply exponential in $h$ is
+open (Section~\ref{rel:open}).
 
 
 How tall must the cycles be? For $h, v \ge 0$, let $\mathcal{C}(h, v)$ be
@@ -1953,8 +2111,7 @@ wildcard of a flow inside a word meets an $F$-cut term or another wildcard
 and constrains nothing, as its refinement would not; under (H), by
 Proposition~\ref{frag:prop-fixed-height}(1), only the paths of words need
 the bound $2m - 1$, and their links carry common instances of two
-arguments of flows of words, as in the proof of
-Proposition~\ref{frag:prop-route-flows}(1).
+arguments of flows of words (Lemma~\ref{frag:lem-word-heights}).
 Part (3) applies (1) to $\{K_0, K_1\}$, and then
 Lemma~\ref{frag:lem-shared-values}(3). That lemma asks that every negative
 position be a partner of every positive one, and (H) gives this whenever
@@ -2650,8 +2807,7 @@ such that $f + S$ satisfies \textup{(H)} on $\{\sy b\}$.
 
 The proof is in Appendix~\ref{frag:app-doubling}. In (1), the letters
 after the one that made the first token carry the tokens of the walk to its
-jumps in turn, as in the proof of
-Theorem~\ref{frag:thm-one-check-decided}; in (2), the letters before the
+jumps in turn, by Lemma~\ref{frag:lem-lineage}; in (2), the letters before the
 jump that drops $x_j$ carry $x_j$ and $x_{j+1}$ to $e$ and $c$. In (3), the
 members of a lineage start are $o, \delta_0(o), \delta_0^2(o), \dots$ for
 that partial injection $\delta_0$, as in the proof of
@@ -3509,7 +3665,8 @@ of all the others (row 12). Address pumping handles any unifiers and any
 sets of variables when the sharing of variables is one-sided (row 11), and
 a direct look handles shallow and graded arguments (rows 13 and 14), and
 the levels of the nodes, with a pumping, handle the shift-graded ones (row
-15). Beyond
+15), and, with at most two positions per index, the shift-graded steps
+(Theorem~\ref{frag:thm-shift-graded-steps}). Beyond
 these proofs lie unifiers that bind a variable to a term with several
 variables, or to terms with one variable whose letters share a value, and
 indices whose arguments have different sets of variables, none of which

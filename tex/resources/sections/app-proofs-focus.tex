@@ -348,11 +348,10 @@ failure of (2).
 the failure of (3).
 
 \paragraph{A constant factor.}
-We prove Proposition~\ref{focus:constant-factor}. Against $x_\lambda$, the
-accepted interactions are the cycles of
-Proposition~\ref{focus:reverse-probe}, and the classes with $n$ flow
-instances correspond to the words of $n$ flows up to rotation, the sum over
-them being that of $\lambda^n/n$ over the solvable words. The flow instance
+We prove Proposition~\ref{focus:constant-factor}. Against $x_\lambda$, by
+Proposition~\ref{focus:cycle-tests}, the classes with $n$ flow instances
+add up to $\lambda^n/n$ times the number of the solvable words of $n$
+flows, as the flows have the weight $1$. The flow instance
 between the $j$-th and the $(j + 1)$-th probe instance meets the term $y_j$
 of the first and $\sy f(y_{j+1})$ of the second, indices modulo $n$, where
 $y_j$ is the variable of the $j$-th probe instance. With $(\sy c, y)$ or
@@ -2329,23 +2328,16 @@ roles of the two arguments, with the rectangle $(z, r'[\mu])$.
 We prove Proposition~\ref{focus:tape}. Write $X^+$ and $X^-$ for the first
 and the second clause of $x'_\lambda$, and let $w$ be $u$ or $v$.
 
-\emph{Cycles and words.} Each clause of $x'_\lambda$ has one literal $\sy
-a^+$ and one literal $\sy b^-$, and each flow one literal $\sy a^-$ and one
-literal $\sy b^+$. So, as in the proof of
-Proposition~\ref{focus:reverse-probe}, an accepted interaction of
-$w_{\fl}$ and $x'_\lambda$ is a cycle $X_1 F_1 X_2 F_2 \cdots X_n F_n$ of
-$n \ge 1$ test instances $X_j$ and $n$ flow instances $F_j$, in which $F_j$
-meets the output of $X_j$ and the input of $X_{j+1}$, indices modulo $n$,
-with solvable equations. Its class corresponds to its word $(X_1, F_1)
-\cdots (X_n, F_n)$ of pairs of a clause and a flow, up to rotation, and
-its automorphisms to the rotations that fix the word. All the flows have
-the weight $1$ and $x'_\lambda(\emptyconf) = 0$, so, by the
-orbit-stabiliser theorem,
+\emph{Words.} Each clause of $x'_\lambda$ has one literal $\sy a^+$ and one
+literal $\sy b^-$, all the flows have the weight $1$, and
+$x'_\lambda(\emptyconf) = 0$; so, by Proposition~\ref{focus:cycle-tests},
 \begin{leftdisplay}
 \Phi_{x'_\lambda}(w) = \sum_{n \ge 1} \frac{\lambda^n}{n}\, W_n(w),
 \end{leftdisplay}
-where $W_n(w)$ is the number of the words of length $n$ whose cycle has
-solvable equations. Write $\mathrm{in}_j$ and $\mathrm{out}_j$ for the
+where $W_n(w)$ is the number of the words $(X_1, F_1) \cdots (X_n, F_n)$
+of length $n$ whose cycle has solvable equations; in the cycle, $F_j$
+meets the output of $X_j$ and the input of $X_{j+1}$, indices modulo $n$.
+Write $\mathrm{in}_j$ and $\mathrm{out}_j$ for the
 input and the output of $X_j$, in its own variables, and call the second
 component of $\mathrm{out}_j$ the letter that $X_j$ shows; it is the
 content of the cell that $X_j$ moves. Eliminating the variables of the
@@ -2359,61 +2351,89 @@ new flow instance, the slot $F_j$ asks:
   is $((y, y'), y')$.
 \end{itemize}
 
-\emph{Walks.} Read $X^+$ as the step $+1$ and $X^-$ as the step $-1$. The
-clauses of a word then form a walk on the integers, whose $j$-th step goes
-from the position $h_{j-1}$ to $h_j$, with $h_0 = 0$; the walk is closed
-when $h_n = 0$, and each step crosses an edge $\{h - 1, h\}$. Consider the
-equations $\mathrm{out}_j \eqd \mathrm{in}_{j+1}$, for all $j$.
-
-(a) If the walk is closed, these equations have a solution in which the
-steps that cross the edge $\{h - 1, h\}$ show a variable $z_h$, distinct
-for distinct edges. Let the walk stay in the interval $[m, M]$, take new
-variables $p$, $q$ and $z_h$ for $m < h \le M$, and let $P_m := p$ and
-$P_h := (\sy k(z_h), P_{h-1})$, and $Q_M := q$ and $Q_{h-1} := (\sy k(z_h),
-Q_h)$, for $m < h \le M$: the left stack $P_h$ holds the cells of the
-edges below $h$, and the right stack $Q_h$ those of the edges above. Let
-$g_j$ be the upper end of the edge that the $j$-th step crosses, and put
+\emph{Walks.} Read a pair $(P, Q)$ as a tape, with the left stack $P$ and
+the right stack $Q$. A \emph{move} is a pair of tapes, an input and an
+output, that is an instance of
 \begin{leftdisplay}
-\mathrm{in}_j := ((P_{h_{j-1}}, Q_{h_{j-1}}), z_{g_{j-1}}), \qquad
-  \mathrm{out}_j := ((P_{h_j}, Q_{h_j}), z_{g_j}),
+M^+ := \bigl((p, (\sy k(z), q)),\ ((\sy k(z), p), q)\bigr) \quad
+  \text{or of} \quad M^-_k := \bigl((L_k, q),\ (p, R_k)\bigr),
 \end{leftdisplay}
-indices modulo $n$, which is possible as $h_n = h_0$. These are the input
-and the output of an instance of $X^+$ when the step goes up, with
-$P_{h_{j-1}}$, $z_{h_j}$, $Q_{h_j}$ and $z_{g_{j-1}}$ for $y_0$, $y$,
-$y_1$ and $y'$, and of an instance of $X^-$ when it goes down, with
-$P_{h_j}$, $z_{h_{j-1}}$, $Q_{h_{j-1}}$ and $z_{g_{j-1}}$. So
-$\mathrm{out}_j = \mathrm{in}_{j+1}$ for all $j$, and the $j$-th step shows
-$z_{g_j}$.
+for some $k \ge 1$, with $L_k$ and $R_k$ as before
+Theorem~\ref{focus:bulk}: $M^+$ moves the top cell of the right stack to
+the left stack, and $M^-_k$ moves the top $k$ cells of the left stack to
+the right stack, as $k$ moves $M^-_1$ would. On the tape of a state,
+$X^+$ and $X^-$ act as $M^+$ and $M^-_1$, with $y_0$, $y$ and $y_1$ for
+$p$, for $z$ or $z_1$, and for $q$; each shows the content $y$ of the cell
+that it moves, and the letter $y'$ of its input occurs nowhere else in it.
+So the equations $\mathrm{out}_j \eqd \mathrm{in}_{j+1}$, for all $j$, ask
+the output tape of each move to equal the input tape of the next, and the
+letter of $\mathrm{in}_{j+1}$ to be the one that $X_j$ shows.
 
-(b) If the walk is not closed, these equations have no solution. Let
-$h_n = \delta > 0$, and let $j_0$ be the last $j$ in $[0, n - 1]$ at which
-$h_j$ is the least of $h_0, \dots, h_{n-1}$. Rotating the word gives the
-same cycle, and starting it with the step $j_0 + 1$ gives the positions
+We prove (a) to (c) below for any moves $\mu_1, \dots, \mu_n$, each in its
+own variables, as the proofs of Theorem~\ref{focus:bulk} and
+Proposition~\ref{focus:one-clause} use them too. Read $M^+$ as the step
+$+1$ and $M^-_k$ as the step $-k$, let $h_j$ be the position after $j$
+steps, with $h_0 = 0$, and call the walk closed when $h_n = 0$; a step
+from $h$ to $h'$ crosses the edges $\{g - 1, g\}$ with $\min(h, h') < g
+\le \max(h, h')$. A step $M^+$ moves its cell across the edge that it
+crosses, and a step $M^-_k$ from $g$ to $g - k$ moves across the edge $\{h
+- 1, h\}$ the $(g - h + 1)$-th of its cells, counted from the top of the
+left stack. Consider the equations that ask the output of $\mu_j$ to equal
+the input of $\mu_{j+1}$, for all $j$, indices modulo $n$.
+
+(a) If the walk is closed and the moves are new instances of $M^+$ and of
+the $M^-_k$, these equations have a solution in which the steps that cross
+the edge $\{h - 1, h\}$ move the cell $\sy k(z_h)$ across it, with distinct
+variables $z_h$ for distinct edges; for a word of $x'_\lambda$, they show
+$z_h$. Let the walk stay in the interval $[m, M]$, take new variables $p$,
+$q$ and $z_h$ for $m < h \le M$, and let $P_m := p$ and $P_h := (\sy
+k(z_h), P_{h-1})$, and $Q_M := q$ and $Q_{h-1} := (\sy k(z_h), Q_h)$, for
+$m < h \le M$: the left stack $P_h$ holds the cells of the edges below
+$h$, and the right stack $Q_h$ those of the edges above. Give the output of
+$\mu_j$ and the input of $\mu_{j+1}$ the tape $(P_{h_j}, Q_{h_j})$, indices
+modulo $n$, which is possible as $h_n = h_0$. A step $M^+$ from $h - 1$ to
+$h$ is then the instance of $M^+$ with $P_{h-1}$, $z_h$ and $Q_h$ for $p$,
+$z$ and $q$, and moves $\sy k(z_h)$. A step $M^-_k$ from $g$ to $g - k$ is
+the instance of $M^-_k$ with $z_{g-i+1}$ for $z_i$, $1 \le i \le k$,
+$P_{g-k}$ for $p$ and $Q_g$ for $q$, as $L_k$ then becomes $P_g$ and $R_k$
+becomes $Q_{g-k}$; it moves $\sy k(z_h)$ across the edge $\{h - 1, h\}$.
+
+(b) If the walk is not closed, these equations have no solution. Let $h_n
+= \delta > 0$, and let $j_0$ be the last $j$ in $[0, n - 1]$ at which
+$h_j$ is the least of $h_0, \dots, h_{n-1}$. Rotating the moves gives the
+same equations, and starting with the step $j_0 + 1$ gives the positions
 $h_j - h_{j_0} \ge 1$ for $j_0 < j < n$, then $\delta - h_{j_0} \ge
 \delta$, and then $\delta - h_{j_0} + h_j \ge \delta$ for $0 < j \le j_0$.
 So we may assume that $h_j \ge 1$ for $0 < j \le n$. In a solution, let
-$A_j$ be the left stack of $\mathrm{in}_{j+1}$, so that $A_n = A_0$. A step
-$X^+$ puts a cell on top of the left stack, and a step $X^-$ takes the top
-cell off, as its input has the left stack $(\sy k(y), y_0)$ and its output
-the left stack $y_0$. Pairs are equal only when their components are, so
+$A_j$ be the left stack of the output of $\mu_j$, with $A_0 := A_n$. A
+step $M^+$ puts a cell on top of the left stack, and a step $M^-_k$ takes
+$k$ cells off it. Pairs are equal only when their components are, so
 induction on $j$ shows that $A_j$ is $A_0$ with $h_j$ cells on top: a step
-$X^-$ from $h_j$ to $h_{j+1} \ge 1$ has $h_j \ge 2$, and takes off one of
-these cells. Then $A_0 = A_n$ is $A_0$ with $\delta \ge 1$ cells on top, a
+$M^-_k$ from $h_j$ to $h_{j+1} = h_j - k \ge 1$ takes off $k$ of these
+$h_j$ cells. Then $A_0 = A_n$ is $A_0$ with $\delta \ge 1$ cells on top, a
 proper subterm of itself, which no term is. If $\delta < 0$, the same
-argument applies to the right stacks, with the roles of $X^+$ and $X^-$
-exchanged.
+argument applies to the right stacks, with $-h_j$ in the place of $h_j$: a
+step $M^-_k$ puts $k$ cells on top of the right stack, and a step $M^+$
+from $h_j \le -2$ takes off one of the $-h_j$ cells on top.
 
-(c) In a solution, all the steps that cross one edge show the same term.
-By (b), the walk is closed. A step $X^+$ from $h - 1$ to $h$ takes a cell
-$\sy k(z)$ off the right stack, puts it on top of the left stack $A$, and
-shows $z$. Until the walk next crosses the edge $\{h - 1, h\}$, which it
-does, being closed, it stays at $h$ or above, and, as in (b), the left
-stack is $(\sy k(z), A)$ with as many cells on top as the position minus
-$h$. So that next crossing, a step $X^-$ from $h$ to $h - 1$, takes the
-cell $\sy k(z)$ off the left stack and shows $z$. In the same way, after a
-step $X^-$ from $h$ to $h - 1$, the next crossing of the edge takes off the
-right stack the cell that this step put there, and shows its content. So
-consecutive crossings of an edge, cyclically, show the same term.
+(c) In a solution, all the steps that cross one edge move the same cell
+across it; for a word of $x'_\lambda$, they show the same term. By (b),
+the walk is closed, so it crosses each edge that it crosses alternately up
+and down, cyclically. A step up across $\{h - 1, h\}$ is a step $M^+$ from
+$h - 1$ to $h$; it takes a cell $\sy k(z)$ off the right stack and puts it
+on top of the left stack $A$. Until the walk next crosses the edge, it
+stays at $h$ or above, and, as in (b), the left stack is $(\sy k(z), A)$
+with as many cells on top as the position minus $h$. So that crossing is a
+step $M^-_k$ from some $g \ge h$ to $g - k \le h - 1$; it takes off the
+top $k$ cells of the left stack, of which $\sy k(z)$ is the $(g - h +
+1)$-th, so that it moves $\sy k(z)$ across the edge, and puts them on the
+right stack, with $(h - 1) - (g - k)$ of them above $\sy k(z)$. Until the
+walk next crosses the edge, it stays at $h - 1$ or below, and the right
+stack is $\sy k(z)$ on top of a fixed stack, with as many cells above it
+as $h - 1$ minus the position: a step $M^+$ takes one of them off, and a
+step $M^-_k$ puts $k$ more on. So the next crossing, a step $M^+$ from $h
+- 1$ to $h$, takes off $\sy k(z)$ again, and consecutive crossings of an
+edge, cyclically, move the same cell.
 
 \emph{The point $v$.} By (a) and (b), a word whose flows are all $(y, y)$
 is solvable exactly when its walk is closed. A word that uses $((y, y'),
@@ -2523,49 +2543,28 @@ which implies $u \sqsubseteq_{\mathbb{Q}} v$, and the domination with a
 constant implies (3); and if $a + b > g$, part (4) gives rational tests
 that show $u \not\sqsubseteq_{\mathbb{Q}} v$.
 
-(3) \emph{Words.} As in the proof of Proposition~\ref{focus:tape}, an
-accepted interaction of $w_{\fl}$ and $x$, for $w$ one of $u$ and $v$, is
-a cycle $X_1 F_1 \cdots X_n F_n$ of instances $X_j$ of $X^+$ and of $B_k$
-and of flow instances $F_j$, and, as $x(\emptyconf) = 0$, by the
-orbit-stabiliser theorem,
+(3) \emph{Words.} By Proposition~\ref{focus:cycle-tests}, as
+$x(\emptyconf) = 0$, for $w$ one of $u$ and $v$,
 \begin{leftdisplay}
 \Phi_x(w) = \sum_{n \ge 1} \frac1n \sum_\omega p(\omega),
 \end{leftdisplay}
-where $\omega$ runs over the words $(X_1, F_1) \cdots (X_n, F_n)$ whose
-cycle has solvable equations, and $p(\omega)$ is the product of the weights
-of the clauses $X_j$ in $x$ and of the flows $F_j$ in $w$. With
-$\mathrm{in}_j$ and $\mathrm{out}_j$ as there, the slots ask what they ask
+where $\omega$ runs over the words $(X_1, F_1) \cdots (X_n, F_n)$, with
+instances of $X^+$ and of $B_k$, whose cycle has solvable equations, and
+$p(\omega)$ is the product of the weights of the clauses $X_j$ in $x$ and
+of the flows $F_j$ in $w$. With $\mathrm{in}_j$ and $\mathrm{out}_j$ as
+in the proof of Proposition~\ref{focus:tape}, the slots ask what they ask
 there, an instance of $X^+$ showing the content of the cell that it moves,
 and an instance of $B_k$ the symbol $\sy c$.
 
-\emph{Walks.} Read $X^+$ as the step $+1$ and $B_k$ as the step $-k$, so
-that the walk of a word is closed exactly when the word has $k$ times as
-many instances of $X^+$ as of $B_k$; a step crosses the edges between its
-two ends. Statements (a) and (b) of that proof hold, with these changes.
-In (a), the $j$-th step shows $\ell_j$, which is $z_{h_j}$ if it goes up
-and $\sy c$ if it goes down, and $\mathrm{in}_j := ((P_{h_{j-1}},
-Q_{h_{j-1}}), \ell_{j-1})$ and $\mathrm{out}_j := ((P_{h_j}, Q_{h_j}),
-\ell_j)$; a step from $h$ down to $h - k$ is the instance of $B_k$ with
-$z_{h-i+1}$ for $z_i$, $1 \le i \le k$, $P_{h-k}$ for $p$, $Q_h$ for $q$
-and $\ell_{j-1}$ for $y'$, as $L_k$ then becomes $P_h$ and $R_k$ becomes
-$Q_{h-k}$. In (b), an instance of $B_k$ takes $k$ cells off the left stack
-and puts $k$ cells on the right stack, so a step from $h_j$ to $h_{j+1} =
-h_j - k \ge 1$ takes off $k$ of the $h_j$ cells on top of $A_0$. Statement
-(c) becomes: in a solution, the instances of $X^+$ that cross one edge
-show the same term. Indeed, an instance of $X^+$ from $h - 1$ to $h$ takes
-a cell $\sy k(z)$ off the right stack, puts it on top of the left stack
-$A$, and shows $z$. Until the walk next crosses the edge $\{h - 1, h\}$,
-it stays at $h$ or above, and, as in (b), the left stack is $(\sy k(z),
-A)$ with as many cells on top as the position minus $h$. So that crossing
-is a step $B_k$ from some $g' \ge h$ to $g' - k \le h - 1$; it takes off
-the top $k$ cells of the left stack, of which $\sy k(z)$ is the
-$(g' - h + 1)$-th, and puts them on the right stack, with $(h - 1) - (g' -
-k)$ of them above $\sy k(z)$. Until the walk next crosses the edge, it
-stays at $h - 1$ or below, and the right stack is $\sy k(z)$ on top of a
-fixed stack, with as many cells above it as $h - 1$ minus the position: a
-step $X^+$ takes one of them off, and a step $B_k$ puts $k$ more on. So
-the next crossing, a step $X^+$ from $h - 1$ to $h$, takes off $\sy k(z)$
-and shows $z$.
+\emph{Walks.} On the tape of a state, $X^+$ and $B_k$ act as the moves
+$M^+$ and $M^-_k$ of the proof of Proposition~\ref{focus:tape}; $X^+$
+shows the content of the cell that it moves and $B_k$ the symbol $\sy c$,
+and the letter of the input of each occurs nowhere else in it. The walk of
+a word is closed exactly when the word has $k$ times as many instances of
+$X^+$ as of $B_k$. So statements (a) and (b) of that proof hold, the
+$j$-th step showing $z_{h_j}$ if it goes up and $\sy c$ if it goes down;
+and (c) gives: in a solution, the instances of $X^+$ that cross one edge
+show the same term.
 
 \emph{The point $v$.} By (a) and (b), a word whose flows are all $(y, y)$
 is solvable exactly when its walk is closed. A word that uses $((y, y'),
@@ -2619,23 +2618,20 @@ applies with $a$ and $b$ exchanged.
 
 \paragraph{One clause.}
 We prove Proposition~\ref{focus:one-clause}. Let $w$ be $u$ or $v$, and
-$x := \lambda\, [\sy a^+(y), \sy b^-(y)]$. As in the proof of
-Proposition~\ref{focus:pattern-probe}, an accepted interaction of
-$w_{\fl}$ and $x$ is a cycle of $n \ge 1$ probe instances, with the
-variables $y_1, \dots, y_n$, and of $n$ flow instances, the $j$-th of which,
-$(s, s')$, asks $y_j \eqd s$ and $y_{j+1} \eqd s'$, indices modulo $n$; and
+$x := \lambda\, [\sy a^+(y), \sy b^-(y)]$. By
+Proposition~\ref{focus:cycle-tests}, as all the flows have the weight $1$,
 $\Phi_x(w) = \sum_{n \ge 1} \frac{\lambda^n}{n} W_n(w)$, where $W_n(w)$ is
 the number of the words $F_1 \cdots F_n$ of flows of $w$ whose cycle is
-solvable, as all the flows have the weight $1$. So the flow $F_j$ takes
-the tape $y_j$ to the tape $y_{j+1}$. Read $R_e$ as the step $+1$ and $L_e$
-as the step $-1$. Statements (a), (b) and (c) of the proof of
-Proposition~\ref{focus:tape} hold for the words of such flows, with $y_j$
-in the place of the tape of $\mathrm{in}_j$ and with the same proofs, as
-$R_e$ moves the top cell of the right stack to the left stack and $L_e$
-moves it back: in (a), $y_j := (P_{h_{j-1}}, Q_{h_{j-1}})$, a step $R_z$
-from $h - 1$ to $h$, or $L_z$ from $h$ to $h - 1$, taking $P_{h-1}$, $z_h$
-and $Q_h$ for $p$, $z$ and $q$; and in (c), the steps that cross one edge
-move cells with the same content.
+solvable; with $y_1, \dots, y_n$ the variables of the probe instances, the
+$j$-th flow instance, $(s, s')$, asks $y_j \eqd s$ and $y_{j+1} \eqd s'$,
+indices modulo $n$. So the flow $F_j$ takes
+the tape $y_j$ to the tape $y_{j+1}$. The flows $R_e$ and $L_e$ are the
+moves $M^+$ and $M^-_1$ of the proof of Proposition~\ref{focus:tape}, with
+$e$ for $z$ and for $z_1$, read as the steps $+1$ and $-1$. So statements
+(a), (b) and (c) of that proof hold for the words of such flows, with $y_j$
+in the place of the tape of $\mathrm{in}_j$: in (a), with the flows $R_z$
+and $L_z$; and in (c), the steps that cross one edge move cells with the
+same content.
 
 \emph{The point $v$.} The flows $R_z$ and $L_z$ keep the size of the tape,
 while $E_R$ and $E_L$ replace it by the content of one of its cells, a
@@ -3117,12 +3113,11 @@ discriminant $\bar N (2 - \bar N)$. With $y := \varrho - 1$, $V(\beta)
 \paragraph{Theorem~\ref{focus:diagonal}(5) and (6): words.}
 In (5) and (6), every clause of the tests below has one literal $\sy
 a^+$ and one literal $\sy b^-$, and they have no plain terms and no empty
-clause. By Lemma~\ref{focus:rerouting}, $\Phi_x(w) = \Phi_x(N(w))$ for a
-finite flat point $w$; and, as in the proof of
-Proposition~\ref{focus:tape}, the accepted interactions are cycles, and
-$\Phi_x(w)$ is the sum, over the words $(X_1, F_1) \cdots (X_n, F_n)$ of clauses of $x$
-and flows of $N(w)$ whose cycle has solvable equations, of the product of
-the weights $x(X_j)$ and $N(w)(F_j)$, divided by $n$. A \emph{run} of such
+clause. By Lemma~\ref{focus:rerouting} and
+Proposition~\ref{focus:cycle-tests}, applied to $N(w)$, $\Phi_x(w)$ is the
+sum, over the words $(X_1, F_1) \cdots (X_n, F_n)$ of clauses of $x$ and
+flows of $N(w)$ whose cycle has solvable equations, of the product of the
+weights $x(X_j)$ and $N(w)(F_j)$, divided by $n$. A \emph{run} of such
 a word is a maximal sequence of its instances joined by slots that hold
 $G_A$; when the word has a slot with $G_B$, its runs, each followed by
 its slot with $G_B$, make up the word, and, as $G_B$ is rectangular, two

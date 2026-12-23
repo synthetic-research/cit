@@ -486,17 +486,17 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - for every programme W with no literal of its requirement on H, the executions on Sym of X + W and of Y + W, under completeness, have the same series;
     - u_Z and u_V agree once every masked pattern is set to 0.
   - **Plain programmes suffice.** It is enough to take as W the empty programme, and one plain programme W_K for each nonempty class K of lists of literals not on H.
-- **I Thm 6.33 (STR-133), full abstraction for counts.** [checked]
+- **I Thm 6.38 (STR-133), full abstraction for counts.** [checked]
   - **Setting.** Let X and Y be programmes, H a set of symbols, and X′ and Y′ their executions on H under completeness.
   - **Hypotheses.**
     - X′ and Y′ are finite in each degree: each clause has finitely many symmetries, and there are finitely many classes of each degree. This holds when X and Y are finite in each degree.
     - The values of their labelled lists are literals, with one sign for each symbol across X′ and Y′.
-  - **The character.** The *character†* of such a programme Z takes a degree n, a labelled list K and an isomorphism y from K to itself (I Def 6.25). Consider the pairs (x, ψ) of a clause x of degree n and an isomorphism ψ : K → p(x), up to the isomorphisms of Z. The character counts the classes of such pairs that y fixes.
+  - **The character.** The *character†* of such a programme Z takes a degree n, a labelled list K and an isomorphism y from K to itself (I Def 6.30). Consider the pairs (x, ψ) of a clause x of degree n and an isomorphism ψ : K → p(x), up to the isomorphisms of Z. The character counts the classes of such pairs that y fixes.
   1. The following are equivalent:
      - for every programme W with no literal of its requirement on H, X + W and Y + W, executed on Sym under completeness, have the same counts by degree: for each class and degree, the same number of classes of clauses;
      - X′ and Y′ have the same character with labels forgotten.
   2. Suppose moreover that the values are ground, and that infinitely many symbols outside H occur in none of them. Then plain programmes with no literal on H suffice as W.
-- **I Cor 6.34 (STR-134), counts and weights together.** [checked] Under the hypotheses of I Thm 6.33, the following are equivalent:
+- **I Cor 6.53 (STR-134), counts and weights together.** [checked] Under the hypotheses of I Thm 6.38, the following are equivalent:
   - X + W and Y + W have the same counts by degree and the same series, for every such W;
   - X′ and Y′, with labels forgotten, have the same character and the same series.
 
@@ -748,7 +748,7 @@ Throughout, programmes are plain and executed under completeness, and series are
     - At k = 2 it is PSPACE-complete, already for j = 2 on a family whose points all have the same ground instances of binary clauses.
     - For k ≥ 3 and k = ∞ it is EXPSPACE-complete, already on a family whose points all have the same ground instances of binary clauses, with least bound 1 or 2^D, where D grows polynomially with the input.
   - At F_set, the least bound for these families is 1.
-- **IV Thm 8.13 (RES-098), undecidable point equality.** [checked]
+- **IV Thm 8.37 (RES-098), undecidable point equality.** [checked]
   - **Setting.**
     - Let R be {p with +, n with +} and S be {o with +}.
     - Let u := [p⁺(y), n⁺(y)] and e := [o⁺(nil)], each with weight 1.
@@ -858,7 +858,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | residual programme | the execution, presented with one clause per class | I Def 3.15 |
 | X^♭ | that presentation with trivial groups | I Def 3.21 |
 | equivalence over R_c | equivalence of programmes | I Def 3.19 |
-| frame | isomorphism of labelled lists | I Def 6.25 |
+| frame | isomorphism of labelled lists | I Def 6.30 |
 | privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.25; II Def 5.21 |
 | module, private symbols, context | a programme with a set H of symbols; a programme with no literal of its requirement on H | I Def 4.20 |
 | requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.3 |
@@ -946,7 +946,7 @@ The same reply asked for a check: does dropping the enlargement of the set of sy
 - Paper III's summary of Papers I and II, on logic/requirements (PR #773): its Section 1 says that each programme carries a requirement, and that for a fixed requirement staging is substitution of polynomial functors.
 - The Lean names are still to come: the library still speaks of obligations.
 
-Paper I now states two facts of the census that item 3 used. The hypothesis that the requirement is ground cannot be dropped from the gadget, for any plain programme (the paragraph after I Prop A.58, STR-201). Beyond what its labels require, a context's requirement acts only as a filter, so the relations of I Def 4.30(1) (STR-073) do not change when the contexts carry the requirement that their labels present (I Section 4, "The requirement of a context").
+Paper I now states two facts of the census that item 3 used. The hypothesis that the requirement is ground cannot be dropped from the gadget, for any plain programme (the paragraph after I Prop A.41, STR-201). Beyond what its labels require, a context's requirement acts only as a filter, so the relations of I Def 4.30(1) (STR-073) do not change when the contexts carry the requirement that their labels present (I Section 4, "The requirement of a context").
 
 In the words of the restatement, "obligations" means only a set of expressions that presents a requirement, and "presentation" only a presentation of a programme (I Def 3.5, STR-022). So the first decision's "Obligations are presentations of the requirements determined by their ground instances" is now said: a set of obligations presents a requirement, and the requirements so presented are exactly the ground ones.
 
@@ -975,18 +975,18 @@ In the words of the restatement, "obligations" means only a set of expressions t
 3. **Obligations or requirements** (Section 6, finding 4; investigated, and adopted provisionally by the owner on 2026-12-16). A census of every use in Papers I to III and in the Lean library (record on #681, 2026-12-16) found:
    - **No result needs a requirement closed under generalisation.**
      - Papers II and III, and the Lean library, need only a set of literals closed under renaming. Paper II already defines requirement sets that way (II Def 2.10).
-     - Paper I needs ground requirements in exactly two results: I Thm 7.15 (stubs) and I Prop A.24 (the gadget). The gadget fails beyond ground requirements, for every plain gadget.
+     - Paper I needs ground requirements in exactly two results: I Thm 7.16 (stubs) and I Prop A.41 (the gadget). The gadget fails beyond ground requirements, for every plain gadget.
    - **The invariant is used only as Req(labels) ⊆ R,** and equal requirements suffice wherever equal obligations are used.
    - **The requirements allowed for contexts change no contextual equivalence,** since I Def 4.30(1) compares labelled residuals and a context's extra requirement acts only as a filter on them.
    - **Recommendation:** a programme carries a requirement R, a set of literals closed under renaming, with Req(labels) ⊆ R.
-     - Obligations become presentations. A requirement has one exactly when it is ground (I Thm C.6), and those are exactly the requirements that stubs encode (I Thm 7.15).
+     - Obligations become presentations. A requirement has one exactly when it is ground (I Thm C.6), and those are exactly the requirements that stubs encode (I Thm 7.16).
      - The set of symbols is fixed once, because a requirement does not determine its extension to new symbols.
      - This replaces the earlier "full" option, which asked for sets of ground literals: no proof needs them.
    - **Fresh symbols (correction on #681, after an external review).** Fixing the set of symbols once does not give a symbol fresh for every programme.
      - A requirement may have literals on every symbol: completeness on all symbols requires every literal.
      - Paper I's Section 2 keeps its presupposition that enough fresh symbols exist. The symbols a programme uses now include the literals of its requirement.
      - Its fallback, enlarging the set of symbols, is dropped.
-     - Each result that takes a fresh symbol assumes that enough exist. For example, the stub symbol g of I Thm 7.15 must be fresh for X and for S.
+     - Each result that takes a fresh symbol assumes that enough exist. For example, the stub symbol g of I Thm 7.16 must be fresh for X and for S.
    - **Carried out** on 2026-12-22 in Papers I to III; the record follows the decisions above.
 4. **Roles** (done in Section 2). Each core word carries a role mark and, where its setting is not lists, an abstract definition.
    - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.

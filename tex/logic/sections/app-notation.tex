@@ -27,7 +27,8 @@ $\Delta$,
 $\varepsilon$, $\zeta$, $\eta$, $\theta$, $\Theta$, $\iota$, $\kappa$, $\Lambda$,
 $\mu$, $\nu$, $\xi$, $\Xi$, $\pi$, $\rho$, $\sigma$, $\Sigma$, $\varphi$, $\Phi$, $\chi$,
 $\psi$ and $\omega$; the table lists each role in the group where it is
-introduced. The notation of the sources, which quotations and comparisons
+introduced. The notation of Girard, of Hyland and Schalk, of Eng and
+Seiller, and of Maestracci and Seiller, which quotations and comparisons
 keep, is marked as theirs.
 
 \begingroup
@@ -137,6 +138,11 @@ $f \otimes g$; $\mathrm{cup}_R$, $\mathrm{cap}_R$; $\Sc$ & $f + g$; the
 $\dim R$; $\swap$; $d$ & $\mathrm{cap}_R \circ \swap \circ
   \mathrm{cup}_R$; the symmetry; the size of the $d$-fold cover, a class
   of the weight $1/d$ & Ex.~\ref{rem:dimension} \\
+$W$; $\omega_w$; $w_P$; $\omega_P$, $\omega_Z$; $L(\omega)$ & a set of
+  wires; the weight of a wire $w$; the wire of the two literals of a path
+  $P$ of wires that are not executed; the products of the weights of a
+  path and of a cycle $Z$; $\sum_{d \ge 1} \omega^d / d$ &
+  Lem.~\ref{interfaces:lem-wires} \\
 $\Progp$; $\mathrm{Tr}^Q$; $\tilde\sigma$ & $\Prog$ on the interfaces
   with the sign $+$ alone; its trace; $\sigma$ with its positive literals
   relabelled & Prop.~\ref{prop:trace} \\
@@ -156,7 +162,7 @@ $\lfree(\sigma)$; $s_\infty$ & the clauses without literals; the scalar
   zero-sum-free monoid $(\Sc, +, \zs)$ & Sec.~\ref{interfaces:scalars},
   Lem.~\ref{interfaces:lem-scalars} \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Girard's notation}} \\
 \addlinespace[2pt]
 $(p^-, p^+)$ & Girard's pair of a predicate symbol, for inputs and for
   outputs & Sec.~\ref{sec:trace} \\
@@ -246,7 +252,7 @@ $u \sim u'$; $L_\lambda$ & observational equivalence, $\pol\eqto{u} =
   \pol\eqto{u'}$; $\aug(s) = \lambda$ &
   Sec.~\ref{observation:scalar-layer}, Prop.~\ref{prop:closed-scalars} \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Notation of Hyland and Schalk, and of Eng and Seiller}} \\
 \addlinespace[2pt]
 focussed; behaviour & Hyland and Schalk's word for an orthogonality given
   by a focus; Eng and Seiller's set of series equal to its biorthogonal,
@@ -317,7 +323,7 @@ $G(p, p')$; $c$ & the multigraph of the blocks; its number of components
   if it is a forest, and $\infty$ otherwise & Prop.~\ref{prop:partitions}
   \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Hyland and Schalk's notation}} \\
 \addlinespace[2pt]
 slack & Hyland and Schalk's name for \compat\ types &
   Sec.~\ref{sec:compatible} \\
@@ -379,6 +385,23 @@ $\bar Q$; $Z$; $\psi_u$; $\hat h$, $\hat\lambda$ & the matrix of a slice;
   Prop.~\ref{proofs:prop:zero-criterion} \\
 $h$ & a \emph{half map} of $\ival{U}{U'}$: $h \circ U \le U'$ &
   Sec.~\ref{sec:proofs} \\
+$R_C$ & the symbols that the $i$th leaves of $C$ and of $C^*$ share, along
+  which series of $\vdash \Gamma, C$ and of $\vdash C^*, \Delta$ compose &
+  Sec.~\ref{sec:proofs} \\
+$\nu$; $S_\nu$; $\sigma_\nu$; $(\sigma_\nu)_{S_\nu}$ & a \emph{linking with
+  cuts}; the symbols of its \emph{cut pairs}; its series; its execution &
+  Def.~\ref{proofs:def:cuts} \\
+$\nu^\circ$; $c(\nu)$ & the linking of the ends of the \emph{alternating
+  paths}, which alternate pairs and cut pairs; the number of
+  \emph{alternating cycles} & Sec.~\ref{proofs:sec:cut} \\
+$l$, $l'$; $p$, $p'$ & the leaves of a cut $\alpha \tp \alpha^*$; the leaves
+  paired with them & Sec.~\ref{proofs:sec:cut} \\
+$A \multimap B$; $\Gamma^*$; $=_{\beta\eta}$ & the type $A^* \tm B$; the
+  duals of the types of a context $\Gamma$; $\beta\eta$-equality &
+  Sec.~\ref{proofs:sec:linear} \\
+$\nu_t$; $\lb t \rb$; $\iota_B$ & the net of a term $t$; its series
+  $(\sigma_{\nu_t})_{S_{\nu_t}}$; the series of an identity linking of
+  $\vdash B^*, B$ & Sec.~\ref{proofs:sec:linear} \\
 $b$; $b_1, \dots, b_k$; $o_i$, $\iota_{i + 1}$; $n_i$ & a block of a
   switching; blocks on a cycle; the leaves of $b_i$ and $b_{i + 1}$ that
   the $i$th pair joins; the lowest common ancestor of $\iota_i$ and $o_i$
@@ -1022,7 +1045,7 @@ $\pi$ & the proof net of Lemma~\ref{proofs:lem:shifted}; $D$ is
   \emph{nil-free} when no test meets a point in $[\nil]$ &
   Prop.~\ref{proofs:prop:nil-free} \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Notation of Eng and Seiller, and of Maestracci and Seiller}} \\
 \addlinespace[2pt]
 $X^\perp$, $Y^\perp$, $X \otimes Y$ & Eng and Seiller's atoms, duals and
   tensor & Sec.~\ref{sec:scope} \\

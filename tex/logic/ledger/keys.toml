@@ -842,3 +842,30 @@ label = "copying:cor-intuitionistic"
 
 [LOG-335]
 label = "copying:rem-closure-focus"
+
+[LOG-400]
+label = "interfaces:lem-wires"
+
+[LOG-401]
+label = "proofs:rem:cut-uniform"
+
+[LOG-402]
+label = "proofs:def:cuts"
+
+[LOG-403]
+label = "proofs:lem:steps"
+
+[LOG-404]
+label = "proofs:lem:steps-correct"
+
+[LOG-405]
+label = "proofs:thm:cut-execution"
+
+[LOG-406]
+label = "proofs:thm:linear-terms"
+
+[LOG-407]
+label = "proofs:lem:polarised"
+
+[LOG-408]
+label = "proofs:cor:linear-terms"

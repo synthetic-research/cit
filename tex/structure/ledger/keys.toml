@@ -1013,3 +1013,9 @@ label = "lem:one-link"
 
 [STR-359]
 label = "plain:prop-plain-complete"
+
+[STR-400]
+label = "plain:thm-separation"
+
+[STR-401]
+label = "context:lem-merging"

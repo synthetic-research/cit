@@ -707,6 +707,51 @@ them, with the same residuals and degrees, and sums of nonnegative real
 numbers and $\infty$ may be regrouped; so $\mu(Z^{J'}_B) = \mu(Z_B)$.
 \end{proof}
 
+\begin{lemma}[Merging]\label{context:lem-merging}
+Let $Z$ and $Q$ be programmes given by skeletal presentations with trivial
+groups, and $W$ a programme. Let $k$ map the indices of $Z$ to those of
+$Q$, keeping degrees, such that the weight of each index of $Q$ is the
+sum, in $[0, \infty]$, of the weights of the indices that $k$ sends to it,
+and let $s_j$ be a bijection from the
+positions of the list of each index $j$ of $Z$ onto those of $k(j)$. For
+an interaction $\Gamma$ over $Z + W$, let $\Gamma^s$ be the interaction
+over $Q + W$ in which each instance of $Z$, of an index $j$, gets the index
+$k(j)$, its links moved along $s_j$. Let $\mathcal{A}'$ be a set of
+interactions over $Q + W$ closed under isomorphism, and $\mathcal{A}$ the
+set of the $\Gamma$ with $\Gamma^s \in \mathcal{A}'$. Then, degree by
+degree, in $[0, \infty]$,
+\begin{leftdisplay}
+  \sum_{[\Gamma] \subseteq \mathcal{A}} \frac{w(\Gamma)}{|\Aut(\Gamma)|}
+  = \sum_{[\bar\Gamma] \subseteq \mathcal{A}'}
+    \frac{w(\bar\Gamma)}{|\Aut(\bar\Gamma)|}.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Isomorphisms keep the indices of the instances of $Z$ and of $Q$, since
+distinct indices of a skeletal presentation are not isomorphic, and, the
+groups being trivial, have identities at these instances. So an isomorphism
+$(\phi, g) \colon \Gamma_1 \to \Gamma_2$ is also one
+$\Gamma_1^s \to \Gamma_2^s$, as a link at $(v, r)$ and its image at
+$(\phi(v), r)$ are moved along the same $s_j$; in particular $\mathcal{A}$
+is closed under isomorphism. This functor
+$\pi \colon \mathcal{A} \to \mathcal{A}'$ keeps degrees and lifts every
+morphism: for $\Gamma \in \mathcal{A}$ and $(\phi, g) \colon \Gamma^s \to
+\bar\Gamma$, give each instance $\phi(v)$ of $Q$ the index of $v$ in
+$\Gamma$, with its links moved back along $s_{j(v)}^{-1}$; the result
+$\Gamma'$ has $\Gamma'^s = \bar\Gamma$, and $(\phi, g)$ is an isomorphism
+$\Gamma \to \Gamma'$. The fibre over $\bar\Gamma$ is discrete, its objects
+being the choices of an index $j_v \in k^{-1}(j(v))$ at each instance $v$
+of $Q$, of index $j(v)$; by distributivity in $[0, \infty]$, with
+$0 \cdot \infty = 0$, their weights add up to
+$\prod_v \sum_{j \in k^{-1}(j(v))} w_j \cdot w_W(\bar\Gamma) =
+w(\bar\Gamma)$, with $w_W$ the product of the weights of the instances of
+$W$. Lemma~\ref{lem:fibred-cardinality}, in its weighted form in
+$[0, \infty]$, as interactions have finitely many automorphisms, gives the
+identity.
+\end{proof}
+
 \subsubsection{Weights of presentations}\label{context:app-weights}
 
 \begin{proof}[Proof of Theorem~\ref{thm:weights}(2)]
@@ -728,42 +773,19 @@ $(Z^{(i)})'$ of Theorem~\ref{thm:weights}(1), which has trivial groups and
 the same series, changes no weight of $(Z^{(i)} + W)_B$; so we may assume
 that the groups of $Z^{(1)}$ and $Z^{(2)}$ are trivial. Let $\bar Z$ be
 $\mu(Z^{(i)})$ read as a programme with the requirement of $Z^{(1)}$, the
-same for $i = 1, 2$. We show that
-$\mu((Z^{(1)} + W)_B) = \mu((\bar Z + W)_B)$.
-
-For each index $j$ of $Z^{(1)}$, fix the index $\bar\jmath$ of $\bar Z$
-with the same degree and a variant labelled list, and a morphism $s_j$ of
-$\Rc$ from the list of $j$ to that of $\bar\jmath$. Replacing the index $j$
-of each instance by $\bar\jmath$, and moving its links along $s_j$, maps an
-interaction over $Z^{(1)} + W$ to one over $\bar Z + W$: labels and values
-are kept up to renaming, so acceptance is kept, with a variant residual
-(Lemma~\ref{lem:transport}), and so is the degree. Fix $\bar\Gamma$ over
-$\bar Z + W$. The interactions above it are given by a choice of an index
-$j_v$ with $\bar\jmath_v = \bar\jmath(v)$ at each of its instances $v$ of
-$\bar Z$. Since the groups of $Z^{(1)}$ and $\bar Z$ are trivial, an
-isomorphism between two interactions above $\bar\Gamma$ keeps indices and
-positions at these instances, and is an automorphism of $\bar\Gamma$
-carrying the first choice to the second; conversely, every automorphism of
-$\bar\Gamma$ carries a choice to a choice. So the classes above the class
-of $\bar\Gamma$ are the orbits of $\Aut(\bar\Gamma)$ on the choices, with
-the stabilisers as automorphism groups. By the orbit--stabiliser theorem
-and the distributivity of finite products over sums of nonnegative real
-numbers and $\infty$, the groupoid weights of these classes add up to
-\begin{leftdisplay}
-  \frac{1}{|\Aut(\bar\Gamma)|} \sum_{(j_v)_v} \prod_v w_{j_v} \cdot w_W
-  = \frac{\prod_v \bar w_{\bar\jmath(v)} \cdot w_W}{|\Aut(\bar\Gamma)|},
-\end{leftdisplay}
-the groupoid weight of $\bar\Gamma$, where $w_W$ is the product of the
-weights of the instances of $W$, and $\bar w_{\bar\jmath}$ is the sum of
-the weights of the indices $j$ with $\bar\jmath$ as their image, by the
-definition of $\mu(Z^{(1)})$. Regrouping the sums gives the claim, and
+same for $i = 1, 2$. For each index $j$ of $Z^{(1)}$, let $k(j)$ be the
+index of $\bar Z$ with the same degree and a variant labelled list, and
+$s_j$ a morphism of $\Rc$ from the list of $j$ to that of $k(j)$; by the
+definition of $\mu(Z^{(1)})$, the weight of each index of $\bar Z$ is the
+sum of the weights of the indices that $k$ sends to it. Moving links along
+the $s_j$ keeps acceptance on $B$, the residual up to a variant, and the
+degree (Lemma~\ref{lem:transport}). So Lemma~\ref{context:lem-merging},
+with $\mathcal{A}'$ the accepted interactions with a residual in a given
+class of variants, gives $\mu((Z^{(1)} + W)_B) = \mu((\bar Z + W)_B)$, and
 likewise for $Z^{(2)}$. The last sentence of (2) is the case
 $Z^{(1)} := \mu(Z)$, $Z^{(2)} := Z$ and $H := \emptyset$, since $\mu(Z)$
 read as a programme has the series $\mu(Z)$ and the requirement $\Req(Z)$.
 \end{proof}
-
-This is the count of Lemma~\ref{lem:fibred-cardinality}, with discrete
-fibres, the choices, and each class counted with its weight.
 
 \subsubsection{The weighted laws}\label{context:app-weighted-laws}
 
@@ -975,8 +997,8 @@ $w \le v$.
 
 \subsubsection{Full abstraction for weights}\label{context:app-full-weights}
 
-Two lemmas carry the proof: the labels drop out under completeness, and
-derivations can be glued into instances.
+Two facts carry the proof: the labels drop out under completeness, and the
+derivations of a pattern merge into its instances.
 
 \begin{lemma}[Labels under completeness]\label{context:lem-labels}
 Let $U$ be a programme whose values are literals, and $W$ a programme.
@@ -989,19 +1011,12 @@ and degrees.
 \begin{proof}
 The programmes $U$ and $U^{\mathrm{v}}$ have the same groupoid, weights and
 degrees, so the interactions over $U + W$ and over $U^{\mathrm{v}} + W$ are
-the same, with the same isomorphisms and values, hence the same equations.
-Under completeness on $\Sym$ an occurrence is required exactly when its
-label is a literal (Definition~\ref{def:completion}); by \textup{(W1)} the
-labels of $U$ and of $U^{\mathrm{v}}$ are literals, so every occurrence of
-$U$ is required in both readings, and the occurrences of $W$ are required
-alike. In either reading a link between complementary labels joins two
-values with one symbol and opposite signs, by \textup{(W1)}. In a solvable
-interaction the equation of such a link has a solution, so its values are
-complementary, and so, by Fact~\ref{fact:descent}, are its labels in both
-readings, as each value is an instance of its label. So the same
-interactions are accepted. Every occurrence of $U$ is linked in them, so
-their residuals consist of occurrences of $W$, with the same values and
-labels.
+the same, with the same isomorphisms and values. Under completeness on
+$\Sym$ an occurrence is required exactly when its label is a literal
+(Definition~\ref{def:completion}), and, by \textup{(W1)}, the labels of
+$U$ and of $U^{\mathrm{v}}$ are literals; so the same occurrences are
+required in both readings, and the labels differ only at required ones.
+Lemma~\ref{context:lem-required-labels} concludes.
 \end{proof}
 
 \begin{lemma}[Gluing]\label{context:lem-gluing}
@@ -1085,85 +1100,34 @@ $v$ of $\Pat$, at their patterns $q_v$.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Let $\Gamma$ be an interaction over $\Pat_u + W$ accepted on $\Sym$ under
-completeness. Call a link \emph{inner} when it joins two occurrences of
-instances of $\Pat$, and call the classes of the instances of $\Pat$ for
-the equivalence relation generated by the inner links the
-\emph{components} of $\Gamma$. A component $C$, with the inner links
-between its instances, is an interaction over $\Pat_u$, admissible on
-$\Sym$ and connected, and solvable, since its equations are among those of
-$\Gamma$. Its \emph{pattern} $q_C$ is its degree with its plain residual
-$r(C)$, and a \emph{framing} of $C$ is a variant $s \colon r(C) \to L$ onto
-the list $L$ of $q_C$ in $\Pat_u$; there are exactly $a(q_C) := |\Aut(L)|$
-framings, a positive integer. Every occurrence of $r(C)$ is linked in
-$\Gamma$, since under completeness every literal is required, and not by an
-inner link, which would lie in $C$; so it is linked to an occurrence of
-$W$.
-
-\emph{Contraction.} Replace each component $C$ by one instance $v_C$ of
-$q_C$, with a framing $s_C$, moving each link of $\Gamma$ at an occurrence
-$o$ of $r(C)$ to the occurrence $s_C(o)$ of $v_C$. The result $\Gamma'$ is
-an interaction over $\Pat_u + W$ of the degree of $\Gamma$, and it is
-sparse. It is admissible on $\Sym$: a moved link joins $s_C(o)$, whose
-label is a variant of the value of $o$ in $r(C)$, to an occurrence $o'$ of
-$W$; as $\Gamma$ is solvable, that value and the value of $o'$ are
-complementary, so, by Fact~\ref{fact:descent}, the label of $s_C(o)$ is
-complementary to the label of $o'$, which generalises its value. As in the
-proof of Lemma~\ref{context:lem-gluing}, contracting first along the inner
-links (Lemma~\ref{lem:locality} and Fact~\ref{fact:staged-unification})
-gives the lists $r(C)$ juxtaposed with the instances of $W$, which the
-framings carry onto the juxtaposition of the instances of $\Gamma'$, the
-remaining links becoming those of $\Gamma'$; so $\Gamma'$ is solvable,
-with a residual that is a variant of that of $\Gamma$. It is connected,
-and complete, since every occurrence of each $v_C$ and every occurrence of
-$W$ is linked. So $\Gamma'$ is accepted. Conversely, let $\Gamma'$ be
-sparse and accepted, and choose for each instance $v$ of $\Pat$ a
-\emph{framed filling} of its pattern $q_v = (m, L)$: an interaction $C_v$
-over $\Pat_u$, admissible on $\Sym$, connected and solvable, of degree
-$m$, with a variant $s_v \colon r(C_v) \to L$. Gluing each $C_v$ into $v$
-along $s_v$ gives, by Lemma~\ref{context:lem-gluing}, as $\Gamma'$ links
-every occurrence of $v$, an accepted interaction $\Gamma$ with the degree
-of $\Gamma'$ and a residual that is a variant of that of $\Gamma'$. As
-$\Gamma'$ is sparse, the inner links of $\Gamma$ are those of the $C_v$,
-so its components are the $C_v$, framed by the $s_v$, and contracting
-gives back $\Gamma'$.
-
-\emph{Counting.} Let $\mathcal{G}$ be the groupoid of the interactions
-$\Gamma$ as above, of degree $n$ and with a residual that is a variant of
-$M$, each with a framing of each component, and of the isomorphisms of
-interactions that carry framings to framings. Let $\mathcal{D}$ be the
-groupoid of the sparse $\Gamma'$ as above, each with a framed filling of
-each instance of $\Pat$, and of the isomorphisms of interactions together
-with isomorphisms of the fillings that carry framings to framings. An
-isomorphism of $\Gamma$ that keeps framings maps components to components
-of the same pattern, so it induces an isomorphism of $\Gamma'$ that is the
-identity on the positions of each $v_C$, and isomorphisms of the fillings;
-and conversely. So contraction and gluing are inverse equivalences
-$\mathcal{G} \simeq \mathcal{D}$. They keep degrees, residuals, the
-multiset $\mathfrak{m}$ of the patterns of the components, which are the
-patterns of the instances of $\Pat$ in $\Gamma'$, and weights: the weight
-of $\Gamma$ is $w_W(\Gamma)$ times the product of $u$ at the patterns of
-its instances of $\Pat$, which is $w_W(\Gamma')$ times the product of the
-weights of the fillings. Fix $\mathfrak{m}$, and let
-$A(\mathfrak{m}) := \prod_{q \in \mathfrak{m}} a(q)$. In $\mathcal{G}$,
-$\Aut(\Gamma)$ acts on the $A(\mathfrak{m})$ families of framings, and the
-stabilisers are the automorphism groups of $\mathcal{G}$; by
-orbit--stabiliser, the weighted cardinality of $\mathcal{G}$ over
-$\mathfrak{m}$ is $A(\mathfrak{m}) \sum_{[\Gamma]} w(\Gamma)/|\Aut(\Gamma)|$,
-over the classes of interactions with the multiset $\mathfrak{m}$. In
-$\mathcal{D}$, forgetting the fillings lifts every isomorphism of sparse
-interactions, and its fibre over $\Gamma'$ is the product of the groupoids
-$\mathrm{Fill}(q_v)$ of the framed fillings of the patterns $q_v$; so, by
-Lemma~\ref{lem:fibred-cardinality} in $[0, \infty]$, the weighted
-cardinality of $\mathcal{D}$ over $\mathfrak{m}$ is
-$\sum_{[\Gamma']} (w_W(\Gamma')/|\Aut(\Gamma')|) \prod_v
-|\mathrm{Fill}(q_v)|$. Again by orbit--stabiliser on the $a(q)$ framings,
-$|\mathrm{Fill}(q)| = a(q) \sum_{[C]} w(C)/|\Aut(C)|$, where the filling
-without a link is one instance of $q$, with a trivial automorphism group
-and the weight $u(q)$, and the others are the derivations of $q$; so
-$|\mathrm{Fill}(q)| = a(q)\, \hat u(q)$. Equating the two cardinalities
-and dividing by the positive integer $A(\mathfrak{m})$ gives the formula
-restricted to $\mathfrak{m}$; summing over $\mathfrak{m}$ gives it.
+By Lemma~\ref{context:lem-closure}(1), with $Z := \Pat_u$ and the set of
+all literals as the requirement, the interactions over $\Pat_u + W$
+accepted on $\Sym$ under completeness correspond to the sparse ones over
+$\Pat_u^* + W$, with the same degrees, residuals up to variants, weights
+and isomorphisms. An object $C$ of $\Pat_u^*$ is an interaction over
+$\Pat_u$, admissible on $\Sym$, connected and solvable; its values,
+instances of literals, are literals, and its \emph{pattern} $q_C$ is its
+degree with its plain residual $r(C)$. By Lemma~\ref{context:lem-labels} we
+may replace each label of $\Pat_u^*$ by its value; by Lemma~\ref{lem:A2},
+take skeletal presentations of $\Pat_u^*$, with one object $C$ in each
+class, and of $W$; and, by Lemma~\ref{lem:orbit-stabiliser}, whose
+identities hold class by class, make the groups of $\Pat_u^*$ trivial, the
+weight of $C$ becoming $w(C)/|\Aut(C)|$. For each $C$, fix a variant
+$s_C \colon r(C) \to L$ onto the list $L$ of $q_C$ in $\Pat_u$, a morphism
+of $\Rc$, both lists being labelled by themselves. Moving links along the
+$s_C$ keeps acceptance, residuals up to variants and degrees
+(Lemma~\ref{lem:transport}), and sends the sparse interactions over
+$\Pat_u^* + W$ to those over $\Pat_{\hat u} + W$ and back. The objects
+with the pattern $q$ are the single instance of $q$, with a trivial
+automorphism group and the weight $u(q)$, and the derivations of $q$; so
+their weights add up to $\hat u(q)$, and
+Lemma~\ref{context:lem-merging}, with $k(C) := q_C$, gives the left-hand
+side as the sum of $w(\Gamma')/|\Aut(\Gamma')|$ over the classes of the
+sparse interactions $\Gamma'$ over $\Pat_{\hat u} + W$ accepted on $\Sym$
+under completeness, of degree $n$, with a residual that is a variant of
+$M$. Finally $w(\Gamma') = w_W(\Gamma') \prod_v \hat u(q_v)$, and the
+classes of sparse interactions, with their automorphism groups, do not
+depend on the function on patterns.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:full-weights}]
@@ -1301,31 +1265,29 @@ $\bar\kappa$, with the labelled list of the chosen index of $Z$, its
 degree, the weight $c_{\bar\kappa}$, the trivial group and the requirement
 $\Req(X)$; define $Q_Y$ in the same way from $V$, with $\Req(Y)$. For each
 index $j$ of $Z$, in the class $\bar\kappa$, fix an $R$-equivalence $s_j$
-from its list to that of $\bar\kappa$ in $Q_X$. Replacing the index $j$ of
-each instance by $\bar\kappa$, and moving its links along $s_j$, maps the
-interactions over $Z + W$ to those over $Q_X + W$. It keeps the values up
-to a renaming at each instance, so the equations, solvability,
-connectedness and, by (v), admissibility; it carries starred positions to
-starred positions, and each other label to a renaming of it, so by
-(i)--(iv), which hold for $Q_X$ as for $Z$, it keeps requirements, hence
-acceptance, and the residual up to a variant. The proof of
-Theorem~\ref{thm:weights}(2) then applies word for word: the classes above
-the class of an interaction $\bar\Gamma$ over $Q_X + W$ are the orbits of
-$\Aut(\bar\Gamma)$ on the choices of an index in the class of each
-instance, and their groupoid weights add up to that of $\bar\Gamma$, as
+from its list to that of $\bar\kappa$ in $Q_X$. Moving links along the
+$s_j$ keeps the values up to a renaming at each instance, so the
+equations, solvability, connectedness and, by (v), admissibility; it
+carries starred positions to starred positions, and each other label to a
+renaming of it, so by (i)--(iv), which hold for $Q_X$ as for $Z$, it keeps
+requirements, hence acceptance, and the residual up to a variant. As
 $c_{\bar\kappa}$ is the sum of the weights of the indices of $Z$ in
-$\bar\kappa$. So $\mu((Z + W)_{\Sym}) = \mu((Q_X + W)_{\Sym})$, and
-likewise for $V$ and $Q_Y$. Finally $Q_X$ and $Q_Y$ have the same indices,
-weights and degrees, and $R$-equivalent lists; moving links along fixed
-$R$-equivalences is a bijection between the interactions over $Q_X + W$
-and over $Q_Y + W$. It keeps acceptance: by (i)--(iv), read once relative
-to $\Req(X) \cup \Req(W)$ and once relative to $\Req(Y) \cup \Req(W)$,
+$\bar\kappa$, Lemma~\ref{context:lem-merging} gives
+$\mu((Z + W)_{\Sym}) = \mu((Q_X + W)_{\Sym})$, and likewise for $V$ and
+$Q_Y$. Finally $Q_X$ and $Q_Y$ have the same indices, weights and degrees,
+and $R$-equivalent lists, and moving links along fixed $R$-equivalences
+keeps acceptance: by (i)--(iv), read once relative to
+$\Req(X) \cup \Req(W)$ and once relative to $\Req(Y) \cup \Req(W)$,
 starred positions are required on both sides, as $R_X = R_Y$; the other
 labels that are literals not on $H$ are renamed, and are required exactly
 when they lie in $\Req(W)$; the labels on $H$ of $Q_X$ and $Q_Y$, which
 are labels of $Z$ and of $V$, and the plain terms, are never required; and
-the occurrences of $W$ are required alike. It keeps isomorphisms, weights,
-degrees and residuals up to variants. By staging, $X \simeq^H_\mu Y$.
+the occurrences of $W$ are required alike. It keeps the residual up to a
+variant, as an accepted interaction links every starred position and the
+other labels are renamed. So Lemma~\ref{context:lem-merging}, with $k$ a
+bijection, gives
+$\mu((Q_X + W)_{\Sym}) = \mu((Q_Y + W)_{\Sym})$. By staging,
+$X \simeq^H_\mu Y$.
 
 (2) Let $\sy u$ be a symbol outside $H$ fresh for $X$ and for $Y$; then it
 occurs in no value or label of $Z$ or $V$, and no literal on $\sy u$ lies
@@ -1697,8 +1659,8 @@ $m_Z(n, \varphi)$ to $\hat m_Z(n, \varphi)$; call $D_Z(n, \varphi)$ the
 contribution of those with a link. Let $Q$ be the programme with one index
 for each form of $Z$ or $V$, with a representative list from $Z$ or $V$,
 the degree of the form, the trivial group, and a weight $m$ to be chosen.
-As in (1), moving links along fixed forced equivalences, and the orbit
-counting of the proof of Theorem~\ref{thm:weights}(2), give
+Lemma~\ref{context:lem-merging}, with fixed forced equivalences as the
+$s_j$, gives
 $D_Z(n, \varphi) = D(n, \varphi; m_Z)$, where $D(n, \varphi; m)$ is the sum
 of $w(C)/|\Aut(C)|$ over the classes of interactions $C$ over $Q$ with the
 weights $m$, admissible on $\Sym$, connected and solvable, with a link, of
@@ -2130,19 +2092,19 @@ as before Theorem~\ref{context:thm-sm-counts}.
 
 \begin{lemma}[Linked closures]\label{context:lem-closure}
 Let $Z$ and $W$ be programmes and $\selr$ a requirement. Call an
-interaction over $Z^* + W$ \emph{separated} when none of its links joins
+interaction over $Z^* + W$ \emph{sparse} when none of its links joins
 two occurrences of instances of $Z^*$.
 \begin{enumerate}
 \item Replacing each instance of $Z^*$ by a copy of its interaction, with
   each link at one of its occurrences moved to the occurrence of the copy
   that this occurrence stands for, is an equivalence from the groupoid of
-  the separated interactions over $Z^* + W$ accepted on $\Sym$ relative to
+  the sparse interactions over $Z^* + W$ accepted on $\Sym$ relative to
   $\selr$ onto that of the interactions over $Z + W$ accepted on $\Sym$
-  relative to $\selr$. It keeps the residuals, up to variants, and the
-  degrees.
+  relative to $\selr$. It keeps the residuals, up to variants, the
+  degrees and the weights.
 \item Let $Z = X_H$, $\Omega$ a set of public literals, $W$ a programme
   free of $H$ with the requirement $\Req(\Omega)$, and
-  $\selr := \Req(X) \cup \Req(\Omega)$. In a separated interaction over
+  $\selr := \Req(X) \cup \Req(\Omega)$. In a sparse interaction over
   $Z^* + W$ accepted on $\Sym$ relative to $\selr$, an occurrence is linked
   exactly when its label lies in $\selr$; a label of $Z^*$ lies there
   exactly when it is a public literal in
@@ -2161,7 +2123,7 @@ admissible on $\Sym$, connected and solvable, as its equations are among
 those of $\Gamma$: an object of $Z^*$. Replacing each component $\delta$ by
 one instance of $Z^*$ with the object $\delta$, and moving each other link
 at an occurrence of $\delta$ to the position of its residual that this
-occurrence is, gives a separated interaction $\bar\Gamma$, with the same
+occurrence is, gives a sparse interaction $\bar\Gamma$, with the same
 labels at the links, so admissible, and connected. The equations of
 $\Gamma$ are those of the components, $E_{\mathrm{in}}$, which share no
 variable, and the others, $E_{\mathrm{out}}$. By
@@ -2178,14 +2140,16 @@ link inside a component uses, with the same labels and the same other
 links, so $\bar\Gamma$ is complete relative to $\selr$ exactly when $\Gamma$
 is. Replacing each instance of $Z^*$ by a copy of its interaction inverts
 this, up to the names of the instances, and the same arguments, read
-backwards, show that the replacement of a separated accepted interaction is
+backwards, show that the replacement of a sparse accepted interaction is
 accepted, its components being the copies. An isomorphism of interactions
 over $Z + W$ maps instances of $Z$ to instances of $Z$ and links between
 them to such links, hence components to components, and is on each an
 isomorphism of interactions, a morphism of $Z^*$; so it gives an
-isomorphism of the collapsed interactions, and conversely. Degrees add.
+isomorphism of the collapsed interactions, and conversely. Degrees add and
+weights multiply, as the degree and the weight of an object of $Z^*$ are
+the sum and the product of those of its instances.
 
-(2) In a separated interaction, the partner of an occurrence of an
+(2) In a sparse interaction, the partner of an occurrence of an
 instance of $Z^*$ is an occurrence of $W$, and the partner of an
 occurrence of $W$ is an occurrence of $W$ or of $Z^*$, whose labels are
 labels of $Z$. The labels of linked occurrences are complementary, so a
@@ -4548,7 +4512,7 @@ set $\Omega$ of its literal labels, which are public; let
 $\selr := \Req(X) \cup \Req(\Omega)$. Corollary~\ref{cor:laws}(3) gives
 $(X + W)_{\Sym} \simeq (Z + W)_{\Sym}$, and
 Lemma~\ref{context:lem-closure}(1) identifies the classes of the latter,
-with their residuals and degrees, with those of the separated interactions
+with their residuals and degrees, with those of the sparse interactions
 over $Z^* + W$ accepted on $\Sym$ relative to $\selr$; likewise for $Y$ and
 $V$, relative to $\Req(Y) \cup \Req(\Omega)$. By
 Lemma~\ref{context:lem-closure}(2), when
@@ -4561,7 +4525,7 @@ $V^*$ over a list $K$.
 remark after Lemma~\ref{context:lem-linked}, applied to $Z^* + W$ with its
 full subgroupoid on the classes of $\mathcal{S}$, which is finite in each
 degree, and with the parts $Z^*$ and the classes of $W$, gives the number
-of the separated classes of degree $n$ over a list that meet exactly the
+of the sparse classes of degree $n$ over a list that meet exactly the
 classes $\mathcal{S}$ of $W$: a sum over the marked shapes $\Gamma$ of
 $\frac{1}{|\Aut_{\mathrm{lk}}(\Gamma)|} \sum_{(\phi, g)}$ of the
 coefficient of $z^n$ in a product over the cycles of $\phi$, whose factor
@@ -4597,7 +4561,7 @@ $T_\kappa$ is the plain programme with the clauses
 $[\opp{\ell_j}, \sy m_j(U_j)]$, $j \in J$; its target is the list of the
 terms $(\sy m_{\kappa(r)}(U_{\kappa(r)}[\sigma_r]) \mid \sy m_{\kappa(r)}(U_{\kappa(r)}))$,
 $r \in S$, followed by the positions of $K$ outside $S$. It is one of the
-plain contexts of (2). Let $\Gamma$ be a separated interaction over
+plain contexts of (2). Let $\Gamma$ be a sparse interaction over
 $Z^* + T_\kappa$, accepted on $\Sym$ relative to $\Req(X) \cup
 \Req(T_\kappa)$, with a residual that is a variant of the target. Each
 literal $\opp{\ell_j}$ has the partner $\ell_j$, a public label of $X$ or
@@ -4706,7 +4670,7 @@ $L^\tau$; its target $T$ consists of the $h$ markers and the positions of
 $K$ outside $C$, with their values and labels. Its literals $\opp{v_r}$
 have the partners $\ell_r$, labels of $Z$ or of $V$, so they lie in $Q_X$
 and are required, as are its literals on $\sy b$. Let $\Gamma$ be a
-separated interaction over $Z^* + W$, accepted on $\Sym$ relative to
+sparse interaction over $Z^* + W$, accepted on $\Sym$ relative to
 $\Req(X) \cup \Req(W)$, with a residual that is a variant of $T$. As in the
 proof of Lemma~\ref{context:lem-readings}(3), as only the instances of $W$
 carry $\sy c$, $\Gamma$ has $h$ instances of $W$, linked along $\sy b$ in
@@ -4941,21 +4905,15 @@ of $X_H$ and $X'_H$ with the classes above; by Corollary~\ref{cor:laws}(3)
 and Lemma~\ref{lem:A2}, $(Z + W)_{\Sym}$ and $(V + W)_{\Sym}$ are
 equivalent over $\Rc$ to $(X + W)_{\Sym}$ and $(X' + W)_{\Sym}$. Pair the
 interactions over $Z + W$ and $V + W$ that have the same instances and
-links, the two clauses of $Z$ standing for those of $V$. The positions of
-these clauses are required on both sides, as both requirements contain
-every literal on $\sy f$. An occurrence of $W$ is required relative to
-$\Req(X) \cup \Req(W)$ exactly when it is relative to
-$\Req(X') \cup \Req(W)$: its label is not on $H$, and $\Req(X)$ and
-$\Req(X')$ agree off $H$. A
-link at the position $\sy f^+$ is admissible beside $V$ only if it is
-beside $Z$, by Fact~\ref{fact:descent} again; if it is admissible beside
-$Z$ only, its equation $\sy a \eqd u$, with $\sy f^-(u)$ the value at its
-other end, has no solution, since a solution would make $\sy f^+(\sy a)$
-complementary to that value, hence to its label. The values, and so the
-equations, are the same on both sides. Hence an interaction is accepted
-beside $Z$ exactly when its pair is accepted beside $V$, with the same
-residual, since the positions whose labels differ are linked; isomorphisms,
-weights and degrees are the same.
+links, the two clauses of $Z$ standing for those of $V$, which have the
+same values. The positions of these clauses are required on both sides, as
+both requirements contain every literal on $\sy f$; and an occurrence of
+$W$ is required relative to $\Req(X) \cup \Req(W)$ exactly when it is
+relative to $\Req(X') \cup \Req(W)$, as its label is not on $H$, and
+$\Req(X)$ and $\Req(X')$ agree off $H$. So, by
+Lemma~\ref{context:lem-required-labels}, an interaction is accepted beside
+$Z$ exactly when its pair is accepted beside $V$, with the same residual;
+isomorphisms, weights and degrees are the same.
 \end{proof}
 
 \begin{example}[Redistributed weights]\label{ex:redistributed-weights}

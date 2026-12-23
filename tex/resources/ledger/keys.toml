@@ -800,3 +800,24 @@ label = "types:rem-heawood"
 
 [RES-266]
 label = "types:lem-trees"
+
+[RES-300]
+label = "frag:thm-shift-graded-steps"
+
+[RES-301]
+label = "frag:prop-endpoint-height"
+
+[RES-302]
+label = "types:lem-transparent"
+
+[RES-303]
+label = "frag:lem-word-heights"
+
+[RES-304]
+label = "frag:lem-lineage"
+
+[RES-305]
+label = "types:lem-chain-bases"
+
+[RES-306]
+label = "types:lem-line-covers"

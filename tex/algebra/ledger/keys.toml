@@ -431,6 +431,12 @@ label = "lem:classical-decay"
 [ALG-190]
 label = "lem:classical-inversion"
 
+[ALG-320]
+label = "thm:classical-countable"
+
+[ALG-321]
+label = "rem:classical-continuum"
+
 [ALG-191]
 label = "def:contraction-substitution"
 

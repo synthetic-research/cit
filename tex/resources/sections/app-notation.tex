@@ -18,13 +18,13 @@ left out of $\pol_\foc$, $\cl_\foc$ and $\le_\foc$ when it is fixed. Small
 capitals name decision problems, as $\prob{Fin}_k$, and sans-serif letters
 complexity classes, as $\cc{P}$. Primes and indices give further objects of
 the same kind, as $u'$ and $E_1$, unless a row says otherwise. Some letters
-have a second role in part of the paper, among them $A$, $B$, $c$, $d$,
+have a second role in part of the paper, among them $A$, $B$, $c$, $C$, $d$,
 $D$, $e$, $f$, $F$, $g$, $G$, $h$, $H$, $J$, $K$, $L$, $M$, $N$, $O$, $p$, $P$,
-$q$, $Q$, $r$, $s$, $S$, $t$, $T$, $v$, $V$, $w$, $W$, $x$, $X$, $y$, $z$,
-$\alpha$, $\beta$, $\gamma$, $\delta$, $\Delta$, $\epsilon$, $\varepsilon$,
-$\zeta$, $\eta$, $\Theta$, $\vartheta$, $\iota$, $\kappa$, $\Lambda$,
-$\mu$, $\Xi$, $\pi$, $\rho$, $\sigma$, $\Sigma$, $\tau$, $\Phi$, $\psi$, $\omega$
-and $\Omega$; the table lists each role in the group where it is
+$q$, $Q$, $r$, $s$, $S$, $t$, $T$, $U$, $v$, $V$, $w$, $W$, $x$, $X$, $y$, $z$,
+$Z$, $\alpha$, $\beta$, $\gamma$, $\delta$, $\Delta$, $\epsilon$,
+$\varepsilon$, $\zeta$, $\eta$, $\Theta$, $\vartheta$, $\iota$, $\kappa$,
+$\Lambda$, $\mu$, $\Xi$, $\pi$, $\rho$, $\sigma$, $\Sigma$, $\tau$, $\Phi$,
+$\psi$, $\omega$ and $\Omega$; the table lists each role in the group where it is
 introduced. Letters for numbers, such as $k$, $l$, $m$, $n$, $\lambda$ and
 $\xi$, are reused with the meaning given where they occur. The notation of the
 sources, which quotations keep, is marked as theirs.
@@ -414,8 +414,6 @@ $g \cdot i$ & the image of $g$ under the rule $i$ &
   Sec.~\ref{dec:sec-supports} \\
 $K$; $\Omega_K$ & a finite set on which the rules act; the matrix of their
   weights on it & Lem.~\ref{dec:transfer} \\
-$(1 - \Omega)_v$ & $1 - \Omega$ with the column of $v \in K$ replaced
-  by $\mathbf 1$ & Lem.~\ref{dec:det-test} \\
 $x$; $u_P$ & the wire test $[\sy a^+(y), \sy b^-(y)]$; the point $\sum_i
   w_i [\sy a^-(t_i), \sy b^+(t'_i)]$ of a programme of rules &
   Sec.~\ref{dec:sec-table} \\
@@ -499,9 +497,15 @@ $\mathcal{C}(h, v)$; $D(h, v)$; $f_h$ & the two-clause programmes of
   Example~\ref{frag:ex-tall-rings} & Sec.~\ref{frag:sec-two-positions} \\
 $t'_{(e)}$; $K_e$; $K$ & $t'$ with its slots moved by $e$; the
   shared-value flows; their programme & Lem.~\ref{frag:lem-shared-values} \\
-$\frsh(E)$, $\frsh_j$; $c$, $\nu$ & the shift of a flow, of the index
-  $j$; the numbers of Theorem~\ref{frag:thm-shift-graded} &
+$\frsh(E)$, $\frsh_j$; $c$, $\nu$; $\nu^-$ & the shift of a flow, of the
+  index $j$; the numbers of Theorem~\ref{frag:thm-shift-graded}, and $c$
+  also that of Theorem~\ref{frag:thm-shift-graded-steps}, over the steps;
+  the number of Theorem~\ref{frag:thm-shift-graded-steps} &
   Sec.~\ref{frag:sec-two-positions} \\
+$P_h$; $\operatorname{lc}$, $\operatorname{rc}$; $\pi_i$ & the programme of
+  an endpoint of exponential height; the left and the right comb; the
+  address of $r$ letters that writes $i$ in binary &
+  Prop.~\ref{frag:prop-endpoint-height} \\
 $\Pi_n$ & the programmes that count in binary &
   Prop.~\ref{frag:prop-counters} \\
 $J_h$; $\operatorname{bal}(u_1, \dots, u_m)$ & a clause with tall loops;
@@ -649,6 +653,8 @@ $u \le v$ & the order $\le_\foc$ at $\Fset$: $u$ satisfies $\cl\eqto{v}$ &
   Sec.~\ref{types:sec-order} \\
 $e_{\sy a, t}$ & the unit vector at $(\sy a, t)$ & Sec.~\ref{types:sec-order}
   \\
+$\tau(E)$ & the least number of rows and columns that hold every pair of
+  $E$ & Lem.~\ref{types:lem-line-covers}, Thm.~\ref{types:thm-ferrers} \\
 $\wedge$; $\vee$; $e$ & meet; join; $\zs$ at $\Ffin$ and $\emptyconf$ at
   $\FGoI$ & Thm.~\ref{thm:infinite-bases}, Prop.~\ref{types:prop-operations}
   \\
@@ -762,8 +768,9 @@ $f[g]$; $\mathrm{pop}_f$, $\mathrm{push}_f$, $\mathrm{test}_{g_1, g_2}$ &
 $\langle i, e \rangle$, $\langle i, e, g \rangle$; $\diamond$;
   $\Omega_{\mathrm{mic}}$ & control states; the empty stack; the matrix of
   the micro graph & Lem.~\ref{dec:micro} \\
-$\pi$; $\tilde\Omega_v$ & the first pivot; the block of $v$ after
-  elimination & App.~\ref{app:proofs-deciding} \\
+$\pi$; $\Omega/I$; $\tilde\Omega_v$ & the first pivot; $\Omega_{JJ} +
+  \Omega_{JI}(1 - \Omega_{II})^{-1}\Omega_{IJ}$; the block of $v$ after
+  elimination & Lem.~\ref{dec:rotation}, App.~\ref{app:proofs-deciding} \\
 $\decval$; $\decroom$; $\langle t \rangle_j$ & the value of a gate; its
   headroom; a stack of height $j$ & Lem.~\ref{dec:gates} \\
 $F(r)$ & the next dispatch record after $r$ & Lem.~\ref{dec:clocked} \\

@@ -156,7 +156,7 @@ flowchart TD
   PFOC["Prog with a chosen focus<br/>III Def 3.2"]
   TYP["Types: concepts and intervals<br/>III Def 4.1"]
   MSK["Normal forms at foci<br/>IV Defs 4.7, 4.11"]
-  FA["Full abstraction<br/>I Thms 6.20, 6.33; IV Thms 4.8, 4.12"]
+  FA["Full abstraction<br/>I Thms 6.20, 6.38; IV Thms 4.8, 4.12"]
   RES["Width and rank at a focus<br/>IV Defs 2.3, 4.22"]
 
   UNI -->|instance of| CS
@@ -186,7 +186,7 @@ flowchart TD
 
 The edges show mathematical necessity, not closeness of subject:
 - I Thm 6.20 is derived from nonlinear masking;
-- I Thm 6.33 uses a triangular inversion of its own, so it has no edge to masking;
+- I Thm 6.38 uses a triangular inversion of its own, so it has no edge to masking;
 - IV Thms 4.8 and 4.12 depend on Paper IV's normal forms.
 
 The edges into models are in Section 5, and the ladder of levels is drawn in I3.
@@ -276,9 +276,10 @@ Each table is ordered by weakest hypotheses.
 ### 2.7 Interactions and execution
 
 - **Interactions, links, residuals and isomorphisms:** I Defs 2.10 to 2.13 and 3.7 to 3.12. Free action: I Lemma B.5 = III Lemma 2.3 (I16).
-- **Requirement and completions.** A programme carries its requirement. A set of expressions presents the requirement of the literals complementary to one of its literals, and is then a set of obligations for it (I Def 3.2, STR-019). A requirement is presented by a set of expressions exactly when it is ground (I Thm C.6(4), STR-228), and the ground requirements are exactly those that stubs encode (I Thm 7.15, STR-149). The two completions are two requirements: that of the programme, and the set of all literals (I Def 3.9, STR-026). "No requirement" is a selection, not a completion (I14).
+- **Requirement and completions.** A programme carries its requirement. A set of expressions presents the requirement of the literals complementary to one of its literals, and is then a set of obligations for it (I Def 3.2, STR-019). A requirement is presented by a set of expressions exactly when it is ground (I Thm C.6(4), STR-228), and the ground requirements are exactly those that stubs encode (I Thm 7.16, STR-149). The two completions are two requirements: that of the programme, and the set of all literals (I Def 3.9, STR-026). "No requirement" is a selection, not a completion (I14).
 - **Execution.**
   - Execution X_A = Int_A(X) is the groupoid of interactions accepted on A relative to Req(X) (I Def 3.15, STR-032). It is closed: X_A is again a programme, with the same requirement, Req(X_A) = Req(X) (I Prop 3.16, STR-033).
+  - Acceptance reads the labels only through the requirement, and values require only what their labels require; under completeness the values decide (I Lemma 7.9, STR-142) [paper]. So acceptance survives a change of labels and requirement that keeps the groupoid, the values and the action on positions and makes no unlinked occurrence required, with the same plain residual; it transfers both ways, with the residual, when requiredness is unchanged and the labels change only at required occurrences (I Lemma 6.50, STR-278) [paper].
   - For a selection σ, the groupoid Int_σ(X) (I Def 4.10, STR-053).
 - **The laws of execution:**
   - staging;
@@ -298,7 +299,8 @@ Each table is ordered by weakest hypotheses.
 - **The one law.** Take the sum, then execute the shared symbols (I8).
 - **Modules and contexts:** I Def 4.20 (STR-063). A context for H is a programme free of H: its requirement has no literal on H (I Def 3.6, STR-023).
 - **Privacy:** I Prop 4.24 (STR-067) and II Def 5.21 (ALG-062).
-- **The requirement of a context.** Beyond what its labels require, a context's requirement acts only as a filter. With W° the context W with the requirement that its labels present, the classes of (X + W)_Sym are those of (X + W°)_Sym whose residual has no label in Req(W). So the relations of I Def 4.30(1) (STR-073) do not change when the contexts are restricted to those whose requirement is presented by their labels, or is ground (I Section 4, paragraph "The requirement of a context"). A programme's own requirement is another matter: the programme with no clause and the requirement of the renamings of f⁻(x), which is not ground, is told apart from every plain programme by one of the contexts [f⁻(y)] and [f⁻(s₀)], with s₀ ground (I, after Prop A.58, STR-201).
+- **Separation:** I Thm 7.8 (STR-400) [paper]. W is separated from X on A when no label of X that lies in Req(X) and has its symbol in A is complementary to a label of W. For A ⊆ B it makes expansion an equivalence, (X_A + W)_B ≃ (X + W)_B; on plain programmes it is the condition "separated" of I Def 7.4 (STR-138) under structural maximality, and under completeness the premise of Maestracci's staging law by parts, that no literal of X on A has a partner in W.
+- **The requirement of a context.** Beyond what its labels require, a context's requirement acts only as a filter. With W° the context W with the requirement that its labels present, the classes of (X + W)_Sym are those of (X + W°)_Sym whose residual has no label in Req(W). So the relations of I Def 4.30(1) (STR-073) do not change when the contexts are restricted to those whose requirement is presented by their labels, or is ground (I Section 4, paragraph "The requirement of a context"). A programme's own requirement is another matter: the programme with no clause and the requirement of the renamings of f⁻(x), which is not ground, is told apart from every plain programme by one of the contexts [f⁻(y)] and [f⁻(s₀)], with s₀ ground (I, after Prop A.41, STR-201).
 - **Prog and its trace:** III Def 2.7, Thm 2.8 and Prop 2.11 (LOG-007, LOG-008, LOG-011).
 
 ### 2.9 Observation
@@ -456,7 +458,7 @@ flowchart LR
 - **Paper II already states both matrix formulas of #674** for its series of edges (II Thm 7.4, ALG-099) [paper]:
   - S_A = −log det(1 − Ω_AA)·[ ] + Σ Ω^∂ [λ⁻, λ′⁺];
   - Ω^∂ = Ω_∂∂ + Ω_∂A(1 − Ω_AA)⁻¹Ω_A∂.
-- **The transfer.** Send a counter rule to the edge between its control states, with coefficient w·x^charge·z^degree, over K(x₁, …, x_d). This gives a series of edges in the sense of II Def 7.3, since II asks only for a field of characteristic 0.
+- **The transfer.** Send a counter rule to the edge between its control states, with coefficient w·x^charge·z^degree, over K(x₁, …, x_d). This gives a series of edges in the sense of II Def 7.5, since II asks only for a field of characteristic 0.
 - **Three levels:**
 
   | Level | Object | Keeps | Loses |
@@ -496,7 +498,7 @@ flowchart LR
 
   Only the inversion is one theorem: masking, I Thm 6.15, and I Thm 6.18 for derivation systems [paper]. The other two steps are proved separately in each instance (F6 corrects this sentence; see below):
   - I Thm 6.20 (STR-120), for weights;
-  - I Thm 6.33 (STR-133), for counts, the cancellative case, with its own triangular inversion;
+  - I Thm 6.38 (STR-133), for counts, the cancellative case, with its own triangular inversion;
   - IV Thms 4.8 and 4.12 (RES-026, RES-030), at foci, whose proofs apply I Thm 6.15;
   - the Lean normal forms at three foci, proved separately;
   - #674's boundary full abstraction for counters.
@@ -525,6 +527,7 @@ flowchart LR
   - II Def 5.21 states Paper I's (P1) and (P2) [paper].
   - (P1) is Prog's typing condition and (X2)'s side condition, which is exact [Lean: #679 `Series.staging_iff`].
   - (P2) holds automatically under completeness and can be localised to A ∖ B [paper: I Prop 4.24(1), II Cor 5.24].
+  - For A ⊆ B, (P1) relaxes to separation from X on A (I Thm 7.8, STR-400) [paper]: whenever separation fails, staging fails for programmes with the same requirements, as I Prop 4.24(5) shows for (P2).
 - **One obstruction:** I Thm 8.3 (STR-160), III Ex 2.12 (LOG-012) and II Ex 5.25(2) (ALG-066). II Cor 5.20 (ALG-061) explains it: structural maximality is completeness after a freezing computed from the whole programme [paper; the unification is hand].
 
 **I9. The trace and the wires law.**
@@ -578,7 +581,7 @@ flowchart LR
   - a bound for balanced rules with variables [paper: IV Thms 5.5 and 5.6];
   - exact through exterior powers [paper: IV Thm 5.9].
 - **Cycle rank at least 2** gives factorial growth [paper: III Lemma 6.8, Thm 6.9].
-- **Weights refined by cycle rank** (I Rem B.9, STR-239) determine, for each V and r, the number of minimal interactions with V instances and cycle rank r, and so decide when the closed classes of two plain programmes, finite in each degree, are equivalent. Tag splits read them off the weights alone: the closed classes of two plain programmes, finite in each degree, are equivalent exactly when every tag split of the two has the same weights in each degree (I Cor B.10, STR-240). On two classes of ground plain programmes the weights decide without splitting (I Prop B.15, STR-241), through two analytic lemmas: exponentially small functions (I Lemma B.16, STR-242) and a rigid function (I Lemma B.17, STR-243) [paper]. Tag splitting is a concrete probe for the observability of closed classes (I7): two such programmes with equal weights are told apart, if at all, by the weights of a tag split (I Cor B.10).
+- **Weights refined by cycle rank** (I Rem B.10, STR-239) determine, for each V and r, the number of minimal interactions with V instances and cycle rank r, and so decide when the closed classes of two plain programmes, finite in each degree, are equivalent. Tag splits read them off the weights alone: the closed classes of two plain programmes, finite in each degree, are equivalent exactly when every tag split of the two has the same weights in each degree (I Cor B.11, STR-240). On two classes of ground plain programmes the weights decide without splitting (I Prop B.21, STR-241), through two analytic lemmas: exponentially small functions (I Lemma B.22, STR-242) and a rigid function (I Lemma B.23, STR-243) [paper]. Tag splitting is a concrete probe for the observability of closed classes (I7): two such programmes with equal weights are told apart, if at all, by the weights of a tag split (I Cor B.11).
 - **Lean:**
   - the matrix law Σ tr(Ωᵏ)/k = −log det(1 − Ω) is in #674;
   - only finiteness is on main.
@@ -721,7 +724,7 @@ flowchart LR
 **I30. Counts and weights.**
 *Distinction · proved · paper, hand · keep distinct.*
 - **Counts and weights see different invariants.** The programmes with one clause [ ] of degree and weight 1, and the groups ℤ/4 and ℤ/2 acting trivially, have the same cycle index, hence the same counts by degree, and the different series ¼z[ ] and ½z[ ] [paper: II Prop 6.17]. They have the same counts in every context, since execution acts on cycle indices (II Cor 6.20) [hand].
-- **Counts refined by degree differ from unrefined counts** [hand]: one clause [ ] of degree 1 against degree 2. So I Thm 4.32 and I Thm 6.33 concern different relations.
+- **Counts refined by degree differ from unrefined counts** [hand]: one clause [ ] of degree 1 against degree 2. So I Thm 4.32 and I Thm 6.38 concern different relations.
 - **Two quotients** [hand, in outline; F4]. On programmes with groups at 1, counts and weights give two compact closed quotients. Neither determines the other, and the two together are still not faithful.
 
 ## 4. Law hierarchy
@@ -741,7 +744,7 @@ The general forms are the groupoid form (I Thm 4.18 with I Prop 4.26) and the op
 | programmes and contexts | I Thm 4.23, Prop 4.24, Cor 4.25, Thm 4.32 | STR-066 to STR-075 | D; the necessity in Thm 4.23(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
 | series | II Cors 5.8, 5.13(3) and 5.16, Prop 5.17 | ALG-049 to ALG-058 | D | `Contraction.hide_hide_add` |
 | weights | I Thm 6.9(3); II Thm 5.22 | STR-109, ALG-063 | S (orbit–stabiliser; algebraic) | `weightedExecution_union_hide` |
-| sets and counts | I Cors 4.29 and 4.35, Thm 4.37, Thms 7.9, 7.10 and 7.14; II Cors 5.10 and 5.28 | | D | core `hide_hide_sameClauses` and companions |
+| sets and counts | I Cors 4.29 and 4.35, Thm 4.37, Thms 7.10, 7.11 and 7.15; II Cors 5.10 and 5.28 | | D | core `hide_hide_sameClauses` and companions |
 | flow | II Thm 4.12(1) | ALG-038 | S; derivable, since the flow is execution with no requirement | — |
 | at 1 | III Lemma 2.6 (X2); II Cor 5.26 | LOG-006, ALG-067 | S in III; D in II | #679 `Series.execution_staging` |
 | rules | axiom (X2) | | — | #678, the field `ExecutionRules.execute_add_execute` |
@@ -817,6 +820,8 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 - II Cor 4.8 (ALG-034);
 - III (X1).
 
+**The merging step** (I Lemma A.11, STR-401) [paper]. Merging the indices of a programme given by a skeletal presentation with trivial groups, along a map that keeps degrees and adds their weights, keeps the groupoid weight of every set of interactions closed under isomorphism and of its preimage, beside every programme, degree by degree. It carries I Thm 6.9(2) (STR-109), Prop 6.25(1) (STR-124), Thm 6.28(2) (STR-253) and Lemma A.15 (STR-255).
+
 **Lean:**
 - #679 `Programme.Presents.execution_eq`;
 - main `weightedExecution_eq_of_programme_eq`.
@@ -827,7 +832,7 @@ II Thm 3.10 (ALG-022) needs (C1) and (C3), with (C4) for global contractions and
 
 **Adequacy: the outcome depends on the module only through its valuation** [paper]:
 - I Thm 6.9(2), for weights;
-- I Cor 6.28(2), for counts;
+- I Cor 6.33(2), for counts;
 - I Prop 4.31(2), for sets.
 
 The exception is grounding (I20).
@@ -878,7 +883,7 @@ IV claims no theorem linking the lines, and there is none (F8b, answered in Sect
 This is I24. Observational equivalence contains the kernel of the retraction. Consequences:
 - III Thm 5.5;
 - IV Prop 4.13;
-- the cone description at F_set (IV Thm 8.10).
+- the cone description at F_set (IV Thm 8.13).
 
 ## 5. Model map
 
@@ -981,7 +986,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | the flow (II Section 4.4) | special case of staging, plus the flow equation | supporting | derive from staging | — | keep as a corollary |
 | regimes, exact conditions and freezing (II Sections 5.4–5.6) | where the operators are conditional expectations | supporting | keep | #677 | keep |
 | masking and derivation systems (I Section 6.2; IV Thms 4.8 and 4.12) | the inversion method | core | two theorems: linear masking with the monoid as a parameter, and nonlinear masking over semirings under F7's conditions (I10) | linear masking for every monoid cancellative up to absorption; nonlinear masking fits a commutative semiring with a predicate for cancellation up to absorption (F7) | state them before any interaction |
-| full abstraction (I Sections 6.3–6.4; IV Section 4; #674) | characterisation | principal | results to keep; F6 gives one theorem of which all five are instances | the normal forms at three foci; #674's; the triangular inversion generalises #674's induction (F6) | keep: Thms 6.20 and 6.33 and Cor 6.34 central; Cors 6.21 and 6.22 and Prop 6.24 supporting; Cor 6.30, Ex 6.31 and Thm 6.32 as obstructions |
+| full abstraction (I Sections 6.3–6.4; IV Section 4; #674) | characterisation | principal | results to keep; F6 gives one theorem of which all five are instances | the normal forms at three foci; #674's; the triangular inversion generalises #674's induction (F6) | keep: Thms 6.20 and 6.38 and Cor 6.53 central; Cors 6.21 and 6.22 and Prop 6.25 supporting; Cor 6.35, Ex 6.36 and Thm 6.37 as obstructions |
 | observation (III Section 3) | phase space on the unit, focussed orthogonality elsewhere | core | keep | — | keep |
 | types, general part (III Def 4.1 to Prop 4.13; #680) | structure over a category with a focus | core | state once over any category with a focus | #680: core; apply it at Prog | state once |
 | types, Prog-specific (III Thm 4.7, Props 4.16 to 4.18 and examples) | model | supporting | model and examples | — | examples |
@@ -995,10 +1000,10 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | complexity (IV Section 6) | decision procedures | principal | keep | — | keep, as a principal result of Paper IV |
 | fragments (IV Section 7) | decision procedures | supporting | keep; uniform height holds exactly when (H) holds and the least heights of the connected matchings of cycle rank 1 are bounded (IV Prop 7.15, RES-120), and one repeated context has eventually periodic solvability with bounded heights (IV Prop 7.16, RES-121) | — | keep |
 | observational order (IV Thm 4.17, RES-035; IV Prop 4.18; IV Thm 4.19, RES-037) | characterisation | core | keep: the order at each focus on finite flat points, and the chain of flow orders with witnesses that the converses fail; rectangle weights (4) do not give the order (3), since a tape test separates a pair that satisfies (4) (IV Prop 4.24, RES-124), and (3) and (4) agree in the rectangular cases (IV Cor 4.22, RES-123), through rectangular anchors (IV Thm 4.21, RES-122) | — | keep |
-| finite presentations under tensor (IV Thm 8.6, RES-091) | presentation resources | core | keep: at F_set the finitely presented tight types form a \*-autonomous full subcategory, and a tensor of types with test numbers m and n needs at most mn + m + n tests, a bound that is attained; finite bases alone are not closed under duals, since a formula stands for a finitely based type under every interpretation of its atoms by finitely based tight types exactly when no atom occurs dualised in it (IV Prop 8.9, RES-119); at the other four foci a tensor of two of them can fail to be finitely based | — | keep |
-| the order at F_set (IV Thm 8.10, RES-094) | characterisation | core | keep: the order is read from count cones | — | keep |
-| test bases at F_set (IV Thm 8.12, RES-096) | presentation resources | core | keep: with no weight at [ ], a point's closed predicate is finitely based exactly when its rank at F_set is 0; with a positive weight there, the rank does not decide | — | keep |
-| undecidable point equality (IV Thm 8.14, RES-098) | obstruction | principal | keep: point equality of maps given by finite programmes with weights 1 is undecidable, through two-counter machines | — | keep |
+| finite presentations under tensor (IV Thm 8.7, RES-091) | presentation resources | core | keep: at F_set the finitely presented tight types form a \*-autonomous full subcategory, and a tensor of types with test numbers m and n needs at most mn + m + n tests, a bound that is attained; finite bases alone are not closed under duals, since a formula stands for a finitely based type under every interpretation of its atoms by finitely based tight types exactly when no atom occurs dualised in it (IV Prop 8.10, RES-119); at the other four foci a tensor of two of them can fail to be finitely based | — | keep |
+| the order at F_set (IV Thm 8.13, RES-094) | characterisation | core | keep: the order is read from count cones | — | keep |
+| test bases at F_set (IV Thm 8.15, RES-096) | presentation resources | core | keep: with no weight at [ ], a point's closed predicate is finitely based exactly when its rank at F_set is 0; with a positive weight there, the rank does not decide | — | keep |
+| undecidable point equality (IV Thm 8.37, RES-098) | obstruction | principal | keep: point equality of maps given by finite programmes with weights 1 is undecidable, through two-counter machines | — | keep |
 | the rest of IV Section 8 (test bases) | presentation resources | core | keep | — | keep |
 | the counter transfer and boundary full abstraction (#673, #674) | bridge and characterisation | core | results to keep (I5, I7) | extract: the matrix modules are general and are the missing Lean half of II Thm 7.4; the counter results follow | IV Section 5.6, or I Section 6 |
 | one obstruction (I Thm 8.3, III Ex 2.12, II Ex 5.25) | obstruction | supporting | one family, explained by II Cor 5.20 | — | one family |
@@ -1148,7 +1153,7 @@ Building the map raised eight questions about the foundations. Each comes from a
     - The hypothesis holds up to equivalence: Prog is equivalent, not isomorphic, to the Int construction on its one-sided part, with execution as the trace.
     - The value of a closed loop depends on the system: ∞·[ ] in plain unification, and 0 when contraction may not close a cycle (5.2).
 - **F6. Can full abstraction be one theorem,** with the class of contexts and the reading as parameters (I7)?
-  - **Answered: yes** (record on #681, checked). One theorem with four hypotheses: adequacy, rerouting, separation and inversion. Rerouting and inversion are shared theorems; adequacy and separation are specific to each model. I Thms 6.20 and 6.33, IV Thms 4.8 and 4.12, and #674's theorem are instances (I7).
+  - **Answered: yes** (record on #681, checked). One theorem with four hypotheses: adequacy, rerouting, separation and inversion. Rerouting and inversion are shared theorems; adequacy and separation are specific to each model. I Thms 6.20 and 6.38, IV Thms 4.8 and 4.12, and #674's theorem are instances (I7).
 - **F7. Are masking and foci one structure?** Masking is absorption at a one-point focus (I10), the scalars on the unit form a phase space (I19), and tight types are concepts (I18). Also: the algebraic hypotheses of nonlinear masking, and whether the Boolean rows of I10 follow from I Thm 6.18.
   - **Answered** (record on #681, checked).
     - Not one structure: they compose. Pointwise, masking is absorption at a one-point focus. A value focus reads through weighted cardinality, then a quotient of [0, ∞] in which masking is exact, then masking there. The only single structure is the polarity built from the transform, which says nothing new.

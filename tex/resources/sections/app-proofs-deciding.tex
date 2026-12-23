@@ -94,12 +94,14 @@ of determinants, and evaluate a circuit for each determinant depth first.
 most $n$ bits, and extend $\Omega_K$ by zero rows and columns to a matrix
 $\Omega'$ indexed by $K'$. It has the eigenvalues of $\Omega_K$ and
 otherwise $0$, so $\specrad(\Omega') = \specrad(\Omega_K)$. By
-Lemma~\ref{dec:det-test}, $\specrad(\Omega') < 1$ exactly when $|K'| + 1$
-determinants are positive. Multiply the matrices by the product of the
-denominators of the weights, a positive integer of at most $n^2$ bits, and
+Lemma~\ref{dec:det-test}, $\specrad(\Omega') < 1$ exactly when the $|K'|$
+leading principal submatrices of $1 - \Omega'$, in a fixed order of the
+strings, have positive determinants. Multiply the matrices by the product
+of the denominators of the weights, a positive integer of at most $n^2$
+bits, and
 decide the signs of the determinants of the resulting integer matrices one
 after the other, with a counter of $n + 2$ bits. Each of these matrices
-has the dimension $|K'| < 2^{n+1}$ and entries of at most $n^2 + 2n + 2$
+has a dimension at most $|K'| < 2^{n+1}$ and entries of at most $n^2 + 2n + 2$
 bits, sign included, and each entry is computed in space polynomial in $n$
 from the hypotheses. Write $n'$ for the number of bits of such a matrix;
 then $\log n' = O(n)$.
@@ -168,9 +170,10 @@ $v'$ is reachable from $v$ in at most $n - 1$ steps, that is, at all.
 \emph{Step 2 (membership in $\cc{PL}$).} By
 Proposition~\ref{auto:prop:ground} and Theorem~\ref{thm:spectral}, $\mval
 < \infty$ exactly when the matrix $\Omega$ of the graph has
-$\specrad(\Omega) < 1$, and by Lemma~\ref{dec:det-test}, exactly when $|K|
-+ 1$ matrices have positive determinants, where $K$ is the set of the
-vertices. Multiplied by the product of the denominators of the weights,
+$\specrad(\Omega) < 1$, and by Lemma~\ref{dec:det-test}, exactly when $|K|$
+matrices have positive determinants, the leading principal submatrices of
+$1 - \Omega$ in a fixed order of the set $K$ of the vertices. Multiplied by
+the product of the denominators of the weights,
 they become integer matrices whose entries are sums of products of the
 numerators and the denominators of the weights, computed in logarithmic
 space, since iterated multiplication is \cite[Cor.~6.3 and
@@ -319,27 +322,39 @@ terms have heights at most $h$ and stacks with the base $\nil \in
 
 \subsubsection{The stack tree}
 
-\begin{lemma}\label{dec:rotation}
-Let $\Omega$ be a nonnegative square matrix, read as a graph with weighted
-edges, and mark a set of its indices that every closed walk visits. Then
-$c(\Omega)$ is the sum of $w/e$ over the closed walks that start at a
-marked index, where $w$ is the product of the weights of the edges of the
-walk and $e$ the number of its visits to marked indices, the start
-counted and the end not.
+\begin{lemma}[Cutting at a set of indices]\label{dec:rotation}
+Let $\Omega$ be a nonnegative real square matrix, read as a graph with
+weighted edges, with its indices split into two sets $I$ and $J$, and
+$\Omega_{JI}$ its block at the rows $J$ and the columns $I$, and so on.
+Then $c(\Omega)$ is $c(\Omega_{II})$ plus the sum of $w/e$ over the closed
+walks that start in $J$, where $w$ is the product of the weights of the
+edges of the walk and $e$ the number of its visits to $J$, the start
+counted and the end not. If $\specrad(\Omega_{II}) \ge 1$, then
+$\specrad(\Omega) \ge 1$. Otherwise that sum is $c(\Omega/I)$, where
+\begin{leftdisplay}
+\Omega/I := \Omega_{JJ} + \Omega_{JI}(1 - \Omega_{II})^{-1}\Omega_{IJ},
+\end{leftdisplay}
+and $\specrad(\Omega) < 1$ exactly when $\specrad(\Omega/I) < 1$.
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
 $\trace(\Omega^n)$ is the sum of $w$ over the closed walks of length $n$,
-each with its start. Rotating a closed walk to start at one of its visits
-to a marked index is a bijection from the pairs of a closed walk of length
-$n$ and such a visit onto the pairs of a closed walk of length $n$ that
-starts at a marked index and an offset in $\{0, \dots, n - 1\}$, and it
-keeps $w$ and $e$. Every closed walk visits a marked index, so
-$\trace(\Omega^n)$ is the sum of $w/e$ over the pairs of the first kind,
-that is, $n$ times the sum of $w/e$ over the closed walks of length $n$
-that start at a marked index. Dividing by $n$ and summing over $n$ gives
-the claim.
+each with its start, and those that stay in $I$ give
+$\trace(\Omega_{II}^n)$. Rotating a closed walk to start at one of its
+visits to $J$ is a bijection from the pairs of a closed walk of length $n$
+and such a visit onto the pairs of a closed walk of length $n$ that starts
+in $J$ and an offset in $\{0, \dots, n - 1\}$, and it keeps $w$ and $e$.
+So the closed walks that visit $J$ give $n$ times the sum of $w/e$ over
+the closed walks of length $n$ that start in $J$; dividing by $n$ and
+summing over $n$ gives the first claim. If $\specrad(\Omega_{II}) < 1$,
+then $(1 - \Omega_{II})^{-1} = \sum_{k \ge 0} \Omega_{II}^k$, so
+$(\Omega/I)(v, v')$ is the sum of $w$ over the walks from $v$ to $v'$ with
+all inner indices in $I$, and cutting a closed walk at its visits to $J$
+shows that those that start in $J$ and visit it $e$ times weigh
+$\trace((\Omega/I)^e)$ in total. The claims on $\specrad$ follow, since a
+nonnegative real matrix has spectral radius less than $1$ exactly when its
+$c$ is finite (\compIII, Lemma ``Nonnegative matrices'').
 \end{proof}
 
 \paragraph{The micro graph.} Number the operations of the macro of a rule
@@ -388,7 +403,8 @@ Order the control states of each rule $i$ as $\langle i, 0 \rangle <
 \langle i, 1, g \rangle < \langle i, 1 \rangle < \langle i, 2, g \rangle <
 \cdots < \langle i, n_i, g \rangle$, for all $g$. An edge that does not
 end at $o_0$ either leaves $o_0$ or goes from a control state of a rule
-to a later one of the same rule; so every closed walk visits $o_0$. A
+to a later one of the same rule; so every closed walk visits $o_0$, and the
+block at the other vertices has $c = 0$. A
 closed walk that starts at $(o_0, v)$ and visits $o_0$ $e$ times is a
 sequence of $e$ complete macros, from $v$ back to $v$, and its weight is
 that of the word of their rules; conversely, every closed walk of macros
@@ -431,50 +447,16 @@ Lemma~\ref{dec:micro}, this decides $\prob{Exist}_1$ in polynomial time.
 \subsubsection{Pivots and the sign filter}
 
 \begin{proof}[Proof of Lemma~\ref{dec:pivots}]
-We follow one step of the elimination, by induction on the number $n$ of
-indices. Permuting the rows and the columns in the same way keeps $\Omega$
-nonnegative and keeps its spectral radius, so let the order be $1, \dots,
-n$. For $n = 0$ there is no pivot, and $\specrad(\Omega) = 0$. Let $n \ge
-1$, and let $\pi := 1 - \Omega(1, 1)$ be the first pivot.
-
-\emph{Step 1 (one step).} If $\pi \ne 0$, eliminating the first index
-leaves the Schur complement of $\pi$, and the elimination goes on with it
-in the same order. The entries of $1 - \Omega$ off the diagonal are the
-numbers $-\Omega(i, j)$, so the Schur complement is $1 - \Omega'$, where
-$\Omega'$ is indexed by $2, \dots, n$ and
-\begin{leftdisplay}
-\Omega'(i, j) := \Omega(i, j) + \frac{\Omega(i, 1)\Omega(1, j)}{\pi}.
-\end{leftdisplay}
-If $\pi > 0$, then $\Omega'$ is nonnegative, and by induction $1 -
-\Omega'$ meets only positive pivots exactly when $\specrad(\Omega') < 1$.
-So it remains to show that $\specrad(\Omega) < 1$ exactly when $\pi > 0$
-and $\specrad(\Omega') < 1$. For a vector $\psi$ indexed by $1, \dots, n$
-and its restriction $\psi'$ to $2, \dots, n$, a computation gives, for $i
-\ge 2$,
-\begin{leftdisplay}
-((1 - \Omega')\psi')(i) = ((1 - \Omega)\psi)(i) + \frac{\Omega(i,
-  1)}{\pi}((1 - \Omega)\psi)(1).
-\end{leftdisplay}
-
-\emph{Step 2 (if $\specrad(\Omega) < 1$).} The vector $\psi := \sum_{e \ge
-0} \Omega^e \mathbf 1$ has entries at least $1$, and $(1 - \Omega)\psi =
-\mathbf 1$. Its first entry gives $\pi\psi(1) = 1 + \sum_{j \ge 2}
-\Omega(1, j)\psi(j) > 0$, so $\pi > 0$. By the identity, $(1 -
-\Omega')\psi' \ge \mathbf 1$, entry by entry; so $\Omega'\psi' < \psi'$,
-and $\specrad(\Omega') < 1$ by \compIII, Lemma ``Nonnegative matrices''.
-
-\emph{Step 3 (if $\pi > 0$ and $\specrad(\Omega') < 1$).} Let $\psi' :=
-\sum_{e \ge 0} \Omega'^e \mathbf 1$, so that $\psi' \ge \mathbf 1$ and $(1
-- \Omega')\psi' = \mathbf 1$. For a number $\delta > 0$, extend $\psi'$ to
-$\psi$ by
-\begin{leftdisplay}
-\psi(1) := \frac{1}{\pi}\Bigl(\delta + \sum_{j \ge 2} \Omega(1,
-  j)\psi'(j)\Bigr),
-\end{leftdisplay}
-so that $\psi > 0$ and $((1 - \Omega)\psi)(1) = \delta$. By the identity,
-$((1 - \Omega)\psi)(i) = 1 - \delta\,\Omega(i, 1)/\pi$ for $i \ge 2$,
-which is positive for $\delta$ small enough. Then $\Omega\psi < \psi$, and
-$\specrad(\Omega) < 1$ by the same lemma.
+By induction on the number $n$ of indices; for $n = 0$ there is no pivot,
+and $\specrad(\Omega) = 0$. Let $n \ge 1$, let $I$ hold the first index and
+$J$ the others, and let $\pi := 1 - \Omega(1, 1)$ be the first pivot. If
+$\pi \le 0$, then $\specrad(\Omega_{II}) = \Omega(1, 1) \ge 1$, and both
+sides fail, by Lemma~\ref{dec:rotation}. If $\pi > 0$, eliminating the
+first index leaves the Schur complement $1 - \Omega_{JJ} -
+\Omega_{JI}\pi^{-1}\Omega_{IJ} = 1 - \Omega/I$, and the elimination goes on
+with it in the same order. As $\Omega/I$ is nonnegative, by induction this
+meets only positive pivots exactly when $\specrad(\Omega/I) < 1$, that is,
+by Lemma~\ref{dec:rotation}, when $\specrad(\Omega) < 1$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:posslp}]

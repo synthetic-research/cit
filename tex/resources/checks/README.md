@@ -37,9 +37,9 @@ wall-clock times of single runs. The scripts `check.py` and
 2026-12-16, three scripts of `types/` in another, on 2026-12-17, the
 script of `focus/` in another, on 2026-12-17, `residual_size_check.py`
 of `composition/` in another, on 2026-12-17, `types/exclusion.py` and
-`types/census.py` in another, on 2026-12-20, and `types/staircase.py`,
-`types/covers.py`, `types/designs.py` and `types/assignments.py` in
-another, on 2026-12-21.
+`types/census.py` in another, on 2026-12-20, `types/staircase.py`,
+`types/covers.py` and `types/assignments.py` in another, on 2026-12-21,
+and `types/designs.py` in another, on 2026-12-23.
 
 Run a script by its path, from any directory, for example
 
@@ -93,10 +93,11 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For `feasible_cov.py`, `upper_bound.py` and `species_check.py` in
   `types/`, the outputs are those of their first runs, on 2026-12-17,
   and a second run reproduces each byte for byte. For `exclusion.py` and
-  `census.py`, they are those of their first runs, on 2026-12-20, and for
-  `staircase.py`, `covers.py`, `designs.py` and `assignments.py` those of
-  their runs of 2026-12-21, after the changes of that day; a second run
-  reproduces each byte for byte.
+  `census.py`, they are those of their first runs, on 2026-12-20, for
+  `staircase.py`, `covers.py` and `assignments.py` those of their runs of
+  2026-12-21, after the changes of that day, and for `designs.py` that of
+  its run of 2026-12-23, after a change of the wording of its output; a
+  second run reproduces each byte for byte.
 - For the script in `focus/`, `check_tape_test-output.txt` is the output
   of its first complete run, and a second run reproduces it byte for
   byte.
@@ -565,8 +566,8 @@ programmes.
   `types:lem-all-pairs`, exactly, in five cases. Supports
   `types:prop-lower-bound`, `types:prop-small-relations` and
   `types:cor-feasible` (Section 8). 0.1 s. `72951dc1a3c41376`.
-- `upper_bound.py`. The least number of tests of the construction in the
-  proof of `types:prop-small-relations`, over the divisions of E into
+- `upper_bound.py`. The least number of tests of the construction of
+  `types:lem-chain-bases`, over the divisions of E into
   cov(E) feasible sets and the placements of the lifts of the pairs inside
   components that are not in E: lb(E) for 29 of the 35 relations, 5 for
   the six others, 6 for the octagon (which takes 5 with three feasible
@@ -632,25 +633,35 @@ programmes.
   Reads `staircase.py`. Supports `types:lem-cover-numbers`,
   `types:prop-seven-tests` and `types:lem-trees` (Section 8 and its
   appendix). 2.2 s. `d4d3b871942598d0`.
-- `designs.py`. The test bases of the construction in the proof of
-  `types:prop-small-relations` for the paths of 1 to 40 pairs, the
+- `designs.py`. Test bases of the construction of
+  `types:lem-chain-bases`, checked against its criterion of chains (1),
+  for the paths of 1 to 40 pairs, the
   cycles of 2n pairs with 3 <= n <= 40, the staircases T_1 to T_12 and
   the 923 relations with nested rows within six rows and six columns
-  (with the sets of the proof of `types:thm-ferrers` and every gap in
-  x_+), T_5' of `types:prop-seven-tests`, the tree Y_7 of
+  (the r longest rows, for a best r, and the other pairs column by
+  column, with every gap in x_+; for the staircases also their n rows,
+  with every gap in x_+), T_5' of `types:prop-seven-tests` (its
+  five rows, with the gaps in the tests of the rows 2 to 4), the tree Y_7 of
   `types:prop-assignment-numbers`(1), the relation of
   `types:thm-spider` and the tree of nine pairs that contains it: the
   sets are feasible and cover E, every gap is lifted once, no chain of
   the lifts of a test closes up or runs from a row to a column of its
   set, and the tests number at most 5, 5, n + 2, 2 + cov(E), 7, 5, 5 and
-  5. It checks the numbers that the paper prints for the relations with
-  nested rows, T_5' and Y_7. lb(E) = 4 for the paths of 3 to 12 pairs
+  5. For the relations with nested rows and T_5' these are not the bases
+  of the proofs of `types:thm-ferrers` and `types:prop-seven-tests`,
+  which place the gaps by the lines of a least cover
+  (`types:lem-line-covers`), but have as many tests. It checks numbers of
+  `types:lem-chain-bases`(3) for these bases of the relations with nested
+  rows (nu_i = -2 lambda_i and nu'_j = 1 - 2 rho_j, with rho_j the least
+  number of pairs in a row of the column j) and of T_5', which the paper
+  does not print, and those that the paper prints for Y_7. lb(E) = 4 for
+  the paths of 3 to 12 pairs
   and the cycles with n <= 10, lb(E) = 2 + cov(E) = 4 for the two trees,
   and lb(E) = 4, cov(E) = 3 for Y_7. Controls: nine wrong designs, one
   of them with wrong numbers, are rejected, each by the check named.
   Supports `types:prop-small-relations`(2), `types:thm-ferrers`,
   `types:prop-seven-tests`, `types:prop-assignment-numbers`(1) and
-  `types:thm-spider` (Section 8). 0.2 s. `7a672eb57b39756a`.
+  `types:thm-spider` (Section 8). 0.2 s. `f41de5305357cc12`.
 - `assignments.py`. Assignment numbers lb2(E): the least number of tests
   on which every row, every column and every pair of E can be given a
   test under the rules (1) to (3) of `types:prop-assignments`, by a

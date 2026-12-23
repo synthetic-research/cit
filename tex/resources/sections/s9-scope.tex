@@ -762,8 +762,11 @@ narrows.
 \begin{itemize}
 \item \emph{Deciding (H).} Is (H) decidable? Theorem~\ref{thm:fragments}
   decides it on fragments, each with a bound $d$ such that (H) holds
-  exactly when $\Hd{d}$ does, and Section~\ref{sec:fragments} shows that
-  variants of (H) are undecidable. Condition (H) itself is open. Where it
+  exactly when $\Hd{d}$ does,
+  Theorem~\ref{frag:thm-shift-graded-steps} gives such a $d$ when each
+  index has at most two positions on $R$ and the flows of the steps are
+  shift-graded, and Section~\ref{sec:fragments} shows that variants of (H)
+  are undecidable. Condition (H) itself is open. Where it
   is decidable, what does it cost? On graded programmes in which every
   index with a position on $R$ has exactly two, the negative and the
   positive literal of one symbol $\sy b$, the same for all indices,
@@ -851,10 +854,10 @@ narrows.
   and Theorem~\ref{frag:thm-slots}(3)); and when
   Proposition~\ref{frag:prop-disjoint}(3) applies to $f + S$, or to the
   sum of the two shared-value flows, with
-  Lemma~\ref{frag:lem-shared-values}(3). And (H) implies $\UH$ whenever
-  each index has at most two positions on $R$ and the flows of the steps
-  are shift-graded (the remark after
-  Theorem~\ref{frag:thm-shift-graded}). Doubling machines, which act on how often the
+  Lemma~\ref{frag:lem-shared-values}(3). And (H) implies $\Hd{d}$, for a
+  $d$ computed from $P$, whenever each index has at most two positions on
+  $R$ and the flows of the steps are shift-graded
+  (Theorem~\ref{frag:thm-shift-graded-steps}). Doubling machines, which act on how often the
   terms at their slots are doubled, satisfy $\UH$ under (H), with or
   without halving slots: (H) bounds their levels by $1 +
   4^{n^{3(n+1)^n}}$, also when their arrow graph has a cycle of negative
@@ -925,12 +928,20 @@ narrows.
   of all the variables, as nine clauses of height $h$ can need a least $d$
   doubly exponential in $h$ (Proposition~\ref{frag:prop-counters}). For
   the programmes with at most two positions per index whose steps have
-  shift-graded flows, (H) implies $\UH$
-  (Section~\ref{frag:sec-two-positions}), so the search of
-  Proposition~\ref{frag:prop-fixed-height}(3) decides (H), and when (H)
-  holds the least $d$ is found by testing $\Hd{0}, \Hd{1}, \dots$; is
-  there an explicit $d$ for them, as $h + c\nu$ is for one-symbol
-  programmes? On the
+  shift-graded flows, $d = h + c\nu^- + 2^{h + c\nu^- + 2} - 4$ will do,
+  and $d = h + c\nu^-$ when the arguments of the indices with one position
+  on $R$ are graded (Theorem~\ref{frag:thm-shift-graded-steps}). The
+  exponential is needed: at shift $0$, where $h + c\nu^- = h$, the two
+  clauses of Proposition~\ref{frag:prop-endpoint-height}, of size $12h -
+  9$, with one index with a single position whose argument is not graded,
+  have the least $d = h + 2^{h-2}$; so, for $h \ge 3$, the largest least
+  $d$ at the height $h$ and shift $0$ lies between $h + 2^{h-2}$ and $h +
+  2^{h+2} - 4$. With other shifts the bound is exponential in $h +
+  c\nu^-$, and so at most triply exponential in $h$ for boundedly many
+  steps and symbols, while Proposition~\ref{frag:prop-counters} attains a
+  doubly exponential least $d$ without such indices: can an argument of an
+  index with one position make the least $d$ triply exponential in $h$?
+  On the
   two-clause programmes of height at most $h$ with at most $v$ variables in
   each clause, the least heights of the matchings whose graphs are cycles
   are bounded exactly when (H) implies $\UH$ there, their least upper bound
@@ -961,8 +972,9 @@ narrows.
   $10$ to $15$ give such a $d$ under their own conditions: at most two
   positions per index with cycles of steps apart, one-sided sharing,
   dominant positions, shallow arguments, graded clauses, and shift-graded
-  ones. Elsewhere the
-  question is open.
+  ones; and so does Theorem~\ref{frag:thm-shift-graded-steps}, for at most
+  two positions per index with shift-graded steps. Elsewhere the question
+  is open.
 \item \emph{Arguments with different sets of variables.} Row 9 asks that
   the arguments on $R$ of each index have the same set of variables, and
   leaves their shapes, multiplicities and constants free. When they have
@@ -971,10 +983,13 @@ narrows.
   argument of each index holds the variables of the others, when the
   arguments are shallow, when every variable of an index sits at one depth,
   and when all the common variables of a clause move by one common
-  shift; row 10
-  gives one whatever the variables, under its own conditions. The programmes $f_h + S$ of Example~\ref{frag:ex-tall-rings}
-  lie in none of these rows. Elsewhere the question is open; as above, it
-  asks whether (H) implies $\UH$ on the class.
+  shift; row 10 gives one whatever the variables, under its own
+  conditions, and Theorem~\ref{frag:thm-shift-graded-steps} gives one when
+  each index has at most two positions on $R$ and the flows of the steps
+  are shift-graded. The programmes $f_h + S$ of
+  Example~\ref{frag:ex-tall-rings} lie in none of these classes. Elsewhere
+  the question is open; as above, it asks whether (H) implies $\UH$ on the
+  class.
 \end{itemize}
 
 \paragraph{The resources of a type.} The question of \compIII\ on finite
@@ -1020,7 +1035,9 @@ These problems remain.
   $\mathrm{lb}(E)$ and $2 + \mathrm{cov}(E)$
   (Proposition~\ref{types:prop-assignments}), so that the lower bound
   known is $\max(\mathrm{lb}(E), \mathrm{lb}_2(E)) = \mathrm{lb}_2(E)$; it
-  never grows when pairs are deleted
+  is at most $2$ plus the largest, over the components of $E$, of the
+  least number of rows and columns that hold every pair of the component
+  (Lemma~\ref{types:lem-line-covers}); it never grows when pairs are deleted
   (Proposition~\ref{types:prop-lower-bound}(2)); and it can exceed both
   $\mathrm{lb}_2(E)$ and $2 + \mathrm{cov}(E)$
   (Theorem~\ref{types:thm-spider}). It is $2 + \mathrm{cov}(E)$ when the

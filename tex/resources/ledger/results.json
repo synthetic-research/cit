@@ -238,8 +238,9 @@
     "frag:lem-shared-values",
     "frag:prop-disjoint",
     "frag:thm-shift-graded",
+    "frag:thm-shift-graded-steps",
     "frag:lem-levels",
-    "frag:lem-stack-rounds"
+    "frag:lem-lineage"
    ],
    "fingerprint": "684d3c07d37e4089",
    "proof_fingerprint": "be7aad2d9b76e4e8",
@@ -1010,11 +1011,11 @@
    "kind": "proposition",
    "name": "Proposition",
    "number": "4.4",
-   "title": "Reverse probes",
+   "title": "Cycle tests and reverse probes",
    "label": "focus:reverse-probe",
    "file": "sections/s4-focus.tex",
    "line": 276,
-   "end_line": 293,
+   "end_line": 309,
    "section": "4.3",
    "section_title": "Probes",
    "status_class": "partly Lean",
@@ -1023,8 +1024,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 300,
-     "end_line": 337
+     "line": 316,
+     "end_line": 351
     }
    ],
    "cites": [],
@@ -1035,12 +1036,16 @@
     "focus:support",
     "thm:order",
     "focus:rectangle-probe",
+    "focus:pattern-probe",
     "focus:constant-factor",
-    "focus:tape"
+    "focus:tape",
+    "focus:bulk",
+    "focus:one-clause",
+    "focus:diagonal"
    ],
-   "fingerprint": "e18d6964212da2de",
-   "proof_fingerprint": "93173958f8cd1e4c",
-   "statement": "Let $u$ be a finite flat point, $(t, t')$ a ground pair, $\\lambda \\in (0,\n\\infty)$, and $L$ a finite list of ground plain terms, possibly empty. The\ntest $x := \\lambda\\, [\\sy a^+(t), \\sy b^-(t'), L]$ has the outcome\n\\begin{leftdisplay}\nx \\circ u = u(\\emptyconf)\\, \\emptyconf + \\sum_{n \\ge 1} \\frac{(\\lambda\\,\n  \\gw{u}(t, t'))^n}{n}\\, [L^n],\n\\end{leftdisplay}\nwhere $[L^n]$ is the configuration whose items are $n$ copies of those of\n$L$. In particular, for $L$ empty,\n\\begin{leftdisplay}\nx \\circ u = \\begin{cases}\n\\bigl(u(\\emptyconf) - \\log(1 - \\lambda\\, \\gw{u}(t, t'))\\bigr)\\, \\emptyconf &\n  \\text{if } \\lambda\\, \\gw{u}(t, t') < 1,\\\\\n\\infty\\, \\emptyconf & \\text{otherwise.}\n\\end{cases}\n\\end{leftdisplay}",
+   "fingerprint": "3e7bfbe0f25391c6",
+   "proof_fingerprint": "6bd750b66902de31",
+   "statement": "Let $u$ be a finite flat point.\n\\begin{enumerate}\n\\item Let $x$ be a test of $R$ each of whose clauses other than\n  $\\emptyconf$ has one literal $\\sy a^+$, one literal $\\sy b^-$, and\n  otherwise plain terms. For a \\emph{word} $\\omega = (X_1, F_1) \\cdots\n  (X_n, F_n)$, $n \\ge 1$, of clauses $X_j \\ne \\emptyconf$ of $x$ and flows\n  $F_j$ of $u$, let its \\emph{cycle} $\\Gamma_\\omega$ link new instances of\n  them so that $F_j$ meets the literal $\\sy a^+$ of $X_j$ and the literal\n  $\\sy b^-$ of $X_{j+1}$, indices modulo $n$. Then\n  \\begin{leftdisplay}\n  x \\circ u_{\\fl} = x(\\emptyconf)\\, \\emptyconf + \\sum_{n \\ge 1} \\frac1n\n    \\sum_\\omega \\prod_{j=1}^{n} x(X_j)\\, u(F_j)\\, \\res(\\Gamma_\\omega),\n  \\end{leftdisplay}\n  over the words $\\omega$ of length $n$ whose cycle is solvable.\n\n\\item Let $(t, t')$ be a ground pair, $\\lambda \\in (0, \\infty)$, and $L$ a\n  finite list of ground plain terms, possibly empty. The test $x :=\n  \\lambda\\, [\\sy a^+(t), \\sy b^-(t'), L]$ has the outcome\n  \\begin{leftdisplay}\n  x \\circ u = u(\\emptyconf)\\, \\emptyconf + \\sum_{n \\ge 1} \\frac{(\\lambda\\,\n    \\gw{u}(t, t'))^n}{n}\\, [L^n],\n  \\end{leftdisplay}\n  where $[L^n]$ is the configuration whose items are $n$ copies of those\n  of $L$. In particular, for $L$ empty,\n  \\begin{leftdisplay}\n  x \\circ u = \\begin{cases}\n  \\bigl(u(\\emptyconf) - \\log(1 - \\lambda\\, \\gw{u}(t, t'))\\bigr)\\,\n    \\emptyconf & \\text{if } \\lambda\\, \\gw{u}(t, t') < 1,\\\\\n  \\infty\\, \\emptyconf & \\text{otherwise.}\n  \\end{cases}\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -1051,8 +1056,8 @@
    "title": "The ground relation",
    "label": "focus:ground",
    "file": "sections/s4-focus.tex",
-   "line": 367,
-   "end_line": 395,
+   "line": 381,
+   "end_line": 409,
    "section": "4.4",
    "section_title": "The ground relation",
    "status_class": "partly Lean",
@@ -1061,8 +1066,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 405,
-     "end_line": 437
+     "line": 419,
+     "end_line": 451
     }
    ],
    "cites": [
@@ -1091,8 +1096,8 @@
    "title": "Composition amplifies rank",
    "label": "focus:amplification",
    "file": "sections/s4-focus.tex",
-   "line": 475,
-   "end_line": 484,
+   "line": 489,
+   "end_line": 498,
    "section": "4.4",
    "section_title": "The ground relation",
    "status_class": "partly Lean",
@@ -1101,8 +1106,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 491,
-     "end_line": 496
+     "line": 505,
+     "end_line": 510
     }
    ],
    "cites": [
@@ -1124,8 +1129,8 @@
    "title": "Normal form",
    "label": "def:normal-form",
    "file": "sections/s4-focus.tex",
-   "line": 535,
-   "end_line": 539,
+   "line": 549,
+   "end_line": 553,
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "none",
@@ -1150,8 +1155,8 @@
    "title": "Normal form",
    "label": "thm:normal-form",
    "file": "sections/s4-focus.tex",
-   "line": 541,
-   "end_line": 559,
+   "line": 555,
+   "end_line": 573,
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "partly Lean",
@@ -1160,8 +1165,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 565,
-     "end_line": 591
+     "line": 579,
+     "end_line": 605
     }
    ],
    "cites": [],
@@ -1187,8 +1192,8 @@
    "title": "Rerouting for tests",
    "label": "focus:rerouting",
    "file": "sections/s4-focus.tex",
-   "line": 626,
-   "end_line": 632,
+   "line": 640,
+   "end_line": 646,
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "partly Lean",
@@ -1225,8 +1230,8 @@
    "title": "Marked support",
    "label": "focus:marked-support",
    "file": "sections/s4-focus.tex",
-   "line": 682,
-   "end_line": 698,
+   "line": 696,
+   "end_line": 712,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "by hand",
@@ -1235,8 +1240,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 701,
-     "end_line": 720
+     "line": 715,
+     "end_line": 734
     }
    ],
    "cites": [
@@ -1244,7 +1249,6 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:transport",
     "focus:replacement",
     "thm:order"
    ],
@@ -1261,8 +1265,8 @@
    "title": "Normal form at a focus",
    "label": "def:normal-at-focus",
    "file": "sections/s4-focus.tex",
-   "line": 751,
-   "end_line": 766,
+   "line": 765,
+   "end_line": 780,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "none",
@@ -1287,8 +1291,8 @@
    "title": "Transport",
    "label": "thm:transport",
    "file": "sections/s4-focus.tex",
-   "line": 806,
-   "end_line": 821,
+   "line": 820,
+   "end_line": 835,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "partly Lean",
@@ -1297,23 +1301,30 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 829,
-     "end_line": 901
+     "line": 843,
+     "end_line": 860
+    },
+    {
+     "file": "sections/s4-focus.tex",
+     "line": 1062,
+     "end_line": 1087
     }
    ],
    "cites": [
+    "thm:order",
     "focus:rerouting",
-    "thm:normal-form",
-    "focus:marked-support",
-    "focus:reverse-probe"
+    "focus:reverse-probe",
+    "thm:normal-form"
    ],
-   "cites_sections": [],
+   "cites_sections": [
+    "focus:order-sec"
+   ],
    "cited_by": [
     "thm:rank-focus",
     "dec:rank-points"
    ],
    "fingerprint": "49a7cf94230d905a",
-   "proof_fingerprint": "a00748d90135333e",
+   "proof_fingerprint": "054d7513016d2a42",
    "statement": "Let $u$ and $v$ be finite flat points of $R$, with weights in $[0, \\infty]$\nand the infinite set of symbols of \\compIII, and let $\\foc$ be one of the\nfive foci. The following are equivalent:\n\\begin{enumerate}\n\\item $\\cl_\\foc\\eqto{u} = \\cl_\\foc\\eqto{v}$;\n\\item $u$ and $v$ pass the same tests of $R$ at $\\foc$, among all the tests\n  of \\compIII: tests with infinitely many clauses, with plain terms, and\n  with any weights in $[0, \\infty]$;\n\\item $N_\\foc(u) = N_\\foc(v)$.\n\\end{enumerate}\nThe foci $\\Fone$ and $\\Fe$ give the same equivalence on finite flat points.\nTheir verdicts on single tests differ: against every finite flat point $u$\nwith $u(\\emptyconf) = 0$, the test $[\\sy c]$ passes $\\Fone$ and fails\n$\\Fe$.",
    "checks": []
   },
@@ -1325,8 +1336,8 @@
    "title": "Supports",
    "label": "focus:support",
    "file": "sections/s4-focus.tex",
-   "line": 921,
-   "end_line": 939,
+   "line": 880,
+   "end_line": 898,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "by hand",
@@ -1335,8 +1346,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 942,
-     "end_line": 959
+     "line": 901,
+     "end_line": 918
     }
    ],
    "cites": [
@@ -1357,8 +1368,8 @@
    "title": "The flow order",
    "label": "focus:def-flow-order",
    "file": "sections/s4-focus.tex",
-   "line": 1010,
-   "end_line": 1014,
+   "line": 969,
+   "end_line": 973,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "none",
@@ -1381,8 +1392,8 @@
    "title": "Replacement",
    "label": "focus:replacement",
    "file": "sections/s4-focus.tex",
-   "line": 1021,
-   "end_line": 1027,
+   "line": 980,
+   "end_line": 986,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1391,8 +1402,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1030,
-     "end_line": 1040
+     "line": 989,
+     "end_line": 999
     }
    ],
    "cites": [
@@ -1416,8 +1427,8 @@
    "title": "Padding",
    "label": "focus:padding",
    "file": "sections/s4-focus.tex",
-   "line": 1042,
-   "end_line": 1049,
+   "line": 1001,
+   "end_line": 1008,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1426,8 +1437,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1052,
-     "end_line": 1057
+     "line": 1011,
+     "end_line": 1016
     }
    ],
    "cites": [],
@@ -1448,8 +1459,8 @@
    "title": "Order at a focus",
    "label": "thm:order",
    "file": "sections/s4-focus.tex",
-   "line": 1059,
-   "end_line": 1085,
+   "line": 1018,
+   "end_line": 1044,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1474,6 +1485,7 @@
     "focus:transport-sec"
    ],
    "cited_by": [
+    "thm:transport",
     "dec:rem-order"
    ],
    "fingerprint": "52fb3f17af5fc87d",
@@ -1489,8 +1501,8 @@
    "title": "Rectangle probes",
    "label": "focus:rectangle-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1173,
-   "end_line": 1183,
+   "line": 1143,
+   "end_line": 1153,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1499,8 +1511,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1186,
-     "end_line": 1198
+     "line": 1156,
+     "end_line": 1166
     }
    ],
    "cites": [
@@ -1508,12 +1520,11 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "focus:pattern-probe",
     "focus:flow-chain",
     "focus:swap"
    ],
    "fingerprint": "32ea2ff579a3348a",
-   "proof_fingerprint": "20a2f3bb98b36523",
+   "proof_fingerprint": "1aecd513b059068a",
    "statement": "Let $w$ be a finite flat point, $(t, t')$ a rectangle and $\\lambda \\in (0,\n\\infty)$. Then\n\\begin{leftdisplay}\n\\Phi_{\\lambda [\\sy a^+(t), \\sy b^-(t')]}(w) = \\begin{cases}\n-\\log\\bigl(1 - \\lambda\\, \\gw{w}(t, t')\\bigr) & \\text{if } \\lambda\\,\n  \\gw{w}(t, t') < 1,\\\\\n\\infty & \\text{otherwise.}\n\\end{cases}\n\\end{leftdisplay}",
    "checks": []
   },
@@ -1525,8 +1536,8 @@
    "title": "Pattern probes",
    "label": "focus:pattern-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1200,
-   "end_line": 1208,
+   "line": 1168,
+   "end_line": 1176,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1535,23 +1546,22 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1211,
-     "end_line": 1228
+     "line": 1179,
+     "end_line": 1193
     }
    ],
    "cites": [
-    "focus:rectangle-probe",
-    "focus:rerouting"
+    "focus:rerouting",
+    "focus:reverse-probe"
    ],
    "cites_sections": [],
    "cited_by": [
     "focus:patterns",
     "focus:least-constant",
-    "focus:few-slots",
-    "focus:one-clause"
+    "focus:few-slots"
    ],
    "fingerprint": "933e44d9d595fbaf",
-   "proof_fingerprint": "d163aced62a5f125",
+   "proof_fingerprint": "b5fce53207e7193e",
    "statement": "Let $w$ be a finite flat point, $(t, t')$ a pattern, $\\lambda \\in (0,\n\\infty)$, and $x := \\lambda\\, [\\sy a^+(t), \\sy b^-(t')]$. Then $\\Phi_x(w)\n\\ge \\lambda\\, \\gw{w}(t, t')$. If the flows of $N(w)$ have finite weights,\nwith the sum $W$, and $\\lambda W < 1$, then\n\\begin{leftdisplay}\n\\Phi_x(w) \\le \\lambda\\, \\gw{w}(t, t') - \\log(1 - \\lambda W) - \\lambda W.\n\\end{leftdisplay}",
    "checks": []
   },
@@ -1563,8 +1573,8 @@
    "title": "The flow order",
    "label": "focus:flow-chain",
    "file": "sections/s4-focus.tex",
-   "line": 1230,
-   "end_line": 1248,
+   "line": 1195,
+   "end_line": 1213,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1621,8 +1631,8 @@
    "title": "Patterns",
    "label": "focus:patterns",
    "file": "sections/s4-focus.tex",
-   "line": 1296,
-   "end_line": 1309,
+   "line": 1261,
+   "end_line": 1274,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1631,8 +1641,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 617,
-     "end_line": 635
+     "line": 616,
+     "end_line": 634
     }
    ],
    "cites": [
@@ -1664,8 +1674,8 @@
    "title": "A constant factor",
    "label": "focus:constant-factor",
    "file": "sections/s4-focus.tex",
-   "line": 1332,
-   "end_line": 1344,
+   "line": 1297,
+   "end_line": 1309,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1675,7 +1685,7 @@
     {
      "file": "sections/app-proofs-focus.tex",
      "line": 350,
-     "end_line": 423
+     "end_line": 422
     }
    ],
    "cites": [
@@ -1688,7 +1698,7 @@
     "focus:finite-leaves"
    ],
    "fingerprint": "d9540e7003800791",
-   "proof_fingerprint": "518a8b368f8a40e7",
+   "proof_fingerprint": "b4829084b39c39be",
    "statement": "Let $u := (\\sy c, y) + (\\sy d, y)$ and $v := (y, y) + (y, y')$. Every test\n$x$ of $R$ without plain terms with $\\Phi_x(v) < \\infty$ has\n\\begin{leftdisplay}\n\\Phi_x(u) - x(\\emptyconf) \\le 2\\, \\bigl(\\Phi_x(v) - x(\\emptyconf)\\bigr),\n\\end{leftdisplay}\nso $u \\sqsubseteq v$. Yet for $0 < \\lambda < \\frac12$ the test $x_\\lambda\n:= \\lambda\\, [\\sy a^+(y), \\sy b^-(\\sy f(y))]$ has\n\\begin{leftdisplay}\n\\Phi_{x_\\lambda}(u) = -\\log(1 - 2\\lambda) > -\\log(1 - 2\\lambda) + \\log(1 -\n  \\lambda) = \\Phi_{x_\\lambda}(v).\n\\end{leftdisplay}",
    "checks": []
   },
@@ -1700,8 +1710,8 @@
    "title": "Rectangular anchors",
    "label": "focus:anchors",
    "file": "sections/s4-focus.tex",
-   "line": 1384,
-   "end_line": 1412,
+   "line": 1349,
+   "end_line": 1377,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1710,8 +1720,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 637,
-     "end_line": 742
+     "line": 636,
+     "end_line": 741
     }
    ],
    "cites": [
@@ -1742,8 +1752,8 @@
    "title": "Rectangular cases",
    "label": "focus:rectangular-cases",
    "file": "sections/s4-focus.tex",
-   "line": 1442,
-   "end_line": 1448,
+   "line": 1407,
+   "end_line": 1413,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1752,8 +1762,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1451,
-     "end_line": 1460
+     "line": 1416,
+     "end_line": 1425
     }
    ],
    "cites": [
@@ -1780,8 +1790,8 @@
    "title": "Two flows above",
    "label": "focus:two-flows",
    "file": "sections/s4-focus.tex",
-   "line": 1466,
-   "end_line": 1475,
+   "line": 1431,
+   "end_line": 1440,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1790,8 +1800,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 744,
-     "end_line": 763
+     "line": 743,
+     "end_line": 762
     }
    ],
    "cites": [
@@ -1813,8 +1823,8 @@
    "title": "One unanchored flow",
    "label": "focus:one-unanchored",
    "file": "sections/s4-focus.tex",
-   "line": 1517,
-   "end_line": 1526,
+   "line": 1482,
+   "end_line": 1491,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1823,8 +1833,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 765,
-     "end_line": 790
+     "line": 764,
+     "end_line": 789
     }
    ],
    "cites": [
@@ -1850,8 +1860,8 @@
    "title": "A half-ground pair",
    "label": "focus:half-ground",
    "file": "sections/s4-focus.tex",
-   "line": 1536,
-   "end_line": 1554,
+   "line": 1501,
+   "end_line": 1519,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1860,8 +1870,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 792,
-     "end_line": 841
+     "line": 791,
+     "end_line": 840
     }
    ],
    "cites": [
@@ -1888,8 +1898,8 @@
    "title": "A linear bound",
    "label": "focus:linear-bound",
    "file": "sections/s4-focus.tex",
-   "line": 1565,
-   "end_line": 1587,
+   "line": 1530,
+   "end_line": 1552,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1898,8 +1908,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 843,
-     "end_line": 899
+     "line": 842,
+     "end_line": 898
     }
    ],
    "cites": [
@@ -1929,8 +1939,8 @@
    "title": "The least constant",
    "label": "focus:least-constant",
    "file": "sections/s4-focus.tex",
-   "line": 1609,
-   "end_line": 1627,
+   "line": 1574,
+   "end_line": 1592,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1939,8 +1949,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 901,
-     "end_line": 940
+     "line": 900,
+     "end_line": 939
     }
    ],
    "cites": [
@@ -1968,8 +1978,8 @@
    "title": "Overloaded pairs",
    "label": "focus:overloaded",
    "file": "sections/s4-focus.tex",
-   "line": 1667,
-   "end_line": 1716,
+   "line": 1632,
+   "end_line": 1681,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1978,33 +1988,33 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 942,
-     "end_line": 955
+     "line": 941,
+     "end_line": 954
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 957,
-     "end_line": 1030
+     "line": 956,
+     "end_line": 1029
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1032,
-     "end_line": 1101
+     "line": 1031,
+     "end_line": 1100
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1103,
-     "end_line": 1332
+     "line": 1102,
+     "end_line": 1331
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1551,
-     "end_line": 1618
+     "line": 1550,
+     "end_line": 1617
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2173,
-     "end_line": 2216
+     "line": 2172,
+     "end_line": 2215
     }
    ],
    "cites": [
@@ -2041,8 +2051,8 @@
    "title": "Scaled tests",
    "label": "focus:scaled",
    "file": "sections/s4-focus.tex",
-   "line": 1770,
-   "end_line": 1784,
+   "line": 1735,
+   "end_line": 1749,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2051,8 +2061,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2218,
-     "end_line": 2253
+     "line": 2217,
+     "end_line": 2252
     }
    ],
    "cites": [
@@ -2076,8 +2086,8 @@
    "title": "Rational tests",
    "label": "focus:rational-tests",
    "file": "sections/s4-focus.tex",
-   "line": 1806,
-   "end_line": 1820,
+   "line": 1771,
+   "end_line": 1785,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2086,8 +2096,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2255,
-     "end_line": 2281
+     "line": 2254,
+     "end_line": 2280
     }
    ],
    "cites": [],
@@ -2106,8 +2116,8 @@
    "title": "Special cases",
    "label": "focus:flow-special",
    "file": "sections/s4-focus.tex",
-   "line": 1845,
-   "end_line": 1865,
+   "line": 1810,
+   "end_line": 1830,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2116,8 +2126,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2283,
-     "end_line": 2326
+     "line": 2282,
+     "end_line": 2325
     }
    ],
    "cites": [
@@ -2143,8 +2153,8 @@
    "title": "A tape test",
    "label": "focus:tape",
    "file": "sections/s4-focus.tex",
-   "line": 1894,
-   "end_line": 1918,
+   "line": 1859,
+   "end_line": 1883,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2153,23 +2163,24 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2328,
-     "end_line": 2495
+     "line": 2327,
+     "end_line": 2515
     }
    ],
    "cites": [
     "focus:flow-chain",
-    "focus:reverse-probe"
+    "focus:reverse-probe",
+    "focus:bulk",
+    "focus:one-clause"
    ],
    "cites_sections": [],
    "cited_by": [
     "focus:flow-chain",
     "focus:bulk",
-    "focus:one-clause",
-    "focus:diagonal"
+    "focus:one-clause"
    ],
    "fingerprint": "75d25b8051dcbea0",
-   "proof_fingerprint": "794fb55c2be121e2",
+   "proof_fingerprint": "30ba11f743630dfe",
    "statement": "Let\n\\begin{leftdisplay}\nu := ((y, \\sy c), (y, \\sy c)) + ((y, \\sy d), (y, \\sy d)), \\qquad v := (y,\n  y) + ((y, y'), y'),\n\\end{leftdisplay}\nand, for $\\lambda \\in (0, \\infty)$, let $x'_\\lambda$ be the test\n\\begin{leftdisplay}\n&\\lambda\\, [\\sy a^+((((\\sy k(y), y_0), y_1), y)),\\ \\sy b^-(((y_0, (\\sy\n  k(y), y_1)), y'))]\\\\\n&\\quad {}+ \\lambda\\, [\\sy a^+(((y_0, (\\sy k(y), y_1)), y)),\\ \\sy\n  b^-((((\\sy k(y), y_0), y_1), y'))].\n\\end{leftdisplay}\nThen $u$ and $v$ satisfy condition (4) of Theorem~\\ref{focus:flow-chain},\nand\n\\begin{leftdisplay}\n\\Phi_{x'_\\lambda}(v) &= \\log \\frac{2}{1 + \\sqrt{1 - 4\\lambda^2}} &&\n  \\text{for } 0 < \\lambda \\le \\tfrac12,\\\\\n\\Phi_{x'_\\lambda}(u) &= \\infty && \\text{for } \\lambda >\n  \\tfrac{\\sqrt2}{3}.\n\\end{leftdisplay}\nSo for $\\frac{\\sqrt2}{3} < \\lambda \\le \\frac12$, for instance for $\\lambda\n= \\frac12$, where $\\Phi_{x'_\\lambda}(v) = \\log 2$, the test $x'_\\lambda$\nshows that $u \\not\\sqsubseteq v$: condition (4) holds, and (3) fails.",
    "checks": []
   },
@@ -2181,8 +2192,8 @@
    "title": "Segments",
    "label": "focus:segments",
    "file": "sections/s4-focus.tex",
-   "line": 2014,
-   "end_line": 2043,
+   "line": 1979,
+   "end_line": 2008,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2191,8 +2202,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1862,
-     "end_line": 1968
+     "line": 1861,
+     "end_line": 1967
     }
    ],
    "cites": [
@@ -2217,8 +2228,8 @@
    "title": "Two sides",
    "label": "focus:two-sided",
    "file": "sections/s4-focus.tex",
-   "line": 2073,
-   "end_line": 2085,
+   "line": 2041,
+   "end_line": 2053,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2227,8 +2238,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 1970,
-     "end_line": 2033
+     "line": 1969,
+     "end_line": 2032
     }
    ],
    "cites": [
@@ -2249,8 +2260,8 @@
    "title": "Transport on both sides",
    "label": "focus:sandwich",
    "file": "sections/s4-focus.tex",
-   "line": 2098,
-   "end_line": 2103,
+   "line": 2066,
+   "end_line": 2071,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2259,13 +2270,13 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2106,
-     "end_line": 2114
+     "line": 2074,
+     "end_line": 2082
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2035,
-     "end_line": 2171
+     "line": 2034,
+     "end_line": 2170
     }
    ],
    "cites": [
@@ -2291,8 +2302,8 @@
    "title": "Pairs through other flows",
    "label": "focus:other-flows",
    "file": "sections/s4-focus.tex",
-   "line": 2116,
-   "end_line": 2172,
+   "line": 2084,
+   "end_line": 2140,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2301,8 +2312,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2035,
-     "end_line": 2171
+     "line": 2034,
+     "end_line": 2170
     }
    ],
    "cites": [
@@ -2326,8 +2337,8 @@
    "title": "Bulk tests",
    "label": "focus:bulk",
    "file": "sections/s4-focus.tex",
-   "line": 2213,
-   "end_line": 2249,
+   "line": 2181,
+   "end_line": 2217,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2336,21 +2347,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2497,
-     "end_line": 2618
+     "line": 2517,
+     "end_line": 2617
     }
    ],
    "cites": [
     "focus:tape",
     "focus:flow-chain",
-    "focus:one-slot"
+    "focus:one-slot",
+    "focus:reverse-probe"
    ],
    "cites_sections": [],
    "cited_by": [
+    "focus:tape",
     "focus:few-slots"
    ],
    "fingerprint": "93c2963e581f2a2f",
-   "proof_fingerprint": "e5c761de1fd5ad64",
+   "proof_fingerprint": "522fd7b56308c8b2",
    "statement": "For $a, b \\in [0, \\infty)$ with $a + b > 0$ and $g, e \\in (0, \\infty)$\nlet\n\\begin{leftdisplay}\nu := a\\, ((y, \\sy c), (y, \\sy c)) + b\\, ((y, \\sy d), (y, \\sy d)), \\qquad\n  v := g\\, (y, y) + e\\, ((y, y'), y'),\n\\end{leftdisplay}\nso that $a = b = g = e = 1$ gives the points of\nProposition~\\ref{focus:tape}.\n\\begin{enumerate}\n\\item Condition (4) of Theorem~\\ref{focus:flow-chain} holds exactly when\n  $\\max(a, b) \\le g$ and $a + b \\le g + e$.\n\n\\item Conditions (1), (2) and (3) of Theorem~\\ref{focus:flow-chain}, $u\n  \\sqsubseteq_{\\mathbb{Q}} v$, and the domination of $u$ by $v$ with some\n  constant are each equivalent to $a + b \\le g$; and then $\\#_u(S) \\le\n  \\#_v(S)$ for every skeleton $S$ of every test of $R$ without plain\n  terms.\n\n\\item Let $k \\ge 1$ and $\\lambda, \\mu \\in (0, \\infty)$, and let $x :=\n  \\lambda X^+ + \\mu B_k$, $t := \\lambda^k \\mu$ and $\\beta_k :=\n  k^k/(k + 1)^{k+1}$. Then\n  \\begin{leftdisplay}\n  \\Phi_x(v) = \\sum_{N \\ge 1} \\binom{(k + 1)N}{N} \\frac{(t\n    g^{k+1})^N}{(k + 1)N},\n  \\end{leftdisplay}\n  which is at most $-\\log(1 - t g^{k+1}/\\beta_k)/(k + 1)$ for $t g^{k+1}\n  < \\beta_k$, and $\\Phi_x(u) = \\infty$ for $t a (a + b)^k \\ge 1$.\n\n\\item Let $a \\ge b$ and $a + b > g$. Then $(a + b)^k a \\beta_k >\n  g^{k+1}$ for all large $k$, and then every test $X^+ + \\mu B_k$ with\n  $1/((a + b)^k a) \\le \\mu < \\beta_k/g^{k+1}$, rational ones among them,\n  shows that $u \\not\\sqsubseteq v$. For $b > a$ the same holds with $\\sy d$\n  in the place of $\\sy c$ in $B_k$, and $a$ and $b$ exchanged.\n\n\\end{enumerate}",
    "checks": []
   },
@@ -2362,8 +2375,8 @@
    "title": "Few slots",
    "label": "focus:few-slots",
    "file": "sections/s4-focus.tex",
-   "line": 2281,
-   "end_line": 2305,
+   "line": 2249,
+   "end_line": 2273,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2372,8 +2385,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2308,
-     "end_line": 2344
+     "line": 2276,
+     "end_line": 2312
     }
    ],
    "cites": [
@@ -2400,8 +2413,8 @@
    "title": "One clause",
    "label": "focus:one-clause",
    "file": "sections/s4-focus.tex",
-   "line": 2376,
-   "end_line": 2392,
+   "line": 2344,
+   "end_line": 2360,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2410,19 +2423,21 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2620,
-     "end_line": 2685
+     "line": 2619,
+     "end_line": 2681
     }
    ],
    "cites": [
     "focus:flow-chain",
-    "focus:pattern-probe",
+    "focus:reverse-probe",
     "focus:tape"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "focus:tape"
+   ],
    "fingerprint": "1823dcf76aad4b32",
-   "proof_fingerprint": "0d2721c970cb781e",
+   "proof_fingerprint": "ed88b85b813ce36b",
    "statement": "Let\n\\begin{leftdisplay}\nu := R_{\\sy c} + R_{\\sy d} + L_{\\sy c} + L_{\\sy d}, \\qquad v := R_z + L_z\n  + E_R + E_L.\n\\end{leftdisplay}\nThen $u$ and $v$ satisfy condition (4) of Theorem~\\ref{focus:flow-chain},\nand\n\\begin{leftdisplay}\n\\Phi_{\\lambda [\\sy a^+(y), \\sy b^-(y)]}(v) &= \\log \\frac{2}{1 + \\sqrt{1 -\n  4\\lambda^2}} && \\text{for } 0 < \\lambda \\le \\tfrac12,\\\\\n\\Phi_{\\lambda [\\sy a^+(y), \\sy b^-(y)]}(u) &= \\infty && \\text{for }\n  \\lambda > \\tfrac{\\sqrt2}{3}.\n\\end{leftdisplay}\nSo the test $\\frac12\\, [\\sy a^+(y), \\sy b^-(y)]$, which has one clause,\nshows that $u \\not\\sqsubseteq v$.",
    "checks": []
   },
@@ -2434,8 +2449,8 @@
    "title": "Two diagonal flows",
    "label": "focus:diagonal",
    "file": "sections/s4-focus.tex",
-   "line": 2435,
-   "end_line": 2551,
+   "line": 2403,
+   "end_line": 2519,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2444,73 +2459,73 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2687,
-     "end_line": 2780
+     "line": 2683,
+     "end_line": 2776
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2782,
-     "end_line": 2910
+     "line": 2778,
+     "end_line": 2906
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2912,
-     "end_line": 2961
+     "line": 2908,
+     "end_line": 2957
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 2963,
-     "end_line": 3059
+     "line": 2959,
+     "end_line": 3055
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3061,
-     "end_line": 3115
+     "line": 3057,
+     "end_line": 3111
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3117,
-     "end_line": 3131
+     "line": 3113,
+     "end_line": 3126
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3133,
-     "end_line": 3220
+     "line": 3128,
+     "end_line": 3215
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3222,
-     "end_line": 3284
+     "line": 3217,
+     "end_line": 3279
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3286,
-     "end_line": 3503
+     "line": 3281,
+     "end_line": 3498
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3505,
-     "end_line": 3698
+     "line": 3500,
+     "end_line": 3693
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3700,
-     "end_line": 3763
+     "line": 3695,
+     "end_line": 3758
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3883,
-     "end_line": 3967
+     "line": 3878,
+     "end_line": 3962
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 3969,
-     "end_line": 4175
+     "line": 3964,
+     "end_line": 4170
     },
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4280,
-     "end_line": 4363
+     "line": 4275,
+     "end_line": 4358
     }
    ],
    "cites": [
@@ -2520,7 +2535,7 @@
     "focus:patterns",
     "focus:overloaded",
     "focus:rerouting",
-    "focus:tape",
+    "focus:reverse-probe",
     "focus:clash-count"
    ],
    "cites_sections": [],
@@ -2532,7 +2547,7 @@
     "focus:permuted"
    ],
    "fingerprint": "fa11b023522082d2",
-   "proof_fingerprint": "b2394158e85fc608",
+   "proof_fingerprint": "fd8e738877b7dfd6",
    "statement": "Let $a, b, g, e \\in (0, \\infty)$ with $a, b \\le g < a + b \\le g + e$, let\n$t := \\min(a, b)/g$, $\\bar t := \\max(a, b)/g$ and $\\xi := t + \\bar t - 1\n= (a + b - g)/g$, and let\n\\begin{leftdisplay}\nK_{\\mathrm{loop}} &:= \\max_{r \\ge 1} \\frac{(a + b)^r}{(g + e)^r - r\\, e\\,\n  g^{r-1}},\\\\\nK_< &:= \\max_{r \\ge 1} \\max\\Bigl(\\bar t^{\\,r-1} (\\bar t + r t),\n  \\frac{(1 + \\xi)^r}{(1 + \\xi)^r - r \\xi}\\Bigr),\\\\\nK_= &:= \\max_{d \\ge 1} T_d, \\qquad T_d := \\frac{1 + 2\\, ((1 + t)^d - 1) +\n  2 t^{d+1}/(1 - t)}{1 + 2\\, ((1 + t)^d - 1 - d t)},\n\\end{leftdisplay}\nthe second for $\\bar t < 1$ and the third for $t < 1$; and let $u$ and $v$\nbe finite flat points of $R$, with the infinite set of\nsymbols of \\compIII, with $N(u) = a\\, F_1 + b\\, F_2$ and $N(v) = g\\, G_A +\ne\\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.\n\\begin{enumerate}\n\\item Let $G_B = (q, q')$ be rectangular, and let the left term of $F_2$\n  be an instance of $q$ and the right term of $F_1$ one of $q'$, or the\n  left term of $F_1$ one of $q$ and the right term of $F_2$ one of $q'$.\n  Then $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}; every skeleton $S$ with $m$ slots of\n  every test $x$ of $R$ without plain terms with $\\Phi_x(v) < \\infty$ has\n  $\\#_u(S) \\le (1 + m\\xi)\\, \\#_v(S)$; and every test $x$ of $R$ without\n  plain terms with $\\Phi_{\\lambda x}(v) < \\infty$ for some $\\lambda > 1$\n  has $\\Phi_x(u) < \\infty$.\n\n\\item If moreover the profiles $P_1$ and $P_2$ of $F_1$ and $F_2$ over\n  $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the\n  constant $\\max(1 + 2\\mathrm N(M')\\, \\xi, 1 + \\sqrt{\\mathrm N(M')})$,\n  where $M' := \\sum_{i, j \\in \\{1, 2\\}} M(P_i, P_j)$, and $u \\sqsubseteq\n  v$. If also $a = b = g$, the constant $2^{M(P_1, P_2) + 2} - 3$ serves\n  as well.\n\n\\item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,\n  let $s_1 := C[h_1 := \\sy c]$ and $s_2 := C[h_2 := \\sy d]$ for distinct\n  symbols $\\sy c$ and $\\sy d$, and let $F_i = (s_i, s_i)$, $G_A = (y, y)$\n  and $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$\n  apart. Then $u$ and $v$ are an overloaded pair in its third case. If\n  $C$ has no variable besides $h_1$ and $h_2$, $(a + b)/g$ is both the\n  skeleton constant and the least constant with which $v$ dominates $u$.\n  Otherwise the skeleton constant is $K_{\\mathrm{loop}}$, and the least\n  constant lies in $[(a + b)/g, K_{\\mathrm{loop}}]$.\n\n\\item Let $C$ be a linear term with a variable $h$ and at least one other\n  variable, $C'$ the term $C$ with its variables renamed apart, $h'$ the\n  new name of $h$, and $\\sy c_1$, $\\sy c_2$, $\\sy g_1$ and $\\sy g_2$\n  distinct symbols, and let $F_i = (C[h := \\sy c_i], C[h := \\sy c_i])$,\n  $G_A = (y, y)$ and $G_B = (C[h := \\sy g_1], C'[h' := \\sy g_2])$. Then\n  $u$ and $v$ are an overloaded pair in its third case, $F_1$ and $F_2$\n  have no common instance, $v$ dominates $u$ skeleton by skeleton with the\n  constant $2$, and the least constant with which $v$ dominates $u$ lies in\n  $[(a + b)/g, 2]$.\n\n\\item Let $a = b = g$, let $F_i = (s_i, s_i)$ with $s_1 := (y, y)$ and\n  $s_2 := (((\\sy d, y_1), y_2), y_3)$, $G_A = (y, y)$ and $G_B := ((((\\sy\n  d, w_1), w_2), w_3), (z, z))$. Then $u$ and $v$ are an overloaded pair\n  in its third case that satisfies the hypotheses of (1), and $u\n  \\not\\sqsubseteq v$. Replacing every flow $(t, t')$ of $u$ and $v$ by\n  $((t, w), (t', w'))$, with new variables $w$ and $w'$, keeps $u\n  \\not\\sqsubseteq v$.\n\n\\item Let $a = b = g = e = 1$, let $F_i = (s_i, s_i)$, $G_A = (y, y)$ and\n  $G_B = (s_2[\\rho], s_1[\\rho'])$ for renamings $\\rho$ and $\\rho'$ apart,\n  where either $s_1 = ((\\sy c, \\sy c), y_1)$, $s_2 = ((\\sy d, y_0), (\\sy\n  d, y_2))$ and $n := 3$, or, for some $B \\ge 1$ and $n := 2^B$, $s_1$ and\n  $s_2$ are the tuples $(\\sy c, (\\sy c, y_0), \\dots, (\\sy c, y_{B-1}), y)$\n  and $(\\sy d, (y_0, \\sy d), \\dots, (y_{B-1}, \\sy d), y)$, where a tuple\n  $(t_1, \\dots, t_k)$ is the term $(t_1, (t_2, \\dots (t_{k-1}, t_k)\n  \\dots))$. Then $u$ and $v$ are an overloaded pair in its third case\n  that satisfies the hypotheses of (2), and $v$ dominates $u$ with no\n  constant less than $n + 1$.\n\n\\item Let $u$ and $v$ be as in (1). If $\\max(a, b) < g$, then $v$\n  dominates $u$ skeleton by skeleton with the constant $K_<$, which is at\n  most $\\max(2, \\min(a, b)/(g - \\max(a, b)))$, and if $\\max(a, b) = g >\n  \\min(a, b)$, with the constant $K_=$. So $u \\sqsubseteq v$ unless $a = b\n  = g$. For $a = b$, $K_< = \\max_{r \\ge 1} \\max((r + 1)\\, t^r,\n  (2t)^r/((2t)^r - r\\, (2t - 1)))$. And $K_= = T_1 = (1 + t)/(1 - t)$\n  exactly when $t \\ge \\sqrt2 - 1$, while $T_2 = (1 + 3t - 2t^2)/((1 - t)(1\n  + 2t^2))$ is larger for $t < \\sqrt2 - 1$.\n\n\\item Let $u$ and $v$ be as in (1), with $G_A = (y, y)$, and let the\n  terms $q$ and $q'$ of $G_B$ be linear. Then, at $a = b = g$, $v$\n  dominates $u$ skeleton by skeleton with the constant $2^{M(q', q) + 2} -\n  3$, where $q'$ and $q$ stand for the lists with one term, and with the\n  constant $5$ if, whenever $q'|_\\kappa$ and $q|_{\\kappa'}$ have no common\n  instance, $\\kappa$ is an address of $q$, $\\kappa'$ one of $q'$, and\n  $q'|_{\\kappa'}$ and $q|_\\kappa$ have none either. So $u \\sqsubseteq v$\n  at every weight tuple.\n\n\\item Let $F_i = (s_i, s_i)$ with $s_1 := ((y, y), w)$ and $s_2 := (w',\n  (y', y'))$, $G_A = (y, y)$ and $G_B := ((w_1, (y_2, y_2)), ((y_3, y_3),\n  w_4))$. Then $u$ and $v$ are an overloaded pair in its third case that\n  satisfies the hypotheses of (1). Let $e = a + b - g$. If $\\max(a, b) = g\n  > \\min(a, b)$, the skeleton constant of the pair is $K_=$; if $a = b <\n  g$, it is $K_<$; and if $\\max(a, b) < g$, it is at least $\\max_{r \\ge 1}\n  (1 + \\xi)^r/((1 + \\xi)^r - r \\xi)$. So, at these weight tuples, the\n  constants of (7) are the least that serve for all the pairs of (1),\n  except perhaps when $\\max(a, b) < g$, $a \\ne b$, and some $\\bar\n  t^{\\,r-1} (\\bar t + r t)$ exceeds all the $(1 + \\xi)^{r'}/((1 +\n  \\xi)^{r'} - r' \\xi)$.\n\n\\item Let $G_B = (q, q')$ be rectangular, with any terms $q$ and $q'$,\n  and let $u$ and $v$ satisfy condition (4) of\n  Theorem~\\ref{focus:flow-chain}. If $\\max(a, b) < g$, then $v$\n  dominates $u$ skeleton by skeleton with the constant $K_<$. Let\n  moreover $F_i = (s_i, s_i)$ with linear terms $s_1$ and $s_2$, and $G_A\n  = (y, y)$, and let $\\omega := A(s_1, s_1)^2\\, A(s_2, s_2)^2\\, A(s_1,\n  s_2)$, which is at most $2^{2 M(s_1, s_1) + 2 M(s_2, s_2) + M(s_1,\n  s_2)}$, where $s_i$ stands for the list with one term. Then, if\n  $\\max(a, b) = g$, $v$ dominates $u$ skeleton by skeleton with the\n  constant $1 + \\max(2 t \\omega, \\sqrt\\omega)$; so $u \\sqsubseteq v$ at\n  every weight tuple.\n\n\\end{enumerate}",
    "checks": []
   },
@@ -2544,8 +2559,8 @@
    "title": "Counting the clashes",
    "label": "focus:clash-count",
    "file": "sections/s4-focus.tex",
-   "line": 2678,
-   "end_line": 2687,
+   "line": 2646,
+   "end_line": 2655,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2554,8 +2569,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4262,
-     "end_line": 4278
+     "line": 4257,
+     "end_line": 4273
     }
    ],
    "cites": [
@@ -2579,8 +2594,8 @@
    "title": "Reaching $K_<$",
    "label": "focus:reach-below",
    "file": "sections/s4-focus.tex",
-   "line": 2803,
-   "end_line": 2828,
+   "line": 2771,
+   "end_line": 2796,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2589,8 +2604,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4365,
-     "end_line": 4443
+     "line": 4360,
+     "end_line": 4438
     }
    ],
    "cites": [
@@ -2617,8 +2632,8 @@
    "title": "The least constant below $g$",
    "label": "focus:least-below",
    "file": "sections/s4-focus.tex",
-   "line": 2831,
-   "end_line": 2842,
+   "line": 2799,
+   "end_line": 2810,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2627,8 +2642,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4365,
-     "end_line": 4443
+     "line": 4360,
+     "end_line": 4438
     }
    ],
    "cites": [
@@ -2652,8 +2667,8 @@
    "title": "Permuted symbols",
    "label": "focus:permuted",
    "file": "sections/s4-focus.tex",
-   "line": 2859,
-   "end_line": 2889,
+   "line": 2827,
+   "end_line": 2857,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2662,8 +2677,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4445,
-     "end_line": 4516
+     "line": 4440,
+     "end_line": 4511
     }
    ],
    "cites": [
@@ -2688,8 +2703,8 @@
    "title": "Separation problems",
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
-   "line": 2924,
-   "end_line": 2946,
+   "line": 2892,
+   "end_line": 2914,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2698,8 +2713,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4570,
-     "end_line": 4618
+     "line": 4565,
+     "end_line": 4613
     }
    ],
    "cites": [
@@ -2724,8 +2739,8 @@
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 2949,
-   "end_line": 2988,
+   "line": 2917,
+   "end_line": 2956,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2734,8 +2749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4694,
-     "end_line": 4749
+     "line": 4689,
+     "end_line": 4744
     }
    ],
    "cites": [
@@ -2759,8 +2774,8 @@
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 3021,
-   "end_line": 3072,
+   "line": 2989,
+   "end_line": 3040,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2769,8 +2784,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4751,
-     "end_line": 4936
+     "line": 4746,
+     "end_line": 4931
     }
    ],
    "cites": [
@@ -2794,8 +2809,8 @@
    "title": "Heights with fixed variables",
    "label": "focus:sep-heights",
    "file": "sections/s4-focus.tex",
-   "line": 3099,
-   "end_line": 3121,
+   "line": 3067,
+   "end_line": 3089,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2804,8 +2819,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4969,
-     "end_line": 5045
+     "line": 4964,
+     "end_line": 5040
     }
    ],
    "cites": [
@@ -2827,8 +2842,8 @@
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 3160,
-   "end_line": 3170,
+   "line": 3128,
+   "end_line": 3138,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2837,8 +2852,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 5047,
-     "end_line": 5068
+     "line": 5042,
+     "end_line": 5063
     }
    ],
    "cites": [
@@ -2859,8 +2874,8 @@
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3189,
-   "end_line": 3198,
+   "line": 3157,
+   "end_line": 3166,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -2883,8 +2898,8 @@
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3205,
-   "end_line": 3227,
+   "line": 3173,
+   "end_line": 3195,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2893,8 +2908,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3236,
-     "end_line": 3249
+     "line": 3204,
+     "end_line": 3217
     }
    ],
    "cites": [
@@ -2920,8 +2935,8 @@
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 3253,
-   "end_line": 3261,
+   "line": 3221,
+   "end_line": 3229,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2930,8 +2945,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3267,
-     "end_line": 3280
+     "line": 3235,
+     "end_line": 3248
     }
    ],
    "cites": [
@@ -2954,8 +2969,8 @@
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 3293,
-   "end_line": 3315,
+   "line": 3261,
+   "end_line": 3283,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2964,8 +2979,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3325,
-     "end_line": 3336
+     "line": 3293,
+     "end_line": 3304
     }
    ],
    "cites": [
@@ -3709,7 +3724,7 @@
    "label": "dec:det-test",
    "file": "sections/s6-deciding.tex",
    "line": 268,
-   "end_line": 274,
+   "end_line": 272,
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "by hand",
@@ -3718,19 +3733,21 @@
    "proofs": [
     {
      "file": "sections/s6-deciding.tex",
-     "line": 277,
-     "end_line": 288
+     "line": 275,
+     "end_line": 283
     }
    ],
-   "cites": [],
+   "cites": [
+    "dec:pivots"
+   ],
    "cites_sections": [],
    "cited_by": [
     "dec:succinct",
     "dec:rank-zero"
    ],
-   "fingerprint": "a26e06041a2b39a7",
-   "proof_fingerprint": "1037e1b3df1894dd",
-   "statement": "Let $\\Omega$ be a square matrix with nonnegative real entries, indexed by\na finite set $K$, and for $v$ in $K$ let $(1 - \\Omega)_v$ be the matrix\n$1 - \\Omega$ with its column $v$ replaced by the vector $\\mathbf 1$ of\nones. Then $\\specrad(\\Omega) < 1$ exactly when $\\det(1 - \\Omega) > 0$ and\n$\\det(1 - \\Omega)_v > 0$ for every $v$ in $K$.",
+   "fingerprint": "d9df6671f10b7696",
+   "proof_fingerprint": "ade275bdac2cfe7a",
+   "statement": "Let $\\Omega$ be a square matrix with nonnegative real entries, indexed by\na finite set $K$ in a fixed order. Then $\\specrad(\\Omega) < 1$ exactly\nwhen the leading principal minors of $1 - \\Omega$ are positive.",
    "checks": []
   },
   {
@@ -3741,8 +3758,8 @@
    "title": "A succinct sign test",
    "label": "dec:succinct",
    "file": "sections/s6-deciding.tex",
-   "line": 296,
-   "end_line": 303,
+   "line": 292,
+   "end_line": 299,
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "by hand",
@@ -3752,7 +3769,7 @@
     {
      "file": "sections/app-proofs-deciding.tex",
      "line": 89,
-     "end_line": 140
+     "end_line": 142
     }
    ],
    "cites": [
@@ -3763,7 +3780,7 @@
     "thm:table"
    ],
    "fingerprint": "2e823fe10c838a9e",
-   "proof_fingerprint": "423f65f38f6d26f2",
+   "proof_fingerprint": "15b39d605b332504",
    "statement": "Let $n \\ge 1$, and let $K$ be a set of codes of at most $n$ bits, with a\npartial map $v \\mapsto v \\cdot i$ on $K$ and a nonnegative rational weight\n$w_i$ for each $i$ in a set of at most $n$ indices, each weight written\nwith at most $n$ bits. Suppose that membership in $K$ and the maps are\ncomputed in space polynomial in $n$. Then whether $\\specrad(\\Omega_K) < 1$\nis decided in space polynomial in $n$.",
    "checks": []
   },
@@ -3775,8 +3792,8 @@
    "title": "The cost of deciding",
    "label": "thm:table",
    "file": "sections/s6-deciding.tex",
-   "line": 323,
-   "end_line": 345,
+   "line": 319,
+   "end_line": 341,
    "section": "6.3",
    "section_title": "The table",
    "status_class": "partly Lean",
@@ -3806,8 +3823,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1216,
-     "end_line": 1238
+     "line": 1198,
+     "end_line": 1220
     }
    ],
    "cites": [
@@ -3840,8 +3857,8 @@
    "title": "Comparing and deciding",
    "label": "dec:rem-order",
    "file": "sections/s6-deciding.tex",
-   "line": 380,
-   "end_line": 432,
+   "line": 376,
+   "end_line": 428,
    "section": "6.3",
    "section_title": "The table",
    "status_class": "none",
@@ -3872,8 +3889,8 @@
    "title": "Frames",
    "label": "dec:compiler",
    "file": "sections/s6-deciding.tex",
-   "line": 506,
-   "end_line": 521,
+   "line": 502,
+   "end_line": 517,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -3882,8 +3899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 209,
-     "end_line": 318
+     "line": 212,
+     "end_line": 321
     }
    ],
    "cites": [
@@ -3910,8 +3927,8 @@
    "title": "Finiteness at one variable",
    "label": "thm:posslp",
    "file": "sections/s6-deciding.tex",
-   "line": 579,
-   "end_line": 585,
+   "line": 575,
+   "end_line": 581,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -3920,8 +3937,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 480,
-     "end_line": 538
+     "line": 462,
+     "end_line": 520
     }
    ],
    "cites": [
@@ -3951,8 +3968,8 @@
    "title": "Pivots",
    "label": "dec:pivots",
    "file": "sections/s6-deciding.tex",
-   "line": 595,
-   "end_line": 599,
+   "line": 591,
+   "end_line": 595,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -3961,17 +3978,20 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 433,
-     "end_line": 478
+     "line": 449,
+     "end_line": 460
     }
    ],
-   "cites": [],
+   "cites": [
+    "dec:rotation"
+   ],
    "cites_sections": [],
    "cited_by": [
+    "dec:det-test",
     "thm:posslp"
    ],
    "fingerprint": "e9dea05508161fa3",
-   "proof_fingerprint": "0afeb44b4b30ccf8",
+   "proof_fingerprint": "1c7a96d614c4a957",
    "statement": "Let $\\Omega$ be a nonnegative real square matrix. Gaussian elimination on\n$1 - \\Omega$, in any fixed order of the indices and without exchanging\nrows, meets only positive pivots exactly when $\\specrad(\\Omega) < 1$.",
    "checks": []
   },
@@ -3983,8 +4003,8 @@
    "title": "A sign filter",
    "label": "dec:sign-filter",
    "file": "sections/s6-deciding.tex",
-   "line": 617,
-   "end_line": 621,
+   "line": 616,
+   "end_line": 620,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -3993,8 +4013,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 540,
-     "end_line": 585
+     "line": 522,
+     "end_line": 567
     }
    ],
    "cites": [],
@@ -4017,8 +4037,8 @@
    "title": "One weight",
    "label": "dec:one-weight",
    "file": "sections/s6-deciding.tex",
-   "line": 666,
-   "end_line": 693,
+   "line": 665,
+   "end_line": 692,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4027,8 +4047,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 766,
-     "end_line": 816
+     "line": 748,
+     "end_line": 798
     }
    ],
    "cites": [
@@ -4052,8 +4072,8 @@
    "title": "A polynomial support",
    "label": "lem:support",
    "file": "sections/s6-deciding.tex",
-   "line": 724,
-   "end_line": 737,
+   "line": 723,
+   "end_line": 736,
    "section": "6.6",
    "section_title": "Two variables",
    "status_class": "partly Lean",
@@ -4083,8 +4103,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 875,
-     "end_line": 891
+     "line": 857,
+     "end_line": 873
     }
    ],
    "cites": [
@@ -4109,8 +4129,8 @@
    "title": "Deciding the rank",
    "label": "thm:rank-complexity",
    "file": "sections/s6-deciding.tex",
-   "line": 836,
-   "end_line": 858,
+   "line": 835,
+   "end_line": 857,
    "section": "6.8",
    "section_title": "Deciding the rank",
    "status_class": "by hand",
@@ -4119,8 +4139,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1278,
-     "end_line": 1432
+     "line": 1260,
+     "end_line": 1414
     }
    ],
    "cites": [
@@ -4177,7 +4197,8 @@
     "frag:prop-graded",
     "frag:thm-graded-cost",
     "frag:prop-route-flows",
-    "frag:lem-shift-graded"
+    "frag:lem-shift-graded",
+    "frag:thm-shift-graded-steps"
    ],
    "fingerprint": "7183fc36a1dd2ee5",
    "proof_fingerprint": "3f844b2b1f19adf7",
@@ -4305,10 +4326,13 @@
     "frag:prop-contraction",
     "frag:prop-cycle-rank",
     "frag:thm-shift-graded",
+    "frag:thm-shift-graded-steps",
+    "frag:prop-endpoint-height",
     "frag:prop-ring-heights",
     "frag:thm-slots",
     "frag:thm-doubling",
-    "frag:thm-halving-machines"
+    "frag:thm-halving-machines",
+    "frag:lem-word-heights"
    ],
    "fingerprint": "a3caba0a99f9d1d6",
    "proof_fingerprint": "af85cada0478aabd",
@@ -4545,62 +4569,62 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 591,
-     "end_line": 680
+     "end_line": 671
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 686,
-     "end_line": 717
+     "line": 677,
+     "end_line": 708
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1114,
-     "end_line": 1225
+     "line": 1105,
+     "end_line": 1206
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1506,
-     "end_line": 1545
+     "line": 1781,
+     "end_line": 1820
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1551,
-     "end_line": 1628
+     "line": 1826,
+     "end_line": 1903
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1634,
-     "end_line": 1715
+     "line": 1909,
+     "end_line": 1990
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1760,
-     "end_line": 1808
+     "line": 2035,
+     "end_line": 2083
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1814,
-     "end_line": 1895
+     "line": 2089,
+     "end_line": 2170
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1923,
-     "end_line": 1964
+     "line": 2198,
+     "end_line": 2239
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1966,
-     "end_line": 1982
+     "line": 2241,
+     "end_line": 2257
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2314,
-     "end_line": 2352
+     "line": 2589,
+     "end_line": 2627
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5416,
-     "end_line": 5450
+     "line": 5738,
+     "end_line": 5772
     }
    ],
    "cites": [
@@ -4610,13 +4634,13 @@
     "frag:prop-certificates",
     "frag:prop-fixed-height",
     "frag:prop-low-rank",
+    "frag:lem-word-heights",
     "frag:lem-no-nesting",
-    "frag:prop-route-flows",
     "frag:lem-cells",
     "flows:stages",
     "frag:prop-disjoint",
     "frag:lem-shift-graded",
-    "frag:thm-graded-cost",
+    "frag:prop-route-flows",
     "frag:lem-right-factors",
     "frag:lem-marked",
     "frag:lem-stack-rounds",
@@ -4642,7 +4666,7 @@
     "frag:prop-ring-heights"
    ],
    "fingerprint": "000c7b4ff8c3a5ae",
-   "proof_fingerprint": "882b798155759fd1",
+   "proof_fingerprint": "e434fe00f48f0482",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
@@ -4664,13 +4688,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 686,
-     "end_line": 717
+     "line": 677,
+     "end_line": 708
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 810,
-     "end_line": 821
+     "line": 801,
+     "end_line": 812
     }
    ],
    "cites": [
@@ -4706,8 +4730,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 823,
-     "end_line": 1112
+     "line": 814,
+     "end_line": 1103
     }
    ],
    "cites": [
@@ -4721,8 +4745,6 @@
     "frag:sec-two-positions"
    ],
    "cited_by": [
-    "thm:fragments",
-    "frag:thm-shift-graded",
     "frag:prop-counters",
     "frag:thm-doubling"
    ],
@@ -4749,8 +4771,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1988,
-     "end_line": 2055
+     "line": 2263,
+     "end_line": 2330
     }
    ],
    "cites": [
@@ -4783,8 +4805,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2057,
-     "end_line": 2072
+     "line": 2332,
+     "end_line": 2347
     }
    ],
    "cites": [
@@ -4815,8 +4837,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2143,
-     "end_line": 2243
+     "line": 2418,
+     "end_line": 2518
     }
    ],
    "cites": [
@@ -4854,8 +4876,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2245,
-     "end_line": 2312
+     "line": 2520,
+     "end_line": 2587
     }
    ],
    "cites": [],
@@ -4884,8 +4906,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2362,
-     "end_line": 2446
+     "line": 2666,
+     "end_line": 2750
     }
    ],
    "cites": [
@@ -4902,12 +4924,14 @@
     "frag:lem-shared-values",
     "frag:prop-one-orbit",
     "frag:thm-shift-graded",
+    "frag:thm-shift-graded-steps",
     "frag:prop-ring-heights",
     "frag:ex-tall-rings",
     "frag:thm-slots",
     "frag:thm-doubling",
     "frag:thm-halving-machines",
-    "frag:lem-stack-rounds",
+    "frag:lem-word-heights",
+    "frag:lem-lineage",
     "frag:lem-bounded-walks"
    ],
    "fingerprint": "cff8158073743336",
@@ -4933,8 +4957,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2448,
-     "end_line": 2497
+     "line": 2752,
+     "end_line": 2801
     }
    ],
    "cites": [
@@ -4968,8 +4992,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2499,
-     "end_line": 2517
+     "line": 2803,
+     "end_line": 2821
     }
    ],
    "cites": [
@@ -5004,8 +5028,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2519,
-     "end_line": 2573
+     "line": 2823,
+     "end_line": 2877
     }
    ],
    "cites": [
@@ -5039,8 +5063,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2575,
-     "end_line": 2608
+     "line": 2879,
+     "end_line": 2912
     }
    ],
    "cites": [
@@ -5050,7 +5074,8 @@
    "cited_by": [
     "thm:fragments",
     "frag:lem-shift-graded",
-    "frag:thm-shift-graded"
+    "frag:thm-shift-graded",
+    "frag:thm-shift-graded-steps"
    ],
    "fingerprint": "d3161835b70846f5",
    "proof_fingerprint": "9fcb170089d56b08",
@@ -5075,8 +5100,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2610,
-     "end_line": 2664
+     "line": 2914,
+     "end_line": 2968
     }
    ],
    "cites": [
@@ -5086,7 +5111,7 @@
    "cites_sections": [],
    "cited_by": [
     "frag:thm-doubling",
-    "frag:lem-stack-rounds"
+    "frag:lem-lineage"
    ],
    "fingerprint": "7e8282085957e38d",
    "proof_fingerprint": "91aad79b95774896",
@@ -5111,8 +5136,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 719,
-     "end_line": 808
+     "line": 710,
+     "end_line": 799
     }
    ],
    "cites": [
@@ -5126,7 +5151,8 @@
    "cited_by": [
     "thm:fragments",
     "frag:prop-graded",
-    "frag:thm-shift-graded"
+    "frag:thm-shift-graded",
+    "frag:thm-shift-graded-steps"
    ],
    "fingerprint": "e9edefeae35993c9",
    "proof_fingerprint": "b6ffdd49167c249c",
@@ -5151,13 +5177,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1114,
-     "end_line": 1225
+     "line": 1105,
+     "end_line": 1206
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1227,
-     "end_line": 1254
+     "line": 1208,
+     "end_line": 1224
     }
    ],
    "cites": [
@@ -5165,30 +5191,106 @@
     "frag:prop-disjoint",
     "frag:lem-shift-graded",
     "frag:prop-route-flows",
+    "frag:lem-word-heights",
     "frag:prop-fixed-height",
-    "frag:thm-graded-cost",
     "thm:fragments"
    ],
    "cites_sections": [],
    "cited_by": [
+    "frag:thm-shift-graded-steps",
     "frag:ex-chains",
     "frag:prop-counters"
    ],
    "fingerprint": "1a90f38c3605664c",
-   "proof_fingerprint": "1e4baaf05897bec4",
+   "proof_fingerprint": "02706137bbab068b",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\nshift-graded. Let $h := \\hgt(P)$, let $c$ be the largest of the numbers\n$\\lvert \\frsh(E_j) \\rvert$ over the indices $j$ whose flows $E_j$ are not\ndisjoint, or $0$ if there is none, and let $\\nu$ be the number of the\ntriples $(u, Y, j)$ of a term $u$ of height at most $h$ whose symbols\noccur in the arguments on $R$, a set $Y$ of variables of $u$, and an index\n$j$ with a position on $R$, counted up to renamings of the variables.\n\\begin{enumerate}\n\\item If the flow of every closed route of $P$ that is defined closes, as\n  when $P$ satisfies \\textup{(H)} on $R$, the flow of every word of $P$\n  that is defined has arguments of height at most $h + c\\nu$, and these\n  flows are finitely many, up to renaming.\n\\item If $P$ satisfies \\textup{(H)} on $R$, it satisfies $\\Hd{d}$ on $R$ for\n  $d := h + c\\nu$, and the least such $d$ is the largest height of an\n  argument of the flow of a word. So $P$ satisfies \\textup{(H)} on $R$\n  exactly when it satisfies $\\Hd{h + c\\nu}$, and whether it does is\n  decidable.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-300",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.27",
+   "title": "Shift-graded steps",
+   "label": "frag:thm-shift-graded-steps",
+   "file": "sections/s7-fragments.tex",
+   "line": 1714,
+   "end_line": 1742,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1226,
+     "end_line": 1426
+    }
+   ],
+   "cites": [
+    "flows:stages",
+    "frag:prop-disjoint",
+    "frag:lem-shift-graded",
+    "frag:prop-route-flows",
+    "frag:thm-shift-graded",
+    "frag:prop-fixed-height",
+    "frag:lem-cells"
+   ],
+   "cites_sections": [
+    "frag:app-cycle-rank"
+   ],
+   "cited_by": [
+    "frag:prop-endpoint-height"
+   ],
+   "fingerprint": "19029b883102a081",
+   "proof_fingerprint": "eb23581a9f5fed5a",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that each\nindex has at most two positions on $R$ and the flow of each step is\nshift-graded. Let $h := \\hgt(P)$, let $c$ be the largest of the numbers\n$\\lvert \\frsh(E_s) \\rvert$ over the steps $s$ whose flows $E_s$ are not\ndisjoint, or $0$ if there is none, and let $\\nu^-$ be the number of the\ntriples $(u, Y, s)$ of a term $u$ of height at most $h$ whose symbols\noccur in the arguments on $R$, a set $Y$ of variables of $u$, and a step\n$s$ whose flow is not disjoint and has a negative shift, counted up to\nrenamings of the variables.\n\\begin{enumerate}\n\\item If the flow of every closed route of $P$ that is defined closes, as\n  when $P$ satisfies \\textup{(H)} on $R$, the flow of every route of $P$\n  that is defined has arguments of height at most $h + c\\nu^-$, and these\n  flows are finitely many, up to renaming.\n\\item If $P$ satisfies \\textup{(H)} on $R$, every matching whose graph is\n  a cycle has a ground unifier within height $h + c\\nu^-$, and $P$\n  satisfies $\\Hd{d}$ on $R$ for $d := h + c\\nu^- + 2^{h + c\\nu^- + 2} -\n  4$. So $P$ satisfies \\textup{(H)} on $R$ exactly when it satisfies\n  $\\Hd{d}$, and whether it does is decidable.\n\\item Let $P$ satisfy \\textup{(H)} on $R$. If the argument on $R$ of each\n  index with exactly one position on $R$ has all the places of each of its\n  variables at one depth, then $P$ satisfies $\\Hd{h + c\\nu^-}$ on $R$. If\n  no index has exactly one position on $R$, the least $d$ such that $P$\n  satisfies $\\Hd{d}$ on $R$ is the largest height of an argument of the\n  flow of a route, or $0$ if there is none.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-301",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.28",
+   "title": "An endpoint of exponential height",
+   "label": "frag:prop-endpoint-height",
+   "file": "sections/s7-fragments.tex",
+   "line": 1825,
+   "end_line": 1832,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1428,
+     "end_line": 1529
+    }
+   ],
+   "cites": [
+    "frag:thm-shift-graded-steps",
+    "frag:prop-fixed-height"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "d9aaf7876b9f662d",
+   "proof_fingerprint": "6a00680924136abe",
+   "statement": "Let $h \\ge 3$. The programme $P_h$ has height $h$ and size $\\size{P_h} =\n12h - 9$; the flows of its two steps are shift-graded, of shift $0$, so\nthat $c = 0$ and $h + c\\nu^- = h$ in\nTheorem~\\ref{frag:thm-shift-graded-steps}; it satisfies \\textup{(H)} on\n$\\{\\sy a\\}$, and the least $d$ such that it satisfies $\\Hd{d}$ on $\\{\\sy\na\\}$ is $h + 2^{h-2}$.",
    "checks": []
   },
   {
    "id": "RES-143",
    "kind": "example",
    "name": "Example",
-   "number": "7.27",
+   "number": "7.29",
    "title": "Chains",
    "label": "frag:ex-chains",
    "file": "sections/s7-fragments.tex",
-   "line": 1723,
-   "end_line": 1738,
+   "line": 1876,
+   "end_line": 1891,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5209,12 +5311,12 @@
    "id": "RES-256",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.28",
+   "number": "7.30",
    "title": "Counters",
    "label": "frag:prop-counters",
    "file": "sections/s7-fragments.tex",
-   "line": 1744,
-   "end_line": 1750,
+   "line": 1897,
+   "end_line": 1903,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5223,8 +5325,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1256,
-     "end_line": 1423
+     "line": 1531,
+     "end_line": 1698
     }
    ],
    "cites": [
@@ -5244,12 +5346,12 @@
    "id": "RES-136",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.29",
+   "number": "7.31",
    "title": "Ring heights of two clauses",
    "label": "frag:prop-ring-heights",
    "file": "sections/s7-fragments.tex",
-   "line": 1780,
-   "end_line": 1795,
+   "line": 1938,
+   "end_line": 1953,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5258,8 +5360,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2666,
-     "end_line": 2740
+     "line": 2970,
+     "end_line": 3044
     }
    ],
    "cites": [
@@ -5280,12 +5382,12 @@
    "id": "RES-133",
    "kind": "example",
    "name": "Example",
-   "number": "7.30",
+   "number": "7.32",
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 1840,
-   "end_line": 1859,
+   "line": 1998,
+   "end_line": 2017,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5294,8 +5396,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2767,
-     "end_line": 2805
+     "line": 3071,
+     "end_line": 3109
     }
    ],
    "cites": [
@@ -5312,12 +5414,12 @@
    "id": "RES-144",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.31",
+   "number": "7.33",
    "title": "Slots",
    "label": "frag:thm-slots",
    "file": "sections/s7-fragments.tex",
-   "line": 1918,
-   "end_line": 1938,
+   "line": 2076,
+   "end_line": 2096,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5326,13 +5428,14 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2810,
-     "end_line": 2930
+     "line": 3114,
+     "end_line": 3227
     }
    ],
    "cites": [
-    "frag:prop-fixed-height",
+    "frag:lem-word-heights",
     "frag:prop-route-flows",
+    "frag:prop-fixed-height",
     "frag:lem-shared-values"
    ],
    "cites_sections": [],
@@ -5340,7 +5443,7 @@
     "thm:fragments"
    ],
    "fingerprint": "7ac5b2e865046aaf",
-   "proof_fingerprint": "c3bbb74bf7371f2c",
+   "proof_fingerprint": "79e175c432cd1f98",
    "statement": "Let $\\sy b$ be a symbol and $S$ the swap.\n\\begin{enumerate}\n\\item Let $A$ be a finite set of flows on $\\sy b$, all in sink-slot form at\n  one cut $F$ and one set $\\Sigma$ of sinks. Then the products over $A$\n  are finitely many, up to renaming.\n\\item Let $P$ be a finite one-symbol programme on a set $R$ of symbols,\n  over the symbol $\\sy b$, in which the flow of each index with a position\n  on $R$ is in sink-slot form at one cut $F$ and one set $\\Sigma$ of\n  sinks, or is the swap; if some flow is the swap, let $F$ be symmetric and\n  $\\bar a \\in \\Sigma$ for each $a \\in \\Sigma$. Then the flows of the words of\n  $P$ are finitely many, up to renaming; and if $m$ is the largest size of\n  their arguments, $P$ satisfies \\textup{(H)} on $R$ exactly when it\n  satisfies $\\Hd{2m - 1}$ on $R$, and whether it does is decidable.\n\\item Let $f$ be a flow on $\\sy b$ between pairs such that, for some order\n  of its common variables, its two shared-value flows $K_0$ and $K_1$ are\n  defined and in sink-slot form at one cut and one set of sinks. If $f + S$\n  satisfies \\textup{(H)} on $\\{\\sy b\\}$, the flows of its words are\n  finitely many, up to renaming.\n\\end{enumerate}",
    "checks": []
   },
@@ -5348,12 +5451,12 @@
    "id": "RES-145",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.32",
+   "number": "7.34",
    "title": "Levels",
    "label": "frag:lem-levels",
    "file": "sections/s7-fragments.tex",
-   "line": 2000,
-   "end_line": 2007,
+   "line": 2157,
+   "end_line": 2164,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5362,13 +5465,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2932,
-     "end_line": 2948
+     "line": 3229,
+     "end_line": 3245
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2950,
-     "end_line": 2976
+     "line": 3247,
+     "end_line": 3273
     }
    ],
    "cites": [
@@ -5384,7 +5487,7 @@
     "frag:lem-gated-laps",
     "frag:thm-halving-machines",
     "frag:ex-pop",
-    "frag:lem-stack-rounds"
+    "frag:lem-lineage"
    ],
    "fingerprint": "e5f8fe3ad5ece104",
    "proof_fingerprint": "a467ecd7fce043ef",
@@ -5395,12 +5498,12 @@
    "id": "RES-146",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.33",
+   "number": "7.35",
    "title": "Doubling machines",
    "label": "frag:thm-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 2039,
-   "end_line": 2057,
+   "line": 2196,
+   "end_line": 2214,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5409,8 +5512,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2978,
-     "end_line": 3237
+     "line": 3275,
+     "end_line": 3534
     }
    ],
    "cites": [
@@ -5438,7 +5541,7 @@
     "frag:ex-level-seven",
     "frag:ex-level-nine",
     "frag:thm-no-negative-cycle",
-    "frag:lem-stack-rounds"
+    "frag:lem-lineage"
    ],
    "fingerprint": "e4b1e484bc16a759",
    "proof_fingerprint": "389883791b8c32d3",
@@ -5449,12 +5552,12 @@
    "id": "RES-147",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.34",
+   "number": "7.36",
    "title": "Check-and-double flows",
    "label": "frag:cor-check-double",
    "file": "sections/s7-fragments.tex",
-   "line": 2120,
-   "end_line": 2130,
+   "line": 2277,
+   "end_line": 2287,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5463,8 +5566,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3239,
-     "end_line": 3266
+     "line": 3536,
+     "end_line": 3563
     }
    ],
    "cites": [
@@ -5489,12 +5592,12 @@
    "id": "RES-151",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.35",
+   "number": "7.37",
    "title": "Pumping from $0$",
    "label": "frag:prop-pumping-zero",
    "file": "sections/s7-fragments.tex",
-   "line": 2166,
-   "end_line": 2170,
+   "line": 2323,
+   "end_line": 2327,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5503,8 +5606,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3268,
-     "end_line": 3319
+     "line": 3565,
+     "end_line": 3616
     }
    ],
    "cites": [
@@ -5522,12 +5625,12 @@
    "id": "RES-152",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.36",
+   "number": "7.38",
    "title": "Deciding (H) with checks",
    "label": "frag:thm-check-double-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 2191,
-   "end_line": 2202,
+   "line": 2348,
+   "end_line": 2359,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5536,8 +5639,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3321,
-     "end_line": 3490
+     "line": 3618,
+     "end_line": 3787
     }
    ],
    "cites": [
@@ -5555,12 +5658,12 @@
    "id": "RES-148",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.37",
+   "number": "7.39",
    "title": "The conveyor",
    "label": "frag:prop-conveyor",
    "file": "sections/s7-fragments.tex",
-   "line": 2241,
-   "end_line": 2246,
+   "line": 2398,
+   "end_line": 2403,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5569,8 +5672,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3492,
-     "end_line": 3521
+     "line": 3789,
+     "end_line": 3818
     }
    ],
    "cites": [
@@ -5588,12 +5691,12 @@
    "id": "RES-237",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.38",
+   "number": "7.40",
    "title": "One check commuting with the swap",
    "label": "frag:prop-one-check",
    "file": "sections/s7-fragments.tex",
-   "line": 2282,
-   "end_line": 2292,
+   "line": 2439,
+   "end_line": 2449,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5602,8 +5705,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3523,
-     "end_line": 3691
+     "line": 3820,
+     "end_line": 3988
     }
    ],
    "cites": [
@@ -5619,7 +5722,8 @@
     "frag:lem-live-set",
     "frag:thm-one-check-decided",
     "frag:cor-functional",
-    "frag:prop-relay-sums"
+    "frag:prop-relay-sums",
+    "frag:lem-lineage"
    ],
    "fingerprint": "33806356bfbe2131",
    "proof_fingerprint": "c482d2a66a37be78",
@@ -5630,12 +5734,12 @@
    "id": "RES-238",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.39",
+   "number": "7.41",
    "title": "Least uniform height of one check",
    "label": "frag:cor-one-check-height",
    "file": "sections/s7-fragments.tex",
-   "line": 2313,
-   "end_line": 2317,
+   "line": 2470,
+   "end_line": 2474,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5644,8 +5748,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3693,
-     "end_line": 3711
+     "line": 3990,
+     "end_line": 4008
     }
    ],
    "cites": [
@@ -5667,12 +5771,12 @@
    "id": "RES-239",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.40",
+   "number": "7.42",
    "title": "Twisted registers",
    "label": "frag:cor-twisted",
    "file": "sections/s7-fragments.tex",
-   "line": 2333,
-   "end_line": 2338,
+   "line": 2490,
+   "end_line": 2495,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5681,8 +5785,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3713,
-     "end_line": 3727
+     "line": 4010,
+     "end_line": 4024
     }
    ],
    "cites": [
@@ -5703,12 +5807,12 @@
    "id": "RES-240",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.41",
+   "number": "7.43",
    "title": "Who reaches $m + 1$",
    "label": "frag:cor-reaching-top",
    "file": "sections/s7-fragments.tex",
-   "line": 2350,
-   "end_line": 2355,
+   "line": 2507,
+   "end_line": 2512,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5717,8 +5821,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3729,
-     "end_line": 3753
+     "line": 4026,
+     "end_line": 4050
     }
    ],
    "cites": [
@@ -5736,12 +5840,12 @@
    "id": "RES-242",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.42",
+   "number": "7.44",
    "title": "Live set",
    "label": "frag:lem-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 2414,
-   "end_line": 2428,
+   "line": 2571,
+   "end_line": 2585,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5750,8 +5854,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3755,
-     "end_line": 3787
+     "line": 4052,
+     "end_line": 4084
     }
    ],
    "cites": [
@@ -5764,7 +5868,8 @@
     "frag:cor-functional",
     "frag:prop-check-blocks",
     "frag:prop-ready-injective",
-    "frag:prop-lineage-starts"
+    "frag:prop-lineage-starts",
+    "frag:lem-lineage"
    ],
    "fingerprint": "76a980cf7c7df3ae",
    "proof_fingerprint": "f4f830aa8a098789",
@@ -5775,12 +5880,12 @@
    "id": "RES-243",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.43",
+   "number": "7.45",
    "title": "One check, decided",
    "label": "frag:thm-one-check-decided",
    "file": "sections/s7-fragments.tex",
-   "line": 2440,
-   "end_line": 2453,
+   "line": 2597,
+   "end_line": 2610,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5789,14 +5894,16 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3789,
-     "end_line": 3861
+     "line": 4147,
+     "end_line": 4192
     }
    ],
    "cites": [
     "frag:lem-live-set",
     "frag:prop-one-check",
     "frag:thm-doubling",
+    "frag:prop-relay-sums",
+    "frag:lem-lineage",
     "frag:cor-check-double"
    ],
    "cites_sections": [],
@@ -5807,11 +5914,10 @@
     "frag:prop-check-blocks",
     "frag:prop-ready-injective",
     "frag:prop-lineage-starts",
-    "frag:ex-levels-grow",
     "frag:ex-relay-sums"
    ],
    "fingerprint": "1658043a43d70438",
-   "proof_fingerprint": "fc177f84e4a59aac",
+   "proof_fingerprint": "f3b837c6d82924d7",
    "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}.\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when $f$ has no\n  relay, and then it satisfies $\\UH$.\n\\item Whether $f$ has a relay, and so whether $f + S$ satisfies\n  \\textup{(H)}, is decided in $O(n^2)$ operations from $c$, $e$, $o$ and\n  the moves of $f$.\n\\item If $c \\notin \\Lambda$ or $e \\notin \\Lambda$, then $f$ has no relay,\n  and $L = 1$. Under \\textup{(H)}, $L \\le \\lvert\\Lambda\\rvert - 1 \\le n -\n  1$, and the least $d$ such that $f + S$ satisfies $\\Hd{d}$ on $\\{\\sy b\\}$\n  is at most $r + \\lvert\\Lambda\\rvert$.\n\\end{enumerate}",
    "checks": []
   },
@@ -5819,12 +5925,12 @@
    "id": "RES-244",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.44",
+   "number": "7.46",
    "title": "Ready pairs",
    "label": "frag:cor-one-check-pairs",
    "file": "sections/s7-fragments.tex",
-   "line": 2475,
-   "end_line": 2481,
+   "line": 2632,
+   "end_line": 2638,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5833,8 +5939,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3863,
-     "end_line": 3880
+     "line": 4194,
+     "end_line": 4211
     }
    ],
    "cites": [
@@ -5858,12 +5964,12 @@
    "id": "RES-245",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.45",
+   "number": "7.47",
    "title": "Functional flows",
    "label": "frag:cor-functional",
    "file": "sections/s7-fragments.tex",
-   "line": 2498,
-   "end_line": 2517,
+   "line": 2655,
+   "end_line": 2674,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5872,15 +5978,16 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3882,
-     "end_line": 3961
+     "line": 4213,
+     "end_line": 4289
     }
    ],
    "cites": [
     "frag:lem-live-set",
     "frag:prop-one-check",
     "frag:cor-one-check-pairs",
-    "frag:thm-one-check-decided"
+    "frag:thm-one-check-decided",
+    "frag:lem-lineage"
    ],
    "cites_sections": [],
    "cited_by": [
@@ -5888,7 +5995,7 @@
     "frag:ex-outside-cases"
    ],
    "fingerprint": "64b5ebe44acc7f48",
-   "proof_fingerprint": "491ebdf5fcc22f1a",
+   "proof_fingerprint": "a5cde7bcb655c5cd",
    "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$. If\n$G_\\Lambda$ is commutative, then $f$ is functional, and $\\tau \\in\nG_\\Lambda$. If $f$ is functional, then:\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} and $\\UH$ on $\\{\\sy b\\}$, and $L \\le\n  n_\\tau - 1$.\n\\item If $G_\\Lambda$ is not commutative, then $n_\\tau \\le\n  \\lvert\\Lambda\\rvert/2$, so $L \\le \\lvert\\Lambda\\rvert/2 - 1$.\n\\item If $G_\\Lambda$ is commutative, then $L = 1 + \\min(m_\\tau, n_\\tau -\n  2)$, where $m_\\tau$ is the least $i \\ge 1$ such that\n  $\\tau^i$ is the identity or $\\sigma$ on $\\Lambda$; so $L \\le 1 +\n  \\lvert\\Lambda\\rvert/2$.\n\\item $L \\le 1 + \\lvert\\Lambda\\rvert/2 \\le 1 + m_O$, and $L \\le m_O$ when $f$\n  fails \\textup{(C)}.\n\\end{enumerate}\nIf $f$ satisfies \\textup{(C)} and $c \\in O$, then $\\Lambda = O$, $\\hat\\pi_\\Lambda$\nis $\\hat\\pi$ on $O$, $G_\\Lambda = G_O$, and $\\tau$ is that of\nProposition~\\ref{frag:prop-one-check}; so (3) is that proposition.",
    "checks": []
   },
@@ -5896,12 +6003,12 @@
    "id": "RES-246",
    "kind": "example",
    "name": "Example",
-   "number": "7.46",
+   "number": "7.48",
    "title": "A dead lane",
    "label": "frag:ex-dead-lane",
    "file": "sections/s7-fragments.tex",
-   "line": 2534,
-   "end_line": 2550,
+   "line": 2691,
+   "end_line": 2707,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5910,8 +6017,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3963,
-     "end_line": 3982
+     "line": 4291,
+     "end_line": 4310
     }
    ],
    "cites": [
@@ -5930,12 +6037,12 @@
    "id": "RES-249",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.47",
+   "number": "7.49",
    "title": "Block systems through the check",
    "label": "frag:prop-check-blocks",
    "file": "sections/s7-fragments.tex",
-   "line": 2569,
-   "end_line": 2578,
+   "line": 2726,
+   "end_line": 2735,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5944,23 +6051,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3984,
-     "end_line": 4009
+     "line": 4312,
+     "end_line": 4331
     }
    ],
    "cites": [
     "frag:lem-live-set",
     "frag:thm-one-check-decided",
+    "frag:lem-lineage",
     "frag:thm-doubling"
    ],
    "cites_sections": [],
    "cited_by": [
-    "frag:prop-ready-injective",
     "frag:ex-pairs-not-injective",
     "frag:ex-outside-cases"
    ],
    "fingerprint": "ecdc9ff38a40da98",
-   "proof_fingerprint": "9de146ac895cd1dc",
+   "proof_fingerprint": "24a7eb4cdbdad027",
    "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$,\nsuch that $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$. Let the elements\nof $G_\\Lambda$ permute the blocks of a partition of $\\Lambda$, and let $c$\nand $e$ lie in one block, of $b$ slots. Then $L \\le b - 1$; so $L \\le\n\\lvert\\Lambda\\rvert/2 - 1$ when the partition is not $\\{\\Lambda\\}$. If\nmoreover $\\sigma$ maps the block of $o$ onto another block, then, right\nafter the letter that made the first token of a walk of $G(f + S)$, its\ntokens lie in different lanes.",
    "checks": []
   },
@@ -5968,12 +6075,12 @@
    "id": "RES-250",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.48",
+   "number": "7.50",
    "title": "Ready pairs that form a partial injection",
    "label": "frag:prop-ready-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 2592,
-   "end_line": 2603,
+   "line": 2749,
+   "end_line": 2760,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5982,15 +6089,15 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4011,
-     "end_line": 4079
+     "line": 4333,
+     "end_line": 4401
     }
    ],
    "cites": [
     "frag:lem-live-set",
     "frag:cor-one-check-pairs",
     "frag:thm-one-check-decided",
-    "frag:prop-check-blocks",
+    "frag:lem-lineage",
     "frag:thm-doubling"
    ],
    "cites_sections": [],
@@ -5999,7 +6106,7 @@
     "frag:ex-levels-grow"
    ],
    "fingerprint": "1c6ecd8b38a4b20b",
-   "proof_fingerprint": "4ae122d6ba613280",
+   "proof_fingerprint": "3a0ae8089ab42489",
    "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$,\nand let $W$ be the graph of a partial injection $\\delta$.\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$.\n\\item If $(o'_\\Lambda, o) \\in W$, then $f$ is functional, and $\\delta =\n  \\tau$.\n\\item If $f$ is not functional, then, right after the letter that made the\n  first token of a walk of $G(f + S)$, its tokens lie in different lanes;\n  so $L \\le \\lvert\\Lambda\\rvert/2$.\n\\end{enumerate}",
    "checks": []
   },
@@ -6007,12 +6114,12 @@
    "id": "RES-255",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.49",
+   "number": "7.51",
    "title": "Lineage starts",
    "label": "frag:prop-lineage-starts",
    "file": "sections/s7-fragments.tex",
-   "line": 2627,
-   "end_line": 2648,
+   "line": 2784,
+   "end_line": 2805,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6021,13 +6128,14 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4081,
-     "end_line": 4159
+     "line": 4403,
+     "end_line": 4481
     }
    ],
    "cites": [
     "frag:lem-live-set",
     "frag:thm-one-check-decided",
+    "frag:lem-lineage",
     "frag:thm-doubling",
     "frag:prop-ready-injective",
     "frag:cor-one-check-pairs"
@@ -6035,7 +6143,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "70e92b53af1dd12d",
-   "proof_fingerprint": "c6653cc343d94f08",
+   "proof_fingerprint": "b2bbbc9beab4805d",
    "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$,\nsuch that $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$.\n\\begin{enumerate}\n\\item Right after the letter that made the first token of a walk of $G(f +\n  S)$ with $J$ jumps, the slots $z_0, \\dots, z_J$ of the tokens that the\n  walk follows, in turn, form a lineage start $(z_0, \\dots, z_J)$. So $L \\le\n  1 + m$ for the largest $m$ such that some lineage start has $m + 1$\n  members.\n\\item Consecutive members of a ready tuple form ready pairs.\n\\item If the ready pairs of slots of $\\Lambda$ form the graph of a partial\n  injection, and $(o'_\\Lambda, o)$ is not ready, then the members of every\n  lineage start lie in different lanes.\n\\item If $(o'_\\Lambda, o)$ is not ready, then no member of a lineage start\n  other than $o$ lies in the lane of $o$.\n\\item If, in \\textup{(1)}, $z_k = \\bar z_i$ with $i < k$, then at that\n  moment some slot $\\bar z_j$ with $i < j < k$ holds no token; so $k \\ge i +\n  2$.\n\\item If the members of every lineage start lie in different lanes, then\n  $L \\le \\lvert\\Lambda\\rvert/2$.\n\\end{enumerate}",
    "checks": []
   },
@@ -6043,12 +6151,12 @@
    "id": "RES-251",
    "kind": "example",
    "name": "Example",
-   "number": "7.50",
+   "number": "7.52",
    "title": "Ready pairs that do not form a partial injection",
    "label": "frag:ex-pairs-not-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 2671,
-   "end_line": 2695,
+   "line": 2827,
+   "end_line": 2851,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6057,8 +6165,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4161,
-     "end_line": 4205
+     "line": 4483,
+     "end_line": 4527
     }
    ],
    "cites": [
@@ -6078,12 +6186,12 @@
    "id": "RES-252",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.51",
+   "number": "7.53",
    "title": "Prescribed live sets",
    "label": "frag:lem-prescribed-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 2704,
-   "end_line": 2714,
+   "line": 2860,
+   "end_line": 2870,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6092,8 +6200,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4207,
-     "end_line": 4226
+     "line": 4529,
+     "end_line": 4548
     }
    ],
    "cites": [],
@@ -6111,12 +6219,12 @@
    "id": "RES-253",
    "kind": "example",
    "name": "Example",
-   "number": "7.52",
+   "number": "7.54",
    "title": "Levels that grow",
    "label": "frag:ex-levels-grow",
    "file": "sections/s7-fragments.tex",
-   "line": 2717,
-   "end_line": 2744,
+   "line": 2873,
+   "end_line": 2900,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6125,22 +6233,22 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4228,
-     "end_line": 4432
+     "line": 4550,
+     "end_line": 4754
     }
    ],
    "cites": [
     "frag:lem-prescribed-live-set",
     "frag:prop-ready-injective",
     "frag:thm-doubling",
-    "frag:thm-one-check-decided"
+    "frag:lem-lineage"
    ],
    "cites_sections": [
     "app:checks"
    ],
    "cited_by": [],
    "fingerprint": "b04448574c89a68a",
-   "proof_fingerprint": "52b8f7ea3ebbdc17",
+   "proof_fingerprint": "36dc46afad1ca5ce",
    "statement": "\\begin{enumerate}\n\\item Let $k \\ge 3$ be odd, and $2^r \\ge 3k + 1$. Choose $(3k + 1)/2$ lanes\n  of depth $r$, and name their slots $u_0, \\dots, u_{2k}$ and $v_1, v_3,\n  \\dots, v_{2k-1}$ so that the lanes are $\\{u_j, u_{j+k+1}\\}$ for even $j\n  \\le k - 1$ and $\\{u_j, v_j\\}$ for odd $j$. Let $\\hat\\pi_\\Lambda$ send\n  $u_j$ to $u_{j+1}$ for $j < 2k$ and $u_{2k}$ to $u_0$, and fix each\n  $v_j$; and let $f$ be given by Lemma~\\ref{frag:lem-prescribed-live-set}\n  with $c := u_0$ and $e := u_{2k}$, so that $o = u_1$ and $o'_\\Lambda =\n  u_0$. Then $W$ is the graph of a partial injection, $f$ is not\n  functional, and $L = (k + 3)/2$, reached at $o$ by the word $f^{2k} S f\n  (f^{k-2} S f)^{(k-1)/2}$.\n\\item Let $p \\ge 2$, and $2^r \\ge 4p + 2$. Choose $2p + 1$ lanes of depth\n  $r$, and name their slots $u_0, \\dots, u_{3p+1}$ and $v_0, \\dots,\n  v_{p-1}$ so that the lanes are $\\{u_0, u_2\\}$, $\\{u_1, v_0\\}$, $\\{u_3,\n  u_4\\}$, and $\\{u_{3t+2}, u_{3t+4}\\}$ and $\\{u_{3t+3}, v_t\\}$ for $1 \\le t\n  \\le p - 1$. Let $\\hat\\pi_\\Lambda$ send $u_x$ to $u_{x+1}$ for $x \\le 3p$\n  and $u_{3p+1}$ to $u_0$, and fix each $v_t$; and let $f$ be given by\n  Lemma~\\ref{frag:lem-prescribed-live-set} with $c := u_0$ and $e := u_3$,\n  so that $o = u_1$ and $o'_\\Lambda = u_4$. Then $W$ is the graph of a\n  partial injection, $f$ is not functional, and $L = p$, reached at $o$ by\n  the word $f^3 (X f^4)^{p-2} X f^{3p-1}$, where $X := (S f)^{p-2} S$.\n\\end{enumerate}\nSo the levels of the flows that are not functional are not bounded by a\nconstant, even when $W$ is the graph of a partial injection: in (1), $L =\n(\\lvert\\Lambda\\rvert + 8)/6$, and in (2), $L = (\\lvert\\Lambda\\rvert -\n2)/4$, which is larger once $\\lvert\\Lambda\\rvert > 22$.",
    "checks": []
   },
@@ -6148,12 +6256,12 @@
    "id": "RES-254",
    "kind": "example",
    "name": "Example",
-   "number": "7.53",
+   "number": "7.55",
    "title": "Outside both cases",
    "label": "frag:ex-outside-cases",
    "file": "sections/s7-fragments.tex",
-   "line": 2747,
-   "end_line": 2765,
+   "line": 2903,
+   "end_line": 2921,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6162,8 +6270,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4434,
-     "end_line": 4534
+     "line": 4756,
+     "end_line": 4856
     }
    ],
    "cites": [
@@ -6185,12 +6293,12 @@
    "id": "RES-247",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.54",
+   "number": "7.56",
    "title": "Relays of sums",
    "label": "frag:prop-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2804,
-   "end_line": 2807,
+   "line": 2960,
+   "end_line": 2963,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6199,8 +6307,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4536,
-     "end_line": 4561
+     "line": 4858,
+     "end_line": 4883
     }
    ],
    "cites": [
@@ -6208,7 +6316,9 @@
     "frag:thm-doubling"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "frag:thm-one-check-decided"
+   ],
    "fingerprint": "601070025e6d144b",
    "proof_fingerprint": "569d6f77857f9a68",
    "statement": "Let $P$ be as above. If its relay graph has a cycle, then $P$ violates\n\\textup{(H)} on $\\{\\sy b\\}$.",
@@ -6218,12 +6328,12 @@
    "id": "RES-248",
    "kind": "example",
    "name": "Example",
-   "number": "7.55",
+   "number": "7.57",
    "title": "Relays do not decide sums",
    "label": "frag:ex-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2815,
-   "end_line": 2838,
+   "line": 2971,
+   "end_line": 2994,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6232,8 +6342,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4563,
-     "end_line": 4623
+     "line": 4885,
+     "end_line": 4945
     }
    ],
    "cites": [
@@ -6254,12 +6364,12 @@
    "id": "RES-153",
    "kind": "example",
    "name": "Example",
-   "number": "7.56",
+   "number": "7.58",
    "title": "Sums of check-and-double flows",
    "label": "frag:ex-check-double-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2844,
-   "end_line": 2876,
+   "line": 3000,
+   "end_line": 3032,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6268,8 +6378,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4625,
-     "end_line": 4655
+     "line": 4947,
+     "end_line": 4977
     }
    ],
    "cites": [
@@ -6290,12 +6400,12 @@
    "id": "RES-157",
    "kind": "example",
    "name": "Example",
-   "number": "7.57",
+   "number": "7.59",
    "title": "A level $7$ at depth $2$",
    "label": "frag:ex-level-seven",
    "file": "sections/s7-fragments.tex",
-   "line": 2881,
-   "end_line": 2905,
+   "line": 3037,
+   "end_line": 3061,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6304,8 +6414,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4657,
-     "end_line": 4680
+     "line": 4979,
+     "end_line": 5002
     }
    ],
    "cites": [
@@ -6325,12 +6435,12 @@
    "id": "RES-236",
    "kind": "example",
    "name": "Example",
-   "number": "7.58",
+   "number": "7.60",
    "title": "A level $9$ at depth $2$",
    "label": "frag:ex-level-nine",
    "file": "sections/s7-fragments.tex",
-   "line": 2910,
-   "end_line": 2945,
+   "line": 3066,
+   "end_line": 3101,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6339,8 +6449,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4682,
-     "end_line": 4708
+     "line": 5004,
+     "end_line": 5030
     }
    ],
    "cites": [
@@ -6360,12 +6470,12 @@
    "id": "RES-149",
    "kind": "example",
    "name": "Example",
-   "number": "7.59",
+   "number": "7.61",
    "title": "Halving",
    "label": "frag:ex-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2950,
-   "end_line": 2955,
+   "line": 3106,
+   "end_line": 3111,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6375,7 +6485,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "frag:lem-stack-rounds"
+    "frag:lem-lineage"
    ],
    "fingerprint": "ea72c9b17ab43ac8",
    "proof_fingerprint": null,
@@ -6386,12 +6496,12 @@
    "id": "RES-150",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.60",
+   "number": "7.62",
    "title": "Halving slots",
    "label": "frag:prop-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 2984,
-   "end_line": 3003,
+   "line": 3140,
+   "end_line": 3159,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6413,12 +6523,12 @@
    "id": "RES-154",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.61",
+   "number": "7.63",
    "title": "Gated laps",
    "label": "frag:lem-gated-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3052,
-   "end_line": 3068,
+   "line": 3208,
+   "end_line": 3224,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6427,8 +6537,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4785,
-     "end_line": 4841
+     "line": 5107,
+     "end_line": 5163
     }
    ],
    "cites": [
@@ -6450,12 +6560,12 @@
    "id": "RES-158",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.62",
+   "number": "7.64",
    "title": "Surplus",
    "label": "frag:lem-surplus",
    "file": "sections/s7-fragments.tex",
-   "line": 3094,
-   "end_line": 3104,
+   "line": 3250,
+   "end_line": 3260,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6464,8 +6574,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4843,
-     "end_line": 4856
+     "line": 5165,
+     "end_line": 5178
     }
    ],
    "cites": [],
@@ -6484,12 +6594,12 @@
    "id": "RES-159",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.63",
+   "number": "7.65",
    "title": "Laps at fixed points",
    "label": "frag:lem-fixed-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3114,
-   "end_line": 3126,
+   "line": 3270,
+   "end_line": 3282,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6498,8 +6608,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4858,
-     "end_line": 4908
+     "line": 5180,
+     "end_line": 5230
     }
    ],
    "cites": [
@@ -6519,12 +6629,12 @@
    "id": "RES-230",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.64",
+   "number": "7.66",
    "title": "Ring criterion",
    "label": "frag:thm-ring-criterion",
    "file": "sections/s7-fragments.tex",
-   "line": 3146,
-   "end_line": 3156,
+   "line": 3302,
+   "end_line": 3312,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6533,8 +6643,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4910,
-     "end_line": 5002
+     "line": 5232,
+     "end_line": 5324
     }
    ],
    "cites": [
@@ -6554,12 +6664,12 @@
    "id": "RES-231",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.65",
+   "number": "7.67",
    "title": "Doubling machines with halving",
    "label": "frag:thm-halving-machines",
    "file": "sections/s7-fragments.tex",
-   "line": 3196,
-   "end_line": 3204,
+   "line": 3352,
+   "end_line": 3360,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6568,8 +6678,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5179,
-     "end_line": 5243
+     "line": 5501,
+     "end_line": 5565
     }
    ],
    "cites": [
@@ -6596,12 +6706,12 @@
    "id": "RES-233",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.66",
+   "number": "7.68",
    "title": "Levels under (H)",
    "label": "frag:thm-level-bound",
    "file": "sections/s7-fragments.tex",
-   "line": 3247,
-   "end_line": 3251,
+   "line": 3403,
+   "end_line": 3407,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6610,8 +6720,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5245,
-     "end_line": 5257
+     "line": 5567,
+     "end_line": 5579
     }
    ],
    "cites": [
@@ -6630,12 +6740,12 @@
    "id": "RES-234",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.67",
+   "number": "7.69",
    "title": "Deciding (H) on doubling machines",
    "label": "frag:cor-deciding-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 3264,
-   "end_line": 3277,
+   "line": 3420,
+   "end_line": 3433,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6644,8 +6754,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5259,
-     "end_line": 5281
+     "line": 5581,
+     "end_line": 5603
     }
    ],
    "cites": [
@@ -6665,12 +6775,12 @@
    "id": "RES-235",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.68",
+   "number": "7.70",
    "title": "Doubling machines without negative cycles",
    "label": "frag:thm-no-negative-cycle",
    "file": "sections/s7-fragments.tex",
-   "line": 3294,
-   "end_line": 3308,
+   "line": 3450,
+   "end_line": 3464,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6679,8 +6789,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5283,
-     "end_line": 5341
+     "line": 5605,
+     "end_line": 5663
     }
    ],
    "cites": [
@@ -6703,12 +6813,12 @@
    "id": "RES-241",
    "kind": "example",
    "name": "Example",
-   "number": "7.69",
+   "number": "7.71",
    "title": "A pop at exponential level",
    "label": "frag:ex-pop",
    "file": "sections/s7-fragments.tex",
-   "line": 3333,
-   "end_line": 3371,
+   "line": 3489,
+   "end_line": 3527,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6717,8 +6827,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5343,
-     "end_line": 5414
+     "line": 5665,
+     "end_line": 5736
     }
    ],
    "cites": [
@@ -6738,12 +6848,12 @@
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.70",
+   "number": "7.72",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 3409,
-   "end_line": 3436,
+   "line": 3565,
+   "end_line": 3592,
    "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -6752,23 +6862,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5456,
-     "end_line": 5491
+     "line": 5778,
+     "end_line": 5813
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5493,
-     "end_line": 5512
+     "line": 5815,
+     "end_line": 5834
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5514,
-     "end_line": 5552
+     "line": 5836,
+     "end_line": 5874
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5554,
-     "end_line": 5582
+     "line": 5876,
+     "end_line": 5904
     }
    ],
    "cites": [
@@ -6912,33 +7022,53 @@
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "proofs": [
-    {
-     "file": "sections/app-proofs-types.tex",
-     "line": 160,
-     "end_line": 238
-    }
-   ],
+   "proofs": [],
    "cites": [
     "thm:infinite-bases"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "f330166212204e71",
-   "proof_fingerprint": "f327d8865db2389c",
+   "proof_fingerprint": null,
    "statement": "Fix one of the five foci, and work as in Theorem~\\ref{thm:infinite-bases}.\nLet $S := \\{\\sy b\\}$, with the sign $+$, where $\\sy b \\ne \\sy a$; let $U$\nbe a closed predicate on the points of $R$, let $V := \\cl\\eqto{\\zs}$ on\nthe points of $S$, and let\n\\begin{leftdisplay}\nW &:= U \\tp V,\n\\end{leftdisplay}\na closed predicate on the points of $R \\otimes S$. Then $\\tn_\\foc(U) \\le\n\\tn_\\foc(W)$. So $W$ is not finitely based when $U$ is not, as for $U :=\nU_\\foc$. For two atoms $\\alpha$ and $\\beta$, an interpretation by \\tgt\\\ntypes that interprets $\\alpha$ by $\\ival{U}{U}$ and $\\beta$ by\n$\\ival{V}{V}$ makes the formula $\\alpha \\tp \\beta$, with the symbols $\\sy\na$ and $\\sy b$ at its two leaves, stand for the \\tgt\\ type $\\ival{W}{W}$.",
+   "checks": []
+  },
+  {
+   "id": "RES-302",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.6",
+   "title": "Transparent factors",
+   "label": "types:lem-transparent",
+   "file": "sections/s8-types.tex",
+   "line": 300,
+   "end_line": 311,
+   "section": "8.3",
+   "section_title": "Tensors",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "types:prop-dual-atoms"
+   ],
+   "fingerprint": "2867bf72840265a2",
+   "proof_fingerprint": null,
+   "statement": "Fix one of the five foci, and let $X$ and $Y$ be closed predicates on the\npoints of disjoint interfaces $R$ and $S$.\n\\begin{enumerate}\n\\item If a point $p$ with $\\lfree(p) = \\zs$ satisfies $Y$, and every point\n  that satisfies $Y$ is absorbed, then $\\tn_\\foc(X) \\le \\tn_\\foc(X \\tp\n  Y)$.\n\\item If a test $s$ with $\\lfree(s) = \\zs$ satisfies $\\pol(Y)$, and every\n  test that satisfies $\\pol(Y)$ is absorbed, then $\\tn_\\foc(X) \\le\n  \\tn_\\foc(X \\tm Y)$.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-091",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.6",
+   "number": "8.7",
    "title": "Finite presentations under tensor",
    "label": "thm:finite-presentations",
    "file": "sections/s8-types.tex",
-   "line": 421,
-   "end_line": 444,
+   "line": 433,
+   "end_line": 456,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -6947,8 +7077,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 240,
-     "end_line": 1017
+     "line": 242,
+     "end_line": 948
     }
    ],
    "cites": [
@@ -6967,7 +7097,7 @@
     "types:prop-dual-atoms"
    ],
    "fingerprint": "b032b56fc2fa6eb8",
-   "proof_fingerprint": "e9942da8e1710348",
+   "proof_fingerprint": "136112c9b3c2c3bc",
    "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$, with $R = \\{\\sy a\\}$ and $S = \\{\\sy b\\}$,\n  both with the sign $+$, some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At each of these foci, both types have\n  points with literals; at $\\Fone$ and $\\Fe$, every point of either type\n  has one.\n\\end{enumerate}",
    "checks": []
   },
@@ -6975,12 +7105,12 @@
    "id": "RES-092",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.7",
+   "number": "8.8",
    "title": "Balancing",
    "label": "types:lem-balancing",
    "file": "sections/s8-types.tex",
-   "line": 472,
-   "end_line": 480,
+   "line": 484,
+   "end_line": 492,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -6989,16 +7119,15 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 483,
-     "end_line": 510
+     "line": 495,
+     "end_line": 522
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "thm:finite-presentations",
-    "types:lem-verdict",
-    "types:thm-bases-fset"
+    "types:lem-verdict"
    ],
    "fingerprint": "fcaeda0be77265c9",
    "proof_fingerprint": "29e757c8748a8dca",
@@ -7009,12 +7138,12 @@
    "id": "RES-093",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.8",
+   "number": "8.9",
    "title": null,
    "label": "types:lem-verdict",
    "file": "sections/s8-types.tex",
-   "line": 516,
-   "end_line": 521,
+   "line": 528,
+   "end_line": 533,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -7023,8 +7152,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 524,
-     "end_line": 534
+     "line": 536,
+     "end_line": 546
     }
    ],
    "cites": [
@@ -7052,12 +7181,12 @@
    "id": "RES-119",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.9",
+   "number": "8.10",
    "title": "Dual atoms",
    "label": "types:prop-dual-atoms",
    "file": "sections/s8-types.tex",
-   "line": 691,
-   "end_line": 699,
+   "line": 697,
+   "end_line": 705,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -7066,12 +7195,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1019,
-     "end_line": 1147
+     "line": 950,
+     "end_line": 1058
     }
    ],
    "cites": [
     "types:lem-verdict",
+    "types:lem-transparent",
     "thm:finite-presentations"
    ],
    "cites_sections": [
@@ -7081,7 +7211,7 @@
    ],
    "cited_by": [],
    "fingerprint": "8f7e547ce8ee6c97",
-   "proof_fingerprint": "89e867f2dfc68063",
+   "proof_fingerprint": "bd27bdfc488af8d8",
    "statement": "At $\\Fset$, let $t := [\\sy a^-(y)]$, a test of $\\{\\sy a\\}$ with the sign\n$+$, and interpret every atom by the \\tgt\\ type $A :=\n\\ival{\\pol\\eqto{t}}{\\pol\\eqto{t}}$, which has the test basis $\\{t\\}$.\nThen a formula stands for a finitely based type exactly when no atom\noccurs dualised in it. So a formula stands for a finitely based type\nunder every interpretation of its atoms by finitely based \\tgt\\ types\nexactly when no atom occurs dualised in it.",
    "checks": []
   },
@@ -7089,12 +7219,12 @@
    "id": "RES-180",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.10",
+   "number": "8.11",
    "title": "Dual atoms with units",
    "label": "types:prop-units",
    "file": "sections/s8-types.tex",
-   "line": 744,
-   "end_line": 753,
+   "line": 751,
+   "end_line": 760,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -7103,8 +7233,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1149,
-     "end_line": 1251
+     "line": 1060,
+     "end_line": 1162
     }
    ],
    "cites": [
@@ -7125,12 +7255,12 @@
    "id": "RES-181",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.11",
+   "number": "8.12",
    "title": "Sums of points",
    "label": "types:lem-sums",
    "file": "sections/s8-types.tex",
-   "line": 764,
-   "end_line": 777,
+   "line": 771,
+   "end_line": 784,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -7139,8 +7269,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 780,
-     "end_line": 796
+     "line": 787,
+     "end_line": 803
     }
    ],
    "cites": [],
@@ -7155,12 +7285,12 @@
    "id": "RES-094",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.12",
+   "number": "8.13",
    "title": "The order at $\\Fset$",
    "label": "types:order-fset",
    "file": "sections/s8-types.tex",
-   "line": 839,
-   "end_line": 858,
+   "line": 846,
+   "end_line": 865,
    "section": "8.5",
    "section_title": "The order at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7169,8 +7299,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1253,
-     "end_line": 1294
+     "line": 1164,
+     "end_line": 1205
     }
    ],
    "cites": [
@@ -7195,12 +7325,12 @@
    "id": "RES-095",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.13",
+   "number": "8.14",
    "title": "Pairwise families",
    "label": "types:lem-pairwise",
    "file": "sections/s8-types.tex",
-   "line": 900,
-   "end_line": 907,
+   "line": 907,
+   "end_line": 914,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7209,8 +7339,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 910,
-     "end_line": 924
+     "line": 917,
+     "end_line": 931
     }
    ],
    "cites": [
@@ -7231,12 +7361,12 @@
    "id": "RES-096",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.14",
+   "number": "8.15",
    "title": "Test bases at $\\Fset$",
    "label": "types:thm-bases-fset",
    "file": "sections/s8-types.tex",
-   "line": 926,
-   "end_line": 945,
+   "line": 933,
+   "end_line": 953,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7245,38 +7375,38 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 948,
+     "line": 956,
      "end_line": 966
     },
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1296,
-     "end_line": 1387
+     "line": 1207,
+     "end_line": 1298
     }
    ],
    "cites": [
-    "types:lem-verdict",
-    "types:lem-balancing",
-    "types:order-fset",
     "types:lem-covering",
+    "types:order-fset",
+    "types:lem-verdict",
     "types:thm-weight-at-empty",
     "types:lem-pairwise"
    ],
    "cites_sections": [
     "sec:focus",
+    "types:app-weight-at-empty",
     "types:sec-bases-fset"
    ],
    "cited_by": [],
-   "fingerprint": "1f075d46e4449183",
-   "proof_fingerprint": "cfa2df38955bde09",
-   "statement": "At $\\Fset$, let $v$ be a finite flat point of the interface $R$ of\nSection~\\ref{sec:focus}.\n\\begin{enumerate}\n\\item If $v$ is ground, $\\cl\\eqto{v}$ is finitely based.\n\\item If $v(\\emptyconf) = 0$ and $v$ is not ground, $\\cl\\eqto{v}$ is not\n  finitely based. So for $v(\\emptyconf) = 0$, $\\cl\\eqto{v}$ is finitely\n  based exactly when it is the closed predicate of a ground finite flat\n  point, that is, when its rank at $\\Fset$ is $0$.\n\\item If $v(\\emptyconf) > 0$, the rank does not decide. Let $\\sy f$ be a\n  symbol, and\n  \\begin{leftdisplay}\n  v_1 &:= \\emptyconf + [\\sy a^-(y), \\sy b^+(y)], & v_2 &:= v_1 + [\\sy\n    a^-(y), \\sy b^+(\\sy f(y))],\n  \\end{leftdisplay}\n  both of rank $1$. Then $\\tn_{\\Fset}(\\cl\\eqto{v_1}) = 2$, while\n  $\\cl\\eqto{v_2}$ is not finitely based; its test number is $\\aleph_0$\n  when the set of symbols is countable.\n\\end{enumerate}",
+   "fingerprint": "0ff32db89d316205",
+   "proof_fingerprint": "071cf1c8f030b6d4",
+   "statement": "At $\\Fset$, let $v$ be a finite flat point of the interface $R$ of\nSection~\\ref{sec:focus}.\n\\begin{enumerate}\n\\item If $v$ is ground, $\\cl\\eqto{v}$ is finitely based.\n\\item If $v(\\emptyconf) = 0$, every test basis of $\\cl\\eqto{v}$ has at\n  least $|\\gr(v)|$ tests; so if $v$ is not ground, $\\cl\\eqto{v}$ is not\n  finitely based. So for $v(\\emptyconf) = 0$, $\\cl\\eqto{v}$ is finitely\n  based exactly when it is the closed predicate of a ground finite flat\n  point, that is, when its rank at $\\Fset$ is $0$.\n\\item If $v(\\emptyconf) > 0$, the rank does not decide. Let $\\sy f$ be a\n  symbol, and\n  \\begin{leftdisplay}\n  v_1 &:= \\emptyconf + [\\sy a^-(y), \\sy b^+(y)], & v_2 &:= v_1 + [\\sy\n    a^-(y), \\sy b^+(\\sy f(y))],\n  \\end{leftdisplay}\n  both of rank $1$. Then $\\tn_{\\Fset}(\\cl\\eqto{v_1}) = 2$, while\n  $\\cl\\eqto{v_2}$ is not finitely based; its test number is $\\aleph_0$\n  when the set of symbols is countable.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-202",
    "kind": "remark",
    "name": "Remark",
-   "number": "8.15",
+   "number": "8.16",
    "title": "The point $v_2$ at $\\Ffin$",
    "label": "types:rem-v2-fin",
    "file": "sections/s8-types.tex",
@@ -7304,7 +7434,7 @@
    "id": "RES-182",
    "kind": "definition",
    "name": "Definition",
-   "number": "8.16",
+   "number": "8.17",
    "title": "The graph of a point",
    "label": "types:def-graph",
    "file": "sections/s8-types.tex",
@@ -7328,7 +7458,7 @@
    "id": "RES-183",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.17",
+   "number": "8.18",
    "title": "Finite bases with a weight at $\\emptyconf$",
    "label": "types:thm-weight-at-empty",
    "file": "sections/s8-types.tex",
@@ -7354,7 +7484,7 @@
    "id": "RES-184",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.18",
+   "number": "8.19",
    "title": "Reading condition~(F)",
    "label": "types:prop-condition-f",
    "file": "sections/s8-types.tex",
@@ -7378,7 +7508,7 @@
    "id": "RES-185",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.19",
+   "number": "8.20",
    "title": "Scalars and the weight $1$",
    "label": "types:prop-exact-foci",
    "file": "sections/s8-types.tex",
@@ -7402,7 +7532,7 @@
    "id": "RES-186",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.20",
+   "number": "8.21",
    "title": "Pairing",
    "label": "types:lem-pairing",
    "file": "sections/s8-types.tex",
@@ -7429,7 +7559,7 @@
    "id": "RES-187",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.21",
+   "number": "8.22",
    "title": "Test bases at $\\Ffin$ and $\\FGoI$",
    "label": "types:thm-bases-fin",
    "file": "sections/s8-types.tex",
@@ -7454,6 +7584,8 @@
     "types:prop-finite-programmes",
     "types:thm-bases-one",
     "types:prop-assignments",
+    "types:lem-chain-bases",
+    "types:lem-line-covers",
     "types:prop-assignment-numbers"
    ],
    "fingerprint": "dc78776b290cbba3",
@@ -7465,7 +7597,7 @@
    "id": "RES-196",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.22",
+   "number": "8.23",
    "title": "Joint criticality",
    "label": "types:thm-joint-critical",
    "file": "sections/s8-types.tex",
@@ -7494,7 +7626,7 @@
    "id": "RES-197",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "8.23",
+   "number": "8.24",
    "title": "Feasible sets",
    "label": "types:cor-feasible",
    "file": "sections/s8-types.tex",
@@ -7521,7 +7653,7 @@
    "id": "RES-198",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.24",
+   "number": "8.25",
    "title": "Lower bounds",
    "label": "types:prop-lower-bound",
    "file": "sections/s8-types.tex",
@@ -7550,7 +7682,7 @@
    "id": "RES-199",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.25",
+   "number": "8.26",
    "title": "Small relations, paths and cycles",
    "label": "types:prop-small-relations",
    "file": "sections/s8-types.tex",
@@ -7578,16 +7710,16 @@
    "id": "RES-260",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.26",
+   "number": "8.27",
    "title": "Ferrers relations",
    "label": "types:thm-ferrers",
    "file": "sections/s8-types.tex",
-   "line": 1448,
-   "end_line": 1461,
+   "line": 1449,
+   "end_line": 1462,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: staircase.py, designs.py",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: staircase.py (the cover numbers and lb(E)), designs.py (test bases of 2 + cov(E) tests other than that of the proof, with every gap in x_+)",
    "lean": [],
    "proofs": [],
    "cites": [
@@ -7604,16 +7736,16 @@
    "id": "RES-261",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.27",
+   "number": "8.28",
    "title": "Seven tests",
    "label": "types:prop-seven-tests",
    "file": "sections/s8-types.tex",
-   "line": 1490,
-   "end_line": 1501,
+   "line": 1495,
+   "end_line": 1506,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py, designs.py",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: covers.py (the cover numbers and lb(E) of T_5 and T_5'), designs.py (a test basis of seven tests for T_5', its five rows, other than that of the proof)",
    "lean": [],
    "proofs": [],
    "cites": [
@@ -7630,12 +7762,12 @@
    "id": "RES-207",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.28",
+   "number": "8.29",
    "title": "The spider",
    "label": "types:thm-spider",
    "file": "sections/s8-types.tex",
-   "line": 1515,
-   "end_line": 1527,
+   "line": 1522,
+   "end_line": 1534,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7658,12 +7790,12 @@
    "id": "RES-266",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.29",
+   "number": "8.30",
    "title": "Trees have small covers",
    "label": "types:lem-trees",
    "file": "sections/s8-types.tex",
-   "line": 1610,
-   "end_line": 1622,
+   "line": 1617,
+   "end_line": 1629,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7684,12 +7816,12 @@
    "id": "RES-200",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.30",
+   "number": "8.31",
    "title": "Tests with bounded clauses",
    "label": "types:prop-bounded-clauses",
    "file": "sections/s8-types.tex",
-   "line": 1638,
-   "end_line": 1646,
+   "line": 1645,
+   "end_line": 1653,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7710,12 +7842,12 @@
    "id": "RES-201",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.31",
+   "number": "8.32",
    "title": "Finite programmes",
    "label": "types:prop-finite-programmes",
    "file": "sections/s8-types.tex",
-   "line": 1649,
-   "end_line": 1658,
+   "line": 1656,
+   "end_line": 1665,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7738,12 +7870,12 @@
    "id": "RES-188",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.32",
+   "number": "8.33",
    "title": "Test bases at $\\Fone$ and $\\Fe$",
    "label": "types:thm-bases-one",
    "file": "sections/s8-types.tex",
-   "line": 1672,
-   "end_line": 1686,
+   "line": 1679,
+   "end_line": 1693,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7764,12 +7896,12 @@
    "id": "RES-189",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.33",
+   "number": "8.34",
    "title": "One variable",
    "label": "types:prop-one-variable",
    "file": "sections/s8-types.tex",
-   "line": 1704,
-   "end_line": 1713,
+   "line": 1711,
+   "end_line": 1720,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7778,8 +7910,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1716,
-     "end_line": 1754
+     "line": 1723,
+     "end_line": 1761
     }
    ],
    "cites": [],
@@ -7794,12 +7926,12 @@
    "id": "RES-190",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.34",
+   "number": "8.35",
    "title": "Infinitely many symbols",
    "label": "types:prop-constants",
    "file": "sections/s8-types.tex",
-   "line": 1780,
-   "end_line": 1784,
+   "line": 1787,
+   "end_line": 1791,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7818,12 +7950,12 @@
    "id": "RES-097",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.35",
+   "number": "8.36",
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 1806,
-   "end_line": 1835,
+   "line": 1813,
+   "end_line": 1842,
    "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -7832,8 +7964,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1838,
-     "end_line": 1862
+     "line": 1845,
+     "end_line": 1869
     }
    ],
    "cites": [
@@ -7854,12 +7986,12 @@
    "id": "RES-098",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.36",
+   "number": "8.37",
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1976,
-   "end_line": 1997,
+   "line": 1983,
+   "end_line": 2004,
    "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -7868,8 +8000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 4231,
-     "end_line": 4292
+     "line": 4182,
+     "end_line": 4243
     }
    ],
    "cites": [],
@@ -8092,8 +8224,8 @@
    "title": "Cut",
    "label": "focus:cut",
    "file": "sections/app-proofs-focus.tex",
-   "line": 463,
-   "end_line": 474,
+   "line": 462,
+   "end_line": 473,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -8102,8 +8234,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 477,
-     "end_line": 516
+     "line": 476,
+     "end_line": 515
     }
    ],
    "cites": [],
@@ -8126,8 +8258,8 @@
    "title": "Swap",
    "label": "focus:swap",
    "file": "sections/app-proofs-focus.tex",
-   "line": 518,
-   "end_line": 533,
+   "line": 517,
+   "end_line": 532,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -8136,8 +8268,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 536,
-     "end_line": 546
+     "line": 535,
+     "end_line": 545
     }
    ],
    "cites": [
@@ -8166,8 +8298,8 @@
    "title": "Trees",
    "label": "focus:trees",
    "file": "sections/app-proofs-focus.tex",
-   "line": 548,
-   "end_line": 552,
+   "line": 547,
+   "end_line": 551,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -8176,8 +8308,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 555,
-     "end_line": 560
+     "line": 554,
+     "end_line": 559
     }
    ],
    "cites": [
@@ -8203,8 +8335,8 @@
    "title": "One slot",
    "label": "focus:one-slot",
    "file": "sections/app-proofs-focus.tex",
-   "line": 562,
-   "end_line": 568,
+   "line": 561,
+   "end_line": 567,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -8213,8 +8345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 571,
-     "end_line": 578
+     "line": 570,
+     "end_line": 577
     }
    ],
    "cites": [],
@@ -8241,8 +8373,8 @@
    "title": "What a finite $\\Phi_x(v)$ leaves",
    "label": "focus:finite-leaves",
    "file": "sections/app-proofs-focus.tex",
-   "line": 580,
-   "end_line": 592,
+   "line": 579,
+   "end_line": 591,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -8251,8 +8383,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 595,
-     "end_line": 615
+     "line": 594,
+     "end_line": 614
     }
    ],
    "cites": [
@@ -8285,8 +8417,8 @@
    "title": "Lists of messages",
    "label": "focus:any-flow",
    "file": "sections/app-proofs-focus.tex",
-   "line": 4187,
-   "end_line": 4202,
+   "line": 4182,
+   "end_line": 4197,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -8295,8 +8427,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4205,
-     "end_line": 4238
+     "line": 4200,
+     "end_line": 4233
     }
    ],
    "cites": [
@@ -8320,8 +8452,8 @@
    "title": "Meeting a linear term",
    "label": "focus:linear-meet",
    "file": "sections/app-proofs-focus.tex",
-   "line": 4522,
-   "end_line": 4527,
+   "line": 4517,
+   "end_line": 4522,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:focus}",
    "status_class": "by hand",
@@ -8330,8 +8462,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-focus.tex",
-     "line": 4530,
-     "end_line": 4568
+     "line": 4525,
+     "end_line": 4563
     }
    ],
    "cites": [],
@@ -8468,8 +8600,8 @@
    "title": null,
    "label": "dec:rank-zero",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 144,
-   "end_line": 147,
+   "line": 146,
+   "end_line": 149,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8478,8 +8610,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 150,
-     "end_line": 205
+     "line": 152,
+     "end_line": 208
     }
    ],
    "cites": [
@@ -8495,7 +8627,7 @@
     "dec:one-weight"
    ],
    "fingerprint": "9724ec4d0ac459d6",
-   "proof_fingerprint": "3025b4622ff6415c",
+   "proof_fingerprint": "60c40d56804322a1",
    "statement": "$\\prob{Exist}_0$ is $\\cc{NL}$-complete, and $\\prob{Fin}_0$ and\n$\\prob{GoI}_0$ are $\\cc{PL}$-complete, under logspace reductions.",
    "checks": []
   },
@@ -8504,11 +8636,11 @@
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.18",
-   "title": null,
+   "title": "Cutting at a set of indices",
    "label": "dec:rotation",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 322,
-   "end_line": 329,
+   "line": 325,
+   "end_line": 338,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8517,18 +8649,19 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 332,
-     "end_line": 343
+     "line": 341,
+     "end_line": 358
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
+    "dec:pivots",
     "dec:micro"
    ],
-   "fingerprint": "b730e45ad60c117d",
-   "proof_fingerprint": "4ed16e6533e053f6",
-   "statement": "Let $\\Omega$ be a nonnegative square matrix, read as a graph with weighted\nedges, and mark a set of its indices that every closed walk visits. Then\n$c(\\Omega)$ is the sum of $w/e$ over the closed walks that start at a\nmarked index, where $w$ is the product of the weights of the edges of the\nwalk and $e$ the number of its visits to marked indices, the start\ncounted and the end not.",
+   "fingerprint": "78ebe80e1f8878cd",
+   "proof_fingerprint": "3e703641cc65b448",
+   "statement": "Let $\\Omega$ be a nonnegative real square matrix, read as a graph with\nweighted edges, with its indices split into two sets $I$ and $J$, and\n$\\Omega_{JI}$ its block at the rows $J$ and the columns $I$, and so on.\nThen $c(\\Omega)$ is $c(\\Omega_{II})$ plus the sum of $w/e$ over the closed\nwalks that start in $J$, where $w$ is the product of the weights of the\nedges of the walk and $e$ the number of its visits to $J$, the start\ncounted and the end not. If $\\specrad(\\Omega_{II}) \\ge 1$, then\n$\\specrad(\\Omega) \\ge 1$. Otherwise that sum is $c(\\Omega/I)$, where\n\\begin{leftdisplay}\n\\Omega/I := \\Omega_{JJ} + \\Omega_{JI}(1 - \\Omega_{II})^{-1}\\Omega_{IJ},\n\\end{leftdisplay}\nand $\\specrad(\\Omega) < 1$ exactly when $\\specrad(\\Omega/I) < 1$.",
    "checks": []
   },
   {
@@ -8539,8 +8672,8 @@
    "title": null,
    "label": "dec:micro",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 378,
-   "end_line": 383,
+   "line": 393,
+   "end_line": 398,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8549,8 +8682,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 386,
-     "end_line": 406
+     "line": 401,
+     "end_line": 422
     }
    ],
    "cites": [
@@ -8564,7 +8697,7 @@
     "dec:exist-one"
    ],
    "fingerprint": "2d5455df4af43b49",
-   "proof_fingerprint": "295345aa8c2bfd1c",
+   "proof_fingerprint": "9b88664ea364424e",
    "statement": "Let $\\Omega_{\\mathrm{mic}}$ be the matrix of the micro graph. Then\n$c(\\Omega_{\\mathrm{mic}}) = c(\\Omega_{K_1})$. Moreover, $P$ has a solvable\nword exactly when the micro graph has a closed walk, whatever the weights,\nand $\\mval < \\infty$ exactly when $\\specrad(\\Omega_{\\mathrm{mic}}) < 1$.",
    "checks": []
   },
@@ -8576,8 +8709,8 @@
    "title": null,
    "label": "dec:exist-one",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 408,
-   "end_line": 410,
+   "line": 424,
+   "end_line": 426,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8586,8 +8719,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 413,
-     "end_line": 429
+     "line": 429,
+     "end_line": 445
     }
    ],
    "cites": [
@@ -8611,8 +8744,8 @@
    "title": null,
    "label": "dec:gates",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 600,
-   "end_line": 622,
+   "line": 582,
+   "end_line": 604,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8621,8 +8754,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 626,
-     "end_line": 667
+     "line": 608,
+     "end_line": 649
     }
    ],
    "cites": [
@@ -8648,8 +8781,8 @@
    "title": null,
    "label": "dec:p-hard",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 669,
-   "end_line": 671,
+   "line": 651,
+   "end_line": 653,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8658,8 +8791,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 675,
-     "end_line": 696
+     "line": 657,
+     "end_line": 678
     }
    ],
    "cites": [
@@ -8685,8 +8818,8 @@
    "title": null,
    "label": "dec:posslp-hard",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 698,
-   "end_line": 701,
+   "line": 680,
+   "end_line": 683,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8695,8 +8828,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 705,
-     "end_line": 764
+     "line": 687,
+     "end_line": 746
     }
    ],
    "cites": [
@@ -8723,8 +8856,8 @@
    "title": "Clocked simulation",
    "label": "dec:clocked",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 828,
-   "end_line": 853,
+   "line": 810,
+   "end_line": 835,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8733,8 +8866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 856,
-     "end_line": 871
+     "line": 838,
+     "end_line": 853
     }
    ],
    "cites": [
@@ -8758,8 +8891,8 @@
    "title": null,
    "label": "dec:two-stack",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 893,
-   "end_line": 896,
+   "line": 875,
+   "end_line": 878,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8768,8 +8901,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 900,
-     "end_line": 1028
+     "line": 882,
+     "end_line": 1010
     }
    ],
    "cites": [
@@ -8795,8 +8928,8 @@
    "title": null,
    "label": "dec:zipper",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 1032,
-   "end_line": 1036,
+   "line": 1014,
+   "end_line": 1018,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8805,8 +8938,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1040,
-     "end_line": 1212
+     "line": 1022,
+     "end_line": 1194
     }
    ],
    "cites": [
@@ -8834,8 +8967,8 @@
    "title": null,
    "label": "dec:rank-points",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 1240,
-   "end_line": 1248,
+   "line": 1222,
+   "end_line": 1230,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8844,8 +8977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1251,
-     "end_line": 1276
+     "line": 1233,
+     "end_line": 1258
     }
    ],
    "cites": [
@@ -9006,8 +9139,8 @@
    "title": "Right factors",
    "label": "frag:lem-right-factors",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 1444,
-   "end_line": 1452,
+   "line": 1719,
+   "end_line": 1727,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9016,8 +9149,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1455,
-     "end_line": 1482
+     "line": 1730,
+     "end_line": 1757
     }
    ],
    "cites": [],
@@ -9038,8 +9171,8 @@
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 1728,
-   "end_line": 1731,
+   "line": 2003,
+   "end_line": 2006,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9048,16 +9181,90 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1734,
-     "end_line": 1750
-    },
+     "line": 2009,
+     "end_line": 2025
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:prop-rounds"
+   ],
+   "fingerprint": "9fc4e2d5ecd8ce9a",
+   "proof_fingerprint": "e87020539a1921b3",
+   "statement": "Two nodes satisfy $\\xi \\equiv_k \\xi'$ exactly when $(\\xi, \\frempty)$ and\n$(\\xi', \\frempty)$ are joined in the $k$-graph.",
+   "checks": []
+  },
+  {
+   "id": "RES-303",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.34",
+   "title": "Heights along words",
+   "label": "frag:lem-word-heights",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 2637,
+   "end_line": 2645,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4710,
-     "end_line": 4783
+     "line": 2648,
+     "end_line": 2664
     }
    ],
    "cites": [
+    "frag:prop-fixed-height",
+    "frag:prop-route-flows"
+   ],
+   "cites_sections": [
+    "frag:sec-two-positions"
+   ],
+   "cited_by": [
+    "thm:fragments",
+    "frag:thm-shift-graded",
+    "frag:thm-slots"
+   ],
+   "fingerprint": "ccd8650b508e4085",
+   "proof_fingerprint": "bff79629920f2d04",
+   "statement": "Let $P$ be a one-symbol programme on $R$, and $d \\ge 0$. Then $P$\nsatisfies $\\Hd{d}$ on $R$ exactly when the flow of every word is defined\nand its arguments have height at most $d$ once their variables are sent\nto $\\nil$, and so has the term $B_1[\\sigma]$ for every word $w_1 w_2$\nmade of two words, with flows $[\\sy b^-(A_1), \\sy b^+(B_1)]$ and\n$[\\sy b^-(A_2), \\sy b^+(B_2)]$ renamed apart, and a principal unifier\n$\\sigma$ of $B_1 \\eqd A_2$.",
+   "checks": []
+  },
+  {
+   "id": "RES-304",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.35",
+   "title": "Lineage",
+   "label": "frag:lem-lineage",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 4086,
+   "end_line": 4105,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4108,
+     "end_line": 4145
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5032,
+     "end_line": 5105
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:prop-one-check",
     "frag:ex-halving",
     "frag:lem-levels",
     "frag:thm-doubling",
@@ -9067,24 +9274,28 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "thm:fragments",
-    "frag:prop-rounds"
+    "frag:thm-one-check-decided",
+    "frag:cor-functional",
+    "frag:prop-check-blocks",
+    "frag:prop-ready-injective",
+    "frag:prop-lineage-starts",
+    "frag:ex-levels-grow"
    ],
-   "fingerprint": "9fc4e2d5ecd8ce9a",
-   "proof_fingerprint": "b2d72e64627d60af",
-   "statement": "Two nodes satisfy $\\xi \\equiv_k \\xi'$ exactly when $(\\xi, \\frempty)$ and\n$(\\xi', \\frempty)$ are joined in the $k$-graph.",
+   "fingerprint": "151076e35837323f",
+   "proof_fingerprint": "15fd68bd231dc816",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with no relay, and let a\nwalk of $G(f + S)$, from a vertex reached by a word $w$, follow a word $z$\nwith $J \\ge 1$ jumps, at the letters $\\alpha_1 < \\dots < \\alpha_J$ of $w\nz$. Let $\\kappa_0$ be the token that it follows first, $\\kappa_j$ the token\nthat receives its $j$-th jump, and $\\nu_j$ the letter of $w z$ that made\n$\\kappa_j$.\n\\begin{enumerate}\n\\item Then $c, e \\in \\Lambda$ and $\\nu_J < \\dots < \\nu_1 < \\nu_0$; and\n  right after $\\nu_0$ the tokens $\\kappa_0, \\dots, \\kappa_J$ lie at\n  different slots $z_0 = o, z_1, \\dots, z_J$ of $\\Lambda \\setminus\n  \\{o'_\\Lambda\\}$.\n\\item For $j < J$, the letters after $\\nu_0$ and before $\\alpha_{j+1}$\n  spare $z_j$ and $z_{j+1}$, act on them as an element $g_j$ of\n  $G_\\Lambda$, and carry them to $e$ and $c$; so $(z_j, z_{j+1})$ is ready.\n\\item Let $\\approx$ be a relation on $\\Lambda$ such that $e \\approx c$, and\n  $g(x) \\approx g(y)$ exactly when $x \\approx y$, for all $g \\in G_\\Lambda$\n  and $x, y \\in \\Lambda$. Then $z_j \\approx z_{j+1}$ for every $j < J$.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-155",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.34",
+   "number": "A.36",
    "title": "Greedy records",
    "label": "frag:lem-greedy-records",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5025,
-   "end_line": 5031,
+   "line": 5347,
+   "end_line": 5353,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9093,8 +9304,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5034,
-     "end_line": 5048
+     "line": 5356,
+     "end_line": 5370
     }
    ],
    "cites": [
@@ -9113,12 +9324,12 @@
    "id": "RES-156",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.35",
+   "number": "A.37",
    "title": "Monotone runs",
    "label": "frag:lem-monotone-runs",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5050,
-   "end_line": 5055,
+   "line": 5372,
+   "end_line": 5377,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9127,8 +9338,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5058,
-     "end_line": 5075
+     "line": 5380,
+     "end_line": 5397
     }
    ],
    "cites": [
@@ -9145,12 +9356,12 @@
    "id": "RES-232",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.36",
+   "number": "A.38",
    "title": "Bounded walks",
    "label": "frag:lem-bounded-walks",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5077,
-   "end_line": 5081,
+   "line": 5399,
+   "end_line": 5403,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9159,8 +9370,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5084,
-     "end_line": 5177
+     "line": 5406,
+     "end_line": 5499
     }
    ],
    "cites": [
@@ -9181,12 +9392,12 @@
    "id": "RES-118",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.37",
+   "number": "A.39",
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",
-   "line": 505,
-   "end_line": 516,
+   "line": 507,
+   "end_line": 518,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9195,8 +9406,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 519,
-     "end_line": 531
+     "line": 521,
+     "end_line": 533
     }
    ],
    "cites": [
@@ -9215,12 +9426,12 @@
    "id": "RES-191",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.38",
+   "number": "A.40",
    "title": "Propagation",
    "label": "types:lem-propagation",
    "file": "sections/app-proofs-types.tex",
-   "line": 1174,
-   "end_line": 1181,
+   "line": 1085,
+   "end_line": 1092,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9229,8 +9440,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1184,
-     "end_line": 1206
+     "line": 1095,
+     "end_line": 1117
     }
    ],
    "cites": [
@@ -9247,12 +9458,12 @@
    "id": "RES-192",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.39",
+   "number": "A.41",
    "title": "Covering conditions",
    "label": "types:lem-covering",
    "file": "sections/app-proofs-types.tex",
-   "line": 1404,
-   "end_line": 1419,
+   "line": 1315,
+   "end_line": 1336,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9261,8 +9472,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1422,
-     "end_line": 1475
+     "line": 1339,
+     "end_line": 1413
     }
    ],
    "cites": [
@@ -9273,21 +9484,21 @@
    "cited_by": [
     "types:thm-bases-fset"
    ],
-   "fingerprint": "2050919e01e23858",
-   "proof_fingerprint": "b755650b5b64363c",
-   "statement": "Let $v$ be a finite flat point with $v(\\emptyconf) > 0$, and $K := C(v)$.\nA set $X$ of tests has $\\pol(X) = \\cl\\eqto{v}$ exactly when:\n\\begin{enumerate}\n\\item[(R0)] no test of $X$ is impossible, and $D(x) \\cap K = \\emptyset$\n  for each $x \\in X$;\n\\item[(R1)] each integral vector outside $K$ lies in $D(x)$ for some $x\n  \\in X$;\n\\item[(R2)] some $x \\in X$ has $x(\\emptyconf) = 0$ and $C(x) \\cap K =\n  \\{0\\}$;\n\\item[(R3)] each integral vector of $K$ other than $0$ lies in $C(x)$ for\n  some $x \\in X$.\n\\end{enumerate}\nIf moreover $X$ is finite, some $x^+ \\in X$ has $D(x^+)$ disjoint from\nthe linear span of $K$.",
+   "fingerprint": "5595c8fd55e670bf",
+   "proof_fingerprint": "9f2b461b0dc85a5a",
+   "statement": "Let $v$ be a finite flat point, $K := C(v)$, and, for $e = (t, t') \\in\n\\gr(v)$, let $\\rho_e$ be the set of the nonnegative rational multiples of\n$e_{\\sy a, t} + e_{\\sy b, t'}$. A set $X$ of tests has $\\pol(X) =\n\\cl\\eqto{v}$ exactly when:\n\\begin{enumerate}\n\\item[(R0)] no test of $X$ is impossible, and $D(x) \\cap K = \\emptyset$\n  for each $x \\in X$, and, when $v(\\emptyconf) = 0$, $x(\\emptyconf) > 0$\n  or $C(x) \\cap K \\ne \\{0\\}$;\n\\item[(R1)] each integral vector outside $K$ lies in $D(x)$ for some $x\n  \\in X$;\n\\item[(R2)] when $v(\\emptyconf) > 0$, some $x \\in X$ has $x(\\emptyconf) =\n  0$ and $C(x) \\cap K = \\{0\\}$; when $v(\\emptyconf) = 0$, for each $e \\in\n  \\gr(v)$ some $x_e \\in X$ has $x_e(\\emptyconf) = 0$ and $C(x_e) \\cap K =\n  \\rho_e$;\n\\item[(R3)] each integral vector of $K$ other than $0$ lies in $C(x)$ for\n  some $x \\in X$.\n\\end{enumerate}\nThe tests $x_e$ are distinct, so a test basis has at least $|\\gr(v)|$\ntests when $v(\\emptyconf) = 0$. If moreover $X$ is finite, some $x^+ \\in\nX$ has $D(x^+)$ disjoint from the linear span of $K$.",
    "checks": []
   },
   {
    "id": "RES-193",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.40",
+   "number": "A.42",
    "title": "Transport cones",
    "label": "types:lem-transport",
    "file": "sections/app-proofs-types.tex",
-   "line": 1477,
-   "end_line": 1502,
+   "line": 1415,
+   "end_line": 1440,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9296,8 +9507,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1505,
-     "end_line": 1566
+     "line": 1443,
+     "end_line": 1504
     }
    ],
    "cites": [],
@@ -9312,12 +9523,12 @@
    "id": "RES-194",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.41",
+   "number": "A.43",
    "title": "Weights",
    "label": "types:lem-weights",
    "file": "sections/app-proofs-types.tex",
-   "line": 1873,
-   "end_line": 1916,
+   "line": 1811,
+   "end_line": 1854,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9326,8 +9537,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1919,
-     "end_line": 1994
+     "line": 1857,
+     "end_line": 1932
     }
    ],
    "cites": [
@@ -9337,6 +9548,7 @@
    "cites_sections": [],
    "cited_by": [
     "types:prop-assignments",
+    "types:lem-chain-bases",
     "types:lem-survival"
    ],
    "fingerprint": "1b63887a0b42c49e",
@@ -9348,12 +9560,12 @@
    "id": "RES-203",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.42",
+   "number": "A.44",
    "title": "All pairs",
    "label": "types:lem-all-pairs",
    "file": "sections/app-proofs-types.tex",
-   "line": 1998,
-   "end_line": 2015,
+   "line": 1936,
+   "end_line": 1953,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9362,14 +9574,15 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2018,
-     "end_line": 2030
+     "line": 1956,
+     "end_line": 1968
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "types:rem-v2-fin"
+    "types:rem-v2-fin",
+    "types:lem-chain-bases"
    ],
    "fingerprint": "4d60af216ad8999a",
    "proof_fingerprint": "ee0ac10b4aeab945",
@@ -9380,12 +9593,12 @@
    "id": "RES-204",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.43",
+   "number": "A.45",
    "title": "Rank one",
    "label": "types:lem-rank-one",
    "file": "sections/app-proofs-types.tex",
-   "line": 2091,
-   "end_line": 2117,
+   "line": 2029,
+   "end_line": 2055,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9394,8 +9607,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2120,
-     "end_line": 2179
+     "line": 2058,
+     "end_line": 2117
     }
    ],
    "cites": [
@@ -9415,12 +9628,12 @@
    "id": "RES-205",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.44",
+   "number": "A.46",
    "title": "Surgery",
    "label": "types:lem-surgery",
    "file": "sections/app-proofs-types.tex",
-   "line": 2199,
-   "end_line": 2209,
+   "line": 2137,
+   "end_line": 2147,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9429,8 +9642,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2212,
-     "end_line": 2243
+     "line": 2150,
+     "end_line": 2181
     }
    ],
    "cites": [],
@@ -9447,12 +9660,12 @@
    "id": "RES-206",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.45",
+   "number": "A.47",
    "title": "Hub side",
    "label": "types:lem-hub-side",
    "file": "sections/app-proofs-types.tex",
-   "line": 2245,
-   "end_line": 2270,
+   "line": 2183,
+   "end_line": 2208,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9461,8 +9674,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2273,
-     "end_line": 2335
+     "line": 2211,
+     "end_line": 2273
     }
    ],
    "cites": [
@@ -9483,12 +9696,12 @@
    "id": "RES-263",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.46",
+   "number": "A.48",
    "title": "Assignments",
    "label": "types:prop-assignments",
    "file": "sections/app-proofs-types.tex",
-   "line": 2536,
-   "end_line": 2557,
+   "line": 2474,
+   "end_line": 2495,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9497,8 +9710,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2560,
-     "end_line": 2597
+     "line": 2498,
+     "end_line": 2535
     }
    ],
    "cites": [
@@ -9519,15 +9732,85 @@
    "checks": []
   },
   {
+   "id": "RES-305",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.49",
+   "title": "Chain bases",
+   "label": "types:lem-chain-bases",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2563,
+   "end_line": 2581,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2584,
+     "end_line": 2634
+    }
+   ],
+   "cites": [
+    "types:thm-bases-fin",
+    "types:lem-all-pairs",
+    "types:lem-weights"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "types:lem-line-covers",
+    "types:prop-assignment-numbers"
+   ],
+   "fingerprint": "0bc35b75606130bf",
+   "proof_fingerprint": "bb58aeab86e9326f",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), with a placement.\n\\begin{enumerate}\n\\item The test $x_+$ with its lifts, or a test of lifts only, passes $v$\n  exactly when none of its chains closes up; a test $x_B$ with its lifts\n  passes $v$ exactly when, moreover, none of its chains runs from a row\n  $i_1$ of $B$ to a column $j_n$ of $B$.\n\\item If these tests pass $v$, they form a test basis of $\\cl\\eqto{v}$,\n  of $2 + p + q$ tests.\n\\item The test $x_+$ with its lifts, or a test of lifts only, passes $v$\n  if there are numbers $\\nu_i$ on the rows and $\\nu'_j$ on the columns with\n  $\\nu_i <\n  \\nu'_j$ for every $(i, j) \\in E$ and $\\nu'_j < \\nu_i$ for every gap $(i,\n  j)$ lifted in the test. A test $x_B$ with its lifts passes $v$ if there\n  are numbers with $\\nu_i \\le \\nu'_j$ for every $(i, j) \\in E$, $\\nu'_j <\n  \\nu_i$ for every gap $(i, j)$ lifted in it, $\\nu_i \\ge 0$ at the rows of\n  $B$ and $\\nu'_j \\le 0$ at its columns.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-306",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.50",
+   "title": "Line covers",
+   "label": "types:lem-line-covers",
+   "file": "sections/app-proofs-types.tex",
+   "line": 2636,
+   "end_line": 2643,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:types}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-types.tex",
+     "line": 2646,
+     "end_line": 2677
+    }
+   ],
+   "cites": [
+    "types:thm-bases-fin",
+    "types:lem-chain-bases"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4451ab31669faccd",
+   "proof_fingerprint": "80f14bef1f618580",
+   "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3), and let $\\tau(F)$\nbe the least number of rows and columns that hold every pair of a set $F$\nof pairs. Then\n\\begin{leftdisplay}\n\\tn_{\\Ffin}(\\cl\\eqto{v}) &\\le 2 + \\max_k \\tau(E_k) \\le 2 + \\tau(E).\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
    "id": "RES-262",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.47",
+   "number": "A.51",
    "title": "Cover numbers",
    "label": "types:lem-cover-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 2953,
-   "end_line": 2979,
+   "line": 2949,
+   "end_line": 2975,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9536,8 +9819,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2982,
-     "end_line": 3077
+     "line": 2978,
+     "end_line": 3073
     }
    ],
    "cites": [
@@ -9554,12 +9837,12 @@
    "id": "RES-264",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.48",
+   "number": "A.52",
    "title": "Assignment numbers",
    "label": "types:prop-assignment-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 3193,
-   "end_line": 3206,
+   "line": 3144,
+   "end_line": 3157,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9568,19 +9851,20 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3209,
-     "end_line": 3318
+     "line": 3160,
+     "end_line": 3269
     }
    ],
    "cites": [
     "types:thm-bases-fin",
     "types:prop-small-relations",
-    "types:prop-assignments"
+    "types:prop-assignments",
+    "types:lem-chain-bases"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "4e90d755017dab03",
-   "proof_fingerprint": "f93435c9a3b75a94",
+   "proof_fingerprint": "7bbf84e470b56325",
    "statement": "Let $v$ be as in Theorem~\\ref{types:thm-bases-fin}(3).\n\\begin{enumerate}\n\\item Let $E$ be the tree $Y_7 = \\{(1, 1), (1, 2), (1, 3), (2, 1), (2,\n  4), (3, 1), (4, 2)\\}$. Then $\\mathrm{lb}(E) = 4$, $\\mathrm{cov}(E) =\n  3$, and $\\mathrm{lb}_2(E) = \\tn_{\\Ffin}(\\cl\\eqto{v}) = 5$, whatever the\n  weights.\n\\item Let $E$ be a cycle of Proposition~\\ref{types:prop-small-relations}(2),\n  with $n \\ge 3$. A feasible set has at most $n$ pairs, and $n$ only when\n  $n$ is even. So $\\mathrm{cov}(E)$ is $2$ for even $n$ and $3$ for odd\n  $n$, while $\\mathrm{lb}_2(E) = \\mathrm{lb}(E) = 4$.\n\\end{enumerate}",
    "checks": []
   },
@@ -9588,12 +9872,12 @@
    "id": "RES-265",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.49",
+   "number": "A.53",
    "title": "The Heawood relation",
    "label": "types:rem-heawood",
    "file": "sections/app-proofs-types.tex",
-   "line": 3335,
-   "end_line": 3355,
+   "line": 3286,
+   "end_line": 3306,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9616,12 +9900,12 @@
    "id": "RES-208",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.50",
+   "number": "A.54",
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
-   "line": 3405,
-   "end_line": 3440,
+   "line": 3356,
+   "end_line": 3391,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9630,8 +9914,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3443,
-     "end_line": 3571
+     "line": 3394,
+     "end_line": 3522
     }
    ],
    "cites": [
@@ -9653,12 +9937,12 @@
    "id": "RES-209",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.51",
+   "number": "A.55",
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
-   "line": 3573,
-   "end_line": 3596,
+   "line": 3524,
+   "end_line": 3547,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9667,8 +9951,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3599,
-     "end_line": 3640
+     "line": 3550,
+     "end_line": 3591
     }
    ],
    "cites": [
@@ -9698,19 +9982,43 @@
   {
    "file": "sections/s7-fragments.tex",
    "line": 1694,
-   "end_line": 1711,
+   "end_line": 1701,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "fingerprint": "e85357c4c5e9b8fc",
-   "statement": "The proofs use only three facts about depths: the arguments of a link have\none level, each variable of an instance has one level, and the children of\nrelated pairs lie one level below them. These facts hold as well for\n\\emph{weighted} depths, in which a left child lies $w_L$ and a right child\n$w_R$ levels below its parent, for fixed integers $w_L, w_R \\ge 1$; so\nLemma~\\ref{frag:lem-shift-graded} and Theorem~\\ref{frag:thm-shift-graded}\nhold, without the value of $d$, for the programmes that are shift-graded\nfor weighted depths, with heights and shifts measured in these weights.\nThey also reach other shapes. Let each index have at most two positions on\n$R$, and let the flow of each step be shift-graded. Then \\textup{(H)}\nimplies $\\UH$ on $R$, and the search of\nProposition~\\ref{frag:prop-fixed-height}(3) decides \\textup{(H)}. Indeed,\nthe flows of routes are principal products of flows of steps, which are\nshift-graded by Lemma~\\ref{frag:lem-shift-graded}(1); and the proof of\nProposition~\\ref{frag:prop-route-flows}(4) applies its hypothesis only to\none-symbol programmes whose clauses are flows of routes of $P$ and which\nsatisfy (H), to which Theorem~\\ref{frag:thm-shift-graded} applies. No\nvalue of $d$ comes out of this argument."
+   "fingerprint": "4acf45349fda2540",
+   "statement": "The proofs use only three facts about depths: the arguments of a link have\none level, each variable of an instance has one level, and the children of\nrelated pairs lie one level below them. These facts hold as well for\n\\emph{weighted} depths, in which a left child lies $w_L$ and a right child\n$w_R$ levels below its parent, for fixed integers $w_L, w_R \\ge 1$; so\nLemma~\\ref{frag:lem-shift-graded} and Theorem~\\ref{frag:thm-shift-graded}\nhold, without the value of $d$, for the programmes that are shift-graded\nfor weighted depths, with heights and shifts measured in these weights."
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1829,
-   "end_line": 1837,
+   "line": 1767,
+   "end_line": 1775,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "fingerprint": "d251fafc196f392d",
+   "statement": "On a one-symbol programme, the two steps of an index $j$ have the flow\n$E_j$ and the flow $E_j$ read backwards, with its two arguments\nexchanged; so the flows of the steps are shift-graded exactly when the\nprogramme is, and at most one of the two steps of $j$ has a negative\nshift. The routes are the words and the words read backwards, and no\nindex has exactly one position on $R$. So\nTheorem~\\ref{frag:thm-shift-graded-steps} contains\nTheorem~\\ref{frag:thm-shift-graded}, with the number $\\nu^- \\le \\nu$ in\nplace of $\\nu$."
+  },
+  {
+   "file": "sections/s7-fragments.tex",
+   "line": 1848,
+   "end_line": 1869,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "fingerprint": "f24f4110d33d520e",
+   "statement": "So, among the programmes of Theorem~\\ref{frag:thm-shift-graded-steps} of\nheight $h \\ge 3$ with $c = 0$ that satisfy (H), the largest least $d$ lies\nbetween $h + 2^{h-2}$ and $h + 2^{h+2} - 4$; and part (3) of the theorem\nneeds its hypothesis, as the argument $C$ of the index with one position\nis not graded. A least $d$ exponential in the height alone needs no step.\nLet $T$ and $T'$\nbe the terms made of pairs down to the depth $r$ that hold $y_i$ and\n$(y_{i+1}, \\sy o)$ at $\\pi_i$, for $i < m - 1$, and $y_{m-1}$ and $(\\sy o,\n\\sy o)$ at $\\pi_{m-1}$. In the programme $[\\sy a^+((y, y))] + [\\sy\na^-((T, T'))]$ on $\\{\\sy a\\}$, of height $h$, each index has one position,\nso a connected matching is a single instance or two linked ones; the\nequation of a link asks for $y_i \\eqd (y_{i+1}, \\sy o)$ and $y_{m-1} \\eqd\n(\\sy o, \\sy o)$, which are solvable, so the programme satisfies (H).\nUnder a solution, $y_0$ receives a term of height $m$ at the depth $h -\n1$, and both arguments become $(X, X)$, where $X$, the value of $T$ and of\n$T'$, has height $h - 2 + m$; so the least $d$ is $h - 1 + 2^{h-2}$. But\nwhen each index has at most one position on $R$, a connected matching has\nat most one link, and, when it is solvable, its least height is at most\nthe number of pairs in its arguments, as its cell graph has no cycle and\neach edge of it leaves a cell that holds a pair\n(Lemma~\\ref{frag:lem-cells}); so, under (H), the least $d$ is then at\nmost $\\size{P}$, while $P_h$ has a least $d$ exponential in its size."
+  },
+  {
+   "file": "sections/s7-fragments.tex",
+   "line": 1987,
+   "end_line": 1995,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -9721,8 +10029,8 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 355,
-   "end_line": 354,
+   "line": 367,
+   "end_line": 366,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "cited",
@@ -9733,8 +10041,8 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1569,
-   "end_line": 1587,
+   "line": 1576,
+   "end_line": 1594,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
@@ -9745,8 +10053,8 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1595,
-   "end_line": 1602,
+   "line": 1602,
+   "end_line": 1609,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
@@ -9757,8 +10065,8 @@
   },
   {
    "file": "sections/app-proofs-types.tex",
-   "line": 3320,
-   "end_line": 3331,
+   "line": 3271,
+   "end_line": 3282,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "other",

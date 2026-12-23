@@ -12,26 +12,80 @@ $X_{\Sym}$, and for an execution $Y$, $\pz Y$ is its set of classes.
 \subsubsection{Under completeness}\label{plain:app-completeness}
 % ---------------------------------------------------------------------------
 
+\paragraph{Proof of Theorem~\ref{plain:thm-separation}.}
+(1) Let $\varepsilon \in \Int_B(X_A + W)$. Its expansion $\Delta$ replaces
+each instance that carries an interaction $\delta$ of $X_A$ by a copy of
+$\delta$, its variables renamed apart, and attaches each link of
+$\varepsilon$ at a position of that instance to the occurrence of the copy
+that the position comes from. $\Delta$ is connected; it is admissible on
+$B$, as the copies are admissible on $A \subseteq B$ and residuals keep
+labels; it is solvable, inside each copy first, with a variant of the
+residual of $\varepsilon$ (Fact~\ref{fact:staged-unification}); and it is
+complete on $B$, as its unlinked occurrences are those of $\varepsilon$,
+with their labels, and $\Req(X_A + W) = \Req(X) \cup \Req(W) = \Req(X + W)$
+(Proposition~\ref{prop:execution-programme}). Weights are products and
+degrees sums over instances (Proposition~\ref{prop:groupoid}), so they are
+kept. No link of $\varepsilon$ on $A$ joins two positions of residual
+instances, since $\varepsilon$ is solvable and residuals never link on $A$
+(Corollary~\ref{cor:exposed}). So the \emph{blocks} of $\Delta$, the
+connected components of its instances of $X$ under its links on $A$, are
+the copies. An isomorphism between two expansions keeps the instances of
+$X$, the links and their symbols, hence carries copies onto copies, by
+morphisms of $X_A$, which act on the positions of the residuals; with its
+action on the instances of $W$, it is the expansion of exactly one
+isomorphism over $X_A + W$.
+
+(2) A link of an expansion between an instance of $X$ and one of $W$ sits
+at a residual position, whose label, if its symbol is in $A$, lies outside
+$\Req(X)$, as the interaction of $X_A$ that it comes from is complete on
+$A$; isomorphisms keep this. Conversely, let $\Gamma \in \Int_B(X + W)$
+have no link as in~(2), and $b$ a block of $\Gamma$. With the links of
+$\Gamma$ on $A$ between its instances, $b$ is connected, admissible on $A$
+and solvable, and it is complete on $A$ relative to $\Req(X)$: an occurrence
+of $b$ whose label lies in $\Req(X)$ with its symbol in $A$ is linked in
+$\Gamma$, which is complete on $B \supseteq A$, by a link on $A$, whose other
+end lies, by hypothesis, in an instance of $X$, hence in $b$. So $b$ is an
+object of $X_A$. Replacing each block $b$ by an instance that carries it,
+and attaching the other links of $\Gamma$ at the positions of $\res(b)$,
+gives an interaction over $X_A + W$; it is accepted on $B$, since a unifier
+of the equations of $\Gamma$ factors through the principal unifier of each
+block (Fact~\ref{fact:staged-unification}), and the links, unlinked
+occurrences, labels and requirement are those of $\Gamma$. Its expansion
+is $\Gamma$, up to the names of instances and variables. So expansion is
+essentially surjective, with the quasi-inverse collapse. Under separation,
+a link as in~(2) would join a label of $X$ in $\Req(X)$ on $A$ to a
+complementary label of $W$.
+
+(3) $X'$ and $W'$ are programmes, with the requirements of $X$ and of $W$,
+since $\Req(\{\ell\}) \subseteq \Req(X)$ and $\Req(\{w\}) \subseteq
+\Req(W)$ by the representation invariant. Both labels have their symbol in
+$A \subseteq B$; $w$ lies in $\Req(\{\ell\}) \subseteq \Req(X)$, being
+complementary to $\ell$; and neither label is complementary to itself, so
+no two instances of $[\ell]$, or of $[w]$, can be linked. So $X'_A$ has
+no object, the lone instance of $[\ell]$ being incomplete on $A$; over
+$X'_A + W'$, the lone instance of $[w]$, whose label lies in $\Req(X) \cup
+\Req(W)$, is incomplete on $B$; and $[\ell]$ linked to $[w]$ is accepted
+over $X' + W'$, with no unlinked occurrence.
+
+(4) With a skeletal presentation of $X_A$ (Lemma~\ref{lem:A2}), (1)
+and~(2) give (E1) and (E2) of Appendix~\ref{app:proofs-context} for this
+expansion, and (E3) does not involve $W$; the proofs of
+Theorem~\ref{thm:forgetting}(1) and~(2) use only these,
+Lemma~\ref{lem:transport} and functoriality. Part~(3) of that theorem is
+not claimed: beside a separated rest, a residual label on $A$ may be linked
+to a label of $W$.
+
 \paragraph{Proof of Proposition~\ref{prop:inclusion}.}
-Let $\varepsilon \in \Int^{\cp}_B(Q + r(P^{\cp}_A))$, and consider its
-expansion, as described after the proposition. Its links are on $B$, since
-those of the copies are on $A \subseteq B$. A link of $\varepsilon$ joins
-complementary values, so in the expansion it joins complementary
-expressions, since complementarity descends from instances
-(Fact~\ref{fact:descent}). The expansion is connected, since $\varepsilon$
-and each copy are. It is solved in two stages, inside each copy by a
-renaming of $\theta_\kappa$, which sends the expressions at its unlinked
-occurrences to the values of $r_\kappa$, and then by a principal unifier of
-the equations of $\varepsilon$; so it is solvable, and its plain residual is
-that of $\varepsilon$, up to renaming (Fact~\ref{fact:staged-unification}).
-An unlinked occurrence of the expansion is one of $\varepsilon$, or one of a
-copy at a position of $r_\kappa$ that $\varepsilon$ leaves unlinked; it
-holds an expression with the symbol of the value there, which is not on $B$
-since $\varepsilon$ is complete on $B$. So the expansion lies in
-$\Int^{\cp}_B(Q + P)$. An isomorphism of staged interactions keeps the
-clause of each instance and its positions, so it extends to the expansions,
-and expansion maps staged classes to direct classes, keeping plain
-residuals.
+Let $Y$ be a skeletal presentation of $P^{\cp}_A$. Its requirement is the
+set of all literals, so by Lemma~\ref{plain:values-decide}(4) a staged
+interaction $\varepsilon \in \Int^{\cp}_B(Q + r(P^{\cp}_A))$ is an
+interaction over $Y^\flat + Q$ accepted on $B$, with the same isomorphisms
+and plain residual, hence one over $Y + Q$. By
+Theorem~\ref{plain:thm-separation}(1), with $X := P^{\cp}$ and $W := Q$, and
+Lemma~\ref{lem:A2}, its expansion lies in $\Int_B(P^{\cp} + Q) =
+\Int^{\cp}_B(Q + P)$, with a variant of its residual, and isomorphic staged
+interactions have isomorphic expansions. So expansion maps staged classes to
+direct classes, keeping plain residuals, with no hypothesis on $Q$.
 
 \paragraph{The roots.}
 The test $\perp^{\mathrm{roots}}$ asks for exactly one class, whose plain
@@ -278,41 +332,33 @@ the conclusion of the Lean library's staging theorem.
 % proof in the paper
 
 \begin{proof}
-Let $\delta_\kappa$ be the representative of a class $\kappa$ of
-$\Int_A(P)$, and consider an unlinked occurrence of $\delta_\kappa$ with
-expression $e$, the label of the corresponding position of $(P_A)^\flat$,
-and value $e[\theta_\kappa]$, the expression of $r(P_A)$ there. If $e$ is
-a literal with its symbol in $A$, then $e$ is complementary to no literal of
-$P$, by structural maximality, so by Fact~\ref{fact:descent}
-$e[\theta_\kappa]$ is complementary to no value of $r(P_A)$; and no literal
-of $Q$ has its symbol in $A$. If its symbol is in $B \setminus A$, then
-$e[\theta_\kappa]$ is a renaming of $e$, by semantic separation. Other
-occurrences are complementary to nothing with a symbol in $B$, and the
-occurrences of $Q$ have the same labels on both sides. So the same pairs of
-occurrences with a symbol in $B$ have complementary labels on both sides,
-and the two programmes have the same interactions admissible on $B$.
-Equations read values, which are the same, so solvability and plain
-residuals agree; both programmes have trivial groups and the same indices,
-so they have the same isomorphisms. The requirement is the one that the
-expressions of $P$ and of $Q$ present on the side of $(P_A)^\flat$, since
-execution keeps the requirement
-(Proposition~\ref{prop:execution-programme}), and the one that the values
-of $r(P_A)$ and the expressions of $Q$ present on the plain side. An
-unlinked occurrence with its symbol in $A$ is required on neither side: its
-label lies in neither requirement, as above. Every literal $\ell$ of $P$
-with
-its symbol in $B \setminus A$ lies, by normalisation, at an instance of
-some $\delta_\kappa$, where its occurrence is unlinked, since every link of
-an interaction admissible on $A$ has its symbol in $A$; so a renaming of
-$\ell$ is a value of $r(P_A)$, by semantic separation. Conversely, every
-value with its symbol in $B \setminus A$ is a renaming of a literal of $P$.
-So the expressions with their symbol in $B \setminus A$ of the two sets
-of obligations agree up to renaming, the two requirements agree on
-$B \setminus A$, and an unlinked occurrence is required on one side exactly
-when it is on the other. By Proposition~\ref{prop:embedding}, the execution
-of
-the plain side is the plain execution of Section~\ref{sec:calculus}, the
-one that the Lean library uses.
+Both programmes have trivial groups, the same indices and the same values,
+so by Lemma~\ref{plain:values-decide}(2) they have the same interactions,
+isomorphisms and plain residuals, and the same accepted ones on $B$ as soon
+as an occurrence is required on one side exactly when it is on the other.
+The requirement is the one that the expressions of $P$ and of $Q$ present
+on the side of $(P_A)^\flat$, since execution keeps the requirement
+(Proposition~\ref{prop:execution-programme}), and the one that the values of
+$r(P_A)$ and the expressions of $Q$ present on the plain side. Let
+$\delta_\kappa$ represent a class $\kappa$ of $\Int_A(P)$, and consider an
+unlinked occurrence of $\delta_\kappa$ with expression $e$, the label there,
+and value $e[\theta_\kappa]$. If $e$ is a literal on $A$, it is
+complementary to no literal of $P$, by structural maximality, so by
+Fact~\ref{fact:descent} $e[\theta_\kappa]$ is complementary to no value of
+$r(P_A)$; and no literal of $Q$ has its symbol in $A$; so the occurrence is
+required on neither side. If its symbol is in $B \setminus A$, then
+$e[\theta_\kappa]$ is a renaming of $e$, by semantic separation. Every
+literal $\ell$ of $P$ with its symbol in $B \setminus A$ lies, by
+normalisation, at an instance of some $\delta_\kappa$, where its occurrence
+is unlinked, since every link of an interaction admissible on $A$ has its
+symbol in $A$; so a renaming of $\ell$ is a value of $r(P_A)$, by semantic
+separation. Conversely, every value with its symbol in $B \setminus A$ is a
+renaming of a literal of $P$. So the two requirements agree on $B \setminus
+A$, and an occurrence on $B \setminus A$, of a residual instance or of $Q$,
+is required on one side exactly when it is on the other. By
+Proposition~\ref{prop:embedding}, the execution of the plain side is the
+plain execution of Section~\ref{sec:calculus}, the one that the Lean library
+uses.
 \end{proof}
 
 Semantic separation thus makes the labels redundant, as it rules out
@@ -320,83 +366,43 @@ instantiation, and normalisation makes the requirement beyond the labels
 redundant, as it rules out drop-out.
 
 \begin{remark}[Staging by parts with labels]\label{rem:B2prime}
-Let the first stage execute every symbol of $P$, and let $Z := (Q +
-(P_{\Sym})^\flat)_{\Sym}$, the labelled staged execution of $Q + P$. Then
-$\Res(Z) = \Res((Q + P)_{\Sym})$ under \cond{separated} alone, and $\#(Z) =
-\#((Q + P)_{\Sym})$ under \cond{separated} and \cond{rigid}: labels and the
-requirement remove lost eligibility, and competition remains.
+Under structural maximality, let $A \subseteq B$ and $Z := (Q +
+(P_A)^\flat)_B$, the labelled staged execution of $Q + P$. Then $\Res(Z) =
+\Res((Q + P)_B)$ under \cond{separated} alone, and $\#(Z) = \#((Q + P)_B)$
+under \cond{separated} and \cond{rigid}: labels and the requirement remove
+lost eligibility, and competition remains. Under \cond{separated}, plain
+staging can only add: $\Res(\Dir) \subseteq \Res(\St)$, with at least as
+many staged classes as direct ones over each plain residual.
 \end{remark}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Let $Y$ be a skeletal presentation of $P_{\Sym}$, with a representative
-$\delta_\kappa$ of each class $\kappa$ of $\Int_{\Sym}(P)$. Then
-$(P_{\Sym})^\flat = Y^\flat$ has the labelled list $\res(\delta_\kappa)$ for
-each $\kappa$, with the expressions of $P$ at the unlinked occurrences of
-$\delta_\kappa$ as labels, and its requirement is $\Req(P)$
-(Proposition~\ref{prop:private-execution}); and $Z = (Q +
-Y^\flat)_{\Sym}$. No link of an interaction over $Y^\flat + Q$ joins two
-residual instances, or two positions of one: their labels are expressions
-at unlinked occurrences of classes of $P$ on all symbols, which are
-complementary to no literal of $P$.
-
-\emph{Expansion.} Let $\Gamma \in \Int_{\Sym}(Y^\flat + Q)$, and replace
-each residual instance $v$ by a copy of $\delta_{\kappa(v)}$, its variables
-renamed apart, attaching each link of $\Gamma$ at a position of $v$ to the
-unlinked occurrence that the position comes from. As in the proof of
-Proposition~\ref{prop:inclusion}, the result $\Delta$ is an interaction
-over $P + Q$, connected, admissible on $\Sym$ and solvable, with a residual
-that is a variant of that of $\Gamma$
-(Fact~\ref{fact:staged-unification}). Its unlinked occurrences are those of
-$\Gamma$, with the same labels, and $\Req(Y^\flat + Q) = \Req(P) \cup
-\Req(Q) = \Req(P + Q)$; so $\Delta$ is complete.
-An isomorphism of interactions over $Y^\flat + Q$ keeps the index of each
-instance, since the groups are trivial, and so induces one between the
-expansions. This gives a map from the classes of $Z$ to those of $(Q +
-P)_{\Sym}$ that keeps residuals up to variants, under no hypothesis.
-
-\emph{Collapse, under \cond{separated}.} Let $\Delta \in \Int_{\Sym}(Q +
-P)$, and $b$ one of its blocks (Definition~\ref{def:blocks}, with $A :=
-\Sym$). An unlinked occurrence of $b$ is either unlinked in $\Delta$, and
-then not required relative to the expressions of $P + Q$, or linked by a
-cross link, and then its label is complementary to a literal of $Q$, hence,
-by \cond{separated}, to no literal of $P$. So $b$, with the links of
-$\Delta$ between its instances, is accepted over $P$ on $\Sym$, and lies in
-a class $\kappa$. Replacing each block by an instance of
-$\res(\delta_\kappa)$, through an isomorphism $b \to \delta_\kappa$, and
-attaching each cross link at the corresponding position gives an
-interaction $\Gamma$ over $Y^\flat + Q$ whose expansion is isomorphic to
-$\Delta$; $\Gamma$ is connected, admissible and complete since $\Delta$ is,
-and solvable, since a unifier of the equations of $\Delta$, which factors
-through the principal unifier of each block
-(Fact~\ref{fact:staged-unification}), solves the equations of $\Gamma$. So
-the map is onto, and $\Res(Z) = \Res((Q + P)_{\Sym})$.
-
-\emph{Counts, under \cond{separated} and \cond{rigid}.} Since no link joins
-two residual instances, the blocks of an expansion are the inserted copies.
-An isomorphism between two expansions keeps the index of each instance,
-hence the blocks; on each copy it is an automorphism $\alpha_v$ of
-$\delta_{\kappa(v)}$, and it induces an isomorphism onto the other
-interaction from the reattachment $\Gamma^\alpha$ of the first by these
-automorphisms (Definition~\ref{def:rigidity}). If every such automorphism
-fixes each unlinked occurrence of $\delta_{\kappa(v)}$, then $\Gamma^\alpha
-= \Gamma$, and the map is injective. \cond{rigid} gives this for every
-class whose plain residual is the list of an instance in an interaction
-accepted over $Q + r(P_{\Sym})$. That covers every residual instance of an
-interaction $\Gamma$ accepted over $Y^\flat + Q$: $\Gamma$, with values in
-place of labels, is an interaction over $Q + r(P_{\Sym})$ accepted on
-$\Sym$. Its links join values that unify, hence complementary ones; and an
-unlinked occurrence whose value were complementary to a literal of $Q$ or of
-$r(P_{\Sym})$ would, by Fact~\ref{fact:descent}, have a label complementary
-to a literal of $Q$ or of $P$, and would be required in $\Gamma$. So under
-\cond{separated} and \cond{rigid} the map is a bijection that keeps
-residuals up to variants. \cond{separated} cannot be dropped, since
-competition remains: for the triple $\mathcal{A}^*$, with $P = [\sy c^+] +
-[\sy c^-] + G$ and $Q = [\sy c^-, \sy d]$, $\Res(Z) = \Res(\emptyconf + G)$,
-since $\sy c^-$ lies in the requirement, being complementary to the
-expression $\sy c^+$ of $P$, and has no partner among the labels, while
-$\Res((Q + P)_{\Sym}) = \Res([\sy d] +
-\emptyconf + G)$.
+Let $Y$ be a skeletal presentation of $P_A$, with the representatives
+$\delta_\kappa$, so that $(P_A)^\flat = Y^\flat$ and $Z = (Q + Y^\flat)_B$.
+Under structural maximality \cond{separated} says that $Q$ is separated from
+$P$ on $A$ (Theorem~\ref{plain:thm-separation}), so by part~(4) of that
+theorem the comparison $q$ of Theorem~\ref{thm:forgetting} maps the classes
+of $Z$ onto those of $(Q + P)_B$, keeping residuals, which gives the sets.
+Values require only what their labels require
+(Lemma~\ref{plain:values-decide}(3)): an occurrence of an interaction over
+$Y^\flat + Q$ whose value is complementary to a value of $r(P_A)$, or to a
+literal of $Q$, has its label complementary to an expression of $P$, or to
+that literal. So, by Lemma~\ref{plain:values-decide}(2), every interaction
+in $\Int_B(Q + Y^\flat)$ lies in $\Int_B(Q + r(P_A))$, with the same
+isomorphisms and plain residual, and the classes of $Z$ are some of the
+classes of $\St$; with $q$, this gives $\Res(\Dir) \subseteq \Res(\St)$ and
+the inequality of counts. By Theorem~\ref{thm:forgetting}(2), $q$ is
+injective at the class of $\Gamma$ when every automorphism of each
+$\delta_{\kappa(v)}$, $v$ a residual instance of $\Gamma$, fixes the
+unlinked occurrences of $\delta_{\kappa(v)}$, as then every reattachment of
+$\Gamma$ is $\Gamma$. \cond{rigid} gives this, since $\Gamma$, read in
+$\Int_B(Q + r(P_A))$, has an instance of the clause $r_{\kappa(v)}$.
+\cond{separated} cannot be dropped, since competition remains: for the
+triple $\mathcal{A}^*$, with $P = [\sy c^+] + [\sy c^-] + G$, $Q = [\sy c^-,
+\sy d]$ and $A = B = \Sym$, $\Res(Z) = \Res(\emptyconf + G)$, since $\sy
+c^-$ lies in the requirement, being complementary to the expression $\sy
+c^+$ of $P$, and has no partner among the labels, while $\Res((Q +
+P)_{\Sym}) = \Res([\sy d] + \emptyconf + G)$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -558,36 +564,23 @@ programme $W$ free of $H$ and of $g$.
 
 \begin{proof}
 The programmes $V$ and $(P_H)^\flat$ have the same indices, the same values
-and trivial groups; their labels differ only at positions where a value is
-not a renaming of its label, which hold private literals or terms. A private
-position of $(P_H)^\flat$, with label $e'$, is an unlinked occurrence of a
-class of $P$ on $H$, so $e'$ is complementary to no literal of $P$. The
-labels of $(P_H)^\flat$ are expressions of $P$, and those of $V$ are values,
-which are instances of expressions of $P$. Hence, by
-Fact~\ref{fact:descent}, neither $e'$ nor its value is complementary to an
-expression of $P$ or to a label of either programme; and no label of $W$
-and no literal of $\Req(W)$ is on $H$, since $W$ is free of $H$. So the
-labels at private positions are complementary to no label on either side,
-and lie in neither requirement, and terms never do. At a public position,
-label and value are
-renamings of each other, so they are complementary to the same literals.
-Hence the same pairs of occurrences have complementary labels, and the two
-programmes have the same interactions with $W$, admissible on the same sets
-of symbols. Equations read values, which are the same, so solvability and
-plain residuals agree. The requirements are
-\begin{leftdisplay}
-&\Req(P) \cup \Req(W) \qquad\text{and}\\
-&\Req(P) \cup \Req(\{\text{the values of } V\}) \cup \Req(W),
-\end{leftdisplay}
-since $\Req(P_H) = \Req(P)$
-(Proposition~\ref{prop:private-execution}). A literal complementary to a
-value is complementary to the expression of $P$ of which it is an instance,
-by Fact~\ref{fact:descent}, so the values add no required literal; labels at
-public positions agree up to renaming, and private positions are required on
-neither side. So an unlinked occurrence is required on one side exactly when
-it is on the other. Both programmes have trivial groups and the same
-indices, so an isomorphism of interactions over one is an isomorphism over
-the other, with the same action on the instances of $W$.
+and trivial groups, so by Lemma~\ref{plain:values-decide}(2) they have the
+same interactions with $W$, with the same isomorphisms and plain residuals,
+accepted on $B$ over both as soon as an occurrence is required on one side
+exactly when it is on the other. The requirements are $\Req(P) \cup \Req(W)$
+and $\Req(P) \cup \Req(\{\text{the values of } V\}) \cup \Req(W)$, since
+$\Req(P_H) = \Req(P)$ (Proposition~\ref{prop:private-execution}), and they
+are equal, as the values require only what their labels, expressions of $P$,
+require (Lemma~\ref{plain:values-decide}(3)). The labels differ only at
+positions where a value is not a renaming of its label, which hold private
+literals or terms, and terms are never required. A private position of
+$(P_H)^\flat$, with label $e'$, is an unlinked occurrence of a class of $P$
+on $H$, so $e'$ is complementary to no literal of $P$. Then its value $e$ is
+complementary to no expression of $P$, and to no value of $V$, an instance
+of one, by Fact~\ref{fact:descent}; and no literal of $\Req(W)$ is on $H$,
+since $W$ is free of $H$. So private positions are required on neither
+side, and an unlinked occurrence is required on one side exactly when it is
+on the other.
 
 Hence $\Res(r((V + W)_{\Sym})) = \Res(r(((P_H)^\flat + W)_{\Sym}))$, with the
 same counts. By Theorem~\ref{thm:forgetting}(1), with $X := P$, $A := H$
@@ -1447,21 +1440,15 @@ trivial.
 
 Let $\varepsilon$ be an accepted staged interaction all of whose residual
 instances $v$ have trivial groups $\Aut(\delta_{\kappa(v)})$, and $\Delta$
-its expansion. Then $\Aut(\varepsilon) \cong \Aut(\Delta)$. Expansion
-carries automorphisms of $\varepsilon$ to automorphisms of $\Delta$, and an
-automorphism that becomes the identity fixes every instance of
-$\varepsilon$, so the map is injective. Conversely, let $\psi \in
-\Aut(\Delta)$. Neither $T$ nor $R$ has a literal on $H$, so the links of
-$\Delta$ on $H$ are those inside the copies of the $\delta_{\kappa(v)}$,
-each of which is connected; so the blocks of $\Delta$ on $H$ are the copies.
-$\psi$ keeps the clause of each instance and the links on $H$, so it
-carries each copy onto a copy, of the same class since representatives of
-distinct classes are not isomorphic, and by the only isomorphism between
-them, as the groups are trivial. So $\psi$ maps each unlinked occurrence of
-a copy to the corresponding occurrence of its image copy, and it is the
-expansion of the automorphism of $\varepsilon$ that permutes the residual
-instances as $\psi$ permutes the copies and acts on the instances of $T$
-as $\psi$ does.
+its expansion. Then $\Aut(\varepsilon) \cong \Aut(\Delta)$. Indeed, let $Y$
+be the skeletal presentation of $P^{\cp}_H$ with the representatives
+$\delta_\kappa$; by Lemma~\ref{plain:values-decide}(4), $\varepsilon$ is an
+interaction over $Y^\flat + T$, with the same automorphisms. An automorphism
+of $\varepsilon$ over $Y + T$ has identities at the residual instances,
+whose groups are trivial, so it is one over $Y^\flat + T$; and expansion is
+fully faithful, by the staging theorem with $X := P^{\cp}$, $A := H$ and $W
+:= T$, which is free of $H$, so that $\Aut_{Y + T}(\varepsilon) \cong
+\Aut(\Delta)$ (Appendix~\ref{app:proofs-context}, (E2)).
 
 Now compare the weights over a plain residual $C$. A staged class whose
 interaction contains an instance of a clause $\emptyconf$ of $R$ is that
