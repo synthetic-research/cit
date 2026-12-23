@@ -162,9 +162,18 @@ and $\Fset$ do, so is the series of a mix net.
 % TranscendentalSyntax.ProofNets.IsProofNet.proofLinking; for the linkings of proofs,
 % with the mix rule when the focus accepts sums,
 % TranscendentalSyntax.ProofNets.ProofLinking.linkingSeries_mem_points and
-% Contraction.AtOne.linkingSeries_mem_uniformPoints; the theorem of Fleury
-% and Retoré, which the proof cites for mix nets, is not in Lean, so the
-% clause for mix nets is by hand only, at main f3ba9872
+% Contraction.AtOne.linkingSeries_mem_uniformPoints, at main f3ba9872; and for
+% every mix net, when the focus accepts sums, through Fleury and Retor\'e's
+% theorem, which the proof cites,
+% TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints and
+% TranscendentalSyntax.ProofNets.IsMixNet.proofLinking, and at Ffin, FGoI and
+% Fset, which accept sums, Contraction.AtOne.finAccepts_acceptsSums,
+% Contraction.AtOne.goiAccepts_acceptsSums,
+% Contraction.AtOne.setAccepts_acceptsSums,
+% TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts,
+% TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts and
+% TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts,
+% at main c907da17
 
 The proof (Appendix~\ref{app:nets-uniform}) follows a proof of the
 formula: an axiom gives a wire, a point of $A^* \tm A$, as the points of
