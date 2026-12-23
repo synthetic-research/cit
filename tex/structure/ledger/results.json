@@ -6112,8 +6112,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1415,
-     "end_line": 1470
+     "line": 1429,
+     "end_line": 1484
     }
    ],
    "cites": [
@@ -6273,8 +6273,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1481,
-     "end_line": 1514
+     "line": 1495,
+     "end_line": 1528
     }
    ],
    "cites": [
@@ -6387,8 +6387,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2472,
-     "end_line": 2538
+     "line": 2486,
+     "end_line": 2552
     }
    ],
    "cites": [
@@ -6450,13 +6450,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1861,
-     "end_line": 1880
+     "line": 1875,
+     "end_line": 1894
     },
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2079,
-     "end_line": 2106
+     "line": 2093,
+     "end_line": 2120
     }
    ],
    "cites": [
@@ -6502,8 +6502,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2572,
-     "end_line": 2613
+     "line": 2586,
+     "end_line": 2627
     }
    ],
    "cites": [
@@ -8990,7 +8990,7 @@
     {
      "file": "sections/app-proofs-plain.tex",
      "line": 774,
-     "end_line": 841
+     "end_line": 847
     }
    ],
    "cites": [
@@ -9008,7 +9008,7 @@
     "plain:prop-plain-complete"
    ],
    "fingerprint": "91fe4f99fdd4e074",
-   "proof_fingerprint": "9afb262f2322bfce",
+   "proof_fingerprint": "b89a6cd5b863a4c3",
    "statement": "Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $W$ a context for\n$H$ for which there are symbols outside $H$, fresh for $X$, for $Y$ and\nfor $W$, as many as $\\Gad((W^\\circ)^\\flat)$ needs with $S := \\emptyset$.\n\\begin{enumerate}\n\\item If $\\Res((X + T)_{\\Sym}) = \\Res((Y + T)_{\\Sym})$ for every plain\n  context $T$, then $\\Res((X + W)_{\\Sym}) = \\Res((Y + W)_{\\Sym})$.\n\\item Suppose that the groups of $W$ are trivial and that there is one\n  more such symbol. If $(X + T)_{\\Sym}$ and $(Y + T)_{\\Sym}$ have the same\n  counts, refined by degree, for every plain context $T$, then so do\n  $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$.\n\\end{enumerate}",
    "checks": []
   },
@@ -9020,8 +9020,8 @@
    "title": "Unfolding free groups",
    "label": "plain:prop-semiregular-contexts",
    "file": "sections/app-proofs-plain.tex",
-   "line": 868,
-   "end_line": 884,
+   "line": 874,
+   "end_line": 890,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9030,8 +9030,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 887,
-     "end_line": 958
+     "line": 893,
+     "end_line": 964
     }
    ],
    "cites": [],
@@ -9052,8 +9052,8 @@
    "title": "Contexts with free groups",
    "label": "plain:cor-semiregular-contexts",
    "file": "sections/app-proofs-plain.tex",
-   "line": 960,
-   "end_line": 978,
+   "line": 966,
+   "end_line": 984,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9062,8 +9062,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 981,
-     "end_line": 1003
+     "line": 987,
+     "end_line": 1011
     }
    ],
    "cites": [
@@ -9077,7 +9077,7 @@
     "plain:prop-plain-complete"
    ],
    "fingerprint": "f6ec20430ff4e8a2",
-   "proof_fingerprint": "3073196f83f28f1b",
+   "proof_fingerprint": "bee5513db8a37d3a",
    "statement": "Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $\\gamma$ a\ncompletion. Let $W$ be a context for $H$ whose framed images are\nsemiregular, and suppose that there are symbols outside $H$, fresh for $X$,\nfor $Y$ and for $W$, as many as the block gadgets of $W$ need. If\n$(X + T)^\\gamma_{\\Sym}$ and $(Y + T)^\\gamma_{\\Sym}$ have the same counts,\nrefined by degree, for every context $T$ for $H$ whose groups are trivial,\nthen so do $(X + W)^\\gamma_{\\Sym}$ and $(Y + W)^\\gamma_{\\Sym}$. Under\nstructural maximality, plain contexts $T$ suffice when there are, besides,\nsymbols outside $H$, fresh for $X$, for $Y$ and for the programme $W'$ of\nProposition~\\ref{plain:prop-semiregular-contexts} that these block gadgets\nbuild from $W$, as many as $\\Gad((W'^\\circ)^\\flat)$ needs with\n$S := \\emptyset$, and one more;\nunder completeness they suffice when the lists of $W$ are labelled by\nthemselves and, besides, every index of $W$ whose framed image is trivial\nhas the degree $1$ or there is one more fresh symbol\n(Proposition~\\ref{plain:prop-plain-complete}).",
    "checks": []
   },
@@ -9089,8 +9089,8 @@
    "title": "Plain contexts under completeness",
    "label": "plain:prop-plain-complete",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1010,
-   "end_line": 1025,
+   "line": 1018,
+   "end_line": 1033,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9099,8 +9099,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1028,
-     "end_line": 1059
+     "line": 1036,
+     "end_line": 1073
     }
    ],
    "cites": [
@@ -9112,7 +9112,7 @@
     "plain:cor-semiregular-contexts"
    ],
    "fingerprint": "11d6284776dbe6f5",
-   "proof_fingerprint": "259122106d728812",
+   "proof_fingerprint": "0b38406fbdc0aed2",
    "statement": "Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $W$ a context for\n$H$ whose framed images are semiregular and whose lists are labelled by\nthemselves, with symbols outside $H$, fresh for $X$, for $Y$ and for $W$,\nas many as the block gadgets of $W$ need. Suppose also that\n\\begin{enumerate}\n\\item[\\textup{(a)}] every index of $W$ whose framed image is trivial has\n  the degree $1$, or\n\\item[\\textup{(b)}] there is one more symbol, fresh for $X$, for $Y$ and for\n  $W$, and distinct from those of the block gadgets.\n\\end{enumerate}\nIf $(X + T)^{\\cp}_{\\Sym}$ and $(Y + T)^{\\cp}_{\\Sym}$ have the same counts,\nrefined by degree, for every plain context $T$ for $H$, then so do\n$(X + W)^{\\cp}_{\\Sym}$ and $(Y + W)^{\\cp}_{\\Sym}$.",
    "checks": []
   },
@@ -9124,8 +9124,8 @@
    "title": "Readings on a triangle and a hexagon",
    "label": "plain:lem-readings-hexagon",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1112,
-   "end_line": 1124,
+   "line": 1126,
+   "end_line": 1138,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9134,8 +9134,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1127,
-     "end_line": 1193
+     "line": 1141,
+     "end_line": 1207
     }
    ],
    "cites": [
@@ -9160,8 +9160,8 @@
    "title": "Twists generate on a triangle and a hexagon",
    "label": "plain:thm-twists-generate",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1195,
-   "end_line": 1211,
+   "line": 1209,
+   "end_line": 1225,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9170,8 +9170,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1214,
-     "end_line": 1251
+     "line": 1228,
+     "end_line": 1265
     }
    ],
    "cites": [
@@ -9195,8 +9195,8 @@
    "title": "One instance does not suffice",
    "label": "plain:ex-one-instance",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1257,
-   "end_line": 1282,
+   "line": 1271,
+   "end_line": 1296,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9222,8 +9222,8 @@
    "title": "What plain contexts decide on a triangle and a hexagon",
    "label": "plain:cor-twists-decide",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1290,
-   "end_line": 1307,
+   "line": 1304,
+   "end_line": 1321,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9232,8 +9232,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1310,
-     "end_line": 1380
+     "line": 1324,
+     "end_line": 1394
     }
    ],
    "cites": [
@@ -9257,8 +9257,8 @@
    "title": "Probes",
    "label": "lem:probes",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1495,
-   "end_line": 1514,
+   "line": 1509,
+   "end_line": 1528,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9267,8 +9267,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1517,
-     "end_line": 1535
+     "line": 1531,
+     "end_line": 1549
     }
    ],
    "cites": [
@@ -9295,8 +9295,8 @@
    "title": "Counts",
    "label": "thm:C1",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1537,
-   "end_line": 1546,
+   "line": 1551,
+   "end_line": 1560,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9305,8 +9305,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1549,
-     "end_line": 1596
+     "line": 1563,
+     "end_line": 1610
     }
    ],
    "cites": [
@@ -9334,8 +9334,8 @@
    "title": "Plain residuals, with or without stubs",
    "label": "thm:C1prime",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1598,
-   "end_line": 1613,
+   "line": 1612,
+   "end_line": 1627,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9344,8 +9344,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1616,
-     "end_line": 1639
+     "line": 1630,
+     "end_line": 1653
     }
    ],
    "cites": [
@@ -9373,8 +9373,8 @@
    "title": "Counts without finiteness",
    "label": "thm:C1star",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1656,
-   "end_line": 1676,
+   "line": 1670,
+   "end_line": 1690,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9383,8 +9383,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1679,
-     "end_line": 1742
+     "line": 1693,
+     "end_line": 1756
     }
    ],
    "cites": [
@@ -9412,8 +9412,8 @@
    "title": "One-sided contexts",
    "label": "rem:C2",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1744,
-   "end_line": 1761,
+   "line": 1758,
+   "end_line": 1775,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9422,8 +9422,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1764,
-     "end_line": 1791
+     "line": 1778,
+     "end_line": 1805
     }
    ],
    "cites": [],
@@ -9442,8 +9442,8 @@
    "title": "Uncut interactions",
    "label": "lem:uncut",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1872,
-   "end_line": 1880,
+   "line": 1886,
+   "end_line": 1894,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9452,8 +9452,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1883,
-     "end_line": 1914
+     "line": 1897,
+     "end_line": 1928
     }
    ],
    "cites": [
@@ -9480,8 +9480,8 @@
    "title": "Passages",
    "label": "lem:passages",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1921,
-   "end_line": 1933,
+   "line": 1935,
+   "end_line": 1947,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9490,8 +9490,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 1936,
-     "end_line": 1960
+     "line": 1950,
+     "end_line": 1974
     }
    ],
    "cites": [
@@ -9516,8 +9516,8 @@
    "title": "Generic probes",
    "label": "lem:generic-probes",
    "file": "sections/app-proofs-plain.tex",
-   "line": 1994,
-   "end_line": 2005,
+   "line": 2008,
+   "end_line": 2019,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9526,8 +9526,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2008,
-     "end_line": 2077
+     "line": 2022,
+     "end_line": 2091
     }
    ],
    "cites": [
@@ -9556,8 +9556,8 @@
    "title": "Equal arguments are not enough",
    "label": "ex:equal-arguments",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2108,
-   "end_line": 2129,
+   "line": 2122,
+   "end_line": 2143,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9583,8 +9583,8 @@
    "title": "Stubs execute every public link",
    "label": "rem:stubs-every-link",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2133,
-   "end_line": 2142,
+   "line": 2147,
+   "end_line": 2156,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9611,8 +9611,8 @@
    "title": "Transparency with stubs",
    "label": "prop:stubs-transparent",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2145,
-   "end_line": 2156,
+   "line": 2159,
+   "end_line": 2170,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9621,8 +9621,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2159,
-     "end_line": 2196
+     "line": 2173,
+     "end_line": 2210
     }
    ],
    "cites": [
@@ -9650,8 +9650,8 @@
    "title": "A dead link with a twin",
    "label": "prop:twin",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2199,
-   "end_line": 2214,
+   "line": 2213,
+   "end_line": 2228,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9660,8 +9660,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2217,
-     "end_line": 2255
+     "line": 2231,
+     "end_line": 2269
     }
    ],
    "cites": [
@@ -9688,8 +9688,8 @@
    "title": "Transparency is undecidable",
    "label": "thm:transparency-undecidable",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2266,
-   "end_line": 2283,
+   "line": 2280,
+   "end_line": 2297,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9698,8 +9698,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2287,
-     "end_line": 2354
+     "line": 2301,
+     "end_line": 2368
     }
    ],
    "cites": [
@@ -9722,8 +9722,8 @@
    "title": null,
    "label": "q:public-links",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2356,
-   "end_line": 2369,
+   "line": 2370,
+   "end_line": 2383,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
@@ -9750,8 +9750,8 @@
    "title": "Signs",
    "label": "lem:signs",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2377,
-   "end_line": 2380,
+   "line": 2391,
+   "end_line": 2394,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9760,8 +9760,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2383,
-     "end_line": 2395
+     "line": 2397,
+     "end_line": 2409
     }
    ],
    "cites": [],
@@ -9780,8 +9780,8 @@
    "title": "One link",
    "label": "lem:one-link",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2405,
-   "end_line": 2415,
+   "line": 2419,
+   "end_line": 2429,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9790,8 +9790,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2418,
-     "end_line": 2428
+     "line": 2432,
+     "end_line": 2442
     }
    ],
    "cites": [],
@@ -9810,8 +9810,8 @@
    "title": null,
    "label": "prop:variables",
    "file": "sections/app-proofs-plain.tex",
-   "line": 2616,
-   "end_line": 2630,
+   "line": 2630,
+   "end_line": 2644,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -9820,8 +9820,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 2633,
-     "end_line": 2646
+     "line": 2647,
+     "end_line": 2660
     }
    ],
    "cites": [
@@ -11697,8 +11697,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1382,
-   "end_line": 1397,
+   "line": 1396,
+   "end_line": 1411,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "open",
@@ -11709,8 +11709,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1850,
-   "end_line": 1858,
+   "line": 1864,
+   "end_line": 1872,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
@@ -11721,8 +11721,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 2648,
-   "end_line": 2656,
+   "line": 2662,
+   "end_line": 2670,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",

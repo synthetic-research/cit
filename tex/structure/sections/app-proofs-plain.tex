@@ -818,11 +818,15 @@ $Y$ of that proof, built with the marked lists, is $\Gad^\sharp(W)$
 itself, and Theorem~\ref{thm:stubs} is not needed; pairing, merging, solvability and
 completeness do not read the markers, and merging drops them with the
 literals on the $h_C$; and isomorphisms, which keep the index of each
-instance of $\Gad^\sharp(W)$, carry each marker to itself. So the classes of
-$(X + W)_{\Sym}$ over a labelled list $R$ correspond one to one to the
-classes of $(X + \Gad^\sharp(W))_{\Sym}$ whose residual is a variant of $R$
-followed by markers. These markers are one constant $h_C$ for each instance
-of an index with the list $N_C$, and one term $h_\sharp(\nu(n))$ for each
+instance of $\Gad^\sharp(W)$, carry each marker to itself. The values and
+labels of a residual of $X + W$ have only symbols that $X$ or $W$ uses, so
+$(X + W)_{\Sym}$ has no class over a list in which $h_\sharp$ or some
+$h_C$ occurs, and likewise for $Y$. Let $R$ be a labelled list in which
+none of these symbols occurs. The classes of $(X + W)_{\Sym}$ over $R$
+correspond one to one to the classes of $(X + \Gad^\sharp(W))_{\Sym}$ whose
+residual is a variant of $R$ followed by markers. These markers are one
+constant $h_C$ for each instance of an index with the list $N_C$, and one
+term $h_\sharp(\nu(n))$ for each
 instance of an index of degree $n$ with the list $V_C$; they determine the
 numbers $k_C$ and $l_n$ of these instances, as $h_\sharp$ and the $h_C$
 occur in no value or label of $X$ or of $W$, $\nu$ is injective, and a
@@ -833,9 +837,11 @@ $\Gad^\sharp(W)$ plus
   s(k, l) := \sum_C k_C (n_C - 2) + \sum_n l_n (n - 1).
 \end{leftdisplay}
 So the number of classes of $(X + W)_{\Sym}$ of degree $d$ over $R$ is the
-sum, over the families $(k, l)$, of the numbers of classes of
+sum, over the families $(k, l)$ of natural numbers with finitely many
+nonzero terms, of the numbers of classes of
 $(X + \Gad^\sharp(W))_{\Sym}$ of degree $d - s(k, l)$ over $R$ followed by
-the markers of $(k, l)$, and likewise for $Y$. The literals of
+the markers of $(k, l)$, where a number of classes of a degree below $1$
+is $0$, and likewise for $Y$. The literals of
 $\Gad^\sharp(W)$ are those of $\Gad(W)$, so it is a plain context, and the
 hypothesis at $T := \Gad^\sharp(W)$ equates the terms, hence the sums.
 \end{proof}
@@ -990,12 +996,14 @@ residual of $X + W$ or of $Y + W$ contains none of them, and the blocks of
 a residual beside $W'$ give the family $(n_j)_j$, as each $j \in J$ has
 symbols of its own. The correspondence of the proposition changes the
 degree by $|G_j| - n(j)$ for each instance of $j$. So the number of classes
-of $(X + W)^\gamma_{\Sym}$ of degree $d$ over a list $R$ is the sum, over
-the families $(n_j)_j$, of the numbers of classes of
+of $(X + W)^\gamma_{\Sym}$ of degree $d$ over a list $R$ in which none of
+these symbols occurs is the sum, over the families $(n_j)_j$ of natural
+numbers with finitely many nonzero terms, of the numbers of classes of
 $(X + W')^\gamma_{\Sym}$ of degree $d + \sum_j n_j (|G_j| - n(j))$ over $R$
-followed by the blocks, and likewise for $Y$; the terms agree by
-hypothesis, hence the sums. The hypothesis served only at $T := W'$,
-a context for $H$ with trivial groups. Under structural maximality,
+followed by the blocks, where a number of classes of a degree below $1$ is
+$0$, and likewise for $Y$; over any other list both numbers are $0$. The
+terms agree by hypothesis, hence the sums. The hypothesis served only at
+$T := W'$, a context for $H$ with trivial groups. Under structural maximality,
 Corollary~\ref{cor:plain-contexts}(2), applied to $W'$ with the further
 symbols, gives equal counts, refined by degree, beside $W'$ from plain
 contexts. Under completeness, Proposition~\ref{plain:prop-plain-complete}
@@ -1050,10 +1058,16 @@ agree degree by degree. Under (b) the markers of a class are one term
 $h_\sharp(\nu(n'))$ for each of its instances of degree $n'$, and they
 determine the numbers $l_{n'}$ of these instances, as $h_\sharp$ occurs in
 no value or label of $X$ or of $W'$ and $\nu$ is injective. So the number
-of classes of $(X + W')^{\cp}_{\Sym}$ of degree $d$ over a list $R$ is the
-sum, over the families $(l_{n'})_{n'}$, of the numbers of classes of
-$(X + T)^{\cp}_{\Sym}$ of degree $d - \sum_{n'} l_{n'} (n' - 1)$ over $R$
-followed by these markers, and likewise for $Y$. In both cases $T$ is a
+of classes of $(X + W')^{\cp}_{\Sym}$ of degree $d$ over a list $R$ in
+which $h_\sharp$ does not occur is the sum, over the families
+$(l_{n'})_{n'}$ of natural numbers with finitely many nonzero terms, of the
+numbers of classes of $(X + T)^{\cp}_{\Sym}$ of degree
+$d - \sum_{n'} l_{n'} (n' - 1)$ over $R$ followed by these markers, where a
+number of classes of a degree below $1$ is $0$, and likewise for $Y$. Over
+a list in which $h_\sharp$ occurs, neither $(X + W')^{\cp}_{\Sym}$ nor
+$(Y + W')^{\cp}_{\Sym}$ has a class, as $h_\sharp$ is fresh for $X$, for
+$Y$ and for $W'$, and the values and labels of a residual have only
+symbols that the programmes executed use. In both cases $T$ is a
 plain context for $H$, as its literals are those of $W'$, and the
 hypothesis at $T$ equates the terms, hence the sums.
 \end{proof}
