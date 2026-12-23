@@ -451,10 +451,10 @@ mix rule, if the focus accepts sums. In `UniformNets.lean`, this lemma gives the
 of Danos and Regnier's theorem (`isProofNet_of_proofLinking`), which `ProofLinking.isProofNet` in
 `ProofNets/NetsOfProofs.lean` also proves directly. For a proof net, the required
 proof without mix is supplied by `IsProofNet.proofLinking` in `ProofNets/Sequentialization.lean`,
-and `IsProofNet.linkingSeries_mem_uniformPoints` in `UniformProofNets.lean` states the lemma for
+and `IsProofNet.linkingSeries_mem_uniformPoints` in `NetPoints.lean` states the lemma for
 proof nets. For a mix net, Fleury and Retoré's theorem (`IsMixNet.proofLinking` in
 `ProofNets/MixNets.lean`, from the cherry lemma) supplies the proof with mix, and
-`IsMixNet.linkingSeries_mem_uniformPoints` in `UniformProofNets.lean` states the lemma for mix
+`IsMixNet.linkingSeries_mem_uniformPoints` in `NetPoints.lean` states the lemma for mix
 nets. -/
 theorem linkingSeries_mem_uniformPoints {mix : Bool} (hq : mix = true → AcceptsSums q)
     {C : Set (Interpretation Atom Sym)} (hC : C ⊆ tightInterpretations o) {F : Formula Sym}

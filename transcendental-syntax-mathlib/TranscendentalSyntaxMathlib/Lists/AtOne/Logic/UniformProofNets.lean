@@ -1,8 +1,7 @@
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NetPoints
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformNets
-import TranscendentalSyntaxMathlib.ProofNets.MixNets
 import TranscendentalSyntaxMathlib.ProofNets.NetsOfProofs
 import TranscendentalSyntaxMathlib.ProofNets.ParInversion
-import TranscendentalSyntaxMathlib.ProofNets.Sequentialization
 
 /-!
 # Proof nets and uniform points
@@ -12,16 +11,10 @@ semantics of Paper III (Logic) at main 5b57eef5. With Danos and Regnier's theore
 (`isProofNet_iff_proofLinking` in `NetsOfProofs`, which `ProofNets/` proves combinatorially), the
 proof nets of a formula with distinct leaves are the linkings of its proofs without mix, and the
 results of `UniformProofs` and `UniformNets` on the linkings of proofs hold for all proof nets.
-With Fleury and Retoré's theorem (`IsMixNet.proofLinking` in `MixNets`), Lemma 5.3 holds for mix
-nets too.
+Lemma 5.3 (LOG-048) for proof nets, by sequentialization, and for mix nets, by Fleury and
+Retoré's theorem, is in `NetPoints` (`IsProofNet.linkingSeries_mem_uniformPoints`,
+`IsMixNet.linkingSeries_mem_uniformPoints`); the results below use it for proof nets.
 
-* **Proof nets and mix nets are uniform** (`IsProofNet.linkingSeries_mem_uniformPoints`,
-  `IsMixNet.linkingSeries_mem_uniformPoints`): Lemma 5.3 (LOG-048) for proof nets, at every focus
-  and for every class of interpretations by tight types; `UniformProofs` proves it for the linkings
-  of proofs. The lemma's clause for mix nets (Paper III (Logic) at main 1bc4e5e9), at every focus
-  that accepts sums, follows from Fleury and Retoré's theorem (`IsMixNet.proofLinking` in
-  `MixNets`), for tight types as well. `Foci` applies it at `F_fin`, `F_GoI` and `F_set`, which
-  accept sums.
 * **Tight types at F_rec, for a formula** (`uniformPoints_tight_eq`): the theorem (LOG-154, being
   placed in Paper III (Logic) Section 5.6) for a formula with distinct leaves, with `c_0 = n` other
   than the record mark `m`: its uniform points at `F_rec` in the tight interpretations are exactly
@@ -54,11 +47,10 @@ nets too.
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`); `Term.vars`
 (from `Interactions.Renaming`). Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves` (from `Switchings`); `IsProofNet`, `ProofLinking`,
-`Sequent.DistinctLeaves`, `Sequent.DistinctLeaves.perm`, `IsLinking`, `IsMixNet` (from
-`Linkings`); `Sequent.par`, `Sequent.distinctLeaves_par`, `ProofLinking.sequentPar_iff`,
-`ProofLinking.exchange_iff` (from `ParInversion`); `AcceptsSums`, `linkingSeries`,
-`linkingSeries_mem_uniformPoints` (from `UniformProofs`); `IsProofNet.proofLinking` (from
-`Sequentialization`); `IsMixNet.proofLinking` (from `MixNets`); `isProofNet_iff_proofLinking`
+`Sequent.DistinctLeaves`, `Sequent.DistinctLeaves.perm`, `IsLinking` (from `Linkings`);
+`Sequent.par`, `Sequent.distinctLeaves_par`, `ProofLinking.sequentPar_iff`,
+`ProofLinking.exchange_iff` (from `ParInversion`); `linkingSeries` (from `UniformProofs`);
+`IsProofNet.linkingSeries_mem_uniformPoints` (from `NetPoints`); `isProofNet_iff_proofLinking`
 (from `NetsOfProofs`); `isProofNet_tight`, `isProofNet_twoInterpretations` (from `UniformNets`);
 `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints`, `points_leaf_pos`,
 `points_leaf_neg` (from `Interpretations`); `subset_closureOn`, `Series.liesOn_zero` (from
@@ -77,36 +69,7 @@ universe u v
 
 variable {Sym : Type u} [DecidableEq Sym] {Atom : Type v}
 
-/-! ## Proof nets and mix nets are uniform points -/
-
-/-- **Proof nets are uniform** (Paper III (Logic) at main 5b57eef5, Lemma 5.3 (LOG-048)), for
-proof nets, tight types and every focus: the series of a proof net of `F` is a uniform point of
-`F` for every class of interpretations by tight types. `linkingSeries_mem_uniformPoints` proves
-it for the linking of a proof; sequentialization gives the proof. -/
-theorem _root_.TranscendentalSyntax.ProofNets.IsProofNet.linkingSeries_mem_uniformPoints
-    {q : Series Sym → Prop} {o : Sym} {atom : Sym → Atom} {s : Sym → Sign}
-    {C : Set (Interpretation Atom Sym)} (hC : C ⊆ tightInterpretations o) {F : Formula Sym}
-    {L : Finset (Sym × Sym)} (h : IsProofNet atom s F L) :
-    linkingSeries L ∈ uniformPoints q o atom s C F :=
-  Contraction.AtOne.linkingSeries_mem_uniformPoints (mix := false) (fun h => nomatch h) hC h.1
-    h.proofLinking
-
-/-- **Mix nets are uniform** (Paper III (Logic) at main 1bc4e5e9, Lemma 5.3 (LOG-048), its second
-sentence: Section 5, the paragraph "Uniform points", before Section 5.1), for tight types and every
-focus that accepts sums: the series of a mix net of `F` is a uniform point of `F` for every class
-of interpretations by tight types. Fleury and Retoré's theorem (`IsMixNet.proofLinking`) gives a
-proof with mix, to which `linkingSeries_mem_uniformPoints` applies. As for proof nets, the lemma
-is stated here for tight types, where the paper states it for interval types, hence for tight
-types. That `F_fin`, `F_GoI` and `F_set` accept sums, as the paper notes, is proved in `Foci`
-(`finAccepts_acceptsSums`, `goiAccepts_acceptsSums`, `setAccepts_acceptsSums`), with this lemma
-at each of them. -/
-theorem _root_.TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints
-    {q : Series Sym → Prop} {o : Sym} {atom : Sym → Atom} {s : Sym → Sign}
-    {C : Set (Interpretation Atom Sym)} (hq : AcceptsSums q) (hC : C ⊆ tightInterpretations o)
-    {F : Formula Sym} {L : Finset (Sym × Sym)} (h : IsMixNet atom s F L) :
-    linkingSeries L ∈ uniformPoints q o atom s C F :=
-  Contraction.AtOne.linkingSeries_mem_uniformPoints (mix := true) (fun _ => hq) hC h.1
-    h.proofLinking
+/-! ## The uniform points at `F_rec` -/
 
 /-- **The uniform points at `F_rec` with tight types are the series of the proof nets**: for a
 formula with distinct leaves, the result "Tight types at F_rec" (LOG-154, being placed in Paper
