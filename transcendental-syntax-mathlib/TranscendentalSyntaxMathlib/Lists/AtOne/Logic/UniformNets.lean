@@ -55,7 +55,8 @@ two leaves of a pair meet at one wire, as every literal at a leaf in a clause of
 of the one link at that leaf (`LeafLink.eq_point`). In the other direction, every proof net
 gives a proof without mix (`IsProofNet.proofLinking` in `ProofNets/Sequentialization.lean`).
 Applying `linkingSeries_mem_uniformPoints` in `UniformProofs.lean` to that proof gives uniformity
-for tight types. This module states the direction from the two point memberships to a proof net.
+for tight types, which `NetPoints.lean` states (`IsProofNet.linkingSeries_mem_uniformPoints`).
+This module states the direction from the two point memberships to a proof net.
 `UniformProofNets.lean` states the converse and the corollary as an equivalence
 (`IsProofNet.mem_points_twoInterpretations`, `mem_points_twoInterpretations_iff`). That no
 single tight interpretation works for every formula is `not_forall_characterisesProofs` in
