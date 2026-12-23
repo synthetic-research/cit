@@ -6,7 +6,7 @@
 The calculus of Section~\ref{sec:calculus} reformulates the stellar
 resolution of Eng and Seiller \cite{EngSeiller2020,EngSeiller2022,Eng2023},
 which formalises the dynamics of Girard's transcendental syntax
-\cite{Girard2017TS1,Girard2016TS2}. The sources accept the interactions
+\cite{Girard2017TS1,Girard2016TS2}. Eng and Seiller accept the interactions
 that they call saturated, and they state that execution composes: part of
 a programme may be executed first, and the bracketing of three programmes
 does not matter. What is their acceptance semantics in our terms, and what
@@ -28,10 +28,10 @@ The part executes to a configuration that the execution of the whole does
 not contain: under structural maximality, whether a literal is required
 depends on the programme around it. Under completeness it depends only on
 the symbol of the literal; $\sy c^+$ is then required in both executions,
-and $X$ alone has no class. Structural maximality is the semantics of the
-sources, and the residual programme makes it compose
+and $X$ alone has no class. Structural maximality is the semantics of Eng
+and Seiller, and the residual programme makes it compose
 (Theorem~\ref{thm:staging}); this section compares it with completeness
-where the first stage hands on only plain residuals, as the sources do.
+where the first stage hands on only plain residuals, as Eng and Seiller do.
 
 Quotations keep their source's notation. In comparisons, a constellation is
 a plain programme, a star a clause, a ray an expression, a coloured ray a
@@ -50,7 +50,7 @@ linear realisability; this is not a proof of novelty.
 \subsection{Saturation is structural maximality}\label{sources:saturation}
 % ---------------------------------------------------------------------------
 
-Which interactions do the sources keep? ES2022 orders its diagrams, our
+Which interactions do Eng and Seiller keep? ES2022 orders its diagrams, our
 interactions over a plain programme: ``$\delta \sqsubseteq \delta'$ if there
 exists an isomorphism $\varphi$ from a graph $H \subseteq G_{\delta'}$ to
 $G_\delta$ such that $\delta = \delta' \circ \varphi$. A maximal
@@ -158,7 +158,7 @@ Section~\ref{sec:polynomial} makes execution polynomial.
 \label{sec:maximality}
 % ---------------------------------------------------------------------------
 
-The sources feed back plain residuals. When does that still work under
+Eng and Seiller feed back plain residuals. When does that still work under
 their completion, and what changes from completeness? In this subsection
 both stages are under structural maximality on one set of symbols $A$. As
 in Section~\ref{sec:plain}, $P$ is executed first and $Q$ is the rest;
@@ -594,17 +594,17 @@ leaves unlinked, and the supplement gives a programme with no rest, $Q =
 \cite[\S1]{MaximalitySupplement}.
 % status: by hand, proof in the supplement
 
-So under the sources' completion, plain staging by parts is faithful on
+So under Eng and Seiller's completion, plain staging by parts is faithful on
 sets under three irredundant conditions, and on counts when rigidity, which
-finiteness gives, holds as well. The premises that the sources print are of
-another kind.
+finiteness gives, holds as well. The premises that ES2022 and Eng's thesis
+print are of another kind.
 
 % ---------------------------------------------------------------------------
-\subsection{The compositional statements of the sources}%
+\subsection{The compositional statements of Eng and Seiller}%
 \label{sec:related-stellar}
 % ---------------------------------------------------------------------------
 
-Which compositional statements of the sources fail as printed? Under their
+Which compositional statements of Eng and Seiller fail as printed? Under their
 execution, structural maximality, each of the following fails on a plain
 programme that meets its premise as the companion note reads it, and Lean
 proves a failure of each \cite{SourcesNote}: ES2022's partial pre-execution
@@ -784,7 +784,7 @@ once the groups are forgotten (Theorem~\ref{thm:forgetting}).
 % Not consulted: the published version of Etalle--Gabbrielli. Wo is cited
 % in its revision of 24 November 2026.
 
-So the sources' completion is the first obstacle: structural maximality
+So Eng and Seiller's completion is the first obstacle: structural maximality
 decides requirement relative to the programme at hand, so a part cannot
 know what the whole will require, and feeding back plain residuals
 composes only under conditions that the printed premises do not state.

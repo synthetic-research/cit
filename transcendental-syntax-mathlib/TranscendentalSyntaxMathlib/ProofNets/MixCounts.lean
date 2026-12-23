@@ -23,6 +23,8 @@ uses the mix rule.
   induction on the proof; at a tensor, the two premises' graphs are connected and share the merged
   root block. This is the half of the soundness of Danos and Regnier's criterion that the count
   needs; the other half, that no switching has a cycle, holds for mix nets by definition.
+  `NetsOfProofs.lean` proves that other half for every proof, with or without mix, on the same
+  switchings of sequents (`ProofLinking.blocksAcyclic`).
 * **Mix nets and proof nets** (`IsMixNet.isProofNet_of_proofLinking`,
   `IsMixNet.pos_of_countedProofLinking`, `IsMixNet.exists_countedProofLinking`,
   `IsProofNet.countedProofLinking`): a mix net with a proof without mix is a proof net, so every

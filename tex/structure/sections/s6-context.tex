@@ -190,10 +190,11 @@ counts.
 % hand: the programme [c^+(x), d(x)] + [c^-(a)], alone and beside [c^-(b)],
 % proof in the paper
 
-These are the sources' two ways of reading an execution. ES2022's
-Definition~2.27 forms a set, while its p.~17 asks for indexed families
-\cite[Def.~2.27 and p.~17]{EngSeiller2022}, and the thesis counts classes:
-``$\mathrm{AEx}([X, +c(X)] + [-c(X)]) = [X]$ but % the sources' notation
+These are the two ways in which ES2022 and Eng's thesis read an
+execution. ES2022's Definition~2.27 forms a set, while its p.~17 asks for
+indexed families \cite[Def.~2.27 and p.~17]{EngSeiller2022}, and the
+thesis counts classes:
+``$\mathrm{AEx}([X, +c(X)] + [-c(X)]) = [X]$ but % the notation of Eng's thesis
 $\mathrm{AEx}([X, +c(X)] + [-c(X)] + [-c(X)]) = [X] + [X]$'' % the same
 \cite[\S52.3, p.~259]{Eng2023}. We state every result for the reading it
 covers.
@@ -225,11 +226,22 @@ groupoid weight. Neither the counts nor the weights determine the other.
 \begin{enumerate}
 \item The counts do not determine the weights, even on executions of plain
   programmes. Let $E_k := [\sy e^+, \dots, \sy e^+]$, with $k$ expressions.
-  On $\sy b$, the plain programmes $[\sy b^+, \sy b^-, \sy e^+]$ and
-  $\sum_{k \ge 1} E_k$ have the same counts: each execution has exactly one
-  class over the residual $E_k$, labelled by itself, for each $k \ge 1$, and
-  no other class. The groupoid weight of that class is $1/k$ in the first
-  and $1$ in the second.
+  Let $\nu(1) := \nil$ and $\nu(n + 1) := (\nil, \nu(n))$, ground terms
+  that differ for different $n$, and $c_{k,i} := (\nu(k), \nu(i))$, which
+  differ for different pairs $(k, i)$. Let $P$ be the plain programme
+  with, for each $k \ge 1$, the $k$ clauses
+  \begin{leftdisplay}
+    [\sy e^+, \sy b^+(c_{k,1})], \quad
+    [\sy b^-(c_{k,1}), \sy e^+, \sy b^+(c_{k,2})],
+    \quad \dots, \quad [\sy b^-(c_{k,k-1}), \sy e^+],
+  \end{leftdisplay}
+  the one clause $[\sy e^+]$ when $k = 1$; it uses only the symbols
+  $\sy b$, $\sy e$ and $\nil$. On $\sy b$, the plain programmes
+  $[\sy b^+, \sy b^-, \sy e^+]$ and $P$ have the same counts, refined by
+  degree: each execution has exactly one class over the residual $E_k$,
+  labelled by itself, for each $k \ge 1$, of degree $k$, and no other
+  class. The groupoid weight of that class is $1/k$ in the first and $1$ in
+  the second.
 \item The weight over a residual does not determine the count over it. For
   the plain programme
   $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d]$,
@@ -246,7 +258,9 @@ Part~(1) is the computation of Example~\ref{ex:abstract-group}, with the
 clause $[\sy b^+, \sy b^-, \sy e^+]$ in place of $[\sy c^+, \sy c^-]$: the
 classes are the cycles $\delta_k$ of Example~\ref{ex:symmetry}, each with
 the $k$ rotations as automorphisms, which permute the positions of its
-residual $E_k$ cyclically. Part~(2) is a calculation. Both are made in
+residual $E_k$ cyclically. Those of $P$ are paths through the $k$ clauses
+of one $k$, in order, with trivial groups. Part~(2) is a calculation. Both
+are made in
 Appendix~\ref{context:app-hierarchy}. In (2) the weights over
 $[\sy a, \sy d]$ agree, at $1$, and the counts do not; with the groups
 kept, $(X_{\sy b})_{\sy e}$ has one class over $[\sy a, \sy d]$, as
@@ -392,6 +406,9 @@ In the setting above:
   $\#((Y^\flat + W)_B) = \#((X + W)_{A \cup B})$ exactly when $q$ is
   injective over every $K$ for which $\Dir(K)$ is finite; at such a $K$
   where $q$ is not injective, $\St(K)$ has more elements than $\Dir(K)$.
+  Likewise, as $q$ keeps degrees, the two have the same counts, refined by
+  degree, exactly when $q$ is injective over every $K$ and every degree $n$
+  for which $\Dir(K)$ has finitely many classes of degree $n$.
 \item \emph{Rigidity.} $\rigpub{A}{B}$ holds for $X$ exactly when $q$ is
   injective for every $W$ free of $A$, and plain programmes $W$ free of $A$
   suffice to detect its failure. If the groups of $X$ are trivial, it holds
@@ -411,8 +428,8 @@ No finiteness is assumed for (1).
 % Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses,
 % at main 8438f77d; by hand: the general case, including clauses with groups
 % and requirements that are not presented, the counts from injectivity over
-% the residuals with finitely many direct classes, and the necessity of
-% rigid_pub(A, B), proof in the paper
+% the residuals with finitely many direct classes, summed over degrees and
+% degree by degree, and the necessity of rigid_pub(A, B), proof in the paper
 
 The proof (Appendix~\ref{context:app-forgetting}) rests on one
 factorisation. An isomorphism $(\phi, g)$ over $Y + W$ between two
@@ -595,7 +612,7 @@ $w(\delta)\, f(|\Aut(\delta)|)$; this is the sense in which the orders of
 the groups must be kept.
 
 \paragraph{Tests.}\label{sec:tests}
-The sources observe a programme by executing it against another, a test,
+Eng and Seiller observe a programme by executing it against another, a test,
 and reading whether the execution has finitely many classes, or exactly
 one \cite[Def.~5.1, p.~44]{EngSeiller2022}.
 
@@ -1569,7 +1586,7 @@ by the variables that its positions share, and the class of the holonomy
 in that group, not its cycle type, is needed
 (Proposition~\ref{prop:cycle-types}). We found no count-level substitution
 theorem for polynomials over groupoids whose groups are arbitrary, in the
-sources we read.
+works we read.
 
 \begin{corollary}[Factoring]\label{cor:factoring}
 Let $\gamma$ be a completion.
@@ -1672,7 +1689,8 @@ be a programme and $B$ a set of symbols.
 \begin{enumerate}
 \item $\Res((X + W)_B) = \Res((X' + W)_B)$.
 \item If $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
-  $\Aut_{\Rc}(L)$, then $(X + W)_B$ and $(X' + W)_B$ have the same counts.
+  $\Aut_{\Rc}(L)$, then $(X + W)_B$ and $(X' + W)_B$ have the same counts,
+  refined by degree.
 \item If $w / |G| = w' / |G'|$, then $(X + W)_B$ and $(X' + W)_B$ have the
   same weights. Under the hypothesis of (2), with both actions faithful,
   this condition is $w = w'$.
@@ -1882,18 +1900,10 @@ soon as one public symbol occurs in no residual. Neither groundness nor
 semiregularity is needed for modules with no private symbol, the same
 requirement and finitely many classes, all over one list, labelled by
 itself, whose values are literals with one sign for each symbol and which
-has one variable component: there too plain contexts see the whole
+has one variable component, when infinitely many symbols do not occur in
+the list: there too plain contexts see the whole
 character (Theorem~\ref{context:thm-support-twists}, with modules read as
-after Theorem~\ref{context:thm-groups-see-more}). On a list split into two
-parts with abelian groups, when the linked closures differ only in
-finitely many objects over the whole list and have objects over each part,
-infinitely many over one, contexts see these objects only through the
-average of their character over the generators of the cyclic subgroups
-that its two components generate; under the conditions of
-Theorem~\ref{context:thm-split-lists}(2), the probes below read this
-average part by part, without semiregularity, as sums of two probes, one
-on each part; it suffices that these sums have no shape with an infinite
-term (Proposition~\ref{context:prop-finite-probes}).
+after Theorem~\ref{context:thm-groups-see-more}).
 
 The proof (Appendix~\ref{context:app-full-counts}) follows one plan for
 the three parts. Under completeness the labels at literal positions decide
@@ -1944,26 +1954,6 @@ so the occurrences linked to one instance all lie on orbits of one length,
 the length of the cycle of that instance; the group of a probe acts inside
 its one instance, and may move the positions of $K$ on orbits of several
 lengths, as $\langle (1, 1) \rangle$ does on a triangle and a $9$-cycle.
-On a list split into two parts $K_1$ and $K_2$, when an element $y_i$ acts
-semiregularly on $K_i$, its wheel $W^{K_i, y_i}$ makes up for it: by the
-proof of Lemma~\ref{context:lem-readings}, the instances of a wheel in a
-shape over its target form one ring that presents $K_i$ once, and
-collapsing the ring to one instance of the probe $T^{K_i, 1}$, the dual at
-each position going to the dual at that position, keeps the slots, their
-lists and their links, as the equations of the ring only rename variables,
-and expanding the probe back into a ring reverses it; so the sum of the
-wheels of $y_1$ and $y_2$, built with distinct symbols, has a shape over
-its target with an infinite term exactly when $T^{K_1, 1} + T^{K_2, 1}$
-has one over its own, as whether a term is infinite depends only on the
-lists of the slots. Without semiregularity there is no such wheel: on two
-parts each made of a triangle and a $9$-cycle, a sum of two probes
-separates two modules that the plain contexts of
-Theorems~\ref{context:thm-split-plain}(2)
-and~\ref{context:thm-leaf-contexts} do not, and whether any context with
-trivial groups separates them is open
-(Example~\ref{context:ex-two-components}); when each part is a single
-variable component, contexts with trivial groups see the average whatever
-the actions (Theorem~\ref{context:thm-connected}).
 
 \paragraph{Contexts with groups.}
 In Theorem~\ref{thm:full-counts}, plain contexts see everything that
@@ -2151,7 +2141,8 @@ equality at the elements that generate semiregular subgroups, which this
 example shows is not sufficient. Here the values are ground, so
 Theorem~\ref{thm:full-counts}(2) already says that plain contexts see the
 whole character. Contexts whose framed images are semiregular see no more
-than contexts with trivial groups: such a context unfolds into one with
+than contexts with trivial groups, when enough symbols are fresh for the
+block gadgets that unfold them: such a context unfolds into one with
 trivial groups, each instance becoming a copy of its group whose shape the
 residual records (Corollary~\ref{plain:cor-semiregular-contexts}). The
 group $C$ of the probe of Theorem~\ref{context:thm-groups-see-more} is
@@ -2493,17 +2484,11 @@ $K$ that must be linked, and every automorphism of $K$ maps them onto
 themselves. Such contexts suffice: beside a context, the classes are those
 beside the same context with the requirement that its labels present,
 whose residual has no label in its requirement
-(Section~\ref{staging:context-requirement}). Counts may
-be infinite here, and we sum over the degrees: the \emph{total}
-\begin{leftdisplay}
-  \Phi_Z(K, S; y) := \sum_{n \ge 1} \chi N_Z(n, K, S; y) \in [0, \infty]
-\end{leftdisplay}
-is the number of the orbits of $N_S$ on the framed fibres of all degrees
-that $y \in H_S$ fixes. We say that $Z$ and $V$ are
-\emph{$\Phi$-equivalent} at $(K, S)$ when $\Phi_Z(K, S; 1) =
-\Phi_V(K, S; 1)$ and, if this is finite, $\Phi_Z(K, S; y) =
-\Phi_V(K, S; y)$ for every $y \in H_S$. A context sees more than $Z$: it
-sees what $Z$ forms with itself.
+(Section~\ref{staging:context-requirement}). Counts are compared degree by
+degree (Definition~\ref{def:ctx-equiv}). We say that $Z$ and $V$ have the
+\emph{same characters at $(K, S)$} when $\chi N_Z(n, K, S; y) = \chi N_V(n,
+K, S; y)$ for every $n \ge 1$ and every $y \in H_S$. A context sees what $Z$
+forms with itself.
 
 \begin{definition}[Linked closure]\label{context:def-linked-closure}
 The \emph{linked closure} of a programme $Z$ is the programme
@@ -2527,60 +2512,56 @@ $Z^*$ with no link inside it.
 \label{context:thm-sm-counts}
 Let $X$, $Y$, $Z$ and $V$ be as above.
 \begin{enumerate}
-\item If $Q_X = Q_Y$, and $Z^*$ and $V^*$ are $\Phi$-equivalent at
+\item If $Q_X = Q_Y$, and $Z^*$ and $V^*$ have the same characters at
   $(K, S_\Omega(K))$ for every list $K$ and every set $\Omega$ of public
   literals, then $X \cxc{H} Y$.
 \item Suppose that two public labels of $Z$ or of $V$ with a common
-  instance are variants; that, for every $K$ and $\Omega$ at which
-  $\Phi_{Z^*}(K, S_\Omega(K); 1)$ is finite and not $0$, the group
-  $H_{S_\Omega(K)}$ consists of the permutations that map each block of
-  some partition of $S_\Omega(K)$ onto itself; and that infinitely many
-  symbols outside $H$ occur in no list of $Z$ or of $V$. Then
-  $X \cxc{H} Y$ if and only if $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$ have
-  the same counts for every plain context $T$ for $H$ whose literals have
-  the symbols of literals of $\Req(X)$ or of $\Req(Y)$, and if
-  and only if the condition of (1) holds.
+  instance are variants; that, for every $K$ and $\Omega$ such that $Z^*$
+  has an object over $K$, the group $H_{S_\Omega(K)}$ consists of the
+  permutations that map each block of some partition of $S_\Omega(K)$ onto
+  itself; and that infinitely many symbols outside $H$ occur in no list of
+  $Z$ or of $V$. Then $X \cxc{H} Y$ if and only if $(X + T)_{\Sym}$ and
+  $(Y + T)_{\Sym}$ have the same counts, refined by degree, for every plain
+  context $T$ for $H$ whose literals have the symbols of literals of
+  $\Req(X)$ or of $\Req(Y)$, and if and only if the condition of (1) holds.
 \item The first two hypotheses of (2) hold when every public literal
   position of every list of $Z$ and of $V$ has a ground label, whatever
-  the groups and the totals.
+  the groups.
 \item Suppose that the labels of $Z^*$ and of $V^*$ follow their values:
   any two public literal positions, each in the list of an object of
   $Z^*$ or of $V^*$, whose values are variants have labels that are
-  variants. Suppose also
-  that $Z$ and $V$ have semiregular framed images, that $Z^*$ and $V^*$
-  have finitely many classes over each list, and that a symbol $\sy b$
-  outside $H$ and a symbol $\sy c$ occur in no list of $Z$ or of $V$.
-  Then $X \cxc{H} Y$ if and only if the counts agree beside
-  every plain context for $H$, and if and only if $Q_X = Q_Y$ and
-  $\Phi_{Z^*}(K, S; \cdot) = \Phi_{V^*}(K, S; \cdot)$ for every $K$ and
-  every set $S$ of public literal positions of $K$ that every automorphism
-  of $K$ maps onto itself.
+  variants. Suppose also that $Z$ and $V$ have semiregular framed images,
+  and that a symbol $\sy b$ outside $H$ and a symbol $\sy c$ occur in no
+  list of $Z$ or of $V$. Then $X \cxc{H} Y$ if and only if the counts,
+  refined by degree, agree beside every plain context for $H$, and if and
+  only if $Q_X = Q_Y$ and $Z^*$ and $V^*$ have the same characters at
+  $(K, S)$ for every $K$ and every set $S$ of public literal positions of
+  $K$ that every automorphism of $K$ maps onto itself.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
 
 In (1), the linked positions of an instance of $Z^*$ over $K$ beside a
 context with the requirement $\Req(\Omega)$ are exactly $S_\Omega(K)$,
-and Lemma~\ref{context:lem-linked}, shape by shape and summed over degrees,
-gives the counts from the totals at these sets. In (2), let $\kappa$ map
-$S_\Omega(K)$ to a set of types, giving one type only to positions with
-variant labels. The \emph{recording probe} of $\kappa$ has, for each type
-$j$, the clause $[\opp{\ell_j}, \sy m_j(U_j)]$, with $\ell_j$ the label of
-the positions of type $j$, $U_j$ its variables and a marker symbol
-$\sy m_j$. It records the values of the one instance of $Z^*$ that it
-meets, and its count is the number of the orbits, on the framed fibre
-modulo $N_{S_\Omega(K)}$, of the elements of $H_{S_\Omega(K)}$ that keep
-$\kappa$. These numbers determine the total when the group is a product of
-symmetric groups, by the triangularity that Theorem~\ref{thm:wheels}
-uses. In (4), the wheels of the proof of Theorem~\ref{thm:full-counts}(3)
-read the totals of $Z^*$ on the sets of positions that are required beside
-them, by induction on the lists; the semiregularity of the framed images
-passes from $Z$ to $Z^*$. The wheels see the values at the linked
-positions but not their labels
-(Lemma~\ref{context:lem-required-labels} below), and the condition that
-labels follow values gives these labels back
-(Appendix~\ref{context:app-sm-counts}). The totals of $Z$ itself would not
-do.
+and Lemma~\ref{context:lem-linked}, shape by shape and degree by degree,
+gives the counts from the characters at these sets. In (2), let $\kappa$
+map $S_\Omega(K)$ to a set of types, giving one type only to positions
+with variant labels. The \emph{recording probe} of $\kappa$ has, for each
+type $j$, the clause $[\opp{\ell_j}, \sy m_j(U_j)]$, with $\ell_j$ the
+label of the positions of type $j$, $U_j$ its variables and a marker
+symbol $\sy m_j$. It records the values of the one instance of $Z^*$ that
+it meets, and its count in each degree is the number of the orbits, on the
+framed fibre of one degree modulo $N_{S_\Omega(K)}$, of the elements of
+$H_{S_\Omega(K)}$ that keep $\kappa$. These numbers determine the
+character when the group is a product of symmetric groups, by the
+triangularity that Theorem~\ref{thm:wheels} uses. In (4), the wheels of
+the proof of Theorem~\ref{thm:full-counts}(3) read the characters of
+$Z^*$ on the sets of positions that are required beside them, degree by
+degree and by induction on the lists; the semiregularity of the framed
+images passes from $Z$ to $Z^*$. The wheels see the values at the linked
+positions but not their labels (Lemma~\ref{context:lem-required-labels}
+below), and the condition that labels follow values gives these labels
+back (Appendix~\ref{context:app-sm-counts}).
 
 \begin{example}[A linked closure]\label{context:ex-linked-closure}
 Let $H := \emptyset$, let $X_1$ be the plain programme
@@ -2590,19 +2571,19 @@ $Z_i \simeq X_i$. The objects of $Z_i^*$ are the paths of $k \ge 1$
 instances, each linked by its $\sy f^+(\sy a)$ to the $\sy f^-(\sy a)$ of
 the next, with the residual $[\sy f^+(\sy a), \sy f^-(\sy a)]$, and the
 cycles of instances, with the residual $\emptyconf$: a connected graph in
-which every instance has at most two links is a path or a cycle. Both
-closures have infinitely many classes over these two lists and none over
-any other, and $Q_{X_1} = Q_{X_2}$, so $X_1 \cxc{\emptyset} X_2$ by
-Theorem~\ref{context:thm-sm-counts}(1). Yet over
-$K := [\sy f^+(\sy a), \sy f^-(\sy a)]$, whose automorphism group is
-trivial, $Z_1$ has one class and $Z_2$ two: $\Phi_{Z_1}(K, S; 1) = 1$ and
-$\Phi_{Z_2}(K, S; 1) = 2$ for every $S$. So the totals of $Z^*$, not
-those of $Z$, are what contexts see.
+which every instance has at most two links is a path or a cycle. In the
+degree $k$, $Z_1^*$ has one path and one cycle; $Z_2^*$ has $2^k$ paths,
+one for each sequence of indices, and as many cycles as there are binary
+necklaces of length $k$. Beside the empty context every occurrence is
+required, so the classes of $(X_i)_{\Sym}$ are the cycles: in the degree
+$1$, one for $X_1$ and two for $X_2$, and $X_1 \ncxc{\emptyset} X_2$. The
+cycles are objects of $Z_i^*$ over the empty list, over which $Z_i$ has
+none.
 \end{example}
 
 The hypotheses of (4) are those of Theorem~\ref{thm:full-counts}(3), with
-structural maximality in place of completeness, the condition that labels
-follow values, and finitely many classes of $Z^*$ over each list. The
+structural maximality in place of completeness and the condition that
+labels follow values. The
 condition on labels is one on the linked closures, and on $Z^*$ and $V^*$
 together: linking specialises values and keeps labels, so it can fail for
 $Z^*$ when the same condition holds for $Z$. It holds under the condition
@@ -2610,12 +2591,11 @@ on labels of (2), read for $Z$ and $V$ together, as two labels whose
 values are variants have a common instance, and so on ground public
 labels, which are their values. Plain modules have
 semiregular framed images (Lemma~\ref{lem:rigidity}, Step~1), so (4) covers
-the plain modules that satisfy the two other conditions, with no condition
-on the signs of their literals. The proof uses the finiteness: the clause
-$[\sy f^+(x), \sy f^-(x)]$ alone has infinitely many classes of its linked
-closure over $[\sy f^+(x), \sy f^-(x)]$, and a wheel then meets infinitely
-many classes with several instances of the module. On ground public labels,
-(3) needs no finiteness.
+the plain modules whose labels follow their values, with no condition on
+the signs of their literals. It needs no finiteness beyond that of $Z$ and
+$V$ in each degree: the clause $[\sy f^+(x), \sy f^-(x)]$ alone has
+infinitely many classes of its linked closure over
+$[\sy f^+(x), \sy f^-(x)]$, one in each degree.
 
 Without the condition on labels, the last condition of (4) is not
 necessary, as contexts do not see the label at a position that is always
@@ -2666,8 +2646,8 @@ where
 \end{leftdisplay}
 Executing on no symbol changes nothing, and no two labels are
 complementary, so $Z^* \simeq Z \simeq X$ and $V^* \simeq V \simeq Y$; the
-groups are trivial, the totals finite, and the hypotheses of (4) other than
-the condition on labels hold. That condition fails in $Y$ alone: the two
+groups are trivial, and the hypotheses of (4) other than the condition on
+labels hold. That condition fails in $Y$ alone: the two
 positions of $L_2$ carry one value under two labels that are not variants.
 Beside a programme $W$, all the labels of $X$ and of $Y$ lie in
 $\selr := \Req(X) \cup \Req(W)$, as they are complementary to
@@ -2681,64 +2661,20 @@ $X \cxc{\emptyset} Y$, and the counts agree beside every plain context. Yet
 $\Aut_{\Rc}(L_1)$ exchanges the two positions, and $L_2$ is not a variant of
 $L_1$, so, with $S$ the set of both positions,
 \begin{leftdisplay}
-  \Phi_{Z^*}(L_1, S; 1) = 2 \neq 0 = \Phi_{V^*}(L_1, S; 1).
+  \chi N_{Z^*}(1, L_1, S; 1) = 2 \neq 0 = \chi N_{V^*}(1, L_1, S; 1).
 \end{leftdisplay}
 With the same requirement and one position, $X$ over
 $[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ and $Y$ over
 $[(\sy f^+(\sy a) \mid \sy f^+(x))]$, the labels follow the values in each
 module but not in the two together, $X \cxc{\emptyset} Y$ again, and the
-totals over the first list are $1$ and $0$: the condition of (4) is one on
+characters of degree $1$ over the first list are $1$ and $0$: the condition of (4) is one on
 $Z^*$ and $V^*$ together.
 \end{example}
 
 Whether, without this condition, plain contexts see everything that
 contexts see in the setting of (4) is open (Question~\ref{q:groups-plain}).
-
-\paragraph{Infinite totals.}
-When a total is infinite, it masks the others: in the proof of (1), an
-infinite total at one instance of a shape makes the term of the shape
-infinite whatever the finite totals at its other instances are, as long as
-none is $0$. So the condition of (1) is sufficient but not necessary when
-totals are infinite, and contexts then see less of $Z^*$ than its totals.
-Appendix~\ref{context:app-infinite-totals} makes this exact in three
-cases. When the list $K$ is the sum of two parts with abelian groups and
-the other objects include objects over each part, infinitely many over
-one, counts see the objects over $K$ only through an average of their
-character over the generators of cyclic subgroups, taken on each part
-separately; when, moreover, the list is labelled by itself, its values are
-literals on public symbols, no two of them complementary, the parts have
-no common symbol, the other objects with symbols of both parts are
-finitely many and lie over variants of the list, and infinitely many
-public symbols are fresh for both modules, they see exactly this average,
-through sums of
-two probes, one on each part (Theorem~\ref{context:thm-split-lists}).
-With infinitely many objects over both parts, contexts with trivial groups
-see less: under the conditions of Theorem~\ref{context:thm-split-plain},
-equal averages give equal counts beside them, equal counts beside them
-give equal sums of the character over unit powers taken orbit length by
-orbit length on each part, and neither converse holds; when the group of
-one part is trivial, as when that part is a single literal $\sy k^+(w)$,
-their counts agree exactly when a support twist on the other part relates
-the objects over $K$, and in general contexts that meet one part through
-ring covers and the other through leaves, one clause for each variable
-component, read the restrictions of these objects to the first part
-(Theorems~\ref{context:thm-split-plain}
-and~\ref{context:thm-leaf-contexts}, and
-Example~\ref{context:ex-split-between}). When each part is a single
-variable component, contexts with trivial groups see exactly the average,
-as all contexts do, whatever the actions of the groups, through trees of
-ring-cover contexts on the two parts (Theorem~\ref{context:thm-connected});
-there, equal sums over unit powers together with equal restrictions to the
-parts are not enough (Example~\ref{context:ex-deeper-tree}). Equal
-averages need not come from a twist, nor from unit powers taken on each
-part (Example~\ref{context:ex-averages-twists}); and when a part has
-several variable components, whether contexts with trivial groups see the
-average is open (Example~\ref{context:ex-two-components}). On two
-triangles, where this average is the whole information, plain contexts
-decide (Theorem~\ref{context:thm-two-triangles}). And a clause
-$[\sy f^+(x), \sy f^-(x)]$, a \emph{relay}, makes infinite every term with
-a position on $\sy f$, which leaves only the support of the objects that
-carry such positions (Theorem~\ref{context:thm-relays}).
+Counts summed over the degrees, which can be infinite, are compared under
+structural maximality in a supplement \cite{SummedCountsSupplement}.
 
 \paragraph{Narrow contexts.}
 The wheels of the proofs of Theorems~\ref{thm:full-counts}
@@ -2829,8 +2765,8 @@ weights (Example~\ref{ex:redistributed-weights}), both in
 Appendix~\ref{context:app-identifications}; and Gassmann equivalent groups
 (Example~\ref{ex:sixteen}). Section~\ref{sec:full-weights} adds one more,
 a label at an unstarred position, and
-Example~\ref{context:ex-linked-closure} another, residual programmes with
-different totals whose linked closures have the same. The problem is to
+Theorem~\ref{context:thm-sm-counts} another: under structural maximality
+counts read the linked closures, at the positions that contexts link. The problem is to
 find an
 equivalence $\approx$ of programmes, read on the programmes themselves,
 such that for all modules $X$ and $Y$ with private symbols $H$ the
@@ -2841,8 +2777,9 @@ refined by degree: $\approx$ is the equality of the characters and of the
 weight series with labels forgotten. On one clause with interchangeable positions,
 Theorem~\ref{thm:wheels} says exactly what the counts see. Under structural
 maximality, Theorem~\ref{context:thm-sm-counts} says what the counts see,
-under its hypotheses: the set $Q_X$, and the totals of the linked closure
-at the sets of positions that contexts can make required. On ground plain
+under its hypotheses: the set $Q_X$, and the characters of the linked
+closure, degree by degree, at the sets of positions that contexts can make
+required. On ground plain
 programmes with finitely many clauses in which every private literal has
 exactly one partner, given enough symbols outside $H$, the weights in one
 plain context determine the residual programme up to its requirement
@@ -2876,8 +2813,9 @@ counts over each residual & the character $\chi_{X_A}$, and the
   valuation: the weights, the kernels of the actions, and the framed
   images beyond the sum of their permutation characters; observation: the
   labels, exactly, under completeness with literal values; under
-  structural maximality, all but $Q_X$ and the totals of the linked
-  closure, in the scopes of Theorem~\ref{context:thm-sm-counts}(2), (4) &
+  structural maximality, all but $Q_X$ and the characters of the linked
+  closure at the sets of positions that contexts can make required, in the
+  scopes of Theorem~\ref{context:thm-sm-counts}(2), (4) &
   Corollary~\ref{cor:factoring}, Theorems~\ref{thm:full-counts}
   and~\ref{context:thm-sm-counts} \\
  & or the groups, with their action on positions: $X_A$ & &
@@ -2921,7 +2859,7 @@ scope of Theorem~\ref{context:thm-sm-weights}(2). Whether the data of each row
 is the least that suffices is open in general
 (Section~\ref{sec:conclusion}).
 
-The sources feed back another representation, the plain residual
+Eng and Seiller feed back another representation, the plain residual
 programme $r(X_A)$, which keeps the values alone, one clause for each
 class. It forgets labels, the requirement, weights and groups at once.
 Section~\ref{sec:plain} asks what it loses, mechanism by mechanism, and
