@@ -164,8 +164,8 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | hub | a proof device of the identity law | | |
 | sum X + Y | **sum** | Lean `EnrichedObject.union`; pr674 `glued…` | |
 | private and public symbols | kept | | |
-| module, I Def 4.20 (STR-063) | described: "a programme with private symbols H" | "module" as a noun | Section 3, "module". |
-| module law | **module law** | | One law at two levels: Paper I Cor 4.25 (L2) and Paper II's E_B(FG) = F·E_B(G) for F off B. |
+| module, I Def 4.21 (STR-063) | described: "a programme with private symbols H" | "module" as a noun | Section 3, "module". |
+| module law | **module law** | | One law at two levels: Paper I Cor 4.26 (L2) and Paper II's E_B(FG) = F·E_B(G) for F off B. |
 | context, plain context | kept | | One sense, shared with Section 2.4. |
 | privacy (P1), (P2) | kept | | |
 | narrow | described where used | | 5 uses. |
@@ -201,7 +201,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | the relation u ⊥ x | **passes** | Lean `Orthogonal` becomes `Passes` | Orthogonality is named once. |
 | polars | **polar** | III Lemma 3.5 "Transfer" (LOG-018) becomes "Moving a map across a test" | Reciprocity is named once, for its converse. |
 | Galois closure | **closure**, **closed predicate** | "principal closed predicate" becomes "the closure of u" | "Extent", "fact" and "behaviour" are named once. |
-| indistinguishability | **observational equivalence**, qualified by the reading and the contexts | "contextual equivalence", I Def 4.30 (STR-073); Lean `FocusEquivalent` | Lean `ObservationallyEquivalent`. The syntactic congruence is named once. |
+| indistinguishability | **observational equivalence**, qualified by the reading and the contexts | "contextual equivalence", I Def 4.31 (STR-073); Lean `FocusEquivalent` | Lean `ObservationallyEquivalent`. The syntactic congruence is named once. |
 | keeping part of an outcome | **reading**: on sets, on counts, on weights, by a pole, by erasure; **observation** = reading after outcome; **measurement**; **augmentation** | I Def 6.2 (STR-102) "Observations" becomes "Readings"; II's "Observation" environment becomes "Finding"; I Lemma 4.12 (STR-055) "The stellar reading" becomes **the stellar translation** | |
 | readings that commute with execution | **weighted cardinality** μ, **cycle index**, **character**, **ground weight**; **valuation** and **the valuation law** | | "Valuation" in F6's wide sense: any V the observation factors through. |
 | (R, U, X) with U ⊥ X | **slack type** (the owner's decision, 2026-12-23); **map** of types | "compatible type" (renamed 2026-12-23) | The name is Hyland and Schalk's. "Double glueing" and Wille's "preconcept" [recalled] are named once. |
