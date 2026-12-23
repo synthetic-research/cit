@@ -385,10 +385,10 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 30. **Tensors, pars and units.**
     - **Role:** [F], with more structure (the theory map, Section 2.3): the tensor needs a monoidal structure with unit I; the duals need dual objects, or a closed structure with K as the dualising object; the pars, in their Lean form, need K = I (#680).
     - **Definition:** for types A = (R, U, X) and B = (S, V, Y):
-      - the **sums tensor** A ⊗⁺_c B := (R ⊗ S, U + V, maps of types A → B*). U + V holds of the sums u + v with U(u) and V(v). A test of R ⊗ S is read as a map R → S*.
-      - for types with closed sides, the **closed tensor** A ⊗⁺ B is A ⊗⁺_c B with its predicate on points closed;
-      - the **pars** are A ⊗⁻_c B := (A* ⊗⁺_c B*)* and A ⊗⁻ B := (A* ⊗⁺ B*)*;
-      - the **units** are 1⁺_c := (I, satisfied by 0 alone, q) and 1⁺ := (I, the polar of q, q), with their duals 1⁻_c and 1⁻.
+      - the **sums tensor** A ⊗⁺_s B := (R ⊗ S, U + V, maps of types A → B*). U + V holds of the sums u + v with U(u) and V(v). A test of R ⊗ S is read as a map R → S*.
+      - for types with closed sides, the **closed tensor** A ⊗⁺ B is A ⊗⁺_s B with its predicate on points closed;
+      - the **pars** are A ⊗⁻_s B := (A* ⊗⁺_s B*)* and A ⊗⁻ B := (A* ⊗⁺ B*)*;
+      - the **units** are 1⁺_s := (I, satisfied by 0 alone, q) and 1⁺ := (I, the polar of q, q), with their duals 1⁻_s and 1⁻.
     - **Now:** "slack tensor" and "interval tensor".
     - **Source:** III Def 4.9.
 
@@ -585,19 +585,19 @@ Throughout, programmes are plain and executed under completeness, and series are
   2. **Execution as a trace.** Let σ have its literals on a finite set R, and let σ̃ : R → R′ be σ with the symbol of each positive literal moved to its copy. Then for Q ⊆ R, σ_Q is the trace on Q of σ̃, with (R ∖ Q)′ sent back to R ∖ Q.
   3. **Int.** The category of all interfaces is isomorphic to the Int construction on this one.
 - **III Prop 4.10 (LOG-037), the sums tensor.** [checked] For types A = (R, U, X), B = (S, V, Y) and C = (Q, W, Z), with the sums tensor, par and unit (entry 30):
-  1. A ⊗⁺_c B is a type, and A* ⊗⁻_c B = (R* ⊗ S, maps of types A → B, U + Y). So its points are the maps of types A → B.
+  1. A ⊗⁺_s B is a type, and A* ⊗⁻_s B = (R* ⊗ S, maps of types A → B, U + Y). So its points are the maps of types A → B.
   2. **Currying.** For a series f on R* ⊗ S* ⊗ Q, these three statements are equivalent:
-     - f is a map of types A ⊗⁺_c B → C;
-     - f is a map of types A → B* ⊗⁻_c C;
+     - f is a map of types A ⊗⁺_s B → C;
+     - f is a map of types A → B* ⊗⁻_s C;
      - three conditions hold, whenever their premises do:
        - (u + v + f)_{R∪S} satisfies W, whenever U(u) and V(v);
        - (u + f + z)_{R∪Q} satisfies Y, whenever U(u) and Z(z);
        - (v + f + z)_{S∪Q} satisfies X, whenever V(v) and Z(z).
-  3. A ⊗⁺_c 1⁺_c = A.
-  4. Types and maps of types form a \*-autonomous category, with ⊗⁺_c, A ↦ A* and 1⁺_c.
+  3. A ⊗⁺_s 1⁺_s = A.
+  4. Types and maps of types form a \*-autonomous category, with ⊗⁺_s, A ↦ A* and 1⁺_s.
      - On maps, the tensor and the par both act as f + g.
      - Forgetting the predicates preserves the structure.
-     - The internal hom into 1⁻_c is A*.
+     - The internal hom into 1⁻_s is A*.
 - **III Thm 5.9 (LOG-054), the collapse theorem.** [checked]
   - **Setting.**
     - Let q accept some scalar other than 0.

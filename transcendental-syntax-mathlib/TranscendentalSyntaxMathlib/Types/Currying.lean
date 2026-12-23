@@ -6,11 +6,11 @@ import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 # Currying
 
 Paper III (Logic) at 964c2c6a: Proposition 4.10 (the slack tensor, LOG-037), item 2
-(currying) and, from item 1, that the points of `A* ⅋c B` are the maps `A ⟶ B`; and Theorem 4.11
+(currying) and, from item 1, that the points of `A* ⅋s B` are the maps `A ⟶ B`; and Theorem 4.11
 (interval formulas, LOG-038), item 2 for the maps of interval types and, from item 3, currying for
 interval types.
 
-In Paper III's compact closed category, the par `A* ⅋c B`, on the interface `R* ⊗ S`, is the
+In Paper III's compact closed category, the par `A* ⅋s B`, on the interface `R* ⊗ S`, is the
 internal hom from `A` to `B`. Here `C` is a monoidal closed category: Mathlib's `MonoidalClosed`,
 whose internal hom `R ⟶[C] S` is right adjoint to `R ⊗ -`. No dual object and no symmetry is
 used, and the internal hom of types is defined directly.
@@ -19,11 +19,11 @@ used, and the internal hom of types is defined directly.
   `homPoint` (`pointHomEquiv`); `evalTest u y`, the test `u + y` of `R ⟶[C] S` given by a point
   `u` of `R` and a test `y` of `S`; staging: `point_comp_evalTest`, `comp_evalTest`,
   `pointHom_comp_curry`.
-* `SlackType.linearHom A B := (R ⟶[C] S, C(A, B), U + Y)`, Paper III's `A* ⅋c B`: its points
+* `SlackType.linearHom A B := (R ⟶[C] S, C(A, B), U + Y)`, Paper III's `A* ⅋s B`: its points
   name the maps `A ⟶ B` (Proposition 4.10(1), `SlackType.mem_linearHom_points`), and its
   tests are the sums `u + y`.
 * Proposition 4.10(2): `SlackType.isMap_tensor_iff`, the conditions (i), (ii) and (iii), and
-  `SlackType.isMap_curry_iff`: `C(A ⊗c B, D) = C(B, A ⊸ D)` through `curry`.
+  `SlackType.isMap_curry_iff`: `C(A ⊗s B, D) = C(B, A ⊸ D)` through `curry`.
 * Theorem 4.11(2): `SlackType.setOf_isMap_eq` and `SlackType.linearHom_points_eq`, the
   maps `A ⟶ B` from a type with closed tests `X` to one with closed points `V` are
   `pol(U + pol(V)) ∧ pol(pol(X) + Y)`, a closed predicate.
@@ -106,7 +106,7 @@ namespace SlackType
 
 variable {K : C} {q : Focus (𝟙_ C) K}
 
-/-- The internal hom `A ⊸ B` of slack types, Paper III's `A* ⅋c B` (Paper III at 964c2c6a,
+/-- The internal hom `A ⊸ B` of slack types, Paper III's `A* ⅋s B` (Paper III at 964c2c6a,
 Definition 4.9, LOG-036), on the internal hom `R ⟶[C] S`: its points name the maps `A ⟶ B`, and
 its tests are the sums `u + y` of a point of `A` and a test of `B`. It is compatible. -/
 def linearHom (A B : SlackType q) : SlackType q :=
@@ -124,7 +124,7 @@ def linearHom (A B : SlackType q) : SlackType q :=
     (linearHom A B).tests = image2 evalTest A.points B.tests := rfl
 
 /-- **Proposition 4.10(1)** (Paper III at 964c2c6a, LOG-037): the points of `A ⊸ B`, Paper III's
-`A* ⅋c B`, are the maps `A ⟶ B`. -/
+`A* ⅋s B`, are the maps `A ⟶ B`. -/
 theorem mem_linearHom_points {A B : SlackType q} {g : 𝟙_ C ⟶ (ihom A.interface).obj B.interface} :
     g ∈ (linearHom A B).points ↔ IsMap A B (pointHom g) :=
   Iff.rfl
@@ -135,7 +135,7 @@ theorem homPoint_mem_linearHom_points {A B : SlackType q} {f : A.interface ⟶ B
 
 omit [MonoidalClosed C] in
 /-- **Proposition 4.10(2)** (Paper III at 964c2c6a, LOG-037), conditions (i)–(iii): a morphism
-`f : R ⊗ S ⟶ Q` is a map `A ⊗c B ⟶ D` exactly when (i) `W(f ∘ (u + v))` for `U(u)` and `V(v)`,
+`f : R ⊗ S ⟶ Q` is a map `A ⊗s B ⟶ D` exactly when (i) `W(f ∘ (u + v))` for `U(u)` and `V(v)`,
 (ii) `Y((z ∘ f) ∘ u)` for `U(u)` and `Z(z)`, and (iii) `X(v ∘ (z ∘ f))` for `V(v)` and `Z(z)`. -/
 theorem isMap_tensor_iff {A B D : SlackType q}
     (f : A.interface ⊗ B.interface ⟶ D.interface) :
@@ -152,9 +152,9 @@ theorem isMap_tensor_iff {A B D : SlackType q}
     rintro _ ⟨u, hu, v, hv, rfl⟩
     exact h1 u hu v hv
 
-/-- **Proposition 4.10(2)** (Paper III at 964c2c6a, LOG-037), currying: `C(A ⊗c B, D) = C(B, A ⊸ D)`
+/-- **Proposition 4.10(2)** (Paper III at 964c2c6a, LOG-037), currying: `C(A ⊗s B, D) = C(B, A ⊸ D)`
 through `curry`, the bijection between the morphisms `R ⊗ S ⟶ Q` and `S ⟶ (R ⟶[C] Q)`. Paper III
-curries the first factor, `C(A ⊗c B, D) = C(A, B* ⅋c D)`; with Mathlib's internal hom, right
+curries the first factor, `C(A ⊗s B, D) = C(A, B* ⅋s D)`; with Mathlib's internal hom, right
 adjoint to `R ⊗ -`, the second factor is curried, and no symmetry is needed. -/
 theorem isMap_curry_iff {A B D : SlackType q} (f : A.interface ⊗ B.interface ⟶ D.interface) :
     IsMap B (linearHom A D) (curry f) ↔ IsMap (tensor A B) D f := by

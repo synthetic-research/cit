@@ -7,7 +7,7 @@ import TranscendentalSyntaxMathlib.Types.Tensor
 
 Paper III (Logic) at 964c2c6a, for a focus on the scalars, the morphisms `I ⟶ I` of the unit
 object of a monoidal category: Definition 4.9 (tensors, LOG-036) for the slack and the
-interval par, `A ⅋c B := (A* ⊗c B*)*` and `A ⅋ B := (A* ⊗ B*)*`, defined directly on `R ⊗ S`, so
+interval par, `A ⅋s B := (A* ⊗s B*)*` and `A ⅋ B := (A* ⊗ B*)*`, defined directly on `R ⊗ S`, so
 that no dual object is needed; Proposition 4.10 (LOG-037), item 4, the par on maps; Theorem 4.11
 (interval formulas, LOG-038), item 1 for the par, and from item 3 the par on maps;
 Corollary 4.12 (LOG-039), item 2 for the par; and Proposition 4.13 (the ends of a tensor,
@@ -18,7 +18,7 @@ LOG-040), item 1 for the par.
   `comp_sumOfTests'`.
 * `SlackType.par A B := (R ⊗ S, C(A*, B), X + Y)`: its points `p` send the tests of `A` to
   points of `B` and the tests of `B` to points of `A`, and its tests are the sums `x + y`;
-  `SlackType.intervalPar A B := clt(A ⅋c B)`; on maps, `SlackType.IsMap.par` and
+  `SlackType.intervalPar A B := clt(A ⅋s B)`; on maps, `SlackType.IsMap.par` and
   `SlackType.IsMap.intervalPar` (Proposition 4.10(4) and Theorem 4.11(3): the par acts as
   `f ⊗ g`), with `coevalLeft_tensorHom`, `coevalRight_tensorHom` and `sumOfTests_tensorHom`.
 * Theorem 4.11(1): `SlackType.parPoints_eq`, `SlackType.isInterval_intervalPar`,
@@ -30,7 +30,7 @@ LOG-040), item 1 for the par.
   `low A ⅋ low B ⟶ low(A ⅋ B)`); and `low` and `up` fix the units:
   `SlackType.low_intervalUnit`, `SlackType.up_intervalUnit`,
   `SlackType.low_parUnit`, `SlackType.up_parUnit`.
-* Corollary 4.12(2) for the par: `SlackType.par_allPoints` (`G(R) ⅋c B = G(R ⊗ S)`) and
+* Corollary 4.12(2) for the par: `SlackType.par_allPoints` (`G(R) ⅋s B = G(R ⊗ S)`) and
   `SlackType.intervalPar_closedAllPoints` (`G'(R) ⅋ B = G'(R ⊗ S)` for `B` with closed
   points).
 
@@ -97,12 +97,12 @@ namespace SlackType
 
 variable {q : Focus (𝟙_ C) (𝟙_ C)}
 
-/-- The points of `A ⅋c B`, Paper III's `C(A*, B)` on `R ⊗ S`: the points `p` of `R ⊗ S` with
+/-- The points of `A ⅋s B`, Paper III's `C(A*, B)` on `R ⊗ S`: the points `p` of `R ⊗ S` with
 `V(x ∘ p)` for every test `x` of `A` and `U(y ∘ p)` for every test `y` of `B`. -/
 def parPoints (A B : SlackType q) : Set (𝟙_ C ⟶ A.interface ⊗ B.interface) :=
   {p | (∀ x ∈ A.tests, coevalLeft p x ∈ B.points) ∧ (∀ y ∈ B.tests, coevalRight p y ∈ A.points)}
 
-/-- The slack par `A ⅋c B := (A* ⊗c B*)* = (R ⊗ S, C(A*, B), X + Y)` (Paper III at 964c2c6a,
+/-- The slack par `A ⅋s B := (A* ⊗s B*)* = (R ⊗ S, C(A*, B), X + Y)` (Paper III at 964c2c6a,
 Definition 4.9, LOG-036), defined directly on `R ⊗ S`. -/
 def par (A B : SlackType q) : SlackType q :=
   ⟨A.interface ⊗ B.interface, parPoints A B, testSums A.tests B.tests, by
@@ -119,7 +119,7 @@ def par (A B : SlackType q) : SlackType q :=
 @[simp] theorem par_tests (A B : SlackType q) :
     (par A B).tests = testSums A.tests B.tests := rfl
 
-/-- The interval par `A ⅋ B := (A* ⊗ B*)* = clt(A ⅋c B)` (Definition 4.9). -/
+/-- The interval par `A ⅋ B := (A* ⊗ B*)* = clt(A ⅋s B)` (Definition 4.9). -/
 def intervalPar (A B : SlackType q) : SlackType q :=
   closeTestsObj q (par A B)
 
@@ -149,7 +149,7 @@ theorem IsMap.intervalPar {A A' B B' : SlackType q} {f : A.interface ⟶ A'.inte
 
 /-! ### Theorem 4.11(1) for the par -/
 
-/-- **Theorem 4.11(1)** for the par: when `U` and `V` are closed, the points of `A ⅋c B` are
+/-- **Theorem 4.11(1)** for the par: when `U` and `V` are closed, the points of `A ⅋s B` are
 `pol(X + pol(V)) ∧ pol(pol(U) + Y)`, a closed predicate. -/
 theorem parPoints_eq {A B : SlackType q} (hU : q.IsClosed A.points)
     (hV : q.IsClosed B.points) :
@@ -275,7 +275,7 @@ theorem up_parUnit :
 
 /-! ### Corollary 4.12(2) for the par -/
 
-/-- **Corollary 4.12(2)** for the par (Paper III at 964c2c6a, LOG-039): `G(R) ⅋c B = G(R ⊗ S)`. -/
+/-- **Corollary 4.12(2)** for the par (Paper III at 964c2c6a, LOG-039): `G(R) ⅋s B = G(R ⊗ S)`. -/
 theorem par_allPoints (R : C) (B : SlackType q) :
     par (allPoints q R) B = allPoints q (R ⊗ B.interface) := by
   change (⟨R ⊗ B.interface, parPoints (allPoints q R) B, testSums ∅ B.tests, _⟩ :

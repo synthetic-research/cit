@@ -43,12 +43,12 @@ braiding for `Focus.image_tensor_braiding`.
 * Definition 4.9: `SlackType.tensor A B := (R ⊗ S, U + V, C(A, B*))`, its tests
   `SlackType.tensorTests A B` written with partial evaluations, so that no dual object is
   needed; `SlackType.tensorUnit q := (I, {ζ}, q)`; `SlackType.intervalTensor A B :=
-  clp(A ⊗c B)`; `SlackType.intervalUnit q := (I, pol(q), q)`; `SlackType.parUnit q :=
+  clp(A ⊗s B)`; `SlackType.intervalUnit q := (I, pol(q), q)`; `SlackType.parUnit q :=
   (I, q, pol(q))`, the unit `⊥` of the par on `I`, for `K = I`.
-* Proposition 4.10: (1) `A ⊗c B` is compatible (in `SlackType.tensor`); (3)
-  `SlackType.tensorUnitIso : A ⊗c 1c ≅ A`, along the right unitor; (4), on maps:
+* Proposition 4.10: (1) `A ⊗s B` is compatible (in `SlackType.tensor`); (3)
+  `SlackType.tensorUnitIso : A ⊗s 1s ≅ A`, along the right unitor; (4), on maps:
   `SlackType.IsMap.tensor`.
-* Theorem 4.11: (1) `SlackType.tensorTests_eq` (the tests of `A ⊗c B` are
+* Theorem 4.11: (1) `SlackType.tensorTests_eq` (the tests of `A ⊗s B` are
   `pol(U + V') ∧ pol(U' + V)`), `SlackType.isTestClosed_tensorTests`,
   `SlackType.isInterval_intervalTensor`, `SlackType.intervalTensor_eq_ival`
   (`A ⊗ B = ⟨U ⊗ V, (U ⊗ V') ∨ (U' ⊗ V)⟩`), `SlackType.intervalUnit_eq_ival`; (3)
@@ -368,13 +368,13 @@ namespace SlackType
 
 variable {K : C} {q : Focus (𝟙_ C) K}
 
-/-- The tests `C(A, B*)` of `A ⊗c B` (Definition 4.9), the tests `z` of `R ⊗ S` with `Y(z ∘ u)`
+/-- The tests `C(A, B*)` of `A ⊗s B` (Definition 4.9), the tests `z` of `R ⊗ S` with `Y(z ∘ u)`
 whenever `U(u)` and `X(v ∘ z)` whenever `V(v)`: read as morphisms `R ⟶ S*`, the maps
 `A ⟶ B*`. -/
 def tensorTests (A B : SlackType q) : Set (A.interface ⊗ B.interface ⟶ K) :=
   {z | (∀ u ∈ A.points, evalLeft z u ∈ B.tests) ∧ (∀ v ∈ B.points, evalRight z v ∈ A.tests)}
 
-/-- The slack tensor `A ⊗c B := (R ⊗ S, U + V, C(A, B*))` (Paper III at 964c2c6a,
+/-- The slack tensor `A ⊗s B := (R ⊗ S, U + V, C(A, B*))` (Paper III at 964c2c6a,
 Definition 4.9, LOG-036). It is compatible: **Proposition 4.10(1)** (LOG-037). -/
 def tensor (A B : SlackType q) : SlackType q :=
   ⟨A.interface ⊗ B.interface, pointSums A.points B.points, tensorTests A B, by
@@ -393,14 +393,14 @@ def tensor (A B : SlackType q) : SlackType q :=
   rfl
 
 variable (q) in
-/-- The unit `1c := (I, {ζ}, q)` of the slack tensor (Definition 4.9). -/
+/-- The unit `1s := (I, {ζ}, q)` of the slack tensor (Definition 4.9). -/
 def tensorUnit : SlackType q :=
   ⟨𝟙_ C, {𝟙 (𝟙_ C)}, q.accepted, by
     rintro _ rfl x hx
     change q (𝟙 _ ≫ x)
     rwa [Category.id_comp]⟩
 
-/-- The interval tensor `A ⊗ B := clp(A ⊗c B)` (Definition 4.9), for interval types. -/
+/-- The interval tensor `A ⊗ B := clp(A ⊗s B)` (Definition 4.9), for interval types. -/
 def intervalTensor (A B : SlackType q) : SlackType q :=
   closePointsObj q (tensor A B)
 
@@ -448,7 +448,7 @@ theorem evalLeft_rightUnitor {R : C} (x : R ⟶ K) (u : 𝟙_ C ⟶ R) :
 theorem evalRight_id {R : C} (z : R ⊗ 𝟙_ C ⟶ K) : evalRight z (𝟙 (𝟙_ C)) = (ρ_ R).inv ≫ z := by
   simp [evalRight]
 
-/-- **Proposition 4.10(3)** (Paper III at 964c2c6a, LOG-037): `A ⊗c 1c = A`, up to the right
+/-- **Proposition 4.10(3)** (Paper III at 964c2c6a, LOG-037): `A ⊗s 1s = A`, up to the right
 unitor of `C`, which is a map in both directions. -/
 def tensorUnitIso (A : SlackType q) : tensor A (tensorUnit q) ≅ A where
   hom := Hom.mk' (ρ_ A.interface).hom
@@ -484,7 +484,7 @@ def tensorUnitIso (A : SlackType q) : tensor A (tensorUnit q) ≅ A where
 /-! ### Theorem 4.11(1): interval formulas -/
 
 /-- **Theorem 4.11(1)** (Paper III at 964c2c6a, LOG-038): for types with closed tests, the tests
-of `A ⊗c B` are `pol(U + V') ∧ pol(U' + V)`, with `U' = pol(X)` and `V' = pol(Y)`. -/
+of `A ⊗s B` are `pol(U + V') ∧ pol(U' + V)`, with `U' = pol(X)` and `V' = pol(Y)`. -/
 theorem tensorTests_eq {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) :
     tensorTests A B = q.polar (pointSums A.points (q.testPolar B.tests)) ∩
@@ -494,7 +494,7 @@ theorem tensorTests_eq {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     ← Focus.testClosure_eq_polar, hX, hY]
   rfl
 
-/-- **Theorem 4.11(1)**: the tests of `A ⊗c B` are closed, for types with closed tests. -/
+/-- **Theorem 4.11(1)**: the tests of `A ⊗s B` are closed, for types with closed tests. -/
 theorem isTestClosed_tensorTests {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) : q.IsTestClosed (tensorTests A B) := by
   rw [tensorTests_eq hX hY, ← Focus.polar_union]
@@ -555,7 +555,7 @@ theorem isMap_intervalUnit_iff {A : SlackType q} (hA : IsInterval q A)
 /-! ### Corollary 4.12: the adjoints and the tensor -/
 
 /-- **Corollary 4.12(2)** (Paper III at 964c2c6a, LOG-039), for slack types:
-`L(R) ⊗c B = L(R ⊗ S)`. -/
+`L(R) ⊗s B = L(R ⊗ S)`. -/
 theorem allTests_tensor (R : C) (B : SlackType q) :
     tensor (allTests q R) B = allTests q (R ⊗ B.interface) := by
   change (⟨_, pointSums ∅ B.points, tensorTests (allTests q R) B, _⟩ : SlackType q) =
@@ -610,7 +610,7 @@ theorem not_isMap_intervalUnit_allTests (f : 𝟙_ C ⟶ 𝟙_ C) :
     change q (𝟙 _ ≫ s)
     rwa [Category.id_comp])).elim
 
-/-- **Corollary 4.12(3)** for slack types: there is no map `1c ⟶ L(I)`. -/
+/-- **Corollary 4.12(3)** for slack types: there is no map `1s ⟶ L(I)`. -/
 theorem not_isMap_tensorUnit_allTests (f : 𝟙_ C ⟶ 𝟙_ C) :
     ¬ IsMap (tensorUnit q) (allTests q (𝟙_ C)) f := fun h =>
   (h.1 (mem_singleton (𝟙 (𝟙_ C)))).elim
