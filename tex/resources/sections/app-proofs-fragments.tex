@@ -2707,7 +2707,13 @@ piece $A$ of $C$ the value $z_C^{[h(A)]}$ for its variables and each class
 $A$ with a double the value $z_C^{[h(A) + 1]}$; give a class without a
 double the value at its end, that is, the value of the piece of its end
 when it is a whole slot, the pair slot with its variables' values when
-it is a pair slot that is not kept, and a new variable when it has no end; give the variable of a double that lies in no piece the half of the value of its class, and the other variables new variables. Every equation of a slot then
+it is a pair slot that is not kept, and a new variable when it has no
+end; give the variable of each output that is not a double the value of
+its class, the variable of a double that lies in no piece the half of the
+value of its class, and the other variables new variables. The variable
+of an output that is not a double lies in no piece: it occurs in the left
+argument, if at all, only at whole slots, the move slots with that output
+as target, as no slot is halving. Every equation of a slot then
 holds: a move slot faces its class and its target carries it; a piece
 slot faces the end of a class, and the edge from the class to the piece
 gives the equation, or the class has no double and takes the value there;
@@ -2781,10 +2787,19 @@ and $E$ the vertex of $C$ without an edge leaving it, or a class on the
 cycle of $C$, whose edges all have weight $0$, so that $h(A) \le h(E)$ for
 all $A$ in $C$. Let $h(A_0) = 0$. The path of $\Gamma_w$ from $A_0$ to $E$,
 of weight $h(E)$, is followed in the run of $w^T$ after the first $n + 1$
-copies, as above: give a class the level at its end less $1$, and a piece
-$A$ the number $a_k(A)$; these are at least $0$, rise along each edge by at
-least its weight, and are at most $L - 1$ on classes and at most $L$ on
-pieces. So $h(E) \le L$, and $h(E) \le L - 1$ when $E$ is a class. By the
+copies, as above: give a class with an end the level at its end less
+$1$, and a piece $A$ the number $a_k(A)$; these are at least $0$, rise
+along each edge by at least its weight, and are at most $L - 1$ on
+classes and at most $L$ on pieces. Each vertex of the path other than $E$
+has an edge leaving it, and a class with such an edge has an end; so
+$h(E) \le L$, and $h(E) \le L - 1$ when $E$ is a class with an end. A
+class without an end, through a cycle of passing on, has no edge leaving
+it, and only edges of weight $0$, from pieces, enter a class; so if $E$
+is such a class, either $E = A_0$ and $h(E) = 0 \le L - 1$, as the double
+of $E$ gives $L \ge 1$, or the path reaches $E$ from a piece $A$ that
+holds the variable of a double of $E$, and $h(E) = h(A) \le a_k(A) \le L
+- 1$, as that double has the level $1 + a_k(A) \le L$. So $h(E) \le L -
+1$ whenever $E$ is a class. By the
 claim, $M_w$ has a solution within height $r + L + 1$, and $P$ satisfies
 $\Hd{r + L + 1}$. In that solution, a slot holds a term of height $L + 1$
 only at a class with $h = L$, at a kept pair slot of a piece with $h = L$,
