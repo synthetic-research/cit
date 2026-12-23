@@ -6966,7 +6966,7 @@ $\vdash {?\alpha}$ has the series $\emptyconf$, and every proof of $\vdash
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Theorem 7.26](#log-107), [Lemma 7.10](#log-096), [Theorem 7.35](#log-111), [Lemma 7.25](#log-106), [Lemma 7.2](#log-088), [Lemma 5.28](#log-057).
 - Cites sections: `copying:packing`.
-- Fingerprint `d9a5ce0d12a3d053`, proofs `1b85c7401e580100`.
+- Fingerprint `e37637675d5d4d52`, proofs `1b85c7401e580100`.
 
 ```latex
 Fix a focus and a lift to \compat\ types.
@@ -6983,8 +6983,8 @@ Fix a focus and a lift to \compat\ types.
   read as maps from $\cunitp$ to the type of $\vdash {?(\alpha^* \tm
   \beta^*)}, \alpha \tp \beta$ (Proposition~\ref{prop:compatible-maps}(1)),
   are not.
-\item Restricting to codes is functorial only with codes that no point
-  uses. For distinct ground terms $t_1, \dots, t_4$, let $A$, $B$ and $C$
+\item Restricting to codes is functorial only with codes that no packing
+  of a point of the type uses. For distinct ground terms $t_1, \dots, t_4$, let $A$, $B$ and $C$
   be the \compat\ types without tests on $\{\sy a_1\}$, $\{\sy a_2\}$ and
   $\{\sy a_3\}$, with the signs $+$, whose points are $[\sy a_1^+(t_1)]$
   and $[\sy a_1^+(t_2)]$; $\zs$ and $[\sy a_2^+(t_4)]$; and $\zs$ and
