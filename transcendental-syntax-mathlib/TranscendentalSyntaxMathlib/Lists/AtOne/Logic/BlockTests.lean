@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.InterfacePolars
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
+import TranscendentalSyntaxMathlib.ProofNets.Switchings
 
 /-!
 # Block tests from two facts at each leaf
@@ -64,7 +64,7 @@ namespace Contraction.AtOne
 
 universe u
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped Pointwise
 
 /-- **Shifts and their records**: the configurations allowed as the shifts `M_b` of the block
@@ -122,14 +122,17 @@ noncomputable def blockTests (M : Finset Sym → Configuration Sym) (B : Finset 
     Series Sym :=
   ∑ b ∈ B, blockTest S μ aux (M b) b
 
-namespace Formula
+section Formula
+
+open TranscendentalSyntax.ProofNets.Formula
 
 /-- The points and the tests of a formula: Definition 4.9 (LOG-036) for tight types, read in one
 set of symbols. A leaf `a` has for its points the closure of its generators `V a`. The points of
 `G ⊗ H` are the closure of the sums of points of `G` and `H`, and its tests their polar, which are
 the maps from `G` to the dual of `H` by staging; dually, the tests of `G ⅋ H` are the closure of
 the sums of tests of `G` and `H`, and its points their polar. -/
-def type : Formula Sym → Set (Series Sym) × Set (Series Sym)
+def _root_.TranscendentalSyntax.ProofNets.Formula.type :
+    Formula Sym → Set (Series Sym) × Set (Series Sym)
   | leaf a => (closureOn q s {a} (V a), polarOn q (flipSigns s) {a} (V a))
   | tensor G H =>
     (closureOn q s ↑(G.leaves ∪ H.leaves) ((type G).1 + (type H).1),
@@ -139,10 +142,12 @@ def type : Formula Sym → Set (Series Sym) × Set (Series Sym)
       closureOn q (flipSigns s) ↑(G.leaves ∪ H.leaves) ((type G).2 + (type H).2))
 
 /-- The points of a formula. -/
-def points (F : Formula Sym) : Set (Series Sym) := (type q s V F).1
+def _root_.TranscendentalSyntax.ProofNets.Formula.points (F : Formula Sym) : Set (Series Sym) :=
+  (type q s V F).1
 
 /-- The tests of a formula. -/
-def tests (F : Formula Sym) : Set (Series Sym) := (type q s V F).2
+def _root_.TranscendentalSyntax.ProofNets.Formula.tests (F : Formula Sym) : Set (Series Sym) :=
+  (type q s V F).2
 
 end Formula
 
@@ -423,26 +428,34 @@ theorem execution_par_side {RG RH b : Set Sym} (hb : b ⊆ RG) (hd : Disjoint RG
 
 /-! ### The types of formulas -/
 
-namespace Formula
+section Formula
 
-theorem points_leaf (a : Sym) : (leaf a).points q s V = closureOn q s {a} (V a) := rfl
+open TranscendentalSyntax.ProofNets.Formula
 
-theorem tests_leaf (a : Sym) : (leaf a).tests q s V = polarOn q (flipSigns s) {a} (V a) := rfl
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.points_leaf (a : Sym) :
+    (leaf a).points q s V = closureOn q s {a} (V a) := rfl
 
-theorem points_tensor (G H : Formula Sym) : (tensor G H).points q s V =
-    closureOn q s ↑(G.leaves ∪ H.leaves) (G.points q s V + H.points q s V) := rfl
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.tests_leaf (a : Sym) :
+    (leaf a).tests q s V = polarOn q (flipSigns s) {a} (V a) := rfl
 
-theorem tests_tensor (G H : Formula Sym) : (tensor G H).tests q s V =
-    polarOn q (flipSigns s) ↑(G.leaves ∪ H.leaves) (G.points q s V + H.points q s V) := rfl
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.points_tensor (G H : Formula Sym) :
+    (tensor G H).points q s V =
+      closureOn q s ↑(G.leaves ∪ H.leaves) (G.points q s V + H.points q s V) := rfl
 
-theorem points_par (G H : Formula Sym) : (par G H).points q s V =
-    polarOn q s ↑(G.leaves ∪ H.leaves) (G.tests q s V + H.tests q s V) := rfl
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.tests_tensor (G H : Formula Sym) :
+    (tensor G H).tests q s V =
+      polarOn q (flipSigns s) ↑(G.leaves ∪ H.leaves) (G.points q s V + H.points q s V) := rfl
 
-theorem tests_par (G H : Formula Sym) : (par G H).tests q s V =
-    closureOn q (flipSigns s) ↑(G.leaves ∪ H.leaves) (G.tests q s V + H.tests q s V) := rfl
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.points_par (G H : Formula Sym) :
+    (par G H).points q s V =
+      polarOn q s ↑(G.leaves ∪ H.leaves) (G.tests q s V + H.tests q s V) := rfl
 
-theorem liesOn_of_mem_points {F : Formula Sym} {u : Series Sym} (hu : u ∈ F.points q s V) :
-    u.LiesOn (signedOn s ↑F.leaves) := by
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.tests_par (G H : Formula Sym) :
+    (par G H).tests q s V =
+      closureOn q (flipSigns s) ↑(G.leaves ∪ H.leaves) (G.tests q s V + H.tests q s V) := rfl
+
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.liesOn_of_mem_points {F : Formula Sym}
+    {u : Series Sym} (hu : u ∈ F.points q s V) : u.LiesOn (signedOn s ↑F.leaves) := by
   cases F with
   | leaf a =>
     show u.LiesOn (signedOn s ↑({a} : Finset Sym))
@@ -451,8 +464,8 @@ theorem liesOn_of_mem_points {F : Formula Sym} {u : Series Sym} (hu : u ∈ F.po
   | tensor G H => exact hu.1
   | par G H => exact hu.1
 
-theorem liesOn_of_mem_tests {F : Formula Sym} {x : Series Sym} (hx : x ∈ F.tests q s V) :
-    x.LiesOn (signedOn (flipSigns s) ↑F.leaves) := by
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.liesOn_of_mem_tests {F : Formula Sym}
+    {x : Series Sym} (hx : x ∈ F.tests q s V) : x.LiesOn (signedOn (flipSigns s) ↑F.leaves) := by
   cases F with
   | leaf a =>
     show x.LiesOn (signedOn (flipSigns s) ↑({a} : Finset Sym))
@@ -461,7 +474,7 @@ theorem liesOn_of_mem_tests {F : Formula Sym} {x : Series Sym} (hx : x ∈ F.tes
   | tensor G H => exact hx.1
   | par G H => exact hx.1
 
-theorem liesOn_of_mem_add_points {G H : Formula Sym} :
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.liesOn_of_mem_add_points {G H : Formula Sym} :
     ∀ u ∈ G.points q s V + H.points q s V, u.LiesOn (signedOn s ↑(G.leaves ∪ H.leaves)) :=
   liesOn_of_mem_add
     (fun _ hu => (liesOn_of_mem_points hu).mono
@@ -469,7 +482,7 @@ theorem liesOn_of_mem_add_points {G H : Formula Sym} :
     (fun _ hu => (liesOn_of_mem_points hu).mono
       (signedOn_mono _ (Finset.coe_subset.2 Finset.subset_union_right)))
 
-theorem liesOn_of_mem_add_tests {G H : Formula Sym} :
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.liesOn_of_mem_add_tests {G H : Formula Sym} :
     ∀ x ∈ G.tests q s V + H.tests q s V,
       x.LiesOn (signedOn (flipSigns s) ↑(G.leaves ∪ H.leaves)) :=
   liesOn_of_mem_add
@@ -479,7 +492,7 @@ theorem liesOn_of_mem_add_tests {G H : Formula Sym} :
       (signedOn_mono _ (Finset.coe_subset.2 Finset.subset_union_right)))
 
 /-- **The types of formulas are tight**, on the side of the tests. -/
-theorem tests_eq_polarOn {F : Formula Sym}
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.tests_eq_polarOn {F : Formula Sym}
     (hV : ∀ a ∈ F.leaves, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) :
     F.tests q s V = polarOn q (flipSigns s) ↑F.leaves (F.points q s V) := by
   cases F with
@@ -499,7 +512,7 @@ theorem tests_eq_polarOn {F : Formula Sym}
     rw [closureOn, flipSigns_flipSigns]
 
 /-- **The types of formulas are tight**, on the side of the points. -/
-theorem points_eq_polarOn {F : Formula Sym} :
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.points_eq_polarOn {F : Formula Sym} :
     F.points q s V = polarOn q s ↑F.leaves (F.tests q s V) := by
   cases F with
   | leaf a =>
@@ -932,7 +945,7 @@ theorem pointsPart_tensor {RG RH rG rH : Finset Sym} {oG oH : Finset (Finset Sym
 
 /-- A formula built from its leaves by tensors alone, such as the tensor `T_b` of the leaves of a
 block, bracketed in any way. -/
-def Formula.TensorOnly : Formula Sym → Prop
+def _root_.TranscendentalSyntax.ProofNets.Formula.TensorOnly : Formula Sym → Prop
   | .leaf _ => True
   | .tensor G H => G.TensorOnly ∧ H.TensorOnly
   | .par _ _ => False
@@ -940,7 +953,8 @@ def Formula.TensorOnly : Formula Sym → Prop
 /-- **The type of a block.** The points of a tensor of leaves with distinct symbols, bracketed in
 any way, are the closure of the sum of their generators: by stability (`add_mem_closureOn`) and
 as the closure is idempotent. -/
-theorem Formula.points_of_tensorOnly : ∀ {T : Formula Sym}, T.TensorOnly → T.DistinctLeaves →
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.points_of_tensorOnly :
+    ∀ {T : Formula Sym}, T.TensorOnly → T.DistinctLeaves →
     (∀ i ∈ T.leaves, ∀ v ∈ V i, v.LiesOn (signedOn s {i})) →
     T.points q s V = closureOn q s ↑T.leaves (∑ i ∈ T.leaves, V i)
   | .leaf a, _, _, _ => by
@@ -959,7 +973,7 @@ theorem Formula.points_of_tensorOnly : ∀ {T : Formula Sym}, T.TensorOnly → T
         (hR i hi v hv).mono (signedOn_mono _ (singleton_subset_coe_of_mem hi))
     show closureOn q s ↑(G.leaves ∪ H.leaves) (G.points q s V + H.points q s V) =
       closureOn q s ↑(G.leaves ∪ H.leaves) (∑ i ∈ G.leaves ∪ H.leaves, V i)
-    rw [Formula.points_of_tensorOnly hG hDG hVG, Formula.points_of_tensorOnly hH hDH hVH,
+    rw [points_of_tensorOnly hG hDG hVG, points_of_tensorOnly hH hDH hVH,
       Finset.sum_union hGH]
     refine Set.Subset.antisymm ?_ (closureOn_mono (Set.add_subset_add
       (subset_closureOn (hsum _ hVG)) (subset_closureOn (hsum _ hVH))))

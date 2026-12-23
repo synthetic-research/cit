@@ -81,7 +81,7 @@ Core declarations used: `Term.subst`, `Term.subst_var` (from `Terms.Term`); `Ter
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped ENNReal
 
 universe u v

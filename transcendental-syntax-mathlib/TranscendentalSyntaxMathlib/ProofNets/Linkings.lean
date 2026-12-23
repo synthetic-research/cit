@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Interactions.Sign
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
+import TranscendentalSyntaxMathlib.ProofNets.Switchings
 
 /-!
 # Linkings and proof nets
@@ -8,8 +8,8 @@ Paper III (Logic) at main 1bc4e5e9, Section 5, the paragraph "Formulas and proof
 Section 5.1): the linkings of the leaves of a formula, the correctness criterion of proof nets and
 mix nets, and the linkings given by proofs, on the switchings and blocks of `Switchings.lean`.
 These are the combinatorial parts of the proof of Lemma 5.3 (LOG-048, proof nets are uniform):
-they mention no interpretation and no series. `ProofNets.lean` gives the series of a linking and
-proves the lemma.
+they mention no interpretation and no series. `Lists/AtOne/Logic/UniformProofs.lean` gives the
+series of a linking and proves the lemma.
 
 * **Linkings** (`IsLinking`): a linking pairs each leaf `α`, of the sign `+`, with a leaf `α*`, of
   the sign `-`, of the same atom.
@@ -28,19 +28,18 @@ proves the lemma.
 * **Proofs** (`ProofLinking`): the linkings given by the axioms of proofs of a sequent, with the
   rules axiom, par, tensor, exchange and, where allowed, mix; with distinct leaves they are
   linkings of the leaves of the conclusion (`ProofLinking.isLinking`). For proofs without mix,
-  `UniformNets.lean` proves soundness from the semantics (`isProofNet_of_proofLinking`).
+  `Lists/AtOne/Logic/UniformNets.lean` proves soundness from the semantics
+  (`isProofNet_of_proofLinking`).
   Conversely, `Sequentialization.lean` constructs a proof with the given linking
   (`IsProofNet.proofLinking`). Fleury and Retoré's theorem for mix nets is
   `IsMixNet.proofLinking` in `MixNets.lean`, proved there from the cherry lemma (`cherryLemma` in
-  `FlippableCherries.lean`).
+  `Graphs/FlippableCherries.lean`).
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching`, `Switching.blocks` (from `Switchings`).
 -/
 
-namespace Contraction.AtOne
-
-open TranscendentalSyntax
+namespace TranscendentalSyntax.ProofNets
 
 universe u v
 
@@ -345,4 +344,4 @@ theorem isLinking {Γ : List (Formula Sym)} {L : Finset (Sym × Sym)}
 
 end ProofLinking
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets

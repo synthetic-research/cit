@@ -46,14 +46,14 @@ Core declarations used: `Sign` (from `Interactions.Sign`). Package declarations 
 `ProgPolars`); `Prog.focusOf` (from `Connections/ProgTypes.lean`); `Weights.aug`,
 `Weights.finFocus`, `Weights.goiFocus`, `Weights.setFocus` (from `Connections/FiveFoci.lean`);
 `Formula` (from `Switchings`); `IsMixNet` (from `Linkings`); `AcceptsSums`, `linkingSeries` (from
-`ProofNets`); `Interpretation`, `tightInterpretations`, `uniformPoints` (from `Interpretations`);
-`RecAccepts` (from `AtomTests`); `IsMixNet.linkingSeries_mem_uniformPoints` (from
-`UniformProofNets`).
+`UniformProofs`); `Interpretation`, `tightInterpretations`, `uniformPoints` (from
+`Interpretations`); `RecAccepts` (from `AtomTests`); `IsMixNet.linkingSeries_mem_uniformPoints`
+(from `UniformProofNets`).
 -/
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open CategoryTheory MonoidalCategory Contraction.Logic
 open scoped ENNReal
 
@@ -204,24 +204,27 @@ variable {Sym : Type u} [DecidableEq Sym] {Atom : Type v} {o : Sym} {atom : Sym 
 its second sentence, at the focus `F_fin` of Definition 3.2, LOG-015), for tight types: the series
 of a mix net of `F` is a uniform point of `F` at `F_fin` for every class of interpretations by
 tight types. -/
-theorem IsMixNet.linkingSeries_mem_uniformPoints_finAccepts (hC : C ⊆ tightInterpretations o)
-    (h : IsMixNet atom s F L) : linkingSeries L ∈ uniformPoints FinAccepts o atom s C F :=
+theorem _root_.TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts
+    (hC : C ⊆ tightInterpretations o) (h : IsMixNet atom s F L) :
+    linkingSeries L ∈ uniformPoints FinAccepts o atom s C F :=
   h.linkingSeries_mem_uniformPoints finAccepts_acceptsSums hC
 
 /-- **Mix nets are uniform at `F_GoI`** (Paper III (Logic) at main f3ba9872, Lemma 5.3, LOG-048,
 its second sentence, at the focus `F_GoI` of Definition 3.2, LOG-015), for tight types: the series
 of a mix net of `F` is a uniform point of `F` at `F_GoI` for every class of interpretations by
 tight types. -/
-theorem IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts (hC : C ⊆ tightInterpretations o)
-    (h : IsMixNet atom s F L) : linkingSeries L ∈ uniformPoints GoIAccepts o atom s C F :=
+theorem _root_.TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts
+    (hC : C ⊆ tightInterpretations o) (h : IsMixNet atom s F L) :
+    linkingSeries L ∈ uniformPoints GoIAccepts o atom s C F :=
   h.linkingSeries_mem_uniformPoints goiAccepts_acceptsSums hC
 
 /-- **Mix nets are uniform at `F_set`** (Paper III (Logic) at main f3ba9872, Lemma 5.3, LOG-048,
 its second sentence, at the focus `F_set` of Definition 3.2, LOG-015), for tight types: the series
 of a mix net of `F` is a uniform point of `F` at `F_set` for every class of interpretations by
 tight types. -/
-theorem IsMixNet.linkingSeries_mem_uniformPoints_setAccepts (hC : C ⊆ tightInterpretations o)
-    (h : IsMixNet atom s F L) : linkingSeries L ∈ uniformPoints SetAccepts o atom s C F :=
+theorem _root_.TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts
+    (hC : C ⊆ tightInterpretations o) (h : IsMixNet atom s F L) :
+    linkingSeries L ∈ uniformPoints SetAccepts o atom s C F :=
   h.linkingSeries_mem_uniformPoints setAccepts_acceptsSums hC
 
 end MixNets

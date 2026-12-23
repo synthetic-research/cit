@@ -9,7 +9,7 @@ Step (g) of the proof of the theorem "Tight types at F_rec" (LOG-154), being pla
 interaction is a tree with one instance of each block test and of each wire, joined at the
 leaves; so the pairs and the blocks of any switching form a tree, and the linking is a proof
 net." The module `WireSums` proves the first sentence. This module proves the second, at the
-record focus on the series at 1, for the correctness criterion of the module `ProofNets`: at
+record focus on the series at 1, for the correctness criterion of the module `Linkings`: at
 every switching, the pairs join every two blocks (`Switching.LinksConnect`) and every pair is a
 bridge (`Switching.LinksAcyclic`).
 
@@ -44,7 +44,7 @@ bridge (`Switching.LinksAcyclic`).
 * **Proofs give proof nets** (`linkingSeries_pairWire`, `linkingSeries_injective`,
   `ProofLinking.nonempty`, `isProofNet_of_proofLinking_of_ne`, `isProofNet_of_proofLinking`):
   with the lemma "Proof nets are uniform" (label `lem:nets-uniform`), which the module
-  `ProofNets` proves for the linkings of proofs (`linkingSeries_mem_uniformPoints`), the linking
+  `UniformProofs` proves for the linkings of proofs (`linkingSeries_mem_uniformPoints`), the linking
   of a proof without mix is a proof net, as a linking is determined by its series: the soundness
   half of Danos and Regnier's theorem, obtained from the semantics. Any two distinct symbols
   serve for the record focus, and the two leaves of a pair of the linking, which is not empty,
@@ -53,9 +53,9 @@ bridge (`Switching.LinksAcyclic`).
 The paper's "one instance of each wire" is not used as such: the proof uses that the links at the
 two leaves of a pair meet at one wire, as every literal at a leaf in a clause of `ρ` is the end
 of the one link at that leaf (`LeafLink.eq_point`). In the other direction, every proof net
-gives a proof without mix (`IsProofNet.proofLinking` in `Sequentialization.lean`). Applying
-`linkingSeries_mem_uniformPoints` in `ProofNets.lean` to that proof gives uniformity for tight
-types. This module states the direction from the two point memberships to a proof net.
+gives a proof without mix (`IsProofNet.proofLinking` in `ProofNets/Sequentialization.lean`).
+Applying `linkingSeries_mem_uniformPoints` in `UniformProofs.lean` to that proof gives uniformity
+for tight types. This module states the direction from the two point memberships to a proof net.
 `UniformProofNets.lean` states the converse and the corollary as an equivalence
 (`IsProofNet.mem_points_twoInterpretations`, `mem_points_twoInterpretations_iff`). That no
 single tight interpretation works for every formula is `not_forall_characterisesProofs` in
@@ -71,7 +71,7 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 `Completion.closed` (from `Execution.Completion`).
 Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pairWire_injective`
 (from `WireSums`); `pairWire`, `heads_pairWire`, `linkingSeries`,
-`linkingSeries_mem_uniformPoints` (from `ProofNets`); `IsLinking`, `Switching.Joined`,
+`linkingSeries_mem_uniformPoints` (from `UniformProofs`); `IsLinking`, `Switching.Joined`,
 `Switching.LinksConnect`, `Switching.LinksAcyclic`, `IsProofNet`, `ProofLinking`,
 `ProofLinking.mem_leaves` (from `Linkings`); `Formula`,
 `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
@@ -102,7 +102,7 @@ Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pair
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 
 universe u v
 
@@ -597,9 +597,9 @@ theorem linkingSeries_injective : Function.Injective (linkingSeries (Sym := Sym)
 
 /-- **The linking of a proof is not empty**: an axiom gives one pair, the par and exchange rules
 keep the linking, and the tensor and mix rules take unions. -/
-theorem ProofLinking.nonempty {atom : Sym → Atom} {s : Sym → Sign} {mix : Bool}
-    {Γ : List (Formula Sym)} {L : Finset (Sym × Sym)} (h : ProofLinking atom s mix Γ L) :
-    L.Nonempty := by
+theorem _root_.TranscendentalSyntax.ProofNets.ProofLinking.nonempty {atom : Sym → Atom}
+    {s : Sym → Sign} {mix : Bool} {Γ : List (Formula Sym)} {L : Finset (Sym × Sym)}
+    (h : ProofLinking atom s mix Γ L) : L.Nonempty := by
   induction h with
   | axiomRule => exact Finset.singleton_nonempty _
   | par _ ih => exact ih

@@ -55,7 +55,7 @@ Core declarations used: `Sign`, `Sign.flip`. Package declarations used: `Configu
 
 namespace Contraction
 
-open TranscendentalSyntax GroundSemantics
+open TranscendentalSyntax TranscendentalSyntax.ProofNets GroundSemantics
 open scoped Pointwise
 
 universe u v
@@ -182,13 +182,15 @@ theorem polarOn_closed {t : Sym → Sign} {R : Set Sym} {X : Set (Series Sym)}
   rw [closureOn, flipSigns_flipSigns] at h
   exact h
 
-namespace Formula
+section Formula
+
+open TranscendentalSyntax.ProofNets.Formula
 
 variable {s : Sym → Sign} {V V' : Sym → Set (Series Sym)}
 
 /-- **A type depends on its leaves only through their polars**: two families of generators whose
 polars agree at each leaf give the same type. -/
-theorem type_congr : ∀ {F : Formula Sym},
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.type_congr : ∀ {F : Formula Sym},
     (∀ a ∈ F.leaves, polarOn q (flipSigns s) {a} (V a) = polarOn q (flipSigns s) {a} (V' a)) →
     F.type q s V = F.type q s V'
   | .leaf a, h => by
@@ -213,12 +215,12 @@ theorem type_congr : ∀ {F : Formula Sym},
         closureOn q (flipSigns s) ↑(G.leaves ∪ H.leaves) ((type q s V' G).2 + (type q s V' H).2))
     rw [hG, hH]
 
-theorem points_congr {F : Formula Sym}
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.points_congr {F : Formula Sym}
     (h : ∀ a ∈ F.leaves, polarOn q (flipSigns s) {a} (V a) = polarOn q (flipSigns s) {a} (V' a)) :
     F.points q s V = F.points q s V' := by
   rw [points, points, type_congr h]
 
-theorem tests_congr {F : Formula Sym}
+theorem _root_.TranscendentalSyntax.ProofNets.Formula.tests_congr {F : Formula Sym}
     (h : ∀ a ∈ F.leaves, polarOn q (flipSigns s) {a} (V a) = polarOn q (flipSigns s) {a} (V' a)) :
     F.tests q s V = F.tests q s V' := by
   rw [tests, tests, type_congr h]

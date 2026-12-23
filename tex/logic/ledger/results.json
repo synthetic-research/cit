@@ -3605,17 +3605,17 @@
     {
      "name": "Contraction.AtOne.uniformPoints_eq_polarOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Interpretations.lean",
-     "line": 364
+     "line": 366
     },
     {
      "name": "Contraction.AtOne.closureOn_uniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Interpretations.lean",
-     "line": 379
+     "line": 381
     },
     {
      "name": "Contraction.AtOne.mem_uniformPoints_of_polarOn_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Interpretations.lean",
-     "line": 391
+     "line": 393
     }
    ],
    "proofs": [
@@ -3661,27 +3661,27 @@
    "section": "5",
    "section_title": "Proofs as uniform points",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; also Lean, for tight types only, on the series at 1 in one set of symbols, at any focus, for formulas with distinct leaves: for every proof net, through sequentialization, Contraction.AtOne.IsProofNet.linkingSeries_mem_uniformPoints and Contraction.AtOne.IsProofNet.proofLinking; for the linkings of proofs, with the mix rule when the focus accepts sums, Contraction.AtOne.ProofLinking.linkingSeries_mem_points and Contraction.AtOne.linkingSeries_mem_uniformPoints; the theorem of Fleury and Retoré, which the proof cites for mix nets, is not in Lean, so the clause for mix nets is by hand only, at main f3ba9872",
+   "status": "by hand, proof in the paper; also Lean, for tight types only, on the series at 1 in one set of symbols, at any focus, for formulas with distinct leaves: for every proof net, through sequentialization, TranscendentalSyntax.ProofNets.IsProofNet.linkingSeries_mem_uniformPoints and TranscendentalSyntax.ProofNets.IsProofNet.proofLinking; for the linkings of proofs, with the mix rule when the focus accepts sums, TranscendentalSyntax.ProofNets.ProofLinking.linkingSeries_mem_points and Contraction.AtOne.linkingSeries_mem_uniformPoints; the theorem of Fleury and Retoré, which the proof cites for mix nets, is not in Lean, so the clause for mix nets is by hand only, at main f3ba9872",
    "lean": [
     {
-     "name": "Contraction.AtOne.IsProofNet.linkingSeries_mem_uniformPoints",
+     "name": "ProofNets.IsProofNet.linkingSeries_mem_uniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
      "line": 118
     },
     {
-     "name": "Contraction.AtOne.IsProofNet.proofLinking",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Sequentialization.lean",
+     "name": "ProofNets.IsProofNet.proofLinking",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Sequentialization.lean",
      "line": 313
     },
     {
-     "name": "Contraction.AtOne.ProofLinking.linkingSeries_mem_points",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProofNets.lean",
-     "line": 280
+     "name": "ProofNets.ProofLinking.linkingSeries_mem_points",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean",
+     "line": 285
     },
     {
      "name": "Contraction.AtOne.linkingSeries_mem_uniformPoints",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProofNets.lean",
-     "line": 451
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean",
+     "line": 458
     }
    ],
    "proofs": [
@@ -7947,17 +7947,17 @@
     {
      "name": "Contraction.AtOne.blockTests_mem_tests",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean",
-     "line": 1072
+     "line": 1086
     },
     {
      "name": "Contraction.AtOne.execution_mem_block",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean",
-     "line": 1080
+     "line": 1094
     },
     {
      "name": "Contraction.AtOne.execution_mem_tensor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean",
-     "line": 1090
+     "line": 1104
     },
     {
      "name": "Contraction.AtOne.recordedBlockTests_mem_tests",
@@ -8015,26 +8015,26 @@
    "section": "5.8",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper; also Lean, both directions, at the record focus on the series at 1: for formulas with distinct leaves, Contraction.AtOne.uniformPoints_tight_eq; for sequents with distinct leaves, each read as the par of its formulas in any order, Contraction.AtOne.uniformPoints_tight_eq_sequent and Contraction.AtOne.uniformPoints_tight_sequentPar_perm; sequentialization, which the proof takes from the literature, is Contraction.AtOne.IsProofNet.proofLinking, at main f3ba9872",
+   "status": "by hand, proof in the paper; also Lean, both directions, at the record focus on the series at 1: for formulas with distinct leaves, Contraction.AtOne.uniformPoints_tight_eq; for sequents with distinct leaves, each read as the par of its formulas in any order, Contraction.AtOne.uniformPoints_tight_eq_sequent and Contraction.AtOne.uniformPoints_tight_sequentPar_perm; sequentialization, which the proof takes from the literature, is TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872",
    "lean": [
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 145
+     "line": 147
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq_sequent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 171
+     "line": 173
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_sequentPar_perm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 185
+     "line": 187
     },
     {
-     "name": "Contraction.AtOne.IsProofNet.proofLinking",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Sequentialization.lean",
+     "name": "ProofNets.IsProofNet.proofLinking",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Sequentialization.lean",
      "line": 313
     }
    ],
@@ -8089,12 +8089,12 @@
     {
      "name": "Contraction.AtOne.mem_points_twoInterpretations_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 222
+     "line": 224
     },
     {
      "name": "Contraction.AtOne.not_forall_characterisesProofs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 321
+     "line": 323
     }
    ],
    "proofs": [

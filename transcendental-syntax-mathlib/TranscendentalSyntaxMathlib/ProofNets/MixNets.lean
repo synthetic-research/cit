@@ -1,7 +1,7 @@
 import Mathlib.Data.List.Forall2
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.FlippableCherries
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NodeGraphs
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Sequentialization
+import TranscendentalSyntaxMathlib.Graphs.FlippableCherries
+import TranscendentalSyntaxMathlib.ProofNets.NodeGraphs
+import TranscendentalSyntaxMathlib.ProofNets.Sequentialization
 
 /-!
 # Fleury and Retoré's theorem
@@ -38,9 +38,9 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `Switching.choice` (from `NodeGraphs`).
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.ProofNets
 
-open TranscendentalSyntax
+open TranscendentalSyntax.Graphs
 
 universe u v
 
@@ -283,4 +283,4 @@ theorem IsMixNet.proofLinking {F : Formula Sym} {L : Finset (Sym × Sym)}
         exact Finset.card_erase_lt_of_mem hq
       exact (ih _ hlt h' rfl).unflip (.cons (Formula.unflip_flipAt F q) .nil)
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets

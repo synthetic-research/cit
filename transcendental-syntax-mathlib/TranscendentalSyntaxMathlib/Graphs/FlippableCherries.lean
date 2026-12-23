@@ -1,5 +1,5 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.CherryGraphs
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.SplittingVertices
+import TranscendentalSyntaxMathlib.Graphs.CherryGraphs
+import TranscendentalSyntaxMathlib.Graphs.SplittingVertices
 
 /-!
 # The cherry lemma
@@ -57,7 +57,7 @@ Package declarations used: `Multigraph`, `Multigraph.Joins`, `Multigraph.Joined`
 declarations are used.
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.Graphs
 
 universe u v w
 
@@ -466,4 +466,4 @@ theorem cherryLemma : CherryLemma.{u, w} := by
     (G.centre q₀) q₀ hq₀ .refl
   exact ⟨q, hq, hqf⟩
 
-end Contraction.AtOne
+end TranscendentalSyntax.Graphs

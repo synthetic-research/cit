@@ -91,7 +91,7 @@ Core declarations used: `Interaction.ofRoles`, `Interaction.roleOcc`,
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped ENNReal
 
 universe u v

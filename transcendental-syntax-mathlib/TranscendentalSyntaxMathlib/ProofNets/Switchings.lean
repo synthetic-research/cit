@@ -30,7 +30,7 @@ premise of every par (`Switching.leftmost`).
 No core or package declarations are used.
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.ProofNets
 
 universe u
 
@@ -271,4 +271,4 @@ theorem wellFormed : âˆ€ {F : Formula Sym} (w : Switching F), F.DistinctLeaves â
 
 end Switching
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets

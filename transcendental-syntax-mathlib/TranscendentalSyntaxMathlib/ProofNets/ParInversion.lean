@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
+import TranscendentalSyntaxMathlib.ProofNets.Linkings
 
 /-!
 # The par of a sequent, and par inversion
@@ -29,9 +29,7 @@ Core declarations used: `Sign` (from `Interactions.Sign`). Package declarations 
 `ProofLinking.tensor`, `ProofLinking.exchange`, `ProofLinking.mix` (from `Linkings`).
 -/
 
-namespace Contraction.AtOne
-
-open TranscendentalSyntax
+namespace TranscendentalSyntax.ProofNets
 
 universe u v
 
@@ -192,4 +190,4 @@ theorem sequentPar_iff {G : Formula Sym} {Γ : List (Formula Sym)} {L : Finset (
 
 end ProofLinking
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets

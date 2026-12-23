@@ -62,7 +62,7 @@ Package declarations used: `spareInterpretation`, `spareInterpretation_mem`, `sp
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped ENNReal
 
 universe u v

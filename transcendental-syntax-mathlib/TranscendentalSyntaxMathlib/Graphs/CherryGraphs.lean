@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Forests
+import TranscendentalSyntaxMathlib.Graphs.Forests
 
 /-!
 # Cherry graphs and par graphs
@@ -62,7 +62,7 @@ Package declarations used: `Multigraph`, `Multigraph.Joins`, `Multigraph.Joined`
 `Multigraph.Contracts.acyclic_of` (from `Forests`). No core declarations are used.
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.Graphs
 
 universe u v w
 
@@ -586,4 +586,4 @@ theorem exists_flippable (hC : CherryLemma.{u, w}) :
 
 end ParGraph
 
-end Contraction.AtOne
+end TranscendentalSyntax.Graphs

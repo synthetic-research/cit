@@ -68,7 +68,7 @@ declarations used: `Slot`, `Slot.literal`, `Slot.getElem?_literal`, `Slot.sign_l
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped ENNReal
 
 universe u v

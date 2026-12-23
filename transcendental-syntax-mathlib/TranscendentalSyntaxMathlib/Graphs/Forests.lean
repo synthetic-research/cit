@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Multigraphs
+import TranscendentalSyntaxMathlib.Graphs.Multigraphs
 
 /-!
 # Forests and contraction
@@ -38,7 +38,7 @@ Package declarations used: `Multigraph`, `Multigraph.Joins`, `Multigraph.Joined`
 `Multigraphs`). No core declarations are used.
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.Graphs
 
 universe u v w x
 
@@ -382,4 +382,4 @@ end Contracts
 
 end Multigraph
 
-end Contraction.AtOne
+end TranscendentalSyntax.Graphs

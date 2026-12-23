@@ -85,7 +85,7 @@ Core declarations used: `Sign`, `Sign.flip`. Package declarations used: `Focus`,
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open CategoryTheory MonoidalCategory Contraction.Logic
 open scoped Pointwise
 open Function (Embedding)
@@ -502,9 +502,19 @@ theorem image_polar_par (hj : ∀ a, P.sign a = t (j a)) (hj' : ∀ a, P'.sign a
 
 end TensorPar
 
+end Contraction.AtOne
+
 /-! ## Formulas -/
 
-namespace Formula
+namespace TranscendentalSyntax.ProofNets.Formula
+
+open Contraction.AtOne Contraction.AtOne.CalculusProg
+open CategoryTheory MonoidalCategory Contraction.Logic
+open scoped Pointwise
+
+universe u
+
+variable {Sym : Type u}
 
 variable (s : Sym → Sign)
 
@@ -691,6 +701,4 @@ theorem image_tightType (F : Formula Sym) (hF : F.DistinctLeaves)
       testSeries (F.placement s hF) '' (F.tightType s q V).obj.tests = F.tests q s V :=
   image_progPoints s q V F hF hV
 
-end Formula
-
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets.Formula

@@ -68,7 +68,7 @@ Package declarations used: `LeafLink`, `exists_leafLink`, `LeafLink.eq_point`,
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 
 universe u v
 

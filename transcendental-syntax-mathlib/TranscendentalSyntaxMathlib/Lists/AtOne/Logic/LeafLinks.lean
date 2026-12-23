@@ -44,7 +44,7 @@ used: `Interaction.Accepted`, `Interaction.literal_eq_some`, `Interaction.item_e
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 
 universe u
 
@@ -159,15 +159,11 @@ namespace AtOne
 
 /-! ## The blocks of a switching cover the leaves -/
 
-namespace Switching
-
 /-- **Every leaf lies in a block.** -/
-theorem exists_mem_blocks {a : Sym} {F : Formula Sym} (w : Switching F) (ha : a ∈ F.leaves) :
-    ∃ b ∈ w.blocks, a ∈ b := by
+theorem _root_.TranscendentalSyntax.ProofNets.Switching.exists_mem_blocks {a : Sym}
+    {F : Formula Sym} (w : Switching F) (ha : a ∈ F.leaves) : ∃ b ∈ w.blocks, a ∈ b := by
   rw [← w.biUnion_blocks, Finset.mem_biUnion] at ha
   exact ha
-
-end Switching
 
 /-! ## The indices of `ρ + Σ_j τ_j` -/
 

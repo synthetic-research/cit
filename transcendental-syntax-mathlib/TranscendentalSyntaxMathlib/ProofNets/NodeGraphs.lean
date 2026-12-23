@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Sum
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.CherryGraphs
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
+import TranscendentalSyntaxMathlib.Graphs.CherryGraphs
+import TranscendentalSyntaxMathlib.ProofNets.Linkings
 
 /-!
 # The par graph of a formula with a linking
@@ -8,7 +8,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
 Paper III (Logic) at main 1bc4e5e9, Section 5, the paragraph "Formulas and proofs" (before
 Section 5.1): mix nets, whose switching graphs are forests (`IsMixNet`, in `Linkings.lean`, read
 on the blocks of the switchings). This module reads the same criterion on a graph of the nodes of
-the formula, a par graph in the sense of `CherryGraphs.lean`, so that pars can be flipped there.
+the formula, a par graph in the sense of `Graphs/CherryGraphs.lean`, so that pars can be flipped
+there.
 It prepares a proof of Fleury and Retoré's theorem, which the paper cites in that paragraph and
 uses for the clause of Lemma 5.3 (LOG-048) on mix nets.
 
@@ -52,9 +53,9 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 (from `CherryGraphs`).
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.ProofNets
 
-open TranscendentalSyntax Multigraph
+open TranscendentalSyntax.Graphs TranscendentalSyntax.Graphs.Multigraph
 
 universe u v
 
@@ -679,14 +680,13 @@ end Switching
 
 /-! ### Edges from positions to their premises -/
 
-namespace Multigraph
-
 /-- **Edges from positions to their premises form a forest**: if each edge `e` goes from a
 position `p` to `p ++ [b]`, where `(p, b)` is its label, and different edges have different
 labels, the multigraph is a forest. Without an edge `e`, the positions that extend its second end
 are closed under the other edges, and its first end is not one of them. -/
-theorem acyclic_of_labels {E : Type v} [DecidableEq E] (G : Multigraph (List Bool) E)
-    (lab : E → List Bool × Bool) (hlab : ∀ e ∈ G.edges, ∀ e' ∈ G.edges, lab e = lab e' → e = e')
+theorem _root_.TranscendentalSyntax.Graphs.Multigraph.acyclic_of_labels {E : Type v}
+    [DecidableEq E] (G : Multigraph (List Bool) E) (lab : E → List Bool × Bool)
+    (hlab : ∀ e ∈ G.edges, ∀ e' ∈ G.edges, lab e = lab e' → e = e')
     (hends : ∀ e ∈ G.edges, G.ends e = ((lab e).1, (lab e).1 ++ [(lab e).2])) : G.Acyclic := by
   intro e he hj
   have key : ∀ {x y}, (G.eraseEdge e).Joined x y →
@@ -714,8 +714,6 @@ theorem acyclic_of_labels {E : Type v} [DecidableEq E] (G : Multigraph (List Boo
   have := h2.length_le
   simp only [List.length_append, List.length_cons, List.length_nil] at this
   omega
-
-end Multigraph
 
 /-! ### The par graph of a formula with a linking -/
 
@@ -996,4 +994,4 @@ theorem isMixNet_iff {Atom : Type v} {atom : Sym → Atom} {s : Sym → Sign} :
 
 end Formula
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets
