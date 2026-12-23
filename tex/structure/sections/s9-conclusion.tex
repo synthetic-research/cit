@@ -75,7 +75,8 @@ contexts link, on ground public labels and in the other cases of
 Theorem~\ref{context:thm-sm-counts}. Contexts whose groups fix positions
 can see more of the counts than all contexts with trivial groups
 (Theorem~\ref{context:thm-groups-see-more}); contexts whose groups act
-freely on positions cannot
+freely on positions cannot, when enough symbols are fresh for the block
+gadgets that unfold them
 (Corollary~\ref{plain:cor-semiregular-contexts}).
 
 \paragraph{Each kind of information is needed on some programme.}
@@ -358,11 +359,15 @@ the question in general.
 
 \paragraph{Plain contexts.}
 All the contexts used above to tell programmes apart are plain. Under
-structural maximality, given enough fresh symbols, plain contexts see
-everything that contexts see on sets, and on counts everything that
-contexts with trivial groups see (Corollary~\ref{cor:plain-contexts});
-contexts whose groups act freely on positions see no more
-(Corollary~\ref{plain:cor-semiregular-contexts}). Contexts with other
+structural maximality, plain contexts see on sets everything that a context
+sees for which enough public symbols are fresh, for it and for the two
+programmes, to build its gadget, and on counts everything that such a
+context with trivial groups sees when enough are fresh to build its marked
+gadget (Corollary~\ref{cor:plain-contexts}); a context whose groups act
+freely on positions sees no more than contexts with trivial groups when
+enough symbols are fresh for its block gadgets, and no more than plain
+contexts when enough are fresh for the marked gadget of the context that
+unfolds it as well (Corollary~\ref{plain:cor-semiregular-contexts}). Contexts with other
 groups can see more: the two programmes of
 Theorem~\ref{context:thm-groups-see-more} have the same counts beside
 every context with trivial groups and the same weights beside every
@@ -588,10 +593,13 @@ transparency is enough but not always necessary
 when the private literals of the module are ground.
 
 \paragraph{Plain representations.}
-Plain contexts that may use enough fresh symbols tell programmes apart as
-well as all contexts do on sets, and as well on counts as contexts with
-trivial groups (Corollary~\ref{cor:plain-contexts}) and contexts whose
-groups act freely on positions
+Under structural maximality, plain contexts tell two programmes apart on
+sets whenever a context does for which enough public symbols are fresh,
+for it and for the two programmes, to build its gadget, and on counts
+whenever such a context with trivial groups does for which enough are fresh
+to build its marked gadget (Corollary~\ref{cor:plain-contexts}), or such a
+context whose groups act freely on positions, given fresh symbols for its
+block gadgets and for the marked gadget of the context that unfolds it
 (Corollary~\ref{plain:cor-semiregular-contexts}); contexts with other
 groups can do better (Theorem~\ref{context:thm-groups-see-more}), and
 Question~\ref{q:groups-plain} asks by how much. Narrow plain contexts,

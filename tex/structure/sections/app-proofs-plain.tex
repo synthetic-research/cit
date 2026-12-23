@@ -757,30 +757,27 @@ $f^+(s)$, so no class has that residual. Both contexts are free of every
 symbol other than $f$.
 
 \begin{corollary}[Plain contexts suffice]\label{cor:plain-contexts}
-Let $H$ be a set of symbols, and $X$ and $Y$ programmes. Suppose that for
-every context $W$ for $H$ there are symbols outside $H$, fresh for $X$,
-for $Y$ and for $W$, as many as $\Gad((W^\circ)^\flat)$ needs with
-$S := \emptyset$. Then
-\begin{leftdisplay}
-&X \cxs{H} Y \iff \Res\bigl((X + T)_{\Sym}\bigr) = \Res\bigl((Y +
-  T)_{\Sym}\bigr) \text{ for every plain context } T.
-\end{leftdisplay}
-If there is, besides, for every such $W$ whose groups are trivial, one
-more such symbol, then likewise $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have
-the same counts, refined by degree, for every context $W$ for $H$ whose
-groups are trivial exactly when they have the same counts, refined by
-degree, for every plain context $W$.
+Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $W$ a context for
+$H$ for which there are symbols outside $H$, fresh for $X$, for $Y$ and
+for $W$, as many as $\Gad((W^\circ)^\flat)$ needs with $S := \emptyset$.
+\begin{enumerate}
+\item If $\Res((X + T)_{\Sym}) = \Res((Y + T)_{\Sym})$ for every plain
+  context $T$, then $\Res((X + W)_{\Sym}) = \Res((Y + W)_{\Sym})$.
+\item Suppose that the groups of $W$ are trivial and that there is one
+  more such symbol. If $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$ have the same
+  counts, refined by degree, for every plain context $T$, then so do
+  $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$.
+\end{enumerate}
 \end{corollary}
 % status: by hand, proof in the paper
 
 \begin{proof}
-Plain contexts are contexts with trivial groups, which gives one direction
-of each statement. Conversely, let $W$ be a context for $H$. The classes of
+(1) The classes of
 $(X + W)_{\Sym}$ are those of $(X + W^\circ)_{\Sym}$ whose residual has no
 label in $\Req(W)$, with the same residuals, groups and degrees, and
 likewise for $Y$ (Section~\ref{staging:context-requirement}); $W^\circ$ is a context for
-$H$, with the groups of $W$. So we may take $W = W^\circ$, whose
-requirement its labels present. Sums and
+$H$, with the groups of $W$, and it uses only symbols that $W$ uses. So we
+may take $W = W^\circ$, whose requirement its labels present. Sums and
 execution respect equivalence over $\Rc$ (Lemma~\ref{lem:A2}), so we may
 take $W$ on a skeletal presentation. The programmes $X + W$ and $X +
 W^\flat$ then have the same objects and labelled lists, so the interactions over them are the same, accepted under the same
@@ -799,10 +796,11 @@ sums commute (Theorem~\ref{thm:algebra}), the classes of $(X +
 W^\flat)_{\Sym}$ and of $(X + \Gad(W^\flat))_{\Sym}$ are in a bijection that
 keeps residuals up to variants, and so are those of $(Y + W^\flat)_{\Sym}$
 and of $(Y + \Gad(W^\flat))_{\Sym}$. The hypothesis at $T :=
-\Gad(W^\flat)$ therefore gives the conclusion at $W$ on sets.
+\Gad(W^\flat)$ therefore gives the conclusion at $W$.
 
-For counts, $W = W^\flat$ by hypothesis, but $\Gad(W)$ does not keep
-degrees: a pair of instances of $N_C$ and $M_C$ has the degree $2$, and an
+(2) The reductions of (1) apply to counts as well, as they keep groups
+and degrees, and then $W = W^\flat$, as its groups are trivial; but
+$\Gad(W)$ does not keep degrees: a pair of instances of $N_C$ and $M_C$ has the degree $2$, and an
 instance of $V_C$ the degree $1$, while the instance of $C$ that they stand
 for has the degree of its index. Markers record these degrees. Take the
 ground terms $\nu(1) := \nil$ and $\nu(n + 1) := (\nil, \nu(n))$ of
@@ -968,8 +966,11 @@ for $Y$ and for $W$, as many as the block gadgets of $W$ need. If
 $(X + T)^\gamma_{\Sym}$ and $(Y + T)^\gamma_{\Sym}$ have the same counts,
 refined by degree, for every context $T$ for $H$ whose groups are trivial,
 then so do $(X + W)^\gamma_{\Sym}$ and $(Y + W)^\gamma_{\Sym}$. Under
-structural maximality, with enough fresh symbols for the counts of
-Corollary~\ref{cor:plain-contexts} as well, plain contexts $T$ suffice;
+structural maximality, plain contexts $T$ suffice when there are, besides,
+symbols outside $H$, fresh for $X$, for $Y$ and for the programme $W'$ of
+Proposition~\ref{plain:prop-semiregular-contexts} that these block gadgets
+build from $W$, as many as $\Gad((W'^\circ)^\flat)$ needs with
+$S := \emptyset$, and one more;
 under completeness they suffice when the lists of $W$ are labelled by
 themselves and, besides, every index of $W$ whose framed image is trivial
 has the degree $1$ or there is one more fresh symbol
@@ -993,8 +994,10 @@ of $(X + W)^\gamma_{\Sym}$ of degree $d$ over a list $R$ is the sum, over
 the families $(n_j)_j$, of the numbers of classes of
 $(X + W')^\gamma_{\Sym}$ of degree $d + \sum_j n_j (|G_j| - n(j))$ over $R$
 followed by the blocks, and likewise for $Y$; the terms agree by
-hypothesis, hence the sums. Under structural maximality,
-Corollary~\ref{cor:plain-contexts} gives the hypothesis from plain
+hypothesis, hence the sums. The hypothesis served only at $T := W'$,
+a context for $H$ with trivial groups. Under structural maximality,
+Corollary~\ref{cor:plain-contexts}(2), applied to $W'$ with the further
+symbols, gives equal counts, refined by degree, beside $W'$ from plain
 contexts. Under completeness, Proposition~\ref{plain:prop-plain-complete}
 gives the conclusion from plain contexts under its conditions.
 \end{proof}
@@ -1055,8 +1058,10 @@ plain context for $H$, as its literals are those of $W'$, and the
 hypothesis at $T$ equates the terms, hence the sums.
 \end{proof}
 
-So contexts whose framed images are semiregular see no more than contexts
-with trivial groups, and, under structural maximality, than plain contexts.
+So a context whose framed images are semiregular sees no more than
+contexts with trivial groups when enough symbols are fresh for its block
+gadgets, and, under structural maximality, no more than plain contexts when
+enough are fresh for the marked gadget of the programme $W'$ as well.
 Contexts with other groups can see more: in
 Theorem~\ref{context:thm-groups-see-more} a context whose group fixes some
 positions of its list separates two modules that all contexts with trivial
