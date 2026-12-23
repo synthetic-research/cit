@@ -2826,12 +2826,12 @@ the two conditions their sums with $c \emptyconf$ are accepted. \qed
 
 \paragraph{Proof of Remark~\ref{proofs:rem:family-foci}.}
 When $\foc$ isolates $\emptyconf$ and accepts some $\lambda_0 \emptyconf$
-with $\lambda_0 > 0$, a scalar $l$ tolerated by a shift set $\Theta$ gives
-the accepted scalar $l + j \emptyconf$, with a positive weight on
-$\emptyconf$, so $l = \lambda \emptyconf$ with $\lambda + \Theta \subseteq
-S_\foc$, or $l = \infty \emptyconf$ if $\foc$ accepts $\infty
-\emptyconf$; and an absorbed scalar $r$ gives the accepted scalar $\lambda_0
-\emptyconf + r$, so $r$ is a multiple of $\emptyconf$.
+with $\lambda_0 > 0$, a scalar $l$ tolerated by a shift set $\Theta$ that
+holds a positive number $j$ gives the accepted scalar $l + j \emptyconf$,
+with a positive weight on $\emptyconf$, so $l = \lambda \emptyconf$ with
+$\lambda + \Theta \subseteq S_\foc$, or $l = \infty \emptyconf$ if $\foc$
+accepts $\infty \emptyconf$; and an absorbed scalar $r$ gives the accepted
+scalar $\lambda_0 \emptyconf + r$, so $r$ is a multiple of $\emptyconf$.
 
 (1) As $N_\foc$ is empty and $\foc$ rejects $\infty \emptyconf$, the
 accepted scalars are the $\lambda \emptyconf$ with $\lambda \in S_\foc$,
@@ -2856,8 +2856,10 @@ and $\Theta + \Theta \subseteq \Theta$. By induction on $r$, $\foc$
 accepts $j \emptyconf + l_1 + \dots + l_r$ for $j \in \Theta$ and $l_i
 \in L_\Theta$: the scalar $j \emptyconf + l_1 + \dots + l_{r - 1}$ is
 accepted and has a weight at least $j$ on $\emptyconf$, so it is $j'
-\emptyconf$ with $j' \in \Theta$, and $\foc$ accepts $j' \emptyconf +
-l_r$. As $\Theta \subseteq [T + 1, \infty)$, it is gapped, so
+\emptyconf$ with $j' \ge j$, and $j'$ is finite, as a focus gapped above
+$T$ rejects $\infty \emptyconf$; so $j' \in \Theta$, and $\foc$ accepts
+$j' \emptyconf + l_r$. As $\Theta \subseteq [T + 1, \infty)$, it is
+gapped, so
 Theorem~\ref{proofs:thm:d-uniform}(1) and~(2) apply. Every $c \in
 S_\foc$ has $S_\foc + c \subseteq S_\foc$; so if $N_\foc \subseteq
 \{\zs\}$, $\foc$ absorbs $c \emptyconf$ for the $c > 0$ in $S_\foc$, and
@@ -3233,11 +3235,13 @@ accepts $\lambda E_0$ for arbitrarily large $\lambda$, it is not bounded,
 and it lies in the third class exactly when it absorbs only $\zs$. If it
 absorbs $r$, then $\lambda E_0 + r$ is accepted for a positive $\lambda
 \in S_\foc(E_0)$, so $r = c E_0$ for a number $c \ge 0$, as $\foc$
-isolates $E_0$.
+isolates $E_0$ and accepts only scalars with finite weights.
 
 (1) By Lemma~\ref{proofs:lem:shape}(2), a uniform point of $D^* \tm D$ is
-$c E_0 + \lambda$ for a number $c \ge 0$ and a mix net $\lambda$, and
-$\pi$ is the only mix net of $D^* \tm D$ (the proof of
+$c E_0 + \lambda$ for a multiple $c E_0$ and a mix net $\lambda$, with $c$
+finite, as its outcomes include $c E_0$ and $\foc$ accepts only scalars
+with finite weights; and $\pi$ is the only mix net of $D^* \tm D$ (the
+proof of
 Theorem~\ref{proofs:thm:d-uniform}). By
 Proposition~\ref{proofs:prop:register-design}, $\pi + c E_0$ is a uniform
 point exactly when $\foc$ absorbs $c E_0$. So $\pi$ is the only one
@@ -6070,10 +6074,13 @@ $w + r$ and $\pi + r$ are uniform points
 (1) An integral focus stacks on the gapped shift set $\{1, 2, \dots\}$,
 which tolerates exactly the $n \emptyconf$ for the integers $n \ge 0$, and
 it does not accept $\zs$. If
-$N_\foc$ is not empty, it absorbs only $\zs$
-(Theorem~\ref{proofs:thm:d-uniform}(2)), and
-Theorem~\ref{proofs:thm:every-formula}(4) applies. Otherwise it absorbs
-$\emptyconf$, by the same part, and $\pi + \emptyconf$ and $w +
+$N_\foc$ is not empty, it absorbs only $\zs$: by
+Theorem~\ref{proofs:thm:d-uniform}(1) and~(2), an absorbed scalar is
+$\zs$ or $\infty \emptyconf$, and $\infty \emptyconf$ is not absorbed, as
+$\foc$ accepts $\emptyconf$ and rejects $\emptyconf + \infty \emptyconf =
+\infty \emptyconf$. So Theorem~\ref{proofs:thm:every-formula}(4)
+applies. Otherwise it absorbs $\emptyconf$, by
+Theorem~\ref{proofs:thm:d-uniform}(2), and $\pi + \emptyconf$ and $w +
 \emptyconf$ are uniform points (Proposition~\ref{prop:absorbed-act}).
 (2) $\foc_+$ is integral, with $N_{\foc_+} = \{[\nil]\}$; a formula with
 $n \ne 2 m + 2$ has no proof net. (3) $\foc_{1/2}$ isolates $\emptyconf$
