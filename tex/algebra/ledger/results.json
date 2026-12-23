@@ -5377,7 +5377,6 @@
    "cited_by": [
     "cor:det-numbers",
     "thm:goi-execution",
-    "cor:goi-det",
     "cor:goi-loops"
    ],
    "fingerprint": "6f6a33a9ae8387ce",
@@ -5624,8 +5623,7 @@
    "cites_sections": [],
    "cited_by": [
     "cor:goi-merging",
-    "thm:goi-trefoil",
-    "cor:goi-det"
+    "thm:goi-trefoil"
    ],
    "fingerprint": "d3595fdda5df77a7",
    "proof_fingerprint": "d90ac7e73356dd07",
@@ -5660,7 +5658,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "prop:goi-forced"
+    "prop:goi-forced",
+    "thm:classical-countable"
    ],
    "fingerprint": "5b4bfd309bb62976",
    "proof_fingerprint": "0875fc6cb763d439",
@@ -5756,20 +5755,20 @@
     {
      "file": "sections/app-proofs-classical.tex",
      "line": 166,
-     "end_line": 191
+     "end_line": 183
     }
    ],
    "cites": [
-    "thm:goi-det",
-    "thm:goi-execution",
+    "prop:classical-spectral",
     "lem:goi-graded"
    ],
    "cites_sections": [
+    "sec:classical-forced",
     "sec:goi-det"
    ],
    "cited_by": [],
    "fingerprint": "db5dd4b0bd305bbe",
-   "proof_fingerprint": "8cbc069f00449c5f",
+   "proof_fingerprint": "705eb032c343df09",
    "statement": "For finite graphs $F$ and $G$,\n\\begin{leftdisplay}\n\\sm FG_z = -\\log\\det\\bigl(1 - z^2 \\omega_{\\widehat F}\n  \\omega_{\\widehat G}\\bigr)\n  = \\sum_{k \\ge 1} \\frac{z^{2k}}{k} \\trace\\bigl((\\omega_{\\widehat F}\n  \\omega_{\\widehat G})^k\\bigr).\n\\end{leftdisplay}\nIf the weights lie in $(0, 1]$, or are positive with the measurement\nextended as before Prop.~16, and the spectral radius of\n$\\omega_{\\widehat F} \\omega_{\\widehat G}$ is less than $1$, then\n$\\sm FG = -\\log\\det(1 - \\omega_{\\widehat F} \\omega_{\\widehat G})$.",
    "checks": []
   },
@@ -5781,8 +5780,8 @@
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 1154,
-   "end_line": 1168,
+   "line": 1155,
+   "end_line": 1169,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5791,8 +5790,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1171,
-     "end_line": 1245
+     "line": 1172,
+     "end_line": 1246
     }
    ],
    "cites": [
@@ -5801,7 +5800,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "prop:classical-signed"
+    "prop:classical-signed",
+    "thm:classical-countable"
    ],
    "fingerprint": "3f7076dc6e4c1478",
    "proof_fingerprint": "afcac69436ed01c5",
@@ -5816,8 +5816,8 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1296,
-   "end_line": 1314,
+   "line": 1297,
+   "end_line": 1315,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5826,8 +5826,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 323,
-     "end_line": 412
+     "line": 315,
+     "end_line": 404
     }
    ],
    "cites": [
@@ -5839,6 +5839,7 @@
     "cor:classical-polynomial",
     "thm:classical-logarithmic",
     "prop:classical-algebraic",
+    "thm:classical-countable",
     "rem:classical-banach"
    ],
    "fingerprint": "ce1d9e53cfc9b65c",
@@ -5854,8 +5855,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1334,
-   "end_line": 1357,
+   "line": 1335,
+   "end_line": 1358,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5868,7 +5869,8 @@
    "cites_sections": [],
    "cited_by": [
     "ex:classical-second-order",
-    "ex:classical-sharp"
+    "ex:classical-sharp",
+    "rem:classical-continuum"
    ],
    "fingerprint": "80eaf48258e4adbe",
    "proof_fingerprint": null,
@@ -5883,8 +5885,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1360,
-   "end_line": 1367,
+   "line": 1361,
+   "end_line": 1368,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5893,8 +5895,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1370,
-     "end_line": 1389
+     "line": 1371,
+     "end_line": 1390
     }
    ],
    "cites": [
@@ -5917,8 +5919,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1432,
-   "end_line": 1454,
+   "line": 1433,
+   "end_line": 1455,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -5944,8 +5946,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1458,
-   "end_line": 1466,
+   "line": 1459,
+   "end_line": 1467,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5954,8 +5956,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 414,
-     "end_line": 476
+     "line": 406,
+     "end_line": 468
     }
    ],
    "cites": [
@@ -5980,8 +5982,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1491,
-   "end_line": 1502,
+   "line": 1492,
+   "end_line": 1503,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5990,8 +5992,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1510,
-     "end_line": 1544
+     "line": 1511,
+     "end_line": 1545
     }
    ],
    "cites": [
@@ -6016,8 +6018,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1549,
-   "end_line": 1563,
+   "line": 1550,
+   "end_line": 1564,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6026,13 +6028,13 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1566,
-     "end_line": 1569
+     "line": 1567,
+     "end_line": 1570
     },
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 486,
-     "end_line": 567
+     "line": 478,
+     "end_line": 559
     }
    ],
    "cites": [
@@ -6058,8 +6060,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1599,
-   "end_line": 1616,
+   "line": 1600,
+   "end_line": 1617,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -6085,8 +6087,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1621,
-   "end_line": 1625,
+   "line": 1622,
+   "end_line": 1626,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6095,8 +6097,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 569,
-     "end_line": 616
+     "line": 561,
+     "end_line": 608
     }
    ],
    "cites": [
@@ -6110,15 +6112,78 @@
    "checks": []
   },
   {
+   "id": "ALG-320",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.29",
+   "title": "Countable merging forces the determinant",
+   "label": "thm:classical-countable",
+   "file": "sections/s7-classical.tex",
+   "line": 1656,
+   "end_line": 1663,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s7-classical.tex",
+     "line": 1666,
+     "end_line": 1682
+    }
+   ],
+   "cites": [
+    "cor:goi-merging",
+    "prop:goi-forced",
+    "thm:classical-general"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "rem:classical-continuum"
+   ],
+   "fingerprint": "9a496d8b862929d4",
+   "proof_fingerprint": "f134c6747aadde14",
+   "statement": "A function $m \\colon (0, 1) \\to \\mathbb{R}$ passes the countable test if\nand only if there is $c \\in \\mathbb{R}$ with\n\\begin{leftdisplay}\nm(x) = -c \\log(1 - x) \\qquad (0 < x < 1).\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "ALG-321",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "7.30",
+   "title": "Continuum many families",
+   "label": "rem:classical-continuum",
+   "file": "sections/s7-classical.tex",
+   "line": 1697,
+   "end_line": 1743,
+   "section": "7.4",
+   "section_title": "Which measurements merging keeps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the remark",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "thm:classical-countable",
+    "rem:classical-derivation"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "df017487134f5556",
+   "proof_fingerprint": null,
+   "statement": "In the countable test the family of edges is arbitrary, and the family on\nwhich $m_D$ fails depends on $D$. Fixed families can replace the countable\ntest, but only continuum many, as many as there are real numbers. Say that\na set $\\mathcal{W}$ of finite or countable families of weights, each as in\nthe countable test, \\emph{forces the determinant} when every function that\npasses the test, and satisfies the identity of the countable test, with\nabsolute convergence, on each family of $\\mathcal{W}$, is of the form\n$-c \\log(1 - x)$. The proof of Theorem~\\ref{thm:classical-countable} uses\none family for each $x \\in (0, 1)$, of positive rational weights with the\nsum $x$, and these continuum many families force the determinant. Under\nthe axiom of choice, no set of fewer than continuum many families does.\n\nIndeed, let $\\mathcal{W}$ have fewer than continuum many families, and let\n$E$ be the set of the sums and the circuit weights of its families. Each\nfamily has countably many circuits, so $E$, a union of fewer than\ncontinuum many countable sets, has fewer than continuum many elements. By\nZorn's lemma, $E$ has a maximal subset $B$ that is algebraically\nindependent over $\\mathbb{Q}$, and every element of $E$ is algebraic over\n$\\mathbb{Q}(B)$, since a set algebraically independent over $\\mathbb{Q}$\nstays so when an element transcendental over the field it generates is\nadded. In the same way, $B$ lies in a maximal subset $T$ of $\\mathbb{R}$\nthat is algebraically independent over $\\mathbb{Q}$, a transcendence basis\nof $\\mathbb{R}$ over $\\mathbb{Q}$: every real number is algebraic over\n$\\mathbb{Q}(T)$. Each element of $\\mathbb{Q}(T)$ is a quotient of\npolynomials with rational coefficients in finitely many elements of $T$,\nand each real number is one of the finitely many roots of a nonzero\npolynomial over $\\mathbb{Q}(T)$; so if $T$ had fewer than continuum many\nelements, so would $\\mathbb{Q}(T)$, and so would $\\mathbb{R}$. Hence some\n$t \\in T$ lies outside $B$. As in Remark~\\ref{rem:classical-derivation},\nthe derivative in $t$ on $\\mathbb{Q}(T)$ extends to a derivation $D$ of\n$\\mathbb{R}$; then $D(t) = 1$, and $D$ vanishes on $\\mathbb{Q}(B)$, as\n$B \\subseteq T \\setminus \\{t\\}$. A derivation that vanishes on a subfield\n$K$ of $\\mathbb{R}$ vanishes at every $y$ algebraic over $K$: if\n$p = \\sum_{j \\le n} a_j X^j$ is the minimal polynomial of $y$ over $K$,\nthen $D(a_j) = 0$ and $D(y^j) = j y^{j - 1} D(y)$ for $j \\ge 1$, so\n\\begin{leftdisplay}\n0 = D\\bigl(p(y)\\bigr) = \\sum_{j = 1}^n j \\, a_j \\, y^{j - 1} D(y)\n  = p'(y) \\, D(y),\n\\end{leftdisplay}\nand $p'(y) \\ne 0$ by the minimality of $p$, as $p'$ has the degree $n - 1$\nand the leading coefficient $n \\ne 0$. So $D$ vanishes on $E$, and\n$m_D(x) = D(x)/(1 - x)$ vanishes at the sum and at every circuit weight of\neach family of $\\mathcal{W}$: on each of them, both sides of the identity\nare $0$. Yet $m_D$ passes the test and is not of the form\n$-c \\log(1 - x)$ (Remark~\\ref{rem:classical-derivation}).",
+   "checks": []
+  },
+  {
    "id": "ALG-187",
    "kind": "remark",
    "name": "Remark",
-   "number": "7.29",
+   "number": "7.31",
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 1640,
-   "end_line": 1658,
+   "line": 1746,
+   "end_line": 1764,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6142,12 +6207,12 @@
    "id": "ALG-112",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.30",
+   "number": "7.32",
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1694,
-   "end_line": 1702,
+   "line": 1800,
+   "end_line": 1808,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6156,8 +6221,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 618,
-     "end_line": 636
+     "line": 610,
+     "end_line": 628
     }
    ],
    "cites": [
@@ -6176,12 +6241,12 @@
    "id": "ALG-113",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.31",
+   "number": "7.33",
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1712,
-   "end_line": 1730,
+   "line": 1818,
+   "end_line": 1836,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6190,8 +6255,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 638,
-     "end_line": 680
+     "line": 630,
+     "end_line": 672
     }
    ],
    "cites": [
@@ -6199,7 +6264,9 @@
     "lem:goi-graded"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cor:goi-det"
+   ],
    "fingerprint": "c771209acf543b3b",
    "proof_fingerprint": "db0337592cc53ed5",
    "statement": "Let $m$ be a length-graded measurement.\n\\begin{enumerate}\n\\item If $m$ is spectral, with the series $f$, then for all graded graphs\n  $F$ and $G$\n  \\begin{leftdisplay}\n  \\sm FG_m = \\trace f\\bigl(\\omega_{\\widehat F} \\omega_{\\widehat G}\\bigr),\n  \\end{leftdisplay}\n  and $m$ is merging-invariant.\n\\item Conversely, if merging does not change $\\sm FG_m$ when $F$ has one\n  edge, of weight $z$, from a vertex $v'$ to a vertex $v$, and $G$ has two\n  edges from $v$ to $v'$, of weights $az$ and $bz$, for all nonzero\n  $a, b \\in \\field$, then $m$ is spectral, with $b_N = c_{N,1}$:\n\n  \\begin{leftdisplay}\n  c_{d,n} = n \\, c_{nd,1} \\qquad (d, n \\ge 1).\n  \\end{leftdisplay}\n\\end{enumerate}",
@@ -6209,12 +6276,12 @@
    "id": "ALG-114",
    "kind": "definition",
    "name": "Definition",
-   "number": "7.32",
+   "number": "7.34",
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1813,
-   "end_line": 1830,
+   "line": 1919,
+   "end_line": 1936,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6236,12 +6303,12 @@
    "id": "ALG-115",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.33",
+   "number": "7.35",
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1845,
-   "end_line": 1860,
+   "line": 1951,
+   "end_line": 1966,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6250,8 +6317,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 682,
-     "end_line": 709
+     "line": 674,
+     "end_line": 701
     }
    ],
    "cites": [
@@ -6276,12 +6343,12 @@
    "id": "ALG-116",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "7.34",
+   "number": "7.36",
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 1909,
-   "end_line": 1920,
+   "line": 2015,
+   "end_line": 2026,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6290,8 +6357,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 711,
-     "end_line": 732
+     "line": 703,
+     "end_line": 724
     }
    ],
    "cites": [],
@@ -6309,12 +6376,12 @@
    "id": "ALG-117",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.35",
+   "number": "7.37",
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 1930,
-   "end_line": 1945,
+   "line": 2036,
+   "end_line": 2051,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6323,8 +6390,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 734,
-     "end_line": 778
+     "line": 726,
+     "end_line": 770
     }
    ],
    "cites": [
@@ -6350,12 +6417,12 @@
    "id": "ALG-159",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.36",
+   "number": "7.38",
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2011,
-   "end_line": 2031,
+   "line": 2117,
+   "end_line": 2137,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6364,8 +6431,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2034,
-     "end_line": 2058
+     "line": 2140,
+     "end_line": 2164
     }
    ],
    "cites": [
@@ -6385,12 +6452,12 @@
    "id": "ALG-160",
    "kind": "example",
    "name": "Example",
-   "number": "7.37",
+   "number": "7.39",
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2065,
-   "end_line": 2093,
+   "line": 2171,
+   "end_line": 2199,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6413,12 +6480,12 @@
    "id": "ALG-161",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.38",
+   "number": "7.40",
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2098,
-   "end_line": 2121,
+   "line": 2204,
+   "end_line": 2227,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6427,8 +6494,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2124,
-     "end_line": 2136
+     "line": 2230,
+     "end_line": 2242
     }
    ],
    "cites": [
@@ -6445,12 +6512,12 @@
    "id": "ALG-118",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "7.39",
+   "number": "7.41",
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2141,
-   "end_line": 2153,
+   "line": 2247,
+   "end_line": 2259,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6459,8 +6526,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2156,
-     "end_line": 2164
+     "line": 2262,
+     "end_line": 2270
     }
    ],
    "cites": [
@@ -6893,8 +6960,8 @@
    "title": "Doubling",
    "label": "lem:classical-doubling",
    "file": "sections/app-proofs-classical.tex",
-   "line": 216,
-   "end_line": 223,
+   "line": 208,
+   "end_line": 215,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -6903,8 +6970,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 226,
-     "end_line": 244
+     "line": 218,
+     "end_line": 236
     }
    ],
    "cites": [],
@@ -6925,8 +6992,8 @@
    "title": "Exponential decay",
    "label": "lem:classical-decay",
    "file": "sections/app-proofs-classical.tex",
-   "line": 246,
-   "end_line": 253,
+   "line": 238,
+   "end_line": 245,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -6935,8 +7002,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 256,
-     "end_line": 281
+     "line": 248,
+     "end_line": 273
     }
    ],
    "cites": [
@@ -6959,8 +7026,8 @@
    "title": "Inversion",
    "label": "lem:classical-inversion",
    "file": "sections/app-proofs-classical.tex",
-   "line": 283,
-   "end_line": 294,
+   "line": 275,
+   "end_line": 286,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -6969,8 +7036,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 297,
-     "end_line": 321
+     "line": 289,
+     "end_line": 313
     }
    ],
    "cites": [
@@ -7020,8 +7087,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 1967,
-   "end_line": 1985,
+   "line": 2073,
+   "end_line": 2091,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

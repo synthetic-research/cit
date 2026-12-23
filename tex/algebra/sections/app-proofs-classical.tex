@@ -164,25 +164,17 @@ for $G$. At the other vertices of $H$ the symbols do not change.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:goi-det}]
-Encode $\{F, G\}$, put $V_{FG} := V(F) \cap V(G)$, and order the cut
-symbols as $(v_{GF})_{v \in V_{FG}}$, then $(v_{FG})_{v \in V_{FG}}$. An
-edge of $F$ from $v$ to $v'$ in $V_{FG}$ is $[v_{GF}^-, {v'}_{FG}^+]$, and
-an edge of $G$ is $[v_{FG}^-, {v'}_{GF}^+]$, so, with the index $V_{FG}$
-on the right meaning rows and columns in $V_{FG}$,
+Read as graded graphs, $F$ and $G$ have the matrices of total weights
+$z \omega_{\widehat F}$ and $z \omega_{\widehat G}$. The graded measurement
+is the spectral measurement with $f(t) = -\log(1 - t)$
+(Section~\ref{sec:classical-forced}, ``Length''), so
+Proposition~\ref{prop:classical-spectral}(1) gives
 \begin{leftdisplay}
-\Omega_{AA} &= z \begin{pmatrix} 0 & (\omega_{\widehat F})_{V_{FG}}\\
-  (\omega_{\widehat G})_{V_{FG}} & 0 \end{pmatrix},\\
-\det(1 - \Omega_{AA}) &= \det\bigl(1 - z^2 (\omega_{\widehat G})_{V_{FG}}
-  (\omega_{\widehat F})_{V_{FG}}\bigr)
+\sm FG_z = \trace f\bigl(z^2 \omega_{\widehat F} \omega_{\widehat G}\bigr)
+  = \sum_{k \ge 1} \frac{z^{2k}}{k} \trace\bigl((\omega_{\widehat F}
+  \omega_{\widehat G})^k\bigr),
 \end{leftdisplay}
-by a Schur complement, and Theorems~\ref{thm:goi-det}
-and~\ref{thm:goi-execution} give $\sm FG_z = -\log\det(1 - \Omega_{AA})$.
-As $\omega_{\widehat F}$ vanishes outside $V(F) \times V(F)$ and
-$\omega_{\widehat G}$ outside $V(G) \times V(G)$, the product
-$\omega_{\widehat F} \omega_{\widehat G}$ is the product of the columns of
-$\omega_{\widehat F}$ in $V_{FG}$ with the rows of $\omega_{\widehat G}$
-in $V_{FG}$, and $\det(1 - M N) = \det(1 - N M)$ gives the first
-equality; the second is the expansion of $-\log\det$ in
+the second form; the first is the expansion of $-\log\det$ in
 Section~\ref{sec:goi-det}. If the eigenvalues $\zeta$ of
 $\omega_{\widehat F} \omega_{\widehat G}$ satisfy $\lvert\zeta\rvert < 1$,
 the series converges at $z = 1$ to the real number
