@@ -2978,13 +2978,17 @@ series $h_s := (\lambda_0 - s) E_0 + s [\sy a^+(y_0), E_0]$ for $0 < s <
 $\lambda_0 E_0$, so it is a test of $H_0$. A test $x$ of $H_0$ meets $h_s$
 in a scalar with a positive weight on $E_0$, hence in a multiple of $E_0$,
 which includes $\lfree(x)$; so $\lfree(x)$ is a multiple $l_x E_0$ with
-$l_x \ge 0$. Let $z := [\sy a_1^-(y')]$, with its one literal at the leaf
-$1$, as in~(3). By independent parts it meets $h_s + x + h_{s'} + y$, for
-tests $x$ and $y$ of $H_0$, in $(\lambda_0 - s) E_0 + s E_0 + l_x E_0 +
-(\lambda_0 - s') E_0 + l_y E_0$, as the clauses with literals at the
-leaves $2$ to~$4$ find no partner; this is $(2 \lambda_0 - s' + l_x + l_y)
-E_0$, with $2 \lambda_0 - s' + l_x + l_y \ge \lambda_0$, so it is accepted,
-and $z$ is a test of $D$, as in~(3). With the points $h_s$ and $h_{s'}$
+$0 \le l_x \le \infty$. Let $z := [\sy a_1^-(y')]$, with its one literal
+at the leaf $1$, as in~(3). By independent parts it meets $h_s + x +
+h_{s'} + y$, for tests $x$ and $y$ of $H_0$, in $(\lambda_0 - s) E_0 + s
+E_0 + l_x E_0 + (\lambda_0 - s') E_0 + l_y E_0$, as the clauses with
+literals at the leaves $2$ to~$4$ find no partner; this is $(2 \lambda_0
+- s' + l_x + l_y) E_0$. When $l_x$ and $l_y$ are finite, $2 \lambda_0 -
+s' + l_x + l_y \ge \lambda_0$, so $\foc$ accepts it. When $l_x = \infty$,
+it is $\infty E_0 = x \circ h_s$, as $x \circ h_s$ is a multiple of $E_0$
+that includes $\lfree(x)$, and $\foc$ accepts it, as $x$ is a test of
+$H_0$ and $h_s$ a point of $H_0$; likewise when $l_y = \infty$. So $z$ is
+a test of $D$, as in~(3). With the points $h_s$ and $h_{s'}$
 and the tests $[\sy a^-(y')]$, its literal-free sums are $(2 \lambda_0 - s
 - s') E_0$, which gives every $(2 \lambda_0 - \theta) E_0$ with $0 <
 \theta < 2 \lambda_0$. By~(1), a uniform scalar $c$ has $c + (2 \lambda_0

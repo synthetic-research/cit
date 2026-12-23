@@ -3880,13 +3880,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6881,
-     "end_line": 7017
+     "line": 6885,
+     "end_line": 7021
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7043,
-     "end_line": 7061
+     "line": 7047,
+     "end_line": 7065
     }
    ],
    "cites": [
@@ -5718,7 +5718,7 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 2894,
-     "end_line": 2994
+     "end_line": 2998
     }
    ],
    "cites": [
@@ -5744,7 +5744,7 @@
     "proofs:thm:focus-lv"
    ],
    "fingerprint": "5335caa3d878c3f0",
-   "proof_fingerprint": "f34df2002f4b705c",
+   "proof_fingerprint": "bd730a8e7e1d4a11",
    "statement": "Consider \\tgt\\ types.\n\\begin{enumerate}\n\\item At every focus, a scalar $c$ is a uniform point of $D^* \\tm D$\n  exactly when $\\foc$ accepts $c + \\ell$ for every literal-free sum $\\ell$\n  of $D$, in every interpretation.\n\\item Let $\\foc$ accept only scalars with finite weights. If $\\foc$\n  accepts $c + k$ for every scalar $k$ with finite weights that vanishes\n  at every configuration $E$ with $M_E < \\infty$, then $c$ is a uniform\n  point of $D^* \\tm D$.\n\\item Let $\\foc$ accept only scalars with finite weights, isolate\n  $\\emptyconf$ and add with a gain. The following are equivalent:\n  \\begin{enumerate}\n  \\item[(a)] some scalar other than $\\zs$ is a uniform point of $D^* \\tm\n    D$;\n  \\item[(b)] $S_\\foc$ includes an interval of positive length, and every\n    literal-free sum of $D$, in every interpretation, is a multiple of\n    $\\emptyconf$;\n  \\item[(c)] $S_\\foc$ includes a half-line $[h, \\infty)$ with $h > 0$, and\n    every literal-free sum of $D$, in every interpretation, is a multiple\n    of $\\emptyconf$.\n  \\end{enumerate}\n  The uniform points of $D^* \\tm D$ that are scalars other than $\\zs$ are\n  then the $c \\emptyconf$, for the numbers $c > 0$ with $c +\n  \\ell(\\emptyconf) \\in S_\\foc$ for every literal-free sum $\\ell$, and $h\n  \\emptyconf$ is one of them.\n\\item Let $\\foc$ isolate a configuration $E_0 \\ne \\emptyconf$ without\n  literals (Section~\\ref{sec:every-formula}) and accept $\\lambda E_0$ for\n  every $\\lambda \\ge \\lambda_0$, for a number $\\lambda_0 > 0$. Then the\n  scalars $(2 \\lambda_0 - \\theta) E_0$, for $0 < \\theta < 2 \\lambda_0$,\n  are literal-free sums of $D$, and every scalar that is a uniform point\n  of $D^* \\tm D$ is a multiple of $E_0$. If $\\foc$ also meets the\n  hypotheses of~(3), no scalar other than $\\zs$ is a uniform point of\n  $D^* \\tm D$.\n\\end{enumerate}",
    "checks": []
   },
@@ -5766,8 +5766,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2996,
-     "end_line": 3047
+     "line": 3000,
+     "end_line": 3051
     }
    ],
    "cites": [
@@ -5806,8 +5806,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3049,
-     "end_line": 3222
+     "line": 3053,
+     "end_line": 3226
     }
    ],
    "cites": [
@@ -5852,8 +5852,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3224,
-     "end_line": 3558
+     "line": 3228,
+     "end_line": 3562
     }
    ],
    "cites": [
@@ -5917,8 +5917,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3560,
-     "end_line": 3615
+     "line": 3564,
+     "end_line": 3619
     }
    ],
    "cites": [
@@ -5977,8 +5977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3617,
-     "end_line": 3833
+     "line": 3621,
+     "end_line": 3837
     }
    ],
    "cites": [
@@ -6024,8 +6024,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3835,
-     "end_line": 4021
+     "line": 3839,
+     "end_line": 4025
     }
    ],
    "cites": [
@@ -6064,8 +6064,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4023,
-     "end_line": 4068
+     "line": 4027,
+     "end_line": 4072
     }
    ],
    "cites": [],
@@ -6100,8 +6100,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4070,
-     "end_line": 4241
+     "line": 4074,
+     "end_line": 4245
     }
    ],
    "cites": [
@@ -6148,8 +6148,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4243,
-     "end_line": 4253
+     "line": 4247,
+     "end_line": 4257
     }
    ],
    "cites": [
@@ -6180,8 +6180,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4255,
-     "end_line": 4406
+     "line": 4259,
+     "end_line": 4410
     }
    ],
    "cites": [
@@ -6218,8 +6218,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4408,
-     "end_line": 4414
+     "line": 4412,
+     "end_line": 4418
     }
    ],
    "cites": [
@@ -6251,8 +6251,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4416,
-     "end_line": 4493
+     "line": 4420,
+     "end_line": 4497
     }
    ],
    "cites": [
@@ -6291,8 +6291,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4495,
-     "end_line": 4534
+     "line": 4499,
+     "end_line": 4538
     }
    ],
    "cites": [
@@ -6329,8 +6329,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4536,
-     "end_line": 4582
+     "line": 4540,
+     "end_line": 4586
     }
    ],
    "cites": [
@@ -6368,8 +6368,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4584,
-     "end_line": 4745
+     "line": 4588,
+     "end_line": 4749
     }
    ],
    "cites": [
@@ -6408,8 +6408,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4747,
-     "end_line": 4799
+     "line": 4751,
+     "end_line": 4803
     }
    ],
    "cites": [
@@ -6451,8 +6451,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4801,
-     "end_line": 4839
+     "line": 4805,
+     "end_line": 4843
     }
    ],
    "cites": [
@@ -6489,8 +6489,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4841,
-     "end_line": 4856
+     "line": 4845,
+     "end_line": 4860
     }
    ],
    "cites": [
@@ -6522,8 +6522,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4841,
-     "end_line": 4856
+     "line": 4845,
+     "end_line": 4860
     }
    ],
    "cites": [
@@ -6560,8 +6560,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4858,
-     "end_line": 4919
+     "line": 4862,
+     "end_line": 4923
     }
    ],
    "cites": [
@@ -6597,8 +6597,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4921,
-     "end_line": 4961
+     "line": 4925,
+     "end_line": 4965
     }
    ],
    "cites": [
@@ -6633,8 +6633,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4963,
-     "end_line": 5033
+     "line": 4967,
+     "end_line": 5037
     }
    ],
    "cites": [
@@ -6702,8 +6702,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5035,
-     "end_line": 5058
+     "line": 5039,
+     "end_line": 5062
     }
    ],
    "cites": [
@@ -6737,8 +6737,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5060,
-     "end_line": 5095
+     "line": 5064,
+     "end_line": 5099
     }
    ],
    "cites": [
@@ -6774,8 +6774,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5097,
-     "end_line": 5172
+     "line": 5101,
+     "end_line": 5176
     }
    ],
    "cites": [
@@ -6813,8 +6813,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5174,
-     "end_line": 5238
+     "line": 5178,
+     "end_line": 5242
     }
    ],
    "cites": [
@@ -6848,8 +6848,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5252,
-     "end_line": 5653
+     "line": 5256,
+     "end_line": 5657
     }
    ],
    "cites": [
@@ -6885,8 +6885,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5655,
-     "end_line": 5716
+     "line": 5659,
+     "end_line": 5720
     }
    ],
    "cites": [],
@@ -6915,8 +6915,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5718,
-     "end_line": 6018
+     "line": 5722,
+     "end_line": 6022
     }
    ],
    "cites": [
@@ -6961,8 +6961,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6020,
-     "end_line": 6063
+     "line": 6024,
+     "end_line": 6067
     }
    ],
    "cites": [
@@ -7005,8 +7005,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6065,
-     "end_line": 6150
+     "line": 6069,
+     "end_line": 6154
     }
    ],
    "cites": [
@@ -7042,8 +7042,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6152,
-     "end_line": 6184
+     "line": 6156,
+     "end_line": 6188
     }
    ],
    "cites": [
@@ -7074,8 +7074,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6209,
-     "end_line": 6282
+     "line": 6213,
+     "end_line": 6286
     }
    ],
    "cites": [
@@ -7113,8 +7113,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6284,
-     "end_line": 6351
+     "line": 6288,
+     "end_line": 6355
     }
    ],
    "cites": [
@@ -7151,8 +7151,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6353,
-     "end_line": 6390
+     "line": 6357,
+     "end_line": 6394
     }
    ],
    "cites": [
@@ -7186,8 +7186,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6392,
-     "end_line": 6438
+     "line": 6396,
+     "end_line": 6442
     }
    ],
    "cites": [
@@ -7221,8 +7221,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6448,
-     "end_line": 6479
+     "line": 6452,
+     "end_line": 6483
     }
    ],
    "cites": [
@@ -7259,8 +7259,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6481,
-     "end_line": 6512
+     "line": 6485,
+     "end_line": 6516
     }
    ],
    "cites": [
@@ -7294,8 +7294,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6514,
-     "end_line": 6528
+     "line": 6518,
+     "end_line": 6532
     }
    ],
    "cites": [
@@ -7330,8 +7330,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6530,
-     "end_line": 6577
+     "line": 6534,
+     "end_line": 6581
     }
    ],
    "cites": [
@@ -7394,8 +7394,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6590,
-     "end_line": 6644
+     "line": 6594,
+     "end_line": 6648
     }
    ],
    "cites": [
@@ -7426,8 +7426,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6646,
-     "end_line": 6680
+     "line": 6650,
+     "end_line": 6684
     }
    ],
    "cites": [],
@@ -7456,8 +7456,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6682,
-     "end_line": 6736
+     "line": 6686,
+     "end_line": 6740
     }
    ],
    "cites": [
@@ -7490,8 +7490,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6740,
-     "end_line": 6782
+     "line": 6744,
+     "end_line": 6786
     }
    ],
    "cites": [
@@ -7527,8 +7527,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6784,
-     "end_line": 6805
+     "line": 6788,
+     "end_line": 6809
     }
    ],
    "cites": [
@@ -7562,8 +7562,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6807,
-     "end_line": 6825
+     "line": 6811,
+     "end_line": 6829
     }
    ],
    "cites": [
@@ -7599,8 +7599,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6827,
-     "end_line": 6879
+     "line": 6831,
+     "end_line": 6883
     }
    ],
    "cites": [
@@ -7635,8 +7635,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7019,
-     "end_line": 7041
+     "line": 7023,
+     "end_line": 7045
     }
    ],
    "cites": [
@@ -7670,8 +7670,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7088,
-     "end_line": 7108
+     "line": 7092,
+     "end_line": 7112
     }
    ],
    "cites": [
@@ -7705,8 +7705,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7110,
-     "end_line": 7119
+     "line": 7114,
+     "end_line": 7123
     }
    ],
    "cites": [
@@ -7739,8 +7739,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7121,
-     "end_line": 7162
+     "line": 7125,
+     "end_line": 7166
     }
    ],
    "cites": [
@@ -7777,8 +7777,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7164,
-     "end_line": 7209
+     "line": 7168,
+     "end_line": 7213
     }
    ],
    "cites": [
@@ -7866,8 +7866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7288,
-     "end_line": 7341
+     "line": 7292,
+     "end_line": 7345
     }
    ],
    "cites": [],
@@ -7902,8 +7902,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7211,
-     "end_line": 7286
+     "line": 7215,
+     "end_line": 7290
     }
    ],
    "cites": [
@@ -7971,8 +7971,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7343,
-     "end_line": 7473
+     "line": 7347,
+     "end_line": 7477
     }
    ],
    "cites": [
@@ -8039,8 +8039,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7475,
-     "end_line": 7682
+     "line": 7479,
+     "end_line": 7686
     }
    ],
    "cites": [
@@ -8168,8 +8168,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7684,
-     "end_line": 7704
+     "line": 7688,
+     "end_line": 7708
     }
    ],
    "cites": [
@@ -8207,8 +8207,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7706,
-     "end_line": 7735
+     "line": 7710,
+     "end_line": 7739
     }
    ],
    "cites": [
@@ -8245,8 +8245,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7737,
-     "end_line": 7767
+     "line": 7741,
+     "end_line": 7771
     }
    ],
    "cites": [
@@ -8281,8 +8281,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7769,
-     "end_line": 7843
+     "line": 7773,
+     "end_line": 7847
     }
    ],
    "cites": [
@@ -8319,8 +8319,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7845,
-     "end_line": 7953
+     "line": 7849,
+     "end_line": 7957
     }
    ],
    "cites": [
@@ -8356,8 +8356,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7955,
-     "end_line": 7997
+     "line": 7959,
+     "end_line": 8001
     }
    ],
    "cites": [
@@ -8392,8 +8392,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7999,
-     "end_line": 8143
+     "line": 8003,
+     "end_line": 8147
     }
    ],
    "cites": [
@@ -8431,8 +8431,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8145,
-     "end_line": 8225
+     "line": 8149,
+     "end_line": 8229
     }
    ],
    "cites": [
@@ -8470,8 +8470,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8227,
-     "end_line": 8262
+     "line": 8231,
+     "end_line": 8266
     }
    ],
    "cites": [
@@ -8509,8 +8509,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8264,
-     "end_line": 8279
+     "line": 8268,
+     "end_line": 8283
     }
    ],
    "cites": [
@@ -8543,8 +8543,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8281,
-     "end_line": 8342
+     "line": 8285,
+     "end_line": 8346
     }
    ],
    "cites": [
@@ -8613,8 +8613,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8344,
-     "end_line": 8361
+     "line": 8348,
+     "end_line": 8365
     }
    ],
    "cites": [
@@ -8650,8 +8650,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8363,
-     "end_line": 8476
+     "line": 8367,
+     "end_line": 8480
     }
    ],
    "cites": [
