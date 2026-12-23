@@ -1394,7 +1394,7 @@
     {
      "file": "sections/app-proofs-contraction.tex",
      "line": 1019,
-     "end_line": 1204
+     "end_line": 1207
     }
    ],
    "cites": [
@@ -1403,7 +1403,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "3ed44543198ba4da",
-   "proof_fingerprint": "32e573957a54854f",
+   "proof_fingerprint": "80c9c716201e7899",
    "statement": "Let $H$ be a finitely generated submonoid of $\\mathbb N^V$.\n\\begin{enumerate}\n\\item If $H$ is a free extension of $H'$, and the two weightings agree at\n  every annotation for $H'$, they agree at every annotation for $H$. So\n  they agree at every annotation when $H$ is a telescopic complete\n  intersection.\n\\item If $F$ is a \\emph{face} of $H$, a submonoid that contains $u$ and\n  $v$ whenever $u, v \\in H$ and $u + v \\in F$, and the columns of $\\rho$\n  lie in $F$, then $\\operatorname{Fact}(F, \\rho) =\n  \\operatorname{Fact}(H, \\rho)$.\n\\item If the minimal relations of $H$ are linearly dependent, the two\n  weightings do not agree at some annotation with one atom.\n\\end{enumerate}",
    "checks": []
   },
@@ -1476,8 +1476,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1361,
-     "end_line": 1501
+     "line": 1364,
+     "end_line": 1504
     }
    ],
    "cites": [
@@ -1518,8 +1518,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1503,
-     "end_line": 1545
+     "line": 1506,
+     "end_line": 1548
     }
    ],
    "cites": [],
@@ -1555,8 +1555,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1547,
-     "end_line": 1608
+     "line": 1550,
+     "end_line": 1611
     }
    ],
    "cites": [
@@ -1591,8 +1591,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1610,
-     "end_line": 1700
+     "line": 1613,
+     "end_line": 1703
     }
    ],
    "cites": [
@@ -1627,8 +1627,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1702,
-     "end_line": 1830
+     "line": 1705,
+     "end_line": 1833
     }
    ],
    "cites": [
@@ -1664,8 +1664,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1832,
-     "end_line": 1990
+     "line": 1835,
+     "end_line": 1993
     }
    ],
    "cites": [
@@ -1701,8 +1701,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1992,
-     "end_line": 2055
+     "line": 1995,
+     "end_line": 2058
     }
    ],
    "cites": [
@@ -1734,8 +1734,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2057,
-     "end_line": 2151
+     "line": 2060,
+     "end_line": 2154
     }
    ],
    "cites": [
@@ -1795,8 +1795,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2153,
-     "end_line": 2302
+     "line": 2156,
+     "end_line": 2305
     }
    ],
    "cites": [
@@ -1858,8 +1858,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2328,
-     "end_line": 2467
+     "line": 2331,
+     "end_line": 2470
     }
    ],
    "cites": [
@@ -1891,8 +1891,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2469,
-     "end_line": 2491
+     "line": 2472,
+     "end_line": 2494
     }
    ],
    "cites": [
@@ -1924,8 +1924,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2493,
-     "end_line": 2608
+     "line": 2496,
+     "end_line": 2611
     }
    ],
    "cites": [
@@ -1957,8 +1957,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2610,
-     "end_line": 2641
+     "line": 2613,
+     "end_line": 2644
     }
    ],
    "cites": [],
@@ -1987,8 +1987,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2643,
-     "end_line": 2734
+     "line": 2646,
+     "end_line": 2737
     }
    ],
    "cites": [
@@ -6403,8 +6403,8 @@
    "title": "Cone counts are independent",
    "label": "lem:contraction-cones",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 1244,
-   "end_line": 1249,
+   "line": 1247,
+   "end_line": 1252,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -6413,8 +6413,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1252,
-     "end_line": 1272
+     "line": 1255,
+     "end_line": 1275
     }
    ],
    "cites": [],
@@ -6441,8 +6441,8 @@
    "title": "Composition",
    "label": "lem:contraction-compose",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 1274,
-   "end_line": 1283,
+   "line": 1277,
+   "end_line": 1286,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -6451,8 +6451,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1286,
-     "end_line": 1297
+     "line": 1289,
+     "end_line": 1300
     }
    ],
    "cites": [],
@@ -6475,8 +6475,8 @@
    "title": "Pinning",
    "label": "lem:contraction-pinning",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 1299,
-   "end_line": 1306,
+   "line": 1302,
+   "end_line": 1309,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -6485,8 +6485,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1309,
-     "end_line": 1319
+     "line": 1312,
+     "end_line": 1322
     }
    ],
    "cites": [],
@@ -6511,8 +6511,8 @@
    "title": "Half-pins",
    "label": "lem:contraction-half-pins",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 1321,
-   "end_line": 1337,
+   "line": 1324,
+   "end_line": 1340,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -6521,8 +6521,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 1340,
-     "end_line": 1359
+     "line": 1343,
+     "end_line": 1362
     }
    ],
    "cites": [
