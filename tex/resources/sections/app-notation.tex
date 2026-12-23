@@ -228,14 +228,16 @@ $(t, t')$; $\gw{u}(t, t')$ & a \emph{pattern}, a pair of terms, and a
   \emph{rectangle} when they have no common variable; the weight of $u$ on
   it, that of the flows of $u$ with a common instance with it &
   Sec.~\ref{focus:flow-order} \\
-$x_\lambda$ & the test $\lambda [\sy a^+(y), \sy b^-(\sy f(y))]$ &
+$x_\lambda$ & the test $\lambda [\sy a^+(y), \sy b^-(\sy f(y))]$; in the
+  proofs of Theorems~\ref{focus:patterns} and~\ref{focus:least-constant},
+  the pattern probe $\lambda [\sy a^+(t), \sy b^-(t')]$ &
   Prop.~\ref{focus:constant-factor} \\
 $V$; $C$; $\kappa$ & the flows of $N(v)$ that are not rectangular and lie
   above no rectangular flow of $N(u)$ of finite weight; $W_1/w_1 +
   W_2/w_2$; the fraction of the weights of the other flows of $N(v)$ up
   to which a $\kappa$-plan may load them & Thm.~\ref{focus:anchors} \\
-$u_0$ & the part of $N(u)$ made of its unanchored flows &
-  Sec.~\ref{sec:scope} \\
+$u_0$ & the part of $N(u)$ made of its unanchored flows of finite weight
+  & Prop.~\ref{focus:linear-bound} \\
 $\rho$ & the pattern ratio, the supremum of $\gw{u}/\gw{v}$ on the
   patterns & Sec.~\ref{focus:flow-order} \\
 $F_1$, $F_2$; $G_A$, $G_B$; $f_1$, $f_2$; $w_A$, $w_B$ & in an
@@ -243,7 +245,8 @@ $F_1$, $F_2$; $G_A$, $G_B$; $f_1$, $f_2$; $w_A$, $w_B$ & in an
   Sec.~\ref{focus:flow-order} \\
 $q_S$, $\lambda_S$; $\omega$ & the numbers of the distinct subterms and
   of the leaves of the values of the shared variables of $G_A$;
-  $(6\lambda_S + 3)\, q_S^{\lambda_S}$ & Thm.~\ref{focus:overloaded} \\
+  $(6\lambda_S + 3)\, q_S^{\lambda_S}$, in Theorems~\ref{focus:overloaded}(6)
+  and~\ref{focus:segments} & Thm.~\ref{focus:overloaded} \\
 $f_w$; $\lambda_v$ & $\lambda \mapsto \Phi_{\lambda x}(w) - \lambda\,
   x(\emptyconf)$; the edge of the domain of $f_v$ &
   Prop.~\ref{focus:scaled} \\
@@ -264,6 +267,9 @@ $A(s, s')$ & for linear terms, the product of the numbers $1 + D$ over the
   occurrences of symbols, where $D$ counts the pairs of $M(s, s')$
   charged to the occurrence; at most $2^{M(s, s')}$ &
   Sec.~\ref{focus:flow-order} \\
+$\omega$ & $A(s_1, s_1)^2\, A(s_2, s_2)^2\, A(s_1, s_2)$, in
+  Theorem~\ref{focus:diagonal}(10) and Proposition~\ref{focus:clash-count}
+  & Thm.~\ref{focus:diagonal} \\
 $K_{\mathrm{loop}}$ & $\max_{r \ge 1} (a + b)^r/((g + e)^r - r\, e\,
   g^{r-1})$ & Thm.~\ref{focus:diagonal} \\
 $t$, $\bar t$; $\xi$ & $\min(a, b)/g$, $\max(a, b)/g$; $(a + b - g)/g$ &
