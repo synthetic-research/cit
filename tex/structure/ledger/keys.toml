@@ -830,27 +830,34 @@ label = "context:lem-shapes"
 
 [STR-281]
 label = "context:lem-rational"
+retired = "moved to the supplement on summed counts"
 
 [STR-282]
 label = "context:thm-split-lists"
+retired = "moved to the supplement on summed counts"
 
 [STR-283]
 label = "context:lem-block-contexts"
 
 [STR-284]
 label = "context:cor-two-triangles"
+retired = "moved to the supplement on summed counts"
 
 [STR-285]
 label = "context:thm-two-triangles"
+retired = "moved to the supplement on summed counts"
 
 [STR-286]
 label = "context:lem-relay-attach"
+retired = "moved to the supplement on summed counts"
 
 [STR-287]
 label = "context:lem-relay-subdivide"
+retired = "moved to the supplement on summed counts"
 
 [STR-288]
 label = "context:thm-relays"
+retired = "moved to the supplement on summed counts"
 
 [STR-289]
 label = "plain:lem-readings-hexagon"
@@ -881,36 +888,47 @@ label = "context:lem-unit-sums"
 
 [STR-298]
 label = "context:ex-split-between"
+retired = "moved to the supplement on summed counts"
 
 [STR-299]
 label = "context:thm-split-plain"
+retired = "moved to the supplement on summed counts"
 
 [STR-350]
 label = "context:lem-averaged-terms"
+retired = "moved to the supplement on summed counts"
 
 [STR-351]
 label = "context:prop-finite-probes"
+retired = "moved to the supplement on summed counts"
 
 [STR-352]
 label = "context:lem-leaves"
+retired = "moved to the supplement on summed counts"
 
 [STR-353]
 label = "context:thm-leaf-contexts"
+retired = "moved to the supplement on summed counts"
 
 [STR-354]
 label = "context:ex-averages-twists"
+retired = "moved to the supplement on summed counts"
 
 [STR-355]
 label = "context:lem-whole-copies"
+retired = "moved to the supplement on summed counts"
 
 [STR-356]
 label = "context:thm-connected"
+retired = "moved to the supplement on summed counts"
 
 [STR-357]
 label = "context:ex-deeper-tree"
+retired = "moved to the supplement on summed counts"
 
 [STR-358]
 label = "context:ex-two-components"
+retired = "moved to the supplement on summed counts"
 
 [STR-300]
 label = "one-partner:prescribes"
@@ -992,3 +1010,6 @@ label = "lem:signs"
 
 [STR-326]
 label = "lem:one-link"
+
+[STR-359]
+label = "plain:prop-plain-complete"

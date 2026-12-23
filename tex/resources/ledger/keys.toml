@@ -392,6 +392,132 @@ label = "focus:one-slot"
 [RES-129]
 label = "focus:finite-leaves"
 
+[RES-160]
+label = "focus:pattern-probe"
+
+[RES-161]
+label = "focus:patterns"
+
+[RES-162]
+label = "focus:least-constant"
+
+[RES-163]
+label = "focus:scaled"
+
+[RES-164]
+label = "focus:bulk"
+
+[RES-165]
+label = "focus:few-slots"
+
+[RES-166]
+label = "focus:one-clause"
+
+[RES-167]
+label = "focus:separation"
+
+[RES-168]
+label = "focus:deciding"
+
+[RES-169]
+label = "focus:linear-meet"
+
+[RES-170]
+label = "focus:two-flows"
+
+[RES-171]
+label = "focus:rational-tests"
+
+[RES-172]
+label = "focus:linear-positives"
+
+[RES-173]
+label = "focus:avoid-together"
+
+[RES-174]
+label = "focus:one-unanchored"
+
+[RES-175]
+label = "focus:half-ground"
+
+[RES-176]
+label = "focus:linear-bound"
+
+[RES-177]
+label = "focus:sep-heights"
+
+[RES-178]
+label = "focus:overloaded"
+
+[RES-179]
+label = "focus:diagonal"
+
+[RES-290]
+label = "focus:clash-count"
+
+[RES-291]
+label = "focus:reach-below"
+
+[RES-292]
+label = "focus:least-below"
+
+[RES-293]
+label = "focus:segments"
+
+[RES-294]
+label = "focus:two-sided"
+
+[RES-295]
+label = "focus:sandwich"
+
+[RES-296]
+label = "focus:other-flows"
+
+[RES-297]
+label = "focus:any-flow"
+
+[RES-298]
+label = "focus:permuted"
+
+[RES-210]
+label = "comp:codes"
+
+[RES-211]
+label = "comp:branching"
+
+[RES-212]
+label = "comp:growth"
+
+[RES-213]
+label = "comp:residual-size"
+
+[RES-214]
+label = "comp:closed-forms"
+
+[RES-215]
+label = "comp:tightness"
+
+[RES-216]
+label = "comp:regions"
+
+[RES-217]
+label = "comp:two-holes"
+
+[RES-218]
+label = "comp:cap"
+
+[RES-219]
+label = "comp:sum-of-minima"
+
+[RES-220]
+label = "comp:one-hole"
+
+[RES-221]
+label = "comp:c-f"
+
+[RES-222]
+label = "auto:rem:signed"
+
 [RES-180]
 label = "types:prop-units"
 

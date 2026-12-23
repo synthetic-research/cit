@@ -1681,22 +1681,25 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 \begin{enumerate}
 \item $X \cxs{H} Y$ when $\Res((X + W)_{\Sym}) = \Res((Y + W)_{\Sym})$ for
   every programme $W$ free of $H$. Likewise $X \cxc{H} Y$ when
-  $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts, and
-  $X \simeq^H_{\mu} Y$ when they have the same weights, for every $W$ free
-  of $H$.
+  $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts, refined by
+  degree, and $X \simeq^H_{\mu} Y$ when they have the same weights, for
+  every $W$ free of $H$.
 \item Let $X$ and $Y$ be skeletal presentations with trivial groups.
   $X \apc Y$ when $\Req(X)$ and $\Req(Y)$ agree off $H$ and at the labels
-  of $X$ and $Y$, and a bijection of their indices carries each labelled
-  list of $X$ to a variant of the labelled list of $Y$ at the image index.
+  of $X$ and $Y$, and a bijection of their indices that keeps degrees
+  carries each labelled list of $X$ to a variant of the labelled list of
+  $Y$ at the image index.
   $X \aps Y$ when $\Req(X)$ and $\Req(Y)$ agree off $H$ and at the labels
   of $X$ and $Y$, and every labelled list of each is a variant of a
   labelled list of the other.
 \end{enumerate}
 \end{definition}
 
-So $X \cxc{H} Y$ compares the numbers of classes over each residual, and
-$X \simeq^H_{\mu} Y$ the sums of their groupoid weights, against every
-context that does not use $H$. Through the agreement of the requirements
+So $X \cxc{H} Y$ compares the numbers of classes of each degree over each
+residual, and $X \simeq^H_{\mu} Y$ the sums of their groupoid weights,
+against every context that does not use $H$. Counts are compared degree by
+degree, as weights are, so that the degrees, which grade both, are seen by
+both. Through the agreement of the requirements
 off $H$ (as in Definition~\ref{def:pruning}), $\apc$ and $\aps$ depend on
 $H$.
 
@@ -1712,11 +1715,11 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 % status: by hand, proof in the paper
 
 An equivalence over $\Rc$ induces a bijection of classes that carries each
-labelled list to a variant and keeps the weights and the automorphism
-groups, and execution respects it; this gives (1). For (2), beside a
+labelled list to a variant and keeps the weights, the degrees and the
+automorphism groups, and execution respects it; this gives (1). For (2), beside a
 context free of $H$ the two requirements agree at every label that can
 occur, as in Lemma~\ref{lem:pruning}, so one requirement serves both
-sides, and then the bijection of indices, or the variants, can be
+sides, and then the bijection of indices, which keeps degrees, or the variants, can be
 transported through every interaction by Lemma~\ref{lem:transport}. The
 proof is in Appendix~\ref{staging:app:same-clauses}. Contexts must be free
 of $H$. For $H = \{\sy c\}$, let $X$ be the programme with no clause and

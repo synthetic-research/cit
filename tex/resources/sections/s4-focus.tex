@@ -1149,22 +1149,26 @@ subsection a pair $(t, t')$ in a point stands for the flow $[\sy a^-(t),
 distinct constants, and $\sy f(t)$, $\sy h(t)$ and $\sy k(t)$ are the
 terms $(\sy f, t)$, $(\sy h, t)$ and $(\sy k, t)$.
 
-Two finite flat points $u$ and $v$ can be compared in four more ways. A
-\emph{transport plan} from $u$ to $v$ moves the weight of each flow of
+Two finite flat points $u$ and $v$ can also be compared through their
+flows. A \emph{transport plan} from $u$ to $v$ moves the weight of each flow of
 $N(u)$ to flows of $N(v)$ of which it is an instance: it is a family of
 weights $\pi(F, G) \in [0, \infty]$, for $F$ a flow of $N(u)$ and $G$ a
 flow of $N(v)$ with $F \preceq G$, with
 \begin{leftdisplay}
 \sum_G \pi(F, G) = N(u)(F), \qquad \sum_F \pi(F, G) \le N(v)(G).
 \end{leftdisplay}
-A \emph{rectangle} is a pair $(t, t')$ of terms with no variable in common;
-its ground instances are the pairs of a ground instance of $t$ and a ground
-instance of $t'$, a product set. The weight of $u$ on the rectangle,
-$\gw{u}(t, t')$, is the sum of the weights of the flows of $u$ that have a
-common instance with $[\sy a^-(t), \sy b^+(t')]$. For a ground pair this is
-the ground weight; and as a flow below a flow of weight $\infty$ only adds
-to a sum that is already $\infty$, $\gw{u}(t, t') = \gw{N(u)}(t, t')$. The
-\emph{rectangle probe} $\lambda\, [\sy a^+(t), \sy b^-(t')]$ reads it.
+A \emph{pattern} is a pair $(t, t')$ of terms, which may have variables in
+common, and a \emph{rectangle} is a pattern whose two terms have no
+variable in common; the ground instances of a rectangle are the pairs of a
+ground instance of $t$ and a ground instance of $t'$, a product set. The
+weight of $u$ on the pattern, $\gw{u}(t, t')$, is the sum of the weights of
+the flows of $u$ that have a common instance with $[\sy a^-(t), \sy
+b^+(t')]$. For a ground pair this is the ground weight; and as a flow below
+a flow of weight $\infty$ only adds to a sum that is already $\infty$,
+$\gw{u}(t, t') = \gw{N(u)}(t, t')$. The \emph{pattern probe} $\lambda\,
+[\sy a^+(t), \sy b^-(t')]$ reads this weight: exactly on a rectangle, where
+we call it a \emph{rectangle probe}, and to first order in $\lambda$ on
+every pattern.
 
 \begin{proposition}[Rectangle probes]\label{focus:rectangle-probe}
 Let $w$ be a finite flat point, $(t, t')$ a rectangle and $\lambda \in (0,
@@ -1191,6 +1195,36 @@ variable, the equations of different flow instances share no variable. So
 the cycle is solvable exactly when the flow of each instance has a common
 instance with $[\sy a^-(t), \sy b^+(t')]$, and the sum over the words of
 length $n$ is $(\lambda\, \gw{w}(t, t'))^n/n$.
+\end{proof}
+
+\begin{proposition}[Pattern probes]\label{focus:pattern-probe}
+Let $w$ be a finite flat point, $(t, t')$ a pattern, $\lambda \in (0,
+\infty)$, and $x := \lambda\, [\sy a^+(t), \sy b^-(t')]$. Then $\Phi_x(w)
+\ge \lambda\, \gw{w}(t, t')$. If the flows of $N(w)$ have finite weights,
+with the sum $W$, and $\lambda W < 1$, then
+\begin{leftdisplay}
+\Phi_x(w) \le \lambda\, \gw{w}(t, t') - \log(1 - \lambda W) - \lambda W.
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As in the proof of Proposition~\ref{focus:rectangle-probe}, the accepted
+interactions are cycles in which $n \ge 1$ flow instances alternate with
+$n$ probe instances, the classes correspond to the words of flows up to
+rotation, and the automorphisms to the rotations that fix the word. So,
+with Lemma~\ref{focus:masking} and the orbit-stabiliser theorem,
+\begin{leftdisplay}
+\Phi_x(w) = \sum_{n \ge 1} \frac{\lambda^n}{n}\, W_n,
+\end{leftdisplay}
+where $W_n$ is the sum of the products $N(w)(F_1) \cdots N(w)(F_n)$ over
+the words $F_1 \cdots F_n$ of flows of $N(w)$ whose cycle is solvable. The
+cycle of a word of one flow $F_1$ asks the arguments of $F_1$ to equal $t$
+and $t'$; it is solvable exactly when $F_1$ has a common instance with
+$[\sy a^-(t), \sy b^+(t')]$. So $W_1 = \gw{N(w)}(t, t') = \gw{w}(t, t')$,
+and $\Phi_x(w) \ge \lambda W_1$. All the words of $n$ flows of $N(w)$
+together have the sum $W^n$, so $W_n \le W^n$, and $\sum_{n \ge 2}
+(\lambda W)^n/n = -\log(1 - \lambda W) - \lambda W$.
 \end{proof}
 
 \begin{theorem}[The flow order]\label{focus:flow-chain}
@@ -1238,8 +1272,9 @@ that fails.}
 
 The proof is in Appendix~\ref{app:proofs-focus}. Its tool is a count:
 $\Phi_x(w)$ adds up, over the ways of building an interaction of $x$ with
-slots for flow instances, the products of the weights of the flows that
-fill the slots, for the fillings that leave the equations solvable. A
+slots for flow instances, the \emph{skeletons} $S$ of $x$, the products of
+the weights of the flows that fill the slots, for the fillings that leave
+the equations solvable; we write $\#_w(S)$ for the sum on $S$. A
 transport plan maps fillings by $u$ to fillings by $v$ that remain
 solvable, as it replaces each flow by a more general one
 (Lemma~\ref{flows:replace}), and this gives
@@ -1250,8 +1285,47 @@ In (iii), whose flows $(\sy c, y)$ and $(\sy d, y)$ have no common
 instance, while those of (ii) all share $(\sy c, \sy c)$, the rectangle
 probe $\frac34\, [\sy a^+(y), \sy b^-(\sy k)]$ has a finite outcome against
 $v$ and an infinite one against $u$. Witness (v) is separated by a test
-with two clauses, which moves along a tape (Proposition~\ref{focus:tape},
-at the end of this subsection).
+with two clauses, which moves along a tape (Proposition~\ref{focus:tape}),
+and it stays separated when the weights of $u$ are lowered to any $\alpha
+> \frac12$ (Theorem~\ref{focus:bulk}).
+
+Conditions (4) and (5) compare the weights of $u$ and $v$ in one slot, on
+rectangles and on ground pairs. So does condition (2), on all patterns,
+when the flows of $N(v)$ have finite weights.
+
+\begin{theorem}[Patterns]\label{focus:patterns}
+Let $u$ and $v$ be finite flat points of $R$.
+\begin{enumerate}
+\item If $\gw{u}(t, t') \le \gw{v}(t, t')$ for every pattern $(t, t')$,
+  then $\#_u(S) \le \#_v(S)$ for every skeleton $S$ of every test of $R$
+  without plain terms, and condition (2) of
+  Theorem~\ref{focus:flow-chain} holds.
+  \proofsitemlabel{focus:patterns-1}
+\item If the flows of $N(v)$ have finite weights, condition (2) holds
+  exactly when $\gw{u}(t, t') \le \gw{v}(t, t')$ for every pattern $(t,
+  t')$.
+  \proofsitemlabel{focus:patterns-2}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, fills the slots of a
+skeleton one at a time: once the other slots hold flows, the flows that
+keep the equations solvable in the last one are those that have a common
+instance with one pattern. The pattern probes give the converse. When the
+flows of $N(v)$ have finite weights, conditions (2), (4) and (5) thus
+compare the weights of $u$ and $v$ on all patterns, on rectangles and on
+ground pairs, and the flow order lies strictly between the first two. For
+witness (ii), the weight of $u$ on a pattern $(t, t')$ is the number of
+the terms $t$ and $t'$ that are a variable or $\sy c$. When it is $2$, $t$
+and $t'$ unify, and $v$ has the weight $2$ there; and $v$ has the weight at
+least $1$ on every pattern, as $(y, y')$ has a common instance with it.
+This gives (2) at once. Witnesses (iv) and (v) fail the comparison on
+patterns by the factor $2$, at $(y, \sy f(y))$ and at $(y, y)$, and on no
+pattern does $u$ weigh more than twice what $v$ weighs; both satisfy (4),
+and yet (3) holds for (iv) and fails for (v). So the flow order is not
+read from the weights on single patterns, not even together with the
+factor by which they fail.
 
 Witness (iv) shows how much the flow order forgets.
 
@@ -1270,8 +1344,10 @@ so $u \sqsubseteq v$. Yet for $0 < \lambda < \frac12$ the test $x_\lambda
 \end{proposition}
 % status: by hand, proof in the paper
 
-Against $x_\lambda$, a cycle with $n$ flow instances has $2^n$ solvable
-fillings by $u$ and $2^n - 1$ by $v$: filling every slot with $(y, y)$
+The test $x_\lambda$ is the pattern probe of $(y, \sy f(y))$, on which $u$
+has the weight $2$ and $v$ the weight $1$. Against it, a cycle with $n$
+flow instances has $2^n$ solvable fillings by $u$ and $2^n - 1$ by $v$:
+filling every slot with $(y, y)$
 asks a term to equal $\sy f$ applied to itself $n$ times. In general, the
 bound counts fillings skeleton by skeleton. Every skeleton is solvable
 when $v$ fills each slot with its most general flow $(y, y')$, so a
@@ -1312,19 +1388,25 @@ of Theorem~\ref{focus:flow-chain}, with the infinite set of symbols of
 rectangular and lie above no rectangular flow of $N(u)$ of finite weight,
 and let
 \begin{leftdisplay}
-K := \max\Bigl(1, \frac{W_1}{w_1} + \frac{W_2}{w_2}\Bigr),
+C := \frac{W_1}{w_1} + \frac{W_2}{w_2},
 \end{leftdisplay}
 where $W_1$ is the total weight of the rectangular flows of $N(u)$ of
 finite weight, $W_2$ that of its other flows of finite weight that are
 not unanchored, $w_1$ the least of $1$ and the weights of the flows of
 $N(v)$ outside $V$, and $w_2$ the least of $1$ and the weights of the
-rectangular flows of $N(v)$.
+rectangular flows of $N(v)$. For $\kappa \in [0, 1)$, a
+\emph{$\kappa$-plan} is a transport plan $\pi$ from the unanchored flows
+of $N(u)$ into the flows of $N(v)$ whose loads $\sum_F \pi(F, G)$ are at
+most $N(v)(G)$ for $G$ in $V$ and at most $\kappa\, N(v)(G)$ for the
+other flows $G$, with $0 \cdot \infty = 0$; a $0$-plan is a transport
+plan into $V$.
 \begin{enumerate}
-\item If the unanchored flows of $N(u)$ have a transport plan into $V$,
-  then $v$ dominates $u$ with the constant $K$, and $u \sqsubseteq v$.
+\item If the unanchored flows of $N(u)$ have a $\kappa$-plan for some
+  $\kappa \in [0, 1)$, then $v$ dominates $u$ with the constant $\max(1,
+  C/(1 - \kappa))$, and $u \sqsubseteq v$.
   \proofsitemlabel{focus:anchors-1}
 \item In particular, if no flow of $N(u)$ is unanchored, then $v$
-  dominates $u$ with the constant $K$, and $u \sqsubseteq v$.
+  dominates $u$ with the constant $\max(1, C)$, and $u \sqsubseteq v$.
   \proofsitemlabel{focus:anchors-2}
 \end{enumerate}
 \end{theorem}
@@ -1339,9 +1421,14 @@ $N(v)$ one slot at a time. On a skeleton with one cycle, the slots of the
 cycle are taken in turn up to the first one whose flow is not
 unanchored: the unanchored flows before it move by the plan, and the flow
 in it is rectangular, or is replaced by a rectangular flow of $N(v)$
-above it, at the cost of the constant; then it cuts the cycle. For
-witness (iv), both flows of $u$ are rectangular, $V$ consists of $(y,
-y)$, and $K = 2$: the theorem gives the bound of
+above it, at the cost of the factor $C$; then it cuts the cycle. A
+$\kappa$-plan also moves unanchored flows onto flows outside $V$, at the
+fraction $\kappa$ of their weights. A filling by $N(v)$ whose cycle holds
+$n$ flows outside $V$ then collects at most $\kappa^n + C\, (1 + \kappa +
+\dots + \kappa^{n-1})$ times its weight from the fillings by $u$, and
+this number lies between $1$ and $C/(1 - \kappa)$. For witness (iv), both
+flows of $u$ are rectangular, $V$ consists of $(y, y)$, and the constant
+$\max(1, C)$ is $2$: the theorem gives the bound of
 Proposition~\ref{focus:constant-factor}, whose test $x_\lambda$ has
 \begin{leftdisplay}
 \frac{\Phi_{x_\lambda}(u)}{\Phi_{x_\lambda}(v)} = \frac{\log(1 -
@@ -1350,7 +1437,7 @@ Proposition~\ref{focus:constant-factor}, whose test $x_\lambda$ has
 \end{leftdisplay}
 so that no smaller constant serves. As (3) implies (4), the theorem makes
 (3) and (4) equivalent for the pairs whose unanchored flows have a
-transport plan into $V$, and in particular in three cases.
+$\kappa$-plan for some $\kappa < 1$, and in particular in three cases.
 
 \begin{corollary}[Rectangular cases]\label{focus:rectangular-cases}
 Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
@@ -1372,13 +1459,388 @@ case, and in the third every flow is an instance of the rectangular flow
 $(y, y')$.
 \end{proof}
 
-Two more cases are explicit, and there the conditions even give a
-transport plan. The first lies in the second case of the corollary, as a
-ground flow is rectangular. The second can lie outside the class of
-Theorem~\ref{focus:anchors}: for $u := (\sy c, \sy c) + (\sy h(y), \sy
-h(y))$ and $v := 2\, (y, y)$, the flow $(\sy h(y), \sy h(y))$ is
-unanchored, and $V$ is empty, as $(y, y)$ lies above the rectangular flow
-$(\sy c, \sy c)$.
+Which pairs satisfy (4) and not even (1)? When $N(v)$ has one flow, none
+(Proposition~\ref{focus:flow-special}(2) below). When it has two, the
+transport plan can only fail at the flows that lie below one of them.
+
+\begin{proposition}[Two flows above]\label{focus:two-flows}
+Let $u$ and $v$ be finite flat points of $R$ that satisfy condition (4) of
+Theorem~\ref{focus:flow-chain}, with the infinite set of symbols of
+\compIII, and let $N(v) = w_1\, G_1 + w_2\, G_2$ for two flows $G_1$ and
+$G_2$ and weights $w_1, w_2 \in (0, \infty)$. For $A \in \{1, 2\}$, let
+$U_A$ be the set of the flows of $N(u)$ that are instances of $G_A$ and
+not of the other flow, and $N(u)(U_A)$ their total weight. Then there is a
+transport plan from $u$ to $v$ exactly when $N(u)(U_1) \le w_1$ and
+$N(u)(U_2) \le w_2$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:proofs-focus}: the other flows of
+$N(u)$ lie below both flows of $N(v)$, and condition (4) on the rectangle
+$(y, y')$, which has a common instance with every flow, leaves room for
+them. Consider now the pairs that satisfy (4) and have no transport plan,
+with two flows $F_1$ and $F_2$ in $N(u)$. By the proposition, some $U_A$
+outweighs $G_A$. It is not a single flow $F_i$: if $G_A$ is the only flow
+of $N(v)$ above $F_i$, condition (5) at the ground pair of $F_i^\sharp$
+gives $N(u)(F_i) \le w_A$, by Lemma~\ref{focus:fresh}(1). So $F_1$ and
+$F_2$ are instances of $G_A$ and not of the other flow $G_B$, their
+weights add up to more than $w_A$, and, by (4), $G_B$ has a common
+instance with every rectangle that has one with both $F_1$ and $F_2$. If
+$G_A$ is rectangular, no flow of $N(u)$ is unanchored, and
+Theorem~\ref{focus:anchors}(2) gives domination. If $F_1$ and $F_2$ are
+rectangular, Corollary~\ref{focus:rectangular-cases} gives (3). The other
+pairs get a name. With the infinite set of symbols of \compIII, finite
+flat points $u$ and $v$ are an \emph{overloaded pair} when they satisfy
+(4) and not (2), $N(u) = f_1\, F_1 + f_2\, F_2$ and $N(v) = w_A\, G_A +
+w_B\, G_B$ for flows $F_1$, $F_2$, $G_A$ and $G_B$ and weights $f_1, f_2,
+w_A, w_B \in (0, \infty)$, the flows $F_1$ and $F_2$ are instances of
+$G_A$ and not of $G_B$, and neither $G_A$ nor $F_2$ is rectangular. Then
+$f_1, f_2 \le w_A$, as above, and $f_1 + f_2 > w_A$, as otherwise the
+proposition gives (1), and so (2). In the \emph{first case} of an
+overloaded pair, $F_1$ is rectangular and $f_2 < w_A$; in the
+\emph{second case}, $F_1$ is rectangular and $f_2 = w_A$; in the
+\emph{third case}, $F_1$ is not rectangular either. In all three, $F_2$
+is unanchored, as $G_A$ is the only flow of $N(v)$ above it. In the third
+case, so is $F_1$, and $G_A$ lies in the set $V$ of
+Theorem~\ref{focus:anchors}, as no flow of $N(u)$ is rectangular; so the
+unanchored flows have no $\kappa$-plan for any $\kappa$, as their weights
+add up to more than $w_A$. In the first two cases, $G_A$ lies above the
+rectangular flow $F_1$, so outside $V$, and the unanchored flow $F_2$ has
+a $\kappa$-plan for some $\kappa < 1$ exactly in the first case, where
+the next corollary sharpens the constant of the theorem. In the second
+case, the theorem does not apply. Witness (v) and the pairs of
+Theorem~\ref{focus:bulk} below that satisfy (4) and not (1) have two
+unanchored flows, with $G_B$ not rectangular, and (3) fails for them; the
+example after Proposition~\ref{focus:flow-special} has two unanchored
+flows too, and (2) holds for it.
+
+\begin{corollary}[One unanchored flow]\label{focus:one-unanchored}
+Let $u$ and $v$ be finite flat points of $R$ that satisfy condition (4)
+of Theorem~\ref{focus:flow-chain}, with the infinite set of symbols of
+\compIII, and let $N(u) = f_1\, F_1 + f_2\, F_2$ and $N(v) = w_A\, G_A +
+w_B\, G_B$ for flows $F_1$, $F_2$, $G_A$ and $G_B$ and weights $f_1,
+f_2, w_A, w_B \in (0, \infty)$. Let $F_1$ and $F_2$ be instances of $G_A$
+and not of $G_B$, let $F_1$ be rectangular, and let $F_2$ and $G_A$ not
+be rectangular. If $f_2 < w_A$, then $v$ dominates $u$ with the constant
+$\max(1, f_1/(w_A - f_2))$, and $u \sqsubseteq v$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, is that of
+Theorem~\ref{focus:anchors} with the $\kappa$-plan that sends $F_2$ to
+$G_A$, for $\kappa = f_2/w_A$, and with $F_1$ replaced by $G_A$ alone at
+the factor $f_1/w_A$; like it, it bounds the count of each skeleton. The
+constant exceeds $1$ exactly when $f_1 + f_2 > w_A$, that is, when there
+is no transport plan. Condition (2) may fail all the same.
+
+\begin{example}[A half-ground pair]\label{focus:half-ground}
+With the infinite set of symbols of \compIII, let
+\begin{leftdisplay}
+u := \tfrac34\, (\sy c, \sy c) + \tfrac34\, ((y, \sy d), (y, \sy d)),
+  \qquad v := (y, y) + (y, \sy f(y)).
+\end{leftdisplay}
+The flows of $u$ are instances of $(y, y)$ and not of $(y, \sy f(y))$,
+and only the first of them is rectangular. The points satisfy condition
+(4) of Theorem~\ref{focus:flow-chain} and not (2), so they are an
+overloaded pair in its first case. Corollary~\ref{focus:one-unanchored}
+gives the constant $3$; $v$ dominates $u$ with the constant $\frac32$, by
+Theorem~\ref{focus:overloaded}(2) below, and with no smaller one, and $u
+\sqsubseteq v$. With the weight $1$ in the place of the second weight
+$\frac34$ of $u$, the points are an overloaded pair in its second case,
+and the least constant is $\frac74$. The unanchored
+flow of $u$ has no transport plan into $V$, which consists of $(y, \sy
+f(y))$, and neither Corollary~\ref{focus:rectangular-cases} nor
+Proposition~\ref{focus:flow-special} applies.
+\end{example}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:proofs-focus}; the pattern $(y, y)$
+gives the lower bound, through Theorem~\ref{focus:least-constant}(1)
+below. When $F_2$ has the weight $w_A$, as when the weight $\frac34$ of
+$((y, \sy d), (y, \sy d))$ is raised to $1$, there is no $\kappa$-plan,
+but the counts of $u$ still exceed those of $v$ at most in proportion to
+the number of slots; when $F_1$ is ground, they exceed them at most by a
+constant factor (Theorem~\ref{focus:overloaded} below).
+
+\begin{proposition}[A linear bound]\label{focus:linear-bound}
+Let $u$ and $v$ be as in Corollary~\ref{focus:one-unanchored}, without
+the assumption $f_2 < w_A$.
+\begin{enumerate}
+\item Every skeleton $S$ with $m$ slots of every test $x$ of $R$ without
+  plain terms with $\Phi_x(v) < \infty$ has
+  \begin{leftdisplay}
+  \#_u(S) \le \Bigl(1 + \frac{m f_1}{w_A}\Bigr)\, \#_v(S).
+  \end{leftdisplay}
+  \proofsitemlabel{focus:linear-bound-1}
+\item If a test $x$ of $R$ without plain terms has $\Phi_{\lambda
+  x}(v) < \infty$ for some $\lambda > 1$, where the test $\lambda x$
+  multiplies the weights of $x$ by $\lambda$, then $\Phi_x(u) < \infty$.
+  \proofsitemlabel{focus:linear-bound-2}
+\item Parts (1) and (2) hold, with the constant $C$ of
+  Theorem~\ref{focus:anchors} in the place of $f_1/w_A$, for all finite
+  flat points $u$ and $v$ of $R$, with the infinite set of symbols of
+  \compIII, that satisfy condition (4) and $\gw{u_0}(t, t') \le \gw{v}(t,
+  t')$ for every pattern $(t, t')$, where $u_0$ is the part of $N(u)$
+  made of its unanchored flows of finite weight.
+  \proofsitemlabel{focus:linear-bound-3}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, runs that of
+Corollary~\ref{focus:one-unanchored} with $\kappa = f_2/w_A$, which may
+now be $1$, and uses, for
+(2), that a skeleton with at most one cycle has at most as many slots as
+test instances. In (3), the comparison on patterns for $u_0$ does the
+work that the plan does in the proof of Theorem~\ref{focus:anchors}, with
+$\kappa = 1$: once the other slots hold flows, the flows that work in a
+slot are those that have a common instance with one pattern
+(Lemma~\ref{focus:cut}(1)). So for such a pair, a test $x$ that shows $u
+\not\sqsubseteq v$ has a finite outcome against $v$, and an infinite one
+for every multiple $\lambda x$ with $\lambda > 1$: it lies on the edge of
+the domain of $v$.
+
+In the first two cases of Corollary~\ref{focus:rectangular-cases}, the
+least constant is read off one slot. For finite flat points $u$ and $v$,
+the \emph{pattern ratio} $\rho$ is the supremum of $\gw{u}(t, t')/\gw{v}(t,
+t')$ over the patterns $(t, t')$ with $\gw{v}(t, t') > 0$, and $0$ if there
+is none.
+
+\begin{theorem}[The least constant]\label{focus:least-constant}
+Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
+symbols of \compIII, such that the flows of $N(v)$ have finite weights,
+and let $\rho$ be their pattern ratio.
+\begin{enumerate}
+\item If $v$ dominates $u$ with a constant $K$, then $K \ge \rho$.
+  \proofsitemlabel{focus:least-constant-1}
+\item Let $u$ and $v$ satisfy condition (4) of
+  Theorem~\ref{focus:flow-chain}, and let every flow of $N(u)$ be
+  rectangular, or every flow of $N(v)$. Then $\rho < \infty$, and every
+  test $x$ of $R$ without plain terms with $\Phi_x(v) < \infty$ has
+  \begin{leftdisplay}
+  \Phi_x(u) - x(\emptyconf) \le \rho\, \bigl(\Phi_x(v) -
+    x(\emptyconf)\bigr).
+  \end{leftdisplay}
+  So the least constant with which $v$ dominates $u$ is $\max(1, \rho)$.
+  \proofsitemlabel{focus:least-constant-2}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, compares the outcomes of
+the pattern probes for small $\lambda$ for (1), and, for (2), fills the
+slots of each skeleton one at a time as for Theorem~\ref{focus:anchors},
+all of them at the factor $1$ but one, at the factor $\rho$. Consider the
+pairs
+\begin{leftdisplay}
+u := (\sy c, y) + (\sy d, y), \qquad v := a\, (y, y) + b\, (y, y'),
+\end{leftdisplay}
+with $a, b \in (0, \infty)$, whose flows of $u$ are rectangular. On a
+rectangle $(t, t')$, the weight of $u$ is $2$ if $t$ is a variable, and
+then that of $v$ is $a + b$; it is $1$ if $t$ is $\sy c$ or $\sy d$, and
+then that of $v$ is at least $b$, and exactly $b$ on $(\sy c, \sy d)$; and
+it is $0$ otherwise. So condition (4) holds exactly when $b \ge 1$ and $a +
+b \ge 2$. As $(y, y')$ has a common instance with every pattern, $\rho \le
+2/b$, with equality at $(y, \sy f(y))$, and the least constant is $\max(1,
+2/b)$. Theorem~\ref{focus:anchors} gives the constant $2$ for all of these
+pairs, as $V$ consists of $(y, y)$ and $w_1 = w_2 = 1$; this is the least
+constant exactly when $b = 1$, as for Proposition~\ref{focus:constant-factor},
+where $a = b = 1$. For $a = b = 2$ the least constant is $1$, and even (1)
+holds.
+
+The proofs of Theorem~\ref{focus:anchors},
+Corollary~\ref{focus:one-unanchored} and
+Proposition~\ref{focus:linear-bound} bound the count of each skeleton on
+its own. Say that $v$ \emph{dominates $u$ skeleton by skeleton} with the
+constant $K \in [1, \infty)$ when every skeleton $S$ of every test $x$ of
+$R$ without plain terms with $\Phi_x(v) < \infty$ has $\#_u(S) \le K\,
+\#_v(S)$. Adding up over the skeletons, $v$ then dominates $u$ with the
+constant $K$; so the least such $K$, the \emph{skeleton constant} of the
+pair, is at least the least constant with which $v$ dominates $u$. For
+flows $F$ and $G$ with $F = G[\theta]$, where $y_1, \dots, y_p$ are the
+variables of $G$ in the order of their first occurrences, the list
+$(y_1[\theta], \dots, y_p[\theta])$ is the \emph{profile} of $F$ over
+$G$; its leaves and its subterms are those of its terms, and it is
+linear when no variable occurs twice in it. The profile of $(s, s)$ over
+$(y, y)$ is $s$.
+
+\begin{theorem}[Overloaded pairs]\label{focus:overloaded}
+Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
+symbols of \compIII.
+\begin{enumerate}
+\item If $u$ and $v$ are an overloaded pair, their pattern ratio is $(f_1
+  + f_2)/w_A$, and $v$ dominates $u$ with no constant less than $(f_1 +
+  f_2)/w_A$.
+  \proofsitemlabel{focus:overloaded-1}
+\item Let $N(u) = f_1\, (\sy c, \sy c) + f_2\, (t, t)$, with a symbol $\sy
+  c$, a linear term $t$ that is neither a variable nor ground, and $f_1,
+  f_2 \in (0, \infty)$, and let $(y, y)$ be a flow of $N(v)$ of a weight
+  $w \in [\max(f_1, f_2), \infty)$. If $u$ and $v$ satisfy condition (4)
+  of Theorem~\ref{focus:flow-chain}, then $v$ dominates $u$ skeleton by
+  skeleton with the constant $\max(1, (f_1 + f_2)/w)$; if they are an
+  overloaded pair, this is the least constant with which $v$ dominates
+  $u$.
+  \proofsitemlabel{focus:overloaded-2}
+\item Let $u$ and $v$ be an overloaded pair in its second case with $F_1$
+  ground, and let $q$ and $\lambda$ be the numbers of the distinct
+  subterms and of the leaves of the profile of $F_1$ over $G_A$. Then $v$
+  dominates $u$ skeleton by skeleton with the constant $1 + q^\lambda
+  f_1/w_A$, and $u \sqsubseteq v$. This applies to every overloaded pair
+  in its second case with $G_A = (y, y)$.
+  \proofsitemlabel{focus:overloaded-3}
+\item If moreover $G_A = (y, y)$, $F_1 = (\gamma, \gamma)$ and $F_2 = (t,
+  t)$ with $t$ linear, the constant $1 + \lambda f_1/w_A$ serves as well,
+  where $\lambda$ is the number of the leaves of $\gamma$.
+  \proofsitemlabel{focus:overloaded-4}
+\item Let $n \ge 2$, let $\sy c$, $\sy d$ and $\sy e$ be distinct
+  symbols, let $D_2 := \sy d$ and $D_{k+1} := (\sy d, D_k)$, and let
+  $\gamma_n := (\sy c, D_n)$ and $\gamma'_n := (\sy e, D_n)$. For $w_A, w_B
+  \in (0, \infty)$ and $f_1 \in (0, \min(w_A, w_B)]$, the points
+  \begin{leftdisplay}
+  u := f_1\, (\gamma_n, \gamma_n) + w_A\, ((\sy d, z), (\sy d, z)), \qquad
+    v := w_A\, (y, y) + w_B\, (\gamma_n, \gamma'_n)
+  \end{leftdisplay}
+  are an overloaded pair in its second case, and their skeleton constant
+  is $1 + n f_1/w_A$.
+  \proofsitemlabel{focus:overloaded-5}
+\item Let $u$ and $v$ be an overloaded pair in its second case with $F_1$
+  and $G_B$ rectangular and $f_1 < w_A$, let $q_S$ and $\lambda_S$ be the
+  numbers of the distinct subterms and of the leaves of the values, under
+  the substitution that takes $G_A$ to $F_1$, of the variables that occur
+  in both terms of $G_A$, and let $r := f_1/w_A$ and $\omega := (6
+  \lambda_S + 3)\, q_S^{\lambda_S}$. Then $v$ dominates $u$ skeleton by
+  skeleton with the constant $1 + \omega r + 4 \omega r/(1 - r)$, and $u
+  \sqsubseteq v$.
+  \proofsitemlabel{focus:overloaded-6}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:proofs-focus}. For (1), every flow of
+$u$ that has a common instance with a pattern makes $G_A$ have one, and a
+pattern on which $u$ weighs more than $v$, which exists as (2) fails, has
+one with both. The other parts count the fillings of a skeleton with at
+most one cycle after moving the flows of $N(v)$ into its bridges by
+Lemma~\ref{focus:swap}(2). In (2), the sets of the slots of the cycle that
+can hold $(\sy c, \sy c)$, with $(t, t)$ in the others, are closed under
+unions and intersections, and a sharp form of Lemma~\ref{focus:one-slot}
+pays for them. In (3), the sets of the slots that can hold $F_1$, with
+$F_2$ in the others, are compared with those that can hold $G_B$, with
+$G_A$ in the others: a ground $F_1$ fixes the variables that the slots
+between two of its instances share, so that each set is matched through a
+least set of slots that generates it, except for at most $q^\lambda$ sets
+whose generating slot cannot hold $G_B$, each of which costs at most the
+factor $f_1/w_A$. So in the second case, where $F_2$ has no
+$\kappa$-plan for $\kappa < 1$, (3) holds when $F_1$ is ground. In (4),
+at most $\lambda$ such sets occur on a cycle; and in (5), $\gamma_n$ has
+$n$ leaves, so that the constant of (4) cannot be lowered. Part (5)
+shows that the skeleton constant is not bounded by $(f_1 + f_2)/w_A$,
+which is $1 + f_1/w_A$ there, nor by any number independent of the pair.
+When $F_1$ is rectangular and not ground, a set of slots of a cycle each
+of which can hold $F_1$, with $G_A$ in the others, and no two of which can
+hold it together, is still small: it has at most $(6\lambda_S + 3)\,
+q_S^{\lambda_S}$ slots, in the notation of (6), as the part of the
+profile of $F_1$ over $G_A$ at the variables that the two terms of $G_A$
+share is ground; and a family of cycles has $2\lambda_S + 3$ such slots
+with $q_S = 1$, so that the factor $6\lambda_S + 3$ cannot be dropped
+(Appendix~\ref{app:proofs-focus}). But the sets of slots that can hold
+$F_1$ need no longer be matched as above. In (6), $G_B$ cuts the cycle
+too, and each arc between two slots of a set that can hold $G_B$ contains
+few of the slots that this set leaves out. With $G_B$ rectangular, (3)
+holds at every $f_1 \le w_A$ when the right term of $F_1$ lies below that
+of $G_B$, or its left term below that of $G_B$
+(Theorem~\ref{focus:segments}(3)), and more generally under the straight
+condition of Theorem~\ref{focus:segments}; some pairs with $G_B$ not
+rectangular reduce to these, or to Theorem~\ref{focus:anchors}, through
+other flows (Proposition~\ref{focus:other-flows}). Whether (3) holds in
+the second case when $F_1$ is not ground is open for the pairs with $G_B$
+rectangular that fail the straight condition, at $f_1 = w_A$, and for
+those with $G_B$ not rectangular that have no such reduction
+(Section~\ref{sec:scope}).
+For the pairs of (2) in the first case, the constant $\max(1, f_1/(w_A -
+f_2))$ of Corollary~\ref{focus:one-unanchored} is never the smaller, as
+$(f_1 + f_2)(w_A - f_2) - f_1 w_A = f_2 (w_A - f_1 - f_2) < 0$ when $f_1 +
+f_2 > w_A$.
+
+Does $u \sqsubseteq v$ give a constant in general? Along the multiples of
+one test it does, up to the point where the outcome against $v$ becomes
+infinite. For a test $x$ and $\lambda \in (0, \infty)$, the test $\lambda
+x$ multiplies the weights of $x$ by $\lambda$.
+
+\begin{proposition}[Scaled tests]\label{focus:scaled}
+Let $u$ and $v$ be finite flat points of $R$ with $u \sqsubseteq v$, with
+the infinite set of symbols of \compIII, and let $x$ be a test of $R$
+without plain terms with $x(\emptyconf) < \infty$. For $w \in \{u, v\}$
+and $\lambda \in (0, \infty)$ let
+\begin{leftdisplay}
+f_w(\lambda) := \Phi_{\lambda x}(w) - \lambda\, x(\emptyconf),
+\end{leftdisplay}
+and let $\lambda_v$ be the supremum of the $\lambda$ with $f_v(\lambda) <
+\infty$, or $0$ if there is none. Then for every $\Lambda \in (0,
+\lambda_v)$ there is a $K \in [0, \infty)$ with $f_u(\lambda) \le K\,
+f_v(\lambda)$ for all $\lambda \in (0, \Lambda]$. If $0 < \lambda_v <
+\infty$ and $f_v(\lambda_v) < \infty$, there is one for all $\lambda \in
+(0, \lambda_v]$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, writes $f_u$ and $f_v$ as
+power series in $\lambda$, grouping the skeletons by their number of test
+instances. The series for $u$ has a term of degree $N$ only if the series
+for $v$ has one, as every flow of $N(u)$ is an instance of a flow of
+$N(v)$, and continuity does the rest. So if
+$u \sqsubseteq v$ and $v$ dominates $u$ with no constant, the ratios
+$f_u/f_v$ grow without bound along infinitely many tests that are not
+multiples of one another, or along the multiples $\lambda x$ of one test
+as $\lambda$ increases to a $\lambda_v$ with $f_v(\lambda_v) = \infty$.
+
+The edge of the domain of $f_v$ also separates the flow order from its
+version with rational weights. Call a test \emph{rational} when its
+weights are rational numbers or $\infty$, and write $u \sqsubseteq_{\mathbb{Q}}
+v$ when every rational test $x$ of $R$ without plain terms with $\Phi_x(v)
+< \infty$ has $\Phi_x(u) < \infty$. Then $u \sqsubseteq v$ implies $u
+\sqsubseteq_{\mathbb{Q}} v$, which implies condition (4), as the rectangle
+probes of the proof of Theorem~\ref{focus:flow-chain} can be taken with
+rational weights.
+
+\begin{proposition}[Rational tests]\label{focus:rational-tests}
+Let $u$ and $v$ be finite flat points of $R$ with $u
+\sqsubseteq_{\mathbb{Q}} v$, and let $x$ be a test of $R$ without plain
+terms with $\Phi_x(v) < \infty$ and $\Phi_x(u) = \infty$. Then
+\begin{enumerate}
+\item $\Phi_{\lambda x}(v) = \infty$ for every $\lambda > 1$;
+  \proofsitemlabel{focus:rational-tests-1}
+\item some weight of $x$ is neither a rational number nor $\infty$;
+  \proofsitemlabel{focus:rational-tests-2}
+\item for every $K \in [1, \infty)$ some rational test $x'$ of $R$
+  without plain terms has $\Phi_{x'}(v) < \infty$ and $\Phi_{x'}(u) -
+  x'(\emptyconf) > K\, (\Phi_{x'}(v) - x'(\emptyconf))$.
+  \proofsitemlabel{focus:rational-tests-3}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+So if the two orders differ, a test $x$ that separates $u$ from $v$ lies
+on the edge of the domain of $v$ among its multiples, with $\Phi_{\lambda
+x}(v)$ finite for $\lambda = 1$ and infinite for $\lambda > 1$, and
+already the rational tests show that $v$ dominates $u$ with no constant.
+The proof, in
+Appendix~\ref{app:proofs-focus}, uses that $\Phi_x$ does not decrease
+when a weight of $x$ grows. On every class of pairs for which this section
+proves domination, and on the family of Theorem~\ref{focus:bulk}, the two
+orders agree.
+
+Three more cases are explicit. In the first two the conditions even give a
+transport plan. The first lies in the second case of
+Corollary~\ref{focus:rectangular-cases}, as a ground flow is rectangular.
+In the second, Theorem~\ref{focus:anchors} may need $\kappa > 0$: for
+$u := (\sy c, \sy c) + (\sy h(y), \sy h(y))$ and $v := 2\, (y, y)$, the
+flow $(\sy h(y), \sy h(y))$ is unanchored, and $V$ is empty, as $(y, y)$
+lies above the rectangular flow $(\sy c, \sy c)$; so there is no
+transport plan into $V$, and sending $(\sy h(y), \sy h(y))$ to $(y, y)$
+is a $\kappa$-plan for $\kappa = \frac12$. In the third, all the
+flows are instances of one flow, one of whose arguments holds all its
+variables, such as the flows $(t, t)$ below $(y, y)$.
 
 \begin{proposition}[Special cases]\label{focus:flow-special}
 Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
@@ -1393,9 +1855,36 @@ symbols of \compIII.
   instance of $G$ and the weights of the flows of $N(u)$ add up to at most
   $w$.
   \proofsitemlabel{focus:flow-special-2}
+\item If every flow of $u$ and of $v$ is an instance of one flow $(r,
+  r')$, and every variable of $r'$ occurs in $r$, or every variable of $r$
+  occurs in $r'$, then conditions (2), (3) and (4) of
+  Theorem~\ref{focus:flow-chain} are equivalent, and they hold exactly
+  when $\gw{u}(t, t') \le \gw{v}(t, t')$ for every pattern $(t, t')$.
+  \proofsitemlabel{focus:flow-special-3}
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
+
+In (3), each pattern weighs, for $u$ and for $v$, what one rectangle
+weighs, so (4) gives the comparison on patterns, and
+Theorem~\ref{focus:patterns}(1) gives (2). For instance, let
+\begin{leftdisplay}
+u := ((y, \sy c), (y, \sy c)) + ((y, \sy d), (y, \sy d)), \qquad v := (y,
+  y) + ((y, \sy f(y')), (y, \sy f(y'))),
+\end{leftdisplay}
+the point $u$ of witness (v) and a point $v$ whose flows are all instances
+of $(y, y)$. If both flows of $u$ have a common instance with a rectangle
+$(t, t')$, then $t$ and $t'$ unify, and their principal common instance is
+a variable or a pair whose second term is a variable; so the second flow
+of $v$ has a common instance with the rectangle too. If one flow of $u$
+has one, so has $(y, y)$. So (4) holds, and with it (2) and (3). Condition
+(1) fails, as $(y, y)$, of weight $1$, is the only flow of $v$ above the
+flows of $u$, of total weight $2$. The hypothesis of
+Theorem~\ref{focus:anchors}(1) fails too: both flows of $u$ are
+unanchored, $V$ consists of both flows of $v$, and only $(y, y)$ lies
+above them. So that hypothesis is not necessary, not even for (2). With
+$((y, y'), y')$ as the second flow of $v$, this is witness (v), where (3)
+fails.
 
 Condition (4) alone does not suffice: the hypothesis of
 Theorem~\ref{focus:anchors} cannot be dropped, and the flow order is not
@@ -1462,7 +1951,8 @@ Both flows of $u$ are unanchored, as they are not rectangular and $v$ has
 no rectangular flow, and the only flow of $v$ above them is $(y, y)$, of
 weight $1 < 2$: they are not
 instances of $((y, y'), y')$, which would make $\sy c$, or $\sy d$, equal
-to a pair. So they have no transport plan into $V$, and the hypothesis of
+to a pair. So they have no transport plan into $V$, nor a $\kappa$-plan,
+as both flows of $v$ lie in $V$; the hypothesis of
 Theorem~\ref{focus:anchors}(1) fails, as it must. Two flows on each side
 are the fewest possible. If $N(u)$ has no flow, (1) holds. If it has one
 flow $F$, condition (5) already gives (1): with new symbols outside the
@@ -1474,7 +1964,1219 @@ flows, all of it on one of weight $\infty$ if their total is $\infty$. If
 $N(v)$ has one flow, (4) gives (1) by
 Proposition~\ref{focus:flow-special}(2), and if it has none, (5) leaves
 $N(u)$ without flows. As (1) implies (3), a pair that satisfies (4) and
-not (3) has at least two flows in $N(u)$ and two in $N(v)$.
+not (3) has at least two flows in $N(u)$ and two in $N(v)$; with exactly
+two on each side, and finite weights in $N(v)$, it is an overloaded pair,
+by the discussion after Proposition~\ref{focus:two-flows}: in its third
+case, as witness (v) is, or in its second case with $F_1$ not ground, by
+Corollary~\ref{focus:one-unanchored} and
+Theorem~\ref{focus:overloaded}(3).
+
+In the second case with $F_1$ not ground, (3) holds when $G_B$ is
+rectangular and a term of $F_1$ lies below the term of $G_B$ on its side.
+Let $G_B = (q, q')$ be rectangular, and let the right term of $F_1$ be an
+instance of $q'$, or its left term one of $q$. Then $v$ dominates $u$
+skeleton by skeleton with the constant $1 + 2\omega r$, in the notation
+of Theorem~\ref{focus:overloaded}(6), at every $r = f_1/w_A \le 1$, and
+$u \sqsubseteq v$ (Appendix~\ref{app:proofs-focus}). This covers every
+pair of the second case with $G_B$ rectangular in which the left term of
+$F_1$ or of $F_2$ is an instance of $q$ and the right term of $F_1$ or of
+$F_2$ one of $q'$: as neither flow is an instance of $G_B$, these terms
+belong to different flows, and one of them is a term of $F_1$. The proof
+charges each filling by $N(u)$ that works to the last slot that holds
+$F_1$. When the cycle passes all its slots in one direction, a set of
+slots that $G_B$ can hold is charged at most $\omega$ times by fillings
+that it cannot pay for itself; a cycle that passes some slots in the
+other direction, as one that meets a test instance at two literals $\sy
+a^+$ does, is compared through two cycles that pass all their slots in
+one direction, which doubles $\omega$. The number of slots that are pairwise
+in conflict, which $\omega$ bounds, can grow exponentially with
+$\lambda_S$: for $q_S$ dividing $\lambda_S$, the flows $G_A$ and $F_1$
+alone have cycles with $\lambda_S!/((\lambda_S/q_S)!)^{q_S}$ such slots,
+which is $\binom{\lambda_S}{\lambda_S/2}$ for $q_S = 2$; and the factor
+$q_S^{\lambda_S}$ of $\omega$ is not reached when the values that define
+$q_S$ and $\lambda_S$ in (6) are the symbols $\sy d$ and $\sy c$: it is
+$4$ there, the step of the proof that gives it gives $3$, and a cycle of
+three test instances reaches $3$ (Appendix~\ref{app:proofs-focus}).
+These cycles bound the number of slots in conflict from below, not the
+skeleton constant.
+
+The terms of $F_1$ need not lie below those of $G_B$: three conditions on
+patterns, which can be checked on the terms, serve in their place. Let
+$F_1 = (t_1, t'_1)$ and $G_B = (q, q')$ be rectangular, and say that a
+pattern \emph{sees} a pair $(t, t')$ of terms when it has a common
+instance with $(t, t'[\rho])$, for a renaming $\rho$ of $t'$ apart from
+$t$. The pair satisfies the \emph{straight condition} when every pattern
+that sees $(t'_1, q)$ and $(q', t_1)$ sees $(q', q)$; the \emph{left
+condition} when every pattern that sees $(t_1, q)$ and $(q, t_1)$ sees
+$(q, q)$; and the \emph{right condition} when every pattern that sees
+$(t'_1, q')$ and $(q', t'_1)$ sees $(q', q')$.
+
+\begin{theorem}[Segments]\label{focus:segments}
+Let $u$ and $v$ be an overloaded pair in its second case with $F_1 =
+(t_1, t'_1)$ and $G_B = (q, q')$ rectangular, and let $r := f_1/w_A$ and
+$\omega := (6 \lambda_S + 3)\, q_S^{\lambda_S}$ be as in
+Theorem~\ref{focus:overloaded}(6), now with $r \le 1$.
+\begin{enumerate}
+\item If the straight condition holds, then $\#_u(S) \le (1 + \omega r)\,
+  \#_v(S)$ for every skeleton $S$ whose cycle passes all its slots in one
+  direction, of every test $x$ of $R$ without plain terms with $\Phi_x(v)
+  < \infty$; $v$ dominates $u$ skeleton by skeleton with the constant $1
+  + 2 \omega r$; and $u \sqsubseteq v$.
+  \proofsitemlabel{focus:segments-1}
+\item If the three conditions hold, then $v$ dominates $u$ skeleton by
+  skeleton with the constant $1 + \omega r$.
+  \proofsitemlabel{focus:segments-2}
+\item If $t'_1$ is an instance of $q'$, the straight and the right
+  conditions hold; if $t_1$ is an instance of $q$, the straight and the
+  left conditions hold.
+  \proofsitemlabel{focus:segments-3}
+\item Let $q$ and $q'$ be linear. Then the straight condition fails
+  exactly when, for some addresses $\kappa$ of $q'$ and $\kappa'$ of $q$
+  such that $q'|_\kappa$ and $q|_{\kappa'}$, renamed apart, have no
+  common instance, the most general pattern with one variable at the
+  address $\kappa$ of its first term and at $\kappa'$ of its second sees
+  $(t'_1, q)$ and $(q', t_1)$. Likewise, when $q$ is linear, for the left
+  condition, with $(t_1, q)$, $(q, t_1)$ and two addresses of $q$, and
+  when $q'$ is linear, for the right one.
+  \proofsitemlabel{focus:segments-4}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, replaces the step of the
+proof of Theorem~\ref{focus:overloaded}(3) that needs a ground $F_1$.
+There, a set $B$ of at least two slots that generates a set of
+$\mathcal J$ under the closure of that proof can hold $G_B$ at each of
+its slots, with $F_1$ at the others; as $F_1$ and $G_B$ are rectangular,
+they cut the cycle into \emph{segments} between consecutive slots of $B$,
+each of which works with $F_1$ at one end and $G_B$ at the other, either
+way round. A segment between two slots that the cycle passes in the same
+direction sees $(t'_1, q)$ and $(q', t_1)$, or these pairs with the terms
+exchanged, through the arguments at its two ends; one between a slot
+passed against the direction of the cycle and one passed along it sees
+the pairs of the left condition, and one the other way round those of
+the right condition. So under the conditions $G_B$ can hold all of $B$,
+and only the sets generated by one slot that $G_B$ cannot hold alone are
+left to pay for, at most $\omega$ of them, as in that proof. On a cycle
+that passes all its slots in one direction only the first kind of
+segment occurs, and the splitting of a cycle by the directions of its
+slots, after Proposition~\ref{focus:tape}, doubles $\omega$ on the
+others. By (3), the pairs of the remark after Proposition~\ref{focus:tape}
+satisfy the straight condition, so that (1) gives their constant $1 + 2
+\omega r$ again, and $1 + \omega r$ on the cycles that pass all their
+slots in one direction, at $r = 1$ too. The proof gives a little more: on
+a cycle with given flows in its bridges, $\omega$ can be replaced by the
+largest number of slots of that cycle that are pairwise in conflict, and,
+in the constant $1 + 2 \omega r$ of (1), by the largest such number over
+the cycles that pass all their slots in one direction.
+
+\begin{example}[Two sides]\label{focus:two-sided}
+Let $G_A := ((y, w_1), (y, w_2))$, $F_1 := ((\sy e, v), (\sy e, \sy d))$,
+$F_2 := ((x, x), (x, (x, x')))$ and $G_B := ((w, w), (\sy e, (z_1,
+z_2)))$, with $f_2 = w_A$ and $f_1 \le \min(w_A, w_B)$. Then $u$ and $v$
+are an overloaded pair in its second case with $F_1$ and $G_B$
+rectangular, no term of $F_1$ is an instance of the term of $G_B$ on its
+side, and the pair satisfies the straight and the right conditions, and
+not the left one, which the pattern $((\sy e, y), (y, \sy d))$ breaks. As
+the value of $y$ under $F_1$ is a symbol, $\omega = 9$; so $v$ dominates
+$u$ skeleton by skeleton with the constant $1 + 18 r$, and $u
+\sqsubseteq v$, and $1 + 9 r$, which is $10$ at $r = 1$, serves on the
+skeletons whose cycle passes all its slots in one direction.
+\end{example}
+% status: by hand, proof in the paper
+
+With $G_A := ((w_1, y), (y, w_2))$ and $F_1 := ((z, \sy e), (\sy e,
+z'))$ instead, the flows of the example are still an overloaded pair in
+its second case, but the straight condition fails: the pattern $((\sy e,
+y), (y, \sy e))$ sees $(t'_1, q)$, with $y = \sy e$, and $(q', t_1)$, with
+$y = (z_1, z_2)$, and not $(q', q)$, which asks $y$ to be both
+(Appendix~\ref{app:proofs-focus}). For this pair, (3) is open at $f_1
+= w_A$; at $f_1 < w_A$, Theorem~\ref{focus:overloaded}(6) gives it. When
+$G_B$ is not rectangular, a rectangular flow below it, or above $F_2$,
+can take its place.
+
+\begin{lemma}[Transport on both sides]\label{focus:sandwich}
+Let $u$, $u'$, $v'$ and $v$ be finite flat points of $R$, with a
+transport plan from $u$ to $u'$ and one from $v'$ to $v$. If $v'$
+dominates $u'$ with a constant $K$, then $v$ dominates $u$ with the
+constant $K$; and likewise skeleton by skeleton.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The proof that (1) implies (2) in Theorem~\ref{focus:flow-chain} gives
+$\#_u(S) \le \#_{u'}(S)$ and $\#_{v'}(S) \le \#_v(S)$ for every skeleton
+$S$, and $\Phi_x(u) \le \Phi_x(u')$ and $\Phi_x(v') \le \Phi_x(v)$ for
+every test $x$ of $R$ without plain terms. So, if $\Phi_x(v) < \infty$,
+then $\Phi_x(v') < \infty$, and $\Phi_x(u) - x(\emptyconf) \le
+\Phi_x(u') - x(\emptyconf) \le K\, (\Phi_x(v') - x(\emptyconf)) \le K\,
+(\Phi_x(v) - x(\emptyconf))$; and likewise $\#_u(S) \le K\, \#_v(S)$.
+\end{proof}
+
+\begin{proposition}[Pairs through other flows]\label{focus:other-flows}
+Let $\sy c$, $\sy d$ and $\sy e$ be distinct symbols, and in each case
+let $N(u) = f_1\, F_1 + f_2\, F_2$ and $N(v) = w_A\, G_A + w_B\, G_B$, with
+$f_2 = w_A$, $0 < f_1 \le \min(w_A, w_B)$ and $r := f_1/w_A$. In each
+case $u$ and $v$ are an overloaded pair in its second case, $G_B$ is not
+rectangular, and $v$ dominates $u$ skeleton by skeleton with the
+constant given, so that $u \sqsubseteq v$.
+\begin{enumerate}
+\item With
+  \begin{leftdisplay}
+  G_A &:= ((w_1, y), (y, w_2)), & F_1 &:= (((\sy c, \sy e), \sy d),
+    (\sy d, (x', \sy d))),\\
+  G_B &:= (((\sy e, \sy d), (z, z)), z), & F_2 &:= (((\sy e, \sy d), (x,
+    x)), ((x, x), \sy c)),
+  \end{leftdisplay}
+  the constant $1 + 9 r$, through $G_B[z := (\sy c, \sy c)]$.
+  \proofsitemlabel{focus:other-flows-1}
+\item With
+  \begin{leftdisplay}
+  G_A &:= ((w_1, y), (y, w_2)), & F_1 &:= ((\sy c, \sy d), (\sy d, (x',
+    x'))),\\
+  G_B &:= (z, (z, z')), & F_2 &:= (((\sy d, x), \sy c), (\sy c, (x, \sy
+    d))),
+  \end{leftdisplay}
+  the constant $1 + 9 r$, through $G_B[z := (\sy c, \sy d)]$.
+  \proofsitemlabel{focus:other-flows-2}
+\item With $\tau := (((\sy c, \sy d), \sy d), x)$ and
+  \begin{leftdisplay}
+  G_A &:= (((y_1, y_2), w_1), ((y_1, y_2), w_2)),\\
+  F_1 &:= (((\sy d, \sy e), v), ((\sy d, \sy e), (\sy c, x'))),\\
+  G_B &:= (((z_1, \sy e), z_2), ((\sy d, z_2), (\sy c, z_3))),\\
+  F_2 &:= (\tau, \tau),
+  \end{leftdisplay}
+  the constant $\max(1, (f_1 + f_2)/\min(1, w_A))$, through $(\tau,
+  \tau[x := x''])$.
+  \proofsitemlabel{focus:other-flows-3}
+\item With
+  \begin{leftdisplay}
+  G_A &:= ((y, w_1), (y, w_2)), & F_1 &:= ((\sy d, \sy e), (\sy d, \sy
+    c)),\\
+  G_B &:= (z, ((\sy c, z), z')), & F_2 &:= (((\sy c, \sy c), (x, x')),
+    ((\sy c, \sy c), x')),
+  \end{leftdisplay}
+  the constant $1 + 27 r$.
+  \proofsitemlabel{focus:other-flows-4}
+\item With
+  \begin{leftdisplay}
+  G_A &:= (((y_1, y_2), w_1), ((y_1, y_2), w_2)),\\
+  F_1 &:= (((\sy e, \sy e), \sy d), ((\sy e, \sy e), (\sy e, \sy d))),\\
+  G_B &:= ((z_1, z_2), (((\sy c, z_3), (z_4, z_1)), z_1)),\\
+  F_2 &:= ((((\sy c, \sy d), (x, x)), \sy d), (((\sy c, \sy d), (x, x)),
+    x)),
+  \end{leftdisplay}
+  the constant $1 + 243 r$.
+  \proofsitemlabel{focus:other-flows-5}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+In (1) and (2), the rectangular flow $H$ named in place of $G_B$ keeps
+condition (4), the pair with $H$ in the place of $G_B$ satisfies the
+three conditions of Theorem~\ref{focus:segments}, and $\omega = 9$, as
+the value of $y$ under $F_1$ is the symbol $\sy d$; the lemma then moves
+the weight of $H$ to $G_B$. In (3), $F_2$ lies below the rectangular
+flow named, which lies below $G_A$; with it in the place of $F_2$, no
+flow of $u$ is unanchored, and Theorem~\ref{focus:anchors}(2) applies,
+with the set $V$ made of $G_B$. In (4) and (5), $F_1$ is ground, and
+Theorem~\ref{focus:overloaded}(3) applies, with the numbers $q$ and
+$\lambda$ equal to $3$ and $3$, and to $3$ and $5$; its proof, unlike
+that of Theorem~\ref{focus:segments}, does not depend on the directions
+in which a cycle passes its slots. The proofs are in
+Appendix~\ref{app:proofs-focus}.
+
+The test $x'_{1/2}$ lies on the edge of the domain of $v$: by the proof
+of Proposition~\ref{focus:tape}, $\Phi_{x'_\lambda}(v) = \sum_{h \ge 1}
+\binom{2h}{h} \lambda^{2h}/(2h)$ for every $\lambda$, which is infinite
+for $\lambda > \frac12$, as $\binom{2h}{h} \ge 4^h/(2h + 1)$. By
+Proposition~\ref{focus:linear-bound}(3), a pair that satisfies (4) and
+the comparison on patterns for its unanchored flows can only be separated
+by such a test; this pair does not satisfy it, as both its flows are
+unanchored and (2) fails.
+
+The test $x'_\lambda$ moves one cell at a time, in both directions. A
+clause that moves $k$ cells back at once, and shows a symbol instead of a
+cell, separates the pair with fewer clause instances, and decides the
+flow order on a whole family of weights. Write $X^+$ for the first clause of
+$x'_\lambda$ with the weight $1$, and, for $k \ge 1$,
+\begin{leftdisplay}
+&B_k := [\sy a^+(((p, R_k), \sy c)),\ \sy b^-(((L_k, q), y'))],\\
+&L_k := (\sy k(z_1), (\sy k(z_2), \dots (\sy k(z_k), p) \dots)),\\
+&R_k := (\sy k(z_k), (\sy k(z_{k-1}), \dots (\sy k(z_1), q) \dots)),
+\end{leftdisplay}
+with distinct variables $p$, $q$, $y'$ and $z_1, \dots, z_k$. With the
+reading of states above, $B_k$ moves the top $k$ cells of the left stack of
+its input to the right stack, as $k$ steps of the second clause of
+$x'_\lambda$ would, and shows the symbol $\sy c$.
+
+\begin{theorem}[Bulk tests]\label{focus:bulk}
+For $a, b \in [0, \infty)$ with $a + b > 0$ and $g, e \in (0, \infty)$
+let
+\begin{leftdisplay}
+u := a\, ((y, \sy c), (y, \sy c)) + b\, ((y, \sy d), (y, \sy d)), \qquad
+  v := g\, (y, y) + e\, ((y, y'), y'),
+\end{leftdisplay}
+so that $a = b = g = e = 1$ gives the points of
+Proposition~\ref{focus:tape}.
+\begin{enumerate}
+\item Condition (4) of Theorem~\ref{focus:flow-chain} holds exactly when
+  $\max(a, b) \le g$ and $a + b \le g + e$.
+  \proofsitemlabel{focus:bulk-1}
+\item Conditions (1), (2) and (3) of Theorem~\ref{focus:flow-chain}, $u
+  \sqsubseteq_{\mathbb{Q}} v$, and the domination of $u$ by $v$ with some
+  constant are each equivalent to $a + b \le g$; and then $\#_u(S) \le
+  \#_v(S)$ for every skeleton $S$ of every test of $R$ without plain
+  terms.
+  \proofsitemlabel{focus:bulk-2}
+\item Let $k \ge 1$ and $\lambda, \mu \in (0, \infty)$, and let $x :=
+  \lambda X^+ + \mu B_k$, $t := \lambda^k \mu$ and $\beta_k :=
+  k^k/(k + 1)^{k+1}$. Then
+  \begin{leftdisplay}
+  \Phi_x(v) = \sum_{N \ge 1} \binom{(k + 1)N}{N} \frac{(t
+    g^{k+1})^N}{(k + 1)N},
+  \end{leftdisplay}
+  which is at most $-\log(1 - t g^{k+1}/\beta_k)/(k + 1)$ for $t g^{k+1}
+  < \beta_k$, and $\Phi_x(u) = \infty$ for $t a (a + b)^k \ge 1$.
+  \proofsitemlabel{focus:bulk-3}
+\item Let $a \ge b$ and $a + b > g$. Then $(a + b)^k a \beta_k >
+  g^{k+1}$ for all large $k$, and then every test $X^+ + \mu B_k$ with
+  $1/((a + b)^k a) \le \mu < \beta_k/g^{k+1}$, rational ones among them,
+  shows that $u \not\sqsubseteq v$. For $b > a$ the same holds with $\sy d$
+  in the place of $\sy c$ in $B_k$, and $a$ and $b$ exchanged.
+  \proofsitemlabel{focus:bulk-4}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+For $a = b = g = e = 1$, the test $\frac12 X^+ + B_4$ has $t = \frac1{16}
+< \beta_4 = \frac{256}{3125}$ and $2^4 t = 1$; it proves the conclusion of
+Proposition~\ref{focus:tape} without the estimate in its proof, as every
+term of the series for $u$ is $1$. The proof, in
+Appendix~\ref{app:proofs-focus}, reads the clauses of a cycle as steps of
+a walk, $+1$ for $X^+$ and $-k$ for $B_k$, as for
+Proposition~\ref{focus:tape}. A cycle is solvable only if its walk is
+closed, with $k$ times as many instances of $X^+$ as of $B_k$; $v$ fills
+it only with $(y, y)$, and $u$ chooses the content of each cell that the
+instances of $X^+$ show, while the slot after an instance of $B_k$ must
+hold $((y, \sy c), (y, \sy c))$: for the cycle of the word $(X^+)^{kN}
+B_k^N$, these fillings weigh $(a + b)^{kN} a^N$ in all. They outgrow the
+number $\binom{(k+1)N}{N} \le \beta_k^{-N}$ of the closed words. So on this
+family the flow order is condition (2), $v$ dominates $u$ exactly when $u
+\sqsubseteq v$, and (4) holds without (3) exactly when $\max(a, b) \le g <
+a + b \le g + e$. This region is not empty for any $g$ and $e$: it holds
+$a = b = g(1 + \varepsilon)/2$ for $0 < \varepsilon \le \min(1, e/g)$.
+Changing the weights does not close the gap between (3) and (4), and
+tests with two clauses and rational weights show it. Write $u_\alpha$ for
+the point $u$ with $a = b = \alpha$, against $v$ with $g = e = 1$: (4)
+holds exactly when $\alpha \le 1$, and (3) exactly when $\alpha \le
+\frac12$.
+
+Nor do the counts of the skeletons with few slots decide the flow order.
+For $m \ge 1$ and $K \in [1, \infty)$, say that $v$ \emph{bounds $u$ on
+$m$ slots with the factor $K$} when $\#_u(S) \le K\, \#_v(S)$ for every
+skeleton $S$ with at most $m$ slots of every test $x$ of $R$ without plain
+terms with $\Phi_x(v) < \infty$.
+
+\begin{corollary}[Few slots]\label{focus:few-slots}
+Let $m \ge 1$ and $K \in [1, \infty)$.
+\begin{enumerate}
+\item If $K > 1$ and $\frac12 < \alpha \le K^{1/m}/2$, the points
+  $u_\alpha$ and $v$ of Theorem~\ref{focus:bulk}, with $g = e = 1$, have
+  $u_\alpha \not\sqsubseteq v$, and $v$ bounds $u_\alpha$ on $m$ slots with
+  the factor $K$.
+  \proofsitemlabel{focus:few-slots-1}
+\item If $K < 2$, the points $u$ and $v$ of
+  Proposition~\ref{focus:constant-factor} have $u \sqsubseteq v$, and $v$
+  does not bound $u$ on one slot with the factor $K$.
+  \proofsitemlabel{focus:few-slots-2}
+\item If $v$ bounds $u$ on one slot with the factor $1$, and the flows of
+  $N(v)$ have finite weights, then $u \sqsubseteq v$.
+  \proofsitemlabel{focus:few-slots-3}
+\item The points $u := (\sy c, \sy c) + (\sy d, \sy d)$ and $v := (y, y) +
+  (y, \sy f(y))$ satisfy condition (4) of Theorem~\ref{focus:flow-chain},
+  and $u \sqsubseteq v$; no flow of $N(v)$ is rectangular, and $\gw{u}(y,
+  y) = 2 > 1 = \gw{v}(y, y)$.
+  \proofsitemlabel{focus:few-slots-4}
+\end{enumerate}
+So for no $m$ and $K$ is the bound on $m$ slots with the factor $K$
+equivalent to the flow order, even for points whose flows have finite
+weights.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Every flow of $u_\alpha$ is an instance of $(y, y)$, so a filling by
+$u_\alpha$ with solvable equations remains solvable when every slot holds
+$(y, y)$ instead, as in the proof of Lemma~\ref{focus:one-slot}. A
+skeleton $S$ with $n$ slots has $2^n$ fillings by $u_\alpha$, each of the
+weight $\alpha^n$, so $\#_{u_\alpha}(S) \le (2\alpha)^n\, \#_v(S)$, and
+$(2\alpha)^n \le (2\alpha)^m \le K$ for $n \le m$.
+Theorem~\ref{focus:bulk}(2) gives $u_\alpha \not\sqsubseteq v$, as $2\alpha >
+1$.
+
+(2) Proposition~\ref{focus:constant-factor} gives $u \sqsubseteq v$. Its
+test $x_\lambda$, for $0 < \lambda < \frac12$, has $\Phi_{x_\lambda}(v) <
+\infty$, and the skeleton of $x_\lambda$ with one slot has the count $2$
+for $u$ and $1$ for $v$, the weights of $u$ and $v$ on the pattern $(y,
+\sy f(y))$.
+
+(3) For a pattern $(t, t')$, the skeleton with one slot of the pattern
+probe has the counts $\gw{u}(t, t')$ and $\gw{v}(t, t')$, and the probe
+has a finite outcome against $v$ for small $\lambda$, by
+Proposition~\ref{focus:pattern-probe}. So the bound gives $\gw{u}(t, t')
+\le \gw{v}(t, t')$ for every pattern, and Theorem~\ref{focus:patterns}(1)
+gives condition (2), which implies (3).
+
+(4) The flow $(y, \sy f(y))$ has no common instance with $(y, y)$, which
+would ask a term to equal $\sy f$ applied to itself, and $(y, y)$ and the
+flows of $u$ have. A rectangle $(t, t')$ that has a common instance with
+both flows of $u$ has variables for $t$ and $t'$, which have no variable
+in common, and then both flows of $v$ have a common instance with it; one
+that has a common instance with one flow of $u$ has two unifiable terms,
+and $(y, y)$ has a common instance with it. So (4) holds, and (3) follows
+by Corollary~\ref{focus:rectangular-cases}, as a ground flow is
+rectangular.
+
+For $K = 1$, (2) gives a pair with $u \sqsubseteq v$ that $v$ does not
+bound on one slot, nor on $m$ slots; for $K > 1$, (1) gives a bound
+without $u \sqsubseteq v$.
+\end{proof}
+
+Item (4) refutes a natural refinement of condition (4): to compare, in
+addition, the weights on the patterns with which no rectangular flow of
+$N(v)$ has a common instance. This condition agrees with the flow order on
+the witnesses of Table~\ref{focus:tab-witnesses}, as (4) fails for (i) and
+(iii), the rectangular flow $(y, y')$ of $v$ has a common instance with
+every pattern in (ii) and (iv), and in (v) it asks for the comparison on
+all patterns, which fails at $(y, y)$, as (3) fails. It agrees with the
+flow order on the pairs of Theorem~\ref{focus:bulk} too, where $v$ has no
+rectangular flow and the
+comparison on all patterns is condition (2), by
+Theorem~\ref{focus:patterns}(2). Yet the pair of (4) satisfies the flow
+order and not this condition: ground flows, like rectangular ones, cut
+the cycles through their slots, so that only their weights on rectangles
+matter (Corollary~\ref{focus:rectangular-cases}).
+
+The tape can also move into the flows, and then one clause separates. For
+a term $e$ let
+\begin{leftdisplay}
+&R_e := ((p, (\sy k(e), q)), ((\sy k(e), p), q)), &&
+  E_R := ((p, (\sy k(z), q)), z),\\
+&L_e := (((\sy k(e), p), q), (p, (\sy k(e), q))), &&
+  E_L := (((\sy k(z), p), q), z),
+\end{leftdisplay}
+with distinct variables $p$, $q$ and $z$, where $p$ and $q$ do not occur in
+$e$. Read a term $(t_0,
+t_1)$ as a tape with the left stack $t_0$ and the right stack $t_1$: the
+flow $R_e$ moves the top cell of the right stack, whose content is $e$, to
+the left stack, $L_e$ moves the top cell of the left stack back, and $E_R$
+and $E_L$ replace the tape by the content of a top cell.
+
+\begin{proposition}[One clause]\label{focus:one-clause}
+Let
+\begin{leftdisplay}
+u := R_{\sy c} + R_{\sy d} + L_{\sy c} + L_{\sy d}, \qquad v := R_z + L_z
+  + E_R + E_L.
+\end{leftdisplay}
+Then $u$ and $v$ satisfy condition (4) of Theorem~\ref{focus:flow-chain},
+and
+\begin{leftdisplay}
+\Phi_{\lambda [\sy a^+(y), \sy b^-(y)]}(v) &= \log \frac{2}{1 + \sqrt{1 -
+  4\lambda^2}} && \text{for } 0 < \lambda \le \tfrac12,\\
+\Phi_{\lambda [\sy a^+(y), \sy b^-(y)]}(u) &= \infty && \text{for }
+  \lambda > \tfrac{\sqrt2}{3}.
+\end{leftdisplay}
+So the test $\frac12\, [\sy a^+(y), \sy b^-(y)]$, which has one clause,
+shows that $u \not\sqsubseteq v$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The probe $[\sy a^+(y), \sy b^-(y)]$ only closes cycles; along a cycle
+the flows carry the tape, $R_e$ and $L_e$ as the steps $+1$ and $-1$ of a
+walk, and the proof, in Appendix~\ref{app:proofs-focus}, is that of
+Proposition~\ref{focus:tape} with the flows in the place of the clauses.
+The flows $E_R$ and $E_L$ keep condition (4): a rectangle that has common
+instances with $R_{\sy c}$ and with $R_{\sy d}$ leaves the content of the
+moved cell free, and then $E_R$ has a common instance with it too. Whether
+a test with one clause separates the pair of Proposition~\ref{focus:tape}
+is open (Section~\ref{sec:scope}); the probe $\lambda\, [\sy a^+(y), \sy
+b^-(y)]$ does not, as its outcomes against the two points are finite for
+the same $\lambda$ (Appendix~\ref{app:proofs-focus}).
+
+The pair of Proposition~\ref{focus:tape} is an overloaded pair in its
+third case, and its flows of $u$ have the form $(s, s)$, below $(y, y)$;
+we call such flows \emph{diagonal}. In the third case, whether (3) holds
+depends on $G_B$ and on the terms of the flows. For lists $P = (p_1,
+\dots, p_k)$ and $P' = (p'_1, \dots, p'_{k'})$ of terms, let $M(P, P')$ be
+the number of the pairs of an address $\kappa$ of a term $p_i$ and an
+address $\kappa'$ of a term $p'_j$ such that $p_i|_\kappa$ and
+$p'_j|_{\kappa'}$, with their variables renamed apart, have no common
+instance; and for $M \ge 0$ let $\mathrm N(0) := 1$ and $\mathrm N(M) :=
+1 + M\, (1 + \mathrm N(M - 1))$, so that $\mathrm N(1) = 3$, $\mathrm
+N(2) = 9$ and $\mathrm N(3) = 31$. For linear terms $s$ and $s'$, the
+subterms $s|_\kappa$ and $s'|_{\kappa'}$ of a pair $(\kappa, \kappa')$
+counted by $M(s, s')$ are linear, and so, by
+Lemma~\ref{focus:linear-meet}, they clash at some address, where one of
+them has a symbol: a symbol occurs in $s|_\kappa$ or in $s'|_{\kappa'}$.
+For an occurrence $\gamma$ of a symbol in $s$, let $D_\gamma$ be the
+number of the pairs $(\kappa, \kappa')$ counted by $M(s, s')$ for which
+$\gamma$ is the leftmost occurrence of a symbol in $s|_\kappa$; for an
+occurrence $\gamma'$ of a symbol in $s'$, let $D'_{\gamma'}$ be the number
+of the other pairs for which $\gamma'$ is the leftmost one in
+$s'|_{\kappa'}$; and let
+\begin{leftdisplay}
+A(s, s') := \prod_\gamma (1 + D_\gamma) \prod_{\gamma'} (1 +
+  D'_{\gamma'}).
+\end{leftdisplay}
+As the numbers $D_\gamma$ and $D'_{\gamma'}$ add up to $M(s, s')$, and $1 +
+D \le 2^D$, $A(s, s') \le 2^{M(s, s')}$.
+
+\begin{theorem}[Two diagonal flows]\label{focus:diagonal}
+Let $a, b, g, e \in (0, \infty)$ with $a, b \le g < a + b \le g + e$, let
+$t := \min(a, b)/g$, $\bar t := \max(a, b)/g$ and $\xi := t + \bar t - 1
+= (a + b - g)/g$, and let
+\begin{leftdisplay}
+K_{\mathrm{loop}} &:= \max_{r \ge 1} \frac{(a + b)^r}{(g + e)^r - r\, e\,
+  g^{r-1}},\\
+K_< &:= \max_{r \ge 1} \max\Bigl(\bar t^{\,r-1} (\bar t + r t),
+  \frac{(1 + \xi)^r}{(1 + \xi)^r - r \xi}\Bigr),\\
+K_= &:= \max_{d \ge 1} T_d, \qquad T_d := \frac{1 + 2\, ((1 + t)^d - 1) +
+  2 t^{d+1}/(1 - t)}{1 + 2\, ((1 + t)^d - 1 - d t)},
+\end{leftdisplay}
+the second for $\bar t < 1$ and the third for $t < 1$; and let $u$ and $v$
+be finite flat points of $R$, with the infinite set of
+symbols of \compIII, with $N(u) = a\, F_1 + b\, F_2$ and $N(v) = g\, G_A +
+e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
+\begin{enumerate}
+\item Let $G_B = (q, q')$ be rectangular, and let the left term of $F_2$
+  be an instance of $q$ and the right term of $F_1$ one of $q'$, or the
+  left term of $F_1$ one of $q$ and the right term of $F_2$ one of $q'$.
+  Then $u$ and $v$ satisfy condition (4) of
+  Theorem~\ref{focus:flow-chain}; every skeleton $S$ with $m$ slots of
+  every test $x$ of $R$ without plain terms with $\Phi_x(v) < \infty$ has
+  $\#_u(S) \le (1 + m\xi)\, \#_v(S)$; and every test $x$ of $R$ without
+  plain terms with $\Phi_{\lambda x}(v) < \infty$ for some $\lambda > 1$
+  has $\Phi_x(u) < \infty$.
+  \proofsitemlabel{focus:diagonal-1}
+\item If moreover the profiles $P_1$ and $P_2$ of $F_1$ and $F_2$ over
+  $G_A$ are linear, then $v$ dominates $u$ skeleton by skeleton with the
+  constant $\max(1 + 2\mathrm N(M')\, \xi, 1 + \sqrt{\mathrm N(M')})$,
+  where $M' := \sum_{i, j \in \{1, 2\}} M(P_i, P_j)$, and $u \sqsubseteq
+  v$. If also $a = b = g$, the constant $2^{M(P_1, P_2) + 2} - 3$ serves
+  as well.
+  \proofsitemlabel{focus:diagonal-2}
+\item Let $C$ be a linear term with distinct variables $h_1$ and $h_2$,
+  let $s_1 := C[h_1 := \sy c]$ and $s_2 := C[h_2 := \sy d]$ for distinct
+  symbols $\sy c$ and $\sy d$, and let $F_i = (s_i, s_i)$, $G_A = (y, y)$
+  and $G_B = (s_2[\rho], s_1[\rho'])$ for renamings $\rho$ and $\rho'$
+  apart. Then $u$ and $v$ are an overloaded pair in its third case. If
+  $C$ has no variable besides $h_1$ and $h_2$, $(a + b)/g$ is both the
+  skeleton constant and the least constant with which $v$ dominates $u$.
+  Otherwise the skeleton constant is $K_{\mathrm{loop}}$, and the least
+  constant lies in $[(a + b)/g, K_{\mathrm{loop}}]$.
+  \proofsitemlabel{focus:diagonal-3}
+\item Let $C$ be a linear term with a variable $h$ and at least one other
+  variable, $C'$ the term $C$ with its variables renamed apart, $h'$ the
+  new name of $h$, and $\sy c_1$, $\sy c_2$, $\sy g_1$ and $\sy g_2$
+  distinct symbols, and let $F_i = (C[h := \sy c_i], C[h := \sy c_i])$,
+  $G_A = (y, y)$ and $G_B = (C[h := \sy g_1], C'[h' := \sy g_2])$. Then
+  $u$ and $v$ are an overloaded pair in its third case, $F_1$ and $F_2$
+  have no common instance, $v$ dominates $u$ skeleton by skeleton with the
+  constant $2$, and the least constant with which $v$ dominates $u$ lies in
+  $[(a + b)/g, 2]$.
+  \proofsitemlabel{focus:diagonal-4}
+\item Let $a = b = g$, let $F_i = (s_i, s_i)$ with $s_1 := (y, y)$ and
+  $s_2 := (((\sy d, y_1), y_2), y_3)$, $G_A = (y, y)$ and $G_B := ((((\sy
+  d, w_1), w_2), w_3), (z, z))$. Then $u$ and $v$ are an overloaded pair
+  in its third case that satisfies the hypotheses of (1), and $u
+  \not\sqsubseteq v$. Replacing every flow $(t, t')$ of $u$ and $v$ by
+  $((t, w), (t', w'))$, with new variables $w$ and $w'$, keeps $u
+  \not\sqsubseteq v$.
+  \proofsitemlabel{focus:diagonal-5}
+\item Let $a = b = g = e = 1$, let $F_i = (s_i, s_i)$, $G_A = (y, y)$ and
+  $G_B = (s_2[\rho], s_1[\rho'])$ for renamings $\rho$ and $\rho'$ apart,
+  where either $s_1 = ((\sy c, \sy c), y_1)$, $s_2 = ((\sy d, y_0), (\sy
+  d, y_2))$ and $n := 3$, or, for some $B \ge 1$ and $n := 2^B$, $s_1$ and
+  $s_2$ are the tuples $(\sy c, (\sy c, y_0), \dots, (\sy c, y_{B-1}), y)$
+  and $(\sy d, (y_0, \sy d), \dots, (y_{B-1}, \sy d), y)$, where a tuple
+  $(t_1, \dots, t_k)$ is the term $(t_1, (t_2, \dots (t_{k-1}, t_k)
+  \dots))$. Then $u$ and $v$ are an overloaded pair in its third case
+  that satisfies the hypotheses of (2), and $v$ dominates $u$ with no
+  constant less than $n + 1$.
+  \proofsitemlabel{focus:diagonal-6}
+\item Let $u$ and $v$ be as in (1). If $\max(a, b) < g$, then $v$
+  dominates $u$ skeleton by skeleton with the constant $K_<$, which is at
+  most $\max(2, \min(a, b)/(g - \max(a, b)))$, and if $\max(a, b) = g >
+  \min(a, b)$, with the constant $K_=$. So $u \sqsubseteq v$ unless $a = b
+  = g$. For $a = b$, $K_< = \max_{r \ge 1} \max((r + 1)\, t^r,
+  (2t)^r/((2t)^r - r\, (2t - 1)))$. And $K_= = T_1 = (1 + t)/(1 - t)$
+  exactly when $t \ge \sqrt2 - 1$, while $T_2 = (1 + 3t - 2t^2)/((1 - t)(1
+  + 2t^2))$ is larger for $t < \sqrt2 - 1$.
+  \proofsitemlabel{focus:diagonal-7}
+\item Let $u$ and $v$ be as in (1), with $G_A = (y, y)$, and let the
+  terms $q$ and $q'$ of $G_B$ be linear. Then, at $a = b = g$, $v$
+  dominates $u$ skeleton by skeleton with the constant $2^{M(q', q) + 2} -
+  3$, where $q'$ and $q$ stand for the lists with one term, and with the
+  constant $5$ if, whenever $q'|_\kappa$ and $q|_{\kappa'}$ have no common
+  instance, $\kappa$ is an address of $q$, $\kappa'$ one of $q'$, and
+  $q'|_{\kappa'}$ and $q|_\kappa$ have none either. So $u \sqsubseteq v$
+  at every weight tuple.
+  \proofsitemlabel{focus:diagonal-8}
+\item Let $F_i = (s_i, s_i)$ with $s_1 := ((y, y), w)$ and $s_2 := (w',
+  (y', y'))$, $G_A = (y, y)$ and $G_B := ((w_1, (y_2, y_2)), ((y_3, y_3),
+  w_4))$. Then $u$ and $v$ are an overloaded pair in its third case that
+  satisfies the hypotheses of (1). Let $e = a + b - g$. If $\max(a, b) = g
+  > \min(a, b)$, the skeleton constant of the pair is $K_=$; if $a = b <
+  g$, it is $K_<$; and if $\max(a, b) < g$, it is at least $\max_{r \ge 1}
+  (1 + \xi)^r/((1 + \xi)^r - r \xi)$. So, at these weight tuples, the
+  constants of (7) are the least that serve for all the pairs of (1),
+  except perhaps when $\max(a, b) < g$, $a \ne b$, and some $\bar
+  t^{\,r-1} (\bar t + r t)$ exceeds all the $(1 + \xi)^{r'}/((1 +
+  \xi)^{r'} - r' \xi)$.
+  \proofsitemlabel{focus:diagonal-9}
+\item Let $G_B = (q, q')$ be rectangular, with any terms $q$ and $q'$,
+  and let $u$ and $v$ satisfy condition (4) of
+  Theorem~\ref{focus:flow-chain}. If $\max(a, b) < g$, then $v$
+  dominates $u$ skeleton by skeleton with the constant $K_<$. Let
+  moreover $F_i = (s_i, s_i)$ with linear terms $s_1$ and $s_2$, and $G_A
+  = (y, y)$, and let $\omega := A(s_1, s_1)^2\, A(s_2, s_2)^2\, A(s_1,
+  s_2)$, which is at most $2^{2 M(s_1, s_1) + 2 M(s_2, s_2) + M(s_1,
+  s_2)}$, where $s_i$ stands for the list with one term. Then, if
+  $\max(a, b) = g$, $v$ dominates $u$ skeleton by skeleton with the
+  constant $1 + \max(2 t \omega, \sqrt\omega)$; so $u \sqsubseteq v$ at
+  every weight tuple.
+  \proofsitemlabel{focus:diagonal-10}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{app:proofs-focus}. Like that of
+Theorem~\ref{focus:overloaded}, it bounds the count of one cycle, with
+the flows in its bridges fixed. Call a slot of the cycle \emph{free} when
+$F_1$ alone can hold it, with $G_A$ in the other slots, and so can $F_2$.
+In (1) and (2), the side through which the cycle leaves a free slot names
+the flow of $u$ whose term on that side lies below the term of $G_B$
+there. Say that a free slot $k$ \emph{blocks} a free slot $l$ when the
+flow named at $k$, in $k$, and the flow not named at $l$, in $l$, ask for
+incompatible terms. In a filling by $N(u)$ that works, the free slots
+that hold their named flows form a set that is closed under blocking,
+and $G_B$ can hold every set of at least two free slots no two of which
+block one another. A coupling of the two counts, slot by slot, leaves
+only the free slots that $G_B$ cannot hold alone, which block themselves,
+and the constant comes from the largest numbers of them that block one
+another, at most $\mathrm N(M')$ when the profiles are linear; at $a = b
+= g$, each of the two directions in which a cycle can pass its slots
+contributes at most $2^{M(P_1, P_2)} - 1$ of them, by a bound on the rank
+of a triangular matrix, and in (8) at most $2^{M(q', q)} - 1$. In (7), no
+such number enters. When $\max(a, b) < g$, the count of $u$ is at most a
+weighted count of the sets of classes of free slots no two of which reach
+one another, a family that contains the subsets of its sets, and the
+ratio of two such counts, one without the singletons, is largest for the
+family of the empty set and the singletons or for that of all sets. When
+$\max(a, b) = g$, the count of $u$ is a sum over the sets of these classes
+that are closed upwards, and splitting it at the least classes shows that
+the ratio is largest on partial orders \emph{made of levels}, each
+element of a level lying below all the elements of the higher levels,
+where it is computed; in (9), the pair realises every partial order made
+of levels, with any set of its elements for the heavier flow. In (10),
+no flow is named: the fillings by $N(u)$ that work are at most as many as
+the sets of free slots on which they show all the combinations of $F_1$
+and $F_2$, $G_B$ can hold every such set with at least two elements,
+for any $G_A$, as (4) lifts the solutions from the flows of $u$ to
+$G_B$, and at $g$ a triangular matrix bounds the number of such
+slots that $G_B$ cannot hold alone and that pairwise fail some
+combination of $F_1$ and $F_2$; only the zeros of its entries matter,
+which leaves the freedom to write each entry so that the rank is at most
+$\omega$. In (3), when
+one of these slots blocks another, the other blocks it back, and a term
+$C$ without other variables makes all of them block one another. In (4)
+to (6), the counts are made by hand.
+
+For $C = (h_2, h_1)$, (3) gives the pair $u = a\, ((y, \sy c), (y, \sy
+c)) + b\, ((\sy d, y), (\sy d, y))$ and $v = g\, (y, y) + e\, ((\sy d,
+w), (y', \sy c))$, with the least constant $(a + b)/g$. For $C = ((h_2,
+h_1), y)$, the skeleton constant is $K_{\mathrm{loop}}$: at $(a, b, g, e)
+= (\frac35, \frac35, 1, \frac15)$, the fractions in the definition of
+$K_{\mathrm{loop}}$ are $\frac65$, $\frac{18}{13}$, $\frac{72}{47}$,
+$\frac{324}{199}$, $\frac{7776}{4651}$, $\frac{7776}{4651}$ and
+$\frac{279936}{170561}$ for $r = 1, \dots, 7$, and decrease afterwards,
+so the skeleton constant is $\frac{7776}{4651}$, against the pattern
+ratio $\frac65$; at the weights $1$ both are $2$. Part (2) holds for other
+flows than $(y, y)$ too: for $G_A = ((y, y'), y')$, $F_1 = ((x_1, (x, \sy
+c)), (x, \sy c))$, $F_2 = ((x_1, (\sy d, x)), (\sy d, x))$ and $G_B =
+((w_1, (\sy d, w_2)), (w_3, \sy c))$, the profiles $(x_1, (x, \sy c))$
+and $(x_1, (\sy d, x))$ are linear, and the pattern $((p, (z, z')), (z',
+z))$ has a common instance with $G_A$, $F_1$ and $F_2$, and none with
+$G_B$, which would ask $z$ to be $\sy d$ and $\sy c$; so the points are an
+overloaded pair in its third case, and (3) holds.
+
+For $C = (y, h)$ in (4), with $\sy c_1 = \sy c$ and $\sy c_2 = \sy d$,
+the flows of $u$ and $G_A$ are those of Proposition~\ref{focus:tape}, and
+only $G_B = ((y, \sy g_1), (y', \sy g_2))$ differs from the flow $((y,
+y'), y')$ there, with which (3) fails: two flows without a common
+instance do not force (3) to fail, and a rectangular $G_B$ can answer a
+letter that several slots share by holding one slot of each such letter.
+At $(a, b, g, e) = (\frac35, \frac35, 1, \frac15)$, the cycle of the
+clauses $[\sy b^-(m_1), \sy a^+(m_0)]$ and $[\sy b^-(m_0), \sy a^+(m_1)]$,
+with $m_0 := (p_1, p_0)$ and $m_1 := ((p_0, p_0), p_1)$, has all four
+fillings by $N(u)$ working, and only two by $N(v)$, with $G_A$ twice and
+with $G_B$ twice; its ratio $(\frac65)^2/(1 + \frac1{25}) = \frac{18}{13}$
+exceeds the pattern ratio $\frac65$. Nor does the constant of (3) extend
+to all the pairs with one symbol in each flow: for $s_1 = ((y_1, \sy c),
+(y_2, y_3))$, $s_2 = ((\sy d, y), y')$ and $G_B = (s_2[\rho],
+s_1[\rho'])$, an overloaded pair in its third case with linear profiles,
+as the pattern $(((w, q), w), ((w, q), w))$ shows, the cycle of the same
+two clauses with $m_0 := ((w, q), w)$ and $m_1 := ((q, q), (w, z))$ has
+the ratio $(a^2 + a b + b^2)/g^2$, which is $3$ at the weights $1$, where
+$(a + b)/g = K_{\mathrm{loop}} = 2$. These ratios bound skeleton
+constants from below; the least constants of these pairs are only known
+to lie between the pattern ratio and the skeleton constant.
+
+In (5), $s_1$ is not linear: a cycle of $r$ test instances then has
+counts in the ratio $r + 1$, and a test with a family of such cycles for
+every $r$ separates the points. That test has infinitely many clauses,
+which a test may have, as a series, with the infinite set of symbols of
+\compIII; its outcome against $v$ is finite, and becomes infinite for
+every multiple $\lambda x$ with $\lambda > 1$, as (1) requires. In (6),
+the terms $s_1$ and $s_2$ of the second family have $3B + 2$ addresses
+each at which they do not have a variable, so that $M(P_1, P_2) \le (3B
++ 2)^2$ and $M' \le 4\, (3B + 2)^2$, while the least constant is at least
+$2^B + 1$: a constant for (2) must grow at least like $2^{\gamma
+\sqrt{M(P_1, P_2)}}$, for some $\gamma > 0$, already at the weights $1$.
+When the clauses of a test have one literal $\sy a^+$ and one literal $\sy
+b^-$ each, its cycles pass all their slots in one direction, and on their
+skeletons the proof of (2) gives the constant with $\mathrm N(M(P_1,
+P_2))$ in the place of $\mathrm N(M')$.
+
+The exponentials of (2), (8) and (10) cannot be replaced by polynomials in
+the numbers $M$. For $p, q \ge 1$, let $s_1$ be the tuple of $p$ symbols
+$\sy c$ and then of variables $y_1, \dots, y_q$ and $w$, and $s_2$ that
+of variables $z_1, \dots, z_p$, then $q$ symbols $\sy d$ and $w'$; let
+$F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (s_2[\rho],
+s_1[\rho'])$, for renamings $\rho$ and $\rho'$ apart. These points satisfy
+the hypotheses of (2), (8) and (10), with $M(s_1, s_1) = 2p\, (p + q)$,
+$M(s_2, s_2) = 2q\, (p + q)$ and $M(s_1, s_2) = (p + q)^2 + p q + p\, (p
++ q - 1) - p\, (p - 1)/2$, and at $a = b = g$ a cycle of $\binom{p +
+q}{p} - 1$ slots has the ratio $\binom{p + q}{p}$
+(Appendix~\ref{app:proofs-focus}). Its messages carry sets $U_k$ of at
+most $p$ variables, which $s_1$ sets to $\sy c$, and $V_k$ of at most $q$,
+which $s_2$ sets to $\sy d$, with $U_k$ and $V_l$ meeting exactly when $k
+\le l$; and no such list of pairs of sets is longer. For $p = q = h$, the
+skeleton constant is at least $\binom{2h}{h} \ge 4^h/(2h + 1)$, while the
+exponents of (2) and (8) are at most $7 h^2 + 2$, and the number $c :=
+M(s_1, s_1) + M(s_2, s_2) + M(s_1, s_2)$ is $(29 h^2 - h)/2$. So, as $C$
+grows, the supremum of the skeleton constants at $a = b = g$ of the pairs
+of (1) with $G_A = (y, y)$, linear terms $s_1$ and $s_2$, and $c \le C$
+has a logarithm to the base $2$ of at least $(\sqrt{8/29} - o(1)) \sqrt
+C$, where $\sqrt{8/29} > 0.525$. Over the pairs of (10) with $G_A = (y,
+y)$ and linear terms, the next proposition and
+Proposition~\ref{focus:permuted} give this logarithm the order $\sqrt C
+\log C$: the supremum grows faster than every polynomial in $C$, and
+slower than $2^{\epsilon C}$ for every $\epsilon > 0$.
+
+\begin{proposition}[Counting the clashes]\label{focus:clash-count}
+Let $s_1$ and $s_2$ be linear terms, $L$ the number of the occurrences of
+symbols in $s_1$ and $s_2$, $c := M(s_1, s_1) + M(s_2, s_2) + M(s_1,
+s_2)$, and $\omega := A(s_1, s_1)^2\, A(s_2, s_2)^2\, A(s_1, s_2)$, as in
+Theorem~\ref{focus:diagonal}(10). Then $(L - 1)^2 \le 1 + M(s_1, s_1) +
+M(s_2, s_2)$ and
+\begin{leftdisplay}
+\omega \le (1 + c)^{5L} \le 2^{5\, (1 + \sqrt{1 + c}) \log_2 (1 + c)}.
+\end{leftdisplay}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, compares the arithmetic
+and the geometric means of the factors $1 + D$ of each number $A$, and
+counts, in a term with $L' \ge 1$ occurrences of symbols, the at least
+$L' - 1$ addresses at which it has a pair: a symbol and a pair at two
+addresses of one term have no common instance, in either order.
+
+By (7), the pairs of (1) can fail (3) only at $a = b = g$, and there (3)
+depends on the terms of the flows, through the following number. Say that
+a free slot $k$ \emph{reaches} a free slot $l$ when there are free slots
+$k = k_0, k_1, \dots, k_j = l$, with $j \ge 0$, each of which blocks the
+next, and that a free slot is \emph{stuck} when $G_B$ cannot hold it
+alone, with $G_A$ in the other slots. The \emph{clique number} of a
+cycle, with given flows in its bridges, is the largest number of stuck
+free slots, no two of which reach one another in both orders, that
+pairwise block one another, in one order or the other. Two such slots
+\emph{exclude} one another when $G_B$ cannot hold both, with $G_A$ in
+the other slots, and the \emph{exclusion number} is the largest number of
+stuck free slots, no two of which reach one another in both orders, that
+pairwise exclude one another; it is at most the clique number, as slots
+that exclude one another block one another. The free slots that reach one
+another make up a \emph{class}; a class is \emph{realised} when some
+filling by $N(u)$ that works holds the named flows exactly in the free
+slots that the class reaches, and the \emph{realised exclusion number}
+counts only slots of realised classes. Let $u$ and $v$ be as in (1), with
+$a = b = g$, and let $W \in [0, \infty]$ be the supremum of the realised
+exclusion numbers of the cycles of the skeletons of the tests of $R$
+without plain terms, with flows of $N(v)$ in their bridges. Then the skeleton constant of
+the pair lies between $W$ and $1 + 2W$; so $v$ dominates $u$ skeleton by
+skeleton exactly when $W$ is finite, and, if the exclusion numbers, or the
+clique numbers, are at most $w$ on all these cycles, it does with the
+constant $1 + 2w$ (Appendix~\ref{app:proofs-focus}). The upper bound
+counts the closed sets of free slots. For the lower bound, each arc
+between consecutive slots of a set counted by $W$ is replaced by one
+clause, its two end literals under a principal unifier of the arc, and
+the cycle of these clauses has the ratio at least $W$. Linear profiles give
+clique numbers at most $2^{M(P_1, P_2) + 1} - 2$, which is the last claim
+of (2), and, for $G_A = (y, y)$, linear terms of $G_B$ give exclusion
+numbers at most $2^{M(q', q) + 1} - 2$, which is (8). The profile must be
+linear as a list: for $G_A := ((y, y'), (y, y'))$, $F_1 := ((z, z), (z,
+z))$, $F_2 := (s, s)$ with $s := (((\sy d, z_1), z_2), z_3)$ and $G_B :=
+((((\sy d, w_1), w_2), w_3), (w, w))$, which satisfy the hypotheses of
+(1), the terms of the profiles $(z, z)$ and $(((\sy d, z_1), z_2), z_3)$
+are linear one by one and $M(P_1, P_2) = 0$, but the clique numbers are
+unbounded (Appendix~\ref{app:proofs-focus}). Neither kind of linearity is
+needed, though. Let $s_1 := (y, y)$ and $s_2 := (\sy d,
+y')$, for a symbol $\sy d$, and let $F_i := (s_i, s_i)$, $G_A := (y, y)$
+and $G_B := ((\sy d, z'), (z, z))$. These points satisfy the hypotheses of
+(1) and are an overloaded pair in its third case, the profile $(y, y)$ of
+$F_1$ is not linear, and their clique numbers are at most $2$; so $v$
+dominates $u$ skeleton by skeleton, with the constant $5$ at $a = b = g$
+and with that of (7) at the other weight tuples, and $u \sqsubseteq v$ at
+every weight tuple (Appendix~\ref{app:proofs-focus}). With the flows of (5), whose profile
+$(y, y)$ is not linear either, (3) fails at $a = b = g$ and holds at every
+other weight tuple. So, among the pairs of (1), linear profiles are
+sufficient for (3) and not necessary.
+
+Nor is a bounded clique number necessary. Let $s_1 := (\sy c, (y, y))$
+and $s_2 := (\sy d, y')$, for distinct symbols $\sy c$ and $\sy d$, and
+let $F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := ((\sy d, z), (\sy c,
+z'))$. These points are an overloaded pair in its third case that
+satisfies the hypotheses of (8), with the constant $5$, so that $u
+\sqsubseteq v$ at every weight tuple. But, for $r \ge 1$, a symbol $\sy e
+\notin \{\sy c, \sy d\}$ and variables $z_0, \dots, z_{r-1}$, let $T :=
+(z_0, \dots, z_{r-1}, \sy e)$, and, for $j < r$, let $L_j := (z_{j+1},
+\dots, z_{r-1}, T)$, $C_j$ the tuple of $r - 1 - j$ symbols $\sy c$ and
+then $T$, and $m_j := (z_j, (L_j, C_j))$. On the cycle of the clauses
+$[\sy b^-(m_{j-1}), \sy a^+(m_j)]$, for $j$ modulo $r$, all $r$ slots are
+free and stuck, and the slot $j$ blocks the slot $l$ exactly when $j \le
+l$, so that the clique number is $r$ (Appendix~\ref{app:proofs-focus}).
+So, at $a = b = g$, a bounded clique number is sufficient for (3) and not
+necessary.
+
+For $G_A = (y, y)$, the number $W$ is read on finitely many terms at a
+time. Let $F_i = (s_i, s_i)$, and let the left term $q$ of $G_B$ lie above
+$s_2$ and its right term $q'$ above $s_1$, as in (1); in the other case
+of (1), exchange $s_1$ and $s_2$ below. A \emph{forward chain} of length
+$n$ is a list of terms $m_1, \dots, m_n$ such that, for each $a \le n$,
+the equations $m_k \eqd s_1[\rho_k]$, for $k \ge a$, and $m_k \eqd
+s_2[\rho_k]$, for $k < a$, with new renamings $\rho_k$, have a common
+solution, and, for all $a \le b$, the equations $m_a \eqd q'[\rho]$ and
+$m_b \eqd q[\rho']$ have none; a \emph{backward chain} is the same with
+$s_1$ and $s_2$ exchanged and $q$ and $q'$ exchanged. The pair has a
+\emph{channel} when $s_i = (s'_i, y_i)$, for $i = 1, 2$, with a variable
+$y_i$ that does not occur in $s'_i$. If all the chains have length at
+most $L$, then $W \le 2L$, and $v$ dominates $u$ skeleton by skeleton at
+$a = b = g$ with the constant $4L + 1$. If the pair has a channel and its
+chains are unbounded, then $u \not\sqsubseteq v$ at $a = b = g$: the
+channel carries a tape of all the variables and a new symbol for each
+term, and the tests of the proof of (5) carry over
+(Appendix~\ref{app:proofs-focus}). So, for the pairs of (1) with $G_A =
+(y, y)$ and a channel, at $a = b = g$, (3) holds exactly when $W$ is
+finite, and exactly when the chains are bounded: a condition on terms and
+unification alone. If, for all terms $A$ and $B$, the equations $A \eqd
+q'[\rho]$ and $B \eqd q[\rho']$ have no common solution only when $B \eqd
+q'[\rho]$ and $A \eqd q[\rho']$ have none, the chains have length at most
+$1$, and the constant $5$ serves.
+
+In (9), at $\max(a, b) = g$, $K_=$ is the supremum of the ratios of the
+cycles of the proof, none of which reaches it: two levels of $d$ elements
+between two long chains come near $T_d$, and for $t < \sqrt2 - 1$ some $d
+\ge 2$ does better than the chain, $d = 1$; for instance $K_= = T_2 =
+\frac{235}{99}$ at $t = \frac25$, against $(1 + t)/(1 - t) = \frac73$,
+and $K_= = T_4 = \frac{3935}{1934}$ at $t = \frac15$. At $a = b = tg$, the
+cycles of a chain and of a single level reach the two parts of $K_<$, as
+do the cycles $S_r$ of the proof of (5) for the first; so $K_<$ is
+$\frac{7776}{4651}$ at $t = \frac35$, and $(1 - t)\, K_<$ tends to
+$1/\exp(1)$ as $t$ tends to $1$. At $(a, b, g) = (\frac9{10}, \frac12,
+1)$, $K_< \approx 2.344$, and $\max(2, \min(a, b)/(g - \max(a, b))) =
+5$.
+
+Over the pairs of (10), the constant $K_<$ is reached, also where (9)
+leaves the least constant for the pairs of (1) open.
+
+\begin{theorem}[Reaching $K_<$]\label{focus:reach-below}
+In the setting of Theorem~\ref{focus:diagonal}, let $h \ge 1$, let $\sy
+c$, $\sy d$ and $\sy e$ be distinct symbols, let $Y(w)$ be the tuple of
+the $2h$ symbols $\sy c, \sy d, \sy c, \sy d, \dots, \sy c, \sy d$ and
+then $w$, and let
+\begin{leftdisplay}
+s_1 &:= (((u_1, u_2), y), w_1), & s_2 &:= ((\sy e, \sy e), Y(w_2)),\\
+q &:= ((\sy e, \sy e), Y(w_3)), & q' &:= (((p_1, p_2), w'), Y(w_4)),
+\end{leftdisplay}
+$F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.
+\begin{enumerate}
+\item The terms $s_1$, $s_2$, $q$ and $q'$ are linear, $G_B$ is
+  rectangular, and $u$ and $v$ satisfy condition (4) of
+  Theorem~\ref{focus:flow-chain}; so they satisfy the hypotheses of
+  Theorem~\ref{focus:diagonal}(10), and not those of its part (1).
+  \proofsitemlabel{focus:reach-below-1}
+\item For $1 \le n \le 3^h$, a test has a skeleton $S$ made of one cycle
+  of $n$ test instances with $\#_u(S) = a^n + n\, a^{n-1} b$ and $\#_v(S)
+  = g^n$.
+  \proofsitemlabel{focus:reach-below-2}
+\item For $n \ge 1$, a test has a skeleton $S$ made of one cycle of $n$
+  test instances with $\#_u(S) = (a + b)^n$ and $\#_v(S) = (g + e)^n - n\,
+  e\, g^{n-1}$.
+  \proofsitemlabel{focus:reach-below-3}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{corollary}[The least constant below $g$]\label{focus:least-below}
+In the setting of Theorem~\ref{focus:diagonal}, let $\max(a, b) < g$, so
+that $\bar t^{\,r-1} (\bar t + r t)$ is largest at $r = n^* := \lfloor
+\bar t \xi/(t\, (1 - \bar t)) \rfloor + 1$. If $e = a + b - g$, or if
+$\bar t^{\,n^* - 1} (\bar t + n^* t) = K_<$, then $K_<$ is the least
+constant with which $v$ dominates $u$ skeleton by skeleton for all the
+pairs of Theorem~\ref{focus:diagonal}(10) at these weights, and the pair
+of Theorem~\ref{focus:reach-below} with $3^h \ge n^*$, with its two flows
+exchanged if $a < b$, has the skeleton constant $K_<$. At $(a, b, g) =
+(\frac9{10}, \frac12, 1)$, $n^* = 8$ and $K_< = (\frac9{10})^7 \cdot
+\frac{49}{10} = \frac{234365481}{100000000}$, at every $e$, with $h = 2$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The flow $F_2$ asks the variables of a message at the places of a vector
+of $(\mathbb Z/3)^h$ to be $\sy c, \sy d$, which two distinct vectors
+contradict, so that a cycle holds $F_2$ at most once; and $G_B$ asks for
+two such vectors on every arc, and for a pair and $\sy e$ at one place on
+a loop. So the first part of $K_<$ is reached by (2) at every $e$, and
+the second by (3) at $e = a + b - g$, where $g + e = a + b$. The proofs
+are in Appendix~\ref{app:proofs-focus}.
+
+At $a = b = g$, the same shape, with $h$ distinct symbols in the place of
+the list of $\sy c$ and $\sy d$, gives the growth of the skeleton
+constants of the pairs of Theorem~\ref{focus:diagonal}(10) with $G_A =
+(y, y)$ and linear terms, in the number $c$ of
+Proposition~\ref{focus:clash-count}.
+
+\begin{proposition}[Permuted symbols]\label{focus:permuted}
+In the setting of Theorem~\ref{focus:diagonal}, let $h \ge 1$, let $\sy
+e, \sy d_1, \dots, \sy d_h$ be distinct symbols, let $Z(w)$ be the tuple
+of the symbols $\sy d_1, \dots, \sy d_h$ and then $w$, and let
+\begin{leftdisplay}
+s_1 &:= (((u_1, u_2), y), w_1), & s_2 &:= ((\sy e, \sy e), Z(w_2)),\\
+q &:= ((\sy e, \sy e), Z(w_3)), & q' &:= (((p_1, p_2), w'), Z(w_4)),
+\end{leftdisplay}
+$F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.
+\begin{enumerate}
+\item The terms $s_1$, $s_2$, $q$ and $q'$ are linear, $G_B$ is
+  rectangular, and $u$ and $v$ satisfy condition (4) of
+  Theorem~\ref{focus:flow-chain}; so they satisfy the hypotheses of
+  Theorem~\ref{focus:diagonal}(10), and not those of its part (1). For
+  these terms, the number $c$ of Proposition~\ref{focus:clash-count} is
+  $4h^2 + 19h + 19$.
+  \proofsitemlabel{focus:permuted-1}
+\item For $1 \le n \le h!$, a test has a skeleton $S$ made of one cycle
+  of $n$ test instances with $\#_u(S) = a^n + n\, a^{n-1} b$ and $\#_v(S)
+  = g^n$. So, at $a = b = g$, the skeleton constant of the pair is at
+  least $h! + 1$.
+  \proofsitemlabel{focus:permuted-2}
+\item As $C$ grows, the supremum of the skeleton constants at $a = b = g$
+  of the pairs of Theorem~\ref{focus:diagonal}(10) with $G_A = (y, y)$,
+  linear terms $s_1$ and $s_2$, and $c \le C$ has a logarithm to the base
+  $2$ between $(\frac14 - o(1)) \sqrt C \log_2 C$ and $5\, (1 + \sqrt{1 +
+  C}) \log_2 (1 + C) + 2$; so this logarithm has the order $\sqrt C \log
+  C$.
+  \proofsitemlabel{focus:permuted-3}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The flow $F_2$ asks the variables of a message, in the order of a
+permutation of $1, \dots, h$, to be $\sy d_1, \dots, \sy d_h$, which two
+distinct permutations contradict, so that a cycle of $h!$ slots holds
+$F_2$ at most once; and, as in Theorem~\ref{focus:reach-below}, $G_B$
+asks for two such permutations on every arc, and for a pair and $\sy e$
+at one place on a loop. These pairs are not pairs of
+Theorem~\ref{focus:diagonal}(1); over those, the pairs with binomial
+counts after that theorem give the logarithm at least a multiple of
+$\sqrt C$, and its order is open. So is
+the order of growth of the least constants with which $v$ dominates $u$,
+rather than the skeleton constants, over either class
+(Section~\ref{sec:scope}). The proof is in
+Appendix~\ref{app:proofs-focus}.
+
+% ---------------------------------------------------------------------------
+\subsection{Deciding the flow order}\label{focus:deciding-flow}
+% ---------------------------------------------------------------------------
+
+Can the flow order be decided? Each comparison of weights in one slot
+fails exactly when some pattern, rectangle or ground pair has a common
+instance with flows of $N(u)$ of a large total weight, and with no flow of
+$N(v)$ outside a set of a small total weight. This leads to two problems on
+terms. Two terms \emph{have a common instance} when some term is an
+instance of both; for terms without a common variable, this means that
+they unify. Given finite lists of terms $t_1, \dots, t_k$ and $r_1, \dots,
+r_l$, the \emph{term separation problem} asks for a term that has a common
+instance with every $t_i$ and with no $r_j$. Given flows $F_1, \dots, F_k$
+and $G_1, \dots, G_l$, the \emph{rectangle separation problem} asks for a
+rectangle that has a common instance with every $F_i$ and with no $G_j$. A
+flow $[\sy a^-(t), \sy b^+(t')]$ is \emph{linear} when the term $(t, t')$
+is linear; a linear flow is rectangular.
+
+\begin{proposition}[Separation problems]\label{focus:separation}
+Let $k \ge 1$, with the infinite set of symbols of \compIII.
+\begin{enumerate}
+\item The term separation problem for $t_1, \dots, t_k$ and $r_1, \dots,
+  r_l$ has a solution exactly when the rectangle separation problem for
+  the flows $(t_i, y)$ and $(r_j, y)$ has one, with a variable $y$ that
+  occurs in no $t_i$ and no $r_j$.
+  \proofsitemlabel{focus:separation-1}
+\item If $k = 1$, the rectangle separation problem has a solution exactly
+  when $F_1$ is an instance of no $G_j$, and the term separation problem
+  exactly when $t_1$ is an instance of no $r_j$.
+  \proofsitemlabel{focus:separation-2}
+\item If every flow $G_j$ is linear, and the rectangle separation problem
+  has a solution, then it has one whose terms have heights at most $D +
+  1$, where $D$ is the largest height of an argument of a $G_j$, or $0$ if
+  there is none, and whose symbols are those of the flows $F_i$ and $G_j$
+  and one more.
+  \proofsitemlabel{focus:separation-3}
+\end{enumerate}
+So the rectangle separation problem is decidable when $k = 1$ or when every
+$G_j$ is linear, and the term separation problem when $k = 1$ or when every
+$r_j$ is linear.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{theorem}[Deciding the flow order]\label{focus:deciding}
+Let $u$ and $v$ be finite flat points of $R$, with the infinite set of
+symbols of \compIII. In (3) to (5), decidability and recursive
+enumerability refer to the points whose weights are rational numbers or
+$\infty$.
+\begin{enumerate}
+\item Condition (4) of Theorem~\ref{focus:flow-chain} fails exactly when
+  there are a set $U$ of flows of $N(u)$ and a set $V$ of flows of $N(v)$
+  with $N(u)(U) > N(v)(V)$, for the total weights, such that the rectangle
+  separation problem for the flows of $U$ and the flows of $N(v)$ outside
+  $V$ has a solution. The comparison of the weights on patterns fails
+  exactly when the same holds with the term separation problem for the
+  terms $(t, t')$ of the flows $[\sy a^-(t), \sy b^+(t')]$.
+  \proofsitemlabel{focus:deciding-1}
+\item Let $F_1, \dots, F_k$ and $G_1, \dots, G_l$ be flows, with $k \ge
+  1$, and let $u := F_1 + \dots + F_k$ and $v := (k - \frac12)\, (y, y') +
+  k\, G_1 + \dots + k\, G_l$. Then conditions (3) and (4) hold exactly
+  when the rectangle separation problem for the $F_i$ and the $G_j$ has no
+  solution. For terms $t_1, \dots, t_k$ and $r_1, \dots, r_l$, and a
+  variable $y$ that occurs in none of them, the points $\sum_i (t_i, y)$
+  and $(k - \frac12)\, (y, y') + \sum_j k\, (r_j, y)$ satisfy conditions
+  (2), (3) and (4) exactly when the term separation problem for the $t_i$
+  and the $r_j$ has no solution.
+  \proofsitemlabel{focus:deciding-2}
+\item So condition (4) is decidable exactly when the rectangle separation
+  problem is; if condition (3) is decidable, so is the rectangle separation
+  problem; and condition (2), on the pairs for which the flows of $N(v)$
+  have finite weights, is decidable exactly when the term separation
+  problem is.
+  \proofsitemlabel{focus:deciding-3}
+\item If every flow of $N(v)$ is linear, conditions (3) and (4) are
+  equivalent and decidable, and so is condition (2) when the flows of
+  $N(v)$ have finite weights.
+  \proofsitemlabel{focus:deciding-4}
+\item The pairs that fail condition (4) form a recursively enumerable set,
+  and so do the pairs that fail condition (2) and whose flows of $N(v)$
+  have finite weights.
+  \proofsitemlabel{focus:deciding-5}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proofs are in Appendix~\ref{app:proofs-focus}. Part (2) of the
+theorem uses $(y, y')$, which has a common instance with every pattern, to
+turn the comparison of the weights into the existence of a separating
+rectangle or term, and Corollary~\ref{focus:rectangular-cases} makes (3)
+and (4) equivalent for these pairs. Part (3) of the proposition truncates
+a solution: whether a term has a common instance with a linear term of
+height at most $D$ depends only on its occurrences at depth at most $D$
+(Lemma~\ref{focus:linear-meet}). A term to avoid that is not linear breaks
+the truncation: $(y, \sy f(y))$ has no common instance with $(y, y)$, of
+height $1$, but replacing its occurrences at depth $2$ by new variables
+gives $(y, (y_1, y_2))$, which has one.
+
+When the terms to meet are linear, the same truncation applies to them,
+and the terms to avoid lead to a problem on tuples. For $M \ge 1$, the
+\emph{tuple} $(s_1, \dots, s_M)$ is the term $(s_1, (s_2, \dots (s_{M-1},
+s_M) \dots))$, and $s_1$ if $M = 1$. Let $z_1, \dots, z_q$ be distinct
+variables, $q \ge 0$, and let $(A_1, B_1), \dots, (A_p, B_p)$ be pairs of
+a tuple $A_j$ of $M$ terms and a list $B_j = (B_{j1}, \dots, B_{jq})$ of
+$q$ terms. The \emph{separation problem with the fixed variables} $z_1,
+\dots, z_q$ asks for a tuple $U$ of $M$ terms such that, for every $j$,
+the equation $U[z_1 := B_{j1}, \dots, z_q := B_{jq}] \eqd A_j$ has no
+solution, the variables of $U$ other than $z_1, \dots, z_q$ being renamed
+apart from the $A_j$ and $B_j$. When $q \ge 1$, this asks that the term
+$(U, (z_1, \dots, z_q))$ have no common instance with any of the terms
+$(A_j, (B_{j1}, \dots, B_{jq}))$: one tuple $U$, written over the fixed
+variables, must avoid all the pairs at once.
+For a term $\tau$ and $D \ge 0$, the \emph{top} of $\tau$ at the depth $D$
+is the term obtained from $\tau$ by putting distinct new variables $s_1,
+\dots, s_M$ for its occurrences at the depth $D + 1$.
+
+\begin{theorem}[Linear terms to meet]\label{focus:linear-positives}
+Let $t_1, \dots, t_k$ be linear terms of height at most $D$, with $k \ge
+1$, and $r_1, \dots, r_l$ terms, with the infinite set of symbols of
+\compIII.
+\begin{enumerate}
+\item Let $\tau$ be a term, $T$ its top at the depth $D$, with the new
+  variables $s_1, \dots, s_M$, so that $\tau = T[s_1 := u_1, \dots, s_M :=
+  u_M]$, and let $z_1, \dots, z_q$ be the other variables of $T$. Then
+  $\tau$ has a common instance with $t_i$ exactly when $T$ has. If $M \ge
+  1$, $\tau$ has a common instance with $r_j$ exactly when $T$ has one and
+  the equation $(u_1, \dots, u_M)[z_1 := B_{j1}, \dots, z_q := B_{jq}]
+  \eqd A_j$ has a solution, where $A_j := (s_1[\theta_j], \dots,
+  s_M[\theta_j])$, $B_{ji} := z_i[\theta_j]$, and $\theta_j$ is an
+  idempotent principal unifier of $T \eqd r_j$, with the variables of
+  $r_j$ renamed apart from those of $\tau$. So the term separation problem
+  for the $t_i$ and the $r_j$ has a solution exactly when some term $T$,
+  whose occurrences at the depth $D + 1$ are $M$ distinct variables that
+  occur nowhere else in $T$, has a common instance with every $t_i$, and
+  either has none with any $r_j$, or has $M \ge 1$, and the separation problem
+  with the other variables of $T$ fixed and with the pairs $(A_j, B_j)$ of
+  the $r_j$ with which $T$ has a common instance has a solution. Up to
+  renamings of variables and of the symbols that occur in no $t_i$ and no
+  $r_j$, there are finitely many such terms $T$.
+  \proofsitemlabel{focus:linear-positives-1}
+\item Conversely, let $q \ge 1$, let $Y$ and $Y'$ be tuples of $M$ distinct
+  variables, with none in common, and let $\Gamma$ and $\Gamma'$ be tuples
+  of $q$ symbols, all $2q$ of them distinct and outside the $A_j$ and
+  $B_j$. The separation problem with the fixed variables $z_1, \dots, z_q$
+  and the pairs $(A_j, B_j)$ has a solution exactly when the term
+  separation problem for the linear terms $(Y, \Gamma)$ and $(Y',
+  \Gamma')$ and the terms $(A_j, (B_{j1}, \dots, B_{jq}))$ has one.
+  \proofsitemlabel{focus:linear-positives-2}
+\item The separation problem with fixed variables and one pair $(A, B)$
+  has a solution exactly when a component of $A$ is not a variable, or two
+  components of $A$ are the same variable, or a component of $A$ is a
+  variable that occurs in a term of $B$; and then it has one whose
+  components have height at most $1$.
+  \proofsitemlabel{focus:linear-positives-3}
+\item If $l = 1$ and the term separation problem for the $t_i$ and $r_1$
+  has a solution, then it has one of height at most $D + 2$; so the term
+  separation problem with linear terms to meet and one term to avoid is
+  decidable.
+  \proofsitemlabel{focus:linear-positives-4}
+\item If the terms $r_j$ have heights at most $D$ as well, and the term
+  separation problem for the $t_i$ and the $r_j$ has a solution, then it
+  has one of height at most $3D + 2$. So the term separation problem with
+  linear terms to meet is decidable, and so are the separation problem
+  with $q \ge 1$ fixed variables, by (2), and the rectangle separation
+  problem with linear flows to meet and rectangular flows to avoid.
+  \proofsitemlabel{focus:linear-positives-5}
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+For (5), the proof in Appendix~\ref{app:proofs-focus} takes a solution
+and replaces each of its subterms at the depth $D + 1$ by a block: a chain
+of $D + 1$ pairs that ends in a new symbol, one for each block, and that
+carries, beside each of its pairs, a term in which every variable of the
+solution at a depth at most $D$ occurs. The top at the depth $D$ does not
+change, so the terms to meet are still met, by (1); and a term to avoid,
+of height at most $D$, that had a common instance with the new term
+would have one with the solution, as the blocks can only sit below
+variables of that term that occur in it once. By
+Theorem~\ref{focus:deciding}(1), the comparison of the weights on
+patterns is then decidable for the points whose flows of $N(u)$ are
+linear, and so is condition (2) when moreover the flows of $N(v)$ have
+finite weights, for the points whose weights are rational numbers or
+$\infty$.
+
+With one term to avoid, the three cases of (3) are a clash, a variable
+at two places, and a cycle through a fixed variable, and in each case a
+tuple whose components have height at most $1$ avoids the pair. With
+several pairs, cycles through all the fixed variables at once can force
+solutions to be deep. The term $A_{l, p}$ below has a pair at every
+address of length less than $l$, a variable $y_0$ other than the fixed
+variables below at the address $p$, of length $l$, and distinct new
+variables at the other addresses of length $l$.
+
+\begin{proposition}[Heights with fixed variables]\label{focus:sep-heights}
+Let $q \ge 1$ and $L \ge 0$, and for $1 \le i \le q$ let $B_i$ be the
+list of $q$ terms with the variable $y_0$ in the place $i$ and distinct new
+variables in the other places. Consider the separation problem with the
+fixed variables $z_1, \dots, z_q$, with $M = 1$, and the pairs $(A_{l,
+p}, B_i)$, for $0 \le l \le L$, the addresses $p$ of length $l$ and $1
+\le i \le q$.
+\begin{enumerate}
+\item A term $U$ is a solution exactly when it has a pair at every
+  address of length less than $L$, and every $U|_p$ with $|p| = L$ is a
+  pair in which every $z_i$ occurs.
+  \proofsitemlabel{focus:sep-heights-1}
+\item So the least height of a solution is $L + \max(1, \lceil \log_2 q
+  \rceil)$, while the terms $A_{l, p}$ and the terms of the lists $B_i$
+  have heights at most $L$, and the terms $(A_{l, p}, (B_{i1}, \dots,
+  B_{iq}))$ heights at most $\max(L, q - 1) + 1$.
+  \proofsitemlabel{focus:sep-heights-2}
+\end{enumerate}
+So no bound $N + c$, for a constant $c$, holds for the least height of a
+solution, where $N$ is the largest height of the $A_j$ and of the terms
+of the $B_j$, nor where $N$ is the largest height of the terms $(A_j,
+(B_{j1}, \dots, B_{jq}))$ of Theorem~\ref{focus:linear-positives}(2).
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof, in Appendix~\ref{app:proofs-focus}, goes down the levels: a
+solution avoids the pairs of the level $l$ exactly when every subterm at
+the depth $l$ contains every $z_i$ below its root, and these subterms
+then contain $q$ leaves. Under the reduction of
+Theorem~\ref{focus:linear-positives}(2), with $M = 1$, these problems
+become term separation problems with the linear terms $(Y, \Gamma)$ and
+$(Y', \Gamma')$ to meet and the terms $(A_{l, p}, (B_{i1}, \dots,
+B_{iq}))$ to avoid, which do have shallow solutions. With a variable $W$
+and a symbol $\sy e$, let $\tau$ have a pair at every address of length
+less than $L$, and the term $(W, \sy e)$ at every address of length $L$.
+Then $(\tau, W)$ has a common instance with $(Y, \Gamma)$ and with $(Y',
+\Gamma')$, with $W$ set to $\Gamma$ or $\Gamma'$, and none with a term to
+avoid, as unifying it with one would make $W$ contain $y_0$, and $y_0$ equal
+a term in which $W$ occurs below the root. Its height $L + 2$ is at most
+$D + 1$, where $D$ is the largest height of the terms to meet and to
+avoid.
+
+More terms to avoid force deep solutions all the same, so that the bound
+of Theorem~\ref{focus:linear-positives}(5) cannot be lowered to $D + c$
+for a constant $c$. Let $q \ge 2$ and $\lambda := \lceil \log_2 q
+\rceil$, let $Z$ be a term of height $\lambda$ whose leaves are the fixed
+variables $z_1, \dots, z_q$, each once, and let $\Gamma$ and $\Gamma'$ be
+$Z$ with $2q$ distinct symbols in the places of these variables. For $1
+\le i \le q$, let $Z_i$ be $Z$ with $y_0$ in the place of $z_i$ and
+distinct new variables in the places of the others; for an address $p$
+of a pair of $Z$, let $b_p$ have pairs at the proper prefixes of $p$, a
+symbol $\sy c$ at $p$, and distinct new variables at the other leaves.
+With new variables $Y$, $Y'$ and $y$, a term has a common instance with
+$(Y, \Gamma)$ and $(Y', \Gamma')$, and none with the terms $(y, b_p)$
+and $(A_{l, p}, Z_i)$, exactly when it is $(U, Z)$, up to a renaming of
+the $z_i$, with a solution $U$ of the proposition. So the least height of
+a solution of this term separation problem is $1 + L + \max(1, \lambda)$,
+while its terms have heights at most $D := 1 + \max(L, \lambda)$: for $L
+= \lambda$, the least height is $2D - 1$. With several terms to avoid,
+the pairs interact, and one cannot avoid them one at a time.
+
+\begin{proposition}[Avoiding together]\label{focus:avoid-together}
+Let
+\begin{leftdisplay}
+&t_1 := (\sy c, (y_1, y_2)), && t_2 := (\sy d, (y_1, y_2)),\\
+&r_1 := ((y_3, \sy c), (y_3, y_4)), && r_2 := (y_5, ((y_6, y_7), y_8)).
+\end{leftdisplay}
+The term $(y, (y, \sy e))$ has a common instance with $t_1$ and $t_2$ and
+none with $r_1$, and $(y, (\sy e, \sy e))$ has one with $t_1$ and $t_2$
+and none with $r_2$; but no term has a common instance with $t_1$ and
+$t_2$ and none with $r_1$ and $r_2$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+A term that has common instances with $t_1$ and $t_2$ and none with $r_1$
+has the form $(y, (\beta, \gamma))$ with a variable $y$; such a term
+avoids $r_2$ exactly when $\beta$ is a symbol, and $r_1$ exactly when $y$
+occurs in $\beta$ (Appendix~\ref{app:proofs-focus}). By
+Proposition~\ref{focus:separation}(1), the flows $(t_i, y)$ and $(r_j, y)$
+give the same for the rectangle separation problem, with linear flows to
+meet. Section~\ref{sec:scope} lists the cases that remain open.
 
 % ---------------------------------------------------------------------------
 \subsection{Rank at a focus}\label{focus:rank}
@@ -1652,10 +3354,13 @@ regimes in which no test passes, $\Fset$ sees the ground relation; $\Ffin$
 and $\FGoI$ see the normal form, weights included; $\Fone$ and $\Fe$ see
 it below one, and only the ground relation at one. Whether one point lies
 below another is read from ground relations and ground weights at $\Fset$,
-$\Fone$ and $\Fe$, and at $\Ffin$ and $\FGoI$ it needs the flow order,
-which lies strictly between the existence of a transport plan and the
-comparison of the weights on rectangles, and agrees with the latter when
-all the flows of one of the two points are rectangular. The least rank at
+$\Fone$ and $\Fe$, and at $\Ffin$ and $\FGoI$ it needs the flow order.
+When the flows of the larger point have finite weights, the flow order lies
+strictly between the comparison of the weights on patterns and that on
+rectangles; it agrees with the latter when all the flows of one of the two
+points are rectangular, and with the former on the family of
+Theorem~\ref{focus:bulk}. Two problems on terms decide it on classes of
+pairs; whether it is decidable in general is open. The least rank at
 a focus is the rank of the normal form, or the largest rank of a maximal
 flow, or $0$ where no test
 passes; so it depends on the focus: for the composite of the scanner it is

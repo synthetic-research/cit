@@ -13,9 +13,9 @@ cases it tries; it cannot show that a statement holds for all cases.
   complexities, the one-variable compiler, the rank problems).
 - `fragments/`: twenty scripts for Section 7 (condition (H) and its
   fragments).
-- `composition/`: two scripts for Sections 2, 3 and 5 (products of flows,
-  the composition bound, the scanner, and the test of closing of the
-  symbolic automaton).
+- `composition/`: three scripts for Sections 2, 3 and 5 (products of
+  flows, the composition bound, the scanner, the largest residuals at rank
+  at most 2, and the test of closing of the symbolic automaton).
 - `focus/`: one script for Section 4 (the tape test, which separates the
   weights on rectangles from the flow order).
 - `types/`: nine scripts for Section 8 (feasible sets, cover numbers and
@@ -32,12 +32,14 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 The scripts need Python 3 and its standard library only. They read and
 write no files. The runs reported below used Python 3.14.0; the times are
-wall-clock times of single runs. The two scripts of `composition/` were
-timed in a separate run, on 2026-12-16, three scripts of `types/` in
-another, on 2026-12-17, the script of `focus/` in
-another, on 2026-12-17, `types/exclusion.py` and `types/census.py` in
-another, on 2026-12-20, and `types/staircase.py`, `types/covers.py`,
-`types/designs.py` and `types/assignments.py` in another, on 2026-12-21.
+wall-clock times of single runs. The scripts `check.py` and
+`audit_check.py` of `composition/` were timed in a separate run, on
+2026-12-16, three scripts of `types/` in another, on 2026-12-17, the
+script of `focus/` in another, on 2026-12-17, `residual_size_check.py`
+of `composition/` in another, on 2026-12-17, `types/exclusion.py` and
+`types/census.py` in another, on 2026-12-20, and `types/staircase.py`,
+`types/covers.py`, `types/designs.py` and `types/assignments.py` in
+another, on 2026-12-21.
 
 Run a script by its path, from any directory, for example
 
@@ -56,7 +58,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 45 scripts end with status 0. `types/upper_bound.py` reads
+agreed. All 46 scripts end with status 0. `types/upper_bound.py` reads
 `types/feasible_cov.py`, which must lie beside it, by its path; it needs
 no change of the module path. In the same way `types/census.py` reads
 `types/feasible_cov.py`, `types/upper_bound.py` and `types/exclusion.py`,
@@ -82,10 +84,12 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the twenty scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
-- For the two scripts in `composition/`, `check-output.txt` is the output
+- For the scripts in `composition/`, `check-output.txt` is the output
   recorded when `check.py` was first run, and the run of 2026-12-16
   reproduces it byte for byte. `audit_check-output.txt` is the output of
   that run; its counts equal those recorded when the script was first run.
+  `residual_size_check-output.txt` is the output of the run of 2026-12-17; its
+  counts and values equal those of the first run of the script.
 - For `feasible_cov.py`, `upper_bound.py` and `species_check.py` in
   `types/`, the outputs are those of their first runs, on 2026-12-17,
   and a second run reproduces each byte for byte. For `exclusion.py` and
@@ -308,6 +312,21 @@ programmes.
   while closing it with its two sides renamed apart would succeed.
   Supports `flows:stages` (Section 2) and `thm:automaton`, parts (2) and
   (3) (Section 5). 0.9 s. `472b7693a25f8ec6`.
+- `residual_size_check.py`. Largest residuals at rank at most 2. The
+  witness path of Theorem "Largest residuals" for h at most 8 and
+  2h + 1 <= m <= 2h + 24 (192 cases): its flows are balanced, of rank at
+  most 2, with at most m nodes and height at most h, and the left argument
+  of its residual, computed by Robinson unification of all the link
+  equations, has exactly M(m, h) nodes. For (m, h) = (3, 1), (5, 1),
+  (5, 2), (7, 2), (7, 3) and (9, 3), all the balanced flows of rank at most
+  2 over one symbol (11, 11, 75, 252, 708 and 4,424 flows): the largest
+  left argument of a residual of a path of them, a longest path in the
+  finite graph of the right arguments, is M(m, h). The closed forms of
+  Corollary "Two closed forms": M(m, h) = 2^(h+1) - 1 exactly when
+  m >= 2^(h-1) + 3, for 2 <= h <= 14, and M(2h + 1, h) = (h^3 + 5h + 3)/3
+  for h <= 60; M(15, 4) = 31, where Theorem "Polynomial residuals" allows
+  175. Supports `comp:residual-size` and `comp:closed-forms` (Section 3).
+  4.6 s. `70b173e4e301a5bb`.
 
 ## The script of `focus/` (Section 4)
 
