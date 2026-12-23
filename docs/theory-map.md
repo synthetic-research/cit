@@ -253,7 +253,7 @@ Each table is ordered by weakest hypotheses.
   - the fusion bracket, a sum over the cross pairs;
   - Paper IV's principal product, along the chain matching of a sequence of flows.
 - **The operator and the bracket.** The contraction operator D_B and the fusion bracket: II Defs 3.3 and 3.5 (ALG-015, ALG-017).
-- **Selections** (I Def 4.7, STR-050) are a weight on each edge together with a set of required sorts. They form a monoid that is not commutative (I Lemma 4.9, STR-052). Sets of symbols, multiplicities (I Def 4.8, STR-051), Paper II's pairs (τ, B) (II Def 5.4, ALG-045) and #677's edge weights all map into it (I4).
+- **Selections** (I Def 4.7, STR-050) are a weight on each edge together with a set of required sorts. They form a monoid that is commutative exactly when no sort is complementary to any sort, including itself, so not in stellar resolution (I Lemma 4.9(2), STR-052). Sets of symbols, multiplicities (I Def 4.8, STR-051), Paper II's pairs (τ, B) (II Def 5.4, ALG-045) and #677's edge weights all map into it (I4).
 
 ### 2.5 Syntax: the unification model
 
@@ -317,7 +317,7 @@ Each table is ordered by weakest hypotheses.
 
 - **A category with a focus** is (C, I, K, q), with q a predicate on the maps I → K. What each construction needs is in Section 2.3.
 - **The three kinds of type** on one interface (III Def 4.1, LOG-028):
-  - compatible types are the preconcepts of the formal context "point passes test";
+  - slack types are the preconcepts of the formal context "point passes test";
   - interval types are intervals of its concept lattice;
   - tight types are its concepts.
 
@@ -636,7 +636,7 @@ flowchart LR
   - tight types are concepts;
   - interval types are intervals of the concept lattice;
   - closed predicates are extents and intents.
-- **Compatible types.** III Def 4.1(1) asks U ≤ pol(X): every point of the type passes every test of the type. This is Wille's condition for a preconcept [literature, not re-read]; the name stays provisional until that definition is checked. Hyland and Schalk call such types slack, and III cites their Def 8.
+- **Slack types.** III Def 4.1(1) asks U ≤ pol(X): every point of the type passes every test of the type. This is Wille's condition for a preconcept [literature, not re-read]; the preconcept name stays provisional until that definition is checked. The name slack is Hyland and Schalk's, and III cites their Def 8.
 - **The categories.** Each category of types is topological over the base [hand]. So III Thm 4.2 (LOG-029) is the standard consequence.
 - **Duals live over the opposite category** [hand]. A type on R over (C, I, K, q), with its points and tests exchanged, is a type on R over (C^op, K, I, q). Inside C, duals need more:
   - dual objects, as in Prog, where III Def 4.1(4) sets A* := (R*, X, U), a test of R being a point of R*;
@@ -994,7 +994,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | factorisation of proof tests (III Thm 5.25, LOG-070) | characterisation | principal | keep: when the wire is closed, tests made from the tests that the wire passes single out the proofs of a formula; at F_e finitely many suffice | — | keep |
 | III Section 5's non-closure results | examples | supporting | examples under III Thm 5.21 | — | examples |
 | configurations composed whole, and the additives (III Section 7; III Thm 7.30, LOG-127; III Thm 7.32, LOG-129; III Thm 7.35, LOG-132) | construction and obstruction | core | keep: configurations composed whole form a compact closed category Cfg, and the exponential is a strict symmetric monoidal functor from Prog to it; no two interfaces have a product in Cfg (III Prop 7.31, LOG-128), while Kar(Cfg) has biproducts, whose additives on types need not coincide: at a focus that rejects the empty series, A & B ≠ A ⊕ B whenever A has a point and B a test, though not for every pair (III Prop 7.33(2), LOG-130); Kar(Cfg) is a Lafont category, Cfg is not (III Prop 7.36, LOG-133), and the dimensions of Cfg force infinite weights (III Prop 7.37, LOG-134) | — | keep |
-| exponentials and their limits (III Section 7; III Thm 7.21, LOG-107; III Thm 7.25, LOG-111) | construction and obstruction | principal | keep: the exponentials; point rigidity, the points of !A are the packings of the points of A; no compatible lift characterises MELL or its intuitionistic fragment | — | keep |
+| exponentials and their limits (III Section 7; III Thm 7.21, LOG-107; III Thm 7.25, LOG-111) | construction and obstruction | principal | keep: the exponentials; point rigidity, the points of !A are the packings of the points of A; no slack lift characterises MELL or its intuitionistic fragment | — | keep |
 | width (IV Sections 2 and 3, Prop 4.6, Cor 4.27, Thm 4.28) | resource law | principal | keep; F8b: the width line and the complexity line are not one theorem, and share only their trigger | `Resource*`, reorganised by Paper IV's concepts | keep |
 | covering and zeta (I Appendix B, III Section 6, IV Section 5, II Section 7) | counting law | core | keep; cite Hall (I12); add the trace over a group (F8a) | cyclic words and matrices: supporting, below the model | keep |
 | complexity (IV Section 6) | decision procedures | principal | keep | — | keep, as a principal result of Paper IV |

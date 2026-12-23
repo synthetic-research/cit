@@ -334,11 +334,11 @@ The double polar $U^{\perp\perp}$ contains exactly the candidates that pass all 
 
 | Kind of type | Conditions on points $U$ and tests $X$ |
 | --- | --- |
-| Compatible | Every point in $U$ passes every test in $X$. |
+| Slack | Every point in $U$ passes every test in $X$. |
 | Interval | They are compatible and both sides are closed. Thus $U\subseteq X^\perp$ describes an interval of closed predicates. |
 | Tight | $U=X^\perp$ and $X=U^\perp$. The ends of the interval coincide. |
 
-The compatible and tight constructions follow [Hyland and Schalk, Definition 8 and Example 5.1(2), preprint numbering](https://www.cs.man.ac.uk/~schalk/publ/gomll.pdf#page=32). At a fixed interface, tight types are precisely the [formal concepts](https://iccl.inf.tu-dresden.de/w/images/4/49/IntroFCA-RW2019.pdf#page=8) of the passing relation. Interval types correspond to intervals in the concept lattice.
+The slack and tight constructions follow [Hyland and Schalk, Definition 8 and Example 5.1(2), preprint numbering](https://www.cs.man.ac.uk/~schalk/publ/gomll.pdf#page=32). At a fixed interface, tight types are precisely the [formal concepts](https://iccl.inf.tu-dresden.de/w/images/4/49/IntroFCA-RW2019.pdf#page=8) of the passing relation. Interval types correspond to intervals in the concept lattice.
 
 For the wire, closure has a particularly concrete meaning. The singleton $\{u\}$ is closed if **each other programme fails some test that the wire passes**.
 
@@ -384,7 +384,7 @@ The [finiteness test](#one-relation-two-verdicts) separated one pair of programm
 | Finiteness | The feedback experiment detects that clause. Adding an independent empty result of weight one to $w$ still leaves every finite total finite. |
 | Exact | [Proposition 5.17](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L1064-L1101) rules out every alternative. The theorem then applies to every formula. |
 
-**Why specify interval types?** For compatible types, acceptance of $[\,]$ alone suffices. For tight types the characterisation fails at each of the five foci above. Even at the exact focus, put $D=(\alpha\otimes\alpha^*)\otimes(\beta\otimes\beta^*)$. Every series on the interface of $D^*\wp D$ is a uniform point for tight types, including the zero series. Tightening the conditions on types leaves fewer interpretations available to reject a candidate.
+**Why specify interval types?** For slack types, acceptance of $[\,]$ alone suffices. For tight types the characterisation fails at each of the five foci above. Even at the exact focus, put $D=(\alpha\otimes\alpha^*)\otimes(\beta\otimes\beta^*)$. Every series on the interface of $D^*\wp D$ is a uniform point for tight types, including the zero series. Tightening the conditions on types leaves fewer interpretations available to reject a candidate.
 
 [III, tensor and par](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s4-types.tex#L553-L571) · [Uniform points](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L105-L126) · [Theorem 5.7](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L264-L287) · [Theorem 5.21](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L1233-L1275) and [sufficiency proof](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/app-proofs-proofs.tex#L790-L837) · [The larger formula](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L7-L31). The closed-wire argument is a manuscript proof.
 
@@ -392,7 +392,7 @@ The [finiteness test](#one-relation-two-verdicts) separated one pair of programm
 
 The multiplicative fragment accounts for using resources together. The exponential modalities $!$ and $?$ let linear logic express repeated use and discarding. Does the same characterisation survive?
 
-Paper III packs the outputs of a clause into one literal. The categorical construction treats each idempotent map $e$ with $e\circ e=e$ as the identity of a new object. After this step, called *splitting idempotents*, packing gives a linear exponential comonad. It lifts to all three kinds of types and interprets multiplicative exponential linear logic (MELL) soundly. In every lift to compatible types the points of $!A$ are exactly the packings of the points of $A$.
+Paper III packs the outputs of a clause into one literal. The categorical construction treats each idempotent map $e$ with $e\circ e=e$ as the identity of a new object. After this step, called *splitting idempotents*, packing gives a linear exponential comonad. It lifts to all three kinds of types and interprets multiplicative exponential linear logic (MELL) soundly. In every lift to slack types the points of $!A$ are exactly the packings of the points of $A$.
 
 The converse fails already at $\vdash\,?\alpha$. This sequent has no proof in MELL. For any of the three kinds of types, if the focus accepts a scalar, that scalar is a uniform point of the sequent. This obstruction concerns the lifts of this particular exponential.
 
@@ -472,7 +472,7 @@ Why bounds instead of equality? As in the [identity and swap example](#counting-
 
 The preceding decisions restrict the syntax of the programme. What if we restrict the number of inputs and outputs instead?
 
-For two fixed compatible types, one with a single input point and the other with two possible outputs, agreement of maps on every point is already undecidable. A finite programme of unit weights sends the input to the nonzero output exactly when a given deterministic two-counter machine halts. Equality with the zero map is therefore co-r.e.-hard at every focus. The difficulty here lies in computing a general typed map even on that one input.
+For two fixed slack types, one with a single input point and the other with two possible outputs, agreement of maps on every point is already undecidable. A finite programme of unit weights sends the input to the nonzero output exactly when a given deterministic two-counter machine halts. Equality with the zero map is therefore co-r.e.-hard at every focus. The difficulty here lies in computing a general typed map even on that one input.
 
 [IV, fixed types and Theorem 8.14](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/resources/sections/s8-types.tex#L1007-L1085) · [Proof](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/resources/sections/app-proofs-types.tex#L1232-L1272)
 

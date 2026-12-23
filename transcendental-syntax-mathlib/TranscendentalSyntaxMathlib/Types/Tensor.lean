@@ -9,8 +9,8 @@ import Mathlib.Data.Set.Lattice.Image
 # Tensors of closed predicates and of types
 
 Paper III (Logic) at 964c2c6a: Proposition 3.6 (tensor and par of closed predicates, LOG-019),
-items 1–3 for the tensor and item 4; Definition 4.9 (tensors, LOG-036) for the compatible and the interval
-tensor and their units, and the unit of the par on `I`; Proposition 4.10 (the compatible tensor,
+items 1–3 for the tensor and item 4; Definition 4.9 (tensors, LOG-036) for the slack and the interval
+tensor and their units, and the unit of the par on `I`; Proposition 4.10 (the slack tensor,
 LOG-037), items 1 and 3 and, from item 4, the action of the tensor on maps; Theorem 4.11 (interval
 formulas, LOG-038), item 1 for the tensor and its unit, and from item 3 the action on maps, the
 tightness of tensors of tight types and its last sentence; Corollary 4.12 (LOG-039), item 2 for
@@ -40,36 +40,36 @@ braiding for `Focus.image_tensor_braiding`.
   (3) `Focus.tensor_closure_iUnion_left`, `Focus.tensor_closure_iUnion_right`,
   `Focus.tensor_mono`, for the tensor; (4) `Focus.polar_tensor` and `Focus.polar_par`, for
   `K = I`. That the par preserves meets is not formalised.
-* Definition 4.9: `CompatibleType.tensor A B := (R ⊗ S, U + V, C(A, B*))`, its tests
-  `CompatibleType.tensorTests A B` written with partial evaluations, so that no dual object is
-  needed; `CompatibleType.tensorUnit q := (I, {ζ}, q)`; `CompatibleType.intervalTensor A B :=
-  clp(A ⊗c B)`; `CompatibleType.intervalUnit q := (I, pol(q), q)`; `CompatibleType.parUnit q :=
+* Definition 4.9: `SlackType.tensor A B := (R ⊗ S, U + V, C(A, B*))`, its tests
+  `SlackType.tensorTests A B` written with partial evaluations, so that no dual object is
+  needed; `SlackType.tensorUnit q := (I, {ζ}, q)`; `SlackType.intervalTensor A B :=
+  clp(A ⊗s B)`; `SlackType.intervalUnit q := (I, pol(q), q)`; `SlackType.parUnit q :=
   (I, q, pol(q))`, the unit `⊥` of the par on `I`, for `K = I`.
-* Proposition 4.10: (1) `A ⊗c B` is compatible (in `CompatibleType.tensor`); (3)
-  `CompatibleType.tensorUnitIso : A ⊗c 1c ≅ A`, along the right unitor; (4), on maps:
-  `CompatibleType.IsMap.tensor`.
-* Theorem 4.11: (1) `CompatibleType.tensorTests_eq` (the tests of `A ⊗c B` are
-  `pol(U + V') ∧ pol(U' + V)`), `CompatibleType.isTestClosed_tensorTests`,
-  `CompatibleType.isInterval_intervalTensor`, `CompatibleType.intervalTensor_eq_ival`
-  (`A ⊗ B = ⟨U ⊗ V, (U ⊗ V') ∨ (U' ⊗ V)⟩`), `CompatibleType.intervalUnit_eq_ival`; (3)
-  `CompatibleType.IsMap.intervalTensor`, `CompatibleType.intervalTensor_eq_ival_of_isTight`,
-  `CompatibleType.isTight_intervalTensor`, `CompatibleType.isTight_intervalUnit`, and the maps
-  `1 ⟶ A` are the points of `A`: `CompatibleType.isMap_intervalUnit_iff`.
-* Corollary 4.12: (2) for the tensor, `CompatibleType.allTests_tensor`,
-  `CompatibleType.allTests_intervalTensor`, `CompatibleType.closedAllTests_intervalTensor`;
-  (3) `CompatibleType.not_isMap_intervalUnit_allTests`,
-  `CompatibleType.not_isMap_tensorUnit_allTests`.
-* Proposition 4.13(1) for the tensor: `CompatibleType.low_intervalTensor`,
-  `CompatibleType.testPolar_intervalTensor_tests_subset`,
-  `CompatibleType.isMap_up_intervalTensor`.
-* Proposition 4.16: `CompatibleType.intervalUnit_eq_ival_absorbed` (`1 = ⟨Stab(q), Stab(q)⟩`),
-  `CompatibleType.parUnit_eq_ival` (`⊥ = ⟨q, q⟩`) and `CompatibleType.isTight_parUnit`.
+* Proposition 4.10: (1) `A ⊗s B` is compatible (in `SlackType.tensor`); (3)
+  `SlackType.tensorUnitIso : A ⊗s 1s ≅ A`, along the right unitor; (4), on maps:
+  `SlackType.IsMap.tensor`.
+* Theorem 4.11: (1) `SlackType.tensorTests_eq` (the tests of `A ⊗s B` are
+  `pol(U + V') ∧ pol(U' + V)`), `SlackType.isTestClosed_tensorTests`,
+  `SlackType.isInterval_intervalTensor`, `SlackType.intervalTensor_eq_ival`
+  (`A ⊗ B = ⟨U ⊗ V, (U ⊗ V') ∨ (U' ⊗ V)⟩`), `SlackType.intervalUnit_eq_ival`; (3)
+  `SlackType.IsMap.intervalTensor`, `SlackType.intervalTensor_eq_ival_of_isTight`,
+  `SlackType.isTight_intervalTensor`, `SlackType.isTight_intervalUnit`, and the maps
+  `1 ⟶ A` are the points of `A`: `SlackType.isMap_intervalUnit_iff`.
+* Corollary 4.12: (2) for the tensor, `SlackType.allTests_tensor`,
+  `SlackType.allTests_intervalTensor`, `SlackType.closedAllTests_intervalTensor`;
+  (3) `SlackType.not_isMap_intervalUnit_allTests`,
+  `SlackType.not_isMap_tensorUnit_allTests`.
+* Proposition 4.13(1) for the tensor: `SlackType.low_intervalTensor`,
+  `SlackType.testPolar_intervalTensor_tests_subset`,
+  `SlackType.isMap_up_intervalTensor`.
+* Proposition 4.16: `SlackType.intervalUnit_eq_ival_absorbed` (`1 = ⟨Stab(q), Stab(q)⟩`),
+  `SlackType.parUnit_eq_ival` (`⊥ = ⟨q, q⟩`) and `SlackType.isTight_parUnit`.
 
 It uses `Contraction.Logic.Focus` with its polars, closures and transfer
 (`TranscendentalSyntaxMathlib.Types.Polars`), the scalars of `TranscendentalSyntaxMathlib.Types.Scalars` (`Focus.accepted`,
 `Focus.absorbed` and Proposition 3.10(1)), the types of `TranscendentalSyntaxMathlib.Types.Types`,
-`TranscendentalSyntaxMathlib.Types.Closing` (`CompatibleType.closePointsObj`) and `TranscendentalSyntaxMathlib.Types.Intervals`
-(`CompatibleType.ival`), and no declaration of the core.
+`TranscendentalSyntaxMathlib.Types.Closing` (`SlackType.closePointsObj`) and `TranscendentalSyntaxMathlib.Types.Intervals`
+(`SlackType.ival`), and no declaration of the core.
 -/
 
 namespace Contraction.Logic
@@ -364,56 +364,56 @@ end Par
 
 /-! ## Definition 4.9: tensors of types -/
 
-namespace CompatibleType
+namespace SlackType
 
 variable {K : C} {q : Focus (𝟙_ C) K}
 
-/-- The tests `C(A, B*)` of `A ⊗c B` (Definition 4.9), the tests `z` of `R ⊗ S` with `Y(z ∘ u)`
+/-- The tests `C(A, B*)` of `A ⊗s B` (Definition 4.9), the tests `z` of `R ⊗ S` with `Y(z ∘ u)`
 whenever `U(u)` and `X(v ∘ z)` whenever `V(v)`: read as morphisms `R ⟶ S*`, the maps
 `A ⟶ B*`. -/
-def tensorTests (A B : CompatibleType q) : Set (A.interface ⊗ B.interface ⟶ K) :=
+def tensorTests (A B : SlackType q) : Set (A.interface ⊗ B.interface ⟶ K) :=
   {z | (∀ u ∈ A.points, evalLeft z u ∈ B.tests) ∧ (∀ v ∈ B.points, evalRight z v ∈ A.tests)}
 
-/-- The compatible tensor `A ⊗c B := (R ⊗ S, U + V, C(A, B*))` (Paper III at 964c2c6a,
+/-- The slack tensor `A ⊗s B := (R ⊗ S, U + V, C(A, B*))` (Paper III at 964c2c6a,
 Definition 4.9, LOG-036). It is compatible: **Proposition 4.10(1)** (LOG-037). -/
-def tensor (A B : CompatibleType q) : CompatibleType q :=
+def tensor (A B : SlackType q) : SlackType q :=
   ⟨A.interface ⊗ B.interface, pointSums A.points B.points, tensorTests A B, by
     rintro _ ⟨u, hu, v, hv, rfl⟩ z hz
     change q (sumOfPoints u v ≫ z)
     rw [sumOfPoints_comp]
     exact B.compatible hv (hz.1 u hu)⟩
 
-@[simp] theorem tensor_interface (A B : CompatibleType q) :
+@[simp] theorem tensor_interface (A B : SlackType q) :
     (tensor A B).interface = A.interface ⊗ B.interface := rfl
 
-@[simp] theorem tensor_points (A B : CompatibleType q) :
+@[simp] theorem tensor_points (A B : SlackType q) :
     (tensor A B).points = pointSums A.points B.points := rfl
 
-@[simp] theorem tensor_tests (A B : CompatibleType q) : (tensor A B).tests = tensorTests A B :=
+@[simp] theorem tensor_tests (A B : SlackType q) : (tensor A B).tests = tensorTests A B :=
   rfl
 
 variable (q) in
-/-- The unit `1c := (I, {ζ}, q)` of the compatible tensor (Definition 4.9). -/
-def tensorUnit : CompatibleType q :=
+/-- The unit `1s := (I, {ζ}, q)` of the slack tensor (Definition 4.9). -/
+def tensorUnit : SlackType q :=
   ⟨𝟙_ C, {𝟙 (𝟙_ C)}, q.accepted, by
     rintro _ rfl x hx
     change q (𝟙 _ ≫ x)
     rwa [Category.id_comp]⟩
 
-/-- The interval tensor `A ⊗ B := clp(A ⊗c B)` (Definition 4.9), for interval types. -/
-def intervalTensor (A B : CompatibleType q) : CompatibleType q :=
+/-- The interval tensor `A ⊗ B := clp(A ⊗s B)` (Definition 4.9), for interval types. -/
+def intervalTensor (A B : SlackType q) : SlackType q :=
   closePointsObj q (tensor A B)
 
 variable (q) in
 /-- The unit `1 := (I, pol(q), q)` of the interval tensor (Definition 4.9). -/
-def intervalUnit : CompatibleType q :=
+def intervalUnit : SlackType q :=
   ⟨𝟙_ C, q.testPolar q.accepted, q.accepted, subset_rfl⟩
 
 /-! ### Proposition 4.10(4): the tensor on maps -/
 
 /-- **Proposition 4.10(4)** (Paper III at 964c2c6a, LOG-037): on maps `f : A ⟶ A'` and
-`g : B ⟶ B'`, the compatible tensor acts as `f ⊗ g`. -/
-theorem IsMap.tensor {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.interface}
+`g : B ⟶ B'`, the slack tensor acts as `f ⊗ g`. -/
+theorem IsMap.tensor {A A' B B' : SlackType q} {f : A.interface ⟶ A'.interface}
     {g : B.interface ⟶ B'.interface} (hf : IsMap A A' f) (hg : IsMap B B' g) :
     IsMap (tensor A B) (tensor A' B') (f ⊗ₘ g) := by
   refine ⟨?_, ?_⟩
@@ -431,7 +431,7 @@ theorem IsMap.tensor {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.inte
       exact hf.2 (hz.2 _ (hg.1 hv))
 
 /-- The interval tensor acts on maps as `f ⊗ g` (Theorem 4.11(3), on maps). -/
-theorem IsMap.intervalTensor {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.interface}
+theorem IsMap.intervalTensor {A A' B B' : SlackType q} {f : A.interface ⟶ A'.interface}
     {g : B.interface ⟶ B'.interface} (hf : IsMap A A' f) (hg : IsMap B B' g) :
     IsMap (intervalTensor A B) (intervalTensor A' B') (f ⊗ₘ g) :=
   (hf.tensor hg).closePointsObj
@@ -448,9 +448,9 @@ theorem evalLeft_rightUnitor {R : C} (x : R ⟶ K) (u : 𝟙_ C ⟶ R) :
 theorem evalRight_id {R : C} (z : R ⊗ 𝟙_ C ⟶ K) : evalRight z (𝟙 (𝟙_ C)) = (ρ_ R).inv ≫ z := by
   simp [evalRight]
 
-/-- **Proposition 4.10(3)** (Paper III at 964c2c6a, LOG-037): `A ⊗c 1c = A`, up to the right
+/-- **Proposition 4.10(3)** (Paper III at 964c2c6a, LOG-037): `A ⊗s 1s = A`, up to the right
 unitor of `C`, which is a map in both directions. -/
-def tensorUnitIso (A : CompatibleType q) : tensor A (tensorUnit q) ≅ A where
+def tensorUnitIso (A : SlackType q) : tensor A (tensorUnit q) ≅ A where
   hom := Hom.mk' (ρ_ A.interface).hom
     ⟨by
       rintro _ ⟨u, hu, _, rfl, rfl⟩
@@ -484,8 +484,8 @@ def tensorUnitIso (A : CompatibleType q) : tensor A (tensorUnit q) ≅ A where
 /-! ### Theorem 4.11(1): interval formulas -/
 
 /-- **Theorem 4.11(1)** (Paper III at 964c2c6a, LOG-038): for types with closed tests, the tests
-of `A ⊗c B` are `pol(U + V') ∧ pol(U' + V)`, with `U' = pol(X)` and `V' = pol(Y)`. -/
-theorem tensorTests_eq {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+of `A ⊗s B` are `pol(U + V') ∧ pol(U' + V)`, with `U' = pol(X)` and `V' = pol(Y)`. -/
+theorem tensorTests_eq {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) :
     tensorTests A B = q.polar (pointSums A.points (q.testPolar B.tests)) ∩
       q.polar (pointSums (q.testPolar A.tests) B.points) := by
@@ -494,28 +494,28 @@ theorem tensorTests_eq {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
     ← Focus.testClosure_eq_polar, hX, hY]
   rfl
 
-/-- **Theorem 4.11(1)**: the tests of `A ⊗c B` are closed, for types with closed tests. -/
-theorem isTestClosed_tensorTests {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+/-- **Theorem 4.11(1)**: the tests of `A ⊗s B` are closed, for types with closed tests. -/
+theorem isTestClosed_tensorTests {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) : q.IsTestClosed (tensorTests A B) := by
   rw [tensorTests_eq hX hY, ← Focus.polar_union]
   exact q.isTestClosed_polar _
 
 /-- **Theorem 4.11(1)**: `A ⊗ B` is an interval type (Definition 4.9). -/
-theorem isInterval_intervalTensor {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+theorem isInterval_intervalTensor {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) : IsInterval q (intervalTensor A B) :=
   ⟨q.isClosed_closure _, isTestClosed_tensorTests hX hY⟩
 
 /-- **Theorem 4.11(1)** (Paper III at 964c2c6a, LOG-038):
 `A ⊗ B = ⟨U ⊗ V, (U ⊗ V') ∨ (U' ⊗ V)⟩`, with `U' = pol(X)` and `V' = pol(Y)`, the join of closed
 predicates being the closure of their union. -/
-theorem intervalTensor_eq_ival {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+theorem intervalTensor_eq_ival {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) :
     intervalTensor A B = ival q (q.tensor A.points B.points)
       (q.closure (q.tensor A.points (q.testPolar B.tests) ∪
         q.tensor (q.testPolar A.tests) B.points))
       ((q.tensor_mono subset_rfl B.compatible).trans
         ((subset_union_left).trans (q.subset_closure _))) := by
-  change (⟨_, _, tensorTests A B, _⟩ : CompatibleType q) = ⟨_, _, _, _⟩
+  change (⟨_, _, tensorTests A B, _⟩ : SlackType q) = ⟨_, _, _, _⟩
   congr 1
   rw [Focus.polar_closure, Focus.polar_union, Focus.tensor, Focus.tensor, Focus.polar_closure,
     Focus.polar_closure, tensorTests_eq hX hY]
@@ -523,7 +523,7 @@ theorem intervalTensor_eq_ival {A B : CompatibleType q} (hX : q.IsTestClosed A.t
 /-- **Theorem 4.11(1)**: `1 = ⟨pol(q), pol(q)⟩`, a tight type. -/
 theorem intervalUnit_eq_ival :
     intervalUnit q = ival q (q.testPolar q.accepted) (q.testPolar q.accepted) subset_rfl := by
-  change (⟨_, _, q.accepted, _⟩ : CompatibleType q) = ⟨_, _, q.polar (q.testPolar q.accepted), _⟩
+  change (⟨_, _, q.accepted, _⟩ : SlackType q) = ⟨_, _, q.polar (q.testPolar q.accepted), _⟩
   congr 1
   exact ((q.isTestClosed_iff_exists).2 ⟨{𝟙 (𝟙_ C)}, q.polar_singleton_unit⟩).symm
 
@@ -534,7 +534,7 @@ theorem isTight_intervalUnit : IsTight q (intervalUnit q) := by
 
 /-- **Theorem 4.11(3)**, last sentence (Paper III at 964c2c6a, LOG-038): for an interval type `A`,
 the maps `1 ⟶ A` are the points of `A`. -/
-theorem isMap_intervalUnit_iff {A : CompatibleType q} (hA : IsInterval q A)
+theorem isMap_intervalUnit_iff {A : SlackType q} (hA : IsInterval q A)
     (f : 𝟙_ C ⟶ A.interface) : IsMap (intervalUnit q) A f ↔ f ∈ A.points := by
   have h1 : 𝟙 (𝟙_ C) ∈ q.testPolar q.accepted := fun s hs => by
     change q (𝟙 _ ≫ s)
@@ -554,11 +554,11 @@ theorem isMap_intervalUnit_iff {A : CompatibleType q} (hA : IsInterval q A)
 
 /-! ### Corollary 4.12: the adjoints and the tensor -/
 
-/-- **Corollary 4.12(2)** (Paper III at 964c2c6a, LOG-039), for compatible types:
-`L(R) ⊗c B = L(R ⊗ S)`. -/
-theorem allTests_tensor (R : C) (B : CompatibleType q) :
+/-- **Corollary 4.12(2)** (Paper III at 964c2c6a, LOG-039), for slack types:
+`L(R) ⊗s B = L(R ⊗ S)`. -/
+theorem allTests_tensor (R : C) (B : SlackType q) :
     tensor (allTests q R) B = allTests q (R ⊗ B.interface) := by
-  change (⟨_, pointSums ∅ B.points, tensorTests (allTests q R) B, _⟩ : CompatibleType q) =
+  change (⟨_, pointSums ∅ B.points, tensorTests (allTests q R) B, _⟩ : SlackType q) =
     ⟨_, ∅, univ, _⟩
   congr 1
   · exact image2_empty_left
@@ -566,11 +566,11 @@ theorem allTests_tensor (R : C) (B : CompatibleType q) :
 
 /-- **Corollary 4.12(2)** for interval types: `L(R) ⊗ B = L(R ⊗ S)` when `false` is closed on the
 points of `R ⊗ S` (in `Prog`, when `q` rejects `s_∞`). -/
-theorem allTests_intervalTensor (R : C) (B : CompatibleType q)
+theorem allTests_intervalTensor (R : C) (B : SlackType q)
     (h : q.IsClosed (∅ : Set (𝟙_ C ⟶ R ⊗ B.interface))) :
     intervalTensor (allTests q R) B = allTests q (R ⊗ B.interface) := by
   rw [intervalTensor, allTests_tensor]
-  change (⟨_, q.closure ∅, univ, _⟩ : CompatibleType q) = ⟨_, ∅, univ, _⟩
+  change (⟨_, q.closure ∅, univ, _⟩ : SlackType q) = ⟨_, ∅, univ, _⟩
   congr 1
 
 /-- A point satisfying `cl(false)` passes every test, so its sums with any points do. -/
@@ -583,11 +583,11 @@ theorem pointSums_closure_empty_subset {R S : C} (W : Set (𝟙_ C ⟶ S)) :
   exact hx (mem_univ _)
 
 /-- **Corollary 4.12(2)** for interval types, at every focus: `L'(R) ⊗ B = L'(R ⊗ S)`. -/
-theorem closedAllTests_intervalTensor (R : C) {B : CompatibleType q}
+theorem closedAllTests_intervalTensor (R : C) {B : SlackType q}
     (hY : q.IsTestClosed B.tests) :
     intervalTensor (closedAllTests q R) B = closedAllTests q (R ⊗ B.interface) := by
   change (⟨_, q.closure (pointSums (q.closure ∅) B.points),
-    tensorTests (closedAllTests q R) B, _⟩ : CompatibleType q) = ⟨_, q.closure ∅, univ, _⟩
+    tensorTests (closedAllTests q R) B, _⟩ : SlackType q) = ⟨_, q.closure ∅, univ, _⟩
   congr 1
   · apply subset_antisymm
     · exact (q.closure_subset_iff (q.isClosed_closure _)).2
@@ -610,7 +610,7 @@ theorem not_isMap_intervalUnit_allTests (f : 𝟙_ C ⟶ 𝟙_ C) :
     change q (𝟙 _ ≫ s)
     rwa [Category.id_comp])).elim
 
-/-- **Corollary 4.12(3)** for compatible types: there is no map `1c ⟶ L(I)`. -/
+/-- **Corollary 4.12(3)** for slack types: there is no map `1s ⟶ L(I)`. -/
 theorem not_isMap_tensorUnit_allTests (f : 𝟙_ C ⟶ 𝟙_ C) :
     ¬ IsMap (tensorUnit q) (allTests q (𝟙_ C)) f := fun h =>
   (h.1 (mem_singleton (𝟙 (𝟙_ C)))).elim
@@ -619,7 +619,7 @@ theorem not_isMap_tensorUnit_allTests (f : 𝟙_ C ⟶ 𝟙_ C) :
 
 /-- **Theorem 4.11(1)** with `U = U'` and `V = V'`: the tensor of tight types is
 `⟨U ⊗ V, U ⊗ V⟩`, a tight type. -/
-theorem intervalTensor_eq_ival_of_isTight {A B : CompatibleType q} (hA : IsTight q A)
+theorem intervalTensor_eq_ival_of_isTight {A B : SlackType q} (hA : IsTight q A)
     (hB : IsTight q B) :
     intervalTensor A B = ival q (q.tensor A.points B.points) (q.tensor A.points B.points)
       subset_rfl := by
@@ -628,14 +628,14 @@ theorem intervalTensor_eq_ival_of_isTight {A B : CompatibleType q} (hA : IsTight
   rw [← hA.1, ← hB.1, union_self, Focus.polar_closure]
 
 /-- **Theorem 4.11(3)**: the tensor of tight types is tight. -/
-theorem isTight_intervalTensor {A B : CompatibleType q} (hA : IsTight q A) (hB : IsTight q B) :
+theorem isTight_intervalTensor {A B : SlackType q} (hA : IsTight q A) (hB : IsTight q B) :
     IsTight q (intervalTensor A B) := by
   rw [intervalTensor_eq_ival_of_isTight hA hB]
   exact isTight_ival_self (q.isClosed_tensor _ _)
 
 /-- **Proposition 4.13(1)** (Paper III at 964c2c6a, LOG-040): `low(A ⊗ B) = low A ⊗ low B`; both
 are `⟨U ⊗ V, U ⊗ V⟩`. -/
-theorem low_intervalTensor {A B : CompatibleType q} (hA : IsInterval q A)
+theorem low_intervalTensor {A B : SlackType q} (hA : IsInterval q A)
     (hB : IsInterval q B) :
     ival q (intervalTensor A B).points (intervalTensor A B).points subset_rfl =
       intervalTensor (ival q A.points A.points subset_rfl) (ival q B.points B.points subset_rfl) := by
@@ -644,7 +644,7 @@ theorem low_intervalTensor {A B : CompatibleType q} (hA : IsInterval q A)
 
 /-- **Proposition 4.13(1)**: the upper end `(U ⊗ V') ∨ (U' ⊗ V)` of `A ⊗ B` lies below `U' ⊗ V'`,
 by monotonicity. -/
-theorem testPolar_intervalTensor_tests_subset {A B : CompatibleType q} (hA : IsInterval q A)
+theorem testPolar_intervalTensor_tests_subset {A B : SlackType q} (hA : IsInterval q A)
     (hB : IsInterval q B) :
     q.testPolar (intervalTensor A B).tests ⊆ q.tensor (q.testPolar A.tests) (q.testPolar B.tests) := by
   change q.testPolar (tensorTests A B) ⊆ _
@@ -654,7 +654,7 @@ theorem testPolar_intervalTensor_tests_subset {A B : CompatibleType q} (hA : IsI
 
 /-- **Proposition 4.13(1)**: the identity is a map `up(A ⊗ B) ⟶ up A ⊗ up B`, so `up` is oplax
 for the tensor. -/
-theorem isMap_up_intervalTensor {A B : CompatibleType q} (hA : IsInterval q A)
+theorem isMap_up_intervalTensor {A B : SlackType q} (hA : IsInterval q A)
     (hB : IsInterval q B) :
     IsMap
       (ival q (q.testPolar (intervalTensor A B).tests) (q.testPolar (intervalTensor A B).tests)
@@ -679,7 +679,7 @@ variable {q : Focus (𝟙_ C) (𝟙_ C)}
 variable (q) in
 /-- The unit `⊥ := 1* = (I, q, pol(q))` of the par (Definition 4.9), on `I`, whose tests are
 its points. -/
-def parUnit : CompatibleType q :=
+def parUnit : SlackType q :=
   ⟨𝟙_ C, q.accepted, q.absorbed, by rw [q.testPolar_absorbed]⟩
 
 /-- **Proposition 4.16** (Paper III at 964c2c6a, LOG-043): `1 = ⟨Stab(q), Stab(q)⟩` at every
@@ -699,6 +699,6 @@ theorem isTight_parUnit : IsTight q (parUnit q) :=
 
 end Units
 
-end CompatibleType
+end SlackType
 
 end Contraction.Logic

@@ -54,7 +54,7 @@ series over no symbols to `W → ℝ≥0∞`, the records go to the scalars of `
   closed on the points and the tests of every interface and `(I, false, false)` is an interval
   type and not a tight one (Proposition 3.14(1), LOG-027, and Example 4.4, LOG-031); `{ζ} ∪ q`
   has the closure `true` and is not closed, and the inclusion of the interval types into the
-  compatible types has no adjoint (Proposition 3.14(3) and Theorem 4.7(3)(a), LOG-034).
+  slack types has no adjoint (Proposition 3.14(3) and Theorem 4.7(3)(a), LOG-034).
 
 Not formalised here: Theorem C(1), the freeness of the configurations without literals (Paper II
 Proposition 2.8, ALG-009), which is about configurations and is a hypothesis here (records are
@@ -344,16 +344,16 @@ theorem recFocus_empty_closed :
     (∀ R : Prog Series,
       (focusOf (Weights.recFocus ρ ∘ φ)).IsClosed (∅ : Set (𝟙_ (Prog Series) ⟶ R)) ∧
         (focusOf (Weights.recFocus ρ ∘ φ)).IsTestClosed (∅ : Set (R ⟶ 𝟙_ (Prog Series)))) ∧
-      CompatibleType.IsInterval (focusOf (Weights.recFocus ρ ∘ φ))
-        (CompatibleType.ofTests (focusOf (Weights.recFocus ρ ∘ φ)) (𝟙_ (Prog Series)) ∅) ∧
-      ¬ CompatibleType.IsTight (focusOf (Weights.recFocus ρ ∘ φ))
-        (CompatibleType.ofTests (focusOf (Weights.recFocus ρ ∘ φ)) (𝟙_ (Prog Series)) ∅) :=
+      SlackType.IsInterval (focusOf (Weights.recFocus ρ ∘ φ))
+        (SlackType.ofTests (focusOf (Weights.recFocus ρ ∘ φ)) (𝟙_ (Prog Series)) ∅) ∧
+      ¬ SlackType.IsTight (focusOf (Weights.recFocus ρ ∘ φ))
+        (SlackType.ofTests (focusOf (Weights.recFocus ρ ∘ φ)) (𝟙_ (Prog Series)) ∅) :=
   ⟨isClosed_empty_focusOf φ _ (Weights.not_recFocus_top ρ),
     isInterval_not_isTight_focusOf φ _ (Weights.not_recFocus_top ρ)⟩
 
 /-- **Proposition 3.14(3)** (LOG-027) and **Theorem 4.7(3)(a)** (LOG-034) at `F_rec`, for `Prog`:
 it rejects `ζ` and absorbs only `ζ`, so `{ζ} ∪ q` has the closure `true` and is closed neither on
-the points nor on the tests of `I`, and the inclusion of the interval types into the compatible
+the points nor on the tests of `I`, and the inclusion of the interval types into the slack
 types has neither a left nor a right adjoint. -/
 theorem recFocus_union_not_closed :
     ((focusOf (Weights.recFocus ρ ∘ φ)).closure
@@ -362,8 +362,8 @@ theorem recFocus_union_not_closed :
         ({𝟙 _} ∪ (focusOf (Weights.recFocus ρ ∘ φ)).accepted) ∧
       ¬ (focusOf (Weights.recFocus ρ ∘ φ)).IsTestClosed
         ({𝟙 _} ∪ (focusOf (Weights.recFocus ρ ∘ φ)).accepted)) ∧
-      ¬ (CompatibleType.IsInterval (focusOf (Weights.recFocus ρ ∘ φ))).ι.IsRightAdjoint ∧
-      ¬ (CompatibleType.IsInterval (focusOf (Weights.recFocus ρ ∘ φ))).ι.IsLeftAdjoint := by
+      ¬ (SlackType.IsInterval (focusOf (Weights.recFocus ρ ∘ φ))).ι.IsRightAdjoint ∧
+      ¬ (SlackType.IsInterval (focusOf (Weights.recFocus ρ ∘ φ))).ι.IsLeftAdjoint := by
   have : Nonempty W := ⟨ρ.conf 0⟩
   exact ⟨not_isClosed_union_focusOf φ _ (Weights.not_recFocus_zero ρ) (Weights.absorbed_recFocus ρ),
     no_adjoint_focusOf φ _ (Weights.not_recFocus_zero ρ) (Weights.absorbed_recFocus ρ)⟩

@@ -21,7 +21,7 @@ of the second, and one of the second is a pair of answers of the third
 kind, one below the other.
 
 % ---------------------------------------------------------------------------
-\subsection{Compatible types and their maps}\label{sec:compatible}\label{sec:slack}
+\subsection{Slack types and their maps}\label{sec:compatible}\label{sec:slack}
 % ---------------------------------------------------------------------------
 
 Points, tests and a focus give a relation $u \perp x$ on each interface.
@@ -32,10 +32,10 @@ tests $R \to I$ of each object $R$ \cite{HylandSchalk2003}. We cite their
 results with the numbering of their preprint of 8~February 2001, which
 differs from that of the published version.
 
-\begin{definition}[Compatible, interval and tight types]\label{def:types}
+\begin{definition}[Slack, interval and tight types]\label{def:types}
 Fix a focus.
 \begin{enumerate}
-\item A \emph{\compat\ type} $A = (R, U, X)$ is an interface $R$ with a
+\item A \emph{\slack\ type} $A = (R, U, X)$ is an interface $R$ with a
   predicate $U$ on its points and a predicate $X$ on its tests such that
   every point satisfying $U$ passes every test satisfying $X$: $U \le
   \pol(X)$, or equivalently $X \le \pol(U)$.
@@ -45,12 +45,12 @@ Fix a focus.
   with $f \circ U \le V$ and $Y \circ f \le X$.
 \item The \emph{dual} of $A$ is $A^* := (R^*, X, U)$.
 \end{enumerate}
-We write $\CatC$, $\CatI$ and $\CatT$ for the categories of \compat,
-\intv\ and \tgt\ types with these maps, and $\CatC(A, B)$ for the
+We write $\CatS$, $\CatI$ and $\CatT$ for the categories of \slack,
+\intv\ and \tgt\ types with these maps, and $\CatS(A, B)$ for the
 predicate on the morphisms $R \to S$ that says that $f$ is a map.
 \end{definition}
 
-Hyland and Schalk call \compat\ types \emph{slack}; $\CatC$ and $\CatT$
+The name \emph{slack} is Hyland and Schalk's; $\CatS$ and $\CatT$
 are the two orthogonality categories that they build from an orthogonality
 \cite[Def.~8]{HylandSchalk2003}. A point of $R$ that satisfies $U$ is a
 \emph{point of $A$}, and a test that satisfies $X$ a \emph{test of $A$}.
@@ -59,7 +59,7 @@ points of $A$ to points of $B$; the \emph{test condition} $Y \circ f \le
 X$ says that a test of $B$, composed with $f$, is a test of $A$. Maps
 compose, identities are maps, and a \tgt\ type has closed sides, as polars
 are closed (Lemma~\ref{lem:polars}(3)); so $\CatT \subseteq \CatI
-\subseteq \CatC$ are full subcategories. A morphism $f \colon R \to S$ is
+\subseteq \CatS$ are full subcategories. A morphism $f \colon R \to S$ is
 also a morphism $S^* \to R^*$, the same series, and it is a map $A \to B$
 exactly when it is a map $B^* \to A^*$, the two conditions being
 exchanged; so $A \mapsto A^*$ is a contravariant functor with $A^{**} =
@@ -76,7 +76,7 @@ no point and every test, and the type with every point and no test:
 &\mathrm{L}(R) := (R, \false, \true), \qquad \mathrm{G}(R) := (R, \true,
   \false).
 \end{leftdisplay}
-Both are \compat, as compatibility asks nothing of an empty side. Whether
+Both are \slack, as compatibility asks nothing of an empty side. Whether
 their sides are closed depends on one scalar, $s_\infty$, which has the
 weight $\infty$ at every configuration without literals
 (Section~\ref{sec:interfaces}). They are the values of the two adjoints of
@@ -92,7 +92,7 @@ of one of the three kinds to its interface, and each map to its series.
 \begin{theorem}[Adjoints]\label{thm:adjoints}
 Fix a focus $\foc$ and an interface $R$.
 \begin{enumerate}
-\item $\mathrm{L}(R)$ and $\mathrm{G}(R)$ are \compat\ types. They are
+\item $\mathrm{L}(R)$ and $\mathrm{G}(R)$ are \slack\ types. They are
   \intv\ types exactly when $\foc$ rejects $s_\infty$, that is, when
   $\foc$ satisfies (U0) (Proposition~\ref{prop:fatal}), and then they are
   \tgt.
@@ -100,7 +100,7 @@ Fix a focus $\foc$ and an interface $R$.
   a map $\mathrm{L}(R) \to B$, and every morphism $S \to R$ is a map $B
   \to \mathrm{G}(R)$.
 \item Hence $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, with
-  identities of $\Prog$ as units and counits, for \compat\ types, and, if
+  identities of $\Prog$ as units and counits, for \slack\ types, and, if
   $\foc$ rejects $s_\infty$, for \intv\ types and for \tgt\ types. In each
   case $\mathrm{U}$ is faithful, and it preserves every limit and every
   colimit that exists.
@@ -123,38 +123,38 @@ Fix a focus $\foc$ and an interface $R$.
 % status: partly Lean: for a category with a focus in place of Prog, with the
 % condition that false is closed, on the points or on the tests, in place of
 % the rejection of s_infinity, (1)
-% Contraction.Logic.CompatibleType.allTests_isInterval_iff,
-% Contraction.Logic.CompatibleType.allPoints_isInterval_iff,
-% Contraction.Logic.CompatibleType.isTight_allTests and
-% Contraction.Logic.CompatibleType.isTight_allPoints, and, for a scalar that
+% Contraction.Logic.SlackType.allTests_isInterval_iff,
+% Contraction.Logic.SlackType.allPoints_isInterval_iff,
+% Contraction.Logic.SlackType.isTight_allTests and
+% Contraction.Logic.SlackType.isTight_allPoints, and, for a scalar that
 % absorbs on both sides in place of s_infinity and an interface with a point
 % and a test,
-% Contraction.Logic.CompatibleType.allTests_isInterval_iff_of_absorbing and
-% Contraction.Logic.CompatibleType.allPoints_isInterval_iff_of_absorbing, (2)
-% Contraction.Logic.CompatibleType.isMap_allTests and
-% Contraction.Logic.CompatibleType.isMap_allPoints, (3)
-% Contraction.Logic.CompatibleType.allTestsAdjunction,
-% Contraction.Logic.CompatibleType.allPointsAdjunction,
+% Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing and
+% Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing, (2)
+% Contraction.Logic.SlackType.isMap_allTests and
+% Contraction.Logic.SlackType.isMap_allPoints, (3)
+% Contraction.Logic.SlackType.allTestsAdjunction,
+% Contraction.Logic.SlackType.allPointsAdjunction,
 % Contraction.Logic.IntervalType.allTestsAdjunction,
 % Contraction.Logic.IntervalType.allPointsAdjunction,
 % Contraction.Logic.TightType.allTestsAdjunction,
 % Contraction.Logic.TightType.allPointsAdjunction,
-% Contraction.Logic.CompatibleType.forget_preservesLimits,
-% Contraction.Logic.CompatibleType.forget_preservesColimits,
+% Contraction.Logic.SlackType.forget_preservesLimits,
+% Contraction.Logic.SlackType.forget_preservesColimits,
 % Contraction.Logic.IntervalType.forget_preservesLimits,
 % Contraction.Logic.IntervalType.forget_preservesColimits,
 % Contraction.Logic.TightType.forget_preservesLimits and
 % Contraction.Logic.TightType.forget_preservesColimits, and (4)
-% Contraction.Logic.CompatibleType.isTight_closedAllTests,
-% Contraction.Logic.CompatibleType.isTight_closedAllPoints,
-% Contraction.Logic.CompatibleType.isMap_closedAllTests,
-% Contraction.Logic.CompatibleType.isMap_closedAllPoints,
+% Contraction.Logic.SlackType.isTight_closedAllTests,
+% Contraction.Logic.SlackType.isTight_closedAllPoints,
+% Contraction.Logic.SlackType.isMap_closedAllTests,
+% Contraction.Logic.SlackType.isMap_closedAllPoints,
 % Contraction.Logic.IntervalType.closedAllTestsAdjunction,
 % Contraction.Logic.IntervalType.closedAllPointsAdjunction,
 % Contraction.Logic.TightType.closedAllTestsAdjunction,
 % Contraction.Logic.TightType.closedAllPointsAdjunction,
-% Contraction.Logic.CompatibleType.closedAllTests_eq_allTests_iff and
-% Contraction.Logic.CompatibleType.closedAllPoints_eq_allPoints_iff; for Prog
+% Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff and
+% Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff; for Prog
 % over any model of the rules, with a scalar that absorbs every scalar in
 % place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and
 % Contraction.Logic.Prog.isInterval_allPoints_iff, and (3)
@@ -228,7 +228,7 @@ holds of it, and every \intv\ type on $R$ has the point $s_\infty$.
 \subsection{Interval types}\label{sec:intervals}\label{sec:closed-sides}\label{sec:tight}
 % ---------------------------------------------------------------------------
 
-Which points does a \compat\ type $(R, U, X)$ admit? It
+Which points does a \slack\ type $(R, U, X)$ admit? It
 \emph{guarantees} the points satisfying $U$, and it \emph{allows} the
 points satisfying $\pol(X)$, which pass all its tests; $U \le \pol(X)$,
 and $\pol(X)$ is closed. When $X$ is closed, it is $\pol(\pol(X))$, so $U$
@@ -255,16 +255,16 @@ Fix a focus and an interface $R$.
 \end{theorem}
 % status: partly Lean: for a category with a focus in place of Prog, with the
 % dual type over the opposite category in (3), (1)
-% Contraction.Logic.CompatibleType.isInterval_ival,
-% Contraction.Logic.CompatibleType.testPolar_tests_ival,
-% Contraction.Logic.CompatibleType.IsInterval.ival_eq and
+% Contraction.Logic.SlackType.isInterval_ival,
+% Contraction.Logic.SlackType.testPolar_tests_ival,
+% Contraction.Logic.SlackType.IsInterval.ival_eq and
 % Contraction.Logic.IntervalType.equivPairs, (2)
-% Contraction.Logic.CompatibleType.isMap_ival_iff, (3)
-% Contraction.Logic.CompatibleType.dual_ival, and (4)
-% Contraction.Logic.CompatibleType.isTight_ival_self,
-% Contraction.Logic.CompatibleType.IsTight.ival_eq,
-% Contraction.Logic.CompatibleType.mapsTo_points_iff_mapsTo_tests and
-% Contraction.Logic.CompatibleType.isMap_iff_of_isTight; for Prog over any
+% Contraction.Logic.SlackType.isMap_ival_iff, (3)
+% Contraction.Logic.SlackType.dual_ival, and (4)
+% Contraction.Logic.SlackType.isTight_ival_self,
+% Contraction.Logic.SlackType.IsTight.ival_eq,
+% Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and
+% Contraction.Logic.SlackType.isMap_iff_of_isTight; for Prog over any
 % model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and
 % Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4)
 % Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of
@@ -369,7 +369,7 @@ intervals. Composition and identities agree.
 \subsection{Universal approximations}\label{sec:closing}
 % ---------------------------------------------------------------------------
 
-A \compat\ type can be given closed sides by closing its points, its
+A \slack\ type can be given closed sides by closing its points, its
 tests, or both. Which of these is a best approximation? Best
 approximations are adjoints. When $H \colon \mathcal{D} \to \mathcal{C}$
 is the inclusion of a full subcategory, a left adjoint $F$ of $H$ is a
@@ -379,8 +379,8 @@ inclusion is a \emph{coreflection}. Closure is a reflection of the
 predicates on points onto the closed ones: $U \le K$ exactly when $\cl(U)
 \le K$, for closed $K$ (Lemma~\ref{lem:polars}(3)).
 
-The full subcategories of $\CatC$ on the \compat\ types with closed
-points and with closed tests are written $\CatCp$ and $\CatCt$. Put
+The full subcategories of $\CatS$ on the \slack\ types with closed
+points and with closed tests are written $\CatSp$ and $\CatSt$. Put
 \begin{leftdisplay}
 &\clp(R, U, X) := (R, \cl(U), X), \qquad \clt(R, U, X) := (R, U,
   \cl(X)),
@@ -390,41 +390,41 @@ on objects, and let both act on maps as the identity on series.
 \begin{proposition}[Closing one side]\label{prop:closing}
 \leavevmode
 \begin{enumerate}
-\item $\clp$ is a functor $\CatC \to \CatCp$, left adjoint to the
-  inclusion: $\CatC(\clp A, B) = \CatC(A, B)$ for every $B$ with closed
+\item $\clp$ is a functor $\CatS \to \CatSp$, left adjoint to the
+  inclusion: $\CatS(\clp A,\allowbreak B) = \CatS(A, B)$ for every $B$ with closed
   points, and the unit is $\mathrm{id}_R \colon A \to \clp A$.
-\item $\clt$ is a functor $\CatC \to \CatCt$, right adjoint to the
-  inclusion: $\CatC(A, \clt B) = \CatC(A, B)$ for every $A$ with closed
+\item $\clt$ is a functor $\CatS \to \CatSt$, right adjoint to the
+  inclusion: $\CatS(A,\allowbreak \clt B) = \CatS(A, B)$ for every $A$ with closed
   tests, and the counit is $\mathrm{id}_S \colon \clt B \to B$.
-\item $\clp$ restricts to a reflection of $\CatCt$ onto $\CatI$, and
-  $\clt$ to a coreflection of $\CatCp$ onto $\CatI$. The identity is a map
+\item $\clp$ restricts to a reflection of $\CatSt$ onto $\CatI$, and
+  $\clt$ to a coreflection of $\CatSp$ onto $\CatI$. The identity is a map
   $A \to \clp \clt A$ exactly when the tests of $A$ are closed, and a map
   $\clp \clt A \to A$ exactly when its points are.
 \end{enumerate}
 \end{proposition}
 % status: partly Lean: for a category with a focus in place of Prog, (1)
-% Contraction.Logic.CompatibleType.closePoints,
-% Contraction.Logic.CompatibleType.closePointsAdjunction,
-% Contraction.Logic.CompatibleType.closePointsAdjunction_unit_app and
-% Contraction.Logic.CompatibleType.isMap_closePointsObj_iff, (2)
-% Contraction.Logic.CompatibleType.closeTests,
-% Contraction.Logic.CompatibleType.closeTestsAdjunction,
-% Contraction.Logic.CompatibleType.closeTestsAdjunction_counit_app and
-% Contraction.Logic.CompatibleType.isMap_closeTestsObj_iff, and (3)
-% Contraction.Logic.CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff,
-% Contraction.Logic.CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff,
-% Contraction.Logic.CompatibleType.closePointsIntervalAdjunction and
-% Contraction.Logic.CompatibleType.closeTestsIntervalAdjunction, with Prog at 1
+% Contraction.Logic.SlackType.closePoints,
+% Contraction.Logic.SlackType.closePointsAdjunction,
+% Contraction.Logic.SlackType.closePointsAdjunction_unit_app and
+% Contraction.Logic.SlackType.isMap_closePointsObj_iff, (2)
+% Contraction.Logic.SlackType.closeTests,
+% Contraction.Logic.SlackType.closeTestsAdjunction,
+% Contraction.Logic.SlackType.closeTestsAdjunction_counit_app and
+% Contraction.Logic.SlackType.isMap_closeTestsObj_iff, and (3)
+% Contraction.Logic.SlackType.isMap_id_closePointsObj_closeTestsObj_iff,
+% Contraction.Logic.SlackType.isMap_closePointsObj_closeTestsObj_id_iff,
+% Contraction.Logic.SlackType.closePointsIntervalAdjunction and
+% Contraction.Logic.SlackType.closeTestsIntervalAdjunction, with Prog at 1
 % as an instance, the category Contraction.AtOne.CalculusProg of the sorted
 % series at 1, Contraction.AtOne.SortedSeries.executionRules, at main
 % 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
 
 \begin{proof}
 (1) As $U \le \pol(X)$ and $\pol(X)$ is closed, $\cl(U) \le \pol(X)$, so
-$\clp A$ is \compat. If $V$ is closed, then $f \circ U \le V$ exactly when
+$\clp A$ is \slack. If $V$ is closed, then $f \circ U \le V$ exactly when
 $f \circ \cl(U) \le V$, by transfer (Lemma~\ref{lem:transfer}) and $U \le
-\cl(U)$, and the test conditions are the same; so $\CatC(\clp A, B) =
-\CatC(A, B)$, an identity on series, hence natural. A map $A \to B$ sends
+\cl(U)$, and the test conditions are the same; so $\CatS(\clp A, B) =
+\CatS(A, B)$, an identity on series, hence natural. A map $A \to B$ sends
 $U$ into $\cl(V)$, hence $\cl(U)$ into $\cl(V)$: $\clp$ is a functor.
 (2) is dual, as $(\clp A)^* = \clt(A^*)$. (3) The restrictions have the
 same proofs. The identity is a map $A \to (R, \cl(U), \cl(X))$ exactly
@@ -441,18 +441,18 @@ Fix a focus that rejects $s_\infty$, so that $\false$ is closed on the
 points and on the tests of every interface
 (Proposition~\ref{prop:closed-scalars}(1)).
 \begin{enumerate}
-\item If a \compat\ type $(R, \false, Y)$ has a reflection into $\CatI$,
+\item If a \slack\ type $(R, \false, Y)$ has a reflection into $\CatI$,
   then there is a largest closed predicate below $Y$.
-\item If the inclusion $\CatI \to \CatC$ has a left or a right adjoint,
+\item If the inclusion $\CatI \to \CatS$ has a left or a right adjoint,
   then, on every interface, ``$Y_i$ for some $i$'' is closed for every
   family of closed predicates $Y_i$ on the tests, and likewise on the
   points.
 \item At each of the five foci, and at every focus that rejects $\zs$ and
   is not absorbing (Definition~\ref{def:absorbed}), some interface $R$ has
   closed predicates $Y_0$ and $Y_1$ on its tests such that $Y :=$ ``$Y_0
-  \orp Y_1$'' is not closed. So the \compat\ type $(R, \false, Y)$ has no
+  \orp Y_1$'' is not closed. So the \slack\ type $(R, \false, Y)$ has no
   reflection into $\CatI$, $(R^*, Y, \false)$ has no coreflection, and the
-  inclusion $\CatI \to \CatC$ has neither a left nor a right adjoint. With
+  inclusion $\CatI \to \CatS$ has neither a left nor a right adjoint. With
   $E^k_n$ the configuration of $n$ literals $\sy a^+(c_k)$, for $c_0 =
   \nil$ and $c_1 = (\nil, \nil)$, one can take:
   \begin{enumerate}
@@ -470,11 +470,11 @@ points and on the tests of every interface
 \end{theorem}
 % status: by hand, proof in the paper; also Lean, (1) and (2) for a category
 % with a focus at which false is closed on the points and the tests of every
-% object, Contraction.Logic.CompatibleType.exists_greatest_of_reflection,
-% Contraction.Logic.CompatibleType.exists_greatest_of_coreflection,
-% Contraction.Logic.CompatibleType.isTestClosed_iUnion_of_isRightAdjoint and
-% Contraction.Logic.CompatibleType.isClosed_iUnion_of_isLeftAdjoint; and
-% (3)(a), Contraction.Logic.CompatibleType.no_adjoint_of_not_isAbsorbing and
+% object, Contraction.Logic.SlackType.exists_greatest_of_reflection,
+% Contraction.Logic.SlackType.exists_greatest_of_coreflection,
+% Contraction.Logic.SlackType.isTestClosed_iUnion_of_isRightAdjoint and
+% Contraction.Logic.SlackType.isClosed_iUnion_of_isLeftAdjoint; and
+% (3)(a), Contraction.Logic.SlackType.no_adjoint_of_not_isAbsorbing and
 % Contraction.Logic.Prog.no_adjoint_of_not_isAbsorbing, at Fe, F1, Fplus and
 % Fpow, Contraction.Logic.Prog.fourFoci, at Frec,
 % Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1,
@@ -509,9 +509,9 @@ series at $1$ may. At $\Fset$ the obstruction is a plain term, and the
 points and tests of~(c) are presented by finite programmes with the
 weights $1$.
 
-Every \compat\ type $A = (R, U, X)$ lies in an interval, $\ival{\cl(U)}
+Every \slack\ type $A = (R, U, X)$ lies in an interval, $\ival{\cl(U)}
 {\pol(X)}$, that of $\clp \clt A$; we call it the \emph{interval of $A$}.
-\Compat\ types with the same interval need not be isomorphic: at $\Fe$,
+\Slack\ types with the same interval need not be isomorphic: at $\Fe$,
 $(I, \false, \eqto{2 \emptyconf})$ and $(I, \false, \eqto{3
 \emptyconf})$ both have the interval $\ival{\false}{\false}$, as no scalar
 passes their tests, and a map from the first to the second would need a
@@ -536,8 +536,8 @@ $\lowf(A^*) = (\upf A)^*$ and $\upf(A^*) = (\lowf A)^*$.
 % Contraction.Logic.IntervalType.up,
 % Contraction.Logic.IntervalType.upAdjunction and
 % Contraction.Logic.IntervalType.lowAdjunction, with identities as units and
-% counits, and the duals, Contraction.Logic.CompatibleType.low_dual and
-% Contraction.Logic.CompatibleType.up_dual, with Prog at 1 as an instance, the
+% counits, and the duals, Contraction.Logic.SlackType.low_dual and
+% Contraction.Logic.SlackType.up_dual, with Prog at 1 as an instance, the
 % category Contraction.AtOne.CalculusProg of the sorted series at 1,
 % Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
 % reading this category as Prog at 1, with the dual type on R*, Theorem
@@ -586,14 +586,14 @@ a dual in the monoidal sense, as in $\Prog$ (Theorem~\ref{thm:prog}),
 which is $*$-autonomous with $\tm = \tp$.
 
 \begin{definition}[Tensors]\label{def:tensors}
-For \compat\ types $A = (R, U, X)$ and $B = (S, V, Y)$, read a test $z$ of
+For \slack\ types $A = (R, U, X)$ and $B = (S, V, Y)$, read a test $z$ of
 $R \otimes S$ as a morphism $R \to S^*$, and a point $v$ of $S$ as a test
 of $S^*$; let
 \begin{leftdisplay}
-&A \ctp B := \bigl(R \otimes S,\ U + V,\ \CatC(A, B^*)\bigr),\\
-&\CatC(A, B^*)(z) := \bigl((u : \Point(R)) \to U(u) \to Y(z \circ
+&A \ctp B := \bigl(R \otimes S,\ U + V,\ \CatS(A, B^*)\bigr),\\
+&\CatS(A, B^*)(z) := \bigl((u : \Point(R)) \to U(u) \to Y(z \circ
   u)\bigr)\\
-&\hphantom{\CatC(A, B^*)(z) := {}} \text{and } \bigl((v : \Point(S)) \to
+&\hphantom{\CatS(A, B^*)(z) := {}} \text{and } \bigl((v : \Point(S)) \to
   V(v) \to X(v \circ z)\bigr),\\
 &A \ctm B := (A^* \ctp B^*)^*, \qquad \cunitp := (I, \eqto{\zs}, \foc),
   \qquad \cunitm := (\cunitp)^*.
@@ -616,13 +616,13 @@ $\zs = \mathrm{id}_I$, and those of $\unitm$ are its polar, as in
 Haghverdi and Scott's typed geometry of interaction
 \cite[\S6.2.1]{HaghverdiScott2010}.
 
-\begin{proposition}[The \compat\ tensor]\label{prop:compatible-maps}
-Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \compat\
+\begin{proposition}[The \slack\ tensor]\label{prop:slack-maps}\label{prop:compatible-maps}% old label, kept so that copied text resolves
+Let $A = (R, U, X)$, $B = (S, V, Y)$ and $C = (Q, W, Z)$ be \slack\
 types.
 \begin{enumerate}
-\item $A \ctp B$ is a \compat\ type, and $A^* \ctm B = (R^* \otimes S,\
-  \CatC(A, B),\ U + Y)$: its points are the maps $A \to B$.
-\item \emph{Currying.} $\CatC(A \ctp B, C) = \CatC(A, B^* \ctm C)$, as
+\item $A \ctp B$ is a \slack\ type, and $A^* \ctm B = (R^* \otimes S,\
+  \CatS(A, B),\ U + Y)$: its points are the maps $A \to B$.
+\item \emph{Currying.} $\CatS(A \ctp B, C) = \CatS(A, B^* \ctm C)$, as
   predicates on the series on $R^* \otimes S^* \otimes Q$: a series $f$
   satisfies them exactly when
   \begin{leftdisplay}
@@ -636,7 +636,7 @@ types.
   for points $u$ of $R$ and $v$ of $S$ and tests $z$ of $Q$, each
   condition with its own quantifiers.
 \item \emph{Unit.} $A \ctp \cunitp = A$.
-\item \emph{Structure.} $\CatC$ is $*$-autonomous, with the tensor $\ctp$,
+\item \emph{Structure.} $\CatS$ is $*$-autonomous, with the tensor $\ctp$,
   the dual $A \mapsto A^*$ and the unit $\cunitp$. On maps $f \colon A \to
   A'$ and $g \colon B \to B'$ the tensor and the par act as $f + g$, and
   the forgetful functor to $\Prog$ preserves the structure. The internal
@@ -645,14 +645,14 @@ types.
 \end{proposition}
 % status: partly Lean: for a monoidal closed category with a focus in place of
 % Prog, with the par defined without duals and the par of A* and B read as the
-% internal hom Contraction.Logic.CompatibleType.linearHom, (1)
-% Contraction.Logic.CompatibleType.tensor and
-% Contraction.Logic.CompatibleType.mem_linearHom_points, (2) currying the
-% other factor, Contraction.Logic.CompatibleType.isMap_tensor_iff and
-% Contraction.Logic.CompatibleType.isMap_curry_iff, (3) up to the right
-% unitor, Contraction.Logic.CompatibleType.tensorUnitIso, and in (4) the
-% tensor and the par of maps, Contraction.Logic.CompatibleType.IsMap.tensor
-% and Contraction.Logic.CompatibleType.IsMap.par, with Prog at 1 as an
+% internal hom Contraction.Logic.SlackType.linearHom, (1)
+% Contraction.Logic.SlackType.tensor and
+% Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the
+% other factor, Contraction.Logic.SlackType.isMap_tensor_iff and
+% Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right
+% unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the
+% tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor
+% and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an
 % instance, the monoidal closed category Contraction.AtOne.CalculusProg of the
 % sorted series at 1, Contraction.AtOne.SortedSeries.executionRules,
 % Contraction.AtOne.CalculusProg.rigidCategory and
@@ -663,27 +663,27 @@ types.
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
 v)_S$, the outcome of $v$ against the test $z \circ u$ of $S$; so a test
-satisfying $\CatC(A, B^*)$ passes every sum $u + v$ with $U(u)$ and
+satisfying $\CatS(A, B^*)$ passes every sum $u + v$ with $U(u)$ and
 $V(v)$, as $V \le \pol(Y)$. By definition, $A^* \ctm B = (A \ctp B^*)^*$,
-whose tests $\CatC(A, B^{**})$ become its points. (2) Both sides unfold,
+whose tests $\CatS(A, B^{**})$ become its points. (2) Both sides unfold,
 by staging, to (i), (ii) and (iii) (Appendix~\ref{app:currying}). (3) The
-points are $U + \eqto{\zs} = U$. A test $z$ satisfies $\CatC(A,
+points are $U + \eqto{\zs} = U$. A test $z$ satisfies $\CatS(A,
 (\cunitp)^*)$ when $z \circ U \le \foc$, that is, $\pol(U)(z)$, and $X(\zs
 \circ z)$, that is, $X(z)$; as $X \le \pol(U)$, the tests are $X$. (4) The
-tests of $(A \ctp B) \ctp C$ and of $A \ctp (B \ctp C)$ are both $\CatC(A
+tests of $(A \ctp B) \ctp C$ and of $A \ctp (B \ctp C)$ are both $\CatS(A
 \ctp B, C^*)$, by currying with $C^*$ in place of $C$, and their points
 are the sums $u + v + w$; so the associativity isomorphism of $\Prog$,
 which relabels, is a map, and so are the other structure maps. Currying
 is then the $*$-autonomous structure, and the unit law gives the internal
-hom (Appendix~\ref{app:compatible-star}).
+hom (Appendix~\ref{app:slack-star}).
 \end{proof}
 
-The \compat\ tensor does not suit \intv\ types, as the sums $u + v$ need
+The \slack\ tensor does not suit \intv\ types, as the sums $u + v$ need
 not form a closed predicate. For \intv\ types $A$ and $B$, the types $A
 \ctp B$ and $A \tp B$ have the same tests, by definition, but not the same
 points: at $\Fe$, $A := (I, \eqto{\frac35 \emptyconf}, \eqto{\frac25
 \emptyconf})$ is \tgt, and $A \ctp A = (I, \eqto{\frac65 \emptyconf},
-\false)$ is not, while $A \tp A = (I, \true, \false)$. That $\CatC$ is
+\false)$ is not, while $A \tp A = (I, \true, \false)$. That $\CatS$ is
 $*$-autonomous is due to Hyland and Schalk \cite[Props~4.17
 and~5.3]{HylandSchalk2003}; the proof of~(4) gives the series of its
 structure maps.
@@ -718,22 +718,22 @@ types.
 \end{theorem}
 % status: partly Lean: for a monoidal closed category with a focus in place of
 % Prog, with the par defined without duals and the par of A* and B read as an
-% internal hom, (1) Contraction.Logic.CompatibleType.tensorTests_eq,
-% Contraction.Logic.CompatibleType.isTestClosed_tensorTests,
-% Contraction.Logic.CompatibleType.intervalTensor_eq_ival,
-% Contraction.Logic.CompatibleType.intervalPar_eq_ival,
-% Contraction.Logic.CompatibleType.intervalUnit_eq_ival and
-% Contraction.Logic.CompatibleType.parUnit_eq_ival, (2)
-% Contraction.Logic.CompatibleType.setOf_isMap_eq,
-% Contraction.Logic.CompatibleType.linearHom_points_eq and
-% Contraction.Logic.CompatibleType.isInterval_intervalHom, and in (3) the
+% internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq,
+% Contraction.Logic.SlackType.isTestClosed_tensorTests,
+% Contraction.Logic.SlackType.intervalTensor_eq_ival,
+% Contraction.Logic.SlackType.intervalPar_eq_ival,
+% Contraction.Logic.SlackType.intervalUnit_eq_ival and
+% Contraction.Logic.SlackType.parUnit_eq_ival, (2)
+% Contraction.Logic.SlackType.setOf_isMap_eq,
+% Contraction.Logic.SlackType.linearHom_points_eq and
+% Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the
 % tensor and the par of maps,
-% Contraction.Logic.CompatibleType.IsMap.intervalTensor and
-% Contraction.Logic.CompatibleType.IsMap.intervalPar, of tight types,
-% Contraction.Logic.CompatibleType.isTight_intervalTensor and
-% Contraction.Logic.CompatibleType.isTight_intervalPar, currying,
-% Contraction.Logic.CompatibleType.isMap_curry_iff_intervalTensor, and its
-% last sentence, Contraction.Logic.CompatibleType.isMap_intervalUnit_iff; for
+% Contraction.Logic.SlackType.IsMap.intervalTensor and
+% Contraction.Logic.SlackType.IsMap.intervalPar, of tight types,
+% Contraction.Logic.SlackType.isTight_intervalTensor and
+% Contraction.Logic.SlackType.isTight_intervalPar, currying,
+% Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor, and its
+% last sentence, Contraction.Logic.SlackType.isMap_intervalUnit_iff; for
 % Prog over any model of the rules, (1)
 % Contraction.Logic.Prog.intervalTensor_eq_ival and
 % Contraction.Logic.Prog.intervalPar_eq_ival, (2)
@@ -757,9 +757,9 @@ $(U \tp V') \vee (U' \tp V)$ (Lemma~\ref{lem:polars}(4)). For~(3), with
 \intv\ types $A$, $B$ and $C$, Proposition~\ref{prop:closing} and
 currying give
 \begin{leftdisplay}
-\CatI(A \tp B, C) &= \CatC(A \ctp B, C)\\
-&= \CatC(A, B^* \ctm C)\\
-&= \CatC\bigl(A, \clt(B^* \ctm C)\bigr)\\
+\CatI(A \tp B, C) &= \CatS(A \ctp B, C)\\
+&= \CatS(A, B^* \ctm C)\\
+&= \CatS\bigl(A, \clt(B^* \ctm C)\bigr)\\
 &= \CatI(A, B^* \tm C):
 \end{leftdisplay}
 the first equality holds as $\clp$ is a reflection and $C$ has closed
@@ -786,7 +786,7 @@ the tensor and the par of the kind, and $1$ for the unit of its tensor.
   duals: $\mathrm{U}(A \otimes B) = \mathrm{U}A \otimes \mathrm{U}B$,
   $\mathrm{U}1 = I$ and $\mathrm{U}(A^*) = (\mathrm{U}A)^*$, and
   $\mathrm{U}$ sends the structure maps of the kind to those of $\Prog$.
-\item Let the kind be \compat, or let the focus reject $s_\infty$. For
+\item Let the kind be \slack, or let the focus reject $s_\infty$. For
   every type $B$ on $S$,
   \begin{leftdisplay}
   &\mathrm{L}(R) \otimes B = \mathrm{L}(R \otimes S), \qquad
@@ -807,16 +807,16 @@ test is $\mathrm{G}(R)$.
 \end{corollary}
 % status: partly Lean: for a monoidal category with a focus in place of Prog,
 % with the par defined without duals and with the condition that false is
-% closed in place of the rejection of s_infinity, (2) for compatible types
+% closed in place of the rejection of s_infinity, (2) for slack types
 % and, except G(R) par B, for interval types,
-% Contraction.Logic.CompatibleType.allTests_tensor,
-% Contraction.Logic.CompatibleType.allTests_intervalTensor,
-% Contraction.Logic.CompatibleType.closedAllTests_intervalTensor,
-% Contraction.Logic.CompatibleType.par_allPoints and
-% Contraction.Logic.CompatibleType.intervalPar_closedAllPoints, and in (3)
+% Contraction.Logic.SlackType.allTests_tensor,
+% Contraction.Logic.SlackType.allTests_intervalTensor,
+% Contraction.Logic.SlackType.closedAllTests_intervalTensor,
+% Contraction.Logic.SlackType.par_allPoints and
+% Contraction.Logic.SlackType.intervalPar_closedAllPoints, and in (3)
 % that there is no map from the unit to L(I),
-% Contraction.Logic.CompatibleType.not_isMap_intervalUnit_allTests and
-% Contraction.Logic.CompatibleType.not_isMap_tensorUnit_allTests, with Prog at
+% Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests and
+% Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests, with Prog at
 % 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the
 % sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and
 % Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
@@ -827,10 +827,10 @@ test is $\mathrm{G}(R)$.
 \begin{proof}
 (1) The interfaces of $A \otimes B$, $1$ and $A^*$ are $R \otimes S$, $I$
 and $R^*$ (Definition~\ref{def:tensors}), and the structure maps of the
-kind are those of $\Prog$ (Proposition~\ref{prop:compatible-maps}(4),
+kind are those of $\Prog$ (Proposition~\ref{prop:slack-maps}(4),
 Theorem~\ref{thm:interval-formulas}(3)).
 
-(2) For \compat\ types, the points of $\mathrm{L}(R) \ctp B$ are the sums
+(2) For \slack\ types, the points of $\mathrm{L}(R) \ctp B$ are the sums
 of a point of $\mathrm{L}(R)$ and one of $B$, and there are none; its
 tests are the maps $\mathrm{L}(R) \to B^*$, which are all the morphisms
 (Theorem~\ref{thm:adjoints}(2)). For \intv\ and \tgt\ types,
@@ -905,14 +905,14 @@ for $1 \le k \le n$, be \intv\ types.
 \end{proposition}
 % status: partly Lean: for a monoidal category with a focus in place of Prog,
 % with the par defined without duals, (1) without its last sentence,
-% Contraction.Logic.CompatibleType.low_intervalTensor,
-% Contraction.Logic.CompatibleType.up_intervalPar,
-% Contraction.Logic.CompatibleType.low_intervalUnit,
-% Contraction.Logic.CompatibleType.up_intervalUnit,
-% Contraction.Logic.CompatibleType.low_parUnit,
-% Contraction.Logic.CompatibleType.up_parUnit,
-% Contraction.Logic.CompatibleType.isMap_up_intervalTensor and
-% Contraction.Logic.CompatibleType.isMap_low_intervalPar, with Prog at 1 as an
+% Contraction.Logic.SlackType.low_intervalTensor,
+% Contraction.Logic.SlackType.up_intervalPar,
+% Contraction.Logic.SlackType.low_intervalUnit,
+% Contraction.Logic.SlackType.up_intervalUnit,
+% Contraction.Logic.SlackType.low_parUnit,
+% Contraction.Logic.SlackType.up_parUnit,
+% Contraction.Logic.SlackType.isMap_up_intervalTensor and
+% Contraction.Logic.SlackType.isMap_low_intervalPar, with Prog at 1 as an
 % instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted
 % series at 1, Contraction.AtOne.SortedSeries.executionRules and
 % Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
@@ -962,10 +962,10 @@ the \intv\ tensor keeps its steps $0$ and $1$, and so drops the term $F_1
 \end{enumerate}
 \end{example}
 
-The \compat\ tensor does not act on intervals: \compat\ types with the
+The \slack\ tensor does not act on intervals: \slack\ types with the
 same intervals can have tensors with different intervals.
 
-\begin{example}[The compatible tensor does not descend]\label{ex:no-descent}
+\begin{example}[The slack tensor does not descend]\label{ex:no-descent}
 At $\Fone$, on $I$, let $A := (I, \eqto{\frac12 \emptyconf},
 \eqto{\frac12 \emptyconf})$ and $B := (I, \false, \eqto{\frac12
 [\nil]})$. No scalar $z$ has $z + \frac12 \emptyconf = \frac12 [\nil]$, so
@@ -1013,7 +1013,7 @@ At every focus $\foc$, the units of \intv\ and \tgt\ types are
 \end{leftdisplay}
 At $\Ffin$, $\Fone$, $\FGoI$, $\Fset$ and $\Fe$, the predicate
 $\operatorname{Stab}(\foc)$ is $\Ffin$, $\eqto{\zs}$, $\Gg$, $\Mm$ and
-$\eqto{\zs}$. So, among the five foci, $\unitp$ is the \compat\ unit
+$\eqto{\zs}$. So, among the five foci, $\unitp$ is the \slack\ unit
 $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 \begin{enumerate}
 \item at $\Ffin$, $\unitp = \unitm$, so the identity is a map $\unitm \to
@@ -1058,10 +1058,10 @@ $\cunitp = (I, \eqto{\zs}, \foc)$ exactly at $\Fone$ and $\Fe$. Moreover:
 \end{proposition}
 % status: partly Lean: for a monoidal category with a focus in place of Prog,
 % with the par defined without duals, the first sentence,
-% Contraction.Logic.CompatibleType.intervalUnit_eq_ival_absorbed,
-% Contraction.Logic.CompatibleType.isTight_intervalUnit,
-% Contraction.Logic.CompatibleType.parUnit_eq_ival and
-% Contraction.Logic.CompatibleType.isTight_parUnit; for Prog over any model of
+% Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed,
+% Contraction.Logic.SlackType.isTight_intervalUnit,
+% Contraction.Logic.SlackType.parUnit_eq_ival and
+% Contraction.Logic.SlackType.isTight_parUnit; for Prog over any model of
 % the rules, the first sentence,
 % Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed and
 % Contraction.Logic.Prog.parUnit_eq_ival, with Prog at 1 as an instance, the

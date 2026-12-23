@@ -50,8 +50,8 @@ of interfaces placed in disjoint symbols (`CalculusProg.tensorIn`).
 (`Formula.interface`), placed in `Sym` at its leaves when they are distinct
 (`Formula.placement`). Its points in Prog are the closure of the generators at a leaf and the
 tensor and the par of `Types/` at the connectives (`Formula.progPoints`); with their polar they
-form a tight type (`Formula.tightType`), which is `CompatibleType.intervalTensor` and
-`CompatibleType.intervalPar` of the tight types of the two sides (`Formula.progType_tensor`,
+form a tight type (`Formula.tightType`), which is `SlackType.intervalTensor` and
+`SlackType.intervalPar` of the tight types of the two sides (`Formula.progType_tensor`,
 `Formula.progType_par`). When the generators of each leaf of the formula lie on it, as the leaf
 parts of `BlockTests` give, the points and the tests of `Formula.type`, read in `Sym`, are those
 of this tight type (`Formula.image_progPoints`, `Formula.image_tightType`).
@@ -65,9 +65,9 @@ Core declarations used: `Sign`, `Sign.flip`. Package declarations used: `Focus`,
 `Focus.par`, `Focus.testTensor`, `Focus.polar_closure`, `Focus.polar_par`,
 `Focus.isClosed_closure`, `Focus.isClosed_tensor`, `Focus.isClosed_testPolar`, `sumOfPoints`,
 `sumOfTests`, `pointSums`, `testSums`,
-`CompatibleType.ival`, `CompatibleType.isTight_ival_self`, `CompatibleType.intervalTensor`,
-`CompatibleType.intervalPar`, `CompatibleType.intervalTensor_eq_ival_of_isTight`,
-`CompatibleType.intervalPar_eq_ival_of_isTight`, `TightType` (`Types/`); `Prog.focusOf`,
+`SlackType.ival`, `SlackType.isTight_ival_self`, `SlackType.intervalTensor`,
+`SlackType.intervalPar`, `SlackType.intervalTensor_eq_ival_of_isTight`,
+`SlackType.intervalPar_eq_ival_of_isTight`, `TightType` (`Types/`); `Prog.focusOf`,
 `Prog.tightTypeEquivConcepts` (`Connections/ProgTypes.lean`); `Prog.scalarOf`; `Prog.homSign`,
 `Prog.leftUnitor_inv_def`, `Prog.leftUnitor_hom_def`, `Prog.wires_comp_series`,
 `Prog.comp_wires_series`, `Prog.tensorHom_def'`, `Prog.tensorHom_series`, `sumElimEmbedding`,
@@ -557,12 +557,12 @@ theorem isClosed_progPoints : ∀ F : Formula Sym, (scalarFocus q).IsClosed (F.p
   | par _ _ => Focus.isClosed_testPolar _ _
 
 /-- **The type of a formula in Prog**: its points with their polar for the tests. -/
-noncomputable def progType (F : Formula Sym) : CompatibleType (scalarFocus q) :=
-  CompatibleType.ival (scalarFocus q) (F.progPoints s q V) (F.progPoints s q V) subset_rfl
+noncomputable def progType (F : Formula Sym) : SlackType (scalarFocus q) :=
+  SlackType.ival (scalarFocus q) (F.progPoints s q V) (F.progPoints s q V) subset_rfl
 
 theorem isTight_progType (F : Formula Sym) :
-    CompatibleType.IsTight (scalarFocus q) (F.progType s q V) :=
-  CompatibleType.isTight_ival_self (F.isClosed_progPoints s q V)
+    SlackType.IsTight (scalarFocus q) (F.progType s q V) :=
+  SlackType.isTight_ival_self (F.isClosed_progPoints s q V)
 
 /-- The tight type of a formula in Prog. -/
 noncomputable def tightType (F : Formula Sym) : TightType (scalarFocus q) :=
@@ -572,8 +572,8 @@ noncomputable def tightType (F : Formula Sym) : TightType (scalarFocus q) :=
 1bc4e5e9, Definition 4.9 and Theorem 4.11(1), LOG-036, LOG-038). -/
 theorem progType_tensor (G H : Formula Sym) :
     (tensor G H).progType s q V =
-      CompatibleType.intervalTensor (G.progType s q V) (H.progType s q V) := by
-  rw [CompatibleType.intervalTensor_eq_ival_of_isTight (G.isTight_progType s q V)
+      SlackType.intervalTensor (G.progType s q V) (H.progType s q V) := by
+  rw [SlackType.intervalTensor_eq_ival_of_isTight (G.isTight_progType s q V)
     (H.isTight_progType s q V)]
   rfl
 
@@ -581,8 +581,8 @@ theorem progType_tensor (G H : Formula Sym) :
 4.11(1), LOG-036, LOG-038). -/
 theorem progType_par (G H : Formula Sym) :
     (par G H).progType s q V =
-      CompatibleType.intervalPar (G.progType s q V) (H.progType s q V) := by
-  rw [CompatibleType.intervalPar_eq_ival_of_isTight (G.isTight_progType s q V)
+      SlackType.intervalPar (G.progType s q V) (H.progType s q V) := by
+  rw [SlackType.intervalPar_eq_ival_of_isTight (G.isTight_progType s q V)
     (H.isTight_progType s q V)]
   rfl
 
