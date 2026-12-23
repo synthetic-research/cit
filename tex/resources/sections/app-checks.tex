@@ -13,7 +13,7 @@ this series: $52$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
-\texttt{checks} holds the $45$ scripts of the checks and their recorded
+\texttt{checks} holds the $46$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
 
 The scripts use Python~3 and its standard library only, and read and
@@ -31,15 +31,13 @@ sets only; three feasible sets give five tests
 (Proposition~\ref{types:prop-small-relations}(2)), so the test number is
 $5$. Some comparisons are made with one ingredient of a
 construction removed, and must then fail. Run with Python~3.14.0, all
-$45$ scripts end with status~$0$; the four mutated compilers stop with an
+$46$ scripts end with status~$0$; the four mutated compilers stop with an
 error, pruning with three variables fails to commute with the steps, and
 closing a word with the two sides of its product renamed apart accepts a
 word that has no solution, as they must. The checks are bounded: they see
 whether two computations agree on the cases that they try, and an error or a misreading of a
 definition that both sides share escapes them. They support some of the
-proofs of this paper and replace none of them. One observation of
-Section~\ref{rel:open}, on the size of residuals at rank~$2$, rests on a
-random search that is not among these checks.
+proofs of this paper and replace none of them.
 
 {\small\setlength{\LTcapwidth}{\textwidth}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}
@@ -79,9 +77,14 @@ Lean & Computed & By hand\\
   pruning commutes with steps ($9$).
   & Pruning and the size bound $(1 + 2m)(h + 1)^2 + m$, with a negative
   control at three variables ($2$ scripts); the composition bound on
-  small patterns, and the scanner for $D \le 6$ ($1$ more script).
+  small patterns, and the scanner for $D \le 6$ ($1$ more script); the
+  largest residuals at rank at most $2$, along the witnesses for $h \le 8$
+  and over all small flows for $m \le 9$ ($1$ more script).
   & The size of the scanner in bits; the count $(1 + m)h(h + 1)/2 + m$ of
-  Lemma~\ref{lem:pruning}(3).\\[4pt]
+  Lemma~\ref{lem:pruning}(3); ground codes and the growth of rank
+  (Theorems~\ref{comp:codes} and~\ref{comp:branching}); the upper bound
+  of Theorem~\ref{comp:residual-size}, and
+  Corollary~\ref{comp:tightness}.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:focus}, \nameref{sec:focus}}}\\*[2pt]
   Ground relations and their congruences; canonical bases and least
   ranks of finite flat points; the normal form; the observations of the
