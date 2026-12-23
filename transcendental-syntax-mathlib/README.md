@@ -443,7 +443,8 @@ every object) is a hypothesis in `Types/`; `Connections/ProgTypes.lean` discharg
 The dual type of Definition 4.1(4) (`def:types`, LOG-028) is taken over the opposite category. The
 par of closed predicates is defined for `K = I`, and Paper III's `A* ⅋s B` is the internal hom of a
 monoidal closed category. The monoidal and `*`-autonomous structure of the categories of types is
-not formalised yet: Proposition 4.10(4) (`prop:slack-maps`, LOG-037) beyond the tensor and the
+not formalised yet: Proposition 4.10(4) (`prop:slack-maps`, formerly `prop:compatible-maps`,
+LOG-037) beyond the tensor and the
 par of maps, the `*`-autonomy of Theorem 4.11(3) (`thm:interval-formulas`, LOG-038), Corollary
 4.12(1) (`cor:adjoints-tensor`, LOG-039), and Proposition 4.13(2) (`prop:ends-tensor`, LOG-040).
 
