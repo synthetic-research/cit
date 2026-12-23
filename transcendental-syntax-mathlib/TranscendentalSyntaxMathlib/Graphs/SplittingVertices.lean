@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Walks
+import TranscendentalSyntaxMathlib.Graphs.Walks
 
 /-!
 # A splitting vertex where no cycle is properly coloured
@@ -46,7 +46,7 @@ Package declarations used: `Multigraph`, `Multigraph.Joined` (from `Multigraphs`
 `Multigraph.exists_first_cusp` (from `Walks`). No core declarations are used.
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.Graphs
 
 universe u v w
 
@@ -732,4 +732,4 @@ end Coloured
 
 end Multigraph
 
-end Contraction.AtOne
+end TranscendentalSyntax.Graphs

@@ -98,7 +98,7 @@ Package declarations used: `countKind`, `countKind_of_pos`, `countKind_of_neg`, 
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped ENNReal
 
 universe u v

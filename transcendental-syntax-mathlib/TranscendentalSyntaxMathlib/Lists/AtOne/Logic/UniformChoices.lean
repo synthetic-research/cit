@@ -55,7 +55,7 @@ Package declarations used: `Parts`, `partWeight`, `Choice`, `AcceptedChoice`,
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped ENNReal
 
 universe u v
@@ -109,7 +109,8 @@ section RecordFocus
 variable {m n : Sym} {κ : Sym → LeafKind Sym} {F : Formula Sym}
 
 /-- A switching has a block. -/
-theorem Switching.nonempty_blocks (w : Switching F) : Nonempty w.blocks :=
+theorem _root_.TranscendentalSyntax.ProofNets.Switching.nonempty_blocks (w : Switching F) :
+    Nonempty w.blocks :=
   ⟨⟨w.root, w.root_mem_blocks⟩⟩
 
 /-- **The hypotheses of step (c) at the record focus**, with single leaf parts: step (a) from

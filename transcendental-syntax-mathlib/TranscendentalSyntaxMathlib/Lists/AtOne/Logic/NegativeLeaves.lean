@@ -98,7 +98,7 @@ Package declarations used: `countAt_signedShape`, `literalCount_kindMain_of_ne`,
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 
 universe u v
 

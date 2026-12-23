@@ -289,7 +289,7 @@ class PackageTest(unittest.TestCase):
 
     def test_what_the_graph_guarantees(self):
         # Outside Lists/, Width/ and Unification/, no folder reaches the list model,
-        # and the only core module reached is the one of signs, from ExecutionRules/.
+        # and the only core module reached is the one of signs, from ExecutionRules/ and ProofNets/.
         for folder in PACKAGE_FOLDERS:
             if folder.startswith("Lists/") or folder in {"Width", "Unification"}:
                 continue
@@ -325,6 +325,13 @@ class PackageTest(unittest.TestCase):
                              package_reach("Lists/AtOne/Logic"))
         self.assertNotIn("Lists/AtOne/Logic", package_reach("Lists/AtOne/Prog"))
         self.assertNotIn("Lists/AtOne/Logic", package_reach("Connections"))
+        # The graphs and the proof nets are combinatorics: Graphs/ reaches nothing but Mathlib, and
+        # ProofNets/ reaches Graphs/ and the core's module of signs. The logic on the series at 1
+        # reaches both.
+        self.assertEqual(package_reach("Graphs"), {"Graphs"})
+        self.assertEqual(package_reach("ProofNets"),
+                         {"ProofNets", "Graphs", "core:Interactions/Sign"})
+        self.assertLessEqual({"ProofNets", "Graphs"}, package_reach("Lists/AtOne/Logic"))
 
 
 class LeanImportsTest(unittest.TestCase):

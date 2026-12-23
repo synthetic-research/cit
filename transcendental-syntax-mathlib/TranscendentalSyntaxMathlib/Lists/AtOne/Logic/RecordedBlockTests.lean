@@ -55,7 +55,7 @@ declarations of `BlockTests` and `InterfacePolars`.
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped Pointwise
 
 universe u

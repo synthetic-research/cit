@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.StageSteps
+import TranscendentalSyntaxMathlib.ProofNets.StageSteps
 
 /-!
 # Sequentialization
@@ -10,7 +10,7 @@ definition of proof nets (label `def:nets`), and uses it in the proof of Lemma 5
 nets are uniform). The other direction, that the linking of a proof without mix is a proof net,
 is `isProofNet_of_proofLinking` in `UniformNets`, which this module does not import. Fleury and
 Retoré's theorem, for mix nets, is `IsMixNet.proofLinking` in `MixNets.lean`, proved there from
-the cherry lemma (`cherryLemma` in `FlippableCherries.lean`).
+the cherry lemma (`cherryLemma` in `Graphs/FlippableCherries.lean`).
 
 The proof uses Danos's parsing criterion, presented as a parsing procedure by Guerrini.
 See P.-L. Curien, [Introduction to linear logic and ludics, Part II][curien], §1, Definition 1.8,
@@ -57,9 +57,9 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `ParsingStage.mem_partOf_boxes`, `Switching.mem_partOf_blocks` (from `StageSteps`).
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.ProofNets
 
-open TranscendentalSyntax
+open TranscendentalSyntax.Graphs
 
 universe u v
 
@@ -315,4 +315,4 @@ theorem IsProofNet.proofLinking {Atom : Type v} {atom : Sym → Atom} {s : Sym �
     ProofLinking atom s false [F] L :=
   ParsingStage.proofLinking_of_le _ le_rfl h.parsingStage
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets

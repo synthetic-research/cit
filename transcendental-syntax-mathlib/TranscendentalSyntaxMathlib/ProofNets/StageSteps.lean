@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ParsingStages
+import TranscendentalSyntaxMathlib.ProofNets.ParsingStages
 
 /-!
 # The steps keep parsing stages
@@ -43,9 +43,9 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `incidence_edges`, `incidence_ends`, `ParsingStage` (from `ParsingStages`).
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.ProofNets
 
-open TranscendentalSyntax
+open TranscendentalSyntax.Graphs
 
 universe u v
 
@@ -525,4 +525,4 @@ theorem parStep (hσ : ParsingStage atom s F L S μ B link) (h : Formula.ParStep
 
 end ParsingStage
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets

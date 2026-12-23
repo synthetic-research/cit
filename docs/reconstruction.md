@@ -326,4 +326,9 @@ The rebuild left seven directories: `Terms`, `Interactions`, `Execution`, `Compo
 
 A module may import only from its own folder and from the folders that its folder reaches by the permitted edges listed in `.github/scripts/check_import_boundary.py`.
 
+The second package, `transcendental-syntax-mathlib/`, lists its folders in the Layout section of its README, and their permitted edges in `PACKAGE_FOLDERS` of the same script. On 23 December 2026 its graph and proof-net modules left `Lists/AtOne/Logic/` for two folders of their own, with no statement changed but the names:
+- `Graphs/` (multigraphs, walks, forests, splitting vertices and the cherry lemma) imports only Mathlib, and its declarations moved from the namespace `Contraction.AtOne` to `TranscendentalSyntax.Graphs`;
+- `ProofNets/` (formulas, switchings, linkings, proof nets, sequentialization and mix nets) imports `Graphs/` and the core module `Interactions/Sign`, and its declarations moved to `TranscendentalSyntax.ProofNets`;
+- `Lists/AtOne/Logic/ProofNets.lean`, which gives the series of a linking and proves that proof nets are uniform, became `Lists/AtOne/Logic/UniformProofs.lean`.
+
 There is one library, `TranscendentalSyntax`. The old modules outside these directories, `Calibration` and `Experiments` are at the archive tag `pre-reconstruction`.

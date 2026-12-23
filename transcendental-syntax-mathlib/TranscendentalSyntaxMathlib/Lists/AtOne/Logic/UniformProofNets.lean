@@ -1,7 +1,7 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.MixNets
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ParInversion
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Sequentialization
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformNets
+import TranscendentalSyntaxMathlib.ProofNets.MixNets
+import TranscendentalSyntaxMathlib.ProofNets.ParInversion
+import TranscendentalSyntaxMathlib.ProofNets.Sequentialization
 
 /-!
 # Proof nets and uniform points
@@ -9,9 +9,9 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformNets
 The consequences of sequentialization (`IsProofNet.proofLinking` in `Sequentialization`) for the
 semantics of Paper III (Logic) at main 5b57eef5. With the soundness half in `UniformNets`
 (`isProofNet_of_proofLinking`), the proof nets of a formula with distinct leaves are the linkings of
-its proofs without mix, and the results of `ProofNets` and `UniformNets` on the linkings of proofs
-hold for all proof nets. With Fleury and Retoré's theorem (`IsMixNet.proofLinking` in `MixNets`),
-Lemma 5.3 holds for mix nets too.
+its proofs without mix, and the results of `UniformProofs` and `UniformNets` on the linkings of
+proofs hold for all proof nets. With Fleury and Retoré's theorem (`IsMixNet.proofLinking` in
+`MixNets`), Lemma 5.3 holds for mix nets too.
 
 * **Danos and Regnier's theorem without mix** (`isProofNet_iff_proofLinking`,
   `proofLinking_and_not_isProofNet`), which the paper cites in Section 5, the paragraph
@@ -21,8 +21,8 @@ Lemma 5.3 holds for mix nets too.
   `((j ⊗ j) ⅋ i) ⅋ i` whose linking `{(i, j)}` is not a proof net.
 * **Proof nets and mix nets are uniform** (`IsProofNet.linkingSeries_mem_uniformPoints`,
   `IsMixNet.linkingSeries_mem_uniformPoints`): Lemma 5.3 (LOG-048) for proof nets, at every focus
-  and for every class of interpretations by tight types; `ProofNets` proves it for the linkings of
-  proofs. The lemma's clause for mix nets (Paper III (Logic) at main 1bc4e5e9), at every focus
+  and for every class of interpretations by tight types; `UniformProofs` proves it for the linkings
+  of proofs. The lemma's clause for mix nets (Paper III (Logic) at main 1bc4e5e9), at every focus
   that accepts sums, follows from Fleury and Retoré's theorem (`IsMixNet.proofLinking` in
   `MixNets`), for tight types as well. `Foci` applies it at `F_fin`, `F_GoI` and `F_set`, which
   accept sums.
@@ -62,9 +62,9 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 `Sequent.DistinctLeaves.perm`, `IsLinking`, `IsMixNet` (from `Linkings`); `Sequent.par`,
 `Sequent.distinctLeaves_par`, `ProofLinking.sequentPar_iff`, `ProofLinking.exchange_iff` (from
 `ParInversion`); `AcceptsSums`, `linkingSeries`, `linkingSeries_mem_uniformPoints` (from
-`ProofNets`); `IsProofNet.proofLinking` (from `Sequentialization`); `IsMixNet.proofLinking` (from
-`MixNets`); `isProofNet_of_proofLinking`, `isProofNet_tight`, `isProofNet_twoInterpretations` (from
-`UniformNets`); `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints`,
+`UniformProofs`); `IsProofNet.proofLinking` (from `Sequentialization`); `IsMixNet.proofLinking`
+(from `MixNets`); `isProofNet_of_proofLinking`, `isProofNet_tight`, `isProofNet_twoInterpretations`
+(from `UniformNets`); `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints`,
 `points_leaf_pos`, `points_leaf_neg` (from `Interpretations`); `subset_closureOn`,
 `Series.liesOn_zero` (from `InterfacePolars`); `Series.relabel` (from `AtOne.Relabelling`);
 `Formula.points` (from `BlockTests`); `RecAccepts` (from `AtomTests`); `shapeInterpretation`,
@@ -75,7 +75,7 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 
 universe u v
 
@@ -115,10 +115,11 @@ theorem proofLinking_and_not_isProofNet {atom : Sym → Atom} {s : Sym → Sign}
 proof nets, tight types and every focus: the series of a proof net of `F` is a uniform point of
 `F` for every class of interpretations by tight types. `linkingSeries_mem_uniformPoints` proves
 it for the linking of a proof; sequentialization gives the proof. -/
-theorem IsProofNet.linkingSeries_mem_uniformPoints {q : Series Sym → Prop} {o : Sym}
-    {atom : Sym → Atom} {s : Sym → Sign} {C : Set (Interpretation Atom Sym)}
-    (hC : C ⊆ tightInterpretations o) {F : Formula Sym} {L : Finset (Sym × Sym)}
-    (h : IsProofNet atom s F L) : linkingSeries L ∈ uniformPoints q o atom s C F :=
+theorem _root_.TranscendentalSyntax.ProofNets.IsProofNet.linkingSeries_mem_uniformPoints
+    {q : Series Sym → Prop} {o : Sym} {atom : Sym → Atom} {s : Sym → Sign}
+    {C : Set (Interpretation Atom Sym)} (hC : C ⊆ tightInterpretations o) {F : Formula Sym}
+    {L : Finset (Sym × Sym)} (h : IsProofNet atom s F L) :
+    linkingSeries L ∈ uniformPoints q o atom s C F :=
   Contraction.AtOne.linkingSeries_mem_uniformPoints (mix := false) (fun h => nomatch h) hC h.1
     h.proofLinking
 
@@ -131,10 +132,11 @@ is stated here for tight types, where the paper states it for interval types, he
 types. That `F_fin`, `F_GoI` and `F_set` accept sums, as the paper notes, is proved in `Foci`
 (`finAccepts_acceptsSums`, `goiAccepts_acceptsSums`, `setAccepts_acceptsSums`), with this lemma
 at each of them. -/
-theorem IsMixNet.linkingSeries_mem_uniformPoints {q : Series Sym → Prop} {o : Sym}
-    {atom : Sym → Atom} {s : Sym → Sign} {C : Set (Interpretation Atom Sym)} (hq : AcceptsSums q)
-    (hC : C ⊆ tightInterpretations o) {F : Formula Sym} {L : Finset (Sym × Sym)}
-    (h : IsMixNet atom s F L) : linkingSeries L ∈ uniformPoints q o atom s C F :=
+theorem _root_.TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints
+    {q : Series Sym → Prop} {o : Sym} {atom : Sym → Atom} {s : Sym → Sign}
+    {C : Set (Interpretation Atom Sym)} (hq : AcceptsSums q) (hC : C ⊆ tightInterpretations o)
+    {F : Formula Sym} {L : Finset (Sym × Sym)} (h : IsMixNet atom s F L) :
+    linkingSeries L ∈ uniformPoints q o atom s C F :=
   Contraction.AtOne.linkingSeries_mem_uniformPoints (mix := true) (fun _ => hq) hC h.1
     h.proofLinking
 
@@ -198,9 +200,9 @@ interpretations", label `proofs:cor:rec-count`, being placed in Paper III (Logic
 the direction that sequentialization gives): the series of a proof net of `F` is a point of `F`
 at `F_rec` in the free interpretation, by `A_y` at every atom, and in `A_#^d` with the spare
 clause, as both interpretations are by tight types. No hypothesis on `d` and `b` is needed. -/
-theorem IsProofNet.mem_points_twoInterpretations {m n o : Sym} {atom : Sym → Atom}
-    {s : Sym → Sign} {F : Formula Sym} {L : Finset (Sym × Sym)} (h : IsProofNet atom s F L)
-    (y : ℕ) (d : Atom → Term Sym) (b : Term Sym) :
+theorem _root_.TranscendentalSyntax.ProofNets.IsProofNet.mem_points_twoInterpretations
+    {m n o : Sym} {atom : Sym → Atom} {s : Sym → Sign} {F : Formula Sym} {L : Finset (Sym × Sym)}
+    (h : IsProofNet atom s F L) (y : ℕ) (d : Atom → Term Sym) (b : Term Sym) :
     linkingSeries L ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s
         (shapeInterpretation m o (fun _ => .pos) (fun _ => {[.var y]}))) ∧
       linkingSeries L ∈ F.points (RecAccepts m) s (leafGenerators (RecAccepts m) o atom s

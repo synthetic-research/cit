@@ -1,8 +1,8 @@
 import Mathlib.Data.Finset.Sum
 import Mathlib.Data.Finset.Union
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.FormulaSteps
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Multigraphs
+import TranscendentalSyntaxMathlib.Graphs.Multigraphs
+import TranscendentalSyntaxMathlib.ProofNets.FormulaSteps
+import TranscendentalSyntaxMathlib.ProofNets.Linkings
 
 /-!
 # Parsing stages of a proof net
@@ -43,9 +43,9 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `Multigraph.eraseEdge_ends`, `Multigraph.IsTree`, `Multigraph.IsTree.card` (from `Multigraphs`).
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.ProofNets
 
-open TranscendentalSyntax
+open TranscendentalSyntax.Graphs
 
 universe u v
 
@@ -412,4 +412,4 @@ theorem ParsingStage.proofLinking {F : Formula Sym} {L : Finset (Sym × Sym)} {r
   rw [hlr] at hp
   exact hp
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets

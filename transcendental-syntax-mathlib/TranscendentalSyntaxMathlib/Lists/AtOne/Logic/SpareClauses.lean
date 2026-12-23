@@ -114,7 +114,7 @@ Core declarations used: `Interaction.capped_accepted`, `Interaction.exists_linke
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax CategoryTheory MonoidalCategory
+open TranscendentalSyntax TranscendentalSyntax.ProofNets CategoryTheory MonoidalCategory
 open scoped ENNReal
 
 universe u v

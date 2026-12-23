@@ -57,7 +57,7 @@ Package declarations used: `ChoiceHypotheses`, `IsChoiceOf`, `IsChoiceOf.exists_
 
 namespace Contraction
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 
 universe u v
 

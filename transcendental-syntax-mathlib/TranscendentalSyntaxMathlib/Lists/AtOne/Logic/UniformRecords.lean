@@ -56,7 +56,7 @@ Package declarations used: `Series.relabel`, `Configuration.relabel`, `Configura
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped Pointwise
 
 universe u v

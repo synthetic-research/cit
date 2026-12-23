@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Identity
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Interpretations
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Linkings
+import TranscendentalSyntaxMathlib.ProofNets.Linkings
 
 /-!
 # Proof nets are uniform
@@ -9,8 +9,8 @@ Paper III (Logic) at main 1bc4e5e9, Section 5, before Section 5.1: the series of
 the paragraph "Formulas and proofs", and Lemma 5.3 (LOG-048, proof nets are uniform) for tight
 types, read on the series at 1 in one set of symbols, at any focus. The linkings themselves, the
 correctness criterion and the linkings given by proofs, from the same paragraph, are
-combinatorial: they are in `Linkings.lean`, beside the switchings (`IsLinking`, `IsProofNet`,
-`IsMixNet`, `ProofLinking`, `ProofLinking.isLinking`).
+combinatorial: they are in `ProofNets/Linkings.lean`, beside the switchings (`IsLinking`,
+`IsProofNet`, `IsMixNet`, `ProofLinking`, `ProofLinking.isLinking`).
 
 * **The series of a linking** (`pairWire`, `linkingSeries`): the sum of the wires
   `[i^+(y), j^-(y)]` of its pairs.
@@ -45,7 +45,7 @@ Core declarations used: `Sign`, `Item`, `Literal`, `Term`. Package declarations 
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open scoped Pointwise
 
 universe u v
@@ -100,44 +100,48 @@ variable {Atom : Type v}
 
 /-! ## The type of a sequent -/
 
-namespace Sequent
+section Sequent
+
+open TranscendentalSyntax.ProofNets.Sequent
 
 variable (q : Series Sym → Prop) (s : Sym → Sign) (V : Sym → Set (Series Sym))
 
 /-- The tests of a sequent, the par of its formulas: the sums of a test of each formula. -/
-def tests : List (Formula Sym) → Set (Series Sym)
+def _root_.TranscendentalSyntax.ProofNets.Sequent.tests : List (Formula Sym) → Set (Series Sym)
   | [] => 0
   | G :: Γ => G.tests q s V + tests Γ
 
 /-- The points of a sequent: the polar of its tests, on its leaves. -/
-def points (Γ : List (Formula Sym)) : Set (Series Sym) :=
+def _root_.TranscendentalSyntax.ProofNets.Sequent.points (Γ : List (Formula Sym)) :
+    Set (Series Sym) :=
   polarOn q s ↑(leaves Γ) (tests q s V Γ)
 
-@[simp] theorem tests_nil : tests q s V [] = 0 := rfl
+@[simp] theorem _root_.TranscendentalSyntax.ProofNets.Sequent.tests_nil : tests q s V [] = 0 := rfl
 
-@[simp] theorem tests_cons (G : Formula Sym) (Γ : List (Formula Sym)) :
-    tests q s V (G :: Γ) = G.tests q s V + tests q s V Γ := rfl
+@[simp] theorem _root_.TranscendentalSyntax.ProofNets.Sequent.tests_cons (G : Formula Sym)
+    (Γ : List (Formula Sym)) : tests q s V (G :: Γ) = G.tests q s V + tests q s V Γ := rfl
 
-theorem tests_append : ∀ (Γ Δ : List (Formula Sym)),
-    tests q s V (Γ ++ Δ) = tests q s V Γ + tests q s V Δ
+theorem _root_.TranscendentalSyntax.ProofNets.Sequent.tests_append :
+    ∀ (Γ Δ : List (Formula Sym)), tests q s V (Γ ++ Δ) = tests q s V Γ + tests q s V Δ
   | [], Δ => by simp
   | G :: Γ, Δ => by simp [tests_append Γ Δ, add_assoc]
 
-theorem tests_perm {Γ Δ : List (Formula Sym)} (h : Γ.Perm Δ) :
-    tests q s V Γ = tests q s V Δ := by
+theorem _root_.TranscendentalSyntax.ProofNets.Sequent.tests_perm {Γ Δ : List (Formula Sym)}
+    (h : Γ.Perm Δ) : tests q s V Γ = tests q s V Δ := by
   induction h with
   | nil => rfl
   | cons G _ ih => simp [ih]
   | swap G H Γ => simp [add_left_comm]
   | trans _ _ ih ih' => exact ih.trans ih'
 
-theorem points_perm {Γ Δ : List (Formula Sym)} (h : Γ.Perm Δ) :
-    points q s V Γ = points q s V Δ := by
+theorem _root_.TranscendentalSyntax.ProofNets.Sequent.points_perm {Γ Δ : List (Formula Sym)}
+    (h : Γ.Perm Δ) : points q s V Γ = points q s V Δ := by
   rw [points, points, leaves_perm h, tests_perm q s V h]
 
 variable {q s V}
 
-theorem liesOn_of_mem_tests : ∀ {Γ : List (Formula Sym)} {x : Series Sym},
+theorem _root_.TranscendentalSyntax.ProofNets.Sequent.liesOn_of_mem_tests :
+    ∀ {Γ : List (Formula Sym)} {x : Series Sym},
     x ∈ tests q s V Γ → x.LiesOn (signedOn (flipSigns s) ↑(leaves Γ))
   | [], x, hx => by
     rw [tests_nil, Set.mem_zero] at hx
@@ -153,7 +157,8 @@ theorem liesOn_of_mem_tests : ∀ {Γ : List (Formula Sym)} {x : Series Sym},
       exact Set.subset_union_right
 
 /-- The points of a sequent of one formula are those of the formula. -/
-theorem points_singleton (F : Formula Sym) : points q s V [F] = F.points q s V := by
+theorem _root_.TranscendentalSyntax.ProofNets.Sequent.points_singleton (F : Formula Sym) :
+    points q s V [F] = F.points q s V := by
   rw [points, leaves_cons, leaves_nil, Finset.union_empty, tests_cons, tests_nil, add_zero,
     Formula.points_eq_polarOn]
 
@@ -277,7 +282,8 @@ variable {q : Series Sym → Prop} {atom : Sym → Atom} {s : Sym → Sign} {mix
 1bc4e5e9, Lemma 5.3 (LOG-048), the induction of its proof), for any generators at the leaves in
 which each axiom gives a point: by the par, tensor and mix rules on types, the last if the focus
 accepts sums. -/
-theorem ProofLinking.linkingSeries_mem_points (hq : mix = true → AcceptsSums q)
+theorem _root_.TranscendentalSyntax.ProofNets.ProofLinking.linkingSeries_mem_points
+    (hq : mix = true → AcceptsSums q)
     (hax : ∀ i j : Sym, s i = .pos → s j = .neg → atom i = atom j → i ≠ j →
       linkingSeries {(i, j)} ∈ Sequent.points q s V [.leaf j, .leaf i])
     {Γ : List (Formula Sym)} {L : Finset (Sym × Sym)} (h : ProofLinking atom s mix Γ L)
@@ -443,11 +449,12 @@ at every focus, for the linkings given by proofs: the series of the linking of a
 formula is a uniform point of it for every class of interpretations by tight types; with the
 mix rule, if the focus accepts sums. In `UniformNets.lean`, this lemma gives the soundness half
 of Danos and Regnier's theorem (`isProofNet_of_proofLinking`). For a proof net, the required
-proof without mix is supplied by `IsProofNet.proofLinking` in `Sequentialization.lean`, and
-`IsProofNet.linkingSeries_mem_uniformPoints` in `UniformProofNets.lean` states the lemma for
-proof nets. For a mix net, Fleury and Retoré's theorem (`IsMixNet.proofLinking` in `MixNets.lean`,
-from the cherry lemma) supplies the proof with mix, and `IsMixNet.linkingSeries_mem_uniformPoints`
-in `UniformProofNets.lean` states the lemma for mix nets. -/
+proof without mix is supplied by `IsProofNet.proofLinking` in `ProofNets/Sequentialization.lean`,
+and `IsProofNet.linkingSeries_mem_uniformPoints` in `UniformProofNets.lean` states the lemma for
+proof nets. For a mix net, Fleury and Retoré's theorem (`IsMixNet.proofLinking` in
+`ProofNets/MixNets.lean`, from the cherry lemma) supplies the proof with mix, and
+`IsMixNet.linkingSeries_mem_uniformPoints` in `UniformProofNets.lean` states the lemma for mix
+nets. -/
 theorem linkingSeries_mem_uniformPoints {mix : Bool} (hq : mix = true → AcceptsSums q)
     {C : Set (Interpretation Atom Sym)} (hC : C ⊆ tightInterpretations o) {F : Formula Sym}
     (hF : F.DistinctLeaves) {L : Finset (Sym × Sym)} (hL : ProofLinking atom s mix [F] L) :

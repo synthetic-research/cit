@@ -15,7 +15,7 @@ Mathlib's `SimpleGraph` has trees and their edge count, but there two edges with
 are one edge; Mathlib's multigraphs (`Graph`) have bridges, but no paths, trees or edge counts
 yet.
 
-The proof of sequentialization in `Sequentialization.lean` uses these tree operations.
+The proof of sequentialization in `ProofNets/Sequentialization.lean` uses these tree operations.
 It gives a proof without mix for every proof net (`IsProofNet.proofLinking`). This is the
 direction of Danos and Regnier's theorem used to pass from proof nets to points in the
 corollary "Two interpretations" (Paper III, Section 5.6, label `proofs:cor:rec-count`).
@@ -47,7 +47,7 @@ Each operation comes with simp lemmas for its vertices, edges and ends
 (`Multigraph.eraseEdge_ends` and the like). No core or package declarations are used.
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.Graphs
 
 universe u v w
 
@@ -521,4 +521,4 @@ theorem not_isTree_parallelEdges :
 
 end Multigraph
 
-end Contraction.AtOne
+end TranscendentalSyntax.Graphs

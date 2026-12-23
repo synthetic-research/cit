@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Multigraphs
+import TranscendentalSyntaxMathlib.Graphs.Multigraphs
 
 /-!
 # Walks, paths and cycles, and their cusps
@@ -47,7 +47,7 @@ Package declarations used: `Multigraph`, `Multigraph.Joins`, `Multigraph.Joined`
 `Multigraphs`). No core declarations are used.
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.Graphs
 
 universe u v w
 
@@ -665,4 +665,4 @@ end Cusps
 
 end Multigraph
 
-end Contraction.AtOne
+end TranscendentalSyntax.Graphs

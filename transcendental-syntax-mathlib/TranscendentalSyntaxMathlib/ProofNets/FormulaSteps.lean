@@ -1,5 +1,5 @@
 import Mathlib.Data.Finset.Card
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Switchings
+import TranscendentalSyntaxMathlib.ProofNets.Switchings
 
 /-!
 # Steps on formulas
@@ -51,7 +51,7 @@ Package declarations used: `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`
 (from `Switchings`).
 -/
 
-namespace Contraction.AtOne
+namespace TranscendentalSyntax.ProofNets
 
 universe u
 
@@ -635,4 +635,4 @@ end ParStep
 end Formula
 
 
-end Contraction.AtOne
+end TranscendentalSyntax.ProofNets
