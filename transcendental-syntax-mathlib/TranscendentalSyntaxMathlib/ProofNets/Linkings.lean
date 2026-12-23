@@ -27,13 +27,16 @@ series of a linking and proves the lemma.
   across formulas.
 * **Proofs** (`ProofLinking`): the linkings given by the axioms of proofs of a sequent, with the
   rules axiom, par, tensor, exchange and, where allowed, mix; with distinct leaves they are
-  linkings of the leaves of the conclusion (`ProofLinking.isLinking`). For proofs without mix,
-  `Lists/AtOne/Logic/UniformNets.lean` proves soundness from the semantics
+  linkings of the leaves of the conclusion (`ProofLinking.isLinking`). `NetsOfProofs.lean` proves,
+  by induction on the proof, that the linking of a proof without mix is a proof net and that of a
+  proof with mix a mix net (`ProofLinking.isProofNet`, `ProofLinking.isMixNet`);
+  `Lists/AtOne/Logic/UniformNets.lean` also proves the first from the semantics
   (`isProofNet_of_proofLinking`).
   Conversely, `Sequentialization.lean` constructs a proof with the given linking
   (`IsProofNet.proofLinking`). Fleury and Retoré's theorem for mix nets is
   `IsMixNet.proofLinking` in `MixNets.lean`, proved there from the cherry lemma (`cherryLemma` in
-  `Graphs/FlippableCherries.lean`).
+  `Graphs/FlippableCherries.lean`). `NetsOfProofs.lean` states both theorems as equivalences
+  (`isProofNet_iff_proofLinking`, `isMixNet_iff_proofLinking`).
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching`, `Switching.blocks` (from `Switchings`).

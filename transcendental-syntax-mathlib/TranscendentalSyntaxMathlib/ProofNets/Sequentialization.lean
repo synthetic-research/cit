@@ -8,9 +8,10 @@ of a proof without mix (`IsProofNet.proofLinking`). Paper III (Logic) at main 01
 theorem in Section 5, in the paragraph "Formulas and proofs" before Section 5.1, with the
 definition of proof nets (label `def:nets`), and uses it in the proof of Lemma 5.3 (LOG-048, proof
 nets are uniform). The other direction, that the linking of a proof without mix is a proof net,
-is `isProofNet_of_proofLinking` in `UniformNets`, which this module does not import. Fleury and
-Retoré's theorem, for mix nets, is `IsMixNet.proofLinking` in `MixNets.lean`, proved there from
-the cherry lemma (`cherryLemma` in `Graphs/FlippableCherries.lean`).
+is `ProofLinking.isProofNet` in `NetsOfProofs.lean`, which states the theorem as an equivalence
+(`isProofNet_iff_proofLinking`). Fleury and Retoré's theorem, for mix nets, is
+`IsMixNet.proofLinking` in `MixNets.lean`, proved there from the cherry lemma (`cherryLemma` in
+`Graphs/FlippableCherries.lean`).
 
 The proof uses Danos's parsing criterion, presented as a parsing procedure by Guerrini.
 See P.-L. Curien, [Introduction to linear logic and ludics, Part II][curien], §1, Definition 1.8,

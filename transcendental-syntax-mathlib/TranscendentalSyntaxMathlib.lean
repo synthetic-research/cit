@@ -102,6 +102,7 @@ import TranscendentalSyntaxMathlib.ProofNets.FormulaSteps
 import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.ProofNets.MixCounts
 import TranscendentalSyntaxMathlib.ProofNets.MixNets
+import TranscendentalSyntaxMathlib.ProofNets.NetsOfProofs
 import TranscendentalSyntaxMathlib.ProofNets.NodeGraphs
 import TranscendentalSyntaxMathlib.ProofNets.ParInversion
 import TranscendentalSyntaxMathlib.ProofNets.ParsingStages
