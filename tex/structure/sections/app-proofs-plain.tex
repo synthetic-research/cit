@@ -653,17 +653,22 @@ substitution with $e''_i[\sigma] = e_i$ for every $i$, which exists by
   M_C := [h_C^-(\bar x[\sigma])].
 \end{leftdisplay}
 For any other labelled list $C$, let $V_C$ be the plain list of its values.
+A gadget is built index by index: in a skeletal presentation, $C$ stands
+for the labelled list at one index, and a list at several indices gives
+one gadget for each, with distinct symbols.
 
 \begin{proposition}[The gadget]\label{prop:gadget}
 Let $X$ be a programme with a ground requirement and a skeletal
 presentation whose groups are trivial, with labelled lists $L$, and $S$ a
 set of expressions such that the labels of $X$ and $S$ together present
 $\Req(X)$ (Theorem~\ref{thm:ground-instances}(4)). Let $\Gad(X)$ be the
-plain programme of $\Stub(S)$ and of the following lists: for each labelled
-list $C$ of $L$ whose values are not all renamings of their labels, $N_C$
-and $M_C$, with a symbol $h_C$, different for different $C$; for every
-other labelled list $C$ of $L$, $V_C$; the symbols $h_C$ and the symbol
-$g$ of the stubs are distinct and fresh for $X$ and for $S$. Then, for
+plain programme of $\Stub(S)$ and of the following lists, built index by
+index: for each index whose labelled list $C$ has values that are not all
+renamings of their labels, $N_C$ and $M_C$, with a symbol $h_C$ of that
+index, different for different indices, even when their lists are equal;
+for every other index, with the labelled list $C$, $V_C$; the symbols
+$h_C$ and the symbol $g$ of the stubs are distinct and fresh for $X$ and
+for $S$. Then, for
 every programme $W$ free of the symbols $h_C$ and $g$, there is a bijection
 \begin{leftdisplay}
 &\pz \Int_{\Sym}(X + W) \longrightarrow \pz \Int_{\Sym}(\Gad(X) + W)
@@ -760,9 +765,11 @@ $S := \emptyset$. Then
 &X \cxs{H} Y \iff \Res\bigl((X + T)_{\Sym}\bigr) = \Res\bigl((Y +
   T)_{\Sym}\bigr) \text{ for every plain context } T.
 \end{leftdisplay}
-Likewise, $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts for
-every context $W$ for $H$ whose groups are trivial exactly when they have
-the same counts for every plain context $W$.
+If there is, besides, for every such $W$ whose groups are trivial, one
+more such symbol, then likewise $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have
+the same counts, refined by degree, for every context $W$ for $H$ whose
+groups are trivial exactly when they have the same counts, refined by
+degree, for every plain context $W$.
 \end{corollary}
 % status: by hand, proof in the paper
 
@@ -770,8 +777,8 @@ the same counts for every plain context $W$.
 Plain contexts are contexts with trivial groups, which gives one direction
 of each statement. Conversely, let $W$ be a context for $H$. The classes of
 $(X + W)_{\Sym}$ are those of $(X + W^\circ)_{\Sym}$ whose residual has no
-label in $\Req(W)$, with the same residuals and groups, and likewise for
-$Y$ (Section~\ref{staging:context-requirement}); $W^\circ$ is a context for
+label in $\Req(W)$, with the same residuals, groups and degrees, and
+likewise for $Y$ (Section~\ref{staging:context-requirement}); $W^\circ$ is a context for
 $H$, with the groups of $W$. So we may take $W = W^\circ$, whose
 requirement its labels present. Sums and
 execution respect equivalence over $\Rc$ (Lemma~\ref{lem:A2}), so we may
@@ -780,7 +787,7 @@ W^\flat$ then have the same objects and labelled lists, so the interactions over
 conditions and with the same residuals; only their isomorphisms differ. So
 $\Res((X + W)_{\Sym}) = \Res((X + W^\flat)_{\Sym})$, and likewise for $Y$;
 and $W^\flat$, which has the requirement of $W$, is a context for $H$ with
-trivial groups. For counts, $W = W^\flat$ by hypothesis. Build
+trivial groups. Build
 $\Gad(W^\flat)$, with $S := \emptyset$, as the labels of $W^\flat$ present
 its requirement, and with symbols outside $H$ fresh for $X$, for $Y$ and
 for $W$. The literals of $\Gad(W^\flat)$ are renamings of labels of $W$,
@@ -792,8 +799,46 @@ sums commute (Theorem~\ref{thm:algebra}), the classes of $(X +
 W^\flat)_{\Sym}$ and of $(X + \Gad(W^\flat))_{\Sym}$ are in a bijection that
 keeps residuals up to variants, and so are those of $(Y + W^\flat)_{\Sym}$
 and of $(Y + \Gad(W^\flat))_{\Sym}$. The hypothesis at $T :=
-\Gad(W^\flat)$ therefore gives the conclusion at $W$: on sets for every
-context, and on counts when the groups of $W$ are trivial.
+\Gad(W^\flat)$ therefore gives the conclusion at $W$ on sets.
+
+For counts, $W = W^\flat$ by hypothesis, but $\Gad(W)$ does not keep
+degrees: a pair of instances of $N_C$ and $M_C$ has the degree $2$, and an
+instance of $V_C$ the degree $1$, while the instance of $C$ that they stand
+for has the degree of its index. Markers record these degrees. Let
+$\nu(1) := \nil$ and $\nu(n + 1) := (\nil, \nu(n))$, ground terms that
+differ for different $n$, and let $h_\sharp$ be the one more symbol. The
+\emph{marked gadget} $\Gad^\sharp(W)$ is $\Gad(W)$, with
+$S := \emptyset$, in which each list $N_C$ is followed by the constant
+$h_C$, and each list $V_C$ by the term $h_\sharp(\nu(n_C))$, with $n_C$ the
+degree of the index of $C$. These markers are terms: they are never linked,
+as links join literals, never required, as a requirement is a set of
+literals, and, being ground, they enter no equation. So the proof of
+Proposition~\ref{prop:gadget}, with $W$ in the role of $X$ and $X$ in that
+of $W$, applies to $\Gad^\sharp(W)$: with $S = \emptyset$ the programme
+$Y$ of that proof, built with the marked lists, is $\Gad^\sharp(W)$
+itself, and Theorem~\ref{thm:stubs} is not needed; pairing, merging, solvability and
+completeness do not read the markers, and merging drops them with the
+literals on the $h_C$; and isomorphisms, which keep the index of each
+instance of $\Gad^\sharp(W)$, carry each marker to itself. So the classes of
+$(X + W)_{\Sym}$ over a labelled list $R$ correspond one to one to the
+classes of $(X + \Gad^\sharp(W))_{\Sym}$ whose residual is a variant of $R$
+followed by markers. These markers are one constant $h_C$ for each instance
+of an index with the list $N_C$, and one term $h_\sharp(\nu(n))$ for each
+instance of an index of degree $n$ with the list $V_C$; they determine the
+numbers $k_C$ and $l_n$ of these instances, as $h_\sharp$ and the $h_C$
+occur in no value or label of $X$ or of $W$, $\nu$ is injective, and a
+morphism of $\Rc$ carries a ground value to itself. A class with these
+numbers has, beside $W$, the degree of the corresponding class beside
+$\Gad^\sharp(W)$ plus
+\begin{leftdisplay}
+  s(k, l) := \sum_C k_C (n_C - 2) + \sum_n l_n (n - 1).
+\end{leftdisplay}
+So the number of classes of $(X + W)_{\Sym}$ of degree $d$ over $R$ is the
+sum, over the families $(k, l)$, of the numbers of classes of
+$(X + \Gad^\sharp(W))_{\Sym}$ of degree $d - s(k, l)$ over $R$ followed by
+the markers of $(k, l)$, and likewise for $Y$. The literals of
+$\Gad^\sharp(W)$ are those of $\Gad(W)$, so it is a plain context, and the
+hypothesis at $T := \Gad^\sharp(W)$ equates the terms, hence the sums.
 \end{proof}
 
 A context with groups identifies interactions that its gadget, a plain
@@ -919,34 +964,94 @@ Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $\gamma$ a
 completion. Let $W$ be a context for $H$ whose framed images are
 semiregular, and suppose that there are symbols outside $H$, fresh for $X$,
 for $Y$ and for $W$, as many as the block gadgets of $W$ need. If
-$(X + T)^\gamma_{\Sym}$ and $(Y + T)^\gamma_{\Sym}$ have the same counts for
-every context $T$ for $H$ whose groups are trivial, then so do
-$(X + W)^\gamma_{\Sym}$ and $(Y + W)^\gamma_{\Sym}$. Under structural
-maximality, with enough fresh symbols for Corollary~\ref{cor:plain-contexts}
-as well, plain contexts $T$ suffice; under completeness they suffice when
-the lists of $W$ are labelled by themselves.
+$(X + T)^\gamma_{\Sym}$ and $(Y + T)^\gamma_{\Sym}$ have the same counts,
+refined by degree, for every context $T$ for $H$ whose groups are trivial,
+then so do $(X + W)^\gamma_{\Sym}$ and $(Y + W)^\gamma_{\Sym}$. Under
+structural maximality, with enough fresh symbols for the counts of
+Corollary~\ref{cor:plain-contexts} as well, plain contexts $T$ suffice;
+under completeness they suffice when the lists of $W$ are labelled by
+themselves and, besides, every index of $W$ whose framed image is trivial
+has the degree $1$ or there is one more fresh symbol
+(Proposition~\ref{plain:prop-plain-complete}).
 \end{corollary}
 % status: by hand, proof in the paper
 
 \begin{proof}
 Take $W$ on a skeletal presentation (Lemma~\ref{lem:A2}). The kernels of
-the actions on the positions change no class, so we may take trivial the
-groups of the indices whose framed image is trivial, and let $J$ be the
-set of the others. The programme $W'$ of
+the actions on the positions change no class and no degree, so we may take
+trivial the groups of the indices whose framed image is trivial, and let
+$J$ be the set of the others. The programme $W'$ of
 Proposition~\ref{plain:prop-semiregular-contexts}, built with symbols
 outside $H$ fresh for $X$, for $Y$ and for $W$, has trivial groups, and
 it is a context for $H$, as its new literals are on these symbols. A
-residual of $X + W$ or of $Y + W$ contains none of them, so, by the
-proposition, the number of classes of $(X + W)^\gamma_{\Sym}$ over a list
-$R$ is the sum, over the families $(n_j)_j$, of the numbers of classes of
-$(X + W')^\gamma_{\Sym}$ over $R$ followed by the blocks, and likewise for
-$Y$; the terms agree by hypothesis, hence the sums. Under structural
-maximality, Corollary~\ref{cor:plain-contexts} gives the hypothesis from
-plain contexts. Under completeness every literal is required, whatever the
-requirements, and the counts do not read weights or degrees; when the lists
-of $W$ are labelled by themselves, so are those of $W'$, which then has the
-accepted interactions, isomorphisms and residuals of the plain programme
-of its lists.
+residual of $X + W$ or of $Y + W$ contains none of them, and the blocks of
+a residual beside $W'$ give the family $(n_j)_j$, as each $j \in J$ has
+symbols of its own. The correspondence of the proposition changes the
+degree by $|G_j| - n(j)$ for each instance of $j$. So the number of classes
+of $(X + W)^\gamma_{\Sym}$ of degree $d$ over a list $R$ is the sum, over
+the families $(n_j)_j$, of the numbers of classes of
+$(X + W')^\gamma_{\Sym}$ of degree $d + \sum_j n_j (|G_j| - n(j))$ over $R$
+followed by the blocks, and likewise for $Y$; the terms agree by
+hypothesis, hence the sums. Under structural maximality,
+Corollary~\ref{cor:plain-contexts} gives the hypothesis from plain
+contexts. Under completeness, Proposition~\ref{plain:prop-plain-complete}
+gives the conclusion from plain contexts under its conditions.
+\end{proof}
+
+Under completeness the counts do not read weights, but, refined by degree,
+they read degrees, which a plain context gives as $1$ to every clause; so
+plain contexts stand for $W'$ when its degrees are $1$, or when a marker
+records them.
+
+\begin{proposition}[Plain contexts under completeness]%
+\label{plain:prop-plain-complete}
+Let $H$ be a set of symbols, $X$ and $Y$ programmes, and $W$ a context for
+$H$ whose framed images are semiregular and whose lists are labelled by
+themselves, with symbols outside $H$, fresh for $X$, for $Y$ and for $W$,
+as many as the block gadgets of $W$ need. Suppose also that
+\begin{enumerate}
+\item[\textup{(a)}] every index of $W$ whose framed image is trivial has
+  the degree $1$, or
+\item[\textup{(b)}] there is one more symbol, fresh for $X$, for $Y$ and for
+  $W$, and distinct from those of the block gadgets.
+\end{enumerate}
+If $(X + T)^{\cp}_{\Sym}$ and $(Y + T)^{\cp}_{\Sym}$ have the same counts,
+refined by degree, for every plain context $T$ for $H$, then so do
+$(X + W)^{\cp}_{\Sym}$ and $(Y + W)^{\cp}_{\Sym}$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By the proof of Corollary~\ref{plain:cor-semiregular-contexts}, with
+$\gamma$ the completeness, it suffices that the counts, refined by degree,
+agree beside the programme $W'$ built there, which has trivial groups. Its
+lists are labelled by themselves: a block gadget has at each $o_l$ the
+label of $L_j$, which is the value, and its other expressions are labelled
+by themselves. Let $T$ be the plain programme of the lists of $W'$, each
+followed, under (b), by the term $h_\sharp(\nu(n'))$, with $h_\sharp$ the
+one more symbol, $n'$ the degree of its index in $W'$, and $\nu$ as in the
+proof of Corollary~\ref{cor:plain-contexts}. Under completeness every
+literal is required, whatever the requirements; the labels of $W'$ are its
+values, and so are those of $T$; and the markers are terms, which are never
+linked or required and enter no equation. So the interactions over
+$X + W'$ and over $X + T$ correspond one to one, an instance of $T$ having
+its marker besides, and corresponding interactions are accepted under the
+same conditions for completeness, have the same isomorphisms, which keep
+the index of each instance of $W'$ and of $T$, and the same residuals up
+to the markers. An
+instance of an index of degree $n'$ has the degree $n'$ beside $W'$ and
+$1$ beside $T$. Under (a) every $n'$ is $1$, as the block gadgets have the
+degree $1$, and $T$ has no marker, so the counts beside $W'$ and beside $T$
+agree degree by degree. Under (b) the markers of a class are one term
+$h_\sharp(\nu(n'))$ for each of its instances of degree $n'$, and they
+determine the numbers $l_{n'}$ of these instances, as $h_\sharp$ occurs in
+no value or label of $X$ or of $W'$ and $\nu$ is injective. So the number
+of classes of $(X + W')^{\cp}_{\Sym}$ of degree $d$ over a list $R$ is the
+sum, over the families $(l_{n'})_{n'}$, of the numbers of classes of
+$(X + T)^{\cp}_{\Sym}$ of degree $d - \sum_{n'} l_{n'} (n' - 1)$ over $R$
+followed by these markers, and likewise for $Y$. In both cases $T$ is a
+plain context for $H$, as its literals are those of $W'$, and the
+hypothesis at $T$ equates the terms, hence the sums.
 \end{proof}
 
 So contexts whose framed images are semiregular see no more than contexts

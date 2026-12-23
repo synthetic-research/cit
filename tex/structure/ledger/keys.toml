@@ -1010,3 +1010,6 @@ label = "lem:signs"
 
 [STR-326]
 label = "lem:one-link"
+
+[STR-359]
+label = "plain:prop-plain-complete"
