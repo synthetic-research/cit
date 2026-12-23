@@ -11268,7 +11268,8 @@
    "cited_by": [
     "copying:thm-unmixed",
     "copying:thm-positive-classes",
-    "copying:thm-positive-below-cone"
+    "copying:thm-positive-below-cone",
+    "copying:thm-unit-conclusion"
    ],
    "fingerprint": "1429060d1fa964fa",
    "proof_fingerprint": "e248735275534de3",
@@ -11602,7 +11603,7 @@
    "label": "copying:thm-unit-conclusion",
    "file": "sections/s7-copying.tex",
    "line": 2987,
-   "end_line": 3011,
+   "end_line": 3016,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11612,7 +11613,7 @@
     {
      "file": "sections/app-proofs-copying.tex",
      "line": 3424,
-     "end_line": 3553
+     "end_line": 3572
     }
    ],
    "cites": [
@@ -11627,16 +11628,17 @@
     "interfaces:lem-scalars",
     "interfaces:rules",
     "prop:compatible-maps",
-    "copying:ex-positive"
+    "copying:ex-positive",
+    "copying:lem-proof-selection"
    ],
    "cites_sections": [
     "copying:app-positive-below-cone",
     "copying:app-cone-lift"
    ],
    "cited_by": [],
-   "fingerprint": "67e1ff04c75b686b",
-   "proof_fingerprint": "44ea4d36618826c6",
-   "statement": "Fix a focus that accepts some scalar, and a lift to \\compat\\ types. Let\n$\\Gamma$ and $E$ be positive, and $H := {!E} \\multimap 1$.\n\\begin{enumerate}\n\\item Any two uniform maps of $\\Gamma, H \\vdash 1$ are point-equal in\n  every interpretation. If $\\Gamma \\vdash {!E}$ has a proof in MELL, then\n  $\\Gamma, H \\vdash 1$ has a proof in MELL with units, and its series is a\n  uniform map.\n\\item If no box of $\\Gamma$ is mixed, then $\\Gamma, H \\vdash 1$ has a\n  uniform map only if $\\Gamma \\vdash {!E}$ has a proof in MELL.\n\\item If $T_C \\le T^{\\mathrm{cone}}_C$ for every \\compat\\ type $C$, then\n  likewise $\\Gamma, H \\vdash 1$ has a uniform map only if $\\Gamma \\vdash\n  {!E}$ has a proof in MELL.\n\\item Let $\\Gamma := {!(\\alpha \\tp {!\\beta})}$ and $E := \\beta$. If the\n  lift has extraction maps, then $f_{\\mathrm{ex}} := \\mathrm{ev} \\circ\n  (\\mathrm{id}_H \\otimes \\mathrm{ex})$, with the evaluation $\\mathrm{ev}\n  \\colon H \\ctp {!E} \\to \\cunitp$, is a uniform map of $\\Gamma, H \\vdash\n  1$, a sequent without proof in MELL with units, with or without the mix\n  rules. If $T_C \\le T^{\\mathrm{cone}}_C$ for every $C$, the sequent has\n  no uniform map; so no lift below the cone lift has extraction maps.\n\\end{enumerate}\nSo under the hypotheses of~(2) or of~(3), the point quotient characterises\n$\\Gamma, H \\vdash 1$: every uniform map is point-equal, in every\ninterpretation, to the series of a proof in MELL with units.",
+   "fingerprint": "b792eeec9eca50d7",
+   "proof_fingerprint": "ec55bdd74e7e8a13",
+   "statement": "Fix a focus that accepts some scalar, and a lift to \\compat\\ types. Let\n$\\Gamma$ and $E$ be positive, and $H := {!E} \\multimap 1$.\n\\begin{enumerate}\n\\item Any two uniform maps of $\\Gamma, H \\vdash 1$ are point-equal in\n  every interpretation. If $\\Gamma \\vdash {!E}$ has a proof in MELL, then\n  $\\Gamma, H \\vdash 1$ has a proof in MELL with units, and its series is a\n  uniform map.\n\\item If no box of $\\Gamma$ is mixed, then $\\Gamma, H \\vdash 1$ has a\n  uniform map only if $\\Gamma \\vdash {!E}$ has a proof in MELL.\n\\item If $T_C \\le T^{\\mathrm{cone}}_C$ for every \\compat\\ type $C$, then\n  likewise $\\Gamma, H \\vdash 1$ has a uniform map only if $\\Gamma \\vdash\n  {!E}$ has a proof in MELL.\n\\item Let $\\Gamma := {!(\\alpha \\tp {!\\beta})}$ and $E := \\beta$. If the\n  lift has extraction maps, then $f_{\\mathrm{ex}} := \\mathrm{ev} \\circ\n  (\\mathrm{id}_H \\otimes \\mathrm{ex})$, with the evaluation $\\mathrm{ev}\n  \\colon H \\ctp {!E} \\to \\cunitp$, is a uniform map of $\\Gamma, H \\vdash\n  1$, a sequent without proof in MELL with units, with or without the mix\n  rules. If $T_C \\le T^{\\mathrm{cone}}_C$ for every $C$, the sequent has\n  no uniform map; so no lift below the cone lift has extraction maps.\n\\item If $T_C \\le T^{\\mathrm{cone}}_C$ for every $C$, every uniform map\n  of $\\Gamma \\vdash {!E}$ is point-equal, in every interpretation, to the\n  series of a cut-free proof in MELL. So the point quotient characterises\n  $\\Gamma \\vdash {!E}$, and ${!(\\alpha \\tp {!\\beta})} \\vdash {!\\beta}$ has\n  no uniform map.\n\\end{enumerate}\nSo under the hypotheses of~(2) or of~(3), the point quotient characterises\n$\\Gamma, H \\vdash 1$: every uniform map is point-equal, in every\ninterpretation, to the series of a proof in MELL with units.",
    "checks": []
   },
   {
@@ -11647,8 +11649,8 @@
    "title": "Iterated hypotheses",
    "label": "copying:thm-iterated",
    "file": "sections/s7-copying.tex",
-   "line": 3106,
-   "end_line": 3136,
+   "line": 3116,
+   "end_line": 3146,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11657,8 +11659,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3556,
-     "end_line": 3639
+     "line": 3575,
+     "end_line": 3658
     }
    ],
    "cites": [
@@ -11688,8 +11690,8 @@
    "title": "The linear hypothesis",
    "label": "copying:thm-linear-hypothesis",
    "file": "sections/s7-copying.tex",
-   "line": 3165,
-   "end_line": 3175,
+   "line": 3175,
+   "end_line": 3185,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11698,8 +11700,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3642,
-     "end_line": 3686
+     "line": 3661,
+     "end_line": 3705
     }
    ],
    "cites": [
@@ -11725,8 +11727,8 @@
    "title": "A shared conclusion atom",
    "label": "copying:prop-shared-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3197,
-   "end_line": 3206,
+   "line": 3207,
+   "end_line": 3216,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11735,8 +11737,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3209,
-     "end_line": 3229
+     "line": 3219,
+     "end_line": 3239
     }
    ],
    "cites": [
@@ -11760,8 +11762,8 @@
    "title": "Other packings",
    "label": "copying:thm-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3248,
-   "end_line": 3277,
+   "line": 3258,
+   "end_line": 3287,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11770,8 +11772,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3280,
-     "end_line": 3308
+     "line": 3290,
+     "end_line": 3318
     }
    ],
    "cites": [
@@ -11795,8 +11797,8 @@
    "title": "What a change of packing keeps",
    "label": "copying:cor-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3310,
-   "end_line": 3324,
+   "line": 3320,
+   "end_line": 3334,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11805,8 +11807,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3327,
-     "end_line": 3337
+     "line": 3337,
+     "end_line": 3347
     }
    ],
    "cites": [
@@ -11834,8 +11836,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3394,
-   "end_line": 3404,
+   "line": 3404,
+   "end_line": 3414,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "none",
@@ -11858,8 +11860,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s7-copying.tex",
-   "line": 3418,
-   "end_line": 3423,
+   "line": 3428,
+   "end_line": 3433,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11868,8 +11870,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3689,
-     "end_line": 3764
+     "line": 3708,
+     "end_line": 3783
     }
    ],
    "cites": [
@@ -11895,8 +11897,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3440,
-   "end_line": 3464,
+   "line": 3450,
+   "end_line": 3474,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11905,8 +11907,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3767,
-     "end_line": 3907
+     "line": 3786,
+     "end_line": 3926
     }
    ],
    "cites": [
@@ -11934,8 +11936,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 3511,
-   "end_line": 3522,
+   "line": 3521,
+   "end_line": 3532,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11944,8 +11946,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3910,
-     "end_line": 3976
+     "line": 3929,
+     "end_line": 3995
     }
    ],
    "cites": [
@@ -11969,8 +11971,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 3552,
-   "end_line": 3574,
+   "line": 3562,
+   "end_line": 3584,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11979,8 +11981,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3979,
-     "end_line": 4024
+     "line": 3998,
+     "end_line": 4043
     }
    ],
    "cites": [
@@ -12003,8 +12005,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 3606,
-   "end_line": 3637,
+   "line": 3616,
+   "end_line": 3647,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12013,8 +12015,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4027,
-     "end_line": 4135
+     "line": 4046,
+     "end_line": 4154
     }
    ],
    "cites": [
@@ -12040,8 +12042,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 3658,
-   "end_line": 3684,
+   "line": 3668,
+   "end_line": 3694,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12068,8 +12070,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3745,
-   "end_line": 3779,
+   "line": 3755,
+   "end_line": 3789,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12078,8 +12080,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4138,
-     "end_line": 4361
+     "line": 4157,
+     "end_line": 4380
     }
    ],
    "cites": [
@@ -12107,8 +12109,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3818,
-   "end_line": 3822,
+   "line": 3828,
+   "end_line": 3832,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12117,8 +12119,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4364,
-     "end_line": 4431
+     "line": 4383,
+     "end_line": 4450
     }
    ],
    "cites": [
@@ -12140,8 +12142,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 3852,
-   "end_line": 3867,
+   "line": 3862,
+   "end_line": 3877,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12150,8 +12152,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3870,
-     "end_line": 3892
+     "line": 3880,
+     "end_line": 3902
     }
    ],
    "cites": [

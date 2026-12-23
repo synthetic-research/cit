@@ -3550,7 +3550,26 @@ ${!\beta}$ meets no $\beta^*$. So the sequent has no cut-free proof, and by
 cut elimination no proof. Below the cone lift, by~(3), a uniform map would
 give a proof of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$, which has none
 (Example~\ref{copying:ex-positive}(2)); so $f_{\mathrm{ex}}$ is not a
-uniform map, and the lift has no extraction maps. \qed
+uniform map, and the lift has no extraction maps.
+
+(5) Let $q$ be a uniform map of $\Gamma \vdash {!E}$. It has a selection
+$\chi$, which is balanced (Lemma~\ref{copying:lem-selection} and
+Proposition~\ref{copying:prop-balanced}). The proof of~(3) uses only two
+facts about $f$: read as a morphism from the object of $\Gamma$ to that
+of ${!E}$, it has the selection $\chi$, which gives the pinning; and $t :=
+z_{!E} \circ f + s$ is a test of $\Gamma$. Both hold for $q$ in place of
+$f$: $q$ has the selection $\chi$, and $z_{!E} \circ q + s = (z_{!E} + s)
+\circ q$ (Lemma~\ref{interfaces:lem-scalars}(3)) is a test of $\Gamma$, as
+$z_{!E} + s$ is a test of ${!E}$ and $q$ is a map. So $\chi$ has access,
+and by Proposition~\ref{copying:prop-access}(3) it is the axiom selection
+of a cut-free proof $\pi$ of $\Gamma \vdash {!E}$ in MELL. By
+Lemmas~\ref{copying:lem-selection} and~\ref{copying:lem-proof-selection},
+$q$ and the series of $\pi$ both send $\Gamma[u]$ to ${!E}[u \circ
+\chi]$ for every family $u$, and in every interpretation these are all
+the points of $\Gamma$ (Lemma~\ref{copying:lem-positive-points}(1)); so
+$q$ is point-equal to the series of $\pi$. As ${!(\alpha \tp {!\beta})}
+\vdash {!\beta}$ has no proof (Example~\ref{copying:ex-positive}(2)), it
+has no uniform map. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{copying:thm-iterated}}\label{copying:app-iterated}

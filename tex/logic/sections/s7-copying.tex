@@ -3004,6 +3004,11 @@ $\Gamma$ and $E$ be positive, and $H := {!E} \multimap 1$.
   1$, a sequent without proof in MELL with units, with or without the mix
   rules. If $T_C \le T^{\mathrm{cone}}_C$ for every $C$, the sequent has
   no uniform map; so no lift below the cone lift has extraction maps.
+\item If $T_C \le T^{\mathrm{cone}}_C$ for every $C$, every uniform map
+  of $\Gamma \vdash {!E}$ is point-equal, in every interpretation, to the
+  series of a cut-free proof in MELL. So the point quotient characterises
+  $\Gamma \vdash {!E}$, and ${!(\alpha \tp {!\beta})} \vdash {!\beta}$ has
+  no uniform map.
 \end{enumerate}
 So under the hypotheses of~(2) or of~(3), the point quotient characterises
 $\Gamma, H \vdash 1$: every uniform map is point-equal, in every
@@ -3043,14 +3048,19 @@ $j'$ with $\mathrm{level}(j') \le \mathrm{level}(j)$ and $\chi(j') = o$;
 the cone condition, unfolded along the boxes that contain $\chi(j)$, then
 gives the contradiction of Theorem~\ref{copying:thm-positive-below-cone}
 (Appendix~\ref{copying:app-unit-conclusion}). In~(4), $\Gamma \vdash
-{!E}$ is the sequent of Example~\ref{copying:ex-positive}(2).
+{!E}$ is the sequent of Example~\ref{copying:ex-positive}(2). Part~(5)
+applies the proof of~(3) to a uniform map $q$ of $\Gamma \vdash {!E}$
+itself: $q$ pulls the test $z_{!E} + s$ of ${!E}$ back to a test of
+$\Gamma$.
 
 So Theorem~\ref{copying:thm-unit-conclusion}(3) is the companion of
 Theorem~\ref{copying:thm-fresh-conclusion}(5) for the unit, where the
 recorder is replaced by tests that send the point to $\zs$. It needs only
 an accepted scalar, not $\emptyconf$; so by~(4) the lifts with extraction
 maps and the lifts below the cone lift are apart at every focus that
-accepts some scalar, already on sequents with the unit as conclusion.
+accepts some scalar, already on sequents with the unit as conclusion,
+and by~(5) the lifts below the cone lift characterise there, in the point
+quotient, the positive sequents whose conclusion is a box.
 
 % ---------------------------------------------------------------------------
 \subsection{Conclusions that share atoms}\label{copying:shared-atoms}
