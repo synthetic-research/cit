@@ -405,8 +405,9 @@ relative to its own requirement (Remark~\ref{rem:multiplicity-scope}).
 \begin{enumerate}
 \item The selections form a monoid under composition, whose unit
   $(0, \emptyset)$ has no mark and no required type.
-\item The monoid is commutative exactly when no two types are
-  complementary; so it is not commutative in stellar resolution.
+\item The monoid is commutative exactly when no type is complementary
+  to any type, including itself; so it is not commutative in stellar
+  resolution.
 \item For every set of types $\selr$, $m \mapsto (m, \selr)$ is a monoid
   map from the multiplicities under addition:
   \begin{leftdisplay}
@@ -427,9 +428,10 @@ $\selm_1 + [\text{no end in } \selq_1]\, \selm_2 + [\text{no end in }
 \selq_1 \cup \selq_2]\, \selm_3$, since the product of
 $[\text{no end in } \selq_1]$ and $[\text{no end in } \selq_2]$ is
 $[\text{no end in } \selq_1 \cup \selq_2]$; and $(0, \emptyset)$ adds no
-mark and requires nothing, on either side. (2) If no two types are
-complementary, a selection is its set of required types, and the composite
-is their union. Otherwise let $\ell$ and $\ell'$ be complementary, let
+mark and requires nothing, on either side. (2) If no type is
+complementary to any type, including itself, no pair carries marks: a
+selection is its set of required types, and the composite is their union.
+Otherwise let $\ell$ and $\ell'$ be complementary, possibly equal, let
 $\selm$ give the pair $\{\ell, \ell'\}$ one mark and every other pair none,
 and let $\sel_1 := (\selm, \emptyset)$ and $\sel_2 := (\selm, \{\ell\})$.
 Then $\sel_1 \cdot \sel_2$ gives $\{\ell, \ell'\}$ the marks $1 + 1 = 2$,
