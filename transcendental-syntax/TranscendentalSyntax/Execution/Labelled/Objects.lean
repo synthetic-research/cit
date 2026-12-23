@@ -1,27 +1,27 @@
 import TranscendentalSyntax.Execution.Labelled.Union
 
 /-!
-# Same clauses and same counts of enriched objects, and the algebra of union
+# Same clauses and same counts of programmes, and the algebra of union
 
-This module compares enriched objects, and proves that union is associative and commutative,
-with the empty object as unit, up to reindexing.
+This module compares programmes, and proves that union is associative and commutative,
+with the empty programme as unit, up to reindexing.
 
-* **Same clauses, same counts.** `EnrichedObject.SameClauses X Y`: each labelled clause of
-  either object is a variant of a labelled clause of the other, and the two objects have the
-  same obligations. `EnrichedObject.SameCounts X Y`: a bijection of the indices carries each
-  labelled clause to a variant, and the two objects have the same obligations. Both are
+* **Same clauses, same counts.** `Programme.SameClauses X Y`: each labelled clause of
+  either programme is a variant of a labelled clause of the other, and the two programmes have the
+  same obligations. `Programme.SameCounts X Y`: a bijection of the indices carries each
+  labelled clause to a variant, and the two programmes have the same obligations. Both are
   equivalences (`refl`, `symm`, `trans`), and the same counts give the same clauses
-  (`EnrichedObject.SameCounts.sameClauses`). An isomorphism (`EnrichedObject.Isomorphic`), whose
-  supports are equal, gives the same counts (`EnrichedObject.Isomorphic.sameCounts`).
-* **Union.** `EnrichedObject.union_comm`, `EnrichedObject.union_assoc`,
-  `EnrichedObject.empty_union` and `EnrichedObject.union_empty` write `X ⊎ Y`, `(X ⊎ Y) ⊎ Z`,
+  (`Programme.SameCounts.sameClauses`). An isomorphism (`Programme.Isomorphic`), whose
+  extra obligations are equal, gives the same counts (`Programme.Isomorphic.sameCounts`).
+* **Union.** `Programme.union_comm`, `Programme.union_assoc`,
+  `Programme.empty_union` and `Programme.union_empty` write `X ⊎ Y`, `(X ⊎ Y) ⊎ Z`,
   `∅ ⊎ X` and `X ⊎ ∅` as reindexings, along bijections, of `Y ⊎ X`, `X ⊎ (Y ⊎ Z)` and `X`.
-  Reindexing along a bijection gives an isomorphic object (`EnrichedObject.Isomorphic.reindex`),
+  Reindexing along a bijection gives an isomorphic programme (`Programme.Isomorphic.reindex`),
   so union is commutative, associative and unital up to isomorphism
-  (`EnrichedObject.isomorphic_union_comm`, `EnrichedObject.isomorphic_union_assoc`,
-  `EnrichedObject.isomorphic_empty_union`, `EnrichedObject.isomorphic_union_empty`).
+  (`Programme.isomorphic_union_comm`, `Programme.isomorphic_union_assoc`,
+  `Programme.isomorphic_empty_union`, `Programme.isomorphic_union_empty`).
 * **Hiding along a bijection of indices.** Hiding a reindexing along a bijection gives an
-  object isomorphic to the hiding (`EnrichedObject.hide_reindex_isomorphic`): the classes
+  programme isomorphic to the hiding (`Programme.hide_reindex_isomorphic`): the classes
   correspond by reindexing, with variant residuals, and the obligations are the same.
 
 Source: the paper's Definition `def:ctx-equiv`, item 3: `SameClauses` is its `≈_set` and
@@ -38,32 +38,32 @@ universe u v
 
 variable {Symbol : Type v}
 
-namespace EnrichedObject
+namespace Programme
 
 variable {ι κ ζ : Type u}
 
 /-! ## Same clauses and same counts -/
 
-/-- Two enriched objects have the *same obligations*. -/
-def SameObligations (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol) : Prop :=
+/-- Two programmes have the *same obligations*. -/
+def SameObligations (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
   ∀ a, X.Obligation a ↔ Y.Obligation a
 
 /-- The *same clauses* (the paper's `≈_set`, Definition `def:ctx-equiv`, item 3): each labelled
-clause of either object is a variant of a labelled clause of the other, and the objects have
+clause of either programme is a variant of a labelled clause of the other, and the programmes have
 the same obligations. -/
-def SameClauses (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol) : Prop :=
+def SameClauses (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
   (∀ i, ∃ j, LabelledClause.Variant (X.clauses i) (Y.clauses j)) ∧
     (∀ j, ∃ i, LabelledClause.Variant (X.clauses i) (Y.clauses j)) ∧ X.SameObligations Y
 
 /-- The *same counts* (the paper's `≈`, Definition `def:ctx-equiv`, item 3): a bijection of the
-indices carries each labelled clause to a variant, and the objects have the same
+indices carries each labelled clause to a variant, and the programmes have the same
 obligations. -/
-def SameCounts (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol) : Prop :=
+def SameCounts (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
   ∃ f : ι → κ, Function.Injective f ∧ Function.Surjective f ∧
     (∀ i, LabelledClause.Variant (X.clauses i) (Y.clauses (f i))) ∧ X.SameObligations Y
 
-variable {X : EnrichedObject ι Symbol} {Y : EnrichedObject κ Symbol}
-  {Z : EnrichedObject ζ Symbol}
+variable {X : Programme ι Symbol} {Y : Programme κ Symbol}
+  {Z : Programme ζ Symbol}
 
 /-- If each labelled clause of `X` is a variant of one of `Y`, each label of `X` is a label of
 `Y`. -/
@@ -75,7 +75,7 @@ theorem isLabel_of_variant (h : ∀ i, ∃ j, LabelledClause.Variant (X.clauses 
 
 namespace SameObligations
 
-theorem refl (X : EnrichedObject ι Symbol) : X.SameObligations X :=
+theorem refl (X : Programme ι Symbol) : X.SameObligations X :=
   fun _ => Iff.rfl
 
 theorem symm (h : X.SameObligations Y) : Y.SameObligations X :=
@@ -88,7 +88,7 @@ end SameObligations
 
 namespace SameClauses
 
-theorem refl (X : EnrichedObject ι Symbol) : X.SameClauses X :=
+theorem refl (X : Programme ι Symbol) : X.SameClauses X :=
   ⟨fun i => ⟨i, LabelledClause.Variant.refl _⟩, fun i => ⟨i, LabelledClause.Variant.refl _⟩,
     SameObligations.refl X⟩
 
@@ -109,7 +109,7 @@ end SameClauses
 
 namespace SameCounts
 
-theorem refl (X : EnrichedObject ι Symbol) : X.SameCounts X :=
+theorem refl (X : Programme ι Symbol) : X.SameCounts X :=
   ⟨id, fun _ _ h => h, fun i => ⟨i, rfl⟩, fun _ => LabelledClause.Variant.refl _,
     SameObligations.refl X⟩
 
@@ -145,7 +145,7 @@ end SameCounts
 
 namespace Isomorphic
 
-theorem refl (X : EnrichedObject ι Symbol) : X.Isomorphic X :=
+theorem refl (X : Programme ι Symbol) : X.Isomorphic X :=
   ⟨id, fun _ _ h => h, fun i => ⟨i, rfl⟩, fun _ => LabelledClause.Variant.refl _,
     fun _ => Iff.rfl⟩
 
@@ -170,8 +170,8 @@ theorem trans (h : X.Isomorphic Y) (h' : Y.Isomorphic Z) : X.Isomorphic Z := by
   obtain ⟨i, rfl⟩ := hsurj j
   exact ⟨i, rfl⟩
 
-/-- Isomorphic objects have the same counts: equal supports and labels carried to variants give
-the same obligations. -/
+/-- Isomorphic programmes have the same counts: equal extra obligations and labels carried to
+variants give the same obligations. -/
 theorem sameCounts (h : X.Isomorphic Y) : X.SameCounts Y := by
   obtain ⟨f, hinj, hsurj, hv, hs⟩ := h
   refine ⟨f, hinj, hsurj, hv, fun a => ?_⟩
@@ -181,8 +181,8 @@ theorem sameCounts (h : X.Isomorphic Y) : X.SameCounts Y := by
     exact ⟨i, (hv i).symm⟩
   exact or_congr ⟨isLabel_of_variant hXY, isLabel_of_variant hYX⟩ (hs a)
 
-/-- Reindexing along a bijection gives an isomorphic object. -/
-theorem reindex {X : EnrichedObject κ Symbol} {f : ι → κ} {g : κ → ι} (hfg : ∀ k, f (g k) = k)
+/-- Reindexing along a bijection gives an isomorphic programme. -/
+theorem reindex {X : Programme κ Symbol} {f : ι → κ} {g : κ → ι} (hfg : ∀ k, f (g k) = k)
     (hgf : ∀ i, g (f i) = i) : (X.reindex f).Isomorphic X := by
   refine ⟨f, fun i i' h => ?_, fun k => ⟨g k, hfg k⟩, fun _ => LabelledClause.Variant.refl _,
     fun _ => Iff.rfl⟩
@@ -192,10 +192,10 @@ end Isomorphic
 
 /-! ## The algebra of union -/
 
-/-- The *empty* enriched object: no clauses and an empty support, the unit of union. -/
-def empty : EnrichedObject PEmpty.{u + 1} Symbol where
+/-- The *empty* programme: no clauses and no extra obligation, the unit of union. -/
+def empty : Programme PEmpty.{u + 1} Symbol where
   clauses := PEmpty.elim
-  support _ := False
+  extraObligations _ := False
 
 /-- The bijection `(ι ⊕ κ) ⊕ ζ → ι ⊕ (κ ⊕ ζ)` that regroups a union of three. -/
 def sumAssoc : (ι ⊕ κ) ⊕ ζ → ι ⊕ (κ ⊕ ζ) :=
@@ -214,8 +214,8 @@ theorem sumAssocInv_sumAssoc (s : (ι ⊕ κ) ⊕ ζ) : sumAssocInv (sumAssoc s)
 theorem swap_swap (s : ι ⊕ κ) : Sum.swap (Sum.swap s) = s := by
   cases s <;> rfl
 
-variable (X : EnrichedObject ι Symbol) (Y : EnrichedObject κ Symbol)
-  (Z : EnrichedObject ζ Symbol)
+variable (X : Programme ι Symbol) (Y : Programme κ Symbol)
+  (Z : Programme ζ Symbol)
 
 /-- **Union is commutative** up to reindexing (the paper's Theorem `thm:algebra`, item (i)):
 `X ⊎ Y` is `Y ⊎ X` read along the swap of the two parts. -/
@@ -235,9 +235,9 @@ theorem union_assoc : (X.union Y).union Z = (X.union (Y.union Z)).reindex sumAss
   · funext a
     exact propext or_assoc
 
-/-- **The empty object is a unit on the left** (the paper's Theorem `thm:algebra`, item (i)):
+/-- **The empty programme is a unit on the left** (the paper's Theorem `thm:algebra`, item (i)):
 `∅ ⊎ X` is `X` read along the bijection that is the identity on the indices of `X`. -/
-theorem empty_union : (empty.union X : EnrichedObject (PEmpty ⊕ ι) Symbol) =
+theorem empty_union : (empty.union X : Programme (PEmpty ⊕ ι) Symbol) =
     X.reindex (Sum.elim PEmpty.elim id) := by
   apply ext
   · funext s
@@ -247,8 +247,8 @@ theorem empty_union : (empty.union X : EnrichedObject (PEmpty ⊕ ι) Symbol) =
   · funext a
     exact false_or _
 
-/-- **The empty object is a unit on the right** (the paper's Theorem `thm:algebra`, item (i)). -/
-theorem union_empty : (X.union empty : EnrichedObject (ι ⊕ PEmpty) Symbol) =
+/-- **The empty programme is a unit on the right** (the paper's Theorem `thm:algebra`, item (i)). -/
+theorem union_empty : (X.union empty : Programme (ι ⊕ PEmpty) Symbol) =
     X.reindex (Sum.elim id PEmpty.elim) := by
   apply ext
   · funext s
@@ -267,7 +267,7 @@ theorem isomorphic_union_assoc : ((X.union Y).union Z).Isomorphic (X.union (Y.un
   exact Isomorphic.reindex sumAssoc_sumAssocInv sumAssocInv_sumAssoc
 
 theorem isomorphic_empty_union :
-    (empty.union X : EnrichedObject (PEmpty ⊕ ι) Symbol).Isomorphic X := by
+    (empty.union X : Programme (PEmpty ⊕ ι) Symbol).Isomorphic X := by
   rw [empty_union X]
   refine Isomorphic.reindex (g := Sum.inr) (fun _ => rfl) fun s => ?_
   rcases s with e | i
@@ -275,7 +275,7 @@ theorem isomorphic_empty_union :
   · rfl
 
 theorem isomorphic_union_empty :
-    (X.union empty : EnrichedObject (ι ⊕ PEmpty) Symbol).Isomorphic X := by
+    (X.union empty : Programme (ι ⊕ PEmpty) Symbol).Isomorphic X := by
   rw [union_empty X]
   refine Isomorphic.reindex (g := Sum.inl) (fun _ => rfl) fun s => ?_
   rcases s with i | e
@@ -285,15 +285,15 @@ theorem isomorphic_union_empty :
 /-! ## Hiding along a bijection of indices -/
 
 /-- **Hiding along a bijection of indices.** Hiding `X.reindex f`, for a bijection `f`, gives an
-object isomorphic to `Hide_A(X)`: the classes correspond by reindexing
-(`EnrichedObject.reindexClass`), with variant residuals, and reindexing keeps the
+programme isomorphic to `Hide_A(X)`: the classes correspond by reindexing
+(`Programme.reindexClass`), with variant residuals, and reindexing keeps the
 obligations. -/
-theorem hide_reindex_isomorphic [DecidableEq Symbol] {X : EnrichedObject κ Symbol} {f : ι → κ}
+theorem hide_reindex_isomorphic [DecidableEq Symbol] {X : Programme κ Symbol} {f : ι → κ}
     {g : κ → ι} (hfg : ∀ k, f (g k) = k) (hgf : ∀ i, g (f i) = i) (A : Symbol → Prop) :
     ((X.reindex f).hide A).Isomorphic (X.hide A) :=
   ⟨reindexClass hfg A, reindexClass_injective hfg hgf A, reindexClass_surjective hfg A,
     residual_reindexClass hfg, fun _ => obligation_reindex hfg⟩
 
-end EnrichedObject
+end Programme
 
 end TranscendentalSyntax

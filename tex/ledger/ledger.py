@@ -36,7 +36,7 @@ RESULT_KINDS = {'theorem', 'proposition', 'lemma', 'corollary', 'fact',
                 'law', 'claim', 'conjecture'}
 LEAN_TREES = [(os.path.join('transcendental-syntax', 'TranscendentalSyntax'), 'TranscendentalSyntax.'),
               (os.path.join('transcendental-syntax-mathlib', 'TranscendentalSyntaxMathlib'),
-               '')]
+               'TranscendentalSyntax.')]
 
 
 class Problem(Exception):
@@ -603,7 +603,9 @@ def lean_index(root):
                         continue
                     m = DECL_RE.match(line)
                     if m:
-                        n = '.'.join(stack + [m.group(1)])
+                        n = m.group(1)
+                        # a name that starts with _root_ ignores the namespaces around it
+                        n = n[len('_root_.'):] if n.startswith('_root_.') else '.'.join(stack + [n])
                         if prefix and n.startswith(prefix):
                             n = n[len(prefix):]
                         where.setdefault(n, (rel, no))

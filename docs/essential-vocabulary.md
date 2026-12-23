@@ -1,6 +1,6 @@
 # Essential vocabulary
 
-**Status: provisionally adopted by the owner for future writing on 2026-12-16, with the names decided in Section 7. Revised the same day after three external reviews (Section 8). Nothing in the papers or in the Lean library has been renamed.**
+**Status: provisionally adopted by the owner for future writing on 2026-12-16, with the names decided in Section 7. Revised the same day after three external reviews (Section 8). Nothing in the papers or in the Lean library was renamed then. On 2026-12-22 the decision on requirements (Section 7, item 3) was carried out in Papers I to III; the Lean names are still to come.**
 
 **What this note does.** On 2026-12-16 the owner said "go" to the following method:
 - a core of about thirty words, each defined from lists and substitution;
@@ -18,6 +18,7 @@
   - Paper II at a8191558;
   - Paper III at b4852e2b;
   - Paper IV at e2082f50.
+- Since 2026-12-22 a programme carries a requirement (Section 7, item 3). The entries and restatements that this changed were compared again with Paper I at aebc8e0f (structure/requirements) and Paper II at 36e19fc8 (algebra/requirements; its later head b6d172fa changes none of the statements used here). Their numbers are still those of the heads above, and the ledger ids identify the results on both.
 - The test changed the core. Section 6 lists what it found and what was corrected.
 
 **Companion files.**
@@ -195,12 +196,12 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - The clauses of a series are defined in entry 21.
     - **Source:** I Defs 2.9 and 3.4; II Def 4.4; III Def 2.2.
 14. **Programme.**
-    - **Role:** [C] for the first three parts; the obligations belong to [L]. **Abstract definition** (I Section 4.1): a groupoid with finite hom-sets, a functor to the groupoid of the system, and weights and degrees equal on isomorphic objects. The abstract execution takes its required labels from a selection, not from the programme (I Def 4.7). Programmes carry a requirement in place of obligations, which become presentations (Section 7, item 3; adopted provisionally, 2026-12-16).
+    - **Role:** [C] for the first three parts; the requirement belongs to [L]. **Abstract definition** (I Section 4.1): a groupoid with finite hom-sets, a functor to the groupoid of the system, and weights and degrees equal on isomorphic objects. The abstract execution takes its required labels from a selection, not from the programme (I Def 4.7). Programmes carry a requirement in place of obligations, and a set of obligations presents a requirement (Section 7, item 3; adopted provisionally, 2026-12-16, and carried out in Papers I to III on 2026-12-22).
     - **Definition:** a programme X has four parts:
       - clauses, forming a groupoid with finitely many isomorphisms between any two clauses;
       - a functor p to the groupoid of labelled lists. Each clause x has a labelled list p(x), and each isomorphism of clauses acts on positions through p.
       - weights and degrees, equal on isomorphic clauses;
-      - **obligations**, a set of expressions up to renaming that contains every label. Only the requirement they give is read (entry 15).
+      - a **requirement** Req(X) (entry 15) that contains what the labels require: Req(labels) ⊆ Req(X).
 
       The action on positions need not be faithful. An isomorphism may move no position, and it still counts (I Ex 6.1; II Rem 4.9).
     - Every programme is equivalent to a **presentation with one clause per class**:
@@ -211,19 +212,21 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - **Plain programme:** a family of lists, read as a programme in which:
       - each list is labelled by itself;
       - the only isomorphisms are identities;
-      - the obligations are its expressions.
+      - the requirement is the one that its expressions present.
 
       In Paper I every weight and degree is 1. Paper III's programmes are plain programmes indexed by any set, with weights and degrees, and executed under completeness (entry 15).
-    - **Now:** Paper I calls "the obligations contain every label" the "representation invariant", and a presentation with one clause per class a "skeletal presentation".
+    - **Now:** Paper I calls "Req(labels) ⊆ Req(X)" the "representation invariant", and a presentation with one clause per class a "skeletal presentation". Until 2026-12-22 a programme carried obligations, a set of expressions up to renaming that contained every label.
     - **Source:** I Defs 3.4, 3.5 and 3.6; II Def 4.4; III Def 2.2.
 15. **Requirement.**
     - **Role:** [C]. **Abstract definition** (I Def 4.7; II Defs 3.3 and 5.2): any set R of labels. Obligations and Req belong to [L].
-    - **Definition:** a requirement R is a set of labels: literals up to renaming, or, in a contraction system, any set of labels. A position is **required on A relative to R** when its label lies in R and is on A.
-    - Obligations O give the requirement Req(O): the literals with a partner among the literals of O. "Relative to O" means relative to Req(O).
-    - **Only the requirement is read.**
-      - Two sets of obligations act alike in every context exactly when they give the same requirement (I Prop 3.22).
-      - In the list model the requirement is determined by the ground instances of the literals of O, symbol by symbol and sign by sign (I Thm C.6). So obligations present a set of ground literals, and every set of ground literals arises, as the obligations made of its own elements.
-    - **Under completeness,** every literal f^s(x) is an obligation, so every literal is required.
+    - **Definition:** a requirement R is a set of labels: literals up to renaming, or, in a contraction system, any set of labels. A position is **required on A relative to R** when its label lies in R and is on A. Every programme carries one (entry 14).
+    - A set O of expressions **presents** the requirement Req(O), the literals with a partner among the literals of O, and is then a set of **obligations** for it. "Relative to O" means relative to Req(O).
+    - **What obligations present.**
+      - Two sets of obligations act alike in every context exactly when they present the same requirement (I Prop 3.22).
+      - In the list model Req(O) is determined by the ground instances of the literals of O, symbol by symbol and sign by sign (I Thm C.6).
+      - A requirement is presented by a set of expressions exactly when it is **ground**: a literal lies in it exactly when one of its ground instances does. A ground requirement is presented by the literals f^s(g) such that f^{s̄}(g) is a ground literal of it (I Def 3.2 and Thm C.6(4), STR-019 and STR-228, on structure/requirements).
+      - The requirement of a programme need not be ground.
+    - **Under completeness,** every literal is required. The literals f^s(x) present this requirement.
     - **Source:** I Defs 3.2 and 3.9, Prop 3.22, Thm C.6; II Def 2.10.
 16. **Interaction.**
     - **Role:** [C]. **Abstract definition** (I Def 4.10): a nonempty finite family (x_v)_{v∈V} of clauses, a solvable matching N of the product of their elements C_{x_v}, connected by N, and a mark on each pair, from the marks that the selection allows. Executing on A relative to R allows one mark on each pair on A and none elsewhere, and asks every position whose label lies in R and is on A to lie in a pair.
@@ -250,12 +253,12 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - A **symmetry** is an isomorphism from an interaction to itself. |Aut Γ| counts the symmetries of Γ, including those that move no position.
     - **Source:** I Defs 3.11 and 3.12.
 19. **Execution X_A.**
-    - **Role:** [C], in a structural system, since it needs individual outcomes (the theory map, Section 2.1). **Abstract definition** (I Defs 4.7, 4.8 and 4.10): Int_σ(X) for a selection σ, which gives each two partner labels a number of marks and names a set of required labels. Executing on A relative to R is the selection (1_A, R), and a multiplicity m gives (m, R). In [L], X_A = Int_(A, Req(ob X))(X) (I Lemma 4.12).
+    - **Role:** [C], in a structural system, since it needs individual outcomes (the theory map, Section 2.1). **Abstract definition** (I Defs 4.7, 4.8 and 4.10): Int_σ(X) for a selection σ, which gives each two partner labels a number of marks and names a set of required labels. Executing on A relative to R is the selection (1_A, R), and a multiplicity m gives (m, R). In [L], X_A = Int_(A, Req(X))(X) (I Lemma 4.12).
     - **Definition:** the programme with these parts:
-      - **clauses:** the interactions over X accepted on A relative to the obligations of X;
+      - **clauses:** the interactions over X accepted on A relative to the requirement of X;
       - **isomorphisms:** those of the interactions;
       - **at each interaction:** its contraction, the product of its copies' weights, and the sum of their degrees;
-      - **obligations:** those of X.
+      - **requirement:** that of X (I Prop 3.16).
     - **More generally:**
       - Executions may be relative to any requirement R.
       - They may have a **multiplicity** m, which gives each symbol f a whole number m_f.
@@ -264,8 +267,8 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - Executing on A is the multiplicity 1_A, which is 1 on A and 0 elsewhere.
     - **Source:** I Prop 3.14, Defs 3.15, 4.8 and 4.10.
 20. **Sum X + Y.**
-    - **Role:** [C]. **Abstract definition** (I Section 4.1): the disjoint union of the two groupoids, with their functors, weights and degrees. In [L] the obligations are united.
-    - **Definition:** the two programmes side by side, with the union of their obligations.
+    - **Role:** [C]. **Abstract definition** (I Section 4.1): the disjoint union of the two groupoids, with their functors, weights and degrees. In [L] the requirements are united.
+    - **Definition:** the two programmes side by side, with the union of their requirements.
     - **Source:** I Def 3.6.
 
 ### 2.4 Series
@@ -291,7 +294,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - **Definition:**
       - D_B[K] is the sum of [K/P] over the pairs of positions P of K on B;
       - π_{B,R}[K] is [K] if no position of K is required on B relative to R, and 0 otherwise;
-      - E_{B,R} := π_{B,R} e^{D_B}, and E_{B,O} := E_{B,Req(O)}.
+      - E_{B,R} := π_{B,R} e^{D_B}. Until 2026-12-22 Paper II also wrote E_{B,O} := E_{B,Req(O)} for a set O of obligations.
     - **Regimes,** for a set L of labels:
       - **covering on B relative to R:** of every two partner labels in L on B, at least one lies in R;
       - **full:** every label in L with a partner in L on B lies in R.
@@ -299,16 +302,16 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - In the full regime, E_{B,R} is a conditional expectation (II Thm 5.12(2), Cor 5.13).
       - In the covering regime, E_{B,R} is idempotent, with the tower law (II Thm 5.12(1), Cor 5.8(3)).
       - Outside the covering regime, E_{B,R} is not idempotent. For example, let C be the class of [f⁺(x), f⁻(y)] labelled by itself, with B = {f} and R = ∅. Then E[zC] = zC + z[ ] and E(E[zC]) = zC + 2z[ ].
-      - When every label lies in O, as in every programme, the full regime holds for every B and Req(O) (II Lemma 5.3).
+      - When the requirement contains what the labels require, Req(L) ⊆ R, as in every programme, the full regime holds for every B and R (II Lemma 5.3).
     - **Letters only:** E has no name. Paper II's "expectation" and the inventory's "linking operator" are not needed.
     - **Source:** II Defs 2.10, 3.3, 4.1 and 5.2, Lemma 5.3.
 23. **Staging.**
     - **Role:** [C]: (C1) and (C4), with (C2) to pass to classes (I Thms 4.13 and 4.18; II Thm 5.6; the theory map, Section 2.3). The law for programmes has a general form with requirement sets (I Thm 4.23).
     - **Definition:** executing in stages.
     - Its law for programmes:
-      - (X_A + W)_B ≃ (X + W)_{A∪B} when no obligation of W is a literal on A;
+      - (X_A + W)_B ≃ (X + W)_{A∪B} when no literal of the requirement of W is on A;
       - in particular (X_A)_B ≃ X_{A∪B} and X_∅ ≃ X.
-    - ≃ is **equivalence of programmes,** between programmes with the same obligations. It is an equivalence of groupoids, with a natural isomorphism of labelled lists, that keeps weights and degrees.
+    - ≃ is **equivalence of programmes,** between programmes with the same requirement. It is an equivalence of groupoids, with a natural isomorphism of labelled lists, that keeps weights and degrees.
     - For series with one fixed requirement, the law holds exactly under the covering condition on A ∩ B (II Cor 5.14). In general, staging adds multiplicities (I Thm 4.33; II Thm 5.6).
     - **Source:** I Def 3.19, Thm 4.23, Cor 4.25; II Cor 5.14.
 
@@ -395,17 +398,17 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 - Core words have the senses of Section 2.
 - A word marked † is defined in place for one result and is not added to the core. Section 5 lists these words.
 - **[checked]** means that the restatement was compared with the paper's statement, at the head named at the top of this note.
-- "No obligation of W is a literal on A" is Paper I's "W is free of A".
+- "No literal of the requirement of W is on A" is Paper I's "W is free of A" (I Def 3.6). Until 2026-12-22 Paper I's definition read "no obligation of W is a literal on A", and so did these restatements.
 
 ### 3.1 Paper I
 
 - **I Thm 4.23 (STR-066), the staging theorem.** [checked]
-  - **Setting.** Let X and W be programmes and A and B sets of symbols, with no obligation of W a literal on A.
+  - **Setting.** Let X and W be programmes and A and B sets of symbols, with no literal of the requirement of W on A.
   - **Expansion.** *Expansion†* replaces each copy that carries an interaction δ of X_A by the copies of δ with its links, and keeps the copies that carry clauses of W. It is an equivalence of groupoids:
     - from the interactions over X_A + W accepted on B;
     - to the interactions over X + W accepted on A ∪ B.
 
-    Both are relative to the obligations of X and W. The equivalence has a natural isomorphism between the contractions, and it keeps weights and degrees. Its quasi-inverse is *collapse†*.
+    Both are relative to the requirement of X + W, the union of those of X and W, which is also that of X_A + W. The equivalence has a natural isomorphism between the contractions, and it keeps weights and degrees. Its quasi-inverse is *collapse†*.
   - **Consequence.** (X_A + W)_B ≃ (X + W)_{A∪B}, (X_A)_B ≃ X_{A∪B} and X_∅ ≃ X.
   - **General form.** In a contraction system (Section 4.1) with (C1)–(C4), let X be a groupoid over configurations whose labels lie in a set L. Executing X on A requiring R_1, and then on B requiring R_2, is equivalent to executing on A ∪ B requiring R_2 when two conditions hold:
     - (a) on A ∖ B, R_1 and R_2 require the same labels of L, and on A ∩ B, R_1 requires only labels of L that R_2 requires;
@@ -417,19 +420,19 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - (L1) (X_A)_B ≃ X_{A∪B} and X_∅ ≃ X.
   - (L2) (X + Y)_A ≃ X_A + Y when two conditions hold:
     - no label of Y is a literal on A;
-    - every label of X on A that is a partner of an obligation of Y is a partner of an obligation of X.
+    - every label of X on A that lies in the requirement of Y lies in the requirement of X.
 
-    Both hold when no obligation of Y is a literal on A.
-  - (3) (X_A + W)_B ≃ (X + W)_{A∪B} when no obligation of W is a literal on A.
-  - (4) (X + Y)_{A∪B} ≃ X_A + Y_B when no obligation of X is a literal on B, and none of Y is one on A.
+    Both hold when no literal of the requirement of Y is on A.
+  - (3) (X_A + W)_B ≃ (X + W)_{A∪B} when no literal of the requirement of W is on A.
+  - (4) (X + Y)_{A∪B} ≃ X_A + Y_B when no literal of the requirement of X is on B, and no literal of the requirement of Y is on A.
   - (5) (X_A)_A ≃ X_A and (X_A)_B ≃ (X_B)_A.
 - **I Cor 4.29 (STR-072), staging on sets.** [checked]
   - **Notation.**
     - Res(Y) is the set of the classes of the labelled lists of the clauses of Y.
     - Y^♭ is Y presented with one clause per class, with every group made trivial (I Def 3.21).
-  - **Setting.** Let X and W be programmes, with no obligation of W a literal on A, and let P and Q be plain programmes.
+  - **Setting.** Let X and W be programmes, with no literal of the requirement of W on A, and let P and Q be plain programmes.
   1. Res(((X_A)^♭ + W)_B) = Res((X + W)_{A∪B}).
-  2. Let H be a set of symbols and T a plain programme with no literal on H. Then Res(((P_H)^♭ + T)_Sym) = Res((P + T)_Sym). The same holds for any programme T with no obligation a literal on H.
+  2. Let H be a set of symbols and T a plain programme with no literal on H. Then Res(((P_H)^♭ + T)_Sym) = Res((P + T)_Sym). The same holds for any programme T with no literal of its requirement on H.
   3. Res(((P_H)^♭)_Sym) = Res(P_Sym).
   4. If no literal of P is on H′ and none of Q is on H, then (P + Q)_{H∪H′} ≃ P_H + Q_{H′}.
 - **I Thm 4.33 (STR-076), staging adds multiplicities.** [checked]
@@ -448,14 +451,14 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
      - executing on B and then on A.
 
      And n executions on A are one execution with the multiplicity n·1_A.
-  - No covering condition is assumed. For labelled lists, with the requirement of any set O of expressions, executing with m and then with m′ is equivalent to executing with m + m′.
+  - No covering condition is assumed. For labelled lists, with any requirement R, executing with m and then with m′ is equivalent to executing with m + m′.
 - **I Thm 5.11 (STR-095), execution is a polynomial functor.** [checked]
-  - **Setting.** Let m be a multiplicity and O a set of expressions.
-  - **Shapes.** A *shape†* is an interaction with stage marks over the groupoid of all labelled lists, accepted for m relative to O.
-  - **The polynomial.** For a groupoid X with a functor p to labelled lists, *Pol_{m,O}(X)†* has as objects the shapes with, at each copy v:
+  - **Setting.** Let m be a multiplicity and R a requirement.
+  - **Shapes.** A *shape†* is an interaction with stage marks over the groupoid of all labelled lists, accepted for m relative to R.
+  - **The polynomial.** For a groupoid X with a functor p to labelled lists, *Pol_{m,R}(X)†* has as objects the shapes with, at each copy v:
     - a clause x_v of X;
     - an isomorphism of labelled lists ω_v from the copy's list to p(x_v).
-  - **The equivalence.** Moving each link along the ω_v gives a functor Φ to the execution of X with multiplicity m relative to O. Φ is:
+  - **The equivalence.** Moving each link along the ω_v gives a functor Φ to the execution of X with multiplicity m relative to R. Φ is:
     - an equivalence over labelled lists;
     - surjective on objects;
     - natural in X;
@@ -463,8 +466,8 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - **At the groupoid of all labelled lists,** Φ composed with the inclusion of the shapes is the identity.
   - **Now:** Paper I calls ω_v a "frame".
 - **I Thm 5.15 (STR-099), staging composes polynomials.** [checked]
-  - **Setting.** Let O be a set of expressions and m and m′ multiplicities.
-  - **The equivalence.** Composing the polynomial of execution for m with the one for m′ gives a polynomial equivalent to the one for m + m′: Pol_{m′,O} ∘ Pol_{m,O} ≃ Pol_{m+m′,O}.
+  - **Setting.** Let R be a requirement and m and m′ multiplicities.
+  - **The equivalence.** Composing the polynomial of execution for m with the one for m′ gives a polynomial equivalent to the one for m + m′: Pol_{m′,R} ∘ Pol_{m,R} ≃ Pol_{m+m′,R}.
   - **Its form.** The equivalence is a cartesian morphism. Its map on shapes, the expansion of two-level shapes†, is an equivalence. At each X it is:
     - an equivalence over labelled lists;
     - natural;
@@ -475,12 +478,12 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - Execute X on H under completeness, and present the result with one clause per class: call it Z. Define V from Y in the same way.
     - Suppose that every value of every clause of Z and V is a literal.
   - **Definitions.**
-    - *With labels forgotten†*: each list is replaced by its values, labelled by themselves, and the values are added to the obligations.
+    - *With labels forgotten†*: each list is replaced by its values, labelled by themselves, and what the values require is added to the requirement.
     - A *pattern†* is a degree n ≥ 1 with a class of lists of literals. u_Z gives each pattern the coefficient of the series of Z with labels forgotten.
     - A pattern is *masked†* when the total weight of its *derivations†* is infinite (I Defs 6.14 and 6.19). A derivation of a pattern (n, K) is a class of interactions on Sym with at least one link, connected and solvable, of degree n, whose contraction is K. They are taken over the programme with one clause for each pattern, labelled by itself, with the weight u_Z and the degree n.
     - Z is *locally finite†* when each pattern has finitely many derivations of positive weight.
   - **The theorem.** Suppose Z and V are locally finite. Then the following are equivalent:
-    - for every programme W with no obligation a literal on H, the executions on Sym of X + W and of Y + W, under completeness, have the same series;
+    - for every programme W with no literal of its requirement on H, the executions on Sym of X + W and of Y + W, under completeness, have the same series;
     - u_Z and u_V agree once every masked pattern is set to 0.
   - **Plain programmes suffice.** It is enough to take as W the empty programme, and one plain programme W_K for each nonempty class K of lists of literals not on H.
 - **I Thm 6.33 (STR-133), full abstraction for counts.** [checked]
@@ -490,7 +493,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - The values of their labelled lists are literals, with one sign for each symbol across X′ and Y′.
   - **The character.** The *character†* of such a programme Z takes a degree n, a labelled list K and an isomorphism y from K to itself (I Def 6.25). Consider the pairs (x, ψ) of a clause x of degree n and an isomorphism ψ : K → p(x), up to the isomorphisms of Z. The character counts the classes of such pairs that y fixes.
   1. The following are equivalent:
-     - for every programme W with no obligation a literal on H, X + W and Y + W, executed on Sym under completeness, have the same counts by degree: for each class and degree, the same number of classes of clauses;
+     - for every programme W with no literal of its requirement on H, X + W and Y + W, executed on Sym under completeness, have the same counts by degree: for each class and degree, the same number of classes of clauses;
      - X′ and Y′ have the same character with labels forgotten.
   2. Suppose moreover that the values are ground, and that infinitely many symbols outside H occur in none of them. Then plain programmes with no literal on H suffice as W.
 - **I Cor 6.34 (STR-134), counts and weights together.** [checked] Under the hypotheses of I Thm 6.33, the following are equivalent:
@@ -511,9 +514,9 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - With (C4), val(Γ) is the class of the contraction of Γ.
     - With (C4) and (U), the nonzero terms are the clauses of Paper I's execution.
 - **II Thm 4.7 (ALG-033), the correspondence.** [checked]
-  - **Setting.** Let X be a programme with weights in 𝕜 and finitely many classes of clauses of each degree, B a set of symbols, and O any set of expressions.
-  - **The identity.** log E_{B,O}[e^{μ(X)}] = Σ_{[Γ]} w(Γ)/|Aut Γ| z^{n(Γ)} [the contraction of Γ]. The sum runs over the classes of interactions over X accepted on B relative to O.
-  - **For the obligations of X,** this is the series of X_B.
+  - **Setting.** Let X be a programme with weights in 𝕜 and finitely many classes of clauses of each degree, B a set of symbols, and R any requirement.
+  - **The identity.** log E_{B,R}[e^{μ(X)}] = Σ_{[Γ]} w(Γ)/|Aut Γ| z^{n(Γ)} [the contraction of Γ]. The sum runs over the classes of interactions over X accepted on B relative to R.
+  - **For the requirement of X,** this is the series of X_B.
 - **II Thm 5.6 (ALG-047), staging adds multiplicities.** [checked]
   - **Setting.** A linear contraction system with (C1), (C2) and (C4), and a requirement R.
   - **Forced and free.** A pair of positions is forced when one of its labels lies in R, and free otherwise.
@@ -559,8 +562,8 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - **Setting.** Let X and Y be programmes with weights in 𝕜 and finitely many classes of clauses of each degree, and A and B sets of symbols.
   - **Hypotheses.**
     - No clause of Y has a position whose label is a literal on A.
-    - Every label of X on A with a partner among the obligations of Y has a partner among the obligations of X.
-  - **Conclusion.** (X_A + Y)_B and (X + Y)_{A∪B} have the same series.
+    - Every label of X on A that lies in the requirement of Y lies in the requirement of X.
+  - **Conclusion.** (X_A + Y)_B and (X + Y)_{A∪B} have the same series, and both have the union of the requirements of X and Y.
 
 ### 3.3 Paper III
 
@@ -849,15 +852,15 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | fusion, fusion bracket | contraction across a product; the bracket {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G), kept as a letter | II Def 3.5, Prop 3.6 |
 | principal product | the composite of a chain of binary clauses (Section 4.2) | IV Def 2.4 |
 | admissible on A | on A | I Def 2.10 |
-| free of A | no obligation is a literal on A | I Def 3.6 |
-| representation invariant | the obligations contain every label | I Def 3.4 |
+| free of A | no literal of the requirement is on A | I Def 3.6 |
+| representation invariant | the requirement contains what the labels require | I Def 3.4 |
 | skeletal presentation | presentation with one clause per class | I Def 3.5 |
 | residual programme | the execution, presented with one clause per class | I Def 3.15 |
 | X^♭ | that presentation with trivial groups | I Def 3.21 |
 | equivalence over R_c | equivalence of programmes | I Def 3.19 |
 | frame | isomorphism of labelled lists | I Def 6.25 |
 | privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.25; II Def 5.21 |
-| module, private symbols, context | a programme with a set H of symbols; a programme with no obligation a literal on H | I Def 4.20 |
+| module, private symbols, context | a programme with a set H of symbols; a programme with no literal of its requirement on H | I Def 4.20 |
 | requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.3 |
 | expectation | E_{B,R} | II Def 4.1 |
 | focus, outcome, orthogonal | predicate on scalars, x ∘ u, passes | III Def 3.2 |
@@ -871,7 +874,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | rank at a focus | least bound at q | IV Def 4.22 |
 
 **Defined in place, not added.** These are written out where a result needs them:
-- Paper I: expansion, collapse, shape, Pol_{m,O}, pattern, derivation, masked, locally finite, character, labels forgotten;
+- Paper I: expansion, collapse, shape, Pol_{m,R}, pattern, derivation, masked, locally finite, character, labels forgotten;
 - Paper II: val(Γ);
 - Paper III: lift, packing (Section 4.3);
 - Paper IV: N(u), N_q(u).
@@ -884,6 +887,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 3. **The representation invariant puts programmes in the full regime.** When every label lies in O, the full regime holds for every B and Req(O) (II Lemma 5.3).
    - This is why staging one programme, (X_A)_B ≃ X_{A∪B}, needs no condition on A and B (I Thm 4.32(iii)), while staging a series with a fixed requirement needs the covering condition (II Cor 5.14).
    - A programme W added between the stages still needs a condition: no obligation of W may be a literal on A (entry 23; I Thm 4.23).
+   - Since 2026-12-22 the invariant reads Req(labels) ⊆ Req(X), II Lemma 5.3 starts from Req(L) ⊆ R, and the condition is that no literal of the requirement of W be on A.
 4. **Obligations are read only through their requirement.**
    - Two sets of obligations act alike in every context exactly when they give the same requirement (I Prop 3.22). The requirement is determined by the ground instances of the literals of O (I Thm C.6).
    - Two definitions compare obligations themselves:
@@ -891,6 +895,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
      - the relations of I Def 4.30(2) compare obligations after inert expressions are removed. They are sufficient conditions for the contextual equivalences of I Def 4.30(1) (I Prop 4.31(2)), which are defined by observations.
    - Comparing requirements would serve in both places. The census of every use (Section 7, item 3) confirms it: equal requirements suffice wherever equal obligations are used.
    - The core keeps obligations for programmes, as the presentation of a requirement, and a general requirement R, for Paper II's operators and Paper I's general form. Section 7 asks whether programmes should carry the requirement instead.
+   - **Carried out on 2026-12-22** (Section 7, item 3). Programmes carry a requirement, and the core says so (entries 14, 15, 19, 20 and 23). Equivalence of programmes asks for equal requirements (I Def 3.19), and the relations of I Def 4.30(2) ask the two requirements to agree off H and at the labels. "Obligations" is kept for a set of expressions that presents a requirement (I Def 3.2).
 5. **E_{B,R} is not idempotent outside the covering regime** (the example in entry 22).
 6. **Weights.** Execution multiplies weights and does not divide them (I Prop 3.14). The series divides by the number of symmetries (II Def 4.4), and symmetries that move no position count (I Ex 6.1).
 
@@ -898,7 +903,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 1. A plain programme labels each list by itself (I Def 3.6). Without this, links and requirements, which read labels, would give plain programmes no links.
 2. The isomorphisms of a programme act on positions through a functor that need not be faithful. The first draft made each one a bijection of positions.
 3. Every programme has a series in Paper I, with coefficients in [0, ∞]. The first draft gave a series only to programmes finite in each degree.
-4. Equivalence of programmes needs equal obligations, which is more than any execution or context reads (finding 4).
+4. Equivalence of programmes needs equal obligations, which is more than any execution or context reads (finding 4). Since 2026-12-22 it needs equal requirements (I Def 3.19).
 5. The fifth predicate is F_[ ], which accepts exactly [ ]. The first draft wrote F_∅.
 6. "Pair" had two senses: the term (t, u) and two positions. Entry 2 now writes (t, u), and entry 11 says "pair of positions".
 7. Further additions:
@@ -934,6 +939,16 @@ The same reply asked for a check: does dropping the enlargement of the set of sy
 - a programme whose requirement is complete has no unused required heads, so results that need one exclude it;
 - Paper II's freezing names the set of symbols it maps into;
 - the results on extending a requirement to more symbols stay, as results in their own right, instead of an implicit enlargement of the set of symbols.
+
+**Carried out on 2026-12-22: the requirement a programme carries** (the first decision above, and item 3; the decisions are unchanged). Numbers in this record are those of the restatement branches; the ids are the same on every head.
+- Paper I, on structure/requirements (PR #775): a programme carries a requirement Req(X), a set of literals closed under renaming that contains what its labels require, the representation invariant (I Def 3.4, STR-021). A set of expressions presents the requirement of the literals complementary to one of its literals, and is then a set of obligations for it (I Def 3.2, STR-019). A requirement is presented by a set of expressions exactly when it is ground (I Thm C.6(4), STR-228). The support of a programme is gone; the support |m| of a multiplicity stays.
+- Paper II, on algebra/requirements (PR #771): programmes and algebraic programmes carry a requirement set (II Defs 4.6 and 4.1, ALG-030 and ALG-027), and privacy is stated with requirements (II Def 5.21, ALG-062).
+- Paper III's summary of Papers I and II, on logic/requirements (PR #773): its Section 1 says that each programme carries a requirement, and that for a fixed requirement staging is substitution of polynomial functors.
+- The Lean names are still to come: the library still speaks of obligations.
+
+Paper I now states two facts of the census that item 3 used. The hypothesis that the requirement is ground cannot be dropped from the gadget, for any plain programme (the paragraph after I Prop A.58, STR-201). Beyond what its labels require, a context's requirement acts only as a filter, so the relations of I Def 4.30(1) (STR-073) do not change when the contexts carry the requirement that their labels present (I Section 4, "The requirement of a context").
+
+In the words of the restatement, "obligations" means only a set of expressions that presents a requirement, and "presentation" only a presentation of a programme (I Def 3.5, STR-022). So the first decision's "Obligations are presentations of the requirements determined by their ground instances" is now said: a set of obligations presents a requirement, and the requirements so presented are exactly the ground ones.
 
 1. **"Flow"** (decided).
    - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
@@ -972,6 +987,7 @@ The same reply asked for a check: does dropping the enlargement of the set of sy
      - Paper I's Section 2 keeps its presupposition that enough fresh symbols exist. The symbols a programme uses now include the literals of its requirement.
      - Its fallback, enlarging the set of symbols, is dropped.
      - Each result that takes a fresh symbol assumes that enough exist. For example, the stub symbol g of I Thm 7.15 must be fresh for X and for S.
+   - **Carried out** on 2026-12-22 in Papers I to III; the record follows the decisions above.
 4. **Roles** (done in Section 2). Each core word carries a role mark and, where its setting is not lists, an abstract definition.
    - Each core word could be marked with the weakest setting in which it is defined and its results hold, as the theory map places notions (Section 2 of the map). For example, contraction systems for contraction, and any model of the rules of execution for the laws of composition.
    - The review asks for this, so that the abstract words are not defined only from lists.

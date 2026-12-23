@@ -9,7 +9,7 @@ They are stated for interactions over a staged programme `Staging.staged Ψ' Ψ 
 `Staging/Reattachment.lean` states reattachments; the last section reads them over
 `W ⊎ Hide_A(X)` (`W.union (X.hide A)`, the paper's `X ∖ A + W`), whose values are the staged
 programme over the representatives `δ_κ` of the classes of `X` on `A`
-(`EnrichedObject.values_union_hide`).
+(`Programme.values_union_hide`).
 
 * **Moving positions** (`InstanceIso.movePosition`). An automorphism `g` on the instances of a
   piece moves position `p` of its residual, the `p`-th unlinked occurrence of the piece, to the
@@ -50,15 +50,15 @@ programme over the representatives `δ_κ` of the classes of `X` on `A`
 * **Over `X ∖ A + W`.** The symmetric automorphisms of an interaction form a group (an instance),
   and a symmetric isomorphism keeps acceptance (`accepted_of_symmetricIso`): the image of an
   accepted interaction, when admissible, is isomorphic to a reattachment, which is accepted
-  (`EnrichedObject.accepted_reattach_hide`).
+  (`Programme.accepted_reattach_hide`).
 
 Core declarations used: `Staging.movePosition`, `Staging.movePosition_of_getElem?`,
 `Staging.movePosition_of_none`, `Staging.getElem?_movePosition`, `Staging.movePosition_symm`,
 `Staging.movePosition_symm'`, `Staging.reattach`, `Staging.reattachOccurrence_inl`,
 `Staging.reattachOccurrence_inr`, `Staging.reattachOccurrence_injective`,
 `Interaction.unlinked_nodup`, `Interaction.inst_lt_of_mem_unlinked`,
-`EnrichedObject.exposedPieces_rep`, `EnrichedObject.accepted_reattach_hide`,
-`EnrichedObject.accepted_of_iso`. Package declarations used: `InstanceIso`,
+`Programme.exposedPieces_rep`, `Programme.accepted_reattach_hide`,
+`Programme.accepted_of_iso`. Package declarations used: `InstanceIso`,
 `InstanceIso.extend`, `InstanceIso.toIso`, `InstanceIso.ext_extend`, `LinksAtInstances`,
 `pieceAt`, `Frame`, `Frame.isos`, `Frame.isos_toFun`, `movePosition_congr`,
 `linksAtInstances_pieces`.
@@ -579,33 +579,33 @@ end Symmetric
 
 section Hiding
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : EnrichedObject ι Symbol}
-  {A B : Symbol → Prop} {W : EnrichedObject κ Symbol}
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : Programme ι Symbol}
+  {A B : Symbol → Prop} {W : Programme κ Symbol}
 
 omit [DecidableEq Symbol] in
 /-- The representatives of the classes of `X` on `A` have their links at instances. -/
-theorem linksAtInstances_rep (c : EnrichedExecution X A) :
-    LinksAtInstances (EnrichedExecution.rep X A c) :=
-  linksAtInstances_pieces EnrichedObject.exposedPieces_rep c
+theorem linksAtInstances_rep (c : ProgrammeExecution X A) :
+    LinksAtInstances (ProgrammeExecution.rep X A c) :=
+  linksAtInstances_pieces Programme.exposedPieces_rep c
 
 omit [DecidableEq Symbol] in
 /-- **The group `Aut_sym(δ')`** of an interaction over `X ∖ A + W` (Definition 6.32). -/
 noncomputable instance instGroupSymmetricIso
-    (δ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)) :
-    Group (SymmetricIso X.values (EnrichedExecution.rep X A) δ δ) :=
+    (δ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)) :
+    Group (SymmetricIso X.values (ProgrammeExecution.rep X A) δ δ) :=
   SymmetricIso.autGroup linksAtInstances_rep
 
 /-- **A symmetric isomorphism keeps acceptance** (the paragraph after Definition 6.32): the
 image of an accepted interaction over `X ∖ A + W` under a symmetric isomorphism, if admissible,
 is accepted, as an interaction isomorphic to a reattachment. -/
 theorem accepted_of_symmetricIso
-    {δ δ' : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)}
+    {δ δ' : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)}
     (hδ : (W.union (X.hide A)).Accepted B δ)
     (hδ' : δ'.Admissible (W.union (X.hide A)).values B)
-    (f : SymmetricIso X.values (EnrichedExecution.rep X A) δ δ') :
+    (f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ δ') :
     (W.union (X.hide A)).Accepted B δ' := by
-  have hR := EnrichedObject.accepted_reattach_hide hδ (f.frame.isos linksAtInstances_rep)
-  exact EnrichedObject.accepted_of_iso
+  have hR := Programme.accepted_reattach_hide hδ (f.frame.isos linksAtInstances_rep)
+  exact Programme.accepted_of_iso
     ((f.iso linksAtInstances_rep).toIso (linksAtInstances_of_admissible hR.admissible)
       (linksAtInstances_of_admissible hδ')) hR hδ'
 

@@ -8,14 +8,15 @@ of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
 the others are proved by hand. Its core depends on Lean alone, and a second
 package on Mathlib and the core; its continuous integration treats every
 warning as an error and admits no axiom beyond Lean's three standard ones.
-Its general objects are programmes whose groups are trivial, without
-weights or degrees; the second package adds the groups of the classes of
-one execution, and weights. Table~\ref{tab:computed} lists the computed
+Its general objects are programmes whose groups are trivial and whose
+requirements are presented, without weights or degrees; the second
+package adds the groups of the classes of one execution, and weights.
+Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
 \texttt{tex/structure/record} the declarations and what they prove, item by
 item, and the inventory of the computed checks, and in the folder
-\texttt{tex/structure/checks} the scripts of the first two checks, the logs
+\texttt{tex/structure/checks} the scripts of the first three checks, the logs
 of their runs and how to run them.
 
 \begin{table}[tbp]
@@ -107,6 +108,9 @@ Theorem~\ref{thm:multiplicities} &
   the wire, to degree~$5$; on $390$ programmes with variables, to
   degree~$3$, the $2^k$ splittings, the series of two and three stages,
   commutation and two mutants: agreement, and the mutants are told apart \\
+Proposition~\ref{one-partner:room} &
+  the numbers of its proof for $K \le 8$ from its recursions, and the
+  recursions against the definitions: agreement \\
 Proposition~\ref{prop:privacy} &
   with (P2) on $A \setminus B$ only, both sides, on small programmes up to
   degree~$4$: agreement \\
@@ -141,10 +145,29 @@ Theorem~\ref{thm:caps} &
 Theorems~\ref{thm:masking-linear} and~\ref{thm:masking} &
   $8$ orders and $7$ monoids, and $60$ random derivation systems:
   agreement, with no failure \\
+Theorem~\ref{plain:thm-twists-generate},
+  Lemma~\ref{plain:lem-readings-hexagon} and
+  Example~\ref{plain:ex-one-instance} &
+  all the matchings beside the eleven contexts, for $Z_1$ and $Z_2$ of
+  Theorem~\ref{context:thm-groups-see-more} and $Z_3$ and $Z_4$ of the
+  example: no mismatch with the lemma; $Z_1$ and $Z_2$ agree beside all
+  eleven, and $Z_3$ and $Z_4$ beside the ten block contexts, with $3{,}414$
+  and $3{,}406$ classes beside the parallel context \\
+Corollary~\ref{plain:cor-twists-decide}(3) &
+  searches for a programme with another character and the same counts, for
+  $704$, $27{,}000$ and $21{,}600$ programmes in bounded ranges: no
+  mismatch with the criterion \\
+Example~\ref{context:ex-labels-values} &
+  the modules over $L_1$ and $L_2$ beside six plain contexts: equal counts
+  \\
+Lemma~\ref{context:lem-relay-attach} &
+  a module with the relay on $\sy f$ beside one plain context: $N$ classes
+  with at most $N$ instances of the module, for $N \le 5$, and $1$ without
+  the relay \\
 \bottomrule
 \end{tabularx}
 \caption{The computed checks, evidence on finite examples, not proofs. The
-record describes each; the scripts of the first two are in the
+record describes each; the scripts of the first three are in the
 repository.}
 \label{tab:computed}
 \end{table}

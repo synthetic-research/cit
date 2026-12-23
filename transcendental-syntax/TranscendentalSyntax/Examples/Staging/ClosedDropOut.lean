@@ -66,10 +66,10 @@ open Interaction Execution
 def cAndE : Sym → Prop :=
   fun s => s = .c ∨ s = .e
 
-/-- **Fewer symbols.** When every clause occurring in an interaction can be linked at one position
-at most on all symbols, the same holds on any selection. -/
-theorem linkableAt_of_all {ι : Type} {P : ι → Clause Sym} {p : ι → Nat} {A : Sym → Prop}
-    {δ : Interaction ι} (h : LinkableAt p P all δ) : LinkableAt p P A δ :=
+/-- **Fewer symbols.** When the literals required on all symbols in every clause occurring in an
+interaction are at one position, so are those required on any selection. -/
+theorem requiredAt_of_all {ι : Type} {P : ι → Clause Sym} {p : ι → Nat} {A : Sym → Prop}
+    {δ : Interaction ι} (h : RequiredAt p P all δ) : RequiredAt p P A δ :=
   fun i hi k a hk _ hpart => h i hi k a hk trivial hpart
 
 namespace DropOut
@@ -95,7 +95,7 @@ theorem not_mem_k_closed {A : Sym → Prop} (hc : A .c) {δ : Interaction Idx}
 /-- Under closure on a selection that contains `c`, every accepted interaction is `G` alone. -/
 theorem eq_single_g_closed {A : Sym → Prop} (hc : A .c) {δ : Interaction Idx}
     (h : δ.Accepted P A .closed) : δ = single .g := by
-  rcases h.admissible.single_or_pair _ (linkableAt_of_all (linkableAt (not_mem_k_closed hc h)))
+  rcases h.admissible.single_or_pair _ (requiredAt_of_all (requiredAt (not_mem_k_closed hc h)))
     with ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     · exact absurd (List.mem_singleton_self _) (not_mem_k_closed hc h)
@@ -159,7 +159,7 @@ def closedListing : Listing Q cAndE .closed Unit where
   distinct _ _ _ := rfl
   exhaustive δ h := by
     rcases h.admissible.single_or_pair (fun _ => 0)
-        (linkableAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
+        (requiredAt_of_no_partner _ fun _ _ _ hk => noPartner hk) with
       ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
     · rcases i with ⟨⟩ | ⟨⟩
       · exact absurd h.complete closed_not_complete_lone
@@ -201,7 +201,7 @@ theorem not_mem_k_closed {A : Sym → Prop} (hc : A .c) {δ : Interaction Idx}
 alone: `[−e]` alone leaves `−e` unlinked, and its only partner is in `K`, which is stuck. -/
 theorem eq_single_g_closed {A : Sym → Prop} (hc : A .c) (he : A .e) {δ : Interaction Idx}
     (h : δ.Accepted P A .closed) : δ = single .g := by
-  rcases h.admissible.single_or_pair _ (linkableAt_of_all (linkableAt (not_mem_k_closed hc h)))
+  rcases h.admissible.single_or_pair _ (requiredAt_of_all (requiredAt (not_mem_k_closed hc h)))
     with ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     · exact absurd h (single_not_accepted (k := 0) (a := lit .neg .e) rfl he)
@@ -293,7 +293,7 @@ theorem noPartner (i : Unit ⊕ Empty) (k : Nat) (a : Literal Sym)
 /-- **No class**: `[−e]` alone leaves `−e` unlinked, and it has no partner. -/
 theorem not_accepted (δ : Interaction (Unit ⊕ Empty)) : ¬ δ.Accepted Q all .closed := by
   intro h
-  rcases h.admissible.single_or_pair (fun _ => 0) (linkableAt_of_no_partner _ noPartner) with
+  rcases h.admissible.single_or_pair (fun _ => 0) (requiredAt_of_no_partner _ noPartner) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · rcases i with ⟨⟩ | e
     · exact absurd h (single_not_accepted (k := 0) (a := lit .neg .e) rfl trivial)

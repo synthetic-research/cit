@@ -1,18 +1,16 @@
-# Documents
+# Documentation
 
-The design of the library, the map of where its results are proved, and readings of its sources. The other documents that were here describe the old library: its ledgers, plans, study notes and phase reports. They are kept at the archive tag [`pre-reconstruction`](https://github.com/synthetic-research/transcendental-syntax/tree/pre-reconstruction/docs), with the code they describe.
+## Mathematics and formalisation
 
-## The library
-
-| Document | Contents |
-| --- | --- |
-| [Reconstruction](reconstruction.md) | The design approved on 9 December 2026: rebuild the library in plain mathematical language before the paper is rewritten. It covers the objects (terms, literals, clauses, interactions, completion, execution, composition, observations), the vocabulary, what is rebuilt, how the change happens, the decisions it records and the final layout. Its §4.1 places the paper's results F1–F50 by group and directory, its §4.2 lists the closure results, and its §4.5 says what is proved beyond the paper's appendix and what is not proved. |
-| [Results map](results-map.md) | Where each result is proved: one row for each item F1–F50 of the paper's appendix on Lean declarations and for each closure result of the design's §4.2, with the paper's statement, the modules that prove it and their main declarations. |
-| [Scope audit](scope-audit.md) | Each result the library proves for the paper, items F1–F50 and the closure results C1–C6, compared with the paper's own statement: the declarations, hypotheses, completion, observation and evidence, a verdict, and a recommendation for the paper's rewrite. The findings list what the audit corrected in the library's documents and what is out of date in the paper. |
+- [Compositional Interaction Theory](../README.md) lists the principal results, manuscripts and citation details.
+- [An Introduction to Compositional Interaction Theory](compositional-interaction.md) develops contraction, execution and observation through examples with terms, relations and tensors. It links the results to manuscript proofs, primary sources and Lean declarations.
+- [Papers](../tex/README.md): the working manuscripts, compilation and computational evidence.
+- [Core Lean library](../transcendental-syntax/README.md) and [Mathlib-dependent library](../transcendental-syntax-mathlib/README.md): mathematical scope, formal results and build instructions.
+- [Licensing](../LICENSE.md): permissions and exclusions.
 
 ## Readings of the sources
 
-Dated readings of the primary sources, and comparisons between them. They are about the sources, not about the library. Each note keeps its date, and the issues it names (#17, #30, #58, #99) are those of the research programme at that date. Lean declarations, notes and scripts that they cite are at the archive tag, and their links to them point there.
+Readings of the primary sources and comparisons between them, providing mathematical context for the research programme. These are dated scholarly working notes, not peer-reviewed publications; their conclusions should be read in the context of the versions and assumptions cited. Each note keeps its date, and the issues it names (#17, #30, #58, #99) are those of the research programme at that date. Lean declarations, notes and scripts that they cite are at the archive tag, and their links to them point there.
 
 | Date | Note | Sources read |
 | --- | --- | --- |
@@ -25,3 +23,11 @@ Dated readings of the primary sources, and comparisons between them. They are ab
 | 20 October 2026 | [Girard, *Transcendental Syntax III: Equality*: primary-source audit](girard-iii-2018-primary-source-audit.md) | Girard, *Transcendental syntax III: equality* |
 | 20 October 2026 | [Girard IV: behaviour, visibility and the limits of system-free logical adequation](girard-iv-2022-primary-source-audit.md) | Girard, *Transcendental syntax IV: logic without systems* |
 | 19 October 2026 | [A four-rule semantic audit of polarised unification](polarised-unification-four-rule-audit.md) | Eng's thesis, Appendix B and §48.2, and ES2022's Definitions 2.11 and 2.21–2.23: which notion of solution makes the thesis's unification rules sound for polarised symbols |
+
+## Mathematical correspondence and supporting evidence
+
+- [Results map](results-map.md) and [scope audit](scope-audit.md): historical mathematical statement correspondence and coverage, tied to the specific paper and library versions examined. They are not coverage assessments of all current manuscripts.
+
+## Maintainer records
+
+The [maintainer documentation](maintainers/README.md) indexes the research and verification records, including research trackers, theory and vocabulary studies, module placement plans, ledger maintenance and release procedures. These are working records, not a separate exposition of the current theory or required reading for using or citing the manuscripts.

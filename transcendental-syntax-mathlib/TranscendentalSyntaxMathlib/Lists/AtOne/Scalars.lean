@@ -25,8 +25,9 @@ without literals (`Series.IsScalar`).
 
 Item 5, `dim R = ∞ · [ ]`, is not formalised here.
 
-Core declarations used: `EnrichedObject.single`, `EnrichedObject.eq_of_reaches`,
-`EnrichedObject.eq_of_isomorphic_single`, `Interaction.item_eq_some`,
+Core declarations used: `TranscendentalSyntax.Programme.single`,
+`TranscendentalSyntax.Programme.eq_of_reaches`,
+`TranscendentalSyntax.Programme.eq_of_isomorphic_single`, `Interaction.item_eq_some`,
 `Interaction.literal_eq_some`, `Literal.Complementary`.
 -/
 
@@ -46,7 +47,7 @@ variable {Symbol : Type v} {I : Type u}
 /-- A connected interaction without links is a single instance. -/
 theorem eq_single_of_links_eq_nil {P : I → Clause Symbol} {A : Symbol → Prop}
     {δ : Interaction I} (h : δ.Admissible P A) (hl : δ.links = []) :
-    ∃ i, δ = EnrichedObject.single i := by
+    ∃ i, δ = TranscendentalSyntax.Programme.single i := by
   obtain ⟨insts, links⟩ := δ
   simp only at hl
   subst hl
@@ -57,30 +58,30 @@ theorem eq_single_of_links_eq_nil {P : I → Clause Symbol} {A : Symbol → Prop
     | nil => exact ⟨i, rfl⟩
     | cons j rest =>
       exfalso
-      have h1 := EnrichedObject.eq_of_reaches rfl (h.connected 1 (by simp))
+      have h1 := TranscendentalSyntax.Programme.eq_of_reaches rfl (h.connected 1 (by simp))
       exact absurd h1 Nat.one_ne_zero
 
 /-- Under closure, a single instance is accepted on `R` exactly when its list has no literal on
 `R`. -/
 theorem accepted_single_iff {P : I → Clause Symbol} {R : Set Symbol} (i : I) :
-    (EnrichedObject.single i).Accepted P (· ∈ R) .closed ↔ ListFree R (P i) := by
+    (TranscendentalSyntax.Programme.single i).Accepted P (· ∈ R) .closed ↔ ListFree R (P i) := by
   constructor
   · intro h x hx hR
     cases x with
     | term t => exact hR
     | literal a =>
       obtain ⟨k, hk, hkx⟩ := List.getElem_of_mem hx
-      have hlit : (EnrichedObject.single i).literal P ⟨0, k⟩ = some a := by
+      have hlit : (TranscendentalSyntax.Programme.single i).literal P ⟨0, k⟩ = some a := by
         refine Interaction.literal_eq_some.2 (Interaction.item_eq_some.2 ⟨i, rfl, ?_⟩)
         rw [List.getElem?_eq_getElem hk, hkx]
-      exact absurd (h.complete ⟨0, k⟩ a hlit hR) (by simp [EnrichedObject.single,
+      exact absurd (h.complete ⟨0, k⟩ a hlit hR) (by simp [TranscendentalSyntax.Programme.single,
         TranscendentalSyntax.Interaction.endpoints])
   · intro hfree
     refine ⟨{ nonempty := List.cons_ne_nil _ _
               complementary := fun _ hl => absurd hl List.not_mem_nil
               disjoint := List.nodup_nil
               connected := fun n hn => by
-                have : n = 0 := by simpa [EnrichedObject.single] using hn
+                have : n = 0 := by simpa [TranscendentalSyntax.Programme.single] using hn
                 rw [this]
                 exact Interaction.Reaches.refl 0 },
       ⟨Term.var, fun _ he => absurd he List.not_mem_nil⟩, fun o a ha hR => ?_⟩
@@ -88,10 +89,10 @@ theorem accepted_single_iff {P : I → Clause Symbol} {R : Set Symbol} (i : I) :
     have hji : j = i := by
       have : o.inst < 1 := by
         have := (List.getElem?_eq_some_iff.1 hj).1
-        simpa [EnrichedObject.single] using this
+        simpa [TranscendentalSyntax.Programme.single] using this
       have h0 : o.inst = 0 := by omega
       rw [h0] at hj
-      simpa [EnrichedObject.single] using hj.symm
+      simpa [TranscendentalSyntax.Programme.single] using hj.symm
     subst hji
     exact absurd hR (hfree _ (List.mem_of_getElem? hk))
 
@@ -109,17 +110,18 @@ theorem execution_of_links_eq_nil {P : Programme Symbol I} {R : Set Symbol}
     P.execution R D = ∑' i : {i // ListFree R (P.clause i) ∧ Configuration.mk (P.clause i) = D},
       P.weight i := by
   let g : {i // ListFree R (P.clause i)} → Execution P.clause (· ∈ R) .closed :=
-    fun i => Execution.mk P.clause _ .closed (EnrichedObject.single i.1)
+    fun i => Execution.mk P.clause _ .closed (TranscendentalSyntax.Programme.single i.1)
       ((accepted_single_iff i.1).2 i.2)
   have hg : Function.Bijective g := by
-    refine ⟨fun i j hij => Subtype.ext (EnrichedObject.eq_of_isomorphic_single
+    refine ⟨fun i j hij => Subtype.ext (TranscendentalSyntax.Programme.eq_of_isomorphic_single
       ((Execution.mk_eq_mk_iff _ _).1 hij)), fun κ => ?_⟩
     induction κ using Quotient.inductionOn with
     | h δ =>
       obtain ⟨i, hi⟩ := eq_single_of_links_eq_nil δ.2.admissible (hl δ.1 δ.2.admissible)
-      have hδ : (EnrichedObject.single i).Accepted P.clause (· ∈ R) .closed := hi ▸ δ.2
+      have hδ : (TranscendentalSyntax.Programme.single i).Accepted P.clause (· ∈ R) .closed :=
+        hi ▸ δ.2
       refine ⟨⟨i, (accepted_single_iff i).1 hδ⟩, Quotient.sound ?_⟩
-      show Interaction.Isomorphic (EnrichedObject.single i) δ.1
+      show Interaction.Isomorphic (TranscendentalSyntax.Programme.single i) δ.1
       rw [hi]
       exact Interaction.Isomorphic.refl _
   have hres : ∀ i, P.residual R (g i) = Configuration.mk (P.clause i.1) :=

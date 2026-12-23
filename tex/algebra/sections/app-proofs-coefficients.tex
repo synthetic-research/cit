@@ -287,12 +287,12 @@ $(\phi, g)$.
 
 \emph{Bijective on objects.} $\Gamma^\sigma$ determines $\Gamma$ and
 $\sigma$, as $\sigma(y_v) = y[\sigma_v]$. Let $\tilde\Gamma \in
-\Int_{B,O}(X^\gr)$, with the object $(x_v, \sigma_v)$ at each instance
+\Int_{B,R}(X^\gr)$, with the object $(x_v, \sigma_v)$ at each instance
 $v$. Let $\Gamma$ have the instances of $\tilde\Gamma$, the object $x_v$
 at $v$, and the links of $\tilde\Gamma$, and let $\sigma(y_v) :=
 y[\sigma_v]$. The labels of $\Gamma$ are those of $\tilde\Gamma$, so
 $\Gamma$ is admissible on $B$, connected and complete on $B$ relative to
-$O$. Under $\sigma$ the value of $\Gamma$ at each occurrence becomes that
+$R$. Under $\sigma$ the value of $\Gamma$ at each occurrence becomes that
 of $\tilde\Gamma$, so $\sigma$ turns each equation of $\Gamma$ into the
 equation of $\tilde\Gamma$ at the same link, which holds, since
 $\tilde\Gamma$ is solvable and ground terms have a unifier only when they
@@ -330,7 +330,7 @@ $\res(\Gamma)$ is determined by the ground instance that it gives. For $h
 \end{leftdisplay}
 since $\Gr(\res(h))$ composes with the inverse of the renaming of
 $\res(h)$, which is $\mu_h$ on $\Par_{\res}(\Gamma)$. So $\varepsilon$ is
-natural. The grounding of the programme $\Int_{B,O}(X)$ is the groupoid
+natural. The grounding of the programme $\Int_{B,R}(X)$ is the groupoid
 of elements of $\Gr \circ \res$, and $\int\varepsilon$ is a functor into
 it. It lies over $\Rcat$: the list of $(\Gamma, \varepsilon_\Gamma(\sigma))$
 is $\res(\Gamma)[\varepsilon_\Gamma(\sigma)] = \res(\Gamma^\sigma)$, and
@@ -349,9 +349,9 @@ naturality, on morphisms. If $\hid(\Gamma) \geq 1$, the fibre over some
 $(\Gamma, \nu')$ has two objects $a \neq a'$, since $\Herb$ is infinite,
 and the identity of $(\Gamma, \nu')$ lifts from $a$ only to $a$: so no
 morphism $a \to a'$ lies over it, and $\int\varepsilon$ is not full. Let
-$X$ be finite in each degree. Then so is $\Int_{B,O}(X)$
+$X$ be finite in each degree. Then so is $\Int_{B,R}(X)$
 (Lemma~\ref{lem:valuation}(3)), and for a ground labelled configuration
-$K$ and $n \geq 1$, $\Int_{B,O}(X)^\gr$ has finitely many classes of
+$K$ and $n \geq 1$, $\Int_{B,R}(X)^\gr$ has finitely many classes of
 degree $n$ whose lists represent $K$: over each of the finitely many
 classes of degree $n$, they are orbits in the finite set of the ground
 substitutions $\nu'$ with $\res(\Gamma)[\nu']$ representing $K$. Let
@@ -359,16 +359,23 @@ $\hid(\Gamma) \geq 1$, $\nu'$ a ground substitution of $\res(\Gamma)$, $K$
 the configuration of $\res(\Gamma)[\nu']$ and $n := n(\Gamma)$. The fibre
 over $(\Gamma, \nu')$ is infinite, its objects have residuals that
 represent $K$, and each class of $\int\Sol$ meets it in a part of an
-orbit of the finite group $\Aut\Gamma$; so $\Int_{B,O}(X^\gr)$ has
+orbit of the finite group $\Aut\Gamma$; so $\Int_{B,R}(X^\gr)$ has
 infinitely many
 classes of degree $n$ whose residuals represent $K$. An equivalence over
 $\Rcat$ that keeps degrees would induce a bijection between these sets of
 classes.
 
-The last sentence of the theorem holds because, when every literal has a
-partner in $O$, the two groundings have the same accepted interactions and
-isomorphisms, and residuals with the same values, as shown after
-Definition~\ref{def:grounding}.
+The last sentence of the theorem holds because, when $R$ is the set of
+all literals, the grounding of $X$ with ground labels has the accepted
+interactions and the isomorphisms of $X^\gr$, and residuals with the same
+values, now labelled by their values, as shown after
+Definition~\ref{def:grounding}. So~(1) and~(2) hold for it, and in~(3)
+$\res(\Gamma^\sigma)$ is $\res(\Gamma)[\nu]$ labelled by its values. The
+grounding with ground labels of $\Int_{B,R}(X)$ has the objects, the
+morphisms, the weights and the degrees of $\Int_{B,R}(X)^\gr$, with the
+lists $\res(\Gamma)[\nu']$ labelled by their values; so in~(4) the functor
+$\int\varepsilon$ lies over $\Rcat$ into it, and the rest of the proof
+of~(4) holds as it stands.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:grounding-counts}]
@@ -427,7 +434,7 @@ every fibre has one element, and the last two sentences fail. When $q \geq
 2$, a fibre over an object with a hidden parameter has at least two
 objects, which gives the first of them as above; for the second, the
 numbers of classes of degree $n(\Gamma)$ whose residuals represent $K$ are
-finite on both sides, and by~(2) the side of $\Int_{B,O}(X^{\gr,U})$
+finite on both sides, and by~(2) the side of $\Int_{B,R}(X^{\gr,U})$
 exceeds the other in the contribution of $\Gamma$, and is at least as
 large in the others. In Corollary~\ref{cor:grounding-counts}(2) the factor
 is $q^{\hid(\Gamma)}$, which is $1$ exactly when $\hid(\Gamma) = 0$ if
@@ -454,7 +461,7 @@ when $\Stab(\nu')$ fixes every hidden parameter. And the constant maps are
 $q$ fixed points of every element, so $\Pol_{\Stab(\nu'), Y}(q) \geq q \geq
 2$ when $Y$ is not empty, while it is $1$ when $Y$ is empty.
 
-(3) By Lemma~\ref{lem:valuation}(3), $\Int_{B,O}(X)$ is finite in each
+(3) By Lemma~\ref{lem:valuation}(3), $\Int_{B,R}(X)$ is finite in each
 degree. By Theorem~\ref{thm:grounding}(2) and
 Proposition~\ref{prop:hidden}(1) and~(4), the classes over the class of
 $\Gamma$ are the orbits of $\Aut\Gamma$ on $U^{\Par(\Gamma)}$, acting by
@@ -466,6 +473,87 @@ depend on $q$, and at $q = 1$ they are $1$ and $w(\Gamma) /
 \lvert\Aut\Gamma\rvert$. Over $U = \{\sy c\}$, each $\Sol_U(\Gamma)$ has
 one element, so the functor that forgets it is bijective on objects, and,
 as $\Sol_U(h)$ maps the one element to the one element, on morphisms.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hidden-weights} (Counting hidden parameters)]
+(1) Transports, products and labels are those of stellar resolution, which
+satisfies (C1)--(C4) (\compI, Lemma ``Stellar resolution is a contraction
+system''); a transport renames positions and keeps $\hid$, which gives
+(C1) and (C2). For (C3), let $N$ be a solvable matching of $C$, let $C'$ be
+renamed apart from $C$, and let $\theta$ be a principal unifier of the
+equations $F$ of $N$, whose variables are variables of $C$. By \compI's
+Lemma ``Variables outside the equations'', $\theta$ sends the variables of
+$C'$, and those of $C$ that are not in $F$, injectively to variables, none
+of which occurs in a term $x[\theta]$ with $x$ a variable of $F$. The
+images of the variables of $C'$ are the variables of the values of $C'$ in
+the residual $(\ctr{C}{N}) \, C'$, read with $\theta$, and they occur in
+no term $y[\theta]$ with $y$ a variable of $C$; so
+$\hid(C C', N) = \hid(C, N)$, and (C3) of
+stellar resolution gives (C3). For (C4), $\hid(C, \emptyset) = 0$, since
+the identity is a principal unifier of the empty set of equations. For the
+identity, let
+$\theta$ be a principal unifier of the equations of $N$, $V_1$ the set of
+the variables of the values of $\ctr{C}{N}$, read with $\theta$, and
+$H_1 := \Par(C, N) \setminus V_1$. The equations of $N'$ in $\ctr{C}{N}$
+are $F[\theta]$, for the equations $F$ of $N'$ in $C$, and their variables
+lie in $V_1$. Let $\rho$ be a principal unifier of $F[\theta]$. By \compI's
+Fact ``Staged unification''(2), $\theta\rho$ is a principal unifier of the
+equations of $N \cup N'$, with which
+$\ctr{C}{(N \cup N')} = \ctr{(\ctr{C}{N})}{N'}$ is read. So
+$\Par(C, N \cup N')$ is the set of the variables of the terms $p[\rho]$
+with $p \in V_1 \cup H_1 = \Par(C, N)$. The variables of $H_1$ are not in
+$F[\theta]$, so by the same lemma $\rho$ sends them injectively to
+variables, which are not images of the other variables outside
+$F[\theta]$ and occur in no $p[\rho]$ with $p$ in $F[\theta]$. Hence
+$\Par(C, N \cup N')$ is the disjoint union of $\Par(\ctr{C}{N}, N')$, the
+variables of the $p[\rho]$ with $p \in V_1$, and of $H_1[\rho]$, which has
+$\lvert H_1 \rvert$ elements; and $\Par_{\res}(C, N \cup N') =
+\Par_{\res}(\ctr{C}{N}, N')$ lies in the first part. This is the identity,
+and with (C4) of stellar resolution it gives
+$\ctr{(\ctr{C}{_q N})}{_q N'} = \ctr{C}{_q (N \cup N')}$; when $N$ is
+solvable and $N \cup N'$ is not, both sides are $\zs$, by the same Fact.
+A contraction is $\zs$ or $q^{\hid}$ times one configuration, which gives
+(U) for $q = 0$ and $q = 1$; for other $q$, the contraction of
+$[\sy a^+(x), \sy a^-(y)]$, labelled by itself, along its pair is
+$q \, \emptyconf$, with the one hidden parameter $y$.
+
+(2) Theorem~\ref{thm:contraction-correspondence} applies to $\Confs_q$,
+by~(1). For stellar resolution it gives Theorem~\ref{thm:correspondence}:
+the classes of the connected interactions of $X$ on $B$, complete for
+$R$, whose matching is solvable are the classes of
+$\Int_{B,R}(X)$, with the values $\res(\Gamma)$, and the others have the
+value $\zs$. In $\Confs_q$ each value gains the factor
+$q^{\hid(C_F, N)} = q^{\hid(\Gamma)}$.
+
+(3) The equation of a pair on $f$ of a flat configuration joins two
+variables or constants, or two tuples of $k_f$ of them, and so splits into
+equations between variables and constants. Identifying the variables that
+these equations join, sending each class that contains a constant to that
+constant and every other class to one of its variables, is a principal
+unifier when no class contains two constants, and there is no unifier
+otherwise; by \compI's Lemma ``Principal unifiers'' every principal unifier
+$\theta$ then sends each variable to a variable or to a constant of $C$.
+So contractions, products and transports keep the flat configurations
+with constants in $U$. A variant of $C$ permutes the substitutions $\nu$,
+so $\gr_U$ is well defined; the variables of a product are those of its
+factors, renamed apart, so $\gr_U$ is multiplicative, and
+$\gr_U(\emptyconf) = \emptyconf$. For a matching $N$ of $C$, a
+substitution $\nu$ into $U$ makes $N$ solvable in $C[\nu]$ exactly when
+it unifies the equations of $N$, and then $\ctr{C[\nu]}{N}$ is $C[\nu]$
+without the positions of $N$. If $N$ is not solvable, both sides of the
+identity vanish. Otherwise, every such unifier is $\theta\kappa$, and
+$\kappa$ sends each $p \in \Par(C, N)$, which is a term $y[\theta]$, into
+$U$; conversely $\theta\nu'$ sends the variables of $C$ into $U$ for every
+$\nu' \colon \Par(C, N) \to U$, and distinct $\nu'$ give distinct
+substitutions. For $\nu = \theta\nu'$, $C[\nu]$ without the positions of
+$N$ is $(\ctr{C}{N})[\nu']$, which depends only on the restriction of
+$\nu'$ to $\Par_{\res}(C, N)$; so the right side is
+$q^{\hid(C, N)} \, \gr_U(\ctr{C}{N})$. Summing over the pairs whose types
+form an edge of $\Phi$, which are the same in $C$ and in $C[\nu]$, gives
+$\gr_U \D^{(q)}_\Phi = \D_\Phi \gr_U$; and $\gr_U$ keeps labels, hence the
+required occurrences, so it commutes with $\cp_{B,R}$. As a homomorphism
+that keeps the degree in $z$, it commutes with exponentials, logarithms and
+the fusion bracket, coefficientwise.
 \end{proof}
 
 \paragraph{The cycle-index form.} We prove the results of
@@ -513,7 +601,7 @@ $\psi_k F$ has degree at least $k$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{coefficients:keeps}]
-Take a skeletal presentation $(L, O, w, G)$ of $X$, with one index in each
+Take a skeletal presentation $(L, R, w, G)$ of $X$, with one index in each
 class. (1) Only the indices $j$ of degree $n$ with $L_j$ a variant of $K$
 contribute to either side. For such an index fix a morphism $b_j \colon K
 \to L_j$ of $\Rcat$, and let $\hat G_j := b_j^{-1} p_j(G_j) \, b_j \leq
@@ -634,7 +722,7 @@ of the action of $\Aut\delta_\kappa$ on $\res\delta_\kappa$.
 
 \begin{proof}[Proof of Proposition~\ref{coefficients:ground-cycle-index}]
 By Theorem~\ref{thm:grounding}(1), over $U$
-(Proposition~\ref{coefficients:finite-universe}(1)), $\Int_{B,O}(X^{\gr,U})$
+(Proposition~\ref{coefficients:finite-universe}(1)), $\Int_{B,R}(X^{\gr,U})$
 is isomorphic over $\Rcat$ to $\int \Sol_U$, which lies over $\Rcat$ by
 $(\Gamma, \sigma) \mapsto \res(\Gamma)[\varepsilon_\Gamma(\sigma)]$ and $h
 \mapsto \res(h)$, keeping degrees; both are finite in each degree, by
@@ -694,7 +782,7 @@ occurrence.
 \paragraph{Why count up to unification.}
 
 \begin{proof}[Proof of Proposition~\ref{coefficients:after-stage}]
-Both $(X^\gr)_A$ and $(X_A)^\gr$ have the obligations $\ob(X)$. Through
+Both $(X^\gr)_A$ and $(X_A)^\gr$ have the requirement $\Req(X)$. Through
 the isomorphism of Theorem~\ref{thm:grounding}(1), $\int\varepsilon$
 sends an object to one with the same list, and a morphism to one with the
 same bijection of positions (proof of Theorem~\ref{thm:grounding}(4)).
@@ -702,7 +790,7 @@ same bijection of positions (proof of Theorem~\ref{thm:grounding}(4)).
 (1) Send an interaction over $(X^\gr)_A$ to the interaction over
 $(X_A)^\gr$ with the same instances and links and the images of its
 objects, and an isomorphism $(\phi, g)$ to $(\phi, (\int\varepsilon)(g))$,
-which has the same occurrence map. As the lists, the obligations and the
+which has the same occurrence map. As the lists, the requirement and the
 occurrence maps are the same, the two interactions have the same values,
 labels, equations and required occurrences, so one is accepted on $B$
 exactly when the other is, with the same residual, weight and degree; and
@@ -745,8 +833,8 @@ positions it carries the value $y$ to the value $\mu_h(y)$ at its image,
 with the same label $x_0$; so it renames all values by the one bijection
 $\mu_h$, and it is a functor since $\mu_{h'h} = \mu_{h'}\mu_h$. The new
 value $y$ is an instance of the label $x_0$, and the label $x_0$, a term,
-is complementary to nothing, so adding it to the obligations requires
-nothing new: $X_A^+$ is a programme. An object of $(X_A^+)^\gr$ is a pair
+is complementary to nothing, so $\Req(\{x_0\})$ is empty and $X_A^+$, with
+the requirement $\Req(X)$, is a programme. An object of $(X_A^+)^\gr$ is a pair
 $(\delta, \nu)$ with $\nu \colon \Par(\delta) \to \Herb$, and a morphism
 $h \colon (\delta, \nu) \to (\delta', \nu')$ is an isomorphism $h$ with
 $\nu \circ \mu_h^{-1} = \nu'$. By Proposition~\ref{prop:hidden}(1)
@@ -761,8 +849,9 @@ $\res(\delta)[\nu|_{\Par_{\res}(\delta)}]$
 the old positions. On $B$, a new position is never linked, as its label is
 complementary to nothing, nor required; so an interaction over
 $(X_A^+)^\gr$ and its image, with the same instances and links, have the
-same equations, the same required occurrences on $B$, since adding $x_0$
-to the obligations does not change $\Req_B$, and the same isomorphisms.
+same equations, the same required occurrences on $B$, since the old
+positions keep their labels and the new ones are labelled by a term, and
+the same isomorphisms.
 The induced functor is therefore an isomorphism of the executions on $B$
 that keeps weights and degrees, and the residuals differ by the new
 positions, which stay unlinked.
