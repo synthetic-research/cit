@@ -683,11 +683,11 @@ $c_{d,n} = n \, b_{nd} = n \, c_{nd,1}$.
 Let $X/\hbar$ be $X$ with each weight divided by $\hbar$, so that
 $\mu(X/\hbar) = \mu(X)/\hbar$, and an interaction $\Gamma$ over $X/\hbar$
 has the weight $w(\Gamma) \, \hbar^{-\lvert V_\Gamma\rvert}$. The
-projection $\cp_{B,\Req(O)}$ is an algebra homomorphism
+projection $\cp_{B,R}$ is an algebra homomorphism
 (Proposition~\ref{prop:closure}), applied coefficientwise, so it commutes
 with the logarithm, as in the proof of Theorem~\ref{thm:flow}, and
 \begin{leftdisplay}
-\mu(X)^\hbar_{B,O} = \hbar \, \cp_{B,\Req(O)} \log\bigl(e^{\hbar\D_B}
+\mu(X)^\hbar_{B,R} = \hbar \, \cp_{B,R} \log\bigl(e^{\hbar\D_B}
   e^{\mu(X/\hbar)}\bigr).
 \end{leftdisplay}
 By Proposition~\ref{prop:flow-interactions} for $X/\hbar$ and a formal
@@ -695,13 +695,13 @@ parameter $\tau$, $\log(e^{\tau\D_B} e^{\mu(X/\hbar)})$ is the sum of
 $\tau^{\lvert M_\Gamma\rvert} \, w(\Gamma) \,
 \hbar^{-\lvert V_\Gamma\rvert} \, z^{n(\Gamma)} \res(\Gamma) /
 \lvert\Aut\Gamma\rvert$ over the classes of the connected, solvable
-interactions over $X$ on $B$, and $\cp_{B,\Req(O)}$ keeps those complete
-relative to $O$. In each degree in $z$ both sides are polynomials in
+interactions over $X$ on $B$, and $\cp_{B,R}$ keeps those complete
+relative to $R$. In each degree in $z$ both sides are polynomials in
 $\tau$, and substituting $\hbar$ for $\tau$, a homomorphism applied in
 each degree, gives $\log(e^{\hbar\D_B} e^{\mu(X/\hbar)})$. Multiplying by
 $\hbar$ gives each accepted class the factor
 $\hbar^{\lvert M_\Gamma\rvert - \lvert V_\Gamma\rvert + 1} =
-\hbar^{b(\Gamma)}$. With $O = \ob(X)$ this is the series of $X^\hbar_B$,
+\hbar^{b(\Gamma)}$. With $R = \Req(X)$ this is the series of $X^\hbar_B$,
 computed as that of $X_B$ in Theorem~\ref{thm:correspondence}, with the
 weights of Definition~\ref{def:loop-graded}. The rest follows from
 $b(\Gamma) \ge 0$ and from the finiteness of each degree: in degree $n$
@@ -747,13 +747,13 @@ and~\ref{cor:staging} give. For staging, with $R$ fixed,
   &= \Theta^{-1}\bigl((\Theta S + \Theta T)_{B \cup B'}\bigr)
   = (S + T)^\hbar_{B \cup B'}.
 \end{leftdisplay}
-(2) Let $O := \ob(X) \cup \ob(Y)$, the obligations of $X + Y$ and of
-$X^\hbar_A + Y$, since execution keeps obligations. Let $X'$ and $Y'$ be
+(2) Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
+$X^\hbar_A + Y$, since execution keeps the requirement. Let $X'$ and $Y'$ be
 $X$ and $Y$ with the weight of each object $x$ multiplied by
 $\hbar^{\npos{K_x} - 1}$, where $K_x$ is the labelled configuration of
 $p(x)$. Isomorphic objects have the same labelled configuration, so $X'$
 and $Y'$ are programmes, with the lists, groups, degrees, labels and
-obligations of $X$ and $Y$, and by the definition of the series
+requirements of $X$ and $Y$, and by the definition of the series
 (Definition~\ref{def:programme}), $\mu(X') = \Theta\mu(X)$ and
 $\mu(Y') = \Theta\mu(Y)$. So $Y'$ satisfies (P1) and (P2) relative to
 $X'$ and $A$, and Theorem~\ref{thm:weighted-staging} gives
@@ -762,15 +762,15 @@ Proposition~\ref{prop:loop-expansion}, Lemma~\ref{lem:rescaling} and
 Theorem~\ref{thm:correspondence},
 \begin{leftdisplay}
 \Theta\mu\bigl(X^\hbar_A\bigr)
-  &= \Theta\bigl(\mu(X)^\hbar_{A,\ob(X)}\bigr)
-  = \mu(X')_{A,\ob(X')} = \mu\bigl(X'_A\bigr),\\
+  &= \Theta\bigl(\mu(X)^\hbar_{A,\Req(X)}\bigr)
+  = \mu(X')_{A,\Req(X')} = \mu\bigl(X'_A\bigr),\\
 \Theta\mu\bigl((X^\hbar_A + Y)^\hbar_B\bigr)
-  &= \Theta\bigl(\bigl(\mu(X^\hbar_A) + \mu(Y)\bigr)^\hbar_{B,O}\bigr)\\
-  &= \bigl(\mu(X'_A) + \mu(Y')\bigr)_{B,O}
+  &= \Theta\bigl(\bigl(\mu(X^\hbar_A) + \mu(Y)\bigr)^\hbar_{B,R}\bigr)\\
+  &= \bigl(\mu(X'_A) + \mu(Y')\bigr)_{B,R}
   = \mu\bigl((X'_A + Y')_B\bigr),\\
 \Theta\mu\bigl((X + Y)^\hbar_{A \cup B}\bigr)
-  &= \Theta\bigl(\bigl(\mu(X) + \mu(Y)\bigr)^\hbar_{A \cup B,O}\bigr)\\
-  &= \bigl(\mu(X') + \mu(Y')\bigr)_{A \cup B,O}
+  &= \Theta\bigl(\bigl(\mu(X) + \mu(Y)\bigr)^\hbar_{A \cup B,R}\bigr)\\
+  &= \bigl(\mu(X') + \mu(Y')\bigr)_{A \cup B,R}
   = \mu\bigl((X' + Y')_{A \cup B}\bigr).
 \end{leftdisplay}
 The last terms of the second and third identities are equal, and

@@ -10,8 +10,8 @@
    "title": "The cycle",
    "label": "formula:cycle",
    "file": "sections/s1-formula.tex",
-   "line": 114,
-   "end_line": 157,
+   "line": 115,
+   "end_line": 158,
    "section": "1.2",
    "section_title": "Four steps",
    "status_class": "none",
@@ -128,9 +128,7 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [
-    "lem:regimes-source",
-    "prop:uncolouring",
-    "ex:ground-labels"
+    "prop:uncolouring"
    ],
    "fingerprint": "d235666d7712fb3e",
    "proof_fingerprint": null,
@@ -283,8 +281,8 @@
    "title": "Requirement projections",
    "label": "def:requirement",
    "file": "sections/s2-configurations.tex",
-   "line": 380,
-   "end_line": 397,
+   "line": 371,
+   "end_line": 387,
    "section": "2.4",
    "section_title": "Requirement and projections",
    "status_class": "none",
@@ -294,9 +292,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "8c5b1182954ea461",
+   "fingerprint": "3178f95756d81339",
    "proof_fingerprint": null,
-   "statement": "A \\emph{requirement set} $R$ is a set of literals, each up to renaming. An\noccurrence of a labelled configuration is \\emph{required on $B$} relative\nto $R$ when its label is a literal on $B$ that lies in $R$, and relative to\na set of obligations $O$ when it is required relative to $\\Req(O)$. The\n\\emph{requirement projection} $\\cp_{B,R}$ of $\\Lam$ keeps the labelled\nconfigurations with no occurrence required on $B$ relative to $R$, and\nsends the others to $\\zs$; its image $\\Img_{B,R}$ is the span of the\nconfigurations it keeps. A configuration of $\\Alg$ is \\emph{$B$-free} when\nnone of its literals is on $B$; the \\emph{completeness projection} $\\cp_B$\nof $\\Alg$ keeps the $B$-free configurations and sends the others to $\\zs$.\nIts image $\\Free{B}$ is the span of the $B$-free configurations, and its\nkernel $\\Ideal{B}$ the span of the others, so that\n\\begin{leftdisplay}\n\\Alg = \\Free{B} \\oplus \\Ideal{B}.\n\\end{leftdisplay}",
+   "statement": "A \\emph{requirement set} $R$ is a set of literals, each up to renaming. An\noccurrence of a labelled configuration is \\emph{required on $B$} relative\nto $R$ when its label is a literal on $B$ that lies in $R$. The\n\\emph{requirement projection} $\\cp_{B,R}$ of $\\Lam$ keeps the labelled\nconfigurations with no occurrence required on $B$ relative to $R$, and\nsends the others to $\\zs$; its image $\\Img_{B,R}$ is the span of the\nconfigurations it keeps. A configuration of $\\Alg$ is \\emph{$B$-free} when\nnone of its literals is on $B$; the \\emph{completeness projection} $\\cp_B$\nof $\\Alg$ keeps the $B$-free configurations and sends the others to $\\zs$.\nIts image $\\Free{B}$ is the span of the $B$-free configurations, and its\nkernel $\\Ideal{B}$ the span of the others, so that\n\\begin{leftdisplay}\n\\Alg = \\Free{B} \\oplus \\Ideal{B}.\n\\end{leftdisplay}",
    "checks": []
   },
   {
@@ -307,8 +305,8 @@
    "title": "Projections are homomorphisms",
    "label": "prop:closure",
    "file": "sections/s2-configurations.tex",
-   "line": 405,
-   "end_line": 424,
+   "line": 406,
+   "end_line": 425,
    "section": "2.4",
    "section_title": "Requirement and projections",
    "status_class": "partly Lean",
@@ -978,9 +976,9 @@
     "formula:cycle",
     "cor:closure-forgets"
    ],
-   "fingerprint": "44e2e041148a8632",
+   "fingerprint": "dcfc86f208c42e0d",
    "proof_fingerprint": "18dde521b92cbbe2",
-   "statement": "For every set of symbols $B$, and with no condition on any obligations,\n\\begin{leftdisplay}\n\\Forget \\circ \\D_B = \\D_B \\circ \\Forget, \\qquad\n\\Forget \\fus{G}{H}_B = \\fus{\\Forget G}{\\Forget H}_B\n  \\qquad (G, H \\in \\series{\\Lam}).\n\\end{leftdisplay}",
+   "statement": "For every set of symbols $B$, and with no condition on any requirement,\n\\begin{leftdisplay}\n\\Forget \\circ \\D_B = \\D_B \\circ \\Forget, \\qquad\n\\Forget \\fus{G}{H}_B = \\fus{\\Forget G}{\\Forget H}_B\n  \\qquad (G, H \\in \\series{\\Lam}).\n\\end{leftdisplay}",
    "checks": []
   },
   {
@@ -1748,7 +1746,7 @@
     "rem:contraction-summands"
    ],
    "fingerprint": "c5c56c5df861aadf",
-   "proof_fingerprint": "c9dc13e212e64ffc",
+   "proof_fingerprint": "ea14f9ccd8e8e50e",
    "statement": "Let the ranked signature have an associative and commutative binary\nsymbol $+$ and otherwise infinitely many constants, with or without a\nunit, a constant $\\sy o$ with $x + \\sy o = x$, and with or without\nidempotency, $x + x = x$. No finite combination $R$ of unifiers of\n$x + y \\eqd u + v$ on $V := \\{x, y, u, v\\}$ has $\\chi_R$ equal to the\nindicator function of $\\Sol^V(x + y \\eqd u + v)$. So none of these four\ntheories has property~\\textup{(F)}, and modulo none of them does a\ncontraction by unifiers satisfy \\textup{(C3)}, \\textup{(C4)},\n\\textup{(H1)} and \\textup{(H2)}.",
    "checks": []
   },
@@ -2064,7 +2062,7 @@
    "label": "def:execution",
    "file": "sections/s4-execution.tex",
    "line": 99,
-   "end_line": 117,
+   "end_line": 115,
    "section": "4.1",
    "section_title": "Expectation and execution",
    "status_class": "none",
@@ -2076,9 +2074,9 @@
    "cited_by": [
     "thm:goi-wick"
    ],
-   "fingerprint": "2aef8f9b8cf2d441",
+   "fingerprint": "23786b4ec2bef7bf",
    "proof_fingerprint": null,
-   "statement": "For a set of symbols $B$ and a requirement set $R$, the \\emph{expectation}\non $\\series{\\Lam}$ is\n\\begin{leftdisplay}\n\\E_{B,R}[F] &:= \\cp_{B,R} \\, e^{\\D_B} F, &\n\\E_{B,O} &:= \\E_{B,\\Req(O)},\n\\end{leftdisplay}\nfor a set of obligations $O$, and $\\E_B := \\cp_B \\, e^{\\D_B}$ under\ncompleteness, on $\\series{\\Lam}$ and on $\\series{\\Alg}$. An\n\\emph{algebraic programme} is a pair $(S, O)$ of a series\n$S \\in z\\series{\\Lam}$ and a set of obligations $O$. Its \\emph{execution}\non $B$ is the algebraic programme\n\\begin{leftdisplay}\n(S, O)_B := \\bigl(\\log \\E_{B,O}\\bigl[e^S\\bigr], \\; O\\bigr).\n\\end{leftdisplay}\nWhen $O$ is fixed we write $S_B := \\log \\E_{B,O}[e^S]$, and under\ncompleteness $S_B := \\log \\E_B[e^S]$, also for $S \\in z\\series{\\Alg}$.\nAlgebraic programmes add by $(S, O) + (T, O') := (S + T, O \\cup O')$.",
+   "statement": "For a set of symbols $B$ and a requirement set $R$, the \\emph{expectation}\non $\\series{\\Lam}$ is\n\\begin{leftdisplay}\n\\E_{B,R}[F] := \\cp_{B,R} \\, e^{\\D_B} F,\n\\end{leftdisplay}\nand $\\E_B := \\cp_B \\, e^{\\D_B}$ under completeness, on $\\series{\\Lam}$ and\non $\\series{\\Alg}$. An \\emph{algebraic programme} is a pair $(S, R)$ of a\nseries $S \\in z\\series{\\Lam}$ and a requirement set $R$. Its\n\\emph{execution} on $B$ is the algebraic programme\n\\begin{leftdisplay}\n(S, R)_B := \\bigl(\\log \\E_{B,R}\\bigl[e^S\\bigr], \\; R\\bigr).\n\\end{leftdisplay}\nWhen $R$ is fixed we write $S_B := \\log \\E_{B,R}[e^S]$, and under\ncompleteness $S_B := \\log \\E_B[e^S]$, also for $S \\in z\\series{\\Alg}$.\nAlgebraic programmes add by $(S, R) + (T, R') := (S + T, R \\cup R')$.",
    "checks": []
   },
   {
@@ -2089,8 +2087,8 @@
    "title": "Expectation of a configuration",
    "label": "prop:expectation",
    "file": "sections/s4-execution.tex",
-   "line": 139,
-   "end_line": 152,
+   "line": 137,
+   "end_line": 150,
    "section": "4.1",
    "section_title": "Expectation and execution",
    "status_class": "partly Lean",
@@ -2125,8 +2123,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 160,
-     "end_line": 175
+     "line": 158,
+     "end_line": 173
     }
    ],
    "cites": [
@@ -2151,8 +2149,8 @@
    "title": "Completeness forgets labels",
    "label": "cor:closure-forgets",
    "file": "sections/s4-execution.tex",
-   "line": 181,
-   "end_line": 191,
+   "line": 180,
+   "end_line": 190,
    "section": "4.1",
    "section_title": "Expectation and execution",
    "status_class": "by hand",
@@ -2161,8 +2159,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 194,
-     "end_line": 201
+     "line": 193,
+     "end_line": 200
     }
    ],
    "cites": [
@@ -2249,8 +2247,8 @@
    "title": "Programmes",
    "label": "def:programme",
    "file": "sections/s4-execution.tex",
-   "line": 320,
-   "end_line": 337,
+   "line": 321,
+   "end_line": 347,
    "section": "4.2",
    "section_title": "Programmes and interactions",
    "status_class": "none",
@@ -2262,9 +2260,9 @@
    "cited_by": [
     "cor:loop-staging"
    ],
-   "fingerprint": "f7f0957f37ef5871",
+   "fingerprint": "2e30e9b1808cb3b0",
    "proof_fingerprint": null,
-   "statement": "A \\emph{programme} $X$ is a programme of~\\compI\\ (Definition\n``Programmes'') with its weights in $\\field$: a groupoid, also written $X$,\nwhose hom-sets are finite; a functor $p \\colon X \\to \\Rcat$, which gives\neach object $x$ a labelled list $p(x)$ and each morphism a bijection of\npositions; a \\emph{weight} $w(x) \\in \\field$ and a \\emph{degree}\n$n(x) \\geq 1$ for each object, equal on isomorphic objects; and a set\n$\\ob(X)$ of \\emph{obligations} that contains every label of every $p(x)$.\nIt is \\emph{finite in each degree} when it has finitely many classes of\nobjects of each degree, and its \\emph{series} is then\n\\begin{leftdisplay}\n\\mu(X) := \\sum_{[x]} \\frac{w(x)}{\\lvert \\Aut x \\rvert} \\, z^{n(x)} \\, p(x)\n  \\;\\in\\; z\\series{\\Lam},\n\\end{leftdisplay}\nsummed over the classes of objects, with $p(x)$ read as its labelled\nconfiguration. The \\emph{sum} $X + Y$ and the empty programme $\\zs$ are\nthose of~\\compI\\ (Definition ``Plain programmes as programmes, sums'').",
+   "statement": "A \\emph{programme} $X$ is a programme of~\\compI\\ (Definition\n``Programmes'') with its weights in $\\field$: a groupoid, also written $X$,\nwhose hom-sets are finite; a functor $p \\colon X \\to \\Rcat$, which gives\neach object $x$ a labelled list $p(x)$ and each morphism a bijection of\npositions; a \\emph{weight} $w(x) \\in \\field$ and a \\emph{degree}\n$n(x) \\geq 1$ for each object, equal on isomorphic objects; and a\nrequirement set $\\Req(X)$, its \\emph{requirement}, that contains every\nliteral with a partner among its labels:\n\\begin{leftdisplay}\n\\Req\\bigl(\\labels(X)\\bigr) \\subseteq \\Req(X),\n\\end{leftdisplay}\nwhere $\\labels(X)$ is the set of the labels of the $p(x)$. This condition\nis the \\emph{representation invariant}. The programme is \\emph{finite in\neach degree} when it has finitely many classes of objects of each degree,\nand its \\emph{series} is then\n\\begin{leftdisplay}\n\\mu(X) := \\sum_{[x]} \\frac{w(x)}{\\lvert \\Aut x \\rvert} \\, z^{n(x)} \\, p(x)\n  \\;\\in\\; z\\series{\\Lam},\n\\end{leftdisplay}\nsummed over the classes of objects, with $p(x)$ read as its labelled\nconfiguration. The \\emph{sum} $X + Y$ and the empty programme $\\zs$ are\nthose of~\\compI\\ (Definition ``Plain programmes as programmes, sums''):\n$X + Y$ is the disjoint union, with\n$\\Req(X + Y) := \\Req(X) \\cup \\Req(Y)$, and $\\zs$ has no object and the\nempty requirement.",
    "checks": []
   },
   {
@@ -2275,8 +2273,8 @@
    "title": "Interactions and execution, after~\\compI",
    "label": "def:interaction",
    "file": "sections/s4-execution.tex",
-   "line": 366,
-   "end_line": 407,
+   "line": 381,
+   "end_line": 423,
    "section": "4.2",
    "section_title": "Programmes and interactions",
    "status_class": "none",
@@ -2288,9 +2286,9 @@
    "cited_by": [
     "def:numbers"
    ],
-   "fingerprint": "4b50e563e676a6b4",
+   "fingerprint": "f1f41d0d21ac7458",
    "proof_fingerprint": null,
-   "statement": "Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.\n\\begin{enumerate}\n\\item An \\emph{interaction} $\\Gamma$ over $X$ has a finite nonempty set\n  $V_\\Gamma$ of \\emph{instances}, an object $x_v$ of $X$ at each instance\n  $v$, and a set $M_\\Gamma$ of \\emph{links}, disjoint sets of two\n  \\emph{occurrences} $o = (v, r)$, $r$ a position of $p(x_v)$, with the\n  \\emph{value} $e_o$ there, its variables $y$ renamed $y_v$, and the\n  \\emph{label} $\\ell_o$ there. A link between the values $f^s(t)$ and\n  $f^{\\bar s}(u)$ gives the equation $t \\eqd u$, and $E(\\Gamma)$ is the\n  set of these equations.\n\\item $\\Gamma$ is \\emph{admissible on $B$} when $\\ell_o \\dual \\ell_{o'}$\n  and $\\sym(\\ell_o) \\in B$ for every link $\\{o, o'\\}$; \\emph{connected}\n  when every two instances are joined by a path of links; \\emph{solvable}\n  when $E(\\Gamma)$ has a unifier; \\emph{complete on $B$ relative to $O$}\n  when every occurrence $o$ with $\\ell_o \\in \\Req_B(O)$ is linked; and\n  \\emph{accepted on $B$ relative to $O$} when it is all four.\n\\item A solvable $\\Gamma$ has the \\emph{residual} $\\res(\\Gamma)$, the\n  labelled list of its unlinked occurrences $o$, with the values\n  $e_o[\\theta_\\Gamma]$ under a principal unifier $\\theta_\\Gamma$ of\n  $E(\\Gamma)$ and the labels $\\ell_o$; and every $\\Gamma$ has the\n  \\emph{weight} $w(\\Gamma) := \\prod_{v} w(x_v)$ and the \\emph{degree}\n  $n(\\Gamma) := \\sum_{v} n(x_v)$.\n\\item An \\emph{isomorphism} $(\\phi, g) \\colon \\Gamma \\to \\Gamma'$ is a\n  bijection $\\phi \\colon V_\\Gamma \\to V_{\\Gamma'}$ with a morphism\n  $g_v \\colon x_v \\to x'_{\\phi(v)}$ of $X$ at each instance, whose\n  \\emph{occurrence map} $(v, r) \\mapsto (\\phi(v), p(g_v)(r))$ carries the\n  links of $\\Gamma$ onto those of $\\Gamma'$. A \\emph{class} is an\n  isomorphism class, and\n  $\\Aut\\Gamma$ is the group of the isomorphisms of $\\Gamma$ onto itself.\n\\item The \\emph{interaction groupoid} $\\Int_{B,O}(X)$ has the interactions\n  accepted on $B$ relative to $O$ as objects and their isomorphisms as\n  morphisms, and $\\Int_B(X) := \\Int_{B, \\ob(X)}(X)$. The \\emph{execution}\n  of $X$ on $B$ is the programme $X_B := \\Int_B(X)$, with the functor\n  $\\res$, the weights $w(\\Gamma)$, the degrees $n(\\Gamma)$ and the\n  obligations $\\ob(X)$. A skeletal presentation of $X_B$, with one\n  interaction $\\delta_\\kappa$ in each class $\\kappa$, is a \\emph{residual\n  programme}. The \\emph{groupoid weight} of $\\Gamma$ is\n  $w(\\Gamma) / \\lvert\\Aut\\Gamma\\rvert$.\n\\end{enumerate}",
+   "statement": "Let $X$ be a programme, $B$ a set of symbols and $R$ a requirement set.\n\\begin{enumerate}\n\\item An \\emph{interaction} $\\Gamma$ over $X$ has a finite nonempty set\n  $V_\\Gamma$ of \\emph{instances}, an object $x_v$ of $X$ at each instance\n  $v$, and a set $M_\\Gamma$ of \\emph{links}, disjoint sets of two\n  \\emph{occurrences} $o = (v, r)$, $r$ a position of $p(x_v)$, with the\n  \\emph{value} $e_o$ there, its variables $y$ renamed $y_v$, and the\n  \\emph{label} $\\ell_o$ there. A link between the values $f^s(t)$ and\n  $f^{\\bar s}(u)$ gives the equation $t \\eqd u$, and $E(\\Gamma)$ is the\n  set of these equations.\n\\item $\\Gamma$ is \\emph{admissible on $B$} when $\\ell_o \\dual \\ell_{o'}$\n  and $\\sym(\\ell_o) \\in B$ for every link $\\{o, o'\\}$; \\emph{connected}\n  when every two instances are joined by a path of links; \\emph{solvable}\n  when $E(\\Gamma)$ has a unifier; \\emph{complete on $B$ relative to $R$}\n  when every occurrence $o$ whose label $\\ell_o$ is a literal on $B$ in\n  $R$ is linked; and \\emph{accepted on $B$ relative to $R$} when it is all\n  four.\n\\item A solvable $\\Gamma$ has the \\emph{residual} $\\res(\\Gamma)$, the\n  labelled list of its unlinked occurrences $o$, with the values\n  $e_o[\\theta_\\Gamma]$ under a principal unifier $\\theta_\\Gamma$ of\n  $E(\\Gamma)$ and the labels $\\ell_o$; and every $\\Gamma$ has the\n  \\emph{weight} $w(\\Gamma) := \\prod_{v} w(x_v)$ and the \\emph{degree}\n  $n(\\Gamma) := \\sum_{v} n(x_v)$.\n\\item An \\emph{isomorphism} $(\\phi, g) \\colon \\Gamma \\to \\Gamma'$ is a\n  bijection $\\phi \\colon V_\\Gamma \\to V_{\\Gamma'}$ with a morphism\n  $g_v \\colon x_v \\to x'_{\\phi(v)}$ of $X$ at each instance, whose\n  \\emph{occurrence map} $(v, r) \\mapsto (\\phi(v), p(g_v)(r))$ carries the\n  links of $\\Gamma$ onto those of $\\Gamma'$. A \\emph{class} is an\n  isomorphism class, and\n  $\\Aut\\Gamma$ is the group of the isomorphisms of $\\Gamma$ onto itself.\n\\item The \\emph{interaction groupoid} $\\Int_{B,R}(X)$ has the interactions\n  accepted on $B$ relative to $R$ as objects and their isomorphisms as\n  morphisms, and $\\Int_B(X) := \\Int_{B, \\Req(X)}(X)$. The \\emph{execution}\n  of $X$ on $B$ is the programme $X_B := \\Int_B(X)$, with the functor\n  $\\res$, the weights $w(\\Gamma)$, the degrees $n(\\Gamma)$ and the\n  requirement $\\Req(X)$. A skeletal presentation of $X_B$, with one\n  interaction $\\delta_\\kappa$ in each class $\\kappa$, is a \\emph{residual\n  programme}. The \\emph{groupoid weight} of $\\Gamma$ is\n  $w(\\Gamma) / \\lvert\\Aut\\Gamma\\rvert$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -2301,8 +2299,8 @@
    "title": "Valuation",
    "label": "lem:valuation",
    "file": "sections/s4-execution.tex",
-   "line": 505,
-   "end_line": 533,
+   "line": 524,
+   "end_line": 552,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -2317,8 +2315,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 551,
-     "end_line": 564
+     "line": 570,
+     "end_line": 583
     },
     {
      "file": "sections/app-proofs-execution.tex",
@@ -2366,12 +2364,12 @@
    "title": "Correspondence",
    "label": "thm:correspondence",
    "file": "sections/s4-execution.tex",
-   "line": 589,
-   "end_line": 608,
+   "line": 608,
+   "end_line": 627,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
-   "status": "partly Lean: under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; by hand: labelled programmes with groups and every set of obligations, proof in the paper; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks",
+   "status": "partly Lean: under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; by hand: labelled programmes with groups and every requirement set, proof in the paper; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks",
    "lean": [
     {
      "name": "Contraction.Family.hide_programme",
@@ -2382,8 +2380,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 616,
-     "end_line": 627
+     "line": 635,
+     "end_line": 646
     }
    ],
    "cites": [
@@ -2406,9 +2404,9 @@
     "prop:loop-expansion",
     "cor:loop-staging"
    ],
-   "fingerprint": "b49f68039fd2e645",
-   "proof_fingerprint": "2d334e19070edeae",
-   "statement": "Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$\na set of expressions. Then\n\\begin{leftdisplay}\n\\log \\E_{B,O}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{[\\Gamma]}\n  \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n  \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of $\\Int_{B,O}(X)$. In particular, with\n$O = \\ob(X)$, the square\n\\[\n\\begin{tikzcd}[column sep=7em, row sep=2.6em]\nX \\arrow[r, mapsto, \"\\text{execute on } B\"] \\arrow[d, mapsto, \"\\mu\"']\n  & X_B \\arrow[d, mapsto, \"\\mu\"] \\\\\n\\mu(X) \\arrow[r, mapsto, \"{\\log \\E_{B,\\ob(X)}[e^{(\\cdot)}]}\"']\n  & \\mu(X_B) = \\mu(X)_B\n\\end{tikzcd}\n\\]\ncommutes: the series of the execution is the execution of the series.",
+   "fingerprint": "eb9e0db4f9a3fd3f",
+   "proof_fingerprint": "04302c585bf60f0e",
+   "statement": "Let $X$ be a programme finite in each degree, $B$ a set of symbols and $R$\na requirement set. Then\n\\begin{leftdisplay}\n\\log \\E_{B,R}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{[\\Gamma]}\n  \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n  \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of $\\Int_{B,R}(X)$. In particular, with\n$R = \\Req(X)$, the square\n\\[\n\\begin{tikzcd}[column sep=7em, row sep=2.6em]\nX \\arrow[r, mapsto, \"\\text{execute on } B\"] \\arrow[d, mapsto, \"\\mu\"']\n  & X_B \\arrow[d, mapsto, \"\\mu\"] \\\\\n\\mu(X) \\arrow[r, mapsto, \"{\\log \\E_{B,\\Req(X)}[e^{(\\cdot)}]}\"']\n  & \\mu(X_B) = \\mu(X)_B\n\\end{tikzcd}\n\\]\ncommutes: the series of the execution is the execution of the series.",
    "checks": []
   },
   {
@@ -2419,8 +2417,8 @@
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 637,
-   "end_line": 645,
+   "line": 656,
+   "end_line": 664,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -2435,8 +2433,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 650,
-     "end_line": 654
+     "line": 669,
+     "end_line": 673
     }
    ],
    "cites": [
@@ -2448,9 +2446,9 @@
     "cor:at-one-complex",
     "ex:witness"
    ],
-   "fingerprint": "d5410e0f27e1347e",
-   "proof_fingerprint": "673671d648d0e5d5",
-   "statement": "Let $X$ and $Y$ be programmes finite in each degree with\n$\\mu(X) = \\mu(Y)$ and $\\ob(X) = \\ob(Y)$. Then $\\mu(X_B) = \\mu(Y_B)$ for\nevery set of symbols $B$. In particular, listing a clause twice, with\nweights $w_1$ and $w_2$, is the same as listing it once with weight\n$w_1 + w_2$; a clause can be replaced by a variant; and a clause with\ngroup $G$ and weight $w$ executes as one with the trivial group and weight\n$w / \\lvert G \\rvert$.",
+   "fingerprint": "1d2e2f54e3cd3e9f",
+   "proof_fingerprint": "cdae06ea91f18e21",
+   "statement": "Let $X$ and $Y$ be programmes finite in each degree with\n$\\mu(X) = \\mu(Y)$ and $\\Req(X) = \\Req(Y)$. Then $\\mu(X_B) = \\mu(Y_B)$ for\nevery set of symbols $B$. In particular, listing a clause twice, with\nweights $w_1$ and $w_2$, is the same as listing it once with weight\n$w_1 + w_2$; a clause can be replaced by a variant; and a clause with\ngroup $G$ and weight $w$ executes as one with the trivial group and weight\n$w / \\lvert G \\rvert$.",
    "checks": []
   },
   {
@@ -2461,8 +2459,8 @@
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 664,
-   "end_line": 674,
+   "line": 683,
+   "end_line": 693,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2474,9 +2472,9 @@
    "cited_by": [
     "ex:cycle-index"
    ],
-   "fingerprint": "720d9a683abf1614",
+   "fingerprint": "9b7b5284fdb2b777",
    "proof_fingerprint": null,
-   "statement": "The group of a clause of $X_B$ is kept as a group, with its action, and\nnot only as the permutations of positions it induces. In the example that\nopens this section, the plain programme $X = [\\sy b^+, \\sy b^-]$ requires both\nof its literals on $\\sy b$, since each has a partner among its obligations,\nand the classes of $\\Int_{\\sy b}(X)$ are the $k$-cycles: each has the empty\nresidual and the rotation group of order $k$, which acts trivially on the\npositions of $\\emptyconf$. The theorem gives $\\mu(X_{\\sy b}) = -\\log(1 - z) \\,\n\\emptyconf$, with the coefficient $1/k$ in degree $k$: it needs all $k$\nelements of each group.",
+   "statement": "The group of a clause of $X_B$ is kept as a group, with its action, and\nnot only as the permutations of positions it induces. In the example that\nopens this section, the plain programme $X = [\\sy b^+, \\sy b^-]$ requires both\nof its literals on $\\sy b$, since each has a partner among its expressions,\nand the classes of $\\Int_{\\sy b}(X)$ are the $k$-cycles: each has the empty\nresidual and the rotation group of order $k$, which acts trivially on the\npositions of $\\emptyconf$. The theorem gives $\\mu(X_{\\sy b}) = -\\log(1 - z) \\,\n\\emptyconf$, with the coefficient $1/k$ in degree $k$: it needs all $k$\nelements of each group.",
    "checks": []
   },
   {
@@ -2487,8 +2485,8 @@
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 676,
-   "end_line": 686,
+   "line": 695,
+   "end_line": 705,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2511,8 +2509,8 @@
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 688,
-   "end_line": 697,
+   "line": 707,
+   "end_line": 716,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2539,8 +2537,8 @@
    "title": "Absolute class sums and numbers",
    "label": "def:numbers",
    "file": "sections/s4-execution.tex",
-   "line": 703,
-   "end_line": 722,
+   "line": 722,
+   "end_line": 741,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2552,9 +2550,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "36645794d26f6603",
+   "fingerprint": "720d092fea1b6218",
    "proof_fingerprint": null,
-   "statement": "Let $\\field \\subseteq \\mathbb{C}$, and write $\\ell^1(\\Lam)$ for the complex\ncombinations $a = \\sum_K a_K K$ of labelled configurations with\n$\\lVert a \\rVert := \\sum_K \\lvert a_K \\rvert < \\infty$. For a programme $Y$\nand $r \\ge 0$, the \\emph{absolute class sum} of $Y$ at $r$ is\n\\begin{leftdisplay}\nA(Y, r) := \\sum_{[y]} \\frac{\\lvert w(y) \\rvert}{\\lvert \\Aut y \\rvert} \\,\n  r^{n(y)} \\;\\in\\; [0, \\infty],\n\\end{leftdisplay}\nsummed over the classes of objects; when $A(Y, r) < \\infty$ and\n$\\lvert x \\rvert \\le r$, the \\emph{number} of $Y$ at $x$ is\n\\begin{leftdisplay}\n\\mu_x(Y) := \\sum_{[y]} \\frac{w(y)}{\\lvert \\Aut y \\rvert} \\, x^{n(y)} \\,\n  p(y) \\;\\in\\; \\ell^1(\\Lam).\n\\end{leftdisplay}\nFor a programme $X$, a set of symbols $B$ and a set of expressions $O$,\nboth are taken for the interaction groupoid $\\Int_{B,O}(X)$, with the\nresiduals, weights and degrees of Definition~\\ref{def:interaction}: the\n\\emph{number of the execution} at $x$ is $\\mu_x(\\Int_{B,O}(X))$.",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, and write $\\ell^1(\\Lam)$ for the complex\ncombinations $a = \\sum_K a_K K$ of labelled configurations with\n$\\lVert a \\rVert := \\sum_K \\lvert a_K \\rvert < \\infty$. For a programme $Y$\nand $r \\ge 0$, the \\emph{absolute class sum} of $Y$ at $r$ is\n\\begin{leftdisplay}\nA(Y, r) := \\sum_{[y]} \\frac{\\lvert w(y) \\rvert}{\\lvert \\Aut y \\rvert} \\,\n  r^{n(y)} \\;\\in\\; [0, \\infty],\n\\end{leftdisplay}\nsummed over the classes of objects; when $A(Y, r) < \\infty$ and\n$\\lvert x \\rvert \\le r$, the \\emph{number} of $Y$ at $x$ is\n\\begin{leftdisplay}\n\\mu_x(Y) := \\sum_{[y]} \\frac{w(y)}{\\lvert \\Aut y \\rvert} \\, x^{n(y)} \\,\n  p(y) \\;\\in\\; \\ell^1(\\Lam).\n\\end{leftdisplay}\nFor a programme $X$, a set of symbols $B$ and a requirement set $R$,\nboth are taken for the interaction groupoid $\\Int_{B,R}(X)$, with the\nresiduals, weights and degrees of Definition~\\ref{def:interaction}: the\n\\emph{number of the execution} at $x$ is $\\mu_x(\\Int_{B,R}(X))$.",
    "checks": []
   },
   {
@@ -2565,8 +2563,8 @@
    "title": "Absolute convergence",
    "label": "thm:absolute",
    "file": "sections/s4-execution.tex",
-   "line": 743,
-   "end_line": 763,
+   "line": 762,
+   "end_line": 782,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -2575,8 +2573,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 766,
-     "end_line": 792
+     "line": 785,
+     "end_line": 811
     }
    ],
    "cites": [
@@ -2587,9 +2585,9 @@
     "ex:grouping",
     "cor:at-one-complex"
    ],
-   "fingerprint": "c814ccceb15abce2",
-   "proof_fingerprint": "03cd5dc7632abd72",
-   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $X$ a programme finite in each degree,\n$B$ a set of symbols, $O$ a set of expressions and $r > 0$ with\n$A := A(\\Int_{B,O}(X), r) < \\infty$. Write\n$\\log \\E_{B,O}[e^{\\mu(X)}] = \\sum_n S_n z^n$ and\n$\\E_{B,O}[e^{\\mu(X)}] = \\sum_n E_n z^n$. Then for every $x$ with\n$\\lvert x \\rvert \\le r$:\n\\begin{enumerate}\n\\item the series $S(x) := \\sum_n S_n x^n$ converges absolutely in\n  $\\ell^1(\\Lam)$, its sum is the number $\\mu_x(\\Int_{B,O}(X))$, and\n  $\\lVert S(x) \\rVert \\le A$;\n\\item $E(x) := \\sum_n E_n x^n$ converges absolutely in $\\ell^1(\\Lam)$, and\n  $E(x) = \\exp S(x)$, the exponential of the Banach algebra\n  $\\ell^1(\\Lam)$, with $\\lVert E(x) \\rVert \\le e^A$;\n\\item for every character $\\chi$ of $\\Lam$ with $\\lvert \\chi(K) \\rvert \\le\n  1$ for all labelled configurations $K$, such as the augmentation and the\n  closed part, $\\chi(E(x)) = e^{\\chi(S(x))} \\ne 0$, and $\\chi(S(x))$ is\n  the logarithm of $\\chi(E(x))$ continued along the segment from $0$ to\n  $x$.\n\\end{enumerate}",
+   "fingerprint": "122889677b81f534",
+   "proof_fingerprint": "f8c4c746ae5ff1f0",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $X$ a programme finite in each degree,\n$B$ a set of symbols, $R$ a requirement set and $r > 0$ with\n$A := A(\\Int_{B,R}(X), r) < \\infty$. Write\n$\\log \\E_{B,R}[e^{\\mu(X)}] = \\sum_n S_n z^n$ and\n$\\E_{B,R}[e^{\\mu(X)}] = \\sum_n E_n z^n$. Then for every $x$ with\n$\\lvert x \\rvert \\le r$:\n\\begin{enumerate}\n\\item the series $S(x) := \\sum_n S_n x^n$ converges absolutely in\n  $\\ell^1(\\Lam)$, its sum is the number $\\mu_x(\\Int_{B,R}(X))$, and\n  $\\lVert S(x) \\rVert \\le A$;\n\\item $E(x) := \\sum_n E_n x^n$ converges absolutely in $\\ell^1(\\Lam)$, and\n  $E(x) = \\exp S(x)$, the exponential of the Banach algebra\n  $\\ell^1(\\Lam)$, with $\\lVert E(x) \\rVert \\le e^A$;\n\\item for every character $\\chi$ of $\\Lam$ with $\\lvert \\chi(K) \\rvert \\le\n  1$ for all labelled configurations $K$, such as the augmentation and the\n  closed part, $\\chi(E(x)) = e^{\\chi(S(x))} \\ne 0$, and $\\chi(S(x))$ is\n  the logarithm of $\\chi(E(x))$ continued along the segment from $0$ to\n  $x$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -2600,8 +2598,8 @@
    "title": "Merging clauses",
    "label": "prop:merging-numbers",
    "file": "sections/s4-execution.tex",
-   "line": 807,
-   "end_line": 823,
+   "line": 826,
+   "end_line": 842,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -2610,8 +2608,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 826,
-     "end_line": 856
+     "line": 845,
+     "end_line": 875
     }
    ],
    "cites": [],
@@ -2620,9 +2618,9 @@
     "ex:grouping",
     "cor:at-one-complex"
    ],
-   "fingerprint": "efb08a5214ca5a95",
-   "proof_fingerprint": "a94405f214c3d215",
-   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $B$ a set of symbols and $O$ a set of\nexpressions. Let $X$ and $X'$ be programmes with trivial groups, presented\nby the labelled lists $L_j$, weights $w_j$ and degrees $n_j$ of their\nindices $j \\in J$, and $L'_k$, $w'_k$ and $n'_k$ for $k \\in J'$. Let\n$\\phi \\colon J \\to J'$ be a map with morphisms\n$\\beta_j \\colon L'_{\\phi(j)} \\to L_j$ of $\\Rcat$, such that\n$w'_k = \\sum_{\\phi(j) = k} w_j$ for each $k$, the sum converging\nabsolutely. If $A(\\Int_{B,O}(X), 1) < \\infty$, then\n\\begin{leftdisplay}\nA(\\Int_{B,O}(X'), 1) \\le A(\\Int_{B,O}(X), 1), \\qquad\n\\mu_1(\\Int_{B,O}(X')) = \\mu_1(\\Int_{B,O}(X)).\n\\end{leftdisplay}\nIf moreover $n_j = n'_{\\phi(j)}$ for all $j$, the same holds at every $x$\nwith $\\lvert x \\rvert \\le r$, for $r$ with\n$A(\\Int_{B,O}(X), r) < \\infty$.",
+   "fingerprint": "248a848b8b07f123",
+   "proof_fingerprint": "b4289ac2dff27b6c",
+   "statement": "Let $\\field \\subseteq \\mathbb{C}$, $B$ a set of symbols and $R$ a\nrequirement set. Let $X$ and $X'$ be programmes with trivial groups, presented\nby the labelled lists $L_j$, weights $w_j$ and degrees $n_j$ of their\nindices $j \\in J$, and $L'_k$, $w'_k$ and $n'_k$ for $k \\in J'$. Let\n$\\phi \\colon J \\to J'$ be a map with morphisms\n$\\beta_j \\colon L'_{\\phi(j)} \\to L_j$ of $\\Rcat$, such that\n$w'_k = \\sum_{\\phi(j) = k} w_j$ for each $k$, the sum converging\nabsolutely. If $A(\\Int_{B,R}(X), 1) < \\infty$, then\n\\begin{leftdisplay}\nA(\\Int_{B,R}(X'), 1) \\le A(\\Int_{B,R}(X), 1), \\qquad\n\\mu_1(\\Int_{B,R}(X')) = \\mu_1(\\Int_{B,R}(X)).\n\\end{leftdisplay}\nIf moreover $n_j = n'_{\\phi(j)}$ for all $j$, the same holds at every $x$\nwith $\\lvert x \\rvert \\le r$, for $r$ with\n$A(\\Int_{B,R}(X), r) < \\infty$.",
    "checks": []
   },
   {
@@ -2633,8 +2631,8 @@
    "title": "Numbers depend on the grouping",
    "label": "ex:grouping",
    "file": "sections/s4-execution.tex",
-   "line": 861,
-   "end_line": 898,
+   "line": 880,
+   "end_line": 917,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2664,8 +2662,8 @@
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 924,
-   "end_line": 944,
+   "line": 943,
+   "end_line": 963,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -2743,8 +2741,8 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 1003,
-   "end_line": 1012,
+   "line": 1022,
+   "end_line": 1031,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -2794,8 +2792,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1023,
-     "end_line": 1029
+     "line": 1042,
+     "end_line": 1048
     }
    ],
    "cites": [
@@ -2816,8 +2814,8 @@
    "title": "One required position at a time",
    "label": "prop:required-position",
    "file": "sections/s4-execution.tex",
-   "line": 1057,
-   "end_line": 1086,
+   "line": 1076,
+   "end_line": 1105,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -2826,8 +2824,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1089,
-     "end_line": 1111
+     "line": 1108,
+     "end_line": 1130
     }
    ],
    "cites": [
@@ -2852,8 +2850,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1129,
-   "end_line": 1155,
+   "line": 1148,
+   "end_line": 1174,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -2878,8 +2876,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1162,
-   "end_line": 1175,
+   "line": 1181,
+   "end_line": 1194,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -2889,7 +2887,7 @@
     {
      "file": "sections/app-proofs-execution.tex",
      "line": 150,
-     "end_line": 177
+     "end_line": 176
     }
    ],
    "cites": [
@@ -2901,9 +2899,9 @@
    "cited_by": [
     "prop:loop-expansion"
    ],
-   "fingerprint": "c2fbbee4e88d3054",
-   "proof_fingerprint": "530ddf05f8b6aaa2",
-   "statement": "Let $X$ be a programme finite in each degree, $B$ a set of symbols and\n$\\tau$ a formal parameter. The flow on $B$ is\n\\begin{leftdisplay}\n\\Flow_\\tau(\\mu(X)) = \\sum_{[\\Gamma]} \\tau^{\\lvert M_\\Gamma \\rvert} \\,\n  \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n  \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of the connected, solvable interactions over $X$\nadmissible on $B$, complete or not, which are the classes of\n$\\Int_{B,\\emptyset}(X)$. So $\\Flow^{(k)}$ sums those with $k$ links,\nwhatever the obligations, and $\\cp_{B,\\Req(O)} \\Flow_{1_B}(\\mu(X))$ keeps\nthose complete on $B$ relative to $O$.",
+   "fingerprint": "a3a3a234c972fc5a",
+   "proof_fingerprint": "9cf09eed8b466bf8",
+   "statement": "Let $X$ be a programme finite in each degree, $B$ a set of symbols and\n$\\tau$ a formal parameter. The flow on $B$ is\n\\begin{leftdisplay}\n\\Flow_\\tau(\\mu(X)) = \\sum_{[\\Gamma]} \\tau^{\\lvert M_\\Gamma \\rvert} \\,\n  \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n  \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of the connected, solvable interactions over $X$\nadmissible on $B$, complete or not, which are the classes of\n$\\Int_{B,\\emptyset}(X)$. So $\\Flow^{(k)}$ sums those with $k$ links,\nwhatever the requirement, and $\\cp_{B,R} \\Flow_{1_B}(\\mu(X))$ keeps\nthose complete on $B$ relative to a requirement set $R$.",
    "checks": []
   },
   {
@@ -2925,9 +2923,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "b611b3fc8b357d47",
+   "fingerprint": "b16b82f63db4e094",
    "proof_fingerprint": null,
-   "statement": "Let $O := \\emptyset$, so that $R = \\Req(\\emptyset)$ is empty and no\noccurrence is required, and let $S := z K$ with\n$K := [\\lab{\\sy c^+}{\\sy c^+}, \\lab{\\sy c^-}{\\sy c^-}]$. The one pair of\n$K$ is solvable and contracts to $\\emptyconf$. In degree $1$, executing on\n$\\sy c$ adds this contraction to $K$, and executing again adds it a second\ntime:\n\\begin{leftdisplay}\n&S_{\\sy c} = z K + z \\, \\emptyconf + \\cdots, \\qquad\n  (S_{\\sy c})_{\\sy c} = z K + 2 z \\, \\emptyconf + \\cdots,\n\\end{leftdisplay}\nwhere the dots stand for terms of degree at least $2$. Under completeness\nboth are $z \\, \\emptyconf + \\cdots$, and they are equal: the two\noccurrences of $K$ are required, the first stage links them, and the second\nfinds nothing on $\\sy c$ to link.",
+   "statement": "Let $R := \\emptyset$, so that no occurrence is required, and let\n$S := z K$ with\n$K := [\\lab{\\sy c^+}{\\sy c^+}, \\lab{\\sy c^-}{\\sy c^-}]$. The one pair of\n$K$ is solvable and contracts to $\\emptyconf$. In degree $1$, executing on\n$\\sy c$ adds this contraction to $K$, and executing again adds it a second\ntime:\n\\begin{leftdisplay}\n&S_{\\sy c} = z K + z \\, \\emptyconf + \\cdots, \\qquad\n  (S_{\\sy c})_{\\sy c} = z K + 2 z \\, \\emptyconf + \\cdots,\n\\end{leftdisplay}\nwhere the dots stand for terms of degree at least $2$. Under completeness\nboth are $z \\, \\emptyconf + \\cdots$, and they are equal: the two\noccurrences of $K$ are required, the first stage links them, and the second\nfinds nothing on $\\sy c$ to link.",
    "checks": []
   },
   {
@@ -2939,7 +2937,7 @@
    "label": "def:graph",
    "file": "sections/s5-composition.tex",
    "line": 70,
-   "end_line": 89,
+   "end_line": 88,
    "section": "5.1",
    "section_title": "Regimes",
    "status_class": "none",
@@ -2949,9 +2947,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "b016232e489b58b4",
+   "fingerprint": "bbbe5c26eaba763c",
    "proof_fingerprint": null,
-   "statement": "For a set of symbols $B$, the \\emph{contraction graph} $\\Graph_B$ has the\ntypes as vertices, and an edge $\\{\\ell, \\ell'\\}$ whenever $\\ell$ and\n$\\ell'$ are complementary types with their symbol in $B$, a loop when\n$\\ell = \\ell'$; the \\emph{symbol} of the edge is the symbol of its ends.\nFor a set of types $L$, $\\Graph_B[L]$ is the subgraph induced on $L$.\nRelative to a requirement set $R$, an edge is \\emph{forced} when at least\none of its ends lies in $R$, and \\emph{free} when neither does. The set $L$\nis in\n\\begin{itemize}\n\\item the \\emph{covering regime} for $B$ and $R$ when every edge of\n  $\\Graph_B[L]$ is forced: $R \\cap L$ is a vertex cover of\n  $\\Graph_B[L]$;\n\\item the \\emph{full regime} for $B$ and $R$ when every vertex of\n  $\\Graph_B[L]$ with an edge lies in $R$.\n\\end{itemize}\nIn stellar resolution, for obligations $O$ we take $R = \\Req(O)$, and an\nalgebraic programme $(S, O)$ is in a regime on $B$ when the labels of $S$\nare.",
+   "statement": "For a set of symbols $B$, the \\emph{contraction graph} $\\Graph_B$ has the\ntypes as vertices, and an edge $\\{\\ell, \\ell'\\}$ whenever $\\ell$ and\n$\\ell'$ are complementary types with their symbol in $B$, a loop when\n$\\ell = \\ell'$; the \\emph{symbol} of the edge is the symbol of its ends.\nFor a set of types $L$, $\\Graph_B[L]$ is the subgraph induced on $L$.\nRelative to a requirement set $R$, an edge is \\emph{forced} when at least\none of its ends lies in $R$, and \\emph{free} when neither does. The set $L$\nis in\n\\begin{itemize}\n\\item the \\emph{covering regime} for $B$ and $R$ when every edge of\n  $\\Graph_B[L]$ is forced: $R \\cap L$ is a vertex cover of\n  $\\Graph_B[L]$;\n\\item the \\emph{full regime} for $B$ and $R$ when every vertex of\n  $\\Graph_B[L]$ with an edge lies in $R$.\n\\end{itemize}\nIn stellar resolution, an algebraic programme $(S, R)$ is in a regime on\n$B$ when the labels of $S$ are.",
    "checks": []
   },
   {
@@ -2962,8 +2960,8 @@
    "title": "Where the full regime comes from",
    "label": "lem:regimes-source",
    "file": "sections/s5-composition.tex",
-   "line": 153,
-   "end_line": 166,
+   "line": 152,
+   "end_line": 165,
    "section": "5.1",
    "section_title": "Regimes",
    "status_class": "by hand",
@@ -2973,21 +2971,19 @@
     {
      "file": "sections/app-proofs-composition.tex",
      "line": 15,
-     "end_line": 26
+     "end_line": 29
     }
    ],
-   "cites": [
-    "lem:descent"
-   ],
+   "cites": [],
    "cites_sections": [],
    "cited_by": [
     "prop:action",
     "cor:structural-closure",
     "thm:weighted-staging"
    ],
-   "fingerprint": "3f392ab25e999d6f",
-   "proof_fingerprint": "78752d782c45ab31",
-   "statement": "In stellar resolution, let $L$ be a set of labels and $O$ a set of\nobligations.\n\\begin{enumerate}\n\\item If every label in $L$ is an instance of an element of $O$, in\n  particular if $L \\subseteq O$, then $L$ is in the full regime for every\n  $B$ and $\\Req(O)$.\n\\item $L$ is in the full regime for $B$ and $\\Req(O)$ exactly when adding\n  $L$ to the obligations changes no requirement on $B$ of a label in $L$:\n  \\begin{leftdisplay}\n  &\\Req_B(O \\cup L) \\cap L = \\Req_B(O) \\cap L.\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "fingerprint": "0edd21f66cf5eebf",
+   "proof_fingerprint": "6c230e11f9b5e4c9",
+   "statement": "In stellar resolution, let $L$ be a set of labels and $R$ a requirement\nset.\n\\begin{enumerate}\n\\item If $\\Req(L) \\subseteq R$, then $L$ is in the full regime for every\n  $B$ and $R$.\n\\item $L$ is in the full regime for $B$ and $R$ exactly when adding\n  $\\Req(L)$ to $R$ changes no requirement on $B$ of a label in $L$, that\n  is, when every label in $L$ with a partner in $L$ on $B$ lies in $R$:\n  \\begin{leftdisplay}\n  &\\Req_B(L) \\cap L \\subseteq R.\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3011,9 +3007,9 @@
     "execution:flow"
    ],
    "cited_by": [],
-   "fingerprint": "f6399f7ebfcb6947",
+   "fingerprint": "f348f3b872df59bd",
    "proof_fingerprint": null,
-   "statement": "Fix a requirement set $R$.\n\\begin{enumerate}\n\\item A pair of positions with complementary types, and a link, is\n  \\emph{free} or \\emph{forced} as the edge that its two types form is, and\n  its \\emph{symbol} is the symbol of that edge.\n\\item For a set $\\Phi$ of edges of the contraction graph $\\Graph_{\\Sym}$\n  of all symbols, the operator $\\D_\\Phi$ sends a configuration $C$ to the\n  sum of $\\ctr{C}{P}$ over the pairs $P$ of positions of $C$ whose types\n  form an edge in $\\Phi$, and extends linearly and coefficientwise. For a\n  set of symbols $B$, $\\Dforced_B$ and $\\Dfree_B$ are $\\D_\\Phi$ for the\n  forced and for the free edges of $\\Graph_B$, so that\n  $\\D_B = \\Dforced_B + \\Dfree_B$. For a parameter vector\n  $\\tau \\in \\field^{\\Sym}$ (Section~\\ref{execution:flow}),\n  $\\Dfree_\\tau := \\sum_{f \\in \\Sym} \\tau_f \\, \\Dfree_{\\{f\\}}$.\n\\item A \\emph{multiplicity} is a function $m \\colon \\Sym \\to \\mathbb{N}$,\n  with \\emph{support} $|m| := \\{f : m_f \\ne 0\\}$, as in \\compI\\\n  (Definition ``Multiplicities''). Multiplicities add pointwise, and a set\n  of symbols $B$ is the multiplicity $1_B$, which is $1$ on $B$ and $0$\n  elsewhere.\n\\item For a parameter vector $\\tau$ and a set of symbols $B$, the\n  \\emph{forced support},\n  \\begin{leftdisplay}\n  &\\D_{(\\tau,B),R} := \\Dforced_B + \\Dfree_\\tau, \\qquad\n    \\E_{(\\tau,B),R}[F] := \\cp_{B,R} \\, e^{\\D_{(\\tau,B),R}} F;\n  \\end{leftdisplay}\n  for a multiplicity $m$, $\\D_{m,R} := \\D_{(m,|m|),R}$ and\n  $\\E_{m,R} := \\E_{(m,|m|),R}$; and $S_m := \\log \\E_{m,R}[e^S]$ for\n  $S \\in z\\series{\\Lam}$. In stellar resolution, for an algebraic\n  programme, $(S, O)_m := (\\log \\E_{m,\\Req(O)}[e^S], O)$.\n\\end{enumerate}",
+   "statement": "Fix a requirement set $R$.\n\\begin{enumerate}\n\\item A pair of positions with complementary types, and a link, is\n  \\emph{free} or \\emph{forced} as the edge that its two types form is, and\n  its \\emph{symbol} is the symbol of that edge.\n\\item For a set $\\Phi$ of edges of the contraction graph $\\Graph_{\\Sym}$\n  of all symbols, the operator $\\D_\\Phi$ sends a configuration $C$ to the\n  sum of $\\ctr{C}{P}$ over the pairs $P$ of positions of $C$ whose types\n  form an edge in $\\Phi$, and extends linearly and coefficientwise. For a\n  set of symbols $B$, $\\Dforced_B$ and $\\Dfree_B$ are $\\D_\\Phi$ for the\n  forced and for the free edges of $\\Graph_B$, so that\n  $\\D_B = \\Dforced_B + \\Dfree_B$. For a parameter vector\n  $\\tau \\in \\field^{\\Sym}$ (Section~\\ref{execution:flow}),\n  $\\Dfree_\\tau := \\sum_{f \\in \\Sym} \\tau_f \\, \\Dfree_{\\{f\\}}$.\n\\item A \\emph{multiplicity} is a function $m \\colon \\Sym \\to \\mathbb{N}$,\n  with \\emph{support} $|m| := \\{f : m_f \\ne 0\\}$, as in \\compI\\\n  (Definition ``Multiplicities''). Multiplicities add pointwise, and a set\n  of symbols $B$ is the multiplicity $1_B$, which is $1$ on $B$ and $0$\n  elsewhere.\n\\item For a parameter vector $\\tau$ and a set of symbols $B$, the\n  \\emph{forced support},\n  \\begin{leftdisplay}\n  &\\D_{(\\tau,B),R} := \\Dforced_B + \\Dfree_\\tau, \\qquad\n    \\E_{(\\tau,B),R}[F] := \\cp_{B,R} \\, e^{\\D_{(\\tau,B),R}} F;\n  \\end{leftdisplay}\n  for a multiplicity $m$, $\\D_{m,R} := \\D_{(m,|m|),R}$ and\n  $\\E_{m,R} := \\E_{(m,|m|),R}$; and $S_m := \\log \\E_{m,R}[e^S]$ for\n  $S \\in z\\series{\\Lam}$. In stellar resolution, for an algebraic\n  programme, $(S, R)_m := (\\log \\E_{m,R}[e^S], R)$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3070,8 +3066,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 47,
-     "end_line": 72
+     "line": 50,
+     "end_line": 75
     }
    ],
    "cites": [],
@@ -3134,8 +3130,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 77,
-     "end_line": 125
+     "line": 80,
+     "end_line": 128
     }
    ],
    "cites": [
@@ -3162,7 +3158,7 @@
    "label": "cor:multiplicities",
    "file": "sections/s5-composition.tex",
    "line": 333,
-   "end_line": 351,
+   "end_line": 352,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "partly Lean",
@@ -3202,8 +3198,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 130,
-     "end_line": 147
+     "line": 133,
+     "end_line": 150
     }
    ],
    "cites": [
@@ -3215,9 +3211,9 @@
     "ex:wire",
     "cor:series-laws"
    ],
-   "fingerprint": "65ccf671d557b6f1",
-   "proof_fingerprint": "20899d14aa274c9b",
-   "statement": "In a linear contraction system that satisfies (C1), (C2) and (C4), fix a\nrequirement set $R$; let $S \\in z\\series{\\Lam}$, let $m$ and $m'$ be\nmultiplicities, and let $A$, $B$ and $A_1, \\dots, A_n$ be sets of symbols.\n\\begin{enumerate}\n\\item $S_0 = S$ and $(S_m)_{m'} = S_{m + m'}$. In stellar resolution, for\n  every algebraic programme, $((S, O)_m)_{m'} = (S, O)_{m + m'}$.\n\\item Executing in stages is executing with the number of stages on each\n  symbol:\n  \\begin{leftdisplay}\n  &\\bigl(\\cdots(S_{A_1})_{A_2} \\cdots\\bigr)_{A_n} = S_m, \\qquad\n    m = 1_{A_1} + \\dots + 1_{A_n}.\n  \\end{leftdisplay}\n  In particular staging commutes, in every regime: $(S_A)_B = (S_B)_A$.\n\\item $(S_A)_B = \\log \\cp_{A \\cup B,R} \\,\n  e^{\\D_{A \\cup B} + \\Dfree_{A \\cap B}} e^S$.\n\\end{enumerate}",
+   "fingerprint": "bf116585b38b688b",
+   "proof_fingerprint": "0b69bf4baf48f9f0",
+   "statement": "In a linear contraction system that satisfies (C1), (C2) and (C4), fix a\nrequirement set $R$; let $S \\in z\\series{\\Lam}$, let $m$ and $m'$ be\nmultiplicities, and let $A$, $B$ and $A_1, \\dots, A_n$ be sets of symbols.\n\\begin{enumerate}\n\\item $S_0 = S$ and $(S_m)_{m'} = S_{m + m'}$. In stellar resolution,\n  for the algebraic programme $(S, R)$,\n  $((S, R)_m)_{m'} = (S, R)_{m + m'}$.\n\\item Executing in stages is executing with the number of stages on each\n  symbol:\n  \\begin{leftdisplay}\n  &\\bigl(\\cdots(S_{A_1})_{A_2} \\cdots\\bigr)_{A_n} = S_m, \\qquad\n    m = 1_{A_1} + \\dots + 1_{A_n}.\n  \\end{leftdisplay}\n  In particular staging commutes, in every regime: $(S_A)_B = (S_B)_A$.\n\\item $(S_A)_B = \\log \\cp_{A \\cup B,R} \\,\n  e^{\\D_{A \\cup B} + \\Dfree_{A \\cap B}} e^S$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3228,8 +3224,8 @@
    "title": "The laws of staging",
    "label": "cor:staging-monoid",
    "file": "sections/s5-composition.tex",
-   "line": 422,
-   "end_line": 458,
+   "line": 423,
+   "end_line": 459,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "partly Lean",
@@ -3259,8 +3255,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 151,
-     "end_line": 225
+     "line": 154,
+     "end_line": 228
     }
    ],
    "cites": [
@@ -3285,8 +3281,8 @@
    "title": "Matching identity with multiplicities",
    "label": "prop:matching-multiplicities",
    "file": "sections/s5-composition.tex",
-   "line": 508,
-   "end_line": 521,
+   "line": 509,
+   "end_line": 522,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "by hand",
@@ -3295,8 +3291,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 257,
-     "end_line": 272
+     "line": 260,
+     "end_line": 275
     }
    ],
    "cites": [
@@ -3319,8 +3315,8 @@
    "title": "Staging counts free links",
    "label": "cor:free-links",
    "file": "sections/s5-composition.tex",
-   "line": 532,
-   "end_line": 547,
+   "line": 533,
+   "end_line": 548,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "by hand",
@@ -3329,8 +3325,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 551,
-     "end_line": 563
+     "line": 552,
+     "end_line": 564
     }
    ],
    "cites": [
@@ -3342,9 +3338,9 @@
    "cited_by": [
     "ex:wire"
    ],
-   "fingerprint": "f36343e0a7014891",
-   "proof_fingerprint": "0be2413416b06313",
-   "statement": "In stellar resolution, let $X$ be a programme finite in each degree, $O$ a\nset of obligations and $R := \\Req(O)$, and let $m$ be a multiplicity. For\nan interaction $\\Gamma$, let $c_m(\\Gamma)$ be the product of $m_f$ over\nthe free links of $\\Gamma$, with $f$ the symbol of the link. Then\n\\begin{leftdisplay}\n&\\log \\E_{m,R}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{[\\Gamma]} c_m(\\Gamma) \\,\n  \\frac{w(\\Gamma)}{|\\Aut \\Gamma|} \\, z^{n(\\Gamma)} \\, \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of $\\Int_{|m|,O}(X)$. In particular, executing\n$\\mu(X)$ relative to $O$ in stages on $A_1, \\dots, A_n$ is the case\n$m = 1_{A_1} + \\dots + 1_{A_n}$, where $m_f$ counts the stages whose\nset of symbols contains $f$. With two stages, on $A$ and then on $B$, the factor\n$c_m(\\Gamma)$ is $2^{k(\\Gamma)}$, where $k(\\Gamma)$ is the number of free\nlinks of $\\Gamma$ on $A \\cap B$.",
+   "fingerprint": "5ab7cb2e0c1cc242",
+   "proof_fingerprint": "580ae6b3a72b474a",
+   "statement": "In stellar resolution, let $X$ be a programme finite in each degree, $R$\na requirement set and $m$ a multiplicity. For\nan interaction $\\Gamma$, let $c_m(\\Gamma)$ be the product of $m_f$ over\nthe free links of $\\Gamma$, with $f$ the symbol of the link. Then\n\\begin{leftdisplay}\n&\\log \\E_{m,R}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{[\\Gamma]} c_m(\\Gamma) \\,\n  \\frac{w(\\Gamma)}{|\\Aut \\Gamma|} \\, z^{n(\\Gamma)} \\, \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of $\\Int_{|m|,R}(X)$. In particular, executing\n$\\mu(X)$ relative to $R$ in stages on $A_1, \\dots, A_n$ is the case\n$m = 1_{A_1} + \\dots + 1_{A_n}$, where $m_f$ counts the stages whose\nset of symbols contains $f$. With two stages, on $A$ and then on $B$, the factor\n$c_m(\\Gamma)$ is $2^{k(\\Gamma)}$, where $k(\\Gamma)$ is the number of free\nlinks of $\\Gamma$ on $A \\cap B$.",
    "checks": []
   },
   {
@@ -3355,8 +3351,8 @@
    "title": "The wire",
    "label": "ex:wire",
    "file": "sections/s5-composition.tex",
-   "line": 571,
-   "end_line": 590,
+   "line": 572,
+   "end_line": 592,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "none",
@@ -3369,9 +3365,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "85ad8297ec427271",
+   "fingerprint": "bf4891dd72bdee38",
    "proof_fingerprint": null,
-   "statement": "Let $K := [\\lab{\\sy c^+(x)}{\\sy c^+(x)}, \\lab{\\sy c^-(x)}{\\sy c^-(x)}]$,\n$S := z K$ and $O := \\emptyset$, so that every pair is free, and let\n$n \\ge 1$. Let $X$ be the programme with the one clause $K$, of degree and\nweight $1$ and with the trivial group, so that $\\mu(X) = S$. Its accepted\ninteractions on $\\sy c$ relative to $\\emptyset$ are the chains of\n$k \\ge 1$ copies, with $k - 1$ links, the residual $K$ and the trivial\ngroup, and the cycles of $k \\ge 1$ copies, with $k$ links, the residual\n$\\emptyconf$ and the rotation group of order $k$. By Corollaries~\\ref{cor:free-links} and~\\ref{cor:multiplicities}(2),\nexecuting $S$ in $n$ stages on $\\sy c$ gives\n\\begin{leftdisplay}\nS_{n 1_{\\sy c}} &= \\sum_{k \\ge 1} n^{k - 1} z^k K\n    + \\sum_{k \\ge 1} \\frac{(n z)^k}{k} \\, \\emptyconf\n  = \\frac{z K}{1 - n z} - \\log(1 - n z) \\, \\emptyconf:\n\\end{leftdisplay}\neach link can be formed at any of the $n$ stages. Relative to the\nobligations $\\{\\sy c^+(x), \\sy c^-(x)\\}$ every pair is forced, and every\nnumber of stages gives $-\\log(1 - z) \\, \\emptyconf$, the execution in one\nstage. The cycles alone are \\compI's Corollary ``Counting stages''(3).",
+   "statement": "Let $K := [\\lab{\\sy c^+(x)}{\\sy c^+(x)}, \\lab{\\sy c^-(x)}{\\sy c^-(x)}]$,\n$S := z K$ and $R := \\emptyset$, so that every pair is free, and let\n$n \\ge 1$. Let $X$ be the programme with the one clause $K$, of degree and\nweight $1$ and with the trivial group, so that $\\mu(X) = S$. Its accepted\ninteractions on $\\sy c$ relative to $\\emptyset$ are the chains of\n$k \\ge 1$ copies, with $k - 1$ links, the residual $K$ and the trivial\ngroup, and the cycles of $k \\ge 1$ copies, with $k$ links, the residual\n$\\emptyconf$ and the rotation group of order $k$. By Corollaries~\\ref{cor:free-links} and~\\ref{cor:multiplicities}(2),\nexecuting $S$ in $n$ stages on $\\sy c$ gives\n\\begin{leftdisplay}\nS_{n 1_{\\sy c}} &= \\sum_{k \\ge 1} n^{k - 1} z^k K\n    + \\sum_{k \\ge 1} \\frac{(n z)^k}{k} \\, \\emptyconf\n  = \\frac{z K}{1 - n z} - \\log(1 - n z) \\, \\emptyconf:\n\\end{leftdisplay}\neach link can be formed at any of the $n$ stages. Relative to\n$\\Req(\\{\\sy c^+(x), \\sy c^-(x)\\})$, every literal on $\\sy c$, every pair\nis forced, and every\nnumber of stages gives $-\\log(1 - z) \\, \\emptyconf$, the execution in one\nstage. The cycles alone are \\compI's Corollary ``Counting stages''(3).",
    "checks": []
   },
   {
@@ -3382,8 +3378,8 @@
    "title": "Exact conditions",
    "label": "thm:classification",
    "file": "sections/s5-composition.tex",
-   "line": 601,
-   "end_line": 621,
+   "line": 603,
+   "end_line": 623,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "partly Lean",
@@ -3423,8 +3419,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 276,
-     "end_line": 327
+     "line": 279,
+     "end_line": 330
     }
    ],
    "cites": [
@@ -3448,8 +3444,8 @@
    "title": "Completeness is a conditional expectation",
    "label": "thm:tower",
    "file": "sections/s5-composition.tex",
-   "line": 697,
-   "end_line": 710,
+   "line": 699,
+   "end_line": 712,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "partly Lean",
@@ -3479,8 +3475,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 719,
-     "end_line": 727
+     "line": 721,
+     "end_line": 729
     }
    ],
    "cites": [
@@ -3503,8 +3499,8 @@
    "title": "Staging and the module law",
    "label": "cor:series-laws",
    "file": "sections/s5-composition.tex",
-   "line": 742,
-   "end_line": 760,
+   "line": 744,
+   "end_line": 762,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "by hand",
@@ -3513,8 +3509,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 377,
-     "end_line": 435
+     "line": 380,
+     "end_line": 438
     }
    ],
    "cites": [
@@ -3547,8 +3543,8 @@
    "title": "Independent parts",
    "label": "cor:independent",
    "file": "sections/s5-composition.tex",
-   "line": 781,
-   "end_line": 793,
+   "line": 783,
+   "end_line": 795,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "partly Lean",
@@ -3573,8 +3569,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 439,
-     "end_line": 455
+     "line": 442,
+     "end_line": 458
     }
    ],
    "cites": [
@@ -3600,8 +3596,8 @@
    "title": "Staging under completeness",
    "label": "cor:staging",
    "file": "sections/s5-composition.tex",
-   "line": 805,
-   "end_line": 813,
+   "line": 807,
+   "end_line": 815,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -3621,8 +3617,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 817,
-     "end_line": 822
+     "line": 819,
+     "end_line": 824
     }
    ],
    "cites": [
@@ -3647,8 +3643,8 @@
    "title": "The semilattice action",
    "label": "prop:action",
    "file": "sections/s5-composition.tex",
-   "line": 839,
-   "end_line": 851,
+   "line": 841,
+   "end_line": 853,
    "section": "5.5",
    "section_title": "The semilattice action",
    "status_class": "partly Lean",
@@ -3668,8 +3664,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 856,
-     "end_line": 866
+     "line": 858,
+     "end_line": 870
     }
    ],
    "cites": [
@@ -3679,9 +3675,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "0de2e596d39a3233",
-   "proof_fingerprint": "6515b59be2bb0ea8",
-   "statement": "Invariant pairs are closed under sums and under execution, and on them\nexecution is a strict action of the semilattice\n$(\\mathcal{P}(\\Sym), \\cup, \\emptyset)$:\n\\begin{leftdisplay}\n&(S, O)_\\emptyset = (S, O), \\qquad\n  \\bigl((S, O)_A\\bigr)_B = (S, O)_{A \\cup B}.\n\\end{leftdisplay}\nIn particular execution is idempotent, $((S, O)_A)_A = (S, O)_A$, and\ncommutative, $((S, O)_A)_B = ((S, O)_B)_A$. The module law\n$(S + T, O)_A = (S_A + T, O)$ holds for every $T$ with no occurrence on\n$A$ whose labels lie in $O$.",
+   "fingerprint": "0e7c70249a2877a8",
+   "proof_fingerprint": "eac1a14b190ad9dc",
+   "statement": "Invariant pairs are closed under sums and under execution, and on them\nexecution is a strict action of the semilattice\n$(\\mathcal{P}(\\Sym), \\cup, \\emptyset)$:\n\\begin{leftdisplay}\n&(S, R)_\\emptyset = (S, R), \\qquad\n  \\bigl((S, R)_A\\bigr)_B = (S, R)_{A \\cup B}.\n\\end{leftdisplay}\nIn particular execution is idempotent, $((S, R)_A)_A = (S, R)_A$, and\ncommutative, $((S, R)_A)_B = ((S, R)_B)_A$. The module law\n$(S + T, R)_A = (S_A + T, R)$ holds for every $T$ with no occurrence on\n$A$ such that $(T, R)$ is invariant.",
    "checks": []
   },
   {
@@ -3692,8 +3688,8 @@
    "title": "Freezing",
    "label": "def:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 893,
-   "end_line": 900,
+   "line": 897,
+   "end_line": 908,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "none",
@@ -3703,9 +3699,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "24f40133eb0686a9",
+   "fingerprint": "7b15e4abde0c2daa",
    "proof_fingerprint": null,
-   "statement": "Fix a set of obligations $O$, and for each symbol $f$ and sign $s$ a new\nsymbol $f^s_\\flat$, outside $\\Sym$. \\emph{Freezing} $\\Fr_O$ is the linear\nmap from $\\Lam$ to the configuration algebra over the enlarged set of\nsymbols that, in each labelled configuration, replaces every value\n$f^s(t)$ whose label is a literal with no partner in $O$ by the plain term\n$(f^s_\\flat, t)$, and then forgets the labels.",
+   "statement": "Fix a requirement set $R$, and let $\\Alg_\\flat$ be the configuration\nalgebra over the set of symbols\n\\begin{leftdisplay}\n\\Sym_\\flat := \\Sym \\sqcup \\{f^s_\\flat : f \\in \\Sym,\\ s \\in \\{+, -\\}\\},\n\\end{leftdisplay}\nwhich has a new symbol $f^s_\\flat$ for each symbol $f$ and sign $s$.\n\\emph{Freezing} $\\Fr_R \\colon \\Lam \\to \\Alg_\\flat$ is the linear map that,\nin each labelled configuration, replaces every value $f^s(t)$ whose label\nis a literal not in $R$ by the plain term $(f^s_\\flat, t)$, and then\nforgets the labels.",
    "checks": []
   },
   {
@@ -3716,8 +3712,8 @@
    "title": "When freezing commutes with execution",
    "label": "prop:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 906,
-   "end_line": 918,
+   "line": 914,
+   "end_line": 926,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -3726,8 +3722,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 459,
-     "end_line": 481
+     "line": 462,
+     "end_line": 484
     }
    ],
    "cites": [
@@ -3737,9 +3733,9 @@
    "cited_by": [
     "cor:structural-closure"
    ],
-   "fingerprint": "85d25bbf6a766c9e",
-   "proof_fingerprint": "a4854fe47237ae0e",
-   "statement": "Let $L$ be in the full regime for $B$ and $\\Req(O)$. On $\\Lam_L$, and\ncoefficientwise on its series,\n\\begin{leftdisplay}\n&\\Fr_O \\circ \\D_B = \\D_B \\circ \\Fr_O, \\qquad\n  \\Fr_O \\circ \\cp_{B,\\Req(O)} = \\cp_B \\circ \\Fr_O,\\\\\n&\\Fr_O \\circ \\E_{B,O} = \\E_B \\circ \\Fr_O, \\qquad\n  \\Fr_O\\bigl(\\log \\E_{B,O}[e^S]\\bigr) = (\\Fr_O S)_B,\n\\end{leftdisplay}\nwith the operators of completeness on the right; the last for\n$S \\in z\\series{\\Lam_L}$.",
+   "fingerprint": "e00e697a5ae37bc1",
+   "proof_fingerprint": "32356af07163a0e2",
+   "statement": "Let $L$ be in the full regime for $B$ and $R$. On $\\Lam_L$, and\ncoefficientwise on its series,\n\\begin{leftdisplay}\n&\\Fr_R \\circ \\D_B = \\D_B \\circ \\Fr_R, \\qquad\n  \\Fr_R \\circ \\cp_{B,R} = \\cp_B \\circ \\Fr_R,\\\\\n&\\Fr_R \\circ \\E_{B,R} = \\E_B \\circ \\Fr_R, \\qquad\n  \\Fr_R\\bigl(\\log \\E_{B,R}[e^S]\\bigr) = (\\Fr_R S)_B,\n\\end{leftdisplay}\nwith the operators of completeness on $\\Alg_\\flat$ on the right; the\nlast for $S \\in z\\series{\\Lam_L}$.",
    "checks": []
   },
   {
@@ -3750,8 +3746,8 @@
    "title": "Structural maximality is completeness after freezing",
    "label": "cor:structural-closure",
    "file": "sections/s5-composition.tex",
-   "line": 938,
-   "end_line": 946,
+   "line": 946,
+   "end_line": 954,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -3760,8 +3756,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 949,
-     "end_line": 955
+     "line": 957,
+     "end_line": 964
     }
    ],
    "cites": [
@@ -3771,9 +3767,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "3e9a813853d75854",
-   "proof_fingerprint": "72397b6440bb31de",
-   "statement": "For a programme $X$ finite in each degree and every set of symbols $B$,\nthe series of $X_B$, frozen relative to $\\ob(X)$, is the execution on $B$\nunder completeness of the series of $X$, frozen:\n\\begin{leftdisplay}\n&\\Fr_{\\ob(X)}\\bigl(\\mu(X_B)\\bigr) = \\bigl(\\Fr_{\\ob(X)} \\mu(X)\\bigr)_B.\n\\end{leftdisplay}",
+   "fingerprint": "eaf141a2e17b9081",
+   "proof_fingerprint": "87d37893405ceff8",
+   "statement": "For a programme $X$ finite in each degree and every set of symbols $B$,\nthe series of $X_B$, frozen relative to $\\Req(X)$, is the execution on\n$B$ under completeness of the series of $X$, frozen:\n\\begin{leftdisplay}\n&\\Fr_{\\Req(X)}\\bigl(\\mu(X_B)\\bigr) = \\bigl(\\Fr_{\\Req(X)} \\mu(X)\\bigr)_B.\n\\end{leftdisplay}",
    "checks": []
   },
   {
@@ -3784,8 +3780,8 @@
    "title": "Privacy",
    "label": "def:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 974,
-   "end_line": 989,
+   "line": 983,
+   "end_line": 998,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -3797,9 +3793,9 @@
    "cited_by": [
     "cor:loop-staging"
    ],
-   "fingerprint": "fd40d6732b2d44a4",
+   "fingerprint": "b6b857cd49d40a73",
    "proof_fingerprint": null,
-   "statement": "Let $X$ and $Y$ be programmes and $A$ a set of symbols. Then $Y$ is\n\\emph{free of $A$} when no obligation of $Y$ is a literal on $A$. The\n\\emph{privacy conditions} on $Y$ relative to $X$ and $A$ are:\n\\begin{itemize}\n\\item[(P1)] $Y$ has no occurrence on $A$;\n\\item[(P2)] the obligations of $Y$ add no requirement on $A$ to the labels\n  of $X$:\n  \\begin{leftdisplay}\n  &\\Req_A\\bigl(\\ob(X) \\cup \\ob(Y)\\bigr) \\cap \\labels(X)\n    = \\Req_A\\bigl(\\ob(X)\\bigr) \\cap \\labels(X).\n  \\end{leftdisplay}\n\\end{itemize}\nFor a set of symbols $H$, \\emph{(P2) on $H$} is the same condition with\n$\\Req_H$ in place of $\\Req_A$; (P2) is (P2) on $A$.",
+   "statement": "Let $X$ and $Y$ be programmes and $A$ a set of symbols, and let\n$\\Req_A(Y)$ be the set of the literals on $A$ in $\\Req(Y)$. Then $Y$ is\n\\emph{free of $A$} when $\\Req_A(Y)$ is empty. The \\emph{privacy\nconditions} on $Y$ relative to $X$ and $A$ are:\n\\begin{itemize}\n\\item[(P1)] $Y$ has no occurrence on $A$;\n\\item[(P2)] the requirement of $Y$ adds no requirement on $A$ to the\n  labels of $X$:\n  \\begin{leftdisplay}\n  &\\Req_A(Y) \\cap \\labels(X) \\subseteq \\Req(X).\n  \\end{leftdisplay}\n\\end{itemize}\nFor a set of symbols $H$, \\emph{(P2) on $H$} is the same condition with\n$\\Req_H(Y)$ in place of $\\Req_A(Y)$; (P2) is (P2) on $A$.",
    "checks": []
   },
   {
@@ -3810,8 +3806,8 @@
    "title": "Weighted staging",
    "label": "thm:weighted-staging",
    "file": "sections/s5-composition.tex",
-   "line": 998,
-   "end_line": 1005,
+   "line": 1008,
+   "end_line": 1015,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -3831,8 +3827,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1013,
-     "end_line": 1031
+     "line": 1023,
+     "end_line": 1043
     }
    ],
    "cites": [
@@ -3846,9 +3842,9 @@
     "cor:closure-staging",
     "cor:loop-staging"
    ],
-   "fingerprint": "17b0bfb1fd18fda0",
-   "proof_fingerprint": "a208609aa618b311",
-   "statement": "Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of\nsymbols, and let $Y$ satisfy (P1) and (P2) relative to $X$ and $A$. Then\n\\begin{leftdisplay}\n&\\mu\\bigl((X_A + Y)_B\\bigr) = \\mu\\bigl((X + Y)_{A \\cup B}\\bigr),\n\\end{leftdisplay}\nand both sides have the obligations $\\ob(X) \\cup \\ob(Y)$.",
+   "fingerprint": "b10ecaa4b3fd473b",
+   "proof_fingerprint": "f20a23e33d5e9ea3",
+   "statement": "Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of\nsymbols, and let $Y$ satisfy (P1) and (P2) relative to $X$ and $A$. Then\n\\begin{leftdisplay}\n&\\mu\\bigl((X_A + Y)_B\\bigr) = \\mu\\bigl((X + Y)_{A \\cup B}\\bigr),\n\\end{leftdisplay}\nand both sides have the requirement $\\Req(X) \\cup \\Req(Y)$.",
    "checks": []
   },
   {
@@ -3859,8 +3855,8 @@
    "title": "A filter replaces (P2)",
    "label": "cor:filter",
    "file": "sections/s5-composition.tex",
-   "line": 1053,
-   "end_line": 1065,
+   "line": 1066,
+   "end_line": 1078,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -3869,8 +3865,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 485,
-     "end_line": 520
+     "line": 488,
+     "end_line": 524
     }
    ],
    "cites": [
@@ -3883,9 +3879,9 @@
    "cited_by": [
     "cor:privacy-sharp"
    ],
-   "fingerprint": "1b34d3adb7bd15a1",
-   "proof_fingerprint": "6372841041de3daa",
-   "statement": "Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of\nsymbols, and let $Y$ satisfy (P1) relative to $A$. Let\n$O := \\ob(X) \\cup \\ob(Y)$, and let $\\widetilde{X_A}$ be the part of $X_A$\nformed by the interactions whose residual has no occurrence required on\n$A$ relative to $O$, with their isomorphisms and the obligations $\\ob(X)$\nof $X_A$. Then\n\\begin{leftdisplay}\n&\\mu\\bigl((\\widetilde{X_A} + Y)_B\\bigr)\n  = \\mu\\bigl((X + Y)_{A \\cup B}\\bigr),\n\\end{leftdisplay}\nand both sides have the obligations $O$.",
+   "fingerprint": "cfbd5faccbfcb271",
+   "proof_fingerprint": "0c23099de288a004",
+   "statement": "Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of\nsymbols, and let $Y$ satisfy (P1) relative to $A$. Let\n$R := \\Req(X) \\cup \\Req(Y)$, and let $\\widetilde{X_A}$ be the part of\n$X_A$ formed by the interactions whose residual has no occurrence required\non $A$ relative to $R$, with their isomorphisms and the requirement\n$\\Req(X)$ of $X_A$. Then\n\\begin{leftdisplay}\n&\\mu\\bigl((\\widetilde{X_A} + Y)_B\\bigr)\n  = \\mu\\bigl((X + Y)_{A \\cup B}\\bigr),\n\\end{leftdisplay}\nand both sides have the requirement $R$.",
    "checks": []
   },
   {
@@ -3896,8 +3892,8 @@
    "title": "Privacy with (P2) on $A \\setminus B$",
    "label": "cor:privacy-sharp",
    "file": "sections/s5-composition.tex",
-   "line": 1086,
-   "end_line": 1098,
+   "line": 1099,
+   "end_line": 1111,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -3906,8 +3902,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 525,
-     "end_line": 568
+     "line": 529,
+     "end_line": 573
     }
    ],
    "cites": [
@@ -3917,9 +3913,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "c40928792401dbc3",
-   "proof_fingerprint": "efbf3158a58e34a4",
-   "statement": "Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of\nsymbols, and let $Y$ satisfy (P1) relative to $A$ and (P2) on\n$A \\setminus B$ relative to $X$. Then\n\\begin{leftdisplay}\n&\\mu\\bigl((X_A + Y)_B\\bigr) = \\mu\\bigl((X + Y)_{A \\cup B}\\bigr),\n\\end{leftdisplay}\nwhere $X_A$ is executed relative to $\\ob(X)$ alone, and both sides have\nthe obligations $\\ob(X) \\cup \\ob(Y)$. In particular, if\n$A \\subseteq B$, this holds for every $Y$ with (P1), whatever its\nobligations: $\\mu((X_A + Y)_B) = \\mu((X + Y)_B)$.",
+   "fingerprint": "103972685c346158",
+   "proof_fingerprint": "95f9a0e04e2cfe6e",
+   "statement": "Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$ sets of\nsymbols, and let $Y$ satisfy (P1) relative to $A$ and (P2) on\n$A \\setminus B$ relative to $X$. Then\n\\begin{leftdisplay}\n&\\mu\\bigl((X_A + Y)_B\\bigr) = \\mu\\bigl((X + Y)_{A \\cup B}\\bigr),\n\\end{leftdisplay}\nwhere $X_A$ is executed relative to $\\Req(X)$ alone, and both sides have\nthe requirement $\\Req(X) \\cup \\Req(Y)$. In particular, if\n$A \\subseteq B$, this holds for every $Y$ with (P1), whatever its\nrequirement: $\\mu((X_A + Y)_B) = \\mu((X + Y)_B)$.",
    "checks": []
   },
   {
@@ -3930,8 +3926,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1126,
-   "end_line": 1148,
+   "line": 1139,
+   "end_line": 1163,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -3941,9 +3937,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "dd81bfc1efdba566",
+   "fingerprint": "64d29c8ebc178ba7",
    "proof_fingerprint": null,
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item \\emph{Without (P1).} Take $A = B = \\{\\sy c\\}$, $X = [\\sy c^+]$ with\n  the support $\\{\\sy c^-\\}$, and $Y = [\\sy c^-]$. Then $\\sy c^+$ is\n  required relative to $\\ob(X)$ and cannot be linked in $X$, so\n  $X_A = \\zs$ and $\\mu((X_A + Y)_B) = \\zs$, since $\\sy c^-$ is required\n  and cannot be linked either; while\n  $\\mu((X + Y)_{\\sy c}) = z^2 \\, \\emptyconf$.\n\\item \\emph{Without (P2), the module law fails.} Take $A = \\{\\sy c\\}$,\n  $X = [\\sy c^+]$, and $Y = [\\sy d]$ with the support $\\{\\sy c^-\\}$, where\n  $\\sy d$ is a plain term. Then (P1) holds. Relative to $\\ob(X)$ the\n  literal $\\sy c^+$ has no partner, so $X_A = X$, and $X_A + Y$ has two\n  clauses; relative to $\\ob(X + Y)$ it is required, so $(X + Y)_A$ has the\n  one clause $[\\sy d]$.\n\\item \\emph{Without (P2) on $A \\setminus B$, staging fails.} Take\n  $X = [\\sy c^+, \\sy e^+]$, $Y = [\\sy e^-, \\sy a]$ with the support\n  $\\{\\sy c^-\\}$, $A = \\{\\sy c\\}$ and $B = \\{\\sy e\\}$. Then $X_A = X$, and\n  $(X_A + Y)_B$ has the class with residual $[\\sy c^+, \\sy a]$, since\n  $\\sy c^+$ is not on $B$; while in $(X + Y)_{A \\cup B}$ the literal\n  $\\sy c^+$ is required and cannot be linked, so there is no class.\n\\end{enumerate}",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item \\emph{Without (P1).} Take $A = B = \\{\\sy c\\}$, $X = [\\sy c^+]$ with\n  the requirement $\\Req(\\{\\sy c^+, \\sy c^-\\})$, and $Y = [\\sy c^-]$. Then\n  $\\sy c^+$ is required relative to $\\Req(X)$ and cannot be linked in $X$,\n  so $X_A$ has no object, with the requirement $\\Req(X)$, and\n  $\\mu((X_A + Y)_B) = \\zs$, since $\\sy c^-$ lies in $\\Req(X)$ and cannot\n  be linked either; while\n  $\\mu((X + Y)_{\\sy c}) = z^2 \\, \\emptyconf$.\n\\item \\emph{Without (P2), the module law fails.} Take $A = \\{\\sy c\\}$,\n  $X = [\\sy c^+]$, and $Y = [\\sy d]$ with the requirement\n  $\\Req(\\{\\sy c^-\\})$, where $\\sy d$ is a plain term. Then (P1) holds. The\n  literal $\\sy c^+$ has no partner in $X$, so it is not in $\\Req(X)$,\n  $X_A = X$, and $X_A + Y$ has two clauses; it lies in $\\Req(X + Y)$, so\n  $(X + Y)_A$ has the one clause $[\\sy d]$.\n\\item \\emph{Without (P2) on $A \\setminus B$, staging fails.} Take\n  $X = [\\sy c^+, \\sy e^+]$, $Y = [\\sy e^-, \\sy a]$ with the requirement\n  $\\Req(\\{\\sy e^-, \\sy c^-\\})$, $A = \\{\\sy c\\}$ and $B = \\{\\sy e\\}$. Then\n  $X_A = X$, and\n  $(X_A + Y)_B$ has the class with residual $[\\sy c^+, \\sy a]$, since\n  $\\sy c^+$ is not on $B$; while in $(X + Y)_{A \\cup B}$ the literal\n  $\\sy c^+$ is required and cannot be linked, so there is no class.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -3954,12 +3950,12 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1173,
-   "end_line": 1181,
+   "line": 1189,
+   "end_line": 1197,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for X and Y with trivial groups, A a subset of B and Y free of A, with the residual programme presented with trivial groups and the groupoid weights, Contraction.weightedExecution_union_hide, at main 5614c167; by hand: the rest, proof in the paper",
+   "status": "partly Lean: for X and Y with presented requirements and trivial groups, A a subset of B and Y free of A, with the residual programme presented with trivial groups and the groupoid weights, Contraction.weightedExecution_union_hide, at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper",
    "lean": [
     {
      "name": "Contraction.weightedExecution_union_hide",
@@ -3970,8 +3966,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1187,
-     "end_line": 1193
+     "line": 1204,
+     "end_line": 1210
     }
    ],
    "cites": [],
@@ -3993,8 +3989,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1201,
-   "end_line": 1217,
+   "line": 1218,
+   "end_line": 1234,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4003,8 +3999,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1220,
-     "end_line": 1247
+     "line": 1237,
+     "end_line": 1264
     }
    ],
    "cites": [
@@ -4015,9 +4011,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "f83aa7854b9c76af",
-   "proof_fingerprint": "232f764a3836a564",
-   "statement": "Let $\\field = \\mathbb{C}$, and let $X$, $Y$, $A$ and $B$ be as in\nCorollary~\\ref{cor:at-one}, with complex weights, such that\n$A(\\Int_{A \\cup B}(\\lvert X \\rvert + \\lvert Y \\rvert), 1) < \\infty$.\n\\begin{enumerate}\n\\item For every labelled configuration $K$, $\\mu_K((X_A + Y)_B)$ and\n  $\\mu_K((X + Y)_{A \\cup B})$ converge absolutely and are equal; so the\n  numbers at $1$ of the two executions are equal.\n\\item Let $X$ and $Y$ also have trivial groups and be finite in each\n  degree, with $A(\\Int_A(X), 1) < \\infty$. Let $\\hat X_A$ have trivial\n  groups, the obligations $\\ob(X)$ and, for each labelled configuration $K$\n  of a term of $\\mu(X_A)$, one clause with a list of configuration $K$, the\n  weight $\\mu_K(X_A)$ and the degree $1$. Then $(\\hat X_A + Y)_B$ has a\n  finite absolute class sum at $1$, and its number at $1$ is that of\n  $(X + Y)_{A \\cup B}$.\n\\end{enumerate}",
+   "fingerprint": "e6977ed8e9316052",
+   "proof_fingerprint": "83a563364afb1774",
+   "statement": "Let $\\field = \\mathbb{C}$, and let $X$, $Y$, $A$ and $B$ be as in\nCorollary~\\ref{cor:at-one}, with complex weights, such that\n$A(\\Int_{A \\cup B}(\\lvert X \\rvert + \\lvert Y \\rvert), 1) < \\infty$.\n\\begin{enumerate}\n\\item For every labelled configuration $K$, $\\mu_K((X_A + Y)_B)$ and\n  $\\mu_K((X + Y)_{A \\cup B})$ converge absolutely and are equal; so the\n  numbers at $1$ of the two executions are equal.\n\\item Let $X$ and $Y$ also have trivial groups and be finite in each\n  degree, with $A(\\Int_A(X), 1) < \\infty$. Let $\\hat X_A$ have trivial\n  groups, the requirement $\\Req(X)$ and, for each labelled configuration $K$\n  of a term of $\\mu(X_A)$, one clause with a list of configuration $K$, the\n  weight $\\mu_K(X_A)$ and the degree $1$. Then $(\\hat X_A + Y)_B$ has a\n  finite absolute class sum at $1$, and its number at $1$ is that of\n  $(X + Y)_{A \\cup B}$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4028,8 +4024,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1252,
-   "end_line": 1269,
+   "line": 1269,
+   "end_line": 1286,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4055,8 +4051,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1277,
-   "end_line": 1287,
+   "line": 1294,
+   "end_line": 1304,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4076,8 +4072,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1294,
-     "end_line": 1298
+     "line": 1311,
+     "end_line": 1315
     }
    ],
    "cites": [
@@ -4100,12 +4096,12 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1320,
-   "end_line": 1331,
+   "line": 1337,
+   "end_line": 1348,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
-   "status": "partly Lean: for trivial groups and Y free of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, proof in the paper",
+   "status": "partly Lean: for presented requirements, trivial groups and Y free of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper",
    "lean": [
     {
      "name": "EnrichedObject.hide_union_hide_sameClauses",
@@ -4131,8 +4127,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1340,
-     "end_line": 1351
+     "line": 1357,
+     "end_line": 1368
     }
    ],
    "cites": [
@@ -4153,8 +4149,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1374,
-   "end_line": 1400,
+   "line": 1391,
+   "end_line": 1418,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -4167,9 +4163,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "d0bd6fb035530a26",
+   "fingerprint": "ebcc3a3a540972e8",
    "proof_fingerprint": null,
-   "statement": "Give the clauses $K = [\\sy b^+, \\sy b^-, \\sy e^+]$,\n$C_{\\sy a} = [\\sy e^-, \\sy a]$ and $C_{\\sy d} = [\\sy e^-, \\sy d]$ of\nExample~\\ref{formula:cycle} the weights $w$, $w_{\\sy a}$ and $w_{\\sy d}$,\nand follow the residual $[\\sy a, \\sy d]$. Read the second stage over the\nprogramme that presents the series of the first stage with trivial groups,\none clause for each class of the first stage with its groupoid weight as\nweight (Corollary~\\ref{cor:presentation}):\n\\begin{leftdisplay}\n&\\text{directly:} && \\text{one class, a cycle of two copies of } K\n  \\text{ capped by } C_{\\sy a} \\text{ and } C_{\\sy d},\\\\\n& && \\text{which is rigid, of groupoid weight }\n  w^2 w_{\\sy a} w_{\\sy d};\\\\\n&\\text{in stages:} && \\text{the } 2\\text{-cycle on } \\sy b, \\text{ of\n  groupoid weight } \\tfrac12 w^2,\\\\\n& && \\text{with residual } [\\sy e^+, \\sy e^+], \\text{ capped in two ways:}\\\\\n& && \\text{two rigid classes, each of groupoid weight }\n  \\tfrac12 w^2 w_{\\sy a} w_{\\sy d}.\n\\end{leftdisplay}\nCounting classes gives one against two, while the groupoid weights have\nthe same sum. For $[\\sy a, \\sy a, \\sy d]$, counting gives one against\nthree: the $3$-cycle has the groupoid weight $\\frac13 w^3$, and the place\nof the cap $C_{\\sy d}$ on its residual $[\\sy e^+, \\sy e^+, \\sy e^+]$ gives\nthree rigid classes, each of groupoid weight\n$\\frac13 w^3 w_{\\sy a}^2 w_{\\sy d}$, against one rigid class of groupoid\nweight $w^3 w_{\\sy a}^2 w_{\\sy d}$ directly.",
+   "statement": "Give the clauses $K = [\\sy b^+, \\sy b^-, \\sy e^+]$,\n$C_{\\sy a} = [\\sy e^-, \\sy a]$ and $C_{\\sy d} = [\\sy e^-, \\sy d]$ of\nExample~\\ref{formula:cycle} the weights $w$, $w_{\\sy a}$ and $w_{\\sy d}$,\nand follow the residual $[\\sy a, \\sy d]$. Read the second stage over the\nprogramme that presents the series of the first stage with trivial groups,\none clause for each class of the first stage with its groupoid weight as\nweight, and carries the requirement of the first stage, here completeness\n(Corollary~\\ref{cor:presentation}):\n\\begin{leftdisplay}\n&\\text{directly:} && \\text{one class, a cycle of two copies of } K\n  \\text{ capped by } C_{\\sy a} \\text{ and } C_{\\sy d},\\\\\n& && \\text{which is rigid, of groupoid weight }\n  w^2 w_{\\sy a} w_{\\sy d};\\\\\n&\\text{in stages:} && \\text{the } 2\\text{-cycle on } \\sy b, \\text{ of\n  groupoid weight } \\tfrac12 w^2,\\\\\n& && \\text{with residual } [\\sy e^+, \\sy e^+], \\text{ capped in two ways:}\\\\\n& && \\text{two rigid classes, each of groupoid weight }\n  \\tfrac12 w^2 w_{\\sy a} w_{\\sy d}.\n\\end{leftdisplay}\nCounting classes gives one against two, while the groupoid weights have\nthe same sum. For $[\\sy a, \\sy a, \\sy d]$, counting gives one against\nthree: the $3$-cycle has the groupoid weight $\\frac13 w^3$, and the place\nof the cap $C_{\\sy d}$ on its residual $[\\sy e^+, \\sy e^+, \\sy e^+]$ gives\nthree rigid classes, each of groupoid weight\n$\\frac13 w^3 w_{\\sy a}^2 w_{\\sy d}$, against one rigid class of groupoid\nweight $w^3 w_{\\sy a}^2 w_{\\sy d}$ directly.",
    "checks": []
   },
   {
@@ -4180,8 +4176,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1434,
-   "end_line": 1445,
+   "line": 1452,
+   "end_line": 1463,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -4190,15 +4186,15 @@
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
-     "line": 644,
-     "end_line": 690
+     "line": 652,
+     "end_line": 700
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "997d8afa70e424d0",
-   "proof_fingerprint": "b1b9c05d9ba8e5c6",
+   "proof_fingerprint": "0b50c6188a0add1c",
    "statement": "Let $\\varpi$ be a function on the interactions of weighted plain programmes\nunder completeness, with $\\varpi(\\Gamma) = 1$ when $\\Aut\\Gamma$ is\ntrivial, and write $\\mu^\\varpi(X_A)$ for the series with\n$\\varpi(\\Gamma) \\, w(\\Gamma)$ in place of $w(\\Gamma) / |\\Aut\\Gamma|$.\nSuppose that $\\varpi$ depends only on the shape, and that for every such\nprogramme, splitting an index into two, with the same list and degree and\nweights $w'$ and $w''$, leaves $\\mu^\\varpi(X_A)$ unchanged when the\noriginal weight is $w' + w''$. Then $\\varpi(\\Gamma) = 1/|\\Aut\\Gamma|$ for\nevery accepted interaction $\\Gamma$.",
    "checks": []
   },
@@ -4393,9 +4389,9 @@
    "cited_by": [
     "thm:grounding"
    ],
-   "fingerprint": "6358135e39f92c09",
+   "fingerprint": "a72c0f895fffcdfd",
    "proof_fingerprint": null,
-   "statement": "A term, an expression or a list is \\emph{ground} when it has no variable,\nand $\\Herb$ is the set of ground terms. A \\emph{ground substitution} of a\nlabelled list $L$ is a map $\\nu$ from the variables of its values to\n$\\Herb$, read as a substitution that fixes every other variable; $L[\\nu]$,\nthe list $L$ with $\\nu$ applied to its values and its labels kept, is a\n\\emph{ground instance} of $L$, and $\\Gr(L)$ is the set of the ground\nsubstitutions of $L$. A morphism $s \\colon L \\to L'$ of $\\Rcat$ carries the\nvalue at each position $r$ to the value at $s(r)$ by one renaming $\\rho_s$\nof the variables of the values (\\compI, after Definition ``The groupoid\n$\\Rcat$''), and $\\Gr(s)(\\nu) := \\rho_s^{-1} \\nu$.\n\\begin{enumerate}\n\\item The \\emph{grounding} $X^\\gr$ of a programme $X$ has as objects the\n  pairs $(x, \\nu)$ of an object $x$ of $X$ and $\\nu \\in \\Gr(p(x))$, and as\n  morphisms $g \\colon (x, \\nu) \\to (x', \\nu')$ the morphisms\n  $g \\colon x \\to x'$ of $X$ with $\\Gr(p(g))(\\nu) = \\nu'$. It has the list\n  $p(x)[\\nu]$, the bijection $p(g)$, the weight $w(x)$, the degree $n(x)$\n  and the obligations $\\ob(X)$.\n\\item The \\emph{grounding} of a labelled configuration $K$ with a\n  representative $L$ is the formal sum $K^\\gr := \\sum_{\\nu} K_\\nu$, where\n  $K_\\nu$ is the labelled configuration of $L[\\nu]$, over\n  $\\nu \\in \\Gr(L)$. The grounding $F^\\gr$ of a formal sum $F$ of terms\n  $z^n K$, with coefficients that are nonnegative real numbers or $\\infty$,\n  replaces each $K$ by $K^\\gr$, coefficientwise, with $0 \\cdot \\infty = 0$.\n\\end{enumerate}",
+   "statement": "A term, an expression or a list is \\emph{ground} when it has no variable,\nand $\\Herb$ is the set of ground terms. A \\emph{ground substitution} of a\nlabelled list $L$ is a map $\\nu$ from the variables of its values to\n$\\Herb$, read as a substitution that fixes every other variable; $L[\\nu]$,\nthe list $L$ with $\\nu$ applied to its values and its labels kept, is a\n\\emph{ground instance} of $L$, and $\\Gr(L)$ is the set of the ground\nsubstitutions of $L$. A morphism $s \\colon L \\to L'$ of $\\Rcat$ carries the\nvalue at each position $r$ to the value at $s(r)$ by one renaming $\\rho_s$\nof the variables of the values (\\compI, after Definition ``The groupoid\n$\\Rcat$''), and $\\Gr(s)(\\nu) := \\rho_s^{-1} \\nu$.\n\\begin{enumerate}\n\\item The \\emph{grounding} $X^\\gr$ of a programme $X$ has as objects the\n  pairs $(x, \\nu)$ of an object $x$ of $X$ and $\\nu \\in \\Gr(p(x))$, and as\n  morphisms $g \\colon (x, \\nu) \\to (x', \\nu')$ the morphisms\n  $g \\colon x \\to x'$ of $X$ with $\\Gr(p(g))(\\nu) = \\nu'$. It has the list\n  $p(x)[\\nu]$, the bijection $p(g)$, the weight $w(x)$, the degree $n(x)$\n  and the requirement $\\Req(X)$.\n\\item The \\emph{grounding} of a labelled configuration $K$ with a\n  representative $L$ is the formal sum $K^\\gr := \\sum_{\\nu} K_\\nu$, where\n  $K_\\nu$ is the labelled configuration of $L[\\nu]$, over\n  $\\nu \\in \\Gr(L)$. The grounding $F^\\gr$ of a formal sum $F$ of terms\n  $z^n K$, with coefficients that are nonnegative real numbers or $\\infty$,\n  replaces each $K$ by $K^\\gr$, coefficientwise, with $0 \\cdot \\infty = 0$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4407,7 +4403,7 @@
    "label": "thm:grounding",
    "file": "sections/s6-coefficients.tex",
    "line": 337,
-   "end_line": 378,
+   "end_line": 380,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "by hand",
@@ -4417,7 +4413,7 @@
     {
      "file": "sections/app-proofs-coefficients.tex",
      "line": 257,
-     "end_line": 372
+     "end_line": 379
     }
    ],
    "cites": [
@@ -4434,9 +4430,9 @@
     "coefficients:ground-cycle-index",
     "coefficients:after-stage"
    ],
-   "fingerprint": "470151ef59044249",
-   "proof_fingerprint": "fe8b693309dac1a5",
-   "statement": "Let $X$ be a programme, $B$ a set of symbols and $O$ a set of expressions.\n\\begin{enumerate}\n\\item For every $\\Gamma \\in \\Int_{B,O}(X)$ and $\\sigma \\in \\Sol(\\Gamma)$,\n  the interaction $\\Gamma^\\sigma$ is accepted on $B$ relative to $O$, and\n  the functor that sends $(\\Gamma, \\sigma)$ to $\\Gamma^\\sigma$, and a\n  morphism to the same isomorphism, read over $X^\\gr$, is an isomorphism of\n  groupoids\n  \\begin{leftdisplay}\n  \\textstyle\\int \\Sol \\;\\cong\\; \\Int_{B,O}(X^\\gr)\n  \\end{leftdisplay}\n  that keeps weights and degrees.\n\\item So the classes of $\\Int_{B,O}(X^\\gr)$ over the class of $\\Gamma$ are\n  the orbits of $\\Aut\\Gamma$ on $\\Sol(\\Gamma)$, and the class of\n  $\\Gamma^\\sigma$ has the automorphism group $\\Stab(\\sigma)$.\n\\item Let $\\theta$ be a principal unifier of $E(\\Gamma)$, with which we\n  read $\\res(\\Gamma)$. Every $\\sigma \\in \\Sol(\\Gamma)$ is $\\theta\\nu$ on\n  $\\Var_\\Gamma$ for a substitution $\\nu$, and $\\res(\\Gamma^\\sigma) =\n  \\res(\\Gamma)[\\nu]$, with the labels kept. The residuals of the\n  interactions $\\Gamma^\\sigma$, for $\\sigma \\in \\Sol(\\Gamma)$, are exactly\n  the ground instances of $\\res(\\Gamma)$.\n\\item The ground substitution $\\varepsilon_\\Gamma(\\sigma)$ of\n  $\\res(\\Gamma)$ with $\\res(\\Gamma^\\sigma) =\n  \\res(\\Gamma)[\\varepsilon_\\Gamma(\\sigma)]$ defines a natural\n  transformation $\\varepsilon \\colon \\Sol \\Rightarrow \\Gr \\circ \\res$, and\n  the functor\n  \\begin{leftdisplay}\n  \\textstyle\\int \\varepsilon \\colon \\Int_{B,O}(X^\\gr) \\cong \\int \\Sol\n    \\longrightarrow \\Int_{B,O}(X)^\\gr, \\qquad (\\Gamma, \\sigma) \\longmapsto\n    \\bigl(\\Gamma, \\varepsilon_\\Gamma(\\sigma)\\bigr),\n  \\end{leftdisplay}\n  into the grounding of the programme $\\Int_{B,O}(X)$ is a discrete\n  fibration over $\\Rcat$ that keeps weights and degrees, whose fibre over\n  $(\\Gamma, \\nu')$ is in bijection with $\\Herb^{\\hid(\\Gamma)}$. It is an\n  equivalence exactly when no object of $\\Int_{B,O}(X)$ has a hidden\n  parameter, and then an isomorphism. If $X$ is finite in each degree and\n  some object has a hidden parameter, no equivalence over $\\Rcat$ that\n  keeps degrees relates $\\Int_{B,O}(X^\\gr)$ and $\\Int_{B,O}(X)^\\gr$.\n\\end{enumerate}\nWhen every literal has a partner in $O$, the same holds for the grounding\nwith ground labels, whose residuals are labelled by their values.",
+   "fingerprint": "3ed5905488a4dfab",
+   "proof_fingerprint": "c8e000d06474a17e",
+   "statement": "Let $X$ be a programme, $B$ a set of symbols and $R$ a requirement set.\n\\begin{enumerate}\n\\item For every $\\Gamma \\in \\Int_{B,R}(X)$ and $\\sigma \\in \\Sol(\\Gamma)$,\n  the interaction $\\Gamma^\\sigma$ is accepted on $B$ relative to $R$, and\n  the functor that sends $(\\Gamma, \\sigma)$ to $\\Gamma^\\sigma$, and a\n  morphism to the same isomorphism, read over $X^\\gr$, is an isomorphism of\n  groupoids\n  \\begin{leftdisplay}\n  \\textstyle\\int \\Sol \\;\\cong\\; \\Int_{B,R}(X^\\gr)\n  \\end{leftdisplay}\n  that keeps weights and degrees.\n\\item So the classes of $\\Int_{B,R}(X^\\gr)$ over the class of $\\Gamma$ are\n  the orbits of $\\Aut\\Gamma$ on $\\Sol(\\Gamma)$, and the class of\n  $\\Gamma^\\sigma$ has the automorphism group $\\Stab(\\sigma)$.\n\\item Let $\\theta$ be a principal unifier of $E(\\Gamma)$, with which we\n  read $\\res(\\Gamma)$. Every $\\sigma \\in \\Sol(\\Gamma)$ is $\\theta\\nu$ on\n  $\\Var_\\Gamma$ for a substitution $\\nu$, and $\\res(\\Gamma^\\sigma) =\n  \\res(\\Gamma)[\\nu]$, with the labels kept. The residuals of the\n  interactions $\\Gamma^\\sigma$, for $\\sigma \\in \\Sol(\\Gamma)$, are exactly\n  the ground instances of $\\res(\\Gamma)$.\n\\item The ground substitution $\\varepsilon_\\Gamma(\\sigma)$ of\n  $\\res(\\Gamma)$ with $\\res(\\Gamma^\\sigma) =\n  \\res(\\Gamma)[\\varepsilon_\\Gamma(\\sigma)]$ defines a natural\n  transformation $\\varepsilon \\colon \\Sol \\Rightarrow \\Gr \\circ \\res$, and\n  the functor\n  \\begin{leftdisplay}\n  \\textstyle\\int \\varepsilon \\colon \\Int_{B,R}(X^\\gr) \\cong \\int \\Sol\n    \\longrightarrow \\Int_{B,R}(X)^\\gr, \\qquad (\\Gamma, \\sigma) \\longmapsto\n    \\bigl(\\Gamma, \\varepsilon_\\Gamma(\\sigma)\\bigr),\n  \\end{leftdisplay}\n  into the grounding of the programme $\\Int_{B,R}(X)$ is a discrete\n  fibration over $\\Rcat$ that keeps weights and degrees, whose fibre over\n  $(\\Gamma, \\nu')$ is in bijection with $\\Herb^{\\hid(\\Gamma)}$. It is an\n  equivalence exactly when no object of $\\Int_{B,R}(X)$ has a hidden\n  parameter, and then an isomorphism. If $X$ is finite in each degree and\n  some object has a hidden parameter, no equivalence over $\\Rcat$ that\n  keeps degrees relates $\\Int_{B,R}(X^\\gr)$ and $\\Int_{B,R}(X)^\\gr$.\n\\end{enumerate}\nWhen $R$ is the set of all literals, the same holds when both groundings,\nof $X$ and of $\\Int_{B,R}(X)$, carry ground labels; in~(3),\n$\\res(\\Gamma^\\sigma)$ is then $\\res(\\Gamma)[\\nu]$, labelled by its\nvalues.",
    "checks": []
   },
   {
@@ -4447,8 +4443,8 @@
    "title": "Hidden parameters",
    "label": "prop:hidden",
    "file": "sections/s6-coefficients.tex",
-   "line": 393,
-   "end_line": 418,
+   "line": 395,
+   "end_line": 420,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "by hand",
@@ -4483,8 +4479,8 @@
    "title": "Grounding and counts",
    "label": "cor:grounding-counts",
    "file": "sections/s6-coefficients.tex",
-   "line": 432,
-   "end_line": 457,
+   "line": 434,
+   "end_line": 459,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "by hand",
@@ -4493,8 +4489,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 374,
-     "end_line": 409
+     "line": 381,
+     "end_line": 416
     }
    ],
    "cites": [
@@ -4520,8 +4516,8 @@
    "title": "Ground labels",
    "label": "ex:ground-labels",
    "file": "sections/s6-coefficients.tex",
-   "line": 497,
-   "end_line": 515,
+   "line": 499,
+   "end_line": 518,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -4529,14 +4525,13 @@
    "lean": [],
    "proofs": [],
    "cites": [
-    "thm:grounding",
-    "lem:descent"
+    "thm:grounding"
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "44ea6e8fbccd8f82",
+   "fingerprint": "b1b4f2742dc4e30d",
    "proof_fingerprint": null,
-   "statement": "Let $X$ be the programme with the one list $[\\sy a^-(x)]$, labelled by\nitself, of degree and weight $1$, with the obligations $\\sy a^-(x)$ and\n$\\sy a^+(\\nil)$, and let $B := \\{\\sy a\\}$. The literal $\\sy a^-(x)$ is\nrequired on $B$, since $x$ and $\\nil$ have a common instance, and no link\nis admissible, since all the labels have the same sign. So no interaction\nis complete: $X_B$ and its grounding are empty, and so is $(X^\\gr)_B$, as\nTheorem~\\ref{thm:grounding} says. In the grounding with ground labels, the\nclause $[\\sy a^-(t)]$, for $t \\in \\Herb$, has the label $\\sy a^-(t)$. Its\nonly possible partner among the obligations is $\\sy a^+(\\nil)$, and it is\ncomplementary to it only when $t = \\nil$, since ground terms have a common\ninstance only when they are equal. For $t \\neq \\nil$ the interaction with\none instance of this clause is connected, solvable and complete, with\nnothing to link. So the grounding with ground labels has an execution with\ninfinitely many classes, with the residuals $[\\sy a^-(t)]$, while the\ngrounding of $X_B$ is empty. Requirement is closed under generalisation\n(Fact~\\ref{lem:descent}(1)), not under instantiation, and ground labels\ninstantiate the labels.",
+   "statement": "Let $X$ be the programme with the one list $[\\sy a^-(x)]$, labelled by\nitself, of degree and weight $1$, with the requirement\n$R := \\Req(\\{\\sy a^-(x), \\sy a^+(\\nil)\\})$, and let $B := \\{\\sy a\\}$. The\nliteral $\\sy a^-(x)$ is required on $B$, since it is complementary to\n$\\sy a^+(\\nil)$, as $x$ and $\\nil$ have a common instance; and no link is\nadmissible, since all the labels have the same sign. So no interaction\nis complete: $X_B$ and its grounding are empty, and so is $(X^\\gr)_B$, as\nTheorem~\\ref{thm:grounding} says. In the grounding with ground labels, the\nclause $[\\sy a^-(t)]$, for $t \\in \\Herb$, has the label $\\sy a^-(t)$,\nwhich lies in $R$ only when it is complementary to $\\sy a^+(\\nil)$, that\nis, only when $t = \\nil$, since ground terms have a common instance only\nwhen they are equal. For $t \\neq \\nil$ the interaction with\none instance of this clause is connected, solvable and complete, with\nnothing to link. So the grounding with ground labels has an execution with\ninfinitely many classes, with the residuals $[\\sy a^-(t)]$, while the\ngrounding of $X_B$ is empty. The requirement $R$ contains the label\n$\\sy a^-(x)$ but not its ground instances $\\sy a^-(t)$ with $t \\neq \\nil$,\nand ground labels instantiate the labels.",
    "checks": []
   },
   {
@@ -4547,8 +4542,8 @@
    "title": "What the residual programme forgets",
    "label": "ex:hidden",
    "file": "sections/s6-coefficients.tex",
-   "line": 517,
-   "end_line": 537,
+   "line": 520,
+   "end_line": 539,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -4560,9 +4555,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "706e94576eab9364",
+   "fingerprint": "29d62449b563cdcf",
    "proof_fingerprint": null,
-   "statement": "Let $O$ consist of $\\sy a^+(\\nil)$, $\\sy a^-(\\nil)$, and $f^+(x)$ and\n$f^-(x)$ for every symbol $f$. Let $X$ and $X'$ be the programmes with the\nobligations $O$ and, respectively, the lists $[\\sy a^+(\\nil)]$ and $[\\sy\na^-(\\nil)]$, and the lists $[\\sy a^+(y)]$ and $[\\sy a^-(y')]$, labelled by\nthemselves, of degree and weight $1$; let $B := \\{\\sy a\\}$\n(Figure~\\ref{coefficients:fig-ground}). Each has one class on $B$: one\ninstance of each list, linked, with the residual $\\emptyconf$, the degree\n$2$, the weight $1$ and no automorphism but the identity. So $X$ and $X'$\nhave isomorphic residual programmes, and $\\mu(X_B) = \\mu(X'_B) = z^2\n\\emptyconf$. The class of $X$ has no variable, hence no hidden parameter.\nThat of $X'$, on the instances $v$ and $v'$, has the equation $y_v \\eqd\ny'_{v'}$, a principal unifier sends $y_v$ to $y'_{v'}$, and $y'_{v'}$\nis a hidden parameter, since the residual is empty. Accordingly,\n$(X^\\gr)_B$ has one class, while $(X'^\\gr)_B$ has one class for each $t\n\\in \\Herb$, which links $[\\sy a^+(t)]$ to $[\\sy a^-(t)]$: the coefficient\nof $z^2 \\emptyconf$ is $1$ in $\\mu((X^\\gr)_B)$ and $\\infty$ in\n$\\mu((X'^\\gr)_B)$. The residual programme forgets the number of hidden\nparameters of each class; with these numbers,\nCorollary~\\ref{cor:grounding-counts} recovers the weights of the grounding.",
+   "statement": "Let $X$ and $X'$ be the programmes under completeness with, respectively,\nthe lists $[\\sy a^+(\\nil)]$ and $[\\sy a^-(\\nil)]$, and the lists\n$[\\sy a^+(y)]$ and $[\\sy a^-(y')]$, labelled by themselves, of degree and\nweight $1$; let $B := \\{\\sy a\\}$\n(Figure~\\ref{coefficients:fig-ground}). Each has one class on $B$: one\ninstance of each list, linked, with the residual $\\emptyconf$, the degree\n$2$, the weight $1$ and no automorphism but the identity. So $X$ and $X'$\nhave isomorphic residual programmes, and $\\mu(X_B) = \\mu(X'_B) = z^2\n\\emptyconf$. The class of $X$ has no variable, hence no hidden parameter.\nThat of $X'$, on the instances $v$ and $v'$, has the equation $y_v \\eqd\ny'_{v'}$, a principal unifier sends $y_v$ to $y'_{v'}$, and $y'_{v'}$\nis a hidden parameter, since the residual is empty. Accordingly,\n$(X^\\gr)_B$ has one class, while $(X'^\\gr)_B$ has one class for each $t\n\\in \\Herb$, which links $[\\sy a^+(t)]$ to $[\\sy a^-(t)]$: the coefficient\nof $z^2 \\emptyconf$ is $1$ in $\\mu((X^\\gr)_B)$ and $\\infty$ in\n$\\mu((X'^\\gr)_B)$. The residual programme forgets the number of hidden\nparameters of each class; with these numbers,\nCorollary~\\ref{cor:grounding-counts} recovers the weights of the grounding.",
    "checks": []
   },
   {
@@ -4573,8 +4568,8 @@
    "title": "Counts over a finite universe",
    "label": "coefficients:finite-universe",
    "file": "sections/s6-coefficients.tex",
-   "line": 589,
-   "end_line": 631,
+   "line": 591,
+   "end_line": 633,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "by hand",
@@ -4583,8 +4578,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 411,
-     "end_line": 469
+     "line": 418,
+     "end_line": 476
     }
    ],
    "cites": [
@@ -4599,9 +4594,9 @@
     "coefficients:ground-cycle-index",
     "coefficients:after-stage"
    ],
-   "fingerprint": "b372a06aba37b125",
-   "proof_fingerprint": "730a09eddf3d6708",
-   "statement": "Let $X$ be a flat programme finite in each degree, $U$ a finite universe\nfor $X$ with $q$ elements, $B$ a set of symbols and $O$ a set of\nexpressions.\n\\begin{enumerate}\n\\item Theorem~\\ref{thm:grounding}, Proposition~\\ref{prop:hidden} and\n  Corollary~\\ref{cor:grounding-counts}(1) and~(3) hold with $U$, $q$,\n  $\\Gr_U$, $X^{\\gr,U}$ and $\\Sol_U$ in place of $\\Herb$,\n  $\\lvert\\Herb\\rvert$, $\\Gr$, $X^\\gr$ and $\\Sol$, except the last two\n  sentences of Theorem~\\ref{thm:grounding}(4), which hold when $q \\geq 2$,\n  and Corollary~\\ref{cor:grounding-counts}(2), which holds when $q \\geq 2$.\n\\item For an object $\\Gamma$ of $\\Int_{B,O}(X)$ and a labelled list $K$,\n  let $\\Gr_K(\\Gamma)$ be the set of the $\\nu' \\in \\Gr_U(\\res(\\Gamma))$\n  for which $\\res(\\Gamma)[\\nu']$ is a variant of $K$. The classes of\n  $\\Int_{B,O}(X^{\\gr,U})$ over the class of $\\Gamma$ with residuals\n  variants of $K$ number\n  \\begin{leftdisplay}\n  N_K(\\Gamma) = \\sum_{[\\nu']} \\Pol_{\\Stab(\\nu'),\\, \\Par(\\Gamma) \\setminus\n    \\Par_{\\res}(\\Gamma)}(q),\n  \\end{leftdisplay}\n  the sum over the orbits of $\\Aut\\Gamma$ on $\\Gr_K(\\Gamma)$, with\n  $\\Stab(\\nu') \\leq \\Aut\\Gamma$ acting on the hidden parameters through\n  $\\mu$. If $q \\geq 2$, then $N_K(\\Gamma)$ is $q^{\\hid(\\Gamma)}$ times the\n  number of these orbits exactly when every $\\Stab(\\nu')$ fixes every\n  hidden parameter, and it equals the number of these orbits exactly when\n  $\\hid(\\Gamma) = 0$ or $\\Gr_K(\\Gamma)$ is empty.\n\\item In each degree $n$, $\\Int_{B,O}(X^{\\gr,U})$ has finitely many\n  classes, $T_n(q)$ of them, with the total weight $W_n(q)$, where\n  \\begin{leftdisplay}\n  T_n(q) &:= \\sum_{[\\Gamma]} \\Pol_{\\Aut\\Gamma,\\, \\Par(\\Gamma)}(q), &\n  W_n(q) &:= \\sum_{[\\Gamma]} \\frac{w(\\Gamma)\\, q^{\\lvert\\Par(\\Gamma)\n    \\rvert}}{\\lvert\\Aut\\Gamma\\rvert},\n  \\end{leftdisplay}\n  over the classes of $\\Int_{B,O}(X)$ of degree $n$. These are polynomials\n  in $q$, and their values at $q = 1$ are the number of classes of\n  $\\Int_{B,O}(X)$ of degree $n$ and their total weight. If the values of\n  $X$ have no constant other than $\\sy c$, then over $U = \\{\\sy c\\}$ the\n  functor $\\Int_{B,O}(X^{\\gr,U}) \\cong \\int \\Sol_U \\to \\Int_{B,O}(X)$ that\n  forgets the solution is an isomorphism of groupoids that keeps weights\n  and degrees.\n\\end{enumerate}",
+   "fingerprint": "7fa5e1f2f4453b2d",
+   "proof_fingerprint": "9c2764cb3a44101e",
+   "statement": "Let $X$ be a flat programme finite in each degree, $U$ a finite universe\nfor $X$ with $q$ elements, $B$ a set of symbols and $R$ a requirement\nset.\n\\begin{enumerate}\n\\item Theorem~\\ref{thm:grounding}, Proposition~\\ref{prop:hidden} and\n  Corollary~\\ref{cor:grounding-counts}(1) and~(3) hold with $U$, $q$,\n  $\\Gr_U$, $X^{\\gr,U}$ and $\\Sol_U$ in place of $\\Herb$,\n  $\\lvert\\Herb\\rvert$, $\\Gr$, $X^\\gr$ and $\\Sol$, except the last two\n  sentences of Theorem~\\ref{thm:grounding}(4), which hold when $q \\geq 2$,\n  and Corollary~\\ref{cor:grounding-counts}(2), which holds when $q \\geq 2$.\n\\item For an object $\\Gamma$ of $\\Int_{B,R}(X)$ and a labelled list $K$,\n  let $\\Gr_K(\\Gamma)$ be the set of the $\\nu' \\in \\Gr_U(\\res(\\Gamma))$\n  for which $\\res(\\Gamma)[\\nu']$ is a variant of $K$. The classes of\n  $\\Int_{B,R}(X^{\\gr,U})$ over the class of $\\Gamma$ with residuals\n  variants of $K$ number\n  \\begin{leftdisplay}\n  N_K(\\Gamma) = \\sum_{[\\nu']} \\Pol_{\\Stab(\\nu'),\\, \\Par(\\Gamma) \\setminus\n    \\Par_{\\res}(\\Gamma)}(q),\n  \\end{leftdisplay}\n  the sum over the orbits of $\\Aut\\Gamma$ on $\\Gr_K(\\Gamma)$, with\n  $\\Stab(\\nu') \\leq \\Aut\\Gamma$ acting on the hidden parameters through\n  $\\mu$. If $q \\geq 2$, then $N_K(\\Gamma)$ is $q^{\\hid(\\Gamma)}$ times the\n  number of these orbits exactly when every $\\Stab(\\nu')$ fixes every\n  hidden parameter, and it equals the number of these orbits exactly when\n  $\\hid(\\Gamma) = 0$ or $\\Gr_K(\\Gamma)$ is empty.\n\\item In each degree $n$, $\\Int_{B,R}(X^{\\gr,U})$ has finitely many\n  classes, $T_n(q)$ of them, with the total weight $W_n(q)$, where\n  \\begin{leftdisplay}\n  T_n(q) &:= \\sum_{[\\Gamma]} \\Pol_{\\Aut\\Gamma,\\, \\Par(\\Gamma)}(q), &\n  W_n(q) &:= \\sum_{[\\Gamma]} \\frac{w(\\Gamma)\\, q^{\\lvert\\Par(\\Gamma)\n    \\rvert}}{\\lvert\\Aut\\Gamma\\rvert},\n  \\end{leftdisplay}\n  over the classes of $\\Int_{B,R}(X)$ of degree $n$. These are polynomials\n  in $q$, and their values at $q = 1$ are the number of classes of\n  $\\Int_{B,R}(X)$ of degree $n$ and their total weight. If the values of\n  $X$ have no constant other than $\\sy c$, then over $U = \\{\\sy c\\}$ the\n  functor $\\Int_{B,R}(X^{\\gr,U}) \\cong \\int \\Sol_U \\to \\Int_{B,R}(X)$ that\n  forgets the solution is an isomorphism of groupoids that keeps weights\n  and degrees.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4612,8 +4607,8 @@
    "title": "Same residual, same hidden parameters",
    "label": "coefficients:ex-same-hid",
    "file": "sections/s6-coefficients.tex",
-   "line": 647,
-   "end_line": 673,
+   "line": 649,
+   "end_line": 675,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -4640,8 +4635,8 @@
    "title": "Counting hidden parameters",
    "label": "thm:hidden-weights",
    "file": "sections/s6-coefficients.tex",
-   "line": 709,
-   "end_line": 739,
+   "line": 711,
+   "end_line": 741,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "by hand",
@@ -4650,8 +4645,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 471,
-     "end_line": 550
+     "line": 478,
+     "end_line": 557
     }
    ],
    "cites": [
@@ -4664,9 +4659,9 @@
     "ex:matrix-moments",
     "prop:tensor-faces"
    ],
-   "fingerprint": "a4b6fbd3527e9ce1",
-   "proof_fingerprint": "b8892bb0b2706fcf",
-   "statement": "Let $q \\in \\field$.\n\\begin{enumerate}\n\\item $\\Confs_q$ satisfies \\textup{(C1)}--\\textup{(C4)}, and \\textup{(U)}\n  exactly when $q = 0$ or $q = 1$. For disjoint sets of pairs $N$ and $N'$\n  with $N \\cup N'$ a solvable matching of $C$,\n  \\begin{leftdisplay}\n  \\hid(C, N \\cup N') = \\hid(C, N) + \\hid(\\ctr{C}{N}, N').\n  \\end{leftdisplay}\n\\item For a programme $X$ finite in each degree, a set of symbols $B$ and a\n  set of expressions $O$,\n  \\begin{leftdisplay}\n  \\log \\E^{(q)}_{B,O}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{[\\Gamma]}\n    q^{\\hid(\\Gamma)} \\, \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\,\n    z^{n(\\Gamma)} \\, \\res(\\Gamma),\n  \\end{leftdisplay}\n  over the classes of $\\Int_{B,O}(X)$.\n\\item Let $U$ be a finite set of $q$ constants. The flat configurations\n  with constants in $U$ span a subalgebra that the operators of\n  $\\Confs_q$ map into itself; on it $\\gr_U$ is an algebra homomorphism, and\n  for every matching $N$ of such a $C$,\n  \\begin{leftdisplay}\n  \\gr_U(\\ctr{C}{_q N}) = \\sum_\\nu \\ctr{C[\\nu]}{N},\n  \\end{leftdisplay}\n  read in stellar resolution on the right. So $\\gr_U$ carries $\\D^{(q)}_\\Phi$\n  to $\\D_\\Phi$ and commutes with $\\cp_{B,R}$, and it carries the\n  expectations, the flow, the fusion bracket and the execution of\n  $\\Confs_q$ to those of stellar resolution: for instance\n  $\\gr_U(\\log \\E^{(q)}_{B,R}[e^S]) = \\log \\E_{B,R}[e^{\\gr_U(S)}]$.\n\\end{enumerate}",
+   "fingerprint": "ee791c6bb10d3f1f",
+   "proof_fingerprint": "8dd7735a4803fcf4",
+   "statement": "Let $q \\in \\field$.\n\\begin{enumerate}\n\\item $\\Confs_q$ satisfies \\textup{(C1)}--\\textup{(C4)}, and \\textup{(U)}\n  exactly when $q = 0$ or $q = 1$. For disjoint sets of pairs $N$ and $N'$\n  with $N \\cup N'$ a solvable matching of $C$,\n  \\begin{leftdisplay}\n  \\hid(C, N \\cup N') = \\hid(C, N) + \\hid(\\ctr{C}{N}, N').\n  \\end{leftdisplay}\n\\item For a programme $X$ finite in each degree, a set of symbols $B$ and a\n  requirement set $R$,\n  \\begin{leftdisplay}\n  \\log \\E^{(q)}_{B,R}\\bigl[e^{\\mu(X)}\\bigr] = \\sum_{[\\Gamma]}\n    q^{\\hid(\\Gamma)} \\, \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\,\n    z^{n(\\Gamma)} \\, \\res(\\Gamma),\n  \\end{leftdisplay}\n  over the classes of $\\Int_{B,R}(X)$.\n\\item Let $U$ be a finite set of $q$ constants. The flat configurations\n  with constants in $U$ span a subalgebra that the operators of\n  $\\Confs_q$ map into itself; on it $\\gr_U$ is an algebra homomorphism, and\n  for every matching $N$ of such a $C$,\n  \\begin{leftdisplay}\n  \\gr_U(\\ctr{C}{_q N}) = \\sum_\\nu \\ctr{C[\\nu]}{N},\n  \\end{leftdisplay}\n  read in stellar resolution on the right. So $\\gr_U$ carries $\\D^{(q)}_\\Phi$\n  to $\\D_\\Phi$ and commutes with $\\cp_{B,R}$, and it carries the\n  expectations, the flow, the fusion bracket and the execution of\n  $\\Confs_q$ to those of stellar resolution: for instance\n  $\\gr_U(\\log \\E^{(q)}_{B,R}[e^S]) = \\log \\E_{B,R}[e^{\\gr_U(S)}]$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4677,8 +4672,8 @@
    "title": "Truncations",
    "label": "coefficients:rem-truncations",
    "file": "sections/s6-coefficients.tex",
-   "line": 756,
-   "end_line": 779,
+   "line": 758,
+   "end_line": 781,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -4703,8 +4698,8 @@
    "title": "The cycle-index ring",
    "label": "def:twisted",
    "file": "sections/s6-coefficients.tex",
-   "line": 816,
-   "end_line": 845,
+   "line": 818,
+   "end_line": 847,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -4727,8 +4722,8 @@
    "title": "Cycle index and character",
    "label": "def:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 860,
-   "end_line": 886,
+   "line": 862,
+   "end_line": 888,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -4740,9 +4735,9 @@
    "cited_by": [
     "lem:twisted-valuation"
    ],
-   "fingerprint": "a8797be3f3f9f2b4",
+   "fingerprint": "d97dce7a4cb0a786",
    "proof_fingerprint": null,
-   "statement": "Let $Y$ be a groupoid over $\\Rcat$ with degrees in $\\mathbb{N}$, finite in\neach degree. Its \\emph{cycle index} is the average over the groups\n\\begin{leftdisplay}\nZ(Y) := \\sum_{[y]} \\frac{z^{n(y)}}{\\lvert\\Aut y\\rvert} \\sum_{g \\in \\Aut y}\n  [p(y); p(g)] \\;\\in\\; \\series{\\Zring}.\n\\end{leftdisplay}\nFor a programme with a skeletal presentation $(L, O, w, G)$ and for\n$\\Int_{B,O}(X)$, read over $\\Rcat$ by the residual functor, it is\n\\begin{leftdisplay}\nZ(X) &= \\sum_j \\frac{z^{n_j}}{\\lvert G_j \\rvert} \\sum_{g \\in G_j}\n  [L_j; g], &\nZ\\bigl(\\Int_{B,O}(X)\\bigr) &= \\sum_{[\\Gamma]}\n  \\frac{z^{n(\\Gamma)}}{\\lvert\\Aut\\Gamma\\rvert} \\sum_{h \\in \\Aut\\Gamma}\n  [\\res\\Gamma; h],\n\\end{leftdisplay}\nwriting $[L_j; g]$ for $[L_j; p_j(g)]$ and $[\\res\\Gamma; h]$ for the\nresidual with the symmetry $\\res(h)$. The \\emph{character} $\\chi_X$ of\na programme $X$ finite in each degree is that of~\\compI\\ (Definition\n``Framed fibres and characters''). For a labelled list $K$ and $n \\geq 1$,\nthe \\emph{framed fibre} of $X$ at $n$ and $K$ is the set of the classes of\nthe pairs $(x, b)$ of an object $x$ of degree $n$ and a morphism $b \\colon\nK \\to p(x)$ of $\\Rcat$, where $(x, b)$ and $(x', p(g) \\, b)$ lie in one\nclass for every morphism $g \\colon x \\to x'$ of $X$. The group\n$\\Aut_{\\Rcat}(K)$ acts on it by $h [x, b] := [x, b h^{-1}]$, and\n$\\chi_X(n, K; h)$ is the number of the elements that $h$ fixes.",
+   "statement": "Let $Y$ be a groupoid over $\\Rcat$ with degrees in $\\mathbb{N}$, finite in\neach degree. Its \\emph{cycle index} is the average over the groups\n\\begin{leftdisplay}\nZ(Y) := \\sum_{[y]} \\frac{z^{n(y)}}{\\lvert\\Aut y\\rvert} \\sum_{g \\in \\Aut y}\n  [p(y); p(g)] \\;\\in\\; \\series{\\Zring}.\n\\end{leftdisplay}\nFor a programme with a skeletal presentation $(L, R, w, G)$ and for\n$\\Int_{B,R}(X)$, read over $\\Rcat$ by the residual functor, it is\n\\begin{leftdisplay}\nZ(X) &= \\sum_j \\frac{z^{n_j}}{\\lvert G_j \\rvert} \\sum_{g \\in G_j}\n  [L_j; g], &\nZ\\bigl(\\Int_{B,R}(X)\\bigr) &= \\sum_{[\\Gamma]}\n  \\frac{z^{n(\\Gamma)}}{\\lvert\\Aut\\Gamma\\rvert} \\sum_{h \\in \\Aut\\Gamma}\n  [\\res\\Gamma; h],\n\\end{leftdisplay}\nwriting $[L_j; g]$ for $[L_j; p_j(g)]$ and $[\\res\\Gamma; h]$ for the\nresidual with the symmetry $\\res(h)$. The \\emph{character} $\\chi_X$ of\na programme $X$ finite in each degree is that of~\\compI\\ (Definition\n``Framed fibres and characters''). For a labelled list $K$ and $n \\geq 1$,\nthe \\emph{framed fibre} of $X$ at $n$ and $K$ is the set of the classes of\nthe pairs $(x, b)$ of an object $x$ of degree $n$ and a morphism $b \\colon\nK \\to p(x)$ of $\\Rcat$, where $(x, b)$ and $(x', p(g) \\, b)$ lie in one\nclass for every morphism $g \\colon x \\to x'$ of $X$. The group\n$\\Aut_{\\Rcat}(K)$ acts on it by $h [x, b] := [x, b h^{-1}]$, and\n$\\chi_X(n, K; h)$ is the number of the elements that $h$ fixes.",
    "checks": []
   },
   {
@@ -4753,8 +4748,8 @@
    "title": "What the cycle index keeps",
    "label": "coefficients:keeps",
    "file": "sections/s6-coefficients.tex",
-   "line": 899,
-   "end_line": 916,
+   "line": 901,
+   "end_line": 918,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -4763,15 +4758,15 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 596,
-     "end_line": 626
+     "line": 603,
+     "end_line": 633
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "52765b59f0dc1064",
-   "proof_fingerprint": "c0af1f97abd1a13c",
+   "proof_fingerprint": "0e9cf8bb43d33892",
    "statement": "Let $X$ be a programme finite in each degree, $K$ a labelled list, $n \\geq\n1$, and $h \\in \\Aut_{\\Rcat}(K)$, with the centraliser $C(h)$.\n\\begin{enumerate}\n\\item The coefficient of $z^n [K; h]$ in $Z(X)$ is $\\chi_X(n, K; h) /\n  \\lvert C(h) \\rvert$.\n\\item The number of classes of objects of $X$ of degree $n$ whose lists are\n  variants of $K$ is the sum of the coefficients of $z^n [K; h']$ in\n  $Z(X)$, over one element $h'$ of each conjugacy class of\n  $\\Aut_{\\Rcat}(K)$.\n\\end{enumerate}\nSo $Z(X)$ and $\\chi_X$ determine each other, and they determine the counts\nby degree. They do not determine the groups: the programmes with one clause\n$\\emptyconf$ of degree and weight $1$ and the groups $\\mathbb{Z}/4$ and\n$\\mathbb{Z}/2$, acting trivially, have the same cycle index $z \\,\n[\\emptyconf; 1]$, and the series $\\frac14 z \\emptyconf$ and $\\frac12 z\n\\emptyconf$.",
    "checks": []
   },
@@ -4783,8 +4778,8 @@
    "title": "Twisted expectation",
    "label": "def:twisted-expectation",
    "file": "sections/s6-coefficients.tex",
-   "line": 932,
-   "end_line": 944,
+   "line": 934,
+   "end_line": 946,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -4798,9 +4793,9 @@
    "cited_by": [
     "lem:twisted-valuation"
    ],
-   "fingerprint": "f0ca890970168dab",
+   "fingerprint": "11b312c8748dcd2f",
    "proof_fingerprint": null,
-   "statement": "For a set of symbols $B$ and a requirement set $R$, the \\emph{twisted\nexpectation} is the linear map of $\\series{\\Zring}$, applied\ncoefficientwise, with\n\\begin{leftdisplay}\n\\Et_{B,R}[L; h] := \\sum_M [\\ctr{L}{M}; h_M],\n\\end{leftdisplay}\nover the solvable matchings $M$ on $B$ of $L$ that contain every occurrence\nrequired on $B$ relative to $R$ and satisfy $h M = M$, where $\\ctr{L}{M}$\nis read as the labelled list of the positions outside the pairs of $M$\n(Definition~\\ref{def:matching}), and $h_M$ restricts $h$ to them. We write\n$\\Et_{B,O} := \\Et_{B,\\Req(O)}$, and $\\Et_B$ under completeness.",
+   "statement": "For a set of symbols $B$ and a requirement set $R$, the \\emph{twisted\nexpectation} is the linear map of $\\series{\\Zring}$, applied\ncoefficientwise, with\n\\begin{leftdisplay}\n\\Et_{B,R}[L; h] := \\sum_M [\\ctr{L}{M}; h_M],\n\\end{leftdisplay}\nover the solvable matchings $M$ on $B$ of $L$ that contain every occurrence\nrequired on $B$ relative to $R$ and satisfy $h M = M$, where $\\ctr{L}{M}$\nis read as the labelled list of the positions outside the pairs of $M$\n(Definition~\\ref{def:matching}), and $h_M$ restricts $h$ to them. We write\n$\\Et_B$ under completeness.",
    "checks": []
   },
   {
@@ -4811,8 +4806,8 @@
    "title": "Valuation with symmetries",
    "label": "lem:twisted-valuation",
    "file": "sections/s6-coefficients.tex",
-   "line": 959,
-   "end_line": 977,
+   "line": 961,
+   "end_line": 979,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -4821,8 +4816,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 628,
-     "end_line": 700
+     "line": 635,
+     "end_line": 707
     }
    ],
    "cites": [
@@ -4850,8 +4845,8 @@
    "title": "Cycle-index form of execution",
    "label": "thm:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 995,
-   "end_line": 1003,
+   "line": 997,
+   "end_line": 1005,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -4860,8 +4855,8 @@
    "proofs": [
     {
      "file": "sections/s6-coefficients.tex",
-     "line": 1007,
-     "end_line": 1023
+     "line": 1009,
+     "end_line": 1025
     }
    ],
    "cites": [
@@ -4873,9 +4868,9 @@
    "cited_by": [
     "prop:ground-cycle-index"
    ],
-   "fingerprint": "4779d6931ad25fe1",
-   "proof_fingerprint": "3e25329dee382565",
-   "statement": "For a programme $X$ finite in each degree, a set of symbols $B$ and a set\nof expressions $O$,\n\\begin{leftdisplay}\nZ\\bigl(\\Int_{B,O}(X)\\bigr) = \\Log \\Et_{B,O}\\bigl[\\Exp Z(X)\\bigr].\n\\end{leftdisplay}\nIn particular $Z(X_B) = \\Log \\Et_{B,\\ob(X)}[\\Exp Z(X)]$, and under\ncompleteness $Z(X_B) = \\Log \\Et_B[\\Exp Z(X)]$.",
+   "fingerprint": "f35455e8a22b8247",
+   "proof_fingerprint": "04a25c0bd2925c24",
+   "statement": "For a programme $X$ finite in each degree, a set of symbols $B$ and a\nrequirement set $R$,\n\\begin{leftdisplay}\nZ\\bigl(\\Int_{B,R}(X)\\bigr) = \\Log \\Et_{B,R}\\bigl[\\Exp Z(X)\\bigr].\n\\end{leftdisplay}\nIn particular $Z(X_B) = \\Log \\Et_{B,\\Req(X)}[\\Exp Z(X)]$, and under\ncompleteness $Z(X_B) = \\Log \\Et_B[\\Exp Z(X)]$.",
    "checks": []
   },
   {
@@ -4886,8 +4881,8 @@
    "title": "Cycle-index form of grounding",
    "label": "coefficients:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1072,
-   "end_line": 1084,
+   "line": 1074,
+   "end_line": 1086,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -4896,8 +4891,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 716,
-     "end_line": 748
+     "line": 723,
+     "end_line": 755
     }
    ],
    "cites": [
@@ -4908,9 +4903,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "e63aae477cc2e746",
-   "proof_fingerprint": "e0ca764b643915ca",
-   "statement": "Let $X$ be a flat programme finite in each degree, $U$ a finite universe\nfor $X$ with $q$ elements, $B$ a set of symbols and $O$ a set of\nexpressions. Then\n\\begin{leftdisplay}\nZ\\bigl(\\Int_{B,O}(X^{\\gr,U})\\bigr) = \\sum_{[\\Gamma]}\n  \\frac{z^{n(\\Gamma)}}{\\lvert\\Aut\\Gamma\\rvert} \\sum_{h \\in \\Aut\\Gamma}\n  q^{c(h)} \\, [\\res\\Gamma; h]^{\\gr,U},\n\\end{leftdisplay}\nover the classes of $\\Int_{B,O}(X)$, where $c(h)$ is the number of cycles\nof $\\mu_h$ on the hidden parameters of $\\Gamma$.",
+   "fingerprint": "44bb053f35352b3e",
+   "proof_fingerprint": "0f3d49cd4d474509",
+   "statement": "Let $X$ be a flat programme finite in each degree, $U$ a finite universe\nfor $X$ with $q$ elements, $B$ a set of symbols and $R$ a requirement\nset. Then\n\\begin{leftdisplay}\nZ\\bigl(\\Int_{B,R}(X^{\\gr,U})\\bigr) = \\sum_{[\\Gamma]}\n  \\frac{z^{n(\\Gamma)}}{\\lvert\\Aut\\Gamma\\rvert} \\sum_{h \\in \\Aut\\Gamma}\n  q^{c(h)} \\, [\\res\\Gamma; h]^{\\gr,U},\n\\end{leftdisplay}\nover the classes of $\\Int_{B,R}(X)$, where $c(h)$ is the number of cycles\nof $\\mu_h$ on the hidden parameters of $\\Gamma$.",
    "checks": []
   },
   {
@@ -4921,8 +4916,8 @@
    "title": "Ground clauses",
    "label": "prop:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1101,
-   "end_line": 1120,
+   "line": 1103,
+   "end_line": 1122,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -4931,8 +4926,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 750,
-     "end_line": 773
+     "line": 757,
+     "end_line": 780
     }
    ],
    "cites": [
@@ -4953,8 +4948,8 @@
    "title": "The $k$-cycles",
    "label": "ex:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1155,
-   "end_line": 1182,
+   "line": 1157,
+   "end_line": 1184,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -4969,9 +4964,9 @@
     "sec:execution"
    ],
    "cited_by": [],
-   "fingerprint": "5e100e16d69d0c32",
+   "fingerprint": "06bba89c89eabeae",
    "proof_fingerprint": null,
-   "statement": "Let $X$ be the plain programme $[\\sy b^+, \\sy b^-]$ of the example that\nopens Section~\\ref{sec:execution} (Remark~\\ref{rem:kernels}), with the\nconfiguration $K$. Then $Z(X) = z [K; 1]$, and by\nLemma~\\ref{lem:twisted-valuation}(1)\n\\begin{leftdisplay}\n\\Exp Z(X) = \\sum_{m \\geq 0} \\frac{z^m}{m!} \\sum_{\\beta \\in\n  \\mathfrak{S}_m} [K^m; \\beta],\n\\end{leftdisplay}\nwith $\\beta$ permuting the copies. A complete matching of $K^m$ links the\n$\\sy b^+$ of each copy $i$ to the $\\sy b^-$ of a copy $\\alpha(i)$, for a\npermutation $\\alpha$; it is fixed by $\\beta$ exactly when $\\beta\\alpha =\n\\alpha\\beta$, and it leaves $\\emptyconf$. A conjugacy class of\n$\\mathfrak{S}_m$ has $m! / \\lvert C(\\beta) \\rvert$ elements, so there are\n$m! \\operatorname{p}(m)$ commuting pairs, where $\\operatorname{p}(m)$ is\nthe number of partitions of $m$, and\n\\begin{leftdisplay}\n\\Et_{\\sy b, \\ob(X)}\\bigl[\\Exp Z(X)\\bigr] &= \\sum_{m \\geq 0}\n  \\operatorname{p}(m) \\, z^m [\\emptyconf; 1] = \\prod_{k \\geq 1}\n  \\frac{[\\emptyconf; 1]}{1 - z^k}\\\\\n  &= \\Exp \\sum_{k \\geq 1} z^k [\\emptyconf; 1].\n\\end{leftdisplay}\nSo $Z(X_{\\sy b}) = \\sum_k z^k [\\emptyconf; 1]$: one class in each degree,\nthe $k$-cycle, whose group of order $k$ acts trivially on $\\emptyconf$,\nagainst $\\mu(X_{\\sy b}) = \\sum_k (z^k / k) \\emptyconf$. The cycle index\ncounts the class and does not see its group; the series sees the order of\nthe group and does not count the class.",
+   "statement": "Let $X$ be the plain programme $[\\sy b^+, \\sy b^-]$ of the example that\nopens Section~\\ref{sec:execution} (Remark~\\ref{rem:kernels}), with the\nconfiguration $K$. Then $Z(X) = z [K; 1]$, and by\nLemma~\\ref{lem:twisted-valuation}(1)\n\\begin{leftdisplay}\n\\Exp Z(X) = \\sum_{m \\geq 0} \\frac{z^m}{m!} \\sum_{\\beta \\in\n  \\mathfrak{S}_m} [K^m; \\beta],\n\\end{leftdisplay}\nwith $\\beta$ permuting the copies. A complete matching of $K^m$ links the\n$\\sy b^+$ of each copy $i$ to the $\\sy b^-$ of a copy $\\alpha(i)$, for a\npermutation $\\alpha$; it is fixed by $\\beta$ exactly when $\\beta\\alpha =\n\\alpha\\beta$, and it leaves $\\emptyconf$. A conjugacy class of\n$\\mathfrak{S}_m$ has $m! / \\lvert C(\\beta) \\rvert$ elements, so there are\n$m! \\operatorname{p}(m)$ commuting pairs, where $\\operatorname{p}(m)$ is\nthe number of partitions of $m$, and\n\\begin{leftdisplay}\n\\Et_{\\sy b, \\Req(X)}\\bigl[\\Exp Z(X)\\bigr] &= \\sum_{m \\geq 0}\n  \\operatorname{p}(m) \\, z^m [\\emptyconf; 1] = \\prod_{k \\geq 1}\n  \\frac{[\\emptyconf; 1]}{1 - z^k}\\\\\n  &= \\Exp \\sum_{k \\geq 1} z^k [\\emptyconf; 1].\n\\end{leftdisplay}\nSo $Z(X_{\\sy b}) = \\sum_k z^k [\\emptyconf; 1]$: one class in each degree,\nthe $k$-cycle, whose group of order $k$ acts trivially on $\\emptyconf$,\nagainst $\\mu(X_{\\sy b}) = \\sum_k (z^k / k) \\emptyconf$. The cycle index\ncounts the class and does not see its group; the series sees the order of\nthe group and does not count the class.",
    "checks": []
   },
   {
@@ -4982,8 +4977,8 @@
    "title": "Grounding after a stage",
    "label": "coefficients:after-stage",
    "file": "sections/s6-coefficients.tex",
-   "line": 1234,
-   "end_line": 1262,
+   "line": 1236,
+   "end_line": 1264,
    "section": "6.4",
    "section_title": "Why count up to unification",
    "status_class": "by hand",
@@ -4992,8 +4987,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 777,
-     "end_line": 850
+     "line": 784,
+     "end_line": 858
     }
    ],
    "cites": [
@@ -5003,9 +4998,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "3345d184034dbd98",
-   "proof_fingerprint": "37109fe6649dc8c0",
-   "statement": "Let $X$ be a programme and $A$ and $B$ sets of symbols.\n\\begin{enumerate}\n\\item The functor $\\int\\varepsilon \\colon (X^\\gr)_A \\to (X_A)^\\gr$ of\n  Theorem~\\ref{thm:grounding}(4), with $O = \\ob(X)$, induces a functor\n  \\begin{leftdisplay}\n  \\Int_B\\bigl((X^\\gr)_A\\bigr) \\longrightarrow \\Int_B\\bigl((X_A)^\\gr\\bigr)\n  \\end{leftdisplay}\n  that keeps the instances, the links and the residuals. It is a discrete\n  fibration over $\\Rcat$ that keeps weights and degrees, and its fibre over\n  an interaction $\\Delta$ with the object $(\\delta_v, \\nu_v)$ at each\n  instance $v$ is in bijection with $\\Herb^{\\sum_v \\hid(\\delta_v)}$, on\n  which $\\Aut\\Delta$ acts by permuting the coordinates.\n\\item So both sides have the same pairs of degrees and residuals. If $X$\n  is flat, then over a finite universe $U$ with $q \\geq 2$ elements the\n  classes over the class of $\\Delta$ have the total weight $q^{\\sum_v\n  \\hid(\\delta_v)} w(\\Delta) / \\lvert\\Aut\\Delta\\rvert$, and there is more\n  than one of them exactly when some $\\delta_v$ has a hidden parameter.\n\\item Choose a principal unifier for each object of $\\Int_A(X)$, and let\n  $X_A^+$ be the programme $X_A$ with each list $\\res(\\delta)$ extended by\n  one new position for each hidden parameter $y$ of $\\delta$, holding the\n  value $y$ and labelled by a variable $x_0$ fixed once for all, on which\n  an isomorphism $h$ acts by $\\mu_h$, and with $x_0$ added to the\n  obligations. Then $(X_A^+)^\\gr$ is isomorphic to $(X^\\gr)_A$, by an\n  isomorphism that keeps weights and degrees and deletes the new positions\n  from the lists, and so are their executions on $B$, whose residuals\n  differ only by the new positions.\n\\end{enumerate}",
+   "fingerprint": "5fa5e6473e076861",
+   "proof_fingerprint": "f01f523a59708e44",
+   "statement": "Let $X$ be a programme and $A$ and $B$ sets of symbols.\n\\begin{enumerate}\n\\item The functor $\\int\\varepsilon \\colon (X^\\gr)_A \\to (X_A)^\\gr$ of\n  Theorem~\\ref{thm:grounding}(4), with $R = \\Req(X)$, induces a functor\n  \\begin{leftdisplay}\n  \\Int_B\\bigl((X^\\gr)_A\\bigr) \\longrightarrow \\Int_B\\bigl((X_A)^\\gr\\bigr)\n  \\end{leftdisplay}\n  that keeps the instances, the links and the residuals. It is a discrete\n  fibration over $\\Rcat$ that keeps weights and degrees, and its fibre over\n  an interaction $\\Delta$ with the object $(\\delta_v, \\nu_v)$ at each\n  instance $v$ is in bijection with $\\Herb^{\\sum_v \\hid(\\delta_v)}$, on\n  which $\\Aut\\Delta$ acts by permuting the coordinates.\n\\item So both sides have the same pairs of degrees and residuals. If $X$\n  is flat, then over a finite universe $U$ with $q \\geq 2$ elements the\n  classes over the class of $\\Delta$ have the total weight $q^{\\sum_v\n  \\hid(\\delta_v)} w(\\Delta) / \\lvert\\Aut\\Delta\\rvert$, and there is more\n  than one of them exactly when some $\\delta_v$ has a hidden parameter.\n\\item Choose a principal unifier for each object of $\\Int_A(X)$, and let\n  $X_A^+$ be the programme $X_A$ with each list $\\res(\\delta)$ extended by\n  one new position for each hidden parameter $y$ of $\\delta$, holding the\n  value $y$ and labelled by a variable $x_0$ fixed once for all, on which\n  an isomorphism $h$ acts by $\\mu_h$, and with the requirement\n  $\\Req(X)$. Then $(X_A^+)^\\gr$ is isomorphic to $(X^\\gr)_A$, by an\n  isomorphism that keeps weights and degrees and deletes the new positions\n  from the lists, and so are their executions on $B$, whose residuals\n  differ only by the new positions.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -5155,8 +5150,8 @@
    "title": "Edges",
    "label": "def:goi-edges",
    "file": "sections/s7-classical.tex",
-   "line": 418,
-   "end_line": 437,
+   "line": 419,
+   "end_line": 438,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -5181,8 +5176,8 @@
    "title": "Determinant and execution formula",
    "label": "thm:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 444,
-   "end_line": 457,
+   "line": 445,
+   "end_line": 458,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -5221,8 +5216,8 @@
    "title": null,
    "label": "lem:goi-cycles-paths",
    "file": "sections/s7-classical.tex",
-   "line": 468,
-   "end_line": 488,
+   "line": 469,
+   "end_line": 489,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -5260,8 +5255,8 @@
    "title": "A two-cycle",
    "label": "ex:goi-loop",
    "file": "sections/s7-classical.tex",
-   "line": 505,
-   "end_line": 521,
+   "line": 506,
+   "end_line": 522,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -5284,8 +5279,8 @@
    "title": "The determinant as numbers",
    "label": "cor:det-numbers",
    "file": "sections/s7-classical.tex",
-   "line": 570,
-   "end_line": 594,
+   "line": 571,
+   "end_line": 595,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -5294,8 +5289,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 597,
-     "end_line": 622
+     "line": 598,
+     "end_line": 623
     }
    ],
    "cites": [
@@ -5318,8 +5313,8 @@
    "title": "Interaction graphs",
    "label": "def:goi-seiller",
    "file": "sections/s7-classical.tex",
-   "line": 697,
-   "end_line": 740,
+   "line": 698,
+   "end_line": 741,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -5344,8 +5339,8 @@
    "title": "Graded graphs",
    "label": "def:goi-graded",
    "file": "sections/s7-classical.tex",
-   "line": 749,
-   "end_line": 760,
+   "line": 750,
+   "end_line": 761,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -5372,8 +5367,8 @@
    "title": "Encoding",
    "label": "def:goi-encoding",
    "file": "sections/s7-classical.tex",
-   "line": 783,
-   "end_line": 814,
+   "line": 784,
+   "end_line": 815,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -5398,8 +5393,8 @@
    "title": null,
    "label": "lem:goi-junctions",
    "file": "sections/s7-classical.tex",
-   "line": 860,
-   "end_line": 877,
+   "line": 861,
+   "end_line": 878,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -5430,8 +5425,8 @@
    "title": "Graph execution and measurement",
    "label": "thm:goi-execution",
    "file": "sections/s7-classical.tex",
-   "line": 885,
-   "end_line": 896,
+   "line": 886,
+   "end_line": 897,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -5468,8 +5463,8 @@
    "title": "Merging",
    "label": "cor:goi-merging",
    "file": "sections/s7-classical.tex",
-   "line": 937,
-   "end_line": 943,
+   "line": 938,
+   "end_line": 944,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -5478,8 +5473,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 946,
-     "end_line": 952
+     "line": 947,
+     "end_line": 953
     }
    ],
    "cites": [
@@ -5503,8 +5498,8 @@
    "title": "Trefoil and associativity",
    "label": "thm:goi-trefoil",
    "file": "sections/s7-classical.tex",
-   "line": 960,
-   "end_line": 983,
+   "line": 961,
+   "end_line": 984,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -5513,8 +5508,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 987,
-     "end_line": 1007
+     "line": 988,
+     "end_line": 1008
     }
    ],
    "cites": [
@@ -5541,8 +5536,8 @@
    "title": "Adjunction",
    "label": "cor:goi-adjunction",
    "file": "sections/s7-classical.tex",
-   "line": 1018,
-   "end_line": 1026,
+   "line": 1019,
+   "end_line": 1027,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -5551,8 +5546,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1029,
-     "end_line": 1036
+     "line": 1030,
+     "end_line": 1037
     }
    ],
    "cites": [
@@ -5573,8 +5568,8 @@
    "title": "The determinant",
    "label": "cor:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 1047,
-   "end_line": 1059,
+   "line": 1048,
+   "end_line": 1060,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -5609,8 +5604,8 @@
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 1152,
-   "end_line": 1166,
+   "line": 1154,
+   "end_line": 1168,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5619,8 +5614,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1169,
-     "end_line": 1243
+     "line": 1171,
+     "end_line": 1245
     }
    ],
    "cites": [
@@ -5644,8 +5639,8 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1294,
-   "end_line": 1312,
+   "line": 1296,
+   "end_line": 1314,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5682,8 +5677,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1332,
-   "end_line": 1354,
+   "line": 1334,
+   "end_line": 1357,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5698,9 +5693,9 @@
     "ex:classical-second-order",
     "ex:classical-sharp"
    ],
-   "fingerprint": "c7c853d5f4f82c72",
+   "fingerprint": "80eaf48258e4adbe",
    "proof_fingerprint": null,
-   "statement": "A \\emph{derivation} of $\\mathbb{R}$ is a function\n$D \\colon \\mathbb{R} \\to \\mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and\n$D(xy) = x D(y) + y D(x)$. It vanishes on $\\mathbb{Q}$, since it is\nadditive and $D(1) = D(1 \\cdot 1) = 2 D(1)$. Nonzero derivations exist\nunder the axiom of choice: for a transcendence basis $T$ of $\\mathbb{R}$\nover $\\mathbb{Q}$ and $t \\in T$, the derivative in $t$ on $\\mathbb{Q}(T)$\nextends to $\\mathbb{R}$, which is algebraic over $\\mathbb{Q}(T)$\n\\cite[Ch.~14]{Kuczma2009}. A derivation is summable: by the product rule,\na word $u = i_1 \\cdots i_N$ has $D(w_u) = w_u \\sum_{r \\le N}\nD(w_{i_r})/w_{i_r}$, so $\\lvert D(w_u)\\rvert \\le K N w_u$ with\n$K := \\max_j \\lvert D(w_j)\\rvert / w_j$, and the sum that defines\nsummability is at most $K \\sum_N S^N$. As $D(x^n) = n x^{n - 1} D(x)$,\nTheorem~\\ref{thm:classical-general} gives that\n\\begin{leftdisplay}\nm_D(x) = \\sum_{n \\ge 1} x^{n - 1} D(x) = \\frac{D(x)}{1 - x}\n  \\qquad (0 < x < 1)\n\\end{leftdisplay}\npasses the test. For a nonzero $D$ it is not of the form $-c \\log(1 - x)$,\nwhich vanishes at $\\frac12$ only for $c = 0$: $m_D$ vanishes at $\\frac12$,\nbut not on all of $(0, 1)$, as $D$ is additive and not zero. We owe this\nexample to an external review of an earlier version of this series.",
+   "statement": "A \\emph{derivation} of $\\mathbb{R}$ is a function\n$D \\colon \\mathbb{R} \\to \\mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and\n$D(xy) = x D(y) + y D(x)$. It vanishes on $\\mathbb{Q}$, since it is\nadditive and $D(1) = D(1 \\cdot 1) = 2 D(1)$. Nonzero derivations exist\nunder the axiom of choice: for a transcendence basis $T$ of $\\mathbb{R}$\nover $\\mathbb{Q}$ and $t \\in T$, the derivative in $t$ on $\\mathbb{Q}(T)$\nextends to $\\mathbb{R}$, which is algebraic over $\\mathbb{Q}(T)$\n\\cite[Ch.~14]{Kuczma2009}, \\cite[Theorems~2.2.1 and~2.2.2]{Gselmann2019}.\nA derivation is summable: by the product rule,\na word $u = i_1 \\cdots i_N$ has $D(w_u) = w_u \\sum_{r \\le N}\nD(w_{i_r})/w_{i_r}$, so $\\lvert D(w_u)\\rvert \\le K N w_u$ with\n$K := \\max_j \\lvert D(w_j)\\rvert / w_j$, and the sum that defines\nsummability is at most $K \\sum_N S^N$. As $D(x^n) = n x^{n - 1} D(x)$,\nTheorem~\\ref{thm:classical-general} gives that\n\\begin{leftdisplay}\nm_D(x) = \\sum_{n \\ge 1} x^{n - 1} D(x) = \\frac{D(x)}{1 - x}\n  \\qquad (0 < x < 1)\n\\end{leftdisplay}\npasses the test. For a nonzero $D$ it is not of the form $-c \\log(1 - x)$,\nwhich vanishes at $\\frac12$ only for $c = 0$: $m_D$ vanishes at $\\frac12$,\nbut not on all of $(0, 1)$, as $D$ is additive and not zero. We owe this\nexample to an external review of an earlier version of this series.",
    "checks": []
   },
   {
@@ -5711,8 +5706,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1357,
-   "end_line": 1364,
+   "line": 1360,
+   "end_line": 1367,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5721,8 +5716,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1367,
-     "end_line": 1386
+     "line": 1370,
+     "end_line": 1389
     }
    ],
    "cites": [
@@ -5745,8 +5740,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1388,
-   "end_line": 1410,
+   "line": 1432,
+   "end_line": 1454,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -5772,8 +5767,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1414,
-   "end_line": 1422,
+   "line": 1458,
+   "end_line": 1466,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5808,8 +5803,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1447,
-   "end_line": 1458,
+   "line": 1491,
+   "end_line": 1502,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5818,8 +5813,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1466,
-     "end_line": 1500
+     "line": 1510,
+     "end_line": 1544
     }
    ],
    "cites": [
@@ -5844,8 +5839,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1505,
-   "end_line": 1519,
+   "line": 1549,
+   "end_line": 1563,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5854,8 +5849,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1522,
-     "end_line": 1525
+     "line": 1566,
+     "end_line": 1569
     },
     {
      "file": "sections/app-proofs-classical.tex",
@@ -5886,8 +5881,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1555,
-   "end_line": 1572,
+   "line": 1599,
+   "end_line": 1616,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -5913,8 +5908,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1577,
-   "end_line": 1581,
+   "line": 1621,
+   "end_line": 1625,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5945,8 +5940,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 1596,
-   "end_line": 1614,
+   "line": 1640,
+   "end_line": 1658,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -5974,8 +5969,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1650,
-   "end_line": 1658,
+   "line": 1694,
+   "end_line": 1702,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6008,8 +6003,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1668,
-   "end_line": 1686,
+   "line": 1712,
+   "end_line": 1730,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -6041,8 +6036,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1769,
-   "end_line": 1787,
+   "line": 1813,
+   "end_line": 1830,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6055,9 +6050,9 @@
     "prop:loop-expansion",
     "cor:loop-staging"
    ],
-   "fingerprint": "ee57cb120ad13a41",
+   "fingerprint": "03ad0ea0450a7199",
    "proof_fingerprint": null,
-   "statement": "For a set of symbols $B$, a requirement set $R$ and $S \\in z\\series{\\Lam}$,\nwrite $S_{B,R} := \\log \\E_{B,R}[e^S]$, and\n\\begin{leftdisplay}\n\\E^\\hbar_{B,R} := \\cp_{B,R} \\, e^{\\hbar \\D_B}, \\qquad\n  S^\\hbar_{B,R} := \\hbar \\log \\E^\\hbar_{B,R}\\bigl[e^{S/\\hbar}\\bigr],\n\\end{leftdisplay}\nwith $S^\\hbar_{B,O} := S^\\hbar_{B,\\Req(O)}$ for a set of expressions $O$;\nunder completeness on $\\Alg$,\n$S^\\hbar_B := \\hbar \\log \\cp_B e^{\\hbar \\D_B} e^{S/\\hbar}$. The\n\\emph{cycle rank} of an interaction $\\Gamma$ is its number of links minus\nits number of instances, plus one:\n\\begin{leftdisplay}\nb(\\Gamma) := \\lvert M_\\Gamma \\rvert - \\lvert V_\\Gamma \\rvert + 1.\n\\end{leftdisplay}\nFor a programme $X$ and a set of symbols $B$, the programme $X^\\hbar_B$ is\nthe execution $X_B$ with the weight of each interaction $\\Gamma$\nmultiplied by $\\hbar^{b(\\Gamma)}$.",
+   "statement": "For a set of symbols $B$, a requirement set $R$ and $S \\in z\\series{\\Lam}$,\nwrite $S_{B,R} := \\log \\E_{B,R}[e^S]$, and\n\\begin{leftdisplay}\n\\E^\\hbar_{B,R} := \\cp_{B,R} \\, e^{\\hbar \\D_B}, \\qquad\n  S^\\hbar_{B,R} := \\hbar \\log \\E^\\hbar_{B,R}\\bigl[e^{S/\\hbar}\\bigr],\n\\end{leftdisplay}\nand, under completeness on $\\Alg$,\n$S^\\hbar_B := \\hbar \\log \\cp_B e^{\\hbar \\D_B} e^{S/\\hbar}$. The\n\\emph{cycle rank} of an interaction $\\Gamma$ is its number of links minus\nits number of instances, plus one:\n\\begin{leftdisplay}\nb(\\Gamma) := \\lvert M_\\Gamma \\rvert - \\lvert V_\\Gamma \\rvert + 1.\n\\end{leftdisplay}\nFor a programme $X$ and a set of symbols $B$, the programme $X^\\hbar_B$ is\nthe execution $X_B$ with the weight of each interaction $\\Gamma$\nmultiplied by $\\hbar^{b(\\Gamma)}$.",
    "checks": []
   },
   {
@@ -6068,8 +6063,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1802,
-   "end_line": 1817,
+   "line": 1845,
+   "end_line": 1860,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6095,9 +6090,9 @@
     "thm:faces",
     "cor:goi-loops"
    ],
-   "fingerprint": "596c344604660348",
-   "proof_fingerprint": "b274adcb071bb308",
-   "statement": "Let $X$ be a programme finite in each degree, $B$ a set of symbols and $O$\na set of expressions. Then\n\\begin{leftdisplay}\n\\mu(X)^\\hbar_{B,O} = \\sum_{[\\Gamma]} \\hbar^{b(\\Gamma)} \\,\n  \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n  \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of $\\Igr_{B,O}(X)$. So\n$\\mu(X)^\\hbar_{B,\\ob(X)} = \\mu(X^\\hbar_B)$. If the weights of $X$ lie in\n$\\field[\\hbar]$, so do the coefficients of $\\mu(X)^\\hbar_{B,O}$, and at\n$\\hbar = 1$ the identity is Theorem~\\ref{thm:correspondence}; if they lie\nin $\\field$, the coefficient of $\\hbar^b$ sums the classes of cycle rank\n$b$, and those of cycle rank $0$ are the classes whose link graph is a\ntree.",
+   "fingerprint": "41e7e5bb60462d2f",
+   "proof_fingerprint": "73d3fe10bad9cadb",
+   "statement": "Let $X$ be a programme finite in each degree, $B$ a set of symbols and $R$\na requirement set. Then\n\\begin{leftdisplay}\n\\mu(X)^\\hbar_{B,R} = \\sum_{[\\Gamma]} \\hbar^{b(\\Gamma)} \\,\n  \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n  \\res(\\Gamma),\n\\end{leftdisplay}\nsummed over the classes of $\\Igr_{B,R}(X)$. So\n$\\mu(X)^\\hbar_{B,\\Req(X)} = \\mu(X^\\hbar_B)$. If the weights of $X$ lie in\n$\\field[\\hbar]$, so do the coefficients of $\\mu(X)^\\hbar_{B,R}$, and at\n$\\hbar = 1$ the identity is Theorem~\\ref{thm:correspondence}; if they lie\nin $\\field$, the coefficient of $\\hbar^b$ sums the classes of cycle rank\n$b$, and those of cycle rank $0$ are the classes whose link graph is a\ntree.",
    "checks": []
   },
   {
@@ -6108,8 +6103,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 1866,
-   "end_line": 1877,
+   "line": 1909,
+   "end_line": 1920,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6141,8 +6136,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 1887,
-   "end_line": 1902,
+   "line": 1930,
+   "end_line": 1945,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6170,7 +6165,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "ad91a196b18f91bb",
-   "proof_fingerprint": "090681d166e1af74",
+   "proof_fingerprint": "12d2e2ae1750d071",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Corollaries~\\ref{cor:series-laws}(1) and~(2),\n  \\ref{cor:independent} and~\\ref{cor:staging} hold for the loop-graded\n  execution (Definition~\\ref{def:loop-graded}), under the same\n  hypotheses.\n\\item Let $X$ and $Y$ be programmes finite in each degree, $A$ and $B$\n  sets of symbols, and let $Y$ satisfy (P1) and (P2) relative to $X$ and\n  $A$ (Definition~\\ref{def:privacy}). Then\n  \\begin{leftdisplay}\n  \\mu\\bigl((X^\\hbar_A + Y)^\\hbar_B\\bigr)\n    = \\mu\\bigl((X + Y)^\\hbar_{A \\cup B}\\bigr).\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },
@@ -6182,8 +6177,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 1968,
-   "end_line": 1988,
+   "line": 2011,
+   "end_line": 2031,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6192,8 +6187,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1991,
-     "end_line": 2015
+     "line": 2034,
+     "end_line": 2058
     }
    ],
    "cites": [
@@ -6217,8 +6212,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2022,
-   "end_line": 2050,
+   "line": 2065,
+   "end_line": 2093,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -6245,8 +6240,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2055,
-   "end_line": 2078,
+   "line": 2098,
+   "end_line": 2121,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6255,8 +6250,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2081,
-     "end_line": 2093
+     "line": 2124,
+     "end_line": 2136
     }
    ],
    "cites": [
@@ -6277,8 +6272,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2098,
-   "end_line": 2110,
+   "line": 2141,
+   "end_line": 2153,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -6287,8 +6282,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2113,
-     "end_line": 2121
+     "line": 2156,
+     "end_line": 2164
     }
    ],
    "cites": [
@@ -6550,8 +6545,8 @@
    "title": "The cycle-index ring",
    "label": "lem:zring",
    "file": "sections/app-proofs-coefficients.tex",
-   "line": 556,
-   "end_line": 562,
+   "line": 563,
+   "end_line": 569,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:coefficients}",
    "status_class": "by hand",
@@ -6560,13 +6555,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 565,
-     "end_line": 594
+     "line": 572,
+     "end_line": 601
     },
     {
      "file": "sections/app-proofs-coefficients.tex",
-     "line": 702,
-     "end_line": 714
+     "line": 709,
+     "end_line": 721
     }
    ],
    "cites": [],
@@ -6752,8 +6747,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s5-composition.tex",
-   "line": 1033,
-   "end_line": 1040,
+   "line": 1045,
+   "end_line": 1052,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
@@ -6770,8 +6765,8 @@
   },
   {
    "file": "sections/s6-coefficients.tex",
-   "line": 1054,
-   "end_line": 1053,
+   "line": 1056,
+   "end_line": 1055,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -6782,8 +6777,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 1924,
-   "end_line": 1942,
+   "line": 1967,
+   "end_line": 1985,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -6808,15 +6803,15 @@
   {
    "title": "The axioms",
    "file": "sections/app-proofs-composition.tex",
-   "line": 346,
-   "end_line": 357,
+   "line": 349,
+   "end_line": 360,
    "cites": []
   },
   {
    "title": "The module law outside the full regime",
    "file": "sections/app-proofs-composition.tex",
-   "line": 359,
-   "end_line": 373,
+   "line": 362,
+   "end_line": 376,
    "cites": []
   },
   {
