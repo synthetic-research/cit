@@ -560,8 +560,9 @@ integral vectors $(\gamma, \eta) \ne (0, 0)$ in a region:
   \text{ any } \eta;\\
 &\text{for each } j, \text{ the marked lift over } \eta \in D(y_j),
   \text{ any } \gamma;\\
-&\text{for each } i \text{ and } j, \text{ the lift without plain terms
-  over } (\gamma, \eta) \in C(x_i) \times C(y_j).
+&\text{for each } i \text{ and } j, \text{ the lift } M_{ij} \text{ without
+  plain terms}\\
+&\qquad \text{over } (\gamma, \eta) \in C(x_i) \times C(y_j).
 \end{leftdisplay}
 With the tests $x_i$ and $y_j$, read on $R \otimes S$, these are at most
 $mn + 2m + 2n$ tests, and one merge below brings them down to $mn + m +
@@ -723,8 +724,10 @@ one of its tests are scalar-free. The types $A$ and $A^*$ are scalar-free
 on both sides, with the point $[\sy a^+(s)]$ and the test $t$, or the
 other way round, and so are the tensor and the par of two such types, by
 independent parts. Such a factor is transparent: its points and tests are
-not impossible, so their literal-free parts are multiples of
-$\emptyconf$, which $\Fset$ absorbs, and Lemma~\ref{types:lem-transparent}
+not impossible, as each point passes a scalar-free test of the factor and
+each test a scalar-free point (Lemma~\ref{types:lem-verdict}), so their
+literal-free parts are multiples of $\emptyconf$, which $\Fset$ absorbs,
+and Lemma~\ref{types:lem-transparent}
 applies. So the test number does not decrease on the way from a leaf
 $\alpha^*$ to the root.
 
@@ -1432,8 +1435,8 @@ The proof is in Appendix~\ref{types:app-bases-other}: the lower bounds
 are Proposition~\ref{types:prop-lower-bound}(1), and the upper bounds come
 from one test of Theorem~\ref{types:thm-joint-critical} for each set of a
 division of $E$ into feasible sets, the two halves, and lifts of the
-pairs inside components that are not in $E$, placed so that no chain of
-flows and lifts closes up or joins two ends of a test
+pairs inside components that are not in $E$, the \emph{gaps}, placed so
+that no chain of flows and lifts closes up or joins two ends of a test
 (Lemma~\ref{types:lem-chain-bases}). For~(1) a program
 searches the placements with $\mathrm{cov}(E)$ feasible sets, and the six
 relations are where it finds none at $\mathrm{lb}(E)$; the search covers

@@ -4,7 +4,7 @@
 # and types:prop-assignment-numbers(1)).  Exact, no floating point.
 # Run: python3 -I -B designs.py
 #
-# The construction (proof of Proposition types:prop-small-relations): the
+# The construction of Lemma types:lem-chain-bases: the
 # halves x_+ and x_- (x_- with probes at all pairs inside components), one test
 # x_B for each set B of a division of E into feasible sets, and the lifts of the
 # gaps (pairs (i, j) not in E with i a row and j a column of one component),
@@ -23,16 +23,19 @@
 # and it computes lb(E) = 2 + max cov(R_ij) and cov(E) by exhaustive search
 # over the subsets of the small sets involved (paths, cycles, the trees).
 # The families: paths, cycles, the relations with nested rows within six rows
-# and six columns and the staircases T_1 to T_12 (the sets of the proof of
-# Theorem types:thm-ferrers, every gap in x_+), the relation T_5' of
-# Proposition types:prop-seven-tests, the tree Y_7 of Proposition
-# types:prop-assignment-numbers(1), the relation of Theorem types:thm-spider
-# and the tree of nine pairs that contains it.  For the relations with nested
-# rows, T_5' and Y_7 it also checks the numbers that the paper prints: nu_i on
-# the rows and nu'_j on the columns with nu_i < nu'_j on E and nu'_j < nu_i
-# at the lifts of x_+, and, for a test x_B with lifts, nu_i <= nu'_j on E,
-# nu'_j < nu_i at its lifts, nu_i >= 0 at the rows and nu'_j <= 0 at the
-# columns of B.
+# and six columns and the staircases T_1 to T_12 (the r longest rows, for a
+# best r, and the other pairs column by column, and for the staircases also
+# their n rows, every gap in x_+; not the bases of the proofs), the relation
+# T_5' of Proposition types:prop-seven-tests (its five rows, the gaps in the
+# tests of the rows 2 to 4; not the basis of the proof), the tree Y_7 of
+# Proposition types:prop-assignment-numbers(1), the relation of Theorem
+# types:thm-spider and the tree of nine pairs that contains it.  It also
+# checks numbers of Lemma types:lem-chain-bases(3): those the paper prints
+# for Y_7, and its own for the relations with nested rows and T_5'.  These
+# are nu_i on the rows and nu'_j on the columns with nu_i < nu'_j on E and
+# nu'_j < nu_i at the lifts of x_+, and, for a test x_B with lifts,
+# nu_i <= nu'_j on E, nu'_j < nu_i at its lifts, nu_i >= 0 at the rows and
+# nu'_j <= 0 at the columns of B.
 # Controls: nine wrong designs must be rejected, each by the check named.
 # A failed comparison stops the script with an AssertionError.
 import sys
@@ -246,10 +249,11 @@ def shapes(box):
 
 
 def ferrers_design(E):
-    """E with nested rows: the sets of the proof of Theorem types:thm-ferrers
-    (the r longest rows and the other pairs column by column, for a best r),
-    every gap in x_+, and the numbers nu_i = -2 lambda_i, nu'_j = 1 - 2 rho_j,
-    rho_j the least number of pairs in a row of the column j."""
+    """E with nested rows: the r longest rows, for a best r, and the other
+    pairs column by column, every gap in x_+ (not the basis of the proof of
+    Theorem types:thm-ferrers), and numbers of Lemma types:lem-chain-bases(3)
+    for x_+: nu_i = -2 lambda_i, nu'_j = 1 - 2 rho_j, rho_j the least number
+    of pairs in a row of the column j."""
     Nc, Nd = nbrs(E)
     lam = {i: len(Nc[i]) for i in Nc}
     order = sorted(Nc, key=lambda i: -lam[i])
@@ -387,11 +391,12 @@ def main():
         t = check_design('staircase %d' % n, E, sets, plus, others, n + 2)
         f, sets, plus, nu, nu2 = ferrers_design(E)
         assert f == n
-        check_design('staircase %d, sets of the theorem' % n, E, sets, plus,
-                     [], n + 2)
+        check_design('staircase %d, longest rows and columns' % n, E, sets,
+                     plus, [], n + 2)
         numbers_ok(E, [], plus, nu, nu2, True)
     print('staircases T_1 to T_12: designs with n + 2 tests, with the rows and '
-          'with the sets of the theorem; the numbers of its proof')
+          'with the longest rows and columns; numbers of Lemma '
+          'chain-bases(3)')
     count = 0
     for lam in shapes(6):
         E = [(i + 1, j) for i in range(len(lam)) for j in range(1, lam[i] + 1)]
@@ -404,14 +409,14 @@ def main():
     assert count == 923
     print('relations with nested rows within 6 rows and 6 columns: %d; '
           'designs with 2 + min_r (r + lambda_(r+1)) tests, every gap in x_+, '
-          'and the numbers of the proof' % count)
+          'and numbers of Lemma chain-bases(3)' % count)
     sets = [(B, T5P_LIFTS.get(r + 1, [])) for r, B in enumerate(T5P_ROWS)]
     t = check_design("T_5'", T5P, sets, [], [], 7)
     for r in (2, 3, 4):
         nu, nu2 = T5P_NUMBERS[r]
         numbers_ok(T5P, T5P_ROWS[r - 1], T5P_LIFTS[r], nu, nu2, False)
     print("T_5': 15 pairs; the five rows, the gaps with the rows 2, 3 and 4: "
-          "design with %d tests; the numbers printed" % t)
+          "design with %d tests; its numbers" % t)
     t = check_design('Y_7', Y7, Y7_SETS, Y7_PLUS, [], 5)
     for (B, D), (nu, nu2) in zip(Y7_SETS, Y7_NUMBERS):
         numbers_ok(Y7, B, D, nu, nu2, False)

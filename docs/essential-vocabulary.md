@@ -748,7 +748,7 @@ Throughout, programmes are plain and executed under completeness, and series are
     - At k = 2 it is PSPACE-complete, already for j = 2 on a family whose points all have the same ground instances of binary clauses.
     - For k ≥ 3 and k = ∞ it is EXPSPACE-complete, already on a family whose points all have the same ground instances of binary clauses, with least bound 1 or 2^D, where D grows polynomially with the input.
   - At F_set, the least bound for these families is 1.
-- **IV Thm 8.13 (RES-098), undecidable point equality.** [checked]
+- **IV Thm 8.37 (RES-098), undecidable point equality.** [checked]
   - **Setting.**
     - Let R be {p with +, n with +} and S be {o with +}.
     - Let u := [p⁺(y), n⁺(y)] and e := [o⁺(nil)], each with weight 1.

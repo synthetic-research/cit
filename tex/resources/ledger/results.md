@@ -55,44 +55,44 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-033](#res-033) | Lemma 4.15 | Replacement | by hand |  | [sections/s4-focus.tex:980](../sections/s4-focus.tex#L980) |
 | [RES-034](#res-034) | Lemma 4.16 | Padding | by hand |  | [sections/s4-focus.tex:1001](../sections/s4-focus.tex#L1001) |
 | [RES-035](#res-035) | Theorem 4.17 | Order at a focus | by hand |  | [sections/s4-focus.tex:1018](../sections/s4-focus.tex#L1018) |
-| [RES-036](#res-036) | Proposition 4.18 | Rectangle probes | by hand |  | [sections/s4-focus.tex:1144](../sections/s4-focus.tex#L1144) |
-| [RES-160](#res-160) | Proposition 4.19 | Pattern probes | by hand |  | [sections/s4-focus.tex:1169](../sections/s4-focus.tex#L1169) |
-| [RES-037](#res-037) | Theorem 4.20 | The flow order | by hand |  | [sections/s4-focus.tex:1196](../sections/s4-focus.tex#L1196) |
-| [RES-161](#res-161) | Theorem 4.21 | Patterns | by hand |  | [sections/s4-focus.tex:1262](../sections/s4-focus.tex#L1262) |
-| [RES-038](#res-038) | Proposition 4.22 | A constant factor | by hand |  | [sections/s4-focus.tex:1298](../sections/s4-focus.tex#L1298) |
-| [RES-122](#res-122) | Theorem 4.23 | Rectangular anchors | by hand |  | [sections/s4-focus.tex:1350](../sections/s4-focus.tex#L1350) |
-| [RES-123](#res-123) | Corollary 4.24 | Rectangular cases | by hand |  | [sections/s4-focus.tex:1408](../sections/s4-focus.tex#L1408) |
-| [RES-170](#res-170) | Proposition 4.25 | Two flows above | by hand |  | [sections/s4-focus.tex:1432](../sections/s4-focus.tex#L1432) |
-| [RES-174](#res-174) | Corollary 4.26 | One unanchored flow | by hand |  | [sections/s4-focus.tex:1483](../sections/s4-focus.tex#L1483) |
-| [RES-175](#res-175) | Example 4.27 | A half-ground pair | by hand |  | [sections/s4-focus.tex:1502](../sections/s4-focus.tex#L1502) |
-| [RES-176](#res-176) | Proposition 4.28 | A linear bound | by hand |  | [sections/s4-focus.tex:1531](../sections/s4-focus.tex#L1531) |
-| [RES-162](#res-162) | Theorem 4.29 | The least constant | by hand |  | [sections/s4-focus.tex:1575](../sections/s4-focus.tex#L1575) |
-| [RES-178](#res-178) | Theorem 4.30 | Overloaded pairs | by hand |  | [sections/s4-focus.tex:1633](../sections/s4-focus.tex#L1633) |
-| [RES-163](#res-163) | Proposition 4.31 | Scaled tests | by hand |  | [sections/s4-focus.tex:1736](../sections/s4-focus.tex#L1736) |
-| [RES-171](#res-171) | Proposition 4.32 | Rational tests | by hand |  | [sections/s4-focus.tex:1772](../sections/s4-focus.tex#L1772) |
-| [RES-039](#res-039) | Proposition 4.33 | Special cases | by hand |  | [sections/s4-focus.tex:1811](../sections/s4-focus.tex#L1811) |
-| [RES-124](#res-124) | Proposition 4.34 | A tape test | by hand |  | [sections/s4-focus.tex:1860](../sections/s4-focus.tex#L1860) |
-| [RES-293](#res-293) | Theorem 4.35 | Segments | by hand |  | [sections/s4-focus.tex:1980](../sections/s4-focus.tex#L1980) |
-| [RES-294](#res-294) | Example 4.36 | Two sides | by hand |  | [sections/s4-focus.tex:2042](../sections/s4-focus.tex#L2042) |
-| [RES-295](#res-295) | Lemma 4.37 | Transport on both sides | by hand |  | [sections/s4-focus.tex:2067](../sections/s4-focus.tex#L2067) |
-| [RES-296](#res-296) | Proposition 4.38 | Pairs through other flows | by hand |  | [sections/s4-focus.tex:2085](../sections/s4-focus.tex#L2085) |
-| [RES-164](#res-164) | Theorem 4.39 | Bulk tests | by hand |  | [sections/s4-focus.tex:2182](../sections/s4-focus.tex#L2182) |
-| [RES-165](#res-165) | Corollary 4.40 | Few slots | by hand |  | [sections/s4-focus.tex:2250](../sections/s4-focus.tex#L2250) |
-| [RES-166](#res-166) | Proposition 4.41 | One clause | by hand |  | [sections/s4-focus.tex:2345](../sections/s4-focus.tex#L2345) |
-| [RES-179](#res-179) | Theorem 4.42 | Two diagonal flows | by hand |  | [sections/s4-focus.tex:2404](../sections/s4-focus.tex#L2404) |
-| [RES-290](#res-290) | Proposition 4.43 | Counting the clashes | by hand |  | [sections/s4-focus.tex:2647](../sections/s4-focus.tex#L2647) |
-| [RES-291](#res-291) | Theorem 4.44 | `Reaching $K_<$` | by hand |  | [sections/s4-focus.tex:2772](../sections/s4-focus.tex#L2772) |
-| [RES-292](#res-292) | Corollary 4.45 | `The least constant below $g$` | by hand |  | [sections/s4-focus.tex:2800](../sections/s4-focus.tex#L2800) |
-| [RES-298](#res-298) | Proposition 4.46 | Permuted symbols | by hand |  | [sections/s4-focus.tex:2828](../sections/s4-focus.tex#L2828) |
-| [RES-167](#res-167) | Proposition 4.47 | Separation problems | by hand |  | [sections/s4-focus.tex:2893](../sections/s4-focus.tex#L2893) |
-| [RES-168](#res-168) | Theorem 4.48 | Deciding the flow order | by hand |  | [sections/s4-focus.tex:2918](../sections/s4-focus.tex#L2918) |
-| [RES-172](#res-172) | Theorem 4.49 | Linear terms to meet | by hand |  | [sections/s4-focus.tex:2990](../sections/s4-focus.tex#L2990) |
-| [RES-177](#res-177) | Proposition 4.50 | Heights with fixed variables | by hand |  | [sections/s4-focus.tex:3068](../sections/s4-focus.tex#L3068) |
-| [RES-173](#res-173) | Proposition 4.51 | Avoiding together | by hand |  | [sections/s4-focus.tex:3129](../sections/s4-focus.tex#L3129) |
-| [RES-040](#res-040) | Definition 4.52 | Rank at a focus |  |  | [sections/s4-focus.tex:3158](../sections/s4-focus.tex#L3158) |
-| [RES-041](#res-041) | Theorem 4.53 | Rank at a focus | partly Lean |  | [sections/s4-focus.tex:3174](../sections/s4-focus.tex#L3174) |
-| [RES-042](#res-042) | Corollary 4.54 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:3222](../sections/s4-focus.tex#L3222) |
-| [RES-043](#res-043) | Theorem 4.55 | The scanner at the five foci | partly Lean |  | [sections/s4-focus.tex:3262](../sections/s4-focus.tex#L3262) |
+| [RES-036](#res-036) | Proposition 4.18 | Rectangle probes | by hand |  | [sections/s4-focus.tex:1143](../sections/s4-focus.tex#L1143) |
+| [RES-160](#res-160) | Proposition 4.19 | Pattern probes | by hand |  | [sections/s4-focus.tex:1168](../sections/s4-focus.tex#L1168) |
+| [RES-037](#res-037) | Theorem 4.20 | The flow order | by hand |  | [sections/s4-focus.tex:1195](../sections/s4-focus.tex#L1195) |
+| [RES-161](#res-161) | Theorem 4.21 | Patterns | by hand |  | [sections/s4-focus.tex:1261](../sections/s4-focus.tex#L1261) |
+| [RES-038](#res-038) | Proposition 4.22 | A constant factor | by hand |  | [sections/s4-focus.tex:1297](../sections/s4-focus.tex#L1297) |
+| [RES-122](#res-122) | Theorem 4.23 | Rectangular anchors | by hand |  | [sections/s4-focus.tex:1349](../sections/s4-focus.tex#L1349) |
+| [RES-123](#res-123) | Corollary 4.24 | Rectangular cases | by hand |  | [sections/s4-focus.tex:1407](../sections/s4-focus.tex#L1407) |
+| [RES-170](#res-170) | Proposition 4.25 | Two flows above | by hand |  | [sections/s4-focus.tex:1431](../sections/s4-focus.tex#L1431) |
+| [RES-174](#res-174) | Corollary 4.26 | One unanchored flow | by hand |  | [sections/s4-focus.tex:1482](../sections/s4-focus.tex#L1482) |
+| [RES-175](#res-175) | Example 4.27 | A half-ground pair | by hand |  | [sections/s4-focus.tex:1501](../sections/s4-focus.tex#L1501) |
+| [RES-176](#res-176) | Proposition 4.28 | A linear bound | by hand |  | [sections/s4-focus.tex:1530](../sections/s4-focus.tex#L1530) |
+| [RES-162](#res-162) | Theorem 4.29 | The least constant | by hand |  | [sections/s4-focus.tex:1574](../sections/s4-focus.tex#L1574) |
+| [RES-178](#res-178) | Theorem 4.30 | Overloaded pairs | by hand |  | [sections/s4-focus.tex:1632](../sections/s4-focus.tex#L1632) |
+| [RES-163](#res-163) | Proposition 4.31 | Scaled tests | by hand |  | [sections/s4-focus.tex:1735](../sections/s4-focus.tex#L1735) |
+| [RES-171](#res-171) | Proposition 4.32 | Rational tests | by hand |  | [sections/s4-focus.tex:1771](../sections/s4-focus.tex#L1771) |
+| [RES-039](#res-039) | Proposition 4.33 | Special cases | by hand |  | [sections/s4-focus.tex:1810](../sections/s4-focus.tex#L1810) |
+| [RES-124](#res-124) | Proposition 4.34 | A tape test | by hand |  | [sections/s4-focus.tex:1859](../sections/s4-focus.tex#L1859) |
+| [RES-293](#res-293) | Theorem 4.35 | Segments | by hand |  | [sections/s4-focus.tex:1979](../sections/s4-focus.tex#L1979) |
+| [RES-294](#res-294) | Example 4.36 | Two sides | by hand |  | [sections/s4-focus.tex:2041](../sections/s4-focus.tex#L2041) |
+| [RES-295](#res-295) | Lemma 4.37 | Transport on both sides | by hand |  | [sections/s4-focus.tex:2066](../sections/s4-focus.tex#L2066) |
+| [RES-296](#res-296) | Proposition 4.38 | Pairs through other flows | by hand |  | [sections/s4-focus.tex:2084](../sections/s4-focus.tex#L2084) |
+| [RES-164](#res-164) | Theorem 4.39 | Bulk tests | by hand |  | [sections/s4-focus.tex:2181](../sections/s4-focus.tex#L2181) |
+| [RES-165](#res-165) | Corollary 4.40 | Few slots | by hand |  | [sections/s4-focus.tex:2249](../sections/s4-focus.tex#L2249) |
+| [RES-166](#res-166) | Proposition 4.41 | One clause | by hand |  | [sections/s4-focus.tex:2344](../sections/s4-focus.tex#L2344) |
+| [RES-179](#res-179) | Theorem 4.42 | Two diagonal flows | by hand |  | [sections/s4-focus.tex:2403](../sections/s4-focus.tex#L2403) |
+| [RES-290](#res-290) | Proposition 4.43 | Counting the clashes | by hand |  | [sections/s4-focus.tex:2646](../sections/s4-focus.tex#L2646) |
+| [RES-291](#res-291) | Theorem 4.44 | `Reaching $K_<$` | by hand |  | [sections/s4-focus.tex:2771](../sections/s4-focus.tex#L2771) |
+| [RES-292](#res-292) | Corollary 4.45 | `The least constant below $g$` | by hand |  | [sections/s4-focus.tex:2799](../sections/s4-focus.tex#L2799) |
+| [RES-298](#res-298) | Proposition 4.46 | Permuted symbols | by hand |  | [sections/s4-focus.tex:2827](../sections/s4-focus.tex#L2827) |
+| [RES-167](#res-167) | Proposition 4.47 | Separation problems | by hand |  | [sections/s4-focus.tex:2892](../sections/s4-focus.tex#L2892) |
+| [RES-168](#res-168) | Theorem 4.48 | Deciding the flow order | by hand |  | [sections/s4-focus.tex:2917](../sections/s4-focus.tex#L2917) |
+| [RES-172](#res-172) | Theorem 4.49 | Linear terms to meet | by hand |  | [sections/s4-focus.tex:2989](../sections/s4-focus.tex#L2989) |
+| [RES-177](#res-177) | Proposition 4.50 | Heights with fixed variables | by hand |  | [sections/s4-focus.tex:3067](../sections/s4-focus.tex#L3067) |
+| [RES-173](#res-173) | Proposition 4.51 | Avoiding together | by hand |  | [sections/s4-focus.tex:3128](../sections/s4-focus.tex#L3128) |
+| [RES-040](#res-040) | Definition 4.52 | Rank at a focus |  |  | [sections/s4-focus.tex:3157](../sections/s4-focus.tex#L3157) |
+| [RES-041](#res-041) | Theorem 4.53 | Rank at a focus | partly Lean |  | [sections/s4-focus.tex:3173](../sections/s4-focus.tex#L3173) |
+| [RES-042](#res-042) | Corollary 4.54 | Hidden rank two | partly Lean |  | [sections/s4-focus.tex:3221](../sections/s4-focus.tex#L3221) |
+| [RES-043](#res-043) | Theorem 4.55 | The scanner at the five foci | partly Lean |  | [sections/s4-focus.tex:3261](../sections/s4-focus.tex#L3261) |
 | [RES-044](#res-044) | Definition 5.1 | Rules and words |  |  | [sections/s5-automaton.tex:51](../sections/s5-automaton.tex#L51) |
 | [RES-045](#res-045) | Proposition 5.2 | Cycles and words | partly Lean | 8 | [sections/s5-automaton.tex:95](../sections/s5-automaton.tex#L95) |
 | [RES-046](#res-046) | Theorem 5.3 | The symbolic automaton | by hand |  | [sections/s5-automaton.tex:157](../sections/s5-automaton.tex#L157) |
@@ -202,34 +202,34 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-091](#res-091) | Theorem 8.7 | Finite presentations under tensor | by hand |  | [sections/s8-types.tex:433](../sections/s8-types.tex#L433) |
 | [RES-092](#res-092) | Lemma 8.8 | Balancing | by hand |  | [sections/s8-types.tex:484](../sections/s8-types.tex#L484) |
 | [RES-093](#res-093) | Lemma 8.9 |  | by hand |  | [sections/s8-types.tex:528](../sections/s8-types.tex#L528) |
-| [RES-119](#res-119) | Proposition 8.10 | Dual atoms | by hand |  | [sections/s8-types.tex:696](../sections/s8-types.tex#L696) |
-| [RES-180](#res-180) | Proposition 8.11 | Dual atoms with units | by hand |  | [sections/s8-types.tex:748](../sections/s8-types.tex#L748) |
-| [RES-181](#res-181) | Lemma 8.12 | Sums of points | by hand |  | [sections/s8-types.tex:768](../sections/s8-types.tex#L768) |
-| [RES-094](#res-094) | Theorem 8.13 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:843](../sections/s8-types.tex#L843) |
-| [RES-095](#res-095) | Lemma 8.14 | Pairwise families | by hand |  | [sections/s8-types.tex:904](../sections/s8-types.tex#L904) |
-| [RES-096](#res-096) | Theorem 8.15 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:930](../sections/s8-types.tex#L930) |
-| [RES-202](#res-202) | Remark 8.16 | `The point $v_2$ at $\Ffin$` | by hand |  | [sections/s8-types.tex:978](../sections/s8-types.tex#L978) |
-| [RES-182](#res-182) | Definition 8.17 | The graph of a point |  |  | [sections/s8-types.tex:1014](../sections/s8-types.tex#L1014) |
-| [RES-183](#res-183) | Theorem 8.18 | `Finite bases with a weight at $\emptyconf$` | by hand |  | [sections/s8-types.tex:1045](../sections/s8-types.tex#L1045) |
-| [RES-184](#res-184) | Proposition 8.19 | Reading condition~(F) | by hand |  | [sections/s8-types.tex:1080](../sections/s8-types.tex#L1080) |
-| [RES-185](#res-185) | Proposition 8.20 | `Scalars and the weight $1$` | by hand |  | [sections/s8-types.tex:1146](../sections/s8-types.tex#L1146) |
-| [RES-186](#res-186) | Lemma 8.21 | Pairing | by hand |  | [sections/s8-types.tex:1195](../sections/s8-types.tex#L1195) |
-| [RES-187](#res-187) | Theorem 8.22 | `Test bases at $\Ffin$ and $\FGoI$` | by hand |  | [sections/s8-types.tex:1229](../sections/s8-types.tex#L1229) |
-| [RES-196](#res-196) | Theorem 8.23 | Joint criticality | by hand |  | [sections/s8-types.tex:1307](../sections/s8-types.tex#L1307) |
-| [RES-197](#res-197) | Corollary 8.24 | Feasible sets | by hand |  | [sections/s8-types.tex:1329](../sections/s8-types.tex#L1329) |
-| [RES-198](#res-198) | Proposition 8.25 | Lower bounds | by hand |  | [sections/s8-types.tex:1354](../sections/s8-types.tex#L1354) |
-| [RES-199](#res-199) | Proposition 8.26 | Small relations, paths and cycles | by hand |  | [sections/s8-types.tex:1403](../sections/s8-types.tex#L1403) |
-| [RES-260](#res-260) | Theorem 8.27 | Ferrers relations | by hand |  | [sections/s8-types.tex:1446](../sections/s8-types.tex#L1446) |
-| [RES-261](#res-261) | Proposition 8.28 | Seven tests | by hand |  | [sections/s8-types.tex:1492](../sections/s8-types.tex#L1492) |
-| [RES-207](#res-207) | Theorem 8.29 | The spider | by hand |  | [sections/s8-types.tex:1519](../sections/s8-types.tex#L1519) |
-| [RES-266](#res-266) | Lemma 8.30 | Trees have small covers | by hand |  | [sections/s8-types.tex:1614](../sections/s8-types.tex#L1614) |
-| [RES-200](#res-200) | Proposition 8.31 | Tests with bounded clauses | by hand |  | [sections/s8-types.tex:1642](../sections/s8-types.tex#L1642) |
-| [RES-201](#res-201) | Proposition 8.32 | Finite programmes | by hand |  | [sections/s8-types.tex:1653](../sections/s8-types.tex#L1653) |
-| [RES-188](#res-188) | Theorem 8.33 | `Test bases at $\Fone$ and $\Fe$` | by hand |  | [sections/s8-types.tex:1676](../sections/s8-types.tex#L1676) |
-| [RES-189](#res-189) | Proposition 8.34 | One variable | by hand |  | [sections/s8-types.tex:1708](../sections/s8-types.tex#L1708) |
-| [RES-190](#res-190) | Proposition 8.35 | Infinitely many symbols | by hand |  | [sections/s8-types.tex:1784](../sections/s8-types.tex#L1784) |
-| [RES-097](#res-097) | Proposition 8.36 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:1810](../sections/s8-types.tex#L1810) |
-| [RES-098](#res-098) | Theorem 8.37 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1980](../sections/s8-types.tex#L1980) |
+| [RES-119](#res-119) | Proposition 8.10 | Dual atoms | by hand |  | [sections/s8-types.tex:697](../sections/s8-types.tex#L697) |
+| [RES-180](#res-180) | Proposition 8.11 | Dual atoms with units | by hand |  | [sections/s8-types.tex:751](../sections/s8-types.tex#L751) |
+| [RES-181](#res-181) | Lemma 8.12 | Sums of points | by hand |  | [sections/s8-types.tex:771](../sections/s8-types.tex#L771) |
+| [RES-094](#res-094) | Theorem 8.13 | `The order at $\Fset$` | by hand |  | [sections/s8-types.tex:846](../sections/s8-types.tex#L846) |
+| [RES-095](#res-095) | Lemma 8.14 | Pairwise families | by hand |  | [sections/s8-types.tex:907](../sections/s8-types.tex#L907) |
+| [RES-096](#res-096) | Theorem 8.15 | `Test bases at $\Fset$` | by hand |  | [sections/s8-types.tex:933](../sections/s8-types.tex#L933) |
+| [RES-202](#res-202) | Remark 8.16 | `The point $v_2$ at $\Ffin$` | by hand |  | [sections/s8-types.tex:981](../sections/s8-types.tex#L981) |
+| [RES-182](#res-182) | Definition 8.17 | The graph of a point |  |  | [sections/s8-types.tex:1017](../sections/s8-types.tex#L1017) |
+| [RES-183](#res-183) | Theorem 8.18 | `Finite bases with a weight at $\emptyconf$` | by hand |  | [sections/s8-types.tex:1048](../sections/s8-types.tex#L1048) |
+| [RES-184](#res-184) | Proposition 8.19 | Reading condition~(F) | by hand |  | [sections/s8-types.tex:1083](../sections/s8-types.tex#L1083) |
+| [RES-185](#res-185) | Proposition 8.20 | `Scalars and the weight $1$` | by hand |  | [sections/s8-types.tex:1149](../sections/s8-types.tex#L1149) |
+| [RES-186](#res-186) | Lemma 8.21 | Pairing | by hand |  | [sections/s8-types.tex:1198](../sections/s8-types.tex#L1198) |
+| [RES-187](#res-187) | Theorem 8.22 | `Test bases at $\Ffin$ and $\FGoI$` | by hand |  | [sections/s8-types.tex:1232](../sections/s8-types.tex#L1232) |
+| [RES-196](#res-196) | Theorem 8.23 | Joint criticality | by hand |  | [sections/s8-types.tex:1310](../sections/s8-types.tex#L1310) |
+| [RES-197](#res-197) | Corollary 8.24 | Feasible sets | by hand |  | [sections/s8-types.tex:1332](../sections/s8-types.tex#L1332) |
+| [RES-198](#res-198) | Proposition 8.25 | Lower bounds | by hand |  | [sections/s8-types.tex:1357](../sections/s8-types.tex#L1357) |
+| [RES-199](#res-199) | Proposition 8.26 | Small relations, paths and cycles | by hand |  | [sections/s8-types.tex:1406](../sections/s8-types.tex#L1406) |
+| [RES-260](#res-260) | Theorem 8.27 | Ferrers relations | by hand |  | [sections/s8-types.tex:1449](../sections/s8-types.tex#L1449) |
+| [RES-261](#res-261) | Proposition 8.28 | Seven tests | by hand |  | [sections/s8-types.tex:1495](../sections/s8-types.tex#L1495) |
+| [RES-207](#res-207) | Theorem 8.29 | The spider | by hand |  | [sections/s8-types.tex:1522](../sections/s8-types.tex#L1522) |
+| [RES-266](#res-266) | Lemma 8.30 | Trees have small covers | by hand |  | [sections/s8-types.tex:1617](../sections/s8-types.tex#L1617) |
+| [RES-200](#res-200) | Proposition 8.31 | Tests with bounded clauses | by hand |  | [sections/s8-types.tex:1645](../sections/s8-types.tex#L1645) |
+| [RES-201](#res-201) | Proposition 8.32 | Finite programmes | by hand |  | [sections/s8-types.tex:1656](../sections/s8-types.tex#L1656) |
+| [RES-188](#res-188) | Theorem 8.33 | `Test bases at $\Fone$ and $\Fe$` | by hand |  | [sections/s8-types.tex:1679](../sections/s8-types.tex#L1679) |
+| [RES-189](#res-189) | Proposition 8.34 | One variable | by hand |  | [sections/s8-types.tex:1711](../sections/s8-types.tex#L1711) |
+| [RES-190](#res-190) | Proposition 8.35 | Infinitely many symbols | by hand |  | [sections/s8-types.tex:1787](../sections/s8-types.tex#L1787) |
+| [RES-097](#res-097) | Proposition 8.36 | Operations on principal predicates | by hand |  | [sections/s8-types.tex:1813](../sections/s8-types.tex#L1813) |
+| [RES-098](#res-098) | Theorem 8.37 | Undecidable point equality | by hand |  | [sections/s8-types.tex:1983](../sections/s8-types.tex#L1983) |
 | [RES-216](#res-216) | Lemma A.1 | Regions | by hand |  | [sections/app-proofs-composition.tex:345](../sections/app-proofs-composition.tex#L345) |
 | [RES-217](#res-217) | Lemma A.2 | Regions with two holes | by hand |  | [sections/app-proofs-composition.tex:647](../sections/app-proofs-composition.tex#L647) |
 | [RES-218](#res-218) | Lemma A.3 | Room below a height | by hand |  | [sections/app-proofs-composition.tex:680](../sections/app-proofs-composition.tex#L680) |
@@ -268,23 +268,23 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-155](#res-155) | Lemma A.36 | Greedy records | by hand |  | [sections/app-proofs-fragments.tex:5347](../sections/app-proofs-fragments.tex#L5347) |
 | [RES-156](#res-156) | Lemma A.37 | Monotone runs | by hand |  | [sections/app-proofs-fragments.tex:5372](../sections/app-proofs-fragments.tex#L5372) |
 | [RES-232](#res-232) | Lemma A.38 | Bounded walks | by hand |  | [sections/app-proofs-fragments.tex:5399](../sections/app-proofs-fragments.tex#L5399) |
-| [RES-118](#res-118) | Lemma A.39 | Extension | by hand |  | [sections/app-proofs-types.tex:506](../sections/app-proofs-types.tex#L506) |
-| [RES-191](#res-191) | Lemma A.40 | Propagation | by hand |  | [sections/app-proofs-types.tex:1083](../sections/app-proofs-types.tex#L1083) |
-| [RES-192](#res-192) | Lemma A.41 | Covering conditions | by hand |  | [sections/app-proofs-types.tex:1313](../sections/app-proofs-types.tex#L1313) |
-| [RES-193](#res-193) | Lemma A.42 | Transport cones | by hand |  | [sections/app-proofs-types.tex:1413](../sections/app-proofs-types.tex#L1413) |
-| [RES-194](#res-194) | Lemma A.43 | Weights | by hand |  | [sections/app-proofs-types.tex:1809](../sections/app-proofs-types.tex#L1809) |
-| [RES-203](#res-203) | Lemma A.44 | All pairs | by hand |  | [sections/app-proofs-types.tex:1934](../sections/app-proofs-types.tex#L1934) |
-| [RES-204](#res-204) | Lemma A.45 | Rank one | by hand |  | [sections/app-proofs-types.tex:2027](../sections/app-proofs-types.tex#L2027) |
-| [RES-205](#res-205) | Lemma A.46 | Surgery | by hand |  | [sections/app-proofs-types.tex:2135](../sections/app-proofs-types.tex#L2135) |
-| [RES-206](#res-206) | Lemma A.47 | Hub side | by hand |  | [sections/app-proofs-types.tex:2181](../sections/app-proofs-types.tex#L2181) |
-| [RES-263](#res-263) | Proposition A.48 | Assignments | by hand |  | [sections/app-proofs-types.tex:2472](../sections/app-proofs-types.tex#L2472) |
-| [RES-305](#res-305) | Lemma A.49 | Chain bases | by hand |  | [sections/app-proofs-types.tex:2561](../sections/app-proofs-types.tex#L2561) |
-| [RES-306](#res-306) | Lemma A.50 | Line covers | by hand |  | [sections/app-proofs-types.tex:2634](../sections/app-proofs-types.tex#L2634) |
-| [RES-262](#res-262) | Lemma A.51 | Cover numbers | by hand |  | [sections/app-proofs-types.tex:2947](../sections/app-proofs-types.tex#L2947) |
-| [RES-264](#res-264) | Proposition A.52 | Assignment numbers | by hand |  | [sections/app-proofs-types.tex:3142](../sections/app-proofs-types.tex#L3142) |
-| [RES-265](#res-265) | Remark A.53 | The Heawood relation | by hand |  | [sections/app-proofs-types.tex:3284](../sections/app-proofs-types.tex#L3284) |
-| [RES-208](#res-208) | Lemma A.54 | Survival | by hand |  | [sections/app-proofs-types.tex:3354](../sections/app-proofs-types.tex#L3354) |
-| [RES-209](#res-209) | Lemma A.55 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:3522](../sections/app-proofs-types.tex#L3522) |
+| [RES-118](#res-118) | Lemma A.39 | Extension | by hand |  | [sections/app-proofs-types.tex:507](../sections/app-proofs-types.tex#L507) |
+| [RES-191](#res-191) | Lemma A.40 | Propagation | by hand |  | [sections/app-proofs-types.tex:1085](../sections/app-proofs-types.tex#L1085) |
+| [RES-192](#res-192) | Lemma A.41 | Covering conditions | by hand |  | [sections/app-proofs-types.tex:1315](../sections/app-proofs-types.tex#L1315) |
+| [RES-193](#res-193) | Lemma A.42 | Transport cones | by hand |  | [sections/app-proofs-types.tex:1415](../sections/app-proofs-types.tex#L1415) |
+| [RES-194](#res-194) | Lemma A.43 | Weights | by hand |  | [sections/app-proofs-types.tex:1811](../sections/app-proofs-types.tex#L1811) |
+| [RES-203](#res-203) | Lemma A.44 | All pairs | by hand |  | [sections/app-proofs-types.tex:1936](../sections/app-proofs-types.tex#L1936) |
+| [RES-204](#res-204) | Lemma A.45 | Rank one | by hand |  | [sections/app-proofs-types.tex:2029](../sections/app-proofs-types.tex#L2029) |
+| [RES-205](#res-205) | Lemma A.46 | Surgery | by hand |  | [sections/app-proofs-types.tex:2137](../sections/app-proofs-types.tex#L2137) |
+| [RES-206](#res-206) | Lemma A.47 | Hub side | by hand |  | [sections/app-proofs-types.tex:2183](../sections/app-proofs-types.tex#L2183) |
+| [RES-263](#res-263) | Proposition A.48 | Assignments | by hand |  | [sections/app-proofs-types.tex:2474](../sections/app-proofs-types.tex#L2474) |
+| [RES-305](#res-305) | Lemma A.49 | Chain bases | by hand |  | [sections/app-proofs-types.tex:2563](../sections/app-proofs-types.tex#L2563) |
+| [RES-306](#res-306) | Lemma A.50 | Line covers | by hand |  | [sections/app-proofs-types.tex:2636](../sections/app-proofs-types.tex#L2636) |
+| [RES-262](#res-262) | Lemma A.51 | Cover numbers | by hand |  | [sections/app-proofs-types.tex:2949](../sections/app-proofs-types.tex#L2949) |
+| [RES-264](#res-264) | Proposition A.52 | Assignment numbers | by hand |  | [sections/app-proofs-types.tex:3144](../sections/app-proofs-types.tex#L3144) |
+| [RES-265](#res-265) | Remark A.53 | The Heawood relation | by hand |  | [sections/app-proofs-types.tex:3286](../sections/app-proofs-types.tex#L3286) |
+| [RES-208](#res-208) | Lemma A.54 | Survival | by hand |  | [sections/app-proofs-types.tex:3356](../sections/app-proofs-types.tex#L3356) |
+| [RES-209](#res-209) | Lemma A.55 | Sealed tests | by hand |  | [sections/app-proofs-types.tex:3524](../sections/app-proofs-types.tex#L3524) |
 
 ## Entries
 
@@ -1490,8 +1490,8 @@ and the infinite set of symbols of \compIII.
 
 <a id="res-036"></a>
 
-- Label `focus:rectangle-probe`; [sections/s4-focus.tex:1144–1154](../sections/s4-focus.tex#L1144); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:1157–1167](../sections/s4-focus.tex#L1157).
+- Label `focus:rectangle-probe`; [sections/s4-focus.tex:1143–1153](../sections/s4-focus.tex#L1143); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:1156–1166](../sections/s4-focus.tex#L1156).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.4](#res-022).
 - Cited by: [Theorem 4.20](#res-037), [Lemma A.8](#res-126).
@@ -1513,8 +1513,8 @@ Let $w$ be a finite flat point, $(t, t')$ a rectangle and $\lambda \in (0,
 
 <a id="res-160"></a>
 
-- Label `focus:pattern-probe`; [sections/s4-focus.tex:1169–1177](../sections/s4-focus.tex#L1169); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:1180–1194](../sections/s4-focus.tex#L1180).
+- Label `focus:pattern-probe`; [sections/s4-focus.tex:1168–1176](../sections/s4-focus.tex#L1168); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:1179–1193](../sections/s4-focus.tex#L1179).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.9](#res-027), [Proposition 4.4](#res-022).
 - Cited by: [Theorem 4.21](#res-161), [Theorem 4.29](#res-162), [Corollary 4.40](#res-165).
@@ -1534,7 +1534,7 @@ with the sum $W$, and $\lambda W < 1$, then
 
 <a id="res-037"></a>
 
-- Label `focus:flow-chain`; [sections/s4-focus.tex:1196–1214](../sections/s4-focus.tex#L1196); Section 4.8 (The flow order).
+- Label `focus:flow-chain`; [sections/s4-focus.tex:1195–1213](../sections/s4-focus.tex#L1195); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:261–348](../sections/app-proofs-focus.tex#L261).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.9](#res-027), [Proposition 4.18](#res-036), [Proposition 4.22](#res-038), [Proposition 4.34](#res-124).
@@ -1565,7 +1565,7 @@ fails for (iii).
 
 <a id="res-161"></a>
 
-- Label `focus:patterns`; [sections/s4-focus.tex:1262–1275](../sections/s4-focus.tex#L1262); Section 4.8 (The flow order).
+- Label `focus:patterns`; [sections/s4-focus.tex:1261–1274](../sections/s4-focus.tex#L1261); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:616–634](../sections/app-proofs-focus.tex#L616).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Lemma A.8](#res-126), [Proposition 4.19](#res-160).
@@ -1591,7 +1591,7 @@ Let $u$ and $v$ be finite flat points of $R$.
 
 <a id="res-038"></a>
 
-- Label `focus:constant-factor`; [sections/s4-focus.tex:1298–1310](../sections/s4-focus.tex#L1298); Section 4.8 (The flow order).
+- Label `focus:constant-factor`; [sections/s4-focus.tex:1297–1309](../sections/s4-focus.tex#L1297); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:350–422](../sections/app-proofs-focus.tex#L350).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.4](#res-022).
@@ -1616,7 +1616,7 @@ so $u \sqsubseteq v$. Yet for $0 < \lambda < \frac12$ the test $x_\lambda
 
 <a id="res-122"></a>
 
-- Label `focus:anchors`; [sections/s4-focus.tex:1350–1378](../sections/s4-focus.tex#L1350); Section 4.8 (The flow order).
+- Label `focus:anchors`; [sections/s4-focus.tex:1349–1377](../sections/s4-focus.tex#L1349); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:636–741](../sections/app-proofs-focus.tex#L636).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Lemma A.11](#res-129), [Lemma A.9](#res-127), [Lemma A.10](#res-128), [Lemma A.8](#res-126).
@@ -1657,8 +1657,8 @@ plan into $V$.
 
 <a id="res-123"></a>
 
-- Label `focus:rectangular-cases`; [sections/s4-focus.tex:1408–1414](../sections/s4-focus.tex#L1408); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:1417–1426](../sections/s4-focus.tex#L1417).
+- Label `focus:rectangular-cases`; [sections/s4-focus.tex:1407–1413](../sections/s4-focus.tex#L1407); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:1416–1425](../sections/s4-focus.tex#L1416).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.23](#res-122), [Lemma A.11](#res-129).
 - Cited by: [Example 4.27](#res-175), [Corollary 4.40](#res-165), [Theorem 4.48](#res-168).
@@ -1676,7 +1676,7 @@ is a flow of $N(v)$, with any weight.
 
 <a id="res-170"></a>
 
-- Label `focus:two-flows`; [sections/s4-focus.tex:1432–1441](../sections/s4-focus.tex#L1432); Section 4.8 (The flow order).
+- Label `focus:two-flows`; [sections/s4-focus.tex:1431–1440](../sections/s4-focus.tex#L1431); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:743–762](../sections/app-proofs-focus.tex#L743).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Lemma A.11](#res-129).
@@ -1697,7 +1697,7 @@ $N(u)(U_2) \le w_2$.
 
 <a id="res-174"></a>
 
-- Label `focus:one-unanchored`; [sections/s4-focus.tex:1483–1492](../sections/s4-focus.tex#L1483); Section 4.8 (The flow order).
+- Label `focus:one-unanchored`; [sections/s4-focus.tex:1482–1491](../sections/s4-focus.tex#L1482); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:764–789](../sections/app-proofs-focus.tex#L764).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.23](#res-122), [Lemma A.10](#res-128).
@@ -1719,7 +1719,7 @@ $\max(1, f_1/(w_A - f_2))$, and $u \sqsubseteq v$.
 
 <a id="res-175"></a>
 
-- Label `focus:half-ground`; [sections/s4-focus.tex:1502–1520](../sections/s4-focus.tex#L1502); Section 4.8 (The flow order).
+- Label `focus:half-ground`; [sections/s4-focus.tex:1501–1519](../sections/s4-focus.tex#L1501); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:791–840](../sections/app-proofs-focus.tex#L791).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Corollary 4.26](#res-174), [Theorem 4.30](#res-178), [Corollary 4.24](#res-123), [Proposition 4.33](#res-039), [Theorem 4.21](#res-161), [Theorem 4.29](#res-162).
@@ -1749,7 +1749,7 @@ Proposition~\ref{focus:flow-special} applies.
 
 <a id="res-176"></a>
 
-- Label `focus:linear-bound`; [sections/s4-focus.tex:1531–1553](../sections/s4-focus.tex#L1531); Section 4.8 (The flow order).
+- Label `focus:linear-bound`; [sections/s4-focus.tex:1530–1552](../sections/s4-focus.tex#L1530); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:842–898](../sections/app-proofs-focus.tex#L842).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.26](#res-174), [Theorem 4.23](#res-122), [Theorem 4.8](#res-026), [Lemma 4.3](#res-021), [Lemma A.11](#res-129), [Lemma A.9](#res-127), [Proposition 4.31](#res-163), [Lemma A.7](#res-125).
@@ -1784,7 +1784,7 @@ the assumption $f_2 < w_A$.
 
 <a id="res-162"></a>
 
-- Label `focus:least-constant`; [sections/s4-focus.tex:1575–1593](../sections/s4-focus.tex#L1575); Section 4.8 (The flow order).
+- Label `focus:least-constant`; [sections/s4-focus.tex:1574–1592](../sections/s4-focus.tex#L1574); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:900–939](../sections/app-proofs-focus.tex#L900).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.21](#res-161), [Proposition 4.19](#res-160), [Lemma A.11](#res-129), [Lemma A.8](#res-126).
@@ -1815,7 +1815,7 @@ and let $\rho$ be their pattern ratio.
 
 <a id="res-178"></a>
 
-- Label `focus:overloaded`; [sections/s4-focus.tex:1633–1682](../sections/s4-focus.tex#L1633); Section 4.8 (The flow order).
+- Label `focus:overloaded`; [sections/s4-focus.tex:1632–1681](../sections/s4-focus.tex#L1632); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:941–954](../sections/app-proofs-focus.tex#L941), [sections/app-proofs-focus.tex:956–1029](../sections/app-proofs-focus.tex#L956), [sections/app-proofs-focus.tex:1031–1100](../sections/app-proofs-focus.tex#L1031), [sections/app-proofs-focus.tex:1102–1331](../sections/app-proofs-focus.tex#L1102), [sections/app-proofs-focus.tex:1550–1617](../sections/app-proofs-focus.tex#L1550), [sections/app-proofs-focus.tex:2172–2215](../sections/app-proofs-focus.tex#L2172).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.21](#res-161), [Theorem 4.29](#res-162), [Theorem 4.42](#res-179), [Lemma A.11](#res-129), [Lemma A.9](#res-127), [Lemma A.8](#res-126), [Lemma A.10](#res-128), [Lemma A.7](#res-125), [Lemma A.13](#res-169), [Lemma 4.3](#res-021).
@@ -1877,7 +1877,7 @@ symbols of \compIII.
 
 <a id="res-163"></a>
 
-- Label `focus:scaled`; [sections/s4-focus.tex:1736–1750](../sections/s4-focus.tex#L1736); Section 4.8 (The flow order).
+- Label `focus:scaled`; [sections/s4-focus.tex:1735–1749](../sections/s4-focus.tex#L1735); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2217–2252](../sections/app-proofs-focus.tex#L2217).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.11](#res-129), [Lemma A.10](#res-128).
@@ -1904,7 +1904,7 @@ f_v(\lambda)$ for all $\lambda \in (0, \Lambda]$. If $0 < \lambda_v <
 
 <a id="res-171"></a>
 
-- Label `focus:rational-tests`; [sections/s4-focus.tex:1772–1786](../sections/s4-focus.tex#L1772); Section 4.8 (The flow order).
+- Label `focus:rational-tests`; [sections/s4-focus.tex:1771–1785](../sections/s4-focus.tex#L1771); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2254–2280](../sections/app-proofs-focus.tex#L2254).
 - Status: by hand, proof in the paper
 - Fingerprint `74a8d753815907e8`, proofs `276ba992f5f792dc`.
@@ -1929,7 +1929,7 @@ terms with $\Phi_x(v) < \infty$ and $\Phi_x(u) = \infty$. Then
 
 <a id="res-039"></a>
 
-- Label `focus:flow-special`; [sections/s4-focus.tex:1811–1831](../sections/s4-focus.tex#L1811); Section 4.8 (The flow order).
+- Label `focus:flow-special`; [sections/s4-focus.tex:1810–1830](../sections/s4-focus.tex#L1810); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2282–2325](../sections/app-proofs-focus.tex#L2282).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.8](#res-026), [Lemma 4.3](#res-021), [Theorem 4.21](#res-161).
@@ -1962,7 +1962,7 @@ symbols of \compIII.
 
 <a id="res-124"></a>
 
-- Label `focus:tape`; [sections/s4-focus.tex:1860–1884](../sections/s4-focus.tex#L1860); Section 4.8 (The flow order).
+- Label `focus:tape`; [sections/s4-focus.tex:1859–1883](../sections/s4-focus.tex#L1859); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2327–2515](../sections/app-proofs-focus.tex#L2327).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.4](#res-022), [Theorem 4.39](#res-164), [Proposition 4.41](#res-166).
@@ -1999,7 +1999,7 @@ shows that $u \not\sqsubseteq v$: condition (4) holds, and (3) fails.
 
 <a id="res-293"></a>
 
-- Label `focus:segments`; [sections/s4-focus.tex:1980–2009](../sections/s4-focus.tex#L1980); Section 4.8 (The flow order).
+- Label `focus:segments`; [sections/s4-focus.tex:1979–2008](../sections/s4-focus.tex#L1979); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:1861–1967](../sections/app-proofs-focus.tex#L1861).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.30](#res-178), [Lemma A.13](#res-169).
@@ -2041,7 +2041,7 @@ Theorem~\ref{focus:overloaded}(6), now with $r \le 1$.
 
 <a id="res-294"></a>
 
-- Label `focus:two-sided`; [sections/s4-focus.tex:2042–2054](../sections/s4-focus.tex#L2042); Section 4.8 (The flow order).
+- Label `focus:two-sided`; [sections/s4-focus.tex:2041–2053](../sections/s4-focus.tex#L2041); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:1969–2032](../sections/app-proofs-focus.tex#L1969).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.21](#res-161).
@@ -2065,8 +2065,8 @@ skeletons whose cycle passes all its slots in one direction.
 
 <a id="res-295"></a>
 
-- Label `focus:sandwich`; [sections/s4-focus.tex:2067–2072](../sections/s4-focus.tex#L2067); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:2075–2083](../sections/s4-focus.tex#L2075), [sections/app-proofs-focus.tex:2034–2170](../sections/app-proofs-focus.tex#L2034).
+- Label `focus:sandwich`; [sections/s4-focus.tex:2066–2071](../sections/s4-focus.tex#L2066); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:2074–2082](../sections/s4-focus.tex#L2074), [sections/app-proofs-focus.tex:2034–2170](../sections/app-proofs-focus.tex#L2034).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Theorem 4.35](#res-293), [Theorem 4.23](#res-122), [Theorem 4.30](#res-178).
 - Cited by: [Proposition 4.38](#res-296).
@@ -2083,7 +2083,7 @@ constant $K$; and likewise skeleton by skeleton.
 
 <a id="res-296"></a>
 
-- Label `focus:other-flows`; [sections/s4-focus.tex:2085–2141](../sections/s4-focus.tex#L2085); Section 4.8 (The flow order).
+- Label `focus:other-flows`; [sections/s4-focus.tex:2084–2140](../sections/s4-focus.tex#L2084); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2034–2170](../sections/app-proofs-focus.tex#L2034).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.35](#res-293), [Lemma 4.37](#res-295), [Theorem 4.23](#res-122), [Theorem 4.30](#res-178).
@@ -2151,7 +2151,7 @@ constant given, so that $u \sqsubseteq v$.
 
 <a id="res-164"></a>
 
-- Label `focus:bulk`; [sections/s4-focus.tex:2182–2218](../sections/s4-focus.tex#L2182); Section 4.8 (The flow order).
+- Label `focus:bulk`; [sections/s4-focus.tex:2181–2217](../sections/s4-focus.tex#L2181); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2517–2617](../sections/app-proofs-focus.tex#L2517).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.34](#res-124), [Theorem 4.20](#res-037), [Lemma A.10](#res-128), [Proposition 4.4](#res-022).
@@ -2200,8 +2200,8 @@ Proposition~\ref{focus:tape}.
 
 <a id="res-165"></a>
 
-- Label `focus:few-slots`; [sections/s4-focus.tex:2250–2274](../sections/s4-focus.tex#L2250); Section 4.8 (The flow order).
-- Proofs: [sections/s4-focus.tex:2277–2313](../sections/s4-focus.tex#L2277).
+- Label `focus:few-slots`; [sections/s4-focus.tex:2249–2273](../sections/s4-focus.tex#L2249); Section 4.8 (The flow order).
+- Proofs: [sections/s4-focus.tex:2276–2312](../sections/s4-focus.tex#L2276).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.39](#res-164), [Proposition 4.22](#res-038), [Theorem 4.20](#res-037), [Lemma A.10](#res-128), [Proposition 4.19](#res-160), [Theorem 4.21](#res-161), [Corollary 4.24](#res-123).
 - Fingerprint `e7488f05e0024756`, proofs `759535f58ea29dd3`.
@@ -2236,7 +2236,7 @@ weights.
 
 <a id="res-166"></a>
 
-- Label `focus:one-clause`; [sections/s4-focus.tex:2345–2361](../sections/s4-focus.tex#L2345); Section 4.8 (The flow order).
+- Label `focus:one-clause`; [sections/s4-focus.tex:2344–2360](../sections/s4-focus.tex#L2344); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2619–2681](../sections/app-proofs-focus.tex#L2619).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.4](#res-022), [Proposition 4.34](#res-124).
@@ -2265,7 +2265,7 @@ shows that $u \not\sqsubseteq v$.
 
 <a id="res-179"></a>
 
-- Label `focus:diagonal`; [sections/s4-focus.tex:2404–2520](../sections/s4-focus.tex#L2404); Section 4.8 (The flow order).
+- Label `focus:diagonal`; [sections/s4-focus.tex:2403–2519](../sections/s4-focus.tex#L2403); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:2683–2776](../sections/app-proofs-focus.tex#L2683), [sections/app-proofs-focus.tex:2778–2906](../sections/app-proofs-focus.tex#L2778), [sections/app-proofs-focus.tex:2908–2957](../sections/app-proofs-focus.tex#L2908), [sections/app-proofs-focus.tex:2959–3055](../sections/app-proofs-focus.tex#L2959), [sections/app-proofs-focus.tex:3057–3111](../sections/app-proofs-focus.tex#L3057), [sections/app-proofs-focus.tex:3113–3126](../sections/app-proofs-focus.tex#L3113), [sections/app-proofs-focus.tex:3128–3215](../sections/app-proofs-focus.tex#L3128), [sections/app-proofs-focus.tex:3217–3279](../sections/app-proofs-focus.tex#L3217), [sections/app-proofs-focus.tex:3281–3498](../sections/app-proofs-focus.tex#L3281), [sections/app-proofs-focus.tex:3500–3693](../sections/app-proofs-focus.tex#L3500), [sections/app-proofs-focus.tex:3695–3758](../sections/app-proofs-focus.tex#L3695), [sections/app-proofs-focus.tex:3878–3962](../sections/app-proofs-focus.tex#L3878), [sections/app-proofs-focus.tex:3964–4170](../sections/app-proofs-focus.tex#L3964), [sections/app-proofs-focus.tex:4275–4358](../sections/app-proofs-focus.tex#L4275).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Proposition 4.28](#res-176), [Lemma A.13](#res-169), [Theorem 4.21](#res-161), [Theorem 4.30](#res-178), [Lemma 4.9](#res-027), [Proposition 4.4](#res-022), [Proposition 4.43](#res-290).
@@ -2394,7 +2394,7 @@ e\, G_B$, where $F_1$ and $F_2$ are instances of $G_A$.
 
 <a id="res-290"></a>
 
-- Label `focus:clash-count`; [sections/s4-focus.tex:2647–2656](../sections/s4-focus.tex#L2647); Section 4.8 (The flow order).
+- Label `focus:clash-count`; [sections/s4-focus.tex:2646–2655](../sections/s4-focus.tex#L2646); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4257–4273](../sections/app-proofs-focus.tex#L4257).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179).
@@ -2416,7 +2416,7 @@ M(s_2, s_2)$ and
 
 <a id="res-291"></a>
 
-- Label `focus:reach-below`; [sections/s4-focus.tex:2772–2797](../sections/s4-focus.tex#L2772); Section 4.8 (The flow order).
+- Label `focus:reach-below`; [sections/s4-focus.tex:2771–2796](../sections/s4-focus.tex#L2771); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4360–4438](../sections/app-proofs-focus.tex#L4360).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179), [Theorem 4.20](#res-037), [Lemma A.12](#res-297), [Lemma A.13](#res-169).
@@ -2454,7 +2454,7 @@ $F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.
 
 <a id="res-292"></a>
 
-- Label `focus:least-below`; [sections/s4-focus.tex:2800–2811](../sections/s4-focus.tex#L2800); Section 4.8 (The flow order).
+- Label `focus:least-below`; [sections/s4-focus.tex:2799–2810](../sections/s4-focus.tex#L2799); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4360–4438](../sections/app-proofs-focus.tex#L4360).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179), [Theorem 4.44](#res-291), [Lemma A.12](#res-297), [Lemma A.13](#res-169).
@@ -2477,7 +2477,7 @@ exchanged if $a < b$, has the skeleton constant $K_<$. At $(a, b, g) =
 
 <a id="res-298"></a>
 
-- Label `focus:permuted`; [sections/s4-focus.tex:2828–2858](../sections/s4-focus.tex#L2828); Section 4.8 (The flow order).
+- Label `focus:permuted`; [sections/s4-focus.tex:2827–2857](../sections/s4-focus.tex#L2827); Section 4.8 (The flow order).
 - Proofs: [sections/app-proofs-focus.tex:4440–4511](../sections/app-proofs-focus.tex#L4440).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.42](#res-179), [Theorem 4.20](#res-037), [Proposition 4.43](#res-290), [Theorem 4.44](#res-291), [Lemma A.13](#res-169).
@@ -2519,7 +2519,7 @@ $F_i := (s_i, s_i)$, $G_A := (y, y)$ and $G_B := (q, q')$.
 
 <a id="res-167"></a>
 
-- Label `focus:separation`; [sections/s4-focus.tex:2893–2915](../sections/s4-focus.tex#L2893); Section 4.9 (Deciding the flow order).
+- Label `focus:separation`; [sections/s4-focus.tex:2892–2914](../sections/s4-focus.tex#L2892); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4565–4613](../sections/app-proofs-focus.tex#L4565).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.3](#res-021), [Lemma A.13](#res-169).
@@ -2554,7 +2554,7 @@ $r_j$ is linear.
 
 <a id="res-168"></a>
 
-- Label `focus:deciding`; [sections/s4-focus.tex:2918–2957](../sections/s4-focus.tex#L2918); Section 4.9 (Deciding the flow order).
+- Label `focus:deciding`; [sections/s4-focus.tex:2917–2956](../sections/s4-focus.tex#L2917); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4689–4744](../sections/app-proofs-focus.tex#L4689).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.20](#res-037), [Corollary 4.24](#res-123), [Theorem 4.21](#res-161), [Proposition 4.47](#res-167).
@@ -2605,7 +2605,7 @@ $\infty$.
 
 <a id="res-172"></a>
 
-- Label `focus:linear-positives`; [sections/s4-focus.tex:2990–3041](../sections/s4-focus.tex#L2990); Section 4.9 (Deciding the flow order).
+- Label `focus:linear-positives`; [sections/s4-focus.tex:2989–3040](../sections/s4-focus.tex#L2989); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4746–4931](../sections/app-proofs-focus.tex#L4746).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.13](#res-169), [Proposition 4.47](#res-167).
@@ -2669,7 +2669,7 @@ Let $t_1, \dots, t_k$ be linear terms of height at most $D$, with $k \ge
 
 <a id="res-177"></a>
 
-- Label `focus:sep-heights`; [sections/s4-focus.tex:3068–3090](../sections/s4-focus.tex#L3068); Section 4.9 (Deciding the flow order).
+- Label `focus:sep-heights`; [sections/s4-focus.tex:3067–3089](../sections/s4-focus.tex#L3067); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:4964–5040](../sections/app-proofs-focus.tex#L4964).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.49](#res-172), [Lemma A.13](#res-169).
@@ -2703,7 +2703,7 @@ of the $B_j$, nor where $N$ is the largest height of the terms $(A_j,
 
 <a id="res-173"></a>
 
-- Label `focus:avoid-together`; [sections/s4-focus.tex:3129–3139](../sections/s4-focus.tex#L3129); Section 4.9 (Deciding the flow order).
+- Label `focus:avoid-together`; [sections/s4-focus.tex:3128–3138](../sections/s4-focus.tex#L3128); Section 4.9 (Deciding the flow order).
 - Proofs: [sections/app-proofs-focus.tex:5042–5063](../sections/app-proofs-focus.tex#L5042).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.13](#res-169).
@@ -2725,7 +2725,7 @@ $t_2$ and none with $r_1$ and $r_2$.
 
 <a id="res-040"></a>
 
-- Label `def:rank-focus`; [sections/s4-focus.tex:3158–3167](../sections/s4-focus.tex#L3158); Section 4.10 (Rank at a focus).
+- Label `def:rank-focus`; [sections/s4-focus.tex:3157–3166](../sections/s4-focus.tex#L3157); Section 4.10 (Rank at a focus).
 - Fingerprint `b19238d2834552b6`.
 
 ```latex
@@ -2743,8 +2743,8 @@ Nothing is claimed about presentations of $U$ by other points.
 
 <a id="res-041"></a>
 
-- Label `thm:rank-focus`; [sections/s4-focus.tex:3174–3196](../sections/s4-focus.tex#L3174); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:3205–3218](../sections/s4-focus.tex#L3205).
+- Label `thm:rank-focus`; [sections/s4-focus.tex:3173–3195](../sections/s4-focus.tex#L3173); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:3204–3217](../sections/s4-focus.tex#L3204).
 - Status: partly Lean: normalRank_minimal, normalRank_attained, focusRank_minimal, focusRank_attained, supportRank_minimal and supportRank_attained (for the largest value, over the flows, of a function invariant under variants, at F_fin, F_GoI and F_1, with an explicit supply of new symbols), at main 603d9447; by hand: the transport to F_[ ] and F_set, the measures of sets of flows in (4), and the proof in the paper
 - Cites: [Theorem 4.12](#res-030), [Proposition 4.5](#res-023).
 - Cited by: [Theorem 4.55](#res-043), [Theorem 6.14](#res-070), [Lemma A.27](#res-112).
@@ -2778,8 +2778,8 @@ and $U := \cl_\foc\eqto{u}$.
 
 <a id="res-042"></a>
 
-- Label `focus:rank-two`; [sections/s4-focus.tex:3222–3230](../sections/s4-focus.tex#L3222); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:3236–3249](../sections/s4-focus.tex#L3236).
+- Label `focus:rank-two`; [sections/s4-focus.tex:3221–3229](../sections/s4-focus.tex#L3221); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:3235–3248](../sections/s4-focus.tex#L3235).
 - Status: partly Lean: finite_capped_support (a finite list of residuals with the same ground instances as all the residuals, at rank at most 2 with bounds on size and height), at main 603d9447; by hand: proof in the paper
 - Cites: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011), [Theorem 3.11](#res-018).
 - Fingerprint `943ef32e80addf43`, proofs `bac410a8b3740e30`.
@@ -2798,8 +2798,8 @@ foci.
 
 <a id="res-043"></a>
 
-- Label `thm:scanner-closures`; [sections/s4-focus.tex:3262–3284](../sections/s4-focus.tex#L3262); Section 4.10 (Rank at a focus).
-- Proofs: [sections/s4-focus.tex:3294–3305](../sections/s4-focus.tex#L3294).
+- Label `thm:scanner-closures`; [sections/s4-focus.tex:3261–3283](../sections/s4-focus.tex#L3261); Section 4.10 (Rank at a focus).
+- Proofs: [sections/s4-focus.tex:3293–3304](../sections/s4-focus.tex#L3293).
 - Status: partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_programme_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
 - Cites: [Proposition 3.8](#res-015), [Theorem 3.3](#res-013), [Theorem 4.53](#res-041).
 - Fingerprint `98e7f4c011c092ca`, proofs `9b1348b13bb2fa3b`.
@@ -5817,12 +5817,12 @@ points of disjoint interfaces $R$ and $S$.
 <a id="res-091"></a>
 
 - Label `thm:finite-presentations`; [sections/s8-types.tex:433–456](../sections/s8-types.tex#L433); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/app-proofs-types.tex:241–946](../sections/app-proofs-types.tex#L241).
+- Proofs: [sections/app-proofs-types.tex:242–948](../sections/app-proofs-types.tex#L242).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.4](#res-089), [Lemma 4.1](#res-019), [Lemma 8.9](#res-093), [Lemma 8.8](#res-092), [Lemma A.39](#res-118).
 - Cites sections: `types:app-tensor`, `types:sec-presentations`, `sec:types`.
 - Cited by: [Proposition 8.10](#res-119).
-- Fingerprint `b032b56fc2fa6eb8`, proofs `2d852b031e018f5b`.
+- Fingerprint `b032b56fc2fa6eb8`, proofs `136112c9b3c2c3bc`.
 
 ```latex
 Work as in Theorem~\ref{thm:infinite-bases}, and let $R$ and $S$ be
@@ -5890,8 +5890,8 @@ $p(\emptyconf) > 0$, or $x(\emptyconf) > 0$, or $C(p) \cap C(x) \ne
 
 <a id="res-119"></a>
 
-- Label `types:prop-dual-atoms`; [sections/s8-types.tex:696–704](../sections/s8-types.tex#L696); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/app-proofs-types.tex:948–1056](../sections/app-proofs-types.tex#L948).
+- Label `types:prop-dual-atoms`; [sections/s8-types.tex:697–705](../sections/s8-types.tex#L697); Section 8.4 (Finite presentations under tensor).
+- Proofs: [sections/app-proofs-types.tex:950–1058](../sections/app-proofs-types.tex#L950).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093), [Lemma 8.6](#res-302), [Theorem 8.7](#res-091).
 - Cites sections: `types:app-tensor`, `types:sec-bases`, `types:sec-tensors`.
@@ -5911,8 +5911,8 @@ exactly when no atom occurs dualised in it.
 
 <a id="res-180"></a>
 
-- Label `types:prop-units`; [sections/s8-types.tex:748–757](../sections/s8-types.tex#L748); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/app-proofs-types.tex:1058–1160](../sections/app-proofs-types.tex#L1058).
+- Label `types:prop-units`; [sections/s8-types.tex:751–760](../sections/s8-types.tex#L751); Section 8.4 (Finite presentations under tensor).
+- Proofs: [sections/app-proofs-types.tex:1060–1162](../sections/app-proofs-types.tex#L1060).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.14](#res-095), [Lemma 8.9](#res-093), [Theorem 8.13](#res-094).
 - Cites sections: `types:app-dual-atoms`.
@@ -5933,8 +5933,8 @@ atom occurs dualised in it.
 
 <a id="res-181"></a>
 
-- Label `types:lem-sums`; [sections/s8-types.tex:768–781](../sections/s8-types.tex#L768); Section 8.4 (Finite presentations under tensor).
-- Proofs: [sections/s8-types.tex:784–800](../sections/s8-types.tex#L784).
+- Label `types:lem-sums`; [sections/s8-types.tex:771–784](../sections/s8-types.tex#L771); Section 8.4 (Finite presentations under tensor).
+- Proofs: [sections/s8-types.tex:787–803](../sections/s8-types.tex#L787).
 - Status: by hand, proof in the paper
 - Fingerprint `f3b98dabcc1bf180`, proofs `a0b12174b8525bd8`.
 
@@ -5957,8 +5957,8 @@ so $\tn_\foc(U \tp V) \le \tn_\foc(U) + \tn_\foc(V) + 1$.
 
 <a id="res-094"></a>
 
-- Label `types:order-fset`; [sections/s8-types.tex:843–862](../sections/s8-types.tex#L843); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/app-proofs-types.tex:1162–1203](../sections/app-proofs-types.tex#L1162).
+- Label `types:order-fset`; [sections/s8-types.tex:846–865](../sections/s8-types.tex#L846); Section 8.5 (The order at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/app-proofs-types.tex:1164–1205](../sections/app-proofs-types.tex#L1164).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093).
 - Cites sections: `sec:focus`.
@@ -5990,8 +5990,8 @@ C(u) &\subseteq C(v), \qquad D(u) \subseteq D(v), \qquad \text{and either
 
 <a id="res-095"></a>
 
-- Label `types:lem-pairwise`; [sections/s8-types.tex:904–911](../sections/s8-types.tex#L904); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:914–928](../sections/s8-types.tex#L914).
+- Label `types:lem-pairwise`; [sections/s8-types.tex:907–914](../sections/s8-types.tex#L907); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:917–931](../sections/s8-types.tex#L917).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093), [Theorem 8.13](#res-094).
 - Cited by: [Proposition 8.11](#res-180), [Theorem 8.15](#res-096).
@@ -6010,8 +6010,8 @@ $\tn_{\Fset}(\cl\eqto{v}) \ge m$.
 
 <a id="res-096"></a>
 
-- Label `types:thm-bases-fset`; [sections/s8-types.tex:930–950](../sections/s8-types.tex#L930); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
-- Proofs: [sections/s8-types.tex:953–963](../sections/s8-types.tex#L953), [sections/app-proofs-types.tex:1205–1296](../sections/app-proofs-types.tex#L1205).
+- Label `types:thm-bases-fset`; [sections/s8-types.tex:933–953](../sections/s8-types.tex#L933); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Proofs: [sections/s8-types.tex:956–966](../sections/s8-types.tex#L956), [sections/app-proofs-types.tex:1207–1298](../sections/app-proofs-types.tex#L1207).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.41](#res-192), [Theorem 8.13](#res-094), [Lemma 8.9](#res-093), [Theorem 8.18](#res-183), [Lemma 8.14](#res-095).
 - Cites sections: `sec:focus`, `types:app-weight-at-empty`, `types:sec-bases-fset`.
@@ -6043,7 +6043,7 @@ Section~\ref{sec:focus}.
 
 <a id="res-202"></a>
 
-- Label `types:rem-v2-fin`; [sections/s8-types.tex:978–1001](../sections/s8-types.tex#L978); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Label `types:rem-v2-fin`; [sections/s8-types.tex:981–1004](../sections/s8-types.tex#L981); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.44](#res-203).
 - Cites sections: `types:app-bases-fset`.
@@ -6078,7 +6078,7 @@ from below. Whether $\cl_{\Ffin}\eqto{v_2}$ is finitely based is open.
 
 <a id="res-182"></a>
 
-- Label `types:def-graph`; [sections/s8-types.tex:1014–1043](../sections/s8-types.tex#L1014); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Label `types:def-graph`; [sections/s8-types.tex:1017–1046](../sections/s8-types.tex#L1017); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
 - Fingerprint `16c90d816de625a1`.
 
 ```latex
@@ -6116,7 +6116,7 @@ Let $v$ be a finite flat point of $R$.
 
 <a id="res-183"></a>
 
-- Label `types:thm-weight-at-empty`; [sections/s8-types.tex:1045–1058](../sections/s8-types.tex#L1045); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Label `types:thm-weight-at-empty`; [sections/s8-types.tex:1048–1061](../sections/s8-types.tex#L1048); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 8.15](#res-096).
 - Fingerprint `f1daad9d2ab118f0`.
@@ -6139,7 +6139,7 @@ At $\Fset$, let $v$ be a finite flat point of $R$ with $v(\emptyconf) >
 
 <a id="res-184"></a>
 
-- Label `types:prop-condition-f`; [sections/s8-types.tex:1080–1102](../sections/s8-types.tex#L1080); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
+- Label `types:prop-condition-f`; [sections/s8-types.tex:1083–1105](../sections/s8-types.tex#L1083); Section 8.6 (Test bases at \texorpdfstring{$\Fset$}{F\_set}).
 - Status: by hand, proof in the paper
 - Fingerprint `e6e530a836721e95`.
 
@@ -6171,7 +6171,7 @@ Let $v$ be a finite flat point of $R$.
 
 <a id="res-185"></a>
 
-- Label `types:prop-exact-foci`; [sections/s8-types.tex:1146–1167](../sections/s8-types.tex#L1146); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-exact-foci`; [sections/s8-types.tex:1149–1170](../sections/s8-types.tex#L1149); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Fingerprint `fa1f086a5f4eb1e6`.
 
@@ -6201,7 +6201,7 @@ Let $v$ be a finite flat point of $R$.
 
 <a id="res-186"></a>
 
-- Label `types:lem-pairing`; [sections/s8-types.tex:1195–1204](../sections/s8-types.tex#L1195); Section 8.7 (Test bases at the other foci).
+- Label `types:lem-pairing`; [sections/s8-types.tex:1198–1207](../sections/s8-types.tex#L1198); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma A.43](#res-194), [Lemma A.45](#res-204).
 - Fingerprint `fe18d3f69e27cabd`.
@@ -6221,7 +6221,7 @@ coordinates in a finite set $K$, and let $x$ be a test of $R$. Then
 
 <a id="res-187"></a>
 
-- Label `types:thm-bases-fin`; [sections/s8-types.tex:1229–1265](../sections/s8-types.tex#L1229); Section 8.7 (Test bases at the other foci).
+- Label `types:thm-bases-fin`; [sections/s8-types.tex:1232–1268](../sections/s8-types.tex#L1232); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 8.23](#res-196), [Proposition 8.25](#res-198), [Proposition 8.26](#res-199), [Theorem 8.27](#res-260), [Proposition 8.28](#res-261), [Theorem 8.29](#res-207), [Lemma 8.30](#res-266), [Proposition 8.32](#res-201), [Theorem 8.33](#res-188), [Proposition A.48](#res-263), [Lemma A.49](#res-305), [Lemma A.50](#res-306), [Proposition A.52](#res-264).
 - Fingerprint `dc78776b290cbba3`.
@@ -6267,7 +6267,7 @@ Let $v$ be a finite flat point of $R$.
 
 <a id="res-196"></a>
 
-- Label `types:thm-joint-critical`; [sections/s8-types.tex:1307–1311](../sections/s8-types.tex#L1307); Section 8.7 (Test bases at the other foci).
+- Label `types:thm-joint-critical`; [sections/s8-types.tex:1310–1314](../sections/s8-types.tex#L1310); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187).
 - Cited by: [Proposition A.48](#res-263), [Lemma A.54](#res-208).
@@ -6283,7 +6283,7 @@ every $(i, j) \in S$ exactly when $S$ is feasible.
 
 <a id="res-197"></a>
 
-- Label `types:cor-feasible`; [sections/s8-types.tex:1329–1348](../sections/s8-types.tex#L1329); Section 8.7 (Test bases at the other foci).
+- Label `types:cor-feasible`; [sections/s8-types.tex:1332–1351](../sections/s8-types.tex#L1332); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition A.48](#res-263), [Lemma A.51](#res-262).
 - Fingerprint `6ef8bafc99647fb3`.
@@ -6313,7 +6313,7 @@ Let $E$ be a finite set of pairs.
 
 <a id="res-198"></a>
 
-- Label `types:prop-lower-bound`; [sections/s8-types.tex:1354–1369](../sections/s8-types.tex#L1354); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-lower-bound`; [sections/s8-types.tex:1357–1372](../sections/s8-types.tex#L1357); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187).
 - Cited by: [Proposition A.48](#res-263), [Remark A.53](#res-265).
@@ -6340,7 +6340,7 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
 
 <a id="res-199"></a>
 
-- Label `types:prop-small-relations`; [sections/s8-types.tex:1403–1428](../sections/s8-types.tex#L1403); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-small-relations`; [sections/s8-types.tex:1406–1431](../sections/s8-types.tex#L1406); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: feasible_cov.py, upper_bound.py, designs.py
 - Cites: [Theorem 8.22](#res-187).
 - Cited by: [Proposition A.52](#res-264).
@@ -6376,7 +6376,7 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
 
 <a id="res-260"></a>
 
-- Label `types:thm-ferrers`; [sections/s8-types.tex:1446–1459](../sections/s8-types.tex#L1446); Section 8.7 (Test bases at the other foci).
+- Label `types:thm-ferrers`; [sections/s8-types.tex:1449–1462](../sections/s8-types.tex#L1449); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: staircase.py (the cover numbers and lb(E)), designs.py (test bases of 2 + cov(E) tests other than that of the proof, with every gap in x_+)
 - Cites: [Theorem 8.22](#res-187).
 - Fingerprint `40d95be0046b7b64`.
@@ -6400,7 +6400,7 @@ test number $n + 2$.
 
 <a id="res-261"></a>
 
-- Label `types:prop-seven-tests`; [sections/s8-types.tex:1492–1503](../sections/s8-types.tex#L1492); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-seven-tests`; [sections/s8-types.tex:1495–1506](../sections/s8-types.tex#L1495); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py (the cover numbers and lb(E) of T_5 and T_5'), designs.py (a test basis of seven tests for T_5', its five rows, other than that of the proof)
 - Cites: [Theorem 8.22](#res-187).
 - Fingerprint `17afe8a74a60d913`.
@@ -6422,7 +6422,7 @@ have the test number $7$, whatever the weights.
 
 <a id="res-207"></a>
 
-- Label `types:thm-spider`; [sections/s8-types.tex:1519–1531](../sections/s8-types.tex#L1519); Section 8.7 (Test bases at the other foci).
+- Label `types:thm-spider`; [sections/s8-types.tex:1522–1534](../sections/s8-types.tex#L1522); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: exclusion.py, designs.py
 - Cites: [Theorem 8.22](#res-187).
 - Cited by: [Remark A.53](#res-265).
@@ -6446,7 +6446,7 @@ number at least $5$.
 
 <a id="res-266"></a>
 
-- Label `types:lem-trees`; [sections/s8-types.tex:1614–1626](../sections/s8-types.tex#L1614); Section 8.7 (Test bases at the other foci).
+- Label `types:lem-trees`; [sections/s8-types.tex:1617–1629](../sections/s8-types.tex#L1617); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py
 - Cites: [Theorem 8.22](#res-187).
 - Fingerprint `ba84ef2c952acd38`.
@@ -6469,7 +6469,7 @@ h}$ has.
 
 <a id="res-200"></a>
 
-- Label `types:prop-bounded-clauses`; [sections/s8-types.tex:1642–1650](../sections/s8-types.tex#L1642); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-bounded-clauses`; [sections/s8-types.tex:1645–1653](../sections/s8-types.tex#L1645); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma A.47](#res-206).
 - Fingerprint `f1dd9f69468ed44b`.
@@ -6487,7 +6487,7 @@ finitely many clauses is critical at no ground pair.
 
 <a id="res-201"></a>
 
-- Label `types:prop-finite-programmes`; [sections/s8-types.tex:1653–1662](../sections/s8-types.tex#L1653); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-finite-programmes`; [sections/s8-types.tex:1656–1665](../sections/s8-types.tex#L1656); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187).
 - Cites sections: `types:sec-presentations`.
@@ -6508,7 +6508,7 @@ Let tests be finite programmes.
 
 <a id="res-188"></a>
 
-- Label `types:thm-bases-one`; [sections/s8-types.tex:1676–1690](../sections/s8-types.tex#L1676); Section 8.7 (Test bases at the other foci).
+- Label `types:thm-bases-one`; [sections/s8-types.tex:1679–1693](../sections/s8-types.tex#L1679); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187).
 - Fingerprint `97595fa1c7cd4580`.
@@ -6533,8 +6533,8 @@ Let $v$ be a finite flat point of $R$ with $s := v(\emptyconf) < 1$.
 
 <a id="res-189"></a>
 
-- Label `types:prop-one-variable`; [sections/s8-types.tex:1708–1717](../sections/s8-types.tex#L1708); Section 8.7 (Test bases at the other foci).
-- Proofs: [sections/s8-types.tex:1720–1758](../sections/s8-types.tex#L1720).
+- Label `types:prop-one-variable`; [sections/s8-types.tex:1711–1720](../sections/s8-types.tex#L1711); Section 8.7 (Test bases at the other foci).
+- Proofs: [sections/s8-types.tex:1723–1761](../sections/s8-types.tex#L1723).
 - Status: by hand, proof in the paper
 - Fingerprint `183f5d89d41e5625`, proofs `37b92f25958af88b`.
 
@@ -6553,7 +6553,7 @@ define it, and no single test does.
 
 <a id="res-190"></a>
 
-- Label `types:prop-constants`; [sections/s8-types.tex:1784–1788](../sections/s8-types.tex#L1784); Section 8.7 (Test bases at the other foci).
+- Label `types:prop-constants`; [sections/s8-types.tex:1787–1791](../sections/s8-types.tex#L1787); Section 8.7 (Test bases at the other foci).
 - Status: by hand, proof in the paper
 - Fingerprint `e2d261b0aa9b1ddd`.
 
@@ -6566,8 +6566,8 @@ infinitely many symbols occur, so a test with infinitely many clauses.
 
 <a id="res-097"></a>
 
-- Label `types:prop-operations`; [sections/s8-types.tex:1810–1839](../sections/s8-types.tex#L1810); Section 8.8 (Operations on principal predicates).
-- Proofs: [sections/s8-types.tex:1842–1866](../sections/s8-types.tex#L1842).
+- Label `types:prop-operations`; [sections/s8-types.tex:1813–1842](../sections/s8-types.tex#L1813); Section 8.8 (Operations on principal predicates).
+- Proofs: [sections/s8-types.tex:1845–1869](../sections/s8-types.tex#L1845).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.13](#res-094), [Lemma 8.9](#res-093).
 - Cites sections: `sec:focus`, `types:app-operations`.
@@ -6607,8 +6607,8 @@ Fix one of the five foci.
 
 <a id="res-098"></a>
 
-- Label `types:undecidable-equality`; [sections/s8-types.tex:1980–2001](../sections/s8-types.tex#L1980); Section 8.10 (Undecidable point equality).
-- Proofs: [sections/app-proofs-types.tex:4180–4241](../sections/app-proofs-types.tex#L4180).
+- Label `types:undecidable-equality`; [sections/s8-types.tex:1983–2004](../sections/s8-types.tex#L1983); Section 8.10 (Undecidable point equality).
+- Proofs: [sections/app-proofs-types.tex:4182–4243](../sections/app-proofs-types.tex#L4182).
 - Status: by hand, proof in the paper
 - Fingerprint `97d9d280f6dac78a`, proofs `840560a068f82a67`.
 
@@ -7437,8 +7437,8 @@ from $0$ are bounded, and so are the levels of $P$.
 
 <a id="res-118"></a>
 
-- Label `types:lem-extension`; [sections/app-proofs-types.tex:506–517](../sections/app-proofs-types.tex#L506); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:520–532](../sections/app-proofs-types.tex#L520).
+- Label `types:lem-extension`; [sections/app-proofs-types.tex:507–518](../sections/app-proofs-types.tex#L507); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:521–533](../sections/app-proofs-types.tex#L521).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093).
 - Cited by: [Theorem 8.7](#res-091).
@@ -7461,8 +7461,8 @@ tests $y_j$.
 
 <a id="res-191"></a>
 
-- Label `types:lem-propagation`; [sections/app-proofs-types.tex:1083–1090](../sections/app-proofs-types.tex#L1083); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1093–1115](../sections/app-proofs-types.tex#L1093).
+- Label `types:lem-propagation`; [sections/app-proofs-types.tex:1085–1092](../sections/app-proofs-types.tex#L1085); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1095–1117](../sections/app-proofs-types.tex#L1095).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#res-093).
 - Fingerprint `69dc279d681447b5`, proofs `bdef05197c79e420`.
@@ -7480,8 +7480,8 @@ same vectors on the coordinates of $S$ as $\mathcal{C}(X)$.
 
 <a id="res-192"></a>
 
-- Label `types:lem-covering`; [sections/app-proofs-types.tex:1313–1334](../sections/app-proofs-types.tex#L1313); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1337–1411](../sections/app-proofs-types.tex#L1337).
+- Label `types:lem-covering`; [sections/app-proofs-types.tex:1315–1336](../sections/app-proofs-types.tex#L1315); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1339–1413](../sections/app-proofs-types.tex#L1339).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.13](#res-094), [Lemma 8.9](#res-093).
 - Cited by: [Theorem 8.15](#res-096).
@@ -7514,8 +7514,8 @@ X$ has $D(x^+)$ disjoint from the linear span of $K$.
 
 <a id="res-193"></a>
 
-- Label `types:lem-transport`; [sections/app-proofs-types.tex:1413–1438](../sections/app-proofs-types.tex#L1413); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1441–1502](../sections/app-proofs-types.tex#L1441).
+- Label `types:lem-transport`; [sections/app-proofs-types.tex:1415–1440](../sections/app-proofs-types.tex#L1415); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1443–1504](../sections/app-proofs-types.tex#L1443).
 - Status: by hand, proof in the paper
 - Fingerprint `03d635b9c8ee3800`, proofs `0b75c30c9ecd0750`.
 
@@ -7550,8 +7550,8 @@ $S$ of vertices.
 
 <a id="res-194"></a>
 
-- Label `types:lem-weights`; [sections/app-proofs-types.tex:1809–1852](../sections/app-proofs-types.tex#L1809); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1855–1930](../sections/app-proofs-types.tex#L1855).
+- Label `types:lem-weights`; [sections/app-proofs-types.tex:1811–1854](../sections/app-proofs-types.tex#L1811); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1857–1932](../sections/app-proofs-types.tex#L1857).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.21](#res-186), [Lemma 2.9](#res-010).
 - Cited by: [Proposition A.48](#res-263), [Lemma A.49](#res-305), [Lemma A.54](#res-208).
@@ -7606,8 +7606,8 @@ $\emptyconf + w f_{cd}$, at which the weight at $\emptyconf$ is positive.
 
 <a id="res-203"></a>
 
-- Label `types:lem-all-pairs`; [sections/app-proofs-types.tex:1934–1951](../sections/app-proofs-types.tex#L1934); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:1954–1966](../sections/app-proofs-types.tex#L1954).
+- Label `types:lem-all-pairs`; [sections/app-proofs-types.tex:1936–1953](../sections/app-proofs-types.tex#L1936); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:1956–1968](../sections/app-proofs-types.tex#L1956).
 - Status: by hand, proof in the paper
 - Cited by: [Remark 8.16](#res-202), [Lemma A.49](#res-305).
 - Fingerprint `4d60af216ad8999a`, proofs `ee0ac10b4aeab945`.
@@ -7635,8 +7635,8 @@ $Z(\sum_{p, q} w_{pq}\, \alpha_p \beta_q, \varphi A B) = \sum_{n \ge 0}
 
 <a id="res-204"></a>
 
-- Label `types:lem-rank-one`; [sections/app-proofs-types.tex:2027–2053](../sections/app-proofs-types.tex#L2027); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2056–2115](../sections/app-proofs-types.tex#L2056).
+- Label `types:lem-rank-one`; [sections/app-proofs-types.tex:2029–2055](../sections/app-proofs-types.tex#L2029); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2058–2117](../sections/app-proofs-types.tex#L2058).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: species_check.py
 - Cites: [Lemma 8.21](#res-186).
 - Cited by: [Lemma A.47](#res-206), [Lemma A.54](#res-208).
@@ -7674,8 +7674,8 @@ $[0, \infty)$, and $\Psi$, $\xi$, $\eta$ and $J$ as above.
 
 <a id="res-205"></a>
 
-- Label `types:lem-surgery`; [sections/app-proofs-types.tex:2135–2145](../sections/app-proofs-types.tex#L2135); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2148–2179](../sections/app-proofs-types.tex#L2148).
+- Label `types:lem-surgery`; [sections/app-proofs-types.tex:2137–2147](../sections/app-proofs-types.tex#L2137); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2150–2181](../sections/app-proofs-types.tex#L2150).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma A.47](#res-206).
 - Fingerprint `3d9b0b3927496438`, proofs `7a229471c4455452`.
@@ -7696,8 +7696,8 @@ Let $x$ pass $v$ at $\Ffin$.
 
 <a id="res-206"></a>
 
-- Label `types:lem-hub-side`; [sections/app-proofs-types.tex:2181–2206](../sections/app-proofs-types.tex#L2181); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2209–2271](../sections/app-proofs-types.tex#L2209).
+- Label `types:lem-hub-side`; [sections/app-proofs-types.tex:2183–2208](../sections/app-proofs-types.tex#L2183); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2211–2273](../sections/app-proofs-types.tex#L2211).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.31](#res-200), [Lemma A.45](#res-204), [Lemma A.46](#res-205).
 - Cited by: [Lemma A.54](#res-208).
@@ -7734,8 +7734,8 @@ for a column $j'$ let $K_{j'}$ be the same at $\sy b^-(d_{j'})$.
 
 <a id="res-263"></a>
 
-- Label `types:prop-assignments`; [sections/app-proofs-types.tex:2472–2493](../sections/app-proofs-types.tex#L2472); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2496–2533](../sections/app-proofs-types.tex#L2496).
+- Label `types:prop-assignments`; [sections/app-proofs-types.tex:2474–2495](../sections/app-proofs-types.tex#L2474); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2498–2535](../sections/app-proofs-types.tex#L2498).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py
 - Cites: [Theorem 8.22](#res-187), [Proposition 8.25](#res-198), [Lemma A.43](#res-194), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197).
 - Cited by: [Proposition A.52](#res-264), [Remark A.53](#res-265).
@@ -7768,8 +7768,8 @@ and $\mathrm{lb}_2(E') \le \mathrm{lb}_2(E)$ for every nonempty $E'
 
 <a id="res-305"></a>
 
-- Label `types:lem-chain-bases`; [sections/app-proofs-types.tex:2561–2579](../sections/app-proofs-types.tex#L2561); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2582–2632](../sections/app-proofs-types.tex#L2582).
+- Label `types:lem-chain-bases`; [sections/app-proofs-types.tex:2563–2581](../sections/app-proofs-types.tex#L2563); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2584–2634](../sections/app-proofs-types.tex#L2584).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187), [Lemma A.44](#res-203), [Lemma A.43](#res-194).
 - Cited by: [Lemma A.50](#res-306), [Proposition A.52](#res-264).
@@ -7799,8 +7799,8 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3), with a placement.
 
 <a id="res-306"></a>
 
-- Label `types:lem-line-covers`; [sections/app-proofs-types.tex:2634–2641](../sections/app-proofs-types.tex#L2634); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2644–2675](../sections/app-proofs-types.tex#L2644).
+- Label `types:lem-line-covers`; [sections/app-proofs-types.tex:2636–2643](../sections/app-proofs-types.tex#L2636); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2646–2677](../sections/app-proofs-types.tex#L2646).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.22](#res-187), [Lemma A.49](#res-305).
 - Fingerprint `4451ab31669faccd`, proofs `80f14bef1f618580`.
@@ -7818,8 +7818,8 @@ of pairs. Then
 
 <a id="res-262"></a>
 
-- Label `types:lem-cover-numbers`; [sections/app-proofs-types.tex:2947–2973](../sections/app-proofs-types.tex#L2947); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:2976–3071](../sections/app-proofs-types.tex#L2976).
+- Label `types:lem-cover-numbers`; [sections/app-proofs-types.tex:2949–2975](../sections/app-proofs-types.tex#L2949); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:2978–3073](../sections/app-proofs-types.tex#L2978).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: covers.py
 - Cites: [Corollary 8.24](#res-197).
 - Fingerprint `11e1d3f0594d1311`, proofs `4fd6b320cbaea6cc`.
@@ -7856,8 +7856,8 @@ Let $E$ be a finite nonempty set of pairs, with $m$ rows and $n$ columns.
 
 <a id="res-264"></a>
 
-- Label `types:prop-assignment-numbers`; [sections/app-proofs-types.tex:3142–3155](../sections/app-proofs-types.tex#L3142); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3158–3267](../sections/app-proofs-types.tex#L3158).
+- Label `types:prop-assignment-numbers`; [sections/app-proofs-types.tex:3144–3157](../sections/app-proofs-types.tex#L3144); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3160–3269](../sections/app-proofs-types.tex#L3160).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py, designs.py
 - Cites: [Theorem 8.22](#res-187), [Proposition 8.26](#res-199), [Proposition A.48](#res-263), [Lemma A.49](#res-305).
 - Fingerprint `4e90d755017dab03`, proofs `7bbf84e470b56325`.
@@ -7880,7 +7880,7 @@ Let $v$ be as in Theorem~\ref{types:thm-bases-fin}(3).
 
 <a id="res-265"></a>
 
-- Label `types:rem-heawood`; [sections/app-proofs-types.tex:3284–3304](../sections/app-proofs-types.tex#L3284); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Label `types:rem-heawood`; [sections/app-proofs-types.tex:3286–3306](../sections/app-proofs-types.tex#L3286); Section A.7 (Proofs for Section~\ref{sec:types}).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: assignments.py; lb(H) = 4 and the lower bound 5 by hand, cov(H) = 4, lb2(H) = 6 and the lower bound 6 by the script only
 - Cites: [Theorem 8.29](#res-207), [Proposition 8.25](#res-198), [Proposition A.48](#res-263).
 - Fingerprint `79eb1bbcd225074c`.
@@ -7911,8 +7911,8 @@ is at least $6$, two above $\mathrm{lb}(H)$. Its exact value is open.
 
 <a id="res-208"></a>
 
-- Label `types:lem-survival`; [sections/app-proofs-types.tex:3354–3389](../sections/app-proofs-types.tex#L3354); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3392–3520](../sections/app-proofs-types.tex#L3392).
+- Label `types:lem-survival`; [sections/app-proofs-types.tex:3356–3391](../sections/app-proofs-types.tex#L3356); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3394–3522](../sections/app-proofs-types.tex#L3394).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.43](#res-194), [Lemma A.45](#res-204), [Theorem 8.23](#res-196), [Lemma A.47](#res-206).
 - Cited by: [Lemma A.55](#res-209).
@@ -7959,8 +7959,8 @@ columns, and $S$ and $K$ exchanged.
 
 <a id="res-209"></a>
 
-- Label `types:lem-sealed`; [sections/app-proofs-types.tex:3522–3545](../sections/app-proofs-types.tex#L3522); Section A.7 (Proofs for Section~\ref{sec:types}).
-- Proofs: [sections/app-proofs-types.tex:3548–3589](../sections/app-proofs-types.tex#L3548).
+- Label `types:lem-sealed`; [sections/app-proofs-types.tex:3524–3547](../sections/app-proofs-types.tex#L3524); Section A.7 (Proofs for Section~\ref{sec:types}).
+- Proofs: [sections/app-proofs-types.tex:3550–3591](../sections/app-proofs-types.tex#L3550).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.54](#res-208).
 - Fingerprint `df0ccb983ed27c75`, proofs `57f6b6e389db6af6`.
@@ -8107,9 +8107,9 @@ all of $\mathcal{C}(h, h + 1)$.
 
 ```
 
-### sections/s8-types.tex:1573
+### sections/s8-types.tex:1576
 
-- [sections/s8-types.tex:1573–1591](../sections/s8-types.tex#L1573); Section A (Proofs).
+- [sections/s8-types.tex:1576–1594](../sections/s8-types.tex#L1576); Section A (Proofs).
 - Status: computed, Appendix \ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program; the values for paths and cycles from these exclusions with Propositions types:prop-lower-bound(2) and types:prop-small-relations(2); the value for Y_7 also by hand (Proposition types:prop-assignment-numbers(1))
 - Fingerprint `feee990ca4871b36`.
 
@@ -8135,9 +8135,9 @@ Proposition~\ref{types:prop-small-relations}(2) has the test number $5$,
 as it is the hexagon or contains the path of six pairs.
 ```
 
-### sections/s8-types.tex:1599
+### sections/s8-types.tex:1602
 
-- [sections/s8-types.tex:1599–1606](../sections/s8-types.tex#L1599); Section A (Proofs).
+- [sections/s8-types.tex:1602–1609](../sections/s8-types.tex#L1602); Section A (Proofs).
 - Status: computed, Appendix \ref{app:checks}: assignments.py; the values for Y_7 and the cycles, and lb(E) for the relation of the Fano plane, by hand (Proposition types:prop-assignment-numbers and Remark types:rem-heawood)
 - Fingerprint `6b1ad83b4f82cfcb`.
 
@@ -8152,9 +8152,9 @@ lines of the Fano plane, with $21$ pairs and $\mathrm{lb}(E) = 4$, a
 complete search finds it to be $6 = 2 + \mathrm{cov}(E)$.
 ```
 
-### sections/app-proofs-types.tex:3269
+### sections/app-proofs-types.tex:3271
 
-- [sections/app-proofs-types.tex:3269–3280](../sections/app-proofs-types.tex#L3269); Section A.7 (Proofs for Section~\ref{sec:types}).
+- [sections/app-proofs-types.tex:3271–3282](../sections/app-proofs-types.tex#L3271); Section A.7 (Proofs for Section~\ref{sec:types}).
 - Status: computed, Appendix \ref{app:checks}: assignments.py, exclusion.py, census.py; the assignment number of the relation of nine pairs by the script only
 - Fingerprint `2dee50b1867cdf42`.
 

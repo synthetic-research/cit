@@ -1501,8 +1501,8 @@
    "title": "Rectangle probes",
    "label": "focus:rectangle-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1144,
-   "end_line": 1154,
+   "line": 1143,
+   "end_line": 1153,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1511,8 +1511,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1157,
-     "end_line": 1167
+     "line": 1156,
+     "end_line": 1166
     }
    ],
    "cites": [
@@ -1536,8 +1536,8 @@
    "title": "Pattern probes",
    "label": "focus:pattern-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1169,
-   "end_line": 1177,
+   "line": 1168,
+   "end_line": 1176,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1546,8 +1546,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1180,
-     "end_line": 1194
+     "line": 1179,
+     "end_line": 1193
     }
    ],
    "cites": [
@@ -1573,8 +1573,8 @@
    "title": "The flow order",
    "label": "focus:flow-chain",
    "file": "sections/s4-focus.tex",
-   "line": 1196,
-   "end_line": 1214,
+   "line": 1195,
+   "end_line": 1213,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1631,8 +1631,8 @@
    "title": "Patterns",
    "label": "focus:patterns",
    "file": "sections/s4-focus.tex",
-   "line": 1262,
-   "end_line": 1275,
+   "line": 1261,
+   "end_line": 1274,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1674,8 +1674,8 @@
    "title": "A constant factor",
    "label": "focus:constant-factor",
    "file": "sections/s4-focus.tex",
-   "line": 1298,
-   "end_line": 1310,
+   "line": 1297,
+   "end_line": 1309,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1710,8 +1710,8 @@
    "title": "Rectangular anchors",
    "label": "focus:anchors",
    "file": "sections/s4-focus.tex",
-   "line": 1350,
-   "end_line": 1378,
+   "line": 1349,
+   "end_line": 1377,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1752,8 +1752,8 @@
    "title": "Rectangular cases",
    "label": "focus:rectangular-cases",
    "file": "sections/s4-focus.tex",
-   "line": 1408,
-   "end_line": 1414,
+   "line": 1407,
+   "end_line": 1413,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1762,8 +1762,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1417,
-     "end_line": 1426
+     "line": 1416,
+     "end_line": 1425
     }
    ],
    "cites": [
@@ -1790,8 +1790,8 @@
    "title": "Two flows above",
    "label": "focus:two-flows",
    "file": "sections/s4-focus.tex",
-   "line": 1432,
-   "end_line": 1441,
+   "line": 1431,
+   "end_line": 1440,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1823,8 +1823,8 @@
    "title": "One unanchored flow",
    "label": "focus:one-unanchored",
    "file": "sections/s4-focus.tex",
-   "line": 1483,
-   "end_line": 1492,
+   "line": 1482,
+   "end_line": 1491,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1860,8 +1860,8 @@
    "title": "A half-ground pair",
    "label": "focus:half-ground",
    "file": "sections/s4-focus.tex",
-   "line": 1502,
-   "end_line": 1520,
+   "line": 1501,
+   "end_line": 1519,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1898,8 +1898,8 @@
    "title": "A linear bound",
    "label": "focus:linear-bound",
    "file": "sections/s4-focus.tex",
-   "line": 1531,
-   "end_line": 1553,
+   "line": 1530,
+   "end_line": 1552,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1939,8 +1939,8 @@
    "title": "The least constant",
    "label": "focus:least-constant",
    "file": "sections/s4-focus.tex",
-   "line": 1575,
-   "end_line": 1593,
+   "line": 1574,
+   "end_line": 1592,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1978,8 +1978,8 @@
    "title": "Overloaded pairs",
    "label": "focus:overloaded",
    "file": "sections/s4-focus.tex",
-   "line": 1633,
-   "end_line": 1682,
+   "line": 1632,
+   "end_line": 1681,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2051,8 +2051,8 @@
    "title": "Scaled tests",
    "label": "focus:scaled",
    "file": "sections/s4-focus.tex",
-   "line": 1736,
-   "end_line": 1750,
+   "line": 1735,
+   "end_line": 1749,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2086,8 +2086,8 @@
    "title": "Rational tests",
    "label": "focus:rational-tests",
    "file": "sections/s4-focus.tex",
-   "line": 1772,
-   "end_line": 1786,
+   "line": 1771,
+   "end_line": 1785,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2116,8 +2116,8 @@
    "title": "Special cases",
    "label": "focus:flow-special",
    "file": "sections/s4-focus.tex",
-   "line": 1811,
-   "end_line": 1831,
+   "line": 1810,
+   "end_line": 1830,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2153,8 +2153,8 @@
    "title": "A tape test",
    "label": "focus:tape",
    "file": "sections/s4-focus.tex",
-   "line": 1860,
-   "end_line": 1884,
+   "line": 1859,
+   "end_line": 1883,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2192,8 +2192,8 @@
    "title": "Segments",
    "label": "focus:segments",
    "file": "sections/s4-focus.tex",
-   "line": 1980,
-   "end_line": 2009,
+   "line": 1979,
+   "end_line": 2008,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2228,8 +2228,8 @@
    "title": "Two sides",
    "label": "focus:two-sided",
    "file": "sections/s4-focus.tex",
-   "line": 2042,
-   "end_line": 2054,
+   "line": 2041,
+   "end_line": 2053,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2260,8 +2260,8 @@
    "title": "Transport on both sides",
    "label": "focus:sandwich",
    "file": "sections/s4-focus.tex",
-   "line": 2067,
-   "end_line": 2072,
+   "line": 2066,
+   "end_line": 2071,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2270,8 +2270,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2075,
-     "end_line": 2083
+     "line": 2074,
+     "end_line": 2082
     },
     {
      "file": "sections/app-proofs-focus.tex",
@@ -2302,8 +2302,8 @@
    "title": "Pairs through other flows",
    "label": "focus:other-flows",
    "file": "sections/s4-focus.tex",
-   "line": 2085,
-   "end_line": 2141,
+   "line": 2084,
+   "end_line": 2140,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2337,8 +2337,8 @@
    "title": "Bulk tests",
    "label": "focus:bulk",
    "file": "sections/s4-focus.tex",
-   "line": 2182,
-   "end_line": 2218,
+   "line": 2181,
+   "end_line": 2217,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2375,8 +2375,8 @@
    "title": "Few slots",
    "label": "focus:few-slots",
    "file": "sections/s4-focus.tex",
-   "line": 2250,
-   "end_line": 2274,
+   "line": 2249,
+   "end_line": 2273,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2385,8 +2385,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2277,
-     "end_line": 2313
+     "line": 2276,
+     "end_line": 2312
     }
    ],
    "cites": [
@@ -2413,8 +2413,8 @@
    "title": "One clause",
    "label": "focus:one-clause",
    "file": "sections/s4-focus.tex",
-   "line": 2345,
-   "end_line": 2361,
+   "line": 2344,
+   "end_line": 2360,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2449,8 +2449,8 @@
    "title": "Two diagonal flows",
    "label": "focus:diagonal",
    "file": "sections/s4-focus.tex",
-   "line": 2404,
-   "end_line": 2520,
+   "line": 2403,
+   "end_line": 2519,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2559,8 +2559,8 @@
    "title": "Counting the clashes",
    "label": "focus:clash-count",
    "file": "sections/s4-focus.tex",
-   "line": 2647,
-   "end_line": 2656,
+   "line": 2646,
+   "end_line": 2655,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2594,8 +2594,8 @@
    "title": "Reaching $K_<$",
    "label": "focus:reach-below",
    "file": "sections/s4-focus.tex",
-   "line": 2772,
-   "end_line": 2797,
+   "line": 2771,
+   "end_line": 2796,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2632,8 +2632,8 @@
    "title": "The least constant below $g$",
    "label": "focus:least-below",
    "file": "sections/s4-focus.tex",
-   "line": 2800,
-   "end_line": 2811,
+   "line": 2799,
+   "end_line": 2810,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2667,8 +2667,8 @@
    "title": "Permuted symbols",
    "label": "focus:permuted",
    "file": "sections/s4-focus.tex",
-   "line": 2828,
-   "end_line": 2858,
+   "line": 2827,
+   "end_line": 2857,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2703,8 +2703,8 @@
    "title": "Separation problems",
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
-   "line": 2893,
-   "end_line": 2915,
+   "line": 2892,
+   "end_line": 2914,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2739,8 +2739,8 @@
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 2918,
-   "end_line": 2957,
+   "line": 2917,
+   "end_line": 2956,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2774,8 +2774,8 @@
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 2990,
-   "end_line": 3041,
+   "line": 2989,
+   "end_line": 3040,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2809,8 +2809,8 @@
    "title": "Heights with fixed variables",
    "label": "focus:sep-heights",
    "file": "sections/s4-focus.tex",
-   "line": 3068,
-   "end_line": 3090,
+   "line": 3067,
+   "end_line": 3089,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2842,8 +2842,8 @@
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 3129,
-   "end_line": 3139,
+   "line": 3128,
+   "end_line": 3138,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2874,8 +2874,8 @@
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3158,
-   "end_line": 3167,
+   "line": 3157,
+   "end_line": 3166,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -2898,8 +2898,8 @@
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3174,
-   "end_line": 3196,
+   "line": 3173,
+   "end_line": 3195,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2908,8 +2908,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3205,
-     "end_line": 3218
+     "line": 3204,
+     "end_line": 3217
     }
    ],
    "cites": [
@@ -2935,8 +2935,8 @@
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 3222,
-   "end_line": 3230,
+   "line": 3221,
+   "end_line": 3229,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2945,8 +2945,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3236,
-     "end_line": 3249
+     "line": 3235,
+     "end_line": 3248
     }
    ],
    "cites": [
@@ -2969,8 +2969,8 @@
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 3262,
-   "end_line": 3284,
+   "line": 3261,
+   "end_line": 3283,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -2979,8 +2979,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3294,
-     "end_line": 3305
+     "line": 3293,
+     "end_line": 3304
     }
    ],
    "cites": [
@@ -7077,8 +7077,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 241,
-     "end_line": 946
+     "line": 242,
+     "end_line": 948
     }
    ],
    "cites": [
@@ -7097,7 +7097,7 @@
     "types:prop-dual-atoms"
    ],
    "fingerprint": "b032b56fc2fa6eb8",
-   "proof_fingerprint": "2d852b031e018f5b",
+   "proof_fingerprint": "136112c9b3c2c3bc",
    "statement": "Work as in Theorem~\\ref{thm:infinite-bases}, and let $R$ and $S$ be\ndisjoint interfaces.\n\\begin{enumerate}\n\\item At $\\Fset$, let $U$ and $V$ be closed predicates on the points of\n  $R$ and of $S$ with finite test numbers $m$ and $n$. Then\n  \\begin{leftdisplay}\n  \\tn_{\\Fset}(U \\tp V) &\\le mn + m + n,\n  \\end{leftdisplay}\n  and for all $m, n \\ge 1$, with $R = \\{\\sy a\\}$ and $S = \\{\\sy b\\}$,\n  both with the sign $+$, some such $U$ and $V$ have $\\tn_{\\Fset}(U \\tp\n  V) = mn + m + n$. So the finitely presented \\tgt\\ types form a full\n  subcategory of $\\Tight$ that contains the units and is closed under the\n  tensor, the dual and the par; it is $*$-autonomous, with the structure\n  of $\\Tight$.\n\\item At each of $\\Ffin$, $\\FGoI$, $\\Fone$ and $\\Fe$, there are finitely\n  presented \\tgt\\ types $\\ival{U}{U}$ on $\\{\\sy a\\}$ and $\\ival{V}{V}$ on\n  $\\{\\sy b\\}$, with $\\sy a \\ne \\sy b$, both with the sign $+$, such that\n  $U \\tp V$ is not finitely based. At each of these foci, both types have\n  points with literals; at $\\Fone$ and $\\Fe$, every point of either type\n  has one.\n\\end{enumerate}",
    "checks": []
   },
@@ -7185,8 +7185,8 @@
    "title": "Dual atoms",
    "label": "types:prop-dual-atoms",
    "file": "sections/s8-types.tex",
-   "line": 696,
-   "end_line": 704,
+   "line": 697,
+   "end_line": 705,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -7195,8 +7195,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 948,
-     "end_line": 1056
+     "line": 950,
+     "end_line": 1058
     }
    ],
    "cites": [
@@ -7223,8 +7223,8 @@
    "title": "Dual atoms with units",
    "label": "types:prop-units",
    "file": "sections/s8-types.tex",
-   "line": 748,
-   "end_line": 757,
+   "line": 751,
+   "end_line": 760,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -7233,8 +7233,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1058,
-     "end_line": 1160
+     "line": 1060,
+     "end_line": 1162
     }
    ],
    "cites": [
@@ -7259,8 +7259,8 @@
    "title": "Sums of points",
    "label": "types:lem-sums",
    "file": "sections/s8-types.tex",
-   "line": 768,
-   "end_line": 781,
+   "line": 771,
+   "end_line": 784,
    "section": "8.4",
    "section_title": "Finite presentations under tensor",
    "status_class": "by hand",
@@ -7269,8 +7269,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 784,
-     "end_line": 800
+     "line": 787,
+     "end_line": 803
     }
    ],
    "cites": [],
@@ -7289,8 +7289,8 @@
    "title": "The order at $\\Fset$",
    "label": "types:order-fset",
    "file": "sections/s8-types.tex",
-   "line": 843,
-   "end_line": 862,
+   "line": 846,
+   "end_line": 865,
    "section": "8.5",
    "section_title": "The order at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7299,8 +7299,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1162,
-     "end_line": 1203
+     "line": 1164,
+     "end_line": 1205
     }
    ],
    "cites": [
@@ -7329,8 +7329,8 @@
    "title": "Pairwise families",
    "label": "types:lem-pairwise",
    "file": "sections/s8-types.tex",
-   "line": 904,
-   "end_line": 911,
+   "line": 907,
+   "end_line": 914,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7339,8 +7339,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 914,
-     "end_line": 928
+     "line": 917,
+     "end_line": 931
     }
    ],
    "cites": [
@@ -7365,8 +7365,8 @@
    "title": "Test bases at $\\Fset$",
    "label": "types:thm-bases-fset",
    "file": "sections/s8-types.tex",
-   "line": 930,
-   "end_line": 950,
+   "line": 933,
+   "end_line": 953,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7375,13 +7375,13 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 953,
-     "end_line": 963
+     "line": 956,
+     "end_line": 966
     },
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1205,
-     "end_line": 1296
+     "line": 1207,
+     "end_line": 1298
     }
    ],
    "cites": [
@@ -7410,8 +7410,8 @@
    "title": "The point $v_2$ at $\\Ffin$",
    "label": "types:rem-v2-fin",
    "file": "sections/s8-types.tex",
-   "line": 978,
-   "end_line": 1001,
+   "line": 981,
+   "end_line": 1004,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7438,8 +7438,8 @@
    "title": "The graph of a point",
    "label": "types:def-graph",
    "file": "sections/s8-types.tex",
-   "line": 1014,
-   "end_line": 1043,
+   "line": 1017,
+   "end_line": 1046,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "none",
@@ -7462,8 +7462,8 @@
    "title": "Finite bases with a weight at $\\emptyconf$",
    "label": "types:thm-weight-at-empty",
    "file": "sections/s8-types.tex",
-   "line": 1045,
-   "end_line": 1058,
+   "line": 1048,
+   "end_line": 1061,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7488,8 +7488,8 @@
    "title": "Reading condition~(F)",
    "label": "types:prop-condition-f",
    "file": "sections/s8-types.tex",
-   "line": 1080,
-   "end_line": 1102,
+   "line": 1083,
+   "end_line": 1105,
    "section": "8.6",
    "section_title": "Test bases at \\texorpdfstring{$\\Fset$}{F\\_set}",
    "status_class": "by hand",
@@ -7512,8 +7512,8 @@
    "title": "Scalars and the weight $1$",
    "label": "types:prop-exact-foci",
    "file": "sections/s8-types.tex",
-   "line": 1146,
-   "end_line": 1167,
+   "line": 1149,
+   "end_line": 1170,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7536,8 +7536,8 @@
    "title": "Pairing",
    "label": "types:lem-pairing",
    "file": "sections/s8-types.tex",
-   "line": 1195,
-   "end_line": 1204,
+   "line": 1198,
+   "end_line": 1207,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7563,8 +7563,8 @@
    "title": "Test bases at $\\Ffin$ and $\\FGoI$",
    "label": "types:thm-bases-fin",
    "file": "sections/s8-types.tex",
-   "line": 1229,
-   "end_line": 1265,
+   "line": 1232,
+   "end_line": 1268,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7601,8 +7601,8 @@
    "title": "Joint criticality",
    "label": "types:thm-joint-critical",
    "file": "sections/s8-types.tex",
-   "line": 1307,
-   "end_line": 1311,
+   "line": 1310,
+   "end_line": 1314,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7630,8 +7630,8 @@
    "title": "Feasible sets",
    "label": "types:cor-feasible",
    "file": "sections/s8-types.tex",
-   "line": 1329,
-   "end_line": 1348,
+   "line": 1332,
+   "end_line": 1351,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7657,8 +7657,8 @@
    "title": "Lower bounds",
    "label": "types:prop-lower-bound",
    "file": "sections/s8-types.tex",
-   "line": 1354,
-   "end_line": 1369,
+   "line": 1357,
+   "end_line": 1372,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7686,8 +7686,8 @@
    "title": "Small relations, paths and cycles",
    "label": "types:prop-small-relations",
    "file": "sections/s8-types.tex",
-   "line": 1403,
-   "end_line": 1428,
+   "line": 1406,
+   "end_line": 1431,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7714,8 +7714,8 @@
    "title": "Ferrers relations",
    "label": "types:thm-ferrers",
    "file": "sections/s8-types.tex",
-   "line": 1446,
-   "end_line": 1459,
+   "line": 1449,
+   "end_line": 1462,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7740,8 +7740,8 @@
    "title": "Seven tests",
    "label": "types:prop-seven-tests",
    "file": "sections/s8-types.tex",
-   "line": 1492,
-   "end_line": 1503,
+   "line": 1495,
+   "end_line": 1506,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7766,8 +7766,8 @@
    "title": "The spider",
    "label": "types:thm-spider",
    "file": "sections/s8-types.tex",
-   "line": 1519,
-   "end_line": 1531,
+   "line": 1522,
+   "end_line": 1534,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7794,8 +7794,8 @@
    "title": "Trees have small covers",
    "label": "types:lem-trees",
    "file": "sections/s8-types.tex",
-   "line": 1614,
-   "end_line": 1626,
+   "line": 1617,
+   "end_line": 1629,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7820,8 +7820,8 @@
    "title": "Tests with bounded clauses",
    "label": "types:prop-bounded-clauses",
    "file": "sections/s8-types.tex",
-   "line": 1642,
-   "end_line": 1650,
+   "line": 1645,
+   "end_line": 1653,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7846,8 +7846,8 @@
    "title": "Finite programmes",
    "label": "types:prop-finite-programmes",
    "file": "sections/s8-types.tex",
-   "line": 1653,
-   "end_line": 1662,
+   "line": 1656,
+   "end_line": 1665,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7874,8 +7874,8 @@
    "title": "Test bases at $\\Fone$ and $\\Fe$",
    "label": "types:thm-bases-one",
    "file": "sections/s8-types.tex",
-   "line": 1676,
-   "end_line": 1690,
+   "line": 1679,
+   "end_line": 1693,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7900,8 +7900,8 @@
    "title": "One variable",
    "label": "types:prop-one-variable",
    "file": "sections/s8-types.tex",
-   "line": 1708,
-   "end_line": 1717,
+   "line": 1711,
+   "end_line": 1720,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7910,8 +7910,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1720,
-     "end_line": 1758
+     "line": 1723,
+     "end_line": 1761
     }
    ],
    "cites": [],
@@ -7930,8 +7930,8 @@
    "title": "Infinitely many symbols",
    "label": "types:prop-constants",
    "file": "sections/s8-types.tex",
-   "line": 1784,
-   "end_line": 1788,
+   "line": 1787,
+   "end_line": 1791,
    "section": "8.7",
    "section_title": "Test bases at the other foci",
    "status_class": "by hand",
@@ -7954,8 +7954,8 @@
    "title": "Operations on principal predicates",
    "label": "types:prop-operations",
    "file": "sections/s8-types.tex",
-   "line": 1810,
-   "end_line": 1839,
+   "line": 1813,
+   "end_line": 1842,
    "section": "8.8",
    "section_title": "Operations on principal predicates",
    "status_class": "by hand",
@@ -7964,8 +7964,8 @@
    "proofs": [
     {
      "file": "sections/s8-types.tex",
-     "line": 1842,
-     "end_line": 1866
+     "line": 1845,
+     "end_line": 1869
     }
    ],
    "cites": [
@@ -7990,8 +7990,8 @@
    "title": "Undecidable point equality",
    "label": "types:undecidable-equality",
    "file": "sections/s8-types.tex",
-   "line": 1980,
-   "end_line": 2001,
+   "line": 1983,
+   "end_line": 2004,
    "section": "8.10",
    "section_title": "Undecidable point equality",
    "status_class": "by hand",
@@ -8000,8 +8000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 4180,
-     "end_line": 4241
+     "line": 4182,
+     "end_line": 4243
     }
    ],
    "cites": [],
@@ -9396,8 +9396,8 @@
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",
-   "line": 506,
-   "end_line": 517,
+   "line": 507,
+   "end_line": 518,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9406,8 +9406,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 520,
-     "end_line": 532
+     "line": 521,
+     "end_line": 533
     }
    ],
    "cites": [
@@ -9430,8 +9430,8 @@
    "title": "Propagation",
    "label": "types:lem-propagation",
    "file": "sections/app-proofs-types.tex",
-   "line": 1083,
-   "end_line": 1090,
+   "line": 1085,
+   "end_line": 1092,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9440,8 +9440,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1093,
-     "end_line": 1115
+     "line": 1095,
+     "end_line": 1117
     }
    ],
    "cites": [
@@ -9462,8 +9462,8 @@
    "title": "Covering conditions",
    "label": "types:lem-covering",
    "file": "sections/app-proofs-types.tex",
-   "line": 1313,
-   "end_line": 1334,
+   "line": 1315,
+   "end_line": 1336,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9472,8 +9472,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1337,
-     "end_line": 1411
+     "line": 1339,
+     "end_line": 1413
     }
    ],
    "cites": [
@@ -9497,8 +9497,8 @@
    "title": "Transport cones",
    "label": "types:lem-transport",
    "file": "sections/app-proofs-types.tex",
-   "line": 1413,
-   "end_line": 1438,
+   "line": 1415,
+   "end_line": 1440,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9507,8 +9507,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1441,
-     "end_line": 1502
+     "line": 1443,
+     "end_line": 1504
     }
    ],
    "cites": [],
@@ -9527,8 +9527,8 @@
    "title": "Weights",
    "label": "types:lem-weights",
    "file": "sections/app-proofs-types.tex",
-   "line": 1809,
-   "end_line": 1852,
+   "line": 1811,
+   "end_line": 1854,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9537,8 +9537,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1855,
-     "end_line": 1930
+     "line": 1857,
+     "end_line": 1932
     }
    ],
    "cites": [
@@ -9564,8 +9564,8 @@
    "title": "All pairs",
    "label": "types:lem-all-pairs",
    "file": "sections/app-proofs-types.tex",
-   "line": 1934,
-   "end_line": 1951,
+   "line": 1936,
+   "end_line": 1953,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9574,8 +9574,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 1954,
-     "end_line": 1966
+     "line": 1956,
+     "end_line": 1968
     }
    ],
    "cites": [],
@@ -9597,8 +9597,8 @@
    "title": "Rank one",
    "label": "types:lem-rank-one",
    "file": "sections/app-proofs-types.tex",
-   "line": 2027,
-   "end_line": 2053,
+   "line": 2029,
+   "end_line": 2055,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9607,8 +9607,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2056,
-     "end_line": 2115
+     "line": 2058,
+     "end_line": 2117
     }
    ],
    "cites": [
@@ -9632,8 +9632,8 @@
    "title": "Surgery",
    "label": "types:lem-surgery",
    "file": "sections/app-proofs-types.tex",
-   "line": 2135,
-   "end_line": 2145,
+   "line": 2137,
+   "end_line": 2147,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9642,8 +9642,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2148,
-     "end_line": 2179
+     "line": 2150,
+     "end_line": 2181
     }
    ],
    "cites": [],
@@ -9664,8 +9664,8 @@
    "title": "Hub side",
    "label": "types:lem-hub-side",
    "file": "sections/app-proofs-types.tex",
-   "line": 2181,
-   "end_line": 2206,
+   "line": 2183,
+   "end_line": 2208,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9674,8 +9674,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2209,
-     "end_line": 2271
+     "line": 2211,
+     "end_line": 2273
     }
    ],
    "cites": [
@@ -9700,8 +9700,8 @@
    "title": "Assignments",
    "label": "types:prop-assignments",
    "file": "sections/app-proofs-types.tex",
-   "line": 2472,
-   "end_line": 2493,
+   "line": 2474,
+   "end_line": 2495,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9710,8 +9710,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2496,
-     "end_line": 2533
+     "line": 2498,
+     "end_line": 2535
     }
    ],
    "cites": [
@@ -9739,8 +9739,8 @@
    "title": "Chain bases",
    "label": "types:lem-chain-bases",
    "file": "sections/app-proofs-types.tex",
-   "line": 2561,
-   "end_line": 2579,
+   "line": 2563,
+   "end_line": 2581,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9749,8 +9749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2582,
-     "end_line": 2632
+     "line": 2584,
+     "end_line": 2634
     }
    ],
    "cites": [
@@ -9776,8 +9776,8 @@
    "title": "Line covers",
    "label": "types:lem-line-covers",
    "file": "sections/app-proofs-types.tex",
-   "line": 2634,
-   "end_line": 2641,
+   "line": 2636,
+   "end_line": 2643,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9786,8 +9786,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2644,
-     "end_line": 2675
+     "line": 2646,
+     "end_line": 2677
     }
    ],
    "cites": [
@@ -9809,8 +9809,8 @@
    "title": "Cover numbers",
    "label": "types:lem-cover-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 2947,
-   "end_line": 2973,
+   "line": 2949,
+   "end_line": 2975,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9819,8 +9819,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 2976,
-     "end_line": 3071
+     "line": 2978,
+     "end_line": 3073
     }
    ],
    "cites": [
@@ -9841,8 +9841,8 @@
    "title": "Assignment numbers",
    "label": "types:prop-assignment-numbers",
    "file": "sections/app-proofs-types.tex",
-   "line": 3142,
-   "end_line": 3155,
+   "line": 3144,
+   "end_line": 3157,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9851,8 +9851,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3158,
-     "end_line": 3267
+     "line": 3160,
+     "end_line": 3269
     }
    ],
    "cites": [
@@ -9876,8 +9876,8 @@
    "title": "The Heawood relation",
    "label": "types:rem-heawood",
    "file": "sections/app-proofs-types.tex",
-   "line": 3284,
-   "end_line": 3304,
+   "line": 3286,
+   "end_line": 3306,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9904,8 +9904,8 @@
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
-   "line": 3354,
-   "end_line": 3389,
+   "line": 3356,
+   "end_line": 3391,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9914,8 +9914,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3392,
-     "end_line": 3520
+     "line": 3394,
+     "end_line": 3522
     }
    ],
    "cites": [
@@ -9941,8 +9941,8 @@
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
-   "line": 3522,
-   "end_line": 3545,
+   "line": 3524,
+   "end_line": 3547,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "by hand",
@@ -9951,8 +9951,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-types.tex",
-     "line": 3548,
-     "end_line": 3589
+     "line": 3550,
+     "end_line": 3591
     }
    ],
    "cites": [
@@ -10041,8 +10041,8 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1573,
-   "end_line": 1591,
+   "line": 1576,
+   "end_line": 1594,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
@@ -10053,8 +10053,8 @@
   },
   {
    "file": "sections/s8-types.tex",
-   "line": 1599,
-   "end_line": 1606,
+   "line": 1602,
+   "end_line": 1609,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
@@ -10065,8 +10065,8 @@
   },
   {
    "file": "sections/app-proofs-types.tex",
-   "line": 3269,
-   "end_line": 3280,
+   "line": 3271,
+   "end_line": 3282,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:types}",
    "status_class": "other",

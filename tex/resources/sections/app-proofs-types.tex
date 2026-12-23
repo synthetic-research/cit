@@ -184,8 +184,9 @@ $Z$, the tests $z \circ f$, for $z$ in a test basis of $Z$, form a test
 basis of $X$, and $\tn_\foc(X) \le \tn_\foc(Z)$.
 
 (1) Let $f := \mathrm{id}_R \otimes p$, which sends $u$ to $u + p$
-(\compIII, Theorem ``A compact closed category'', and~(X3)). If $X(u)$, then $u + p$
-satisfies $X + Y$, and so $X \tp Y = \cl(X + Y)$. If not, some test $z$
+(\compIII, Theorem ``A compact closed category'', and~(X3)). If $X(u)$,
+then $u + p$ satisfies $X + Y$, and so it satisfies $X \tp Y = \cl(X +
+Y)$. If not, some test $z$
 with $\pol(X)(z)$ fails $u$, as $X = \pol(\pol(X))$. It meets a sum $u' +
 q$, with $X(u')$ and $Y(q)$, in $z \circ u' + \lfree(q)$, which is
 accepted, as $q$ is absorbed; so $z$ satisfies $\pol(X + Y) = \pol(X \tp
@@ -831,14 +832,15 @@ argument other than $c$, and linked literal by literal to the clause of
 $y_\infty$ with the same arguments in the same order, it gives a class of
 the weight $\infty$. At $\Fe$ a marked clause of this kind would leave a
 residual other than $\emptyconf$ against $y_\mu$; at $\Fone$ we erase.
-Let $W_m$ be the total weight of the clauses $[\sy b^+(c)^m]$ of $u$, or
-of its erasure. Against $y_\mu$, the classes with literals are one such
-clause with an instance of $[\sy b^-(c)]$ at each of its $m$ literals,
-with trivial groups, so the reading is $\frac34 - \mu + \frac14 + \sum_m
-W_m \mu^m$. It is $1$ at $\mu_1$ and at $\mu_2$, so $g(\mu) := \sum_m W_m
-\mu^{m-1}$ takes the value $1$ twice; as $g$ is strictly increasing on
-$(0, \frac34]$ when some $W_m$ with $m \ge 2$ is positive, $W_m = 0$ for
-$m \ge 2$ and $W_1 = 1$. So $u = q$ at $\Fe$, and the erasure of $u$ is
+Let $\omega_m$ be the total weight of the clauses $[\sy b^+(c)^m]$ of $u$,
+or of its erasure. Against $y_\mu$, the classes with literals are one
+such clause with an instance of $[\sy b^-(c)]$ at each of its $m$
+literals, with trivial groups, so the reading is $\frac34 - \mu + \frac14
++ \sum_m \omega_m \mu^m$. It is $1$ at $\mu_1$ and at $\mu_2$, so $g(\mu)
+:= \sum_m \omega_m \mu^{m-1}$ takes the value $1$ twice; as $g$ is
+strictly increasing on $(0, \frac34]$ when some $\omega_m$ with $m \ge 2$
+is positive, $\omega_m = 0$ for $m \ge 2$ and $\omega_1 = 1$. So $u = q$
+at $\Fe$, and the erasure of $u$ is
 $q$ at $\Fone$; every such point passes every test that $q$ passes, by
 Lemma~\ref{lem:erasure}(3). So $V'$ is the polar of the four tests,
 $\ival{V'}{V'}$ is finitely presented, and every point of $V'$ has a
@@ -3927,7 +3929,7 @@ of $E$: the others do not occur in $v$, and dropping them changes neither
 $v$ nor $\cl_{\Fone}\eqto{v}$, and does not raise $\min(m, n)$. Let the
 components of $E$ have the sets $E_k$ of pairs, the rows
 $I_k$ and the columns $J_k$, and let $W_k := \sum_{(i, j) \in E_k}
-w_{ij}$. Let $\Lambda_\pm$ be the halves of
+w_{ij}$. Let $\Lambda_\pm$ be the halves defined before
 Lemma~\ref{types:lem-chain-bases}; let $\varphi > 0$ with
 $\varphi W_k < 1$ for every $k$ and $P := -\sum_k \log(1 - \varphi W_k) <
 1 - s$; let $m \le n$, the other case being the same with columns, $n_i
