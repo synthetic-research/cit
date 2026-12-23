@@ -595,3 +595,15 @@ label = "cor:contraction-normal-ci"
 
 [ALG-223]
 label = "prop:contraction-one-atom"
+
+[ALG-224]
+label = "thm:contraction-rank-two"
+
+[ALG-225]
+label = "cor:contraction-rank-two-faces"
+
+[ALG-226]
+label = "lem:contraction-disjoint-supports"
+
+[ALG-227]
+label = "lem:contraction-rank-two-basis"

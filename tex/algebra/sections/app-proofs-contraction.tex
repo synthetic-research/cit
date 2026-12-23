@@ -1507,6 +1507,264 @@ $H_S$ is finitely generated and normal, they agree on every $H_S$ that is
 a complete intersection.
 \end{proof}
 
+The proof of Theorem~\ref{thm:contraction-rank-two} rests on two lemmas.
+
+\begin{lemma}[Disjoint supports]\label{lem:contraction-disjoint-supports}
+Let $H$ be a finitely generated submonoid of $\mathbb N^V$, and let
+$r \in H$ have at least two decompositions, any two of which have
+disjoint supports. Then $r$ is a minimal Betti degree, and $m_r + 1$ is
+its number of decompositions.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As $0$ has only the decomposition $0$, $r \ne 0$, and the decompositions
+of $r$ are nonzero; no two different ones share an element of $B$, so the
+classes of the equivalence that adjacency generates are single
+decompositions, and $m_r + 1 \ge 2$ is their number: $r$ is a Betti
+degree. If a Betti degree $r' \ne r$ had $r - r' \in H$, two different
+decompositions $\gamma_1$ and $\gamma_2$ of $r'$ and a decomposition
+$\delta \ne 0$ of $r - r' \ne 0$ would give two different decompositions
+$\gamma_1 + \delta$ and $\gamma_2 + \delta$ of $r$ that share the
+elements of the support of $\delta$.
+\end{proof}
+
+\begin{lemma}[Rank two]\label{lem:contraction-rank-two-basis}
+Let $H$ be a finitely generated submonoid of $\mathbb N^V$ that is normal
+and of rank $2$, and $G$ the group that it generates. Then $B$ can be
+numbered as $v_0, \dots, v_e$ so that $v_k$ is a positive real
+combination of $v_j$ and $v_l$ whenever $j < k < l$. In every such
+numbering, $e \ge 1$, each pair $v_{k-1}, v_k$ is a basis of $G$, and
+$v_{k-1} + v_{k+1} = a_k v_k$ for $0 < k < e$, with integers $a_k \ge 2$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{The cone.} Let $W$ be the plane that $H$ spans, and $C \subseteq W$
+the cone of the nonnegative real combinations of the finitely many
+generators of $H$. It spans $W$ and contains no line, as
+$H \subseteq \mathbb N^V$; so it has two edges, half-lines that contain
+generators of $H$. Let $u$ and $u'$ be the elements of $G$ on them that
+are not proper multiples of other elements of $G$, so that the elements
+of $G$ on the edges are the multiples of $u$ and of $u'$, and $C$ is the
+set of the $su + tu'$ with $s, t \ge 0$; for such a point $c \ne 0$, let
+$\theta(c) := t/(s + t)$. When $\theta(c) < \theta(c'')$, the positive
+combinations of $c$ and $c''$ are the points $c' \ne 0$ of $C$ with
+$\theta(c) < \theta(c') < \theta(c'')$. Fix a basis of $G$, and let
+$\det(c, c')$ be the determinant of the coordinates of $c, c' \in W$ in
+it; for $c' = s'u + t'u'$ it is $(st' - ts') \det(u, u')$, which has the
+sign of $\det(u, u')$ when $\theta(c) < \theta(c')$. As in the proof of
+Corollary~\ref{cor:contraction-normal-ci}, $H = G \cap C$, by normality.
+
+\emph{The convex hull.} Let $P$ be the convex hull of
+$H \setminus \{0\}$. For $y \in P$, $h \in H$ and an integer $n \ge 0$,
+$y + nh \in P$, as adding $nh$ to the points of a convex combination
+keeps them in $H \setminus \{0\}$; so $y + th \in P$ for real $t \ge 0$,
+and $P + C \subseteq P$. As each element of $H \setminus \{0\}$ is an
+element of $B$ plus an element of $H$, $P$ is the sum of $C$ and of the
+convex hull of the finite set $B$, which lies in every set of generators
+of $H$. So $P$ is closed, and each extreme point $y$ of $P$ lies in $B$:
+if $y = x + c$ with $x$ in the convex hull of $B$ and $c \in C$, then $y$
+is the midpoint of $x + c/2$ and $x + 3c/2$, both in $P$, so $c = 0$, and
+an extreme point of the convex hull of $B$ lies in $B$. The sum of the
+coordinates is at least $1$ on $H \setminus \{0\}$, hence on $P$, so
+$0 \notin P$; and as $P \subseteq C$ and $H = G \cap C$, the elements of
+$G$ in $P$ are those of $H \setminus \{0\}$.
+
+\emph{First points.} A point $c \ne 0$ of $C$ is a positive combination
+$\sum_i t_i h_i$ of generators of $H$, so $c / \sum_i t_i \in P$. So the
+half-line through $c$ meets $P$ in a closed half-line
+$\{\lambda c : \lambda \ge \lambda_c\}$, with $\lambda_c > 0$; call
+$\lambda_c c$ its \emph{first point}. On the edge through $u$, the points
+of $P$ are the $tu$ with $t \ge 1$: a convex combination of points of $C$
+that lies on an edge of $C$ has all its points with a positive
+coefficient on that edge, and the elements of $H$ on it are the multiples
+of $u$. So $u$ is a first point, and so is $u'$. As $P$ contains the
+segment from $u$ to $u'$, which every half-line in $C$ meets, the first
+points lie in the triangle with the vertices $0$, $u$ and $u'$, and
+finitely many of them lie in $G$; let $p_0 = u, p_1, \dots, p_d = u'$ be
+these, in increasing order of $\theta$.
+
+\emph{Consecutive first points.} Let $p := p_{k-1}$ and $p' := p_k$, let
+$\psi$ be the linear form on $W$ with $\psi(p) = \psi(p') = 1$, and $T$
+the triangle with the vertices $0$, $p$ and $p'$, the set of the
+$sp + tp'$ with $s, t \ge 0$ and $s + t \le 1$. Then $\psi \ge 1$ on
+$P \cap T$. Otherwise $\psi$ attains, on the compact convex set
+$P \cap T$, a minimum below $1$ at an extreme point $y$ of $P \cap T$.
+This $y$ is neither on the half-line through $p$ nor on that through
+$p'$, as $p$ and $p'$ are first points, and $\psi(y) < 1$; so the points
+of $W$ near $y$ lie in $T$, and $y$ is an extreme point of $P$, hence an
+element of $B$. It is a first point: otherwise $\lambda_y < 1$, and $y$
+is the midpoint of $(1 - \delta) y$ and $(1 + \delta) y$, both in $P$ for
+a small $\delta > 0$. As $\theta(p) < \theta(y) < \theta(p')$, this
+contradicts the choice of $p$ and $p'$. So the points of $P$ in $T$ are
+those of the segment from $p$ to $p'$, each a first point, as the points
+of $T$ before it on its half-line have $\psi < 1$; and the only elements
+of $G$ in $T$ are $0$, $p$ and $p'$.
+
+\emph{Bases.} So $p$ and $p'$ form a basis of $G$. Every element of $G$
+is $\sigma p + \tau p'$ with real $\sigma$ and $\tau$, as $p$ and $p'$
+span $W$, and subtracting $\lfloor\sigma\rfloor p + \lfloor\tau\rfloor p'$
+leaves an element $q = sp + tp'$ of $G$ with $0 \le s, t < 1$. If
+$q \ne 0$, then $q$, when $s + t \le 1$, or
+$p + p' - q = (1 - s)p + (1 - t)p'$, when $s + t > 1$, is an element of
+$G$ in $T$ other than $0$, $p$ and $p'$. So $q = 0$, and $\sigma$ and
+$\tau$ are integers.
+
+\emph{The Hilbert basis.} The half-lines through $p_0, \dots, p_d$ cut
+$C$ into the sectors of the points $c$ with
+$\theta(p_{k-1}) \le \theta(c) \le \theta(p_k)$, together with $0$, and
+an element of $H$ in such a sector is $sp_{k-1} + tp_k$ with integers $s$
+and $t$, which are nonnegative, as it lies in the sector. So an element
+of $B$, which is not a sum of two nonzero elements of $H$, has
+$s + t = 1$, and is some $p_k$. Conversely, each $p_k$ is in $B$: if
+$p_k = y + z$ with $y, z \in H \setminus \{0\}$, then
+$p_k / 2 = (y + z)/2 \in P$, against $\lambda_{p_k} = 1$. So
+$B = \{p_0, \dots, p_d\}$, numbered so that $p_k$ is a positive
+combination of $p_j$ and $p_l$ whenever $j < k < l$; and a numbering
+$v_0, \dots, v_e$ of $B$ with this property follows the order of $\theta$
+or its reverse, as otherwise some $v_k$ with $j < k < l$ would have
+$\theta(v_k)$ outside the interval between $\theta(v_j)$ and
+$\theta(v_l)$. Then $e = d \ge 1$, as $u \ne u'$, and each pair
+$v_{k-1}, v_k$ is a basis of $G$, by the last paragraph.
+
+\emph{The relations.} Let $0 < k < e$. As consecutive elements follow the
+order of $\theta$ in the same direction, $\det(v_{k-1}, v_k)$ and
+$\det(v_k, v_{k+1})$ have the same sign, and both are $\pm 1$, as the
+pairs are bases of $G$; so they are equal. Writing
+$v_{k+1} = xv_{k-1} + yv_k$ with integers $x$ and $y$,
+$\det(v_k, v_{k+1}) = -x \det(v_{k-1}, v_k)$, so $x = -1$, and
+$v_{k-1} + v_{k+1} = a_k v_k$ with $a_k := y$. Then
+$(a_k/2) v_k = (v_{k-1} + v_{k+1})/2$ lies in $P$, on the half-line
+through $v_k$, as $C$ contains no line; so $a_k/2 \ge \lambda_{v_k} = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contraction-rank-two} (Rank two)]
+Let $G$ be the group that $H$ generates. In each case below, either the
+three conditions all hold or none does.
+
+\emph{Rank at most $1$, or $\lvert B\rvert = 2$.} If $H$ has rank $0$,
+then $H = \{0\}$ and $B = \emptyset$. If it has rank $1$, then
+$G = \mathbb Z u$, where we may choose $u$ with $H \subseteq \mathbb N u$,
+as two nonzero elements of $\mathbb N^V$ cannot be positive multiples of
+$u$ and of $-u$; a positive multiple of $u$ lies in $H$, so $u \in H$, by
+normality, and $H = \mathbb N u$, $B = \{u\}$. If $H$ has rank $2$ and
+$\lvert B\rvert = 2$, then $B$ is a basis of $G$, by
+Lemma~\ref{lem:contraction-rank-two-basis}. In these cases $B$ is
+linearly independent and generates $H$, so $H$ is free: the two
+weightings agree at every annotation, by
+Theorem~\ref{thm:contraction-agreement}(1); $I_H = 0$, as distinct
+monomials $x^\mu$ go to distinct monomials $X^{\sum_b \mu(b) b}$, so that
+$H$ is a complete intersection, with $\lvert B\rvert$ minus the rank,
+$0$, binomials; and $\lvert B\rvert$ is the rank of $H$.
+
+\emph{$\lvert B\rvert = 3$.} Number $B$ as $v_0, v_1, v_2$ by
+Lemma~\ref{lem:contraction-rank-two-basis}, with $v_0 + v_2 = a_1 v_1$
+and $a_1 \ge 2$, and let $H'$ be the submonoid generated by $v_0$ and
+$v_2$, which is free, as they are linearly independent. Then $H$ is a
+free extension of $H' \subseteq H$ by $v_1$ and $\beta = (a_1)$:
+$a_1 v_1 = v_0 + v_2 \in H'$; $v_1 \notin H'$, as it is in $B$ and is
+neither $v_0$ nor $v_2$; each element $c_0v_0 + c_1v_1 + c_2v_2$ of $H$
+can be written with $c_1 < a_1$, by replacing $a_1v_1$ by $v_0 + v_2$;
+and in the basis $v_0, v_1$ of $G$, in which $v_2 = -v_0 + a_1 v_1$, the
+element $c_0v_0 + c_2v_2 + \nu v_1$ has the coordinates $c_0 - c_2$ and
+$a_1c_2 + \nu$, which fix $c_2$, $\nu$ and $c_0$ when $0 \le \nu < a_1$.
+So $H$ is an iterated free extension, and the two weightings agree at
+every annotation, by Theorem~\ref{thm:contraction-agreement}(1); by part
+(c) of the proof of Proposition~\ref{prop:contraction-iterated-free},
+with $r_1 = v_0 + v_2$ outside the Hilbert basis of $H'$, $I_H$ is
+generated by the one binomial $x_{v_1}^{a_1} - x_{v_0} x_{v_2}$, and
+$1$ is $\lvert B\rvert$ minus the rank; and $\lvert B\rvert = 3$ is the
+rank plus $1$.
+
+\emph{$\lvert B\rvert \ge 4$.} Take the numbering of the theorem, one of
+Lemma~\ref{lem:contraction-rank-two-basis}, so that $e \ge 3$, and write
+each $g \in G$ as $p(g) v_0 + q(g) v_1$, with integers $p(g)$ and $q(g)$.
+Applying $q$ to $v_{k-1} + v_{k+1} = a_k v_k$ gives $q(v_0) = 0$,
+$q(v_1) = 1$ and
+$q(v_{k+1}) - q(v_k) = (a_k - 2) q(v_k) + q(v_k) - q(v_{k-1})$; so, by
+induction, $q(v_k) \ge 0$ and $q(v_{k+1}) - q(v_k) \ge 1$, and $q$
+increases strictly along $v_0, \dots, v_e$. Further
+$v_2 = -v_0 + a_1 v_1$ and $v_3 = a_2 v_2 - v_1 = -a_2 v_0 + (a_1a_2 - 1)
+v_1$, so that
+\begin{leftdisplay}
+r_1 = a_1 v_1, \qquad r_2 = a_2 v_2, \qquad
+r_3 = (a_1 - 1) v_1 + (a_2 - 1) v_2,
+\end{leftdisplay}
+with $q(r_1) = a_1 < q(r_3) = a_1a_2 - 1 < q(r_2) = a_1a_2$, as
+$a_1(a_2 - 1) \ge 2$; in particular $r_1$, $r_2$ and $r_3$ are distinct.
+A decomposition $\gamma$ of $r_i$ has
+$\sum_k \gamma(v_k) q(v_k) = q(r_i)$ and
+$\sum_k \gamma(v_k) p(v_k) = p(r_i)$, so it uses only the $v_k$ with
+$q(v_k) \le q(r_i)$; write $c_k := \gamma(v_k)$, and $e_k$ for the unit
+vector of $\mathbb N^B$ at $v_k$. The values of $p$ at
+$v_0, v_1, v_2, v_3$ are $1$, $0$, $-1$ and $-a_2$.
+\begin{itemize}
+\item For $r_1$: $c_1 + a_1c_2 = a_1$ and $c_0 - c_2 = 0$, so $c_2 \le 1$,
+  and the decompositions are $a_1 e_1$ and $e_0 + e_2$.
+\item For $r_3$: $c_1 + a_1c_2 + (a_1a_2 - 1)c_3 = a_1a_2 - 1$, so
+  $c_3 \le 1$, and $c_0 - c_2 - a_2c_3 = 1 - a_2$. If $c_3 = 1$, then
+  $c_1 = c_2 = 0$ and $c_0 = 1$; if $c_3 = 0$, then
+  $c_2 = c_0 + a_2 - 1$ and $c_1 = a_1 - 1 - a_1c_0$, so $c_0 = 0$. The
+  decompositions are $e_0 + e_3$ and $(a_1 - 1)e_1 + (a_2 - 1)e_2$.
+\item For $r_2$: as $q(v_4) - q(v_3) \ge q(v_3) - q(v_2) = a_1(a_2 - 1) -
+  1$, with equality only if $a_3 = 2$, the element $v_4$, if there is
+  one, has $q(v_4) \le q(r_2) = q(v_3) + 1$ only if
+  $a_1 = a_2 = a_3 = 2$, and then $q(v_4) = q(r_2)$. It can then be used
+  once, with $v_0$ alone, as the rest has $q = 0$; this gives the
+  decomposition $e_0 + e_4$, as $v_0 + v_4 = v_0 + 2v_3 - v_2 = 2v_2$
+  for these $a_k$. The other decompositions have
+  $c_1 + a_1c_2 + (a_1a_2 - 1)c_3 = a_1a_2$ and
+  $c_0 - c_2 - a_2c_3 = -a_2$, with $c_3 \le 1$, as
+  $2(a_1a_2 - 1) > a_1a_2$. If $c_3 = 1$, then $c_1 = 1$ and
+  $c_0 = c_2 = 0$; if $c_3 = 0$, then $c_0 = c_2 - a_2 \ge 0$ and
+  $c_1 = a_1(a_2 - c_2) \ge 0$, so $c_2 = a_2$ and $c_0 = c_1 = 0$. The
+  decompositions are $a_2 e_2$ and $e_1 + e_3$, and $e_0 + e_4$ when
+  $a_1 = a_2 = a_3 = 2$.
+\end{itemize}
+In each case any two decompositions have disjoint supports, as
+$a_1 - 1$ and $a_2 - 1$ are positive; so $r_1$, $r_2$ and $r_3$ are
+minimal Betti degrees, by Lemma~\ref{lem:contraction-disjoint-supports},
+with $m_{r_1} = m_{r_3} = 1$ and $m_{r_2} \in \{1, 2\}$. Let $h$ be the
+object of the theorem, so that $k_{r_i} = 1$ in (d) of the proof of
+Theorem~\ref{thm:contraction-agreement}(3), and let $\gamma_1 := a_1e_1$,
+$\gamma'_1 := e_0 + e_2$, $\gamma_2 := a_2e_2$, $\gamma'_2 := e_1 + e_3$,
+$\gamma''_2 := e_0 + e_4$ when it is a decomposition of $r_2$,
+$\gamma_3 := e_0 + e_3$ and $\gamma'_3 := (a_1 - 1)e_1 + (a_2 - 1)e_2$.
+Their coefficients at $e_0$, $e_3$ and $e_4$ are $(0, 0, 0)$,
+$(1, 0, 0)$, $(0, 0, 0)$, $(0, 1, 0)$, $(1, 0, 1)$, $(1, 1, 0)$ and
+$(0, 0, 0)$. Adding them shows that the sums of a decomposition of $r_i$
+and one of $r_{i'}$, for fixed $i \ne i'$, are pairwise different, and so
+are the sums of one decomposition of each of $r_1$, $r_2$ and $r_3$,
+except that
+\begin{leftdisplay}
+\gamma_1 + \gamma_2 + \gamma_3 = e_0 + a_1 e_1 + a_2 e_2 + e_3 =
+\gamma'_1 + \gamma'_2 + \gamma'_3.
+\end{leftdisplay}
+So $\pi_j$ is injective for every $j \le (1, 1, 1)$ other than
+$(1, 1, 1)$, and $\pi_{(1, 1, 1)}$ has exactly one collision; by (d),
+$\sum_{g \ge h} w(g) = 1 - 1 = 0$. Hence the weightings do not agree at
+$r_1 + r_2 + r_3$; $H$ is not a complete intersection, by
+Corollary~\ref{cor:contraction-normal-ci}; and $\lvert B\rvert \ge 4$
+exceeds the rank plus $1$: none of the three conditions holds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:contraction-rank-two-faces} (Faces of rank two)]
+An element of $F$ is a sum of elements of $B$, each in $F$, as $F$ is a
+face; so $F$ is generated by $B \cap F$, and $B \cap F$ is its Hilbert
+basis, since a sum in $F$ of two nonzero elements of $H$ has both in
+$F$. And $F$ is normal: if an element $g$ of the group that $F$ generates
+has a positive multiple $ng$ in $F$, then $g \in H$, as $H$ is normal,
+and $g \in F$, as $ng = g + (n - 1)g$ with $g, (n - 1)g \in H$. So, by
+Theorem~\ref{thm:contraction-rank-two} for $F$, the two weightings do not
+agree on $F$ at an annotation $\rho$ with one atom whose column lies in
+$F$; and $\operatorname{Fact}(F, \rho) = \operatorname{Fact}(H, \rho)$,
+by Theorem~\ref{thm:contraction-agreement}(2), with the same weightings.
+A normal complete intersection agrees at every annotation, by
+Corollary~\ref{cor:contraction-normal-ci}, so its faces of rank $2$
+contain at most three elements of $B$.
+\end{proof}
+
 For the complete intersection after
 Theorem~\ref{thm:contraction-agreement}, let $H \subseteq \mathbb N$ be
 generated by $10$, $14$, $15$ and $21$, and $I$ the ideal generated by the
