@@ -1746,7 +1746,7 @@
     "rem:contraction-summands"
    ],
    "fingerprint": "c5c56c5df861aadf",
-   "proof_fingerprint": "c9dc13e212e64ffc",
+   "proof_fingerprint": "ea14f9ccd8e8e50e",
    "statement": "Let the ranked signature have an associative and commutative binary\nsymbol $+$ and otherwise infinitely many constants, with or without a\nunit, a constant $\\sy o$ with $x + \\sy o = x$, and with or without\nidempotency, $x + x = x$. No finite combination $R$ of unifiers of\n$x + y \\eqd u + v$ on $V := \\{x, y, u, v\\}$ has $\\chi_R$ equal to the\nindicator function of $\\Sol^V(x + y \\eqd u + v)$. So none of these four\ntheories has property~\\textup{(F)}, and modulo none of them does a\ncontraction by unifiers satisfy \\textup{(C3)}, \\textup{(C4)},\n\\textup{(H1)} and \\textup{(H2)}.",
    "checks": []
   },

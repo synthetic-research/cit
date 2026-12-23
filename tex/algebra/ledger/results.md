@@ -1860,7 +1860,7 @@ every $n \ge m$.
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.34](#alg-192).
 - Cited by: [Remark 3.44](#alg-202).
-- Fingerprint `c5c56c5df861aadf`, proofs `c9dc13e212e64ffc`.
+- Fingerprint `c5c56c5df861aadf`, proofs `ea14f9ccd8e8e50e`.
 
 ```latex
 Let the ranked signature have an associative and commutative binary
