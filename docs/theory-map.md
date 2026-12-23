@@ -458,7 +458,7 @@ flowchart LR
 - **Paper II already states both matrix formulas of #674** for its series of edges (II Thm 7.4, ALG-099) [paper]:
   - S_A = −log det(1 − Ω_AA)·[ ] + Σ Ω^∂ [λ⁻, λ′⁺];
   - Ω^∂ = Ω_∂∂ + Ω_∂A(1 − Ω_AA)⁻¹Ω_A∂.
-- **The transfer.** Send a counter rule to the edge between its control states, with coefficient w·x^charge·z^degree, over K(x₁, …, x_d). This gives a series of edges in the sense of II Def 7.3, since II asks only for a field of characteristic 0.
+- **The transfer.** Send a counter rule to the edge between its control states, with coefficient w·x^charge·z^degree, over K(x₁, …, x_d). This gives a series of edges in the sense of II Def 7.5, since II asks only for a field of characteristic 0.
 - **Three levels:**
 
   | Level | Object | Keeps | Loses |
