@@ -1648,9 +1648,11 @@ of $S$.
 \begin{theorem}[Agreement]\label{thm:contraction-agreement}
 Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
 \begin{enumerate}
-\item If $H$ is a free extension of $H'$, and the two weightings agree at
-  every annotation for $H'$, they agree at every annotation for $H$. So
-  they agree at every annotation when $H$ is an iterated free extension.
+\item If $H$ is a free extension of $H'$, the two weightings agree at
+  every annotation for $H$ exactly when they agree at every annotation for
+  $H'$; and at an annotation at which they do not agree for $H'$, they do
+  not agree for $H$ either. So they agree at every annotation when $H$ is
+  an iterated free extension.
 \item If $F$ is a \emph{face} of $H$, a submonoid that contains $u$ and
   $v$ whenever $u, v \in H$ and $u + v \in F$, and the columns of $\rho$
   lie in $F$, then $\operatorname{Fact}(F, \rho) =
@@ -1658,6 +1660,11 @@ Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
 \item If the minimal relations of $H$ are linearly dependent, the two
   weightings do not agree at some annotation with one atom.
 \end{enumerate}
+By (1) and (3), the two weightings do not agree at some annotation with
+one atom when there is a chain
+$H_0 \subseteq H_1 \subseteq \dots \subseteq H_c = H$ of submonoids, each
+$H_j$ a free extension of $H_{j-1}$, in which the minimal relations of
+$H_0$ are linearly dependent.
 \end{theorem}
 % status: by hand, proof in the paper
 
