@@ -330,7 +330,7 @@ the switchings of formulas.
 % TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts;
 % the converse of (1), and (2) to (6), are not in Lean, at main c907da17;
 % and Lean, combinatorially, the facts (i) to (iii) on blocks and cycles of
-% the proof of (1), which the trap of Lemma 5.91 also uses,
+% the proof of (1), which the trap of Lemma 5.94 (LOG-196) also uses,
 % TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles,
 % TranscendentalSyntax.ProofNets.CycleData.not_splits_par,
 % TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits,
@@ -1672,7 +1672,9 @@ congruences agree: two such terms that are equal modulo the laws of the
 tensor, through terms that contain it, are equal modulo the two laws of
 linear implication alone. That theorem keeps its shorter proof, through
 $\eta$-long $\beta$-normal forms; with the tensor we argue on proofs.
-Parts~(1) and~(2) follow as there from two more equations,
+Part~(1) follows as there, as the new tensors and cuts join two trees and
+the par of a $\mathrm{let}$ adds a vertex with one edge; part~(2) follows
+from two more equations,
 \begin{leftdisplay}
 &\lb t \otimes u \rb = \lb t \rb + \lb u \rb,\\
 &\lb \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u \rb =
@@ -1681,8 +1683,8 @@ Parts~(1) and~(2) follow as there from two more equations,
 where the leaves of the conclusion $A \tp B$ of $t$ share their symbols
 with those of the formulas $A^*$ of $y$ and $B^*$ of $z$, and $R_{A \tp
 B}$ is the set of these symbols; and each law keeps the series.
-Conversely, every term is $\beta\eta$-equal to the term that
-Lemma~\ref{proofs:lem:polarised} below reads off a proof of its sequent,
+Conversely, every term is $\beta\eta$-equal to a term that
+Lemma~\ref{proofs:lem:polarised} below reads off some proof of its sequent,
 and the $\eta$-laws move the abstractions, and the $\mathrm{let}$s that
 decompose variables, to the outside. Then the last rule of the proof is a
 tensor, which splits the linking into two proof nets, in one way only;
@@ -1709,9 +1711,10 @@ the unit, Ghani sketches a proof that the $\beta$-laws and the
 $\eta$-laws, with the general $\eta$-law of the tensor, are sound and
 complete for symmetric monoidal closed categories
 \cite[Lemma~4.2.2]{Ghani1995}; without the unit, Murawski and Ong state
-that two terms of one typing are equal exactly when they induce the same
-linking \cite[p.~287]{MurawskiOng2003}, as a consequence of a coherence
-theorem that they quote from a preprint of Koh and Ong. Our proof uses
+that two terms of one typing are provably equal in their equational theory
+exactly when they induce the same linkage, their name for the linking
+\cite[p.~287]{MurawskiOng2003}, as a consequence of a coherence theorem
+that they quote from a preprint of Koh and Ong. Our proof uses
 none of these results and no sequentialisation theorem, which would turn
 proof nets into proofs; what the series add is a semantics in which
 substitution is execution~(2), and a self-contained route to~(3).
@@ -1792,7 +1795,7 @@ where $\zs$, the empty series, is the identity of $I$; the five equations
 above then give the series of every term, from those of its parts.
 
 \begin{corollary}[The unit adds no equations]\label{proofs:cor:unit-conservative}
-Two terms of one typing without the unit that are equal modulo the laws
+Two terms without the unit, of one typing, that are equal modulo the laws
 of $\beta\eta$-equality and the two laws of the unit, possibly through
 terms with the unit, are $\beta\eta$-equal.
 \end{corollary}
@@ -1801,11 +1804,12 @@ terms with the unit, are $\beta\eta$-equal.
 Each law of the unit keeps the series, as the other laws do, so the two
 terms have one series, and Theorem~\ref{proofs:thm:tensor-terms}(3)
 applies (Appendix~\ref{proofs:app-linear}). Acclavio, Heijltjes and
-Hughes state, without detailed proof, that proof nets without jumps form a
-quotient of the free symmetric monoidal closed category that is
-conservative over maps between objects without the unit
-\cite[\S6]{AcclavioHeijltjesHughes2026}. The theorem itself does not
-extend to the unit.
+Hughes state, without detailed proof, that proof nets without jumps, the
+links from an occurrence of the unit
+\cite[Definition~3.1]{AcclavioHeijltjesHughes2026}, form a quotient of the
+free symmetric monoidal closed category that is conservative over maps
+between objects without the unit \cite[\S6]{AcclavioHeijltjesHughes2026}.
+The theorem itself does not extend to the unit.
 
 \begin{remark}[The unit]\label{proofs:rem:unit-terms}
 For an atom $\alpha$, let $T := ((\alpha \multimap \unitp) \multimap
@@ -1838,7 +1842,7 @@ which is compact closed (Theorem~\ref{thm:prog}). With the unit, then,
 The two terms are the two sides of the triple-dual problem, which goes
 back to Kelly and Mac Lane \cite{KellyMacLane1971}, as Hughes
 \cite[p.~3]{Hughes2012} and Mints \cite[p.~107]{Mints1977} record, and
-is the standard example of maps of the free symmetric monoidal closed
+is a standard example of maps of the free symmetric monoidal closed
 category that their graphs do not tell apart
 \cite[\S4.2]{BluteCockettSeelyTrimble1996}, \cite[\S10.1]{MurawskiOng2003};
 Acclavio, Heijltjes and Hughes note that proof nets without jumps identify
@@ -2414,7 +2418,7 @@ linear logic with the mix rule, Loader's totality spaces
 history-free winning strategies \cite[Thm.~1]{AbramskyJagadeesan1994}, and
 Blute and Scott's linear L\"auchli semantics, by uniform diadditive
 dinatural transformations, of which the cut-free proofs form a basis
-\cite[\S1 and Thm.~10.3]{BluteScott1996}; and, for multiplicative linear
+\cite[\S1 and Thm.~10.9]{BluteScott1996}; and, for multiplicative linear
 logic without the mix rule, Chu spaces, in part. Devarajan, Hughes,
 Plotkin and Pratt prove that the
 logical elements of a formula are its proof nets up to what coherence
@@ -4717,7 +4721,7 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % Contraction.UniformPoints.exists_absorbs_ne_zero, and (3)
 % Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints and
 % Contraction.UniformPoints.uniformPoints_eq; the trap of the proof of Lemma
-% 5.91, for any shift system, Contraction.UniformPoints.Trap.shiftable_test,
+% 5.94 (LOG-196), for any shift system, Contraction.UniformPoints.Trap.shiftable_test,
 % on the facts (i) to (iii) of the proof of Theorem 5.7,
 % TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles,
 % TranscendentalSyntax.ProofNets.CycleData.not_splits_par,
@@ -4731,7 +4735,7 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % series at 1 in one set of symbols are a model of the rules,
 % Contraction.AtOne.instOneSetExecution, and on them, at the foci of part (3),
 % (H1) holds, Contraction.AtOne.exists_shiftSystem_of_stacksOn in cases (1)
-% and (3) of Lemma 5.91 and Contraction.AtOne.shiftSystemOfAddsAlong in case
+% and (3) of Lemma 5.94 (LOG-196) and Contraction.AtOne.shiftSystemOfAddsAlong in case
 % (2), and the third class is (H5), Contraction.AtOne.thirdClass_iff, with
 % Contraction.AtOne.exists_le_of_shiftSet and
 % Contraction.AtOne.AddsAlong.exists_le; so the second clause of (3) follows
@@ -4739,8 +4743,8 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % Contraction.AtOne.uniformPoints_eq_of_stacksOn and
 % Contraction.AtOne.uniformPoints_eq_of_addsAlong. The interpretations of the
 % model are not yet related to the tight types of Prog, the shape, trap and
-% register hypotheses are not proved at the foci of the theorem (Lemmas 5.89
-% and 5.91 are by hand), and part (4) is not covered
+% register hypotheses are not proved at the foci of the theorem (Lemmas 5.92
+% (LOG-197) and 5.94 (LOG-196) are by hand), and part (4) is not covered
 
 Part~(1) uses the register lemma with $m = 0$: every accepted $f$ is $x
 \circ \lambda$ for a test $x$, so $\foc$ accepts $f + r$. Part~(2) uses it

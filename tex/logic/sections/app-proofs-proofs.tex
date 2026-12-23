@@ -1842,26 +1842,27 @@ $\beta\eta$-equality is closed under substitution: if $s =_{\beta\eta}
 s'$, then $s[r/x] =_{\beta\eta} (\lambda x.\, s)\,r =_{\beta\eta}
 (\lambda x.\, s')\,r =_{\beta\eta} s'[r/x]$.
 
-\emph{Floating.} Let $C$ be a term with a hole that binds neither $y$,
-$z$ nor the free variables of $s$, and in which $y$ and $z$ are not free.
-Then
+\emph{Floating.} Let $\mathcal{C}$ be a term with a hole that binds
+neither $y$, $z$ nor the free variables of $s$, and in which $y$ and $z$
+are not free. Then
 \begin{leftdisplay}
-&C[\mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w]
+&\mathcal{C}[\mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w]
   =_{\beta\eta} \mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
-  C[w].
+  \mathcal{C}[w].
 \end{leftdisplay}
-Indeed, let $W := C[\mathrm{let}\ v\ \mathrm{be}\ y \otimes z\
+Indeed, let $W := \mathcal{C}[\mathrm{let}\ v\ \mathrm{be}\ y \otimes z\
 \mathrm{in}\ w]$, for a new variable $v$. By the general $\eta$-law,
 $\mathrm{let}\ s\ \mathrm{be}\ y' \otimes z'\ \mathrm{in}\ W[y' \otimes
-z'/v]$ equals $W[s/v]$, the left side, as $C$ binds no free variable of
-$s$; and $W[y' \otimes z'/v] =_{\beta\eta} C[w[y'/y, z'/z]] = C[w][y'/y,
-z'/z]$, by the $\beta$-law of the tensor, as $y$ and $z$ are not free in
-$C$. Renaming $y'$ and $z'$ to $y$ and $z$ gives the right side. A
-\emph{block} is a sequence of prefixes $\mathrm{let}\ s_j\ \mathrm{be}\
-y_j \otimes z_j\ \mathrm{in}$, for $j = 1, \dots, k$. Floating its
-$\mathrm{let}$s one at a time, the first first, moves it out of $C$, when
-$C$ binds no variable of the block and none of the $y_j$ and $z_j$ is free
-in $C$.
+z'/v]$ equals $W[s/v]$, the left side, as $\mathcal{C}$ binds no free
+variable of $s$; and $W[y' \otimes z'/v] =_{\beta\eta}
+\mathcal{C}[w[y'/y, z'/z]] = \mathcal{C}[w][y'/y, z'/z]$, by the
+$\beta$-law of the tensor, as $y$ and $z$ are not free in $\mathcal{C}$.
+Renaming $y'$ and $z'$ to $y$ and $z$ gives the right side. A
+\emph{prefix} is a sequence of $\mathrm{let}\ s_j\ \mathrm{be}\ y_j
+\otimes z_j\ \mathrm{in}$, for $j = 1, \dots, k$. Floating its
+$\mathrm{let}$s one at a time, the first first, moves it out of
+$\mathcal{C}$, when $\mathcal{C}$ binds no variable of the prefix and none
+of the $y_j$ and $z_j$ is free in $\mathcal{C}$.
 
 \emph{Sequent terms.} The proof of Lemma~\ref{proofs:lem:polarised} reads a
 proof without the mix rule of a sequent of outputs and inputs as a term;
@@ -1955,7 +1956,7 @@ substitution enters the premise that contains $x$, as in $\lambda y.\,
 (w'[s/x])$ or $w'[h\,(u[s/x])/y]$; that premise is $\beta\eta$-equal to a
 sequent term, by induction, and the same rule applies. Otherwise, if the
 last rule of $s$ is~(c), $s = \mathrm{let}\ v\ \mathrm{be}\ y \otimes z\
-\mathrm{in}\ s'$, then floating, with $C := w[-/x]$, gives $w[s/x]
+\mathrm{in}\ s'$, then floating, with $\mathcal{C} := w[-/x]$, gives $w[s/x]
 =_{\beta\eta} \mathrm{let}\ v\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
 w[s'/x]$; if it is~(e), $s = s'[h\,u/y]$, then $w[s/x] =
 (w[s'/x])[h\,u/y]$; in both cases induction applies to $w[s'/x]$, and then
@@ -1983,14 +1984,14 @@ C$, as long as one can, turns a typing $S$ into an inverted typing
 $\mathrm{Inv}(S)$ with the same leaves; each step replaces a formula $G'
 \tm H'$ with $G'$ and $H'$, so the formulas of $\mathrm{Inv}(S)$ lie inside
 those of $S$. Correspondingly, a term $t$ of $S$ is $\beta\eta$-equal to
-$I[t'']$ for a term $t''$ of $\mathrm{Inv}(S)$ with the linking of $t$,
-where $I$ is the context of the matching abstractions and
+$\mathcal{I}[t'']$ for a term $t''$ of $\mathrm{Inv}(S)$ with the linking of $t$,
+where $\mathcal{I}$ is the context of the matching abstractions and
 $\mathrm{let}$s: $t =_{\beta\eta} \lambda x.\, t\,x$, and $t
 =_{\beta\eta} \mathrm{let}\ x\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ t[y
 \otimes z/x]$ by the general $\eta$-law, while $\lb t\,x \rb$ and $\lb t[y
 \otimes z/x] \rb$ are $\lb t \rb$ with its leaves moved, by the identity
 law. And $t''$ is $\beta\eta$-equal to a sequent term $t'$, with the same
-linking, so $t =_{\beta\eta} I[t']$, and $I[t']$ is a sequent term,
+linking, so $t =_{\beta\eta} \mathcal{I}[t']$, and $\mathcal{I}[t']$ is a sequent term,
 by~(b) and~(c).
 
 \emph{The key lemma.} Let $S = \Delta \vdash P$ be inverted, $t$ a sequent
@@ -2015,16 +2016,16 @@ Case~1: $t = t_1 \otimes t_2$, with $P = P_1 \tp P_2$ and $t_i$ a sequent
 term of $S_i = \Delta_i \vdash P_i$, and $F$ is the formula of $h : C
 \multimap D$ in $\Delta_1$, say. As $P$ splits $\pi$, with the formulas of
 $S_1$ and of $S_2$ as halves, $F$ splits the linking of $t_1$, by~(S3).
-By inversion, $t_1 =_{\beta\eta} I[t_1']$ for a sequent term $t_1'$ of
+By inversion, $t_1 =_{\beta\eta} \mathcal{I}[t_1']$ for a sequent term $t_1'$ of
 $\mathrm{Inv}(S_1)$ with the same linking, which $F$ splits, by~(S2); by
 induction, $t_1' =_{\beta\eta} b[h\,a/z]$ for sequent terms $a$ and $b$.
 The goal of $\mathrm{Inv}(S_1)$ is in the sequent of $b$ and inside $P$,
 a formula of $\Theta_F$, so $P$ lies on the side of $D^*$; so do the
-formulas of the variables that $I$ binds, which lie inside $P$, as
+formulas of the variables that $\mathcal{I}$ binds, which lie inside $P$, as
 $\Delta_1$ has no variable of the type of a tensor. So none of these
-variables is free in $a$, and $I[b[h\,a/z]] = I[b][h\,a/z]$, with $I[b]$ a
-sequent term. Hence $t =_{\beta\eta} (I[b] \otimes t_2)[h\,a/z] = F(a,
-I[b] \otimes t_2)$.
+variables is free in $a$, and $\mathcal{I}[b[h\,a/z]] = \mathcal{I}[b][h\,a/z]$, with $\mathcal{I}[b]$ a
+sequent term. Hence $t =_{\beta\eta} (\mathcal{I}[b] \otimes t_2)[h\,a/z] = F(a,
+\mathcal{I}[b] \otimes t_2)$.
 
 Case~2: $t = w[g\,r/z']$ for a variable $g : C' \multimap D'$ whose
 formula is not $F$, and sequent terms $r$ of $S_r = \Delta_r \vdash C'$
@@ -2032,28 +2033,28 @@ and $w$ of $S_w = \Delta_w, z' : D' \vdash P$. The formula of $g$ splits
 $\pi$, with the formulas of $S_r$ and of $S_w$ as halves, and $F$ lies in
 one of them, whose linking it splits, by~(S3). If $F$ lies in the half of
 $S_r$, it is the formula of a variable $h$ of $\Delta_r$, and as in
-Case~1, $r =_{\beta\eta} I[b][h\,a/z]$ for sequent terms $a$ and $b$: the
-goal of $\mathrm{Inv}(S_r)$ and the formulas of the variables that $I$
+Case~1, $r =_{\beta\eta} \mathcal{I}[b][h\,a/z]$ for sequent terms $a$ and $b$: the
+goal of $\mathrm{Inv}(S_r)$ and the formulas of the variables that $\mathcal{I}$
 binds lie inside $C'$, so inside the formula of $g$, a formula of
 $\Theta_F$, which the goal puts on the side of $D^*$. Then $t
-=_{\beta\eta} (w[g\,I[b]/z'])[h\,a/z] = F(a, w[g\,I[b]/z'])$.
+=_{\beta\eta} (w[g\,\mathcal{I}[b]/z'])[h\,a/z] = F(a, w[g\,\mathcal{I}[b]/z'])$.
 
 If $F$ lies in the half of $S_w$, inversion decomposes only $z'$, so $w
-=_{\beta\eta} I[w']$ for a block $I$ whose first $\mathrm{let}$, if any,
+=_{\beta\eta} \mathcal{I}[w']$ for a prefix $\mathcal{I}$ whose first $\mathrm{let}$, if any,
 decomposes $z'$, and by~(S2) and induction $w' =_{\beta\eta} F(a, b)$ for
-sequent terms $a$ and $b$. If $I$ is empty, $z'$ is free in exactly one
+sequent terms $a$ and $b$. If $\mathcal{I}$ is empty, $z'$ is free in exactly one
 of $a$ and $b$, and the substitution $[g\,r/z']$ enters it, which stays a
-sequent term, by~(e). Otherwise $t =_{\beta\eta} K[F(a, b)]$ for the block
-$K := I[g\,r/z']$, whose first $\mathrm{let}$ decomposes $g\,r$. The
+sequent term, by~(e). Otherwise $t =_{\beta\eta} \mathcal{K}[F(a, b)]$ for the prefix
+$\mathcal{K} := \mathcal{I}[g\,r/z']$, whose first $\mathrm{let}$ decomposes $g\,r$. The
 formula of $g$ lies on one side, and so do the formulas of the variables
-that $K$ binds and does not decompose, which lie inside it; as these
+that $\mathcal{K}$ binds and does not decompose, which lie inside it; as these
 variables are free in $F(a, b)$, they are all free in the premise $c$, $a$
-or $b$, on that side, and none is free in the other. Floating moves $K$
-onto $c$: $K[a \otimes b]$ is $\beta\eta$-equal to $K[a] \otimes b$ or to
-$a \otimes K[b]$, and $K[b[h\,a/z]]$ is $\beta\eta$-equal to $b[h\,K[a]/z]$
-or equal to $K[b][h\,a/z]$, with the contexts $[-] \otimes b$, $a \otimes
-[-]$ and $b[h\,[-]/z]$, which bind no variable of $K$ and in which no
-variable of $K$ is free. And $K[c] = I[c][g\,r/z']$ is a sequent term,
+or $b$, on that side, and none is free in the other. Floating moves $\mathcal{K}$
+onto $c$: $\mathcal{K}[a \otimes b]$ is $\beta\eta$-equal to $\mathcal{K}[a] \otimes b$ or to
+$a \otimes \mathcal{K}[b]$, and $\mathcal{K}[b[h\,a/z]]$ is $\beta\eta$-equal to $b[h\,\mathcal{K}[a]/z]$
+or equal to $\mathcal{K}[b][h\,a/z]$, with the contexts $[-] \otimes b$, $a \otimes
+[-]$ and $b[h\,[-]/z]$, which bind no variable of $\mathcal{K}$ and in which no
+variable of $\mathcal{K}$ is free. And $\mathcal{K}[c] = \mathcal{I}[c][g\,r/z']$ is a sequent term,
 by~(c) and~(e).
 
 \emph{Induction.} Let $t$ and $t'$ be terms of a typing $S$ with one
@@ -2083,8 +2084,8 @@ comes from the type of a variable that occurs in it or that it binds by an
 abstraction, and each variable gives at most two copies of its type in
 this way. So the types of the occurrences of variables and of the
 applications in $t$, which have half as many leaves as $\nu_t$, have
-together polynomially many leaves in the size of $t$ with the types of its
-variables. The alternating paths of $\nu_t$, which give $\nu_t^\circ$
+together polynomially many leaves in the size of $t$ with the types of all
+its variables, bound ones included. The alternating paths of $\nu_t$, which give $\nu_t^\circ$
 (Theorem~\ref{proofs:thm:cut-execution}(1)), are followed in time linear
 in its size. So $\nu_t^\circ$, and whether $\nu_t^\circ =
 \nu_{t'}^\circ$, are computed in polynomial time. \qed
