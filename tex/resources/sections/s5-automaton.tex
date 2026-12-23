@@ -579,6 +579,33 @@ $\Omega_2 = w_1 \ext{2} T_1$ is $w_1$ times the identity of a space of
 dimension $3$, $\Omega_3 = w_1$, and $\zeta(z) = (1 - w_1 z)^{-3} (1 - w_1
 z)^3 (1 - w_1 z)^{-1} = 1/(1 - w_1 z)$.
 
+\begin{remark}[Signed weights]\label{auto:rem:signed}
+Definition~\ref{def:rules} asks for weights in $[0, \infty)$. With real
+weights of any sign, define $\mval(z)$ by the same sum, as a formal power
+series. Part~(1) of Theorem~\ref{thm:rational} still holds: its proof uses
+Proposition~\ref{auto:prop:words}(3) and
+Lemmas~\ref{lem:truncation}(2) and~\ref{auto:lem:powers}, whose proofs do
+not use the signs of the weights. The values need the signs. Take the
+rules $[\sy a^-(y), \sy a^+(y)]$, $[\sy a^-(\nil), \sy a^+(\nil)]$ and
+$[\sy a^-(\sy c), \sy a^+(\sy c)]$, with the weights $1$, $-\frac12$ and
+$-\frac12$. A word is solvable exactly when it does not use both the
+second and the third rule, so $n \, a_n = 2 \cdot 2^{-n} - 1$, and
+\begin{leftdisplay}
+\mval(z) = \log(1 - z) - 2\log\Bigl(1 - \frac{z}{2}\Bigr), \qquad
+  \zeta(z) = \frac{1 - z}{(1 - z/2)^2},
+\end{leftdisplay}
+as Theorem~\ref{thm:rational}(1) gives with $K = \{\nil, \sy c\}$:
+$\Omega_1$ is half the identity of a space of dimension $2$, and $\Omega_2
+= 1$. So $\specrad(\Omega_1) = \frac12$, while $\mval(z)$ has the radius
+of convergence $1$ and its partial sums at $z = 1$ tend to $-\infty$: the
+test of Theorem~\ref{thm:spectral} and the bound $1/\specrad(\Omega)$ on
+the radius fail. The zeta function has the radius $2$ and vanishes at $1$,
+inside its disc. For $1 < x < 2$, the continuation of $\mval(z)$ along a
+path from $0$ to $x$ that passes above $1$ ends at $\log|\zeta(x)| -
+i\pi$, and along one that passes below $1$ at $\log|\zeta(x)| + i\pi$,
+with the real logarithm $\log|\zeta(x)|$ and $i^2 = -1$.
+\end{remark}
+
 Can the scalar then equal $1$? With rational weights, never; and by an
 argument that needs only the form of Theorem~\ref{thm:automaton}, its
 comparison with any algebraic number is decidable.

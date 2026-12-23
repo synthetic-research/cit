@@ -59,7 +59,7 @@ section as follows.
   (Theorems~\ref{thm:transport} and~\ref{thm:order}). At $\Fset$ the order
   extends to all points (Theorem~\ref{types:order-fset}); at $\Ffin$ and
   $\FGoI$ it rests on the flow order, which the paper places in a chain of
-  orders without deciding it.
+  orders and decides only on classes of pairs.
 \item \emph{Execution as an automaton} (Section~\ref{sec:automaton}).
   Finite programmes of rules, the flows $[\sy a^-(t), \sy a^+(t')]$ on one
   symbol, executed on $\{\sy a\}$, with finite nonnegative weights; the
@@ -153,9 +153,7 @@ which are partly in Lean. The computed checks of Appendix~\ref{app:checks}
 run the constructions of Sections~\ref{sec:flows},
 \ref{sec:composition}, \ref{sec:focus}, \ref{sec:automaton},
 \ref{sec:deciding} and~\ref{sec:fragments} on finitely many cases. They
-support the proofs and replace none of them. One statement rests on
-computation alone, a random search on the size of residuals at rank~$2$,
-and Section~\ref{rel:open} prints it as an observation.
+support the proofs and replace none of them.
 
 % ---------------------------------------------------------------------------
 \subsection{Related work}\label{rel:related}
@@ -452,26 +450,29 @@ what an observation of \compIII\ sees.
 
 \paragraph{Composition and rank.}
 \begin{itemize}
-\item \emph{The fastest growth of rank at rank $3$.} At rank at most $3$
-  the rank of a residual can grow faster than every polynomial in the bit
-  size $n$ of the programme: the scanner reaches $2^{\Theta((n/\log
-  n)^{1/3})}$ (Theorem~\ref{thm:scanner}), and without its ballast
-  $2^{\Theta((n/\log n)^{1/2})}$ (Section~\ref{sec:composition}). A
-  residual of balanced flows has linear arguments no higher than those of
-  the flows (Lemma~\ref{flows:balanced}), and an argument of height $h$
-  has at least $2h + 1$ nodes, so the rank is at most $2^{(n - 1)/2}$.
-  What is the fastest growth?
-\item \emph{The size of residuals at rank $2$.} At rank at most $2$, for
-  flows whose sides have at most $m$ nodes and height at most $h$, the
-  residuals have at most $(1 + m)h(h + 1)/2 + m$ nodes
-  (Theorem~\ref{thm:polynomial-residuals} and
-  Lemma~\ref{lem:pruning}(3)). How tight is this bound?
-  The following is an observation from a random search, not a theorem,
-  and its script is not among the checks of Appendix~\ref{app:checks}. In
-  $27{,}804$ random programmes of balanced flows of rank at most $2$, with
-  $m \le 15$ and $h \le 4$, all the residuals of all paths were computed,
-  and none had more than $27$ nodes, while the bound allows $175$ at $m =
-  15$ and $h = 4$.
+\item \emph{The constant in the growth of rank.} At rank at most $3$ the
+  largest rank of a residual grows as $2^{\Theta(\sqrt n)}$ in the bit size $n$ of
+  the programme: $\sqrt{n/228} - 2.04 < \log_2 R(n) \le \sqrt{n + 1} - 1$
+  (Corollary~\ref{comp:growth}). Does $\log_2 R(n)/\sqrt n$ converge, and
+  to what? The bounds place its limits inferior and superior between
+  $1/\sqrt{228}$ and $1$, and, counted in nodes instead of bits, between
+  $1/\sqrt{76}$ and $1$.
+\item \emph{Size-preserving flows.} For size-preserving flows of rank at
+  most $3$, $(n/48)^{1/3} - 2.92 < \log_2 R_{\mathrm{sp}}(n) \le \sqrt{n +
+  1} - 1$ (Corollary~\ref{comp:growth}). Is the exponent $1/3$, $1/2$, or
+  in between?
+\item \emph{Ranks above $3$.} For flows of rank at most $k$ with $N$ nodes
+  in all, Theorem~\ref{comp:branching} bounds $\log_2$ of the rank of a
+  residual by $\sqrt{(k - 1)N/2 + 1} - 1$. Is the factor $k - 1$ needed
+  for $k \ge 4$: do flows of rank at most $k$ reach $\log_2$ of the rank
+  at least $\gamma \sqrt{kN}$, for a constant $\gamma > 0$ that does not
+  depend on $k$?
+\item \emph{Residuals at rank $2$ taken whole.} At rank at most $2$,
+  Theorem~\ref{comp:residual-size} gives the largest size $M(m, h)$ of each
+  argument of a residual, and its witness uses $h(h + 1)/2$ flows. What is
+  the largest $\size{t} + \size{t'}$ of a residual $[\sy a^-(t), \sy
+  b^+(t')]$, and the largest size of an argument of a residual of a path
+  of a given length?
 \end{itemize}
 
 \paragraph{What a focus sees.}
@@ -479,25 +480,272 @@ what an observation of \compIII\ sees.
 \item \emph{Which order is the flow order?} At $\Ffin$ and $\FGoI$ the
   order of Theorem~\ref{thm:order} reads the flow order $\sqsubseteq$ of
   Section~\ref{sec:focus}. That section places $\sqsubseteq$ in a chain of
-  implications, from transport dominance down to pointwise ground weights,
-  and its witnesses show every implication of the chain strict; in
-  particular, the weights on rectangles do not decide $\sqsubseteq$
-  (Proposition~\ref{focus:tape}). If $v$ dominates $u$ with a constant,
-  then $u \sqsubseteq v$, and Theorem~\ref{focus:anchors} gives such a
-  constant on a class of pairs. Does the converse hold: if $u \sqsubseteq
-  v$, does $v$ dominate $u$ with some constant $K$? A positive answer
-  would characterise $\sqsubseteq$. The question is open also for the
-  stronger domination that the proofs of Section~\ref{sec:focus} give, in
-  which the count of Appendix~\ref{app:proofs-focus} is bounded skeleton
-  by skeleton: $\#_u(S) \le K\, \#_v(S)$ for every skeleton $S$ of every
-  test $x$ without plain terms with $\Phi_x(v) < \infty$.
+  implications, from transport dominance through the comparison of the
+  weights on patterns down to pointwise ground weights, and its witnesses
+  show every implication of the chain strict; neither the weights on
+  rectangles (Proposition~\ref{focus:tape}) nor the counts of the
+  skeletons with few slots (Corollary~\ref{focus:few-slots}) decide
+  $\sqsubseteq$. If $v$ dominates $u$ with a constant, then $u \sqsubseteq
+  v$; Theorem~\ref{focus:anchors} gives a constant on a class of pairs,
+  Theorem~\ref{focus:least-constant} the least one in the first two cases
+  of Corollary~\ref{focus:rectangular-cases}, and on
+  the family of Theorem~\ref{focus:bulk} the flow order is the comparison
+  on patterns, with the constant $1$ skeleton by skeleton. Does the
+  converse hold: if $u \sqsubseteq v$, does $v$ dominate $u$ with some
+  constant $K$? A positive answer would characterise $\sqsubseteq$. The
+  question is open also for the stronger domination in which the count of
+  Appendix~\ref{app:proofs-focus} is bounded skeleton by skeleton, the
+  form in which Theorem~\ref{focus:anchors} and
+  Corollary~\ref{focus:one-unanchored} give it. Two
+  reductions narrow it: when $\Phi_x(v)$ is finite, only the skeletons
+  with at most one cycle count (Lemma~\ref{focus:finite-leaves}(2)); and a
+  pair with $u \sqsubseteq v$ and no constant has ratios of outcomes that
+  grow without bound along infinitely many tests that are not multiples of
+  one another, or along the multiples of one test up to the edge of the
+  domain of $v$ (Proposition~\ref{focus:scaled}). For two flows on each
+  side, and finite weights in $N(v)$, condition (3) is settled except for
+  some overloaded pairs, defined after
+  Proposition~\ref{focus:two-flows}. In their first case, and in their
+  second case when $F_1$ is ground, as it is whenever $G_A = (y, y)$, or
+  when $G_B$ is rectangular and $N(u)(F_1) < w_A$ or the straight
+  condition of Theorem~\ref{focus:segments} holds, as it does when a term
+  of $F_1$ lies below the term of $G_B$ on its side, $v$ dominates $u$
+  (Corollary~\ref{focus:one-unanchored}, Theorem~\ref{focus:overloaded}(3)
+  and (6), and Theorem~\ref{focus:segments}); some pairs of the second
+  case with $G_B$ not rectangular reduce to these, or to
+  Theorem~\ref{focus:anchors}, through other flows
+  (Proposition~\ref{focus:other-flows}); and in their second case, the
+  count of $u$ on a skeleton with $m$ slots is at most $1 + m\,
+  N(u)(F_1)/w_A$ times that of $v$
+  (Proposition~\ref{focus:linear-bound}), so (3) can fail only at a test
+  on the edge of the domain of $v$. Does (3) hold in the second case when
+  $F_1$ is not ground, and $G_B$ is not rectangular and no such reduction
+  applies, or $G_B$ is rectangular, $N(u)(F_1) = w_A$ and the straight
+  condition fails, as for the pair after Example~\ref{focus:two-sided}?
+  For $G_A := ((w_1, y), (y, w_2))$, $F_1 := (((\sy d, v), \sy d), (\sy d,
+  \sy e))$, $F_2 := ((x, (\sy c, x)), ((\sy c, x), \sy c))$ and $G_B :=
+  ((z, (\sy c, z)), z)$, with $f_2 = w_A$ and $f_1 \le \min(w_A, w_B)$, an
+  overloaded pair in its second case, neither reduction is available: a
+  rectangular instance of $G_B$ gives $z$ a ground value, so that it
+  misses one of the rectangles $(((\sy d, \sy c), y_1), y_2)$ and $(((\sy
+  d, \sy d), y_1), y_2)$, which have common instances with $F_1$ and
+  $F_2$, and breaks condition (4) in the place of $G_B$; and no
+  rectangular flow lies between $F_2$ and $G_A$, as the value $(\sy c, x)$
+  of $y$ under $F_2$ is not ground. For the pairs that satisfy the
+  straight condition and not all three, such as those of
+  Example~\ref{focus:two-sided} and of the example after point (c) of the
+  paragraph ``one-sided pairs in the second case'' of
+  Appendix~\ref{app:proofs-focus}, does $1 + \omega r$ serve on every
+  cycle, and not only on those that pass all their slots in one
+  direction? With a
+  $G_B$ that is not rectangular, condition (4) is not read off the terms
+  one side at a time: the flows $G_A := ((w_1, y), (y, w_2))$, $F_1 :=
+  (((\sy d, \sy e), \sy d), (\sy d, (\sy d, w)))$, $F_2 := ((x, x), (x,
+  (x', x)))$ and $G_B := (((z, \sy e), \sy d), (\sy d, (\sy d, z)))$ have
+  the shapes of the second case, and each term of $F_1$ lies below the
+  term of $G_B$ on its side, but the rectangle $(((\sy d, y_1), y_2), (y_3,
+  (y_4, (y_5, y_6))))$ has a common instance with $F_1$ and one with $F_2$,
+  which sets $(y_5, y_6)$ to $(\sy d, y_1)$, and none with $G_B$, which
+  would set it to $\sy d$; so (4) fails when the weights of $F_1$ and
+  $F_2$ add up to more than that of $G_A$. At most $(6\lambda_S + 3)\,
+  q_S^{\lambda_S}$ slots of a cycle are pairwise in conflict, in the
+  notation of Theorem~\ref{focus:overloaded}(6), and some cycles have
+  $2\lambda_S + 3$ of them with $q_S = 1$, and
+  $\lambda_S!/((\lambda_S/q_S)!)^{q_S}$ of them when $q_S$ divides
+  $\lambda_S$: what is the largest number? Is it reached on a cycle that
+  passes all its slots in one direction? Then, under the three conditions
+  of Theorem~\ref{focus:segments}, the largest number over these cycles
+  would serve in the place of $\omega$ on every cycle, by the remark after
+  that theorem. In their third case both
+  answers occur, also with a rectangular $G_B$. When
+  $G_B$ is rectangular and lies above the left term of one of $F_1$ and
+  $F_2$ and the right term of the other, $v$ dominates $u$ skeleton by
+  skeleton at every weight tuple except $a = b = g$, in the notation of
+  Theorem~\ref{focus:diagonal}, by its part (7). At $a = b = g$ it does
+  exactly when the number $W$ defined after that theorem is finite, as
+  when the profiles of $F_1$ and $F_2$ over $G_A$ are linear, or, for $G_A
+  = (y, y)$, the terms of $G_B$; for $G_A = (y, y)$ and the pairs with a
+  channel, (3) holds there exactly when $W$ is finite, and exactly when
+  the chains defined after that theorem are bounded; and (3) fails there
+  for the pair of Theorem~\ref{focus:diagonal}(5), whose profile $(y, y)$
+  is not linear. So, at $a = b = g$, (3) fails only if a profile is not
+  linear and, for $G_A = (y, y)$, a term of $G_B$ is not linear; neither
+  condition implies the other: the pair after
+  Theorem~\ref{focus:diagonal} with unbounded clique numbers has a profile
+  that is not linear and linear terms of $G_B$, and a ground $s_1$ can lie
+  below the term $q' = (z, z)$ of $G_B$. The families of
+  Theorem~\ref{focus:diagonal}(3) and (4), the second with two flows
+  without a common instance, satisfy (3) at every weight tuple; and (3)
+  fails for witness (v) and for the pairs of Theorem~\ref{focus:bulk} in
+  this case, whose $G_B$ is not rectangular. Which pairs of the third case
+  satisfy (3)? Does (3) imply that $W$ is finite for the pairs without a
+  channel? For $G_A = (y, y)$, do all the pairs of (1) whose chains are
+  unbounded fail (3) at $a = b = g$, as those with a channel do, and can
+  such a pair have a finite $W$? It would be enough that (3) passes from a
+  pair of (1) with $G_A = (y, y)$ to the pair with $(s_i, y_i)$, $(q, w)$
+  and $(q', w')$ in the places of $s_i$, $q$ and $q'$, for new variables
+  $y_i$, $w$ and $w'$, which has a channel and gets a chain from each chain
+  of the first, its terms paired with new variables. The converse holds:
+  a test passes to the second pair, with each argument paired with a new
+  variable, and keeps its outcomes, as the new equations are between
+  variables that occur nowhere else. For a rectangular $G_B$, (4) implies
+  (3) at every weight tuple with $\max(a, b) < g$, and, for $G_A = (y, y)$
+  and linear terms $s_1$ and $s_2$, at every weight tuple, also outside the
+  hypotheses of (1), by Theorem~\ref{focus:diagonal}(10). Does it at
+  $\max(a, b) = g$ for other $G_A$, already when the profiles are linear,
+  and with a constant whose logarithm is at most a multiple of $\sqrt c
+  \log c$, for the number $c$ of Proposition~\ref{focus:clash-count} for
+  the profiles? The proof of that proposition uses $(L - 1)^2 \le 1 +
+  M(s_1, s_1) + M(s_2, s_2)$, which fails for lists of symbols. Which pairs
+  satisfy (3) when $G_B$ is not rectangular, already with $G_A = (y, y)$
+  and linear terms? For linear profiles, the constant of
+  Theorem~\ref{focus:diagonal}(2) grows with $M'$ like $\mathrm N(M')$,
+  and at $a = b = g$ it is at most $2^{M(P_1, P_2) + 2} - 3$, and that of
+  (8) at most $2^{M(q', q) + 2} - 3$, while a constant must grow at least
+  like $2^{\gamma \sqrt{M(P_1, P_2)}}$ for some $\gamma > 0$, by
+  Theorem~\ref{focus:diagonal}(6), and a skeleton constant at least like
+  $2^{\gamma \sqrt M}$ in the exponent $M$ of these bounds, by the pairs
+  with binomial counts after that theorem: what is the growth of the least
+  ones between these bounds? For (10), at $a = b = g$,
+  Propositions~\ref{focus:clash-count} and~\ref{focus:permuted} give the
+  logarithm of the supremum of the skeleton constants of the pairs with
+  $G_A = (y, y)$, linear terms and $c \le C$ the order $\sqrt C \log C$.
+  The pairs of Proposition~\ref{focus:permuted} are not pairs of (1), and
+  over the pairs of (1) the pairs with binomial counts give only a
+  multiple of $\sqrt C$ from below: which order holds there? For the least
+  constants with which $v$ dominates $u$, rather than the skeleton
+  constants, at the weights $1$, Theorem~\ref{focus:diagonal}(6), and
+  (10) with Proposition~\ref{focus:clash-count}, place the logarithm of
+  the supremum, over the same pairs or over those of (1) alone, between
+  multiples of $\sqrt C$ and of $\sqrt C \log C$: what is its order? Off
+  $a = b = g$, by Theorem~\ref{focus:diagonal}(9), the
+  constants of its part (7) are the least that serve for all the pairs of
+  (1), except perhaps when $\max(a, b) < g$, $a \ne b$, and some $\bar
+  t^{\,r-1} (\bar t + r t)$ exceeds all the $(1 + \xi)^{r'}/((1 +
+  \xi)^{r'} - r' \xi)$; there $K_<$ is the least constant over the pairs of
+  (10), by Corollary~\ref{focus:least-below}, through pairs that are not
+  pairs of (1). What is the least constant that serves for all the pairs of
+  (1) there? Is it the supremum of the ratios of the cycles that the proof
+  of (9) builds from partial orders made of levels, and is that supremum
+  approached by those made of a chain, two levels and a chain, as at
+  $\max(a, b) = g$? Is the least
+  constant of the family of
+  Theorem~\ref{focus:diagonal}(3) with other variables in $C$ the pattern
+  ratio $(a + b)/g$, the skeleton constant $K_{\mathrm{loop}}$, or a
+  number in between, already for $C = ((h_2, h_1), y)$?
+\item \emph{Rational tests.} Do $\sqsubseteq$ and $\sqsubseteq_{\mathbb{Q}}$
+  agree? By Proposition~\ref{focus:rational-tests}, a pair with $u
+  \sqsubseteq_{\mathbb{Q}} v$ and $u \not\sqsubseteq v$ is dominated with no
+  constant, already among the rational tests, and every test that
+  separates it lies on the edge of the domain of $v$ and has a weight that
+  is not rational.
+\item \emph{Conditions on few slots.} Is $\sqsubseteq$ a condition on
+  skeletons or patterns with boundedly many slots? Such a condition must
+  agree with condition (4) on the pairs of
+  Corollary~\ref{focus:rectangular-cases}, and with the comparison on
+  patterns on the pairs of Theorem~\ref{focus:bulk}; by
+  Corollary~\ref{focus:few-slots}, it is neither a bound on the counts of
+  the skeletons with at most $m$ slots, nor condition (4) together with
+  the comparison on the patterns that no rectangular flow of $N(v)$ meets.
+  A candidate was condition (4) together with $\gw{u_0}(t, t') \le
+  \gw{v}(t, t')$ for every pattern $(t, t')$, where $u_0$ is the part of
+  $N(u)$ made of its unanchored flows of finite weight. It lies between
+  (2) and (4). It holds whenever Theorem~\ref{focus:anchors}(1) applies,
+  as a $\kappa$-plan moves the weight of $u_0$ on a pattern to flows of
+  $N(v)$ that have a common instance with it, and in the first two cases
+  of an overloaded pair, where $u_0$ is $F_2$, which has a common instance
+  with a pattern only if $G_A$ has one. It agrees with (3) on the
+  witnesses of Table~\ref{focus:tab-witnesses}, in the three cases of
+  Proposition~\ref{focus:flow-special}, on the pairs of
+  Corollary~\ref{focus:few-slots}(4), Proposition~\ref{focus:one-clause}
+  and Theorem~\ref{focus:bulk}, and on the pairs with two flows on each
+  side and finite weights in $N(v)$ that are not overloaded. It is not
+  necessary for (3): in the third case of an overloaded pair both flows
+  are unanchored, so that it is (2), which fails, while (3) holds for the
+  pairs of Theorem~\ref{focus:diagonal}(2) to (4), (7), (8) and (10). Is
+  it sufficient? Under
+  it, the count of $u$ on a skeleton with $m$ slots is at most $1 + m C$
+  times that of $v$ (Proposition~\ref{focus:linear-bound}(3)), so only a
+  test on the edge of the domain of $v$ can separate such a pair, where $C$
+  is the constant of Theorem~\ref{focus:anchors}; for two
+  flows on each side, the question is whether (3) holds in the second
+  case of an overloaded pair with $F_1$ not ground, which
+  Theorem~\ref{focus:overloaded}(6) settles when $G_B$ is rectangular and
+  $N(u)(F_1) < w_A$, and Theorem~\ref{focus:segments} when $G_B$ is
+  rectangular and the straight condition holds, as it does when a term of
+  $F_1$ lies below the term of $G_B$ on its side; and
+  Proposition~\ref{focus:other-flows} reduces some pairs with $G_B$ not
+  rectangular to these.
+\item \emph{One clause.} Does a test with one clause separate the pair of
+  Proposition~\ref{focus:tape}? The probe $\lambda\, [\sy a^+(y), \sy
+  b^-(y)]$ does not, and Proposition~\ref{focus:one-clause} needs the tape
+  moved into the flows.
 \item \emph{Deciding the flow order.} Is $\sqsubseteq$ decidable? At
   $\Fset$, $\Fone$ and $\Fe$ the order of Theorem~\ref{thm:order} is read
   from the ground relations, the normal forms and the weights at
   $\emptyconf$, and needs only matching (Section~\ref{sec:deciding}). At
   $\Ffin$ and $\FGoI$ it rests on $\sqsubseteq$, which is not a function
   of the weighted instance order of the flows: it depends on unification
-  (Section~\ref{sec:focus}).
+  (Section~\ref{sec:focus}). Theorem~\ref{focus:deciding} reduces
+  conditions (2) and (4) to the term and the rectangle separation
+  problems, and back; the failures of (4), and of (2) when the flows of
+  $N(v)$ have finite weights, are recursively enumerable. The problems are
+  decidable with one term or flow to meet, with linear ones to avoid
+  (Proposition~\ref{focus:separation}), and with linear terms to meet,
+  which have solutions of height at most $3D + 2$ when they have one,
+  where $D$ is the largest height of the terms
+  (Theorem~\ref{focus:linear-positives}(5)); so are the separation
+  problem with fixed variables, the rectangle separation problem with
+  linear flows to meet and rectangular ones to avoid, and the comparison
+  of the weights on patterns when the flows of $N(u)$ are linear. With one
+  linear term $r$ to avoid, the term separation problem is decided in
+  polynomial time, by at most $|r|\, (n + 2) + |r|^2$ candidate
+  solutions, where $|r|$ is the number of the addresses of $r$ and $n$
+  that of the symbols of the terms; so, for two flows on each side, when
+  one flow of $N(v)$ lies above both flows of $N(u)$ and the other is
+  linear, condition (4) is decided in polynomial time
+  (Appendix~\ref{app:proofs-focus}). Heights
+  of $2D - 1$ can be needed (after Proposition~\ref{focus:sep-heights}):
+  what is the least bound between $2D - 1$ and $3D + 2$? Is the rectangle
+  separation problem decidable in general, already with linear flows to
+  meet? With these, it is decidable whether it has a solution one of whose
+  terms is linear (Appendix~\ref{app:proofs-focus}), and the terms to
+  avoid cannot be taken one at a time
+  (Proposition~\ref{focus:avoid-together}). For the separation problem
+  with $q \ge 1$ fixed variables, no bound $N + c$ on the least height of
+  a solution holds, for a constant $c$, where $N$ is the largest height of
+  the $A_j$ and of the terms of the $B_j$
+  (Proposition~\ref{focus:sep-heights}): does a problem with a solution
+  have one of height at most $N + 1 + \lceil \log_2 q \rceil$? This bound
+  would be tight up to $1$ on the problems of that proposition. Is the
+  term separation problem decidable with terms to meet that are not
+  linear, already with the single term $(y, y)$ to avoid? It can be put
+  in terms of ground terms: for $k \ge 1$, the problem for $t_1, \dots,
+  t_k$ and $r_1, \dots, r_l$ has a solution exactly when some ground
+  instances $u_1, \dots, u_k$ of $t_1, \dots, t_k$ have a least general
+  generalisation, the term of which they are all instances and which is
+  an instance of every other such term, with no common instance with any
+  $r_j$. Indeed, that term has the common instance $u_i$ with $t_i$; and
+  conversely, a solution has a ground common instance $u_i$ with each
+  $t_i$, and, as all the $u_i$ are instances of it, it has their least
+  general generalisation as an instance, which has no common instance with
+  an $r_j$ either, as an instance of a term that has none with $r_j$ has
+  none. Is there a bound on the heights of the $u_i$ that are needed, as
+  there is one on the heights of the solutions when the terms to meet are
+  linear? The three conditions of Theorem~\ref{focus:segments} ask whether
+  some pattern sees two pairs of terms and not a third, a problem of the
+  same kind on patterns, which part (4) of that theorem decides when the
+  terms of $G_B$ involved are linear. Are they decidable in general? For
+  the pair of Example~\ref{focus:two-sided}, the term $(w, w)$ of $G_B$
+  is not linear, and the straight condition is checked by hand. And is condition
+  (3) decidable, or are the pairs that satisfy it, or those that fail it,
+  recursively enumerable? On the pairs of Theorem~\ref{focus:diagonal}(1)
+  at $a = b = g$, is it decidable whether the number $W$ defined after
+  that theorem is finite, and, for $G_A = (y, y)$, whether the chains
+  defined there are bounded, a question on terms and unification alone? Restricted to the rational tests with finitely
+  many clauses, (3) is a $\Pi^0_3$ property of the pairs with rational
+  weights, as an outcome is then the sum of a computable series of
+  rational numbers and $\infty$.
 \end{itemize}
 
 \paragraph{The cost of deciding.} \emph{The complexity of

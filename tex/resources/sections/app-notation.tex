@@ -153,6 +153,15 @@ $\sigma_D$; $\mathrm{tree}_D$; $E_{\mathrm{fine}}$ & the scanner, of $4D +
   length $D$; the residual of the scanner, of rank $2^D$ &
   Sec.~\ref{comp:scanner} \\
 $n_D$ & the number of bits of the scanner & Thm.~\ref{thm:scanner} \\
+$R(n)$; $R_{\mathrm{sp}}(n)$ & the largest rank of a principal product of
+  flows of a programme of balanced flows of rank at most $3$ and size at
+  most $n$; the same for size-preserving flows & Sec.~\ref{comp:scanner}
+  \\
+$\sy{enter}$, $\sy{turn}$, $\sy{done}$; $\beta_i$ & the symbols of the
+  codes of the phases; the ground term in place of $\mathrm{bl}_i$ &
+  Thm.~\ref{comp:codes} \\
+$\operatorname{br}(t)$ & the depths of the branching pairs of $t$, whose
+  two components contain variables & Sec.~\ref{comp:scanner} \\
 $\sy e'$; $f_D$, $g_D$; $S$ & a copy of $\sy e$; the two morphisms into
   which the scanner splits; the interface $\{\sy e, \sy e'\}$ &
   Sec.~\ref{comp:scanner} \\
@@ -163,6 +172,16 @@ $s$; $\operatorname{pr}_m(s)$ & a term; its pruning, with $\nil$ at its
   outermost protected forks & Sec.~\ref{comp:pruning} \\
 $t[\nil]$; $\Phi$ & $t$ with $\nil$ for its variables; a map on terms that
   commutes with the steps & Lem.~\ref{comp:transfer} \\
+$m_o$; $a(d)$ & the largest odd number at most $m$; $\min(m_o - 1 - 2d,
+  2^{h - d})$ & Sec.~\ref{comp:pruning} \\
+$M(m, h)$; $B$ & the largest size of an argument of a residual at rank at
+  most $2$; the bound $(1 + m)h(h + 1)/2 + m$ &
+  Thm.~\ref{comp:residual-size}, Sec.~\ref{comp:pruning} \\
+$P_k(z)$; $X_d$; $F_k$, $C_{k,d}$, $J_k$, $Z$ & $z$ at the depth $k$ of a
+  chain of pairs with $\sy c$; a ground term of $a(d) - 1$ nodes; the
+  flows of the witness & Sec.~\ref{comp:pruning} \\
+$h'$; $g$ & $\max(0, h - \log_2 m)$; the function $mx^2/2 - 2x^3/3$ &
+  Cor.~\ref{comp:tightness} \\
 % ---------------------------------------------------------------------------
 \midrule
 \multicolumn{3}{@{}l}{\emph{What a focus sees} (Section~\ref{sec:focus})}
@@ -224,10 +243,63 @@ $(t, t')$; $\sy c$, $\sy d$, $\sy k$; $\sy f(t)$, $\sy h(t)$ & in a point,
   the terms $(\sy f, t)$ and $(\sy h, t)$ & Sec.~\ref{focus:flow-order} \\
 $\pi(F, G)$; $F$, $G$ & a transport plan from $u$ to $v$; flows of $N(u)$
   and of $N(v)$ & Sec.~\ref{focus:flow-order} \\
-$(t, t')$; $\gw{u}(t, t')$ & a \emph{rectangle}, two terms with no common
-  variable; the weight of $u$ on it & Sec.~\ref{focus:flow-order} \\
-$x_\lambda$ & the test $\lambda [\sy a^+(y), \sy b^-(\sy f(y))]$ &
+$(t, t')$; $\gw{u}(t, t')$ & a \emph{pattern}, a pair of terms, and a
+  \emph{rectangle} when they have no common variable; the weight of $u$ on
+  it, that of the flows of $u$ with a common instance with it &
+  Sec.~\ref{focus:flow-order} \\
+$x_\lambda$ & the test $\lambda [\sy a^+(y), \sy b^-(\sy f(y))]$; in the
+  proofs of Theorems~\ref{focus:patterns} and~\ref{focus:least-constant},
+  the pattern probe $\lambda [\sy a^+(t), \sy b^-(t')]$ &
   Prop.~\ref{focus:constant-factor} \\
+$V$; $C$; $\kappa$ & the flows of $N(v)$ that are not rectangular and lie
+  above no rectangular flow of $N(u)$ of finite weight; $W_1/w_1 +
+  W_2/w_2$; the fraction of the weights of the other flows of $N(v)$ up
+  to which a $\kappa$-plan may load them & Thm.~\ref{focus:anchors} \\
+$u_0$ & the part of $N(u)$ made of its unanchored flows of finite weight
+  & Prop.~\ref{focus:linear-bound} \\
+$\rho$ & the pattern ratio, the supremum of $\gw{u}/\gw{v}$ on the
+  patterns & Sec.~\ref{focus:flow-order} \\
+$F_1$, $F_2$; $G_A$, $G_B$; $f_1$, $f_2$; $w_A$, $w_B$ & in an
+  overloaded pair, the flows of $N(u)$ and of $N(v)$ and their weights &
+  Sec.~\ref{focus:flow-order} \\
+$q_S$, $\lambda_S$; $\omega$ & the numbers of the distinct subterms and
+  of the leaves of the values of the shared variables of $G_A$;
+  $(6\lambda_S + 3)\, q_S^{\lambda_S}$, in Theorems~\ref{focus:overloaded}(6)
+  and~\ref{focus:segments} & Thm.~\ref{focus:overloaded} \\
+$f_w$; $\lambda_v$ & $\lambda \mapsto \Phi_{\lambda x}(w) - \lambda\,
+  x(\emptyconf)$; the edge of the domain of $f_v$ &
+  Prop.~\ref{focus:scaled} \\
+$u \sqsubseteq_{\mathbb{Q}} v$ & the flow order for the rational tests,
+  whose weights are rational numbers or $\infty$ &
+  Sec.~\ref{focus:flow-order} \\
+$X^+$, $B_k$; $\beta_k$; $u_\alpha$ & clauses that move one cell forward
+  and $k$ cells back; $k^k/(k + 1)^{k+1}$; the point $u$ with $a = b =
+  \alpha$ & Thm.~\ref{focus:bulk} \\
+$R_e$, $L_e$; $E_R$, $E_L$ & flows that move a cell with the content $e$;
+  flows that keep the content of a top cell & Prop.~\ref{focus:one-clause}
+  \\
+$M(P, P')$; $\mathrm N(M)$ & the number of the pairs of addresses of
+  terms of $P$ and of $P'$ whose subterms, renamed apart, have no common
+  instance; $\mathrm N(0) = 1$, $\mathrm N(M) = 1 + M\, (1 + \mathrm N(M -
+  1))$ & Sec.~\ref{focus:flow-order} \\
+$A(s, s')$ & for linear terms, the product of the numbers $1 + D$ over the
+  occurrences of symbols, where $D$ counts the pairs of $M(s, s')$
+  charged to the occurrence; at most $2^{M(s, s')}$ &
+  Sec.~\ref{focus:flow-order} \\
+$\omega$ & $A(s_1, s_1)^2\, A(s_2, s_2)^2\, A(s_1, s_2)$, in
+  Theorem~\ref{focus:diagonal}(10) and Proposition~\ref{focus:clash-count}
+  & Thm.~\ref{focus:diagonal} \\
+$K_{\mathrm{loop}}$ & $\max_{r \ge 1} (a + b)^r/((g + e)^r - r\, e\,
+  g^{r-1})$ & Thm.~\ref{focus:diagonal} \\
+$t$, $\bar t$; $\xi$ & $\min(a, b)/g$, $\max(a, b)/g$; $(a + b - g)/g$ &
+  Thm.~\ref{focus:diagonal} \\
+$K_<$; $K_=$; $T_d$ & the constants of Theorem~\ref{focus:diagonal}(7)
+  below $g$ and at $\max(a, b) = g$, and the terms whose largest is $K_=$
+  & Thm.~\ref{focus:diagonal} \\
+$W$ & the supremum of the realised exclusion numbers of the cycles, at
+  $a = b = g$ & Sec.~\ref{focus:flow-order} \\
+$(s_1, \dots, s_M)$; $(A_j, B_j)$ & a tuple; the pairs of a separation
+  problem with fixed variables & Sec.~\ref{focus:deciding-flow} \\
 $\rk_\foc(U)$ & the least rank of a finite flat point $v$ with
   $\cl_\foc\eqto{v} = U$ & Def.~\ref{def:rank-focus} \\
 $E_{\mathrm{broad}}$; $u_D$ & a flow of rank $1$ of which
@@ -635,6 +707,16 @@ $\operatorname{pend}_i$; $\operatorname{pot}$ & the pending work of a
   context; the potential of a record & App.~\ref{app:proofs-composition} \\
 $\operatorname{sk}(s)$ & the addresses of the large subterms of $s$ &
   App.~\ref{app:proofs-composition} \\
+$u_j$, $u'_j$; $\eta_j$ & the arguments of the principal product of the
+  first $j$ flows of a path; a principal unifier of the next equation &
+  App.~\ref{app:proofs-composition} \\
+$\hat\phi$; $\xi'_i$, $Q_i$; $N_D$; $\nu_D$, $\nu'_D$ & the code of a
+  phase symbol $\phi$; the nodes of a coded record besides its two terms;
+  the nodes of the coded flows; bounds on their sizes &
+  App.~\ref{app:proofs-composition} \\
+$\ell_d$; $c(d)$, $f(d)$; $G(s)$ & $m_o - 2d$; two sums that bound the
+  nodes that regions add; the nodes that a region adds with the regions
+  below it & App.~\ref{app:proofs-composition} \\
 $P_0$ & the ground programme of $\gs(\sigma)$ & App.~\ref{app:proofs-focus}
   \\
 $s_u$, $s_v$; $c$ & $u(\emptyconf)$, $v(\emptyconf)$; $1 - s_v$ &

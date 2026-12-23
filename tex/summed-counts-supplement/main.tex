@@ -1,0 +1,65 @@
+% Counts Summed over Degrees: a supplement to A Theory of Compositional
+% Interaction I: Structure (Paper I).
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX, from a copy of Paper I's
+%   preamble. The files are plain ASCII.
+% - Paper I compares counts degree by degree. Its text here is the part of
+%   the previous version of Paper I that compared counts summed over
+%   degrees: the appendix "Infinite totals", without the lemma "Block
+%   contexts", which Paper I keeps, and two passages of its Section 6.4,
+%   with their cross-references changed: results of Paper I are cited as
+%   [I] with their names. Section 1 is new, and so is the proposition
+%   "Relays and values" at the end of Section 6.
+% - Paper I cites this supplement as a whole, not its sections.
+
+\input{preamble}
+
+\begin{document}
+
+\maketitle
+
+% Standalone attribution: the exact legal rights holder and scope are in LICENSE.md.
+\begin{center}
+\small Copyright \textcopyright{} 2026 Synthetic LLC.
+Original material is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Third-party material is excluded; see the
+\href{https://github.com/synthetic-research/transcendental-syntax/blob/main/LICENSE.md}{repository licence}.
+\end{center}
+
+\begin{abstract}
+Paper~I compares counts beside contexts degree by degree; this supplement
+studies the coarser relation that sums them over the degrees, under
+structural maximality. Summed, a count can be infinite, and an infinite
+fibre at one slot of a shape makes its term infinite unless another fibre
+is empty. On a list split into two parts with abelian groups, contexts
+then see the objects over the list only through an average of their
+character over the generators of cyclic subgroups, taken on each part,
+and, under further conditions, exactly this average, through sums of two
+probes. Contexts with trivial groups see less: between this average and
+sums of the character over unit powers, with exact answers when the group
+of one part is trivial, when each part is a single variable component, and
+on two directed triangles. An object over a relay
+$[\sy f^+(x), \sy f^-(x)]$ makes infinite the count over the residual of
+every shape with a position on $\sy f$ at a slot.
+\end{abstract}
+
+\tableofcontents
+
+\input{body}
+
+\section*{Companion paper}
+\addcontentsline{toc}{section}{Companion paper}
+\begin{description}
+\item[\hypertarget{companion:I}{[I]}] \emph{A Theory of Compositional
+  Interaction I: Structure}. In preparation.
+\end{description}
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+
+\end{document}
