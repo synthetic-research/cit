@@ -713,7 +713,7 @@ In this part, "≈_set" and "≈" are `EnrichedObject.SameClauses` and `SameCoun
 - **Paper.** Proposition 5.3: for every constellation Φ and selection B, Ex_B(ι(Φ)) and Ex_B(Φ) have the same diagrams, classes and residual values, and the labels of the residuals are their templates. Also Ex(ι(Ψ) ⊎ ι(T)) = Ex(Ψ ⊎ T).
 - **Lean.**
   - `EnrichedObject.embedding`: hiding's acceptance on `embed P` is acceptance under structural maximality, and the classes correspond with variant resolvents.
-  - `accepted_embed`, `complete_embed`, `linkable_embed`.
+  - `accepted_embed`, `complete_embed`, `required_embed`.
   - `residual_embed_values` and `residual_embed_labels`.
   - `embed_union`, `embedding_union`, `embed_union_sameCounts`.
 - **Hypotheses.** None.
