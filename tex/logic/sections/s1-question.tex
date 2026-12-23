@@ -492,13 +492,15 @@ counterexamples are in a companion note \cite{SourcesNote}.
 
 \compI\ asks what information execution must retain to be compositional,
 and fixes the calculus: terms, literals, configurations, programmes and
-their obligations, the two completions, completeness and structural
-maximality, interactions, residuals and execution. Execution must remember
-the label of each value, the obligations of the programme and the
-symmetries of each interaction. With them, its staging theorem holds:
-executing in two stages is executing once, up to an equivalence of
+the requirement each carries, the two completions, completeness and
+structural maximality, interactions, residuals and execution. Under
+structural maximality, execution must remember the label of each value,
+the requirement of the programme and the symmetries of each interaction;
+under completeness, with literal values, it needs only the symmetries.
+With them, its staging theorem
+holds: executing in two stages is executing once, up to an equivalence of
 groupoids that keeps weights, beside every context free of the symbols
-executed first. For fixed obligations, staging is substitution of
+executed first. For a fixed requirement, staging is substitution of
 polynomial functors (its theorems ``Execution is a polynomial functor''
 and ``Staging is substitution of polynomials''). What a context sees
 needs less: sets of residuals need no symmetries, weights only the orders

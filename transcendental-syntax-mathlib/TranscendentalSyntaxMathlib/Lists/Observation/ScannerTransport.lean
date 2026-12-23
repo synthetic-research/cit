@@ -673,7 +673,7 @@ Lemma 4.1, *Erasure*, of Paper IV, which erases plain terms.
 
 This deliberately does not assert equivalence of nonempty labelled
 residuals. An empty residual forces every occurrence to be linked,
-so completeness becomes independent of the labels and support.
+so completeness becomes independent of the labels and extra obligations.
 -/
 section ScalarErasure
 universe u
