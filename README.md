@@ -36,7 +36,7 @@ Each result links to its hypotheses, proof references and related work. The resu
 3. **[III. Logic](tex/logic/)** constructs types from tests and asks when their uniform points are exactly proofs.
 4. **[IV. Resources](tex/resources/)** distinguishes representational rank, decision complexity and the number of tests needed to define a type.
 
-Two companion studies cover [composition under structural maximality](tex/maximality-supplement/) and [the scope of statements in the stellar resolution literature](tex/sources-note/). See also the [readings of the primary sources](docs/README.md#readings-of-the-sources).
+Three companion studies cover [composition under structural maximality](tex/maximality-supplement/), [counts summed over degrees](tex/summed-counts-supplement/) and [the scope of statements in the stellar resolution literature](tex/sources-note/). See also the [readings of the primary sources](docs/README.md#readings-of-the-sources).
 
 These drafts have not undergone independent peer review. There is no approved PDF release yet. [Build the papers from TeX](tex/README.md) · [Releases](https://github.com/synthetic-research/transcendental-syntax/releases)
 
