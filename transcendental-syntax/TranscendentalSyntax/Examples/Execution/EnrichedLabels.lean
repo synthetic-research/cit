@@ -8,9 +8,9 @@ value keeps it from being executed alone.
 
 The module is `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]`, with `c` private and `e` public. Its enriched
 execution `Exh_P(Ψ)` has one labelled clause, `[(+e(a) | +e(X))]`: the value `+e(a)` labelled by
-the literal `+e(X)` it instantiates, and the support `{+e(X)}` (`EnrichedLabels.hidden`). The
-context is `T = [-e(b)] ⊎ [d]`, where `d` is a term (`EnrichedLabels.context`). All symbols are
-selected in the final execution.
+the literal `+e(X)` it instantiates, and the extra obligations `{+e(X)}`
+(`EnrichedLabels.hidden`). The context is `T = [-e(b)] ⊎ [d]`, where `d` is a term
+(`EnrichedLabels.context`). All symbols are selected in the final execution.
 
 * **Only `[d]`.** An interaction of `Exh_P(Ψ) ⊎ ι(T)` is accepted exactly when it is the single
   instance of `[d]` (`EnrichedLabels.accepted_iff`). A link would join `+e(a)` and `-e(b)`,
@@ -61,10 +61,10 @@ def exposed : LabelledItem Sym where
   isInstance := ⟨fun _ => .symbol .a, rfl⟩
 
 /-- The enriched execution `Exh_P(Ψ)` of `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]` for `P = {c}`, as the
-paper computes it: the one labelled clause `[(+e(a) | +e(X))]` and the support `{+e(X)}`. -/
+paper computes it: one labelled clause `[(+e(a) | +e(X))]`, and extra obligations `{+e(X)}`. -/
 def hidden : EnrichedObject Unit Sym where
   clauses _ := [exposed]
-  support x := x = eX
+  extraObligations x := x = eX
 
 /-- The context `T = [-e(b)] ⊎ [d]`, where `d` is a term. -/
 def context : Bool → Clause Sym

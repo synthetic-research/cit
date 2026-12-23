@@ -644,7 +644,7 @@ theorem head (i : Idx) {k : Nat} {a : Literal Sym} (hk : (Φ i)[k]? = some (.lit
     | rfl
     | simp [first, lit] at hA
 
-theorem linkableAt (δ : Interaction Idx) : LinkableAt p Φ first δ :=
+theorem requiredAt (δ : Interaction Idx) : RequiredAt p Φ first δ :=
   fun i _ _ _ hk hA _ => head i hk hA
 
 /-- The two classes: `[p, +a, +b]` linked to `[−a]`, or to `[−a, +d]`. -/
@@ -676,7 +676,7 @@ theorem accepted (k : Cls) : (classes k).Accepted Φ first .closed := by
 
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted Φ first .closed) :
     ∃ k, δ.Isomorphic (classes k) := by
-  rcases h.admissible.single_or_pair p (linkableAt δ) with
+  rcases h.admissible.single_or_pair p (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · exfalso
     cases i
@@ -748,7 +748,7 @@ def p : Unit ⊕ First.Cls → Nat
   | .inl _ => 0
   | .inr _ => 1
 
-theorem linkableAt (δ : Interaction (Unit ⊕ First.Cls)) : LinkableAt p Q all δ := by
+theorem requiredAt (δ : Interaction (Unit ⊕ First.Cls)) : RequiredAt p Q all δ := by
   intro i _ k a hk _ hpart
   cases i with
   | inl u =>
@@ -790,7 +790,7 @@ theorem accepted : C.Accepted Q all .closed :=
 
 theorem exhaustive (δ : Interaction (Unit ⊕ First.Cls)) (h : δ.Accepted Q all .closed) :
     δ.Isomorphic C := by
-  rcases h.admissible.single_or_pair p (linkableAt δ) with
+  rcases h.admissible.single_or_pair p (requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · exfalso
     rcases i with ⟨⟩ | (_ | _)
@@ -980,7 +980,7 @@ theorem Cz_resolvent : Cz.resolvent Staged.Q = [const .p, pos .d] := by
 
 theorem staged_exhaustive (δ : Interaction (Unit ⊕ First.Cls))
     (h : δ.Accepted Staged.Q all .maximal) : δ.Isomorphic Staged.C ∨ δ.Isomorphic Cz := by
-  rcases h.admissible.single_or_pair Staged.p (Staged.linkableAt δ) with
+  rcases h.admissible.single_or_pair Staged.p (Staged.requiredAt δ) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, hiso, ha, hb, -, hab⟩
   · exfalso
     rcases i with ⟨⟩ | (_ | _)

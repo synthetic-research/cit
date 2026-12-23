@@ -195,7 +195,7 @@ theorem rigidPub_of_isTree (h : ∀ c, (EnrichedExecution.rep X A c).IsTree) (B 
 
 /-- **Covers keep completeness relative to the obligations**: an occurrence of a cover holds
 the label of the corresponding occurrence, whose link has a copy at it. This is the argument of
-`Interaction.cover_complete`, with linkability in place of a completion. -/
+`Interaction.cover_complete`, with the object's requirement in place of a completion. -/
 theorem complete_cover {δ : Interaction ι} {l₀ : Link} {n : Nat} (hcomp : X.Complete A δ) :
     X.Complete A (δ.cover l₀ n) := by
   rintro ⟨i, p⟩ a ho hlink
