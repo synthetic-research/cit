@@ -515,6 +515,86 @@ Several questions remain open.
   depend on the terms, and weights that read the whole list; and proofs
   of Proposition~\ref{prop:laws} and Theorem~\ref{thm:multiplicities},
   coefficient by coefficient, for the formal sums modulo associativity.
+
+  The notions of Section~\ref{contraction:separating} have published
+  counterparts. Decompositions are the factorisations of factorisation
+  theory \cite[Section~2.2]{GeroldingerZhong2019}, which are not the
+  factorisations of $\operatorname{Fact}(H, \rho)$, and the faces of $H$
+  are its divisor-closed submonoids
+  \cite[Section~2.1]{GeroldingerZhong2019}.
+  Betti degrees and minimal Betti degrees are the Betti elements and the
+  Betti-minimal elements of Garc\'{\i}a-S\'anchez and Ojeda
+  \cite[Section~2]{GarciaSanchezOjeda2010}; the decompositions of a
+  Betti-minimal element have pairwise disjoint supports
+  \cite[Proposition~3]{GarciaSanchezOjeda2010}, so that a minimal
+  presentation can be chosen to contain the pairs $(\gamma, \gamma_r)$
+  whose differences are the minimal relations
+  \cite[Section~1]{GarciaSanchezOjeda2010}. In $\mathbb N$, the iterated
+  free extensions other than $\{0\}$ are the sets $dS$, for integers
+  $d \ge 1$ and the semigroups $S$ that Kirfel and Pellikaan call
+  telescopic \cite[Definition~6.1]{KirfelPellikaan1995}, which are those
+  that Bertin and Carbonne call free
+  \cite[Remark~6.7]{KirfelPellikaan1995}. Up to a factor, they are
+  obtained from $\mathbb N$ by Watanabe's passages from a numerical
+  semigroup $H_1$ to $\langle a, bH_1\rangle$, for an $a \in H_1$ prime
+  to $b \ge 2$ that is not a minimal generator of $H_1$. Such a passage
+  is a free extension of $bH_1$ by $a$, with $\beta = (b)$: the two
+  weightings agree at every annotation for $\langle a, bH_1\rangle$
+  exactly when they agree at every annotation for $bH_1$
+  (Theorem~\ref{thm:contraction-agreement}(1)), just as
+  $\langle a, bH_1\rangle$ is a complete intersection exactly when $H_1$
+  is \cite[Lemma~1]{Watanabe1973}. Delorme obtains every numerical
+  semigroup other than $\mathbb N$ that is a complete intersection as
+  $a_1\Gamma_1 + a_2\Gamma_2$, from two such semigroups $\Gamma_1$ and
+  $\Gamma_2$ with fewer minimal generators, under conditions on the
+  integers $a_1$ and $a_2$ \cite[Proposition~9]{Delorme1976}; Watanabe's
+  passage is the case $\Gamma_2 = \mathbb N$. Delorme's passage does not
+  keep the two weightings in agreement: from
+  $\Gamma_1 = \Gamma_2 = \langle 2, 3\rangle$, an iterated free
+  extension, on which they agree, it gives
+  $5\langle 2, 3\rangle + 7\langle 2, 3\rangle$, the monoid of
+  Observation~\ref{obs:contraction-not-normal}, on which they do not. In
+  general, a free extension of $H'$ by $b_1, \dots, b_m$ and $\beta$ in
+  which $r = \sum_i \beta_i b_i$ is not in the Hilbert basis of $H'$ is
+  the gluing of $H'$ and the free monoid on $b_1, \dots, b_m$ by $r$, in
+  the sense of Garc\'{\i}a S\'anchez, Ojeda and Rosales
+  \cite[Section~1]{GarciaSanchezOjedaRosales2012}, and every gluing of
+  $H'$ and a free monoid by an element $r$ is such a free extension.
+  Every iterated free extension has a chain whose steps add elements of
+  $B$ (Proposition~\ref{prop:contraction-iterated-free}), in which each
+  $r$, a sum of at least two elements of $B$, is then not in the Hilbert
+  basis of the smaller monoid: the iterated free extensions are the
+  monoids obtained from a free monoid by gluing on free monoids, one at a
+  time.
+  Among them are the monoids with a single Betti degree $d$, which are
+  glued in this way by $d$ at every step
+  \cite[Theorem~6, Corollary~10]{GarciaSanchezOjedaRosales2012}. In the
+  simplicial case, where the cone of $H$ has as many facets as its
+  dimension, Watanabe's classification of the finite abelian groups whose
+  rings of invariants are complete intersections
+  \cite[Theorem~2.1]{Watanabe1980} gives another proof of
+  Corollary~\ref{cor:contraction-normal-ci}: in the coordinates given by
+  the facets, the algebra of a normal complete intersection is one of his
+  rings \cite[Remark~2.14]{Watanabe1980}, which adjoin one monomial at a
+  time, with a power $w \ge 2$ that is a product of monomials already
+  there \cite[proof of Proposition~1.7]{Watanabe1980}, each step being a
+  free extension by one element, with $\beta = (w)$. Nakajima's
+  classification extends
+  Watanabe's to all toric local complete intersections, as Dais, Haase
+  and Ziegler note, and they restate it with polytopes
+  \cite[Sections~1 and~4]{DaisHaaseZiegler1999}. On one object of each
+  isomorphism class, the numbers $n(h, g)$ form the coarse zeta function
+  of $\operatorname{Fact}(H, \rho)$ in Leinster's sense, which is
+  invertible, and $w(h)$ is the sum over $g$ of the coarse M\"obius
+  function at $(h, g)$ \cite[Section~1]{Leinster2012}; $w^{\le}$ is
+  obtained in the same way from the poset reflection, in which $h \le g$
+  when there is a morphism $h \to g$ \cite[Example~2.3]{Leinster2012}.
+  Even on one object of each class, $\operatorname{Fact}(H, \rho)$ is in
+  general not a M\"obius category in the sense of Content, Lemay and
+  Leroux, which requires every isomorphism to be an identity
+  \cite[Theorem~6.1]{Leinster2012}, as two equal columns with equal rows
+  can be exchanged. We know of no criterion, in this literature, for the
+  two weightings to agree.
 \item \emph{Literature.} The dictionary with perturbative quantum field
   theory (Table~\ref{classical:tab-physics}) is a theorem in every row
   that has a counterpart: for ground configurations, the effective action,

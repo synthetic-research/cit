@@ -1645,12 +1645,48 @@ multiple of it does. Every $H_S$ is normal: a vector of $\mathbb Z^V$ with
 a positive multiple in $H_S$ has nonnegative entries and solves the pairs
 of $S$.
 
+Agreement can be tested at annotations with one atom.
+
+\begin{proposition}[One atom]\label{prop:contraction-one-atom}
+Let $H$ be a submonoid of $\mathbb N^V$ and $\rho \in \mathbb N^{V \times
+A}$. Let $M$ be a positive integer larger than every entry of $\rho$,
+number the atoms by a bijection $a \mapsto i(a)$ of $A$ onto
+$\{0, \dots, \lvert A\rvert - 1\}$, and let $\varphi \in \mathbb N^A$
+have the entries $\varphi_a := M^{i(a)}$. Then
+$\Phi(Z, C, L) := (Z, C, L\varphi)$, with $\Phi\tau := \tau$ on
+morphisms, is a fully faithful functor $\Phi$ from
+$\operatorname{Fact}(H, \rho)$ to $\operatorname{Fact}(H, \rho\varphi)$,
+where the annotation $\rho\varphi$ has one atom; it is injective on
+isomorphism classes, and every object $g'$ with $g' \ge \Phi h$ for an
+object $h$ is $\Phi g$ for an object $g$. So, for all objects $g$ and
+$h$ of $\operatorname{Fact}(H, \rho)$, $w(\Phi g) = w(g)$,
+$w^{\le}(\Phi g) = w^{\le}(g)$ and
+$\sum_{g' \ge \Phi h} w(g') = \sum_{g' \ge h} w(g')$, each side in its
+own category: the two weightings agree at $\rho$ when they agree at
+$\rho\varphi$, and they agree at every annotation as soon as they agree
+at every annotation with one atom.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The witnesses of Proposition~\ref{prop:contraction-order-only}, of
+Theorem~\ref{thm:contraction-agreement}(3) below and of
+Observation~\ref{obs:contraction-not-normal} have one atom, and the
+proposition explains why one atom loses nothing. Agreement at $\rho$ does
+not give agreement at $\rho\varphi$: for the pair $x + y \eqd u + u + v$,
+the two weightings agree at the annotation with two atoms whose columns
+are $(1, 1, 0, 2)$ and $(1, 1, 1, 0)$, in this order, but not at
+$(5, 5, 4, 2)$, which is $\rho\varphi$ for $M = 4$, by
+Proposition~\ref{prop:contraction-order-only}
+(Appendix~\ref{app:proofs-contraction}).
+
 \begin{theorem}[Agreement]\label{thm:contraction-agreement}
 Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
 \begin{enumerate}
-\item If $H$ is a free extension of $H'$, and the two weightings agree at
-  every annotation for $H'$, they agree at every annotation for $H$. So
-  they agree at every annotation when $H$ is an iterated free extension.
+\item If $H$ is a free extension of $H'$, the two weightings agree at
+  every annotation for $H$ exactly when they agree at every annotation for
+  $H'$; and at an annotation at which they do not agree for $H'$, they do
+  not agree for $H$ either. So they agree at every annotation when $H$ is
+  an iterated free extension.
 \item If $F$ is a \emph{face} of $H$, a submonoid that contains $u$ and
   $v$ whenever $u, v \in H$ and $u + v \in F$, and the columns of $\rho$
   lie in $F$, then $\operatorname{Fact}(F, \rho) =
@@ -1658,6 +1694,11 @@ Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
 \item If the minimal relations of $H$ are linearly dependent, the two
   weightings do not agree at some annotation with one atom.
 \end{enumerate}
+By (1) and (3), the two weightings do not agree at some annotation with
+one atom when there is a chain
+$H_0 \subseteq H_1 \subseteq \dots \subseteq H_c = H$ of submonoids, each
+$H_j$ a free extension of $H_{j-1}$, in which the minimal relations of
+$H_0$ are linearly dependent.
 \end{theorem}
 % status: by hand, proof in the paper
 
@@ -1678,6 +1719,46 @@ free monoid by repeating a construction of his, which is a free extension
 with $\beta = (1, \dots, 1)$; so Theorem~\ref{thm:contraction-agreement}(1)
 applies (Appendix~\ref{app:proofs-contraction}).
 
+For normal monoids of rank at most $2$, the converse of
+Corollary~\ref{cor:contraction-normal-ci} holds, and the number of
+elements of $B$ decides.
+
+\begin{theorem}[Rank two]\label{thm:contraction-rank-two}
+Let $H$ be a finitely generated submonoid of $\mathbb N^V$ that is normal
+and of rank at most $2$. The following are equivalent: the two weightings
+agree at every annotation; $H$ is a complete intersection;
+$\lvert B\rvert$ is at most the rank of $H$ plus $1$. If $H$ has rank $2$
+and $\lvert B\rvert \ge 4$, number $B$ as $v_0, \dots, v_e$ so that $v_k$
+is a positive real combination of $v_j$ and $v_l$ whenever $j < k < l$
+(Lemma~\ref{lem:contraction-rank-two-basis}), and let
+$r_1 := v_0 + v_2$, $r_2 := v_1 + v_3$ and $r_3 := v_0 + v_3$; then the
+object $h$ with the columns $r_1$, $r_2$ and $r_3$, each with the row
+$1$, has $\sum_{g \ge h} w(g) = 0$, so that the two weightings do not
+agree at the annotation $r_1 + r_2 + r_3$, with one atom.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{app:proofs-contraction}) uses the classical
+shape of $B$ behind Hirzebruch--Jung continued fractions: in this
+numbering, consecutive elements form a basis of the group that $H$
+generates, and $v_{k-1} + v_{k+1} = a_k v_k$ with integers $a_k \ge 2$.
+Then $r_1$, $r_2$ and $r_3$ are minimal Betti degrees, as any two of
+their decompositions have disjoint supports. In $\mathbb Z^B$, the
+difference $e_0 + e_3 - (a_1 - 1)e_1 - (a_2 - 1)e_2$ of two
+decompositions of $r_3$, with $e_k$ the unit vector at $v_k$, is the sum
+of the differences $e_0 + e_2 - a_1 e_1$ and $e_1 + e_3 - a_2 e_2$ for
+$r_1$ and $r_2$; so the minimal relations are dependent, and the proof of
+Theorem~\ref{thm:contraction-agreement}(3) gives the sum $0$.
+
+\begin{corollary}[Faces of rank two]\label{cor:contraction-rank-two-faces}
+Let $H$ be a finitely generated submonoid of $\mathbb N^V$ that is normal.
+If a face $F$ of $H$ of rank $2$ contains at least four elements of $B$,
+the two weightings do not agree at some annotation with one atom, whose
+column lies in $F$. So every face of rank $2$ of a normal complete
+intersection contains at most three elements of $B$.
+\end{corollary}
+% status: by hand, proof in the paper
+
 The minimal relations lie in the lattice
 $\{\gamma \in \mathbb Z^B : \sum_b \gamma(b) \, b = 0\}$ of the relations
 between the elements of $B$, whose rank is $\lvert B\rvert$ minus the rank
@@ -1696,11 +1777,18 @@ of those of the first two, in a lattice of rank $2$. For
 $x + y \eqd w + \dots + w$, with $n \ge 3$ copies of $w$, $B$ consists of
 the $(i, n - i, 1)$, $0 \le i \le n$, and the solutions with $w = 2$ carry
 $\binom n2$ minimal relations, in a lattice of rank $n - 1$: they are
-dependent, and the weightings do not agree. By
-Theorem~\ref{thm:contraction-agreement}(2), neither do they for the two
-pairs $x + y \eqd u + u$ and $u + v \eqd w + w$, whose solutions with
+dependent, and the weightings do not agree.
+Theorem~\ref{thm:contraction-rank-two}, with $v_k := (k, n - k, 1)$, names
+an annotation where they do not: $r_1 + r_2 + r_3 = (9, 6n - 9, 6)$, for
+instance $(9, 9, 6)$ for $x + y \eqd w + w + w$. By
+Theorem~\ref{thm:contraction-agreement}(2), neither do they agree for the
+two pairs $x + y \eqd u + u$ and $u + v \eqd w + w$, whose solutions with
 $v = 0$ form a face, on which $u = 2w$ and $x + y = 4w$, as for $n = 4$:
 for instance not at $(x, y, u, v, w) = (15, 9, 12, 0, 6)$, with one atom.
+This is the annotation that Corollary~\ref{cor:contraction-rank-two-faces}
+gives: the face contains the five elements $v_k := (4 - k, k, 2, 0, 1)$,
+$0 \le k \le 4$, of $B$, and for them $r_1 + r_2 + r_3 = (15, 9, 12, 0, 6)$
+in Theorem~\ref{thm:contraction-rank-two}.
 
 A complete intersection need not agree. Let $H \subseteq \mathbb
 N$ be generated by $10$, $14$, $15$ and $21$, which form its Hilbert
