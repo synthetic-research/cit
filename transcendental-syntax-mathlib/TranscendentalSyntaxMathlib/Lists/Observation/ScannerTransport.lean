@@ -666,14 +666,14 @@ theorem split_scanner_programme_principal_values (D : Nat)
 end ScannerAutomorphisms
 
 
-/-! ## Labels and obligations do not change the coefficient of `[ ]`
+/-! ## Labels and the requirement do not change the coefficient of `[ ]`
 
 Library infrastructure, used for Theorem 4.25 (RES-043). It is not
 Lemma 4.1, *Erasure*, of Paper IV, which erases plain terms.
 
 This deliberately does not assert equivalence of nonempty labelled
 residuals. An empty residual forces every occurrence to be linked,
-so completeness becomes independent of the labels and extra obligations.
+so completeness becomes independent of the labels and the requirement.
 -/
 section ScalarErasure
 universe u

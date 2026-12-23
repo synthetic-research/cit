@@ -8,16 +8,17 @@ value keeps it from being executed alone.
 
 The module is `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]`, with `c` private and `e` public. Its execution
 `Exh_P(Ψ)` has one labelled clause, `[(+e(a) | +e(X))]`: the value `+e(a)` labelled by
-the literal `+e(X)` it instantiates, and the extra obligations `{+e(X)}`
-(`LabelsAtWork.hidden`). The context is `T = [-e(b)] ⊎ [d]`, where `d` is a term
+the literal `+e(X)` it instantiates, and the requirement that `{+e(X)}` presents, the literals
+`-e(t)` (`LabelsAtWork.hidden`). The context is `T = [-e(b)] ⊎ [d]`, where `d` is a term
 (`LabelsAtWork.context`). All symbols are selected in the final execution.
 
 * **Only `[d]`.** An interaction of `Exh_P(Ψ) ⊎ ι(T)` is accepted exactly when it is the single
   instance of `[d]` (`LabelsAtWork.accepted_iff`). A link would join `+e(a)` and `-e(b)`,
   whose arguments do not unify; without links, an interaction has one instance; alone, the label
-  `+e(X)` and the literal `-e(b)` are each complementary to an obligation, so each must be
-  linked. So the execution has one class (`LabelsAtWork.class_eq_dClass`), and its residual is
-  `[d]` (`LabelsAtWork.residual_dClass`).
+  `+e(X)` and the literal `-e(b)` are each complementary to a label of the union, so each is
+  required, by the representation invariant, and must be linked. So the execution has one
+  class (`LabelsAtWork.class_eq_dClass`), and its residual is `[d]`
+  (`LabelsAtWork.residual_dClass`).
 * **Labels matter.** With the label forgotten, the single instance of `[+e(a)]` is accepted
   against the context (`LabelsAtWork.plain_value_accepted`): `+e(a)` is complementary to no
   literal of the union. This is the class `[+e(a)]` that plain staging keeps, where the paper
@@ -61,10 +62,10 @@ def exposed : LabelledItem Sym where
   isInstance := ⟨fun _ => .symbol .a, rfl⟩
 
 /-- The execution `Exh_P(Ψ)` of `Ψ = [-c(X), +e(X)] ⊎ [+c(a)]` for `P = {c}`, as the
-paper computes it: one labelled clause `[(+e(a) | +e(X))]`, and extra obligations `{+e(X)}`. -/
-def hidden : Programme Unit Sym where
-  clauses _ := [exposed]
-  extraObligations x := x = eX
+paper computes it: one labelled clause `[(+e(a) | +e(X))]`, and the requirement that its label
+and `{+e(X)}` present, the requirement of Paper I's pruned form. -/
+def hidden : Programme Unit Sym :=
+  Programme.presented (fun _ => [exposed]) fun x => x = eX
 
 /-- The context `T = [-e(b)] ⊎ [d]`, where `d` is a term. -/
 def context : Bool → Clause Sym
@@ -148,16 +149,16 @@ theorem instances_eq {A : Sym → Prop} {δ : Interaction (Unit ⊕ Bool)}
         simp
       exact absurd (hreach 0 1 (h.admissible.connected 1 h1)) (by decide)
 
-/-- A literal label of an instance alone, complementary to an obligation, keeps the instance
-from being accepted alone. -/
+/-- A literal label of an instance alone, complementary to a label, is required, so it keeps
+the instance from being accepted alone. -/
 private theorem not_accepted_alone {s : Unit ⊕ Bool} {x y : Literal Sym}
-    (hx : object.labels s = [.literal x]) (hy : object.Obligation y)
+    (hx : object.labels s = [.literal x]) (hy : object.IsLabel y)
     (hxy : x.Complementary y) :
     ¬ object.Accepted (fun _ => True) ⟨[s], []⟩ := by
   intro h
   have hlit : (⟨[s], []⟩ : Interaction (Unit ⊕ Bool)).literal object.labels ⟨0, 0⟩ = some x := by
     simp [Interaction.literal, Interaction.item, hx, Item.literal?]
-  have hend := h.complete ⟨0, 0⟩ x hlit ⟨trivial, y, hy, hxy⟩
+  have hend := h.complete ⟨0, 0⟩ x hlit ⟨trivial, Programme.requirement_of_isLabel hy hxy⟩
   simp [Interaction.endpoints] at hend
 
 /-- **The accepted interactions.** Against the context, an interaction of `Exh_P(Ψ) ⊎ ι(T)`
@@ -173,10 +174,10 @@ theorem accepted_iff {δ : Interaction (Unit ⊕ Bool)} :
     subst hs hl
     rcases s with u | _ | _
     · refine absurd h (not_accepted_alone (labels_inl u) (y := eB)
-        (Or.inl ⟨.inr false, by rw [labels_inr_false]; simp⟩) ?_)
+        ⟨.inr false, by rw [labels_inr_false]; simp⟩ ?_)
       exact ⟨by decide, rfl, fun _ => .symbol .b, Term.var, rfl⟩
     · refine absurd h (not_accepted_alone labels_inr_false (y := eX)
-        (Or.inl ⟨.inl (), by rw [labels_inl]; simp⟩) ?_)
+        ⟨.inl (), by rw [labels_inl]; simp⟩ ?_)
       exact ⟨by decide, rfl, Term.var, fun _ => .symbol .b, rfl⟩
     · rfl
   · rintro rfl
@@ -249,9 +250,7 @@ theorem plain_value_accepted :
       have := List.mem_of_getElem? hx
       simpa [Programme.embed_labels, plainProgramme] using this
     subst hxa
-    obtain ⟨-, y, hy, hc⟩ := hlink
-    rw [Programme.obligation_embed] at hy
-    obtain ⟨t, ht⟩ := hy
+    obtain ⟨y, ⟨t, ht⟩, hc⟩ := Programme.requirement_embed.mp hlink.2
     have hy' : y = eA ∨ y = eB := by
       rcases t with u | _ | _
       · simp [plainProgramme] at ht
