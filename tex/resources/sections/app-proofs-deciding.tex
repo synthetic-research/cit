@@ -94,12 +94,14 @@ of determinants, and evaluate a circuit for each determinant depth first.
 most $n$ bits, and extend $\Omega_K$ by zero rows and columns to a matrix
 $\Omega'$ indexed by $K'$. It has the eigenvalues of $\Omega_K$ and
 otherwise $0$, so $\specrad(\Omega') = \specrad(\Omega_K)$. By
-Lemma~\ref{dec:det-test}, $\specrad(\Omega') < 1$ exactly when $|K'| + 1$
-determinants are positive. Multiply the matrices by the product of the
-denominators of the weights, a positive integer of at most $n^2$ bits, and
+Lemma~\ref{dec:det-test}, $\specrad(\Omega') < 1$ exactly when the $|K'|$
+leading principal submatrices of $1 - \Omega'$, in a fixed order of the
+strings, have positive determinants. Multiply the matrices by the product
+of the denominators of the weights, a positive integer of at most $n^2$
+bits, and
 decide the signs of the determinants of the resulting integer matrices one
 after the other, with a counter of $n + 2$ bits. Each of these matrices
-has the dimension $|K'| < 2^{n+1}$ and entries of at most $n^2 + 2n + 2$
+has a dimension at most $|K'| < 2^{n+1}$ and entries of at most $n^2 + 2n + 2$
 bits, sign included, and each entry is computed in space polynomial in $n$
 from the hypotheses. Write $n'$ for the number of bits of such a matrix;
 then $\log n' = O(n)$.
@@ -168,9 +170,10 @@ $v'$ is reachable from $v$ in at most $n - 1$ steps, that is, at all.
 \emph{Step 2 (membership in $\cc{PL}$).} By
 Proposition~\ref{auto:prop:ground} and Theorem~\ref{thm:spectral}, $\mval
 < \infty$ exactly when the matrix $\Omega$ of the graph has
-$\specrad(\Omega) < 1$, and by Lemma~\ref{dec:det-test}, exactly when $|K|
-+ 1$ matrices have positive determinants, where $K$ is the set of the
-vertices. Multiplied by the product of the denominators of the weights,
+$\specrad(\Omega) < 1$, and by Lemma~\ref{dec:det-test}, exactly when $|K|$
+matrices have positive determinants, the leading principal submatrices of
+$1 - \Omega$ in a fixed order of the set $K$ of the vertices. Multiplied by
+the product of the denominators of the weights,
 they become integer matrices whose entries are sums of products of the
 numerators and the denominators of the weights, computed in logarithmic
 space, since iterated multiplication is \cite[Cor.~6.3 and

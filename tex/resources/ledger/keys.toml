@@ -800,3 +800,9 @@ label = "types:rem-heawood"
 
 [RES-266]
 label = "types:lem-trees"
+
+[RES-300]
+label = "frag:thm-shift-graded-steps"
+
+[RES-301]
+label = "frag:prop-endpoint-height"
