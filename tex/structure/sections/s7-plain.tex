@@ -506,9 +506,9 @@ and the counts of the last two agree if $\rigpub{A}{B}$ holds for $P$. No
 other hypothesis on $P$ is needed.
 \end{proposition}
 % status: partly Lean: the statements with the groups forgotten,
-% EnrichedObject.hide_embed_sameClauses,
-% EnrichedObject.hide_embed_sameCounts_of_rigidPub,
-% EnrichedObject.hide_embed_bijective_withResolvent, at main 8438f77d; by
+% Programme.hide_embed_sameClauses,
+% Programme.hide_embed_sameCounts_of_rigidPub,
+% Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by
 % hand: the equivalence with the groups kept, proof in the paper
 
 \begin{proof}
@@ -647,8 +647,9 @@ class of its own: stubs encode the requirement for a final execution. A set
 $S$ as in the theorem exists exactly when $\Req(X)$ is ground
 (Theorem~\ref{thm:ground-instances}(4)), as $\Req(X)$ contains what the
 labels require, and any symbol of which $X$ and $W$ are free can serve as
-$g$. With stubs, a module is represented by a plain programme
-when its values are its labels, and by its labelled residuals otherwise.
+$g$. With stubs, a module with a ground requirement is represented by a
+plain programme when its values are its labels, and by its labelled
+residuals otherwise.
 
 \begin{theorem}[Labelled and ground stubs]\label{thm:B2}\label{thm:B1}
 Under structural maximality, let $P$ be a plain module with private

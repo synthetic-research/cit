@@ -348,7 +348,7 @@ The graph check lands in the same pull request as each relocation. A rule is nev
 - **I2. Series at 1 satisfy the rules of execution.** An instance of `ExecutionRules` for #679's series. It needs head symbols separate from the symbols inside terms, because the rules relabel the symbols of literals only.
 - **I3. Prog carries types.** Prog with a chosen predicate on scalars is an instance of #680's structure. The instance lives in `Connections/`, which imports both theories, so neither theory imports the other.
 - **One type of interactions.** Each package has its own type of interactions, `Interaction`, with its own `Interaction.Iso` and `Interaction.Solvable`, and `Lists/Translation` translates between them. Unifying them comes before the namespaces are merged (Section 3), and it retires the bridge (below).
-- **One type for one programme.** Three Lean types present the same programme: `EnrichedObject` (`Execution/Labelled/`), `Family` (`Lists/Families/`) and #679's `Programme` (`Lists/AtOne/`). Theory map I17.
+- **One type for one programme.** Three Lean types present the same programme: `TranscendentalSyntax.Programme` (`Execution/Labelled/`), `Family` (`Lists/Families/`) and #679's `Programme` (`Lists/AtOne/`). Theory map I17.
 - **#659's programmes with groups,** extracted.
 
 **Two retirements need the owner's word, each on its own:**

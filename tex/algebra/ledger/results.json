@@ -4168,12 +4168,12 @@
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
-   "status": "partly Lean: for presented requirements, trivial groups and Y free of A, TranscendentalSyntax.EnrichedObject.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper",
+   "status": "partly Lean: for presented requirements, trivial groups and Y free of A, TranscendentalSyntax.Programme.hide_union_hide_sameClauses; for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff (the last sentence), Contraction.Family.residuals_staged and Contraction.Family.residuals_staged_sum; all at main 5614c167; by hand: the rest, including requirements that are not presented, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.hide_union_hide_sameClauses",
+     "name": "Programme.hide_union_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 211
+     "line": 212
     },
     {
      "name": "Contraction.Family.coeff_coeff_weightedExecution_ne_zero_iff",

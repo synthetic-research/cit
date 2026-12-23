@@ -938,50 +938,50 @@
    "section": "3.3",
    "section_title": "Programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: the agreement with the library's execution of plain programmes, EnrichedObject.embedding, EnrichedObject.embedding_union, EnrichedObject.accepted_embed, EnrichedObject.complete_embed, EnrichedObject.embedClass, EnrichedObject.embedClassInv, EnrichedObject.resolvent_embedClass, EnrichedObject.residual_embed_values, EnrichedObject.residual_embed_labels, at main 8438f77d; by hand: the statement, which restates the definitions, proof in the paper",
+   "status": "partly Lean: the agreement with the library's execution of plain programmes, Programme.embedding, Programme.embedding_union, Programme.accepted_embed, Programme.complete_embed, Programme.embedClass, Programme.embedClassInv, Programme.resolvent_embedClass, Programme.residual_embed_values, Programme.residual_embed_labels, at main 8438f77d; by hand: the statement, which restates the definitions, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.embedding",
+     "name": "Programme.embedding",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     },
     {
-     "name": "EnrichedObject.embedding_union",
+     "name": "Programme.embedding_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     },
     {
-     "name": "EnrichedObject.accepted_embed",
+     "name": "Programme.accepted_embed",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 62
     },
     {
-     "name": "EnrichedObject.complete_embed",
+     "name": "Programme.complete_embed",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 54
     },
     {
-     "name": "EnrichedObject.embedClass",
+     "name": "Programme.embedClass",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 102
     },
     {
-     "name": "EnrichedObject.embedClassInv",
+     "name": "Programme.embedClassInv",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 108
     },
     {
-     "name": "EnrichedObject.resolvent_embedClass",
+     "name": "Programme.resolvent_embedClass",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 131
     },
     {
-     "name": "EnrichedObject.residual_embed_values",
+     "name": "Programme.residual_embed_values",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 78
     },
     {
-     "name": "EnrichedObject.residual_embed_labels",
+     "name": "Programme.residual_embed_labels",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 84
     }
@@ -1526,10 +1526,10 @@
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: the labelled lists (EnrichedObject.embedding and the declarations of Proposition prop:embedding), at main 8438f77d; by hand: the requirement and its pruning, proof in the paper",
+   "status": "partly Lean: the labelled lists (Programme.embedding and the declarations of Proposition prop:embedding), at main 8438f77d; by hand: the requirement and its pruning, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.embedding",
+     "name": "Programme.embedding",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     }
@@ -1572,16 +1572,16 @@
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: item 1 for the pruned form of P_c, with the requirement presented by {e^+(x)}, given as computed here by hand (EnrichedLabels.hidden): [d] is the only class against T (EnrichedLabels.class_eq_dClass), and r((P + T)_S) = [d] (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the computation of P_c and its pruning, and item 2, proof in the paper",
+   "status": "partly Lean: item 1 for the pruned form of P_c, with the requirement presented by {e^+(x)}, given as computed here by hand (LabelsAtWork.hidden): [d] is the only class against T (LabelsAtWork.class_eq_dClass), and r((P + T)_S) = [d] (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the computation of P_c and its pruning, and item 2, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedLabels.hidden",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean",
+     "name": "LabelsAtWork.hidden",
+     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean",
      "line": 65
     },
     {
-     "name": "EnrichedLabels.class_eq_dClass",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/EnrichedLabels.lean",
+     "name": "LabelsAtWork.class_eq_dClass",
+     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Execution/LabelsAtWork.lean",
      "line": 207
     },
     {
@@ -2629,40 +2629,40 @@
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) for X and W whose requirements are presented, for A in B and X with trivial groups, EnrichedObject.expansionClass_surjective, EnrichedObject.hiding_resolventsAgree, EnrichedObject.hiding_sameClauses, and for all A and B, EnrichedObject.hide_union_hide_sameClauses; (2) and (3), the same with EnrichedObject.embedding_union and EnrichedObject.embedding, in (2) for programmes in place of T whose requirements are presented; (4) for the pruned programmes, EnrichedObject.ofModule_union, at main 8438f77d; by hand: the rest, including requirements that are not presented in (1) and in (2), proof in the paper",
+   "status": "partly Lean: (1) for X and W whose requirements are presented, for A in B and X with trivial groups, Programme.expansionClass_surjective, Programme.hiding_resolventsAgree, Programme.hiding_sameClauses, and for all A and B, Programme.hide_union_hide_sameClauses; (2) and (3), the same with Programme.embedding_union and Programme.embedding, in (2) for programmes in place of T whose requirements are presented; (4) for the pruned programmes, Programme.ofModule_union, at main 8438f77d; by hand: the rest, including requirements that are not presented in (1) and in (2), proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.expansionClass_surjective",
+     "name": "Programme.expansionClass_surjective",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 613
     },
     {
-     "name": "EnrichedObject.hiding_resolventsAgree",
+     "name": "Programme.hiding_resolventsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 642
     },
     {
-     "name": "EnrichedObject.hiding_sameClauses",
+     "name": "Programme.hiding_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 667
     },
     {
-     "name": "EnrichedObject.hide_union_hide_sameClauses",
+     "name": "Programme.hide_union_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 211
+     "line": 212
     },
     {
-     "name": "EnrichedObject.embedding_union",
+     "name": "Programme.embedding_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     },
     {
-     "name": "EnrichedObject.embedding",
+     "name": "Programme.embedding",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 150
     },
     {
-     "name": "EnrichedObject.ofModule_union",
+     "name": "Programme.ofModule_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Union.lean",
      "line": 600
     }
@@ -2763,57 +2763,57 @@
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose requirements are presented, with the groups forgotten, on sets, and on counts under rigidity, EnrichedObject.union_comm, EnrichedObject.hide_hide_sameClauses, EnrichedObject.hide_or_sameClauses_hide_hide, EnrichedObject.hide_hide_sameCounts, EnrichedObject.compose_assoc_sameClauses, EnrichedObject.compose_assoc_sameCounts, EnrichedObject.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of (ii) and (iv), EnrichedObject.ContextEquivE.union, EnrichedObject.ContextEquivE.hide_symbol, EnrichedObject.compose_assoc_contextEquivE; at main 8438f77d; by hand: the equivalences of the theorem, with labels and groups kept, also for requirements that are not presented, proof in the paper",
+   "status": "partly Lean: for programmes whose requirements are presented, with the groups forgotten, on sets, and on counts under rigidity, Programme.union_comm, Programme.hide_hide_sameClauses, Programme.hide_or_sameClauses_hide_hide, Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses, Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of (ii) and (iv), Programme.ContextEquivE.union, Programme.ContextEquivE.hide_symbol, Programme.compose_assoc_contextEquivE; at main 8438f77d; by hand: the equivalences of the theorem, with labels and groups kept, also for requirements that are not presented, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.union_comm",
+     "name": "Programme.union_comm",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Objects.lean",
      "line": 222
     },
     {
-     "name": "EnrichedObject.hide_hide_sameClauses",
+     "name": "Programme.hide_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 244
+     "line": 245
     },
     {
-     "name": "EnrichedObject.hide_or_sameClauses_hide_hide",
+     "name": "Programme.hide_or_sameClauses_hide_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 252
+     "line": 253
     },
     {
-     "name": "EnrichedObject.hide_hide_sameCounts",
+     "name": "Programme.hide_hide_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 331
+     "line": 332
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameClauses",
+     "name": "Programme.compose_assoc_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 295
+     "line": 296
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameCounts",
+     "name": "Programme.compose_assoc_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 340
+     "line": 341
     },
     {
-     "name": "EnrichedObject.hide_hide_self",
+     "name": "Programme.hide_hide_self",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 492
+     "line": 493
     },
     {
-     "name": "EnrichedObject.ContextEquivE.union",
+     "name": "Programme.ContextEquivE.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 154
     },
     {
-     "name": "EnrichedObject.ContextEquivE.hide_symbol",
+     "name": "Programme.ContextEquivE.hide_symbol",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 179
     },
     {
-     "name": "EnrichedObject.compose_assoc_contextEquivE",
+     "name": "Programme.compose_assoc_contextEquivE",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 597
+     "line": 598
     }
    ],
    "proofs": [
@@ -3928,45 +3928,45 @@
    "section": "6.1",
    "section_title": "Observations",
    "status_class": "partly Lean",
-   "status": "partly Lean: for A in B and programmes whose clauses carry no groups and whose requirements are presented, EnrichedObject.expansionClass_surjective, EnrichedObject.hiding_resolventsAgree, EnrichedObject.expansionClass_injectiveAt_iff, EnrichedObject.injectiveOn_of_countsAgree, EnrichedObject.countsAgree_of_injectiveOn, EnrichedObject.hiding_sameCounts_of_rigidPub, EnrichedObject.rigidPub_of_isTree, EnrichedObject.rigidPub_of_finiteClasses, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the counts from injectivity over the residuals with finitely many direct classes, and the necessity of rigid_pub(A, B), proof in the paper",
+   "status": "partly Lean: for A in B and programmes whose clauses carry no groups and whose requirements are presented, Programme.expansionClass_surjective, Programme.hiding_resolventsAgree, Programme.expansionClass_injectiveAt_iff, Programme.injectiveOn_of_countsAgree, Programme.countsAgree_of_injectiveOn, Programme.hiding_sameCounts_of_rigidPub, Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the counts from injectivity over the residuals with finitely many direct classes, and the necessity of rigid_pub(A, B), proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.expansionClass_surjective",
+     "name": "Programme.expansionClass_surjective",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 613
     },
     {
-     "name": "EnrichedObject.hiding_resolventsAgree",
+     "name": "Programme.hiding_resolventsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean",
      "line": 642
     },
     {
-     "name": "EnrichedObject.expansionClass_injectiveAt_iff",
+     "name": "Programme.expansionClass_injectiveAt_iff",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 266
+     "line": 267
     },
     {
-     "name": "EnrichedObject.injectiveOn_of_countsAgree",
+     "name": "Programme.injectiveOn_of_countsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 389
+     "line": 390
     },
     {
-     "name": "EnrichedObject.countsAgree_of_injectiveOn",
+     "name": "Programme.countsAgree_of_injectiveOn",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 406
+     "line": 407
     },
     {
-     "name": "EnrichedObject.hiding_sameCounts_of_rigidPub",
+     "name": "Programme.hiding_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 313
+     "line": 314
     },
     {
-     "name": "EnrichedObject.rigidPub_of_isTree",
+     "name": "Programme.rigidPub_of_isTree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Rigidity.lean",
      "line": 190
     },
     {
-     "name": "EnrichedObject.rigidPub_of_finiteClasses",
+     "name": "Programme.rigidPub_of_finiteClasses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Rigidity.lean",
      "line": 273
     }
@@ -4812,8 +4812,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3989,
-     "end_line": 4025
+     "line": 3992,
+     "end_line": 4028
     }
    ],
    "cites": [
@@ -4858,8 +4858,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4029,
-     "end_line": 4096
+     "line": 4032,
+     "end_line": 4099
     }
    ],
    "cites": [
@@ -4893,8 +4893,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4100,
-     "end_line": 4133
+     "line": 4103,
+     "end_line": 4136
     }
    ],
    "cites": [
@@ -4962,8 +4962,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4137,
-     "end_line": 4226
+     "line": 4140,
+     "end_line": 4229
     }
    ],
    "cites": [
@@ -4999,8 +4999,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4571,
-     "end_line": 4670
+     "line": 4581,
+     "end_line": 4680
     }
    ],
    "cites": [
@@ -5047,8 +5047,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4702,
-     "end_line": 4830
+     "line": 4712,
+     "end_line": 4840
     }
    ],
    "cites": [
@@ -5088,8 +5088,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4832,
-     "end_line": 4851
+     "line": 4842,
+     "end_line": 4861
     }
    ],
    "cites": [
@@ -5120,8 +5120,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4853,
-     "end_line": 4916
+     "line": 4863,
+     "end_line": 4926
     }
    ],
    "cites": [
@@ -5158,8 +5158,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4918,
-     "end_line": 5006
+     "line": 4928,
+     "end_line": 5016
     }
    ],
    "cites": [
@@ -5217,8 +5217,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5352,
-     "end_line": 5563
+     "line": 5362,
+     "end_line": 5573
     }
    ],
    "cites": [
@@ -5235,9 +5235,9 @@
     "context:thm-split-plain",
     "context:lem-whole-copies"
    ],
-   "fingerprint": "cebc53f24124da6c",
+   "fingerprint": "ef210c3dab609ff2",
    "proof_fingerprint": "ea9de27954537502",
-   "statement": "Let $K$ be as above, and let $X$ and $Y$ be programmes with the same\nrequirement and finitely many classes, all over $K$. The following are\nequivalent:\n\\begin{enumerate}\n\\item for every programme $W$ whose objects have trivial groups, every set\n  $B$ of symbols and every requirement $\\selr$, the interactions over\n  $X + W$ and over $Y + W$ accepted on $B$ relative to $\\selr$ have, in each\n  degree, equally many classes over each list;\n\\item for a completion $\\gamma$, $(X + W)^\\gamma_{\\Sym}$ and\n  $(Y + W)^\\gamma_{\\Sym}$ have the same counts, refined by degree, for\n  every ring-cover context $W$ of $K$;\n\\item the same holds for every padded cover context $W$ of $K$;\n\\item $X$ and $Y$ are related by a support twist.\n\\end{enumerate}\nIn (2), finitely many ring-cover contexts, which depend only on $K$,\nsuffice. When the groups $A_i$ act semiregularly, (4) says that some unit\nfamily $\\kappa$ has $\\chi_Y(\\tau^\\kappa_l(h); z) = \\chi_X(h; z)$ for every\n$l \\ge 1$ and every $h \\in G$. When $K$ has one variable component, (4)\nsays that $\\chi_X = \\chi_Y$, and then $(X + W)^\\gamma_B$ and\n$(Y + W)^\\gamma_B$ have the same counts, refined by degree, for every\nprogramme $W$, every set $B$ of symbols and either completion $\\gamma$.",
+   "statement": "Let $K$ be as above, with infinitely many symbols that do not occur in\n$K$, and let $X$ and $Y$ be programmes with the same requirement and\nfinitely many classes, all over $K$. The following are equivalent:\n\\begin{enumerate}\n\\item for every programme $W$ whose objects have trivial groups, every set\n  $B$ of symbols and every requirement $\\selr$, the interactions over\n  $X + W$ and over $Y + W$ accepted on $B$ relative to $\\selr$ have, in each\n  degree, equally many classes over each list;\n\\item for a completion $\\gamma$, $(X + W)^\\gamma_{\\Sym}$ and\n  $(Y + W)^\\gamma_{\\Sym}$ have the same counts, refined by degree, for\n  every ring-cover context $W$ of $K$;\n\\item the same holds for every padded cover context $W$ of $K$;\n\\item $X$ and $Y$ are related by a support twist.\n\\end{enumerate}\nIn (2), finitely many ring-cover contexts, which depend only on $K$,\nsuffice. When the groups $A_i$ act semiregularly, (4) says that some unit\nfamily $\\kappa$ has $\\chi_Y(\\tau^\\kappa_l(h); z) = \\chi_X(h; z)$ for every\n$l \\ge 1$ and every $h \\in G$. When $K$ has one variable component, (4)\nsays that $\\chi_X = \\chi_Y$, and then $(X + W)^\\gamma_B$ and\n$(Y + W)^\\gamma_B$ have the same counts, refined by degree, for every\nprogramme $W$, every set $B$ of symbols and either completion $\\gamma$.",
    "checks": []
   },
   {
@@ -5289,8 +5289,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5565,
-     "end_line": 5785
+     "line": 5575,
+     "end_line": 5795
     }
    ],
    "cites": [
@@ -5345,8 +5345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6018,
-     "end_line": 6265
+     "line": 6028,
+     "end_line": 6275
     }
    ],
    "cites": [
@@ -5479,8 +5479,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6267,
-     "end_line": 6343
+     "line": 6277,
+     "end_line": 6353
     }
    ],
    "cites": [
@@ -6071,22 +6071,22 @@
    "section": "7.3",
    "section_title": "Under structural maximality",
    "status_class": "partly Lean",
-   "status": "partly Lean: the statements with the groups forgotten, EnrichedObject.hide_embed_sameClauses, EnrichedObject.hide_embed_sameCounts_of_rigidPub, EnrichedObject.hide_embed_bijective_withResolvent, at main 8438f77d; by hand: the equivalence with the groups kept, proof in the paper",
+   "status": "partly Lean: the statements with the groups forgotten, Programme.hide_embed_sameClauses, Programme.hide_embed_sameCounts_of_rigidPub, Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by hand: the equivalence with the groups kept, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.hide_embed_sameClauses",
+     "name": "Programme.hide_embed_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/PreExecution.lean",
      "line": 64
     },
     {
-     "name": "EnrichedObject.hide_embed_sameCounts_of_rigidPub",
+     "name": "Programme.hide_embed_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 422
+     "line": 423
     },
     {
-     "name": "EnrichedObject.hide_embed_bijective_withResolvent",
+     "name": "Programme.hide_embed_bijective_withResolvent",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 434
+     "line": 435
     }
    ],
    "proofs": [
@@ -6189,8 +6189,8 @@
    "title": "Labelled and ground stubs",
    "label": "thm:B2",
    "file": "sections/s7-plain.tex",
-   "line": 653,
-   "end_line": 672,
+   "line": 654,
+   "end_line": 673,
    "section": "7.4",
    "section_title": "Plain representations",
    "status_class": "by hand",
@@ -6227,8 +6227,8 @@
    "title": "Executed links",
    "label": "def:executed-links",
    "file": "sections/s7-plain.tex",
-   "line": 711,
-   "end_line": 739,
+   "line": 712,
+   "end_line": 740,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "none",
@@ -6253,8 +6253,8 @@
    "title": "Sealing a link",
    "label": "ex:sealing",
    "file": "sections/s7-plain.tex",
-   "line": 754,
-   "end_line": 767,
+   "line": 755,
+   "end_line": 768,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6277,8 +6277,8 @@
    "title": "Sealing without stubs loses eligibility",
    "label": "thm:C0",
    "file": "sections/s7-plain.tex",
-   "line": 821,
-   "end_line": 832,
+   "line": 822,
+   "end_line": 833,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6311,8 +6311,8 @@
    "title": "Lower bounds for plain representations",
    "label": "prop:LB",
    "file": "sections/s7-plain.tex",
-   "line": 883,
-   "end_line": 902,
+   "line": 884,
+   "end_line": 903,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6321,8 +6321,8 @@
    "proofs": [
     {
      "file": "sections/s7-plain.tex",
-     "line": 905,
-     "end_line": 919
+     "line": 906,
+     "end_line": 920
     }
    ],
    "cites": [],
@@ -6343,8 +6343,8 @@
    "title": "Private links are forced",
    "label": "thm:private-links",
    "file": "sections/s7-plain.tex",
-   "line": 954,
-   "end_line": 962,
+   "line": 955,
+   "end_line": 963,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6367,8 +6367,8 @@
    "title": "How many links",
    "label": "prop:how-many-links",
    "file": "sections/s7-plain.tex",
-   "line": 969,
-   "end_line": 986,
+   "line": 970,
+   "end_line": 987,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6391,8 +6391,8 @@
    "title": "Caps and marked caps",
    "label": "thm:caps",
    "file": "sections/s7-plain.tex",
-   "line": 1058,
-   "end_line": 1088,
+   "line": 1059,
+   "end_line": 1089,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6430,8 +6430,8 @@
    "title": "Transparent wires",
    "label": "def:transparent-wires",
    "file": "sections/s7-plain.tex",
-   "line": 1122,
-   "end_line": 1140,
+   "line": 1123,
+   "end_line": 1141,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "none",
@@ -6454,8 +6454,8 @@
    "title": "Executing a live public link",
    "label": "thm:transparent",
    "file": "sections/s7-plain.tex",
-   "line": 1154,
-   "end_line": 1171,
+   "line": 1155,
+   "end_line": 1172,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6500,8 +6500,8 @@
    "title": "A symmetric boundary",
    "label": "prop:symmetric-boundary",
    "file": "sections/s7-plain.tex",
-   "line": 1211,
-   "end_line": 1234,
+   "line": 1212,
+   "end_line": 1235,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "partly Lean",
@@ -6539,8 +6539,8 @@
    "title": "Weights need cycles",
    "label": "prop:weights-need-cycles",
    "file": "sections/s7-plain.tex",
-   "line": 1254,
-   "end_line": 1265,
+   "line": 1255,
+   "end_line": 1266,
    "section": "7.5",
    "section_title": "Limits of plain representations",
    "status_class": "by hand",
@@ -6549,8 +6549,8 @@
    "proofs": [
     {
      "file": "sections/s7-plain.tex",
-     "line": 1268,
-     "end_line": 1281
+     "line": 1269,
+     "end_line": 1282
     }
    ],
    "cites": [
@@ -7625,20 +7625,20 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
-   "status": "partly Lean: for plain contexts on counts under rigid_pub(H, S), EnrichedObject.hiding_sameCounts_of_rigidPub, EnrichedObject.injectiveOn_of_countsAgree, with EnrichedObject.embedding_union, at main 8438f77d; by hand: the rest, proof in the paper",
+   "status": "partly Lean: for plain contexts on counts under rigid_pub(H, S), Programme.hiding_sameCounts_of_rigidPub, Programme.injectiveOn_of_countsAgree, with Programme.embedding_union, at main 8438f77d; by hand: the rest, proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.hiding_sameCounts_of_rigidPub",
+     "name": "Programme.hiding_sameCounts_of_rigidPub",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 313
+     "line": 314
     },
     {
-     "name": "EnrichedObject.injectiveOn_of_countsAgree",
+     "name": "Programme.injectiveOn_of_countsAgree",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 389
+     "line": 390
     },
     {
-     "name": "EnrichedObject.embedding_union",
+     "name": "Programme.embedding_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean",
      "line": 162
     }
@@ -7673,47 +7673,47 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, EnrichedObject.hide_hide_sameClauses, EnrichedObject.hide_or_sameClauses_hide_hide, EnrichedObject.hide_hide_sameCounts, EnrichedObject.compose_assoc_sameClauses, EnrichedObject.compose_assoc_sameCounts, EnrichedObject.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of the corollary, EnrichedObject.ContextEquivE.hide_symbol, EnrichedObject.ContextEquivN.hide_symbol; at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the contextual equivalences with labels kept, and the criterion in (i), proof in the paper",
+   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, Programme.hide_hide_sameClauses, Programme.hide_or_sameClauses_hide_hide, Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses, Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of the corollary, Programme.ContextEquivE.hide_symbol, Programme.ContextEquivN.hide_symbol; at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, the contextual equivalences with labels kept, and the criterion in (i), proof in the paper",
    "lean": [
     {
-     "name": "EnrichedObject.hide_hide_sameClauses",
+     "name": "Programme.hide_hide_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 244
+     "line": 245
     },
     {
-     "name": "EnrichedObject.hide_or_sameClauses_hide_hide",
+     "name": "Programme.hide_or_sameClauses_hide_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 252
+     "line": 253
     },
     {
-     "name": "EnrichedObject.hide_hide_sameCounts",
+     "name": "Programme.hide_hide_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 331
+     "line": 332
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameClauses",
+     "name": "Programme.compose_assoc_sameClauses",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 295
+     "line": 296
     },
     {
-     "name": "EnrichedObject.compose_assoc_sameCounts",
+     "name": "Programme.compose_assoc_sameCounts",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 340
+     "line": 341
     },
     {
-     "name": "EnrichedObject.hide_hide_self",
+     "name": "Programme.hide_hide_self",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 492
+     "line": 493
     },
     {
-     "name": "EnrichedObject.ContextEquivE.hide_symbol",
+     "name": "Programme.ContextEquivE.hide_symbol",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean",
      "line": 179
     },
     {
-     "name": "EnrichedObject.ContextEquivN.hide_symbol",
+     "name": "Programme.ContextEquivN.hide_symbol",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean",
-     "line": 475
+     "line": 476
     }
    ],
    "proofs": [
@@ -8565,7 +8565,7 @@
    "label": "context:thm-leaf-contexts",
    "file": "sections/app-proofs-context.tex",
    "line": 2858,
-   "end_line": 2880,
+   "end_line": 2881,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8574,8 +8574,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2883,
-     "end_line": 2963
+     "line": 2884,
+     "end_line": 2964
     }
    ],
    "cites": [
@@ -8592,9 +8592,9 @@
     "context:ex-deeper-tree",
     "context:ex-two-components"
    ],
-   "fingerprint": "71113c87ca7be627",
+   "fingerprint": "82c7019c87e2af4d",
    "proof_fingerprint": "f878990b2dee05f1",
-   "statement": "Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in\nTheorem~\\ref{context:thm-split-lists}, with $K$ as above, $K_1$ and $K_2$\nwithout common symbol, every object of $Z_0$ over a variant of $K_1$ or of\n$K_2$, $Q_X = Q_Y$, and the symbols of $K$ outside $H$. Let $k \\ge 1$ and\n$y \\in \\Gamma_k$, for the list $K_1$, and let the symbols $\\sy a_m$,\n$\\sy c_m$ and $\\sy m_C$ of $W^\\circ(y) + \\Lambda$ lie outside $H$ and be\nfresh for $X$ and for $Y$. Let $T'$ be the target of\n$W^\\circ(y) + \\Lambda$, and $|T'|$ the number of its terms, that of the\ntarget of $W^\\circ(y)$ plus $k$ times the number of variable components of\n$K_2$. Then, for each $d$, the number of classes of\n$(X + W^\\circ(y) + \\Lambda)_{\\Sym}$ over $T'$ of degree $d + |T'|$ is the\nnumber of the classes of the connected pre-interactions over\n$\\mathrm{res}_1 A + W^\\circ(y)$ whose residuals are variants of the target\nof $W^\\circ(y)$ and whose instances of $\\mathrm{res}_1 A$ have degrees\nadding up to $d$; when $K_1$ has one variable component, it is the reading\nof $W^\\circ(y)$ for $\\mathrm{res}_1 A$ in the degree $d$ if the link set\n$L_0$ of $W^\\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$\nhave the same counts, refined by degree, over these targets, for all $k$,\n$y$ and choices of the positions $T_m$, exactly when $\\mathrm{res}_1 A$ and\n$\\mathrm{res}_1 B$ are related by a support twist;\nand likewise with the parts exchanged.",
+   "statement": "Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in\nTheorem~\\ref{context:thm-split-lists}, with $K$ as above, $K_1$ and $K_2$\nwithout common symbol, every object of $Z_0$ over a variant of $K_1$ or of\n$K_2$, $Q_X = Q_Y$, and the symbols of $K$ outside $H$. Let $k \\ge 1$ and\n$y \\in \\Gamma_k$, for the list $K_1$, and let the symbols $\\sy a_m$,\n$\\sy c_m$ and $\\sy m_C$ of $W^\\circ(y) + \\Lambda$ lie outside $H$ and be\nfresh for $X$ and for $Y$. Let $T'$ be the target of\n$W^\\circ(y) + \\Lambda$, and $|T'|$ the number of its terms, that of the\ntarget of $W^\\circ(y)$ plus $k$ times the number of variable components of\n$K_2$. Then, for each $d$, the number of classes of\n$(X + W^\\circ(y) + \\Lambda)_{\\Sym}$ over $T'$ of degree $d + |T'|$ is the\nnumber of the classes of the connected pre-interactions over\n$\\mathrm{res}_1 A + W^\\circ(y)$ whose residuals are variants of the target\nof $W^\\circ(y)$ and whose instances of $\\mathrm{res}_1 A$ have degrees\nadding up to $d$; when $K_1$ has one variable component, it is the reading\nof $W^\\circ(y)$ for $\\mathrm{res}_1 A$ in the degree $d$ if the link set\n$L_0$ of $W^\\circ(y)$ is connected, and $0$ otherwise. So, when infinitely\nmany symbols outside $H$ are fresh for $X$ and for $Y$, $X$ and $Y$\nhave the same counts, refined by degree, over these targets, for all $k$,\n$y$ and choices of the positions $T_m$, exactly when $\\mathrm{res}_1 A$ and\n$\\mathrm{res}_1 B$ are related by a support twist;\nand likewise with the parts exchanged.",
    "checks": []
   },
   {
@@ -8605,8 +8605,8 @@
    "title": "Plain contexts on split lists",
    "label": "context:thm-split-plain",
    "file": "sections/app-proofs-context.tex",
-   "line": 2965,
-   "end_line": 3010,
+   "line": 2966,
+   "end_line": 3012,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8615,8 +8615,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3013,
-     "end_line": 3091
+     "line": 3015,
+     "end_line": 3094
     }
    ],
    "cites": [
@@ -8633,9 +8633,9 @@
     "context:ex-deeper-tree",
     "context:ex-two-components"
    ],
-   "fingerprint": "793db253b3731bc6",
-   "proof_fingerprint": "884de47ce5905696",
-   "statement": "Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in\nTheorem~\\ref{context:thm-split-lists}, with $K$ as above and $K_1$ and\n$K_2$ without common symbol.\n\\begin{enumerate}\n\\item Suppose that every object of $Z_0$ lies over a variant of $K_1$ or\n  of $K_2$, that $F_{Z_0}(K_1)$ and $F_{Z_0}(K_2)$ are infinite, that\n  $Q_X = Q_Y$ and that $\\chi_A(1) = \\chi_B(1)$, as a support twist\n  ensures. Let $W$ be a programme free of $H$, and $K'$ a labelled\n  list. If some shape beside $W$, relative to $\\Req(X) \\cup \\Req(W)$, over\n  $K'$ and with a term for $Z^*$ that is not $0$, has a slot over a\n  variant of $K_1$ or of $K_2$, then $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have infinitely many classes over $K'$; otherwise their\n  numbers of classes over $K'$ are those of the interactions over $A + W$\n  and over $B + W$, accepted on $\\Sym$ relative to $\\Req(X) \\cup \\Req(W)$,\n  whose residuals are variants of $K'$. So, if $A$ and $B$ are related by\n  a support twist, $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same\n  counts for every programme $W$ free of $H$ whose objects have trivial\n  groups.\n\\item Suppose that the symbols of $K$ lie outside $H$, that every object\n  of $Z^*$ whose list has symbols of both parts lies over a variant of\n  $K$, finitely many of them in $Z_0$, and that infinitely many symbols\n  outside $H$ are fresh for $X$ and for $Y$. If $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have the same counts for the plain contexts\n  $W = W^\\circ_1(t_1) + W^\\circ_2(t_2)$, $t_1 \\in G_1$ and\n  $t_2 \\in G_2$, sums of ring-cover contexts of $K_1$ and of $K_2$ with\n  one copy, built with symbols outside $H$ fresh for $X$ and for $Y$,\n  distinct for the two parts, then\n  $U^{\\mathrm{spl}}_{\\chi_A} = U^{\\mathrm{spl}}_{\\chi_B}$.\n\\item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$ and the\n  symbols of $K$ outside $H$, let $G_2$ be trivial, as when $K_2$ is a\n  single literal $\\sy k^+(w)$, and let the classes of $A$ and $B$ have one\n  common degree. The following are equivalent:\n  \\begin{enumerate}\n  \\item[(i)] $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts for\n    every programme $W$ free of $H$ whose objects have trivial groups;\n  \\item[(ii)] they have the same counts over the targets of the plain\n    contexts $W^\\circ(y) + \\Lambda$, for every $k \\ge 1$,\n    $y \\in \\Gamma_k$ for the list $K_1$ and choice of the positions $T_m$,\n    whose symbols $\\sy a_m$, $\\sy c_m$ and $\\sy m_C$ lie outside $H$ and\n    are fresh for $X$ and for $Y$;\n  \\item[(iii)] $A$ and $B$ are related by a support twist.\n  \\end{enumerate}\n\\end{enumerate}",
+   "fingerprint": "e3e9dda7909fa4ed",
+   "proof_fingerprint": "f003ec6badcb9452",
+   "statement": "Let $K$, $K_1$, $K_2$, $Z_0$, $A$ and $B$ be as in\nTheorem~\\ref{context:thm-split-lists}, with $K$ as above and $K_1$ and\n$K_2$ without common symbol.\n\\begin{enumerate}\n\\item Suppose that every object of $Z_0$ lies over a variant of $K_1$ or\n  of $K_2$, that $F_{Z_0}(K_1)$ and $F_{Z_0}(K_2)$ are infinite, that\n  $Q_X = Q_Y$ and that $\\chi_A(1) = \\chi_B(1)$, as a support twist\n  ensures. Let $W$ be a programme free of $H$, and $K'$ a labelled\n  list. If some shape beside $W$, relative to $\\Req(X) \\cup \\Req(W)$, over\n  $K'$ and with a term for $Z^*$ that is not $0$, has a slot over a\n  variant of $K_1$ or of $K_2$, then $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have infinitely many classes over $K'$; otherwise their\n  numbers of classes over $K'$ are those of the interactions over $A + W$\n  and over $B + W$, accepted on $\\Sym$ relative to $\\Req(X) \\cup \\Req(W)$,\n  whose residuals are variants of $K'$. So, if $A$ and $B$ are related by\n  a support twist, $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same\n  counts for every programme $W$ free of $H$ whose objects have trivial\n  groups.\n\\item Suppose that the symbols of $K$ lie outside $H$, that every object\n  of $Z^*$ whose list has symbols of both parts lies over a variant of\n  $K$, finitely many of them in $Z_0$, and that infinitely many symbols\n  outside $H$ are fresh for $X$ and for $Y$. If $(X + W)_{\\Sym}$ and\n  $(Y + W)_{\\Sym}$ have the same counts for the plain contexts\n  $W = W^\\circ_1(t_1) + W^\\circ_2(t_2)$, $t_1 \\in G_1$ and\n  $t_2 \\in G_2$, sums of ring-cover contexts of $K_1$ and of $K_2$ with\n  one copy, built with symbols outside $H$ fresh for $X$ and for $Y$,\n  distinct for the two parts, then\n  $U^{\\mathrm{spl}}_{\\chi_A} = U^{\\mathrm{spl}}_{\\chi_B}$.\n\\item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$, the\n  symbols of $K$ outside $H$ and infinitely many symbols outside $H$\n  fresh for $X$ and for $Y$, let $G_2$ be trivial, as when $K_2$ is a\n  single literal $\\sy k^+(w)$, and let the classes of $A$ and $B$ have one\n  common degree. The following are equivalent:\n  \\begin{enumerate}\n  \\item[(i)] $(X + W)_{\\Sym}$ and $(Y + W)_{\\Sym}$ have the same counts for\n    every programme $W$ free of $H$ whose objects have trivial groups;\n  \\item[(ii)] they have the same counts over the targets of the plain\n    contexts $W^\\circ(y) + \\Lambda$, for every $k \\ge 1$,\n    $y \\in \\Gamma_k$ for the list $K_1$ and choice of the positions $T_m$,\n    whose symbols $\\sy a_m$, $\\sy c_m$ and $\\sy m_C$ lie outside $H$ and\n    are fresh for $X$ and for $Y$;\n  \\item[(iii)] $A$ and $B$ are related by a support twist.\n  \\end{enumerate}\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -8646,8 +8646,8 @@
    "title": "Between the two averages",
    "label": "context:ex-split-between",
    "file": "sections/app-proofs-context.tex",
-   "line": 3093,
-   "end_line": 3167,
+   "line": 3096,
+   "end_line": 3170,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8679,8 +8679,8 @@
    "title": "Averages without twists",
    "label": "context:ex-averages-twists",
    "file": "sections/app-proofs-context.tex",
-   "line": 3187,
-   "end_line": 3223,
+   "line": 3190,
+   "end_line": 3226,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8707,8 +8707,8 @@
    "title": "Whole copies",
    "label": "context:lem-whole-copies",
    "file": "sections/app-proofs-context.tex",
-   "line": 3234,
-   "end_line": 3241,
+   "line": 3237,
+   "end_line": 3244,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8717,8 +8717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3244,
-     "end_line": 3254
+     "line": 3247,
+     "end_line": 3257
     }
    ],
    "cites": [
@@ -8742,8 +8742,8 @@
    "title": "The connected case",
    "label": "context:thm-connected",
    "file": "sections/app-proofs-context.tex",
-   "line": 3277,
-   "end_line": 3294,
+   "line": 3280,
+   "end_line": 3297,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8752,8 +8752,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3297,
-     "end_line": 3477
+     "line": 3300,
+     "end_line": 3480
     }
    ],
    "cites": [
@@ -8783,8 +8783,8 @@
    "title": "A deeper tree",
    "label": "context:ex-deeper-tree",
    "file": "sections/app-proofs-context.tex",
-   "line": 3484,
-   "end_line": 3560,
+   "line": 3487,
+   "end_line": 3563,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8813,8 +8813,8 @@
    "title": "Two components on each part",
    "label": "context:ex-two-components",
    "file": "sections/app-proofs-context.tex",
-   "line": 3568,
-   "end_line": 3624,
+   "line": 3571,
+   "end_line": 3627,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8844,8 +8844,8 @@
    "title": "Block contexts",
    "label": "context:lem-block-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 3648,
-   "end_line": 3659,
+   "line": 3651,
+   "end_line": 3662,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8854,8 +8854,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3662,
-     "end_line": 3710
+     "line": 3665,
+     "end_line": 3713
     }
    ],
    "cites": [
@@ -8879,8 +8879,8 @@
    "title": "Two triangles",
    "label": "context:cor-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3716,
-   "end_line": 3731,
+   "line": 3719,
+   "end_line": 3734,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8889,8 +8889,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3734,
-     "end_line": 3750
+     "line": 3737,
+     "end_line": 3753
     }
    ],
    "cites": [
@@ -8915,8 +8915,8 @@
    "title": "Two triangles",
    "label": "context:thm-two-triangles",
    "file": "sections/app-proofs-context.tex",
-   "line": 3757,
-   "end_line": 3777,
+   "line": 3760,
+   "end_line": 3780,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8925,8 +8925,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3780,
-     "end_line": 3814
+     "line": 3783,
+     "end_line": 3817
     }
    ],
    "cites": [
@@ -8953,8 +8953,8 @@
    "title": "Attaching relays",
    "label": "context:lem-relay-attach",
    "file": "sections/app-proofs-context.tex",
-   "line": 3834,
-   "end_line": 3841,
+   "line": 3837,
+   "end_line": 3844,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8963,8 +8963,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3844,
-     "end_line": 3871
+     "line": 3847,
+     "end_line": 3874
     }
    ],
    "cites": [
@@ -8988,8 +8988,8 @@
    "title": "Subdividing links",
    "label": "context:lem-relay-subdivide",
    "file": "sections/app-proofs-context.tex",
-   "line": 3873,
-   "end_line": 3877,
+   "line": 3876,
+   "end_line": 3880,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8998,8 +8998,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3880,
-     "end_line": 3890
+     "line": 3883,
+     "end_line": 3893
     }
    ],
    "cites": [],
@@ -9020,8 +9020,8 @@
    "title": "Relays",
    "label": "context:thm-relays",
    "file": "sections/app-proofs-context.tex",
-   "line": 3892,
-   "end_line": 3898,
+   "line": 3895,
+   "end_line": 3901,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9030,8 +9030,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3901,
-     "end_line": 3933
+     "line": 3904,
+     "end_line": 3936
     }
    ],
    "cites": [
@@ -9055,8 +9055,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 4288,
-   "end_line": 4312,
+   "line": 4291,
+   "end_line": 4315,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9065,8 +9065,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4315,
-     "end_line": 4371
+     "line": 4318,
+     "end_line": 4374
     }
    ],
    "cites": [],
@@ -9088,8 +9088,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 4436,
-   "end_line": 4461,
+   "line": 4439,
+   "end_line": 4466,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9098,8 +9098,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4464,
-     "end_line": 4569
+     "line": 4469,
+     "end_line": 4579
     }
    ],
    "cites": [
@@ -9115,9 +9115,9 @@
     "context:thm-split-lists",
     "plain:cor-twists-decide"
    ],
-   "fingerprint": "1a96168721fbe927",
-   "proof_fingerprint": "bfe36b9471b0eb2d",
-   "statement": "Let $L$ be a list with $L^\\ell$ nonempty, whose literals are not on $H$,\nand $Q$ one of the following contexts, with the target $T$, the degree $d$\nand the group $C$, where the symbols $\\sy b_l$, $\\sy c_l$, $\\sy b$ and\n$\\sy c$ lie outside $H$ and occur neither in $L$ nor in any list of $U$:\n\\begin{enumerate}\n\\item if $L^\\tau$ is empty, the probe $T^{L,C}$, for a cyclic subgroup $C$\n  of $\\Aut_{\\Rc}(L)$, with $T := L^{\\mathrm{m}}$ and $d := 1$;\n\\item if $L$ is ground, the wheel $W^\\lambda_L$, for a conjugacy class\n  $\\lambda$ of $\\Aut_{\\Rc}(L)$, with $T := R_\\lambda$, $d := d_\\lambda$ and\n  $C := \\mathrm{Rot}_\\lambda$;\n\\item the wheel $W^{L,y}$, with $T := T_{L,y}$, $d := h$ and $C := \\langle\n  y \\rangle$.\n\\end{enumerate}\nLet $P(n)$ be the number of the classes of $(U + Q)^{\\cp}_{\\Sym}$ of degree\n$n + d$ over $T$, and $P_{<}(n)$ the number of those whose instances of $U$\nall have degrees less than $n$. Then\n\\begin{leftdisplay}\n  P(n) = P_{<}(n) + \\frac{1}{|C|} \\sum_{c \\in C}\\ \\sum_{D \\in\n    \\mathcal{D}_Q(L),\\ cD = D} \\chi E_U(n, L_D; c|_{L_D}),\n\\end{leftdisplay}\nwhere $\\mathcal{D}_Q(L)$ is $\\mathcal{D}(L)$ in (1) and (3) and\n$\\mathcal{D}_\\lambda(L)$ in (2), $c|_{L_D}$ is the element that $c$\ninduces on $L_D$, and $P_{<}(n)$ is determined by $Q$ and the characters\nof $U$ at the sets of literal positions in degrees less than $n$.",
+   "fingerprint": "2afe802cf8ecc0bc",
+   "proof_fingerprint": "56c15157597c87e0",
+   "statement": "Let $L$ be a list with $L^\\ell$ nonempty, whose literals are not on $H$,\nand $Q$ one of the following contexts, with the target $T$, the degree $d$\nand the group $C$, where the symbols $\\sy b_l$, $\\sy c_l$, $\\sy b$ and\n$\\sy c$ lie outside $H$ and occur neither in $L$ nor in any list of $U$:\n\\begin{enumerate}\n\\item if $L^\\tau$ is empty and either the values of $U$ are literals or the\n  symbol $\\sy m$ occurs in no list of $U$, the probe $T^{L,C}$, for a\n  cyclic subgroup $C$ of $\\Aut_{\\Rc}(L)$, with $T := L^{\\mathrm{m}}$ and\n  $d := 1$;\n\\item if $L$ is ground and $L^\\tau$ is empty, the wheel $W^\\lambda_L$, for\n  a conjugacy class $\\lambda$ of $\\Aut_{\\Rc}(L)$, with $T := R_\\lambda$,\n  $d := d_\\lambda$ and $C := \\mathrm{Rot}_\\lambda$;\n\\item the wheel $W^{L,y}$, with $T := T_{L,y}$, $d := h$ and $C := \\langle\n  y \\rangle$.\n\\end{enumerate}\nLet $P(n)$ be the number of the classes of $(U + Q)^{\\cp}_{\\Sym}$ of degree\n$n + d$ over $T$, and $P_{<}(n)$ the number of those whose instances of $U$\nall have degrees less than $n$. Then\n\\begin{leftdisplay}\n  P(n) = P_{<}(n) + \\frac{1}{|C|} \\sum_{c \\in C}\\ \\sum_{D \\in\n    \\mathcal{D}_Q(L),\\ cD = D} \\chi E_U(n, L_D; c|_{L_D}),\n\\end{leftdisplay}\nwhere $\\mathcal{D}_Q(L)$ is $\\mathcal{D}(L)$ in (1) and (3) and\n$\\mathcal{D}_\\lambda(L)$ in (2), $c|_{L_D}$ is the element that $c$\ninduces on $L_D$, and $P_{<}(n)$ is determined by $Q$ and the characters\nof $U$ at the sets of literal positions in degrees less than $n$.",
    "checks": []
   },
   {
@@ -9128,8 +9128,8 @@
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 4677,
-   "end_line": 4687,
+   "line": 4687,
+   "end_line": 4697,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9138,8 +9138,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4690,
-     "end_line": 4700
+     "line": 4700,
+     "end_line": 4710
     }
    ],
    "cites": [],
@@ -9162,8 +9162,8 @@
    "title": "Cover contexts",
    "label": "context:lem-cover-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 5111,
-   "end_line": 5144,
+   "line": 5121,
+   "end_line": 5154,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9172,8 +9172,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5147,
-     "end_line": 5259
+     "line": 5157,
+     "end_line": 5269
     }
    ],
    "cites": [
@@ -9200,8 +9200,8 @@
    "title": "Unit sums",
    "label": "context:lem-unit-sums",
    "file": "sections/app-proofs-context.tex",
-   "line": 5261,
-   "end_line": 5302,
+   "line": 5271,
+   "end_line": 5312,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9210,8 +9210,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 5305,
-     "end_line": 5350
+     "line": 5315,
+     "end_line": 5360
     }
    ],
    "cites": [
@@ -9234,8 +9234,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 6348,
-   "end_line": 6366,
+   "line": 6358,
+   "end_line": 6376,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9260,8 +9260,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 6369,
-   "end_line": 6400,
+   "line": 6379,
+   "end_line": 6410,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -9270,8 +9270,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 6402,
-     "end_line": 6438
+     "line": 6412,
+     "end_line": 6448
     }
    ],
    "cites": [
@@ -9297,8 +9297,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 6440,
-   "end_line": 6454,
+   "line": 6450,
+   "end_line": 6464,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -11362,8 +11362,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 550,
-     "end_line": 576
+     "line": 627,
+     "end_line": 653
     }
    ],
    "cites": [],
@@ -11421,8 +11421,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 578,
-     "end_line": 598
+     "line": 655,
+     "end_line": 675
     }
    ],
    "cites": [
@@ -11446,8 +11446,8 @@
    "title": "Most general obligations",
    "label": "thm:most-general",
    "file": "sections/app-obligations.tex",
-   "line": 108,
-   "end_line": 129,
+   "line": 112,
+   "end_line": 133,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11456,8 +11456,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 600,
-     "end_line": 638
+     "line": 677,
+     "end_line": 715
     }
    ],
    "cites": [
@@ -11482,8 +11482,8 @@
    "title": "Requirement reads ground instances",
    "label": "thm:ground-instances",
    "file": "sections/app-obligations.tex",
-   "line": 144,
-   "end_line": 161,
+   "line": 151,
+   "end_line": 168,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11492,8 +11492,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 640,
-     "end_line": 661
+     "line": 717,
+     "end_line": 738
     }
    ],
    "cites": [
@@ -11521,8 +11521,8 @@
    "title": "Hull and basis",
    "label": "def:hull",
    "file": "sections/app-obligations.tex",
-   "line": 168,
-   "end_line": 179,
+   "line": 181,
+   "end_line": 192,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "none",
@@ -11545,8 +11545,8 @@
    "title": "The hull",
    "label": "prop:hull",
    "file": "sections/app-obligations.tex",
-   "line": 185,
-   "end_line": 198,
+   "line": 201,
+   "end_line": 214,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11555,8 +11555,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 663,
-     "end_line": 683
+     "line": 740,
+     "end_line": 760
     }
    ],
    "cites": [
@@ -11579,8 +11579,8 @@
    "title": "The basis",
    "label": "cor:basis",
    "file": "sections/app-obligations.tex",
-   "line": 201,
-   "end_line": 217,
+   "line": 217,
+   "end_line": 233,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11589,8 +11589,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 685,
-     "end_line": 717
+     "line": 762,
+     "end_line": 794
     }
    ],
    "cites": [
@@ -11619,8 +11619,8 @@
    "title": "Fresh symbols are needed",
    "label": "ex:fresh-needed",
    "file": "sections/app-obligations.tex",
-   "line": 225,
-   "end_line": 263,
+   "line": 243,
+   "end_line": 281,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11646,8 +11646,8 @@
    "title": "Deciding the hull",
    "label": "thm:deciding-hull",
    "file": "sections/app-obligations.tex",
-   "line": 292,
-   "end_line": 301,
+   "line": 314,
+   "end_line": 323,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11656,8 +11656,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 719,
-     "end_line": 752
+     "line": 796,
+     "end_line": 829
     }
    ],
    "cites": [
@@ -11683,8 +11683,8 @@
    "title": "Deciding equivalence",
    "label": "cor:deciding-equivalence",
    "file": "sections/app-obligations.tex",
-   "line": 309,
-   "end_line": 313,
+   "line": 334,
+   "end_line": 338,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11693,8 +11693,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 316,
-     "end_line": 321
+     "line": 341,
+     "end_line": 346
     }
    ],
    "cites": [
@@ -11715,18 +11715,18 @@
    "title": "The cost of the hull",
    "label": "prop:hull-cost",
    "file": "sections/app-obligations.tex",
-   "line": 338,
-   "end_line": 349,
+   "line": 363,
+   "end_line": 374,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
-   "status": "by hand, proof in the paper",
+   "status": "by hand, proof in the paper; known for each fixed Sym (Pichler 2006, Theorem 1, over every Herbrand universe with at least two elements)",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 888,
-     "end_line": 940
+     "line": 965,
+     "end_line": 1017
     }
    ],
    "cites": [
@@ -11753,8 +11753,8 @@
    "title": "Linear arguments",
    "label": "prop:linear",
    "file": "sections/app-obligations.tex",
-   "line": 356,
-   "end_line": 362,
+   "line": 387,
+   "end_line": 393,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11763,8 +11763,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 754,
-     "end_line": 778
+     "line": 831,
+     "end_line": 855
     }
    ],
    "cites": [
@@ -11789,8 +11789,8 @@
    "title": "An infinite basis",
    "label": "ex:infinite-basis",
    "file": "sections/app-obligations.tex",
-   "line": 374,
-   "end_line": 396,
+   "line": 405,
+   "end_line": 427,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11799,8 +11799,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 780,
-     "end_line": 849
+     "line": 857,
+     "end_line": 926
     }
    ],
    "cites": [
@@ -11822,8 +11822,8 @@
    "title": "A basis described in full",
    "label": "prop:whole-basis",
    "file": "sections/app-obligations.tex",
-   "line": 417,
-   "end_line": 426,
+   "line": 448,
+   "end_line": 457,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11832,8 +11832,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 942,
-     "end_line": 1026
+     "line": 1019,
+     "end_line": 1103
     }
    ],
    "cites": [
@@ -11858,8 +11858,8 @@
    "title": "Small sets have finite bases",
    "label": "rem:small-bases",
    "file": "sections/app-obligations.tex",
-   "line": 433,
-   "end_line": 441,
+   "line": 464,
+   "end_line": 474,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11868,8 +11868,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1028,
-     "end_line": 1065
+     "line": 1105,
+     "end_line": 1142
     }
    ],
    "cites": [
@@ -11878,9 +11878,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "5c90768e9342a640",
+   "fingerprint": "8b29b7f5b8103aea",
    "proof_fingerprint": "7c5896304768e778",
-   "statement": "Let $\\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest\ndepth $d$. If $S = \\{u\\}$, then $\\Max(\\Hull(S))$ is $\\{u\\}$ up to variants.\nIf $d \\leq 1$, every most general term of $\\Hull(S)$ has depth at most $2$,\nso $\\Max(\\Hull(S))$ is finite. If the terms of $S$ are linear,\n$\\Max(\\Hull(S))$ is finite, by Proposition~\\ref{prop:linear}. So a set of\nterms with an infinite basis has at least two terms, of depth at least\n$2$, not all linear, as $W$ has, over one symbol.",
+   "statement": "Let $\\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest\ndepth $d$. If $S = \\{u\\}$, then $\\Max(\\Hull(S))$ is $\\{u\\}$ up to variants,\nwhich for Reynolds's vocabulary follows at once from his Theorem~8\n\\cite[p.~145]{Reynolds1970}.\nIf $d \\leq 1$, every most general term of $\\Hull(S)$ has depth at most $2$,\nso $\\Max(\\Hull(S))$ is finite. If the terms of $S$ are linear,\n$\\Max(\\Hull(S))$ is finite, by Proposition~\\ref{prop:linear}. So a set of\nterms with an infinite basis has at least two terms, of depth at least\n$2$, not all linear, as $W$ has, over one symbol.",
    "checks": []
   },
   {
@@ -11891,8 +11891,8 @@
    "title": "Finite descriptions",
    "label": "rem:finite-descriptions",
    "file": "sections/app-obligations.tex",
-   "line": 447,
-   "end_line": 459,
+   "line": 483,
+   "end_line": 495,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11901,8 +11901,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 462,
-     "end_line": 476
+     "line": 498,
+     "end_line": 512
     }
    ],
    "cites": [
@@ -11923,8 +11923,8 @@
    "title": "Membership in the basis",
    "label": "prop:basis-membership",
    "file": "sections/app-obligations.tex",
-   "line": 490,
-   "end_line": 496,
+   "line": 526,
+   "end_line": 532,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11933,8 +11933,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 851,
-     "end_line": 886
+     "line": 928,
+     "end_line": 963
     }
    ],
    "cites": [
@@ -11960,8 +11960,8 @@
    "title": "The cost of the basis",
    "label": "prop:basis-cost",
    "file": "sections/app-obligations.tex",
-   "line": 502,
-   "end_line": 507,
+   "line": 542,
+   "end_line": 547,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11970,8 +11970,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1067,
-     "end_line": 1108
+     "line": 1144,
+     "end_line": 1185
     }
    ],
    "cites": [
@@ -11993,8 +11993,8 @@
    "title": "Separating instances",
    "label": "lem:separating",
    "file": "sections/app-obligations.tex",
-   "line": 523,
-   "end_line": 529,
+   "line": 600,
+   "end_line": 606,
    "section": "C.3",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -12003,8 +12003,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 532,
-     "end_line": 548
+     "line": 609,
+     "end_line": 625
     }
    ],
    "cites": [],
@@ -12085,22 +12085,22 @@
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, EnrichedObject.labelsUnlinkable_hide, EnrichedObject.LabelsUnlinkable.union, EnrichedObject.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, in the paragraph above",
+   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, Programme.labelsUnlinkable_hide, Programme.LabelsUnlinkable.union, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, in the paragraph above",
    "lean": [
     {
-     "name": "EnrichedObject.labelsUnlinkable_hide",
+     "name": "Programme.labelsUnlinkable_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 636
+     "line": 637
     },
     {
-     "name": "EnrichedObject.LabelsUnlinkable.union",
+     "name": "Programme.LabelsUnlinkable.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 643
+     "line": 644
     },
     {
-     "name": "EnrichedObject.accepted_or_iff",
+     "name": "Programme.accepted_or_iff",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 166
+     "line": 167
     },
     {
      "name": "Contraction.accepted_union_hide_or_iff",
@@ -12149,8 +12149,8 @@
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 921,
-   "end_line": 938,
+   "line": 922,
+   "end_line": 939,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -12161,8 +12161,8 @@
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 1339,
-   "end_line": 1347,
+   "line": 1340,
+   "end_line": 1348,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "open",

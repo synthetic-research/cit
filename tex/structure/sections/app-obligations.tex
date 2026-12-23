@@ -105,6 +105,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{theorem}
 % status: by hand, proof in the paper
 
+Theorem~\ref{thm:inclusion}(2) is proved with fresh symbols, as Apt and
+Gabbrielli prove a theorem of Maher on logic programs over infinitely many
+constants \cite[Thm.~4.3, p.~79]{AptGabbrielli1994}.
+
 \begin{theorem}[Most general obligations]\label{thm:most-general}
 Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \begin{enumerate}
@@ -129,7 +133,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{theorem}
 % status: by hand, proof in the paper
 
-Without enough fresh symbols, Theorem~\ref{thm:most-general}(2) can fail,
+By Theorem~\ref{thm:most-general}(1), $\Max_A(O)$ is subsumption free, in
+the words of Maher and Ramakrishnan
+\cite[Def.~5.5, p.~80]{AptGabbrielli1994}. Without enough fresh symbols,
+Theorem~\ref{thm:most-general}(2) can fail,
 and so can~(3) without its restriction to sets with enough fresh symbols,
 even for finite sets over a finite set of symbols
 (Example~\ref{ex:fresh-needed}). For all sets and every set of symbols, the
@@ -161,6 +168,12 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \end{theorem}
 % status: by hand, proof in the paper
 
+Item~(1) is part of Reynolds's description of unification through ground
+instances \cite[Thm.~8, p.~145]{Reynolds1970}, and (3) says that, for
+finite sets over a finite set of symbols, equivalence on $A$ is the
+equivalence of atomic representations of Herbrand models, each signed
+symbol read as a predicate \cite[p.~14, Lemma~1]{Pichler2006}.
+
 So the class of $O$ on $A$ is given by the sets $\Gr(O_{f^s})$, one for each
 symbol $f \in A$ and each sign $s$. Each class has a largest set of
 literals.
@@ -180,7 +193,10 @@ and the \emph{basis} of $O$ on $A$ is $\Basis_A(O) := \Max(\Hull_A(O))$.
 
 Since $\Req(O \cup \{\ell\}) = \Req(O) \cup \Req(\{\ell\})$, the hull of
 $O$ on $A$ is the set of the literals on $A$ whose addition to $O$ changes
-no requirement.
+no requirement. Over a finite set of symbols, membership in the hull of a
+finite set of terms is the atomic H-subsumption problem
+\cite[p.~14]{Pichler2006}, and the negation of the complement problem
+\cite[Ex.~1.15, p.~45]{ComonEtAl2008}.
 
 \begin{proposition}[The hull]\label{prop:hull}
 Let $O$ be a set of expressions and $A$ a set of symbols.
@@ -219,8 +235,10 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 So each class has one basis, up to variants, over every set of symbols, and
 under the hypothesis of~(4) the basis consists of the most general literals
-of $O$ on $A$. Without fresh symbols, the most general literals of a set
-can miss the basis.
+of $O$ on $A$. For a finite set over infinitely many symbols, (4) also
+follows from Maher's theorem \cite[Thm.~4.3, p.~79]{AptGabbrielli1994}.
+Without fresh symbols, the most general literals of a set can miss the
+basis.
 
 \begin{example}[Fresh symbols are needed]\label{ex:fresh-needed}
 Let $\sy a$ be a symbol and $A$ a set of symbols that contains it.
@@ -263,6 +281,10 @@ $\{ \sy a^+(x) \}$.
 \end{example}
 % status: by hand, proof in the paper
 
+Example~\ref{ex:fresh-needed}(2) is, with pairs, an example of Falaschi,
+Levi, Martelli and Palamidessi from logic programming
+\cite[Ex.~4.2, p.~78]{AptGabbrielli1994}.
+
 \subsection{A finite set of symbols}\label{sec:finite-symbols}
 
 Can equivalence be decided? When $\Sym$ is infinite, finite sets of
@@ -304,7 +326,10 @@ of a term of $S$.
 Every ground instance of $t$ is an instance of a term of $U$; conversely,
 when a term of $U$ is an instance of no term of $S$, a ground instance of
 it built from terms of distinct depths lies outside $\Gr(S)$
-(Lemma~\ref{lem:separating}).
+(Lemma~\ref{lem:separating}). Theorem~\ref{thm:deciding-hull} is the depth
+bound of Ferm\"uller and Leitsch's procedure, as Pichler recalls it
+\cite[pp.~14--15]{Pichler2006}: once every variable lies deeper than the
+terms of $S$, membership in the hull comes down to instance checks.
 
 \begin{corollary}[Deciding equivalence]\label{cor:deciding-equivalence}
 Let $\Sym$ be finite, $O$ and $O'$ finite sets of expressions, and $A$ a set
@@ -347,8 +372,14 @@ written out as trees, so that the size of a term is its number of nodes.
   \{\nil\}$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; known for each fixed Sym (Pichler
+% 2006, Theorem 1, over every Herbrand universe with at least two elements)
 
+Both problems are known to be $\mathrm{coNP}$-complete over every Herbrand
+universe with at least two elements \cite[Thm.~1, p.~15]{Pichler2006},
+such as our ground terms over a fixed $\Sym$, under the names recalled at
+the end of this subsection; our proof is a self-contained check, with
+$\Sym$ part of the input.
 The hardness comes from the validity of propositional formulas in
 disjunctive normal form, read on lists in which $\nil$ stands for true and
 a pair for false. The basis can be computed when the arguments are linear.
@@ -432,7 +463,9 @@ smaller than $W$.
 
 \begin{remark}[Small sets have finite bases]\label{rem:small-bases}
 Let $\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest
-depth $d$. If $S = \{u\}$, then $\Max(\Hull(S))$ is $\{u\}$ up to variants.
+depth $d$. If $S = \{u\}$, then $\Max(\Hull(S))$ is $\{u\}$ up to variants,
+which for Reynolds's vocabulary follows at once from his Theorem~8
+\cite[p.~145]{Reynolds1970}.
 If $d \leq 1$, every most general term of $\Hull(S)$ has depth at most $2$,
 so $\Max(\Hull(S))$ is finite. If the terms of $S$ are linear,
 $\Max(\Hull(S))$ is finite, by Proposition~\ref{prop:linear}. So a set of
@@ -442,7 +475,10 @@ $2$, not all linear, as $W$ has, over one symbol.
 % status: by hand, proof in the paper
 
 Nor does an infinite basis have the finite descriptions that serve for
-sets of terms closed under instances.
+sets of terms closed under instances: implicit generalisations
+\cite[Def.~4, p.~18]{Pichler2006} and constrained terms
+\cite[\S1.5.4]{Comon1991}, which describe sets of ground terms, read here
+on all instances.
 
 \begin{remark}[Finite descriptions]\label{rem:finite-descriptions}
 For a term $t$ let $\mathrm{Inst}(t)$ be the set of its instances, ground
@@ -496,6 +532,10 @@ to variants.
 \end{proposition}
 % status: by hand, proof in the paper
 
+Up to variants, the immediate generalisations of $m$ are the terms that
+cover $m$, those strictly more general than $m$ with no term strictly
+between \cite[p.~141 and Thm.~6, p.~143]{Reynolds1970}.
+
 Deciding membership in the basis is harder than deciding the hull: it
 sits on the second level of the polynomial hierarchy.
 
@@ -513,12 +553,49 @@ finite and computable when the arguments are linear, and possibly infinite
 otherwise, as for $W$, whose whole basis
 Proposition~\ref{prop:whole-basis} describes.
 
+\paragraph{Classical counterparts.}
+Much of this appendix says in our words what is known about terms read
+through their ground instances, a reading common in the work on
+complements and disunification \cite[\S1.5.4]{Comon1991}. Classes of
+literals up to renaming are elements of Reynolds's lattice of atomic
+formulas, whose meet unifies variants renamed apart
+\cite[p.~138]{Reynolds1970}, and in logic programming the s-semantics
+takes its values in sets of atoms up to variants
+\cite[p.~77, note~1]{AptGabbrielli1994}. A set of ground literals is a
+Herbrand interpretation of the symbols with their signs, and a ground
+requirement is determined by its ground literals
+(Theorem~\ref{thm:ground-instances}(4)): it reads them existentially, a
+literal being required when one of its ground instances is, while the hull
+reads the ground literals of $O$ universally. Whether a term lies in the
+hull of a finite set of terms is what Ferm\"uller and Leitsch call the
+atomic H-subsumption problem, and whether two finite sets of obligations
+are equivalent is the equivalence of the atomic representations of
+Herbrand models that they introduced. Pichler states both problems
+$\mathrm{coNP}$-complete over every Herbrand universe with at least two
+elements, from the reductions between these problems and the membership in
+$\mathrm{coNP}$ that Gottlob and he showed, and the hardness shown by
+Kunen, by Kapur, Narendran, Rosenkrantz and Zhang, and by Kuper, McAloon,
+Palem and Perry \cite[pp.~14--15, and Thm.~1]{Pichler2006}. So
+Proposition~\ref{prop:hull-cost} is known for each fixed $\Sym$, except
+possibly its restriction to linear terms. Membership in the hull is also
+the negation of the complement problem, which Lassez and Marriott decided
+for linear terms \cite[Ex.~1.15, p.~45, and p.~49]{ComonEtAl2008}. We have
+not found in this literature the basis over a finite set of symbols, which
+can be infinite
+(Example~\ref{ex:infinite-basis}, Proposition~\ref{prop:whole-basis}) and
+whose membership problem is $\Pi_2^{\mathrm{p}}$-complete
+(Proposition~\ref{prop:basis-cost}), nor the stubs of
+Theorem~\ref{thm:stubs}, which restrict Girard's catch-alls
+(Section~\ref{sec:sources}).
+
 \subsection{Proofs}\label{obligations:proofs}
 
 The proofs of Theorem~\ref{thm:deciding-hull} and
 Example~\ref{ex:infinite-basis} separate distinct terms by ground instances
 built from the terms $\nil_n$ of depth $n$, with $\nil_0 := \nil$ and
-$\nil_{n+1} := (\nil_n, \nil)$.
+$\nil_{n+1} := (\nil_n, \nil)$, as Reynolds separates instances by ground
+terms of distinct depths in the proof of his Theorem~8
+\cite[p.~145]{Reynolds1970}.
 
 \begin{lemma}[Separating instances]\label{lem:separating}
 Let $(s_k, s'_k)$, for $k = 1, \dots, K$, be pairs of distinct terms, let
