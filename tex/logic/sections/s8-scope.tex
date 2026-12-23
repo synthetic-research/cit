@@ -178,11 +178,18 @@ part of~(3), and Lemma~\ref{proofs:lem:rec-blocks}, its parts~(1)
 and~(2). Lean also proves the abstract theorem behind
 Theorem~\ref{proofs:thm:every-formula}, as a conditional statement: over
 every model of the rules of execution in one set of symbols, at every
-focus, and for interpretations by \tgt\ types in which the tests of a leaf
-$\alpha^*$ are points of~$\alpha$, its parts~(1) to~(3) follow from a
-shift system and from three hypotheses, on shapes, traps and registers;
-the trap of the proof of Lemma~\ref{proofs:lem:shape} is proved for every
-shift system. The series at~$1$ in one set of symbols are such a model,
+focus, and for interpretations by \tgt\ types in which a test of a
+leaf~$\alpha^*$, executed together with the wire from that leaf to a
+leaf~$\alpha$, gives a point of~$\alpha$, its parts~(1) to~(3) follow
+from a shift system and from three hypotheses, on shapes, traps and
+registers. For every shift system, Lean also proves the claims~(N)
+and~(O) of the proof of Lemma~\ref{proofs:lem:shape}, which make the trap
+test shiftable, for every trap whose clauses~$\delta^i$ meet, in scalars
+that the focus accepts with every tolerated scalar added, every two series
+on~$\iota_i$ and on~$o_i$ that the shiftable tests of these leaves meet in
+such scalars. That, for each linking that is not a mix net, some such trap
+rejects the series of the linking plus every scalar that the hypothesis
+on shapes allows is the hypothesis on traps. The series at~$1$ in one set of symbols are such a model,
 and at the foci of part~(3) Lean proves that they carry a shift system and
 that there the third class is the condition that the abstract theorem
 puts in its place. The instance is not in Lean: that the interpretations

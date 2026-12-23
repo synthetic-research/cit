@@ -10709,8 +10709,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 814,
-   "end_line": 842,
+   "line": 821,
+   "end_line": 849,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -10750,8 +10750,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 857,
-   "end_line": 879,
+   "line": 864,
+   "end_line": 886,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",
@@ -11061,7 +11061,7 @@
   {
    "file": "sections/s8-scope.tex",
    "line": 158,
-   "end_line": 193,
+   "end_line": 200,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",
@@ -11113,8 +11113,8 @@
      "line": 278
     }
    ],
-   "fingerprint": "549f3b03e2ca7dc5",
-   "statement": "\\paragraph{Proofs by hand and in Lean.}\nLemma~\\ref{lem:free-action} and Fact~\\ref{fact:tidy} are also proved in\nLean \\cite{TSRepo}. So are parts of Sections~\\ref{sec:interfaces}\nto~\\ref{sec:types}, in a general form: the rules of\nLemma~\\ref{lem:at-one} at~$1$; the category of Theorem~\\ref{thm:prog},\nwith its symmetric monoidal structure, its duals and its scalars, over\nevery family of series that satisfies the rules of execution; and parts of\nthe results of Sections~\\ref{sec:observation} and~\\ref{sec:types} on\npolars, closed predicates and types, for a category with a focus in place\nof $\\Prog$. That the series at~$1$ form such a family, so that $\\Prog$\nat~$1$ is an instance, is proved in Lean as well. So are eight results of\nSection~\\ref{sec:proofs}, on the series at~$1$: Lemma~\\ref{lem:stars},\nTheorem~\\ref{proofs:thm:rec-tight} and\nCorollary~\\ref{proofs:cor:rec-count} in full, and in part\nProposition~\\ref{prop:uniform}, its part~(1) for \\tgt\\ types,\nLemma~\\ref{lem:nets-uniform}, for \\tgt\\ types and with its clause on\nmix nets at every focus that accepts sums,\nTheorem~\\ref{thm:later}, the direction of its part~(1) from mix nets,\nLemma~\\ref{proofs:lem:rec-count}, its parts~(1) and~(2) and\npart of~(3), and Lemma~\\ref{proofs:lem:rec-blocks}, its parts~(1)\nand~(2). Lean also proves the abstract theorem behind\nTheorem~\\ref{proofs:thm:every-formula}, as a conditional statement: over\nevery model of the rules of execution in one set of symbols, at every\nfocus, and for interpretations by \\tgt\\ types in which the tests of a leaf\n$\\alpha^*$ are points of~$\\alpha$, its parts~(1) to~(3) follow from a\nshift system and from three hypotheses, on shapes, traps and registers;\nthe trap of the proof of Lemma~\\ref{proofs:lem:shape} is proved for every\nshift system. The series at~$1$ in one set of symbols are such a model,\nand at the foci of part~(3) Lean proves that they carry a shift system and\nthat there the third class is the condition that the abstract theorem\nputs in its place. The instance is not in Lean: that the interpretations\nof the model are the \\tgt\\ types of~$\\Prog$, and the three hypotheses at\nthe foci, which Lemmas~\\ref{proofs:lem:registers}\nand~\\ref{proofs:lem:shape} prove by hand; nor is part~(4). The other\nresults are proved by hand only, and the computed checks of\nAppendix~\\ref{app:checks} test some of them on examples."
+   "fingerprint": "257b5b25e52d21ba",
+   "statement": "\\paragraph{Proofs by hand and in Lean.}\nLemma~\\ref{lem:free-action} and Fact~\\ref{fact:tidy} are also proved in\nLean \\cite{TSRepo}. So are parts of Sections~\\ref{sec:interfaces}\nto~\\ref{sec:types}, in a general form: the rules of\nLemma~\\ref{lem:at-one} at~$1$; the category of Theorem~\\ref{thm:prog},\nwith its symmetric monoidal structure, its duals and its scalars, over\nevery family of series that satisfies the rules of execution; and parts of\nthe results of Sections~\\ref{sec:observation} and~\\ref{sec:types} on\npolars, closed predicates and types, for a category with a focus in place\nof $\\Prog$. That the series at~$1$ form such a family, so that $\\Prog$\nat~$1$ is an instance, is proved in Lean as well. So are eight results of\nSection~\\ref{sec:proofs}, on the series at~$1$: Lemma~\\ref{lem:stars},\nTheorem~\\ref{proofs:thm:rec-tight} and\nCorollary~\\ref{proofs:cor:rec-count} in full, and in part\nProposition~\\ref{prop:uniform}, its part~(1) for \\tgt\\ types,\nLemma~\\ref{lem:nets-uniform}, for \\tgt\\ types and with its clause on\nmix nets at every focus that accepts sums,\nTheorem~\\ref{thm:later}, the direction of its part~(1) from mix nets,\nLemma~\\ref{proofs:lem:rec-count}, its parts~(1) and~(2) and\npart of~(3), and Lemma~\\ref{proofs:lem:rec-blocks}, its parts~(1)\nand~(2). Lean also proves the abstract theorem behind\nTheorem~\\ref{proofs:thm:every-formula}, as a conditional statement: over\nevery model of the rules of execution in one set of symbols, at every\nfocus, and for interpretations by \\tgt\\ types in which a test of a\nleaf~$\\alpha^*$, executed together with the wire from that leaf to a\nleaf~$\\alpha$, gives a point of~$\\alpha$, its parts~(1) to~(3) follow\nfrom a shift system and from three hypotheses, on shapes, traps and\nregisters. For every shift system, Lean also proves the claims~(N)\nand~(O) of the proof of Lemma~\\ref{proofs:lem:shape}, which make the trap\ntest shiftable, for every trap whose clauses~$\\delta^i$ meet, in scalars\nthat the focus accepts with every tolerated scalar added, every two series\non~$\\iota_i$ and on~$o_i$ that the shiftable tests of these leaves meet in\nsuch scalars. That, for each linking that is not a mix net, some such trap\nrejects the series of the linking plus every scalar that the hypothesis\non shapes allows is the hypothesis on traps. The series at~$1$ in one set of symbols are such a model,\nand at the foci of part~(3) Lean proves that they carry a shift system and\nthat there the third class is the condition that the abstract theorem\nputs in its place. The instance is not in Lean: that the interpretations\nof the model are the \\tgt\\ types of~$\\Prog$, and the three hypotheses at\nthe foci, which Lemmas~\\ref{proofs:lem:registers}\nand~\\ref{proofs:lem:shape} prove by hand; nor is part~(4). The other\nresults are proved by hand only, and the computed checks of\nAppendix~\\ref{app:checks} test some of them on examples."
   }
  ],
  "proofs_in_prose": []

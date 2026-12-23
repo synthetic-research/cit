@@ -241,8 +241,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-132](#log-132) | Theorem 7.35 | A Lafont category | by hand |  | [sections/s7-copying.tex:1653](../sections/s7-copying.tex#L1653) |
 | [LOG-133](#log-133) | Proposition 7.36 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:1726](../sections/s7-copying.tex#L1726) |
 | [LOG-134](#log-134) | Proposition 7.37 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:1760](../sections/s7-copying.tex#L1760) |
-| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:814](../sections/s8-scope.tex#L814) |
-| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:857](../sections/s8-scope.tex#L857) |
+| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:821](../sections/s8-scope.tex#L821) |
+| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:864](../sections/s8-scope.tex#L864) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:112](../sections/app-proofs-interfaces.tex#L112) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:150](../sections/app-proofs-interfaces.tex#L150) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:230](../sections/app-proofs-interfaces.tex#L230) |
@@ -6750,7 +6750,7 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-114"></a>
 
-- Label `scope:point-quotient`; [sections/s8-scope.tex:814–842](../sections/s8-scope.tex#L814); Section 8.3 (Open problems).
+- Label `scope:point-quotient`; [sections/s8-scope.tex:821–849](../sections/s8-scope.tex#L821); Section 8.3 (Open problems).
 - Proofs: [sections/app-proofs-copying.tex:2227–2364](../sections/app-proofs-copying.tex#L2227).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Theorem 7.21](#log-107), [Lemma 7.10](#log-096), [Theorem 7.25](#log-111), [Lemma 7.20](#log-106), [Lemma 7.2](#log-088), [Lemma 5.28](#log-057).
@@ -6791,7 +6791,7 @@ Fix a focus and a lift to \compat\ types.
 
 <a id="log-115"></a>
 
-- Label `scope:separated`; [sections/s8-scope.tex:857–879](../sections/s8-scope.tex#L857); Section 8.3 (Open problems).
+- Label `scope:separated`; [sections/s8-scope.tex:864–886](../sections/s8-scope.tex#L864); Section 8.3 (Open problems).
 - Status: cited, Day's reflection theorem (Day 1972); the two facts on points by hand above; coherence of the extended exponential not claimed
 - Fingerprint `0928a5f880b836e1`.
 
@@ -7053,10 +7053,10 @@ Paragraphs that carry a status comment but are not numbered. They have no id; th
 
 ### sections/s8-scope.tex:158
 
-- [sections/s8-scope.tex:158–193](../sections/s8-scope.tex#L158); Section A (Proofs).
+- [sections/s8-scope.tex:158–200](../sections/s8-scope.tex#L158); Section A (Proofs).
 - Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and eight results of Section 5, with the Lean names that their own statuses give; and the abstract theorem behind Theorem 5.84, with the Lean names that the status of Theorem 5.84 gives
 - Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L267), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L278).
-- Fingerprint `549f3b03e2ca7dc5`.
+- Fingerprint `257b5b25e52d21ba`.
 
 ```latex
 \paragraph{Proofs by hand and in Lean.}
@@ -7082,11 +7082,18 @@ part of~(3), and Lemma~\ref{proofs:lem:rec-blocks}, its parts~(1)
 and~(2). Lean also proves the abstract theorem behind
 Theorem~\ref{proofs:thm:every-formula}, as a conditional statement: over
 every model of the rules of execution in one set of symbols, at every
-focus, and for interpretations by \tgt\ types in which the tests of a leaf
-$\alpha^*$ are points of~$\alpha$, its parts~(1) to~(3) follow from a
-shift system and from three hypotheses, on shapes, traps and registers;
-the trap of the proof of Lemma~\ref{proofs:lem:shape} is proved for every
-shift system. The series at~$1$ in one set of symbols are such a model,
+focus, and for interpretations by \tgt\ types in which a test of a
+leaf~$\alpha^*$, executed together with the wire from that leaf to a
+leaf~$\alpha$, gives a point of~$\alpha$, its parts~(1) to~(3) follow
+from a shift system and from three hypotheses, on shapes, traps and
+registers. For every shift system, Lean also proves the claims~(N)
+and~(O) of the proof of Lemma~\ref{proofs:lem:shape}, which make the trap
+test shiftable, for every trap whose clauses~$\delta^i$ meet, in scalars
+that the focus accepts with every tolerated scalar added, every two series
+on~$\iota_i$ and on~$o_i$ that the shiftable tests of these leaves meet in
+such scalars. That, for each linking that is not a mix net, some such trap
+rejects the series of the linking plus every scalar that the hypothesis
+on shapes allows is the hypothesis on traps. The series at~$1$ in one set of symbols are such a model,
 and at the foci of part~(3) Lean proves that they carry a shift system and
 that there the third class is the condition that the abstract theorem
 puts in its place. The instance is not in Lean: that the interpretations
