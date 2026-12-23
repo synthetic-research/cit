@@ -897,15 +897,16 @@ Corollary~\ref{frag:cor-one-check-height}), at most $r + n/2 + 2$.
 The bounds of rows 1 to 5, 11, 13 and 14 are polynomial in the size of
 $P$, and those of rows 6 to 10, 12, 15, 18 and 19 are explicit; those of rows 20 and 21 are computed from $P$, and at most
 an explicit function of the depth
-(Corollary~\ref{frag:cor-deciding-doubling}). Deciding (H) in rows 14, 15 and 18 to 21 is
-PSPACE-hard, in rows 18, 19 and 21 it takes polynomial space
+(Corollary~\ref{frag:cor-deciding-doubling}). Deciding (H) in rows 14
+and 15 is EXPSPACE-hard and in rows 18 to 21 PSPACE-hard, in rows 18,
+19 and 21 it takes polynomial space
 (Theorems~\ref{frag:thm-doubling}, \ref{frag:thm-check-double-cost}
 and~\ref{frag:thm-no-negative-cycle}), in row 20 an elementary procedure
 decides it (Corollary~\ref{frag:cor-deciding-doubling}), in row 18 each fixed $\Hd{r + c}$
 is decided in nondeterministic logarithmic space, and on the graded programmes in which every index with a position on
 $R$ has exactly two, the negative and the positive literal of one symbol
 $\sy b$, the same for all indices, it takes space exponential in $h$
-only
+only and is EXPSPACE-complete
 (Theorem~\ref{frag:thm-graded-cost}); for deciding (H) in rows 6 to 12, 16 and 17 we claim no complexity
 bound. In row 8,
 being stable after $k$ rounds is a property of all tree matchings, decided
@@ -1047,8 +1048,8 @@ graded, and let $h := \hgt(P)$.
   indices. Then whether $P$ satisfies \textup{(H)} on $R$ is decided in
   space $2^{O(h)}$ times a polynomial in the size of $P$.
 \item Deciding \textup{(H)} on the programmes of \textup{(2)} is
-  PSPACE-hard, and on those of them with $h \le 1 + \log_2 \size{P}$ it is
-  PSPACE-complete.
+  EXPSPACE-complete, and on those of them with $h \le 1 + \log_2
+  \size{P}$ it is PSPACE-complete.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -1066,9 +1067,18 @@ state and one marked entry for each automaton, and a last clause clashes
 exactly when all of them accept one nonempty word; whether finitely many
 such automata accept a common word is PSPACE-hard, by the reduction from
 machines that work in linear space given in Appendix~\ref{frag:app-graded}.
-So deciding (H) is PSPACE-hard in rows 14 and 15. Whether it lies in
-PSPACE on graded programmes of unbounded height is open
-(Section~\ref{rel:open}).
+So deciding (H) is PSPACE-hard already at logarithmic height. At a
+height polynomial in the size, a programme of (2) runs a machine that
+works in exponential space: its arguments carry a tape of $2^n$ cells,
+which each clause turns by at most one cell while it replaces the cell
+at the head, and a symbol that the equations pass on as long as each
+cell is read with the letter written in it. A last clause asks for
+another symbol, so a word from the first clause to the last that reads
+every cell right has a path that is not solvable, and such a word
+exists exactly when the machine accepts. So deciding (H) is
+EXPSPACE-complete on the programmes of (2), and EXPSPACE-hard in rows
+14 and 15; as PSPACE is strictly contained in EXPSPACE
+\cite[\S4]{AllenderLouiRegan2009a}, it is not in PSPACE there.
 
 % ---------------------------------------------------------------------------
 \subsection{Reductions}\label{frag:sec-reductions}

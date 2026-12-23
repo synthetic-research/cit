@@ -929,6 +929,186 @@ As the complement of a PSPACE-complete set is PSPACE-complete, the
 composite reduction makes (H) PSPACE-hard on the programmes of (2), already on those with $h \le 1 + \log_2 \size{P}$; on
 these, (2) gives space $2^{O(h)}$ times a polynomial in $\size{P}$, which
 is polynomial, so (H) is PSPACE-complete there.
+
+\emph{Exponential space.} On the programmes of (2), $h \le \size{P}$, so
+(2) decides (H) in space $2^{O(\size{P})}$, within EXPSPACE. For the
+hardness, let a problem in EXPSPACE be decided by a machine $M$ as in the
+proof of Proposition~\ref{dec:two-stack}, with the states $\Theta$, the
+letters $\Sigma$ and the transition function $\delta$, whose head, on an
+input $x = x_1 \cdots x_{n_0}$, starts on the cell $1$ and never leaves
+the cells $1, \dots, 2^n$, for an integer $n \ge 1$ polynomial in $n_0$
+with $2^n > n_0$. Write $\iota^i$ for the word of $i$ letters $\iota$, and
+let $g \ge 1$ be least with $2^g \ge \lvert\Sigma\rvert$. A \emph{cell} is
+a term with a pair at each address of length at most $g$; its subterms at
+the addresses of length $g$ are its \emph{slots}, and we fix different
+slots for the letters. For a letter $\sigma$, the cell $W_\sigma$
+\emph{written} with $\sigma$ has the slot $(v, v)$ for $\sigma$ and pairs
+of variables at the other slots, all different and different from $v$;
+the cell $\mathrm{Rd}_\sigma(y, y')$ has the slot $(y, y')$ for $\sigma$
+and pairs of new variables at the others. A \emph{tape} is a term with a
+pair at each address of length less than $n$; its subterms at the
+addresses of length $n$ are its \emph{contents}, and the address
+$\mathrm{hd}$ made of $n$ letters $2$ is its \emph{head}. Let
+$\mathrm{inc}$ be the map on the addresses of length $n$ with
+$\mathrm{inc}(2^i 1 \gamma) := 1^i 2 \gamma$ for $i < n$ and
+$\mathrm{inc}(\mathrm{hd}) := 1^n$: it adds $1$, modulo $2^n$, to the
+number that an address writes in binary with the digit $1$ for $0$ and $2$
+for $1$, the lowest digit first, so it is a permutation with one cycle, of
+length $2^n$.
+
+For a move $D \in \{-1, 0, 1\}$, let $B_D$ be the set of the addresses
+$2^i 1$ with $0 \le i < n$ if $D \ge 0$, and of the addresses $1^i 2$ and
+$2^i 1$ with $1 \le i < n$ and of $1^n$ if $D = -1$. Each $\beta \in B_D$
+has an address $\mathrm{inc}^D(\beta)$ of its length with
+$\mathrm{inc}^D(\beta\gamma) = \mathrm{inc}^D(\beta)\gamma$ whenever
+$\beta\gamma$ has the length $n$: $\mathrm{inc}^0(\beta) = \beta$,
+$\mathrm{inc}(2^i 1) = 1^i 2$, and $\mathrm{inc}^{-1}(1^i 2) = 2^i 1$,
+$\mathrm{inc}^{-1}(1^n) = \mathrm{hd}$ and $\mathrm{inc}^{-1}(2^i 1) = 1
+2^{i-1} 1$. Then $B_D \cup \{\mathrm{hd}\}$ is the set of the leaves of a
+finite tree in which each node is a leaf or has two children, and so is its
+image under $\mathrm{inc}^D$, as one checks on these values. Let $H_D(t)$
+be the term with a pair at each node of the first tree that is not a leaf,
+$t$ at $\mathrm{hd}$, and a new variable $y_\beta$ at each $\beta \in B_D$,
+and let $R_D(t')$ be the term with a pair at each node of the second tree
+that is not a leaf, $t'$ at $\mathrm{inc}^D(\mathrm{hd})$, and $y_\beta$
+at $\mathrm{inc}^D(\beta)$. So when a tape $X$ is an instance of $H_D(t)$
+and $X'$ is the same instance of $R_D(t')$, each content of $X$ other than
+the head's moves from its address $\alpha$ to $\mathrm{inc}^D(\alpha)$, and
+the instance of $t'$ takes the place of the content of the head, at
+$\mathrm{inc}^D(\mathrm{hd})$.
+
+Let $\mathrm{ch}(\kappa)$ be the term $\kappa$ below $n + g$ pairs with the
+symbol $\sy o$ on their right, and $\mathrm{Fr}(q, \kappa, X) := ((q,
+\mathrm{ch}(\kappa)), X)$, whose \emph{chain} $\kappa$ lies at the depth
+$n + g + 2$ of the components of the slots of the contents of the tape
+$X$. Let $n_1 := \max(n_0, 1)$, with $x_1 := \mdlgwhtsquare$ when $n_0 =
+0$; let $p_{n_1} := \sy f$, $p_j := \sy i_j$ for $0 < j < n_1$ and $p_0 :=
+\vartheta_0$, and $D_1 := 0$ and $D_j := -1$ for $j \ge 2$. With the
+symbols $\sy s$, $\sy e$, $\sy c$, $\sy d$, $\sy o$, $\sy f$, $\sy i_1,
+\dots, \sy i_{n_1 - 1}$ and one symbol for each state of $M$, written as
+the state, the programme $P_x$ on $\{\sy b\}$ has the following clauses,
+each with its own variables:
+\begin{itemize}
+\item \emph{start}, $[\sy b^-(\sy s),\ \sy b^+(\mathrm{Fr}(\sy f, \sy c,
+  z))]$;
+\item \emph{format}, $[\sy b^-(\mathrm{Fr}(\sy f, y, H_1(z))),\ \sy
+  b^+(\mathrm{Fr}(\sy f, y, R_1(W_{\mdlgwhtsquare})))]$;
+\item for $1 \le j \le n_1$, \emph{input}$_j$,
+  \begin{leftdisplay}
+  [\sy b^-(\mathrm{Fr}(p_j, y, H_{D_j}(z))),\ \sy b^+(\mathrm{Fr}(p_{j-1},
+    y, R_{D_j}(W_{x_j})))];
+  \end{leftdisplay}
+\item for each state $\vartheta$ other than $\vartheta_{\mathrm{acc}}$ and
+  $\vartheta_{\mathrm{rej}}$ and each letter $\sigma$, with
+  $\delta(\vartheta, \sigma) = (\vartheta', \sigma', D)$, the
+  \emph{transition}
+  \begin{leftdisplay}
+  [\sy b^-(\mathrm{Fr}(\vartheta, y, H_D(\mathrm{Rd}_\sigma(y, y')))),\ \sy
+    b^+(\mathrm{Fr}(\vartheta', y', R_D(W_{\sigma'})))],
+  \end{leftdisplay}
+  which \emph{reads} $\sigma$;
+\item \emph{test}, $[\sy b^-(\mathrm{Fr}(\vartheta_{\mathrm{acc}}, \sy d,
+  z)),\ \sy b^+(\sy e)]$.
+\end{itemize}
+In each clause, the places of $y$ and $y'$ are in the chains and in the
+slot for $\sigma$ of the content of the head, all at the depth $n + g +
+2$; each $y_\beta$ has the depth $1 + \lvert\beta\rvert$ in both
+arguments; and every other variable has one place, or two at one depth in
+a slot of a cell $W_\sigma$. So $P_x$ is graded and is one of the
+programmes of (2), of height $n + g + 2$ and size $O((\lvert\Theta\rvert
+\lvert\Sigma\rvert + n_0)(n + 2^g))$, and it is computed in polynomial
+time.
+
+\emph{Words.} No positive argument is $\sy s$ and no negative one is $\sy
+e$, so no index may precede start and none may follow test. When the
+positive argument of an index $i$ other than test and the negative
+argument of an index $j$ other than start carry the same state $q$, both
+are instances of $\mathrm{Fr}(q, \kappa_0, X_{\kappa_0})$, where
+$\kappa_0$ is $\sy c$ if $i$ is start, $\sy d$ if $j$ is test (not both,
+as $\sy f$ is not a state of $M$), and $\sy o$ otherwise, and
+$X_{\kappa_0}$ is the tape whose contents are all the cell with
+$(\kappa_0, \kappa_0)$ at every slot, which moving its contents does not
+change. So $j$ may follow $i$ exactly when $i$ is not test, $j$ is not
+start, and the two states agree.
+
+\emph{Solutions.} As there are symbols, the path of a word $w = j_1 \cdots
+j_\ell$ is solvable exactly when some solution of its equations sends
+every variable to a ground term. Such a solution gives ground terms $u_0,
+\dots, u_\ell$, the values of the negative and the positive argument of the
+$i$-th instance being $u_{i-1}$ and $u_i$; and ground terms $u_0, \dots,
+u_\ell$ come from a solution exactly when each pair $(u_{i-1}, u_i)$ is an
+instance of the two arguments of $j_i$ under one substitution, as the
+instances have no common variable. For an index other than start and test,
+this says that $u_{i-1} = \mathrm{Fr}(q, \kappa, X)$ and $u_i =
+\mathrm{Fr}(q', \kappa', X')$ for its two states $q$ and $q'$, where $X$
+is an instance of $H_D(t)$ for its move $D$, and $X'$ is $X$ with its
+contents moved along $\mathrm{inc}^D$ and an instance of $W_\rho$, for the
+letter $\rho$ that the index writes, at $\mathrm{inc}^D(\mathrm{hd})$;
+that $\kappa' = \kappa$ for format and input; and that, for a transition
+that reads $\sigma$, the content of the head of $X$ is a cell with
+$(\kappa, \kappa')$ at the slot for $\sigma$. Along $w$, each instance
+moves the contents and writes one, which the instances after it move on
+until it reaches the head and an instance replaces it. So the content of
+the head before a format, input or transition instance is \emph{written}
+by an earlier instance, with a letter $\rho$, and is then, in every
+solution, the instance of $W_\rho$ that this instance writes; or it is
+\emph{new}, a content of $u_0$ or of the value of $z$ in start. Which case
+holds, and $\rho$, depend on $w$ alone. A transition that reads $\sigma$
+\emph{reads right} when the content of the head before it was written with
+$\sigma$; that content has two equal terms at the slot for $\sigma$, so
+$\kappa' = \kappa$.
+
+If $w$ begins with start, ends with test and all its transitions read
+right, then in every solution the chain is $\sy c$ after start and $\sy d$
+before test, and it does not change in between; so the path of $w$ is not
+solvable. Otherwise it is. Write $\kappa_i$ for the chain of $u_i$, when
+$u_i$ is not $\sy s$ or $\sy e$. If $w$ does not begin with start, put
+$\kappa_i := \sy d$ for all $i$. If it does, put $\kappa_i := \sy c$ for $i
+< i_0$ and $\kappa_i := \sy d$ for $i \ge i_0$, where $i_0$ is the place of
+the first transition of $w$ that does not read right, or $\ell + 1$ when
+there is none, in which case $w$ does not end with test. So $\kappa_i$
+changes only at a transition that does not read right, $\kappa_1 = \sy c$
+when $j_1$ is start, and $\kappa_{\ell - 1} = \sy d$ when $j_\ell$ is test.
+Give each new content, and each instance of a cell $W_\rho$ written, the
+cell with $(\sy o, \sy o)$ at every slot, except that a content read by a
+transition $j_i$ that reads $\sigma$ gets $(\kappa_{i-1}, \kappa_i)$ at
+the slot for $\sigma$: when the read is right, this is the pair
+$(\kappa_i, \kappa_i)$ that $W_\sigma$ allows, and otherwise that slot of
+the content is free. This is consistent, as each content is read at most
+once, and with tapes that have a cell at each address of length $n$, moved
+as the clauses say, it gives terms $u_0, \dots, u_\ell$ as above. By (1)
+and the proof of (2), $P_x$ violates (H) exactly when the path of some word
+is not solvable, that is, when some word begins with start, ends with test
+and has only transitions that read right.
+
+\emph{The machine.} The states force a word that begins with start to go
+on with format instances, then input$_{n_1}, \dots,$ input$_1$, and then
+transitions, each from the state that the one before it leads to. Let the
+content at the address $\mathrm{inc}^{n_1 - p}(\mathrm{hd})$ before
+input$_{n_1}$ stand for the cell $p$ of $M$, for $1 \le p \le 2^n$. An
+instance with the move $D$, with the head at the cell $p$, that is, with
+each cell $p'$ at $\mathrm{inc}^{p - p'}(\mathrm{hd})$, puts each cell $p'
+\ne p$ at $\mathrm{inc}^{p + D - p'}(\mathrm{hd})$ and writes the new
+content of the cell $p$ at $\mathrm{inc}^D(\mathrm{hd})$; so the head is
+then at the cell $p + D$, as long as it stays among the cells $1, \dots,
+2^n$. The inputs write $x_{n_1}, \dots, x_1$ into the cells $n_1, \dots,
+1$, which exist as $n_1 < 2^n$, and leave the head at the cell $1$ in the
+state $\vartheta_0$. If every transition reads right, then, by induction
+on the number of transitions, they are the first steps of $M$ on $x$, and
+the content of each cell $p$, when written, is written with the letter
+that $M$ has at $p$ after them: format writes blanks, the inputs write
+$x$, and a transition that reads right reads the letter of $M$ at its head
+and does what $M$ does, which keeps the head among the cells $1, \dots,
+2^n$. So a word that begins with start, ends with test and has only
+transitions that read right makes $M$ accept $x$. Conversely, if $M$
+accepts $x$, the word of start, $2^n$ format instances, input$_{n_1},
+\dots,$ input$_1$, the transitions of the steps of $M$ on $x$ and test has
+only transitions that read right: as $\mathrm{inc}$ is one cycle of length
+$2^n$, the format instances write all the contents, and by the induction
+each transition reads the letter of $M$ at its head. So $P_x$ violates (H)
+exactly when $M$ accepts $x$. As $x \mapsto P_x$ is computed in polynomial
+time and EXPSPACE is closed under complement, deciding (H) on the
+programmes of (2) is EXPSPACE-hard, and so EXPSPACE-complete.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{frag:thm-shift-graded}, and of
