@@ -2833,13 +2833,17 @@ without common symbol, every object of $Z_0$ over a variant of $K_1$ or of
 $K_2$, $Q_X = Q_Y$, and the symbols of $K$ outside $H$. Let $k \ge 1$ and
 $y \in \Gamma_k$, for the list $K_1$, and let the symbols $\sy a_m$,
 $\sy c_m$ and $\sy m_C$ of $W^\circ(y) + \Lambda$ lie outside $H$ and occur
-neither in $X$ nor in $Y$. Then the number of classes of
-$(X + W^\circ(y) + \Lambda)_{\Sym}$ over its target, in each degree, is the
-number of the classes, in that degree, of the connected pre-interactions
-over $\mathrm{res}_1 A + W^\circ(y)$ whose residuals are variants of the
-target of $W^\circ(y)$; when $K_1$ has one variable component, it is the
-reading of $W^\circ(y)$ for $\mathrm{res}_1 A$ in that degree if the link
-set $L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$
+neither in $X$ nor in $Y$. Let $T'$ be the target of
+$W^\circ(y) + \Lambda$, and $|T'|$ the number of its terms, that of the
+target of $W^\circ(y)$ plus $k$ times the number of variable components of
+$K_2$. Then, for each $d$, the number of classes of
+$(X + W^\circ(y) + \Lambda)_{\Sym}$ over $T'$ of degree $d + |T'|$ is the
+number of the classes of the connected pre-interactions over
+$\mathrm{res}_1 A + W^\circ(y)$ whose residuals are variants of the target
+of $W^\circ(y)$ and whose instances of $\mathrm{res}_1 A$ have degrees
+adding up to $d$; when $K_1$ has one variable component, it is the reading
+of $W^\circ(y)$ for $\mathrm{res}_1 A$ in the degree $d$ if the link set
+$L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$
 have the same counts, refined by degree, over these targets, for all $k$,
 $y$ and choices of the positions $T_m$, exactly when $\mathrm{res}_1 A$ and
 $\mathrm{res}_1 B$ are related by a support twist;
@@ -2848,7 +2852,12 @@ and likewise with the parts exchanged.
 % status: by hand, proof in the paper
 
 \begin{proof}
-Let $W := W^\circ(y) + \Lambda$, with the target $T'$, and let $b$ be a
+Let $W := W^\circ(y) + \Lambda$, with the target $T'$. Each clause of $W$
+has one plain term, its marker, and the symbols $\sy c_m$ and $\sy m_C$ of
+the markers occur in no list of $X$; so the residual of a class over $T'$
+is made of the markers of its instances of clauses of $W$, one in each, and
+such a class has $|T'|$ of these instances, each of degree $1$: its degree
+is $|T'|$ plus the sum of the degrees of its instances of $X$. Let $b$ be a
 shape beside $W$, relative to $\ob(X) \cup \ob(W)$, over $T'$, whose slots
 carry variants of $K$, $K_1$ or $K_2$, the only lists with nonempty
 fibres. By Lemma~\ref{context:lem-leaves}, $b$ has $k$ slots over
@@ -2873,11 +2882,13 @@ positions on $K_2$ maps the shapes over $T'$, their isomorphisms and their
 automorphisms bijectively onto the connected pre-interactions over the
 target of $W^\circ(y)$ of $k$ slots carrying $K_1$ and the instances of
 the clauses of $W^\circ(y)$, with the holonomies read in $G_1 \times 1$. By
-Lemma~\ref{context:lem-shapes}, and as the character of
-$\mathrm{res}_1 A$ is $\chi_A(\langle \cdot, 1 \rangle; z)$, the number of
-classes over $T'$, in each degree, is the number of the classes of the
-connected pre-interactions over $\mathrm{res}_1 A + W^\circ(y)$ whose
-residuals are variants of the target of $W^\circ(y)$. By
+Lemma~\ref{context:lem-shapes}, refined by the degrees of the objects at
+the slots, and as the character of $\mathrm{res}_1 A$ is
+$\chi_A(\langle \cdot, 1 \rangle; z)$, the number of classes over $T'$ of
+degree $d + |T'|$ is the number of the classes of the connected
+pre-interactions over $\mathrm{res}_1 A + W^\circ(y)$ whose residuals are
+variants of the target of $W^\circ(y)$ and whose instances of
+$\mathrm{res}_1 A$ have degrees adding up to $d$. By
 Lemma~\ref{context:lem-cover-contexts}(1), the link sets of the
 pre-interactions over the target form the orbit of $L_0$ under
 $\Gamma_k \times \Pi_W$; when $K_1$ has one variable component, $\Gamma_k$
@@ -4355,7 +4366,15 @@ a_{l,i}$ and $j \in \mathbb{Z}/l$, and let $\mathrm{Rot}_\lambda \le
 \Aut_{\Rc}(L)$ be the group of the permutations $(l, k, j) \mapsto (l, k,
 j + j_l)$, for $(j_l)_l \in \prod_l \mathbb{Z}/l$. With every $j_l = 1$,
 such a permutation has, on the positions of $\ell_i$, $a_{l,i}$ cycles of
-length $l$, so it lies in the class $\lambda$.
+length $l$, so it lies in the class $\lambda$. A pair of positions
+$(l, k, j)$ and $(l', k', j')$, of any literals, \emph{joins} $M_l$ and
+$M_{l'}$; a set $D$ of such pairs \emph{joins the clauses} of
+$W^\lambda_L$ when each $M_l$ is joined, through a chain of pairs of $D$,
+to some $M_{l'}$ with a position $(l', k', j')$ outside the pairs of $D$.
+Let $\mathcal{D}_\lambda(L)$ be the set of the $D \in \mathcal{D}(L)$ that
+join the clauses of $W^\lambda_L$; it contains $\emptyset$, as each $l$
+numbers some position, and $\mathrm{Rot}_\lambda$, which keeps the length
+$l$ of each position, maps it onto itself.
 
 \emph{Wheels at an element.} Let $L^\ell$ be nonempty, and let $y \in
 H_{L^\ell}$ generate a subgroup of order $h$ that acts semiregularly on
@@ -4396,11 +4415,12 @@ $n + d$ over $T$, and $P_{<}(n)$ the number of those whose instances of $U$
 all have degrees less than $n$. Then
 \begin{leftdisplay}
   P(n) = P_{<}(n) + \frac{1}{|C|} \sum_{c \in C}\ \sum_{D \in
-    \mathcal{D}(L),\ cD = D} \chi E_U(n, L_D; c|_{L_D}),
+    \mathcal{D}_Q(L),\ cD = D} \chi E_U(n, L_D; c|_{L_D}),
 \end{leftdisplay}
-where $c|_{L_D}$ is the element that $c$ induces on $L_D$, and $P_{<}(n)$
-is determined by $Q$ and the characters of $U$ at the sets of literal
-positions in degrees less than $n$.
+where $\mathcal{D}_Q(L)$ is $\mathcal{D}(L)$ in (1) and (3) and
+$\mathcal{D}_\lambda(L)$ in (2), $c|_{L_D}$ is the element that $c$
+induces on $L_D$, and $P_{<}(n)$ is determined by $Q$ and the characters
+of $U$ at the sets of literal positions in degrees less than $n$.
 \end{lemma}
 % status: by hand, proof in the paper
 
@@ -4446,7 +4466,11 @@ $\Gamma$ outside $u$ are a matching $N$ of $p(x)$, with solvable
 equations; a set $D$ of disjoint pairs of positions of $L^\ell$ whose duals
 are linked to each other; and a bijection $\varepsilon$ from the literal
 positions of $x$ outside $N$ onto those of $L^\ell$ outside $D$, whose
-duals they are linked to. By connectedness $\varepsilon$ is not empty. Let
+duals they are linked to. By connectedness $\varepsilon$ is not empty. In
+(2), the cycle of the instances of each $M_l$ carries the duals of the
+positions $(l, k, j)$, and it is linked to the rest of $\Gamma$ only through
+$\varepsilon$, at the duals of those outside $D$, and through pairs of $D$;
+so, by connectedness, $D$ joins the clauses of $W^\lambda_L$. Let
 $\theta$ be a principal unifier of $\Gamma$. The residual consists of the
 markers and the plain terms of $x$, under $\theta$. A variant of a list has
 as many occurrences and as many distinct variables; as the markers hold
@@ -4473,13 +4497,17 @@ that is not in $\mathrm{var}^\ell(L_D)$ occurs in $u$ only in markers, in
 literals on $\sy b$ and in duals of pairs of $D$, so $v[\theta]$ occurs in
 no image under $\theta$ of a value of $x$; as $\rho$ carries these images
 onto $L^\tau$, $v$ occurs in no value at $L^\tau$. So $D \in
-\mathcal{D}(L)$, and $\varepsilon$, extended through $\rho$ on the plain
+\mathcal{D}_Q(L)$, and $\varepsilon$, extended through $\rho$ on the plain
 terms, is an l-map $\eta$ from $(p(x), N)$ to $L_D$. Conversely, given
-$D \in \mathcal{D}(L)$ and $(x, N, \eta)$ with $\eta$ an l-map onto $L_D$,
-linking each literal position $q$ of $x$ outside $N$ to the dual of
+$D \in \mathcal{D}_Q(L)$ and $(x, N, \eta)$ with $\eta$ an l-map onto
+$L_D$, linking each literal position $q$ of $x$ outside $N$ to the dual of
 $\eta(q)$ in $u$, the pairs of $N$ to each other and the duals of each pair
-of $D$ to each other gives an interaction that is admissible, connected
-through $u$, and complete, as every literal is linked. Identifying the
+of $D$ to each other gives an interaction that is admissible, complete, as
+every literal is linked, and connected: $x$ is linked to $u$, as $L_D$ has
+a literal position; in (1) and (3), $u$ is one probe or one cycle; in (2),
+as $D$ joins the clauses of $W^\lambda_L$, each cycle is joined, through a
+chain of pairs of $D$, to a cycle that carries the dual of a position
+outside $D$, which is linked to $x$. Identifying the
 variables of the instances of $u$ along the cycles, and then applying
 $s_0$, is a unifier $s$ that fixes the variables of $u_0$; a principal
 unifier, of which $s$ is an instance, therefore maps them injectively to
@@ -4497,9 +4525,10 @@ $(x, N, D, \eta)$ to $(x', p(g) N, cD, \hat c\, \eta\, p(g)^{-1})$, with
 $\hat c$ a representative of $c$, and every such pair $(g, c)$ gives one.
 Two l-maps with the same restriction to the literal positions differ by an
 element of $N_{L_D^\ell}$, and every such element gives one; so these
-classes are the orbits of $C$ on the union over $D \in \mathcal{D}(L)$ of
+classes are the orbits of $C$ on the union over $D \in \mathcal{D}_Q(L)$ of
 the sets of the orbits of $N_{L_D^\ell}$ on $E_U(n, L_D)$, $c$ carrying the
-part of $D$ to that of $cD$, and Burnside's lemma gives the formula.
+part of $D$ to that of $cD$, which lies in $\mathcal{D}_Q(L)$ too, and
+Burnside's lemma gives the formula.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:full-counts}]
@@ -4553,7 +4582,8 @@ covering the literal positions of $x$; so the empty context reads
 $\chi E(n, L; 1)$. Let $L^\ell$ be nonempty. In each reading of
 Lemma~\ref{context:lem-readings}, the terms with $D \ne \emptyset$ are
 values of $\chi E$ at the relevant lists $L_D$, with fewer literal
-positions, which agree; so the context reads
+positions, which agree, and the sum has the terms of $D = \emptyset$, as
+$\emptyset \in \mathcal{D}_\lambda(L)$ in (2); so the context reads
 $\sum_{c \in C} \chi E(n, L; c)$. A permutation fixes what the group it
 generates fixes, so $\chi E(n, L; c)$ depends only on $\langle c \rangle$.
 In (1), the values of $U$ are literals, so $L^\tau$ is empty, and the

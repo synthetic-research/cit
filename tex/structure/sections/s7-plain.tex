@@ -606,14 +606,15 @@ and stubs that structural maximality needs are unnecessary.
 
 \paragraph{Under structural maximality: stubs.}
 Can a plain list make a literal required without ever being linked
-itself? For a set $S$ of expressions and a fresh symbol $g$, the
+itself? For a set $S$ of expressions and a symbol $g$, the
 \emph{stubs} of $S$ form the plain programme
 \begin{leftdisplay}
 &\Stub(S) := \bigl([e, g^+, g^+, g^-]\bigr)_{e \in S},
 \end{leftdisplay}
 each clause renamed apart, and a plain module $P$ has $\Stub(P) :=
-\Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal. With
-$g$ executed, no accepted interaction contains a stub, by the count of
+\Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal, with
+a symbol $g$ fresh for $P$. With $g$ executed, and no literal on $g$
+elsewhere, no accepted interaction contains a stub, by the count of
 Lemma~\ref{lem:stuck}, and a literal whose symbol is not $g$ is
 complementary to a literal of the stub of $e$ exactly when it is
 complementary to $e$. Stubs are Girard's catch-alls restricted to the
@@ -622,8 +623,8 @@ $X$, let $X^\circ$ be $X$ with its labels as its only obligations.
 
 \begin{theorem}[Stubs encode the obligations]\label{thm:stubs}
 Let $X$ be a programme whose obligations are its labels and a set $S$ of
-expressions, $W$ a programme free of $g$, and $B$ a set of symbols
-containing $g$. Then
+expressions, $g$ a symbol of which $X$ is free, $W$ a programme free of
+$g$, and $B$ a set of symbols containing $g$. Then
 \begin{leftdisplay}
 &\Int_B\bigl(X^\circ + \Stub(S) + W\bigr) = \Int_B(X + W),
 \end{leftdisplay}
@@ -635,9 +636,10 @@ The proof (Appendix~\ref{app:representations}) uses only these two facts:
 no accepted interaction contains a stub, and, outside the symbol $g$, the
 stubs make required exactly what the expressions of $S$ make required.
 With $g$ not executed, the stub of a literal with no partner would be a
-class of its own: stubs encode the obligations for a final execution. With
-them, a module is represented by a plain programme when its values are its
-labels, and by its labelled residuals otherwise.
+class of its own: stubs encode the obligations for a final execution, and
+any symbol of which $X$ and $W$ are free can serve as $g$. With them, a
+module is represented by a plain programme when its values are its labels,
+and by its labelled residuals otherwise.
 
 \begin{theorem}[Labelled and ground stubs]\label{thm:B2}\label{thm:B1}
 Under structural maximality, let $P$ be a plain module with private
@@ -844,8 +846,9 @@ and support: exactly those through which the module hands every argument
 on unchanged, as the \emph{transparent wire} $[\sy c^-(x), \sy c^+(x)]$
 does (Theorem~\ref{thm:transparent}). The \emph{identity wire} $[\sy c^+,
 \sy c^-]$ and the \emph{swap wire} cannot be: the first keeps the plain
-residuals only against plain contexts in which $\sy c$ occurs only in the
-literals $\sy c^+$ and $\sy c^-$ (Appendix~\ref{app:limits}). So ``no
+residuals against every plain context in which $\sy c$ occurs only in the
+literals $\sy c^+$ and $\sy c^-$, but not against every plain context
+(Appendix~\ref{app:limits}). So ``no
 internal link left'' can only mean ``no private link left'', which is why
 a module is represented by its execution on its private symbols, $P_H$.
 

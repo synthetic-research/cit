@@ -468,8 +468,11 @@ labels, so up to renaming $\ob(Z) = \ob(X + W) \cup \{g^+, g^-\}$. Let
 $\Gamma$ be an interaction over $Z$ accepted on $B$, with $n$ instances of
 stubs. Each occurrence of $g$ is complementary to the obligation $g^+$ or
 $g^-$, so it is linked, and only to an occurrence of $g$ with the opposite
-sign, since $W$ is free of $g$. The $2n$ occurrences of $g^+$ and the $n$
-of $g^-$ are thus paired one to one, so $n = 0$. An interaction over
+sign, which lies in a stub: no label of $X$ or of $W$ is a literal on $g$,
+as their labels are among their obligations and $X$ and $W$ are free of
+$g$, and no expression of $S$ is one, as $S$ is part of $\ob(X)$. The $2n$
+occurrences of $g^+$ and the $n$ of $g^-$ are thus paired one to one, so
+$n = 0$. An interaction over
 $X^\circ + W$ is one over $X + W$, with the same links and equations, and
 an unlinked occurrence, whose symbol is not $g$, is required relative to
 $\ob(Z)$ exactly when it is required relative to $\ob(X + W)$. So the two
@@ -1224,8 +1227,9 @@ $\cxc{H}$, or its counterpart under completeness, in the scopes of
 Theorem~\ref{thm:full-counts}(2), (3),
 Theorem~\ref{context:thm-sm-counts}(2), (4) and
 Theorem~\ref{context:thm-two-triangles}, and on the list of
-Theorem~\ref{context:thm-groups-see-more} exactly for the decided modules;
-whether they decide it in general is open
+Theorem~\ref{context:thm-groups-see-more} exactly for the decided modules,
+so not in general. Which relation between the characters the counts beside
+the contexts with trivial groups decide is open
 (Question~\ref{q:groups-plain}).
 % status: open
 
@@ -1903,7 +1907,8 @@ and $o'$, with literals on $c$ of opposite signs and the same variable as
 argument in its plain residual, which is a transparent wire.
 \end{proof}
 
-\emph{Proof of the theorem.} Part~(4) is the sufficiency above and
+\begin{proof}[End of the proof of Theorem~\ref{thm:transparent}]
+Part~(4) follows from the sufficiency above and
 Lemma~\ref{lem:generic-probes}(2). For~(1), let $\lambda$ be live and
 executable on sets, and $\kappa$ a class of $P_{\Sym}$ that links an
 occurrence of $\ell$ to one of $m$. If that link were a bridge of
@@ -1929,6 +1934,7 @@ occurrences hold literals of $\Lambda$, which are required, hence linked,
 to occurrences of the same kind; so these blocks form cycles, with nothing
 else attached, as they have no other unlinked occurrence. As $\kappa$ is
 connected, it is one such cycle, with no unlinked occurrence.
+\end{proof}
 
 \begin{example}[Equal arguments are not enough]\label{ex:equal-arguments}
 Let
