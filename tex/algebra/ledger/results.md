@@ -182,26 +182,26 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-111](#alg-111) | Proposition 7.19 | The determinant is forced | by hand |  | [sections/s7-classical.tex:1155](../sections/s7-classical.tex#L1155) |
 | [ALG-180](#alg-180) | Theorem 7.20 | The general solution | by hand |  | [sections/s7-classical.tex:1297](../sections/s7-classical.tex#L1297) |
 | [ALG-123](#alg-123) | Remark 7.21 | Derivations | by hand |  | [sections/s7-classical.tex:1335](../sections/s7-classical.tex#L1335) |
-| [ALG-183](#alg-183) | Corollary 7.22 | Polynomial generators | by hand |  | [sections/s7-classical.tex:1361](../sections/s7-classical.tex#L1361) |
-| [ALG-184](#alg-184) | Example 7.23 | A composite of derivations |  |  | [sections/s7-classical.tex:1433](../sections/s7-classical.tex#L1433) |
-| [ALG-181](#alg-181) | Theorem 7.24 | The logarithmic law | by hand |  | [sections/s7-classical.tex:1459](../sections/s7-classical.tex#L1459) |
-| [ALG-182](#alg-182) | Theorem 7.25 | Regularity | by hand |  | [sections/s7-classical.tex:1492](../sections/s7-classical.tex#L1492) |
-| [ALG-122](#alg-122) | Corollary 7.26 | Measurements of any sign | by hand |  | [sections/s7-classical.tex:1550](../sections/s7-classical.tex#L1550) |
-| [ALG-185](#alg-185) | Example 7.27 | Bounds on sets that are not measurable |  |  | [sections/s7-classical.tex:1600](../sections/s7-classical.tex#L1600) |
-| [ALG-186](#alg-186) | Proposition 7.28 | Algebraic points | by hand |  | [sections/s7-classical.tex:1622](../sections/s7-classical.tex#L1622) |
-| [ALG-320](#alg-320) | Theorem 7.29 | Countable merging forces the determinant | by hand |  | [sections/s7-classical.tex:1656](../sections/s7-classical.tex#L1656) |
-| [ALG-321](#alg-321) | Remark 7.30 | Continuum many families | by hand |  | [sections/s7-classical.tex:1697](../sections/s7-classical.tex#L1697) |
-| [ALG-187](#alg-187) | Remark 7.31 | Values in a Banach space | by hand |  | [sections/s7-classical.tex:1748](../sections/s7-classical.tex#L1748) |
-| [ALG-112](#alg-112) | Lemma 7.32 | Traces and circuits | by hand |  | [sections/s7-classical.tex:1802](../sections/s7-classical.tex#L1802) |
-| [ALG-113](#alg-113) | Proposition 7.33 | Spectral measurements | by hand |  | [sections/s7-classical.tex:1820](../sections/s7-classical.tex#L1820) |
-| [ALG-114](#alg-114) | Definition 7.34 | Loop-graded execution |  |  | [sections/s7-classical.tex:1921](../sections/s7-classical.tex#L1921) |
-| [ALG-115](#alg-115) | Proposition 7.35 | Loop expansion | by hand |  | [sections/s7-classical.tex:1953](../sections/s7-classical.tex#L1953) |
-| [ALG-116](#alg-116) | Lemma 7.36 |  | by hand |  | [sections/s7-classical.tex:2017](../sections/s7-classical.tex#L2017) |
-| [ALG-117](#alg-117) | Corollary 7.37 | The loop grading stages | by hand |  | [sections/s7-classical.tex:2038](../sections/s7-classical.tex#L2038) |
-| [ALG-159](#alg-159) | Theorem 7.38 | Faces | by hand |  | [sections/s7-classical.tex:2119](../sections/s7-classical.tex#L2119) |
-| [ALG-160](#alg-160) | Example 7.39 | Moments |  |  | [sections/s7-classical.tex:2173](../sections/s7-classical.tex#L2173) |
-| [ALG-161](#alg-161) | Proposition 7.40 | Tensor models | by hand |  | [sections/s7-classical.tex:2206](../sections/s7-classical.tex#L2206) |
-| [ALG-118](#alg-118) | Corollary 7.41 | Tree level and one loop | by hand |  | [sections/s7-classical.tex:2249](../sections/s7-classical.tex#L2249) |
+| [ALG-183](#alg-183) | Corollary 7.22 | Polynomial generators | by hand |  | [sections/s7-classical.tex:1363](../sections/s7-classical.tex#L1363) |
+| [ALG-184](#alg-184) | Example 7.23 | A composite of derivations |  |  | [sections/s7-classical.tex:1435](../sections/s7-classical.tex#L1435) |
+| [ALG-181](#alg-181) | Theorem 7.24 | The logarithmic law | by hand |  | [sections/s7-classical.tex:1461](../sections/s7-classical.tex#L1461) |
+| [ALG-182](#alg-182) | Theorem 7.25 | Regularity | by hand |  | [sections/s7-classical.tex:1494](../sections/s7-classical.tex#L1494) |
+| [ALG-122](#alg-122) | Corollary 7.26 | Measurements of any sign | by hand |  | [sections/s7-classical.tex:1552](../sections/s7-classical.tex#L1552) |
+| [ALG-185](#alg-185) | Example 7.27 | Bounds on sets that are not measurable |  |  | [sections/s7-classical.tex:1602](../sections/s7-classical.tex#L1602) |
+| [ALG-186](#alg-186) | Proposition 7.28 | Algebraic points | by hand |  | [sections/s7-classical.tex:1624](../sections/s7-classical.tex#L1624) |
+| [ALG-320](#alg-320) | Theorem 7.29 | Countable merging forces the determinant | by hand |  | [sections/s7-classical.tex:1660](../sections/s7-classical.tex#L1660) |
+| [ALG-321](#alg-321) | Remark 7.30 | Continuum many families | by hand |  | [sections/s7-classical.tex:1702](../sections/s7-classical.tex#L1702) |
+| [ALG-187](#alg-187) | Remark 7.31 | Values in a Banach space | by hand |  | [sections/s7-classical.tex:1753](../sections/s7-classical.tex#L1753) |
+| [ALG-112](#alg-112) | Lemma 7.32 | Traces and circuits | by hand |  | [sections/s7-classical.tex:1807](../sections/s7-classical.tex#L1807) |
+| [ALG-113](#alg-113) | Proposition 7.33 | Spectral measurements | by hand |  | [sections/s7-classical.tex:1825](../sections/s7-classical.tex#L1825) |
+| [ALG-114](#alg-114) | Definition 7.34 | Loop-graded execution |  |  | [sections/s7-classical.tex:1926](../sections/s7-classical.tex#L1926) |
+| [ALG-115](#alg-115) | Proposition 7.35 | Loop expansion | by hand |  | [sections/s7-classical.tex:1958](../sections/s7-classical.tex#L1958) |
+| [ALG-116](#alg-116) | Lemma 7.36 |  | by hand |  | [sections/s7-classical.tex:2022](../sections/s7-classical.tex#L2022) |
+| [ALG-117](#alg-117) | Corollary 7.37 | The loop grading stages | by hand |  | [sections/s7-classical.tex:2043](../sections/s7-classical.tex#L2043) |
+| [ALG-159](#alg-159) | Theorem 7.38 | Faces | by hand |  | [sections/s7-classical.tex:2124](../sections/s7-classical.tex#L2124) |
+| [ALG-160](#alg-160) | Example 7.39 | Moments |  |  | [sections/s7-classical.tex:2178](../sections/s7-classical.tex#L2178) |
+| [ALG-161](#alg-161) | Proposition 7.40 | Tensor models | by hand |  | [sections/s7-classical.tex:2211](../sections/s7-classical.tex#L2211) |
+| [ALG-118](#alg-118) | Corollary 7.41 | Tree level and one loop | by hand |  | [sections/s7-classical.tex:2254](../sections/s7-classical.tex#L2254) |
 | [ALG-128](#alg-128) | Lemma A.1 | Meets | by hand |  | [sections/app-proofs-contraction.tex:424](../sections/app-proofs-contraction.tex#L424) |
 | [ALG-129](#alg-129) | Lemma A.2 | Discreteness | by hand |  | [sections/app-proofs-contraction.tex:448](../sections/app-proofs-contraction.tex#L448) |
 | [ALG-130](#alg-130) | Lemma A.3 | Above a quotient | by hand |  | [sections/app-proofs-contraction.tex:464](../sections/app-proofs-contraction.tex#L464) |
@@ -5401,11 +5401,11 @@ $m \mapsto A_m$.
 
 <a id="alg-123"></a>
 
-- Label `rem:classical-derivation`; [sections/s7-classical.tex:1335–1358](../sections/s7-classical.tex#L1335); Section 7.4 (Which measurements merging keeps).
+- Label `rem:classical-derivation`; [sections/s7-classical.tex:1335–1360](../sections/s7-classical.tex#L1335); Section 7.4 (Which measurements merging keeps).
 - Status: by hand, proof in the remark
 - Cites: [Theorem 7.20](#alg-180).
 - Cited by: [Example 7.23](#alg-184), [Example 7.27](#alg-185), [Remark 7.30](#alg-321).
-- Fingerprint `80eaf48258e4adbe`.
+- Fingerprint `34cabe103df0f0e0`.
 
 ```latex
 A \emph{derivation} of $\mathbb{R}$ is a function
@@ -5413,7 +5413,9 @@ $D \colon \mathbb{R} \to \mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and
 $D(xy) = x D(y) + y D(x)$. It vanishes on $\mathbb{Q}$, since it is
 additive and $D(1) = D(1 \cdot 1) = 2 D(1)$. Nonzero derivations exist
 under the axiom of choice: for a transcendence basis $T$ of $\mathbb{R}$
-over $\mathbb{Q}$ and $t \in T$, the derivative in $t$ on $\mathbb{Q}(T)$
+over $\mathbb{Q}$, a maximal subset of $\mathbb{R}$ algebraically
+independent over $\mathbb{Q}$, and $t \in T$, the derivative in $t$ on
+$\mathbb{Q}(T)$
 extends to $\mathbb{R}$, which is algebraic over $\mathbb{Q}(T)$
 \cite[Ch.~14]{Kuczma2009}, \cite[Theorems~2.2.1 and~2.2.2]{Gselmann2019}.
 A derivation is summable: by the product rule,
@@ -5436,8 +5438,8 @@ example to an external review of an earlier version of this series.
 
 <a id="alg-183"></a>
 
-- Label `cor:classical-polynomial`; [sections/s7-classical.tex:1361–1368](../sections/s7-classical.tex#L1361); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1371–1390](../sections/s7-classical.tex#L1371).
+- Label `cor:classical-polynomial`; [sections/s7-classical.tex:1363–1370](../sections/s7-classical.tex#L1363); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1373–1392](../sections/s7-classical.tex#L1373).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.20](#alg-180).
 - Cited by: [Example 7.23](#alg-184).
@@ -5456,7 +5458,7 @@ composites $D_1 \circ \dots \circ D_r$ of derivations.
 
 <a id="alg-184"></a>
 
-- Label `ex:classical-second-order`; [sections/s7-classical.tex:1433–1455](../sections/s7-classical.tex#L1433); Section 7.4 (Which measurements merging keeps).
+- Label `ex:classical-second-order`; [sections/s7-classical.tex:1435–1457](../sections/s7-classical.tex#L1435); Section 7.4 (Which measurements merging keeps).
 - Cites: [Corollary 7.22](#alg-183), [Remark 7.21](#alg-123).
 - Fingerprint `ea744d8ddec486dc`.
 
@@ -5488,7 +5490,7 @@ not all the functions that pass the test.
 
 <a id="alg-181"></a>
 
-- Label `thm:classical-logarithmic`; [sections/s7-classical.tex:1459–1467](../sections/s7-classical.tex#L1459); Section 7.4 (Which measurements merging keeps).
+- Label `thm:classical-logarithmic`; [sections/s7-classical.tex:1461–1469](../sections/s7-classical.tex#L1461); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:406–468](../sections/app-proofs-classical.tex#L406).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.20](#alg-180), [Lemma A.15](#alg-190).
@@ -5509,8 +5511,8 @@ $m(x) = \Lambda(-\log(1 - x))$ for $0 < x < 1$.
 
 <a id="alg-182"></a>
 
-- Label `thm:classical-regularity`; [sections/s7-classical.tex:1492–1503](../sections/s7-classical.tex#L1492); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1511–1545](../sections/s7-classical.tex#L1511).
+- Label `thm:classical-regularity`; [sections/s7-classical.tex:1494–1505](../sections/s7-classical.tex#L1494); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1513–1547](../sections/s7-classical.tex#L1513).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.24](#alg-181).
 - Cited by: [Corollary 7.26](#alg-122), [Example 7.27](#alg-185), [Remark 7.31](#alg-187).
@@ -5533,8 +5535,8 @@ For a function $m$ that passes the test, the following are equivalent:
 
 <a id="alg-122"></a>
 
-- Label `prop:classical-signed`; [sections/s7-classical.tex:1550–1564](../sections/s7-classical.tex#L1550); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1567–1570](../sections/s7-classical.tex#L1567), [sections/app-proofs-classical.tex:478–559](../sections/app-proofs-classical.tex#L478).
+- Label `prop:classical-signed`; [sections/s7-classical.tex:1552–1566](../sections/s7-classical.tex#L1552); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1569–1572](../sections/s7-classical.tex#L1569), [sections/app-proofs-classical.tex:478–559](../sections/app-proofs-classical.tex#L478).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.19](#alg-111), [Theorem 7.25](#alg-182).
 - Cites sections: `sec:classical-forced`.
@@ -5561,7 +5563,7 @@ m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 
 <a id="alg-185"></a>
 
-- Label `ex:classical-sharp`; [sections/s7-classical.tex:1600–1617](../sections/s7-classical.tex#L1600); Section 7.4 (Which measurements merging keeps).
+- Label `ex:classical-sharp`; [sections/s7-classical.tex:1602–1619](../sections/s7-classical.tex#L1602); Section 7.4 (Which measurements merging keeps).
 - Cites: [Theorem 7.25](#alg-182), [Remark 7.21](#alg-123).
 - Fingerprint `8b388b5eb4bb7ce2`.
 
@@ -5587,7 +5589,7 @@ near $0$, although it vanishes at every rational point.
 
 <a id="alg-186"></a>
 
-- Label `prop:classical-algebraic`; [sections/s7-classical.tex:1622–1626](../sections/s7-classical.tex#L1622); Section 7.4 (Which measurements merging keeps).
+- Label `prop:classical-algebraic`; [sections/s7-classical.tex:1624–1628](../sections/s7-classical.tex#L1624); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:561–608](../sections/app-proofs-classical.tex#L561).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.20](#alg-180).
@@ -5603,8 +5605,8 @@ $c = m(\frac12)/\log 2$.
 
 <a id="alg-320"></a>
 
-- Label `thm:classical-countable`; [sections/s7-classical.tex:1656–1663](../sections/s7-classical.tex#L1656); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1666–1682](../sections/s7-classical.tex#L1666).
+- Label `thm:classical-countable`; [sections/s7-classical.tex:1660–1667](../sections/s7-classical.tex#L1660); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1670–1686](../sections/s7-classical.tex#L1670).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 7.15](#alg-107), [Proposition 7.19](#alg-111), [Theorem 7.20](#alg-180).
 - Cited by: [Remark 7.30](#alg-321).
@@ -5622,7 +5624,7 @@ m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 
 <a id="alg-321"></a>
 
-- Label `rem:classical-continuum`; [sections/s7-classical.tex:1697–1745](../sections/s7-classical.tex#L1697); Section 7.4 (Which measurements merging keeps).
+- Label `rem:classical-continuum`; [sections/s7-classical.tex:1702–1750](../sections/s7-classical.tex#L1702); Section 7.4 (Which measurements merging keeps).
 - Status: by hand, proof in the remark
 - Cites: [Theorem 7.29](#alg-320), [Remark 7.21](#alg-123).
 - Fingerprint `d72ba37dfaf94524`.
@@ -5681,7 +5683,7 @@ $-c \log(1 - x)$ (Remark~\ref{rem:classical-derivation}).
 
 <a id="alg-187"></a>
 
-- Label `rem:classical-banach`; [sections/s7-classical.tex:1748–1766](../sections/s7-classical.tex#L1748); Section 7.4 (Which measurements merging keeps).
+- Label `rem:classical-banach`; [sections/s7-classical.tex:1753–1771](../sections/s7-classical.tex#L1753); Section 7.4 (Which measurements merging keeps).
 - Status: by hand, proof in the remark
 - Cites: [Theorem 7.20](#alg-180), [Theorem 7.24](#alg-181), [Theorem 7.25](#alg-182), [Corollary 7.26](#alg-122).
 - Fingerprint `7f50bab0cfaa7aae`.
@@ -5710,7 +5712,7 @@ the conclusion directly.
 
 <a id="alg-112"></a>
 
-- Label `lem:classical-trace`; [sections/s7-classical.tex:1802–1810](../sections/s7-classical.tex#L1802); Section 7.4 (Which measurements merging keeps).
+- Label `lem:classical-trace`; [sections/s7-classical.tex:1807–1815](../sections/s7-classical.tex#L1807); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:610–628](../sections/app-proofs-classical.tex#L610).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.7](#alg-100).
@@ -5731,7 +5733,7 @@ $P := \omega_{\widehat F} \omega_{\widehat G}$ and $N \ge 1$,
 
 <a id="alg-113"></a>
 
-- Label `prop:classical-spectral`; [sections/s7-classical.tex:1820–1838](../sections/s7-classical.tex#L1820); Section 7.4 (Which measurements merging keeps).
+- Label `prop:classical-spectral`; [sections/s7-classical.tex:1825–1843](../sections/s7-classical.tex#L1825); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:630–672](../sections/app-proofs-classical.tex#L630).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.32](#alg-112), [Lemma A.11](#alg-120).
@@ -5762,7 +5764,7 @@ Let $m$ be a length-graded measurement.
 
 <a id="alg-114"></a>
 
-- Label `def:loop-graded`; [sections/s7-classical.tex:1921–1938](../sections/s7-classical.tex#L1921); Section 7.5 (The loop expansion).
+- Label `def:loop-graded`; [sections/s7-classical.tex:1926–1943](../sections/s7-classical.tex#L1926); Section 7.5 (The loop expansion).
 - Cited by: [Proposition 7.35](#alg-115), [Corollary 7.37](#alg-117).
 - Fingerprint `03ad0ea0450a7199`.
 
@@ -5789,7 +5791,7 @@ multiplied by $\hbar^{b(\Gamma)}$.
 
 <a id="alg-115"></a>
 
-- Label `prop:loop-expansion`; [sections/s7-classical.tex:1953–1968](../sections/s7-classical.tex#L1953); Section 7.5 (The loop expansion).
+- Label `prop:loop-expansion`; [sections/s7-classical.tex:1958–1973](../sections/s7-classical.tex#L1958); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:674–701](../sections/app-proofs-classical.tex#L674).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.9](#alg-033), [Proposition 2.11](#alg-012), [Theorem 4.18](#alg-038), [Proposition 4.22](#alg-041), [Definition 7.34](#alg-114).
@@ -5817,7 +5819,7 @@ tree.
 
 <a id="alg-116"></a>
 
-- Label `lem:rescaling`; [sections/s7-classical.tex:2017–2028](../sections/s7-classical.tex#L2017); Section 7.5 (The loop expansion).
+- Label `lem:rescaling`; [sections/s7-classical.tex:2022–2033](../sections/s7-classical.tex#L2022); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:703–724](../sections/app-proofs-classical.tex#L703).
 - Status: by hand, proof in the paper
 - Cited by: [Corollary 7.37](#alg-117), [Corollary 7.41](#alg-118).
@@ -5840,7 +5842,7 @@ positive literals of $K$.
 
 <a id="alg-117"></a>
 
-- Label `cor:loop-staging`; [sections/s7-classical.tex:2038–2053](../sections/s7-classical.tex#L2038); Section 7.5 (The loop expansion).
+- Label `cor:loop-staging`; [sections/s7-classical.tex:2043–2058](../sections/s7-classical.tex#L2043); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:726–770](../sections/app-proofs-classical.tex#L726).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.14](#alg-055), [Corollary 5.15](#alg-056), [Corollary 5.16](#alg-057), [Definition 7.34](#alg-114), [Definition 5.21](#alg-062), [Lemma 7.36](#alg-116), [Definition 4.6](#alg-030), [Theorem 5.22](#alg-063), [Proposition 7.35](#alg-115), [Theorem 4.9](#alg-033).
@@ -5867,8 +5869,8 @@ positive literals of $K$.
 
 <a id="alg-159"></a>
 
-- Label `thm:faces`; [sections/s7-classical.tex:2119–2139](../sections/s7-classical.tex#L2119); Section 7.5 (The loop expansion).
-- Proofs: [sections/s7-classical.tex:2142–2166](../sections/s7-classical.tex#L2142).
+- Label `thm:faces`; [sections/s7-classical.tex:2124–2144](../sections/s7-classical.tex#L2124); Section 7.5 (The loop expansion).
+- Proofs: [sections/s7-classical.tex:2147–2171](../sections/s7-classical.tex#L2147).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.14](#alg-155), [Theorem 3.15](#alg-022), [Proposition 7.35](#alg-115), [Corollary 4.3](#alg-029).
 - Fingerprint `3fd5422cfd928417`, proofs `cfabf357096ade37`.
@@ -5899,7 +5901,7 @@ $V_k$'s, with weights in $\field$.
 
 <a id="alg-160"></a>
 
-- Label `ex:matrix-moments`; [sections/s7-classical.tex:2173–2201](../sections/s7-classical.tex#L2173); Section 7.5 (The loop expansion).
+- Label `ex:matrix-moments`; [sections/s7-classical.tex:2178–2206](../sections/s7-classical.tex#L2178); Section 7.5 (The loop expansion).
 - Cites: [Proposition 4.20](#alg-152), [Theorem 6.14](#alg-155), [Theorem 7.2](#alg-097).
 - Fingerprint `c436d8d2a1a65cd7`.
 
@@ -5937,8 +5939,8 @@ $\int \trace W^4 = 2N \int \trace W^3 + 2 \int \trace W \, \trace W^2$.
 
 <a id="alg-161"></a>
 
-- Label `prop:tensor-faces`; [sections/s7-classical.tex:2206–2229](../sections/s7-classical.tex#L2206); Section 7.5 (The loop expansion).
-- Proofs: [sections/s7-classical.tex:2232–2244](../sections/s7-classical.tex#L2232).
+- Label `prop:tensor-faces`; [sections/s7-classical.tex:2211–2234](../sections/s7-classical.tex#L2211); Section 7.5 (The loop expansion).
+- Proofs: [sections/s7-classical.tex:2237–2249](../sections/s7-classical.tex#L2237).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.14](#alg-155).
 - Fingerprint `cd5ce0f49793dff9`, proofs `9a1d73de7ca24910`.
@@ -5972,8 +5974,8 @@ carries the factor $N^{\sum_{c<d} F_{cd}(\Gamma)}$
 
 <a id="alg-118"></a>
 
-- Label `cor:goi-loops`; [sections/s7-classical.tex:2249–2261](../sections/s7-classical.tex#L2249); Section 7.5 (The loop expansion).
-- Proofs: [sections/s7-classical.tex:2264–2272](../sections/s7-classical.tex#L2264).
+- Label `cor:goi-loops`; [sections/s7-classical.tex:2254–2266](../sections/s7-classical.tex#L2254); Section 7.5 (The loop expansion).
+- Proofs: [sections/s7-classical.tex:2269–2277](../sections/s7-classical.tex#L2269).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.7](#alg-100), [Lemma 7.36](#alg-116), [Theorem 7.6](#alg-099), [Proposition 7.35](#alg-115).
 - Fingerprint `366770d2b6fae25c`, proofs `73a160444f481438`.
@@ -6330,9 +6332,9 @@ particular when $Y$ is free of $A$.
 
 ```
 
-### sections/s7-classical.tex:2075
+### sections/s7-classical.tex:2080
 
-- [sections/s7-classical.tex:2075–2093](../sections/s7-classical.tex#L2075); Section A (Proofs).
+- [sections/s7-classical.tex:2080–2098](../sections/s7-classical.tex#L2080); Section A (Proofs).
 - Status: by hand, the count in the paper
 - Fingerprint `f3764c821a30ef29`.
 

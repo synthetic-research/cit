@@ -1338,7 +1338,9 @@ $D \colon \mathbb{R} \to \mathbb{R}$ with $D(x + y) = D(x) + D(y)$ and
 $D(xy) = x D(y) + y D(x)$. It vanishes on $\mathbb{Q}$, since it is
 additive and $D(1) = D(1 \cdot 1) = 2 D(1)$. Nonzero derivations exist
 under the axiom of choice: for a transcendence basis $T$ of $\mathbb{R}$
-over $\mathbb{Q}$ and $t \in T$, the derivative in $t$ on $\mathbb{Q}(T)$
+over $\mathbb{Q}$, a maximal subset of $\mathbb{R}$ algebraically
+independent over $\mathbb{Q}$, and $t \in T$, the derivative in $t$ on
+$\mathbb{Q}(T)$
 extends to $\mathbb{R}$, which is algebraic over $\mathbb{Q}(T)$
 \cite[Ch.~14]{Kuczma2009}, \cite[Theorems~2.2.1 and~2.2.2]{Gselmann2019}.
 A derivation is summable: by the product rule,
@@ -1641,8 +1643,8 @@ as derivations do \cite[Lemma~2.1.3]{Gselmann2019}.
 \paragraph{Countably many edges.} A graph may have countably many edges
 (Definition~\ref{def:goi-seiller}(1)), and so may the graph $G$ of
 Proposition~\ref{prop:goi-forced}. A function $m \colon (0, 1) \to
-\mathbb{R}$ \emph{passes the countable test} when, for $F$ as there and $G$
-with a finite or countable family of at least two edges
+\mathbb{R}$ \emph{passes the countable test} when, for $F$ as there and
+every $G$ with a finite or countable family of at least two edges
 $(e_i)_{i \in I}$ from $v$ to $v'$, of weights $w_i \in (0, 1)$ with a sum
 $S < 1$, the sum that defines $\sm FG_m$ converges absolutely and merging
 does not change it:
@@ -1651,7 +1653,9 @@ m(S) = \sum_\nu m(w_\nu),
 \end{leftdisplay}
 the sum over the circuits $\nu$, the primitive words over $I$ up to
 rotation, with $w_\nu$ the product of the weights of the letters of $\nu$.
-Countably many edges leave no point free.
+On countably many edges no point is left free:
+Theorem~\ref{thm:classical-countable} fixes $m$ everywhere, up to the
+factor $c$.
 
 \begin{theorem}[Countable merging forces the determinant]%
 \label{thm:classical-countable}
@@ -1686,8 +1690,9 @@ converge absolutely, so it holds for values in a real Banach space, read
 as in Remark~\ref{rem:classical-banach}, with $m(x) = -\log(1 - x) \, v$.
 With Corollary~\ref{prop:classical-signed}, a function passes the countable
 test exactly when it passes the test and $m(x)/x$ is bounded near $0$.
-For $m$ of any sign the countable families are needed: for a derivation
-$D \ne 0$, the function $m_D$ of Remark~\ref{rem:classical-derivation}
+For $m$ of any sign, the countable families are needed, under the axiom of
+choice: for a derivation $D \ne 0$, which exists under that axiom
+(Remark~\ref{rem:classical-derivation}), the function $m_D$ of that remark
 passes the test, and $D(S) \ne 0$ for some $S \in (0, 1)$, as $D$ is
 additive and vanishes on $\mathbb{Q}$; on countably many positive rational
 weights with the sum $S$, every circuit has a rational weight, where $m_D$
