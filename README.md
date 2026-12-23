@@ -25,7 +25,7 @@ Each result links to its hypotheses, proof references and related work. The resu
 | [Exponentials](docs/compositional-interaction.md#copying-and-its-limits) | The model interprets copying soundly. If at least one scalar passes, the unprovable sequent $\vdash\,?\alpha$ has a uniform point. | Passing in every interpretation no longer guarantees a proof. |
 | [Variable bounds](docs/compositional-interaction.md#the-variable-bound) | Composition preserves a bound of two variables per balanced binary clause. Three permit unbounded growth. | For each $D\ge 1$, a programme of $4D+3$ clauses can produce a clause with $2^D$ variables. |
 | [Computational complexity](docs/compositional-interaction.md#the-cost-of-deciding) | For finite programmes of balanced rules on one symbol, deciding whether any accepted interaction exists is PSPACE-complete at two variables per rule and EXPSPACE-complete at three. | The same jump occurs when deciding whether the total weight is finite. |
-| [Equality on points](docs/compositional-interaction.md#equality-on-points) | It is undecidable whether two finite programmes agree on every input point, even between two fixed compatible types. | A single input point and two possible outputs suffice for undecidability. |
+| [Equality on points](docs/compositional-interaction.md#equality-on-points) | It is undecidable whether two finite programmes agree on every input point, even between two fixed slack types. | A single input point and two possible outputs suffice for undecidability. |
 
 ## Manuscripts and sources
 

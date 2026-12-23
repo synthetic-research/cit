@@ -5,26 +5,26 @@ import TranscendentalSyntaxMathlib.Types.Types
 
 Paper III (Logic) at 964c2c6a, Section 4.3: Proposition 4.6 (closing one side, LOG-033).
 
-For a focus `q : Focus I K` in a category `C` (`TranscendentalSyntaxMathlib.Types.Polars`), with the compatible
+For a focus `q : Focus I K` in a category `C` (`TranscendentalSyntaxMathlib.Types.Polars`), with the slack
 types of `TranscendentalSyntaxMathlib.Types.Types`:
-* `CompatibleType.HasClosedPoints q` and `CompatibleType.HasClosedTests q`: the full
-  subcategories `C⁺` and `C⁻` of the compatible types with closed points and with closed tests;
-  an interval type is one in both (`CompatibleType.isInterval_iff`).
-* `CompatibleType.closePointsObj q A := (R, cl(U), X)` and
-  `CompatibleType.closeTestsObj q A := (R, U, cl(X))`, acting on maps as the identity on series.
-* (1) `CompatibleType.closePoints : C ⥤ C⁺` and `CompatibleType.closePointsAdjunction`:
+* `SlackType.HasClosedPoints q` and `SlackType.HasClosedTests q`: the full
+  subcategories `C⁺` and `C⁻` of the slack types with closed points and with closed tests;
+  an interval type is one in both (`SlackType.isInterval_iff`).
+* `SlackType.closePointsObj q A := (R, cl(U), X)` and
+  `SlackType.closeTestsObj q A := (R, U, cl(X))`, acting on maps as the identity on series.
+* (1) `SlackType.closePoints : C ⥤ C⁺` and `SlackType.closePointsAdjunction`:
   `clp ⊣` the inclusion, with `C(clp A, B) = C(A, B)` for `B` with closed points
-  (`CompatibleType.isMap_closePointsObj_iff`) and the identity as unit.
-* (2) `CompatibleType.closeTests : C ⥤ C⁻` and `CompatibleType.closeTestsAdjunction`: the
+  (`SlackType.isMap_closePointsObj_iff`) and the identity as unit.
+* (2) `SlackType.closeTests : C ⥤ C⁻` and `SlackType.closeTestsAdjunction`: the
   inclusion `⊣ clt`, with `C(A, clt B) = C(A, B)` for `A` with closed tests
-  (`CompatibleType.isMap_closeTestsObj_iff`) and the identity as counit. It is proved directly,
+  (`SlackType.isMap_closeTestsObj_iff`) and the identity as counit. It is proved directly,
   not through the dual type.
-* (3) `CompatibleType.closePointsInterval` with `CompatibleType.closePointsIntervalAdjunction`, a
-  reflection of `C⁻` onto `I`, and `CompatibleType.closeTestsInterval` with
-  `CompatibleType.closeTestsIntervalAdjunction`, a coreflection of `C⁺` onto `I`; the identity is
+* (3) `SlackType.closePointsInterval` with `SlackType.closePointsIntervalAdjunction`, a
+  reflection of `C⁻` onto `I`, and `SlackType.closeTestsInterval` with
+  `SlackType.closeTestsIntervalAdjunction`, a coreflection of `C⁺` onto `I`; the identity is
   a map `A ⟶ clp clt A` exactly when the tests of `A` are closed
-  (`CompatibleType.isMap_id_closePointsObj_closeTestsObj_iff`), and a map `clp clt A ⟶ A`
-  exactly when its points are (`CompatibleType.isMap_closePointsObj_closeTestsObj_id_iff`).
+  (`SlackType.isMap_id_closePointsObj_closeTestsObj_iff`), and a map `clp clt A ⟶ A`
+  exactly when its points are (`SlackType.isMap_closePointsObj_closeTestsObj_id_iff`).
 
 It uses `Contraction.Logic.Focus` with its polars, closures and transfer
 (`TranscendentalSyntaxMathlib.Types.Polars`), the types of `TranscendentalSyntaxMathlib.Types.Types`, and no declaration of the
@@ -39,19 +39,19 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] {I K : C}
 
-namespace CompatibleType
+namespace SlackType
 
 variable {q : Focus I K}
 
 variable (q) in
-/-- `C⁺`: the compatible types with closed points (Section 4.3). -/
-def HasClosedPoints : ObjectProperty (CompatibleType q) := fun A => q.IsClosed A.points
+/-- `C⁺`: the slack types with closed points (Section 4.3). -/
+def HasClosedPoints : ObjectProperty (SlackType q) := fun A => q.IsClosed A.points
 
 variable (q) in
-/-- `C⁻`: the compatible types with closed tests (Section 4.3). -/
-def HasClosedTests : ObjectProperty (CompatibleType q) := fun A => q.IsTestClosed A.tests
+/-- `C⁻`: the slack types with closed tests (Section 4.3). -/
+def HasClosedTests : ObjectProperty (SlackType q) := fun A => q.IsTestClosed A.tests
 
-theorem isInterval_iff {A : CompatibleType q} :
+theorem isInterval_iff {A : SlackType q} :
     IsInterval q A ↔ HasClosedPoints q A ∧ HasClosedTests q A :=
   Iff.rfl
 
@@ -61,37 +61,37 @@ theorem isInterval_le_hasClosedTests : IsInterval q ≤ HasClosedTests q := fun 
 
 variable (q) in
 /-- `clp(R, U, X) := (R, cl(U), X)` (Section 4.3). -/
-def closePointsObj (A : CompatibleType q) : CompatibleType q :=
+def closePointsObj (A : SlackType q) : SlackType q :=
   ⟨A.interface, q.closure A.points, A.tests,
     (q.closure_subset_iff (q.isClosed_testPolar _)).2 A.compatible⟩
 
 variable (q) in
 /-- `clt(R, U, X) := (R, U, cl(X))` (Section 4.3). -/
-def closeTestsObj (A : CompatibleType q) : CompatibleType q :=
+def closeTestsObj (A : SlackType q) : SlackType q :=
   ⟨A.interface, A.points, q.testClosure A.tests, by
     rw [Focus.testPolar_testClosure]
     exact A.compatible⟩
 
 /-- A map `A ⟶ B` is a map `clp A ⟶ clp B` (Proposition 4.6(1)). -/
-theorem IsMap.closePointsObj {A B : CompatibleType q} {f : A.interface ⟶ B.interface}
+theorem IsMap.closePointsObj {A B : SlackType q} {f : A.interface ⟶ B.interface}
     (hf : IsMap A B f) : IsMap (closePointsObj q A) (closePointsObj q B) f :=
   ⟨q.mapsTo_closure_closure f hf.1, hf.2⟩
 
 /-- A map `A ⟶ B` is a map `clt A ⟶ clt B` (Proposition 4.6(2)). -/
-theorem IsMap.closeTestsObj {A B : CompatibleType q} {f : A.interface ⟶ B.interface}
+theorem IsMap.closeTestsObj {A B : SlackType q} {f : A.interface ⟶ B.interface}
     (hf : IsMap A B f) : IsMap (closeTestsObj q A) (closeTestsObj q B) f :=
   ⟨hf.1, q.mapsTo_testClosure_testClosure f hf.2⟩
 
 /-- **Proposition 4.6(1)** (Paper III at 964c2c6a, LOG-033): `C(clp A, B) = C(A, B)` for every
 `B` with closed points. -/
-theorem isMap_closePointsObj_iff {A B : CompatibleType q} (hB : q.IsClosed B.points)
+theorem isMap_closePointsObj_iff {A B : SlackType q} (hB : q.IsClosed B.points)
     (f : A.interface ⟶ B.interface) : IsMap (closePointsObj q A) B f ↔ IsMap A B f :=
   ⟨fun h => ⟨h.1.mono_left (q.subset_closure _), h.2⟩,
     fun h => ⟨q.mapsTo_closure f hB h.1, h.2⟩⟩
 
 /-- **Proposition 4.6(2)** (Paper III at 964c2c6a, LOG-033): `C(A, clt B) = C(A, B)` for every
 `A` with closed tests. -/
-theorem isMap_closeTestsObj_iff {A B : CompatibleType q} (hA : q.IsTestClosed A.tests)
+theorem isMap_closeTestsObj_iff {A B : SlackType q} (hA : q.IsTestClosed A.tests)
     (f : A.interface ⟶ B.interface) : IsMap A (closeTestsObj q B) f ↔ IsMap A B f :=
   ⟨fun h => ⟨h.1, h.2.mono_left (q.subset_testClosure _)⟩,
     fun h => ⟨h.1, q.mapsTo_testClosure f hA h.2⟩⟩
@@ -100,7 +100,7 @@ variable (q) in
 /-- **Proposition 4.6(1)**: `clp` is a functor `C ⥤ C⁺`, acting on maps as the identity on
 series. -/
 @[simps obj]
-def closePoints : CompatibleType q ⥤ (HasClosedPoints q).FullSubcategory where
+def closePoints : SlackType q ⥤ (HasClosedPoints q).FullSubcategory where
   obj A := ⟨closePointsObj q A, q.isClosed_closure _⟩
   map f := ObjectProperty.homMk (Hom.mk' f.hom f.isMap.closePointsObj)
 
@@ -108,7 +108,7 @@ variable (q) in
 /-- **Proposition 4.6(2)**: `clt` is a functor `C ⥤ C⁻`, acting on maps as the identity on
 series. -/
 @[simps obj]
-def closeTests : CompatibleType q ⥤ (HasClosedTests q).FullSubcategory where
+def closeTests : SlackType q ⥤ (HasClosedTests q).FullSubcategory where
   obj A := ⟨closeTestsObj q A, q.isTestClosed_testClosure _⟩
   map f := ObjectProperty.homMk (Hom.mk' f.hom f.isMap.closeTestsObj)
 
@@ -141,11 +141,11 @@ def closeTestsAdjunction : (HasClosedTests q).ι ⊣ closeTests q :=
       homEquiv_naturality_right := fun _ _ => rfl }
 
 /-- **Proposition 4.6(1)**: the unit of `clp ⊣ ι` is `id_R : A ⟶ clp A`. -/
-@[simp] theorem closePointsAdjunction_unit_app (A : CompatibleType q) :
+@[simp] theorem closePointsAdjunction_unit_app (A : SlackType q) :
     ((closePointsAdjunction q).unit.app A).hom = 𝟙 A.interface := rfl
 
 /-- **Proposition 4.6(2)**: the counit of `ι ⊣ clt` is `id_S : clt B ⟶ B`. -/
-@[simp] theorem closeTestsAdjunction_counit_app (B : CompatibleType q) :
+@[simp] theorem closeTestsAdjunction_counit_app (B : SlackType q) :
     ((closeTestsAdjunction q).counit.app B).hom = 𝟙 B.interface := rfl
 
 /-! ### Proposition 4.6(3): restrictions to interval types -/
@@ -207,7 +207,7 @@ def closeTestsIntervalAdjunction :
 
 /-- **Proposition 4.6(3)** (Paper III at 964c2c6a, LOG-033): the identity is a map
 `A ⟶ clp clt A` exactly when the tests of `A` are closed. -/
-theorem isMap_id_closePointsObj_closeTestsObj_iff (A : CompatibleType q) :
+theorem isMap_id_closePointsObj_closeTestsObj_iff (A : SlackType q) :
     IsMap A (closePointsObj q (closeTestsObj q A)) (𝟙 A.interface) ↔ q.IsTestClosed A.tests := by
   refine ⟨fun h => ?_, fun h => ⟨fun (u : I ⟶ A.interface) hu => ?_,
     fun (x : A.interface ⟶ K) hx => ?_⟩⟩
@@ -223,7 +223,7 @@ theorem isMap_id_closePointsObj_closeTestsObj_iff (A : CompatibleType q) :
 
 /-- **Proposition 4.6(3)**: the identity is a map `clp clt A ⟶ A` exactly when the points of `A`
 are closed. -/
-theorem isMap_closePointsObj_closeTestsObj_id_iff (A : CompatibleType q) :
+theorem isMap_closePointsObj_closeTestsObj_id_iff (A : SlackType q) :
     IsMap (closePointsObj q (closeTestsObj q A)) A (𝟙 A.interface) ↔ q.IsClosed A.points := by
   refine ⟨fun h => ?_, fun h => ⟨fun (u : I ⟶ A.interface) hu => ?_,
     fun (x : A.interface ⟶ K) hx => ?_⟩⟩
@@ -237,6 +237,6 @@ theorem isMap_closePointsObj_closeTestsObj_id_iff (A : CompatibleType q) :
     rw [Category.id_comp]
     exact q.subset_testClosure _ hx
 
-end CompatibleType
+end SlackType
 
 end Contraction.Logic

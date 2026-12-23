@@ -380,7 +380,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 
       Between interfaces, f is a map R → S. Between pairs, a map (R, φ) → (S, ψ) is a map f : R → S with ψ ∘ f = f = f ∘ φ: it respects the idempotents, not only the two predicates (III Section 7, Lemma 7.3(2)).
     - The **dual** of (R, U, X) is (R*, X, U), and the dual of a pair is (R, φ)* := (R*, φ) (III Lemma 7.3(1)).
-    - **Now:** "compatible type" for a type; "interval type" for a type with closed sides; "tight type" for a type determined by each side. The pairs (R, φ) are the objects of the Karoubi envelope of Prog.
+    - **Now:** "slack type" (formerly "compatible type", renamed 2026-12-23) for a type; "interval type" for a type with closed sides; "tight type" for a type determined by each side. The pairs (R, φ) are the objects of the Karoubi envelope of Prog.
     - **Source:** III Def 4.1, Lemma 7.3.
 30. **Tensors, pars and units.**
     - **Role:** [F], with more structure (the theory map, Section 2.3): the tensor needs a monoidal structure with unit I; the duals need dual objects, or a closed structure with K as the dualising object; the pars, in their Lean form, need K = I (#680).
@@ -389,7 +389,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - for types with closed sides, the **closed tensor** A ⊗⁺ B is A ⊗⁺_c B with its predicate on points closed;
       - the **pars** are A ⊗⁻_c B := (A* ⊗⁺_c B*)* and A ⊗⁻ B := (A* ⊗⁺ B*)*;
       - the **units** are 1⁺_c := (I, satisfied by 0 alone, q) and 1⁺ := (I, the polar of q, q), with their duals 1⁻_c and 1⁻.
-    - **Now:** "compatible tensor" and "interval tensor".
+    - **Now:** "slack tensor" and "interval tensor".
     - **Source:** III Def 4.9.
 
 ## 3. The principal results in core words
@@ -864,7 +864,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.3 |
 | expectation | E_{B,R} | II Def 4.1 |
 | focus, outcome, orthogonal | predicate on scalars, x ∘ u, passes | III Def 3.2 |
-| compatible, interval and tight type | type, type with closed sides, type determined by each side | III Def 4.1 |
+| slack, interval and tight type | type, type with closed sides, type determined by each side | III Def 4.1 |
 | uniform point | a point under every interpretation | III Def 5.1 |
 | the wire is closed | the predicate satisfied by w alone is closed | III Thm 5.21 |
 | absorbs; bounded; degenerate; lossless | q(s + c) whenever q(s); a finite supremum of weights; no point or no test; no clause without literals | III Defs 3.7 and 3.11, Thm 5.9 |

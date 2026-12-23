@@ -118,29 +118,29 @@ with $c_0$, while $z' \circ u = 2 \emptyconf + [\nil]$ and $z \circ u =
 \circ \zs = \emptyconf$. So $Y_0$ holds of $x$, $Y_1$ of $z'$, and neither
 of $z$, and as in~(b), $\cl(Y)$ holds of $z$ and $Y$ does not. \qed
 
-\subsubsection{Proof of Proposition~\ref{prop:compatible-maps}(2)}\label{app:currying}
+\subsubsection{Proof of Proposition~\ref{prop:slack-maps}(2)}\label{app:currying}
 
 Let $f$ be a series on $R^* \otimes S^* \otimes Q$. By staging, each
 scalar and series below is the execution of the sum of the series named,
 on the symbols that they share.
 
-Read as a morphism $R \otimes S \to Q$, $f$ satisfies $\CatC(A \ctp B,
+Read as a morphism $R \otimes S \to Q$, $f$ satisfies $\CatS(A \ctp B,
 C)$ when it meets two conditions. The point condition asks $W(f \circ (u +
 v))$ whenever $U(u)$ and $V(v)$, which is~(i), as $f \circ (u + v) = (u +
 v + f)_{R \cup S}$. The test condition asks that $z \circ f$ satisfy
-$\CatC(A, B^*)$ whenever $Z(z)$: that is, $Y((z \circ f) \circ u)$
+$\CatS(A, B^*)$ whenever $Z(z)$: that is, $Y((z \circ f) \circ u)$
 whenever $U(u)$, and $X(v \circ (z \circ f))$ whenever $V(v)$. As $(z
 \circ f) \circ u = (u + f + z)_{R \cup Q}$ and $v \circ (z \circ f) = (v
 + f + z)_{S \cup Q}$, these are~(ii) and~(iii).
 
-By Proposition~\ref{prop:compatible-maps}(1),
+By Proposition~\ref{prop:slack-maps}(1),
 \begin{leftdisplay}
-&B^* \ctm C = (S^* \otimes Q,\ \CatC(B, C),\ V + Z).
+&B^* \ctm C = (S^* \otimes Q,\ \CatS(B, C),\ V + Z).
 \end{leftdisplay}
-Read as a morphism $g \colon R \to S^* \otimes Q$, $f$ satisfies $\CatC(A,
+Read as a morphism $g \colon R \to S^* \otimes Q$, $f$ satisfies $\CatS(A,
 B^* \ctm C)$ when two conditions hold. The
-point $g \circ u = (u + f)_R$ satisfies $\CatC(B, C)$ whenever $U(u)$:
-by the point and test conditions of $\CatC(B, C)$, this is~(i) and~(ii).
+point $g \circ u = (u + f)_R$ satisfies $\CatS(B, C)$ whenever $U(u)$:
+by the point and test conditions of $\CatS(B, C)$, this is~(i) and~(ii).
 And $X((v + z) \circ g)$ whenever $V(v)$ and $Z(z)$, which is~(iii), as
 $(v + z) \circ g = (v + f + z)_{S \cup Q}$.
 
@@ -151,10 +151,10 @@ satisfies $V$. So the two predicates are the same. In $\Prog$ this
 identification is the currying of the compact closed structure, since
 composing with wires relabels; so it is natural. \qed
 
-\subsubsection{Proof of Proposition~\ref{prop:compatible-maps}(4)}\label{app:compatible-star}
+\subsubsection{Proof of Proposition~\ref{prop:slack-maps}(4)}\label{app:slack-star}\label{app:compatible-star}% old label, kept so that copied text resolves
 
 Let $A = (R, U, X)$, $A' = (R', U', X')$, $B = (S, V, Y)$, $B' = (S', V',
-Y')$ and $C = (Q, W, Z)$ be \compat\ types.
+Y')$ and $C = (Q, W, Z)$ be \slack\ types.
 
 \emph{Maps.} Let $f \colon A \to A'$ and $g \colon B \to B'$ be maps. Then
 the morphism $f + g$ is a map $A \ctp B \to A' \ctp B'$ and a map $A \ctm
@@ -172,7 +172,7 @@ of $B'$, and its composite with $g$ is a test of $B$, as $g$ is a map.
 Likewise, for a point $v$ of $B$, $v \circ t = ((g \circ v) \circ z)
 \circ f$ is a test of $A$. So $t$ is a test of $A \ctp B$. For the par,
 $f$ and $g$ are also maps $A'^* \to A^*$ and $B'^* \to B^*$
-(Section~\ref{sec:compatible}), so $f + g$ is a map $A'^* \ctp B'^* \to
+(Section~\ref{sec:slack}), so $f + g$ is a map $A'^* \ctp B'^* \to
 A^* \ctp B^*$, hence a map between the duals, $A \ctm B \to A' \ctm B'$.
 As $f + g$ is the tensor of $f$ and $g$ in $\Prog$, and a map is
 determined by its series, $\ctp$ and $\ctm$ are functors, and the
@@ -186,19 +186,19 @@ tests, up to the symmetry of $\Prog$, which relabels. The types $(A \ctp
 B) \ctp C$ and $A \ctp (B \ctp C)$ have the points $U + V + W$, and their
 tests are
 \begin{leftdisplay}
-\CatC(A \ctp B, C^*) &= \CatC(A, B^* \ctm C^*)\\
-&= \CatC\bigl(A, (B \ctp C)^*\bigr),
+\CatS(A \ctp B, C^*) &= \CatS(A, B^* \ctm C^*)\\
+&= \CatS\bigl(A, (B \ctp C)^*\bigr),
 \end{leftdisplay}
 by currying with $C^*$ for $C$, and as $B^* \ctm C^* = (B \ctp C)^*$ by
 the definition of $\ctm$, up to the associativity of $\Prog$, which
 relabels.
 
 \emph{Structure maps.} The associativity, unit and symmetry isomorphisms
-of $\Prog$ relabel symbols, and the \compat\ types that they relate have
+of $\Prog$ relabel symbols, and the \slack\ types that they relate have
 the same points and tests up to this relabelling; so these isomorphisms
 and their inverses are maps. The equations of a symmetric monoidal
 category, and the naturality of these isomorphisms, hold because they hold
-in $\Prog$, and maps are equal when their series are. So $\CatC$ is
+in $\Prog$, and maps are equal when their series are. So $\CatS$ is
 symmetric monoidal, and the forgetful functor to $\Prog$ preserves the
 structure.
 
@@ -207,7 +207,7 @@ for every $C$, the identification of the maps $A \ctp B \to C^*$ with the
 maps $A \to (B \ctp C)^*$. It is an identity on series, up to the currying
 of $\Prog$, which composes with wires and relabels; so it is natural. With
 the involution $A \mapsto A^*$, which is a contravariant functor with
-$A^{**} = A$, this makes $\CatC$ $*$-autonomous. By currying, the maps $A
+$A^{**} = A$, this makes $\CatS$ $*$-autonomous. By currying, the maps $A
 \ctp B \to C$ are the maps $A \to B^* \ctm C$, so $B^* \ctm C$ is the
 internal hom from $B$ to $C$. For $C = \cunitm$, it is
 \begin{leftdisplay}

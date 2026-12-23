@@ -1503,7 +1503,7 @@ form, a proof net of $\vdash \Gamma, \Delta$. The same argument applies to
 mix nets. \qed
 
 \paragraph{Proof of Remark~\ref{proofs:rem:cut-uniform}.}
-At a focus that accepts $\emptyconf$, with \compat\ types, and at $\Fe$,
+At a focus that accepts $\emptyconf$, with \slack\ types, and at $\Fe$,
 with \intv\ types, $f$ and $g$ are the series of proof nets
 (Theorem~\ref{thm:later}(3) and~(4)), unique as a series is the series of
 at most one linking. By Theorem~\ref{proofs:thm:cut-execution}(3), $g \circ
@@ -2372,25 +2372,25 @@ Proposition~\ref{prop:uniform}(2), for \intv\ types. At $\Fset$, $w$ plus
 an instance of it is a uniform point by
 Proposition~\ref{prop:beyond-linkings}. \qed
 
-\subsubsection{The proofs of Section~\ref{sec:slack-proofs}}\label{proofs:app-compatible}
+\subsubsection{The proofs of Section~\ref{sec:slack-proofs}}\label{proofs:app-slack}\label{proofs:app-compatible}% old label, kept so that copied text resolves
 
 \paragraph{Proof nets are uniform.} Follow the induction of
-Appendix~\ref{app:nets-uniform} in an interpretation by \compat\ types,
+Appendix~\ref{app:nets-uniform} in an interpretation by \slack\ types,
 without the mix rule. Brackets and the order of the formulas of a sequent
 change its type only by relabelling: $(A \ctp B) \ctp C$ and $A \ctp (B
 \ctp C)$ have the same points, the sums, and the same tests, by currying
-(Proposition~\ref{prop:compatible-maps}(2)), as $B^* \ctm C^* = (B \ctp
+(Proposition~\ref{prop:slack-maps}(2)), as $B^* \ctm C^* = (B \ctp
 C)^*$; and $A \ctp B$ is $B \ctp A$, relabelled, as
 Definition~\ref{def:tensors} is symmetric. An axiom gives the identity, a
 map $A \to A$, hence a point of $A^* \ctm A$
-(Proposition~\ref{prop:compatible-maps}(1)). At a tensor rule, the points
+(Proposition~\ref{prop:slack-maps}(1)). At a tensor rule, the points
 $p$ and $q$ are maps $\Gamma^* \to G$ and $\Delta^* \to H$, so $p + q$ is a
 map $\Gamma^* \ctp \Delta^* \to G \ctp H$, as the tensor acts on maps as
-$f + g$ (Proposition~\ref{prop:compatible-maps}(4)), that is, a point of
+$f + g$ (Proposition~\ref{prop:slack-maps}(4)), that is, a point of
 $\Gamma \ctm \Delta \ctm (G \ctp H)$. If $\Gamma$ is empty, $p$ is a point
 of $G$, which is a map $\cunitp \to G$, as staging gives $p \circ \zs = p$;
 and $\cunitp \ctp \Delta^* = \Delta^*$
-(Proposition~\ref{prop:compatible-maps}(3)); likewise if $\Delta$ is
+(Proposition~\ref{prop:slack-maps}(3)); likewise if $\Delta$ is
 empty. If both are empty, $p + q$ is a sum of points, a point of $G \ctp
 H$. So the series of a proof net is a point in every interpretation, at
 every focus.
@@ -2543,7 +2543,7 @@ conversely. Let
 &f := [\sy a^-(c_0), \sy d_0^+(y)] + [\sy a^-(c_1), \sy d_1^+(y)],\\
 &g := [\sy d_0^-(y), \sy a^+(c_0)] + [\sy d_1^-(y), \sy a^+(c_1)].
 \end{leftdisplay}
-Then $A$ is a \compat\ type, and $f \colon A \to B$ and $g \colon B \to A$
+Then $A$ is a \slack\ type, and $f \colon A \to B$ and $g \colon B \to A$
 are maps: by Lemma~\ref{lem:stars}, $f$ and $g$ exchange the points of $A$
 and $B$; and in a test of $B$ composed with $f$, or the test of $A$
 composed with $g$, each clause is linked to one instance of each clause of
@@ -2552,7 +2552,7 @@ d_0^-(y), \sy d_1^-(y')]$, with the weight $1$. Interpret every atom of $F$
 by $A$. Composing the point $u$ with a copy of $f$ at each leaf $\alpha$
 and a copy of the dual map $g \colon A^* \to B^*$ at each leaf $\alpha^*$
 gives a point $u'$ of $F'$ in the free interpretation, as the tensor and
-the par act on maps (Proposition~\ref{prop:compatible-maps}(4)). Each wire
+the par act on maps (Proposition~\ref{prop:slack-maps}(4)). Each wire
 of a clause of $u$ can be linked to the clauses with $c_0$ at both of its
 ends, or to those with $c_1$. These choices are independent for different
 wires, whose variables are distinct. Each choice gives a connected,
@@ -2986,12 +2986,12 @@ cut out $P_1 + \dots + P_n$. \qed
 
 \paragraph{Proof of Lemma~\ref{lem:closed-block-tests}.} Write $R_b$ for
 the interface of the leaves of a block $b$. The \intv\ tensor and par
-differ from the \compat\ ones only in the points of $G \tp H$, which are
+differ from the \slack\ ones only in the points of $G \tp H$, which are
 the closure $\cl(U + V)$ of the sums of points of $G$ and of $H$, and in
 the tests of $G \tm H$, the closure of the sums of tests
 (Definition~\ref{def:tensors}); the tests of $G \tp H$ are the maps $G \to
 H^*$, and the points of $G \tm H$ the maps $G^* \to H$. The computation
-$(*)$ of Appendix~\ref{proofs:app-compatible} holds as it stands for points
+$(*)$ of Appendix~\ref{proofs:app-slack} holds as it stands for points
 $v^i$ that satisfy $U_\alpha$, or $X_\alpha$ at a leaf $\alpha^*$. We prove
 (1) and~(2) by induction on $F$. For a leaf $i$, the only block is $\{i\}$,
 $\tau^i$ is a test, and $u$ satisfies $\cl(U_\alpha)$, or $\cl(X_\alpha)$
@@ -3005,7 +3005,7 @@ then (2) for $G$ applies, by staging.
 
 Let $F = G \tp H$, with the root blocks $b_G$ and $b_H$; the root block of
 $F$ is $b_G \cup b_H$, with the test $\tau^{b_G} \tau^{b_H}$
-(Appendix~\ref{proofs:app-compatible}). For~(1), let $u^G$ be a point of
+(Appendix~\ref{proofs:app-slack}). For~(1), let $u^G$ be a point of
 $G$. By staging, executing the leaves of $G$ in $u^G + \sum_b \tau^b$
 executes first those outside $b_G$, which gives a point $r$ of $R_{b_G}$
 that satisfies $\cl(\Sigma_{b_G})$, by~(2) for $G$, and then those of
@@ -3055,7 +3055,7 @@ Lemma~\ref{proofs:lem:cut-out} so are the six predicates, with either sign,
 and the sums of the first four on distinct symbols. Proof nets give
 uniform points (Lemma~\ref{lem:nets-uniform}). Conversely, let $u$ be a
 uniform point of a formula $F$ for \intv\ types, and follow the proof of
-Theorem~\ref{thm:later}(3) (Appendix~\ref{proofs:app-compatible}). Its
+Theorem~\ref{thm:later}(3) (Appendix~\ref{proofs:app-slack}). Its
 unary interpretations have closed sides, so they are \intv\ types, and in
 them Lemma~\ref{lem:block-tests} holds with the connectives of \intv\
 types (Lemma~\ref{lem:closed-block-tests}); steps (a) to~(d) use nothing
@@ -3067,7 +3067,7 @@ maps $f$ and $g$; and the functoriality of the connectives. The \intv\
 tensor of the two free types has as points the closure of the sums,
 $\cl\eqto{[\sy d_0^+(y)] + [\sy d_1^+(y)]}$, which is $\eqto{[\sy d_0^+(y)]
 + [\sy d_1^+(y)]}$ by Lemma~\ref{proofs:lem:cut-out}, and as tests those
-of the \compat\ tensor (Definition~\ref{def:tensors}). So it is $B$, and
+of the \slack\ tensor (Definition~\ref{def:tensors}). So it is $B$, and
 $f$ and $g$ are maps of \intv\ types. The connectives of \intv\ types are
 functors (Theorem~\ref{thm:interval-formulas}(3)), so composing $u$ with
 $f$ and $g$ at the leaves gives a point of $F'$ in the free interpretation,
@@ -3333,7 +3333,7 @@ holds for $u$ in the free interpretation, with the connectives of \intv\
 types, and the point of a leaf $i$ in its part~(2) is $[\sy a_i^\pm(y)]$.
 Steps (a) and~(b) of the proof of Theorem~\ref{thm:later}(3), and the part
 of step~(c) on the free interpretation
-(Appendix~\ref{proofs:app-compatible}), use of $u$ only this lemma in the
+(Appendix~\ref{proofs:app-slack}), use of $u$ only this lemma in the
 free interpretation, so they hold for $u$. By~(b), the sets of leaves of
 the clauses of $u$ form a partition $\pi$, and each clause has one literal
 at each of its leaves and no plain term; by~(c), the clauses with a set of
@@ -7576,9 +7576,9 @@ in $\Prog$ is associative (Theorem~\ref{thm:prog}), so a test $z \circ p
 \circ u))$.
 
 \emph{Proof nets pass.} Let $u$ be the series of a proof net of $F$. It is
-a uniform point with \compat\ types (the proof of
+a uniform point with \slack\ types (the proof of
 Theorem~\ref{thm:later}(3)), and as the focus accepts $\emptyconf$, the
-unary interpretations are interpretations by \compat\ types; so $u$ is a
+unary interpretations are interpretations by \slack\ types; so $u$ is a
 point of $F$ in each of them; by Lemma~\ref{lem:block-tests}(2), each morphism $h$ of
 such an interpretation, with the block $b$, sends $u$ to a point that
 satisfies $\Sigma_b$. In the interpretation of step~(e) by the type $A$,
@@ -7609,7 +7609,7 @@ of $b$ as well then gives $\emptyconf$, by staging and the computation that
 follows Lemma~\ref{lem:block-tests}, as Lemma~\ref{lem:block-tests}(3)
 says. The same holds for $u'$ and $F'$ in the free interpretation. Steps
 (a) to~(e) of the proof of Theorem~\ref{thm:later}(3)
-(Appendix~\ref{proofs:app-compatible}) use of $u$ only these two
+(Appendix~\ref{proofs:app-slack}) use of $u$ only these two
 conclusions of Lemma~\ref{lem:block-tests}, in these interpretations, and
 of $u'$ only step~(b), which uses them in the free interpretation. So these
 steps apply, and $u$ is the series of a proof net of $F$. \qed
@@ -8180,7 +8180,7 @@ of leaves, let $V_b$ be the predicate of the sums $\sum_{i \in b} v^i$
 with $v^i$ in $V_i$; by stability (Proposition~\ref{prop:lattice}(1)), the
 points of $T_b$ form $\cl(V_b)$, on the interface $R_b$ of the leaves of
 $b$. Two facts at one leaf $i$ replace the computation $(*)$ of
-Appendix~\ref{proofs:app-compatible}:
+Appendix~\ref{proofs:app-slack}:
 \begin{enumerate}
 \item[(L1)] for a record-free $M$ without literals, $\mu^i M + \aux^i +
   \rec(M)$ is a test of $i$;
@@ -8309,7 +8309,7 @@ transfer (Lemma~\ref{lem:transfer}) it is a test of $F$. \qed
 uniform points (Lemma~\ref{lem:nets-uniform}). Conversely, let $u$ be a
 uniform point of a formula $F$, with the atoms $\alpha_1, \dots, \alpha_k$.
 We follow steps (a) to~(c), and part of~(d), of the proof of
-Theorem~\ref{thm:later}(3) (Appendix~\ref{proofs:app-compatible}), with
+Theorem~\ref{thm:later}(3) (Appendix~\ref{proofs:app-slack}), with
 recorded block tests in place of block tests, and use only the
 interpretations of Corollary~\ref{proofs:cor:rec-count}. In each
 interpretation of

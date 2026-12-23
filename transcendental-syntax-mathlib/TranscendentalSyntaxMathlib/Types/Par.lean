@@ -6,7 +6,7 @@ import TranscendentalSyntaxMathlib.Types.Tensor
 # The par of types
 
 Paper III (Logic) at 964c2c6a, for a focus on the scalars, the morphisms `I ⟶ I` of the unit
-object of a monoidal category: Definition 4.9 (tensors, LOG-036) for the compatible and the
+object of a monoidal category: Definition 4.9 (tensors, LOG-036) for the slack and the
 interval par, `A ⅋c B := (A* ⊗c B*)*` and `A ⅋ B := (A* ⊗ B*)*`, defined directly on `R ⊗ S`, so
 that no dual object is needed; Proposition 4.10 (LOG-037), item 4, the par on maps; Theorem 4.11
 (interval formulas, LOG-038), item 1 for the par, and from item 3 the par on maps;
@@ -16,28 +16,28 @@ LOG-040), item 1 for the par.
 * `coevalLeft p x` and `coevalRight p y`: the points `x ∘ p` of `S` and `y ∘ p` of `R` given by
   a point `p` of `R ⊗ S` and tests `x` of `R` and `y` of `S`; staging: `comp_sumOfTests`,
   `comp_sumOfTests'`.
-* `CompatibleType.par A B := (R ⊗ S, C(A*, B), X + Y)`: its points `p` send the tests of `A` to
+* `SlackType.par A B := (R ⊗ S, C(A*, B), X + Y)`: its points `p` send the tests of `A` to
   points of `B` and the tests of `B` to points of `A`, and its tests are the sums `x + y`;
-  `CompatibleType.intervalPar A B := clt(A ⅋c B)`; on maps, `CompatibleType.IsMap.par` and
-  `CompatibleType.IsMap.intervalPar` (Proposition 4.10(4) and Theorem 4.11(3): the par acts as
+  `SlackType.intervalPar A B := clt(A ⅋c B)`; on maps, `SlackType.IsMap.par` and
+  `SlackType.IsMap.intervalPar` (Proposition 4.10(4) and Theorem 4.11(3): the par acts as
   `f ⊗ g`), with `coevalLeft_tensorHom`, `coevalRight_tensorHom` and `sumOfTests_tensorHom`.
-* Theorem 4.11(1): `CompatibleType.parPoints_eq`, `CompatibleType.isInterval_intervalPar`,
-  `CompatibleType.testPolar_intervalPar_tests` and `CompatibleType.intervalPar_eq_ival`
+* Theorem 4.11(1): `SlackType.parPoints_eq`, `SlackType.isInterval_intervalPar`,
+  `SlackType.testPolar_intervalPar_tests` and `SlackType.intervalPar_eq_ival`
   (`A ⅋ B = ⟨(U ⅋ V') ∧ (U' ⅋ V), U' ⅋ V'⟩`); for tight types
-  `CompatibleType.intervalPar_eq_ival_of_isTight` and `CompatibleType.isTight_intervalPar`.
-* Proposition 4.13(1) for the par: `CompatibleType.up_intervalPar` (`up(A ⅋ B) = up A ⅋ up B`)
-  and `CompatibleType.isMap_low_intervalPar` (the identity is a map
+  `SlackType.intervalPar_eq_ival_of_isTight` and `SlackType.isTight_intervalPar`.
+* Proposition 4.13(1) for the par: `SlackType.up_intervalPar` (`up(A ⅋ B) = up A ⅋ up B`)
+  and `SlackType.isMap_low_intervalPar` (the identity is a map
   `low A ⅋ low B ⟶ low(A ⅋ B)`); and `low` and `up` fix the units:
-  `CompatibleType.low_intervalUnit`, `CompatibleType.up_intervalUnit`,
-  `CompatibleType.low_parUnit`, `CompatibleType.up_parUnit`.
-* Corollary 4.12(2) for the par: `CompatibleType.par_allPoints` (`G(R) ⅋c B = G(R ⊗ S)`) and
-  `CompatibleType.intervalPar_closedAllPoints` (`G'(R) ⅋ B = G'(R ⊗ S)` for `B` with closed
+  `SlackType.low_intervalUnit`, `SlackType.up_intervalUnit`,
+  `SlackType.low_parUnit`, `SlackType.up_parUnit`.
+* Corollary 4.12(2) for the par: `SlackType.par_allPoints` (`G(R) ⅋c B = G(R ⊗ S)`) and
+  `SlackType.intervalPar_closedAllPoints` (`G'(R) ⅋ B = G'(R ⊗ S)` for `B` with closed
   points).
 
 It uses `Contraction.Logic.Focus` with its polars and closures (`TranscendentalSyntaxMathlib.Types.Polars`), the
-types `CompatibleType.allPoints` and `CompatibleType.closedAllPoints` of
-`TranscendentalSyntaxMathlib.Types.Types`, `CompatibleType.closeTestsObj` (`TranscendentalSyntaxMathlib.Types.Closing`),
-`CompatibleType.ival` and its lemmas (`TranscendentalSyntaxMathlib.Types.Intervals`), the sums of tests, the par
+types `SlackType.allPoints` and `SlackType.closedAllPoints` of
+`TranscendentalSyntaxMathlib.Types.Types`, `SlackType.closeTestsObj` (`TranscendentalSyntaxMathlib.Types.Closing`),
+`SlackType.ival` and its lemmas (`TranscendentalSyntaxMathlib.Types.Intervals`), the sums of tests, the par
 of closed predicates and the units of `TranscendentalSyntaxMathlib.Types.Tensor`, and no declaration of the core.
 -/
 
@@ -93,39 +93,39 @@ theorem Focus.par_mono (q : Focus (𝟙_ C) (𝟙_ C)) {U U' : Set (𝟙_ C ⟶ 
     {V V' : Set (𝟙_ C ⟶ S)} (hU : U ⊆ U') (hV : V ⊆ V') : q.par U V ⊆ q.par U' V' :=
   q.testPolar_anti (image2_subset (q.polar_anti hU) (q.polar_anti hV))
 
-namespace CompatibleType
+namespace SlackType
 
 variable {q : Focus (𝟙_ C) (𝟙_ C)}
 
 /-- The points of `A ⅋c B`, Paper III's `C(A*, B)` on `R ⊗ S`: the points `p` of `R ⊗ S` with
 `V(x ∘ p)` for every test `x` of `A` and `U(y ∘ p)` for every test `y` of `B`. -/
-def parPoints (A B : CompatibleType q) : Set (𝟙_ C ⟶ A.interface ⊗ B.interface) :=
+def parPoints (A B : SlackType q) : Set (𝟙_ C ⟶ A.interface ⊗ B.interface) :=
   {p | (∀ x ∈ A.tests, coevalLeft p x ∈ B.points) ∧ (∀ y ∈ B.tests, coevalRight p y ∈ A.points)}
 
-/-- The compatible par `A ⅋c B := (A* ⊗c B*)* = (R ⊗ S, C(A*, B), X + Y)` (Paper III at 964c2c6a,
+/-- The slack par `A ⅋c B := (A* ⊗c B*)* = (R ⊗ S, C(A*, B), X + Y)` (Paper III at 964c2c6a,
 Definition 4.9, LOG-036), defined directly on `R ⊗ S`. -/
-def par (A B : CompatibleType q) : CompatibleType q :=
+def par (A B : SlackType q) : SlackType q :=
   ⟨A.interface ⊗ B.interface, parPoints A B, testSums A.tests B.tests, by
     rintro p hp _ ⟨x, hx, y, hy, rfl⟩
     change q (p ≫ sumOfTests x y)
     rw [comp_sumOfTests]
     exact B.compatible (hp.1 x hx) hy⟩
 
-@[simp] theorem par_interface (A B : CompatibleType q) :
+@[simp] theorem par_interface (A B : SlackType q) :
     (par A B).interface = A.interface ⊗ B.interface := rfl
 
-@[simp] theorem par_points (A B : CompatibleType q) : (par A B).points = parPoints A B := rfl
+@[simp] theorem par_points (A B : SlackType q) : (par A B).points = parPoints A B := rfl
 
-@[simp] theorem par_tests (A B : CompatibleType q) :
+@[simp] theorem par_tests (A B : SlackType q) :
     (par A B).tests = testSums A.tests B.tests := rfl
 
 /-- The interval par `A ⅋ B := (A* ⊗ B*)* = clt(A ⅋c B)` (Definition 4.9). -/
-def intervalPar (A B : CompatibleType q) : CompatibleType q :=
+def intervalPar (A B : SlackType q) : SlackType q :=
   closeTestsObj q (par A B)
 
 /-- **Proposition 4.10(4)** for the par (Paper III at 964c2c6a, LOG-037): on maps `f : A ⟶ A'` and
 `g : B ⟶ B'`, the par acts as `f ⊗ g`. -/
-theorem IsMap.par {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.interface}
+theorem IsMap.par {A A' B B' : SlackType q} {f : A.interface ⟶ A'.interface}
     {g : B.interface ⟶ B'.interface} (hf : IsMap A A' f) (hg : IsMap B B' g) :
     IsMap (par A B) (par A' B') (f ⊗ₘ g) := by
   refine ⟨?_, ?_⟩
@@ -142,7 +142,7 @@ theorem IsMap.par {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.interfa
     exact mem_image2_of_mem (hf.2 hx) (hg.2 hy)
 
 /-- The interval par acts on maps as `f ⊗ g` (Theorem 4.11(3), on maps). -/
-theorem IsMap.intervalPar {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'.interface}
+theorem IsMap.intervalPar {A A' B B' : SlackType q} {f : A.interface ⟶ A'.interface}
     {g : B.interface ⟶ B'.interface} (hf : IsMap A A' f) (hg : IsMap B B' g) :
     IsMap (intervalPar A B) (intervalPar A' B') (f ⊗ₘ g) :=
   (hf.par hg).closeTestsObj
@@ -151,7 +151,7 @@ theorem IsMap.intervalPar {A A' B B' : CompatibleType q} {f : A.interface ⟶ A'
 
 /-- **Theorem 4.11(1)** for the par: when `U` and `V` are closed, the points of `A ⅋c B` are
 `pol(X + pol(V)) ∧ pol(pol(U) + Y)`, a closed predicate. -/
-theorem parPoints_eq {A B : CompatibleType q} (hU : q.IsClosed A.points)
+theorem parPoints_eq {A B : SlackType q} (hU : q.IsClosed A.points)
     (hV : q.IsClosed B.points) :
     parPoints A B = q.testPolar (testSums A.tests (q.polar B.points)) ∩
       q.testPolar (testSums (q.polar A.points) B.tests) := by
@@ -169,7 +169,7 @@ theorem parPoints_eq {A B : CompatibleType q} (hU : q.IsClosed A.points)
   exact and_congr Iff.rfl ⟨fun h x hx y hy => h y hy x hx, fun h y hy x hx => h x hx y hy⟩
 
 /-- **Theorem 4.11(1)**: `A ⅋ B` is an interval type when `A` and `B` have closed points. -/
-theorem isInterval_intervalPar {A B : CompatibleType q} (hU : q.IsClosed A.points)
+theorem isInterval_intervalPar {A B : SlackType q} (hU : q.IsClosed A.points)
     (hV : q.IsClosed B.points) : IsInterval q (intervalPar A B) := by
   refine ⟨?_, q.isTestClosed_testClosure _⟩
   change q.IsClosed (parPoints A B)
@@ -177,7 +177,7 @@ theorem isInterval_intervalPar {A B : CompatibleType q} (hU : q.IsClosed A.point
   exact Focus.IsClosed.inter q (q.isClosed_testPolar _) (q.isClosed_testPolar _)
 
 /-- **Theorem 4.11(1)**: the upper end of `A ⅋ B` is `U' ⅋ V'`. -/
-theorem testPolar_intervalPar_tests {A B : CompatibleType q} (hX : q.IsTestClosed A.tests)
+theorem testPolar_intervalPar_tests {A B : SlackType q} (hX : q.IsTestClosed A.tests)
     (hY : q.IsTestClosed B.tests) :
     q.testPolar (intervalPar A B).tests = q.par (q.testPolar A.tests) (q.testPolar B.tests) := by
   change q.testPolar (q.testClosure (testSums A.tests B.tests)) =
@@ -188,14 +188,14 @@ theorem testPolar_intervalPar_tests {A B : CompatibleType q} (hX : q.IsTestClose
 /-- **Theorem 4.11(1)** for the par (Paper III at 964c2c6a, LOG-038):
 `A ⅋ B = ⟨(U ⅋ V') ∧ (U' ⅋ V), U' ⅋ V'⟩` for interval types `A = ⟨U, U'⟩` and `B = ⟨V, V'⟩`, where
 `U' = pol(X)` and `V' = pol(Y)`. -/
-theorem intervalPar_eq_ival {A B : CompatibleType q} (hA : IsInterval q A) (hB : IsInterval q B) :
+theorem intervalPar_eq_ival {A B : SlackType q} (hA : IsInterval q A) (hB : IsInterval q B) :
     intervalPar A B =
       ival q (q.par A.points (q.testPolar B.tests) ∩ q.par (q.testPolar A.tests) B.points)
         (q.par (q.testPolar A.tests) (q.testPolar B.tests))
         (inter_subset_left.trans (q.par_mono A.compatible subset_rfl)) := by
   have hX : q.polar (q.testPolar A.tests) = A.tests := hA.2
   have hY : q.polar (q.testPolar B.tests) = B.tests := hB.2
-  change (⟨_, parPoints A B, q.testClosure (testSums A.tests B.tests), _⟩ : CompatibleType q) =
+  change (⟨_, parPoints A B, q.testClosure (testSums A.tests B.tests), _⟩ : SlackType q) =
     ⟨_, _, q.polar (q.par (q.testPolar A.tests) (q.testPolar B.tests)), _⟩
   congr 1
   · rw [parPoints_eq hA.1 hB.1]
@@ -205,7 +205,7 @@ theorem intervalPar_eq_ival {A B : CompatibleType q} (hA : IsInterval q A) (hB :
     rfl
 
 /-- **Theorem 4.11(1)** with `U = U'` and `V = V'`: the par of tight types is `⟨U ⅋ V, U ⅋ V⟩`. -/
-theorem intervalPar_eq_ival_of_isTight {A B : CompatibleType q} (hA : IsTight q A)
+theorem intervalPar_eq_ival_of_isTight {A B : SlackType q} (hA : IsTight q A)
     (hB : IsTight q B) :
     intervalPar A B = ival q (q.par A.points B.points) (q.par A.points B.points) subset_rfl := by
   rw [intervalPar_eq_ival (isTight_le_isInterval A hA) (isTight_le_isInterval B hB)]
@@ -214,7 +214,7 @@ theorem intervalPar_eq_ival_of_isTight {A B : CompatibleType q} (hA : IsTight q 
   · rw [← hA.1, ← hB.1]
 
 /-- **Theorem 4.11(3)** for the par: the par of tight types is tight. -/
-theorem isTight_intervalPar {A B : CompatibleType q} (hA : IsTight q A) (hB : IsTight q B) :
+theorem isTight_intervalPar {A B : SlackType q} (hA : IsTight q A) (hB : IsTight q B) :
     IsTight q (intervalPar A B) := by
   rw [intervalPar_eq_ival_of_isTight hA hB]
   exact isTight_ival_self (q.isClosed_testPolar _)
@@ -223,7 +223,7 @@ theorem isTight_intervalPar {A B : CompatibleType q} (hA : IsTight q A) (hB : Is
 
 /-- **Proposition 4.13(1)** (Paper III at 964c2c6a, LOG-040): `up(A ⅋ B) = up A ⅋ up B`; both are
 `⟨U' ⅋ V', U' ⅋ V'⟩`. -/
-theorem up_intervalPar {A B : CompatibleType q} (hA : IsInterval q A) (hB : IsInterval q B) :
+theorem up_intervalPar {A B : SlackType q} (hA : IsInterval q A) (hB : IsInterval q B) :
     ival q (q.testPolar (intervalPar A B).tests) (q.testPolar (intervalPar A B).tests) subset_rfl =
       intervalPar (ival q (q.testPolar A.tests) (q.testPolar A.tests) subset_rfl)
         (ival q (q.testPolar B.tests) (q.testPolar B.tests) subset_rfl) := by
@@ -236,7 +236,7 @@ theorem up_intervalPar {A B : CompatibleType q} (hA : IsInterval q A) (hB : IsIn
 
 /-- **Proposition 4.13(1)**: the identity is a map `low A ⅋ low B ⟶ low(A ⅋ B)`, so `low` is lax
 for the par. -/
-theorem isMap_low_intervalPar {A B : CompatibleType q} (hA : IsInterval q A)
+theorem isMap_low_intervalPar {A B : SlackType q} (hA : IsInterval q A)
     (hB : IsInterval q B) :
     IsMap (intervalPar (ival q A.points A.points subset_rfl) (ival q B.points B.points subset_rfl))
       (ival q (intervalPar A B).points (intervalPar A B).points subset_rfl)
@@ -276,16 +276,16 @@ theorem up_parUnit :
 /-! ### Corollary 4.12(2) for the par -/
 
 /-- **Corollary 4.12(2)** for the par (Paper III at 964c2c6a, LOG-039): `G(R) ⅋c B = G(R ⊗ S)`. -/
-theorem par_allPoints (R : C) (B : CompatibleType q) :
+theorem par_allPoints (R : C) (B : SlackType q) :
     par (allPoints q R) B = allPoints q (R ⊗ B.interface) := by
   change (⟨R ⊗ B.interface, parPoints (allPoints q R) B, testSums ∅ B.tests, _⟩ :
-    CompatibleType q) = ⟨R ⊗ B.interface, univ, ∅, _⟩
+    SlackType q) = ⟨R ⊗ B.interface, univ, ∅, _⟩
   congr 1
   · exact eq_univ_of_forall fun p => ⟨fun x hx => hx.elim, fun _ _ => mem_univ _⟩
   · exact image2_empty_left
 
 /-- **Corollary 4.12(2)** for the par: `G'(R) ⅋ B = G'(R ⊗ S)` when `B` has closed points. -/
-theorem intervalPar_closedAllPoints (R : C) {B : CompatibleType q} (hV : q.IsClosed B.points) :
+theorem intervalPar_closedAllPoints (R : C) {B : SlackType q} (hV : q.IsClosed B.points) :
     intervalPar (closedAllPoints q R) B = closedAllPoints q (R ⊗ B.interface) := by
   have hx : ∀ (p : 𝟙_ C ⟶ R ⊗ B.interface) (x : R ⟶ 𝟙_ C) (y : B.interface ⟶ 𝟙_ C),
       x ∈ q.testClosure (∅ : Set (R ⟶ 𝟙_ C)) → q (p ≫ sumOfTests x y) := by
@@ -294,7 +294,7 @@ theorem intervalPar_closedAllPoints (R : C) {B : CompatibleType q} (hV : q.IsClo
     have h0 : coevalRight p y ∈ q.testPolar (∅ : Set (R ⟶ 𝟙_ C)) := fun _ h => h.elim
     exact hx h0
   change (⟨R ⊗ B.interface, parPoints (closedAllPoints q R) B,
-    q.testClosure (testSums (q.testClosure ∅) B.tests), _⟩ : CompatibleType q) =
+    q.testClosure (testSums (q.testClosure ∅) B.tests), _⟩ : SlackType q) =
     ⟨R ⊗ B.interface, univ, q.testClosure ∅, _⟩
   congr 1
   · refine eq_univ_of_forall fun p => ⟨fun x hx' => ?_, fun _ _ => mem_univ _⟩
@@ -310,6 +310,6 @@ theorem intervalPar_closedAllPoints (R : C) {B : CompatibleType q} (hV : q.IsClo
       exact hx p x y hx'
     · exact q.testClosure_mono (empty_subset _)
 
-end CompatibleType
+end SlackType
 
 end Contraction.Logic

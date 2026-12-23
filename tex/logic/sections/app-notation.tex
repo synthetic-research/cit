@@ -262,19 +262,19 @@ focussed; behaviour & Hyland and Schalk's word for an orthogonality given
 \midrule
 \multicolumn{3}{@{}l}{\emph{Types} (Section~\ref{sec:types})} \\
 \addlinespace[2pt]
-$A = (R, U, X)$; $B$, $C$ & a \compat\ type, $U \le \pol(X)$; \intv\
+$A = (R, U, X)$; $B$, $C$ & a \slack\ type, $U \le \pol(X)$; \intv\
   with closed sides, \tgt\ with each side the polar of the other; also $B
   = (S, V, Y)$ and $C = (Q, W, Z)$ & Def.~\ref{def:types} \\
 $f \colon A \to B$; $A^*$ & a map, with the \emph{point} and the
   \emph{test condition}; the dual $(R^*, X, U)$ & Def.~\ref{def:types} \\
-$\CatC$, $\CatI$, $\CatT$; $\CatC(A,\allowbreak B)$ & the categories of
+$\CatS$, $\CatI$, $\CatT$; $\CatS(A,\allowbreak B)$ & the categories of
   the three kinds; the maps among the morphisms $R \to S$ &
   Def.~\ref{def:types} \\
 $\mathrm{L}(R)$; $\mathrm{G}(R)$; $\mathrm{U}$ & $(R, \false, \true)$;
-  $(R, \true, \false)$; the forgetful functor & Sec.~\ref{sec:compatible}
+  $(R, \true, \false)$; the forgetful functor & Sec.~\ref{sec:slack}
   \\
 $F \dashv H$; $\mathcal{C}$, $\mathcal{D}$ & $F$ is left adjoint to $H$;
-  categories & Sec.~\ref{sec:compatible} \\
+  categories & Sec.~\ref{sec:slack} \\
 $\mathrm{L}'(R)$; $\mathrm{G}'(R)$ & $(R, \cl(\false), \true)$; $(R,
   \true, \cl(\false))$ & Thm.~\ref{thm:adjoints} \\
 $\ival{U}{U'}$ & the \intv\ type $(R, U, \pol(U'))$, which
@@ -283,7 +283,7 @@ $\ival{U}{U'}$ & the \intv\ type $(R, U, \pol(U'))$, which
 $\CatT^{\to}$; $(f_0, f_1)$; $\CatE$ & the arrow category of $\CatT$; a
   morphism of arrows; the arrows whose series is an identity, with $\CatI
   \iso \CatE$ & Sec.~\ref{sec:intervals}, Prop.~\ref{prop:arrows} \\
-$\CatCp$, $\CatCt$; $\clp$, $\clt$ & the \compat\ types with closed
+$\CatSp$, $\CatSt$; $\clp$, $\clt$ & the \slack\ types with closed
   points, and with closed tests; closing the points, and the tests;
   $\clp \clt A$ is the \emph{interval of} $A$ & Sec.~\ref{sec:closing} \\
 $E^k_n$; $u_k$; $Y_0$, $Y_1$, $Y$ & $n$ literals $\sy a^+(c_k)$; $\sum_n
@@ -299,8 +299,8 @@ $\iota$; $\lowf$, $\upf$; $\mathcal{C}^{\to}$ & the inclusion $\CatT \to
 $\tp$, $\unitp$; $\tm$, $\unitm$ & in a $*$-autonomous category, the
   tensor and its unit; the par $(A^* \tp B^*)^*$ and $(\unitp)^*$ &
   Sec.~\ref{sec:tensor} \\
-$A \ctp B$; $A \ctm B$ & the \compat\ tensor $(R \otimes S, U + V,
-  \CatC(A, B^*))$; $(A^* \ctp B^*)^*$ & Def.~\ref{def:tensors} \\
+$A \ctp B$; $A \ctm B$ & the \slack\ tensor $(R \otimes S, U + V,
+  \CatS(A, B^*))$; $(A^* \ctp B^*)^*$ & Def.~\ref{def:tensors} \\
 $\cunitp$; $\cunitm$ & $(I, \eqto{\zs}, \foc)$; $(I, \foc, \eqto{\zs})$
   & Def.~\ref{def:tensors} \\
 $A \tp B$, $\unitp$; $A \tm B$, $\unitm$ & for \intv\ types, $\clp(A \ctp
@@ -325,8 +325,8 @@ $G(p, p')$; $c$ & the multigraph of the blocks; its number of components
 \addlinespace[2pt]
 \multicolumn{3}{@{}l}{\emph{Hyland and Schalk's notation}} \\
 \addlinespace[2pt]
-slack & Hyland and Schalk's name for \compat\ types &
-  Sec.~\ref{sec:compatible} \\
+slack & \slack\ types; the name is Hyland and Schalk's &
+  Sec.~\ref{sec:slack} \\
 % ---------------------------------------------------------------------------
 \midrule
 \multicolumn{3}{@{}l}{\emph{Proofs as uniform points}
@@ -973,7 +973,7 @@ $p_X$; $K_X$; $\kappa$; $F(f)$ & the wires on the codes $\kappa \in
   K_X$; a set of ground codes that contains those of the packings of the
   points of $X$; $p_B \circ {!f} \circ p_A$ &
   Sec.~\ref{copying:point-quotient} \\
-$\CatC_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
+$\CatS_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
   maps & Prop.~\ref{scope:point-quotient} \\
 $P(C)$; $P \star Q$; $[P, Q]$ & a separated presheaf at $C$; the Day
   convolution; the internal hom & Rem.~\ref{scope:separated} \\
@@ -997,7 +997,7 @@ $\chi_\pi$; $\mathrm{ser}(\pi)$ & the axiom selection of a cut-free
 $h_K$; $\mathrm{pr}$, $\mathrm{ex}_i$ & the map that splits a mixed box
   $K$; its factors & Thm.~\ref{copying:thm-positive-classes} \\
 $\mathrm{forth}$, $\mathrm{back}$; $f$ & maps between ${!(X \ctp
-  {!Y})}$ and ${!X} \ctp {!Y}$, inverse in $\CatC_{\mathrm{pt}}$ when
+  {!Y})}$ and ${!X} \ctp {!Y}$, inverse in $\CatS_{\mathrm{pt}}$ when
   some map $f$ acts on points as the extraction &
   Prop.~\ref{copying:prop-not-complete} \\
 ${!E} \multimap \gamma$; $H$; $\rho$, $r$ & ${?E^*} \tm \gamma$; ${!E}
@@ -1094,9 +1094,9 @@ $\mathcal{K}$; $A^\vee$, $X^\vee$; $\varepsilon$ & $\CatI$ or $\CatT$;
   App.~\ref{app:not-compact} \\
 $\Gamma$ & also the type of a sequent & App.~\ref{app:nets-uniform} \\
 $b_G$, $b_H$; $\omega_J$ & root blocks; the weight of the clauses at $J$
-  & App.~\ref{proofs:app-compatible} \\
+  & App.~\ref{proofs:app-slack} \\
 $\sy d_0$, $\sy d_1$; $A$, $B$; $f$, $g$ & in step~(e), the symbols of
-  $\alpha_0 \tp \alpha_1$; its types; maps & App.~\ref{proofs:app-compatible}
+  $\alpha_0 \tp \alpha_1$; its types; maps & App.~\ref{proofs:app-slack}
   \\
 $u_t$; $x_{T_0}$; $b_t$ & $[\sy a^+(t)]$; tests with the ground terms of
   $T_0$; $\frac12 [\sy a^+(t)] + \frac12 \emptyconf$; also inputs and

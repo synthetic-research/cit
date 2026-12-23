@@ -167,12 +167,12 @@ with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
   and~\ref{sec:types} apply to the objects of $\Kar(\Prog)$, with these
   points and tests, and Lemmas~\ref{lem:polars} and~\ref{lem:transfer},
   Propositions~\ref{prop:lattice}, \ref{prop:closing}
-  and~\ref{prop:compatible-maps}, and Theorems~\ref{thm:intervals}
-  and~\ref{thm:interval-formulas} hold for them. So the \compat, \intv\
+  and~\ref{prop:slack-maps}, and Theorems~\ref{thm:intervals}
+  and~\ref{thm:interval-formulas} hold for them. So the \slack, \intv\
   and \tgt\ types on the objects of $\Kar(\Prog)$ form $*$-autonomous
-  categories $\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
+  categories $\CatS(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and
   $\CatT(\Kar(\Prog))$; the types on interfaces form full subcategories,
-  on which their structure is that of $\CatC$, $\CatI$ and $\CatT$.
+  on which their structure is that of $\CatS$, $\CatI$ and $\CatT$.
 \item At every focus, the forgetful functor $\mathrm{U}$ from the types of each
   kind has a left and a right adjoint, as in Theorem~\ref{thm:adjoints}.
   For objects $\Psi$ of $\Kar(\Prog)$, let
@@ -182,7 +182,7 @@ with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
   &\mathrm{L}'(\Psi) := (\Psi, \cl(\false), \true), &&\mathrm{G}'(\Psi) := (\Psi, \true,
     \cl(\false)).
   \end{leftdisplay}
-  On \compat\ types the adjoints are $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, and on \intv\
+  On \slack\ types the adjoints are $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$, and on \intv\
   and \tgt\ types they are $\mathrm{L}' \dashv \mathrm{U} \dashv \mathrm{G}'$
   (Theorem~\ref{thm:adjoints}(4)). These are $\mathrm{L}$ and $\mathrm{G}$ exactly when the
   focus rejects $s_\infty$; at a focus that accepts $s_\infty$, neither
@@ -197,7 +197,7 @@ of an idempotent is one. The proofs of Sections~\ref{sec:observation}
 and~\ref{sec:types} compose points, tests and morphisms and use the
 compact closed structure; stability holds with the morphism $u \otimes
 \psi$ in place of $u \otimes \mathrm{id}_S$, as it sends a point $v$ of
-$(S, \psi)$ to $u + v$. For \compat\ types, the maps $A \to \cunitm$, for
+$(S, \psi)$ to $u + v$. For \slack\ types, the maps $A \to \cunitm$, for
 $\cunitm = (I, \foc, \eqto{\zs})$, are the tests of $A$, which makes $A
 \mapsto A^*$ the duality of a $*$-autonomous category. For~(3), every
 morphism out of $\mathrm{L}(\Psi)$, and every morphism into $\mathrm{G}(\Psi)$, is a map;
@@ -214,7 +214,7 @@ rejects $s_\infty$ (Appendix~\ref{copying:app-karoubi}).
 \item $\Prog$ has no terminal object, and no two interfaces have a
   product. $\Kar(\Prog)$ has no terminal object, and its unit $(I, \zs)$
   has no product with itself.
-\item Take the \compat, the \intv\ or the \tgt\ types, at any focus,
+\item Take the \slack, the \intv\ or the \tgt\ types, at any focus,
   over $\Prog$ or over $\Kar(\Prog)$. Their category has no terminal
   object. Over $\Prog$ no two types have a product in it, and over
   $\Kar(\Prog)$ no two types on the unit have a product in it.
@@ -691,10 +691,10 @@ $\Kar(\Prog)$, let ${!A}$ be the type on ${!(R, \varphi)}$
 &{!A} := \bigl\langle \cl(\pk_R(U)), \cl(\pk_R(U)) \bigr\rangle &&\text{if
   } A = \ival{U}{U'} \text{ is \intv\ or \tgt},\\
 &{!A} := \bigl({!(R, \varphi)}, \pk_R(U), \pol(\pk_R(U))\bigr) &&\text{if
-  } A = ((R, \varphi), U, X) \text{ is \compat}.
+  } A = ((R, \varphi), U, X) \text{ is \slack}.
 \end{leftdisplay}
 With the structure maps of Theorem~\ref{thm:exponential}, $!$ is a
-linear exponential comonad on $\CatC(\Kar(\Prog))$, on
+linear exponential comonad on $\CatS(\Kar(\Prog))$, on
 $\CatI(\Kar(\Prog))$ and on $\CatT(\Kar(\Prog))$, and the forgetful
 functors to $\Kar(\Prog)$ preserve it. So each of these categories is a
 $*$-autonomous category with a linear exponential comonad.
@@ -709,7 +709,7 @@ of one of them is a map as soon as it sends the generators to points of
 its target. For \tgt\ and \intv\ types this is transfer: a morphism from
 $\ival{\cl(W)}{\cl(W)}$ to $\ival{V}{V'}$ is a map as soon as it sends
 $W$ into $V$, and $\cl(\cl(W) + \cl(W')) = \cl(W + W')$ by staging. For
-\compat\ types, the tests of ${!A}$, of ${!A} \ctp {!B}$ and of $\cunitp$
+\slack\ types, the tests of ${!A}$, of ${!A} \ctp {!B}$ and of $\cunitp$
 are all the tests that pass their points. And the structure maps send
 generators to generators: for points $u$ of $A$ and $v$ of a type on $(S,
 \psi)$, and a map $g \colon A \to A'$ to a type on $(R', \varphi')$,
@@ -1087,7 +1087,7 @@ Proposition~\ref{prop:not-cofree}.
   universal property already fails for the unit comonoid $((I, \zs), \zs,
   \zs)$ and for $\mathbb{A}$. So neither $\Prog$ nor $\Kar(\Prog)$ is a
   Lafont category.
-\item Take the \compat, the \intv\ or the \tgt\ types, at any focus, over
+\item Take the \slack, the \intv\ or the \tgt\ types, at any focus, over
   $\Prog$ or over $\Kar(\Prog)$. For every type $\Psi$, no commutative
   comonoid with a map to $\Psi$ is cofree on $\Psi$: the universal
   property already fails for the comonoids $(\mathrm{L}(I), \zs, \zs)$ and
@@ -1178,7 +1178,7 @@ structure maps of Theorem~\ref{thm:exponential} are maps
   \tp B)},
 \end{leftdisplay}
 where $\tp$ and $\unitp$ are the tensor and the unit of the kind, read as
-$\ctp$ and $\cunitp$ for \compat\ types. For \compat\ types, ${!A} =
+$\ctp$ and $\cunitp$ for \slack\ types. For \slack\ types, ${!A} =
 ({!\Psi}, P_A, T_A)$, and a lift chooses the predicates $P_A$ and $T_A$,
 with $P_A \le \pol(T_A)$. We write ${?A} := ({!(A^*)})^*$.
 \end{definition}
@@ -1231,7 +1231,7 @@ composing with points of ${!(R, \varphi)}$ that are packings, or with
 $\hat\varphi$, is linear and multiplicative.
 
 \begin{theorem}[Point rigidity]\label{thm:point-rigidity}
-Fix a focus and a lift to \compat\ types. For every \compat\ type $A$ on
+Fix a focus and a lift to \slack\ types. For every \slack\ type $A$ on
 $(R, \varphi)$, with the points $U$, the points of ${!A}$ are exactly the
 packings of the points of $A$: $P_A = \pk_R(U)$.
 \end{theorem}
@@ -1265,7 +1265,7 @@ that meets each point of ${!A}$, on either copy, in a test of ${!A}$ on
 the other copy, and $\dup$ pulls these tests back to tests of ${!A}$.
 
 \begin{proposition}[Forced tests]\label{copying:forced}
-Fix a lift to \compat\ types, and a \compat\ type $A$ on an object
+Fix a lift to \slack\ types, and a \slack\ type $A$ on an object
 $\Psi$.
 \begin{enumerate}
 \item \emph{Forced additions,} at every focus. Every accepted scalar
@@ -1274,7 +1274,7 @@ $\Psi$.
   then $T_A(t + h \cdot k)$. If $A$ has no point, every test of ${!\Psi}$
   satisfies $T_A$.
 \item \emph{Products,} at $\Fe$. $T_A(\emptyconf)$, and $T_A(x \cdot y)$
-  whenever $T_A(x)$ and $T_A(y)$. For \compat\ types $B$ and $C$, the
+  whenever $T_A(x)$ and $T_A(y)$. For \slack\ types $B$ and $C$, the
   maps ${!B} \to {?C}$ are closed under the product.
 \item \emph{Padding,} at every focus. If $T_A(t)$, $w \in [0, \infty)$,
   and $k$ and $W$ are tests of ${!\Psi}$ such that $k$ has finite
@@ -1337,9 +1337,9 @@ their tests lie between those that weakening, duplication and dereliction
 force and those that pass the points.
 
 \begin{theorem}[Least and greatest lifts]\label{copying:thm-lift-bounds}
-Fix a focus, and consider the lifts to \compat\ types.
+Fix a focus, and consider the lifts to \slack\ types.
 \begin{enumerate}
-\item Every lift is monotone in the tests: for \compat\ types $A = (\Psi,
+\item Every lift is monotone in the tests: for \slack\ types $A = (\Psi,
   U, X)$ and $A' = (\Psi, U, X')$ with $X \le X'$, $T_A \le T_{A'}$.
 \item For every nonempty family of lifts, giving each ${!A}$ the tests
   that satisfy $T_A$ for every lift of the family gives a lift, their
@@ -1359,7 +1359,7 @@ $T_A \le T_{A'}$.
 
 (2) By point rigidity, all lifts give ${!A}$ the points $\pk_R(U)$; let
 $T_A$ be the meet of the $T^i_A$ of the family. As $\pk_R(U) \le
-\pol(T^i_A) \le \pol(T_A)$, each ${!A}$ is a \compat\ type. The point
+\pol(T^i_A) \le \pol(T_A)$, each ${!A}$ is a \slack\ type. The point
 conditions of the maps in Definition~\ref{copying:def-lift} do not depend
 on the lift, as the structure maps and the ${!g}$ send packings of points
 to packings of points, or to their sums. Each test condition says that a
@@ -1415,7 +1415,7 @@ the coefficient of $\epsilon$ in $t \circ \pk_R(u + \epsilon \delta)$: how
 $t$ moves, to first order, when the point $u$ moves in the direction
 $\delta$.
 
-For a \compat\ type $C = (\Psi, U, X)$ on $\Psi = (R, \varphi)$ and a point
+For a \slack\ type $C = (\Psi, U, X)$ on $\Psi = (R, \varphi)$ and a point
 $u$ of $C$, the \emph{cone} at $u$ consists of the maps $\delta \mapsto
 \sum_i \lambda_i \, \partial(x_i; u, \delta)$, on all series $\delta$ on
 $R$, for families of tests $x_i$ of $C$ and weights $\lambda_i \in [0,
@@ -1428,9 +1428,9 @@ weights $\lambda_i$ in $\mathbb{N} \cup \{\infty\}$.
 \begin{theorem}[The cone lift]\label{copying:thm-cone-lift}
 Fix a focus.
 \begin{enumerate}
-\item $T^{\mathrm{cone}}$ and $T^{\mathbb{N}}$ are lifts to \compat\
+\item $T^{\mathrm{cone}}$ and $T^{\mathbb{N}}$ are lifts to \slack\
   types. So the least lift has $T_C \le T^{\mathbb{N}}_C \le
-  T^{\mathrm{cone}}_C$ for every \compat\ type $C$.
+  T^{\mathrm{cone}}_C$ for every \slack\ type $C$.
 \item Let $A_0 := (\{\sy a\}, \eqto{\zs}, \false)$. The least lift,
   $T^{\mathbb{N}}$ and $T^{\mathrm{cone}}$ give ${!A_0}$ the tests $t$ of
   ${!\{\sy a\}}$ with $\foc(\lfree(t))$ that have no clause with exactly
@@ -1470,7 +1470,7 @@ $A_1$, whose only test is $x$, holds the multiples of $\delta \mapsto
 coefficient $\frac12$.
 
 The cone at a point is not the only first-order constraint that the
-rules keep. Let $C = (\Psi, U, X)$ be a \compat\ type on $\Psi = (R,
+rules keep. Let $C = (\Psi, U, X)$ be a \slack\ type on $\Psi = (R,
 \varphi)$, $t$ a test of ${!\Psi}$ and $p$ a point of $C$. Say that $t$
 \emph{responds} at $p$ along a series $\delta$ on $R$ when $\partial(t;
 \pk_R(p), \pk_R(\delta)) \ne \zs$, and likewise a test $x$ of $\Psi$ when
@@ -1525,7 +1525,7 @@ Fix a focus.
 \begin{enumerate}
 \item $T^{\mathrm{D}}$, $T^{\mathrm{D}\pm}$, $T^{\mathbb{N},
   \mathrm{fin}}$, $T^{\mathrm{Mk}}$ and $T^{\mathrm{U}}$ are lifts to
-  \compat\ types, with $T^{\mathrm{D}\pm} \le T^{\mathrm{D}}$ and
+  \slack\ types, with $T^{\mathrm{D}\pm} \le T^{\mathrm{D}}$ and
   $T^{\mathrm{Mk}}, T^{\mathrm{U}} \le T^{\mathbb{N}, \mathrm{fin}} \le
   T^{\mathbb{N}}$.
 \item Let $t$ be a test of ${!C}$ under the least lift, and $p$ a point of
@@ -1538,7 +1538,7 @@ Fix a focus.
 \item At $\Ffin$, $\FGoI$ and $\Fset$, let $\lambda \in (0, \infty)$,
   $u$ and $x$ be as in Theorem~\ref{copying:thm-cone-lift}(3), $u^\lambda
   := u + \lambda \emptyconf$ and $A_1^\lambda := (\{\sy a\},
-  \eqto{u^\lambda}, \eqto{x})$, a \compat\ type as $x \circ u^\lambda = (1
+  \eqto{u^\lambda}, \eqto{x})$, a \slack\ type as $x \circ u^\lambda = (1
   + \lambda) \emptyconf$. Let $B := (A_1^\lambda)^*$, with $\sy b$ the packed symbol of
   ${!B}$, $h_0 := [\sy b^-(c_1)]$ and $h_m := [\sy b^-(c_{(m)}(\nil, \dots,
   \nil))]$ for $m \ge 1$. Then $u \circ \der$ satisfies
@@ -1559,7 +1559,7 @@ Fix a focus.
   lift.
 \item At $\Fset$, let $A_3 := (\{\sy a\}, \eqto{u_3}, \eqto{x_3})$,
   with the point $u_3 := [\sy a^+(\nil)]^3$ and the test $x_3 := [\sy
-  a^-(\nil)]^3$, a \compat\ type as $x_3 \circ u_3 = \infty \emptyconf$,
+  a^-(\nil)]^3$, a \slack\ type as $x_3 \circ u_3 = \infty \emptyconf$,
   and let $h_3$ be as in~(3), on the packed symbol of ${!A_3}$. The clause $h_3$ has the
   weight $6$ in $x_3 \circ \der$, and $t_- := x_3 \circ \der - 6 h_3$
   satisfies $T^{\mathrm{D}\pm}_{A_3}$, $T^{\mathbb{N}, \mathrm{fin}}_{A_3}$
@@ -1703,7 +1703,7 @@ $\Kar(\Prog)$ and its exponential; so the series of the map is the
 interpretation of the proof in $\Kar(\Prog)$, the same in every
 interpretation of the atoms, at every focus and for every lift.
 (2) The nullary mix rule is interpreted by the map $m_0 \colon \unitp
-\to \unitm$, which it is exactly when $\foc(m_0)$. For \compat\ types,
+\to \unitm$, which it is exactly when $\foc(m_0)$. For \slack\ types,
 the points of $\cunitm = (I, \foc, \eqto{\zs})$ are the accepted
 scalars. For \intv\ and \tgt\ types, $\unitp = (I, \pol(\foc), \foc)$
 and $\unitm = (I, \foc, \pol(\foc))$, and both conditions of a map ask
@@ -1752,7 +1752,7 @@ and~\ref{thm:small-sequents} have no such formula.
 Is every uniform point the series of a proof? No. Except where the
 theorem names one lift, each of its parts holds for every lift.
 
-\begin{theorem}[No compatible lift characterises MELL or its intuitionistic fragment]\label{thm:no-lift}
+\begin{theorem}[No slack lift characterises MELL or its intuitionistic fragment]\label{thm:no-lift}
 \leavevmode
 \begin{enumerate}
 \item Fix a kind, a lift, and a focus that accepts some scalar. Every
@@ -1760,7 +1760,7 @@ theorem names one lift, each of its parts holds for every lift.
   proof in MELL. With the nullary mix rule read as $m_0$, every proof of
   $\vdash {?\alpha}$ has the series $m_0$. So, in each kind, MELL with
   this rule is characterised only if $m_0$ is the only accepted scalar.
-\item In \compat\ types, let $d$ be the series of the proof of $\vdash
+\item In \slack\ types, let $d$ be the series of the proof of $\vdash
   {?\alpha}, {?\alpha^*}$ by an axiom and two derelictions, and $d^k$ its
   powers for the product of series. At $\Fe$ for every lift, and at every
   focus closed under the product for the lift of
@@ -1768,14 +1768,14 @@ theorem names one lift, each of its parts holds for every lift.
   are pairwise distinct uniform points of $\vdash {?\alpha},
   {?\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and
   with the nullary mix rule the series $d$ or $m_0$. So at $\Fe$ no lift
-  to \compat\ types characterises MELL, with or without this rule, and
-  with~(1), at none of the five foci does a lift to \compat\ types
+  to \slack\ types characterises MELL, with or without this rule, and
+  with~(1), at none of the five foci does a lift to \slack\ types
   characterise MELL with the nullary mix rule. For $k \ge 2$, no $d^k$ is
   even point-equal, in every interpretation, to a series $k' d + m$ with
   $k' \in \mathbb{N}$ and $m$ a scalar; nor is $\frac12 (d + d^2)$, a
   uniform point for the lift of Theorem~\ref{thm:exponential-types} at
   the five foci.
-\item In \compat\ types, at every focus, for every lift, the sequent
+\item In \slack\ types, at every focus, for every lift, the sequent
   ${!(\alpha \tp \beta)} \vdash \alpha \tp \beta$ of intuitionistic MELL,
   that is $\vdash {?(\alpha^* \tm \beta^*)}, \alpha \tp \beta$, has the
   pairwise distinct uniform points
@@ -1788,7 +1788,7 @@ theorem names one lift, each of its parts holds for every lift.
   ground code of the size list $(1, 1)$, and $h := [\sy b^-(c)]$. Every
   proof of the sequent in intuitionistic MELL has the series $\dec(\{\sy
   a_1, \sy a_2\})$.
-\item In \compat\ types, at every focus, for every lift, with $\sy b$ and
+\item In \slack\ types, at every focus, for every lift, with $\sy b$ and
   $\der^{(2)}$ as in Lemma~\ref{copying:lem-depth-two} and $h_2 := [\sy
   b^-(c_{(2)}(c_1, c_1))]$, the series
   \[
@@ -1799,7 +1799,7 @@ theorem names one lift, each of its parts holds for every lift.
   h_2^2$ and ${!\der_{\{\sy a\}}} + \lambda h_2^2$ are uniform points of
   ${!!\alpha} \vdash {!\alpha}$. For $\lambda > 0$, none of these series
   is the series of a proof in MELL, with or without the nullary mix rule.
-\item In \compat\ types, at $\Ffin$, $\Fone$ and $\Fe$, for every lift,
+\item In \slack\ types, at the foci $\Ffin$, $\Fone$ and $\Fe$, for every lift,
   let $y_i := [\sy b_i^-(c_{(3)}(\nil, \nil, \nil))]$ for $i = 1, 2$, with
   $\sy b_1$ and $\sy b_2$ the packed symbols of ${?\alpha}$ and
   ${?\alpha^*}$. The series $d + \lambda y_1^2 y_2^2$, $\lambda \in (0,
@@ -1881,9 +1881,9 @@ of this mass, or a point that loses some of it after a contraction,
 falls outside the least lift.
 
 \begin{proposition}[Removals]\label{copying:prop-removals}
-Take the least lift to \compat\ types.
+Take the least lift to \slack\ types.
 \begin{enumerate}
-\item At every focus, let $A = (\Psi, \eqto{u}, X)$ be a \compat\ type
+\item At every focus, let $A = (\Psi, \eqto{u}, X)$ be a \slack\ type
   with the single point $u$, $x$ a test of $A$, and $E$ a configuration
   with $\lfree(u)(E) > 0$ and $(x \circ u)(E) < \infty$. For $\theta \in
   (0, 1]$, the test $u \circ \der_{A^*} - \theta \, \lfree(u)$ of
@@ -1945,7 +1945,7 @@ against $a + a' = (2 - \theta) \lambda \emptyconf$.
 
 For the lift of Theorem~\ref{thm:exponential-types}, the failure goes
 further: a sequent without proofs has a uniform point, at every focus,
-and the point has no clause without literals. Let $X$ and $Y$ be \compat\
+and the point has no clause without literals. Let $X$ and $Y$ be \slack\
 types on objects $(R_X, \varphi)$ and $(R_Y, \psi)$, and let $\sy b_1$
 be the packed symbol of ${!Y}$, so that $X \ctp {!Y}$ lies on $R := R_X
 \cup \{\sy b_1\}$, ordered with $\sy b_1$ last. Let $\sy b$ be the packed
@@ -1964,7 +1964,7 @@ it reads the packed point of the inner exponential out of the packing of
 the outer one.
 
 \begin{proposition}[Extraction]\label{copying:prop-closed-lift}
-Take the lift of Theorem~\ref{thm:exponential-types} to \compat\ types,
+Take the lift of Theorem~\ref{thm:exponential-types} to \slack\ types,
 at any focus.
 \begin{enumerate}
 \item If each clause of $\varphi$ and each clause of $\psi$ has exactly
@@ -2100,7 +2100,7 @@ foci it has points that extraction sends out of ${!B}$. That the packed
 points $\pk(v + p)$, with $p$ a point of ${!B}$, are sent to points does
 not suffice: the points of ${!(A \tp {!B})}$ are generated by the
 packings of all guaranteed points of $A \tp {!B}$, which form a closure,
-and need not be such sums. In \compat\ types the points of ${!(A \ctp
+and need not be such sums. In \slack\ types the points of ${!(A \ctp
 {!B})}$ are exactly the packings $\pk(v + \pk(w))$, by point rigidity.
 
 Whatever the lift, \intv\ and \tgt\ types fail on ${!!\alpha} \vdash
@@ -2243,7 +2243,7 @@ for every lift, in every kind and at every focus.
 
 \begin{theorem}[One sequent for every lift]\label{copying:thm-one-sequent}
 Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential},
-at every focus, and for every lift of this exponential to \compat, \intv\
+at every focus, and for every lift of this exponential to \slack, \intv\
 or \tgt\ types, the sequent ${!!\alpha} \vdash \alpha$ of intuitionistic
 MELL has a uniform point that is not the series of a proof in MELL, with
 or without the nullary mix rule. At each focus and in each kind, one
@@ -2251,7 +2251,7 @@ series serves every lift. With $\sy b$, $\der^{(2)}$ and $h_0 = [\sy
 b^-(c_1)]$ as in Theorem~\ref{copying:thm-closure-depth-two}, it can be
 taken to be
 \begin{enumerate}
-\item in \compat\ types, at every focus, $\der^{(2)} + h_2^2$, with $h_2 =
+\item in \slack\ types, at every focus, $\der^{(2)} + h_2^2$, with $h_2 =
   [\sy b^-(c_{(2)}(c_1, c_1))]$ as in Theorem~\ref{thm:no-lift}(4);
 \item in \intv\ and \tgt\ types, at every focus that is not absorbing,
   $\der^{(2)} - h_0$, the series $\der^{(2)}$ without its clause $h_0$;
@@ -2305,7 +2305,7 @@ needs $\sigma \ne l\, m_0$ for every $l \in \mathbb{N}$.
 
 \begin{corollary}[Intuitionistic MELL at every focus]\label{copying:cor-intuitionistic}
 Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential},
-at every focus, no lift of this exponential to \compat, \intv\ or \tgt\
+at every focus, no lift of this exponential to \slack, \intv\ or \tgt\
 types characterises intuitionistic MELL, nor MELL: already ${!!\alpha}
 \vdash \alpha$ has a uniform point that is not the series of a proof. In
 \intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
@@ -2335,7 +2335,7 @@ Theorem~\ref{proofs:thm:rec-wire}) and the focus is neither bounded nor
 absorbing, fall under
 part~(2) because they are not absorbing; the closed wire plays no part.
 
-In \compat\ types, small sequents are characterised, at every focus. The single-point
+In \slack\ types, small sequents are characterised, at every focus. The single-point
 interpretations $A_u := (\{\sy a\}, \eqto{u}, \false)$, by point
 rigidity, force a uniform point $f$ of $\vdash {?\alpha^*}, \alpha$ to
 have $f \circ \pk(u) = u$ for every point $u$ of $\{\sy a\}$, and similar
@@ -2345,7 +2345,7 @@ two atoms, write $\dec_{ij}$ for $\dec(\{\sy a\})$ from $\sy b_i$ to $\sy
 a_j$.
 
 \begin{theorem}[Small sequents]\label{thm:small-sequents}
-Fix a focus, which may accept no scalar, and a lift to \compat\ types.
+Fix a focus, which may accept no scalar, and a lift to \slack\ types.
 For each of the sequents
 \begin{leftdisplay}
 &\text{(i)} \ \vdash {?\alpha^*}, \alpha, &&\text{(ii)} \ \vdash
@@ -2398,7 +2398,7 @@ Take the focus $\Fe$, and any lift.
 \item In each kind, the only uniform point of $\vdash {?\alpha}$ is
   $\emptyconf$.
 \item In each kind, ${?A} \tp {?B}$ has no test, for all types $A$ and
-  $B$. In \compat\ types, the only uniform point of $\vdash {?\alpha} \tp
+  $B$. In \slack\ types, the only uniform point of $\vdash {?\alpha} \tp
   {?\beta}$ is $2 \emptyconf$; in \intv\ and \tgt\ types, every point of
   its object is one.
 \end{enumerate}
@@ -2408,7 +2408,7 @@ $\vdash {?\alpha}$ has the series $\emptyconf$, and every proof of $\vdash
 \end{proposition}
 % status: by hand, proof in the paper
 
-So in \compat\ types at $\Fe$ the uniform points of these two sequents
+So in \slack\ types at $\Fe$ the uniform points of these two sequents
 are the series of their proofs with the nullary mix rule, while plain
 MELL proves neither. In \intv\ and \tgt\ types at $\Fe$, every point
 of the object of $\vdash {?\alpha} \tp {?\beta}$, such as $\zs$, is a
@@ -2438,13 +2438,13 @@ the series of proofs on every point: $\dec(R) + \lambda h^2$, where $R =
 \{\sy a_1, \sy a_2\}$, sends each point of ${!(A \ctp B)}$ where
 $\dec(R)$ does, and $\der^{(2)} + \lambda h_2^2$ each point of ${!!A}$
 where $\der^{(2)}$ does. Does identifying the maps that agree on all points
-restore completeness? Fix a focus and a lift to \compat\ types, and call
+restore completeness? Fix a focus and a lift to \slack\ types, and call
 two maps $f, g \colon A \to B$ \emph{point-equal} when $f \circ u = g
 \circ u$ for every point $u$ of $A$. Comparing outcomes instead, $x \circ
 f \circ u$ with $x \circ g \circ u$ for all tests $x$ of $B$, would say
 nothing at $\Fe$, where all these scalars are $\emptyconf$. One might
 also try to remove the inaccessible codes by restricting ${!A}$ to the
-codes of the packings of points. For a \compat\ type $X$ whose points are
+codes of the packings of points. For a \slack\ type $X$ whose points are
 ground, with the packed symbol $\sy b$ of ${!X}$ and its copy $\sy b'$,
 take a set $K_X$ of ground codes that contains the codes of the literals
 of the packings of the points of $X$. Let $p_X$ be the sum of the wires
@@ -2453,23 +2453,23 @@ $[\sy b^-(\kappa), \sy b'^{\,+}(\kappa)]$, with weight $1$, over $\kappa
 A \to B$. The smallest choice of $K_X$ is the set of these codes.
 
 \begin{proposition}[The point quotient]\label{scope:point-quotient}
-Fix a focus and a lift to \compat\ types.
+Fix a focus and a lift to \slack\ types.
 \begin{enumerate}
-\item Point equality is a congruence for composition, for the \compat\
-  tensor and for the exponential. So the \compat\ types and the classes of
-  point-equal maps form a symmetric monoidal category $\CatC_{\mathrm{pt}}$,
+\item Point equality is a congruence for composition, for the \slack\
+  tensor and for the exponential. So the \slack\ types and the classes of
+  point-equal maps form a symmetric monoidal category $\CatS_{\mathrm{pt}}$,
   \emph{the point quotient}, to which the exponential and its structure
   maps descend, with their equations.
 \item Currying does not descend. For every $\lambda \in (0, \infty)$ and
-  every interpretation of $\alpha$ and $\beta$ by \compat\ types $A$ and
+  every interpretation of $\alpha$ and $\beta$ by \slack\ types $A$ and
   $B$, the maps $\dec(R)$ and $\dec(R) + \lambda h^2$ from ${!(A \ctp
   B)}$ to $A \ctp B$ are point-equal, while their names, the same series
   read as maps from $\cunitp$ to the type of $\vdash {?(\alpha^* \tm
-  \beta^*)}, \alpha \tp \beta$ (Proposition~\ref{prop:compatible-maps}(1)),
+  \beta^*)}, \alpha \tp \beta$ (Proposition~\ref{prop:slack-maps}(1)),
   are not.
 \item Restricting to codes is functorial only with codes that no packing
   of a point of the type uses. For distinct ground terms $t_1, \dots, t_4$, let $A$, $B$ and $C$
-  be the \compat\ types without tests on $\{\sy a_1\}$, $\{\sy a_2\}$ and
+  be the \slack\ types without tests on $\{\sy a_1\}$, $\{\sy a_2\}$ and
   $\{\sy a_3\}$, with the signs $+$, whose points are $[\sy a_1^+(t_1)]$
   and $[\sy a_1^+(t_2)]$; $\zs$ and $[\sy a_2^+(t_4)]$; and $\zs$ and
   $[\sy a_3^+(t_3)]$. Then
@@ -2502,11 +2502,11 @@ that never occur in one point: the predicates of points constrain whole
 series, not single codes.
 
 \begin{remark}[Separated presheaves]\label{scope:separated}
-Currying can be restored over $\CatC_{\mathrm{pt}}$, at the price of the
-tests. The category $\CatC_{\mathrm{pt}}$ is well pointed: a class of maps
+Currying can be restored over $\CatS_{\mathrm{pt}}$, at the price of the
+tests. The category $\CatS_{\mathrm{pt}}$ is well pointed: a class of maps
 $A \to B$ is determined by its composites with the points of $A$, which
 are the maps from $\cunitp$ to $A$. Call a presheaf $P$ on
-$\CatC_{\mathrm{pt}}$ \emph{separated} when, for every type $C$, an element
+$\CatS_{\mathrm{pt}}$ \emph{separated} when, for every type $C$, an element
 of $P(C)$ is determined by its restrictions along the points of $C$. As
 every point of $A \ctp B$ is a sum of points of $A$ and of $B$, every
 element of a Day convolution $P \star Q$ at $\cunitp$ is the image of a
@@ -2517,7 +2517,7 @@ each $P(C)$ by agreement along the points of $C$ is functorial, as $h
 \circ u'$ is a point of $C$ for every map $h \colon C' \to C$ and every
 point $u'$ of $C'$. So by Day's reflection theorem \cite{Day1972} they
 form a symmetric monoidal closed category, into which the Yoneda
-embedding carries $\CatC_{\mathrm{pt}}$ fully faithfully and strong
+embedding carries $\CatS_{\mathrm{pt}}$ fully faithfully and strong
 monoidally. Its function type identifies $\dec(R)$ with $\dec(R) +
 \lambda h^2$, as its elements at $\cunitp$ are classes of point-equal
 maps. The exponential extends to presheaves as a left Kan extension along
@@ -2579,12 +2579,12 @@ So both sides of the last equation send $p$ to $\der^{(2)} \circ p$, and
 they are equal by~(W).
 \end{proof}
 
-The proof uses no condition on coalgebras. In $\CatC_{\mathrm{pt}}$, every
-\compat\ type has both properties.
+The proof uses no condition on coalgebras. In $\CatS_{\mathrm{pt}}$, every
+\slack\ type has both properties.
 
 \begin{corollary}[The point quotient is not faithful]\label{copying:cor-point-quotient}
-Fix a focus and a lift to \compat\ types. In $\CatC_{\mathrm{pt}}$, the
-exponential is idempotent: for every \compat\ type $A$, $\der_{!A} =
+Fix a focus and a lift to \slack\ types. In $\CatS_{\mathrm{pt}}$, the
+exponential is idempotent: for every \slack\ type $A$, $\der_{!A} =
 {!\der_A}$, and $\dig_A$ is an isomorphism with the inverse $\der_{!A}$.
 The quotient identifies the series of distinct proofs: the series
 $\der_{!\{\sy a\}}$ and ${!\der_{\{\sy a\}}}$ of two proofs of
@@ -2595,7 +2595,7 @@ $\alpha$.
 \end{corollary}
 % status: by hand, proof in the paper
 
-The exponential and its equations descend to $\CatC_{\mathrm{pt}}$
+The exponential and its equations descend to $\CatS_{\mathrm{pt}}$
 (Proposition~\ref{scope:point-quotient}(1)), and its unit is $\cunitp$,
 whose maps to a type $X$ are the points of $X$, each its own class. By
 point rigidity, applied to $A$ and to ${!A}$, the points of ${!A}$ and of
@@ -2604,7 +2604,7 @@ ${!!A}$ are packings, and $\pk(u) = {!u} \circ m_I$
 definition of the quotient. The series $\der_{!\{\sy a\}}$ and
 ${!\der_{\{\sy a\}}}$ differ: the first has the clause $[\sy b^-(c_1)]$,
 and every clause of the second has a literal on its target. So the
-interpretation of proofs in $\CatC_{\mathrm{pt}}$ is not faithful: it
+interpretation of proofs in $\CatS_{\mathrm{pt}}$ is not faithful: it
 identifies proofs that the series tell apart. The restriction to codes
 makes the same identifications. Let $A$ be on $(R, \varphi)$, with ground
 points, and take the smallest choice of $K_{!A}$. The codes of the
@@ -2630,12 +2630,12 @@ formulas, read as their tensor, and a positive formula $C$; it stands for
 the sequent $\vdash \Gamma^*, C$ of intuitionistic MELL. A \emph{uniform
 map} of $\Gamma \vdash C$ is a uniform point of $\vdash \Gamma^*, C$, that
 is, a series that is a map $\Gamma \to C$ in every interpretation
-(Proposition~\ref{prop:compatible-maps}(1)). The point quotient
+(Proposition~\ref{prop:slack-maps}(1)). The point quotient
 \emph{characterises} $\Gamma \vdash C$ when every uniform map is
 point-equal, in every interpretation, to the series of a proof. On points,
 a uniform map acts by a choice: each atom of $C$ takes its point from an
 atom of $\Gamma$, and the proofs are the choices that derelictions can
-reach. In this subsection we fix a focus and a lift to \compat\ types.
+reach. In this subsection we fix a focus and a lift to \slack\ types.
 
 \begin{definition}[Positive sequents and selections]\label{copying:def-positive}
 Let $\Gamma \vdash C$ be a positive sequent.
@@ -2714,7 +2714,7 @@ $x$, and $m$.
 \begin{lemma}[Uniform maps select]\label{copying:lem-selection}
 Let $\Gamma \vdash C$ be a positive sequent, and $f \colon \Gamma \to C$ a
 morphism of $\Kar(\Prog)$ between their objects that sends points to
-points in every interpretation by \compat\ types without tests. Then
+points in every interpretation by \slack\ types without tests. Then
 exactly one selection $\chi$ has
 \[
   f \circ \Gamma[u] = C[u \circ \chi] \qquad \text{for every family } u.
@@ -2872,7 +2872,7 @@ $\Gamma$, in every interpretation.
 Mixed boxes are where extraction enters. The extraction $\mathrm{ex}$
 defined before Proposition~\ref{copying:prop-closed-lift} is a series that
 depends only on the objects. We say that a lift \emph{has extraction maps}
-when, for all \compat\ types $X$ and $Y$ on the objects of positive
+when, for all \slack\ types $X$ and $Y$ on the objects of positive
 formulas, $\mathrm{ex}$ is a map ${!(X \ctp {!Y})} \to {!Y}$. The lift of
 Theorem~\ref{thm:exponential-types} has them
 (Proposition~\ref{copying:prop-closed-lift}(1)), and at the empty focus
@@ -2969,7 +2969,7 @@ extraction fills the others. Below the cone lift, no class lacks access.
 
 \begin{theorem}[Positive sequents below the cone lift]\label{copying:thm-positive-below-cone}
 Fix a focus that accepts $\emptyconf$, and a lift with $T_C \le
-T^{\mathrm{cone}}_C$ for every \compat\ type $C$, such as the least lift
+T^{\mathrm{cone}}_C$ for every \slack\ type $C$, such as the least lift
 (Theorem~\ref{copying:thm-cone-lift}). Then the selection of every uniform
 map of a positive sequent has access. So sending a uniform map to its
 selection gives a bijection from its classes, up to point equality in
@@ -3013,24 +3013,24 @@ Extraction also decides whether the quotient splits the exponential of a
 tensor.
 
 \begin{proposition}[The point quotient is not complete]\label{copying:prop-not-complete}
-Fix a focus and a lift to \compat\ types.
+Fix a focus and a lift to \slack\ types.
 \begin{enumerate}
 \item The sequent $\vdash {!({?(\alpha^* \tm \beta^*)} \tm (\alpha \tp
   \beta))}$ of intuitionistic MELL has the uniform points $\pk(\dec(R) +
   \lambda h^2)$, $\lambda \in [0, \infty)$, with $R$ and $h$ as in
   Theorem~\ref{thm:no-lift}(3). They are pairwise distinct, also in
-  $\CatC_{\mathrm{pt}}$, while every proof of the sequent has the series
+  $\CatS_{\mathrm{pt}}$, while every proof of the sequent has the series
   $\pk(\dec(R))$. Likewise, $\vdash {!({??\alpha^*} \tm \alpha)}$ has the
   uniform points $\pk(\der^{(2)} + \lambda h_2^2)$, with $\der^{(2)}$ and
   $h_2$ as in Theorem~\ref{thm:no-lift}(4), and its proofs in MELL, with
   or without the nullary mix rule, have the series $\pk(\der^{(2)} + k
   [\sy b^-(c_1)])$, $k \in \mathbb{N}$.
-\item For \compat\ types $X$ and $Y$, the map
+\item For \slack\ types $X$ and $Y$, the map
   \begin{leftdisplay}
   &\mathrm{back} := m \circ (\mathrm{id}_{!X} \otimes \dig_Y) \colon {!X}
     \ctp {!Y} \to {!(X \ctp {!Y})}
   \end{leftdisplay}
-  is an isomorphism in $\CatC_{\mathrm{pt}}$ if and only if some map $f
+  is an isomorphism in $\CatS_{\mathrm{pt}}$ if and only if some map $f
   \colon {!(X \ctp {!Y})} \to {!Y}$ acts on points as the extraction, $f
   \circ \pk(u + \pk(v)) = \pk(v)$ for all points $u$ of $X$ and $v$ of
   $Y$; the inverse is then $\mathrm{forth} := \bigl({!(\mathrm{id}_X
@@ -3044,11 +3044,11 @@ Fix a focus and a lift to \compat\ types.
   \circ \mathrm{ex}$ of the positive sequent ${!(\alpha \tp {!\alpha})}
   \vdash \alpha$ is point-equal to the series of no proof in MELL, with or
   without the nullary mix rule, when $\alpha$ is interpreted by the
-  \compat\ type without tests on $\{\sy a\}$, with the sign $+$, whose
+  \slack\ type without tests on $\{\sy a\}$, with the sign $+$, whose
   points are $\zs$ and $[\sy a^+(\nil)]$.
-\item The separated presheaves over $\CatC_{\mathrm{pt}}$, which interpret
+\item The separated presheaves over $\CatS_{\mathrm{pt}}$, which interpret
   positive formulas by representable presheaves, characterise a positive
-  sequent if and only if $\CatC_{\mathrm{pt}}$ does.
+  sequent if and only if $\CatS_{\mathrm{pt}}$ does.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -3060,7 +3060,7 @@ packing is injective (Lemma~\ref{lem:packing}). Their points are maps
 from $\cunitp$, which the quotient does not identify. In~(2), both
 composites fix every point: $\mathrm{forth}$ sends $\pk(u + \pk(v))$ to
 $\pk(u) + \pk(v)$, and $\mathrm{back}$ sends it back; conversely, if
-$\mathrm{back}$ has an inverse $g$ in $\CatC_{\mathrm{pt}}$, then $(\weak_X
+$\mathrm{back}$ has an inverse $g$ in $\CatS_{\mathrm{pt}}$, then $(\weak_X
 \otimes \mathrm{id}_{!Y}) \circ g$ acts as the extraction. A proof of the
 last sequent would give one of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$,
 by a weakening of ${!\alpha}$, against
@@ -3070,7 +3070,7 @@ so on the points $\pk(u + \pk(v))$ it acts as $u$, while $\der \circ
 \mathrm{ex}$ acts as $v$; the point with $u = \zs$ and $v = [\sy
 a^+(\nil)]$ tells them apart, in this single interpretation. In~(4), the
 Yoneda embedding is full and faithful, preserves the tensor, and carries
-the exponential of $\CatC_{\mathrm{pt}}$ to its extension, so the same
+the exponential of $\CatS_{\mathrm{pt}}$ to its extension, so the same
 maps compare there (Appendix~\ref{copying:app-not-complete}). We do not
 claim that the isomorphisms of~(2) are natural.
 
@@ -3083,7 +3083,7 @@ which include that of Theorem~\ref{thm:exponential-types} and every lift
 at the empty focus, it characterises exactly those whose balanced
 selections have access (Theorem~\ref{copying:thm-positive-classes}), and
 neither it nor the separated presheaves over it are complete on positive
-sequents. Point equality is undecidable at fixed types: for \compat\ types
+sequents. Point equality is undecidable at fixed types: for \slack\ types
 on fixed interfaces, point equality of finite programmes with weights $1$,
 in one set of maps, is co-r.e.-hard (\compIV, Theorem ``Undecidable point
 equality''). What stays open is listed in Section~\ref{sec:open}.
@@ -3094,12 +3094,12 @@ points of the hypothesis is compared. For a formula $E$ and an atom
 $\gamma$, write ${!E} \multimap \gamma$ for ${?E^*} \tm \gamma$, so that a
 sequent $\Gamma, {!E} \multimap \gamma \vdash \gamma$ stands for $\vdash
 \Gamma^*, {!E} \tp \gamma^*, \gamma$; by
-Proposition~\ref{prop:compatible-maps}(1), the points of the type of
+Proposition~\ref{prop:slack-maps}(1), the points of the type of
 ${!E} \multimap \gamma$ are the maps from the type of ${!E}$ to that of
 $\gamma$.
 
 \begin{theorem}[Hypotheses with an atomic conclusion]\label{copying:thm-fresh-conclusion}
-Fix a focus and a lift to \compat\ types. Let $\Gamma$ be a list of
+Fix a focus and a lift to \slack\ types. Let $\Gamma$ be a list of
 formulas, $E$ a formula with the object $(Q, \varphi_E)$, so that ${!E}$
 has the object $(\{\sy b\}, \hat\varphi_E)$, and $\gamma$ an atom, with
 the symbol $\sy s$, that occurs in neither; let $H := {!E} \multimap
@@ -3108,7 +3108,7 @@ renamed to $\sy s$, and $r$ the renaming of $\sy s$ to $\sy b$. For a
 series $q$ from $\Gamma$ to ${!E}$, let $f_q := \mathrm{ev} \circ
 (\mathrm{id}_H \otimes q)$, with the evaluation $\mathrm{ev} \colon H \ctp
 {!E} \to \gamma$ of the $*$-autonomous structure
-(Proposition~\ref{prop:compatible-maps}(4)); for a series $f$ from
+(Proposition~\ref{prop:slack-maps}(4)); for a series $f$ from
 $\Gamma$ and $H$ to $\gamma$, let $g_f := \hat\varphi_E \circ r(f \circ
 (\mathrm{id} \otimes \rho))$. So $f_q \circ (w + \phi) = \phi \circ (q
 \circ w)$ and $g_f \circ w = \hat\varphi_E \circ r(f \circ (w + \rho))$.
@@ -3161,7 +3161,7 @@ whose points are the $(\mu \phi + \epsilon \rho) \circ \pk(e)$, for the
 finitely many points $e$ of $E$ in a finite interpretation, and the
 identity theorem for power series forces $f$ to be linear in $\phi$ and
 $\rho$ (Appendix~\ref{copying:app-fresh-conclusion}). For a lift with
-extraction maps, the separated presheaves over $\CatC_{\mathrm{pt}}$ do not
+extraction maps, the separated presheaves over $\CatS_{\mathrm{pt}}$ do not
 characterise intuitionistic MELL, already on ${!(\alpha \tp {!\alpha})}
 \vdash \alpha$ (Proposition~\ref{copying:prop-not-complete}(3)
 and~(4)). For the other lifts it is open whether they do; their function
@@ -3173,18 +3173,18 @@ point of ${!E}$ a uniform map chooses, as the unit has a single point; what
 remains is whether a uniform map exists. For this question we add the
 units to MELL: a formula $1$, with the dual $1^*$, and the rules that
 prove $\vdash 1$ and, from $\vdash \Delta$, $\vdash \Delta, 1^*$. In
-\compat\ types, $1$ stands for $\cunitp$ and $1^*$ for $\cunitm$, the unit
+\slack\ types, $1$ stands for $\cunitp$ and $1^*$ for $\cunitm$, the unit
 of the $*$-autonomous structure and its dual
-(Proposition~\ref{prop:compatible-maps}(4)), so the proof of
+(Proposition~\ref{prop:slack-maps}(4)), so the proof of
 Theorem~\ref{thm:mell-sound}(1) applies unchanged: the series of every
 proof of MELL with units is a uniform point of its sequent, and the proof
 of $\vdash 1$ has the series $\zs$. Write ${!E} \multimap 1 := {?E^*} \tm
-1$. By Proposition~\ref{prop:compatible-maps}(1), its points are the maps
+1$. By Proposition~\ref{prop:slack-maps}(1), its points are the maps
 from ${!E}$ to the unit: they send every point of ${!E}$ to $\zs$, and they
 pull the accepted scalars back to tests of ${!E}$.
 
 \begin{lemma}[Hypotheses with the unit as conclusion]\label{copying:lem-unit-conclusion}
-Fix a focus, a lift to \compat\ types and an interpretation. Let $\Gamma$
+Fix a focus, a lift to \slack\ types and an interpretation. Let $\Gamma$
 be a list of formulas, $E$ a formula with the object $(Q, \varphi_E)$, so
 that ${!E}$ has the object $(\{\sy b\}, \hat\varphi_E)$, and $H := {!E}
 \multimap 1$.
@@ -3214,7 +3214,7 @@ left side is $\lfree(f \circ w)$. For an accepted scalar $s$, the test $s
 \circ f = f + s$ of $\Gamma \ctp H$ is a map from $\Gamma$ to $H^*$
 (Definition~\ref{def:tensors}), so $f \circ w + s$ is a test of $H$, that
 is, a sum $p + s'$ of a point $p$ of ${!E}$ and an accepted scalar $s'$
-(Proposition~\ref{prop:compatible-maps}(1)). The points of ${!E}$ are
+(Proposition~\ref{prop:slack-maps}(1)). The points of ${!E}$ are
 packings (Theorem~\ref{thm:point-rigidity}), with a literal in each
 clause; comparing the clauses without literals gives $s = s'$, and then $f
 \circ w = p$. Read as a map from $H$ to $\Gamma^*$, the same test gives the
@@ -3222,7 +3222,7 @@ test $\phi \circ (f + s) = \phi \circ f + s$ of $\Gamma$.
 \end{proof}
 
 \begin{theorem}[The unit as conclusion]\label{copying:thm-unit-conclusion}
-Fix a focus that accepts some scalar, and a lift to \compat\ types. Let
+Fix a focus that accepts some scalar, and a lift to \slack\ types. Let
 $\Gamma$ and $E$ be positive, and $H := {!E} \multimap 1$.
 \begin{enumerate}
 \item Any two uniform maps of $\Gamma, H \vdash 1$ are point-equal in
@@ -3231,7 +3231,7 @@ $\Gamma$ and $E$ be positive, and $H := {!E} \multimap 1$.
   uniform map.
 \item If no box of $\Gamma$ is mixed, then $\Gamma, H \vdash 1$ has a
   uniform map only if $\Gamma \vdash {!E}$ has a proof in MELL.
-\item If $T_C \le T^{\mathrm{cone}}_C$ for every \compat\ type $C$, then
+\item If $T_C \le T^{\mathrm{cone}}_C$ for every \slack\ type $C$, then
   likewise $\Gamma, H \vdash 1$ has a uniform map only if $\Gamma \vdash
   {!E}$ has a proof in MELL.
 \item Let $\Gamma := {!(\alpha \tp {!\beta})}$ and $E := \beta$. If the
@@ -3272,7 +3272,7 @@ points of $H$. Instead, interpret every atom by
   A^\foc_0 := (\{\sy a\}, \eqto{\zs}, \eqto{x} + \foc), \qquad x := [\sy
   a^-(\nil)],
 \]
-a \compat\ type as $(x + s) \circ \zs = s$ for every accepted scalar $s$,
+a \slack\ type as $(x + s) \circ \zs = s$ for every accepted scalar $s$,
 in which every positive formula has the single point $\zs$. Let $z_D$ be
 $x$ at a leaf and the sum $z_{D_1} + z_{D_2}$ at $D_1 \tp D_2$, and at a
 box ${!D}$ let $z_{!D}$ be $z_D \circ \der$ if the box contains $j$, and
@@ -3310,14 +3310,14 @@ map chooses, or ignore it. When the conclusion shares its atom, the points
 of the hypotheses act on its points, and interpretations without tests
 whose points form orbits of this action pin every uniform map to a fixed
 composite of the hypotheses. In this subsection we fix a focus and a lift
-to \compat\ types, and an atom $\alpha$ on $\{\sy a\}$, with the packed
+to \slack\ types, and an atom $\alpha$ on $\{\sy a\}$, with the packed
 symbol $\sy b$ of ${!\alpha}$ and $\symm := \symm(\{\sy a\})$.
 
 Call a series $\phi$ from $\{\sy b\}$ to $\{\sy a\}$ with $\phi \circ \symm
 = \phi$ an \emph{action}: a morphism of $\Kar(\Prog)$ from the object of
 ${!\alpha}$ to that of $\alpha$. In every interpretation, the points of
 ${!\alpha} \multimap \alpha$ are actions
-(Proposition~\ref{prop:compatible-maps}(1)). For an action $\phi$ and a
+(Proposition~\ref{prop:slack-maps}(1)). For an action $\phi$ and a
 series $v$ on $\{\sy a\}$, let
 \[
   \mathrm{ap}_\phi(v) := \phi \circ \pk(v),
@@ -3517,7 +3517,7 @@ for all $f \in \Prog(S, R)$ and $g \in \Kc(Q, S)$.
 \item In each kind, $\iota$ gives a bijection between the lifts of
   ${!^\flat}$ and those of $!$: ${!^\flat A}$ is the type on
   ${!^\flat\Psi}$ that makes $\iota$ an isomorphism ${!^\flat A} \to
-  {!A}$; for \compat\ types, its points are the $\iota^{-1} \circ p$ and
+  {!A}$; for \slack\ types, its points are the $\iota^{-1} \circ p$ and
   its tests the $x \circ \iota$, for the points $p$ and the tests $x$ of
   ${!A}$.
 \end{enumerate}
@@ -3859,7 +3859,7 @@ and $B = (\Phi, V, Y)$ on objects of $\Kar(\Cfg)$, let
 &A \oplus B := \bigl(\Psi \oplus \Phi,\ (\iota_1 \circ U) \orp (\iota_2
   \circ V),\ X \times Y\bigr)
 \end{leftdisplay}
-for \compat\ types, and replace the predicate built with ``or'' by its
+for \slack\ types, and replace the predicate built with ``or'' by its
 closure for \intv\ and \tgt\ types.
 \begin{enumerate}
 \item In each of the three kinds, $A \with B$ is a product of $A$ and $B$,
@@ -3917,7 +3917,7 @@ determines its exponent, and $e^s$ has finite weights only if $s$ has.
 So, for a point $u$ and a test $x$ of an
 interface $R$, $\foc((u + x)_R)$ holds exactly when $\tilde\foc(e^x \circ
 e^u)$ does, as $e^x \circ e^u = e^{(u + x)_R}$; and the exponential
-carries a \compat\ type $(R, U, X)$ at $\foc$ to the \compat\ type $(R,
+carries a \slack\ type $(R, U, X)$ at $\foc$ to the \slack\ type $(R,
 e^U, e^X)$ at $\tilde\foc$, where $e^U$ is satisfied by the $e^u$ with
 $U(u)$, and the maps of the one to maps of the other. Every $\tilde\foc$
 but $\widetilde{\Ffin}$ rejects $\zs$, so there the additives of \tgt\ types
@@ -4163,11 +4163,11 @@ cofree commutative comonoid; nor is it the only linear exponential
 comonad on $\Kar(\Prog)$, but among those whose comonoids are those of
 the series with one output it is the terminal one, and each of them comes,
 as a comonad, from a comonad on the series with one output. MELL is sound in all three kinds, and its small
-sequents are characterised in \compat\ types. But at a focus that
+sequents are characterised in \slack\ types. But at a focus that
 accepts some scalar, no lift of this exponential characterises
 MELL, in any kind, as every accepted scalar is a uniform point of $\vdash
 {?\alpha}$, and at the five foci none characterises MELL with the
-nullary mix rule. In \compat\ types none characterises MELL at $\Fe$
+nullary mix rule. In \slack\ types none characterises MELL at $\Fe$
 even on a provable sequent, nor its intuitionistic fragment at any
 focus: the points of ${!A}$
 are rigid, outcomes along packings are multiplicative, and tests must

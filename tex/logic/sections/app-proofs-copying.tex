@@ -75,41 +75,41 @@ in $\Kar(\Prog)$.
   tests as relabellings, as those of $\Prog$ do.
 \end{itemize}
 So the definitions of Section~\ref{sec:types} give the categories
-$\CatC(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and $\CatT(\Kar(\Prog))$, and
+$\CatS(\Kar(\Prog))$, $\CatI(\Kar(\Prog))$ and $\CatT(\Kar(\Prog))$, and
 Theorem~\ref{thm:interval-formulas}(3) makes the last two
-$*$-autonomous, with the structure maps of $\Kar(\Prog)$. For \compat\
+$*$-autonomous, with the structure maps of $\Kar(\Prog)$. For \slack\
 types, over $\Prog$ or over $\Kar(\Prog)$, the points of both bracketings
 of $A \ctp B \ctp C$ are the sums $u + v + w$, and their tests agree by
-currying (Proposition~\ref{prop:compatible-maps}(2), with $C^*$ for $C$),
-as $B^* \ctm C^* = (B \ctp C)^*$; the tests $\CatC(A, B^*)$ of $A \ctp B$
+currying (Proposition~\ref{prop:slack-maps}(2), with $C^*$ for $C$),
+as $B^* \ctm C^* = (B \ctp C)^*$; the tests $\CatS(A, B^*)$ of $A \ctp B$
 are symmetric in $A$ and $B$; and the unit law is
-Proposition~\ref{prop:compatible-maps}(3). For maps $f \colon A \to A'$
+Proposition~\ref{prop:slack-maps}(3). For maps $f \colon A \to A'$
 and $g \colon B \to B'$, $f + g$ is a map $A \ctp B \to A' \ctp B'$:
 $(f + g) \circ (u + v) = f \circ u + g \circ v$, and, by staging, a test
 $z$ of $A' \ctp B'$ meets $f + g$ and a point $u$ of $A$ in the test $(z
 \circ (f \circ u)) \circ g$ of $B$, and likewise for a point of $B$. So
-the structure maps of $\Prog$ and of $\Kar(\Prog)$ make the \compat\ types
+the structure maps of $\Prog$ and of $\Kar(\Prog)$ make the \slack\ types
 symmetric monoidal, and currying makes them closed.
 
 They are $*$-autonomous, with the dualising type $\cunitm = (I, \foc,
-\eqto{\zs})$. For a \compat\ type $A = (\Psi, U, X)$, a map $A \to
+\eqto{\zs})$. For a \slack\ type $A = (\Psi, U, X)$, a map $A \to
 \cunitm$ is a test $x$ of $\Psi$ with $x \circ U \le \foc$ and $X(\zs
 \circ x)$, that is, $X(x)$, as $\zs \circ x = x$; as $X \le \pol(U)$,
-these are the tests $X$. By Proposition~\ref{prop:compatible-maps}(1),
+these are the tests $X$. By Proposition~\ref{prop:slack-maps}(1),
 the type $A^* \ctm \cunitm$ of these maps has the points $X$ and the
 tests $U + \eqto{\zs} = U$, so it is $A^* = (\Psi^*, X, U)$, and the
 canonical map from $A$ to $(A^* \ctm \cunitm)^* \ctm \cunitm = A$ is the
 identity. By~(1), the types of each kind on interfaces, with their tensor
-products, duals and units, are those of $\CatC$, $\CatI$ and $\CatT$.
+products, duals and units, are those of $\CatS$, $\CatI$ and $\CatT$.
 
-(3) Let $\Psi = (R, \varphi)$. Every \compat\ type has the form $(\Psi,
-U, X)$ with $U \le \pol(X)$, so $\mathrm{L}(\Psi)$ and $\mathrm{G}(\Psi)$ are \compat\
+(3) Let $\Psi = (R, \varphi)$. Every \slack\ type has the form $(\Psi,
+U, X)$ with $U \le \pol(X)$, so $\mathrm{L}(\Psi)$ and $\mathrm{G}(\Psi)$ are \slack\
 types. A map $\mathrm{L}(\Psi) \to B$, for $B = (\Psi', V, Y)$, is a morphism $f
 \colon \Psi \to \Psi'$ that sends the points satisfying $\false$ into $V$
 and the tests satisfying $Y$ to tests satisfying $\true$: every morphism
 is one. Dually, every morphism $\Psi' \to \Psi$ is a map $B \to
-\mathrm{G}(\Psi)$. So $\Kar(\Prog)(\Psi, \mathrm{U}B) = \CatC(\mathrm{L}\Psi, B)$ and
-$\Kar(\Prog)(\mathrm{U}B, \Psi) = \CatC(B, \mathrm{G}\Psi)$, naturally, with the identities
+\mathrm{G}(\Psi)$. So $\Kar(\Prog)(\Psi, \mathrm{U}B) = \CatS(\mathrm{L}\Psi, B)$ and
+$\Kar(\Prog)(\mathrm{U}B, \Psi) = \CatS(B, \mathrm{G}\Psi)$, naturally, with the identities
 of $\Kar(\Prog)$ as units and counits: $\mathrm{L} \dashv \mathrm{U} \dashv \mathrm{G}$.
 
 For \intv\ and \tgt\ types the same computation applies once $\mathrm{L}(\Psi)$
@@ -142,7 +142,7 @@ V$ holds vacuously, and $V$ is closed, so $f \circ \cl(\false) \le V$ by
 Lemma~\ref{lem:transfer}; the test condition $Y \circ f \le \true$ always
 holds. So every morphism $\Psi \to \Psi'$ is a map $\mathrm{L}'(\Psi) \to B$, and
 dually every morphism $\Psi' \to \Psi$ is a map $B \to \mathrm{G}'(\Psi)$, as the
-tests $Y$ of $B$ are closed. As for \compat\ types, $\mathrm{L}' \dashv \mathrm{U} \dashv
+tests $Y$ of $B$ are closed. As for \slack\ types, $\mathrm{L}' \dashv \mathrm{U} \dashv
 \mathrm{G}'$ on \intv\ types, and on \tgt\ types, which form a full subcategory
 containing $\mathrm{L}'(\Psi)$ and $\mathrm{G}'(\Psi)$, with the identities of $\Kar(\Prog)$ as
 units and counits. If the focus rejects $s_\infty$, then $\cl(\false) = \false$
@@ -210,7 +210,7 @@ s = \zs$, and as weights are nonnegative, $x \circ r = x' \circ r =
 
 (2) By Lemma~\ref{lem:karoubi}(3), and by Theorem~\ref{thm:adjoints}
 over $\Prog$, the forgetful functor $\mathrm{U}$ has a left adjoint, $\mathrm{L}$ on
-\compat\ types and $\mathrm{L}'$ on \intv\ and \tgt\ types, at every focus. So it
+\slack\ types and $\mathrm{L}'$ on \intv\ and \tgt\ types, at every focus. So it
 carries limits to limits: a terminal type $T$ to a terminal object $UT$
 of $\Prog$ or of $\Kar(\Prog)$, and a product of types $A$ and $B$, with
 its projections, to a product of $\mathrm{U}A$ and $\mathrm{U}B$. Over $\Prog$ both
@@ -718,7 +718,7 @@ of $\mathrm{id}_S$ have one. \qed
 By Lemma~\ref{lem:packing}(4) and~(1), $\hat\varphi \circ \pk_R(u) =
 \pk_R(u)$ for every point $u$ of $(R, \varphi)$, so $\pk_R(u)$ is a point
 of ${!(R, \varphi)}$, and ${!A}$ is a type of the kind: \tgt\ in the
-first case, and \compat\ in the second, as $\pk_R(U) \le
+first case, and \slack\ in the second, as $\pk_R(U) \le
 \pol(\pol(\pk_R(U)))$.
 
 \emph{Maps out of generated types.} For \tgt\ and \intv\ types, by
@@ -726,9 +726,9 @@ transfer (Lemma~\ref{lem:transfer}) and
 Theorem~\ref{thm:interval-formulas}(2), a morphism $f$ is a map from a
 \tgt\ type $\ival{\cl(W)}{\cl(W)}$ to an \intv\ type $\ival{V}{V'}$ as
 soon as $f \circ W \le V$: then $f \circ \cl(W) \le V \le V'$, as $V$ is
-closed. For \compat\ types, call a type \emph{generated by its points}
+closed. For \slack\ types, call a type \emph{generated by its points}
 when its tests are all the tests that pass its points, $(\Psi, P,
-\pol(P))$. A morphism $f$ from such a type to a \compat\ type $(\Psi',
+\pol(P))$. A morphism $f$ from such a type to a \slack\ type $(\Psi',
 V, Y)$ is a map as soon as $f \circ P \le V$: a test $y$ with $Y(y)$
 then meets each point $f \circ p$ in an accepted scalar, as $V \le
 \pol(Y)$, so $y \circ f$ passes every point of $P$.
@@ -741,9 +741,9 @@ $A \tp A_2$, for $A_2 = \ival{V}{V'}$ on $(S, \psi)$, are $\cl(U + V)$
 $\cl(\cl(\pk_R(U)) + \cl(\pk_S(V))) = \cl(\pk_R(U) + \pk_S(V))$; it is
 \tgt, as both factors are. The points $\pol(\foc) = \cl\eqto{\zs}$ of
 $\unitp$ are generated by $\zs$ (Proposition~\ref{prop:lattice}(2)). For
-\compat\ types, ${!A}$ is generated by its points $\pk_R(U)$, and so is
+\slack\ types, ${!A}$ is generated by its points $\pk_R(U)$, and so is
 ${!A} \ctp {!A_2}$, with the points $\pk_R(U) + \pk_S(V)$: by staging, a
-test $z$ satisfies $\CatC({!A}, ({!A_2})^*)$ exactly when it passes every
+test $z$ satisfies $\CatS({!A}, ({!A_2})^*)$ exactly when it passes every
 sum $\pk_R(u) + \pk_S(v)$. And $\cunitp = (I, \eqto{\zs}, \foc)$ is
 generated by its point $\zs$, as $\pol\eqto{\zs} = \foc$.
 
@@ -1199,7 +1199,7 @@ Lemma~\ref{lem:karoubi}(3), and by Theorem~\ref{thm:adjoints} over
 $\Prog$, $\mathrm{L}(\Psi)$ is a type of the kind for every object $\Psi$, at
 every focus, and every morphism out of $\mathrm{L}(\Psi)$ is a map to every type
 of the kind on its target. The tensor of the kind gives $\mathrm{L}(\Psi) \otimes
-\mathrm{L}(\Psi') = \mathrm{L}(\Psi \otimes \Psi')$. For \compat\ types, the points of
+\mathrm{L}(\Psi') = \mathrm{L}(\Psi \otimes \Psi')$. For \slack\ types, the points of
 $\mathrm{L}(\Psi) \ctp \mathrm{L}(\Psi')$ are $\false + \false = \false$, and its tests are
 the maps $\mathrm{L}(\Psi) \to \mathrm{L}(\Psi')^* = \mathrm{G}(\Psi'^*)$, which are all the tests.
 For \intv\ types, the tests of $\mathrm{L}'(\Psi) \tp \mathrm{L}'(\Psi')$ are those of
@@ -1342,7 +1342,7 @@ and $z := x' \cdot y''$. As in~(1), $z \circ (\hat\varphi \otimes
 so $z$ is a test of ${!A} \ctp {!A}$, and $z \circ \dup = x \cdot y$
 satisfies $T_A$.
 
-Let $f$ and $g$ be maps ${!B} \to {?C}$, for \compat\ types $B$ on
+Let $f$ and $g$ be maps ${!B} \to {?C}$, for \slack\ types $B$ on
 $\Psi_B$ and $C$ on $\Psi_C$. The object of ${?C}$ is the dual of
 ${!(\Psi_C^*)}$, with the same idempotent, read from the target copy of
 its packed symbol to the source copy. Each clause of the idempotent of
@@ -1532,7 +1532,7 @@ accepts a scalar $s$, it has $s + [\sy b^-(c_1)]$, which has a clause with
 one literal (Example~\ref{copying:ex-generated}).
 
 (3) $x \circ u = \emptyconf$ is accepted at the five foci, so $A_1$ is a
-\compat\ type, and as $x$ is its only test, the cone at $u$ consists of
+\slack\ type, and as $x$ is its only test, the cone at $u$ consists of
 the maps $\delta \mapsto \lambda \, \partial(x; u, \delta)$, with $\lambda$
 in $[0, \infty]$, or in $\mathbb{N} \cup \{\infty\}$ for $T^{\mathbb{N}}$;
 and $\partial(x; u, u) = \emptyconf$. The test $t$ meets $\pk(u)$ in
@@ -2060,9 +2060,9 @@ the empty sequent is a point of $\unitm$, so $\foc(m_0)$; and every
 accepted scalar, a uniform point of $\vdash {?\alpha}$, is the series of
 a proof of it, so it is $m_0$.
 
-(2) Let $\alpha$ be interpreted by a \compat\ type $A$ with the points $U$
+(2) Let $\alpha$ be interpreted by a \slack\ type $A$ with the points $U$
 and the tests $X$, so that $A^*$ has the points $X$. By
-Proposition~\ref{prop:compatible-maps}(1), the points of the type of
+Proposition~\ref{prop:slack-maps}(1), the points of the type of
 $\vdash {?\alpha}, {?\alpha^*}$ are the maps ${!(A^*)} \to {?(A^*)}$,
 where ${?(A^*)} = ({!A})^*$.
 
@@ -2154,11 +2154,11 @@ $\emptyconf$ is $\frac12 (s(\emptyconf) + s(\emptyconf)^2)$, it is
 $\emptyconf$ when $s$ is, and at $\Fset$, where $s = \mu \emptyconf$ with
 $\mu \in (0, \infty]$, it is $\frac12 (\mu + \mu^2) \emptyconf$.
 
-(3) Let $\alpha$ and $\beta$ be interpreted by \compat\ types $A$ and $B$
+(3) Let $\alpha$ and $\beta$ be interpreted by \slack\ types $A$ and $B$
 on $\{\sy a_1\}$ and $\{\sy a_2\}$, with the points $U$ and $V$, and let
 $D := A \ctp B$, on $R := \{\sy a_1, \sy a_2\}$, whose points are the sums
 $u + v$ with $U(u)$ and $V(v)$. By
-Proposition~\ref{prop:compatible-maps}(1), the points of the type of the
+Proposition~\ref{prop:slack-maps}(1), the points of the type of the
 sequent are the maps ${!D} \to D$. Let $f_\lambda := \dec(R) + \lambda
 h^2$.
 
@@ -2207,9 +2207,9 @@ series is that of a dereliction followed by the identity of $\alpha \tp
 \beta$, that is $\der = \dec(R)$. With the first paragraph, every proof
 has this series.
 
-(4) Let $\alpha$ be interpreted by a \compat\ type $A$ on $\{\sy a\}$,
+(4) Let $\alpha$ be interpreted by a \slack\ type $A$ on $\{\sy a\}$,
 and let $(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$. By
-Proposition~\ref{prop:compatible-maps}(1), the points of the type of
+Proposition~\ref{prop:slack-maps}(1), the points of the type of
 $\vdash {??\alpha^*}, \alpha$ are the maps ${!!A} \to A$, and those of
 $\vdash {??\alpha^*}, {!\alpha}$ the maps ${!!A} \to {!A}$. Let $g$ be
 one of $\der^{(2)}$, $\der_{!\{\sy a\}}$ and ${!\der_{\{\sy a\}}}$, the
@@ -2278,7 +2278,7 @@ the classes of these interactions have the total weight $(N - 1)! \,
 (u(E) \, x(E'))^N$, as $\sum 1/|\Aut \Gamma|$ over the orbits is the
 number of triples divided by the order of the group, and the sum over $N$
 diverges. At $\Ffin$, $\Fone$ and $\Fe$, which reject the scalars of
-infinite augmentation, no \compat\ type has such a pair.
+infinite augmentation, no \slack\ type has such a pair.
 
 \emph{The extra clause.} The test $y_i$ is fixed by
 $\symm(\{\sy a\})$, whose clauses of size $3$ send it to itself with the
@@ -2307,7 +2307,7 @@ $\pk(u) \circ (d + \lambda y_1^2 y_2^2) = \pk(u) \circ d + \lambda
 \sigma_u^2 y_1^2$.
 
 \emph{Not on points.} Let $A := (\{\sy a\}, \false, \eqto{x})$, a
-\compat\ type at every focus, so that ${!(A^*)}$ has the one point
+\slack\ type at every focus, so that ${!(A^*)}$ has the one point
 $\pk(x)$. For $x := [\sy a^-(\nil)]$, $\tau_x = \zs$, and $(d + \lambda y_1^2
 y_2^2) \circ \pk(x) = d \circ \pk(x) = (\der_A)^* \circ x$ is the sum of
 the clauses $[\sy b_2^-(c_{(n)}(\nil, \dots, \nil))]$, $n \ge 0$, each
@@ -2404,13 +2404,13 @@ or without the nullary mix rule, and by cut elimination no proof.
 
 \emph{A uniform point.} The object of an atom is an interface, whose
 identity has clauses with one input and one output. So, at every
-interpretation of $\alpha$ and $\beta$ by \compat\ types $A$ and $B$,
+interpretation of $\alpha$ and $\beta$ by \slack\ types $A$ and $B$,
 $\mathrm{ex}$ is a map ${!(A \ctp {!B})} \to {!B}$ by~(1), that is, a
 point of the type of the sequent
-(Proposition~\ref{prop:compatible-maps}(1)). Each of its clauses has a
+(Proposition~\ref{prop:slack-maps}(1)). Each of its clauses has a
 literal on $\sy b$.
 
-(3) Let $\alpha$ be interpreted by a \compat\ type $A$ on $\{\sy a\}$,
+(3) Let $\alpha$ be interpreted by a \slack\ type $A$ on $\{\sy a\}$,
 let $\sy b_1$ be the packed symbol of ${!A}$, and $g_\lambda := \lambda
 \der_{!\{\sy a\}} + (1 - \lambda) {!\der_{\{\sy a\}}}$.
 
@@ -2428,7 +2428,7 @@ generator identities after Theorem~\ref{thm:exponential-types},
 Under this lift the tests of ${!!A}$ are all the tests that pass its
 points, so for a test $y$ of ${!A}$, $y \circ g_\lambda$ is a test, and
 $g_\lambda$ is a map in every interpretation: a uniform point of $\vdash
-{??\alpha^*}, {!\alpha}$ (Proposition~\ref{prop:compatible-maps}(1)). Its
+{??\alpha^*}, {!\alpha}$ (Proposition~\ref{prop:slack-maps}(1)). Its
 weight at $[\sy b^-(c_1)]$ is $\lambda$: the decoder clause of the size
 list $(0)$ gives $\der_{!\{\sy a\}}$ this clause with the weight $1$, and
 every clause of ${!\der_{\{\sy a\}}}$, a packing, has a literal on its
@@ -2686,9 +2686,9 @@ point. It remains to show that a uniform point $f$ is one of the listed
 series.
 
 \emph{The equations.} For a point $u$ of $\{\sy a\}$, the type $A_u :=
-(\{\sy a\}, \eqto{u}, \false)$ has no test, so it is a \compat\ type at
+(\{\sy a\}, \eqto{u}, \false)$ has no test, so it is a \slack\ type at
 every focus; by point rigidity, the only point of ${!A_u}$ is $\pk(u)$.
-By Proposition~\ref{prop:compatible-maps}(1), under the interpretation
+By Proposition~\ref{prop:slack-maps}(1), under the interpretation
 $\alpha \mapsto A_u$, $f$ is a map ${!A_u} \to A_u$ in~(i), ${!A_u} \to
 {!A_u}$ in~(ii), ${!A_u} \to {!A_u} \ctp {!A_u}$ in~(iii), and ${!A_u}
 \ctp {!A_u} \to A_u \ctp A_u$ in~(iv), and ${!A_u} \to {!!A_u}$ and ${!A_u}
@@ -2852,7 +2852,7 @@ $0$, and $w_i$ is the number of $j$ with $g(j) = i$; so $f =
 
 \emph{The sequent~(vi).} A uniform point $f$ is a map ${!A} \ctp B \to B$
 at every interpretation $\alpha \mapsto A$, $\beta \mapsto B$
-(Proposition~\ref{prop:compatible-maps}(1)). Call its literals on $\sy b$
+(Proposition~\ref{prop:slack-maps}(1)). Call its literals on $\sy b$
 and on $\sy c$ its inputs; by Step~0, the inputs on $\sy b$ are codes.
 For points $u$ of $\{\sy a\}$ and $v$ of $\{\sy c\}$, take the
 interpretations $A_u$ and $B_v := (\{\sy c\}, \eqto{v}, \false)$, so that
@@ -2922,7 +2922,7 @@ the sums. A test $x$ of their object meets the point $2 \emptyconf$ in $2
 \emptyconf + \lfree(x)$: the point has no literal, so its clauses stand
 alone, as do those of $x$ without literals, and the other clauses of $x$
 are never complete. This scalar has a coefficient at least $2$ at
-$\emptyconf$, so $\Fe$ rejects it, and the type has no test. In \compat\
+$\emptyconf$, so $\Fe$ rejects it, and the type has no test. In \slack\
 types, interpret $\alpha$ and $\beta$ by $\mathrm{L}(\{\sy a_1\})$ and $\mathrm{L}(\{\sy
 a_2\})$: by the proof of~(1), the only point of each of ${?\mathrm{L}(\{\sy
 a_1\})}$ and ${?\mathrm{L}(\{\sy a_2\})}$ is $\emptyconf$, so the only point of
@@ -2982,7 +2982,7 @@ equation that the maps satisfy, and these include the equations of a
 symmetric monoidal category and of a linear exponential comonad.
 
 (2) By Theorem~\ref{thm:no-lift}(3) and
-Proposition~\ref{prop:compatible-maps}(1), $\dec(R) + \lambda h^2$ is a
+Proposition~\ref{prop:slack-maps}(1), $\dec(R) + \lambda h^2$ is a
 map ${!(A \ctp B)} \to A \ctp B$ for every $\lambda \in [0, \infty)$. A
 point of ${!(A \ctp B)}$ is a packing $w = \pk_R(u + v)$ of a point $u + v$
 of $A \ctp B$ (Theorem~\ref{thm:point-rigidity}). Each clause of $w$ has
@@ -3001,7 +3001,7 @@ literals of $w$, all on $\sy b$ with the sign $+$, have none but these,
 and no interaction of $w + h^2$ is complete on $\sy b$: $h^2 \circ w =
 \zs$. So the two maps are point-equal. Their names are the same series,
 read as points of the type of the sequent, that is, as maps from
-$\cunitp$ (Proposition~\ref{prop:compatible-maps}(1)). The only point of
+$\cunitp$ (Proposition~\ref{prop:slack-maps}(1)). The only point of
 $\cunitp$ is $\zs$, the identity of $I$, so a map $\sigma$ from $\cunitp$
 has the single composite $\sigma \circ \zs = \sigma$ with a point, and two
 such maps are point-equal only when they are equal. The series differ, as
@@ -3104,8 +3104,8 @@ $c_{(1)}(t_3)$ as $t_3 \ne t_4$. \qed
 % ---------------------------------------------------------------------------
 
 For a family $u$, write $\mathrm{I}_u$ for the interpretation that sends
-each atom $\alpha$ to the \compat\ type on $\{\sy a\}$ without tests whose
-points are the $u_o$ for the leaves $o$ of $\alpha$; it is a \compat\
+each atom $\alpha$ to the \slack\ type on $\{\sy a\}$ without tests whose
+points are the $u_o$ for the leaves $o$ of $\alpha$; it is a \slack\
 type at every focus, as $\pol(\false)$ holds of every point. For a series
 $\sigma$ and a configuration $E$, $\sigma(E)$ is the weight of $E$ in
 $\sigma$.
@@ -3317,7 +3317,7 @@ there are a leaf $j$ of $C$, the boxes $K_1 \supsetneq \dots \supsetneq
 K_r$ of $\Gamma$ that contain $o := \chi(j)$, and some $q < r$ such that
 the block of $K_q$ is nonempty and no leaf $j'$ with $\mathrm{level}(j')
 \le \mathrm{level}(j)$ has $\chi(j')$ in it. Interpret every atom by
-$A_1 = (\{\sy a\}, \eqto{u}, \eqto{x})$, a \compat\ type as $\foc(x \circ
+$A_1 = (\{\sy a\}, \eqto{u}, \eqto{x})$, a \slack\ type as $\foc(x \circ
 u)$. By Lemma~\ref{copying:lem-positive-points}(1), each positive formula
 $D$ has the one point $D[u]$, for the family with $u$ at every leaf, and
 each clause of $D[u]$ has one literal, as packing keeps one literal per
@@ -3411,15 +3411,15 @@ axiom selection. \qed
 
 (1) Let $C := {?(\alpha^* \tm \beta^*)} \tm (\alpha \tp \beta)$, and
 let $T$ be its type at an interpretation of $\alpha$ and $\beta$ by
-\compat\ types $A$ and $B$; its points are the maps ${!(A \ctp B)} \to A
-\ctp B$ (Proposition~\ref{prop:compatible-maps}(1)), among them $f_\lambda
+\slack\ types $A$ and $B$; its points are the maps ${!(A \ctp B)} \to A
+\ctp B$ (Proposition~\ref{prop:slack-maps}(1)), among them $f_\lambda
 := \dec(R) + \lambda h^2$, by Theorem~\ref{thm:no-lift}(3). By point
 rigidity, the points of ${!T}$ are the packings of the points of $T$, so
 $\pk(f_\lambda)$ is a point of ${!T}$ at every interpretation, a uniform
 point of $\vdash {!C}$. As $\dec \circ \pk(f) = f$
 (Lemma~\ref{lem:packing}(1)), packing is injective, and the
 $\pk(f_\lambda)$ are pairwise distinct. They are maps from $\cunitp$, so
-each is its own class in $\CatC_{\mathrm{pt}}$. In the intuitionistic
+each is its own class in $\CatS_{\mathrm{pt}}$. In the intuitionistic
 sequent calculus, the sequent has an empty left side and the right
 formula ${!D}$, where $D$ is the linear implication from ${!(\alpha \tp
 \beta)}$ to $\alpha \tp \beta$. A cut-free proof of it ends with a
@@ -3453,7 +3453,7 @@ products of maps act on sums of points factor by factor
   \pk(w).
 \end{leftdisplay}
 So both composites agree with the identities on all points, and they are
-the identities in $\CatC_{\mathrm{pt}}$. Conversely, let the class of a
+the identities in $\CatS_{\mathrm{pt}}$. Conversely, let the class of a
 map $g$ be inverse to that of $\mathrm{back}$. Then $g \circ \pk(w) = g
 \circ \mathrm{back} \circ (\pk(u) + \pk(v)) = \pk(u) + \pk(v)$, and $(\weak_X
 \otimes \mathrm{id}_{!Y}) \circ g$, up to the unitor, is a map that sends
@@ -3468,7 +3468,7 @@ without the nullary mix rule, a cut with the proof of ${!\alpha} \tp
 ${!\alpha}$ and an axiom would give one of ${!(\alpha \tp {!\beta})}
 \vdash {!\beta}$, against Proposition~\ref{copying:prop-closed-lift}(2).
 
-(3) Let $A$ be the \compat\ type of the statement. As the lift has
+(3) Let $A$ be the \slack\ type of the statement. As the lift has
 extraction maps, $\mathrm{ex}$ is a map ${!(A \ctp {!A})} \to {!A}$, and
 so is $\der_{\{\sy a\}} \circ \mathrm{ex} \colon {!(A \ctp {!A})} \to A$;
 the same holds at every interpretation of $\alpha$, so it is a uniform
@@ -3498,29 +3498,29 @@ Yoneda embedding $y$ is full and faithful and strong monoidal, so the Day
 convolution of representables is representable, $y(A) \star y(B) \iso y(A
 \ctp B)$. As $y$ is full and faithful, the left Kan extension of $y \circ
 {!}$ along $y$ restricts to $y \circ {!}$ on representables, with the
-images under $y$ of the structure maps of $\CatC_{\mathrm{pt}}$. So the
+images under $y$ of the structure maps of $\CatS_{\mathrm{pt}}$. So the
 positive formulas, built from atoms by the tensor and the exponential, are
 interpreted by representables, the maps between them are the images under
-$y$ of the classes of maps of $\CatC_{\mathrm{pt}}$, and the proofs are
+$y$ of the classes of maps of $\CatS_{\mathrm{pt}}$, and the proofs are
 interpreted by the images of their classes. As $y$ is full and faithful, a
 positive sequent is characterised in the separated presheaves exactly when
-it is characterised in $\CatC_{\mathrm{pt}}$. \qed
+it is characterised in $\CatS_{\mathrm{pt}}$. \qed
 
 \subsubsection{Proof of Theorem~\ref{copying:thm-fresh-conclusion}}\label{copying:app-fresh-conclusion}
 
 As a series, $\mathrm{ev}$ is the identity on the symbols of ${!E}$ and
 of $\gamma$, so $f_q \circ (w + \phi) = \phi \circ (q \circ w)$ by
 associativity. For an interpretation of the atoms of $\Gamma$ and $E$, the
-\emph{recorder} is the \compat\ type $\mathrm{Rec} := (\{\sy s\}, \{\rho
+\emph{recorder} is the \slack\ type $\mathrm{Rec} := (\{\sy s\}, \{\rho
 \circ p\}, \emptyset)$, over the points $p$ of ${!E}$; as $\gamma$ is
 fresh, interpreting it by $\mathrm{Rec}$ changes neither $\Gamma$ nor $E$.
 A point $p$ of ${!E}$ is fixed by $\hat\varphi_E$, so $\rho \circ p$ is $p$
 renamed; and $\rho \circ \hat\varphi_E = \rho$, so $\rho$ is a map from
 ${!E}$ to $\mathrm{Rec}$, which has no test, and a point of $H$
-(Proposition~\ref{prop:compatible-maps}(1)).
+(Proposition~\ref{prop:slack-maps}(1)).
 
 (1) Tensors and composites of maps are maps
-(Proposition~\ref{prop:compatible-maps}(4)), so $f_q$ is a uniform map.
+(Proposition~\ref{prop:slack-maps}(4)), so $f_q$ is a uniform map.
 If $q$ and $q'$ are point-equal in every interpretation, so are $f_q$ and
 $f_{q'}$, as $f_q \circ (w + \phi) = \phi \circ (q \circ w)$.
 Conversely, with $\gamma$ interpreted by $\mathrm{Rec}$, $f_q \circ (w +
@@ -3534,12 +3534,12 @@ $w$ of $\Gamma$. With $\gamma$ interpreted by $\mathrm{Rec}$, $f \circ (w
 + \rho)$ is a point $\rho \circ p$ of $\mathrm{Rec}$, so $g_f \circ w =
 \hat\varphi_E \circ p = p$ is a point of ${!E}$. Let $y$ be a test of
 ${!E}$, and interpret $\gamma$ by $\mathrm{Rec}_y := (\{\sy s\}, \{\rho
-\circ p\}, \{r^{-1}(y)\})$. It is \compat, as $r^{-1}(y) \circ (\rho \circ
+\circ p\}, \{r^{-1}(y)\})$. It is \slack, as $r^{-1}(y) \circ (\rho \circ
 p) = y \circ p$ is accepted; and $\rho$ is still a map from ${!E}$, as
 $r^{-1}(y) \circ \rho = y \circ \hat\varphi_E = y$, so it is a point of
 $H$. As $f$ is a map, $f \circ (\mathrm{id} \otimes \rho)$ is a map from
 $\Gamma \ctp \cunitp = \Gamma$ to $\mathrm{Rec}_y$
-(Proposition~\ref{prop:compatible-maps}(3) and~(4)), which pulls the test
+(Proposition~\ref{prop:slack-maps}(3) and~(4)), which pulls the test
 $r^{-1}(y)$ back to the test $r^{-1}(y) \circ f \circ (\mathrm{id} \otimes
 \rho) = y \circ g_f$ of $\Gamma$. So $g_f$, which $\hat\varphi_E$ fixes,
 is a map from $\Gamma$ to ${!E}$ in every interpretation.
@@ -3547,7 +3547,7 @@ is a map from $\Gamma$ to ${!E}$ in every interpretation.
 (3) Let first $u$ be a family of series with finitely many clauses and
 finite weights, $w := \Gamma[u]$, and $\phi$ such a series with $\phi
 \circ \hat\varphi_E = \phi$. Interpret each atom of $\Gamma$ and $E$ by
-the \compat\ type on $\{\sy a\}$ without tests whose points are $\zs$ and
+the \slack\ type on $\{\sy a\}$ without tests whose points are $\zs$ and
 the $u_o$ at the leaves $o$ of the atom. By
 Lemma~\ref{copying:lem-positive-points}(1), $w$ is a point of $\Gamma$,
 $E$ has finitely many points $e$, each with finitely many clauses and
@@ -3770,7 +3770,7 @@ block of $K_r$. So $\chi$ has access, which proves~(3).
 
 (4) If the lift has extraction maps, $\mathrm{ex}$ is a uniform map of
 $\Gamma \vdash {!\beta}$, and $\mathrm{ev}$ and tensors of maps are maps
-(Proposition~\ref{prop:compatible-maps}(4)), so $f_{\mathrm{ex}}$ is a
+(Proposition~\ref{prop:slack-maps}(4)), so $f_{\mathrm{ex}}$ is a
 uniform map. In a cut-free proof of $\vdash {?(\alpha^* \tm {?\beta^*})},
 {!\beta} \tp 1^*, 1$, also with the mix rules, each axiom pairs an atom
 with its dual. A copy of ${?(\alpha^* \tm {?\beta^*})}$ that is derelicted
@@ -3918,11 +3918,11 @@ literals. So $n \ge 1$.
 
 Let the focus accept $\emptyconf$, and interpret $\alpha$ by $A_1 =
 (\{\sy a\}, \eqto{u}, \eqto{x})$, with $u = [\sy a^+(\nil)]$ and $x = [\sy
-a^-(\nil)]$, a \compat\ type as $x \circ u = \emptyconf$. The type of
+a^-(\nil)]$, a \slack\ type as $x \circ u = \emptyconf$. The type of
 ${!\alpha}$ has the single point $\pk(u)$
 (Theorem~\ref{thm:point-rigidity}), so the tests of ${!\alpha} \multimap
 \alpha$ are the sums of $\pk(u)$ and $x$, that is, the single series
-$\pk(u) + x$ (Proposition~\ref{prop:compatible-maps}(1)). As $f$ is a map,
+$\pk(u) + x$ (Proposition~\ref{prop:slack-maps}(1)). As $f$ is a map,
 $x \circ f$ is a test of $({!\alpha} \multimap \alpha) \ctp {!\alpha}$,
 and curried with the point $\pk(u)$ it is a test of ${!\alpha} \multimap
 \alpha$ (Definition~\ref{def:tensors}): $\pk(u) \circ (x \circ f) = \pk(u)
@@ -4304,9 +4304,9 @@ and likewise $\pol((\iota_1 \circ U') \orp (\iota_2 \circ V')) = \pol(U')
 \times \pol(V')$, for all predicates $X'$, $Y'$ on tests and $U'$, $V'$
 on points.
 
-(1) \emph{\Compat\ types.} By the display, the tests $x \circ \pi_1$ and
+(1) \emph{\Slack\ types.} By the display, the tests $x \circ \pi_1$ and
 $y \circ \pi_2$ of $A \with B$ pass its points, as $U \le \pol(X)$ and $V
-\le \pol(Y)$; so $A \with B$ is \compat, and likewise $A \oplus B$. The
+\le \pol(Y)$; so $A \with B$ is \slack, and likewise $A \oplus B$. The
 projection $\pi_1$ is a map $A \with B \to A$, as it sends $U \times V$
 into $U$, and $X \circ \pi_1$ consists of tests of $A \with B$. For maps
 $f \colon C \to A$ and $g \colon C \to B$, with $C = (\Theta, W, Z)$, the
