@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Execution.Execution
+import TranscendentalSyntax.Interactions.Grounding
 import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Occurrences
 import TranscendentalSyntax.Interactions.Slots
@@ -8,63 +9,83 @@ import TranscendentalSyntax.Interactions.Variants
 # Programmes and their execution
 
 Section 5 of the paper (branch `paper/compositionality`) executes *programmes*, which it calls
-enriched objects: clauses whose items carry labels, with extra obligations, a set of literals.
-This module states its definitions in the library's terms, for the paper's items F45 to F50,
-and proves the facts they rest on.
+enriched objects: clauses whose items carry labels. The structure paper (Paper I, Section 3)
+gives each programme a *requirement*, a set of literals, where the paper had obligations. This
+module states the definitions in the library's terms, for the paper's items F45 to F50 and for
+Paper I's Definitions `def:requirement` and `def:programme`, and proves the facts they rest on.
 
 * **Labelled items and clauses** (the paper's Definition `def:enriched`, items 1 and 2). A
   labelled item `(y ∣ ℓ)` pairs a value with a label of which the value is an instance, the
   paper's (W1), which is part of the structure (`LabelledItem`). A labelled clause is a list of
   them (`LabelledClause`). Labelled clauses are compared as *variants*: the values substituted
   jointly, the labels kept, and the items permuted (`LabelledClause.Variant`).
-* **Programmes** (`def:enriched`, item 3): a family of labelled clauses and its extra
-  obligations, a set of literals (`Programme`). The obligations are the literal labels and
-  the extra obligations (`Programme.Obligation`).
+* **Requirements** (Paper I, Definition `def:requirement`). A requirement is a set of literals
+  closed under renaming: with a literal it contains its variants (`Literal.Variant`), among them
+  its renamings along injective maps (`Literal.Variant.rename`). A set of literals `O`
+  *presents* the requirement `Req(O)` of the literals complementary to one of its literals
+  (`presentedRequirement`), and is then a set of *obligations* for it. A requirement is *ground*
+  when a literal lies in it exactly when one of its ground instances does
+  (`GroundRequirement`), and every presented requirement is ground
+  (`presentedRequirement_ground`).
+* **Programmes** (Paper I, Definition `def:programme`, with trivial groups): a family of
+  labelled clauses and a requirement closed under renaming (`Programme`) that contains what the
+  labels require, the *representation invariant* (`Programme.representationInvariant`): a
+  literal complementary to a label is required (`Programme.requirement_of_isLabel`). A
+  *presented* programme takes as requirement what its labels and further literals present
+  (`Programme.presented`), so its requirement is ground (`Programme.presented_ground`).
 * **Execution** (`def:enriched-execution`). An interaction over a programme is an
   interaction over its values, admissible on the values: each link joins two complementary
   literals. The paper reads edges on labels; for solvable interactions the two readings agree
   (`Programme.admissible_labels_iff`), because the equation of a link between
   complementary labels whose values are not complementary has no solution
   (`Interaction.complementary_of_solvable`). An interaction is *complete* when every occurrence
-  whose label is *required*, with its symbol selected and complementary to an obligation
-  (`Programme.Required`), is linked (`Programme.Complete`): the paper's saturation
-  relative to the obligations. The execution is the quotient of the accepted interactions by
-  isomorphism (`ProgrammeExecution`), on the pattern of `Execution`.
+  whose label is *required*, with its symbol selected and in the requirement
+  (`Programme.Required`), is linked (`Programme.Complete`): the paper's saturation relative to
+  the requirement (Paper I, Definition `def:interaction`). Completeness reads the requirement
+  only at the labels on the selected symbols, so two programmes with the same labelled clauses
+  whose requirements agree there accept the same interactions
+  (`Programme.accepted_iff_of_agree_at_labels`, the step of Paper I's Lemma `lem:pruning`).
+  The execution is the quotient of the accepted interactions by isomorphism
+  (`ProgrammeExecution`), on the pattern of `Execution`.
 * **Residuals.** The residual of an interaction is its resolvent as values, with the labels of
   its unlinked occurrences kept (`Programme.residual`, `Programme.residual_values`).
   Isomorphic solvable interactions have variant residuals (`Programme.residual_variant`):
   the labelled form of `Interaction.Iso.resolvent_variant`, proved from the same transport of
   unlinked occurrences (`Interaction.Iso.unlinked_perm`) and of unifiers
   (`Interaction.Iso.solves_rename`). So the residual of a class does not depend on its
-  representative, up to variance (`ProgrammeExecution.residual_mk`).
-* **Operations** (`def:enriched`, item 4, and `def:hiding`, items 1 and 2). The embedding
-  `ι(P)` labels each item by itself (`Programme.embed`). The union puts two families side
-  by side (`Programme.union`), and the embedding commutes with it
-  (`Programme.embed_union`). Hiding the symbols `A` keeps one labelled clause for each
-  class, the residual of its representative, and takes all the obligations as its extra
-  obligations (`Programme.hide`), so it keeps the obligations
-  (`Programme.obligation_hide`). The execution `Exh_P(Ψ)` of a module, as a programme, is
-  `Programme.ofModule`.
-* **Contexts and readings** (`def:ctx-equiv`). An admissible context for the
-  private symbols `P` has no obligation with a symbol in `P` (`Programme.Avoids`), hence
-  no such value (`Programme.Avoids.not_mem_values`). Two executions have the same
-  resolvents (`Programme.ResolventsAgree`) or the same counts
+  representative, up to variance (`ProgrammeExecution.residual_mk`). Residuals read only the
+  labelled clauses (`Programme.residual_congr`).
+* **Operations** (`def:enriched`, item 4, and `def:hiding`, items 1 and 2; Paper I,
+  Definitions `def:clauses` and `def:execution`). The embedding `ι(P)` labels each item by
+  itself, with the requirement that the literals of `P` present (`Programme.embed`,
+  `Programme.requirement_embed`). The union puts two families side by side, with the union of
+  the requirements (`Programme.union`), and the embedding commutes with it
+  (`Programme.embed_union`). Hiding the symbols `A` keeps one labelled clause for each class,
+  the residual of its representative, and keeps the requirement (`Programme.hide`, Paper I's
+  Proposition `prop:execution-programme`). The execution `Exh_P(Ψ)` of a module, as a
+  programme, is `Programme.ofModule`: its requirement is presented by its labels and the
+  literals of `Ψ` with a public symbol, the pruned requirement of Paper I's Proposition
+  `prop:private-execution` (`Programme.requirement_ofModule`).
+* **Contexts and readings** (`def:ctx-equiv`). An admissible context for the private symbols
+  `P` is *free of* `P`: no literal of its requirement has its symbol in `P`
+  (`Programme.Avoids`). By the representation invariant no label has one either
+  (`Programme.Avoids.not_mem_labels`), and so no value (`Programme.Avoids.not_mem_values`). Two
+  executions have the same resolvents (`Programme.ResolventsAgree`) or the same counts
   (`Programme.CountsAgree`), the paper's two readings `≃_E` and `≃_#`; the contextual
   equivalences `≡E` and `≡N` are `Programme.ContextEquivE` and
   `Programme.ContextEquivN`. Isomorphic programmes (`Programme.Isomorphic`,
   item 3) have a bijection of indices carrying each labelled clause to a variant, and equal
-  extra obligations.
+  requirements.
 
 The paper's Proposition `prop:embedding` (F45) is proved in `Execution/Labelled/Embedding`,
 and its Proposition `prop:union` in `Execution/Labelled/Union`.
 
-**Deviations from the paper.** The obligations that are not labels are a set of literals, not
-of rays up to renaming: a term requires nothing, which is the paper's inertness of uncoloured
-templates, and complementarity does not depend on names, so no quotient is needed. Labels are
-never renamed: each keeps the variables of the item it came from and is read only through
-complementarity and instances. So residuals are compared as variants with equal labels, which
-refines the paper's isomorphism of labelled stars (`def:ctx-equiv`, item 3). Links are read on
-values, as above.
+**Deviations from the paper.** The requirement is a set of literals, as in Paper I: a term
+requires nothing, which is the paper's inertness of uncoloured templates. Closure under renaming
+is read on variants, literals each an instance of the other. Labels are never renamed: each keeps
+the variables of the item it came from and is read only through complementarity and instances.
+So residuals are compared as variants with equal labels, which refines the paper's isomorphism
+of labelled stars (`def:ctx-equiv`, item 3). Links are read on values, as above.
 -/
 
 namespace TranscendentalSyntax
@@ -244,21 +265,129 @@ theorem Variant.values {c c' : LabelledClause Symbol} (h : Variant c c') :
 
 end LabelledClause
 
+/-! ## Requirements -/
+
+namespace Literal
+
+/-- The identity substitution leaves a literal unchanged. -/
+theorem subst_var (a : Literal Symbol) : a.subst Term.var = a := by
+  cases a
+  simp [subst, Term.subst_id]
+
+/-- Two literals are *variants* when each is an instance of the other: they differ by a renaming
+of their variables. -/
+def Variant (a a' : Literal Symbol) : Prop :=
+  (∃ σ : Nat → Term Symbol, a.subst σ = a') ∧ ∃ τ : Nat → Term Symbol, a'.subst τ = a
+
+theorem Variant.refl (a : Literal Symbol) : a.Variant a :=
+  ⟨⟨Term.var, subst_var a⟩, ⟨Term.var, subst_var a⟩⟩
+
+theorem Variant.symm {a a' : Literal Symbol} (h : a.Variant a') : a'.Variant a :=
+  ⟨h.2, h.1⟩
+
+/-- Renaming the variables of a literal along an injective map gives a variant of it. -/
+theorem Variant.rename {f : Nat → Nat} (hf : Function.Injective f) (a : Literal Symbol) :
+    a.Variant (a.rename f) := by
+  obtain ⟨g, hg⟩ : ∃ g : Nat → Term Symbol, ∀ x, g (f x) = .var x := by
+    classical
+    refine ⟨fun y => if h : ∃ x, f x = y then .var (Classical.choose h) else .var y,
+      fun x => ?_⟩
+    show (if h : ∃ x', f x' = f x then (Term.var (Classical.choose h) : Term Symbol)
+      else .var (f x)) = .var x
+    split
+    · rename_i h
+      exact congrArg Term.var (hf (Classical.choose_spec h))
+    · rename_i h
+      exact absurd ⟨x, rfl⟩ h
+  refine ⟨⟨fun x => .var (f x), rfl⟩, ⟨g, ?_⟩⟩
+  have hgf : (fun x => g (f x)) = Term.var := funext hg
+  show (⟨a.sign, a.symbol, (a.arg.rename f).subst g⟩ : Literal Symbol) = a
+  rw [Term.subst_rename, hgf, Term.subst_id]
+
+/-- The *flip* of a literal: the opposite sign, the same symbol and the same argument. -/
+def flip (a : Literal Symbol) : Literal Symbol :=
+  ⟨a.sign.flip, a.symbol, a.arg⟩
+
+/-- A literal is complementary to its flip. -/
+theorem complementary_flip (a : Literal Symbol) : a.Complementary a.flip :=
+  ⟨fun h => Sign.flip_ne a.sign h.symm, rfl, Term.var, Term.var, rfl⟩
+
+end Literal
+
+/-- The requirement `Req(O)` that a set of literals `O` *presents*: the literals complementary to
+one of `O` (Paper I, Definition `def:requirement`). `O` is then a set of *obligations* for
+it. -/
+def presentedRequirement (O : Literal Symbol → Prop) (a : Literal Symbol) : Prop :=
+  ∃ b, O b ∧ a.Complementary b
+
+/-- More obligations present more: `Req` is monotone. -/
+theorem presentedRequirement_mono {O O' : Literal Symbol → Prop} (h : ∀ b, O b → O' b)
+    {a : Literal Symbol} (ha : presentedRequirement O a) : presentedRequirement O' a :=
+  let ⟨b, hb, hab⟩ := ha
+  ⟨b, h b hb, hab⟩
+
+/-- A literal with an instance in a presented requirement lies in it: an instance requires no
+more than the literal (`Literal.Complementary.of_subst`). -/
+theorem presentedRequirement_of_subst {O : Literal Symbol → Prop} {a : Literal Symbol}
+    {σ : Nat → Term Symbol} (h : presentedRequirement O (a.subst σ)) :
+    presentedRequirement O a := by
+  obtain ⟨o, ho, hao⟩ := h
+  exact ⟨o, ho, Literal.Complementary.of_subst (σ := σ) (τ := Term.var)
+    (by rw [Literal.subst_var]; exact hao)⟩
+
+/-- A presented requirement is closed under renaming: a variant of a literal is a literal of
+which it is an instance. -/
+theorem presentedRequirement_variant {O : Literal Symbol → Prop} {a a' : Literal Symbol}
+    (h : a.Variant a') (ha : presentedRequirement O a) : presentedRequirement O a' := by
+  obtain ⟨-, τ, rfl⟩ := h
+  exact presentedRequirement_of_subst ha
+
+/-- A requirement is *ground* when a literal lies in it exactly when one of its ground instances
+does (Paper I, Definition `def:requirement`). -/
+def GroundRequirement (R : Literal Symbol → Prop) : Prop :=
+  ∀ a : Literal Symbol, R a ↔
+    ∃ σ : Nat → Term Symbol, GroundSemantics.GroundTerm (a.arg.subst σ) ∧ R (a.subst σ)
+
+/-- **Every presented requirement is ground** (Paper I, after Definition `def:requirement`). If
+`a` is complementary to `o`, a common instance of their arguments, made ground by the constant
+substitution at the symbol of `a`, gives a ground instance of `a` complementary to `o`; and a
+literal with an instance in the requirement lies in it (`presentedRequirement_of_subst`). -/
+theorem presentedRequirement_ground (O : Literal Symbol → Prop) :
+    GroundRequirement (presentedRequirement O) := by
+  intro a
+  constructor
+  · rintro ⟨o, ho, hs, hf, ρ, τ, he⟩
+    let κ := GroundSemantics.constantSub a.symbol
+    refine ⟨fun x => (ρ x).subst κ, ?_, o, ho, hs, hf, Term.var, fun x => (τ x).subst κ, ?_⟩
+    · show GroundSemantics.GroundTerm (a.arg.subst fun x => (ρ x).subst κ)
+      rw [← Term.subst_comp]
+      exact GroundSemantics.ground_term_subst κ (GroundSemantics.constant_ground _) _
+    · show (a.arg.subst fun x => (ρ x).subst κ).subst Term.var =
+        o.arg.subst fun x => (τ x).subst κ
+      rw [Term.subst_id, ← Term.subst_comp, ← Term.subst_comp, he]
+  · rintro ⟨σ, -, h⟩
+    exact presentedRequirement_of_subst h
+
 /-! ## Programmes -/
 
-/-- A *programme*: a family of labelled clauses and its *extra obligations*, a set of
-literals. Its *obligations* are the literal labels of its clauses together with its extra
-obligations. They present the programme's requirement (`Programme.Required`).
+/-- A *programme* (Paper I, Definition `def:programme`, with trivial groups, given as a skeletal
+presentation, Definition `def:presentation`): a family of labelled clauses and a *requirement*, a
+set of literals closed under renaming that contains what the labels require.
 
-In the paper (Definition `def:enriched`, item 3) the obligations that are not labels are a set
-of rays up to renaming, its templates. Here they are a set of literals: a template that is a
-term is complementary to nothing, so it requires nothing (the paper's inert uncoloured
-templates). Complementarity is invariant under renaming, so no quotient by renaming is needed. -/
+The requirement is part of the data, not computed from the clauses: after an execution, a
+programme keeps in its requirement what the clauses that took part in no class require. When the
+labels and further literals present it, the programme is `Programme.presented`. -/
 structure Programme (ι : Type u) (Symbol : Type v) where
   /-- The labelled clauses. -/
   clauses : ι → LabelledClause Symbol
-  /-- The extra obligations: the obligations beyond the labels, a set of literals. -/
-  extraObligations : Literal Symbol → Prop
+  /-- The requirement: the literals that the programme requires. -/
+  requirement : Literal Symbol → Prop
+  /-- The requirement is closed under renaming: with a literal, it contains its variants. -/
+  closedUnderRenaming : ∀ a a' : Literal Symbol, a.Variant a' → requirement a → requirement a'
+  /-- The *representation invariant*: what the labels of each clause require is required,
+  `Req(labels(clauses i)) ⊆ requirement`. -/
+  representationInvariant : ∀ (i : ι) (a : Literal Symbol),
+    presentedRequirement (fun b => Item.literal b ∈ (clauses i).labels) a → requirement a
 
 namespace Programme
 
@@ -277,15 +406,27 @@ def labels : ι → Clause Symbol :=
 def IsLabel (a : Literal Symbol) : Prop :=
   ∃ i, Item.literal a ∈ X.labels i
 
-/-- The obligations: the literal labels and the extra obligations. -/
-def Obligation (a : Literal Symbol) : Prop :=
-  X.IsLabel a ∨ X.extraObligations a
-
-/-- A literal is *required* on the symbols `A` when its symbol is in `A` and it is
-complementary to an obligation. The literals required on `A` are the programme's requirement on
-`A`, which its obligations present. -/
+/-- A literal is *required* on the symbols `A` when its symbol is in `A` and it lies in the
+requirement (Paper I, Definition `def:interaction`). The literals required on `A` are the
+requirement on `A`, `Req_A(X)`. -/
 def Required (A : Symbol → Prop) (a : Literal Symbol) : Prop :=
-  A a.symbol ∧ ∃ b, X.Obligation b ∧ a.Complementary b
+  A a.symbol ∧ X.requirement a
+
+variable {X}
+
+/-- **The representation invariant, at a label**: a literal complementary to a label is
+required. -/
+theorem requirement_of_isLabel {a b : Literal Symbol} (hb : X.IsLabel b) (h : a.Complementary b) :
+    X.requirement a :=
+  let ⟨i, hi⟩ := hb
+  X.representationInvariant i a ⟨b, hi, h⟩
+
+/-- Variants are required together. -/
+theorem requirement_iff_of_variant {a a' : Literal Symbol} (h : a.Variant a') :
+    X.requirement a ↔ X.requirement a' :=
+  ⟨X.closedUnderRenaming a a' h, X.closedUnderRenaming a' a h.symm⟩
+
+variable (X)
 
 /-- The labelled item at an occurrence of an interaction over the values, if the occurrence
 exists. -/
@@ -403,9 +544,9 @@ theorem admissible_labels_iff {δ : Interaction ι} (hs : δ.Solvable X.values) 
 /-! ## Completeness and acceptance -/
 
 /-- **Completeness relative to the requirement** on the symbols `A`: every occurrence whose
-label is required is linked. A label is required when its symbol is in `A` and it is
-complementary to an obligation. In the paper this is saturation relative to the obligations
-(Definition `def:enriched-execution`). -/
+label is required is linked. A label is required when its symbol is in `A` and it lies in the
+requirement (Paper I, Definition `def:interaction`). In the paper this is saturation relative
+to the obligations (Definition `def:enriched-execution`). -/
 def Complete (X : Programme ι Symbol) (A : Symbol → Prop) (δ : Interaction ι) : Prop :=
   ∀ o a, δ.literal X.labels o = some a → X.Required A a → o ∈ δ.endpoints
 
@@ -416,6 +557,47 @@ structure Accepted (X : Programme ι Symbol) (A : Symbol → Prop) (δ : Interac
   admissible : δ.Admissible X.values A
   solvable : δ.Solvable X.values
   complete : X.Complete A δ
+
+/-- The literal label at an occurrence is a label of the programme. -/
+theorem isLabel_of_literal_labels {Y : Programme ι Symbol} {δ : Interaction ι}
+    {o : Occurrence} {b : Literal Symbol} (h : δ.literal Y.labels o = some b) : Y.IsLabel b := by
+  obtain ⟨i, -, hi⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp h)
+  exact ⟨i, List.mem_of_getElem? hi⟩
+
+/-- Completeness reads the requirement only at the labels on `A` of occurrences: two programmes
+with the same labelled clauses whose requirements agree at every label on `A` have the same
+complete interactions on `A`. -/
+theorem complete_iff_of_agree_at_labels {Y : Programme ι Symbol} (hc : X.clauses = Y.clauses)
+    (h : ∀ a, X.IsLabel a → A a.symbol → (X.requirement a ↔ Y.requirement a))
+    {δ : Interaction ι} : X.Complete A δ ↔ Y.Complete A δ := by
+  have hl : X.labels = Y.labels := by
+    show (fun i => (X.clauses i).labels) = fun i => (Y.clauses i).labels
+    rw [hc]
+  constructor
+  · intro hX o a ha hr
+    rw [← hl] at ha
+    exact hX o a ha ⟨hr.1, (h a (isLabel_of_literal_labels ha) hr.1).mpr hr.2⟩
+  · intro hY o a ha hr
+    exact hY o a (hl ▸ ha) ⟨hr.1, (h a (isLabel_of_literal_labels ha) hr.1).mp hr.2⟩
+
+/-- **A requirement acts only at the labels of occurrences** (Paper I, the step of Lemma
+`lem:pruning` and of Proposition `prop:same-clauses`, item 2): two programmes with the same
+labelled clauses whose requirements agree at every label on `A` accept the same interactions on
+`A`. Admissibility and solvability read only the values, and completeness reads the requirement
+only at the labels on `A` of occurrences. -/
+theorem accepted_iff_of_agree_at_labels {Y : Programme ι Symbol} (hc : X.clauses = Y.clauses)
+    (h : ∀ a, X.IsLabel a → A a.symbol → (X.requirement a ↔ Y.requirement a))
+    {δ : Interaction ι} : X.Accepted A δ ↔ Y.Accepted A δ := by
+  have hv : X.values = Y.values := by
+    show (fun i => (X.clauses i).values) = fun i => (Y.clauses i).values
+    rw [hc]
+  constructor
+  · intro hX
+    exact ⟨hv ▸ hX.admissible, hv ▸ hX.solvable,
+      (complete_iff_of_agree_at_labels hc h).mp hX.complete⟩
+  · intro hY
+    exact ⟨hv ▸ hY.admissible, hv ▸ hY.solvable,
+      (complete_iff_of_agree_at_labels hc h).mpr hY.complete⟩
 
 /-- Isomorphism of accepted interactions. -/
 instance acceptedSetoid (X : Programme ι Symbol) (A : Symbol → Prop) :
@@ -520,6 +702,14 @@ theorem residual_values [DecidableEq Symbol] (δ : Interaction ι) :
     (X.residual δ).values = δ.resolvent X.values :=
   residualWith_values δ _
 
+/-- The residual reads only the labelled clauses, not the requirement. -/
+theorem residual_congr [DecidableEq Symbol] {Y : Programme ι Symbol} (h : X.clauses = Y.clauses)
+    (δ : Interaction ι) : X.residual δ = Y.residual δ := by
+  cases X
+  cases Y
+  cases h
+  rfl
+
 theorem labelledAt_mem {δ : Interaction ι} {o : Occurrence} {l : LabelledItem Symbol}
     (h : X.labelledAt δ o = some l) : ∃ i, l ∈ X.clauses i := by
   obtain ⟨i, -, hl⟩ := Option.bind_eq_some_iff.mp h
@@ -615,40 +805,73 @@ namespace Programme
 variable {ι κ : Type u}
 
 theorem ext {X Y : Programme ι Symbol} (hc : X.clauses = Y.clauses)
-    (hs : X.extraObligations = Y.extraObligations) : X = Y := by
+    (hr : X.requirement = Y.requirement) : X = Y := by
   cases X
   cases Y
   cases hc
-  cases hs
+  cases hr
   rfl
 
-/-- The *embedding* `ι(P)` of a plain programme: each item labelled by itself, and no extra
-obligation (Definition `def:enriched`, item 4). -/
-def embed (P : ι → Clause Symbol) : Programme ι Symbol where
-  clauses i := (P i).map LabelledItem.self
-  extraObligations _ := False
+/-- The programme *presented* by the labelled clauses `c` and the literals `O`: its requirement
+is the one that its labels together with `O` present, `Req(labels ∪ O)` (Paper I, Definition
+`def:requirement`), and its labels and `O` are a set of obligations for it. It is closed under
+renaming, and contains what the labels require. The embedding of a plain programme
+(`Programme.embed`) and the execution of a module (`Programme.ofModule`) are presented. -/
+def presented (c : ι → LabelledClause Symbol) (O : Literal Symbol → Prop) : Programme ι Symbol where
+  clauses := c
+  requirement := presentedRequirement fun b => (∃ i, Item.literal b ∈ (c i).labels) ∨ O b
+  closedUnderRenaming _ _ h := presentedRequirement_variant h
+  representationInvariant i _ h := presentedRequirement_mono (fun _ hb => Or.inl ⟨i, hb⟩) h
+
+theorem presented_clauses (c : ι → LabelledClause Symbol) (O : Literal Symbol → Prop) :
+    (presented c O).clauses = c :=
+  rfl
+
+/-- The requirement of a presented programme: the literals complementary to a label or to a
+literal of `O`. -/
+theorem requirement_presented {c : ι → LabelledClause Symbol} {O : Literal Symbol → Prop}
+    {a : Literal Symbol} :
+    (presented c O).requirement a ↔ ∃ b, ((presented c O).IsLabel b ∨ O b) ∧ a.Complementary b :=
+  Iff.rfl
+
+/-- **A presented requirement is ground** (Paper I, after Definition `def:requirement`). -/
+theorem presented_ground (c : ι → LabelledClause Symbol) (O : Literal Symbol → Prop) :
+    GroundRequirement (presented c O).requirement :=
+  presentedRequirement_ground _
+
+/-- The *embedding* `ι(P)` of a plain programme: each item labelled by itself, and the requirement
+that the literals of `P` present (Definition `def:enriched`, item 4; Paper I, Definition
+`def:clauses`). -/
+def embed (P : ι → Clause Symbol) : Programme ι Symbol :=
+  presented (fun i => (P i).map LabelledItem.self) fun _ => False
 
 theorem embed_values (P : ι → Clause Symbol) : (embed P).values = P := by
   funext i
-  simp [values, embed, LabelledClause.values, Function.comp_def]
+  simp [values, embed, presented, LabelledClause.values, Function.comp_def]
 
 theorem embed_labels (P : ι → Clause Symbol) : (embed P).labels = P := by
   funext i
-  simp [labels, embed, LabelledClause.labels, Function.comp_def]
+  simp [labels, embed, presented, LabelledClause.labels, Function.comp_def]
 
-/-- The obligations of `ι(P)` are the literals of `P`. -/
-theorem obligation_embed {P : ι → Clause Symbol} {a : Literal Symbol} :
-    (embed P).Obligation a ↔ ∃ i, Item.literal a ∈ P i := by
-  unfold Obligation IsLabel
+/-- The requirement of `ι(P)` is the one that the literals of `P` present. -/
+theorem requirement_embed {P : ι → Clause Symbol} {a : Literal Symbol} :
+    (embed P).requirement a ↔ ∃ b, (∃ i, Item.literal b ∈ P i) ∧ a.Complementary b := by
+  show (∃ b, ((∃ i, Item.literal b ∈ (embed P).labels i) ∨ False) ∧ a.Complementary b) ↔ _
   rw [embed_labels]
-  exact ⟨fun h => h.elim id fun h' => (h' : False).elim, Or.inl⟩
+  simp only [or_false]
 
 /-- The *union* of two programmes: the two families side by side, and the union of the
-extra obligations (Definition `def:enriched`, item 4). -/
+requirements (Definition `def:enriched`, item 4; Paper I, Definition `def:clauses`). -/
 def union (X : Programme ι Symbol) (Y : Programme κ Symbol) :
     Programme (ι ⊕ κ) Symbol where
   clauses := Sum.elim X.clauses Y.clauses
-  extraObligations a := X.extraObligations a ∨ Y.extraObligations a
+  requirement a := X.requirement a ∨ Y.requirement a
+  closedUnderRenaming a a' h :=
+    Or.imp (X.closedUnderRenaming a a' h) (Y.closedUnderRenaming a a' h)
+  representationInvariant s a h := by
+    cases s with
+    | inl i => exact Or.inl (X.representationInvariant i a h)
+    | inr j => exact Or.inr (Y.representationInvariant j a h)
 
 variable {X : Programme ι Symbol} {Y : Programme κ Symbol}
 
@@ -672,23 +895,10 @@ theorem isLabel_union {a : Literal Symbol} :
     · exact ⟨.inl i, hi⟩
     · exact ⟨.inr j, hj⟩
 
-/-- The obligations of a union are those of its two sides. -/
-theorem obligation_union {a : Literal Symbol} :
-    (X.union Y).Obligation a ↔ X.Obligation a ∨ Y.Obligation a := by
-  unfold Obligation
-  rw [isLabel_union]
-  show (X.IsLabel a ∨ Y.IsLabel a) ∨ (X.extraObligations a ∨ Y.extraObligations a) ↔ _
-  constructor
-  · rintro ((h | h) | (h | h))
-    · exact Or.inl (Or.inl h)
-    · exact Or.inr (Or.inl h)
-    · exact Or.inl (Or.inr h)
-    · exact Or.inr (Or.inr h)
-  · rintro ((h | h) | (h | h))
-    · exact Or.inl (Or.inl h)
-    · exact Or.inr (Or.inl h)
-    · exact Or.inl (Or.inr h)
-    · exact Or.inr (Or.inr h)
+/-- The requirement of a union is the union of the requirements. -/
+theorem requirement_union {a : Literal Symbol} :
+    (X.union Y).requirement a ↔ X.requirement a ∨ Y.requirement a :=
+  Iff.rfl
 
 /-- The embedding commutes with union: `ι(P ⊎ Q) = ι(P) ⊎ ι(Q)`. -/
 theorem embed_union (P : ι → Clause Symbol) (Q : κ → Clause Symbol) :
@@ -697,72 +907,114 @@ theorem embed_union (P : ι → Clause Symbol) (Q : κ → Clause Symbol) :
   · funext s
     cases s <;> rfl
   · funext a
-    simp [embed, union]
+    apply propext
+    show (embed (Sum.elim P Q)).requirement a ↔
+      (embed P).requirement a ∨ (embed Q).requirement a
+    rw [requirement_embed, requirement_embed, requirement_embed]
+    constructor
+    · rintro ⟨b, ⟨s, hs⟩, hab⟩
+      cases s with
+      | inl i => exact Or.inl ⟨b, ⟨i, hs⟩, hab⟩
+      | inr j => exact Or.inr ⟨b, ⟨j, hs⟩, hab⟩
+    · rintro (⟨b, ⟨i, hi⟩, hab⟩ | ⟨b, ⟨j, hj⟩, hab⟩)
+      · exact ⟨b, ⟨.inl i, hi⟩, hab⟩
+      · exact ⟨b, ⟨.inr j, hj⟩, hab⟩
 
-/-- **Hiding** the symbols `A` (Definition `def:hiding`, item 1): one labelled clause for each
-class of the execution on `A`, the residual of its representative, and as extra obligations
-all the obligations of the programme. Labels are kept and values updated, so the obligations do
-not change (`obligation_hide`). -/
-noncomputable def hide [DecidableEq Symbol] (X : Programme ι Symbol) (A : Symbol → Prop) :
-    Programme (ProgrammeExecution X A) Symbol where
-  clauses := ProgrammeExecution.residual X A
-  extraObligations := X.Obligation
-
-/-- The labels of a hiding are labels of the programme. -/
-theorem isLabel_of_isLabel_hide [DecidableEq Symbol] {A : Symbol → Prop} {a : Literal Symbol}
-    (h : (X.hide A).IsLabel a) : X.IsLabel a := by
-  obtain ⟨c, hc⟩ := h
-  obtain ⟨l, hl, hla⟩ := List.mem_map.mp hc
+/-- The labels of the residual of a class are labels of the programme. -/
+theorem isLabel_of_mem_labels_residual [DecidableEq Symbol] {A : Symbol → Prop}
+    {c : ProgrammeExecution X A} {a : Literal Symbol}
+    (h : Item.literal a ∈ (ProgrammeExecution.residual X A c).labels) : X.IsLabel a := by
+  obtain ⟨l, hl, hla⟩ := List.mem_map.mp h
   obtain ⟨i, hi⟩ := label_mem_of_mem_residualWith hl
   exact ⟨i, hla ▸ hi⟩
 
-/-- Hiding keeps the obligations: `O(Hide_A(X)) = O(X)`. -/
-theorem obligation_hide [DecidableEq Symbol] {A : Symbol → Prop} {a : Literal Symbol} :
-    (X.hide A).Obligation a ↔ X.Obligation a :=
-  ⟨fun h => h.elim (fun h => Or.inl (isLabel_of_isLabel_hide h)) id, Or.inr⟩
+/-- **Hiding** the symbols `A` (Definition `def:hiding`, item 1): one labelled clause for each
+class of the execution on `A`, the residual of its representative, and the requirement of the
+programme (Paper I, Definition `def:execution` and Proposition `prop:execution-programme`).
+Labels are kept and values updated, so the labels of the hiding are labels of the programme
+(`isLabel_of_isLabel_hide`), and the representation invariant holds. -/
+noncomputable def hide [DecidableEq Symbol] (X : Programme ι Symbol) (A : Symbol → Prop) :
+    Programme (ProgrammeExecution X A) Symbol where
+  clauses := ProgrammeExecution.residual X A
+  requirement := X.requirement
+  closedUnderRenaming := X.closedUnderRenaming
+  representationInvariant _ a h := by
+    obtain ⟨b, hb, hab⟩ := h
+    exact requirement_of_isLabel (isLabel_of_mem_labels_residual hb) hab
+
+/-- The labels of a hiding are labels of the programme. -/
+theorem isLabel_of_isLabel_hide [DecidableEq Symbol] {A : Symbol → Prop} {a : Literal Symbol}
+    (h : (X.hide A).IsLabel a) : X.IsLabel a :=
+  let ⟨_, hc⟩ := h
+  isLabel_of_mem_labels_residual hc
+
+/-- Hiding keeps the requirement: `Req(X_A) = Req(X)` (Paper I, Proposition
+`prop:execution-programme`). -/
+theorem requirement_hide [DecidableEq Symbol] {A : Symbol → Prop} {a : Literal Symbol} :
+    (X.hide A).requirement a ↔ X.requirement a :=
+  Iff.rfl
 
 /-- The *execution* `Exh_P(Ψ)` of a module `Ψ` with private symbols `P`, as a programme
-(Definition `def:hiding`, item 2): one labelled clause for each class of `Ψ` on `P` under structural
-maximality, its resolvent with the items of `Ψ` at its unlinked occurrences as labels; and as
-extra obligations the literals of `Ψ` whose symbol is public, whether or not their clauses lie
-in a class. -/
+(Definition `def:hiding`, item 2): one labelled clause for each class of `Ψ` on `P` under
+structural maximality, its resolvent with the items of `Ψ` at its unlinked occurrences as labels;
+and the requirement that these labels and the literals of `Ψ` whose symbol is public present,
+whether or not their clauses lie in a class. This is the pruned requirement of Paper I's
+Proposition `prop:private-execution`. -/
 noncomputable def ofModule [DecidableEq Symbol] (Ψ : ι → Clause Symbol) (P : Symbol → Prop) :
-    Programme (Execution Ψ P .maximal) Symbol where
-  clauses c := (embed Ψ).residual (Execution.rep Ψ P .maximal c)
-  extraObligations a := ¬ P a.symbol ∧ ∃ i, Item.literal a ∈ Ψ i
+    Programme (Execution Ψ P .maximal) Symbol :=
+  presented (fun c => (embed Ψ).residual (Execution.rep Ψ P .maximal c))
+    fun a => ¬ P a.symbol ∧ ∃ i, Item.literal a ∈ Ψ i
+
+/-- The requirement of `Exh_P(Ψ)`: the literals complementary to one of its labels or to a
+literal of `Ψ` whose symbol is public. -/
+theorem requirement_ofModule [DecidableEq Symbol] {Ψ : ι → Clause Symbol} {P : Symbol → Prop}
+    {a : Literal Symbol} :
+    (ofModule Ψ P).requirement a ↔
+      ∃ b, ((ofModule Ψ P).IsLabel b ∨ (¬ P b.symbol ∧ ∃ i, Item.literal b ∈ Ψ i)) ∧
+        a.Complementary b :=
+  Iff.rfl
 
 /-! ## Admissible contexts and the readings -/
 
-/-- A programme *avoids* the symbols `P` when no obligation has its symbol in `P`: no
-label and no extra obligation. Its values then have none either
-(`Avoids.not_mem_values`). An *admissible context* for the private symbols `P` is a
-programme that avoids `P` (Definition `def:ctx-equiv`, item 1). -/
+/-- A programme *avoids* the symbols `P`, or is *free of* `P` (Paper I, Definition
+`def:clauses`), when no literal of its requirement has its symbol in `P`. Its labels then have
+none either, by the representation invariant (`Avoids.not_mem_labels`), and its values neither
+(`Avoids.not_mem_values`). An *admissible context* for the private symbols `P` is a programme
+that avoids `P` (Definition `def:ctx-equiv`, item 1). -/
 def Avoids (W : Programme κ Symbol) (P : Symbol → Prop) : Prop :=
-  ∀ a, W.Obligation a → ¬ P a.symbol
+  ∀ a, W.requirement a → ¬ P a.symbol
+
+/-- A programme free of `P` has no label with a symbol in `P`: a label is complementary to its
+flip, which the representation invariant puts in the requirement. -/
+theorem Avoids.not_mem_labels {W : Programme κ Symbol} {P : Symbol → Prop}
+    (h : W.Avoids P) {j : κ} {a : Literal Symbol} (ha : Item.literal a ∈ W.labels j) :
+    ¬ P a.symbol :=
+  h a.flip (requirement_of_isLabel ⟨j, ha⟩ (Literal.complementary_flip a).symm)
 
 theorem Avoids.not_mem_values {W : Programme κ Symbol} {P : Symbol → Prop}
     (h : W.Avoids P) {j : κ} {a : Literal Symbol} (ha : Item.literal a ∈ W.values j) :
     ¬ P a.symbol := by
   obtain ⟨l, hl, hv⟩ := List.mem_map.mp ha
   obtain ⟨b, σ, hb, rfl⟩ := LabelledItem.label_of_value hv
-  exact h b (Or.inl ⟨j, List.mem_map.mpr ⟨l, hl, hb⟩⟩)
+  exact h.not_mem_labels (a := b) (List.mem_map.mpr ⟨l, hl, hb⟩)
 
 theorem Avoids.union {X : Programme ι Symbol} {W : Programme κ Symbol}
     {P : Symbol → Prop} (hX : X.Avoids P) (hW : W.Avoids P) : (X.union W).Avoids P :=
-  fun a ha => (obligation_union.mp ha).elim (hX a) (hW a)
+  fun a ha => (requirement_union.mp ha).elim (hX a) (hW a)
 
 theorem Avoids.mono {W : Programme κ Symbol} {P Q : Symbol → Prop} (h : W.Avoids P)
     (hQ : ∀ s, Q s → P s) : W.Avoids Q :=
   fun a ha hq => h a ha (hQ _ hq)
 
 /-- Two programmes are *isomorphic* when a bijection of their indices carries each
-labelled clause to a variant, and their extra obligations are equal. This is the paper's
-`X ≈ Y` (Definition `def:ctx-equiv`, item 3) with equal extra obligations, where the paper
-allows them to differ by inert literals, and with labels kept rather than renamed. -/
+labelled clause to a variant, and their requirements are equal. This is the paper's
+`X ≈ Y` (Definition `def:ctx-equiv`, item 3) with equal requirements, where Paper I's
+Definition `def:ctx-equiv`, item 2, asks them to agree off the private symbols and at the
+labels, and with labels kept rather than renamed. -/
 def Isomorphic (X : Programme ι Symbol) (Y : Programme κ Symbol) : Prop :=
   ∃ f : ι → κ, Function.Injective f ∧ Function.Surjective f ∧
     (∀ i, LabelledClause.Variant (X.clauses i) (Y.clauses (f i))) ∧
-    ∀ a, X.extraObligations a ↔ Y.extraObligations a
+    ∀ a, X.requirement a ↔ Y.requirement a
 
 end Programme
 

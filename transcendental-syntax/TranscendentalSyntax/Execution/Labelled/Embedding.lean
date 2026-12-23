@@ -42,7 +42,7 @@ variable {ι κ : Type u}
 theorem required_embed {P : ι → Clause Symbol} {A : Symbol → Prop} {a : Literal Symbol} :
     (embed P).Required A a ↔ Completion.maximal.Requires P A a := by
   unfold Required Completion.Requires HasPartner
-  simp only [obligation_embed]
+  simp only [requirement_embed]
   constructor
   · rintro ⟨hA, b, ⟨i, hb⟩, hab⟩
     obtain ⟨k, hk⟩ := List.mem_iff_getElem?.mp hb
