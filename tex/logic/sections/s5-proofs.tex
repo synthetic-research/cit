@@ -4016,7 +4016,13 @@ cases~(2) and~(3), $\lfree(u)$ is a multiple of $E_0$.
 % (Contraction.UniformPoints.Trap.MeetsSafePoints), is Lean:
 % Contraction.UniformPoints.Trap.shiftable_test; so is Step 0 at a par and at
 % a tensor, Contraction.UniformPoints.Shiftable.par and
-% Contraction.UniformPoints.Shiftable.tensor
+% Contraction.UniformPoints.Shiftable.tensor, and so are the facts on K_Theta
+% that its three cases use: over every model of the rules, for a shift set
+% read on its scalars, Contraction.UniformPoints.IsShiftSet.acceptedWith_subset
+% and Contraction.UniformPoints.ShiftSystem.ofStacksOn, and on the series at 1
+% in one set of symbols Contraction.AtOne.exists_shiftSystem_of_stacksOn, in
+% cases (1) and (3), and Contraction.AtOne.acceptedWith_addsAlong and
+% Contraction.AtOne.shiftSystemOfAddsAlong, in case (2)
 
 The proof (Appendix~\ref{proofs:app-every-formula}) runs as follows. A
 test is
@@ -4099,9 +4105,20 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % TranscendentalSyntax.ProofNets.CycleData.straddles_union_right; the count of
 % mix rules, TranscendentalSyntax.ProofNets.CountedProofLinking.card_eq, and
 % that every proof of a mix net that is not a proof net uses the mix rule,
-% TranscendentalSyntax.ProofNets.IsMixNet.pos_of_countedProofLinking. Prog at
-% one is not an instance yet, the hypotheses are not proved at the foci of the
-% theorem (Lemmas 5.81 and 5.83 are by hand), and part (4) is not covered
+% TranscendentalSyntax.ProofNets.IsMixNet.pos_of_countedProofLinking. The
+% series at 1 in one set of symbols are a model of the rules,
+% Contraction.AtOne.instOneSetExecution, and on them, at the foci of part (3),
+% (H1) holds, Contraction.AtOne.exists_shiftSystem_of_stacksOn in cases (1)
+% and (3) of Lemma 5.83 and Contraction.AtOne.shiftSystemOfAddsAlong in case
+% (2), and the third class is (H5), Contraction.AtOne.thirdClass_iff, with
+% Contraction.AtOne.exists_le_of_shiftSet and
+% Contraction.AtOne.AddsAlong.exists_le; so the second clause of (3) follows
+% there from the shape, trap and register hypotheses,
+% Contraction.AtOne.uniformPoints_eq_of_stacksOn and
+% Contraction.AtOne.uniformPoints_eq_of_addsAlong. The interpretations of the
+% model are not yet related to the tight types of Prog, the shape, trap and
+% register hypotheses are not proved at the foci of the theorem (Lemmas 5.81
+% and 5.83 are by hand), and part (4) is not covered
 
 Part~(1) uses the register lemma with $m = 0$: every accepted $f$ is $x
 \circ \lambda$ for a test $x$, so $\foc$ accepts $f + r$. Part~(2) uses it
