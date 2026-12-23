@@ -27,11 +27,11 @@ The library formalises the calculus of Sections "The calculus" and "Execution th
 
 ### Names
 
-The declarations keep the library's spelling, which uses other words for some notions. The library's general objects are programmes whose groups are trivial; they carry no weights and no degrees, which no residual and no count reads, and the package gives weights beside a programme. The dictionary follows.
+The declarations keep the library's spelling, which uses other words for some notions. The library's general objects are programmes whose groups are trivial and whose requirements are presented; they carry no weights and no degrees, which no residual and no count reads, and the package gives weights beside a programme. The dictionary follows.
 
 - `Item`: an expression. `Clause`: a list of expressions.
 
-- `EnrichedObject`: a programme whose groups are trivial, given by a family of labelled lists, indexed by any type, and its support, a set of literals. Its obligations, `EnrichedObject.Obligation`, are the literals among its labels and its support; plain terms, which no requirement reads, are left out.
+- `EnrichedObject`: a programme whose groups are trivial and whose requirement is presented, given by a family of labelled lists, indexed by any type, and its support, a set of literals. Its obligations, `EnrichedObject.Obligation`, are the literals among its labels and its support; plain terms, which no requirement reads, are left out. Its requirement is the one that its obligations present, its labels and its support.
 
 - `EnrichedObject.embed`: a plain programme read as a programme, each expression labelled by itself and the support empty, so that its obligations are its literals. The text writes it as the plain programme itself.
 
@@ -461,7 +461,7 @@ The text rests also on the following declarations, listed by the result they sup
 
 - Labels and values: Lean reads links on values, and for solvable interactions this agrees with links read on labels, `EnrichedLabels.accepted_iff`, `EnrichedObject.admissible_labels_iff`.
 
-- Example "Two readings": `Examples.Three.listing` and `Examples.Pair.oneClass`, for structural maximality; completeness accepts the same interactions there, since every literal has a partner, `EveryLiteralHasPartner.accepted_iff`.
+- Example "Two readings", its last two executions: `Examples.Three.listing`, `Examples.Pair.oneClass` and `Examples.readings`, for structural maximality; completeness accepts the same interactions there, since every literal has a partner, `EveryLiteralHasPartner.accepted_iff`. The programme $[\mathrm{c}^+(x), \mathrm{d}(x)] + [\mathrm{c}^-(\mathrm{a})]$, alone and beside $[\mathrm{c}^-(\mathrm{b})]$, is by hand.
 
 - Definition "Blocks": the block of an instance, `Staging.blockOf`. Definition "Conditions on a staging": `Staging.Separated`, `Staging.KeepsPartners`, `Staging.FindsPartners` and `Staging.Rigid`, with the completion as a parameter, and `Staging.Private`.
 

@@ -7,7 +7,7 @@ answers in two layers. In the structural layer
 marked stage in every contraction system that satisfies the four
 contraction axioms, and staging is exact under the two conditions of the
 staging theorem; for stellar resolution this means that labels,
-obligations and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
+requirements and symmetries suffice. In the observation layer (Section~\ref{sec:context}), each
 observation needs less, and for weights and counts the paper says what a
 context sees, within stated scopes. Section~\ref{sec:plain} measures what
 is lost when execution keeps plain lists only. Two questions on full
@@ -40,10 +40,10 @@ equivalence of groupoids over $\Rc$,
 that keeps weights and degrees (Theorem~\ref{thm:staging}). So the
 residuals, the counts and the weights all compose. Privacy, for which it
 suffices that the context be free of $A$, is a condition on the composition
-(Proposition~\ref{prop:privacy}); the labels with their obligations, and
-the groups, are information that the residual programme keeps. Indexed by
+(Proposition~\ref{prop:privacy}); the labels with the requirement, and the
+groups, are information that the residual programme keeps. Indexed by
 multiplicities, which record how often each symbol has been executed,
-executions relative to one fixed set of obligations compose by addition,
+executions relative to one fixed requirement compose by addition,
 with no further condition (Theorem~\ref{thm:multiplicities}). Execution is a polynomial functor, and
 staging is substitution of polynomials (Theorems~\ref{thm:representation}
 and~\ref{thm:substitution}).
@@ -51,23 +51,31 @@ and~\ref{thm:substitution}).
 \paragraph{Each observation needs less.}
 The counts need only the characters, which compose from stage to stage
 (Theorem~\ref{thm:counts-compose}), and the weights only the orders of the
-groups (Theorem~\ref{thm:weights}). Under completeness, contexts free of
-the private symbols see exactly the weight series of the residual
-programme up to masking, with labels forgotten, when the residual
-programmes have literal values and are locally finite
-(Theorem~\ref{thm:full-weights}). With literal values, they see that
-series without masking when no two values of a residual programme are
-complementary (Corollary~\ref{cor:weights-one-sided}), or when the
-residual programmes have finitely many classes in each degree and finite
-weights (Corollary~\ref{cor:weights-finite}). Under completeness, on
-one-sided literal families finite in each degree, contexts see exactly
-the characters with labels forgotten through the counts refined by degree
-(Theorem~\ref{thm:full-counts}), and exactly these characters and the
-weight series with labels forgotten through counts and weights together
+groups (Theorem~\ref{thm:weights}). Under completeness, when the residual
+programmes have literal values, contexts free of the private symbols see
+exactly the transform of their weight series with labels forgotten, and,
+when that series is locally finite, the series itself up to masking
+(Theorem~\ref{thm:full-weights}). They see the series without masking
+when no two values of a residual programme are complementary
+(Corollary~\ref{cor:weights-one-sided}), or when the residual programmes
+have finitely many classes in each degree and finite weights
+(Corollary~\ref{cor:weights-finite}). Under completeness, on residual
+programmes with literal values, finite in each degree, contexts see
+exactly the characters with labels forgotten through the counts refined by
+degree (Theorem~\ref{thm:full-counts}), and, on one-sided literal
+families, exactly these characters and the weight series with labels
+forgotten through counts and weights together
 (Corollary~\ref{cor:counts-weights}); every claim of minimality for counts
-carries that scope. Under structural maximality, what contexts
-see of the weights is known exactly on saturated programmes
-(Section~\ref{sec:context}).
+carries that scope. Under structural maximality, contexts see the weights
+through the positions that every context links, when the residual
+programmes have finite weights and finitely many classes in each degree
+(Theorem~\ref{context:thm-sm-weights}), and the counts through the totals
+of the linked closures, on ground public labels and in the other cases of
+Theorem~\ref{context:thm-sm-counts}. Contexts whose groups fix positions
+can see more of the counts than all contexts with trivial groups
+(Theorem~\ref{context:thm-groups-see-more}); contexts whose groups act
+freely on positions cannot
+(Corollary~\ref{plain:cor-semiregular-contexts}).
 
 \paragraph{Each kind of information is needed on some programme.}
 Staging fails on a small programme if the two stages read different
@@ -87,8 +95,9 @@ Under completeness, plain staging keeps the sets of plain residuals, by
 symbols always and by parts under \cond{private}
 (Theorem~\ref{thm:closure}), and executing a plain module on its private
 symbols composes on sets, and on counts and weights under \cond{rigid}
-(Theorem~\ref{thm:plain-private}). So labels and obligations matter under
-structural maximality. There, stubs encode the obligations, and the labelled
+(Theorem~\ref{thm:plain-private}). So labels and the requirement matter
+under structural maximality. There, stubs encode ground requirements, and
+the labelled
 residuals with stubs represent a plain module on sets beside every context
 that does not use the stub symbol (Theorems~\ref{thm:stubs}
 and~\ref{thm:B2}); no representation scheme that is compositional on sets
@@ -122,7 +131,7 @@ proves.
 % ---------------------------------------------------------------------------
 
 Is the residual programme the least that suffices, and can the contexts see
-all of it? The staging theorem is adequacy: labels, obligations and groups
+all of it? The staging theorem is adequacy: labels, requirements and groups
 suffice. \emph{Minimality} asks whether, for each observation, the
 representation of Section~\ref{sec:context} is the least that suffices.
 The lower bounds of Section~\ref{sec:plain} concern plain representations
@@ -135,8 +144,11 @@ relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together exactly when
 $X_H \approx Y_H$. Under completeness, on one-sided literal families
 finite in each degree, with counts refined by degree,
 Corollary~\ref{cor:counts-weights} gives it: the same characters and the
-same weight series, both with labels forgotten. Outside that scope both
-problems are open. The rest of this subsection concerns plain programmes,
+same weight series, both with labels forgotten. Under structural
+maximality, Theorems~\ref{context:thm-sm-counts}
+and~\ref{context:thm-sm-weights} give, each in its scope, what contexts
+see of the counts and of the weights. Outside these scopes both problems
+are open. The rest of this subsection concerns plain programmes,
 whose residual programmes have the weight $1$ at every index.
 
 \paragraph{Groups that counts and weights cannot tell apart.}
@@ -152,9 +164,9 @@ and the same sums of their permutation characters, which count the left
 cosets in $\mathfrak{S}_4$ that a permutation fixes: $6 + 6 + 24 = 3 \cdot
 12$ at the identity, $6 + 6 + 0 = 3 \cdot 4$ at the products of two
 disjoint transpositions, and $0$ elsewhere. Let $X$ and $Y$ be modules
-with private symbols $H$ whose residual programmes have the same
-obligations once the expressions inert for $H$ are removed, and differ
-only over $K$: there the first has three classes, whose groups act on the
+with private symbols $H$ whose residual programmes have requirements that
+agree off $H$ and at their labels, and differ only over $K$: there the
+first has three classes, whose groups act on the
 positions of $K$ as $V_4$, $V_4$ and $1$, and the second three, whose
 groups act as $C_2$, $C_2$ and $C_2$, all six of one degree. Then $X
 \simeq^H_\mu Y$, by Theorem~\ref{thm:weights} and contextual staging
@@ -202,11 +214,11 @@ as $C_2$, $C_2$ and $C_2$, all six of one degree.
 \end{corollary}
 % status: by hand, proof in the paper
 
-The corollary holds whatever the obligations, for ground programmes and
+The corollary holds whatever the requirements, for ground programmes and
 others. For ground programmes with finitely many clauses that are
 one-partner on $H$, Theorem~\ref{thm:one-partner} had already excluded
-such residual programmes when their obligations agree once the expressions
-inert for $H$ are removed, given enough symbols outside $H$: such
+such residual programmes when their requirements agree off $H$ and at
+their labels, given enough symbols outside $H$: such
 programmes satisfy $X \simeq^H_\mu Y$, as in the example above, and the
 theorem would make $X^\gamma_H$ and $Y^\gamma_H$ equivalent. When the parts
 over the empty list differ, Theorem~\ref{conclusion:p-subgroups} constrains
@@ -241,8 +253,8 @@ degree.
 
 \begin{question}\label{q:closed}
 Are there plain programmes $X$ and $Y$ and a set of symbols $H$ such that
-$X_H$ and $Y_H$ have the same obligations once the expressions inert for
-$H$ are removed, and equivalent parts over the labelled lists other than
+$X_H$ and $Y_H$ have requirements that agree off $H$ and at their labels,
+and equivalent parts over the labelled lists other than
 $\emptyconf$, while their parts over $\emptyconf$ have the same weights and
 are not equivalent as groupoids over $\Rc$ with weights and degrees?
 \end{question}
@@ -262,9 +274,10 @@ clauses.
 
 \begin{proof}
 Every class of $X_H$ and of $Y_H$ is closed, so their parts over the lists
-other than $\emptyconf$ are empty. As they have no label, every literal on
-$H$ among their obligations is inert for $H$; the others are the literals
-$f^s(x)$ with $f \notin H$, which completeness adds on both sides. Their
+other than $\emptyconf$ are empty. As they have no label, their
+requirements agree at their labels; and they agree off $H$, where they are
+empty under structural maximality, as every literal of $X$ and of $Y$ is
+on $H$, and hold every literal under completeness. Their
 parts over $\emptyconf$ have the same weights and are not equivalent
 (Example~\ref{one-partner:rings}).
 \end{proof}
@@ -288,9 +301,20 @@ The classes over $\emptyconf$ of such programmes are finitely many in each
 degree. By Proposition~\ref{prop:weights-decide}, their minimal
 interactions would differ in infinitely many entries, their parts over
 $\emptyconf$ in infinitely many degrees, and both programmes would need a
-minimal interaction of rank at least $2$; a programme with finitely many
-clauses can have infinitely many minimal interactions
-(Remark~\ref{one-partner:finite-programmes}). By
+minimal interaction of rank at least $2$; by
+Proposition~\ref{one-partner:exponential}, one of them would need more
+than exponentially many minimal interactions, of unbounded ranks, and a
+programme with finitely many clauses can have infinitely many minimal
+interactions (Remark~\ref{one-partner:finite-programmes}). Growth alone
+cannot rule such a pair out: the equations that equal weights impose on
+the differences of the numbers of minimal interactions have a nonzero
+solution that stays, in every size and rank, within the numbers of one
+programme with finitely many clauses
+(Proposition~\ref{one-partner:room}), so a negative answer must say which
+arrays of numbers such programmes realise. Adding a spine to every clause
+keeps both the equal weights and the equivalence, in both directions
+(Remark~\ref{one-partner:spines}), so a pair may be sought among
+programmes whose clauses all carry a spine. By
 Theorem~\ref{thm:one-partner}, with finitely many clauses, they cannot both
 be ground and one-partner on $H$, given enough symbols outside $H$.
 Searches by computer over hundreds of thousands of small ground programmes
@@ -315,99 +339,359 @@ The weights decide two classes of ground programmes with finitely many
 clauses (Proposition~\ref{one-partner:two-classes}). In the first, for one
 symbol $f \in H$ and one ground term $t$, each clause lists $f^+(t)$ and
 $f^-(t)$, each as many times as the other. In the second, each clause is
-empty, or has one positive and one negative literal on $H$, or lists
-$f^+(t)$, $f^-(t)$, $g^+(u)$ and $g^-(u)$, for two fixed literals
-$f^+(t)$ and $g^+(u)$ on $H$ with $(f, t) \neq (g, u)$; the programme $Y$
-of Example~\ref{one-partner:rings} is one of them. In both classes a
+empty, or has one positive and one negative literal on $H$, or lists four
+literals $f_1^+(t_1)$, $f_2^+(t_2)$, $g_1^-(u_1)$ and $g_2^-(u_2)$ on $H$,
+the same four for every such clause, not necessarily distinct; the
+programme must not be \emph{near-diagonal}, a condition on the two-literal
+clauses (Appendix~\ref{one-partner:weights}), and two programmes of the
+class may differ in their clauses with four literals. The programme $Y$ of
+Example~\ref{one-partner:rings} is one of them. In both classes a
 programme can have minimal interactions of unbounded rank, and of two
 ranks with one number of instances, so that
-Proposition~\ref{prop:weights-decide}(3b)--(3d) does not apply; the
-proofs are analytic. In general, beyond these classes and the cases of
-Proposition~\ref{prop:weights-decide}(3) and
-Theorem~\ref{thm:one-partner}, the question is open.
+Proposition~\ref{prop:weights-decide}(3b)--(3d) and
+Proposition~\ref{one-partner:exponential} do not apply; the proofs are
+analytic. The near-diagonal programmes are open, and so, beyond these
+classes and the cases of Propositions~\ref{prop:weights-decide}(3)
+and~\ref{one-partner:exponential} and Theorem~\ref{thm:one-partner}, is
+the question in general.
 
 \paragraph{Plain contexts.}
-All the contexts used above to tell programmes apart are plain.
+All the contexts used above to tell programmes apart are plain. Under
+structural maximality, given enough fresh symbols, plain contexts see
+everything that contexts see on sets, and on counts everything that
+contexts with trivial groups see (Corollary~\ref{cor:plain-contexts});
+contexts whose groups act freely on positions see no more
+(Corollary~\ref{plain:cor-semiregular-contexts}). Contexts with other
+groups can see more: the two programmes of
+Theorem~\ref{context:thm-groups-see-more} have the same counts beside
+every context with trivial groups and the same weights beside every
+context, under either completion, and a context whose group fixes some
+positions of its list separates them. Their characters differ by a twist
+by units, which no context with trivial groups sees
+(Proposition~\ref{context:prop-twists}). For programmes with finitely many
+classes, all over their list and of degree $1$, the twists are all that
+contexts with trivial groups miss, and eleven plain contexts see all that
+these contexts see, one of them meeting two instances of the module
+(Theorem~\ref{plain:thm-twists-generate}). The same holds in every degree
+on every list, labelled by itself, whose values are literals with one sign
+for each symbol and whose variable components are not variants of each
+other, whatever their groups, with the twists read on the support of the
+character, and finitely many plain contexts see all that these contexts
+see (Theorem~\ref{context:thm-support-twists}). What remains open is what
+the contexts with trivial groups see in general.
 
 \begin{question}\label{q:groups-plain}
-Let $H$ be a set of symbols with infinitely many symbols outside it, and
-$X$ and $Y$ programmes such that $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$
-have the same counts and the same weights for every plain context $T$ for
-$H$. Do $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts and the
-same weights for every context $W$ for $H$?
+Let $H$ be a set of symbols with infinitely many symbols outside it. On
+modules with private symbols $H$ whose residual programmes under
+completeness are finite in each degree and have literal values, which
+relation between the characters of these residual programmes, with labels
+forgotten, do the counts, refined by degree, beside the contexts for $H$
+with trivial groups decide? When the lists are made of blocks as in
+Proposition~\ref{context:prop-twists}, is it the equivalence generated by
+the twists by units?
 \end{question}
 % status: open
 
-For two programmes $X^\rho$ and $X^{\rho'}$ of Example~\ref{ex:sixteen},
-with $\sy e \notin H$, the answer is yes: plain contexts see the Gassmann
-class of $\rho(G)$ (Theorem~\ref{thm:wheels}), the empty context sees
-$|G|$ (Example~\ref{ex:sixteen}), and by Corollary~\ref{thm:gassmann} no
-context sees more. Under completeness, plain contexts see what all
-contexts see of the weights in the scopes of Theorem~\ref{thm:full-weights}
-and Corollary~\ref{cor:weights-one-sided}, whose probes are plain, and of
-the counts refined by degree on one-sided literal families finite in each
-degree with ground values, given infinitely many symbols outside $H$ that
-the residual programmes do not use (Theorem~\ref{thm:full-counts}).
-Under structural maximality the answer for weights is yes on saturated
-programmes (Section~\ref{sec:context}) and open in general. For counts
-that are not ground it is open under either completion.
+All contexts for $H$ decide the equality of these characters
+(Theorem~\ref{thm:full-counts}(1)), and plain contexts decide it when the
+values are ground or the framed images semiregular
+(Theorem~\ref{thm:full-counts}(2), (3)). In general the relation lies
+strictly between that equality, which
+Theorem~\ref{context:thm-groups-see-more} shows is not needed, and, on
+one-sided literal families, the equality of the characters at the
+elements that generate semiregular subgroups
+(Proposition~\ref{context:prop-semiregular-part}), which
+Example~\ref{context:ex-semiregular-part} shows is not enough. On the
+triangle and hexagon of Theorem~\ref{context:thm-groups-see-more}, for
+modules with finitely many classes, all over that list and of degree $1$,
+the answer to the second part is yes
+(Theorem~\ref{plain:thm-twists-generate}), and the counts beside plain
+contexts determine the character of such a module exactly when it lies
+outside an explicit arithmetic set; on that set the relation is coarser
+than the equality of the characters
+(Corollary~\ref{plain:cor-twists-decide}(3)). More generally, let the
+residual programmes have finitely many classes, of any degrees, all over
+one list whose values are literals with one sign for each symbol and whose
+variable components are not variants of each other, with any finite
+groups. Then the relation is that of support twists between the
+characters with labels forgotten, and finitely many plain contexts decide
+it (Theorem~\ref{context:thm-support-twists}, with the reduction to the
+residual programmes in the proof of Theorem~\ref{thm:full-counts}); when
+the blocks of Proposition~\ref{context:prop-twists} are the variable
+components, support twists are twists, and the answer to the second part
+is yes. So, on these lists, the relation differs from the equality of the
+characters only when the list has several variable components and a
+support twist moves a character: with one variable component it is that
+equality, without groundness or semiregularity, and so it is with
+semiregular actions under the condition of
+Proposition~\ref{context:prop-twist-condition}. The twists need to be
+admissible only on the support, and orbits of two lengths can remove a
+twist (Example~\ref{context:ex-support-twist}). For abelian groups
+finitely many levels decide, determined by the exponent $E$ of the group:
+the levels that divide $E$ when every prime is coherent, where the
+relation is again the equality of the characters; the levels below an
+explicit bound, from a chain of cosets, when exactly one prime is not;
+and, in
+general, the levels below a bound fixed by a number $d(E)$ that can be
+computed from $E$ but for which no closed form is known
+(Theorem~\ref{context:prop-levels}). Under structural
+maximality, plain contexts see what all contexts see of the counts on
+ground public labels, whatever the groups and the totals; on semiregular
+framed images when the labels of the linked closures follow their values
+and the linked closures have finitely many classes over each list
+(Theorem~\ref{context:thm-sm-counts}(2)--(4)); on the programmes $X^\rho$
+of Example~\ref{ex:sixteen} (Theorem~\ref{thm:wheels} and
+Corollary~\ref{thm:gassmann}); and on two directed triangles with infinite
+totals, a class that is not ground, where they see the character of the
+objects over both triangles only through the average of its values at
+$\langle a, b \rangle$ and $\langle a, -b \rangle$, and the totals of the
+linked closures need not agree (Theorem~\ref{context:thm-two-triangles}
+and Corollary~\ref{context:cor-two-triangles}). More generally, on a list
+split into two parts with abelian groups, when the linked closures differ
+only in finitely many objects over the list and have, besides, objects
+over each part, infinitely many over one, the counts see the objects over
+the list only through the average of their character over the generators
+of the cyclic subgroups that its two components generate, and exactly
+through it when, besides, the list is labelled by itself, its values are
+literals on public symbols, no two of them complementary, the parts have
+no common symbol, the other objects of the closures with symbols of both
+parts are finitely many and lie over variants of the list, and infinitely
+many public symbols are fresh for both programmes
+(Theorem~\ref{context:thm-split-lists}). With infinitely many objects
+over both parts, the relation that contexts with trivial groups decide is
+coarser there too, again at a support twist: two programmes related by
+one, with the same weights beside every context and the same counts
+beside every context with trivial groups, are separated by a sum of two
+probes, one on each part (Example~\ref{context:ex-split-between}). In
+general, there, equal counts beside these contexts lie strictly between
+equal averages and equal sums of the character over unit powers taken
+orbit length by orbit length on each part; when the group of one part is
+trivial, as when that part is a single literal $\sy k^+(w)$, they amount
+to a support twist on the other part (Theorem~\ref{context:thm-split-plain});
+and contexts that meet one part through ring covers and the other through
+one clause for each of its variable components decide exactly whether the
+restrictions of the objects over the list to the first part are related
+by a support twist (Theorem~\ref{context:thm-leaf-contexts}). When each
+part is a single variable component and the other objects lie over the
+parts, the relation is the equality of the averages, as for all contexts,
+whatever the actions of the groups, and the contexts $[\lambda]$ with
+finitely many trees of ring-cover contexts on the two parts decide it
+(Theorem~\ref{context:thm-connected}); there, equal sums
+over unit powers together with equal restrictions to the parts are not
+enough (Example~\ref{context:ex-deeper-tree}). Equal averages need not come
+from a twist, nor from unit powers taken on each part
+(Example~\ref{context:ex-averages-twists}). And when the
+residual programmes
+have objects over a clause $[\sy f^+(x), \sy f^-(x)]$, every term in which an
+object with a position on $\sy f$, or with a link between two literals on
+$\sy f$, takes part is infinite, so that the counts see these objects only
+through their lists, up to the labels in $Q_X$; this gives a sufficient
+condition and part of its converse (Theorem~\ref{context:thm-relays}).
+Open are: Theorem~\ref{context:thm-sm-counts}(4) without the condition
+that labels follow values, where contexts do not see the labels at the
+positions that they require (Lemma~\ref{context:lem-required-labels}): the
+wheels then read totals with these labels forgotten, at closed sets, and
+what is missing is that such totals at the linked sets that are not closed
+are determined by those at closed sets, as
+Lemma~\ref{context:lem-averaging} gives when the labels are kept; the
+exact invariant with infinite totals when the automorphisms of a list are
+not the products of those of two parts, when the parts share variables, or
+when only unions of parts have infinite fibres; whether the equality of
+the averages is necessary on split lists without the conditions of
+Theorem~\ref{context:thm-split-lists}(2) and of
+Proposition~\ref{context:prop-finite-probes}, and which relation contexts
+with trivial groups decide there when a part has several variable
+components: whether, when the groups of the components act semiregularly
+on them, it is $Q_X = Q_Y$ with the equality of the sums over unit powers
+taken on each part, a first case being the two parts of
+Example~\ref{context:ex-two-components}, which have equal sums and which a
+sum of two probes separates, while the plain contexts of
+Theorems~\ref{context:thm-split-plain}(2)
+and~\ref{context:thm-leaf-contexts} do not; and what it is when these
+groups do not act semiregularly; for
+residual
+programmes with objects over a clause $[\sy f^+(x), \sy f^-(x)]$, whether
+the lists
+of the objects with a position on $\sy f$ must agree with their labels
+kept outside $Q_X$, and the converse when objects with a link between two
+literals on $\sy f$ have nonempty lists; whether the twists generate on
+lists whose variable components are variants of each other, a first case
+being two copies of the triangle and hexagon on the same two symbols, with
+two classes of the groups $C \times 1$ and $1 \times C$ against two of the
+groups $C \times 1$ and $1 \times C^*$ (on four symbols no twist relates
+them, and a ring-cover context separates them:
+Appendix~\ref{context:app-abelian-lists}), and for classes over several
+lists; a closed form for the number of levels, and the levels for groups
+that are not abelian; and whether, under the
+condition of Proposition~\ref{context:prop-twist-condition}, plain
+contexts see what all contexts see beyond the lists of
+Theorem~\ref{context:thm-support-twists}. Of the weights, plain contexts see what all contexts see in
+the scopes of Theorems~\ref{thm:full-weights}
+and~\ref{context:thm-sm-weights}(2), and beyond these it is open whether
+they do.
 
 % ---------------------------------------------------------------------------
 \subsection{Other problems}\label{sec:other-problems}
 % ---------------------------------------------------------------------------
 
 \paragraph{Counts.}
-Beyond Theorems~\ref{thm:wheels} and~\ref{thm:full-counts}, what contexts
-see of the counts is open, in particular for values that are not
-one-sided, where a context can link its own literals. With the groups
-kept, counts compose with no hypothesis, and $\cxc{H}$ is a congruence for
-execution (Theorems~\ref{thm:staging} and~\ref{thm:algebra}). With the
-groups forgotten, the congruence holds when $\rigpub{A}{\Sym}$ holds for
-both programmes (Section~\ref{sec:context}); whether $X \cxc{H} Z$ implies
-$(X_A)^\flat \cxc{H \cup A} (Z_A)^\flat$ without rigidity is open.
+Beyond Theorems~\ref{thm:wheels}, \ref{thm:full-counts}
+and~\ref{context:thm-sm-counts}, what contexts see of the counts is open:
+under completeness, for values that are plain terms when the framed images
+are not semiregular; under structural maximality, for labels that are not
+ground when a total of a linked closure is infinite, and when the framed
+images are not semiregular. With infinite totals the mechanism is
+masking: an infinite fibre at one slot of a shape makes its term infinite
+whatever the fibres at the other slots are, unless one is empty
+(Lemma~\ref{context:lem-shapes}), so contexts see less than the totals.
+On split lists they see the objects over the whole list only through an
+average of their character, and, under the conditions of
+Theorem~\ref{context:thm-split-lists}(2), among them literal values on two
+parts with no common symbol, exactly through it, as on two triangles
+(Theorem~\ref{context:thm-two-triangles}), and, when each part is a single
+variable component and the other objects lie over the parts, contexts
+with trivial groups see the same (Theorem~\ref{context:thm-connected});
+when the residual programmes
+have objects over a clause $[\sy f^+(x), \sy f^-(x)]$, they see the
+objects with a position on $\sy f$ only through their lists, up to the
+labels in $Q_X$ (Theorem~\ref{context:thm-relays}). The
+totals of the residual programmes need not agree, even when they are
+finite, because labels at positions that are always required are not seen
+(Example~\ref{context:ex-labels-values}); when the labels follow the values
+and the totals are finite, it is open whether they must; when the totals
+are infinite they need not (Example~\ref{context:ex-linked-closure}).
+
+Contexts with trivial groups do not see twists by units, and on the
+triangle and hexagon of Theorem~\ref{context:thm-groups-see-more} they see
+nothing else; eleven plain contexts see as much there, and the ten of them
+that meet one instance of the module do not suffice without the eleventh,
+which meets two (Theorem~\ref{plain:thm-twists-generate} and
+Example~\ref{plain:ex-one-instance}). When no element of the group has two
+components of distinct orders with a common divisor of at least $3$,
+twists change no character, and when one has, some twist moves it out of
+the subgroup that it generates
+(Proposition~\ref{context:prop-twist-condition}); under that condition,
+contexts with trivial groups would see the whole character if the twists
+generated what they see. In general the counts beside contexts with
+trivial groups are polynomials in the values of the character at the
+holonomies of their shapes, which twists do not change
+(Proposition~\ref{context:prop-twists}). On lists whose variable
+components are not variants of each other, whatever their groups, the
+polynomials realised by cover contexts, which are plain, separate the
+characters that no support twist relates, through power sums over cycles
+of copies, and they need no rings
+(Theorem~\ref{context:thm-support-twists}); the twists need to be
+admissible only on the support (Example~\ref{context:ex-support-twist}),
+and, for abelian groups, finitely many levels of the cycles decide,
+bounded in terms of the exponent of the group
+(Theorem~\ref{context:prop-levels}). On split lists
+with infinitely many objects over both parts, the relation that contexts
+with trivial groups decide lies strictly between the equality of the
+averages and that of sums of the character over unit powers, and is a
+support twist on one part when the group of the other is trivial
+(Theorem~\ref{context:thm-split-plain} and
+Example~\ref{context:ex-split-between}); when each part is a single
+variable component, it is the equality of the averages, whatever the
+actions, read by trees of ring-cover contexts, in which the copies of a
+cycle move as wholes and so tie the powers taken on orbits of different
+lengths together (Theorem~\ref{context:thm-connected} and
+Lemma~\ref{context:lem-whole-copies}). Lists whose components are
+variants of each other, classes over several lists, a closed form for the
+number of levels, levels for groups that are not abelian, and plain
+contexts on split lists whose parts have several variable components are
+open; on such parts a sum of two probes, whose groups act inside one
+instance, separates programmes that the plain contexts of
+Theorems~\ref{context:thm-split-plain}(2)
+and~\ref{context:thm-leaf-contexts} do not
+(Example~\ref{context:ex-two-components}).
+
+With
+the groups kept, counts compose with no hypothesis, and $\cxc{H}$ is a
+congruence for execution (Theorems~\ref{thm:staging}
+and~\ref{thm:algebra}). With the groups forgotten, the congruence holds
+when $\rigpub{A}{\Sym}$ holds for both programmes
+(Section~\ref{sec:context}), and not always when it holds for one
+(Proposition~\ref{context:prop-rigid-both}); it also holds when the
+executions at the first stage have the same counts, and, under
+completeness with literal values, whenever the first stage contains the
+private symbols, with an exact criterion at the other stages
+(Proposition~\ref{context:prop-forgetting-stage}). A criterion under
+structural maximality is open.
 
 \paragraph{Weights.}
-Under structural maximality the exact invariant for weights is open: the
-sufficient and the necessary conditions of Section~\ref{sec:context}
-coincide on saturated programmes, and a label at a position that is forced
-whenever its clause takes part can be invisible. Under completeness the
-exact invariant without local finiteness is open.
+Under structural maximality the weights are known exactly when the
+residual programmes have finite weights and finitely many classes in each
+degree, given infinitely many fresh symbols
+(Theorem~\ref{context:thm-sm-weights}). Beyond these the exact invariant
+is open, and it is not made of the sums of the coefficients of the weight
+series over classes of configurations
+(Proposition~\ref{context:prop-sm-limits}); whether fewer fresh symbols
+suffice is open too. Under completeness the transform of the weight
+series is exact when the values are literals
+(Theorem~\ref{thm:full-weights}); for values that are plain terms the
+exact invariant is open.
 
 \paragraph{Obligations.}
-On a set of symbols $A$, two sets of obligations act alike in every
-context exactly when they require the same literals on $A$
+A requirement is presented by a set of expressions exactly when it is
+ground (Theorem~\ref{thm:ground-instances}(4)), and stubs encode exactly
+these requirements, with a symbol of which the programme is free
+(Theorem~\ref{thm:stubs}); beyond them a plain
+programme can fail to act as a requirement does: for the renamings of one
+literal, no plain programme does so beside every context (the paragraph
+after Proposition~\ref{prop:gadget}). On a set of symbols $A$, two sets of
+obligations act alike in every context exactly when they present
+requirements with the same literals on $A$
 (Proposition~\ref{prop:obligations-equivalent}).
 Appendix~\ref{app:obligations} describes the classes of this equivalence by
 their bases, decides it over a finite set of symbols, and computes the
-basis of a finite set whose arguments are linear. What remains open is a
-finite description of the basis of a finite set of obligations over a
-finite set of symbols when the arguments are not linear: it is a decidable
-set (Proposition~\ref{prop:basis-membership}), and it can be infinite
-(Example~\ref{ex:infinite-basis}).
+basis of a finite set whose arguments are linear. Deciding the equivalence
+is $\mathrm{coNP}$-complete, already over one constant
+(Proposition~\ref{prop:hull-cost}), and deciding whether a literal lies in
+the basis is $\Pi_2^{\mathrm{p}}$-complete, already for linear arguments
+(Proposition~\ref{prop:basis-cost}). The basis is a decidable set
+(Proposition~\ref{prop:basis-membership}), and it can be infinite
+(Example~\ref{ex:infinite-basis}): already for two terms over one
+constant, whose infinite basis is described in full
+(Proposition~\ref{prop:whole-basis}), while sets with one term, of depth
+at most $1$, or with linear terms, have finite bases
+(Remark~\ref{rem:small-bases}). Finitely many terms with finitely many
+exceptions, or with disequations, describe no infinite basis
+(Remark~\ref{rem:finite-descriptions}). What remains open is a finite
+description of the basis in general, whether its finiteness is decidable,
+and a criterion for it read off the obligations.
 
 \paragraph{Public links.}
-Question~\ref{q:cycle} asks when a representation scheme that is
-compositional on sets can execute a live public link that lies only on
-cycles, in classes with no unlinked occurrence. Both outcomes occur
-(Section~\ref{sec:limits}): the identity wire $[\sy c^+, \sy c^-]$ is
-executed invisibly against every plain context in which $\sy c$ occurs only
-in the literals $\sy c^+$ and $\sy c^-$, and a plain context separates the
-swap wire. A natural guess, which we have neither made precise nor tested,
-is that such a link can be executed exactly when every path through the
-module acts on the context's terms as a direct link does. Under
-completeness, Theorem~\ref{thm:caps} separates on counts and weights every
-public link that is live under completeness, and on sets those for which
-an interaction as in its part~(1) exists and those that lie on a cycle of a
-class with an unlinked occurrence; which of the other public links a
-scheme that is compositional on sets can execute is open.
+A live public link can be executed on sets with labels and requirement
+exactly when it is transparent: every private class that a context can
+enter at a literal of $\Lambda$ leaves the plain residual $[c^-(x),
+c^+(x)]$, with one variable $x$; and a link that is live under
+completeness can be executed on sets exactly when the same holds for the
+private classes under completeness (Theorem~\ref{thm:transparent}). So the
+transparent wire $[\sy c^-(x), \sy c^+(x)]$ can be executed against every
+plain context, while the identity wire $[\sy c^+, \sy c^-]$, executed
+invisibly against plain contexts in which $\sy c$ occurs only in the
+literals $\sy c^+$ and $\sy c^-$, and the swap wire cannot. Transparency is
+undecidable for finite modules, and the modules whose live links are not
+executable can be listed by an algorithm
+(Theorem~\ref{thm:transparency-undecidable}). Open are the side with
+stubs, which executes every public link at once, when some public literal
+lies outside $\Lambda$, and the links that are not live, for which
+transparency is enough but not always necessary
+(Question~\ref{q:public-links}); and whether transparency is decidable
+when the private literals of the module are ground.
 
 \paragraph{Plain representations.}
 Plain contexts that may use enough fresh symbols tell programmes apart as
-well as all contexts do on sets, and as well as contexts with trivial
-groups do on counts (Corollary~\ref{cor:plain-contexts}). Whether they also
-do as well on counts as contexts whose clauses carry groups is part of
-Question~\ref{q:groups-plain}, and whether narrow plain contexts are as
-strong is open. So is a bound on the number of distinct links that a plain
+well as all contexts do on sets, and as well on counts as contexts with
+trivial groups (Corollary~\ref{cor:plain-contexts}) and contexts whose
+groups act freely on positions
+(Corollary~\ref{plain:cor-semiregular-contexts}); contexts with other
+groups can do better (Theorem~\ref{context:thm-groups-see-more}), and
+Question~\ref{q:groups-plain} asks by how much. Narrow plain contexts,
+whose literals have the symbols of public literals of the requirements of
+the modules, are as strong in the scopes of
+Proposition~\ref{context:prop-narrow}; whether they are as strong in
+general is open. So is a bound on the number of distinct links that a plain
 representation needs, beyond the bound class by class of
 Proposition~\ref{prop:LB}(1). Under completeness most limits of
 Section~\ref{sec:limits} disappear, and those that come from competition
