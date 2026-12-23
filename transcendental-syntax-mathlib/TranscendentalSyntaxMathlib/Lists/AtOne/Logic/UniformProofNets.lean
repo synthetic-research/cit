@@ -1,26 +1,20 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NetPoints
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformNets
+import TranscendentalSyntaxMathlib.ProofNets.NetsOfProofs
 import TranscendentalSyntaxMathlib.ProofNets.ParInversion
-import TranscendentalSyntaxMathlib.ProofNets.Sequentialization
 
 /-!
 # Proof nets and uniform points
 
 The consequences of sequentialization (`IsProofNet.proofLinking` in `Sequentialization`) for the
-semantics of Paper III (Logic) at main 5b57eef5. With the soundness half in `UniformNets`
-(`isProofNet_of_proofLinking`), the proof nets of a formula with distinct leaves are the linkings of
-its proofs without mix, and the results of `UniformProofs` and `UniformNets` on the linkings of
-proofs hold for all proof nets. Lemma 5.3 (LOG-048) for proof nets, by sequentialization, and for
-mix nets, by Fleury and Retoré's theorem, is in `NetPoints`
-(`IsProofNet.linkingSeries_mem_uniformPoints`, `IsMixNet.linkingSeries_mem_uniformPoints`); the
-results below use it for proof nets.
+semantics of Paper III (Logic) at main 5b57eef5. With Danos and Regnier's theorem without mix
+(`isProofNet_iff_proofLinking` in `NetsOfProofs`, which `ProofNets/` proves combinatorially), the
+proof nets of a formula with distinct leaves are the linkings of its proofs without mix, and the
+results of `UniformProofs` and `UniformNets` on the linkings of proofs hold for all proof nets.
+Lemma 5.3 (LOG-048) for proof nets, by sequentialization, and for mix nets, by Fleury and
+Retoré's theorem, is in `NetPoints` (`IsProofNet.linkingSeries_mem_uniformPoints`,
+`IsMixNet.linkingSeries_mem_uniformPoints`); the results below use it for proof nets.
 
-* **Danos and Regnier's theorem without mix** (`isProofNet_iff_proofLinking`,
-  `proofLinking_and_not_isProofNet`), which the paper cites in Section 5, the paragraph
-  "Formulas and proofs", for a formula with distinct leaves: its proof nets are the linkings of
-  its proofs without mix. The leaves must be
-  distinct: two copies of one axiom, joined by a tensor and then by two pars, give a proof of
-  `((j ⊗ j) ⅋ i) ⅋ i` whose linking `{(i, j)}` is not a proof net.
 * **Tight types at F_rec, for a formula** (`uniformPoints_tight_eq`): the theorem (LOG-154, being
   placed in Paper III (Logic) Section 5.6) for a formula with distinct leaves, with `c_0 = n` other
   than the record mark `m`: its uniform points at `F_rec` in the tight interpretations are exactly
@@ -28,9 +22,9 @@ results below use it for proof nets.
 * **Tight types at F_rec, for a sequent** (`isProofNet_sequentPar_iff`,
   `uniformPoints_tight_eq_sequent`, `uniformPoints_tight_sequentPar_perm`): the theorem's "and so
   of every sequent". A sequent `G :: Γ` with distinct leaves stands for the par of its formulas
-  (`Sequent.par`, in `ParInversion`). By par inversion, the proof nets of that par are the
-  linkings of the proofs of the sequent without mix, so its uniform points are exactly their
-  series, and they do not depend on the order of the formulas.
+  (`Sequent.par`, in `ParInversion`). By Danos and Regnier's theorem and par inversion, the proof
+  nets of that par are the linkings of the proofs of the sequent without mix, so its uniform
+  points are exactly their series, and they do not depend on the order of the formulas.
 * **Two interpretations** (`IsProofNet.mem_points_twoInterpretations`,
   `mem_points_twoInterpretations_iff`, `exists_marks_spare`): the first sentence of the corollary
   "Two interpretations" (label `proofs:cor:rec-count`, being placed in Paper III (Logic) Section
@@ -53,15 +47,14 @@ results below use it for proof nets.
 Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.Term`); `Term.vars`
 (from `Interactions.Renaming`). Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves` (from `Switchings`); `IsProofNet`, `ProofLinking`,
-`ProofLinking.axiomRule`, `ProofLinking.tensor`, `ProofLinking.par`, `Sequent.DistinctLeaves`,
-`Sequent.DistinctLeaves.perm`, `IsLinking` (from `Linkings`); `Sequent.par`,
-`Sequent.distinctLeaves_par`, `ProofLinking.sequentPar_iff`, `ProofLinking.exchange_iff` (from
-`ParInversion`); `linkingSeries` (from `UniformProofs`); `IsProofNet.proofLinking` (from
-`Sequentialization`); `IsProofNet.linkingSeries_mem_uniformPoints` (from `NetPoints`);
-`isProofNet_of_proofLinking`, `isProofNet_tight`, `isProofNet_twoInterpretations`
-(from `UniformNets`); `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints`,
-`points_leaf_pos`, `points_leaf_neg` (from `Interpretations`); `subset_closureOn`,
-`Series.liesOn_zero` (from `InterfacePolars`); `Series.relabel` (from `AtOne.Relabelling`);
+`Sequent.DistinctLeaves`, `Sequent.DistinctLeaves.perm`, `IsLinking` (from `Linkings`);
+`Sequent.par`, `Sequent.distinctLeaves_par`, `ProofLinking.sequentPar_iff`,
+`ProofLinking.exchange_iff` (from `ParInversion`); `linkingSeries` (from `UniformProofs`);
+`IsProofNet.linkingSeries_mem_uniformPoints` (from `NetPoints`); `isProofNet_iff_proofLinking`
+(from `NetsOfProofs`); `isProofNet_tight`, `isProofNet_twoInterpretations` (from `UniformNets`);
+`Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints`, `points_leaf_pos`,
+`points_leaf_neg` (from `Interpretations`); `subset_closureOn`, `Series.liesOn_zero` (from
+`InterfacePolars`); `Series.relabel` (from `AtOne.Relabelling`);
 `Formula.points` (from `BlockTests`); `RecAccepts` (from `AtomTests`); `shapeInterpretation`,
 `shapeInterpretation_mem` (from `UniformRecords`); `spareInterpretation`, `spareInterpretation_mem`
 (from `SpareClauses`); `markShape` (from `LeafFacts`); `exists_marks_injOn` (from `Wires`); `Series`
@@ -75,34 +68,6 @@ open TranscendentalSyntax TranscendentalSyntax.ProofNets
 universe u v
 
 variable {Sym : Type u} [DecidableEq Sym] {Atom : Type v}
-
-/-! ## Proof nets and proofs -/
-
-/-- **Danos and Regnier's theorem without mix** (cited by Paper III (Logic) at main 5b57eef5,
-Section 5, the paragraph "Formulas and proofs"), for a formula with distinct leaves: its proof
-nets are the linkings of its proofs without mix. Sequentialization gives one direction
-(`IsProofNet.proofLinking`) and the semantics the other (`isProofNet_of_proofLinking`). -/
-theorem isProofNet_iff_proofLinking {atom : Sym → Atom} {s : Sym → Sign} {F : Formula Sym}
-    (hF : F.DistinctLeaves) {L : Finset (Sym × Sym)} :
-    IsProofNet atom s F L ↔ ProofLinking atom s false [F] L :=
-  ⟨IsProofNet.proofLinking, isProofNet_of_proofLinking s hF⟩
-
-/-- **The equivalence needs distinct leaves.** Two copies of one axiom `⊢ j, i`, joined by a
-tensor and then by two pars, give a proof of `((j ⊗ j) ⅋ i) ⅋ i` whose linking is `{(i, j)}`, as
-the union of the two linkings merges the copies; it is not a proof net, as the leaves repeat. -/
-theorem proofLinking_and_not_isProofNet {atom : Sym → Atom} {s : Sym → Sign} {i j : Sym}
-    (hi : s i = .pos) (hj : s j = .neg) (hij : atom i = atom j) :
-    ProofLinking atom s false [.par (.par (.tensor (.leaf j) (.leaf j)) (.leaf i)) (.leaf i)]
-        {(i, j)} ∧
-      ¬ IsProofNet atom s (.par (.par (.tensor (.leaf j) (.leaf j)) (.leaf i)) (.leaf i))
-        {(i, j)} := by
-  refine ⟨?_, fun h => ?_⟩
-  · have ha : ProofLinking atom s false [.leaf j, .leaf i] {(i, j)} := .axiomRule hi hj hij
-    have ht := ProofLinking.tensor ha ha
-    rw [Finset.union_self] at ht
-    exact .par (.par ht)
-  · have hd : Disjoint ({j} : Finset Sym) {j} := h.1.1.1.2.2
-    exact Finset.disjoint_left.mp hd (Finset.mem_singleton_self j) (Finset.mem_singleton_self j)
 
 /-! ## The uniform points at `F_rec` -/
 
@@ -123,7 +88,8 @@ theorem uniformPoints_tight_eq {m n o : Sym} (hn : n ≠ m) {atom : Sym → Atom
 /-! ## Sequents -/
 
 /-- **Danos and Regnier's theorem without mix, for a sequent** with distinct leaves: the proof
-nets of the par of its formulas are the linkings of the proofs of the sequent without mix. -/
+nets of the par of its formulas are the linkings of the proofs of the sequent without mix, by the
+theorem for a formula (`isProofNet_iff_proofLinking`) and par inversion. -/
 theorem isProofNet_sequentPar_iff {atom : Sym → Atom} {s : Sym → Sign} {G : Formula Sym}
     {Γ : List (Formula Sym)} (hΓ : Sequent.DistinctLeaves (G :: Γ)) {L : Finset (Sym × Sym)} :
     IsProofNet atom s (Sequent.par G Γ) L ↔ ProofLinking atom s false (G :: Γ) L :=
