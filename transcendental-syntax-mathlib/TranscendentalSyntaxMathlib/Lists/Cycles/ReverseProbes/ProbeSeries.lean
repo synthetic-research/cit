@@ -85,7 +85,7 @@ theorem scalarSum_log [Fintype (Matching P s t)] (hne : a ≠ b)
   rw [scalarSum_eq_series hne hs ht,logSeries_lt_one h]
 
 
-/-! ## Scalar coefficient of enriched weighted execution -/
+/-! ## Scalar coefficient of weighted programme execution -/
 
 abbrev ProbeProgramme (a b : Symbol) (P : ι → Term Symbol × Term Symbol)
     (s t : Term Symbol) :=
@@ -93,9 +93,9 @@ abbrev ProbeProgramme (a b : Symbol) (P : ι → Term Symbol × Term Symbol)
 
 abbrev ProbeScalar [DecidableEq Symbol] (a b : Symbol) (P : ι → Term Symbol × Term Symbol)
     (s t : Term Symbol) :=
-  {c : EnrichedExecution (EnrichedObject.embed (ProbeProgramme a b P s t)) (probeSelection a b) //
+  {c : ProgrammeExecution (Programme.embed (ProbeProgramme a b P s t)) (probeSelection a b) //
     LabelledClause.Variant
-      (EnrichedExecution.residual (EnrichedObject.embed (ProbeProgramme a b P s t))
+      (ProgrammeExecution.residual (Programme.embed (ProbeProgramme a b P s t))
         (probeSelection a b) c) []}
 
 private theorem labelled_variant_nil (R : LabelledClause Symbol)
@@ -106,30 +106,30 @@ private theorem labelled_variant_nil (R : LabelledClause Symbol)
 
 private theorem probe_embed_of_closed {δ : Interaction (Option ι)}
     (h : δ.Accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed) :
-    (EnrichedObject.embed (ProbeProgramme a b P s t)).Accepted (probeSelection a b) δ := by
-  apply EnrichedObject.accepted_embed.mpr
+    (Programme.embed (ProbeProgramme a b P s t)).Accepted (probeSelection a b) δ := by
+  apply Programme.accepted_embed.mpr
   refine ⟨h.admissible,h.solvable,?_⟩
   intro o l hl hr
   exact h.complete o l hl hr.1
 
 private theorem probe_residual_nil [DecidableEq Symbol] {δ : Interaction (Option ι)}
     (h : δ.Accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed) :
-    (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = [] := by
-  have hv := EnrichedObject.residual_embed_values (P := ProbeProgramme a b P s t) δ
+    (Programme.embed (ProbeProgramme a b P s t)).residual δ = [] := by
+  have hv := Programme.residual_embed_values (P := ProbeProgramme a b P s t) δ
   rw [fully_selected_resolvent_empty h (reverse_selected a b P s t)] at hv
   simpa [LabelledClause.values] using hv
 
 private theorem probe_closed_of_nil [DecidableEq Symbol] {δ : Interaction (Option ι)}
-    (h : (EnrichedObject.embed (ProbeProgramme a b P s t)).Accepted (probeSelection a b) δ)
-    (he : (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = []) :
+    (h : (Programme.embed (ProbeProgramme a b P s t)).Accepted (probeSelection a b) δ)
+    (he : (Programme.embed (ProbeProgramme a b P s t)).residual δ = []) :
     δ.Accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed := by
-  have ha := EnrichedObject.accepted_embed.mp h
+  have ha := Programme.accepted_embed.mp h
   refine ⟨ha.admissible,ha.solvable,?_⟩
   intro o l hl _
   by_contra hn
   have hi := Interaction.literal_eq_some.mp hl
   have hu := Interaction.mem_unlinked.mpr ⟨Interaction.mem_occurrences_of_item_eq_some hi,hn⟩
-  have hr := EnrichedObject.residual_embed_values (P := ProbeProgramme a b P s t) δ
+  have hr := Programme.residual_embed_values (P := ProbeProgramme a b P s t) δ
   rw [he] at hr
   have hm : ∃ x, x ∈ δ.resolvent (ProbeProgramme a b P s t) := by
     unfold Interaction.resolvent Interaction.resolventWith
@@ -146,17 +146,17 @@ noncomputable def toProbeScalar (c : ProbeClass a b P s t) : ProbeScalar a b P s
   let δ := Execution.rep (ProbeProgramme a b P s t) (probeSelection a b) .closed c
   let h := Execution.rep_accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed c
   let he := probe_embed_of_closed h
-  refine ⟨EnrichedExecution.mk _ _ δ he,?_⟩
-  have hv := EnrichedExecution.residual_mk _ _ δ he
+  refine ⟨ProgrammeExecution.mk _ _ δ he,?_⟩
+  have hv := ProgrammeExecution.residual_mk _ _ δ he
   rw [probe_residual_nil h] at hv
   exact hv.symm
 
 noncomputable def fromProbeScalar (c : ProbeScalar a b P s t) : ProbeClass a b P s t := by
-  let δ := EnrichedExecution.rep (EnrichedObject.embed (ProbeProgramme a b P s t))
+  let δ := ProgrammeExecution.rep (Programme.embed (ProbeProgramme a b P s t))
     (probeSelection a b) c.val
-  let h := EnrichedExecution.rep_accepted (EnrichedObject.embed (ProbeProgramme a b P s t))
+  let h := ProgrammeExecution.rep_accepted (Programme.embed (ProbeProgramme a b P s t))
     (probeSelection a b) c.val
-  have he : (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = [] :=
+  have he : (Programme.embed (ProbeProgramme a b P s t)).residual δ = [] :=
     labelled_variant_nil _ c.property
   exact Execution.mk _ _ .closed δ (probe_closed_of_nil h he)
 
@@ -164,7 +164,7 @@ theorem from_to_probe (c : ProbeClass a b P s t) :
     fromProbeScalar (toProbeScalar c) = c := by
   let δ := Execution.rep (ProbeProgramme a b P s t) (probeSelection a b) .closed c
   let h := Execution.rep_accepted (ProbeProgramme a b P s t) (probeSelection a b) .closed c
-  have hi := EnrichedExecution.isomorphic_rep _ _ δ (probe_embed_of_closed h)
+  have hi := ProgrammeExecution.isomorphic_rep _ _ δ (probe_embed_of_closed h)
   calc fromProbeScalar (toProbeScalar c) = Execution.mk _ _ .closed δ h := by
         apply Quotient.sound
         exact Interaction.Isomorphic.symm hi
@@ -172,18 +172,18 @@ theorem from_to_probe (c : ProbeClass a b P s t) :
 
 theorem to_from_probe (c : ProbeScalar a b P s t) :
     toProbeScalar (fromProbeScalar c) = c := by
-  let δ := EnrichedExecution.rep (EnrichedObject.embed (ProbeProgramme a b P s t))
+  let δ := ProgrammeExecution.rep (Programme.embed (ProbeProgramme a b P s t))
     (probeSelection a b) c.val
-  let h := EnrichedExecution.rep_accepted (EnrichedObject.embed (ProbeProgramme a b P s t))
+  let h := ProgrammeExecution.rep_accepted (Programme.embed (ProbeProgramme a b P s t))
     (probeSelection a b) c.val
-  have he : (EnrichedObject.embed (ProbeProgramme a b P s t)).residual δ = [] :=
+  have he : (Programme.embed (ProbeProgramme a b P s t)).residual δ = [] :=
     labelled_variant_nil _ c.property
   have hi := Execution.isomorphic_rep _ _ .closed δ (probe_closed_of_nil h he)
   apply Subtype.ext
-  calc (toProbeScalar (fromProbeScalar c)).val = EnrichedExecution.mk _ _ δ h := by
+  calc (toProbeScalar (fromProbeScalar c)).val = ProgrammeExecution.mk _ _ δ h := by
         apply Quotient.sound
         exact Interaction.Isomorphic.symm hi
-    _ = c.val := EnrichedExecution.mk_rep _ _ c.val
+    _ = c.val := ProgrammeExecution.mk_rep _ _ c.val
 
 noncomputable def probeScalarEquiv :
     ProbeClass a b P s t ≃ ProbeScalar a b P s t where
@@ -195,11 +195,11 @@ noncomputable def probeScalarEquiv :
 /-- The closed quotient sum computes the actual empty-residual
 coefficient of the embedded programme, with the original groupoid weights. -/
 theorem weightedExecution_probe_scalar (w : ι → ℝ≥0∞) (q : ℝ≥0∞) :
-    weightedExecution (EnrichedObject.embed (ProbeProgramme a b P s t))
+    weightedExecution (Programme.embed (ProbeProgramme a b P s t))
       (fun i => i.elim q w) (probeSelection a b) [] = scalarSum a b P s t w q := by
   let e : ProbeClass a b P s t ≃ ProbeScalar a b P s t := probeScalarEquiv
   let W : ProbeScalar a b P s t → ℝ≥0∞ := fun c =>
-    groupoidWeight (fun i => i.elim q w) (EnrichedExecution.rep _ _ c.val)
+    groupoidWeight (fun i => i.elim q w) (ProgrammeExecution.rep _ _ c.val)
   change (∑' c, W c) = _
   rw [← e.tsum_eq W]
   unfold scalarSum
@@ -209,14 +209,14 @@ theorem weightedExecution_probe_scalar (w : ι → ℝ≥0∞) (q : ℝ≥0∞) 
 
 theorem weightedExecution_probe_finite_iff [Fintype (Matching P s t)] (hne : a ≠ b)
     (hs : GroundTerm s) (ht : GroundTerm t) (w : ι → ℝ≥0∞) (q : ℝ≥0∞) :
-    weightedExecution (EnrichedObject.embed (ProbeProgramme a b P s t))
+    weightedExecution (Programme.embed (ProbeProgramme a b P s t))
       (fun i => i.elim q w) (probeSelection a b) [] < ∞ ↔
         q * (∑ i : Matching P s t,w i.val) < 1 := by
   rw [weightedExecution_probe_scalar,scalarSum_finite_iff hne hs ht]
 
 
 /-- Rational reverse probes determine the total pair weight directly
-through the actual empty-residual coefficient of enriched execution.
+through the actual empty-residual coefficient of programme execution.
 The two source index types need not agree. -/
 theorem weightedExecution_rational_tomography {κ : Type u}
     {Q : κ → Term Symbol × Term Symbol}
@@ -224,9 +224,9 @@ theorem weightedExecution_rational_tomography {κ : Type u}
     (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
     (w : ι → ℝ≥0∞) (v : κ → ℝ≥0∞)
     (h : ∀ q : ℚ, 0 < q →
-      (weightedExecution (EnrichedObject.embed (ProbeProgramme a b P s t))
+      (weightedExecution (Programme.embed (ProbeProgramme a b P s t))
         (fun i => i.elim (ENNReal.ofReal (q : ℝ)) w) (probeSelection a b) [] < ∞ ↔
-       weightedExecution (EnrichedObject.embed (ProbeProgramme a b Q s t))
+       weightedExecution (Programme.embed (ProbeProgramme a b Q s t))
         (fun i => i.elim (ENNReal.ofReal (q : ℝ)) v) (probeSelection a b) [] < ∞)) :
     (∑ i : Matching P s t, w i.val) = ∑ j : Matching Q s t, v j.val := by
   apply rational_threshold_ext
@@ -379,8 +379,8 @@ noncomputable def probeUnionEquiv (J : Type u) :
     intro j l h
     cases h
   exact (Equiv.sumCongr (Equiv.refl _) (emptyClassEquiv (Symbol := Symbol) J)).trans
-    (Equiv.ofBijective (EnrichedObject.unionClass h₁ h₂)
-      ⟨EnrichedObject.unionClass_injective h₁ h₂, EnrichedObject.unionClass_surjective h₁ h₂⟩)
+    (Equiv.ofBijective (Programme.unionClass h₁ h₂)
+      ⟨Programme.unionClass_injective h₁ h₂, Programme.unionClass_surjective h₁ h₂⟩)
 
 
 /-- Injectively relabelling source indices preserves automorphisms,
@@ -460,45 +460,45 @@ noncomputable def moduleTerm {J : Type u} (F : J → Clause Symbol)
     (A : Symbol → Prop) (w : J → ℝ≥0∞) (R : LabelledClause Symbol)
     (c : Execution F A .maximal) : ℝ≥0∞ := by
   classical
-  exact if LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
+  exact if LabelledClause.Variant ((Programme.ofModule F A).clauses c) R
     then groupoidWeight w (Execution.rep F A .maximal c) else 0
 
 private theorem weightedExecution_embed_moduleTerm {J : Type u}
     (F : J → Clause Symbol) (A : Symbol → Prop) (w : J → ℝ≥0∞)
     (R : LabelledClause Symbol) :
-    weightedExecution (EnrichedObject.embed F) w A R =
+    weightedExecution (Programme.embed F) w A R =
       ∑' c : Execution F A .maximal, moduleTerm F A w R c := by
   classical
-  let X := EnrichedObject.embed F
-  let e : EnrichedExecution X A ≃ Execution F A .maximal :=
-    ⟨EnrichedObject.embedClass rfl A, EnrichedObject.embedClassInv rfl A,
-     EnrichedObject.embedClassInv_embedClass rfl, EnrichedObject.embedClass_embedClassInv rfl⟩
+  let X := Programme.embed F
+  let e : ProgrammeExecution X A ≃ Execution F A .maximal :=
+    ⟨Programme.embedClass rfl A, Programme.embedClassInv rfl A,
+     Programme.embedClassInv_embedClass rfl, Programme.embedClass_embedClassInv rfl⟩
   rw [weightedExecution_eq_tsum]
-  rw [← e.symm.tsum_eq (fun c : EnrichedExecution X A =>
-    {c | LabelledClause.Variant (EnrichedExecution.residual X A c) R}.indicator
-      (fun c => groupoidWeight w (EnrichedExecution.rep X A c)) c)]
+  rw [← e.symm.tsum_eq (fun c : ProgrammeExecution X A =>
+    {c | LabelledClause.Variant (ProgrammeExecution.residual X A c) R}.indicator
+      (fun c => groupoidWeight w (ProgrammeExecution.rep X A c)) c)]
   apply tsum_congr
   intro c
   let δ := Execution.rep F A .maximal c
   let h := Execution.rep_accepted F A .maximal c
-  let h' := EnrichedObject.accepted_embed.mpr h
+  let h' := Programme.accepted_embed.mpr h
   have hc : Execution.mk F A .maximal δ h = c := Execution.mk_out _ _ _ c
-  have hm : e.symm c = EnrichedExecution.mk X A δ h' := by
+  have hm : e.symm c = ProgrammeExecution.mk X A δ h' := by
     rw [← hc]
     rfl
-  have hv := EnrichedExecution.residual_mk X A δ h'
-  have hv' : LabelledClause.Variant (EnrichedExecution.residual X A (e.symm c)) R ↔
-      LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R := by
+  have hv := ProgrammeExecution.residual_mk X A δ h'
+  have hv' : LabelledClause.Variant (ProgrammeExecution.residual X A (e.symm c)) R ↔
+      LabelledClause.Variant ((Programme.ofModule F A).clauses c) R := by
     rw [hm]
     exact ⟨fun hR => hv.trans hR, fun hR => hv.symm.trans hR⟩
-  have hw : groupoidWeight w (EnrichedExecution.rep X A (e.symm c)) =
+  have hw : groupoidWeight w (ProgrammeExecution.rep X A (e.symm c)) =
       groupoidWeight w δ := by
     rw [hm]
     exact groupoidWeight_rep_mk X w A h'
   unfold moduleTerm
   rw [Set.indicator_apply, hw]
   simp only [Set.mem_ofPred_eq]
-  by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
+  by_cases hp : LabelledClause.Variant ((Programme.ofModule F A).clauses c) R
   · rw [ite_eq_left hp, ite_eq_left (hv'.mpr hp)]
   · rw [ite_eq_right hp, ite_eq_right (fun hR => hp (hv'.mp hR))]
 
@@ -509,26 +509,26 @@ private theorem moduleTerm_union_inl {J K : Type u} {F : J → Clause Symbol}
     (w : J → ℝ≥0∞) (v : K → ℝ≥0∞) (R : LabelledClause Symbol)
     (c : Execution F A .maximal) :
     moduleTerm (Sum.elim F G) (fun z => A z ∨ B z) (Sum.elim w v) R
-        (EnrichedObject.unionClass h₁ h₂ (.inl c)) = moduleTerm F A w R c := by
+        (Programme.unionClass h₁ h₂ (.inl c)) = moduleTerm F A w R c := by
   classical
   let δ := Execution.rep F A .maximal c
   let h := Execution.rep_accepted F A .maximal c
   have hc : Execution.mk F A .maximal δ h = c := Execution.mk_out _ _ _ c
-  have ha := (EnrichedObject.accepted_union_inl h₁ h₂).mpr h
+  have ha := (Programme.accepted_union_inl h₁ h₂).mpr h
   have hi := Execution.isomorphic_rep _ _ .maximal (δ.reindex Sum.inl) ha
   have hw : groupoidWeight (Sum.elim w v) (Execution.rep _ _ .maximal
-      (EnrichedObject.unionClass h₁ h₂ (.inl c))) = groupoidWeight w δ := by
-    rw [← hc, EnrichedObject.unionClass_inl]
+      (Programme.unionClass h₁ h₂ (.inl c))) = groupoidWeight w δ := by
+    rw [← hc, Programme.unionClass_inl]
     rw [groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible ha.admissible)
       (linksAtInstances_of_admissible (Execution.rep_accepted _ _ _ _).admissible) hi]
     exact groupoidWeight_reindex_injective Sum.inl Sum.inl_injective δ (Sum.elim w v)
-  have hv := EnrichedObject.ofModule_union_clauses h₁ h₂ (.inl c)
-  change LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c)
-    ((EnrichedObject.ofModule (Sum.elim F G) (fun z => A z ∨ B z)).clauses
-      (EnrichedObject.unionClass h₁ h₂ (.inl c))) at hv
+  have hv := Programme.ofModule_union_clauses h₁ h₂ (.inl c)
+  change LabelledClause.Variant ((Programme.ofModule F A).clauses c)
+    ((Programme.ofModule (Sum.elim F G) (fun z => A z ∨ B z)).clauses
+      (Programme.unionClass h₁ h₂ (.inl c))) at hv
   unfold moduleTerm
   rw [hw]
-  by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule F A).clauses c) R
+  by_cases hp : LabelledClause.Variant ((Programme.ofModule F A).clauses c) R
   · rw [ite_eq_left hp, ite_eq_left (hv.symm.trans hp)]
   · rw [ite_eq_right hp, ite_eq_right (fun hR => hp (hv.trans hR))]
 
@@ -539,26 +539,26 @@ private theorem moduleTerm_union_inr {J K : Type u} {F : J → Clause Symbol}
     (w : J → ℝ≥0∞) (v : K → ℝ≥0∞) (R : LabelledClause Symbol)
     (c : Execution G B .maximal) :
     moduleTerm (Sum.elim F G) (fun z => A z ∨ B z) (Sum.elim w v) R
-        (EnrichedObject.unionClass h₁ h₂ (.inr c)) = moduleTerm G B v R c := by
+        (Programme.unionClass h₁ h₂ (.inr c)) = moduleTerm G B v R c := by
   classical
   let δ := Execution.rep G B .maximal c
   let h := Execution.rep_accepted G B .maximal c
   have hc : Execution.mk G B .maximal δ h = c := Execution.mk_out _ _ _ c
-  have ha := (EnrichedObject.accepted_union_inr h₁ h₂).mpr h
+  have ha := (Programme.accepted_union_inr h₁ h₂).mpr h
   have hi := Execution.isomorphic_rep _ _ .maximal (δ.reindex Sum.inr) ha
   have hw : groupoidWeight (Sum.elim w v) (Execution.rep _ _ .maximal
-      (EnrichedObject.unionClass h₁ h₂ (.inr c))) = groupoidWeight v δ := by
-    rw [← hc, EnrichedObject.unionClass_inr]
+      (Programme.unionClass h₁ h₂ (.inr c))) = groupoidWeight v δ := by
+    rw [← hc, Programme.unionClass_inr]
     rw [groupoidWeight_eq_of_isomorphic (linksAtInstances_of_admissible ha.admissible)
       (linksAtInstances_of_admissible (Execution.rep_accepted _ _ _ _).admissible) hi]
     exact groupoidWeight_reindex_injective Sum.inr Sum.inr_injective δ (Sum.elim w v)
-  have hv := EnrichedObject.ofModule_union_clauses h₁ h₂ (.inr c)
-  change LabelledClause.Variant ((EnrichedObject.ofModule G B).clauses c)
-    ((EnrichedObject.ofModule (Sum.elim F G) (fun z => A z ∨ B z)).clauses
-      (EnrichedObject.unionClass h₁ h₂ (.inr c))) at hv
+  have hv := Programme.ofModule_union_clauses h₁ h₂ (.inr c)
+  change LabelledClause.Variant ((Programme.ofModule G B).clauses c)
+    ((Programme.ofModule (Sum.elim F G) (fun z => A z ∨ B z)).clauses
+      (Programme.unionClass h₁ h₂ (.inr c))) at hv
   unfold moduleTerm
   rw [hw]
-  by_cases hp : LabelledClause.Variant ((EnrichedObject.ofModule G B).clauses c) R
+  by_cases hp : LabelledClause.Variant ((Programme.ofModule G B).clauses c) R
   · rw [ite_eq_left hp, ite_eq_left (hv.symm.trans hp)]
   · rw [ite_eq_right hp, ite_eq_right (fun hR => hp (hv.trans hR))]
 
@@ -569,14 +569,14 @@ theorem weightedExecution_embed_disjoint_union {J K : Type u}
     (h₁ : ∀ i l, Item.literal l ∈ F i → ¬ B l.symbol)
     (h₂ : ∀ j l, Item.literal l ∈ G j → ¬ A l.symbol)
     (w : J → ℝ≥0∞) (v : K → ℝ≥0∞) (R : LabelledClause Symbol) :
-    weightedExecution (EnrichedObject.embed (Sum.elim F G)) (Sum.elim w v)
+    weightedExecution (Programme.embed (Sum.elim F G)) (Sum.elim w v)
       (fun z => A z ∨ B z) R =
-      weightedExecution (EnrichedObject.embed F) w A R +
-      weightedExecution (EnrichedObject.embed G) v B R := by
+      weightedExecution (Programme.embed F) w A R +
+      weightedExecution (Programme.embed G) v B R := by
   rw [weightedExecution_embed_moduleTerm, weightedExecution_embed_moduleTerm,
     weightedExecution_embed_moduleTerm]
-  let e := Equiv.ofBijective (EnrichedObject.unionClass h₁ h₂)
-    ⟨EnrichedObject.unionClass_injective h₁ h₂, EnrichedObject.unionClass_surjective h₁ h₂⟩
+  let e := Equiv.ofBijective (Programme.unionClass h₁ h₂)
+    ⟨Programme.unionClass_injective h₁ h₂, Programme.unionClass_surjective h₁ h₂⟩
   let W := moduleTerm (Sum.elim F G) (fun z => A z ∨ B z) (Sum.elim w v) R
   change (∑' c, W c) = _
   rw [← e.tsum_eq W, CompleteLattice.summable.tsum_sum CompleteLattice.summable]
@@ -589,7 +589,7 @@ theorem weightedExecution_embed_disjoint_union {J K : Type u}
 
 /-- An empty-clause family contributes precisely its indexed weight sum. -/
 theorem weightedExecution_empty {J : Type u} (v : J → ℝ≥0∞) :
-    weightedExecution (EnrichedObject.embed (EmptyProgramme J Symbol)) v
+    weightedExecution (Programme.embed (EmptyProgramme J Symbol)) v
       (fun _ => False) [] = ∑' j, v j := by
   classical
   rw [weightedExecution_embed_moduleTerm]
@@ -603,14 +603,14 @@ theorem weightedExecution_empty {J : Type u} (v : J → ℝ≥0∞) :
   let h := empty_singleton_accepted (Symbol := Symbol) J j
   change moduleTerm (EmptyProgramme J Symbol) (fun _ => False) v []
     (Execution.mk _ _ _ δ h) = v j
-  have hr : (EnrichedObject.embed (EmptyProgramme J Symbol)).residual δ = [] := by
-    have hv := EnrichedObject.residual_embed_values (P := EmptyProgramme J Symbol) δ
+  have hr : (Programme.embed (EmptyProgramme J Symbol)).residual δ = [] := by
+    have hv := Programme.residual_embed_values (P := EmptyProgramme J Symbol) δ
     have hn : δ.resolvent (EmptyProgramme J Symbol) = [] := by
       simp [δ, Interaction.resolvent, Interaction.resolventWith, Interaction.unlinked,
         Interaction.occurrences, Interaction.endpoints, EmptyProgramme]
     rw [hn] at hv
     simpa [LabelledClause.values] using hv
-  have hp := EnrichedObject.ofModule_clauses_mk h
+  have hp := Programme.ofModule_clauses_mk h
   rw [hr] at hp
   have hi := Execution.isomorphic_rep _ _ .maximal δ h
   unfold moduleTerm
@@ -625,7 +625,7 @@ theorem weightedExecution_probe_offset {J : Type u} [Fintype (Matching P s t)]
     (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
     (w : ι → ℝ≥0∞) (q : ℝ≥0∞) (v : J → ℝ≥0∞) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
+      (Programme.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
       (Sum.elim (fun i => i.elim q w) v) (fun z => probeSelection a b z ∨ False) [] =
       logSeries (q * ∑ i : Matching P s t, w i.val) + ∑' j, v j := by
   have h₁ : ∀ (i : Option ι) (l : Literal Symbol),
@@ -642,7 +642,7 @@ theorem weightedExecution_probe_offset_finite_iff {J : Type u}
     [Fintype (Matching P s t)] (hne : a ≠ b) (hs : GroundTerm s) (ht : GroundTerm t)
     (w : ι → ℝ≥0∞) (q : ℝ≥0∞) (v : J → ℝ≥0∞) (hv : (∑' j, v j) < ∞) :
     weightedExecution
-      (EnrichedObject.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
+      (Programme.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
       (Sum.elim (fun i => i.elim q w) v) (fun z => probeSelection a b z ∨ False) [] < ∞ ↔
       q * (∑ i : Matching P s t, w i.val) < 1 := by
   rw [weightedExecution_probe_offset hne hs ht, add_comm]
@@ -660,11 +660,11 @@ theorem weightedExecution_offset_tomography {K J L : Type u}
     (hc : (∑' j, c j) < ∞) (hd : (∑' l, d l) < ∞)
     (h : ∀ q : ℚ, 0 < q →
       (weightedExecution
-        (EnrichedObject.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
+        (Programme.embed (Sum.elim (ProbeProgramme a b P s t) (EmptyProgramme J Symbol)))
         (Sum.elim (fun i => i.elim (ENNReal.ofReal (q : ℝ)) w) c)
         (fun z => probeSelection a b z ∨ False) [] < ∞ ↔
        weightedExecution
-        (EnrichedObject.embed (Sum.elim (ProbeProgramme a b Q s t) (EmptyProgramme L Symbol)))
+        (Programme.embed (Sum.elim (ProbeProgramme a b Q s t) (EmptyProgramme L Symbol)))
         (Sum.elim (fun i => i.elim (ENNReal.ofReal (q : ℝ)) v) d)
         (fun z => probeSelection a b z ∨ False) [] < ∞)) :
     (∑ i : Matching P s t, w i.val) = ∑ j : Matching Q s t, v j.val := by

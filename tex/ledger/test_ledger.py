@@ -148,6 +148,29 @@ A remark that cites Lemma~\ref{lem:inner}.
 \end{document}
 """
 
+# a declaration of the second package in the namespace of the core, and one outside it
+PACKAGE_LEAN = """namespace TranscendentalSyntax.Graphs
+theorem qux : True := trivial
+end TranscendentalSyntax.Graphs
+
+namespace Contraction
+theorem quux : True := trivial
+theorem _root_.TranscendentalSyntax.Graphs.Multigraph.corge : True := trivial
+end Contraction
+"""
+
+MAIN_G = r"""\documentclass{article}
+\newtheorem{lemma}{Lemma}[section]
+\begin{document}
+\section{Four}
+\begin{lemma}\label{lem:g}
+A lemma of the second package.
+\end{lemma}
+% status: Lean TranscendentalSyntax.Graphs.qux and Graphs.qux, and Contraction.quux, and
+% TranscendentalSyntax.Graphs.Multigraph.corge
+\end{document}
+"""
+
 LEAN = """namespace TranscendentalSyntax
 namespace Foo
 theorem bar : True := trivial
@@ -295,6 +318,26 @@ def main():
             expect(res['thm:other']['cites'] == ['thm:main'],
                    'no cites from after the paragraph proof')
             expect(not data['proofs_in_prose'], 'a heading that starts with Proofs')
+
+            # in the second package too, a name in the namespace TranscendentalSyntax is found
+            # with or without the prefix, and listed without it; a name declared with _root_ is
+            # read outside the namespaces around it
+            write('transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Graphs/Qux.lean',
+                  PACKAGE_LEAN)
+            write('tex/g/main.tex', MAIN_G)
+            write('tex/g/ledger/keys.toml', 'prefix = "G"\n')
+            code, out = run('build', 'tex/g')
+            expect(code == 0, f'build with names of the second package fails: {out}')
+            data = json.load(open('tex/g/ledger/results.json', encoding='utf-8'))
+            res = {x['label']: x for x in data['results']}
+            expect([(d['name'], d['path']) for d in res['lem:g']['lean']] ==
+                   [('Graphs.qux', 'transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/'
+                     'Graphs/Qux.lean'),
+                    ('Contraction.quux', 'transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/'
+                     'Graphs/Qux.lean'),
+                    ('Graphs.Multigraph.corge', 'transcendental-syntax-mathlib/'
+                     'TranscendentalSyntaxMathlib/Graphs/Qux.lean')],
+                   f'names of the second package: {res["lem:g"]["lean"]}')
 
             # a result without a status comment fails
             write('tex/p/main.tex', MAIN)

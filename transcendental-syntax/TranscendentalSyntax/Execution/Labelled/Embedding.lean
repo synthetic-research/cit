@@ -1,31 +1,31 @@
-import TranscendentalSyntax.Execution.Labelled.Enriched
+import TranscendentalSyntax.Execution.Labelled.Programmes
 
 /-!
-# The embedding of programmes
+# The embedding of plain programmes
 
-The paper's Proposition `prop:embedding` (item F45 of its list of Lean declarations): for
-every programme `P` and symbols `A`, the execution of `ι(P)` on `A` and the execution of `P` on
+The paper's Proposition `prop:embedding` (item F45 of its list of Lean declarations): for every
+plain programme `P` and symbols `A`, the execution of `ι(P)` on `A` and the execution of `P` on
 `A` with structural maximality have the same interactions, classes and resolvents, the labels
 of the residuals are their templates, and, since `ι(Ψ ⊎ T) = ι(Ψ) ⊎ ι(T)`, the execution of
 `ι(Ψ) ⊎ ι(T)` is that of `Ψ ⊎ T`.
 
-* Linkability in `ι(P)` is the requirement of structural maximality
-  (`EnrichedObject.linkable_embed`), so completeness is structural maximality
-  (`EnrichedObject.complete_embed`), and the accepted interactions are the same
-  (`EnrichedObject.accepted_embed`).
-* The classes are in bijection by the identity on interactions, for every object equal to
-  `ι(P)` (`EnrichedObject.embedClass`, `EnrichedObject.embedClassInv`,
-  `EnrichedObject.embedClassInv_embedClass`, `EnrichedObject.embedClass_embedClassInv`).
+* The requirement of `ι(P)` is the requirement of structural maximality
+  (`Programme.required_embed`), so completeness is structural maximality
+  (`Programme.complete_embed`), and the accepted interactions are the same
+  (`Programme.accepted_embed`).
+* The classes are in bijection by the identity on interactions, for every programme equal to
+  `ι(P)` (`Programme.embedClass`, `Programme.embedClassInv`,
+  `Programme.embedClassInv_embedClass`, `Programme.embedClass_embedClassInv`).
 * For each interaction, the residual's values are its resolvent over `P`
-  (`EnrichedObject.residual_embed_values`), and its labels are the items of `P` at its unlinked
-  occurrences (`EnrichedObject.residual_embed_labels`). For each class, the two resolvents are
-  variants (`EnrichedObject.resolvent_embedClass`): each execution fixes its own
+  (`Programme.residual_embed_values`), and its labels are the items of `P` at its unlinked
+  occurrences (`Programme.residual_embed_labels`). For each class, the two resolvents are
+  variants (`Programme.resolvent_embedClass`): each execution fixes its own
   representative, and the two are isomorphic.
-* `EnrichedObject.embedding` collects the statement for `ι(P)`, and
-  `EnrichedObject.embedding_union` for `ι(Ψ) ⊎ ι(T)`.
+* `Programme.embedding` collects the statement for `ι(P)`, and
+  `Programme.embedding_union` for `ι(Ψ) ⊎ ι(T)`.
 
 There is no hypothesis on `P`: the paper's constellations are in ES2022's objective fragment,
-which every programme of this library is.
+which every plain programme of this library is.
 -/
 
 namespace TranscendentalSyntax
@@ -34,14 +34,14 @@ universe u v
 
 variable {Symbol : Type v}
 
-namespace EnrichedObject
+namespace Programme
 
 variable {ι κ : Type u}
 
-/-- In `ι(P)`, a literal is linkable on `A` exactly when structural maximality requires it. -/
-theorem linkable_embed {P : ι → Clause Symbol} {A : Symbol → Prop} {a : Literal Symbol} :
-    (embed P).Linkable A a ↔ Completion.maximal.Requires P A a := by
-  unfold Linkable Completion.Requires HasPartner
+/-- In `ι(P)`, a literal is required on `A` exactly when structural maximality requires it. -/
+theorem required_embed {P : ι → Clause Symbol} {A : Symbol → Prop} {a : Literal Symbol} :
+    (embed P).Required A a ↔ Completion.maximal.Requires P A a := by
+  unfold Required Completion.Requires HasPartner
   simp only [obligation_embed]
   constructor
   · rintro ⟨hA, b, ⟨i, hb⟩, hab⟩
@@ -55,7 +55,7 @@ theorem complete_embed {P : ι → Clause Symbol} {A : Symbol → Prop} {δ : In
     (embed P).Complete A δ ↔ δ.Complete P A .maximal := by
   unfold Complete Interaction.Complete
   rw [embed_labels]
-  simp only [linkable_embed]
+  simp only [required_embed]
 
 /-- **The interactions of `ι(P)`.** An interaction is accepted over `ι(P)` exactly when it is
 accepted over `P` with structural maximality. -/
@@ -90,28 +90,28 @@ theorem residual_embed_labels [DecidableEq Symbol] {P : ι → Clause Symbol} (�
   rw [Option.map_map, ← embed_labels P, item_labels, embed_labels]
   rfl
 
-variable {X : EnrichedObject ι Symbol} {P : ι → Clause Symbol} {A : Symbol → Prop}
+variable {X : Programme ι Symbol} {P : ι → Clause Symbol} {A : Symbol → Prop}
 
 theorem accepted_of_eq_embed (hX : X = embed P) {δ : Interaction ι} :
     X.Accepted A δ ↔ δ.Accepted P A .maximal := by
   subst hX
   exact accepted_embed
 
-/-- The class map of the embedding: an object equal to `ι(P)` has the classes of `P` under
+/-- The class map of the embedding: a programme equal to `ι(P)` has the classes of `P` under
 structural maximality, by the identity on interactions. -/
 def embedClass (hX : X = embed P) (A : Symbol → Prop) :
-    EnrichedExecution X A → Execution P A .maximal :=
+    ProgrammeExecution X A → Execution P A .maximal :=
   Quotient.lift (fun δ => Execution.mk P A .maximal δ.1 ((accepted_of_eq_embed hX).mp δ.2))
     fun _ _ h => Quotient.sound h
 
 /-- The inverse of the class map of the embedding. -/
 def embedClassInv (hX : X = embed P) (A : Symbol → Prop) :
-    Execution P A .maximal → EnrichedExecution X A :=
-  Quotient.lift (fun δ => EnrichedExecution.mk X A δ.1 ((accepted_of_eq_embed hX).mpr δ.2))
+    Execution P A .maximal → ProgrammeExecution X A :=
+  Quotient.lift (fun δ => ProgrammeExecution.mk X A δ.1 ((accepted_of_eq_embed hX).mpr δ.2))
     fun _ _ h => Quotient.sound h
 
 theorem embedClass_mk (hX : X = embed P) (δ : Interaction ι) (h : X.Accepted A δ) :
-    embedClass hX A (EnrichedExecution.mk X A δ h) =
+    embedClass hX A (ProgrammeExecution.mk X A δ h) =
       Execution.mk P A .maximal δ ((accepted_of_eq_embed hX).mp h) :=
   rfl
 
@@ -129,13 +129,13 @@ theorem embedClass_embedClassInv (hX : X = embed P) :
 
 /-- The resolvent of a class of `ι(P)` is a variant of the resolvent of its class for `P`. -/
 theorem resolvent_embedClass [DecidableEq Symbol] (hX : X = embed P)
-    (c : EnrichedExecution X A) :
-    Clause.Variant (EnrichedExecution.resolvent X A c)
+    (c : ProgrammeExecution X A) :
+    Clause.Variant (ProgrammeExecution.resolvent X A c)
       (Execution.resolvent P A .maximal (embedClass hX A c)) := by
-  obtain ⟨δ, h, rfl⟩ := EnrichedExecution.exists_mk X A c
+  obtain ⟨δ, h, rfl⟩ := ProgrammeExecution.exists_mk X A c
   have h' := (accepted_of_eq_embed hX).mp h
   rw [embedClass_mk]
-  have h1 := (EnrichedExecution.resolvent_mk X A δ h).symm
+  have h1 := (ProgrammeExecution.resolvent_mk X A δ h).symm
   have hv : X.values = P := by
     subst hX
     exact embed_values P
@@ -143,15 +143,15 @@ theorem resolvent_embedClass [DecidableEq Symbol] (hX : X = embed P)
   obtain ⟨e⟩ := Execution.isomorphic_rep P A .maximal δ h'
   exact h1.trans (e.resolvent_variant P)
 
-/-- **The embedding (Proposition `prop:embedding`).** For every programme `P` and symbols `A`,
-the execution of `ι(P)` on `A` and the execution of `P` on `A` with structural maximality have
-the same interactions, and their classes are in bijection, by the identity on interactions,
-with resolvents that agree up to permutation and renaming. -/
+/-- **The embedding (Proposition `prop:embedding`).** For every plain programme `P` and
+symbols `A`, the execution of `ι(P)` on `A` and the execution of `P` on `A` with structural
+maximality have the same interactions, and their classes are in bijection, by the identity on
+interactions, with resolvents that agree up to permutation and renaming. -/
 theorem embedding [DecidableEq Symbol] (P : ι → Clause Symbol) (A : Symbol → Prop) :
     (∀ δ : Interaction ι, (embed P).Accepted A δ ↔ δ.Accepted P A .maximal) ∧
     Function.LeftInverse (embedClassInv rfl A) (embedClass (P := P) rfl A) ∧
     Function.RightInverse (embedClassInv rfl A) (embedClass (P := P) rfl A) ∧
-    ∀ c, Clause.Variant (EnrichedExecution.resolvent (embed P) A c)
+    ∀ c, Clause.Variant (ProgrammeExecution.resolvent (embed P) A c)
       (Execution.resolvent P A .maximal (embedClass rfl A c)) :=
   ⟨fun _ => accepted_embed, embedClassInv_embedClass rfl, embedClass_embedClassInv rfl,
     resolvent_embedClass rfl⟩
@@ -164,10 +164,10 @@ theorem embedding_union [DecidableEq Symbol] (Ψ : ι → Clause Symbol) (T : κ
     let h := (embed_union Ψ T).symm
     Function.LeftInverse (embedClassInv h A) (embedClass h A) ∧
     Function.RightInverse (embedClassInv h A) (embedClass h A) ∧
-    ∀ c, Clause.Variant (EnrichedExecution.resolvent ((embed Ψ).union (embed T)) A c)
+    ∀ c, Clause.Variant (ProgrammeExecution.resolvent ((embed Ψ).union (embed T)) A c)
       (Execution.resolvent (Sum.elim Ψ T) A .maximal (embedClass h A c)) :=
   ⟨embedClassInv_embedClass _, embedClass_embedClassInv _, resolvent_embedClass _⟩
 
-end EnrichedObject
+end Programme
 
 end TranscendentalSyntax

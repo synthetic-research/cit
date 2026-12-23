@@ -83,4 +83,15 @@ theorem holes_eq_of_instances {a b : Term Symbol} (ρ σ : Nat → Term Symbol)
   exact Nat.le_antisymm h₂ h₁
 
 end ResourceOverlay
+namespace ProtectedFork
+
+universe v
+variable {Symbol : Type v}
+
+/-- Height in edges; leaves have height zero. -/
+def height : Term Symbol → Nat
+  | .pair a b => 1 + max (height a) (height b)
+  | _ => 0
+
+end ProtectedFork
 end TranscendentalSyntax

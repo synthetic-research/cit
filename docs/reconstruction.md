@@ -176,7 +176,7 @@ Every item is now proved. The last column names the modules; [the results map](r
 | Literals, complementarity and its instances, no self-complementary literal | F1, F2, F4, F31 | `Interactions/`; F1 holds by construction and F2 automatically, since symbols are selected by name | [Lean: `Interactions/Literals`; in ES2022's words `Sources/ES2022`, `Sources/Correspondence`] |
 | Execution as classes and as resolvents; structural maximality as the absence of linkable unlinked items; covers; stuck clauses; the loop [+b(X), −b(X)] | F7–F9, F13, F32, F34, F35 | `Execution/` | [Lean: `Execution/`, `Interactions/Invariance`, `Cycles/Loop`; in ES2022's words `Sources/Correspondence`, `Audit/Constellations`] |
 | Expansion, contraction and their surjection; counts per resolvent; the split by hypothesis; rigidity, rigidity from finiteness and the finite case; instantiation; the ground case; staging by symbols | F14, F15, F36–F44 | `Staging/` | [Lean: `Staging/`, `Execution/Rigidity`, `Terms/Unification/PrincipalRenaming`, `Examples/Staging/Irredundance`, `Examples/Staging/WitnessSymmetry`, `Examples/Staging/Competition`] |
-| Enriched execution and hiding: the embedding of diagrams, adequacy, congruence, hiding twice, counts | F45–F50 | `Execution/Labelled/`, `Staging/Labelled/` | [Lean: `Execution/Labelled/`, `Staging/Labelled/`, `Examples/Execution/EnrichedLabels`] |
+| Enriched execution and hiding: the embedding of diagrams, adequacy, congruence, hiding twice, counts | F45–F50 | `Execution/Labelled/`, `Staging/Labelled/` | [Lean: `Execution/Labelled/`, `Staging/Labelled/`, `Examples/Execution/LabelsAtWork`] |
 | The library's own staging results under structural maximality | F28–F30 | `Staging/` | [Lean: `Staging/RenamingStages`, `Staging/Locations`, `Sources/Tests/Trefoil`, `Examples/Tests/LocatedLinear`] |
 | The audit: statements of ES2022 and Eng's thesis that fail | F3, F5, F6, F10–F12, F16–F27 | `Audit/` | [Lean: `Audit/`, `Sources/ES2022`, `Sources/Correspondence`, with the examples they read in `Examples/`] |
 
@@ -325,5 +325,10 @@ The rebuild left seven directories: `Terms`, `Interactions`, `Execution`, `Compo
 - the ground, width and cycle modules left `Terms/`, `Interactions/` and `Execution/` for folders of their own, and the loop and its cycles left `Examples/` for `Cycles/`, since the theory uses them.
 
 A module may import only from its own folder and from the folders that its folder reaches by the permitted edges listed in `.github/scripts/check_import_boundary.py`.
+
+The second package, `transcendental-syntax-mathlib/`, lists its folders in the Layout section of its README, and their permitted edges in `PACKAGE_FOLDERS` of the same script. On 23 December 2026 its graph and proof-net modules left `Lists/AtOne/Logic/` for two folders of their own, with no statement changed but the names:
+- `Graphs/` (multigraphs, walks, forests, splitting vertices and the cherry lemma) imports only Mathlib, and its declarations moved from the namespace `Contraction.AtOne` to `TranscendentalSyntax.Graphs`;
+- `ProofNets/` (formulas, switchings, linkings, proof nets, sequentialization and mix nets) imports `Graphs/` and the core module `Interactions/Sign`, and its declarations moved to `TranscendentalSyntax.ProofNets`;
+- `Lists/AtOne/Logic/ProofNets.lean`, which gives the series of a linking and proves that proof nets are uniform, became `Lists/AtOne/Logic/UniformProofs.lean`.
 
 There is one library, `TranscendentalSyntax`. The old modules outside these directories, `Calibration` and `Experiments` are at the archive tag `pre-reconstruction`.

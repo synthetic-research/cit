@@ -317,7 +317,7 @@ theorem Series.sorted_execution [DecidableEq (α ⊕ Γ)] {σ : Series (α ⊕ �
     exact hD (tsum_eq_zero_iff.2 fun κ => by
       by_contra hκ
       exact h ⟨κ, hκ⟩)
-  rw [← κ.2, Programme.residual, Configuration.sorted_mk]
+  rw [← κ.2, AtOne.Programme.residual, Configuration.sorted_mk]
   exact resolvent_sorted fun i hi =>
     Configuration.sorted_out (hσ i (Programme.weight_ne_zero_of_mem hκ hi))
 

@@ -331,9 +331,10 @@ sides are those of the example.
 Lost eligibility comes from reading the requirement on values, and on the
 expressions present, when it was decided on the expressions of $P$. The
 remedy is to keep what decided it: at each value, the expression of $P$
-that it comes from, as a \emph{label}, and the expressions of $P$ as
-\emph{obligations}, which require partners even when no residual carries
-them (Section~\ref{sec:remember} and Example~\ref{ex:labels-at-work}).
+that it comes from, as a \emph{label}, and the literals that the
+expressions of $P$ require, as the \emph{requirement}, which stays even
+when no residual carries the expressions that required them
+(Section~\ref{sec:remember} and Example~\ref{ex:labels-at-work}).
 
 \paragraph{Symmetries.}
 The last loss concerns counts only. When a class of $P$ has symmetries that
@@ -446,7 +447,7 @@ requirements & lost eligibility, under structural maximality:
   consumption, drop-out, instantiation &
   $[\sy c^+] + [\sy c^-]$; $[\sy c^-]$ \newline $K + G$; $[\sy e^-]$
   \newline $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$;
-  $[\sy e^-(\sy b)] + [\sy d]$ & kept: labels and obligations \\
+  $[\sy e^-(\sy b)] + [\sy d]$ & kept: labels and the requirement \\
 symmetries & witness symmetry, under both completions; counts only &
   $[\sy b^+, \sy b^-, \sy e^+]$; $[\sy e^-, \sy a] + [\sy e^-, \sy d]$ &
   kept: groups; their characters for the counts, their orders for the
@@ -476,12 +477,18 @@ the running instance of both.
 
 \paragraph{What execution remembers.}
 A programme of Section~\ref{sec:remember} keeps, beside the values, the
-label of each value, a set of obligations, and the symmetries of each
-interaction. It is a groupoid over the groupoid $\Rc$ of labelled lists,
-with weights and obligations, and its execution $X_A$ on a set of symbols
-$A$ is again a programme, whose objects are the accepted interactions and
-whose morphisms are their isomorphisms
-(Proposition~\ref{prop:execution-programme}).
+label of each value, a requirement, the set of the literals that it
+requires, and the symmetries of each interaction. It is a groupoid over the
+groupoid $\Rc$ of labelled lists, with weights and a requirement that
+contains what its labels require, and its execution $X_A$ on a set of
+symbols $A$ is again a programme, with the same requirement, whose objects
+are the accepted interactions and whose morphisms are their isomorphisms
+(Proposition~\ref{prop:execution-programme}). A set of expressions
+presents the requirement of the literals complementary to one of them, and
+is then a set of obligations for it; a requirement is presented by a set
+of expressions exactly when it is ground
+(Theorem~\ref{thm:ground-instances}(4)), and a plain programme requires
+what its expressions require.
 
 \paragraph{The structural layer.}
 Section~\ref{sec:staging} derives staging from four axioms. A
@@ -513,14 +520,15 @@ free of $A$, for every observation that equivalence keeps: sets, counts and
 weights. The same theorems say exactly when two stages with their own
 requirements are one execution (Theorem~\ref{thm:staging}). They give
 privacy, under which a programme with no label on $A$ may stand beside the
-first stage as long as its obligations add no requirement to the labels of
-$X$ on symbols that only the first stage executes
-(Proposition~\ref{prop:privacy}). A set of symbols does not record in which
+first stage as long as its requirement holds no label of $X$, on symbols
+that only the first stage executes, that the requirement of $X$ does not
+hold (Proposition~\ref{prop:privacy}). A set of symbols does not record in
+which
 stage a link on $A \cap B$ was formed; indexed instead by how often each
 symbol is executed, executions compose by adding these multiplicities, with
 no condition (Theorem~\ref{thm:multiplicities}). Axioms (C1), (C3) and (C4) are each needed
 (Proposition~\ref{prop:staging-witnesses}), and (C2) is what makes the
-residual a functor. For fixed obligations,
+residual a functor. For a fixed requirement,
 Section~\ref{sec:polynomial} packages execution as a polynomial functor on
 groupoids over $\Rc$ (Theorem~\ref{thm:representation}) and staging as
 substitution of polynomials (Theorem~\ref{thm:substitution}).
@@ -581,8 +589,8 @@ module on its private symbols, under completeness, gives a plain programme
 that represents it
 beside every plain context on sets, and, under rigidity, on counts and on
 weights with degrees forgotten (Theorem~\ref{thm:plain-private}). Under
-structural maximality, labels and obligations are needed already on sets
-(Example~\ref{ex:eligibility}); stubs encode the obligations
+structural maximality, labels and the requirement are needed already on
+sets (Example~\ref{ex:eligibility}); stubs encode ground requirements
 (Theorem~\ref{thm:stubs}), and plain representations have proved lower
 bounds (Proposition~\ref{prop:LB}). Under either completion, a plain
 programme gives a plain residual a finite weight that is not an integer
@@ -610,11 +618,23 @@ Each kind of information is needed on some programme: staging fails if the
 two stages read different requirements (Proposition~\ref{prop:privacy}(3)),
 if a residual labels its values by themselves, or if the second stage
 forgets the groups (Proposition~\ref{prop:staging-witnesses}(1) and~(7)), and the weights must divide by
-the orders of the groups (Proposition~\ref{prop:weights-forced}). Whether
-the whole representation is the least that suffices is open. Under
-completeness the results above say exactly what contexts see, in their
-scope; under structural maximality the exact invariant for weights is
-open. Section~\ref{sec:conclusion} answers two questions on plain
+the orders of the groups (Proposition~\ref{prop:weights-forced}). The
+whole representation is not always the least that suffices: under
+completeness the labels drop out when every value is a literal
+(Lemma~\ref{context:lem-labels}), and under structural maximality the
+weights read the labels only up to forced equivalence
+(Theorem~\ref{context:thm-sm-weights}(1)). Under completeness the results
+above say exactly what contexts see, in their scope; under structural
+maximality Theorem~\ref{context:thm-sm-counts}(2) does so for the counts,
+under its hypotheses on the labels, on the automorphisms of the lists and
+on the symbols outside the private ones, as does
+Theorem~\ref{context:thm-sm-counts}(4) under others, and
+Theorem~\ref{context:thm-sm-weights}(2) for the weights, when infinitely
+many symbols outside the private ones are fresh for both modules and the
+residual programmes have finite weights and finitely many classes in each
+degree. Beyond these scopes, which representation is the least that
+suffices is open.
+Section~\ref{sec:conclusion} answers two questions on plain
 programmes. Can two plain programmes that agree over every other list have,
 over one list, classes with the same character and weights but different
 groups? Not in the case that the question asks for, under either
@@ -668,10 +688,15 @@ and ES2020 require. Those statements of the sources that fail as printed,
 and ES2022's definitions beside ours, are treated in the companion note
 \cite{SourcesNote}.
 
-The rest is classical: first-order unification \cite{Robinson1965}; the
-decidability of the equivalence of obligations over a finite set of
-symbols \cite[Thm.~5, p.~74]{ComonKirchner2001}; the polynomial functors of
+The rest is classical: first-order unification \cite{Robinson1965}, and
+its reading through ground instances \cite[Thm.~8, p.~145]{Reynolds1970};
+the decidability of the equivalence of obligations over a finite set of
+symbols \cite[Thm.~5, p.~74]{ComonKirchner2001}, and the
+$\mathrm{coNP}$-completeness of deciding it
+\cite[Thm.~1, p.~15]{Pichler2006}; the polynomial functors of
 Gambino and Kock \cite{GambinoKock2013} and, over groupoids, of Kock
-\cite{Kock2012}; and groupoid cardinality, for the weights
+\cite{Kock2012}; Burnside's lemma, and Gassmann equivalence
+\cite[Def.~2.8, Prop.~2.6]{Sutherland2021}, for the counts; and groupoid
+cardinality, for the weights
 \cite{BaezDolan2001}. Section~\ref{sec:sources} compares our results with
 those of the sources and of Maestracci's thesis.

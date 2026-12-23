@@ -152,9 +152,8 @@ For an integer $\tau \geq 1$, the selection
 $\sel_\tau := (\tau 1_B, \emptyset)$ of stellar resolution gives each pair
 admissible on $B$ the marks $1, \dots, \tau$, gives the other pairs none,
 and requires nothing; so $\bar\sel_\tau = (B, \emptyset)$, and
-$\Int_{\bar\sel_\tau}(X) = \Int_{B,\emptyset}(X)$, as $\Req(\emptyset)$ is
-empty. By Proposition~\ref{prop:matching},
-$\E_{\sel_\tau}[K] = \sum_M \tau^{\lvert M \rvert} \ctr{K}{M} =
+$\Int_{\bar\sel_\tau}(X) = \Int_{B,\emptyset}(X)$. By
+Proposition~\ref{prop:matching}, $\E_{\sel_\tau}[K] = \sum_M \tau^{\lvert M \rvert} \ctr{K}{M} =
 e^{\tau \D_B} K$, over the solvable matchings $M$ on $B$. So
 Lemma~\ref{lem:valuation}(3) and~(5) give
 \begin{leftdisplay}
@@ -166,12 +165,12 @@ Lemma~\ref{lem:valuation}(3) and~(5) give
 over the classes of $\Int_{B,\emptyset}(X)$. In each degree, both sides
 are polynomials in $\tau$ with coefficients in $\Lam$: the right side is a
 finite sum, as $\Int_{B,\emptyset}(X)$ is finite in each degree, and the
-left side is a polynomial by the proof of Corollary~\ref{cor:recursion}.
+left side is a polynomial, as noted before Theorem~\ref{thm:flow}.
 Their difference has infinitely many roots, so it is zero, and the
 identity holds for a formal $\tau$; then $\Flow^{(k)}$ is the sum over the
 classes with $k$ links. An interaction that is not complete on $B$
-relative to $O$ has an unlinked occurrence required on $B$ relative to
-$O$, which its residual keeps with its label, so $\cp_{B,\Req(O)}$ removes
+relative to $R$ has an unlinked occurrence required on $B$ relative to
+$R$, which its residual keeps with its label, so $\cp_{B,R}$ removes
 its term; it keeps the terms of the others, whose residuals have no
 occurrence required on $B$.
 \end{proof}

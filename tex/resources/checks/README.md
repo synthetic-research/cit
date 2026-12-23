@@ -1,7 +1,7 @@
 # Computed checks of Paper IV
 
 These scripts test, on finitely many cases, constructions of Sections 2
-to 7 of *A Theory of Compositional Interaction IV: Resources*. The
+to 8 of *A Theory of Compositional Interaction IV: Resources*. The
 appendix "Checks and mechanisation" of the paper sums them up in one table,
 and the file `../record/computed-checks.md` describes each of them.
 
@@ -18,6 +18,15 @@ cases it tries; it cannot show that a statement holds for all cases.
   at most 2, and the test of closing of the symbolic automaton).
 - `focus/`: one script for Section 4 (the tape test, which separates the
   weights on rectangles from the flow order).
+- `types/`: nine scripts for Section 8 (feasible sets, cover numbers and
+  the bound lb(E) of small ground relations, the search of upper bounds
+  for their test numbers, the decomposition of the corner series, the
+  exclusion of test bases with few tests, the census of the connected
+  relations with at most seven pairs, the cover numbers of the relations
+  with nested rows, of small relations and of trees, the assignment
+  numbers of small relations, of cycles and of one relation of 21 pairs,
+  and the test bases of paths, cycles, relations with nested rows and two
+  further relations).
 
 ## Running them
 
@@ -25,8 +34,12 @@ The scripts need Python 3 and its standard library only. They read and
 write no files. The runs reported below used Python 3.14.0; the times are
 wall-clock times of single runs. The scripts `check.py` and
 `audit_check.py` of `composition/` were timed in a separate run, on
-2026-12-16, the script of `focus/` in another, on 2026-12-17, and
-`residual_size_check.py` of `composition/` in another, on 2026-12-17.
+2026-12-16, three scripts of `types/` in another, on 2026-12-17, the
+script of `focus/` in another, on 2026-12-17, `residual_size_check.py`
+of `composition/` in another, on 2026-12-17, `types/exclusion.py` and
+`types/census.py` in another, on 2026-12-20, and `types/staircase.py`,
+`types/covers.py`, `types/designs.py` and `types/assignments.py` in
+another, on 2026-12-21.
 
 Run a script by its path, from any directory, for example
 
@@ -45,7 +58,11 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 37 scripts end with status 0.
+agreed. All 46 scripts end with status 0. `types/upper_bound.py` reads
+`types/feasible_cov.py`, which must lie beside it, by its path; it needs
+no change of the module path. In the same way `types/census.py` reads
+`types/feasible_cov.py`, `types/upper_bound.py` and `types/exclusion.py`,
+and `types/covers.py` reads `types/staircase.py`.
 
 `check_cr48_compiler.py` takes optional arguments.
 
@@ -73,6 +90,13 @@ Next to each script, `NAME-output.txt` holds its standard output.
   that run; its counts equal those recorded when the script was first run.
   `residual_size_check-output.txt` is the output of the run of 2026-12-17; its
   counts and values equal those of the first run of the script.
+- For `feasible_cov.py`, `upper_bound.py` and `species_check.py` in
+  `types/`, the outputs are those of their first runs, on 2026-12-17,
+  and a second run reproduces each byte for byte. For `exclusion.py` and
+  `census.py`, they are those of their first runs, on 2026-12-20, and for
+  `staircase.py`, `covers.py`, `designs.py` and `assignments.py` those of
+  their runs of 2026-12-21, after the changes of that day; a second run
+  reproduces each byte for byte.
 - For the script in `focus/`, `check_tape_test-output.txt` is the output
   of its first complete run, and a second run reproduces it byte for
   byte.
@@ -321,3 +345,122 @@ programmes.
   flow order" on 10 explicit rectangles and on 40,000 random ones (seed
   2026, terms of depth at most 4; 2,785 meet both flows of u). Supports
   `focus:tape` (Section 4). 10.8 s. `c59f37f9ee711b87`.
+
+## The scripts of `types/` (Section 8)
+
+- `feasible_cov.py`. Feasible sets, cover numbers and lb(E) of the 35
+  relations with at most three rows and three columns, every row and
+  column meeting the relation, up to permutations of the rows and of the
+  columns, and of named relations; for the 15 whose components are
+  complete, lb(E) equals 2 + max min(m_k, n_k). The identity of
+  `types:lem-all-pairs`, exactly, in five cases. Supports
+  `types:prop-lower-bound`, `types:prop-small-relations` and
+  `types:cor-feasible` (Section 8). 0.1 s. `72951dc1a3c41376`.
+- `upper_bound.py`. The least number of tests of the construction in the
+  proof of `types:prop-small-relations`, over the divisions of E into
+  cov(E) feasible sets and the placements of the lifts of the pairs inside
+  components that are not in E: lb(E) for 29 of the 35 relations, 5 for
+  the six others, 6 for the octagon (which takes 5 with three feasible
+  sets, by `designs.py`); never below lb(E). Supports
+  `types:prop-small-relations` (Section 8). 3.1 s. `a07c7ce5cc2f298f`.
+- `species_check.py`. The decomposition of `types:lem-rank-one`(1), exact
+  up to the order 7 in u, in seven cases with classes of cycle rank at
+  most 1; a control with classes of cycle rank 2 differs, as it must.
+  Supports `types:lem-rank-one` (Section 8). 0.04 s. `cd545fadf0492922`.
+- `exclusion.py`. A search that excludes test bases with few tests for
+  the points of `types:thm-bases-fin`(3). It places a source killer for
+  each row, a sink killer for each column and a critical test for each
+  pair of E on m tests, under the rules of the proof of
+  `types:prop-lower-bound` and the side rule of the proof of
+  `types:thm-joint-critical`, and excludes a placement when a bad clause
+  of a finite family survives every test by `types:lem-survival`, or when
+  the kills of the gaps and of at most 32 further bad clauses cannot be
+  shared out so that each sealed test keeps a potential
+  (`types:lem-sealed`). It uses no other rule, and counts a placement as
+  not excluded when a search reaches its node limit. For the relation of
+  `types:thm-spider` it excludes every placement on 3 and on 4 tests (0
+  and 8 placements); controls on 5 tests, where the construction of
+  `types:prop-small-relations` gives test bases, leave a placement open
+  for that relation (of 5,292) and for the hexagon (of 125). Supports
+  `types:thm-spider` (Section 8). 26.1 s. `2873bf30cc942fd1`.
+- `census.py`. The 68 connected relations with at most seven pairs, up
+  to permutations of the rows and of the columns and transposition (1,
+  1, 2, 4, 7, 17 and 36 with 1 to 7 pairs), the octagon, and the
+  relation of `types:thm-spider` with the pairs (3, 4) and (4, 4):
+  cov(E) and lb(E) by `feasible_cov.py`, the least number ub of tests of
+  the construction by `upper_bound.py`, and, when ub > lb(E), the
+  verdict of `exclusion.py` on lb(E) tests. ub is at most lb(E) + 1 on
+  all 68, and equals lb(E) on 36; on 10 of the other 32, among them the
+  hexagon and the paths of six and seven pairs, every placement on 4 =
+  lb(E) tests is excluded; on 22 a placement stays open; the octagon and
+  the larger relation have lb 4 and ub 6, and every placement on 4 tests
+  is excluded (the octagon takes 5 tests with three feasible sets, by
+  `designs.py`). Supports the computed values after `types:thm-spider`
+  (Section 8) and Section 9.3. 519.3 s. `9278ae2f5047f043`.
+- `staircase.py`. The cover numbers of the staircases T_n = {(i, j) :
+  i, j <= n, i + j >= n + 1} for 3 <= n <= 7: the n rows are feasible,
+  and a complete search finds no division of T_n into n - 1 feasible
+  sets, so cov(T_n) = n; R_nn = T_n, so lb(T_n) = n + 2. For n <= 5, a
+  second count from the definitions: 23, 72 and 201 nonempty feasible
+  sets, of which 8, 16 and 28 are maximal, and no n - 1 maximal ones
+  cover T_n. For the 923 relations with nested rows within six rows and
+  six columns, cov(E) = min_r (r + lambda_(r+1)): the sets of the proof
+  cover E, and no division into one set fewer exists (at most 612 search
+  nodes); R_1j = E at a full column j, so lb(E) = 2 + cov(E). Supports
+  `types:thm-ferrers` (Section 8). 1.7 s. `0780a6b897e67f12`.
+- `covers.py`. The connected relations with at most six pairs, up to
+  permutations of the rows and of the columns and transposition (1, 1,
+  2, 4, 7 and 17 with 1 to 6 pairs): only the hexagon and T_3 have a
+  cover number of 3 or more, both 3 with six pairs, and the 24 trees
+  among them have cov(E) <= 2; no three pairs of the hexagon form a
+  feasible set; the relation G of `types:lem-cover-numbers`(5) and its
+  transpose have the cover number 4; T_5' has 15 pairs, cov 5, R_55 =
+  T_5' and lb 7, and T_5 has cov 5 and lb 7. For trees (those above, the
+  15 complete trees U_{d,h} with d, h <= 4 and at most 200 pairs, the
+  largest with 120, and
+  300 random trees with at most 40 pairs, fixed seed) the three classes
+  of levels modulo 3 are feasible and each R_ij is a row and a column.
+  Reads `staircase.py`. Supports `types:lem-cover-numbers`,
+  `types:prop-seven-tests` and `types:lem-trees` (Section 8 and its
+  appendix). 2.2 s. `d4d3b871942598d0`.
+- `designs.py`. The test bases of the construction in the proof of
+  `types:prop-small-relations` for the paths of 1 to 40 pairs, the
+  cycles of 2n pairs with 3 <= n <= 40, the staircases T_1 to T_12 and
+  the 923 relations with nested rows within six rows and six columns
+  (with the sets of the proof of `types:thm-ferrers` and every gap in
+  x_+), T_5' of `types:prop-seven-tests`, the tree Y_7 of
+  `types:prop-assignment-numbers`(1), the relation of
+  `types:thm-spider` and the tree of nine pairs that contains it: the
+  sets are feasible and cover E, every gap is lifted once, no chain of
+  the lifts of a test closes up or runs from a row to a column of its
+  set, and the tests number at most 5, 5, n + 2, 2 + cov(E), 7, 5, 5 and
+  5. It checks the numbers that the paper prints for the relations with
+  nested rows, T_5' and Y_7. lb(E) = 4 for the paths of 3 to 12 pairs
+  and the cycles with n <= 10, lb(E) = 2 + cov(E) = 4 for the two trees,
+  and lb(E) = 4, cov(E) = 3 for Y_7. Controls: nine wrong designs, one
+  of them with wrong numbers, are rejected, each by the check named.
+  Supports `types:prop-small-relations`(2), `types:thm-ferrers`,
+  `types:prop-seven-tests`, `types:prop-assignment-numbers`(1) and
+  `types:thm-spider` (Section 8). 0.2 s. `7a672eb57b39756a`.
+- `assignments.py`. Assignment numbers lb2(E): the least number of tests
+  on which every row, every column and every pair of E can be given a
+  test under the rules (1) to (3) of `types:prop-assignments`, by a
+  complete search that gives the rows and the columns their tests, each
+  new test opened as the least unused one, and then places the pairs;
+  every assignment found is checked against the rules directly. Values:
+  Y_7 cov 3, lb 4, lb2 5 (no assignment on 4 tests, 145 search nodes);
+  the relation of `types:thm-spider` cov 2, lb 4, lb2 4; that relation
+  with (3, 4) and (4, 4) cov 3, lb 4, lb2 5 (106 nodes); the path of six
+  pairs cov 2, lb 4, lb2 4; the cycles with 3 <= n <= 8 cov 3 for odd n
+  and 2 for even n, lb 4, lb2 4. The relation H of
+  `types:rem-heawood` (21 pairs, any two columns share exactly one row):
+  cov 4 (no division into three feasible sets), lb 4, the three paths
+  from the row 1 to the column 2, and no assignment on 4 or 5 tests
+  (1,838 and 94,463 nodes), so lb2 6. Controls: a plain enumeration of
+  all the maps on 4 tests agrees for Y_7 and for the relation of nine
+  pairs (none) and for the relation of `types:thm-spider` (some);
+  without rule (2) Y_7 has an assignment on 3 tests, and without rule
+  (3) the hexagon has one on 3 tests, which it has not with the rule.
+  Supports `types:prop-assignments`, `types:prop-assignment-numbers` and
+  `types:rem-heawood` (Section 8 and its appendix). 2.2 s.
+  `5dcb825f3ba9c66c`.

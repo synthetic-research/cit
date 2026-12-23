@@ -13,16 +13,25 @@ this series: $52$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
-\texttt{checks} holds the $37$ scripts of the checks and their recorded
+\texttt{checks} holds the $46$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
 
 The scripts use Python~3 and its standard library only, and read and
 write no files. Each compares a construction with a direct computation
 that does not use it, such as the unification of the cyclic words or of
 the matchings that the construction concerns, and stops with an error
-when the two disagree. Some comparisons are made with one ingredient of a
+when the two disagree; eight scripts of Section~\ref{sec:types} compute
+cover numbers and assignment numbers, search or check constructions and
+exclude test bases with few tests, and stop with an error when a bound
+they find
+contradicts another or a construction fails its criterion. The script
+\texttt{census.py} prints the bounds $5$ and $6$ for the test number of
+the octagon, as it builds test bases from $\mathrm{cov}(E) = 2$ feasible
+sets only; three feasible sets give five tests
+(Proposition~\ref{types:prop-small-relations}(2)), so the test number is
+$5$. Some comparisons are made with one ingredient of a
 construction removed, and must then fail. Run with Python~3.14.0, all
-$37$ scripts end with status~$0$; the four mutated compilers stop with an
+$46$ scripts end with status~$0$; the four mutated compilers stop with an
 error, pruning with three variables fails to commute with the steps, and
 closing a word with the two sides of its product renamed apart accepts a
 word that has no solution, as they must. The checks are bounded: they see
@@ -109,7 +118,30 @@ Lean & Computed & By hand\\
   & Every theorem of the section.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.
-  & None.
-  & Every result of the section.\\
+  & Feasible sets, cover numbers and $\mathrm{lb}(E)$ of the $35$ small
+  ground relations, and the least numbers of tests of the construction
+  of Proposition~\ref{types:prop-small-relations} ($2$ scripts); the
+  decomposition of Lemma~\ref{types:lem-rank-one}(1) up to the order~$7$,
+  in seven cases and one control ($1$ script); the exclusion of four
+  tests for the relation of Theorem~\ref{types:thm-spider}, by the rules
+  of Lemmas~\ref{types:lem-survival} and~\ref{types:lem-sealed}, and the
+  same search on the $68$ connected relations with at most seven pairs
+  ($2$ scripts);
+  & Every other result of the section, and the proofs of those named
+  here.\\
+  & the cover numbers of the relations with nested rows within six rows
+  and six columns, of the connected relations with at most six pairs and
+  of two relations of Proposition~\ref{types:prop-seven-tests}, by
+  complete searches, covers of trees by three feasible sets, and the test
+  bases of Proposition~\ref{types:prop-small-relations}(2),
+  Theorem~\ref{types:thm-ferrers},
+  Proposition~\ref{types:prop-seven-tests},
+  Proposition~\ref{types:prop-assignment-numbers}(1) and
+  Theorem~\ref{types:thm-spider} against the criterion of chains
+  ($3$ scripts); assignment numbers
+  (Proposition~\ref{types:prop-assignments}) by complete searches, on
+  small relations and cycles and on the relation of
+  Remark~\ref{types:rem-heawood} ($1$ script).
+  & \\
 \end{longtable}
 }

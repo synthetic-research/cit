@@ -25,9 +25,13 @@ and counts their automorphisms; it never multiplies configurations,
 applies $\D_B$, or takes an exponential or a logarithm. The two sides share
 only the code for terms, unification and canonical forms, which C0 and L0
 test against brute force. The checks M1 to M4 and Z1 have code of their
-own. The checks cannot rule out a misreading of a definition that both
-sides share, and only Z1 handles groups, on ground lists. They are evidence
-on examples, not proofs.
+own. So has U1, which compares the combination of unifiers built by the
+proof of Theorem~\ref{thm:contraction-decomposable} with the solutions of
+random equations, found by normal forms, and has no control. The checks
+cannot
+rule out a misreading of a definition that both sides share, and only Z1
+handles groups, on ground lists. They are evidence on examples, not
+proofs.
 
 \begin{table}[tbp]
 \centering
@@ -104,7 +108,7 @@ L0 & the shared labelled code &
   complementarity and requirement against the second unification
   algorithm, on 3000 pairs and 1000 tests: agreement \\
 L1 & Proposition~\ref{prop:expectation} &
-  $\E_{B,O}[K]$ against the sum over matchings by brute force, on 4000
+  $\E_{B,\Req(O)}[K]$ against the sum over matchings by brute force, on 4000
   configurations with labels in $O$ and 4000 with labels not all in $O$:
   agreement \\
 L2 & Theorem~\ref{thm:classification}(1) and~(2) &
@@ -116,8 +120,8 @@ L3 & Corollary~\ref{cor:staging-monoid}(3) &
   $O$: fails in 6 of 111 \\
 L4 & Theorem~\ref{thm:correspondence} &
   9 labelled programmes chosen by hand and three sets of 300 random ones,
-  with $O = \ob(X)$, $O \supsetneq \ob(X)$ and any $O$, to $z^5$:
-  agreement \\
+  relative to $\Req(O)$, with $O$ the set that presents $\Req(X)$, a
+  larger set and any set, to $z^5$: agreement \\
 L5 & Theorem~\ref{thm:weighted-staging} &
   $\mu((X_A + Y)_B) = \mu((X + Y)_B) = (\mu(X)_A + \mu(Y))_B$ for
   $A \subseteq B$ and $Y$ free of $A$, on 600 random pairs to $z^5$ and
@@ -126,7 +130,8 @@ L6 & Proposition~\ref{prop:uncolouring} &
   freezing against $\D_B$, the projection and the expectation, on 2000
   elements: agreement; control, values that violate (W1): fails \\
 L7 & controls of L5 &
-  the support of $X_A$ dropped, or a literal of $Y$ on $A$ complementary
+  $X_A$ with only the requirement that its labels present, or a literal
+  of $Y$ on $A$ complementary
   to a label of $X$: the smallest failures found by search are examples
   of Section~\ref{sec:composition}; fails in 9 and 51 of 150 random cases
   \\
@@ -138,7 +143,10 @@ T & Theorem~\ref{thm:classification}, Corollaries~\ref{cor:staging-monoid}(3)
   355 of 355 \\
 \bottomrule
 \end{tabularx}
-\caption{The checks relative to obligations, on labelled programmes.}
+\caption{The checks relative to a requirement, on labelled programmes.
+The scripts present a requirement set as $\Req(O)$, by a set of
+expressions $O$, and the requirement of a programme by a set $O$ that
+contains its labels.}
 \label{tab:labchecks}
 \end{table}
 
@@ -169,9 +177,18 @@ Z1 & Corollary~\ref{thm:cycle-index} and
   projection and $\Exp$, on ground programmes with groups and kernels: 460
   random cases, $8134$ classes, to degree $5$: agreement; controls,
   without the factor $l$ and with $\exp$ and $\log$: fail in 104 and 88 \\
+U1 & Theorem~\ref{thm:contraction-decomposable} and
+  Proposition~\ref{prop:contraction-idempotent} &
+  modulo idempotency and modulo commutativity with a unit, the combination
+  of solved unifiers of the proof against the solutions, on every ground
+  substitution with values in $7$ and $8$ ground terms: $600$ and $300$
+  random systems, $467754$ and $375808$ substitutions: agreement; every
+  order of splitting gives the same combination, on $29918$ and $33553$
+  systems \\
 \bottomrule
 \end{tabularx}
-\caption{The checks of multiplicities and of counts. In M1 to M4 the
-obligations are fixed in every stage; in Z1 the lists are ground.}
+\caption{The checks of multiplicities, of counts and of property~(F). In M1
+to M4 the requirement is fixed in every stage; in Z1 the lists are
+ground.}
 \label{tab:countchecks}
 \end{table}

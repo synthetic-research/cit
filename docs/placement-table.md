@@ -74,7 +74,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
-| Examples/EnrichedLabels | Examples/Execution/EnrichedLabels | [L] | example | example of labelled execution |
+| Examples/EnrichedLabels | Examples/Execution/LabelsAtWork | [L] | example | example of labelled execution |
 | Examples/Instantiation | Examples/Execution/Instantiation | [L] | example | structural maximality ignores solvability |
 
 ### Examples/Staging (13)
@@ -115,7 +115,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
 | Execution/Agreement | stays | [L] | core |  |
-| Execution/Completion | stays | [L] | core | theory map: completions as obligation sets (I14) |
+| Execution/Completion | stays | [L] | core | theory map: completions as requirements (I14) |
 | Execution/Covers | stays | [L] | core |  |
 | Execution/Degree | stays | [L] | core |  |
 | Execution/Execution | stays | [L] | core |  |
@@ -132,7 +132,7 @@ Every Lean module and its proposed place, generated from the inventory of 2026-1
 | Module today | Proposed | Setting | Role | Notes |
 | --- | --- | --- | --- | --- |
 | Composition/Hiding/Embedding | Execution/Labelled/Embedding | [L] | core | no Staging import |
-| Composition/Hiding/Enriched | Execution/Labelled/Enriched | [L] | core | the labelled-execution definitions; no Staging import |
+| Composition/Hiding/Enriched | Execution/Labelled/Programmes | [L] | core | the labelled-execution definitions; no Staging import |
 | Composition/Hiding/Objects | Execution/Labelled/Objects | [L] | core | no Staging import |
 | Composition/Hiding/Union | Execution/Labelled/Union | [L] | core | no Staging import |
 

@@ -534,19 +534,16 @@ The completion of the sources, structural maximality
 partner, and keeps the class on all symbols.
 
 \paragraph{Fresh symbols.}
-Some constructions use \emph{fresh} symbols, which occur in none of the
-programmes at hand. Each use presupposes that enough of them exist: one for
-each use, and, for some constructions of Section~\ref{sec:plain}, one for
-each labelled list. They exist when $\Sym$ is infinite and the programmes at
-hand use only finitely many symbols. Otherwise $\Sym$ can be enlarged, and
-this changes no execution of the programmes at hand. Replacing each new
-symbol by $\nil$ carries a common instance of two terms over the old symbols
-to a common instance over the old symbols, so complementarity and
-solvability do not change. And Robinson's algorithm computes, from equations
-over the old symbols, a unifier over the old symbols that stays principal
-when symbols are added \cite{Robinson1965}; so, by
-Lemma~\ref{lem:principal-unique}, the plain residuals change only by
-renamings.
+Some constructions use \emph{fresh} symbols, which none of the programmes
+at hand uses: a plain programme uses the symbols that occur in it, and a
+programme of Section~\ref{sec:remember} also those of the literals that it
+requires (Section~\ref{sec:programmes}). The set of symbols $\Sym$ is fixed
+once, and each such construction presupposes that enough fresh symbols
+exist: one for each use, and, for some constructions of
+Section~\ref{sec:plain}, one for each labelled list; the results that use
+them say so. They exist when $\Sym$ is infinite and the programmes at hand
+use only finitely many symbols. A programme that requires literals on every
+symbol leaves none.
 
 \paragraph{What Section~\ref{sec:staging} uses.}
 An execution, read through its plain residuals, is again a plain programme,

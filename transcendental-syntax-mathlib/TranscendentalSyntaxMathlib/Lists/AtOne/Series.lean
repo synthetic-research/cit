@@ -32,7 +32,7 @@ Paper III at 964c2c6a, Definition 2.2 (LOG-002, programmes and interactions) and
   (`Programme.series`, `Programme.Presents`).
 * **Execution** (`Programme.execution`). The classes are those of the core's execution under
   closure, `Execution P.clause (· ∈ R) .closed` (Paper III's accepted interactions; see
-  `TranscendentalSyntaxMathlib.Lists.AtOne.Completeness` for their reading as enriched executions). A class has
+  `TranscendentalSyntaxMathlib.Lists.AtOne.Completeness` for their reading as executions of core programmes). A class has
   the configuration of its resolvent (`Programme.residual`) and the weight
   `w(Γ)/|Aut Γ|` (`Programme.classWeight`, the package's `groupoidWeight`, with `|Aut Γ|` counted
   on the instances, `InstanceIso.autCard`). The execution sums, at each configuration `D`, the
