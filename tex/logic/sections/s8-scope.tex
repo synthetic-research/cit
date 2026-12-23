@@ -74,14 +74,57 @@ small sequents are characterised in \compat\ types at every focus
 focus, for any lift: at a focus that accepts some scalar by
 Theorem~\ref{thm:no-lift}(1), and at the empty focus because unit-free
 multiplicative linear logic already collapses there
-(Proposition~\ref{proofs:prop:empty-focus}). No lift to \compat\ types
+(Proposition~\ref{proofs:prop:empty-focus}). At $\Ffin$, $\Fone$ and
+$\Fe$, no lift to \compat\ types characterises it even in the quotient
+by point equality, as the classical sequent $\vdash {?\alpha},
+{?\alpha^*}$ shows (Theorem~\ref{thm:no-lift}(5)). No lift to \compat\ types
 characterises intuitionistic MELL at any focus
-(Theorem~\ref{thm:no-lift}(3)); for \intv\ and \tgt\ types it fails,
-already on $\alpha \vdash \alpha$, at every focus where the wire is not
-closed (Section~\ref{sec:closed-wire}), so at four of the five foci
+(Theorem~\ref{thm:no-lift}(3)); for the lift of
+Theorem~\ref{thm:exponential-types}, an unprovable sequent of
+intuitionistic MELL has a uniform point
+(Proposition~\ref{copying:prop-closed-lift}). For \intv\ and \tgt\ types
+no lift characterises intuitionistic MELL, already on $\alpha \vdash
+\alpha$, at every focus where the wire is not closed
+(Section~\ref{sec:closed-wire}), so at four of the five foci
 (Propositions~\ref{prop:absorbed-act} and~\ref{proofs:prop:lowering},
-Theorem~\ref{thm:plain-terms}); where the wire is closed, $\Fe$ among
-them (Proposition~\ref{proofs:prop:wire}), we have not decided it.
+Theorem~\ref{thm:plain-terms}). One sequent settles all three kinds at
+every focus: for every lift, ${!!\alpha} \vdash \alpha$, whose proofs
+have infinitely many series, has a uniform point that is not the series of
+a proof, and at each focus and in each kind one series serves every lift
+(Lemma~\ref{copying:lem-depth-two}, Theorem~\ref{copying:thm-one-sequent}
+and Corollary~\ref{copying:cor-intuitionistic}). In \intv\ and \tgt\
+types, at a focus that is not absorbing, as $\Fe$, $\Fone$, $\foc_+$,
+$\Fpow$ and $\Frec$ are, no point of ${!!A}$ meets the clause in which
+these proofs differ, so its weight can be changed to any value in $[0,
+\infty)$
+(Theorems~\ref{copying:thm-empty-code}
+and~\ref{copying:thm-closure-depth-two}); at an absorbing focus, an
+absorbed scalar acts. These failures are for equality of series: at the
+foci that are not absorbing, the series of
+Theorem~\ref{copying:thm-closure-depth-two} agree with the series of a
+proof on every point of ${!!A}$.
+Identifying the maps that agree on points makes the exponential
+idempotent and identifies the series of distinct proofs
+(Corollary~\ref{copying:cor-point-quotient}), and it does not give
+completeness (Proposition~\ref{copying:prop-not-complete}). On positive
+sequents, every uniform map acts on points by a balanced selection of
+atoms, and the point quotient characterises the sequents without mixed
+boxes, for every lift (Theorem~\ref{copying:thm-unmixed}); for the lift
+of Theorem~\ref{thm:exponential-types}, the greatest lift
+(Theorem~\ref{copying:thm-lift-bounds}), it characterises exactly the
+sequents whose balanced selections have access
+(Theorem~\ref{copying:thm-positive-classes}), while at a focus that
+accepts $\emptyconf$, under every lift below the cone lift, the least
+one included, it characterises every positive sequent
+(Theorems~\ref{copying:thm-cone-lift}
+and~\ref{copying:thm-positive-below-cone}). Among the linear
+exponential comonads whose comonoids are those of the series with one
+output, the exponential is terminal, and each of them is, as a comonad,
+$JQN$ for a comonad $Q$ on $\Kar(\Kc)$
+(Theorems~\ref{copying:thm-terminal} and~\ref{copying:thm-jqn}); every
+packing that keeps parts~(1) and~(4) of Lemma~\ref{lem:packing} gives the
+same exponential, up to isomorphism
+(Theorem~\ref{copying:thm-other-packings}).
 
 The values of the measurement are computed under (H) only
 (Section~\ref{sec:values}), while its growth is described for all finite
@@ -92,7 +135,7 @@ measurement is finite and whether it is $1$ are decidable
 already for clauses of at most two literals on one symbol
 (Proposition~\ref{prop:undecidable}).
 
-\paragraph{Adequacy in the sources.}
+\paragraph{Adequacy in Eng and Seiller's work.}
 The question of Section~\ref{sec:question}, whether the type of a formula
 contains exactly the series of its proofs, is Eng and Seiller's question
 for their own behaviours: sets of constellations, our plain programmes,
@@ -113,8 +156,8 @@ since it leaves its only switching graph acyclic and connected; so the
 conclusion of their Theorem~6.14 holds only up to the names of atoms.
 
 \paragraph{The companion note.}
-The note's section on the sources' typing statements reads Eng and
-Seiller's orthogonality, behaviours, tensor, par and bases of
+The note's section on Eng and Seiller's typing statements reads their
+orthogonality, behaviours, tensor, par and bases of
 interpretation in our calculus, under structural maximality, with three
 readings of the condition on bases: equality, as printed, inclusion, and
 relabelling \cite{SourcesNote}. A single divergent clause refutes their
@@ -125,7 +168,7 @@ soundness theorem, Theorem~6.7, fails at every axiom. The note also
 relates their addresses, which put all the atoms of a sequent on one
 symbol, to interfaces of several symbols: every \tgt\ type on two symbols
 is a retract of one on a single symbol. This paper uses none of these
-statements, and it cites the sources directly where it uses their
+statements, and it cites Eng and Seiller directly where it uses their
 mathematics.
 
 \paragraph{Finite tests.}
@@ -781,119 +824,194 @@ Does some kind of type with an exponential characterise the proofs of
 MELL, as \compat\ types characterise those of unit-free multiplicative
 linear logic? Not with the exponential of Theorem~\ref{thm:exponential},
 whatever the tests: no lift characterises MELL at any focus, and no lift
-to \compat\ types characterises intuitionistic MELL at any focus
-(Section~\ref{sec:scope} and Theorem~\ref{thm:no-lift}). Weakening makes
-every accepted scalar a uniform point of $\vdash {?\alpha}$, and the
-other counterexamples come from the rigid points of a lift and its forced
-tests (Section~\ref{copying:lifts}). Does a condition that excludes the
-accepted scalars restore completeness? Not as a condition on the focus:
-the empty focus accepts no scalar, and unit-free multiplicative linear
-logic collapses there (Proposition~\ref{proofs:prop:empty-focus}). Nor
-does excluding the clauses without literals from the uniform points: at
-$\Fe$ the powers $d^k$ of Theorem~\ref{thm:no-lift}(2) have none. What remains open is a change of
-the exponential, for example one whose packed objects have no
-inaccessible code, or of the tensor. Does $\Prog$ itself have a linear
-exponential comonad? None has ${!I} \iso I$, and the comonad of
-Theorem~\ref{thm:exponential} does not restrict to $\Prog$
-(Proposition~\ref{prop:unit-exponential}); such a comonad would not be
-cofree (Proposition~\ref{prop:no-cofree}), and lifts chosen naturally, in
-place of unique ones, fail in the same way
-(Remark~\ref{rem:natural-lifts}). Girard's exponential by addresses
-\cite[\S1.1]{Girard2016TS2} is another approach, which we have not
-studied.
+to any of the three kinds characterises intuitionistic MELL at any focus,
+already on ${!!\alpha} \vdash \alpha$ (Section~\ref{sec:scope},
+Theorems~\ref{thm:no-lift} and~\ref{copying:thm-one-sequent}, and
+Corollary~\ref{copying:cor-intuitionistic}). The
+counterexamples have six sources: weakening makes every accepted scalar a
+uniform point of $\vdash {?\alpha}$; the product of series gives the
+powers $d^k$ at $\Fe$; a code of three slots on both sides of $\vdash
+{?\alpha}, {?\alpha^*}$, which a point and a test of one \compat\ type
+cannot both fill at $\Ffin$, $\Fone$ and $\Fe$
+(Theorem~\ref{thm:no-lift}(5)); inaccessible codes, of the size list
+$(1, 1)$ or,
+with one atom, at depth two, carry the additions that rigid points force
+on tests (Section~\ref{copying:lifts}); for the lift of
+Theorem~\ref{thm:exponential-types}, extraction gives an unprovable
+sequent a uniform point (Proposition~\ref{copying:prop-closed-lift}); and
+in \intv\ and \tgt\ types the clause in which the proofs of ${!!\alpha}
+\vdash \alpha$ differ meets no point of ${!!A}$ at a focus that is not
+absorbing, while at an absorbing focus an absorbed scalar acts on uniform
+points (Theorems~\ref{copying:thm-empty-code}
+and~\ref{copying:thm-one-sequent}).
+Does a condition that excludes the accepted scalars restore completeness?
+Not as a condition on the focus: the empty focus accepts no scalar, and
+unit-free multiplicative linear logic collapses there
+(Proposition~\ref{proofs:prop:empty-focus}). Nor does excluding the
+clauses without literals from the uniform points: at $\Fe$ the powers
+$d^k$ of Theorem~\ref{thm:no-lift}(2) have none, nor, at $\Ffin$,
+$\Fone$ and $\Fe$ and for every lift to \compat\ types, do the series
+of Theorem~\ref{thm:no-lift}(5); and at every focus extraction has
+none. Nor does identifying the maps that agree on points:
+the point quotient makes the exponential idempotent and identifies the
+series of distinct proofs, it is complete for no lift, and for every lift
+with extraction maps, among them that of
+Theorem~\ref{thm:exponential-types} and every lift at the empty focus,
+neither it nor the separated presheaves over it are complete, even on
+positive sequents (Sections~\ref{copying:point-quotient}
+and~\ref{copying:positive}). Nor does restricting the exponential to the
+codes of points, which is functorial only with codes that no packing of a
+point of the type uses (Proposition~\ref{scope:point-quotient}(3)), nor
+any other packing that
+keeps parts~(1) and~(4) of Lemma~\ref{lem:packing}, which gives an
+isomorphic exponential with the same lifts
+(Theorem~\ref{copying:thm-other-packings} and
+Corollary~\ref{copying:cor-other-packings}).
 
-\emph{A point-extensional semantics.} The series $\dec(R)$ and $\dec(R) +
-\lambda h^2$ of Theorem~\ref{thm:no-lift}(3), where $R = \{\sy a_1, \sy
-a_2\}$, agree on every point. Does identifying the maps that agree on all
-points restore completeness? Fix a focus and a lift to \compat\ types, and
-call two maps $f, g \colon A \to B$ \emph{point-equal} when $f \circ u = g
-\circ u$ for every point $u$ of $A$. Comparing outcomes instead, $x \circ
-f \circ u$ with $x \circ g \circ u$ for all tests $x$ of $B$, would say
-nothing at $\Fe$, where all these scalars are $\emptyconf$. One might
-also try to remove the inaccessible codes by restricting ${!A}$ to the
-codes of the packings of points. For a \compat\ type $X$ whose points are
-ground, with the packed symbol $\sy b$ of ${!X}$ and its copy $\sy b'$, let
-$p_X$ be the sum of the wires $[\sy b^-(\kappa), \sy b'^{\,+}(\kappa)]$,
-with weight $1$, over the codes $\kappa$ of the literals of the packings
-of the points of $X$, and let $F(f) := p_B \circ {!f} \circ p_A$ for a map
-$f \colon A \to B$.
+What remains open is a packing outside this class, such as one that binds
+the clauses of a point together, or a new tensor of points; removing the
+inaccessible codes would not be enough. Extraction uses only the codes of
+packed points, and in the point quotient ${!(X \ctp {!Y})}$ splits into
+${!X} \ctp {!Y}$ exactly when some map acts on points as the extraction
+(Proposition~\ref{copying:prop-not-complete}(2)), a splitting that MELL
+does not prove; a repair must break it. The lifts lie between a least one
+and that of Theorem~\ref{thm:exponential-types}, the greatest, and at the
+empty focus they coincide (Theorem~\ref{copying:thm-lift-bounds}). At
+every focus that accepts some scalar the least lift is not the greatest,
+and at the five foci it is not the cone lift either
+(Theorem~\ref{copying:thm-cone-lift}). At a focus that accepts
+$\emptyconf$, as the five foci do, every lift below the cone lift, the
+least one included, characterises every positive sequent in the point
+quotient, and ${!(\alpha \tp {!\beta})} \vdash {!\beta}$ has no uniform
+map under it (Theorem~\ref{copying:thm-positive-below-cone}); so on
+positive sequents, failure needs a lift that is not below the cone lift,
+such as one with extraction maps.
+At a focus that accepts scalars but not $\emptyconf$, every lift below
+the cone lift characterises in the point quotient the positive sequents
+whose conclusion is a box, and ${!(\alpha \tp {!\beta})} \vdash {!\beta}$
+has no uniform map under it
+(Theorem~\ref{copying:thm-unit-conclusion}(5)); open there are the
+positive sequents whose conclusion is not a box. The least lift also lies below lifts defined by domination,
+finite integer cones, supports and marked pinning
+(Theorem~\ref{copying:thm-domination}): a test of it that responds at a
+point meets the packing of the point as some test of the type meets the
+point, so it excludes removals as well as additions
+(Proposition~\ref{copying:prop-removals}), while padding moves mass that
+every point misses onto clauses with more literals
+(Proposition~\ref{copying:forced}(3)); at the type with one point and
+one test of Theorem~\ref{copying:thm-domination}(3), explicit tests
+separate the lifts by two-sided domination, finite integer cones and
+supports, and the least lift is their meet, with tests listed by a
+multiple and a polynomial
+(Theorem~\ref{copying:thm-least-single}); at another such type it is not,
+as marked pinning excludes a test that the three keep
+(Theorem~\ref{copying:thm-domination}(4)). Open are the least lift at
+the other types with one test, whether at the type $A_3$ of
+Theorem~\ref{copying:thm-domination}(4) it is the meet of all five lifts
+of Theorem~\ref{copying:thm-domination}(1), whether the conditions of
+Proposition~\ref{copying:forced} generate it at the type $A_1 \ctp A_1'$
+of the padding example, and a description at every type. Outside the
+positive fragment, the point quotient fails for every lift, at every
+focus, already in intuitionistic MELL: $\vdash {!E}$, for $E :=
+{?(\alpha^* \tm \beta^*)} \tm (\alpha \tp \beta)$, has the pairwise
+distinct uniform points $\pk(\dec(R) + \lambda h^2)$, $\lambda \ge 0$,
+of which its proofs give only $\lambda = 0$
+(Proposition~\ref{copying:prop-not-complete}(1)), and they stay apart
+inside a hypothesis ${!E} \multimap \gamma$ with a fresh atom $\gamma$,
+where only the points of the hypothesis are compared
+(Theorem~\ref{copying:thm-fresh-conclusion}(4)). For classical MELL, at
+$\Ffin$, $\Fone$ and $\Fe$, no lift characterises even $\vdash
+{?\alpha}, {?\alpha^*}$, with or without the mix rules
+(Theorem~\ref{thm:no-lift}(5)). Below the cone lift, at a focus that
+accepts $\emptyconf$, the point quotient characterises the sequents
+$\Gamma, {!E} \multimap \gamma \vdash \gamma$ with $\Gamma$ and $E$
+positive and $\gamma$ fresh
+(Theorem~\ref{copying:thm-fresh-conclusion}(5)), and, at a focus that
+accepts some scalar, the sequents $\Gamma, {!E} \multimap 1 \vdash 1$ of
+MELL with units, with $\Gamma$ and $E$ positive
+(Theorem~\ref{copying:thm-unit-conclusion}(3)); by part~(4) of that
+theorem, no lift below the cone lift has extraction maps at such a focus.
+When the conclusion shares its atom with the hypotheses, the point
+quotient characterises the sequents with copies of ${!({!\alpha}
+\multimap \alpha)}$ and of ${!\alpha}$ as hypotheses and $\alpha$ as
+conclusion, the sequent of the Church numerals among them, at every focus
+and for every lift, by interpretations without tests
+(Theorem~\ref{copying:thm-iterated}); and ${!\alpha} \multimap \alpha,
+{!\alpha} \vdash \alpha$ at a focus that accepts $\emptyconf$, where one
+test fixes the number of uses
+(Theorem~\ref{copying:thm-linear-hypothesis}). But the uniform points of
+Proposition~\ref{copying:prop-not-complete}(1) stay apart inside ${!E}
+\multimap \alpha$ also when the conclusion $\alpha$ is an atom of $E$
+(Proposition~\ref{copying:prop-shared-conclusion}), so with
+Theorem~\ref{copying:thm-fresh-conclusion}(4) they remain the obstruction
+for intuitionistic MELL. Which other sequents with linear implications
+the point quotient characterises is open, for instance $\Gamma, {!E}
+\multimap {!\gamma} \vdash {!\gamma}$ below the cone lift, at a focus
+that accepts some scalar but rejects $\emptyconf$, with $\Gamma$ and $E$
+positive and $\gamma$ fresh; and so is, for the lifts without
+extraction maps, whether the separated presheaves over it, whose function
+type identifies $\dec(R)$ with $\dec(R) + \lambda h^2$
+(Remark~\ref{scope:separated}), characterise intuitionistic MELL; for
+the lifts with extraction maps they do not, already on ${!(\alpha \tp
+{!\alpha})} \vdash \alpha$ (Proposition~\ref{copying:prop-not-complete}(3)
+and~(4)). For the lifts other than the greatest,
+it is also open whether the convex combinations of
+Proposition~\ref{copying:prop-closed-lift}(3) are maps. For \intv\ and
+\tgt\ types, no lift characterises intuitionistic MELL, for equality of
+series, at any focus, $\Fpow$, $\foc_+$ and $\Frec$ included, where the
+wire is closed (Propositions~\ref{proofs:prop:wire}(2)
+and~\ref{proofs:prop:q-plus}, Theorem~\ref{proofs:thm:rec-wire}, and
+Corollary~\ref{copying:cor-intuitionistic}); with the
+exponential of Theorem~\ref{thm:exponential-types}, extraction is a map
+in these kinds at none of the five foci
+(Proposition~\ref{copying:prop-extraction-closure}).
 
-\begin{proposition}[The point quotient]\label{scope:point-quotient}
-Fix a focus and a lift to \compat\ types.
-\begin{enumerate}
-\item Point equality is a congruence for composition, for the \compat\
-  tensor and for the exponential. So the \compat\ types and the classes of
-  point-equal maps form a symmetric monoidal category $\CatC_{\mathrm{pt}}$,
-  \emph{the point quotient}, to which the exponential and its structure
-  maps descend, with their equations.
-\item Currying does not descend. For every $\lambda \in (0, \infty)$ and
-  every interpretation of $\alpha$ and $\beta$ by \compat\ types $A$ and
-  $B$, the maps $\dec(R)$ and $\dec(R) + \lambda h^2$ from ${!(A \ctp
-  B)}$ to $A \ctp B$ are point-equal, while their names, the same series
-  read as maps from $\cunitp$ to the type of $\vdash {?(\alpha^* \tm
-  \beta^*)}, \alpha \tp \beta$ (Proposition~\ref{prop:compatible-maps}(1)),
-  are not.
-\item Restricting to the codes of points is not functorial. For distinct
-  ground terms $t_1, \dots, t_4$, let $A$, $B$ and $C$ be the \compat\
-  types without tests on $\{\sy a_1\}$, $\{\sy a_2\}$ and $\{\sy a_3\}$,
-  with the signs $+$, whose points are $[\sy a_1^+(t_1)]$ and $[\sy
-  a_1^+(t_2)]$; $\zs$ and $[\sy a_2^+(t_4)]$; and $\zs$ and $[\sy
-  a_3^+(t_3)]$. Then
-  \begin{leftdisplay}
-  &f := [\sy a_1^-(t_1), \sy a_1^-(t_2), \sy a_2^+(t_3)] \colon A \to
-    B,\\
-  &g := [\sy a_2^-(t_3), \sy a_3^+(t_3)] \colon B \to C
-  \end{leftdisplay}
-  are maps, and $F(g) \circ F(f) = \zs \ne F(g \circ f)$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-Part~(1) holds because the points of $A \ctp B$ are the sums of points,
-and the points of ${!A}$ are the packings $\pk(u)$ of the points $u$ of
-$A$ (Theorem~\ref{thm:point-rigidity}), with ${!f} \circ \pk(u) = \pk(f
-\circ u)$. In~(2), the only point of $\cunitp$ is $\zs$, the identity of
-$I$, so two maps from $\cunitp$ are point-equal only when they are equal.
-In~(3), no point of $A$ supplies both arguments of $f$, and neither ${!f}$
-nor ${!g}$ has a clause that the codes of points keep; but ${!(g \circ
-f)}$ has one, from two decoder clauses of size $1$
-(Appendix~\ref{scope:app-point-quotient}). A map can need two clauses
-that never occur in one point: the predicates of points constrain whole
-series, not single codes.
-
-\begin{remark}[Separated presheaves]\label{scope:separated}
-Currying can be restored over $\CatC_{\mathrm{pt}}$, at the price of the
-tests. The category $\CatC_{\mathrm{pt}}$ is well pointed: a class of maps
-$A \to B$ is determined by its composites with the points of $A$, which
-are the maps from $\cunitp$ to $A$. Call a presheaf $P$ on
-$\CatC_{\mathrm{pt}}$ \emph{separated} when, for every type $C$, an element
-of $P(C)$ is determined by its restrictions along the points of $C$. As
-every point of $A \ctp B$ is a sum of points of $A$ and of $B$, every
-element of a Day convolution $P \star Q$ at $\cunitp$ is the image of a
-pair of elements of $P$ and of $Q$ at $\cunitp$. So the internal hom $[P,
-Q]$ of presheaves is separated whenever $Q$ is, and the separated
-presheaves form an exponential ideal. They are reflective: quotienting
-each $P(C)$ by agreement along the points of $C$ is functorial, as $h
-\circ u'$ is a point of $C$ for every map $h \colon C' \to C$ and every
-point $u'$ of $C'$. So by Day's reflection theorem \cite{Day1972} they
-form a symmetric monoidal closed category, into which the Yoneda
-embedding carries $\CatC_{\mathrm{pt}}$ fully faithfully and strong
-monoidally. Its function type identifies $\dec(R)$ with $\dec(R) +
-\lambda h^2$, as its elements at $\cunitp$ are classes of point-equal
-maps. The exponential extends to presheaves as a left Kan extension along
-the Yoneda embedding; we do not claim the coherence of the extended
-exponential, nor any structure that would bring the tests back.
-\end{remark}
-% status: cited, Day's reflection theorem (Day 1972); the two facts on
-% points by hand above; coherence of the extended exponential not claimed
-
-Point equality is undecidable at fixed types: for \compat\ types on fixed
-interfaces, point equality of finite programmes with weights $1$, in one
-set of maps, is co-r.e.-hard (\compIV, Theorem ``Undecidable point
-equality''). Is some point-extensional semantics of intuitionistic MELL
-complete, that is, does it characterise its proofs? For
-$\CatC_{\mathrm{pt}}$ and for the separated presheaves over it, this is
-open.
+Does $\Prog$ itself have a linear exponential comonad? None has ${!I}
+\iso I$, and the comonad of Theorem~\ref{thm:exponential} does not
+restrict to $\Prog$ (Proposition~\ref{prop:unit-exponential}); at the unit,
+$\Prog$ has the data of one with ${!I}$ an interface of one symbol
+(Remark~\ref{copying:rem-unit-prog}). Such a comonad would not be cofree
+(Proposition~\ref{prop:no-cofree}), nor isomorphic to that of
+Theorem~\ref{thm:exponential}. If its comonoids were those of
+$\mathbf{M}$, it would be, as a comonad, $JQN$ for a comonad $Q$ on
+$\Kar(\Kc)$ that preserves finite products, with a unique morphism to
+the exponential of Theorem~\ref{thm:exponential}
+(Theorems~\ref{copying:thm-jqn} and~\ref{copying:thm-terminal}), and
+each $JQN(R, \mathrm{id}_R)$ would be isomorphic to an interface. No
+$JN\Phi$ is, nor is a tensor power of one
+(Proposition~\ref{prop:unit-exponential}(2)); so $Q$ is isomorphic
+neither to a functor $(-)^M$ nor to a finite power $\Pi_H$, and the
+comonads that
+Proposition~\ref{copying:prop-retract} builds do not restrict to
+$\Prog$. As the
+linear exponential comonads on $\Kar(\Prog)$ are not unique up to
+isomorphism, the exponential of Theorem~\ref{thm:exponential} being a
+retract of one for each monoid of $\Kar(\Kc)$
+(Proposition~\ref{copying:prop-retract} and
+Remark~\ref{copying:rem-second-exponential}), uniqueness cannot decide
+the question. Which comonads $Q$ occur, and whether the isomorphism of
+Theorem~\ref{copying:thm-jqn}(2) can be chosen monoidal, are open. Lifts chosen naturally, in place of
+unique ones, fail in the same way (Remark~\ref{rem:natural-lifts}).
+Girard's exponential by addresses \cite[\S\S1.1 and~4.1]{Girard2016TS2}
+is not one either, read in series with exact equality. With $t \cdot t'$
+for the pair of $t$ and $t'$, and distinct closed terms $t_{\mathrm{d}}$,
+$t_{\mathrm{l}}$ and $t_{\mathrm{r}}$ for the addresses, its identity on
+${!R}$, dereliction and duplication are
+\begin{leftdisplay}
+&\psi_R := \textstyle\sum_{\sy a \in R} [\sy a^-(y_1 \cdot y_2), \sy
+  a'^{\,+}(y_1 \cdot y_2)],\\
+&\der := \textstyle\sum_{\sy a \in R} [\sy a^-(y_1 \cdot
+  t_{\mathrm{d}}), \sy a'^{\,+}(y_1)],\\
+&\dup := \textstyle\sum_{\sy a \in R} \bigl([\sy a^-(y_1 \cdot
+  (t_{\mathrm{l}} \cdot y_2)), \sy a'^{\,+}(y_1 \cdot y_2)]\\
+&\qquad + [\sy a^-(y_1 \cdot (t_{\mathrm{r}} \cdot y_2)), \sy
+  a''^{\,+}(y_1 \cdot y_2)]\bigr),
+\end{leftdisplay}
+with $\weak := \zs$; then $(\weak \otimes \mathrm{id}) \circ \dup =
+\sum_{\sy a \in R} [\sy a^-(y_1 \cdot (t_{\mathrm{r}} \cdot y_2)), \sy
+a''^{\,+}(y_1 \cdot y_2)]$ is not $\psi_R$, and the counit law holds only
+up to an isomorphism of addresses. Whether a typing invariant under these
+isomorphisms characterises MELL is open.
 
 \paragraph{The additives.}
 Which construction gives the additive connectives over $\Prog$? Finite
