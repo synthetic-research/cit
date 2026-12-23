@@ -48,7 +48,8 @@ bridge (`Switching.LinksAcyclic`).
   of a proof without mix is a proof net, as a linking is determined by its series: the soundness
   half of Danos and Regnier's theorem, obtained from the semantics. Any two distinct symbols
   serve for the record focus, and the two leaves of a pair of the linking, which is not empty,
-  are two such symbols.
+  are two such symbols. `ProofNets/NetsOfProofs.lean` also proves this half directly, by
+  induction on the proof (`ProofLinking.isProofNet`).
 
 The paper's "one instance of each wire" is not used as such: the proof uses that the links at the
 two leaves of a pair meet at one wire, as every literal at a leaf in a clause of `ρ` is the end
@@ -628,7 +629,8 @@ the mix rule, `L` is a proof net, at every switching of `F`. This is the soundne
 and Regnier's theorem, obtained from the semantics (`isProofNet_of_proofLinking_of_ne`). Any two
 distinct symbols serve there, and the leaves of a pair of `L` are two such symbols: the linking of
 a proof is not empty (`ProofLinking.nonempty`), and the two leaves of a pair have the signs `+`
-and `-` (`ProofLinking.mem_leaves`). -/
+and `-` (`ProofLinking.mem_leaves`). A direct proof, by induction on the proof, with no
+interpretation and no series, is `ProofLinking.isProofNet` in `ProofNets/NetsOfProofs.lean`. -/
 theorem isProofNet_of_proofLinking {atom : Sym → Atom} (s : Sym → Sign) (hF : F.DistinctLeaves)
     {L : Finset (Sym × Sym)} (hL : ProofLinking atom s false [F] L) : IsProofNet atom s F L := by
   obtain ⟨p, hp⟩ := hL.nonempty

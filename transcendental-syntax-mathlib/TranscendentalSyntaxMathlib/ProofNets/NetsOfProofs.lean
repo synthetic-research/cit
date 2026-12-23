@@ -16,7 +16,7 @@ proves the direction without mix from the semantics.
 
 The proof is by induction on the proof, for a sequent: a switching of a sequent is a switching of
 each of its formulas, and its blocks are theirs (`Sequent.SwitchingBlocks`, in `MixCounts.lean`).
-There `MixCounts.lean` proves that the pairs of a proof without mix join every two blocks
+`MixCounts.lean` proves there that the pairs of a proof without mix join every two blocks
 (`ProofLinking.blocksConnect`); this module proves that the pairs of a proof, with or without
 mix, make no cycle.
 
@@ -47,11 +47,12 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `Formula.DistinctLeaves`, `Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`,
 `Switching.blocks_leaf`, `Switching.blocks_tensor`, `Switching.blocks_left`,
 `Switching.blocks_right`, `Switching.root_mem_blocks`, `Switching.mem_blocks_of_mem_others`
-(from `Switchings`); `IsProofNet`, `IsMixNet`, `Switching.PairJoins`, `Switching.LinksAcyclic`,
-`Sequent.leaves`, `Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons`,
-`Sequent.distinctLeaves_append`, `Sequent.DistinctLeaves.perm`, `ProofLinking`,
-`ProofLinking.mem_leaves`, `ProofLinking.isLinking` (from `Linkings`); `IsProofNet.proofLinking`
-(from `Sequentialization`); `IsMixNet.proofLinking` (from `MixNets`);
+(from `Switchings`); `IsLinking`, `IsProofNet`, `IsMixNet`, `Switching.PairJoins`,
+`Switching.LinksAcyclic`, `Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`,
+`Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons`, `Sequent.distinctLeaves_append`,
+`Sequent.DistinctLeaves.perm`, `ProofLinking`, `ProofLinking.axiomRule`, `ProofLinking.par`,
+`ProofLinking.tensor`, `ProofLinking.mem_leaves`, `ProofLinking.isLinking` (from `Linkings`);
+`IsProofNet.proofLinking` (from `Sequentialization`); `IsMixNet.proofLinking` (from `MixNets`);
 `Sequent.distinctLeaves_cons_cons_of_par`, `Sequent.distinctLeaves_of_tensor`,
 `Sequent.SwitchingBlocks`, `Sequent.switchingBlocks_append`, `Sequent.switchingBlocks_perm`,
 `Sequent.SwitchingBlocks.subset_nonempty`, `BlocksJoined`, `ProofLinking.linksConnect` (from
