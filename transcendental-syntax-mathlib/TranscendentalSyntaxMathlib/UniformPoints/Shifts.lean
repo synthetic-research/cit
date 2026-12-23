@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Abel
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
 
 /-!
@@ -26,17 +27,25 @@ condition on them is the one that the proofs use.
   `K_L`. Hence every point of a tight type is safe (`safe_of_mem_points`).
 * **The unit** (`acceptedWith_singleton_zero`, `shiftable_singleton_zero_iff`): with `L = {0}`,
   `K_L` is the set of the accepted scalars and the shiftable tests are the tests.
+* **Shiftable tests combine** (`Shiftable.par`, `Shiftable.tensor`), Lemma U1 of the targets of
+  Theorem 5.84, Step 0 of the appendix proof of Lemma 5.83: for shiftable tests `x` and `y` of tight
+  types `A` and `B`, `x + y + t` is a shiftable test of their par for every tolerated `t`, as
+  `(x + t) + (y + l)` is a sum of tests; and `x + y + κ` is a shiftable test of their tensor, as it
+  meets a sum `u + v` of points in `(u + x)_R + (v + y)_{R'} + κ ∈ K_L + K_L + κ ⊆ K_L`, by
+  independent parts. Only `K_L + K_L + κ ⊆ K_L` is used.
 
 Package declarations used: `OneSetExecution`, `IsScalar`, `IsScalar.liesOn`,
-`IsScalar.noLiteralOn`, `LiesOn`, `LiesOn.add`, `flipSigns`, `execute_add_of_noLiteralOn'`,
-`isScalar_execute_add` (from `Execution.lean`); `polarOn`, `IsTight`, `IsTight.liesOn_points`
-(from `Polars.lean`).
+`IsScalar.noLiteralOn`, `LiesOn`, `LiesOn.add`, `LiesOn.mono`, `LiesOn.noLiteralOn`,
+`NoLiteralOn.add`, `flipSigns`, `execute_add_of_noLiteralOn'`, `isScalar_execute_add` (from
+`Execution.lean`); `polarOn`, `closureOn`, `IsTight`, `IsTight.liesOn_points`,
+`IsTight.liesOn_tests`, `subset_closureOn`, `liesOn_of_mem_add` (from `Polars.lean`).
 -/
 
 namespace Contraction.UniformPoints
 
 open TranscendentalSyntax (Sign)
 open OneSetExecution
+open scoped Pointwise
 
 universe u v
 
@@ -139,5 +148,45 @@ interface. -/
 theorem shiftable_singleton_zero_iff (h0 : S.tolerated = {0}) {t : Sym → Sign} {R : Set Sym}
     {X : Set Ser} {x : Ser} : Shiftable S t R X x ↔ LiesOn x (flipSigns t) R ∧ x ∈ X := by
   simp [Shiftable, h0]
+
+/-! ## Shiftable tests combine -/
+
+/-- **Shiftable tests combine at a par** (Lemma U1 of the targets of Theorem 5.84 (LOG-194), the
+par; Step 0 of the appendix proof of Lemma 5.83 (LOG-196) at a par): for shiftable tests `x` of
+`A` and `y` of `B`, and a tolerated `l₀`, `x + y + l₀` is a shiftable test of the par of `A` and
+`B`, whose tests are the closure of the sums of tests: for a tolerated `l`, it is
+`(x + l₀) + (y + l)`, a sum of tests. -/
+theorem Shiftable.par {t : Sym → Sign} {R R' : Set Sym} {P X P' X' : Set Ser}
+    (hA : IsTight q t R P X) (hB : IsTight q t R' P' X') {x y : Ser}
+    (hx : Shiftable S t R X x) (hy : Shiftable S t R' X' y) {l₀ : Ser} (hl₀ : l₀ ∈ S.tolerated) :
+    Shiftable S t (R ∪ R') (closureOn q (flipSigns t) (R ∪ R') (X + X')) (x + y + l₀) := by
+  refine ⟨((hx.1.mono Set.subset_union_left).add (hy.1.mono Set.subset_union_right)).add
+    ((S.isScalar_tolerated l₀ hl₀).liesOn _ _), fun l hl => ?_⟩
+  refine subset_closureOn (liesOn_of_mem_add hA.liesOn_tests hB.liesOn_tests) ?_
+  rw [show x + y + l₀ + l = (x + l₀) + (y + l) by abel]
+  exact Set.add_mem_add (hx.2 l₀ hl₀) (hy.2 l hl)
+
+/-- **Shiftable tests combine at a tensor** (Lemma U1 of the targets of Theorem 5.84 (LOG-194),
+the tensor; Step 0 of the appendix proof of Lemma 5.83 (LOG-196) at a tensor): for shiftable tests
+`x` of `A` on `R` and `y` of `B` on `R'`, with `R` and `R'` disjoint, `x + y + κ` is a shiftable
+test of the tensor of `A` and `B`, whose tests are the polar of the sums of points: by
+independent parts it meets `u + v` in `(u + x)_R + (v + y)_{R'} + κ ∈ K_L + K_L + κ ⊆ K_L`. -/
+theorem Shiftable.tensor {t : Sym → Sign} {R R' : Set Sym} (hRR' : Disjoint R R')
+    {P X P' X' : Set Ser} (hA : IsTight q t R P X) (hB : IsTight q t R' P' X') {x y : Ser}
+    (hx : Shiftable S t R X x) (hy : Shiftable S t R' X' y) :
+    Shiftable S t (R ∪ R') (polarOn q (flipSigns t) (R ∪ R') (P + P')) (x + y + S.gain) := by
+  refine (shiftable_iff_of_eq_polarOn S rfl
+    (liesOn_of_mem_add hA.liesOn_points hB.liesOn_points)).2 ⟨?_, ?_⟩
+  · exact ((hx.1.mono Set.subset_union_left).add (hy.1.mono Set.subset_union_right)).add
+      (S.isScalar_gain.liesOn _ _)
+  rintro _ ⟨u, hu, v, hv, rfl⟩
+  have hux : NoLiteralOn (u + x) R' :=
+    ((hA.liesOn_points u hu).noLiteralOn hRR').add (hx.1.noLiteralOn hRR')
+  have hvy : NoLiteralOn (v + y) R :=
+    ((hB.liesOn_points v hv).noLiteralOn hRR'.symm).add (hy.1.noLiteralOn hRR'.symm)
+  rw [show u + v + (x + y + S.gain) = (u + x) + (v + y) + S.gain by abel,
+    execute_add_of_noLiteralOn' _ _ (S.isScalar_gain.noLiteralOn _),
+    execute_union R R' _ _ hRR' hux hvy]
+  exact S.add_add_mem _ (hx.meet S hA hu) _ (hy.meet S hB hv)
 
 end Contraction.UniformPoints
