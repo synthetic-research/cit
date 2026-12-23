@@ -2102,6 +2102,56 @@ and need not be such sums. In \compat\ types the points of ${!(A \ctp
 {!B})}$ are exactly the packings $\pk(v + \pk(w))$, by point rigidity.
 
 Whatever the lift, \intv\ and \tgt\ types fail on ${!!\alpha} \vdash
+\alpha$ too, at every focus. The proofs of
+Lemma~\ref{copying:lem-depth-two} differ only in the weight of the clause
+$h := [\sy b^-(c_1)]$ of $\der_{!\{\sy a\}}$, of the size list $(0)$. At
+a focus that absorbs a scalar $c \ne \zs$, adding $c$ to the series of a
+proof gives a uniform point. At every other focus, no point of ${!!A}$
+has a literal that $h$ can meet.
+
+\begin{theorem}[Points of ${!!A}$ avoid the code $c_1$]\label{copying:thm-empty-code}
+Fix a focus that absorbs no scalar other than $\zs$, and a lift to \intv\
+types or to \tgt\ types. Let $A$ be a type of the kind, on any object of
+$\Kar(\Prog)$, and let $\sy b$ be the packed symbol of ${!!A}$. Then no
+allowed point of ${!!A}$, and so no point of it, has a clause without
+literals, or a literal whose argument unifies with $c_1$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof uses two maps into the unit and one into a tensor. At such a
+focus the unit $\unitp =
+\ival{\operatorname{Stab}(\foc)}{\operatorname{Stab}(\foc)}$ has $\zs$ as
+its only point, guaranteed or allowed (Proposition~\ref{prop:units}), so
+a map into $\unitp$ sends every allowed point of its source to $\zs$.
+Every lift has two such maps out of ${!!A}$: weakening, the empty series,
+which keeps the clauses without literals
+(Lemma~\ref{interfaces:lem-scalars}(4)), and $\weak_A \circ \der_{!A}$,
+which is $h$ on every object (Lemma~\ref{lem:surviving}(2)). So an
+allowed point $q$ has no clause without literals, and no clause all of
+whose literals have the argument $c_1$, as $h$ caps each of these
+literals and leaves the plain terms. Duplication excludes a clause of
+$q$ with a literal $\sy b^+(c_1)$ and $r - 1 \ge 1$ other literals. It
+is $\dup = \varphi_2' + \varphi_2''$, for the idempotent $\varphi_2$ of
+the object of ${!!A}$, and it sends the literals of a clause to the two
+copies independently, as in Example~\ref{copying:ex-clause}: as
+$\varphi_2'' \circ q = q''$, moving one instance of the clause $[\sy
+b^-(c_1), \sy b''^{\,+}(c_1)]$ of $\varphi_2''$ to its counterpart in
+$\varphi_2'$ shows that $\dup \circ q$ has a clause $X$ with that literal
+on $\sy b'$ and the others on $\sy b''$. The series
+\[
+  s + [\sy b'^{\,-}(c_1), \sy b''^{\,-}(y_2), \dots, \sy b''^{\,-}(y_r)],
+\]
+with distinct variables, meets every sum $p_1' + p_2''$ of allowed
+points in $s$: its first literal can meet only a literal $\sy
+b'^{\,+}(c_1)$ of a clause of $p_1'$, which has another literal, with
+another argument, that then finds no partner. Through $X$, it meets $\dup
+\circ q$ in $s + c$ with $c \ne \zs$. As the focus does not absorb $c$,
+some accepted $s$ has $s + c$ rejected, and $\dup$ would not be a map.
+Lastly, the literals of the points of ${!!A}$ carry codes, and codes of
+different size lists do not unify, so an argument that unifies with
+$c_1 = c_{(0)}()$ is $c_1$ (Appendix~\ref{copying:app-empty-code}).
+
+Whatever the lift, \intv\ and \tgt\ types fail on ${!!\alpha} \vdash
 \alpha$ at the bounded foci. The proofs of
 Lemma~\ref{copying:lem-depth-two} differ only in the weight of one clause,
 and the outcomes that a bounded focus accepts cannot grow with that

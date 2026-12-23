@@ -826,3 +826,6 @@ label = "proofs:prop:focus-hb"
 
 [LOG-330]
 label = "copying:thm-bounded-depth-two"
+
+[LOG-331]
+label = "copying:thm-empty-code"

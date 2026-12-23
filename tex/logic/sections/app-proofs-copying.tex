@@ -2456,6 +2456,146 @@ occurrences of ${?\alpha^*}$. As $\lambda \notin \mathbb{N}$, this
 contradicts cut elimination. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-empty-code}}\label{copying:app-empty-code}
+% ---------------------------------------------------------------------------
+
+Let $A$ lie on the object $\Psi$, with the idempotent $\varphi$, let $\sy
+b_1$ be the packed symbol of ${!A}$, so that ${!\Psi} = (\{\sy b_1\},
+\hat\varphi)$, and let $(\{\sy b\}, \varphi_2) := {!!\Psi}$. By
+Theorem~\ref{thm:exponential}, $\der_{!\Psi} = \hat\varphi \circ
+\dec(\{\sy b_1\})$, $\varphi_2 = \pk_{\{\sy b_1\}}(\der_{!\Psi})$, and,
+on ${!!\Psi}$, $\weak = \zs$ and $\dup = \varphi_2' + \varphi_2''$, with
+the targets relabelled to $\sy b'$ and $\sy b''$. Let $V \le V'$ be the
+guaranteed and the allowed points of ${!!A}$, with $V = V'$ for \tgt\
+types. They are points of the object ${!!\Psi}$: each of them, $q$, is
+fixed by $\varphi_2$, and its literals are on $\sy b$, with the sign $+$.
+As the focus absorbs only $\zs$, the guaranteed and the allowed points of
+$\unitp$ are the scalars that satisfy $\operatorname{Stab}(\foc) =
+\eqto{\zs}$ (Proposition~\ref{prop:units}). A map sends allowed points
+to allowed points (Theorem~\ref{thm:intervals}(2)), so every map ${!!A}
+\to \unitp$ sends each point of $V'$ to $\zs$.
+
+\emph{Codes.} Each clause of $\varphi_2$, a packing on $\{\sy b_1\}$, has
+exactly one literal on its target, $\sy b^+(c_{(m)}(t))$ for some $m \ge
+0$ and terms $t = (t_1, \dots, t_m)$ (Definition~\ref{def:bundles}). A
+clause of $\varphi_2 \circ q$ has as literals such target literals, with
+the unifier of its interaction applied, and a substitution sends
+$c_{(m)}(t)$ to $c_{(m)}(t')$ for some terms $t'$. As $q = \varphi_2
+\circ q$, every literal of a point $q$ of ${!!\Psi}$ is $\sy
+b^+(c_{(m)}(t))$ for some $m$ and $t$. Codes of different size lists have
+no unifier (Section~\ref{copying:packing}), and $c_1 = c_{(0)}()$; so the
+argument of a literal of $q$ unifies with $c_1$ exactly when it is $c_1$.
+
+\emph{The clause $h$.} By Lemma~\ref{lem:surviving}(2), $\zs \circ
+\der_{!\Psi}$ is the sum of the clauses of $\der_{!\Psi} = \hat\varphi
+\circ \dec(\{\sy b_1\})$ without literals on its target $\sy b_1$. The
+literal of an instance of $\hat\varphi$ on that target stays unlinked, so
+such a clause comes from an accepted interaction without instances of
+$\hat\varphi$; the literals of $\dec(\{\sy b_1\})$ on $\sy b_1$ all have
+the sign $+$, so the interaction is one decoder clause without literals
+on $\sy b_1$, that of the size list $(0)$, with the weight $1$. So, on
+every object,
+\[
+  \weak_A \circ \der_{!A} = \zs \circ \der_{!\Psi} = [\sy b^-(c_1)] = h.
+\]
+The clauses of $\varphi_2$ whose target literal has the argument $c_1 =
+c_{(0)}()$ are the packings of the clauses of $\der_{!\Psi}$ without
+literals on $\sy b_1$. So there is exactly one, of the weight $1$, with
+the literal $\sy b^-(c_1)$ on its source and $\sy b^+(c_1)$ on its
+target; in $\varphi_2'$ and $\varphi_2''$ it is $[\sy b^-(c_1), \sy
+b'^{\,+}(c_1)]$ and $[\sy b^-(c_1), \sy b''^{\,+}(c_1)]$.
+
+\emph{(a) No clause without literals, and none whose literals all have
+the argument $c_1$.} Let $q$ satisfy $V'$. The maps $\weak \colon {!!A}
+\to \unitp$ and $\weak_A \circ \der_{!A} \colon {!!A} \to \unitp$ of the
+lift (Definition~\ref{copying:def-lift}, for the types ${!A}$ and $A$)
+send $q$ to $\zs$. The first gives $\lfree(q) = \zs \circ q = \zs$
+(Lemma~\ref{interfaces:lem-scalars}(4)). For the second, let $E = [\sy
+b^+(c_1), \dots, \sy b^+(c_1), L]$ be a clause of $q$ with $j \ge 1$
+literals, all with the argument $c_1$, and with the list $L$ of its plain
+terms. One instance of $E$ and $j$ instances of $h$, each linked to one
+literal of $E$, form an interaction of $q + h$ that is connected,
+complete on $\{\sy b\}$ and solvable, as $c_1$ is ground, with the
+residual $L$. Its group acts freely and fixes the only instance of $E$,
+so it is trivial (Lemma~\ref{lem:free-action}). Weights are nonnegative,
+so $(h \circ q)(L) \ge q(E)$; as $h \circ q = \zs$, $q(E) = 0$.
+
+\emph{(b) No clause with a literal $\sy b^+(c_1)$ and another literal.}
+Suppose that a point $q$ of $V'$ has a clause $E = [\sy b^+(c_1), \sy
+b^+(t_2), \dots, \sy b^+(t_r), L]$ with $r \ge 2$ and $q(E) > 0$, where
+$L$ lists the plain terms; some $t_i$ may be $c_1$.
+
+First, $\dup \circ q$ has the clause
+\[
+  X := [\sy b'^{\,+}(c_1), \sy b''^{\,+}(t_2), \dots, \sy b''^{\,+}(t_r),
+  L]
+\]
+with a positive weight. As $\varphi_2 \circ q = q$, $\varphi_2'' \circ q =
+q''$, the series $q$ relabelled to $\sy b''$; so some accepted interaction
+$\Gamma$ of $q + \varphi_2''$ on $\{\sy b\}$ has the residual $E''$ and
+the weight $w(\Gamma) > 0$. Its instances of clauses of $q$ need not be
+instances of $E$. Its literals on $\sy b$ are all linked, so each literal
+of its residual is the target literal of an instance of $\varphi_2''$,
+with the unifier applied. Let $\gamma_0$ be the instance that gives the
+literal $\sy b''^{\,+}(c_1)$ chosen in $E''$: its target literal has an
+argument $c_{(m)}(t)$ with $c_{(m)}(t') = c_1$ for some terms $t'$, so
+$m = 0$, and $\gamma_0$ is an instance of $[\sy b^-(c_1), \sy
+b''^{\,+}(c_1)]$, by the paragraph on $h$. Give $\gamma_0$ the index of
+$[\sy b^-(c_1), \sy b'^{\,+}(c_1)]$ in $\varphi_2'$ instead, with the
+same positions. The links and the equations do not change, so the new
+interaction $\Gamma'$ of $q + \dup$ is accepted on $\{\sy b\}$, its
+weight is $w(\Gamma)$, as both clauses have the weight $1$, and its
+residual is $X$. Its group is finite (Lemma~\ref{lem:free-action}), so
+$(\dup \circ q)(X) > 0$.
+
+Next, let $Z := [\sy b'^{\,-}(c_1), \sy b''^{\,-}(y_2), \dots, \sy
+b''^{\,-}(y_r)]$, with distinct variables, and, for a scalar $s$, $z_s :=
+(s + Z) \circ (\varphi_2' + \varphi_2'')$. It is a test of the object
+${!!\Psi} \otimes {!!\Psi} = (\{\sy b', \sy b''\}, \varphi_2' +
+\varphi_2'')$, and it meets each point $p$ of that object in $(s + Z)
+\circ p = Z \circ p + s$ (Lemma~\ref{interfaces:lem-scalars}(3)). Let
+$p_1$ and $p_2$ satisfy $V'$; then $p_1' + p_2''$ is a point of the
+object. In an accepted interaction of $p_1' + p_2'' + Z$ on $\{\sy b', \sy
+b''\}$ with an instance of $Z$, the literal $\sy b'^{\,-}(c_1)$ of that
+instance is linked to a literal of an instance of a clause $E_1'$ of
+$p_1'$, as only $p_1'$ has literals on $\sy b'$ with the sign $+$. The
+argument of that literal unifies with $c_1$, so it is $c_1$, by the
+codes. By~(a), $E_1$ has another literal, whose argument is not $c_1$
+and so does not unify with it. On $\sy b'$ the only literals with the
+sign $-$ are the literals $\sy b'^{\,-}(c_1)$ of the instances of $Z$,
+and the equation of a link to one of them has no unifier. So no accepted
+interaction has an instance of $Z$. The accepted interactions without
+$Z$ are single clauses without literals of $p_1' + p_2''$, and
+$\lfree(p_1) = \lfree(p_2) = \zs$ by~(a). So $z_s$ meets $p_1' + p_2''$
+in $s$. By Theorem~\ref{thm:interval-formulas}(1) and
+Lemma~\ref{lem:polars}(4), the allowed points of ${!!A} \tp {!!A}$ are
+$(V \tp V') \vee (V' \tp V)$, the closure of the sums $p_1' + p_2''$ with
+one of $p_1$ and $p_2$ in $V$ and the other in $V'$; its tests are the
+polar of these sums (Theorem~\ref{thm:intervals}(1) and
+Lemma~\ref{lem:polars}(2)). As $V \le V'$, $z_s$ is a test of ${!!A}
+\tp {!!A}$ whenever $s$ is accepted.
+
+Lastly, $\dup \circ q$ is a point of the object ${!!\Psi} \otimes
+{!!\Psi}$, and $z_s$ meets it in $s + c$, where $c := Z \circ (\dup \circ
+q)$ does not depend on $s$. One instance of $X$ and one of $Z$, with
+$\sy b'^{\,+}(c_1)$ linked to $\sy b'^{\,-}(c_1)$ and each $\sy
+b''^{\,+}(t_i)$ to $\sy b''^{\,-}(y_i)$, form an accepted interaction:
+its equations are $c_1 \eqd c_1$ and the $y_i \eqd t_i$, with distinct
+variables $y_i$; its group is trivial, as each of its indices has one
+instance; and its weight is $(\dup \circ q)(X) > 0$. So $c \ne \zs$. The
+focus does not absorb $c$, so it accepts some $s$ and rejects $s + c$
+(Definition~\ref{def:absorbed}). For this $s$, $\dup \circ q$ fails the
+test $z_s$ of ${!!A} \tp {!!A}$, so it is not an allowed point of ${!!A}
+\tp {!!A}$. But $\dup \colon {!!A} \to {!!A} \tp {!!A}$ is a map
+(Definition~\ref{copying:def-lift}, for the type ${!A}$), and $q$ is an
+allowed point of ${!!A}$.
+
+\emph{(c)} Let a clause of a point of $V'$ have a literal whose argument
+unifies with $c_1$. By the codes, the argument is $c_1$; by~(a), the
+clause has another literal, which~(b) excludes. As $V \le V'$, the same
+holds for the points of ${!!A}$. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{copying:thm-bounded-depth-two}}\label{copying:app-bounded-depth-two}
 % ---------------------------------------------------------------------------
 
