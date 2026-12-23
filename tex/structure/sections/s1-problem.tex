@@ -62,11 +62,11 @@ solution $x \mapsto \sy a$, is the plain residual $[\sy d(\sy a)]$.}
 
 The \emph{completion} decides which literals must be linked: under
 \emph{completeness}, every literal on $A$; under \emph{structural
-maximality}, the completion of the sources, only those with a partner in
-the programme. We write $P^{\cp}_A$ and $P_A$ for the two executions,
-$r(P^{\cp}_A)$ and $r(P_A)$ for the sums of their plain residuals, one for
-each class, and $\zs$ for the empty sum, which an execution with no class
-gives. In Figure~\ref{fig:one-link} both completions give
+maximality}, the completion of Eng and Seiller \cite{EngSeiller2022},
+only those with a partner in the programme. We write $P^{\cp}_A$ and $P_A$
+for the two executions, $r(P^{\cp}_A)$ and $r(P_A)$ for the sums of their
+plain residuals, one for each class, and $\zs$ for the empty sum, which an
+execution with no class gives. In Figure~\ref{fig:one-link} both completions give
 $[\sy d(\sy a)]$.
 
 Staging by parts executes a programme $P$ on $A$, and then the rest $T$
@@ -579,7 +579,7 @@ exactly what contexts see, in the following scope.
 \end{itemize}
 
 \paragraph{Plain residuals and their limits.}
-Can plain residuals, fed back as the sources do, still compose?
+Can plain residuals, fed back as Eng and Seiller do, still compose?
 Section~\ref{sec:plain} answers under the two completions side by side.
 Under completeness, plain staging keeps the sets of plain residuals with
 no labels at all: by symbols for every plain programme, and by parts when
@@ -598,9 +598,9 @@ only through a class whose links do not form a tree
 (Proposition~\ref{prop:weights-need-cycles}).
 
 \paragraph{Structural maximality.}
-The sources accept interactions under structural maximality: by
+Eng and Seiller accept interactions under structural maximality: by
 Fact~\ref{fact:maximality}, a connected admissible interaction is maximal
-for extension, as the saturated diagrams of the sources are, exactly when
+for extension, as their saturated diagrams are, exactly when
 it links every literal that structural maximality requires. It is a second acceptance
 semantics, which Section~\ref{sec:sources} compares with completeness. It
 is not a functor: along the inclusion of $[\sy c^+]$ in
@@ -651,7 +651,7 @@ checked in Lean; Appendix~\ref{app:mechanisation} summarises them, with
 the computed checks, and Appendix~\ref{app:notation} lists the notation.
 
 % ---------------------------------------------------------------------------
-\subsection{The sources}\label{problem:sources}
+\subsection{Eng, Seiller and Girard}\label{problem:sources}
 % ---------------------------------------------------------------------------
 
 We ask the question of stellar resolution, the calculus that Eng and
@@ -665,13 +665,13 @@ composition requires a Church-Rosser property, which belongs in the
 performative block'' \cite[p.~4]{Girard2017TS1}. ES2022 says what rests on
 it: ``The associativity of execution (Theorem 5.20) is essential for the
 associativity of the composition and the property of adjunction (Corollary
-5.22) ensures a monoidal closure'' \cite[p.~58]{EngSeiller2022}. The
-sources state a partial pre-execution lemma, a confluence theorem,
+5.22) ensures a monoidal closure'' \cite[p.~58]{EngSeiller2022}. ES2022
+and Eng's thesis state a partial pre-execution lemma, a confluence theorem,
 associativity, the trefoil property and an adjunction, under premises that
 restrict the variables or the expressions that the parts of a programme
 share; Eng's thesis states confluence without a premise.
 
-From the sources we take the calculus. In their words, our plain
+From Eng and Seiller we take the calculus. In their words, our plain
 programmes, clauses and expressions are their constellations, stars and
 rays; our signed symbols are their colours, our sets of symbols their
 selections of colours, our interactions their diagrams, our solvable
@@ -679,14 +679,14 @@ interactions their correct diagrams, and our plain residuals their
 actualisations. ES2022's saturation is our structural maximality, and the
 saturation of Maestracci's thesis is our completeness
 \cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. Our calculus settles
-three points where the sources leave room, each a restriction of scope:
+three points where Eng and Seiller leave room, each a restriction of scope:
 signs occur only at the head of a literal, so every ray is objective in
 the sense of Eng's thesis; a set of symbols selects both signs of each
 symbol, so every selection of colours is closed under reversing polarity;
 and links are disjoint, so every diagram is ray-injective, as the thesis
-and ES2020 require. Those statements of the sources that fail as printed,
-and ES2022's definitions beside ours, are treated in the companion note
-\cite{SourcesNote}.
+and ES2020 require. Those statements of ES2022 and of Eng's thesis that
+fail as printed, and ES2022's definitions beside ours, are treated in the
+companion note \cite{SourcesNote}.
 
 The rest is classical: first-order unification \cite{Robinson1965}, and
 its reading through ground instances \cite[Thm.~8, p.~145]{Reynolds1970};
@@ -699,4 +699,4 @@ Gambino and Kock \cite{GambinoKock2013} and, over groupoids, of Kock
 \cite[Def.~2.8, Prop.~2.6]{Sutherland2021}, for the counts; and groupoid
 cardinality, for the weights
 \cite{BaezDolan2001}. Section~\ref{sec:sources} compares our results with
-those of the sources and of Maestracci's thesis.
+those of Eng and Seiller and of Maestracci's thesis.
