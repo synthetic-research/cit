@@ -111,8 +111,8 @@ theorem hK (i : Idx) :
 theorem not_mem_k {δ : Interaction Idx} (h : δ.Accepted P all .maximal) : Idx.k ∉ δ.instances :=
   DropOut.not_mem_of_eq_K hK h rfl
 
-theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
-    Interaction.LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
+    Interaction.RequiredAt (fun _ => 0) P all δ := by
   intro i hi k a hka _ _
   cases i
   · exact absurd hi hk
@@ -124,7 +124,7 @@ theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
 /-- Every accepted interaction is `[d]` alone. -/
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     δ.Isomorphic (Interaction.single .d) := by
-  rcases h.admissible.single_or_pair _ (linkableAt (not_mem_k h)) with
+  rcases h.admissible.single_or_pair _ (requiredAt (not_mem_k h)) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     · exact absurd (List.mem_singleton_self _) (not_mem_k h)
@@ -188,8 +188,8 @@ theorem hK (i : Idx) :
 theorem not_mem_k {δ : Interaction Idx} (h : δ.Accepted P all .maximal) : Idx.k ∉ δ.instances :=
   DropOut.not_mem_of_eq_K hK h rfl
 
-theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
-    Interaction.LinkableAt (fun _ => 0) P all δ := by
+theorem requiredAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
+    Interaction.RequiredAt (fun _ => 0) P all δ := by
   intro i hi k a hka _ _
   cases i
   · exact absurd hi hk
@@ -198,7 +198,7 @@ theorem linkableAt {δ : Interaction Idx} (hk : Idx.k ∉ δ.instances) :
 /-- Every accepted interaction is `[d]` alone. -/
 theorem exhaustive (δ : Interaction Idx) (h : δ.Accepted P all .maximal) :
     δ.Isomorphic (Interaction.single .d) := by
-  rcases h.admissible.single_or_pair _ (linkableAt (not_mem_k h)) with
+  rcases h.admissible.single_or_pair _ (requiredAt (not_mem_k h)) with
     ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
   · cases i
     · exact absurd (List.mem_singleton_self _) (not_mem_k h)
