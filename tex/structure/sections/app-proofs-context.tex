@@ -44,31 +44,35 @@ Corollary~\ref{cor:exposed}, read on labels.
 \begin{proof}[Proof of Proposition~\ref{prop:hierarchy}]
 (1) Both literals on $\sy b$ of $[\sy b^+, \sy b^-, \sy e^+]$ have a
 partner among its expressions, so they are required on $\sy b$ under either
-completion, and its $\sy e^+$ is not on $B$; no $\sy b_{k,i}$ occurs in
-it, so its interactions accepted on $B$ are those accepted on $\sy b$. As
+completion, and its $\sy e^+$ is not on $\sy b$. As
 in Example~\ref{ex:abstract-group}, an accepted interaction is a cycle of
 $k \ge 1$ instances, the cycle $\delta_k$ of Example~\ref{ex:symmetry},
 with the $k$ rotations as automorphisms, weight $1$, degree $k$, and the
 residual $E_k$ of its unlinked occurrences of $\sy e^+$, labelled by
 itself; any two cycles of $k$ instances are isomorphic.
 
-In $P$, each $\sy b_{k,i}^+$ has the partner $\sy b_{k,i}^-$ and
-conversely, so every literal of $P$ on $B$ is required under either
-completion, and no $\sy e^+$ is on $B$. Call the clauses of $P$ for one $k$
-its first, \dots, $k$-th, in the order displayed. A link admissible on $B$
-joins the $\sy b_{k,i}^+$ of an instance of the $i$-th clause for some $k$
-to the $\sy b_{k,i}^-$ of an instance of the $(i+1)$-th, so the instances
-of a connected interaction all have clauses for one $k$; for $k = 1$ it is
-one instance of $[\sy e^+]$, with no link. Let $k \ge 2$. In an accepted
-interaction every occurrence of a literal $\sy b_{k,i}^\pm$ is linked, and
-distinct links are disjoint, so the links on $\sy b_{k,i}$ match the
-instances of the $i$-th clause one to one with those of the $(i+1)$-th.
-Following them from an instance of the first clause gives a path through
-one instance of each clause, in order; every instance lies on one such
-path, and no link joins two of them. By connectedness there is one path,
-with $k$ instances and $k - 1$ links, whose equations $\nil \eqd \nil$
-every substitution solves. So, for each $k \ge 1$, the accepted
-interactions with clauses for $k$ are these paths, any two isomorphic by
+In $P$, call the clauses for one $k$ its first, \dots, $k$-th, in the
+order displayed. The arguments $c_{k,i}$ are ground, and they differ for
+different pairs, so $\sy b^+(c_{k,i})$ and $\sy b^-(c_{k',i'})$ are
+complementary exactly when $(k', i') = (k, i)$; and the literal
+$\sy b^+(c_{k,i})$ occurs only in the $i$-th clause for $k$, and
+$\sy b^-(c_{k,i})$ only in the $(i+1)$-th. So each literal of $P$ on
+$\sy b$ has a partner among the expressions of $P$, hence is required
+under either completion, while no $\sy e^+$ is on $\sy b$. A link
+admissible on $\sy b$ joins the $\sy b^+(c_{k,i})$ of an instance of the
+$i$-th clause for some $k$ to the $\sy b^-(c_{k,i})$ of an instance of the
+$(i+1)$-th, so the instances of a connected interaction all
+have clauses for one $k$; for $k = 1$ it is one instance of $[\sy e^+]$,
+with no link. Let $k \ge 2$. In an accepted interaction every occurrence of
+a literal $\sy b^\pm(c_{k,i})$ is linked, and distinct links are disjoint,
+so the links at the literals $\sy b^\pm(c_{k,i})$ match the instances of
+the $i$-th clause one to one with those of the $(i+1)$-th. Following them
+from an instance of the first clause gives a path through one instance of
+each clause, in order; every instance lies on one such path, and no link
+joins two of them. By connectedness there is one path, with $k$ instances
+and $k - 1$ links, whose equations $c_{k,i} \eqd c_{k,i}$, between equal
+ground terms, every substitution solves. So, for each $k \ge 1$, the
+accepted interactions with clauses for $k$ are these paths, any two isomorphic by
 the bijection that matches their instances of each clause, with the
 residual $E_k$ of the occurrences of $\sy e^+$, labelled by itself, the
 degree $k$ and the weight $1$. An isomorphism keeps the index of each
