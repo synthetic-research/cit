@@ -407,6 +407,111 @@ label = "copying:prop-cfg-lafont"
 [LOG-134]
 label = "copying:prop-infinite"
 
+[LOG-201]
+label = "copying:rem-unit-prog"
+
+[LOG-202]
+label = "copying:rem-second-exponential"
+
+[LOG-203]
+label = "copying:lem-depth-two"
+
+[LOG-204]
+label = "copying:prop-closed-lift"
+
+[LOG-205]
+label = "copying:thm-point-determined"
+
+[LOG-206]
+label = "copying:cor-point-quotient"
+
+[LOG-207]
+label = "copying:prop-not-complete"
+
+[LOG-208]
+label = "copying:def-positive"
+
+[LOG-209]
+label = "copying:lem-positive-points"
+
+[LOG-210]
+label = "copying:lem-selection"
+
+[LOG-211]
+label = "copying:prop-balanced"
+
+[LOG-212]
+label = "copying:lem-proof-selection"
+
+[LOG-213]
+label = "copying:prop-access"
+
+[LOG-214]
+label = "copying:thm-unmixed"
+
+[LOG-215]
+label = "copying:thm-positive-classes"
+
+[LOG-216]
+label = "copying:ex-positive"
+
+[LOG-217]
+label = "copying:thm-lift-bounds"
+
+[LOG-218]
+label = "copying:thm-terminal"
+
+[LOG-219]
+label = "copying:thm-jqn"
+
+[LOG-220]
+label = "copying:prop-retract"
+
+[LOG-221]
+label = "copying:thm-other-packings"
+
+[LOG-222]
+label = "copying:cor-other-packings"
+
+[LOG-223]
+label = "copying:prop-extraction-closure"
+
+[LOG-224]
+label = "copying:thm-cone-lift"
+
+[LOG-225]
+label = "copying:thm-positive-below-cone"
+
+[LOG-226]
+label = "copying:thm-domination"
+
+[LOG-227]
+label = "copying:prop-removals"
+
+[LOG-228]
+label = "copying:thm-least-single"
+
+[LOG-229]
+label = "copying:thm-fresh-conclusion"
+
+[LOG-290]
+label = "copying:lem-unit-conclusion"
+
+[LOG-291]
+label = "copying:thm-unit-conclusion"
+
+[LOG-292]
+label = "copying:thm-iterated"
+
+[LOG-293]
+label = "copying:thm-linear-hypothesis"
+
+[LOG-294]
+label = "copying:prop-shared-conclusion"
+
+[LOG-295]
+label = "decide:cor-borel"
+
 [LOG-140]
 label = "observation:lem-roots"
 
@@ -718,3 +823,22 @@ label = "proofs:prop:one-term-sufficient"
 
 [LOG-329]
 label = "proofs:prop:focus-hb"
+
+[LOG-330]
+label = "copying:thm-bounded-depth-two"
+retired = "removed: subsumed by copying:thm-closure-depth-two at the bounded foci that accept a scalar, which are not absorbing, and by copying:thm-one-sequent(3) at the empty focus"
+
+[LOG-331]
+label = "copying:thm-empty-code"
+
+[LOG-332]
+label = "copying:thm-closure-depth-two"
+
+[LOG-333]
+label = "copying:thm-one-sequent"
+
+[LOG-334]
+label = "copying:cor-intuitionistic"
+
+[LOG-335]
+label = "copying:rem-closure-focus"
