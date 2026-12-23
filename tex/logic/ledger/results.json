@@ -3666,12 +3666,12 @@
     {
      "name": "Contraction.AtOne.IsProofNet.linkingSeries_mem_uniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 112
+     "line": 118
     },
     {
      "name": "Contraction.AtOne.IsProofNet.proofLinking",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Sequentialization.lean",
-     "line": 312
+     "line": 313
     },
     {
      "name": "Contraction.AtOne.ProofLinking.linkingSeries_mem_points",
@@ -3681,7 +3681,7 @@
     {
      "name": "Contraction.AtOne.linkingSeries_mem_uniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProofNets.lean",
-     "line": 449
+     "line": 451
     }
    ],
    "proofs": [
@@ -8020,22 +8020,22 @@
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 123
+     "line": 145
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq_sequent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 149
+     "line": 171
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_sequentPar_perm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 163
+     "line": 185
     },
     {
      "name": "Contraction.AtOne.IsProofNet.proofLinking",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Sequentialization.lean",
-     "line": 312
+     "line": 313
     }
    ],
    "proofs": [
@@ -8089,12 +8089,12 @@
     {
      "name": "Contraction.AtOne.mem_points_twoInterpretations_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 200
+     "line": 222
     },
     {
      "name": "Contraction.AtOne.not_forall_characterisesProofs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 299
+     "line": 321
     }
    ],
    "proofs": [
