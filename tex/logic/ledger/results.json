@@ -247,6 +247,7 @@
     "proofs:lem:degree-two",
     "lem:stars",
     "proofs:lem:rec-blocks",
+    "thm:no-lift",
     "copying:lem-selection",
     "copying:lem-proof-selection",
     "copying:lem-unit-conclusion",
@@ -10759,12 +10760,13 @@
     {
      "file": "sections/app-proofs-copying.tex",
      "line": 1984,
-     "end_line": 2297
+     "end_line": 2302
     }
    ],
    "cites": [
     "thm:exponential-types",
     "copying:lem-depth-two",
+    "interfaces:rules",
     "thm:mell-sound",
     "def:tensors",
     "prop:compatible-maps",
@@ -10782,7 +10784,7 @@
     "copying:cor-other-packings"
    ],
    "fingerprint": "9c7a680c15a12675",
-   "proof_fingerprint": "e8e78a80bcc906fa",
+   "proof_fingerprint": "a89dc5cca6e2ca24",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item Fix a kind, a lift, and a focus that accepts some scalar. Every\n  accepted scalar is a uniform point of $\\vdash {?\\alpha}$, which has no\n  proof in MELL. With the nullary mix rule read as $m_0$, every proof of\n  $\\vdash {?\\alpha}$ has the series $m_0$. So, in each kind, MELL with\n  this rule is characterised only if $m_0$ is the only accepted scalar.\n\\item In \\compat\\ types, let $d$ be the series of the proof of $\\vdash\n  {?\\alpha}, {?\\alpha^*}$ by an axiom and two derelictions, and $d^k$ its\n  powers for the product of series. At $\\Fe$ for every lift, and at every\n  focus closed under the product for the lift of\n  Theorem~\\ref{thm:exponential-types}, the series $d^k$, for $k \\ge 1$,\n  are pairwise distinct uniform points of $\\vdash {?\\alpha},\n  {?\\alpha^*}$. Every proof of this sequent in MELL has the series $d$, and\n  with the nullary mix rule the series $d$ or $m_0$. So at $\\Fe$ no lift\n  to \\compat\\ types characterises MELL, with or without this rule, and\n  with~(1), at none of the five foci does a lift to \\compat\\ types\n  characterise MELL with the nullary mix rule. For $k \\ge 2$, no $d^k$ is\n  even point-equal, in every interpretation, to a series $k' d + m$ with\n  $k' \\in \\mathbb{N}$ and $m$ a scalar; nor is $\\frac12 (d + d^2)$, a\n  uniform point for the lift of Theorem~\\ref{thm:exponential-types} at\n  the five foci.\n\\item In \\compat\\ types, at every focus, for every lift, the sequent\n  ${!(\\alpha \\tp \\beta)} \\vdash \\alpha \\tp \\beta$ of intuitionistic MELL,\n  that is $\\vdash {?(\\alpha^* \\tm \\beta^*)}, \\alpha \\tp \\beta$, has the\n  pairwise distinct uniform points\n  \\[\n    \\dec(\\{\\sy a_1, \\sy a_2\\}) + \\lambda \\, h^2, \\qquad \\lambda \\in [0,\n    \\infty),\n  \\]\n  where $\\sy a_1$ and $\\sy a_2$ are the symbols of $\\alpha$ and $\\beta$,\n  $\\sy b$ is the packed symbol, $c := c_{(1, 1)}(\\nil, \\nil)$ is the\n  ground code of the size list $(1, 1)$, and $h := [\\sy b^-(c)]$. Every\n  proof of the sequent in intuitionistic MELL has the series $\\dec(\\{\\sy\n  a_1, \\sy a_2\\})$.\n\\item In \\compat\\ types, at every focus, for every lift, with $\\sy b$ and\n  $\\der^{(2)}$ as in Lemma~\\ref{copying:lem-depth-two} and $h_2 := [\\sy\n  b^-(c_{(2)}(c_1, c_1))]$, the series\n  \\[\n    \\der^{(2)} + \\lambda \\, h_2^2, \\qquad \\lambda \\in [0, \\infty),\n  \\]\n  are pairwise distinct uniform points of ${!!\\alpha} \\vdash \\alpha$,\n  that is $\\vdash {??\\alpha^*}, \\alpha$; and $\\der_{!\\{\\sy a\\}} + \\lambda\n  h_2^2$ and ${!\\der_{\\{\\sy a\\}}} + \\lambda h_2^2$ are uniform points of\n  ${!!\\alpha} \\vdash {!\\alpha}$. For $\\lambda > 0$, none of these series\n  is the series of a proof in MELL, with or without the nullary mix rule.\n\\item In \\compat\\ types, at $\\Ffin$, $\\Fone$ and $\\Fe$, for every lift,\n  let $y_i := [\\sy b_i^-(c_{(3)}(\\nil, \\nil, \\nil))]$ for $i = 1, 2$, with\n  $\\sy b_1$ and $\\sy b_2$ the packed symbols of ${?\\alpha}$ and\n  ${?\\alpha^*}$. The series $d + \\lambda y_1^2 y_2^2$, $\\lambda \\in (0,\n  \\infty)$, are uniform points\n  of $\\vdash {?\\alpha}, {?\\alpha^*}$, pairwise distinct on points, and none\n  of them is point-equal, in every interpretation, to a series $k d + m$\n  with $k \\in \\mathbb{N}$ and $m$ a scalar. The cut-free proofs of this\n  sequent with the binary and the nullary mix rules, the binary rule read\n  as the sum of series, have the series $k d + l m_0$, $k, l \\in\n  \\mathbb{N}$. So at these foci no lift characterises $\\vdash {?\\alpha},\n  {?\\alpha^*}$ in the point quotient, with or without the mix rules.\n\\end{enumerate}",
    "checks": []
   },
@@ -10838,8 +10840,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2300,
-     "end_line": 2421
+     "line": 2305,
+     "end_line": 2426
     }
    ],
    "cites": [
@@ -10914,8 +10916,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2424,
-     "end_line": 2647
+     "line": 2429,
+     "end_line": 2652
     }
    ],
    "cites": [
@@ -10952,8 +10954,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2650,
-     "end_line": 2707
+     "line": 2655,
+     "end_line": 2712
     }
    ],
    "cites": [
@@ -10987,8 +10989,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2710,
-     "end_line": 2865
+     "line": 2715,
+     "end_line": 2870
     }
    ],
    "cites": [
@@ -11175,8 +11177,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2868,
-     "end_line": 2959
+     "line": 2873,
+     "end_line": 2964
     }
    ],
    "cites": [
@@ -11291,8 +11293,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2962,
-     "end_line": 3073
+     "line": 2967,
+     "end_line": 3078
     }
    ],
    "cites": [],
@@ -11439,8 +11441,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3076,
-     "end_line": 3171
+     "line": 3081,
+     "end_line": 3176
     }
    ],
    "cites": [
@@ -11484,8 +11486,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3174,
-     "end_line": 3272
+     "line": 3179,
+     "end_line": 3277
     }
    ],
    "cites": [
@@ -11528,8 +11530,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3274,
-     "end_line": 3416
+     "line": 3279,
+     "end_line": 3421
     }
    ],
    "cites": [
@@ -11609,8 +11611,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3419,
-     "end_line": 3548
+     "line": 3424,
+     "end_line": 3553
     }
    ],
    "cites": [
@@ -11655,8 +11657,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3551,
-     "end_line": 3634
+     "line": 3556,
+     "end_line": 3639
     }
    ],
    "cites": [
@@ -11696,8 +11698,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3637,
-     "end_line": 3681
+     "line": 3642,
+     "end_line": 3686
     }
    ],
    "cites": [
@@ -11866,8 +11868,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3684,
-     "end_line": 3759
+     "line": 3689,
+     "end_line": 3764
     }
    ],
    "cites": [
@@ -11903,8 +11905,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3762,
-     "end_line": 3902
+     "line": 3767,
+     "end_line": 3907
     }
    ],
    "cites": [
@@ -11942,8 +11944,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3905,
-     "end_line": 3971
+     "line": 3910,
+     "end_line": 3976
     }
    ],
    "cites": [
@@ -11977,8 +11979,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3974,
-     "end_line": 4019
+     "line": 3979,
+     "end_line": 4024
     }
    ],
    "cites": [
@@ -12011,8 +12013,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4022,
-     "end_line": 4130
+     "line": 4027,
+     "end_line": 4135
     }
    ],
    "cites": [
@@ -12076,8 +12078,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4133,
-     "end_line": 4356
+     "line": 4138,
+     "end_line": 4361
     }
    ],
    "cites": [
@@ -12115,8 +12117,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4359,
-     "end_line": 4426
+     "line": 4364,
+     "end_line": 4431
     }
    ],
    "cites": [

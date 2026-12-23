@@ -1990,7 +1990,12 @@ proof into a cut-free one with the same conclusion. Its steps never apply
 to the nullary mix rule, whose conclusion is empty and so contains no cut
 formula, and they move, copy or erase whole subproofs, which may contain
 it; so they apply to MELL with this rule as well, and to the
-intuitionistic sequent calculus of MELL. The interpretation of a proof
+intuitionistic sequent calculus of MELL. With the binary mix rule, read as
+the sum of series, the procedure has one more commuting step: a cut on a
+formula of one premise of a binary mix rule moves into that premise, and
+the series does not change, by Lemma~\ref{lem:at-one}(X3), as the series
+of the other premise has no literal on the symbols of the cut; so it
+applies with both mix rules. The interpretation of a proof
 in a $*$-autonomous category with a linear exponential comonad does not
 change under cut elimination \cite[pp.~21 and~36, and \S7.4]{Mellies2009}, and the steps
 that copy or erase a subproof are naturality and comonoid equations that
