@@ -3,28 +3,28 @@ import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 import Mathlib.CategoryTheory.Adjunction.Limits
 
 /-!
-# Compatible, interval and tight types
+# Slack, interval and tight types
 
-Paper III (Logic) at 964c2c6a, Section 4.1: Definition 4.1 (compatible, interval and tight types,
+Paper III (Logic) at 964c2c6a, Section 4.1: Definition 4.1 (slack, interval and tight types,
 LOG-028), items 1–3, and Theorem 4.2 (adjoints, LOG-029).
 
 In a category `C` with objects `I` and `K` and a focus `q : Focus I K` (`TranscendentalSyntaxMathlib.Types.Polars`):
-* `CompatibleType q`: a *compatible type* `(R, U, X)`, an object `R` with a predicate `U` on its
+* `SlackType q`: a *slack type* `(R, U, X)`, an object `R` with a predicate `U` on its
   points and a predicate `X` on its tests such that `U ≤ pol(X)` (Definition 4.1(1)); Hyland and
   Schalk's *slack* objects;
-* `CompatibleType.Hom`: a *map* `A ⟶ B` is a morphism `f : R ⟶ S` with `f ∘ U ≤ V` (the point
+* `SlackType.Hom`: a *map* `A ⟶ B` is a morphism `f : R ⟶ S` with `f ∘ U ≤ V` (the point
   condition, `map_points`) and `Y ∘ f ≤ X` (the test condition, `map_tests`), Definition 4.1(3);
-  `CompatibleType.IsMap A B` is the predicate `C(A, B)` on the morphisms `R ⟶ S`;
-* the category `CompatibleType q` (Paper III's `C`), and the full subcategories
-  `IntervalType q` (`I`, closed sides, `CompatibleType.IsInterval`) and `TightType q` (`T`,
-  `U = pol(X)` and `X = pol(U)`, `CompatibleType.IsTight`), Definition 4.1(2), with
-  `IsTight q ≤ IsInterval q` (`CompatibleType.isTight_le_isInterval`);
-* the faithful forgetful functors `CompatibleType.forget`, `IntervalType.forget` and
+  `SlackType.IsMap A B` is the predicate `C(A, B)` on the morphisms `R ⟶ S`;
+* the category `SlackType q` (Paper III's `C`), and the full subcategories
+  `IntervalType q` (`I`, closed sides, `SlackType.IsInterval`) and `TightType q` (`T`,
+  `U = pol(X)` and `X = pol(U)`, `SlackType.IsTight`), Definition 4.1(2), with
+  `IsTight q ≤ IsInterval q` (`SlackType.isTight_le_isInterval`);
+* the faithful forgetful functors `SlackType.forget`, `IntervalType.forget` and
   `TightType.forget` to `C` (Paper III's `U`).
 
 Theorem 4.2:
-* (1) `CompatibleType.allTests R` (Paper III's `L(R) = (R, false, true)`) and
-  `CompatibleType.allPoints R` (`G(R) = (R, true, false)`) are compatible; they are interval types
+* (1) `SlackType.allTests R` (Paper III's `L(R) = (R, false, true)`) and
+  `SlackType.allPoints R` (`G(R) = (R, true, false)`) are compatible; they are interval types
   exactly when `false` is closed on the points, respectively the tests, of `R`
   (`allTests_isInterval_iff`, `allPoints_isInterval_iff`), and then tight. For a scalar `z` that
   absorbs on both sides (Paper III's `s_∞`) and an object with a point and a test (in `Prog`, the
@@ -33,7 +33,7 @@ Theorem 4.2:
 * (2) `isMap_allTests`, `isMap_allPoints`.
 * (3) `allTestsAdjunction : allTestsFunctor q ⊣ forget q` and
   `allPointsAdjunction : forget q ⊣ allPointsFunctor q`, with identities as units and counits,
-  for compatible types; for any full subcategory that contains the types `L(R)`, or `G(R)`
+  for slack types; for any full subcategory that contains the types `L(R)`, or `G(R)`
   (`allTestsAdjunctionOf`, `allPointsAdjunctionOf`), so for interval and tight types when `false`
   is closed on the points and the tests of every object (`IntervalType.allTestsAdjunction`, ...).
   The forgetful functors preserve every limit and colimit (`forget_preservesLimits`, ...).
@@ -58,10 +58,10 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] {I K : C}
 
-/-- A *compatible type* (Paper III at 964c2c6a, Definition 4.1(1), LOG-028): an object `R`, its
+/-- A *slack type* (Paper III at 964c2c6a, Definition 4.1(1), LOG-028): an object `R`, its
 *interface*, with a predicate `U` on its points and a predicate `X` on its tests such that every
 point satisfying `U` passes every test satisfying `X`, `U ≤ pol(X)`. -/
-structure CompatibleType (q : Focus I K) where
+structure SlackType (q : Focus I K) where
   /-- The interface `R`. -/
   interface : C
   /-- The predicate `U` on the points: the points of the type. -/
@@ -71,22 +71,22 @@ structure CompatibleType (q : Focus I K) where
   /-- `U ≤ pol(X)`. -/
   compatible : points ⊆ q.testPolar tests
 
-namespace CompatibleType
+namespace SlackType
 
 variable {q : Focus I K}
 
 /-- Compatibility, equivalently: `X ≤ pol(U)`. -/
-theorem tests_subset_polar (A : CompatibleType q) : A.tests ⊆ q.polar A.points :=
+theorem tests_subset_polar (A : SlackType q) : A.tests ⊆ q.polar A.points :=
   q.subset_testPolar_iff.1 A.compatible
 
 /-- `C(A, B)` (Definition 4.1(3)): the predicate on the morphisms `f : R ⟶ S` that says that `f`
 is a map `A ⟶ B`, with the point condition `f ∘ U ≤ V` and the test condition `Y ∘ f ≤ X`. -/
-def IsMap (A B : CompatibleType q) (f : A.interface ⟶ B.interface) : Prop :=
+def IsMap (A B : SlackType q) (f : A.interface ⟶ B.interface) : Prop :=
   MapsTo (· ≫ f) A.points B.points ∧ MapsTo (f ≫ ·) B.tests A.tests
 
-/-- A *map* of compatible types (Definition 4.1(3)). -/
+/-- A *map* of slack types (Definition 4.1(3)). -/
 @[ext]
-structure Hom (A B : CompatibleType q) where
+structure Hom (A B : SlackType q) where
   /-- The underlying morphism `f : R ⟶ S`. -/
   hom : A.interface ⟶ B.interface
   /-- The point condition `f ∘ U ≤ V`. -/
@@ -95,23 +95,23 @@ structure Hom (A B : CompatibleType q) where
   map_tests : MapsTo (hom ≫ ·) B.tests A.tests
 
 /-- The map with the underlying morphism `f`. -/
-def Hom.mk' {A B : CompatibleType q} (f : A.interface ⟶ B.interface) (hf : IsMap A B f) :
+def Hom.mk' {A B : SlackType q} (f : A.interface ⟶ B.interface) (hf : IsMap A B f) :
     Hom A B :=
   ⟨f, hf.1, hf.2⟩
 
-theorem Hom.isMap {A B : CompatibleType q} (f : Hom A B) : IsMap A B f.hom :=
+theorem Hom.isMap {A B : SlackType q} (f : Hom A B) : IsMap A B f.hom :=
   ⟨f.map_points, f.map_tests⟩
 
-theorem isMap_id (A : CompatibleType q) : IsMap A A (𝟙 A.interface) :=
+theorem isMap_id (A : SlackType q) : IsMap A A (𝟙 A.interface) :=
   ⟨fun u hu => by simpa using hu, fun y hy => by simpa using hy⟩
 
-theorem IsMap.comp {A B D : CompatibleType q} {f : A.interface ⟶ B.interface}
+theorem IsMap.comp {A B D : SlackType q} {f : A.interface ⟶ B.interface}
     {g : B.interface ⟶ D.interface} (hf : IsMap A B f) (hg : IsMap B D g) :
     IsMap A D (f ≫ g) :=
   ⟨fun u hu => by simpa using hg.1 (hf.1 hu), fun y hy => by simpa using hf.2 (hg.2 hy)⟩
 
-/-- The category `C` of compatible types and their maps (Definition 4.1). -/
-instance category : Category (CompatibleType q) where
+/-- The category `C` of slack types and their maps (Definition 4.1). -/
+instance category : Category (SlackType q) where
   Hom := Hom
   id A := Hom.mk' _ (isMap_id A)
   comp f g := Hom.mk' _ (f.isMap.comp g.isMap)
@@ -120,21 +120,21 @@ instance category : Category (CompatibleType q) where
   assoc _ _ _ := Hom.ext (Category.assoc _ _ _)
 
 @[ext]
-theorem hom_ext {A B : CompatibleType q} {f g : A ⟶ B} (h : f.hom = g.hom) : f = g := Hom.ext h
+theorem hom_ext {A B : SlackType q} {f g : A ⟶ B} (h : f.hom = g.hom) : f = g := Hom.ext h
 
-@[simp] theorem id_hom (A : CompatibleType q) : Hom.hom (𝟙 A) = 𝟙 A.interface := rfl
+@[simp] theorem id_hom (A : SlackType q) : Hom.hom (𝟙 A) = 𝟙 A.interface := rfl
 
-@[simp] theorem comp_hom {A B D : CompatibleType q} (f : A ⟶ B) (g : B ⟶ D) :
+@[simp] theorem comp_hom {A B D : SlackType q} (f : A ⟶ B) (g : B ⟶ D) :
     (f ≫ g).hom = f.hom ≫ g.hom := rfl
 
-@[simp] theorem mk'_hom {A B : CompatibleType q} (f : A.interface ⟶ B.interface)
+@[simp] theorem mk'_hom {A B : SlackType q} (f : A.interface ⟶ B.interface)
     (hf : IsMap A B f) : (Hom.mk' f hf).hom = f := rfl
 
 variable (q) in
 /-- The forgetful functor `U` (Section 4.1), which sends a type to its interface and a map to its
 morphism. -/
 @[simps]
-def forget : CompatibleType q ⥤ C where
+def forget : SlackType q ⥤ C where
   obj A := A.interface
   map f := f.hom
 
@@ -143,38 +143,38 @@ instance : (forget q).Faithful := ⟨fun h => hom_ext h⟩
 
 variable (q) in
 /-- *Interval types* (Definition 4.1(2)): both sides closed. -/
-def IsInterval : ObjectProperty (CompatibleType q) :=
+def IsInterval : ObjectProperty (SlackType q) :=
   fun A => q.IsClosed A.points ∧ q.IsTestClosed A.tests
 
 variable (q) in
 /-- *Tight types* (Definition 4.1(2)): `U = pol(X)` and `X = pol(U)`. -/
-def IsTight : ObjectProperty (CompatibleType q) :=
+def IsTight : ObjectProperty (SlackType q) :=
   fun A => A.points = q.testPolar A.tests ∧ A.tests = q.polar A.points
 
 /-- A tight type has closed sides, as polars are closed: `T ⊆ I` (Section 4.1). -/
 theorem isTight_le_isInterval : IsTight q ≤ IsInterval q := fun A h =>
   ⟨by rw [h.1]; exact q.isClosed_testPolar _, by rw [h.2]; exact q.isTestClosed_polar _⟩
 
-theorem isTight_iff {A : CompatibleType q} :
+theorem isTight_iff {A : SlackType q} :
     IsTight q A ↔ q.IsClosed A.points ∧ A.tests = q.polar A.points := by
   refine ⟨fun h => ⟨(isTight_le_isInterval A h).1, h.2⟩, fun h => ⟨?_, h.2⟩⟩
   rw [h.2]
   exact h.1.symm
 
-end CompatibleType
+end SlackType
 
 /-- The category `I` of interval types (Definition 4.1), a full subcategory of `C`. -/
-abbrev IntervalType (q : Focus I K) := (CompatibleType.IsInterval q).FullSubcategory
+abbrev IntervalType (q : Focus I K) := (SlackType.IsInterval q).FullSubcategory
 
 /-- The category `T` of tight types (Definition 4.1), a full subcategory of `C`. -/
-abbrev TightType (q : Focus I K) := (CompatibleType.IsTight q).FullSubcategory
+abbrev TightType (q : Focus I K) := (SlackType.IsTight q).FullSubcategory
 
 namespace IntervalType
 
 variable (q : Focus I K)
 
 /-- The forgetful functor `U` on interval types. -/
-abbrev forget : IntervalType q ⥤ C := (CompatibleType.IsInterval q).ι ⋙ CompatibleType.forget q
+abbrev forget : IntervalType q ⥤ C := (SlackType.IsInterval q).ι ⋙ SlackType.forget q
 
 end IntervalType
 
@@ -183,15 +183,15 @@ namespace TightType
 variable (q : Focus I K)
 
 /-- The forgetful functor `U` on tight types. -/
-abbrev forget : TightType q ⥤ C := (CompatibleType.IsTight q).ι ⋙ CompatibleType.forget q
+abbrev forget : TightType q ⥤ C := (SlackType.IsTight q).ι ⋙ SlackType.forget q
 
 /-- The inclusion `ι : T ⟶ I` of the tight types into the interval types. -/
 abbrev toInterval : TightType q ⥤ IntervalType q :=
-  ObjectProperty.ιOfLE CompatibleType.isTight_le_isInterval
+  ObjectProperty.ιOfLE SlackType.isTight_le_isInterval
 
 end TightType
 
-namespace CompatibleType
+namespace SlackType
 
 variable {q : Focus I K}
 
@@ -199,11 +199,11 @@ variable {q : Focus I K}
 
 variable (q) in
 /-- `L(R) := (R, false, true)` (Section 4.1, "the extreme types"): no point and every test. -/
-def allTests (R : C) : CompatibleType q := ⟨R, ∅, univ, empty_subset _⟩
+def allTests (R : C) : SlackType q := ⟨R, ∅, univ, empty_subset _⟩
 
 variable (q) in
 /-- `G(R) := (R, true, false)`: every point and no test. -/
-def allPoints (R : C) : CompatibleType q := ⟨R, univ, ∅, fun _ _ _ hy => hy.elim⟩
+def allPoints (R : C) : SlackType q := ⟨R, univ, ∅, fun _ _ _ hy => hy.elim⟩
 
 /-- `false` is closed on the points of `R` exactly when no point of `R` passes every test. -/
 theorem isClosed_empty_iff {R : C} :
@@ -271,31 +271,31 @@ theorem allPoints_isInterval_iff_of_absorbing {q : Focus I I} {z : I ⟶ I} (hz 
   exact this
 
 /-- **Theorem 4.2(2)**: every morphism `R ⟶ S` is a map `L(R) ⟶ B`, for every type `B` on `S`. -/
-theorem isMap_allTests {R : C} (B : CompatibleType q) (f : R ⟶ B.interface) :
+theorem isMap_allTests {R : C} (B : SlackType q) (f : R ⟶ B.interface) :
     IsMap (allTests q R) B f :=
   ⟨fun _ hu => hu.elim, fun _ _ => mem_univ _⟩
 
 /-- **Theorem 4.2(2)**: every morphism `S ⟶ R` is a map `B ⟶ G(R)`, for every type `B` on `S`. -/
-theorem isMap_allPoints {R : C} (B : CompatibleType q) (f : B.interface ⟶ R) :
+theorem isMap_allPoints {R : C} (B : SlackType q) (f : B.interface ⟶ R) :
     IsMap B (allPoints q R) f :=
   ⟨fun _ _ => mem_univ _, fun _ hy => hy.elim⟩
 
 variable (q) in
 /-- `L` as a functor, acting on morphisms as the identity on series. -/
 @[simps]
-def allTestsFunctor : C ⥤ CompatibleType q where
+def allTestsFunctor : C ⥤ SlackType q where
   obj R := allTests q R
   map {_ S} f := Hom.mk' f (isMap_allTests (allTests q S) f)
 
 variable (q) in
 /-- `G` as a functor, acting on morphisms as the identity on series. -/
 @[simps]
-def allPointsFunctor : C ⥤ CompatibleType q where
+def allPointsFunctor : C ⥤ SlackType q where
   obj R := allPoints q R
   map {R _} f := Hom.mk' f (isMap_allPoints (allPoints q R) f)
 
 variable (q) in
-/-- **Theorem 4.2(3)**: `L ⊣ U` for compatible types, the bijection being the identity on
+/-- **Theorem 4.2(3)**: `L ⊣ U` for slack types, the bijection being the identity on
 series. -/
 def allTestsAdjunction : allTestsFunctor q ⊣ forget q :=
   Adjunction.mkOfHomEquiv
@@ -308,7 +308,7 @@ def allTestsAdjunction : allTestsFunctor q ⊣ forget q :=
       homEquiv_naturality_right := fun _ _ => rfl }
 
 variable (q) in
-/-- **Theorem 4.2(3)**: `U ⊣ G` for compatible types, the bijection being the identity on
+/-- **Theorem 4.2(3)**: `U ⊣ G` for slack types, the bijection being the identity on
 series. -/
 def allPointsAdjunction : forget q ⊣ allPointsFunctor q :=
   Adjunction.mkOfHomEquiv
@@ -325,11 +325,11 @@ def allPointsAdjunction : forget q ⊣ allPointsFunctor q :=
     (allTestsAdjunction q).unit.app R = 𝟙 R := rfl
 
 /-- **Theorem 4.2(3)**: the counit of `L ⊣ U` is the identity on the interface. -/
-@[simp] theorem allTestsAdjunction_counit_app_hom (B : CompatibleType q) :
+@[simp] theorem allTestsAdjunction_counit_app_hom (B : SlackType q) :
     ((allTestsAdjunction q).counit.app B).hom = 𝟙 B.interface := rfl
 
 /-- **Theorem 4.2(3)**: the unit of `U ⊣ G` is the identity on the interface. -/
-@[simp] theorem allPointsAdjunction_unit_app_hom (A : CompatibleType q) :
+@[simp] theorem allPointsAdjunction_unit_app_hom (A : SlackType q) :
     ((allPointsAdjunction q).unit.app A).hom = 𝟙 A.interface := rfl
 
 /-- **Theorem 4.2(3)**: the counit of `U ⊣ G` is the identity. -/
@@ -344,9 +344,9 @@ theorem forget_preservesLimits : Limits.PreservesLimitsOfSize (forget q) :=
 theorem forget_preservesColimits : Limits.PreservesColimitsOfSize (forget q) :=
   (allPointsAdjunction q).leftAdjoint_preservesColimits
 
-/-- **Theorem 4.2(3)** for a full subcategory `P` of compatible types that contains every
+/-- **Theorem 4.2(3)** for a full subcategory `P` of slack types that contains every
 `L(R)`: `L ⊣ U`, with identities as units and counits. -/
-def allTestsAdjunctionOf (P : ObjectProperty (CompatibleType q))
+def allTestsAdjunctionOf (P : ObjectProperty (SlackType q))
     (hP : ∀ R, P (allTests q R)) : P.lift (allTestsFunctor q) hP ⊣ P.ι ⋙ forget q :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun _ B =>
@@ -357,9 +357,9 @@ def allTestsAdjunctionOf (P : ObjectProperty (CompatibleType q))
       homEquiv_naturality_left_symm := fun _ _ => rfl
       homEquiv_naturality_right := fun _ _ => rfl }
 
-/-- **Theorem 4.2(3)** for a full subcategory `P` of compatible types that contains every
+/-- **Theorem 4.2(3)** for a full subcategory `P` of slack types that contains every
 `G(R)`: `U ⊣ G`, with identities as units and counits. -/
-def allPointsAdjunctionOf (P : ObjectProperty (CompatibleType q))
+def allPointsAdjunctionOf (P : ObjectProperty (SlackType q))
     (hP : ∀ R, P (allPoints q R)) : P.ι ⋙ forget q ⊣ P.lift (allPointsFunctor q) hP :=
   Adjunction.mkOfHomEquiv
     { homEquiv := fun A _ =>
@@ -370,18 +370,18 @@ def allPointsAdjunctionOf (P : ObjectProperty (CompatibleType q))
       homEquiv_naturality_left_symm := fun _ _ => rfl
       homEquiv_naturality_right := fun _ _ => rfl }
 
-@[simp] theorem allTestsAdjunctionOf_unit_app (P : ObjectProperty (CompatibleType q))
+@[simp] theorem allTestsAdjunctionOf_unit_app (P : ObjectProperty (SlackType q))
     (hP : ∀ R, P (allTests q R)) (R : C) : (allTestsAdjunctionOf P hP).unit.app R = 𝟙 R := rfl
 
-@[simp] theorem allTestsAdjunctionOf_counit_app_hom (P : ObjectProperty (CompatibleType q))
+@[simp] theorem allTestsAdjunctionOf_counit_app_hom (P : ObjectProperty (SlackType q))
     (hP : ∀ R, P (allTests q R)) (B : P.FullSubcategory) :
     ((allTestsAdjunctionOf P hP).counit.app B).hom.hom = 𝟙 B.obj.interface := rfl
 
-@[simp] theorem allPointsAdjunctionOf_unit_app_hom (P : ObjectProperty (CompatibleType q))
+@[simp] theorem allPointsAdjunctionOf_unit_app_hom (P : ObjectProperty (SlackType q))
     (hP : ∀ R, P (allPoints q R)) (A : P.FullSubcategory) :
     ((allPointsAdjunctionOf P hP).unit.app A).hom.hom = 𝟙 A.obj.interface := rfl
 
-@[simp] theorem allPointsAdjunctionOf_counit_app (P : ObjectProperty (CompatibleType q))
+@[simp] theorem allPointsAdjunctionOf_counit_app (P : ObjectProperty (SlackType q))
     (hP : ∀ R, P (allPoints q R)) (R : C) : (allPointsAdjunctionOf P hP).counit.app R = 𝟙 R :=
   rfl
 
@@ -389,12 +389,12 @@ def allPointsAdjunctionOf (P : ObjectProperty (CompatibleType q))
 
 variable (q) in
 /-- `L'(R) := ⟨cl(false), cl(false)⟩ = (R, cl(false), true)` (Theorem 4.2(4)). -/
-def closedAllTests (R : C) : CompatibleType q :=
+def closedAllTests (R : C) : SlackType q :=
   ⟨R, q.closure ∅, univ, fun u hu => by rwa [Focus.closure_eq_testPolar, Focus.polar_empty] at hu⟩
 
 variable (q) in
 /-- `G'(R) := ⟨true, true⟩ = (R, true, cl(false))` (Theorem 4.2(4)). -/
-def closedAllPoints (R : C) : CompatibleType q :=
+def closedAllPoints (R : C) : SlackType q :=
   ⟨R, univ, q.testClosure ∅, fun _ _ => by
     rw [Focus.testPolar_testClosure, Focus.testPolar_empty]
     exact mem_univ _⟩
@@ -412,20 +412,20 @@ theorem isTight_closedAllPoints (R : C) : IsTight q (closedAllPoints q R) :=
 
 /-- **Theorem 4.2(4)**: for every interval type `B` on `S`, every morphism `R ⟶ S` is a map
 `L'(R) ⟶ B`. -/
-theorem isMap_closedAllTests {R : C} {B : CompatibleType q} (hB : IsInterval q B)
+theorem isMap_closedAllTests {R : C} {B : SlackType q} (hB : IsInterval q B)
     (f : R ⟶ B.interface) : IsMap (closedAllTests q R) B f :=
   ⟨q.mapsTo_closure f hB.1 (mapsTo_empty _ _), fun _ _ => mem_univ _⟩
 
 /-- **Theorem 4.2(4)**: for every interval type `B` on `S`, every morphism `S ⟶ R` is a map
 `B ⟶ G'(R)`. -/
-theorem isMap_closedAllPoints {R : C} {B : CompatibleType q} (hB : IsInterval q B)
+theorem isMap_closedAllPoints {R : C} {B : SlackType q} (hB : IsInterval q B)
     (f : B.interface ⟶ R) : IsMap B (closedAllPoints q R) f :=
   ⟨fun _ _ => mem_univ _, q.mapsTo_testClosure f hB.2 (mapsTo_empty _ _)⟩
 
 variable (q) in
 /-- `L'` as a functor. -/
 @[simps]
-def closedAllTestsFunctor : C ⥤ CompatibleType q where
+def closedAllTestsFunctor : C ⥤ SlackType q where
   obj R := closedAllTests q R
   map f := Hom.mk' f (isMap_closedAllTests
     (isTight_le_isInterval _ (isTight_closedAllTests _)) f)
@@ -433,14 +433,14 @@ def closedAllTestsFunctor : C ⥤ CompatibleType q where
 variable (q) in
 /-- `G'` as a functor. -/
 @[simps]
-def closedAllPointsFunctor : C ⥤ CompatibleType q where
+def closedAllPointsFunctor : C ⥤ SlackType q where
   obj R := closedAllPoints q R
   map f := Hom.mk' f (isMap_closedAllPoints
     (isTight_le_isInterval _ (isTight_closedAllPoints _)) f)
 
 /-- **Theorem 4.2(4)** for a full subcategory `P` of interval types that contains every `L'(R)`:
 `L' ⊣ U`, with identities as units and counits. -/
-def closedAllTestsAdjunctionOf (P : ObjectProperty (CompatibleType q)) (hPI : P ≤ IsInterval q)
+def closedAllTestsAdjunctionOf (P : ObjectProperty (SlackType q)) (hPI : P ≤ IsInterval q)
     (hP : ∀ R, P (closedAllTests q R)) :
     P.lift (closedAllTestsFunctor q) hP ⊣ P.ι ⋙ forget q :=
   Adjunction.mkOfHomEquiv
@@ -455,7 +455,7 @@ def closedAllTestsAdjunctionOf (P : ObjectProperty (CompatibleType q)) (hPI : P 
 
 /-- **Theorem 4.2(4)** for a full subcategory `P` of interval types that contains every `G'(R)`:
 `U ⊣ G'`, with identities as units and counits. -/
-def closedAllPointsAdjunctionOf (P : ObjectProperty (CompatibleType q)) (hPI : P ≤ IsInterval q)
+def closedAllPointsAdjunctionOf (P : ObjectProperty (SlackType q)) (hPI : P ≤ IsInterval q)
     (hP : ∀ R, P (closedAllPoints q R)) :
     P.ι ⋙ forget q ⊣ P.lift (closedAllPointsFunctor q) hP :=
   Adjunction.mkOfHomEquiv
@@ -468,42 +468,42 @@ def closedAllPointsAdjunctionOf (P : ObjectProperty (CompatibleType q)) (hPI : P
       homEquiv_naturality_left_symm := fun _ _ => rfl
       homEquiv_naturality_right := fun _ _ => rfl }
 
-@[simp] theorem closedAllTestsAdjunctionOf_unit_app (P : ObjectProperty (CompatibleType q))
+@[simp] theorem closedAllTestsAdjunctionOf_unit_app (P : ObjectProperty (SlackType q))
     (hPI : P ≤ IsInterval q) (hP : ∀ R, P (closedAllTests q R)) (R : C) :
     (closedAllTestsAdjunctionOf P hPI hP).unit.app R = 𝟙 R := rfl
 
-@[simp] theorem closedAllTestsAdjunctionOf_counit_app_hom (P : ObjectProperty (CompatibleType q))
+@[simp] theorem closedAllTestsAdjunctionOf_counit_app_hom (P : ObjectProperty (SlackType q))
     (hPI : P ≤ IsInterval q) (hP : ∀ R, P (closedAllTests q R)) (B : P.FullSubcategory) :
     ((closedAllTestsAdjunctionOf P hPI hP).counit.app B).hom.hom = 𝟙 B.obj.interface := rfl
 
 @[simp] theorem closedAllPointsAdjunctionOf_unit_app_hom
-    (P : ObjectProperty (CompatibleType q)) (hPI : P ≤ IsInterval q)
+    (P : ObjectProperty (SlackType q)) (hPI : P ≤ IsInterval q)
     (hP : ∀ R, P (closedAllPoints q R)) (A : P.FullSubcategory) :
     ((closedAllPointsAdjunctionOf P hPI hP).unit.app A).hom.hom = 𝟙 A.obj.interface := rfl
 
-@[simp] theorem closedAllPointsAdjunctionOf_counit_app (P : ObjectProperty (CompatibleType q))
+@[simp] theorem closedAllPointsAdjunctionOf_counit_app (P : ObjectProperty (SlackType q))
     (hPI : P ≤ IsInterval q) (hP : ∀ R, P (closedAllPoints q R)) (R : C) :
     (closedAllPointsAdjunctionOf P hPI hP).counit.app R = 𝟙 R := rfl
 
 /-- **Theorem 4.2(4)**: `L'(R) = L(R)` exactly when `false` is closed on the points of `R`. -/
 theorem closedAllTests_eq_allTests_iff {R : C} :
     closedAllTests q R = allTests q R ↔ q.IsClosed (∅ : Set (I ⟶ R)) := by
-  refine ⟨fun h => eq_of_heq (CompatibleType.mk.inj h).2.1, fun h => ?_⟩
+  refine ⟨fun h => eq_of_heq (SlackType.mk.inj h).2.1, fun h => ?_⟩
   unfold closedAllTests allTests
   congr 1
 
 /-- **Theorem 4.2(4)**: `G'(R) = G(R)` exactly when `false` is closed on the tests of `R`. -/
 theorem closedAllPoints_eq_allPoints_iff {R : C} :
     closedAllPoints q R = allPoints q R ↔ q.IsTestClosed (∅ : Set (R ⟶ K)) := by
-  refine ⟨fun h => eq_of_heq (CompatibleType.mk.inj h).2.2, fun h => ?_⟩
+  refine ⟨fun h => eq_of_heq (SlackType.mk.inj h).2.2, fun h => ?_⟩
   unfold closedAllPoints allPoints
   congr 1
 
-end CompatibleType
+end SlackType
 
 namespace IntervalType
 
-open CompatibleType
+open SlackType
 
 variable (q : Focus I K)
 
@@ -544,7 +544,7 @@ end IntervalType
 
 namespace TightType
 
-open CompatibleType
+open SlackType
 
 variable (q : Focus I K)
 

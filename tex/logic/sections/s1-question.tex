@@ -68,7 +68,7 @@ In every interpretation, the leaf $\alpha$ stands for a type $A$, with its
 symbol relabelled $\sy a_2$, and the leaf $\alpha^*$ for the dual of a copy
 of $A$ on $\sy a_1$; the points of the type of $\alpha^* \tm \alpha$ are
 the maps from the copy on $\sy a_1$ to the copy on $\sy a_2$
-(Proposition~\ref{prop:compatible-maps} and
+(Proposition~\ref{prop:slack-maps} and
 Theorem~\ref{thm:interval-formulas}). Up to this relabelling, $w$ is an
 identity of $\Prog$, so it is such a map, and $w$ is a uniform point
 (Lemma~\ref{lem:nets-uniform}).
@@ -93,7 +93,7 @@ is not the series of a proof: the series of a proof net is a sum of
 wires, and $\alpha^* \tm \alpha$ has one proof net.
 
 Two things see the difference: the third kind, and another focus. A
-\compat\ type may choose its points one by one, and with \compat\ types
+\slack\ type may choose its points one by one, and with \slack\ types
 the uniform points of every formula, at every focus that accepts
 $\emptyconf$, are exactly the series of its proof nets
 (Theorem~\ref{thm:slack-proofs}). And the focus $\Fe$, which accepts
@@ -116,7 +116,7 @@ A type should specify at least an interface $R$, a predicate on its
 points and a predicate on its tests, such that every point satisfying the
 first passes every test satisfying the second. How much more should it
 ask? Three answers give three kinds (Definition~\ref{def:types}). A
-\emph{\compat} type asks nothing more; Hyland and Schalk call it slack
+\emph{\slack} type asks nothing more; the name is Hyland and Schalk's
 \cite[Def.~8]{HylandSchalk2003}. An \emph{\intv} type asks that both
 predicates be closed. It is then determined by two closed predicates $U
 \le U'$ on the points: the points it guarantees, $U$, and the points it
@@ -153,7 +153,7 @@ each kind characterises the proofs of every formula.
  & $\Ffin$, $\FGoI$, $\Fset$ & $\Fone$ & $\Fe$ &
   $\Fpow$ & $\foc_+$\\
 \midrule
-\compat & yes & yes & yes & yes & yes\\
+\slack & yes & yes & yes & yes & yes\\
 \intv & no & no & yes & yes & yes\\
 \tgt & no & no & no & open & yes\\
 \bottomrule
@@ -164,7 +164,7 @@ Table~\ref{tab:recovers} says what each kind recovers.}
 \label{question:tab-coarse}
 \end{table}
 
-The entries \emph{yes} for \compat\ types are
+The entries \emph{yes} for \slack\ types are
 Theorem~\ref{thm:slack-proofs}. Each \emph{no} comes from uniform points
 that are not proofs, and the reasons differ.
 \begin{itemize}
@@ -232,10 +232,10 @@ given by formulas in the predicates of their ends
 \tm D$ at a bounded focus that accepts a scalar other than $\zs$, \intv\
 types must interpret some atom by an interval whose ends differ
 (Corollary~\ref{cor:compare}). The \intv\ types form a full subcategory
-of the \compat\ types, with another tensor, which keeps both predicates
+of the \slack\ types, with another tensor, which keeps both predicates
 closed, and, at $\Ffin$, $\FGoI$ and $\Fset$, another unit
 (Proposition~\ref{prop:units}). At none of the five foci is there a best
-way to make a \compat\ type an \intv\ one: the inclusion has neither a
+way to make a \slack\ type an \intv\ one: the inclusion has neither a
 left nor a right adjoint (Theorem~\ref{thm:no-closing}).
 
 % ---------------------------------------------------------------------------
@@ -266,7 +266,7 @@ $\foc$ matter.
   configuration without literals, and then no point passes every test
   (Propositions~\ref{prop:fatal} and~\ref{prop:closed-scalars}). At
   every focus, the functor that sends a type to its interface has a left
-  and a right adjoint. On \compat\ types they put on an interface no
+  and a right adjoint. On \slack\ types they put on an interface no
   point and every test, or every point and no test. On \intv\ and \tgt\
   types they put on it the points that pass every test and every test,
   or every point and the tests that every point passes; these are the
@@ -357,7 +357,7 @@ When can a series be copied and discarded coherently, as the exponentials
 of linear logic copy and discard proofs? The obstacle is that a
 composition never removes a clause without literals on the interface that
 it executes. $\Prog$ has no finite products, nor have its categories of
-\compat, \intv\ and \tgt\ types at any focus, nor has any quotient of
+\slack, \intv\ and \tgt\ types at any focus, nor has any quotient of
 $\Prog$ that keeps the verdicts of $\Fe$ and $\FGoI$ on scalars
 (Propositions~\ref{prop:no-products}
 and~\ref{prop:no-quotient-products}). The series with one output literal
@@ -383,7 +383,7 @@ logic the series of its proofs? No. At every focus that accepts a scalar,
 and in each kind, weakening gives uniform points to ${?\alpha}$, a
 formula without proofs; for our exponential, whose weakening is the empty
 series, every accepted scalar is one. The failure is not only a matter of
-scalars. A \emph{lift} of our exponential to \compat\ types chooses the
+scalars. A \emph{lift} of our exponential to \slack\ types chooses the
 points and tests of the types ${!A}$ so that $!$ sends maps to maps and
 the structure maps of the exponential are maps. For every lift, at every
 focus, the points of ${!A}$ are exactly the packings of the points of $A$
@@ -395,7 +395,7 @@ distinct uniform points of this sequent, though all its proofs have the
 series $d$; and at the five foci no lift, in any kind, characterises
 the proofs with the nullary mix rule (Theorem~\ref{thm:no-lift} and
 Proposition~\ref{copying:prop-fe}). Small sequents are characterised: in
-\compat\ types at every focus, the uniform points of ${?\alpha^*} \tm
+\slack\ types at every focus, the uniform points of ${?\alpha^*} \tm
 \alpha$, ${?\alpha^*} \tm {!\alpha}$, ${?\alpha^*} \tm ({!\alpha} \tp
 {!\alpha})$ and ${?\alpha^*} \tm {?\alpha^*} \tm (\alpha \tp \alpha)$ are
 exactly the series of their proofs (Theorem~\ref{thm:small-sequents}).
@@ -403,7 +403,7 @@ exactly the series of their proofs (Theorem~\ref{thm:small-sequents}).
 Over $\Kar(\Prog)$, with the exponential of
 Theorem~\ref{thm:exponential}, one sequent of the intuitionistic fragment
 defeats every lift, in each kind and at every focus. For every lift of
-this exponential to \compat, \intv\ or \tgt\ types, at every focus, the
+this exponential to \slack, \intv\ or \tgt\ types, at every focus, the
 sequent ${!!\alpha} \vdash
 \alpha$ has a uniform point that is not the series of a proof, and at
 each focus and in each kind one series serves every lift
@@ -427,7 +427,7 @@ in Melli\`es's sense \cite[pp.~144--145]{Mellies2009}
 (Proposition~\ref{prop:not-cofree}), and no commutative comonoid is: no
 object of $\Prog$ or of $\Kar(\Prog)$ has a cofree commutative comonoid,
 so neither category is a Lafont category, nor is any of their categories
-of \compat, \intv\ and \tgt\ types at any focus
+of \slack, \intv\ and \tgt\ types at any focus
 (Proposition~\ref{prop:no-cofree}).
 
 Both obstructions come from the obstacle above, which lies in
@@ -460,12 +460,12 @@ Thm.~4.2]{Retore1993}; and Benton's linear--non-linear adjunctions
 \cite{Benton1994}.
 
 Several results adapt these frameworks to execution; the work lies in the
-translation and in checking hypotheses. The \compat\ and the \tgt\ types
+translation and in checking hypotheses. The \slack\ and the \tgt\ types
 are Hyland and Schalk's slack and tight orthogonality categories
 \cite[Def.~8]{HylandSchalk2003} for the orthogonality that a focus gives,
-and the $*$-autonomy of \compat\ types is theirs
+and the $*$-autonomy of \slack\ types is theirs
 \cite[Props~4.17 and~5.3]{HylandSchalk2003}. The \intv\ types are the
-\compat\ types whose two predicates are closed, with a tensor that keeps
+\slack\ types whose two predicates are closed, with a tensor that keeps
 both closed. That $\Prog$ is $\mathrm{Int}$ of its traced positive part
 applies Joyal, Street and Verity's construction. The exponential comes
 from a linear--non-linear adjunction in Benton's original sense, with a
@@ -482,7 +482,7 @@ it follows from Fong's theory of decorated corelations
 New, to our knowledge, are the characterisations of proofs, the
 obstructions, and the reading of both off the scalars. The
 characterisations are those by uniform points, of the proof nets with
-\compat\ types, with \intv\ types where the wire is closed, as at $\Frec$
+\slack\ types, with \intv\ types where the wire is closed, as at $\Frec$
 (Corollary~\ref{proofs:cor:rec}(1)), and with \tgt\ types at $\foc_+$, at
 the other foci of the third class that
 Theorem~\ref{proofs:thm:every-formula}(3) and

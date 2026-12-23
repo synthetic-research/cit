@@ -9,32 +9,32 @@ and the last sentence of Example 4.4 (an interval on one symbol, LOG-031).
 Items 1 and 2 hold in any category with a focus `q : Focus I K` in which `false` is closed on the
 points and on the tests of every object, the standing hypothesis of Theorem 4.7 (in `Prog`, a
 focus that rejects an absorbing scalar, by Proposition 3.14(1), `Prog.isClosed_empty_of_not`):
-* `CompatibleType.IntervalReflection` and `CompatibleType.IntervalCoreflection`: a reflection and a
-  coreflection of a compatible type into the interval types;
+* `SlackType.IntervalReflection` and `SlackType.IntervalCoreflection`: a reflection and a
+  coreflection of a slack type into the interval types;
 * (1) if `(R, false, Y)` has a reflection, `Y` has a largest closed predicate below it
-  (`CompatibleType.exists_greatest_of_reflection`); dually, if `(R, U, false)` has a
+  (`SlackType.exists_greatest_of_reflection`); dually, if `(R, U, false)` has a
   coreflection, `U` has a largest closed predicate below it
-  (`CompatibleType.exists_greatest_of_coreflection`);
+  (`SlackType.exists_greatest_of_coreflection`);
 * (2) if the inclusion of the interval types has a left adjoint, "`Y_i` for some `i`" is closed for
   every family of closed predicates `Y_i` on the tests of an object
-  (`CompatibleType.isTestClosed_iUnion_of_isRightAdjoint`); if it has a right adjoint, the same
-  holds on the points (`CompatibleType.isClosed_iUnion_of_isLeftAdjoint`). Paper III gets each
+  (`SlackType.isTestClosed_iUnion_of_isRightAdjoint`); if it has a right adjoint, the same
+  holds on the points (`SlackType.isClosed_iUnion_of_isLeftAdjoint`). Paper III gets each
   claim from either adjoint by the duality of `Prog`, which sends the points of `R` to the tests
   of `R*`; here each adjoint gives one side.
 
 Item 3(a), on the scalars of a category with commuting scalars that are zero-sum-free and
 nontrivial: at a focus that rejects `ζ` and is not absorbing, `(I, false, {ζ} ∨ q)` has no
 reflection and `(I, {ζ} ∨ q, false)` no coreflection, and the inclusion of the interval types has
-neither a left nor a right adjoint (`CompatibleType.no_adjoint_of_not_isAbsorbing`). For `Prog`
+neither a left nor a right adjoint (`SlackType.no_adjoint_of_not_isAbsorbing`). For `Prog`
 over any model of the rules with a scalar `z ≠ ζ` that absorbs every scalar and zero-sum-free
 scalars, the standing hypothesis follows (Proposition 3.12(1)): `Prog.no_adjoint_of_not_isAbsorbing`.
 
 Example 4.4, last sentence: when `false` is closed on the points and the tests of `I`,
 `(I, false, false) = ⟨false, true⟩` is an interval type that is not tight
-(`CompatibleType.isInterval_ofTests_empty`, `CompatibleType.not_isTight_ofTests_empty`; for
+(`SlackType.isInterval_ofTests_empty`, `SlackType.not_isTight_ofTests_empty`; for
 `Prog`, `Prog.isInterval_not_isTight_ofTests_empty`).
 
-It uses `CompatibleType`, `CompatibleType.IsInterval`, `CompatibleType.IsTight`, `IntervalType`,
+It uses `SlackType`, `SlackType.IsInterval`, `SlackType.IsTight`, `IntervalType`,
 `Focus.mapsTo_closure`, `Focus.mapsTo_testClosure`, `Focus.isTestClosed_absorbed`,
 `Focus.isTestClosed_accepted`, `Focus.isClosed_absorbed` and `Focus.isClosed_accepted`
 (`Types/`); `Focus.absorbed_eq_singleton_iff`, `Focus.not_isClosed_union`,
@@ -48,61 +48,61 @@ open CategoryTheory MonoidalCategory Set
 
 universe v u
 
-namespace CompatibleType
+namespace SlackType
 
 variable {C : Type u} [Category.{v} C] {I K : C}
 
 /-! ### The types `(R, false, Y)` and `(R, U, false)` -/
 
 variable (q : Focus I K) in
-/-- The compatible type `(R, false, Y)`: no point, and the tests `Y`. -/
-def ofTests (R : C) (Y : Set (R ⟶ K)) : CompatibleType q := ⟨R, ∅, Y, empty_subset _⟩
+/-- The slack type `(R, false, Y)`: no point, and the tests `Y`. -/
+def ofTests (R : C) (Y : Set (R ⟶ K)) : SlackType q := ⟨R, ∅, Y, empty_subset _⟩
 
 variable (q : Focus I K) in
-/-- The compatible type `(R, U, false)`: the points `U`, and no test. -/
-def ofPoints (R : C) (U : Set (I ⟶ R)) : CompatibleType q :=
+/-- The slack type `(R, U, false)`: the points `U`, and no test. -/
+def ofPoints (R : C) (U : Set (I ⟶ R)) : SlackType q :=
   ⟨R, U, ∅, fun _ _ _ hy => hy.elim⟩
 
 variable {q : Focus I K}
 
 /-- Every morphism is a map from a type without points to a type without tests. -/
-theorem isMap_of_empty {A B : CompatibleType q} (hA : A.points = ∅) (hB : B.tests = ∅)
+theorem isMap_of_empty {A B : SlackType q} (hA : A.points = ∅) (hB : B.tests = ∅)
     (f : A.interface ⟶ B.interface) : IsMap A B f :=
   ⟨fun u hu => by rw [hA] at hu; exact hu.elim, fun y hy => by rw [hB] at hy; exact hy.elim⟩
 
 /-! ### Reflections and coreflections -/
 
-/-- A *reflection* of a compatible type `A` into the interval types (Theorem 4.7, LOG-034): an
+/-- A *reflection* of a slack type `A` into the interval types (Theorem 4.7, LOG-034): an
 interval type with a map from `A` through which every map from `A` to an interval type factors
 uniquely. -/
-structure IntervalReflection (A : CompatibleType q) where
+structure IntervalReflection (A : SlackType q) where
   /-- The interval type. -/
-  obj : CompatibleType q
+  obj : SlackType q
   /-- It is an interval type. -/
   isInterval : IsInterval q obj
   /-- The map from `A`. -/
   unit : A ⟶ obj
   /-- Every map from `A` to an interval type factors uniquely through `unit`. -/
-  bijective : ∀ D : CompatibleType q, IsInterval q D →
+  bijective : ∀ D : SlackType q, IsInterval q D →
     Function.Bijective fun g : obj ⟶ D => unit ≫ g
 
-/-- A *coreflection* of a compatible type `A` into the interval types: an interval type with a
+/-- A *coreflection* of a slack type `A` into the interval types: an interval type with a
 map to `A` through which every map from an interval type to `A` factors uniquely. -/
-structure IntervalCoreflection (A : CompatibleType q) where
+structure IntervalCoreflection (A : SlackType q) where
   /-- The interval type. -/
-  obj : CompatibleType q
+  obj : SlackType q
   /-- It is an interval type. -/
   isInterval : IsInterval q obj
   /-- The map to `A`. -/
   counit : obj ⟶ A
   /-- Every map from an interval type to `A` factors uniquely through `counit`. -/
-  bijective : ∀ D : CompatibleType q, IsInterval q D →
+  bijective : ∀ D : SlackType q, IsInterval q D →
     Function.Bijective fun g : D ⟶ obj => g ≫ counit
 
-/-- A left adjoint of the inclusion of the interval types gives every compatible type a
+/-- A left adjoint of the inclusion of the interval types gives every slack type a
 reflection. -/
-def IntervalReflection.ofAdjunction {L : CompatibleType q ⥤ IntervalType q}
-    (adj : L ⊣ (IsInterval q).ι) (A : CompatibleType q) : IntervalReflection A where
+def IntervalReflection.ofAdjunction {L : SlackType q ⥤ IntervalType q}
+    (adj : L ⊣ (IsInterval q).ι) (A : SlackType q) : IntervalReflection A where
   obj := (L.obj A).obj
   isInterval := (L.obj A).property
   unit := adj.unit.app A
@@ -116,10 +116,10 @@ def IntervalReflection.ofAdjunction {L : CompatibleType q ⥤ IntervalType q}
     exact (adj.homEquiv A ⟨D, hD⟩).bijective.comp
       ⟨fun g g' h => congrArg (·.hom) h, fun f => ⟨f.hom, rfl⟩⟩
 
-/-- A right adjoint of the inclusion of the interval types gives every compatible type a
+/-- A right adjoint of the inclusion of the interval types gives every slack type a
 coreflection. -/
-def IntervalCoreflection.ofAdjunction {G : CompatibleType q ⥤ IntervalType q}
-    (adj : (IsInterval q).ι ⊣ G) (A : CompatibleType q) : IntervalCoreflection A where
+def IntervalCoreflection.ofAdjunction {G : SlackType q ⥤ IntervalType q}
+    (adj : (IsInterval q).ι ⊣ G) (A : SlackType q) : IntervalCoreflection A where
   obj := (G.obj A).obj
   isInterval := (G.obj A).property
   counit := adj.counit.app A
@@ -311,13 +311,13 @@ theorem not_isTight_ofTests_empty {q : Focus I K} : ¬ IsTight q (ofTests q I �
     exact fun _ hy => hy.elim
   exact h1
 
-end CompatibleType
+end SlackType
 
 /-! ### For `Prog` -/
 
 namespace Prog
 
-open CompatibleType
+open SlackType
 
 variable {Series : Type u → Type v} [∀ α, AddCommMonoid (Series α)] [ExecutionRules Series]
 variable (q : Focus (𝟙_ (Prog Series)) (𝟙_ (Prog Series)))
@@ -334,7 +334,7 @@ theorem no_adjoint_of_not_isAbsorbing {z : 𝟙_ (Prog Series) ⟶ 𝟙_ (Prog S
     IsEmpty (IntervalReflection (ofTests q (𝟙_ (Prog Series)) ({𝟙 _} ∪ q.accepted))) ∧
       IsEmpty (IntervalCoreflection (ofPoints q (𝟙_ (Prog Series)) ({𝟙 _} ∪ q.accepted))) ∧
       ¬ (IsInterval q).ι.IsRightAdjoint ∧ ¬ (IsInterval q).ι.IsLeftAdjoint :=
-  CompatibleType.no_adjoint_of_not_isAbsorbing
+  SlackType.no_adjoint_of_not_isAbsorbing
     (isClosed_empty_of_not q hz (not_and_satisfiesU0_of_not_isAbsorbing q hz hz1 h).1)
     scalar_comp_comm hzsf ⟨z, hz1⟩ hq1 h
 
