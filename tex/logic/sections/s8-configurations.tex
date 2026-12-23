@@ -19,13 +19,14 @@ and~\ref{cfg:thm-sound-closure}).
 The question of this paper then has new answers, all over $\Kar(\Cfg)$.
 For multiplicative linear logic without units, \slack\ types
 characterise the proof nets at every focus that accepts an invertible
-scalar $\lambda\emptyconf$ and some other scalar, and the mix nets at the
-foci $\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). For the
+scalar $\lambda\emptyconf$ and some other scalar, and the mix nets, each
+with the factor $\lambda^{1-\chi}$ fixed by the net, at the foci
+$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). For the
 exponential, a lift is no longer one choice among unrelated ones: every
-lift is a meet of lifts read off commutative comonoids
-(Theorem~\ref{cfg:thm-every-lift}). In \slack\ types, the lift that
+lift to \slack\ types is a meet of comparison lifts, read off test
+comonoids (Theorem~\ref{cfg:thm-every-lift}). In \slack\ types, the lift that
 counts copies characterises ${!^d\alpha} \vdash \alpha^{\otimes m}$ for
-all $d$ and $m$ at every focus that accepts a scalar other than $\zs$
+all $d, m \ge 1$ at every focus that accepts a scalar other than $\zs$
 (Theorem~\ref{cfg:thm-count-depth}). No lift alone characterises
 ${!!\alpha} \vdash {!\alpha}$ at a focus $\eqto{\lambda\emptyconf}$
 (Theorem~\ref{cfg:thm-single-lifts}); but at every focus that accepts an
@@ -35,12 +36,13 @@ every lift are exactly the series of its proofs, and four lifts suffice
 Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ a single lift
 characterises this sequent and every ${!^d\alpha} \vdash \alpha$
 (Theorem~\ref{cfg:thm-one-lift}). For $d \ge 3$ the four lifts no longer
-suffice on ${!^d\alpha} \vdash {!\alpha}$
-(Theorem~\ref{cfg:thm-deeper}). The \intv\ and \tgt\ types fail for
-every lift at every focus (Theorem~\ref{cfg:thm-closure-kinds}). Lastly
+suffice on ${!^d\alpha} \vdash {!\alpha}$ at these foci
+(Theorem~\ref{cfg:thm-deeper}). In the \intv\ and \tgt\ types no lift
+characterises intuitionistic MELL at any focus
+(Theorem~\ref{cfg:thm-closure-kinds}). Lastly
 the additives: they are a product and a coproduct, and in \slack\ types
 Gustave's function, which no proof of multiplicative additive linear
-logic has, is a uniform point at every focus
+logic without units has, is a uniform point at every focus
 (Theorem~\ref{cfg:thm-gustave}). Subsections~\ref{cfg:category}
 to~\ref{cfg:types} build the category and its types,
 Subsection~\ref{cfg:lifts} the lifts, and the later subsections take the
@@ -223,13 +225,14 @@ only through morphisms that are no exponentials, such as $\zs$, which is
 none, as every exponential has the weight at least $1$ at $\emptyconf$;
 by~(1), these morphisms do not suffice.
 
-Splitting idempotents adds the missing objects. The Karoubi envelope
+Splitting idempotents adds the missing objects.
 
 % ---------------------------------------------------------------------------
 \subsection{Biproducts and the free exponential}\label{cfg:biproducts}
 % ---------------------------------------------------------------------------
 
-$\Kar(\Cfg)$ is built as in Section~\ref{copying:products}. Its unit is
+The Karoubi envelope $\Kar(\Cfg)$ is built as in
+Section~\ref{copying:products}. Its unit is
 $(I, \emptyconf)$, as $\mathrm{id}_I = \emptyconf$, so a point of $(R,
 \varphi)$ is a point $u$ of $R$ with $\varphi \circ u = u$, and a test a
 test $x$ with $x \circ \varphi = x$. It is compact closed, with $(R,
@@ -961,7 +964,8 @@ that
 \end{enumerate}
 For a \slack\ type $B = (\Phi, V, Y)$, a morphism $r \colon D \to \Phi$
 is \emph{admissible} when $V(r \circ \eta)$ for every $\eta \in H$ and
-$\Sigma(y \circ r)$ for every $y$ with $Y(y)$. The \emph{comparison lift}
+$\Sigma(y \circ r)$ for every $y$ with $Y(y)$; for a test $y$ of $\Phi$,
+$y \circ r$ is the \emph{reading} of $r$ by $y$. The \emph{comparison lift}
 of $\mathbf D$ is
 \begin{leftdisplay}
 &L_{\mathbf D}(B) := \bigl({!\Phi},\ V^!,\ \pol(V^!) \wedge
@@ -1042,7 +1046,8 @@ at every focus.
   Remark~\ref{cfg:rem-countable-biproduct}), with injections $e_g$,
   projections $p_g$, $\delta := \sum_k \sum_{i + j = k} (e_i \otimes
   e_j) \circ p_k$, $\omega := p_0$ and $H := \{\eta\}$, $\eta := \sum_g
-  e_g$. The \emph{single-grade} predicate holds of a test $x$ when
+  e_g$. For a test $x$ of $D_G$, the $x \circ e_g$ are its \emph{grades}
+  and $x \circ \eta$ its \emph{total}. The \emph{single-grade} predicate holds of a test $x$ when
   $\foc(x \circ e_g)$ for one $g$ and $x \circ e_g = \zs$ for the others.
   It gives with $G = \mathbb{N}$, where $D_{\mathbb{N}}$ is the free
   exponential of the unit (Lemma~\ref{cfg:lem-exp-unit}) and $\eta =
@@ -1165,14 +1170,14 @@ one scalar; the other four are given by linear conditions on $\aug$, on
 the weight at $\emptyconf$, or on the multiple of $\emptyconf$.
 \end{proof}
 
-Over $\Kar(\Prog)$ the opposite holds at the convex focus $\Fconv$: no
+Over $\Prog$ the opposite holds at the convex focus $\Fconv$: no
 convex combination of two or more series of proof nets of $(\alpha^{\tp
 n})^* \tm \alpha^{\tp n}$ is uniform in \tgt\ types
 (Proposition~\ref{proofs:prop:rec-foci}(2)). There a test meets two
 copies of a map, and its outcome is quadratic in the weights of the map
 (Remark~\ref{proofs:rem:record-foci}); over $\Kar(\Cfg)$ it is linear. So
-at the five convex foci no lift to the \intv\ or \tgt\ kind characterises
-the proofs of MLL, and whether one does at $\widetilde{\foc_+}$,
+at the five convex foci neither the \intv\ nor the \tgt\ kind
+characterises the proofs of MLL, and whether either does at $\widetilde{\foc_+}$,
 $\widetilde{\Fpow}$ or $\widetilde{\Frec}$ is open.
 
 % ---------------------------------------------------------------------------
@@ -1187,7 +1192,7 @@ promotion is a sum over numbers of copies. Merging $n$ copies of $B$ and
 splitting them again are inverse up to the symmetries; we make this
 exact, and then show that one lift, the count lift of
 Example~\ref{cfg:ex-lifts}(1), characterises every sequent ${!^d\alpha}
-\vdash \alpha^{\otimes m}$.
+\vdash \alpha^{\otimes m}$ with $d, m \ge 1$.
 
 For an object $B$ of $\Kar(\Cfg)$ and $n \ge 0$, let $\dup^{(n)}$ be the
 $n$-fold comultiplication of ${!B}$, defined as $\delta^{(n)}$ before
@@ -1214,12 +1219,12 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 \end{lemma}
 % status: by hand, proof in the paper
 
-On the object $(R, \chi_1)$, $J_n$ merges $n$ one-literal copies into one
+For $B = (R, \chi_1)$, $J^B_n$ merges $n$ one-literal copies into one
 configuration and divides by $n!$
 (Appendix~\ref{cfg:app-merging}). Iterating gives trees. Let $A :=
 (\{\sy a\}, e^{w_{\sy a}})$ be the object of an atom, $B_j := {!^j A}$,
-and, for a point $u$ of $A$, $u_0 := u$ and $u_j := (u_{j - 1})^!$. A
-\emph{tree of depth}~$0$ is a leaf, and a tree of depth $j \ge 1$ is a
+and, for a point $u$ of $A$, $u_0 := u$ and $u_j := (u_{j - 1})^!$. We
+write $J_n$ and $Q_n$ for $J^A_n$ and $Q^A_n$. A \emph{tree of depth}~$0$ is a leaf, and a tree of depth $j \ge 1$ is a
 list $T = (T_1, \dots, T_k)$, $k \ge 0$, of trees of depth $j - 1$; the
 empty list is allowed. Write $|T|$ for the number of leaves, and let
 $J_T := Q_T := \mathrm{id}_A$ for a leaf and
@@ -1235,7 +1240,7 @@ Reordering the lists of $T$ at its nodes gives a tree $T'$ of the same
 reorderings with $T' = T$ form a group $G_T$. By
 Lemma~\ref{cfg:lem-merging}, $\sum_T J_T \circ Q_T = \mathrm{id}_{B_j}$,
 summed over the trees of depth $j$, and $Q_T \circ u_j = u^{\otimes
-|T|}$ (Appendix~\ref{cfg:app-merging}). The trees are the cut-free
+|T|}$ (Appendix~\ref{cfg:app-trees}). The trees are the cut-free
 proofs.
 
 \begin{lemma}[Proofs with tensor conclusions]\label{cfg:lem-tensor-proofs}
@@ -1258,12 +1263,14 @@ Consider \slack\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
 \item At every focus that accepts a scalar other than $\zs$, the uniform
   points of ${!^d\alpha} \vdash \alpha^{\otimes m}$ for the count lift
   are exactly the series $\sigma \circ Q_T$ of its cut-free proofs, for
-  the trees $T$ of depth $d$ with $m$ leaves.
+  the trees $T$ of depth $d$ with $m$ leaves and the bijections $\sigma$
+  of Lemma~\ref{cfg:lem-tensor-proofs}.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
 
-The proof is in Appendix~\ref{cfg:app-count-depth}. By
+The proofs of Lemma~\ref{cfg:lem-tensor-proofs} and of the theorem are in
+Appendices~\ref{cfg:app-tensor-proofs} and~\ref{cfg:app-count-depth}. By
 Theorem~\ref{cfg:thm-sound}(1), the series of every proof of ${!^d\alpha}
 \vdash \alpha^{\otimes m}$ in MELL, with cut, is a uniform point for the
 count lift at $\widetilde{\Fe}$; so it is the series of a cut-free proof,
@@ -1322,14 +1329,15 @@ Consider \slack\ types over $\Kar(\Cfg)$.
 So no lift characterises classical MELL in any kind at any focus that
 accepts a scalar, as over $\Kar(\Prog)$
 (Theorem~\ref{thm:no-lift}(1)). The proof is in
-Appendix~\ref{cfg:app-count-depth}.
+Appendix~\ref{cfg:app-no-points}.
 
 % ---------------------------------------------------------------------------
 \subsection{Every lift at once}\label{cfg:all-lifts}
 % ---------------------------------------------------------------------------
 
-With the exponential on the right, a uniform point $h$ of ${!^d\alpha}
-\vdash {!\alpha}$ for the count lift has a tree at each degree. For $m \ge
+With the exponential on the right, at a focus that accepts a scalar
+other than $\zs$, a uniform point $h$ of ${!^d\alpha} \vdash {!\alpha}$
+for the count lift has a tree at each degree. For $m \ge
 1$, $Q_m \circ h$ is a uniform point of ${!^d\alpha} \vdash
 \alpha^{\otimes m}$, so $Q_m \circ h = \sigma_m \circ Q_{T_m}$ for a tree
 $T_m$ of depth $d$ with $m$ leaves (Theorem~\ref{cfg:thm-count-depth}), and
@@ -1460,7 +1468,7 @@ test $t$ of every ${!A}$ with $c := t \circ J_0 \ne \zs$ has $(t - c
 % status: by hand, proof in the paper
 
 So the count lift, which characterises every ${!^d\alpha} \vdash
-\alpha^{\otimes m}$ at every focus that accepts a scalar other than
+\alpha^{\otimes m}$ with $d, m \ge 1$ at every focus that accepts a scalar other than
 $\zs$, fails on ${!!\alpha} \vdash {!\alpha}$ at every focus. At depth three the four lifts fail too. Write $\ell := ((\bullet))$
 for a node of height $2$ with one leaf below it, and $E_q := (()^q)$ for
 a node of height~$2$ with $q$ empty lists.
@@ -1490,7 +1498,7 @@ ${!^d\alpha} \vdash {!\alpha}$.
 \end{theorem}
 % status: by hand, proof in the paper
 
-Here a lift of single grades on a commutative monoid $G$ is that of
+Here a lift of single grades on a countable commutative monoid $G$ is that of
 Example~\ref{cfg:ex-lifts}(1); for $\mathbb{N}$ it is the count lift and
 for $\{0, 1, 2\}$ with capped addition the capped lift. So over
 $\Kar(\Cfg)$, for $d \ge 3$, neither the four lifts nor all single-grade
@@ -1630,7 +1638,7 @@ use cuts, the series of these proofs are read categorically.
 \begin{definition}[Series of proofs with additives]\label{cfg:def-mall-series}
 Over $\Kar(\Cfg)$, with the additives of
 Proposition~\ref{copying:prop-additives}, the series of a proof of
-multiplicative additive linear logic without the additive units is read
+multiplicative additive linear logic without units is read
 as in Theorem~\ref{cfg:thm-sound} for its multiplicative rules and cuts;
 the rule for $A \with B$ sends the series $f$ and $g$ of its premises to
 $(\mathrm{id} \otimes \iota_1) \circ f + (\mathrm{id} \otimes \iota_2)
@@ -1641,13 +1649,19 @@ and $C_2$, and a cut on a formula $C$ composes through the isomorphism
 $\theta_C$ from the object of $C^*$ to the dual of the object of $C$
 given by $\theta_C \circ \iota_k = \pi_k^* \circ \theta_{C_k}$ for
 these two connectives, $\theta_{C_1 \tp C_2} = \theta_{C_1 \tm C_2} =
-\theta_{C_1} \otimes \theta_{C_2}$, and the identity on atoms.
+\theta_{C_1} \otimes \theta_{C_2}$, and the identity on atoms. An axiom
+on $C$ has the series $(\theta_C^{-1} \otimes \mathrm{id}) \circ
+\mathrm{cup}_X$, for the unit $\mathrm{cup}_X \colon I \to X^* \otimes X$
+of the duality on the object $X$ of $C$; without additives, $\theta_C$ is
+an identity, and this is the idempotent of $X$, as in
+Theorem~\ref{cfg:thm-sound}. By induction $\theta_{C^*} = \theta_C^*$, so
+a cut reads the same from either side.
 \end{definition}
 
 \begin{lemma}[Cut elimination with additives]\label{cfg:lem-mall-cut}
 In every compact closed category with finite biproducts, this reading
 does not change under the steps of cut elimination for multiplicative
-additive linear logic without the additive units; so the series of every
+additive linear logic without units; so the series of every
 proof of a sequent is the series of a cut-free proof of it.
 \end{lemma}
 % status: by hand, proof in the paper
@@ -1659,7 +1673,7 @@ steps, Cockett and Seely list the reductions and permuting conversions
 and note that they hold in every category with finite products and
 coproducts, leaving the check to the reader \cite[pp.~72--73,
 Table~2]{CockettSeely2001}. The proof is in
-Appendix~\ref{cfg:app-gustave}.
+Appendix~\ref{cfg:app-mall-cut}.
 
 \begin{theorem}[Gustave's function]\label{cfg:thm-gustave}
 Fix any focus, the empty one included, and consider \slack\ types over
@@ -1671,7 +1685,8 @@ let $\gamma := \alpha^* \tp \beta^*$ and
   \gamma) \oplus \alpha, \qquad F_3 := (\gamma \with \alpha) \oplus \beta.
 \end{leftdisplay}
 For each of the five linkings $\ell$ of ${\vdash} F_1, F_2, F_3$ that
-Hughes and van Glabbeek associate with Gustave's function, let $e^\ell$
+Hughes and van Glabbeek associate with Gustave's function (listed after
+the theorem), let $e^\ell$
 be the tensor of the identities of its two axiom links, followed by the
 injections of Theorem~\ref{copying:thm-biproducts} into the summands and
 arguments that contain its leaves, and let $f := \sum_\ell e^\ell$.
@@ -1679,7 +1694,8 @@ arguments that contain its leaves, and let $f := \sum_\ell e^\ell$.
 \item $f$ is a uniform point of ${\vdash} F_1, F_2, F_3$.
 \item For every choice of weights $\mu_\ell > 0$, $\sum_\ell \mu_\ell
   e^\ell$ is not the series of a proof of the sequent in multiplicative
-  additive linear logic.
+  additive linear logic without units
+  (Definition~\ref{cfg:def-mall-series}).
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
@@ -1717,34 +1733,6 @@ is soft on the dinatural level \cite[p.~71]{SchalkSteele2015}. Whether
 \subsection{What was learned}\label{cfg:learned}
 % ---------------------------------------------------------------------------
 
-Composing the configurations of two series whole, connected or not,
-gives a compact closed category $\Cfg$ on the same series, into which the
-exponential of series carries $\Prog$; there the empty series is a zero
-morphism. After splitting idempotents it has finite biproducts and a free
-exponential, and its types are those of the earlier sections with a
-tensor that multiplies points. Over it, \slack\ types form a
-$*$-autonomous category, the cofree comonoids form a linear exponential
-comonad, and MELL is sound for every lift, in all three kinds; at a focus
-$\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, so are both mix rules
-in \slack\ types, the binary one read as $\lambda^{-1}$ times the
-product, and no other multiple of the product. Scalars now act on a focus
-by multiplication, and the scalars that keep a focus decide what the
-\intv\ and \tgt\ types can see. Every lift is a meet of comparison lifts,
-read off commutative comonoids, and different lifts see different
-sequents: one counts copies and characterises every ${!^d\alpha} \vdash
-\alpha^{\otimes m}$ at every focus that accepts a scalar other than
-$\zs$, but at a focus $\eqto{\lambda\emptyconf}$ no lift alone
-characterises ${!!\alpha} \vdash {!\alpha}$; four lifts together do,
-wherever the focus accepts an invertible multiple of $\emptyconf$, and
-one lift built from the same four does at every focus of
-Table~\ref{copying:table-foci} but $\widetilde{\Fe}$; one exponential
-deeper, the four lifts no longer suffice. The \intv\ and \tgt\ types fail at every focus, through the
-scalars that keep the focus or through the copy counts. The additives are
-a product and a coproduct, and in \slack\ types the five linkings of
-Gustave's function sum to a uniform point that no proof has, at every
-focus. Infinite weights remain forced. Table~\ref{cfg:tab-settings}
-collects what is proved, setting by setting.
-
 \begin{table}[!htbp]
 \centering
 \small
@@ -1759,9 +1747,9 @@ each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform 
 \multicolumn{3}{@{}l}{over $\Kar(\Cfg)$, with the free exponential}\\
 \addlinespace
 each kind, every focus & MELL & the series of every proof is a uniform point, for every lift (Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure})\\
-\slack; a focus with an invertible scalar and another & MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
-\slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
-\slack; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
+\slack; a focus with an invertible scalar and another & unit-free MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
+\slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & unit-free MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
+\slack; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$, $d, m \ge 1$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
 \slack; $\eqto{\zs}$, empty focus & ${!!\alpha} \vdash \alpha$ & the count lift has a uniform point that is no proof (Remark~\ref{cfg:rem-count-sharp})\\
 \slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & every lift has a uniform point that is no proof (Theorem~\ref{cfg:thm-single-lifts}(2))\\
 \slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & uniform for all lifts, or for four of them, exactly when the series of a proof (Theorem~\ref{cfg:thm-four-lifts})\\
@@ -1770,10 +1758,40 @@ each kind, every focus & MELL & the series of every proof is a uniform point, fo
 each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no proof, for every lift (Proposition~\ref{cfg:prop-no-points}(3))\\
 \intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
 \intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\
-\slack; every focus & ${\vdash} F_1, F_2, F_3$ & a uniform point that no proof with additives has (Theorem~\ref{cfg:thm-gustave})\\
+\slack; every focus & ${\vdash} F_1, F_2, F_3$ & a uniform point that no proof in multiplicative additive linear logic without units has (Theorem~\ref{cfg:thm-gustave})\\
 \bottomrule
 \end{tabularx}
 \caption{What is proved about uniform points and proofs, by base
 category, kind, focus and sequent.}
 \label{cfg:tab-settings}
 \end{table}
+
+Composing the configurations of two series whole, connected or not,
+gives a compact closed category $\Cfg$ on the same series, into which the
+exponential of series carries $\Prog$; there the empty series is a zero
+morphism. After splitting idempotents it has finite biproducts and a free
+exponential, and its types are those of the earlier sections with a
+tensor that multiplies points. Over it, \slack\ types form a
+$*$-autonomous category, the cofree comonoids form a linear exponential
+comonad, and MELL is sound for every lift, in all three kinds; at a focus
+$\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, so are both mix rules
+in \slack\ types, the binary one read as $\lambda^{-1}$ times the
+product, and no other multiple of the product. Scalars now act on a focus
+by multiplication, and the scalars that keep a focus decide what the
+\intv\ and \tgt\ types can see. Every lift to \slack\ types is a meet of
+comparison lifts, read off test comonoids, and different lifts see different
+sequents: one counts copies and characterises every ${!^d\alpha} \vdash
+\alpha^{\otimes m}$ with $d, m \ge 1$ at every focus that accepts a scalar other than
+$\zs$, but at a focus $\eqto{\lambda\emptyconf}$ no lift alone
+characterises ${!!\alpha} \vdash {!\alpha}$; four lifts together do,
+wherever the focus accepts an invertible multiple of $\emptyconf$, and
+one lift built from the same four does at every focus of
+Table~\ref{copying:table-foci} but $\widetilde{\Fe}$; one exponential
+deeper, the four lifts no longer suffice at these foci. In the \intv\
+and \tgt\ types no lift characterises intuitionistic MELL at any focus:
+the scalars that keep the focus, or the copy counts, give uniform points
+that are no proofs. The additives are
+a product and a coproduct, and in \slack\ types the five linkings of
+Gustave's function sum to a uniform point that no proof of
+multiplicative additive linear logic without units has, at every focus. Infinite weights remain forced. Table~\ref{cfg:tab-settings}
+collects what is proved, setting by setting.

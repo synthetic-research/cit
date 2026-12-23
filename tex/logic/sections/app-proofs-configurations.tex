@@ -599,7 +599,7 @@ e^{\Delta_{\{\sy b\}}})$ (Step~6) with $e^{\symm(R)} \circ e^{\theta} =
 e^{\theta} = e^{\theta} \circ e^{\symm(R)}$
 (Theorem~\ref{copying:thm-cfg}(3)); hence it is one of $D_R$. Also
 $\adec(R) \circ e^{\theta} = \adec(R) \circ \chi_1 \circ e^{\theta} =
-\adec(R) \circ \theta = \varphi \circ \adec(R)$. By Step~5, $e^{\theta}$
+\adec(R) \circ \theta = \varphi \circ \adec(R)$. By Steps~5 and~8, $e^{\theta}$
 is the idempotent $q$ of Step~8 for $X = (R, \varphi)$, $s = r = \varphi$,
 $D = D_R$ and $d = \adec(R)$, and it splits as itself. The counit is
 $\emptyconf \circ e^{\theta} = \emptyconf$. The comultiplication is
@@ -962,8 +962,9 @@ bijection of $\Kar(\Cfg)$ restricts to the maps, and the kind is
 $*$-autonomous. If $f$ is a map $A \to B$, then $f^*$ is a map $B^* \to
 A^*$: a test $y$ that passes $V'$ pulls back to one that passes $U'$, and
 one that passes $V$ to one that passes $U$. \Tgt\ types are closed under
-$\tp$, as $\ival{\cl(U \cdot U')}{\cdot}$ for $U = U'$ and $V = V'$ has
-equal ends, under duals and under $\unitp$.
+$\tp$, as $A \tp B = \ival{\cl(U \cdot V)}{\cl(U \cdot V' \orp U' \cdot
+V)}$ has equal ends when $U = U'$ and $V = V'$, under duals and under
+$\unitp$.
 
 Finally, a map $f \colon \unitp \to C$ sends $\emptyconf$ to $f$, so $f$
 is a guaranteed point; conversely a guaranteed point $u$ sends $S$ into
@@ -1188,7 +1189,8 @@ $\widetilde{\foc_+}$, $\widetilde{\Fpow}$ and $\widetilde{\Frec}$ every
 accepted scalar has finite weights: for $\widetilde{\Frec}$, $a_K := K +
 \rec(K)$ has no clause $\emptyconf$ when $K \ne \emptyconf$, so the
 $n$-th power of $a_K$ vanishes on configurations with fewer than $n$
-terms; so $c = \infty\emptyconf$ gives $Z = \zs$. At $\widetilde{\Fset}$,
+terms; and $a_{\emptyconf} = \emptyconf$, with $e^{a_{\emptyconf}} =
+e\,\emptyconf$; so $c = \infty\emptyconf$ gives $Z = \zs$. At $\widetilde{\Fset}$,
 $c = [\nil]$ does, as $[\nil] \cdot Z$ has no clause $\emptyconf$. Each
 of these foci accepts some scalar and rejects $\zs$. At
 $\widetilde{\Ffin}$ and $\widetilde{\FGoI}$, ${!\unitp}$ is \tgt\ in both
@@ -1215,7 +1217,7 @@ dereliction $\emptyconf$ would make it $\emptyconf^!$, whose coordinate
 $2$ is $\emptyconf$, not $\zs$. \qed
 
 % ---------------------------------------------------------------------------
-\subsubsection{Proofs of Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure}}\label{cfg:app-sound}
+\subsubsection{Proof of Theorem~\ref{cfg:thm-sound} and Theorem~\ref{cfg:thm-sound-closure}}\label{cfg:app-sound}
 % ---------------------------------------------------------------------------
 
 \emph{The series of a proof.} Each kind is $*$-autonomous
@@ -1635,7 +1637,7 @@ with a negative literal of $\gamma$ outside $b$, and (b) no other literal
 in $b$ does. $P_1$ gives the duals (a$'$) and (b$'$). Let $y$ occur in a
 literal of $\gamma$; by (a$'$) it occurs in a positive literal $\ell$ at a
 leaf in a block $b$; by (a) in a negative literal $\ell'$ outside $b$; by
-(b$'$), (b) at the block of $\ell'$, and (S1), in no other literal of
+(b$'$) at $b$, (b) at the block of $\ell'$, and (S1), in no other literal of
 $\gamma$; and a literal of another atom containing $y$ would lie in a
 block that $\ell'$ is outside of, against (b) there. So each variable
 occurs in exactly two literals, at dual leaves of one atom in different
@@ -1754,15 +1756,14 @@ output of the sequent leaves a component with no tests among the tested
 ones; so every series is uniform. \qed
 
 % ---------------------------------------------------------------------------
-\subsubsection{Merging copies, trees and wires}\label{cfg:app-merging}
+\subsubsection{Proof of Lemma~\ref{cfg:lem-merging}}\label{cfg:app-merging}
 % ---------------------------------------------------------------------------
 
-\emph{Proof of Lemma~\ref{cfg:lem-merging}.} Let $R$ be an interface and
-$C := (R, \chi_1)$. By Theorem~\ref{copying:thm-lafont}(1), $K :=
+Let $R$ be an interface and $C_R := (R, \chi_1)$. By Theorem~\ref{copying:thm-lafont}(1), $K :=
 (R, \emptyconf, e^{\Delta_R})$, with $\chi_1$, is a cofree commutative
-comonoid on $C$; its $n$-fold comultiplication sends each literal on $R$
+comonoid on $C_R$; its $n$-fold comultiplication sends each literal on $R$
 to one of $n$ copies, in all ways. Let $J_n := \frac{1}{n!} \,
-\mu^{(n)}_R \circ \chi_1^{\otimes n} \colon C^{\otimes n} \to (R,
+\mu^{(n)}_R \circ \chi_1^{\otimes n} \colon C_R^{\otimes n} \to (R,
 \mathrm{id}_R)$, which merges $n$ configurations with one literal each.
 In $Q_n = \chi_1^{\otimes n} \circ e^{\Delta^{(n)}_R}$, a configuration
 with $j$ literals on $R$ keeps the distributions with one literal on each
@@ -1771,10 +1772,10 @@ copy: none if $j \ne n$, and the $n!$ bijections if $j = n$. So $Q_n
 \sigma = P_n$, and $J_n \circ Q_n = \chi_n$, as each of the $n!$
 splittings merges back; $\sum_n \chi_n = \mathrm{id}_R$, and $J_n$ is
 invariant under the symmetries, as $\mu^{(n)}_R$ is. The cofree comonoid
-${!C}$ of Theorem~\ref{copying:thm-lafont}(5) is isomorphic to $K$ by the
-unique morphism of comonoids $\iota \colon K \to {!C}$ with $\der \circ
-\iota = \chi_1$; as $Q_n$ is built from $\der$ and $\dup$, $Q^{!C}_n
-\circ \iota = Q^K_n$, and $J^C_n := \iota \circ J_n$ satisfies the
+${!C_R}$ of Theorem~\ref{copying:thm-lafont}(5) is isomorphic to $K$ by the
+unique morphism of comonoids $\iota \colon K \to {!C_R}$ with $\der \circ
+\iota = \chi_1$; as $Q_n$ is built from $\der$ and $\dup$, $Q^{!C_R}_n
+\circ \iota = Q^K_n$, and $J^{C_R}_n := \iota \circ J_n$ satisfies the
 identities. For an object $B = (R, \varphi)$,
 Theorem~\ref{copying:thm-lafont}(2) gives $s := \enc(R) \circ \varphi
 \colon B \to C_{\sy b} := (\{\sy b\}, \chi_1)$ and $p := \varphi \circ
@@ -1793,6 +1794,10 @@ n} = u^{\otimes n}$, as $u^!$ is a morphism of comonoids
 u^{\otimes n}$. Finally $Q^C_j \circ {!f} = f^{\otimes j} \circ Q^B_j$
 gives ${!f} \circ J^B_n = \sum_j J^C_j \circ Q^C_j \circ {!f} \circ J^B_n
 = J^C_n \circ f^{\otimes n} \circ P_n = J^C_n \circ f^{\otimes n}$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Trees, and points that force wires}\label{cfg:app-trees}
+% ---------------------------------------------------------------------------
 
 \emph{The trees.} By induction on the depth, with countable sums
 distributing over composition and tensor
@@ -1855,10 +1860,10 @@ bijections $\beta$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsubsection{Proof of Lemma~\ref{cfg:lem-tensor-proofs} and Theorem~\ref{cfg:thm-count-depth}}\label{cfg:app-count-depth}
+\subsubsection{Proof of Lemma~\ref{cfg:lem-tensor-proofs}}\label{cfg:app-tensor-proofs}
 % ---------------------------------------------------------------------------
 
-\emph{Lemma~\ref{cfg:lem-tensor-proofs}.} The conclusion is a tensor of
+The conclusion is a tensor of
 atoms and the hypotheses are exponentials of an atom, so a cut-free proof
 uses only axioms on $\alpha$, the right rule of the tensor, exchange, and
 dereliction, weakening and contraction on the left: no rule introduces a
@@ -1877,7 +1882,11 @@ the order $\sigma$ gives, and, from the leaves to the roots, replace the
 hypotheses of the children of each node by one: derelict each and
 contract them, or weaken one in for a node without children.
 
-\emph{Theorem~\ref{cfg:thm-count-depth}(1).} For every series $u$ on
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-count-depth}}\label{cfg:app-count-depth}
+% ---------------------------------------------------------------------------
+
+\emph{(1).} For every series $u$ on
 $\{\sy a\}$, the type $(A, \eqto{u}, \false)$ is \slack\ at every focus,
 and its image under $d$ applications of a lift has the single point
 $u_d$ (Proposition~\ref{cfg:prop-rigid}(2)). So a uniform point $h$
@@ -1892,31 +1901,31 @@ the symmetries. Conversely $Q_m$ is the series of a proof, hence uniform
 pairwise distinct ground terms. Write $[\ell^r]$ for the configuration of
 $r$ copies of a literal $\ell$, and let
 \begin{leftdisplay}
-&\varpi_0 := \textstyle\sum_{r \ge 0} 2^{-r-1} [\sy a^+(g_0)^r], \qquad \varpi_i
+&\varpi^{(0)} := \textstyle\sum_{r \ge 0} 2^{-r-1} [\sy a^+(g_0)^r], \qquad \varpi^{(i)}
   := \sum_{r \ge 1} 2^{-r} [\sy a^+(g_i)^r] \quad (1 \le i \le m),\\
-&\nu_0 := \textstyle\sum_{r \ge 0} \frac{1}{r!} [\sy a^-(g_0)^r], \qquad
-  \nu_i := \sum_{r \ge 1} \frac{1}{r!} [\sy a^-(g_i)^r].
+&\nu^{(0)} := \textstyle\sum_{r \ge 0} \frac{1}{r!} [\sy a^-(g_0)^r], \qquad
+  \nu^{(i)} := \sum_{r \ge 1} \frac{1}{r!} [\sy a^-(g_i)^r].
 \end{leftdisplay}
 A complete matching needs equal sizes, and is solvable only between equal
-ground terms, through $r!$ bijections; so $\nu_i \circ \varpi_j$ is
-$\emptyconf$ if $i = j$ and $\zs$ otherwise. With $\varpi := \sum_i \varpi_i$,
+ground terms, through $r!$ bijections; so $\nu^{(i)} \circ \varpi^{(j)}$ is
+$\emptyconf$ if $i = j$ and $\zs$ otherwise. With $\varpi := \sum_i \varpi^{(i)}$,
 the \emph{probe} $A_{\mathrm{pr}} := (A, \eqto{\varpi}, X)$, with $X$
-satisfied by the $c \cdot \nu_i$, is \slack. For a word $w \in \{0, \dots,
-m\}^m$, $x_w := c \cdot (\nu_{w_1} \otimes \dots \otimes \nu_{w_m})$ is a test
+satisfied by the $c \cdot \nu^{(i)}$, is \slack. For a word $w \in \{0, \dots,
+m\}^m$, $x_w := c \cdot (\nu^{(w_1)} \otimes \dots \otimes \nu^{(w_m)})$ is a test
 of $A_{\mathrm{pr}}^{\otimes m}$, in any bracketing, by induction: a
 section at the point $\varpi^{\otimes k}$ of a factor multiplies by the
-$\nu_{w_i} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-slack}(1)).
+$\nu^{(w_i)} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-slack}(1)).
 
 \emph{Pieces.} A labelled tree is a tree with a label in $\{0, \dots,
 m\}$ on each leaf; its shape forgets the order of the lists. For the
-shape $C$ of a labelled tree of depth $j$, let $z_C := \varpi_i$ at depth $0$
+shape $C$ of a labelled tree of depth $j$, let $z_C := \varpi^{(i)}$ at depth $0$
 for a leaf with the label $i$, and $z_C := \sum J_k \circ (z_{C_1} \otimes
 \dots \otimes z_{C_k})$, summed over the distinct lists $(C_1, \dots,
 C_k)$ that list the children of $C$. By Lemma~\ref{cfg:lem-merging}, $\varpi_j
 = \sum_k J_k \circ \varpi_{j - 1}^{\otimes k} = \sum_C z_C$. \emph{Claim:} every
 test $t$ of the image $L^j(A_{\mathrm{pr}})$ under $j$ applications of
 the count lift $L$ has $t \circ z_C \ne \zs$ for at most one $C$. At
-depth~$0$ the tests $c \cdot \nu_i$ read only $z_i$. At depth $j \ge 1$, let
+depth~$0$ the tests $c \cdot \nu^{(i)}$ read only $\varpi^{(i)}$. At depth $j \ge 1$, let
 $t \circ z_C \ne \zs \ne t \circ z_{C'}$ with $C \ne C'$, and let $C_0$
 have the multiplicities $\mu \ne \mu'$ among the children of $C$ and of
 $C'$. Let $r \colon D_{\mathbb{N}} \to B_{j - 1}$ have $r \circ e_1 :=
@@ -1942,17 +1951,17 @@ $s$. As $h$ is a map, $x_w \circ h$ is a test of
 $L^d(A_{\mathrm{pr}})$, with the total $x_w \circ \varpi^{\otimes m} = c \ne
 \zs$; as $\varpi_d = \sum_C z_C$ and weights are nonnegative, it reads exactly
 one shape $C(w)$. Now $\varpi_d = \sum_T J_T \circ \varpi^{\otimes |T|}$, and
-$J_T \circ \bigotimes_l \varpi_{\kappa(l)}$ is a part of $z_C$ for the shape $C$
+$J_T \circ \bigotimes_l \varpi^{(\kappa(l))}$ is a part of $z_C$ for the shape $C$
 of $(T, \kappa)$. A configuration $K$ of $h \circ J_T$ is \emph{read in
 $(T, \kappa)$ by $w$}, that is, gives $x_w \circ h \circ J_T \circ
-\bigotimes_l \varpi_{\kappa(l)}$ a positive weight, exactly when $\kappa(l) =
+\bigotimes_l \varpi^{(\kappa(l))}$ a positive weight, exactly when $\kappa(l) =
 w_{\beta(l)}$ for every leaf with $n_l \ge 1$, and $\kappa(l) =
 w_{\beta(l)} = 0$ for every leaf with $n_l = 0$. With $w = (1, \dots, m)$,
 every $K$ with all $r_s \ge 1$ is read in $(T, \beta)$; such $K$ occur, as
 $S \circ P_m = P_m$; so all these $(T, \beta)$ have one shape $H$, whose
 leaves carry the labels $1, \dots, m$, once each. For $Z \subseteq \{1,
 \dots, m\}$, let $w^Z_s := 0$ for $s \in Z$ and $w^Z_s := s$ otherwise.
-As $\varpi_0$ and $\nu_0$ have every size, an $H$-configuration with all $r_s \ge
+As $\varpi^{(0)}$ and $\nu^{(0)}$ have every size, an $H$-configuration with all $r_s \ge
 1$ is read by $w^Z$ in the labelling with $0$ on $\beta^{-1}(Z)$, so
 $C(w^Z) = H[Z]$, the shape $H$ with the labels in $Z$ replaced by $0$;
 and every configuration $K$ of every $h \circ J_{T'}$ whose empty outputs
@@ -1973,16 +1982,20 @@ elements of $G$: every configuration of $B$ with the output sizes $(r_s)$
 is $K_g := \prod_l w_{l, \sigma g(l)}^{r_{\sigma g(l)}}$ for some $g \in
 G$. Both $B$ and $\sigma \circ P_G$ are invariant under $G$ and, at the
 output sizes $(r_s)$, supported on the orbit $\{K_g : g \in G\}$, so
-they are $\beta \, Y$ and $\gamma \, Y$ for the sum $Y$ of the orbit. As
+they are $\beta' \, Y$ and $\gamma' \, Y$ for the sum $Y$ of the orbit. As
 $B \circ P_m = P_m = \sigma \circ P_G \circ P_m$, composition with $P_m$
 keeps the output sizes, $Y \circ P_m$ is nonzero with finite weights, and
-$B \le o \, m! \, P_m$ has finite weights, $\beta = \gamma$. So $B =
+$B \le o \, m! \, P_m$ has finite weights, $\beta' = \gamma'$. So $B =
 \sigma \circ P_G$, and $h = \sum_{T'} h \circ J_{T'} \circ Q_{T'} = o \, h
 \circ J_T \circ Q_T = \sigma \circ P_G \circ Q_T = \sigma \circ Q_T$, the
 series of a cut-free proof (Lemma~\ref{cfg:lem-tensor-proofs}). The
 converse is Theorem~\ref{cfg:thm-sound}(1). \qed
 
-\emph{Proof of Proposition~\ref{cfg:prop-no-points}.} For a series $u$
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-no-points}}\label{cfg:app-no-points}
+% ---------------------------------------------------------------------------
+
+For a series $u$
 on $\{\sy a\}$, let $A_u := (A, \eqto{u}, \false)$; its images under
 lifts have the single points $u_d$ (Proposition~\ref{cfg:prop-rigid}(2)),
 and the points of a tensor are the products of points. (1) A uniform
@@ -1994,7 +2007,7 @@ argument applies to $\alpha \vdash {!!\alpha}$, and to $\alpha \vdash
 $f$ of ${!(\alpha \tp \beta)} \vdash {!\alpha} \tp {!\beta}$ has $f \circ
 (u \otimes v)^! = u^! \otimes v^!$, and $2u \otimes v = u \otimes 2v$
 would give $(2u)^! \otimes v^! = u^! \otimes (2v)^!$, which $\der \otimes
-\weak$ sends to $2u$ and to $u$, distinct for $u \ne \zs$. The types $(A, \false, \false)$ and
+\weak$ sends to $2u$ and to $u$, distinct for $u = [\sy a^+(\nil)]$. The types $(A, \false, \false)$ and
 their images have no point, which disposes of ${\vdash} \alpha$, ${\vdash}
 {!\alpha}$ and ${\vdash} {!!\alpha}$. The series of a proof would be a
 uniform point (Theorem~\ref{cfg:thm-sound}(1)). (2) $\dig = \mathrm{id}^\sharp$
@@ -2014,10 +2027,10 @@ and $\alpha$, so no axiom; and cut elimination \cite{Girard1987} leaves
 no other proof. \qed
 
 % ---------------------------------------------------------------------------
-\subsubsection{Proofs for Subsection~\ref{cfg:all-lifts}}\label{cfg:app-four-lifts}
+\subsubsection{Trees of a uniform point}\label{cfg:app-four-lifts}
 % ---------------------------------------------------------------------------
 
-\emph{Trees of a uniform point.} By induction on the depth, $Q_T \circ
+By induction on the depth, $Q_T \circ
 J_{T'} = \zs$ unless $T$ and $T'$ have the same shape, and $Q_T \circ J_T
 \ne \zs$: $Q_k \circ J_{k'} = \zs$ for $k \ne k'$, $Q_k \circ J_k = P_k$,
 and a tensor of nonzero morphisms with nonnegative weights is not $\zs$.
@@ -2029,8 +2042,9 @@ of ${!\alpha} \vdash \alpha^{\otimes m}$ for every lift, so $Q_m \circ
 h$ is one of ${!^d\alpha} \vdash \alpha^{\otimes m}$ for the count lift,
 and Theorem~\ref{cfg:thm-count-depth}(2) applies. At degree~$0$, $g :=
 \weak \circ h$ has $g \circ u_d = \emptyconf$; by
-Lemma~\ref{cfg:lem-wires} with $m = 0$, only trees $T$ without leaves have
-$g \circ J_T = \beta_T \emptyconf \ne \zs$, with $\sum_T \beta_T = 1$. As
+Lemma~\ref{cfg:lem-wires} with $m = 0$, $g \circ J_T = \zs$ for every tree
+$T$ with leaves, and $g \circ J_T = \beta_T \emptyconf$ for the trees $T$
+without leaves, with $\sum_T \beta_T = 1$. As
 $c \cdot \weak$ is a test of the image $L(A_{\mathrm{pr}})$ of the probe
 of Appendix~\ref{cfg:app-count-depth} under the count lift $L$, and $h$
 is a map, $c \cdot g$ is a test of $L^d(A_{\mathrm{pr}})$, with the total
@@ -2039,7 +2053,11 @@ $c$; by the claim there, it reads one shape $C_0$, and $c \cdot g \circ z_{C_0} 
 Q_T = Q_{T_0}$ for a tree $T_0$ of shape $C_0$, as the reorderings of a
 tree without leaves leave $Q_T$ unchanged.
 
-\emph{Proof of Lemma~\ref{cfg:lem-promotion-proofs}.} In a cut-free proof
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-promotion-proofs}}\label{cfg:app-promotion-proofs}
+% ---------------------------------------------------------------------------
+
+In a cut-free proof
 of ${!^d\alpha} \vdash {!\alpha}$ with atomic axioms, the right ${!\alpha}$
 comes from a promotion, of a premise ${!^{j_1}\alpha}, \dots,
 {!^{j_k}\alpha} \vdash \alpha$ with all $j_i \ge 1$; below it, the
@@ -2067,17 +2085,21 @@ root: at each node $v$, derelict the hypotheses built for its children in
 $S$ and contract them and the promoted hypothesis of $v$, if there is
 one; weaken one in if there is none. \qed
 
-\emph{Proof of Theorem~\ref{cfg:thm-four-lifts}.} (4) implies (5), (5)
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-four-lifts}}\label{cfg:app-thm-four-lifts}
+% ---------------------------------------------------------------------------
+
+(4) implies (5), (5)
 implies (1) by Theorem~\ref{cfg:thm-sound}(1), and (1) implies (2). (3)
 and (4) are equivalent by Lemma~\ref{cfg:lem-promotion-proofs}, as in the
 text, since a cut-free proof has the series of one with atomic axioms:
 the only other axiom, on ${!\alpha}$, has the series $\mathrm{id} =
 \der^\sharp$ of a dereliction and a promotion, by~(C6). With mix, (5) implies the last condition, which implies (1) by
 Theorem~\ref{cfg:thm-sound}(3). It remains to show that (2) implies (3).
-Let $c := \lambda\emptyconf$, and let $\varpi_0$ and $\nu_0$ be as in
-Appendix~\ref{cfg:app-count-depth}, with $\nu_0 \circ \varpi_0 = \emptyconf$,
-and $A_c := (A, \eqto{\varpi_0}, X)$ with $X$ satisfied by $c \cdot \nu_0$ only;
-let $L_n := \nu_0^{\otimes n} \circ Q_n \colon {!A} \to I$, and, for
+Let $c := \lambda\emptyconf$, and let $\varpi^{(0)}$ and $\nu^{(0)}$ be as in
+Appendix~\ref{cfg:app-count-depth}, with $\nu^{(0)} \circ \varpi^{(0)} = \emptyconf$,
+and $A_c := (A, \eqto{\varpi^{(0)}}, X)$ with $X$ satisfied by $c \cdot \nu^{(0)}$ only;
+let $L_n := (\nu^{(0)})^{\otimes n} \circ Q_n \colon {!A} \to I$, and, for
 morphisms $\varphi, \psi$ out of a comonoid $D$, $\varphi \cdot \psi :=
 (\varphi \otimes \psi) \circ \delta$, with powers $\varphi^n$, as in
 Subsection~\ref{cfg:counts}. By the count lift, $Q_m \circ h =
@@ -2089,15 +2111,15 @@ family $r \colon D \to {!A}$, by~(C1),
   \cdots (L_{n_k} \circ r).
 \end{leftdisplay}
 For an admissible family $a$ into $A_c$ of a comparison lift of grades,
-$c \cdot \nu_0 \circ a$ is accepted with the total $c$, and $\nu_0 \circ a$
+$c \cdot \nu^{(0)} \circ a$ is accepted with the total $c$, and $\nu^{(0)} \circ a$
 has the total $\emptyconf$ and the same support, as nonzero scalars have
 no zero divisors. The scalar $c$ is finite, so $c \cdot x = c \cdot y$
 for reals $x, y$ only if $x = y$, and $c \cdot \sigma \in \mathbb{N} c$
 only if $\sigma \in \mathbb{N}\emptyconf$.
 
-\emph{Capped.} Let $a := \varpi_0 \circ p_1$, with $p_1$ the projection on the
+\emph{Capped.} Let $a := \varpi^{(0)} \circ p_1$, with $p_1$ the projection on the
 grade $1$; it is admissible into $A_c$, and $a^\sharp \circ e_g = \sum_n
-J_n \circ \varpi_0^{\otimes n}$ over the $n$ with $\min(2, n) = g$. Each test
+J_n \circ (\varpi^{(0)})^{\otimes n}$ over the $n$ with $\min(2, n) = g$. Each test
 of ${!A_c}$ reads $a^\sharp$ in one grade, hence reads one of these three
 groups at most; so for every $\sigma \colon \{0, 1, 2\} \to \{0, 1, 2\}$
 the family $r_\sigma$ that puts the group $g$ in the grade $\sigma(g)$ is
@@ -2105,7 +2127,7 @@ admissible into ${!A_c}$, and $L_n \circ r_\sigma = p_{\sigma(\min(2,
 n))}$. By~($\ast$), $L_m \circ h \circ r_\sigma^\sharp = p_{g_\sigma(m)}$
 with $g_\sigma(m) := \min(2, \sum_i \sigma(\min(2, n_i)))$. For $m \ge
 2$, $c \cdot \frac12 (L_2 + L_m)$ is a test of ${!A_c}$: an admissible
-$a'$ has $\nu_0 \circ a' = p_g$ for one $g$, and $L_n \circ a'^\sharp =
+$a'$ has $\nu^{(0)} \circ a' = p_g$ for one $g$, and $L_n \circ a'^\sharp =
 p_{\min(2, ng)}$, the same grade for $n = 2$ and $n = m$. So $g_\sigma(2) =
 g_\sigma(m)$. With $\sigma$ counting the lists with one leaf, and then
 those with at least two, $T_2$ has either two lists with one leaf or one
@@ -2113,11 +2135,11 @@ with two, and accordingly, for every $m \ge 1$, $T_m = ((\bullet)^m,
 ()^{k_m - m})$ (\emph{separate}) for all $m$, or $T_m = ((\bullet^m),
 ()^{k_m - 1})$ (\emph{common}) for all $m$; and $T_0 = (()^{k_0})$.
 
-\emph{Tangent.} Let $q$ send $\eta$ and $\xi$ to $\varpi_0^!$; every test
+\emph{Tangent.} Let $q$ send $\eta$ and $\xi$ to $(\varpi^{(0)})^!$; every test
 reads it as $(s, s)$, so it is admissible into ${!A_c}$, and $L_n \circ q
 = (\emptyconf, \emptyconf)$; by~($\ast$), as $\delta \circ \xi = \xi
 \otimes \eta + \eta \otimes \xi$, $L_m \circ h \circ q^\sharp =
-(\emptyconf, k_m \emptyconf)$. An admissible $a'$ into $A_c$ has $\nu_0
+(\emptyconf, k_m \emptyconf)$. An admissible $a'$ into $A_c$ has $\nu^{(0)}
 \circ a' = (\emptyconf, j\emptyconf)$, $j \in \mathbb{N}$, and $L_n \circ
 a'^\sharp = (\emptyconf, nj\emptyconf)$, so $c \cdot (t L_{m - 1} + (1 -
 2t) L_m + t L_{m + 1})$ is a test for $m \ge 1$ and $0 \le t \le \frac12$.
@@ -2126,10 +2148,10 @@ $t$, and $k_m = a + bm$ with $a, b \in \mathbb{N}$; $b \ge 1$ in the
 separate case.
 
 \emph{Six grades.} Let $r$ put $J_0$ in the grade $(1, 0)$ and $\sum_{n \ge
-1} J_n \circ \varpi_0^{\otimes n}$ in the grade $(0, 1)$; the origin is
+1} J_n \circ (\varpi^{(0)})^{\otimes n}$ in the grade $(0, 1)$; the origin is
 missing from every reading, so it is admissible into ${!A_c}$, with $L_0
 \circ r = p_{(1, 0)}$ and $L_n \circ r = p_{(0, 1)}$ for $n \ge 1$. For an
-admissible $a'$ with support $S'$ of $\nu_0 \circ a'$, $c \cdot \frac12 (L_0
+admissible $a'$ with support $S'$ of $\nu^{(0)} \circ a'$, $c \cdot \frac12 (L_0
 + L_2) \circ a'^\sharp$ has the support $\{(0, 0)\} \cup (S' + S')$,
 which has a second coordinate $2$ as soon as $S'$ has a positive one; so
 $c \cdot \frac12 (L_0 + L_2)$ is a test. In the common case with $a = 0$,
@@ -2140,7 +2162,11 @@ common case.
 So $h = \sum_m J_m \circ Q_{T_m}$ is $P_{b - 1, a}$ in the separate case
 and $Q_{b, a - 1}$ in the common case. \qed
 
-\emph{Proof of Theorem~\ref{cfg:thm-one-lift}.} For a test comonoid
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-one-lift}}\label{cfg:app-one-lift}
+% ---------------------------------------------------------------------------
+
+For a test comonoid
 $\mathbf D$ with $H = \{\eta\}$ and an accepted $c$, $\mathbf D^{[c]}$ is
 a test comonoid:
 (T1) holds as $(s \cdot \omega) \circ \eta = s$; in (T2), the
@@ -2156,14 +2182,14 @@ are among those under the comparison lift of $\mathbf D_X^{[c_X]}$, for
 each rule $X$, and a uniform point of a
 sequent ${!^d\alpha} \vdash \alpha^{\otimes m}$ for $L_M$ is one for each
 of these. The proof of Theorem~\ref{cfg:thm-count-depth}(2), and that of the
-degree~$0$ above, use only tests of the total $c$, and only that these
+degree~$0$ in Appendix~\ref{cfg:app-four-lifts}, use only tests of the total $c$, and only that these
 read a family in one grade; so, with $c := c_{\mathbb{N}}$, they apply to
 $\mathbf D_{\mathbb{N}}^{[c_{\mathbb{N}}]}$, which gives the statement on
 ${!^d\alpha} \vdash \alpha$ with Lemma~\ref{cfg:lem-tensor-proofs}, and
 the trees $T_m$ above, at every degree. For ${!!\alpha} \vdash
 {!\alpha}$, run the proof of Theorem~\ref{cfg:thm-four-lifts} with the
 probe $A_{c_X}$ for the rule $X$. A test $t$ of $L_M(A_{c_X})$ with $t
-\circ \varpi_0^! = c_X$ passes every rule $Y \ne X$ at once, as its readings
+\circ (\varpi^{(0)})^! = c_X$ passes every rule $Y \ne X$ at once, as its readings
 have the total $c_X \ne c_Y$, and passes the rule $X$ at $c_X$ exactly
 when it is a test of the comparison lift of $\mathbf D_X$; so the tests
 used above are tests of $L_M(A_{c_X})$, the families used are admissible
@@ -2172,7 +2198,11 @@ with the total $c_X$, satisfies the rule $X$. The tangent step uses only
 that $c_{\mathrm{tan}}$ is finite. The scalars listed in the text are
 accepted and pairwise distinct (Table~\ref{copying:table-foci}). \qed
 
-\emph{Proof of Theorem~\ref{cfg:thm-single-lifts}.} The series of a proof
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-single-lifts}}\label{cfg:app-single-lifts}
+% ---------------------------------------------------------------------------
+
+The series of a proof
 does not depend on the focus (Theorem~\ref{cfg:thm-sound}(1)); so by
 Theorem~\ref{cfg:thm-four-lifts} at $\widetilde{\Fe}$ it is a $P_{i,j}$ or
 a $Q_{i,j}$, and by Theorem~\ref{cfg:thm-count-depth}, that of a proof of
@@ -2231,7 +2261,11 @@ every accepted $s$, and $b$ is a map to the unit. So $\frac12 (P_{0,0} +
 P_{0,2}) = (P_{0,0} \otimes b) \circ \dup$ is a map, and $\weak \circ
 \frac12 (P_{0,0} + P_{0,2}) = \frac12 (\weak + w^2)$ is no $w^a$. \qed
 
-\emph{Proof of Theorem~\ref{cfg:thm-deeper}.} Let $c := \lambda\emptyconf$,
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-deeper}}\label{cfg:app-deeper}
+% ---------------------------------------------------------------------------
+
+Let $c := \lambda\emptyconf$,
 and write $W_q := w^q = Q_{E_q}$ and $\rho := Q_\ell = \der^{(2)}$. For a family
 $R \colon D \to {!!A}$ and $\theta_q := W_q \circ R$, by~(C1),
 \begin{leftdisplay}
@@ -2308,9 +2342,9 @@ capped lift $3 \equiv 4 \equiv 5$, so $\theta_3 \cdot \theta_5 = \theta_4
 8b)\emptyconf)$ by (T); so in both lifts $H_0 \circ R^\sharp = F \circ
 R^\sharp$, by~($\ast\ast$), for the proof $F$ with $S = (E_4, E_4)$. (X)
 applies with $q \in \{3, 4, 5\}$. A template for the trees of $H_0$ has
-$S = T_0 = (E_4, E_4)$, whose root has two children with four children
-each; $S[1 \cdot C]$ keeps them, while the root of $T_1 = (\ell, E_3,
-E_5)$ has one.
+$S = T_0 = (E_4, E_4)$, whose root has two children with at least four
+children each; $S[1 \cdot C]$ keeps them, while the root of $T_1 = (\ell,
+E_3, E_5)$ has only one such child, $E_5$.
 
 (2) Let $K := \{m : t \circ J_m \circ u^{\otimes m} \ne \zs\}$. For a
 lift of single grades on $G$, the families $u \circ p_g$, $g \in G$, are
@@ -2347,12 +2381,12 @@ proof.
 lift, take the family $r_\sigma$ of the proof of
 Theorem~\ref{cfg:thm-four-lifts} with $\sigma(0) = 1$ and $\sigma(1) =
 \sigma(2) = 0$, so that $r_\sigma \circ e_1 = J_0$ and $r_\sigma \circ
-e_0 = \sum_{n \ge 1} J_n \circ \varpi_0^{\otimes n}$, and let $R$ put the
+e_0 = \sum_{n \ge 1} J_n \circ (\varpi^{(0)})^{\otimes n}$, and let $R$ put the
 grades $0$ and $1$ of $r_\sigma^\sharp$ in the grade $0$ and its grade
 $2$ in the grade $1$; $R$ is admissible into ${!!A_c}$, as every test
 reads $r_\sigma^\sharp$ in one grade. As $\rho \circ r_\sigma^\sharp =
-\der \circ r_\sigma = \varpi_0 \circ p_0$ and $w \circ r_\sigma^\sharp =
-\weak \circ r_\sigma = p_1$, by~(C1), $\nu_0 \circ \rho \circ R = p_0$,
+\der \circ r_\sigma = \varpi^{(0)} \circ p_0$ and $w \circ r_\sigma^\sharp =
+\weak \circ r_\sigma = p_1$, by~(C1), $\nu^{(0)} \circ \rho \circ R = p_0$,
 and $\theta_q$ lies in the grade $1$ exactly when $q \ge 2$.
 By~($\ast\ast$), $L_2 \circ f_3 \circ R^\sharp$ and $L_3 \circ f_3 \circ
 R^\sharp$, for the trees $(\ell^2, E_1, E_1)$ and $(\ell^3, E_1, E_2)$,
@@ -2384,8 +2418,10 @@ to the unit, by transfer (Lemma~\ref{cfg:lem-closure-kinds}(1)); and
 $\der^{(2)} \cdot g = (\der^{(2)} \otimes g) \circ \dup$ and $\sum_k
 \lambda_k P_{0,k} = (P_{0,0} \otimes g) \circ \dup$ are maps, as
 $\der^{(2)}$ and $P_{0,0}$ are the series of proofs. Conversely, let $u :=
-[\sy a^+(\nil)]$ and $A := \ival{\eqto{u}}{\eqto{u}}$, a \tgt\ type. Its
-tests include $s \cdot [\sy a^-(\nil)]$ for every accepted $s$, and
+[\sy a^+(\nil)]$ and $A := \ival{\cl(\eqto{u})}{\cl(\eqto{u})}$, a \tgt\
+type with the point $u$. Its tests, those of $\pol(\eqto{u})$
+(Lemma~\ref{lem:polars}(2)), include $s \cdot [\sy a^-(\nil)]$ for every
+accepted $s$, and
 $u_2$ is a point of ${!!A}$, as lifts make promotions of points points.
 A uniform point $\der^{(2)} \cdot g$ sends $u_2$ to $(\sum_k \lambda_k)
 u$, which passes these tests only if $(\sum_k \lambda_k) \cdot s$ is
@@ -2513,10 +2549,10 @@ $s_1 + s_2 = \emptyconf$; as weights are nonnegative, $s_1$ and $s_2$ are
 then multiples of $\emptyconf$, whose coefficients add up to $1$. \qed
 
 % ---------------------------------------------------------------------------
-\subsubsection{Proofs for Subsection~\ref{cfg:additives}}\label{cfg:app-gustave}
+\subsubsection{Proof of Lemma~\ref{cfg:lem-mall-cut}}\label{cfg:app-mall-cut}
 % ---------------------------------------------------------------------------
 
-\emph{Proof of Lemma~\ref{cfg:lem-mall-cut}.} In a compact closed category
+In a compact closed category
 $X \otimes -$ has a right adjoint, $X^* \otimes -$, so it preserves the
 zero object and binary coproducts, hence biproducts; so composition and
 the tensor are additive in each argument, and $\zs$ absorbs both. The
@@ -2554,19 +2590,23 @@ factor; this is the series of the reduced proof, in which the other
 premise is used once in each branch. Past a rule for a summand, the
 injection commutes with the cut in the same way.
 
-\emph{Multiplicative steps.} An axiom on $C$ has the series of the unit of
-the duality on the object of $C$, read through $\theta_C^{-1}$, and a cut
-with it gives the other premise by the zig-zag equations. A cut of a
+\emph{Multiplicative steps.} An axiom on $C$ has the series of
+Definition~\ref{cfg:def-mall-series}, the unit of the duality read
+through $\theta_C^{-1}$, and a cut with it gives the other premise by the
+zig-zag equations. A cut of a
 tensor against a par is two cuts, by the coherence of the counit with the
-tensor, as $\theta$ respects it; the multiplicative units are unit
-coherences; commutations past the multiplicative rules and the exchange
+tensor, as $\theta$ respects it; commutations past the multiplicative rules and the exchange
 are functoriality and interchange, and a cut past a cut is associativity.
 
 So every step of cut elimination keeps the series, and cut elimination
 terminates \cite{Girard1987}, with a cut-free proof of the same sequent.
 \qed
 
-\emph{Proof of Theorem~\ref{cfg:thm-gustave}.} (1) Unfolding
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-gustave}}\label{cfg:app-gustave}
+% ---------------------------------------------------------------------------
+
+(1) Unfolding
 Definition~\ref{cfg:def-types} twice, a series on the object of the
 sequent is a point of it exactly when, for any two of $F_1$, $F_2$ and
 $F_3$, its contraction with a test of each is a point of the third. By
@@ -2587,8 +2627,8 @@ a test or a point from one leaf to the other.
 
 The following table lists, for each output formula and each pair of
 sides of the $\with$ tests of the other two formulas, taken in the order
-of their indices, the linkings that remain and the contraction. The tests of $F_1$ are $a \circ \pi_1 + t_1 \circ \pi_2$, of
-$F_2$ are $b \circ \pi_1 + x_2 \circ \pi_2$, and of $F_3$ are $c \circ
+of their indices, the linkings that remain and the contraction. The tests of $F_1$ are $z_1 \circ \pi_1 + t_1 \circ \pi_2$, of
+$F_2$ are $z_2 \circ \pi_1 + x_2 \circ \pi_2$, and of $F_3$ are $z_3 \circ
 \pi_1 + y_3 \circ \pi_2$, with $t_1$ a test of $\gamma$, $x_2$ of
 $\alpha$ and $y_3$ of $\beta$; a side names the argument that the
 one-sided test reads, with a test $x_i$ of $\alpha$, $y_i$ of $\beta$, or
