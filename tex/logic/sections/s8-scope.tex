@@ -175,8 +175,21 @@ mix nets at every focus that accepts sums,
 Theorem~\ref{thm:later}, the direction of its part~(1) from mix nets,
 Lemma~\ref{proofs:lem:rec-count}, its parts~(1) and~(2) and
 part of~(3), and Lemma~\ref{proofs:lem:rec-blocks}, its parts~(1)
-and~(2). The other results are
-proved by hand only, and the computed checks of
+and~(2). Lean also proves the abstract theorem behind
+Theorem~\ref{proofs:thm:every-formula}, as a conditional statement: over
+every model of the rules of execution in one set of symbols, at every
+focus, and for interpretations by \tgt\ types in which the tests of a leaf
+$\alpha^*$ are points of~$\alpha$, its parts~(1) to~(3) follow from a
+shift system and from three hypotheses, on shapes, traps and registers;
+the trap of the proof of Lemma~\ref{proofs:lem:shape} is proved for every
+shift system. The series at~$1$ in one set of symbols are such a model,
+and at the foci of part~(3) Lean proves that they carry a shift system and
+that there the third class is the condition that the abstract theorem
+puts in its place. The instance is not in Lean: that the interpretations
+of the model are the \tgt\ types of~$\Prog$, and the three hypotheses at
+the foci, which Lemmas~\ref{proofs:lem:registers}
+and~\ref{proofs:lem:shape} prove by hand; nor is part~(4). The other
+results are proved by hand only, and the computed checks of
 Appendix~\ref{app:checks} test some of them on examples.
 % status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
 % Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and
@@ -186,7 +199,9 @@ Appendix~\ref{app:checks} test some of them on examples.
 % Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols,
 % Contraction.AtOne.CalculusProg.homEquiv and
 % Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and eight
-% results of Section 5, with the Lean names that their own statuses give
+% results of Section 5, with the Lean names that their own statuses give;
+% and the abstract theorem behind Theorem 5.84, with the Lean names that
+% the status of Theorem 5.84 gives
 
 % ---------------------------------------------------------------------------
 \subsection{Related work}\label{sec:related}
