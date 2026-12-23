@@ -224,12 +224,22 @@ groupoid weight. Neither the counts nor the weights determine the other.
 \leavevmode
 \begin{enumerate}
 \item The counts do not determine the weights, even on executions of plain
-  programmes. Let $E_k := [\sy e^+, \dots, \sy e^+]$, with $k$ expressions.
-  On $\sy b$, the plain programmes $[\sy b^+, \sy b^-, \sy e^+]$ and
-  $\sum_{k \ge 1} E_k$ have the same counts: each execution has exactly one
-  class over the residual $E_k$, labelled by itself, for each $k \ge 1$, and
-  no other class. The groupoid weight of that class is $1/k$ in the first
-  and $1$ in the second.
+  programmes. Let $E_k := [\sy e^+, \dots, \sy e^+]$, with $k$ expressions,
+  and let $P$ be the plain programme with, for each $k \ge 1$, the $k$
+  clauses
+  \begin{leftdisplay}
+    [\sy e^+, \sy b_{k,1}^+], \quad [\sy b_{k,1}^-, \sy e^+, \sy b_{k,2}^+],
+    \quad \dots, \quad [\sy b_{k,k-1}^-, \sy e^+],
+  \end{leftdisplay}
+  the one clause $[\sy e^+]$ when $k = 1$; the symbols $\sy b_{k,i}$, for
+  $k \ge 2$ and $1 \le i < k$, are distinct from each other and from
+  $\sy b$ and $\sy e$, so that $P$ uses infinitely many symbols. On the
+  set $B$ of $\sy b$ and the $\sy b_{k,i}$, the plain programmes
+  $[\sy b^+, \sy b^-, \sy e^+]$ and $P$ have the same counts, refined by
+  degree: each execution has exactly one class over the residual $E_k$,
+  labelled by itself, for each $k \ge 1$, of degree $k$, and no other
+  class. The groupoid weight of that class is $1/k$ in the first and $1$ in
+  the second.
 \item The weight over a residual does not determine the count over it. For
   the plain programme
   $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d]$,
@@ -246,7 +256,9 @@ Part~(1) is the computation of Example~\ref{ex:abstract-group}, with the
 clause $[\sy b^+, \sy b^-, \sy e^+]$ in place of $[\sy c^+, \sy c^-]$: the
 classes are the cycles $\delta_k$ of Example~\ref{ex:symmetry}, each with
 the $k$ rotations as automorphisms, which permute the positions of its
-residual $E_k$ cyclically. Part~(2) is a calculation. Both are made in
+residual $E_k$ cyclically. Those of $P$ are paths through the $k$ clauses
+of one $k$, in order, with trivial groups. Part~(2) is a calculation. Both
+are made in
 Appendix~\ref{context:app-hierarchy}. In (2) the weights over
 $[\sy a, \sy d]$ agree, at $1$, and the counts do not; with the groups
 kept, $(X_{\sy b})_{\sy e}$ has one class over $[\sy a, \sy d]$, as
@@ -392,6 +404,9 @@ In the setting above:
   $\#((Y^\flat + W)_B) = \#((X + W)_{A \cup B})$ exactly when $q$ is
   injective over every $K$ for which $\Dir(K)$ is finite; at such a $K$
   where $q$ is not injective, $\St(K)$ has more elements than $\Dir(K)$.
+  Likewise, as $q$ keeps degrees, the two have the same counts, refined by
+  degree, exactly when $q$ is injective over every $K$ and every degree $n$
+  for which $\Dir(K)$ has finitely many classes of degree $n$.
 \item \emph{Rigidity.} $\rigpub{A}{B}$ holds for $X$ exactly when $q$ is
   injective for every $W$ free of $A$, and plain programmes $W$ free of $A$
   suffice to detect its failure. If the groups of $X$ are trivial, it holds
@@ -411,8 +426,8 @@ No finiteness is assumed for (1).
 % EnrichedObject.rigidPub_of_isTree, EnrichedObject.rigidPub_of_finiteClasses,
 % at main 8438f77d; by hand: the general case, including clauses with groups
 % and requirements that are not presented, the counts from injectivity over
-% the residuals with finitely many direct classes, and the necessity of
-% rigid_pub(A, B), proof in the paper
+% the residuals with finitely many direct classes, summed over degrees and
+% degree by degree, and the necessity of rigid_pub(A, B), proof in the paper
 
 The proof (Appendix~\ref{context:app-forgetting}) rests on one
 factorisation. An isomorphism $(\phi, g)$ over $Y + W$ between two
@@ -1672,7 +1687,8 @@ be a programme and $B$ a set of symbols.
 \begin{enumerate}
 \item $\Res((X + W)_B) = \Res((X' + W)_B)$.
 \item If $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
-  $\Aut_{\Rc}(L)$, then $(X + W)_B$ and $(X' + W)_B$ have the same counts.
+  $\Aut_{\Rc}(L)$, then $(X + W)_B$ and $(X' + W)_B$ have the same counts,
+  refined by degree.
 \item If $w / |G| = w' / |G'|$, then $(X + W)_B$ and $(X' + W)_B$ have the
   same weights. Under the hypothesis of (2), with both actions faithful,
   this condition is $w = w'$.
@@ -2626,8 +2642,8 @@ where
 \end{leftdisplay}
 Executing on no symbol changes nothing, and no two labels are
 complementary, so $Z^* \simeq Z \simeq X$ and $V^* \simeq V \simeq Y$; the
-groups are trivial, the totals finite, and the hypotheses of (4) other than
-the condition on labels hold. That condition fails in $Y$ alone: the two
+groups are trivial, and the hypotheses of (4) other than the condition on
+labels hold. That condition fails in $Y$ alone: the two
 positions of $L_2$ carry one value under two labels that are not variants.
 Beside a programme $W$, all the labels of $X$ and of $Y$ lie in
 $\selr := \Req(X) \cup \Req(W)$, as they are complementary to
@@ -2755,8 +2771,9 @@ refined by degree: $\approx$ is the equality of the characters and of the
 weight series with labels forgotten. On one clause with interchangeable positions,
 Theorem~\ref{thm:wheels} says exactly what the counts see. Under structural
 maximality, Theorem~\ref{context:thm-sm-counts} says what the counts see,
-under its hypotheses: the set $Q_X$, and the totals of the linked closure
-at the sets of positions that contexts can make required. On ground plain
+under its hypotheses: the set $Q_X$, and the characters of the linked
+closure, degree by degree, at the sets of positions that contexts can make
+required. On ground plain
 programmes with finitely many clauses in which every private literal has
 exactly one partner, given enough symbols outside $H$, the weights in one
 plain context determine the residual programme up to its requirement
@@ -2790,8 +2807,9 @@ counts over each residual & the character $\chi_{X_A}$, and the
   valuation: the weights, the kernels of the actions, and the framed
   images beyond the sum of their permutation characters; observation: the
   labels, exactly, under completeness with literal values; under
-  structural maximality, all but $Q_X$ and the totals of the linked
-  closure, in the scopes of Theorem~\ref{context:thm-sm-counts}(2), (4) &
+  structural maximality, all but $Q_X$ and the characters of the linked
+  closure at the sets of positions that contexts can make required, in the
+  scopes of Theorem~\ref{context:thm-sm-counts}(2), (4) &
   Corollary~\ref{cor:factoring}, Theorems~\ref{thm:full-counts}
   and~\ref{context:thm-sm-counts} \\
  & or the groups, with their action on positions: $X_A$ & &
