@@ -586,3 +586,9 @@ label = "ex:matrix-moments"
 
 [ALG-161]
 label = "prop:tensor-faces"
+
+[ALG-221]
+label = "prop:contraction-iterated-free"
+
+[ALG-222]
+label = "cor:contraction-normal-ci"
