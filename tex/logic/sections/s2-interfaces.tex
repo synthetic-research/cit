@@ -108,7 +108,7 @@ variables.
 \end{fact}
 % status: (1) cited, (2) by hand, proof in the paper; also Lean
 % Contraction.exists_tidy_principal (1) and Contraction.tidy_unique (2),
-% at main 8438f77d
+% at main 01d262a2
 
 Part~(1) holds because the unification algorithm introduces no variable
 \cite{Robinson1965,BaaderSnyder2001}. For~(2), each of $\theta$ and
@@ -194,7 +194,7 @@ instances. So $|\Aut\Gamma|$ is at most the number of instances that
 $\Gamma$ has of any index that occurs in it.
 \end{lemma}
 % status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq,
-% Contraction.Interaction.autCard_le, at main 8438f77d
+% Contraction.Interaction.autCard_le, at main 01d262a2
 
 The first sentence is Lemma ``Free action'' of \compI: an automorphism that
 fixes an instance fixes the links at it, hence their other ends, and so,
@@ -287,7 +287,10 @@ weight $\sigma(E)$ and the degree $1$.
 
 A sum of terms in $[0, \infty]$ always has a value, so the execution at
 $1$ needs no condition on the number of classes. From now on a series is
-a series at $1$, unless it is called graded. Three rules govern execution,
+a series at $1$, unless it is called graded. A \emph{number} is an
+element of $[0, \infty)$, unless another range is given, as for the
+factors above; weights and their sums lie in $[0, \infty]$, and the
+number of elements of a set may be infinite. Three rules govern execution,
 and the rest of the paper computes with them.
 
 \begin{lemma}[Three rules]\label{interfaces:rules}\label{lem:at-one}
@@ -319,9 +322,11 @@ sets of symbols.
 % Contraction.AtOne.Programme.Presents.execution_eq, (X2)
 % Contraction.AtOne.Series.execution_empty and
 % Contraction.AtOne.Series.execution_staging, and (X3)
-% Contraction.AtOne.Series.execution_independent, at main d26d58cd; by hand:
-% in (X1), that execution commutes with taking values at 1, proof in the
-% paper; the graded rules are cited from [II]: Correspondence, Presentation
+% Contraction.AtOne.Series.execution_independent; for the sorted series at 1,
+% (X2) and (X3) as rules of Contraction.Logic.ExecutionRules,
+% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: in
+% (X1), that execution commutes with taking values at 1, proof in the paper;
+% the graded rules are cited from [II]: Correspondence, Presentation
 % invariance, Staging under completeness and Independent parts
 
 For graded series the rules are theorems of \compII: (X1) is its Theorem
@@ -423,8 +428,13 @@ they compose by addition, and $\mathrm{id}_I = \zs$.
 % Contraction.AtOne.Series.heads_execution and
 % Contraction.AtOne.Series.LiesOn.execution, and Identities,
 % Contraction.AtOne.Series.execution_add_wires and
-% Contraction.AtOne.Series.execution_add_wires_relabel, at main d26d58cd; by
-% hand: that the series at 1 form such a family, proof in the paper
+% Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at
+% 1 form such a family, for the sorted series at 1,
+% Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact
+% closed, Contraction.AtOne.CalculusProg.symmetricCategory and
+% Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols,
+% Contraction.AtOne.CalculusProg.homEquiv and
+% Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2
 
 \begin{proof}
 \emph{Composition.} The execution $(f + g)_S$ has no literal on $S$, and
@@ -605,7 +615,12 @@ are negative and those on $S$ positive.
   itself.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, in (1), the formula of the
+% trace, for every family of series that satisfies the rules
+% Contraction.Logic.ExecutionRules, Contraction.Logic.Prog.trace and
+% Contraction.Logic.Prog.relabel_inl_trace, and for the series at 1,
+% Contraction.AtOne.CalculusProg.mapHeads_inl_trace; the trace axioms, (2) and
+% (3) are not in Lean, at main 01d262a2
 
 \begin{proof}
 (1) In a compact closed category, $(\mathrm{id}_S \otimes
@@ -844,8 +859,12 @@ Let $R$, $S$ and $Q$ be interfaces.
 % the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3)
 % Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp
 % and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5),
-% Contraction.Logic.Prog.dim_unit_series, at main d26d58cd; by hand: the value
-% of dim R for R other than I in (5), proof in the paper
+% Contraction.Logic.Prog.dim_unit_series; at 1, the value of dim R in (5),
+% Contraction.AtOne.CalculusProg.dim_series_of_nonempty and
+% Contraction.AtOne.CalculusProg.dim_series_of_isEmpty; and (3) on points and
+% tests, for Prog over any model of the rules,
+% Contraction.Logic.Prog.scalar_comp, Contraction.Logic.Prog.comp_scalar and
+% Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2
 
 \begin{proof}
 (1) The monoid is that of Theorem~\ref{thm:prog}. Weights are
