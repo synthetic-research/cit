@@ -110,7 +110,7 @@ private theorem ungroup_regroup (s : κ ⊕ (ι ⊕ ζ)) : ungroup (regroup s) =
   rcases s with k | i | z <;> rfl
 
 omit [DecidableEq Symbol] in
-/-- `W ⊎ (X ⊎ Z)` is `(W ⊎ Z) ⊎ X` read along `regroup`: same clauses, same extra obligations. -/
+/-- `W ⊎ (X ⊎ Z)` is `(W ⊎ Z) ⊎ X` read along `regroup`: same clauses, same requirement. -/
 private theorem union_union_eq (W : Programme κ Symbol) (X : Programme ι Symbol)
     (Z : Programme ζ Symbol) :
     W.union (X.union Z) = ((W.union Z).union X).reindex regroup := by

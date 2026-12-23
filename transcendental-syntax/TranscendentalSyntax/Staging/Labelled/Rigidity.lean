@@ -20,8 +20,8 @@ class of `X` for `A` is a tree, in particular when there are finitely many class
   `W ⊎ Hide_A(X)` is at the place of an unlinked occurrence of the representative of `c` whose
   label has a symbol of `B` and none of `A`. Its symbol is in `B` because the interaction is
   admissible on `B`. A symbol of `A` would make the label complementary to the label at the
-  other end of the link, an obligation of `W ⊎ X` with a symbol of `A`, so an obligation of `X`;
-  the representative, complete, would then link the occurrence.
+  other end of the link, so required by `W ⊎ X`, by the representation invariant, and so by `X`,
+  since `W` is free of `A`; the representative, complete, would then link the occurrence.
 * **Exact rigidity** (`Programme.rigidAt_of_rigidPub`). Under `Rig_pub(A, B)`, every
   accepted interaction over `W ⊎ Hide_A(X)` satisfies `Staging.RigidAt` for the staging with the
   representatives as pieces: a reattachment moves only link ends, which sit at occurrences the
@@ -31,7 +31,7 @@ class of `X` for `A` is a tree, in particular when there are finitely many class
   identity (`Interaction.Iso.toFun_eq_self_of_isTree`).
 * **Finitely many classes** (`Programme.rigidPub_of_finiteClasses`). Covers of an accepted
   interaction along a link that is not a bridge are accepted (`Programme.Accepted.cover`),
-  for completeness relative to the obligations as for every completion, and covers of different
+  for completeness relative to the requirement as for every completion, and covers of different
   degrees are not isomorphic. So finitely many classes make every accepted interaction a tree
   (`Programme.isTree_of_finiteClasses`).
 
@@ -45,7 +45,7 @@ Fact `fact:F3` read on labelled diagrams". The paper reads the colour of a port 
 here it is the symbol of the label, which is the symbol of the value, since each value is an
 instance of its label. The covers and the rigidity of trees are those of
 `Execution/Covers.lean` and `Execution/Rigidity.lean`; only completeness relative to the
-obligations is proved here for covers.
+requirement is proved here for covers.
 
 That exact rigidity makes the map `q` of hiding adequacy injective (item 2 of the theorem, its
 fibres), hence that `q` is injective under `Rig_pub(A, B)`, is proved in
@@ -140,15 +140,15 @@ theorem exists_port_of_mem_endpoints {W : Programme κ Symbol} {B : Symbol → P
     rw [getElem?_labels_residualWith] at hl
     exact Option.bind_eq_some_iff.mp hl
   refine ⟨u, b, hu, Interaction.literal_eq_some.mpr hub, hB, fun hA => ?_⟩
-  have hob : X.Obligation b' := by
+  have hreq : X.requirement b := by
     obtain ⟨s, -, hs⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp hb')
-    have hlab : (W.union (X.hide A)).Obligation b' := Or.inl ⟨s, List.mem_of_getElem? hs⟩
-    rcases obligation_union.mp ((obligation_union_hide X A).mp hlab) with hWb | hXb
-    · exact absurd (by rw [← hbb.2.1]; exact hA) (hW b' hWb)
+    rcases requirement_of_isLabel (X := W.union (X.hide A)) ⟨s, List.mem_of_getElem? hs⟩ hbb
+      with hWb | hXb
+    · exact absurd hA (hW b hWb)
     · exact hXb
   exact (Interaction.mem_unlinked.mp (List.mem_of_getElem? hu)).2
     ((ProgrammeExecution.rep_accepted X A c).complete u b (Interaction.literal_eq_some.mpr hub)
-      ⟨hA, b', hob, hbb⟩)
+      ⟨hA, hreq⟩)
 
 /-- **`Rig_pub(A, B)` gives exact rigidity** (the paper's Theorem `thm:HA`, item 3, the step of
 sufficiency on reattachments). When no symbol of `A` occurs in `W`, every reattachment of an
@@ -193,7 +193,7 @@ theorem rigidPub_of_isTree (h : ∀ c, (ProgrammeExecution.rep X A c).IsTree) (B
   exact Interaction.Iso.toFun_eq_self_of_isTree (ProgrammeExecution.rep_accepted X A c).admissible
     (h c) e u.inst (Interaction.inst_lt_of_mem_unlinked hu)
 
-/-- **Covers keep completeness relative to the obligations**: an occurrence of a cover holds
+/-- **Covers keep completeness relative to the requirement**: an occurrence of a cover holds
 the label of the corresponding occurrence, whose link has a copy at it. This is the argument of
 `Interaction.cover_complete`, with the programme's requirement in place of a completion. -/
 theorem complete_cover {δ : Interaction ι} {l₀ : Link} {n : Nat} (hcomp : X.Complete A δ) :

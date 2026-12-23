@@ -16,15 +16,15 @@ for `A` (`Staging/Labelled/Adequacy.lean`), so the fibres of expansion
 
 * **The pieces.** The representatives are exposed (`Programme.exposedPieces_rep`): an
   unlinked occurrence with a symbol of `A` has no partner among the values of `X`, since its
-  label would be complementary to the label of the partner, an obligation of `X`, and the
-  representative is complete. Distinct classes have representatives that are not isomorphic
-  (`Programme.eq_of_isomorphic_rep`).
+  label would be complementary to the label of the partner, so required by the representation
+  invariant, and the representative is complete. Distinct classes have representatives that are
+  not isomorphic (`Programme.eq_of_isomorphic_rep`).
 * **Reattachments.** A reattachment of an accepted interaction over `W ⊎ Hide_A(X)` is accepted
   (`Programme.accepted_reattach_hide`). Admissibility and solvability are those of the
   staged programme (`Staging.admissible_reattach`, `Staging.solvable_reattach`). A reattachment
   keeps the label at each occurrence (`Programme.item_labels_reattachOccurrence`): a
   self-isomorphism of a representative carries each unlinked occurrence to one with the same
-  label, so completeness relative to the obligations is kept.
+  label, so completeness relative to the requirement is kept.
 * **Item 2, the fibres.** The classes with the same image under `q` as the class of `ε` are the
   classes of the reattachments of `ε` (`Programme.expansionClass_eq_iff`), and there are
   finitely many (`Programme.exists_list_of_expansionClass_eq`). So `q` is injective at `ε`
@@ -101,7 +101,8 @@ theorem eq_of_isomorphic_rep (c c' : ProgrammeExecution X A)
 omit [DecidableEq Symbol] in
 /-- **The representatives are exposed pieces.** An unlinked occurrence of a representative
 with a symbol of `A` has no partner among the values of `X`: its label would be complementary
-to the label of the partner, an obligation of `X`, and the representative is complete. -/
+to the label of the partner, so required by the representation invariant, and the
+representative is complete. -/
 theorem exposedPieces_rep : ExposedPieces X.values (ProgrammeExecution.rep X A) A where
   admissible c := (ProgrammeExecution.rep_accepted X A c).admissible
   no_partner c u r hu hr hA := by
@@ -112,14 +113,14 @@ theorem exposedPieces_rep : ExposedPieces X.values (ProgrammeExecution.rep X A) 
       exact hb
     obtain ⟨l, hl, hlv⟩ := Option.map_eq_some_iff.mp hb'
     obtain ⟨b₀, τ, hlb, rfl⟩ := LabelledItem.label_of_value hlv
-    have hob : X.Obligation b₀ := by
-      refine Or.inl ⟨i, ?_⟩
+    have hob : X.IsLabel b₀ := by
+      refine ⟨i, ?_⟩
       show Item.literal b₀ ∈ (X.clauses i).map LabelledItem.label
       rw [← hlb]
       exact List.mem_map.mpr ⟨l, List.mem_of_getElem? hl, rfl⟩
     exact (Interaction.mem_unlinked.mp hu).2
       ((ProgrammeExecution.rep_accepted X A c).complete u r₀ hr₀
-        ⟨hA, b₀, hob, Literal.Complementary.of_subst hrb⟩)
+        ⟨hA, requirement_of_isLabel hob (Literal.Complementary.of_subst hrb)⟩)
 
 /-! ## Reattachments of interactions over `W ⊎ Hide_A(X)` -/
 

@@ -13,7 +13,7 @@ rigidity, item (v) also against contexts, the idempotence of hiding (item (vi)) 
 `≈`, and item (i) against contexts.
 
 * **Labels not required.** The labels of a programme are *not required* on the symbols `A` when
-  none of them is required on `A`: none with a symbol of `A` is complementary to an obligation
+  none of them is required on `A`: none with a symbol of `A` lies in the requirement
   (`Programme.LabelsNotRequired`). The labels of a hiding `Hide_A(X)` are not required on
   `A`, since they are the labels of unlinked occurrences of complete representatives
   (`Programme.labelsNotRequired_hide`), and so are those of `W ⊎ Hide_A(X)` when no symbol
@@ -43,7 +43,7 @@ rigidity, item (v) also against contexts, the idempotence of hiding (item (vi)) 
 * **Idempotence.** Over a programme whose labels are not required on `A`, the accepted
   interactions on `A` are the single instances, each a class of its own, with its clause as
   residual up to variants. So `Y ≈ Hide_A(Y)` (`Programme.sameCounts_hide`), and in
-  particular `Hide_A(Hide_A(X))` is isomorphic to `Hide_A(X)`, with the same extra obligations
+  particular `Hide_A(Hide_A(X))` is isomorphic to `Hide_A(X)`, with the same requirement
   (`Programme.hide_hide_self`), and `Hide_P(Exh_P(Ψ)) ≈ Exh_P(Ψ)`
   (`Programme.hide_ofModule_sameCounts`).
 * **Against contexts.** Reindexing along a bijection keeps the counts against every context
@@ -62,7 +62,7 @@ closed under `op`. The readings `≈_set` and `≈` here are finer than the pape
 (`Execution/Labelled/Objects.lean`). The paper's rigidity condition for item (v) is on the
 classes of `X ⊎ Y ⊎ Z`; here it is on those of `X ⊎ Y` for `A` and of `Y ⊎ Z` for `D`, which
 are among them when no symbol of `A` occurs in `Z` and none of `D` in `X`. Not proved here:
-item (iv), staging, which compares extra obligations up to inert literals; the equivalence of
+item (iv), staging, which compares the obligations up to inert literals; the equivalence of
 Proposition `prop:coherence` between `≈` and the injectivity of `q` over each labelled residual,
 up to variants, that finitely many classes have; and the general step from `≈_set` to `≡E` and
 from `≈` to `≡N` (the paragraph after Definition `def:ctx-equiv`), which needs labelled clauses
@@ -82,15 +82,9 @@ variable {ι κ ζ : Type u}
 /-! ## Labels not required -/
 
 /-- The labels of a programme are *not required* on the symbols `A` when none of them is required
-on `A`: no label with a symbol of `A` is complementary to an obligation. -/
+on `A`: no label with a symbol of `A` lies in the requirement. -/
 def LabelsNotRequired (Y : Programme ι Symbol) (A : Symbol → Prop) : Prop :=
   ∀ b, Y.IsLabel b → ¬ Y.Required A b
-
-/-- The literal label at an occurrence is a label of the programme. -/
-theorem isLabel_of_literal_labels {Y : Programme ι Symbol} {δ : Interaction ι}
-    {o : Occurrence} {b : Literal Symbol} (h : δ.literal Y.labels o = some b) : Y.IsLabel b := by
-  obtain ⟨i, -, hi⟩ := Interaction.item_eq_some.mp (Interaction.literal_eq_some.mp h)
-  exact ⟨i, List.mem_of_getElem? hi⟩
 
 variable [DecidableEq Symbol]
 
@@ -107,27 +101,26 @@ theorem exists_unlinked_of_isLabel_hide {X : Programme ι Symbol} {A : Symbol �
   exact ⟨c, u, hu, hub⟩
 
 /-- **The labels of `Hide_A(X)` are not required on `A`.** They are labels of unlinked
-occurrences of complete representatives, and hiding keeps the obligations. -/
+occurrences of complete representatives, and hiding keeps the requirement. -/
 theorem labelsNotRequired_hide (X : Programme ι Symbol) (A : Symbol → Prop) :
     (X.hide A).LabelsNotRequired A := by
-  rintro b hb ⟨hA, b', hb', hbb⟩
+  rintro b hb hreq
   obtain ⟨c, u, hu, hub⟩ := exists_unlinked_of_isLabel_hide hb
   exact (Interaction.mem_unlinked.mp hu).2
     ((ProgrammeExecution.rep_accepted X A c).complete u b (Interaction.literal_eq_some.mpr hub)
-      ⟨hA, b', obligation_hide.mp hb', hbb⟩)
+      hreq)
 
 omit [DecidableEq Symbol] in
-/-- A union with a programme in which no symbol of `A` occurs keeps its labels not required on
-`A`. -/
+/-- A union with a programme free of `A` keeps its labels not required on `A`. -/
 theorem LabelsNotRequired.union {W : Programme κ Symbol} {Y : Programme ι Symbol}
     {A : Symbol → Prop} (hW : W.Avoids A) (hY : Y.LabelsNotRequired A) :
     (W.union Y).LabelsNotRequired A := by
-  rintro b hb ⟨hA, b', hb', hbb⟩
-  rcases isLabel_union.mp hb with hWb | hYb
-  · exact hW b (Or.inl hWb) hA
-  · rcases obligation_union.mp hb' with hWb' | hYb'
-    · exact hW b' hWb' (hbb.2.1 ▸ hA)
-    · exact hY b hYb ⟨hA, b', hYb', hbb⟩
+  rintro b hb ⟨hA, hreq⟩
+  rcases isLabel_union.mp hb with ⟨j, hj⟩ | hYb
+  · exact hW.not_mem_labels hj hA
+  · rcases hreq with hWb | hYb'
+    · exact hW b hWb hA
+    · exact hY b hYb ⟨hA, hYb'⟩
 
 /-! ## Changing the selection -/
 
@@ -155,7 +148,8 @@ theorem admissible_or_iff (hY : Y.LabelsNotRequired A) {δ : Interaction ι} :
     obtain ⟨b, σ, hb, rfl⟩ := literal_labels_of_values ha
     obtain ⟨b', σ', hb', rfl⟩ := literal_labels_of_values ha'
     exact hY b (isLabel_of_literal_labels hb)
-      ⟨hA, b', Or.inl (isLabel_of_literal_labels hb'), Literal.Complementary.of_subst haa⟩
+      ⟨hA, requirement_of_isLabel (isLabel_of_literal_labels hb')
+        (Literal.Complementary.of_subst haa)⟩
   · intro h
     refine ⟨h.nonempty, fun l hl => ?_, h.disjoint, h.connected⟩
     obtain ⟨a, a', ha, ha', hD, haa⟩ := h.complementary l hl
@@ -175,7 +169,7 @@ theorem accepted_or_iff (hY : Y.LabelsNotRequired A) {δ : Interaction ι} :
     exact h.complete o b hb ((required_or_iff hY (isLabel_of_literal_labels hb)).mp hl)
 
 /-- Two selections that accept the same interactions give isomorphic hidings: the classes are the
-same, the residuals agree up to variants, and both take the obligations as extra obligations. -/
+same, the residuals agree up to variants, and both keep the requirement. -/
 theorem hide_isomorphic_of_accepted_iff {A' : Symbol → Prop}
     (h : ∀ δ, Y.Accepted A δ ↔ Y.Accepted A' δ) : (Y.hide A).Isomorphic (Y.hide A') := by
   let f : ProgrammeExecution Y A → ProgrammeExecution Y A' :=
@@ -208,7 +202,7 @@ theorem hide_or_isomorphic (hY : Y.LabelsNotRequired A) (D : Symbol → Prop) :
 `Hide_D(W ⊎ Hide_A(X))` and `Hide_{A∪D}(W ⊎ X)` have the same clauses. The classes of
 `W ⊎ Hide_A(X)` on `D` are its classes on `A ∪ D` (`Programme.hide_or_isomorphic`), and the
 map `q` of hiding adequacy on `A ∪ D` sends them onto the classes of `W ⊎ X`, keeping labelled
-residuals (the paper's Theorem `thm:HA`, item 1). Hiding keeps the obligations. -/
+residuals (the paper's Theorem `thm:HA`, item 1). Hiding keeps the requirement. -/
 theorem hide_union_hide_sameClauses (X : Programme ι Symbol) {W : Programme κ Symbol}
     (hW : W.Avoids A) (D : Symbol → Prop) :
     ((W.union (X.hide A)).hide D).SameClauses ((W.union X).hide fun s => A s ∨ D s) := by
@@ -220,15 +214,13 @@ theorem hide_union_hide_sameClauses (X : Programme ι Symbol) {W : Programme κ 
       fun d => ?_, fun a => ?_⟩
     · obtain ⟨c, rfl⟩ := expansionClass_surjective hAB hW d
       exact ⟨c, (residual_expansionClass hAB c).symm⟩
-    · exact obligation_hide.trans ((obligation_union_hide X A).trans obligation_hide.symm)
+    · exact Iff.rfl
   exact hiso.symm.sameCounts.sameClauses.trans hq
 
 omit [DecidableEq Symbol] in
-/-- No symbol occurs in the empty programme. -/
-theorem avoids_empty (P : Symbol → Prop) : (empty : Programme PEmpty.{u + 1} Symbol).Avoids P := by
-  rintro a (⟨e, -⟩ | h)
-  · exact e.elim
-  · exact h.elim
+/-- The empty programme requires nothing, so it is free of every set of symbols. -/
+theorem avoids_empty (P : Symbol → Prop) : (empty : Programme PEmpty.{u + 1} Symbol).Avoids P :=
+  fun _ h => False.elim h
 
 /-- Hiding `∅ ⊎ Y` gives a programme isomorphic to hiding `Y`. -/
 theorem hide_empty_union_isomorphic (Y : Programme ι Symbol) (A : Symbol → Prop) :
@@ -241,7 +233,7 @@ theorem hide_empty_union_isomorphic (Y : Programme ι Symbol) (A : Symbol → Pr
 
 /-- **Hiding twice, on sets** (the paper's Theorem `thm:algebra`, item (iii), and Proposition
 `prop:coherence`, on sets): `Hide_D(Hide_A(X))` and `Hide_{A∪D}(X)` have the same clauses, and
-the same obligations. `A` and `D` need not be disjoint. -/
+the same requirement. `A` and `D` need not be disjoint. -/
 theorem hide_hide_sameClauses (X : Programme ι Symbol) (A D : Symbol → Prop) :
     ((X.hide A).hide D).SameClauses (X.hide fun s => A s ∨ D s) :=
   (hide_empty_union_isomorphic (X.hide A) D).symm.sameCounts.sameClauses.trans
@@ -322,7 +314,7 @@ theorem hide_union_hide_sameCounts (X : Programme ι Symbol) {W : Programme κ S
       ((W.union X).hide fun s => A s ∨ D s) :=
     ⟨expansionClass X A W _ hAB, expansionClass_injective_of_rigidPub hAB hW hrig.or_left,
       expansionClass_surjective hAB hW, fun c => (residual_expansionClass hAB c).symm,
-      fun _ => obligation_hide.trans ((obligation_union_hide X A).trans obligation_hide.symm)⟩
+      fun _ => Iff.rfl⟩
   exact hiso.symm.sameCounts.trans hq
 
 /-- **Hiding twice, on counts** (the paper's Theorem `thm:algebra`, item (iii), and Proposition
@@ -366,7 +358,8 @@ theorem links_eq_nil (hY : Y.LabelsNotRequired A) {δ : Interaction ι}
       obtain ⟨b, σ, hb, rfl⟩ := literal_labels_of_values ha
       obtain ⟨b', σ', hb', rfl⟩ := literal_labels_of_values ha'
       exact hY b (isLabel_of_literal_labels hb)
-        ⟨hA, b', Or.inl (isLabel_of_literal_labels hb'), Literal.Complementary.of_subst haa⟩
+        ⟨hA, requirement_of_isLabel (isLabel_of_literal_labels hb')
+          (Literal.Complementary.of_subst haa)⟩
 
 omit [DecidableEq Symbol] in
 /-- Without links, an instance reaches only itself. -/
@@ -478,9 +471,9 @@ noncomputable def singleClass (hY : Y.LabelsNotRequired A) (i : ι) : ProgrammeE
 /-- **Hiding a programme whose labels are not required.** Over a programme `Y` whose labels are not
 required on `A`, the classes on `A` are the single instances, one for each index, each with its
 clause as residual up to variants (`Programme.singleClass`). So `Y` and `Hide_A(Y)` have
-the same counts: the labelled clauses correspond, and hiding keeps the obligations. -/
+the same counts: the labelled clauses correspond, and hiding keeps the requirement. -/
 theorem sameCounts_hide (hY : Y.LabelsNotRequired A) : Y.SameCounts (Y.hide A) := by
-  refine ⟨singleClass hY, fun i j hij => ?_, fun c => ?_, fun i => ?_, fun _ => obligation_hide.symm⟩
+  refine ⟨singleClass hY, fun i j hij => ?_, fun c => ?_, fun i => ?_, fun _ => Iff.rfl⟩
   · exact eq_of_isomorphic_single ((ProgrammeExecution.mk_eq_mk Y A).mp hij)
   · obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y A c
     obtain ⟨i, rfl⟩ := eq_single hY hδ
@@ -488,12 +481,12 @@ theorem sameCounts_hide (hY : Y.LabelsNotRequired A) : Y.SameCounts (Y.hide A) :
   · exact (residual_single_variant Y i).trans (ProgrammeExecution.residual_mk Y A _ _)
 
 /-- **Hiding twice is hiding once** (the paper's Theorem `thm:algebra`, item (vi), first
-relation): `Hide_A(Hide_A(X))` is isomorphic to `Hide_A(X)`, with the same extra obligations.
+relation): `Hide_A(Hide_A(X))` is isomorphic to `Hide_A(X)`, with the same requirement.
 It is not an equality, since hiding reads each residual off a representative. -/
 theorem hide_hide_self (X : Programme ι Symbol) (A : Symbol → Prop) :
     ((X.hide A).hide A).Isomorphic (X.hide A) := by
   obtain ⟨f, hinj, hsurj, hv, -⟩ := (sameCounts_hide (labelsNotRequired_hide X A)).symm
-  exact ⟨f, hinj, hsurj, hv, fun _ => obligation_hide⟩
+  exact ⟨f, hinj, hsurj, hv, fun _ => Iff.rfl⟩
 
 /-- The labels of `Exh_P(Ψ)` are the literals of `Ψ` at unlinked occurrences of the
 representatives. -/
@@ -510,8 +503,9 @@ theorem exists_unlinked_of_isLabel_ofModule {Ψ : ι → Clause Symbol} {P : Sym
 
 /-- **No label of the execution of a module is required** on its private symbols: a
 label with a private symbol labels an unlinked occurrence of a representative accepted under
-structural maximality, so it has no partner in `Ψ`, while the obligations are literals of `Ψ`,
-and the extra obligations have no private symbol. -/
+structural maximality, so it has no partner in `Ψ`, while every literal of the requirement is
+complementary to a literal of `Ψ`: the labels of `Exh_P(Ψ)` and its other obligations are
+literals of `Ψ`. -/
 theorem labelsNotRequired_ofModule (Ψ : ι → Clause Symbol) (P : Symbol → Prop) :
     (ofModule Ψ P).LabelsNotRequired P := by
   rintro b hb ⟨hP, b', hb', hbb⟩
@@ -615,8 +609,8 @@ theorem compose_assoc_contextEquivE (X : Programme ι Symbol) (Y : Programme κ 
   exact hL.trans hR.symm
 
 /-- **Hiding the private symbols again** (the paper's Theorem `thm:algebra`, item (vi), second
-relation): `Hide_P(Exh_P(Ψ))` and `Exh_P(Ψ)` have the same counts, with the same obligations.
-The extra obligations differ: hiding adds the labels to them. -/
+relation): `Hide_P(Exh_P(Ψ))` and `Exh_P(Ψ)` have the same counts, with the same
+requirement. -/
 theorem hide_ofModule_sameCounts (Ψ : ι → Clause Symbol) (P : Symbol → Prop) :
     ((ofModule Ψ P).hide P).SameCounts (ofModule Ψ P) :=
   (sameCounts_hide (labelsNotRequired_ofModule Ψ P)).symm
