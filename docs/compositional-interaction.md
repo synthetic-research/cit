@@ -118,7 +118,7 @@ Each operation undoes the other up to renaming. C3 lets us contract the componen
 
 Write $X_A$ for execution of a stellar programme $X$ on symbols $A$. Suppose we add a programme $W$ to this result and then execute on $B$. Could adding $W$ earlier have changed what the first stage had to do?
 
-In the enriched programmes of Paper I, a literal keeps its original **label** as substitutions change its argument. The programme also carries **obligations**, which can outlive the clauses that introduced them. A literal on a selected symbol requires a link when its label has a complementary partner among the obligations. A context $W$ is *free of* $A$ if none of its obligations is a literal on $A$.
+In the enriched programmes of Paper I, a literal keeps its original **label** as substitutions change its argument. The programme also carries a **requirement**: a set of literals, closed under renaming, that contains what its labels require. Execution keeps it, so it can outlive the clauses that introduced it. A literal on a selected symbol requires a link when its label lies in the requirement. A context $W$ is *free of* $A$ if its requirement has no literal on $A$.
 
 If $W$ is free of $A$, the enriched programme keeps enough information to drop the stage marks. Writing $+$ for the disjoint union of programmes, we have
 
@@ -126,18 +126,18 @@ $$
 (X_A+W)_B\simeq (X+W)_{A\cup B}.
 $$
 
-To see why the restriction matters, take $A$ to consist only of $a$ and leave $B$ empty. Suppose $X$ supplies a single output on $a$ with no obligation to meet it. A context can add the obligation of a complementary input without supplying that input in a clause. Executing on $a$ before adding the context keeps the output. Adding the context first makes the output compulsory to link and impossible to use.
+To see why the restriction matters, take $A$ to consist only of $a$ and leave $B$ empty. Suppose $X$ supplies a single output on $a$ that nothing requires. A context's requirement can contain that output without the context supplying a complementary input in a clause. Executing on $a$ before adding the context keeps the output. Adding the context first makes the output compulsory to link and impossible to use.
 
-[I, labels and obligations](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s3-remember.tex#L125-L160) · [A context that uses the first stage](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L13-L38) · [I, Theorem 4.23](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1093-L1155)
+[I, labels and the requirement](https://github.com/synthetic-research/transcendental-syntax/blob/4183ee317a90b89de07af886f82f630c1dcf3477/tex/structure/sections/s3-remember.tex#L128-L168) · [A context that uses the first stage](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L13-L38) · [I, Theorem 4.23](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s4-staging.tex#L1093-L1155)
 
 ### When repetition matters
 
 Fix the requirement independently of the clauses. Suppose we select a symbol twice. A link with **neither** endpoint required is *free* to form in either stage. With $r$ free links on the overlap there are $2^r$ assignments of stage marks. Symmetries can identify some assignments. The total contribution weighted by inverse symmetry orders still increases by the factor $2^r$.
 
-Let $m$ record how many times each symbol is selected. With the obligations $O$ fixed, Paper I represents execution by a polynomial functor over groupoids. Each interaction gives a shape, with one input place for each clause instance. Substitution fills each place with another interaction. Expansion gives the equivalence
+Let $m$ record how many times each symbol is selected. With the requirement $R$ fixed, Paper I represents execution by a polynomial functor over groupoids. Each interaction gives a shape, with one input place for each clause instance. Substitution fills each place with another interaction. Expansion gives the equivalence
 
 $$
-P_{m',O}\circ P_{m,O}\simeq P_{m+m',O}.
+P_{m',R}\circ P_{m,R}\simeq P_{m+m',R}.
 $$
 
 This is staging expressed in [Gambino and Kock’s calculus of polynomials](https://arxiv.org/pdf/0906.4931), with [Kock’s treatment of symmetries](https://arxiv.org/pdf/1210.0828).
@@ -510,7 +510,7 @@ Fix the private symbols $H$ with infinitely many symbols outside $H$. Suppose tw
 
 For weights, the plain contexts already suffice under the local finiteness and literal hypotheses of [the full abstraction theorem](#what-contexts-can-distinguish). An answer would tell us whether the extra symmetries available to an enriched context ever give it more power to distinguish programmes by counts and weights together.
 
-[I, plain programmes](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s3-remember.tex#L234-L244) · [I, Question 9.7 and special cases](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s9-conclusion.tex#L329-L353)
+[I, plain programmes](https://github.com/synthetic-research/transcendental-syntax/blob/4183ee317a90b89de07af886f82f630c1dcf3477/tex/structure/sections/s3-remember.tex#L243-L254) · [I, Question 9.7 and special cases](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/structure/sections/s9-conclusion.tex#L329-L353)
 
 ---
 

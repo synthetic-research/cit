@@ -42,6 +42,8 @@ Nothing has been renamed or moved.
 
 The roles and significance in Section 6 are unchanged.
 
+**The requirement a programme carries (2026-12-22).** Papers I to III were restated so that a programme carries a requirement in place of obligations, as the owner decided on 2026-12-16 (`docs/essential-vocabulary.md`, Section 7, item 3). Sections 2.6 to 2.8, I3, I14, Section 6's family "execution and completions", Section 8's item 4 and Q10 follow the restatement, and Section 2.8 adds the requirement of a context.
+
 The map describes the mathematics of the series *A Theory of Compositional Interaction* and of its Lean library:
 - the notions and how they depend on one another;
 - which constructions coincide and which differ;
@@ -263,7 +265,7 @@ Each table is ordered by weakest hypotheses.
 
 ### 2.6 Programmes, presentations and series
 
-- **A programme** is a groupoid over labelled lists, with weights and degrees. Its obligations contain its labels (I Defs 3.3 and 3.4, STR-020, STR-021).
+- **A programme** is a groupoid over labelled lists, with weights and degrees. It carries a requirement Req(X), a set of literals closed under renaming that contains what its labels require, Req(labels) ⊆ Req(X): the representation invariant (I Defs 3.3 and 3.4, STR-020, STR-021).
 - **Presentations** are families:
   - plain programmes (I Def 2.9, STR-013);
   - II's weighted plain programmes, which are III's programmes (III Def 2.2, LOG-002);
@@ -274,9 +276,9 @@ Each table is ordered by weakest hypotheses.
 ### 2.7 Interactions and execution
 
 - **Interactions, links, residuals and isomorphisms:** I Defs 2.10 to 2.13 and 3.7 to 3.12. Free action: I Lemma B.5 = III Lemma 2.3 (I16).
-- **Requirement and completions.** Requirement is relative to obligations (I Def 3.2, STR-019). The two completions are two obligation sets (I Def 3.9, STR-026). "No requirement" is a selection, not a completion (I14).
+- **Requirement and completions.** A programme carries its requirement. A set of expressions presents the requirement of the literals complementary to one of its literals, and is then a set of obligations for it (I Def 3.2, STR-019). A requirement is presented by a set of expressions exactly when it is ground (I Thm C.6(4), STR-228), and the ground requirements are exactly those that stubs encode (I Thm 7.15, STR-149). The two completions are two requirements: that of the programme, and the set of all literals (I Def 3.9, STR-026). "No requirement" is a selection, not a completion (I14).
 - **Execution.**
-  - Execution X_A = Int_A(X) is the groupoid of interactions accepted on A relative to the obligations ob(X) (I Def 3.15, STR-032). It is closed: X_A is again a programme, with the same obligations (I Prop 3.16, STR-033).
+  - Execution X_A = Int_A(X) is the groupoid of interactions accepted on A relative to Req(X) (I Def 3.15, STR-032). It is closed: X_A is again a programme, with the same requirement, Req(X_A) = Req(X) (I Prop 3.16, STR-033).
   - For a selection σ, the groupoid Int_σ(X) (I Def 4.10, STR-053).
 - **The laws of execution:**
   - staging;
@@ -294,8 +296,9 @@ Each table is ordered by weakest hypotheses.
 ### 2.8 Composition
 
 - **The one law.** Take the sum, then execute the shared symbols (I8).
-- **Modules and contexts:** I Def 4.20 (STR-063).
+- **Modules and contexts:** I Def 4.20 (STR-063). A context for H is a programme free of H: its requirement has no literal on H (I Def 3.6, STR-023).
 - **Privacy:** I Prop 4.24 (STR-067) and II Def 5.21 (ALG-062).
+- **The requirement of a context.** Beyond what its labels require, a context's requirement acts only as a filter. With W° the context W with the requirement that its labels present, the classes of (X + W)_Sym are those of (X + W°)_Sym whose residual has no label in Req(W). So the relations of I Def 4.30(1) (STR-073) do not change when the contexts are restricted to those whose requirement is presented by their labels, or is ground (I Section 4, paragraph "The requirement of a context"). A programme's own requirement is another matter: the programme with no clause and the requirement of the renamings of f⁻(x), which is not ground, is told apart from every plain programme by one of the contexts [f⁻(y)] and [f⁻(s₀)], with s₀ ground (I, after Prop A.58, STR-201).
 - **Prog and its trace:** III Def 2.7, Thm 2.8 and Prop 2.11 (LOG-007, LOG-008, LOG-011).
 
 ### 2.9 Observation
@@ -430,8 +433,8 @@ flowchart LR
   - programmes with groups → Prog: weighted cardinality, full and not faithful [hand, checked; F4].
 - **What each rung loses.** The groups go at μ (I2, I30), labels at II Cor 4.3, and degree at 1. In plain unification the loss of degree is forced: in a compact closed category with degrees, the dimension's classes lie in one degree with total coefficient Σ 1/d = ∞ [hand, checked; F4]. The argument needs a closed loop to have a nonzero value, and a system in which no cycle of wires contracts has dimension 0 [hand, checked; F5].
 - **What kind of map each rung is** [hand, checked; F1]. Forgetting labels is a morphism of contraction systems, and II Cor 4.3 is the local form of F1's theorem, whose hypothesis is necessary. Weighted cardinality is a map between levels, not a morphism.
-- **Execution at 1 is Paper I's execution with every literal obliged,** flattened and read at 1 [Lean: #679 `executionEquiv`, on classes].
-- **The square from polynomials to series,** μ(Pol_{m,O}(X)) = log E_{m,Req O}[e^{μX}], is not stated in the papers, but it is a chain of their results: I Thm 5.11 (STR-095), I Lemma 4.12 (STR-055), II Lemma 4.6(3) (ALG-032) and II Prop 5.9 (ALG-050) [hand, checked; F4]. It carries I Thm 5.15 (STR-099) onto II Cor 5.7(1) (ALG-048), a third derivation of staging.
+- **Execution at 1 is Paper I's execution with every literal required,** under completeness, flattened and read at 1 [Lean: #679 `executionEquiv`, on classes].
+- **The square from polynomials to series,** μ(Pol_{m,R}(X)) = log E_{m,R}[e^{μX}] for a requirement R, is not stated in the papers, but it is a chain of their results: I Thm 5.11 (STR-095), I Lemma 4.12 (STR-055), II Lemma 4.6(3) (ALG-032) and II Prop 5.9 (ALG-050) [hand, checked; F4]. It carries I Thm 5.15 (STR-099) onto II Cor 5.7(1) (ALG-048), a third derivation of staging.
 - **The two missing links (dashed):**
   - Lean has no instance of #678's rules for series at 1, which is bookkeeping, and no graded half of (X1);
   - #677's linear contraction systems have no unification instance in Lean.
@@ -600,12 +603,12 @@ flowchart LR
   - the constant term of I5 [hand, checked].
 
 **I14. Completions and "no requirement".**
-*Identity and distinction · proved · paper, Lean, hand (checked) · unify the completions as obligation sets; keep "no requirement" distinct, as a selection.*
-- **The two completions are two obligation sets** [paper: I Def 3.9]. In Lean [Lean]:
+*Identity and distinction · proved · paper, Lean, hand (checked) · unify the completions as requirements; keep "no requirement" distinct, as a selection.*
+- **The two completions are two requirements** [paper: I Def 3.9]: the requirement of the programme, and the set of all literals. In Lean [Lean]:
   - the closed case is #679's `executionEquiv`;
   - the maximal case is main's `accepted_embed`.
-- **Lean's `Completion.all` is not a completion.** It is Int_{A,∅}, the selection (A, ∅). It is not the obligation set of any programme, because labels always oblige [hand, checked]. Witness: P = [c⁺] + [c⁻] and A = {c}, where `all` accepts the lone instance of [c⁺] and every obligation set that contains the labels rejects it.
-- **Structural maximality is not a model of the rules.** Under it, an occurrence on A with no partner among the obligations survives execution [paper: I, after Prop 3.16], so support fails [hand].
+- **Lean's `Completion.all` is not a completion.** It is Int_{A,∅}, the selection (A, ∅). The empty requirement is the requirement of no programme with a literal label, because a requirement contains what the labels require (the representation invariant, I Def 3.4) [hand, checked]. Witness: P = [c⁺] + [c⁻] and A = {c}, where `all` accepts the lone instance of [c⁺] and every requirement that contains what the labels require rejects it.
+- **Structural maximality is not a model of the rules.** Under it, an occurrence on A whose label is not required survives execution [paper: I, after Prop 3.16], so support fails [hand].
 
 **I15. Collapse is not contraction.**
 *Distinction · proved · Lean · keep distinct, and rename the core structure.* The core's `Staging.Contraction` is Paper I's collapse (I Def 4.17(2), STR-060) [Lean docstring checked]. The witness is in the types:
@@ -1007,7 +1010,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | terms and the certified unifier | infrastructure | core; internals in a unification sub-layer |
 | the unifier's fuel branch (7 modules) | infrastructure | retire to the archive tag |
 | interactions | foundation | core, with isomorphisms as bijections of Fin (Q17) |
-| execution and completions | foundation | core; completions as obligation sets, with "no requirement" as a selection (I14) |
+| execution and completions | foundation | core; completions as requirements, with "no requirement" as a selection (I14) |
 | labelled execution (`Execution/Labelled/`, with its staging in `Staging/Labelled/`) | foundation | core; rename (Section 7) |
 | tests (`Sources/Tests/`) | models of the sources | supporting; trefoil is fidelity to the sources |
 | the package's algebra | structural laws on values | core |
@@ -1108,7 +1111,7 @@ A proposal. The order follows the backbone, not the ease of porting.
 3. **II Thm 7.4 for series of edges.**
    - The closed part follows from #674 at d = 0.
    - The open part needs the classification of closed interactions of flows on several symbols.
-4. **One interaction type,** with isomorphisms as bijections of Fin, and execution relative to an arbitrary obligation set. This absorbs `Completion`.
+4. **One interaction type,** with isomorphisms as bijections of Fin, and execution relative to an arbitrary requirement. This absorbs `Completion`.
 5. **Masking for every monoid that is cancellative up to absorption** (I Thm 6.15). The [0, ∞] instance is then derived, and Paper I cites it.
 6. **A results map generated from the ledgers,** replacing `docs/results-map.md`.
 
@@ -1178,7 +1181,7 @@ F8a and F8b were one question in the first list, and were answered separately.
 - **Q7.** Answered by F4 at 1, with its obstructions: programmes with groups form a bicategory, with coherence in outline, whose weighted cardinality is Prog.
 - **Q8.** Answered by F5: yes. Paper III's form needs one more rule, for relabelling along maps that merge symbols.
 - **Q9.** Answered by F5 in part: (X1) is not a rule, (X3) is derived, and support and the wires law are each independent of the other rules. The independence of the remaining rules is open.
-- **Q10.** Do series with obligations form a category under structural maximality, with privacy as the condition? Do its identity laws fail in weight, or only in counts? F4: with no further condition, composites leave the interface, and the identity laws fail in weight, since III Ex 2.12 (LOG-012) has trivial groups. Privacy as the condition is not yet examined.
+- **Q10.** Do series with requirements, Paper II's algebraic programmes (II Def 4.1, ALG-027), form a category under structural maximality, with privacy as the condition? Do its identity laws fail in weight, or only in counts? F4: with no further condition, composites leave the interface, and the identity laws fail in weight, since III Ex 2.12 (LOG-012) has trivial groups. Privacy as the condition is not yet examined.
 - **Q11.** When do full outcomes determine a point? The dossiers prove it when some symbol is unused [hand].
 - **Q12.** Answered by F8b: no (4.10).
 - **Q13.** Does Paper I Prop B.8's equivalence extend to symbolic programmes under (H)?
