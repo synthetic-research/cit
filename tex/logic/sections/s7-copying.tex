@@ -1277,9 +1277,10 @@ $\Psi$.
   whenever $T_A(x)$ and $T_A(y)$. For \compat\ types $B$ and $C$, the
   maps ${!B} \to {?C}$ are closed under the product.
 \item \emph{Padding,} at every focus. If $T_A(t)$, $w \in [0, \infty)$,
-  and $k$ and $W$ are tests of ${!\Psi}$ such that $w k \le t$, and $k
-  \circ p = \zs$ and $W \circ p = \emptyconf$ for every point $p$ of
-  ${!A}$, then $T_A(t - w k + w k \cdot W)$.
+  and $k$ and $W$ are tests of ${!\Psi}$ such that $k$ has finite
+  weights, $w k \le t$, and $k \circ p = \zs$ and $W \circ p =
+  \emptyconf$ for every point $p$ of ${!A}$, then $T_A(t - w k + w k
+  \cdot W)$.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
@@ -1299,7 +1300,9 @@ product, for every point $p$ of ${!A}$
 k)' + w k' \cdot (W \circ p)' = t'$, and a point on the first copy into
 $(t - w k) \circ p + w (k \circ p) \cdot W'' = t \circ p$, an accepted
 scalar, as $t \circ p = (t - w k) \circ p + w (k \circ p)$ by linearity;
-composed with $\dup$, it gives $t - w k + w k \cdot W$. Forced additions
+composed with $\dup$, it gives $t - w k + w k \cdot W$. As $k$ has finite
+weights, $t - w k$ is defined, and fixed by the idempotent of ${!\Psi}$, as
+$t$ and $k$ are (Appendix~\ref{copying:app-forced}). Forced additions
 add mass that every point misses; padding moves such mass onto clauses
 with more literals, multiplying it by a test that every point meets in
 $\emptyconf$. For instance, let $A_1$ be as in

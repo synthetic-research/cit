@@ -10449,7 +10449,7 @@
    "label": "copying:forced",
    "file": "sections/s7-copying.tex",
    "line": 1267,
-   "end_line": 1284,
+   "end_line": 1285,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10459,7 +10459,7 @@
     {
      "file": "sections/app-proofs-copying.tex",
      "line": 1271,
-     "end_line": 1361
+     "end_line": 1391
     }
    ],
    "cites": [
@@ -10474,9 +10474,9 @@
     "thm:no-lift",
     "copying:cor-other-packings"
    ],
-   "fingerprint": "cf09968b4e3b88bb",
-   "proof_fingerprint": "c3fb1121c34eb597",
-   "statement": "Fix a lift to \\compat\\ types, and a \\compat\\ type $A$ on an object\n$\\Psi$.\n\\begin{enumerate}\n\\item \\emph{Forced additions,} at every focus. Every accepted scalar\n  satisfies $T_A$. If $T_A(t)$, and $h$ and $k$ are tests of ${!\\Psi}$\n  such that $h \\circ p = \\zs = k \\circ p$ for every point $p$ of ${!A}$,\n  then $T_A(t + h \\cdot k)$. If $A$ has no point, every test of ${!\\Psi}$\n  satisfies $T_A$.\n\\item \\emph{Products,} at $\\Fe$. $T_A(\\emptyconf)$, and $T_A(x \\cdot y)$\n  whenever $T_A(x)$ and $T_A(y)$. For \\compat\\ types $B$ and $C$, the\n  maps ${!B} \\to {?C}$ are closed under the product.\n\\item \\emph{Padding,} at every focus. If $T_A(t)$, $w \\in [0, \\infty)$,\n  and $k$ and $W$ are tests of ${!\\Psi}$ such that $w k \\le t$, and $k\n  \\circ p = \\zs$ and $W \\circ p = \\emptyconf$ for every point $p$ of\n  ${!A}$, then $T_A(t - w k + w k \\cdot W)$.\n\\end{enumerate}",
+   "fingerprint": "4af38f8c155ec86a",
+   "proof_fingerprint": "c8c72c921178db1a",
+   "statement": "Fix a lift to \\compat\\ types, and a \\compat\\ type $A$ on an object\n$\\Psi$.\n\\begin{enumerate}\n\\item \\emph{Forced additions,} at every focus. Every accepted scalar\n  satisfies $T_A$. If $T_A(t)$, and $h$ and $k$ are tests of ${!\\Psi}$\n  such that $h \\circ p = \\zs = k \\circ p$ for every point $p$ of ${!A}$,\n  then $T_A(t + h \\cdot k)$. If $A$ has no point, every test of ${!\\Psi}$\n  satisfies $T_A$.\n\\item \\emph{Products,} at $\\Fe$. $T_A(\\emptyconf)$, and $T_A(x \\cdot y)$\n  whenever $T_A(x)$ and $T_A(y)$. For \\compat\\ types $B$ and $C$, the\n  maps ${!B} \\to {?C}$ are closed under the product.\n\\item \\emph{Padding,} at every focus. If $T_A(t)$, $w \\in [0, \\infty)$,\n  and $k$ and $W$ are tests of ${!\\Psi}$ such that $k$ has finite\n  weights, $w k \\le t$, and $k \\circ p = \\zs$ and $W \\circ p =\n  \\emptyconf$ for every point $p$ of ${!A}$, then $T_A(t - w k + w k\n  \\cdot W)$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -10487,8 +10487,8 @@
    "title": "Tests that no lift has",
    "label": "copying:ex-generated",
    "file": "sections/s7-copying.tex",
-   "line": 1316,
-   "end_line": 1330,
+   "line": 1319,
+   "end_line": 1333,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "none",
@@ -10515,8 +10515,8 @@
    "title": "Least and greatest lifts",
    "label": "copying:thm-lift-bounds",
    "file": "sections/s7-copying.tex",
-   "line": 1336,
-   "end_line": 1348,
+   "line": 1339,
+   "end_line": 1351,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10525,8 +10525,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1351,
-     "end_line": 1391
+     "line": 1354,
+     "end_line": 1394
     }
    ],
    "cites": [
@@ -10554,8 +10554,8 @@
    "title": "The cone lift",
    "label": "copying:thm-cone-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1425,
-   "end_line": 1445,
+   "line": 1428,
+   "end_line": 1448,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10564,8 +10564,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1364,
-     "end_line": 1514
+     "line": 1394,
+     "end_line": 1544
     }
    ],
    "cites": [
@@ -10597,8 +10597,8 @@
    "title": "Domination, finite cones, supports and marked pinning",
    "label": "copying:thm-domination",
    "file": "sections/s7-copying.tex",
-   "line": 1520,
-   "end_line": 1566,
+   "line": 1523,
+   "end_line": 1569,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10607,8 +10607,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1517,
-     "end_line": 1805
+     "line": 1547,
+     "end_line": 1835
     }
    ],
    "cites": [
@@ -10635,8 +10635,8 @@
    "title": "The least lift at one test",
    "label": "copying:thm-least-single",
    "file": "sections/s7-copying.tex",
-   "line": 1602,
-   "end_line": 1616,
+   "line": 1605,
+   "end_line": 1619,
    "section": "7.6",
    "section_title": "Lifts",
    "status_class": "by hand",
@@ -10645,8 +10645,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1807,
-     "end_line": 1922
+     "line": 1837,
+     "end_line": 1952
     }
    ],
    "cites": [
@@ -10667,8 +10667,8 @@
    "title": "MELL is sound",
    "label": "thm:mell-sound",
    "file": "sections/s7-copying.tex",
-   "line": 1677,
-   "end_line": 1689,
+   "line": 1680,
+   "end_line": 1692,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10677,8 +10677,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1692,
-     "end_line": 1711
+     "line": 1695,
+     "end_line": 1714
     }
    ],
    "cites": [
@@ -10707,8 +10707,8 @@
    "title": "Proofs of ${!!\\alpha} \\vdash \\alpha$",
    "label": "copying:lem-depth-two",
    "file": "sections/s7-copying.tex",
-   "line": 1719,
-   "end_line": 1733,
+   "line": 1722,
+   "end_line": 1736,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10717,8 +10717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1925,
-     "end_line": 1981
+     "line": 1955,
+     "end_line": 2011
     }
    ],
    "cites": [
@@ -10749,8 +10749,8 @@
    "title": "No compatible lift characterises MELL or its intuitionistic fragment",
    "label": "thm:no-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1752,
-   "end_line": 1812,
+   "line": 1755,
+   "end_line": 1815,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10759,8 +10759,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 1984,
-     "end_line": 2302
+     "line": 2014,
+     "end_line": 2332
     }
    ],
    "cites": [
@@ -10796,8 +10796,8 @@
    "title": "Removals",
    "label": "copying:prop-removals",
    "file": "sections/s7-copying.tex",
-   "line": 1878,
-   "end_line": 1894,
+   "line": 1881,
+   "end_line": 1897,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10806,8 +10806,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 1897,
-     "end_line": 1939
+     "line": 1900,
+     "end_line": 1942
     }
    ],
    "cites": [
@@ -10830,8 +10830,8 @@
    "title": "Extraction",
    "label": "copying:prop-closed-lift",
    "file": "sections/s7-copying.tex",
-   "line": 1961,
-   "end_line": 1980,
+   "line": 1964,
+   "end_line": 1983,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10840,8 +10840,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2305,
-     "end_line": 2426
+     "line": 2335,
+     "end_line": 2456
     }
    ],
    "cites": [
@@ -10871,8 +10871,8 @@
    "title": "Extraction in the closure kinds",
    "label": "copying:prop-extraction-closure",
    "file": "sections/s7-copying.tex",
-   "line": 2016,
-   "end_line": 2039,
+   "line": 2019,
+   "end_line": 2042,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10881,8 +10881,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2042,
-     "end_line": 2090
+     "line": 2045,
+     "end_line": 2093
     }
    ],
    "cites": [
@@ -10906,8 +10906,8 @@
    "title": "Small sequents",
    "label": "thm:small-sequents",
    "file": "sections/s7-copying.tex",
-   "line": 2110,
-   "end_line": 2130,
+   "line": 2113,
+   "end_line": 2133,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10916,8 +10916,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2429,
-     "end_line": 2652
+     "line": 2459,
+     "end_line": 2682
     }
    ],
    "cites": [
@@ -10944,8 +10944,8 @@
    "title": "MELL at $\\Fe$",
    "label": "copying:prop-fe",
    "file": "sections/s7-copying.tex",
-   "line": 2158,
-   "end_line": 2171,
+   "line": 2161,
+   "end_line": 2174,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10954,8 +10954,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2655,
-     "end_line": 2712
+     "line": 2685,
+     "end_line": 2742
     }
    ],
    "cites": [
@@ -10979,8 +10979,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 2218,
-   "end_line": 2249,
+   "line": 2221,
+   "end_line": 2252,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -10989,8 +10989,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2715,
-     "end_line": 2870
+     "line": 2745,
+     "end_line": 2900
     }
    ],
    "cites": [
@@ -11020,8 +11020,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s7-copying.tex",
-   "line": 2267,
-   "end_line": 2289,
+   "line": 2270,
+   "end_line": 2292,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "cited",
@@ -11046,8 +11046,8 @@
    "title": "Exponentials determined by points",
    "label": "copying:thm-point-determined",
    "file": "sections/s7-copying.tex",
-   "line": 2300,
-   "end_line": 2320,
+   "line": 2303,
+   "end_line": 2323,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -11056,8 +11056,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2323,
-     "end_line": 2343
+     "line": 2326,
+     "end_line": 2346
     }
    ],
    "cites": [],
@@ -11076,8 +11076,8 @@
    "title": "The point quotient is not faithful",
    "label": "copying:cor-point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 2348,
-   "end_line": 2358,
+   "line": 2351,
+   "end_line": 2361,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -11102,8 +11102,8 @@
    "title": "Positive sequents and selections",
    "label": "copying:def-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2403,
-   "end_line": 2441,
+   "line": 2406,
+   "end_line": 2444,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -11126,8 +11126,8 @@
    "title": "Points of positive formulas",
    "label": "copying:lem-positive-points",
    "file": "sections/s7-copying.tex",
-   "line": 2447,
-   "end_line": 2458,
+   "line": 2450,
+   "end_line": 2461,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11136,8 +11136,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2461,
-     "end_line": 2475
+     "line": 2464,
+     "end_line": 2478
     }
    ],
    "cites": [
@@ -11167,8 +11167,8 @@
    "title": "Uniform maps select",
    "label": "copying:lem-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2477,
-   "end_line": 2487,
+   "line": 2480,
+   "end_line": 2490,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11177,8 +11177,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2873,
-     "end_line": 2964
+     "line": 2903,
+     "end_line": 2994
     }
    ],
    "cites": [
@@ -11206,8 +11206,8 @@
    "title": "Balanced selections",
    "label": "copying:prop-balanced",
    "file": "sections/s7-copying.tex",
-   "line": 2505,
-   "end_line": 2509,
+   "line": 2508,
+   "end_line": 2512,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11216,8 +11216,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2512,
-     "end_line": 2539
+     "line": 2515,
+     "end_line": 2542
     }
    ],
    "cites": [
@@ -11245,8 +11245,8 @@
    "title": "Proofs act by their axioms",
    "label": "copying:lem-proof-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2547,
-   "end_line": 2552,
+   "line": 2550,
+   "end_line": 2555,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11255,8 +11255,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2555,
-     "end_line": 2578
+     "line": 2558,
+     "end_line": 2581
     }
    ],
    "cites": [
@@ -11284,8 +11284,8 @@
    "title": "Access",
    "label": "copying:prop-access",
    "file": "sections/s7-copying.tex",
-   "line": 2586,
-   "end_line": 2596,
+   "line": 2589,
+   "end_line": 2599,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11294,8 +11294,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2967,
-     "end_line": 3078
+     "line": 2997,
+     "end_line": 3108
     }
    ],
    "cites": [],
@@ -11320,8 +11320,8 @@
    "title": "Sequents without mixed boxes",
    "label": "copying:thm-unmixed",
    "file": "sections/s7-copying.tex",
-   "line": 2614,
-   "end_line": 2619,
+   "line": 2617,
+   "end_line": 2622,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11330,8 +11330,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2622,
-     "end_line": 2633
+     "line": 2625,
+     "end_line": 2636
     }
    ],
    "cites": [
@@ -11360,8 +11360,8 @@
    "title": "The uniform classes of a positive sequent",
    "label": "copying:thm-positive-classes",
    "file": "sections/s7-copying.tex",
-   "line": 2644,
-   "end_line": 2656,
+   "line": 2647,
+   "end_line": 2659,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11370,8 +11370,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2659,
-     "end_line": 2704
+     "line": 2662,
+     "end_line": 2707
     }
    ],
    "cites": [
@@ -11403,8 +11403,8 @@
    "title": "Three positive sequents",
    "label": "copying:ex-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2706,
-   "end_line": 2728,
+   "line": 2709,
+   "end_line": 2731,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -11432,8 +11432,8 @@
    "title": "Positive sequents below the cone lift",
    "label": "copying:thm-positive-below-cone",
    "file": "sections/s7-copying.tex",
-   "line": 2733,
-   "end_line": 2742,
+   "line": 2736,
+   "end_line": 2745,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11442,8 +11442,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3081,
-     "end_line": 3176
+     "line": 3111,
+     "end_line": 3206
     }
    ],
    "cites": [
@@ -11477,8 +11477,8 @@
    "title": "The point quotient is not complete",
    "label": "copying:prop-not-complete",
    "file": "sections/s7-copying.tex",
-   "line": 2778,
-   "end_line": 2816,
+   "line": 2781,
+   "end_line": 2819,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11487,8 +11487,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3179,
-     "end_line": 3277
+     "line": 3209,
+     "end_line": 3307
     }
    ],
    "cites": [
@@ -11521,8 +11521,8 @@
    "title": "Hypotheses with an atomic conclusion",
    "label": "copying:thm-fresh-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2864,
-   "end_line": 2907,
+   "line": 2867,
+   "end_line": 2910,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11531,8 +11531,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3279,
-     "end_line": 3421
+     "line": 3309,
+     "end_line": 3451
     }
    ],
    "cites": [
@@ -11564,8 +11564,8 @@
    "title": "Hypotheses with the unit as conclusion",
    "label": "copying:lem-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2949,
-   "end_line": 2964,
+   "line": 2952,
+   "end_line": 2967,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11574,8 +11574,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2967,
-     "end_line": 2985
+     "line": 2970,
+     "end_line": 2988
     }
    ],
    "cites": [
@@ -11602,8 +11602,8 @@
    "title": "The unit as conclusion",
    "label": "copying:thm-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2987,
-   "end_line": 3016,
+   "line": 2990,
+   "end_line": 3019,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11612,8 +11612,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3424,
-     "end_line": 3572
+     "line": 3454,
+     "end_line": 3602
     }
    ],
    "cites": [
@@ -11649,8 +11649,8 @@
    "title": "Iterated hypotheses",
    "label": "copying:thm-iterated",
    "file": "sections/s7-copying.tex",
-   "line": 3116,
-   "end_line": 3146,
+   "line": 3119,
+   "end_line": 3149,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11659,8 +11659,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3575,
-     "end_line": 3658
+     "line": 3605,
+     "end_line": 3688
     }
    ],
    "cites": [
@@ -11690,8 +11690,8 @@
    "title": "The linear hypothesis",
    "label": "copying:thm-linear-hypothesis",
    "file": "sections/s7-copying.tex",
-   "line": 3175,
-   "end_line": 3185,
+   "line": 3178,
+   "end_line": 3188,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11700,8 +11700,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3661,
-     "end_line": 3705
+     "line": 3691,
+     "end_line": 3735
     }
    ],
    "cites": [
@@ -11727,8 +11727,8 @@
    "title": "A shared conclusion atom",
    "label": "copying:prop-shared-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3207,
-   "end_line": 3216,
+   "line": 3210,
+   "end_line": 3219,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11737,8 +11737,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3219,
-     "end_line": 3239
+     "line": 3222,
+     "end_line": 3242
     }
    ],
    "cites": [
@@ -11762,8 +11762,8 @@
    "title": "Other packings",
    "label": "copying:thm-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3258,
-   "end_line": 3287,
+   "line": 3261,
+   "end_line": 3290,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11772,8 +11772,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3290,
-     "end_line": 3318
+     "line": 3293,
+     "end_line": 3321
     }
    ],
    "cites": [
@@ -11797,8 +11797,8 @@
    "title": "What a change of packing keeps",
    "label": "copying:cor-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3320,
-   "end_line": 3334,
+   "line": 3323,
+   "end_line": 3337,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11807,8 +11807,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3337,
-     "end_line": 3347
+     "line": 3340,
+     "end_line": 3350
     }
    ],
    "cites": [
@@ -11836,8 +11836,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3404,
-   "end_line": 3414,
+   "line": 3407,
+   "end_line": 3417,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "none",
@@ -11860,8 +11860,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s7-copying.tex",
-   "line": 3428,
-   "end_line": 3433,
+   "line": 3431,
+   "end_line": 3436,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11870,8 +11870,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3708,
-     "end_line": 3783
+     "line": 3738,
+     "end_line": 3813
     }
    ],
    "cites": [
@@ -11897,8 +11897,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3450,
-   "end_line": 3474,
+   "line": 3453,
+   "end_line": 3477,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11907,8 +11907,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3786,
-     "end_line": 3926
+     "line": 3816,
+     "end_line": 3956
     }
    ],
    "cites": [
@@ -11936,8 +11936,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 3521,
-   "end_line": 3532,
+   "line": 3524,
+   "end_line": 3535,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11946,8 +11946,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3929,
-     "end_line": 3995
+     "line": 3959,
+     "end_line": 4025
     }
    ],
    "cites": [
@@ -11971,8 +11971,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 3562,
-   "end_line": 3584,
+   "line": 3565,
+   "end_line": 3587,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11981,8 +11981,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3998,
-     "end_line": 4043
+     "line": 4028,
+     "end_line": 4073
     }
    ],
    "cites": [
@@ -12005,8 +12005,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 3616,
-   "end_line": 3647,
+   "line": 3619,
+   "end_line": 3650,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12015,8 +12015,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4046,
-     "end_line": 4154
+     "line": 4076,
+     "end_line": 4184
     }
    ],
    "cites": [
@@ -12042,8 +12042,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 3668,
-   "end_line": 3694,
+   "line": 3671,
+   "end_line": 3697,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12070,8 +12070,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3755,
-   "end_line": 3789,
+   "line": 3758,
+   "end_line": 3792,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12080,8 +12080,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4157,
-     "end_line": 4380
+     "line": 4187,
+     "end_line": 4410
     }
    ],
    "cites": [
@@ -12109,8 +12109,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3828,
-   "end_line": 3832,
+   "line": 3831,
+   "end_line": 3835,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12119,8 +12119,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4383,
-     "end_line": 4450
+     "line": 4413,
+     "end_line": 4480
     }
    ],
    "cites": [
@@ -12142,8 +12142,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 3862,
-   "end_line": 3877,
+   "line": 3865,
+   "end_line": 3880,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12152,8 +12152,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3880,
-     "end_line": 3902
+     "line": 3883,
+     "end_line": 3905
     }
    ],
    "cites": [

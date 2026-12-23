@@ -1358,7 +1358,37 @@ p)$ is a product of tests of ${!(C^*)}$, so it is a test of ${!(C^*)}$,
 that is, a point of ${?C}$. A test of ${?C}$ is a point $v$ of
 ${!(C^*)}$, and $v \circ (f \cdot g) = (v \circ f) \cdot (v \circ g)$ is
 a product of tests of ${!B}$, so it is a test of ${!B}$. So $f \cdot g$ is
-a map. \qed
+a map.
+
+(3) As $k$ has finite weights, so has $w k$, and $t - w k$, taken clause by
+clause, is a series with $(t - w k) + w k = t$, as $w k \le t$.
+Composition with $\hat\varphi$ is linear, and $t \circ \hat\varphi = t$
+and $k \circ \hat\varphi = k$; so $(t - w k) \circ \hat\varphi + w k = t$,
+and $(t - w k) \circ \hat\varphi = t - w k$, as $w k$ has finite weights.
+Let $z := (t - w k)' + w k' \cdot W''$. By Lemma~\ref{lem:cappings-mult},
+as in~(1),
+\[
+  z \circ (\hat\varphi \otimes \hat\varphi) = ((t - w k) \circ
+  \hat\varphi)' + w (k \circ \hat\varphi)' \cdot (W \circ \hat\varphi)''
+  = z,
+\]
+so $z$ is a test of ${!\Psi} \otimes {!\Psi}$. For a point $p$ of ${!A}$,
+$k \circ p = \zs$ and $W \circ p = \emptyconf$, the unit of the product,
+and $t \circ p = (t - w k) \circ p + w (k \circ p) = (t - w k) \circ p$
+by linearity; so
+\[
+  z \circ p' = (t - w k) \circ p + w (k \circ p) \cdot W'' = t \circ p,
+  \qquad z \circ p'' = (t - w k)' + w k' \cdot (W \circ p) = t'.
+\]
+The scalar $t \circ p$ is accepted, so it is a test of ${!A}$, and $t'$ is
+$t$ on the first copy. So $z$ is a test of ${!A} \ctp {!A}$, and as $\dup$
+is a map, $z \circ \dup$ is a test of ${!A}$; by
+Lemma~\ref{lem:cappings-mult},
+\[
+  z \circ \dup = (t - w k) \circ \hat\varphi + w (k \circ \hat\varphi)
+  \cdot (W \circ \hat\varphi) = t - w k + w k \cdot W.
+\]
+\qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{copying:thm-cone-lift}}\label{copying:app-cone-lift}
