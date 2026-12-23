@@ -13,7 +13,7 @@ this series: $52$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
-\texttt{checks} holds the $46$ scripts of the checks and their recorded
+\texttt{checks} holds the $51$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
 
 The scripts use Python~3 and its standard library only, and read and
@@ -31,7 +31,7 @@ sets only; three feasible sets give five tests
 (Proposition~\ref{types:prop-small-relations}(2)), so the test number is
 $5$. Some comparisons are made with one ingredient of a
 construction removed, and must then fail. Run with Python~3.14.0, all
-$46$ scripts end with status~$0$; the four mutated compilers stop with an
+$51$ scripts end with status~$0$; the four mutated compilers stop with an
 error, pruning with three variables fails to commute with the steps, and
 closing a word with the two sides of its product renamed apart accepts a
 word that has no solution, as they must. The checks are bounded: they see
@@ -115,7 +115,13 @@ Lean & Computed & By hand\\
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:fragments}, \nameref{sec:fragments}}}\\*[2pt]
   None.
   & The decision procedures for (H) on the fragments, the codings of
-  Post's correspondence problem, folding and rounds ($20$ scripts).
+  Post's correspondence problem, folding and rounds, the computed
+  ring heights of two clauses, the levels and heights of
+  check-and-double flows and of single flows with one check, with and
+  without condition (C), their live sets, relays and ready pairs, the
+  pairs joined to the check, the partitions through it, lineage starts
+  and levels that grow, the relays of sums of such flows, and the level graphs of doubling machines
+  with halving slots, among them a counter ($25$ scripts).
   & Every theorem of the section.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.

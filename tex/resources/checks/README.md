@@ -11,7 +11,7 @@ cases it tries; it cannot show that a statement holds for all cases.
 
 - `deciding/`: thirteen scripts for Sections 3 and 6 (pruning, the table of
   complexities, the one-variable compiler, the rank problems).
-- `fragments/`: twenty scripts for Section 7 (condition (H) and its
+- `fragments/`: twenty-five scripts for Section 7 (condition (H) and its
   fragments).
 - `composition/`: three scripts for Sections 2, 3 and 5 (products of
   flows, the composition bound, the scanner, the largest residuals at rank
@@ -58,7 +58,7 @@ from the folder that contains `checks/`:
 
 A failed comparison stops a script with an exception and a nonzero exit
 status, so a run that ends with status 0 is one in which every comparison
-agreed. All 46 scripts end with status 0. `types/upper_bound.py` reads
+agreed. All 51 scripts end with status 0. `types/upper_bound.py` reads
 `types/feasible_cov.py`, which must lie beside it, by its path; it needs
 no change of the module path. In the same way `types/census.py` reads
 `types/feasible_cov.py`, `types/upper_bound.py` and `types/exclusion.py`,
@@ -81,7 +81,7 @@ Next to each script, `NAME-output.txt` holds its standard output.
 - For the thirteen scripts in `deciding/`, these are the outputs recorded
   when the scripts were first run. The runs for the paper reproduce every
   one of them byte for byte.
-- For the twenty scripts in `fragments/`, the outputs are those of the runs
+- For the twenty-five scripts in `fragments/`, the outputs are those of the runs
   for the paper. Their counts equal the counts recorded when the scripts
   were first run.
 - For the scripts in `composition/`, `check-output.txt` is the output
@@ -289,6 +289,215 @@ programmes.
   matchings, 4,695 components (4,006 solvable; 21 of the 689 others
   rejected early, by a conflict of constants while composing tables), and
   an explicit path and cycle of 20 instances. Supports `thm:fragments`. 0.6 s. `12a398248e86705f`.
+- `check_H_ring_witnesses.py`. Three programmes of two clauses on one
+  symbol, of heights 2, 3 and 4 (with 4, 5 and 7 variables in a clause):
+  the flows of their routes, with first and last indices, saturate at 110,
+  227 and 56 classes, all defined, and the closed routes close, so (H)
+  holds; the 1,022 paths and the cycles of at most 9 instances unify
+  directly; and the matchings of the cycles of the words 122, 1121212 and
+  112 have the least heights 6, 10 and 14, computed from the matchings and
+  from the flows of the rotations. Control: [b-((Y,Z)), b+(Y)] with the
+  swap is rejected. Supports the computation after
+  `frag:prop-ring-heights`. 0.8 s. `7541042253c2ccf2`. Its output is that
+  of its first run, reproduced byte for byte.
+- `check_H_check_double.py`. Check-and-double flows: on seven machines, the
+  vectors T_w(0) found by a breadth-first search with the map of the checks
+  agree, on every vector and every flow, with the level map of
+  `frag:lem-levels` computed from the pieces of the terms; the token graph
+  G(P), built from the terms, has no cycle through an edge of weight 1 and
+  gives the same largest level L; the two conditions for the height
+  r + L + 1 (a level L at a checked slot, and a_k(u) = L for a variable u
+  of a pair slot) agree; and the path of a word w f that meets them unifies
+  directly, with the least height r + L + 1. The machines: the conveyors
+  K_2 and K_3 (L = 3 and 5, heights 6 and 9), the example after
+  `frag:cor-check-double` (L = 1, height 4), the three flows of
+  `frag:ex-check-double-sums` (L = 4, height 7, its word followed step by
+  step), and its three machines at depth 3 (L = 6, 9 and 15, heights 10, 13
+  and 19). Control: the machine of `frag:thm-check-double-cost`(1) on two
+  pairs of injective automata; with a common word the levels grow by 2 per
+  round, G(P) has a cycle through an edge of weight 1, and the cycle of the
+  word does not unify; without one the levels are bounded, with L = 3.
+  Supports `frag:cor-check-double`, `frag:thm-check-double-cost` and
+  `frag:ex-check-double-sums`. 0.3 s. `1084196ecbdf7ec4`. Its output is
+  that of its first run, reproduced byte for byte.
+- `check_H_doubling_witness.py`. Doubling machines and their level graphs.
+  For the machine A + B + C + S of `frag:ex-level-seven`, the printed maps
+  agree with the level map of `frag:lem-levels`, computed from the pieces
+  of the terms, on every vector T_w(0); the word A A S B C B C B gives the
+  eight printed vectors; the vectors T_w(0) are finitely many, with L = 7;
+  and the token graph G(P) has no cycle through an edge of weight 1 and
+    gives the same L. For the machine f_0 + ... + f_4 + S of
+  `frag:ex-level-nine`, the printed maps agree with that level map on
+  [0, 5]^4; the word f_3 f_2 f_3 S f_1 f_0 S f_1 f_0 f_4 f_1 gives the
+  eleven printed vectors; the vectors T_w(0) are finitely many, with L = 9;
+  its arrow graph has no cycle of negative weight; and G(P) and Pi(P) give
+  (H) and the same L. For every machine the script builds the level graph
+  Pi(P) of `frag:thm-halving-machines` from the terms, checks
+  `frag:lem-surplus` on every edge, and compares the criterion of the
+  theorem with the direct unification of the cycles of words. Example
+  `frag:ex-halving` fails, with a loop of surplus 1; C_2 + S of
+  `frag:prop-halving`(3) meets the criterion. Of 200 random machines at
+  depth 1 and 600 at depth 2 (fixed seeds), 47 and 262 reach a level above
+  12 and are skipped; 66 and 196 fail, each with a cycle of Pi(P) whose
+  word does not unify; and 87 and 142 meet the criterion, with every
+  closed word of at most 4 letters unifying within the height
+  r + (L + 1)(n|V| + 2) of the theorem. Of the 142, 42 have a halving slot
+    and 7 a cycle of negative weight in the arrow graph; at depth 1 none has
+  a halving slot. Of the 120 and 280 machines whose arrow graph has no
+  cycle of negative weight, none fails: 87 and 135 meet the criterion, and
+  the others reach a level above 12, as `frag:thm-no-negative-cycle`(1)
+  requires. For the counter Q_r and the machine Q_r + pop of `frag:ex-pop`,
+  at depths 2 and 3: the printed maps agree with that level map on [0, 3]^4
+  and [0, 2]^8; pop has the halving slot 0 and the arrow 0 -> 0 of weight
+  -1, so the arrow graph has a cycle of negative weight, while Q_r has no
+  halving slot; the vectors T_w(0) of Q_r and of Q_r + pop are finitely
+  many, with the largest level 2^(n-2) - 1, 3 and 63, for both, the bits
+  at most 1, and T_pop <= T_count0 at each vector of Q_r + pop; G(P) gives
+  (H) and the same L for Q_r; Pi(P) gives (H) for Q_r + pop, and every
+  closed word of at most 4 letters at depth 2, and 3 at depth 3, unifies
+  within the height of the theorem; and fill with 2^(n-2) - 2 letters
+  count_i, each for the lowest bit at 1, reaches the vector with 2^(n-2) - 2
+  at the slot 0 and 1 at b_0, where the arrow 0 -> 0 of pop is open and
+  lowers the level by 1, and count_0 reaches 2^(n-2) - 1. Supports
+  `frag:ex-level-seven`, `frag:ex-level-nine`, `frag:thm-halving-machines`,
+  `frag:thm-no-negative-cycle` and `frag:ex-pop`. 4.2 s.
+  `0d7918a40046d371`. Its output is that of its first run in this form,
+  reproduced byte for byte.
+- `check_H_one_check_census.py`. The machines f + S for a check-and-double
+  flow f with one check that drops no slot, given by the two slots c and e
+  of its check, the slot o of its double, the slot of its new variable and
+  the moves of its other slots, with the map of the checks and the token
+  graph G(P) of `frag:thm-doubling`. This model agrees with the level map
+  and the token graph computed from the terms, with both orders of the
+  checked pair, on all 288 flows of depth 2 and on 150 of depth 3, and G(P)
+  agrees with a search of the vectors T_w(0) on (H) and on L for all flows
+  of depth 2. Depth 2: 208 of the 288 flows satisfy (H), with largest level
+  3 = m + 1. Depth 3: the 3,136 choices of (c, e, o, new) fall into 30
+  orbits under the 384 permutations of the slots that commute with the swap,
+  which keep the verdict and L (checked on 300 flows); with every bijection
+  for the moves, weighted by the sizes of the orbits, 718,848 of the
+  2,257,920 flows satisfy (H), with L = 1, 2, 3, 4 and 5 for 678,912,
+  13,824, 19,968, 4,608 and 1,536 of them; up to these permutations, 20
+  classes reach a level of at least 4, and the 4 classes of level 5 = m + 1
+  are those of the twisted registers R(3, t) with t odd. Twisted registers
+  at depths 2, 3 and 4, for every t: all satisfy (H), with L = 1 + m/gcd(t,
+  m) for t != m and L = 1 for t = m; R(r, n - 1) is the conveyor K_r. One
+  check commuting with the swap: for every flow, the script computes the
+  completion, the orbit O of e under it and the swap, condition (C) and m_O
+  = |O|/2, and, under (C) with c in O, the group G_O, checked to act
+  regularly on O, and the orders n_tau and m_tau of the element tau with
+  tau(e) = c. Depth 2: 96 of the 288 flows satisfy (C), all of them
+  commuting with the swap on all slots. Depth 3, weighted by the orbits:
+  107,520 of the 2,257,920 flows satisfy (C), 21,504 of them commuting with
+  the swap on all slots; renaming keeps these data (checked on 300 flows).
+  At both depths, every flow with (C) satisfies (H) with the L of
+  `frag:prop-one-check`, and a search of the vectors T_w(0) finds the level
+  L at e exactly when c lies in O (2,416 searches at depth 3), as
+  `frag:cor-one-check-height` requires through `frag:cor-check-double`;
+  every flow with c outside O satisfies (H) with L = 1 (32 at depth 2,
+  172,032 at depth 3); every flow with (H) has L <= 1 + m_O, and L <= m_O
+  when it fails (C); and at depth 3 the 1,536 flows with (C) of level 5 are
+  renamings of the twisted registers R(3, t) with t odd. For the twisted
+  registers at depths 2 to 6, (C) holds on all slots, O is all the slots,
+  n_tau = n/gcd(t, n) and m_tau = m/gcd(t, m), so that `frag:prop-one-check`
+  gives the levels of `frag:cor-twisted`. One check, decided: for every
+  flow, the script computes the live set Lambda (checked to be a union of
+  lanes that holds every token set and lies in O when it holds e), the slot
+  o'_Lambda, the reduced completion and the group G_Lambda, checked to send
+  o to every slot of Lambda; a search for relays over the slots and the
+  pairs of slots, which visits at most n^2 states; the ready pairs, by a
+  search back from (e, c), against a forward search at depth 2 and on 200
+  flows of depth 3; and whether the flow is functional, with tau, n_tau and
+  m_tau. At depths 2 and 3, (H) holds exactly when there is no relay (80 of
+  the 288 flows of depth 2 have one, and 1,539,072 of the 2,257,920 of depth
+  3); every flow with c or e outside Lambda satisfies (H) with L = 1 (64 and
+  344,064); the others have L <= |Lambda| - 1 under (H), and a relay exactly
+  when some pair (s, o) with s in Lambda - {o, o'_Lambda} is ready; renaming
+  keeps these data (checked on 200 flows of depth 3). Functional flows: 112
+  at depth 2 (96 with G_Lambda commutative) and 218,112 at depth 3 (132,096
+  with G_Lambda commutative, 104,448 of these without (C)); each satisfies
+  (H) with L <= n_tau - 1, L = 1 + min(m_tau, n_tau - 2) when G_Lambda is
+  commutative, and n_tau <= |Lambda|/2 and L <= |Lambda|/2 - 1 otherwise
+  (for 23,040 of these flows of depth 3, 2 n_tau does not divide |Lambda|);
+  under (C) with c in O, Lambda = O and tau is that of
+  `frag:prop-one-check`. The flows that are not functional and satisfy (H),
+  32 at depth 2 and 156,672 at depth 3, have L <= |Lambda|/2. The twisted
+  registers at depth 4 have no relay, and Lambda holds all their slots. The
+  flow of `frag:ex-dead-lane`: L = 4 from G(P), with Lambda, o'_Lambda, the
+  cycle pi-hat_Lambda, tau, n_tau = 6 and m_tau = 3. Sums: the token graph
+  of f_1 + ... + f_q + S and the relay graph, checked against the code for
+  single flows on all 288 flows of depth 2; of the 21,528 sums of two
+  different flows of depth 2 that satisfy (H), the 17,696 with a cycle of
+  relays violate (H) and the other 3,832 satisfy it; of 600 random sums of
+  two such flows of depth 3, the 573 with a cycle of relays violate (H). The
+  sum of `frag:ex-relay-sums`: its flows against their terms and printed
+  maps, the live sets {0, 4} and {1, 2, 5, 6}, each flow alone with (H) and
+  L = 1, the relay graph {f_2 -> f_1} with the relay S f_1 S f_2 S, the word
+  y on (1, x, 1, 0, 0, 1, 1, 0) for x = 1 to 50 and from 0, the levels 1, 1,
+  3, 5, 7 and 9 at the slot 1 after 1 to 6 laps, and the jumps of y^6, each
+  jump of f_2 received by a token made before the token that makes it.
+  Supports the computation after `frag:prop-conveyor`,
+  `frag:prop-one-check`, `frag:cor-one-check-height`, `frag:cor-twisted`,
+  `frag:cor-reaching-top`, `frag:lem-live-set`,
+  `frag:thm-one-check-decided`, `frag:cor-one-check-pairs`,
+  `frag:cor-functional`, `frag:ex-dead-lane`, `frag:prop-relay-sums` and
+  `frag:ex-relay-sums`. 127.7 s. `f222dd2d9ce506e9`. Its output is that of
+  its first run in this form, reproduced byte for byte.
+- `check_H_one_check_pairs.py`. Single flows with one check that drops no
+  slot: the set W of the pairs of slots of Lambda that the moves of the
+  letters and their reverses join to (e, c), the orbit of (e, c) under
+  G_Lambda, whether W is the graph of a partial injection, whether the flow
+  is functional (tau built slot by slot), the least partition of Lambda
+  that G_Lambda keeps with c and e in one block, the ready tuples and the
+  lineage starts of `frag:prop-lineage-starts` (by a search back from the
+  tuples whose jump gives a lineage start with one member fewer; a word read
+  off the search moves each lineage start with its jumps), and (H) and L
+  from the token graph G(P) of `frag:thm-doubling`. Flows given by a live
+  set alone are placed on the lanes of a depth by the construction of
+  `frag:lem-prescribed-live-set`, and the flow built has the live set,
+  o'_Lambda and pi-hat_Lambda of the lemma. On all 288 flows of depth 2 and
+  on the 1,440 flows of depth 3 with (c, e, o, new) = (0, 1, 2, 3) or (0, 4,
+  1, 2): when W is the graph of a partial injection, (H) holds (144 and 462
+  flows); with (o'_Lambda, o) in W, the flow is functional and W is the
+  graph of tau (112 and 166); otherwise L <= |Lambda|/2, and the path of the
+  partial injection from o has its slots in different lanes (32 and 296);
+  under (H), L <= b - 1 for the least partition through the check, whose
+  block of o holds o'_Lambda and every slot that ready pairs reach from o;
+  for functional flows the orbits of tau are blocks of n_tau slots through
+  the check; and under (H) the ready tuples of two members are the ready
+  pairs, consecutive members of ready tuples form ready pairs, parts (3),
+  (4) and (6) of `frag:prop-lineage-starts` hold, the members of each
+  lineage start of the flows that are not functional lie in different lanes
+  (32 and 296), and the bound of part (1) is L (all 144 and 462 flows). The
+  flow of `frag:ex-pairs-not-injective`: Lambda, o'_Lambda = 3, the 24
+  ready pairs, (2, 3) and (2, 7) through the words f and S f S f, |W| = 96,
+  not functional, the halves as blocks exchanged by the swap, L = 3 from
+  G(P) (526 token sets) and from the 126,958 vectors T_w(0), and one lineage
+  start of each of 1, 2 and 3 members, among the slots 0 to 7, in different
+  lanes, with the bound 3. The flows of `frag:ex-levels-grow`, for k = 3, 5,
+  ..., 41 and p = 2, ..., 40: the ready pairs and W are the sets B of the
+  proof, graphs of partial injections in which no pair ends at o, with paths
+  of k and p slots from o; the flows are not functional; the words of the
+  example end with the levels (k + 3)/2 and p at o and never go above them;
+  and, for family (2), the token sets of its word before the last letters
+  f^(3p-1) are those of the proof of L = p, letter by letter, and these
+  last letters move a walk from o with p - 1 jumps, at their letters 5, 8,
+  ..., 3p - 1, back to o. Exact L from G(P): 3 and 4 for k = 3 and 5, each
+  at two depths, and 2, 3 and 4 for p = 2, 3 and 4, each with one lineage
+  start of each number of members up to L, in different lanes, and the
+  bound L. The flow of `frag:ex-outside-cases`, at depth 5: sigma
+  pi-hat_Lambda^5 with cycles of lengths 3, 4 and 13 and its 52-th power the
+  cycle (10 19 16), pi-hat_Lambda odd with 7 cycles, the conjugates of that
+  cycle under G_Lambda all 2,280 cycles of three of the 20 slots, no
+  partition other than {Lambda} through any pair of slots, the 24 ready
+  pairs, (3, 1) and (3, 5) through their words, |W| = 380, not functional,
+  L = 3 (4,024 token sets), and one lineage start of each of 1, 2 and 3
+  members, among u_0 to u_7, in different lanes, with the bound 3. Supports
+  `frag:prop-check-blocks`, `frag:prop-ready-injective`,
+  `frag:prop-lineage-starts`, `frag:ex-pairs-not-injective`,
+  `frag:lem-prescribed-live-set`, `frag:ex-levels-grow` and
+  `frag:ex-outside-cases`. 11.5 s. `1b3116db9fa23304`. Its output is that of
+  its first run in this form, reproduced byte for byte.
 
 ## The scripts of `composition/` (Sections 2, 3 and 5)
 

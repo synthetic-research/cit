@@ -392,6 +392,177 @@ label = "focus:one-slot"
 [RES-129]
 label = "focus:finite-leaves"
 
+[RES-130]
+label = "frag:prop-route-flows"
+
+[RES-131]
+label = "frag:thm-two-clauses"
+
+[RES-132]
+label = "frag:prop-one-orbit"
+
+[RES-133]
+label = "frag:ex-tall-rings"
+
+[RES-134]
+label = "frag:lem-no-nesting"
+
+[RES-135]
+label = "frag:prop-graded"
+
+[RES-136]
+label = "frag:prop-ring-heights"
+
+[RES-137]
+label = "frag:cor-swap"
+
+[RES-138]
+label = "frag:lem-shift-graded"
+
+[RES-139]
+label = "frag:thm-shift-graded"
+
+[RES-140]
+label = "frag:thm-graded-cost"
+
+[RES-141]
+label = "frag:lem-shared-values"
+
+[RES-142]
+label = "frag:prop-disjoint"
+
+[RES-143]
+label = "frag:ex-chains"
+
+[RES-144]
+label = "frag:thm-slots"
+
+[RES-145]
+label = "frag:lem-levels"
+
+[RES-146]
+label = "frag:thm-doubling"
+
+[RES-147]
+label = "frag:cor-check-double"
+
+[RES-148]
+label = "frag:prop-conveyor"
+
+[RES-149]
+label = "frag:ex-halving"
+
+[RES-150]
+label = "frag:prop-halving"
+
+[RES-151]
+label = "frag:prop-pumping-zero"
+
+[RES-152]
+label = "frag:thm-check-double-cost"
+
+[RES-153]
+label = "frag:ex-check-double-sums"
+
+[RES-154]
+label = "frag:lem-gated-laps"
+
+[RES-155]
+label = "frag:lem-greedy-records"
+
+[RES-156]
+label = "frag:lem-monotone-runs"
+
+[RES-157]
+label = "frag:ex-level-seven"
+
+[RES-158]
+label = "frag:lem-surplus"
+
+[RES-159]
+label = "frag:lem-fixed-laps"
+
+[RES-230]
+label = "frag:thm-ring-criterion"
+
+[RES-231]
+label = "frag:thm-halving-machines"
+
+[RES-232]
+label = "frag:lem-bounded-walks"
+
+[RES-233]
+label = "frag:thm-level-bound"
+
+[RES-234]
+label = "frag:cor-deciding-doubling"
+
+[RES-235]
+label = "frag:thm-no-negative-cycle"
+
+[RES-236]
+label = "frag:ex-level-nine"
+
+[RES-237]
+label = "frag:prop-one-check"
+
+[RES-238]
+label = "frag:cor-one-check-height"
+
+[RES-239]
+label = "frag:cor-twisted"
+
+[RES-240]
+label = "frag:cor-reaching-top"
+
+[RES-241]
+label = "frag:ex-pop"
+
+[RES-242]
+label = "frag:lem-live-set"
+
+[RES-243]
+label = "frag:thm-one-check-decided"
+
+[RES-244]
+label = "frag:cor-one-check-pairs"
+
+[RES-245]
+label = "frag:cor-functional"
+
+[RES-246]
+label = "frag:ex-dead-lane"
+
+[RES-247]
+label = "frag:prop-relay-sums"
+
+[RES-248]
+label = "frag:ex-relay-sums"
+
+[RES-249]
+label = "frag:prop-check-blocks"
+
+[RES-250]
+label = "frag:prop-ready-injective"
+
+[RES-251]
+label = "frag:ex-pairs-not-injective"
+
+[RES-252]
+label = "frag:lem-prescribed-live-set"
+
+[RES-253]
+label = "frag:ex-levels-grow"
+
+[RES-254]
+label = "frag:ex-outside-cases"
+
+[RES-255]
+label = "frag:prop-lineage-starts"
+
+[RES-256]
+label = "frag:prop-counters"
+
 [RES-160]
 label = "focus:pattern-probe"
 

@@ -1,0 +1,11 @@
+K_2: depth 2, 1 flows; 31 level vectors (with 0), G(P) with 12 vertices and no cycle through an edge of weight 1; L = 3; level L at a slot e: yes; least uniform height 6; path of a word of 7 letters then K: height 6
+K_3: depth 3, 1 flows; 3159 level vectors (with 0), G(P) with 188 vertices and no cycle through an edge of weight 1; L = 5; level L at a slot e: yes; least uniform height 9; path of a word of 21 letters then K: height 9
+example after the corollary: depth 2, 1 flows; 6 level vectors (with 0), G(P) with 8 vertices and no cycle through an edge of weight 1; L = 1; level L at a slot e: yes; least uniform height 4; path of a word of 2 letters then f: height 4
+depth 2: the word f1 f3 S f1 S f3 f1 S f2 f3 gives the ten printed vectors
+depth 2, f1 + f2 + f3 + S: depth 2, 3 flows; 98 level vectors (with 0), G(P) with 28 vertices and no cycle through an edge of weight 1; L = 4; level L at a slot e: yes; least uniform height 7; path of a word of 10 letters then f1: height 7
+P6, one flow with two checks: depth 3, 1 flows; 73 level vectors (with 0), G(P) with 96 vertices and no cycle through an edge of weight 1; L = 6; level L at a slot e: yes; least uniform height 10; path of a word of 15 letters then f: height 10
+P9, two flows with one check each: depth 3, 2 flows; 381 level vectors (with 0), G(P) with 208 vertices and no cycle through an edge of weight 1; L = 9; level L at a slot e: yes; least uniform height 13; path of a word of 29 letters then f1: height 13
+P15, three flows with one check each: depth 3, 3 flows; 2749 level vectors (with 0), G(P) with 334 vertices and no cycle through an edge of weight 1; L = 15; level L at a slot e: yes; least uniform height 19; path of a word of 53 letters then f3: height 19
+reduction, common word a: depth 5, 6 flows; the word start read_a collapse test_1 test_2 raises the counter by 2 in each of 4 rounds; G(P) with 384 vertices has a cycle through an edge of weight 1; the cycle of the word does not unify
+reduction, no common word: depth 5, 6 flows; 159 level vectors (with 0), G(P) with 332 vertices and no cycle through an edge of weight 1; L = 3
+all comparisons agree

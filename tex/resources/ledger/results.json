@@ -138,7 +138,8 @@
     "flows:balanced",
     "prop:paths-cycles",
     "comp:branching",
-    "thm:automaton"
+    "thm:automaton",
+    "frag:lem-shift-graded"
    ],
    "fingerprint": "b066c1057731c378",
    "proof_fingerprint": null,
@@ -229,7 +230,16 @@
    "cited_by": [
     "flows:balanced",
     "thm:composition-bound",
-    "comp:residual-size"
+    "comp:residual-size",
+    "thm:fragments",
+    "frag:prop-graded",
+    "frag:thm-graded-cost",
+    "frag:prop-route-flows",
+    "frag:lem-shared-values",
+    "frag:prop-disjoint",
+    "frag:thm-shift-graded",
+    "frag:lem-levels",
+    "frag:lem-stack-rounds"
    ],
    "fingerprint": "684d3c07d37e4089",
    "proof_fingerprint": "be7aad2d9b76e4e8",
@@ -4144,8 +4154,8 @@
    "title": "Clashes and cycles",
    "label": "frag:lem-cells",
    "file": "sections/s7-fragments.tex",
-   "line": 89,
-   "end_line": 101,
+   "line": 90,
+   "end_line": 102,
    "section": "7.1",
    "section_title": "Cells and heights",
    "status_class": "by hand",
@@ -4163,7 +4173,11 @@
    "cited_by": [
     "frag:prop-low-rank",
     "frag:prop-fixed-height",
-    "thm:fragments"
+    "thm:fragments",
+    "frag:prop-graded",
+    "frag:thm-graded-cost",
+    "frag:prop-route-flows",
+    "frag:lem-shift-graded"
    ],
    "fingerprint": "7183fc36a1dd2ee5",
    "proof_fingerprint": "3f844b2b1f19adf7",
@@ -4178,8 +4192,8 @@
    "title": "Height bounds",
    "label": "def:height-bound",
    "file": "sections/s7-fragments.tex",
-   "line": 126,
-   "end_line": 132,
+   "line": 127,
+   "end_line": 133,
    "section": "7.1",
    "section_title": "Cells and heights",
    "status_class": "none",
@@ -4202,8 +4216,8 @@
    "title": "Growth that stops",
    "label": "frag:ex-growth",
    "file": "sections/s7-fragments.tex",
-   "line": 138,
-   "end_line": 152,
+   "line": 139,
+   "end_line": 153,
    "section": "7.1",
    "section_title": "Cells and heights",
    "status_class": "none",
@@ -4226,8 +4240,8 @@
    "title": "Low cycle rank",
    "label": "frag:prop-low-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 161,
-   "end_line": 169,
+   "line": 162,
+   "end_line": 170,
    "section": "7.2",
    "section_title": "Small witnesses",
    "status_class": "by hand",
@@ -4248,6 +4262,8 @@
    "cited_by": [
     "frag:prop-fixed-height",
     "thm:fragments",
+    "frag:thm-graded-cost",
+    "frag:prop-route-flows",
     "frag:thm-limits"
    ],
    "fingerprint": "eaf0cd174307ddb6",
@@ -4263,8 +4279,8 @@
    "title": "Fixed height",
    "label": "frag:prop-fixed-height",
    "file": "sections/s7-fragments.tex",
-   "line": 188,
-   "end_line": 202,
+   "line": 189,
+   "end_line": 203,
    "section": "7.2",
    "section_title": "Small witnesses",
    "status_class": "by hand",
@@ -4285,8 +4301,14 @@
    "cites_sections": [],
    "cited_by": [
     "thm:fragments",
+    "frag:prop-graded",
     "frag:prop-contraction",
-    "frag:prop-cycle-rank"
+    "frag:prop-cycle-rank",
+    "frag:thm-shift-graded",
+    "frag:prop-ring-heights",
+    "frag:thm-slots",
+    "frag:thm-doubling",
+    "frag:thm-halving-machines"
    ],
    "fingerprint": "a3caba0a99f9d1d6",
    "proof_fingerprint": "af85cada0478aabd",
@@ -4301,8 +4323,8 @@
    "title": "Address automaton",
    "label": "frag:def-automaton",
    "file": "sections/s7-fragments.tex",
-   "line": 244,
-   "end_line": 266,
+   "line": 245,
+   "end_line": 267,
    "section": "7.3",
    "section_title": "Address pumping",
    "status_class": "none",
@@ -4325,8 +4347,8 @@
    "title": "Address pumping",
    "label": "frag:lem-pumping",
    "file": "sections/s7-fragments.tex",
-   "line": 288,
-   "end_line": 304,
+   "line": 289,
+   "end_line": 305,
    "section": "7.3",
    "section_title": "Address pumping",
    "status_class": "by hand",
@@ -4335,8 +4357,8 @@
    "proofs": [
     {
      "file": "sections/s7-fragments.tex",
-     "line": 307,
-     "end_line": 353
+     "line": 308,
+     "end_line": 354
     }
    ],
    "cites": [],
@@ -4358,8 +4380,8 @@
    "title": "Folding",
    "label": "frag:lem-folding",
    "file": "sections/s7-fragments.tex",
-   "line": 419,
-   "end_line": 426,
+   "line": 420,
+   "end_line": 427,
    "section": "7.4",
    "section_title": "Folding",
    "status_class": "by hand",
@@ -4368,8 +4390,8 @@
    "proofs": [
     {
      "file": "sections/s7-fragments.tex",
-     "line": 429,
-     "end_line": 442
+     "line": 430,
+     "end_line": 443
     }
    ],
    "cites": [],
@@ -4391,8 +4413,8 @@
    "title": "Folding certificates",
    "label": "frag:prop-certificates",
    "file": "sections/s7-fragments.tex",
-   "line": 447,
-   "end_line": 461,
+   "line": 448,
+   "end_line": 462,
    "section": "7.4",
    "section_title": "Folding",
    "status_class": "by hand",
@@ -4428,8 +4450,8 @@
    "title": "Marked contexts",
    "label": "frag:lem-marked",
    "file": "sections/s7-fragments.tex",
-   "line": 512,
-   "end_line": 540,
+   "line": 513,
+   "end_line": 541,
    "section": "7.5",
    "section_title": "Marked contexts",
    "status_class": "by hand",
@@ -4460,8 +4482,8 @@
    "title": "Codings",
    "label": "frag:lem-codings",
    "file": "sections/s7-fragments.tex",
-   "line": 622,
-   "end_line": 647,
+   "line": 623,
+   "end_line": 648,
    "section": "7.6",
    "section_title": "Comparing words",
    "status_class": "by hand",
@@ -4492,8 +4514,8 @@
    "title": "Decidable fragments",
    "label": "thm:fragments",
    "file": "sections/s7-fragments.tex",
-   "line": 737,
-   "end_line": 746,
+   "line": 810,
+   "end_line": 818,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -4502,53 +4524,83 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 433,
-     "end_line": 469
+     "line": 434,
+     "end_line": 470
     },
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 478,
-     "end_line": 502
+     "end_line": 511
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 504,
-     "end_line": 531
+     "line": 518,
+     "end_line": 542
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 614,
-     "end_line": 653
+     "line": 544,
+     "end_line": 571
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 659,
-     "end_line": 736
+     "line": 591,
+     "end_line": 680
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 742,
-     "end_line": 800
+     "line": 686,
+     "end_line": 717
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 845,
-     "end_line": 893
+     "line": 1114,
+     "end_line": 1225
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 899,
-     "end_line": 980
+     "line": 1506,
+     "end_line": 1545
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1005,
-     "end_line": 1013
+     "line": 1551,
+     "end_line": 1628
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1345,
-     "end_line": 1383
+     "line": 1634,
+     "end_line": 1715
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1760,
+     "end_line": 1808
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1814,
+     "end_line": 1895
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1923,
+     "end_line": 1964
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1966,
+     "end_line": 1982
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2314,
+     "end_line": 2352
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5416,
+     "end_line": 5450
     }
    ],
    "cites": [
@@ -4556,33 +4608,139 @@
     "frag:lem-pumping",
     "frag:lem-forced",
     "frag:prop-certificates",
-    "frag:prop-low-rank",
     "frag:prop-fixed-height",
+    "frag:prop-low-rank",
+    "frag:lem-no-nesting",
+    "frag:prop-route-flows",
+    "frag:lem-cells",
+    "flows:stages",
+    "frag:prop-disjoint",
+    "frag:lem-shift-graded",
+    "frag:thm-graded-cost",
     "frag:lem-right-factors",
     "frag:lem-marked",
-    "frag:lem-cells",
     "frag:lem-stack-rounds",
-    "frag:prop-cycle-rank"
+    "frag:prop-cycle-rank",
+    "frag:thm-slots",
+    "frag:cor-check-double",
+    "frag:thm-one-check-decided",
+    "frag:prop-one-check",
+    "frag:cor-one-check-height",
+    "frag:thm-doubling",
+    "frag:thm-halving-machines",
+    "frag:cor-deciding-doubling",
+    "frag:thm-no-negative-cycle"
    ],
    "cites_sections": [
-    "frag:app-factor"
+    "frag:sec-two-positions",
+    "frag:app-factor",
+    "frag:app-doubling"
    ],
-   "cited_by": [],
-   "fingerprint": "3bb54bb13377f06d",
-   "proof_fingerprint": "fd641f9e4cb56395",
-   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to\n$7$, $9$ and $10$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
+   "cited_by": [
+    "frag:cor-swap",
+    "frag:thm-shift-graded",
+    "frag:prop-ring-heights"
+   ],
+   "fingerprint": "000c7b4ff8c3a5ae",
+   "proof_fingerprint": "882b798155759fd1",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
+   "checks": []
+  },
+  {
+   "id": "RES-135",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.13",
+   "title": "Graded clauses",
+   "label": "frag:prop-graded",
+   "file": "sections/s7-fragments.tex",
+   "line": 1006,
+   "end_line": 1020,
+   "section": "7.7",
+   "section_title": "The decidable fragments",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 686,
+     "end_line": 717
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 810,
+     "end_line": 821
+    }
+   ],
+   "cites": [
+    "frag:lem-cells",
+    "frag:prop-fixed-height",
+    "frag:lem-shift-graded",
+    "flows:stages"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-graded-cost"
+   ],
+   "fingerprint": "26521ba5d51e53f6",
+   "proof_fingerprint": "55eae5b4463280b8",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\ngraded, and let $h := \\hgt(P)$.\n\\begin{enumerate}\n\\item In every matching of $P$, any two related nodes have one depth, and\n  $\\equiv_j$ and $\\sim$ agree on the nodes of depth at most $j$, for every\n  $j \\ge 0$. So $P$ is stable after $h$ rounds, and lies in row $8$ with $k\n  = h$.\n\\item The principal product of two graded flows, when it is defined, is a\n  graded flow whose height is at most the larger of their heights. So the\n  principal products of any number of flows taken from a finite set of\n  graded flows are finitely many, up to renaming.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-140",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.14",
+   "title": "Deciding (H) on graded clauses",
+   "label": "frag:thm-graded-cost",
+   "file": "sections/s7-fragments.tex",
+   "line": 1039,
+   "end_line": 1054,
+   "section": "7.7",
+   "section_title": "The decidable fragments",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 823,
+     "end_line": 1112
+    }
+   ],
+   "cites": [
+    "frag:lem-cells",
+    "frag:prop-low-rank",
+    "flows:stages",
+    "frag:prop-graded",
+    "dec:two-stack"
+   ],
+   "cites_sections": [
+    "frag:sec-two-positions"
+   ],
+   "cited_by": [
+    "thm:fragments",
+    "frag:thm-shift-graded",
+    "frag:prop-counters",
+    "frag:thm-doubling"
+   ],
+   "fingerprint": "d80da1ce3fa43996",
+   "proof_fingerprint": "8602f0ad72114c5d",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\ngraded, and let $h := \\hgt(P)$.\n\\begin{enumerate}\n\\item The programme $P$ satisfies \\textup{(H)} on $R$ exactly when every\n  tree matching of $P$ is solvable.\n\\item Let each index of $P$ with a position on $R$ have exactly two, the\n  negative and the positive literal of one symbol $\\sy b$, the same for all\n  indices. Then whether $P$ satisfies \\textup{(H)} on $R$ is decided in\n  space $2^{O(h)}$ times a polynomial in the size of $P$.\n\\item Deciding \\textup{(H)} on the programmes of \\textup{(2)} is\n  EXPSPACE-complete, and on those of them with $h \\le 1 + \\log_2\n  \\size{P}$ it is PSPACE-complete.\n\\end{enumerate}",
    "checks": []
   },
   {
    "id": "RES-083",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.13",
+   "number": "7.15",
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 856,
-   "end_line": 877,
+   "line": 1105,
+   "end_line": 1126,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -4591,8 +4749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1019,
-     "end_line": 1086
+     "line": 1988,
+     "end_line": 2055
     }
    ],
    "cites": [
@@ -4611,12 +4769,12 @@
    "id": "RES-084",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.14",
+   "number": "7.16",
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 891,
-   "end_line": 898,
+   "line": 1140,
+   "end_line": 1147,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -4625,8 +4783,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1088,
-     "end_line": 1103
+     "line": 2057,
+     "end_line": 2072
     }
    ],
    "cites": [
@@ -4643,12 +4801,12 @@
    "id": "RES-120",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.15",
+   "number": "7.17",
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 920,
-   "end_line": 938,
+   "line": 1169,
+   "end_line": 1187,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -4657,8 +4815,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1174,
-     "end_line": 1274
+     "line": 2143,
+     "end_line": 2243
     }
    ],
    "cites": [
@@ -4668,7 +4826,10 @@
     "frag:sec-table"
    ],
    "cited_by": [
-    "thm:fragments"
+    "thm:fragments",
+    "frag:prop-route-flows",
+    "frag:prop-ring-heights",
+    "frag:thm-doubling"
    ],
    "fingerprint": "8c665b5cb3a29241",
    "proof_fingerprint": "2ec2dbebca893dfb",
@@ -4679,12 +4840,12 @@
    "id": "RES-121",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "7.16",
+   "number": "7.18",
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 972,
-   "end_line": 979,
+   "line": 1226,
+   "end_line": 1233,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -4693,8 +4854,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1276,
-     "end_line": 1343
+     "line": 2245,
+     "end_line": 2312
     }
    ],
    "cites": [],
@@ -4706,16 +4867,1884 @@
    "checks": []
   },
   {
+   "id": "RES-130",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.19",
+   "title": "Route flows",
+   "label": "frag:prop-route-flows",
+   "file": "sections/s7-fragments.tex",
+   "line": 1309,
+   "end_line": 1332,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2362,
+     "end_line": 2446
+    }
+   ],
+   "cites": [
+    "frag:lem-cells",
+    "frag:prop-cycle-rank",
+    "frag:prop-low-rank",
+    "flows:stages"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:thm-two-clauses",
+    "frag:cor-swap",
+    "frag:lem-shared-values",
+    "frag:prop-one-orbit",
+    "frag:thm-shift-graded",
+    "frag:prop-ring-heights",
+    "frag:ex-tall-rings",
+    "frag:thm-slots",
+    "frag:thm-doubling",
+    "frag:thm-halving-machines",
+    "frag:lem-stack-rounds",
+    "frag:lem-bounded-walks"
+   ],
+   "fingerprint": "cff8158073743336",
+   "proof_fingerprint": "8adfb3cbc1c4fed6",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that each\nindex has at most two positions on $R$.\n\\begin{enumerate}\n\\item Let $P$ satisfy \\textup{(H)} on $R$. Then it satisfies $\\UH$ on $R$\n  exactly when the flows of its closed routes are finitely many, up to\n  renaming. If their arguments have size at most $m$, every matching whose\n  graph is a cycle has a ground unifier within height $2m - 1$.\n\\item Let $\\rho$ be a closed route whose flow is defined and closes, as\n  when $P$ satisfies \\textup{(H)} on $R$. Then the flows of the routes $\\rho^n := \\rho \\cdots \\rho$, of $n \\ge 1$\n  copies of $\\rho$, are finitely many, up to renaming.\n\\item Let $P$ be a one-symbol programme on $R$. Then $P$ satisfies\n  \\textup{(H)} on $R$ exactly when the flow of every word is defined and\n  the flow of every closed route closes. When every negative position is\n  a partner of every positive one, every word is a closed route, and this\n  says that the flow of every word is defined and closes.\n\\item Let $\\sy b$ be a symbol. If \\textup{(H)} implies $\\UH$ on $\\{\\sy b\\}$\n  for every finite one-symbol programme on $\\{\\sy b\\}$ in which every\n  negative position is a partner of every positive one, then \\textup{(H)}\n  implies $\\UH$ on $R$ for every finite programme $P$ and every set $R$\n  such that each index has at most two positions on $R$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-131",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.20",
+   "title": "Two clauses suffice",
+   "label": "frag:thm-two-clauses",
+   "file": "sections/s7-fragments.tex",
+   "line": 1410,
+   "end_line": 1420,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2448,
+     "end_line": 2497
+    }
+   ],
+   "cites": [
+    "frag:prop-route-flows"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:cor-swap",
+    "frag:prop-one-orbit"
+   ],
+   "fingerprint": "cc34a97460bc3897",
+   "proof_fingerprint": "7851811bff8d73af",
+   "statement": "Let $P$, $Q$ and $k$ be as above.\n\\begin{enumerate}\n\\item $Q$ is a one-symbol programme on $R$ in which every negative position\n  is a partner of every positive one, and $\\hgt(Q) \\le \\hgt(P) + k - 1$.\n\\item $P$ satisfies \\textup{(H)} on $R$ exactly when $Q$ does.\n\\item If they do, $P$ satisfies $\\UH$ on $R$ exactly when $Q$ does. If the\n  flows of the words of $P$ are $N$ in number, up to renaming, those of\n  $Q$ are at least $N$ and at most $k(N + 1)^k$ in number.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-137",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.21",
+   "title": "One flow and the swap",
+   "label": "frag:cor-swap",
+   "file": "sections/s7-fragments.tex",
+   "line": 1437,
+   "end_line": 1446,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2499,
+     "end_line": 2517
+    }
+   ],
+   "cites": [
+    "frag:prop-route-flows",
+    "frag:thm-two-clauses",
+    "thm:fragments"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:prop-ring-heights"
+   ],
+   "fingerprint": "68c205458382dbce",
+   "proof_fingerprint": "65f3a2c792c3e8b9",
+   "statement": "Let $\\sy b$ be a symbol and $S$ the swap. Then \\textup{(H)} implies $\\UH$ on\n$R$ for every finite programme $P$ and every set $R$ such that each index\nhas at most two positions on $R$ exactly when the following holds for\nevery flow $f = [\\sy b^-(t), \\sy b^+(t')]$ such that, in $f + S$, every\nnegative position is a partner of every positive one: if $f + S$ satisfies\n\\textup{(H)} on $\\{\\sy b\\}$, the flows of its words are finitely many, up\nto renaming. It suffices that this hold when $t$ and $t'$ are both\nnonlinear and neither of their sets of variables contains the other.",
+   "checks": []
+  },
+  {
+   "id": "RES-141",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.22",
+   "title": "Shared values",
+   "label": "frag:lem-shared-values",
+   "file": "sections/s7-fragments.tex",
+   "line": 1479,
+   "end_line": 1503,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2519,
+     "end_line": 2573
+    }
+   ],
+   "cites": [
+    "flows:stages",
+    "frag:prop-route-flows"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-slots"
+   ],
+   "fingerprint": "69633eaab3862a15",
+   "proof_fingerprint": "4565c263c588fd46",
+   "statement": "Let $k$, $g$, $\\bar x$ and $K_0, \\dots, K_{k-1}$ be as above, and $Q := g +\nC_k$, on $\\{\\sy b\\}$.\n\\begin{enumerate}\n\\item For $n \\ge 2$ and $0 \\le e_1, \\dots, e_{n-1} < k$, the flow of the\n  word $g\\, C_k^{e_1}\\, g \\cdots C_k^{e_{n-1}}\\, g$ of $Q$ is defined\n  exactly when $K_{e_1}, \\dots, K_{e_{n-1}}$ and their principal product\n  $A = [\\sy b^-(\\bar a), \\sy b^+(\\bar a')]$ are. It is then $[\\sy\n  b^-(t[\\bar a/\\bar x]), \\sy b^+(t'[\\bar a'/\\bar x])]$, with fresh\n  variables in place of the other variables of $t$ and $t'$, and different\n  products $A$, up to renaming, give different flows.\n\\item For $0 \\le a, b < k$ and $e \\equiv a + b$ modulo $k$, the flow\n  $C_k^a\\, F\\, C_k^b$, for the flow $F$ of a word of \\textup{(1)} with the\n  product $A$, closes exactly when the principal product $A K_e$ is defined\n  and closes; and $C_k^a\\, g\\, C_k^b$ closes exactly when $K_e$ is defined\n  and closes.\n\\item Let every negative position of $Q$ be a partner of every positive\n  one. Then $Q$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when $K_0,\n  \\dots, K_{k-1}$ are defined and $K := K_0 + \\dots + K_{k-1}$ is a\n  programme on $\\{\\sy b\\}$ in which every negative position is a partner of\n  every positive one and which satisfies \\textup{(H)}. If they do, and the\n  flows of the words of $K$ are $N$ in number, up to renaming, those of $Q$\n  are at least $N$ and at most $k + k^2 (N + 1)$ in number.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-142",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.23",
+   "title": "Disjoint flows",
+   "label": "frag:prop-disjoint",
+   "file": "sections/s7-fragments.tex",
+   "line": 1524,
+   "end_line": 1541,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2575,
+     "end_line": 2608
+    }
+   ],
+   "cites": [
+    "flows:stages"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:lem-shift-graded",
+    "frag:thm-shift-graded"
+   ],
+   "fingerprint": "d3161835b70846f5",
+   "proof_fingerprint": "9fcb170089d56b08",
+   "statement": "Let $A$ be a finite set of flows on one symbol $\\sy b$.\n\\begin{enumerate}\n\\item Let the principal product $F$ of flows $E_1, \\dots, E_n$ be defined,\n  and let the principal product of $E_i, \\dots, E_l$ be disjoint, for some\n  $1 \\le i \\le l \\le n$. Then $F$ is disjoint, its left argument is, up to\n  renaming, that of the principal product of $E_1, \\dots, E_l$, and its\n  right argument that of the principal product of $E_i, \\dots, E_n$.\n\\item If the products over $A$ that are not disjoint are $N$ in number, up\n  to renaming, the disjoint ones are at most $((N + 1) \\lvert A \\rvert)^2$\n  in number.\n\\item Let $A = B \\cup \\{g\\}$, where the products over $B$ are finitely\n  many, up to renaming, and let $N \\ge 1$. If every principal product of\n  $g, G_1, g, G_2, \\dots, G_{N-1}, g$, where each $G_i$ is a product over\n  $B$ or is left out, is undefined or disjoint, then the products over $A$\n  are finitely many, up to renaming.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-132",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.24",
+   "title": "One orbit",
+   "label": "frag:prop-one-orbit",
+   "file": "sections/s7-fragments.tex",
+   "line": 1565,
+   "end_line": 1581,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2610,
+     "end_line": 2664
+    }
+   ],
+   "cites": [
+    "frag:prop-route-flows",
+    "frag:thm-two-clauses"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-doubling",
+    "frag:lem-stack-rounds"
+   ],
+   "fingerprint": "7e8282085957e38d",
+   "proof_fingerprint": "91aad79b95774896",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that each\nindex has at most two positions on $R$, and let $P$ satisfy \\textup{(H)}\non $R$.\n\\begin{enumerate}\n\\item The right argument of the flow of a route $\\rho s$, with its last\n  step $s$, depends only on the right argument of the flow of $\\rho$ and on\n  $s$. The programme $P$ satisfies $\\UH$ on $R$ exactly when the pairs of\n  the right argument of the flow of a route and of its last step are\n  finitely many, up to renaming.\n\\item If $P$ is a one-symbol programme in which every negative position is\n  a partner of every positive one, it satisfies $\\UH$ on $R$ exactly when\n  the right arguments of the flows of its words are finitely many, up to\n  renaming.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-138",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.25",
+   "title": "Shift-graded products",
+   "label": "frag:lem-shift-graded",
+   "file": "sections/s7-fragments.tex",
+   "line": 1617,
+   "end_line": 1631,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 719,
+     "end_line": 808
+    }
+   ],
+   "cites": [
+    "flows:product",
+    "frag:lem-cells",
+    "frag:prop-disjoint"
+   ],
+   "cites_sections": [
+    "frag:sec-cells"
+   ],
+   "cited_by": [
+    "thm:fragments",
+    "frag:prop-graded",
+    "frag:thm-shift-graded"
+   ],
+   "fingerprint": "e9edefeae35993c9",
+   "proof_fingerprint": "b6ffdd49167c249c",
+   "statement": "Let $E_1, \\dots, E_n$ be shift-graded flows, $n \\ge 1$, whose arguments\nhave height at most $h$, and let their principal product $F = [\\sy\na^-(u), \\sy d^+(u')]$ be defined. For $1 \\le i \\le n$, let $F_{\\le i}$ and\n$F_{\\ge i}$ be the principal products of $E_1, \\dots, E_i$ and of $E_i,\n\\dots, E_n$.\n\\begin{enumerate}\n\\item The flow $F$ is shift-graded. If it is not disjoint, then no $E_i$ is\n  disjoint, and $\\frsh(F) = \\frsh(E_1) + \\dots + \\frsh(E_n)$.\n\\item $\\hgt(u) \\le h + \\max\\, (\\{0\\} \\cup \\{-\\frsh(F_{\\le i}) : 1 \\le i\n  \\le n,\\ F_{\\le i} \\text{ not disjoint}\\})$.\n\\item $\\hgt(u') \\le h + \\max\\, (\\{0\\} \\cup \\{\\frsh(F_{\\ge i}) : 1 \\le i\n  \\le n,\\ F_{\\ge i} \\text{ not disjoint}\\})$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-139",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.26",
+   "title": "Shift-graded clauses",
+   "label": "frag:thm-shift-graded",
+   "file": "sections/s7-fragments.tex",
+   "line": 1646,
+   "end_line": 1666,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1114,
+     "end_line": 1225
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1227,
+     "end_line": 1254
+    }
+   ],
+   "cites": [
+    "flows:stages",
+    "frag:prop-disjoint",
+    "frag:lem-shift-graded",
+    "frag:prop-route-flows",
+    "frag:prop-fixed-height",
+    "frag:thm-graded-cost",
+    "thm:fragments"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:ex-chains",
+    "frag:prop-counters"
+   ],
+   "fingerprint": "1a90f38c3605664c",
+   "proof_fingerprint": "1e4baaf05897bec4",
+   "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$ is\nshift-graded. Let $h := \\hgt(P)$, let $c$ be the largest of the numbers\n$\\lvert \\frsh(E_j) \\rvert$ over the indices $j$ whose flows $E_j$ are not\ndisjoint, or $0$ if there is none, and let $\\nu$ be the number of the\ntriples $(u, Y, j)$ of a term $u$ of height at most $h$ whose symbols\noccur in the arguments on $R$, a set $Y$ of variables of $u$, and an index\n$j$ with a position on $R$, counted up to renamings of the variables.\n\\begin{enumerate}\n\\item If the flow of every closed route of $P$ that is defined closes, as\n  when $P$ satisfies \\textup{(H)} on $R$, the flow of every word of $P$\n  that is defined has arguments of height at most $h + c\\nu$, and these\n  flows are finitely many, up to renaming.\n\\item If $P$ satisfies \\textup{(H)} on $R$, it satisfies $\\Hd{d}$ on $R$ for\n  $d := h + c\\nu$, and the least such $d$ is the largest height of an\n  argument of the flow of a word. So $P$ satisfies \\textup{(H)} on $R$\n  exactly when it satisfies $\\Hd{h + c\\nu}$, and whether it does is\n  decidable.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-143",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.27",
+   "title": "Chains",
+   "label": "frag:ex-chains",
+   "file": "sections/s7-fragments.tex",
+   "line": 1723,
+   "end_line": 1738,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "frag:thm-shift-graded"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "9d3d8c861f0f1015",
+   "proof_fingerprint": null,
+   "statement": "For $k \\ge 1$ and different symbols $\\sy q_1, \\dots, \\sy q_{k+1}$ and $\\sy\no$, the programme $E_1 + \\dots + E_k$ on $\\{\\sy b\\}$ with\n\\begin{leftdisplay}\nE_i := [\\sy b^-((\\sy q_i, (y, \\sy o))),\\ \\sy b^+((\\sy q_{i+1}, y))]\n\\end{leftdisplay}\nis shift-graded, with $h = 2$, $c = 1$ and one variable in each clause.\nThe right argument of $E_i$ unifies with the left argument of $E_l$\nexactly when $l = i + 1$, so the words are the sequences $E_i E_{i+1}\n\\cdots E_l$, no route is closed, and the paths have the solutions of their\nequations, which bind the variable of each instance to the pair of the\nvariable of the next and $\\sy o$; so the programme satisfies (H). The\nleft argument of the flow of $E_1 \\cdots E_k$ has height $k + 1$, the\nlargest, so the least $d$ is $k + 1$ by\nTheorem~\\ref{frag:thm-shift-graded}(2).",
+   "checks": []
+  },
+  {
+   "id": "RES-256",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.28",
+   "title": "Counters",
+   "label": "frag:prop-counters",
+   "file": "sections/s7-fragments.tex",
+   "line": 1744,
+   "end_line": 1750,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1256,
+     "end_line": 1423
+    }
+   ],
+   "cites": [
+    "frag:thm-graded-cost",
+    "frag:thm-shift-graded"
+   ],
+   "cites_sections": [
+    "frag:sec-two-positions"
+   ],
+   "cited_by": [],
+   "fingerprint": "37ea6ea64f0450cf",
+   "proof_fingerprint": "e937ff42ddf85b70",
+   "statement": "For every $n \\ge 1$ there is a shift-graded one-symbol programme $\\Pi_n$\non $\\{\\sy b\\}$ with nine clauses, of height $h = n + 6$, with $c = 1$, six\nsymbols and at most $2n + 23$ variables in each clause, that satisfies\n\\textup{(H)} on $\\{\\sy b\\}$ and whose least $d$ is at least $2^{2^n - 1}\n+ n + 4 = 2^{2^{h-6} - 1} + h - 2$.",
+   "checks": []
+  },
+  {
+   "id": "RES-136",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.29",
+   "title": "Ring heights of two clauses",
+   "label": "frag:prop-ring-heights",
+   "file": "sections/s7-fragments.tex",
+   "line": 1780,
+   "end_line": 1795,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2666,
+     "end_line": 2740
+    }
+   ],
+   "cites": [
+    "frag:prop-cycle-rank",
+    "frag:prop-fixed-height",
+    "frag:prop-route-flows",
+    "frag:cor-swap",
+    "thm:fragments"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "0bf000d81ee1bd1a",
+   "proof_fingerprint": "8fe6ef514e0cfe10",
+   "statement": "Let $h, v \\ge 0$.\n\\begin{enumerate}\n\\item $D(h, v)$ is finite exactly when \\textup{(H)} implies $\\UH$ on\n  $\\{\\sy b\\}$ for every programme of $\\mathcal{C}(h, v)$, and one\n  procedure computes $D(h, v)$ from $h$ and $v$ whenever it is finite.\n\\item $D(h, v)$ is finite for all $h$ and $v$ exactly when\n  \\textup{(H)} implies $\\UH$ on $R$ for every finite programme $P$ and\n  every set $R$ such that each index has at most two positions on $R$.\n\\item Let $h \\ge 1$. Then $D(h, 2^{h-1}) \\ge 2^{h-1} + h - 2$, and $D(1,\n  v) = 1$. The least heights over which $D(h, v)$ is taken are at most\n  $2^{h+5} - 17$ on the programmes whose two negative arguments are linear,\n  or whose two positive arguments are, and at most $h$ on the graded ones,\n  where $h$ is reached.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-133",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.30",
+   "title": "Heights above the programme",
+   "label": "frag:ex-tall-rings",
+   "file": "sections/s7-fragments.tex",
+   "line": 1840,
+   "end_line": 1859,
+   "section": "7.9",
+   "section_title": "Two positions per index",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2767,
+     "end_line": 2805
+    }
+   ],
+   "cites": [
+    "frag:prop-route-flows"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "c488e1f793f20d92",
+   "proof_fingerprint": "b8856bb5fbcf195f",
+   "statement": "Let $k \\ge 0$ and $h := k + 2$. Let $Y := (y_1, (y_2, \\dots, (y_k, w)))$,\nwith $Y := w$ when $k = 0$, and\n\\begin{leftdisplay}\nf_h := [\\sy b^-(((x, Y), w)),\\ \\sy b^+(((x, x), z))].\n\\end{leftdisplay}\nThe programme $f_h + S$ lies in $\\mathcal{C}(h, h + 1)$, every negative\nposition in it is a partner of every positive one, and it satisfies (H) on\n$\\{\\sy b\\}$. The flow of its word $f_h f_h S$ is, with two copies $Y_1$ and\n$Y_2$ of $Y$, on $w_1$ and $w_2$, and the variable $z_2$ of the second\ncopy of $f_h$,\n\\begin{leftdisplay}\n[\\sy b^-(((Y_2, Y_1), w_1)),\\ \\sy b^+((z_2, (Y_2, Y_2)))].\n\\end{leftdisplay}\nIt closes: the equation of its two arguments asks for $z_2 \\eqd (Y_2,\nY_1)$ and $w_1 \\eqd (Y_2, Y_2)$, and the first argument becomes $((Y_2,\nY'_1), (Y_2, Y_2))$, of height $2h - 1$, where $Y'_1$ is $Y_1$ with $(Y_2,\nY_2)$ in place of $w_1$. So the matching of this word has least\nheight at least $2h - 1$, and $D(h, h + 1) \\ge 2h - 1$.",
+   "checks": []
+  },
+  {
+   "id": "RES-144",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.31",
+   "title": "Slots",
+   "label": "frag:thm-slots",
+   "file": "sections/s7-fragments.tex",
+   "line": 1918,
+   "end_line": 1938,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2810,
+     "end_line": 2930
+    }
+   ],
+   "cites": [
+    "frag:prop-fixed-height",
+    "frag:prop-route-flows",
+    "frag:lem-shared-values"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments"
+   ],
+   "fingerprint": "7ac5b2e865046aaf",
+   "proof_fingerprint": "c3bbb74bf7371f2c",
+   "statement": "Let $\\sy b$ be a symbol and $S$ the swap.\n\\begin{enumerate}\n\\item Let $A$ be a finite set of flows on $\\sy b$, all in sink-slot form at\n  one cut $F$ and one set $\\Sigma$ of sinks. Then the products over $A$\n  are finitely many, up to renaming.\n\\item Let $P$ be a finite one-symbol programme on a set $R$ of symbols,\n  over the symbol $\\sy b$, in which the flow of each index with a position\n  on $R$ is in sink-slot form at one cut $F$ and one set $\\Sigma$ of\n  sinks, or is the swap; if some flow is the swap, let $F$ be symmetric and\n  $\\bar a \\in \\Sigma$ for each $a \\in \\Sigma$. Then the flows of the words of\n  $P$ are finitely many, up to renaming; and if $m$ is the largest size of\n  their arguments, $P$ satisfies \\textup{(H)} on $R$ exactly when it\n  satisfies $\\Hd{2m - 1}$ on $R$, and whether it does is decidable.\n\\item Let $f$ be a flow on $\\sy b$ between pairs such that, for some order\n  of its common variables, its two shared-value flows $K_0$ and $K_1$ are\n  defined and in sink-slot form at one cut and one set of sinks. If $f + S$\n  satisfies \\textup{(H)} on $\\{\\sy b\\}$, the flows of its words are\n  finitely many, up to renaming.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-145",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.32",
+   "title": "Levels",
+   "label": "frag:lem-levels",
+   "file": "sections/s7-fragments.tex",
+   "line": 2000,
+   "end_line": 2007,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2932,
+     "end_line": 2948
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2950,
+     "end_line": 2976
+    }
+   ],
+   "cites": [
+    "flows:stages"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-doubling",
+    "frag:ex-relay-sums",
+    "frag:ex-check-double-sums",
+    "frag:ex-level-seven",
+    "frag:ex-level-nine",
+    "frag:lem-gated-laps",
+    "frag:thm-halving-machines",
+    "frag:ex-pop",
+    "frag:lem-stack-rounds"
+   ],
+   "fingerprint": "e5f8fe3ad5ece104",
+   "proof_fingerprint": "a467ecd7fce043ef",
+   "statement": "Let $f = [\\sy b^-(t), \\sy b^+(t')]$ be a machine flow of depth $r$ and $k\n\\in \\mathbb{N}^n$. Then $u(k)$ and $t$, renamed apart, unify, and for a\nprincipal unifier $\\theta$, $t'[\\theta]$ is $u(T_f(k))$, up to renaming.\nSo the flows of all the words of a doubling machine are defined, and the\nright argument of the flow of a word $w$ that contains a letter other than\n$S$ is $u(T_w(0))$, up to renaming.",
+   "checks": []
+  },
+  {
+   "id": "RES-146",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.33",
+   "title": "Doubling machines",
+   "label": "frag:thm-doubling",
+   "file": "sections/s7-fragments.tex",
+   "line": 2039,
+   "end_line": 2057,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 2978,
+     "end_line": 3237
+    }
+   ],
+   "cites": [
+    "frag:lem-levels",
+    "frag:prop-route-flows",
+    "frag:prop-one-orbit",
+    "frag:prop-fixed-height",
+    "frag:prop-cycle-rank",
+    "frag:thm-graded-cost"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:cor-check-double",
+    "frag:prop-pumping-zero",
+    "frag:thm-check-double-cost",
+    "frag:prop-one-check",
+    "frag:cor-one-check-height",
+    "frag:thm-one-check-decided",
+    "frag:prop-check-blocks",
+    "frag:prop-ready-injective",
+    "frag:prop-lineage-starts",
+    "frag:ex-levels-grow",
+    "frag:prop-relay-sums",
+    "frag:ex-level-seven",
+    "frag:ex-level-nine",
+    "frag:thm-no-negative-cycle",
+    "frag:lem-stack-rounds"
+   ],
+   "fingerprint": "e4b1e484bc16a759",
+   "proof_fingerprint": "389883791b8c32d3",
+   "statement": "Let $P$ be a doubling machine of depth $r$ without halving slots.\n\\begin{enumerate}\n\\item The following are equivalent: (a) $P$ satisfies \\textup{(H)} on\n  $\\{\\sy b\\}$; (b) $P$ satisfies $\\UH$ on $\\{\\sy b\\}$; (c) the flows of\n  the words of $P$ are finitely many, up to renaming; (d) the levels of $P$\n  are bounded; (e) no cycle of $G(P)$ has an edge of weight $1$.\n\\item Let them hold. Then $L = 0$ when $G(P)$ has no vertex, and otherwise\n  $L$ is $1$ plus the largest weight of a walk of $G(P)$; so $L$ is at most\n  the number of strongly connected components of $G(P)$, and at most $n\n  2^n$. The least $d$ such that $P$ satisfies $\\Hd{d}$ on $\\{\\sy b\\}$ is $r\n  + L + 1$ if $a_{T_w(0)}(u) = L$ for some word $w$, possibly empty, some\n  flow $f$ of $P$ and some variable $u$ of a pair slot of $f$; and it is $r +\n  L$ otherwise.\n\\item Deciding \\textup{(H)} on these machines is PSPACE-complete, already\n  on machines that satisfy \\textup{(H)} on $\\{\\sy b\\}$ exactly when they\n  satisfy $\\Hd{r + 2}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-147",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.34",
+   "title": "Check-and-double flows",
+   "label": "frag:cor-check-double",
+   "file": "sections/s7-fragments.tex",
+   "line": 2120,
+   "end_line": 2130,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3239,
+     "end_line": 3266
+    }
+   ],
+   "cites": [
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:prop-pumping-zero",
+    "frag:thm-check-double-cost",
+    "frag:cor-one-check-height",
+    "frag:thm-one-check-decided",
+    "frag:ex-relay-sums",
+    "frag:ex-check-double-sums"
+   ],
+   "fingerprint": "a08305307f217a7d",
+   "proof_fingerprint": "aedf7228834a23df",
+   "statement": "Let $P$ be a doubling machine of depth $r$ whose flows other than $S$ are\ncheck-and-double flows, and let $q$ be the number of the slots at which\none of these has a double. Then\n$P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when its levels are\nbounded. Then $L \\le 1 + q 2^{n-1}$, and the least $d$ such that $P$\nsatisfies $\\Hd{d}$ on $\\{\\sy b\\}$ is $r + L + 1$ if some vector $T_w(0)$\nhas the level $L$ at the checked slot of a check of a flow of $P$, and $r +\nL$ otherwise; so $P$ satisfies $\\Hd{r + q 2^{n-1} + 2}$. In particular, $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$\nwhen its levels are at most $1$.",
+   "checks": []
+  },
+  {
+   "id": "RES-151",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.35",
+   "title": "Pumping from $0$",
+   "label": "frag:prop-pumping-zero",
+   "file": "sections/s7-fragments.tex",
+   "line": 2166,
+   "end_line": 2170,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3268,
+     "end_line": 3319
+    }
+   ],
+   "cites": [
+    "frag:cor-check-double",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "0ae41c12b756f473",
+   "proof_fingerprint": "f3520a33a7bbacf6",
+   "statement": "Let $P$ be as in Corollary~\\ref{frag:cor-check-double}. Then $P$ violates\n\\textup{(H)} on $\\{\\sy b\\}$ exactly when, for some word $y$, the levels of\nthe words $y^i$, $i \\ge 1$, are unbounded.",
+   "checks": []
+  },
+  {
+   "id": "RES-152",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.36",
+   "title": "Deciding (H) with checks",
+   "label": "frag:thm-check-double-cost",
+   "file": "sections/s7-fragments.tex",
+   "line": 2191,
+   "end_line": 2202,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_check_double.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3321,
+     "end_line": 3490
+    }
+   ],
+   "cites": [
+    "frag:cor-check-double",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "dcc6b2b92c08e2e3",
+   "proof_fingerprint": "ed488502f501c59e",
+   "statement": "Let $P$ be as in Corollary~\\ref{frag:cor-check-double}, of depth $r$.\n\\begin{enumerate}\n\\item Deciding whether $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ is\n  PSPACE-complete.\n\\item Let $c \\ge 0$ be fixed. Then $P$ satisfies $\\Hd{r + c}$ on $\\{\\sy\n  b\\}$ exactly when no vector $T_w(0)$ has a level of at least $c + 1$, nor\n  a level of at least $c$ at the checked slot of a check of a flow of $P$;\n  and whether it does is decided in nondeterministic logarithmic space,\n  measured in the size of $P$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-148",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.37",
+   "title": "The conveyor",
+   "label": "frag:prop-conveyor",
+   "file": "sections/s7-fragments.tex",
+   "line": 2241,
+   "end_line": 2246,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3492,
+     "end_line": 3521
+    }
+   ],
+   "cites": [
+    "frag:cor-twisted",
+    "frag:prop-one-check"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "3a4328f373a9c3d9",
+   "proof_fingerprint": "947b46e472d27a0f",
+   "statement": "For $r \\ge 2$ and $m = 2^{r-1}$, the doubling machine $K_r + S$ satisfies\n\\textup{(H)} and $\\UH$ on $\\{\\sy b\\}$. Its largest level is $m + 1$,\nreached by the word $K_r (S K_r^{m-1})^m K_r^m$, and its least uniform\nheight is $r + m + 2$.",
+   "checks": []
+  },
+  {
+   "id": "RES-237",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.38",
+   "title": "One check commuting with the swap",
+   "label": "frag:prop-one-check",
+   "file": "sections/s7-fragments.tex",
+   "line": 2282,
+   "end_line": 2292,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3523,
+     "end_line": 3691
+    }
+   ],
+   "cites": [
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:prop-conveyor",
+    "frag:cor-one-check-height",
+    "frag:cor-twisted",
+    "frag:cor-reaching-top",
+    "frag:lem-live-set",
+    "frag:thm-one-check-decided",
+    "frag:cor-functional",
+    "frag:prop-relay-sums"
+   ],
+   "fingerprint": "33806356bfbe2131",
+   "proof_fingerprint": "c482d2a66a37be78",
+   "statement": "Let $r \\ge 2$, and let $f$ be a check-and-double flow of depth $r$ with one\ncheck $(c, e, o)$ that drops no slot and satisfies condition \\textup{(C)}.\nThen $f + S$ satisfies \\textup{(H)} and $\\UH$ on $\\{\\sy b\\}$, and its\nlargest level is\n\\begin{leftdisplay}\nL = 1 \\quad\\text{if } c \\notin O, \\qquad L = 1 + \\min(m_\\tau, n_\\tau - 2)\n\\quad\\text{if } c \\in O.\n\\end{leftdisplay}\nSo $L \\le 1 + m_O \\le 1 + m$.",
+   "checks": []
+  },
+  {
+   "id": "RES-238",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.39",
+   "title": "Least uniform height of one check",
+   "label": "frag:cor-one-check-height",
+   "file": "sections/s7-fragments.tex",
+   "line": 2313,
+   "end_line": 2317,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3693,
+     "end_line": 3711
+    }
+   ],
+   "cites": [
+    "frag:prop-one-check",
+    "frag:cor-check-double",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:cor-twisted"
+   ],
+   "fingerprint": "6f4a021d99b9cdcb",
+   "proof_fingerprint": "da12deb823ce8f7c",
+   "statement": "Let $f$ be as in Proposition~\\ref{frag:prop-one-check}. The least $d$ such\nthat $f + S$ satisfies $\\Hd{d}$ on $\\{\\sy b\\}$ is $r + L + 1$ if $c \\in\nO$, and $r + 1$ if $c \\notin O$.",
+   "checks": []
+  },
+  {
+   "id": "RES-239",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.40",
+   "title": "Twisted registers",
+   "label": "frag:cor-twisted",
+   "file": "sections/s7-fragments.tex",
+   "line": 2333,
+   "end_line": 2338,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3713,
+     "end_line": 3727
+    }
+   ],
+   "cites": [
+    "frag:prop-one-check",
+    "frag:cor-one-check-height"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:prop-conveyor",
+    "frag:cor-reaching-top"
+   ],
+   "fingerprint": "a49193bc70919db1",
+   "proof_fingerprint": "03f985bab176dbc1",
+   "statement": "For $r \\ge 2$ and $1 \\le t \\le n - 1$, the machine $R_{r, t} + S$ satisfies\n\\textup{(H)} and $\\UH$ on $\\{\\sy b\\}$, with $L = 1 + m / \\gcd(t, m)$ for\n$t \\ne m$ and $L = 1$ for $t = m$, and its least uniform height is $r + L\n+ 1$.",
+   "checks": []
+  },
+  {
+   "id": "RES-240",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.41",
+   "title": "Who reaches $m + 1$",
+   "label": "frag:cor-reaching-top",
+   "file": "sections/s7-fragments.tex",
+   "line": 2350,
+   "end_line": 2355,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3729,
+     "end_line": 3753
+    }
+   ],
+   "cites": [
+    "frag:prop-one-check",
+    "frag:cor-twisted"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "63428ec8d55dd353",
+   "proof_fingerprint": "fe578503656942a7",
+   "statement": "Let $f$ be as in Proposition~\\ref{frag:prop-one-check}. Then $f + S$ has\n$L = m + 1$ exactly when a permutation of the slots that commutes with the\nswap renames $f$ into a twisted register $R_{r, t}$ with $t$ odd, up to the\nnames of its variables and the order of its checked pair.",
+   "checks": []
+  },
+  {
+   "id": "RES-242",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.42",
+   "title": "Live set",
+   "label": "frag:lem-live-set",
+   "file": "sections/s7-fragments.tex",
+   "line": 2414,
+   "end_line": 2428,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3755,
+     "end_line": 3787
+    }
+   ],
+   "cites": [
+    "frag:prop-one-check"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-one-check-decided",
+    "frag:cor-one-check-pairs",
+    "frag:cor-functional",
+    "frag:prop-check-blocks",
+    "frag:prop-ready-injective",
+    "frag:prop-lineage-starts"
+   ],
+   "fingerprint": "76a980cf7c7df3ae",
+   "proof_fingerprint": "f4f830aa8a098789",
+   "statement": "Let $r \\ge 2$, let $f$ be a check-and-double flow of depth $r$ with one\ncheck $(c, e, o)$ that drops no slot, and let $\\Lambda$ be its live set.\n\\begin{enumerate}\n\\item $\\Lambda$ is a union of lanes, and every token set $\\Phi_w(\\emptyset)$\n  lies in $\\Lambda$.\n\\item If $e \\in \\Lambda$, then $G_\\Lambda$ sends $e$ to every slot of\n  $\\Lambda$, and $\\Lambda \\subseteq O$.\n\\item If $c, e \\in \\Lambda$, then $o \\ne o'_\\Lambda$, and $\\Phi_f(\\Omega) =\n  \\hat\\pi_\\Lambda((\\Omega \\setminus \\{e\\}) \\cup \\{c\\})$ for every token set\n  $\\Omega$, a set that does not hold $o'_\\Lambda$. So the token sets and the\n  token graph of $f + S$ are given by $\\hat\\pi_\\Lambda$ and $\\sigma$ on\n  $\\Lambda$, by the rules above.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-243",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.43",
+   "title": "One check, decided",
+   "label": "frag:thm-one-check-decided",
+   "file": "sections/s7-fragments.tex",
+   "line": 2440,
+   "end_line": 2453,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3789,
+     "end_line": 3861
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:prop-one-check",
+    "frag:thm-doubling",
+    "frag:cor-check-double"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:cor-one-check-pairs",
+    "frag:cor-functional",
+    "frag:prop-check-blocks",
+    "frag:prop-ready-injective",
+    "frag:prop-lineage-starts",
+    "frag:ex-levels-grow",
+    "frag:ex-relay-sums"
+   ],
+   "fingerprint": "1658043a43d70438",
+   "proof_fingerprint": "fc177f84e4a59aac",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}.\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when $f$ has no\n  relay, and then it satisfies $\\UH$.\n\\item Whether $f$ has a relay, and so whether $f + S$ satisfies\n  \\textup{(H)}, is decided in $O(n^2)$ operations from $c$, $e$, $o$ and\n  the moves of $f$.\n\\item If $c \\notin \\Lambda$ or $e \\notin \\Lambda$, then $f$ has no relay,\n  and $L = 1$. Under \\textup{(H)}, $L \\le \\lvert\\Lambda\\rvert - 1 \\le n -\n  1$, and the least $d$ such that $f + S$ satisfies $\\Hd{d}$ on $\\{\\sy b\\}$\n  is at most $r + \\lvert\\Lambda\\rvert$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-244",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.44",
+   "title": "Ready pairs",
+   "label": "frag:cor-one-check-pairs",
+   "file": "sections/s7-fragments.tex",
+   "line": 2475,
+   "end_line": 2481,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3863,
+     "end_line": 3880
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:thm-one-check-decided"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:cor-functional",
+    "frag:prop-ready-injective",
+    "frag:prop-lineage-starts",
+    "frag:ex-pairs-not-injective",
+    "frag:ex-outside-cases"
+   ],
+   "fingerprint": "8d9f09e2f23e768d",
+   "proof_fingerprint": "343fe98ad20e8015",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$.\nThen $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when no pair $(s,\no)$ with $s \\in \\Lambda \\setminus \\{o, o'_\\Lambda\\}$ is ready; and the ready\npairs are found in $O(n^2)$ operations, by a search back from $(e,\nc)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-245",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.45",
+   "title": "Functional flows",
+   "label": "frag:cor-functional",
+   "file": "sections/s7-fragments.tex",
+   "line": 2498,
+   "end_line": 2517,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3882,
+     "end_line": 3961
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:prop-one-check",
+    "frag:cor-one-check-pairs",
+    "frag:thm-one-check-decided"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:ex-dead-lane",
+    "frag:ex-outside-cases"
+   ],
+   "fingerprint": "64b5ebe44acc7f48",
+   "proof_fingerprint": "491ebdf5fcc22f1a",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$. If\n$G_\\Lambda$ is commutative, then $f$ is functional, and $\\tau \\in\nG_\\Lambda$. If $f$ is functional, then:\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} and $\\UH$ on $\\{\\sy b\\}$, and $L \\le\n  n_\\tau - 1$.\n\\item If $G_\\Lambda$ is not commutative, then $n_\\tau \\le\n  \\lvert\\Lambda\\rvert/2$, so $L \\le \\lvert\\Lambda\\rvert/2 - 1$.\n\\item If $G_\\Lambda$ is commutative, then $L = 1 + \\min(m_\\tau, n_\\tau -\n  2)$, where $m_\\tau$ is the least $i \\ge 1$ such that\n  $\\tau^i$ is the identity or $\\sigma$ on $\\Lambda$; so $L \\le 1 +\n  \\lvert\\Lambda\\rvert/2$.\n\\item $L \\le 1 + \\lvert\\Lambda\\rvert/2 \\le 1 + m_O$, and $L \\le m_O$ when $f$\n  fails \\textup{(C)}.\n\\end{enumerate}\nIf $f$ satisfies \\textup{(C)} and $c \\in O$, then $\\Lambda = O$, $\\hat\\pi_\\Lambda$\nis $\\hat\\pi$ on $O$, $G_\\Lambda = G_O$, and $\\tau$ is that of\nProposition~\\ref{frag:prop-one-check}; so (3) is that proposition.",
+   "checks": []
+  },
+  {
+   "id": "RES-246",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.46",
+   "title": "A dead lane",
+   "label": "frag:ex-dead-lane",
+   "file": "sections/s7-fragments.tex",
+   "line": 2534,
+   "end_line": 2550,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3963,
+     "end_line": 3982
+    }
+   ],
+   "cites": [
+    "frag:cor-functional"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "f9493771a872af8e",
+   "proof_fingerprint": "c8899aed0838408c",
+   "statement": "At depth $3$, let $f$ be the conveyor $K_3$ with two moves changed: it\nchecks $y$ at slot $0$ against slot $1$, doubles $y'$ into slot $1$, moves\nthe slots $2, 3, 4, 5, 6, 7$ to the slots $3, 4, 5, 7, 6, 0$, and has a new\nvariable at slot $2$. Then $O$ holds all eight slots, so $m_O = 4$, and $f$\nfails (C), as $\\hat\\pi(\\bar 2) = \\hat\\pi(6) = 6$ while $\\overline{\\hat\\pi(2)}\n= 7$. Its live set is $\\Lambda = \\{0, 1, 3, 4, 5, 7\\}$: the lane $\\{2, 6\\}$\nnever holds a token. On $\\Lambda$, $o'_\\Lambda = 3$, $\\hat\\pi_\\Lambda$ is\nthe cycle $0 \\mapsto 1 \\mapsto 3 \\mapsto 4 \\mapsto 5 \\mapsto 7 \\mapsto 0$,\nand $\\sigma = \\hat\\pi_\\Lambda^3$; so $G_\\Lambda$ is commutative, $\\tau =\n\\hat\\pi_\\Lambda^{-1}$, $n_\\tau = 6$ and $m_\\tau = 3$, and\nCorollary~\\ref{frag:cor-functional}(3) gives $L = 1 + \\min(3, 4) = 4$, which a\ncomputation of $G(f + S)$ confirms (Appendix~\\ref{app:checks}). So $L = 1 +\n\\lvert\\Lambda\\rvert/2 = m_O$: the flow reaches the bound $m_O$ of the flows\nthat fail (C) because $\\hat\\pi_\\Lambda$ commutes with $\\sigma$ on its six\nlive slots.",
+   "checks": []
+  },
+  {
+   "id": "RES-249",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.47",
+   "title": "Block systems through the check",
+   "label": "frag:prop-check-blocks",
+   "file": "sections/s7-fragments.tex",
+   "line": 2569,
+   "end_line": 2578,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_pairs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 3984,
+     "end_line": 4009
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:thm-one-check-decided",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:prop-ready-injective",
+    "frag:ex-pairs-not-injective",
+    "frag:ex-outside-cases"
+   ],
+   "fingerprint": "ecdc9ff38a40da98",
+   "proof_fingerprint": "9de146ac895cd1dc",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$,\nsuch that $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$. Let the elements\nof $G_\\Lambda$ permute the blocks of a partition of $\\Lambda$, and let $c$\nand $e$ lie in one block, of $b$ slots. Then $L \\le b - 1$; so $L \\le\n\\lvert\\Lambda\\rvert/2 - 1$ when the partition is not $\\{\\Lambda\\}$. If\nmoreover $\\sigma$ maps the block of $o$ onto another block, then, right\nafter the letter that made the first token of a walk of $G(f + S)$, its\ntokens lie in different lanes.",
+   "checks": []
+  },
+  {
+   "id": "RES-250",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.48",
+   "title": "Ready pairs that form a partial injection",
+   "label": "frag:prop-ready-injective",
+   "file": "sections/s7-fragments.tex",
+   "line": 2592,
+   "end_line": 2603,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_pairs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4011,
+     "end_line": 4079
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:cor-one-check-pairs",
+    "frag:thm-one-check-decided",
+    "frag:prop-check-blocks",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:prop-lineage-starts",
+    "frag:ex-levels-grow"
+   ],
+   "fingerprint": "1c6ecd8b38a4b20b",
+   "proof_fingerprint": "4ae122d6ba613280",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$,\nand let $W$ be the graph of a partial injection $\\delta$.\n\\begin{enumerate}\n\\item $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$.\n\\item If $(o'_\\Lambda, o) \\in W$, then $f$ is functional, and $\\delta =\n  \\tau$.\n\\item If $f$ is not functional, then, right after the letter that made the\n  first token of a walk of $G(f + S)$, its tokens lie in different lanes;\n  so $L \\le \\lvert\\Lambda\\rvert/2$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-255",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.49",
+   "title": "Lineage starts",
+   "label": "frag:prop-lineage-starts",
+   "file": "sections/s7-fragments.tex",
+   "line": 2627,
+   "end_line": 2648,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_pairs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4081,
+     "end_line": 4159
+    }
+   ],
+   "cites": [
+    "frag:lem-live-set",
+    "frag:thm-one-check-decided",
+    "frag:thm-doubling",
+    "frag:prop-ready-injective",
+    "frag:cor-one-check-pairs"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "70e92b53af1dd12d",
+   "proof_fingerprint": "c6653cc343d94f08",
+   "statement": "Let $f$ be as in Lemma~\\ref{frag:lem-live-set}, with $c, e \\in \\Lambda$,\nsuch that $f + S$ satisfies \\textup{(H)} on $\\{\\sy b\\}$.\n\\begin{enumerate}\n\\item Right after the letter that made the first token of a walk of $G(f +\n  S)$ with $J$ jumps, the slots $z_0, \\dots, z_J$ of the tokens that the\n  walk follows, in turn, form a lineage start $(z_0, \\dots, z_J)$. So $L \\le\n  1 + m$ for the largest $m$ such that some lineage start has $m + 1$\n  members.\n\\item Consecutive members of a ready tuple form ready pairs.\n\\item If the ready pairs of slots of $\\Lambda$ form the graph of a partial\n  injection, and $(o'_\\Lambda, o)$ is not ready, then the members of every\n  lineage start lie in different lanes.\n\\item If $(o'_\\Lambda, o)$ is not ready, then no member of a lineage start\n  other than $o$ lies in the lane of $o$.\n\\item If, in \\textup{(1)}, $z_k = \\bar z_i$ with $i < k$, then at that\n  moment some slot $\\bar z_j$ with $i < j < k$ holds no token; so $k \\ge i +\n  2$.\n\\item If the members of every lineage start lie in different lanes, then\n  $L \\le \\lvert\\Lambda\\rvert/2$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-251",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.50",
+   "title": "Ready pairs that do not form a partial injection",
+   "label": "frag:ex-pairs-not-injective",
+   "file": "sections/s7-fragments.tex",
+   "line": 2671,
+   "end_line": 2695,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_pairs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4161,
+     "end_line": 4205
+    }
+   ],
+   "cites": [
+    "frag:cor-one-check-pairs",
+    "frag:prop-check-blocks"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "c290a70caf73d44a",
+   "proof_fingerprint": "ad278bf14ced9037",
+   "statement": "At depth $4$, let $f$ check $y$ at slot $0$ against slot $1$, double $y'$\ninto slot $2$, have a new variable at slot $3$, and move the other slots by\nthe completion\n\\[\n  \\hat\\pi = (0\\ 2\\ 1\\ 3)\\,(4\\ 7\\ 6\\ 5)\\,(8\\ 13)\\,(9\\ 14)\\,(11\\ 15),\n\\]\nwhich fixes $10$ and $12$. It keeps each of the halves $\\{0, \\dots, 7\\}$\nand $\\{8, \\dots, 15\\}$, which $\\sigma$ exchanges. Then $\\Lambda$ holds all\nsixteen slots, $o'_\\Lambda = 3$, and the ready pairs are the $24$ pairs\n$(x, y)$ and $(x + 8, y + 8)$ for\n\\[\n  \\begin{aligned}\n  (x, y) \\in \\{&(0, 4), (1, 0), (2, 3), (2, 7), (3, 1), (3, 5),\\\\\n  &(4, 3), (4, 7), (5, 4), (6, 5), (7, 0), (7, 6)\\}.\n  \\end{aligned}\n\\]\nNone of them ends at $o = 2$, so $f + S$ satisfies (H), by\nCorollary~\\ref{frag:cor-one-check-pairs}. The ready pairs $(2, 3)$ and $(2,\n7)$, through the words $f$ and $S f S f$, share their first slot, so $W$ is\nnot the graph of a partial injection; and $f$ is not functional. The two\nhalves are blocks as in Proposition~\\ref{frag:prop-check-blocks}, with $b =\n8$, and $\\sigma$ exchanges them. A computation of $G(f + S)$ gives $L = 3$\n(Appendix~\\ref{app:checks}).",
+   "checks": []
+  },
+  {
+   "id": "RES-252",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.51",
+   "title": "Prescribed live sets",
+   "label": "frag:lem-prescribed-live-set",
+   "file": "sections/s7-fragments.tex",
+   "line": 2704,
+   "end_line": 2714,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_pairs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4207,
+     "end_line": 4226
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:ex-levels-grow",
+    "frag:ex-outside-cases"
+   ],
+   "fingerprint": "fcb4a90ac8d21357",
+   "proof_fingerprint": "971434bf40d788f5",
+   "statement": "Let $r \\ge 2$, let $\\Lambda$ be a set of slots of depth $r$ that is a union\nof lanes, let $c$ and $e$ be two different slots of $\\Lambda$, and let\n$\\hat\\pi_\\Lambda$ be a permutation of $\\Lambda$ such that every slot of\n$\\Lambda$ is reached from $\\hat\\pi_\\Lambda(c)$ by steps that apply\n$\\sigma$, or $\\hat\\pi_\\Lambda$ at a slot other than $e$. Then some\ncheck-and-double flow $f$ of depth $r$ with one check $(c, e,\n\\hat\\pi_\\Lambda(c))$ that drops no slot has the live set $\\Lambda$ and the\nreduced completion $\\hat\\pi_\\Lambda$, with $o'_\\Lambda =\n\\hat\\pi_\\Lambda(e)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-253",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.52",
+   "title": "Levels that grow",
+   "label": "frag:ex-levels-grow",
+   "file": "sections/s7-fragments.tex",
+   "line": 2717,
+   "end_line": 2744,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_pairs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4228,
+     "end_line": 4432
+    }
+   ],
+   "cites": [
+    "frag:lem-prescribed-live-set",
+    "frag:prop-ready-injective",
+    "frag:thm-doubling",
+    "frag:thm-one-check-decided"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "b04448574c89a68a",
+   "proof_fingerprint": "52b8f7ea3ebbdc17",
+   "statement": "\\begin{enumerate}\n\\item Let $k \\ge 3$ be odd, and $2^r \\ge 3k + 1$. Choose $(3k + 1)/2$ lanes\n  of depth $r$, and name their slots $u_0, \\dots, u_{2k}$ and $v_1, v_3,\n  \\dots, v_{2k-1}$ so that the lanes are $\\{u_j, u_{j+k+1}\\}$ for even $j\n  \\le k - 1$ and $\\{u_j, v_j\\}$ for odd $j$. Let $\\hat\\pi_\\Lambda$ send\n  $u_j$ to $u_{j+1}$ for $j < 2k$ and $u_{2k}$ to $u_0$, and fix each\n  $v_j$; and let $f$ be given by Lemma~\\ref{frag:lem-prescribed-live-set}\n  with $c := u_0$ and $e := u_{2k}$, so that $o = u_1$ and $o'_\\Lambda =\n  u_0$. Then $W$ is the graph of a partial injection, $f$ is not\n  functional, and $L = (k + 3)/2$, reached at $o$ by the word $f^{2k} S f\n  (f^{k-2} S f)^{(k-1)/2}$.\n\\item Let $p \\ge 2$, and $2^r \\ge 4p + 2$. Choose $2p + 1$ lanes of depth\n  $r$, and name their slots $u_0, \\dots, u_{3p+1}$ and $v_0, \\dots,\n  v_{p-1}$ so that the lanes are $\\{u_0, u_2\\}$, $\\{u_1, v_0\\}$, $\\{u_3,\n  u_4\\}$, and $\\{u_{3t+2}, u_{3t+4}\\}$ and $\\{u_{3t+3}, v_t\\}$ for $1 \\le t\n  \\le p - 1$. Let $\\hat\\pi_\\Lambda$ send $u_x$ to $u_{x+1}$ for $x \\le 3p$\n  and $u_{3p+1}$ to $u_0$, and fix each $v_t$; and let $f$ be given by\n  Lemma~\\ref{frag:lem-prescribed-live-set} with $c := u_0$ and $e := u_3$,\n  so that $o = u_1$ and $o'_\\Lambda = u_4$. Then $W$ is the graph of a\n  partial injection, $f$ is not functional, and $L = p$, reached at $o$ by\n  the word $f^3 (X f^4)^{p-2} X f^{3p-1}$, where $X := (S f)^{p-2} S$.\n\\end{enumerate}\nSo the levels of the flows that are not functional are not bounded by a\nconstant, even when $W$ is the graph of a partial injection: in (1), $L =\n(\\lvert\\Lambda\\rvert + 8)/6$, and in (2), $L = (\\lvert\\Lambda\\rvert -\n2)/4$, which is larger once $\\lvert\\Lambda\\rvert > 22$.",
+   "checks": []
+  },
+  {
+   "id": "RES-254",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.53",
+   "title": "Outside both cases",
+   "label": "frag:ex-outside-cases",
+   "file": "sections/s7-fragments.tex",
+   "line": 2747,
+   "end_line": 2765,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_pairs.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4434,
+     "end_line": 4534
+    }
+   ],
+   "cites": [
+    "frag:lem-prescribed-live-set",
+    "frag:prop-check-blocks",
+    "frag:cor-functional",
+    "frag:cor-one-check-pairs"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "7d5854bc1b389695",
+   "proof_fingerprint": "9f9ab10232f39527",
+   "statement": "Let $2^r \\ge 20$. Choose ten lanes of depth $r$, and name their slots\n$u_0, \\dots, u_{19}$ so that the lanes are $\\{u_x, u_{x+8}\\}$ for $x \\le\n7$, $\\{u_{16}, u_{17}\\}$ and $\\{u_{18}, u_{19}\\}$. Let $\\hat\\pi_\\Lambda$\nmove the indices by the permutation\n\\[\n  (0\\ 2\\ 17\\ 16\\ 19\\ 1\\ 3)\\,(4\\ 7\\ 6\\ 5)\\,(8\\ 13)\\,(9\\ 14)\\,(10\\ 18)\\,(11\\ 15),\n\\]\nwhich fixes $12$, and let $f$ be given by\nLemma~\\ref{frag:lem-prescribed-live-set} with $c := u_0$ and $e := u_1$, so\nthat $o = u_2$ and $o'_\\Lambda = u_3$. Then $\\sigma\\hat\\pi_\\Lambda^5$ has\ncycles of $3$, $4$ and $13$ slots, and $G_\\Lambda$ keeps no partition of\n$\\Lambda$ other than $\\{\\Lambda\\}$ and the partition into single slots; in\nfact, $G_\\Lambda$ is the group of all permutations of $\\Lambda$; the pairs\n$(u_3, u_1)$ and $(u_3, u_5)$ are ready, so $W$ is not the graph\nof a partial injection; $f$ is not functional; and $f + S$ satisfies (H),\nas none of the $24$ ready pairs ends at $o$. A computation of $G(f + S)$\ngives $L = 3$ (Appendix~\\ref{app:checks}).",
+   "checks": []
+  },
+  {
+   "id": "RES-247",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.54",
+   "title": "Relays of sums",
+   "label": "frag:prop-relay-sums",
+   "file": "sections/s7-fragments.tex",
+   "line": 2804,
+   "end_line": 2807,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4536,
+     "end_line": 4561
+    }
+   ],
+   "cites": [
+    "frag:prop-one-check",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "601070025e6d144b",
+   "proof_fingerprint": "569d6f77857f9a68",
+   "statement": "Let $P$ be as above. If its relay graph has a cycle, then $P$ violates\n\\textup{(H)} on $\\{\\sy b\\}$.",
+   "checks": []
+  },
+  {
+   "id": "RES-248",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.55",
+   "title": "Relays do not decide sums",
+   "label": "frag:ex-relay-sums",
+   "file": "sections/s7-fragments.tex",
+   "line": 2815,
+   "end_line": 2838,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_one_check_census.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4563,
+     "end_line": 4623
+    }
+   ],
+   "cites": [
+    "frag:thm-one-check-decided",
+    "frag:lem-levels",
+    "frag:cor-check-double"
+   ],
+   "cites_sections": [
+    "frag:sec-doubling"
+   ],
+   "cited_by": [],
+   "fingerprint": "a23ce9653fccf5cf",
+   "proof_fingerprint": "d6d8ba7ee9273b82",
+   "statement": "At depth $3$, let $f_1$ check $y$ at slot $0$ against slot $1$, double $y'$\ninto slot $0$, keep the slots $2$ to $7$, and have a new variable at slot\n$1$; and let $f_2$ check $y$ at slot $5$ against slot $0$, double $y'$ into\nslot $6$, move slot $6$ to slot $5$, keep the slots $1$, $2$, $3$, $4$ and\n$7$, and have a new variable at slot $0$. So $\\hat\\pi_1$ is the identity,\nand $\\hat\\pi_2$ exchanges $5$ and $6$. Alone, each $f_i + S$ satisfies (H)\nwith $L = 1$, as $e_i$ lies outside its live set, $\\{0, 4\\}$ and $\\{1, 2, 5,\n6\\}$ (Theorem~\\ref{frag:thm-one-check-decided}(3)). The relay graph of $P\n:= f_1 + f_2 + S$ has the single edge from $f_2$ to $f_1$, with the relay\n$S f_1 S f_2 S$; so it has no cycle. But $P$ violates (H): with $g$ as\nabove,\n\\begin{leftdisplay}\nT_{f_1}(k) &= (g(k_0, k_1), 0, k_2, k_3, k_4, k_5, k_6, k_7),\\\\\nT_{f_2}(k) &= (0, k_1, k_2, k_3, k_4, k_6, g(k_5, k_0), k_7),\n\\end{leftdisplay}\nand the word $y := f_1 f_2 S f_2 f_1 S f_2 S$ takes $0$ to $(1, 1, 1, 0, 0,\n0, 1, 0)$ and then to $(1, 1, 1, 0, 0, 1, 1, 0)$, and $(1, x, 1, 0, 0, 1, 1,\n0)$ to $(1, x + 2, 1, 0, 0, 1, 1, 0)$ for every $x \\ge 1$; so the levels of\nthe words $y^i$ are unbounded. In each lap of $y$ from the third on, its\nsecond letter makes a jump, and the token that receives it was made in an\nearlier lap, before the token that makes it: a relay asks for the opposite\norder.",
+   "checks": []
+  },
+  {
+   "id": "RES-153",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.56",
+   "title": "Sums of check-and-double flows",
+   "label": "frag:ex-check-double-sums",
+   "file": "sections/s7-fragments.tex",
+   "line": 2844,
+   "end_line": 2876,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_check_double.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4625,
+     "end_line": 4655
+    }
+   ],
+   "cites": [
+    "frag:lem-levels",
+    "frag:cor-check-double"
+   ],
+   "cites_sections": [
+    "app:checks",
+    "frag:app-doubling"
+   ],
+   "cited_by": [],
+   "fingerprint": "fb186d78817b4cf8",
+   "proof_fingerprint": "37d02d83710a8ebd",
+   "statement": "At depth $2$, the flows\n\\begin{leftdisplay}\nf_1 &:= [\\sy b^-((((y, y'), y), (u, x))),\\ \\sy b^+((((y', y'), w), (u,\n  x)))],\\\\\nf_2 &:= [\\sy b^-((((y, y'), y), (u, x))),\\ \\sy b^+(((w, (y', y')), (u,\n  x)))],\\\\\nf_3 &:= [\\sy b^-(((v, (y, y')), (y, x))),\\ \\sy b^+(((v, (y', y')), (w,\n  x)))]\n\\end{leftdisplay}\nhave one check each, $(0, 1, 0)$, $(0, 1, 1)$ and $(1, 2, 1)$, and drop no\nslot. With $g$ as above, their maps are\n\\begin{leftdisplay}\nT_{f_1}(k) &= (g(k_0, k_1), 0, k_2, k_3), \\qquad T_{f_2}(k) = (0, g(k_0,\n  k_1), k_2, k_3),\\\\\nT_{f_3}(k) &= (k_0, g(k_1, k_2), 0, k_3),\n\\end{leftdisplay}\nand from $0$ the word $f_1 f_3 S f_1 S f_3 f_1 S f_2 f_3$ passes through\nthe vectors\n\\begin{leftdisplay}\n&(1, 0, 0, 0),\\ (1, 1, 0, 0),\\ (0, 0, 1, 1),\\ (1, 0, 1, 1),\\ (1, 1, 1,\n  0),\\\\\n&(1, 2, 0, 0),\\ (3, 0, 0, 0),\\ (0, 0, 3, 0),\\ (0, 1, 3, 0),\\ (0, 4, 0, 0).\n\\end{leftdisplay}\nA computation of the vectors $T_w(0)$, which are finitely many, gives $L =\n4$ for $f_1 + f_2 + f_3 + S$ (Appendix~\\ref{app:checks}), above the largest\nlevel $3$ of the conveyor $K_2$; as the level $4$ above sits at the checked\nslot $1$ of $f_1$, the least uniform height is $2 + 4 + 1 = 7$. At depth\n$3$, where $K_3$ has $L = 5$, the same computation finds $L = 6$ for one\nflow with two checks, $L = 9$ for a sum of two flows with one check each,\nand $L = 15$ for a sum of three, with the least uniform heights $10$, $13$\nand $19$; Appendix~\\ref{frag:app-doubling} gives their maps.",
+   "checks": []
+  },
+  {
+   "id": "RES-157",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.57",
+   "title": "A level $7$ at depth $2$",
+   "label": "frag:ex-level-seven",
+   "file": "sections/s7-fragments.tex",
+   "line": 2881,
+   "end_line": 2905,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_doubling_witness.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4657,
+     "end_line": 4680
+    }
+   ],
+   "cites": [
+    "frag:thm-doubling",
+    "frag:lem-levels"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "2d915a1bc8bcbe29",
+   "proof_fingerprint": "a19defc023daa3da",
+   "statement": "At depth $2$, the machine flows\n\\begin{leftdisplay}\nA &:= [\\sy b^-(((x, y), (x', y))),\\ \\sy b^+((((y, y), (w, w)), ((w', w'),\n  (w'', w''))))],\\\\\nB &:= [\\sy b^-((((y, y'), u), (y, v))),\\ \\sy b^+(((w, v), ((y', y'),\n  u)))],\\\\\nC &:= [\\sy b^-(((x, u), (y', (y, y')))),\\ \\sy b^+((((w, w), u), ((y, y),\n  w')))]\n\\end{leftdisplay}\nhave no halving slot, and, with $g$ as above, their maps are\n\\begin{leftdisplay}\nT_A(k) &= (1 + \\max(k_1, k_3), 1, 1, 1), \\qquad T_B(k) = (0, k_3, g(k_0,\n  k_2), k_1),\\\\\nT_C(k) &= (1, k_1, g(k_3, k_2), 0).\n\\end{leftdisplay}\nFrom $0$ the word $A A S B C B C B$ passes through the vectors\n\\begin{leftdisplay}\n&(1, 1, 1, 1),\\ (2, 1, 1, 1),\\ (1, 1, 2, 1),\\ (0, 1, 3, 1),\\\\\n&(1, 1, 4, 0),\\ (0, 0, 5, 1),\\ (1, 0, 6, 0),\\ (0, 0, 7, 0).\n\\end{leftdisplay}\nA computation of the vectors $T_w(0)$, which are finitely many, gives $L =\n7$ for $A + B + C + S$ (Appendix~\\ref{app:checks}); so this machine\nsatisfies (H), by Theorem~\\ref{frag:thm-doubling}(1).",
+   "checks": []
+  },
+  {
+   "id": "RES-236",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.58",
+   "title": "A level $9$ at depth $2$",
+   "label": "frag:ex-level-nine",
+   "file": "sections/s7-fragments.tex",
+   "line": 2910,
+   "end_line": 2945,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_doubling_witness.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4682,
+     "end_line": 4708
+    }
+   ],
+   "cites": [
+    "frag:thm-doubling",
+    "frag:lem-levels"
+   ],
+   "cites_sections": [
+    "app:checks"
+   ],
+   "cited_by": [],
+   "fingerprint": "55ed9786d12a1d9f",
+   "proof_fingerprint": "9aed708d656d07e0",
+   "statement": "At depth $2$, the machine flows\n\\begin{leftdisplay}\nf_0 &:= [\\sy b^-((((y_1, y_0), y_0), (y_3, y_4))),\\\\\n  &\\qquad \\sy b^+((((w, w), y_3), (w', (y_1, y_1))))],\\\\\nf_1 &:= [\\sy b^-(((y_5, y_0), (y_3, (y_1, y_0)))),\\\\\n  &\\qquad \\sy b^+(((y_3, (y_1, y_1)), (y_5, w)))],\\\\\nf_2 &:= [\\sy b^-((((y_3, y_1), y_0), (y_1, y_6))),\\\\\n  &\\qquad \\sy b^+(((w, (y_2, y_2)), ((y_3, y_3), (w', w'))))],\\\\\nf_3 &:= [\\sy b^-(((y_4, (y_2, y_3)), (y_7, (y_6, y_3)))),\\\\\n  &\\qquad \\sy b^+((((w, w), (w', w')), ((y_1, y_1), (y_7, y_7))))],\\\\\nf_4 &:= [\\sy b^-((((y_4, y_0), y_5), ((y_6, y_2), y_4))),\\\\\n  &\\qquad \\sy b^+(((w, (y_0, y_0)), (w', (y_3, y_3))))]\n\\end{leftdisplay}\nhave no halving slot, and, with $g$ as above, their maps are\n\\begin{leftdisplay}\nT_{f_0}(k) &= (1, k_2, 0, g(k_0, k_1)), \\qquad T_{f_1}(k) = (k_2, g(k_3,\n  k_1), k_0, 0),\\\\\nT_{f_2}(k) &= (0, 1, g(k_0, k_2), 1), \\qquad T_{f_3}(k) = (1, 1, 1, k_2 +\n  1),\\\\\nT_{f_4}(k) &= (0, g(k_0, k_3), 0, 1).\n\\end{leftdisplay}\nFrom $0$ the word $f_3 f_2 f_3 S f_1 f_0 S f_1 f_0 f_4 f_1$ passes through\nthe vectors\n\\begin{leftdisplay}\n&(1, 1, 1, 1),\\ (0, 1, 2, 1),\\ (1, 1, 1, 3),\\ (1, 3, 1, 1),\\\\\n&(1, 4, 1, 0),\\ (1, 1, 0, 5),\\ (0, 5, 1, 1),\\ (1, 6, 0, 0),\\\\\n&(1, 0, 0, 7),\\ (0, 8, 0, 1),\\ (0, 9, 0, 0).\n\\end{leftdisplay}\nA computation of the vectors $T_w(0)$, which are finitely many, gives $L =\n9$ for $f_0 + \\dots + f_4 + S$ (Appendix~\\ref{app:checks}); so this\nmachine satisfies (H), by Theorem~\\ref{frag:thm-doubling}(1). With the\nbound $L \\le n 2^{n-2}$ above, the largest $L$ of the doubling machines of\ndepth $2$ without halving slots that satisfy (H) lies between $9$ and\n$16$.",
+   "checks": []
+  },
+  {
+   "id": "RES-149",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.59",
+   "title": "Halving",
+   "label": "frag:ex-halving",
+   "file": "sections/s7-fragments.tex",
+   "line": 2950,
+   "end_line": 2955,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:lem-stack-rounds"
+   ],
+   "fingerprint": "ea72c9b17ab43ac8",
+   "proof_fingerprint": null,
+   "statement": "The flow $g := [\\sy b^-(((u, w), y)),\\ \\sy b^+((u, y))]$ is a machine\nflow of depth $1$ whose slot $0$ of the right argument is halving. Its\nlevels are all $0$, as $T_g(k) = (\\max(0, k_0 - 1), k_1)$; but its own\nloop asks for $u \\eqd (u, w)$, so $g + S$ violates \\textup{(H)}.",
+   "checks": []
+  },
+  {
+   "id": "RES-150",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "7.60",
+   "title": "Halving slots",
+   "label": "frag:prop-halving",
+   "file": "sections/s7-fragments.tex",
+   "line": 2984,
+   "end_line": 3003,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-no-negative-cycle",
+    "frag:lem-greedy-records"
+   ],
+   "fingerprint": "c405d271c72e746d",
+   "proof_fingerprint": null,
+   "statement": "Let $P$ be a doubling machine of depth $r$.\n\\begin{enumerate}\n\\item If $r = 1$ and $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$, $P$ has no\n  halving slot.\n\\item Let $\\Delta(P)$ have no cycle of negative weight. Then the levels of\n  $P$ are bounded exactly when no cycle of $\\tilde G(P)$ has an edge of\n  positive weight. If they are unbounded, there are words $u$ and $y$ such\n  that the levels of the words $u y^i$, $i \\ge 1$, are unbounded. If $P$\n  satisfies \\textup{(H)} on $\\{\\sy b\\}$, its levels are bounded and it\n  satisfies $\\UH$ on $\\{\\sy b\\}$.\n\\item For $r \\ge 2$ and $m := 2^{r-1}$, let $C_r$ be the machine flow of\n  depth $r$ whose left argument has the pair $(a_s, x_s)$ at each slot $s <\n  m$ and a variable with one place at each other slot, and whose right\n  argument has $x_{j-1}$ at each slot $1 \\le j \\le m - 1$ and a new\n  variable at each other slot. Then $C_r + S$ satisfies \\textup{(H)} on\n  $\\{\\sy b\\}$, its levels are all $0$, and its least uniform height is $r +\n  m$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-154",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.61",
+   "title": "Gated laps",
+   "label": "frag:lem-gated-laps",
+   "file": "sections/s7-fragments.tex",
+   "line": 3052,
+   "end_line": 3068,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4785,
+     "end_line": 4841
+    }
+   ],
+   "cites": [
+    "frag:lem-levels"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:lem-fixed-laps",
+    "frag:thm-ring-criterion",
+    "frag:ex-pop",
+    "frag:lem-bounded-walks"
+   ],
+   "fingerprint": "4d72789ed1c0ef10",
+   "proof_fingerprint": "a8354894182a8fac",
+   "statement": "Let $P$ be a doubling machine of depth $r$, and $y = y_1 \\cdots y_\\ell$ a\nword with a letter other than $S$ whose matching closed into a cycle has a\nsolution $\\rho$.\n\\begin{enumerate}\n\\item The vectors $T_{y^i}(0)$ rise with $i$ and are constant from some $i$\n  on; their last value $k^* := k^*(y)$ satisfies $T_y(k^*) = k^*$.\n\\item Let $k^0, \\dots, k^\\ell$ be the run of $y$ from $k^*$. Then the value\n  under $\\rho$ of the arguments that link the instances of $y_i$ and\n  $y_{i+1}$, with $y_{\\ell + 1} := y_1$, is an instance of $u(k^i)$.\n\\item A closed walk of $\\Delta(P)$ that follows $y$, and whose step at each\n  letter $y_i$ is open at $k^{i-1}$, has weight $0$.\n\\item For every $i \\ge 0$, a closed walk of nonzero weight that follows $y$\n  has a step, at some letter $y_j$, that is not open at $T_{y_1 \\cdots\n  y_{j-1}}(T_{y^i}(0))$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-158",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.62",
+   "title": "Surplus",
+   "label": "frag:lem-surplus",
+   "file": "sections/s7-fragments.tex",
+   "line": 3094,
+   "end_line": 3104,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4843,
+     "end_line": 4856
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:lem-fixed-laps",
+    "frag:thm-ring-criterion",
+    "frag:thm-no-negative-cycle"
+   ],
+   "fingerprint": "4c48e81995b74634",
+   "proof_fingerprint": "3437a9f56708505e",
+   "statement": "Let $P$ be a doubling machine of depth $r$.\n\\begin{enumerate}\n\\item Let $s \\to j$ be an arrow of a flow of $P$, open at $k \\in\n  \\mathbb{N}^n$. Its surplus at $k$ is at least $0$, and at least $1$ when\n  $s$ is a pair slot with $k_s = 0$.\n\\item Let $y$ be a word and $k \\in \\mathbb{N}^n$ with $T_y(k) = k$. The\n  weight of a closed walk that follows $y$ is minus the sum of the\n  surpluses of its steps in the run of $y$ from $k$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-159",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "7.63",
+   "title": "Laps at fixed points",
+   "label": "frag:lem-fixed-laps",
+   "file": "sections/s7-fragments.tex",
+   "line": 3114,
+   "end_line": 3126,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4858,
+     "end_line": 4908
+    }
+   ],
+   "cites": [
+    "frag:lem-gated-laps",
+    "frag:lem-surplus"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-halving-machines"
+   ],
+   "fingerprint": "1d2d7f83d6665ec7",
+   "proof_fingerprint": "3ddda7a6052f69de",
+   "statement": "Let $P$ be a doubling machine of depth $r$, $z = z_1 \\cdots z_\\ell$ a word\nwith a letter other than $S$, and $k \\in \\mathbb{N}^n$ with $T_z(k) = k$;\nlet $k^0, \\dots, k^\\ell$ be the run of $z$ from $k$.\n\\begin{enumerate}\n\\item The vectors $T_{z^i}(0)$ are bounded, and $k^*(z) \\le k$, entry by\n  entry. If a closed walk of $\\Delta(P)$ follows $z$ and its step at each\n  letter $z_i$ is open at $k^{i-1}$, then its step at each letter $z_i$ is\n  also open at the vector before $z_i$ in the run of $z$ from $k^*(z)$.\n\\item If such a walk has a step of positive surplus in the run of $z$ from\n  $k$, the matching of $z$ closed into a cycle is not solvable.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-230",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.64",
+   "title": "Ring criterion",
+   "label": "frag:thm-ring-criterion",
+   "file": "sections/s7-fragments.tex",
+   "line": 3146,
+   "end_line": 3156,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4910,
+     "end_line": 5002
+    }
+   ],
+   "cites": [
+    "frag:lem-gated-laps",
+    "frag:lem-surplus"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-halving-machines"
+   ],
+   "fingerprint": "8eba97bd00e214d5",
+   "proof_fingerprint": "e4474b514b5c50d6",
+   "statement": "Let $P$ be a doubling machine of depth $r$, and $y$ a word with a letter\nother than $S$. The matching of $y$ closed into a cycle is solvable exactly\nwhen\n\\begin{enumerate}\n\\item the vectors $T_{y^i}(0)$, $i \\ge 0$, are bounded; and\n\\item for each $p \\ge 1$, no closed walk of $\\Delta(P)$ that follows $y^p$,\n  and whose steps are open in the run of $y^p$ from $k^*(y)$, has a step\n  of positive surplus in that run.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-231",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.65",
+   "title": "Doubling machines with halving",
+   "label": "frag:thm-halving-machines",
+   "file": "sections/s7-fragments.tex",
+   "line": 3196,
+   "end_line": 3204,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_doubling_witness.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5179,
+     "end_line": 5243
+    }
+   ],
+   "cites": [
+    "frag:thm-ring-criterion",
+    "frag:lem-levels",
+    "frag:prop-route-flows",
+    "frag:lem-bounded-walks",
+    "frag:lem-fixed-laps",
+    "frag:prop-fixed-height"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:cor-deciding-doubling",
+    "frag:thm-no-negative-cycle",
+    "frag:ex-pop"
+   ],
+   "fingerprint": "2968c5002199c80d",
+   "proof_fingerprint": "318e5a04396c0666",
+   "statement": "Let $P$ be a doubling machine of depth $r$, with or without halving slots.\nThe following are equivalent: (a) $P$ satisfies \\textup{(H)} on $\\{\\sy\nb\\}$; (b) $P$ satisfies $\\UH$ on $\\{\\sy b\\}$; (c) the levels of $P$ are\nbounded, and no cycle of $\\Pi(P)$ has an edge of positive surplus; (d)\nevery word with a letter other than $S$ satisfies (1) and (2) of\nTheorem~\\ref{frag:thm-ring-criterion}. When they hold, $P$ satisfies\n$\\Hd{d}$ on $\\{\\sy b\\}$ for $d := r + (L + 1)(n \\lvert V\\rvert + 2)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-233",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.66",
+   "title": "Levels under (H)",
+   "label": "frag:thm-level-bound",
+   "file": "sections/s7-fragments.tex",
+   "line": 3247,
+   "end_line": 3251,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5245,
+     "end_line": 5257
+    }
+   ],
+   "cites": [
+    "frag:lem-bounded-walks"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:cor-deciding-doubling"
+   ],
+   "fingerprint": "cf2d4324f70fec4e",
+   "proof_fingerprint": "05cae9c243b66d90",
+   "statement": "Let $P$ be a doubling machine of depth $r$, with or without halving slots,\nthat satisfies \\textup{(H)} on $\\{\\sy b\\}$. Then $L \\le L_r := 1 +\n4^{n^{3(n+1)^n}}$.",
+   "checks": []
+  },
+  {
+   "id": "RES-234",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "7.67",
+   "title": "Deciding (H) on doubling machines",
+   "label": "frag:cor-deciding-doubling",
+   "file": "sections/s7-fragments.tex",
+   "line": 3264,
+   "end_line": 3277,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5259,
+     "end_line": 5281
+    }
+   ],
+   "cites": [
+    "frag:thm-level-bound",
+    "frag:thm-halving-machines"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments"
+   ],
+   "fingerprint": "d62960522d5b45a0",
+   "proof_fingerprint": "5b984a4b39bd12ff",
+   "statement": "Let $P$ be a doubling machine of depth $r$, with or without halving slots,\nand $L_r$ as in Theorem~\\ref{frag:thm-level-bound}.\n\\begin{enumerate}\n\\item $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when no vector\n  $T_w(0)$ has an entry above $L_r$ and no cycle of $\\Pi(P)$ has an edge\n  of positive surplus. So an elementary procedure decides (H): it searches\n  the vectors $T_w(0)$, stops at the first with an entry above $L_r$, and\n  otherwise tests the strongly connected components of $\\Pi(P)$.\n\\item $P$ satisfies \\textup{(H)} on $\\{\\sy b\\}$ exactly when it satisfies\n  $\\Hd{D_r}$ on $\\{\\sy b\\}$, for $D_r := r + (L_r + 1)(n (L_r + 1)^n +\n  2)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-235",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "7.68",
+   "title": "Doubling machines without negative cycles",
+   "label": "frag:thm-no-negative-cycle",
+   "file": "sections/s7-fragments.tex",
+   "line": 3294,
+   "end_line": 3308,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5283,
+     "end_line": 5341
+    }
+   ],
+   "cites": [
+    "frag:prop-halving",
+    "frag:thm-halving-machines",
+    "frag:lem-surplus",
+    "frag:thm-doubling"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments",
+    "frag:ex-pop"
+   ],
+   "fingerprint": "38b35adf43893a9c",
+   "proof_fingerprint": "0498f6c3fd062c91",
+   "statement": "Whether the arrow graph of a doubling machine has a cycle of negative\nweight is decided in polynomial time. Let $P$ be a doubling machine of\ndepth $r$, with or without halving slots, whose arrow graph $\\Delta(P)$\nhas no cycle of negative weight, and let $\\tilde N$ be the number of the\nvertices of $\\tilde G(P)$.\n\\begin{enumerate}\n\\item The following are equivalent: (a) $P$ satisfies \\textup{(H)} on\n  $\\{\\sy b\\}$; (b) $P$ satisfies $\\UH$ on $\\{\\sy b\\}$; (c) the levels of $P$\n  are bounded; (d) no cycle of $\\tilde G(P)$ has an edge of positive\n  weight.\n\\item Let them hold. Then $L \\le n \\tilde N \\le n^2 (n + 1)^n$.\n\\item Deciding \\textup{(H)} on these machines is PSPACE-complete.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "RES-241",
+   "kind": "example",
+   "name": "Example",
+   "number": "7.69",
+   "title": "A pop at exponential level",
+   "label": "frag:ex-pop",
+   "file": "sections/s7-fragments.tex",
+   "line": 3333,
+   "end_line": 3371,
+   "section": "7.10",
+   "section_title": "Slots and doubling",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_doubling_witness.py",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5343,
+     "end_line": 5414
+    }
+   ],
+   "cites": [
+    "frag:lem-levels",
+    "frag:thm-no-negative-cycle",
+    "frag:lem-gated-laps",
+    "frag:thm-halving-machines"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "1ea74eae44aeacae",
+   "proof_fingerprint": "2933246fdcb73915",
+   "statement": "Let $r \\ge 2$, and call the $n - 2$ slots other than $0$ and $m$ the\n\\emph{bits} $b_0 < b_1 < \\dots < b_{n-3}$. The \\emph{counter} $Q_r$ is the\ndoubling machine $\\mathit{fill} + \\mathit{count}_0 + \\dots +\n\\mathit{count}_{n-3} + S$ of depth $r$, without halving slots, whose flows\nare as follows. The flow $\\mathit{fill}$ has a different variable at each\nslot of $t$ and of $t'$, doubled at the bits of $t'$. The flow\n$\\mathit{count}_i$ has $y$ at the slot $0$ of $t$, $(y, y')$ at $b_i$ and\n$(y', y')$ at the slot $0$ of $t'$, one variable at $b_j$ in both $t$ and\n$t'$ for each $j > i$, and a different variable at each other slot,\ndoubled at the bits $b_j$ of $t'$ with $j < i$. By\nLemma~\\ref{frag:lem-levels}, $\\mathit{fill}$ sets the bits to $1$ and the\nslots $0$ and $m$ to $0$; and $\\mathit{count}_i$ keeps the bits $b_j$ with\n$j > i$, sets those with $j < i$ to $1$, sets $b_i$ and the slot $m$ to\n$0$, and sets the slot $0$ to $g(k_{b_i}, k_0)$. The flow $\\mathit{pop}$\nhas $(u, w)$ at the slot $0$ of $t$, $(u, x)$ at $b_0$ and $x$ at the slot\n$0$ of $t'$, which is halving, one variable at $b_j$ in both $t$ and $t'$\nfor each $j \\ge 1$, and a different variable at each other slot; it keeps\nthe bits $b_j$ with $j \\ge 1$, sets $b_0$ and the slot $m$ to $0$, and sets\nthe slot $0$ to\n\\begin{leftdisplay}\nT_{\\mathit{pop}}(k)_0 = \\max(0, k_{b_0} - 1, k_0 - 1) \\quad\\text{if }\nk_{b_0} \\ge 1, \\qquad T_{\\mathit{pop}}(k)_0 = 0 \\quad\\text{if } k_{b_0} =\n0.\n\\end{leftdisplay}\nLet $P := Q_r + \\mathit{pop}$. Then:\n\\begin{enumerate}\n\\item The arrow $0 \\to 0$ of $\\mathit{pop}$ has the weight $0 - 1 = -1$; so\n  $\\Delta(P)$ has a cycle of negative weight, and\n  Theorem~\\ref{frag:thm-no-negative-cycle} does not apply to $P$.\n\\item $P$ satisfies \\textup{(H)} and $\\UH$ on $\\{\\sy b\\}$.\n\\item $P$ and $Q_r$ have the same largest level, $L = 2^{n-2} - 1$.\n\\item The letter $\\mathit{fill}$, followed by $2^{n-2} - 2$ letters\n  $\\mathit{count}_i$, each for the lowest bit at $1$, reaches the vector\n  with the level $2^{n-2} - 2$ at the slot $0$, $1$ at $b_0$ and $0$\n  elsewhere. There the arrow $0 \\to 0$ of $\\mathit{pop}$ is open, and\n  $\\mathit{pop}$ lowers the level at the slot $0$ by $1$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "RES-085",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "7.17",
+   "number": "7.70",
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 1022,
-   "end_line": 1049,
-   "section": "7.9",
+   "line": 3409,
+   "end_line": 3436,
+   "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py",
@@ -4723,23 +6752,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1389,
-     "end_line": 1424
+     "line": 5456,
+     "end_line": 5491
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1426,
-     "end_line": 1445
+     "line": 5493,
+     "end_line": 5512
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1447,
-     "end_line": 1485
+     "line": 5514,
+     "end_line": 5552
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1487,
-     "end_line": 1515
+     "line": 5554,
+     "end_line": 5582
     }
    ],
    "cites": [
@@ -6750,6 +8779,7 @@
    "cited_by": [
     "thm:table",
     "thm:rank-complexity",
+    "frag:thm-graded-cost",
     "dec:zipper"
    ],
    "fingerprint": "f974a5adf45fc27f",
@@ -6937,15 +8967,15 @@
    "checks": []
   },
   {
-   "id": "RES-116",
+   "id": "RES-134",
    "kind": "lemma",
    "name": "Lemma",
    "number": "A.31",
-   "title": "Right factors",
-   "label": "frag:lem-right-factors",
+   "title": "No nesting",
+   "label": "frag:lem-no-nesting",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 552,
-   "end_line": 560,
+   "line": 575,
+   "end_line": 580,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -6954,8 +8984,40 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 563,
-     "end_line": 590
+     "line": 583,
+     "end_line": 589
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:fragments"
+   ],
+   "fingerprint": "4021111899989da7",
+   "proof_fingerprint": "a6e86a8f45464fab",
+   "statement": "Let $u$ and $u'$ be terms, which may share variables, such that the\nequation $u \\eqd u'$ has a unifier. Then no variable occurs in $u$ at an\naddress $\\pi$ and in $u'$ at an address $\\pi\\pi'$ with $\\pi' \\ne\n\\frempty$.",
+   "checks": []
+  },
+  {
+   "id": "RES-116",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.32",
+   "title": "Right factors",
+   "label": "frag:lem-right-factors",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 1444,
+   "end_line": 1452,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 1455,
+     "end_line": 1482
     }
    ],
    "cites": [],
@@ -6972,12 +9034,12 @@
    "id": "RES-117",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.32",
+   "number": "A.33",
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 813,
-   "end_line": 816,
+   "line": 1728,
+   "end_line": 1731,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -6986,26 +9048,140 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 819,
-     "end_line": 835
+     "line": 1734,
+     "end_line": 1750
+    },
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 4710,
+     "end_line": 4783
     }
    ],
-   "cites": [],
+   "cites": [
+    "frag:ex-halving",
+    "frag:lem-levels",
+    "frag:thm-doubling",
+    "frag:prop-route-flows",
+    "flows:stages",
+    "frag:prop-one-orbit"
+   ],
    "cites_sections": [],
    "cited_by": [
     "thm:fragments",
     "frag:prop-rounds"
    ],
    "fingerprint": "9fc4e2d5ecd8ce9a",
-   "proof_fingerprint": "e87020539a1921b3",
+   "proof_fingerprint": "b2d72e64627d60af",
    "statement": "Two nodes satisfy $\\xi \\equiv_k \\xi'$ exactly when $(\\xi, \\frempty)$ and\n$(\\xi', \\frempty)$ are joined in the $k$-graph.",
+   "checks": []
+  },
+  {
+   "id": "RES-155",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.34",
+   "title": "Greedy records",
+   "label": "frag:lem-greedy-records",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 5025,
+   "end_line": 5031,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5034,
+     "end_line": 5048
+    }
+   ],
+   "cites": [
+    "frag:prop-halving"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:lem-monotone-runs"
+   ],
+   "fingerprint": "6fbc9e2f8e561d27",
+   "proof_fingerprint": "ed86496c7a92640c",
+   "statement": "Let $P$ satisfy \\textup{(H)} on $\\{\\sy b\\}$, and let a greedy walk in the\nrun of a word from $0$ start from the level $1$ and reach the weight $N$. At\nits \\emph{records}, the first times at which its weight so far is $1, 2,\n\\dots, N$, let every level other than the one at the slot of the walk be at\nmost $B$. Then $N \\le n (B + 1)^{n-1}$.",
+   "checks": []
+  },
+  {
+   "id": "RES-156",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.35",
+   "title": "Monotone runs",
+   "label": "frag:lem-monotone-runs",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 5050,
+   "end_line": 5055,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5058,
+     "end_line": 5075
+    }
+   ],
+   "cites": [
+    "frag:lem-greedy-records"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "33a08f28e57b703d",
+   "proof_fingerprint": "e9a697836920848d",
+   "statement": "Let $P$ satisfy \\textup{(H)} on $\\{\\sy b\\}$, and let the vectors $k(t)$ of\nthe run of a word from $0$ satisfy $k(t - 1) \\le k(t)$ for all $t > t_0$.\nThen every level of every $k(t)$ with $t \\ge t_0$ is at most $\\max(M, 1) + n\n- 1$, where $M$ is the largest level of $k(t_0)$.",
+   "checks": []
+  },
+  {
+   "id": "RES-232",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.36",
+   "title": "Bounded walks",
+   "label": "frag:lem-bounded-walks",
+   "file": "sections/app-proofs-fragments.tex",
+   "line": 5077,
+   "end_line": 5081,
+   "section": "A.6",
+   "section_title": "Proofs for Section~\\ref{sec:fragments}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-fragments.tex",
+     "line": 5084,
+     "end_line": 5177
+    }
+   ],
+   "cites": [
+    "frag:prop-route-flows",
+    "frag:lem-gated-laps"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "frag:thm-halving-machines",
+    "frag:thm-level-bound"
+   ],
+   "fingerprint": "f27fd11e0c2073e5",
+   "proof_fingerprint": "85e7401f8912bcbd",
+   "statement": "Let $P$ be a doubling machine of depth $r$ that satisfies \\textup{(H)} on\n$\\{\\sy b\\}$. Then the weights of the walks in the runs of the words of $P$\nfrom $0$ are bounded, and so are the levels of $P$.",
    "checks": []
   },
   {
    "id": "RES-118",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.33",
+   "number": "A.37",
    "title": "Extension",
    "label": "types:lem-extension",
    "file": "sections/app-proofs-types.tex",
@@ -7039,7 +9215,7 @@
    "id": "RES-191",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.34",
+   "number": "A.38",
    "title": "Propagation",
    "label": "types:lem-propagation",
    "file": "sections/app-proofs-types.tex",
@@ -7071,7 +9247,7 @@
    "id": "RES-192",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.35",
+   "number": "A.39",
    "title": "Covering conditions",
    "label": "types:lem-covering",
    "file": "sections/app-proofs-types.tex",
@@ -7106,7 +9282,7 @@
    "id": "RES-193",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.36",
+   "number": "A.40",
    "title": "Transport cones",
    "label": "types:lem-transport",
    "file": "sections/app-proofs-types.tex",
@@ -7136,7 +9312,7 @@
    "id": "RES-194",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.37",
+   "number": "A.41",
    "title": "Weights",
    "label": "types:lem-weights",
    "file": "sections/app-proofs-types.tex",
@@ -7172,7 +9348,7 @@
    "id": "RES-203",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.38",
+   "number": "A.42",
    "title": "All pairs",
    "label": "types:lem-all-pairs",
    "file": "sections/app-proofs-types.tex",
@@ -7204,7 +9380,7 @@
    "id": "RES-204",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.39",
+   "number": "A.43",
    "title": "Rank one",
    "label": "types:lem-rank-one",
    "file": "sections/app-proofs-types.tex",
@@ -7239,7 +9415,7 @@
    "id": "RES-205",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.40",
+   "number": "A.44",
    "title": "Surgery",
    "label": "types:lem-surgery",
    "file": "sections/app-proofs-types.tex",
@@ -7271,7 +9447,7 @@
    "id": "RES-206",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.41",
+   "number": "A.45",
    "title": "Hub side",
    "label": "types:lem-hub-side",
    "file": "sections/app-proofs-types.tex",
@@ -7307,7 +9483,7 @@
    "id": "RES-263",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.42",
+   "number": "A.46",
    "title": "Assignments",
    "label": "types:prop-assignments",
    "file": "sections/app-proofs-types.tex",
@@ -7346,7 +9522,7 @@
    "id": "RES-262",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.43",
+   "number": "A.47",
    "title": "Cover numbers",
    "label": "types:lem-cover-numbers",
    "file": "sections/app-proofs-types.tex",
@@ -7378,7 +9554,7 @@
    "id": "RES-264",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.44",
+   "number": "A.48",
    "title": "Assignment numbers",
    "label": "types:prop-assignment-numbers",
    "file": "sections/app-proofs-types.tex",
@@ -7412,7 +9588,7 @@
    "id": "RES-265",
    "kind": "remark",
    "name": "Remark",
-   "number": "A.45",
+   "number": "A.49",
    "title": "The Heawood relation",
    "label": "types:rem-heawood",
    "file": "sections/app-proofs-types.tex",
@@ -7440,7 +9616,7 @@
    "id": "RES-208",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.46",
+   "number": "A.50",
    "title": "Survival",
    "label": "types:lem-survival",
    "file": "sections/app-proofs-types.tex",
@@ -7477,7 +9653,7 @@
    "id": "RES-209",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "A.47",
+   "number": "A.51",
    "title": "Sealed tests",
    "label": "types:lem-sealed",
    "file": "sections/app-proofs-types.tex",
@@ -7507,6 +9683,42 @@
   }
  ],
  "claims_in_prose": [
+  {
+   "file": "sections/s7-fragments.tex",
+   "line": 1376,
+   "end_line": 1385,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "fingerprint": "086f746258f87be9",
+   "statement": "Which two-clause programmes does row 10 leave? For $[\\sy b^-(t_1), \\sy\nb^+(t'_1)] + [\\sy b^-(t_2), \\sy b^+(t'_2)]$, the steps from a negative\nposition to a positive one form a graph with an edge from the step of $i$\nto that of $l$ exactly when $t'_i$ and $t_l$, renamed apart, unify; the\nother steps form its mirror image, and no edge joins the two. Two different\ncycles of it share a step exactly when the cycle through the two steps\nexists together with a loop. So the programme lies outside row 10 exactly\nwhen $t'_1$ unifies with $t_2$ and $t'_2$ with $t_1$, and $t'_i$ with $t_i$\nfor some $i$: when every negative position is a partner of every positive\none, or when exactly one of the two loops is missing."
+  },
+  {
+   "file": "sections/s7-fragments.tex",
+   "line": 1694,
+   "end_line": 1711,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "fingerprint": "e85357c4c5e9b8fc",
+   "statement": "The proofs use only three facts about depths: the arguments of a link have\none level, each variable of an instance has one level, and the children of\nrelated pairs lie one level below them. These facts hold as well for\n\\emph{weighted} depths, in which a left child lies $w_L$ and a right child\n$w_R$ levels below its parent, for fixed integers $w_L, w_R \\ge 1$; so\nLemma~\\ref{frag:lem-shift-graded} and Theorem~\\ref{frag:thm-shift-graded}\nhold, without the value of $d$, for the programmes that are shift-graded\nfor weighted depths, with heights and shifts measured in these weights.\nThey also reach other shapes. Let each index have at most two positions on\n$R$, and let the flow of each step be shift-graded. Then \\textup{(H)}\nimplies $\\UH$ on $R$, and the search of\nProposition~\\ref{frag:prop-fixed-height}(3) decides \\textup{(H)}. Indeed,\nthe flows of routes are principal products of flows of steps, which are\nshift-graded by Lemma~\\ref{frag:lem-shift-graded}(1); and the proof of\nProposition~\\ref{frag:prop-route-flows}(4) applies its hypothesis only to\none-symbol programmes whose clauses are flows of routes of $P$ and which\nsatisfy (H), to which Theorem~\\ref{frag:thm-shift-graded} applies. No\nvalue of $d$ comes out of this argument."
+  },
+  {
+   "file": "sections/s7-fragments.tex",
+   "line": 1829,
+   "end_line": 1837,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_H_ring_witnesses.py",
+   "lean": [],
+   "fingerprint": "90d4415dc80ffa7a",
+   "statement": "For $h = 2$, $3$ and $4$, a computation (Appendix~\\ref{app:checks}) finds\nprogrammes of $\\mathcal{C}(2, 4)$, $\\mathcal{C}(3, 5)$ and\n$\\mathcal{C}(4, 7)$ that satisfy (H) and have matchings of cycles of least\nheights $6$, $10$ and $14$; Appendix~\\ref{frag:app-two-positions} lists\nthem. As $2^{h-1} + h - 2 \\ge 4h - 2$ for $h \\ge 5$, this gives, with (3),\n$D(h, 2^h) \\ge 4h - 2$ for every $h \\ge 2$, while $D(1, v) = 1$. Whether\n$D(2, 8)$ is finite is open. Rows 13 and 14 bound the matchings of their\nprogrammes by $h$; the next example shows that no such bound holds for\nall of $\\mathcal{C}(h, h + 1)$."
+  },
   {
    "file": "sections/s8-types.tex",
    "line": 355,

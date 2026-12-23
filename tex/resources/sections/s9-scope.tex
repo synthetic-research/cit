@@ -237,7 +237,15 @@ emptiness with a linear goal or a linear fact
 \cite[Thm~7.2]{DevienneLebegueParrainRoutierWurtz1996}; the undecidable
 case for clauses linear on both sides
 \cite[Thm~7.4]{DevienneLebegueParrainRoutierWurtz1996} is proved with a
-clause that is not balanced. As we read them, none of these works counts
+clause that is not balanced. Read as flows on one symbol, W\"urtz's
+unifying cycles are the clauses whose loop, one instance with a link
+between its two literals, is solvable \cite[p.~14]{Wurtz1992}; and the
+right-linear clauses on which Devienne, Leb\`egue, Parrain, Routier and
+W\"urtz build their undecidable cases put the body argument strictly
+inside a head argument
+\cite[Prop.~5.1 and Remark~5.1]{DevienneLebegueParrainRoutierWurtz1996},
+so their loops ask for a term to equal a term that strictly contains it,
+are not solvable, and violate (H). As we read them, none of these works counts
 variables, treats balanced rules, uses weights, asks for closed cycles of
 instances without a goal and a fact, or gives complexity bounds.
 
@@ -755,7 +763,51 @@ narrows.
 \item \emph{Deciding (H).} Is (H) decidable? Theorem~\ref{thm:fragments}
   decides it on fragments, each with a bound $d$ such that (H) holds
   exactly when $\Hd{d}$ does, and Section~\ref{sec:fragments} shows that
-  variants of (H) are undecidable. Condition (H) itself is open.
+  variants of (H) are undecidable. Condition (H) itself is open. Where it
+  is decidable, what does it cost? On graded programmes in which every
+  index with a position on $R$ has exactly two, the negative and the
+  positive literal of one symbol $\sy b$, the same for all indices,
+  deciding (H) takes space exponential in the height alone and is
+  EXPSPACE-complete, so it is not in PSPACE, while it is PSPACE-complete
+  when the height is logarithmic in the size
+  (Theorem~\ref{frag:thm-graded-cost}). On doubling machines
+  without halving slots, deciding (H) is PSPACE-complete
+  (Theorem~\ref{frag:thm-doubling}), and it stays PSPACE-complete when
+  their flows are check-and-double flows, while there each fixed height
+  $\Hd{r + c}$ is decided in nondeterministic logarithmic space
+  (Theorem~\ref{frag:thm-check-double-cost}). With halving slots, deciding (H) is
+  still PSPACE-complete when the arrow graph has no cycle of negative weight
+  (Theorem~\ref{frag:thm-no-negative-cycle}); on all doubling machines it
+  is PSPACE-hard and decided by an elementary procedure
+  (Corollary~\ref{frag:cor-deciding-doubling}), as (H) implies $\UH$ there
+  and bounds the levels explicitly
+  (Theorems~\ref{frag:thm-halving-machines}
+  and~\ref{frag:thm-level-bound}). What does deciding it cost when the
+  arrow graph has a cycle of negative weight, where (H) can hold with levels
+  exponential in $n$ (Example~\ref{frag:ex-pop})? A bound on the levels
+  would answer it. If every doubling machine with $n$ slots that satisfies
+  (H) has $L \le B(n)$, then, as in
+  Corollary~\ref{frag:cor-deciding-doubling}(1) with $B(n)$ in place of
+  $L_r$, (H) holds exactly when no vector $T_w(0)$ has an entry above
+  $B(n)$ and no cycle of $\Pi(P)$ has an edge of positive surplus. A
+  nondeterministic search for a word whose vector has an entry above
+  $B(n)$, or for such a cycle, keeps a few vectors at a time, with entries
+  at most $B(n) + 1$, as a letter raises a level by at most $1$; so, by
+  Savitch's theorem, (H) is then decided in space polynomial in the size
+  of $P$ and in $\log B(n)$, and a bound $B(n) = 2^{n^{O(1)}}$ would make
+  deciding (H) PSPACE-complete on all doubling machines, with the
+  hardness of Theorem~\ref{frag:thm-doubling}(3). Without halving slots,
+  Theorem~\ref{frag:thm-doubling} gives such a bound, $n 2^n$, which the
+  count after it lowers to $n 2^{n-2}$, and these equivalences already; so only the machines whose arrow graph has a
+  cycle of negative weight need it. For a single
+  check-and-double flow $f$ with one check that drops no slot, $f + S$
+  satisfies (H) exactly when $f$ has no relay, which a search decides in
+  $O(n^2)$ operations (Theorem~\ref{frag:thm-one-check-decided}). Is
+  deciding (H) still PSPACE-hard on sums of such flows? There a cycle of
+  relays violates (H), but (H) can also fail without one
+  (Proposition~\ref{frag:prop-relay-sums} and
+  Example~\ref{frag:ex-relay-sums}): a procedure must keep track of the
+  tokens, made in earlier laps, that receive the jumps.
 \item \emph{(H) and a uniform height.} Does (H) imply that $\Hd{d}$ holds for
   some $d$? Each $\Hd{d}$ is decidable, and a failure of (H) is a finite
   matching that is not solvable, so a search for a failure of (H), run
@@ -769,29 +821,160 @@ narrows.
   solvability of cyclic matchings (Section~\ref{sec:fragments}); and under
   (H) no context repeated between fixed ends makes the heights grow
   (Proposition~\ref{frag:prop-repeat}). When each index has at most two
-  positions on $R$, the question is whether, under (H), the least heights
-  of the matchings whose graphs are cycles are bounded, and only the
-  matchings of the closed walks of steps that are not several copies of a
-  shorter one count; a yes would decide (H) for all these programmes. Row 10 of
-  Table~\ref{frag:tab-fragments} answers it when different cycles of steps
-  share no step. The smallest such programmes outside row 10 have two
-  clauses, each with two literals on $R$, all four on one symbol.
-\item \emph{Bindings beyond pure terms.} One fragment of
+  positions on $R$, Section~\ref{frag:sec-two-positions} narrows the
+  question further. Under (H), a bound exists exactly when the flows of the
+  closed routes are finitely many (Proposition~\ref{frag:prop-route-flows}),
+  and the question for all these programmes is the question for two
+  clauses, a flow $f$ and the swap $S$: are the flows of the words of $f +
+  S$ finitely many whenever $f + S$ satisfies (H)
+  (Corollary~\ref{frag:cor-swap})? Under (H), only one orbit of terms
+  counts (Proposition~\ref{frag:prop-one-orbit}). The question is of
+  Burnside type: the flows of the words of $f + S$ form a finitely
+  generated semigroup in which every element has finitely many powers
+  (Proposition~\ref{frag:prop-route-flows}(2)); must it be finite? For
+  semigroups in general the answer is no: some semigroups with a zero and
+  three generators, in which the square of every element is the zero, are
+  infinite \cite[p.~3]{BirgetGolanOlshanskiiVolkov2024}. For semigroups of
+  matrices over a field it is yes, by the theorem of McNaughton and
+  Zalcstein \cite[Theorem~6]{Steinberg2008}; but that theorem does not
+  reach all flows. With $p := [\sy b^-((y, \sy c)), \sy b^+(y)]$ and $q :=
+  [\sy b^-(y), \sy b^+((y, \sy c))]$, the product $q p$ is $[\sy b^-(y),
+  \sy b^+(y)]$, a unit for the flows on $\sy b$, and $p q$ is not, while in
+  a monoid of square matrices over a field a product $AB$ equal to the unit
+  has $BA$ equal to it too; so the flows on $\sy b$, with a zero for the
+  products that are not defined, form no such monoid. The answer is yes when
+  $f + S$ lies in one of the rows $10$ to $20$ of
+  Table~\ref{frag:tab-fragments}; when, for some order of the common
+  variables of $f$, its two shared-value flows are shift-graded, or in
+  sink-slot form at one cut and one set of sinks
+  (Lemma~\ref{frag:lem-shared-values}, Theorem~\ref{frag:thm-shift-graded}
+  and Theorem~\ref{frag:thm-slots}(3)); and when
+  Proposition~\ref{frag:prop-disjoint}(3) applies to $f + S$, or to the
+  sum of the two shared-value flows, with
+  Lemma~\ref{frag:lem-shared-values}(3). And (H) implies $\UH$ whenever
+  each index has at most two positions on $R$ and the flows of the steps
+  are shift-graded (the remark after
+  Theorem~\ref{frag:thm-shift-graded}). Doubling machines, which act on how often the
+  terms at their slots are doubled, satisfy $\UH$ under (H), with or
+  without halving slots: (H) bounds their levels by $1 +
+  4^{n^{3(n+1)^n}}$, also when their arrow graph has a cycle of negative
+  weight, and it holds exactly when the levels are bounded and no cycle of
+  their level graph has an edge of positive surplus
+  (Theorems~\ref{frag:thm-halving-machines}
+  and~\ref{frag:thm-level-bound}). When their arrow graph has no cycle of
+  negative weight, (H) holds exactly when the levels are bounded, and they
+  are then at most $n^2 (n + 1)^n$, single exponential in $n$
+  (Theorem~\ref{frag:thm-no-negative-cycle}); with such cycles, only the
+  triply exponential bound of Theorem~\ref{frag:thm-level-bound} is known.
+  Without halving slots, the least uniform height is computed
+  (Theorem~\ref{frag:thm-doubling}), and at depth $2$ the largest level
+  under (H) lies between $9$ and $16$ (Example~\ref{frag:ex-level-nine});
+  what is it? For $f$ a check-and-double flow with one check that drops no
+  slot, the machine $f + S$ satisfies (H) and has $L \le m + 1$ when $f$
+  satisfies condition (C) of Section~\ref{frag:sec-doubling}, with equality
+  exactly for the twisted registers $R_{r, t}$ with $t$ odd, up to renaming
+  (Proposition~\ref{frag:prop-one-check} and
+  Corollary~\ref{frag:cor-reaching-top}). Is $m + 1$ the largest level of
+  these machines under (H) also when $f$ fails (C)? Under (H), $L \le
+  \lvert\Lambda\rvert - 1$ for the live set $\Lambda$ of $f$
+  (Theorem~\ref{frag:thm-one-check-decided}); and when $f$ is functional,
+  $L \le 1 + \lvert\Lambda\rvert/2 \le 1 + m_O$, and $L \le m_O$ when $f$
+  fails (C), for the number $2m_O$ of the slots of the orbit of the
+  checked slot (Corollary~\ref{frag:cor-functional}). So the question is
+  whether $L \le \lvert\Lambda\rvert/2$ under (H) when $f$ is not
+  functional, which would give both bounds at every depth. It holds when
+  the set $W$ of the pairs of slots that the moves of the letters join to
+  $(e, c)$ is the graph of a partial injection
+  (Proposition~\ref{frag:prop-ready-injective}), and when $G_\Lambda$
+  permutes the blocks of a partition of $\Lambda$ other than $\{\Lambda\}$
+  with $c$ and $e$ in one block (Proposition~\ref{frag:prop-check-blocks});
+  a computation finds that it holds at depths $2$ and $3$
+  (Appendix~\ref{app:checks}); and it is open in general. Arguments through
+  blocks cannot settle it: in Example~\ref{frag:ex-outside-cases}, where $W$
+  is not the graph of a partial injection, $G_\Lambda$ is the group of all
+  permutations of $\Lambda$. The question can be put on the lineage starts
+  of $f$, the tuples of slots from which the tokens of a walk can make
+  their jumps in turn (Proposition~\ref{frag:prop-lineage-starts}): under
+  (H), when $f$ is not functional, do the members of every lineage start lie
+  in different lanes? This would give $L \le \lvert\Lambda\rvert/2$, by part (6) of that
+  proposition. They do when the ready pairs form the graph of a partial
+  injection and $(o'_\Lambda, o)$ is not ready (part (3)), which holds when
+  $W$ is the graph of a partial injection and $f$ is not functional, and
+  they do in Examples~\ref{frag:ex-pairs-not-injective},
+  \ref{frag:ex-levels-grow} and~\ref{frag:ex-outside-cases}. The levels of
+  these flows are not bounded by a constant: they reach
+  $(\lvert\Lambda\rvert - 2)/4$ (Example~\ref{frag:ex-levels-grow}). With
+  halving slots, bounded
+  levels do not give (H) (Example~\ref{frag:ex-halving}), and the least
+  uniform height is not $r + L$ plus a constant
+  (Proposition~\ref{frag:prop-halving}(3)). Under (H), it is at most $r + L
+  + g(r)$ for an explicit function $g$ of the depth alone, which must have
+  $g(r) \ge 2^{r-1}$: the number $D_r - r$ of
+  Corollary~\ref{frag:cor-deciding-doubling} will do, and it is triply
+  exponential in $n$. How fast must $g$ grow? The flows left open have two nonlinear
+  arguments, neither of whose sets of variables contains the other, and $f
+  + S$ lies in none of the rows $13$ to $20$. Among them are flows in
+  which every variable common to the two arguments has all its places, in
+  both, at one depth, a class that holds the check-and-double flows: is the
+  answer yes for all of these?
+  For shift-graded programmes, the least $d$ is the largest height of an
+  argument of the flow of a word, at most $h + c\nu$
+  (Theorem~\ref{frag:thm-shift-graded}); no bound in $h$, $c$ and the
+  number of variables of each clause alone exists
+  (Example~\ref{frag:ex-chains}), nor one polynomial in $h$ and the number
+  of all the variables, as nine clauses of height $h$ can need a least $d$
+  doubly exponential in $h$ (Proposition~\ref{frag:prop-counters}). For
+  the programmes with at most two positions per index whose steps have
+  shift-graded flows, (H) implies $\UH$
+  (Section~\ref{frag:sec-two-positions}), so the search of
+  Proposition~\ref{frag:prop-fixed-height}(3) decides (H), and when (H)
+  holds the least $d$ is found by testing $\Hd{0}, \Hd{1}, \dots$; is
+  there an explicit $d$ for them, as $h + c\nu$ is for one-symbol
+  programmes? On the
+  two-clause programmes of height at most $h$ with at most $v$ variables in
+  each clause, the least heights of the matchings whose graphs are cycles
+  are bounded exactly when (H) implies $\UH$ there, their least upper bound
+  $D(h, v)$ is then computed, and these bounds are finite for all $h$ and
+  $v$ exactly
+  when (H) implies $\UH$ whenever each index has at most two positions on
+  $R$ (Proposition~\ref{frag:prop-ring-heights}). In rows $13$ and $14$ the
+  bound is $h$. On all these programmes, $D(1, v) = 1$, while $D(h, h + 1)
+  \ge 2h - 1$ (Example~\ref{frag:ex-tall-rings}), $D(h, 2^{h-1}) \ge
+  2^{h-1} + h - 2$, and $D(h, 2^h) \ge 4h - 2$ for every $h \ge 2$: for
+  $h \ge 5$ by the bound before, as $2^{h-1} + h - 2 \ge 4h - 2$ there,
+  and for $h = 2$, $3$ and $4$ by a computation. Is $D(2, 8)$ finite?
+\item \emph{Bindings beyond pure terms.} Row 7 of
   Theorem~\ref{thm:fragments} asks that the unifiers of partners bind each
-  variable to a ground term or to a pure term, whose leaves are all one
-  variable. Its next cases let a unifier bind a variable to a term with one
-  variable and symbols among its leaves, or with several variables. Is
-  there then still a computable $d$ such that (H) holds exactly when $\Hd{d}$
-  does? Row 10 gives such a $d$ whatever the unifiers, when each index has
-  at most two positions on $R$ and different cycles of steps share no step;
-  outside row 10 the question is open.
-\item \emph{Arguments with different sets of variables.} Another fragment
-  asks that the arguments on $R$ of each clause have the same set of
-  variables, and leaves their shapes, multiplicities and constants free.
-  Its next case lets the arguments of a clause have different sets of
-  variables. Is there then still such a computable $d$? Row 10 gives one
-  whatever the variables, under its own conditions; outside row 10 the
+  variable to a ground term or to a term with one variable, and that no two
+  different letters of these terms have a common value, which holds when
+  the terms are pure. Is there still a computable $d$ such that (H) holds
+  exactly when $\Hd{d}$ does, when two letters have a common value, or when
+  a unifier binds a variable to a term with several variables? On any class
+  of programmes such a $d$ exists exactly when (H) implies $\UH$ on the
+  class: the implication lets the search of
+  Proposition~\ref{frag:prop-fixed-height}(3) decide (H), and then the
+  least $d$ is found by testing $\Hd{0}, \Hd{1}, \dots$, while $(\mathrm{H})
+  \iff \Hd{d}$ gives the implication. A common value loses the levels of
+  the proof of row 7: for the letters $(y, \sy c)$ and $((y, \sy c), y)$,
+  the ground term $((\sy c, \sy c), \sy c)$ is a word of two letters and a
+  word of one letter on the same base $\sy c$. Whatever the unifiers, rows
+  $10$ to $15$ give such a $d$ under their own conditions: at most two
+  positions per index with cycles of steps apart, one-sided sharing,
+  dominant positions, shallow arguments, graded clauses, and shift-graded
+  ones. Elsewhere the
   question is open.
+\item \emph{Arguments with different sets of variables.} Row 9 asks that
+  the arguments on $R$ of each index have the same set of variables, and
+  leaves their shapes, multiplicities and constants free. When they have
+  different sets of variables, is there still such a computable $d$? Rows
+  $11$ to $15$ give one when the sharing of variables is one-sided, when one
+  argument of each index holds the variables of the others, when the
+  arguments are shallow, when every variable of an index sits at one depth,
+  and when all the common variables of a clause move by one common
+  shift; row 10
+  gives one whatever the variables, under its own conditions. The programmes $f_h + S$ of Example~\ref{frag:ex-tall-rings}
+  lie in none of these rows. Elsewhere the question is open; as above, it
+  asks whether (H) implies $\UH$ on the class.
 \end{itemize}
 
 \paragraph{The resources of a type.} The question of \compIII\ on finite
