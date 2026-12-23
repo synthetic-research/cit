@@ -5031,8 +5031,8 @@
    "title": "Unit twists",
    "label": "context:prop-twists",
    "file": "sections/s6-context.tex",
-   "line": 1972,
-   "end_line": 1987,
+   "line": 1973,
+   "end_line": 1988,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5072,8 +5072,8 @@
    "title": "When twists change nothing",
    "label": "context:prop-twist-condition",
    "file": "sections/s6-context.tex",
-   "line": 1996,
-   "end_line": 2009,
+   "line": 1997,
+   "end_line": 2010,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5104,8 +5104,8 @@
    "title": "Contexts with groups see more",
    "label": "context:thm-groups-see-more",
    "file": "sections/s6-context.tex",
-   "line": 2021,
-   "end_line": 2047,
+   "line": 2022,
+   "end_line": 2048,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5142,8 +5142,8 @@
    "title": "Plain contexts see the semiregular part",
    "label": "context:prop-semiregular-part",
    "file": "sections/s6-context.tex",
-   "line": 2081,
-   "end_line": 2094,
+   "line": 2082,
+   "end_line": 2095,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5177,8 +5177,8 @@
    "title": "Plain contexts see more than the semiregular part",
    "label": "context:ex-semiregular-part",
    "file": "sections/s6-context.tex",
-   "line": 2107,
-   "end_line": 2132,
+   "line": 2108,
+   "end_line": 2133,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5201,8 +5201,8 @@
    "title": "Support twists",
    "label": "context:thm-support-twists",
    "file": "sections/s6-context.tex",
-   "line": 2241,
-   "end_line": 2263,
+   "line": 2242,
+   "end_line": 2264,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5239,8 +5239,8 @@
    "title": "Admissibility on the support",
    "label": "context:ex-support-twist",
    "file": "sections/s6-context.tex",
-   "line": 2306,
-   "end_line": 2380,
+   "line": 2307,
+   "end_line": 2381,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5268,8 +5268,8 @@
    "title": "Finitely many levels",
    "label": "context:prop-levels",
    "file": "sections/s6-context.tex",
-   "line": 2400,
-   "end_line": 2430,
+   "line": 2401,
+   "end_line": 2431,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5300,8 +5300,8 @@
    "title": "Linked closure",
    "label": "context:def-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2489,
-   "end_line": 2496,
+   "line": 2490,
+   "end_line": 2497,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5324,8 +5324,8 @@
    "title": "Counts under structural maximality",
    "label": "context:thm-sm-counts",
    "file": "sections/s6-context.tex",
-   "line": 2507,
-   "end_line": 2537,
+   "line": 2508,
+   "end_line": 2538,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5334,8 +5334,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4535,
-     "end_line": 4780
+     "line": 4536,
+     "end_line": 4781
     }
    ],
    "cites": [
@@ -5369,8 +5369,8 @@
    "title": "A linked closure",
    "label": "context:ex-linked-closure",
    "file": "sections/s6-context.tex",
-   "line": 2562,
-   "end_line": 2578,
+   "line": 2563,
+   "end_line": 2579,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5393,8 +5393,8 @@
    "title": "Labels at required positions",
    "label": "context:lem-required-labels",
    "file": "sections/s6-context.tex",
-   "line": 2600,
-   "end_line": 2609,
+   "line": 2601,
+   "end_line": 2610,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5403,8 +5403,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2612,
-     "end_line": 2625
+     "line": 2613,
+     "end_line": 2626
     }
    ],
    "cites": [
@@ -5427,8 +5427,8 @@
    "title": "Labels that do not follow values",
    "label": "context:ex-labels-values",
    "file": "sections/s6-context.tex",
-   "line": 2631,
-   "end_line": 2668,
+   "line": 2632,
+   "end_line": 2669,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -5453,8 +5453,8 @@
    "title": "Narrow contexts",
    "label": "context:prop-narrow",
    "file": "sections/s6-context.tex",
-   "line": 2687,
-   "end_line": 2702,
+   "line": 2688,
+   "end_line": 2703,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -5463,8 +5463,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4782,
-     "end_line": 4858
+     "line": 4783,
+     "end_line": 4859
     }
    ],
    "cites": [
@@ -5487,8 +5487,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s6-context.tex",
-   "line": 2723,
-   "end_line": 2730,
+   "line": 2724,
+   "end_line": 2731,
    "section": "6.5",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -5497,8 +5497,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2733,
-     "end_line": 2741
+     "line": 2734,
+     "end_line": 2742
     }
    ],
    "cites": [
@@ -7390,8 +7390,8 @@
    "title": null,
    "label": "q:groups-plain",
    "file": "sections/s9-conclusion.tex",
-   "line": 384,
-   "end_line": 393,
+   "line": 385,
+   "end_line": 394,
    "section": "9.2",
    "section_title": "Minimality and full abstraction",
    "status_class": "open",
@@ -8563,8 +8563,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 4863,
-   "end_line": 4881,
+   "line": 4864,
+   "end_line": 4882,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -8589,8 +8589,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 4884,
-   "end_line": 4915,
+   "line": 4885,
+   "end_line": 4916,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -8599,8 +8599,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4917,
-     "end_line": 4953
+     "line": 4918,
+     "end_line": 4954
     }
    ],
    "cites": [
@@ -8626,8 +8626,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 4955,
-   "end_line": 4969,
+   "line": 4956,
+   "end_line": 4970,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
