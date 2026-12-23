@@ -10,8 +10,8 @@ import TranscendentalSyntax.Staging.Labelled.Coherence
 Paper III at 964c2c6a, Lemma 2.6 (LOG-006), rule (X2) at 1, *staging*: `σ_∅ = σ`, and
 `(σ_R + τ)_S = (σ + τ)_{R ∪ S}` when `τ` has no literal on `R`. The proof works in `[0, ∞]`
 directly: it is the first paper's weighted hiding adequacy (the package's
-`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy`, the first paper's Theorem 6.27) for core programmes with
-every literal as an obligation (`TranscendentalSyntaxMathlib.Lists.AtOne.Completeness`), read on
+`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy`, the first paper's Theorem 6.27) for core programmes that
+require every literal (`TranscendentalSyntaxMathlib.Lists.AtOne.Completeness`), read on
 configurations.
 
 * **No symbol** (`Programme.execution_empty`, `Series.execution_empty`). On no symbol an
@@ -33,9 +33,9 @@ configurations.
   `TranscendentalSyntax.Programme.expansionClass` weigh what their image weighs
   (`tsum_groupoidWeight_fibre`), and keep resolvents up to variants (the core's
   `TranscendentalSyntax.Programme.resolvent_expansionClass`).
-* **Staging** (`Series.execution_staging`). Take `X` the programme of `σ` with every literal as
-  an obligation (`Series.closedObject`) and `W` the clauses of `τ` with no extra obligation
-  (`Series.clauseObject`), which avoids `R` when `τ` has no literal on `R`
+* **Staging** (`Series.execution_staging`). Take `X` the programme of `σ` that requires every
+  literal (`Series.closedObject`) and `W` the clauses of `τ` with the requirement that their
+  literals present (`Series.clauseObject`), which avoids `R` when `τ` has no literal on `R`
   (`Series.clauseObject_avoids`). The values of `W ⊎ Hide_R(X)` with the hidden weights present
   `τ + σ_R` (`Series.series_hidden`), and those of `W ⊎ X` present `τ + σ`. Both unions require
   every literal, so by (X1), the reading above and the hiding on configurations, `(σ_R + τ)` and
@@ -49,7 +49,7 @@ Core declarations used: `TranscendentalSyntax.Programme.single`,
 `TranscendentalSyntax.Programme.eq_of_reaches`,
 `TranscendentalSyntax.Programme.eq_of_isomorphic_single`,
 `TranscendentalSyntax.Programme.residual_single_variant`, `TranscendentalSyntax.Programme.embed`,
-`TranscendentalSyntax.Programme.obligation_embed`, `TranscendentalSyntax.Programme.union`,
+`TranscendentalSyntax.Programme.requirement_embed`, `TranscendentalSyntax.Programme.union`,
 `TranscendentalSyntax.Programme.hide`, `TranscendentalSyntax.Programme.expansionClass`,
 `TranscendentalSyntax.Programme.expansionClass_surjective`,
 `TranscendentalSyntax.Programme.resolvent_expansionClass`, `ProgrammeExecution.resolvent_mk`,
@@ -398,13 +398,13 @@ namespace Series
 
 variable {Symbol : Type u} [DecidableEq Symbol]
 
-/-- The programme of a series as a core programme with every literal as an obligation. -/
+/-- The programme of a series as a core programme that requires every literal. -/
 noncomputable def closedObject (σ : Series Symbol) :
     TranscendentalSyntax.Programme (Configuration Symbol) Symbol :=
   closedEmbed σ.programme.clause
 
-/-- The clauses of a series as a core programme with no extra obligation: its obligations are
-its literals. -/
+/-- The clauses of a series as a core programme, with the requirement that its literals
+present. -/
 noncomputable def clauseObject (σ : Series Symbol) :
     TranscendentalSyntax.Programme {E : Configuration Symbol // σ E ≠ 0} Symbol :=
   TranscendentalSyntax.Programme.embed σ.clauseProgramme.clause
@@ -414,9 +414,10 @@ omit [DecidableEq Symbol] in
 theorem clauseObject_avoids {σ : Series Symbol} {R : Set Symbol} (h : σ.NoLiteralOn R) :
     σ.clauseObject.Avoids (· ∈ R) := by
   intro a ha hR
-  obtain ⟨E, hE⟩ := TranscendentalSyntax.Programme.obligation_embed.1 ha
+  obtain ⟨b, ⟨E, hE⟩, hab⟩ := TranscendentalSyntax.Programme.requirement_embed.1 ha
   have hfree := h E.1 E.2
   rw [← Configuration.mk_out E.1, Configuration.free_mk] at hfree
+  rw [hab.2.1] at hR
   exact hfree _ hE hR
 
 omit [DecidableEq Symbol] in

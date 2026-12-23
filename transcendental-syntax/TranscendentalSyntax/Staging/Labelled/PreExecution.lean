@@ -39,11 +39,13 @@ namespace Programme
 variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u}
 
 omit [DecidableEq Symbol] in
-/-- A plain programme with no literal on the symbols `B` gives a programme that avoids `B`. -/
+/-- A plain programme with no literal on the symbols `B` gives a programme that avoids `B`: a
+literal it requires is complementary to one of its literals, with the same symbol. -/
 theorem avoids_embed {Φ : κ → Clause Symbol} {B : Symbol → Prop}
     (h : ∀ k a, Item.literal a ∈ Φ k → ¬ B a.symbol) : (embed Φ).Avoids B := fun a ha => by
-  obtain ⟨k, hk⟩ := obligation_embed.mp ha
-  exact h k a hk
+  obtain ⟨b, ⟨k, hk⟩, hab⟩ := requirement_embed.mp ha
+  rw [hab.2.1]
+  exact h k b hk
 
 /-- **The embedding of a union, in the reading `≃_#`** (Proposition `prop:embedding`, F45): the
 classes of `ι(Φ') ⊎ ι(Φ)` and those of `Φ' ⊎ Φ` with structural maximality are matched, with
