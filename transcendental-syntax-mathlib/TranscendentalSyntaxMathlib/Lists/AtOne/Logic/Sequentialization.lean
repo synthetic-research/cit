@@ -10,7 +10,7 @@ definition of proof nets (label `def:nets`), and uses it in the proof of Lemma 5
 nets are uniform). The other direction, that the linking of a proof without mix is a proof net,
 is `isProofNet_of_proofLinking` in `UniformNets`, which this module does not import. Fleury and
 Retoré's theorem, for mix nets, is `IsMixNet.proofLinking` in `MixNets.lean`, proved there from
-the cherry lemma, which is a hypothesis of that theorem.
+the cherry lemma (`cherryLemma` in `FlippableCherries.lean`).
 
 The proof uses Danos's parsing criterion, presented as a parsing procedure by Guerrini.
 See P.-L. Curien, [Introduction to linear logic and ludics, Part II][curien], §1, Definition 1.8,

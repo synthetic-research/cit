@@ -31,8 +31,8 @@ proves the lemma.
   `UniformNets.lean` proves soundness from the semantics (`isProofNet_of_proofLinking`).
   Conversely, `Sequentialization.lean` constructs a proof with the given linking
   (`IsProofNet.proofLinking`). Fleury and Retoré's theorem for mix nets is
-  `IsMixNet.proofLinking` in `MixNets.lean`, proved there from the cherry lemma, which is a
-  hypothesis of that theorem.
+  `IsMixNet.proofLinking` in `MixNets.lean`, proved there from the cherry lemma (`cherryLemma` in
+  `FlippableCherries.lean`).
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching`, `Switching.blocks` (from `Switchings`).
