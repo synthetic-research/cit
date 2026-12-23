@@ -5948,12 +5948,13 @@ for $m, m' \in M'$ and $t \in T$, $m' + t$ lies in $S_\foc(E_0)$ and is at
 least $\sigma_0$, so $m' + t + \kappa \in T$ and $m + m' + \kappa + t \in
 S_\foc(E_0)$. And $M'$ includes no interval of positive length, as $M' +
 t_1 \subseteq S'$, whose numbers are at least $\sigma_0 \ge \sigma$,
-so that $S'$ includes none. Call a test $x$ \emph{good} when $x + t E_0$
+so that $S'$ includes none. Call a series $x$ \emph{good} when $x + t E_0$
 is a test for every $t \in T$; as $\foc$ isolates $E_0$, $x$ then meets
-every point in some $m E_0$ with $m \in M'$. Step~0 holds for good tests
-once $\kappa E_0$ is added for each tensor and $t_1 E_0$ for each par: at
-a par, $(x_1 + t_1 E_0) + (x_2 + t E_0)$ is a sum of tests, and at a
-tensor the outcome $(m_1 + m_2 + \kappa) E_0$ lies in $M' E_0$. The
+every point in some $m E_0$ with $m \in M'$. Step~0 holds for good series
+once $\kappa E_0$ is added for each tensor and $t_1 E_0$ for each par, and
+the sum is then a good series of $G$: at a par, $(x_1 + t_1 E_0) + (x_2 +
+t E_0)$ is a sum of tests, and at a tensor the outcome $(m_1 + m_2 +
+\kappa) E_0$ lies in $M' E_0$. The
 fractional types use the generators $(s_0 - \tau) E_0 + \tau [\sy
 a^\pm(s), E_0]$ for $0 < \tau \le s_0/2$, whose tests are the $l E_0 + V
 (+ I)$ with $s_0 + l \in S_\foc(E_0)$, as such a test meets these
@@ -6010,8 +6011,15 @@ weight $0$, and $\lfree(u)$ is a multiple of $E_0$. Every leaf lies in
 some $\Lambda$, so no clause with literals has $\bar C = E_0$; so each
 such clause has no plain term and exactly one literal in every
 $\Lambda$. A single literal is excluded, as some $\Lambda$ misses its
-leaf, and two literals lie at a leaf $\alpha$ and a leaf $\alpha^*$ of
-one atom. The weight of $E_0$ is affine in each $\tau_\ell$, hence
+leaf. Let such a clause have $p_\beta$ literals at the leaves $\beta$ and
+$q_\beta$ at the leaves $\beta^*$ of each atom $\beta$. Interpreting
+$\beta$ by the other of $\Phi_y$ and $\Phi^y$ changes the number of its
+literals in $\Lambda$ by $q_\beta - p_\beta$ or by $p_\beta - q_\beta$, so
+$p_\beta = q_\beta$ for every $\beta$, and that number is $\sum_\beta
+p_\beta = 1$: one atom $\alpha$ has $p_\alpha = q_\alpha = 1$, and the
+others have none. So the clause has two literals, at a leaf $\alpha$ and
+a leaf $\alpha^*$ of one atom. The weight of $E_0$ is affine in each
+$\tau_\ell$, hence
 constant, so the clauses at each leaf have the total weight $1$. Steps~2
 and~3 hold as they stand, with $E_0$ in place of $\emptyconf$ in the
 outcomes. In Step~4, the interactions around cycles use no cap from a
