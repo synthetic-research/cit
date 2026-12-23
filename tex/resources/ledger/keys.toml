@@ -391,3 +391,115 @@ label = "focus:one-slot"
 
 [RES-129]
 label = "focus:finite-leaves"
+
+[RES-180]
+label = "types:prop-units"
+
+[RES-181]
+label = "types:lem-sums"
+
+[RES-182]
+label = "types:def-graph"
+
+[RES-183]
+label = "types:thm-weight-at-empty"
+
+[RES-184]
+label = "types:prop-condition-f"
+
+[RES-185]
+label = "types:prop-exact-foci"
+
+[RES-186]
+label = "types:lem-pairing"
+
+[RES-187]
+label = "types:thm-bases-fin"
+
+[RES-188]
+label = "types:thm-bases-one"
+
+[RES-189]
+label = "types:prop-one-variable"
+
+[RES-190]
+label = "types:prop-constants"
+
+[RES-191]
+label = "types:lem-propagation"
+
+[RES-192]
+label = "types:lem-covering"
+
+[RES-193]
+label = "types:lem-transport"
+
+[RES-194]
+label = "types:lem-weights"
+
+[RES-195]
+label = "types:lem-critical"
+retired = "removed: part (1) was false; parts (2) and (3) follow from types:thm-joint-critical and types:cor-feasible"
+
+[RES-196]
+label = "types:thm-joint-critical"
+
+[RES-197]
+label = "types:cor-feasible"
+
+[RES-198]
+label = "types:prop-lower-bound"
+
+[RES-199]
+label = "types:prop-small-relations"
+
+[RES-200]
+label = "types:prop-bounded-clauses"
+
+[RES-201]
+label = "types:prop-finite-programmes"
+
+[RES-202]
+label = "types:rem-v2-fin"
+
+[RES-203]
+label = "types:lem-all-pairs"
+
+[RES-204]
+label = "types:lem-rank-one"
+
+[RES-205]
+label = "types:lem-surgery"
+
+[RES-206]
+label = "types:lem-hub-side"
+
+[RES-207]
+label = "types:thm-spider"
+
+[RES-208]
+label = "types:lem-survival"
+
+[RES-209]
+label = "types:lem-sealed"
+
+[RES-260]
+label = "types:thm-ferrers"
+
+[RES-261]
+label = "types:prop-seven-tests"
+
+[RES-262]
+label = "types:lem-cover-numbers"
+
+[RES-263]
+label = "types:prop-assignments"
+
+[RES-264]
+label = "types:prop-assignment-numbers"
+
+[RES-265]
+label = "types:rem-heawood"
+
+[RES-266]
+label = "types:lem-trees"

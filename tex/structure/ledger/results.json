@@ -12076,12 +12076,12 @@
     {
      "name": "EnrichedObject.labelsUnlinkable_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 111
+     "line": 636
     },
     {
      "name": "EnrichedObject.LabelsUnlinkable.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 121
+     "line": 643
     },
     {
      "name": "EnrichedObject.accepted_or_iff",
