@@ -11362,8 +11362,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 550,
-     "end_line": 576
+     "line": 649,
+     "end_line": 675
     }
    ],
    "cites": [],
@@ -11421,8 +11421,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 578,
-     "end_line": 598
+     "line": 677,
+     "end_line": 697
     }
    ],
    "cites": [
@@ -11446,8 +11446,8 @@
    "title": "Most general obligations",
    "label": "thm:most-general",
    "file": "sections/app-obligations.tex",
-   "line": 108,
-   "end_line": 129,
+   "line": 112,
+   "end_line": 133,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11456,8 +11456,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 600,
-     "end_line": 638
+     "line": 699,
+     "end_line": 737
     }
    ],
    "cites": [
@@ -11482,8 +11482,8 @@
    "title": "Requirement reads ground instances",
    "label": "thm:ground-instances",
    "file": "sections/app-obligations.tex",
-   "line": 144,
-   "end_line": 161,
+   "line": 151,
+   "end_line": 168,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11492,8 +11492,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 640,
-     "end_line": 661
+     "line": 739,
+     "end_line": 760
     }
    ],
    "cites": [
@@ -11521,8 +11521,8 @@
    "title": "Hull and basis",
    "label": "def:hull",
    "file": "sections/app-obligations.tex",
-   "line": 168,
-   "end_line": 179,
+   "line": 181,
+   "end_line": 192,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "none",
@@ -11545,8 +11545,8 @@
    "title": "The hull",
    "label": "prop:hull",
    "file": "sections/app-obligations.tex",
-   "line": 185,
-   "end_line": 198,
+   "line": 201,
+   "end_line": 214,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11555,8 +11555,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 663,
-     "end_line": 683
+     "line": 762,
+     "end_line": 782
     }
    ],
    "cites": [
@@ -11579,8 +11579,8 @@
    "title": "The basis",
    "label": "cor:basis",
    "file": "sections/app-obligations.tex",
-   "line": 201,
-   "end_line": 217,
+   "line": 217,
+   "end_line": 233,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11589,8 +11589,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 685,
-     "end_line": 717
+     "line": 784,
+     "end_line": 816
     }
    ],
    "cites": [
@@ -11619,8 +11619,8 @@
    "title": "Fresh symbols are needed",
    "label": "ex:fresh-needed",
    "file": "sections/app-obligations.tex",
-   "line": 225,
-   "end_line": 263,
+   "line": 243,
+   "end_line": 281,
    "section": "C.1",
    "section_title": "Normal forms",
    "status_class": "by hand",
@@ -11646,8 +11646,8 @@
    "title": "Deciding the hull",
    "label": "thm:deciding-hull",
    "file": "sections/app-obligations.tex",
-   "line": 292,
-   "end_line": 301,
+   "line": 314,
+   "end_line": 323,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11656,8 +11656,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 719,
-     "end_line": 752
+     "line": 818,
+     "end_line": 851
     }
    ],
    "cites": [
@@ -11683,8 +11683,8 @@
    "title": "Deciding equivalence",
    "label": "cor:deciding-equivalence",
    "file": "sections/app-obligations.tex",
-   "line": 309,
-   "end_line": 313,
+   "line": 334,
+   "end_line": 338,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11693,8 +11693,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 316,
-     "end_line": 321
+     "line": 341,
+     "end_line": 346
     }
    ],
    "cites": [
@@ -11715,18 +11715,18 @@
    "title": "The cost of the hull",
    "label": "prop:hull-cost",
    "file": "sections/app-obligations.tex",
-   "line": 338,
-   "end_line": 349,
+   "line": 363,
+   "end_line": 374,
    "section": "C.2",
    "section_title": "A finite set of symbols",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
+   "status_class": "cited",
+   "status": "cited, Pichler 2006, Theorem 1, over every Herbrand universe with at least two elements; by hand: with Sym part of the input, and the hardness for linear terms in (1), proof in the paper",
    "lean": [],
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 888,
-     "end_line": 940
+     "line": 987,
+     "end_line": 1039
     }
    ],
    "cites": [
@@ -11753,8 +11753,8 @@
    "title": "Linear arguments",
    "label": "prop:linear",
    "file": "sections/app-obligations.tex",
-   "line": 356,
-   "end_line": 362,
+   "line": 388,
+   "end_line": 394,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11763,8 +11763,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 754,
-     "end_line": 778
+     "line": 853,
+     "end_line": 877
     }
    ],
    "cites": [
@@ -11789,8 +11789,8 @@
    "title": "An infinite basis",
    "label": "ex:infinite-basis",
    "file": "sections/app-obligations.tex",
-   "line": 374,
-   "end_line": 396,
+   "line": 406,
+   "end_line": 428,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11799,8 +11799,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 780,
-     "end_line": 849
+     "line": 879,
+     "end_line": 948
     }
    ],
    "cites": [
@@ -11822,8 +11822,8 @@
    "title": "A basis described in full",
    "label": "prop:whole-basis",
    "file": "sections/app-obligations.tex",
-   "line": 417,
-   "end_line": 426,
+   "line": 449,
+   "end_line": 458,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11832,8 +11832,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 942,
-     "end_line": 1026
+     "line": 1041,
+     "end_line": 1125
     }
    ],
    "cites": [
@@ -11858,8 +11858,8 @@
    "title": "Small sets have finite bases",
    "label": "rem:small-bases",
    "file": "sections/app-obligations.tex",
-   "line": 433,
-   "end_line": 441,
+   "line": 465,
+   "end_line": 475,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11868,8 +11868,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1028,
-     "end_line": 1065
+     "line": 1127,
+     "end_line": 1164
     }
    ],
    "cites": [
@@ -11878,9 +11878,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "5c90768e9342a640",
+   "fingerprint": "8b29b7f5b8103aea",
    "proof_fingerprint": "7c5896304768e778",
-   "statement": "Let $\\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest\ndepth $d$. If $S = \\{u\\}$, then $\\Max(\\Hull(S))$ is $\\{u\\}$ up to variants.\nIf $d \\leq 1$, every most general term of $\\Hull(S)$ has depth at most $2$,\nso $\\Max(\\Hull(S))$ is finite. If the terms of $S$ are linear,\n$\\Max(\\Hull(S))$ is finite, by Proposition~\\ref{prop:linear}. So a set of\nterms with an infinite basis has at least two terms, of depth at least\n$2$, not all linear, as $W$ has, over one symbol.",
+   "statement": "Let $\\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest\ndepth $d$. If $S = \\{u\\}$, then $\\Max(\\Hull(S))$ is $\\{u\\}$ up to variants,\nwhich for Reynolds's vocabulary follows at once from his Theorem~8\n\\cite[p.~145]{Reynolds1970}.\nIf $d \\leq 1$, every most general term of $\\Hull(S)$ has depth at most $2$,\nso $\\Max(\\Hull(S))$ is finite. If the terms of $S$ are linear,\n$\\Max(\\Hull(S))$ is finite, by Proposition~\\ref{prop:linear}. So a set of\nterms with an infinite basis has at least two terms, of depth at least\n$2$, not all linear, as $W$ has, over one symbol.",
    "checks": []
   },
   {
@@ -11891,8 +11891,8 @@
    "title": "Finite descriptions",
    "label": "rem:finite-descriptions",
    "file": "sections/app-obligations.tex",
-   "line": 447,
-   "end_line": 459,
+   "line": 484,
+   "end_line": 496,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11901,8 +11901,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 462,
-     "end_line": 476
+     "line": 499,
+     "end_line": 513
     }
    ],
    "cites": [
@@ -11923,8 +11923,8 @@
    "title": "Membership in the basis",
    "label": "prop:basis-membership",
    "file": "sections/app-obligations.tex",
-   "line": 490,
-   "end_line": 496,
+   "line": 527,
+   "end_line": 533,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11933,8 +11933,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 851,
-     "end_line": 886
+     "line": 950,
+     "end_line": 985
     }
    ],
    "cites": [
@@ -11960,8 +11960,8 @@
    "title": "The cost of the basis",
    "label": "prop:basis-cost",
    "file": "sections/app-obligations.tex",
-   "line": 502,
-   "end_line": 507,
+   "line": 543,
+   "end_line": 548,
    "section": "C.2",
    "section_title": "A finite set of symbols",
    "status_class": "by hand",
@@ -11970,8 +11970,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 1067,
-     "end_line": 1108
+     "line": 1166,
+     "end_line": 1207
     }
    ],
    "cites": [
@@ -11993,8 +11993,8 @@
    "title": "Separating instances",
    "label": "lem:separating",
    "file": "sections/app-obligations.tex",
-   "line": 523,
-   "end_line": 529,
+   "line": 622,
+   "end_line": 628,
    "section": "C.3",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -12003,8 +12003,8 @@
    "proofs": [
     {
      "file": "sections/app-obligations.tex",
-     "line": 532,
-     "end_line": 548
+     "line": 631,
+     "end_line": 647
     }
    ],
    "cites": [],

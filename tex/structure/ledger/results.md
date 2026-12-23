@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 328 numbered environments: 34 Corollary, 59 Definition, 36 Example, 4 Fact, 67 Lemma, 55 Proposition, 4 Question, 18 Remark, 51 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 18 Lean, 175 by hand, 18 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 18 Lean, 174 by hand, 1 cited, 18 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.6](#str-010), [Fact 3.17](#str-034), [Corollary 6.21](#str-121), [Corollary 6.22](#str-122), [Proposition 7.12](#str-146), [Theorem 7.21](#str-312), [Proposition 7.22](#str-313), [Theorem 8.5](#str-162), [Proposition 8.7](#str-164), [Proposition 8.13](#str-170).
 
@@ -325,23 +325,23 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-224](#str-224) | Lemma C.2 | Generalisations | by hand |  | [sections/app-obligations.tex:64](../sections/app-obligations.tex#L64) |
 | [STR-225](#str-225) | Definition C.3 | Enough fresh symbols |  |  | [sections/app-obligations.tex:80](../sections/app-obligations.tex#L80) |
 | [STR-226](#str-226) | Theorem C.4 | Inclusion of requirements | by hand |  | [sections/app-obligations.tex:94](../sections/app-obligations.tex#L94) |
-| [STR-227](#str-227) | Theorem C.5 | Most general obligations | by hand |  | [sections/app-obligations.tex:108](../sections/app-obligations.tex#L108) |
-| [STR-228](#str-228) | Theorem C.6 | Requirement reads ground instances | by hand |  | [sections/app-obligations.tex:144](../sections/app-obligations.tex#L144) |
-| [STR-229](#str-229) | Definition C.7 | Hull and basis |  |  | [sections/app-obligations.tex:168](../sections/app-obligations.tex#L168) |
-| [STR-230](#str-230) | Proposition C.8 | The hull | by hand |  | [sections/app-obligations.tex:185](../sections/app-obligations.tex#L185) |
-| [STR-231](#str-231) | Corollary C.9 | The basis | by hand |  | [sections/app-obligations.tex:201](../sections/app-obligations.tex#L201) |
-| [STR-232](#str-232) | Example C.10 | Fresh symbols are needed | by hand |  | [sections/app-obligations.tex:225](../sections/app-obligations.tex#L225) |
-| [STR-233](#str-233) | Theorem C.11 | Deciding the hull | by hand |  | [sections/app-obligations.tex:292](../sections/app-obligations.tex#L292) |
-| [STR-234](#str-234) | Corollary C.12 | Deciding equivalence | by hand |  | [sections/app-obligations.tex:309](../sections/app-obligations.tex#L309) |
-| [STR-307](#str-307) | Proposition C.13 | The cost of the hull | by hand |  | [sections/app-obligations.tex:338](../sections/app-obligations.tex#L338) |
-| [STR-235](#str-235) | Proposition C.14 | Linear arguments | by hand |  | [sections/app-obligations.tex:356](../sections/app-obligations.tex#L356) |
-| [STR-236](#str-236) | Example C.15 | An infinite basis | by hand |  | [sections/app-obligations.tex:374](../sections/app-obligations.tex#L374) |
-| [STR-308](#str-308) | Proposition C.16 | A basis described in full | by hand |  | [sections/app-obligations.tex:417](../sections/app-obligations.tex#L417) |
-| [STR-309](#str-309) | Remark C.17 | Small sets have finite bases | by hand |  | [sections/app-obligations.tex:433](../sections/app-obligations.tex#L433) |
-| [STR-310](#str-310) | Remark C.18 | Finite descriptions | by hand |  | [sections/app-obligations.tex:447](../sections/app-obligations.tex#L447) |
-| [STR-237](#str-237) | Proposition C.19 | Membership in the basis | by hand |  | [sections/app-obligations.tex:490](../sections/app-obligations.tex#L490) |
-| [STR-311](#str-311) | Proposition C.20 | The cost of the basis | by hand |  | [sections/app-obligations.tex:502](../sections/app-obligations.tex#L502) |
-| [STR-238](#str-238) | Lemma C.21 | Separating instances | by hand |  | [sections/app-obligations.tex:523](../sections/app-obligations.tex#L523) |
+| [STR-227](#str-227) | Theorem C.5 | Most general obligations | by hand |  | [sections/app-obligations.tex:112](../sections/app-obligations.tex#L112) |
+| [STR-228](#str-228) | Theorem C.6 | Requirement reads ground instances | by hand |  | [sections/app-obligations.tex:151](../sections/app-obligations.tex#L151) |
+| [STR-229](#str-229) | Definition C.7 | Hull and basis |  |  | [sections/app-obligations.tex:181](../sections/app-obligations.tex#L181) |
+| [STR-230](#str-230) | Proposition C.8 | The hull | by hand |  | [sections/app-obligations.tex:201](../sections/app-obligations.tex#L201) |
+| [STR-231](#str-231) | Corollary C.9 | The basis | by hand |  | [sections/app-obligations.tex:217](../sections/app-obligations.tex#L217) |
+| [STR-232](#str-232) | Example C.10 | Fresh symbols are needed | by hand |  | [sections/app-obligations.tex:243](../sections/app-obligations.tex#L243) |
+| [STR-233](#str-233) | Theorem C.11 | Deciding the hull | by hand |  | [sections/app-obligations.tex:314](../sections/app-obligations.tex#L314) |
+| [STR-234](#str-234) | Corollary C.12 | Deciding equivalence | by hand |  | [sections/app-obligations.tex:334](../sections/app-obligations.tex#L334) |
+| [STR-307](#str-307) | Proposition C.13 | The cost of the hull | cited |  | [sections/app-obligations.tex:363](../sections/app-obligations.tex#L363) |
+| [STR-235](#str-235) | Proposition C.14 | Linear arguments | by hand |  | [sections/app-obligations.tex:388](../sections/app-obligations.tex#L388) |
+| [STR-236](#str-236) | Example C.15 | An infinite basis | by hand |  | [sections/app-obligations.tex:406](../sections/app-obligations.tex#L406) |
+| [STR-308](#str-308) | Proposition C.16 | A basis described in full | by hand |  | [sections/app-obligations.tex:449](../sections/app-obligations.tex#L449) |
+| [STR-309](#str-309) | Remark C.17 | Small sets have finite bases | by hand |  | [sections/app-obligations.tex:465](../sections/app-obligations.tex#L465) |
+| [STR-310](#str-310) | Remark C.18 | Finite descriptions | by hand |  | [sections/app-obligations.tex:484](../sections/app-obligations.tex#L484) |
+| [STR-237](#str-237) | Proposition C.19 | Membership in the basis | by hand |  | [sections/app-obligations.tex:527](../sections/app-obligations.tex#L527) |
+| [STR-311](#str-311) | Proposition C.20 | The cost of the basis | by hand |  | [sections/app-obligations.tex:543](../sections/app-obligations.tex#L543) |
+| [STR-238](#str-238) | Lemma C.21 | Separating instances | by hand |  | [sections/app-obligations.tex:622](../sections/app-obligations.tex#L622) |
 
 ## Entries
 
@@ -9438,7 +9438,7 @@ variant of an expression of the other.
 <a id="str-224"></a>
 
 - Label `lem:generalisations`; [sections/app-obligations.tex:64–74](../sections/app-obligations.tex#L64); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:550–576](../sections/app-obligations.tex#L550).
+- Proofs: [sections/app-obligations.tex:649–675](../sections/app-obligations.tex#L649).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem C.5](#str-227), [Corollary C.9](#str-231), [Proposition C.14](#str-235), [Proposition C.19](#str-237).
 - Fingerprint `b1b0370bcbfa1455`, proofs `50a1523d7ee9c92b`.
@@ -9476,7 +9476,7 @@ have.
 <a id="str-226"></a>
 
 - Label `thm:inclusion`; [sections/app-obligations.tex:94–105](../sections/app-obligations.tex#L94); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:578–598](../sections/app-obligations.tex#L578).
+- Proofs: [sections/app-obligations.tex:677–697](../sections/app-obligations.tex#L677).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Theorem C.5](#str-227), [Corollary C.9](#str-231).
@@ -9499,8 +9499,8 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 <a id="str-227"></a>
 
-- Label `thm:most-general`; [sections/app-obligations.tex:108–129](../sections/app-obligations.tex#L108); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:600–638](../sections/app-obligations.tex#L600).
+- Label `thm:most-general`; [sections/app-obligations.tex:112–133](../sections/app-obligations.tex#L112); Section C.1 (Normal forms).
+- Proofs: [sections/app-obligations.tex:699–737](../sections/app-obligations.tex#L699).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.2](#str-224), [Theorem C.4](#str-226).
 - Cited by: [Corollary C.9](#str-231), [Example C.10](#str-232).
@@ -9533,8 +9533,8 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 <a id="str-228"></a>
 
-- Label `thm:ground-instances`; [sections/app-obligations.tex:144–161](../sections/app-obligations.tex#L144); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:640–661](../sections/app-obligations.tex#L640).
+- Label `thm:ground-instances`; [sections/app-obligations.tex:151–168](../sections/app-obligations.tex#L151); Section C.1 (Normal forms).
+- Proofs: [sections/app-obligations.tex:739–760](../sections/app-obligations.tex#L739).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.2](#str-019).
 - Cites sections: `remember:requirements`.
@@ -9563,7 +9563,7 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 <a id="str-229"></a>
 
-- Label `def:hull`; [sections/app-obligations.tex:168–179](../sections/app-obligations.tex#L168); Section C.1 (Normal forms).
+- Label `def:hull`; [sections/app-obligations.tex:181–192](../sections/app-obligations.tex#L181); Section C.1 (Normal forms).
 - Fingerprint `3a9588ecb0b53633`.
 
 ```latex
@@ -9583,8 +9583,8 @@ and the \emph{basis} of $O$ on $A$ is $\Basis_A(O) := \Max(\Hull_A(O))$.
 
 <a id="str-230"></a>
 
-- Label `prop:hull`; [sections/app-obligations.tex:185–198](../sections/app-obligations.tex#L185); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:663–683](../sections/app-obligations.tex#L663).
+- Label `prop:hull`; [sections/app-obligations.tex:201–214](../sections/app-obligations.tex#L201); Section C.1 (Normal forms).
+- Proofs: [sections/app-obligations.tex:762–782](../sections/app-obligations.tex#L762).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.6](#str-228).
 - Cited by: [Corollary C.9](#str-231).
@@ -9609,8 +9609,8 @@ Let $O$ be a set of expressions and $A$ a set of symbols.
 
 <a id="str-231"></a>
 
-- Label `cor:basis`; [sections/app-obligations.tex:201–217](../sections/app-obligations.tex#L201); Section C.1 (Normal forms).
-- Proofs: [sections/app-obligations.tex:685–717](../sections/app-obligations.tex#L685).
+- Label `cor:basis`; [sections/app-obligations.tex:217–233](../sections/app-obligations.tex#L217); Section C.1 (Normal forms).
+- Proofs: [sections/app-obligations.tex:784–816](../sections/app-obligations.tex#L784).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.2](#str-224), [Proposition C.8](#str-230), [Theorem C.5](#str-227), [Theorem C.4](#str-226).
 - Cited by: [Proposition C.14](#str-235), [Example C.15](#str-236), [Proposition C.16](#str-308), [Proposition C.19](#str-237).
@@ -9638,7 +9638,7 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 
 <a id="str-232"></a>
 
-- Label `ex:fresh-needed`; [sections/app-obligations.tex:225–263](../sections/app-obligations.tex#L225); Section C.1 (Normal forms).
+- Label `ex:fresh-needed`; [sections/app-obligations.tex:243–281](../sections/app-obligations.tex#L243); Section C.1 (Normal forms).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.6](#str-228), [Theorem C.5](#str-227).
 - Fingerprint `deacd6f06eb76126`.
@@ -9687,8 +9687,8 @@ $\{ \sy a^+(x) \}$.
 
 <a id="str-233"></a>
 
-- Label `thm:deciding-hull`; [sections/app-obligations.tex:292–301](../sections/app-obligations.tex#L292); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:719–752](../sections/app-obligations.tex#L719).
+- Label `thm:deciding-hull`; [sections/app-obligations.tex:314–323](../sections/app-obligations.tex#L314); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:818–851](../sections/app-obligations.tex#L818).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.21](#str-238).
 - Cited by: [Corollary C.12](#str-234), [Proposition C.13](#str-307), [Proposition C.14](#str-235), [Proposition C.19](#str-237).
@@ -9709,8 +9709,8 @@ of a term of $S$.
 
 <a id="str-234"></a>
 
-- Label `cor:deciding-equivalence`; [sections/app-obligations.tex:309–313](../sections/app-obligations.tex#L309); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:316–321](../sections/app-obligations.tex#L316).
+- Label `cor:deciding-equivalence`; [sections/app-obligations.tex:334–338](../sections/app-obligations.tex#L334); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:341–346](../sections/app-obligations.tex#L341).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.11](#str-233).
 - Fingerprint `fa8a079d72440fe4`, proofs `dec676cab4b78929`.
@@ -9725,9 +9725,9 @@ whether a literal lies in $\Hull_A(O)$.
 
 <a id="str-307"></a>
 
-- Label `prop:hull-cost`; [sections/app-obligations.tex:338–349](../sections/app-obligations.tex#L338); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:888–940](../sections/app-obligations.tex#L888).
-- Status: by hand, proof in the paper
+- Label `prop:hull-cost`; [sections/app-obligations.tex:363–374](../sections/app-obligations.tex#L363); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:987–1039](../sections/app-obligations.tex#L987).
+- Status: cited, Pichler 2006, Theorem 1, over every Herbrand universe with at least two elements; by hand: with Sym part of the input, and the hardness for linear terms in (1), proof in the paper
 - Cites: [Lemma C.21](#str-238), [Theorem C.11](#str-233), [Theorem C.6](#str-228).
 - Cites sections: `sec:finite-symbols`.
 - Cited by: [Proposition C.20](#str-311).
@@ -9750,8 +9750,8 @@ whether a literal lies in $\Hull_A(O)$.
 
 <a id="str-235"></a>
 
-- Label `prop:linear`; [sections/app-obligations.tex:356–362](../sections/app-obligations.tex#L356); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:754–778](../sections/app-obligations.tex#L754).
+- Label `prop:linear`; [sections/app-obligations.tex:388–394](../sections/app-obligations.tex#L388); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:853–877](../sections/app-obligations.tex#L853).
 - Status: by hand, proof in the paper
 - Cites: [Theorem C.11](#str-233), [Lemma C.2](#str-224), [Corollary C.9](#str-231).
 - Cited by: [Remark C.17](#str-309).
@@ -9769,8 +9769,8 @@ $O$ whose literals on $A$ have linear arguments.
 
 <a id="str-236"></a>
 
-- Label `ex:infinite-basis`; [sections/app-obligations.tex:374–396](../sections/app-obligations.tex#L374); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:780–849](../sections/app-obligations.tex#L780).
+- Label `ex:infinite-basis`; [sections/app-obligations.tex:406–428](../sections/app-obligations.tex#L406); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:879–948](../sections/app-obligations.tex#L879).
 - Status: by hand, proof in the paper
 - Cites: [Corollary C.9](#str-231), [Lemma C.21](#str-238).
 - Fingerprint `84966de8efcc60de`, proofs `ecd31ff069a3a165`.
@@ -9803,8 +9803,8 @@ finite.
 
 <a id="str-308"></a>
 
-- Label `prop:whole-basis`; [sections/app-obligations.tex:417–426](../sections/app-obligations.tex#L417); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:942–1026](../sections/app-obligations.tex#L942).
+- Label `prop:whole-basis`; [sections/app-obligations.tex:449–458](../sections/app-obligations.tex#L449); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:1041–1125](../sections/app-obligations.tex#L1041).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.19](#str-237), [Lemma C.21](#str-238), [Corollary C.9](#str-231).
 - Cited by: [Remark C.18](#str-310).
@@ -9825,15 +9825,17 @@ variables off $\pi$.
 
 <a id="str-309"></a>
 
-- Label `rem:small-bases`; [sections/app-obligations.tex:433–441](../sections/app-obligations.tex#L433); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:1028–1065](../sections/app-obligations.tex#L1028).
+- Label `rem:small-bases`; [sections/app-obligations.tex:465–475](../sections/app-obligations.tex#L465); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:1127–1164](../sections/app-obligations.tex#L1127).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.14](#str-235), [Lemma C.21](#str-238).
-- Fingerprint `5c90768e9342a640`, proofs `7c5896304768e778`.
+- Fingerprint `8b29b7f5b8103aea`, proofs `7c5896304768e778`.
 
 ```latex
 Let $\Sym$ be finite, and $S$ a finite nonempty set of terms of greatest
-depth $d$. If $S = \{u\}$, then $\Max(\Hull(S))$ is $\{u\}$ up to variants.
+depth $d$. If $S = \{u\}$, then $\Max(\Hull(S))$ is $\{u\}$ up to variants,
+which for Reynolds's vocabulary follows at once from his Theorem~8
+\cite[p.~145]{Reynolds1970}.
 If $d \leq 1$, every most general term of $\Hull(S)$ has depth at most $2$,
 so $\Max(\Hull(S))$ is finite. If the terms of $S$ are linear,
 $\Max(\Hull(S))$ is finite, by Proposition~\ref{prop:linear}. So a set of
@@ -9845,8 +9847,8 @@ $2$, not all linear, as $W$ has, over one symbol.
 
 <a id="str-310"></a>
 
-- Label `rem:finite-descriptions`; [sections/app-obligations.tex:447–459](../sections/app-obligations.tex#L447); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:462–476](../sections/app-obligations.tex#L462).
+- Label `rem:finite-descriptions`; [sections/app-obligations.tex:484–496](../sections/app-obligations.tex#L484); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:499–513](../sections/app-obligations.tex#L499).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.16](#str-308).
 - Fingerprint `d009dd50ab846339`, proofs `1e4aa4f43c2acf53`.
@@ -9869,8 +9871,8 @@ basis of $W$, or any infinite basis.
 
 <a id="str-237"></a>
 
-- Label `prop:basis-membership`; [sections/app-obligations.tex:490–496](../sections/app-obligations.tex#L490); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:851–886](../sections/app-obligations.tex#L851).
+- Label `prop:basis-membership`; [sections/app-obligations.tex:527–533](../sections/app-obligations.tex#L527); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:950–985](../sections/app-obligations.tex#L950).
 - Status: by hand, proof in the paper
 - Cites: [Lemma C.2](#str-224), [Theorem C.11](#str-233), [Corollary C.9](#str-231).
 - Cited by: [Proposition C.16](#str-308), [Proposition C.20](#str-311).
@@ -9888,8 +9890,8 @@ to variants.
 
 <a id="str-311"></a>
 
-- Label `prop:basis-cost`; [sections/app-obligations.tex:502–507](../sections/app-obligations.tex#L502); Section C.2 (A finite set of symbols).
-- Proofs: [sections/app-obligations.tex:1067–1108](../sections/app-obligations.tex#L1067).
+- Label `prop:basis-cost`; [sections/app-obligations.tex:543–548](../sections/app-obligations.tex#L543); Section C.2 (A finite set of symbols).
+- Proofs: [sections/app-obligations.tex:1166–1207](../sections/app-obligations.tex#L1166).
 - Status: by hand, proof in the paper
 - Cites: [Proposition C.19](#str-237), [Proposition C.13](#str-307).
 - Fingerprint `5106be46ebbf6dec`, proofs `c717bc3fd5328b8b`.
@@ -9905,8 +9907,8 @@ terms of $S$ are linear.
 
 <a id="str-238"></a>
 
-- Label `lem:separating`; [sections/app-obligations.tex:523–529](../sections/app-obligations.tex#L523); Section C.3 (Proofs).
-- Proofs: [sections/app-obligations.tex:532–548](../sections/app-obligations.tex#L532).
+- Label `lem:separating`; [sections/app-obligations.tex:622–628](../sections/app-obligations.tex#L622); Section C.3 (Proofs).
+- Proofs: [sections/app-obligations.tex:631–647](../sections/app-obligations.tex#L631).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem C.11](#str-233), [Proposition C.13](#str-307), [Example C.15](#str-236), [Proposition C.16](#str-308), [Remark C.17](#str-309).
 - Fingerprint `08aee1492d19a269`, proofs `cf57fd6f44d3bcaa`.
