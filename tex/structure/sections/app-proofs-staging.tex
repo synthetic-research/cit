@@ -221,54 +221,95 @@ They lie in the full subgroupoids, which are closed under isomorphism.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\subsubsection{Necessity in the staging theorem}\label{staging:app:staging}
+\subsubsection{Comparing selections}\label{staging:app:staging}
 % ---------------------------------------------------------------------------
 
-\begin{proof}[The counts in the proof of Theorem~\ref{thm:staging}(ii)]
-Let $\ell, \ell' \in L$ be complementary types on $A \cap B$, neither in
-$\selr_1$, and let $X$ have one object $x$, of degree $1$ and with only its
-identity, over a configuration $C$ on two positions $r$ and $q$, of types
-$\ell$ and $\ell'$, with $E_0 := C/\{\{r, q\}\}$ defined; $X$ lies over
-$\Rk^L$, and $E_0$ is a configuration on no position. An object of degree
-$1$ of either execution has one instance of $x$. One instance carrying $x$
-has two matchings, $\emptyset$ and the pair of $r$ and $q$; this pair has
-one mark for each of the selections $(A, \selr_1)$, $(B, \selr_2)$ and
-$(A \cup B, \selr_2)$, as its symbol lies in $A \cap B$, and it is
-solvable by (C2), with the residual $E_0$.
+\begin{proof}[Proof of Proposition~\ref{staging:prop:compare}]
+(1) As $X$ lies over $\Rk^L$, the pairs of an object of either execution
+join complementary types in $L$, to which $\sel$ and $\sel'$ give the same
+marks, and its positions have types in $L$, which both require or neither.
+Nothing else in Definition~\ref{def:two-groupoids} involves the selection.
 
-\emph{The direct execution.} Over $E_0$, an object of degree $1$ links the
-pair. It is complete and connected, so there is one class of degree $1$
-over $E_0$, and its only automorphism is the identity, since $x$ has only
-its identity.
+(2) The selections $\sel$ and $|\sel|$ give at least one mark to the same
+pairs and require the same types, and nothing else in
+Definition~\ref{def:two-groupoids} involves marks. So $U_\sel$ is a
+faithful functor, and a map over $\Rk$ with the identity bijections that
+keeps weights and degrees; each $\Delta$ is $U_\sel(\Delta, 1)$; and both
+$U_\sel \circ \Int_\sel(G, a)$ and $\Int_{|\sel|}(G, a) \circ U_\sel$ apply
+$G$ at the instances and move the pairs along the $a_{x_v}$
+(Lemma~\ref{staging:lem:maps}(2)). The bijection of an isomorphism
+$\xi \colon U_\sel(\Gamma) \to \Delta$ keeps types, hence numbers of
+marks; so the marks $c$ of $\Gamma$, moved along $\xi$, form a marking
+$c \circ \xi^{-1}$ of $\Delta$, and $\xi$ is a morphism of pairs from
+$(\Gamma, \xi)$ to $((\Delta, c \circ \xi^{-1}), \mathrm{id})$. A morphism
+of pairs from $((\Delta, d), \mathrm{id})$ to $((\Delta, d'), \mathrm{id})$
+is a morphism $\zeta$ with $U_\sel(\zeta) = \mathrm{id}$, hence the
+identity, which keeps the marks exactly when $d = d'$. So these pairs form
+a full subgroupoid, discrete on the markings, that meets every class, and
+moving the marks is an equivalence. In the same way every $\Gamma$ with
+$U_\sel(\Gamma) \cong \Delta$ is isomorphic to some $(\Delta, d)$, and the
+isomorphisms $(\Delta, d) \to (\Delta, d')$ are the automorphisms $h$ of
+$\Delta$ with $d' = d \circ h^{-1}$. So the classes in question are the
+orbits of the finite group $\Aut(\Delta)$
+(Lemma~\ref{staging:lem:maps}(1)) on the $N_\sel(\Delta)$ markings, each
+with its stabiliser as automorphism group, and the orbit--stabiliser
+theorem gives
+\begin{leftdisplay}
+\sum_{[\Gamma]} \frac{1}{|\Aut(\Gamma)|} =
+  \sum_{\text{orbits } \Omega} \frac{|\Omega|}{|\Aut(\Delta)|} =
+  \frac{N_\sel(\Delta)}{|\Aut(\Delta)|}.
+\end{leftdisplay}
 
-\emph{The two-stage execution.} The first stage requires neither $\ell$
-nor $\ell'$, so its classes of degree $1$ are the lone instance of $x$,
-with the residual $C$ moved to the positions $(1, r)$ and $(1, q)$, and the
-instance of $x$ with its pair linked, with the residual $E_0$. In degree
-$1$ over $E_0$, the second stage has the lone instance of the second of
-these, and the instance of the first with its pair linked, which is
-solvable by (C2) and (C4), as the first has the residual $C$ moved by a
-bijection, and has the residual $E_0$. These two objects are not
-isomorphic, since an isomorphism carries the object of the first stage at
-the instance to an isomorphic one, and both have trivial groups, as $x$
-has only its identity. So the two-stage execution has two classes of
-degree $1$ over $E_0$, against one; an equivalence over $\Rk$ that keeps
-degrees would induce a bijection between these classes, and there is none.
+(3) If $\selm(\lambda) \le 1$ for every link $\lambda$ of every object of
+$\Int_{|\sel|}(X)$, every object has one marking, all $1$, and $U_\sel$ is
+bijective on objects and full: an isomorphism. If $\Delta$ has a link
+$\lambda$ with $\selm(\lambda) \ge 2$, and $d$ marks $\lambda$ with $2$ and
+every other link with $1$, no morphism $(\Delta, 1) \to (\Delta, d)$ goes
+to the identity of $\Delta$, and $U_\sel$ is not full. The links of the
+objects of $\Int_{|\sel|}(X)$ join types of $L$, so $\selm(\lambda) \le 1$
+for all of them if $\sel$ is simple on $L$. The map
+$\Int_{|\sel|}(p, \mathrm{id})$ to the execution of $\Rk^L$
+(Lemma~\ref{staging:lem:maps}(2)) keeps links and their types; so if
+$\selm(\lambda) \le 1$ for the links of the objects of
+$\Int_{|\sel|}(\Rk^L)$, the same holds at $X$. Conversely, let
+$\selm\{\ell, \ell'\} \ge 2$ for complementary $\ell, \ell' \in L$. Under
+\textup{(R$_L$)} a configuration $D$ on two positions, of types $\ell$ and
+$\ell'$, contracts along its pair; it is an object of $\Rk^L$, and its one
+instance with the pair linked is an object of $\Int_{|\sel|}(\Rk^L)$,
+solvable by (C2), complete and connected, whose link $\lambda$ has
+$\selm(\lambda) \ge 2$.
 
-\emph{All degrees.} Let neither $\ell$ nor $\ell'$ be complementary to
-itself. An object of the direct execution over $E_0$ links every position.
-Each of its links joins a position of type $\ell$ to one of type $\ell'$,
-and each instance has one of each; so sending each instance $v$ to the
-instance whose position of type $\ell'$ is linked to the position of type
-$\ell$ of $v$ is a permutation $\sigma$ of its $k$ instances, one cycle,
-as the object is connected. Each power of $\sigma$, with identity
-morphisms, carries the links onto the links, with their marks, which are
-all $1$; so these are $k$ distinct automorphisms, and only an object of
-degree $1$ can have a trivial group. So the direct execution has exactly
-one class over $E_0$ with a trivial group, and the two-stage execution has
-at least two, the two of degree $1$. An equivalence over $\Rk$ would
-induce a bijection between the classes over $E_0$ that keeps automorphism
-groups up to isomorphism, so there is none.
+(4) Let $X$ have one object $x$, of weight and degree $1$, with only its
+identity. If $\sel$ and $\sel'$ differ at a required type $\ell \in L$,
+let $x$ lie over a configuration $E_1$ on one position, of type $\ell$, from
+\textup{(R0$_L$)}. An object of either execution with $j$ instances and
+$i$ links has a residual on $j - 2i$ positions, and $i \ge j - 1$, as it
+is connected; so an object over $E_1$ is one instance with no link. It is
+an object exactly when $\ell$ is not required, as $C/\emptyset = C$, and
+any two are isomorphic by renaming the instance. So one execution has one
+class over $E_1$ and the other none; an equivalence over $\Rk$ would induce
+a bijection between these classes (Section~\ref{staging:sec:systems}).
+
+If $\sel$ and $\sel'$ give complementary $\ell, \ell' \in L$ the numbers
+of marks $k \ne k'$, let $x$ lie over a configuration $D$ on two positions
+$r$ and $q$, of types $\ell$ and $\ell'$, that contracts along its pair to
+$E_0$, from \textup{(R$_L$)}. An object of degree $1$ over $E_0$ is one
+instance of $x$ with $r$ and $q$ linked, with a mark $c \le k$ for $\sel$,
+solvable by (C2), complete and connected; its only morphisms rename the
+instance and keep the mark. So $\Int_\sel(X)$ has $k$ classes of degree $1$
+over $E_0$, each with a trivial group, and $\Int_{\sel'}(X)$ has $k'$. Now
+let $k < k'$, say, so that $k \le 1$, and let neither type be complementary
+to itself. In an object over $E_0$ every position is linked, each link
+joins a position of type $\ell$ to one of type $\ell'$, and each instance
+has one of each; so sending each instance $v$ to the instance whose
+position of type $\ell'$ is linked to the position of type $\ell$ of $v$ is
+a permutation $\pi$ of its $j$ instances, one cycle, as the object is
+connected. If $k = 0$, there is no such object. If $k = 1$, every mark is
+$1$, and the powers of $\pi$, with identity morphisms, are $j$ distinct
+automorphisms. So $\Int_\sel(X)$ has $k$ classes over $E_0$ with a trivial
+group, and $\Int_{\sel'}(X)$ at least $k'$, those of degree $1$; an
+equivalence over $\Rk$ would induce a bijection between the classes over
+$E_0$ that keeps automorphism groups up to isomorphism.
 \end{proof}
 
 % ---------------------------------------------------------------------------
@@ -412,70 +453,10 @@ $(X + W)_{\Sym}$ is one of $(Y + W)_{\Sym}$, and conversely.
 In this subsection $\selr$ is fixed, and free and forced are relative to
 it.
 
-\begin{proof}[Proof of Corollary~\ref{cor:forgetting-colours}]
-(1) The selections $(m, \selr)$ and $(|m|, \selr)$ require the same types,
-$\selr \cap \Types_{|m|}$, and give at least one mark to the same pairs,
-those on $|m|$: a free pair on $f$ has $m_f$ marks for the first and
-$[f \in |m|]$ for the second, and a forced pair $[f \in |m|]$ for both.
-Solvability and connectedness do not involve marks. So for an object
-$(\Delta, c)$ of $\Int_{(m, \selr)}(X)$, $\Delta$ with every mark $1$ is an
-object of $\Int_{(|m|, \selr)}(X)$; and every object of
-$\Int_{(|m|, \selr)}(X)$, whose marks are all $1$, is $U_m(\Delta, 1)$, for
-its family and matching $\Delta$ with every stage mark $1$. So $U_m$ is
-well defined and surjective on objects. A morphism
-$(\Delta, c) \to (\Delta', c')$ is a morphism $\Delta \to \Delta'$ that
-keeps the marks, and $U_m$ is the identity on morphisms: a faithful
-functor. Residuals, weights and degrees do not involve marks, so $U_m$ is a
-map over $\Rk$ with the identity bijections, keeping weights and degrees.
-For a map $(G, a) \colon X \to X'$, both
-$U_m \circ \Int_{(m, \selr)}(G, a)$ and
-$\Int_{(|m|, \selr)}(G, a) \circ U_m$ apply $G$ at the instances and move
-the pairs along the $a_{x_v}$, with the same bijections on residuals.
-
-(2) If no object of $\Int_{(|m|, \selr)}(X)$ has a free pair on a symbol
-$f$ with $m_f \ge 2$, every pair of an object has exactly one allowed mark
-for $(m, \selr)$; so $(\Delta, 1)$ is the only object over $\Delta$, every
-morphism keeps these marks, and $U_m$ is an isomorphism. If $\Delta$ has
-such a pair $\lambda$, let $c$ mark $\lambda$ with $2$ and every other pair
-with $1$; no morphism $(\Delta, 1) \to (\Delta, c)$ is sent to the
-identity of $\Delta$, so $U_m$ is not full, and not an equivalence. For a
-groupoid $X$ over $\Rk^L$, the map $\Int_{(|m|, \selr)}(p, \mathrm{id})$
-to the execution of the generic groupoid (Lemma~\ref{staging:lem:maps}(2))
-carries an object with a free pair on $f$ to one with a free pair on $f$;
-so if $U_m$ is an isomorphism at $\Rk^L$, it is one at $X$. If $L$ is
-covering on $\{f : m_f \ge 2\}$ relative to $\selr$, no free pair between
-types of $L$ has its symbol in that set, so $U_m$ is an isomorphism at
-$\Rk^L$. Conversely, let $\ell, \ell' \in L$ be complementary types on a
-symbol $f$ with $m_f \ge 2$, neither in $\selr$. Under (R$_L$), some
-configuration $C$ on two positions, of types $\ell$ and $\ell'$, contracts
-along its pair; it is an object of $\Rk^L$, and its one instance with the
-pair linked is an object of $\Int_{(|m|, \selr)}(\Rk^L)$, solvable by
-(C2), complete and connected, with a free pair on $f$. So $U_m$ is not an
-equivalence at $\Rk^L$.
-
-(3) By Lemma~\ref{lem:selection-monoid}(3), $(A, \selr) \cdot (B, \selr) =
-(1_A + 1_B, \selr)$, whose support is $A \cup B$, and the set $\selq''$ of
-Theorem~\ref{thm:staging} is $\selr \cap \Types_{A \cup B}$; so forgetting
-the marks of expansion is $U_{1_A + 1_B} \circ \Expand$. The laws are the
-last paragraph of the proof of Proposition~\ref{prop:coherence}
-(Appendix~\ref{staging:app:coherence}).
-\end{proof}
-
 \begin{proof}[Proof of Corollary~\ref{cor:counting-stages}]
-(1) If $h \colon U_m(\Gamma) \to \Delta$ is an isomorphism, it carries the
-marks of $\Gamma$ to allowed marks $c$ on the pairs of $\Delta$, and it is
-then an isomorphism $\Gamma \to (\Delta, c)$. Let $\mathcal{M}$ be the set
-of the allowed markings of $\Delta$, with $N_m(\Delta)$ elements. The
-group $\Aut(\Delta)$, finite as hom-sets are, acts on $\mathcal{M}$ by
-$h \cdot c := c \circ h^{-1}$, where $h$ moves the pairs. The objects
-$(\Delta, c)$ and $(\Delta, c')$ are isomorphic exactly when $c'$ lies in
-the orbit of $c$, and $\Aut(\Delta, c)$ is the stabiliser of $c$. By the
-orbit--stabiliser theorem,
-\begin{leftdisplay}
-\sum_{[\Gamma]} \frac{1}{|\Aut(\Gamma)|} =
-  \sum_{\text{orbits } \Omega} \frac{|\Omega|}{|\Aut(\Delta)|} =
-  \frac{|\mathcal{M}|}{|\Aut(\Delta)|} = \frac{N_m(\Delta)}{|\Aut(\Delta)|}.
-\end{leftdisplay}
+(1) is Proposition~\ref{staging:prop:compare}(2) for the selection
+$(m, \selr)$: its markings of $\Delta$ are the choices of stage marks, and
+$N_{(m, \selr)}(\Delta) = N_m(\Delta)$, as a forced link has one mark.
 
 (2) Since $(A_i, \selr) = (1_{A_i}, \selr)$,
 Theorem~\ref{thm:multiplicities}(1), applied $n - 1$ times with
@@ -513,52 +494,43 @@ the left-hand side is $\sum_{j \ge 1} k^j z^j/j = -\log(1 - kz)$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:factorisation}]
-For $\Gamma$ in $\Int_{(B, \selr)}(\Int_{(A, \selr)}(X))$, let
-$\Lambda(\Gamma)$ be the set of the links on $A \cap B$ that its second
-stage forms: those marked $2$ in $\Expand(\Gamma)$ (proof of
-Corollary~\ref{cor:two-stages}), all free.
+Let $\sel := (1_A + 1_B, \selr)$, so that $\Theta_{A,B} = U_\sel \circ
+\Expand$ (Corollary~\ref{cor:forgetting-colours}(3)). A marking of
+$\Delta$ for $\sel$ marks each free link on $A \cap B$ with $1$ or $2$ and
+every other link with $1$, so it is the subset of $\fr(\Delta)$ that it
+marks $2$; in an expansion, the links marked $2$ are the free links on
+$A \cap B$ formed in the second stage (Theorem~\ref{thm:multiplicities}(1)).
 
-(1) For a morphism $\zeta \colon (\Gamma, \xi) \to (\Gamma', \xi')$, the
-morphism $\Theta_{A,B}(\zeta)$ is $\Expand(\zeta)$, which keeps the marks,
-so it carries $\Lambda(\Gamma)$ onto $\Lambda(\Gamma')$, and
-$\xi(\Lambda(\Gamma)) = \xi'(\Lambda(\Gamma'))$. So
-$F(\Gamma, \xi) := \xi(\Lambda(\Gamma))$, a subset of $\fr(\Delta)$,
-defines a functor from $\Fact(\Delta)$ to the discrete groupoid on the
-subsets of $\fr(\Delta)$. It is essentially surjective: for
-$\Lambda \subseteq \fr(\Delta)$, mark the links of $\Lambda$ with $2$ and
-the others with $1$; this object of $\Int_{(1_A + 1_B, \selr)}(X)$ is
-isomorphic to $\Expand(\Gamma)$ for some $\Gamma$, by an isomorphism $e$
-that keeps the marks, and $(\Gamma, U_{1_A + 1_B}(e))$ is a factorisation
-with the subset $\Lambda$. It is fully faithful: if
-$F(\Gamma, \xi) = F(\Gamma', \xi')$, then
-$\xi'^{-1} \xi \colon \Theta_{A,B}(\Gamma) \to \Theta_{A,B}(\Gamma')$
-carries $\Lambda(\Gamma)$ onto $\Lambda(\Gamma')$, so it keeps the marks
-and is a morphism $\Expand(\Gamma) \to \Expand(\Gamma')$; expansion is
-fully faithful, so it is $\Expand(\zeta)$ for exactly one $\zeta$, the one
-morphism $(\Gamma, \xi) \to (\Gamma', \xi')$; and there is no morphism
-when the subsets differ, as $F$ is a functor. So $\Fact(\Delta)$ is
-equivalent to the discrete groupoid, which has $2^{|\fr(\Delta)|}$
-objects, each with only its identity.
+(1) Sending $(\Gamma, \xi)$ to $(\Expand(\Gamma), \xi)$ is a functor from
+$\Fact(\Delta)$ to the groupoid of the pairs of
+Proposition~\ref{staging:prop:compare}(2) for $\sel$. It is fully faithful
+because $\Expand$ is, and essentially surjective because $\Expand$ is: a
+pair $(\Gamma', \xi')$ receives the isomorphism $e$ from
+$(\Expand(\Gamma), \xi' \circ U_\sel(e))$ for any isomorphism
+$e \colon \Expand(\Gamma) \to \Gamma'$ (Theorem~\ref{thm:multiplicities}(1)).
+So, by Proposition~\ref{staging:prop:compare}(2), $\Fact(\Delta)$ is
+equivalent to the discrete groupoid on the subsets of $\fr(\Delta)$, which
+has $2^{|\fr(\Delta)|}$ objects, each with only its identity, and the
+subset of $(\Gamma, \xi)$ is the image under $\xi$ of the set of the links
+on $A \cap B$ that the second stage of $\Gamma$ forms.
 
 (2) A second stage forms no link on $A$ exactly when it forms none on
-$A \cap B$, that is, when $F$ is empty; by (1) these factorisations form a
-contractible groupoid. Let $(\Delta, 1)$ be $\Delta$ with the stage mark
-$1$ on every link, an object of $\Int_{(1_A + 1_B, \selr)}(X)$. For the
-selection $(A, \selr)$, a link with the mark $1$ is of the first stage
-exactly when its symbol lies in $A$, so the first-stage components of
-$(\Delta, 1)$ are those of its links on $A$, and
-$\Gamma := \Collapse(\Delta, 1)$ forms its links on $A$ in the first stage.
-With the renaming $\xi$ of Theorem~\ref{thm:marked-stage}(3), with its
-marks forgotten, $(\Gamma, \xi)$ is such a factorisation.
+$A \cap B$, that is, when the subset is empty; by (1) these factorisations
+form a contractible groupoid. Let $(\Delta, 1)$ be $\Delta$ with the stage
+mark $1$ on every link, an object of $\Int_\sel(X)$. For the selection
+$(A, \selr)$, a link with the mark $1$ is of the first stage exactly when
+its symbol lies in $A$, so the first-stage components of $(\Delta, 1)$ are
+those of its links on $A$, and $\Gamma := \Collapse(\Delta, 1)$ forms its
+links on $A$ in the first stage. With the renaming $\xi$ of
+Theorem~\ref{thm:marked-stage}(3), with its marks forgotten,
+$(\Gamma, \xi)$ is such a factorisation.
 
-(3) If $L$ is covering on $A \cap B$ relative to $\selr$ and $X$ lies over
-$\Rk^L$, no object has a free link on $A \cap B$: its two types would lie
-in $L$ and neither in $\selr$. So $\fr(\Delta)$ is empty and
-$\Fact(\Delta)$ is contractible, by (1). If covering fails, under
-(R$_L$), the object built in the proof of
-Corollary~\ref{cor:forgetting-colours}(2), on a symbol of $A \cap B$, is an
-object of $\Int_{(A \cup B, \selr)}(\Rk^L)$ with one free link on
-$A \cap B$, whose groupoid of factorisations has two classes.
+(3) By (1), every $\Fact(\Delta)$ at $X$ is contractible exactly when no
+object of $\Int_{(A \cup B, \selr)}(X)$ has a free link on $A \cap B$, a
+link with two marks for $\sel$, that is, exactly when $U_\sel$ is an
+isomorphism at $X$ (Proposition~\ref{staging:prop:compare}(3)). As $\sel$
+is simple on $L$ exactly when $L$ is covering on $A \cap B$ relative to
+$\selr$, the same item gives the statement.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:idempotence}]

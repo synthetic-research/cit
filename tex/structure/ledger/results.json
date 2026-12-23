@@ -1791,7 +1791,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "thm:staging"
+   ],
    "fingerprint": "99cf15b424f25ef5",
    "proof_fingerprint": null,
    "statement": "A \\emph{selection} $\\sel = (\\selm, \\selq)$ of a contraction system consists\nof a number $\\selm\\{\\ell, \\ell'\\} \\in \\mathbb{N}$ for every two\ncomplementary types $\\ell$ and $\\ell'$, the number of \\emph{marks} of the\npair, and a set $\\selq \\subseteq \\Types$ of \\emph{required} types. For a\npair $\\lambda$ of positions with complementary types $\\ell$ and $\\ell'$,\n$\\selm(\\lambda) := \\selm\\{\\ell, \\ell'\\}$, and $\\lambda$ has an \\emph{end\nin} $\\selq$ when $\\ell \\in \\selq$ or $\\ell' \\in \\selq$. The\n\\emph{composite} of $\\sel$ and $\\sel' = (\\selm', \\selq')$, first $\\sel$ and\nthen $\\sel'$, is\n\\begin{leftdisplay}\n\\sel \\cdot \\sel' &:= \\bigl(\\selm \\oplus_{\\selq} \\selm',\\\n  \\selq \\cup \\selq'\\bigr),\\\\\n(\\selm \\oplus_{\\selq} \\selm')\\{\\ell, \\ell'\\} &:= \\selm\\{\\ell, \\ell'\\} +\n  [\\ell, \\ell' \\notin \\selq]\\, \\selm'\\{\\ell, \\ell'\\},\n\\end{leftdisplay}\nwhere $[\\ell, \\ell' \\notin \\selq]$ is $1$ when neither $\\ell$ nor $\\ell'$\nis in $\\selq$, and $0$ otherwise. For a set of symbols $A$ and a set of\ntypes $\\selr$, the \\emph{selection of $A$ relative to $\\selr$} is\n\\begin{leftdisplay}\n(A, \\selr) := \\bigl(\\selm_A,\\ \\selr \\cap \\Types_A\\bigr), \\qquad\n\\selm_A\\{\\ell, \\ell'\\} := [\\sym(\\ell) \\in A].\n\\end{leftdisplay}",
@@ -1878,7 +1880,8 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "def:multiplicities"
+    "def:multiplicities",
+    "staging:prop:compare"
    ],
    "fingerprint": "42192270e8ce802e",
    "proof_fingerprint": null,
@@ -1913,10 +1916,10 @@
    ],
    "cited_by": [
     "thm:marked-stage",
+    "staging:prop:compare",
     "thm:staging",
     "prop:coherence",
     "prop:same-clauses",
-    "cor:forgetting-colours",
     "cor:counting-stages"
    ],
    "fingerprint": "48a43fa86dfbfbaf",
@@ -2209,15 +2212,55 @@
    "checks": []
   },
   {
+   "id": "STR-402",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "4.20",
+   "title": "Comparing selections",
+   "label": "staging:prop:compare",
+   "file": "sections/s4-staging.tex",
+   "line": 974,
+   "end_line": 1008,
+   "section": "4.3",
+   "section_title": "Three theorems",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-staging.tex",
+     "line": 227,
+     "end_line": 313
+    }
+   ],
+   "cites": [
+    "def:two-groupoids",
+    "staging:lem:maps"
+   ],
+   "cites_sections": [
+    "staging:sec:systems"
+   ],
+   "cited_by": [
+    "thm:staging",
+    "cor:forgetting-colours",
+    "cor:counting-stages",
+    "cor:factorisation"
+   ],
+   "fingerprint": "84fd24a227d6ef7b",
+   "proof_fingerprint": "862534acd3f9fab6",
+   "statement": "Let $\\sel$ and $\\sel'$ be selections of a contraction system that\nsatisfies \\textup{(C2)}, $L$ a set of types, and $X$ a groupoid over\n$\\Rk^L$.\n\\begin{enumerate}\n\\item If $\\sel$ and $\\sel'$ agree on $L$, then\n  $\\Int_\\sel(X) = \\Int_{\\sel'}(X)$, with the same residuals, weights and\n  degrees.\n\\item $U_\\sel$ is a map over $\\Rk$, with the identity bijections on\n  residuals, natural in $X$, that keeps weights and degrees; it is\n  faithful and surjective on objects. For an object $\\Delta$ of\n  $\\Int_{|\\sel|}(X)$, the groupoid of the pairs of an object $\\Gamma$ and\n  an isomorphism $\\xi \\colon U_\\sel(\\Gamma) \\to \\Delta$, with the morphisms\n  $\\zeta \\colon \\Gamma \\to \\Gamma'$ such that\n  $\\xi' \\circ U_\\sel(\\zeta) = \\xi$, is equivalent to the discrete groupoid\n  on the markings of $\\Delta$, by moving the marks along $\\xi$; and\n  $\\sum_{[\\Gamma]} 1/|\\Aut(\\Gamma)| = N_\\sel(\\Delta)/|\\Aut(\\Delta)|$, over\n  the classes with $U_\\sel(\\Gamma) \\cong \\Delta$.\n\\item $U_\\sel$ is an equivalence at $X$ exactly when it is an isomorphism,\n  exactly when $\\selm(\\lambda) \\le 1$ for every link $\\lambda$ of every\n  object of $\\Int_{|\\sel|}(X)$. It is an isomorphism at every groupoid over\n  $\\Rk^L$ if it is one at $\\Rk^L$, and both hold if $\\sel$ is simple on\n  $L$. If the system satisfies \\textup{(R$_L$)}, both hold only if $\\sel$\n  is simple on $L$.\n\\item If the system satisfies $C/\\emptyset = C$ and \\textup{(R0$_L$)}, and\n  $\\sel$ and $\\sel'$ require different types of $L$, there is a groupoid\n  $X$ over $\\Rk^L$ with one object and one morphism for which no\n  equivalence over $\\Rk$ relates $\\Int_\\sel(X)$ and $\\Int_{\\sel'}(X)$. If\n  the system satisfies \\textup{(R$_L$)}, and $\\sel$ and $\\sel'$ give two\n  complementary types in $L$ the numbers of marks $k \\ne k'$, there is such\n  an $X$, with its object of degree $1$, for which no such equivalence\n  keeps degrees; and none exists at all if $\\min(k, k') \\le 1$ and neither\n  type is complementary to itself.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "STR-063",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.20",
+   "number": "4.21",
    "title": "Modules and contexts",
    "label": "def:contexts",
    "file": "sections/s4-staging.tex",
-   "line": 964,
-   "end_line": 975,
+   "line": 1037,
+   "end_line": 1048,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -2236,12 +2279,12 @@
    "id": "STR-064",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "4.21",
+   "number": "4.22",
    "title": "Inert survivors",
    "label": "lem:inert",
    "file": "sections/s4-staging.tex",
-   "line": 1013,
-   "end_line": 1021,
+   "line": 1086,
+   "end_line": 1094,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2250,8 +2293,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1024,
-     "end_line": 1031
+     "line": 1097,
+     "end_line": 1104
     }
    ],
    "cites": [
@@ -2271,12 +2314,12 @@
    "id": "STR-065",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.22",
+   "number": "4.23",
    "title": "Sums",
    "label": "cor:sums",
    "file": "sections/s4-staging.tex",
-   "line": 1068,
-   "end_line": 1082,
+   "line": 1141,
+   "end_line": 1155,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2285,8 +2328,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1085,
-     "end_line": 1097
+     "line": 1158,
+     "end_line": 1170
     }
    ],
    "cites": [
@@ -2306,12 +2349,12 @@
    "id": "STR-066",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.23",
+   "number": "4.24",
    "title": "The staging theorem",
    "label": "thm:staging",
    "file": "sections/s4-staging.tex",
-   "line": 1116,
-   "end_line": 1166,
+   "line": 1189,
+   "end_line": 1239,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2361,26 +2404,21 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1182,
-     "end_line": 1251
-    },
-    {
-     "file": "sections/app-proofs-staging.tex",
-     "line": 227,
-     "end_line": 272
+     "line": 1255,
+     "end_line": 1321
     }
    ],
    "cites": [
+    "def:selection",
     "thm:marked-stage",
+    "staging:prop:compare",
     "cor:sums",
     "staging:lem:stellar-reading",
     "staging:lem:maps",
     "lem:A2",
     "staging:lem:lone"
    ],
-   "cites_sections": [
-    "staging:app:staging"
-   ],
+   "cites_sections": [],
    "cited_by": [
     "staging:rem:pairs",
     "prop:privacy",
@@ -2396,7 +2434,7 @@
     "prop:H"
    ],
    "fingerprint": "46c3d1e41825f38b",
-   "proof_fingerprint": "202fa7bd772dc824",
+   "proof_fingerprint": "9598a1617c484a79",
    "statement": "Let $X$ and $W$ be programmes and $A$ and $B$ sets of symbols, with $W$\nfree of $A$. Expansion, which replaces each instance that carries an\ninteraction $\\delta$ of $X_A$ by the instances of $\\delta$, with its links,\nand keeps the instances that carry objects of $W$, is an equivalence over\n$\\Rc$,\n\\begin{leftdisplay}\n\\Expand &\\colon \\Int_B(X_A + W) \\to \\Int_{A \\cup B}(X + W),\n\\end{leftdisplay}\nthat keeps weights and degrees. Its quasi-inverse is collapse, and\n$\\Collapse \\circ \\Expand$ and $\\Expand \\circ \\Collapse$ are isomorphic to\nthe identities by the canonical renamings of instances. In particular,\n\\begin{leftdisplay}\n(X_A + W)_B &\\simeq (X + W)_{A \\cup B}, \\qquad\n(X_A)_B \\simeq X_{A \\cup B}, \\qquad X_{\\emptyset} \\simeq X.\n\\end{leftdisplay}\nMore generally, let $A$ and $B$ be sets of symbols and $\\selr_1$,\n$\\selr_2$ and $L$ sets of types of a contraction system that satisfies\n\\textup{(C1)}--\\textup{(C4)}, and let $X$ be a groupoid over $\\Rk^L$.\nForgetting the marks of expansion is a map over $\\Rk$\n\\begin{leftdisplay}\n\\Theta \\colon \\Int_{(B, \\selr_2)}\\bigl(\\Int_{(A, \\selr_1)}(X)\\bigr) \\to\n  \\Int_{(A \\cup B,\\, \\selq'')}(X), \\qquad\n\\selq'' := (\\selr_1 \\cap \\Types_A) \\cup (\\selr_2 \\cap \\Types_B),\n\\end{leftdisplay}\nthat keeps weights and degrees.\n\\begin{enumerate}\n\\item[\\textup{(i)}] Suppose that\n  \\begin{description}\n  \\item[\\textup{(a)}] $\\selr_1 \\cap \\Types_A \\cap L \\subseteq \\selr_2$ and\n    $\\selr_2 \\cap \\Types_{A \\setminus B} \\cap L \\subseteq \\selr_1$: on\n    $A \\setminus B$ the first stage requires the same types of $L$ as the\n    direct execution, and on $A \\cap B$ it requires only types that the\n    direct execution requires;\n  \\item[\\textup{(b)}] $L$ is covering on $A \\cap B$ relative to\n    $\\selr_1$.\n  \\end{description}\n  Then $\\Int_{(A \\cup B, \\selq'')}(X) = \\Int_{(A \\cup B, \\selr_2)}(X)$,\n  every mark of an expansion is $1$, and $\\Theta$ is an equivalence onto\n  $\\Int_{(A \\cup B, \\selr_2)}(X)$.\n\\item[\\textup{(ii)}] Neither condition can be dropped. If (a) fails and the\n  system satisfies \\textup{(R0$_L$)}, there is a groupoid $X$ over\n  $\\Rk^L$ with one object and one morphism for which no equivalence over\n  $\\Rk$ relates $\\Int_{(B, \\selr_2)}(\\Int_{(A, \\selr_1)}(X))$ and\n  $\\Int_{(A \\cup B, \\selr_2)}(X)$. If (b) fails and the system satisfies\n  \\textup{(R$_L$)}, there is such a groupoid $X$, with its object of\n  degree $1$, for which no such equivalence keeps degrees; and none\n  exists at all if neither of the two types at which (b) fails is\n  complementary to itself, as in stellar resolution.\n\\end{enumerate}",
    "checks": []
   },
@@ -2404,12 +2442,12 @@
    "id": "STR-067",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.24",
+   "number": "4.25",
    "title": "Privacy",
    "label": "prop:privacy",
    "file": "sections/s4-staging.tex",
-   "line": 1274,
-   "end_line": 1311,
+   "line": 1344,
+   "end_line": 1381,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2418,8 +2456,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1314,
-     "end_line": 1347
+     "line": 1384,
+     "end_line": 1417
     }
    ],
    "cites": [
@@ -2439,12 +2477,12 @@
    "id": "STR-068",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.25",
+   "number": "4.26",
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s4-staging.tex",
-   "line": 1359,
-   "end_line": 1375,
+   "line": 1429,
+   "end_line": 1445,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2453,8 +2491,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1378,
-     "end_line": 1391
+     "line": 1448,
+     "end_line": 1461
     }
    ],
    "cites": [
@@ -2483,12 +2521,12 @@
    "id": "STR-069",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.26",
+   "number": "4.27",
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/s4-staging.tex",
-   "line": 1399,
-   "end_line": 1427,
+   "line": 1469,
+   "end_line": 1497,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2497,8 +2535,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 278,
-     "end_line": 360
+     "line": 319,
+     "end_line": 401
     }
    ],
    "cites": [
@@ -2521,12 +2559,12 @@
    "id": "STR-070",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.27",
+   "number": "4.28",
    "title": "One execution, with the groups of its classes",
    "label": "cor:one-execution",
    "file": "sections/s4-staging.tex",
-   "line": 1449,
-   "end_line": 1467,
+   "line": 1519,
+   "end_line": 1537,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2566,8 +2604,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1479,
-     "end_line": 1499
+     "line": 1549,
+     "end_line": 1569
     }
    ],
    "cites": [
@@ -2584,12 +2622,12 @@
    "id": "STR-071",
    "kind": "example",
    "name": "Example",
-   "number": "4.28",
+   "number": "4.29",
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s4-staging.tex",
-   "line": 1508,
-   "end_line": 1552,
+   "line": 1578,
+   "end_line": 1622,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -2614,12 +2652,12 @@
    "id": "STR-072",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.29",
+   "number": "4.30",
    "title": "Staging on sets",
    "label": "cor:sets",
    "file": "sections/s4-staging.tex",
-   "line": 1630,
-   "end_line": 1645,
+   "line": 1700,
+   "end_line": 1715,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2664,8 +2702,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1657,
-     "end_line": 1666
+     "line": 1727,
+     "end_line": 1736
     }
    ],
    "cites": [
@@ -2684,12 +2722,12 @@
    "id": "STR-073",
    "kind": "definition",
    "name": "Definition",
-   "number": "4.30",
+   "number": "4.31",
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s4-staging.tex",
-   "line": 1676,
-   "end_line": 1693,
+   "line": 1746,
+   "end_line": 1763,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -2708,12 +2746,12 @@
    "id": "STR-074",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.31",
+   "number": "4.32",
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/s4-staging.tex",
-   "line": 1703,
-   "end_line": 1711,
+   "line": 1773,
+   "end_line": 1781,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2722,8 +2760,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 366,
-     "end_line": 406
+     "line": 407,
+     "end_line": 447
     }
    ],
    "cites": [
@@ -2748,12 +2786,12 @@
    "id": "STR-075",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.32",
+   "number": "4.33",
    "title": "The algebra of execution",
    "label": "thm:algebra",
    "file": "sections/s4-staging.tex",
-   "line": 1748,
-   "end_line": 1772,
+   "line": 1818,
+   "end_line": 1842,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2813,8 +2851,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1787,
-     "end_line": 1815
+     "line": 1857,
+     "end_line": 1885
     }
    ],
    "cites": [
@@ -2841,12 +2879,12 @@
    "id": "STR-076",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.33",
+   "number": "4.34",
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s4-staging.tex",
-   "line": 1851,
-   "end_line": 1884,
+   "line": 1921,
+   "end_line": 1954,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -2855,8 +2893,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1887,
-     "end_line": 1898
+     "line": 1957,
+     "end_line": 1968
     }
    ],
    "cites": [
@@ -2872,6 +2910,7 @@
     "cor:counting-stages",
     "cor:two-stages",
     "thm:exactness",
+    "cor:factorisation",
     "rem:multiplicity-scope",
     "thm:substitution"
    ],
@@ -2884,12 +2923,12 @@
    "id": "STR-077",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.34",
+   "number": "4.35",
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/s4-staging.tex",
-   "line": 1916,
-   "end_line": 1941,
+   "line": 1983,
+   "end_line": 2008,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -2897,15 +2936,15 @@
    "lean": [],
    "proofs": [
     {
-     "file": "sections/app-proofs-staging.tex",
-     "line": 415,
-     "end_line": 462
+     "file": "sections/s4-staging.tex",
+     "line": 2011,
+     "end_line": 2023
     }
    ],
    "cites": [
     "thm:staging",
     "prop:coherence",
-    "staging:lem:maps",
+    "staging:prop:compare",
     "lem:selection-monoid"
    ],
    "cites_sections": [
@@ -2919,7 +2958,7 @@
     "prop:staging-witnesses"
    ],
    "fingerprint": "96ac4fd02dfc241f",
-   "proof_fingerprint": "d55111e3fc7cde2c",
+   "proof_fingerprint": "a4d24fb702aa3086",
    "statement": "Let $m$ be a multiplicity and $L$ a set of types.\n\\begin{enumerate}\n\\item $U_m$ is a map over $\\Rk$, with the identity bijections on\n  residuals, natural in $X$, that keeps weights and degrees; it is faithful\n  and surjective on objects.\n\\item $U_m$ is an equivalence at $X$ exactly when no object of\n  $\\Int_{(|m|, \\selr)}(X)$ has a free link on a symbol $f$ with\n  $m_f \\ge 2$, and then it is an isomorphism. So it is an isomorphism at\n  every groupoid over $\\Rk^L$ if it is one at the generic groupoid\n  $\\Rk^L$, and both hold if $L$ is covering on $\\{f : m_f \\ge 2\\}$\n  relative to $\\selr$. If the system satisfies \\textup{(R$_L$)} and $U_m$\n  is an equivalence at $\\Rk^L$, then $L$ is covering on that set.\n\\item For sets of symbols $A$ and $B$, the map $\\Theta$ of\n  Theorem~\\ref{thm:staging} with $\\selr_1 = \\selr_2 = \\selr$ is\n  \\begin{leftdisplay}\n  \\Theta_{A,B} = U_{1_A + 1_B} \\circ \\Expand \\colon\n    \\Int_{(B, \\selr)}\\bigl(\\Int_{(A, \\selr)}(X)\\bigr) \\to\n    \\Int_{(A \\cup B, \\selr)}(X).\n  \\end{leftdisplay}\n  The maps $\\Theta_{A,B}$ and $\\iota$ satisfy the associativity and unit\n  laws of Proposition~\\ref{prop:coherence}, up to the same renamings: with\n  one requirement, sets of symbols act laxly, by the pseudo-action of\n  multiplicities followed by forgetting stage marks.\n\\end{enumerate}",
    "checks": []
   },
@@ -2927,12 +2966,12 @@
    "id": "STR-078",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.35",
+   "number": "4.36",
    "title": "Counting stages",
    "label": "cor:counting-stages",
    "file": "sections/s4-staging.tex",
-   "line": 1965,
-   "end_line": 1993,
+   "line": 2041,
+   "end_line": 2069,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -2941,11 +2980,12 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 464,
-     "end_line": 513
+     "line": 456,
+     "end_line": 494
     }
    ],
    "cites": [
+    "staging:prop:compare",
     "thm:multiplicities",
     "staging:lem:maps"
    ],
@@ -2955,7 +2995,7 @@
     "thm:idempotence"
    ],
    "fingerprint": "e99d80e4cd8920a4",
-   "proof_fingerprint": "2f708c0df0be9393",
+   "proof_fingerprint": "f12c00acd148d6ea",
    "statement": "Let $m$ be a multiplicity and $X$ a groupoid over $\\Rk$.\n\\begin{enumerate}\n\\item For every object $\\Delta$ of $\\Int_{(|m|, \\selr)}(X)$, the classes of\n  the objects $\\Gamma$ of $\\Int_{(m, \\selr)}(X)$ with\n  $U_m(\\Gamma) \\cong \\Delta$ satisfy\n  \\begin{leftdisplay}\n  \\sum_{[\\Gamma]} \\frac{1}{|\\Aut(\\Gamma)|} =\n    \\frac{N_m(\\Delta)}{|\\Aut(\\Delta)|}.\n  \\end{leftdisplay}\n\\item Let $A_1, \\dots, A_n$ be sets of symbols, $n \\ge 0$,\n  $m := 1_{A_1} + \\dots + 1_{A_n}$, and let $Y$ be the execution of $X$ on\n  $A_1$, then on $A_2$, and so on to $A_n$, each relative to $\\selr$. Then\n  \\begin{leftdisplay}\n  \\mu_Y(C, d) = \\sum_{[\\Delta]} N_m(\\Delta)\\, \\frac{w(\\Delta)}{|\\Aut(\\Delta)|},\n  \\end{leftdisplay}\n  summed over the classes of $\\Int_{(A_1 \\cup \\dots \\cup A_n, \\selr)}(X)$\n  over $C$ of degree $d$: each class counts once for each way of assigning\n  its free links to stages that execute their symbols.\n\\item In stellar resolution, let $\\ell$ and $\\ell'$ be complementary\n  literals on a symbol of $A$, neither in $\\selr$, let $\\nu$ rename the\n  variables of $\\ell'$ apart from those of $\\ell$, and let $K$ be the plain\n  programme with the one clause $[\\ell, \\ell'[\\nu]]$. After $k \\ge 1$\n  executions of $K$ on $A$ relative to $\\selr$, the classes over $[\\,]$ give\n  \\begin{leftdisplay}\n  \\sum_{[\\kappa]} \\frac{z^{n(\\kappa)}}{|\\Aut(\\kappa)|} = -\\log(1 - kz).\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },
@@ -2963,12 +3003,12 @@
    "id": "STR-079",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.36",
+   "number": "4.37",
    "title": "Two stages",
    "label": "cor:two-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2006,
-   "end_line": 2025,
+   "line": 2082,
+   "end_line": 2101,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -2977,8 +3017,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2028,
-     "end_line": 2036
+     "line": 2104,
+     "end_line": 2112
     }
    ],
    "cites": [
@@ -2987,7 +3027,6 @@
    ],
    "cites_sections": [],
    "cited_by": [
-    "cor:factorisation",
     "rem:multiplicity-scope"
    ],
    "fingerprint": "335a23be10729fee",
@@ -2999,12 +3038,12 @@
    "id": "STR-080",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.37",
+   "number": "4.38",
    "title": "Exactness",
    "label": "thm:exactness",
    "file": "sections/s4-staging.tex",
-   "line": 2042,
-   "end_line": 2056,
+   "line": 2118,
+   "end_line": 2132,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3013,8 +3052,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2059,
-     "end_line": 2068
+     "line": 2135,
+     "end_line": 2144
     }
    ],
    "cites": [
@@ -3036,12 +3075,12 @@
    "id": "STR-081",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "4.38",
+   "number": "4.39",
    "title": "Unique factorisation",
    "label": "cor:factorisation",
    "file": "sections/s4-staging.tex",
-   "line": 2081,
-   "end_line": 2104,
+   "line": 2157,
+   "end_line": 2180,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3050,19 +3089,20 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 515,
-     "end_line": 562
+     "line": 496,
+     "end_line": 534
     }
    ],
    "cites": [
-    "cor:two-stages",
-    "thm:marked-stage",
-    "cor:forgetting-colours"
+    "cor:forgetting-colours",
+    "thm:multiplicities",
+    "staging:prop:compare",
+    "thm:marked-stage"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "cd99913b1219e126",
-   "proof_fingerprint": "d5de0d6dbbae7c53",
+   "proof_fingerprint": "a2bf835285d3cd38",
    "statement": "Let $A$ and $B$ be sets of symbols, $X$ a groupoid over $\\Rk$, and\n$\\Delta$ an object of $\\Int_{(A \\cup B, \\selr)}(X)$. A\n\\emph{factorisation} of $\\Delta$ is an object $\\Gamma$ of\n$\\Int_{(B, \\selr)}(\\Int_{(A, \\selr)}(X))$ with an isomorphism\n$\\xi \\colon \\Theta_{A,B}(\\Gamma) \\to \\Delta$; a morphism\n$(\\Gamma, \\xi) \\to (\\Gamma', \\xi')$ is a morphism\n$\\zeta \\colon \\Gamma \\to \\Gamma'$ with\n$\\xi' \\circ \\Theta_{A,B}(\\zeta) = \\xi$. Let $\\Fact(\\Delta)$ be the\ngroupoid of the factorisations of $\\Delta$.\n\\begin{enumerate}\n\\item $\\Fact(\\Delta)$ is equivalent to the discrete groupoid on the subsets\n  of $\\fr(\\Delta)$; the subset of $(\\Gamma, \\xi)$ is the image under $\\xi$\n  of the set of the links on $A \\cap B$ that the second stage of $\\Gamma$\n  forms. So, up to isomorphism, $\\Delta$ has $2^{|\\fr(\\Delta)|}$\n  factorisations, each with only the identity as automorphism.\n\\item The factorisations whose second stage forms no link on $A$ form a\n  contractible groupoid: there is one, and between any two of them exactly\n  one morphism. Collapse along the links on $A$ gives one.\n\\item Every $\\Fact(\\Delta)$, for every groupoid $X$ over $\\Rk^L$, is\n  contractible if $L$ is covering on $A \\cap B$ relative to $\\selr$; under\n  \\textup{(R$_L$)}, only then.\n\\end{enumerate}",
    "checks": []
   },
@@ -3070,12 +3110,12 @@
    "id": "STR-082",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "4.39",
+   "number": "4.40",
    "title": "Idempotence",
    "label": "thm:idempotence",
    "file": "sections/s4-staging.tex",
-   "line": 2126,
-   "end_line": 2158,
+   "line": 2203,
+   "end_line": 2235,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3084,8 +3124,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 564,
-     "end_line": 614
+     "line": 536,
+     "end_line": 586
     }
    ],
    "cites": [
@@ -3107,12 +3147,12 @@
    "id": "STR-083",
    "kind": "remark",
    "name": "Remark",
-   "number": "4.40",
+   "number": "4.41",
    "title": "Where multiplicities matter",
    "label": "rem:multiplicity-scope",
    "file": "sections/s4-staging.tex",
-   "line": 2182,
-   "end_line": 2220,
+   "line": 2259,
+   "end_line": 2297,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "none",
@@ -3141,12 +3181,12 @@
    "id": "STR-084",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "4.41",
+   "number": "4.42",
    "title": "Each property is needed",
    "label": "prop:staging-witnesses",
    "file": "sections/s4-staging.tex",
-   "line": 2295,
-   "end_line": 2396,
+   "line": 2375,
+   "end_line": 2476,
    "section": "4.6",
    "section_title": "What staging uses",
    "status_class": "by hand",
@@ -3155,8 +3195,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 620,
-     "end_line": 850
+     "line": 592,
+     "end_line": 822
     }
    ],
    "cites": [
@@ -11536,8 +11576,8 @@
   },
   {
    "file": "sections/s4-staging.tex",
-   "line": 1052,
-   "end_line": 1054,
+   "line": 1125,
+   "end_line": 1127,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",

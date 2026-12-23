@@ -319,6 +319,17 @@ $\Collapse$ & collapse, which makes each first-stage component one instance
   & Def.~\ref{def:expand} \\
 $\iota_Y$ & the lone instances $Y \to \Int_\sel(Y)$, an equivalence when
   $Y$ is \emph{inert} for $\sel$ & Lem.~\ref{staging:lem:lone} \\
+
+$|\sel|$; simple on $L$ & the support $(\min(\selm, 1), \selq)$ of $\sel$,
+  with one mark on each pair that $\sel$ marks; agreeing with $|\sel|$ on
+  the types of $L$: the same marks there and the same required types &
+  Sec.~\ref{staging:sec:three} \\
+$U_\sel$; $N_\sel(\Delta)$ & forgetting marks,
+  $\Int_\sel(X) \to \Int_{|\sel|}(X)$; the number of the markings of
+  $\Delta$ for $\sel$ & Prop.~\ref{staging:prop:compare} \\
+$\Rk^L$, generic & $\Rk^L$ over $\Rk$ by its inclusion, with every weight
+  and degree $1$, to which every groupoid over $\Rk^L$ maps by its functor
+  & Sec.~\ref{staging:sec:three} \\
 $H$; $W$; $T$ & the private symbols of a module, the others being
   \emph{public}; a context, a programme free of $H$; a plain context, a
   plain programme with no private literal, \emph{narrow} for $P$ when it
@@ -367,12 +378,10 @@ $(\mathbb{N}^{\Sym}, +, 0)$ & the monoid of the multiplicities, which acts
   on groupoids over $\Rk$ by $m \mapsto \Int_{(m, \selr)}$ &
   Thm.~\ref{thm:multiplicities} \\
 $U_m$; $\Theta_{A,B}$ & forgetting stage marks,
-  $\Int_{(m, \selr)}(X) \to \Int_{(|m|, \selr)}(X)$; the map $\Theta$ with
-  $\selr_1 = \selr_2 = \selr$, which is $U_{1_A + 1_B} \circ \Expand$ &
+  $U_{(m, \selr)} \colon \Int_{(m, \selr)}(X) \to \Int_{(|m|, \selr)}(X)$;
+  the map $\Theta$ with $\selr_1 = \selr_2 = \selr$, which is
+  $U_{1_A + 1_B} \circ \Expand$ &
   Sec.~\ref{sec:multiplicities}, Cor.~\ref{cor:forgetting-colours} \\
-$\Rk^L$, generic & $\Rk^L$ over $\Rk$ by its inclusion, with every weight
-  and degree $1$, to which every groupoid over $\Rk^L$ maps by its functor
-  & Sec.~\ref{sec:multiplicities} \\
 $N_m(\Delta)$; $\fr(\Delta)$; $\mu_Y(C, d)$ & the number of choices of
   stage marks on $\Delta$ for $m$; the free links of $\Delta$ on
   $A \cap B$; the sum of the groupoid weights of the classes of $Y$ over $C$
