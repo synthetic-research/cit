@@ -3,7 +3,9 @@
 % ===========================================================================
 % Notation of this section, shared with [I]: the types and configurations of
 % a contraction system, their types, their groupoid, the averaged value, the
-% family groupoid, and the average over orientations of Section 3.5.
+% family groupoid, the average over orientations of Section 3.5, and the
+% selections, their marks and their required types (also provided in
+% Section 4).
 % Observations (declared in the preamble) print computed results.
 \providecommand{\Types}{\mathbb{T}}
 \providecommand{\Confs}{\mathbb{K}}
@@ -12,6 +14,9 @@
 \providecommand{\val}{\operatorname{val}}
 \providecommand{\Fam}{\operatorname{Fam}}
 \providecommand{\Avg}{\operatorname{Avg}}
+\providecommand{\sel}{\mathsf{s}}
+\providecommand{\selm}{\mathsf{n}}
+\providecommand{\selq}{\mathsf{Q}}
 
 Which properties of contraction does the execution formula use? The
 configuration $K := [\sy b^+, \sy b^-, \sy e^+]$ has one pair on $\sy b$,
@@ -358,25 +363,33 @@ below shows that it does not follow from functoriality there.
 % ---------------------------------------------------------------------------
 
 \begin{definition}[Contraction operator]\label{def:contraction}
-Let $\Confs$ be a linear contraction system, $B$ a set of symbols and $R$ a
-set of types. For a configuration $C$, the \emph{contraction operator} and
-the \emph{requirement projection} are
+Let $\Confs$ be a linear contraction system. A \emph{complementary pair} is
+a set $\{\ell, \ell'\}$ where $\ell$ and $\ell'$ are complementary types,
+possibly equal; it has their symbol, and a pair of positions \emph{forms}
+the complementary pair of its two types. \emph{Marks} $\selm$ give every
+complementary pair a mark $\selm\{\ell, \ell'\} \in \field$, or a polynomial
+in formal parameters, which a pair $P$ carries as $\selm(P)$. For marks
+$\selm$, a set of types $\selq$ and a configuration $C$, the
+\emph{contraction operator} and the \emph{requirement projection} are
 \begin{leftdisplay}
-\D_B [C] := \sum_{P} [\ctr{C}{P}], \qquad
-\cp_{B,R} [C] := \begin{cases}
-  [C] & \text{if no type of } C \text{ lies in } R \cap \Types_B,\\
+\D_\selm [C] := \sum_{P} \selm(P) \, [\ctr{C}{P}], \qquad
+\cp_\selq [C] := \begin{cases}
+  [C] & \text{if no type of } C \text{ lies in } \selq,\\
   \zs & \text{otherwise},
 \end{cases}
 \end{leftdisplay}
-the sum running over the pairs $P$ on $B$ of $C$.
-Both extend linearly to $\Lam(\Confs)$ and coefficientwise to
+the sum running over the pairs $P$ of $C$. For a set of symbols $B$ and a
+set of types $R$, $\D_B$ is $\D_\selm$ for the mark $1$ on the complementary
+pairs on $B$ and $0$ on the others, and $\cp_{B,R} := \cp_{R \cap
+\Types_B}$. All extend linearly to $\Lam(\Confs)$ and coefficientwise to
 $\series{\Lam(\Confs)}$.
 \end{definition}
 
-An isomorphism $s \colon C \to C'$ carries the pairs on $B$ of $C$ to those
-of $C'$, and $[\ctr{C'}{sP}] = [(s|)_*(\ctr{C}{P})] = [\ctr{C}{P}]$ by
-(C2); so $\D_B$ is well defined, and so is $\cp_{B,R}$, since transport
-keeps types. In stellar resolution, a pair on $B$ is a pair admissible on
+An isomorphism $s \colon C \to C'$ carries the pairs of $C$ to those of
+$C'$, with the same types and marks, and
+$[\ctr{C'}{sP}] = [(s|)_*(\ctr{C}{P})] = [\ctr{C}{P}]$ by (C2); so
+$\D_\selm$ is well defined, and so is $\cp_\selq$, since transport keeps
+types. In stellar resolution, a pair on $B$ is a pair admissible on
 $B$, its contraction is $\zs$ when it is not solvable, and $\cp_{B,R}$ is
 the requirement projection of Definition~\ref{def:requirement}. Every pair
 has one symbol, so
@@ -385,10 +398,11 @@ has one symbol, so
   \D_{B \cup B'} = \D_B + \D_{B'} \quad (B \cap B' = \emptyset),
 \end{leftdisplay}
 and $\D_B [C] = \zs$ when no position of $C$ has its type in $\Types_B$.
-Each contraction removes two positions, so $\D_B^k [C] = \zs$ once $2k$
-exceeds the number of positions of $C$: the operator is locally nilpotent,
-with no axiom, and $e^{\D_B} := \sum_k \D_B^k / k!$ is defined on
-$\series{\Lam(\Confs)}$. The types of a product are those of its factors,
+Each contraction removes two positions, so $\D_\selm^k [C] = \zs$ once
+$2k$ exceeds the number of positions of $C$: the operator is locally
+nilpotent, with no axiom, and $e^{\D_\selm} := \sum_k \D_\selm^k / k!$ is
+defined on $\series{\Lam(\Confs)}$. The types of a product are those of its
+factors,
 so the proof of Proposition~\ref{prop:closure}(1) applies word for word:
 $\cp_{B,R}$ is an idempotent algebra homomorphism, and
 $\cp_{B,R} \, \cp_{B',R} = \cp_{B \cup B',R}$.
@@ -597,15 +611,17 @@ $\val(s_* C, sN) = \val(C, N)$ for every bijection $s$, and by
 Lemma~\ref{lem:contraction-pairs}, $\val(C, N) = [\ctr{C}{N}]$ under (C4).
 
 \begin{proposition}[Matching identity]\label{prop:matching}
-Let $\Confs$ satisfy \textup{(C1)}. For a configuration $C$ and $k \ge 0$,
-and hence in total,
+Let $\Confs$ satisfy \textup{(C1)}. For a configuration $C$, marks $\selm$
+and $k \ge 0$, and hence in total,
 \begin{leftdisplay}
-\frac{\D_B^k}{k!} [C] = \sum_{\substack{N \text{ matching on } B\\
-  |N| = k}} \val(C, N), \qquad
-e^{\D_B} [C] = \sum_{N \text{ matching on } B} \val(C, N).
+\frac{\D_\selm^k}{k!} [C] = \sum_{\substack{N \text{ matching}\\
+  |N| = k}} \selm(N) \, \val(C, N), \qquad
+e^{\D_\selm} [C] = \sum_{N \text{ matching}} \selm(N) \, \val(C, N),
 \end{leftdisplay}
-Under \textup{(C4)}, $\val(C, N) = [\ctr{C}{N}]$. In stellar resolution,
-for every labelled configuration $K$,
+with $\selm(N)$ the product of the marks of the pairs of $N$; for $\D_B$
+the sums run over the matchings on $B$, each with $\selm(N) = 1$. Under
+\textup{(C4)}, $\val(C, N) = [\ctr{C}{N}]$. In stellar resolution, for
+every labelled configuration $K$,
 \begin{leftdisplay}
 e^{\D_B} K = \sum_{M \text{ solvable matching on } B} \ctr{K}{M},
 \end{leftdisplay}
@@ -618,14 +634,14 @@ and the same holds in $\Alg$.
 % L1 of the checks appendix
 
 \begin{proof}
-By induction on $k$, $\D_B^k [C]$ is the sum of $[\ctr{C}{(P_1, \dots,
-P_k)}]$ over the sequences of pairwise disjoint pairs on $B$ of $C$: by
-(C1), the pairs on $B$ of a configuration of
-$\ctr{C}{(P_1, \dots, P_{j-1})}$ are the pairs on $B$ of $C$ disjoint from
-$P_1, \dots, P_{j-1}$. A matching with $k$ pairs arises from each of its
-$k!$ orderings. Under (C4), Lemma~\ref{lem:contraction-pairs} gives
-$\val(C, N) = [\ctr{C}{N}]$; in stellar resolution $\ctr{K}{M}$ is $\zs$
-when $M$ is not solvable.
+By induction on $k$, $\D_\selm^k [C]$ is the sum of $\selm(P_1) \cdots
+\selm(P_k) \, [\ctr{C}{(P_1, \dots, P_k)}]$ over the sequences of pairwise
+disjoint pairs of $C$: by (C1), the pairs of a configuration of
+$\ctr{C}{(P_1, \dots, P_{j-1})}$ are the pairs of $C$ disjoint from
+$P_1, \dots, P_{j-1}$, with the same types and marks. A matching with $k$
+pairs arises from each of its $k!$ orderings. Under (C4),
+Lemma~\ref{lem:contraction-pairs} gives $\val(C, N) = [\ctr{C}{N}]$; in
+stellar resolution $\ctr{K}{M}$ is $\zs$ when $M$ is not solvable.
 \end{proof}
 
 For $K^2$ above, the matching identity gives
@@ -658,41 +674,47 @@ $C_F := \prod_v C_{x_v}$ on the positions $(v, r)$, with the weight
 $\prod_v w(x_v)$ and the degree $\sum_v n(x_v)$; a morphism $(\phi, g)$ is
 a bijection $\phi$ of the index sets with morphisms
 $g_v \colon x_v \to x'_{\phi(v)}$, acting on positions by
-$(v, r) \mapsto (\phi(v), p(g_v)(r))$. An \emph{interaction} of $X$ on $B$
-is a pair $\Gamma = (F, N)$ of a family and a matching $N$ on $B$ of
-$C_F$, and an isomorphism $(F, N) \to (F', N')$ is a morphism of $\Fam(X)$
-whose bijection of positions carries $N$ onto $N'$. The interaction is
-\emph{connected} when $V$ is nonempty and every two of its instances are
-joined by a path of pairs of $N$, and \emph{complete} for $R$ when every
-position of $C_F$ whose type lies in $R \cap \Types_B$ is in a pair of $N$.
-It has the weight $w(\Gamma)$ and the degree $n(\Gamma)$ of $F$, and the
-value $\val(\Gamma) := \val(C_F, N)$.
+$(v, r) \mapsto (\phi(v), p(g_v)(r))$. An \emph{interaction} of $X$ is a
+pair $\Gamma = (F, N)$ of a family and a matching $N$ of $C_F$, \emph{on}
+$B$ when the pairs of $N$ are, and an isomorphism $(F, N) \to (F', N')$ is
+a morphism of $\Fam(X)$ whose bijection of positions carries $N$ onto $N'$.
+The interaction is \emph{connected} when $V$ is nonempty and every two of
+its instances are joined by a path of pairs of $N$, and \emph{complete}
+for a set of types $\selq$ when every position of $C_F$ whose type lies in
+$\selq$ is in a pair of $N$; on $B$, it is complete for $R$ when it is
+complete for $R \cap \Types_B$. It has the weight $w(\Gamma)$ and the
+degree $n(\Gamma)$ of $F$, and the value $\val(\Gamma) := \val(C_F, N)$.
 
 \begin{theorem}[Contraction correspondence]%
 \label{thm:contraction-correspondence}
 Let $\Confs$ be a linear contraction system that satisfies
-\textup{(C1)}--\textup{(C3)}, $B$ a set of symbols and $R$ a set of types,
+\textup{(C1)}--\textup{(C3)}, $\selm$ marks, in $\field$ or in
+$\field[\tau]$ for formal parameters $\tau$, and $\selq$ a set of types,
 and let $X$ be a groupoid over $\Rk$ with weights in $\field$, degrees at
 least $1$ and finitely many classes in each degree. Then
 \begin{leftdisplay}
-\log \cp_{B,R} \, e^{\D_B} e^{\mu(X)} = \sum_{[\Gamma]}
+\log \cp_\selq \, e^{\D_\selm} e^{\mu(X)} = \sum_{[\Gamma]} \selm(N) \,
   \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
   \val(\Gamma),
 \end{leftdisplay}
-summed over the classes of the connected interactions of $X$ on $B$ that
-are complete for $R$, a finite sum in each degree. Under \textup{(C4)},
-$\val(\Gamma) = [\ctr{C_F}{N}]$, the class of the global contraction.
-Under \textup{(C4)} and \textup{(U)}, the classes with
+summed over the classes of the connected interactions $\Gamma = (F, N)$ of
+$X$ that are complete for $\selq$ and whose pairs have nonzero marks, a
+finite sum in each degree; for $\cp_{B,R} \, e^{\D_B}$, over the connected
+interactions on $B$ complete for $R$, each with $\selm(N) = 1$. Under
+\textup{(C4)}, $\val(\Gamma) = [\ctr{C_F}{N}]$, the class of the global
+contraction. Under \textup{(C4)} and \textup{(U)}, the classes with
 $\val(\Gamma) \ne \zs$ are those of \compI's execution
-$\Int_{(B,R)}(X)$, and $\val(\Gamma)$ is the class of the residual.
+$\Int_{\bar\sel}(X)$ of the selection $\bar\sel$ that puts one mark on each
+pair with a nonzero mark and requires $\selq$, which is $(B, R)$ for
+$\cp_{B,R} \, e^{\D_B}$, and $\val(\Gamma)$ is the class of the residual.
 \end{theorem}
 % status: by hand, proof in the paper
 
 \begin{proof}
 In degree $n$ an interaction has at most $n$ instances, each of degree at
 most $n$, and finitely many matchings, so the sum is finite in each degree;
-$\cp_{B,R} \, e^{\D_B}$ fixes the term $1$ of degree $0$, so the logarithm
-is defined.
+$\cp_\selq \, e^{\D_\selm}$ fixes the term $1$ of degree $0$, so the
+logarithm is defined.
 
 \emph{Copies.} Let $\kappa$ run over the classes of objects of $X$, with
 representatives $x_\kappa$, and let $a_\kappa := w(x_\kappa) \,
@@ -714,22 +736,23 @@ where the product converges because finitely many $\kappa$ have degree at
 most $n$, for each $n$.
 
 \emph{Matchings and projection.} By Proposition~\ref{prop:matching},
-$e^{\D_B} [C_F] = \sum_N \val(C_F, N)$ over the matchings $N$ on $B$ of
-$C_F$. By (C1), every configuration of $\ctr{C_F}{\sigma}$ has the types of
-$C_F$ outside $\bigcup N$, so $\cp_{B,R} \val(C_F, N)$ is
-$\val(C_F, N)$ when $(F, N)$ is complete for $R$, and $\zs$ otherwise.
+$e^{\D_\selm} [C_F]$ is the sum of $\selm(N) \, \val(C_F, N)$ over the
+matchings $N$ of $C_F$. By (C1), every configuration of $\ctr{C_F}{\sigma}$
+has the types of $C_F$ outside $\bigcup N$, so $\cp_\selq \val(C_F, N)$ is
+$\val(C_F, N)$ when $(F, N)$ is complete for $\selq$, and $\zs$ otherwise.
 
-\emph{Orbits.} The group $\Aut F$ acts on the complete matchings on $B$ of
-$C_F$ through its bijections of positions, which carry $C_F$ to itself, so
-$\val(C_F, gN) = \val(C_F, N)$ by (C2). The interactions $(F, N)$ and
-$(F, N')$ are isomorphic exactly when $N' = gN$ for some $g \in \Aut F$,
-and the stabiliser of $N$ is $\Aut(F, N)$. Summing over orbits,
+\emph{Orbits.} The group $\Aut F$ acts on the complete matchings of $C_F$
+through its bijections of positions, which carry $C_F$ to itself and keep
+types, so $\val(C_F, gN) = \val(C_F, N)$ by (C2), and
+$\selm(gN) = \selm(N)$. The interactions $(F, N)$ and $(F, N')$ are
+isomorphic exactly when $N' = gN$ for some $g \in \Aut F$, and the
+stabiliser of $N$ is $\Aut(F, N)$. Summing over orbits,
 \begin{leftdisplay}
-\cp_{B,R} \, e^{\D_B} e^{\mu(X)} = \sum_{[\Gamma]}
+\cp_\selq \, e^{\D_\selm} e^{\mu(X)} = \sum_{[\Gamma]} \selm(N) \,
   \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert} \, z^{n(\Gamma)} \,
   \val(\Gamma),
 \end{leftdisplay}
-over the classes of all interactions on $B$ complete for $R$, connected or
+over the classes of all interactions complete for $\selq$, connected or
 not, the empty one included.
 
 \emph{Components.} The pairs of $N$ make a graph on the instances, and
@@ -740,7 +763,8 @@ components onto components, so, as for families of objects, the classes of
 interactions correspond to the finite multisets of classes of connected
 interactions, and $\lvert\Aut\Gamma\rvert = \prod_\lambda m_\lambda! \,
 \lvert\Aut\Gamma_\lambda\rvert^{m_\lambda}$ when $\Gamma$ has $m_\lambda$
-components in the class $\lambda$. It remains to show
+components in the class $\lambda$, and $\selm(N) = \prod_j \selm(N_j)$.
+It remains to show
 $\val(\Gamma) = \prod_j \val(\Gamma_j)$: then the last sum is the
 exponential of the sum of the theorem, as in the first step, and taking
 logarithms proves the theorem. Up to the transport that groups the
@@ -764,10 +788,11 @@ shuffles, so
 \emph{Under (C4) and (U).} By Lemma~\ref{lem:contraction-pairs},
 $\val(\Gamma) = [\ctr{C_F}{N}]$. Under (U) this is $\zs$ or the class of
 one configuration, and it is nonzero exactly when $N$ is solvable in the
-sense of \compI. The selection $(B, R)$ of \compI\ puts one mark on every
-pair on $B$ and requires the types in $R \cap \Types_B$, so the connected
-complete interactions with a solvable matching are the objects of
-$\Int_{(B,R)}(X)$, with the residual $\ctr{C_F}{N}$.
+sense of \compI. The selection $\bar\sel$ of \compI\ puts one mark on
+every pair with a nonzero mark and requires the types in $\selq$, so the
+connected complete interactions with a solvable matching and nonzero marks
+are the objects of $\Int_{\bar\sel}(X)$, with the residual
+$\ctr{C_F}{N}$.
 \end{proof}
 
 So (C1) makes the averaged value meaningful and lets the projection read

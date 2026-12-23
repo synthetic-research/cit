@@ -28,102 +28,148 @@ inclusion says that adding $\Req(L)$ changes no requirement on $B$ of a
 label in $L$.
 \end{proof}
 
-\subsubsection{The operators of multiplicities}%
+\subsubsection{The operators of selections}%
 \label{composition:app-operators}
 
-Let $\tau$ be a parameter vector and $B$ a set of symbols. Only finitely
-many symbols occur in the types of a configuration, so
-$\D_{(\tau,B),R} \, C$ is a finite sum; each contraction along a pair
-removes two positions, so a product of more than $n/2$ operators $\D_\Phi$
-vanishes on a configuration on $n$ positions, and $\D_{(\tau,B),R}$ is
-locally nilpotent. The unit $\emptyconf$ has no pair and no position, so
-the operator fixes it. So, as for $\E_{B,R}$
-(Proposition~\ref{prop:expectation}), $\E_{(\tau,B),R}$ is linear over
-$\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
-$1 + z\series{\Lam}$. Under (C1), $\D_\Phi$ maps $\Lam_L$ into itself,
-since the positions of $\ctr{C}{P}$ keep their types, and $\cp_{B,R}$,
-which keeps or kills each configuration, does too; so $\E_{(\tau,B),R}$
-maps $\series{\Lam_L}$ into itself.
+Let $\sel = (\selm, \selq)$ be a selection with marks in $\field$. Each
+contraction along a pair removes two positions, so $\D_\selm$ is locally
+nilpotent; and $\E_\sel$ is linear over $\field[\![z]\!]$, keeps the degree
+in $z$ and sends $e^S$ into $1 + z\series{\Lam}$
+(Proposition~\ref{prop:expectation}). Under (C1), $\D_\selm$ maps $\Lam_L$
+into itself, since the positions of $\ctr{C}{P}$ keep their types, and
+$\cp_\selq$, which keeps or kills each configuration, does too; so
+$\E_\sel$ maps $\series{\Lam_L}$ into itself. The operators of
+multiplicities are the case $\sel = \sel_R(\tau, B)$.
 
 \subsubsection{Contractions selected by labels}\label{composition:app-selected}
 
 \begin{proof}[Proof of Lemma~\ref{lem:selected}]
 (1) Let $C$ be a configuration on the positions $S$. By (C1), the
 configurations of $\ctr{C}{P}$ have the types of $C$ on $S \setminus P$,
-so the pairs that $\D_\Phi$ selects in them are the pairs $Q$ of $C$
-disjoint from $P$ whose types form an edge in $\Phi$, the same for each of
-them; and by (C4), $\ctr{(\ctr{C}{P})}{Q} = \ctr{C}{\{P, Q\}}$. So
+so in each of them a pair $Q$ of $C$ disjoint from $P$ has the types, hence
+the mark, that it has in $C$; and by (C4),
+$\ctr{(\ctr{C}{P})}{Q} = \ctr{C}{\{P, Q\}}$. So
 \begin{leftdisplay}
-\D_\Phi \D_{\Phi'} C = \sum_{(P, Q)} \ctr{C}{\{P, Q\}},
+\D_\selm \D_{\selm'} C = \sum_{(P, Q)} \selm'(P) \, \selm(Q) \,
+  \ctr{C}{\{P, Q\}},
 \end{leftdisplay}
-over the ordered pairs of disjoint pairs $P$ and $Q$ of $C$ whose types
-form an edge in $\Phi'$ and an edge in $\Phi$ respectively; and
-$\D_{\Phi'} \D_\Phi C$ is the same sum, with $Q$ contracted first.
+over the ordered pairs of disjoint pairs $P$ and $Q$ of $C$; and
+$\D_{\selm'} \D_\selm C$ is the same sum, with $Q$ contracted first.
 
-(2) Let $P$ be a pair that $\D_\Phi$ contracts. Neither of its positions is
-required on $B$: if its edge is free, neither type lies in $R$, and
-otherwise its symbol lies outside $B$, so neither position is on $B$. By
-(C1), contracting $P$ keeps the types of the other positions. So the
-configurations of $\ctr{C}{P}$ have a position required on $B$ exactly when
-$C$ has one: if $\cp_{B,R}$ kills $C$, it kills $\D_\Phi C$, and if it
-keeps $C$, it keeps $\D_\Phi C$. Both sides of~(2) agree on $C$.
+(2) Let $P$ be a pair with a nonzero mark. Neither of its positions has
+its type in $\selq$, and by (C1) contracting $P$ keeps the types of the
+other positions. So the configurations of $\ctr{C}{P}$ have a position
+with its type in $\selq$ exactly when $C$ has one: if $\cp_\selq$ kills
+$C$, it kills $\D_\selm C$, and if it keeps $C$, it keeps $\D_\selm C$.
+Both sides of~(2) agree on $C$.
 
-The last sentence follows by linearity: $\D_B$, $\Dforced_B$ and each
-$\Dfree_{\{f\}}$ are operators $\D_\Phi$, the edges of $\Dfree_{\{f\}}$ are
-all free, and on a configuration the sum that defines $\Dfree_\tau$ is
-finite.
+The last sentence follows: $\D_B$, $\Dforced_B$, $\Dfree_\tau$ and
+$\D_\Phi$ are operators $\D_\selm$; and $\cp_{B,R} = \cp_{R \cap
+\Types_B}$, where a complementary pair has a type in $R \cap \Types_B$
+exactly when it is forced and on $B$, which no complementary pair of
+$\Dfree_\tau$ is, nor a complementary pair that is free or has its symbol
+outside $B$.
+\end{proof}
+
+\subsubsection{The selection law}\label{composition:app-selection-law}
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection-law}]
+The operators act coefficientwise, so it is enough to compare them on
+$\Lam$. Write $\sel = (\selm, \selq)$ and $\sel' = (\selm', \selq')$; let
+$\tilde\selm := [\text{no type in } \selq] \, \selm'$, the marks of $\sel'$
+on the complementary pairs with no type in $\selq$, and let $V$ be the image of
+$\cp_\selq$, the span of the configurations with no position whose type
+lies in $\selq$.
+
+(1) \emph{The second stage on $V$.} A configuration in $V$ has no pair
+with a type in $\selq$, so $\D_{\selm'} = \D_{\tilde\selm}$ on $V$. By
+Lemma~\ref{lem:selected}(2), $\D_{\tilde\selm}$ commutes with
+$\cp_\selq$, so it maps $V$ into itself, and
+$e^{\D_{\selm'}} = e^{\D_{\tilde\selm}}$ on $V$. \emph{Moving the
+projection.} By Lemma~\ref{lem:selected}, $\D_{\tilde\selm}$ commutes with
+$\cp_\selq$ and with $\D_\selm$. Both operators are locally nilpotent
+(Appendix~\ref{composition:app-operators}), so
+$e^{\D_{\tilde\selm}} e^{\D_\selm} = e^{\D_{\tilde\selm} + \D_\selm}$, by
+the binomial formula on each configuration; $\cp_{\selq'} \cp_\selq =
+\cp_{\selq \cup \selq'}$; and $\D_\selm$ is linear in the marks. So
+\begin{leftdisplay}
+\E_{\sel'} \E_\sel &= \cp_{\selq'} \, e^{\D_{\tilde\selm}} \cp_\selq \,
+  e^{\D_\selm} = \cp_{\selq'} \cp_\selq \, e^{\D_{\tilde\selm}}
+  e^{\D_\selm} = \cp_{\selq \cup \selq'} \, e^{\D_{\selm + \tilde\selm}}
+  = \E_{\sel \cdot \sel'}.
+\end{leftdisplay}
+$\D_0 = 0$ and $\cp_\emptyset$ is the identity, so $\E_{(0,\emptyset)}$ is
+the identity. Associativity is the computation of \compI's Lemma
+``Selections form a monoid''(1), which holds with marks in $\field$:
+it rests on $[\text{no type in } \selq] \, [\text{no type in } \selq'] =
+[\text{no type in } \selq \cup \selq']$.
+
+(2) The proof of~(1) uses (C1) and (C4) only through
+Lemma~\ref{lem:selected}, and the two conditions of~(2) give that lemma,
+since $\D_\selm$ is a sum of operators $\D_e$, finite on each
+configuration. Conversely, let $e$ and $e'$ be complementary pairs, $s, t
+\in \field$, and $C$ a configuration. For $\sel = (s \, 1_{\{e\}},
+\emptyset)$ and $\sel' = (t \, 1_{\{e'\}}, \emptyset)$, with the composite
+$(s \, 1_{\{e\}} + t \, 1_{\{e'\}}, \emptyset)$, both sides at $C$ are
+polynomials in $s$ and $t$, since the operators are locally nilpotent; the
+coefficients of $s t$ are $\D_{e'} \D_e C$ and
+$\frac12 (\D_e \D_{e'} + \D_{e'} \D_e) C$, so $\D_e$ and $\D_{e'}$
+commute. For $\sel = (0, \selq)$ and $\sel' = (t \, 1_{\{e\}}, \emptyset)$,
+with a complementary pair $e$ with no type in $\selq$, the composite is
+$(t \, 1_{\{e\}}, \selq)$, and the coefficients of $t$ are
+$\D_e \cp_\selq C$ and $\cp_\selq \D_e C$. A polynomial that vanishes on
+$\mathbb{N}^2$ is zero, so marks in $\mathbb{N}$ suffice.
+
+(3) Under (C1), $\E_\sel$ maps $\series{\Lam_L}$ into itself
+(Appendix~\ref{composition:app-operators}); on $\Lam_L$ only pairs with
+both types in $L$ occur, and $\cp_\selq$ reads only the types
+present, so $\E_\sel$ depends there only on $\sel|_L$. Under (R), let
+$\ell \in L$, and $C$ a configuration on one position, of type $\ell$: it
+has no pair, so $\E_\sel[C]$ is $C$ if $\ell \notin \selq$ and $\zs$
+otherwise. Let $e = \{\ell, \ell'\}$ be a complementary pair with both types
+in $L$, and $C$ a configuration on two positions, of the types $\ell$ and
+$\ell'$, with $\ctr{C}{P} \ne \zs$ for its pair $P$. Then
+$\D_\selm C = \selm(e) \, \ctr{C}{P}$ and $\D_\selm^2 C = \zs$, and, since
+a configuration on no position has no type to require,
+\begin{leftdisplay}
+\E_\sel[C] = \cp_\selq C + \selm(e) \, \ctr{C}{P},
+\end{leftdisplay}
+whose part on no position gives $\selm(e)$. So $\E_\sel$ on
+$\series{\Lam_L}$ determines $\sel|_L$. In stellar resolution, for
+$\ell = f^s(t)$ and $\ell' = f^{\bar s}(u)$, let $\rho$ rename the
+variables of $\ell'$ apart from those of $\ell$; then
+$C := [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$ will do, as in
+\compI's Lemma ``Stellar resolution is a contraction system'': a common
+instance $t[\sigma] = u[\sigma']$ gives a unifier of $t \eqd u[\rho]$, and
+$\ctr{C}{P} = \emptyconf$.
+
+\emph{The witnesses.} Where labels become values, the stage on $\sy e$
+finds in $C$ no pair on $\sy e$ and no type in $R$, and keeps $C$; the
+stage on $\sy c$ contracts the pair on $\sy c$ to $[\sy e^+(\sy a)]$,
+relabelled, and requires nothing; the direct execution contracts the same
+pair and then kills $[\sy e^+(\sy a)]$. The second condition of~(2)
+fails, for $\selq = R$ and the complementary pair formed by the pair on $\sy
+c$. In commutative contraction the first one fails
+(Proposition~\ref{prop:contraction-commutative}).
 \end{proof}
 
 \subsubsection{Staging adds multiplicities}%
 \label{composition:app-thm-multiplicities}
 
 \begin{proof}[Proof of Theorem~\ref{thm:multiplicities}]
-Write $\cp_B := \cp_{B,R}$, $\D := \D_{(\tau,B),R}$, and let
-$V := \Img_{B,R}$, the span of the configurations with no position
-required on $B$. The operators act coefficientwise, so it is enough to
-compare them on $\Lam$.
-\begin{enumerate}
-\item \emph{Forced pairs on $B$ vanish on $V$.} A forced pair on a symbol
-  $f \in B$ has a position whose type lies in $R$ and is on $f$, and that
-  position is required on $B$. A configuration in $V$ has no such
-  position, so $\Dforced_{\{f\}}$ vanishes on $V$ for every $f \in B$.
-\item \emph{What keeps $V$.} Let
-  $\D' := \Dforced_{B' \setminus B} + \Dfree_{\tau'}$. Its edges are free
-  or have their symbols outside $B$, so by Lemma~\ref{lem:selected}(2) it
-  commutes with $\cp_B$, and it maps $V$, the image of $\cp_B$, into
-  itself.
-\item \emph{The second stage on $V$.} By step~1,
-  $\D_{(\tau',B'),R} = \Dforced_{B'} + \Dfree_{\tau'}$ agrees with $\D'$
-  on $V$, and by step~2, $\D'$ maps $V$ into itself. So
-  $\D_{(\tau',B'),R}^k = \D'^k$ on $V$ for every $k$, and
-  $e^{\D_{(\tau',B'),R}} = e^{\D'}$ on $V$.
-\item \emph{Moving the projection.} By Lemma~\ref{lem:selected},
-  $\cp_B$ commutes with $\D'$, and $\D'$ commutes with $\D$. Both are
-  locally nilpotent, and so is their sum, so
-  $e^{\D'} e^{\D} = e^{\D' + \D}$, by the binomial formula on each
-  configuration. The operator $\cp_B \, e^{\D}$ takes its values in $V$,
-  and $\cp_{B'} \cp_B = \cp_{B \cup B'}$, since a configuration has a
-  position required on $B \cup B'$ exactly when it has one on $B$ or on
-  $B'$. So
-  \begin{leftdisplay}
-  \E_{(\tau',B'),R} \, \E_{(\tau,B),R} &= \cp_{B'} \, e^{\D'} \cp_B \,
-    e^{\D} = \cp_{B'} \cp_B \, e^{\D'} e^{\D}
-    = \cp_{B \cup B'} \, e^{\D' + \D}.
-  \end{leftdisplay}
-\item \emph{Adding the operators.} The sets $B' \setminus B$ and $B$
-  are disjoint with union $B \cup B'$, and $\Dfree_\tau$ is linear in
-  $\tau$, so
-  \begin{leftdisplay}
-  \D' + \D &= \Dforced_{B' \setminus B} + \Dforced_B
-      + \Dfree_{\tau'} + \Dfree_\tau\\
-    &= \Dforced_{B \cup B'} + \Dfree_{\tau + \tau'}
-    = \D_{(\tau + \tau', B \cup B'),R}.
-  \end{leftdisplay}
-\end{enumerate}
-Finally $\D_{(0,\emptyset),R} = 0$, and $\cp_{\emptyset,R}$ is the
-identity, since no position is on $\emptyset$; so $\E_{(0,\emptyset),R}$
-is the identity. For multiplicities, $|m + m'| = |m| \cup |m'|$, since
-natural numbers do not cancel, so
+By Definition~\ref{def:multiplicity},
+$\E_{(\tau,B),R} = \E_{\sel_R(\tau,B)}$, so by
+Theorem~\ref{thm:selection-law}(1) it is enough to compute the composite
+$\sel_R(\tau,B) \cdot \sel_R(\tau',B')$. It requires
+$(R \cap \Types_B) \cup (R \cap \Types_{B'}) = R \cap \Types_{B \cup B'}$.
+Let $e$ be a complementary pair on a symbol $f$. If $e$ is free, it has no
+type in $R$, and its marks add to $\tau_f + \tau'_f$. If $e$ is forced and
+$f \in B$, its type in $R$ is required by the first stage, and it keeps the
+first mark $1$. If $e$ is forced and $f \notin B$, no type of it is required
+by the first stage, and its marks add to $0 + [f \in B']$. In each case this is
+the mark of $\sel_R(\tau + \tau', B \cup B')$. Finally
+$\sel_R(0, \emptyset) = (0, \emptyset)$; and, for multiplicities,
+$|m + m'| = |m| \cup |m'|$, since natural numbers do not cancel, so
 $\E_{(m + m', |m| \cup |m'|),R} = \E_{m + m',R}$.
 \end{proof}
 
@@ -152,48 +198,21 @@ Apply~(2).
 \subsubsection{The laws of staging}\label{composition:app-staging-monoid}
 
 \begin{proof}[Proof of Corollary~\ref{cor:staging-monoid}]
-By (C1), contraction keeps types, and the projections keep or kill
-configurations, so every series in the proof lies in $\series{\Lam_L}$,
-and only pairs whose types form an edge of $\Graph_{\Sym}[L]$ occur. If
-$f \notin \Sym_{\mathrm{free}}$, every edge of $\Graph_{\{f\}}[L]$ is
-forced, so $\Dfree_{\{f\}}$ vanishes on $\Lam_L$. If
-$f \notin \Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$, no type in $L$
-on $f$ lies in $R$, so no position on $f$ is required, and
-$\Graph_{\{f\}}[L]$ has no free edge and no forced edge, hence no edge; so
-$\D_{\{f\}}$ vanishes on $\Lam_L$.
+By Definition~\ref{def:multiplicity}, $\E_{m,R} = \E_{\sel_R(m)}$ with
+$\sel_R(m) := \sel_R(m, |m|)$. On the complementary pairs with both types in
+$L$ it gives a free complementary pair on $f$ the mark $m_f$ and a forced
+one the mark $\min(m_f, 1)$, and it requires the types of $L \cap R$ on the
+symbols of $|m|$. A forced edge of $\Graph_{\{f\}}[L]$ and a type of $L \cap
+R$ on $f$ exist only if $f \in \Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$;
+for $f \in \Sym_{\mathrm{free}}$ the value $m_f$ determines
+$\min(m_f, 1)$, and for $f \in \Sym_{\mathrm{cov}}$ there is no free
+complementary pair on $f$ and there is a type of $L \cap R$ on $f$, required
+exactly when $f \in |m|$. As $\field$ has characteristic $0$,
+$\sel_R(m)|_L = \sel_R(m')|_L$ exactly when $m_f = m'_f$ for every
+$f \in \Sym_{\mathrm{free}}$ and
+$|m| \cap \Sym_{\mathrm{cov}} = |m'| \cap \Sym_{\mathrm{cov}}$.
 
-(1) \emph{Sufficiency.} By what precedes, on $\Lam_L$ the operator
-$\Dfree_m$ depends only on the values of $m$ on $\Sym_{\mathrm{free}}$; the
-operator $\Dforced_{|m|}$ depends only on
-$|m| \cap (\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}})$, which these
-values and $|m| \cap \Sym_{\mathrm{cov}}$ determine; and so does
-$\cp_{|m|,R}$, which reads only the positions on $|m|$ whose types lie in
-$R$, and those lie on symbols of
-$\Sym_{\mathrm{free}} \cup \Sym_{\mathrm{cov}}$.
-
-\emph{Necessity.} Assume (R). Suppose that $m_f \ne m'_f$ for some
-$f \in \Sym_{\mathrm{free}}$. Take a free edge $\{\ell, \ell'\}$ of
-$\Graph_{\{f\}}[L]$, and by (R) a configuration $C$ on two positions,
-of the types $\ell$ and $\ell'$, whose contraction $\ctr{C}{P}$ along its
-pair $P$ is not zero. Then $C \in \Lam_L$, its only pair is free, on $f$,
-and neither of its positions is required, so
-$\D_{m,R} C = m_f \, \ctr{C}{P}$, $\D_{m,R}^2 C = \zs$, and
-\begin{leftdisplay}
-\E_{m,R}[z C] = z C + m_f \, z \, \ctr{C}{P}.
-\end{leftdisplay}
-The configurations of $\ctr{C}{P}$ are on no position, and $C$ is on two,
-so this differs for $m$ and $m'$, as $\field$ has characteristic $0$. In
-stellar resolution, for $\ell = f^s(t)$ and $\ell' = f^{\bar s}(u)$, let
-$\rho$ rename the variables of $\ell'$ apart from those of $\ell$; then
-$C := [\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$ will do, as in
-\compI's Lemma ``Stellar resolution is a contraction system'': a common
-instance $t[\sigma] = u[\sigma']$ gives a unifier of $t \eqd u[\rho]$,
-and $\ctr{C}{P} = \emptyconf$. Suppose instead that some
-$f \in \Sym_{\mathrm{cov}}$ lies in $|m|$ and not in $|m'|$. Take a type
-$\ell \in L$ on $f$ that lies in $R$, and by (R) a configuration $C$
-on one position, of type $\ell$. It has no pair, and its position is
-required on $|m|$ and not on $|m'|$, so $\E_{m,R}[z C] = \zs$ while
-$\E_{m',R}[z C] = z C$.
+(1) The first sentence is Theorem~\ref{thm:selection-law}(3).
 
 Finally, the map
 \begin{leftdisplay}
@@ -229,49 +248,43 @@ then.
 
 \subsubsection{Requirements that change}\label{composition:app-changing}
 
-Let the first stage execute $B_1$ relative to $R_1$ and the second $B_2$
-relative to $R_2$, in a linear contraction system that satisfies (C1),
-(C2) and (C4), and let $\Phi$ be the set of the edges of $\Graph_{B_2}$
-that have no end in $R_1$ if their symbol is in $B_1$. A configuration
-that $\cp_{B_1,R_1}$ keeps has no pair whose types form an edge of
-$\Graph_{B_2}$ outside $\Phi$, since such an edge has its symbol in $B_1$
-and an end in $R_1$, which would be required on $B_1$; so $\D_{B_2}$ acts
-as $\D_\Phi$ on the image of $\cp_{B_1,R_1}$. Every edge of $\Phi$ is
-free relative to $R_1$ or has its symbol outside $B_1$, so, by
-Lemma~\ref{lem:selected}, $\D_\Phi$ commutes with $\cp_{B_1,R_1}$, and
-hence maps its image into itself, and with $\D_{B_1}$. As in the proof of
-Theorem~\ref{thm:multiplicities},
+\begin{proof}[Proof of Corollary~\ref{cor:two-requirements}]
+By Theorem~\ref{thm:selection-law}(1), $\E_{B,R_2} \E_{A,R_1} = \E_\sel$
+for $\sel = (A, R_1) \cdot (B, R_2)$, which gives a complementary pair $e$
+the mark
 \begin{leftdisplay}
-\E_{B_2,R_2} \, \E_{B_1,R_1} = \cp_{B_2,R_2} \, e^{\D_\Phi} \,
-  \cp_{B_1,R_1} \, e^{\D_{B_1}} = \cp_{B_2,R_2} \, \cp_{B_1,R_1} \,
-  e^{\D_{B_1} + \D_\Phi}.
+[e \text{ on } A] + [\text{no type of } e \text{ in } R_1 \cap \Types_A]
+  \, [e \text{ on } B]
 \end{leftdisplay}
-A pair on $B_1 \cap B_2$ with no end in $R_1$ is contracted with the
-factor $2$, a pair on $B_1$ with an end in $R_1$ or on $B_2 \setminus B_1$
-with the factor $1$, and the projections require the types in $R_1$ on
-$B_1$ and those in $R_2$ on $B_2$: these are the marks and the required
-types of the composite of the selections $(B_1, R_1)$ and $(B_2, R_2)$ in
-\compI's Definition ``Selections''. For $R_1 = R_2$ this is
-Theorem~\ref{thm:multiplicities} with $m = 1_{B_1}$ and $m' = 1_{B_2}$.
+and requires $(R_1 \cap \Types_A) \cup (R_2 \cap \Types_B)$; the
+selection $(A \cup B, R_2)$ gives $e$ the mark $[e \text{ on } A \cup B]$
+and requires $R_2 \cap \Types_{A \cup B}$. Both marks are $1$ on the
+complementary pairs on $A \setminus B$ and on $B \setminus A$, and on a
+complementary pair on $A \cap B$ the first is $2$ if no type of the
+complementary pair lies in $R_1$ and $1$ otherwise: on the complementary
+pairs with both types in $L$ the marks agree exactly when (b) holds. The
+first required set lies in the second exactly when $R_1 \cap \Types_A
+\subseteq R_2$, and the second in the first exactly when $R_2 \cap \Types_{A
+\setminus B} \subseteq R_1$, since $R_2 \cap \Types_B$ lies in both; read in
+$L$, they agree exactly when (a) holds. So the restrictions to $L$ agree
+exactly when (a) and (b) hold, and Theorem~\ref{thm:selection-law}(3)
+concludes. \compI's Theorem ``The staging theorem'' proves the groupoid form
+by the same comparison of selections.
+\end{proof}
 
 \subsubsection{The matching identity with multiplicities}%
 \label{composition:app-matching}
 
 \begin{proof}[Proof of Proposition~\ref{prop:matching-multiplicities}]
-For a pair $P$ on $|m|$, let $c_m(P)$ be $m_f$ if $P$ is free and on $f$,
-and $1$ if it is forced, so that $\D_{m,R} C$ is the sum of
-$c_m(P) \, \ctr{C}{P}$ over the pairs $P$ of $C$ on $|m|$. By induction on
-$k$, with (C1) and (C4) at each step as in the proof of
-Lemma~\ref{lem:selected}(1), $\D_{m,R}^k C$ is the sum of
-$c_m(P_1) \cdots c_m(P_k) \, \ctr{C}{\{P_1, \dots, P_k\}}$ over the
-sequences of pairwise disjoint pairs of $C$ on $|m|$: the factor of a pair
-is read on its types, which contraction keeps, so it is the same at every
-step. A matching $M$ with $k$ pairs arises from each of its $k!$
-orderings, each with the factor $c_m(M)$; this gives the first identity.
-For the second, by (C1) the configurations of $\ctr{C}{M}$ have the types
-of $C$ on the positions outside $M$, so $\cp_{|m|,R}$ keeps them exactly
-when $M$ contains every position of $C$ required on $|m|$, and kills them
-otherwise.
+By Definition~\ref{def:multiplicity}(4), $\D_{m,R}$ and $\E_{m,R}$ are the
+contraction operator and the expectation of the selection
+$\sel_R(m, |m|)$, which gives a pair $P$ the mark $c_m(P) := m_f$ if it is
+free and on $f$, $1$ if it is forced and on $|m|$, and $0$ otherwise, and
+requires the types in $R \cap \Types_{|m|}$, those of the positions
+required on $|m|$. A matching has nonzero marks exactly when its pairs lie
+on $|m|$, and then the product of its marks is $c_m(M)$. So
+Proposition~\ref{prop:expectation}, with (C4), gives both identities; in
+stellar resolution $\ctr{C}{M}$ is $\zs$ unless $M$ is solvable.
 \end{proof}
 
 \subsubsection{Exact conditions}\label{composition:app-classification}
@@ -378,63 +391,40 @@ $\series{\Lam_L} \times \series{\Img \cap \Lam_L}$.
 \subsubsection{Staging and the module law}\label{composition:app-series-laws}
 
 \begin{proof}[Proof of Corollary~\ref{cor:series-laws}]
-Every series here lies in $\series{\Lam_L}$, since contraction and the
-projections keep labels. Let $X$ and $Y$ be groupoids over $\Rcat$ with
-trivial groups, one object for each term of $S$ and of $T$, with its
-coefficient as weight and its degree, so that $\mu(X) = S$ and
-$\mu(Y) = T$ (Section~\ref{execution:programmes}). For every set of
-symbols $B$, the selection $(B, R)$ of \compI\ has the expectation
-$\E_{B,R}$ (Section~\ref{execution:counts}), so
-Lemma~\ref{lem:valuation}(3) gives $\mu(\Int_{(B,R)}(Z)) = \mu(Z)_B$ for
-every groupoid $Z$ over $\Rcat$ with degrees at least $1$, finite in each
-degree; and $\mu$ adds over sums.
+Every series here lies in $\series{\Lam_L}$, by (C1). Write
+$\E_B := \E_{B,R}$, so that $e^{S_B} = \E_B[e^S]$.
 
-(1) No label of $Y$ is on $B$, so none is required on $B$, and a pair with
-a label of $Y$ is not on $B$ and has no mark for $(B, R)$. By \compI's
-Corollary ``Sums'', $\Int_{(B,R)}(X) + Y \simeq \Int_{(B,R)}(X + Y)$ over
-$\Rcat$, keeping weights and degrees, so $S_B + T = (S + T)_B$ by
-Lemma~\ref{lem:valuation}(4). If $L$ is in the covering regime for
-$B \cap B'$, \compI's Theorem ``Exactness'', (a) implies (b), makes
+(1) $T$ has no position on $B$, and nor has $e^T$, so by the module law
+of Theorem~\ref{thm:classification}(2),
+$e^{(S + T)_B} = \E_B[e^S e^T] = \E_B[e^S] \, e^T = e^{S_B + T}$. In the
+covering regime for $B \cap B'$, Corollary~\ref{cor:staging-monoid}(3)
+gives $\E_{B'} \E_B = \E_{B \cup B'}$ on $\series{\Lam_L}$, so
 \begin{leftdisplay}
-\Theta_{B,B'} \colon \Int_{(B',R)}\bigl(\Int_{(B,R)}(X + Y)\bigr) \to
-  \Int_{(B \cup B',R)}(X + Y)
+e^{(S_B + T)_{B'}} = \E_{B'}\bigl[\E_B[e^S] \, e^T\bigr]
+  = \E_{B'} \E_B\bigl[e^{S + T}\bigr] = e^{(S + T)_{B \cup B'}}.
 \end{leftdisplay}
-an equivalence over $\Rcat$ that keeps weights and degrees, and
-$\Int_{(B',R)}$ carries the equivalence of ``Sums'' to one (\compI, Lemma
-``Maps and equivalences''(3)). Composing,
-$\Int_{(B',R)}(\Int_{(B,R)}(X) + Y) \simeq \Int_{(B \cup B',R)}(X + Y)$,
-and Lemma~\ref{lem:valuation}(3) and~(4) give
-$(S_B + T)_{B'} = (S + T)_{B \cup B'}$. The covering regime holds for
-$B \cap B' = \emptyset$, since $\Graph_\emptyset[L]$ has no edge.
+The covering regime holds for $B \cap B' = \emptyset$, since
+$\Graph_\emptyset[L]$ has no edge.
 
-(2) The same proof applies once ``Sums'' applies to $Y$. A label of $Y$ on
-$B$ is not in $R$, since $T \in \series{\Img_{B,R}}$; in the full regime
-it then has no edge in $\Graph_B[L]$, so no pair with a label of $Y$ has a
-mark for $(B, R)$. The full regime for $B$ implies the covering regime for
-$B \cap B'$.
+(2) The same computation, with the module law of
+Theorem~\ref{thm:classification}(2) in the full regime, which applies to
+$e^T \in 1 + z\series{\Img_{B,R} \cap \Lam_L}$; the full regime for $B$
+implies the covering regime for $B \cap B'$.
 
-(3) Sufficiency is~(1) and~(2), with $T = \zs$ for staging. For necessity,
-write $S = \sum_n s_n z^n$; in degree $1$, $S_B = z \, \E_B[s_1]$ plus
-terms of degree at least $2$. If $L$ is not in the covering regime for
-$B \cap B'$, take the witness $C$ of Corollary~\ref{cor:staging-monoid}(1)
-for a free edge on a symbol of $B \cap B'$, and $S = z C$. By
-Corollary~\ref{cor:multiplicities}(3), the degree-$1$ terms are
-$z (C + 2 \, \emptyconf)$ for $(S_B)_{B'}$ and $z (C + \emptyconf)$ for
-$S_{B \cup B'}$. If $L$ is not in the full regime for $B$, take $\ell$ and
-$\ell'$ as in the proof of Theorem~\ref{thm:classification}(2), with
-$\ell' \notin R$, and $S = z [\lab{\ell}{\ell}]$ and
-$T = z [\lab{\ell'}{\ell'}]$. No configuration of $e^S$ or of $e^T$ has an
-admissible pair, since the labels of each are all equal and no literal is
-complementary to itself; so $S_B = \cp_{B,R}(S)$, and $S_B + T$ has no
-term of degree $2$. In degree $2$, $\E_B[e^{S + T}]$ has the terms
-\begin{leftdisplay}
-\cp_{B,R}\bigl(\tfrac12 S^2 + S T + \tfrac12 T^2\bigr) + z^2 \, \emptyconf
-  = \tfrac12 \bigl(\cp_{B,R}(S) + T\bigr)^2 + z^2 \, \emptyconf,
-\end{leftdisplay}
-since $\cp_{B,R}$ is a homomorphism that fixes $T$, and the pair of $S T$
-contracts to $\emptyconf$. Its degree-$1$ part is $\cp_{B,R}(S) + T$, so
-the logarithm subtracts $\frac12 (\cp_{B,R}(S) + T)^2$, and $(S + T)_B$
-has the term $z^2 \, \emptyconf$ in degree $2$.
+(3) Sufficiency is~(1) and~(2), with $T = \zs$ for staging. For
+necessity, let $s, t \in \field$, $F \in \Lam_L$ and
+$G \in \Img_{B,R} \cap \Lam_L$ be configurations, and $S := s z F$ and
+$T := t z G$. In degree~$1$, $e^{(S_B)_{B'}}$ has the term
+$s z \, \E_{B'} \E_B[F]$ and $e^{S_{B \cup B'}}$ the term
+$s z \, \E_{B \cup B'}[F]$; so staging for every $S$ gives
+$\E_{B'} \E_B = \E_{B \cup B'}$ on $\series{\Lam_L}$, and, under (R),
+Corollary~\ref{cor:staging-monoid}(3) gives the covering regime for
+$B \cap B'$. In degree~$2$ both sides are polynomials in $s$ and $t$,
+and the coefficient of $s t z^2$ is $\E_B[F G]$ in
+$\E_B[e^{S + T}]$ and $\E_B[F] \, G$ in $\E_B[e^S] \, e^T$; so the module
+law for all $S$ and $T$ gives $\E_B[F G] = \E_B[F] \, G$ for all such $F$
+and $G$, hence for all series, and, when products are realised,
+Theorem~\ref{thm:classification}(2) gives the full regime for $B$.
 \end{proof}
 
 \subsubsection{Independent parts}\label{composition:app-independent}
@@ -504,21 +494,17 @@ $R_X \subseteq R$.
   \mu(\widetilde{X_A}) &= \cp_{A,R} \log \E_{A,R_X}\bigl[e^{\mu(X)}\bigr]
     = \log \E_{A,R}\bigl[e^{\mu(X)}\bigr].
   \end{leftdisplay}
-\item \emph{The requirement is data.} Let $X'$ be the programme $X$ with
-  the requirement $R$, which contains $\Req(X)$ and so keeps the
-  representation invariant. Then $X' + Y$ and $X + Y$ are the same
-  programme, with the requirement $R$. Relative to $X'$, condition (P2)
-  holds trivially, since $\Req(Y) \subseteq \Req(X')$, and (P1) is
-  unchanged. By Theorem~\ref{thm:correspondence},
-  $\mu(X'_A) = \log \E_{A,R}[e^{\mu(X)}] = \mu(\widetilde{X_A})$. So
-  $X'_A + Y$ and $\widetilde{X_A} + Y$ have the same series and the same
-  requirement $R$, and by Corollary~\ref{cor:presentation} their
-  executions on $B$ have the same series. Theorem~\ref{thm:weighted-staging}, applied to $X'$ and $Y$,
-  gives
+\item \emph{Staging relative to $R$.} By step~2,
+  $e^{\mu(\widetilde{X_A})} = \E_{A,R}[e^{\mu(X)}]$, and
+  $\widetilde{X_A} + Y$ has the requirement $R$. As in the proof of
+  Theorem~\ref{thm:weighted-staging}, now with
+  Corollary~\ref{cor:two-requirements} for $R_1 = R_2 = R$, whose
+  condition~(a) holds trivially and~(b) as there,
   \begin{leftdisplay}
-  \mu\bigl((\widetilde{X_A} + Y)_B\bigr) &= \mu\bigl((X'_A + Y)_B\bigr)
-    = \mu\bigl((X' + Y)_{A \cup B}\bigr)\\
-    &= \mu\bigl((X + Y)_{A \cup B}\bigr).
+  e^{\mu((\widetilde{X_A} + Y)_B)}
+    &= \E_{B,R} \, \E_{A,R}\bigl[e^{\mu(X + Y)}\bigr]\\
+    &= \E_{A \cup B,R}\bigl[e^{\mu(X + Y)}\bigr]
+    = e^{\mu((X + Y)_{A \cup B})}.
   \end{leftdisplay}
 \end{enumerate}
 \end{proof}
@@ -527,49 +513,11 @@ $R_X \subseteq R$.
 \label{composition:app-privacy-sharp}
 
 \begin{proof}[Proof of Corollary~\ref{cor:privacy-sharp}]
-Let $R := \Req(X) \cup \Req(Y)$ and $R_X := \Req(X) \subseteq R$; let
-$L_X$ be the set of the labels of $X$, and $L$ that of $X + Y$. Let $N$ be
-the set of the labels in $L_X$ that are literals on $A$ and lie in
-$R \setminus R_X$, hence in $\Req(Y)$. By (P2) on $A \setminus B$, every
-label in $N$ is a literal on $A \cap B$. No label in $N$ has a partner in
-$L$: a partner in $L_X$ would put it in $\Req(L_X) \subseteq R_X$, by the
-representation invariant, and a partner among the labels of $Y$ would be
-a literal on $A$, the label of an occurrence of $Y$ on $A$, which (P1)
-excludes.
-
-Let $\mathcal{N}$ be the span of the configurations of $\Lam_L$ with an
-occurrence whose label lies in $N$. It is an ideal of $\Lam_L$, since
-products keep occurrences and their labels. An occurrence with its label
-in $N$ lies in no admissible pair, so $\D_B$ maps $\mathcal{N}$ into
-itself; and it is required on $B$ relative to $R$, since its label lies
-in $R$ and is on $A \cap B \subseteq B$, so $\cp_{B,R}$ kills
-$\mathcal{N}$. Hence $\E_{B,R}$ kills $\series{\mathcal{N}}$.
-
-By Theorem~\ref{thm:correspondence} and
-Proposition~\ref{prop:expectation}, the configurations of $\mu(X_A)$ lie in
-$\Lam_{L_X}$ and have no occurrence required on $A$ relative to $R_X$. As
-in the proof of Corollary~\ref{cor:filter}, the series of
-$\widetilde{X_A}$ is $\cp_{A,R} \, \mu(X_A)$. A configuration of
-$\mu(X_A)$ that $\cp_{A,R}$ does not keep has an occurrence on $A$ with its
-label in $R$, hence in $R \setminus R_X$, hence in $N$. So
-$u := \mu(X_A) - \mu(\widetilde{X_A})$ lies in $z\series{\mathcal{N}}$,
-and so does $e^u - 1 = \sum_{k \ge 1} u^k / k!$, since
-$\series{\mathcal{N}}$ is an ideal of $\series{\Lam_L}$. Hence
-\begin{leftdisplay}
-e^{\mu(X_A) + \mu(Y)} - e^{\mu(\widetilde{X_A}) + \mu(Y)}
-  = e^{\mu(\widetilde{X_A}) + \mu(Y)} \bigl(e^u - 1\bigr)
-  \in \series{\mathcal{N}},
-\end{leftdisplay}
-and $\E_{B,R}$ takes the same value on the two exponentials. Both
-$X_A + Y$ and $\widetilde{X_A} + Y$ have the requirement $R$, so by
-Theorem~\ref{thm:correspondence} their executions on $B$ have the same
-series. By Corollary~\ref{cor:filter},
-\begin{leftdisplay}
-\mu\bigl((X_A + Y)_B\bigr) = \mu\bigl((\widetilde{X_A} + Y)_B\bigr)
-  = \mu\bigl((X + Y)_{A \cup B}\bigr).
-\end{leftdisplay}
-If $A \subseteq B$, then $A \setminus B$ is empty, (P2) on it holds for
-every $Y$, and $A \cup B = B$.
+The proof of Theorem~\ref{thm:weighted-staging} uses (P2) once, in
+condition~(a) of Corollary~\ref{cor:two-requirements}, and only for the
+labels of $X$ on $A \setminus B$: that is (P2) on $A \setminus B$. If
+$A \subseteq B$, then $A \setminus B$ is empty, (P2) on it holds for every
+$Y$, and $A \cup B = B$.
 \end{proof}
 
 \subsubsection{What the filter repairs}%

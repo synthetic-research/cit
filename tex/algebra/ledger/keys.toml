@@ -634,3 +634,9 @@ label = "lem:contraction-collisions"
 
 [ALG-306]
 label = "prop:contraction-independent-relations"
+
+[ALG-340]
+label = "thm:selection-law"
+
+[ALG-341]
+label = "cor:two-requirements"

@@ -5,71 +5,43 @@
 
 \paragraph{The valuation.} We prove items (1), (2), (4) and (5) of
 Lemma~\ref{lem:valuation}; item (3) is proved after its statement. Fix the
-selection $\sel = (\selm, \selq)$ of the contraction system $\Confs$, which
-satisfies (C2).
+selection $\sel = (\selm, \selq)$, with marks in $\mathbb{N}$, of the
+contraction system $\Confs$, which satisfies (C2).
 
 \begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(1)}]
-Choose an object $x_\kappa$ in each class $\kappa$ of $X$. A family with
-$m_\kappa$ members in each class $\kappa$ is isomorphic to the family of
-$m_\kappa$ copies of each $x_\kappa$, and to no other family of
-representatives, since an isomorphism of families matches members with
-isomorphic objects. So the classes of $\Fam(X)$ are the finitely supported
-families $m = (m_\kappa)_\kappa$ of natural numbers, the empty family being
-$m = 0$. An automorphism $(\phi, g)$ of the family of representatives moves
-each copy of $x_\kappa$ to a copy of $x_\kappa$, and has an automorphism
-$g_v$ of $x_\kappa$ at each copy $v$; every such pair is an automorphism.
-So the automorphism group is the product of the wreath products
-$\Aut(x_\kappa) \wr \mathfrak{S}_{m_\kappa}$, of order
-$\prod_\kappa m_\kappa! \, \lvert\Aut x_\kappa\rvert^{m_\kappa}$. The
-weight, the degree and the configuration of the family are
-$\prod_\kappa w(x_\kappa)^{m_\kappa}$, $\sum_\kappa m_\kappa n(x_\kappa)$
-and $\prod_\kappa C_{x_\kappa}^{m_\kappa}$. Every $n(x_\kappa)$ is at least
-$1$, and finitely many classes have each degree, so finitely many $m$ have
-each degree, and $\Fam(X)$ is finite in each degree. With
-$a_\kappa := w(x_\kappa) z^{n(x_\kappa)} C_{x_\kappa} /
-\lvert\Aut x_\kappa\rvert$,
-\begin{leftdisplay}
-\mu\bigl(\Fam(X)\bigr) = \sum_m \prod_\kappa \frac{a_\kappa^{m_\kappa}}
-  {m_\kappa!} = \prod_\kappa e^{a_\kappa} = e^{\mu(X)},
-\end{leftdisplay}
-where in each degree only finitely many factors differ from $1$, as
-$a_\kappa$ has degree $n(x_\kappa) \geq 1$.
+The functor from $\Fam(X)$ to the groupoid of finite sets and bijections
+that sends a family $(x_v)_{v \in V}$ to $V$ and a morphism $(\phi, g)$ to
+$\phi$ lifts $\phi \colon V \to V'$ at $(x_v)_v$ to
+$(\phi, (\mathrm{id}_{x_v})_v)$, with the target
+$(x_{\phi^{-1}(v')})_{v'}$. Its fibre over $V$ is the groupoid $X^V$ of the
+families indexed by $V$, with the morphisms $(\mathrm{id}_V, g)$: its
+classes are the families of classes of $X$, with the products of their
+automorphism groups, weights and configurations and the sums of their
+degrees, so its series is $\mu(X)^{\lvert V \rvert}$. Degrees are at least
+$1$, so a family of degree $d$ has at most $d$ members, each of degree at
+most $d$, and $\Fam(X)$ is finite in each degree. The sets with $n$
+elements form one class, with $n!$ automorphisms, so
+\compI's Lemma ``Fibred cardinality'', with vector values
+(Section~\ref{execution:counts}), in each degree, gives
+$\mu(\Fam(X)) = \sum_{n \geq 0} \mu(X)^n / n! = e^{\mu(X)}$.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(2)}]
-For an object $y$ of $Y$, let $F(y)$ be the set of the pairs $(N, c)$
-such that $(y, N, c)$ is an object of $\Econf_\sel(Y)$; it is finite, as
-$S_y$ is finite and the marks are bounded. Let $g \colon y \to y'$ be an
-isomorphism of $Y$, and $s := p(g)$, so that $s_* C_y = C_{y'}$. The
-bijection $s$ keeps types, so it carries a matching complete for $\selq$ to
-another, and the number of marks of each pair to that of its image; by
-(C2), $C_{y'}/sN = (s|)_*(C_y/N)$, so $sN$ is solvable when $N$ is, with an
-isomorphic residual. So $g$ is an isomorphism from $(y, N, c)$ to
-$(y', sN, c \circ s^{-1})$ in $\Econf_\sel(Y)$, and $(N, c) \mapsto (sN, c
-\circ s^{-1})$ is a bijection from $F(y)$ onto $F(y')$.
-
-Choose an object $y$ in each class of $Y$. By the above, every object of
-$\Econf_\sel(Y)$ is isomorphic to one over a chosen $y$. A morphism
-$(y, N, c) \to (y, N', c')$ is an automorphism $g$ of $y$ that carries
-$(N, c)$ to $(N', c')$; so two objects over $y$ are isomorphic exactly
-when they lie in one orbit of $\Aut(y)$ on $F(y)$, and the automorphism
-group of $(y, N, c)$ is the stabiliser $\Stab(N, c)$. An orbit has
-$\lvert\Aut y\rvert / \lvert\Stab(N, c)\rvert$ elements, whose residuals are
-isomorphic, and all of the weight and the degree of $y$. So the classes
-over $y$ contribute
-\begin{leftdisplay}
-\sum_{\text{orbits}} \frac{w(y)\, z^{n(y)}}{\lvert\Stab(N, c)\rvert}\,
-  C_y/N
-  = \frac{w(y)\, z^{n(y)}}{\lvert\Aut y\rvert} \sum_{(N, c) \in F(y)}
-  C_y/N = \frac{w(y)\, z^{n(y)}}{\lvert\Aut y\rvert}\, \E_\sel[C_y],
-\end{leftdisplay}
-and summing over the chosen objects gives
-$\mu(\Econf_\sel(Y)) = \E_\sel[\mu(Y)]$. Each class of degree $d$ lies over
-one of the finitely many classes of $Y$ of degree $d$, and over each in one
-of finitely many orbits; so $\Econf_\sel(Y)$ is finite in each degree.
-This is~\compI's Lemma ``Fibred cardinality'' for the functor
-$\Econf_\sel(Y) \to Y$ that forgets $(N, c)$, whose fibre over $y$ is the
-set $F(y)$.
+For an object $y$ of $Y$, let $F(y)$ be the finite set of the pairs
+$(N, c)$ such that $(y, N, c)$ is an object of $\Econf_\sel(Y)$. For
+$g \colon y \to y'$, the bijection $s := p(g)$, with $s_* C_y = C_{y'}$,
+keeps types, so it carries a matching complete for $\selq$ to another,
+with the same numbers of marks, and $C_{y'}/sN = (s|)_*(C_y/N)$ by (C2);
+so $g$ is an isomorphism $(y, N, c) \to (y', sN, c \circ s^{-1})$, and the
+functor $\Econf_\sel(Y) \to Y$ that forgets $(N, c)$ lifts every morphism.
+Its fibre over $y$ is $F(y)$, with identities only. By
+that lemma, the classes over the class of $y$ are
+finitely many and contribute $w(y) \, z^{n(y)} \lvert\Aut y\rvert^{-1}
+\sum_{(N, c) \in F(y)} C_y/N$, so $\Econf_\sel(Y)$ is finite in each degree.
+A matching $N$ has $\selm(N)$ markings, and $C_y/N = \zs$ unless $N$ is
+solvable; so under (C1) and (C4) the inner sum is $\E_\sel[C_y]$, by
+Proposition~\ref{prop:expectation}, and summing over the classes of $Y$
+gives $\mu(\Econf_\sel(Y)) = \E_\sel[\mu(Y)]$.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(4)}]
@@ -83,25 +55,18 @@ have the same terms.
 
 \begin{proof}[Proof of Lemma~\ref{lem:valuation}\textup{(5)}]
 Both $\Int_\sel(X)$ and $\Int_{\bar\sel}(X)$ are finite in each degree, by
-(3). An object of $\Int_\sel(X)$ is $((x_v)_v, N, c)$ with
-$1 \leq c(\lambda) \leq \selm(\lambda)$, so every pair of $N$ has
-$\bar\selm(\lambda) = 1$; hence $((x_v)_v, N, 1)$, with $1$ the marking by
-$1$, is an object of $\Int_{\bar\sel}(X)$, with the same residual, weight
-and degree, and forgetting the marks in this way is a functor that sends a
-morphism to itself. The
-objects $(\Gamma, c)$ over an object $\Gamma$ of $\Int_{\bar\sel}(X)$ are
-its markings, $\prod_{\lambda \in N_\Gamma} \selm(\lambda)$ of them. An
-isomorphism $h \colon \Gamma' \to \Gamma$ of $\Int_{\bar\sel}(X)$ keeps
-types, hence numbers of marks, so it is an isomorphism
-$(\Gamma', c') \to (\Gamma, c' \circ \hat h^{-1})$ of $\Int_\sel(X)$ for
-each marking $c'$, where $\hat h$ is the bijection it induces on pairs.
-So, as in (2), every object of $\Int_\sel(X)$ is isomorphic to one over the
-chosen object $\Gamma$ of its class in $\Int_{\bar\sel}(X)$, the classes
-over $\Gamma$ are the orbits of $\Aut\Gamma$ on its markings, the
-automorphism group of $(\Gamma, c)$ is the stabiliser of $c$, and the
-classes over $\Gamma$ contribute
-$\bigl(\prod_{\lambda \in N_\Gamma} \selm(\lambda)\bigr)\,
-w(\Gamma)\, z^{n(\Gamma)} \res(\Gamma) / \lvert\Aut\Gamma\rvert$.
+(3). An object $((x_v)_v, N, c)$ of $\Int_\sel(X)$ has
+$1 \leq c(\lambda) \leq \selm(\lambda)$, so $\bar\selm(\lambda) = 1$ on
+every pair of $N$; sending it to $((x_v)_v, N, 1)$, with $1$ the marking by
+$1$, and each morphism to itself, is a functor to $\Int_{\bar\sel}(X)$ that
+keeps residuals, weights and degrees. An isomorphism
+$h \colon \Gamma \to \Gamma'$ of $\Int_{\bar\sel}(X)$ keeps types, hence
+numbers of marks, so it lifts to $(\Gamma, c) \to (\Gamma', c \circ \hat
+h^{-1})$ for each marking $c$, where $\hat h$ is the bijection it induces
+on pairs. The fibre over $\Gamma$ is the set of the
+$\prod_{\lambda \in N_\Gamma} \selm(\lambda)$ markings of $\Gamma$, with
+identities only, so \compI's Lemma ``Fibred cardinality'', with vector
+values, gives the formula.
 \end{proof}
 
 \paragraph{The flow.}
@@ -145,32 +110,4 @@ $e^\Flow$.
 (Proposition~\ref{prop:closure}(1)), applied coefficientwise, so it
 commutes with the logarithm: $\cp_{B,R} \Flow_{1_B}(S) = \log \cp_{B,R}
 e^{\D_B} e^S$.
-\end{proof}
-
-\begin{proof}[Proof of Proposition~\ref{prop:flow-interactions}]
-For an integer $\tau \geq 1$, the selection
-$\sel_\tau := (\tau 1_B, \emptyset)$ of stellar resolution gives each pair
-admissible on $B$ the marks $1, \dots, \tau$, gives the other pairs none,
-and requires nothing; so $\bar\sel_\tau = (B, \emptyset)$, and
-$\Int_{\bar\sel_\tau}(X) = \Int_{B,\emptyset}(X)$. By
-Proposition~\ref{prop:matching}, $\E_{\sel_\tau}[K] = \sum_M \tau^{\lvert M \rvert} \ctr{K}{M} =
-e^{\tau \D_B} K$, over the solvable matchings $M$ on $B$. So
-Lemma~\ref{lem:valuation}(3) and~(5) give
-\begin{leftdisplay}
-\Flow_\tau(\mu(X)) = \log \E_{\sel_\tau}\bigl[e^{\mu(X)}\bigr]
-  = \mu\bigl(\Int_{\sel_\tau}(X)\bigr) = \sum_{[\Gamma]}
-  \tau^{\lvert M_\Gamma \rvert} \, \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert}
-  \, z^{n(\Gamma)} \, \res(\Gamma),
-\end{leftdisplay}
-over the classes of $\Int_{B,\emptyset}(X)$. In each degree, both sides
-are polynomials in $\tau$ with coefficients in $\Lam$: the right side is a
-finite sum, as $\Int_{B,\emptyset}(X)$ is finite in each degree, and the
-left side is a polynomial, as noted before Theorem~\ref{thm:flow}.
-Their difference has infinitely many roots, so it is zero, and the
-identity holds for a formal $\tau$; then $\Flow^{(k)}$ is the sum over the
-classes with $k$ links. An interaction that is not complete on $B$
-relative to $R$ has an unlinked occurrence required on $B$ relative to
-$R$, which its residual keeps with its label, so $\cp_{B,R}$ removes
-its term; it keeps the terms of the others, whose residuals have no
-occurrence required on $B$.
 \end{proof}

@@ -252,6 +252,27 @@ variables occurring in the terms $x[\theta]$ (\compI, Lemma ``Principal
 unifiers''); it replaces $\Par(\Gamma)$ and $\Par_{\res}(\Gamma)$ by their
 images under $\pi$, which has the same number of hidden parameters. For
 isomorphic interactions, apply~(4).
+
+(5) By~(4), $p^+(h)$ renames all the values by the one bijection $\mu_h$:
+on the old positions it is $\res(h)$, and it carries the value $y$ at a
+new position to the value $\mu_h(y)$ at its image, with the same label
+$x_0$; it is a functor, as $\mu_{h'h} = \mu_{h'}\mu_h$. The new value $y$
+is an instance of the label $x_0$, a term, which is complementary to
+nothing, so $\Req(\{x_0\})$ is empty, and $X^+_{B,R}$ is a programme. The
+variables of the list of $\Gamma$ are those of $\res(\Gamma)$, which form
+$\Par_{\res}(\Gamma)$, and the hidden parameters: so $\Gr(p^+(\Gamma))$ is
+the set of the maps $\nu \colon \Par(\Gamma) \to \Herb$, and
+$\Gr(p^+(h))(\nu) = \nu \circ \mu_h^{-1}$. By~(1) and~(4), $\nu \mapsto
+\theta_\Gamma\nu$ is then a natural bijection $\Gr \circ p^+ \cong \Sol$,
+which induces an isomorphism from $(X^+_{B,R})^\gr$ onto $\int\Sol$ that is
+the identity on morphisms; composed with that of
+Theorem~\ref{thm:grounding}(1), it is the functor of~(5), and it keeps
+weights and degrees. The list of $(\Gamma, \nu)$ is $\res(\Gamma)[\nu]$
+followed by the new positions with the values $\nu(y)$. That of
+$\Gamma^{\theta_\Gamma\nu}$ is its residual, the list of its unlinked
+occurrences with their values $e[\theta_\Gamma][\nu]$, since the equations
+of a ground interaction are identities; this is $\res(\Gamma)[\nu]$, and
+the bijections of positions agree on the old positions.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:grounding}]
@@ -308,62 +329,49 @@ $(\Gamma, \sigma)$, and the morphisms $(\Gamma, \sigma) \to (\Gamma,
 This is the action groupoid of $\Aut\Gamma$ on $\Sol(\Gamma)$; apply~(1).
 
 (3) Extended by the identity, $\sigma$ is a unifier of $E(\Gamma)$, so
-$\sigma = \theta\nu$ for a substitution $\nu$. The interaction
-$\Gamma^\sigma$ is ground, so the equations of its links are identities,
-and its residual is the list of its unlinked occurrences with their values
-and labels. At an unlinked occurrence with the value $e$ in $\Gamma$, this
-value is $e[\sigma] = e[\theta][\nu]$, and $e[\theta]$ is the value of
-$\res(\Gamma)$ there; so $\res(\Gamma^\sigma) = \res(\Gamma)[\nu]$.
-Conversely, a ground substitution $\nu'$ of $\res(\Gamma)$, extended to
-$\Par(\Gamma)$ by any ground terms, gives $\sigma := \theta\nu' \in
-\Sol(\Gamma)$ by Proposition~\ref{prop:hidden}(1), with
-$\res(\Gamma^\sigma) = \res(\Gamma)[\nu']$.
+$\sigma = \theta\nu$ on $\Var_\Gamma$ for a substitution $\nu$, which maps
+$\Par(\Gamma)$ into $\Herb$, as in the proof of
+Proposition~\ref{prop:hidden}(1). By Proposition~\ref{prop:hidden}(5),
+with $\theta_\Gamma := \theta$, $\res(\Gamma^\sigma) = \res(\Gamma)[\nu]$,
+with the labels kept; and by Proposition~\ref{prop:hidden}(2) the
+restrictions of the maps $\Par(\Gamma) \to \Herb$ to
+$\Par_{\res}(\Gamma)$ are all the ground substitutions of $\res(\Gamma)$.
 
-(4) By~(3) and Proposition~\ref{prop:hidden}(1), $\varepsilon_\Gamma$ is
-the map of Proposition~\ref{prop:hidden}(2): a ground substitution of
-$\res(\Gamma)$ is determined by the ground instance that it gives. For $h
-\colon \Gamma \to \Gamma'$, Proposition~\ref{prop:hidden}(4) gives
-\begin{leftdisplay}
-\varepsilon_{\Gamma'}\bigl(\Sol(h)(\theta\nu)\bigr) = (\nu \circ
-  \mu_h^{-1})|_{\Par_{\res}(\Gamma')} = \Gr(\res(h))\bigl(\varepsilon_\Gamma
-  (\theta\nu)\bigr),
-\end{leftdisplay}
-since $\Gr(\res(h))$ composes with the inverse of the renaming of
-$\res(h)$, which is $\mu_h$ on $\Par_{\res}(\Gamma)$. So $\varepsilon$ is
-natural. The grounding of the programme $\Int_{B,R}(X)$ is the groupoid
-of elements of $\Gr \circ \res$, and $\int\varepsilon$ is a functor into
-it. It lies over $\Rcat$: the list of $(\Gamma, \varepsilon_\Gamma(\sigma))$
-is $\res(\Gamma)[\varepsilon_\Gamma(\sigma)] = \res(\Gamma^\sigma)$, and
-both send $h$ to the restriction of its occurrence map; weights and
-degrees are those of $\Gamma$. A morphism $h \colon (\Gamma,
-\varepsilon_\Gamma(\sigma)) \to (\Gamma', \nu'')$ lifts to $h \colon
-(\Gamma, \sigma) \to (\Gamma', \Sol(h)(\sigma))$, which lies over it by
-naturality, and a lift of $h$ from $(\Gamma, \sigma)$ is $h$ with this
-target: so $\int\varepsilon$ is a discrete fibration, and its fibre over
-$(\Gamma, \nu')$ is the fibre of $\varepsilon_\Gamma$ over $\nu'$, in
-bijection with $\Herb^{\hid(\Gamma)}$ by Proposition~\ref{prop:hidden}(2).
+(4) By~(3), $\varepsilon_\Gamma(\theta_\Gamma\nu)$ is the restriction of
+$\nu$ to $\Par_{\res}(\Gamma)$, since a ground substitution of
+$\res(\Gamma)$ is determined by the instance that it gives. As $\mu_h$ maps
+$\Par_{\res}(\Gamma)$ onto $\Par_{\res}(\Gamma')$ and is the renaming of
+$\res(h)$ there (Proposition~\ref{prop:hidden}(4)), restriction is natural,
+and $\varepsilon$ is a natural transformation. The grounding of the
+programme $\Int_{B,R}(X)$ is the groupoid of elements of $\Gr \circ \res$,
+and through the isomorphism of Proposition~\ref{prop:hidden}(5),
+$\int\varepsilon$ is the functor $(\Gamma, \nu) \mapsto (\Gamma,
+\nu|_{\Par_{\res}(\Gamma)})$, $h \mapsto h$, which deletes the new positions:
+it lies over $\Rcat$ and keeps weights and degrees. A morphism $h \colon
+(\Gamma, \nu|_{\Par_{\res}(\Gamma)}) \to (\Gamma', \nu'')$ lifts at
+$(\Gamma, \nu)$ only to $h \colon (\Gamma, \nu) \to (\Gamma', \nu \circ
+\mu_h^{-1})$, which lies over it: so $\int\varepsilon$ is a discrete
+fibration, and its fibre over $(\Gamma, \nu')$ is the set of the extensions
+of $\nu'$ to $\Par(\Gamma)$, in bijection with $\Herb^{\hid(\Gamma)}$.
 
-If no object has a hidden parameter, every $\varepsilon_\Gamma$ is a
-bijection, and $\int\varepsilon$ is bijective on objects and, by
-naturality, on morphisms. If $\hid(\Gamma) \geq 1$, the fibre over some
-$(\Gamma, \nu')$ has two objects $a \neq a'$, since $\Herb$ is infinite,
-and the identity of $(\Gamma, \nu')$ lifts from $a$ only to $a$: so no
-morphism $a \to a'$ lies over it, and $\int\varepsilon$ is not full. Let
-$X$ be finite in each degree. Then so is $\Int_{B,R}(X)$
-(Lemma~\ref{lem:valuation}(3)), and for a ground labelled configuration
-$K$ and $n \geq 1$, $\Int_{B,R}(X)^\gr$ has finitely many classes of
-degree $n$ whose lists represent $K$: over each of the finitely many
-classes of degree $n$, they are orbits in the finite set of the ground
-substitutions $\nu'$ with $\res(\Gamma)[\nu']$ representing $K$. Let
+If no object has a hidden parameter, $\int\varepsilon$ is an isomorphism.
+If $\hid(\Gamma) \geq 1$, the fibre over some $(\Gamma, \nu')$ has two
+objects $a \neq a'$, since $\Herb$ is infinite, and the identity of
+$(\Gamma, \nu')$ lifts from $a$ only to $a$: so no morphism $a \to a'$ lies
+over it, and $\int\varepsilon$ is not full. Let $X$ be finite in each
+degree. Then so is $\Int_{B,R}(X)$ (Lemma~\ref{lem:valuation}(3)). Let
 $\hid(\Gamma) \geq 1$, $\nu'$ a ground substitution of $\res(\Gamma)$, $K$
-the configuration of $\res(\Gamma)[\nu']$ and $n := n(\Gamma)$. The fibre
-over $(\Gamma, \nu')$ is infinite, its objects have residuals that
-represent $K$, and each class of $\int\Sol$ meets it in a part of an
-orbit of the finite group $\Aut\Gamma$; so $\Int_{B,R}(X^\gr)$ has
-infinitely many
-classes of degree $n$ whose residuals represent $K$. An equivalence over
-$\Rcat$ that keeps degrees would induce a bijection between these sets of
-classes.
+the configuration of $\res(\Gamma)[\nu']$ and $n := n(\Gamma)$. Over each
+of the finitely many classes $\Gamma_1$ of degree $n$, the classes of
+$\Int_{B,R}(X)^\gr$ whose lists represent $K$ are the orbits of the finite
+group $\Aut\Gamma_1$ on the finite set $S_1$ of the $\nu_1 \in
+\Gr(\res(\Gamma_1))$ with $\res(\Gamma_1)[\nu_1]$ representing $K$, and, by
+Proposition~\ref{prop:hidden}(5), those of $\Int_{B,R}(X^\gr)$ whose
+residuals represent $K$ are its orbits on the extensions of the elements of
+$S_1$ to $\Par(\Gamma_1)$. For $\Gamma_1 = \Gamma$ these are infinitely
+many, so the first classes are finitely many and the second infinitely
+many. An equivalence over $\Rcat$ that keeps degrees would induce a
+bijection between these sets of classes.
 
 The last sentence of the theorem holds because, when $R$ is the set of
 all literals, the grounding of $X$ with ground labels has the accepted
@@ -379,30 +387,25 @@ of~(4) holds as it stands.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:grounding-counts}]
-(1) Fix a ground labelled configuration $K$, and let $\mathcal{A}_K$ be the
-full subgroupoid of $\int\Sol \cong \Int_B(X^\gr)$ on the objects
-$(\Gamma, \sigma)$ for which $\res(\Gamma^\sigma)$ represents $K$; it is a
-union of classes, since isomorphic interactions have residuals that are
-variants. The functor $\pi \colon \mathcal{A}_K \to \Int_B(X)$ that
-forgets $\sigma$ lifts every morphism: $h \colon \Gamma \to \Gamma'$ lifts
-to $h \colon (\Gamma, \sigma) \to (\Gamma', \Sol(h)(\sigma))$. The objects
-of $\mathcal{A}_K$ have finitely many automorphisms, as $\Stab(\sigma)
-\leq \Aut\Gamma$. By~\compI's Lemma ``Fibred cardinality'', in its
-weighted form with coefficients in $[0, \infty]$, the weighted
-cardinality of $\mathcal{A}_K$, which is the coefficient of $K$ in
-$\mu((X^\gr)_B)$, is the sum over the classes of $\Int_B(X)$ of
-$\lvert\pi^{-1}(\Gamma)\rvert_w / \lvert\Aut\Gamma\rvert$. The fibre
-$\pi^{-1}(\Gamma)$ has only identities, and its objects are the
-$(\Gamma, \sigma)$ with $\res(\Gamma^\sigma)$ representing $K$, each of
-weight $w(\Gamma)$ and degree $n(\Gamma)$. By
-Theorem~\ref{thm:grounding}(3) and Proposition~\ref{prop:hidden}(2), they
-are $\lvert\Herb\rvert^{\hid(\Gamma)}$ times as many as the ground
-substitutions $\nu'$ of $\res(\Gamma)$ with $\res(\Gamma)[\nu']$
-representing $K$, whose number is the coefficient of $K$ in
-$\res(\Gamma)^\gr$. This gives the formula. The term of the class of
-$\Gamma$ in $\mu(X_B)$ is $w(\Gamma) z^{n(\Gamma)} \res(\Gamma) /
-\lvert\Aut\Gamma\rvert$ (Theorem~\ref{thm:correspondence}), and its
-grounding replaces $\res(\Gamma)$ by $\res(\Gamma)^\gr$.
+(1) Let $Y := X^+_{B,\Req(X)}$ (Proposition~\ref{prop:hidden}(5)), whose
+grounding is isomorphic to $\Int_B(X^\gr)$, keeping weights and degrees, by
+an isomorphism that deletes the new positions. The argument for
+$\mu(Y^\gr) = \mu(Y)^\gr$ after Definition~\ref{def:grounding}, \compI's
+Lemma ``Fibred cardinality'' for the functor $Y^\gr \to Y$, applies to
+the lists cut to their old positions, which every morphism carries onto
+old positions; the cut is made object by object, since a variant may
+exchange a new position with an old one whose label is a variable. So the
+classes of $Y^\gr$ over the class of $\Gamma$ contribute $w(\Gamma)
+z^{n(\Gamma)} / \lvert\Aut\Gamma\rvert$ times the sum of the
+configurations of the lists $\res(\Gamma)[\nu]$ over the maps
+$\nu \colon \Par(\Gamma) \to \Herb$. Each ground substitution of
+$\res(\Gamma)$ has $\lvert\Herb\rvert^{\hid(\Gamma)}$ extensions to
+$\Par(\Gamma)$, so this sum is
+$\lvert\Herb\rvert^{\hid(\Gamma)} \res(\Gamma)^\gr$. This gives the
+formula. The term of the class of $\Gamma$ in $\mu(X_B)$ is $w(\Gamma)
+z^{n(\Gamma)} \res(\Gamma) / \lvert\Aut\Gamma\rvert$
+(Theorem~\ref{thm:correspondence}), and its grounding replaces
+$\res(\Gamma)$ by $\res(\Gamma)^\gr$.
 (2) If $\hid(\Gamma) = 0$ or $w(\Gamma) = 0$, the two terms are equal.
 Otherwise let $K$ be the configuration of a ground instance of
 $\res(\Gamma)$: its coefficient in $\res(\Gamma)^\gr$ is at least $1$, and
@@ -721,37 +724,31 @@ of the action of $\Aut\delta_\kappa$ on $\res\delta_\kappa$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{coefficients:ground-cycle-index}]
-By Theorem~\ref{thm:grounding}(1), over $U$
-(Proposition~\ref{coefficients:finite-universe}(1)), $\Int_{B,R}(X^{\gr,U})$
-is isomorphic over $\Rcat$ to $\int \Sol_U$, which lies over $\Rcat$ by
-$(\Gamma, \sigma) \mapsto \res(\Gamma)[\varepsilon_\Gamma(\sigma)]$ and $h
-\mapsto \res(h)$, keeping degrees; both are finite in each degree, by
-Proposition~\ref{coefficients:finite-universe}(3). By
-Lemma~\ref{lem:twisted-valuation}(3) it suffices to compute $Z(\int
-\Sol_U)$. Its classes over the class of $\Gamma$ are the orbits of
-$\Aut\Gamma$ on $\Sol_U(\Gamma)$, with the stabilisers as automorphism
-groups, and by the naturality of $\varepsilon$ an element $k \in
-\Aut\Gamma$ transports the term of $h \in \Stab(\sigma)$ to that of $k h
-k^{-1} \in \Stab(\Sol_U(k)\sigma)$. By the orbit--stabiliser theorem,
+By Proposition~\ref{prop:hidden}(5) over $U$
+(Proposition~\ref{coefficients:finite-universe}(1)), the objects and
+morphisms of $\Int_{B,R}(X^{\gr,U})$ are those of $(X^+_{B,R})^{\gr,U}$,
+with the lists $\res(\Gamma)[\nu]$ for $\nu \in U^{\Par(\Gamma)}$ and the
+bijections $\res(h)$; it is finite in each degree
+(Proposition~\ref{coefficients:finite-universe}(3)). Its classes over the
+class of $\Gamma$ are the orbits of $\Aut\Gamma$ on $U^{\Par(\Gamma)}$,
+acting by $\nu \mapsto \nu \circ \mu_h^{-1}$, with the stabilisers as
+automorphism groups (as shown after Definition~\ref{def:grounding}), and
+$k \in \Aut\Gamma$ transports the term $[\res(\Gamma)[\nu]; \res(h)]$ of $h
+\in \Stab(\nu)$ to that of $k h k^{-1} \in \Stab(\nu \circ \mu_k^{-1})$.
+By the orbit--stabiliser theorem, as in the proof of
+Lemma~\ref{lem:twisted-valuation}(2),
 \begin{leftdisplay}
-Z\Bigl(\int \Sol_U\Bigr) = \sum_{[\Gamma]}
+Z\bigl(\Int_{B,R}(X^{\gr,U})\bigr) = \sum_{[\Gamma]}
   \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert} \sum_{h \in \Aut\Gamma}
-  \sum_{\sigma} \bigl[\res(\Gamma)[\varepsilon_\Gamma(\sigma)];
-  \res(h)\bigr],
+  \sum_{\nu} \bigl[\res(\Gamma)[\nu]; \res(h)\bigr],
 \end{leftdisplay}
-over the $\sigma \in \Sol_U(\Gamma)$ with $\Sol_U(h)(\sigma) = \sigma$.
-Let $\theta$ be a principal unifier of $E(\Gamma)$ and $Y := \Par(\Gamma)
-\setminus \Par_{\res}(\Gamma)$. By Proposition~\ref{prop:hidden}(1), (2)
-and~(4), with $\Gamma' = \Gamma$ and $\theta' = \theta$, the map $\theta\nu
-\mapsto (\nu|_Y, \nu|_{\Par_{\res}(\Gamma)})$ is a bijection from
-$\Sol_U(\Gamma)$ onto $U^Y \times \Gr_U(\res\Gamma)$, under which
-$\varepsilon_\Gamma$ is the second projection and $\Sol_U(h)$ is $(a, \nu')
-\mapsto (a \circ \mu_h^{-1}, \nu' \circ \mu_h^{-1})$; on the second factor
-this is $\Gr_U(\res(h))$, since $\mu_h$ is the renaming of $\res(h)$ on
-$\Par_{\res}(\Gamma)$. So $\sigma$ is fixed by $h$ exactly when $a$ is
-constant on the cycles of $\mu_h$ on $Y$, which leaves $q^{c(h)}$ choices,
-and $\nu'$ is fixed by $\Gr_U(\res(h))$. The inner sum is therefore
-$q^{c(h)} [\res\Gamma; h]^{\gr,U}$.
+over the $\nu \in U^{\Par(\Gamma)}$ with $\nu \circ \mu_h^{-1} = \nu$. Write
+$\nu = (\nu', a)$, with $\nu'$ its restriction to $\Par_{\res}(\Gamma)$ and
+$a$ that to the hidden parameters. Then $h$ fixes $\nu$ exactly when
+$\Gr_U(\res(h))$ fixes $\nu'$ and $a$ is constant on the cycles of $\mu_h$
+on the hidden parameters, which leaves $q^{c(h)}$ choices of $a$; and the
+term depends only on $\nu'$. The inner sum is therefore $q^{c(h)}
+[\res\Gamma; h]^{\gr,U}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:ground-cycle-index}]
@@ -824,35 +821,14 @@ $q^{\sum_v \hid(\delta_v)} / \lvert\Aut\Delta\rvert$. If no $\delta_v$
 has a hidden parameter, the fibre has one element. Otherwise the $q \geq 2$ constant maps lie in distinct orbits,
 since permuting the coordinates keeps a constant map.
 
-(3) The values of the list of $\delta$ in $X_A^+$ are those of
-$\res(\delta)$, with the variables $\Par_{\res}(\delta)$, and the hidden
-parameters of $\delta$; so their variables are $\Par(\delta)$. The map
-$p^+(h)$ is a morphism of $\Rcat$: on the old positions it is $\res(h)$,
-which renames by $\mu_h$ (Proposition~\ref{prop:hidden}(4)); on the new
-positions it carries the value $y$ to the value $\mu_h(y)$ at its image,
-with the same label $x_0$; so it renames all values by the one bijection
-$\mu_h$, and it is a functor since $\mu_{h'h} = \mu_{h'}\mu_h$. The new
-value $y$ is an instance of the label $x_0$, and the label $x_0$, a term,
-is complementary to nothing, so $\Req(\{x_0\})$ is empty and $X_A^+$, with
-the requirement $\Req(X)$, is a programme. An object of $(X_A^+)^\gr$ is a pair
-$(\delta, \nu)$ with $\nu \colon \Par(\delta) \to \Herb$, and a morphism
-$h \colon (\delta, \nu) \to (\delta', \nu')$ is an isomorphism $h$ with
-$\nu \circ \mu_h^{-1} = \nu'$. By Proposition~\ref{prop:hidden}(1)
-and~(4), $(\delta, \nu) \mapsto (\delta, \theta_\delta \nu)$ and $h \mapsto
-h$ is an isomorphism onto $\int \Sol$, for the chosen principal unifiers
-$\theta_\delta$; composed with that of Theorem~\ref{thm:grounding}(1), it
-is an isomorphism $(X_A^+)^\gr \cong (X^\gr)_A$ that keeps weights and
-degrees. The list of $(\delta, \nu)$ is $\res(\delta)[\nu]$ followed by the
-new positions with the values $\nu(y)$, while that of its image is
-$\res(\delta)[\nu|_{\Par_{\res}(\delta)}]$
-(Theorem~\ref{thm:grounding}(3)), and the bijections of positions agree on
-the old positions. On $B$, a new position is never linked, as its label is
-complementary to nothing, nor required; so an interaction over
-$(X_A^+)^\gr$ and its image, with the same instances and links, have the
-same equations, the same required occurrences on $B$, since the old
-positions keep their labels and the new ones are labelled by a term, and
-the same isomorphisms.
-The induced functor is therefore an isomorphism of the executions on $B$
-that keeps weights and degrees, and the residuals differ by the new
-positions, which stay unlinked.
+(3) The isomorphism $(X_A^+)^\gr \cong (X^\gr)_A$ is
+Proposition~\ref{prop:hidden}(5) for $A$ and $\Req(X)$. On $B$, a new
+position is never linked, as its label is complementary to nothing, nor
+required; so an interaction over $(X_A^+)^\gr$ and its image, with the same
+instances and links, have the same equations, the same required occurrences
+on $B$, since the old positions keep their labels and the new ones are
+labelled by a term, and the same isomorphisms. The induced functor is
+therefore an isomorphism of the executions on $B$ that keeps weights and
+degrees, and the residuals differ by the new positions, which stay
+unlinked.
 \end{proof}

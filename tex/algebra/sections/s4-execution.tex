@@ -97,10 +97,21 @@ correspondence theorem below says that nothing else changes.
 Each of the four steps of the formula is one operation of the algebra.
 
 \begin{definition}[Expectation and execution]\label{def:execution}
-For a set of symbols $B$ and a requirement set $R$, the \emph{expectation}
-on $\series{\Lam}$ is
+Let $\Confs$ be a linear contraction system. A \emph{selection}
+$\sel = (\selm, \selq)$ is a choice of marks $\selm$ on the complementary
+pairs and of a set $\selq$ of \emph{required} types
+(Definition~\ref{def:contraction}). Its \emph{expectation} and its
+\emph{execution} are
 \begin{leftdisplay}
-\E_{B,R}[F] := \cp_{B,R} \, e^{\D_B} F,
+\E_\sel := \cp_\selq \, e^{\D_\selm}, \qquad
+S_\sel := \log \E_\sel\bigl[e^S\bigr],
+\end{leftdisplay}
+on $\series{\Lam(\Confs)}$ and for $S \in z\series{\Lam(\Confs)}$. The
+selection $(B, R)$ of a set of symbols $B$ relative to a requirement set
+$R$ marks the complementary pairs on $B$ with $1$ and the others with $0$,
+and requires the types on $B$ that lie in $R$, so
+\begin{leftdisplay}
+\E_{B,R} := \E_{(B, R)} = \cp_{B,R} \, e^{\D_B},
 \end{leftdisplay}
 and $\E_B := \cp_B \, e^{\D_B}$ under completeness, on $\series{\Lam}$ and
 on $\series{\Alg}$. An \emph{algebraic programme} is a pair $(S, R)$ of a
@@ -135,41 +146,49 @@ expressions or fewer, and the grading by $z$ does that work, by the next
 proposition.
 
 \begin{proposition}[Expectation of a configuration]\label{prop:expectation}
-The expectation $\E_{B,R}$ is linear over $\field[\![z]\!]$, keeps the
-degree in $z$, satisfies $\E_{B,R}[1] = 1$, and for a labelled
-configuration $K$
+For a selection $\sel = (\selm, \selq)$ of a linear contraction system
+$\Confs$, the expectation $\E_\sel$ is linear over $\field[\![z]\!]$, keeps
+the degree in $z$ and satisfies $\E_\sel[1] = 1$, so $S_\sel$ is a series of
+positive degree with its coefficients in the image of $\cp_\selq$. Under
+\textup{(C1)}, for a configuration $C$,
+\begin{leftdisplay}
+e^{\D_\selm} [C] = \sum_N \selm(N) \, \val(C, N), \qquad
+\E_\sel [C] = \sum_{N'} \selm(N') \, \val(C, N'),
+\end{leftdisplay}
+over the matchings $N$ of $C$, and those $N'$ that contain every position
+with its type in $\selq$, with $\selm(N)$ the product of the marks of the
+pairs; under \textup{(C4)}, $\val(C, N) = [\ctr{C}{N}]$. So in stellar
+resolution, for a labelled configuration $K$,
 \begin{leftdisplay}
 \E_{B,R}[K] = \sum_M \ctr{K}{M},
 \end{leftdisplay}
 over the solvable matchings $M$ on $B$ that contain every occurrence of $K$
-required on $B$ relative to $R$. So $\E_{B,R}[e^S] \in 1 + z\series{\Lam}$
-for $S \in z\series{\Lam}$, and $S_B$ is a well-defined element of
-$z\series{\Img_{B,R}}$. Under completeness on $\Alg$, the sum runs over the
-\emph{complete} solvable matchings on $B$, those that contain every literal
-on $B$, and $S_B \in z\series{\Free{B}}$.
+required on $B$ relative to $R$, and $S_B \in z\series{\Img_{B,R}}$. Under
+completeness on $\Alg$, the sum runs over the \emph{complete} solvable
+matchings on $B$, those that contain every literal on $B$, and
+$S_B \in z\series{\Free{B}}$.
 \end{proposition}
 % status: partly Lean: under completeness on the unlabelled algebra,
 % Contraction.expectationMap_ofFamily, Contraction.coeff_expectation,
 % Contraction.expectation_map_mul, Contraction.expectation_one and
 % Contraction.isFreeSeries_hide, at main 5614c167; by hand: the labelled form
-% for every requirement set, proof in the paper; computed, check L1 of
-% Appendix app:checks
+% for every requirement set and the form for every selection, proof in the
+% paper; computed, check L1 of Appendix app:checks
 
 \begin{proof}
-The operator $\D_B$ is locally nilpotent and $\D_B 1 = 0$, so $e^{\D_B}$
-is defined on each configuration and fixes $1$; it acts coefficientwise,
-and so does $\cp_{B,R}$. This gives the linearity, the degree and
-$\E_{B,R}[1] = 1$. By Proposition~\ref{prop:matching}, $e^{\D_B} K$ is the
-sum of $\ctr{K}{M}$ over the solvable matchings $M$ on $B$. The positions
-of $\ctr{K}{M}$ are those of $K$ outside the pairs of $M$, with their
-labels, so it has no occurrence required on $B$ exactly when $M$ contains
-every required occurrence of $K$. So $\E_{B,R}[e^S]$ is $1$ plus a series
-of positive degree with coefficients in the subalgebra $\Img_{B,R}$
-(Proposition~\ref{prop:closure}(1)), and its logarithm is a series of
-positive degree with coefficients in $\Img_{B,R}$. Under completeness on
-$\Alg$ the required occurrences are the literals on $B$, and a substitution
-keeps literals and their symbols, so $\ctr{K}{M}$ is $B$-free exactly
-when $M$ contains every literal on $B$.
+Each contraction removes two positions, so $\D_\selm$ is locally nilpotent,
+and $\D_\selm 1 = \zs$; $e^{\D_\selm}$ fixes $1$ and acts coefficientwise,
+as $\cp_\selq$ does, and $\cp_\selq$ is an idempotent homomorphism, since
+the types of a product are those of its factors (the proof of
+Proposition~\ref{prop:closure}(1)). This gives the first sentence. The
+first identity is Proposition~\ref{prop:matching}; and by (C1), $\val(C, N)$
+has the types of $C$ outside $\bigcup N$, so $\cp_\selq$ keeps it exactly
+when $N$ contains every position with its type in $\selq$. In stellar
+resolution (C1)--(C4) hold, $\ctr{K}{M}$ is $\zs$ unless $M$ is solvable,
+and $(B, R)$ requires the occurrences required on $B$ relative to $R$. Under
+completeness on $\Alg$ the required occurrences are the literals on $B$, and
+a substitution keeps literals and their symbols, so $\ctr{K}{M}$ is $B$-free
+exactly when $M$ contains every literal on $B$.
 \end{proof}
 
 Requirement is read on labels, and contraction keeps them, so the
@@ -489,50 +508,48 @@ finitely many classes of each degree, and its \emph{series} is then
 A programme is such a groupoid over $\Rcat$, with degrees at least $1$,
 and this is its series.
 
-A \emph{selection} $\sel = (\selm, \selq)$ (\compI, Definition
-``Selections'') gives each pair of complementary types $\selm$
-\emph{marks} and \emph{requires} the types in $\selq$, and~\compI\
-(Definition ``The two groupoids of a selection'') attaches three groupoids
-over $\Rk$ to it: the groupoid $\Fam(X)$ of the finite families of objects
-of $X$, the empty family included, over the products of their
-configurations, with weights multiplied and degrees added; the groupoid
-$\Econf_\sel(Y)$ of the triples $(y, N, c)$ of an object $y$, a solvable
-matching $N$ of $C_y$ that is \emph{complete}, every position whose type is
-in $\selq$ lying in a pair of $N$, and marks
-$c(\lambda) \in \{1, \dots, \selm(\lambda)\}$ on its pairs, over the
-residual $C_y/N$; and the \emph{execution} $\Int_\sel(X)$, the full
-subgroupoid of $\Econf_\sel(\Fam(X))$ on the families that are nonempty and
-connected by their matchings. The \emph{expectation} of $\sel$ is the
-$\field[\![z]\!]$-linear map of $\series{\Lam(\Confs)}$, applied
-coefficientwise, that sums over these matchings:
+A selection of~\compI\ (Definition ``Selections'') is a selection
+$\sel = (\selm, \selq)$ of Definition~\ref{def:execution} with its marks in
+$\mathbb{N}$: a linked pair $\lambda$ carries one of the marks
+$1, \dots, \selm(\lambda)$. \compI\ (Definition ``The two groupoids of a
+selection'') attaches three groupoids over $\Rk$ to it: the groupoid
+$\Fam(X)$ of the finite families of objects of $X$, the empty family
+included, over the products of their configurations, with weights
+multiplied and degrees added; the groupoid $\Econf_\sel(Y)$ of the triples
+$(y, N, c)$ of an object $y$, a solvable matching $N$ of $C_y$ that is
+\emph{complete}, every position whose type is in $\selq$ lying in a pair of
+$N$, and marks $c(\lambda) \in \{1, \dots, \selm(\lambda)\}$ on its pairs,
+over the residual $C_y/N$; and the \emph{execution} $\Int_\sel(X)$, the
+full subgroupoid of $\Econf_\sel(\Fam(X))$ on the families that are
+nonempty and connected by their matchings. Under (C1) and (C4), the
+expectation sums over the objects of $\Econf_\sel$ above a configuration,
 \begin{leftdisplay}
-\E_\sel[C] := \sum_{(N, c)} C/N,
+\E_\sel[C] = \sum_{(N, c)} C/N,
 \end{leftdisplay}
-over the solvable matchings $N$ of $C$ that are complete for $\selq$, and
-their marks $c$. Under (C2) it is well defined on classes, since a
-bijection of positions carries the solvable matchings of $C$ and their
-residuals to those of its image. In stellar resolution, the selection
-$(B, R)$ of a set of symbols $B$ relative to a requirement set $R$ gives one
-mark to each pair admissible on $B$, and requires the literals on $B$ that
-lie in $R$. So, by Proposition~\ref{prop:expectation} and~\compI's Lemma
-``The stellar reading'', which also keeps residuals, weights and degrees,
+over the solvable matchings $N$ of $C$ that are complete for $\selq$ and
+their marks $c$, by Proposition~\ref{prop:expectation}: $C/N$ is $\zs$
+unless $N$ is solvable, and $N$ has $\selm(N)$ markings. In stellar
+resolution, $(B, R)$ is the selection of $B$ relative to $R$ of~\compI;
+so, by Definition~\ref{def:execution} and~\compI's Lemma ``The stellar
+reading'', which also keeps residuals, weights and degrees,
 \begin{leftdisplay}
 \E_{(B, R)} = \E_{B,R}, \qquad
 \Int_{(B, R)}(X) = \Int_{B,R}(X).
 \end{leftdisplay}
 
 \begin{lemma}[Valuation]\label{lem:valuation}
-Let $\sel = (\selm, \selq)$ be a selection of a contraction system
-$\Confs$ that satisfies \textup{(C2)}, and $X$ a groupoid over $\Rk$ with
-degrees at least $1$, finite in each degree.
+Let $\sel = (\selm, \selq)$ be a selection with marks in $\mathbb{N}$ of a
+contraction system $\Confs$ that satisfies \textup{(C2)}, and $X$ a
+groupoid over $\Rk$ with degrees at least $1$, finite in each degree.
 \begin{enumerate}
 \item \emph{Copies.} $\Fam(X)$ is finite in each degree, and
   $\mu(\Fam(X)) = e^{\mu(X)}$.
 \item \emph{Matchings.} If a groupoid $Y$ over $\Rk$ is finite in each
-  degree, so is $\Econf_\sel(Y)$, and
-  $\mu(\Econf_\sel(Y)) = \E_\sel[\mu(Y)]$.
+  degree, so is $\Econf_\sel(Y)$; if $\Confs$ also satisfies \textup{(C1)}
+  and \textup{(C4)}, then $\mu(\Econf_\sel(Y)) = \E_\sel[\mu(Y)]$.
 \item \emph{Execution.} $\Int_\sel(X)$ is finite in each degree. If
-  $\Confs$ also satisfies \textup{(C3)} and \textup{(C4)}, then
+  $\Confs$ also satisfies \textup{(C1)}, \textup{(C3)} and \textup{(C4)},
+  then
   \begin{leftdisplay}
   \mu\bigl(\Int_\sel(X)\bigr) = \log \E_\sel\bigl[e^{\mu(X)}\bigr].
   \end{leftdisplay}
@@ -556,21 +573,24 @@ degrees at least $1$, finite in each degree.
 
 Items (1) and (4) use no axiom of contraction; (C2), which makes the
 residual a functor and $\E_\sel$ well defined on classes, serves (2), (3)
-and (5). Items (1), (2) and (5) are orbit counts, instances of~\compI's
-Lemma ``Fibred cardinality''. In (1), a family with $m_\kappa$ members in each
-class $\kappa$ of $X$ has as automorphisms the permutations of the members
-of each class with an automorphism at each member: the group
-$\prod_\kappa \Aut(x_\kappa) \wr \mathfrak{S}_{m_\kappa}$, whose orders
-turn the sum over families into the exponential. In (2), the classes over
-an object $y$ are the orbits of $\Aut(y)$ on the complete solvable marked
-matchings of $C_y$, and in (5) the classes over $\Gamma$ are the orbits of
-$\Aut\Gamma$ on the markings of its links. These proofs, and that of (4),
-are in Appendix~\ref{app:proofs-execution}. Item (3) is the heart.
+and (5). Items (1), (2) and (5) are instances of \compI's Lemma
+``Fibred cardinality'' with values in place of weights, for the functors
+that send a family to its set of members $V$, with the fibre $X^V$ of
+series $\mu(X)^{\lvert V \rvert}$ over a set with $\lvert V \rvert!$
+automorphisms, and that forget the matching or the marks. The proof of
+that lemma uses the weights only through their constancy on classes and
+the regrouping of sums. So, every object having finitely many
+automorphisms, it holds for values in a vector space over $\field$ when
+only finitely many classes have a nonzero value, or only finitely many in
+each degree, and for values $v(a)$ in a Banach space when
+$\sum_{[a]} \lVert v(a) \rVert / \lvert \Aut a \rvert$ is finite, since
+absolutely convergent sums can be regrouped. The proofs of (1), (2), (4)
+and (5) are in Appendix~\ref{app:proofs-execution}. Item (3) is the heart.
 
 \begin{proof}[Proof of \textup{(3)}]
 $\Int_\sel(X)$ is a full subgroupoid of $\Econf_\sel(\Fam(X))$, closed
 under isomorphism, which is finite in each degree by (1) and (2); and its
-objects, having instances, have degrees at least $1$. Under (C2)--(C4),
+objects, having instances, have degrees at least $1$. Under (C1)--(C4),
 \begin{leftdisplay}
 e^{\mu(\Int_\sel(X))} &= \mu\bigl(\Fam(\Int_\sel(X))\bigr)
   = \mu\bigl(\Econf_\sel(\Fam(X))\bigr)\\
@@ -585,10 +605,11 @@ logarithm as its inverse, so taking logarithms gives the formula.
 Each item reads one step of the formula: (1) is the exponential, (2) the
 expectation, and the logarithm is~\compI's Theorem ``Families'': a complete
 solvable matching of a family falls apart, in one way up to isomorphism,
-into connected ones. That theorem is where locality (C3) is used. Axiom
-(C1) is not: $\E_\sel$ is defined by matchings, and (C1) enters when it is
-computed by the contraction operator, through the matching identity
-(Proposition~\ref{prop:matching}).
+into connected ones. That theorem is where locality (C3) is used, with
+staging (C4). Axioms (C1) and (C4) also enter through (2), where the
+contraction operator computes the sum over matchings; without (C1), the
+same proof gives (3) with $\E_\sel[C]$ replaced by that sum,
+$\sum_{(N, c)} C/N$.
 
 Counting classes, rather than weighting them, is also a cardinality. The
 \emph{inertia groupoid} $\Lambda Y$ of a groupoid $Y$ has as objects the
@@ -646,12 +667,12 @@ $X_B$ has the requirement of $X$.
 \end{proof}
 
 The theorem needs no condition relating the labels to $R$: requirement is
-read on labels, and contraction keeps them. The other route to it is
-Theorem~\ref{thm:contraction-correspondence} for the configuration algebra,
-where (C4) makes the value of each class its residual, and the orbit count
-of Lemma~\ref{lem:valuation}(2) brings in the groups and the weights. A
-first consequence is that the series of an execution depends on a
-programme only through its series and its requirement.
+read on labels, and contraction keeps them. It is also the case
+$(B, R)$ of Theorem~\ref{thm:contraction-correspondence}, which holds for
+every selection; for marks in $\mathbb{N}$, under (C4) and (U), its sum is
+$\mu(\Int_\sel(X))$, by Lemma~\ref{lem:valuation}(5). A first
+consequence is that the series of an execution depends on a programme only
+through its series and its requirement.
 
 \begin{corollary}[Presentation invariance]\label{cor:presentation}
 Let $X$ and $Y$ be programmes finite in each degree with
@@ -850,28 +871,25 @@ $\{(v, \beta_{j_v}^{-1}(r)), (v', \beta_{j_{v'}}^{-1}(r'))\}$. The values at
 corresponding occurrences are variants, with the same labels, so the
 equations are the same up to a renaming of variables: $\Gamma$ is accepted
 on $B$ relative to $R$ exactly when $\Phi(\Gamma)$ is, with the same
-residual configuration. For an accepted $\Gamma'$ over $X'$, with indices
-$k_v$, the \emph{lifts} $\Gamma$ with $\Phi(\Gamma) = \Gamma'$ are the
-choices $(j_v)_v \in Y := \prod_v \phi^{-1}(k_v)$. An isomorphism between
-two lifts is a bijection of instances with identities at the instances,
-and it carries links to links exactly when it is an automorphism of
-$\Gamma'$; and an interaction whose image is isomorphic to $\Gamma'$ is
-isomorphic to a lift. So the classes over $[\Gamma']$ are the orbits of
-$G := \Aut\Gamma'$ on $Y$, with the stabilisers as automorphism groups.
-For a function $f$ on $Y$, constant on orbits and absolutely summable,
-$\sum_{\text{orbits}} f / \lvert \mathrm{Stab} \rvert =
-\lvert G \rvert^{-1} \sum_{y \in Y} f(y)$; with $f(y) := w(y)$ this gives
+residual configuration. With the same bijections of instances, $\Phi$ is a
+functor $\Int_{B,R}(X) \to \Int_{B,R}(X')$, and it lifts every isomorphism
+of $\Phi(\Gamma)$, moving the instances by $\psi$, to the isomorphism of
+$\Gamma$ that moves them by $\psi$ onto the interaction with the index
+$j_v$ at $\psi(v)$. Its fibre over an accepted $\Gamma'$ with the indices
+$k_v$ is the set $\prod_v \phi^{-1}(k_v)$ of the \emph{lifts}, with
+identities only. \compI's Lemma ``Fibred cardinality'' with the values
+$\lvert w(\Gamma) \rvert$ in $[0, \infty]$, and as extended after
+Lemma~\ref{lem:valuation} with the values $w(\Gamma) \, \res(\Gamma)$ in
+$\ell^1(\Lam)$, or $w(\Gamma) \, x^{n(\Gamma)} \res(\Gamma)$ when the
+degrees agree, which meet its condition by the hypothesis on $A$, gives
+over the class of $\Gamma'$ the sums
 \begin{leftdisplay}
-\sum_{[\Gamma] \text{ over } [\Gamma']}
-  \frac{w(\Gamma)}{\lvert\Aut\Gamma\rvert}
-  = \frac{1}{\lvert G \rvert} \prod_v \sum_{j \in \phi^{-1}(k_v)} w_j
-  = \frac{w'(\Gamma')}{\lvert\Aut\Gamma'\rvert},
+\frac{1}{\lvert\Aut\Gamma'\rvert} \prod_v \sum_{j \in \phi^{-1}(k_v)} w_j
+  = \frac{w'(\Gamma')}{\lvert\Aut\Gamma'\rvert}, \qquad
+\frac{1}{\lvert\Aut\Gamma'\rvert} \prod_v \sum_{j \in \phi^{-1}(k_v)}
+  \lvert w_j \rvert \geq \frac{\lvert w'(\Gamma') \rvert}{\lvert\Aut\Gamma'\rvert};
 \end{leftdisplay}
-and with $f(y) := \lvert w(y) \rvert$ a sum at least
-$\lvert w'(\Gamma') \rvert / \lvert\Aut\Gamma'\rvert$. Every class over $X$
-lies over one class over $X'$; summing over the classes $[\Gamma']$, at
-$1$ or, when the degrees agree, at $x$, gives the inequality, and
-regrouping the absolutely convergent sum of the number gives the equality.
+summing over the classes $[\Gamma']$ gives the inequality and the equality.
 \end{proof}
 
 The absolute class sum cannot be dropped: summed in two orders, the same
@@ -939,6 +957,11 @@ for $S \in z\series{\Lam}$, and hence of its logarithm, is a polynomial
 in the $\tau_f$ with coefficients in $\Lam$, whose value at a vector with
 values in $\field$ is the coefficient there; so the flow below can be read
 both ways, and the two readings agree.
+
+In the terms of Definition~\ref{def:execution}, $\D_\tau$ is the
+contraction operator of the marks $\tau_f$ on the pairs on $f$, so the
+flow below is execution along the selection $(\tau, \emptyset)$, which
+requires nothing: $\Flow_\tau(S) = S_{(\tau, \emptyset)}$.
 
 \begin{theorem}[Contraction flow]\label{thm:flow}
 For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
@@ -1195,14 +1218,21 @@ those complete on $B$ relative to a requirement set $R$.
 % status: by hand, proof in the paper; computed under completeness, for the
 % value at 1 only, checks C3 and C6 of Appendix app:checks
 
-For an integer $\tau \geq 1$, the selection
-$\sel_\tau := (\tau 1_B, \emptyset)$ gives each pair admissible on $B$
-the $\tau$ marks $1, \dots, \tau$ and requires nothing (\compI,
-Definition ``Multiplicities''), and its expectation is $e^{\tau \D_B}$, by
-Proposition~\ref{prop:matching}. So Lemma~\ref{lem:valuation}(3) and~(5)
-give the identity at every integer $\tau \geq 1$, and in each degree both
-sides are polynomials in $\tau$. The proof is in
-Appendix~\ref{app:proofs-execution}.
+\begin{proof}
+The marks $\tau$ on the pairs on $B$ and $0$ on the others form the
+selection $\sel_\tau := (\tau 1_B, \emptyset)$, with
+$\D_{\tau 1_B} = \tau \D_B$, so $\Flow_\tau(\mu(X)) =
+\log \E_{\sel_\tau}[e^{\mu(X)}]$. Stellar resolution satisfies
+(C1)--(C4) and (U), and $\bar\sel_\tau = (B, \emptyset)$, so
+Theorem~\ref{thm:contraction-correspondence} gives the sum over the classes
+of $\Int_{(B, \emptyset)}(X) = \Int_{B,\emptyset}(X)$ (\compI, Lemma ``The
+stellar reading''), each with the product $\tau^{\lvert M_\Gamma \rvert}$
+of the marks of its links. So $\Flow^{(k)}$ sums the classes with $k$
+links. An interaction that is not complete on $B$ relative to $R$ has an
+unlinked occurrence required on $B$ relative to $R$, which its residual
+keeps with its label, so $\cp_{B,R}$ removes its term; it keeps the terms
+of the others, whose residuals have no occurrence required on $B$.
+\end{proof}
 
 With integer parameters the flow is staged execution. For integers
 $\tau, \tau' \geq 0$, executing with $\tau$ marks and then with $\tau'$

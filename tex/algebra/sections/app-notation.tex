@@ -253,17 +253,23 @@ $r(\Gamma)$ & the plain residual $\Forget(\res(\Gamma))$ &
   Sec.~\ref{execution:programmes} \\
 $Y$; $y$; $\mu(Y)$ & a groupoid over $\Rk$, with degrees in $\mathbb{N}$;
   an object; its series & Sec.~\ref{execution:counts} \\
-$\sel = (\selm, \selq)$ & a selection: \emph{marks} $\selm$ for each pair
-  of types, and required types $\selq$ & from \compI,
+complementary pair; $\selm$; $\selm(P)$ & a set $\{\ell, \ell'\}$ of
+  complementary types, possibly equal; marks in $\field$ on the
+  complementary pairs; the mark of the complementary pair that a pair $P$
+  forms & Def.~\ref{def:contraction} \\
+$\D_\selm$; $\cp_\selq$ & the contraction operator of the marks $\selm$;
+  the projection that kills the configurations with a type in $\selq$ &
+  Def.~\ref{def:contraction} \\
+$\sel = (\selm, \selq)$; $\E_\sel$; $S_\sel$ & a selection: marks and
+  required types; its expectation $\cp_\selq \, e^{\D_\selm}$; its
+  execution $\log \E_\sel[e^S]$ & Def.~\ref{def:execution} \\
+$\Econf_\sel(Y)$; $c$ & for marks in $\mathbb{N}$, the triples of an object,
+  a complete solvable matching and marks; the marks & from \compI,
   Sec.~\ref{execution:counts} \\
-$\Econf_\sel(Y)$; $c$ & the triples of an object, a complete solvable
-  matching and marks; the marks & from \compI, Sec.~\ref{execution:counts}
-  \\
-$\Int_\sel(X)$; $\E_\sel$ & the execution of $\sel$; its expectation,
-  $\E_\sel[C] := \sum_{(N, c)} \ctr{C}{N}$ & from \compI,
-  Sec.~\ref{execution:counts} \\
-$\bar\sel$ & $(\bar\selm, \selq)$, with $\bar\selm := \min(\selm, 1)$ &
-  Lem.~\ref{lem:valuation} \\
+$\Int_\sel(X)$ & for marks in $\mathbb{N}$, the execution of $\sel$ & from
+  \compI, Sec.~\ref{execution:counts} \\
+$\bar\sel$ & $(\bar\selm, \selq)$, with $\bar\selm := 1$ where
+  $\selm \ne 0$ and $0$ elsewhere & Thm.~\ref{thm:contraction-correspondence} \\
 $\mathfrak{S}_m$; $\wr$ & the symmetric group; the wreath product &
   Sec.~\ref{execution:counts} \\
 $\Lambda Y$ & the inertia groupoid: objects with an automorphism &
@@ -296,8 +302,11 @@ covering, full & regimes: every edge of $\Graph_B[L]$ is forced; every
   vertex of it with an edge is in $R$ &
   Def.~\ref{def:graph} \\
 $\D_\Phi$; $\Dforced_B$, $\Dfree_B$ & the contraction along a set $\Phi$
-  of edges; along the forced and the free edges on $B$ &
-  Def.~\ref{def:multiplicity} \\
+  of complementary pairs; along the forced and the free complementary
+  pairs on $B$ & Def.~\ref{def:multiplicity} \\
+$\sel \cdot \sel'$; $\sel|_L$; $\sel_R(\tau, B)$ & the composite, first
+  $\sel$; the restriction to $L$; the selection of $\E_{(\tau,B),R}$ &
+  from \compI, Def.~\ref{def:multiplicity} \\
 $m$; $m_f$; $|m|$; $1_B$ & a multiplicity $\Sym \to
   \mathbb{N}$; its value at $f$; its support; the multiplicity of $B$ &
   from \compI, Def.~\ref{def:multiplicity} \\
