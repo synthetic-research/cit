@@ -56,7 +56,7 @@ How the library reads the paper. Its terms are the terms of [III]: binary trees 
 - `scanner_hidden_presentation_rank_lower_bound` (`contraction/Contraction/QuantitativeZeta/ScannerObservation:85`). Every finite flat point equivalent, at F_fin, F_GoI or F_1, to the executed scanner with finite positive weights, together with its broad flow, has rank at least 2^D. *Scope:* the rank counts the variable occurrences on the left; the other point may carry a scalar.
 - `scanner_hidden_rank_gap` (`contraction/Contraction/QuantitativeZeta/ScannerObservation:69`). The residual flows of the scanner have rank 2^D at F_fin, F_GoI and F_1 with no scalar, and rank 1 at F_1 with the scalar 1.
 - `split_scanner_weighted_unique` (`contraction/Contraction/QuantitativeZeta/ScannerTransport:550`). The execution of the split scanner has exactly one class.
-- `split_scanner_enriched_principal_values` (`contraction/Contraction/QuantitativeZeta/ScannerTransport:644`). Its residual is, up to renaming, the flow between the two templates of the scanner.
+- `split_scanner_programme_principal_values` (`contraction/Contraction/QuantitativeZeta/ScannerTransport:644`). Its residual is, up to renaming, the flow between the two templates of the scanner.
 - `template_linear`, `template_holes` (`TranscendentalSyntax/Execution/ResourceScannerPrincipal:60,55`). Each template is linear and has 2^D variables. *Scope of the six declarations above:* the foci F_[ ] and F_set are by hand.
 
 ## Section 5, Execution as an automaton

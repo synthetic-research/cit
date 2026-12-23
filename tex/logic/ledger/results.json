@@ -203,12 +203,12 @@
     {
      "name": "Contraction.AtOne.Series.execution_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Staging.lean",
-     "line": 256
+     "line": 267
     },
     {
      "name": "Contraction.AtOne.Series.execution_staging",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Staging.lean",
-     "line": 446
+     "line": 461
     },
     {
      "name": "Contraction.AtOne.Series.execution_independent",
@@ -619,52 +619,52 @@
     {
      "name": "Contraction.AtOne.Series.isScalar_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 175
+     "line": 177
     },
     {
      "name": "Contraction.AtOne.Series.IsScalar.add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 178
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.Series.add_eq_zero_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 184
+     "line": 186
     },
     {
      "name": "Contraction.AtOne.Series.emptyConfiguration_ne_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 202
+     "line": 204
     },
     {
      "name": "Contraction.AtOne.Series.add_infinity",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 215
+     "line": 217
     },
     {
      "name": "Contraction.AtOne.Series.execution_add_scalar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 229
+     "line": 231
     },
     {
      "name": "Contraction.AtOne.Series.compose_add_scalar_left",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 235
+     "line": 237
     },
     {
      "name": "Contraction.AtOne.Series.compose_add_scalar_right",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 241
+     "line": 243
     },
     {
      "name": "Contraction.AtOne.Series.execution_eq_literalFree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 249
+     "line": 251
     },
     {
      "name": "Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
-     "line": 312
+     "line": 314
     },
     {
      "name": "Contraction.Logic.ExecutionRules",
