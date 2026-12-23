@@ -67,7 +67,11 @@ the mix nets are those given by proofs with the mix rule
 cycles that use at most one premise of each par, which are the cycles of
 the switching graphs \cite[Def.~3.9, Prop.~3.10 and Thm.~4.2]{Retore1993}.
 So the question ``which series are proofs?'' asks which series are the
-series of proof nets. The wire $w$ is the series of the only linking of
+series of proof nets. A series is the series of at most one linking, as
+the clauses of the series of a linking are the wires of its pairs, each
+with the symbols of its two leaves; so different proof nets have different
+series, and the question is only which series they reach
+(Remark~\ref{rem:slack}). The wire $w$ is the series of the only linking of
 $\alpha^* \tm \alpha$, and Figure~\ref{fig:traps}(a) shows a linking that
 is not a mix net.
 
@@ -326,7 +330,7 @@ the switchings of formulas.
 % TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts;
 % the converse of (1), and (2) to (6), are not in Lean, at main c907da17;
 % and Lean, combinatorially, the facts (i) to (iii) on blocks and cycles of
-% the proof of (1), which the trap of Lemma 5.83 also uses,
+% the proof of (1), which the trap of Lemma 5.91 also uses,
 % TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles,
 % TranscendentalSyntax.ProofNets.CycleData.not_splits_par,
 % TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits,
@@ -338,6 +342,42 @@ Part~(1) is proved in Section~\ref{sec:linkings}, (2) below, (3) in
 Section~\ref{sec:slack-proofs}, (4) in Section~\ref{sec:closed-proofs} as
 a case of Theorem~\ref{thm:closed-wire}, and (5) and~(6) in
 Section~\ref{sec:finite-tests}.
+
+\paragraph{Cuts.}
+Proof nets compose by cut (Section~\ref{proofs:sec:cut}), and series
+by execution. Read in $\Prog$, a
+series on the interface of $\vdash \Gamma, C$ is a morphism from the dual
+of the interface of $\Gamma$ to the interface of $C$, and a series on that
+of $\vdash C^*, \Delta$ a morphism from the interface of $C$ to that of
+$\Delta$, once the $i$th leaves of $C$ and of $C^*$ share a symbol for
+each $i$; let $R_C$ be the set of these symbols. Composing the series of two proof nets eliminates
+their cut (Theorem~\ref{proofs:thm:cut-execution}), so where the uniform
+points are the series of proof nets, they compose.
+
+\begin{remark}[Cuts of uniform points]\label{proofs:rem:cut-uniform}
+At a focus that accepts $\emptyconf$, with \compat\ types, and at $\Fe$,
+with \intv\ types, let $f$ be a uniform point of $\vdash \Gamma, C$ and $g$
+one of $\vdash C^*, \Delta$. Then $f$ and $g$ are the series of unique
+proof nets, and their composite
+\begin{leftdisplay}
+g \circ f = (f + g)_{R_C}
+\end{leftdisplay}
+is the series of the proof net that cut elimination makes of their cut;
+so it is a uniform point of $\vdash \Gamma, \Delta$. At $\Ffin$, $\FGoI$
+and $\Fset$, with \tgt\ types, the same holds for the uniform points that
+are series of linkings, with mix nets in place of proof nets. The foci and
+kinds of Theorem~\ref{thm:later}(5) and~(6) characterise the proofs of
+some sequents only, and there other uniform points need not be series of
+linkings, such as $[\sy a_1^-(y), \sy a_2^+(y), \nil]$ at $\Fone$
+(Theorem~\ref{thm:plain-terms}) and $\zs$ on $\vdash D^*, D$
+(Theorem~\ref{thm:later}(2)).
+\end{remark}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{proofs:app-cut}: Theorem~\ref{thm:later}
+makes $f$ and $g$ the series of proof nets, or mix nets, their cut is
+again one, and so is the normal form of the cut, whose series is $g \circ
+f$; and Theorem~\ref{thm:later} again makes it a uniform point.
 
 \paragraph{The empty focus and the collapse.}
 Why is every series a uniform point of $D^* \tm D$ at $\Fe$? The answer
@@ -1259,6 +1299,397 @@ by transfer it suffices that $h \circ u$ passes $x$, and
 and $\lfree(h) = \frac12 \emptyconf$.
 
 % ===========================================================================
+\subsection{Cut and execution}\label{proofs:sec:cut}
+% ===========================================================================
+
+Proofs compose by cut, and series by execution. Does executing the series
+of two proof nets eliminate their cut? It does, and more: execution
+follows the alternating paths of pairs and cuts, a path gives a wire and a
+cycle gives $\infty \cdot \emptyconf$, and correctness only excludes the
+cycles.
+
+\paragraph{Linkings with cuts.}
+In a switching graph of a linking of a sequent, each par that joins
+formulas of the sequent keeps one premise edge, so these pars form trees
+that hang from one formula each: they close no cycle and join no two
+components, and we draw switching graphs without them. A cut between a
+formula $C$ and its dual is drawn as a tensor $C \tp C^*$ that is not a
+conclusion. Dualising keeps the order of the leaves, so the $i$th leaves of
+$C$ and of $C^*$ are an atom and its dual.
+
+\begin{definition}[Linkings with cuts]\label{proofs:def:cuts}
+A \emph{linking with cuts} $\nu$ of a sequent $\vdash \Gamma$ is a linking
+of $\vdash \Gamma, C_1 \tp C_1^*, \dots, C_m \tp C_m^*$, for some $m \ge 0$,
+in which the $m$ added tensors are marked as \emph{cuts}; the cut $C \tp
+C^*$ is also the cut $C^* \tp C$. Its switching graphs, and whether it is a
+proof net or a mix net, are those of this linking. The $i$th leaves of $C$
+and of $C^*$ form a \emph{cut pair}, and share one new symbol, with the
+sign $+$ at the atom and $-$ at the dual; the leaves of $\Gamma$ keep their
+symbols. The \emph{series} $\sigma_\nu$ of $\nu$ is the sum of the wires
+$[\sy a_i^+(y), \sy a_j^-(y)]$ of its pairs, with these symbols, and
+$S_\nu$ is the set of the symbols of its cut pairs. The \emph{execution} of
+$\nu$ is $(\sigma_\nu)_{S_\nu}$, a series on the interface of $\vdash
+\Gamma$.
+\end{definition}
+
+A linking is a linking with no cut, and its execution is its series. The
+\emph{cut} of a linking with cuts of $\vdash \Gamma, C$ and one of $\vdash
+C^*, \Delta$, with $\Gamma$ and $\Delta$ not both empty, is the linking
+with cuts of $\vdash \Gamma, \Delta$ made of both and of a cut between $C$
+and $C^*$. In its switching graphs the cut
+joins a switching graph of each, so the cut of two proof nets is a proof
+net, and the cut of two mix nets is a mix net. The cut pairs of the new cut
+carry the symbols of $R_C$, so the cut of two linkings with the series $f$
+and $g$ has the series $f + g$ and the execution $(f + g)_{R_C}$, their
+composite in $\Prog$.
+
+\paragraph{Alternating paths.}
+Each symbol of $S_\nu$ occurs in exactly two literals of the wires of
+$\sigma_\nu$, with opposite signs, and different pairs give different
+wires, as the positive literal of a wire names its leaf $\alpha$. So
+Lemma~\ref{interfaces:lem-wires} applies. The \emph{leaf graph} of $\nu$
+is the graph of these wires on $S_\nu$: its vertices are the pairs of
+$\nu$, and each cut pair is an edge between the pairs of its two leaves.
+Its paths and cycles are the \emph{alternating paths} and \emph{alternating
+cycles} of $\nu$, which alternate pairs and cut pairs. The two ends of an
+alternating path are leaves of $\Gamma$, an atom and its dual of one atom,
+as pairs and cut pairs both join an atom to its dual, and each leaf of
+$\Gamma$ ends one path; so the ends of the paths are the pairs of a linking
+$\nu^\circ$ of $\vdash \Gamma$. Let $c(\nu)$ be the number of alternating
+cycles. A cut $\alpha \tp \alpha^*$ whose two leaves form a pair is a
+\emph{vicious circle}, a loop of the leaf graph.
+
+\paragraph{Cut elimination.}
+Girard eliminates the cuts of a multiplicative proof net by two kinds
+of steps
+\cite[Def.~14]{Girard2017ProofNets}, which apply to every linking with
+cuts:
+\begin{itemize}
+\item a \emph{connective step} turns a cut between $G \tp H$ and $G^* \tm
+  H^*$ into the two cuts $G \tp G^*$ and $H \tp H^*$;
+\item an \emph{axiom step} removes a cut $\alpha \tp \alpha^*$ whose leaves
+  $l$ and $l'$ do not form a pair, with these two leaves: if $l$ is paired
+  with $p$ and $l'$ with $p'$, the pair $\{p, p'\}$ replaces the pairs
+  $\{p, l\}$ and $\{l', p'\}$.
+\end{itemize}
+A connective step keeps the leaves, the pairs and the cut pairs, as the
+leaves of $G \tp H$ are those of $G$ followed by those of $H$. In an axiom
+step $p \ne p'$, as $l \ne l'$, and $\{p, p'\}$ joins an atom to its dual.
+A cut between compound formulas admits a connective step, as one of them is
+a tensor and the other a par, and a cut between an atom and its dual admits
+an axiom step unless it is a vicious circle
+(Figure~\ref{proofs:fig-cuts}(b)). A linking with cuts that admits no step
+is \emph{normal}, and a \emph{normal form} of $\nu$ is a normal linking with
+cuts reached from $\nu$ by steps.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  % (a) a linking with a cut that is not a mix net and executes to a wire
+  \node[ts node] (t) at (-1.2, 1) {$\tp$};
+  \node[ts node] (k) at (1.2, 1) {$\tp$};
+  \node[ts label, anchor=south] at (k.north) {cut};
+  \node (l1) at (-1.8, 0) {$\alpha$};
+  \node (l2) at (-0.6, 0) {$\alpha^*$};
+  \node (l3) at (0.6, 0) {$\alpha$};
+  \node (l4) at (1.8, 0) {$\alpha^*$};
+  \draw (t) -- (l1);
+  \draw (t) -- (l2);
+  \draw (k) -- (l3);
+  \draw (k) -- (l4);
+  \draw[ts wire] (l1.south) to[out=-60, in=-120] (l4.south);
+  \draw[ts wire] (l2.south) to[out=-60, in=-120] (l3.south);
+  \node[ts label] at (0, -1.7) {(a)};
+  % (b) a vicious circle
+  \begin{scope}[xshift=5.4cm]
+    \node[ts node] (v) at (0, 1) {$\tp$};
+    \node[ts label, anchor=south] at (v.north) {cut};
+    \node (m1) at (-0.6, 0) {$\alpha$};
+    \node (m2) at (0.6, 0) {$\alpha^*$};
+    \draw (v) -- (m1);
+    \draw (v) -- (m2);
+    \draw[ts wire] (m1.south) to[out=-60, in=-120] (m2.south);
+    \node[ts label] at (0, -1.7) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) A linking with a cut of $\vdash \alpha \tp \alpha^*$, with the
+leaves $1$ to $4$ from the left. It is not a mix net: its switching graph
+is a cycle through its six nodes. Its leaf graph is one alternating path,
+from the leaf $1$ through the cut pair $\{3, 4\}$ to the leaf $2$, so its
+execution is the wire $[\sy a_1^+(y), \sy a_2^-(y)]$, the series of its
+normal form, the only linking of $\alpha \tp \alpha^*$, which is not a mix
+net either. (b) A vicious circle: a loop of the leaf graph, and a cycle of
+three nodes in every switching graph.}
+\label{proofs:fig-cuts}
+\end{figure}
+
+\begin{lemma}[Steps]\label{proofs:lem:steps}
+Let $\nu$ be a linking with cuts.
+\begin{enumerate}
+\item A step changes neither $\nu^\circ$ nor $c(\nu)$.
+\item Every sequence of steps is finite.
+\item If $\nu$ is normal, its cuts are $c(\nu)$ vicious circles, and its
+  other pairs are those of $\nu^\circ$. So every normal form of $\nu$ is
+  $\nu^\circ$ beside $c(\nu)$ vicious circles.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{lemma}[Steps keep correctness]\label{proofs:lem:steps-correct}
+A step turns a mix net into a mix net, and a proof net into a proof net. A
+linking with a vicious circle is not a mix net.
+\end{lemma}
+% status: by hand, proof in the paper
+
+For proof nets, the first sentence of
+Lemma~\ref{proofs:lem:steps-correct} is Girard's
+\cite[Prop.~1]{Girard2017ProofNets}, whose proof notes that the two leaves
+of an axiom step do not form a pair, as otherwise there would be a cycle.
+Both proofs are in Appendix~\ref{proofs:app-cut}: a connective step does
+not change the leaf graph, and an axiom step contracts an edge of it that
+is not a loop; and a cycle in a switching graph after a step gives one
+before it.
+
+\begin{theorem}[Cut elimination is execution]\label{proofs:thm:cut-execution}
+Let $\nu$ be a linking with cuts of $\vdash \Gamma$.
+\begin{enumerate}
+\item Its execution is the series of the linking of its alternating paths,
+  with $\infty \cdot \emptyconf$ for each alternating cycle:
+  \begin{leftdisplay}
+  (\sigma_\nu)_{S_\nu} = \sigma_{\nu^\circ} + c(\nu) \cdot \infty \cdot
+    \emptyconf,
+  \end{leftdisplay}
+  where $\nu^\circ$ is the linking that every normal form of $\nu$ has
+  beside its $c(\nu)$ vicious circles.
+\item If $\nu$ is a mix net, for instance a proof net, then $c(\nu) = 0$,
+  and its execution is the series of its normal form $\nu^\circ$, which is
+  a mix net, and a proof net if $\nu$ is one.
+\item Let $f$ be the series of a proof net of $\vdash \Gamma, C$ and $g$
+  that of a proof net of $\vdash C^*, \Delta$. Their composite $g \circ f =
+  (f + g)_{R_C}$ in $\Prog$ is the series of the proof net that cut
+  elimination makes of their cut. The same holds for mix nets.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part~(1) is Lemma~\ref{interfaces:lem-wires} for the leaf graph, with the
+weights $1$, as $L(1) = \infty$, together with
+Lemma~\ref{proofs:lem:steps}; (2) follows by
+Lemma~\ref{proofs:lem:steps-correct}, and~(3) is~(2) for the cut of the two
+proof nets (Appendix~\ref{proofs:app-cut}). Hughes presents the free
+$*$-autonomous categories by linkings, modulo a rewiring at the units,
+composed along paths \cite[p.~1]{Hughes2012}; by~(1), execution composes the series of linkings
+in the same way, with a scalar for each closed path.
+
+\paragraph{What correctness does.}
+Execution diverges, with the weight $\infty$ at $\emptyconf$, exactly when
+the leaf graph has an alternating cycle. A linking with cuts without one
+executes finitely, to the series of its normal forms, even when it is not a
+mix net: the linking of Figure~\ref{proofs:fig-cuts}(a) executes to the
+wire $[\sy a_1^+(y), \sy a_2^-(y)]$. So
+Theorem~\ref{proofs:thm:cut-execution} uses correctness only to exclude
+$c(\nu) > 0$. It needs the weights $1$ and the series at $1$: with the
+grading, an alternating path of $k$ pairs gives its wire with the factor
+$z^k$, so that one axiom step turns $z^2$ into $z$; the identity law holds
+only at $z = 1$ (Remark~\ref{rem:why-one}).
+
+\paragraph{The category of proof nets.}
+The proof nets of the sequents $\vdash A^*, B$, composed by cut
+elimination, form a category, and series are a faithful functor from it to
+$\Prog$. The composite of two proof nets is the normal form of their cut, a
+proof net by Lemma~\ref{proofs:lem:steps-correct}, and its series is the
+composite of their series, by
+Theorem~\ref{proofs:thm:cut-execution}(3). The identity of $A$ is the
+\emph{identity linking} of $\vdash A^*, A$, which pairs the $i$th leaf of
+$A^*$ with the $i$th leaf of $A$: the linking of a proof, by induction on
+$A$, and so a proof net, whose series is the identity of the interface of
+$A$. As a series is the series of at most one linking, associativity and
+the identity laws follow from those of $\Prog$ (Theorem~\ref{thm:prog}),
+and the functor is faithful.
+
+% ===========================================================================
+\subsection{Proofs as linear terms}\label{proofs:sec:linear}
+% ===========================================================================
+
+In intuitionistic linear logic, proofs are terms of the linear
+$\lambda$-calculus, and a cut is a substitution
+\cite[\S\S2 and~5]{BentonBiermanDePaivaHyland1993}. With linear
+implication alone, do series turn substitution into execution, and
+$\beta\eta$-equality into equality?
+
+\paragraph{Types and terms.}
+The \emph{types} are the atoms $\alpha$ and the implications $A \multimap
+B$ of types, and $A \multimap B$ is the formula $A^* \tm B$. The
+\emph{terms} are the variables $x, y, \dots$, the abstractions $\lambda
+x.\, t$ and the applications $t\,u$. A \emph{context} $\Gamma = x_1 : A_1,
+\dots, x_n : A_n$ gives distinct variables types, up to order, and
+$\Gamma^*$ is the list $A_1^*, \dots, A_n^*$. The typing rules are
+\begin{leftdisplay}
+&\dfrac{}{x : A \vdash x : A}
+  &&\dfrac{\Gamma, x : A \vdash t : B}{\Gamma \vdash \lambda x.\, t : A
+  \multimap B}\\[1ex]
+&\dfrac{\Gamma \vdash t : A \multimap B \qquad \Delta \vdash u :
+  A}{\Gamma, \Delta \vdash t\,u : B}
+\end{leftdisplay}
+with $\Gamma$ and $\Delta$ disjoint in the last, so that each variable of
+the context occurs once in the term. \emph{$\beta\eta$-equality},
+$=_{\beta\eta}$, is the congruence on the terms of one typing generated by
+$(\lambda x.\, s)\,u = s[u/x]$ and $\lambda x.\, t\,x = t$.
+
+\paragraph{The net of a term.}
+A term $\Gamma \vdash t : B$ gives a linking with cuts $\nu_t$ of $\vdash
+\Gamma^*, B$, with one cut for each application:
+\begin{itemize}
+\item $\nu_x$ is the identity linking of $\vdash A^*, A$;
+\item $\nu_{\lambda x.\, t}$ is $\nu_t$, a linking with cuts of $\vdash
+  \Gamma^*, A^*, B$, read on $\vdash \Gamma^*, A^* \tm B$, which has the
+  same leaves;
+\item $\nu_{t\,u}$ is made of $\nu_t$, $\nu_u$ and an identity linking of
+  $\vdash B^*, B$, with a cut between the formula $A^* \tm B$ of $\nu_t$
+  and the tensor $A \tp B^*$ of the formula $A$ of $\nu_u$ and the formula
+  $B^*$ of the identity linking, whose formula $B$ is the conclusion.
+\end{itemize}
+The \emph{series} of $t$ is the execution $\lb t \rb :=
+(\sigma_{\nu_t})_{S_{\nu_t}}$, on the interface of $\vdash \Gamma^*, B$:
+in $\Prog$, a morphism from the dual of the interface of $\Gamma^*$ to the
+interface of $B$.
+
+\begin{theorem}[Linear terms]\label{proofs:thm:linear-terms}
+\leavevmode
+\begin{enumerate}
+\item For every term $\Gamma \vdash t : B$, the net $\nu_t$ is a proof net,
+  and $\lb t \rb$ is the series of its normal form, a proof net of $\vdash
+  \Gamma^*, B$.
+\item Substitution is execution: for terms $\Gamma, x : A \vdash t : B$ and
+  $\Delta \vdash u : A$, with $\Gamma$ and $\Delta$ disjoint, if the leaves
+  of the formula $A$ of $u$ share their symbols with those of the formula
+  $A^*$ of $x$, and $R_A$ is the set of these symbols, then
+  \begin{leftdisplay}
+  \lb t[u/x] \rb = (\lb t \rb + \lb u \rb)_{R_A},
+  \end{leftdisplay}
+  which in $\Prog$ is $\lb t \rb$ composed with the tensor of $\lb u \rb$
+  and an identity.
+\item For terms $t$ and $t'$ of one typing, $\lb t \rb = \lb t' \rb$
+  exactly when $t =_{\beta\eta} t'$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Three equations compute the series of a term from those of its parts. With
+$\iota_B$ the series of an identity linking of $\vdash B^*, B$,
+\begin{leftdisplay}
+&\lb x \rb = \mathrm{id}, \qquad \lb \lambda x.\, t \rb = \lb t \rb,
+  \qquad \lb t\,u \rb = (\lb t \rb + \lb u \rb + \iota_B)_{R_{A^* \tm B}},
+\end{leftdisplay}
+the first by definition, the second as $\nu_{\lambda x.\, t}$ is $\nu_t$,
+and the third by staging and independent parts. With staging and the
+identity law, they give~(2) and the first half of~(3) by induction, without
+cut elimination; (1) is Theorem~\ref{proofs:thm:cut-execution}(2), as a
+tensor and a cut each join two trees (Appendix~\ref{proofs:app-linear}).
+For the second half of~(3), call a term \emph{$\eta$-long $\beta$-normal}
+when it is $\lambda x_1. \dots \lambda x_k.\, h\,v_1 \dots v_m$ for a
+variable $h$, with $h\,v_1 \dots v_m$ of an atomic type and $\eta$-long
+$\beta$-normal arguments $v_j$. Every term is $\beta\eta$-equal to one, and
+the series of such a term shows its head $h$, whose formula holds the leaf
+paired with the last leaf of $B$, and its arguments, one for each component
+that the pairs make of the other formulas, once the formula of $h$ is cut
+into the types of its arguments. So each $\beta\eta$-class of terms of one
+typing contains exactly one $\eta$-long $\beta$-normal term, and
+$\beta\eta$-equality is decided by computing these terms.
+
+\paragraph{Polarities.}
+Which proof nets are nets of terms? Call a formula an \emph{output} or an
+\emph{input} as follows: an atom is an output and its dual an input; $G \tm
+H$ is an output when $G$ is an input and $H$ an output; and $G \tp H$ is an
+input when $G$ is an output and $H$ an input. Then the outputs are exactly
+the types, as $A \multimap B$ is $A^* \tm B$, and the inputs are their
+duals.
+
+\begin{lemma}[Polarised proofs]\label{proofs:lem:polarised}
+Let a proof without the mix rule have the conclusion $\vdash \Theta$, whose
+formulas are outputs and inputs. Then exactly one formula of $\Theta$ is an
+output, $B$; and if the others are $A_1^*, \dots, A_n^*$, there is a term
+$x_1 : A_1, \dots, x_n : A_n \vdash t : B$ whose series $\lb t \rb$ is the
+series of the linking of the proof.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{corollary}[Linear terms are the uniform points]\label{proofs:cor:linear-terms}
+Let $A_1, \dots, A_n$ and $B$ be types, and $\Gamma = x_1 : A_1, \dots,
+x_n : A_n$.
+\begin{enumerate}
+\item At a focus that accepts $\emptyconf$, with \compat\ types, and at
+  $\Fe$, with \intv\ types, the uniform points of $\vdash \Gamma^*, B$ are
+  exactly the series $\lb t \rb$ of the terms $\Gamma \vdash t : B$, and
+  two of these are equal exactly when the terms are $\beta\eta$-equal.
+\item At $\Ffin$, $\FGoI$ and $\Fset$, with \tgt\ types, the uniform points
+  of $\vdash \Gamma^*, B$ that are series of linkings are exactly these
+  series $\lb t \rb$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+In both parts a uniform point, in~(2) one that is the series of a linking,
+is the series of a proof net: in~(1) by Theorem~\ref{thm:later}(3)
+and~(4), and in~(2) by Theorem~\ref{thm:later}(1), as every mix net of
+$\vdash \Gamma^*, B$ is a proof net. Indeed, in a switching graph of a
+sequent of outputs and inputs, the vertices outnumber the edges by the
+number of outputs, here one, and a forest with one vertex more than edges
+is a tree. By Danos and Regnier's theorem the proof net is the linking of
+a proof without the mix rule, and Lemma~\ref{proofs:lem:polarised} turns
+the proof into a term (Appendix~\ref{proofs:app-linear}). The uniform
+points at these three foci are more than the series of terms, as $\lb t \rb
++ \emptyconf$ is one (Proposition~\ref{prop:beyond-linkings}). The foci and
+kinds of Theorem~\ref{thm:later}(5) and~(6) add little: once the pars of
+$B$ are spread out, $\vdash \Gamma^*, B$ has the shape required there only
+when its formulas are duals of atoms and one atom, and then it has a proof
+net only when it is $\vdash \alpha^*, \alpha$, the sequent of $x : \alpha
+\vdash x : \alpha$ and of $\vdash \lambda x.\, x : \alpha \multimap
+\alpha$, where the corollary holds at the focus and kind of~(6), and at
+those of~(5) among the series without plain terms.
+
+\paragraph{The tensor.}
+With the tensor, the types gain $A \tp B$, and the terms gain the pairs $t
+\otimes u$ and the terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ u$ of Benton, Bierman, de Paiva and Hyland
+\cite{BentonBiermanDePaivaHyland1993}. The nets of terms extend to them: a
+tensor joins the conclusions of $\nu_t$ and $\nu_u$, and a
+$\mathrm{let}$ cuts the conclusion $A \tp B$ of $\nu_t$ against the par of
+the formulas $A^*$ of $y$ and $B^*$ of $z$ in $\nu_u$. The $\eta$-law of
+the tensor takes a general form,
+\begin{leftdisplay}
+&\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w[y \otimes z/x]
+  = w[t/x],
+\end{leftdisplay}
+for every term $w$ in which $x$ occurs once, and its local case, $w = x$,
+does not suffice. For distinct atoms $\alpha$, $\beta$ and $\gamma$, and
+variables $g_0 : (\alpha \tp \beta) \multimap \gamma$ and $g_1 : \alpha
+\tp \beta$, the terms
+\begin{leftdisplay}
+&g_0\,g_1 \qquad \text{and} \qquad \mathrm{let}\ g_1\ \mathrm{be}\ y
+  \otimes z\ \mathrm{in}\ g_0\,(y \otimes z)
+\end{leftdisplay}
+are equal by the general law, with $w = g_0\,x$, and they have one series:
+their nets are proof nets, and their sequent $\vdash (\alpha \tp \beta)
+\tp \gamma^*, \alpha^* \tm \beta^*, \gamma$ has exactly one linking. But
+the $\beta$-laws, the $\eta$-law of linear implication and the local
+$\eta$-law of the tensor do not equate them, even with the two conversions
+that move a $\mathrm{let}$ out of the function of an application and out
+of the term that another $\mathrm{let}$ decomposes
+\cite[Fig.~6]{BentonBiermanDePaivaHyland1993}: a model in which words act
+on the types tells them apart (Appendix~\ref{proofs:app-linear}). The
+stronger rules that their cut elimination gives
+\cite[\S5.3]{BentonBiermanDePaivaHyland1993} do equate them. Without units, we expect two terms of
+one typing to have one series exactly when they are equal modulo the
+$\beta$-laws, the $\eta$-law of linear implication and the general
+$\eta$-law of the tensor, but we do not prove this here.
+% Citations for this expectation are to go here once a check of them is
+% done: the coherence theorem of Kelly and Mac Lane, as restated by Dosen
+% and Petric and by Petric and Zekic; Murawski and Ong, Theorem 24, after
+% Koh and Ong; Acclavio, Heijltjes and Hughes, Lemma 4.2; Ghani's thesis,
+% Lemma 4.2.2. None of them is cited yet.
+
+% ===========================================================================
 \subsection{Linkings}\label{sec:linkings}
 % ===========================================================================
 
@@ -1275,7 +1706,8 @@ such as $\Ffin$ and $\FGoI$, it is not one, for any \tgt\ type $A$
 (Proposition~\ref{prop:not-compact}): the wire, read as a test, passes
 every sum of a point of $A^*$ and a point of $A$, because it is a map $A
 \to A$, and it meets the wire itself in $\infty \cdot \emptyconf$, through
-the cycles of every length. Longer cycles need another test. In $(\alpha
+the cycles of every length (Lemma~\ref{interfaces:lem-wires}). Longer
+cycles need another test. In $(\alpha
 \tp \beta) \tm (\alpha^* \tp \beta^*)$, the linking that pairs $\alpha$
 with $\alpha^*$ and $\beta$ with $\beta^*$ is not a mix net either
 (Figure~\ref{fig:traps}(a)). A test that follows its cycle joins the leaves
@@ -1790,6 +2222,18 @@ types characterise the proofs of one class of sequents among the series
 without plain terms (Theorem~\ref{thm:later}(5)), and for each such sequent
 seven interpretations suffice, by \tgt\ types whose points are the
 closure of one or two points.
+
+Abramsky and Jagadeesan define full completeness as fullness: every
+morphism is the denotation of a proof, which asks the functor from the
+free category to be full; one may even ask, they add, for a unique
+cut-free such proof, which asks the functor to be faithful
+\cite[p.~4]{AbramskyJagadeesan1994}. Theorem~\ref{thm:later}(3) and~(4)
+are fullness, read for uniform points. Faithfulness holds at every focus
+and in every kind: a series is the series of at most one linking,
+and the series of the composite of two proof nets by cut elimination is the
+composite of their series (Theorem~\ref{proofs:thm:cut-execution}(3)), so
+series are a faithful functor from the proof nets to $\Prog$
+(Section~\ref{proofs:sec:cut}).
 
 Full completeness by double glueing is known for other categories. Tan
 proves it over relations \cite[Thm.~2.2.14]{Tan1997}. Schalk and Steele
@@ -4118,7 +4562,7 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % Contraction.UniformPoints.exists_absorbs_ne_zero, and (3)
 % Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints and
 % Contraction.UniformPoints.uniformPoints_eq; the trap of the proof of Lemma
-% 5.83, for any shift system, Contraction.UniformPoints.Trap.shiftable_test,
+% 5.91, for any shift system, Contraction.UniformPoints.Trap.shiftable_test,
 % on the facts (i) to (iii) of the proof of Theorem 5.7,
 % TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles,
 % TranscendentalSyntax.ProofNets.CycleData.not_splits_par,
@@ -4132,7 +4576,7 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % series at 1 in one set of symbols are a model of the rules,
 % Contraction.AtOne.instOneSetExecution, and on them, at the foci of part (3),
 % (H1) holds, Contraction.AtOne.exists_shiftSystem_of_stacksOn in cases (1)
-% and (3) of Lemma 5.83 and Contraction.AtOne.shiftSystemOfAddsAlong in case
+% and (3) of Lemma 5.91 and Contraction.AtOne.shiftSystemOfAddsAlong in case
 % (2), and the third class is (H5), Contraction.AtOne.thirdClass_iff, with
 % Contraction.AtOne.exists_le_of_shiftSet and
 % Contraction.AtOne.AddsAlong.exists_le; so the second clause of (3) follows
@@ -4140,8 +4584,8 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % Contraction.AtOne.uniformPoints_eq_of_stacksOn and
 % Contraction.AtOne.uniformPoints_eq_of_addsAlong. The interpretations of the
 % model are not yet related to the tight types of Prog, the shape, trap and
-% register hypotheses are not proved at the foci of the theorem (Lemmas 5.81
-% and 5.83 are by hand), and part (4) is not covered
+% register hypotheses are not proved at the foci of the theorem (Lemmas 5.89
+% and 5.91 are by hand), and part (4) is not covered
 
 Part~(1) uses the register lemma with $m = 0$: every accepted $f$ is $x
 \circ \lambda$ for a test $x$, so $\foc$ accepts $f + r$. Part~(2) uses it
@@ -5674,6 +6118,13 @@ exactly the series of its proofs in multiplicative linear logic with
 units.
 \end{corollary}
 % status: by hand, proof in the paper
+
+With units, series no longer tell proofs apart. The sequent $\vdash
+\unitp \tm \unitp, \unitm \tp \unitm$ has two cut-free proofs, the
+identity and the symmetry of $\unitm \tp \unitm$, which are distinct in
+the free $*$-autonomous category
+\cite[Example~1]{Hughes2012}, and both have the series $\zs$
+(Proposition~\ref{proofs:prop:rec-constants}(3)).
 
 Which sequents of constants have uniform points is decided by a logic,
 although their uniform points are not the series of proofs.

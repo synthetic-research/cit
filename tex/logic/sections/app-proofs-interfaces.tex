@@ -1,10 +1,11 @@
 \subsection{Proofs for Section~\ref{sec:interfaces}}\label{app:proofs-interfaces}%
 \label{interfaces:app-proofs}
 
-Three arguments of Section~\ref{sec:interfaces} are given here. The first
+Four arguments of Section~\ref{sec:interfaces} are given here. The first
 shows that tidy principal unifiers differ only by a permutation of the
-variables of their equations. The other two rest on the nonnegativity of
-weights. Sums of nonnegative terms grow with the weights and commute with
+variables of their equations, and the third that the accepted interactions
+of a sum of wires are paths and the covers of cycles. The other two rest
+on the nonnegativity of weights. Sums of nonnegative terms grow with the weights and commute with
 directed suprema, which reduces the three rules at $1$ to the graded rules
 of \compII. And a class accepted under a weaker requirement can only add
 to an execution, never cancel a class, which reduces the comparison of
@@ -101,6 +102,74 @@ index for each class of $\sigma$ on $R$ and one for each configuration,
 whose set of indices does not depend on the weights, and whose weights
 commute with directed suprema. Truncation keeps the conditions on literals,
 so the identities hold for all $\sigma$ and $\tau$.
+\end{proof}
+
+\paragraph{Executing wires.}\label{interfaces:app-wires}
+The graph of a set of wires on $R$ says which instances an accepted
+interaction can link; counting instances and links then leaves one class
+for each path, and one for each size of cover of each cycle.
+
+\begin{proof}[Proof of Lemma~\textup{\ref{interfaces:lem-wires}}]
+Compute with the programme that has the set of indices $W$, with the
+configuration $w$ and the weight $\omega_w$ at the index $w$; it presents
+the series, so rule~(X1) applies. Let
+$\Gamma$ be an accepted interaction on $R$, and $C$ the set of the wires
+that are indices of its instances.
+
+\emph{One component.} A link of $\Gamma$ has a symbol of $R$, and joins
+occurrences of the two literals on it, which lie in the two wires of its
+edge; so $C$ lies in one component, as $\Gamma$ is connected. Conversely,
+if $w \in C$ and the edge of a symbol $\sy r$ joins $w$ to $w'$, the
+occurrence of the literal of $w$ on $\sy r$ in an instance of $w$ is
+linked, by completeness, to an occurrence of the other literal on $\sy r$,
+which lies in $w'$; so $w' \in C$, and $C$ is a whole component.
+
+\emph{Instances and links.} Let the edge of $\sy r$ join two wires $w \ne
+w'$. Every occurrence of a literal on $\sy r$ is linked to an occurrence of
+the other literal on $\sy r$, and distinct links are disjoint; so the links
+on $\sy r$ pair the instances of $w$ with those of $w'$. If the edge of
+$\sy r$ is a loop at $w$, the links on $\sy r$ pair the occurrences of its
+positive literal with those of its negative one, and there are as many as
+instances of $w$. As $C$ is connected, every wire of $C$ has the same
+number $d \ge 1$ of instances, and every edge of $C$ carries $d$ links.
+
+\emph{Paths.} If $C$ is a path $P$ with $\ell$ wires, then $\Gamma$ has
+$d\ell$ instances and $d(\ell - 1)$ links, and as it is connected it has
+at least $d\ell - 1$ links; so $d = 1$. With one instance of each wire, the
+links are forced, one on each edge, so the class of $\Gamma$ is determined
+by $P$; and the interaction with one instance of each wire of $P$ and these
+links is accepted: it is on $R$, connected and complete on $R$, and its
+equations identify the variables of its instances, so it is solvable. Its
+residual consists of the two literals of $P$ that are not on $R$, with one
+variable: it is $w_P$. Its weight is $\omega_P$, and its only automorphism
+is the identity, as it has one instance of each index
+(Lemma~\ref{lem:free-action}).
+
+\emph{Cycles.} If $C$ is a cycle $Z$ with $k$ wires, then $\Gamma$ has
+$dk$ instances and $dk$ links, and every occurrence is linked, as both
+literals of each wire of $Z$ lie on $R$. Let the \emph{successor}
+$s(\gamma)$ of an instance $\gamma$ be the instance linked to it at its
+positive literal. Every instance has one positive and one negative literal,
+so $s$ is a permutation of the instances, every link joins some $\gamma$ to
+$s(\gamma)$, and, as $\Gamma$ is connected, $s$ is a single cycle of
+length $dk$. The positive literal of a wire of $Z$ leads to the next wire
+of $Z$ in one orientation, so the indices of $\gamma_0, s(\gamma_0),
+s^2(\gamma_0), \dots$ run round $Z$, $d$ times. For two such interactions
+$\Gamma$ and $\Gamma'$ with the same $d$, and instances $\gamma_0$ and
+$\gamma'_0$ of one wire, the bijection $s^j(\gamma_0) \mapsto
+s'^j(\gamma'_0)$ keeps the indices and the links, positions included. So
+for each $d \ge 1$ there is exactly one class, the $d$-fold cover of $Z$:
+$dk$ instances in a cycle, the $j$th of them an instance of the $j$th wire
+of $Z$ counted modulo $k$, each linked at its positive literal to the
+next. Its equations identify variables, so it is solvable, and its residual
+is $\emptyconf$. An automorphism commutes with $s$, so it is determined by
+the image of $\gamma_0$, which is an instance $s^{mk}(\gamma_0)$ of the same
+wire, for some $0 \le m < d$; and each of these $d$ rotations is an
+automorphism. So the class has the weight $\omega_Z^d / d$.
+
+Summing over the classes by~(X1) gives the formula. The series $L(\omega)$
+is that of $-\log(1 - \omega)$ for $\omega < 1$; for $\omega = 1$ it is
+the harmonic series, and for $\omega > 1$ its terms do not tend to $0$.
 \end{proof}
 
 \paragraph{Requirement rules.}\label{interfaces:app-requirement}

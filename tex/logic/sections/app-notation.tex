@@ -24,10 +24,11 @@ $f$, $g$, $h$, $i$, $k$, $m$, $n$, $p$, $q$, $r$, $s$, $t$, $w$, $y$, $z$,
 $\ell$, $A$, $B$, $C$, $D$, $E$, $F$, $G$, $H$, $J$, $K$, $L$, $M$, $N$,
 $P$, $Q$, $T$, $U$, $V$, $W$, $X$, $Y$, $Z$, $\alpha$, $\Gamma$, $\delta$,
 $\Delta$,
-$\varepsilon$, $\zeta$, $\eta$, $\Theta$, $\iota$, $\kappa$, $\Lambda$,
-$\mu$, $\nu$, $\xi$, $\pi$, $\rho$, $\Sigma$, $\varphi$, $\Phi$, $\chi$,
+$\varepsilon$, $\zeta$, $\eta$, $\theta$, $\Theta$, $\iota$, $\kappa$, $\Lambda$,
+$\mu$, $\nu$, $\xi$, $\Xi$, $\pi$, $\rho$, $\sigma$, $\Sigma$, $\varphi$, $\Phi$, $\chi$,
 $\psi$ and $\omega$; the table lists each role in the group where it is
-introduced. The notation of the sources, which quotations and comparisons
+introduced. The notation of Girard, of Hyland and Schalk, of Eng and
+Seiller, and of Maestracci and Seiller, which quotations and comparisons
 keep, is marked as theirs.
 
 \begingroup
@@ -137,6 +138,11 @@ $f \otimes g$; $\mathrm{cup}_R$, $\mathrm{cap}_R$; $\Sc$ & $f + g$; the
 $\dim R$; $\swap$; $d$ & $\mathrm{cap}_R \circ \swap \circ
   \mathrm{cup}_R$; the symmetry; the size of the $d$-fold cover, a class
   of the weight $1/d$ & Ex.~\ref{rem:dimension} \\
+$W$; $\omega_w$; $w_P$; $\omega_P$, $\omega_Z$; $L(\omega)$ & a set of
+  wires; the weight of a wire $w$; the wire of the two literals of a path
+  $P$ of wires that are not executed; the products of the weights of a
+  path and of a cycle $Z$; $\sum_{d \ge 1} \omega^d / d$ &
+  Lem.~\ref{interfaces:lem-wires} \\
 $\Progp$; $\mathrm{Tr}^Q$; $\tilde\sigma$ & $\Prog$ on the interfaces
   with the sign $+$ alone; its trace; $\sigma$ with its positive literals
   relabelled & Prop.~\ref{prop:trace} \\
@@ -156,7 +162,7 @@ $\lfree(\sigma)$; $s_\infty$ & the clauses without literals; the scalar
   zero-sum-free monoid $(\Sc, +, \zs)$ & Sec.~\ref{interfaces:scalars},
   Lem.~\ref{interfaces:lem-scalars} \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Girard's notation}} \\
 \addlinespace[2pt]
 $(p^-, p^+)$ & Girard's pair of a predicate symbol, for inputs and for
   outputs & Sec.~\ref{sec:trace} \\
@@ -246,7 +252,7 @@ $u \sim u'$; $L_\lambda$ & observational equivalence, $\pol\eqto{u} =
   \pol\eqto{u'}$; $\aug(s) = \lambda$ &
   Sec.~\ref{observation:scalar-layer}, Prop.~\ref{prop:closed-scalars} \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Notation of Hyland and Schalk, and of Eng and Seiller}} \\
 \addlinespace[2pt]
 focussed; behaviour & Hyland and Schalk's word for an orthogonality given
   by a focus; Eng and Seiller's set of series equal to its biorthogonal,
@@ -317,7 +323,7 @@ $G(p, p')$; $c$ & the multigraph of the blocks; its number of components
   if it is a forest, and $\infty$ otherwise & Prop.~\ref{prop:partitions}
   \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Hyland and Schalk's notation}} \\
 \addlinespace[2pt]
 slack & Hyland and Schalk's name for \compat\ types &
   Sec.~\ref{sec:compatible} \\
@@ -379,6 +385,23 @@ $\bar Q$; $Z$; $\psi_u$; $\hat h$, $\hat\lambda$ & the matrix of a slice;
   Prop.~\ref{proofs:prop:zero-criterion} \\
 $h$ & a \emph{half map} of $\ival{U}{U'}$: $h \circ U \le U'$ &
   Sec.~\ref{sec:proofs} \\
+$R_C$ & the symbols that the $i$th leaves of $C$ and of $C^*$ share, along
+  which series of $\vdash \Gamma, C$ and of $\vdash C^*, \Delta$ compose &
+  Sec.~\ref{sec:proofs} \\
+$\nu$; $S_\nu$; $\sigma_\nu$; $(\sigma_\nu)_{S_\nu}$ & a \emph{linking with
+  cuts}; the symbols of its \emph{cut pairs}; its series; its execution &
+  Def.~\ref{proofs:def:cuts} \\
+$\nu^\circ$; $c(\nu)$ & the linking of the ends of the \emph{alternating
+  paths}, which alternate pairs and cut pairs; the number of
+  \emph{alternating cycles} & Sec.~\ref{proofs:sec:cut} \\
+$l$, $l'$; $p$, $p'$ & the leaves of a cut $\alpha \tp \alpha^*$; the leaves
+  paired with them & Sec.~\ref{proofs:sec:cut} \\
+$A \multimap B$; $\Gamma^*$; $=_{\beta\eta}$ & the type $A^* \tm B$; the
+  duals of the types of a context $\Gamma$; $\beta\eta$-equality &
+  Sec.~\ref{proofs:sec:linear} \\
+$\nu_t$; $\lb t \rb$; $\iota_B$ & the net of a term $t$; its series
+  $(\sigma_{\nu_t})_{S_{\nu_t}}$; the series of an identity linking of
+  $\vdash B^*, B$ & Sec.~\ref{proofs:sec:linear} \\
 $b$; $b_1, \dots, b_k$; $o_i$, $\iota_{i + 1}$; $n_i$ & a block of a
   switching; blocks on a cycle; the leaves of $b_i$ and $b_{i + 1}$ that
   the $i$th pair joins; the lowest common ancestor of $\iota_i$ and $o_i$
@@ -764,6 +787,9 @@ $n_0$; $c_\Gamma$; $h$; $N$; $C'$; $G$ & the instances of a class;
   $\prod_j m_j^{m_j}$; the copies of each instance; multiples of
   $|V_\Gamma|$; a constant; a group of symmetries & Lem.~\ref{lem:covers},
   Thm.~\ref{thm:growth} \\
+$x!$; $\mathcal{B}\mval$; $r$ & $\int_0^\infty t^x e^{-t} \, dt$; the
+  Borel transform of order $1/\nu$; its radius of convergence &
+  Cor.~\ref{decide:cor-borel} \\
 $M$; $q_0$, $q_h$; $\omega$; $\mathrm{Halt}(M)$ & a machine; its initial
   and its halting state; a word; the words on which $M$ halts &
   Sec.~\ref{sec:undecidable} \\
@@ -837,6 +863,8 @@ $!$; $\hat\varphi'$, $\hat\varphi''$ & $JN$, with ${!R} = (\{\sy b\},
   Thm.~\ref{thm:exponential} \\
 $\mathbf{C}$ & a symmetric monoidal category; $\Prog$ or $\Kar(\Prog)$ &
   Prop.~\ref{prop:unit-exponential}, Prop.~\ref{prop:not-cofree} \\
+$W$; ${!s}$ & the wire of $\sy b$; $W + s \cdot [\sy b'^{\,+}(\nil)]$, for
+  a scalar $s$ & Rem.~\ref{copying:rem-unit-prog} \\
 $\pk_R(U)$; ${!A}$ & the packings of the points that satisfy $U$; the
   exponential type & Sec.~\ref{copying:exponential},
   Thm.~\ref{thm:exponential-types} \\
@@ -849,10 +877,53 @@ $\bar J$; $\rst$; $\lift(h)$ & the comonoids $((R, \varphi), \zs,
   \varphi' + \varphi'')$; $[\sy a^-(y), \sy a'^{\,+}(\nil)]$; a lift of $h$
   to a morphism of comonoids & Prop.~\ref{prop:relative-cofree},
   Rem.~\ref{rem:natural-lifts} \\
+$\theta$; $\mathbf{LEC}_{\mathbf{M}}$; $L$ & a morphism of linear
+  exponential comonads, and the one into $!$; the linear exponential
+  comonads on $\Kar(\Prog)$ whose comonoids lie in $\mathbf{M}$; one of
+  them, with the structure maps $\der^L$, $\dig^L$, $m^L$, $\weak^L$,
+  $\dup^L$ & Sec.~\ref{copying:cofree}, Thm.~\ref{copying:thm-terminal} \\
+$Q$; $JQN$ & a comonad on $\Kar(\Kc)$; the comonad that it induces on
+  $\Kar(\Prog)$ & Thm.~\ref{copying:thm-jqn} \\
+$(M, \mu_M, e_M)$; $Q_M$, ${!_M}$; $\mathrm{const}$, $\mathrm{ev}$ & a
+  monoid of $\Kar(\Kc)$ for its product, $N(I, \zs)$ in
+  Rem.~\ref{copying:rem-second-exponential}; $(-)^M$ and $JQ_MN$; the
+  constant maps and evaluation at $e_M$ &
+  Prop.~\ref{copying:prop-retract} \\
+$\Pi_H$ & for a finite monoid $H$ of sets, the product of $|H|$ copies,
+  with the counit and the comultiplication given by $H$ &
+  Prop.~\ref{copying:prop-retract} \\
 $P_A$, $T_A$; ${?A}$ & the points and the tests of ${!A}$ under a
   \emph{lift}; $({!(A^*)})^*$ & Def.~\ref{copying:def-lift} \\
 $\sigma \cdot \sigma'$; $\sigma^k$ & the product of series; its powers &
   Sec.~\ref{copying:lifts} \\
+$\sy d$; $D^{\sy d}$; $\partial_k(t; P, D)$, $\partial(t; P, D)$ & a
+  marker symbol; $D$ with the literal $\sy d^-(\nil)$ added to each
+  clause; the part of $t \circ (P + D^{\sy d})$ with $k$ literals on $\sy
+  d$, these removed; the first-order part, $k = 1$ &
+  Sec.~\ref{copying:lifts} \\
+$T^{\mathrm{cone}}$, $T^{\mathbb{N}}$; $A_0$, $A_1$ & the cone lift and
+  the cone lift with weights in $\mathbb{N} \cup \{\infty\}$; $(\{\sy a\},
+  \eqto{\zs}, \false)$ and $(\{\sy a\}, \eqto{[\sy a^+(\nil)]},
+  \eqto{[\sy a^-(\nil)]})$ & Thm.~\ref{copying:thm-cone-lift} \\
+$T^{\mathrm{D}}$, $T^{\mathrm{D}\pm}$, $T^{\mathbb{N}, \mathrm{fin}}$,
+  $T^{\mathrm{Mk}}$, $T^{\mathrm{U}}$ & the lifts by domination, two-sided
+  domination, finite integer cones, supports and marked pinning &
+  Thm.~\ref{copying:thm-domination} \\
+$\sy d_1, \dots, \sy d_m$; $\operatorname{supp}(\gamma)$; $\gamma(1)$ &
+  marker symbols; the degrees $e \in \mathbb{N}^m$ at which a marked
+  series is not $\zs$; $\gamma$ with its markers removed &
+  Thm.~\ref{copying:thm-domination} \\
+$A_1^\lambda$, $u^\lambda$; $h_m$ & the type $A_1$ with the point $u +
+  \lambda \emptyconf$; the clause $[\sy b^-(c_{(m)}(\nil, \dots, \nil))]$
+  & Thm.~\ref{copying:thm-domination} \\
+inert; $A_3$, $u_3$, $x_3$; $t_-$ & $\operatorname{supp}(y \circ \gamma)
+  \subseteq \{0\}$; the type $(\{\sy a\}, \eqto{[\sy a^+(\nil)]^3},
+  \eqto{[\sy a^-(\nil)]^3})$, its point and its test; $x_3 \circ \der - 6
+  h_3$ & Thm.~\ref{copying:thm-domination} \\
+$\kappa$; $E_e$, $P$; $a_N$, $M_N$ & $c_{(3)}(\nil, \nil, \nil)$; the
+  marker configuration of degree $e$, and $\sum_e w_e E_e$; $M_N /
+  (N!)^2$, with $M_N$ the connected matchings of $N$ triples &
+  App.~\ref{copying:app-domination} \\
 $c_1$; $h$ & the code $c_{(0)}() = \lst(\nil)$, which is the term $c_1$
   of Section~\ref{sec:observation}; the test $[\sy b^-(c_1)]$ &
   Ex.~\ref{copying:ex-generated} \\
@@ -861,10 +932,88 @@ $m_0$; $d$, $d^k$ & the scalar of the nullary mix rule; the series of the
   Thm.~\ref{thm:mell-sound}, Thm.~\ref{thm:no-lift} \\
 $c$; $h$ & $c_{(1, 1)}(\nil, \nil)$, an inaccessible code; the test $[\sy
   b^-(c)]$ & Thm.~\ref{thm:no-lift} \\
+$y_1$, $y_2$ & the tests $[\sy b_i^-(c_{(3)}(\nil, \nil, \nil))]$ of
+  the packed symbols of ${?\alpha}$ and ${?\alpha^*}$ &
+  Thm.~\ref{thm:no-lift} \\
 $A_u$; $\sy b_1$, $\sy b_2$; $\dec_{ij}$; $g$ & $(\{\sy a\}, \eqto{u},
   \false)$; packed symbols; $\dec(\{\sy a\})$ from $\sy b_i$ to $\sy
   a_j$; a map $\{1, 2\} \to \{1, 2\}$ & Sec.~\ref{copying:mell},
   Thm.~\ref{thm:small-sequents} \\
+$\der^{(2)}$; $h_2$ & $\der_A \circ \der_{!A}$; the test $[\sy
+  b^-(c_{(2)}(c_1, c_1))]$ & Lem.~\ref{copying:lem-depth-two},
+  Thm.~\ref{thm:no-lift} \\
+$h_0$; $\sigma$ & the test $[\sy b^-(c_1)]$ of ${!!\{\sy a\}}$, the
+  clause in which the proofs of ${!!\alpha} \vdash \alpha$ differ; an
+  absorbed scalar other than $\zs$ & Sec.~\ref{copying:mell} \\
+$\mathrm{ex}$; $e$ & the extraction; the size list $(0, \dots, 0, 1)$ &
+  Sec.~\ref{copying:mell} \\
+$p_X$; $K_X$; $\kappa$; $F(f)$ & the wires on the codes $\kappa \in
+  K_X$; a set of ground codes that contains those of the packings of the
+  points of $X$; $p_B \circ {!f} \circ p_A$ &
+  Sec.~\ref{copying:point-quotient} \\
+$\CatC_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
+  maps & Prop.~\ref{scope:point-quotient} \\
+$P(C)$; $P \star Q$; $[P, Q]$ & a separated presheaf at $C$; the Day
+  convolution; the internal hom & Rem.~\ref{scope:separated} \\
+$\Gamma \vdash C$; $\mathrm{box}(x)$, $\mathrm{top}$; $\ell$,
+  $\mathrm{level}(j)$ & a positive sequent; the innermost box that strictly
+  contains $x$, or none; a level, which is a box of $C$ or $\mathrm{top}$,
+  and $\mathrm{box}(j)$ for a leaf $j$ of $C$ &
+  Def.~\ref{copying:def-positive} \\
+$u = (u_o)$; $\Gamma[u]$, $C[v]$; $D[x{:}m]$ & a family of series on the
+  leaves; the points that it gives; the point with $[\sy a^+(m)]$ at the
+  leaf $x$ and $\zs$ elsewhere & Def.~\ref{copying:def-positive},
+  Lem.~\ref{copying:lem-positive-points} \\
+$\chi$; $u \circ \chi$; $\#_\ell(o)$ & a selection; $(u_{\chi(j)})_j$;
+  the number of the leaves of level $\ell$ that $\chi$ sends to $o$ &
+  Def.~\ref{copying:def-positive} \\
+$Y_\ell$, $Y^\Gamma_K$; $\nu_o$ & the points with $\emptyconf$ at one
+  leaf of level $\ell$, or of the block of $K$; weights &
+  Prop.~\ref{copying:prop-balanced} \\
+$\chi_\pi$; $\mathrm{ser}(\pi)$ & the axiom selection of a cut-free
+  proof; the series of a proof & Sec.~\ref{copying:positive} \\
+$h_K$; $\mathrm{pr}$, $\mathrm{ex}_i$ & the map that splits a mixed box
+  $K$; its factors & Thm.~\ref{copying:thm-positive-classes} \\
+$\mathrm{forth}$, $\mathrm{back}$; $f$ & maps between ${!(X \ctp
+  {!Y})}$ and ${!X} \ctp {!Y}$, inverse in $\CatC_{\mathrm{pt}}$ when
+  some map $f$ acts on points as the extraction &
+  Prop.~\ref{copying:prop-not-complete} \\
+${!E} \multimap \gamma$; $H$; $\rho$, $r$ & ${?E^*} \tm \gamma$; ${!E}
+  \multimap \gamma$ for an atom $\gamma$ with the symbol $\sy s$;
+  $\hat\varphi_E$ with its target renamed to $\sy s$, and the renaming of
+  $\sy s$ to $\sy b$ & Thm.~\ref{copying:thm-fresh-conclusion} \\
+$\mathrm{ev}$; $f_q$; $g_f$; $q_\lambda$ & the evaluation; $\mathrm{ev}
+  \circ (\mathrm{id}_H \otimes q)$; $\hat\varphi_E \circ r(f \circ
+  (\mathrm{id} \otimes \rho))$; $\pk(\dec(R) + \lambda h^2)$ &
+  Thm.~\ref{copying:thm-fresh-conclusion} \\
+$\mathrm{Rec}$, $\mathrm{Rec}_y$; $A_e$, $B_e$; $Z_e$ & the recorder,
+  without tests and with the test $r^{-1}(y)$; $\phi \circ \pk(e)$ and
+  $\rho \circ \pk(e)$; the parameters at which $e$ is the point &
+  App.~\ref{copying:app-fresh-conclusion} \\
+$1$, $1^*$; ${!E} \multimap 1$ & the units of MELL with units, read as
+  $\cunitp$ and $\cunitm$; ${?E^*} \tm 1$ & Sec.~\ref{copying:positive} \\
+$A^\foc_0$; $z_D$ & the type with the point $\zs$ and the tests $x + s$,
+  $s$ accepted; tests at it that send the point to $\zs$ &
+  Thm.~\ref{copying:thm-unit-conclusion} \\
+$\mathrm{ap}_\phi$, $\mathrm{ap}_w$ & for an \emph{action} $\phi$, a series
+  from $\{\sy b\}$ to $\{\sy a\}$ with $\phi \circ \symm = \phi$, the map $v
+  \mapsto \phi \circ \pk(v)$; the composite along a word $w$ &
+  Sec.~\ref{copying:shared-atoms} \\
+$\mathrm{rec}_{\sy r}$; $[\sy a^+(\sy m)]$; $\mathrm{Orb}(\psi; v)$ & the
+  recorder of a symbol $\sy r$; a marker; the orbit type, without tests &
+  Sec.~\ref{copying:shared-atoms} \\
+$\Gamma_{p, r}$; $\pi_{w, j}$; $\pi_n$ & $p$ copies of ${!({!\alpha}
+  \multimap \alpha)}$ and $r$ of ${!\alpha}$; the proof that applies the
+  word $w$ to the $j$-th copy of ${!\alpha}$; the Church numerals &
+  Thm.~\ref{copying:thm-iterated} \\
+$e_j$; $\lambda$; $\psi_i$, $v'_j$, $\mathrm{ap}^\lambda_w$; $Z_{w, j}$ &
+  the markers; the weights; the actions and series that they give, and
+  their composites; the weights at which $(w, j)$ gives the image &
+  App.~\ref{copying:app-iterated} \\
+$\{\sy d\}$; $\pk^\flat_R$, $\dec^\flat(R)$; $N^\flat$, ${!^\flat}$,
+  $\der^\flat$; $\iota$ & the interface, the packing and the decoder of
+  another packing; its right adjoint, comonad and counit; the isomorphism
+  $N^\flat \Rightarrow N$ & Thm.~\ref{copying:thm-other-packings} \\
 $\Cfg$; $\E_S[Z]$ & the category of series composed whole; the sum of the
   contractions along the complete solvable matchings on $S$ &
   Def.~\ref{copying:def-cfg}, Sec.~\ref{copying:configurations} \\
@@ -895,15 +1044,8 @@ $K$ & the closed predicate $\cl\eqto{[\sy a^+]}$ & Sec.~\ref{sec:scope}
 $\pi$ & the proof net of Lemma~\ref{proofs:lem:shifted}; $D$ is
   \emph{nil-free} when no test meets a point in $[\nil]$ &
   Prop.~\ref{proofs:prop:nil-free} \\
-$p_X$; $\kappa$; $F(f)$ & the wires on the codes $\kappa$ of the
-  packings of the points of $X$; $p_B \circ {!f} \circ p_A$ &
-  Sec.~\ref{sec:open} \\
-$\CatC_{\mathrm{pt}}$ & the point quotient, by the \emph{point-equal}
-  maps & Prop.~\ref{scope:point-quotient} \\
-$P(C)$; $P \star Q$; $[P, Q]$ & a separated presheaf at $C$; the Day
-  convolution; the internal hom & Rem.~\ref{scope:separated} \\
 \addlinespace[2pt]
-\multicolumn{3}{@{}l}{\emph{The sources' notation}} \\
+\multicolumn{3}{@{}l}{\emph{Notation of Eng and Seiller, and of Maestracci and Seiller}} \\
 \addlinespace[2pt]
 $X^\perp$, $Y^\perp$, $X \otimes Y$ & Eng and Seiller's atoms, duals and
   tensor & Sec.~\ref{sec:scope} \\
@@ -971,14 +1113,42 @@ $\mathbf{L}$; $\Phi \times \Phi'$; $\omega_\Phi$, $\Delta_\Phi$; $\nu_0$,
 $Z$; $e_i$; $r_0$; $s$, $r$ & $(R, \varphi)$; the size list with $1$ at
   $i$; a part of $\dec(R)$; $\eta_Z$ and $\varphi \circ r_0 \circ
   \hat\varphi$ & App.~\ref{copying:app-lnl} \\
+$\varepsilon$, $\delta$; $\mathbf{K}_Q$; $L_Q$, $R_Q$ & the counit and
+  the comultiplication of $Q$; its co-Kleisli category and adjunction &
+  App.~\ref{copying:app-jqn} \\
+$U^L$, $F^L$; $\omega_\rho$, $\delta_\rho$; $\mathbf{D}_L$; $\Theta$,
+  $\Xi$ & the forgetful functor and the cofree coalgebras of $L$; the
+  pair induced on a coalgebra $(\Phi, \rho)$; the coalgebras that are
+  retracts of cofree ones and induce comonoids of $\mathbf{M}$; the
+  functor to $\Kar(\Kc)$ and its right adjoint &
+  App.~\ref{copying:app-jqn} \\
+$\kappa$, $\kappa^M$; $g'$, $\hat g$; $\zeta$ & $g \mapsto \der \circ g$
+  and $g \mapsto \der^M \circ g$; a morphism $1 \to M^M$ and its
+  transpose; an isomorphism of comonoids that does not exist &
+  App.~\ref{copying:app-second-exponential} \\
+$\varphi_2$; $\varphi_2^{\otimes}$ & the idempotent of ${!!\{\sy a\}}$,
+  or of ${!!\Psi}$ in App.~\ref{copying:app-empty-code}, also used in
+  App.~\ref{copying:app-no-lift} and~\ref{copying:app-closure-depth-two};
+  the idempotent of ${!!\Psi} \otimes {!!\Psi}$ in
+  App.~\ref{copying:app-empty-code} & App.~\ref{copying:app-depth-two} \\
+$\Phi$; $E_e$; $g_\lambda$ & $\varphi + \hat\psi$; the decoder clause of
+  the size list $e$; $\lambda \der_{!\{\sy a\}} + (1 - \lambda)
+  {!\der_{\{\sy a\}}}$ & App.~\ref{copying:app-closed-lift} \\
 $K_k$; $f_\lambda$; $D$ & $k$ copies of $\sy b_1^-(c_1)$; $\dec(R) +
   \lambda h^2$; $A \ctp B$ & App.~\ref{copying:app-no-lift} \\
 $Q$; $\mathrm{out}(E)$; $\pi_u$, $\rho_u$ & the packed symbols of the
   source; $E$ without its inputs; the points of the source and of the
   target & App.~\ref{copying:app-small} \\
-$D_n$, $W^n_{\sy e, \xi}$, $D^n_{ij}$; $w^n_{ij}$, $w_i$ & the clauses of
-  $\dec$, of $\symm$ and of $\dec_{ij}$; their weights &
-  App.~\ref{copying:app-small} \\
+$D_n$, $W^n_{\sy e, \xi}$, $V^n_\xi$, $D^n_{ij}$; $w^n_{ij}$, $w_i$ &
+  the clauses of $\dec$, of $\symm$, of $\dig$ and of $\dec_{ij}$; their
+  weights & App.~\ref{copying:app-small} \\
+$\mathrm{I}_u$; $m$, $m'$; $u^\lambda$; $F_\lambda$, $H_k$; $\chi'_\lambda$,
+  $\chi_{u, m}$ & the interpretation whose points are the $u_o$; choices
+  of markers; $u$ with the markers added, with the weights $\lambda_o$;
+  its image under $f$ and the terms of its expansion; the selections
+  found & App.~\ref{copying:app-selection} \\
+$n(K, \ell)$ & the number of copies of the box $K$ derelicted at the
+  level $\ell$ & App.~\ref{copying:app-access} \\
 $F$; $Y$ & in $(F + \mathrm{id}_Y)_Y$, a morphism and an interface &
   App.~\ref{app:checks} \\
 \end{longtable}
