@@ -114,7 +114,7 @@ def closedListing : Listing Q onlyC .closed Unit where
   accepted _ := single_accepted fun _ _ hk _ => by simp [Q] at hk
   distinct _ _ _ := rfl
   exhaustive δ h := by
-    rcases h.admissible.single_or_pair (fun _ => 0) (linkableAt_of_no_partner _ noPartner) with
+    rcases h.admissible.single_or_pair (fun _ => 0) (requiredAt_of_no_partner _ noPartner) with
       ⟨i, rfl⟩ | ⟨i, j, a, b, -, ha, hb, -, hab⟩
     · rcases i with ⟨⟩ | ⟨⟩
       · exact absurd h.complete closed_not_complete_lone

@@ -110,7 +110,7 @@ private theorem ungroup_regroup (s : κ ⊕ (ι ⊕ ζ)) : ungroup (regroup s) =
   rcases s with k | i | z <;> rfl
 
 omit [DecidableEq Symbol] in
-/-- `W ⊎ (X ⊎ Z)` reads the clauses of `(W ⊎ Z) ⊎ X` along `regroup`, with the same support. -/
+/-- `W ⊎ (X ⊎ Z)` is `(W ⊎ Z) ⊎ X` read along `regroup`: same clauses, same extra obligations. -/
 private theorem union_union_eq (W : EnrichedObject κ Symbol) (X : EnrichedObject ι Symbol)
     (Z : EnrichedObject ζ Symbol) :
     W.union (X.union Z) = ((W.union Z).union X).reindex regroup := by
@@ -119,7 +119,7 @@ private theorem union_union_eq (W : EnrichedObject κ Symbol) (X : EnrichedObjec
     rcases s with k | i | z <;> rfl
   · funext a
     apply propext
-    show W.support a ∨ (X.support a ∨ Z.support a) ↔ (W.support a ∨ Z.support a) ∨ X.support a
+    show _ ∨ (_ ∨ _) ↔ (_ ∨ _) ∨ _
     constructor
     · rintro (h | h | h)
       · exact Or.inl (Or.inl h)

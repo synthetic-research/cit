@@ -1,0 +1,38 @@
+python3 -I -B decomposable.py I 3 600
+
+theory I seed 3 universe size 7
+NAMED I ((('f', ('v', 'x'), ('v', 'y')), ('f', ('v', 'u'), ('v', 'v'))),) on ('x', 'y', 'u', 'v') ->
+    1 [('x', ('f', ('v', 'w0'), ('v', 'w1'))), ('y', ('f', ('v', 'w0'), ('v', 'w1'))), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+    -2 [('x', ('v', 'w0')), ('y', ('v', 'w0')), ('u', ('v', 'w0')), ('v', ('v', 'w0'))]
+    1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('f', ('v', 'w0'), ('v', 'w1'))), ('v', ('f', ('v', 'w0'), ('v', 'w1')))]
+    1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+NAMED I ((('v', 'x'), ('f', ('v', 'x'), ('v', 'y'))),) on ('x', 'y') ->
+    1 [('x', ('v', 'w0')), ('y', ('v', 'w0'))]
+NAMED I ((('f', ('v', 'x'), ('v', 'y')), ('c', 'a')),) on ('x', 'y') ->
+    1 [('x', ('c', 'a')), ('y', ('c', 'a'))]
+systems 600 ground substitutions 467754 mismatches 0 non-unitary 17 with negative coefficient 11 max support 4
+order check: systems with >= 2 equations reached 29918 order-dependent 0
+
+python3 -I -B decomposable.py CU 3 300
+
+theory CU seed 3 universe size 8
+NAMED CU ((('f', ('v', 'x'), ('v', 'y')), ('f', ('v', 'u'), ('v', 'v'))),) on ('x', 'y', 'u', 'v') ->
+    4 [('x', ('c', 'e')), ('y', ('c', 'e')), ('u', ('c', 'e')), ('v', ('c', 'e'))]
+    1 [('x', ('c', 'e')), ('y', ('f', ('v', 'w0'), ('v', 'w1'))), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+    -2 [('x', ('c', 'e')), ('y', ('v', 'w0')), ('u', ('c', 'e')), ('v', ('v', 'w0'))]
+    -2 [('x', ('c', 'e')), ('y', ('v', 'w0')), ('u', ('v', 'w0')), ('v', ('c', 'e'))]
+    1 [('x', ('f', ('v', 'w0'), ('v', 'w1'))), ('y', ('c', 'e')), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+    -2 [('x', ('v', 'w0')), ('y', ('c', 'e')), ('u', ('c', 'e')), ('v', ('v', 'w0'))]
+    -2 [('x', ('v', 'w0')), ('y', ('c', 'e')), ('u', ('v', 'w0')), ('v', ('c', 'e'))]
+    -1 [('x', ('v', 'w0')), ('y', ('v', 'w0')), ('u', ('v', 'w0')), ('v', ('v', 'w0'))]
+    1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('c', 'e')), ('v', ('f', ('v', 'w0'), ('v', 'w1')))]
+    1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('f', ('v', 'w0'), ('v', 'w1'))), ('v', ('c', 'e'))]
+    1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('v', 'w0')), ('v', ('v', 'w1'))]
+    1 [('x', ('v', 'w0')), ('y', ('v', 'w1')), ('u', ('v', 'w1')), ('v', ('v', 'w0'))]
+NAMED CU ((('v', 'x'), ('f', ('v', 'x'), ('v', 'y'))),) on ('x', 'y') ->
+    1 [('x', ('v', 'w0')), ('y', ('c', 'e'))]
+NAMED CU ((('f', ('v', 'x'), ('v', 'y')), ('c', 'a')),) on ('x', 'y') ->
+    1 [('x', ('c', 'a')), ('y', ('c', 'e'))]
+    1 [('x', ('c', 'e')), ('y', ('c', 'a'))]
+systems 300 ground substitutions 375808 mismatches 0 non-unitary 29 with negative coefficient 11 max support 13
+order check: systems with >= 2 equations reached 33553 order-dependent 0
