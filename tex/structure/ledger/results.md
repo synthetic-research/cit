@@ -182,18 +182,18 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-147](#str-147) | Proposition 7.13 | Executing part of a plain programme | partly Lean | 3 | [sections/s7-plain.tex:498](../sections/s7-plain.tex#L498) |
 | [STR-148](#str-148) | Theorem 7.14 | Execution on the private symbols composes | by hand |  | [sections/s7-plain.tex:573](../sections/s7-plain.tex#L573) |
 | [STR-149](#str-149) | Theorem 7.15 | Stubs encode ground requirements | by hand |  | [sections/s7-plain.tex:630](../sections/s7-plain.tex#L630) |
-| [STR-150](#str-150) | Theorem 7.16 | Labelled and ground stubs | by hand |  | [sections/s7-plain.tex:653](../sections/s7-plain.tex#L653) |
-| [STR-151](#str-151) | Definition 7.17 | Executed links |  |  | [sections/s7-plain.tex:711](../sections/s7-plain.tex#L711) |
-| [STR-152](#str-152) | Example 7.18 | Sealing a link | by hand |  | [sections/s7-plain.tex:754](../sections/s7-plain.tex#L754) |
-| [STR-153](#str-153) | Theorem 7.19 | Sealing without stubs loses eligibility | by hand |  | [sections/s7-plain.tex:821](../sections/s7-plain.tex#L821) |
-| [STR-154](#str-154) | Proposition 7.20 | Lower bounds for plain representations | by hand |  | [sections/s7-plain.tex:883](../sections/s7-plain.tex#L883) |
-| [STR-312](#str-312) | Theorem 7.21 | Private links are forced | by hand |  | [sections/s7-plain.tex:954](../sections/s7-plain.tex#L954) |
-| [STR-313](#str-313) | Proposition 7.22 | How many links | by hand |  | [sections/s7-plain.tex:969](../sections/s7-plain.tex#L969) |
-| [STR-155](#str-155) | Theorem 7.23 | Caps and marked caps | by hand |  | [sections/s7-plain.tex:1058](../sections/s7-plain.tex#L1058) |
-| [STR-314](#str-314) | Definition 7.24 | Transparent wires |  |  | [sections/s7-plain.tex:1122](../sections/s7-plain.tex#L1122) |
-| [STR-315](#str-315) | Theorem 7.25 | Executing a live public link | by hand |  | [sections/s7-plain.tex:1154](../sections/s7-plain.tex#L1154) |
-| [STR-156](#str-156) | Proposition 7.26 | A symmetric boundary | partly Lean | 1 | [sections/s7-plain.tex:1211](../sections/s7-plain.tex#L1211) |
-| [STR-157](#str-157) | Proposition 7.27 | Weights need cycles | by hand |  | [sections/s7-plain.tex:1254](../sections/s7-plain.tex#L1254) |
+| [STR-150](#str-150) | Theorem 7.16 | Labelled and ground stubs | by hand |  | [sections/s7-plain.tex:654](../sections/s7-plain.tex#L654) |
+| [STR-151](#str-151) | Definition 7.17 | Executed links |  |  | [sections/s7-plain.tex:712](../sections/s7-plain.tex#L712) |
+| [STR-152](#str-152) | Example 7.18 | Sealing a link | by hand |  | [sections/s7-plain.tex:755](../sections/s7-plain.tex#L755) |
+| [STR-153](#str-153) | Theorem 7.19 | Sealing without stubs loses eligibility | by hand |  | [sections/s7-plain.tex:822](../sections/s7-plain.tex#L822) |
+| [STR-154](#str-154) | Proposition 7.20 | Lower bounds for plain representations | by hand |  | [sections/s7-plain.tex:884](../sections/s7-plain.tex#L884) |
+| [STR-312](#str-312) | Theorem 7.21 | Private links are forced | by hand |  | [sections/s7-plain.tex:955](../sections/s7-plain.tex#L955) |
+| [STR-313](#str-313) | Proposition 7.22 | How many links | by hand |  | [sections/s7-plain.tex:970](../sections/s7-plain.tex#L970) |
+| [STR-155](#str-155) | Theorem 7.23 | Caps and marked caps | by hand |  | [sections/s7-plain.tex:1059](../sections/s7-plain.tex#L1059) |
+| [STR-314](#str-314) | Definition 7.24 | Transparent wires |  |  | [sections/s7-plain.tex:1123](../sections/s7-plain.tex#L1123) |
+| [STR-315](#str-315) | Theorem 7.25 | Executing a live public link | by hand |  | [sections/s7-plain.tex:1155](../sections/s7-plain.tex#L1155) |
+| [STR-156](#str-156) | Proposition 7.26 | A symmetric boundary | partly Lean | 1 | [sections/s7-plain.tex:1212](../sections/s7-plain.tex#L1212) |
+| [STR-157](#str-157) | Proposition 7.27 | Weights need cycles | by hand |  | [sections/s7-plain.tex:1255](../sections/s7-plain.tex#L1255) |
 | [STR-158](#str-158) | Example 8.1 | A partner arrives |  |  | [sections/s8-sources.tex:16](../sections/s8-sources.tex#L16) |
 | [STR-159](#str-159) | Fact 8.2 | Structural maximality is maximality | Lean | 3 | [sections/s8-sources.tex:66](../sections/s8-sources.tex#L66) |
 | [STR-160](#str-160) | Theorem 8.3 | Structural maximality is not a functor | by hand |  | [sections/s8-sources.tex:115](../sections/s8-sources.tex#L115) |
@@ -5392,7 +5392,7 @@ with the same objects, isomorphisms and residuals.
 
 <a id="str-150"></a>
 
-- Label `thm:B2`; [sections/s7-plain.tex:653–672](../sections/s7-plain.tex#L653); Section 7.4 (Plain representations).
+- Label `thm:B2`; [sections/s7-plain.tex:654–673](../sections/s7-plain.tex#L654); Section 7.4 (Plain representations).
 - Proofs: [sections/app-proofs-plain.tex:494–517](../sections/app-proofs-plain.tex#L494).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.25](#str-042), [Lemma 3.24](#str-041), [Theorem 7.15](#str-149), [Theorem 6.8](#str-108), [Fact 3.17](#str-034).
@@ -5424,7 +5424,7 @@ $P^{\mathrm{stub}} := r(P_H) + \Stub(P)$.
 
 <a id="str-151"></a>
 
-- Label `def:executed-links`; [sections/s7-plain.tex:711–739](../sections/s7-plain.tex#L711); Section 7.5 (Limits of plain representations).
+- Label `def:executed-links`; [sections/s7-plain.tex:712–740](../sections/s7-plain.tex#L712); Section 7.5 (Limits of plain representations).
 - Cited by: [Remark A.75](#str-320).
 - Fingerprint `e0c549871afde1ae`.
 
@@ -5462,7 +5462,7 @@ T)_{\Sym}$.
 
 <a id="str-152"></a>
 
-- Label `ex:sealing`; [sections/s7-plain.tex:754–767](../sections/s7-plain.tex#L754); Section 7.5 (Limits of plain representations).
+- Label `ex:sealing`; [sections/s7-plain.tex:755–768](../sections/s7-plain.tex#L755); Section 7.5 (Limits of plain representations).
 - Status: by hand, proof in the paper
 - Fingerprint `1deb2500238bebe7`.
 
@@ -5485,7 +5485,7 @@ $\emptyconf$, from two classes against one.
 
 <a id="str-153"></a>
 
-- Label `thm:C0`; [sections/s7-plain.tex:821–832](../sections/s7-plain.tex#L821); Section 7.5 (Limits of plain representations).
+- Label `thm:C0`; [sections/s7-plain.tex:822–833](../sections/s7-plain.tex#L822); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:1371–1404](../sections/app-proofs-plain.tex#L1371).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
@@ -5509,8 +5509,8 @@ structural maximality executes a public link.
 
 <a id="str-154"></a>
 
-- Label `prop:LB`; [sections/s7-plain.tex:883–902](../sections/s7-plain.tex#L883); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/s7-plain.tex:905–919](../sections/s7-plain.tex#L905).
+- Label `prop:LB`; [sections/s7-plain.tex:884–903](../sections/s7-plain.tex#L884); Section 7.5 (Limits of plain representations).
+- Proofs: [sections/s7-plain.tex:906–920](../sections/s7-plain.tex#L906).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition A.82](#str-209).
 - Fingerprint `6d76318fd579e883`, proofs `f8f87890315ed354`.
@@ -5540,7 +5540,7 @@ programme, over any symbols, fresh private ones included.
 
 <a id="str-312"></a>
 
-- Label `thm:private-links`; [sections/s7-plain.tex:954–962](../sections/s7-plain.tex#L954); Section 7.5 (Limits of plain representations).
+- Label `thm:private-links`; [sections/s7-plain.tex:955–963](../sections/s7-plain.tex#L955); Section 7.5 (Limits of plain representations).
 - Status: by hand, proof in the paper
 - Fingerprint `d9e06b117d63bf02`.
 
@@ -5558,7 +5558,7 @@ observational normal form.
 
 <a id="str-313"></a>
 
-- Label `prop:how-many-links`; [sections/s7-plain.tex:969–986](../sections/s7-plain.tex#L969); Section 7.5 (Limits of plain representations).
+- Label `prop:how-many-links`; [sections/s7-plain.tex:970–987](../sections/s7-plain.tex#L970); Section 7.5 (Limits of plain representations).
 - Status: by hand, proof in the paper
 - Fingerprint `ec5ead33059fb26f`.
 
@@ -5585,7 +5585,7 @@ Under structural maximality:
 
 <a id="str-155"></a>
 
-- Label `thm:caps`; [sections/s7-plain.tex:1058–1088](../sections/s7-plain.tex#L1058); Section 7.5 (Limits of plain representations).
+- Label `thm:caps`; [sections/s7-plain.tex:1059–1089](../sections/s7-plain.tex#L1059); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:2362–2428](../sections/app-proofs-plain.tex#L2362).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.66](#str-203), [Fact 2.6](#str-010), [Theorem A.69](#str-206).
@@ -5628,7 +5628,7 @@ Under completeness, let $\lambda = (\ell, m)$ be a public link of $P$, $c
 
 <a id="str-314"></a>
 
-- Label `def:transparent-wires`; [sections/s7-plain.tex:1122–1140](../sections/s7-plain.tex#L1122); Section 7.5 (Limits of plain representations).
+- Label `def:transparent-wires`; [sections/s7-plain.tex:1123–1141](../sections/s7-plain.tex#L1123); Section 7.5 (Limits of plain representations).
 - Fingerprint `cf0f6e9ab5d6b4ad`.
 
 ```latex
@@ -5655,7 +5655,7 @@ $h$ nor $g$ occurs.
 
 <a id="str-315"></a>
 
-- Label `thm:transparent`; [sections/s7-plain.tex:1154–1171](../sections/s7-plain.tex#L1154); Section 7.5 (Limits of plain representations).
+- Label `thm:transparent`; [sections/s7-plain.tex:1155–1172](../sections/s7-plain.tex#L1155); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:1751–1770](../sections/app-proofs-plain.tex#L1751), [sections/app-proofs-plain.tex:1969–1996](../sections/app-proofs-plain.tex#L1969).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.73](#str-318), [Theorem A.68](#str-205), [Theorem A.69](#str-206), [Theorem 7.23](#str-155), [Definition 7.6](#str-140), [Lemma A.72](#str-317).
@@ -5685,7 +5685,7 @@ Let $\lambda = (\ell, m)$ be a public link of $P$ and $c := \sym(\lambda)$.
 
 <a id="str-156"></a>
 
-- Label `prop:symmetric-boundary`; [sections/s7-plain.tex:1211–1234](../sections/s7-plain.tex#L1211); Section 7.5 (Limits of plain representations).
+- Label `prop:symmetric-boundary`; [sections/s7-plain.tex:1212–1235](../sections/s7-plain.tex#L1212); Section 7.5 (Limits of plain representations).
 - Proofs: [sections/app-proofs-plain.tex:2462–2503](../sections/app-proofs-plain.tex#L2462).
 - Status: partly Lean: (1) under structural maximality, Examples.WitnessSymmetry.direct_maximal (F15), at main 8438f77d; by hand: the rest, proof in the paper
 - Lean: [`Examples.WitnessSymmetry.direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean#L869).
@@ -5720,8 +5720,8 @@ a$ and $\sy d$ do not occur.
 
 <a id="str-157"></a>
 
-- Label `prop:weights-need-cycles`; [sections/s7-plain.tex:1254–1265](../sections/s7-plain.tex#L1254); Section 7.5 (Limits of plain representations).
-- Proofs: [sections/s7-plain.tex:1268–1281](../sections/s7-plain.tex#L1268).
+- Label `prop:weights-need-cycles`; [sections/s7-plain.tex:1255–1266](../sections/s7-plain.tex#L1255); Section 7.5 (Limits of plain representations).
+- Proofs: [sections/s7-plain.tex:1269–1282](../sections/s7-plain.tex#L1269).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.3](#str-180).
 - Fingerprint `406a5fd0a1aafb4f`, proofs `4f5f3a0ebfafdc59`.
@@ -10045,9 +10045,9 @@ staging agrees with the direct execution on sets
 (Proposition~\ref{prop:redundancy}).
 ```
 
-### sections/s7-plain.tex:921
+### sections/s7-plain.tex:922
 
-- [sections/s7-plain.tex:921–938](../sections/s7-plain.tex#L921); Section A (Proofs).
+- [sections/s7-plain.tex:922–939](../sections/s7-plain.tex#L922); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `e9f6d833a8b80ef6`.
 
@@ -10072,9 +10072,9 @@ it requires, fixed by the literal of the list, and the value, fixed by the
 unifier, diverge, and a plain programme records only values.
 ```
 
-### sections/s7-plain.tex:1339
+### sections/s7-plain.tex:1340
 
-- [sections/s7-plain.tex:1339–1347](../sections/s7-plain.tex#L1339); Section A (Proofs).
+- [sections/s7-plain.tex:1340–1348](../sections/s7-plain.tex#L1340); Section A (Proofs).
 - Status: open
 - Fingerprint `b34556c16d656607`.
 
