@@ -22,14 +22,14 @@ their symmetric isomorphisms (`SymmetricIso`, in `TranscendentalSyntaxMathlib.Li
 * **Faithfulness and fullness** (`expansion_injective`, `expansion_bijective`,
   `acceptedExpansion_bijective`). `E` is a bijection from the symmetric isomorphisms `δ' → δ''`
   onto the isomorphisms `exp(δ') → exp(δ'')`, over pieces no two of which are isomorphic, as no
-  two representatives of classes are (`EnrichedObject.eq_of_isomorphic_rep`). This is the
+  two representatives of classes are (`Programme.eq_of_isomorphic_rep`). This is the
   package's bijection between pairs and isomorphisms of expansions
   (`frameExpansionIso_injective`, `frameExpansionIso_surjective`). Its fullness descends an
   isomorphism of expansions through the map of copies, which rests on the core's
   `Staging.toFun_offset_add` (an isomorphism of expansions maps copies onto copies), proved from
   the two halves of the decomposition lemma (`TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Decomposition`).
 * **Every object of `U` is isomorphic to an expansion** (`exists_accepted_iso_expand`): the
-  core's Theorem 6.11(1) (`EnrichedObject.expansionClass_surjective`).
+  core's Theorem 6.11(1) (`Programme.expansionClass_surjective`).
 * **Part 1, classes** (`SymmetricClass`, `SymmetricClass.expansionEquiv`). Expansion induces a
   bijection from the symmetric classes onto the classes of `X + W` on `B`, which keeps residuals
   up to variants (`SymmetricClass.residual_expansionClass`). So, for every clause `η`, the
@@ -39,7 +39,7 @@ their symmetric isomorphisms (`SymmetricIso`, in `TranscendentalSyntaxMathlib.Li
   isomorphically onto `Aut(exp(δ'))`, as groups.
 * **Part 3, fibres** (`expansionClass_eq_iff_toSymmetricClass_eq`,
   `expansionClass_eq_expand_iff`). Two classes of `X ∖ A + W` on `B` have the same image under
-  the core's `q` (`EnrichedObject.expansionClass`) exactly when they lie in one symmetric class
+  the core's `q` (`Programme.expansionClass`) exactly when they lie in one symmetric class
   (`toSymmetricClass`): the fibre of `q` over the class of `exp(δ')` is the set of classes
   contained in the symmetric class of `δ'`.
 * **The paragraph after the proof** (`finsum_inv_autCard_symmetricClass`). By parts 2 and 3, the
@@ -53,13 +53,13 @@ its copies whether or not `W` is free of `A`: a link between an instance of `W` 
 inner. Neither rigidity nor finiteness is assumed.
 
 Core declarations used: `Staging.offset_add_lt_length`, `Staging.exists_block`,
-`EnrichedObject.exposedPieces_rep`, `EnrichedObject.admissible_staged`,
-`EnrichedObject.accepted_expand`, `EnrichedObject.residual_expand_variant`,
-`EnrichedObject.residual_variant`, `EnrichedObject.eq_of_isomorphic_rep`,
-`EnrichedObject.expansionClass`, `EnrichedObject.expansionClass_mk`,
-`EnrichedObject.expansionClass_surjective`, `EnrichedExecution.mk_eq_mk`,
-`EnrichedExecution.exists_mk`, `EnrichedExecution.residual_mk`,
-`EnrichedExecution.residual_values`, `EnrichedExecution.isomorphic_rep`. Package declarations
+`Programme.exposedPieces_rep`, `Programme.admissible_staged`,
+`Programme.accepted_expand`, `Programme.residual_expand_variant`,
+`Programme.residual_variant`, `Programme.eq_of_isomorphic_rep`,
+`Programme.expansionClass`, `Programme.expansionClass_mk`,
+`Programme.expansionClass_surjective`, `ProgrammeExecution.mk_eq_mk`,
+`ProgrammeExecution.exists_mk`, `ProgrammeExecution.residual_mk`,
+`ProgrammeExecution.residual_values`, `ProgrammeExecution.isomorphic_rep`. Package declarations
 used: `frameExpansionIso`, `frameExpansionIso_apply_inr`, `frameExpansionIso_apply_inl`,
 `frameExpansionIso_injective`, `frameExpansionIso_surjective`, `Frame.isos_toFun`,
 `InstanceIso.ofIso`, `InstanceIso.toIso`, `InstanceIso.autCard_eq_of_isomorphic`,
@@ -231,15 +231,15 @@ end Staged
 
 section Hiding
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : EnrichedObject ι Symbol}
-  {A : Symbol → Prop} {W : EnrichedObject κ Symbol} {B : Symbol → Prop}
-  {δ₁ δ₂ δ₃ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A)}
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : Programme ι Symbol}
+  {A : Symbol → Prop} {W : Programme κ Symbol} {B : Symbol → Prop}
+  {δ₁ δ₂ δ₃ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)}
 
 omit [DecidableEq Symbol] in
 /-- The representatives of the classes of `X` on `A` are solvable. -/
-theorem solvable_rep (c : EnrichedExecution X A) :
-    (EnrichedExecution.rep X A c).Solvable X.values :=
-  (EnrichedExecution.rep_accepted X A c).solvable
+theorem solvable_rep (c : ProgrammeExecution X A) :
+    (ProgrammeExecution.rep X A c).Solvable X.values :=
+  (ProgrammeExecution.rep_accepted X A c).solvable
 
 namespace SymmetricIso
 
@@ -247,23 +247,23 @@ namespace SymmetricIso
 over `X ∖ A + W` on `B`: the expansion `E(π, g)`. -/
 noncomputable def acceptedExpansion (h₁ : (W.union (X.hide A)).Accepted B δ₁)
     (h₂ : (W.union (X.hide A)).Accepted B δ₂)
-    (f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂) :
-    InstanceIso (expand X.values (EnrichedExecution.rep X A) δ₁)
-      (expand X.values (EnrichedExecution.rep X A) δ₂) :=
-  f.expansion EnrichedObject.exposedPieces_rep solvable_rep (EnrichedObject.admissible_staged h₁)
-    (EnrichedObject.admissible_staged h₂)
+    (f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂) :
+    InstanceIso (expand X.values (ProgrammeExecution.rep X A) δ₁)
+      (expand X.values (ProgrammeExecution.rep X A) δ₂) :=
+  f.expansion Programme.exposedPieces_rep solvable_rep (Programme.admissible_staged h₁)
+    (Programme.admissible_staged h₂)
 
 /-- `E` preserves identities. -/
 theorem acceptedExpansion_refl (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
-    (refl δ₁ : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₁).acceptedExpansion h₁ h₁ =
+    (refl δ₁ : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁).acceptedExpansion h₁ h₁ =
       InstanceIso.refl _ :=
   expansion_refl _
 
 /-- `E` preserves composition. -/
 theorem acceptedExpansion_trans (h₁ : (W.union (X.hide A)).Accepted B δ₁)
     (h₂ : (W.union (X.hide A)).Accepted B δ₂) (h₃ : (W.union (X.hide A)).Accepted B δ₃)
-    (f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂)
-    (g : SymmetricIso X.values (EnrichedExecution.rep X A) δ₂ δ₃) :
+    (f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂)
+    (g : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₂ δ₃) :
     (f.trans linksAtInstances_rep g).acceptedExpansion h₁ h₃ =
       (f.acceptedExpansion h₁ h₂).trans (g.acceptedExpansion h₂ h₃) :=
   expansion_trans _ _ _ f g
@@ -272,40 +272,40 @@ theorem acceptedExpansion_trans (h₁ : (W.union (X.hide A)).Accepted B δ₁)
 `exp(δ₁) → exp(δ₂)`, for `A ⊆ B`. -/
 theorem acceptedExpansion_bijective (hAB : ∀ s, A s → B s) (h₁ : (W.union (X.hide A)).Accepted B δ₁)
     (h₂ : (W.union (X.hide A)).Accepted B δ₂) :
-    Function.Bijective (fun f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂ =>
+    Function.Bijective (fun f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂ =>
       f.acceptedExpansion h₁ h₂) :=
-  expansion_bijective _ _ hAB EnrichedObject.eq_of_isomorphic_rep _ _
+  expansion_bijective _ _ hAB Programme.eq_of_isomorphic_rep _ _
 
 /-- **`E` keeps residuals up to variants** (Theorem 6.33): for `A ⊆ B`, symmetrically isomorphic
 accepted interactions over `X ∖ A + W` have variant residuals, as their expansions are isomorphic
 and expansion keeps residuals up to variants. -/
 theorem residual_variant (hAB : ∀ s, A s → B s) (h₁ : (W.union (X.hide A)).Accepted B δ₁)
     (h₂ : (W.union (X.hide A)).Accepted B δ₂)
-    (f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂) :
+    (f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂) :
     LabelledClause.Variant ((W.union (X.hide A)).residual δ₁)
       ((W.union (X.hide A)).residual δ₂) := by
-  have hE₁ := EnrichedObject.accepted_expand hAB h₁
-  have hE₂ := EnrichedObject.accepted_expand hAB h₂
+  have hE₁ := Programme.accepted_expand hAB h₁
+  have hE₂ := Programme.accepted_expand hAB h₂
   have e := (f.acceptedExpansion h₁ h₂).toIso (linksAtInstances_of_admissible hE₁.admissible)
     (linksAtInstances_of_admissible hE₂.admissible)
-  exact ((EnrichedObject.residual_expand_variant hAB h₁).symm.trans
-    (EnrichedObject.residual_variant e hE₁.solvable)).trans
-      (EnrichedObject.residual_expand_variant hAB h₂)
+  exact ((Programme.residual_expand_variant hAB h₁).symm.trans
+    (Programme.residual_variant e hE₁.solvable)).trans
+      (Programme.residual_expand_variant hAB h₂)
 
 end SymmetricIso
 
 /-- **Every object of `U` is isomorphic to an expansion** (Theorem 6.33, from the core's
-Theorem 6.11(1), `EnrichedObject.expansionClass_surjective`): for `A ⊆ B` and `W` free of `A`,
+Theorem 6.11(1), `Programme.expansionClass_surjective`): for `A ⊆ B` and `W` free of `A`,
 every accepted interaction over `X + W` on `B` is isomorphic to the expansion of an accepted
 interaction over `X ∖ A + W`. -/
 theorem exists_accepted_iso_expand (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     {δ : TranscendentalSyntax.Interaction (κ ⊕ ι)} (hδ : (W.union X).Accepted B δ) :
-    ∃ δ' : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A),
+    ∃ δ' : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A),
       ∃ _ : (W.union (X.hide A)).Accepted B δ',
-        Nonempty (InstanceIso (expand X.values (EnrichedExecution.rep X A) δ') δ) := by
-  obtain ⟨c, hc⟩ := EnrichedObject.expansionClass_surjective hAB hW (EnrichedExecution.mk _ B δ hδ)
-  obtain ⟨δ', hδ', rfl⟩ := EnrichedExecution.exists_mk _ B c
-  rw [EnrichedObject.expansionClass_mk, EnrichedExecution.mk_eq_mk] at hc
+        Nonempty (InstanceIso (expand X.values (ProgrammeExecution.rep X A) δ') δ) := by
+  obtain ⟨c, hc⟩ := Programme.expansionClass_surjective hAB hW (ProgrammeExecution.mk _ B δ hδ)
+  obtain ⟨δ', hδ', rfl⟩ := ProgrammeExecution.exists_mk _ B c
+  rw [Programme.expansionClass_mk, ProgrammeExecution.mk_eq_mk] at hc
   obtain ⟨e⟩ := hc
   exact ⟨δ', hδ', ⟨InstanceIso.ofIso e⟩⟩
 
@@ -314,9 +314,9 @@ theorem exists_accepted_iso_expand (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
 variable (X A W B) in
 /-- Symmetric isomorphism of accepted interactions over `X ∖ A + W` on `B`. -/
 def symmetricSetoid :
-    Setoid {δ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A) //
+    Setoid {δ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A) //
       (W.union (X.hide A)).Accepted B δ} where
-  r δ δ' := Nonempty (SymmetricIso X.values (EnrichedExecution.rep X A) δ.1 δ'.1)
+  r δ δ' := Nonempty (SymmetricIso X.values (ProgrammeExecution.rep X A) δ.1 δ'.1)
   iseqv := ⟨fun δ => ⟨SymmetricIso.refl δ.1⟩, fun ⟨f⟩ => ⟨f.symm linksAtInstances_rep⟩,
     fun ⟨f⟩ ⟨g⟩ => ⟨f.trans linksAtInstances_rep g⟩⟩
 
@@ -329,13 +329,13 @@ def SymmetricClass : Type u :=
 namespace SymmetricClass
 
 /-- The symmetric class of an accepted interaction. -/
-def mk (δ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A))
+def mk (δ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A))
     (h : (W.union (X.hide A)).Accepted B δ) : SymmetricClass X A W B :=
   Quotient.mk _ ⟨δ, h⟩
 
 theorem mk_eq_mk {h₁ : (W.union (X.hide A)).Accepted B δ₁}
     {h₂ : (W.union (X.hide A)).Accepted B δ₂} :
-    mk δ₁ h₁ = mk δ₂ h₂ ↔ Nonempty (SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₂) :=
+    mk δ₁ h₁ = mk δ₂ h₂ ↔ Nonempty (SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₂) :=
   ⟨Quotient.exact, fun h => Quotient.sound h⟩
 
 theorem exists_mk (s : SymmetricClass X A W B) : ∃ δ h, mk δ h = s := by
@@ -345,21 +345,21 @@ theorem exists_mk (s : SymmetricClass X A W B) : ∃ δ h, mk δ h = s := by
 /-- **The map of symmetric classes** (Theorem 6.33(1)): the class of the expansion of a
 representative. Symmetrically isomorphic interactions have isomorphic expansions, by `E`. -/
 noncomputable def expansionClass (hAB : ∀ s, A s → B s) :
-    SymmetricClass X A W B → EnrichedExecution (W.union X) B :=
+    SymmetricClass X A W B → ProgrammeExecution (W.union X) B :=
   Quotient.lift
-    (fun δ => EnrichedExecution.mk (W.union X) B (expand X.values (EnrichedExecution.rep X A) δ.1)
-      (EnrichedObject.accepted_expand hAB δ.2))
-    (fun δ δ' (h : Nonempty (SymmetricIso X.values (EnrichedExecution.rep X A) δ.1 δ'.1)) =>
-      h.elim fun f => (EnrichedExecution.mk_eq_mk _ B).2
+    (fun δ => ProgrammeExecution.mk (W.union X) B (expand X.values (ProgrammeExecution.rep X A) δ.1)
+      (Programme.accepted_expand hAB δ.2))
+    (fun δ δ' (h : Nonempty (SymmetricIso X.values (ProgrammeExecution.rep X A) δ.1 δ'.1)) =>
+      h.elim fun f => (ProgrammeExecution.mk_eq_mk _ B).2
         ((isomorphic_iff_nonempty_instanceIso
-          (linksAtInstances_of_admissible (EnrichedObject.accepted_expand hAB δ.2).admissible)
-          (linksAtInstances_of_admissible (EnrichedObject.accepted_expand hAB δ'.2).admissible)).2
+          (linksAtInstances_of_admissible (Programme.accepted_expand hAB δ.2).admissible)
+          (linksAtInstances_of_admissible (Programme.accepted_expand hAB δ'.2).admissible)).2
             ⟨f.acceptedExpansion δ.2 δ'.2⟩))
 
 theorem expansionClass_mk (hAB : ∀ s, A s → B s) (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
     expansionClass hAB (mk δ₁ h₁) =
-      EnrichedExecution.mk (W.union X) B (expand X.values (EnrichedExecution.rep X A) δ₁)
-        (EnrichedObject.accepted_expand hAB h₁) :=
+      ProgrammeExecution.mk (W.union X) B (expand X.values (ProgrammeExecution.rep X A) δ₁)
+        (Programme.accepted_expand hAB h₁) :=
   rfl
 
 /-- Two accepted interactions with isomorphic expansions are symmetrically isomorphic, by the
@@ -369,7 +369,7 @@ theorem expansionClass_injective (hAB : ∀ s, A s → B s) :
   intro s s' h
   obtain ⟨δ₁, h₁, rfl⟩ := exists_mk s
   obtain ⟨δ₂, h₂, rfl⟩ := exists_mk s'
-  rw [expansionClass_mk, expansionClass_mk, EnrichedExecution.mk_eq_mk] at h
+  rw [expansionClass_mk, expansionClass_mk, ProgrammeExecution.mk_eq_mk] at h
   obtain ⟨e⟩ := h
   obtain ⟨f, -⟩ := (SymmetricIso.acceptedExpansion_bijective hAB h₁ h₂).2 (InstanceIso.ofIso e)
   exact mk_eq_mk.2 ⟨f⟩
@@ -378,16 +378,16 @@ theorem expansionClass_injective (hAB : ∀ s, A s → B s) :
 theorem expansionClass_surjective (hAB : ∀ s, A s → B s) (hW : W.Avoids A) :
     Function.Surjective (expansionClass (X := X) (W := W) hAB) := by
   intro d
-  obtain ⟨δ, hδ, rfl⟩ := EnrichedExecution.exists_mk _ B d
+  obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk _ B d
   obtain ⟨δ', hδ', ⟨f⟩⟩ := exists_accepted_iso_expand hAB hW hδ
-  exact ⟨mk δ' hδ', (EnrichedExecution.mk_eq_mk _ B).2 ((isomorphic_iff_nonempty_instanceIso
-    (linksAtInstances_of_admissible (EnrichedObject.accepted_expand hAB hδ').admissible)
+  exact ⟨mk δ' hδ', (ProgrammeExecution.mk_eq_mk _ B).2 ((isomorphic_iff_nonempty_instanceIso
+    (linksAtInstances_of_admissible (Programme.accepted_expand hAB hδ').admissible)
     (linksAtInstances_of_admissible hδ.admissible)).2 ⟨f⟩)⟩
 
 /-- **Classes** (Theorem 6.33(1)): for `A ⊆ B` and `W` free of `A`, expansion induces a bijection
 from the symmetric classes over `X ∖ A + W` on `B` onto the classes of `X + W` on `B`. -/
 noncomputable def expansionEquiv (hAB : ∀ s, A s → B s) (hW : W.Avoids A) :
-    SymmetricClass X A W B ≃ EnrichedExecution (W.union X) B :=
+    SymmetricClass X A W B ≃ ProgrammeExecution (W.union X) B :=
   Equiv.ofBijective _ ⟨expansionClass_injective hAB, expansionClass_surjective hAB hW⟩
 
 @[simp] theorem expansionEquiv_apply (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
@@ -406,28 +406,28 @@ noncomputable def resolvent (s : SymmetricClass X A W B) : Clause Symbol :=
 theorem residual_mk (hAB : ∀ s, A s → B s) (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
     LabelledClause.Variant ((W.union (X.hide A)).residual δ₁) (residual (mk δ₁ h₁)) := by
   obtain ⟨f⟩ := Quotient.mk_out (s := symmetricSetoid X A W B) (⟨δ₁, h₁⟩ :
-    {δ : TranscendentalSyntax.Interaction (κ ⊕ EnrichedExecution X A) //
+    {δ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A) //
       (W.union (X.hide A)).Accepted B δ})
   exact (SymmetricIso.residual_variant hAB (Quotient.out (mk δ₁ h₁)).2 h₁ f).symm
 
 /-- **The bijection keeps residuals up to variants** (Theorem 6.33(1)). -/
 theorem residual_expansionClass (hAB : ∀ s, A s → B s) (s : SymmetricClass X A W B) :
-    LabelledClause.Variant (EnrichedExecution.residual (W.union X) B (expansionClass hAB s))
+    LabelledClause.Variant (ProgrammeExecution.residual (W.union X) B (expansionClass hAB s))
       (residual s) := by
   obtain ⟨δ, h, rfl⟩ := exists_mk s
   rw [expansionClass_mk]
-  exact ((EnrichedExecution.residual_mk _ B _ (EnrichedObject.accepted_expand hAB h)).symm.trans
-    (EnrichedObject.residual_expand_variant hAB h)).trans (residual_mk hAB h)
+  exact ((ProgrammeExecution.residual_mk _ B _ (Programme.accepted_expand hAB h)).symm.trans
+    (Programme.residual_expand_variant hAB h)).trans (residual_mk hAB h)
 
 /-- **Counts** (Theorem 6.33(1)): for every clause `η`, the symmetric classes whose resolvent is a
 variant of `η` are in bijection with the classes in `U_η`. -/
 noncomputable def withResolventEquiv (hAB : ∀ s, A s → B s) (hW : W.Avoids A)
     (η : Clause Symbol) :
     {s : SymmetricClass X A W B // Clause.Variant (resolvent s) η} ≃
-      EnrichedExecution.WithResolvent (W.union X) B η :=
+      ProgrammeExecution.WithResolvent (W.union X) B η :=
   (expansionEquiv hAB hW).subtypeEquiv fun s => by
     have h := (residual_expansionClass hAB s).values
-    rw [EnrichedExecution.residual_values] at h
+    rw [ProgrammeExecution.residual_values] at h
     exact ⟨fun h' => h.trans h', fun h' => h.symm.trans h'⟩
 
 end SymmetricClass
@@ -437,28 +437,28 @@ end SymmetricClass
 /-- **Automorphisms** (Theorem 6.33(2)): for `A ⊆ B` and an accepted interaction `δ'` over
 `X ∖ A + W` on `B`, `E` maps `Aut_sym(δ')` isomorphically onto `Aut(exp(δ'))`. -/
 noncomputable def autMulEquiv (hAB : ∀ s, A s → B s) (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
-    SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₁ ≃*
-      InstanceIso (expand X.values (EnrichedExecution.rep X A) δ₁)
-        (expand X.values (EnrichedExecution.rep X A) δ₁) :=
+    SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁ ≃*
+      InstanceIso (expand X.values (ProgrammeExecution.rep X A) δ₁)
+        (expand X.values (ProgrammeExecution.rep X A) δ₁) :=
   MulEquiv.ofBijective
     ({ toFun := fun f => f.acceptedExpansion h₁ h₁
        map_one' := SymmetricIso.acceptedExpansion_refl h₁
        map_mul' := fun f g => SymmetricIso.acceptedExpansion_trans h₁ h₁ h₁ g f } :
-      SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₁ →*
-        InstanceIso (expand X.values (EnrichedExecution.rep X A) δ₁)
-          (expand X.values (EnrichedExecution.rep X A) δ₁))
+      SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁ →*
+        InstanceIso (expand X.values (ProgrammeExecution.rep X A) δ₁)
+          (expand X.values (ProgrammeExecution.rep X A) δ₁))
     (SymmetricIso.acceptedExpansion_bijective hAB h₁ h₁)
 
 @[simp] theorem autMulEquiv_apply (hAB : ∀ s, A s → B s)
     (h₁ : (W.union (X.hide A)).Accepted B δ₁)
-    (f : SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₁) :
+    (f : SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁) :
     autMulEquiv hAB h₁ f = f.acceptedExpansion h₁ h₁ :=
   rfl
 
 /-- `|Aut_sym(δ')| = |Aut(exp(δ'))|`. -/
 theorem card_symmetricIso_self (hAB : ∀ s, A s → B s) (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
-    Nat.card (SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₁) =
-      InstanceIso.autCard (expand X.values (EnrichedExecution.rep X A) δ₁) :=
+    Nat.card (SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁) =
+      InstanceIso.autCard (expand X.values (ProgrammeExecution.rep X A) δ₁) :=
   Nat.card_congr (autMulEquiv hAB h₁).toEquiv
 
 /-! ### Fibres -/
@@ -466,28 +466,28 @@ theorem card_symmetricIso_self (hAB : ∀ s, A s → B s) (h₁ : (W.union (X.hi
 /-- The symmetric class of a class of `X ∖ A + W`: isomorphic interactions are symmetrically
 isomorphic, with identities at every instance. -/
 noncomputable def toSymmetricClass :
-    EnrichedExecution (W.union (X.hide A)) B → SymmetricClass X A W B :=
+    ProgrammeExecution (W.union (X.hide A)) B → SymmetricClass X A W B :=
   Quotient.lift (fun δ => SymmetricClass.mk δ.1 δ.2)
     (fun δ δ' (h : TranscendentalSyntax.Interaction.Isomorphic δ.1 δ'.1) =>
       h.elim fun e => SymmetricClass.mk_eq_mk.2 ⟨SymmetricIso.ofInstanceIso (InstanceIso.ofIso e)⟩)
 
 theorem toSymmetricClass_mk (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
-    toSymmetricClass (EnrichedExecution.mk _ B δ₁ h₁) = SymmetricClass.mk δ₁ h₁ :=
+    toSymmetricClass (ProgrammeExecution.mk _ B δ₁ h₁) = SymmetricClass.mk δ₁ h₁ :=
   rfl
 
 /-- The map of symmetric classes after `toSymmetricClass` is the core's map `q`. -/
 theorem expansionClass_toSymmetricClass (hAB : ∀ s, A s → B s)
-    (c : EnrichedExecution (W.union (X.hide A)) B) :
+    (c : ProgrammeExecution (W.union (X.hide A)) B) :
     SymmetricClass.expansionClass hAB (toSymmetricClass c) =
-      EnrichedObject.expansionClass X A W B hAB c := by
-  obtain ⟨δ, h, rfl⟩ := EnrichedExecution.exists_mk _ B c
+      Programme.expansionClass X A W B hAB c := by
+  obtain ⟨δ, h, rfl⟩ := ProgrammeExecution.exists_mk _ B c
   rfl
 
 /-- **Fibres** (Theorem 6.33(3)): two classes of `X ∖ A + W` on `B` have the same image under `q`
 exactly when they lie in one symmetric class. -/
 theorem expansionClass_eq_iff_toSymmetricClass_eq (hAB : ∀ s, A s → B s)
-    (c c' : EnrichedExecution (W.union (X.hide A)) B) :
-    EnrichedObject.expansionClass X A W B hAB c = EnrichedObject.expansionClass X A W B hAB c' ↔
+    (c c' : ProgrammeExecution (W.union (X.hide A)) B) :
+    Programme.expansionClass X A W B hAB c = Programme.expansionClass X A W B hAB c' ↔
       toSymmetricClass c = toSymmetricClass c' := by
   rw [← expansionClass_toSymmetricClass hAB c, ← expansionClass_toSymmetricClass hAB c']
   exact (SymmetricClass.expansionClass_injective hAB).eq_iff
@@ -495,12 +495,12 @@ theorem expansionClass_eq_iff_toSymmetricClass_eq (hAB : ∀ s, A s → B s)
 /-- **The fibre of `q` over the class of `exp(δ')`** (Theorem 6.33(3)) is the set of classes
 contained in the symmetric class of `δ'`. -/
 theorem expansionClass_eq_expand_iff (hAB : ∀ s, A s → B s)
-    (h₁ : (W.union (X.hide A)).Accepted B δ₁) (c : EnrichedExecution (W.union (X.hide A)) B) :
-    EnrichedObject.expansionClass X A W B hAB c =
-        EnrichedExecution.mk (W.union X) B (expand X.values (EnrichedExecution.rep X A) δ₁)
-          (EnrichedObject.accepted_expand hAB h₁) ↔
+    (h₁ : (W.union (X.hide A)).Accepted B δ₁) (c : ProgrammeExecution (W.union (X.hide A)) B) :
+    Programme.expansionClass X A W B hAB c =
+        ProgrammeExecution.mk (W.union X) B (expand X.values (ProgrammeExecution.rep X A) δ₁)
+          (Programme.accepted_expand hAB h₁) ↔
       toSymmetricClass c = SymmetricClass.mk δ₁ h₁ := by
-  rw [← EnrichedObject.expansionClass_mk hAB δ₁ h₁]
+  rw [← Programme.expansionClass_mk hAB δ₁ h₁]
   exact expansionClass_eq_iff_toSymmetricClass_eq hAB c _
 
 /-- **The first identity of Theorem 6.27(1), read on symmetric classes** (the paragraph after the
@@ -509,30 +509,30 @@ proof of Theorem 6.33): for `A ⊆ B` and an accepted `δ'` over `X ∖ A + W` o
 contained in the symmetric class of `δ'` and the product over its instances. -/
 theorem finsum_inv_autCard_symmetricClass (hAB : ∀ s, A s → B s)
     (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
-    ∑ᶠ c : {c : EnrichedExecution (W.union (X.hide A)) B //
+    ∑ᶠ c : {c : ProgrammeExecution (W.union (X.hide A)) B //
         toSymmetricClass c = SymmetricClass.mk δ₁ h₁},
-      ((InstanceIso.autCard (EnrichedExecution.rep (W.union (X.hide A)) B c.1) : ℚ≥0))⁻¹ =
-        (pieceAutProduct (EnrichedExecution.rep X A) δ₁ : ℚ≥0) /
-          Nat.card (SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₁) := by
-  set c₀ := EnrichedExecution.mk _ B δ₁ h₁
+      ((InstanceIso.autCard (ProgrammeExecution.rep (W.union (X.hide A)) B c.1) : ℚ≥0))⁻¹ =
+        (pieceAutProduct (ProgrammeExecution.rep X A) δ₁ : ℚ≥0) /
+          Nat.card (SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁) := by
+  set c₀ := ProgrammeExecution.mk _ B δ₁ h₁
   have hfib := finsum_inv_autCard_fibre hAB (c₀ := c₀) rfl
   rw [← finsum_comp_equiv (Equiv.subtypeEquivRight fun c =>
     (expansionClass_eq_iff_toSymmetricClass_eq hAB c c₀).symm)] at hfib
-  have hprod : hiddenAutProduct c₀ = pieceAutProduct (EnrichedExecution.rep X A) δ₁ := by
+  have hprod : hiddenAutProduct c₀ = pieceAutProduct (ProgrammeExecution.rep X A) δ₁ := by
     obtain ⟨f⟩ := (isomorphic_iff_nonempty_instanceIso
       (linksAtInstances_of_admissible h₁.admissible)
-      (linksAtInstances_of_admissible (EnrichedExecution.rep_accepted _ B c₀).admissible)).1
-        (EnrichedExecution.isomorphic_rep _ B δ₁ h₁)
+      (linksAtInstances_of_admissible (ProgrammeExecution.rep_accepted _ B c₀).admissible)).1
+        (ProgrammeExecution.isomorphic_rep _ B δ₁ h₁)
     unfold hiddenAutProduct pieceAutProduct
     exact f.prod_map_instances _
-  have hcard : InstanceIso.autCard (EnrichedExecution.rep (W.union X) B
-      (EnrichedObject.expansionClass X A W B hAB c₀)) =
-        Nat.card (SymmetricIso X.values (EnrichedExecution.rep X A) δ₁ δ₁) := by
+  have hcard : InstanceIso.autCard (ProgrammeExecution.rep (W.union X) B
+      (Programme.expansionClass X A W B hAB c₀)) =
+        Nat.card (SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁) := by
     rw [card_symmetricIso_self hAB h₁]
     exact InstanceIso.autCard_eq_of_isomorphic
-      (linksAtInstances_of_admissible (EnrichedObject.accepted_expand hAB h₁).admissible)
-      (linksAtInstances_of_admissible (EnrichedExecution.rep_accepted _ B _).admissible)
-      (EnrichedExecution.isomorphic_rep _ B _ _)
+      (linksAtInstances_of_admissible (Programme.accepted_expand hAB h₁).admissible)
+      (linksAtInstances_of_admissible (ProgrammeExecution.rep_accepted _ B _).admissible)
+      (ProgrammeExecution.isomorphic_rep _ B _ _)
   rw [hprod, hcard] at hfib
   exact hfib
 

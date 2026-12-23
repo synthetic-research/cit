@@ -568,7 +568,7 @@
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "partly Lean",
-   "status": "partly Lean: split_scanner_weighted_unique (one class), split_scanner_enriched_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper",
+   "status": "partly Lean: split_scanner_weighted_unique (one class), split_scanner_programme_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper",
    "lean": [],
    "proofs": [
     {
@@ -1622,7 +1622,7 @@
    "section": "4.9",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
-   "status": "partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_enriched_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables",
+   "status": "partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_programme_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables",
    "lean": [],
    "proofs": [
     {

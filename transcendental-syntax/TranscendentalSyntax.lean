@@ -38,7 +38,7 @@ import TranscendentalSyntax.Execution.Roles
 import TranscendentalSyntax.Execution.Stuck
 import TranscendentalSyntax.Execution.Trees
 import TranscendentalSyntax.Execution.Labelled.Embedding
-import TranscendentalSyntax.Execution.Labelled.Enriched
+import TranscendentalSyntax.Execution.Labelled.Programmes
 import TranscendentalSyntax.Execution.Labelled.Objects
 import TranscendentalSyntax.Execution.Labelled.Union
 import TranscendentalSyntax.Staging.Associativity
@@ -115,7 +115,7 @@ import TranscendentalSyntax.Examples.Staging.StagingBySymbols
 import TranscendentalSyntax.Examples.Staging.Stranding
 import TranscendentalSyntax.Examples.Staging.WitnessSymmetry
 import TranscendentalSyntax.Examples.Staging.WitnessSymmetryBySymbols
-import TranscendentalSyntax.Examples.Execution.EnrichedLabels
+import TranscendentalSyntax.Examples.Execution.LabelsAtWork
 import TranscendentalSyntax.Examples.Execution.Instantiation
 import TranscendentalSyntax.Examples.Tests.LocatedLinear
 import TranscendentalSyntax.Examples.Tests.Presentations
