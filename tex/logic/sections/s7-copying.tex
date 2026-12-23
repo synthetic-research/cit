@@ -2186,41 +2186,94 @@ Propositions~\ref{proofs:prop:wire}(2) and~\ref{proofs:prop:q-plus}, and
 Corollary~\ref{proofs:cor:rec}(1)); so there the failure comes from the
 exponential.
 
-Whatever the lift, \intv\ and \tgt\ types fail on ${!!\alpha} \vdash
-\alpha$ at the bounded foci. The proofs of
-Lemma~\ref{copying:lem-depth-two} differ only in the weight of one clause,
-and the outcomes that a bounded focus accepts cannot grow with that
-weight.
+At a focus that absorbs a scalar $c \ne \zs$, the clause $h$ may meet
+points of ${!!A}$, but $c$ itself acts on uniform points, as in
+Proposition~\ref{prop:absorbed-act}. So one sequent settles the question
+for every lift, in every kind and at every focus.
 
-\begin{theorem}[The closure kinds at bounded foci]\label{copying:thm-bounded-depth-two}
-Fix a bounded focus and a lift to \intv\ types or to \tgt\ types. With
-$\sy b$ and $\der^{(2)}$ as in Lemma~\ref{copying:lem-depth-two}, the
-series
-\[
-  \der^{(2)} + \lambda \, [\sy b^-(c_1)], \qquad \lambda \in [0, \infty),
-\]
-are pairwise distinct uniform points of ${!!\alpha} \vdash \alpha$, and
-only those with $\lambda \in \mathbb{N}$ are series of proofs in MELL,
-with or without the nullary mix rule. So at a bounded focus, such as
-$\Fone$ and $\Fe$, no lift to \intv\ or \tgt\ types characterises
-intuitionistic MELL.
+\begin{theorem}[One sequent for every lift]\label{copying:thm-one-sequent}
+At every focus, and for every lift of the exponential to \compat, \intv\
+or \tgt\ types, the sequent ${!!\alpha} \vdash \alpha$ of intuitionistic
+MELL has a uniform point that is not the series of a proof in MELL, with
+or without the nullary mix rule. At each focus and in each kind, one
+series serves every lift. With $\sy b$, $\der^{(2)}$ and $h = [\sy
+b^-(c_1)]$ as in Theorem~\ref{copying:thm-closure-depth-two}, it can be
+taken to be
+\begin{enumerate}
+\item in \compat\ types, at every focus, $\der^{(2)} + h_2^2$, with $h_2 =
+  [\sy b^-(c_{(2)}(c_1, c_1))]$ as in Theorem~\ref{thm:no-lift}(4);
+\item in \intv\ and \tgt\ types, at every focus that is not absorbing,
+  $\der^{(2)} - h$, the series $\der^{(2)}$ without its clause $h$;
+\item in \intv\ and \tgt\ types, at an absorbing focus, $\der^{(2)} + c$,
+  for any scalar $c \ne \zs$ that the focus absorbs.
+\end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
 
-For $\lambda \in \mathbb{N}$ these are the series of proofs, hence maps
-${!!A} \to A$ in every interpretation (Theorem~\ref{thm:mell-sound}).
-Against a point of ${!!A}$ and a test of $A$, the outcome of the series
-with the factor $\lambda$ is a power series in $\lambda$ with scalar
-coefficients, as an interaction may use the clause $[\sy b^-(c_1)]$ any
-number of times. A bounded focus accepts it for every $\lambda \in
-\mathbb{N}$ only if the coefficients of the positive powers vanish, and
-then it accepts it for every $\lambda$; as the points and the tests of
-these kinds form closed predicates, each series is a map
-(Appendix~\ref{copying:app-bounded-depth-two}). At $\Fe$, \intv\ types
-characterise the proofs of unit-free multiplicative linear logic
-(Theorem~\ref{thm:later}(4)), and \tgt\ types those of $\alpha^* \tm
-\alpha$ (Corollary~\ref{cor:compare}(3)); so there the failure comes
-from the exponential.
+\begin{proof}
+(1) is Theorem~\ref{thm:no-lift}(4) with $\lambda = 1$, and (2) is
+Theorem~\ref{copying:thm-closure-depth-two} with $\lambda = -1$, as a
+focus that is not absorbing absorbs no scalar other than $\zs$
+(Definition~\ref{def:absorbed}). For~(3), fix a lift to \intv\ or \tgt\
+types, let $A = \ival{U}{U'}$ on $\{\sy a\}$ interpret $\alpha$, and let
+$(\{\sy b\}, \varphi_2) := {!!\{\sy a\}}$. By
+Lemma~\ref{interfaces:lem-scalars}(3), $(\der^{(2)} + c) \circ \varphi_2 =
+\der^{(2)} \circ \varphi_2 + c = \der^{(2)} + c$, so $\der^{(2)} + c$ is
+a morphism ${!!\{\sy a\}} \to \{\sy a\}$, and $(\der^{(2)} + c) \circ q =
+\der^{(2)} \circ q + c$ for every point $q$ of ${!!\{\sy a\}}$. As
+$\der^{(2)}$ is a map ${!!A} \to A$ (Theorem~\ref{thm:mell-sound}(1)), it
+sends the guaranteed points of ${!!A}$ into $U$ and the allowed points
+into $U'$ (Theorem~\ref{thm:intervals}(2), with
+Lemma~\ref{lem:karoubi}(2)). Both predicates are closed, and absorbed
+scalars keep every closed predicate (the paragraph after
+Definition~\ref{def:absorbed}); so $\der^{(2)} + c$ sends these points
+there too, and it is a map ${!!A} \to A$, by the same theorem. This holds
+in every interpretation, so $\der^{(2)} + c$ is a uniform point
+(Theorem~\ref{thm:interval-formulas}(2)). Each clause of $\der^{(2)}$ has
+a literal on $\sy b$ (Appendix~\ref{copying:app-depth-two}), and so has
+$h$. So the series $\der^{(2)} + k h$ of the proofs
+(Lemma~\ref{copying:lem-depth-two}) have the weight $0$ at each
+configuration without literals, while $\der^{(2)} + c$ has there the
+weight of $c$, which is positive at some configuration, as $c \ne \zs$.
+\end{proof}
+
+In other words, an absorbed scalar $c$ is a map $\unitp \to \unitp$
+(Propositions~\ref{prop:units} and~\ref{observation:units}), and
+$\der^{(2)} + c$ is the tensor product of the maps $\der^{(2)}$ and $c$,
+read through the unit isomorphisms, as the tensor product of $\Prog$ adds
+series. The series of~(1) and~(2) depend neither on the lift nor on the
+focus. Those of~(2), and all those of
+Theorem~\ref{copying:thm-closure-depth-two}, send every allowed point of
+${!!A}$ where $\der^{(2)}$ sends it, by the proof of that theorem: they
+differ from the series of a proof as series, not on points.
+
+\begin{corollary}[Intuitionistic MELL at every focus]\label{copying:cor-intuitionistic}
+At every focus, no lift of the exponential to \compat, \intv\ or \tgt\
+types characterises intuitionistic MELL, nor MELL, already on ${!!\alpha}
+\vdash \alpha$. In \intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
+$\Fpow$ and $\Frec$ fall under Theorem~\ref{copying:thm-one-sequent}(2),
+and $\Ffin$, $\FGoI$, $\Fset$ and the empty focus under
+Theorem~\ref{copying:thm-one-sequent}(3), with $c = \emptyconf$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every focus is absorbing or not, so Theorem~\ref{copying:thm-one-sequent}
+gives, in each kind, at every focus and for every lift, a uniform point of
+${!!\alpha} \vdash \alpha$ that is not the series of a proof. By
+Proposition~\ref{prop:classes}(3) and Table~\ref{observation:table},
+$\Fe$, $\Fone$, $\foc_+$, $\Fpow$ and $\Frec$ absorb only $\zs$, and
+$\Ffin$, $\FGoI$ and $\Fset$ absorb $\emptyconf$, which satisfies
+$\Ffin$, $\Gg$ and $\Mm$. The empty focus accepts no scalar, so it absorbs
+every scalar (Definition~\ref{def:absorbed}).
+\end{proof}
+
+So the bounded foci are covered too: a bounded focus that accepts some
+scalar is not absorbing (Proposition~\ref{prop:classes}(2)), so it falls
+under Theorem~\ref{copying:thm-one-sequent}(2); the empty focus falls
+under part~(3). The foci $\foc_+$, $\Fpow$ and $\Frec$, where the wire is
+closed and the focus is neither bounded nor absorbing, fall under
+part~(2) because they are not absorbing; the closed wire plays no part.
 
 In \compat\ types, small sequents are characterised, at every focus. The single-point
 interpretations $A_u := (\{\sy a\}, \eqto{u}, \false)$, by point

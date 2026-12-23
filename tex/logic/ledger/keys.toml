@@ -826,9 +826,16 @@ label = "proofs:prop:focus-hb"
 
 [LOG-330]
 label = "copying:thm-bounded-depth-two"
+retired = "removed: subsumed by copying:thm-closure-depth-two at the bounded foci that accept a scalar, which are not absorbing, and by copying:thm-one-sequent(3) at the empty focus"
 
 [LOG-331]
 label = "copying:thm-empty-code"
 
 [LOG-332]
 label = "copying:thm-closure-depth-two"
+
+[LOG-333]
+label = "copying:thm-one-sequent"
+
+[LOG-334]
+label = "copying:cor-intuitionistic"

@@ -79,21 +79,29 @@ $\Fe$, no lift to \compat\ types characterises it even in the quotient
 by point equality, as the classical sequent $\vdash {?\alpha},
 {?\alpha^*}$ shows (Theorem~\ref{thm:no-lift}(5)). No lift to \compat\ types
 characterises intuitionistic MELL at any focus
-(Theorem~\ref{thm:no-lift}(3)), nor the proofs of ${!!\alpha} \vdash
-\alpha$, which have infinitely many series
-(Lemma~\ref{copying:lem-depth-two} and Theorem~\ref{thm:no-lift}(4)); for
-the lift of Theorem~\ref{thm:exponential-types}, an unprovable sequent of
+(Theorem~\ref{thm:no-lift}(3)); for the lift of
+Theorem~\ref{thm:exponential-types}, an unprovable sequent of
 intuitionistic MELL has a uniform point
 (Proposition~\ref{copying:prop-closed-lift}). For \intv\ and \tgt\ types
 no lift characterises intuitionistic MELL, already on $\alpha \vdash
 \alpha$, at every focus where the wire is not closed
 (Section~\ref{sec:closed-wire}), so at four of the five foci
 (Propositions~\ref{prop:absorbed-act} and~\ref{proofs:prop:lowering},
-Theorem~\ref{thm:plain-terms}), nor, on ${!!\alpha} \vdash \alpha$, at
-any bounded focus, $\Fe$ among them
-(Theorem~\ref{copying:thm-bounded-depth-two}); so at none of the five
-foci. Where the wire is closed and the focus is not bounded, as at
-$\Fpow$, $\foc_+$ and $\Frec$, we have not decided it.
+Theorem~\ref{thm:plain-terms}). One sequent settles all three kinds at
+every focus: for every lift, ${!!\alpha} \vdash \alpha$, whose proofs
+have infinitely many series, has a uniform point that is not the series of
+a proof, and at each focus and in each kind one series serves every lift
+(Lemma~\ref{copying:lem-depth-two}, Theorem~\ref{copying:thm-one-sequent}
+and Corollary~\ref{copying:cor-intuitionistic}). In \intv\ and \tgt\
+types, at a focus that is not absorbing, as $\Fe$, $\Fone$, $\foc_+$,
+$\Fpow$ and $\Frec$ are, no point of ${!!A}$ meets the clause in which
+these proofs differ, so its weight can be changed freely
+(Theorems~\ref{copying:thm-empty-code}
+and~\ref{copying:thm-closure-depth-two}); at an absorbing focus, an
+absorbed scalar acts. These failures are for equality of series: at the
+foci that are not absorbing, the series of
+Theorem~\ref{copying:thm-closure-depth-two} agree with the series of a
+proof on every point of ${!!A}$.
 Identifying the maps that agree on points makes the exponential
 idempotent and identifies the series of distinct proofs
 (Corollary~\ref{copying:cor-point-quotient}), and it does not give
@@ -814,11 +822,11 @@ uniform points characterise?
 Does some kind of type with an exponential characterise the proofs of
 MELL, as \compat\ types characterise those of unit-free multiplicative
 linear logic? Not with the exponential of Theorem~\ref{thm:exponential},
-whatever the tests: no lift characterises MELL at any focus, no lift
-to \compat\ types characterises intuitionistic MELL at any focus, and no
-lift to \intv\ or \tgt\ types characterises it at any of the five foci
-(Section~\ref{sec:scope} and Theorems~\ref{thm:no-lift}
-and~\ref{copying:thm-bounded-depth-two}). The
+whatever the tests: no lift characterises MELL at any focus, and no lift
+to any of the three kinds characterises intuitionistic MELL at any focus,
+already on ${!!\alpha} \vdash \alpha$ (Section~\ref{sec:scope},
+Theorems~\ref{thm:no-lift} and~\ref{copying:thm-one-sequent}, and
+Corollary~\ref{copying:cor-intuitionistic}). The
 counterexamples have six sources: weakening makes every accepted scalar a
 uniform point of $\vdash {?\alpha}$; the product of series gives the
 powers $d^k$ at $\Fe$; a code of three slots on both sides of $\vdash
@@ -830,9 +838,11 @@ with one atom, at depth two, carry the additions that rigid points force
 on tests (Section~\ref{copying:lifts}); for the lift of
 Theorem~\ref{thm:exponential-types}, extraction gives an unprovable
 sequent a uniform point (Proposition~\ref{copying:prop-closed-lift}); and
-in \intv\ and \tgt\ types a bounded focus does not see the weight of the
-clause in which the proofs of ${!!\alpha} \vdash \alpha$ differ
-(Theorem~\ref{copying:thm-bounded-depth-two}).
+in \intv\ and \tgt\ types the clause in which the proofs of ${!!\alpha}
+\vdash \alpha$ differ meets no point of ${!!A}$ at a focus that is not
+absorbing, while at an absorbing focus an absorbed scalar acts on uniform
+points (Theorems~\ref{copying:thm-empty-code}
+and~\ref{copying:thm-one-sequent}).
 Does a condition that excludes the accepted scalars restore completeness?
 Not as a condition on the focus: the empty focus accepts no scalar, and
 unit-free multiplicative linear logic collapses there
@@ -945,15 +955,12 @@ the lifts with extraction maps they do not, already on ${!(\alpha \tp
 {!\alpha})} \vdash \alpha$ (Proposition~\ref{copying:prop-not-complete}(3)
 and~(4)). For the lifts other than the greatest,
 it is also open whether the convex combinations of
-Proposition~\ref{copying:prop-closed-lift}(3) are maps. Open as well is,
-for \intv\ and \tgt\ types, whose exponentials take closures of
-packings, whether a lift characterises intuitionistic MELL at a focus
-that is not bounded and where the wire is closed, such as $\Fpow$,
-$\foc_+$ and $\Frec$; none of the five foci is such a focus. At the other
-foci no lift does: where the wire is not closed already on $\alpha \vdash
-\alpha$ (Section~\ref{sec:closed-wire}), and at the bounded foci on
-${!!\alpha} \vdash \alpha$ (Theorem~\ref{copying:thm-bounded-depth-two}).
-In these kinds extraction is a map at none of the five foci
+Proposition~\ref{copying:prop-closed-lift}(3) are maps. For \intv\ and
+\tgt\ types, no lift characterises intuitionistic MELL, for equality of
+series, at any focus, $\Fpow$, $\foc_+$ and $\Frec$ included, where the
+wire is closed (Corollary~\ref{copying:cor-intuitionistic}); with the
+exponential of Theorem~\ref{thm:exponential-types}, extraction is a map
+in these kinds at none of the five foci
 (Proposition~\ref{copying:prop-extraction-closure}).
 
 Does $\Prog$ itself have a linear exponential comonad? None has ${!I}
