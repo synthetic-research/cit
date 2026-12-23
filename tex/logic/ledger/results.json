@@ -3665,8 +3665,8 @@
    "lean": [
     {
      "name": "ProofNets.IsProofNet.linkingSeries_mem_uniformPoints",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 118
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 57
     },
     {
      "name": "ProofNets.IsProofNet.proofLinking",
@@ -3685,8 +3685,8 @@
     },
     {
      "name": "ProofNets.IsMixNet.linkingSeries_mem_uniformPoints",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 135
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 74
     },
     {
      "name": "ProofNets.IsMixNet.proofLinking",
@@ -3696,32 +3696,32 @@
     {
      "name": "Contraction.AtOne.finAccepts_acceptsSums",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 174
+     "line": 87
     },
     {
      "name": "Contraction.AtOne.goiAccepts_acceptsSums",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 183
+     "line": 96
     },
     {
      "name": "Contraction.AtOne.setAccepts_acceptsSums",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 190
+     "line": 103
     },
     {
      "name": "ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 207
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 95
     },
     {
      "name": "ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 216
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 104
     },
     {
      "name": "ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 225
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 113
     },
     {
      "name": "Contraction.UniformPoints.OneSetExecution",
@@ -3931,18 +3931,18 @@
    "lean": [
     {
      "name": "ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 207
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 95
     },
     {
      "name": "ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 216
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 104
     },
     {
      "name": "ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean",
-     "line": 225
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean",
+     "line": 113
     },
     {
      "name": "ProofNets.CycleData.eq_of_straddles",
@@ -8323,17 +8323,17 @@
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 147
+     "line": 113
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq_sequent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 173
+     "line": 139
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_sequentPar_perm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 187
+     "line": 153
     },
     {
      "name": "ProofNets.IsProofNet.proofLinking",
@@ -8392,12 +8392,12 @@
     {
      "name": "Contraction.AtOne.mem_points_twoInterpretations_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 224
+     "line": 190
     },
     {
      "name": "Contraction.AtOne.not_forall_characterisesProofs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 323
+     "line": 289
     }
    ],
    "proofs": [
