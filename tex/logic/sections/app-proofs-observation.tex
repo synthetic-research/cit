@@ -58,9 +58,10 @@ first two equivalences then read $u \perp x$ at $\Ffin$ and at $\Fone$.
 \end{proof}
 
 \paragraph{Recording the roots.}\label{observation:app-recording}
-Composing with wires relabels a series, with the same weights and the
-same plain terms (proof of Theorem~\ref{thm:prog}), and a series is
-identified with its relabellings (Definition~\ref{def:prog}).
+Composing a series with wires that each have one literal on the executed
+symbols relabels it, with the same weights and the same plain terms
+(proof of Theorem~\ref{thm:prog}), and a series is identified with its
+relabellings (Definition~\ref{def:prog}).
 
 \begin{proof}[Proof of Theorem~\textup{\ref{observation:thm-recording}}]
 (1) In $\mathbf{B}\Lz$, composition and tensor are both the product, so
@@ -84,14 +85,44 @@ $x \circ u = \rts(u) \, \rts(x)$, that is, when $x \perp^{\rts} u$
 
 (3) The clauses of $f + g$ are those of $f$ and those of $g$, with their
 weights added where they coincide, so $\rts(f + g) = \rts(f) \,
-\rts(g)$. A sum of wires has no plain term, so $\rts(w) = \emptyconf$.
-Composing with structure maps, which are sums of wires, relabels $f$ and
-keeps its plain terms and weights, so $\rts(w \circ f \circ w') =
-\rts(f)$. For the example, $x$ meets $u$ in one capping
-(Lemma~\ref{lem:stars}), with the unifier $y \mapsto c_0$, the residual
-$[\sy r(c_0)]$ and the weight $1$; so $x \circ u = [\sy r(c_0)]$ and
-$\rts(x \circ u) = [\sy r(c_0)]$, while $\rts(u) \, \rts(x) = [\sy
-r(y)]$, which has a variable and is not a variant of $[\sy r(c_0)]$.
+\rts(g)$. A sum of wires has no plain term, so $\rts(w) = \emptyconf$ for
+a structure map $w$; hence $\iota(w) \circ \iota(f) \circ \iota(w') = (w
+\circ f \circ w', \rts(f))$ for structure maps $w$ and $w'$, and $\iota(w
+\circ f \circ w') = \iota(w) \circ \iota(f) \circ \iota(w')$ holds exactly
+when $\rts(w \circ f \circ w') = \rts(f)$. Each wire of an identity or a
+symmetry has one literal on the executed symbols, so composing with them
+relabels $f$ and keeps its plain terms and weights, and the equation
+holds. For the first transpose, $f$ has no literal on the copy of $S^*$
+between $\mathrm{id}_{S^*}$ and $\mathrm{cap}_S$; so, by staging
+(Lemma~\ref{interfaces:rules}, (X2)), $\mathrm{cap}_S \circ (f +
+\mathrm{id}_{S^*})$ composes the cap with the identity first, which
+relabels the cap, and then with $f$, along $S$. Each wire of the cap has
+one literal on $S$, so this relabels $f$: each wire of the cap links a
+literal of $f$ to a wire of the identity, $\mathrm{cap}_S \circ (f +
+\mathrm{id}_{S^*})$ is $f$ relabelled, and $\rts(f + \mathrm{id}_{S^*}) =
+\rts(f)$. In the same way, as $v$ has no literal on the copy of $S$
+between $\mathrm{id}_S$ and $\mathrm{cap}_S$, $\mathrm{cap}_S \circ
+(\mathrm{id}_S + v)$ is $v$ relabelled, and $\rts(\mathrm{id}_S + v) =
+\rts(v)$; so the equation holds for both transposes.
+
+The equation can fail when a wire of a cap links two literals of the
+series, as the cap then composes two of its parts. For the example, $x$
+meets $u$ in one capping (Lemma~\ref{lem:stars}), with the unifier $y
+\mapsto c_0$, the residual $[\sy r(c_0)]$ and the weight $1$; so $x \circ
+u = [\sy r(c_0)]$ and $\rts(x \circ u) = [\sy r(c_0)]$, while $\rts(u) \,
+\rts(x) = [\sy r(y)]$, which has a variable and is not a variant of $[\sy
+r(c_0)]$. In the same way, Lemma~\ref{lem:stars}, with $\mathrm{cap}_R$
+as $\sigma$ and $u + x'$ as $\tau$, gives one capping, which links $\sy
+a^-(z)$ to $\sy a^+(y)$ and $\sy b^+(z)$ to $\sy b^-(c_0)$, with the
+unifier $y, z \mapsto c_0$, the residual $[\sy r(c_0)]$ and the weight
+$1$; so $\mathrm{cap}_R \circ (u + x') = [\sy r(c_0)] = x \circ u$. As
+$x'$, like $x$, has no plain term, $\rts(u + x') = \rts(u) \, \rts(x) =
+[\sy r(y)]$; so $\iota(\mathrm{cap}_R) \circ \iota(u + x') = \bigl([\sy
+r(c_0)],\ [\sy r(y)]\bigr) = \iota(x) \circ \iota(u)$, while
+$\iota(\mathrm{cap}_R \circ (u + x')) = \iota(x \circ u)$. The cap
+composes $x$ with $u$: $u + x' = (\mathrm{id}_R + x') \circ u$, and
+$\mathrm{cap}_R \circ (\mathrm{id}_R + x')$ is $x'$ relabelled, which is
+$x$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\textup{\ref{observation:thm-forced}}]
@@ -119,12 +150,15 @@ X \circ U = (u + f + y)_{R \cup S} = \bigl((u + f)_R + y\bigr)_S = y
 So, by (E3) and Lemma~\ref{observation:lem-roots}, $F(\iota(X) \circ
 \iota(U))$ holds exactly when $y \circ f \circ u = \rts(u) \, \rts(f) \,
 \rts(y)$, and it remains to show that $\iota(X) \circ \iota(U) = \iota(y)
-\circ \iota(f) \circ \iota(u)$. As composing with wires relabels, $X =
-\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*})$ and $y = \mathrm{cap}_S
-\circ (\mathrm{id}_S + y')$, where $f + \mathrm{id}_{S^*} = f \otimes
-\mathrm{id}_{S^*}$ and $\mathrm{id}_S + y' = \mathrm{id}_S \otimes y'$.
-By (E1) and (E2), with the cap and the identities of $C$ on $\widetilde
-S$ and $\widetilde S^*$,
+\circ \iota(f) \circ \iota(u)$. As $\mathrm{cap}_S \circ (f +
+\mathrm{id}_{S^*})$ is $f$ relabelled and $\mathrm{cap}_S \circ
+(\mathrm{id}_S + y')$ is $y'$ relabelled (proof of
+Theorem~\ref{observation:thm-recording}(3)), $X = \mathrm{cap}_S \circ
+(f + \mathrm{id}_{S^*})$ and $y = \mathrm{cap}_S \circ (\mathrm{id}_S +
+y')$, where $f + \mathrm{id}_{S^*} = f \otimes \mathrm{id}_{S^*}$ and
+$\mathrm{id}_S + y' = \mathrm{id}_S \otimes y'$. By the transposes of
+(E2), and then by (E1) and as $\iota$ sends the cap and the identities of
+$\Prog$ to those of $C$ on $\widetilde S$ and $\widetilde S^*$,
 \begin{leftdisplay}
 &\iota(X) = \mathrm{cap} \circ (\iota(f) \otimes \mathrm{id}), \qquad
   \iota(U) = \iota(u) \otimes \iota(y'),\\

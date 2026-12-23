@@ -30,22 +30,22 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-014](#log-014) | Example 3.1 | One symbol |  |  | [sections/s3-observation.tex:9](../sections/s3-observation.tex#L9) |
 | [LOG-015](#log-015) | Definition 3.2 | Outcomes and foci |  |  | [sections/s3-observation.tex:72](../sections/s3-observation.tex#L72) |
 | [LOG-016](#log-016) | Proposition 3.3 | Counts and the measurement | by hand |  | [sections/s3-observation.tex:155](../sections/s3-observation.tex#L155) |
-| [LOG-140](#log-140) | Lemma 3.4 | The third test on series | by hand |  | [sections/s3-observation.tex:299](../sections/s3-observation.tex#L299) |
-| [LOG-141](#log-141) | Proposition 3.5 | The third test does not move along morphisms | by hand |  | [sections/s3-observation.tex:335](../sections/s3-observation.tex#L335) |
-| [LOG-142](#log-142) | Theorem 3.6 | The recording category | by hand |  | [sections/s3-observation.tex:386](../sections/s3-observation.tex#L386) |
-| [LOG-143](#log-143) | Theorem 3.7 | Recording is forced | by hand |  | [sections/s3-observation.tex:439](../sections/s3-observation.tex#L439) |
-| [LOG-144](#log-144) | Theorem 3.8 | `Recording inside $\Prog$` | by hand |  | [sections/s3-observation.tex:495](../sections/s3-observation.tex#L495) |
-| [LOG-017](#log-017) | Lemma 3.9 | Polars | partly Lean | 23 | [sections/s3-observation.tex:558](../sections/s3-observation.tex#L558) |
-| [LOG-018](#log-018) | Lemma 3.10 | Transfer | partly Lean | 10 | [sections/s3-observation.tex:610](../sections/s3-observation.tex#L610) |
-| [LOG-019](#log-019) | Proposition 3.11 | Tensor and par of closed predicates | partly Lean | 21 | [sections/s3-observation.tex:662](../sections/s3-observation.tex#L662) |
-| [LOG-020](#log-020) | Definition 3.12 | Absorbed scalars |  |  | [sections/s3-observation.tex:725](../sections/s3-observation.tex#L725) |
-| [LOG-021](#log-021) | Definition 3.13 | Fatal scalars |  |  | [sections/s3-observation.tex:742](../sections/s3-observation.tex#L742) |
-| [LOG-022](#log-022) | Proposition 3.14 | Fatal scalars | partly Lean | 9 | [sections/s3-observation.tex:763](../sections/s3-observation.tex#L763) |
-| [LOG-023](#log-023) | Proposition 3.15 | `Absorbed scalars on $I$` | partly Lean | 18 | [sections/s3-observation.tex:815](../sections/s3-observation.tex#L815) |
-| [LOG-024](#log-024) | Definition 3.16 | Bounded foci |  |  | [sections/s3-observation.tex:880](../sections/s3-observation.tex#L880) |
-| [LOG-025](#log-025) | Proposition 3.17 | Three classes of foci | by hand | 19 | [sections/s3-observation.tex:905](../sections/s3-observation.tex#L905) |
-| [LOG-026](#log-026) | Proposition 3.18 | Observational equivalence of scalars | by hand | 4 | [sections/s3-observation.tex:987](../sections/s3-observation.tex#L987) |
-| [LOG-027](#log-027) | Proposition 3.19 | Closed predicates at the five foci | by hand | 11 | [sections/s3-observation.tex:1029](../sections/s3-observation.tex#L1029) |
+| [LOG-140](#log-140) | Lemma 3.4 | The third test on series | by hand |  | [sections/s3-observation.tex:300](../sections/s3-observation.tex#L300) |
+| [LOG-141](#log-141) | Proposition 3.5 | The third test does not move along morphisms | by hand |  | [sections/s3-observation.tex:336](../sections/s3-observation.tex#L336) |
+| [LOG-142](#log-142) | Theorem 3.6 | The recording category | by hand |  | [sections/s3-observation.tex:387](../sections/s3-observation.tex#L387) |
+| [LOG-143](#log-143) | Theorem 3.7 | Recording is forced | by hand |  | [sections/s3-observation.tex:476](../sections/s3-observation.tex#L476) |
+| [LOG-144](#log-144) | Theorem 3.8 | `Recording inside $\Prog$` | by hand |  | [sections/s3-observation.tex:532](../sections/s3-observation.tex#L532) |
+| [LOG-017](#log-017) | Lemma 3.9 | Polars | partly Lean | 23 | [sections/s3-observation.tex:595](../sections/s3-observation.tex#L595) |
+| [LOG-018](#log-018) | Lemma 3.10 | Transfer | partly Lean | 10 | [sections/s3-observation.tex:647](../sections/s3-observation.tex#L647) |
+| [LOG-019](#log-019) | Proposition 3.11 | Tensor and par of closed predicates | partly Lean | 21 | [sections/s3-observation.tex:699](../sections/s3-observation.tex#L699) |
+| [LOG-020](#log-020) | Definition 3.12 | Absorbed scalars |  |  | [sections/s3-observation.tex:762](../sections/s3-observation.tex#L762) |
+| [LOG-021](#log-021) | Definition 3.13 | Fatal scalars |  |  | [sections/s3-observation.tex:779](../sections/s3-observation.tex#L779) |
+| [LOG-022](#log-022) | Proposition 3.14 | Fatal scalars | partly Lean | 9 | [sections/s3-observation.tex:800](../sections/s3-observation.tex#L800) |
+| [LOG-023](#log-023) | Proposition 3.15 | `Absorbed scalars on $I$` | partly Lean | 18 | [sections/s3-observation.tex:852](../sections/s3-observation.tex#L852) |
+| [LOG-024](#log-024) | Definition 3.16 | Bounded foci |  |  | [sections/s3-observation.tex:917](../sections/s3-observation.tex#L917) |
+| [LOG-025](#log-025) | Proposition 3.17 | Three classes of foci | by hand | 19 | [sections/s3-observation.tex:942](../sections/s3-observation.tex#L942) |
+| [LOG-026](#log-026) | Proposition 3.18 | Observational equivalence of scalars | by hand | 4 | [sections/s3-observation.tex:1024](../sections/s3-observation.tex#L1024) |
+| [LOG-027](#log-027) | Proposition 3.19 | Closed predicates at the five foci | by hand | 11 | [sections/s3-observation.tex:1066](../sections/s3-observation.tex#L1066) |
 | [LOG-028](#log-028) | Definition 4.1 | Compatible, interval and tight types |  |  | [sections/s4-types.tex:35](../sections/s4-types.tex#L35) |
 | [LOG-029](#log-029) | Theorem 4.2 | Adjoints | partly Lean | 38 | [sections/s4-types.tex:92](../sections/s4-types.tex#L92) |
 | [LOG-030](#log-030) | Theorem 4.3 | Interval representation | partly Lean | 18 | [sections/s4-types.tex:237](../sections/s4-types.tex#L237) |
@@ -241,8 +241,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-132](#log-132) | Theorem 7.35 | A Lafont category | by hand |  | [sections/s7-copying.tex:1653](../sections/s7-copying.tex#L1653) |
 | [LOG-133](#log-133) | Proposition 7.36 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:1726](../sections/s7-copying.tex#L1726) |
 | [LOG-134](#log-134) | Proposition 7.37 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:1760](../sections/s7-copying.tex#L1760) |
-| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:796](../sections/s8-scope.tex#L796) |
-| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:839](../sections/s8-scope.tex#L839) |
+| [LOG-114](#log-114) | Proposition 8.1 | The point quotient | by hand |  | [sections/s8-scope.tex:797](../sections/s8-scope.tex#L797) |
+| [LOG-115](#log-115) | Remark 8.2 | Separated presheaves | cited |  | [sections/s8-scope.tex:840](../sections/s8-scope.tex#L840) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:112](../sections/app-proofs-interfaces.tex#L112) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:150](../sections/app-proofs-interfaces.tex#L150) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:230](../sections/app-proofs-interfaces.tex#L230) |
@@ -415,7 +415,7 @@ weight $\sigma(E)$ and the degree $1$.
 - Proofs: [sections/app-proofs-interfaces.tex:57–104](../sections/app-proofs-interfaces.tex#L57).
 - Status: partly Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent; for the sorted series at 1, (X2) and (X3) as rules of Contraction.Logic.ExecutionRules, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: in (X1), that execution commutes with taking values at 1, proof in the paper; the graded rules are cited from [II]: Correspondence, Presentation invariance, Staging under completeness and Independent parts
 - Lean: [`Contraction.AtOne.Programme.Presents.execution_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Presentation.lean#L446), [`Contraction.AtOne.Series.execution_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Staging.lean#L256), [`Contraction.AtOne.Series.execution_staging`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Staging.lean#L446), [`Contraction.AtOne.Series.execution_independent`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Parts.lean#L38), [`Contraction.Logic.ExecutionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean#L81), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
-- Cited by: [Proposition 3.3](#log-016), [Lemma 3.4](#log-140), [Theorem 3.7](#log-143), [Proposition 4.10](#log-037), [Corollary 4.12](#log-039), [Theorem 5.5](#log-050), [Lemma 5.24](#log-260), [Lemma 5.28](#log-057), [Lemma 5.111](#log-153).
+- Cited by: [Proposition 3.3](#log-016), [Lemma 3.4](#log-140), [Theorem 3.6](#log-142), [Theorem 3.7](#log-143), [Proposition 4.10](#log-037), [Corollary 4.12](#log-039), [Theorem 5.5](#log-050), [Lemma 5.24](#log-260), [Lemma 5.28](#log-057), [Lemma 5.111](#log-153).
 - Fingerprint `beff06f12078802a`, proofs `ec54d712d25503fd`.
 
 ```latex
@@ -765,8 +765,8 @@ u)$ for the point $u := \mu(P)(1)$ and the test $x := \mu(T)(1)$; so $T
 
 <a id="log-140"></a>
 
-- Label `observation:lem-roots`; [sections/s3-observation.tex:299–304](../sections/s3-observation.tex#L299); Section 3.3 (Recording the roots).
-- Proofs: [sections/s3-observation.tex:307–315](../sections/s3-observation.tex#L307).
+- Label `observation:lem-roots`; [sections/s3-observation.tex:300–305](../sections/s3-observation.tex#L300); Section 3.3 (Recording the roots).
+- Proofs: [sections/s3-observation.tex:308–316](../sections/s3-observation.tex#L308).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.3](#log-016), [Lemma 2.6](#log-006).
 - Cited by: [Proposition 3.5](#log-141), [Theorem 3.6](#log-142), [Theorem 3.7](#log-143), [Proposition 5.107](#log-146).
@@ -783,8 +783,8 @@ x \perp^{\rts} u \iff x \circ u = \rts(u) \, \rts(x).
 
 <a id="log-141"></a>
 
-- Label `observation:prop-direct`; [sections/s3-observation.tex:335–344](../sections/s3-observation.tex#L335); Section 3.3 (Recording the roots).
-- Proofs: [sections/s3-observation.tex:347–359](../sections/s3-observation.tex#L347).
+- Label `observation:prop-direct`; [sections/s3-observation.tex:336–345](../sections/s3-observation.tex#L336); Section 3.3 (Recording the roots).
+- Proofs: [sections/s3-observation.tex:348–360](../sections/s3-observation.tex#L348).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.3](#log-003), [Lemma 3.4](#log-140).
 - Fingerprint `065ccb86eabfbd76`, proofs `4eb018505b453966`.
@@ -804,13 +804,13 @@ $\perp^{\rts}$; but $z \perp^{\rts} u + v$ fails.
 
 <a id="log-142"></a>
 
-- Label `observation:thm-recording`; [sections/s3-observation.tex:386–407](../sections/s3-observation.tex#L386); Section 3.3 (Recording the roots).
-- Proofs: [sections/app-proofs-observation.tex:65–95](../sections/app-proofs-observation.tex#L65).
+- Label `observation:thm-recording`; [sections/s3-observation.tex:387–430](../sections/s3-observation.tex#L387); Section 3.3 (Recording the roots).
+- Proofs: [sections/app-proofs-observation.tex:66–126](../sections/app-proofs-observation.tex#L66).
 - Status: by hand, proof in the paper
-- Cites: [Theorem 2.8](#log-008), [Lemma 3.4](#log-140), [Lemma 5.28](#log-057).
+- Cites: [Theorem 2.8](#log-008), [Lemma 3.4](#log-140), [Lemma 2.6](#log-006), [Lemma 5.28](#log-057).
 - Cites sections: `sec:measurement`.
 - Cited by: [Theorem 3.7](#log-143), [Theorem 3.8](#log-144).
-- Fingerprint `9b021405040cf237`, proofs `e988aff6cdca8bd4`.
+- Fingerprint `36ad779b67f85ac8`, proofs `9d8dd96e3e0045ca`.
 
 ```latex
 \leavevmode
@@ -822,15 +822,37 @@ $\perp^{\rts}$; but $z \perp^{\rts} u + v$ fails.
   \circ \iota(u) = \bigl(x \circ u,\ \rts(u) \, \rts(x)\bigr)$; so $x
   \perp^{\rts} u$ exactly when $\Frts\bigl(\iota(x) \circ
   \iota(u)\bigr)$.
-\item $\iota$ preserves sums and structure maps: $\iota(f + g) = \iota(f)
-  \otimes \iota(g)$ for $f$ and $g$ on disjoint interfaces, $\iota(w) =
-  (w, \emptyconf)$, and $\iota(w \circ f \circ w') = \iota(w) \circ
-  \iota(f) \circ \iota(w')$ for structure maps $w$ and $w'$. It does not
-  preserve composition: for the point $u = [\sy a^+(y), \sy r(y)]$ and the
-  test $x = [\sy a^-(c_0)]$ of Section~\ref{sec:measurement},
+\item $\iota$ preserves sums, identities, symmetries and transposes. For
+  genuine $f$ and $g$, $\iota(f + g) = \iota(f) \otimes \iota(g)$ when $f$
+  and $g$ lie on disjoint interfaces; $\iota(w) = (w, \emptyconf)$ for the
+  structure maps $w$; $\iota(w \circ f \circ w') = \iota(w) \circ \iota(f)
+  \circ \iota(w')$ for identities and symmetries $w$ and $w'$; and, for
+  $f \colon R \to S$ and a genuine point $v$ of $S^*$, with their
+  transposes $\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*}) \colon R
+  \otimes S^* \to I$ and $\mathrm{cap}_S \circ (\mathrm{id}_S + v) \colon
+  S \to I$,
+  \begin{leftdisplay}
+  &\iota\bigl(\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*})\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(f + \mathrm{id}_{S^*}),\\
+  &\iota\bigl(\mathrm{cap}_S \circ (\mathrm{id}_S + v)\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(\mathrm{id}_S + v).
+  \end{leftdisplay}
+  It does not preserve composition: on $R = \{\sy a\}$, for the point $u =
+  [\sy a^+(y), \sy r(y)]$ and the test $x = [\sy a^-(c_0)]$ of
+  Section~\ref{sec:measurement},
   \begin{leftdisplay}
   \iota(x) \circ \iota(u) = \bigl([\sy r(c_0)],\ [\sy r(y)]\bigr) \ne
     \bigl([\sy r(c_0)],\ [\sy r(c_0)]\bigr) = \iota(x \circ u).
+  \end{leftdisplay}
+  Nor does it preserve composition with every structure map, and this is
+  the same failure. Let $x' := [\sy b^-(c_0)]$ be $x$ read as a point of
+  $R^*$ on a copy $\sy b$ of $\sy a$. The cap $\mathrm{cap}_R = [\sy
+  a^-(z), \sy b^+(z)]$ links the two literals of the genuine point $u + x'$
+  of $R \otimes R^*$, and $\mathrm{cap}_R \circ (u + x') = \mathrm{cap}_R
+  \circ (\mathrm{id}_R + x') \circ u = x \circ u$; so
+  \begin{leftdisplay}
+  \iota(\mathrm{cap}_R) \circ \iota(u + x') = \iota(x) \circ \iota(u) \ne
+    \iota(x \circ u) = \iota\bigl(\mathrm{cap}_R \circ (u + x')\bigr).
   \end{leftdisplay}
 \end{enumerate}
 ```
@@ -839,12 +861,12 @@ $\perp^{\rts}$; but $z \perp^{\rts} u + v$ fails.
 
 <a id="log-143"></a>
 
-- Label `observation:thm-forced`; [sections/s3-observation.tex:439–452](../sections/s3-observation.tex#L439); Section 3.3 (Recording the roots).
-- Proofs: [sections/app-proofs-observation.tex:97–140](../sections/app-proofs-observation.tex#L97).
+- Label `observation:thm-forced`; [sections/s3-observation.tex:476–489](../sections/s3-observation.tex#L476); Section 3.3 (Recording the roots).
+- Proofs: [sections/app-proofs-observation.tex:128–174](../sections/app-proofs-observation.tex#L128).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.6](#log-142), [Lemma 3.4](#log-140), [Lemma 2.6](#log-006).
 - Cites sections: `sec:measurement`.
-- Fingerprint `666836d6d4022444`, proofs `5f372136afd5bc17`.
+- Fingerprint `666836d6d4022444`, proofs `72b7d727b56f4780`.
 
 ```latex
 Under \textup{(E1)}--\textup{(E3)}:
@@ -865,8 +887,8 @@ Under \textup{(E1)}--\textup{(E3)}:
 
 <a id="log-144"></a>
 
-- Label `observation:thm-rec`; [sections/s3-observation.tex:495–514](../sections/s3-observation.tex#L495); Section 3.3 (Recording the roots).
-- Proofs: [sections/app-proofs-observation.tex:142–197](../sections/app-proofs-observation.tex#L142).
+- Label `observation:thm-rec`; [sections/s3-observation.tex:532–551](../sections/s3-observation.tex#L532); Section 3.3 (Recording the roots).
+- Proofs: [sections/app-proofs-observation.tex:176–231](../sections/app-proofs-observation.tex#L176).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.6](#log-142), [Lemma 2.13](#log-013), [Theorem 2.8](#log-008).
 - Cited by: [Proposition 5.110](#log-148).
@@ -897,8 +919,8 @@ Under \textup{(E1)}--\textup{(E3)}:
 
 <a id="log-017"></a>
 
-- Label `lem:polars`; [sections/s3-observation.tex:558–576](../sections/s3-observation.tex#L558); Section 3.4 (Polars and closure).
-- Proofs: [sections/app-proofs-observation.tex:200–224](../sections/app-proofs-observation.tex#L200).
+- Label `lem:polars`; [sections/s3-observation.tex:595–613](../sections/s3-observation.tex#L595); Section 3.4 (Polars and closure).
+- Proofs: [sections/app-proofs-observation.tex:234–258](../sections/app-proofs-observation.tex#L234).
 - Status: partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.Focus.subset_testPolar_iff, (2) Contraction.Logic.Focus.polar_anti, Contraction.Logic.Focus.subset_closure and Contraction.Logic.Focus.polar_closure, (3) Contraction.Logic.Focus.isClosed_iff_exists and Contraction.Logic.Focus.closure_subset_iff, and (4) Contraction.Logic.Focus.closedEquiv, Contraction.Logic.Focus.extent_iInf, Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects, Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot, Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and Contraction.Logic.Focus.polar_iInter; at 1, in one set of symbols, (2), Contraction.AtOne.polarOn_closureOn, with the closure idempotent, Contraction.AtOne.closureOn_closureOn, and the polars and closures of Prog at 1 as those of this theory, Contraction.AtOne.image_polar, Contraction.AtOne.image_testPolar, Contraction.AtOne.image_closure and Contraction.AtOne.image_testClosure, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2
 - Lean: [`Contraction.Logic.Focus.subset_testPolar_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L111), [`Contraction.Logic.Focus.polar_anti`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L116), [`Contraction.Logic.Focus.subset_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L124), [`Contraction.Logic.Focus.polar_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L132), [`Contraction.Logic.Focus.isClosed_iff_exists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L160), [`Contraction.Logic.Focus.closure_subset_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L180), [`Contraction.Logic.Focus.closedEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L235), [`Contraction.Logic.Focus.extent_iInf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L268), [`Contraction.Logic.Focus.extent_iSup`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L273), [`Contraction.Logic.Focus.iSup_ofObjects`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L280), [`Contraction.Logic.Focus.extent_top`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L293), [`Contraction.Logic.Focus.extent_bot`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L296), [`Contraction.Logic.Focus.polar_iUnion`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L302), [`Contraction.Logic.Focus.polarEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L313), [`Contraction.Logic.Focus.polar_iInter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L334), [`Contraction.AtOne.polarOn_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L235), [`Contraction.AtOne.closureOn_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L248), [`Contraction.AtOne.image_polar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L318), [`Contraction.AtOne.image_testPolar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L337), [`Contraction.AtOne.image_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L356), [`Contraction.AtOne.image_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L363), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cited by: [Lemma 3.10](#log-018), [Proposition 3.11](#log-019), [Proposition 3.15](#log-023), [Proposition 3.18](#log-026), [Proposition 3.19](#log-027), [Theorem 4.2](#log-029), [Theorem 4.7](#log-034), [Theorem 4.11](#log-038), [Corollary 4.12](#log-039), [Proposition 5.2](#log-047), [Proposition 5.12](#log-170), [Proposition 5.13](#log-182), [Proposition 5.14](#log-179), [Proposition 5.15](#log-188), [Lemma 5.19](#log-232), [Proposition 5.22](#log-181), [Theorem 5.23](#log-184), [Theorem 5.52](#log-190), [Proposition 5.54](#log-192), [Theorem 5.55](#log-193), [Lemma 5.69](#log-237), [Remark 5.74](#log-242), [Lemma 7.3](#log-089), [Proposition 7.33](#log-130).
@@ -928,8 +950,8 @@ tests.
 
 <a id="log-018"></a>
 
-- Label `lem:transfer`; [sections/s3-observation.tex:610–622](../sections/s3-observation.tex#L610); Section 3.4 (Polars and closure).
-- Proofs: [sections/app-proofs-observation.tex:227–239](../sections/app-proofs-observation.tex#L227).
+- Label `lem:transfer`; [sections/s3-observation.tex:647–659](../sections/s3-observation.tex#L647); Section 3.4 (Polars and closure).
+- Proofs: [sections/app-proofs-observation.tex:261–273](../sections/app-proofs-observation.tex#L261).
 - Status: partly Lean: for a category with a focus in place of Prog, Contraction.Logic.Focus.orthogonal_comp_iff, (T) Contraction.Logic.Focus.mapsTo_testPolar_iff, (T') Contraction.Logic.Focus.mapsTo_testPolar_iff_closure and Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure, and the last sentence, Contraction.Logic.Focus.mapsTo_closure and Contraction.Logic.Focus.mapsTo_testClosure; at 1, in one set of symbols, for a series that executes part of the interface of its input, the first sentence, Contraction.AtOne.execution_transpose, and that f maps cl(U) into a closed V when it maps U into V, Contraction.AtOne.polarOn_transfer, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
 - Lean: [`Contraction.Logic.Focus.orthogonal_comp_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L350), [`Contraction.Logic.Focus.mapsTo_testPolar_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L355), [`Contraction.Logic.Focus.mapsTo_testPolar_iff_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L361), [`Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L366), [`Contraction.Logic.Focus.mapsTo_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L371), [`Contraction.Logic.Focus.mapsTo_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L378), [`Contraction.AtOne.execution_transpose`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L260), [`Contraction.AtOne.polarOn_transfer`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L273), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.9](#log-017).
@@ -954,8 +976,8 @@ and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 
 <a id="log-019"></a>
 
-- Label `prop:lattice`; [sections/s3-observation.tex:662–678](../sections/s3-observation.tex#L662); Section 3.4 (Polars and closure).
-- Proofs: [sections/app-proofs-observation.tex:242–285](../sections/app-proofs-observation.tex#L242).
+- Label `prop:lattice`; [sections/s3-observation.tex:699–715](../sections/s3-observation.tex#L699); Section 3.4 (Polars and closure).
+- Proofs: [sections/app-proofs-observation.tex:276–319](../sections/app-proofs-observation.tex#L276).
 - Status: partly Lean: for a braided monoidal category with a focus in place of Prog, (1) Contraction.Logic.Focus.polar_pointSums_closure_left and Contraction.Logic.Focus.polar_pointSums_closure_right; (2) up to the structure isomorphisms, Contraction.Logic.Focus.image_tensor_associator, Contraction.Logic.Focus.closure_pointSums_closure_left, Contraction.Logic.Focus.closure_pointSums_closure_right, Contraction.Logic.Focus.image_tensor_braiding and Contraction.Logic.Focus.image_tensor_rightUnitor; (3) for the tensor, Contraction.Logic.Focus.tensor_closure_iUnion_left, Contraction.Logic.Focus.tensor_closure_iUnion_right and Contraction.Logic.Focus.tensor_mono, and that the par is monotone, Contraction.Logic.Focus.par_mono; and (4) Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par; at 1, in one set of symbols, (1), stability, on disjoint interfaces, Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1 and their polars as those of this theory, Contraction.AtOne.image_tensor, Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and Contraction.AtOne.image_polar_par, with Prog at 1 as an instance, the braided monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: that the par preserves meets in (3), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
 - Lean: [`Contraction.Logic.Focus.polar_pointSums_closure_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L212), [`Contraction.Logic.Focus.polar_pointSums_closure_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L206), [`Contraction.Logic.Focus.image_tensor_associator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L268), [`Contraction.Logic.Focus.closure_pointSums_closure_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L223), [`Contraction.Logic.Focus.closure_pointSums_closure_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L218), [`Contraction.Logic.Focus.image_tensor_braiding`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L283), [`Contraction.Logic.Focus.image_tensor_rightUnitor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L301), [`Contraction.Logic.Focus.tensor_closure_iUnion_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L243), [`Contraction.Logic.Focus.tensor_closure_iUnion_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L249), [`Contraction.Logic.Focus.tensor_mono`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L236), [`Contraction.Logic.Focus.par_mono`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L92), [`Contraction.Logic.Focus.polar_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L352), [`Contraction.Logic.Focus.polar_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L357), [`Contraction.AtOne.add_mem_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L298), [`Contraction.AtOne.image_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L461), [`Contraction.AtOne.image_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L471), [`Contraction.AtOne.image_polar_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L482), [`Contraction.AtOne.image_polar_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L493), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
 - Cites: [Lemma 2.13](#log-013), [Lemma 3.9](#log-017).
@@ -984,7 +1006,7 @@ $R$, $S$ and $Q$.
 
 <a id="log-020"></a>
 
-- Label `def:absorbed`; [sections/s3-observation.tex:725–733](../sections/s3-observation.tex#L725); Section 3.5 (Absorbed and fatal scalars).
+- Label `def:absorbed`; [sections/s3-observation.tex:762–770](../sections/s3-observation.tex#L762); Section 3.5 (Absorbed and fatal scalars).
 - Cited by: [Proposition 3.15](#log-023), [Theorem 4.7](#log-034).
 - Fingerprint `dd0501fc7e77b0e1`.
 
@@ -1002,7 +1024,7 @@ $\zs$.
 
 <a id="log-021"></a>
 
-- Label `def:fatal`; [sections/s3-observation.tex:742–747](../sections/s3-observation.tex#L742); Section 3.5 (Absorbed and fatal scalars).
+- Label `def:fatal`; [sections/s3-observation.tex:779–784](../sections/s3-observation.tex#L779); Section 3.5 (Absorbed and fatal scalars).
 - Fingerprint `a37a2fa5d01c7c44`.
 
 ```latex
@@ -1016,8 +1038,8 @@ scalar $s$.
 
 <a id="log-022"></a>
 
-- Label `prop:fatal`; [sections/s3-observation.tex:763–780](../sections/s3-observation.tex#L763); Section 3.5 (Absorbed and fatal scalars).
-- Proofs: [sections/s3-observation.tex:794–807](../sections/s3-observation.tex#L794).
+- Label `prop:fatal`; [sections/s3-observation.tex:800–817](../sections/s3-observation.tex#L800); Section 3.5 (Absorbed and fatal scalars).
+- Proofs: [sections/s3-observation.tex:831–844](../sections/s3-observation.tex#L831).
 - Status: partly Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and Contraction.Logic.MonoidFocus.add_mem_fatal, (2) Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal, (3) Contraction.Logic.MonoidFocus.zmod_two_counterexample and Contraction.Logic.MonoidFocus.nat_even_counterexample, (4) Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of a category with a focus and a scalar that absorbs on both sides, in place of Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1 in (5), Theorem thm:prog and Lemma interfaces:lem-scalars
 - Lean: [`Contraction.Logic.MonoidFocus.absorbedSubmonoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L95), [`Contraction.Logic.MonoidFocus.add_mem_fatal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L107), [`Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L120), [`Contraction.Logic.MonoidFocus.zmod_two_counterexample`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L125), [`Contraction.Logic.MonoidFocus.nat_even_counterexample`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L136), [`Contraction.Logic.MonoidFocus.tfae_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L161), [`Contraction.Logic.Focus.tfae_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L218), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 2.13](#log-013).
@@ -1047,8 +1069,8 @@ Let $(M, +, 0)$ be a commutative monoid and $\foc$ a predicate on $M$.
 
 <a id="log-023"></a>
 
-- Label `observation:units`; [sections/s3-observation.tex:815–835](../sections/s3-observation.tex#L815); Section 3.5 (Absorbed and fatal scalars).
-- Proofs: [sections/app-proofs-observation.tex:291–319](../sections/app-proofs-observation.tex#L291).
+- Label `observation:units`; [sections/s3-observation.tex:852–872](../sections/s3-observation.tex#L852); Section 3.5 (Absorbed and fatal scalars).
+- Proofs: [sections/app-proofs-observation.tex:325–353](../sections/app-proofs-observation.tex#L325).
 - Status: partly Lean: for a category with a focus in place of Prog, with commuting scalars where (1) and (2) use them and zero-sum-free scalars in (4), (1) Contraction.Logic.Focus.polar_singleton_id, Contraction.Logic.Focus.polar_accepted, Contraction.Logic.Focus.testPolar_absorbed, Contraction.Logic.Focus.testPolar_accepted_of_comm, Contraction.Logic.Focus.polar_absorbed_of_comm, Contraction.Logic.Focus.closure_singleton_id, Contraction.Logic.Focus.isClosed_accepted and Contraction.Logic.Focus.isClosed_absorbed, (2) Contraction.Logic.Focus.mapsTo_accepted_accepted_iff, Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff, Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff and Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff, (3) Contraction.Logic.Focus.id_mem_polar_sums_iff and Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4) Contraction.Logic.Focus.absorbed_of_closed_under_sums and Contraction.Logic.Focus.polar_sums_eq_empty, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
 - Lean: [`Contraction.Logic.Focus.polar_singleton_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L233), [`Contraction.Logic.Focus.polar_accepted`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L239), [`Contraction.Logic.Focus.testPolar_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L243), [`Contraction.Logic.Focus.testPolar_accepted_of_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L270), [`Contraction.Logic.Focus.polar_absorbed_of_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L280), [`Contraction.Logic.Focus.closure_singleton_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L290), [`Contraction.Logic.Focus.isClosed_accepted`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L250), [`Contraction.Logic.Focus.isClosed_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L294), [`Contraction.Logic.Focus.mapsTo_accepted_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L315), [`Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L321), [`Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L328), [`Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L338), [`Contraction.Logic.Focus.id_mem_polar_sums_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L348), [`Contraction.Logic.Focus.absorbed_eq_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L353), [`Contraction.Logic.Focus.absorbed_of_closed_under_sums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L367), [`Contraction.Logic.Focus.polar_sums_eq_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L373), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.9](#log-017), [Definition 3.12](#log-020), [Proposition 3.14](#log-022), [Lemma 2.13](#log-013).
@@ -1081,7 +1103,7 @@ Fix a focus $\foc$.
 
 <a id="log-024"></a>
 
-- Label `observation:def-bounded`; [sections/s3-observation.tex:880–888](../sections/s3-observation.tex#L880); Section 3.5 (Absorbed and fatal scalars).
+- Label `observation:def-bounded`; [sections/s3-observation.tex:917–925](../sections/s3-observation.tex#L917); Section 3.5 (Absorbed and fatal scalars).
 - Fingerprint `e2952e91b3324003`.
 
 ```latex
@@ -1098,8 +1120,8 @@ M_E(\foc) := \sup \{t(E) : \foc(t)\} < \infty, \qquad \text{with } \sup
 
 <a id="log-025"></a>
 
-- Label `prop:classes`; [sections/s3-observation.tex:905–917](../sections/s3-observation.tex#L905); Section 3.5 (Absorbed and fatal scalars).
-- Proofs: [sections/s3-observation.tex:969–977](../sections/s3-observation.tex#L969), [sections/app-proofs-observation.tex:326–363](../sections/app-proofs-observation.tex#L326).
+- Label `prop:classes`; [sections/s3-observation.tex:942–954](../sections/s3-observation.tex#L942); Section 3.5 (Absorbed and fatal scalars).
+- Proofs: [sections/s3-observation.tex:1006–1014](../sections/s3-observation.tex#L1006), [sections/app-proofs-observation.tex:360–397](../sections/app-proofs-observation.tex#L360).
 - Status: by hand, proof in the paper; also Lean, on the scalars as weights in [0, infinity] on the configurations without literals, (1) Contraction.Logic.Weights.rejects_top_of_not_isAbsorbing, (2) Contraction.Logic.Weights.not_isBounded_of_isAbsorbing, Contraction.Logic.Weights.isBounded_false and Contraction.Logic.Weights.isAbsorbing_false, and (3) at the five foci, Fplus and Fpow, Contraction.Logic.Weights.absorbed_finFocus, Contraction.Logic.Weights.absorbed_oneFocus, Contraction.Logic.Weights.absorbed_eFocus, Contraction.Logic.Weights.absorbed_goiFocus, Contraction.Logic.Weights.absorbed_setFocus, Contraction.Logic.Weights.absorbed_plusFocus, Contraction.Logic.Weights.absorbed_powFocus and Contraction.Logic.Weights.classes, and at Frec, Contraction.Logic.Weights.absorbed_recFocus, Contraction.Logic.Weights.not_isBounded_recFocus and Contraction.Logic.Weights.recFocus_classes, and on Prog at 1, Contraction.AtOne.recFocusAtOne_absorbed and Contraction.AtOne.recFocusAtOne_classes; and (1) for a category with a focus, when s_infinity is not the zero series, Contraction.Logic.Focus.not_and_satisfiesU0_of_not_isAbsorbing, and for Prog over any model of the rules, Contraction.Logic.Prog.not_and_satisfiesU0_of_not_isAbsorbing, at main 01d262a2
 - Lean: [`Contraction.Logic.Weights.rejects_top_of_not_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L124), [`Contraction.Logic.Weights.not_isBounded_of_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L132), [`Contraction.Logic.Weights.isBounded_false`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L150), [`Contraction.Logic.Weights.isAbsorbing_false`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L231), [`Contraction.Logic.Weights.absorbed_finFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L157), [`Contraction.Logic.Weights.absorbed_oneFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L246), [`Contraction.Logic.Weights.absorbed_eFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L239), [`Contraction.Logic.Weights.absorbed_goiFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L257), [`Contraction.Logic.Weights.absorbed_setFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L269), [`Contraction.Logic.Weights.absorbed_plusFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L282), [`Contraction.Logic.Weights.absorbed_powFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L293), [`Contraction.Logic.Weights.classes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L333), [`Contraction.Logic.Weights.absorbed_recFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/RecordingFocus.lean#L217), [`Contraction.Logic.Weights.not_isBounded_recFocus`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/RecordingFocus.lean#L233), [`Contraction.Logic.Weights.recFocus_classes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/RecordingFocus.lean#L244), [`Contraction.AtOne.recFocusAtOne_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Records.lean#L497), [`Contraction.AtOne.recFocusAtOne_classes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Records.lean#L504), [`Contraction.Logic.Focus.not_and_satisfiesU0_of_not_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L111), [`Contraction.Logic.Prog.not_and_satisfiesU0_of_not_isAbsorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L298).
 - Cites: [Proposition 3.14](#log-022).
@@ -1124,8 +1146,8 @@ M_E(\foc) := \sup \{t(E) : \foc(t)\} < \infty, \qquad \text{with } \sup
 
 <a id="log-026"></a>
 
-- Label `prop:congruence`; [sections/s3-observation.tex:987–1001](../sections/s3-observation.tex#L987); Section 3.5 (Absorbed and fatal scalars).
-- Proofs: [sections/s3-observation.tex:1009–1024](../sections/s3-observation.tex#L1009).
+- Label `prop:congruence`; [sections/s3-observation.tex:1024–1038](../sections/s3-observation.tex#L1024); Section 3.5 (Absorbed and fatal scalars).
+- Proofs: [sections/s3-observation.tex:1046–1061](../sections/s3-observation.tex#L1046).
 - Status: by hand, proof in the paper; also Lean, for a category with a focus, without commutativity, (1) Contraction.Logic.Focus.ObsEquiv.comp, in (2) that it is the largest congruence, Contraction.Logic.Focus.isCongruence_obsEquiv and Contraction.Logic.Focus.IsCongruence.obsEquiv, and (3) Contraction.Logic.Focus.mem_fatal_of_closure_eq_univ, at main 01d262a2
 - Lean: [`Contraction.Logic.Focus.ObsEquiv.comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L146), [`Contraction.Logic.Focus.isCongruence_obsEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L170), [`Contraction.Logic.Focus.IsCongruence.obsEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L176), [`Contraction.Logic.Focus.mem_fatal_of_closure_eq_univ`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L204).
 - Cites: [Lemma 3.10](#log-018), [Proposition 3.14](#log-022), [Lemma 3.9](#log-017).
@@ -1151,8 +1173,8 @@ Fix a focus $\foc$.
 
 <a id="log-027"></a>
 
-- Label `prop:closed-scalars`; [sections/s3-observation.tex:1029–1054](../sections/s3-observation.tex#L1029); Section 3.5 (Absorbed and fatal scalars).
-- Proofs: [sections/app-proofs-observation.tex:366–435](../sections/app-proofs-observation.tex#L366).
+- Label `prop:closed-scalars`; [sections/s3-observation.tex:1066–1091](../sections/s3-observation.tex#L1066); Section 3.5 (Absorbed and fatal scalars).
+- Proofs: [sections/app-proofs-observation.tex:400–469](../sections/app-proofs-observation.tex#L400).
 - Status: by hand, proof in the paper; also Lean, (1) for Prog over any model of the rules and a scalar that absorbs every scalar, Contraction.Logic.Prog.tfae_isClosed_empty, at the five foci, Fplus and Fpow, Contraction.Logic.Prog.sevenFoci, at Frec, Contraction.Logic.Prog.recFocus_empty_closed, and on Prog at 1, Contraction.AtOne.recFocusAtOne_empty_closed; in (2) the first claim, over commuting scalars, Contraction.Logic.Focus.isClosed_iff_isTestClosed_of_comm; and (3) over commuting, zero-sum-free and nontrivial scalars, Contraction.Logic.Focus.closure_union_eq_univ, Contraction.Logic.Focus.not_isClosed_union and Contraction.Logic.Prog.not_isClosed_union, at Fe, F1, Fplus and Fpow, Contraction.Logic.Prog.fourFoci, at Frec, Contraction.Logic.Prog.recFocus_union_not_closed, and on Prog at 1, Contraction.AtOne.recFocusAtOne_union_not_closed; the rest of (2), with the table observation:table-closed, and (4) are not in Lean, at main 01d262a2
 - Lean: [`Contraction.Logic.Prog.tfae_isClosed_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L163), [`Contraction.Logic.Prog.sevenFoci`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L671), [`Contraction.Logic.Prog.recFocus_empty_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/RecordingFocus.lean#L343), [`Contraction.AtOne.recFocusAtOne_empty_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Records.lean#L513), [`Contraction.Logic.Focus.isClosed_iff_isTestClosed_of_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L228), [`Contraction.Logic.Focus.closure_union_eq_univ`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L236), [`Contraction.Logic.Focus.not_isClosed_union`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L267), [`Contraction.Logic.Prog.not_isClosed_union`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/Observation.lean#L329), [`Contraction.Logic.Prog.fourFoci`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/FiveFoci.lean#L694), [`Contraction.Logic.Prog.recFocus_union_not_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/RecordingFocus.lean#L358), [`Contraction.AtOne.recFocusAtOne_union_not_closed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Records.lean#L528).
 - Cites: [Lemma 2.13](#log-013), [Proposition 3.14](#log-022), [Lemma 3.9](#log-017), [Proposition 3.15](#log-023).
@@ -6725,7 +6747,7 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-114"></a>
 
-- Label `scope:point-quotient`; [sections/s8-scope.tex:796–824](../sections/s8-scope.tex#L796); Section 8.3 (Open problems).
+- Label `scope:point-quotient`; [sections/s8-scope.tex:797–825](../sections/s8-scope.tex#L797); Section 8.3 (Open problems).
 - Proofs: [sections/app-proofs-copying.tex:2227–2364](../sections/app-proofs-copying.tex#L2227).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Theorem 7.21](#log-107), [Lemma 7.10](#log-096), [Theorem 7.25](#log-111), [Lemma 7.20](#log-106), [Lemma 7.2](#log-088), [Lemma 5.28](#log-057).
@@ -6766,7 +6788,7 @@ Fix a focus and a lift to \compat\ types.
 
 <a id="log-115"></a>
 
-- Label `scope:separated`; [sections/s8-scope.tex:839–861](../sections/s8-scope.tex#L839); Section 8.3 (Open problems).
+- Label `scope:separated`; [sections/s8-scope.tex:840–862](../sections/s8-scope.tex#L840); Section 8.3 (Open problems).
 - Status: cited, Day's reflection theorem (Day 1972); the two facts on points by hand above; coherence of the extended exponential not claimed
 - Fingerprint `0928a5f880b836e1`.
 

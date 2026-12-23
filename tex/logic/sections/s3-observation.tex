@@ -272,9 +272,10 @@ copies of clauses, the test is an equation between the two
 morphisms (Proposition~\ref{observation:prop-direct}). Keeping the roots
 beside each morphism gives a compact closed category in which a focus
 gives the test (Theorem~\ref{observation:thm-recording}); every category
-that gives it by a focus, and treats sums and wires as $\Prog$ does, must
-compute these roots (Theorem~\ref{observation:thm-forced}); and $\Prog$
-itself can keep them, as clauses on a reserved symbol that one focus reads
+that gives it by a focus, and keeps the sums, the wires and the
+transposes of $\Prog$, must compute these roots
+(Theorem~\ref{observation:thm-forced}); and $\Prog$ itself can keep them,
+as clauses on a reserved symbol that one focus reads
 (Theorem~\ref{observation:thm-rec}).
 
 A series is \emph{genuine} when it has finitely many clauses and its
@@ -393,15 +394,37 @@ accepts $(s, K)$ when $s = K$.
   \circ \iota(u) = \bigl(x \circ u,\ \rts(u) \, \rts(x)\bigr)$; so $x
   \perp^{\rts} u$ exactly when $\Frts\bigl(\iota(x) \circ
   \iota(u)\bigr)$.
-\item $\iota$ preserves sums and structure maps: $\iota(f + g) = \iota(f)
-  \otimes \iota(g)$ for $f$ and $g$ on disjoint interfaces, $\iota(w) =
-  (w, \emptyconf)$, and $\iota(w \circ f \circ w') = \iota(w) \circ
-  \iota(f) \circ \iota(w')$ for structure maps $w$ and $w'$. It does not
-  preserve composition: for the point $u = [\sy a^+(y), \sy r(y)]$ and the
-  test $x = [\sy a^-(c_0)]$ of Section~\ref{sec:measurement},
+\item $\iota$ preserves sums, identities, symmetries and transposes. For
+  genuine $f$ and $g$, $\iota(f + g) = \iota(f) \otimes \iota(g)$ when $f$
+  and $g$ lie on disjoint interfaces; $\iota(w) = (w, \emptyconf)$ for the
+  structure maps $w$; $\iota(w \circ f \circ w') = \iota(w) \circ \iota(f)
+  \circ \iota(w')$ for identities and symmetries $w$ and $w'$; and, for
+  $f \colon R \to S$ and a genuine point $v$ of $S^*$, with their
+  transposes $\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*}) \colon R
+  \otimes S^* \to I$ and $\mathrm{cap}_S \circ (\mathrm{id}_S + v) \colon
+  S \to I$,
+  \begin{leftdisplay}
+  &\iota\bigl(\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*})\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(f + \mathrm{id}_{S^*}),\\
+  &\iota\bigl(\mathrm{cap}_S \circ (\mathrm{id}_S + v)\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(\mathrm{id}_S + v).
+  \end{leftdisplay}
+  It does not preserve composition: on $R = \{\sy a\}$, for the point $u =
+  [\sy a^+(y), \sy r(y)]$ and the test $x = [\sy a^-(c_0)]$ of
+  Section~\ref{sec:measurement},
   \begin{leftdisplay}
   \iota(x) \circ \iota(u) = \bigl([\sy r(c_0)],\ [\sy r(y)]\bigr) \ne
     \bigl([\sy r(c_0)],\ [\sy r(c_0)]\bigr) = \iota(x \circ u).
+  \end{leftdisplay}
+  Nor does it preserve composition with every structure map, and this is
+  the same failure. Let $x' := [\sy b^-(c_0)]$ be $x$ read as a point of
+  $R^*$ on a copy $\sy b$ of $\sy a$. The cap $\mathrm{cap}_R = [\sy
+  a^-(z), \sy b^+(z)]$ links the two literals of the genuine point $u + x'$
+  of $R \otimes R^*$, and $\mathrm{cap}_R \circ (u + x') = \mathrm{cap}_R
+  \circ (\mathrm{id}_R + x') \circ u = x \circ u$; so
+  \begin{leftdisplay}
+  \iota(\mathrm{cap}_R) \circ \iota(u + x') = \iota(x) \circ \iota(u) \ne
+    \iota(x \circ u) = \iota\bigl(\mathrm{cap}_R \circ (u + x')\bigr).
   \end{leftdisplay}
 \end{enumerate}
 \end{theorem}
@@ -423,9 +446,16 @@ such that
 \item[(E1)] $\iota(f + g) = \iota(f) \otimes \iota(g)$ for $f$ and $g$ on
   disjoint interfaces;
 \item[(E2)] $\iota$ sends the identities, symmetries, cups and caps of
-  $\Prog$, and $\zs = \mathrm{id}_I$, to those of $C$, and $\iota(w \circ
-  f \circ w') = \iota(w) \circ \iota(f) \circ \iota(w')$ for genuine $f$
-  and such structure maps $w$ and $w'$;
+  $\Prog$, and $\zs = \mathrm{id}_I$, to those of $C$; $\iota(w \circ f
+  \circ w') = \iota(w) \circ \iota(f) \circ \iota(w')$ for genuine $f$ and
+  identities or symmetries $w$ and $w'$; and $\iota$ preserves transposes,
+  \begin{leftdisplay}
+  &\iota\bigl(\mathrm{cap}_S \circ (f + \mathrm{id}_{S^*})\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(f + \mathrm{id}_{S^*}),\\
+  &\iota\bigl(\mathrm{cap}_S \circ (\mathrm{id}_S + v)\bigr) =
+    \iota(\mathrm{cap}_S) \circ \iota(\mathrm{id}_S + v),
+  \end{leftdisplay}
+  for genuine $f \colon R \to S$ and genuine points $v$ of $S^*$;
 \item[(E3)] $F\bigl(\iota(x) \circ \iota(u)\bigr)$ exactly when $x
   \perp^{\rts} u$, for every genuine point $u$ and genuine test $x$ of
   every interface.
@@ -434,7 +464,14 @@ We take $C$ strict, with the objects $\widetilde R$ respecting tensors and
 duals on the nose, so that (E1) and (E2) are equations between morphisms;
 for a host that is not strict they are read up to the canonical
 isomorphisms. By Theorem~\ref{observation:thm-recording}, $\Progr$ with
-$\iota$ and $\Frts$ is such a category.
+$\iota$ and $\Frts$ is such a category. (E2) asks $\iota$ to commute only
+with composition by identities and symmetries and with transposes, and it
+could not ask this of composition by every structure map: for the point
+$u + x'$ of Theorem~\ref{observation:thm-recording}(3), whose two
+literals $\mathrm{cap}_R$ links, (E1), (E2) and the functoriality of the
+tensor of $C$ give $\iota(\mathrm{cap}_R) \circ \iota(u + x') = \iota(x) \circ
+\iota(u)$, which is not $\iota(\mathrm{cap}_R \circ (u + x')) = \iota(x
+\circ u)$, by Theorem~\ref{observation:thm-forced}(1).
 
 \begin{theorem}[Recording is forced]\label{observation:thm-forced}
 Under \textup{(E1)}--\textup{(E3)}:
@@ -460,10 +497,10 @@ outcome together with the roots of the sum before execution. The sentence
 \Prog$, with $\iota$ the inclusion, which satisfies (E1) and (E2) and
 preserves composition. The proof (Appendix~\ref{observation:app-recording})
 folds the test $y$ into a point of $S^*$ and $f$ into a test of $R \otimes
-S^*$; staging and the functoriality of the tensor of $C$ then give~(2),
-which uses one cap and no symmetry. Part~(1) uses only (E3) and $\iota(\zs)
-= \mathrm{id}_I$, with the test $\zs$ of $I$, so it holds in every
-category and at every focus.
+S^*$; staging, the transposes of (E2) and the functoriality of the tensor
+of $C$ then give~(2), which uses one cap and no symmetry. Part~(1) uses
+only (E3) and $\iota(\zs) = \mathrm{id}_I$, with the test $\zs$ of $I$,
+so it holds in every category and at every focus.
 
 The records can also be kept inside $\Prog$, as clauses that take part in
 no link. Fix a symbol $\ksym \ne \nil$, the \emph{record symbol}, and call

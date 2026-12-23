@@ -238,6 +238,7 @@
    "cited_by": [
     "prop:tests",
     "observation:lem-roots",
+    "observation:thm-recording",
     "observation:thm-forced",
     "prop:compatible-maps",
     "cor:adjoints-tensor",
@@ -865,8 +866,8 @@
    "title": "The third test on series",
    "label": "observation:lem-roots",
    "file": "sections/s3-observation.tex",
-   "line": 299,
-   "end_line": 304,
+   "line": 300,
+   "end_line": 305,
    "section": "3.3",
    "section_title": "Recording the roots",
    "status_class": "by hand",
@@ -875,8 +876,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 307,
-     "end_line": 315
+     "line": 308,
+     "end_line": 316
     }
    ],
    "cites": [
@@ -903,8 +904,8 @@
    "title": "The third test does not move along morphisms",
    "label": "observation:prop-direct",
    "file": "sections/s3-observation.tex",
-   "line": 335,
-   "end_line": 344,
+   "line": 336,
+   "end_line": 345,
    "section": "3.3",
    "section_title": "Recording the roots",
    "status_class": "by hand",
@@ -913,8 +914,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 347,
-     "end_line": 359
+     "line": 348,
+     "end_line": 360
     }
    ],
    "cites": [
@@ -936,8 +937,8 @@
    "title": "The recording category",
    "label": "observation:thm-recording",
    "file": "sections/s3-observation.tex",
-   "line": 386,
-   "end_line": 407,
+   "line": 387,
+   "end_line": 430,
    "section": "3.3",
    "section_title": "Recording the roots",
    "status_class": "by hand",
@@ -946,13 +947,14 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 65,
-     "end_line": 95
+     "line": 66,
+     "end_line": 126
     }
    ],
    "cites": [
     "thm:prog",
     "observation:lem-roots",
+    "interfaces:rules",
     "lem:stars"
    ],
    "cites_sections": [
@@ -962,9 +964,9 @@
     "observation:thm-forced",
     "observation:thm-rec"
    ],
-   "fingerprint": "9b021405040cf237",
-   "proof_fingerprint": "e988aff6cdca8bd4",
-   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Progr$ is a compact closed category, and its projections to\n  $\\Prog$ and to $\\mathbf{B}\\Lz$ are strict symmetric monoidal functors\n  that preserve duals.\n\\item For a genuine point $u$ and a genuine test $x$ of $R$, $\\iota(x)\n  \\circ \\iota(u) = \\bigl(x \\circ u,\\ \\rts(u) \\, \\rts(x)\\bigr)$; so $x\n  \\perp^{\\rts} u$ exactly when $\\Frts\\bigl(\\iota(x) \\circ\n  \\iota(u)\\bigr)$.\n\\item $\\iota$ preserves sums and structure maps: $\\iota(f + g) = \\iota(f)\n  \\otimes \\iota(g)$ for $f$ and $g$ on disjoint interfaces, $\\iota(w) =\n  (w, \\emptyconf)$, and $\\iota(w \\circ f \\circ w') = \\iota(w) \\circ\n  \\iota(f) \\circ \\iota(w')$ for structure maps $w$ and $w'$. It does not\n  preserve composition: for the point $u = [\\sy a^+(y), \\sy r(y)]$ and the\n  test $x = [\\sy a^-(c_0)]$ of Section~\\ref{sec:measurement},\n  \\begin{leftdisplay}\n  \\iota(x) \\circ \\iota(u) = \\bigl([\\sy r(c_0)],\\ [\\sy r(y)]\\bigr) \\ne\n    \\bigl([\\sy r(c_0)],\\ [\\sy r(c_0)]\\bigr) = \\iota(x \\circ u).\n  \\end{leftdisplay}\n\\end{enumerate}",
+   "fingerprint": "36ad779b67f85ac8",
+   "proof_fingerprint": "9d8dd96e3e0045ca",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item $\\Progr$ is a compact closed category, and its projections to\n  $\\Prog$ and to $\\mathbf{B}\\Lz$ are strict symmetric monoidal functors\n  that preserve duals.\n\\item For a genuine point $u$ and a genuine test $x$ of $R$, $\\iota(x)\n  \\circ \\iota(u) = \\bigl(x \\circ u,\\ \\rts(u) \\, \\rts(x)\\bigr)$; so $x\n  \\perp^{\\rts} u$ exactly when $\\Frts\\bigl(\\iota(x) \\circ\n  \\iota(u)\\bigr)$.\n\\item $\\iota$ preserves sums, identities, symmetries and transposes. For\n  genuine $f$ and $g$, $\\iota(f + g) = \\iota(f) \\otimes \\iota(g)$ when $f$\n  and $g$ lie on disjoint interfaces; $\\iota(w) = (w, \\emptyconf)$ for the\n  structure maps $w$; $\\iota(w \\circ f \\circ w') = \\iota(w) \\circ \\iota(f)\n  \\circ \\iota(w')$ for identities and symmetries $w$ and $w'$; and, for\n  $f \\colon R \\to S$ and a genuine point $v$ of $S^*$, with their\n  transposes $\\mathrm{cap}_S \\circ (f + \\mathrm{id}_{S^*}) \\colon R\n  \\otimes S^* \\to I$ and $\\mathrm{cap}_S \\circ (\\mathrm{id}_S + v) \\colon\n  S \\to I$,\n  \\begin{leftdisplay}\n  &\\iota\\bigl(\\mathrm{cap}_S \\circ (f + \\mathrm{id}_{S^*})\\bigr) =\n    \\iota(\\mathrm{cap}_S) \\circ \\iota(f + \\mathrm{id}_{S^*}),\\\\\n  &\\iota\\bigl(\\mathrm{cap}_S \\circ (\\mathrm{id}_S + v)\\bigr) =\n    \\iota(\\mathrm{cap}_S) \\circ \\iota(\\mathrm{id}_S + v).\n  \\end{leftdisplay}\n  It does not preserve composition: on $R = \\{\\sy a\\}$, for the point $u =\n  [\\sy a^+(y), \\sy r(y)]$ and the test $x = [\\sy a^-(c_0)]$ of\n  Section~\\ref{sec:measurement},\n  \\begin{leftdisplay}\n  \\iota(x) \\circ \\iota(u) = \\bigl([\\sy r(c_0)],\\ [\\sy r(y)]\\bigr) \\ne\n    \\bigl([\\sy r(c_0)],\\ [\\sy r(c_0)]\\bigr) = \\iota(x \\circ u).\n  \\end{leftdisplay}\n  Nor does it preserve composition with every structure map, and this is\n  the same failure. Let $x' := [\\sy b^-(c_0)]$ be $x$ read as a point of\n  $R^*$ on a copy $\\sy b$ of $\\sy a$. The cap $\\mathrm{cap}_R = [\\sy\n  a^-(z), \\sy b^+(z)]$ links the two literals of the genuine point $u + x'$\n  of $R \\otimes R^*$, and $\\mathrm{cap}_R \\circ (u + x') = \\mathrm{cap}_R\n  \\circ (\\mathrm{id}_R + x') \\circ u = x \\circ u$; so\n  \\begin{leftdisplay}\n  \\iota(\\mathrm{cap}_R) \\circ \\iota(u + x') = \\iota(x) \\circ \\iota(u) \\ne\n    \\iota(x \\circ u) = \\iota\\bigl(\\mathrm{cap}_R \\circ (u + x')\\bigr).\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -975,8 +977,8 @@
    "title": "Recording is forced",
    "label": "observation:thm-forced",
    "file": "sections/s3-observation.tex",
-   "line": 439,
-   "end_line": 452,
+   "line": 476,
+   "end_line": 489,
    "section": "3.3",
    "section_title": "Recording the roots",
    "status_class": "by hand",
@@ -985,8 +987,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 97,
-     "end_line": 140
+     "line": 128,
+     "end_line": 174
     }
    ],
    "cites": [
@@ -999,7 +1001,7 @@
    ],
    "cited_by": [],
    "fingerprint": "666836d6d4022444",
-   "proof_fingerprint": "5f372136afd5bc17",
+   "proof_fingerprint": "72b7d727b56f4780",
    "statement": "Under \\textup{(E1)}--\\textup{(E3)}:\n\\begin{enumerate}\n\\item $\\iota$ does not preserve composition: for the point $u$ and the\n  test $x$ of Section~\\ref{sec:measurement}, $\\iota(x) \\circ \\iota(u) \\ne\n  \\iota(x \\circ u)$, although $x \\circ u$ is genuine;\n\\item for genuine $u \\colon I \\to R$, $f \\colon R \\to S$ and $y \\colon S\n  \\to I$,\n  \\begin{leftdisplay}\n  F\\bigl(\\iota(y) \\circ \\iota(f) \\circ \\iota(u)\\bigr) \\iff y \\circ f\n    \\circ u = \\rts(u) \\, \\rts(f) \\, \\rts(y).\n  \\end{leftdisplay}\n\\end{enumerate}",
    "checks": []
   },
@@ -1011,8 +1013,8 @@
    "title": "Recording inside $\\Prog$",
    "label": "observation:thm-rec",
    "file": "sections/s3-observation.tex",
-   "line": 495,
-   "end_line": 514,
+   "line": 532,
+   "end_line": 551,
    "section": "3.3",
    "section_title": "Recording the roots",
    "status_class": "by hand",
@@ -1021,8 +1023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 142,
-     "end_line": 197
+     "line": 176,
+     "end_line": 231
     }
    ],
    "cites": [
@@ -1047,8 +1049,8 @@
    "title": "Polars",
    "label": "lem:polars",
    "file": "sections/s3-observation.tex",
-   "line": 558,
-   "end_line": 576,
+   "line": 595,
+   "end_line": 613,
    "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
@@ -1173,8 +1175,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 200,
-     "end_line": 224
+     "line": 234,
+     "end_line": 258
     }
    ],
    "cites": [],
@@ -1218,8 +1220,8 @@
    "title": "Transfer",
    "label": "lem:transfer",
    "file": "sections/s3-observation.tex",
-   "line": 610,
-   "end_line": 622,
+   "line": 647,
+   "end_line": 659,
    "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
@@ -1279,8 +1281,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 227,
-     "end_line": 239
+     "line": 261,
+     "end_line": 273
     }
    ],
    "cites": [
@@ -1323,8 +1325,8 @@
    "title": "Tensor and par of closed predicates",
    "label": "prop:lattice",
    "file": "sections/s3-observation.tex",
-   "line": 662,
-   "end_line": 678,
+   "line": 699,
+   "end_line": 715,
    "section": "3.4",
    "section_title": "Polars and closure",
    "status_class": "partly Lean",
@@ -1439,8 +1441,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 242,
-     "end_line": 285
+     "line": 276,
+     "end_line": 319
     }
    ],
    "cites": [
@@ -1485,8 +1487,8 @@
    "title": "Absorbed scalars",
    "label": "def:absorbed",
    "file": "sections/s3-observation.tex",
-   "line": 725,
-   "end_line": 733,
+   "line": 762,
+   "end_line": 770,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1512,8 +1514,8 @@
    "title": "Fatal scalars",
    "label": "def:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 742,
-   "end_line": 747,
+   "line": 779,
+   "end_line": 784,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1536,8 +1538,8 @@
    "title": "Fatal scalars",
    "label": "prop:fatal",
    "file": "sections/s3-observation.tex",
-   "line": 763,
-   "end_line": 780,
+   "line": 800,
+   "end_line": 817,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "partly Lean",
@@ -1592,8 +1594,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 794,
-     "end_line": 807
+     "line": 831,
+     "end_line": 844
     }
    ],
    "cites": [
@@ -1620,8 +1622,8 @@
    "title": "Absorbed scalars on $I$",
    "label": "observation:units",
    "file": "sections/s3-observation.tex",
-   "line": 815,
-   "end_line": 835,
+   "line": 852,
+   "end_line": 872,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "partly Lean",
@@ -1721,8 +1723,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 291,
-     "end_line": 319
+     "line": 325,
+     "end_line": 353
     }
    ],
    "cites": [
@@ -1753,8 +1755,8 @@
    "title": "Bounded foci",
    "label": "observation:def-bounded",
    "file": "sections/s3-observation.tex",
-   "line": 880,
-   "end_line": 888,
+   "line": 917,
+   "end_line": 925,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "none",
@@ -1777,8 +1779,8 @@
    "title": "Three classes of foci",
    "label": "prop:classes",
    "file": "sections/s3-observation.tex",
-   "line": 905,
-   "end_line": 917,
+   "line": 942,
+   "end_line": 954,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -1883,13 +1885,13 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 969,
-     "end_line": 977
+     "line": 1006,
+     "end_line": 1014
     },
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 326,
-     "end_line": 363
+     "line": 360,
+     "end_line": 397
     }
    ],
    "cites": [
@@ -1921,8 +1923,8 @@
    "title": "Observational equivalence of scalars",
    "label": "prop:congruence",
    "file": "sections/s3-observation.tex",
-   "line": 987,
-   "end_line": 1001,
+   "line": 1024,
+   "end_line": 1038,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -1952,8 +1954,8 @@
    "proofs": [
     {
      "file": "sections/s3-observation.tex",
-     "line": 1009,
-     "end_line": 1024
+     "line": 1046,
+     "end_line": 1061
     }
    ],
    "cites": [
@@ -1976,8 +1978,8 @@
    "title": "Closed predicates at the five foci",
    "label": "prop:closed-scalars",
    "file": "sections/s3-observation.tex",
-   "line": 1029,
-   "end_line": 1054,
+   "line": 1066,
+   "end_line": 1091,
    "section": "3.5",
    "section_title": "Absorbed and fatal scalars",
    "status_class": "by hand",
@@ -2042,8 +2044,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-observation.tex",
-     "line": 366,
-     "end_line": 435
+     "line": 400,
+     "end_line": 469
     }
    ],
    "cites": [
@@ -10404,8 +10406,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s8-scope.tex",
-   "line": 796,
-   "end_line": 824,
+   "line": 797,
+   "end_line": 825,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "by hand",
@@ -10445,8 +10447,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s8-scope.tex",
-   "line": 839,
-   "end_line": 861,
+   "line": 840,
+   "end_line": 862,
    "section": "8.3",
    "section_title": "Open problems",
    "status_class": "cited",
