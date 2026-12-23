@@ -11563,8 +11563,8 @@
    "title": "Hypotheses with the unit as conclusion",
    "label": "copying:lem-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2946,
-   "end_line": 2961,
+   "line": 2949,
+   "end_line": 2964,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11573,8 +11573,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2964,
-     "end_line": 2982
+     "line": 2967,
+     "end_line": 2985
     }
    ],
    "cites": [
@@ -11601,8 +11601,8 @@
    "title": "The unit as conclusion",
    "label": "copying:thm-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2984,
-   "end_line": 3008,
+   "line": 2987,
+   "end_line": 3011,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11647,8 +11647,8 @@
    "title": "Iterated hypotheses",
    "label": "copying:thm-iterated",
    "file": "sections/s7-copying.tex",
-   "line": 3103,
-   "end_line": 3133,
+   "line": 3106,
+   "end_line": 3136,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11688,8 +11688,8 @@
    "title": "The linear hypothesis",
    "label": "copying:thm-linear-hypothesis",
    "file": "sections/s7-copying.tex",
-   "line": 3162,
-   "end_line": 3172,
+   "line": 3165,
+   "end_line": 3175,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11725,8 +11725,8 @@
    "title": "A shared conclusion atom",
    "label": "copying:prop-shared-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3194,
-   "end_line": 3203,
+   "line": 3197,
+   "end_line": 3206,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11735,8 +11735,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3206,
-     "end_line": 3226
+     "line": 3209,
+     "end_line": 3229
     }
    ],
    "cites": [
@@ -11760,8 +11760,8 @@
    "title": "Other packings",
    "label": "copying:thm-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3245,
-   "end_line": 3274,
+   "line": 3248,
+   "end_line": 3277,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11770,8 +11770,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3277,
-     "end_line": 3305
+     "line": 3280,
+     "end_line": 3308
     }
    ],
    "cites": [
@@ -11795,8 +11795,8 @@
    "title": "What a change of packing keeps",
    "label": "copying:cor-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3307,
-   "end_line": 3321,
+   "line": 3310,
+   "end_line": 3324,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11805,8 +11805,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3324,
-     "end_line": 3334
+     "line": 3327,
+     "end_line": 3337
     }
    ],
    "cites": [
@@ -11834,8 +11834,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3391,
-   "end_line": 3401,
+   "line": 3394,
+   "end_line": 3404,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "none",
@@ -11858,8 +11858,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s7-copying.tex",
-   "line": 3415,
-   "end_line": 3420,
+   "line": 3418,
+   "end_line": 3423,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11895,8 +11895,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3437,
-   "end_line": 3461,
+   "line": 3440,
+   "end_line": 3464,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11934,8 +11934,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 3508,
-   "end_line": 3519,
+   "line": 3511,
+   "end_line": 3522,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11969,8 +11969,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 3549,
-   "end_line": 3571,
+   "line": 3552,
+   "end_line": 3574,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12003,8 +12003,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 3603,
-   "end_line": 3634,
+   "line": 3606,
+   "end_line": 3637,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12040,8 +12040,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 3655,
-   "end_line": 3681,
+   "line": 3658,
+   "end_line": 3684,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12068,8 +12068,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3742,
-   "end_line": 3776,
+   "line": 3745,
+   "end_line": 3779,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12107,8 +12107,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3815,
-   "end_line": 3819,
+   "line": 3818,
+   "end_line": 3822,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12140,8 +12140,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 3849,
-   "end_line": 3864,
+   "line": 3852,
+   "end_line": 3867,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12150,8 +12150,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3867,
-     "end_line": 3889
+     "line": 3870,
+     "end_line": 3892
     }
    ],
    "cites": [
