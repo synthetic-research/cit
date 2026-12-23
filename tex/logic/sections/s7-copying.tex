@@ -2174,10 +2174,11 @@ is a map ${!!A} \to A$ in every interpretation
 (Theorem~\ref{thm:mell-sound}), and a morphism between \intv\ types is a
 map when it sends the points at both ends to points
 (Theorem~\ref{thm:intervals}(2)). The proof series are those with
-$\lambda \in \mathbb{N}$ (Lemma~\ref{copying:lem-depth-two}). Composing
-with the idempotent of ${!!\{\sy a\}}$ is linear only for weights in
-$[0, \infty]$ (Lemma~\ref{lem:cappings-mult}), so for $\lambda < 0$ the
-proof writes the series as $\der^{(2)} - h$ plus $(1 + \lambda) h$
+$\lambda \in \mathbb{N}$ (Lemma~\ref{copying:lem-depth-two}).
+Lemma~\ref{lem:cappings-mult} makes composing with the idempotent of
+${!!\{\sy a\}}$ linear for weights in $[0, \infty]$, so for $\lambda <
+0$ the proof writes the series as $\der^{(2)} - h$ plus $(1 + \lambda)
+h$, two series with weights in $[0, \infty)$
 (Appendix~\ref{copying:app-closure-depth-two}). At $\Fe$, $\foc_+$,
 $\Fpow$ and $\Frec$, which absorb only $\zs$, \intv\ types characterise
 the proofs of unit-free multiplicative linear logic
@@ -2249,8 +2250,9 @@ differ from the series of a proof as series, not on points.
 
 \begin{corollary}[Intuitionistic MELL at every focus]\label{copying:cor-intuitionistic}
 At every focus, no lift of the exponential to \compat, \intv\ or \tgt\
-types characterises intuitionistic MELL, nor MELL, already on ${!!\alpha}
-\vdash \alpha$. In \intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
+types characterises intuitionistic MELL, nor MELL: already ${!!\alpha}
+\vdash \alpha$ has a uniform point that is not the series of a proof. In
+\intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
 $\Fpow$ and $\Frec$ fall under Theorem~\ref{copying:thm-one-sequent}(2),
 and $\Ffin$, $\FGoI$, $\Fset$ and the empty focus under
 Theorem~\ref{copying:thm-one-sequent}(3), with $c = \emptyconf$.

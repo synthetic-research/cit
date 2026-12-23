@@ -245,43 +245,43 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-223](#log-223) | Proposition 7.38 | Extraction in the closure kinds | by hand |  | [sections/s7-copying.tex:2019](../sections/s7-copying.tex#L2019) |
 | [LOG-331](#log-331) | Theorem 7.39 | `Points of ${!!A}$ avoid the code $c_1$` | by hand |  | [sections/s7-copying.tex:2112](../sections/s7-copying.tex#L2112) |
 | [LOG-332](#log-332) | Theorem 7.40 | `The closure kinds at the foci that absorb only $\zs$` | by hand |  | [sections/s7-copying.tex:2154](../sections/s7-copying.tex#L2154) |
-| [LOG-333](#log-333) | Theorem 7.41 | One sequent for every lift | by hand |  | [sections/s7-copying.tex:2194](../sections/s7-copying.tex#L2194) |
-| [LOG-334](#log-334) | Corollary 7.42 | Intuitionistic MELL at every focus | by hand |  | [sections/s7-copying.tex:2250](../sections/s7-copying.tex#L2250) |
-| [LOG-112](#log-112) | Theorem 7.43 | Small sequents | by hand |  | [sections/s7-copying.tex:2287](../sections/s7-copying.tex#L2287) |
-| [LOG-113](#log-113) | Proposition 7.44 | `MELL at $\Fe$` | by hand |  | [sections/s7-copying.tex:2335](../sections/s7-copying.tex#L2335) |
-| [LOG-114](#log-114) | Proposition 7.45 | The point quotient | by hand |  | [sections/s7-copying.tex:2395](../sections/s7-copying.tex#L2395) |
-| [LOG-115](#log-115) | Remark 7.46 | Separated presheaves | cited |  | [sections/s7-copying.tex:2444](../sections/s7-copying.tex#L2444) |
-| [LOG-205](#log-205) | Theorem 7.47 | Exponentials determined by points | by hand |  | [sections/s7-copying.tex:2477](../sections/s7-copying.tex#L2477) |
-| [LOG-206](#log-206) | Corollary 7.48 | The point quotient is not faithful | by hand |  | [sections/s7-copying.tex:2525](../sections/s7-copying.tex#L2525) |
-| [LOG-208](#log-208) | Definition 7.49 | Positive sequents and selections |  |  | [sections/s7-copying.tex:2580](../sections/s7-copying.tex#L2580) |
-| [LOG-209](#log-209) | Lemma 7.50 | Points of positive formulas | by hand |  | [sections/s7-copying.tex:2624](../sections/s7-copying.tex#L2624) |
-| [LOG-210](#log-210) | Lemma 7.51 | Uniform maps select | by hand |  | [sections/s7-copying.tex:2654](../sections/s7-copying.tex#L2654) |
-| [LOG-211](#log-211) | Proposition 7.52 | Balanced selections | by hand |  | [sections/s7-copying.tex:2682](../sections/s7-copying.tex#L2682) |
-| [LOG-212](#log-212) | Lemma 7.53 | Proofs act by their axioms | by hand |  | [sections/s7-copying.tex:2724](../sections/s7-copying.tex#L2724) |
-| [LOG-213](#log-213) | Proposition 7.54 | Access | by hand |  | [sections/s7-copying.tex:2763](../sections/s7-copying.tex#L2763) |
-| [LOG-214](#log-214) | Theorem 7.55 | Sequents without mixed boxes | by hand |  | [sections/s7-copying.tex:2791](../sections/s7-copying.tex#L2791) |
-| [LOG-215](#log-215) | Theorem 7.56 | The uniform classes of a positive sequent | by hand |  | [sections/s7-copying.tex:2821](../sections/s7-copying.tex#L2821) |
-| [LOG-216](#log-216) | Example 7.57 | Three positive sequents |  |  | [sections/s7-copying.tex:2883](../sections/s7-copying.tex#L2883) |
-| [LOG-225](#log-225) | Theorem 7.58 | Positive sequents below the cone lift | by hand |  | [sections/s7-copying.tex:2910](../sections/s7-copying.tex#L2910) |
-| [LOG-207](#log-207) | Proposition 7.59 | The point quotient is not complete | by hand |  | [sections/s7-copying.tex:2955](../sections/s7-copying.tex#L2955) |
-| [LOG-229](#log-229) | Theorem 7.60 | Hypotheses with an atomic conclusion | by hand |  | [sections/s7-copying.tex:3041](../sections/s7-copying.tex#L3041) |
-| [LOG-290](#log-290) | Lemma 7.61 | Hypotheses with the unit as conclusion | by hand |  | [sections/s7-copying.tex:3126](../sections/s7-copying.tex#L3126) |
-| [LOG-291](#log-291) | Theorem 7.62 | The unit as conclusion | by hand |  | [sections/s7-copying.tex:3164](../sections/s7-copying.tex#L3164) |
-| [LOG-292](#log-292) | Theorem 7.63 | Iterated hypotheses | by hand |  | [sections/s7-copying.tex:3293](../sections/s7-copying.tex#L3293) |
-| [LOG-293](#log-293) | Theorem 7.64 | The linear hypothesis | by hand |  | [sections/s7-copying.tex:3352](../sections/s7-copying.tex#L3352) |
-| [LOG-294](#log-294) | Proposition 7.65 | A shared conclusion atom | by hand |  | [sections/s7-copying.tex:3384](../sections/s7-copying.tex#L3384) |
-| [LOG-221](#log-221) | Theorem 7.66 | Other packings | by hand |  | [sections/s7-copying.tex:3435](../sections/s7-copying.tex#L3435) |
-| [LOG-222](#log-222) | Corollary 7.67 | What a change of packing keeps | by hand |  | [sections/s7-copying.tex:3497](../sections/s7-copying.tex#L3497) |
-| [LOG-125](#log-125) | Definition 7.68 | Composing configurations whole |  |  | [sections/s7-copying.tex:3581](../sections/s7-copying.tex#L3581) |
-| [LOG-126](#log-126) | Lemma 7.69 | `The exponential formula at $1$` | by hand |  | [sections/s7-copying.tex:3605](../sections/s7-copying.tex#L3605) |
-| [LOG-127](#log-127) | Theorem 7.70 | Configurations form a compact closed category | by hand |  | [sections/s7-copying.tex:3627](../sections/s7-copying.tex#L3627) |
-| [LOG-128](#log-128) | Proposition 7.71 | No products of interfaces | by hand |  | [sections/s7-copying.tex:3698](../sections/s7-copying.tex#L3698) |
-| [LOG-129](#log-129) | Theorem 7.72 | Biproducts after splitting | by hand |  | [sections/s7-copying.tex:3739](../sections/s7-copying.tex#L3739) |
-| [LOG-130](#log-130) | Proposition 7.73 | Distinct additives | by hand |  | [sections/s7-copying.tex:3793](../sections/s7-copying.tex#L3793) |
-| [LOG-131](#log-131) | Remark 7.74 | The foci along the exponential | by hand |  | [sections/s7-copying.tex:3845](../sections/s7-copying.tex#L3845) |
-| [LOG-132](#log-132) | Theorem 7.75 | A Lafont category | by hand |  | [sections/s7-copying.tex:3932](../sections/s7-copying.tex#L3932) |
-| [LOG-133](#log-133) | Proposition 7.76 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:4005](../sections/s7-copying.tex#L4005) |
-| [LOG-134](#log-134) | Proposition 7.77 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:4039](../sections/s7-copying.tex#L4039) |
+| [LOG-333](#log-333) | Theorem 7.41 | One sequent for every lift | by hand |  | [sections/s7-copying.tex:2195](../sections/s7-copying.tex#L2195) |
+| [LOG-334](#log-334) | Corollary 7.42 | Intuitionistic MELL at every focus | by hand |  | [sections/s7-copying.tex:2251](../sections/s7-copying.tex#L2251) |
+| [LOG-112](#log-112) | Theorem 7.43 | Small sequents | by hand |  | [sections/s7-copying.tex:2289](../sections/s7-copying.tex#L2289) |
+| [LOG-113](#log-113) | Proposition 7.44 | `MELL at $\Fe$` | by hand |  | [sections/s7-copying.tex:2337](../sections/s7-copying.tex#L2337) |
+| [LOG-114](#log-114) | Proposition 7.45 | The point quotient | by hand |  | [sections/s7-copying.tex:2397](../sections/s7-copying.tex#L2397) |
+| [LOG-115](#log-115) | Remark 7.46 | Separated presheaves | cited |  | [sections/s7-copying.tex:2446](../sections/s7-copying.tex#L2446) |
+| [LOG-205](#log-205) | Theorem 7.47 | Exponentials determined by points | by hand |  | [sections/s7-copying.tex:2479](../sections/s7-copying.tex#L2479) |
+| [LOG-206](#log-206) | Corollary 7.48 | The point quotient is not faithful | by hand |  | [sections/s7-copying.tex:2527](../sections/s7-copying.tex#L2527) |
+| [LOG-208](#log-208) | Definition 7.49 | Positive sequents and selections |  |  | [sections/s7-copying.tex:2582](../sections/s7-copying.tex#L2582) |
+| [LOG-209](#log-209) | Lemma 7.50 | Points of positive formulas | by hand |  | [sections/s7-copying.tex:2626](../sections/s7-copying.tex#L2626) |
+| [LOG-210](#log-210) | Lemma 7.51 | Uniform maps select | by hand |  | [sections/s7-copying.tex:2656](../sections/s7-copying.tex#L2656) |
+| [LOG-211](#log-211) | Proposition 7.52 | Balanced selections | by hand |  | [sections/s7-copying.tex:2684](../sections/s7-copying.tex#L2684) |
+| [LOG-212](#log-212) | Lemma 7.53 | Proofs act by their axioms | by hand |  | [sections/s7-copying.tex:2726](../sections/s7-copying.tex#L2726) |
+| [LOG-213](#log-213) | Proposition 7.54 | Access | by hand |  | [sections/s7-copying.tex:2765](../sections/s7-copying.tex#L2765) |
+| [LOG-214](#log-214) | Theorem 7.55 | Sequents without mixed boxes | by hand |  | [sections/s7-copying.tex:2793](../sections/s7-copying.tex#L2793) |
+| [LOG-215](#log-215) | Theorem 7.56 | The uniform classes of a positive sequent | by hand |  | [sections/s7-copying.tex:2823](../sections/s7-copying.tex#L2823) |
+| [LOG-216](#log-216) | Example 7.57 | Three positive sequents |  |  | [sections/s7-copying.tex:2885](../sections/s7-copying.tex#L2885) |
+| [LOG-225](#log-225) | Theorem 7.58 | Positive sequents below the cone lift | by hand |  | [sections/s7-copying.tex:2912](../sections/s7-copying.tex#L2912) |
+| [LOG-207](#log-207) | Proposition 7.59 | The point quotient is not complete | by hand |  | [sections/s7-copying.tex:2957](../sections/s7-copying.tex#L2957) |
+| [LOG-229](#log-229) | Theorem 7.60 | Hypotheses with an atomic conclusion | by hand |  | [sections/s7-copying.tex:3043](../sections/s7-copying.tex#L3043) |
+| [LOG-290](#log-290) | Lemma 7.61 | Hypotheses with the unit as conclusion | by hand |  | [sections/s7-copying.tex:3128](../sections/s7-copying.tex#L3128) |
+| [LOG-291](#log-291) | Theorem 7.62 | The unit as conclusion | by hand |  | [sections/s7-copying.tex:3166](../sections/s7-copying.tex#L3166) |
+| [LOG-292](#log-292) | Theorem 7.63 | Iterated hypotheses | by hand |  | [sections/s7-copying.tex:3295](../sections/s7-copying.tex#L3295) |
+| [LOG-293](#log-293) | Theorem 7.64 | The linear hypothesis | by hand |  | [sections/s7-copying.tex:3354](../sections/s7-copying.tex#L3354) |
+| [LOG-294](#log-294) | Proposition 7.65 | A shared conclusion atom | by hand |  | [sections/s7-copying.tex:3386](../sections/s7-copying.tex#L3386) |
+| [LOG-221](#log-221) | Theorem 7.66 | Other packings | by hand |  | [sections/s7-copying.tex:3437](../sections/s7-copying.tex#L3437) |
+| [LOG-222](#log-222) | Corollary 7.67 | What a change of packing keeps | by hand |  | [sections/s7-copying.tex:3499](../sections/s7-copying.tex#L3499) |
+| [LOG-125](#log-125) | Definition 7.68 | Composing configurations whole |  |  | [sections/s7-copying.tex:3583](../sections/s7-copying.tex#L3583) |
+| [LOG-126](#log-126) | Lemma 7.69 | `The exponential formula at $1$` | by hand |  | [sections/s7-copying.tex:3607](../sections/s7-copying.tex#L3607) |
+| [LOG-127](#log-127) | Theorem 7.70 | Configurations form a compact closed category | by hand |  | [sections/s7-copying.tex:3629](../sections/s7-copying.tex#L3629) |
+| [LOG-128](#log-128) | Proposition 7.71 | No products of interfaces | by hand |  | [sections/s7-copying.tex:3700](../sections/s7-copying.tex#L3700) |
+| [LOG-129](#log-129) | Theorem 7.72 | Biproducts after splitting | by hand |  | [sections/s7-copying.tex:3741](../sections/s7-copying.tex#L3741) |
+| [LOG-130](#log-130) | Proposition 7.73 | Distinct additives | by hand |  | [sections/s7-copying.tex:3795](../sections/s7-copying.tex#L3795) |
+| [LOG-131](#log-131) | Remark 7.74 | The foci along the exponential | by hand |  | [sections/s7-copying.tex:3847](../sections/s7-copying.tex#L3847) |
+| [LOG-132](#log-132) | Theorem 7.75 | A Lafont category | by hand |  | [sections/s7-copying.tex:3934](../sections/s7-copying.tex#L3934) |
+| [LOG-133](#log-133) | Proposition 7.76 | Not Lafont before splitting | by hand |  | [sections/s7-copying.tex:4007](../sections/s7-copying.tex#L4007) |
+| [LOG-134](#log-134) | Proposition 7.77 | Infinite weights are forced | by hand |  | [sections/s7-copying.tex:4041](../sections/s7-copying.tex#L4041) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:112](../sections/app-proofs-interfaces.tex#L112) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:150](../sections/app-proofs-interfaces.tex#L150) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:230](../sections/app-proofs-interfaces.tex#L230) |
@@ -6950,8 +6950,8 @@ nullary mix rule, exactly when $\lambda \in \mathbb{N}$.
 
 <a id="log-333"></a>
 
-- Label `copying:thm-one-sequent`; [sections/s7-copying.tex:2194–2210](../sections/s7-copying.tex#L2194); Section 7.7 (Proofs of MELL).
-- Proofs: [sections/s7-copying.tex:2213–2238](../sections/s7-copying.tex#L2213).
+- Label `copying:thm-one-sequent`; [sections/s7-copying.tex:2195–2211](../sections/s7-copying.tex#L2195); Section 7.7 (Proofs of MELL).
+- Proofs: [sections/s7-copying.tex:2214–2239](../sections/s7-copying.tex#L2214).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.40](#log-332), [Theorem 7.35](#log-111), [Definition 3.12](#log-020), [Lemma 2.13](#log-013), [Theorem 7.33](#log-110), [Theorem 4.3](#log-030), [Lemma 7.3](#log-089), [Theorem 4.11](#log-038), [Lemma 7.34](#log-203).
 - Cites sections: `copying:app-depth-two`.
@@ -6980,16 +6980,17 @@ taken to be
 
 <a id="log-334"></a>
 
-- Label `copying:cor-intuitionistic`; [sections/s7-copying.tex:2250–2257](../sections/s7-copying.tex#L2250); Section 7.7 (Proofs of MELL).
-- Proofs: [sections/s7-copying.tex:2260–2269](../sections/s7-copying.tex#L2260).
+- Label `copying:cor-intuitionistic`; [sections/s7-copying.tex:2251–2259](../sections/s7-copying.tex#L2251); Section 7.7 (Proofs of MELL).
+- Proofs: [sections/s7-copying.tex:2262–2271](../sections/s7-copying.tex#L2262).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.41](#log-333), [Proposition 3.17](#log-025), [Definition 3.12](#log-020).
-- Fingerprint `34d40a6920e3392b`, proofs `a18bc573f95109f8`.
+- Fingerprint `89dc45875e9e2a92`, proofs `a18bc573f95109f8`.
 
 ```latex
 At every focus, no lift of the exponential to \compat, \intv\ or \tgt\
-types characterises intuitionistic MELL, nor MELL, already on ${!!\alpha}
-\vdash \alpha$. In \intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
+types characterises intuitionistic MELL, nor MELL: already ${!!\alpha}
+\vdash \alpha$ has a uniform point that is not the series of a proof. In
+\intv\ and \tgt\ types, $\Fe$, $\Fone$, $\foc_+$,
 $\Fpow$ and $\Frec$ fall under Theorem~\ref{copying:thm-one-sequent}(2),
 and $\Ffin$, $\FGoI$, $\Fset$ and the empty focus under
 Theorem~\ref{copying:thm-one-sequent}(3), with $c = \emptyconf$.
@@ -6999,7 +7000,7 @@ Theorem~\ref{copying:thm-one-sequent}(3), with $c = \emptyconf$.
 
 <a id="log-112"></a>
 
-- Label `thm:small-sequents`; [sections/s7-copying.tex:2287–2307](../sections/s7-copying.tex#L2287); Section 7.7 (Proofs of MELL).
+- Label `thm:small-sequents`; [sections/s7-copying.tex:2289–2309](../sections/s7-copying.tex#L2289); Section 7.7 (Proofs of MELL).
 - Proofs: [sections/app-proofs-copying.tex:2655–2878](../sections/app-proofs-copying.tex#L2655).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.25](#log-106), [Theorem 7.33](#log-110), [Proposition 4.10](#log-037), [Lemma 5.28](#log-057), [Lemma 7.2](#log-088).
@@ -7032,7 +7033,7 @@ b_1^-(c_1)]$.
 
 <a id="log-113"></a>
 
-- Label `copying:prop-fe`; [sections/s7-copying.tex:2335–2348](../sections/s7-copying.tex#L2335); Section 7.7 (Proofs of MELL).
+- Label `copying:prop-fe`; [sections/s7-copying.tex:2337–2350](../sections/s7-copying.tex#L2337); Section 7.7 (Proofs of MELL).
 - Proofs: [sections/app-proofs-copying.tex:2881–2938](../sections/app-proofs-copying.tex#L2881).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.35](#log-111), [Lemma 7.3](#log-089), [Theorem 7.43](#log-112).
@@ -7057,7 +7058,7 @@ $\vdash {?\alpha}$ has the series $\emptyconf$, and every proof of $\vdash
 
 <a id="log-114"></a>
 
-- Label `scope:point-quotient`; [sections/s7-copying.tex:2395–2426](../sections/s7-copying.tex#L2395); Section 7.8 (Maps that agree on points).
+- Label `scope:point-quotient`; [sections/s7-copying.tex:2397–2428](../sections/s7-copying.tex#L2397); Section 7.8 (Maps that agree on points).
 - Proofs: [sections/app-proofs-copying.tex:2941–3096](../sections/app-proofs-copying.tex#L2941).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Theorem 7.26](#log-107), [Lemma 7.10](#log-096), [Theorem 7.35](#log-111), [Lemma 7.25](#log-106), [Lemma 7.2](#log-088), [Lemma 5.28](#log-057).
@@ -7101,7 +7102,7 @@ Fix a focus and a lift to \compat\ types.
 
 <a id="log-115"></a>
 
-- Label `scope:separated`; [sections/s7-copying.tex:2444–2466](../sections/s7-copying.tex#L2444); Section 7.8 (Maps that agree on points).
+- Label `scope:separated`; [sections/s7-copying.tex:2446–2468](../sections/s7-copying.tex#L2446); Section 7.8 (Maps that agree on points).
 - Status: cited, Day's reflection theorem (Day 1972); the two facts on points by hand above; coherence of the extended exponential not claimed
 - Cited by: [Proposition 7.59](#log-207).
 - Fingerprint `0928a5f880b836e1`.
@@ -7134,8 +7135,8 @@ exponential, nor any structure that would bring the tests back.
 
 <a id="log-205"></a>
 
-- Label `copying:thm-point-determined`; [sections/s7-copying.tex:2477–2497](../sections/s7-copying.tex#L2477); Section 7.8 (Maps that agree on points).
-- Proofs: [sections/s7-copying.tex:2500–2520](../sections/s7-copying.tex#L2500).
+- Label `copying:thm-point-determined`; [sections/s7-copying.tex:2479–2499](../sections/s7-copying.tex#L2479); Section 7.8 (Maps that agree on points).
+- Proofs: [sections/s7-copying.tex:2502–2522](../sections/s7-copying.tex#L2502).
 - Status: by hand, proof in the paper
 - Fingerprint `120af6bd3a9aebae`, proofs `7cf44dcb95cf4ca2`.
 
@@ -7165,7 +7166,7 @@ for every $k \in \mathbb{N}$, up to the unitors.
 
 <a id="log-206"></a>
 
-- Label `copying:cor-point-quotient`; [sections/s7-copying.tex:2525–2535](../sections/s7-copying.tex#L2525); Section 7.8 (Maps that agree on points).
+- Label `copying:cor-point-quotient`; [sections/s7-copying.tex:2527–2537](../sections/s7-copying.tex#L2527); Section 7.8 (Maps that agree on points).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.34](#log-203).
 - Fingerprint `77901a055abd9767`.
@@ -7186,7 +7187,7 @@ $\alpha$.
 
 <a id="log-208"></a>
 
-- Label `copying:def-positive`; [sections/s7-copying.tex:2580–2618](../sections/s7-copying.tex#L2580); Section 7.9 (Positive sequents).
+- Label `copying:def-positive`; [sections/s7-copying.tex:2582–2620](../sections/s7-copying.tex#L2582); Section 7.9 (Positive sequents).
 - Fingerprint `3af5d55920e4ee18`.
 
 ```latex
@@ -7233,8 +7234,8 @@ Let $\Gamma \vdash C$ be a positive sequent.
 
 <a id="log-209"></a>
 
-- Label `copying:lem-positive-points`; [sections/s7-copying.tex:2624–2635](../sections/s7-copying.tex#L2624); Section 7.9 (Positive sequents).
-- Proofs: [sections/s7-copying.tex:2638–2652](../sections/s7-copying.tex#L2638).
+- Label `copying:lem-positive-points`; [sections/s7-copying.tex:2626–2637](../sections/s7-copying.tex#L2626); Section 7.9 (Positive sequents).
+- Proofs: [sections/s7-copying.tex:2640–2654](../sections/s7-copying.tex#L2640).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 7.26](#log-107).
 - Cited by: [Lemma 7.51](#log-210), [Proposition 7.52](#log-211), [Theorem 7.55](#log-214), [Theorem 7.56](#log-215), [Theorem 7.58](#log-225), [Theorem 7.60](#log-229), [Theorem 7.62](#log-291).
@@ -7257,7 +7258,7 @@ Let $D$ be a positive formula.
 
 <a id="log-210"></a>
 
-- Label `copying:lem-selection`; [sections/s7-copying.tex:2654–2664](../sections/s7-copying.tex#L2654); Section 7.9 (Positive sequents).
+- Label `copying:lem-selection`; [sections/s7-copying.tex:2656–2666](../sections/s7-copying.tex#L2656); Section 7.9 (Positive sequents).
 - Proofs: [sections/app-proofs-copying.tex:3099–3190](../sections/app-proofs-copying.tex#L3099).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.50](#log-209), [Lemma 2.6](#log-006).
@@ -7280,8 +7281,8 @@ In particular every uniform map of $\Gamma \vdash C$ has one, its
 
 <a id="log-211"></a>
 
-- Label `copying:prop-balanced`; [sections/s7-copying.tex:2682–2686](../sections/s7-copying.tex#L2682); Section 7.9 (Positive sequents).
-- Proofs: [sections/s7-copying.tex:2689–2716](../sections/s7-copying.tex#L2689).
+- Label `copying:prop-balanced`; [sections/s7-copying.tex:2684–2688](../sections/s7-copying.tex#L2684); Section 7.9 (Positive sequents).
+- Proofs: [sections/s7-copying.tex:2691–2718](../sections/s7-copying.tex#L2691).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.51](#log-210), [Lemma 7.2](#log-088), [Lemma 7.50](#log-209).
 - Cited by: [Theorem 7.55](#log-214), [Theorem 7.56](#log-215), [Theorem 7.58](#log-225), [Theorem 7.62](#log-291).
@@ -7297,8 +7298,8 @@ balanced.
 
 <a id="log-212"></a>
 
-- Label `copying:lem-proof-selection`; [sections/s7-copying.tex:2724–2729](../sections/s7-copying.tex#L2724); Section 7.9 (Positive sequents).
-- Proofs: [sections/s7-copying.tex:2732–2755](../sections/s7-copying.tex#L2732).
+- Label `copying:lem-proof-selection`; [sections/s7-copying.tex:2726–2731](../sections/s7-copying.tex#L2726); Section 7.9 (Positive sequents).
+- Proofs: [sections/s7-copying.tex:2734–2757](../sections/s7-copying.tex#L2734).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.15](#log-100), [Lemma 2.6](#log-006), [Lemma 7.10](#log-096).
 - Cited by: [Theorem 7.55](#log-214), [Theorem 7.56](#log-215), [Theorem 7.58](#log-225), [Theorem 7.62](#log-291).
@@ -7315,7 +7316,7 @@ on points by the axiom selection of a cut-free proof.
 
 <a id="log-213"></a>
 
-- Label `copying:prop-access`; [sections/s7-copying.tex:2763–2773](../sections/s7-copying.tex#L2763); Section 7.9 (Positive sequents).
+- Label `copying:prop-access`; [sections/s7-copying.tex:2765–2775](../sections/s7-copying.tex#L2765); Section 7.9 (Positive sequents).
 - Proofs: [sections/app-proofs-copying.tex:3193–3304](../sections/app-proofs-copying.tex#L3193).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 7.55](#log-214), [Theorem 7.56](#log-215), [Example 7.57](#log-216), [Theorem 7.58](#log-225), [Theorem 7.62](#log-291).
@@ -7337,8 +7338,8 @@ Let $\Gamma \vdash C$ be a positive sequent.
 
 <a id="log-214"></a>
 
-- Label `copying:thm-unmixed`; [sections/s7-copying.tex:2791–2796](../sections/s7-copying.tex#L2791); Section 7.9 (Positive sequents).
-- Proofs: [sections/s7-copying.tex:2799–2810](../sections/s7-copying.tex#L2799).
+- Label `copying:thm-unmixed`; [sections/s7-copying.tex:2793–2798](../sections/s7-copying.tex#L2793); Section 7.9 (Positive sequents).
+- Proofs: [sections/s7-copying.tex:2801–2812](../sections/s7-copying.tex#L2801).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.51](#log-210), [Proposition 7.52](#log-211), [Proposition 7.54](#log-213), [Lemma 7.53](#log-212), [Lemma 7.50](#log-209).
 - Cited by: [Theorem 7.56](#log-215), [Theorem 7.62](#log-291), [Corollary 7.67](#log-222).
@@ -7355,8 +7356,8 @@ $\Gamma \vdash C$, at every focus and for every lift.
 
 <a id="log-215"></a>
 
-- Label `copying:thm-positive-classes`; [sections/s7-copying.tex:2821–2833](../sections/s7-copying.tex#L2821); Section 7.9 (Positive sequents).
-- Proofs: [sections/s7-copying.tex:2836–2881](../sections/s7-copying.tex#L2836).
+- Label `copying:thm-positive-classes`; [sections/s7-copying.tex:2823–2835](../sections/s7-copying.tex#L2823); Section 7.9 (Positive sequents).
+- Proofs: [sections/s7-copying.tex:2838–2883](../sections/s7-copying.tex#L2838).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.51](#log-210), [Proposition 7.52](#log-211), [Lemma 7.50](#log-209), [Theorem 7.15](#log-100), [Theorem 7.55](#log-214), [Theorem 7.33](#log-110), [Lemma 7.53](#log-212), [Proposition 7.54](#log-213).
 - Cited by: [Example 7.57](#log-216), [Theorem 7.58](#log-225), [Corollary 7.67](#log-222).
@@ -7380,7 +7381,7 @@ point-equal in every interpretation.
 
 <a id="log-216"></a>
 
-- Label `copying:ex-positive`; [sections/s7-copying.tex:2883–2905](../sections/s7-copying.tex#L2883); Section 7.9 (Positive sequents).
+- Label `copying:ex-positive`; [sections/s7-copying.tex:2885–2907](../sections/s7-copying.tex#L2885); Section 7.9 (Positive sequents).
 - Cites: [Proposition 7.54](#log-213), [Theorem 7.56](#log-215).
 - Cited by: [Theorem 7.62](#log-291).
 - Fingerprint `18530b46a7b812bb`.
@@ -7413,7 +7414,7 @@ Take a lift with extraction maps.
 
 <a id="log-225"></a>
 
-- Label `copying:thm-positive-below-cone`; [sections/s7-copying.tex:2910–2919](../sections/s7-copying.tex#L2910); Section 7.9 (Positive sequents).
+- Label `copying:thm-positive-below-cone`; [sections/s7-copying.tex:2912–2921](../sections/s7-copying.tex#L2912); Section 7.9 (Positive sequents).
 - Proofs: [sections/app-proofs-copying.tex:3307–3402](../sections/app-proofs-copying.tex#L3307).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.30](#log-224), [Lemma 7.51](#log-210), [Lemma 7.50](#log-209), [Lemma 7.25](#log-106), [Definition 4.9](#log-036), [Proposition 7.52](#log-211), [Proposition 7.54](#log-213), [Lemma 7.53](#log-212), [Theorem 7.56](#log-215), [Theorem 7.33](#log-110).
@@ -7436,7 +7437,7 @@ sequent; and the lift has no extraction maps.
 
 <a id="log-207"></a>
 
-- Label `copying:prop-not-complete`; [sections/s7-copying.tex:2955–2993](../sections/s7-copying.tex#L2955); Section 7.9 (Positive sequents).
+- Label `copying:prop-not-complete`; [sections/s7-copying.tex:2957–2995](../sections/s7-copying.tex#L2957); Section 7.9 (Positive sequents).
 - Proofs: [sections/app-proofs-copying.tex:3405–3503](../sections/app-proofs-copying.tex#L3405).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.35](#log-111), [Theorem 7.15](#log-100), [Proposition 7.37](#log-204), [Proposition 4.10](#log-037), [Lemma 7.10](#log-096), [Lemma 7.34](#log-203), [Remark 7.46](#log-115).
@@ -7488,7 +7489,7 @@ Fix a focus and a lift to \compat\ types.
 
 <a id="log-229"></a>
 
-- Label `copying:thm-fresh-conclusion`; [sections/s7-copying.tex:3041–3084](../sections/s7-copying.tex#L3041); Section 7.9 (Positive sequents).
+- Label `copying:thm-fresh-conclusion`; [sections/s7-copying.tex:3043–3086](../sections/s7-copying.tex#L3043); Section 7.9 (Positive sequents).
 - Proofs: [sections/app-proofs-copying.tex:3505–3647](../sections/app-proofs-copying.tex#L3505).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.10](#log-037), [Theorem 7.35](#log-111), [Theorem 7.15](#log-100), [Lemma 7.50](#log-209), [Lemma 7.25](#log-106), [Proposition 7.59](#log-207), [Theorem 7.58](#log-225), [Proposition 7.37](#log-204).
@@ -7545,8 +7546,8 @@ $\Gamma$ and $H$ to $\gamma$, let $g_f := \hat\varphi_E \circ r(f \circ
 
 <a id="log-290"></a>
 
-- Label `copying:lem-unit-conclusion`; [sections/s7-copying.tex:3126–3141](../sections/s7-copying.tex#L3126); Section 7.9 (Positive sequents).
-- Proofs: [sections/s7-copying.tex:3144–3162](../sections/s7-copying.tex#L3144).
+- Label `copying:lem-unit-conclusion`; [sections/s7-copying.tex:3128–3143](../sections/s7-copying.tex#L3128); Section 7.9 (Positive sequents).
+- Proofs: [sections/s7-copying.tex:3146–3164](../sections/s7-copying.tex#L3146).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.13](#log-013), [Lemma 2.6](#log-006), [Definition 4.9](#log-036), [Proposition 4.10](#log-037), [Theorem 7.26](#log-107).
 - Cited by: [Theorem 7.62](#log-291).
@@ -7573,7 +7574,7 @@ that ${!E}$ has the object $(\{\sy b\}, \hat\varphi_E)$, and $H := {!E}
 
 <a id="log-291"></a>
 
-- Label `copying:thm-unit-conclusion`; [sections/s7-copying.tex:3164–3193](../sections/s7-copying.tex#L3164); Section 7.9 (Positive sequents).
+- Label `copying:thm-unit-conclusion`; [sections/s7-copying.tex:3166–3195](../sections/s7-copying.tex#L3166); Section 7.9 (Positive sequents).
 - Proofs: [sections/app-proofs-copying.tex:3650–3804](../sections/app-proofs-copying.tex#L3650).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.33](#log-110), [Lemma 7.61](#log-290), [Lemma 7.51](#log-210), [Proposition 7.52](#log-211), [Proposition 7.54](#log-213), [Theorem 7.55](#log-214), [Lemma 7.50](#log-209), [Definition 4.9](#log-036), [Lemma 2.13](#log-013), [Lemma 2.6](#log-006), [Proposition 4.10](#log-037), [Theorem 7.35](#log-111), [Example 7.57](#log-216), [Lemma 7.53](#log-212).
@@ -7615,7 +7616,7 @@ interpretation, to the series of a proof in MELL with units.
 
 <a id="log-292"></a>
 
-- Label `copying:thm-iterated`; [sections/s7-copying.tex:3293–3323](../sections/s7-copying.tex#L3293); Section 7.10 (Conclusions that share atoms).
+- Label `copying:thm-iterated`; [sections/s7-copying.tex:3295–3325](../sections/s7-copying.tex#L3295); Section 7.10 (Conclusions that share atoms).
 - Proofs: [sections/app-proofs-copying.tex:3807–3890](../sections/app-proofs-copying.tex#L3807).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.15](#log-100), [Lemma 2.6](#log-006), [Lemma 7.10](#log-096), [Theorem 7.26](#log-107).
@@ -7659,7 +7660,7 @@ $\mathrm{ap}^n_\phi$.
 
 <a id="log-293"></a>
 
-- Label `copying:thm-linear-hypothesis`; [sections/s7-copying.tex:3352–3362](../sections/s7-copying.tex#L3352); Section 7.10 (Conclusions that share atoms).
+- Label `copying:thm-linear-hypothesis`; [sections/s7-copying.tex:3354–3364](../sections/s7-copying.tex#L3354); Section 7.10 (Conclusions that share atoms).
 - Proofs: [sections/app-proofs-copying.tex:3893–3937](../sections/app-proofs-copying.tex#L3893).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.63](#log-292), [Lemma 2.13](#log-013), [Theorem 7.26](#log-107), [Proposition 4.10](#log-037), [Definition 4.9](#log-036), [Lemma 7.10](#log-096).
@@ -7681,8 +7682,8 @@ ${!\alpha}$, and the point quotient characterises the sequent.
 
 <a id="log-294"></a>
 
-- Label `copying:prop-shared-conclusion`; [sections/s7-copying.tex:3384–3393](../sections/s7-copying.tex#L3384); Section 7.10 (Conclusions that share atoms).
-- Proofs: [sections/s7-copying.tex:3396–3416](../sections/s7-copying.tex#L3396).
+- Label `copying:prop-shared-conclusion`; [sections/s7-copying.tex:3386–3395](../sections/s7-copying.tex#L3386); Section 7.10 (Conclusions that share atoms).
+- Proofs: [sections/s7-copying.tex:3398–3418](../sections/s7-copying.tex#L3398).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.60](#log-229), [Proposition 7.59](#log-207).
 - Cites sections: `copying:app-fresh-conclusion`.
@@ -7703,8 +7704,8 @@ $f_{q_0}$. So the point quotient does not characterise $H \vdash \alpha$.
 
 <a id="log-221"></a>
 
-- Label `copying:thm-other-packings`; [sections/s7-copying.tex:3435–3464](../sections/s7-copying.tex#L3435); Section 7.11 (Other packings).
-- Proofs: [sections/s7-copying.tex:3467–3495](../sections/s7-copying.tex#L3467).
+- Label `copying:thm-other-packings`; [sections/s7-copying.tex:3437–3466](../sections/s7-copying.tex#L3437); Section 7.11 (Other packings).
+- Proofs: [sections/s7-copying.tex:3469–3497](../sections/s7-copying.tex#L3469).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Lemma 7.10](#log-096).
 - Cited by: [Corollary 7.67](#log-222).
@@ -7745,8 +7746,8 @@ for all $f \in \Prog(S, R)$ and $g \in \Kc(Q, S)$.
 
 <a id="log-222"></a>
 
-- Label `copying:cor-other-packings`; [sections/s7-copying.tex:3497–3511](../sections/s7-copying.tex#L3497); Section 7.11 (Other packings).
-- Proofs: [sections/s7-copying.tex:3514–3524](../sections/s7-copying.tex#L3514).
+- Label `copying:cor-other-packings`; [sections/s7-copying.tex:3499–3513](../sections/s7-copying.tex#L3499); Section 7.11 (Other packings).
+- Proofs: [sections/s7-copying.tex:3516–3526](../sections/s7-copying.tex#L3516).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.66](#log-221), [Theorem 7.26](#log-107), [Theorem 7.35](#log-111), [Theorem 7.55](#log-214), [Theorem 7.56](#log-215), [Proposition 7.27](#log-108), [Proposition 7.37](#log-204), [Proposition 7.59](#log-207).
 - Fingerprint `e297d16f5bb40385`, proofs `ee791e2da7a496f7`.
@@ -7771,7 +7772,7 @@ of ${!^\flat(A \ctp B)}$ in $\zs$, whatever codes $\pk^\flat$ uses.
 
 <a id="log-125"></a>
 
-- Label `copying:def-cfg`; [sections/s7-copying.tex:3581–3591](../sections/s7-copying.tex#L3581); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:def-cfg`; [sections/s7-copying.tex:3583–3593](../sections/s7-copying.tex#L3583); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Fingerprint `e9b978f61489991c`.
 
 ```latex
@@ -7790,7 +7791,7 @@ $e^f$ of $\Cfg$.
 
 <a id="log-126"></a>
 
-- Label `copying:lem-exp-formula`; [sections/s7-copying.tex:3605–3610](../sections/s7-copying.tex#L3605); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:lem-exp-formula`; [sections/s7-copying.tex:3607–3612](../sections/s7-copying.tex#L3607); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Proofs: [sections/app-proofs-copying.tex:3940–4015](../sections/app-proofs-copying.tex#L3940).
 - Status: by hand, proof in the paper
 - Cites: [Definition 2.2](#log-002), [Fact 2.1](#log-001), [Definition 2.5](#log-005).
@@ -7808,7 +7809,7 @@ For every series $\sigma$ and every set of symbols $S$,
 
 <a id="log-127"></a>
 
-- Label `copying:thm-cfg`; [sections/s7-copying.tex:3627–3651](../sections/s7-copying.tex#L3627); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:thm-cfg`; [sections/s7-copying.tex:3629–3653](../sections/s7-copying.tex#L3629); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Proofs: [sections/app-proofs-copying.tex:4018–4158](../sections/app-proofs-copying.tex#L4018).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.69](#log-126), [Theorem 2.8](#log-008).
@@ -7845,7 +7846,7 @@ For every series $\sigma$ and every set of symbols $S$,
 
 <a id="log-128"></a>
 
-- Label `copying:prop-cfg-products`; [sections/s7-copying.tex:3698–3709](../sections/s7-copying.tex#L3698); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:prop-cfg-products`; [sections/s7-copying.tex:3700–3711](../sections/s7-copying.tex#L3700); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Proofs: [sections/app-proofs-copying.tex:4161–4227](../sections/app-proofs-copying.tex#L4161).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.5](#log-091), [Theorem 7.70](#log-127).
@@ -7869,7 +7870,7 @@ For every series $\sigma$ and every set of symbols $S$,
 
 <a id="log-129"></a>
 
-- Label `copying:thm-biproducts`; [sections/s7-copying.tex:3739–3761](../sections/s7-copying.tex#L3739); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:thm-biproducts`; [sections/s7-copying.tex:3741–3763](../sections/s7-copying.tex#L3741); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Proofs: [sections/app-proofs-copying.tex:4230–4275](../sections/app-proofs-copying.tex#L4230).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.70](#log-127).
@@ -7904,7 +7905,7 @@ So $\Kar(\Cfg)$ has finite biproducts.
 
 <a id="log-130"></a>
 
-- Label `copying:prop-additives`; [sections/s7-copying.tex:3793–3824](../sections/s7-copying.tex#L3793); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:prop-additives`; [sections/s7-copying.tex:3795–3826](../sections/s7-copying.tex#L3795); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Proofs: [sections/app-proofs-copying.tex:4278–4386](../sections/app-proofs-copying.tex#L4278).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 7.72](#log-129), [Lemma 3.9](#log-017), [Lemma 3.10](#log-018).
@@ -7948,7 +7949,7 @@ closure for \intv\ and \tgt\ types.
 
 <a id="log-131"></a>
 
-- Label `copying:rem-foci`; [sections/s7-copying.tex:3845–3871](../sections/s7-copying.tex#L3845); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:rem-foci`; [sections/s7-copying.tex:3847–3873](../sections/s7-copying.tex#L3847); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.70](#log-127), [Proposition 7.73](#log-130), [Theorem 4.2](#log-029).
 - Fingerprint `9e4dab4862b80b9c`.
@@ -7985,7 +7986,7 @@ in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 
 <a id="log-132"></a>
 
-- Label `copying:thm-lafont`; [sections/s7-copying.tex:3932–3966](../sections/s7-copying.tex#L3932); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:thm-lafont`; [sections/s7-copying.tex:3934–3968](../sections/s7-copying.tex#L3934); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Proofs: [sections/app-proofs-copying.tex:4389–4612](../sections/app-proofs-copying.tex#L4389).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.70](#log-127), [Lemma 7.7](#log-093), [Lemma 7.10](#log-096).
@@ -8033,7 +8034,7 @@ in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 
 <a id="log-133"></a>
 
-- Label `copying:prop-cfg-lafont`; [sections/s7-copying.tex:4005–4009](../sections/s7-copying.tex#L4005); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Label `copying:prop-cfg-lafont`; [sections/s7-copying.tex:4007–4011](../sections/s7-copying.tex#L4007); Section 7.12 (Products and cofree comonoids after exponentiation).
 - Proofs: [sections/app-proofs-copying.tex:4615–4682](../sections/app-proofs-copying.tex#L4615).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.75](#log-132), [Proposition 7.71](#log-128).
@@ -8049,8 +8050,8 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-134"></a>
 
-- Label `copying:prop-infinite`; [sections/s7-copying.tex:4039–4054](../sections/s7-copying.tex#L4039); Section 7.12 (Products and cofree comonoids after exponentiation).
-- Proofs: [sections/s7-copying.tex:4057–4079](../sections/s7-copying.tex#L4057).
+- Label `copying:prop-infinite`; [sections/s7-copying.tex:4041–4056](../sections/s7-copying.tex#L4041); Section 7.12 (Products and cofree comonoids after exponentiation).
+- Proofs: [sections/s7-copying.tex:4059–4081](../sections/s7-copying.tex#L4059).
 - Status: by hand, proof in the paper
 - Cites: [Example 2.9](#log-009), [Theorem 7.70](#log-127), [Lemma 2.13](#log-013), [Lemma 7.69](#log-126).
 - Fingerprint `5417cbda24ff7a88`, proofs `c500512090802191`.
