@@ -10829,7 +10829,7 @@
    "label": "copying:prop-closed-lift",
    "file": "sections/s7-copying.tex",
    "line": 1960,
-   "end_line": 1978,
+   "end_line": 1979,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10839,15 +10839,15 @@
     {
      "file": "sections/app-proofs-copying.tex",
      "line": 2300,
-     "end_line": 2412
+     "end_line": 2421
     }
    ],
    "cites": [
     "thm:exponential-types",
     "def:tensors",
-    "lem:cappings-mult",
     "lem:packing",
     "prop:compatible-maps",
+    "lem:cappings-mult",
     "copying:lem-depth-two"
    ],
    "cites_sections": [],
@@ -10856,9 +10856,9 @@
     "copying:thm-fresh-conclusion",
     "copying:cor-other-packings"
    ],
-   "fingerprint": "1679b8809e26e5c5",
-   "proof_fingerprint": "8a91522056790733",
-   "statement": "Take the lift of Theorem~\\ref{thm:exponential-types} to \\compat\\ types,\nat any focus.\n\\begin{enumerate}\n\\item If each clause of $\\varphi$ has exactly one input and one output,\n  as for the objects of all formulas, then $\\mathrm{ex}$ is a map ${!(X\n  \\ctp {!Y})} \\to {!Y}$, and $\\mathrm{ex} \\circ \\pk_R(u + \\pk(v)) =\n  \\pk(v)$ for all points $u$ of $X$ and $v$ of $Y$.\n\\item The intuitionistic sequent ${!(\\alpha \\tp {!\\beta})} \\vdash\n  {!\\beta}$, that is $\\vdash {?(\\alpha^* \\tm {?\\beta^*})}, {!\\beta}$, has\n  no proof in MELL, with or without the nullary mix rule; yet\n  $\\mathrm{ex}$, which has no clause without literals, is a uniform point\n  of it.\n\\item The series $\\lambda \\der_{!\\{\\sy a\\}} + (1 - \\lambda) {!\\der_{\\{\\sy\n  a\\}}}$, $\\lambda \\in [0, 1]$, are pairwise distinct uniform points of\n  ${!!\\alpha} \\vdash {!\\alpha}$. For $0 < \\lambda < 1$, none of them is the\n  series of a proof in MELL, with or without the nullary mix rule.\n\\end{enumerate}",
+   "fingerprint": "b4d0560a9becae6a",
+   "proof_fingerprint": "23316a7c965d310e",
+   "statement": "Take the lift of Theorem~\\ref{thm:exponential-types} to \\compat\\ types,\nat any focus.\n\\begin{enumerate}\n\\item If each clause of $\\varphi$ and each clause of $\\psi$ has exactly\n  one input and one output, as for the objects of all formulas, then\n  $\\mathrm{ex}$ is a map ${!(X\n  \\ctp {!Y})} \\to {!Y}$, and $\\mathrm{ex} \\circ \\pk_R(u + \\pk(v)) =\n  \\pk(v)$ for all points $u$ of $X$ and $v$ of $Y$.\n\\item The intuitionistic sequent ${!(\\alpha \\tp {!\\beta})} \\vdash\n  {!\\beta}$, that is $\\vdash {?(\\alpha^* \\tm {?\\beta^*})}, {!\\beta}$, has\n  no proof in MELL, with or without the nullary mix rule; yet\n  $\\mathrm{ex}$, which has no clause without literals, is a uniform point\n  of it.\n\\item The series $\\lambda \\der_{!\\{\\sy a\\}} + (1 - \\lambda) {!\\der_{\\{\\sy\n  a\\}}}$, $\\lambda \\in [0, 1]$, are pairwise distinct uniform points of\n  ${!!\\alpha} \\vdash {!\\alpha}$. For $0 < \\lambda < 1$, none of them is the\n  series of a proof in MELL, with or without the nullary mix rule.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -10869,8 +10869,8 @@
    "title": "Extraction in the closure kinds",
    "label": "copying:prop-extraction-closure",
    "file": "sections/s7-copying.tex",
-   "line": 2014,
-   "end_line": 2037,
+   "line": 2015,
+   "end_line": 2038,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10879,8 +10879,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2040,
-     "end_line": 2088
+     "line": 2041,
+     "end_line": 2089
     }
    ],
    "cites": [
@@ -10904,8 +10904,8 @@
    "title": "Small sequents",
    "label": "thm:small-sequents",
    "file": "sections/s7-copying.tex",
-   "line": 2108,
-   "end_line": 2128,
+   "line": 2109,
+   "end_line": 2129,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10914,8 +10914,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2415,
-     "end_line": 2638
+     "line": 2424,
+     "end_line": 2647
     }
    ],
    "cites": [
@@ -10942,8 +10942,8 @@
    "title": "MELL at $\\Fe$",
    "label": "copying:prop-fe",
    "file": "sections/s7-copying.tex",
-   "line": 2156,
-   "end_line": 2169,
+   "line": 2157,
+   "end_line": 2170,
    "section": "7.7",
    "section_title": "Proofs of MELL",
    "status_class": "by hand",
@@ -10952,8 +10952,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2641,
-     "end_line": 2698
+     "line": 2650,
+     "end_line": 2707
     }
    ],
    "cites": [
@@ -10977,8 +10977,8 @@
    "title": "The point quotient",
    "label": "scope:point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 2216,
-   "end_line": 2247,
+   "line": 2217,
+   "end_line": 2248,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -10987,8 +10987,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2701,
-     "end_line": 2856
+     "line": 2710,
+     "end_line": 2865
     }
    ],
    "cites": [
@@ -11018,8 +11018,8 @@
    "title": "Separated presheaves",
    "label": "scope:separated",
    "file": "sections/s7-copying.tex",
-   "line": 2265,
-   "end_line": 2287,
+   "line": 2266,
+   "end_line": 2288,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "cited",
@@ -11044,8 +11044,8 @@
    "title": "Exponentials determined by points",
    "label": "copying:thm-point-determined",
    "file": "sections/s7-copying.tex",
-   "line": 2298,
-   "end_line": 2318,
+   "line": 2299,
+   "end_line": 2319,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -11054,8 +11054,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2321,
-     "end_line": 2341
+     "line": 2322,
+     "end_line": 2342
     }
    ],
    "cites": [],
@@ -11074,8 +11074,8 @@
    "title": "The point quotient is not faithful",
    "label": "copying:cor-point-quotient",
    "file": "sections/s7-copying.tex",
-   "line": 2346,
-   "end_line": 2356,
+   "line": 2347,
+   "end_line": 2357,
    "section": "7.8",
    "section_title": "Maps that agree on points",
    "status_class": "by hand",
@@ -11100,8 +11100,8 @@
    "title": "Positive sequents and selections",
    "label": "copying:def-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2401,
-   "end_line": 2439,
+   "line": 2402,
+   "end_line": 2440,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -11124,8 +11124,8 @@
    "title": "Points of positive formulas",
    "label": "copying:lem-positive-points",
    "file": "sections/s7-copying.tex",
-   "line": 2445,
-   "end_line": 2456,
+   "line": 2446,
+   "end_line": 2457,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11134,8 +11134,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2459,
-     "end_line": 2473
+     "line": 2460,
+     "end_line": 2474
     }
    ],
    "cites": [
@@ -11165,8 +11165,8 @@
    "title": "Uniform maps select",
    "label": "copying:lem-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2475,
-   "end_line": 2485,
+   "line": 2476,
+   "end_line": 2486,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11175,8 +11175,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2859,
-     "end_line": 2950
+     "line": 2868,
+     "end_line": 2959
     }
    ],
    "cites": [
@@ -11204,8 +11204,8 @@
    "title": "Balanced selections",
    "label": "copying:prop-balanced",
    "file": "sections/s7-copying.tex",
-   "line": 2503,
-   "end_line": 2507,
+   "line": 2504,
+   "end_line": 2508,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11214,8 +11214,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2510,
-     "end_line": 2537
+     "line": 2511,
+     "end_line": 2538
     }
    ],
    "cites": [
@@ -11243,8 +11243,8 @@
    "title": "Proofs act by their axioms",
    "label": "copying:lem-proof-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2545,
-   "end_line": 2550,
+   "line": 2546,
+   "end_line": 2551,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11253,8 +11253,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2553,
-     "end_line": 2576
+     "line": 2554,
+     "end_line": 2577
     }
    ],
    "cites": [
@@ -11281,8 +11281,8 @@
    "title": "Access",
    "label": "copying:prop-access",
    "file": "sections/s7-copying.tex",
-   "line": 2584,
-   "end_line": 2594,
+   "line": 2585,
+   "end_line": 2595,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11291,8 +11291,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 2953,
-     "end_line": 3064
+     "line": 2962,
+     "end_line": 3073
     }
    ],
    "cites": [],
@@ -11317,8 +11317,8 @@
    "title": "Sequents without mixed boxes",
    "label": "copying:thm-unmixed",
    "file": "sections/s7-copying.tex",
-   "line": 2612,
-   "end_line": 2617,
+   "line": 2613,
+   "end_line": 2618,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11327,8 +11327,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2620,
-     "end_line": 2631
+     "line": 2621,
+     "end_line": 2632
     }
    ],
    "cites": [
@@ -11357,8 +11357,8 @@
    "title": "The uniform classes of a positive sequent",
    "label": "copying:thm-positive-classes",
    "file": "sections/s7-copying.tex",
-   "line": 2642,
-   "end_line": 2654,
+   "line": 2643,
+   "end_line": 2655,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11367,8 +11367,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2657,
-     "end_line": 2702
+     "line": 2658,
+     "end_line": 2703
     }
    ],
    "cites": [
@@ -11400,8 +11400,8 @@
    "title": "Three positive sequents",
    "label": "copying:ex-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2704,
-   "end_line": 2726,
+   "line": 2705,
+   "end_line": 2727,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -11429,8 +11429,8 @@
    "title": "Positive sequents below the cone lift",
    "label": "copying:thm-positive-below-cone",
    "file": "sections/s7-copying.tex",
-   "line": 2731,
-   "end_line": 2740,
+   "line": 2732,
+   "end_line": 2741,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11439,8 +11439,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3067,
-     "end_line": 3162
+     "line": 3076,
+     "end_line": 3171
     }
    ],
    "cites": [
@@ -11474,8 +11474,8 @@
    "title": "The point quotient is not complete",
    "label": "copying:prop-not-complete",
    "file": "sections/s7-copying.tex",
-   "line": 2776,
-   "end_line": 2813,
+   "line": 2777,
+   "end_line": 2815,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11484,8 +11484,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3165,
-     "end_line": 3261
+     "line": 3174,
+     "end_line": 3272
     }
    ],
    "cites": [
@@ -11505,9 +11505,9 @@
     "copying:prop-shared-conclusion",
     "copying:cor-other-packings"
    ],
-   "fingerprint": "6ae7a46af018a8ba",
-   "proof_fingerprint": "e0e898830acccd51",
-   "statement": "Fix a focus and a lift to \\compat\\ types.\n\\begin{enumerate}\n\\item The sequent $\\vdash {!({?(\\alpha^* \\tm \\beta^*)} \\tm (\\alpha \\tp\n  \\beta))}$ of intuitionistic MELL has the uniform points $\\pk(\\dec(R) +\n  \\lambda h^2)$, $\\lambda \\in [0, \\infty)$, with $R$ and $h$ as in\n  Theorem~\\ref{thm:no-lift}(3). They are pairwise distinct, also in\n  $\\CatC_{\\mathrm{pt}}$, while every proof of the sequent has the series\n  $\\pk(\\dec(R))$. Likewise, $\\vdash {!({??\\alpha^*} \\tm \\alpha)}$ has the\n  uniform points $\\pk(\\der^{(2)} + \\lambda h_2^2)$, with $\\der^{(2)}$ and\n  $h_2$ as in Theorem~\\ref{thm:no-lift}(4), and its proofs in MELL, with\n  or without the nullary mix rule, have the series $\\pk(\\der^{(2)} + k\n  [\\sy b^-(c_1)])$, $k \\in \\mathbb{N}$.\n\\item For \\compat\\ types $X$ and $Y$, the map\n  \\begin{leftdisplay}\n  &\\mathrm{back} := m \\circ (\\mathrm{id}_{!X} \\otimes \\dig_Y) \\colon {!X}\n    \\ctp {!Y} \\to {!(X \\ctp {!Y})}\n  \\end{leftdisplay}\n  is an isomorphism in $\\CatC_{\\mathrm{pt}}$ if and only if some map $f\n  \\colon {!(X \\ctp {!Y})} \\to {!Y}$ acts on points as the extraction, $f\n  \\circ \\pk(u + \\pk(v)) = \\pk(v)$ for all points $u$ of $X$ and $v$ of\n  $Y$; the inverse is then $\\mathrm{forth} := \\bigl({!(\\mathrm{id}_X\n  \\otimes \\weak_Y)} \\otimes f\\bigr) \\circ \\dup$. For the lift of\n  Theorem~\\ref{thm:exponential-types}, and $X$ and $Y$ as in\n  Proposition~\\ref{copying:prop-closed-lift}(1), $\\mathrm{ex}$ is such a\n  map $f$, while ${!(\\alpha \\tp {!\\beta})} \\vdash {!\\alpha} \\tp {!\\beta}$ has\n  no proof in MELL, with or without the nullary mix rule.\n\\item If the lift has extraction maps, the uniform map $\\der_{\\{\\sy a\\}}\n  \\circ \\mathrm{ex}$ of the positive sequent ${!(\\alpha \\tp {!\\alpha})}\n  \\vdash \\alpha$ is point-equal to the series of no proof in MELL, with or\n  without the nullary mix rule, when $\\alpha$ is interpreted by the\n  \\compat\\ type without tests on $\\{\\sy a\\}$, with the sign $+$, whose\n  points are $\\zs$ and $[\\sy a^+(\\nil)]$.\n\\item The separated presheaves over $\\CatC_{\\mathrm{pt}}$, which interpret\n  positive formulas by representable presheaves, characterise a positive\n  sequent if and only if $\\CatC_{\\mathrm{pt}}$ does.\n\\end{enumerate}",
+   "fingerprint": "5c425a8bf470422c",
+   "proof_fingerprint": "4965c6ccbbfb1d77",
+   "statement": "Fix a focus and a lift to \\compat\\ types.\n\\begin{enumerate}\n\\item The sequent $\\vdash {!({?(\\alpha^* \\tm \\beta^*)} \\tm (\\alpha \\tp\n  \\beta))}$ of intuitionistic MELL has the uniform points $\\pk(\\dec(R) +\n  \\lambda h^2)$, $\\lambda \\in [0, \\infty)$, with $R$ and $h$ as in\n  Theorem~\\ref{thm:no-lift}(3). They are pairwise distinct, also in\n  $\\CatC_{\\mathrm{pt}}$, while every proof of the sequent has the series\n  $\\pk(\\dec(R))$. Likewise, $\\vdash {!({??\\alpha^*} \\tm \\alpha)}$ has the\n  uniform points $\\pk(\\der^{(2)} + \\lambda h_2^2)$, with $\\der^{(2)}$ and\n  $h_2$ as in Theorem~\\ref{thm:no-lift}(4), and its proofs in MELL, with\n  or without the nullary mix rule, have the series $\\pk(\\der^{(2)} + k\n  [\\sy b^-(c_1)])$, $k \\in \\mathbb{N}$.\n\\item For \\compat\\ types $X$ and $Y$, the map\n  \\begin{leftdisplay}\n  &\\mathrm{back} := m \\circ (\\mathrm{id}_{!X} \\otimes \\dig_Y) \\colon {!X}\n    \\ctp {!Y} \\to {!(X \\ctp {!Y})}\n  \\end{leftdisplay}\n  is an isomorphism in $\\CatC_{\\mathrm{pt}}$ if and only if some map $f\n  \\colon {!(X \\ctp {!Y})} \\to {!Y}$ acts on points as the extraction, $f\n  \\circ \\pk(u + \\pk(v)) = \\pk(v)$ for all points $u$ of $X$ and $v$ of\n  $Y$; the inverse is then $\\mathrm{forth} := \\bigl({!(\\mathrm{id}_X\n  \\otimes \\weak_Y)} \\otimes f\\bigr) \\circ \\dup$. For the lift of\n  Theorem~\\ref{thm:exponential-types}, $\\mathrm{ex} \\circ \\hat\\Phi$, with\n  $\\hat\\Phi$ the idempotent of ${!(X \\ctp {!Y})}$, is such a map $f$ for\n  all $X$ and $Y$, and so is $\\mathrm{ex}$ when $X$ and $Y$ are as in\n  Proposition~\\ref{copying:prop-closed-lift}(1), while ${!(\\alpha \\tp {!\\beta})} \\vdash {!\\alpha} \\tp {!\\beta}$ has\n  no proof in MELL, with or without the nullary mix rule.\n\\item If the lift has extraction maps, the uniform map $\\der_{\\{\\sy a\\}}\n  \\circ \\mathrm{ex}$ of the positive sequent ${!(\\alpha \\tp {!\\alpha})}\n  \\vdash \\alpha$ is point-equal to the series of no proof in MELL, with or\n  without the nullary mix rule, when $\\alpha$ is interpreted by the\n  \\compat\\ type without tests on $\\{\\sy a\\}$, with the sign $+$, whose\n  points are $\\zs$ and $[\\sy a^+(\\nil)]$.\n\\item The separated presheaves over $\\CatC_{\\mathrm{pt}}$, which interpret\n  positive formulas by representable presheaves, characterise a positive\n  sequent if and only if $\\CatC_{\\mathrm{pt}}$ does.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -11518,8 +11518,8 @@
    "title": "Hypotheses with an atomic conclusion",
    "label": "copying:thm-fresh-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2861,
-   "end_line": 2904,
+   "line": 2863,
+   "end_line": 2906,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11528,8 +11528,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3263,
-     "end_line": 3405
+     "line": 3274,
+     "end_line": 3416
     }
    ],
    "cites": [
@@ -11561,8 +11561,8 @@
    "title": "Hypotheses with the unit as conclusion",
    "label": "copying:lem-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2943,
-   "end_line": 2958,
+   "line": 2945,
+   "end_line": 2960,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11571,8 +11571,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2961,
-     "end_line": 2979
+     "line": 2963,
+     "end_line": 2981
     }
    ],
    "cites": [
@@ -11599,8 +11599,8 @@
    "title": "The unit as conclusion",
    "label": "copying:thm-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 2981,
-   "end_line": 3005,
+   "line": 2983,
+   "end_line": 3007,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11609,8 +11609,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3408,
-     "end_line": 3537
+     "line": 3419,
+     "end_line": 3548
     }
    ],
    "cites": [
@@ -11645,8 +11645,8 @@
    "title": "Iterated hypotheses",
    "label": "copying:thm-iterated",
    "file": "sections/s7-copying.tex",
-   "line": 3100,
-   "end_line": 3130,
+   "line": 3102,
+   "end_line": 3132,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11655,8 +11655,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3540,
-     "end_line": 3623
+     "line": 3551,
+     "end_line": 3634
     }
    ],
    "cites": [
@@ -11686,8 +11686,8 @@
    "title": "The linear hypothesis",
    "label": "copying:thm-linear-hypothesis",
    "file": "sections/s7-copying.tex",
-   "line": 3159,
-   "end_line": 3169,
+   "line": 3161,
+   "end_line": 3171,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11696,8 +11696,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3626,
-     "end_line": 3670
+     "line": 3637,
+     "end_line": 3681
     }
    ],
    "cites": [
@@ -11723,8 +11723,8 @@
    "title": "A shared conclusion atom",
    "label": "copying:prop-shared-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3191,
-   "end_line": 3200,
+   "line": 3193,
+   "end_line": 3202,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -11733,8 +11733,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3203,
-     "end_line": 3223
+     "line": 3205,
+     "end_line": 3225
     }
    ],
    "cites": [
@@ -11758,8 +11758,8 @@
    "title": "Other packings",
    "label": "copying:thm-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3242,
-   "end_line": 3271,
+   "line": 3244,
+   "end_line": 3273,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11768,8 +11768,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3274,
-     "end_line": 3302
+     "line": 3276,
+     "end_line": 3304
     }
    ],
    "cites": [
@@ -11793,8 +11793,8 @@
    "title": "What a change of packing keeps",
    "label": "copying:cor-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3304,
-   "end_line": 3318,
+   "line": 3306,
+   "end_line": 3320,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -11803,8 +11803,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3321,
-     "end_line": 3331
+     "line": 3323,
+     "end_line": 3333
     }
    ],
    "cites": [
@@ -11832,8 +11832,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3388,
-   "end_line": 3398,
+   "line": 3390,
+   "end_line": 3400,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "none",
@@ -11856,8 +11856,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s7-copying.tex",
-   "line": 3412,
-   "end_line": 3417,
+   "line": 3414,
+   "end_line": 3419,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11866,8 +11866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3673,
-     "end_line": 3748
+     "line": 3684,
+     "end_line": 3759
     }
    ],
    "cites": [
@@ -11893,8 +11893,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s7-copying.tex",
-   "line": 3434,
-   "end_line": 3458,
+   "line": 3436,
+   "end_line": 3460,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11903,8 +11903,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3751,
-     "end_line": 3891
+     "line": 3762,
+     "end_line": 3902
     }
    ],
    "cites": [
@@ -11932,8 +11932,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s7-copying.tex",
-   "line": 3505,
-   "end_line": 3516,
+   "line": 3507,
+   "end_line": 3518,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11942,8 +11942,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3894,
-     "end_line": 3960
+     "line": 3905,
+     "end_line": 3971
     }
    ],
    "cites": [
@@ -11967,8 +11967,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s7-copying.tex",
-   "line": 3546,
-   "end_line": 3568,
+   "line": 3548,
+   "end_line": 3570,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -11977,8 +11977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 3963,
-     "end_line": 4008
+     "line": 3974,
+     "end_line": 4019
     }
    ],
    "cites": [
@@ -12001,8 +12001,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s7-copying.tex",
-   "line": 3600,
-   "end_line": 3631,
+   "line": 3602,
+   "end_line": 3633,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12011,8 +12011,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4011,
-     "end_line": 4119
+     "line": 4022,
+     "end_line": 4130
     }
    ],
    "cites": [
@@ -12038,8 +12038,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s7-copying.tex",
-   "line": 3652,
-   "end_line": 3678,
+   "line": 3654,
+   "end_line": 3680,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12066,8 +12066,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3739,
-   "end_line": 3773,
+   "line": 3741,
+   "end_line": 3775,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12076,8 +12076,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4122,
-     "end_line": 4345
+     "line": 4133,
+     "end_line": 4356
     }
    ],
    "cites": [
@@ -12105,8 +12105,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s7-copying.tex",
-   "line": 3812,
-   "end_line": 3816,
+   "line": 3814,
+   "end_line": 3818,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12115,8 +12115,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-copying.tex",
-     "line": 4348,
-     "end_line": 4415
+     "line": 4359,
+     "end_line": 4426
     }
    ],
    "cites": [
@@ -12138,8 +12138,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s7-copying.tex",
-   "line": 3846,
-   "end_line": 3861,
+   "line": 3848,
+   "end_line": 3863,
    "section": "7.12",
    "section_title": "Products and cofree comonoids after exponentiation",
    "status_class": "by hand",
@@ -12148,8 +12148,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3864,
-     "end_line": 3886
+     "line": 3866,
+     "end_line": 3888
     }
    ],
    "cites": [

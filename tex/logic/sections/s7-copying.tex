@@ -1961,8 +1961,9 @@ the outer one.
 Take the lift of Theorem~\ref{thm:exponential-types} to \compat\ types,
 at any focus.
 \begin{enumerate}
-\item If each clause of $\varphi$ has exactly one input and one output,
-  as for the objects of all formulas, then $\mathrm{ex}$ is a map ${!(X
+\item If each clause of $\varphi$ and each clause of $\psi$ has exactly
+  one input and one output, as for the objects of all formulas, then
+  $\mathrm{ex}$ is a map ${!(X
   \ctp {!Y})} \to {!Y}$, and $\mathrm{ex} \circ \pk_R(u + \pk(v)) =
   \pk(v)$ for all points $u$ of $X$ and $v$ of $Y$.
 \item The intuitionistic sequent ${!(\alpha \tp {!\beta})} \vdash
@@ -2796,9 +2797,10 @@ Fix a focus and a lift to \compat\ types.
   \circ \pk(u + \pk(v)) = \pk(v)$ for all points $u$ of $X$ and $v$ of
   $Y$; the inverse is then $\mathrm{forth} := \bigl({!(\mathrm{id}_X
   \otimes \weak_Y)} \otimes f\bigr) \circ \dup$. For the lift of
-  Theorem~\ref{thm:exponential-types}, and $X$ and $Y$ as in
-  Proposition~\ref{copying:prop-closed-lift}(1), $\mathrm{ex}$ is such a
-  map $f$, while ${!(\alpha \tp {!\beta})} \vdash {!\alpha} \tp {!\beta}$ has
+  Theorem~\ref{thm:exponential-types}, $\mathrm{ex} \circ \hat\Phi$, with
+  $\hat\Phi$ the idempotent of ${!(X \ctp {!Y})}$, is such a map $f$ for
+  all $X$ and $Y$, and so is $\mathrm{ex}$ when $X$ and $Y$ are as in
+  Proposition~\ref{copying:prop-closed-lift}(1), while ${!(\alpha \tp {!\beta})} \vdash {!\alpha} \tp {!\beta}$ has
   no proof in MELL, with or without the nullary mix rule.
 \item If the lift has extraction maps, the uniform map $\der_{\{\sy a\}}
   \circ \mathrm{ex}$ of the positive sequent ${!(\alpha \tp {!\alpha})}

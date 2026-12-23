@@ -2303,24 +2303,33 @@ nullary mix rule $m_0$. \qed
 (1) Let $\Phi := \varphi + \hat\psi$, the idempotent of $X \ctp {!Y}$ on
 $R$, so that ${!(X \ctp {!Y})} = (\{\sy b\}, \hat\Phi)$, and let $E_e :=
 [\sy b^-(c_e(y)), \sy b_1^+(y)]$ be the clause of $\dec(R)$ of the size
-list $e$. As each clause of $\hat\psi$ has exactly one input,
-$\mathrm{ex} = \hat\psi \circ E_e$, with the target of $\hat\psi$
-relabelled to $\sy b_2$.
+list $e$. Each input $\sy b_1^-(s)$ of a clause of $\hat\psi$ meets one
+instance of $E_e$, which replaces it by $\sy b^-(c_e(s))$, so $\mathrm{ex}
+= \hat\psi \circ E_e$, with the target of $\hat\psi$ relabelled to $\sy
+b_2$; this holds for every $\psi$. Under the hypothesis on $\psi$, each
+clause of $\hat\psi = \pk(\psi \circ \dec(R_Y))$ has exactly one input
+and one output: as each clause of $\psi$ has one input, a connected
+interaction of $\psi$ with $\dec(R_Y)$ links one clause of $\dec(R_Y)$ to
+clauses of $\psi$, one for each of its outputs, and packing turns the
+outputs into one literal.
 
 \emph{A morphism.} As $\hat\psi$ is idempotent, $\hat\psi \circ
-\mathrm{ex} = \mathrm{ex}$. A clause of $\Phi \circ \dec(R)$ comes from a
-decoder clause of some size list $n$ whose outputs are linked to clauses
-of $\varphi$ and of $\hat\psi$. Each of these has exactly one output, on
-$R_X$ or on $\sy b_1$, so the outputs of the clause have a size list with
-the same total as $n$ on $R_X$ and the same entry on $\sy b_1$. So the
+\mathrm{ex} = \mathrm{ex}$. As each clause of $\varphi$ and of $\hat\psi$
+has exactly one input, a clause of $\Phi \circ \dec(R)$ comes from one
+decoder clause, of some size list $n$, whose outputs are linked to
+clauses of $\varphi$ and of $\hat\psi$, one for each output. Each of
+these has exactly one output, on $R_X$ or on $\sy b_1$, so the outputs of
+the clause have a size list with the same total as $n$ on $R_X$ and the
+same entry on $\sy b_1$. So the
 clauses of $\hat\Phi = \pk_R(\Phi \circ \dec(R))$ whose output has a code
 of the size list $e$ come from $E_e$ and one clause of $\hat\psi$: they
 are the clauses of $\hat\psi$, with each input code $s$ replaced by
 $c_e(s)$ and each output code $t$ by $c_e(t)$. Hence $E_e \circ \hat\Phi
 = \hat\psi \circ E_e$, and $\mathrm{ex} \circ \hat\Phi = \hat\psi \circ
-\hat\psi \circ E_e = \mathrm{ex}$. Without the hypothesis on $\varphi$, a
-clause of $\varphi$ with no output or with two could add clauses to
-$E_e \circ \hat\Phi$; then $\mathrm{ex} \circ \hat\Phi$ is a morphism, and
+\hat\psi \circ E_e = \mathrm{ex}$. Without the hypotheses, a clause of
+$\varphi$ with no output or with two, or a clause of $\varphi$ or of
+$\hat\psi$ with two inputs, as when a clause of $\psi$ has two inputs,
+could add clauses to $E_e \circ \hat\Phi$; then $\mathrm{ex} \circ \hat\Phi$ is a morphism, and
 as $\hat\Phi \circ p = p$ for every point $p$, it acts on points, and
 hence on tests, as $\mathrm{ex}$ does below.
 
@@ -2330,12 +2339,12 @@ points of ${!(X \ctp {!Y})}$ are the packings
 \begin{leftdisplay}
 &p = \pk_R(u + \pk(v)) = \pk_R(u) + \pk_R(\pk(v)),
 \end{leftdisplay}
-for points $u$ of $X$ and $v$ of $Y$. Each clause of $\mathrm{ex}$ has
-exactly one literal on $\sy b$, so by Lemma~\ref{lem:cappings-mult},
-composing with $\mathrm{ex}$ keeps this sum. The literals of
-$\pk_R(u)$ have codes of size lists with the entry $0$ on $\sy b_1$,
-which do not unify with the input codes $c_e(s)$ of $\mathrm{ex}$; so
-$\mathrm{ex} \circ \pk_R(u) = \zs$. Each clause of $\pk(v)$ has exactly
+for points $u$ of $X$ and $v$ of $Y$. The literals of $\pk_R(u)$ have
+codes of size lists with the entry $0$ on $\sy b_1$, which do not unify
+with the input codes $c_e(s)$ of $\mathrm{ex}$; so no accepted interaction
+of $\mathrm{ex}$ with $p$ contains a clause of $\pk_R(u)$, and
+$\mathrm{ex} \circ p = \mathrm{ex} \circ \pk_R(\pk(v))$; this needs
+neither hypothesis. Each clause of $\pk(v)$ has exactly
 one literal, on $\sy b_1$, so $\pk_R(\pk(v))$ is $\pk(v)$ with each code
 $\kappa$ replaced by $c_e(\kappa)$, and $E_e \circ \pk_R(\pk(v)) =
 \pk(v)$, as in Lemma~\ref{lem:packing}(1). So $\mathrm{ex} \circ p =
@@ -3214,8 +3223,10 @@ map $g$ be inverse to that of $\mathrm{back}$. Then $g \circ \pk(w) = g
 \circ \mathrm{back} \circ (\pk(u) + \pk(v)) = \pk(u) + \pk(v)$, and $(\weak_X
 \otimes \mathrm{id}_{!Y}) \circ g$, up to the unitor, is a map that sends
 $\pk(w)$ to $\weak \circ \pk(u) + \pk(v) = \pk(v)$. For the lift of
-Theorem~\ref{thm:exponential-types}, $\mathrm{ex}$ is a map by
-Proposition~\ref{copying:prop-closed-lift}(1). If ${!(\alpha \tp
+Theorem~\ref{thm:exponential-types}, $\mathrm{ex} \circ \hat\Phi$ is such
+a map for all $X$ and $Y$, by the remark after
+Proposition~\ref{copying:prop-closed-lift}, and so is $\mathrm{ex}$ under the
+hypothesis of Proposition~\ref{copying:prop-closed-lift}(1). If ${!(\alpha \tp
 {!\beta})} \vdash {!\alpha} \tp {!\beta}$ had a proof in MELL, with or
 without the nullary mix rule, a cut with the proof of ${!\alpha} \tp
 {!\beta} \vdash {!\beta}$ by a left tensor rule, a weakening of
