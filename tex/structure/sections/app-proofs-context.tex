@@ -2872,7 +2872,8 @@ $\mathrm{res}_1 A + W^\circ(y)$ whose residuals are variants of the target
 of $W^\circ(y)$ and whose instances of $\mathrm{res}_1 A$ have degrees
 adding up to $d$; when $K_1$ has one variable component, it is the reading
 of $W^\circ(y)$ for $\mathrm{res}_1 A$ in the degree $d$ if the link set
-$L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So $X$ and $Y$
+$L_0$ of $W^\circ(y)$ is connected, and $0$ otherwise. So, when infinitely
+many symbols outside $H$ are fresh for $X$ and for $Y$, $X$ and $Y$
 have the same counts, refined by degree, over these targets, for all $k$,
 $y$ and choices of the positions $T_m$, exactly when $\mathrm{res}_1 A$ and
 $\mathrm{res}_1 B$ are related by a support twist;
@@ -2992,8 +2993,9 @@ $K_2$ without common symbol.
   one copy, built with symbols outside $H$ fresh for $X$ and for $Y$,
   distinct for the two parts, then
   $U^{\mathrm{spl}}_{\chi_A} = U^{\mathrm{spl}}_{\chi_B}$.
-\item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$ and the
-  symbols of $K$ outside $H$, let $G_2$ be trivial, as when $K_2$ is a
+\item Under the hypotheses of (1) on $Z_0$, with $Q_X = Q_Y$, the
+  symbols of $K$ outside $H$ and infinitely many symbols outside $H$
+  fresh for $X$ and for $Y$, let $G_2$ be trivial, as when $K_2$ is a
   single literal $\sy k^+(w)$, and let the classes of $A$ and $B$ have one
   common degree. The following are equivalent:
   \begin{enumerate}
@@ -3085,7 +3087,8 @@ common degree, the classes over the target of $W^\circ(y) + \Lambda$, for
 given $k$ and $y$, all have one degree, the same for $X$ and $Y$; so (ii)
 gives the same counts, refined by degree, over these targets, and the
 second sentence of Theorem~\ref{context:thm-leaf-contexts}, whose
-hypotheses on $Z_0$ are those of (1), gives a support twist of
+hypotheses on $Z_0$ are those of (1) and whose hypothesis on fresh symbols
+is that of (3), gives a support twist of
 $\mathrm{res}_1 A$ and $\mathrm{res}_1 B$, hence of $A$ and $B$. When
 $K_2 = [\sy k^+(w)]$, $\Lambda$ is the clause $[\sy k^-(w'), \sy m(w')]$.
 \end{proof}
@@ -4385,8 +4388,8 @@ subgroup $C$ of $\Aut_{\Rc}(L)$, the \emph{probe} $T^{L,C}$ is the
 programme with one object, the list $T_L$, weight and degree $1$, the
 requirement that its expressions present, and the group $C$ acting so.
 
-\emph{Ground wheels.} When $L$ is ground, it is, up to the order of its
-positions, distinct literals $\ell_i$ with multiplicities $d_i$, and
+\emph{Ground wheels.} When $L$ is ground and $L^\tau$ is empty, it is, up
+to the order of its positions, distinct literals $\ell_i$ with multiplicities $d_i$, and
 $\Aut_{\Rc}(L) = \prod_i \mathfrak{S}_{d_i}$, whose conjugacy classes are
 the families $\lambda = (\lambda_i)_i$ of partitions $\lambda_i$ of $d_i$.
 For such a $\lambda$, let $a_{l,i}$ be the number of parts of $\lambda_i$
@@ -4439,11 +4442,13 @@ and $Q$ one of the following contexts, with the target $T$, the degree $d$
 and the group $C$, where the symbols $\sy b_l$, $\sy c_l$, $\sy b$ and
 $\sy c$ lie outside $H$ and occur neither in $L$ nor in any list of $U$:
 \begin{enumerate}
-\item if $L^\tau$ is empty, the probe $T^{L,C}$, for a cyclic subgroup $C$
-  of $\Aut_{\Rc}(L)$, with $T := L^{\mathrm{m}}$ and $d := 1$;
-\item if $L$ is ground, the wheel $W^\lambda_L$, for a conjugacy class
-  $\lambda$ of $\Aut_{\Rc}(L)$, with $T := R_\lambda$, $d := d_\lambda$ and
-  $C := \mathrm{Rot}_\lambda$;
+\item if $L^\tau$ is empty and either the values of $U$ are literals or the
+  symbol $\sy m$ occurs in no list of $U$, the probe $T^{L,C}$, for a
+  cyclic subgroup $C$ of $\Aut_{\Rc}(L)$, with $T := L^{\mathrm{m}}$ and
+  $d := 1$;
+\item if $L$ is ground and $L^\tau$ is empty, the wheel $W^\lambda_L$, for
+  a conjugacy class $\lambda$ of $\Aut_{\Rc}(L)$, with $T := R_\lambda$,
+  $d := d_\lambda$ and $C := \mathrm{Rot}_\lambda$;
 \item the wheel $W^{L,y}$, with $T := T_{L,y}$, $d := h$ and $C := \langle
   y \rangle$.
 \end{enumerate}
@@ -4465,9 +4470,14 @@ of $U$ at the sets of literal positions in degrees less than $n$.
 Let $\Gamma$ be an interaction over $U + Q$, accepted on $\Sym$ under
 completeness, of degree $n + d$, with a residual that is a variant of $T$.
 Every occurrence of a literal is required, hence linked, and no plain term
-is linked. In (1), the unlinked occurrences are the terms $\sy m(t_r)$ of
-the instances of $T_L$, as the values of $U$ are literals; $T$ has $|L|$ of
-them, so $\Gamma$ has one instance $u$ of $T_L$. In (3), no list of $U$, no
+is linked. In (1), each instance of $T_L$ leaves its $|L|$ terms
+$\sy m(t_r)$ unlinked, and $T$ has $|L|$ terms, all headed by $\sy m$.
+Without an instance of $T_L$, no term of the residual is headed by
+$\sy m$: the residual is then empty if the values of $U$ are literals, and
+otherwise $\sy m$ occurs in no list of $U$, hence in no equation of
+$\Gamma$, and a principal unifier does not introduce it. So $\Gamma$ has
+one instance $u$ of $T_L$, and its terms $\sy m(t_r)$ are the unlinked
+occurrences. In (3), no list of $U$, no
 value of $L$ and no literal of $M$ contains $\sy c$, so the terms headed by
 $\sy c$ in the residual are the markers $\sy c(V, z)$ of the instances of
 $M$, which are therefore $h$. Every literal $\sy b^+(V, z)$ is linked to a
